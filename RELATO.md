@@ -1,4 +1,5 @@
 
+PERGUNTA DE DESENHO C7-TELA-ADMIN-ENCERRA (18:03; B3 armado desde 15:29, trilha logs/hook_stop_fila1.log id=B3|C7-TELA-ADMIN-ENCERRA=36cf30d1e1e9b6f3; o merge do main por cima na copia do construtor c3 foi recusado pelo commit_msg rc 3): reprovacao -- c2 ver1 com 3 BLOQUEIA (logs/C7-TELA-ADMIN-ENCERRA/c2/ver1/r.md: chamados/models.py:2186+:2250 sucesso parcial anunciado como total; :2141 reenvio identico ignora a selecao; :2273 julgamento C7 sem o instante da borda); RED c3 9e5055702 pronto; a cura do item 2 exige persistir a selecao (campo + migration, censo c3/censo/r.md). O construtor c3 segue sobre a base da raia (o B3 segura so o MERGE); o merge da obra espera o rearme do Ronald; resolucao do conflito com a E4C guardada em logs/C7-TELA-ADMIN-ENCERRA/c3/merge_main_resolucao.diff
 RESPONDIDA por logs/E4D-CONTRATO-ROTA-B/c1/brief_c1.md com ## CENSO (18:00, perguntas de lei: 0, censo_dos_briefs = '' conferido; c1 relancada, wrapper slot=1): PAREI: censo-E4D-CONTRATO-ROTA-B | espera Codex
 
 ERRO-BOBO FERIADO-SEM-LIMITE-DO-SUPRIMIDO: aval Ronald B3-FERIADO-E4C-2811-1745 item (1), logs/AVAIS-1515/b3_feriado_e4c_2811_1745.txt -- c8 na mesma obra (minutos_noturnos com UM significado em todo ramo, suprimido sai uma vez; selo L-086 que morde); POUSO condicional: opus verificador final APROVA a c8 E o DIFF de frota bate com o DIFF QUE APROVA de c7/opus/verificador.md:13 (S=0 nao muda; so HE100/HE100 feriado/HE100 noturna; hash comp 09 intacto; 24x48 em linha propria; comp 10 com aviso ao DP pela L-113); reprovou por outro motivo = PAREI com o laudo
@@ -11028,6 +11029,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**28/11 18:03:31 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:c89b86d73c (1417 car., na trilha privada)
+
 **28/11 17:58:35 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:e85f3d81e7 (45 car., na trilha privada)
 
 **28/11 17:39:27 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4aa1fe8c1f (299 car., na trilha privada)
@@ -15507,6 +15510,19 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 18:01 DESPACHO E4D-CONTRATO-ROTA-B c1: cura4 reaplicada sobre o HEAD fdbc1f782 (cartao/HTMX pela composta, recibo do POST na trava, catraca do fio) -> Codex construtor (wt-codex-e4d-contrato-rota-b-175817, brief logs/E4D-CONTRATO-ROTA-B/c1/brief_c1.md, CENSO verde) | RED e migration C11 -> opus (guarda viva ate CODEX-FAZ-TUDO-WRAPPER)
 - 18:01 PUXADA E4D-CONTRATO-ROTA-B -> vaga 1 (wrapper slot=1, aval RAIAS-E4C-ANTES-2811-1800)
 - 18:01 NOTA FERIADO c8: RED opus entregue (2c9259bc7, run6 rc 1 com as 3 falhas de insumo da comp 10, run7 selo L-086 rc 0, Ran 22); copia de pouso wt-feriado-c8-pouso com RED + cura Codex (fc2094232); verde do RED-CERTO lancado (c8/verde); depois merge do main por cima (item 3) e inteira na pista3
+- 18:04 colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO 0 (18:02) c8/verde/verde.rc: RED + cura Codex (fc2094232) --only 2 modulos + 5 vizinhos + selo do relogio, Ran 178 OK (skipped=1, expected failures=2)
+- 18:04 RED-CERTO FERIADO-SEM-LIMITE-DO-SUPRIMIDO c8: sem a cura 3 falhas de insumo da comp 10 (run6 rc 1: [0,420]!=[0,360], [420]!=[360], [1080]!=[1020]); com a cura verde; selo L-086 morde os mutantes do opus (run7 rc 0, Ran 22)
+- 18:04 NOTA FERIADO c8: main fdbc1f782 por cima na copia de pouso (996897b3b, merge limpo, B3-MERGE livre pelo ERRO-BOBO condicional); inteira pedida na pista3 job 1128180400_996897b3 (c8/inteira); depois opus verificador final + DIFF de frota contra c7/opus/verificador.md:13
+- 18:04 PUXADA C7-TELA-ADMIN-ENCERRA c3 -> vaga opus construtor (models.py + migration + view; copia wt-c7-c3-construtor sobre o RED 9e5055702, sem o main: B3 armado segura o merge; PERGUNTA DE DESENHO no topo)
+- 18:05 colhido E4D-CONTRATO-ROTA-B 0 (18:03) c1/r.rc: Codex construtor rc 0, 5 arquivos (chamados_tags.py resposta_composta -> DecisaoPergunta.composta; _pergunta_card.html; chamados/views.py HTMX; disputa_emissao.py devolve o ato_em sob a trava; api/views.py recibo); catraca do fio nao morde mais na leitura do HEAD; 0 except, 0 relogio; commit e48d95ed5 na copia; pre-verificador Codex c1/ver1 lancado (slot 1); RED -> opus quando o teto liberar
+- 18:05 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA 0 (18:04) c1/viz3.rc: run intermediario do construtor opus em voo (ele colhe o proprio veredito na entrega)
+- 18:06 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA 0 (18:05) c1/ver3.rc: verificador da volta 3 lancado pelo construtor opus em voo (ele tria e entrega)
+- 18:07 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c1/ver3.rc (18:05) rc 0: marca na forma do juiz (as linhas 18:05/18:06 puseram o rc antes do caminho e nao contaram); verificador da volta 3 do construtor opus em voo
+- 18:07 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c1/viz3.rc (18:04) rc 0: idem, run intermediario do construtor
+- 18:07 colhido E4D-CONTRATO-ROTA-B c1/r.rc (18:03) rc 0: idem, Codex construtor c1 (ver linha acima)
+- 18:07 colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO c8/verde/verde.rc (18:02) rc 0: idem, Ran 178 OK
+- 18:07 NOTA aval PUXA-E4C-E4D-2811-1810 (18:10; logs/AVAIS-1515/puxa_e4c_e4d_2811_1810.txt): item (1) SUPERADO pelo vivo -- a inteira da copia wt-e4c-pouso2-174015 ja entrou e certificou (canario/a6/pouso2/cert.rc 0), a E4C POUSOU 17:5x em eb3611186 com deploy rc 0 (pouso2/deploy.rc) e esta no ar; a FERIADO ja refez por cima (996897b3b, inteira pista3 job 1128180400_996897b3). Item (2): c1 colhida 18:06, pre-verificador Codex c1/ver1 em voo; RED-CERTO: a guarda viva do wrapper recusa teste ao Codex (rc 3, #G:p_teste, CODEX item 1) ate o CODEX-FAZ-TUDO-WRAPPER pousar, entao o Codex DESCREVE (feito em c1/r.md) e o teste vai ao opus na 1a vaga (teto 2: ACORDA + C7 c3); a conferencia RED-CERTO (motivo certo + mutante) sai pelo Codex verificador quando o RED existir
+- 18:08 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c1/red4.rc (18:08) rc 2: RED da volta 4 do construtor opus em voo (10 falhas, os controles caem sem a cura -- esperado no RED); o construtor colhe e entrega
 - 13:4x NOTA O30-F3-CONSTRUIR: raia wt-o30f3-pouso2-133746 = main 2ec537701 + merge --no-ff ac4ad27ce (fe5335be7, merge limpo; delecao declarada test_anexar_documento.py, c14 L-111); ERRO-BOBO levado as 2 linhas uteis do topo (o B3 so le la); inteira pre-opus lancada (logs/O30-F3-CONSTRUIR/pouso2/suite.rc); depois opus final (mao unica).
 - 02:18 MOTIVO-AGENTE CODIGO-DOMINIO-VALIDO opus-final (PAPEL verificar, leitura final da mao unica folha/: o opus final nao e papel do Codex, CODEX item 5c) -> logs/CODIGO-DOMINIO-VALIDO/c1/opus/opus.md
 - 01:51 CODIGO-DOMINIO-VALIDO inteira pre-opus na pista em paralelo ao ver1: job 1128015101_f0d213df sha f0d213df9 -> logs/CODIGO-DOMINIO-VALIDO/c1/inteira/i.rc (achado procedente do ver1 = volta nova e cancela este job).
