@@ -1,7 +1,107 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/11/2026 16:02** · publicado em **28/11/2026 16:09** (UTC-3)
+> Ultima resposta processada: **28/11/2026 16:49** · publicado em **28/11/2026 16:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/11 16:49 · sessao fc31e91bb395 · PISTA3-CHROMIUM-SAI · leitura · origem=Code
+
+**A falha também ocorreu na pista 2.** O quinto job, `1128093006_df24302c`, foi enviado a `pista`, alias documentado da pista 2, e registrou `Chromium encerrou (0)`. Isso derruba a leitura de que a falha é exclusiva da pista3. O BACKLOG registra que o teste passou na `int1` de **FERIADO-UM-JUIZ**. O quinto trecho é de **CUSTO-DE-COORDENACAO**, outro job e outro SHA, então os dois resultados podem coexistir. [CLAUDE.md:129](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/CLAUDE.md:129), [app/docs/BACKLOG.md:2672](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/docs/BACKLOG.md:2672), [app/docs/RELATO.md:15163](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/docs/RELATO.md:15163), anexo `logs/CUSTO-DE-COORDENACAO/f4pouso/g.log:8053`.
+
+## 1. Lançador e ponto da falha
+
+- O Python resolve `chromium` ou `chromium-browser` pelo `PATH`, cria um `TemporaryDirectory` por chamada a `_mede()` e executa `node smoke_feriado_chromium.js <executável> <HTML> <largura> [<respostas-htmx.json>]`. Captura stdout e stderr, dá 120 s ao Node e exige retorno zero antes de ler a medição. [app/core/tests/test_smoke_chromium.py:76](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/core/tests/test_smoke_chromium.py:76), [app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:561](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:561).
+- O Node chama `spawn()` com `--headless=new`, `--no-sandbox`, `--disable-gpu`, `--disable-dev-shm-usage`, `--disable-background-networking`, `--host-resolver-rules=MAP * 0.0.0.0`, `--enable-logging=stderr`, `--v=0`, `--no-first-run`, `--remote-debugging-pipe` e `--user-data-dir=<diretório do HTML>/perfil`, seguido de `about:blank`. O DevTools usa os descritores 3 e 4. A lista de argumentos não inclui porta TCP de depuração. [app/core/tests/smoke_feriado_chromium.js:18](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/core/tests/smoke_feriado_chromium.js:18), [app/core/tests/smoke_feriado_chromium.js:60](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/core/tests/smoke_feriado_chromium.js:60).
+- O listener é instalado logo após o `spawn`. Qualquer `exit`, inclusive com `codigo=0`, chama `falha()`, que rejeita os comandos DevTools pendentes e emite `fim` com a última etapa conhecida. A linha 39 do stack identifica o listener, mas a etapa e o comando pendente em cada queda ficam **[nao verificado]**. Há um caminho no código para uma rejeição escapar dos handlers de `mede()`: o callback de `Fetch.requestPaused` descarta a promessa retornada por `responde()`. Que essa tenha sido a promessa rejeitada nos cinco jobs fica **[nao verificado]**. [app/core/tests/smoke_feriado_chromium.js:26](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/core/tests/smoke_feriado_chromium.js:26), [app/core/tests/smoke_feriado_chromium.js:52](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/core/tests/smoke_feriado_chromium.js:52), [app/core/tests/smoke_feriado_chromium.js:68](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/core/tests/smoke_feriado_chromium.js:68), [app/core/tests/smoke_feriado_chromium.js:112](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/core/tests/smoke_feriado_chromium.js:112).
+
+**Medida 1/2 e 2/2.** O BACKLOG diz «antes da medida 2/2» para `int2` e `int3`. Na cópia, `test_MORDE_gatilho_ausente` seleciona um único cenário (`base.html`, página, feriado, 1366) e chama `_mede()` uma vez. Se chega ao ponto esperado, a sonda remove o `summary`, registra a presença do campo, do formulário e do gatilho, e encerra com `Gatilho ausente no calendário` antes de medir geometria ou clicar. `_mede()` roda antes do `assertRaisesRegex` que verifica essa mensagem. Os trechos não trazem o JSON da sonda. A correspondência de «1/2» e «2/2» com etapas do código e o que chegou a ser medido em cada queda ficam **[nao verificado]**. [app/docs/BACKLOG.md:2672](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/docs/BACKLOG.md:2672), [app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:298](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:298), [app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:606](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:606), [app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:720](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:720), [app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:764](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:764).
+
+## 2. Hipóteses para a saída com código 0
+
+| Hipótese | O que a evidência permite concluir |
+|---|---|
+| Segunda instância com o mesmo perfil ou porta | O código cria perfil por chamada e usa pipe. Isso descarta colisão de uma porta de depuração **configurada pelo smoke** e enfraquece a hipótese de perfil duplicado. Compartilhamento efetivo de perfil, lock ou alteração de argumentos pelo executável instalado **[nao verificado]**. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:561`, `app/core/tests/smoke_feriado_chromium.js:18`. |
+| Pai encerrado ou pipe fechado | O Node ainda executou o callback de `exit`, então aquele Node estava vivo ao observar a saída do filho. Fechamento anterior de um pipe, encerramento ordenado do Chromium ou ação de um supervisor **[nao verificado]**. `app/core/tests/smoke_feriado_chromium.js:38`, anexo `logs/FERIADO-UM-JUIZ/pouso/int3/g.log:7800–7804`. |
+| `/dev/shm` ou área temporária | A flag `--disable-dev-shm-usage` está presente e uma linha anterior do BACKLOG registra `/dev/shm` como descartado. Os trechos não mostram capacidade, inodes, erro de alocação ou a medição que sustentou o descarte. Saturação de `/dev/shm` ou do temporário **[nao verificado]**. `app/core/tests/smoke_feriado_chromium.js:19`, `app/docs/BACKLOG.md:1929`, anexo `logs/FERIADO-UM-JUIZ/pouso/int2/g.log:7770–7785`. |
+| D-Bus | Os cinco trechos mostram erros de endereço do barramento e avisos de UPower/ScreenSaver antes do stack. Isso confirma o erro de D-Bus. Seu papel na saída do Chromium **[nao verificado]**, inclusive se as mesmas mensagens aparecem nos runs verdes. Anexo `logs/E4C-F5-INSTANTE/canario/a5/inteira2/g.log:8211–8223` e `logs/CUSTO-DE-COORDENACAO/f4pouso/g.log:8042–8054`. |
+| OOM ou pressão de memória | O `0` é o código observado para o filho direto, incompatível com ele próprio ter sido reportado ao Node como morto por `SIGKILL`. O RELATO registra `oom=0` para `int2` e `int3`. Morte de outro processo do Chromium, pressão sem OOM ou OOM nos demais jobs **[nao verificado]**. `app/core/tests/smoke_feriado_chromium.js:39`, `app/docs/RELATO.md:15207`, `app/docs/RELATO.md:15232`. |
+| Timeout do script | O prazo JS de 30 s começa depois da configuração CDP, logo antes de `Page.navigate`, e produz o motivo `Chromium sem medição concluída…`. O limite Python de 120 s se aplica ao Node. O stack do anexo é do `exit` do Chromium. Se algum prazo venceu ou se o `kill()` do `finally` já tinha sido chamado quando ocorreu o `exit`, **[nao verificado]**. `app/core/tests/smoke_feriado_chromium.js:89`, `app/core/tests/smoke_feriado_chromium.js:101`, `app/core/tests/smoke_feriado_chromium.js:112`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:571`, anexo `logs/FERIADO-UM-JUIZ/pouso/int2/g.log:7777–7785`. |
+
+## 3. Outros smokes e os cinco jobs
+
+`test_smoke_chromium.py` chama o Chromium **diretamente do Python** em `abre()`, com as mesmas quatro flags básicas de headless, sandbox, GPU e shm. Usa `--virtual-time-budget=4000`, `--dump-dom`, URL `file://` e `--window-size` opcional. Esse comando não passa perfil explícito nem flags DevTools. Geofence e retrato da folha usam `abre()`. O smoke do formulário de feriado chama o binário diretamente com seu próprio `subprocess.run()` e `--dump-dom`. [app/core/tests/test_smoke_chromium.py:104](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/core/tests/test_smoke_chromium.py:104), [app/core/tests/test_smoke_chromium_fio_geofence.py:147](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/core/tests/test_smoke_chromium_fio_geofence.py:147), [app/folha/tests/test_retrato_folha_smoke_chromium.py:263](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/folha/tests/test_retrato_folha_smoke_chromium.py:263), [app/core/tests/test_smoke_clique_feriado_form.py:69](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/core/tests/test_smoke_clique_feriado_form.py:69).
+
+Cada trecho termina com `failures=1`. O RELATO da cópia atribui todas as cinco falhas ao módulo `test_smoke_clique_feriado_vira_trabalho`. **C7 caiu em outro caso do mesmo módulo**, `test_MORDE_excecao_na_medicao`. A execução ou o resultado individual dos smokes dos outros módulos fica **[nao verificado]**. [app/docs/RELATO.md:15163](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/docs/RELATO.md:15163), [app/docs/RELATO.md:15207](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/docs/RELATO.md:15207), [app/docs/RELATO.md:15232](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/docs/RELATO.md:15232), [app/docs/RELATO.md:15412](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/docs/RELATO.md:15412), [app/docs/RELATO.md:15424](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/docs/RELATO.md:15424).
+
+## 4. Comandos de leitura para a pista3
+
+**Recibo, teste exato e diagnóstico anterior ao stack.** A cópia documenta `espera` e `log` para a pista3. Os comandos abaixo consultam os quatro jobs já lançados. Disponibilidade dos recibos e logs no host **[nao verificado]**. [bin/suite.sh:455](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/bin/suite.sh:455), [bin/suite.sh:482](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/bin/suite.sh:482).
+
+```bash
+for job in 1128161808_09dc7235 1128154950_de3ba88b \
+           1128104940_349adabd 1128103637_349adabd; do
+  ssh -o BatchMode=yes pista3 espera "$job"
+  ssh -o BatchMode=yes pista3 log "$job" 1000000 |
+    rg -n -i -C 4 '^(FAIL|ERROR):|^AMBIENTE (job|sha)=|^Ran |^FAILED|chromium encerrou|sem medição concluída|TimeoutExpired|EPIPE|Singleton(Lock|Socket|Cookie)|process.?singleton|dbus|/dev/shm|no space left|out of memory|oom'
+done
+```
+
+**OOM histórico e estado do contêiner.** No shell do host, confira o fuso com `date -Is` antes de usar a janela extraída dos horários do anexo. Informe em `cid` o ID do contêiner da suite se ele ainda existir. Compare o horário e os PIDs de eventual OOM com o job. Retenção do journal, acesso ao Docker e correspondência entre PIDs do anexo e do host **[nao verificado]**. Anexo `logs/FERIADO-UM-JUIZ/pouso/int2/g.log:7770`, `logs/E4C-F5-INSTANTE/canario/a5/inteira2/g.log:8211`, [bin/suite.sh:479](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/bin/suite.sh:479).
+
+```bash
+date -Is
+journalctl -k --no-pager -o short-iso \
+  --since '2026-11-28 10:35:00' --until '2026-11-28 16:40:00' |
+  rg -i 'oom|out of memory|killed process|memory cgroup|segfault|chromium'
+
+docker ps -a \
+  --filter ancestor=sha256:9e0d2b5dc7be142e8b9c341f811b56930d256b7328982609ed275860e1a484b1 \
+  --format '{{.ID}} {{.Names}} {{.CreatedAt}} {{.Status}}'
+read -r cid
+docker inspect --format \
+  '{{.Id}} pid={{.State.Pid}} oom={{.State.OOMKilled}} rc={{.State.ExitCode}} inicio={{.State.StartedAt}} fim={{.State.FinishedAt}} shm={{.HostConfig.ShmSize}} memoria={{.HostConfig.Memory}}' "$cid"
+docker top "$cid" -eo pid,ppid,etimes,stat,args
+```
+
+**Durante uma suite já em execução**, use os PIDs do host mostrados pelo `docker top`, primeiro o Chromium principal e depois o Node. Compare o perfil e o inode com os de outra instância, observe a ordem em que pai, filho e descritores somem e compare espaço, D-Bus e contadores de memória com uma passagem verde. O bloco de cgroup abaixo é para v2. O polling pode perder um fechamento rápido e a disponibilidade desses dados **[nao verificado]**. [app/core/tests/smoke_feriado_chromium.js:18](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/core/tests/smoke_feriado_chromium.js:18), [app/core/tests/smoke_feriado_chromium.js:38](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/core/tests/smoke_feriado_chromium.js:38), anexo `logs/FERIADO-UM-JUIZ/pouso/int3/g.log:7789–7795`.
+
+```bash
+read -r browser_pid node_pid
+root="/proc/$browser_pid/root"
+tr '\0' '\n' < "/proc/$browser_pid/cmdline"
+perfil=$(tr '\0' '\n' < "/proc/$browser_pid/cmdline" |
+  sed -n 's/^--user-data-dir=//p')
+if [ -n "$perfil" ]; then
+  stat -Lc 'dispositivo=%d inode=%i %n' -- "$root$perfil"
+  ls -ld -- "$root$perfil"/Singleton*
+fi
+tr '\0' '\n' < "/proc/$browser_pid/environ" |
+  rg '^(DBUS_SESSION_BUS_ADDRESS|DBUS_SYSTEM_BUS_ADDRESS|TMPDIR|XDG_RUNTIME_DIR)='
+ls -ld -- "$root/run/dbus/system_bus_socket"
+df -hT -- "$root/dev/shm" "$root/tmp"
+df -i -- "$root/dev/shm" "$root/tmp"
+if [ -n "$perfil" ]; then
+  df -hT -- "$root$perfil"
+  df -i -- "$root$perfil"
+fi
+
+cg=$(awk -F: '$1 == "0" {print $3}' "/proc/$browser_pid/cgroup")
+cg_mount=$(findmnt -n -t cgroup2 -o TARGET | head -n 1)
+for amostra in {1..50}; do
+  date -Ins
+  ps -p "$browser_pid,$node_pid" -o pid,ppid,etimes,stat,args
+  ls -l -- "/proc/$browser_pid/fd/"{3,4} "/proc/$node_pid/fd/"*
+  if [ -n "$cg" ] && [ -n "$cg_mount" ]; then
+    cat "$cg_mount$cg"/memory.{events,current,max}
+  fi
+  sleep 0.2
+done
+```
+
+## 5. Diferença entre os SHAs
+
+**[nao verificado]** entre os quatro SHAs distintos. Executei `git log --full-history` para o JS do feriado, o Python chamador e `test_smoke_chromium.py`. A cópia devolveu `fatal: not a git repository`; sem os objetos Git, não foi possível comparar os arquivos históricos. Os cabeçalhos do anexo mostram `349adabd…` repetido em `int2` e `int3`; os demais são `09dc7235…`, `de3ba88b…` e `df24302c…`. Anexo `trechos.txt`, campos `AMBIENTE sha=` sem numeração.
+
+O RELATO descreve alterações só de documentação para **pares específicos** envolvendo `09dc7235…`, `de3ba88b…` e `349adabd…`, e registra que o diff da F4 não toca o smoke do feriado. Esses registros não estabelecem que os três arquivos sejam idênticos **entre todos** os SHAs dos cinco jobs. [app/docs/RELATO.md:15417](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/docs/RELATO.md:15417), [app/docs/RELATO.md:15403](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/docs/RELATO.md:15403), [app/docs/RELATO.md:15192](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/docs/RELATO.md:15192), [app/docs/RELATO.md:15163](/home/ronald/codex_ws/7feed735ac1c27e1deba2876d868808d6b24a33f/app/docs/RELATO.md:15163).
 
 ## 28/11 16:02 · sessao 729e01640cb8 · E4C-F5-INSTANTE · verificador · origem=Code
 
@@ -749,419 +849,4 @@ A tentativa local parou antes de executar a sonda, com código de saída `1` e e
 
 A implementação do recorte e os argumentos usados em `sonda.py` ficam [nao verificado].
 
-## 28/11 14:23 · sessao d8f55c0f4fab · E4C-F5-INSTANTE · leitura · origem=Code
-
-Validei em memória o delta que recupera os vínculos aninhados e faz o gate acusar `projecao=?`. `app/core/censo_escritas.py:284` · `app/chamados/tests/test_chokepoint_chamado_gate.py:322` no delta.  
-**5 REDs** deram 6 falhas de asserção e zero erros na cópia. A cura passou **22/22** métodos com `unittest.TestCase` e os analisadores reais. `app/chamados/tests/test_e4c_f5_c4_red.py:1551` · `app/chamados/tests/test_chokepoint_chamado_gate.py:347` na cópia.  
-**4/4 mutantes mortos** por asserção. Censo **543 → 543**, com igualdade das tuplas completas. `app/core/censo_escritas.py:611` na cópia.  
-Próximo passo do aceite é a conferência pela sessão. Sessão, suíte Django e execução da base `c9fded10a` [nao verificado].
-
-### Vínculos e REDs
-
-A leitura única dos registros de `ligacoes` fica em `_Ligacao.ler`, com a iteração em `app/core/censo_escritas.py:284` no delta. A inferência em `:469` e a projeção em `:590` passam por ela. Para atribuições simples, anotadas e nomeadas, ambas chegam ao mesmo RHS armazenado em `vinculo.valor`. `app/core/censo_escritas.py:253,420,430,442,609` no delta.
-
-O trecho da cópia em `:340` passa a propagar os ramos em `:416` do delta, e o de `:363` passa a registrar o RHS sem condicioná-lo à profundidade em `:440`. A trava de `:519` dá lugar à seleção das escritas anteriores ao uso, da mais recente para a mais antiga. A primeira escrita garantida encerra a busca. Candidatos que levam a RHS distintos geram `projecao=?`. O controle verifica `p` e `q` nos respectivos ramos e a indeterminação após a junção. `app/core/censo_escritas.py:340,363,519` na cópia · `app/core/censo_escritas.py:595,609,630,641` · `app/chamados/tests/test_e4c_f5_c4_red.py:1663,1682` no delta.
-
-Cada hunk abaixo teve **1** ocorrência do trecho original na cópia. O conjunto passou em `git apply --check -p1`. `app/core/censo_escritas.py:58,204,311,359,376,498` · `app/chamados/tests/test_e4c_f5_c4_red.py:1660` · `app/chamados/tests/test_chokepoint_chamado_gate.py:318,424` na cópia.
-
-```diff
---- a/app/core/censo_escritas.py
-+++ b/app/core/censo_escritas.py
-@@ -58,6 +58,7 @@
- import ast
- import os
- from collections import deque
-+from typing import NamedTuple
- 
- CRIAR = frozenset({'create', 'get_or_create', 'update_or_create', 'bulk_create'})
- ALTERAR = frozenset({'update', 'bulk_update'})
-@@ -204,11 +205,83 @@
- )
- 
- 
-+_NOS_TRY = (ast.Try, ast.TryStar)
-+_NOS_COM_RAMOS = (
-+    ast.If, ast.IfExp, ast.Match, ast.With, ast.AsyncWith,
-+    ast.For, ast.AsyncFor, ast.While, *_NOS_TRY,
-+)
-+
-+
-+def _inicio(no):
-+    return no.lineno, no.col_offset
-+
-+
-+def _fim(no):
-+    return no.end_lineno, no.end_col_offset
-+
-+
-+def _contem(bloco, ponto):
-+    return bloco and _inicio(bloco[0]) <= ponto < _fim(bloco[-1])
-+
-+
-+def _filhos_com_ramos(no):
-+    for campo, filhos in ast.iter_fields(no):
-+        if not isinstance(filhos, list):
-+            filhos = (filhos,)
-+        for filho in filhos:
-+            if not isinstance(filho, ast.AST):
-+                continue
-+            if isinstance(no, ast.BoolOp) and campo == 'values' and filho is not filhos[0]:
-+                yield filho, ((no, campo, (filho,)),)
-+            elif (isinstance(no, _NOS_COM_RAMOS)
-+                  and campo in ('body', 'orelse', 'handlers', 'finalbody', 'cases')):
-+                bloco = (filho,) if campo in ('handlers', 'cases') else filhos
-+                yield filho, ((no, campo, bloco),)
-+            else:
-+                yield filho, ()
-+
-+
-+class _Vinculo(NamedTuple):
-+    ordem: int
-+    local: bool
-+    valor: ast.AST | None
-+    ponto: tuple[int, int]
-+    ramos: tuple
-+    outra_evidencia: ast.AST | None = None
-+    valor_e_evidencia: bool = True
-+
-+    def evidencia(self):
-+        return self.valor if self.valor_e_evidencia else self.outra_evidencia
-+
-+    def alcance(self, uso):
-+        # True = executado ao chegar ao uso; False = possivel; None = outro ramo.
-+        garantido = True
-+        for no, campo, bloco in self.ramos:
-+            if _contem(bloco, uso) or campo == 'finalbody':
-+                continue
-+            if uso < _fim(no):
-+                if isinstance(no, (ast.If, ast.IfExp, ast.Match)):
-+                    return None
-+                if isinstance(no, _NOS_TRY):
-+                    if campo == 'body' and _contem(no.orelse, uso):
-+                        continue
-+                    if campo == 'handlers' and (
-+                        _contem(no.orelse, uso)
-+                        or (isinstance(no, ast.Try) and not _contem(no.finalbody, uso))
-+                    ):
-+                        return None
-+            garantido = False
-+        return garantido
-+
-+
- class _Ligacao:
-     def __init__(self):
--        self.vinculos = []  # (ordem, local, valor da projecao, evidencia do modelo)
-+        self.vinculos = []
-         self.campos = set()
-         self.origem = None
-+
-+    def ler(self, locais=False):
-+        return (v for v in self.vinculos if v.local or not locais)
- 
- 
- class _Varredor(ast.NodeVisitor):
-@@ -311,46 +384,50 @@
-                 self.modulos.add(a.asname or a.name)
- 
-     # -- escopos
--    def _ligar_alvo(self, ligacoes, alvo, valor, origem, local, ordem):
-+    def _ligar_alvo(self, ligacoes, alvo, vinculo):
-         if isinstance(alvo, ast.Name):
--            ligacoes.setdefault(alvo.id, _Ligacao()).vinculos.append((ordem, local, valor, origem))
-+            ligacoes.setdefault(alvo.id, _Ligacao()).vinculos.append(vinculo)
-         elif isinstance(alvo, ast.Starred):
--            self._ligar_alvo(ligacoes, alvo.value, None, None, local, ordem)
-+            self._ligar_alvo(ligacoes, alvo.value, vinculo._replace(valor=None, outra_evidencia=None))
-         elif isinstance(alvo, (ast.Tuple, ast.List)):
-+            valor = vinculo.valor
-             elts = ()
-             if (isinstance(valor, (ast.Tuple, ast.List)) and len(alvo.elts) == len(valor.elts)
-                     and not any(isinstance(e, ast.Starred) for e in (*alvo.elts, *valor.elts))):
-                 elts = valor.elts
-             for i, item in enumerate(alvo.elts):
--                evid = origem if i == 0 and isinstance(alvo, ast.Tuple) and isinstance(item, ast.Name) else None
--                self._ligar_alvo(ligacoes, item, elts[i] if elts else None, evid, local, ordem)
-+                evidencia = (vinculo.evidencia()
-+                             if i == 0 and isinstance(alvo, ast.Tuple) and isinstance(item, ast.Name)
-+                             else None)
-+                self._ligar_alvo(ligacoes, item, vinculo._replace(
-+                    valor=elts[i] if elts else None, outra_evidencia=evidencia, valor_e_evidencia=False))
- 
-     def _colher_ligacoes(self, no, inferir):
--        # A origem do modelo usa a ordem em largura e pode ler escopos filhos,
--        # como antes. A tupla usa apenas os vinculos lexicais do escopo.
-+        # A ordem em largura preserva a precedencia da inferencia de modelos.
-         ligacoes = {}
--        fila = deque((sub, True, True) for sub in ast.iter_child_nodes(no))
-+        fila = deque((sub, True, ramos) for sub, ramos in _filhos_com_ramos(no))
-         ordem = 0
-         while fila:
--            sub, local, direta = fila.popleft()
-+            sub, local, ramos = fila.popleft()
-             ordem += 1
-             if not local and not inferir:
-                 continue
-             filhos_locais = local and not isinstance(sub, _NOS_DE_ESCOPO)
--            fila.extend((filho, filhos_locais, direta and isinstance(sub, ast.Expr))
--                        for filho in ast.iter_child_nodes(sub))
-+            fila.extend((filho, filhos_locais, ramos + novos_ramos)
-+                        for filho, novos_ramos in _filhos_com_ramos(sub))
-             alvos, valor, origem = (), None, None
-             if isinstance(sub, ast.Assign):
--                alvos, valor, origem = sub.targets, sub.value, sub.value
-+                alvos, valor = sub.targets, sub.value
-                 for alvo in alvos:
-                     if (inferir and isinstance(alvo, ast.Attribute) and isinstance(alvo.value, ast.Name)
-                             and alvo.attr in self.unicos):
-                         ligacoes.setdefault(alvo.value.id, _Ligacao()).campos.add(self.unicos[alvo.attr])
-             elif isinstance(sub, ast.AnnAssign) and sub.value is None:
-                 if local and isinstance(sub.target, ast.Name):
--                    self._ligar_alvo(ligacoes, sub.target, sub, None, local, ordem)
-+                    self._ligar_alvo(ligacoes, sub.target, _Vinculo(
-+                        ordem, local, sub, _fim(sub), ramos, valor_e_evidencia=False))
-             elif isinstance(sub, (ast.AnnAssign, ast.NamedExpr)):
--                alvos, valor, origem = (sub.target,), sub.value, sub.value
-+                alvos, valor = (sub.target,), sub.value
-             elif isinstance(sub, ast.AugAssign):
-                 alvos, origem = (sub.target,), sub.value
-             elif isinstance(sub, (ast.For, ast.AsyncFor, ast.comprehension)):
-@@ -359,8 +436,13 @@
-                 alvos, origem = (sub.optional_vars,), sub.context_expr
-             elif isinstance(sub, (ast.Delete, ast.TypeAlias)):
-                 alvos = sub.targets if isinstance(sub, ast.Delete) else (sub.name,)
--            for alvo in alvos:
--                self._ligar_alvo(ligacoes, alvo, valor if direta else None, origem, local, ordem)
-+            if alvos:
-+                vinculo = _Vinculo(
-+                    ordem, local, valor, _fim(valor or origem or sub), ramos,
-+                    outra_evidencia=origem, valor_e_evidencia=origem is None,
-+                )
-+                for alvo in alvos:
-+                    self._ligar_alvo(ligacoes, alvo, vinculo)
-             if not local:
-                 continue
-             nomes = ()
-@@ -376,14 +458,15 @@
-                                   ast.MatchAs, ast.MatchStar, ast.TypeVar, ast.ParamSpec, ast.TypeVarTuple)):
-                 nomes = (sub.name,) if sub.name is not None else ()
-             for nome in nomes:
--                ligacoes.setdefault(nome, _Ligacao()).vinculos.append((ordem, True, None, None))
-+                ligacoes.setdefault(nome, _Ligacao()).vinculos.append(
-+                    _Vinculo(ordem, local, None, _inicio(sub), ramos))
-         return ligacoes
- 
-     def _inferir_amarras(self, ligacoes):
-         # Ponto fixo sobre os mesmos vinculos: qs = X.objects.filter(); for b in qs: b.save().
-         evidencias = sorted(
--            ((ordem, nome, valor) for nome, ligacao in ligacoes.items()
--             for ordem, _, _, valor in ligacao.vinculos if valor is not None),
-+            ((v.ordem, nome, evidencia) for nome, ligacao in ligacoes.items()
-+             for v in ligacao.ler() if (evidencia := v.evidencia()) is not None),
-             key=lambda item: item[0],
-         )
-         mudou = True
-@@ -498,31 +581,57 @@
-         return (isinstance(classe, ast.ClassDef) and classe.name == 'DecisaoPergunta'
-                 and isinstance(metodo, ast.FunctionDef) and metodo.name == 'registrar')
- 
-+    def _candidatos_da_projecao(self, nome, limite):
-+        for i in range(limite, -1, -1):
-+            escopo, ligacoes = self._escopos[i]
-+            if isinstance(escopo, ast.ClassDef) and i != limite:
-+                continue
-+            ligacao = ligacoes.get(nome.id)
-+            locais = list(ligacao.ler(locais=True)) if ligacao is not None else []
-+            if locais:
-+                break
-+        else:
-+            return []
-+
-+        uso = _inicio(nome)
-+        escritas = [v for v in locais if not isinstance(v.valor, ast.AnnAssign)]
-+        # Um fechamento pode ser chamado depois de uma escrita textual posterior ao seu corpo.
-+        if i != limite and any(v.ponto > uso for v in escritas):
-+            return []
-+        anteriores = sorted(
-+            (v for v in escritas if v.ponto <= uso),
-+            key=lambda v: (v.ponto, v.ordem), reverse=True,
-+        )
-+        candidatos = []
-+        for vinculo in anteriores:
-+            alcance = vinculo.alcance(uso)
-+            if alcance is not None:
-+                candidatos.append((vinculo.valor, i))
-+                if alcance:
-+                    break
-+        return candidatos
-+
-     def _valor_da_projecao(self, valor):
--        limite = len(self._escopos) - 1
--        while isinstance(valor, (ast.Name, ast.NamedExpr)):
-+        pendentes = [(valor, len(self._escopos) - 1)]
-+        visitados = set()
-+        encontrado = None
-+        while pendentes:
-+            valor, limite = item = pendentes.pop()
-+            if item in visitados:
-+                continue
-+            visitados.add(item)
-             if isinstance(valor, ast.NamedExpr):
--                valor = valor.value
--                continue
--            for i in range(limite, -1, -1):
--                escopo, ligacoes = self._escopos[i]
--                if isinstance(escopo, ast.ClassDef) and i != limite:
--                    continue
--                ligacao = ligacoes.get(valor.id)
--                if ligacao is not None:
--                    locais = [v for _, local, v, _ in ligacao.vinculos if local]
--                    if locais:
--                        break
-+                pendentes.append((valor.value, limite))
-+            elif isinstance(valor, ast.Name):
-+                candidatos = self._candidatos_da_projecao(valor, limite)
-+                if not candidatos:
-+                    return None
-+                pendentes.extend(candidatos)
-+            elif valor is None or (encontrado is not None and valor is not encontrado):
-+                return None
-             else:
--                return None
--            locais = [v for v in locais if not isinstance(v, ast.AnnAssign)]
--            if len(locais) != 1 or locais[0] is None:
--                return None
--            ligado = locais[0]
--            if (ligado.end_lineno, ligado.end_col_offset) > (valor.lineno, valor.col_offset):
--                return None
--            valor, limite = ligado, i
--        return valor
-+                encontrado = valor
-+        return encontrado
- 
-     def _projecao(self, no, valor):
-         """`projecao=(inst, campos)` = `inst.save(update_fields=campos)` neste sitio (`ESCRITA_POR_PROJECAO`)."""
---- a/app/chamados/tests/test_e4c_f5_c4_red.py
-+++ b/app/chamados/tests/test_e4c_f5_c4_red.py
-@@ -1660,6 +1660,77 @@
-                     (linha, None, 'save', 'DP.registrar(projecao=?) [projecao]'),
-                 ])
- 
-+    def test_RED_projecao_ligada_em_if_elif_else(self):
-+        fonte = (
-+            'from chamados.models import DecisaoPergunta as DP\n'
-+            'def f(p, q, linhas, a, b):\n'
-+            '    if a:\n'
-+            "        proj = (p, ['respondida_em'])\n"
-+            '        DP.registrar(linhas, projecao=proj)\n'
-+            '    elif b:\n'
-+            "        proj = (p, ['respondida_em'])\n"
-+            '        DP.registrar(linhas, projecao=proj)\n'
-+            '    else:\n'
-+            "        proj = (q, ['respondida_em'])\n"
-+            '        DP.registrar(linhas, projecao=proj)\n'
-+            '    DP.registrar(linhas, projecao=proj)\n'
-+        )
-+        self.assertEqual(self._varrer(fonte), [
-+            (5, 'PerguntaDisputa', 'save', 'p.save() [update_fields] [projecao]'),
-+            (8, 'PerguntaDisputa', 'save', 'p.save() [update_fields] [projecao]'),
-+            (11, 'PerguntaDisputa', 'save', 'q.save() [update_fields] [projecao]'),
-+            (12, None, 'save', 'DP.registrar(projecao=?) [projecao]'),
-+        ])
-+
-+    def test_RED_projecao_ligada_em_try_except_else_finally(self):
-+        fonte = (
-+            'from chamados.models import DecisaoPergunta as DP\n'
-+            'def f(p, q, r, linhas):\n'
-+            '    try:\n'
-+            "        proj = (p, ['respondida_em'])\n"
-+            '        DP.registrar(linhas, projecao=proj)\n'
-+            '    except ValueError:\n'
-+            "        proj = (q, ['validada_em'])\n"
-+            '        DP.registrar(linhas, projecao=proj)\n'
-+            '    else:\n'
-+            '        DP.registrar(linhas, projecao=proj)\n'
-+            "        proj = (r, ['respondida_em'])\n"
-+            '        DP.registrar(linhas, projecao=proj)\n'
-+            '    finally:\n'
-+            "        proj = (p, ['respondida_em'])\n"
-+            '        DP.registrar(linhas, projecao=proj)\n'
-+            '    DP.registrar(linhas, projecao=proj)\n'
-+        )
-+        self.assertEqual(self._varrer(fonte), [
-+            (linha, 'PerguntaDisputa', 'save', f'{inst}.save() [update_fields] [projecao]')
-+            for linha, inst in ((5, 'p'), (8, 'q'), (10, 'p'), (12, 'r'), (15, 'p'), (16, 'p'))
-+        ])
-+
-+    def test_RED_projecao_ligada_em_with(self):
-+        fonte = (
-+            'from chamados.models import DecisaoPergunta as DP\n'
-+            'def f(p, linhas):\n'
-+            '    with contexto():\n'
-+            "        proj = (p, ['respondida_em'])\n"
-+            '        DP.registrar(linhas, projecao=proj)\n'
-+        )
-+        self.assertEqual(self._varrer(fonte), [
-+            (5, 'PerguntaDisputa', 'save', 'p.save() [update_fields] [projecao]'),
-+        ])
-+
-+    def test_RED_projecao_reatribuida_duas_vezes(self):
-+        fonte = (
-+            'from chamados.models import DecisaoPergunta as DP\n'
-+            'def f(p, linhas):\n'
-+            '    proj = obter()\n'
-+            "    proj = (outro, ['respondida_em'])\n"
-+            "    proj = (p, ['respondida_em'])\n"
-+            '    DP.registrar(linhas, projecao=proj)\n'
-+        )
-+        self.assertEqual(self._varrer(fonte), [
-+            (6, 'PerguntaDisputa', 'save', 'p.save() [update_fields] [projecao]'),
-+        ])
-+
-     def test_os_dois_saves_da_porta_ficam_visiveis(self):
-         import ast
- 
-```
-
-### Balde
-
-Na cópia, `tabela` recolhe `entidade=None` e o comando imprime esses achados com `--nao-atribuiveis`. O gate de chamado pula `None` em `:321`. O delta faz o gate consumir qualquer `None` com sufixo `[projecao]` antes do filtro de portas. O RED exige a acusação para ramos divergentes e para tupla cujo receptor ficou sem entidade, no próprio `chamados/models.py`. O `p.save()` comum da fixture continua sujeito ao filtro de `None`. `app/core/censo_escritas.py:649` · `app/core/management/commands/censo_escritas.py:37` · `app/chamados/tests/test_chokepoint_chamado_gate.py:321` · `app/core/portas.py:396` na cópia · `app/chamados/tests/test_chokepoint_chamado_gate.py:322,430,447` no delta.
-
-```diff
---- a/app/chamados/tests/test_chokepoint_chamado_gate.py
-+++ b/app/chamados/tests/test_chokepoint_chamado_gate.py
-@@ -318,6 +318,9 @@
-     ruins = []
-     for x in achados:
-         ent = x['entidade']
-+        if ent is None and x['expr'].endswith(' [projecao]'):
-+            ruins.append('%s:%d projecao=? %s' % (x['arquivo'], x['linha'], x['expr']))
-+            continue
-         if ent is None or portas.familia_de(ent) != FAMILIA:
-             continue
-         if x['arquivo'] in (portas.porta_de(ent) or ()):
-@@ -424,6 +427,28 @@
-         self.assertEqual(len(fora_da_porta(
-             _achados(fonte, 'chamados/management/commands/x.py'))), 1)
- 
-+    def test_RED_o_gate_acusa_projecao_sem_entidade(self):
-+        inicio = 'from chamados.models import DecisaoPergunta as DP\ndef f(p, q, linhas, flag):\n'
-+        casos = (
-+            ('ramos distintos',
-+             '    if flag:\n'
-+             "        proj = (p, ['respondida_em'])\n"
-+             '    else:\n'
-+             "        proj = (q, ['respondida_em'])\n"
-+             '    DP.registrar(linhas, projecao=proj)\n',
-+             7, 'DP.registrar(projecao=?) [projecao]'),
-+            ('tupla sem entidade',
-+             '    DP.registrar(linhas, projecao=(p, campos))\n',
-+             3, 'p.save() [projecao]'),
-+        )
-+        arquivo = 'chamados/models.py'
-+        for caso, corpo, linha, expr in casos:
-+            with self.subTest(caso=caso):
-+                fo
-
-[truncado em 20000 de 24782 caracteres]
-
-_8947 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8948 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
