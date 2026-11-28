@@ -1,4 +1,5 @@
 
+
 ERRO-BOBO O30-F3-CONSTRUIR: aval Ronald RESPOSTAS-2811-1335 item (5) (13:35, liberacao explicita dele, transcrita; logs/AVAIS-1515/respostas_2811_1335.txt) -- achado D e mao dupla (anexo, dinheiro 0); pousa com o C curado e o D vira linha de fila; sem varredor novo agora (CONTRATO-DE-INSTRUMENTO).
 
 
@@ -11021,6 +11022,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**28/11 17:19:20 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:56a5196c37 (45 car., na trilha privada)
+
 **28/11 17:11:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:392aec764a (283 car., na trilha privada)
 
 **28/11 16:54:44 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:719a275297 (458 car., na trilha privada)
@@ -15454,6 +15457,11 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 17:17 NOTA lei OBRA-PRONTA-ACORDA parte (1) RESPONDIDA por ACORDA-P1-E-VERDES-2811-1720 (17:16): universo = cabeca de cada raia (1o item nao pousado) do comentario RAIAS junto ao ORDEM-VIVA-TOPO; escritor unico = commit que move o ponteiro; ausente/mais velho que a ordem = selo vermelho; parada legitima = PAREI da obra ou job/lease vivo; bloco RAIAS da 2811-1450 gravado neste commit (BACKLOG.md:9, ids = pastas logs/<OBRA>: RAMO2-B c2t+HERANCA-VAO = 2 ids; DESLIGADO = DESLIGADO-NAO-TRAVA; E4D schema = E4D-CONTRATO-ROTA-B; CUSTO F2/F3 = CUSTO-DE-COORDENACAO); resposta mandada ao construtor vivo
 - 17:17 NOTA C7-TELA-ADMIN-ENCERRA c2 x aval 1720 (2) "abrir os verificadores": DECIDIDO PELA LEI CLAUDE.md 7b CODEX 5(b)/(c): o pre-verificador ver1 da c2 BLOQUEIA 3 e o (2) foi conferido procedente (models.py:2141) -- achado procedente corrige e chama de novo antes do opus final; opus final sobre de3ba88bc reprovaria pelo mesmo achado. Abre agora a volta c3 (RED dos 3 pelo opus, raia PRODUTO livre) e o verificador final vem sobre a c3 | contestavel: se a ordem for opus final ja sobre a c2, abro na hora
 - 17:18 colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO c7/diff/sondaA2_pai.rc (17:18 rc 0): lido -- lado pai (main ed5c5a1f2) da sonda comp 11 terminou, 990631 bytes, ultima linha J tag fim, 0 traceback/error; lado cura e diff_frota seguem no mesmo roda.sh. NOTA: verificador final opus da c7 aberto 17:17 (c7/opus/), bloqueante 1 (dinheiro) julgado pela sessao com o DIFF
+- 17:20 colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO c7/diff/sondaA2_cura.rc (17:19 rc 1): lido -- TypeError na SONDA, nao na cura: a linha diagnostica P chamava dia_pago.dobra_da_folga_feriado com PeriodoCalculo cru e lia .get (assinatura da c2); a cura a recebe de particionar_ft e devolve lista, e o leitor real a chama assim (fechamento.py:1004, dia_pago.py:261, conferido no snap cura). Sonda corrigida (dobra_promo=None nos dois lados: o pai nao tem a funcao, la ja era None; copia em c7/diff/sondaA2_v1.py); saidas velhas em c7/diff/t3/; lado cura relancado (c7/diff/roda_cura.sh), pai 17:18 reaproveitado
+- 17:20 superado FERIADO-SEM-LIMITE-DO-SUPRIMIDO c7/diff/diff.rc (17:19 rc 0): lido -- diff contra cura com universo 1 (sonda caida), numero sem valor; refeito pelo roda_cura.sh
+- 17:21 PUXADA C7-TELA-ADMIN-ENCERRA c3 -> opus construtor (RED dos 3 BLOQUEIA do ver1; raia PRODUTO, sem arquivo em comum com a FERIADO), wt /home/ronald/wt-c7-c3-171900 (de3ba88bc), brief vivo logs/C7-TELA-ADMIN-ENCERRA/c3/brief_c3.md (CENSO herdado da c1 + ver1 item 5, amostra conferida models.py:2141/2186/2250/2273/2287); codigo depois pelo Codex construtor; opus construtores vivos: 2 (ACORDA instrumento, C7 c3 produto)
+- 17:21 NOTA PAREI censo-C7-TELA-ADMIN-ENCERRA RESPONDIDA por brief vivo logs/C7-TELA-ADMIN-ENCERRA/c3/brief_c3.md (CENSO herdado: c1 + ver1 item 5, amostra conferida; o disjuntor aceita herdado) -- construtor c3 aberto; linha desce do topo (PRE-APROVADO-AMPLIA b)
+- 17:22 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c1/ver1.rc (17:21 rc 0): lido -- pre-verificador Codex do construtor REPROVA o recorte c1 (bin/rc_sem_colher.py:141: varredura perde inicio de minuto real com offset em segundos; selo deixou de morder a exclusao do dia civil +2); construtor vivo a91ad35308 corrige e chama de novo (CODEX 5(b)); sessao nao age
 - 13:4x NOTA O30-F3-CONSTRUIR: raia wt-o30f3-pouso2-133746 = main 2ec537701 + merge --no-ff ac4ad27ce (fe5335be7, merge limpo; delecao declarada test_anexar_documento.py, c14 L-111); ERRO-BOBO levado as 2 linhas uteis do topo (o B3 so le la); inteira pre-opus lancada (logs/O30-F3-CONSTRUIR/pouso2/suite.rc); depois opus final (mao unica).
 - 02:18 MOTIVO-AGENTE CODIGO-DOMINIO-VALIDO opus-final (PAPEL verificar, leitura final da mao unica folha/: o opus final nao e papel do Codex, CODEX item 5c) -> logs/CODIGO-DOMINIO-VALIDO/c1/opus/opus.md
 - 01:51 CODIGO-DOMINIO-VALIDO inteira pre-opus na pista em paralelo ao ver1: job 1128015101_f0d213df sha f0d213df9 -> logs/CODIGO-DOMINIO-VALIDO/c1/inteira/i.rc (achado procedente do ver1 = volta nova e cancela este job).
