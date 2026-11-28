@@ -1,7 +1,243 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/11/2026 17:48** · publicado em **28/11/2026 17:52** (UTC-3)
+> Ultima resposta processada: **28/11/2026 17:53** · publicado em **28/11/2026 17:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/11 17:53 · sessao ce32546d9b53 · C7-TELA-ADMIN-ENCERRA · censo · origem=Code
+
+**Resumo**  
+O AST da cópia encontrou 4 chamadas de `fechar_por_admin`, 15 de `fechar` da disputa, 16 de `pode_fechar`, 13 de `fio_vivo` e 56 de `pergunta_viva` em produção. Seis já passam `agora`. Os sítios estão no §1.  
+A seleção integral do POST só existe em memória. A trilha grava a parte viva da seleção e pode faltar. Para o reenvio exato, o conjunto precisa ser persistido junto com o fechamento. `app/chamados/models.py:2137`, `app/chamados/models.py:2186`, `app/chamados/models.py:2280`, `app/core/observ.py:124`  
+O instante da borda deve chegar às duas guardas de seleção, ao C7 final e ao carimbo da pergunta. `fechada_em` tem um leitor que ordena fechamentos pelo instante gravado. `app/chamados/models.py:2186`, `app/chamados/models.py:2250`, `app/chamados/models.py:2273`, `app/chamados/juizes.py:1492`, `app/chamados/services/fio.py:171`  
+Para os cinco vizinhos, a forma compatível é aceitar `agora` opcional e omitir a palavra-chave no caminho legado. No perímetro informado, a sobreposição é `chamados/models.py` com E4C. `app/chamados/juizes.py:1619`, `app/chamados/tests/test_disputa_s127.py:40`, `app/chamados/tests/test_e4b_classe_e_memoria.py:324`, `app/chamados/tests/test_o261e_f2_fila.py:248`, `app/chamados/models.py:2072`
+
+## 1. Censo por AST
+
+Contei sítios de chamada nos `.py` da cópia, incluindo comandos, apelidos de import, reexportação de `pergunta_viva` por `models` e delegações de teste identificáveis. Uma linha com dois nós de chamada conta duas vezes. A tabela `Produção` designa código fora de `tests/`. Chamadas montadas em tempo de execução por resolução dinâmica geral ficam [nao verificado]. Exemplos de inclusão e exclusão são a reexportação, o espião que chama a função real e o `fechar` de `ChamadoColaborador`, que tem definição própria. `app/chamados/models.py:4830`, `app/chamados/tests/test_c7_tela_admin_encerra.py:66`, `app/chamados/models.py:471`
+
+| Alvo | Produção | Teste e apoio | Passa `agora=` explicitamente | [nao verificado]
+|---|---:|---:|---:|
+| `PerguntaDisputa.fechar_por_admin` | 4 | 22 | 0 / 0 |
+| `DisputaSupervisao.fechar` | 15 | 50 | 0 / 0 |
+| `DisputaSupervisao.pode_fechar` | 16 | 17 | 0 / 0 |
+| `fio_vivo` | 13 | 9 | 0 / 0 |
+| `pergunta_viva` | 56 | 274 | 6 / 16 |
+| **Total dos sítios abaixo** | **104** | **372** | **6 / 16** |
+
+### Produção
+
+Os caminhos nas listas partem de `app/`. `A` passa `agora=`. `H` passa só `hoje=`. `I` identifica um instante disponível no próprio caminho, cuja origem está indicada após a lista. `B` identifica onde chegaria o instante do POST c3. Cada sítio sem marca omite `agora` e precisaria recebê-lo de uma borda ou de um chamador para adotar esse horizonte. Hoje, das cinco assinaturas, só a do C6 aceita `agora`. `app/chamados/models.py:2064`, `app/chamados/models.py:2072`, `app/chamados/models.py:3452`, `app/chamados/juizes.py:911`, `app/chamados/juizes.py:1609`
+
+| Alvo | Sítios |
+|---|---|
+| `fechar_por_admin` | `chamados/models.py:2250 B`, `chamados/services/validacao.py:556,596`, `ponto/services/veredito_celula.py:195` |
+| `fechar` | `api/foto_recebida.py:126`, `chamados/management/commands/encerrar_perguntas_com_fato.py:89`, `chamados/models.py:2297 B,2422 I`, `chamados/reconciliador.py:415,719,1314 I`, `chamados/services/becos.py:61`, `chamados/services/competencia_trancada.py:232`, `chamados/services/disputa_emissao.py:1298,2224`, `chamados/services/materializacao.py:1159 I,2160`, `colaboradores/services/desligamento.py:167 I`, `ponto/services/entrada_sincronizada.py:60` |
+| `pode_fechar` | `api/foto_recebida.py:125`, `chamados/models.py:2273 B`, `chamados/reconciliador.py:414,718,1313 I`, `chamados/relatorios_disputa.py:26 I`, `chamados/services/becos.py:35,60`, `chamados/services/competencia_trancada.py:178,227`, `chamados/services/disputa_emissao.py:1292,2223`, `chamados/services/explicador.py:185`, `chamados/services/materializacao.py:1158 I,2143`, `ponto/services/entrada_sincronizada.py:59` |
+| `fio_vivo` | `api/foto_recebida.py:123`, `chamados/juizes.py:2584`, `chamados/management/commands/encerrar_perguntas_com_fato.py:84`, `chamados/models.py:2070 B`, `chamados/services/disputa_emissao.py:1436`, `chamados/services/fio.py:210`, `chamados/services/limbo_folgas.py:203`, `folha/previa.py:145`, `ponto/management/commands/emitir_furo_retroativo.py:98 I`, `ponto/management/commands/reconciliar_grade.py:461 I`, `ponto/management/commands/supra_juiz.py:215`, `ponto/services/cartorio.py:1423 I,1701 I` (`_fio_vivo`) |
+
+**`pergunta_viva` em produção**
+
+```text
+api/views.py:2640 (_viva_porta)
+chamados/juizes.py:1600,1606,1619 B,1762 A,1868,2531
+chamados/management/commands/auditar_invariantes_chamados.py:204 (_pv),544 (_viva_i6),864 (_viva_i8),900 (_viva8b),1682,1740,1799,1812 (_viva)
+chamados/management/commands/disparar_perguntas_competencia.py:111 H+I (_viva)
+chamados/management/commands/migrar_data_evento_dia_do_turno.py:467
+chamados/models.py:387,1599,2186 B (_pv),3446,3564 I,3882
+chamados/reconciliador.py:401,783,880,1210 I,1749
+chamados/services/acoes_chamado.py:358 (_viva)
+chamados/services/cobranca.py:242 A
+chamados/services/competencia_trancada.py:144,167
+chamados/services/disputa_emissao.py:1519 (_viva_sob_a_trava),1941 H,2098,2180 I
+chamados/services/fio.py:316,742,758,941,1120,2484,2489
+chamados/services/pergunta_no_app.py:65 A,187
+chamados/services/relavra_via.py:242 H
+chamados/services/tarefa_do_dia.py:633 A,637 A
+chamados/services/validacao.py:434 H
+chamados/services/vigia_fio.py:764,824
+chamados/views.py:1243 (_viva_porta),1414 (_viva_pend)
+colaboradores/services/calendario.py:507 A (_pv)
+ponto/services/dia_do_colab.py:71
+ponto/services/veredito_celula.py:193 (_viva_sob_a_trava)
+```
+
+- **Caminho do POST.** A única chamada de produção a `admin_encerra` está na view. O mesmo valor pode seguir para `fechar`, `_guardas`, `fechar_por_admin(quando=agora)` e a releitura final via `pode_fechar` → `fio_vivo` → `pergunta_viva`. Hoje a seleção é refeita sob a trava e o C7 final recebe o universo inteiro da disputa. `app/chamados/views_disputa_admin.py:72`, `app/chamados/models.py:2297`, `app/chamados/models.py:2186`, `app/chamados/models.py:2231`, `app/chamados/models.py:2250`, `app/chamados/models.py:2273`, `app/chamados/models.py:2070`, `app/chamados/juizes.py:1619`
+- **Instantes de outros atos.** A retratação já tem `_agora_ret`; o reconciliador de órfãs recebe `agora` opcional; a materialização por ausência e o desligamento já leem um instante próprio. A emissão S128 tem `_agora` para a chamada da linha 2180, mas esse valor nasce dentro de um laço anterior, que pode pular a atribuição. Para o C7 das linhas 2223–2224 seria preciso receber um instante apropriado ao laço final. `app/chamados/models.py:2376`, `app/chamados/models.py:2411`, `app/chamados/reconciliador.py:1279`, `app/chamados/services/materializacao.py:1047`, `app/colaboradores/services/desligamento.py:155`, `app/chamados/services/disputa_emissao.py:2173`, `app/chamados/services/disputa_emissao.py:2206`
+- **Instantes de leitores.** `coletar` pode entregar seu instante a `classificar`. `reconciliar_grade` pode encaminhar `_agora_do_ato` a `_relavrar_orfa`. `emitir_furo_retroativo` e o cartório já têm `agora` no corpo. O contador de fio mudo já tem `hoje` e `agora`. `veredito_orfa` tem `agora` e `carimbar` tem `quando`, mas passar este último ao C6 projetaria a pergunta no instante do carimbo, enquanto hoje o juiz lê o estado corrente. `app/chamados/relatorios_disputa.py:35`, `app/chamados/relatorios_disputa.py:54`, `app/ponto/management/commands/reconciliar_grade.py:75`, `app/ponto/management/commands/reconciliar_grade.py:228`, `app/ponto/management/commands/emitir_furo_retroativo.py:47`, `app/ponto/services/cartorio.py:1158`, `app/chamados/management/commands/disparar_perguntas_competencia.py:111`, `app/chamados/management/commands/disparar_perguntas_competencia.py:117`, `app/chamados/reconciliador.py:1202`, `app/chamados/models.py:3549`, `app/chamados/models.py:3564`, `app/chamados/juizes.py:1481`
+- **Outros três chamadores do P13.** Os dois ramos da folga validam antes de chamar `fechar_por_admin`. A validação tem carimbo próprio. A porta do fio do dia recebe `data`, o dia do turno. Os três poderiam receber `quando` de seus atos se o contrato desses atos pedisse um instante compartilhado. `app/chamados/services/validacao.py:171`, `app/chamados/services/validacao.py:555`, `app/chamados/services/validacao.py:587`, `app/chamados/services/validacao.py:596`, `app/ponto/services/veredito_celula.py:160`, `app/ponto/services/veredito_celula.py:178`, `app/ponto/services/veredito_celula.py:195`
+
+### Teste e apoio [nao verificado]
+
+Nos blocos abaixo, os nomes sem diretório partem de `app/chamados/tests/`. `A` indica `agora=` explícito, `H` indica `hoje=`, `C` indica `carga=` sem `agora=` explícito, e `K` indica encaminhamento por `**kwargs`. Em `C`, o C6 extrai o instante de `carga.agora`; em `K`, o sítio pode encaminhar um instante quando o chamador o entrega. Os demais sítios omitem `agora` e poderiam usar um instante da fixture com a assinatura correspondente. `app/chamados/juizes.py:911`, `app/chamados/juizes.py:932`, `app/chamados/tests/test_porta_confere_trava_c2.py:110`, `app/chamados/tests/test_c7_tela_admin_encerra.py:589`
+
+```text
+fechar_por_admin
+test_e1_v13d_exportada_fora.py:52,106,136,316
+test_e1_v5_portas_backfill.py:125,169,242
+test_e1_v6_horizonte.py:174,185,201,301,311,325,333,379
+test_o261e_f2_porta_carimbo.py:702,756
+test_porta_pergunta_identidade.py:197,201,212,246,273
+
+fechar
+test_c7_red_minimos.py:137,151,164,179,191,431,434,444,445,447
+test_c7_tela_admin_encerra.py:247
+test_disputa_ciclo_cumprido.py:19
+test_disputa_transicoes.py:64,75,85,93,100
+test_e1_v5_ordem_trava.py:185
+test_e4b_c12_orm.py:122
+test_e4c_f5_guarda_plantio_s144.py:216,298
+test_e4c_f5_opus_models.py:164
+test_e4c_f5_voltaC_lotes.py:147
+test_fio_disputa_resolvido.py:138
+test_matriz_guarda_clt.py:66
+test_orfas_nao_morre_na_guarda_da_porta.py:173
+test_pep_reentrada.py:151 (orig),343
+test_porta_confere_trava_c2.py:110 K (real),130,140
+test_porta_confere_trava_c2d.py:56 K (real),62,66,137,139,142
+test_porta_confere_trava_entrega.py:85
+test_porta_disputa_ciclo.py:327
+test_q2ja_v2_corte_por_janela.py:121
+test_reg_externa_disputa_beco.py:157
+test_selo_porta_humana_disputa.py:63,76,88,97,103,104,106,109
+test_signals.py:333
+
+pode_fechar
+test_bug_par_projetado.py:1262
+test_c7_red_minimos.py:367,382
+test_c7_tela_admin_encerra.py:179,183
+test_e3_10_cura_no_escritor.py:142
+test_e3_item1b.py:101
+test_e4c_b2_cerca_retratar.py:473
+test_e4c_f5_guarda_plantio_s144.py:211,276
+test_explicador_disputa.py:175,197
+test_fio_disputa_resolvido.py:178
+test_porta_confere_trava_c2.py:153
+test_porta_confere_trava_c2d.py:80,115
+test_pvmuda_carimbo_em_voo.py:78
+
+fio_vivo
+cef_c3_sonda.py:27
+test_e3_leitores_fio_disputa.py:98
+test_e4c_f5_voltaA_lotes.py:173
+test_explicador_disputa.py:174
+test_o261_fabrica_le_a_lampada.py:57
+app/ponto/tests/test_fechar3_troca_escala_gate.py:203,204,253,254
+
+pergunta_viva
+test_adesao_por_colab.py:61
+test_b2d_resposta_visivel.py:99
+test_bug117_marco_no_espelho.py:128,135,143,153
+test_c7_red_minimos.py:124
+test_c7_tela_admin_encerra.py:66 A (real)
+test_cef_c1_episodios.py:101,103
+test_cef_c3_integracao.py:40,41,55,58,72
+test_competencia_trancada.py:127,134,156,201
+test_contract_pergunta_viva.py:135
+test_cortes_f2_f9_m4.py:48
+test_e1_entradas.py:152
+test_e1_v15c2_descarimbo_efeito.py:44,65 K,79 K (_REAL)
+test_e1_v6_horizonte.py:553,565
+test_e1_v9.py:171,202
+test_e2_pergunta_so_ao_c6.py:122,130,155,165
+test_e2_tarefa_do_dia.py:1135
+test_e3_bloqueantes.py:138 A,140 A
+test_e3_c8b_sem_banco.py:290 C,295 H,307 C,308 H,309 C,312 C,321 H,325 C,327 H,346 C,347 H,365 C,366 H,394 C,399 H,428 C,430 H,447 C,448 H,458 C,459 H
+test_e3_c8c_sem_banco.py:137 A,138 H
+test_e3_item1b.py:84 A
+test_e3_leitores_fio_disputa.py:130
+test_e3_porta_A_reabrir_nao_planta_segunda.py:168,172
+test_e3_portas_tarefa.py:141 K (_real)
+test_e3_pos_suite_sem_banco.py:86 A,87 A,88 A,100 A,101 A,110 A,111 A (pv ou env.js)
+test_e3_tarefa_admin_sem_banco.py:208 H
+test_e4a2_nunca_bateu.py:159 H
+test_e4a_relogio_injetado.py:34 H,35 H
+test_e4b_c11_orm.py:145,169
+test_e4b_c12_orm.py:71,103
+test_e4b_c4_orm.py:539
+test_e4b_c6_orm.py:83,84,85,86
+test_e4c_b2_cerca_retratar.py:157,179,191
+test_e4c_f2_leitura_do_ato.py:454,455
+test_e4c_f5_a1c_passagem_da_ausencia.py:150
+test_e4c_f5_guarda_par_s143.py:49,83
+test_e4c_f5_guarda_plantio_s144.py:226
+test_e4c_f5_guarda_reconciliador.py:190,393
+test_e4c_f5_h4_resposta_apos_absorcao.py:221,230,478,488
+test_e4c_f5_voltaC_sitios.py:141 A
+test_e4c_f5_voltaFINAL.py:16 A,20 A,22 A
+test_estampa_nao_decide.py:216
+test_f1nova_b2_leitores.py:246
+test_f5_v3_guarda_sob_trava.py:178,185,195,204,298,299,307,318,331,336
+test_f5_v5_guarda_sob_trava.py:348
+test_f6_u7b_aguardando_so_vivas.py:38
+test_hx_tipo_pelo_marco.py:164,166
+test_invariantes_disputa.py:145
+test_jv3_reconciliar_vira_vigia.py:151
+test_limbo_nao_fecha_com_filho_no_defeito.py:85,127
+test_migrar_data_evento_dia_do_turno.py:104,119
+test_n1_perguntas_do_app.py:518 K (real)
+test_o261_c_viva_sem_chamado_do_dia.py:151,239,266
+test_o261_e1_ausencia_rejeitada_devolve.py:98 (dois sítios)
+test_o261_julgamento_desfaz_carimbo.py:98,104,111
+test_o261_lavra_le_a_lampada.py:138,163
+test_o261_pergunta_viva_teto.py:55,60,65,89
+test_o261_recusa_fala.py:105,127,132,177,183
+test_o261_resposta_vazia.py:120
+test_o261_vigia_fio.py:159,160,343,346
+test_o261e_f1_porta_encerramento.py:75,484 (_pv),494
+test_o261e_f2_fila.py:249 (_real)
+test_o261e_f2_porta_carimbo.py:668,731
+test_o261e_f2_ramo_e_i20.py:187,203,238,261
+test_o261e_f5b_juiz_porta.py:129
+test_o44_tranca_nao_barra_o_toque.py:177,183
+test_orfa_sem_candidato.py:70
+test_orfas_pelo_evento.py:102,110,354,378
+test_pergunta_no_app.py:163
+test_pergunta_viva.py:17,21,26,35,41,46,50,59,66,71,76
+test_porta_confere_trava_c2.py:93
+test_porta_confere_trava_c2d.py:42
+test_porta_veredito_pergunta.py:427
+test_pvmuda_carimbo_em_voo.py:76,90,116,125,127,275,281,282
+test_reabrir_pendente_pelo_juiz.py:67,68
+test_reconciliador_c1_escopo.py:48
+test_resposta_nao_e_fantasma.py:86
+test_selo_celula_absolveu.py:72,85,117
+test_selo_emissor_fio_mudo.py:269
+test_selo_i6_ouve_a_lei.py:114,130
+test_selo_i8_fio_solto.py:95,119,167,179
+test_selo_i8b_resolvedora_cruzada.py:83
+test_selo_juizes_orfaos.py:76,82
+test_selo_memo_pergunta_viva.py:86,87,88,108,109,110,112,124,126,129,132,137,140,148,150,153,156,164,166,174,176,177
+test_snc2_toque_em_lote.py:90,100,103,149,151,153,166,168,184,186,200,202,225,239,243
+test_t34_furo_sob_limbo.py:55
+test_tranca_de_verdade.py:52,59,82,87
+test_viva_delega_ao_juiz.py:42
+app/colaboradores/tests/test_calendario_ultimo_recurso_le_o_c6.py:56
+app/escala/tests/test_f3_beco1_folga_na_lista.py:138,217,274
+app/ponto/tests/test_bug114_fechador_de_dois_dias.py:239
+app/ponto/tests/test_cobparc_marco_no_periodo.py:386
+app/ponto/tests/test_cods_do_ato.py:124
+app/ponto/tests/test_cxr_tela_le_o_motor.py:376
+app/ponto/tests/test_hx_cartorio_ressuscita.py:56,65
+app/ponto/tests/test_o261_cobrado_le_o_fio.py:134,147,161,195,309,325,349,419
+app/ponto/tests/test_o261e_f1c4_ressuscita_pergunta_ao_c6.py:84,91,150,175,184
+```
+
+## 2. Fonte da seleção do ato que fechou
+
+| Fonte | Quem grava e quem lê | O que permite recuperar |
+|---|---|---|
+| POST e `alvo` | A view lê `getlist('perguntas')`. `fechar` valida a pertença à disputa e converte os IDs para um conjunto. As guardas leem `alvo` para limitar as respostas sem veredito e as vivas da seleção. `app/chamados/views_disputa_admin.py:72`, `app/chamados/models.py:2127`, `app/chamados/models.py:2173`, `app/chamados/models.py:2186` | O conjunto integral **durante a chamada**. |
+| Estado de `DisputaSupervisao` | `fechar` salva `fechada_em`, `fechada_por`, `resolucao` e `motivo_fechamento`. `_ja_fechada` compara autor, resolução e, quando fornecida, a porta. As duas reaberturas limpam esses campos. `app/chamados/models.py:2141`, `app/chamados/models.py:2276`, `app/chamados/models.py:2499`, `app/chamados/models.py:2523` | A chave atual de reenvio e o estado do fechamento. A escolha do POST fica fora do `save`. |
+| `LogAuditoria` de `disputa_fechada` | A porta emite a ação ao fechar a disputa. `core.observ.evento` grava `antes` e `depois` nos JSONs da auditoria. A tela genérica consulta por ação e modelo, a foto E4b inclui linhas por modelo e objeto, e o teste de tranca lê especificamente `valor_antes['perguntas_vivas']`. A porta de reenvio lê os campos da disputa. `app/chamados/models.py:2281`, `app/core/observ.py:133`, `app/core/views.py:705`, `app/chamados/services/foto_e4b.py:310`, `app/chamados/tests/test_porta_confere_trava_c2.py:101`, `app/chamados/tests/test_porta_confere_trava_c2.py:149`, `app/chamados/models.py:2141` | `perguntas_vivas` é a saída das guardas sob a trava, **antes** da tentativa de carimbar. Pode omitir IDs postados já mortos e incluir vivas cujo carimbo foi recusado. O savepoint da auditoria permite que o fechamento persista mesmo se a linha de log falhar. `app/chamados/models.py:2186`, `app/chamados/models.py:2231`, `app/chamados/models.py:2250`, `app/core/observ.py:124` |
+| Carimbo da pergunta, decisões e trilhas por pergunta | Após sucesso do P13, `fechar` grava `DecisaoPergunta.SILENCIO` e emite `pergunta_encerrada_pelo_admin` ou `pergunta_encerrada_com_a_disputa`. O C6 lê o carimbo pela leitura composta, a tarefa lê `SILENCIO`, a auditoria genérica lê os eventos, e o c3 consulta a trilha individual. `app/chamados/models.py:2250`, `app/chamados/models.py:4593`, `app/chamados/juizes.py:1501`, `app/chamados/services/tarefa_do_dia.py:182`, `app/core/views.py:705`, `app/chamados/tests/test_c7_tela_admin_encerra.py:131` | As perguntas efetivamente carimbadas. A linha de decisão é persistente, mas carrega uma pergunta por linha, sem identidade do POST nem IDs sem ação. O caminho da célula também grava `SILENCIO`. `app/chamados/models.py:4424`, `app/chamados/models.py:4688`, `app/ponto/services/veredito_celula.py:200` |
+
+A chave `perguntas_vivas` também aparece em `fechamento_recusado` de **chamado**, onde integra o payload usado para deduplicar recusas. O booleano `disputa_fechada` da materialização, lido por `fio` e `acoes_disputa`, informa o desfecho dessa execução. Esses dois usos tampouco registram a seleção do admin. `app/chamados/models.py:422`, `app/chamados/models.py:445`, `app/chamados/services/materializacao.py:2307`, `app/chamados/services/fio.py:828`, `app/chamados/services/acoes_disputa.py:182`
+
+**Conclusão.** O código atual carece de uma fonte durável para a seleção integral. No caso `[A já morta, B viva]`, a trilha do fechamento levaria `[B]`, apesar de o POST ser `[A, B]`. A solução direta é gravar o conjunto normalizado em um campo dedicado, no mesmo `save` e sob a mesma trava do fechamento. Um registro transacional dedicado também resolve. O JSON `contexto` comportaria uma chave, mas hoje tem outros escritores que salvam o dict inteiro a partir da instância. Usá-lo como fonte confiável exigiria coordenar essas escritas. Para fechamentos legados, a seleção integral é [nao verificado]. O tratamento precisa distinguir seleção desconhecida de modo inteiro e preservar a recusa por fechamento concorrente já prevista sob a trava. `app/chamados/tests/test_c7_tela_admin_encerra.py:513`, `app/chamados/models.py:2186`, `app/chamados/models.py:2218`, `app/chamados/models.py:2223`, `app/chamados/models.py:2280`, `app/chamados/models.py:2283`, `app/chamados/models.py:2450`, `app/chamados/models.py:2468`
+
+Para a devolutiva da tela, a porta já tem os dois insumos: `alvo` e `carimbadas`. O resultado por chamada pode expor `sorted(carimbadas)` e `sorted(alvo - set(carimbadas))`. Quando nenhuma selecionada segue viva, o resultado é `[]` e `sorted(alvo)`. A tela pode usar essas listas nas mensagens de disputa aberta e fechada, conforme os três REDs de seleção mista. `app/chamados/models.py:2137`, `app/chamados/models.py:2235`, `app/chamados/models.py:2246`, `app/chamados/models.py:2264`,
+
+[truncado em 20000 de 29597 caracteres]
 
 ## 28/11 17:48 · sessao 6eb203f1d823 · FERIADO-SEM-LIMITE-DO-SUPRIMIDO · construtor · origem=Code
 
@@ -951,12 +1187,4 @@ Próximo: Opus relê a expectativa adicional de 26 h e escreve os RED e mutantes
 - **RED de agrupamento.** Dois pares promovidos com entradas em datas civis distintas e o mesmo dia no mapa. O primeiro tem 120 min todos noturnos e 60 min suprimidos. O segundo tem 120 min todos diurnos e zero suprimido. Cobrar uma linha no dia do juiz com **3 h** de HE100 total e feriado, das quais **2 h** noturnas. `ponto/services/dia_pago.py:126–132,149–156`, `ponto/motor_calculo_v2.py:753–785`.
 - **Mutantes propostos.** Restaurar o trabalhado bruto nas duas HE100 totais deve cair nos três RED existentes. Restaurar só o split cheio deve cair no plantão iniciado às 22h, com **26 h** de HE100 noturna em vez de **25 h**. Chamar a porta par a par deve cair no RED de agrupamento, com **1 h** noturna em vez de **2 h**. Agrupar por data civil deve cair na chave da linha desse mesmo RED. Execução dos mutantes [não verificado]. `ponto/calculador/alimentacao.py:360–384`, `ponto/services/dia_pago.py:149–156`, `ponto/tests/test_feriado_um_juiz_porta.py:350–357,611–632`.
 
-## 28/11 14:49 · sessao 1b673b01adf2 · - · - · origem=Ronald (tmux)
-
-A partição efetivamente consumida pelo mensal está em `app/ponto/services/fechamento.py:995–1021`. Outubro escolhe o vínculo via `escala_vigente` e novembro usa o contexto do período ou do turno. Para g2, observe a rubrica comum retornada, `eh_feriado=True` e `feriado_vira_folga=False` no vínculo efetivo. A recusa vigente é um marcador adicional para g3, inclusive quando o dia já pertence a g1 ou g2. `app/ponto/calculador/regras.py:371–453`, `app/ponto/models.py:1265–1288`, `app/ponto/motor_calculo_v2.py:1511–1532`.
-
-O gancho `coletar_furos` recebe a apuração já derivada no caminho de leitura. O cálculo diário canônico pode ser reaproveitado em memória interceptando as duas operações finais de persistência de `DiaPago`. Comparar os deltas diários completos permite apontar movimentos adicionais dentro de um dia que também recebeu g1 ou g2. `app/ponto/services/fechamento.py:1152–1173`, `app/ponto/services/fechamento.py:1237–1273`, `app/ponto/services/dia_pago.py:344–373`.
-
-O método-base está em `app/ponto/motor_calculo_v2.py:1536–1602` e o acréscimo vai após a linha 1584. O prefixo do blob local é `891199180`, correspondente ao anexo. O launcher seleciona `juliani` e realiza manutenção de credencial e trilha próprias. A execução e os resultados na sombra estão [nao verificado]. `bin/sonda_leitura.sh:115–143`, `bin/sonda_leitura.sh:235–251`.
-
-_8952 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8953 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
