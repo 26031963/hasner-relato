@@ -382,9 +382,13 @@ CODEX (PISTA, 31/10; funde GPT6-CODEX-SO-LEITURA, CODE-CHAMA-CODEX, CODEX-PADRAO
      [--sonda <script.py>] [--anexo <arq>]... <hash> <pergunta> <resposta>` com CODEX_OBRA e CODEX_PAPEL
      (leitura|censo|verificador|sonda|construtor) obrigatorios. Dado de prod so por `--sonda` (envelope unico
      `bin/sonda_leitura.sh`, saida raspada antes do Codex; CODEX-SONDA-LEITURA no CORTES.md). A via pelo chat (Ronald) le a
-     resposta por `bin/gerar_codex_estado.py`. UMA escrita permitida, e so ela: o papel construtor abaixo, SO codigo -- teste e RED so o opus escreve
-     (aval CCM-OPCAO-A 27/11, que tira a antiga escrita (i) "teste RED de lote"; arquivo de teste no diff = rc 3 pelo caminho, `#G:p_teste`:
-     o que o runner descobre ou le como teste -- modulo `test*.py` em qualquer pasta, tudo sob `tests/`, `app/core/testes_em_quarentena.txt`). PROIBIDO: outro sandbox,
+     resposta por `bin/gerar_codex_estado.py`. UMA escrita permitida, e so ela: o papel construtor abaixo -- codigo de producao (app/, motor, models.py)
+     E teste/RED pelo rito RED-CERTO (aval CODEX-FAZ-TUDO-2811-1735, que substitui a CCM-OPCAO-A 27/11: a sessao confere o motivo certo
+     do RED + o mutante da regra, o opus VERIFICADOR, sem teto, aprova, a sessao grava). Fica SO com o opus: `bin/`, hooks e kernel do Code
+     (`.claude/`, CLAUDE.md) e migration (mao unica); mao unica de dinheiro/exportada segue com opus verificador final. O VIVO AINDA NAO
+     MUDOU: ate o instrumento CODEX-FAZ-TUDO-WRAPPER (raia INSTRUMENTO) pousar, a guarda do wrapper recusa teste no diff (rc 3, `#G:p_teste`:
+     o que o runner descobre ou le como teste -- modulo `test*.py` em qualquer pasta, tudo sob `tests/`, `app/core/testes_em_quarentena.txt`)
+     e models/motor/juizes/crons, e esses seguem com o opus. PROIBIDO: outro sandbox,
      `-C` na arvore viva, chamada sem wrapper, `--dangerously*`, Codex escrevendo codigo de producao FORA do papel construtor,
      mexer em config do Code, cron novo.
      CONSTRUTOR (L-126, CODEX-CONSTRUTOR-NEGOCIO): copia propria `--construtor ~/wt-codex-<obra>-NNNNNN`, escrita so em
@@ -405,10 +409,11 @@ CODEX (PISTA, 31/10; funde GPT6-CODEX-SO-LEITURA, CODE-CHAMA-CODEX, CODEX-PADRAO
   2. DESPACHO. Todo aval, laudo ou BO e DECOMPOSTO antes de qualquer trabalho, 1 linha no RELATO:
      `DESPACHO <id>: a,b -> Codex | c -> sonnet | d -> opus`. CODEX (primeiro, sempre) = leitura de codigo, rastrear classe,
      censo pela regra, quem-mais-le, autopsia de escritor/leitor, contra-exemplo, sonda de prod (contagem, censo de frota,
-     caso de colab, conferencia de laudo), pre-verificacao de diff, leitura de LOG, casos RED DESCRITOS (o teste quem escreve e o opus) e briefs. Codex construtor e o
-     PADRAO para todo app/ que bin/codex_pergunta.sh permite; o OPUS (modelo da sessao) constroi SO o que o wrapper proibe
-     (codex_pergunta.sh::_INVENTARIO_PY: models, migrations, motor, core/juizes.py, crons.py, bin/, e arquivo de teste (CCM-OPCAO-A: Codex constroi SO codigo; teste e RED so o opus; o teste abre o opus so sem codigo do Codex na mesma linha `ARQUIVOS:`) -- tags da lista PROIBIDOS do
-     `_INVENTARIO_PY`, `bin/disjuntor.py::OPUS_CONSTROI_TAGS`) e, fora disso, so verifica e carimba (a leitura final). SONNET em
+     caso de colab, conferencia de laudo), pre-verificacao de diff, leitura de LOG, casos RED (descritos; e escritos pelo construtor, CODEX-FAZ-TUDO-2811-1735) e briefs. Codex construtor e o
+     PADRAO para todo app/ que bin/codex_pergunta.sh permite -- codigo e teste/RED (rito RED-CERTO) --; o OPUS (modelo da sessao) constroi SO `bin/`, hooks, kernel do Code e
+     migration, e, fora disso, so verifica e carimba (a leitura final). Ate o CODEX-FAZ-TUDO-WRAPPER pousar, vale a guarda viva
+     (codex_pergunta.sh::_INVENTARIO_PY: models, migrations, motor, core/juizes.py, crons.py, bin/, e arquivo de teste -- tags da lista PROIBIDOS do
+     `_INVENTARIO_PY`, `bin/disjuntor.py::OPUS_CONSTROI_TAGS`): o que ela recusa ao Codex o opus constroi, e o teste abre o opus so sem codigo do Codex na mesma linha `ARQUIVOS:`. SONNET em
      subagente SO para leitura, censo ou sonda com rc LIMITE (75) ou falha do Codex: `model: sonnet`, `PAPEL: <papel>`, a
      obra no pedido e a linha `DESPACHO <obra>: ... -> sonnet` citando rc 75 ou falha do Codex no RELATO; espera em
      subagente nunca. Sessao principal nao faz sonda, DIFF de leitura nem contagem inline. Construtor que acha divergencia
