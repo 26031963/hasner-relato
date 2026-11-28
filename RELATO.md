@@ -11034,6 +11034,12 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**28/11 19:27:46 disjuntor (NEGOU B1)** -- agente ad945077de7c9b986 -- Bash -- alvo sha1:b8c0ffc3da (123 car., na trilha privada)
+
+**28/11 19:26:46 disjuntor (NEGOU B1)** -- agente ad945077de7c9b986 -- ToolSearch -- alvo sha1:da39a3ee5e (0 car., na trilha privada)
+
+**28/11 19:26:34 disjuntor (NEGOU B1)** -- agente ad945077de7c9b986 -- Bash -- alvo sha1:961ceed97b (322 car., na trilha privada)
+
 **28/11 19:13:15 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:b76e68dc63 (52 car., na trilha privada)
 
 **28/11 18:03:31 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:c89b86d73c (1417 car., na trilha privada)
@@ -15601,6 +15607,11 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 19:15 colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO c8/diff/m9_cura.rc (19:15) rc 0: comp 09 move -10,05 h de HE100 feriado em 10 colabs (diff_m9.txt) -> PAREI ! FERIADO-COMP09-GUARDADA no topo; m10/m11 em curso
 - 19:19 superado DESLIGADO-PORTA-DO-CHAMADO c7/r.rc (19:19) rc 143: aval DESLIGADO-PARA-O-CODEX-2811-1925 -- opus c6 ja encerrado (07665d518, nenhum agente/auxiliar vivo); Codex c7 interrompido, parcial em logs/DESLIGADO-PORTA-DO-CHAMADO/c7/parcial_codex_interrompido.diff, copia limpa no 07665d518, onde parou em logs/DESLIGADO-PORTA-DO-CHAMADO/entrega.md; retoma pelo Codex construtor apos o pouso da WRAPPER, 0059 com o opus
 - 19:20 colhido E4D-CONTRATO-ROTA-B c4/inteira/g.rc (19:19) rc 0: CERTIFICA sha=da1beefa7 Found=18439 podados=3 Ran=18436 rc=0 oom=0 (cert.out); mao_unica = mao dupla (13 caminhos); opus final lancado (kernel api/views.py) com os 2 descartes de RELATO 18:49 anexos, laudo em logs/E4D-CONTRATO-ROTA-B/c4/opus/laudo.md
+- 19:25 DESPACHO CODEX-FAZ-TUDO-WRAPPER-2: aval WRAPPER-2-CODEX-ESCREVE-BIN-2811-1930 registrado (BACKLOG OBRAS, PROMPTS); abre logo apos o pouso da WRAPPER c1 (c1 em voo intocada): construcao bin/ -> opus (a guarda viva ainda recusa bin/ ao Codex), pre-verificador Codex, opus final
+- 19:26 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3/mut.rc (19:26) rc 0: etapa interna do opus construtor c3 (mutantes do rc_sem_colher.py), entrega dele pendente; colhido WRAPPER c1 (handback): cura em wt-wrapper-faz-tudo-183929 SEM commit (5 arquivos, RED antes rc 1/56 FALHA, test_codex_pergunta rc 0 96 mutantes, agente_no_modelo rc 0, disjuntor rc 0); n_vagas sem rc; agente retomado para fechar (n_vagas, pasta de selos, 2 comentarios orfaos bin/suite.sh:272 bin/selo_proporcao.py:125, commit, entrega.md)
+- 19:27 colhido E4D-CONTRATO-ROTA-B c4 opus final: REPROVADO (logs/E4D-CONTRATO-ROTA-B/c4/opus/laudo.md): 3 bloqueantes -- cura sem RED (RespostaParaTela, com_recibo, filtro dos 2 contratos, contexto HTMX, 2 ordens de deploy; git grep em tests/ = 0), LEI-AKITA dos commits c1-c3 com RED falso/ausente, mutante so da inversao de texto; 7 de fila; descartes da triagem procedem. Mao dupla: B3 nao segura merge, mas sem RED nao pousa (LEI-AKITA 5). Volta ao 5(a); postmortem Codex censo lancado (c4/postmortem)
+- 19:27 DESPACHO E4D-CONTRATO-ROTA-B c5: REDs dos 6 sitios + mutante da leitura pela composta -> Codex construtor logo apos o pouso da WRAPPER c1 (a guarda viva ainda recusa teste ao Codex; teto de opus construtor ocupado por ACORDA e WRAPPER) | classificacao da reprovacao -> Codex censo | fila do laudo -> BACKLOG no marco
+- 19:27 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3/raias_viva_copia.rc (19:27) rc 1: etapa interna do opus construtor c3, entrega pendente
 - 13:4x NOTA O30-F3-CONSTRUIR: raia wt-o30f3-pouso2-133746 = main 2ec537701 + merge --no-ff ac4ad27ce (fe5335be7, merge limpo; delecao declarada test_anexar_documento.py, c14 L-111); ERRO-BOBO levado as 2 linhas uteis do topo (o B3 so le la); inteira pre-opus lancada (logs/O30-F3-CONSTRUIR/pouso2/suite.rc); depois opus final (mao unica).
 - 02:18 MOTIVO-AGENTE CODIGO-DOMINIO-VALIDO opus-final (PAPEL verificar, leitura final da mao unica folha/: o opus final nao e papel do Codex, CODEX item 5c) -> logs/CODIGO-DOMINIO-VALIDO/c1/opus/opus.md
 - 01:51 CODIGO-DOMINIO-VALIDO inteira pre-opus na pista em paralelo ao ver1: job 1128015101_f0d213df sha f0d213df9 -> logs/CODIGO-DOMINIO-VALIDO/c1/inteira/i.rc (achado procedente do ver1 = volta nova e cancela este job).
