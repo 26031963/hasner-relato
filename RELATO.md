@@ -1,6 +1,4 @@
 
-PAREI: arquivo-em-comum-OBRA-PRONTA-ACORDA x RC-SEM-PROXIMA | espera Ronald -- (16:44, aval PUXA-ACORDA-2811-1645) o nucleo da obra e bin/rc_sem_colher.py + bin/tests/test_rc_sem_colher.sh (dossie logs/CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA/DOSSIE/r.md sec.5), os MESMOS dois arquivos de wt-rc-sem-proxima-092448 (5 commits c1..c4b bd4f156cb, nao pousados), PAUSADA por FILA-ENXUTA-v2-2711-1455 com saida = aval dele (logs/RC-SEM-PROXIMA/pausado); construir do main diverge do mesmo leitor (RAIAS item 1: UM por vez). Mais: o disjuntor recusou o construtor sem brief de CENSO, e o dossie deixa 3 perguntas de corte (sec.5: id+passo por raia; relogio dos 600 s; vinculo rc->agente opus). Opcoes: (a) despausar RC-SEM-PROXIMA e pousa-la antes; (b) OBRA-PRONTA-ACORDA nasce SOBRE bd4f156cb; (c) nasce do main e RC-SEM-PROXIMA rebaseia depois. Recomendo (b). A raia instrumento segue PISTA3-CHROMIUM-SAI. wt criada 16:43 removida sem uso.
-
 ERRO-BOBO O30-F3-CONSTRUIR: aval Ronald RESPOSTAS-2811-1335 item (5) (13:35, liberacao explicita dele, transcrita; logs/AVAIS-1515/respostas_2811_1335.txt) -- achado D e mao dupla (anexo, dinheiro 0); pousa com o C curado e o D vira linha de fila; sem varredor novo agora (CONTRATO-DE-INSTRUMENTO).
 
 
@@ -11023,6 +11021,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**28/11 16:54:44 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:719a275297 (458 car., na trilha privada)
+
 **28/11 16:43:28 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:c2b412a9ad (51 car., na trilha privada)
 
 **28/11 16:39:27 disjuntor (NEGOU B1)** -- agente a976bd7e62a4c1324 -- Bash -- alvo sha1:b5bfdd68f7 (341 car., na trilha privada)
@@ -15434,6 +15434,8 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 16:53 colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO c7/inteira2/g.rc (16:52 rc 0): lido -- pista3 job 1128164009_aef5514c: Ran 18366 OK (skipped=43, expected failures=44), 0 FAIL/ERROR
 - 16:53 colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO c7/inteira2/cert.rc (16:52 rc 0): lido -- CERTIFICA sha=aef5514cd0b9 Found=18369 podados=3 Ran=18366 rc=0 oom=0 = inteira VERDE certificada (1a das 2 condicoes do aval RESPOSTAS-2811-1535 (2)); proximo: verificador final opus + DIFF de frota comp 11
 - 16:54 NOTA FERIADO-SEM-LIMITE-DO-SUPRIMIDO c7: DIFF de frota comp 11 (bloqueante 1 do opus c6) lancado na SOMBRA pela sonda da c2 (c7/diff/sondaA2.py, mesma pergunta F/G/P, porta recalcular_fechamento_mes somente_leitura): pai=main ed5c5a1f2 x cura=aef5514cd (certificada), snap /home/ronald/snap-feriado-c7-165335; app/ do main nao mudou desde a base da raia (git diff merge-base..main -- app vazio fora de docs), o DIFF mede a cura inteira que pousa; pid em c7/diff/roda.out; depois: verificador final opus com o DIFF
+- 16:56 NOTA RESPONDIDA por ACORDA-SOBRE-RC-2811-1655 (16:5x): opcao (b) -- era PAREI arquivo-em-comum-OBRA-PRONTA-ACORDA x RC-SEM-PROXIMA | espera Ronald -- (16:44, aval PUXA-ACORDA-2811-1645) o nucleo da obra e bin/rc_sem_colher.py + bin/tests/test_rc_sem_colher.sh (dossie logs/CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA/DOSSIE/r.md sec.5), os MESMOS dois arquivos de wt-rc-sem-proxima-092448 (5 commits c1..c4b bd4f156cb, nao pousados), PAUSADA por FILA-ENXUTA-v2-2711-1455 c
+- 16:56 PUXADA CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA -> opus construtor (raia INSTRUMENTO, aval ACORDA-SOBRE-RC-2811-1655): copia /home/ronald/wt-acorda-sobre-rc-165542 = main 802b7c0fc + cherry-pick c1..c4b da RC-SEM-PROXIMA (cmp == bd4f156cb nos 2 arquivos; main nao tocou neles desde 59600163c); brief logs/CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA/brief_c1.md (## CENSO de resumo/censo_r.md, perguntas de lei 0, as 3 da sec.5 = o como); RC-SEM-PROXIMA despausada (linha DESPAUSADA em logs/RC-SEM-PROXIMA/pausado), absorvida como fatia com a triagem ver4 (c5/pedido.md). Entrega em logs/CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA/c1/entrega.md.
 - 13:4x NOTA O30-F3-CONSTRUIR: raia wt-o30f3-pouso2-133746 = main 2ec537701 + merge --no-ff ac4ad27ce (fe5335be7, merge limpo; delecao declarada test_anexar_documento.py, c14 L-111); ERRO-BOBO levado as 2 linhas uteis do topo (o B3 so le la); inteira pre-opus lancada (logs/O30-F3-CONSTRUIR/pouso2/suite.rc); depois opus final (mao unica).
 - 02:18 MOTIVO-AGENTE CODIGO-DOMINIO-VALIDO opus-final (PAPEL verificar, leitura final da mao unica folha/: o opus final nao e papel do Codex, CODEX item 5c) -> logs/CODIGO-DOMINIO-VALIDO/c1/opus/opus.md
 - 01:51 CODIGO-DOMINIO-VALIDO inteira pre-opus na pista em paralelo ao ver1: job 1128015101_f0d213df sha f0d213df9 -> logs/CODIGO-DOMINIO-VALIDO/c1/inteira/i.rc (achado procedente do ver1 = volta nova e cancela este job).
