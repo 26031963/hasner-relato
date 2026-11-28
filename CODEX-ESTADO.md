@@ -1,7 +1,11 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/11/2026 20:30** · publicado em **28/11/2026 20:35** (UTC-3)
+> Ultima resposta processada: **28/11/2026 20:41** · publicado em **28/11/2026 20:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/11 20:41 · sessao 57ad7c1d7f96 · CODEX-FAZ-TUDO-WRAPPER · verificador · origem=Code
+
+[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
 
 ## 28/11 20:30 · sessao b35bc04cb695 · FDS-FERIAS-COM-BATIDA-PORTA · verificador · origem=Code
 
@@ -530,21 +534,4 @@ BLOQUEIA
 - `PORTAS_POR_MOTIVO` concentra os destinos e rótulos causais. Botões e drawer chamam `portas_da_linha`; `o_que_segura` usa a mesma rota, mas escolhe a frase pela presença do descritor bruto, enquanto o drawer olha os links resolvidos. O template também acrescenta “da tarefa” conforme haja qualquer destino na linha, embora `dias_sem_porta` seja sempre da tarefa. `app/folha/fora_da_folha.py:172-210,349-350,414-417` `app/folha/retrato_folha.py:1156-1165,1197-1199` `app/colaboradores/views.py:1004-1017` `app/templates/folha/_retrato_o_que_fazer.html:46`
 - O controle `furo_espelho` com dono `admin`, sem destino e sem ação mantém **Validar no fio** e `DESTRAVA['admin']`. O leitor de retrato OS6c ainda aceita destino antigo de ausência por motivo e tela, sem provar que aquela ausência era a parcial sem período. A ausência de `empresa` em retrato anterior à c4 deixa o Quadro de rubricas indisponível até relavra. `app/folha/retrato_folha.py:992-995,1043-1047,1080-1092,1127-1161,1197-1199,1356-1357` `app/folha/tests/test_retrato_portas_ferias_com_batida.py:88-96`
 
-## 28/11 19:49 · sessao 7613bb88e1cc · - · - · origem=Ronald (tmux)
-
-BLOQUEIA
-
-**BLOQUEANTE**
-
-- O DP padrão vê **Editar o dia da agenda**, mas recebe 403. O drawer exige `ver_cadastro` e `ver_folha`, publica todas as portas, e o editor exige `editar_agenda`, ausente na semeadura do DP. `app/colaboradores/views.py:934–946,997–1007,2475–2477` `app/colaboradores/mixins.py:363–370` `app/docs/LEIS-UI.md:39–47`
-- Com permissão, o editor grava `AgendaDia` e `AgendaBloco` em rascunho. O protesto com vínculo indica falta de definição de escala ou folga. O próprio modelo declara a agenda informativa e restrita à escala flexível. Após adicionar ou remover bloco, o script retira o modal do drawer e reinsere no `body`, abaixo do backdrop na ordem de empilhamento declarada. `app/ponto/supra_juiz.py:246–250,350–372` `app/escala/services/agenda.py:11–22` `app/escala/models.py:1410–1422` `app/templates/colaboradores/partials/agenda_edit_dia.html:7–9,187–190,209–233` `app/templates/core/_drawer_generico.html:2–3`
-- A porta C5 checa `ver_escala`, enquanto a semeadura e o catálogo têm `ver_escalas`. O juiz de ação compara o codename exato. A rota abre uma lista sem pessoa ou data e a lista cobre somente a competência atual e anterior até ontem. `app/escala/views.py:519–525` `app/colaboradores/mixins.py:322–331,355–374` `app/core/views_usuarios.py:128` `app/folha/retrato_folha.py:1041–1042` `app/escala/services/cadastro_realidade.py:139–143,163–170`
-- O GET da seção de férias chama o escritor existente, que pode gravar `status` e `dias_direito`. `app/ferias/views.py:832–861` `app/ferias/models.py:152–158` `app/ferias/services.py:367–399`
-
-**FILA**
-
-- URLs e parâmetros conferidos. Férias recebe `cid` e lista todos os períodos. Ausência recebe `aid`, com `ver_ausencias` para abrir e `editar_ausencias` para salvar. Agenda recebe `cid` e data ISO. SaaS separa esquemas, e os três destinos usam PK sem escopo de empresa declarado na view. O drawer restringe a lavra às empresas ativas e fora do diagnóstico no esquema, sem consultar empresas do ator. Usuário e configuração efetiva de produção [nao verificado]. `app/ferias/urls.py:14` `app/ferias/views.py:832–861` `app/ponto/urls.py:72` `app/ponto/views.py:2094–2106,2835–2847` `app/colaboradores/urls.py:19` `app/colaboradores/views.py:997–1007,2475–2486` `app/colaboradores/queries.py:78–87` `app/config/settings/saas.py:34–45,67–74,83–95`
-- Calendário causal usa `modo=custom` com o início e o fim iguais ao turno publicado. O link antigo de `resolver_dia` manda `dia` sem modo e a view abre o mês. `app/folha/retrato_folha.py:1034–1038,1115–1120` `app/colaboradores/services/calendario.py:188–197,210–241`
-- O trecho alterado usa `{% comment %}` nos comentários multilinha. Execução em navegador [nao verificado]. `app/templates/folha/_retrato_o_que_fazer.html:1–24,67–68`
-
-_8998 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8999 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
