@@ -1,4 +1,6 @@
 
+PAREI: arquivo-em-comum-OBRA-PRONTA-ACORDA x RC-SEM-PROXIMA | espera Ronald -- (16:44, aval PUXA-ACORDA-2811-1645) o nucleo da obra e bin/rc_sem_colher.py + bin/tests/test_rc_sem_colher.sh (dossie logs/CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA/DOSSIE/r.md sec.5), os MESMOS dois arquivos de wt-rc-sem-proxima-092448 (5 commits c1..c4b bd4f156cb, nao pousados), PAUSADA por FILA-ENXUTA-v2-2711-1455 com saida = aval dele (logs/RC-SEM-PROXIMA/pausado); construir do main diverge do mesmo leitor (RAIAS item 1: UM por vez). Mais: o disjuntor recusou o construtor sem brief de CENSO, e o dossie deixa 3 perguntas de corte (sec.5: id+passo por raia; relogio dos 600 s; vinculo rc->agente opus). Opcoes: (a) despausar RC-SEM-PROXIMA e pousa-la antes; (b) OBRA-PRONTA-ACORDA nasce SOBRE bd4f156cb; (c) nasce do main e RC-SEM-PROXIMA rebaseia depois. Recomendo (b). A raia instrumento segue PISTA3-CHROMIUM-SAI. wt criada 16:43 removida sem uso.
+
 ERRO-BOBO O30-F3-CONSTRUIR: aval Ronald RESPOSTAS-2811-1335 item (5) (13:35, liberacao explicita dele, transcrita; logs/AVAIS-1515/respostas_2811_1335.txt) -- achado D e mao dupla (anexo, dinheiro 0); pousa com o C curado e o D vira linha de fila; sem varredor novo agora (CONTRATO-DE-INSTRUMENTO).
 
 
@@ -11021,6 +11023,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**28/11 16:43:28 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:c2b412a9ad (51 car., na trilha privada)
+
 **28/11 16:39:27 disjuntor (NEGOU B1)** -- agente a976bd7e62a4c1324 -- Bash -- alvo sha1:b5bfdd68f7 (341 car., na trilha privada)
 
 **28/11 14:48:22 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:03cb5e7e4a (45 car., na trilha privada)
@@ -15422,6 +15426,10 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 16:29 colhido C7-TELA-ADMIN-ENCERRA c2/inteira3/g.rc (16:25 rc 0): lido -- cert.rc 0 CERTIFICA de3ba88bc; mesmo assim c2 NAO pousa (ver1 BLOQUEIA 3, linha acima); vale so como base verde da c3
 - 16:29 NOTA ROTA-PISTA3-2811-1625: bin/suite.sh::_rota_pista so troca o host pista->pista3 nos 6 ssh (diff conferido: nenhuma linha de logica/estimativa); selo bin/tests/test_suite_rota_pista.sh RED com o ssh falso que so casava 'pista' (pede_sem_id e foto_avisada_na_limpa por OUTRA razao), ajustado SO o host do ssh falso (linha 42) -> rc 0 com todos os mutantes acusados; test_suite_sh.sh rc 0; CLAUDE.md sec.3 'VAI A PISTA 2' -> PISTA3. PISTA3-NA-ESTEIRA fica so com o que sobrar (pista_certifica.sh intocado)
 - 16:39 colhido E4C-F5-INSTANTE canario/a5/inteira2/g.rc (16:38 rc 1): lido -- pista3 Ran 18339 FAILED (failures=1) SO o smoke core.tests.test_smoke_clique_feriado_vira_trabalho::test_MORDE_gatilho_ausente ('Chromium encerrou' 2x); P1 curado (vocabulario passou); cert.rc 1; pela ORDEM-VIVA-2811-1400 (A) refeita na pista 2: inteira2p2 job 1128163912_09dc7235, julga la
+- 16:40 colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO c7/redcerto2/m5.rc (16:39 rc 1): lido -- mutante m5 (par que perde minuto devolve a noturna do N cru) MORTO: FAILED 2 (ContaDaDobraTest C7 com suprimido + test_RED_par_26h_split_nao_supera_he100) -- guarda de 1560 morde; wt-feriado-c7-m5-162423 removida
+- 16:40 NOTA FERIADO c7: opus a976bd7e62a4c1324 entregou (handback): raia HEAD aef5514cd (amend so do padrao= da msg sobre 477c26714, tree 3997c1e176 igual, conferida); inteira 1128162237_477c2671 SUPERADA (sha nao e o que pousa) -> cancelada; inteira2 sobre aef5514cd job 1128164009_aef5514c na pista3. Itens da entrega para o verificador final: (a) lei N>T com S>0 segue com teto (1500 x 1620 sem teto); (b) NoturnaDaDobraCheiaPeloCaminhoRealTest nao morde mutante (efetivo==cru) -- caracterizacao; (c) helper novo noturna_no_trabalhado no motor; (d) fila herdada do opus c6 (porta_export.py:570-576, dia_pago.py:150-152, K1, getattr fechamento.py:1004)
+- 16:40 superado FERIADO-SEM-LIMITE-DO-SUPRIMIDO c7/inteira/g.rc (16:40 rc 137): lido -- job 1128162237_477c2671 cancelado por mim (sha 477c26714 nao e o que pousa); vale a inteira2 1128164009_aef5514c
+- 16:45 DESPACHO PISTA3-CHROMIUM-SAI: dossie (mapa do lancador, causas de exit 0, comandos de medida na pista3) -> Codex leitura (logs/PISTA3-CHROMIUM-SAI/DOSSIE/q.md, trechos de 5 runs: 4 pista3 + 1 pista 2 f4pouso 1128093006, que tambem caiu -- a linha do BACKLOG dizia que passa na pista 2) | raia instrumento puxada pelo PAREI da OBRA-PRONTA-ACORDA (arquivo em comum com RC-SEM-PROXIMA pausada)
 - 13:4x NOTA O30-F3-CONSTRUIR: raia wt-o30f3-pouso2-133746 = main 2ec537701 + merge --no-ff ac4ad27ce (fe5335be7, merge limpo; delecao declarada test_anexar_documento.py, c14 L-111); ERRO-BOBO levado as 2 linhas uteis do topo (o B3 so le la); inteira pre-opus lancada (logs/O30-F3-CONSTRUIR/pouso2/suite.rc); depois opus final (mao unica).
 - 02:18 MOTIVO-AGENTE CODIGO-DOMINIO-VALIDO opus-final (PAPEL verificar, leitura final da mao unica folha/: o opus final nao e papel do Codex, CODEX item 5c) -> logs/CODIGO-DOMINIO-VALIDO/c1/opus/opus.md
 - 01:51 CODIGO-DOMINIO-VALIDO inteira pre-opus na pista em paralelo ao ver1: job 1128015101_f0d213df sha f0d213df9 -> logs/CODIGO-DOMINIO-VALIDO/c1/inteira/i.rc (achado procedente do ver1 = volta nova e cancela este job).
