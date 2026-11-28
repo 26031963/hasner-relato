@@ -1,7 +1,262 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/11/2026 19:08** · publicado em **28/11/2026 19:08** (UTC-3)
+> Ultima resposta processada: **28/11/2026 19:12** · publicado em **28/11/2026 19:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/11 19:12 · sessao 93d5f6932c81 · INVENTARIO-PELA-REGRA · sonda · origem=Code
+
+**Classe (10) — VIVA SEM DONO.** A sonda mostra 3 PKs em `U−G` e 4 em `G−U`. O backlog registra a divergência para inventário e atribui a rechecagem à raia de leitura. A O48 cobre o universo das telas e a migração dos leitores. A atribuição de uma obra para corrigir esta divergência específica fica **[não verificado]**. [BACKLOG.md:2233](/home/ronald/codex_ws/a81d2b790ab3e21683c4be23b5d021822cde8075/app/docs/BACKLOG.md:2233) · `BACKLOG.md:2225`, `BACKLOG.md:1468`.
+
+| Conjunto | PKs | Classificação causal |
+|---|---|---|
+| `U−G` | `1067`, `1068`, `1069` | **Ausência de chamada de escrita que os incluísse ou falha antes de concluir a gravação — [não verificado] para cada PK.** Os três ativos entram em `U` mesmo com admissão após 20/11, pois o predicado ignora a admissão. Uma chamada pode restringir os PKs, o modo leitura monta um objeto sem gravá-lo e uma exceção pode deixar a linha ausente. `fechamento.py:493–507`, `:619–629`, `:927–931`, `:948–973`, `:1180–1198`, `:1333–1351`. |
+| `G−U` | `929`, `939`, `951`, `997` | **Estoque anterior à exclusão é compatível com o código. A ordem entre gravação e exclusão é [não verificado] para cada PK.** As quatro demissões antecedem 21/10. Com o cadastro observado, o escritor atual os exclui do recálculo e deixa as linhas existentes no banco. O `aberto` da sonda é status, e os horários de criação e atualização estão em campos separados que ela não exibiu. `fechamento.py:493–507`, `:619–629`, `:685–689`, `:969–973`, `:1180–1198`, `ponto/models.py:398–410`, `:478–479`. |
+
+No ramo gravado, `classificar_export` busca os fechamentos por empresa, mês e ano. Assim, recebe os quatro de `G−U` e, pelas datas da sonda, classifica-os como `fora` por `rescisao_modulo_proprio`. `export.py:54–60`, `:864–869`, `:894–896`, `:947–952`.
+
+## 28/11 19:11 · sessao dbf9ac486b2a · DESLIGADO-PORTA-DO-CHAMADO · verificador · origem=Code
+
+BLOQUEIA
+
+A LU-12 já foi decidida e a c6 ainda deixa reabrir disputa de desligado. A mesma condição recusa indevidamente a reabertura da disputa própria no cartão misto de cadastro ativo. Há também uma inversão de travas entre vínculo e desligamento, e confirmei em memória mutantes que passam pelo C12 e pelo B5. `app/docs/CORTES.md:546`, `app/chamados/services/acoes_disputa.py:315`, `app/colaboradores/services/vinculo.py:214`, `app/colaboradores/services/desligamento.py:101`, `app/chamados/tests/e4b_c12_ast.py:233`, `app/chamados/tests/test_desligado_c6_portas.py:189`.
+
+## 1. Mudança de contrato e todos os chamadores de `criar()`
+
+O `ValueError` de urgência inválida agora vem antes da consulta ao cadastro, da absolvição da célula e do veto da régua. Pela ordem anterior no diff fornecido, as três recusas podiam devolver `None` com trilha antes de validar urgência. Isso também muda o caso de **cadastro ativo** com urgência inválida e célula que absolve ou régua que veta. O veto da régua, por si, continua devolvendo `None`. Já o alegado veto **do motor por módulo** é inalcançável na implementação concreta para módulo textual. `_evento_nascimento` só produz `EMITIR` ou `REGISTRAR`, e o motor aceita ambos no estado nascente. Um módulo mal tipado que não tenha `.strip()` pode levantar `AttributeError` antes da trava. `app/chamados/models.py:1172`, `app/chamados/models.py:1198`, `app/chamados/models.py:1206`, `app/chamados/models.py:1222`, `app/chamados/models.py:1226`, `app/chamados/catalogo/natureza.py:36`, `app/chamados/catalogo/motor.py:130`.
+
+Encontrei **18 sítios de produção**, incluindo os aliases e os dois kernels. A tabela mostra o que cada sítio faria **se recebesse** o novo `ValueError`. Nos fluxos de produção encontrados, 14 sítios passam literal válido ou usam o default, e os outros quatro recebem urgência normalizada ou produzida pelo juiz do turno. A fronteira de `abrir_chamado_local` normaliza, embora o serviço aceite e encaminhe o argumento cru se for chamado diretamente. `app/chamados/models.py:68`, `app/chamados/juizes.py:2647`, `app/chamados/juizes.py:2692`, `app/chamados/views.py:187`, `app/chamados/services/abertura.py:57`, `app/chamados/services/abertura.py:147`, `app/api/views.py:2174`, `app/ponto/turnos.py:3301`.
+
+| Chamador | Urgência e destino da exceção |
+|---|---|
+| `app/colaboradores/services/vinculo.py:405` | `normal`. Sai do executor atômico e a view a trata como erro de negócio. `None` já vira um `ValueError` específico do aceite. `app/colaboradores/services/vinculo.py:169`, `app/colaboradores/services/vinculo.py:387`, `app/colaboradores/views.py:451`, `app/core/erros.py:71`. |
+| `app/colaboradores/views.py:2041` | `normal`. Propaga. A resposta de erro ali trata `None`. `app/colaboradores/views.py:2049`. |
+| `app/colaboradores/views.py:2431` | `normal`. Propaga para fora do `atomic` da agenda, que desfaz o ato. O 403 é para `None`. `app/colaboradores/views.py:2426`, `app/colaboradores/views.py:2443`. |
+| `app/ponto/management/commands/processar_alertas_avancados.py:121` | `urgente` ou `emergencia` pelo juiz. Propaga e abortaria o comando. `None` pula o colaborador. O `except` posterior cobre a montagem do fio. `app/ponto/turnos.py:3301`, `app/ponto/management/commands/processar_alertas_avancados.py:141`, `app/ponto/management/commands/processar_alertas_avancados.py:147`. |
+| `app/ponto/utils.py:40` | `urgente`. Propaga do helper, e a triagem captura no `except` existente. `app/ponto/utils.py:58`, `app/ponto/services/triagem_batida.py:82`. |
+| `app/ponto/utils.py:106` | `normal`. Propaga do helper, e o detector captura e põe o erro em `_erro_ferias`. `app/ponto/utils.py:130`, `app/chamados/detector_anomalias.py:114`. |
+| `app/api/views.py:2189` | Normalizada na borda. Propaga. O 403 é para `None`. `app/api/views.py:2174`, `app/api/views.py:2202`. |
+| `app/chamados/services/regularizacao_ext.py:237` | Default `normal`. Sai do `atomic`, antes da criação do lote e itens. A saída prevista para recusa é `None`. `app/chamados/services/regularizacao_ext.py:236`, `app/chamados/services/regularizacao_ext.py:247`, `app/chamados/views_regularizacao.py:53`. |
+| `app/chamados/services/abertura.py:47` | Argumento cru no serviço, normalizado pelo chamador web encontrado. Propaga antes de push ou GLPI. `None` é tratado pelo serviço e pela view. `app/chamados/services/abertura.py:57`, `app/chamados/services/abertura.py:66`, `app/chamados/views.py:187`, `app/chamados/views.py:205`, `app/chamados/views.py:217`. |
+| `app/chamados/services/abertura.py:178` | Coagida no serviço, além da normalização na view. Uma exceção hipotética sai do `atomic`. `None` é tratado separadamente. `app/chamados/services/abertura.py:147`, `app/chamados/services/abertura.py:159`, `app/chamados/services/abertura.py:200`, `app/chamados/views.py:136`. |
+| `app/api/views.py:720` | `normal`. Ignora o retorno, propaga a exceção. `app/api/views.py:740`, `app/api/views.py:748`. |
+| `app/api/views_core.py:714` | `normal`. Ignora o retorno, propaga a exceção. `app/api/views_core.py:734`, `app/api/views_core.py:742`. |
+| `app/ponto/views.py:310` | `urgente`. Propaga. `None` impede o push. `app/ponto/views.py:322`. |
+| `app/ponto/services/geofence.py:361` | `normal`. O `except` existente registra a falha e segue o tratamento best-effort. `app/ponto/services/geofence.py:397`. |
+| `app/ponto/services/triagem_batida.py:107` | `urgente`. Ignora o retorno, propaga a exceção. `app/ponto/services/triagem_batida.py:107`. |
+| `app/ponto/services/triagem_batida.py:336` | `urgente`. O `except` existente registra a falha e usa mensagem neutra. `app/ponto/services/triagem_batida.py:383`. |
+| `app/ponto/services/triagem_batida.py:462` | `urgente`. Propaga. `None` impede preencher `chamado_pk`. `app/ponto/services/triagem_batida.py:488`. |
+| `app/ponto/services/justificativa.py:411` | `normal`. O `except` existente devolve `False` e mensagem depois de sair do bloco que gravou a rejeição. `app/ponto/services/justificativa.py:393`, `app/ponto/services/justificativa.py:407`, `app/ponto/services/justificativa.py:447`. |
+
+Duas correções à lista da entrega. `detectar_ausencias` chama `abrir()`. O 19º sítio de `criar()` é o smoke, que se recusa a operar fora de banco com nome de teste e contabiliza a exceção por caso. Ocorrência do novo `ValueError` em produção [nao verificado]. `app/ponto/management/commands/detectar_ausencias.py:191`, `app/chamados/management/commands/smoke_chamados.py:31`, `app/chamados/management/commands/smoke_chamados.py:124`, `app/chamados/management/commands/smoke_chamados.py:143`.
+
+## 2. Guardas, atomicidade e ordem de trava
+
+- **Dentro de `criar()`, a ordem é correta.** Motor e choices são guardas puras. Depois delas, `criar()` adquire C, usa o `situacao` devolvido pelo próprio `SELECT FOR UPDATE` e mantém a trava até o fim da transação que contém o chamado e o evento. O desligamento efetivo toma a mesma trava antes de reler e escrever. `app/chamados/models.py:1198`, `app/chamados/models.py:1209`, `app/chamados/models.py:1236`, `app/chamados/models.py:3133`, `app/colaboradores/services/desligamento.py:89`, `app/colaboradores/services/desligamento.py:101`.
+- **`savepoint=False` preserva o contrato C20-JUIZ-3.** A falha do INSERT do outbox marca para rollback a transação à qual `criar()` aderiu. A guarda pura, fora desse bloco, pode ser capturada pelo chamador dentro de seu próprio `atomic` sem marcá-lo por si só. Se a exceção escapar do `atomic` do chamador, aquele bloco desfaz o ato. A trilha de auditoria usa savepoint próprio e é best-effort. Os dois testes C20 distinguem o rollback conjunto e a marca de rollback no chamador. `app/chamados/models.py:1209`, `app/ponto/portas/celula.py:981`, `app/core/observ.py:136`, `app/core/observ.py:145`, `app/chamados/tests/test_c20_juiz3_outbox.py:118`, `app/chamados/tests/test_c20_juiz3_outbox.py:131`.
+- **A ordem global falha no chamador do aceite.** `executar_vinculo` mantém aberto o `atomic`, dá `UPDATE` na escala anterior e depois passa por `criar()`, que pede C. O desligamento segura C e tenta o `UPDATE` da mesma escala. Isso permite o ciclo **escala → C / C → escala** quando os dois atos atingem o mesmo vínculo ativo anterior. A aquisição de C em `criar()` já constava no lado anterior do diff de 832510fb2. Deadlock observado em produção [nao verificado]. `app/colaboradores/services/vinculo.py:169`, `app/colaboradores/services/vinculo.py:214`, `app/colaboradores/services/vinculo.py:387`, `app/colaboradores/services/vinculo.py:405`, `app/colaboradores/services/vinculo.py:644`, `app/colaboradores/services/vinculo.py:858`, `app/colaboradores/services/desligamento.py:101`, `app/colaboradores/services/desligamento.py:168`, `app/chamados/models.py:1210`.
+
+## 3. As três linhas `lei:`
+
+| Linha da entrega | Veredito |
+|---|---|
+| **Item 2, LU-12 com pai vivo de desligado** | **Defeito.** O corte é explícito: só o chamado pode reabrir. A condição pula `ch.reabrir()` para desligado com pai vivo e chega a `d_fec.reabrir_admin()` e `abrir_conversa()`. Para pai terminal, uma reabertura humana assinada bem-sucedida também chega a esses dois atos. `app/docs/CORTES.md:546`, `app/docs/PROMPTS.md:3240`, `app/chamados/services/acoes_disputa.py:303`, `app/chamados/services/acoes_disputa.py:315`, `app/chamados/services/acoes_disputa.py:323`, `app/chamados/models.py:1515`. |
+| **Item 3, mesma LU-12** | **Defeito e cobertura faltante.** O desenho já tem a via de reabrir somente o chamado com motivo próprio e tem a exclusão explícita das perguntas encerradas por desligamento na ressuscitação. A ação administrativa de disputa ainda contraria esse corte, e B1 deixa expressamente o desligado fora. Há outro efeito no ramo de recusa por irmão vivo: o `False` do desligado pode conservar migração e nota, pois o rollback interno é condicionado ao cadastro ativo. `app/chamados/views_arquivar.py:69`, `app/chamados/views_arquivar.py:84`, `app/chamados/models.py:1681`, `app/chamados/tests/test_desligado_c6_portas.py:3`, `app/chamados/services/acoes_disputa.py:318`, `app/chamados/models.py:1604`, `app/chamados/models.py:1615`. |
+| **Lei #3, cadastro ativo com pai vivo** | **Regressão da cura frente ao R1.** A saída que o desenho existente sustenta é **reabrir só a disputa fechada própria, mantendo o estado do pai vivo**. `JUIZES.md` atribui ao motor a transição do chamado e ao fio a eleição de disputa. `LEIS.md` exige ler a autoridade e usar a porta de escrita. O motor veta a transição `REABRIR` **do pai vivo**. A eleição e o R1 dizem qual disputa o POST reabre, pela porta existente. A c5/c6 transforma a recusa da transição do pai em recusa da disputa. `app/docs/JUIZES.md:37`, `app/docs/JUIZES.md:43`, `app/docs/LEIS.md:60`, `app/docs/LEIS.md:65`, `app/chamados/catalogo/motor.py:113`, `app/chamados/services/fio.py:160`, `app/chamados/services/fio.py:349`, `app/chamados/services/acoes_disputa.py:315`. |
+
+Os dois controles esperam efeitos diferentes da **mesma** regra. O de `:152` espera reabrir a fechada própria e conservar aberta a de outro container. O de `:192` espera reabrir a fechada mais recente e conservar a outra fechada. A mensagem “a porta reabriu outra” é o texto do assert e, sozinha, não prova que outra disputa reabriu. O `RELATO` ainda registra que o pouso espera a questão (3). Um corte posterior que substitua o R1 está [nao verificado]. `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:148`, `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:152`, `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:187`, `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:192`, `app/docs/RELATO.md:49`.
+
+## 4. REDs e classes de reprovação
+
+O quadro abaixo distingue a mordida que o código do teste demonstra da execução Django relatada em `redcerto.md`. Os resultados de banco na base revertida, no verde e nos lotes de mutantes são os do anexo [nao verificado]. Executei somente as verificações estáticas e os casos AST em memória. [nao verificado]
+
+| RED | O que efetivamente morde |
+|---|---|
+| **A1** | Cadastro lido antes de outro desligamento. O oráculo exige preservar situação, data, motivo e um único evento de vínculo. O anexo atribui a morte a `sem_releitura`. `app/colaboradores/tests/test_desligado_c6_executor.py:65`, `app/colaboradores/tests/test_desligado_c6_executor.py:81`, `app/chamados/tests/desligado_porta_do_chamado_mutantes.py:75`. |
+| **A2 / A2b** | A2 pega reagendamento e contagem indevida da recusa. A2b, com **só** o motivo alterado, pega a comparação restrita à data. O controle intacto é positivo. `app/colaboradores/tests/test_desligado_c6_executor.py:104`, `app/colaboradores/tests/test_desligado_c6_executor.py:113`, `app/colaboradores/tests/test_desligado_c6_executor.py:119`, `app/chamados/tests/desligado_porta_do_chamado_mutantes.py:79`. |
+| **A3 / A3b** | A3 é RED do **toast**. Pelo anexo, o cadastro já agendava na base. A3b isola a injeção de `hoje` no re-julgamento e mata a releitura do relógio, mas passa na base segundo o anexo. O repasse na CLI está visível no código, sem caso discriminante no teste congelado. `app/colaboradores/tests/test_desligado_c6_executor.py:137`, `app/colaboradores/tests/test_desligado_c6_executor.py:150`, `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:51`, `app/chamados/tests/desligado_porta_do_chamado_mutantes.py:92`. |
+| **B1** | Mede a ausência de migração e nota após recusa por irmão vivo, para **ativo**. `app/chamados/tests/test_desligado_c6_portas.py:83`, `app/chamados/tests/test_desligado_c6_portas.py:87`, `app/chamados/tests/desligado_porta_do_chamado_mutantes.py:100`. |
+| **B2** | Passa pela porta de desligamento, exige a via gravada e distingue encerramento de fato registrado, com resposta preservada no histórico. O mutante registrado ataca o leitor do histórico. `app/chamados/tests/test_desligado_c6_portas.py:99`, `app/chamados/tests/test_desligado_c6_portas.py:109`, `app/chamados/tests/desligado_porta_do_chamado_mutantes.py:104`. |
+| **B3** | Cobre os três JSONs não-dict e a autoria quando a FK é nula. O primeiro oráculo detecta a própria exceção indevida, e o segundo usa assinatura montada na fixture. `app/chamados/tests/test_desligado_c6_portas.py:116`, `app/chamados/tests/test_desligado_c6_portas.py:125`, `app/chamados/tests/test_desligado_c6_portas.py:135`, `app/chamados/tests/desligado_porta_do_chamado_mutantes.py:108`. |
+| **B4** | Reprova reutilizar lote sem chamado e conserva o controle de clique duplo com chamado. `app/chamados/tests/test_desligado_c6_portas.py:142`, `app/chamados/tests/test_desligado_c6_portas.py:150`, `app/chamados/tests/desligado_porta_do_chamado_mutantes.py:118`. |
+| **B5** | Pega `em_disputa = True` e lista sem condicional. **Sobreviveu em memória** com `[] if em_disputa else motivos_anomalia` e com `[] if em_disputa else []` nos dois kernels. O teste checa o nome da condição e permite qualquer valor nos ramos. O mutante entregue só troca `api/views.py`. O contrato de paridade pode flagrar divergência entre kernels, e permite o mesmo erro espelhado. `app/chamados/tests/test_desligado_c6_portas.py:171`, `app/chamados/tests/test_desligado_c6_portas.py:184`, `app/chamados/tests/desligado_porta_do_chamado_mutantes.py:122`, `app/api/tests/test_contract_paridade_kernels.py:25`. |
+| **C12** | Os cinco testes AST passaram na cópia. A duplicata em linha distinta é acusada. **Duas chamadas na mesma linha** de `analisar()` passaram porque o `set` colapsa ocorrências com a mesma `lineno`. Remover a chamada também passou porque o censo só visita chaves encontradas, embora declare contagem 1. `app/chamados/models.py:913`, `app/chamados/tests/e4b_c12_ast.py:104`, `app/chamados/tests/e4b_c12_ast.py:233`, `app/chamados/tests/test_desligado_c6_c12.py:50`. |
+| **Corrida de `criar()`** | A costura agora para depois da aquisição de C e antes de `criar()` interpretar `situacao`. O teste limita a espera a três segundos e não comprova que o desligamento chegou à trava enquanto B a segurava. Tirar a chamada usada como costura pode derrubar o teste por timeout, sem atingir o assert da invariante. Mordida isolada de concorrência [nao verificado]. `app/chamados/models.py:1210`, `app/chamados/tests/test_desligado_porta_do_chamado.py:595`, `app/chamados/tests/test_desligado_porta_do_chamado.py:628`, `app/chamados/tests/test_desligado_porta_do_chamado.py:638`. |
+
+Além da ordem de trava, dos selos e da LU-12 acima, conferi as demais classes pedidas.
+
+- **Segundo juiz e derivação paralela.** `criar()` delega ao juiz registrado de desligado e aos juízes já existentes de dia, célula e veto. Fora do delta, `julgar_vinculo` ainda responde sobre desligado pela situação crua. A CLI também filtra a situação em SQL, mas revalida pela autoridade antes de efetivar. A cascata recompõe e carimba perguntas de disputa **aberta** antes de chamar `DisputaSupervisao.fechar`, que já monta o universo e executa o carimbo, o silêncio e a trilha. A disputa já fechada é o caso residual que `fechar()` deixa fora. `app/core/juizes.py:283`, `app/chamados/models.py:1359`, `app/chamados/models.py:1253`, `app/chamados/models.py:1277`, `app/chamados/models.py:1408`, `app/colaboradores/services/vinculo.py:91`, `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:38`, `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:51`, `app/colaboradores/services/desligamento.py:232`, `app/colaboradores/services/desligamento.py:250`, `app/chamados/models.py:2218`, `app/chamados/models.py:2241`, `app/chamados/models.py:2310`.
+- **Segundo escritor.** O `--reverter` do passivo restaura `status_local`, estado da disputa, carimbos, destino e dia por `QuerySet.update`, fora das portas. A pós-imagem protege contra sobrescrever mudanças posteriores, mas `ultima_decisao_id` é só controle e a reversão deixa o ato `SILENCIO` do apply. É a classe já registrada na reprovação da c3. O passivo também classifica assinatura anterior à efetivação e depois exclui **todos** os I5f, embora o corte de Q1 mande o anterior para a cascata. `app/chamados/management/commands/reparar_passivo_desligamento.py:28`, `app/chamados/management/commands/reparar_passivo_desligamento.py:80`, `app/chamados/management/commands/reparar_passivo_desligamento.py:112`, `app/chamados/management/commands/reparar_passivo_desligamento.py:239`, `app/colaboradores/services/desligamento.py:240`, `app/docs/RELATO.md:15125`, `app/docs/PROMPTS.md:3240`.
+- **Relógio e `except`/fallback.** View e CLI leem o dia na borda e o repassam ao juiz e ao executor. O re-julgamento sob trava e o fechamento dos vínculos usam esse `hoje`. O juiz ainda aceita a chamada sem `hoje` e lê `localdate()` por dentro, a forma apontada na L-128. Nos fluxos produtivos de desligamento encontrados, ele recebe o dia. O `now()` do executor carimba a auditoria. No delta produtivo fornecido, 832510fb2 antecipa o `raise` existente, sem acrescentar `except` ou fallback. `app/colaboradores/views.py:1482`, `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:37`, `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:55`, `app/colaboradores/services/desligamento.py:47`, `app/colaboradores/services/desligamento.py:110`, `app/colaboradores/services/desligamento.py:168`, `app/colaboradores/services/desligamento.py:171`, `app/docs/PLANO-PADROES.md:101`, `app/chamados/models.py:1198`.
+- **Cobertura da porta que B5 lê.** Os kernels usam o mesmo retorno, mas `_abrir_ou_agregar_disputa` consegue atualizar e devolver uma disputa já aberta antes de chegar à porta de nascimento que veta desligado. Com uma disputa aberta residual, esse caminho ainda pode gerar perguntas. É um caminho estático sem prova de ocorrência em produção [nao verificado]. `app/api/views.py:768`, `app/api/views_core.py:762`, `app/chamados/services/disputa_emissao.py:539`, `app/chamados/services/disputa_emissao.py:579`, `app/chamados/services/disputa_emissao.py:582`, `app/chamados/services/disputa_emissao.py:700`.
+
+## 5. Quem escr
+
+[truncado em 20000 de 31085 caracteres]
+
+## 28/11 19:10 · sessao 03d39fbb2a79 · INVENTARIO-PELA-REGRA · leitura · origem=Code
+
+## Classe (10) · seção 4 · J.A, competência 11
+
+**VIVA -- precisa sonda.** O inventário registra **3 colaboradores no universo sem `FechamentoMensal` e 4 com gravado fora do universo**. A identidade, a causa e a contagem no estado atual ficam [nao verificado]. `app/docs/BACKLOG.md:2232`
+
+| ID | Seção | Estado | Nascente hoje | Constatação |
+|---|---:|---|---|---|
+| (10) | 4 | VIVA -- precisa sonda | `app/ponto/services/fechamento.py:444,490–507,619–629,970–973,1174–1197` | `universo_da_competencia` define o conjunto por empresa, situação e início da janela de demissão, e `recalcular_fechamento_mes` parte desse conjunto, cria a linha com `get_or_create` e persiste os valores por `save` ou `update`. |
+
+**Mesmo universo de partida, sim.** O escritor e as duas telas do DP chamam `universo_da_competencia`. O escritor pode reduzir a chamada por IDs e pela guarda de exportadas, reverter a gravação por falha de lavra e continuar após erro por colaborador. O laço só percorre o conjunto selecionado, de modo que uma linha gravada pode sobreviver à saída do colaborador desse conjunto. O leitor padrão de `classificar_export` consulta o estoque gravado por empresa e competência. `app/ponto/views.py:1106–1111,1141–1142` · `app/ponto/services/fechamento.py:619–629,685,1274–1278,1333–1345,1748–1759` · `app/folha/export.py:864–869`
+
+**Obra dona da divergência 3/4** [nao verificado]. `INVENTARIO-CLASSES-ACHADOS-1720` é registro. O48 pôs a função de universo em uso nas duas telas e o item que previa aposentar a linha gravada foi marcado como **SUPERADO** por `COMPETENCIA-PAGA`. `app/docs/BACKLOG.md:2232,1468,3046`
+
+1. Na mesma sombra em leitura, levantar `U = universo_da_competencia(11, 2026, 2)` e `G = IDs com FechamentoMensal gravado para empresa 2, mês 11, ano 2026`. `app/ponto/services/fechamento.py:490–507` · `app/folha/export.py:864–869`
+2. Em `U − G`, listar `colNN`, escopo da chamada, guarda aplicável e resultado da derivação em leitura, distinguindo ausência de chamada e falha de cálculo quando houver evidência. `app/ponto/services/fechamento.py:619–629,948–967,1333–1351`
+3. Em `G − U`, listar `colNN`, situação, demissão, início da janela e carimbos da linha, distinguindo estoque anterior à exclusão e gravação posterior quando a trilha permitir. `app/ponto/services/fechamento.py:490–507,1180–1198,1225–1226`
+
+## 1. Classes vermelhas
+
+A referência é o código presente na cópia identificada no pedido como `b6d241013b7732dff73329fc65d5021a91d39722`. A conferência do hash e do histórico por Git e o conteúdo atual dos quatro módulos `test_inventario_*` ficam [nao verificado]. Os IDs e expectativas da bateria vêm do anexo.
+
+| ID | Seção | Estado e obra dona | Nascente hoje | Constatação |
+|---|---:|---|---|---|
+| ESC-12 | 1 | VIVA COM DONO · `FDS-C6-ESC12-SAIDA-NA-PAUSA`, **ABERTA** · `app/docs/BACKLOG.md:2216` | `app/ponto/turnos.py:1229–1236,1356–1376` | Sem marcos de pausa no DNA, o pareador pode usar a pausa do template e absorver a saída. |
+| AUS-03 | 1 | VIVA COM DONO · `FDS-C7-AUS03-ATESTADO-EM-FOLGA`, **ABERTA** · `app/docs/BACKLOG.md:2217` | `app/escala/utils.py:1248–1265` | A cobertura de atestado ainda pode converter a folga em `ausencia`. |
+| AUS-05 | 1 | VIVA COM DONO · `INVENTARIO-PELA-REGRA`, **ABERTA**, instrumento C5 · `app/docs/BACKLOG.md:2224` | `app/ponto/services/dia_pago.py:153–158,354–355` · `app/ponto/services/dia_decidido.py:354–363` | A asserção do anexo lê `furo_apurado`, e a lista de dias em aberto também recebe turno aberto e saída órfã. |
+| CMP-02 | 1 | VIVA COM DONO · `INVENTARIO-PELA-REGRA`, **ABERTA**, instrumento C5 · `app/docs/BACKLOG.md:2224` | `app/core/feriados.py:50–66,124–132,159–167` | Sem município no posto do vínculo, o feriado municipal fica fora do conjunto que alimenta o cálculo. |
+| CMP-03 | 1 | VIVA COM DONO · `INVENTARIO-PELA-REGRA`, **ABERTA**, instrumento C5 · `app/docs/BACKLOG.md:2224` | `app/core/feriados.py:50–66,159–167` · `app/ponto/services/fechamento.py:713–714,801–806` | A massa descrita na T2 deixa o feriado municipal de fora antes do cálculo da compensação. |
+| CMP-04 | 1 | VIVA COM DONO · `INVENTARIO-PELA-REGRA`, **ABERTA**, instrumento C5 · `app/docs/BACKLOG.md:2224` | `app/core/feriados.py:50–66,159–167` · `app/ponto/services/fechamento.py:801–806` | Sem UF no posto do vínculo, o feriado estadual fica fora da entrada do motor que julga o DSR. |
+| CMP-12 | 1 | VIVA COM DONO · `INVENTARIO-PELA-REGRA`, **ABERTA**, gabarito C5 · `app/docs/BACKLOG.md:2224` | `app/folha/export.py:54–60,795–808,947–952` | A demissão até o fim da janela sai do TXT mensal por H12, e a expectativa de elegibilidade e 1.200 minutos continua sendo uma questão do gabarito. |
+| CMP-13 | 1 | VIVA -- precisa sonda · parcela de janeiro no gabarito C5, `INVENTARIO-PELA-REGRA`, **ABERTA** · `app/docs/BACKLOG.md:2224` | `app/ponto/janelas.py:10–21,50–57` · `app/folha/export.py:795–817,947–952` | Com corte 21 e demissão em 21/12, H12 explica a exclusão em janeiro, e a causa dos 400 ausentes em dezembro fica [nao verificado]. |
+| CMP-14 | 1 | VIVA SEM DONO · DSR, registro · `app/docs/BACKLOG.md:2233` | `app/ponto/motor_calculo_v2.py:2699–2718,2742–2743,3587–3603` | Uma semana parcial sem faltas obrigatórias pode somar DSR sem checar se o repouso caiu após o desligamento, e a parcela TXT aparece na seção 5. |
+| FOL-14 | 1 | VIVA SEM DONO · `app/docs/PROMPTS.md:3172` | `app/folha/views.py:276–307` · `app/core/respostas.py:63–66` · `app/ponto/services/fechamento.py:603–612,1197` | A reemissão vazia retorna antes de registrar vigência, e o recálculo genérico da exportada avisa no logger sem criar a Pauta DP com os dois números. |
+
+**Sonda CMP-13, dezembro**
+
+1. Recuperar na massa original a empresa, o corte, a data integral da demissão e o fechamento usado em dezembro. `app/ponto/janelas.py:10–21,36–57` · `app/folha/export.py:864–869`
+2. Ler `classificar_export` e registrar se o colaborador entra, com o motivo se sair. `app/folha/export.py:844–869,947–952`
+3. Se entrar, comparar o evento de 400 com o valor calculado, o mapa de rubricas e as linhas montadas em memória. `app/folha/export.py:793–825`
+
+O caminho atual de feriado usa o juiz do turno na partição. O ponto do **suprimido na dobra** continua em `FERIADO-SEM-LIMITE-DO-SUPRIMIDO`, registrada e em fila de pouso no BACKLOG. A causa dada para os conjuntos vazios de CMP-02/03/04 é anterior à partição. A presença de suprimido nesses três casos fica [nao verificado]. `app/ponto/calculador/regras.py:410–448` · `app/docs/BACKLOG.md:1935,2026` · `app/core/feriados.py:50–66`
+
+## 2. Skips
+
+| ID | Seção | Estado e obra dona | Nascente hoje | Constatação |
+|---|---:|---|---|---|
+| ESC-01 · classificação DSR | 2 | VIVA SEM DONO | `app/escala/utils.py:1851–1853` | O ramo de folga grava `tipo_dia='folga'`. |
+| ESC-01 · 2.640 normais | 2 | VIVA SEM DONO | `app/ponto/motor_calculo_v2.py:213–225,295–300` | A apuração expõe trabalhado agregado e extras, sem parcela exclusiva de normais. |
+| ESC-02 · 660/0/660 normais | 2 | VIVA SEM DONO | `app/ponto/motor_calculo_v2.py:213–225,295–300` | Falta a parcela exclusiva de normais para os três dias. |
+| ESC-03 · 480/660/0 normais | 2 | VIVA SEM DONO | `app/ponto/models.py:325–351` | `DiaPago` guarda o trabalhado agregado. |
+| ESC-04 · 660 normais | 2 | VIVA SEM DONO | `app/ponto/motor_calculo_v2.py:213–225,295–300` | O resultado agrega os minutos trabalhados. |
+| ESC-05 · 240 diurnos de relógio | 2 | VIVA SEM DONO | `app/ponto/motor_calculo_v2.py:213–215` | O período expõe trabalhado total e noturno de relógio, sem o campo diurno. |
+| ESC-06 · 660 normais | 2 | VIVA SEM DONO | `app/ponto/motor_calculo_v2.py:213–225,295–300` | Falta o campo exclusivo de normais. |
+| ESC-07 · zero normais | 2 | VIVA SEM DONO | `app/ponto/motor_calculo_v2.py:213–225,295–300` | Falta o campo que afirmaria o zero de normais. |
+| ESC-10 · 480 normais | 2 | VIVA SEM DONO | `app/ponto/motor_calculo_v2.py:213–225,295–300` | O trabalhado agregado segue sendo a saída da apuração. |
+| ESC-11 · 480 normais | 2 | VIVA SEM DONO | `app/ponto/motor_calculo_v2.py:213–225,295–300` | As parcelas de HE convivem com o total trabalhado, sem normais exclusivas. |
+| ESC-12 · normais e HE100 de DSR | 2 | VIVA SEM DONO | `app/ponto/models.py:325–351` | A lavra tem HE100 e HE100 de feriado, sem distinguir normais e HE100 específica de DSR. |
+| ESC-13 · zero normais | 2 | VIVA SEM DONO | `app/ponto/models.py:325–351` | A linha diária segue sem normais exclusivas. |
+| ESC-15 · 240/210 normais | 2 | VIVA SEM DONO | `app/ponto/motor_calculo_v2.py:213–225,295–300` | A apuração não expõe os dois valores como normais. |
+| AUS-01 · regime horista | 2 | VIVA SEM DONO | `app/escala/models.py:39–43,871–898` | Intermitente-horista é um ciclo próprio, e o vínculo 6×1 não declara regime de remuneração separado. |
+| AUS-01 · duas bases de DSR | 2 | VIVA SEM DONO | `app/ponto/motor_calculo_v2.py:277–279` | O resultado expõe semanas e reflexo, sem minutos de DSR devido e descontado. |
+| AUS-02 · DSR descontado por evento | 2 | VIVA SEM DONO | `app/ponto/models.py:325–351` · `app/ponto/services/dia_pago.py:357–363` | A lavra tem reflexo de DSR no ajuste mensal e segue sem desconto por evento. |
+| AUS-03 · consumo de saldo por atestado | 2 | VIVA SEM DONO | `app/ponto/models.py:749–764` · `app/ferias/models.py:144–150,219–220` | O atestado não carrega consumo de saldo, e a obra da classificação da folga tem outro escopo. `app/docs/BACKLOG.md:2217` |
+| AUS-04 · 450 normais | 2 | VIVA SEM DONO | `app/ponto/models.py:325–351` | `DiaPago` não expõe normais exclusivas. |
+| AUS-05 · DSR descontado por evento | 2 | VIVA SEM DONO | `app/ponto/models.py:325–351` · `app/ponto/services/dia_pago.py:357–363` | Falta o campo diário de desconto de DSR. |
+| AUS-06 · férias, terço e pagamento | 2 | VIVA SEM DONO | `app/ferias/models.py:309–329` · `app/folha/export.py:207–214` | O agendamento guarda datas e dias, e o cálculo das verbas fica no módulo de férias do Domínio. |
+| AUS-08 · 480 normais no retorno | 2 | VIVA SEM DONO | `app/ponto/motor_calculo_v2.py:213–225,295–300` | O retorno segue sem parcela de normais na apuração. |
+| AUS-10 · DSR descontado por evento | 2 | VIVA SEM DONO | `app/ponto/models.py:325–351` · `app/ponto/services/dia_pago.py:357–363` | Falta o desconto de DSR por evento na lavra. |
+| AUS-10 · 480 normais no retorno | 2 | VIVA SEM DONO | `app/ponto/models.py:325–351` | A linha diária do retorno guarda trabalhado agregado. |
+| FOL-01 · 480 normais no TXT | 2 | VIVA SEM DONO | `app/folha/export.py:453–475,811–823` | O emissor não tem evento de normais. |
+| FOL-02 · 480 normais no TXT | 2 | VIVA SEM DONO | `app/folha/export.py:453–475,811–823` | Falta o evento de normais na emissão. |
+| FOL-04 · zero normais no TXT | 2 | VIVA SEM DONO | `app/folha/export.py:453–475,811–817` | O catálogo de eventos não tem normais e o emissor omite valores zero. |
+| FOL-05 · 660 normais no TXT | 2 | VIVA SEM DONO | `app/folha/export.py:453–475,811–823` | O emissor não tem evento de normais. |
+| FOL-06 · regime horista | 2 | VIVA SEM DONO | `app/escala/models.py:39–43,871–898` | O cadastro do vínculo 6×1 não declara esse regime. |
+| FOL-06 · normais e duas bases DSR no TXT | 2 | VIVA SEM DONO | `app/folha/export.py:453–475,811–823` | Faltam a saída das normais e as bases em minutos de DSR devido e descontado. |
+| FOL-07 · regime horista | 2 | VIVA SEM DONO | `app/escala/models.py:39–43,871–898` | O vínculo segue sem indicação de regime horista em 6×1. |
+| FOL-07 · 240 minutos de falta | 2 | VIVA SEM DONO | `app/folha/export.py:215–220,819–823` | O registro 10 leva a contagem de dias e os registros 11 levam as datas. |
+| FOL-08 · regime horista | 2 | VIVA SEM DONO | `app/escala/models.py:39–43,871–898` | O cadastro não distingue o regime nesse vínculo. |
+| FOL-08 · duas bases de DSR no TXT | 2 | VIVA SEM DONO | `app/folha/export.py:467–475,811–823` | A emissão deixa as bases de DSR fora do TXT. |
+| FOL-09 · 450 normais no TXT | 2 | VIVA SEM DONO | `app/folha/export.py:453–475,811–823` | Falta evento de normais. |
+| FOL-10 · 1.410 normais e soma | 2 | VIVA SEM DONO | `app/ponto/models.py:325–351` · `app/folha/export.py:453–475` | A parcela exclusiva falta na lavra e no emissor. |
+| FOL-11 · 480 normais de 21/10 | 2 | VIVA SEM DONO | `app/folha/export.py:453–475,811–823` | O TXT segue sem evento de normais para o dia. |
+| FOL-12 · 660 normais em outubro | 2 | VIVA SEM DONO | `app/folha/export.py:453–475,811–823` | O TXT segue sem evento de normais para a competência. |
+| FOL-14 · 450 → 480 normais no TXT | 2 | VIVA SEM DONO | `app/folha/export.py:453–475,811–823` | Falta o evento de normais nas duas versões. |
+| FOL-14 · antes/depois estruturado | 2 | VIVA SEM DONO | `app/pautas/models.py:83–102` | A Pauta tem âncora e texto, sem campos de valores por rubrica. |
+| CMP-06 · dobra do 12×36 previsto | 2 | VIVA -- precisa sonda | `app/core/regua_cct.py:253–264,473–479` | A dobra depende da cláusula cadastrada e a pergunta segue suspensa até conferir a CCT. `app/docs/RELATO.md:54,14816` |
+| CMP-07 · corte civil e dobra no Natal | 2 | VIVA -- precisa sonda | `app/ponto/motor_calculo_v2.py:941–978` · `app/core/regua_cct.py:473–479` | O par usa o dia de início do turno, e a premissa de dobra pela CCT fica [nao verificado]. |
+| CMP-08 · corte civil e dobra no Ano-Novo | 2 | VIVA -- precisa sonda | `app/ponto/motor_calculo_v2.py:941–978` · `app/core/regua_cct.py:473–479` | A virada mantém o dia do turno, e a incidência da cláusula fica [nao verificado]. |
+| CMP-09 · primeiro DSR do admitido no sábado | 2 | VIVA COM DONO · `INVENTARIO-PELA-REGRA`, **ABERTA**, C4 interrompida · `app/docs/BACKLOG.md:2224` · `app/docs/RELATO.md:14798–14803` | `app/ponto/motor_calculo_v2.py:2708–2718,2742–2768` · `app/folha/export.py:467–475` | O motor conta semanas e reflexo, e o aval recortou o caso de instrumento para fora do TXT. |
+| CMP-10 · DSR do admitido no primeiro dia da competência | 2 | VIVA COM DONO · `INVENTARIO-PELA-REGRA`, **ABERTA**, C4 interrompida · `app/docs/BACKLOG.md:2224` · `app/docs/RELATO.md:14798–14803` | `app/ponto/motor_calculo_v2.py:2708–2718,2742–2768` · `app/folha/export.py:467–475` | A fórmula e o arredondamento pedidos não são uma saída do TXT, e o caso recortado ficou na C4. |
+| CMP-11 · dois DSR ao cruzar o corte | 2 | VIVA COM DONO · `INVENTARIO-PELA-REGRA`, **ABERTA**, C4 interrompida · `app/docs/BACKLOG.md:2224` · `app/docs/RELATO.md:14798–14803` | `app/ponto/motor_calculo_v2.py:2699–2718,2742–2768` · `app/folha/export.py:467–475` | A base, o divisor e o arredondamento dos dois DSR ficaram fora do perímetro do TXT no aval da C4. |
+| CMP-15 · férias e terço cruzando o corte | 2 | MORTA · no perímetro do TXT mensal | `app/folha/export.py:207–214,453–475,811–823` | O emissor enumera eventos de ponto e deixa férias e terço no módulo próprio. |
+
+**Sonda CCT para CMP-06/07/08 e para a cláusula de ESC-14**
+
+1. Identificar a empresa, a praça, o vínculo e a régua aplicada nas datas de início dos plantões e na fatia histórica. `app/core/regua_cct.py:253–264` · `app/ponto/services/fechamento.py:795–807`
+2. Conferir a CCT assinada, a vigência e a cláusula de dobra do 12×36 contra a marca cadastrada. `app/core/models.py:56` · `app/core/regua_cct.py:473–479`
+3. Confrontar o dia atribuído ao par, os minutos classificados como feriado e o evento montado em memória. `app/ponto/motor_calculo_v2.py:941–978` · `app/folha/export.py:434–457,811–817`
+
+## 3. Leis sem caso escrito
+
+| ID | Seção | Estado e obra dona | Nascente hoje | Constatação |
+|---|---:|---|---|---|
+| ESC-08 | 3 | MORTA · lacuna da rubrica na folga comum autorizada com escala certa | `app/ponto/motor_calculo_v2.py:1569–1571,2581–2607` · `app/ponto/calculador/regras.py:371–377` · `app/folha/export.py:458–461` | Há rubrica exclusiva de folga a 100% com escala certa, e a partição manda para trabalhadas quando a escala é incerta. `app/folha/migrations/0008_folga_trabalhada_rubrica_200.py:9–11` |
+| ESC-09 | 3 | VIVA SEM DONO · `INTERJORNADA-ALERTA` está **REGISTRADA**, com escopo de alerta · `app/docs/BACKLOG.md:2050` | `app/ponto/utils.py:141–155` · `app/folha/export.py:453–475` | O corte manda tratar o suprimido como HE50 e o caminho atual segue sem essa apuração. `app/docs/RELATO.md:14798` |
+| ESC-14 | 3 | VIVA COM DONO · `APLICACAO-CONVENCAO-SEM-VIGENCIA`, **ABERTA** · `app/docs/BACKLOG.md:1784` | `app/core/models.py:143–163` · `app/core/regua_cct.py:253–264` · `app/folha/export.py:363–394` | A consulta histórica ainda usa a aplicação atualmente ativa, e a cláusula de dobra depende da sonda CCT. |
+| AUS-09 | 3 | VIVA -- precisa sonda | `app/ponto/catalogo/ausencias.py:93,240–251,267–278` · `app/ponto/services/fechamento.py:759–767,795–807` | A semente do INSS suprime o previsto, e o catálogo ativo pode prevalecer sobre ela. |
+| AUS-11 | 3 | VIVA -- precisa sonda | `app/ponto/models.py:571–582` · `app/ponto/catalogo/ausencias.py:240–251,293–295` · `app/ponto/services/fechamento.py:759–767` | O código oferece `abona`, `desconta` e `suprime`, e os tipos de licença particular efetivamente cadastrados ficam [nao verificado]. |
+| AUS-12 | 3 | MORTA · no perímetro do TXT mensal | `app/folha/export.py:207–214,453–475,811–823` · `app/ponto/catalogo/ausencias.py:288–290` | Dividir o gozo entre janelas não cria rubrica de valor ou de terço no import mensal. |
+| FOL-15 | 3 | VIVA -- precisa sonda | `app/folha/export.py:34–45,266–299,811–817,1073–1080` | O formato implementado é legível na cópia, e a conformidade com o leiaute assinado, inclusive 0025, fica [nao verificado]. `app/docs/PROMPTS.md:3170` |
+
+**Sonda AUS-09 e AUS-11**
+
+1. Ler os códigos ativos de INSS e licença particular e os respectivos efeitos no catálogo efetivo. `app/ponto/models.py:571–582` · `app/ponto/catalogo/ausencias.py:240–251,267–278`
+2. Cruzar ausências aprovadas em amostra pseudonimizada com abono, supressão de previsto e contagem de DSR. `app/ponto/services/fechamento.py:759–767,795–807` · `app/ponto/motor_calculo_v2.py:2708–2718,2742–2743`
+3. Conferir os eventos de falta e as cobranças já existentes nos dias da amostra, em leitura. `app/folha/export.py:179–185,819–823` · `app/chamados/services/tarefa_do_dia.py:821–834`
+
+**Sonda FOL-15**
+
+1. Obter o leiaute assinado do DP com código, unidade, arredondamento, sinal e tratamento de zeros, incluindo 0025. `app/docs/PROMPTS.md:3170`
+2. Confrontar o documento com o formatador e o validador da cópia. `app/folha/export.py:34–45,266–299`
+3. Cruzar a configuração empresa/global e uma amostra anonimizada de TXT já emitido. `app/folha/export.py:811–817,1073–1080`
+
+## 4. REGISTRA-ACHADOS
+
+| ID | Seção | Estado e obra dona | Nascente hoje | Constatação |
+|---|---:|---|---|---|
+| (1) · laranja | 4 | VIVA SEM DONO · registro em `app/docs/BACKLOG.md:2232` | `app/colaboradores/legenda_calendario.py:11` · `app/ponto/services/dia_decidido.py:49–55` | Laranja significa trabalhou na folga no calendário e sinaliza rejeição, dia em aberto ou ausência de turno pareado no dia decidido. |
+| (9) · marca cadastral de exclusão da folha | 4 | VIVA SEM DONO · registro em `app/docs/BACKLOG.md:2232` | `app/colaboradores/models.py:283–325,351–352` · `app/ponto/services/fechamento.py:490–507` · `app/folha/export.py:427–433` | A isenção de ponto tem efeito nos eventos, e o recorte do mensal segue sem marca própria de exclusão de conta operacional. |
+
+O resultado individual para col677, staff e contas de teste fica [nao verificado]. `app/docs/BACKLOG.md:2232`
+
+## 5. Triagem T2
+
+| ID | Seção | Estado e obra dona | Nascente hoje | Constatação |
+|---|---:|---|---|---|
+| AUS-05 · asserção | 5 | VIVA COM DONO · `INVENTARIO-PELA-REGRA`, **ABERTA**, C5 · `app/docs/BACKLOG.md:2224` | `app/ponto/services/dia_pago.py:153–158,354–355` · `app/ponto/services/dia_decidido.py:354–363` | O campo lido no teste é uma das entradas do estado em aberto. |
+| CMP-02 · massa municipal | 5 | VIVA COM DONO · `INVENTARIO-PELA-REGRA`, **ABERTA**, C5 · `app/docs/BACKLOG.md:2224` | `app/core/feriados.py:50–66,159
+
+[truncado em 20000 de 33424 caracteres]
+
+## 28/11 19:09 · sessao d125d517cb5d · - · - · origem=Ronald (tmux)
+
+**BLOQUEIA pelos selos C12 e B5.** Conferi ambos em memória com `python3 -B`, sem Django, banco ou arquivos temporários. A execução dos testes Django e dos lotes descritos nos anexos fica [nao verificado]. [nao verificado]
+
+- **C12.** Os cinco testes da cópia passaram. Acrescentei uma segunda chamada ao escritor na mesma linha de `app/chamados/models.py:913` e o censo retornou `[]`. Apaguei a chamada nominal e também retornou `[]`. O `set` conta linhas distintas e o laço só visita chaves encontradas. O RED da duplicata usa duas linhas, portanto cobre somente esse caso. `app/chamados/tests/e4b_c12_ast.py:104`, `app/chamados/tests/e4b_c12_ast.py:233`, `app/chamados/tests/test_desligado_c6_c12.py:50`.
+- **B5.** O teste passou com `[] if em_disputa else motivos_anomalia` em cada kernel. O selo checa o tipo da expressão e o nome da condição. Também checa a atribuição local e deixa livre o valor de `em_disputa` no JSON. O selo anterior de paridade detecta a inversão unilateral e aceita o mesmo erro aplicado nos dois kernels. Há testes de integração anteriores para a presença de motivos, cuja execução fica [nao verificado]. `app/chamados/tests/test_desligado_c6_portas.py:167`, `app/chamados/tests/test_desligado_c6_portas.py:184`, `app/api/views.py:820`, `app/api/views_core.py:814`, `app/api/tests/test_contract_paridade_kernels.py:25`, `app/api/tests/test_api_bater_ponto.py:157`.
+- **A1/A2/A2b e B1–B4.** Os asserts observam respectivamente a linha relida e a cascata, a data e motivo atualizados com contagem de recusas, a reversão da migração da pergunta e da nota, a via no histórico e preservação da resposta, o tratamento de não-dicionário e o rótulo com FK nula, e o reuso com chamado. As 13 âncoras registradas aparecem uma vez e compilam. Vermelho/verde e morte em Django são os resultados reportados no anexo [nao verificado]. `app/colaboradores/tests/test_desligado_c6_executor.py:66`, `app/colaboradores/tests/test_desligado_c6_executor.py:104`, `app/colaboradores/tests/test_desligado_c6_executor.py:113`, `app/chamados/tests/test_desligado_c6_portas.py:83`, `app/chamados/tests/test_desligado_c6_portas.py:97`, `app/chamados/tests/test_desligado_c6_portas.py:116`, `app/chamados/tests/test_desligado_c6_portas.py:122`, `app/chamados/tests/test_desligado_c6_portas.py:141`, `app/chamados/tests/desligado_porta_do_chamado_mutantes.py:74`.
+- **A3/A3b.** O anexo aponta que A3 já agendava na base e falhava no toast [nao verificado]. A3b distingue o `hoje` injetado durante o rejulgamento e era verde na base segundo o anexo [nao verificado]. B2 passa pelo executor real e B3 de autor escreve uma linha sintética, cobrindo o leitor da assinatura. `app/colaboradores/tests/test_desligado_c6_executor.py:130`, `app/colaboradores/tests/test_desligado_c6_executor.py:149`, `app/chamados/tests/test_desligado_c6_portas.py:101`, `app/chamados/tests/test_desligado_c6_portas.py:125`.
+- **Corrida.** A costura congela B após adquirir C, antes de `criar()` aplicar o predicado sobre a linha retornada. Ela espera três segundos sem confirmar que A chegou a tentar adquirir C. Remover toda a chamada da trava falharia por falta da própria costura. A lista dos 13 mutantes carece de um caso específico da corrida. O C20 já tem os oráculos de rollback do chamado/outbox e da contaminação da transação de fora. `app/chamados/tests/test_desligado_porta_do_chamado.py:593`, `app/chamados/tests/test_desligado_porta_do_chamado.py:624`, `app/chamados/models.py:1209`, `app/chamados/tests/desligado_porta_do_chamado_mutantes.py:74`, `app/chamados/tests/test_c20_juiz3_outbox.py:118`, `app/chamados/tests/test_c20_juiz3_outbox.py:131`.
+- **Guardas.** O motor aceita os dois eventos que `_evento_nascimento` pode gerar. Nenhum texto de módulo provoca o `ValueError` de veto do motor por si. A mudança de precedência de urgência inválida vale inclusive para ativo quando a célula ou a régua teria devolvido `None` pela versão anterior. `app/chamados/models.py:1171`, `app/chamados/catalogo/motor.py:125`, `app/chamados/models.py:1206`.
+- **Relógio e semântica.** Os chamadores produtivos do juiz de desligamento passam `hoje` explicitamente. O fallback dentro do juiz existe e `timezone.now()` no executor carimba `executado_em`. O teste do histórico corrige a leitura de `materializada_em` para a via `desligamento`. O comando `migrar_data_evento_dia_do_turno` ainda interpreta qualquer carimbo como materialização e classifica uma pergunta elegível encerrada sem batida como `sem_fonte`, registrada em `FORA`. Ocorrência em produção [nao verificado]. `app/colaboradores/views.py:1482`, `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:37`, `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:51`, `app/colaboradores/services/desligamento.py:47`, `app/colaboradores/services/desligamento.py:110`, `app/colaboradores/services/desligamento.py:171`, `app/chamados/models.py:3529`, `app/chamados/models.py:4012`, `app/chamados/services/historico.py:115`, `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:65`, `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:147`.
+- **0059.** A cadeia da cópia é `0056 → 0057_decisao_entrada_do_ato → 0058_decisao_entrada_do_ato_historico → 0059_via_desligamento`. Conferi por AST que todos os argumentos e as 18 choices da `AlterField` coincidem com o modelo. Main além do pai citado no anexo, migrations aplicadas e execução de `makemigrations` [nao verificado]. `app/chamados/migrations/0057_decisao_entrada_do_ato.py:11`, `app/chamados/migrations/0058_decisao_entrada_do_ato_historico.py:25`, `app/chamados/migrations/0059_via_desligamento.py:8`, `app/chamados/models.py:2987`, `app/chamados/models.py:3024`.
+
+## 28/11 19:09 · sessao 01a1e48cc493 · - · - · origem=Ronald (tmux)
+
+Censo estático da cópia encontrou 18 chamadas de produção a `ChamadoColaborador.criar()` e um smoke restrito ao banco de teste. A entrega omitiu oito chamadas por alias e incluiu `detectar_ausencias.py:191`, que chama `abrir()`. O motor aceita ambos os eventos que `_evento_nascimento` consegue produzir, inclusive com módulo textual desconhecido. Os 18 caminhos de produção passam urgência válida, inclusive as entradas normalizadas nas bordas. A chamada direta ao serviço `abrir_chamado_local` com urgência inválida propaga `ValueError`. `app/chamados/models.py:68`, `app/chamados/models.py:1172`, `app/chamados/catalogo/motor.py:130`, `app/chamados/services/abertura.py:47`, `app/chamados/views.py:187`, `app/chamados/management/commands/smoke_chamados.py:33`.
+
+Achei uma inversão de travas entre o aceite do vínculo e o desligamento para o mesmo colaborador. O aceite atualiza a escala ativa dentro da transação antes de tomar a trava do colaborador. O desligamento trava o colaborador antes de tentar fechar a mesma escala. O ciclo decorre da ordem do código. Ocorrência em produção [nao verificado]. `app/colaboradores/services/vinculo.py:169`, `app/colaboradores/services/vinculo.py:214`, `app/colaboradores/services/vinculo.py:387`, `app/colaboradores/services/vinculo.py:644`, `app/chamados/models.py:1210`, `app/colaboradores/services/desligamento.py:101`, `app/colaboradores/services/desligamento.py:169`.
+
+Os dois itens LU-12 têm resposta escrita, somente o chamado pode reabrir. A porta atual reabre a própria disputa e cria pergunta para desligado com pai vivo, e também pode chegar a essas escritas após a reabertura de pai terminal. Para o pai vivo de cadastro ativo, o aval 8.2 B e os controles autorizam a reabertura da disputa própria mantendo intacta a máquina do chamado. `app/docs/CORTES.md:546`, `app/chamados/services/acoes_disputa.py:314`, `app/docs/PROMPTS.md:2850`, `app/chamados/services/fio.py:160`, `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:152`, `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:192`, `app/chamados/catalogo/motor.py:113`.
+
+Executei mutações em memória. O C12 devolveu `[]` ao duplicar a chamada autorizada na mesma linha ou ao removê-la. B5 passou nos dois kernels com os ramos de `motivos_disputa` invertidos e com ambos os ramos sempre vazios. `app/chamados/tests/e4b_c12_ast.py:104`, `app/chamados/tests/e4b_c12_ast.py:233`, `app/chamados/models.py:913`, `app/chamados/tests/test_desligado_c6_portas.py:182`, `app/api/views.py:821`, `app/api/views_core.py:815`.
 
 ## 28/11 19:08 · sessao 38de55660647 · - · - · origem=Ronald (tmux)
 
@@ -493,443 +748,4 @@ Entrega em diff local. O commit ficou impedido pela proibição expressa e pela 
 
 Os cinco blobs conferem com o lado novo do `diff.patch`. A cópia não tem metadados Git para confirmar o commit e seu pai. Ancestralidade `e48d95ed5` → `fdbc1f782`, suíte Django, concorrência real, contagem de consultas e efeito em produção [nao verificado].
 
-## 28/11 18:05 · sessao f061f6ef8b29 · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · verificador · origem=Code
-
-**REPROVADO.** Na cópia entregue, o juiz sem flags imprime `RAIAS AUSENTE` e sai com rc `1` antes das três listas. Mesmo com `RAIAS` instalada, o frescor aceita um commit separado e certifica em `HEAD` uma linha que o juiz consome da árvore de trabalho. Também reproduzi um `PAREI` de censo na segunda linha útil que cala a cabeça no vigia sem ser consultado pelo Stop, e uma variante com crase que derruba a chamada. `app/docs/BACKLOG.md:8`, `bin/rc_sem_colher.py:251`, `bin/rc_sem_colher.py:262`, `bin/rc_sem_colher.py:319`, `bin/rc_sem_colher.py:362`, `bin/hook_stop_fila1.py:847`
-
-Os blobs dos dois arquivos conferem com o diff fornecido. Conferi a sintaxe Bash e executei sondas em memória, só em leitura. O selo integral cria fixtures e mutantes em disco, portanto sua execução integral fica [nao verificado]. Histórico do hash, instalação de `RAIAS` na árvore viva, `vercodex` instalado e ocorrências em produção ficam [nao verificado]. `bin/tests/test_rc_sem_colher.sh:62`, `bin/tests/test_rc_sem_colher.sh:69`, `bin/tests/test_rc_sem_colher.sh:570`
-
-### 1. Procedentes da triagem
-
-| Item | Veredito |
-|---|---|
-| 1. Censo sem prova | **Curado no literal, parcial na integração.** `_parei_nomeia` exige `prova == ''` e ID exato. Depois, extrai o ID da linha anterior à normalização feita pela prova. Essa segunda leitura quebra no caso de crase e espaço descrito abaixo. `bin/rc_sem_colher.py:258`, `bin/hook_stop_fila1.py:822` |
-| 2. Topo inteiro | **Curado para o histórico da cópia.** `_pareis_do_topo` chama `H._topo` sobre o texto em memória. As linhas históricas 45, 89 e 113 ficam fora. `ociosas` consulta a faixa e as duas linhas da janela, enquanto o Stop usa a primeira para decidir a parada. `bin/rc_sem_colher.py:251`, `bin/rc_sem_colher.py:304`, `bin/hook_stop_fila1.py:847`, `app/docs/RELATO.md:45`, `app/docs/RELATO.md:89`, `app/docs/RELATO.md:113` |
-| 3. JSON antes da meta | **Curado para a troca reproduzida.** `_lease_viva` toma meta, chama `_jsons_da_obra`, sonda o flock e fecha a meta no `finally`. Ainda há uma janela de atribuição errada se o novo titular abortar antes de publicar, descrita no item 3. `bin/rc_sem_colher.py:269`, `bin/rc_sem_colher.py:281`, `bin/codex_pergunta.sh:418`, `bin/codex_pergunta.sh:555` |
-| 4. Bytecode vacuamente verde | **Curado.** A flag vem antes dos imports locais. O caso exige rc `3`, a linha de ociosidade e ausência de `__pycache__`. O mutante que sai antes dos imports perde rc e linha. `bin/rc_sem_colher.py:79`, `bin/tests/test_rc_sem_colher.sh:506`, `bin/tests/test_rc_sem_colher.sh:653` |
-| 5. Relógio sem mordida | **Curado para a regressão em `ociosas`.** `main` lê `time.time()` uma vez e passa o mesmo instante às três listas. O novo caso combina idade exata de 601 s com exclusão aos 600 s. O mutante antigo ligado ao resumo ainda pode passar com um relógio errado. `bin/rc_sem_colher.py:371`, `bin/tests/test_rc_sem_colher.sh:425`, `bin/tests/test_rc_sem_colher.sh:473`, `bin/tests/test_rc_sem_colher.sh:644`, `bin/tests/test_rc_sem_colher.sh:664` |
-| 6. Textos | **Parcial.** A chamada sem flags está corrigida no docstring e no `OK` do selo. O topo do docstring limita as ocorrências à grade, mas a descrição da função e o `OK` ainda usam a formulação ampla sobre ocorrências reais. O comentário do teste ainda diz que censo cala sem mencionar a prova. `bin/rc_sem_colher.py:4`, `bin/rc_sem_colher.py:20`, `bin/rc_sem_colher.py:159`, `bin/rc_sem_colher.py:173`, `bin/tests/test_rc_sem_colher.sh:51`, `bin/tests/test_rc_sem_colher.sh:668` |
-
-### 2. Mesmo recorte, decisões diferentes
-
-- **Strip e crases.** Os dois passam por `_util_do_topo`, que faz `strip()` seguido de `lstrip('`')`. A prova de censo volta a fazer `strip().strip('`')`. Um literal entre crases, sem espaço depois da crase inicial, cai na janela por causa da crase final e pode ser provado pelos dois na primeira posição. Com um espaço entre a crase inicial e `PAREI:`, o Stop deixa de chamar a prova. O vigia chama a prova, ela pode devolver `''`, e o `.group(1)` sobre a linha com espaço inicial levanta `AttributeError`. Reproduzi com a prova de produtor controlada em memória. `bin/hook_stop_fila1.py:478`, `bin/hook_stop_fila1.py:544`, `bin/hook_stop_fila1.py:826`, `bin/hook_stop_fila1.py:858`, `bin/rc_sem_colher.py:262`
-- **Faixa e janela.** `lei: anterior` na primeira linha útil, seguida de `PAREI: censo-OB-A | espera Codex` com produtor provado, cala `OB-A` no vigia. O Stop consulta a faixa e a primeira linha útil, então ignora esse censo na segunda. No sentido inverso, um censo provado de `OB-B` na faixa pode liberar o Stop sem calar a cabeça `OB-A`, como exige a restrição à própria obra. Há ainda uma borda compartilhada no recorte. Se antes de `# RELATO` só houver faixa, `_topo` pula o título e pode entregar um `PAREI` histórico logo abaixo como primeira linha útil. Reproduzi os dois recortes em memória. `bin/hook_stop_fila1.py:516`, `bin/hook_stop_fila1.py:847`, `bin/rc_sem_colher.py:251`, `bin/rc_sem_colher.py:264`, `bin/rc_sem_colher.py:310`
-- **PAREI comum.** O Stop examina a primeira linha, exige `!`, exclui CLEAR, COTA e SONDA, e procura o ID do item em curso na linha toda. O vigia aceita uma parada sem `!`, veta `RESPONDIDA por` e corta no separador exato ` | `. A distinção entre parada da obra e devolução do turno explica parte da diferença. Há falso silêncio demonstrável: `PAREI: OUTRA |espera Ronald sobre OB-A` cala `OB-A`, pois o separador sem espaço deixa a menção no trecho julgado como trava. No outro sentido, `PAREI: ! OUTRA | espera Ronald sobre OB-A` satisfaz `_parei_do_em_curso` com `OB-A` em curso, enquanto o vigia lista `OB-A`. `CLAUDE.md:276`, `bin/hook_stop_fila1.py:1550`, `bin/hook_stop_fila1.py:1577`, `bin/hook_stop_fila1.py:1613`, `bin/rc_sem_colher.py:265`
-
-### 3. Ordem de trava e admissão
-
-- **Entrada normal: meta → vaga.** O wrapper segura a meta antes de lançar o titular, que tenta as vagas. Na autorização e no fecho, o wrapper pode pedir meta enquanto o titular já segura vaga. O vigia usa `LOCK_NB` na vaga e fecha a sondagem antes de soltar meta, então esse cruzamento não cria um ciclo de espera nem um `SEM_VAGA` falso pela entrada protegida. Uma invocação direta do titular ignora essa serialização. `bin/codex_pergunta.sh:407`, `bin/codex_pergunta.sh:499`, `bin/codex_pergunta.sh:757`, `bin/codex_admissao.py:95`, `bin/codex_admissao.py:188`, `bin/codex_admissao.py:244`, `bin/codex_admissao.py:312`, `bin/rc_sem_colher.py:290`
-- **Atraso real é possível.** A meta fica com o vigia durante as aberturas e a leitura dos JSONs. I/O demorado ou suspensão do processo pode fazer a admissão ou a autorização esgotar o prazo e devolver `75 META_OCUPADA`. Se a meta já estiver presa, o vigia lista sem sondar. Se estiver ausente, o vigia retorna `False` antes de olhar as vagas e o wrapper recusa nova admissão com `2 PRE_CHECK`. Se a meta sumir depois do `isfile`, a abertura pode levantar. Remover a meta também não solta uma vaga já detida. `bin/rc_sem_colher.py:274`, `bin/rc_sem_colher.py:286`, `bin/codex_pergunta.sh:491`, `bin/codex_pergunta.sh:501`, `bin/codex_pergunta.sh:757`, `bin/codex_vagas.conf:2`, `bin/codex_admissao.py:297`
-- **A meta não garante a identidade do titular em todo caminho.** A deixa um JSON residual. B toma o mesmo `k`, mas é recusada pelo portão antes de publicar seu JSON. O wrapper fecha o pipe e sai, liberando a meta. Até o titular processar o EOF, o flock pode continuar preso com o JSON de A. O vigia aceita essa combinação, inclusive com `fechou` preenchido. A aceitação da combinação foi reproduzida em memória. A ocorrência dessa sequência no ambiente vivo fica [nao verificado]. `bin/codex_pergunta.sh:384`, `bin/codex_pergunta.sh:418`, `bin/codex_pergunta.sh:526`, `bin/codex_pergunta.sh:543`, `bin/codex_pergunta.sh:555`, `bin/codex_admissao.py:273`, `bin/rc_sem_colher.py:276`, `bin/rc_sem_colher.py:294`
-
-### 4. Escritores, leitores e ESMERIL-SEMÂNTICA
-
-| Campo | Escritor, leitor e significado |
-|---|---|
-| `RAIAS` e ponteiro | O escritor previsto é o mesmo commit que move o ponteiro manual. `gerar_backlog.py` republica a janela do ponteiro até `OBRAS:FIM`, preservando `RAIAS` quando ela está dentro da janela. O Stop lê o alvo do ponteiro. O vigia lê nomes, IDs e ordem de `RAIAS` e usa o ponteiro como referência do frescor. A fixture escreve os dois e também os edita em commits separados. Escritor efetivo de `RAIAS` na árvore viva [nao verificado]. `bin/rc_sem_colher.py:37`, `bin/rc_sem_colher.py:211`, `bin/rc_sem_colher.py:319`, `bin/gerar_backlog.py:103`, `bin/gerar_backlog.py:119`, `bin/hook_stop_fila1.py:265`, `bin/tests/test_rc_sem_colher.sh:69`, `bin/tests/test_rc_sem_colher.sh:405` |
-| Células `OBRAS` | A sessão registra as linhas à mão. `backlog_estado.py` localiza `[1]` e grava `[3]`. O Stop lê `[1]` como ID, usa o tachado de `[2]` ou `[3]` e o estado de `[3]`. O vigia reutiliza `_item_fechado` e publica `[3]` como `passo=`. A outra tabela chama `[3]` de `portao`. Em L097, `[3]` descreve a regra e `[4]` traz a sequência de ações. **Há dupla semântica.** `CLAUDE.md:494`, `bin/backlog_estado.py:32`, `bin/backlog_estado.py:58`, `bin/hook_stop_fila1.py:175`, `bin/hook_stop_fila1.py:275`, `bin/rc_sem_colher.py:239`, `bin/rc_sem_colher.py:314`, `app/docs/BACKLOG.md:727`, `app/docs/BACKLOG.md:1328`, `app/docs/BACKLOG.md:2199` |
-| Topo do `RELATO` | A sessão escreve a trava e quem espera. `disjuntor` produz a linha literal de censo e `esteira_vigia.no_topo` a publica sob trava. `disco_estado` grava sua linha de máquina abaixo da janela pela mesma porta. Leem Stop, B3, handoff, alarme da sessão e vigia. A linha pode declarar espera da obra, servir de evidência para devolver o turno ou ter virado histórico. A posição e a prova mudam o efeito. `CLAUDE.md:276`, `bin/disjuntor.py:322`, `bin/disjuntor.py:334`, `bin/disjuntor.py:770`, `app/core/esteira_vigia.py:865`, `bin/disco_estado.py:413`, `bin/hook_stop_fila1.py:847`, `bin/handoff_sessao.sh:139`, `bin/alarme_sessao_ociosa.py:119`, `bin/rc_sem_colher.py:251` |
-| `vaga.k.json` | O wrapper escreve `abre`, `inicia` e `fecha` por troca atômica. `obra` vem de `CODEX_OBRA`. O wrapper relê o registro anterior para arquivar, conferir `id_chamada` e revalidar insumos. O vigia lê só `obra` e infere `k` pelo nome. `codex_vagas_estado.py` lê `vagas.log`. **A projeção diagnóstica passa a atribuir o flock a uma obra.** `bin/codex_pergunta.sh:118`, `bin/codex_pergunta.sh:241`, `bin/codex_pergunta.sh:250`, `bin/codex_pergunta.sh:268`, `bin/codex_pergunta.sh:295`, `bin/codex_vagas_estado.py:4`, `bin/rc_sem_colher.py:269` |
-| `vaga.k` | O Code provisiona o inode. Titular e executor seguram o flock por descritor. A admissão sonda `1..3` e considera a gêmea legada para `k=1`. O vigia sonda os inodes selecionados pelo JSON. O bit significa posse, inclusive antes de `GO` e depois de `RC`. A sonda também o toma brevemente. `bin/codex_admissao.py:33`, `bin/codex_admissao.py:37`, `bin/codex_admissao.py:188`, `bin/codex_admissao.py:235`, `bin/codex_admissao.py:273`, `bin/codex_admissao.py:297`, `bin/rc_sem_colher.py:294` |
-| `meta.lock` | O Code provisiona o inode. Wrapper, `pausar.sh` e vigia tomam o flock. O conteúdo do arquivo não entra no veredito. Meta presa sinaliza exclusão mútua, que pode ser admissão, autorização, fecho, pausa ou outra sondagem. `bin/codex_pergunta.sh:407`, `bin/codex_pergunta.sh:491`, `bin/codex_pergunta.sh:499`, `bin/codex_pergunta.sh:757`, `bin/pausar.sh:23`, `bin/rc_sem_colher.py:287` |
-| `mtime` de `logs/<OBRA>` e dos arquivos | O filesystem atualiza o `mtime` do diretório quando mudam suas entradas diretas. O wrapper é produtor demonstrável quando publica um `.rc` por temporário e rename no caminho da obra. O vigia usa o `mtime` dos diretórios para o corte de 24 h e o maior `mtime` dos arquivos elegíveis para `idade=`. O Stop usa avanço de `mtime` de arquivo como prova de produtor, e a espera lê `ctime` para detectar publicação. **Atividade inferida, idade do diretório e publicação são fatos distintos.** Outros produtores reais [nao verificado]. `bin/codex_pergunta.sh:577`, `bin/rc_sem_colher.py:128`, `bin/rc_sem_colher.py:303`, `bin/hook_stop_fila1.py:693`, `bin/disjuntor.py:2018` |
-
-No restante do diff, o wrapper escreve `chamada=`, `rc=` e `fim=` no recibo. O vigia extrai `rc` e ignora a identidade `chamada=`. A sessão escreve `colhido` ou `superado`. O `HH:MM` do `mtime` serve para exibição e para identificar o recibo, então uma reescrita no mesmo caminho e minuto pode herdar a marca. O `HH:MM` da própria linha de colheita serve para inferir o prazo de `SEM PROXIMA`. `bin/codex_pergunta.sh:577`, `CLAUDE.md:340`, `bin/rc_sem_colher.py:89`, `bin/rc_sem_colher.py:114`, `bin/rc_sem_colher.py:165`, `bin/rc_sem_colher.py:195`
-
-### 5. Mordida dos casos e mutantes
-
-| Caso | Resultado da conferência |
-|---|---|
-| `parei_censo` e `parei_censo_vivo` | **Mordem.** Com prova controlada em memória, sem produtor o original lista e `censo-sem-prova` cala. Com produtor provado, ocorre o inverso com `censo-ignorado`. A fixture positiva lança um Bash com caminho e ambiente esperados e aguarda 0,3 s. A execução real dessa fixture fica [nao verificado]. Ela usa o literal na faixa, deixando as divergências da janela e das crases descobertas. `bin/tests/test_rc_sem_colher.sh:410`, `bin/tests/test_rc_sem_colher.sh:434`, `bin/tests/test_rc_sem_colher.sh:480`, `bin/tests/test_rc_sem_colher.sh:637` |
-| `parei_fundo` | **Morde.** Duas linhas úteis ocupam a janela e a terceira calaria a cabeça com o mutante do topo inteiro. Reproduzi a mudança de rc `3` para `0`. A borda com somente faixa antes do título fica descoberta. `bin/tests/test_rc_sem_colher.sh:436`, `bin/tests/test_rc_sem_colher.sh:482`, `bin/tests/test_rc_sem_colher.sh:633`, `bin/hook_stop_fila1.py:526` |
-| `lease_troca` | **Morde a ordem da leitura.** O teste mantém o flock preso e troca A por B dentro de `_tenta`. Na sonda equivalente em memória, o original lista A e o mutante cala A. O caso cobre a publicação bem-sucedida simulada, deixando o aborto antes de publicar descoberto. `bin/tests/test_rc_sem_colher.sh:441`, `bin/tests/test_rc_sem_colher.sh:452`, `bin/tests/test_rc_sem_colher.sh:483`, `bin/tests/test_rc_sem_colher.sh:643` |
-| `bytecode` | **Morde.** O mutante de saída precoce executou zero imports e devolveu rc `0`. O mutante de gravação chegou aos imports com a proteção desligada na sonda. A materialização do cache na fixture fica [nao verificado]. `bin/rc_sem_colher.py:79`, `bin/tests/test_rc_sem_colher.sh:506`, `bin/tests/test_rc_sem_colher.sh:653` |
-| `relogio-proprio` | **Morde, com dependência do relógio de parede.** Em memória, `+0,01 s` já acrescentou `OB-I`; com o mesmo instante da fixture o mutante passou. O mutante antigo `relogio-de-parede`, preso a `caso_resumo`, ainda aceitou `+20 min` nas contagens conferidas. `bin/tests/test_rc_sem_colher.sh:315`, `bin/tests/test_rc_sem_colher.sh:421`, `bin/tests/test_rc_sem_colher.sh:425`, `bin/tests/test_rc_sem_colher.sh:473`, `bin/tests/test_rc_sem_colher.sh:644`, `bin/tests/test_rc_sem_colher.sh:664` |
-
-### 6. Descartes e linhas `lei:`
-
-- **RAIAS ausente e edição separada.** A origem alegada da cópia anterior a `8206ad429` e a instalação na árvore viva ficam [nao verificado]. A fixture própria testa o ramo de erro, mas o executável entregue fica sem as três listas. Aceitar edição posterior caracteriza fielmente o código e mantém a violação do mesmo commit. Com a linha idêntica, o `blame` pode continuar atribuindo a origem ao commit antigo. Tocar o arquivo sem mudar o conteúdo da linha no commit não resolve a comparação. `app/docs/BACKLOG.md:8`, `bin/rc_sem_colher.py:323`, `bin/rc_sem_colher.py:333`, `bin/rc_sem_colher.py:364`, `bin/tests/test_rc_sem_colher.sh:69`, `bin/tests/test_rc_sem_colher.sh:405`, `bin/tests/test_rc_sem_colher.sh:494`
-- **Árvore de trabalho, parser e prazo.** Os descartes escondem cabeças. Um `RAIAS` local vazio pode passar sob o frescor do `HEAD`. `<!-- RAIAS: qualquer -->` vira uma raia sem IDs e pode devolver rc `0` se as demais listas estiverem vazias. Quanto ao prazo, com 599 s na entrada e nenhum `.rc` novo, o laço termina no teto de 300 s sem listar a cabeça. Os 600 + 300 s pressupõem que alguém chame o juiz de novo. Além disso, o relógio mede escrita de arquivo. Uma escrita recente adia o aviso mesmo sem job ou `PAREI`. O RED começa aos 20 min e cobre só o aviso na entrada. `bin/rc_sem_colher.py:211`, `bin/rc_sem_colher.py:303`, `bin/rc_sem_colher.py:362`, `bin/disjuntor.py:2020`, `bin/tests/test_rc_sem_colher.sh:495`, `app/docs/BACKLOG.md:2264`
-- **JSON ilegível e meta presa.** O traceback é alto e ainda impede a entrega das três listas. Um JSON inválido de outra obra basta, pois o juiz precisa desserializá-lo para descobrir `obra`. Meta presa escolhe o lado de listar cedo e não cala a cabeça, mas pode listar com lease legítima viva. A autorização alegada no RELATO das 17:02 fica [nao verificado]. `bin/rc_sem_colher.py:274`, `bin/rc_sem_colher.py:292`, `bin/rc_sem_colher.py:375`, `bin/tests/test_rc_sem_colher.sh:488`
-- **Passo, job da pista e caracterização antiga.** O limite do `passo=` deixa o requisito aberto quando `[3]` é estado ou regra. Job da pista sem escrita local produz aviso cedo, embora o runner tenha ID e estado próprios. O teste antigo do `.rc` com lease confirma o flock antes de iniciar a espera, e seu mutante filtra pelo texto do JSON. Ele pode cair mesmo com o flock já solto na hora em que o juiz lê. `app/docs/BACKLOG.md:2199`, `app/docs/BACKLOG.md:2264`, `bin/rc_sem_colher.py:52`, `bin/rc_sem_colher.py:314`, `bin/suite.sh:383`, `bin/suite.sh:453`, `bin/tests/test_rc_sem_colher.sh:366`, `bin/tests/test_rc_sem_colher.sh:665`
-
-### 7. Classes de reprovação
-
-| Classe | Resultado |
-|---|---|
-| 2º juiz que duplica juiz registrado | **Parcial.** Reusa o recorte, a prova e o fechamento. Reimplementa a seleção da evidência de parada e extrai de novo o ID do censo. A pergunta sobre devolver o turno continua distinta da ociosidade da cabeça. `bin/rc_sem_colher.py:239`, `bin/rc_sem_colher.py:251`, `bin/rc_sem_colher.py:262`, `bin/hook_stop_fila1.py:847`, `bin/hook_stop_fila1.py:1550` |
-| 2º escritor fora da porta | **Permitido pelo selo.** O diff não introduz escritor de conteúdo de produção. A alteração independente de `RAIAS` passa, e a árvore de trabalho pode fornecer outra linha sob o mesmo carimbo. `bin/rc_sem_colher.py:337`, `bin/rc_sem_colher.py:362`, `bin/tests/test_rc_sem_colher.sh:407`, `bin/tests/test_rc_sem_colher.sh:494` |
-| Relógio lido fora da borda | **Ausente no juiz.** As listas recebem o mesmo `agora`. A prova de processo e o flock são observações posteriores. `bin/rc_sem_colher.py:310`, `bin/rc_sem_colher.py:371`, `bin/hook_stop_fila1.py:796` |
-| Derivação paralela de fonte única | **Presente.** O vigia refaz a localização e divisão de `OBRAS`, reconhece o ponteiro por um prefixo que o Stop pode rejeitar e separa o texto consumido da revisão certificada. `bin/rc_sem_colher.py:94`, `bin/rc_sem_colher.py:223`, `bin/rc_sem_colher.py:323`, `bin/rc_sem_colher.py:362`, `bin/hook_stop_fila1.py:265` |
-| Selo ou RED sem mordida | **Presente em pontos específicos.** A travessia dos 600 s, a instalação da linha e as divergências de censo ficam descobertas. O arnés aceita qualquer falha do caso mutado, e o mutante de `RAIAS AUSENTE` pode morrer pela troca de diagnóstico enquanto ainda sai com rc `1`. `bin/disjuntor.py:2020`, `bin/tests/test_rc_sem_colher.sh:480`, `bin/tests/test_rc_sem_colher.sh:492`, `bin/tests/test_rc_sem_colher.sh:500`, `bin/tests/test_rc_sem_colher.sh:581`, `bin/tests/test_rc_sem_colher.sh:650` |
-| Ordem de trava | **Sem deadlock na ordem analisada.** Há nova contenção da meta e persiste a janela de identidade em aborto pré-publicação. `bin/codex_admissao.py:95`, `bin/codex_admissao.py:273`, `bin/codex_pergunta.sh:418`, `bin/codex_pergunta.sh:555`, `bin/rc_sem_colher.py:290` |
-| Pouso antes do pré-requisito | **Pouso deste hash [nao verificado].** O item ainda diz depois d
-
-[truncado em 20000 de 21118 caracteres]
-
-## 28/11 18:03 · sessao 8317d747da3d · E4D-CONTRATO-ROTA-B · construtor · origem=Code
-
-**Resumo — E4D-CONTRATO-ROTA-B c1**  
-O cartão do admin lê os carimbos vigentes da composta no GET e no HTMX. `templates/chamados/partials/_pergunta_card.html:20–44` · `chamados/views.py:394–413`  
-O POST devolve o `ato_em` da `RESPOSTA` que gravou, capturado sob a trava. `chamados/services/disputa_emissao.py:1489–1496,1564–1572` · `api/views.py:2652–2665`  
-O achado da catraca do fio deixou de morder na leitura estática do HEAD. `chamados/services/fio.py:213–225` · `chamados/tests/test_e4c_f5_selo_catraca.py:332–349`
-
-### O que já estava no HEAD e o que mudou
-
-- **Cartão.** O HEAD já tinha `PerguntaDisputa.respondida` delegando ao C21 com a composta. O GET já carregava `decisoes` e filtrava pelo C6. O cartão ainda exibia os carimbos da pergunta. O filtro `resposta_composta` agora delega a `DecisaoPergunta.composta`, e o cartão usa o resultado para opacidade, selo, hora da resposta e abertura das ações. `chamados/models.py:3974–3981,4660–4669` · `chamados/services/acoes_chamado.py:345–358` · `chamados/templatetags/chamados_tags.py:144–147` · `templates/chamados/partials/_pergunta_card.html:20–44`
-- **HTMX.** O HEAD já renderizava o mesmo parcial após buscar a pergunta pelo PK. Acrescentei o carregamento de `decisoes` e o valor preguiçoso de `folha_julga_pontualidade`, seguindo o GET. O bloco de ações pode voltar a renderizar depois da devolução e usa esse valor ao montar a frase. `chamados/views.py:394–413,507,524` · `chamados/services/acoes_chamado.py:409–422` · `chamados/templatetags/chamados_tags.py:174–182` · `templates/chamados/partials/_pergunta_card.html:43–44`
-- **Recibo.** A E4C já gravava a projeção e o ato juntos via `registrar(..., projecao=...)`. O POST do HEAD serializava `p.respondida_em`. A porta agora captura `ato_em` do último objeto devolvido por `registrar`, a `RESPOSTA` acrescentada por este pedido, ainda no `atomic` externo. A API pede esse retorno e o serializa diretamente. `chamados/models.py:4815–4828,4841–4844` · `chamados/services/disputa_emissao.py:1489–1496,1564–1572,1619–1629` · `api/views.py:2652–2665`
-- **Catraca.** `espera_o_texto_do_colaborador(p)` já compõe localmente, e o montador chama a função com a pergunta. O visitante AST retornou zero alertas na fonte atual. O RED condicional do achado 2 fica dispensado nesta base. `chamados/services/fio.py:213–225,441–445` · `chamados/tests/test_e4c_f5_selo_catraca.py:76–85,332–349`
-- **Divergência do anexo.** O modal do HEAD ainda referencia `perg.respondida_em` e `perg.validada_em`. Mantive a edição de apresentação no cartão do admin e na sua rota HTMX, o recorte pedido. `templates/chamados/partials/modal_fio.html:217–229,345–346` · `templates/chamados/partials/_pergunta_card.html:20–44` · `chamados/views.py:394–413`
-
-### Quem escreve e quem lê
-
-| Campo ou valor | Escritor e leitores |
-|---|---|
-| `decisoes`, `ato`, `ato_em`, `ato_texto`, `resposta_mantem_validacao` | A porta humana fornece a `RESPOSTA` e o instante. A validação e a devolução vêm de `validacao.py`. `DecisaoPergunta.registrar` persiste o lote. O redutor lê a sequência, a tarefa do dia recorta por `ato_em`, o modal lê o instante e o texto no histórico e o recibo lê o `ato_em` da linha devolvida. `chamados/services/disputa_emissao.py:1531–1534,1567–1572` · `chamados/services/validacao.py:164–179,388–398` · `chamados/models.py:4577–4596,4827–4844` · `chamados/services/tarefa_do_dia.py:388–403` · `templates/chamados/partials/modal_fio.html:204–214` |
-| `validada_em` e `respondida_em` vigentes, `respondida` e texto exibido | `DecisaoPergunta.composta` entrega os instantes reduzidos e o texto da projeção. O cartão lê os instantes, o C21 decide `respondida`, e `resposta_display` continua lendo o texto da sequência para aplicar os rótulos. O C6 e a materialização também leem a composta. O GET da API serializa o instante vigente. `chamados/models.py:3974–3981,4001–4028,4660–4669` · `chamados/juizes.py:1499–1521,1644–1653` · `chamados/services/materializacao.py:2316` · `templates/chamados/partials/_pergunta_card.html:20–44` · `api/views.py:2579–2581` |
-| Contexto do cartão e `com_recibo` | GET e HTMX fornecem `perg`, `pode_agir` e `folha_julga_pontualidade`. O parcial e `leitura_da_resposta` os consomem. Só a API solicita `com_recibo=True`. Web, declarações de hora e correção administrativa continuam com `(True, None)` no sucesso padrão e `(False, erro)` na recusa. `chamados/services/acoes_chamado.py:409–422` · `chamados/views.py:406–410,1282–1284` · `templates/chamados/partials/_pergunta_card.html:20,43–44` · `api/views.py:2652–2665` · `chamados/services/disputa_emissao.py:1471–1480,1572,1619–1629` · `chamados/services/declaracao_texto.py:447,729` · `chamados/services/acoes_disputa.py:442–447` |
-
-### REDs para o Opus
-
-1. **Cartão no GET e no HTMX.** Monte uma pergunta viva e acionável em disputa aberta, com resposta em T1, `VALIDACAO` em T2 e `DEVOLUCAO` em T3, mantendo na fixture `validada_em=T2` na coluna. Confirme como pré-condição que a composta tem resposta e validação vazia. No GET e no POST real de `validar_pergunta` com `HX-Request: true`, inspecione o HTML de `#pergunta-<pk>`. No POST, interponha a devolução antes de `_resp_card`, preservando o fragmento sem outra validação na fixture. Exija “aguardando validacao”, a resposta e os formulários de ação, com ausência de `opacity:.55` e do selo de validada. **Mutantes** — voltar os três usos de `validada_em` à coluna do ORM ou retirar o contexto `folha_julga_pontualidade` do HTMX. Para cobrir também a hora, use um carimbo residual de resposta anterior a T1 e exija a hora de T1. `chamados/models.py:4514–4532,4585–4594` · `chamados/views.py:394–413,488–507,555–557` · `templates/chamados/partials/_pergunta_card.html:20–44,101–125`
-2. **Recibo após mudança posterior.** Faça o POST como o colaborador e identifique a linha `RESPOSTA` que ele grava em T1. Entre a saída da porta e a montagem do JSON, grave pela porta uma segunda resposta em T2 ou, em outro subcaso, uma `REABERTURA` em T2. Confirme em instância fresca que a composta passou a T2 ou a `None`, e exija HTTP 200 com `respondida_em == ato_do_primeiro_post.ato_em.isoformat()` nos dois casos. **Mutantes** — compor de novo após a porta ou voltar a serializar `p.respondida_em`. Para o segundo mutante, atualize também a instância entregue ao primeiro pedido com `refresh_from_db()` nessa janela, pois a escrita feita por outra instância sozinha não altera o objeto já carregado. `api/urls.py:93` · `api/views.py:2652–2665` · `chamados/services/disputa_emissao.py:1564–1572,1665–1683,1699–1706`
-
-### Schema
-
-A c1 usa o retorno existente de `registrar` e dispensa schema. Para **C11**, a especificação ao Opus é um `DecisaoPergunta.pedido_id` persistido no ato, anulável para o histórico sem chave comprovada, com unicidade por pergunta e chave nos atos sujeitos a retry. A porta da operação fornece a chave e consulta o ato correspondente sob a trava do dono antes de gravar outra linha. A migração deve suceder a folha atual `0058`. O formato da chave no pedido está [nao verificado]. `docs/PROMPTS.md:2950` · `docs/BACKLOG.md:1929` · `chamados/models.py:4377–4385,4815–4828` · `chamados/migrations/0058_decisao_entrada_do_ato_historico.py:23–31`
-
-Para **C44**, o modo `--aplicar-respostas-da-projecao` do backfill deve ler as respostas sem linha correspondente pelo critério existente e persistir os atos de estoque via `registrar`, sem acordar a célula e respeitando o veto de competência entregue. A leitura da sequência passa a consumir as linhas gravadas. `docs/RELATO.md:763,15275` · `chamados/management/commands/backfill_decisoes_pergunta.py:1–24,44–68` · `chamados/models.py:4548–4558,4841–4844`
-
-Checagem local restrita à sintaxe Python, ao visitante AST e a `git diff --check`. Suíte Django, execução dos REDs, concorrência real e produção [nao verificado]. [nao verificado]
-
-## 28/11 17:53 · sessao ce32546d9b53 · C7-TELA-ADMIN-ENCERRA · censo · origem=Code
-
-**Resumo**  
-O AST da cópia encontrou 4 chamadas de `fechar_por_admin`, 15 de `fechar` da disputa, 16 de `pode_fechar`, 13 de `fio_vivo` e 56 de `pergunta_viva` em produção. Seis já passam `agora`. Os sítios estão no §1.  
-A seleção integral do POST só existe em memória. A trilha grava a parte viva da seleção e pode faltar. Para o reenvio exato, o conjunto precisa ser persistido junto com o fechamento. `app/chamados/models.py:2137`, `app/chamados/models.py:2186`, `app/chamados/models.py:2280`, `app/core/observ.py:124`  
-O instante da borda deve chegar às duas guardas de seleção, ao C7 final e ao carimbo da pergunta. `fechada_em` tem um leitor que ordena fechamentos pelo instante gravado. `app/chamados/models.py:2186`, `app/chamados/models.py:2250`, `app/chamados/models.py:2273`, `app/chamados/juizes.py:1492`, `app/chamados/services/fio.py:171`  
-Para os cinco vizinhos, a forma compatível é aceitar `agora` opcional e omitir a palavra-chave no caminho legado. No perímetro informado, a sobreposição é `chamados/models.py` com E4C. `app/chamados/juizes.py:1619`, `app/chamados/tests/test_disputa_s127.py:40`, `app/chamados/tests/test_e4b_classe_e_memoria.py:324`, `app/chamados/tests/test_o261e_f2_fila.py:248`, `app/chamados/models.py:2072`
-
-## 1. Censo por AST
-
-Contei sítios de chamada nos `.py` da cópia, incluindo comandos, apelidos de import, reexportação de `pergunta_viva` por `models` e delegações de teste identificáveis. Uma linha com dois nós de chamada conta duas vezes. A tabela `Produção` designa código fora de `tests/`. Chamadas montadas em tempo de execução por resolução dinâmica geral ficam [nao verificado]. Exemplos de inclusão e exclusão são a reexportação, o espião que chama a função real e o `fechar` de `ChamadoColaborador`, que tem definição própria. `app/chamados/models.py:4830`, `app/chamados/tests/test_c7_tela_admin_encerra.py:66`, `app/chamados/models.py:471`
-
-| Alvo | Produção | Teste e apoio | Passa `agora=` explicitamente | [nao verificado]
-|---|---:|---:|---:|
-| `PerguntaDisputa.fechar_por_admin` | 4 | 22 | 0 / 0 |
-| `DisputaSupervisao.fechar` | 15 | 50 | 0 / 0 |
-| `DisputaSupervisao.pode_fechar` | 16 | 17 | 0 / 0 |
-| `fio_vivo` | 13 | 9 | 0 / 0 |
-| `pergunta_viva` | 56 | 274 | 6 / 16 |
-| **Total dos sítios abaixo** | **104** | **372** | **6 / 16** |
-
-### Produção
-
-Os caminhos nas listas partem de `app/`. `A` passa `agora=`. `H` passa só `hoje=`. `I` identifica um instante disponível no próprio caminho, cuja origem está indicada após a lista. `B` identifica onde chegaria o instante do POST c3. Cada sítio sem marca omite `agora` e precisaria recebê-lo de uma borda ou de um chamador para adotar esse horizonte. Hoje, das cinco assinaturas, só a do C6 aceita `agora`. `app/chamados/models.py:2064`, `app/chamados/models.py:2072`, `app/chamados/models.py:3452`, `app/chamados/juizes.py:911`, `app/chamados/juizes.py:1609`
-
-| Alvo | Sítios |
-|---|---|
-| `fechar_por_admin` | `chamados/models.py:2250 B`, `chamados/services/validacao.py:556,596`, `ponto/services/veredito_celula.py:195` |
-| `fechar` | `api/foto_recebida.py:126`, `chamados/management/commands/encerrar_perguntas_com_fato.py:89`, `chamados/models.py:2297 B,2422 I`, `chamados/reconciliador.py:415,719,1314 I`, `chamados/services/becos.py:61`, `chamados/services/competencia_trancada.py:232`, `chamados/services/disputa_emissao.py:1298,2224`, `chamados/services/materializacao.py:1159 I,2160`, `colaboradores/services/desligamento.py:167 I`, `ponto/services/entrada_sincronizada.py:60` |
-| `pode_fechar` | `api/foto_recebida.py:125`, `chamados/models.py:2273 B`, `chamados/reconciliador.py:414,718,1313 I`, `chamados/relatorios_disputa.py:26 I`, `chamados/services/becos.py:35,60`, `chamados/services/competencia_trancada.py:178,227`, `chamados/services/disputa_emissao.py:1292,2223`, `chamados/services/explicador.py:185`, `chamados/services/materializacao.py:1158 I,2143`, `ponto/services/entrada_sincronizada.py:59` |
-| `fio_vivo` | `api/foto_recebida.py:123`, `chamados/juizes.py:2584`, `chamados/management/commands/encerrar_perguntas_com_fato.py:84`, `chamados/models.py:2070 B`, `chamados/services/disputa_emissao.py:1436`, `chamados/services/fio.py:210`, `chamados/services/limbo_folgas.py:203`, `folha/previa.py:145`, `ponto/management/commands/emitir_furo_retroativo.py:98 I`, `ponto/management/commands/reconciliar_grade.py:461 I`, `ponto/management/commands/supra_juiz.py:215`, `ponto/services/cartorio.py:1423 I,1701 I` (`_fio_vivo`) |
-
-**`pergunta_viva` em produção**
-
-```text
-api/views.py:2640 (_viva_porta)
-chamados/juizes.py:1600,1606,1619 B,1762 A,1868,2531
-chamados/management/commands/auditar_invariantes_chamados.py:204 (_pv),544 (_viva_i6),864 (_viva_i8),900 (_viva8b),1682,1740,1799,1812 (_viva)
-chamados/management/commands/disparar_perguntas_competencia.py:111 H+I (_viva)
-chamados/management/commands/migrar_data_evento_dia_do_turno.py:467
-chamados/models.py:387,1599,2186 B (_pv),3446,3564 I,3882
-chamados/reconciliador.py:401,783,880,1210 I,1749
-chamados/services/acoes_chamado.py:358 (_viva)
-chamados/services/cobranca.py:242 A
-chamados/services/competencia_trancada.py:144,167
-chamados/services/disputa_emissao.py:1519 (_viva_sob_a_trava),1941 H,2098,2180 I
-chamados/services/fio.py:316,742,758,941,1120,2484,2489
-chamados/services/pergunta_no_app.py:65 A,187
-chamados/services/relavra_via.py:242 H
-chamados/services/tarefa_do_dia.py:633 A,637 A
-chamados/services/validacao.py:434 H
-chamados/services/vigia_fio.py:764,824
-chamados/views.py:1243 (_viva_porta),1414 (_viva_pend)
-colaboradores/services/calendario.py:507 A (_pv)
-ponto/services/dia_do_colab.py:71
-ponto/services/veredito_celula.py:193 (_viva_sob_a_trava)
-```
-
-- **Caminho do POST.** A única chamada de produção a `admin_encerra` está na view. O mesmo valor pode seguir para `fechar`, `_guardas`, `fechar_por_admin(quando=agora)` e a releitura final via `pode_fechar` → `fio_vivo` → `pergunta_viva`. Hoje a seleção é refeita sob a trava e o C7 final recebe o universo inteiro da disputa. `app/chamados/views_disputa_admin.py:72`, `app/chamados/models.py:2297`, `app/chamados/models.py:2186`, `app/chamados/models.py:2231`, `app/chamados/models.py:2250`, `app/chamados/models.py:2273`, `app/chamados/models.py:2070`, `app/chamados/juizes.py:1619`
-- **Instantes de outros atos.** A retratação já tem `_agora_ret`; o reconciliador de órfãs recebe `agora` opcional; a materialização por ausência e o desligamento já leem um instante próprio. A emissão S128 tem `_agora` para a chamada da linha 2180, mas esse valor nasce dentro de um laço anterior, que pode pular a atribuição. Para o C7 das linhas 2223–2224 seria preciso receber um instante apropriado ao laço final. `app/chamados/models.py:2376`, `app/chamados/models.py:2411`, `app/chamados/reconciliador.py:1279`, `app/chamados/services/materializacao.py:1047`, `app/colaboradores/services/desligamento.py:155`, `app/chamados/services/disputa_emissao.py:2173`, `app/chamados/services/disputa_emissao.py:2206`
-- **Instantes de leitores.** `coletar` pode entregar seu instante a `classificar`. `reconciliar_grade` pode encaminhar `_agora_do_ato` a `_relavrar_orfa`. `emitir_furo_retroativo` e o cartório já têm `agora` no corpo. O contador de fio mudo já tem `hoje` e `agora`. `veredito_orfa` tem `agora` e `carimbar` tem `quando`, mas passar este último ao C6 projetaria a pergunta no instante do carimbo, enquanto hoje o juiz lê o estado corrente. `app/chamados/relatorios_disputa.py:35`, `app/chamados/relatorios_disputa.py:54`, `app/ponto/management/commands/reconciliar_grade.py:75`, `app/ponto/management/commands/reconciliar_grade.py:228`, `app/ponto/management/commands/emitir_furo_retroativo.py:47`, `app/ponto/services/cartorio.py:1158`, `app/chamados/management/commands/disparar_perguntas_competencia.py:111`, `app/chamados/management/commands/disparar_perguntas_competencia.py:117`, `app/chamados/reconciliador.py:1202`, `app/chamados/models.py:3549`, `app/chamados/models.py:3564`, `app/chamados/juizes.py:1481`
-- **Outros três chamadores do P13.** Os dois ramos da folga validam antes de chamar `fechar_por_admin`. A validação tem carimbo próprio. A porta do fio do dia recebe `data`, o dia do turno. Os três poderiam receber `quando` de seus atos se o contrato desses atos pedisse um instante compartilhado. `app/chamados/services/validacao.py:171`, `app/chamados/services/validacao.py:555`, `app/chamados/services/validacao.py:587`, `app/chamados/services/validacao.py:596`, `app/ponto/services/veredito_celula.py:160`, `app/ponto/services/veredito_celula.py:178`, `app/ponto/services/veredito_celula.py:195`
-
-### Teste e apoio [nao verificado]
-
-Nos blocos abaixo, os nomes sem diretório partem de `app/chamados/tests/`. `A` indica `agora=` explícito, `H` indica `hoje=`, `C` indica `carga=` sem `agora=` explícito, e `K` indica encaminhamento por `**kwargs`. Em `C`, o C6 extrai o instante de `carga.agora`; em `K`, o sítio pode encaminhar um instante quando o chamador o entrega. Os demais sítios omitem `agora` e poderiam usar um instante da fixture com a assinatura correspondente. `app/chamados/juizes.py:911`, `app/chamados/juizes.py:932`, `app/chamados/tests/test_porta_confere_trava_c2.py:110`, `app/chamados/tests/test_c7_tela_admin_encerra.py:589`
-
-```text
-fechar_por_admin
-test_e1_v13d_exportada_fora.py:52,106,136,316
-test_e1_v5_portas_backfill.py:125,169,242
-test_e1_v6_horizonte.py:174,185,201,301,311,325,333,379
-test_o261e_f2_porta_carimbo.py:702,756
-test_porta_pergunta_identidade.py:197,201,212,246,273
-
-fechar
-test_c7_red_minimos.py:137,151,164,179,191,431,434,444,445,447
-test_c7_tela_admin_encerra.py:247
-test_disputa_ciclo_cumprido.py:19
-test_disputa_transicoes.py:64,75,85,93,100
-test_e1_v5_ordem_trava.py:185
-test_e4b_c12_orm.py:122
-test_e4c_f5_guarda_plantio_s144.py:216,298
-test_e4c_f5_opus_models.py:164
-test_e4c_f5_voltaC_lotes.py:147
-test_fio_disputa_resolvido.py:138
-test_matriz_guarda_clt.py:66
-test_orfas_nao_morre_na_guarda_da_porta.py:173
-test_pep_reentrada.py:151 (orig),343
-test_porta_confere_trava_c2.py:110 K (real),130,140
-test_porta_confere_trava_c2d.py:56 K (real),62,66,137,139,142
-test_porta_confere_trava_entrega.py:85
-test_porta_disputa_ciclo.py:327
-test_q2ja_v2_corte_por_janela.py:121
-test_reg_externa_disputa_beco.py:157
-test_selo_porta_humana_disputa.py:63,76,88,97,103,104,106,109
-test_signals.py:333
-
-pode_fechar
-test_bug_par_projetado.py:1262
-test_c7_red_minimos.py:367,382
-test_c7_tela_admin_encerra.py:179,183
-test_e3_10_cura_no_escritor.py:142
-test_e3_item1b.py:101
-test_e4c_b2_cerca_retratar.py:473
-test_e4c_f5_guarda_plantio_s144.py:211,276
-test_explicador_disputa.py:175,197
-test_fio_disputa_resolvido.py:178
-test_porta_confere_trava_c2.py:153
-test_porta_confere_trava_c2d.py:80,115
-test_pvmuda_carimbo_em_voo.py:78
-
-fio_vivo
-cef_c3_sonda.py:27
-test_e3_leitores_fio_disputa.py:98
-test_e4c_f5_voltaA_lotes.py:173
-test_explicador_disputa.py:174
-test_o261_fabrica_le_a_lampada.py:57
-app/ponto/tests/test_fechar3_troca_escala_gate.py:203,204,253,254
-
-pergunta_viva
-test_adesao_por_colab.py:61
-test_b2d_resposta_visivel.py:99
-test_bug117_marco_no_espelho.py:128,135,143,153
-test_c7_red_minimos.py:124
-test_c7_tela_admin_encerra.py:66 A (real)
-test_cef_c1_episodios.py:101,103
-test_cef_c3_integracao.py:40,41,55,58,72
-test_competencia_trancada.py:127,134,156,201
-test_contract_pergunta_viva.py:135
-test_cortes_f2_f9_m4.py:48
-test_e1_entradas.py:152
-test_e1_v15c2_descarimbo_efeito.py:44,65 K,79 K (_REAL)
-test_e1_v6_horizonte.py:553,565
-test_e1_v9.py:171,202
-test_e2_pergunta_so_ao_c6.py:122,130,155,165
-test_e2_tarefa_do_dia.py:1135
-test_e3_bloqueantes.py:138 A,140 A
-test_e3_c8b_sem_banco.py:290 C,295 H,307 C,308 H,309 C,312 C,321 H,325 C,327 H,346 C,347 H,365 C,366 H,394 C,399 H,428 C,430 H,447 C,448 H,458 C,459 H
-test_e3_c8c_sem_banco.py:137 A,138 H
-test_e3_item1b.py:84 A
-test_e3_leitores_fio_disputa.py:130
-test_e3_porta_A_reabrir_nao_planta_segunda.py:168,172
-test_e3_portas_tarefa.py:141 K (_real)
-test_e3_pos_suite_sem_banco.py:86 A,87 A,88 A,100 A,101 A,110 A,111 A (pv ou env.js)
-test_e3_tarefa_admin_sem_banco.py:208 H
-test_e4a2_nunca_bateu.py:159 H
-test_e4a_relogio_injetado.py:34 H,35 H
-test_e4b_c11_orm.py:145,169
-test_e4b_c12_orm.py:71,103
-test_e4b_c4_orm.py:539
-test_e4b_c6_orm.py:83,84,85,86
-test_e4c_b2_cerca_retratar.py:157,179,191
-test_e4c_f2_leitura_do_ato.py:454,455
-test_e4c_f5_a1c_passagem_da_ausencia.py:150
-test_e4c_f5_guarda_par_s143.py:49,83
-test_e4c_f5_guarda_plantio_s144.py:226
-test_e4c_f5_guarda_reconciliador.py:190,393
-test_e4c_f5_h4_resposta_apos_absorcao.py:221,230,478,488
-test_e4c_f5_voltaC_sitios.py:141 A
-test_e4c_f5_voltaFINAL.py:16 A,20 A,22 A
-test_estampa_nao_decide.py:216
-test_f1nova_b2_leitores.py:246
-test_f5_v3_guarda_sob_trava.py:178,185,195,204,298,299,307,318,331,336
-test_f5_v5_guarda_sob_trava.py:348
-test_f6_u7b_aguardando_so_vivas.py:38
-test_hx_tipo_pelo_marco.py:164,166
-test_invariantes_disputa.py:145
-test_jv3_reconciliar_vira_vigia.py:151
-test_limbo_nao_fecha_com_filho_no_defeito.py:85,127
-test_migrar_data_evento_dia_do_turno.py:104,119
-test_n1_perguntas_do_app.py:518 K (real)
-test_o261_c_viva_sem_chamado_do_dia.py:151,239,266
-test_o261_e1_ausencia_rejeitada_devolve.py:98 (dois sítios)
-test_o261_julgamento_desfaz_carimbo.py:98,104,111
-test_o261_lavra_le_a_lampada.py:138,163
-test_o261_pergunta_viva_teto.py:55,60,65,89
-test_o261_recusa_fala.py:105,127,132,177,183
-test_o261_resposta_vazia.py:120
-test_o261_vigia_fio.py:159,160,343,346
-test_o261e_f1_porta_encerramento.py:75,484 (_pv),494
-test_o261e_f2_fila.py:249 (_real)
-test_o261e_f2_porta_carimbo.py:668,731
-test_o261e_f2_ramo_e_i20.py:187,203,238,261
-test_o261e_f5b_juiz_porta.py:129
-test_o44_tranca_nao_barra_o_toque.py:177,183
-test_orfa_sem_candidato.py:70
-test_orfas_pelo_evento.py:102,110,354,378
-test_pergunta_no_app.py:163
-test_pergunta_viva.py:17,21,26,35,41,46,50,59,66,71,76
-test_porta_confere_trava_c2.py:93
-test_porta_confere_trava_c2d.py:42
-test_porta_veredito_pergunta.py:427
-test_pvmuda_carimbo_em_voo.py:76,90,116,125,127,275,281,282
-test_reabrir_pendente_pelo_juiz.py:67,68
-test_reconciliador_c1_escopo.py:48
-test_resposta_nao_e_fantasma.py:86
-test_selo_celula_absolveu.py:72,85,117
-test_selo_emissor_fio_mudo.py:269
-test_selo_i6_ouve_a_lei.py:114,130
-test_selo_i8_fio_solto.py:95,119,167,179
-test_selo_i8b_resolvedora_cruzada.py:83
-test_selo_juizes_orfaos.py:76,82
-test_selo_memo_pergunta_viva.py:86,87,88,108,109,110,112,124,126,129,132,137,140,148,150,153,156,164,166,174,176,177
-test_snc2_toque_em_lote.py:90,100,103,149,151,153,166,168,184,186,200,202,225,239,243
-test_t34_furo_sob_limbo.py:55
-test_tranca_de_verdade.py:52,59,82,87
-test_viva_delega_ao_juiz.py:42
-app/colaboradores/tests/test_calendario_ultimo_recurso_le_o_c6.py:56
-app/escala/tests/test_f3_beco1_folga_na_lista.py:138,217,274
-app/ponto/tests/test_bug114_fechador_de_dois_dias.py:239
-app/ponto/tests/test_cobparc_marco_no_periodo.py:386
-app/ponto/tests/test_cods_do_ato.py:124
-app/ponto/tests/test_cxr_tela_le_o_motor.py:376
-app/ponto/tests/test_hx_cartorio_ressuscita.py:56,65
-app/ponto/tests/test_o261_cobrado_le_o_fio.py:134,147,161,195,309,325,349,419
-app/ponto/tests/test_o261e_f1c4_ressuscita_pergunta_ao_c6.py:84,91,150,175,184
-```
-
-## 2. Fonte da seleção do ato que fechou
-
-| Fonte | Quem grava e quem lê | O que permite recuperar |
-|---|---|---|
-| POST e `alvo` | A view lê `getlist('perguntas')`. `fechar` valida a pertença à disputa e converte os IDs para um conjunto. As guardas leem `alvo` para limitar as respostas sem veredito e as vivas da seleção. `app/chamados/views_disputa_admin.py:72`, `app/chamados/models.py:2127`, `app/chamados/models.py:2173`, `app/chamados/models.py:2186` | O conjunto integral **durante a chamada**. |
-| Estado de `DisputaSupervisao` | `fechar` salva `fechada_em`, `fechada_por`, `resolucao` e `motivo_fechamento`. `_ja_fechada` compara autor, resolução e, quando fornecida, a porta. As duas reaberturas limpam esses campos. `app/chamados/models.py:2141`, `app/chamados/models.py:2276`, `app/chamados/models.py:2499`, `app/chamados/models.py:2523` | A chave atual de reenvio e o estado do fechamento. A escolha do POST fica fora do `save`. |
-| `LogAuditoria` de `disputa_fechada` | A porta emite a ação ao fechar a disputa. `core.observ.evento` grava `antes` e `depois` nos JSONs da auditoria. A tela genérica consulta por ação e modelo, a foto E4b inclui linhas por modelo e objeto, e o teste de tranca lê especificamente `valor_antes['perguntas_vivas']`. A porta de reenvio lê os campos da disputa. `app/chamados/models.py:2281`, `app/core/observ.py:133`, `app/core/views.py:705`, `app/chamados/services/foto_e4b.py:310`, `app/chamados/tests/test_porta_confere_trava_c2.py:101`, `app/chamados/tests/test_porta_confere_trava_c2.py:149`, `app/chamados/models.py:2141` | `perguntas_vivas` é a saída das guardas sob a trava, **antes** da tentativa de carimbar. Pode omitir IDs postados já mortos e incluir vivas cujo carimbo foi recusado. O savepoint da auditoria permite que o fechamento persista mesmo se a linha de log falhar. `app/chamados/models.py:2186`, `app/chamados/models.py:2231`, `app/chamados/models.py:2250`, `app/core/observ.py:124` |
-| Carimbo da pergunta, decisões e trilhas por pergunta | Após sucesso do P13, `fechar` grava `DecisaoPergunta.SILENCIO` e emite `pergunta_encerrada_pelo_admin` ou `pergunta_encerrada_com_a_disputa`. O C6 lê o carimbo pela leitura composta, a tarefa lê `SILENCIO`, a auditoria genérica lê os eventos, e o c3 consulta a trilha individual. `app/chamados/models.py:2250`, `app/chamados/models.py:4593`, `app/chamados/juizes.py:1501`, `app/chamados/services/tarefa_do_dia.py:182`, `app/core/views.py:705`, `app/chamados/tests/test_c7_tela_admin_encerra.py:131` | As perguntas efetivamente carimbadas. A linha de decisão é persistente, mas carrega uma pergunta por linha, sem identidade do POST nem IDs sem ação. O caminho da célula também grava `SILENCIO`. `app/chamados/models.py:4424`, `app/chamados/models.py:4688`, `app/ponto/services/veredito_celula.py:200` |
-
-A chave `perguntas_vivas` também aparece em `fechamento_recusado` de **chamado**, onde integra o payload usado para deduplicar recusas. O booleano `disputa_fechada` da materialização, lido por `fio` e `acoes_disputa`, informa o desfecho dessa execução. Esses dois usos tampouco registram a seleção do admin. `app/chamados/models.py:422`, `app/chamados/models.py:445`, `app/chamados/services/materializacao.py:2307`, `app/chamados/services/fio.py:828`, `app/chamados/services/acoes_disputa.py:182`
-
-**Conclusão.** O código atual carece de uma fonte durável para a seleção integral. No caso `[A já morta, B viva]`, a trilha do fechamento levaria `[B]`, apesar de o POST ser `[A, B]`. A solução direta é gravar o conjunto normalizado em um campo dedicado, no mesmo `save` e sob a mesma trava do fechamento. Um registro transacional dedicado também resolve. O JSON `contexto` comportaria uma chave, mas hoje tem outros escritores que salvam o dict inteiro a partir da instância. Usá-lo como fonte confiável exigiria coordenar essas escritas. Para fechamentos legados, a seleção integral é [nao verificado]. O tratamento precisa distinguir seleção desconhecida de modo inteiro e preservar a recusa por fechamento concorrente já prevista sob a trava. `app/chamados/tests/test_c7_tela_admin_encerra.py:513`, `app/chamados/models.py:2186`, `app/chamados/models.py:2218`, `app/chamados/models.py:2223`, `app/chamados/models.py:2280`, `app/chamados/models.py:2283`, `app/chamados/models.py:2450`, `app/chamados/models.py:2468`
-
-Para a devolutiva da tela, a porta já tem os dois insumos: `alvo` e `carimbadas`. O resultado por chamada pode expor `sorted(carimbadas)` e `sorted(alvo - set(carimbadas))`. Quando nenhuma selecionada segue viva, o resultado é `[]` e `sorted(alvo)`. A tela pode usar essas listas nas mensagens de disputa aberta e fechada, conforme os três REDs de seleção mista. `app/chamados/models.py:2137`, `app/chamados/models.py:2235`, `app/chamados/models.py:2246`, `app/chamados/models.py:2264`,
-
-[truncado em 20000 de 29597 caracteres]
-
-## 28/11 17:48 · sessao 6eb203f1d823 · FERIADO-SEM-LIMITE-DO-SUPRIMIDO · construtor · origem=Code
-
-**Feito.** Diff aplicado só em [ponto/calculador/regras.py](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-174151/app/ponto/calculador/regras.py:388), com zero `except` e zero `==` adicionados.   [nao verificado]
-**Veredito da sonda.** A/B agora dá 720 min de HE100 feriado, dos quais 300 noturnos, nas competências 10 e 11. `ponto/calculador/regras.py:425–429,469–476` · `ponto/services/dia_pago.py:149–157`  
-**Próximo.** RED e mutantes com o opus, suíte com o Code e certificação final com o opus. ORM, frota, hash da comp. 09 e impacto da comp. 10 [nao verificado]. [nao verificado]
-
-## Quem escreve e quem lê
-
-- **`FolgaEmFeriado.minutos_noturnos`.** `particionar_ft` escreve a HE100 noturna cheia em **minutos de relógio**, antes do suprimido. No histórico, recupera o split da dobra por par com `he_noturna`, as pontas cruas, os intervalos julgados e a régua do motor da fatia. Conserva o split histórico onde ele já era o insumo original. Na vigência nova, mantém o tratamento do par longo e o adicional noturno legal de cada ramo. `ponto/calculador/regras.py:380–429,458–476` · `folha/export.py:383–394`
-- **Leitura da promoção.** `dobra_da_folga_feriado` lê `f[1]` como cheia, agrupa pelo dia da jornada de `_dia_de` e é o único ponto da promoção que aplica o desconto. Mensal, `DiaPago` e a projeção do oráculo recebem a HE100 noturna **final** e convertem para horas. O oráculo recebe essa partição a partir da comp. 11. O TXT usa o total de HE100 feriado e o adicional noturno em eventos próprios. `ponto/services/dia_pago.py:126–132,139–157,261–269` · `ponto/services/fechamento.py:1004–1015,1295–1300` · `ponto/calculador/alimentacao.py:353–384` · `folha/export.py:434–462`
-- **`PeriodoCalculo.minutos_extra_100_noturna`.** Nasce em zero. `_aplicar_he_noturna` escreve o split em minutos. No escritor da dobra, o campo contém a cheia durante a montagem dos pares e recebe a **final** ao sair. O bloqueio L-097 e as passadas mensais também zeram o campo. Nas FT, a passada mensal trabalha sobre os períodos regulares, deixando o valor apurado por par. `ResultadoMes`, a lavra, a projeção e os comandos de diagnóstico leem a rubrica final. `ponto/motor_calculo_v2.py:225,342–344,1101–1116,1637–1640,1936–1946,2678–2680,3121–3128,3508–3520` · `ponto/services/dia_pago.py:197–208` · `ponto/calculador/alimentacao.py:385–394` · `ponto/management/commands/diff_calculador.py:237–248` · `ponto/management/commands/desvio_o68b.py:114–131`
-- **Divergência no vigia.** `porta_export.medir` agrupa pela data civil da entrada e passa a noturna final na posição da cheia. O vigia consome somente a soma da HE100 devolvida. A promoção usa o dia da jornada e consome também a noturna devolvida. `folha/porta_export.py:541–577` · `ponto/services/dia_pago.py:149–157`
-
-## Contraexemplo A/B
-
-Na **comp. 10**, o escritor por par grava `A=(240,240)` e `B=(480,0)`. A partição recupera `N=300` para A a partir das pontas cruas. Na **comp. 11**, a partição mede o mesmo `N=300` com o motor de origem. As duas entregam `[(300,60,300), (480,0,0)]` no formato `(T,S,N cheia)`. A dobra tira os 60 min do diurno de B e devolve `A=(300,300)` e `B=(420,0)` no formato `(HE100, noturna)`. Em outubro, o subconjunto noturno passa de 240 para 300 min. O evento de feriado do TXT para o 6x1 segue em **12,00 h** nesse caso. `ponto/motor_calculo_v2.py:778–791,1936–1946` · `ponto/calculador/regras.py:400–404,425–429,469–476` · `ponto/services/dia_pago.py:149–157` · `folha/export.py:434–457`
-
-## RED e mutantes para o opus
-
-- **Dois pares, `S=60`.** Usar a fixture 6x1 comercial do PR3 nas duas competências. Afirmar dois `periodos_ft` no mesmo dia do juiz, `T/S=(90,0)+(420,60)`, insumo noturno `(0,420)` e saída `(30,0)+(420,420)`. Mensal e `DiaPago` devem dar **7,50 h de HE100 feriado, 7,00 h de HE100 noturna e 1,00 h de intra**. O mutante que reutiliza o valor gravado em outubro entrega `(90,0)+(360,360)`. `ponto/tests/test_feriado_sem_limite_do_suprimido.py:226–269,289–314` · `ponto/calculador/regras.py:425–429` · `ponto/services/dia_pago.py:149–157`
-- **Um par, `S=60`.** `22:00–05:00` deve entrar com **420** e sair com `(360,360)` nas duas competências. A asserção do insumo mata o mutante que copia os 360 gravados, mesmo com a saída correta. Para a borda `S=T`, usar um par sintético todo noturno de 60 min em D+1 civil, com 480 min diurnos no mesmo dia do juiz. A saída é `(60,60)+(420,0)`. Mata o mutante que reconhece a dobra só pela HE gravada positiva ou julga pela data civil. `ponto/calculador/regras.py:388–404,425–429` · `ponto/motor_calculo_v2.py:1013–1028,778–791`
-- **Guardas de identidade.** Com `S=0`, `22:00–02:00` sai `(240,240)`. Com `15:00–19:00` no mesmo dia, sai `(240,0)+(240,240)`. Manter o plantão de 26 h com prorrogação para distinguir o split cru, o teto da promoção e o adicional legal. A guarda com `S>0` e `N>T` deve matar o mutante que retira o teto da noturna. `ponto/tests/test_feriado_sem_limite_do_suprimido.py:67–87,380–401` · `ponto/tests/test_feriado_um_juiz_porta.py:611–632` · `ponto/calculador/regras.py:458–476`
-- **Selo L-086.** Injetar um quinto chamador de `_escrever_dobra_do_dia` sem guarda e, em outro mutante, deslocar uma chamada original para fora do `if` sem alterar as contagens. O selo deve apontar cada chamada desprotegida e vigiar escritas diretas fora do escritor. O alvo textual de `perde_noturno` agora fica em `_noturna_da_dobra_cheia`. `ponto/tests/test_selo_l086_feriado_previsto_nao_dobra.py:105–119` · `ponto/motor_calculo_v2.py:1945,2998–3001,3281–3287,3452–3454,3533–3539` · `ponto/tests/feriado_um_juiz_mutantes.py:386–388,788–797` · `ponto/calculador/regras.py:400–404`
-
-**Teste atual.** O PR3 existente é da comp. 11 e conserva **7,00 h noturnas** na sonda. Sua extensão à comp. 10 captura a mudança de **6,00 para 7,00 h**. O F11c existente já cobre outubro com um par `13:00–23:00` e conserva **9,00 h de HE100 feriado e 1,00 h de HE100 noturna** na sonda. Mudanças de expectativa no restante da suíte [nao verificado]. `ponto/tests/test_feriado_sem_limite_do_suprimido.py:254–262,310–314` · `ponto/tests/test_o280_bateria_da_lei.py:1783–1827`
-
-## 28/11 17:47 · sessao 9f225d9c1b90 · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · verificador · origem=Code
-
-**REPROVADO.** Na cópia entregue, o BACKLOG tem `ORDEM-VIVA-TOPO` e não tem `RAIAS`. Rodei o juiz sem flags, em modo de leitura, e ele imprimiu `RAIAS AUSENTE` com status `1`, antes das três listas. Mesmo com a linha instalada, o selo aceita um segundo commit como escritor das raias, e a sondagem pode atribuir à obra A a lease viva da obra B. `app/docs/BACKLOG.md:8`, `bin/rc_sem_colher.py:269`, `bin/rc_sem_colher.py:323`, `bin/rc_sem_colher.py:348`, `bin/tests/test_rc_sem_colher.sh:407`
-
-Os dois blobs conferem com o diff anexo. Conferi a sintaxe Bash e fiz sondas em memória, sem criar, editar ou apagar arquivos. A cópia está sem metadados Git. O commit informado, o selo integral, a instalação do `vercodex`, logs e ocorrências em produção ficam [nao verificado]. `bin/rc_sem_colher.py:375`, `bin/tests/test_rc_sem_colher.sh:62`, `bin/tests/test_rc_sem_colher.sh:546`
-
-### 1. Aval e item do BACKLOG
-
-- **Cabeça e pouso.** `cabecas` pula os terminais e seleciona o primeiro ID restante de cada raia, inclusive se falta a linha desse ID. A escolha de “pousado” está registrada e usa a autoridade existente, `_item_fechado`. Isso inclui os estados terminais no início de `[3]` e `~~` em `[2]` ou `[3]`. A seleção funciona no formato esperado, mas `raias` aceita nomes livres, raias repetidas e partes sem `=`. `<!-- RAIAS: qualquer -->` passa como uma raia vazia. Também aceita o primeiro comentário válido em qualquer lugar do BACKLOG, sem exigir que esteja junto ao ponteiro. `bin/rc_sem_colher.py:37`, `bin/rc_sem_colher.py:206`, `bin/rc_sem_colher.py:234`, `bin/hook_stop_fila1.py:59`, `bin/hook_stop_fila1.py:156`
-- **Escritor e frescor.** A ancestralidade detecta a linha de raias anterior à ordem, mas aceita uma edição independente posterior. O selo exige que esse segundo escritor passe em `raias-depois`, embora o aval atribua a escrita ao commit que move o ponteiro. O conteúdo usado para escolher as cabeças vem da árvore de trabalho, enquanto o frescor vem de `HEAD`. Assim, uma edição local das raias passa sob o carimbo de outro conteúdo. `git show` e ambos os `blame` também resolvem `HEAD` separadamente. E a regex do juiz aceita até o prefixo de um ponteiro incompleto, que o hook rejeita. `bin/rc_sem_colher.py:88`, `bin/rc_sem_colher.py:305`, `bin/rc_sem_colher.py:348`, `bin/hook_stop_fila1.py:265`, `bin/tests/test_rc_sem_colher.sh:405`, `bin/tests/test_rc_sem_colher.sh:472`
-- **Parada legítima.** `_pareis_do_topo` usa tudo até o primeiro `# RELATO`, descarta a substring `RESPONDIDA por` e aceita ID inteiro no texto anterior ao primeiro ` | `. Isso deixa texto histórico acima do título calar uma cabeça. Na cópia, as linhas 45, 89 e 113 passam como `PAREI` de censo, embora estejam fora da faixa que o Stop lê. O juiz aceita inclusive `PAREI: censo-OB-A | espera pessoa errada`, sem a forma literal nem prova de produtor que o reconhecedor da casa exige. `bin/rc_sem_colher.py:246`, `bin/rc_sem_colher.py:258`, `bin/hook_stop_fila1.py:516`, `bin/hook_stop_fila1.py:822`, `app/docs/RELATO.md:2`, `app/docs/RELATO.md:45`, `app/docs/RELATO.md:89`, `app/docs/RELATO.md:113`, `app/docs/RELATO.md:2422`
-- **Job vivo e prazo.** O prazo é a idade do arquivo regular mais novo que entrou na varredura. A ausência de job ou `PAREI` não é medida por 600 s. Uma cabeça sem arquivo na leitura pode listar imediatamente com `idade=?`. Um arquivo recente pode adiar o aviso sem haver uma parada legítima. O código só procura leases Codex de construtor. Jobs de pista e outros trabalhos vivos ficam fora. Se a cabeça tem 599 s na entrada, o laço observa apenas `.rc` novo e pode terminar aos 300 s sem listar a cabeça. Isso falha o RED de acordar em até 10 min que consta do item. `bin/rc_sem_colher.py:125`, `bin/rc_sem_colher.py:266`, `bin/rc_sem_colher.py:286`, `bin/codex_pergunta.sh:335`, `bin/suite.sh:383`, `bin/suite.sh:453`, `bin/disjuntor.py:2020`, `app/docs/BACKLOG.md:2264`
-- **Próximo passo e escopo.** `passo=` é a célula `[3]` com espaços normalizados e corte em 80 caracteres. Pode sair `registrada`, `SEM-LINHA` ou a descrição de uma regra. Em `FERIADO-L097-MOTOR`, por exemplo, a sequência de ações está em `[4]`. O diff estende o juiz existente, sem introduzir outro comando ou laço na sessão. O teto Opus não foi alterado pelo diff. A cópia já documenta o corte posterior de dois construtores em raias sem arquivo em comum. `bin/rc_sem_colher.py:300`, `bin/rc_sem_colher.py:357`, `bin/disjuntor.py:2020`, `app/docs/BACKLOG.md:2199`, `app/docs/BACKLOG.md:2264`, `CLAUDE.md:403`
-
-### 2. Escritores, leitores e semântica
-
-| Campo | Quem escreve e quem lê |
-|---|---|
-| **`RAIAS` e `ORDEM-VIVA-TOPO`** | Pelo aval fornecido, o commit que move o ponteiro é o escritor de `RAIAS`. O escritor efetivo da linha fica [nao verificado]. A edição do ponteiro é manual e o gerador republica a janela a partir do ponteiro até `OBRAS:FIM`. Ele conserva `RAIAS` se estiver dentro dessa janela e só tem guarda explícita para o ponteiro e `OBRAS:INICIO`. O Stop lê o alvo do ponteiro. O juiz novo lê a ordem interna de cada raia e usa o ponteiro como referência de frescor. A fixture escreve ambos e também os altera em commits separados. `app/docs/BACKLOG.md:8`, `bin/gerar_backlog.py:111`, `bin/gerar_backlog.py:119`, `bin/gerar_backlog.py:131`, `bin/hook_stop_fila1.py:246`, `bin/rc_sem_colher.py:206`, `bin/rc_sem_colher.py:313`, `bin/tests/test_rc_sem_colher.sh:71`, `bin/tests/test_rc_sem_colher.sh:401` |
-| **Células de `OBRAS`** | A sessão registra as linhas à mão. `backlog_estado.py` identifica a linha por `[1]` e escreve `[3]`. O gerador republica o bloco. O Stop lê `[1]` como ID, `[2]` como descrição e sinal de tachado, `[3]` como estado ou trava. O juiz novo usa a primeira linha daquele ID, chama `_item_fechado` e reaproveita `[3]` como próximo passo. A outra tabela dentro de `OBRAS` chama `[3]` de `portao`, e o gerador do painel também deriva estado de `obra`, `portao` e `onde esta`. Há dois usos da célula e formatos reais diferentes. `[4+]` ficam fora do cálculo novo. `CLAUDE.md:494`, `bin/backlog_estado.py:32`, `bin/backlog_estado.py:58`, `bin/gerar_backlog.py:103`, `bin/hook_stop_fila1.py:175`, `bin/hook_stop_fila1.py:275`, `bin/rc_sem_colher.py:218`, `bin/rc_sem_colher.py:300`, `app/docs/BACKLOG.md:727`, `app/docs/BACKLOG.md:1328`, `bin/gerar_backlog_topo.py:19` |
-| **`PAREI` no topo do `RELATO`** | A sessão escreve a trava e quem se espera. A negativa de censo compõe o literal e chama `esteira_vigia.no_topo`, que publica sob a trava do RELATO. `disco_estado` também escreve sua linha de máquina abaixo da janela do Stop, pela mesma porta de gravação. Stop, handoff e alarme existente leem essas linhas, com prova de censo. O juiz novo lê a faixa maior, usa o ID e o texto da trava, e usa `RESPONDIDA por` como veto. O mesmo `PAREI` pode calar a ociosidade sem provar espera nem devolver o turno no Stop. `CLAUDE.md:276`, `bin/disjuntor.py:311`, `bin/disjuntor.py:322`, `bin/disjuntor.py:334`, `app/core/esteira_vigia.py:865`, `bin/disco_estado.py:408`, `bin/disco_estado.py:441`, `bin/hook_stop_fila1.py:847`, `bin/hook_stop_fila1.py:1550`, `bin/handoff_sessao.sh:139`, `bin/alarme_sessao_ociosa.py:119`, `bin/rc_sem_colher.py:246` |
-| **`vaga.k.json`** | `codex_pergunta.sh` publica `abre`, `inicia` e `fecha` por troca atômica. `obra` vem de `CODEX_OBRA`. O wrapper lê o registro anterior e seu `id_chamada` para arquivá-lo, confere o dono nas atualizações e relê os hashes dos insumos em `inicia`. O juiz só lê `obra` e infere `k` pelo nome do arquivo. `codex_vagas_estado.py` lê `vagas.log`. O JSON é projeção que persiste após o fecho. Seu `obra` vira atribuição de lease no juiz, com a corrida descrita abaixo. `bin/codex_pergunta.sh:118`, `bin/codex_pergunta.sh:241`, `bin/codex_pergunta.sh:268`, `bin/codex_pergunta.sh:281`, `bin/codex_pergunta.sh:295`, `bin/codex_pergunta.sh:310`, `bin/codex_pergunta.sh:554`, `bin/rc_sem_colher.py:271`, `bin/codex_vagas_estado.py:4` |
-| **`vaga.k`** | O Code provisiona o inode no pouso. O titular toma o flock e passa o descritor ao executor. A admissão sonda o universo `1..3`, considera também a gêmea legada para k=1 e revalida a vaga própria. O juiz sonda apenas os inodes dos JSONs selecionados. O bit do kernel significa posse da vaga, inclusive antes de `GO`, depois de `RC` e durante uma sondagem de vaga livre. Portanto, “flock preso” tem alcance diferente de “executor em execução”. `bin/codex_admissao.py:33`, `bin/codex_admissao.py:37`, `bin/codex_admissao.py:188`, `bin/codex_admissao.py:205`, `bin/codex_admissao.py:235`, `bin/codex_admissao.py:244`, `bin/codex_admissao.py:297`, `bin/codex_admissao.py:307`, `bin/rc_sem_colher.py:279` |
-| **`meta.lock`** | O Code provisiona o inode. O wrapper a toma na admissão, na autorização e no fecho. `pausar.sh` também a toma, e o juiz passa a tomar flock exclusivo não bloqueante. O conteúdo do arquivo é irrelevante para esses leitores. O juiz descreve “presa” como “admissão em curso”, mas ela pode estar presa por uma pausa, um fecho ou outro juiz. `bin/codex_admissao.py:37`, `bin/codex_pergunta.sh:407`, `bin/codex_pergunta.sh:490`, `bin/codex_pergunta.sh:757`, `bin/pausar.sh:23`, `bin/rc_sem_colher.py:266`, `bin/rc_sem_colher.py:279` |
-| **`mtime` de `logs/<OBRA>` e dos arquivos** | O filesystem atualiza o `mtime` do diretório quando produtores criam, removem ou renomeiam entradas diretas. O wrapper é um produtor demonstrável com o temporário e o `mv` do `.rc`. O juiz usa o `mtime` dos diretórios para admitir a obra e as subpastas na janela de 24 h. Para `idade=`, usa só o maior `mtime` dos arquivos encontrados. Para `.rc`, lê conteúdo e `mtime` pelo mesmo descritor. O Stop pode usar `mtime` de arquivo em nanossegundos como prova de avanço. A espera usa o `ctime` do `.rc` para detectar publicação. A idade da atividade, a idade do diretório e a publicação são eventos diferentes. Outros produtores reais ficam [nao verificado]. `bin/codex_pergunta.sh:577`, `bin/rc_sem_colher.py:119`, `bin/rc_sem_colher.py:140`, `bin/rc_sem_colher.py:289`, `bin/hook_stop_fila1.py:693`, `bin/hook_stop_fila1.py:730`, `bin/disjuntor.py:2018` |
-
-No restante do diff, o wrapper grava `chamada=`, `rc=` e `fim=`. O juiz extrai só `rc`, com fallback para o primeiro número ou `?`. A sessão registra `colhido` e `superado`. O juiz usa `(obra, caminho, HH:MM do mtime)` para identificar o recibo, e `HH:MM` também é apresentação. Isso permite que uma reescrita no mesmo caminho e minuto herde a marca anterior. `SEM PROXIMA` ainda usa a hora da linha para inferir o prazo. `bin/codex_pergunta.sh:554`, `bin/codex_pergunta.sh:577`, `CLAUDE.md:340`, `app/docs/RELATO.md:15402`, `bin/rc_sem_colher.py:93`, `bin/rc_sem_colher.py:109`, `bin/rc_sem_colher.py:160`, `bin/rc_sem_colher.py:190`
-
-### 3. Reuso e derivações paralelas
-
-- O reuso de `_item_fechado`, `_casa_id_inteiro` e `_ocupada` é real. `_linhas_obras` repete a localização do bloco, a seleção da primeira linha e a divisão em células. `_ORDEM_RE` reinterpreta o marcador para o frescor. A pergunta nova “qual é a cabeça de cada raia?” é distinta da pergunta do Stop “qual é o item em curso?”. O Stop resolve esta última pelo alvo do ponteiro e aplica `_item_parado`, que inclui estados não terminais. `bin/rc_sem_colher.py:218`, `bin/rc_sem_colher.py:240`, `bin/rc_sem_colher.py:263`, `bin/rc_sem_colher.py:281`, `bin/rc_sem_colher.py:313`, `bin/hook_stop_fila1.py:178`, `bin/hook_stop_fila1.py:246`, `bin/hook_stop_fila1.py:287`
-- O recorte do topo e o reconhecimento de censo são rederivados. O Stop pula um `# RELATO` inicial e lê faixa literal de censo mais duas linhas úteis. Para o `PAREI` comum que devolve o turno, ele exige `!`, exclui casos especiais e compara o ID com a linha inteira. O juiz aceita `PAREI` comum sem `!`, corta no separador exato e para no primeiro título. A diferença de política sobre devolver o turno pode ser intencional. A aceitação de censo sem forma ou prova e a inclusão de história no topo mudam a validade da evidência. `bin/hook_stop_fila1.py:473`, `bin/hook_stop_fila1.py:516`, `bin/hook_stop_fila1.py:822`, `bin/hook_stop_fila1.py:1562`, `bin/hook_stop_fila1.py:1613`, `bin/rc_sem_colher.py:246`, `bin/rc_sem_colher.py:258`
-- As duas listas de `.rc` compartilham a leitura materializada e o parser de marcas. Cada uma volta a aplicar a folga, calcular caminho e hora local e percorrer o texto de marcas. O mesmo `agora` entra nas três listas. A consulta de lease ocorre depois e pode observar outro estado. `bin/rc_sem_colher.py:93`, `bin/rc_sem_colher.py:152`, `bin/rc_sem_colher.py:182`, `bin/rc_sem_colher.py:298`, `bin/rc_sem_colher.py:357`
-
-### 4. Admissão e travas
-
-- **A ordem de aquisição inicial coincide.** O wrapper pega meta e só então inicia o titular que tenta vaga. O juiz pega meta e só então tenta a vaga em `LOCK_NB`, libera o descritor da vaga na sondagem e fecha meta no `finally`. No ciclo completo, o wrapper volta a adquirir meta enquanto o titular já segura sua vaga, na autorização e no fecho. A tentativa do juiz na vaga é não bloqueante, então essa inversão no ciclo completo não cria deadlock. `bin/codex_pergunta.sh:499`, `bin/codex_pergunta.sh:757`, `bin/codex_pergunta.sh:407`, `bin/codex_admissao.py:95`, `bin/codex_admissao.py:188`, `bin/rc_sem_colher.py:279`
-- **Pode atrasar a admissão.** Pela entrada normal, meta serializa a contagem e a sondagem. A vaga livre que o juiz toma brevemente já foi solta quando a admissão protegida consegue contar, portanto não gera `SEM_VAGA` falso por essa via. Se o juiz ficar suspenso ou a sondagem de I/O demorar com meta presa, o wrapper pode esgotar seu prazo e devolver `75 META_OCUPADA`. Ocorrência em produção [nao verificado]. `bin/codex_admissao.py:244`, `bin/codex_admissao.py:264`, `bin/codex_pergunta.sh:501`, `bin/codex_pergunta.sh:518`, `bin/codex_vagas.conf:2`, `bin/rc_sem_colher.py:279`
-- **Pode atribuir a vaga à obra errada.** O juiz lê JSON de A antes de meta. Entre essa leitura e a aquisição, B pode tomar o mesmo inode e publicar seu JSON sob meta. O juiz entra depois, vê o flock de B, responde que A tem lease e cala A. A sonda em memória reproduziu esse encadeamento. No outro sentido, encontrar meta presa faz o juiz listar A mesmo com a lease de A viva. E um JSON ilegível ou inválido, inclusive de outra obra, pode derrubar a chamada antes de qualquer lista. O leitor do wrapper usa abertura não bloqueante e valida o tipo do arquivo. `bin/rc_sem_colher.py:269`, `bin/rc_sem_colher.py:279`, `bin/rc_sem_colher.py:298`, `bin/rc_sem_colher.py:361`, `bin/codex_pergunta.sh:255`, `bin/codex_pergunta.sh:552`, `bin/codex_pergunta.sh:559`
-
-### 5. Mordida do selo
-
-- As 69 entradas de mutantes têm âncora única, com 62 substituições distintas. Nas sondas em memória, os mutantes novos de ociosidade e frescor mudaram status ou saída esperada. Há testemunhas reais de 600 e 601 s, segunda obra da raia que listaria se considerada, pousada que tomaria a cabeça, `PAREI` no topo e no corpo, respondida, outra obra, JSON residual, lease e meta presas, pasta ausente ou velha e ID sem linha. A fixture põe o `mtime` dos diretórios em 60 s e, assim, exige que a idade venha dos arquivos. `bin/tests/test_rc_sem_colher.sh:385`, `bin/tests/test_rc_sem_colher.sh:417`, `bin/tests/test_rc_sem_colher.sh:423`, `bin/tests/test_rc_sem_colher.sh:431`, `bin/tests/test_rc_sem_colher.sh:442`, `bin/tests/test_rc_sem_colher.sh:449`, `bin/tests/test_rc_sem_colher.sh:547`, `bin/tests/test_rc_sem_colher.sh:605`
-- **Há cobertura vacuosa e lacunas.** `caso_bytecode` ignora status e stdout, então uma falha antes dos imports satisfaz sua asserção. `caso_ociosa_espera` começa com 20 min de idade e prova acordar na entrada, deixando de testar a travessia dos 600 s. Os casos de `RAIAS` usam só repos de fixture e deixam a ausência na árvore entregue passar pelo selo. O controle `raias-depois` exige aceitar a escrita separada. Os casos de lease mantêm o JSON estático, e `meta-ocupada` fixa o falso negativo como esperado. O censo de teste cala sem produtor vivo. `bin/tests/test_rc_sem_colher.sh:399`, `bin/tests/test_rc_sem_colher.sh:426`, `bin/tests/test_rc_sem_colher.sh:431`, `bin/tests/test_rc_sem_colher.sh:470`, `bin/tests/test_rc_sem_colher.sh:473`, `bin/tests/test_rc_sem_colher.sh:484`
-- **O arnés aceita qualquer falha do mutante.** `raias-ausente-cala` cai porque perde a mensagem exigida e, na fixture sem `RAIAS` também no `HEAD`, ainda sai com `1` por `RAIAS VELHAS`. Isso prova o diagnóstico, sem provar sozinho que a remoção da guarda produziria sucesso indevido. `caso_quebrado` prova a propagação genérica de erro com um juiz falso. Falta a integração específica `RAIAS AUSENTE/VELHAS` com a espera real. `bin/tests/test_rc_sem_colher.sh:399`, `bin/tests/test_rc_sem_colher.sh:470`, `bin/tests/test_rc_sem_colher.sh:532`, `bin/tests/test_rc_sem_colher.sh:558`, `bin/tests/test_rc_sem_colher.sh:623`, `bin/rc_sem_colher.py:315`
-
-### 6. `vercodex` e `ESPERA_UNICA`
-
-Pelo leitor sem flags informado no enunciado, o painel passa a mostrar sob `RC SEM COLHER` até 15 linhas das três classes, na ordem `RC SEM COLHER`, `RC SEM PROXIMA`, `OBRA OCIOSA`. Não há `RESUMO`, e `min_idade` começa em zero. As primeiras classes podem preencher o limite antes de qualquer `OBRA OCIOSA`. Na cópia, o stdout é só `RAIAS AUSENTE`. Com frescor recusado, seria só `RAIAS VELHAS`. O tratamento do status pelo executável instalado fica [nao verificado]. `~/.local/bin/vercodex:165` conforme o enunciado, `bin/rc_sem_colher.py:4`, `bin/rc_sem_colher.py:328`, `bin/rc_sem_colher.py:350`, `bin/rc_sem_colher.py:362`
-
-Com rc `1`, `ESPERA_UNICA` deixa o diagnóstico sair, pula o laço, ainda roda o `find` final e termina com status `1` pelo teste de `r`. Se um `.rc` novo aparecer entre a marca e o `find`, seu caminho pode sair junto do diagnóstico. Com rc `3`, a espera também pula o laço e termina com sucesso. `bin/disjuntor.py:2020`, `bin/disjuntor.py:2022`
-
-### 7. Classes de reprovação
-
-| Classe | Veredito na cópia |
-|---|---|
-| **2º juiz que duplica juiz registrado** | **Sim**, no recorte do topo e no reconhecimento de censo. O juiz de fechamento é reutilizado. `bin/hook_stop_fila1.py:516`, `bin/hook_stop_fila1.py:822`, `bin/rc_sem_colher.py:240`, `bin/rc_sem_colher.py:246` |
-| **2º escritor fora da porta** | **O selo permite.** Aceita a edição posterior independente. O diff não introduz escritor de conteúdo de produção. O escritor efetivo de `RAIAS` fica [nao verificado]. `bin/rc_sem_colher.py:323`, `bin/rc_sem_colher.py:345`, `bin/tests/test_rc_sem_colher.sh:407` |
-| **Relógio lido fora da borda** | **Não no juiz entregue.** Uma leitura explícita e três consumidores. A regressão ainda pode escapar do selo. `bin/rc_sem_colher.py:357`, `bin/tests/test_rc_sem_colher.sh:636` |
-| **Derivação paralela de fonte única** | **Sim.** Marcador e extração das linhas de `OBRAS`, recorte de `PAREI` e junção do JSON com o flock em instantes diferentes. `bin/hook_stop_fila1.py:265`, `bin/rc_sem_colher.py:218`, `bin/rc_sem_colher.py:246`, `bin/rc_sem_colher.py:269`, `bin/rc_sem_colher.py:313` |
-| **Selo ou RED sem mordida** | **Sim.** Bytecode pode passar com o juiz quebrado. O prazo em curso e a instalação real de `RAIAS` ficam descobertos. `bin/tests/test_rc_sem_colher.sh:399`, `bin/tests/test_rc_sem_colher.sh:473`, `bin/tests/test_rc_sem_colher.sh:484` |
-| **Ordem de trava** | **Há nova contenção e leitura fora da meta.** Sem ciclo de espera na vaga, conforme item 4. `bin/rc_sem_colher.py:273`, `bin/rc_sem_colher.py:279`, `bin/codex_admissao.py:95`, `bin/codex_pergunta.sh:757` |
-| **Pouso antes do pré-requisito** | **Pouso deste hash [nao verificado].** O RELATO registra FUJ e CUSTO F1 pousadas antes do despacho, e registra retenção da L097. O item do BACKLOG ainda põe a vez após FUJ e L097. O cumprimento desse pré-requisito fica [nao verificado]. `app/docs/BACKLOG.md:2264`, `app/docs/RELATO.md:15256`, `app/docs/RELATO.md:15382`, `app/docs/RELATO.md:15405`, `app/docs/RELATO.md:15406` |
-| **Campo com dois significados** | **Sim.** `[3]` como e
-
-[truncado em 20000 de 22821 caracteres]
-
-_8970 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8975 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
