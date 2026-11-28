@@ -1,7 +1,69 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/11/2026 18:05** · publicado em **28/11/2026 18:07** (UTC-3)
+> Ultima resposta processada: **28/11/2026 18:17** · publicado em **28/11/2026 18:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/11 18:17 · sessao 8d6201776744 · E4D-CONTRATO-ROTA-B · construtor · origem=Code
+
+**Resumo — E4D-CONTRATO-ROTA-B c2**  
+Cartão, modal e HTMX leem o texto e os carimbos da mesma composta entregue ao C21. `app/chamados/templatetags/chamados_tags.py:145`  
+Os parciais usam o filtro já registrado antes do HUP. Na janela com o worker antigo, o estado e as ações da resposta ficam ocultos. `fdbc1f782:app/chamados/templatetags/chamados_tags.py:144` · `app/templates/chamados/partials/_pergunta_card.html:22` · `app/templates/chamados/partials/modal_fio.html:159`  
+A análise estática da catraca apontou zero ocorrências nas 13 funções. Renderização Django, teto de consultas e produção [nao verificado]. `app/chamados/tests/test_e4c_f5_selo_catraca.py:332`  
+Entrega em diff local. O commit ficou impedido pela proibição expressa e pela proteção de `.git` nas regras da cópia. [nao verificado]
+
+### Arquivos tocados
+
+- `app/chamados/templatetags/chamados_tags.py:145` — o filtro existente entrega uma composta e passa esse mesmo objeto ao C21. A classificação de horário fica sob demanda, com uma avaliação compartilhada pelo aviso e pela frase. `app/chamados/templatetags/chamados_tags.py:158`
+- `app/templates/chamados/partials/_pergunta_card.html:22` — o cartão e o retorno HTMX exibem o texto exato julgado pelo C21, inclusive para respostas codificadas. A assinatura vigente controla selo, opacidade e ações. `app/templates/chamados/partials/_pergunta_card.html:23` · `app/chamados/views.py:401` · `app/templates/chamados/detalhe_local.html:310`
+- `app/templates/chamados/partials/modal_fio.html:159` — o modal usa a mesma leitura e mostra o selo com horário também quando houver validação vigente sem resposta. A pendência administrativa continua visível. `app/templates/chamados/partials/modal_fio.html:218`
+
+### Escritores e leitores
+
+| Valor | Quem escreve e quem lê |
+|---|---|
+| **Texto projetado e instante da resposta** | A porta humana fornece o texto e o instante sob trava. `registrar` salva projeção e ato `RESPOSTA` na mesma transação. A composta lê o texto da projeção e o instante da sequência. C21, a porta de validação e as três apresentações recebem essa leitura. `app/chamados/services/disputa_emissao.py:1489` · `app/chamados/services/disputa_emissao.py:1531` · `app/chamados/services/disputa_emissao.py:1567` · `app/chamados/models.py:4815` · `app/chamados/models.py:4661` · `app/chamados/services/validacao.py:770` |
+| **Validação vigente** | `_carimbar_validacao` fornece o ato `VALIDACAO` ao registrador. O redutor aplica a sequência e incorpora o legado sem linha correspondente. A porta lê a composta para `ja_validada`, e as telas leem o mesmo campo para selo e ações. `app/chamados/services/validacao.py:164` · `app/chamados/models.py:4549` · `app/chamados/models.py:4577` · `app/chamados/services/validacao.py:778` · `app/templates/chamados/partials/_pergunta_card.html:26` · `app/templates/chamados/partials/modal_fio.html:224` |
+| **Respondida, aviso e frase** | C21 produz `respondida`. O classificador produz `impl`, e `frase_da_resposta` produz `fr` com o regime de pontualidade fornecido pelo contexto. São valores de apresentação em memória. `app/chamados/juizes.py:1644` · `app/chamados/templatetags/chamados_tags.py:150` · `app/chamados/templatetags/chamados_tags.py:174` · `app/chamados/services/acoes_chamado.py:422` · `app/chamados/views.py:409` · `app/chamados/views.py:935` · `app/chamados/services/fio.py:599` |
+
+**Catraca.** Ela exige zero leituras indevidas de `respondida_em` e `validada_em` nas funções listadas. O diff satisfaz a checagem estática, inclusive no filtro. `espera_o_texto_do_colaborador` já entrega a composta e continua atendendo à catraca. `app/chamados/tests/test_e4c_f5_selo_catraca.py:13` · `app/chamados/tests/test_e4c_f5_selo_catraca.py:338` · `app/chamados/services/fio.py:213`
+
+### REDs e mutantes para o Opus
+
+1. **Texto e hora divergentes.** Faça a coluna de instante apontar para um ato antigo, registre uma resposta mais nova e deixe `07:00` no texto do ato vigente e `08:00` na projeção. Confira `08:00` e a hora do ato novo no GET do detalhe, no modal e no fragmento HTMX. Mutantes separados para `resposta_display` e para o carimbo cru. `app/chamados/models.py:4002` · `app/chamados/models.py:4549` · `app/chamados/models.py:4661` · `app/chamados/views.py:406`
+2. **Validação em ambos os sentidos.** Com ato `VALIDACAO` vigente e coluna nula, exija selo com hora e ausência de Validar no modal e no HTMX. A porta deve devolver `ja_validada` se houver resposta vigente. No GET do detalhe, o C6 deve retirar a pergunta da fila. Inverta com uma coluna cujo ato correspondente já foi desfeito por `DEVOLUCAO` e confira a volta da ação quando as demais guardas permitirem. Cubra também validação vigente com texto em branco. Mutante que consulta `perg.validada_em` em cada parcial. `app/chamados/juizes.py:1499` · `app/chamados/models.py:4577` · `app/chamados/services/validacao.py:770` · `app/templates/chamados/partials/modal_fio.html:224`
+3. **HTML novo com worker antigo.** Compile e renderize os dois parciais com a biblioteca de `fdbc1f782`, incluindo o contexto HTMX sem `folha_julga_pontualidade`. Exija HTML renderizado sem oferecer ações da resposta na janela. Repita com o Python novo e confira a composta. Mutantes que reintroduzem `|resposta_composta` ou retiram a vinculação do argumento no cartão. `fdbc1f782:app/chamados/templatetags/chamados_tags.py:144` · `fdbc1f782:app/chamados/views.py:404` · `app/templates/chamados/partials/_pergunta_card.html:20`
+4. **Catraca e recibo da c1.** Para a catraca, troque a composta pela instância crua em `espera_o_texto_do_colaborador` e, separadamente, aceite uma leitura opcional que possa escapar da composição. Para o recibo, intercale uma segunda resposta ou reabertura após a transação do primeiro POST. O JSON do primeiro POST deve conservar o instante do próprio ato. O mutante relê a coluna depois de liberar a trava. `app/chamados/services/fio.py:213` · `app/chamados/tests/test_e4c_f5_selo_catraca.py:237` · `app/chamados/services/disputa_emissao.py:1567` · `app/api/views.py:2653`
+
+## 28/11 18:11 · sessao a73a2252f368 · E4D-CONTRATO-ROTA-B · verificador · origem=Code
+
+**Resumo — E4D-CONTRATO-ROTA-B, c1: REPROVADO.** O cartão e o modal ainda divergem sobre a validação, a hora e o texto da resposta. `app/templates/chamados/partials/_pergunta_card.html:20–43` · `app/templates/chamados/partials/modal_fio.html:217–229`  
+**BLOQUEIA o pouso em um passo:** o HTML novo depende de um filtro que os workers antigos ainda não registraram. `CLAUDE.md:88–91` · `app/chamados/templatetags/chamados_tags.py:144–147`  
+**Recibo correto:** captura o instante do ato deste POST sob a trava. Resposta ou reabertura posterior não muda o recibo. `app/chamados/services/disputa_emissao.py:1489–1503,1567–1572` · `app/api/views.py:2653–2665`  
+**O achado (2) do `ver_cura4` caiu nesta cópia:** a catraca do fio passou e acusou os dois controles negativos em memória. `app/chamados/services/fio.py:213–225` · `app/chamados/tests/test_e4c_f5_selo_catraca.py:332–349`
+
+### Achados
+
+1. **BLOQUEIA — o modal ainda consulta os carimbos crus.** O GET do detalhe passa pelo C6 e carrega `decisoes`; o retorno HTMX carrega `decisoes` e renderiza o mesmo parcial. Os dois exibem o instante composto e usam `resposta.validada_em` para o selo, a opacidade e o acesso às ações. No modal, `perg.respondida` também chama o C21 sobre a composta, mas o horário vem de `perg.respondida_em` e os dois ramos de validação testam `perg.validada_em`. Com um ato `VALIDACAO` vigente e a coluna nula, o parcial mostra **validada**, o modal pode oferecer **Validar**, e a porta recusa com `ja_validada`. Reproduzi em memória a divergência dos valores entregues aos templates. A renderização Django ficou [nao verificado]. `app/chamados/services/acoes_chamado.py:345–358` · `app/chamados/views.py:394–410` · `app/templates/chamados/detalhe_local.html:307–310` · `app/templates/chamados/partials/_pergunta_card.html:20–43` · `app/templates/chamados/partials/modal_fio.html:217–229,274–296,345–348` · `app/chamados/services/validacao.py:770–780` · `app/docs/LEIS.md:60`
+
+2. **BLOQUEIA — o texto principal do cartão pode divergir do texto que a porta valida.** O parcial usa `perg.resposta_display`, que formata o texto de `DecisaoPergunta.leitura()`. O modal exibe `perg.resposta_colab`, e o C21, a frase e a classificação da validação usam o texto da projeção. O leitor cru que sobra no próprio cartão é esse texto em `leitura_da_resposta` e na guarda de `aplicacao_da_resposta`. Essa leitura da projeção é prevista pela E4C para **texto**. A divergência está em exibir outra fonte no campo principal. Com `07:00` no ato e `08:00` na projeção, confirmei em memória que o cartão recebe `07:00` para exibir e a composta entrega `08:00` ao juiz. A propriedade `resposta_display` também tem leitores na API e um teste que fixa sua leitura pelo ato, de modo que mudar a propriedade tem alcance além do parcial. `app/templates/chamados/partials/_pergunta_card.html:30–44` · `app/templates/chamados/partials/modal_fio.html:217–220,274` · `app/chamados/models.py:4002–4028,4661–4669` · `app/chamados/templatetags/chamados_tags.py:131–141,167–182` · `app/chamados/juizes.py:2136–2166` · `app/api/views.py:1163–1165,2579–2581` · `app/chamados/tests/test_e4c_f2_leitura_do_ato.py:329–334`
+
+3. **BLOQUEIA o pouso em um passo — o template pode chegar antes do filtro.** Pelo bind-mount documentado, o HTML muda quando entra na árvore e o Python é publicado pelo HUP. Se um worker com a biblioteca antiga compilar o parcial novo nessa janela, encontra `resposta_composta` ainda sem registro. Os dois leitores do parcial ficam expostos. O pré-requisito da E4C consta como pousado no registro da cópia. O pré-requisito aqui é o filtro novo estar carregado antes de o HTML depender dele. Ocorrência em produção [nao verificado]. `CLAUDE.md:88–91` · `bin/deploy.sh:324–327,354–360` · `app/chamados/templatetags/chamados_tags.py:144–147` · `app/templates/chamados/partials/_pergunta_card.html:2,20` · `app/chamados/views.py:406` · `app/templates/chamados/detalhe_local.html:310` · `app/docs/RELATO.md:15493,15501`
+
+4. **Fila — a nota do follow-up ainda pode ler uma resposta posterior.** O núcleo captura o recibo dentro do `atomic`, depois sai do bloco e volta a consultar a sequência via `p.resposta_display` para montar a nota. Se outra resposta entrar entre essas duas operações, a nota do primeiro pedido pode trazer o texto da segunda. O recibo continua com o instante do primeiro. Essa leitura da nota já existia no lado anterior do diff. `app/chamados/services/disputa_emissao.py:1567–1573,1596–1619` · `app/chamados/models.py:4002–4007,4549–4574`
+
+5. **Fila — os outros caminhos ainda têm leitores de instante cru e a absorção mantém a lacuna do caso 20.** O cartão do colaborador e `api_chamados_v2` ainda exibem a hora da coluna. Na absorção de irmãs, depois da releitura sob a trava, as guardas passam de resposta posterior e carimbo existente para a tentativa de `carimbar`, sem consultar `RECUSA` humana como veto próprio. O `ver_cura4` cita uma asserção de `pedido_id`, mas o arquivo da matriz e a execução desse caso nesta cópia ficaram [nao verificado]. `app/templates/chamados/partials/_card_atendimento.html:106,143,394` · `app/api/views.py:1163–1165` · `app/chamados/services/materializacao.py:1091–1129` · `app/docs/BACKLOG.md:2270`
+
+### Escritores e leitores rastreados
+
+| Campo ou valor | Escrita e leitura |
+|---|---|
+| `resposta_composta`, `respondida` e `validada_em` vigente | O filtro delega a `DecisaoPergunta.composta`. O redutor lê `decisoes`, aproveita o prefetch e incorpora o legado sem linha correspondente. `composta` entrega os dois instantes do redutor e o texto, `materializada_em` e `via_resolucao` da projeção. O cartão lê os dois instantes. A propriedade `respondida`, a porta de validação e a listagem da API usam a composição. C21 é o juiz registrado, e `validar_pergunta` é o escritor do ato de validar. `app/chamados/templatetags/chamados_tags.py:144–147` · `app/chamados/models.py:3974–3981,4505–4523,4549–4596,4661–4669` · `app/chamados/services/validacao.py:770–780` · `app/api/views.py:2566–2601` · `app/core/juizes.py:313` · `app/docs/JUIZES.md:38,102–109` |
+| `respondida_em`, `resposta_colab`, `validada_em` e `validada_por` da pergunta | O núcleo humano grava resposta e instante e limpa a assinatura anterior. Os caminhos automático e de recuperação pela trilha gravam resposta ou carimbo preservando a validação. A validação grava assinatura e ato. `carimbar` também pode preencher carimbos. Devolução, recusa, reabertura e ressuscitação limpam os campos conforme o ato. As colunas seguem lidas para legado, fotos, auditoria e comparação ato × coluna. `validada_por` não é lida pelo parcial. `app/chamados/services/disputa_emissao.py:1523–1546,1656–1720,1758–1803` · `app/chamados/services/validacao.py:164–179,300–319,380–398` · `app/chamados/models.py:1711–1731,3474–3493,4625–4638` · `app/templates/chamados/partials/_pergunta_card.html:20–43` |
+| `ato_em`, `com_recibo` e `respondida_em` do POST | A resposta humana fornece `_agora` depois de travar o colaborador e reler a pergunta. `registrar` confere a trava, salva a projeção e insere o lote no mesmo `atomic`. A resposta nova é o último item fornecido, e o núcleo copia seu `ato_em` antes de sair. Só a API pede o recibo. Web, declarações de hora e correção administrativa mantêm `(True, None)` em caso de sucesso. A recusa traz a mensagem. O redutor, a tarefa do dia e o histórico do modal também leem `ato_em`. O POST serializa o instante do pedido em ISO com fuso. A listagem de disputas serializa o instante vigente. `app/chamados/services/disputa_emissao.py:1471–1534,1567–1572,1619–1629` · `app/chamados/models.py:4732–4757,4815–4844,5090` · `app/chamados/views.py:1282–1288` · `app/chamados/services/declaracao_texto.py:445–454,723–735` · `app/chamados/services/acoes_disputa.py:417–447` · `app/chamados/services/tarefa_do_dia.py:388–404` · `app/templates/chamados/partials/modal_fio.html:204–212` · `app/api/views.py:2579–2581,2653–2665` · `app/config/settings/base.py:94–96` |
+
+**Catraca e recibo.** Rodei as nove checagens da catraca AST em memória. A função vigente deu zero ocorrências. Trocar a composta pela instância crua acusou `fio.py:225`. Restaurar o ramo com parâmetro opcional do `ver_cura4` acusou a leitura em `fio.py:226` da variante. Também executei o núcleo do recibo com substitutos em memória para a transação e a escrita. Simulei tanto uma resposta posterior quanto uma reabertura na saída do bloco. O retorno preservou o instante original nos dois casos. A variante que relê a coluna na saída devolveu o instante posterior ou `None`. O delta reutiliza o juiz, o escritor e a ordem de trava existentes. `app/chamados/tests/test_e4c_f5_selo_catraca.py:237–250,332–349` · `app/chamados/services/fio.py:213–225` · `app/chamados/services/disputa_emissao.py:1489–1503,1567–1572,1619` · `app/chamados/models.py:2932–2941,4815–4828`
+
+Os cinco blobs conferem com o lado novo do `diff.patch`. A cópia não tem metadados Git para confirmar o commit e seu pai. Ancestralidade `e48d95ed5` → `fdbc1f782`, suíte Django, concorrência real, contagem de consultas e efeito em produção [nao verificado].
 
 ## 28/11 18:05 · sessao f061f6ef8b29 · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · verificador · origem=Code
 
@@ -878,373 +940,4 @@ A leitura e a simulação foram feitas sem gravar arquivos. Validação do hash 
 - Restaurar `verbo == 'cobrar'` ou copiar a tabela para a folha. O RED de delegação e o selo Haiku devem capturar essas regressões. `app/folha/fora_da_folha.py:135`, `app/folha/tests/test_haiku_fora_da_folha.py:227`
 - Consultar `fio_pelos_verbos(verbos)` com o mapa inteiro, trocar `colab` por `admin` ou parar no primeiro PK elegível. O caso misto com dois destinos deve capturar os três mutantes. `app/folha/fora_da_folha.py:134`, `app/chamados/juizes.py:1799`
 
-## 28/11 15:05 · sessao 27b144c710dd · E4C-F5-INSTANTE · leitura · origem=Code
-
-## RESUMO
-
-- **3 causas distintas em 32 ocorrências.** Duas vêm do diff `b82a5ef08..5d183096b` e uma já estava na base. [vigiar_fio_morto.py:241](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/chamados/management/commands/vigiar_fio_morto.py:241), [fora_da_folha.py:133](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/folha/fora_da_folha.py:133), [RELATO.md na base:302](/home/ronald/codex_ws/b82a5ef08988438256b90c5d0b9d94f4552156e5/app/docs/RELATO.md:302)
-- **Do diff, 30 erros.** O vigia passou a exigir `indeterminado`, mas os dois dublês do contador fornecem `estoque`. [vigiar_fio_morto.py:241](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/chamados/management/commands/vigiar_fio_morto.py:241), [test_fio_mudo_placar.py:128](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/core/tests/test_fio_mudo_placar.py:128), [test_e4a2_c5_memoria.py:132](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/chamados/tests/test_e4a2_c5_memoria.py:132)
-- **Do diff, 1 falha.** O novo literal `'cobrar'` em `fora_da_folha` viola a asserção por AST. [fora_da_folha.py:133](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/folha/fora_da_folha.py:133), [test_haiku_fora_da_folha.py:235](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/folha/tests/test_haiku_fora_da_folha.py:235)
-- **Preexistente, 1 falha.** A regra de vocabulário encontra `recado` nas mesmas duas linhas de `RELATO.md` em ambas as cópias. [test_contract_vocabulario.py:46](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/pautas/tests/test_contract_vocabulario.py:46), [RELATO.md na base:302](/home/ronald/codex_ws/b82a5ef08988438256b90c5d0b9d94f4552156e5/app/docs/RELATO.md:302), [RELATO.md na base:15041](/home/ronald/codex_ws/b82a5ef08988438256b90c5d0b9d94f4552156e5/app/docs/RELATO.md:15041)
-
-### 1. Contrato do contador `ato_x_coluna` — 30 erros
-
-Todos os 30 tracebacks terminam em **`KeyError: 'indeterminado'`** em `Command.handle`, ao montar a linha `VFM|ATO_X_COLUNA`. O hunk `@@ -231,8 +235,11 @@` de `vigiar_fio_morto.py` acrescenta o acesso a `ato_x_coluna['indeterminado']`. O contador real devolve essa chave no hunk `@@ -6,20 +10,27 @@` de `vigia_ato_x_coluna.py`. Os hunks dos dois testes acrescentam `estoque` e `marco` aos dublês, deixando `indeterminado` ausente. [vigiar_fio_morto.py:241](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/chamados/management/commands/vigiar_fio_morto.py:241), [vigia_ato_x_coluna.py:33](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/chamados/services/vigia_ato_x_coluna.py:33), [test_fio_mudo_placar.py:128](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/core/tests/test_fio_mudo_placar.py:128), [test_e4a2_c5_memoria.py:132](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/chamados/tests/test_e4a2_c5_memoria.py:132)
-
-**`core.tests.test_fio_mudo_placar` — 20 erros do diff.** O hunk `@@ -125,7 +125,7 @@` altera o dublê que `_vigiar` instala antes de chamar o comando. [test_fio_mudo_placar.py:128](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/core/tests/test_fio_mudo_placar.py:128), [test_fio_mudo_placar.py:144](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/core/tests/test_fio_mudo_placar.py:144)
-
-| Ocorrências | Casos que chegam ao mesmo `KeyError` |
-|---:|---|
-| 5 | `test_RED_alvo_um_alarma_e_sai_dois_com_chave`, `test_zero_nao_alarma`, `test_RED_totais_c5_informativos_na_linha_e_no_carimbo_sem_alarme`, `test_hoje_do_carimbo_e_dia_civil_local_nao_data_utc_nem_competencia` e `test_mesma_funcao_alimenta_a_linha_e_o_carimbo`. [test_fio_mudo_placar.py:152](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/core/tests/test_fio_mudo_placar.py:152), [test_fio_mudo_placar.py:156](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/core/tests/test_fio_mudo_placar.py:156), [test_fio_mudo_placar.py:174](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/core/tests/test_fio_mudo_placar.py:174), [test_fio_mudo_placar.py:255](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/core/tests/test_fio_mudo_placar.py:255), [test_fio_mudo_placar.py:274](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/core/tests/test_fio_mudo_placar.py:274) |
-| 3 | `test_RED_c5_publica_esperado_real_e_placar_alarma_divergencia_com_dono`, com `(numero, esperado)` igual a `(1,1)`, `(1,0)` e `(0,1)`. [test_fio_mudo_placar.py:160](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/core/tests/test_fio_mudo_placar.py:160) |
-| 3 | `test_RED_carimbo_publica_esperado_do_contador_da_rodada`, com `(7,7)`, `(0,7)` e `(1,0)`. [test_fio_mudo_placar.py:241](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/core/tests/test_fio_mudo_placar.py:241) |
-| 9 | `test_mutantes_em_memoria_sao_rejeitados_pela_assercao_pretendida` falha na verificação anterior à aplicação de cada mutante listado no anexo. `leitor_ignora_divergencia`, `carimbo_esperado_literal`, `placar_rc_zero`, `carimbo_numero_literal`, `placar_sem_leitor`, `vigia_sem_contador_c5`, `vigia_sem_esperado_c5`, `placar_sem_comparar_c5` e `carimbo_sem_informativos_c5`. [test_fio_mudo_placar.py:316](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/core/tests/test_fio_mudo_placar.py:316), [test_fio_mudo_placar.py:333](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/core/tests/test_fio_mudo_placar.py:333) |
-
-**`chamados.tests.test_e4a2_c5_memoria` — 8 erros do diff.** O hunk `@@ -129,7 +129,7 @@` altera o dublê injetado em `_vigiar`, que executa o `handle` com esse retorno. [test_e4a2_c5_memoria.py:132](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/chamados/tests/test_e4a2_c5_memoria.py:132), [test_e4a2_c5_memoria.py:143](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/chamados/tests/test_e4a2_c5_memoria.py:143)
-
-- **2 diretos.** `test_RED_publicacao_e_comparacao_c5` e `test_RED_totais_c5_publicados_sem_virar_esperado`. [test_e4a2_c5_memoria.py:158](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/chamados/tests/test_e4a2_c5_memoria.py:158), [test_e4a2_c5_memoria.py:180](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/chamados/tests/test_e4a2_c5_memoria.py:180)
-- **6 subtestes.** `test_mutantes_em_memoria_mordem_na_assercao_pretendida` falha em `verificar()` antes de aplicar `vigia_sem_contador_c5`, `vigia_sem_esperado_c5`, `placar_sem_comparar_c5`, `vigia_sem_informativos_c5`, `disparar_sem_informativos` ou `vigia_sem_rotulo_informativo`. [test_e4a2_c5_memoria.py:41](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/chamados/tests/test_e4a2_c5_memoria.py:41), [test_e4a2_c5_memoria.py:223](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/chamados/tests/test_e4a2_c5_memoria.py:223)
-
-**`chamados.tests.test_e4a2_matriz_memoria` — 2 erros do diff por dependência.** O arquivo da matriz é idêntico nas duas cópias. `test_RED_alvo_um_no_estado_deixa_placar_vermelho` chama `C5MemoriaTest._vigiar(0, 0)` e herda o dublê alterado pelo hunk de C5. O subteste `placar_ignora_fio_mudo` de `test_mutantes_mordem_na_assercao_pretendida` chama o mesmo teste em `verificar()`, antes de aplicar o mutante. [test_e4a2_matriz_memoria.py:38](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/chamados/tests/test_e4a2_matriz_memoria.py:38), [test_e4a2_matriz_memoria.py:287](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/chamados/tests/test_e4a2_matriz_memoria.py:287), [test_e4a2_matriz_memoria.py:377](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/chamados/tests/test_e4a2_matriz_memoria.py:377), [test_e4a2_c5_memoria.py:132](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/chamados/tests/test_e4a2_c5_memoria.py:132)
-
-### 2. Literal de verbo no leitor — 1 falha do diff
-
-**`folha.tests.test_haiku_fora_da_folha`.** `test_MORDE_a_folha_nao_tem_tabela_de_verbo` levanta `AssertionError` na linha 235. A asserção espera uma interseção vazia entre os literais de string da AST e `{'cobrar', 'validar', 'decidir'}`. O hunk `@@ -122,6 +122,24 @@` de `fora_da_folha.py` introduz `_destinos_da_retencao`, cujo filtro `if verbo == 'cobrar'` acrescenta o único literal encontrado na interseção. A mesma extração na cópia da base devolve o conjunto vazio. [test_haiku_fora_da_folha.py:233](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/folha/tests/test_haiku_fora_da_folha.py:233), [test_haiku_fora_da_folha.py:235](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/folha/tests/test_haiku_fora_da_folha.py:235), [fora_da_folha.py:133](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/folha/fora_da_folha.py:133)
-
-### 3. Vocabulário proibido em `RELATO.md` — 1 falha preexistente
-
-**`pautas.tests.test_contract_vocabulario`.** `test_MORDE_o_produto_tem_UM_nome` levanta `AssertionError` na linha 46, porque `ruins` tem duas entradas e a asserção espera `[]`. A regra encontra a palavra `recado` em `RELATO.md:302` e `RELATO.md:15041`. O teste e o documento são idênticos entre as duas cópias, e a aplicação estática da regra encontra as mesmas duas ocorrências na base. [test_contract_vocabulario.py:19](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/pautas/tests/test_contract_vocabulario.py:19), [test_contract_vocabulario.py:46](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/pautas/tests/test_contract_vocabulario.py:46), [RELATO.md:302](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/docs/RELATO.md:302), [RELATO.md:15041](/home/ronald/codex_ws/5d183096b6dc873eb141669d7161f289aab6dadb/app/docs/RELATO.md:15041)
-
-A atribuição usa a comparação das duas cópias locais, a leitura dos tracebacks e as verificações estáticas. Uma nova execução da suíte na base ou no canário fica **[nao verificado]**. [nao verificado]
-
-## 28/11 14:56 · sessao a93a8f4909b4 · FERIADO-L097-MOTOR · leitura · origem=Code
-
-**RESUMO**  
-**Feito.** Conferi o corpo inteiro do motor na cópia e o hunk c3. A sonda está abaixo. `app/ponto/motor_calculo_v2.py:1536–1602`  
-**Veredito.** Totais A/B, universos, erros e `g4=0` na sombra [nao verificado].  
-**Próximo.** Rodar `bin/sonda_leitura.sh --sombra <arquivo.py>` e conferir a última linha `IMPACTO|rc=...`. `bin/sonda_leitura.sh:54–59,235–251`
-
-O corpo de `motor_c3` vem das linhas **1536–1602** da cópia indicada como HEAD, com as 17 linhas do anexo inseridas após **1584**. O blob local começa com `891199180` e a aplicação em memória reproduziu o prefixo `65f7046b2` do anexo. Hash do commit pela metadata Git [nao verificado]. `app/ponto/motor_calculo_v2.py:1536–1602`
-
-A sonda usa o universo real e faz duas passadas na mesma transação de leitura. As 24 somas mensais usam os campos numéricos que o escritor persiste. As somas incluem os valores conhecidos e `mudou_nulo` mostra transições de disponibilidade. Para o detalhe diário, a sonda usa a partição efetiva e intercepta em memória as duas operações finais de `DiaPago`. `g3` pode acompanhar outro grupo no mesmo dia e informa se a recusa registrada está vigente. `g4` inclui o resíduo diário e diferenças mensais sem delta diário comparável. `app/ponto/services/fechamento.py:619–622,995–1021,1124–1136,1152–1173,1199–1222,1237–1267` · `app/ponto/services/dia_pago.py:344–373` · `app/ponto/models.py:1265–1288,1335–1339`
-
-O Python opera em leitura. O launcher seleciona a sombra e o schema `juliani` e tem operações próprias de credencial, temporário e trilha no host. Execução pelo launcher nesta sessão [nao verificado]. `bin/sonda_leitura.sh:93–96,126–143,216–218,235–250`
-
-### Quem regrava a competência 10 por evento
-
-- **Batida.** `registrar_batida` chama `_fechamento_por_evento` após criar a batida. A retratação usa a mesma porta, e o ajuste retroativo que materializa uma saída entra por `registrar_batida`. A aprovação de justificativa por si só chama `invalidar_fechamento`. `app/ponto/registro_batida.py:170–198,287–302` · `app/ponto/services/justificativa.py:187–216,478–488`
-- **Ajuste de célula ou validação.** A edição e a regeneração da célula passam por `_o_chao_do_dia_mudou`, que aciona o recálculo por competência atingida. A validação de pergunta chama a porta com `data_evento`, e o aceite de folga usa o dia da folga. `app/ponto/portas/celula.py:392,490–503,682` · `app/chamados/services/validacao.py:627–628,787–799`
-- **Decisão de HE.** `decidir_he` grava a decisão e chama `recalcular_por_evento` pela data decidida. O caminho idempotente retorna antes dessa chamada. `app/ponto/portas/he.py:198–208,225–231`
-- **Escrita mensal.** `recalcular_por_evento` agenda em `on_commit`, resolve a competência pela janela da empresa que contém a data do fato e chama `recalcular_fechamento_mes` para um PK em modo de escrita. Se o fato cair na competência 10, o escritor usa `save()` ou `update()` conforme o status. A guarda da cópia lista apenas 09/2026. Quais eventos ocorreram e quais valores já foram regravados em produção [nao verificado]. `app/ponto/services/fechamento.py:37–51,510–513,623–630,1174–1227,1634–1644,1838–1864` · `app/ponto/services/dia_pago.py:714–731`
-
-```python
-if getattr(__import__("django.conf", fromlist=["settings"]).settings, "HASNER_SOMBRA", False) is not True:
-    print("IMPACTO|rc=1|erros=1|escopos=0|motivo=settings_sombra", flush=True)
-    raise SystemExit(1)
-
-import inspect
-import logging
-from collections import Counter
-from contextlib import redirect_stderr, redirect_stdout
-from decimal import Decimal
-from hashlib import sha256
-from io import StringIO
-from sys import _getframe
-from unittest.mock import patch
-
-from ponto.motor_calculo_v2 import CICLOS_FERIADO_SIMPLES, MotorBase, localizar
-
-
-def motor_c3(self, dia, entrada, periodo):
-    """L-097 BLOQUEIO TOTAL NO DIA SEM PREVISTO (aval `!` Ronald 26/10 22:1x -- zona inviolavel, UMA mudanca). -> None
-
-    A REGRA, nas palavras dele: *"dia sem previsto inteiro = ponta fora da janela"*. No dia cujo previsto e 0
-    PELO JUIZ (`_previsto_do_dia`: folga, feriado, sem escala vigente), com a empresa na janela, o par inteiro
-    e minuto fora do marco -- nao ha marco nenhum dentro do qual contar --, e pela L-097 *"nenhuma HE nasce
-    sozinha"*: conta ZERO e vira pendencia ate o admin Autorizar. Caso nominal: col841 17/10, folga, 12h02
-    pagas como HE sem decisao nenhuma (cartao 12h02 x Gestao de HE 0,00 h).
-
-    INVERTE O O263-FT (aval 13/10 19:0x: "na folga trabalhada nao ha marco, entao a janela nao recorta"):
-    la a ausencia de marco SOLTAVA o par; aqui ela o PRENDE inteiro. O selo de la troca a assercao.
-
-    O PAR SE CALCULA INTEIRO ANTES (duracao, intervalo, noturno), e o que ele PAGARIA muda de lugar: e esse o
-    numero que vira pendencia, o mesmo que Autorizar paga -- nunca o vao bruto com o intervalo dentro.
-    Autorizado (B2), previsto que nao e 0, `None` (sem juiz) ou empresa fora da janela: nada muda.
-    ALCANCE (aval Ronald 27/10 01:3x HE100-ALCANCE-A-PREMISSA (a); L-007, `ponto/calculador/regras.py`): folga SEM
-    escala certa (`escala_certa_no_dia` False) fica fora -- a hora segue em trabalhadas, sem o 100%.
-    """
-    if entrada is None or not float(periodo.minutos_trabalhados or 0):
-        return
-    # O DIA SEM PREVISTO DO AVAL E A FOLGA E O FERIADO -- os dois casos nominais (col841 17/10 folga, col43 12/10
-    # feriado) e o universo do laudo (35 dias, 34 em feriado). `previsto 0` SOZINHO e mais largo e foi MEDIDO
-    # (DIFF da 10 na sombra, 26/10 22:5x): pegava o INTERMITENTE (previsto DERIVA do realizado -- excecao declarada)
-    # e o dia de trabalho que o cadastro nao descreve, -1.693,83 h de trabalhadas em 32 colabs. A pergunta "e folga?"
-    # e o MESMO juizo que classifica a FT neste laco (`_folga_do_par`); "e feriado?" e `eh_feriado`, o juiz de
-    # feriado deste motor. Nenhum predicado novo: so os dois que ja decidem o dia.
-    _por_folga = bool(getattr(self, '_folga_do_par', {}).get(localizar(entrada)))
-    if not (_por_folga or self.eh_feriado(dia)):
-        return
-    if self._empresa_da_janela_do_dia(dia) is None:
-        return
-    if self._previsto_do_dia(dia) != 0:
-        return
-    self._carregar_decisoes_he()
-    if (getattr(self, '_he_decisoes', None) or {}).get(dia) == 'autorizado':
-        return
-    # ALCANCE (aval Ronald 27/10 01:3x HE100-ALCANCE-A-PREMISSA (a)): a folga SEM escala certa fica FORA do
-    # HE100 (nao zera, nao vira pendencia) -- o MESMO juiz `escala_certa_no_dia` que a L-007 (`ponto/calculador/regras.py`) ja usa para essa
-    # hora: entra em trabalhadas sem o 100%. Vale quando o par e folga (mesmo se tambem for feriado: ele esta em
-    # `periodos_ft` e `fechamento.py` aplica a `_certa` a todo `periodos_ft` antes de separar o feriado). Feriado
-    # SO por `eh_feriado` (nao-folga) segue bloqueado como antes. O juiz e o caro, por isso vai por ultimo; o
-    # cache e por calculo (nasce onde `_sem_previsto_fora` nasce). Sem colaborador conhecido (None) a regra se
-    # aplica como antes. `assinaturas_do_colab(so_escala=True)` volta antes de chamar o motor: sem recursao.
-    if _por_folga:
-        _cid = getattr(self, '_colab_do_calculo', None) or getattr(getattr(self, '_ec', None), 'colaborador_id', None)
-        if _cid is not None:
-            from escala.services.escala_certa import escala_certa_no_dia
-            if not escala_certa_no_dia(_cid, dia, getattr(self, '_escala_certa_cache', None)):
-                return
-            # FERIADO-L097-MOTOR (aval `!` Ronald 27/11 21:06, corte: *"feriado trabalhado e lei, paga direto pelo
-            # ciclo, nao entra no filtro de autorizar HE"*): com escala CERTA, a folga que e FERIADO sai daqui com
-            # o par intacto -- a rubrica e da particao de FT (`calculador/regras.py::particionar_ft`), que ja le a
-            # certeza e a dobra do ciclo; o mesmo total da incerta, que retorna logo acima. Folga comum segue
-            # pendente. O 12x36 segue pelos cortes vigentes (bloqueado): a pergunta e o CICLO, a mesma constante da
-            # fabrica (`CICLOS_FERIADO_SIMPLES`), nunca `feriado_em_dobra`, que a CCT pode ligar no 12x36. Feriado
-            # que nao e folga (so `eh_feriado`) e o colab desconhecido seguem bloqueados: leitura mais restritiva,
-            # perguntas (0) e (1) no topo do RELATO.
-            # c2 (reprovacao ver1 #1): o dia e o da PARTICAO que paga o par. `particionar_ft` pergunta
-            # `_dia_do_turno_do_par` e, quando ele difere do dia HERDADO que chega aqui (vao de 6 h do laco),
-            # leva o par ao dia do turno e ao vinculo DELE (`fechamento.py::contexto_por_dia`, de outra fatia),
-            # que esta guarda nao ve. So se libera o par cujo dia do turno E este dia: ai a particao nao remapeia
-            # e paga aqui, com o vinculo desta fatia. O par herdado segue bloqueado (`!` ao Ronald, sitio: a
-            # heranca do dia no laco do MotorBase).
-            if (self._dia_do_turno_do_par(entrada)[0] == dia and self.eh_feriado(dia)
-                    and getattr(self.escala, 'tipo_ciclo', None) not in CICLOS_FERIADO_SIMPLES):
-                return
-    _m = float(periodo.minutos_trabalhados)
-    periodo.minutos_fora_janela = float(periodo.minutos_fora_janela or 0) + _m
-    for _f in ('minutos_trabalhados', 'minutos_noturnos_relogio', 'minutos_noturnos_legais', 'minutos_extra',
-               'minutos_extra_50', 'minutos_extra_100', 'minutos_extra_100_feriado', 'minutos_extra_50_noturna',
-               'minutos_extra_100_noturna', 'minutos_intrajornada_indenizada'):
-        setattr(periodo, _f, 0.0)
-    # A TESTEMUNHA LE O MESMO PAR (L-099, LEI-AKITA 2): o oraculo (`alimentacao.py::segmentos_do_motor`) monta os
-    # segmentos de `efetivo_entrada/efetivo_saida`, nao de `minutos_*` -- MEDIDO na sombra: ele pagava o dia que
-    # o motor bloqueou (col300 22/09 folga 12,0 h; col365 12/10 feriado 12,0 h). O par bloqueado sai COLAPSADO
-    # (`efetivo_saida = efetivo_entrada`): a mesma familia do par invertido pela janela, que o leitor ja conta em
-    # `par_invertido_pela_janela` e nao paga. A decisao segue AQUI; o calculador nao ganha regra.
-    if periodo.efetivo_entrada is not None:
-        periodo.efetivo_saida = periodo.efetivo_entrada
-    periodo.alertas.append(
-        'DIA SEM JORNADA PREVISTA -- %d min fora da janela de HE (L-097, bloqueio total): pendencia na Gestao '
-        'de HE ate Autorizar.' % round(_m))
-    self._sem_previsto_fora.append({'dia': dia, 'minutos': int(round(_m)),
-                                    'hora': localizar(entrada).strftime('%H:%M')})
-
-
-ZERO = Decimal(0)
-EPS = Decimal("0.000000001")
-FERIADO = "horas_extras_100_feriado"
-FOLGA = "horas_folga_trabalhada"
-METODO = "_dia_sem_previsto_fora_da_janela"
-BASE = "a95c3432bc77f1094433e6aac3947460cb85b6d08419a15319a863c06821ebab"
-
-
-def decimal(valor):
-    return None if valor is None else Decimal(str(valor))
-
-
-def fmt(valor):
-    return "NA" if valor is None else format(valor, "f")
-
-
-def detalhe(valores):
-    return ",".join(f"{campo}:{valor:.9f}" for campo, valor in sorted(valores.items()))
-
-
-def delta_dia(a, b):
-    deltas = {campo: b.get(campo, ZERO) - a.get(campo, ZERO) for campo in a.keys() | b.keys()}
-    return {campo: delta for campo, delta in deltas.items() if abs(delta) > EPS}
-
-
-def parar_em_log_de_erro(_logger, registro):
-    if registro.levelno >= logging.ERROR:
-        raise SystemExit(1)
-
-
-def medir(estado):
-    from django.db import connection, transaction
-    from django.utils import timezone
-
-    from colaboradores.models import Empresa
-    from escala.servico_jornada import escala_vigente
-    from folha.export import _FERIADO_CLASSIFICADO_NO_MENSAL
-    from ponto.janelas import janela_fechamento
-    from ponto.management.commands.aplicar_09_corte_b import CAMPOS
-    from ponto.models import DecisaoHE, DiaPago
-    from ponto.services import dia_pago, fechamento
-
-    campos = tuple(c for c in CAMPOS if c not in ("mes", "ano"))
-    recalcular = fechamento.recalcular_fechamento_mes
-    original = getattr(MotorBase, METODO)
-
-    def simular_lavra(colab, mes, ano, **dados):
-        # app/ponto/services/dia_pago.py:370-373
-        class Memoria:
-            def filter(self, **filtro):
-                return self
-
-            def delete(self):
-                return None
-
-            def bulk_create(self, novas):
-                linhas.extend(novas)
-
-        linhas = []
-        with patch.object(DiaPago, "objects", Memoria()):
-            quantidade = dia_pago.lavrar(colab, mes, ano, **dados)
-        if quantidade != len(linhas) or not linhas or len({linha.data for linha in linhas}) != quantidade:
-            raise RuntimeError("captura_dia_pago")
-        por_dia = {}
-        for linha in linhas:
-            valores = {c: decimal(getattr(linha, c)) for c in dia_pago.CAMPOS}
-            valores["horas_extras"] = valores["horas_extras_50"] + valores["horas_extras_100"]
-            por_dia[linha.data] = valores
-        return por_dia
-
-    def passada(empresa_id, mes, ano, janela, ids, metodo, anterior=None):
-        marcas = {}
-
-        def observar(motor, dia, entrada, periodo):
-            antes = len(motor._sem_previsto_fora)
-            metodo(motor, dia, entrada, periodo)
-            marcas[id(periodo)] = (periodo, dia, len(motor._sem_previsto_fora) > antes)
-
-        class Coleta(dict):
-            def __setitem__(self, pk, furos):
-                # app/ponto/services/fechamento.py:1152-1173,1237-1267
-                chamador = _getframe(1)
-                if chamador.f_code is not recalcular.__code__ or pk in self:
-                    raise RuntimeError("origem_da_coleta")
-                v = chamador.f_locals
-                del chamador
-                colab = v["colab"]
-                if (colab.pk != pk or colab.empresa_id != empresa_id
-                        or (v["_data_ini"], v["_data_fim"]) != janela):
-                    raise RuntimeError("escopo_da_coleta")
-                r = v["resultado"]
-                certo, feriado, comum = v["_particao_ft"]
-                dias = simular_lavra(
-                    colab, mes, ano, periodos=r.periodos,
-                    ft_certa=certo, ft_feriado=feriado, ft_sem_escala=comum,
-                    orfaos_por_dia=v["_orfaos_por_dia"], faltas_por_dia=v["_faltas_por_dia"],
-                    atraso_por_dia=v["_atrasos_dia"], credito_por_dia=v["_creditos_dia"],
-                    reflexo_dsr=v["fechamento"].horas_reflexo_dsr,
-                    banco=v["fechamento"].saldo_banco_horas, abono_por_dia=v["_abono_dia"],
-                    previsto_por_dia=v["_prev_dia_m"], realizado_por_dia=v["_real_dia_m"],
-                    dia_da_jornada=r.dia_da_jornada, furos_do_motor=furos,
-                    versao_motor=v["_carimbo_regua"], regua_por_dia=v["_regua_por_dia"],
-                    evento_origem="recalcular_fechamento_mes",
-                )
-                contexto = v["_ap"].contexto_por_periodo_ft
-                bloqueios, pares, ocorrencias = set(), {}, Counter()
-                for p in r.periodos_ft:
-                    _, dia, bloqueado = marcas[id(p)]
-                    _, vinculo = contexto[id(p)]
-                    chave = (vinculo.pk, dia, p.entrada, p.saida)
-                    ocorrencias[chave] += 1
-                    chave += (ocorrencias[chave],)
-                    pares[id(p)] = (chave, dia, bloqueado)
-                    if bloqueado:
-                        bloqueios.add(chave)
-                marcas.clear()
-
-                esperado = {}
-                if anterior is not None:
-                    bloqueios_a = anterior[pk][1]
-
-                    def liberado(p):
-                        chave, dia, bloqueado = pares[id(p)]
-                        if (bloqueado or chave not in bloqueios_a or p.minutos_trabalhados <= 0
-                                or dia_pago._dia_de(p, r.dia_da_jornada) != dia):
-                            return False
-                        motor, _ = contexto[id(p)]
-                        return motor.eh_feriado(dia)
-
-                    def folga_comum(p):
-                        if not liberado(p):
-                            return False
-                        _, dia, _ = pares[id(p)]
-                        _, vinculo = contexto[id(p)]
-                        if (ano, mes) < _FERIADO_CLASSIFICADO_NO_MENSAL:
-                            vinculo = escala_vigente(colab, dia)
-                        return vinculo is not None and vinculo.feriado_vira_folga(dia) is False
-
-                    liberados_feriado = [f for f in feriado if liberado(f.periodo)]
-                    liberados_comum = [p for p in certo if folga_comum(p)]
-                    if liberados_feriado or liberados_comum:
-                        esperado = simular_lavra(
-                            colab, mes, ano, ft_certa=liberados_comum,
-                            ft_feriado=liberados_feriado, dia_da_jornada=r.dia_da_jornada,
-                        )
-                super().__setitem__(pk, (dias, bloqueios, esperado))
-
-        coleta = Coleta()
-        with patch.object(MotorBase, METODO, observar):
-            lidos = recalcular(
-                mes, ano, empresa_id=empresa_id, somente_leitura=True,
-                lavrar_dias_pagos=False, coletar_furos=coleta,
-            )
-        if lidos.keys() != ids or coleta.keys() != ids:
-            raise RuntimeError("universo_incompleto")
-        mensal = {pk: {c: decimal(valores[c]) for c in campos} for pk, valores in lidos.items()}
-        return mensal, coleta
-
-    def comparar(mensal_a, mensal_b, coleta_a, coleta_b, escopo):
-        linhas, grupos = [], Counter()
-        recusa_candidatos = {}
-        for pk in sorted(mensal_a):
-            dias_a = coleta_a[pk][0]
-            dias_b, _, esperados = coleta_b[pk]
-            com_delta = set()
-            for dia in sorted(dias_a.keys() | dias_b.keys() | esperados.keys(), key=lambda d: (d is None, d)):
-                a, b = dias_a.get(dia, {}), dias_b.get(dia, {})
-                mudou = delta_dia(a, b)
-                esperado = esperados.get(dia, {})
-                imprevisto = delta_dia(esperado, mudou)
-                if not mudou and not imprevisto:
-                    continue
-                com_delta.update(mudou)
-                onde = f"{escopo}|colab={pk}|dia={dia.isoformat() if dia is not None else 'NA'}"
-                for grupo, rubrica in (("g1", FERIADO), ("g2", FOLGA)):
-                    horas = esperado.get(rubrica, ZERO)
-                    if horas > EPS:
-                        grupos[grupo] += 1
-                        linhas.append(
-                            f"IMPACTO|GRUPO|{onde}|grupo={grupo}|rubrica={rubrica}"
-                            f"|A={a.get(rubrica, ZERO):.9f}|B={b.get(rubrica, ZERO):.9f}"
-                            f"|delta={mudou.get(rubrica, ZERO):.9f}|horas_liberadas={horas:.9f}"
-                        )
-                if imprevisto:
-                    grupos["g4"] += 1
-                    linhas.append(f"IMPACTO|GRUPO|{onde}|grupo=g4|delta={detalhe(mudou)}"
-                                  f"|delta_sem_explicacao={detalhe(imprevisto)}")
-                pagas = {c: mudou[c] for c in (FOLGA, "horas_extras_50", "horas_extras_100",
-                                               "horas_trabalhadas") if mudou.get(c, ZERO) > EPS}
-                if dia is not None and pagas:
-                    recusa_candidatos[pk, dia] = detalhe(pagas)
-
-            for campo in campos:
-                a, b = mensal_a[pk][campo], mensal_b[pk][campo]
-                if a != b and (a is None or b is None or campo not in com_delta):
-                    delta = None if a is None or b is None else b - a
-                    grupos["g4"] += 1
-                    linhas.append(f"IMPACTO|GRUPO|{escopo}|colab={pk}|dia=NA|grupo=g4"
-                                  f"|rubrica={campo}|A={fmt(a)}|B={fmt(b)}|delta={fmt(delta)}"
-                                  "|motivo=mensal_sem_delta_diario_comparavel")
-
-        if recusa_candidatos:
-         
-
-[truncado em 20000 de 24892 caracteres]
-
-_8955 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8957 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
