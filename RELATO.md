@@ -11034,6 +11034,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**28/11 19:33:24 disjuntor (NEGOU B1)** -- agente ad945077de7c9b986 -- Read -- alvo sha1:dfe3c240fe (101 car., na trilha privada)
+
 **28/11 19:27:46 disjuntor (NEGOU B1)** -- agente ad945077de7c9b986 -- Bash -- alvo sha1:b8c0ffc3da (123 car., na trilha privada)
 
 **28/11 19:26:46 disjuntor (NEGOU B1)** -- agente ad945077de7c9b986 -- ToolSearch -- alvo sha1:da39a3ee5e (0 car., na trilha privada)
@@ -15612,6 +15614,7 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 19:27 colhido E4D-CONTRATO-ROTA-B c4 opus final: REPROVADO (logs/E4D-CONTRATO-ROTA-B/c4/opus/laudo.md): 3 bloqueantes -- cura sem RED (RespostaParaTela, com_recibo, filtro dos 2 contratos, contexto HTMX, 2 ordens de deploy; git grep em tests/ = 0), LEI-AKITA dos commits c1-c3 com RED falso/ausente, mutante so da inversao de texto; 7 de fila; descartes da triagem procedem. Mao dupla: B3 nao segura merge, mas sem RED nao pousa (LEI-AKITA 5). Volta ao 5(a); postmortem Codex censo lancado (c4/postmortem)
 - 19:27 DESPACHO E4D-CONTRATO-ROTA-B c5: REDs dos 6 sitios + mutante da leitura pela composta -> Codex construtor logo apos o pouso da WRAPPER c1 (a guarda viva ainda recusa teste ao Codex; teto de opus construtor ocupado por ACORDA e WRAPPER) | classificacao da reprovacao -> Codex censo | fila do laudo -> BACKLOG no marco
 - 19:27 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3/raias_viva_copia.rc (19:27) rc 1: etapa interna do opus construtor c3, entrega pendente
+- 19:30 colhido E4D-CONTRATO-ROTA-B c4/postmortem/r.rc (19:30) rc 0: classificacao da reprovacao do opus (c4/postmortem/r.md, amostra conferida: c3/ver3/q.md:3-8) -- bloqueantes: 2 (c) fora do alcance (RED), 1 (e) nao perguntado (LEI-AKITA dos commits: falha de quem perguntou, a sessao); fila: 3 (a) falha do Codex (retorno com 3 significados, calcos sem prazo, modal com texto proprio), 3 (b) triagem omitiu (texto vigente/objeto sem pk, __getattr__, explicador.py:196) + 1 (b) com fila, 1 (e). Falhas do Codex (a): 3. Proxima pergunta de verificador da obra inclui a linha LEI-AKITA de cada commit
 - 13:4x NOTA O30-F3-CONSTRUIR: raia wt-o30f3-pouso2-133746 = main 2ec537701 + merge --no-ff ac4ad27ce (fe5335be7, merge limpo; delecao declarada test_anexar_documento.py, c14 L-111); ERRO-BOBO levado as 2 linhas uteis do topo (o B3 so le la); inteira pre-opus lancada (logs/O30-F3-CONSTRUIR/pouso2/suite.rc); depois opus final (mao unica).
 - 02:18 MOTIVO-AGENTE CODIGO-DOMINIO-VALIDO opus-final (PAPEL verificar, leitura final da mao unica folha/: o opus final nao e papel do Codex, CODEX item 5c) -> logs/CODIGO-DOMINIO-VALIDO/c1/opus/opus.md
 - 01:51 CODIGO-DOMINIO-VALIDO inteira pre-opus na pista em paralelo ao ver1: job 1128015101_f0d213df sha f0d213df9 -> logs/CODIGO-DOMINIO-VALIDO/c1/inteira/i.rc (achado procedente do ver1 = volta nova e cancela este job).
