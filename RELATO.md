@@ -11035,6 +11035,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**28/11 20:33:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:24158de762 (736 car., na trilha privada)
+
 **28/11 20:18:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4c88abcaed (225 car., na trilha privada)
 
 **28/11 19:37:32 disjuntor (NEGOU B1)** -- agente ad945077de7c9b986 -- Bash -- alvo sha1:fdf744cbba (64 car., na trilha privada)
@@ -15662,6 +15664,9 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 20:20 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c4/ver1/r.rc (20:19) BLOQUEIA: 1 realpath resolvido 2x (Stop x vigia, symlink troca entre as duas), 2 realpath nao estrito aceita caminho com componente ausente (regressao: antes o stat recusava), 3 produtor com duas identidades (herdado), 4 RAIAS ausente na copia (conduta do pouso B3); FILA mordida parcial (falta HEAD ok x arvore parado; OB-A/../OB-B nao discrimina) -> c5 opus construtor (bin/)
 - 20:21 DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c5: bloqueantes 1-3 + mordida (bin/) -> opus construtor na wt-acorda-sobre-rc-165542 (instrumento, sem arquivo em comum com a WRAPPER); 4 = conduta do pouso
 - 20:24 colhido FDS-FERIAS-COM-BATIDA-PORTA c6c/r.rc (20:22) Codex construtor rc 0: commit fd1b49c1b (5 arquivos, +53/-22, 0 except, 0 fallback): aridade do helper restaurada, sem vinculo antes do DNA, botao pelas constantes das rotas; backfill e subcausa descritos -> c6c/ver1 pre-verificador
+- 20:33 colhido CODEX-FAZ-TUDO-WRAPPER c1/pasta/pasta.rc (20:30) pasta de selos na wt: 16 vermelhos; 11 iguais a copia do main c28a09173 (base/placar.txt); test_codex_n_vagas rc 124 e os 4 novos (placar_conta_o_retido_do_lastro, placar_grade, rm_com_guarda, selo_espera_processo_morde) em medicao na base (base/nvagas.rc, base/quatro.rc)
+- 20:33 colhido FDS-FERIAS-COM-BATIDA-PORTA c6c/ver1/r.rc (20:30) pre-verificador BLOQUEIA 3, todos herdados do escritor do cartorio: backfill_b5_insumos troca ausencia_id sem refazer veredito; Conferir chamado aponta ids de chamados_do_colab, nao os do protesto; subcausa do dia indefinido sem campo lavrado. 3a volta Codex -> proximo passo opus decide fila x bloqueio (CODEX 5b/5d)
+- 20:35 DESPACHO PREPARA-MODO-SEM-CODE-2811-2035: (1) push do main pela regua -> sessao, ja (portao de leis rodado: 0 sitio tocado) | (2) MODO-CHAT-CODEX.md -> sessao, durante o push, commit depois | (3) brief do proximo passo por obra em voo -> sessao | (4) corte de 10% -> conduta
 - 13:4x NOTA O30-F3-CONSTRUIR: raia wt-o30f3-pouso2-133746 = main 2ec537701 + merge --no-ff ac4ad27ce (fe5335be7, merge limpo; delecao declarada test_anexar_documento.py, c14 L-111); ERRO-BOBO levado as 2 linhas uteis do topo (o B3 so le la); inteira pre-opus lancada (logs/O30-F3-CONSTRUIR/pouso2/suite.rc); depois opus final (mao unica).
 - 02:18 MOTIVO-AGENTE CODIGO-DOMINIO-VALIDO opus-final (PAPEL verificar, leitura final da mao unica folha/: o opus final nao e papel do Codex, CODEX item 5c) -> logs/CODIGO-DOMINIO-VALIDO/c1/opus/opus.md
 - 01:51 CODIGO-DOMINIO-VALIDO inteira pre-opus na pista em paralelo ao ver1: job 1128015101_f0d213df sha f0d213df9 -> logs/CODIGO-DOMINIO-VALIDO/c1/inteira/i.rc (achado procedente do ver1 = volta nova e cancela este job).
