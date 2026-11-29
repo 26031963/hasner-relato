@@ -331,8 +331,8 @@ RAIAS E POUSO (PISTA, 31/10; funde FILA-2-EM-RAIA-PROPRIA, POUSO-EM-COMBOIO e SU
      nao juiz de dominio; selo `bin/tests/test_agente_no_modelo.sh`). Agente nasce para CONSTRUIR ou VERIFICAR e termina quando entrega; o pedido
      declara a linha `PAPEL: construir` ou `PAPEL: verificar` (a LEITURA FINAL do verificador vale como verificar) e passa
      `model` explicito igual ao da sessao (o agente com `model: inherit`, o verificador, pode omitir). Construtor opus so
-     com copia `wt-*` e linha `ARQUIVOS:` que toque models em pacote (models/), migrations, crons.py ou bin/ (CODEX item 2): ao menos um caminho da linha casa a
-     regex de uma dessas tags do wrapper, e models/ e todo caminho com um segmento models/ em qualquer nivel, inclusive sob
+     com copia `wt-*` e linha `ARQUIVOS:` que toque models em pacote (models/), crons.py, .claude/, .git* ou a lista fechada de bin/ (JUIZ-FECHADA) (CODEX item 2): ao menos um caminho da linha casa a
+     regex de uma dessas tags do wrapper ou o JUIZ-FECHADA dele (executado do texto do wrapper; selo novo ainda inexistente nao abre), e models/ e todo caminho com um segmento models/ em qualquer nivel, inclusive sob
      templates/ (models.py nao abre). Leitura, censo,
      sonda e espera em subagente sao recusadas: use bin/codex_pergunta.sh (excecao: CODEX item 2). Entrega dependente de
      suite = comando + caminho do log. Agente ocioso ou relendo log de obra fechada e encerrado no ato. ESPERA DA SESSAO =
@@ -385,16 +385,26 @@ CODEX (PISTA, 31/10; funde GPT6-CODEX-SO-LEITURA, CODE-CHAMA-CODEX, CODEX-PADRAO
      `bin/sonda_leitura.sh`, saida raspada antes do Codex; CODEX-SONDA-LEITURA no CORTES.md). A via pelo chat (Ronald) le a
      resposta por `bin/gerar_codex_estado.py`. UMA escrita permitida, e so ela: o papel construtor abaixo -- codigo de producao (app/, motor, models.py)
      E teste/RED pelo rito RED-CERTO (aval CODEX-FAZ-TUDO-2811-1735, que substitui a CCM-OPCAO-A 27/11: a sessao confere o motivo certo
-     do RED + o mutante da regra, o opus VERIFICADOR, sem teto, aprova, a sessao grava). Fica SO com o opus: `bin/`, hooks e kernel do Code
-     (`.claude/`, CLAUDE.md), migration (mao unica) e `app/config/crons.py` (fora do aval WRAPPER-JA-2811-1840); mao unica de
-     dinheiro/exportada segue com opus verificador final. O VIVO (CODEX-FAZ-TUDO-WRAPPER): a guarda do wrapper (PROIBIDOS do
-     `_INVENTARIO_PY`, rc 3) recusa, entre outros, migrations de qualquer app, `app/config/crons.py`, `bin/` da raiz, CLAUDE.md, `.claude/` e todo caminho
+     do RED + o mutante da regra, o opus VERIFICADOR, sem teto, aprova, a sessao grava). Desde o CODEX-FAZ-TUDO-WRAPPER-2 o construtor
+     escreve tambem `bin/` e migrations (migration segue MAO UNICA; o Codex nunca roda migrate nem HUP), MENOS a LISTA FECHADA,
+     que fica SO com o opus: os 12 de `bin/` do JUIZ-FECHADA (`codex_pergunta.sh`, `disjuntor.py`, `hook_stop_fila1.py`, `deploy.sh`,
+     `pista_certifica.sh`, `mao_unica.py`, `raspar_publico.py`, `commit_msg.sh`, `hooks.sh`, `pre-push.sh`, `codex_admissao.py`,
+     `codex_vagas.conf`), os selos de `bin/tests/` que nomeiam um deles (no texto da wt ou da base), `.claude/`, `.git*`, CLAUDE.md
+     e `app/config/crons.py`; mao unica de dinheiro/exportada segue com opus verificador final. MERGE que toca `bin/` ou
+     migrations so commita com `APROVA-DIFF <OBRA> guardado=<sha256>` num arquivo de `logs/<OBRA>/final/` de CADA obra declarada
+     (o opus final aprova O DIFF QUE POUSA, inteiro menos `app/docs/`, em bytes: `bin/disjuntor.py --digest-guardado <arvore>`;
+     outro digest, laudo sem a linha ou obra sem recibo = recusa no `bin/commit_msg.sh`; a obra do recibo e lida com a MESMA
+     identidade e gramatica do `OBRA:` (cauda inclusa, `O9 (C)`); `logs/<OBRA>/final/` vale so se o caminho RESOLVIDO e o proprio
+     (ancestral ou final/ symlink = recusa), por UMA definicao (bloco FRONTEIRA-FINAL do wrapper, executado pela porta); saida do Codex em `logs/<x>/final/` = rc 2 no wrapper; em TODO papel a resposta,
+     os sidecars e o LOGD so sob `logs/` da raiz, antes da vaga, senao rc 2). LIMITE: so o commit do MERGE passa pela porta -- ff, cherry-pick, rebase e commit comum nao, e o deploy
+     nao le o recibo. O VIVO (CODEX-FAZ-TUDO-WRAPPER-2): a guarda do wrapper (PROIBIDOS do
+     `_INVENTARIO_PY` e JUIZ-FECHADA, rc 3) recusa, entre outros, a lista fechada, `app/config/crons.py`, CLAUDE.md, `.claude/`, `.git*`, o que fica fora de app/ e bin/ e todo caminho
      com um segmento `models/` em qualquer nivel (qualquer extensao, inclusive sob templates/, pasta e nome com quebra de linha, sem
-     isencao), e ACEITA teste, motor, models.py, porta de celula e core/juizes.py quando nenhuma outra recusa se aplica. PROIBIDO: outro sandbox,
+     isencao), e ACEITA teste, motor, models.py, porta de celula, core/juizes.py, `bin/` comum e migrations quando nenhuma outra recusa se aplica. PROIBIDO: outro sandbox,
      `-C` na arvore viva, chamada sem wrapper, `--dangerously*`, Codex escrevendo codigo de producao FORA do papel construtor,
      mexer em config do Code, cron novo.
      CONSTRUTOR (L-126, CODEX-CONSTRUTOR-NEGOCIO): copia propria `--construtor ~/wt-codex-<obra>-NNNNNN`, escrita so em
-     `<wt>/app`, inventario no fim (varredura de FS) proibido ou falho = rc 3 (guarda no wrapper); descartar a wt e CONDUTA do
+     `<wt>/app` e `<wt>/bin` (`-C <wt>/app --add-dir <wt>/bin`), inventario no fim (varredura de FS) proibido ou falho = rc 3 (guarda no wrapper); descartar a wt e CONDUTA do
      Code (o wrapper nao remove a wt) e SO pelo comando da `.recusa`, `flock -n <wt> git -C <vivo> worktree remove --force <wt>`
      (lease da wt presa por outra chamada = recusa), EXCETO rc 3 motivo=LEASE_PERDIDA (titular da lease sem prova de vida):
      nada se usa e a wt NAO se remove, outra chamada pode estar nela. O wrapper guarda ate N Codex construtores por repositorio, N = `vagas_codex` do blob
@@ -412,11 +422,12 @@ CODEX (PISTA, 31/10; funde GPT6-CODEX-SO-LEITURA, CODE-CHAMA-CODEX, CODEX-PADRAO
      `DESPACHO <id>: a,b -> Codex | c -> sonnet | d -> opus`. CODEX (primeiro, sempre) = leitura de codigo, rastrear classe,
      censo pela regra, quem-mais-le, autopsia de escritor/leitor, contra-exemplo, sonda de prod (contagem, censo de frota,
      caso de colab, conferencia de laudo), pre-verificacao de diff, leitura de LOG, casos RED (descritos; e escritos pelo construtor, CODEX-FAZ-TUDO-2811-1735) e briefs. Codex construtor e o
-     PADRAO para todo app/ que bin/codex_pergunta.sh permite -- codigo e teste/RED (rito RED-CERTO) --; o OPUS (modelo da sessao) constroi SO `bin/` da raiz (hooks de `bin/`
-     inclusive), migration, `app/config/crons.py` e todo caminho com um segmento `models/` em qualquer nivel (models.py nao), e, fora disso, so verifica e carimba (a leitura final). Vale a guarda viva
-     (codex_pergunta.sh::_INVENTARIO_PY: models em pacote (models/), migrations, crons.py e bin/ -- tags da lista PROIBIDOS do
-     `_INVENTARIO_PY`, `bin/disjuntor.py::OPUS_CONSTROI_TAGS`): o construtor opus abre so com copia `wt-*` e ao menos um
-     caminho da linha `ARQUIVOS:` que case a regex de uma dessas tags, lida do wrapper. SONNET em
+     PADRAO para todo app/ e bin/ que bin/codex_pergunta.sh permite -- codigo e teste/RED (rito RED-CERTO) --; o OPUS (modelo da sessao) constroi SO a lista fechada de `bin/`
+     e os selos que a testam, `.claude/`, `.git*`, `app/config/crons.py` e todo caminho com um segmento `models/` em qualquer nivel (models.py nao); `bin/` comum e migration
+     sao do Codex construtor (CODEX-FAZ-TUDO-WRAPPER-2); fora disso, so verifica e carimba (a leitura final). Vale a guarda viva
+     (codex_pergunta.sh::_INVENTARIO_PY: models em pacote (models/), crons.py, .claude/, .git* e a LISTA FECHADA de bin/ (JUIZ-FECHADA) -- tags da lista PROIBIDOS do
+     `_INVENTARIO_PY`, `bin/disjuntor.py::OPUS_CONSTROI_TAGS`, mais `bin/disjuntor.py::juiz_fechada`): o construtor opus abre so com copia `wt-*` e ao menos um
+     caminho da linha `ARQUIVOS:` que case a regex de uma dessas tags ou o JUIZ-FECHADA, lidos do wrapper. SONNET em
      subagente SO para leitura, censo ou sonda com rc LIMITE (75) ou falha do Codex: `model: sonnet`, `PAPEL: <papel>`, a
      obra no pedido e a linha `DESPACHO <obra>: ... -> sonnet` citando rc 75 ou falha do Codex no RELATO; espera em
      subagente nunca. Sessao principal nao faz sonda, DIFF de leitura nem contagem inline. Construtor que acha divergencia
