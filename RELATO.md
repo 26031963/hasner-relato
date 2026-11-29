@@ -11046,6 +11046,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 01:56:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a22db1b37f (232 car., na trilha privada)
+
 **29/11 00:54:03 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:ccc15ef0ad (42 car., na trilha privada)
 
 **29/11 00:51:15 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:a5d8717264 (595 car., na trilha privada)
@@ -15827,8 +15829,12 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 01:41 PUXADA E4D-CONTRATO-ROTA-B -> vaga 1 (c7 construtor: disputa_obj do detalhe pelo juiz do fio + RED empate/destino + janela do detalhe historico)
 - 01:42 PUXADA FERIADO-SEM-LIMITE-DO-SUPRIMIDO -> vaga 2 (c11p construtor: guardada volta ao ramo historico no export, 59a:77 pela regra, RED 09 guardada x 11, FILA 2 restaurar_fechamento, mutante da guarda de leitura, comando do DIFF de frota da 09)
 - 01:50 colhido E4D-CONTRATO-ROTA-B c7/r.rc (01:48) rc=0: CODEX_RESULTADO OK, 7 arquivos (+43/-16 em 5 + 2 novos), 0 except novo, 0 timezone.now novo; detalhe/Reabrir/Regularizar pelo juiz fio._disputa_do_chamado; commit na copia 888d79eaa; verificador c7/ver1 disparado (delta 09aa95194..888d79eaa)
-- 01:58 colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11p/r.rc (01:50) rc=0: CODEX_RESULTADO OK, 7 arquivos (+191/-27), 0 except novo, 0 timezone.now novo; _feriado_no_mensal: guardada -> ramo historico antes do corte por data; FILA 2 (restaurar_fechamento retornar_motivo, comando conta so o restaurado); mutante da guarda de leitura; commit na copia 6a5519ebd
-- 01:58 FERIADO c11p: verificador c11p/ver1 disparado (delta 1501d888..6a5519ebd); Codex leitura c11p/diffsonda disparado (sonda do DIFF de frota do TXT da 09, pai 6b0c2d19 x cura, na sombra)
+- 01:52 colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11p/r.rc (01:50) rc=0: CODEX_RESULTADO OK, 7 arquivos (+191/-27), 0 except novo, 0 timezone.now novo; _feriado_no_mensal: guardada -> ramo historico antes do corte por data; FILA 2 (restaurar_fechamento retornar_motivo, comando conta so o restaurado); mutante da guarda de leitura; commit na copia 6a5519ebd
+- 01:52 FERIADO c11p: verificador c11p/ver1 disparado (delta 1501d888..6a5519ebd); Codex leitura c11p/diffsonda disparado (sonda do DIFF de frota do TXT da 09, pai 6b0c2d19 x cura, na sombra)
+- 01:55 colhido E4D-CONTRATO-ROTA-B c7/ver1/r.rc (01:53) rc=0: BLOQUEIA 2 (vinculo cruzado: detalhe/Reabrir sem a guarda de dono de views_cobrar.py:166, conferido; alvo/contagem GET x POST sem conferencia do anunciado) + FILA (todas_validadas sem mordida); empate e destino SEM ACHADO
+- 01:55 PUXADA E4D-CONTRATO-ROTA-B -> vaga 1 (c8 construtor: guarda de dono como views_cobrar.py:166 + pk/contagem anunciados conferidos sob a trava + REDs)
+- 01:57 colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11p/diffsonda/r.rc rc=0: sonda do TXT da 09 (montar_linhas_export pela entrada da tela + competencia_entregue registro=True, READ ONLY no sombra); ajuste da sessao: _feriado_no_mensal por getattr (pai 6b0c2d19 nao tem); DIFF m9 pai x cura em voo na sombra (diffsonda/roda.sh, snap-feriado-c11p-015701)
+- 01:57 colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11p/diffsonda/diff.rc (01:57) rc=1: docker 125, snapshot sem app/logs e app/media (memoria worktree-precisa-logs-e-media); pastas criadas, relancado
 - 21:20 PUXADA FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11f -> vaga Codex construtor: lote por pk crescente com veto so de ordem (supera o "1 por transacao" da c11e) + --aplicar com barrado > 0 sai com erro antes do commit | CODEX 5d: ja escalonado ao opus no c11c (laudo c11c/opus), REDs da sec.6 ao opus depois do verificador
 - 21:16 NOTA ORDEM-VIVA-2811-2120 aplicada: ponteiro ORDEM-VIVA-TOPO movido da 1825, RAIAS reescrita (E4D antes de RAMO2; INSTRUMENTO = WRAPPER, WRAPPER-2, ACORDA, CUSTO, CLAUDE-MD-ENXUTO, SESSAO-LE-SO-O-RESUMO, PISTA3-CHROMIUM-SAI; PISTA3-NA-ESTEIRA e INVENTARIO-GERADOR fora), linha SESSAO-LE-SO-O-RESUMO criada, verordem OK (BACKLOG:1936); aval em logs/AVAIS-1515/ordem_viva_2811_2120.txt; commit depois do push3
 - 21:09 DECIDIDO PELA LEI escala/tests/test_contract_sombra_celula_ausencia.py:29 (ALLOWLIST_LEITORES vazia ate a F4): col327 nao e teste, e codigo -- portas_retencao.py:34 le CelulaDia.ausencia_id (sombra) e volta a ler a cobertura | contestavel | DESPACHO FDS c8 -> Codex construtor, lancado quando c7t/job.rc chegar (nao editar arvore em medicao); FILA: regex do selo sombra cega a getattr (opus)
