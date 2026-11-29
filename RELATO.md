@@ -11060,6 +11060,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 11:10:37 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:128bfeb8cb (58 car., na trilha privada)
+
 **29/11 10:50:24 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:128bfeb8cb (58 car., na trilha privada)
 
 **29/11 10:36:41 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4ad8dba54b (127 car., na trilha privada)
@@ -16138,3 +16140,8 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 10:53 DESPACHO INVENTARIO-V0-ESPINHA-2911-1100: leitura da ESPINHA-E (estado hoje, rito, dependencias, tamanho) -> Codex leitura (logs/INVENTARIO/v0-1100/, sem vaga) | amostra + GRADE + json/md + contrato no dossie -> sessao. Ordem viva intacta.
 - 10:58 colhido DESLIGADO-PORTA-DO-CHAMADO opus final c17 (agente, 10:58): APROVADO, 0 BLOQUEIA, 7 FILA (tudo-ou-nada sem medida de frota, _COLAB_EM_CASCATA 2 significados, 2 universos de tranca, composicao em 2 sitios, relogio desligamento.py:48, corrida 27, texto crons.py:769-775), laudo c17/opus/opus.md. CONDICAO: arvore mesclada com main (33 arquivos, test_medida_turno_do_par.py dos dois lados) precisa de inteira propria. Merge do main na copia (c18) RECUSADO pelo B3 armado (rc 3) -- abortado, copia limpa em ca84a4590; c18 + inteira entram quando o Ronald responder a lei DESLIGADO-PRONTO-COM-PASSIVO-SO-DRY e rearmar o B3 (nao escrevo DESENHO).
 - 11:04 colhido AUSENCIA-EFEITO-PELO-ESTADO c2-0910/inteira/r.rc (11:03) rc=1: Ran 18483 FAILED (errors=1) -- ponto/tests/test_aus_salvar_erro.py:72 ancora em 'abrirPainel(id, row)' que a c2 trocou por replaceState+location.reload() (tela le o servidor). PUXADA AUSENCIA-EFEITO-PELO-ESTADO c3-1105 -> vaga Codex: re-ancorar a ordem recusa < reload sem afrouxar + mutante.
+- 11:06 colhido ORDEM-VIVA-2911-0950 push/r.rc (11:06) rc=0: pre-push OK, 6810e7343..bafb36d5b no origin; pos_push 5e08b1e52.
+- 11:07 colhido AUSENCIA-EFEITO-PELO-ESTADO c3-1105/r.rc (11:06) rc=0: test_aus_salvar_erro.py:71-78 re-ancorado (recusa com return < replaceState < reload), 3 mutantes falham, 0 except; commit 0a518024f; inteira em c3-1105/inteira/.
+- 11:11 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c1-246/r.rc (10:50) rc=2 PRE_CHECK CENSO (sem brief *brief*.md da obra; rc 2 nao e reprovacao): brief c1-246/brief_c1_246.md escrito do DOSSIE-246 secao 3 (escritores/leitores arquivo:linha, decisoes, 0 perguntas de lei); relancado.
+- 11:12 colhido FERIADO-L097-MOTOR c5/ver1/r.rc (10:47) rc=0: BLOQUEIA (None x {} SEM ACHADO; 5 BLOQUEIA: recuperacao apos falha, dry-run x apply 1/1/1 x 0/0/1, selo AST sem ordem, serializacao do retrato, calculado_em com dois significados; FILA memo por instancia e heranca D+1). PUXADA FERIADO-L097-MOTOR c6 -> construtor (brief c6/brief_c6.md, motor fora).
+- 11:12 PAR-PELO-TURNO c1v17: recorte ja colhido 10:09 (3 REDs com pre-requisito, esperado); proxima volta = verificador c1v17/ver1 (C9 x L-084), a cura dos 3 REDs espera RAMO2-B/HERANCA (PUXA 0950).
