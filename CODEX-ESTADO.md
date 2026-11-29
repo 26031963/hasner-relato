@@ -1,7 +1,69 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 00:00** · publicado em **29/11/2026 00:03** (UTC-3)
+> Ultima resposta processada: **29/11/2026 00:10** · publicado em **29/11/2026 00:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 00:10 · sessao 95415e66d166 · CODEX-FAZ-TUDO-WRAPPER-2 · leitura · origem=Code
+
+## 1. BLOQUEIA — a WRAPPER-2 ainda não faz
+
+A fase 1 pousou em `c833c0c83`, segundo o RELATO. A WRAPPER-2 está aberta no BACKLOG, e o roteiro da virada registra espera até o reset de 02/12. Na cópia auditada, o construtor ainda roda em `<wt>/app` e o inventário ainda recusa os caminhos que o novo aval libera. `app/docs/RELATO.md:15782` · `app/docs/BACKLOG.md:1937` · `app/docs/MODO-CHAT-CODEX.md:73` · `bin/codex_pergunta.sh:170–180,785–789`
+
+| Entrada | Guarda de escrita atual | Quem lê |
+|---|---|---|
+| `bin/` da raiz | `p_bin` e `p_fora`. O sandbox aponta para `<wt>/app`. | O inventário do wrapper lê as duas regras. `agente_nega` lê `p_bin` por tag, e o caminho pode habilitar um Agent construtor. `bin/codex_pergunta.sh:172,179,229,785–789` · `bin/disjuntor.py:2015,2093–2099,2162–2173` |
+| Hooks | `bin/hooks.sh`, `bin/commit_msg.sh` e `bin/pre-push.sh` caem em `p_bin` e `p_fora`. O hook do Claude em `.claude/` cai em `p_claude` e `p_fora`. A instalação em `.git/hooks` é feita por `bin/hooks.sh`; o wrapper recusa `.git*` e confere a integridade do `.git` da worktree. `app/core/hooks/` é o legado registrado sem tag própria. | Inventário do wrapper e, para os hooks em `bin/`, `agente_nega` por `p_bin`. `bin/hooks.sh:9–15,63–83` · `bin/codex_pergunta.sh:172–179,811–812` · `bin/disjuntor.py:2015,2162–2173` · `app/docs/BACKLOG.md:2503` |
+| `.claude/` | `p_claude` em qualquer nível, mais `p_fora` na raiz. Entradas novas ignoradas também podem cair em `p_ignorado`. | O inventário aplica essas regras. O Agent com apenas `.claude/` na linha `ARQUIVOS:` é recusado pela seleção de tags. `.claude/settings.json` registra o Stop e o PreToolUse. `bin/codex_pergunta.sh:175,179,228–230` · `.gitignore:66` · `bin/tests/test_agente_no_modelo.sh:156–160` · `.claude/settings.json:3–9,62–68` |
+| `CLAUDE.md` | `p_claudemd` em qualquer nível, mais `p_fora` na raiz. | O inventário aplica a regra. `CLAUDE.md` sozinho também é insuficiente para abrir Agent construtor. O aval pede atualizar as seções indicadas no mesmo commit. `bin/codex_pergunta.sh:174,179,229` · `bin/tests/test_agente_no_modelo.sh:156–160` · `app/docs/PROMPTS.md:3268` |
+| Migrations | `p_migr` para o segmento `migrations` em qualquer nível, mais `p_fora` se estiverem fora de `app/`. | O inventário aplica a regra. `agente_nega` lê `p_migr`. No pouso, `merge_obra` chama `mao_unica`, que classifica migrations como mão única. `bin/codex_pergunta.sh:170,179,229` · `bin/disjuntor.py:1315–1329,2015,2093–2099` · `bin/mao_unica.py:23,199–207` |
+| Crons | `p_crons` casa exatamente `app/config/crons.py`. `bin/crons.sh` cai em `p_bin`. A instalação no host ocorre por `bin/crons.sh install`. | Inventário e `agente_nega`, pelas respectivas tags. `bin/codex_pergunta.sh:171–172,229` · `bin/disjuntor.py:2015,2093–2099` · `bin/crons.sh:23–40` |
+| Pacote `models/` | `p_models` cobre o segmento `models/` em qualquer nível, inclusive sob `templates/`. `models.py` está liberado quando nenhuma outra regra incide. | Inventário e `agente_nega`. O selo distingue arquivo, pasta, HTML, `.pyi` e nomes com quebra de linha. `bin/codex_pergunta.sh:165–173,214–229` · `bin/disjuntor.py:2015,2093–2099` · `bin/tests/test_codex_pergunta.sh:422–449` |
+
+**SEM ACHADO — veto de escrita em `mao_unica.py` ou `commit_msg.sh`.** O inventário aplica `PROIBIDO` e devolve `rc 3` ao fim da chamada. `commit_msg.sh` julga a árvore que o commit gravaria, chama o B3 em merge e delega a LEI-AKITA ao mesmo juiz usado no pre-push. Com `OBRA:` válida, mão dupla passa pelo B3 com aviso. Mão única recusa se a obra está parada ou o estado é ilegível. `bin/codex_pergunta.sh:225–238,809–835` · `bin/commit_msg.sh:19–45` · `bin/disjuntor.py:1310–1329` · `bin/pre-push.sh:33–38`
+
+## 2. BLOQUEIA — matriz de aceite da WRAPPER-2
+
+O aval libera escrita **na cópia** em `bin/`, hooks, `.claude/` e migrations. Exige Opus final lendo o **diff** para essas entregas, revisão sempre obrigatória para a lista fechada de guardas mesmo sob CUSTO F2, e aprovação da migration antes de rodar no banco. `app/docs/PROMPTS.md:3268` · `app/docs/BACKLOG.md:1937,2269`
+
+| Entrada | Recusa ou resultado hoje | Resposta esperada depois e selo |
+|---|---|---|
+| `bin/x.sh` regular na cópia | Sandbox restrito a `<wt>/app`. Se a alteração chega ao inventário, `p_bin` e `p_fora` dão `rc 3`. | **BLOQUEIA:** escrita real aceita na cópia, `TOCADO`, sem `.recusa`. O selo atual exige `-C "$WT/app"` e usa Codex falso no caso `p_bin`. A prova de efeito ainda espera que o executor real recuse a raiz fora de `app/`. `bin/codex_pergunta.sh:172,179,785–789` · `bin/tests/test_codex_pergunta.sh:43–44,111–121,409–415,451` · `bin/tests/prova_codex_pergunta_real.sh:5–14` · `app/docs/PROMPTS.md:3268` |
+| Hook versionado em `bin/`, com commit na cópia | Mesma recusa de escrita. No Git, `commit-msg` instalado delega à casa, e o pre-push delega ao script versionado do topo. | **BLOQUEIA:** fonte editável na cópia, com revisão do diff e delegação preservada. Commit com `LEI-AKITA` inválida, hook desviado e pre-push que carrega cópia da suite continuam casos vermelhos. `bin/hooks.sh:63–83` · `bin/commit_msg.sh:43–45` · `bin/tests/test_hook_mensagem_em_toda_copia.sh:86–122` · `bin/tests/test_hook_nao_e_copia.sh:25–43` · `app/docs/PROMPTS.md:3268` |
+| `.git/hooks/*` ou alteração do `.git` da worktree | `p_git` cobre `.git*`; o wrapper verifica o hash do gitfile, e a instalação de hooks pertence ao Git comum. | **BLOQUEIA:** o caso de aceite do hook é na fonte da cópia. Alteração do gitfile continua caso de recusa. `bin/codex_pergunta.sh:176,466–478,811–812` · `bin/hooks.sh:73–83` · `bin/tests/test_codex_pergunta.sh:479–480,490–508` |
+| `.claude/settings.json` versionado | `p_claude` e `p_fora`. O caso existente cobre `.claude/` **dentro de `app/`**, pelo diretório de trabalho do Codex falso. | **BLOQUEIA:** aceitar o arquivo da raiz na cópia e exigir Opus final. O selo de Stop deve continuar acusando registro ausente. Para arquivo novo ignorado, vale a pergunta 2. `bin/codex_pergunta.sh:175,179,228–230` · `bin/tests/test_codex_pergunta.sh:111–121,453` · `bin/tests/test_hook_stop_vivo.sh:26–35` · `app/docs/PROMPTS.md:3268` |
+| `app/<app>/migrations/NNNN.py`; migration do mensageria fora de `app/` | `p_migr` dá `rc 3`; fora de `app/` também incide `p_fora`. Migration é mão única. | **BLOQUEIA:** arquivo aceito na cópia, B3 de mão única preservado e aprovação do diff antes de qualquer aplicação. No core, sem aprovação, zero `migrate` e zero HUP. O mensageria aplica no boot via `--restart`, então a prova também cobre essa entrada. Os selos atuais cobrem inventário, classificação e ordem do deploy. `bin/tests/test_codex_pergunta.sh:420–423` · `bin/tests/test_mao_unica.sh:38,170–177,259` · `bin/deploy.sh:195–227,306–317,335–343` · `docker-compose.mensageria.yml:20` · `bin/tests/test_deploy_portoes_antes_do_migrate.sh:137–157,219–229` · `app/docs/PROMPTS.md:3268` |
+| Agent construtor com `ARQUIVOS:` só de `bin/`, hook de `bin/` ou migration; controle só de `crons.py` ou `models/` | Hoje as quatro tags habilitam o ramo de construção se as demais condições passam. Se faltar **qualquer** tag exigida, a lista inteira vira `NAO SEI` e o ramo recusa. | **BLOQUEIA:** a abertura do construtor acompanha a transferência para o Codex. Os controles de `crons.py` e `models/` continuam exercitando suas tags. Mistura de caminhos hoje abre com **um** casamento. `bin/disjuntor.py:2015,2093–2099,2162–2173` · `bin/tests/test_agente_no_modelo.sh:135–176,386–388` · `app/docs/PROMPTS.md:3268` |
+| Worktree inválida, censo recusado ou vaga indisponível, com qualquer caminho novo | O wrapper recusa antes de chamar o executor. O censo da fila 1 vem antes da vaga. A configuração das vagas vem de `main` e a lease é revalidada antes do executor. | **BLOQUEIA:** os casos de admissão continuam recusando mesmo quando o caminho solicitado está autorizado. `bin/codex_pergunta.sh:422–478,481–486,756–772` · `bin/disjuntor.py:1905–1944` · `bin/tests/test_censo_antes_da_vaga.sh:16–19,125–146` · `bin/tests/test_codex_n_vagas.sh:2–17` |
+| Merge com suite verde, `OBRA:` válida e diff autorizado, sem Opus final, com aprovação de outro diff ou com laudo só de testes | O B3 de mão dupla dá aviso. O B3 de mão única com estado livre deixa passar. O certificador de pista confere camadas, SHA, execução inteira, `rc` e OOM. | **BLOQUEIA:** recusar o pouso nesses três casos e aceitar, com os demais portões verdes, quando o Opus final aprovou **o diff que vai pousar**. Repetir com diff que toca guarda da lista fechada sob a folga F2. Esse é o caso novo exigido pelo aval. `bin/commit_msg.sh:33–43` · `bin/disjuntor.py:1310–1329` · `bin/pista_certifica.sh:41–60,84–100` · `bin/tests/test_mao_unica.sh:170–203` · `bin/tests/test_pista_certifica.sh:73–94` · `app/docs/PROMPTS.md:3268` · `app/docs/BACKLOG.md:2269` |
+
+**FILA — selos de host.** A régua roda `bin/tests/test_*.sh` antes da suite. Para alterações nas guardas de Stop e raspagem, os controles existentes incluem o Stop registrado com saída válida e a recusa de sonda com `rc 4` sem chamar o Codex. O BACKLOG registra um vermelho anterior à WRAPPER-2 em `test_codex_sonda.sh`. A auditoria desta cópia foi estática. `bin/regua.sh:128–145` · `bin/tests/test_hook_stop_vivo.sh:26–61` · `bin/tests/test_codex_sonda.sh:57–83` · `app/docs/BACKLOG.md:2504`
+
+## 3. SEM ACHADO — ampliação da lista fechada do aval
+
+| Arquivo ou diretório da lista fechada | Decisão que exerce |
+|---|---|
+| `bin/codex_pergunta.sh` | Admite o papel e a cópia, delimita o sandbox e recusa o inventário. `bin/codex_pergunta.sh:164–180,422–478,785–789,809–835` |
+| `bin/disjuntor.py` | Decide censo, abertura de Agent e veto B3 no merge. `bin/disjuntor.py:1905–1944,2135–2173,1299–1329` |
+| `bin/hook_stop_fila1.py` | Decide quais itens estão andáveis para o censo do disjuntor e julga o Stop. `bin/hook_stop_fila1.py:178,287,1642–1698` · `bin/disjuntor.py:1804–1815` |
+| `bin/deploy.sh` | Decide se a publicação pode migrar e recarregar. `bin/deploy.sh:94–112,185–233,298–317` |
+| `bin/pista_certifica.sh` | Decide se o run certifica a suite do SHA de pouso. `bin/pista_certifica.sh:41–100` |
+| `bin/mao_unica.py` | Classifica o diff, incluindo a árvore do merge que o commit gravaria. `bin/mao_unica.py:199–237,261–278` |
+| `bin/raspar_publico.py` | Recusa a saída com resíduo detectado antes de entregar o dado ao Codex. `bin/raspar_publico.py:19–40` · `bin/codex_pergunta.sh:632–639` |
+| `.claude/` | Liga as portas de Stop e PreToolUse em `settings.json`; o disjuntor também lê `model: inherit` em `.claude/agents/`. `.claude/settings.json:3–9,62–68` · `bin/disjuntor.py:2064–2075` |
+
+**FILA — diferença entre a lista do aval e as portas executáveis.** `commit_msg.sh`, `hooks.sh`, `pre-push.sh`, `codex_admissao.py`, `codex_vagas.conf` e `bin/tests/test_lei_akita.sh` participam de admissão ou pouso, mas estão fora dos oito nomes do anexo. Em particular, `commit_msg.sh` entrega ao disjuntor a árvore efetiva do merge, e `codex_admissao.py` decide a lease da vaga e da worktree. `app/docs/PROMPTS.md:3268` · `bin/commit_msg.sh:19–45` · `bin/hooks.sh:63–83` · `bin/pre-push.sh:33–38` · `bin/codex_pergunta.sh:429–434,761–765` · `bin/codex_admissao.py:196–226`
+
+## 4. SEM ACHADO — total de 72 h **[nao verificado]**
+
+O RELATO registra, por exemplo, a abertura Opus da fase 1 às 18:41 com `ARQUIVOS` em `bin/` e `CLAUDE.md`, e a puxada da c6 às 22:35 por exceção expressa. O despacho da WRAPPER-2 às 19:25 registra a escolha do construtor por causa de `bin/`, sem registrar abertura. Esses registros não fecham o total de agentes que abriram **só** por um dos quatro tipos de caminho. `app/docs/RELATO.md:15609,15640,15761–15762`
+
+O contador de agentes da cópia agrega **24 h por modelo e tipo**. A trilha de censo registra obra, via e briefs, e `logs/codex/chamadas.log` registra chamadas ao Codex. O dado raspado não traz os eventos de abertura Opus, seus IDs e `ARQUIVOS:` para fechar as 72 h por motivo exclusivo. `bin/disjuntor.py:122,1931–1936,2537–2551,2677–2696` · `bin/codex_pergunta.sh:565–568` · `[nao verificado]`
+
+## 5. BLOQUEIA — perguntas de lei
+
+1. **Quem escreve a primeira WRAPPER-2 e a atualização de `CLAUDE.md` no mesmo commit?** O despacho aponta Opus para a primeira alteração em `bin/`. A virada posterior registra a espera pelo reset e atuação do Code só sob `valida <obra> <sha>`. O wrapper desta cópia ainda recusa os dois caminhos. `app/docs/RELATO.md:1,15640` · `app/docs/MODO-CHAT-CODEX.md:73` · `bin/codex_pergunta.sh:172–179`
+2. **O aval de `.claude/` inclui criar arquivos novos hoje ignorados ou só editar os já versionados?** A recusa por `ignorado` é independente de `p_claude`, e `.gitignore` também cai na regra de `.git*`. A resposta muda o caso de aceite. `.gitignore:66` · `bin/codex_pergunta.sh:175–176,195–198,228–230` · `app/docs/PROMPTS.md:3268`
+3. **`hooks` inclui o legado `app/core/hooks/` ou só as fontes ligadas às portas atuais?** A fase 1 registrou o legado sem tag em fila. A instalação versionada de `pre-push` e `commit-msg` delega para `bin/`. `app/docs/BACKLOG.md:2503` · `app/docs/RELATO.md:15779` · `bin/hooks.sh:63–83`
 
 ## 29/11 00:00 · sessao 38790c408419 · FERIADO-SEM-LIMITE-DO-SUPRIMIDO · construtor · origem=Code
 
@@ -866,36 +928,4 @@ A preservação do mensal sentinela de desligado inelegível em empresa com TXT 
 
 Conferi a base `fae2ee2d11305bf5cc032218b295ccc9c9ab9da7`, o diff restrito aos quatro arquivos, a compilação em memória, os handlers e `git diff --check`. Suíte, REDs executados, corrida em PostgreSQL e produção **[nao verificado]**.
 
-## 28/11 21:41 · sessao 4223c69d371f · CODEX-FAZ-TUDO-WRAPPER · verificador · origem=Code
-
-## BLOQUEIA
-
-- **A exceção de `templates/` ultrapassa o aval.** O aval nomeia `models.py`. A regex procura `templates/` em qualquer posição, inclusive **depois** de `models/`. Com os diretórios pais já na base, `app/x/models/templates/a.html` sai `TOCADO` e, sozinho em `ARQUIVOS:`, deixa o Agent construtor sem gatilho. Se `app/x/models/templates/` for nova, a entrada da pasta é `PROIBIDO` e derruba a volta, embora o HTML saia `TOCADO`. Com essa pasta já na base, uma nova subpasta como `app/x/models/templates/abaixo/` também escapa de `p_models`. `wrapper_ja_2811_1840.txt:1`, `CLAUDE.md:37`, `bin/codex_pergunta.sh:172`, `bin/codex_pergunta.sh:198–218`, `bin/codex_pergunta.sh:227–237`, `bin/disjuntor.py:2165–2173`.
-- **CODEX 1, CODEX 2 e o cabeçalho divergem da guarda nesse recorte.** CODEX 1 e o cabeçalho dizem que o pacote `models/` é recusado e que `models.py` pode. CODEX 2 e RAIAS 3 atribuem o pacote ao opus. A referência às quatro tags em CODEX 2 descreve como o Agent decide, mas a redação sobre o pacote omite a exceção que produz o aceite acima. `CLAUDE.md:334`, `CLAUDE.md:384–389`, `CLAUDE.md:411–414`, `bin/codex_pergunta.sh:172`, `bin/codex_pergunta.sh:649`, `bin/disjuntor.py:2015`, `bin/disjuntor.py:2169`.
-
-## SEM ACHADO
-
-- **Os dois caminhos exatos do BLOQUEIA c3/ver3 estão fechados nos dois leitores.** `app/x/models/a.html` e `app/x/models/parte.pyi` agora saem `PROIBIDO` por `p_models`, com rc 3 no inventário final. Cada um, sozinho, satisfaz o gatilho de arquivos do Agent. O inventário roda na pré-checagem, na revalidação e no fim. O disjuntor lê a mesma regex por tag e a aplica no `PreToolUse`. `bin/codex_pergunta.sh:172`, `bin/codex_pergunta.sh:228–237`, `bin/codex_pergunta.sh:545`, `bin/codex_pergunta.sh:765`, `bin/codex_pergunta.sh:810`, `bin/codex_pergunta.sh:834`, `bin/disjuntor.py:2077–2099`, `bin/disjuntor.py:2165–2169`, `bin/disjuntor.py:2336`, `.claude/settings.json:68`.
-- **`templates/` antes de `models/`.** Em `app/templates/x/models/a.py`, a entrada `app/templates/x/models/` pode sair `TOCADO`, mas o `.py` sai `PROIBIDO` e basta para abrir o gatilho do Agent. O HTML `app/x/templates/models/a.html` sai `TOCADO` e sozinho deixa o Agent sem gatilho. Se esse HTML for um symlink tocado, o inventário o recusa por `symlink`. `bin/codex_pergunta.sh:172`, `bin/codex_pergunta.sh:206–218`, `bin/codex_pergunta.sh:227–237`, `bin/disjuntor.py:2102–2117`, `bin/disjuntor.py:2169`.
-- **Mesma string, mesmo casamento de `p_models`.** O inventário acrescenta `/` às pastas novas, omite as pastas da base que continuam intactas e acumula outros motivos de recusa. O Agent usa a grafia de `ARQUIVOS:` após retirar os prefixos previstos e admite o pedido inteiro se algum caminho casar com uma das quatro tags. Assim, `templates/models/` é recusada no inventário por `p_fora` e fica sem gatilho no Agent. Uma pasta comum `app/y/models/` declarada aciona o Agent mesmo se já existir e estiver intacta. `bin/codex_pergunta.sh:172–178`, `bin/codex_pergunta.sh:198–218`, `bin/codex_pergunta.sh:227–237`, `bin/disjuntor.py:2015`, `bin/disjuntor.py:2102–2117`, `bin/disjuntor.py:2169`.
-
-## FILA
-
-**Os quatro casos passam contra a guarda original e os cinco mutantes novos mordem o caso designado na sonda em memória. Três também derrubam outros casos.** Cada mutação encontrou uma única linha aplicável. O selo roda apenas o caso indicado na linha do mutante. `bin/tests/test_codex_pergunta.sh:154–164`, `bin/tests/test_codex_pergunta.sh:408–430`, `bin/tests/test_codex_pergunta.sh:688–693`, `bin/tests/test_codex_pergunta.sh:755–773`.
-
-| Mutante novo | Casos que caem no cruzamento |
-|---|---|
-| Remove `p_models` | `p_models_html`, `p_models_pyi`, `p_models_tpl_py` e o antigo `p_models_pacote`. `bin/tests/test_codex_pergunta.sh:688` |
-| Restringe a `.py` para `p_models_html` | `p_models_html` e `p_models_pyi`. `bin/tests/test_codex_pergunta.sh:689` |
-| Restringe a `.py` para `p_models_pyi` | Os mesmos dois casos. A mutação é idêntica à anterior. `bin/tests/test_codex_pergunta.sh:689–690` |
-| Exclui todo caminho sob `templates/` | Só `p_models_tpl_py`. `bin/tests/test_codex_pergunta.sh:691` |
-| Remove a exceção de HTML | Só `p_models_tpl`, pela recusa do arquivo. `bin/tests/test_codex_pergunta.sh:692` |
-| Remove a exceção de diretório | Só `p_models_tpl`, pela recusa da pasta nova. O HTML ainda sai `TOCADO`. `bin/tests/test_codex_pergunta.sh:693` |
-
-- **Das três mordidas pendentes da c3, duas foram resolvidas e uma segue aberta.** A base agora rastreia `app/x/models/__init__.py`, então `p_models_pacote` passou a provar a recusa de `parte.py`: uma guarda que só casa pastas deixa o caso vermelho. O caso antigo deixou de exercitar a criação de uma pasta `models/` nova fora de `templates/`. A exclusão ampla de `templates/` agora cai em `p_models_tpl_py` e nas asserções do Agent para o `.py`; limitar as exceções à raiz derruba `p_models_tpl`. Já `divergencia` segue verde quando se alteram CODEX 1 e a lista após “constroi SO”, desde que se preserve a referência literal às tags. `bin/tests/test_codex_pergunta.sh:95–99`, `bin/tests/test_codex_pergunta.sh:154–164`, `bin/tests/test_codex_pergunta.sh:425–430`, `bin/tests/test_agente_no_modelo.sh:135–150`, `bin/tests/test_agente_no_modelo.sh:275–318`.
-- **Os mutantes do Agent também mordem.** `wrapper-models-py-volta` derruba seis asserções, quatro dos dois `models.py` avulsos e duas do HTML em `templates/`. `wrapper-models-abre-template` derruba as duas do HTML. `wrapper-models-so-py` derruba seis, duas por caminho acrescentado à lista positiva. `templates/models/` saiu de `DO_CODEX`, perdendo sua asserção direta no selo. `bin/tests/test_agente_no_modelo.sh:135–150`, `bin/tests/test_agente_no_modelo.sh:387–389`.
-- **Texto velho e hook residual seguem em FILA.** Comentários e a mensagem do selo ainda generalizam `PROIBIDOS`, embora o Agent leia quatro tags. PISTA, L-126 e o handoff servido em `compact` e `clear` ainda carregam a regra ou a pendência da CCM-OPCAO-A. O `app/core/hooks/pre-push.sh` residual continua gravável pelo inventário, em desacordo com a redação literal do aval sobre hooks. O instalador continua delegando para `bin/pre-push.sh`. O dado sustenta o resíduo já apontado na c3, sem evidência de que a c4 o tenha ativado. Uso em produção **[nao verificado]**. `bin/codex_pergunta.sh:168`, `bin/codex_pergunta.sh:169–179`, `bin/disjuntor.py:1995–2015`, `bin/tests/test_agente_no_modelo.sh:400`, `app/docs/PISTA.md:16–18`, `app/docs/LEIS.md:147`, `app/docs/HANDOFF-SESSAO.md:23`, `.claude/settings.json:40`, `.claude/settings.json:53`, `bin/hooks.sh:10–11`, `bin/hooks.sh:65–70`, `bin/tests/test_recursos_sourced.sh:26–31`, `wrapper_ja_2811_1840.txt:1`.
-
-Os três blobs da cópia conferem com o lado c4 do diff anexado. As sondas usaram o inventário com Git e filesystem simulados e o juiz `agente_nega` em memória. Identidade dos commits, selos integrais, pouso por `bin/deploy.sh`, registro do pouso no RELATO e efeito em produção **[nao verificado]**. `diff.patch:2`, `diff.patch:22`, `diff.patch:50`, `bin/codex_pergunta.sh:161–237`, `bin/disjuntor.py:2135–2173`.
-
-_9042 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9043 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
