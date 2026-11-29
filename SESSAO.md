@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 28/11/2026 23:43:08.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (8.0 MB). Acoes na janela: **237**.
+**Medido em 28/11/2026 23:50:04.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (8.0 MB). Acoes na janela: **238**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 23:44:11 | Bash | Esperar fim do push | `cd /home/ronald/saas-hasner; timeout 590 bash -c 'until grep -q "^rc=" /tmp/claude-1001/-home-ronald-saas-hasner/8adee201-fd93-4dd9-928f-111a0c57530f/tasks/bvmu6q7ya.output 2>/dev/null; do /usr/bin/sleep 10; done'; tail -4 /tmp/claude-1001/-home-ronald-saas-hasner/8adee201-fd93-4dd9-928f-111a0c57530f/tasks/bvmu6q7ya.output` |
 | 23:34:05 | Bash | Push pela regua | `cd /home/ronald/saas-hasner; timeout 1800 bash bin/push.sh > logs/push_virada_2811.log 2>&1; echo rc=$?; tail -5 logs/push_virada_2811.log; git fetch -q origin; git rev-parse --short origin/main HEAD` |
 | 23:34:00 | Bash | Commit da virada | `cd /home/ronald/saas-hasner; sed -i '/^\| MODO-VALIDADOR-2811-2145 \|/s/\| VIRADA FEITA \|/\| FECHADA \|/' app/docs/BACKLOG.md; grep -c '^\| MODO-VALIDADOR-2811-2145 .*\| FECHADA \|' app/docs/BACKLOG.md; bash bin/handoff_sessao.sh >/dev/null 2>&1; echo hand=$?; git add app/docs/MODO-CHAT-CODEX.md app/docs/RELATO.md app/docs/BACKLOG.md app/docs/HANDOFF-SESSAO.md app/docs/PROMPTS.md && git commit -q ...` |
 | 23:33:49 | Bash | Registrar virada e desligar keepalive | `cd /home/ronald/saas-hasner; T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys; T=sys.argv[1] p='app/docs/RELATO.md'; L=open(p).read().split('\n') L.insert(0,'PAREI: ! MODO-VALIDADOR \| espera Ronald -- virada do aval MODO-VALIDADOR-2811-2145 (%s): WRAPPER fase 1 POUSADA c833c0c83; FDS em PERGUNTA DE DESENHO (B3, pronta 03bde8fd0); FERIADO em lei FERIADO-TRAVA-DA-EMPRESA. Esteira pausada (esteir ...` |
