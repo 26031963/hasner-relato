@@ -11057,6 +11057,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 10:36:41 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4ad8dba54b (127 car., na trilha privada)
+
 **29/11 10:12:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:603d37c074 (176 car., na trilha privada)
 
 **29/11 10:07:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:28e027019e (251 car., na trilha privada)
@@ -16112,3 +16114,9 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 10:26 AVAL OS5-NA-FRENTE-2911-1030 recebido (logs/AVAIS-1515/os5_na_frente_2911_1030.txt, PROMPTS): ORDEM-VIVA-2911-1030 escrita (marcador movido da 0950, RAIAS: PAR > RAIZ-DA-DISPUTA-17-SEM-PORTA > FIM-DE-SEMANA-JA-OS-6-DO-RETRATO > DIA ...). DESPACHO OS5-NA-FRENTE-2911-1030: OS6 col246/col327/col97 (Resolver dia x retentor) -> Codex sonda+leitura logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/os6-1030/ | col265/col476 -> Codex dossie+sonda logs/RAIZ-DA-DISPUTA-17-SEM-PORTA/DOSSIE-1030/ | cura -> Codex construtor da obra dona depois do dossie.
 - 10:27 colhido DESLIGADO-PORTA-DO-CHAMADO c16/inteira/r.rc (10:25) rc=1: Ran 18551 FAILED (failures=5) todas no selo E4B (test_e4b_c12_selo x2, test_e4b_c12_base_sitio_mudou x3): 'sitio S20 ausente' -- a c15 trocou a literal 'fechado' por decidir(...).novo_estado em desligamento.py:296-297 e o mapa e4b_c12_sitios.json S20 ancora o texto antigo (c14 inteira OK). Cura = c17 Codex re-ancora o S20 sem afrouxar (brief logs/DESLIGADO-PORTA-DO-CHAMADO/c17/q.md), lanca no portao (load5 7,2).
 - 10:27 PUXADA DESLIGADO-PORTA-DO-CHAMADO c17 -> vaga 1 (0 vagas vivas, portao nao se aplica): re-ancorar S20 no e4b_c12_sitios.json.
+- 10:30 colhido DESLIGADO-PORTA-DO-CHAMADO c17/r.rc (10:29) rc=0: S20 re-ancorado (so o campo novo), 17 testes do selo verdes sem banco, mutante S20 vermelho; commit ca84a4590. Inteira c17 lancada em logs/DESLIGADO-PORTA-DO-CHAMADO/c17/inteira/.
+- 10:30 PUXADA FERIADO-L097-MOTOR c5 -> vaga 1 (0 vagas vivas; RAIZ-17 e OS6 em dossie, PAR travada por RAMO2-B/HERANCA, DIA por pre-requisito): brief logs/FERIADO-L097-MOTOR/c5/q.md.
+- 10:32 colhido CODEX-FAZ-TUDO-WRAPPER-2 c7/selo_test_codex_sonda.rc (10:32) rc=0 e c7/selo_test_codex_limite.rc (10:32): selos do agente opus c7 em curso (aed8d3cbed4ff418e), a entrega e dele.
+- 10:33 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO os6-1030/r.rc (10:33) rc=0: sonda incompleta (linhas_no_retrato=0 nos 3; portas da lavra 06:50 [nao verificado]); donos pela leitura: col246 -> E4B-SCA-25-COBRANCA-INDEVIDA (cobranca 36424 sem furo), col327 -> RETRATO-PORTA-PELO-MOTIVO (parcial sem periodo, Conferir ausencia), col97 -> RETRATO-PORTA-PELO-MOTIVO (indefinida sem vinculo); Resolver dia negado porque status ok/escala_suspeita fora do ultimo recurso (calendario.py:94/117). Sonda corrigida pelo proprio laudo lancada em os6-1035/.
+- 10:34 colhido RAIZ-DA-DISPUTA-17-SEM-PORTA DOSSIE-1030/r.rc (10:34) rc=0: dossie (mapa por classe 1-2/13,28/79, censo, leis L-007/L-020/L-061/C6/C7/L-099, 6 REDs descritos incl. col265 e col476, padrao Single Writer Principle, mao dupla pelo recorte, lei 0); colisao em chamados/models.py com DESLIGADO e C7; retrato com linhas=0 [nao verificado] -> sonda de conferencia lancada em DOSSIE-1036/.
+- 10:35 AVAL WRAPPER-2-MODELO-DE-AMEACA-2911-1040 recebido (logs/AVAIS-1515/wrapper2_modelo_de_ameaca_2911_1040.txt): modelo de ameaca repassado ao agente opus c7 (cabecalho do wrapper + laudo); FILA ISOLAMENTO-DO-CODEX-PELO-SO no BACKLOG; proximo da WRAPPER-2 = ver6 com o modelo anexo (fora do modelo = FILA), depois inteira, opus final, pouso proprio de instrumento.
