@@ -24,7 +24,7 @@ lei: E2-PAI-FECHADO-COM-DISPUTA-VIVA (12:38, dossie logs/E2-PAI-FECHADO-COM-DISP
 
 RESPONDIDA por brief_c1/brief_c2 com CENSO fechado (12:38; construtores RAIZ c1 e RAZAO c1/c2 ja rodaram): antes: PAREI: censo-RAIZ-DA-DISPUTA-17-SEM-PORTA e censo-RAZAO-DA-SOBRA | espera Codex
 
-PAREI: ! DESLIGADO-PORTA-DO-CHAMADO B3 -- aval B3-DESLIGADO-C18-2911-1212 diz rearmado, mas a trilha logs/sessao/disjuntor.log nao tem REARMA da obra e logs/sessao/disjuntor_estado.json segue disparado=true desde 09:48:45 (reprovado aa81b037b7485140d); o merge do main 595cb42aa na copia (c18) foi RECUSADO de novo as 12:12 (commit_msg rc 3), desfeito, wt limpa em ca84a4590 | espera Ronald: rodar o rearme do B3 no terminal dele (o rearme so vale com a linha REARMA na trilha); depois: c18, inteira na pista 2, pouso com deploy COM migrate (chamados 0059) e smoke.
+RESPONDIDA por W2-C10-E-DESLIGADO-SEGUE-2911-1925 (19:22; REARMA 16:27:09 em disjuntor.log:2108, disparado=false/None no estado): antes: PAREI: ! DESLIGADO-PORTA-DO-CHAMADO B3 -- aval B3-DESLIGADO-C18-2911-1212 diz rearmado, mas a trilha logs/sessao/disjuntor.log nao tem REARMA da obra e logs/sessao/disjuntor_estado.json segue disparado=true desde 09:48:45 (reprovado aa81b037b7485140d); o merge do main 595cb42aa na copia (c18) foi RECUSADO de novo as 12:12 (commit_msg rc 3), desfeito, wt limpa em ca84a4590 | espera Ronald: rodar o rearme do B3 no terminal dele (o rearme so vale com a linha REARMA na trilha); depois: c18, inteira na pista 2, pouso com deploy COM migrate (chamados 0059) e smoke.
 
 
 
@@ -11089,6 +11089,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 19:21:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:145edc159f (188 car., na trilha privada)
+
 **29/11 19:21:06 disjuntor (NEGOU CHAVE)** -- agente a16d6b8c268e8b6d1 -- Bash -- alvo sha1:f493e78a0c (2809 car., na trilha privada)
 
 **29/11 19:12:40 disjuntor (NEGOU CHAVE)** -- agente a16d6b8c268e8b6d1 -- Bash -- alvo sha1:558f1d85a7 (321 car., na trilha privada)
@@ -16602,3 +16604,7 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 19:20 colhido CLASSE-D-NA-FRENTE-DA-E4D DOSSIE/r.rc (19:19) rc=0: E4C-CLASSE-D = CLASSE-D-NA-FRENTE-DA-E4D confirmado; fatia R1+LU2-07 JA POUSADA 24/11 (16630e80c, ancestral do HEAD -- conferido); mao dupla; padrao lampada; cruza PAR-PELO-TURNO em cadastro_realidade.py; 1 pergunta de escopo: fatia pousada = cumprida (vez a F8) ou residual (D1/D2/LU2-08)
 - 19:20 DECIDIDO PELA LEI-AKITA 8 (zero numero sem medicao na fonte): CLASSE-D segue 1a da espinha com o RESIDUAL medido -- antes do construtor, alcance_d de hoje por censo_alcance(agora=...) na sombra; alcance_d=0 -> CLASSE-D fecha e F8 pega a vaga 4; >0 -> construtor do residual com o dossie | contestavel; reversao: Ronald diz 'cumprida' e a F8 sobe
 - 19:21 colhido E4C-F1-B2b DOSSIE/r.rc (19:20) rc=0: F0 pousada, coletor_de_retidas (fio.py:1666) com 0 chamador de producao; MAO UNICA (cartorio.py); padrao Policy Enforcement Point; cruza OS6 (cartorio.py, reconciliador E2), DESLIGADO (chamados/models.py), RAZAO; 0 pergunta de lei para OS6(a)/CENSO-F0/F7; falta para abrir: tabela canonica por sitio, censo ampliado, X15 -> complemento de dossie quando a vaga 4 chegar a ela (3a da espinha)
+- 19:22 colhido E4C-F8 DOSSIE/r.rc (19:21) rc=0: 3 de 9 unidades ja leem o ato (U3,U7,U8); saldo U1,U2,U6 (U6 pre-filtro na coluna); U4 conserva a via; U5,U9 ja no texto do corte; 0 pergunta de lei -- abre na vez da vaga 4. Os 3 dossies da espinha rc 0 (Pronto do 1910 item 2)
+- 19:22 aval W2-C10-E-DESLIGADO-SEGUE-2911-1925 (logs/AVAIS-1515/w2_c10_e_desligado_segue_2911_1925.txt): topo PAREI DESLIGADO -> RESPONDIDA; DECISAO: selo n_vagas da W2 c10 relanca assim que a inteira da L097 colher (agora load5 ~8, o regime do 124); depois pouso c10, depois DESLIGADO c18 (merge, inteira na pista, deploy com migrate, smoke)
+- 19:23 colhido CUSTO-DE-COORDENACAO b3solta/clear/r.rc (19:23) rc=0: rascunho do item (3) CLEAR (284 linhas; o PreToolUse cai no retorno rapido de _pretool e nunca mede; C1-PISO = tokens >= (piso+200000)//2 da cauda 4 MiB do jsonl) -> o opus construtor da wt-b3solta-190334 aplica (ja avisado)
+- 19:25 colhido N-PELA-MEDIDA n4v4/nvagas.rc (19:24) rc=1: 1 falha, mutante adm:gemea_passa SOBREVIVEU porque o cenario do caso gemea_n2 caiu antes ('o executor de B morreu junto', test_codex_n_vagas.sh:922), nao pela mordida; o mutante e o caso sao do main (c8fe9d364), a N4 (ca25f1051) nao toca fd_leg/manter; load5 ~8 = o regime do 124 da W2 c10. DECISAO: os dois selos n_vagas (W2 c10 e N4 n4v4) rodam em sequencia depois da inteira da L097, um por vez; pergunta/lista do n4v4 seguem rodando
