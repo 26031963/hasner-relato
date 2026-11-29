@@ -11088,6 +11088,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 18:38:10 disjuntor (NEGOU B1)** -- agente ae221e447e2b4d81f -- Bash -- alvo sha1:4fd438269b (295 car., na trilha privada)
+
 **29/11 18:20:12 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:1f2e599a69 (2357 car., na trilha privada)
 
 **29/11 18:18:27 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:af6a71abf7 (247 car., na trilha privada)
@@ -16553,3 +16555,13 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 18:24 colhido PISTA3-CHROMIUM-SAI c2/r.rc (18:23) rc=0: so os 4 arquivos do smoke de feriado (alvo/contexto/URL do documento criado); except novo 0; commit 4b088e87b na wt; recorte "core" e ver1 c2 lancados
 - 18:24 PUXADA FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c14 -> vaga liberada pela CHROMIUM c2 (brief com os 3 BLOQUEIA do ver1 c13)
 - 18:28 colhido PISTA3-CHROMIUM-SAI c2/ver1/r.rc (18:27) rc=0: BLOQUEIA (a) 2o documento no mesmo frame/URL publica pronto, (b) timeout da c1 em aberto, (c) mordida parcial; brief c3 pronto, na fila de vaga
+- 18:34 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c14/r.rc (18:33) rc=0: veto do ato vale nas passadas seguintes (B5.3b, releitura, S2 via veredito_lavrado.lavrar), fixture so com a pergunta da 09, pergunta_viva com hoje/agora; except novo 0; commit 4ca826abf; recorte "ponto chamados folha" e ver1 c14 lancados (ver1 pergunta se a memoria entre passadas reabre o csf_protegidos que o laudo c9 tirou)
+- 18:34 PUXADA RAMO2-HERANCA-VAO c7 -> vaga liberada pela OS6 c14 (2 FAIL da bateria o280 + BLOQUEIA (b)(c)(e) do ver1 c6)
+- 18:36 colhido PISTA3-CHROMIUM-SAI c2/recorte/r.rc (18:33) rc=1: FAILED (failures=21, errors=5), Ran 1501 -- REGRESSAO da c2: todo smoke Chromium para em "carregando o documento" (inclusive ausencia_efeito); item 0 do brief c3, falhas em c2/recorte/falhas.txt
+- 18:40 N-PELA-MEDIDA: o opus construtor (agente ae221e447e2b4d81f) entregou, a sessao commitou na wt /home/ronald/wt-n4-175322 como ca25f1051 (TETO_CONSTRUTORES=4 fonte unica, vagas_codex=4; selo novo de fonte unica rc 0 com 8 mutantes; n_vagas recortado 0 falhas; INTEIRO rc 124, timeout 2400 sob load; except 0). Incidente do agente: git stash na wt (o stash e do repo) desfeito em segundos por stash pop, conteudo conferido por cmp
+- 18:40 superado CODEX-FAZ-TUDO-WRAPPER-2 c10/nvagas/selo.rc (18:19) rc=124: o selo inteiro roda de novo na arvore N4 (main + N4), logs/N-PELA-MEDIDA/n4v4/ (n_vagas 3000 s, pergunta, lista_fechada)
+- 18:41 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c14/ver1/r.rc (18:40) rc=0: BLOQUEIA -- protecao so na memoria do ato; o ato seguinte que rejulga (chamado ja resolvido no 1o) lavra concorde com [] e a retencao cai; RED_4 ORM nao executado
+- 18:41 OS6: 14 voltas -> [nome] ao opus (CODEX 5(d), nao e o opus final): verificador opus pergunta onde mora a protecao lida por qualquer ato, sem memoria do ato; c15 espera o laudo
+- 18:41 CUSTO-DE-COORDENACAO f4sobra c2: portao recusou (rc 2, load5 > 6); segue na fila de vaga
+- 18:41 colhido CUSTO-DE-COORDENACAO f4sobra/c2/r.rc (18:40) rc=2: PORTAO
+- 18:44 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c14/recorte/r.rc (18:41) rc=1: FAILED (errors=24, skipped=10, expected failures=43), Ran 12949 -- os 24 sao NameError _tl (regressao da c14, test_e3_nb_impressao_memoria e vizinhos); falhas em c14/recorte/falhas.txt, vao a c15 com o laudo do opus
