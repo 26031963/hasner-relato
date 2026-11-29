@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 29/11/2026 07:35:51.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (27.8 MB). Acoes na janela: **896**.
+**Medido em 29/11/2026 07:43:02.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (27.8 MB). Acoes na janela: **898**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 07:42:59 | Bash | Veredito do verificador | `cd /home/ronald/saas-hasner; D=logs/DESLIGADO-PORTA-DO-CHAMADO/c9/ver1; cat $D/r.rc; tail -1 $D/wrapper.out; head -c 1500 $D/r.md; echo; grep -n -E 'BLOQUEIA\|FILA' $D/r.md \| cut -c1-250 \| head -20` |
+| 07:38:59 | Bash | Espera única | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]; date +%H:%M` |
 | 07:33:54 | Bash | RELATO e espera | `cd /home/ronald/saas-hasner; python3 - <<'EOF' import time p='app/docs/RELATO.md'; t=open(p).read().split('\n') a=[i for i,l in enumerate(t) if l.startswith('- ') and 'WRAPPER-2 c5 ENTREGUE' in l] h=time.strftime('%H:%M') t[a[-1]+1:a[-1]+1]=[f"- {h} colhido DESLIGADO-PORTA-DO-CHAMADO c9/r.rc (07:31) rc=0: Codex construtor curou 39/40 (5 regressoes de ponto: duble da trava C no teste sem banco que  ...` |
 | 07:33:45 | Bash | Estado da inteira na VM | `cd /home/ronald/saas-hasner; D=logs/DESLIGADO-PORTA-DO-CHAMADO/c9; tail -3 $D/inteira/suite.log \| cut -c1-200; cat $D/inteira/r.rc 2>/dev/null; bin/trava_teste.sh --quem 2>&1 \| head -2` |
 | 07:33:20 | Bash | Lançar inteira e verificador da c9 | `cd /home/ronald/saas-hasner; O=DESLIGADO-PORTA-DO-CHAMADO; W=/home/ronald/wt-codex-desligado-porta-do-chamado-170518; D=logs/$O/c9; mkdir -p $D/inteira $D/ver1; H=$(cat $D/sha.txt) cat > $D/inteira/lanca.sh <<EOF cd /home/ronald/saas-hasner bash bin/suite.sh --dir $W --motivo "pre-opus $O" > $D/inteira/suite.log 2>&1 echo "rc=\$? \$(date +%H:%M:%S)" > $D/inteira/r.rc EOF setsid bash $D/inteira/lan ...` |

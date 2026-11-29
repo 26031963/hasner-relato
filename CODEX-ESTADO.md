@@ -1,7 +1,45 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 07:31** · publicado em **29/11/2026 07:35** (UTC-3)
+> Ultima resposta processada: **29/11/2026 07:42** · publicado em **29/11/2026 07:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 07:42 · sessao 602e58f01e45 · DESLIGADO-PORTA-DO-CHAMADO · verificador · origem=Code
+
+**Veredito da cópia: BLOQUEIA.** A trava nova do vínculo vem antes do primeiro `UPDATE`, mas o executor descarta o cadastro lido sob C. Reproduzi em memória a criação de uma escala ativa quando C devolve `desligado`. A reabertura administrativa ainda tem um caminho que pede o C de outro colaborador depois de D/Ch. O reparo do passivo continua sem a porta de reversão exigida para aplicar. `app/colaboradores/services/vinculo.py:91`, `app/colaboradores/services/vinculo.py:181`, `app/colaboradores/services/vinculo.py:290`, `app/chamados/services/acoes_disputa.py:279`, `app/chamados/services/fio.py:2449`, `app/docs/PROMPTS.md:3163`, `app/chamados/management/commands/reparar_passivo_desligamento.py:149`.
+
+Conferi a árvore fornecida contra o diff anexado e rodei **143 testes sem banco**, com mutações adicionais em memória. A cópia veio sem metadados Git, portanto a identidade do hash e a reconstrução independente da base são **[nao verificado]**. Execução ORM/PostgreSQL, estoque atual, arquivos de reversão existentes e efeitos em produção são **[nao verificado]**. `app/chamados/tests/test_desligado_c6_c12.py:42`, `app/chamados/tests/test_e1_fila_v2_2_trava.py:393`, `app/chamados/tests/test_e4b_c4v7_memoria.py:158`, `app/ponto/tests/test_cadastro_futuro_c5e.py:599`, `app/config/settings/ci.py:6`.
+
+## 1. Escritores, leitores e significado
+
+O mapa abaixo cobre os campos de negócio, de auditoria e de controle alcançados pelo diff, inclusive pelas portas chamadas. A exaustividade de todos os consumidores indiretos da árvore, migrações históricas e clientes externos é **[nao verificado]**.
+
+| Campo ou valor | Quem escreve, quem lê e qual é o contrato |
+|---|---|
+| `Colaborador.situacao`, `data_demissao`, `motivo_desligamento` | O cadastro nasce `ativo`. O desligamento agendado grava data e motivo, a efetivação grava também `desligado`, e a reativação volta a `ativo` e limpa a demissão. O lançamento INSS tem a escrita de `afastado` pela porta de cadastro. `esta_desligado` lê o estado gravado. A ação administrativa e o passivo perguntam a ele. O vínculo ainda lê `situacao` cru. A data é civil e o cron vence em `data_demissao <= hoje`; a Folha também usa o dia como limite de apuração. A mesma data pode ser intenção agendada ou data efetiva declarada, conforme o estado e o ato. `app/colaboradores/models.py:323`, `app/colaboradores/services/desligamento.py:29`, `app/colaboradores/services/desligamento.py:130`, `app/colaboradores/services/desligamento.py:150`, `app/colaboradores/services/desligamento.py:295`, `app/ponto/views.py:2589`, `app/colaboradores/services/vinculo.py:91`, `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:37`, `app/folha/export.py:1189`. |
+| `LogAuditoria.acao`, `modelo`, `objeto_id`, `valor_antes`, `valor_depois`, `usuario_id`, `criado_em`, `executado_em`, `motivo_reabertura`, `autor_reabertura_id` | `_gravar_estado` fornece a transição e o motivo. `evento` junta a assinatura e persiste a linha, com `criado_em` automático. O executor fornece `executado_em` como instante ISO com offset, capturado sob C antes da cascata. `ultimas_reaberturas` escolhe a última entrada de encerrado em vivo por maior PK. O passivo escolhe por maior PK a auditoria de efetivação e compara **instantes** com `<`; igualdade protege, assim como instante indisponível. O vigia e o histórico leem a assinatura para identificação e contagem. O vigia conta o ciclo humano assinado sem comparar com a efetivação, portanto sua classe I5f e a lista de proteção do passivo têm escopos diferentes. `app/chamados/models.py:340`, `app/core/observ.py:110`, `app/core/observ.py:145`, `app/core/models.py:333`, `app/colaboradores/services/desligamento.py:171`, `app/colaboradores/services/desligamento.py:186`, `app/chamados/services/trilha_reabertura.py:5`, `app/chamados/management/commands/reparar_passivo_desligamento.py:61`, `app/chamados/management/commands/auditar_invariantes_chamados.py:673`, `app/chamados/services/historico.py:87`. |
+| `ChamadoColaborador.status_local`, `via_encerramento`, `resolvido_em`, `atualizado_em`, `urgencia`, `urgencia_original` | `criar` escreve o estado inicial e `_gravar_estado` escreve transições, via e carimbos. O rebaixamento mantém a urgência original, a reabertura a restaura, e as portas de urgência e de outros campos também atualizam `atualizado_em`, que é `auto_now`. `resolvido_em` é o instante da saída de vivo, preservado de `resolvido` para `fechado`, e limpo ao voltar a vivo. Leem motor, gates, trava, painel, histórico, vigia, cascata e foto. `VIVOS` inclui `registrado`; `NAO_FECHADOS` acrescenta `resolvido`; a cascata ainda exclui `via_encerramento='competencia_trancada'`. `app/chamados/models.py:80`, `app/chamados/models.py:274`, `app/chamados/models.py:288`, `app/chamados/models.py:520`, `app/chamados/models.py:574`, `app/chamados/models.py:1179`, `app/chamados/catalogo/motor.py:24`, `app/chamados/services/painel.py:65`, `app/chamados/services/painel.py:155`, `app/chamados/services/historico.py:87`, `app/colaboradores/services/desligamento.py:208`, `app/chamados/management/commands/reparar_passivo_desligamento.py:25`. |
+| `DisputaSupervisao.fechada_em`, `fechada_por_id`, `motivo_fechamento`, `resolucao`, `reaberturas_admin`, `motivos` | `fechar` escreve fecho, autor, código e texto. `reabrir_admin` e `reabrir_sistema` limpam esses quatro campos. O reparo de resolução residual também limpa `resolucao`. A quota é por disputa, começa em zero, só o ramo admin soma e o limite é dois. Emissão, repasse e remoção de motivo também escrevem `motivos`. A propriedade `aberta`, o seletor R1, o cartão, os receivers, o vigia e a foto leem esses valores. R1 ordena pelo instante de fecho e desempata pelo maior PK. Código de fecho vazio também ocorre em legado; o estado aberto é identificado por `fechada_em IS NULL`. `app/chamados/models.py:2048`, `app/chamados/models.py:2085`, `app/chamados/models.py:2114`, `app/chamados/models.py:2344`, `app/chamados/models.py:2378`, `app/chamados/models.py:2478`, `app/chamados/models.py:2553`, `app/chamados/models.py:2588`, `app/chamados/models.py:2694`, `app/chamados/services/disputa_emissao.py:550`, `app/chamados/services/disputa_emissao.py:603`, `app/chamados/services/disputa_emissao.py:1150`, `app/chamados/services/disputa_emissao.py:1387`, `app/chamados/services/fio.py:160`, `app/chamados/services/fio.py:373`, `app/chamados/signals.py:137`, `app/chamados/services/vigia_fio.py:743`, `app/chamados/management/commands/reparar_passivo_desligamento.py:28`. |
+| `pk`, `colaborador_id`, `disputa_id`, `Disputa.chamado_id`, `Pergunta.chamado_destino_id`, `celula_id`, `colaboradores_travados`, `abertas` | São identidades e relações. Emissão cria D com seu colaborador e chamado-container. O nascimento de P grava D e copia o colaborador; `_nascer` e `reapontar_resolvedora` escrevem o destino, e o FK pode zerá-lo na exclusão. Nascimento e rechaveamento escrevem célula. `trava_na_ordem` produz o mapa de cadastros e a lista de pares `(D, pai)`. A ação lê essa lista para detectar uma aberta própria. O passivo percorre pai **e** destino para proteger o componente do fio. C6, fio e histórico também leem as relações. Container e destino podem ser distintos. `app/chamados/services/disputa_emissao.py:603`, `app/chamados/models.py:2028`, `app/chamados/models.py:2870`, `app/chamados/models.py:2883`, `app/chamados/models.py:3131`, `app/chamados/models.py:3162`, `app/chamados/services/fio.py:964`, `app/chamados/services/fio.py:1198`, `app/chamados/services/acoes_disputa.py:287`, `app/chamados/management/commands/reparar_passivo_desligamento.py:79`, `app/chamados/juizes.py:1523`, `app/chamados/services/historico.py:99`. |
+| `data_evento`, `conversa`, `motivo`, `pergunta`, `tipo_resposta`, `opcoes`, `contexto_json.data_turno`, `entrada_timestamp` | `gravar_dia_do_fato` é o ponto de atribuição de P, chamado no nascimento, reapontamento e rechaveamento. `abrir` recebe o **dia do turno**; `abrir_conversa` grava o **dia civil local da abertura**, com `conversa=True`. A ação usa `escolha`, duas opções e o motivo validado do POST. `_dia_de_turno_da_pergunta` discrimina antes do julgamento C6 e da tranca. O histórico exibe a data gravada e a lavra a lê diretamente. Para Ch, `data_do_chamado` lê o dia pelo catálogo; o juiz de irmão vivo lê a identidade normalizada de `entrada_timestamp`. O `data_turno` e a entrada da fixture B1 reproduzem esses dois insumos. `app/chamados/services/fio.py:950`, `app/chamados/models.py:3252`, `app/chamados/models.py:3263`, `app/chamados/services/acoes_disputa.py:259`, `app/chamados/services/acoes_disputa.py:298`, `app/chamados/juizes.py:339`, `app/chamados/juizes.py:2353`, `app/chamados/catalogo/modulos.py:219`, `app/chamados/services/historico.py:102`, `app/chamados/veredito_lavrado.py:278`, `app/chamados/tests/test_desligado_c6_portas.py:65`. |
+| `respondida_em`, `resposta_colab`, `validada_em`, `validada_por_id`, `decisoes`, `ato`, `ato_em`, `ato_por`, `ato_texto`, `ato_motivo`, `resposta_mantem_validacao`, `ultima_decisao_id` | Nascimento legado, porta de resposta, validação, carimbo com resposta/validação e portas de correção/ressurreição mantêm a projeção. `DecisaoPergunta.registrar` persiste a sequência. A composta lê instantes do ato e texto da projeção; C21 exige instante e texto após trim. O SQL de candidata lê a ausência de validação pelo ato, com fallback legado; a sequência ordena por `(ato_em, pk)`, enquanto a foto lê `Max(pk)` como sentinela de alteração. O `SILENCIO` usa o instante do carimbo, autor e texto da leitura do ato, e não limpa resposta ou validação. Leem C6, C7/O168, fila, tarefa, histórico, materialização e passivo. `app/chamados/models.py:3490`, `app/chamados/models.py:3654`, `app/chamados/models.py:1855`, `app/chamados/services/disputa_emissao.py:1547`, `app/chamados/services/validacao.py:171`, `app/chamados/services/validacao.py:310`, `app/chamados/models.py:3904`, `app/chamados/models.py:4706`, `app/chamados/models.py:4753`, `app/chamados/models.py:4837`, `app/chamados/models.py:4965`, `app/chamados/juizes.py:1651`, `app/chamados/models.py:2138`, `app/chamados/services/historico.py:99`, `app/colaboradores/services/desligamento.py:249`, `app/chamados/management/commands/reparar_passivo_desligamento.py:47`. |
+| `materializada_em`, `materializada_por_id`, `via_resolucao`, `veredito_lavrado`, `julgado_em`, `janela_expira_em` | Carimbar e descarimbar gravam ou limpam instante, autor e via. `relavrar` também reclassifica a via derivada. `lavrar` e a porta de lote persistem o cache, alimentado também pelo backfill. C6, C7, receivers, histórico, fila e foto leem os carimbos; `esta_stale` lê o cache. `via_resolucao='desligamento'` encerra a pergunta sem testemunha de fato. `julgado_em` é instante; `janela_expira_em` é o primeiro **dia local** em que o ramo expirado vale (`<= hoje`). `app/chamados/models.py:3529`, `app/chamados/models.py:3596`, `app/chamados/models.py:3718`, `app/chamados/models.py:3813`, `app/chamados/services/relavra_via.py:118`, `app/chamados/veredito_lavrado.py:107`, `app/chamados/veredito_lavrado.py:213`, `app/chamados/veredito_lavrado.py:240`, `app/chamados/veredito_lavrado.py:254`, `app/chamados/management/commands/backfill_veredito_lavrado.py:138`, `app/chamados/juizes.py:732`, `app/chamados/juizes.py:1521`, `app/chamados/signals.py:244`, `app/chamados/services/historico.py:115`. |
+| Escala `ativa`, `data_inicio`, `data_fim`, `tipo_escala`, `data_ancora_colaborador` e `hoje` | O juiz de vínculo lê e produz a proposta do formulário/chat. O executor cria ou reativa e `fechar_vigencia` grava `ativa=False` e fim. Absorção, reparo de vigência e restauração de snapshot também escrevem esses campos. Início e fim são datas inclusivas; troca em D fecha a anterior em D−1; desligamento fecha na data declarada. `ativa=False, data_fim=None` representa ausência de vigência declarada. O seletor do dia prioriza a geradora da célula e usa a vigência no fallback; UI/aceite também leem `ativa` para a escala corrente. `data_ancora_colaborador` é a fase declarada do ciclo. `hoje` é dia civil local e, neste executor, chega aos fechamentos e à regeneração. `app/colaboradores/services/vinculo.py:52`, `app/colaboradores/services/vinculo.py:144`, `app/colaboradores/services/vinculo.py:197`, `app/colaboradores/services/vinculo.py:214`, `app/colaboradores/services/vinculo.py:277`, `app/colaboradores/services/vinculo.py:647`, `app/colaboradores/services/vinculo.py:736`, `app/colaboradores/services/vinculo.py:805`, `app/colaboradores/services/vinculo.py:861`, `app/colaboradores/services/vinculo.py:1048`, `app/colaboradores/services/troca_pelo_chat.py:64`, `app/colaboradores/views.py:418`, `app/escala/alimentacao.py:205`, `app/escala/alimentacao.py:228`, `app/config/settings/base.py:94`. |
+| POST, notas e JSON de batida | O formulário envia `chamado_id`, `motivo_reabertura` e `justificativa_admin`; o fio confere o chamado no cadastro e a ação exige motivo de catálogo e justificativa de pelo menos 20 caracteres. Para a assinatura do **chamado**, a ação passa a justificativa como motivo textual. A porta de notas escreve `chamado_id`, conteúdo e autoria; fio e histórico leem. Nos kernels, `em_disputa` significa retorno não nulo da porta **neste toque**; `motivos_disputa` é a lista de anomalias quando aceita e `[]` nos demais retornos, inclusive reuso. Consumidores externos **[nao verificado]**. `app/templates/chamados/partials/modal_fio.html:429`, `app/chamados/services/fio.py:697`, `app/chamados/services/acoes_disputa.py:255`, `app/chamados/services/acoes_disputa.py:291`, `app/chamados/services/nota.py:75`, `app/chamados/services/historico.py:81`, `app/api/views.py:758`, `app/api/views.py:820`, `app/api/views_core.py:752`, `app/api/views_core.py:814`, `app/ponto/services/resposta_batida.py:21`. |
+| Foto v1, opções e cadastro do comando | `--dry`, `--apply` e `--reverter` são mutuamente exclusivos. A foto usa `versao=1`, `banco`, `schema`, `colaboradores`, `antes`, `depois`, nomes de modelo e PKs em texto; datas e instantes são serializados por `isoformat()`. O escritor antigo consta no diff anexado e o RED produz a mesma forma em memória. O leitor atual compara valores literais, relê os PKs alterados sob trava e ignora `elegiveis` do formato antigo. `FORA_DE_PIPELINE` fornece a declaração lida pelo B6.1/B6.2. `app/chamados/management/commands/reparar_passivo_desligamento.py:39`, `app/chamados/management/commands/reparar_passivo_desligamento.py:120`, `app/chamados/management/commands/reparar_passivo_desligamento.py:152`, `app/chamados/tests/test_desligado_porta_do_chamado.py:710`, `app/config/crons.py:769`, `app/chamados/tests/test_contract_crons.py:220`. |
+
+## 2. Classes que já reprovaram
+
+| Veredito | Achado |
+|---|---|
+| **BLOQUEIA — trava do vínculo com decisão velha** | A UI julga antes de chamar o executor. Se o desligamento vencer C nesse intervalo, o modo `direto` ainda pode criar ou reativar a escala. Reproduzi com o corpo real em memória, cadastro do chamador `ativo` e retorno de C `desligado`: `Escala vinculada`, com escala ativa. O modo `aceite` tem a recusa posterior do nascimento do chamado e o rollback, mas o direto prescinde desse passo. O mesmo caminho contém uma cópia anterior de `esta_desligado` na comparação crua. `app/colaboradores/views.py:435`, `app/colaboradores/services/vinculo.py:91`, `app/colaboradores/services/vinculo.py:169`, `app/colaboradores/services/vinculo.py:181`, `app/colaboradores/services/vinculo.py:277`, `app/colaboradores/services/vinculo.py:390`, `app/core/juizes.py:283`, `app/ponto/tests/test_cadastro_futuro_sem_banco.py:456`. |
+| **BLOQUEIA — C/D/Ch/P na reabertura com fio estrangeiro legado** | A ação trava C do cartão, depois D e Ch, incluindo Ds do reverso. No ramo terminal com irmão vivo, `reabrir` chama a migração. A migração encontra perguntas costuradas no velho ou no irmão e pede o C de todos os donos, inclusive o estrangeiro, com D/Ch já adquiridos. O savepoint desfaz os efeitos da recusa depois da chamada. A inversão já ocorreu nesse ponto. A classe de pergunta estrangeira tem fixture no E1; ocorrência em produção e deadlock observado **[nao verificado]**. `app/chamados/services/acoes_disputa.py:270`, `app/chamados/services/acoes_disputa.py:279`, `app/chamados/services/acoes_disputa.py:290`, `app/chamados/models.py:1600`, `app/chamados/services/fio.py:2397`, `app/chamados/services/fio.py:2449`, `app/chamados/models.py:3092`, `app/chamados/tests/test_e1_fila_v2_2_trava.py:240`. |
+| **BLOQUEIA — fecho do desligamento pode concluir com o alvo vivo** | O caminho novo seleciona uma P viva em disputa fechada pelo C6. Se houver coluna `validada_em` preenchida cujo ato já foi desfeito, a face SQL e C6 podem incluí-la, mas `carimbar` pode recusar pelo par ato/coluna. A cascata segue com o retorno falso, o gate de Ch pode recusar pelo fio ainda vivo, e o executor devolve o veredito de desligamento. A consequência decorre dos retornos no fonte; reprodução ORM e estoque dessa classe **[nao verificado]**. `app/chamados/models.py:3904`, `app/chamados/juizes.py:1506`, `app/chamados/models.py:3677`, `app/colaboradores/services/desligamento.py:241`, `app/colaboradores/services/desligamento.py:261`, `app/chamados/models.py:469`, `app/chamados/models.py:1897`, `app/colaboradores/services/desligamento.py:173`, `app/colaboradores/services/desligamento.py:189`, `app/docs/PROMPTS.md:3166`. |
+| **BLOQUEIA — pré-requisito do ato de reparo** | A segunda escrita direta da reversão saiu. A obrigação de reparar pela porta **com reversão** permanece aberta e o código recusa os dois atos que precisariam dela. Isso bloqueia rodar o reparo e dar a entrega do passivo por concluída. Existe registro anterior de que a pendência segura o `APPLY`; autorização específica de pouso desta cópia com o reparo pendente **[nao verificado]**. `app/docs/PROMPTS.md:3163`, `app/docs/BACKLOG.md:2215`, `app/docs/RELATO.md:52`, `app/chamados/management/commands/reparar_passivo_desligamento.py:149`, `app/chamados/management/commands/reparar_passivo_desligamento.py:179`. |
+| **BLOQUEIA — certificação de escopo de `config/crons.py`** | O B6.1 passa na cópia e o mutante que remove a entrada falhou com o nome do comando. O arquivo está protegido pela regra do construtor e o laudo c9 relata a pendência justamente por essa proteção. O diff anexado inclui a edição. Autor da edição e aval para ela **[nao verificado]**. `app/config/crons.py:769`, `app/chamados/tests/test_contract_crons.py:220`, `app/docs/LEIS.md:147`, `bin/codex_pergunta.sh:171`. |
+| **FILA — relógio interior e exceções herdadas** | O novo leitor chama C6 sem `hoje`/`agora`. O fallback lê `localdate()` e a classificação de falta pode ler `now()` de novo, apesar do dia da borda já existir no executor. A reabertura administrativa também alcança `localdate()` dentro de `abrir_conversa`. As voltas acrescentam zero `except` no diff fornecido. Continuam alcançáveis os fallbacks que registram e seguem, inclusive o retorno `False` do C6 em erro e os pushes best-effort após reabrir. Efeito observado na virada do dia **[nao verificado]**. `app/colaboradores/services/desligamento.py:90`, `app/colaboradores/services/desligamento.py:280`, `app/chamados/juizes.py:642`, `app/chamados/juizes.py:1575`, `app/chamados/juizes.py:1597`, `app/escala/servico_jornada.py:385`, `app/chamados/models.py:3270`, `app/chamados/services/acoes_disputa.py:313`, `app/docs/PLANO-PADROES.md:97`. |
+| **FILA — derivação paralela e estado com significado duplo** | O `Exists` reutiliza a face SQL da validação e o novo ramo consulta os juízes registrados C6 e C21. A seleção das perguntas e a produção de `SILENCIO` para desligamento ainda aparecem em dois corpos, no serviço e em `DisputaSupervisao.fechar`, com tratamento diferente de disputa aberta/fechada e de tranca. Há também dois significados declarados de `data_evento`; o C6 discrimina por `conversa`, mas o gate de fechamento consulta competência com o campo cru. A dupla interpretação d
+
+[truncado em 20000 de 30721 caracteres]
 
 ## 29/11 07:31 · sessao 4407b16a92df · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
 
@@ -1178,148 +1216,4 @@ Encontrei a regra antiga no cabeçalho vivo do wrapper, que ainda diz `bin/` e m
 | `except` que engole erro | **SEM ACHADO novo nessa porta.** Erros de Git e de leitura sobem, e `commit_msg.sh` recusa qualquer retorno diferente de zero. `bin/disjuntor.py:1345–1353,1375–1384,2929–2936` · `bin/commit_msg.sh:39–41` |
 | Fallback | **BLOQUEIA** no percurso de pouso. O hook dá autoridade de aprovação só ao merge com `MERGE_HEAD`, e o roteiro manda seguir ao deploy no caso de fast-forward. O deploy tem caminhos de aplicação próprios, sem ler o recibo. `bin/commit_msg.sh:29–42` · `app/docs/MODO-CHAT-CODEX.md:60–65` · `bin/deploy.sh:306–317,339–343` |
 
-## 29/11 02:20 · sessao 8cf04c53f290 · E4D-CONTRATO-ROTA-B · censo · origem=Code
-
-## Escritores
-
-Há dois pontos de escrita de `PerguntaDisputa.chamado_destino` pelas portas da aplicação. `_nascer` grava no nascimento e no reuso, e `reapontar_resolvedora` grava na pergunta existente. Os três `create` de `DisputaSupervisao` gravam `chamado` e `colaborador` juntos. `app/chamados/models.py:3315` `app/chamados/models.py:3326` `app/chamados/services/fio.py:1090` `app/chamados/services/disputa_emissao.py:601` `app/chamados/services/disputa_emissao.py:1137` `app/chamados/services/disputa_emissao.py:1372`
-
-| Campo | Escritor e gravação | Guarda de dono antes da gravação |
-|---|---|---|
-| `PerguntaDisputa.chamado_destino` | `PerguntaDisputa._nascer`, chamado por `abrir` e `abrir_conversa`. Instancia a pergunta e faz `save(force_insert=True)`. `app/chamados/models.py:3080` `app/chamados/models.py:3098` `app/chamados/models.py:3323` | **Sim.** `recusa_destino_de_outro_colaborador(chamado_destino, disputa.colaborador_id, ...)` roda antes da trava. O helper aceita destino nulo ou `chamado.colaborador_id == colaborador_id`. `app/chamados/models.py:3144` `app/chamados/services/fio.py:1942` |
-| `PerguntaDisputa.chamado_destino` | `PerguntaDisputa._nascer`, ramo de reuso da pergunta canônica. Atribui `ex.chamado_destino` e o inclui no `save(update_fields=upd)`. `app/chamados/models.py:3291` `app/chamados/models.py:3315` | **Sim.** Passa pela guarda inicial contra o dono da disputa e por `resolvedora_valida(chamado_destino, ex, ...)` antes da atribuição. O juiz compara com `ex.colaborador_id`. `app/chamados/models.py:3144` `app/chamados/models.py:3281` `app/chamados/juizes.py:2449` |
-| `PerguntaDisputa.chamado_destino` | `fio.reapontar_resolvedora`, inclusive para limpar o destino com `None`. `app/chamados/services/fio.py:1029` `app/chamados/services/fio.py:1088` | **Sim, pela coluna da pergunta.** Compara `chamado.colaborador_id` com `p.colaborador_id` antes de datar ou travar. Depois chama `resolvedora_valida` antes do `save`. A identidade no nascimento deriva `p.colaborador_id` da disputa. `app/chamados/services/fio.py:1026` `app/chamados/services/fio.py:1070` `app/chamados/models.py:3908` |
-| `DisputaSupervisao.chamado` e `.colaborador` | `_abrir_ou_agregar_disputa`, no `create`. `app/chamados/services/disputa_emissao.py:601` | **Igualdade por construção.** O container vem de `ChamadoColaborador.abrir(colaborador=colaborador, ...)` e o `create` usa esse mesmo colaborador. A porta do chamado restringe a busca e o `get_or_create` a esse dono. `app/chamados/services/disputa_emissao.py:582` `app/chamados/services/disputa_emissao.py:602` `app/chamados/models.py:972` `app/chamados/models.py:995` `app/chamados/models.py:1037` |
-| `DisputaSupervisao.chamado` e `.colaborador` | `criar_disputa_a_partir_de_chamados_orfaos`, no `create`. `app/chamados/services/disputa_emissao.py:1137` | **Igualdade por construção.** Abre ou busca o pai com o mesmo `colaborador` que grava na disputa. `app/chamados/services/disputa_emissao.py:1118` `app/chamados/services/disputa_emissao.py:1138` `app/chamados/models.py:972` `app/chamados/models.py:1037` |
-| `DisputaSupervisao.chamado` e `.colaborador` | `criar_disputa_ancora_de_chamado`, no `create`. `app/chamados/services/disputa_emissao.py:1372` | **Igualdade por construção.** Toma o colaborador do chamado de limbo e usa esse dono tanto para abrir ou buscar o pai quanto para criar a disputa. `app/chamados/services/disputa_emissao.py:1335` `app/chamados/services/disputa_emissao.py:1353` `app/chamados/services/disputa_emissao.py:1373` |
-| `PerguntaDisputa.chamado_destino` e `DisputaSupervisao.chamado` | `on_delete=SET_NULL` ao excluir o chamado. O comando `zerar_dados_operacionais` alcança os dois campos por `ChamadoColaborador.apagar_em_ensaio`. `app/chamados/models.py:1914` `app/chamados/models.py:3828` `app/ponto/management/commands/zerar_dados_operacionais.py:84` | A exclusão limpa os vínculos. A guarda do comando exige banco de ensaio. `app/chamados/models.py:583` |
-| Os três campos, em restauração de acervo | `pg_restore` no restore da sombra e no restore de tenant. `bin/sombra.sh:257` `bin/sombra.sh:259` `scripts/restore_tenant.sh:8` | O restore carrega os valores do dump diretamente. `bin/sombra.sh:257` `scripts/restore_tenant.sh:8` |
-
-O comando `reatar_beco_folga_ao_limbo` passa por P4 tanto na aplicação quanto na reversão. Também chamam P4 o reconciliador, a declaração de horário, o agrupamento de limbo, a migração de resolvedoras vivas e a troca de destino no fechamento de chamado. `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:118` `app/chamados/services/limbo_folgas.py:245` `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:135` `app/chamados/reconciliador.py:1076` `app/chamados/reconciliador.py:1801` `app/chamados/reconciliador.py:1822` `app/chamados/services/declaracao_texto.py:398` `app/chamados/services/limbo_folgas.py:283` `app/chamados/services/fio.py:2533` `app/chamados/models.py:456`
-
-Na cópia, a busca por `update`, gravação em lote e migrations de dados não encontrou outro ponto operacional que atribua os três campos. O lote de lavra grava seus próprios campos. A migration `0013` cria as FKs da disputa, a `0016` adiciona o destino anulável e a `0051` preenche **`PerguntaDisputa.colaborador_id`**, copiando o dono da disputa. `app/core/censo_escritas.py:63` `app/core/censo_escritas.py:720` `app/chamados/veredito_lavrado.py:250` `app/chamados/migrations/0013_disputasupervisao.py:26` `app/chamados/migrations/0016_s84_pergunta_chamado_destino.py:16` `app/chamados/migrations/0051_decisao_pergunta.py:22`
-
-**Alcance do aval.** `PARE-P4-DESTINO-DE-OUTRO-COLAB` cobre a recusa explícita na entrada de P4 antes da trava, a comparação de dono em `resolvedora_valida` antes das saídas de conversa, sem dia ou fora do escopo DIA, e o contador de acervo. `_nascer` já tinha a guarda g1 contra o dono da disputa e passou a usar o mesmo helper na volta 15h. O reuso também consulta o juiz. `app/docs/PROMPTS.md:1993` `app/chamados/services/fio.py:1023` `app/chamados/juizes.py:2445` `app/chamados/services/fio.py:1349` `app/chamados/models.py:3141` `app/chamados/models.py:3281`
-
-**Fora do aval.** Os três `create` da disputa, o `SET_NULL`, o restore e o ORM direto. `PerguntaDisputa.save()` confere a identidade pergunta–disputa na inserção, mas a guarda de destino fica em `_nascer` e P4. As fixtures demonstram os acessos diretos com `create` de pergunta cruzada, `update` do destino, `create` de disputa com container alheio e `update` do dono da disputa. `app/chamados/services/disputa_emissao.py:601` `app/chamados/services/disputa_emissao.py:1137` `app/chamados/services/disputa_emissao.py:1372` `app/chamados/models.py:1914` `app/chamados/models.py:3828` `bin/sombra.sh:259` `app/chamados/models.py:3856` `app/chamados/models.py:3903` `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:41` `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:69` `app/chamados/tests/test_e1_v15h.py:137` `app/chamados/tests/test_e1_fila_v2_2_integracao.py:134` `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:153`
-
-## Contadores e vigias
-
-| Forma | O que existe na cópia | Esperado |
-|---|---|---|
-| F1 | `fio.perguntas_com_destino_de_outro_colaborador()`, exibido como `DESTINO_DE_OUTRO_COLABORADOR dry` por `backfill_decisoes_pergunta`. Lê toda pergunta com destino, inclusive conversa, viva ou morta. A comparação do vigia é com **`PerguntaDisputa.colaborador_id`**. A F1 pedida usa **`DisputaSupervisao.colaborador_id`**. A igualdade entre essas colunas é conferida ao inserir a pergunta. `app/chamados/services/fio.py:1349` `app/chamados/management/commands/backfill_decisoes_pergunta.py:601` `app/chamados/models.py:3908` | **0**. `app/chamados/services/fio.py:1368` |
-| F1, cobertura parcial | `I8b` de `auditar_invariantes_chamados`. Lê perguntas vivas com destino e dia preenchidos e consulta `resolvedora_valida`. Pode acusar dono cruzado pelo juiz. Também alcança recusa por turno e reparte os casos de competência exportada e de carimbo sem lastro. `app/chamados/management/commands/auditar_invariantes_chamados.py:873` `app/chamados/management/commands/auditar_invariantes_chamados.py:897` `app/chamados/management/commands/auditar_invariantes_chamados.py:942` `app/chamados/juizes.py:2449` | **0**. `app/chamados/management/commands/auditar_invariantes_chamados.py:942` |
-| F2 | Nenhum contador dedicado localizado na cópia. O detalhe compara o dono da eleita com o do chamado exibido e descarta a eleita alheia. `app/chamados/services/acoes_chamado.py:346` | Esperado de um vigia dedicado **[nao verificado]**. |
-| F3 | Nenhum contador dedicado localizado na cópia. O detalhe lista as perguntas vivas da eleita quando o chamado exibido é o container, inclusive quando a pergunta tem outro destino. `app/chamados/services/acoes_chamado.py:353` `app/chamados/services/acoes_chamado.py:360` | Esperado de um vigia dedicado **[nao verificado]**. |
-
-## Sonda
-
-**Aberta** é `fechada_em is None`, a propriedade `DisputaSupervisao.aberta` e o filtro da eleição. Para **F3**, a sonda exige container do dono, disputa eleita para esse container e `pergunta_viva(pergunta)`, os mesmos passos do detalhe. Por isso F3 tem o mesmo total em `abertas` e `todas`. A unidade é a pergunta em F1 e F3, e a disputa em F2. `app/chamados/models.py:1988` `app/chamados/services/fio.py:136` `app/chamados/services/acoes_chamado.py:346` `app/chamados/services/acoes_chamado.py:360` `app/chamados/juizes.py:911`
-
-A sonda agrupa pela empresa do colaborador da disputa, inclui todas as empresas de `juliani` e imprime até cinco PKs por forma em cada linha. O Python verifica banco, schema e transação antes das consultas e falha se o juiz registrar erro interno. O envelope Bash tem gravações próprias de configuração e trilha. Sintaxe e agregação foram conferidas em memória. Execução no Django com banco, contagens e PKs reais **[nao verificado]**. `app/colaboradores/models.py:321` `app/core/observ.py:60` `app/chamados/juizes.py:1577` `bin/sonda_leitura.sh:126` `bin/sonda_leitura.sh:239` `bin/sonda_leitura.sh:248`
-
-```python
-import json
-import logging
-import sys
-from collections import defaultdict
-
-from django.db import connection, transaction
-from django.db.models import F
-from django_tenants.utils import schema_context
-
-from chamados.juizes import pergunta_viva
-from chamados.models import DisputaSupervisao, PerguntaDisputa
-from chamados.services.fio import disputas_do_chamado_em_lote
-from colaboradores.models import Empresa
-from core.observ import engolidos
-
-
-FORMAS = ("F1", "F2", "F3")
-
-
-def registrar(placar, forma, pk, empresa_id, aberta):
-    recortes = ("todas", "abertas") if aberta else ("todas",)
-    for recorte in recortes:
-        for chave_empresa in (None, empresa_id):
-            item = placar[recorte, chave_empresa][forma]
-            item["n"] += 1
-            if len(item["pks"]) < 5:
-                item["pks"].append(pk)
-
-
-def medir(placar):
-    # F1 compara com o dono da disputa. app/chamados/models.py:1901
-    f1 = PerguntaDisputa.objects.filter(chamado_destino__isnull=False).exclude(
-        chamado_destino__colaborador_id=F("disputa__colaborador_id"),
-    )
-    for pk, empresa_id, fechada_em in f1.order_by("pk").values_list(
-        "pk", "disputa__colaborador__empresa_id", "disputa__fechada_em",
-    ).iterator(chunk_size=500):
-        registrar(placar, "F1", pk, empresa_id, fechada_em is None)
-
-    # F2 usa o chamado da disputa. app/chamados/models.py:1914
-    f2 = DisputaSupervisao.objects.filter(chamado__isnull=False).exclude(
-        chamado__colaborador_id=F("colaborador_id"),
-    ).select_related("colaborador")
-    for disputa in f2.order_by("pk").iterator(chunk_size=500):
-        registrar(placar, "F2", disputa.pk, disputa.colaborador.empresa_id, disputa.aberta)
-
-    # F3 segue a eleição e a lista do detalhe. app/chamados/services/acoes_chamado.py:346
-    f3 = f1.filter(
-        disputa__fechada_em__isnull=True,
-        disputa__chamado__isnull=False,
-        disputa__chamado__colaborador_id=F("disputa__colaborador_id"),
-    )
-    containers = f3.order_by().values_list("disputa__chamado_id", flat=True).distinct()
-    eleitas = disputas_do_chamado_em_lote(containers)
-    perguntas = f3.select_related(
-        "disputa__colaborador__empresa", "celula", "chamado_destino",
-    ).prefetch_related("decisoes").order_by("pk")
-    for pergunta in perguntas.iterator(chunk_size=500):
-        disputa = pergunta.disputa
-        eleita = eleitas.get(disputa.chamado_id)
-        if eleita is not None and eleita.pk == disputa.pk and pergunta_viva(pergunta):
-            registrar(placar, "F3", pergunta.pk, disputa.colaborador.empresa_id, disputa.aberta)
-
-
-def main():
-    placar = defaultdict(lambda: {forma: {"n": 0, "pks": []} for forma in FORMAS})
-    with schema_context("juliani"), transaction.atomic(durable=True):
-        with connection.cursor() as cursor:
-            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-            cursor.execute(
-                "SELECT current_database(), current_schema(), "
-                "current_setting('transaction_read_only')"
-            )
-            if cursor.fetchone() != ("sombra", "juliani", "on"):
-                raise RuntimeError("A sonda exige banco sombra, schema juliani e READ ONLY")
-
-        empresas = list(Empresa.objects.order_by("pk").values_list("pk", flat=True))
-        # O juiz pode registrar falhas internas. app/core/observ.py:73
-        antes = engolidos()["total"]
-        nivel = logging.root.manager.disable
-        logging.disable(sys.maxsize)
-        try:
-            medir(placar)
-        finally:
-            logging.disable(nivel)
-        falhas = engolidos()["total"] - antes
-        if falhas:
-            raise RuntimeError(f"A leitura registrou {falhas} falha(s) interna(s)")
-
-    for recorte in ("abertas", "todas"):
-        for empresa_id in (None, *empresas):
-            linha = {
-                "escopo": "frota" if empresa_id is None else "empresa",
-                "empresa_id": empresa_id,
-                "disputas": recorte,
-                **placar[recorte, empresa_id],
-            }
-            print("J " + json.dumps(linha, sort_keys=True), flush=True)
-
-
-main()
-```
-
-_9084 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9085 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
