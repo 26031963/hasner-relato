@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/11/2026 22:46** · publicado em **28/11/2026 22:46** (UTC-3)
+> Ultima resposta processada: **28/11/2026 22:55** · publicado em **28/11/2026 22:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/11 22:55 · sessao 3e4b61fd5ff8 · FERIADO-SEM-LIMITE-DO-SUPRIMIDO · construtor · origem=Code
+
+**Diff aplicado na cópia.** `git diff --relative` mostra 10 arquivos, com 153 inserções e 131 remoções. O mensal e a frota agora vetam a escrita da 09 pela presença em `GUARDA_COMPETENCIA`, inclusive com K6 aberto. O retorno mantém `competencia_entregue` por colaborador. A leitura pura continua consultando `empresas_com_competencia_guardada`. [fechamento.py:505](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/services/fechamento.py:505), [fechamento.py:616](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/services/fechamento.py:616), [fechamento.py:639](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/services/fechamento.py:639) [nao verificado]
+
+**Pendente por escopo.** A reversão de badge está em `bin/`, fora da área autorizada. `DRY=True` é o padrão. Com `DRY=False`, o ramo ainda apaga e recria `DiaPago` diretamente. [restore_badge_linha_09_10.py:23](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/bin/restore_badge_linha_09_10.py:23), [restore_badge_linha_09_10.py:56](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/bin/restore_badge_linha_09_10.py:56)
+
+### Guarda antes da trava ou do ato
+
+- **Mensal, frota, botão e evento.** O veto precede o motor e cobre também `somente_leitura=True` com `lavrar_dias_pagos=True`. Botão e evento chegam à mesma porta. `fechamento.py:505`, `fechamento.py:608`, `fechamento.py:1894`, `ponto/views.py:1280`.
+- **Revisão C13.** A conferência da guarda e de K6 precede Empresa → Colaborador → Batida. Nas competências abertas, a revisão reconfirma sob as travas. O recálculo da restauração também usa o recorte que consulta a guarda. `par_relampago_na_lista.py:190`, `par_relampago_na_lista.py:418`, `par_relampago_na_lista.py:422`, `par_relampago_na_lista.py:509`, `fechamento.py:1934`.
+- **Célula.** Na 09, `--aplicar` é recusado na entrada. O modo normal e `--sem-recalculo` são recusados também em sombra, porque chamariam o cartório com escrita. `--so-recalculo` exige `HASNER_SOMBRA is True` e chega ao veto da frota quando há colaboradores no escopo. `celula_veredito_velho.py:62`, `celula_veredito_velho.py:172`, `celula_veredito_velho.py:176`.
+- **Ensaios legados.** A checagem estrita de sombra precede o ensaio em `aplicar_09_he_intra.py:72`, `folga_que_sumiu.py:44`, `desvio_o68b.py:149` na autópsia, `plano_b_no_dinheiro.py:61`, `diff_janela_he.py:46` e `apurar_furo_da_exportada.py:88`. Corte B e `diff` já aplicavam a checagem. `aplicar_09_corte_b.py:187`, `diff_reclassificar_partido.py:73`.
+- **Apply e restauração.** A presença da linha barra os atos em `recalcular_fechamento.py:113`, `apurar_furo_da_exportada.py:88`, `aplicar_09_he_intra.py:72` e `desvio_o68b.py:153`. A porta de restauração já devolve `[]` antes do `UPDATE`. `fechamento.py:1449`.
+- **FILA do laudo.** Contagem de tentativa no HE/intra, campos da foto da célula, comparativos e corrida do retrato diário. `aplicar_09_he_intra.py:156`, `celula_veredito_velho.py:120`, `aplicar_09_corte_b.py:316`, `diff_reclassificar_partido.py:366`, `dia_pago.py:481`.
+
+### REDs e mutantes para o Opus
+
+1. **Ordem e concorrência.** Capturar as duas cláusulas SQL no mensal avulso, na frota mista e nos três verbos da C13. Cobrir 09 com e sem TXT, as duas ordens de commit da entrega e 10 como controle. Na 09, exigir zero travas do recálculo ou da revisão e usar sentinelas no mensal, no diário e nas batidas. Na 10, verificar K6 antes da primeira trava da C13 e a reconferência quando a entrega vence. **Mutantes:** condicionar o veto da 09 ao TXT, mover a conferência para depois da primeira trava e suprimir a reconferência. `fechamento.py:616`, `par_relampago_na_lista.py:418`, `par_relampago_na_lista.py:509`. [nao verificado]
+2. **Sombra, apply e restauração.** Exercitar marcador ausente, `False`, `1` e `True` em cada ensaio listado. Na célula, cobrir modo normal, `--sem-recalculo`, `--so-recalculo` e `--aplicar`, com sentinelas para consulta, trava, lavra e arquivo. Testar os atos vedados com K6 aberto, inclusive o backfill com motivo válido, e conferir `[]` na porta de restauração. O teste legado de ausência de `DiaPago` precisa fixar sombra `True` ou usar competência aberta para alcançar essa validação. **Mutantes:** aceitar valor apenas verdadeiro, liberar um dos modos da célula, mover a guarda para depois da foto e deixar `--apply` passar em sombra. `celula_veredito_velho.py:62`, `apurar_furo_da_exportada.py:88`, `fechamento.py:1449`, `ponto/tests/test_o140_apurar_furo_da_exportada.py:230`.
+3. **JSON e trilha.** Cobrar `de`/`para` congelados com e sem veto, primeiro mensal de 8 h e de 0 h no comparativo válido, e 201 vetos no retorno contra 200 na trilha. Com linha na guarda, cobrar `competencia_entregue` inclusive quando as condições antigas de `ordem_travas` ou `empresa_alterada` estiverem presentes. **Mutantes:** fotografar `de` após a mutação, descartar o primeiro mensal zerado e truncar o mapa de retorno junto com a trilha. `diff_reclassificar_partido.py:122`, `diff_reclassificar_partido.py:325`, `diff_reclassificar_partido.py:344`, `fechamento.py:620`, `fechamento.py:1373`.
+
+`git diff --check` e compilação em memória passaram. A comparação estática preservou os `except` e as atribuições de `CAMPOS` nos arquivos editados. Suíte, SQL em execução, concorrência real e estado de produção [nao verificado]. [nao verificado]
 
 ## 28/11 22:46 · sessao bf8114e11f64 · FERIADO-SEM-LIMITE-DO-SUPRIMIDO · verificador · origem=Code
 
@@ -869,51 +892,4 @@ Em `PARCIAL_SEM_PERIODO`, perder A deixa o ramo sem destino causal. Em `FATO_EM_
 
 Conferi em memória a seleção dos destinos e a atribuição das batidas, com dados sintéticos e dublês para ORM e carga. `app/ponto/turnos.py:2850`, `app/ponto/turnos.py:3034`, `app/folha/portas_retencao.py:33`. Validação do hash pelo Git, suíte Django, execução dos REDs e incidência em produção [nao verificado].
 
-## 28/11 21:31 · sessao 9d05bbbd47e7 · CODEX-FAZ-TUDO-WRAPPER · verificador · origem=Code
-
-## BLOQUEIA
-
-A c3 fecha os dois achados específicos da c2/ver2, mas **amplia a escrita do Codex dentro de `models/`**. Em uma pasta já existente na base, `app/x/models/a.html` e `app/x/models/parte.pyi` passam como `TOCADO`. A guarda anterior recusava qualquer caminho sob `models/`. O aval nomeia `models.py` e veda mexer em outra guarda. CODEX 1 e o cabeçalho enviado ao Codex ainda dizem que o pacote `models/` é recusado. Isso deixa a guarda executável mais permissiva que a instrução e que o aval fornecido. `r.md:3`, `wrapper_ja_2811_1840.txt:1`, `CLAUDE.md:37`, `CLAUDE.md:389`, `bin/codex_pergunta.sh:171`, `bin/codex_pergunta.sh:212`, `bin/codex_pergunta.sh:227`, `bin/codex_pergunta.sh:648`.
-
-## SEM ACHADO — os dois bloqueios da c2/ver2
-
-- **Templates como gatilho do Agent, fechado nos casos reportados.** `templates/models/` e `app/x/templates/models/a.html` perderam o gatilho `p_models`. O primeiro continua proibido no inventário por `p_fora`. `bin/codex_pergunta.sh:171`, `bin/codex_pergunta.sh:177`, `bin/disjuntor.py:2165`, `bin/tests/test_agente_no_modelo.sh:146`.
-- **Contradição entre CODEX 1, CODEX 2 e RAIAS 3 sobre `models/`, fechada no texto.** CODEX 1 distingue `models.py` do pacote, CODEX 2 inclui o pacote na lista depois de “SO”, e RAIAS 3 já o incluía. O alcance efetivo da palavra “pacote” é o bloqueio acima. `CLAUDE.md:334`, `CLAUDE.md:384`, `CLAUDE.md:389`, `CLAUDE.md:411`, `CLAUDE.md:414`.
-
-### Matriz da guarda
-
-Executei o inventário com Git e filesystem simulados, tomando cada linha como o único caminho tocado e sem motivos adicionais de recusa. Para o Agent, executei `agente_nega` com papel, modelo e cópia válidos e o caminho como único item de `ARQUIVOS:`. `bin/codex_pergunta.sh:190`, `bin/codex_pergunta.sh:212`, `bin/codex_pergunta.sh:226`, `bin/disjuntor.py:2102`, `bin/disjuntor.py:2135`, `bin/disjuntor.py:2162`.
-
-| Caminho | `p_models` (`bin/codex_pergunta.sh:171`) | Inventário (`bin/codex_pergunta.sh:227`) | Agent (`bin/disjuntor.py:2169`) |
-|---|---|---|---|
-| `app/x/models/parte.py` | Sim | `PROIBIDO` | Abre |
-| `app/y/sub/models/parte.py` | Sim | `PROIBIDO` | Abre |
-| `app/x/models/` — pasta nova | Sim | `PROIBIDO` | Abre |
-| `app/x/models/__init__.py` | Sim | `PROIBIDO` | Abre |
-| `app/x/models/a.html` | Não | `TOCADO` | Nega |
-| `app/x/templates/models/a.html` | Não | `TOCADO` | Nega |
-| `templates/models/` | Não | `PROIBIDO` por `p_fora` (`bin/codex_pergunta.sh:177`) | Nega |
-| `app/x/models.py` | Não | `TOCADO` | Nega |
-| `app/x/models_util.py` | Não | `TOCADO` | Nega |
-| `app/x/my_models/parte.py` | Não | `TOCADO` | Nega |
-| `app/templates/x/models/a.py` | Não | `TOCADO` | Nega |
-
-Os dois leitores obtêm o mesmo casamento de `p_models` para a mesma string. O inventário acumula todos os motivos por caminho tocado. O Agent admite o pedido inteiro se qualquer caminho declarado casar com uma das quatro tags. Uma pasta `models/` já existente e intacta fica fora do inventário, mas a mesma string abre o Agent no brief. `bin/codex_pergunta.sh:212`, `bin/codex_pergunta.sh:227`, `bin/disjuntor.py:2015`, `bin/disjuntor.py:2093`, `bin/disjuntor.py:2169`.
-
-### Quem lê e o que os mutantes provam
-
-- **Guarda executável.** O inventário usa a entrada da lista na pré-checagem, na revalidação e no fim. `_proibidos_por_tag` lê `#G:p_models` do wrapper, `proibidos_do_wrapper` seleciona as quatro tags e `agente_nega` as aplica no `PreToolUse`. O selo do wrapper também usa `#G:` como âncora de mutação. `bin/codex_pergunta.sh:544`, `bin/codex_pergunta.sh:764`, `bin/codex_pergunta.sh:809`, `bin/disjuntor.py:2077`, `bin/disjuntor.py:2093`, `bin/disjuntor.py:2336`, `.claude/settings.json:68`, `bin/tests/test_codex_pergunta.sh:740`.
-- **Texto de `CLAUDE.md`.** O leitor semântico encontrado é `divergencia`, que abre o arquivo, extrai RAIAS 3 e CODEX 2 e verifica a frase da guarda e a cardinalidade da tupla. CODEX 1 fica fora do recorte, e a lista depois de “constroi SO” fica fora das asserções. O selo de preservação lê nomes e ponteiros no `CLAUDE.md` e confere os hashes dos blocos de `PISTA.md`. `bin/tests/test_agente_no_modelo.sh:274`, `bin/tests/test_agente_no_modelo.sh:283`, `bin/tests/test_agente_no_modelo.sh:303`, `bin/tests/test_claude_md_regras_preservadas.sh:55`, `bin/tests/test_claude_md_regras_preservadas.sh:66`.
-- **Os dois mutantes mordem.** A âncora comum ocorre **uma vez** no wrapper para cada aplicação. Na sonda em memória, `wrapper-models-abre-template` derrubou seis asserções, duas para cada um dos três caminhos adicionados. `wrapper-models-py-volta` derrubou essas seis e mais quatro dos dois `models.py` avulsos. Ambos alargam a guarda além do caso que lhes dá nome. `bin/codex_pergunta.sh:171`, `bin/tests/test_agente_no_modelo.sh:142`, `bin/tests/test_agente_no_modelo.sh:148`, `bin/tests/test_agente_no_modelo.sh:348`, `bin/tests/test_agente_no_modelo.sh:386`.
-
-## FILA — leitores atrasados e mordidas faltantes
-
-- **Texto com o sentido velho.** Comentários e a mensagem final do selo ainda equiparam todo `PROIBIDOS` às quatro tags de abertura. Os comentários dos selos dizem `models` onde os casos exercitam `models.py`. A lista `DO_CODEX` inclui `templates/models/`, que segue proibido por `p_fora`. PISTA e L-126 ainda exibem a regra antiga de teste, e o handoff servido em `compact` e `clear` ainda carrega a pendência da CCM-OPCAO-A. `bin/codex_pergunta.sh:167`, `bin/disjuntor.py:1995`, `bin/disjuntor.py:2336`, `bin/tests/test_agente_no_modelo.sh:139`, `bin/tests/test_agente_no_modelo.sh:146`, `bin/tests/test_agente_no_modelo.sh:398`, `bin/tests/test_codex_pergunta.sh:402`, `app/docs/PISTA.md:10`, `app/docs/PISTA.md:16`, `app/docs/LEIS.md:147`, `app/docs/HANDOFF-SESSAO.md:23`, `.claude/settings.json:40`, `.claude/settings.json:53`.
-- **Selo sem mordida em três pontos.** restaurar as duas frases antigas do `CLAUDE.md` deixou `divergencia` verde em memória. Excluir só `templates/` da raiz deixou as asserções de `construtor` verdes, mas abriu `app/templates/x/models/a.py`. No inventário, uma guarda que só casa a pasta satisfaz a asserção de recusa pela pasta nova enquanto `parte.py` sai `TOCADO`. O caso positivo do Agent cobre o arquivo. `bin/tests/test_agente_no_modelo.sh:135`, `bin/tests/test_agente_no_modelo.sh:142`, `bin/tests/test_agente_no_modelo.sh:303`, `bin/tests/test_codex_pergunta.sh:154`, `bin/tests/test_codex_pergunta.sh:424`.
-- **Hook residual da c2.** O instalador usa `bin/pre-push.sh` e um delegador em `.git/hooks/`. A cópia em `app/core/hooks/pre-push.sh` segue fora dessas guardas e o selo registra que a migração para ela ficou pendente. `bin/hooks.sh:10`, `bin/hooks.sh:65`, `bin/codex_pergunta.sh:170`, `bin/codex_pergunta.sh:174`, `bin/tests/test_recursos_sourced.sh:25`.
-
-**SEM ACHADO nas demais classes do delta.** Sem segundo juiz de domínio, segundo escritor de estado ou derivação paralela do predicado. A regex tem uma fonte, e o registro de `CENSO` aprovado do Agent continua condicionado à abertura. O campo com dois significados aparece na confusão entre proibição de escrita e admissão do pedido, descrita acima. `bin/codex_pergunta.sh:171`, `bin/codex_pergunta.sh:227`, `bin/disjuntor.py:2090`, `bin/disjuntor.py:2169`, `bin/disjuntor.py:2267`.
-
-**[nao verificado]** Identidade dos commits do intervalo e tupla anterior de `main`. Os blobs antes e depois dos três arquivos conferem com o diff anexado. **[nao verificado]** Selos integrais, pouso por `bin/deploy.sh`, registro de pouso no RELATO e efeito em produção.
-
-_9034 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9035 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
