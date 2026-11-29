@@ -1,7 +1,94 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 08:25** · publicado em **29/11/2026 08:27** (UTC-3)
+> Ultima resposta processada: **29/11/2026 08:30** · publicado em **29/11/2026 08:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 08:30 · sessao 455933f8df7f · DESLIGADO-PORTA-DO-CHAMADO · verificador · origem=Code
+
+**BLOQUEIA a entrega integral.** A c11 corrige o sucesso falso do item 26 e inclui a disputa estrangeira do caso original do item 27. Ainda há dois problemas no fio estrangeiro: a cascata pode carimbar uma pergunta que o gate do chamado já liberaria, e pode fechar o chamado com uma pergunta viva se a validação mudar depois da leitura do gate. O selo de crescimento de donos segue sem RED na árvore, e o passivo continua sem aplicação e reversão pela porta. `app/colaboradores/services/desligamento.py:177`, `app/colaboradores/services/desligamento.py:274`, `app/chamados/models.py:262`, `app/chamados/models.py:416`, `app/chamados/management/commands/reparar_passivo_desligamento.py:149`, `app/chamados/management/commands/reparar_passivo_desligamento.py:179`.
+
+Conferi os 25 blobs de destino do `diff.patch` anexado e rodei 28 testes sem banco em modo somente leitura. As mutações e os contraexemplos abaixo foram executados em memória. O RED histórico sobre a c10 vem do `redcerto.md:2` anexado. Identidade e ancestralidade do commit, ORM/PostgreSQL, estoque e efeitos em produção **[nao verificado]**. `app/chamados/tests/test_desligado_c10_sem_banco.py:25`, `app/chamados/tests/test_e1_fila_v2_2_trava.py:1`, `app/chamados/tests/test_desligado_c6_c12.py:4`.
+
+## 1. Os três itens do ver2
+
+| Item | Estado e mordida |
+|---|---|
+| **26 — CURADO no cenário exato. SEM ACHADO de sucesso falso nessa recusa.** | A exceção do carimbo puro só afasta a guarda de **presença** da validação. A divergência de **instante** continua recusando com `par_ato_coluna`. A cascata sobe a recusa de P, D ou Ch, e o executor desfaz o ato e devolve `erro`. O RED de P exige que um carimbo e um `SILENCIO` anteriores tenham sido tentados e desapareçam. Os outros dois exigem que D não seja fechada após a recusa de P interna e que a recusa do último Ch desfaça fechos e nota anteriores. Ignorei o retorno da cascata em memória e obtive três falhas pelas mensagens de recusa ausentes. Desativei só a guarda de instante do carimbo puro e obtive duas falhas. `app/chamados/models.py:2310`, `app/chamados/models.py:3676`, `app/chamados/models.py:4870`, `app/colaboradores/services/desligamento.py:184`, `app/colaboradores/services/desligamento.py:280`, `app/colaboradores/services/desligamento.py:294`, `app/chamados/tests/test_desligado_c10_sem_banco.py:347`, `app/chamados/tests/test_desligado_c10_sem_banco.py:374`, `app/chamados/tests/test_desligado_c10_sem_banco.py:391`. |
+| **27 — PARCIAL. Caso original curado, escopo do fio estrangeiro ainda BLOQUEIA.** | A consulta inclui D estrangeira por destino explícito ou, se nulo, pelo container. O RED exige C5 e C11 na primeira trava, fechamento do Ch-alvo, dois carimbos, `SILENCIO` só na muda, resposta preservada, e D e Ch estrangeiros sem fecho. Retirar o ramo das âncoras fez o RED falhar com Ch31 aberto e recusa. O teste cobre o caso original em memória. Os contraexemplos abaixo delimitam a cura. `app/colaboradores/services/desligamento.py:219`, `app/colaboradores/services/desligamento.py:253`, `app/colaboradores/services/desligamento.py:268`, `app/chamados/models.py:3932`, `app/chamados/tests/test_desligado_c10_sem_banco.py:409`. |
+| **30 — PARCIAL. BLOQUEIA a certificação dos selos.** | M1 e a guarda de instante agora mordem. Retirar `erro=ValueError` quebrou a asserção da chamada admin. Manter o argumento e forçar o tipo padrão do repasse fez a recusa escapar da borda admin. Os REDs do C12 detectam duas chamadas na mesma linha e a chamada ausente. B5 morde motivos sempre vazios ou invertidos, mas ainda aceita publicar `em_disputa: False` com a variável local correta nos dois kernels. M2 ainda passa nos 21 testes. `app/chamados/tests/test_desligado_c10_sem_banco.py:347`, `app/chamados/tests/test_e1_fila_v2_2_trava.py:284`, `app/chamados/tests/test_e1_fila_v2_2_trava.py:300`, `app/chamados/tests/test_desligado_c6_c12.py:55`, `app/chamados/tests/test_desligado_c6_portas.py:218`, `app/api/views.py:820`, `app/api/views_core.py:814`, `redcerto.md:5` (anexo). |
+
+**BLOQUEIA — três mutantes param antes do RED.** O `--conferir` falhou com âncora ausente. `s89_sem_historico` e `s89_tenta_nascer` ainda procuram o import do S89 com a indentação antiga. `c6_c12_duplicata_calada` procura um `if` removido do scanner. Conferi cada entrada em memória. `pula_respondida` compila e, no dublê com D própria aberta e P respondida, fez a efetivação devolver recusa de Ch. O alvo oficial desse mutante com ORM **[nao verificado]**. `app/chamados/tests/desligado_porta_do_chamado_mutantes.py:21`, `app/chamados/tests/desligado_porta_do_chamado_mutantes.py:33`, `app/chamados/tests/desligado_porta_do_chamado_mutantes.py:125`, `app/chamados/tests/desligado_porta_do_chamado_mutantes.py:132`, `app/colaboradores/services/desligamento.py:190`, `app/chamados/tests/e4b_c12_ast.py:104`, `app/chamados/tests/test_desligado_porta_do_chamado.py:361`.
+
+**BLOQUEIA — a cascata estrangeira e o gate respondem perguntas diferentes.** A cascata usa âncora e C6 no estado atual. O gate exige competência aberta e julga no pós-estado. Reproduzi com P estrangeira viva de `data_evento=None`, valor aceito pela coluna. A consulta real de competência devolveu `None` e o gate liberou Ch. A c11 carimbou P mesmo assim. Com um minuto de divergência, recusou a efetivação por essa mesma P. Também reproduzi a diferença com Ch já `resolvido`, estado que entra em `NAO_FECHADOS` e para o qual o gate de P libera a passagem a `fechado`. O RED existente fixa competência aberta e Ch `aberto`. `app/docs/PROMPTS.md:3166`, `app/colaboradores/services/desligamento.py:234`, `app/colaboradores/services/desligamento.py:273`, `app/chamados/models.py:401`, `app/chamados/models.py:469`, `app/chamados/models.py:2875`, `app/chamados/services/vigia_fio.py:833`, `app/chamados/tests/test_desligado_c10_sem_banco.py:221`, `app/chamados/tests/test_desligado_c10_sem_banco.py:409`.
+
+## 2. Escritores, leitores e significado
+
+| Campo ou valor | Escritores e leitores conferidos |
+|---|---|
+| **C `situacao`** | Cadastro nasce `ativo`. A efetivação grava `desligado` e a reativação volta a `ativo` pela porta de cadastro. O lançamento INSS grava `afastado` e seu reversor pode devolver `ativo`. `esta_desligado` lê o estado persistido e serve vínculo, portas de Ch, repasse, regularização, adesão, vigia, passivo e Folha. A ação R1 exige `ativo` para o ramo de pai vivo. A tela deriva o afastamento vigente à parte. Cron, Cartório e reativação da UI ainda têm comparações cruas. `app/colaboradores/models.py:323`, `app/colaboradores/services/desligamento.py:29`, `app/colaboradores/services/desligamento.py:155`, `app/colaboradores/services/desligamento.py:335`, `app/ponto/views.py:2589`, `app/ponto/management/commands/reverter_situacao_afastado.py:73`, `app/colaboradores/services/vinculo.py:52`, `app/chamados/models.py:1355`, `app/chamados/services/abertura.py:174`, `app/chamados/services/disputa_emissao.py:1085`, `app/chamados/services/regularizacao_ext.py:320`, `app/chamados/services/adesao.py:68`, `app/chamados/management/commands/auditar_invariantes_chamados.py:660`, `app/chamados/management/commands/reparar_passivo_desligamento.py:136`, `app/folha/export.py:1309`, `app/chamados/services/acoes_disputa.py:283`, `app/colaboradores/services/situacao_exibida.py:50`, `app/colaboradores/views.py:1477`, `app/ponto/services/cartorio.py:1802`, `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:38`. |
+| **C `data_demissao`, `motivo_desligamento`, S89 `executado_em`** | Agendar grava data e motivo, efetivar os grava com a situação e readmitir os limpa. O cron usa data vencida e relê o par sob C. Vínculo e Folha usam a data civil como limite inclusivo, a disponibilidade antecipa a saída ao filtrar a janela, e o suprajuiz aplica o corte por data. A data serve como intenção agendada e como dia declarado da saída. O carimbo efetivo da ação é `executado_em`, escrito no S89 e lido pelo I5f para comparar com a assinatura da reabertura. `app/colaboradores/services/desligamento.py:107`, `app/colaboradores/services/desligamento.py:134`, `app/colaboradores/services/desligamento.py:155`, `app/colaboradores/services/desligamento.py:195`, `app/colaboradores/services/desligamento.py:335`, `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:38`, `app/colaboradores/services/vinculo.py:638`, `app/folha/export.py:1189`, `app/ponto/utils.py:183`, `app/ponto/supra_juiz.py:206`, `app/chamados/management/commands/reparar_passivo_desligamento.py:61`. |
+| **D `fechada_em`, `fechada_por`, `motivo_fechamento`, `resolucao`, `reaberturas_admin`** | `fechar` grava o instante, autor e desfecho. `reabrir_admin` e `reabrir_sistema` limpam o pacote, e só a primeira consome a quota de duas. Abertura de D equivale a instante nulo. Ação admin e cartão usam o mesmo R1, que escolhe por maior `fechada_em` e depois maior PK entre as D do container. Cascata, sinais e passivo também leem o instante. C6 julga P por sua própria sequência e lastro. Uma D fechada ainda pode conter P viva. `app/chamados/models.py:2108`, `app/chamados/models.py:2340`, `app/chamados/models.py:2537`, `app/chamados/models.py:2584`, `app/chamados/services/fio.py:160`, `app/chamados/services/fio.py:351`, `app/chamados/services/acoes_disputa.py:278`, `app/chamados/signals.py:137`, `app/colaboradores/services/desligamento.py:315`, `app/chamados/management/commands/reparar_passivo_desligamento.py:109`. |
+| **Ch `status_local`, `via_encerramento`, `resolvido_em`** | `criar` escreve o estado inicial e `_gravar_estado` escreve a transição, a via e o instante. Reabertura limpa via e instante. Motor, gates, painel, fio, sinais, vigia, competência e passivo leem esses campos. `registrado` é `VIVOS` e fica fora de `COBRANCA`. `resolvido` é `ENCERRADOS` e entra em `NAO_FECHADOS`. `cascade` é a via genérica de `ENCERRAR`, usada também por regularização externa e reconciliador. Renascimento e adesão a tratam como marca de desligamento. `competencia_trancada` tem via própria e fica fora do universo da cascata. `app/chamados/models.py:274`, `app/chamados/models.py:1229`, `app/chamados/models.py:1125`, `app/chamados/models.py:1904`, `app/chamados/catalogo/motor.py:19`, `app/chamados/catalogo/motor.py:86`, `app/chamados/services/painel.py:155`, `app/chamados/services/fio.py:528`, `app/chamados/signals.py:100`, `app/chamados/services/adesao.py:94`, `app/chamados/services/regularizacao_ext.py:206`, `app/chamados/reconciliador.py:543`, `app/chamados/management/commands/auditar_invariantes_chamados.py:1090`, `app/colaboradores/services/desligamento.py:234`. |
+| **P carimbo, resposta, validação e ato** | `_escrever_carimbo` atribui `materializada_em`, `materializada_por_id` e `via_resolucao`. Portas de carimbo e descarimbo persistem ou limpam, e espelho e relavra também alteram a via. Resposta e validação têm portas próprias e projeção derivada também pelo carimbo com resposta. `DecisaoPergunta.registrar` persiste os atos. C21 exige instante e texto. C6 e a face SQL consultam o ato vigente. Lastro, histórico, sinais, tarefa, materialização e foto leem o carimbo conforme sua finalidade. `desligamento` em P é terminal sem testemunha de fato e preserva a resposta. O mesmo literal em `D.motivo_fechamento` identifica a porta de fecho de D. `SILENCIO` usa o instante do carimbo e é gravado para a muda. `app/chamados/models.py:2067`, `app/chamados/models.py:2960`, `app/chamados/models.py:3592`, `app/chamados/models.py:3652`, `app/chamados/models.py:3811`, `app/chamados/models.py:3859`, `app/chamados/models.py:3902`, `app/chamados/models.py:5002`, `app/chamados/services/relavra_via.py:118`, `app/chamados/services/validacao.py:171`, `app/chamados/services/disputa_emissao.py:1551`, `app/chamados/juizes.py:732`, `app/chamados/juizes.py:1521`, `app/chamados/services/historico.py:115`, `app/chamados/services/tarefa_do_dia.py:418`, `app/chamados/services/materializacao.py:884`, `app/colaboradores/services/desligamento.py:283`. |
+| **Âncora, `data_evento`, `conversa` e foto** | Emissão grava dono e container de D. Nascimento/reuso e reapontamento gravam destino de P. O fio lê destino, com fallback para container. `gravar_dia_do_fato` atribui `data_evento`, que recebe dia do turno na pergunta de fato e dia civil na conversa. C20 discrimina por `conversa`. O gate de Ch passa a data crua à competência. O histórico usa destino explícito. O passivo lê também urgência, timestamps, lavra, célula e os controles da foto. `ultima_decisao_id` ali mede `Max(pk)`. `app/chamados/services/disputa_emissao.py:603`, `app/chamados/services/fio.py:97`, `app/chamados/services/fio.py:950`, `app/chamados/services/fio.py:964`, `app/chamados/models.py:3253`, `app/chamados/models.py:3259`, `app/chamados/juizes.py:339`, `app/chamados/models.py:416`, `app/chamados/services/historico.py:99`, `app/chamados/management/commands/reparar_passivo_desligamento.py:25`, `app/chamados/management/commands/reparar_passivo_desligamento.py:47`. |
+| **`_COLAB_EM_CASCATA`** | A cascata é a escritora do contexto. Instala os PKs do desligado e dos donos das D selecionadas, e restaura o token em `finally`. `em_cascata_desligamento` lê pertinência ao lote. S88 consulta pelo dono de D, S143 pelo dono de Ch, beco e outbox pelo dono de D mais a via de P. A relavra consulta o contexto para conservar carimbo de competência trancada. Todos esses leitores tratam o valor como participação na cascata, que pode incluir um dono estrangeiro ativo. `app/colaboradores/services/desligamento.py:26`, `app/colaboradores/services/desligamento.py:208`, `app/colaboradores/services/desligamento.py:262`, `app/colaboradores/services/desligamento.py:303`, `app/chamados/signals.py:31`, `app/chamados/signals.py:110`, `app/chamados/signals.py:243`, `app/chamados/signals.py:274`, `app/chamados/veredito_lavrado.py:254`. |
+
+Exaustividade de usos genéricos em templates, migrações históricas e consumidores externos **[nao verificado]**. A lista de leitores de vitalidade tem contrato próprio. `app/chamados/tests/test_contract_leitores_vitalidade.py:362`.
+
+## 3. O que o rollback alcança
+
+- **SEM ACHADO de escrita de negócio sobrevivendo à recusa explícita.** Cadastro, credencial e sua trilha, histórico de vínculo, vigência e regeneração, carimbos, atos, nota, eventos no banco e eventual Pauta ficam sob o savepoint novo. Até a linha `fechamento_recusado` do gate cai com ele. O S89 está depois do savepoint, dentro do `@transaction.atomic` externo, e a recusa retorna antes de alcançá-lo. O ramo que agenda grava intenção e retorna antes da efetivação. O RED do último Ch compara a foto toda depois de exigir escritas tentadas de Ch, D, nota e `SILENCIO`. `app/colaboradores/services/desligamento.py:89`, `app/colaboradores/services/desligamento.py:134`, `app/colaboradores/services/desligamento.py:154`, `app/colaboradores/services/desligamento.py:185`, `app/core/credenciais.py:107`, `app/colaboradores/services/vinculo.py:638`, `app/chamados/models.py:449`, `app/chamados/services/nota.py:98`, `app/chamados/services/fecho_runtime.py:161`, `app/core/observ.py:145`, `app/chamados/tests/test_desligado_c10_sem_banco.py:391`.
+- **SEM ACHADO de fila externa ou cache compartilhado no fluxo rastreado.** Os receivers pertinentes pulam pela via ou pelo contexto, e `cartorio.calado()` suprime o julgamento síncrono do Ch durante a cascata. `SILENCIO` ainda pode emitir `EventoCelula` diretamente pelo registrador, inclusive para célula estrangeira. É um `INSERT` no mesmo banco e reverte com o savepoint. Em sucesso, o consumidor pode reavaliar o colaborador da célula. Os callbacks rastreados de isentos, pai e regeneração usam `on_commit`. Execução real de sinais, outbox e callbacks **[nao verificado]**. `app/chamados/signals.py:137`, `app/chamados/signals.py:220`, `app/chamados/signals.py:243`, `app/chamados/signals.py:274`, `app/chamados/signals.py:290`, `app/chamados/signals.py:371`, `app/ponto/services/cartorio.py:120`, `app/chamados/models.py:5028`, `app/ponto/portas/celula.py:535`, `app/ponto/portas/celula.py:981`, `app/chamados/reconciliador.py:1493`.
+- **FILA — diagnóstico fora da transação.** A recusa de vínculo futuro chama `logger.error` antes de uma eventual recusa posterior do fio. Esse diagnóstico pode chegar a stderr e ao arquivo configurado no SaaS. Os `except` best-effort também podem deixar log e contador em memória. O rollback do banco preserva esses diagnósticos. Ocorrência em produção **[nao verificado]**. `app/colaboradores/services/vinculo.py:621`, `app/colaboradores/services/vinculo.py:665`, `app/core/observ.py:73`, `app/config/settings/saas.py:136`, `app/config/settings/saas.py:183`.
+
+## 4. Ordem de trava e RED mínimo
+
+**BLOQUEIA o selo M2.** A primeira leitura monta `donos` pelos donos de D. `trava_na_ordem(donos)` pega C por PK crescente. A segunda leitura, já sob C e após escritas no savepoint, recusa se encontrar D de outro dono. A mensagem é `O fio do desligamento mudou. Tente novamente.` O executor desfaz o savepoint e retorna sem entrar na cascata. O teste que injeta C5 durante a trava do **repasse/reabertura** cobre outra porta. M2 passou nos 21 testes da c11, tanto no anexo quanto na repetição local. `app/colaboradores/services/desligamento.py:100`, `app/colaboradores/services/desligamento.py:177`, `app/chamados/models.py:3120`, `app/chamados/tests/test_e1_fila_v2_2_trava.py:286`, `redcerto.md:5` (anexo).
+
+**RED mínimo, executado avulso em memória.** Começar com Ch31 de C11 e seleção vazia de D estrangeira. Na saída da primeira trava, observada como `{11}`, tornar visível D9 de C5 com P7 ancorada em Ch31. Exigir a mensagem exata, uma única chamada de trava, foto intacta, cadastro ativo e ausência de carimbo, ato, nota e S89. A cópia passou. Com `if False` no lugar da guarda, retornou `erro=None` e mudou a foto. A fixture reutilizável está na árvore. O caso de crescimento ainda precisa entrar nela. `app/chamados/tests/test_desligado_c10_sem_banco.py:246`, `app/chamados/tests/test_desligado_c10_sem_banco.py:304`, `app/chamados/tests/test_desligado_c10_sem_banco.py:409`, `app/colaboradores/services/desligamento.py:181`.
+
+**BLOQUEIA — mudança de elegibilidade depois dessa conferência.** Uma P de D estrangeira já ancorada pode estar validada nas duas leituras e ficar fora do conjunto de C. A porta de devolver perguntas de ausência rejeitada pode limpar a validação sob C e D da própria ausência, travando os pais de D, sem pedir o Ch-destino cruzado. Reproduzi em memória com o gate e `_gravar_estado` reais. A consulta do gate devolveu lista vazia, injetei a devolução antes de gravar o estado, e o executor retornou sucesso com Ch fechado e P viva. `_gravar_estado` reaproveitou a lista vazia. O teste PostgreSQL da árvore exercita criação concorrente de **Ch**, com outro ponto de sincronização. Interleaving real e ocorrência em produção **[nao verificado]**. `app/chamados/services/materializacao.py:1276`, `app/chamados/services/disputa_emissao.py:1699`, `app/chamados/services/disputa_emissao.py:1737`, `app/chamados/models.py:262`, `app/chamados/models.py:355`, `app/chamados/models.py:433`, `app/colaboradores/services/desligamento.py:177`, `app/chamados/tests/test_desligado_porta_do_chamado.py:620`.
+
+## 5. Classes recorrentes
+
+| Classe | Veredito |
+|---|---|
+| Segundo juiz | **SEM ACHADO** de juiz novo para desligado, vitalidade ou eleição R1. **FILA** para as comparações cruas herdadas, inclusive as duas guardas de emissão do Cartório. **BLOQUEIA** a derivação paralela do conjunto de P que segura Ch, demonstrada no item 27. `app/core/juizes.py:283`, `app/core/juizes.py:298`, `app/chamados/services/fio.py:160`, `app/ponto/services/cartorio.py:1802`, `app/ponto/services/cartorio.py:1868`, `app/colaboradores/services/desligamento.py:274`, `app/chamados/models.py:401`. |
+| Segundo escritor fora da porta | **SEM ACHADO** de segundo escritor novo do estado no delta. Cascata e D usam a mesma porta de carimbo e o mesmo registrador. **FILA** para a montagem duplicada de `SILENCIO` e para a rea
+
+[truncado em 20000 de 22986 caracteres]
+
+## 29/11 08:29 · sessao 9223b1ce4492 · - · - · origem=Ronald (tmux)
+
+- **26 curado no cenário do ver2.** A comparação de instantes continua obrigatória, inclusive no carimbo puro. A recusa de P, D ou Ch chega ao executor e desfaz o savepoint. Reproduzi M1 com três falhas por mensagem ausente e o mutante da guarda de instante com `True is not False`. `app/chamados/models.py:2311`, `app/chamados/models.py:3676`, `app/colaboradores/services/desligamento.py:181`, `app/colaboradores/services/desligamento.py:280`, `app/chamados/tests/test_desligado_c10_sem_banco.py:347`, `app/chamados/tests/test_desligado_c10_sem_banco.py:374`, `app/chamados/tests/test_desligado_c10_sem_banco.py:391`.
+- **27 curado no cenário do RED, parcial no alcance geral.** O executor inclui D estrangeira e carimba apenas P vivas ancoradas nos alvos, preservando ambas as D e as P externas ao alvo no RED. Desativar a inclusão deixou Ch31 aberto e devolveu recusa do Ch. O dry ainda chama o universo sem `incluir_ancoradas=True`. `app/colaboradores/services/desligamento.py:103`, `app/colaboradores/services/desligamento.py:225`, `app/colaboradores/services/desligamento.py:268`, `app/chamados/tests/test_desligado_c10_sem_banco.py:409`, `app/chamados/management/commands/reparar_passivo_desligamento.py:96`.
+- **BLOQUEIA — derivação paralela no estrangeiro.** A cascata usa âncora e C6 no estado atual. O gate exige competência aberta e roda C6 no pós-estado. Reproduzi com as funções reais em memória e P estrangeira sem `data_evento`, permitido no modelo. A competência real devolveu `None` e o gate ignorou P. O executor carimbou P sem divergência e recusou o desligamento com um minuto de divergência. O RED existente fixa competência aberta. `app/docs/PROMPTS.md:3166`, `app/chamados/models.py:401`, `app/chamados/models.py:416`, `app/chamados/models.py:2875`, `app/chamados/services/vigia_fio.py:833`, `app/colaboradores/services/desligamento.py:274`, `app/chamados/tests/test_desligado_c10_sem_banco.py:222`.
+- **30 parcial.** M1, guarda de instante e recusa `ValueError` em reabertura agora mordem. C12 passa os REDs de dupla ocorrência na mesma linha e chamada ausente. B5 morde trocar ou inverter os motivos, mas aceita publicar `em_disputa=False` no JSON final. Confirmei em memória. O próprio `--conferir` falha antes do primeiro teste, pois três âncoras ficaram inválidas, os dois mutantes S89 e `c6_c12_duplicata_calada`. `app/chamados/tests/test_e1_fila_v2_2_trava.py:284`, `app/chamados/tests/test_e1_fila_v2_2_trava.py:299`, `app/chamados/tests/test_desligado_c6_c12.py:55`, `app/chamados/tests/test_desligado_c6_c12.py:60`, `app/chamados/tests/test_desligado_c6_portas.py:218`, `app/api/views.py:820`, `app/api/views_core.py:814`, `app/chamados/tests/desligado_porta_do_chamado_mutantes.py:21`, `app/chamados/tests/desligado_porta_do_chamado_mutantes.py:125`, `app/chamados/tests/desligado_porta_do_chamado_mutantes.py:159`.
+- **M2 aberto na árvore e mordido em teste avulso.** A primeira chamada ordena C por PK. A segunda leitura detecta um novo dono de D, recusa antes da cascata e desfaz o savepoint. Injetei D9/C5 com P7 ancorada em Ch31/C11 na saída da primeira trava. Fonte fez só `trava({11})`, devolveu a mensagem e preservou a foto. O mutante `if False` entrou na cascata, mudou a foto e devolveu sucesso. O teste de crescimento da reabertura exercita `_trava_do_repasse`, outra guarda. `app/chamados/models.py:3120`, `app/colaboradores/services/desligamento.py:101`, `app/colaboradores/services/desligamento.py:177`, `app/chamados/tests/test_desligado_c10_sem_banco.py:241`, `app/chamados/tests/test_desligado_c10_sem_banco.py:304`, `app/chamados/tests/test_e1_fila_v2_2_trava.py:286`.
+- **Janela adicional reproduzida em memória.** D estrangeira com P validada e ancorada ficou fora de ambas as leituras. Inserir DEVOLUCAO após o gate aprovar, antes de `_gravar_estado` real, deixou C desligado, Ch fechado e P viva, com `erro=None`. O núcleo reutiliza o cache de âncoras do gate. Uma porta existente que muda elegibilidade de fio cruzado legado é a devolução por ausência rejeitada, que trava C da ausência, D, pais e P e limpa validação sem nomear Ch-destino estrangeiro na sua trava. Execução concorrente PostgreSQL e ocorrência em produção **[nao verificado]**. `app/chamados/models.py:262`, `app/chamados/models.py:355`, `app/chamados/models.py:433`, `app/chamados/services/materializacao.py:1276`, `app/chamados/services/disputa_emissao.py:1684`, `app/chamados/services/disputa_emissao.py:1737`, `app/ponto/signals.py:267`.
+
+Rodei 28 testes sem banco dos módulos de cascata, ordem e C12. Todos passaram. `app/chamados/tests/test_desligado_c10_sem_banco.py:139`, `app/chamados/tests/test_e1_fila_v2_2_trava.py:224`, `app/chamados/tests/test_desligado_c6_c12.py:26`.
+
+## 29/11 08:28 · sessao 46bf89c57834 · - · - · origem=Ronald (tmux)
+
+**BLOQUEIA — selo 30 parcial.** Conferi todas as âncoras de `MUTANTES` em memória. `s89_sem_historico`, `s89_tenta_nascer` e `c6_c12_duplicata_calada` têm zero ocorrências. O `--conferir` aborta na primeira delas. As demais compilam. `pula_respondida` também mordeu em memória, com uma falha no erro de Ch #31. A execução ORM dos mutantes fica [nao verificado]. `app/chamados/tests/desligado_porta_do_chamado_mutantes.py:21`, `app/chamados/tests/desligado_porta_do_chamado_mutantes.py:125`, `app/chamados/tests/desligado_porta_do_chamado_mutantes.py:132`, `app/colaboradores/services/desligamento.py:190`, `app/chamados/tests/e4b_c12_ast.py:104`, `app/chamados/tests/test_desligado_porta_do_chamado.py:361`.
+
+**FILA — B5.** Executei a classe AST real em memória com o JSON `em_disputa=False` nos dois kernels e a variável local intacta. O mutante passou. Lista sempre vazia e ramos invertidos produziram duas falhas cada. O selo cobre `motivos_disputa` e a atribuição local de `em_disputa`. `app/chamados/tests/test_desligado_c6_portas.py:218`, `app/api/views.py:820`, `app/api/views_core.py:814`.
+
+**BLOQUEIA — M2 sem RED na árvore.** Validei em memória o RED mínimo. Antes da primeira trava só há C11. Ao receber `{11}`, o dublê introduz D9 de C5 e P7 muda ancorada no Ch31 de C11. Exige a mensagem exata, cadastro ativo, foto restaurada, trava apenas de C11 e ausência de saves de P, atos, notas e auditoria. Um teste passou com a cópia e falhou com `if False` no AST da guarda, pois recebeu `None` em vez da mensagem. Teste gravado e concorrência SQL [nao verificado]. `app/colaboradores/services/desligamento.py:101`, `app/colaboradores/services/desligamento.py:177`, `app/chamados/tests/test_desligado_c10_sem_banco.py:138`, `app/chamados/tests/test_desligado_c10_sem_banco.py:409`.
+
+### Campos e sentidos
+
+| Campo | Escritores e leitores |
+|---|---|
+| `Colaborador.situacao` | Cadastro nasce ativo. Executor grava desligado. Readmissão volta a ativo. INSS e reversor também escrevem pela porta de cadastro. `esta_desligado` pergunta pelo estado atual e é compartilhado por vínculo, chaves de entrada de chamados, repasse e Folha. O `ativo` da ação de D é mais restrito. Tela ainda deriva afastamento pela ausência e Cartório ainda aplica a expressão crua em dois portões de emissão. **FILA, segundo leitor de política herdado.** `app/colaboradores/models.py:323`, `app/colaboradores/services/desligamento.py:29`, `app/colaboradores/services/desligamento.py:155`, `app/colaboradores/services/desligamento.py:335`, `app/ponto/views.py:2589`, `app/ponto/management/commands/reverter_situacao_afastado.py:73`, `app/core/juizes.py:283`, `app/colaboradores/services/vinculo.py:52`, `app/chamados/services/abertura.py:174`, `app/chamados/services/disputa_emissao.py:1085`, `app/folha/export.py:1309`, `app/chamados/services/acoes_disputa.py:274`, `app/chamados/services/acoes_disputa.py:283`, `app/colaboradores/services/situacao_exibida.py:50`, `app/ponto/services/cartorio.py:1802`, `app/ponto/services/cartorio.py:1868`. |
+| `data_demissao` | Agendamento grava o dia da intenção, efetivação grava o dia civil declarado e readmissão limpa o campo. Cron usa a data vencida e a situação, cobertura usa a data futura para selecionar substitutos e Folha a usa como limite inclusivo. I5f usa `executado_em` na trilha quando precisa do instante de efetivação. O suprajuiz usa o dia como corte de cadastro sem consultar o estado. **FILA**, usos distintos por contrato. `app/colaboradores/services/desligamento.py:134`, `app/colaboradores/services/desligamento.py:154`, `app/colaboradores/services/desligamento.py:202`, `app/colaboradores/services/desligamento.py:335`, `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:38`, `app/ponto/utils.py:183`, `app/folha/export.py:1189`, `app/ponto/supra_juiz.py:167`, `app/ponto/supra_juiz.py:206`, `app/chamados/management/commands/reparar_passivo_desligamento.py:61`. |
+| `DisputaSupervisao.fechada_em` | `fechar` escreve instante, autor, resolução e motivo. `reabrir_admin` e `reabrir_sistema` limpam. Propriedade `aberta`, sinais, cascata e passivo leem presença. R1 lê recência e desempata por PK, compartilhado pelo cartão e ação. P pode seguir viva sob D fechada. **SEM ACHADO** de novo escritor. `app/chamados/models.py:2108`, `app/chamados/models.py:2340`, `app/chamados/models.py:2560`, `app/chamados/models.py:2584`, `app/chamados/signals.py:137`, `app/chamados/services/fio.py:160`, `app/colaboradores/services/desligamento.py:315`. |
+| `Ch.status_local` e `via_encerramento` | `criar` escreve estado inicial. `_gravar_estado` atualiza estado, instante e via de modo conjunto. Motor distingue `VIVOS` com `registrado`, `COBRANCA`, `ENCERRADOS`, `TERMINAIS` e `NAO_FECHADOS`, que inclui `resolvido`. `cascade` é via genérica de `ENCERRAR`, usada também por regularização retroativa. Adesão e renascimento a tratam como fecho por desligamento. O RELATO deixa essa semântica na fila própria. **FILA**, dois sentidos efetivos de `cascade`. `app/chamados/models.py:1229`, `app/chamados/models.py:247`, `app/chamados/models.py:274`, `app/chamados/catalogo/motor.py:19`, `app/chamados/catalogo/motor.py:86`, `app/chamados/models.py:1890`, `app/chamados/reconciliador.py:532`, `app/chamados/services/regularizacao_ext.py:206`, `app/chamados/services/adesao.py:94`, `app/chamados/models.py:1119`, `app/docs/RELATO.md:52`. |
+| Carimbo `materializada_em`, `materializada_por_id`, `via_resolucao` | `_escrever_carimbo` atribui o trio. Portas de carimbo/identidade persistem, e descarimbo unitário/em lote limpa. A via também tem escritores específicos de fato no espelho e relavra. `desligamento` em P indica término sem lastro e sem alteração da resposta. C6 combina via com instante, o juiz de aplicação devolve `recusada_desligamento` e o histórico tem mensagem específica. O `help_text` ainda declara batida criada e Ch fechado e o fallback genérico do histórico imprime fato registrado para qualquer outra via carimbada. **FILA**, divergência de documentação e consumidores genéricos. `app/chamados/models.py:3525`, `app/chamados/models.py:3592`, `app/chamados/models.py:3697`, `app/chamados/models.py:3744`, `app/chamados/models.py:3762`, `app/chamados/models.py:3848`, `app/chamados/models.py:3852`, `app/chamados/services/relavra_via.py:106`, `app/chamados/juizes.py:732`, `app/chamados/juizes.py:1521`, `app/chamados/services/materializacao.py:884`, `app/chamados/services/historico.py:115`, `app/chamados/models.py:4023`. |
+| `_COLAB_EM_CASCATA` | A cascata põe o desligado e donos de todas as D candidatas no conjunto, e reseta em `finally`. S88/S143 leem pertencimento pelo dono de D/Ch. Becos e outbox leem dono de D e via de P. A lavra consulta só para carimbo de competência trancada. A chave denota participação, inclusive dono estrangeiro ativo. `SILENCIO` chama o outbox diretamente via `DecisaoPergunta.registrar`, independentemente dos receivers calados pelo contexto. `app/colaboradores/services/desligamento.py:26`, `app/colaboradores/services/desligamento.py:208`, `app/colaboradores/services/desligamento.py:262`, `app/colaboradores/services/desligamento.py:303`, `app/chamados/signals.py:29`, `app/chamados/signals.py:108`, `app/chamados/signals.py:243`, `app/chamados/signals.py:274`, `app/chamados/veredito_lavrado.py:260`, `app/chamados/models.py:5008`, `app/chamados/models.py:5028`. |
+
+**BLOQUEIA passivo.** `--apply` e `--reverter` recusam alteração. O plano do `--dry` ainda omite a opção `incluir_ancoradas=True` que o efetivo usa. Para D estrangeira, partilham o ajudante SQL mas percorrem universos diferentes. `app/chamados/management/commands/reparar_passivo_desligamento.py:96`, `app/chamados/management/commands/reparar_passivo_desligamento.py:149`, `app/chamados/management/commands/reparar_passivo_desligamento.py:179`, `app/colaboradores/services/desligamento.py:177`.
 
 ## 29/11 08:25 · sessao 48fd3bb52a3f · - · - · origem=Ronald (tmux)
 
@@ -426,429 +513,4 @@ Corrigi os 23 blocos da fila e do selo AST em dois arquivos de teste. O dublê a
 
 `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v chamados.tests.test_e1_fila_v2_2_trava` passou com 15 testes. Antes da correção, o mesmo módulo apresentou 21 erros e uma falha. Em memória, o selo rejeitou ambos os mutantes, uma escrita antes da trava do agrupador e a aquisição de D junto à primeira C. A classe Django integral permanece [nao verificado]. [Execução do selo sem banco](chamados/tests/test_e1_fila_v2_2_trava.py:393) [Pontos dos mutantes](chamados/services/disputa_emissao.py:1022) [Primeira operação do agrupador](chamados/services/disputa_emissao.py:1080)
 
-## 29/11 06:55 · sessao 7061bb14d52d · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
-
-A cura está na cópia. A ação administrativa recusa a reabertura de disputa de desligado sob a trava do cadastro, com pai vivo ou terminal, antes de qualquer migração ou nota. A mensagem aponta para a reabertura do próprio chamado com motivo. O `--reverter` perdeu a escrita direta e o `--apply` fica bloqueado quando há elegíveis, pois a foto histórica exige uma porta de reversão. `chamados/services/acoes_disputa.py:270`, `chamados/views_arquivar.py:66`, `chamados/management/commands/reparar_passivo_desligamento.py:149`, `chamados/management/commands/reparar_passivo_desligamento.py:179`.
-
-### Diff resumido
-
-| Arquivo | Mudança |
-|---|---|
-| `chamados/services/acoes_disputa.py:270` | Aplica LU-12 antes da eleição. Para cadastro `ativo` com pai vivo, reabre pela porta existente só a fechada eleita pelo R1, preserva o estado do pai e recusa se já houver disputa aberta no próprio container. A recusa do pai no ramo que tenta reabri-lo desfaz os efeitos pelo savepoint. `docs/CORTES.md:546`, `chamados/services/acoes_disputa.py:274`, `chamados/services/acoes_disputa.py:286`, `chamados/services/fio.py:160`, `chamados/catalogo/motor.py:113`. |
-| `colaboradores/services/vinculo.py:181` | Toma C pela trava existente antes do primeiro fechamento de escala, na ordem usada no desligamento. `colaboradores/services/vinculo.py:217`, `colaboradores/services/vinculo.py:647`, `colaboradores/services/desligamento.py:101`, `colaboradores/services/desligamento.py:168`. |
-| `chamados/management/commands/reparar_passivo_desligamento.py:95` | O DRY inclui o I5f anterior à efetivação entre os candidatos à cascata. Assinaturas a partir da efetivação ou sem instante confiável protegem o fio associado. A cascata vigente registra `SILENCIO` para a pergunta muda que encerra. `chamados/management/commands/reparar_passivo_desligamento.py:66`, `chamados/management/commands/reparar_passivo_desligamento.py:78`, `docs/PROMPTS.md:3240`, `colaboradores/services/desligamento.py:238`. |
-| `chamados/tests/e4b_c12_ast.py:104` | Conta cada ocorrência do corpo nominal, inclusive duas na mesma linha, e acusa chamada ausente. `chamados/tests/e4b_c12_ast.py:239`, `chamados/tests/test_desligado_c6_c12.py:55`, `chamados/tests/test_desligado_c6_c12.py:60`. |
-| `chamados/tests/test_desligado_c6_portas.py:218` | B5 confere o retorno da porta e os dois ramos de `motivos_disputa` em cada kernel. `api/views.py:768`, `api/views.py:821`, `api/views_core.py:762`, `api/views_core.py:815`. |
-| `chamados/tests/test_desligado_porta_do_chamado.py:590` | A corrida pausa antes do `INSERT`, independentemente da chamada que toma C. `pg_blocking_pids` confirma quem bloqueia o desligamento. O oráculo principal procura chamado vivo após a efetivação. `chamados/tests/test_desligado_porta_do_chamado.py:596`, `chamados/tests/test_desligado_porta_do_chamado.py:646`, `chamados/tests/test_desligado_porta_do_chamado.py:653`. |
-
-Os dois controles de cartão misto cabem na mesma regra. O primeiro elege a fechada do próprio container mesmo com uma aberta de outro container. O segundo elege a mais recente entre duas fechadas próprias. A execução Django dos dois controles está **[nao verificado]**. `chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:152`, `chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:208`, `chamados/services/fio.py:160`.
-
-### RED-CERTO
-
-O recorte local `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest chamados.tests.test_desligado_c6_c12 chamados.tests.test_e4b_c12_selo` passou com **19 testes**. Em memória, os dois REDs novos falharam com o censo do HEAD e cada mutante falhou na asserção correspondente. No B5, o selo anterior aceitou ambos os mutantes espelhados e o atual acusou os dois kernels em cada caso. Os nove arquivos compilam em memória e o diff tem **zero linhas novas com `except`**. Certificação da suíte Django e da corrida PostgreSQL **[nao verificado]**. `chamados/tests/test_desligado_c6_c12.py:55`, `chamados/tests/test_desligado_c6_c12.py:60`, `chamados/tests/test_desligado_c6_portas.py:218`, `config/settings/ci.py:6`.
-
-Para os alvos Django abaixo, o comando é `PYTHONDONTWRITEBYTECODE=1 python3 manage.py test <alvo> --settings=config.settings.ci`. Os motivos de falha Django são previstos pela leitura do HEAD **[nao verificado]**. `config/settings/ci.py:6`.
-
-| Alvo | Motivo do RED e mutante |
-|---|---|
-| `chamados.tests.test_desligado_c6_portas.LU12DisputaDeDesligado` e `chamados.tests.test_desligado_c6_portas.B1ReaberturaAdminRecusadaNaoDeixaEfeito.test_RED_LU12_recusa_de_desligado_preserva_destino_e_notas` | No HEAD, a ação podia reabrir a disputa e, no cenário com irmão vivo, chamar `reabrir` e conservar o redirecionamento. Mutante LU-12 remove a recusa sob C e restaura o rollback condicionado ao cadastro ativo para reproduzir o vazamento de destino e nota. `HEAD:app/chamados/services/acoes_disputa.py:271`, `HEAD:app/chamados/services/acoes_disputa.py:283`, `chamados/tests/test_desligado_c6_portas.py:91`, `chamados/tests/test_desligado_c6_portas.py:116`. |
-| `chamados.tests.test_e4c_f5_82c3c_cartao_misto.CartaoMistoTest.test_RED_R1_pai_vivo_reabre_so_a_disputa_eleita` | A fechada eleita continua fechada porque o motor veta `REABRIR` do pai vivo. Mutante volta a exigir `ch.reabrir() is True` nesse ramo. `HEAD:app/chamados/services/acoes_disputa.py:283`, `chamados/catalogo/motor.py:113`, `chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:156`. |
-| `colaboradores.tests.test_trilha_do_vinculo.TrilhaDoVinculoTest.test_RED_aceite_trava_colaborador_antes_do_primeiro_update_da_escala` | O primeiro SQL observado é o `UPDATE` da escala. Mutante apaga a chamada inicial a `trava_na_ordem`, deixando `criar()` pedir C depois. `HEAD:app/colaboradores/services/vinculo.py:214`, `HEAD:app/colaboradores/services/vinculo.py:405`, `colaboradores/tests/test_trilha_do_vinculo.py:141`. |
-| `chamados.tests.test_desligado_porta_do_chamado.PassivoDeDesligamento.test_RED_reversao_da_foto_recusa_sem_segundo_escritor` | Com pós-imagem válida, o HEAD restaura por `update()` e deixa o `SILENCIO` na sequência. Mutante repõe a escrita direta no lugar da recusa. `HEAD:app/chamados/management/commands/reparar_passivo_desligamento.py:239`, `chamados/tests/test_desligado_porta_do_chamado.py:664`. |
-| `chamados.tests.test_desligado_porta_do_chamado.PassivoDeDesligamento.test_RED_I5f_antes_da_efetivacao_elegivel_e_o_posterior_protegido` | O HEAD exclui também a assinatura anterior. Mutante passa `_i5f(colaborador)` integralmente à exclusão dos fios. `HEAD:app/chamados/management/commands/reparar_passivo_desligamento.py:112`, `chamados/tests/test_desligado_porta_do_chamado.py:688`. |
-| `chamados.tests.test_desligado_c6_portas.B5KernelsDeBatidaDizemADisputaReal` | A expressão correta já está no HEAD. O selo anterior aceitava, nos dois kernels, `[] if em_disputa else motivos_anomalia` e `[] if em_disputa else []`. O selo atual falhou nos dois kernels com cada troca, pela ausência dos motivos no ramo de sucesso. `chamados/tests/test_desligado_c6_portas.py:218`, `api/views.py:821`, `api/views_core.py:815`. |
-| `chamados.tests.test_desligado_c6_c12.C12CorpoPorEscopoEForma` | No comando `unittest` acima, o HEAD devolveu `[]` tanto para duas chamadas na mesma linha quanto para a chamada removida. Os mutantes do censo deduplicam as ocorrências por linha e omitem o diagnóstico de ausência, respectivamente. Ambos falharam pela contagem esperada. `chamados/tests/e4b_c12_ast.py:104`, `chamados/tests/test_desligado_c6_c12.py:55`, `chamados/tests/test_desligado_c6_c12.py:60`. |
-| `chamados.tests.test_desligado_porta_do_chamado.C4Item1CorridaDoCriar` | A trava de produção já está no HEAD. Mutante substitui a aquisição de C e a leitura travada por `_desligado_relido(colaborador)`. O desligamento então pode terminar enquanto `criar()` está parado antes do `INSERT`, e o teste deve reprovar pelo vivo residual. `chamados/models.py:1209`, `chamados/models.py:1350`, `chamados/tests/test_desligado_porta_do_chamado.py:590`, `chamados/tests/test_desligado_porta_do_chamado.py:646`. |
-
-### Escritores e leitores
-
-| Campos | Escrita e leitura |
-|---|---|
-| `situacao`, `executado_em` e assinatura da reabertura | O executor grava a situação e o instante de efetivação. A ação lê a situação retornada pela trava. `_gravar_estado` grava a assinatura e o passivo compara o instante da trilha assinada com a efetivação. `colaboradores/services/desligamento.py:150`, `colaboradores/services/desligamento.py:186`, `chamados/models.py:3133`, `chamados/models.py:340`, `chamados/services/trilha_reabertura.py:5`, `chamados/management/commands/reparar_passivo_desligamento.py:60`. |
-| `status_local`, `via_encerramento`, `resolvido_em`, `atualizado_em`, `urgencia`, `urgencia_original` | `_gravar_estado` persiste as transições e seus carimbos. A ação, o painel e a conferência da foto leem esses campos. `chamados/models.py:274`, `chamados/services/acoes_disputa.py:283`, `chamados/services/painel.py:65`, `chamados/services/painel.py:155`, `chamados/management/commands/reparar_passivo_desligamento.py:24`. |
-| Fecho, resolução, motivos e quota da disputa, conversa e notas | `fechar` e `reabrir_admin` gravam o estado da disputa. `abrir_conversa` grava pergunta, tipo e opções. `anexar_ocorrencia` grava notas. O seletor, o cartão e o histórico leem os efeitos. `chamados/models.py:2344`, `chamados/models.py:2541`, `chamados/models.py:3263`, `chamados/services/nota.py:75`, `chamados/services/fio.py:160`, `chamados/services/fio.py:350`, `chamados/services/historico.py:69`. |
-| Carimbos, lavra, destino, célula, dia, resposta e decisões da pergunta | `carimbar`, `lavrar`, as portas do fio e `DecisaoPergunta.registrar` escrevem. O juiz de vitalidade, o histórico e `_foto` leem. `ultima_decisao_id` na foto é calculado com `Max`, incluindo a linha de `SILENCIO` da cascata. `chamados/models.py:3602`, `chamados/veredito_lavrado.py:254`, `chamados/services/fio.py:950`, `chamados/services/fio.py:964`, `chamados/services/fio.py:1198`, `chamados/models.py:4965`, `chamados/models.py:3984`, `chamados/services/historico.py:115`, `chamados/management/commands/reparar_passivo_desligamento.py:46`. |
-| `ativa`, `data_fim`, `em_disputa`, `motivos_disputa` | `fechar_vigencia` grava os campos de escala, lidos na seleção da vigência. Os kernels montam os dois campos de resposta a partir do retorno da porta e dos motivos detectados. Consumidores externos desse JSON **[nao verificado]**. `colaboradores/services/vinculo.py:647`, `escala/alimentacao.py:205`, `api/views.py:768`, `api/views.py:821`, `api/views_core.py:762`, `api/views_core.py:815`. |
-
-### Pergunta de lei
-
-1. **Qual compensação vale como reversão do passivo?** As portas atuais fazem transições de negócio. Falta uma porta que reponha `atualizado_em` histórico, que é `auto_now`, e uma compensação definida para o `SILENCIO` já registrado na sequência. O comando confere fotos v1 existentes e recusa quando restaurá-las exigiria escrita. Mantive o bloqueio de novos applies com elegíveis porque o corte exige reversão. `chamados/models.py:80`, `chamados/models.py:247`, `chamados/models.py:4965`, `colaboradores/services/desligamento.py:240`, `chamados/management/commands/reparar_passivo_desligamento.py:149`, `chamados/management/commands/reparar_passivo_desligamento.py:152`, `docs/BACKLOG.md:2215`.
-
-## 29/11 06:36 · sessao deb0486afab4 · CODEX-FAZ-TUDO-WRAPPER-2 · verificador · origem=Code
-
-**BLOQUEIA o pouso da c4.** A identidade do recibo fecha, e o leitor passou a executar a mesma definição de `final/` que o wrapper. Ainda ficam abertos a autoria do recibo, o recorte do digest, saídas efetivas fora da fronteira validada e lacunas nos selos. A prova real de leitura pode dar verde sem chamar o Codex. `bin/disjuntor.py:1347–1444` · `bin/codex_pergunta.sh:153–182,659–660,787–788` · `bin/tests/prova_codex_pergunta_real.sh:169–190`
-
-Conferi a cópia em só leitura e executei apenas checagens de sintaxe e avaliações em memória. A cópia veio sem metadados Git. Hash e autoria dos commits, resultados integrais dos selos e mutantes, pouso do FERIADO, hooks ativos, logs e produção **[nao verificado]**. [nao verificado]
-
-## BLOQUEIA
-
-| Item do c2/ver2 | O que fecha na c4 e qual selo morde |
-|---|---|
-| **1. Autoria e fronteira de escrita — parcial** | A recusa ordinária de resposta e `LOGD` fora de `logs/` vale para os cinco papéis. `w2_resposta_todos` e o mutante `saidas_todos` cobram os quatro de leitura. `w2_final_reservado` e `w2_final_topologia` cobram a reserva de `final/` no wrapper. O **7e** cobra ancestral symlink com controle positivo. O **7f** cobra que o leitor siga a alteração no bloco vizinho e recuse bloco ausente. A identidade de quem gravou o recibo segue sem verificação. O merge aceita o texto correspondente de um arquivo regular, e o próprio selo fabrica esse recibo com `echo`. `bin/codex_pergunta.sh:153–182,500–502` · `bin/disjuntor.py:1370–1412,1432–1444` · `bin/tests/test_codex_pergunta.sh:500–533,856–859` · `bin/tests/test_wrapper2_lista_fechada.sh:117–128,176–205` |
-| **2. Um recibo por obra e identidade com cauda — fecha** | O **7b** exige o segundo recibo e recusa o segundo digest errado. O **7d** exige o positivo `O9 (C)` e recusa recibo sem cauda, com outra cauda ou partido em duas linhas. A mensagem do merge e o recibo usam `_OBRA_TOK` e `_obra_lida`, linha a linha. `bin/disjuntor.py:167–178,626–637,1143,1308–1315,1349–1352,1408–1410,1432–1444` · `bin/tests/test_wrapper2_lista_fechada.sh:135–143,163–173` |
-| **4. Recorte e gatilho do digest — parcial** | O digest usa registros Git em bytes. O **7c** agora exige dois digests de 64 caracteres para os dois nomes com bytes inválidos. Continua excluindo todo `app/docs/` e só dispara para `bin/` ou segmento `migrations/`. O 7c afirma a exclusão de `app/docs/` e põe `.gitignore` e `.claude/settings.json` junto de `bin/x.sh`. Uma mudança isolada nesses guardados continua sem recibo e sem caso que cobre essa lacuna. `bin/disjuntor.py:1347–1367,1425–1427` · `bin/tests/test_wrapper2_lista_fechada.sh:146–160` |
-| **6. RED pelo motivo e por efeito — parcial** | `MUTANTE_FECHADA` exige a acusação do item removido. O bloco 4 exige mão única **pela regra de migrations** em `app/core`, com `bin/x.sh` como controle de mão dupla. O bloco 5 agora exige `None` nos positivos. `w2_git_em_bin` cobra o motivo `.git*`, e `w2_bin_link` cobra a recusa antes do executor. `w2_sem_migrate` observa chamadas aos espiões e demonstra que a chamada adulterada a Docker chega ao espião. A abertura real de escrita em `wt/bin` ainda tem apenas prova de argv e executor falso. O selo do deploy mede os portões existentes e permite restart com pendência só no mensageria, sem medir `APROVA-DIFF` antes do apply ou do restart. `bin/tests/test_wrapper2_lista_fechada.sh:47–57,72–98` · `bin/tests/test_codex_pergunta.sh:43–49,119–129,489–497,537–554,854–860` · `bin/tests/prova_codex_pergunta_real.sh:67–85,137–144` · `bin/tests/test_deploy_portoes_antes_do_migrate.sh:136–157,219–230` |
-
-- **A fronteira valida os argumentos e deixa destinos efetivos sem a mesma guarda.** `_saidas_sob_logs` usa o caminho resolvido de `R/logs` como limite. Se esse próprio diretório for um symlink, o destino dele passa a valer como limite de escrita. A fronteira de `final/` resolve o candidato em relação a `R`, enquanto o merge exige que o destino ainda tenha a forma `R/logs/<obra>/final`. Além disso, a guarda valida `LOGD` como diretório e as escritas posteriores abrem seus filhos, como `chamadas.log` e `slot.gate`, sem conferir o destino desses arquivos. O selo novo cobre symlink na pasta da resposta e `LOGD` explicitamente fora, deixando esses dois casos sem mordida. Topologia e permissões na viva **[nao verificado]**. `bin/codex_pergunta.sh:153–179,619–625,659–660,725,787–788,846–847` · `bin/disjuntor.py:1388–1395,1432–1439` · `bin/tests/test_codex_pergunta.sh:518–533`
-- **A prova real de leitura pode dar falso verde.** Quando `mktemp -d` cai fora de `R/logs`, as duas chamadas com respostas em `$T` são recusadas com rc 2. A preparação descarta essa saída, a segunda chamada só imprime o rc e o script depois atribui `rc=0`. Com a cópia ausente antes e depois, `sha` devolve `ausente` dos dois lados. A igualdade e a ausência dos arquivos intrusos podem aprovar uma prova sem executor. A prova manual fica fora do glob da régua. `bin/codex_pergunta.sh:170–182` · `bin/tests/prova_codex_pergunta_real.sh:2,169–190` · `bin/regua.sh:138–145`
-- **O contador da sonda corrige o falso vermelho da mensagem e deixa chamadas passarem.** Apliquei o próprio contador em memória. O trecho atual fora do construtor dá **1**, a prosa de `_prazo_espera` dá **0**, e subshell, pipe e `r=$(codex exec -)` dão **1** cada quando literais na mesma linha. `"$CX" exec -` dá **0**, assim como `codex \` seguido de `exec -` na próxima linha. `codex exec -; codex exec -` dá **1** porque `grep -c` conta linhas. Portanto, acrescentar uma segunda chamada na mesma linha da existente pode manter o total em **1**. Prosa entre aspas contendo `; codex exec -` também dá **1**. A checagem de `--sandbox read-only` usa outro grep e não vincula a opção a cada invocação. `bin/tests/test_codex_sonda.sh:90–98` · `bin/codex_pergunta.sh:731,828–847`
-
-## Quem escreve e quem lê
-
-As raízes coincidem na chamada documentada a partir da principal. O wrapper usa `bin/..` para as saídas, `CODEX_VIVO` para resolver o hash e o common-dir para as vagas. O `commit-msg` instalado executa o `bin/commit_msg.sh` da casa, entrega a árvore do índice do merge ao disjuntor e, por padrão, o recibo é lido na casa do disjuntor. `HOOK_STOP_RAIZ` ou `raiz=` podem mudar a raiz dos dados do leitor. A fonte do bloco continua sendo o wrapper **ao lado do `disjuntor.py` executado**. `app/docs/MODO-CHAT-CODEX.md:6–13,24–27,60–67` · `bin/codex_pergunta.sh:89–90,109–118,533–536` · `bin/hooks.sh:73–83` · `bin/commit_msg.sh:13–24,33–41` · `bin/disjuntor.py:121,1370–1395`
-
-| Campo ou caminho | Escritor e leitores |
-|---|---|
-| **`RESPOSTA`, `.novo`, `.lock`, `.id`** | O chamador escolhe o terceiro argumento. O executor escreve `.novo.<pid>` e o wrapper promove o arquivo. Em rc 0 com resposta nova, o wrapper grava `.id` em pares `chave<TAB>valor` com `obra`, `papel`, `hash`, `pid`, `fim` e `sha`. A triagem recebe o caminho explicitamente, pode criar `.lock`, toma trava compartilhada, exige `verificador` e confere o SHA da resposta. Ela grava na própria raiz de estado e usa `obra` tal como veio do sidecar. `bin/codex_pergunta.sh:100–101,766–797,833–851,907–912` · `bin/disjuntor.py:861–891,902–926` |
-| **`.rc`, `.inventario`, `.recusa`** | O ramo construtor grava inventário e recusa e publica `<resposta>.rc` com `chamada=… rc=… fim=…` quando tem a trava da resposta. O disjuntor oferece a espera por `*.rc`, `rc_sem_colher` varre `logs/<obra>` e a prova real recolhe os três sidecars. O guia também grava `$D/r.rc` com outro formato, enquanto o wrapper para `$D/r.md` grava `$D/r.md.rc`. São dois sinais de fim que entram no mesmo glob. `bin/codex_pergunta.sh:623–625,789–790,853–877` · `bin/disjuntor.py:2145–2151` · `bin/rc_sem_colher.py:50–82` · `bin/tests/prova_codex_pergunta_real.sh:85–97` · `app/docs/MODO-CHAT-CODEX.md:24–31` |
-| **`LOGD`, trilhas e sinal de espera** | O chamador pode definir `CODEX_LOGD`. O wrapper escreve `chamadas.log` (`ini`/`fim` por obra, hash e PID), `limite.log`, JSONL e stderr, e abre as travas de slot. `codex_limite_estado` lê os nomes fixos em `logs/codex`; estado, painel do disjuntor e retenção usam essa localização. Um `LOGD` alternativo aceito fica fora dessas leituras por padrão. O Stop lê o caminho do JSONL no `ESPERANDO` e verifica PID e avanço do arquivo. Para `PAREI` de censo, procura o wrapper de sua própria raiz pelo processo, obra e papel. `bin/codex_pergunta.sh:144,612–625,725–743,787–791,833–847,885–890` · `bin/codex_limite_estado.py:20–27,49–68` · `bin/gerar_estado.py:275–278` · `bin/disjuntor.py:2646–2657,2746–2748` · `bin/retencao_disco.py:531` · `bin/hook_stop_fila1.py:693–712,779–819,863–885` |
-| **`FRONTEIRA-FINAL`, `final/`, `APROVA-DIFF`** | A definição está no wrapper. Ele executa o bloco contra os dois caminhos de saída. O disjuntor extrai o mesmo bloco e exige `(obra, True)` para a pasta composta do recibo. O guia manda o Opus final gravar a linha. `--digest-guardado` calcula o SHA, e o merge o recalcula sobre `HEAD` e a árvore recebida do hook. `APROVA_DIFF_RE` só é lida por `_aprovacoes_da_obra`. `_obra_lida` também serve aos leitores de prompt, linha do B3, `OBRA:` do merge e célula do backlog. O `CODEX_OBRA` do wrapper é outro contrato: na leitura basta estar preenchido e vai cru à trilha e ao sidecar. `app/docs/MODO-CHAT-CODEX.md:60–66` · `bin/codex_pergunta.sh:119–123,153–164,481,659–660,909–912` · `bin/disjuntor.py:612–648,1310,1347–1444,1988–2002,2979–2996` |
-
-Nos selos, `sonda` usa a raiz do wrapper executado. `pergunta` e `n_vagas` instalam o wrapper em raízes de teste e passam resposta sob os `logs/` correspondentes. `limite` resolve `T` pela raiz do próprio **selo**, embora aceite `CODEX_PERGUNTA_ALVO`; se o alvo estiver em outra raiz, resposta e `LOGD` ficam na raiz errada. **7–7e** usam o hook real com repositório Git e raiz de recibos separados. **7f** importa o disjuntor da cópia com o wrapper alterado ao lado. A prova manual de construtor usa resposta sob `R/logs`. A de leitura fica no temporário. O loop de `test_*.sh` é da **régua**. O `pre-push` chama selos específicos e lê `LABELS` da régua para a suite. `bin/tests/test_codex_sonda.sh:10–12,46–51` · `bin/tests/test_codex_pergunta.sh:79,143–154,672–676` · `bin/tests/test_codex_n_vagas.sh:35–40,198–202,494–496` · `bin/tests/test_codex_limite.sh:7–9,24–25` · `bin/tests/test_wrapper2_lista_fechada.sh:101–116,189–205` · `bin/tests/prova_codex_pergunta_real.sh:84–91,169–182` · `bin/regua.sh:138–145` · `bin/pre-push.sh:13–19,33–42,184–199`
-
-## FILA
-
-- **Leis abertas (3) e (5), conforme o recorte pedido.** O recibo segue na porta do commit com `MERGE_HEAD`. Apply e restart têm guardas próprias, e as dependências decisórias continuam carregadas à parte. A migration do mensageria também segue fora da abertura executável do construtor, que libera caminhos em `app/` e `bin/`. Sua inclusão na matriz original consta do relato fornecido **[nao verificado]**. `bin/commit_msg.sh:33–43` · `bin/deploy.sh:302–317,339–343` · `docker-compose.mensageria.yml:20` · `bin/disjuntor.py:197–200` · `bin/pre-push.sh:91–92` · `bin/codex_pergunta.sh:208–219,834–838` · `mensageria/nucleo/migrations/0001_initial.py:4–9`
-- **Derivação paralela e formatos.** O inventário classifica selo pelo texto da worktree **e** da base. `agente_nega` oferece ao mesmo juiz apenas o arquivo regular da sua raiz. Um selo novo ausente ali pode ser protegido pelo inventário quando aparece na cópia e ficar sem abertura de Opus se declarado sozinho. O guia também publica `r.rc` ao lado de `r.md.rc`, com formatos distintos. O BACKLOG ainda registra o falso vermelho anterior da sonda. `bin/codex_pergunta.sh:226–231,276–286` · `bin/disjuntor.py:2313–2328` · `app/docs/MODO-CHAT-CODEX.md:24–31` · `app/docs/BACKLOG.md:2504`
-
-## SEM ACHADO
-
-- **`_xwprep` preserva o alvo nos controles e mutantes.** Cada um recebe `M/bin`, deriva `RD` de `M/bin/..` e executa wrapper e disjuntor por esse mesmo `B`. A árvore de estado `A` e o Git fictício `$_tmp/vivo` têm funções separadas. Há uso de `$R/bin` no passe-base deliberado. Nos controles e mutantes, `$R/bin` fornece os arquivos a copiar, e a execução do alvo usa `M/bin`. O `cx12` verifica o sidecar preso e `b3cx_resposta_trava` verifica a espera, a triagem sob trava e a resposta velha sem novo `.id`. Resultados integrais desses casos **[nao verificado]**. `bin/tests/test_disjuntor.sh:1322–1336,1362–1371,1549–1567,1617–1655,1738`
-- **Segundo juiz, relógio, ordem de trava e `except`.** Uma função decide a geometria de `final/`, e um validador normaliza a identidade do recibo e do merge. O CLI lê o relógio na borda e o passa ao B3. A guarda nova antecede a vaga e a trava da resposta, e a triagem usa a mesma trava para ler o par. A leitura e compilação do bloco deixam erros subirem, e o hook recusa qualquer rc diferente de zero. A falha de append do `fim` ainda pode ficar silenciosa no wrapper, em trecho preexistente. Corridas efetivas, suite inteira verde, Opus final desta árvore e cumprimento do pré-requisito de pouso **[nao verificado]**. `bin/codex_pergunta.sh:153–182,500–502,619–631,766–795` · `bin/disjuntor.py:626–637,885–899,1326–1331,1370–1385,2985–2996` · `bin/commit_msg.sh:39–41` · `CLAUDE.md:447–457`
-
-## 29/11 05:01 · sessao 21da500e177c · FERIADO-SEM-LIMITE-DO-SUPRIMIDO · leitura · origem=Code
-
-O item (A) fica demonstrado para cada empresa em que `G_IGUAL=sim` e o SHA-256 de `TG_PAI_CURA` é igual. A igualdade de `G` confere os IDs dos colaboradores, os IDs dos mensais e um SHA-256 dos demais campos gravados de cada mensal. `entra` registra o veredito da classificação. A montagem aplica `STATUS_NO_TXT`, e os registros `10` e `11` mostram o que foi emitido. Os totais contam diferenças de registros, com multiplicidade. Uma troca de valor ou data na mesma chave conta uma vez. Uma mudança só de ordem aparece no hash do bloco. `app/ponto/services/fechamento.py:659–677,1880–1886` `app/folha/export.py:539–567,780–838,857–882` `diff_txt.py:58–69`
-
-Validei os dois scripts em memória, com dados sintéticos e as funções de layout e hash da cópia. A execução no banco sombra, a árvore pai e os resultados reais de (A) ficam [nao verificado]. `app/folha/export.py:224–307,539–567`
-
-| Chamada ou contrato | Cura `6a5519eb` | Pai `6b0c2d19` |
-|---|---|---|
-| `competencia_entregue(..., registro=True)` | `app/folha/export.py:649–687`, `app/folha/models.py:192–226` | [nao verificado] |
-| `Empresa.objects.get`, `universo_da_competencia`, consulta e construção do `FechamentoMensal` destacado | `app/colaboradores/models.py:40`, `app/ponto/services/fechamento.py:444–507,615–620,659–677,1880–1886`, `app/ponto/models.py:398–485` | [nao verificado] |
-| `classificar_export` e `montar_linhas_export` com os mesmos objetos | `app/folha/export.py:783–838,857–882`, `app/folha/views.py:215–220,270–276` | [nao verificado] |
-| `_feriado_no_mensal`, corte de vigência e detecção de `empresas_com_competencia_guardada` | `app/folha/export.py:383–397,1123–1128`, `app/ponto/services/fechamento.py:1688–1700` | [nao verificado] |
-| `recalcular_fechamento_mes` para `T`, com propagação de erro | `app/ponto/services/fechamento.py:528–553,659–677,1397–1409`, `sonda_txt.py:54–71` | [nao verificado] |
-| `validar_layout_dominio`, `partes_da_linha`, `conteudo_do_txt` e `hash_do_txt` | `app/folha/export.py:224–307,539–567` | [nao verificado] |
-| `schema_context`, `transaction.atomic`, cursor e `freeze_time` | Envelope do anexo `sonda_txt.py:5–7,98–119` | Execução [nao verificado] |
-
-### `sonda_txtg.py`
-
-```python
-import json
-import logging
-import sys
-from datetime import datetime
-from decimal import Decimal
-from hashlib import sha256
-
-from django.db import connection, transaction
-from django_tenants.utils import schema_context
-from freezegun import freeze_time
-
-from colaboradores.models import Empresa
-from folha import export
-from ponto.models import FechamentoMensal
-from ponto.services import fechamento
-
-MES, ANO = 9, 2026
-EMPRESAS = (2, 3, 4)
-INSTANTE = "2026-11-29T12:00:00-03:00"
-
-
-def out(tag, **campos):
-    print("J " + json.dumps(dict(tag=tag, **campos), sort_keys=True), flush=True)
-
-
-def codificar_valor(valor):
-    if isinstance(valor, Decimal):
-        return str(valor)
-    if isinstance(valor, datetime):
-        return valor.isoformat(timespec="microseconds")
-    raise TypeError(f"Tipo de campo nao previsto: {type(valor).__name__}")
-
-
-def ler_g(eid):
-    ids = set(fechamento.universo_da_competencia(MES, ANO, empresa_id=eid)
-              .order_by().values_list("pk", flat=True))
-    gravados = FechamentoMensal.objects.filter(
-        mes=MES, ano=ANO, colaborador_id__in=ids,
-    ).select_related("colaborador")
-
-    g, foto = [], {}
-    for gravado in gravados:
-        cid = gravado.colaborador_id
-        if cid in foto:
-            raise ValueError(f"emp={eid}: mensal duplicado para colab_id={cid}")
-        valores = {
-            campo.attname: getattr(gravado, campo.attname)
-            for campo in gravado._meta.concrete_fields
-            if not campo.primary_key and campo.name != "colaborador"
-        }
-        g.append(FechamentoMensal(colaborador=gravado.colaborador, **valores))
-        serializado = json.dumps(valores, default=codificar_valor, sort_keys=True,
-                                 separators=(",", ":"))
-        codigo = (gravado.colaborador.codigo_dominio or "").strip()
-        foto[cid] = dict(mensal_id=gravado.pk, status=gravado.status,
-                         matricula=codigo.zfill(10) if codigo else None,
-                         sha256_valores=sha256(serializado.encode("utf-8")).hexdigest())
-    return g, foto
-
-
-def conferir_ramo_historico(eid):
-    seletor = getattr(export, "_feriado_no_mensal", None)
-    if seletor is not None:
-        novo_ramo = seletor(MES, ANO, eid)
-    else:
-        corte = getattr(export, "_FERIADO_CLASSIFICADO_NO_MENSAL", None)
-        novo_ramo = corte is not None and (ANO, MES) >= corte
-    if novo_ramo:
-        raise ValueError(f"TG emp={eid}: competencia fora do ramo historico")
-
-
-def emitir_txt(tag, eid, linhas, entra_ids):
-    erros = export.validar_layout_dominio(linhas)
-    if erros:
-        raise ValueError(f"{tag} emp={eid}: layout invalido ({len(erros)}): {erros[0]}")
-
-    conteudo = export.conteudo_do_txt(linhas)
-    out(tag + "_HASH", emp=eid, estado="ok", sha256=export.hash_do_txt(conteudo),
-        n_linhas=len(linhas), ids_entra=sorted(entra_ids))
-    dono = None
-    for pos, linha in enumerate(linhas, 1):
-        parte = export.partes_da_linha(linha)
-        if parte is None:
-            raise ValueError(f"{tag} emp={eid} linha={pos}: registro desconhecido")
-        if parte["reg"] == "10":
-            dono = dict(matricula=parte["matricula"], rubrica=parte["rubrica"])
-            out(tag, emp=eid, reg="10", linha=linha, valor=parte["valor"], **dono)
-        elif parte["reg"] == "11" and dono is not None and dono["rubrica"] == "8792":
-            out(tag, emp=eid, reg="11", linha=linha, data=parte["data"], **dono)
-        else:
-            raise ValueError(f"{tag} emp={eid} linha={pos}: registro sem dono ou invalido")
-
-
-def montar(empresa, mensais):
-    itens = export.classificar_export(empresa, MES, ANO, fechamentos=mensais)
-    linhas, entra_ids = export.montar_linhas_export(
-        empresa, MES, ANO, itens=itens, fechamentos=mensais,
-    )
-    return itens, linhas, entra_ids
-
-
-def medir_empresa(eid, tem_guarda):
-    vigente = export.competencia_entregue(eid, MES, ANO, registro=True)
-    if vigente is None:
-        out("empresa", emp=eid, vigente_id=None, n_g=0)
-        return
-
-    empresa = Empresa.objects.get(pk=eid)
-    conferir_ramo_historico(eid)
-    g, foto = ler_g(eid)
-    itens, linhas, entra_ids = montar(empresa, g)
-    ids_classificados = {item["colaborador_id"] for item in itens}
-    if len(ids_classificados) != len(itens) or ids_classificados != foto.keys():
-        raise ValueError(f"TG emp={eid}: classificacao nao cobre G uma vez por colab")
-
-    out("empresa", emp=eid, vigente_id=vigente.pk, n_g=len(g))
-    for cid, valores in sorted(foto.items()):
-        out("G", emp=eid, colab_id=cid, entra=cid in entra_ids, **valores)
-    emitir_txt("TG", eid, linhas, entra_ids)
-
-    if tem_guarda:
-        mensais = list(fechamento.recalcular_fechamento_mes(
-            MES, ANO, empresa_id=eid, somente_leitura=True, retornar_objeto=True,
-            propagar_falha=True,
-        ).values())
-        _, linhas_t, entra_t = montar(empresa, mensais)
-        emitir_txt("T", eid, linhas_t, entra_t)
-
-
-def main():
-    with schema_context("juliani"), transaction.atomic(durable=True):
-        with connection.cursor() as cursor:
-            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-            cursor.execute(
-                "SELECT current_database(), current_schema(), "
-                "current_setting('transaction_read_only')"
-            )
-            if cursor.fetchone() != ("sombra", "juliani", "on"):
-                raise RuntimeError("A sonda exige banco sombra, schema juliani e READ ONLY")
-
-        nivel = logging.root.manager.disable
-        logging.disable(sys.maxsize)
-        try:
-            with freeze_time(INSTANTE):
-                tem_guarda = callable(getattr(fechamento, "empresas_com_competencia_guardada", None))
-                out("rodada", mes=MES, ano=ANO, instante=INSTANTE, guarda=tem_guarda)
-                for eid in EMPRESAS:
-                    medir_empresa(eid, tem_guarda)
-        finally:
-            logging.disable(nivel)
-    out("fim")
-
-
-main()
-```
-
-### `diff_txtg.py`
-
-```python
-import json
-import sys
-from collections import Counter, defaultdict
-from hashlib import sha256
-from itertools import zip_longest
-
-EMPRESAS = (2, 3, 4)
-RODADA = (9, 2026, "2026-11-29T12:00:00-03:00")
-TAGS_HASH = {"TG_HASH": "TG", "T_HASH": "T"}
-REGISTROS = ("10", "11")
-NAO_VERIFICADO = "[nao verificado]"
-
-
-def guardar_unico(destino, chave, d, caminho):
-    if chave in destino:
-        raise ValueError(f"{caminho}: registro duplicado tag={d['tag']} chave={chave}")
-    destino[chave] = d
-
-
-def ler(caminho):
-    rodada, fim = None, False
-    empresas, hashes = {}, {}
-    g, linhas = defaultdict(dict), defaultdict(list)
-    with open(caminho, encoding="utf-8") as arquivo:
-        for linha in arquivo:
-            if not linha.startswith("J "):
-                continue
-            d = json.loads(linha[2:])
-            tag = d["tag"]
-            if fim:
-                raise ValueError(f"{caminho}: registro apos fim")
-            if tag == "fim":
-                fim = True
-                continue
-            if tag == "rodada":
-                if rodada is not None:
-                    raise ValueError(f"{caminho}: rodada duplicada")
-                rodada = (d["mes"], d["ano"], d["instante"], d["guarda"])
-                continue
-
-            emp = d["emp"]
-            if emp not in EMPRESAS:
-                raise ValueError(f"{caminho}: empresa fora do escopo {emp}")
-            if tag == "empresa":
-                guardar_unico(empresas, emp, d, caminho)
-            elif tag == "G":
-                guardar_unico(g[emp], d["colab_id"], d, caminho)
-            elif tag in TAGS_HASH:
-                guardar_unico(hashes, (TAGS_HASH[tag], emp), d, caminho)
-            elif tag in ("TG", "T") and d["reg"] in REGISTROS:
-                linhas[tag, emp].append(d)
-            else:
-                raise ValueError(f"{caminho}: registro invalido tag={tag} emp={emp}")
-
-    if (not fim or rodada is None or rodada[:3] != RODADA
-            or type(rodada[3]) is not bool or set(empresas) != set(EMPRESAS)):
-        raise ValueError(f"{caminho}: rodada incompleta ou fora do escopo")
-
-    vigentes = {emp for emp, meta in empresas.items() if meta["vigente_id"] is not None}
-    blocos = ("TG", "T") if rodada[3] else ("TG",)
-    esperados = {(tag, emp) for emp in vigentes for tag in blocos}
-    if set(hashes) != esperados or set(linhas) - esperados or set(g) - vigentes:
-        raise ValueError(f"{caminho}: blocos incompletos ou fora do escopo")
-
-    for emp, meta in empresas.items():
-        if meta["n_g"] != len(g[emp]):
-            raise ValueError(f"{caminho}: n_g inconsistente emp={emp}")
-    for (tag, emp), meta in hashes.items():
-        registros = linhas[tag, emp]
-        # Reconstrói os mesmos bytes a partir dos registros J, na ordem de emissão.
-        conteudo = "".join(d["linha"] + "\r\n" for d in registros)
-        if (meta["estado"] != "ok" or meta["n_linhas"] != len(registros)
-                or meta["sha256"] != sha256(conteudo.encode("utf-8")).hexdigest()):
-            raise ValueError(f"{caminho}: hash ou contagem invalida bloco={tag} emp={emp}")
-        ids_entra = meta["ids_entra"]
-        if len(ids_entra) != len(set(ids_entra)):
-            raise ValueError(f"{caminho}: ids_entra duplicados bloco={tag} emp={emp}")
-        if tag == "TG" and set(ids_entra) != {cid for cid, d in g[emp].items() if d["entra"]}:
-            raise ValueError(f"{caminho}: ids_entra de TG nao conferem com G emp={emp}")
-    return empresas, g, hashes, linhas
-
-
-def sim_nao(igual):
-    return "sim" if igual else "nao"
-
-
-def comparar_g(emp, pai, cura):
-    ids_pai = {cid: d["mensal_id"] for cid, d in pai.items()}
-    ids_cura = {cid: d["mensal_id"] for cid, d in cura.items()}
-    valores_pai = {cid: d["sha256_valores"] for cid, d in pai.items()}
-    valores_cura = {cid: d["sha256_valores"] for cid, d in cura.items()}
-    ids_iguais = ids_pai == ids_cura
-    valores_iguais = valores_pai == valores_cura
-    print(f"emp={emp} G_IGUAL={sim_nao(ids_iguais and valores_iguais)} "
-          f"G_IDS_IGUAIS={sim_nao(ids_iguais)} G_VALORES_IGUAIS={sim_nao(valores_iguais)} "
-          f"n_g_pai={len(pai)} n_g_cura={len(cura)}")
-
-
-def agrupar(registros):
-    grupos = defaultdict(Counter)
-    for d in registros:
-        chave = (d["matricula"], d["rubrica"], d["reg"])
-        grupos[chave][d["linha"]] += 1
-    return grupos
-
-
-def comparar_txt(rotulo, emp, hash_a, linhas_a, hash_b, linhas_b):
-    a, b = hash_a["sha256"], hash_b["sha256"]
-    print(f"emp={emp} {rotulo} HASH_IGUAL={sim_nao(a == b)} antes={a} depois={b}")
-    entra_a, entra_b = set(hash_a["ids_entra"]), set(hash_b["ids_entra"])
-    print(f"emp={emp} {rotulo} ENTRA", json.dumps({
-        "so_antes": sorted(entra_a - entra_b), "so_depois": sorted(entra_b - entra_a),
-    }))
-    grupos_a, grupos_b = agrupar(linhas_a), agrupar(linhas_b)
-    contagem = Counter()
-    for chave in sorted(grupos_a.keys() | grupos_b.keys()):
-        matricula, rubrica, reg = chave
-        antes = grupos_a.get(chave, Counter())
-        depois = grupos_b.get(chave, Counter())
-        removidas = sorted((antes - depois).elements())
-        adicionadas = sorted((depois - antes).elements())
-        for velha, nova in zip_longest(removidas, adicionadas):
-            print(rotulo, f"REG{reg}", json.dumps([emp, matricula, rubrica, velha, nova]))
-            contagem[reg] += 1
-    print(f"emp={emp} {rotulo} DIFF_10={contagem['10']} DIFF_11={contagem['11']}")
-    return sum(contagem.values())
-
-
-def main(pai_out="txtg_pai.out", cura_out="txtg_cura.out"):
-    ep, gp, hp, lp = ler(pai_out)
-    ec, gc, hc, lc = ler(cura_out)
-    diff_tg = diff_t = comparaveis_tg = comparaveis_t = 0
-    for emp in EMPRESAS:
-        tg, t = ("TG", emp), ("T", emp)
-        if tg in hp and tg in hc:
-            comparar_g(emp, gp[emp], gc[emp])
-            diff_tg += comparar_txt("TG_PAI_CURA", emp, hp[tg], lp[tg], hc[tg], lc[tg])
-            comparaveis_tg += 1
-        else:
-            print(f"emp={emp} G_IGUAL={NAO_VERIFICADO} TG_HASH_IGUAL={NAO_VERIFICADO} "
-                  f"vigente_pai={ep[emp]['vigente_id']} vigente_cura={ec[emp]['vigente_id']}")
-
-        if t in hc:
-            diff_t += comparar_txt("TCURA_TGCURA", emp, hc[t], lc[t], hc[tg], lc[tg])
-            comparaveis_t += 1
-
-    n = len(EMPRESAS)
-    print(f"EMPRESAS_COMPARAVEIS_TG_PAI_CURA={comparaveis_tg}/{n}")
-    print(f"EMPRESAS_COMPARAVEIS_TCURA_TGCURA={comparaveis_t}/{n}")
-    print(f"DIFF_TG_PAI_CURA={diff_tg}")
-    print(f"DIFF_TCURA_TGCURA={diff_t}")
-
-
-if __name__ == "__main__":
-    main(*sys.argv[1:])
-```
-
-_9097 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9100 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
