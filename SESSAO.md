@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 29/11/2026 00:41:33.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (9.2 MB). Acoes na janela: **282**.
+**Medido em 29/11/2026 00:48:11.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (9.2 MB). Acoes na janela: **285**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 00:43:40 | Bash | Espera unica durante o push | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
+| 00:43:35 | Bash | Registrar c11o | `cd /home/ronald/saas-hasner; T=$(date +%H:%M); f=logs/FERIADO-SEM-LIMITE-DO-SUPRIMIDO/c11o/r.rc; rc=$(head -c 40 $f\|tr '\n' ' '); hm=$(date -r $f +%H:%M); python3 - "$T" "$hm" "$rc" <<'EOF' import sys; T,hm,rc=sys.argv[1:] p='app/docs/RELATO.md'; L=open(p).read().split('\n') j=[i for i,l in enumerate(L) if 'AVAL CONTRATO-WRAPPER-2-2911-0025 registrado' in l][0] L.insert(j+1,'- %s colhido FERIADO- ...` |
+| 00:42:52 | Bash | Espera unica durante o push | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
 | 00:37:47 | Bash | Espera unica durante o push | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
 | 00:32:42 | Bash | Espera unica durante o push | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
 | 00:27:37 | Bash | Espera unica durante o push | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |

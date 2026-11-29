@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 00:15** · publicado em **29/11/2026 00:17** (UTC-3)
+> Ultima resposta processada: **29/11/2026 00:43** · publicado em **29/11/2026 00:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 00:43 · sessao cb2271b0928b · FERIADO-SEM-LIMITE-DO-SUPRIMIDO · construtor · origem=Code
+
+A c11o atualiza os testes dos 11 vermelhos. O mensal continua exigindo Empresa antes de Colaborador na escrita da 09, inclusive no backfill diário. O140 mantém uma atribuição ao coletor e A11 mantém as duas consultas a K6 antes da reclassificação. `ponto/services/fechamento.py:611–613,971–1013` · `ponto/management/commands/diff_reclassificar_partido.py:235–257`.
+
+| Vermelho | Causa | Atualização |
+|---|---|---|
+| **6 ERROR em `DiaPagoSomaTest`** — intra × HE, idempotência, leitura do abono, ajuste sem resíduo, uma linha por dia e soma campo a campo | Os seis passam por `_recalcula`. Se o preparo da fixture já registrou Colaborador, a guarda encerra a escrita com `ordem_travas` antes de criar o mensal. O traceback mostra a falta do mensal. O motivo efetivo do veto nessas seis execuções está [nao verificado]. `ponto/tests/test_dia_pago_soma.py:68–76` · `ponto/services/fechamento.py:980–990,1050–1052`. | A fixture adquire a trava de Empresa logo após criar a empresa sem TXT. O helper exige zero vetos e um mensal processado antes de consultar o registro. As seis asserções sobre valores e linhas continuam valendo. `ponto/tests/test_dia_pago_soma.py:35–40,68–80,89–179`. |
+| **ERROR — S3 `o_abono_sai_da_lavratura`** | O preparo materializa e julga células antes do backfill. O julgamento pode registrar Colaborador, e o backfill também é escrita para a guarda. O traceback mostra `soma=None`. O motivo efetivo está [nao verificado]. `folha/tests/_celulas.py:12–26` · `ponto/services/cartorio.py:1061–1075` · `ponto/services/fechamento.py:611–613,980–990`. | A fixture adquire Empresa antes do preparo. O teste exige zero vetos e uma soma lavrada antes de conferir o abono. `relatorios/tests/test_s3_cartao_le_dia_pago.py:85–105,326–351`. |
+| **FAIL — S3 `TrocaDeEscalaNaoDobra`** | A troca de vigência dispara regeneração no preparo. A apuração chega à mesma guarda de escrita. O traceback mostra `soma=None`. O motivo efetivo está [nao verificado]. `relatorios/tests/test_s3_cartao_le_dia_pago.py:360–380` · `escala/signals.py:54–83` · `ponto/services/fechamento.py:980–990`. | A mesma ordem de travas vale na fixture de troca. O teste exige zero vetos e conserva o teto de horas e a comparação do banco de horas. `relatorios/tests/test_s3_cartao_le_dia_pago.py:101–105,379–398`. |
+| **FAIL — `test_export_59a`** | O selo procurava a grafia anterior da chamada. TXT e homologação agora escolhem entre a cláusula histórica e a rubrica do mensal. A 09 entregue usa o mensal. A 09 sem entrega continua consultando a cláusula. `folha/export.py:388–397,810–824,1097–1128`. | O teste confere a linha do TXT, o veto de homologação e a consulta à cláusula em cinco cenários, incluindo 10 entregue fora da guarda e 11 com feriado classificado no mensal. `folha/tests/test_export_59a.py:61–97`. |
+| **FAIL — E5 `o_retorno_do_modo_leitura_e_declarado`** | O selo procurava `return leitura`. A função passou a montar `retorno` e pode devolvê-lo com o mapa de vetos. `ponto/services/fechamento.py:1430–1433`. | O teste executa a porta com um mensal gravado simulado e exige o dicionário preenchido, com e sem o pedido de vetos. `ponto/tests/test_e5_fechamento_como_leitura.py:60–81`. |
+| **FAIL — catraca `test_medida_turno_do_par`** | O censo encontrou dois registros B1 com endereços deslocados em `fechamento.py`. `_so_a_data` passou de 1612 a 1710. As oito ocorrências do mensal passaram a 760, 762, 768, 788, 859, 898, 944 e 956. | Atualizei os dois endereços no mesmo diff. A comparação por igualdade da catraca continua valendo. `core/tests/test_medida_turno_do_par.py:332–335,566–570`. |
+
+**RED e mutantes**
+
+- **Lavratura:** retirar `travar_entrega` das fixtures deixa Colaborador chegar primeiro quando o preparo registra essa trava. Na guarda executada em memória, essa ordem devolveu `ordem_travas`, Empresa primeiro deixou a chamada passar e K6 fechado vetou antes da trava de Empresa. A queda dos oito casos nesse mutante com Django está [nao verificado]. `ponto/tests/test_dia_pago_soma.py:35–40,68–76` · `relatorios/tests/test_s3_cartao_le_dia_pago.py:101–105,337–340,379–383` · `ponto/services/fechamento.py:976–1003`.
+- **59-A:** em memória, o export da c9b e o mutante que faz `_feriado_no_mensal` devolver `False` no histórico caíram na 09 entregue, com `[2000] != []`. Também caíram os mutantes que pulam a porta comum na montagem ou na homologação e o que fixa a cláusula em `False`. `folha/tests/test_export_59a.py:74–97` · `ponto/tests/feriado_um_juiz_mutantes.py:76–89,633–646`.
+- **E5 e catraca:** em memória, devolver `processados` no lugar da leitura derrubou a asserção do dicionário, inclusive quando a troca foi feita somente na tupla com vetos. Na catraca, o registro antigo e o mutante que insere uma linha vazia no início de `fechamento.py` caíram na igualdade dos endereços. `ponto/tests/test_e5_fechamento_como_leitura.py:78–81` · `core/tests/test_medida_turno_do_par.py:332–335,566–570`.
+
+**Fora da entrega**
+
+- Execução Django dos oito casos de lavratura, suíte inteira, concorrência SQL e certificação pelo Code e pelo Opus [nao verificado]. `docs/PROMPTS.md:3224–3225`.
+- Atos sobre a 09 em produção e a fila do laudo sobre segundo juiz do vão, colheita após falha parcial, Classe C e saídas de Corte B e célula. `ponto/management/commands/diff_reclassificar_partido.py:97–115` · `ponto/services/fechamento.py:1005–1013` · `ponto/services/par_relampago_na_lista.py:172–202` · `ponto/services/dia_pago.py:481–500,701–706` · `ponto/management/commands/aplicar_09_corte_b.py:301–329,361–380` · `ponto/management/commands/celula_veredito_velho.py:249–262`.
 
 ## 29/11 00:15 · sessao f5160b2bcb62 · FERIADO-SEM-LIMITE-DO-SUPRIMIDO · verificador · origem=Code
 
@@ -873,57 +897,4 @@ Comparei as duas cópias locais. Os quatro arquivos divergentes têm os blobs an
 
 [truncado em 20000 de 20287 caracteres]
 
-## 28/11 21:57 · sessao 0127a8c88282 · CODEX-FAZ-TUDO-WRAPPER · verificador · origem=Code
-
-**BLOQUEIA.** A c5 fecha os caminhos do BLOQUEIA 1 da c4, mas mantém a exceção de `templates/` anterior a `models/`, que o aval literal não menciona. O BLOQUEIA 2 também segue aberto no `CLAUDE.md` e no cabeçalho. `wrapper_ja_2811_1840.txt:1`, `CLAUDE.md:37`, `CLAUDE.md:334`, `CLAUDE.md:388–389`, `CLAUDE.md:411–414`, `bin/codex_pergunta.sh:172`, `bin/codex_pergunta.sh:649`.
-
-## SEM ACHADO — fechamento do BLOQUEIA 1 da c4
-
-- `app/x/models/templates/a.html` agora sai `PROIBIDO` por `p_models`, com a pasta nova ou já na base. A pasta nova `app/x/models/templates/` e uma subpasta nova `app/x/models/templates/abaixo/` também saem `PROIBIDO`. Cada um dos três caminhos, sozinho em `ARQUIVOS:`, satisfaz o gatilho de arquivos do Agent. O inventário final retorna rc 3. `bin/codex_pergunta.sh:172`, `bin/codex_pergunta.sh:198–218`, `bin/codex_pergunta.sh:227–237`, `bin/codex_pergunta.sh:810–834`, `bin/disjuntor.py:2162–2173`.
-- Os dois casos da c3, `app/x/models/a.html` e `app/x/models/parte.pyi`, continuam recusados pelo inventário e satisfazem o gatilho do Agent. `bin/codex_pergunta.sh:172`, `bin/codex_pergunta.sh:228–237`, `bin/tests/test_codex_pergunta.sh:427–428`, `bin/tests/test_agente_no_modelo.sh:135–139`.
-
-## BLOQUEIA — alcance da exceção
-
-| Entrada | Inventário | Gatilho do Agent, sozinha em `ARQUIVOS:` |
-|---|---|---|
-| `app/x/templates/models/a.html`, arquivo regular | `TOCADO`, na ausência de outro motivo de recusa | Sem gatilho. `bin/codex_pergunta.sh:172`, `bin/codex_pergunta.sh:228–237`, `bin/disjuntor.py:2165–2173`. |
-| O mesmo HTML, symlink tocado | `PROIBIDO` por `symlink` | Sem gatilho. O Agent julga o texto do caminho. `bin/codex_pergunta.sh:212–218`, `bin/codex_pergunta.sh:230–235`, `bin/disjuntor.py:2102–2117`, `bin/disjuntor.py:2165–2173`. |
-| Pasta nova `app/x/templates/models/subpasta/` | `TOCADO`. O inventário acrescenta `/` à entrada da pasta nova e omite a pasta intacta da base. | Sem gatilho com `/` final. A grafia `app/x/templates/models/subpasta`, sem a barra, aciona `p_models`. `bin/codex_pergunta.sh:172`, `bin/codex_pergunta.sh:198–218`, `bin/disjuntor.py:2102–2117`, `bin/disjuntor.py:2165–2173`. |
-| `app/templates/x/models/a.py` | `PROIBIDO` por `p_models`, mesmo quando a entrada da pasta sai `TOCADO` | Aciona o gatilho. `bin/codex_pergunta.sh:172`, `bin/codex_pergunta.sh:213–218`, `bin/codex_pergunta.sh:228–237`, `bin/disjuntor.py:2165–2173`. |
-
-Para a **mesma string**, os dois leitores dão o mesmo casamento de `p_models`. O Agent lê a regex por tag, usa os caminhos declarados e admite o pedido pelo gatilho se qualquer caminho casar com uma das quatro tags. O inventário aplica todas as guardas e inspeciona o tipo da entrada. Por exemplo, `templates/models/` escapa de `p_models` nos dois e é recusado no inventário por `p_fora`. `bin/disjuntor.py:2015`, `bin/disjuntor.py:2077–2117`, `bin/disjuntor.py:2165–2173`, `bin/codex_pergunta.sh:172–179`, `bin/codex_pergunta.sh:227–237`.
-
-O aceite de HTML regular e de pastas com `templates/` antes de `models/` já existia na c4. Há também uma abertura **nova no delta**. Com uma quebra de linha interna no nome de uma subpasta depois de `models/`, a exceção nova aceita a entrada da pasta e o HTML abaixo dela. A regex c4 os recusava porque `.*` não atravessava a quebra de linha. O Agent divide a declaração nessa quebra, então recebe outra string. A sonda em memória reproduziu rc 3 na c4 e rc 0 na c5. O aval nomeia `models.py` e não declara essa exceção. `wrapper_ja_2811_1840.txt:1`, `CLAUDE.md:37`, `bin/codex_pergunta.sh:172`, `bin/codex_pergunta.sh:194–218`, `bin/codex_pergunta.sh:227–237`, `bin/disjuntor.py:2102–2117`, `bin/tests/test_agente_no_modelo.sh:390`.
-
-## BLOQUEIA — texto exato do BLOQUEIA 2
-
-Os textos à direita descrevem a guarda **da c5**. `bin/codex_pergunta.sh:164–179`, `bin/disjuntor.py:2015`, `bin/disjuntor.py:2162–2173`.
-
-| Sítio | Texto atual → texto que casa com a guarda |
-|---|---|
-| **CODEX 1** `CLAUDE.md:388–389` | `recusa essa lista e o pacote models/, e ACEITA teste, motor, models.py, porta de celula e core/juizes.py.` → `recusa, entre outros, migrations de qualquer app, app/config/crons.py, bin/, CLAUDE.md, .claude/ e caminhos que casem p_models. A excecao de p_models cobre .html e entradas de pasta com / final sob templates/ anterior ao primeiro models/. A guarda ACEITA teste, motor, models.py, porta de celula e core/juizes.py quando nenhuma outra recusa se aplica.` |
-| **CODEX 2** `CLAUDE.md:411–412` | `o OPUS (modelo da sessao) constroi SO` seguido de `` `bin/`, hooks, kernel do Code, migration, crons.py e o pacote models/, e, fora disso, so verifica e carimba (a leitura final). `` → `o OPUS (modelo da sessao) faz a leitura final e carimba como verificador.` |
-| **CODEX 2** `CLAUDE.md:413–414` | `o construtor opus abre so pelo pedido que toque uma dessas tags.` → `O Agent construtor opus exige copia wt-* e ao menos um caminho em ARQUIVOS: que case uma das quatro regex. p_models excetua .html e entradas de pasta com / final sob templates/ anterior ao primeiro models/. p_crons casa apenas app/config/crons.py e p_bin casa bin/ na raiz.` |
-| **RAIAS 3** `CLAUDE.md:333–334` | `Construtor opus so com copia` seguido de `` `wt-*` e linha `ARQUIVOS:` que toque models em pacote (models/), migrations, crons.py ou bin/ (CODEX item 2). `` → `` Construtor opus so com copia `wt-*` e linha `ARQUIVOS:` que toque models em pacote (models/), migrations, crons.py ou bin/ (CODEX item 2). Ao menos um caminho declarado deve casar com uma das quatro regex. Para models/, vale a excecao de p_models descrita no CODEX item 2. `` |
-| **Cabeçalho** `bin/codex_pergunta.sh:649` | `pacote models/ (models.py pode)` → `pacote models/ segundo p_models (models.py pode, assim como .html e entradas de pasta com / final sob templates/ anterior ao primeiro models/)` |
-
-## FILA — mordidas e resíduos
-
-**`p_models_sob_tpl` morde o mutante designado, e esse mutante só derruba `p_models_sob_tpl` entre os oito casos `p_models*`. A exclusividade não vale para todos os mutantes.** O cruzamento em memória passou com a guarda original e deu o resultado abaixo. O selo invoca apenas o caso designado em cada linha. `bin/tests/test_codex_pergunta.sh:154–164`, `bin/tests/test_codex_pergunta.sh:408–431`, `bin/tests/test_codex_pergunta.sh:688–694`, `bin/tests/test_codex_pergunta.sh:756–773`.
-
-| Mutante | Casos que caem |
-|---|---|
-| Remove `p_models`, duas entradas | `p_models_pacote`, `p_models_html`, `p_models_pyi`, `p_models_tpl_py`, `p_models_sob_tpl`. `bin/tests/test_codex_pergunta.sh:688–689`. |
-| Restringe a `.py`, duas entradas idênticas | `p_models_html`, `p_models_pyi`, `p_models_sob_tpl`. `bin/tests/test_codex_pergunta.sh:690–691`. |
-| Exclui todo caminho sob `templates/` | Só `p_models_tpl_py`. `bin/tests/test_codex_pergunta.sh:692`. |
-| Remove a exceção de HTML e pasta | Só `p_models_tpl`. `bin/tests/test_codex_pergunta.sh:693`. |
-| Volta a aceitar `templates/` depois de `models/` | Só `p_models_sob_tpl`. `bin/tests/test_codex_pergunta.sh:694`. |
-| Reintroduz recusa de `models.py`, duas entradas idênticas | `p_models` e `p_models_escala`. `bin/tests/test_codex_pergunta.sh:712–713`. |
-
-- **A mordida do inventário ainda pode vir só da pasta.** `p_models_sob_tpl` cria pasta e HTML juntos, e `_inv_recusa` aceita qualquer linha com o motivo. Na sonda que reabriu só o HTML, a pasta continuou `PROIBIDO` e o caso ficou verde. O selo do Agent, por sua vez, cobra o HTML sozinho e junto de outro arquivo. Seu mutante novo derrubou essas duas asserções. Os três mutantes anteriores derrubaram 6, 2 e 8 asserções, respectivamente. Ainda falta uma asserção direta para a subpasta nova sob `models/templates/` já existente. `bin/tests/test_codex_pergunta.sh:95–99`, `bin/tests/test_codex_pergunta.sh:154–164`, `bin/tests/test_codex_pergunta.sh:425–431`, `bin/tests/test_agente_no_modelo.sh:135–150`, `bin/tests/test_agente_no_modelo.sh:387–390`.
-- **O restante da FILA da c4 segue como FILA.** As asserções de `divergencia` ficaram verdes com alterações nas frases de CODEX 1 e no trecho “constroi SO” de CODEX 2, preservada a referência literal às tags. `templates/models/` segue sem asserção direta no Agent. Os comentários e a mensagem do selo ainda generalizam `PROIBIDOS`. PISTA, L-126 e o handoff de `compact` e `clear` ainda carregam a regra ou pendência da CCM-OPCAO-A. `bin/tests/test_agente_no_modelo.sh:143–150`, `bin/tests/test_agente_no_modelo.sh:275–318`, `bin/tests/test_agente_no_modelo.sh:400–401`, `bin/disjuntor.py:1995–2015`, `app/docs/PISTA.md:16–18`, `app/docs/LEIS.md:147`, `app/docs/HANDOFF-SESSAO.md:23`, `.claude/settings.json:36–53`.
-- **Hook residual.** Uma alteração em `app/core/hooks/pre-push.sh` ainda sai `TOCADO` na sonda, apesar da vedação literal a hooks. O instalador continua delegando a `bin/pre-push.sh`. Ativação do residual em produção **[nao verificado]**. `wrapper_ja_2811_1840.txt:1`, `app/core/hooks/pre-push.sh:1–5`, `bin/codex_pergunta.sh:164–179`, `bin/hooks.sh:65–70`, `bin/tests/test_recursos_sourced.sh:26–31`.
-
-As sondas usaram o inventário real com Git e filesystem simulados e `agente_nega` em memória, com modelo da sessão fixado em `opus`. Identidade dos commits, selos integrais, pouso via `bin/deploy.sh`, linha de pouso no RELATO e efeito em produção **[nao verificado]**. `bin/codex_pergunta.sh:161–237`, `bin/disjuntor.py:2135–2173`, `wrapper_ja_2811_1840.txt:1`.
-
-_9044 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9045 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
