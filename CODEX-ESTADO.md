@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 11:26** · publicado em **29/11/2026 11:28** (UTC-3)
+> Ultima resposta processada: **29/11/2026 11:34** · publicado em **29/11/2026 11:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 11:34 · sessao 8a34b01f6732 · PAR-PELO-TURNO · construtor · origem=Code
+
+**c1v18 implementada sobre `bd059925e`.** `Turno.c9` volta a sinalizar o par fechado acima do teto do dia. A supressão acontece em um único ponto, `cadastro_realidade.lista`, que já reúne as duas lavras. A lista só retira o C9 quando também entrega um C12 com `causa='l084_do_dia'` para o mesmo colaborador e dia. O leitor usa a publicação existente do motor. O diff adiciona **0 `except`**. `ponto/turnos.py:172,318,1522` · `escala/services/cadastro_realidade.py:1011,1032` · `ponto/motor_calculo_v2.py:1734,2832`
+
+### RED-CERTO
+
+No caso `07:00–12:00` com `03:59:59 E / 05:00 S / 08:30 E / 18:00 S`, a execução local entregou **C9 com HE desligada** e **C12 por L-084 com HE ligada**, com o C9 cru de `570 > 540 min` disponível nas duas condições. `ponto/tests/test_par_pelo_turno_c1v17.py:54,64,153,159`
+
+| Prova | Falha na base | Mutante executado em memória |
+|---|---|---|
+| **a. HE desligada** | A lista devolve zero assinaturas para o dia. | Restaurar o pós-fecho que limpa o C9 no pareador reproduz a lista vazia. `ponto/tests/test_par_pelo_turno_c1v17.py:153` |
+| **b. HE ligada** | O C12 chega, mas o C9 cru de `570/540` já foi perdido. | Remover a filtragem no leitor faz aparecer `C9` e `C12` juntos. `ponto/tests/test_par_pelo_turno_c1v17.py:159` · `escala/services/cadastro_realidade.py:1036` |
+| **c. Limiar do RED c1v17** | Às `03:59:59`, desaparece o C9 cru. O teste preserva os dois fechamentos, a consulta à janela do motor e as expectativas da lista nos dois lados do limiar. | Remover o filtro deixa passar C9 às `03:59:59`. Suprimir C9 por qualquer causa de CxR apaga o C9 às `04:00`. `ponto/tests/test_par_pelo_turno_c1v17.py:167` |
+| **d. AST** | A varredura encontra três chamadas da família `_cadastro_nao_descreve` no pareador. | Inserir uma chamada a `MotorBase._cadastro_nao_descreve` em `lista` reprova a catraca. O sítio preexistente em `_match_marcos` consulta o limiar para escolher o alinhamento dos papéis. `core/tests/test_medida_turno_do_par.py:509` · `escala/utils.py:611,619` |
+
+Os dois controles preexistentes de par único preservam a checagem do fechamento e do julgamento do motor e agora exigem o C9 cru com dia, vão e teto exatos. Ambos falharam na base e com o mutante `l084_no_par`, que recoloca a supressão em `_c9_do_par`. Ao todo, a base deu **6 falhas de asserção e 0 erros** nos testes dirigidos. Na catraca geométrica, pareadores **8 → 9**, A1 **5 → 6**, derivações de dia **77 → 77** e B1 **74 → 74**. `_pares_marcados` voltou ao A1 externo. `ponto/tests/test_par_pelo_turno.py:360,797` · `ponto/tests/test_col129_par_separado_pelo_teto.py:62` · `core/tests/test_medida_turno_do_par.py:108,254`
+
+### Quem escreve e quem lê
+
+| Campo | Escritor e leitor |
+|---|---|
+| `Turno.c9` com dia, chaves das pontas, `hi/hf` e `teto_s` | `_c9_do_par` produz o carimbo e `_mk` o escreve no turno. `pares_separados_pelo_teto` lê o carimbo, confere as pontas e projeta o dia, os horários, o vão e o teto. `teto_na_lista.medir` monta o item, `lavrar` grava o retrato e `_teto_do_dia` lê a última lavra e escreve a assinatura `C9` com sua `data`. `ponto/turnos.py:167,172,179,312,323` · `ponto/services/teto_na_lista.py:51,91,101` · `escala/services/cadastro_realidade.py:425` |
+| `dia` e `causa='l084_do_dia'` | O motor escreve o item e publica `ResultadoMes.dias_cadastro_x_realidade`. O espelho entrega esse resultado a `cxr_na_lista.medir`, que copia `causa` e projeta `dia` como `data`. `cxr_na_lista.lavrar` grava o retrato e `_cxr_do_motor` lê a última lavra e escreve `codigo`, `data` e `causa` na assinatura C12. `ponto/motor_calculo_v2.py:1733,2832` · `ponto/services/espelho.py:1320` · `ponto/services/cxr_na_lista.py:78,86,102,142,152` · `escala/services/cadastro_realidade.py:441,454` |
+| Assinaturas por colaborador | `lista` lê `causa`, `data` e `codigo` e atualiza a coleção em memória. A resolução de dono e a saída da lista consomem essa coleção. Tela, PDF e Vigia leem a saída. `escala/services/cadastro_realidade.py:1032,1052,1115` · `escala/views.py:525` · `chamados/services/vigia_fio.py:196` |
+| `janela_he_ativa` | A fixture alterna o campo em memória. A porta `atualizar_empresa` grava a configuração quando chamada pelo comando de cadastro. O motor e o espelho leem o campo. `ponto/tests/test_par_pelo_turno_c1v17.py:71` · `ponto/management/commands/aplicar_janela_he_total.py:101,119` · `colaboradores/services/estrutura.py:18` · `ponto/motor_calculo_v2.py:1504` · `ponto/services/espelho.py:400` |
+
+### Arquivos e verificação
+
+- **Arquivos tocados** — `ponto/turnos.py:172`, `escala/services/cadastro_realidade.py:454`, `ponto/tests/test_par_pelo_turno_c1v17.py:64`, `ponto/tests/test_par_pelo_turno.py:360`, `ponto/tests/test_col129_par_separado_pelo_teto.py:62` e `core/tests/test_medida_turno_do_par.py:108`.
+- **Sem banco** — 153 testes passaram com dublês de infraestrutura. A seleção incluiu os REDs acima, os controles de pareamento, C9, L-084 e saída posicional, o selo de leitores do motor e a catraca. `ponto/tests/par_pelo_turno_c1v6_verificacao.py:30,59` · `ponto/tests/test_saida_pela_posicao_entre_turnos.py:226` · `ponto/tests/test_s3_leitor_nao_chama_motor.py:218` · `core/tests/test_medida_turno_do_par.py:502`
+- **Para a pista [nao verificado]** — `ParPeloTurnoFinanceiroTest` e os módulos `test_cxr_tela_le_o_motor`, `test_col129_teto_vira_lista`, `test_revisar_par_relampago` e `test_classe_d_c5_por_dia`. A alimentação real das lavras em produção e a suíte integrada ficam **[nao verificado]**. A certificação cabe ao Code e ao opus verificador. `ponto/tests/test_par_pelo_turno.py:598` · `ponto/tests/test_cxr_tela_le_o_motor.py:47` · `ponto/tests/test_col129_teto_vira_lista.py:42` · `ponto/tests/test_revisar_par_relampago.py:36` · `escala/tests/test_classe_d_c5_por_dia.py:72` · `docs/LEIS.md:147`
 
 ## 29/11 11:26 · sessao 93856e7f7cf4 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
 
@@ -962,22 +994,4 @@ Retomar a **c2y pelo Codex**, depois da L097 conforme o aval 0950. Levar `d63a32
 
 c2x d63a32aec REPROVADO (L-111). c2y Codex após L097, com PAUSA-NA-BORDA. Faltam RED-CERTO, inteira, opus final, DIFF 11, pouso, reversão, apply, frota e HOM. PAR espera RAMO2-B + HERANÇA. relato_linhas.txt:14894,15265; BACKLOG.md:2159; aval 0950:1.
 
-## 29/11 10:14 · sessao 533dcdef3075 · - · - · origem=Ronald (tmux)
-
-**c2x `d63a32aec` é a última volta, com laudo REPROVADO por L-111.** O green3 registrou 796/796 testes, com três falhas esperadas. O `rc 0` do verificador indica que a execução terminou. (`wt_log.txt:1`, `relato_linhas.txt:14890`, `relato_linhas.txt:14894`, `r.md:1`)
-
-| Volta | Cura e veredito |
-|---|---|
-| c2t-a `cec6c7af4` | Restringiu o `<=` da pausa colada à entrada ao dia de jornada com cauda. Incluiu REDs do Plantão e do banco Comercial. (`wt_log.txt:7`, `app/ponto/tests/test_ramo2b_c2t_escopo.py:37`, `app/ponto/tests/test_ramo2b_c2t_motor.py:14`) |
-| c2t-b `1f9541e71` | Plantão parou no marco e o banco semanal Comercial passou a ler a base recortada. Opus reprovou catraca, `_lim_dia` e `_dia_j` fora do `!`, e cauda herdada pelo Intermitente. (`wt_log.txt:6`, `app/ponto/tests/test_ramo2b_c2t_motor.py:33`, `app/ponto/tests/test_ramo2b_c2t_motor.py:50`, `relato_linhas.txt:14723`) |
-| c2u `b4432cb58` | Alimentação e releitura passaram a compartilhar o gatilho de desconto do motor, a porta da exportação passou a ler o dia por `_dia_de` e entraram REDs de escopo. Laudo individual [nao verificado]. (`wt_log.txt:5`, `app/ponto/calculador/alimentacao.py:35`, `app/ponto/calculador/periodo.py:755`, `app/folha/porta_export.py:342`, `app/ponto/tests/test_ramo2b_c2u_escopo.py:31`) |
-| c2v `368363b16` | Voltou ao limite Comercial de 480 para a virada, restaurou pontualidade e comportamento do Intermitente e remapeou catraca. Itens 3/4/7 ficaram fora pelo aval LEIS-2711-1610. O recorte r7 rodou 8.131 testes, com duas falhas. O Partido ainda divergia do corpo da base, por `_s_he` e `_trabalhado_da_base_da_he`, e o Ruff acusou B023. (`wt_log.txt:4`, `relato_linhas.txt:14813`, `relato_linhas.txt:14832`, `relato_linhas.txt:14852`, `app/ponto/tests/test_ramo2b_c2v_borda.py:17`) |
-| c2w `570e13f24` | Curou B023 ligando `previsto` ao argumento default da lambda. O laudo identificou que só restaurar o Partido deixaria o desempacotamento incompatível com os cinco valores da janela. (`wt_log.txt:3`, `relato_linhas.txt:14859`, `app/ponto/tests/test_ramo2b_c2u_escopo.py:56`) |
-| c2x `d63a32aec` | Restaurou Partido e PartidoNoturno da base histórica `59600163c`, com SHA-256 conferidos contra o selo. A janela retorna quatro valores no padrão, cinco com opção explícita. 12x36 e Comercial pedem a opção. Plantão e Intermitente chegam pela mesma chamada, com a flag desativada. (`app/ponto/motor_calculo_v2.py:1919`, `app/ponto/motor_calculo_v2.py:1941`, `app/ponto/motor_calculo_v2.py:2987`, `app/ponto/motor_calculo_v2.py:3105`, `app/ponto/motor_calculo_v2.py:3132`, `app/ponto/motor_calculo_v2.py:3470`, `app/ponto/motor_calculo_v2.py:3775`, `app/ponto/motor_calculo_v2.py:3823`, `app/ponto/motor_calculo_v2.py:3841`, `app/ponto/tests/test_ramo2b_c2u_escopo.py:72`) |
-
-- **Bloqueio c2y.** A soma mensal direta do Partido deixou `_ganho_noturno_da_base_da_he` com chamada só de teste. O campo ainda recebe o cálculo da base. L-111 pede remoção e lápide no mesmo commit, com os testes que sustentam o órfão. Revisar também o contrato do escritor, que guarda três campos juntos, as chamadas de reset e crédito, e os testes de escritor único. (`app/ponto/motor_calculo_v2.py:246`, `app/ponto/motor_calculo_v2.py:293`, `app/ponto/motor_calculo_v2.py:1950`, `app/ponto/motor_calculo_v2.py:1978`, `app/ponto/motor_calculo_v2.py:2783`, `app/ponto/motor_calculo_v2.py:3382`, `app/ponto/tests/test_ramo2b_c2_base_da_he.py:387`, `app/ponto/tests/test_ramo2b_c2_base_da_he.py:402`, `app/ponto/tests/test_ramo2b_c2_base_da_he.py:671`, `app/docs/LEIS.md:137`)
-- **RED-CERTO.** O laudo provou a aridade contra c2w e os dois sentidos do mutante. A janela sem opção retornava cinco, a chamada com opção dava `TypeError` e o comportamento do Partido passava no antecessor. Ele mordeu quando a opção foi ignorada, com `(720,540,30)` → `(750,570,0)`. A prova formal para o novo SHA segue [nao verificado]. (`r.md:24`, `r.md:25`, `r.md:26`, `app/ponto/tests/test_ramo2b_c2x_janela.py:28`, `app/ponto/tests/test_ramo2b_c2x_janela.py:44`, `CLAUDE.md:28`, `CLAUDE.md:260`)
-- **Aceite.** Revisão do delta, mutante e censo, inteira do candidato, opus final, DIFF de frota comp 11 antecipado por ser motor, reversão antes do apply, exportadas intactas com hashes antes/depois, prova de frota no mesmo marco e homologação. O critério financeiro da fatia original só admite saída pós-marco de turno que cruza e espera +26,2 min no col1010 de 05/11. O aval 0950 inclui PAUSA-NA-BORDA-DO-PAR, cujo PRONTO pede contador de divergência medido na sombra, dois REDs e cura única das bordas. Produção [nao verificado]. (`CLAUDE.md:257`, `CLAUDE.md:448`, `app/docs/PROMPTS.md:3052`, `app/docs/BACKLOG.md:2159`, `app/docs/BACKLOG.md:2161`, `espurias_na_ordem_2911_0950.txt:1`)
-- **Leis.** Zero perguntas novas impedem abrir c2y. L-111 decide a remoção. O RELATO considera o banco Comercial pela base recortada decidido pela L-097, contestável, apesar do comentário antigo no motor. A questão histórica sobre o limiar bruto ou líquido de 6 h do Art. 71 segue como fila estrutural, com resposta posterior [nao verificado]. A herança de 6 h ficou fora pelo aval e continua visível no motor. (`app/docs/LEIS.md:137`, `app/docs/RELATO.md:127`, `app/docs/RELATO.md:163`, `app/ponto/motor_calculo_v2.py:2619`, `app/ponto/motor_calculo_v2.py:3586`, `relato_linhas.txt:14832`)
-
-_9154 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9155 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

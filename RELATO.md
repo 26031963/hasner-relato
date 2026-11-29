@@ -11060,6 +11060,12 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 11:33:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5f49767bee (2789 car., na trilha privada)
+
+**29/11 11:33:29 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:94294a36ab (197 car., na trilha privada)
+
+**29/11 11:33:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4fa23d1857 (309 car., na trilha privada)
+
 **29/11 11:10:37 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:128bfeb8cb (58 car., na trilha privada)
 
 **29/11 10:50:24 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:128bfeb8cb (58 car., na trilha privada)
@@ -16156,3 +16162,8 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 11:26 push do marco POUSO-AUSENCIA (5 commits) destacado em logs/PUSH/2911-1127/; nenhum commit na principal ate o rc.
 - 11:27 colhido FERIADO-L097-MOTOR c6/r.rc (11:25) rc=0: revogacao+FechamentoMensal+DiaPago+retrato numa transacao, dry-run projeta a revogacao (ContextVar lido por vigentes(), sem migration), trava do snapshot, calculado_em conservado; 0 clausula except (o casamento e erro.exception.__cause__); motor intocado; commit c3ac85ee1; recorte ponto+folha em c6/recorte/.
 - 11:28 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c1-246/r.rc (11:26) rc=0: cura na selecao do cartorio (cobranca de turno sem marcos so sai com dia forte + premissa morta + prova na ata do julgamento) e reconciliador; 0 except; commit d2eddeacd; recorte ponto+chamados (job 1129112744) e RED-CERTO mutante (cura revertida, FOTO f981b2bde, job 1129112745) na pista.
+- 11:33 colhido FERIADO-L097-MOTOR c6/recorte/r.rc (11:32) rc=1: Ran 6905 FAILED (failures=1, errors=6) -- os 3 REDs novos da c6 dao ERROR nas duas versoes (motor/oraculo) e o selo existente test_carimbo_acompanha_a_escrita::test_MORDE_update_em_modelo_com_auto_now_leva_o_carimbo_na_mao FALHA (o update parcial da c6 nao leva o carimbo na mao). Proxima: c7 construtor com o trecho do log, sem afrouxar o selo do carimbo.
+- 11:34 PUXADA FERIADO-L097-MOTOR c7 -> vaga Codex (construtor): os 3 REDs da c6 em ERROR e o selo do carimbo (update com auto_now leva o carimbo na mao, sem afrouxar), com o bloco de falhas anexo (c6/recorte/falhas.txt).
+- 11:34 superado FERIADO-L097-MOTOR c7/r.rc (11:34) rc=2: PORTAO (load5 8.36, push do marco na VM); renomeado .portao_1134, relanco com load5 < 6.
+- 11:35 colhido PAR-PELO-TURNO c1v18/r.rc (11:34) rc=0: C9 cru de volta no pareador; supressao so em cadastro_realidade.lista quando o C12 l084_do_dia do motor chega; HE desligada = C9 fica; 0 except; motor intocado; commit 4a3bbd08def0d913a0edaa5afb31d6f64af87837; recorte ponto+escala e ver1 (Codex verificador) disparados.
+- 11:37 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c1-246/recorte/r.rc (11:36) rc=1: Ran 11821 FAILED (failures=6, errors=4): os 4 REDs dao ERROR com e sem a cura (teste quebrado; mutante colhido 11:33 rc=1 em ERROR, nao conta como RED-CERTO) e 6 selos existentes vermelhos (o44 tranca no cartorio x2, chokepoint gate da premissa, carregador da juiza, porta declarada do insumo, gate le o fio). colhido c1-246/redcerto/mut.rc (11:33) rc=1. c2-1137 pronta, sai quando o load5 cair abaixo de 6 (portao).
