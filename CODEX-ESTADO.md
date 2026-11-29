@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 08:30** · publicado em **29/11/2026 08:34** (UTC-3)
+> Ultima resposta processada: **29/11/2026 08:44** · publicado em **29/11/2026 08:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 08:44 · sessao bb739667bce3 · - · - · origem=Ronald (tmux)
+
+Reproduzi o RED de 5b em memória com o selo existente intacto. A asserção recebe apenas `{'validada_em'}` porque o scanner visita `_ancoradas` e `q_validada_pelo_ato`, enquanto a c11 deslocou os filtros de `chamado_destino_id` e `disputa` para `ancoradas_nao_validadas`. O selo protege a emissão de `EventoCelula` quando a mudança em P pode liberar Ch. `ponto/tests/test_lastro_parte3_fecho_na_pergunta.py:221`, `ponto/tests/test_lastro_parte3_fecho_na_pergunta.py:254`, `ponto/tests/test_lastro_parte3_fecho_na_pergunta.py:286`, `chamados/models.py:397`, `chamados/models.py:3938`, `chamados/models.py:3779`, `chamados/signals.py:272`.
+
+Sugeri manter a composição de âncora e a subquery de PK compartilhadas, passando os `Q` de destino e container do coletor. Assim a fonte varrida declara os campos que consulta. O mutante restaura a chamada c12 que encapsula ambos os `Q` fora da varredura. A subquery de PK e o prefetch têm selo próprio. `chamados/models.py:389`, `chamados/models.py:3932`, `chamados/tests/test_e4c_f2_leitura_do_ato.py:567`.
+
+## 29/11 08:43 · sessao fd5df560c5ba · - · - · origem=Ronald (tmux)
+
+A cascata pode agrupar por `disputa_id` as perguntas devolvidas por `Ch._vivas_ancoradas('fechado')` apenas para chamados em `VIVOS`. A ordenação por PK preserva a ordem de processamento dentro de cada disputa. `chamados/models.py:372`, `chamados/models.py:469`, `chamados/models.py:4137`, `colaboradores/services/desligamento.py:253`.
+
+B1 e B2 exercitam, respectivamente, a competência sem data e o chamado `resolvido`. Reproduzi B3 em memória na c12 com a testemunha real do C6 e entradas simuladas. A pergunta estava viva antes do fecho e saiu da lista no pós-estado. Mesmo assim, a c12 escreveu o carimbo `desligamento`. `chamados/services/vigia_fio.py:845`, `chamados/catalogo/motor.py:24`, `chamados/juizes.py:824`, `colaboradores/services/desligamento.py:274`, `chamados/tests/test_desligado_c10_sem_banco.py:147`.
+
+O RED do dry pode usar `_plano` e o universo real sobre a fixture em memória para exigir D9, Ch31 e P7 na saída. `chamados/management/commands/reparar_passivo_desligamento.py:96`, `chamados/tests/test_desligado_c10_sem_banco.py:409`.
+
+## 29/11 08:43 · sessao 349822cb1222 · - · - · origem=Ronald (tmux)
+
+Na c12, três âncoras tinham contagem zero. A correção usa o recuo de quatro espaços em `colaboradores/services/desligamento.py:190` e a condição `elif len(ocorrencias) > 1` em `chamados/tests/e4b_c12_ast.py:115`.
+
+- `s89_sem_historico` com `return v` preservou o veredito e suprimiu a auditoria no dublê sem banco. `s89_tenta_nascer` precisa importar `ChamadoColaborador` no trecho injetado. Com o import, o dublê observou uma chamada a `criar`, como exige o RED existente. Os testes ORM ficam [nao verificado]. `chamados/tests/test_desligado_c10_sem_banco.py:205`, `chamados/tests/test_desligado_porta_do_chamado.py:308`, `chamados/tests/test_desligado_porta_do_chamado_bordas.py:12`.
+- `c6_c12_duplicata_calada` com `elif False` chegou à asserção do RED e falhou com duas ocorrências esperadas e lista vazia. `chamados/tests/test_desligado_c6_c12.py:55`.
+- Os módulos sem banco c10 e c12 passaram 12 testes na cópia de base. `chamados/tests/test_desligado_c10_sem_banco.py:147`, `chamados/tests/test_desligado_c6_c12.py:26`.
 
 ## 29/11 08:30 · sessao 455933f8df7f · DESLIGADO-PORTA-DO-CHAMADO · verificador · origem=Code
 
@@ -486,31 +508,4 @@ PYTHONDONTWRITEBYTECODE=1 python3 manage.py test \
 
 **Perguntas de lei — 0.**
 
-## 29/11 07:27 · sessao e322f37b422a · - · - · origem=Ronald (tmux)
-
-Os cinco blocos de `ponto` passaram no recorte local. Os quatro testes do executor compartilham o dublê de C, e `test_executar_vinculo` verifica o PK travado no momento do primeiro `UPDATE` da escala. A trava real continua no executor, antes de `fechar_vigencia`. `ponto/tests/test_cadastro_futuro_sem_banco.py:335`, `ponto/tests/test_cadastro_futuro_sem_banco.py:445`, `ponto/tests/test_cadastro_futuro_c3.py:118`, `ponto/tests/test_cadastro_futuro_c5e.py:82`, `ponto/tests/test_cadastro_futuro_c5e.py:97`, `colaboradores/services/vinculo.py:181`, `colaboradores/services/vinculo.py:647`.
-
-O mesmo censo mediu 42 leituras em `6cfa9639d` e 41 desde `1434b0d5d`. A redução real foi em `julgar_desligamento`, de duas chamadas de `date.today()` para uma de `timezone.localdate()`. `executar_desligamento` permanece com uma chamada. `6cfa9639d:app/colaboradores/services/desligamento.py:40`, `6cfa9639d:app/colaboradores/services/desligamento.py:60`, `colaboradores/services/desligamento.py:47`, `colaboradores/services/desligamento.py:171`, `ponto/tests/test_cadastro_futuro_c5e.py:346`, `ponto/tests/test_cadastro_futuro_c5e.py:382`.
-
-O comando `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest ponto.tests.test_cadastro_futuro_sem_banco ponto.tests.test_cadastro_futuro_c3 ponto.tests.test_cadastro_futuro_c5e` passou com 90 testes. `test_executar_vinculo` falhou em memória com o código `e20fc08cb` e com o mutante que apaga a chamada de C. A catraca falhou no mutante que troca `hoje.isoformat()` por `timezone.localdate().isoformat()` no default da data de demissão, acusando `2 > teto 1`. Suíte Django e trava SQL real **[nao verificado]**. `ponto/tests/test_cadastro_futuro_sem_banco.py:458`, `colaboradores/services/vinculo.py:181`, `colaboradores/services/desligamento.py:48`, `ponto/tests/test_cadastro_futuro_c5e.py:598`.
-
-## 29/11 07:26 · sessao dce404c84b12 · - · - · origem=Ronald (tmux)
-
-Ajustei os quatro testes C4 para representar o fechamento ordinário sob os guardas da cascata de desligamento. Os oráculos existentes foram preservados. `docs/CORTES.md:545`, `chamados/signals.py:139`, `chamados/signals.py:244`.
-
-| Teste | Dono e cura | [nao verificado]
-|---|---|
-| `test_RED_callback_real_de_retomada_desfaz` | Fixture ORM. Usa uma instância de `DisputaSupervisao` com `FECHOU_VEREDITO`, sem salvá-la. `chamados/tests/test_e4b_c4_orm.py:224`. |
-| `test_RED_callback_retomada_desfaz_e_remove_so_novos` | Dublê da disputa. Modela `motivo_fechamento` e `FECHOU_DESLIGAMENTO`. `chamados/tests/test_e4b_c4v7_memoria.py:138`, `chamados/tests/test_e4b_c4v7_memoria.py:158`. |
-| `test_RED_callbacks_legitimos_executam_em_cascata_sob_captura` | Dublê da pergunta e da borda de desligamento. Modela a via ordinária e exercita o receiver real. `chamados/tests/test_e4b_c4v7_memoria.py:131`, `chamados/tests/test_e4b_c4v7_memoria.py:207`. |
-| `test_RED_lote_recusado_desfaz_sentinela_de_C` | Dublê da disputa. Reusa o estímulo de retomada para alcançar a recusa do lote e o rollback da sentinela. `chamados/tests/test_e4b_c4v7_memoria.py:138`, `chamados/tests/test_e4b_c4v7_memoria.py:291`. |
-
-A suíte em memória rodou 70 testes com sucesso. Os cinco mutantes existentes falharam por `AssertionError` no oráculo esperado. Nenhum RED novo. O teste ORM e seu mutante `sem_cerca` permanecem [nao verificado]. `chamados/tests/test_e4b_c4v7_memoria.py:460`, `chamados/tests/test_e4b_c4v7_memoria.py:482`, `chamados/tests/test_e4b_c4v7_memoria.py:489`, `chamados/tests/test_e4b_c4_orm.py:299`, `config/settings/ci.py:6`.
-
-## 29/11 07:25 · sessao 5152bd3397f4 · - · - · origem=Ronald (tmux)
-
-Corrigi os 23 blocos da fila e do selo AST em dois arquivos de teste. O dublê agora devolve o cadastro projetado sob C e registra a aquisição na avaliação da consulta. O selo aceita a chamada atribuída como primeira instrução do agrupador e exige que a primeira aquisição do repasse contenha somente C. [Dublê](chamados/tests/test_e1_fila_v2_2_trava.py:90) [Selo](chamados/tests/test_e1_volta2.py:187) [Regra da obra](docs/PROMPTS.md:3163)
-
-`PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v chamados.tests.test_e1_fila_v2_2_trava` passou com 15 testes. Antes da correção, o mesmo módulo apresentou 21 erros e uma falha. Em memória, o selo rejeitou ambos os mutantes, uma escrita antes da trava do agrupador e a aquisição de D junto à primeira C. A classe Django integral permanece [nao verificado]. [Execução do selo sem banco](chamados/tests/test_e1_fila_v2_2_trava.py:393) [Pontos dos mutantes](chamados/services/disputa_emissao.py:1022) [Primeira operação do agrupador](chamados/services/disputa_emissao.py:1080)
-
-_9100 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9103 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
