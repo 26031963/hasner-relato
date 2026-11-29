@@ -1,3 +1,5 @@
+PAREI: censo-RAIZ-DA-DISPUTA-17-SEM-PORTA | espera Codex
+
 PAREI: censo-RAZAO-DA-SOBRA | espera Codex
 
 PAREI: ! DESLIGADO-PORTA-DO-CHAMADO B3 -- aval B3-DESLIGADO-C18-2911-1212 diz rearmado, mas a trilha logs/sessao/disjuntor.log nao tem REARMA da obra e logs/sessao/disjuntor_estado.json segue disparado=true desde 09:48:45 (reprovado aa81b037b7485140d); o merge do main 595cb42aa na copia (c18) foi RECUSADO de novo as 12:12 (commit_msg rc 3), desfeito, wt limpa em ca84a4590 | espera Ronald: rodar o rearme do B3 no terminal dele (o rearme so vale com a linha REARMA na trilha); depois: c18, inteira na pista 2, pouso com deploy COM migrate (chamados 0059) e smoke.
@@ -11065,6 +11067,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 12:23:16 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:ab76b85240 (54 car., na trilha privada)
+
 **29/11 12:10:33 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:114c6663fa (40 car., na trilha privada)
 
 **29/11 12:10:14 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:114c6663fa (40 car., na trilha privada)
@@ -16233,3 +16237,8 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 12:12 colhido RAZAO-DA-SOBRA c1 (12:10 mtime) rc=2 PRE_CHECK superado: o brief vivo reds1 nao tinha DECISOES; brief_c1.md com CENSO (dossie 2911 sec.2) e escopo SO REDs em teste novo (a cura cruza PAR e DESLIGADO, dossie sec.7); CENSO fechado; relancada.
 - 12:13 colhido PAR-PELO-TURNO c1v19/recorte (12:11 mtime) rc=1: FAILED failures=6 errors=1 (Ran 8626, job 1129120215_f5468190) -- 6 FAIL em ponto.tests.test_par_pelo_turno_c1v17 (07h->01h C9, 4b, col129), 1 ERROR core crons_duracao, 1 FAIL selo_performance calendario. Triagem pela linha do aval VAGAS-OCIOSAS: dono por falha vai ao construtor (RED esperado x vermelho real x carga). PUXADA PAR-PELO-TURNO c1v20 -> vaga 3.
 - 12:13 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c3-1158/ver1 (12:10 mtime) rc=0: BLOQUEIA (adesao consultada duas vezes no mesmo ato: cartorio.py:997,1049,1055,1314; catraca de linhas exatas falha na copia). c4 espera vaga (3/3 ocupadas: RAZAO c1, L097 c8, PAR c1v20); o mutante da c3 sai, superado pela c4.
+- 12:19 DESPACHO AUSENCIA-3H-2911-1215: (1) WRAPPER-2 c7c -> o agente opus em curso (a6957a0) recebeu a ordem: o ver6 abre com logs/CODEX-FAZ-TUDO-WRAPPER-2/modelo_de_ameaca.txt (copiado do scratchpad, que e temporario) e o achado fora do modelo vai a FILA ISOLAMENTO-DO-CODEX-PELO-SO. (2) Vagas Codex 3/3 ocupadas, na ordem da fila: RAZAO c1, L097 c8, PAR c1v20; OS6 c4 com brief e censo prontos, sai na 1a vaga livre. DESLIGADO parada em B3, frase pronta no topo. Pista 2: nenhuma arvore pronta para suite agora (as obras com suite pendente estao em construcao ou ja rodam na pista3); a 1a suite que nascer vai a ela. (3) Proibicoes registradas.
+- 12:21 colhido FERIADO-L097-MOTOR c8 (12:20 mtime) rc=0: calculado_em = lote completo, relavrado_em no detalhe, selo distingue copia/hora nova; commit d4617ee48 na copia (0 except). Inteira c8 na PISTA 2 (job 1129122121_d4617ee4, pedido direto: aval AUSENCIA-3H item 2, pista 2 ociosa) + pre-verificador c8/ver1.
+- 12:22 colhido PAR-PELO-TURNO c1v20 (12:20 mtime) rc=0: 5 REDs da c1v17 em expectedFailure com pre-requisito RAMO2-B/HERANCA (assercoes intactas); calendario 56x55 e ERROR CRON-15 (marca expirada 27/11) sem toque -- o --only core da medicao (a) no main 7c6644b2 deu verde, entao a hipotese e base velha da copia, que o ver1 apura. Commit c1v20 724f6fbaabef45709403d02042d10f68ab8d6c43; recorte ponto escala core (pista3) + ver1. Vaga Codex livre: sem obra com brief pronto (DESLIGADO em B3, C7 em lei, RAIZ/DIA pela PAR, RAMO2-B pela L097).
+- 12:23 PUXADA RAIZ-DA-DISPUTA-17-SEM-PORTA c1 -> vaga Codex livre (aval AUSENCIA-3H item 2): SO REDs em teste novo (dossie DOSSIE-1030 sec.4); a cura espera o pouso da PAR e chamados/models.py livre (DESLIGADO B3, C7 lei). brief_c1.md com CENSO fechado; copia nova do main 595cb42aa.
+- 12:23 superado RAIZ-DA-DISPUTA-17-SEM-PORTA c1 rc 2 (12:23 mtime) PRE_CHECK: nome da wt fora da forma wt-codex-<obra>-NNNNNN; wt vazia removida, recriada /home/ronald/wt-codex-raiz-da-disputa-17-sem-porta-122356, relancada.
