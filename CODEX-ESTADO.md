@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 02:25** · publicado em **29/11/2026 02:27** (UTC-3)
+> Ultima resposta processada: **29/11/2026 02:31** · publicado em **29/11/2026 02:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 02:31 · sessao 15f54ade22c2 · C7-TELA-ADMIN-ENCERRA · construtor · origem=Code
+
+No fecho por pergunta, `fechada_em` passou a guardar `relogio_do_fecho`, lido uma vez sob a trava. C6, `SILENCIO.ato_em` e a releitura C7 usam o mesmo `instante_efetivo`, que pode subir até o ato compensador. Assim, A pode fechar às 12:00 com silêncio efetivo às 12:02, e B, fechada às 12:01, é a escolhida para reabrir. `chamados/models.py:2239,2263,2207,2289,2312,2315` · `chamados/services/fio.py:160,350` · `chamados/services/acoes_disputa.py:296`
+
+### Cura × RED × mutante
+
+| Regra | RED | Mutante e motivo da falha |
+|---|---|---|
+| Ordenar pelo relógio do fecho | Duas disputas do mesmo chamado. A tem `RECUSA` às 12:02. O teste exige que o cartão nomeie B e que o POST reabra B. `chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:197,222,227,234` | Gravar `instante_efetivo` em `fechada_em` faz A ficar com 12:02. A base e o mutante elegeram e reabriram A na sonda. `chamados/models.py:2315` · `chamados/services/fio.py:171` · `chamados/services/acoes_disputa.py:296` |
+| Reusar a leitura sob a trava na virada | O teste move o relógio ao adquirir a trava e novamente no carimbo. C6, C7, silêncio e `fechada_em` devem refletir a leitura da trava nesse cenário. `chamados/tests/test_c7_tela_admin_encerra.py:635,645,651,663,667,669` | Gravar um novo `_tz.now()` no save desloca `fechada_em` para depois da virada. Ler antes da trava deixa o horário um minuto cedo. Omitir `quando` atrasa o silêncio, e antecipar o callback usa o carimbo anterior. `chamados/models.py:2263,2289,2315,3515,3707,3713` |
+| Preservar a `RECUSA` adiantada da c5 | A `RECUSA` das 12:01 deve dar lugar a `silencio_decidido`. `chamados/tests/test_c7_tela_admin_encerra.py:710,728,733` | Filtrar só `REABERTURA` deixa `RECUSA` por último e a tarefa volta a pedir `responder`. `chamados/models.py:4868` · `chamados/services/tarefa_do_dia.py:170,183` |
+| Preservar a `REABERTURA` adiantada | Os testes exigem o silêncio no maior instante entre a trava e a reabertura. `chamados/tests/test_c7_tela_admin_encerra.py:698,704` | Suprimir o piso deixa o silêncio antes da reabertura adiantada. Ler antes da trava perde o instante posterior da trava. `chamados/models.py:2263,4870,4878` |
+| Preservar a chave do reenvio | Persiste a seleção inteira, relê a chave na instância antiga e limpa a chave em ambas as reaberturas. `chamados/tests/test_c7_tela_admin_encerra.py:468,537,564,571` | Gravar só as carimbadas troca `[A, B]` por `[B]`. Omitir a chave do `refresh` deixa a instância antiga sem a seleção. Omiti-la do `save` de uma reabertura conserva a seleção anterior. `chamados/models.py:2247,2319,2548,2573` |
+
+A sonda em memória exercitou o fecho, o seletor e a ação de reabertura com dublês de persistência, trava e C6. Também conferi a compilação dos três arquivos e executei sete verificações estáticas sem banco. Suite Django com ORM, HTML renderizado, contenção real e incidência em produção **[nao verificado]**. A certificação fica com Code e Opus. `chamados/models.py:2263,2315` · `chamados/tests/test_c7_tela_admin_encerra.py:764` · `chamados/tests/test_selo_resolucao_um_escritor.py:152`
+
+### `fechada_em`
+
+- **Escrita.** `DisputaSupervisao.fechar` grava o horário. `reabrir_admin` e `reabrir_sistema` gravam `None`. `chamados/models.py:2315,2322,2542,2568`
+- **Leitura.** O seletor compartilhado pelo cartão e pelo POST ordena por horário e, no empate, pelo maior PK. A mensagem do fecho, a recusa de novo fecho e o modal exibem a data. A propriedade `aberta`, a fila do app e os signals consultam a nulidade. `chamados/services/fio.py:160,350` · `chamados/services/acoes_disputa.py:296` · `chamados/views_disputa_admin.py:84` · `templates/chamados/partials/modal_fio.html:407` · `chamados/models.py:2019,2167` · `chamados/services/pergunta_no_app.py:88` · `chamados/signals.py:29,131,155`
+
+### Fila
+
+- `ATOS_QUE_COMPENSAM` inclui `DEVOLUCAO`, que preserva a resposta e devolve ao admin para validar. `chamados/models.py:4513` · `chamados/services/validacao.py:249,265` · `chamados/services/tarefa_do_dia.py:172`
+- `ABSORCAO` rejeitada pode exigir resposta do colaborador. A porta de rejeição tenta reabrir as perguntas recuperáveis. `chamados/services/tarefa_do_dia.py:185` · `chamados/services/materializacao.py:1287,1293`
+- O modo integral mantém leituras independentes para o carimbo e para o fecho. A cascata de desligamento usa esse modo. `chamados/models.py:2289,2315,3515` · `colaboradores/services/desligamento.py:167`
 
 ## 29/11 02:25 · sessao 1137efa446df · E4D-CONTRATO-ROTA-B · verificador · origem=Code
 
@@ -1132,13 +1159,4 @@ A sintaxe dos cinco arquivos Python, o `git diff --check` e a comparação byte 
 - **Execução do worker `fdbc1f782` inteiro.** O teste de HTML primeiro reproduz sua interface na fronteira dos GETs e usa o classificador e a frase reais. Os templates históricos entram pelo loader em memória. O cruzamento com o processo histórico inteiro fica [nao verificado]. [Fronteira do worker legado](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:53)
 - **Auditoria de commits e mudanças de produção da fila do postmortem.** O c5 pediu testes dos itens **(c)**. Prazo de retirada da compatibilidade, delegação de métodos ORM e texto do explicador ficam fora desse recorte. A medição do total de consultas do modal fica [nao verificado]. [Compatibilidade](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/templatetags/chamados_tags.py:147), [Delegação](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/services/apresentacao_resposta.py:14), [Explicador](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/services/explicador.py:107) [nao verificado]
 
-## 29/11 01:06 · sessao 545021738eba · - · - · origem=Ronald (tmux)
-
-Implementei os dois REDs de deploy em `chamados/tests/test_e4d_contrato_rota_b_deploy.py:129` e `:136`. Os GETs conferem a resposta atual, a frase, o botão e o formulário da própria pergunta. O controle legado usa os templates de `fdbc1f782`, e o segundo cruzamento também usa os de `5bf72df5d`. A conferência dos quatro blobs passou. `chamados/tests/test_e4d_contrato_rota_b_deploy.py:28–50,96–142`
-
-- **HTML primeiro.** Pai `5bf72df5dd0a874b9483d9b2b09e1e32f42bd419`. Em cada template, remover `|default:perg` elimina o bloco da resposta e remover `|default:lr` elimina os controles específicos. No modal, trocar `Validar assim mesmo` por `Perguntar assim mesmo` quebra a asserção do atributo. `templates/chamados/partials/_pergunta_card.html:23,56`, `templates/chamados/partials/modal_fio.html:160,284,298`
-- **Python primeiro.** Mesmo pai, mantendo HTML `fdbc1f782`. Apagar `impl` ou `fr` da raiz, em rodadas separadas, tira o formulário de confirmação ou a frase e o botão específico. `chamados/templatetags/chamados_tags.py:166–167`
-
-O primeiro cruzamento reproduz o contrato do worker histórico na fronteira dos GETs com o classificador real. A execução do worker histórico inteiro, dos GETs, dos REDs nos pais e dos mutantes fica [nao verificado]. `chamados/tests/test_e4d_contrato_rota_b_deploy.py:53–87`
-
-_9068 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9069 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
