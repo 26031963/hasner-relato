@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 29/11/2026 00:34:46.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (9.2 MB). Acoes na janela: **281**.
+**Medido em 29/11/2026 00:41:33.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (9.2 MB). Acoes na janela: **282**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 00:37:47 | Bash | Espera unica durante o push | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
 | 00:32:42 | Bash | Espera unica durante o push | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
 | 00:27:37 | Bash | Espera unica durante o push | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
 | 00:27:33 | Bash | Registrar aval WRAPPER-2 | `cd /home/ronald/saas-hasner; cat > logs/AVAIS-1515/contrato_wrapper_2_2911_0025.txt <<'EOF' aval Ronald CONTRATO-WRAPPER-2-2911-0025 (contrato unico da obra CODEX-FAZ-TUDO-WRAPPER-2; substitui inteiro o item (3) do ORDEM-POS-FDS-FERIADO-2911-0005): entra quando a FERIADO pousar, opus construtor pela excecao do 0005, CLAUDE.md alinhado no mesmo commit. Objetivo: Codex construtor escreve na copia o  ...` |
