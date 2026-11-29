@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 01:00** · publicado em **29/11/2026 01:01** (UTC-3)
+> Ultima resposta processada: **29/11/2026 01:06** · publicado em **29/11/2026 01:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 01:06 · sessao 545021738eba · - · - · origem=Ronald (tmux)
+
+Implementei os dois REDs de deploy em `chamados/tests/test_e4d_contrato_rota_b_deploy.py:129` e `:136`. Os GETs conferem a resposta atual, a frase, o botão e o formulário da própria pergunta. O controle legado usa os templates de `fdbc1f782`, e o segundo cruzamento também usa os de `5bf72df5d`. A conferência dos quatro blobs passou. `chamados/tests/test_e4d_contrato_rota_b_deploy.py:28–50,96–142`
+
+- **HTML primeiro.** Pai `5bf72df5dd0a874b9483d9b2b09e1e32f42bd419`. Em cada template, remover `|default:perg` elimina o bloco da resposta e remover `|default:lr` elimina os controles específicos. No modal, trocar `Validar assim mesmo` por `Perguntar assim mesmo` quebra a asserção do atributo. `templates/chamados/partials/_pergunta_card.html:23,56`, `templates/chamados/partials/modal_fio.html:160,284,298`
+- **Python primeiro.** Mesmo pai, mantendo HTML `fdbc1f782`. Apagar `impl` ou `fr` da raiz, em rodadas separadas, tira o formulário de confirmação ou a frase e o botão específico. `chamados/templatetags/chamados_tags.py:166–167`
+
+O primeiro cruzamento reproduz o contrato do worker histórico na fronteira dos GETs com o classificador real. A execução do worker histórico inteiro, dos GETs, dos REDs nos pais e dos mutantes fica [nao verificado]. `chamados/tests/test_e4d_contrato_rota_b_deploy.py:53–87`
+
+## 29/11 01:04 · sessao 28eafd081fc8 · - · - · origem=Ronald (tmux)
+
+Implementei o RED de contexto HTMX em `chamados/tests/test_guard_s116_detalhe_local.py:99`, com POST real, toast de recusa, prefetch de decisões, adaptador e os dois resultados do juiz de pontualidade com a data congelada.
+
+| Pai | Falha esperada |
+|---|---|
+| `fdbc1f7829d4d7e94628eba257472829f5b829d4` | O contexto omite a variável exigida pelo filtro do HTML e o prefetch de decisões. `fdbc1f782:app/chamados/views.py:397–406`, `fdbc1f782:app/templates/chamados/partials/_pergunta_card.html:43`. |
+| `5bf72df5dd0a874b9483d9b2b09e1e32f42bd419` | O contexto não anexa o adaptador e chama o juiz sem `data=`. `5bf72df5d:app/chamados/views.py:398–411`. |
+
+Mutantes propostos em `chamados/views.py`:
+
+- L404: remover `.prefetch_related('decisoes')`. Falha na inspeção do prefetch. `chamados/tests/test_guard_s116_detalhe_local.py:117–119`.
+- L407: apagar `_p.resposta_vigente = RespostaParaTela(_p)`. Falha na inspeção do adaptador. `chamados/tests/test_guard_s116_detalhe_local.py:120`.
+- L412–413: substituir `SimpleLazyObject(...)` por `False`. Falha no botão da rodada `True` e na chamada esperada do juiz. `chamados/tests/test_guard_s116_detalhe_local.py:125–129`.
+
+Sintaxe e `git diff --check` passaram. Suite, RED nos pais e execução de mutantes [nao verificado]. [nao verificado]
+
+## 29/11 01:04 · sessao f7afdd2c0424 · - · - · origem=Ronald (tmux)
+
+Recibo implementado em `api/tests/test_responder_valor.py::ResponderEscolhaValorTest::test_recibo_da_api_traz_instante_do_ato_desta_resposta`. O POST confere o carimbo de `CONFIRMA`, a preservação de `ANTES` e os retornos do serviço sem recibo e na recusa. `api/tests/test_responder_valor.py:59–98`.
+
+| Pai | RED esperado | Mutantes |
+|---|---|---|
+| `fdbc1f7829d4d7e94628eba257472829f5b829d4` | A API serializa o carimbo `09:05Z` alterado na instância. O teste exige `09:00Z`. `fdbc1f782:app/api/views.py:2663`, `api/tests/test_responder_valor.py:66–82`. | `resultado.isoformat()` → `p.respondida_em.isoformat()` retorna `09:05Z`. `atos[-1].ato_em` → `atos[0].ato_em` retorna `08:10Z`. `return (True, instante_resposta)` → `return (True, None)` faz a API tentar `None.isoformat()`. `api/views.py:2664`, `chamados/services/disputa_emissao.py:1572,1619`. |
+
+Sintaxe e `git diff --check` passaram. Execução Django, RED no pai e morte dos mutantes [nao verificado].
 
 ## 29/11 01:00 · sessao b1d36a9533fd · FERIADO-SEM-LIMITE-DO-SUPRIMIDO · verificador · origem=Code
 
@@ -805,96 +841,4 @@ A autópsia chama o mensal diretamente e consome o mesmo mapa. Chamadores extern
 
 Os três arquivos da cópia correspondem aos blobs finais do patch fornecido e compilaram em memória. O intervalo Git `466836f52..HEAD`, a execução integral dos comandos, a suíte e os efeitos em produção ficam **[nao verificado]**.
 
-## 28/11 22:19 · sessao 3db7d9bd6a56 · FERIADO-SEM-LIMITE-DO-SUPRIMIDO · construtor · origem=Code
-
-O diff altera três comandos. O `celula_veredito_velho` invalida o comparativo quando há vetos. Os dois comandos financeiros passam a exibir os vetos no ensaio. Os três recusam caminhos reais iguais para `--json` e `--antes` no início do `handle`. [celula_veredito_velho.py:59](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/celula_veredito_velho.py:59) · [aplicar_09_corte_b.py:175](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/aplicar_09_corte_b.py:175) · [diff_reclassificar_partido.py:60](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/diff_reclassificar_partido.py:60)
-
-**Pendente:** a discriminação dos motivos canônicos por PK. A frota devolve apenas PKs e a trilha limita os motivos individuais a 200 por chamada. A saída usa o motivo comum confirmado pelo retorno, `guarda do recálculo`. [fechamento.py:510](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/services/fechamento.py:510) · [fechamento.py:1400](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/services/fechamento.py:1400)
-
-### Diff e novas saídas
-
-| Comando | Saída com vetos |
-|---|---|
-| `celula_veredito_velho` | Imprime quantidade, PKs ordenados e `Comparativo de dinheiro/TXT INVALIDO.`. Suprime as tabelas de dinheiro/TXT e a linha `(nenhum campo move)`. Se pedido, grava `comparativo: "INVALIDO"` e `barrados` com `pk` e `motivo` no JSON antes de lançar `CommandError`, inclusive no ensaio. [Saída e relatório:201](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/celula_veredito_velho.py:201) |
-| `aplicar_09_corte_b` | No ensaio, imprime `Recálculo barrado pela guarda para N colaborador(es). PKs: [...]` e segue com o DIFF. Com `--aplicar`, lança `CommandError` dentro da transação. Acrescentei `--json` ao CLI para que a validação de caminhos alcance o corte B. O relatório opcional contém `por_colab`, `entram`, `saem` e `barrados`. [Vetos:213](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/aplicar_09_corte_b.py:213) · [Relatório:355](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/aplicar_09_corte_b.py:355) |
-| `diff_reclassificar_partido` | No ensaio, imprime o mesmo aviso com a união dos PKs da autópsia e da frota e segue com o DIFF. Com `--aplicar`, lança `CommandError` dentro da transação. [Autópsia:174](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/diff_reclassificar_partido.py:174) · [Frota e saída:225](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/diff_reclassificar_partido.py:225) |
-
-O patch integral está no diff local, visível com `git diff --no-ext-diff -- ponto/management/commands`. Conferi a sintaxe dos três arquivos em memória e `git diff --check`. Suite, execução dos comandos e produção **[nao verificado]**. [nao verificado]
-
-**Quem lê `--json`?** Leitor automatizado ou consumidor operacional dos relatórios **[nao verificado]**. O leitor identificado, `desvio_o68b --snapshot`, consome a foto de `--antes` do corte B. [desvio_o68b.py:148](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/desvio_o68b.py:148)
-
-### REDs e mutantes para o Opus
-
-1. **Veto torna o comparativo inválido.** Forçar dois PKs vetados com o gravado igual ao antes. Exigir rollback, aviso com ambos os PKs, `INVALIDO` em stdout, JSON gravado quando solicitado e `CommandError`. Exigir ausência de `(nenhum campo move)` e do resumo de TXT. Cobrir também sem `--json` e usar retorno vazio como controle. **Mutantes:** descartar o retorno, publicar o comparativo parcial ou lançar o erro antes de gravar o JSON. [celula_veredito_velho.py:160](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/celula_veredito_velho.py:160) · [Saída:201](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/celula_veredito_velho.py:201)
-2. **O ensaio financeiro expõe todos os vetos.** Injetar vetos no corte B e, no `diff`, usar PKs sobrepostos entre autópsia e frota. Exigir contagem única, lista ordenada, motivo e continuação do DIFF. Com `--aplicar`, exigir erro e rollback. **Mutantes:** restringir o aviso a `--aplicar`, perder a autópsia ou contar o mesmo PK duas vezes. [Corte B:213](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/aplicar_09_corte_b.py:213) · [Reclassificação:174](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/diff_reclassificar_partido.py:174)
-3. **Falha técnica interrompe o ensaio.** Injetar falha após uma escrita transacional em cada uma das quatro chamadas de recálculo, incluindo a autópsia. Exigir propagação, rollback e ausência de DIFF final. **Mutante:** omitir `propagar_falha=True` ou voltar a condicioná-lo a `--aplicar` em qualquer chamada. [Celular:160](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/celula_veredito_velho.py:160) · [Corte B:213](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/aplicar_09_corte_b.py:213) · [Autópsia:178](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/diff_reclassificar_partido.py:178) · [Frota:225](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/diff_reclassificar_partido.py:225)
-4. **O mesmo destino é recusado antes da escrita.** Nos três comandos e nos dois modos, cobrir caminho literal, relativo com `..` e alias por symlink. Exigir `CommandError`, arquivo sentinela intacto e nenhuma chamada de escrita. Usar caminhos distintos como controle. **Mutantes:** comparar strings ou `abspath`, validar após abrir a foto ou validar apenas no apply. [Celular:59](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/celula_veredito_velho.py:59) · [Corte B:175](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/aplicar_09_corte_b.py:175) · [Reclassificação:60](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/diff_reclassificar_partido.py:60)
-
-## 28/11 22:09 · sessao e9d2fd3871fa · FDS-FERIAS-COM-BATIDA-PORTA · verificador · origem=Code
-
-**BLOQUEIA — a c11 cumpre o aval da porta por `(colab, dia)`, mas o teste existente de col327 falha.** A fixture põe `PARCIAL_SEM_PERIODO` só na célula da carga. A c11 lê o protesto do dia publicado pelo export. Reproduzi em memória, com dublês nas fronteiras do Django: sai **Validar no fio**, e o teste espera o painel da ausência `95515`. Com o protesto no dia publicado, sai **Conferir ausência**. O teste precisa atualizar a fixture e a expectativa para a lista filtrada. `app/folha/tests/test_retrato_porta_pelo_motivo.py:62–63,110–117,150–159` · `app/folha/portas_retencao.py:33–51,162–165` · `app/folha/retrato_folha.py:1055–1088`.
-
-### Porta, lista e Retratos gravados
-
-- **SEM ACHADO — aval literal.** `PARCIAL_SEM_PERIODO` usa o protesto publicado em `espelho_indefinida`. `FATO_EM_AUSENCIA` usa o motivo publicado `espelho_fato_em_ausencia`. Ambos projetam `(colab.pk, dia['data'])` para a rota existente `ponto:lista_ausencias`, que renderiza `ponto/ausencias.html`. O link navega para a página. O painel por PK abre quando o admin escolhe uma linha. Em `FATO_EM_AUSENCIA`, o calendário adicional usa o `dia_do_turno` publicado pela tarefa, quando presente. `app/folha/portas_retencao.py:13–14,33–43,63–73,87–99,148–184` · `app/ponto/urls.py:53` · `app/ponto/views.py:2353–2369` · `app/templates/folha/_retrato_o_que_fazer.html:66–80` · `app/templates/ponto/ausencias.html:142–146,199–218`.
-- **SEM ACHADO — filtro e permissão da tela.** A URL envia `colaborador`, `de=ate=D`, `mes` e `ano` de D. A view usa `de/ate` explícitos para selecionar ausências vigentes em D e restringe pelo colaborador. `mes/ano` posicionam o cabeçalho. O GET exige `ver_ausencias`, pelo juiz `tem_acao`. **Salvar período** usa o PK da linha escolhida e o POST exige `editar_ausencias` e ausência aprovada. `app/folha/portas_retencao.py:162–165` · `app/ponto/views.py:2206–2237,2353–2369,2835–2850` · `app/ponto/turnos.py:3231–3255` · `app/templates/ponto/ausencias.html:35–40` · `app/templates/ponto/partials/painel_ausencia.html:310–319` · `app/docs/JUIZES.md:51`.
-- **FILA — escopo por empresa preexistente.** A lista aplica RBAC e filtra pelo colaborador solicitado. Seu queryset é global dentro do banco ou schema atendido, sem recorte pelas empresas do usuário. O drawer consulta o Retrato pela empresa do colaborador dentro de `empresas_visiveis()`, que filtra empresas ativas e de diagnóstico. Esse filtro pertence à origem do link. O perfil SaaS configura seleção de tenant por middleware. O escopo efetivo em produção fica [nao verificado]. `app/ponto/views.py:2206–2239` · `app/ponto/turnos.py:3245–3255` · `app/colaboradores/mixins.py:238–257,322–331` · `app/colaboradores/views.py:1014–1025` · `app/colaboradores/queries.py:78–87` · `app/config/settings/saas.py:67–74`.
-- **SEM ACHADO — destino antigo válido.** `portas_da_retencao` usa a mesma leitura para os dois JSONs. Obtém o colaborador de `linha['colab']`, passa `destino['data']` ISO para `_link_da_retencao` e ignora o `id` quando `tela='ausencia'`. Troquei em memória esse `id` pelo PK histórico e obtive a mesma URL. `portas_da_linha` também lê `destino['data']` para decidir quais dias ainda recebem ações da tarefa. Um Retrato gravado sem aquele destino segue pelo caminho das ações já gravadas até nova lavra. `app/folha/portas_retencao.py:128–138,162–165,206–221` · `app/folha/retrato_folha.py:1032–1066` · `app/folha/management/commands/lavrar_retrato_folha.py:65–79`.
-
-### Export e leitores
-
-**SEM ACHADO — dinheiro, linhas do TXT e motivos do fechamento.** O retentor aplica o mesmo teste de conjunto e a mesma isenção de pausa. `classificar_export` e o fechamento consomem a lista de motivos do retorno padrão. As linhas do TXT usam quem recebeu `entra`, os eventos do fechamento e as datas de falta. Em 280 combinações em memória comparadas com o trecho anterior do diff, os motivos e os dias coincidiram ao retirar a chave nova. TXT real e comparação em produção [nao verificado]. `app/folha/export.py:807–837,1072–1077,1314–1315,1373–1422` · `app/ponto/services/fechamento.py:1097–1105`.
-
-**SEM ACHADO — outros leitores do export.** A forma detalhada ganha `protestos`, inclusive em `informativo_rescisao`. A prévia e o vigia de fio usam a data. O vigia de pausa usa motivos e `celula_id`. As saídas do informativo selecionam data ou data, veredito e motivo. O novo consumidor de `protestos` publicado é o projetor da parcial. Os selos AST de exaustividade do mapa e de escrita única do retentor passaram em memória. `app/folha/export.py:1314–1330,1373–1376` · `app/folha/previa.py:170–174` · `app/chamados/services/vigia_fio.py:577–583` · `app/folha/services/vigia_pausa.py:65–74,123–132` · `app/folha/fora_da_folha.py:324–325` · `app/folha/retrato_folha.py:1315–1320` · `app/folha/portas_retencao.py:37–39` · `app/folha/tests/test_retrato_por_que_por_dia.py:1003–1022,1105–1119`.
-
-### Quem escreve e quem lê
-
-| Campo ou valor | Escrita e leitura |
-|---|---|
-| `CelulaDia.protestos`, `veredito` e dia retido | O supra-juiz emite os códigos e o Cartório os passa a `lavrar_veredito`, que grava protestos e veredito. O retentor publica `data`, `motivo`, `celula_id`, `veredito` e a tupla de protestos. O projetor lê dessa publicação o protesto da parcial e o motivo do fato. `app/ponto/supra_juiz.py:393–418,450–457` · `app/ponto/services/cartorio.py:1505–1516,1905–1913` · `app/ponto/portas/celula.py:1105–1135` · `app/folha/export.py:1361,1373–1409` · `app/folha/portas_retencao.py:33–39,87–99,122–125`. |
-| `linha['colab']`, `destino.{tela,id,data,motivo,dia_do_turno}` | O colaborador vem do item de `classificar_export`. O projetor monta o destino; `fora_da_folha` agrega, `montar_linhas` incorpora e `lavrar_retrato_folha --apply` grava. `portas_da_retencao` lê o endereço pelo caminho comum ao drawer, a **O que destrava** e a `o_que_segura`. O `dia_do_turno` vem de `porta_da_tarefa` e alimenta o calendário. `app/folha/export.py:931–943` · `app/folha/portas_retencao.py:114–138,206–221` · `app/folha/fora_da_folha.py:236–269,305–318` · `app/folha/retrato_folha.py:1122–1124,1242–1258,1280–1283` · `app/chamados/services/tarefa_do_dia.py:821–834` · `app/folha/management/commands/lavrar_retrato_folha.py:65–79` · `app/colaboradores/views.py:1019–1025`. |
-| `colaborador`, `de`, `ate`, `mes`, `ano` | `_link_da_retencao` escreve a query a partir do colaborador e do dia ISO. `lista_ausencias` lê a query e usa `ausencias_vigentes`. A lista entrega a escolha da ausência. A escrita de período ocorre no POST existente, pela porta `decidir`. `app/folha/portas_retencao.py:162–180` · `app/ponto/views.py:2206–2237,2835–2850` · `app/ponto/turnos.py:3231–3255` · `app/ponto/services/ausencia.py:1084–1104`. |
-
-- **SEM ACHADO — sombra e segundo juiz.** Os dois projetores causais dispensam `CelulaDia.ausencia`, `ausencia_id`, `insumos_em`, `tem_entrada`, `tem_saida` e a escolha de cobertura. A varredura original da sombra passou em memória. O fluxo externo ainda chama a tarefa, que consulta cobertura `cobranca` pelo juiz existente e pode publicar a ação independente **Decidir ausência**, por PK. No clique de **Conferir ausência**, a lista usa vigência para mostrar os registros do dia. `app/folha/portas_retencao.py:33–43,63–65` · `app/escala/tests/test_contract_sombra_celula_ausencia.py:26–29,45–50,70–81` · `app/folha/fora_da_folha.py:230–243,305–314` · `app/chamados/services/tarefa_do_dia.py:316–325,679–687` · `app/ponto/turnos.py:3157–3170,3231–3255` · `app/folha/retrato_folha.py:1057–1075` · `app/docs/JUIZES.md:58–60,81–90,119–129`.
-- **SEM ACHADO — segundo escritor, relógio novo fora da borda ou `except` novo.** O export acrescenta uma projeção em memória e a gravação continua no lavrador. O fallback preexistente do retentor para `localdate()` continua alcançável pelo caminho padrão. O novo parser de data usa ISO, conforme publicado. `app/folha/export.py:1352,1373–1376,1399–1409,1416–1422` · `app/folha/portas_retencao.py:128–138,148–184` · `app/folha/management/commands/lavrar_retrato_folha.py:65–79`.
-- **FILA — campo com dois significados e releitura residual.** Para `tela='ausencia'`, o `id` histórico era PK de ausência e o c11 grava PK de colaborador, redundante com `linha['colab']`. Há um único caminho de leitura, que ignora esse `id` nos dois casos. Nos outros submotivos de `espelho_indefinida`, o projetor ainda lê os protestos da segunda carga. A identidade da ausência dona do protesto fica na B5 F4: o backfill ainda pode regravar o FK sombra enquanto o protesto segue lavrado. `app/folha/portas_retencao.py:37–60,128–138,206–221` · `app/ponto/management/commands/backfill_b5_insumos.py:60–84` · `app/ponto/portas/celula.py:1257–1275` · `CLAUDE.md:362–368`.
-
-### REDs para o Opus
-
-1. **Col327 com tarefa concorrente.** Passe pelo export real e pela lavra. Exija `Conferir ausência` como link de página, com os cinco parâmetros e sem `registro`. Derruba a volta ao painel por PK e a troca pela ação da tarefa. `app/folha/tests/test_retrato_porta_pelo_motivo.py:110–117,150–159` · `app/folha/export.py:1399–1409` · `app/folha/portas_retencao.py:37–39,73,162–165`.
-2. **Duas leituras e identidade variável.** Publique a parcial e devolva na carga outro protesto, outra célula ou nenhuma. Faça o inverso, com a parcial apenas na carga. Nos dois motivos, mantenha o dia publicado e varie a ausência vigente entre A, B aprovada, B pendente e nenhuma. O link causal segue a publicação. Faça o dublê acusar leitura de cobertura ou de campo sombra pelo projetor. `app/folha/export.py:1373–1376,1399–1409` · `app/folha/portas_retencao.py:25–51,63–65`.
-3. **Fato com e sem turno.** Use dia retido D e turno publicado E, com `D ≠ E`. Ausências abre D. O calendário abre E quando publicado. Inclua fato com par e fato sem par. `app/ponto/supra_juiz.py:393–418,450–457` · `app/folha/portas_retencao.py:13–14,63–65,148–165`.
-4. **Legado, vigência e permissão.** Grave um destino antigo com `id` diferente de `linha['colab']`. Exija a mesma URL da linha nova. Na lista, teste duas ausências do colaborador vigentes em D, uma fora de D e uma de outro colaborador. Confira a recusa do GET sem `ver_ausencias` e o POST pelo PK da ausência parcial aprovada escolhida. `app/folha/portas_retencao.py:206–221` · `app/ponto/views.py:2206–2239,2835–2850` · `app/ponto/turnos.py:3245–3255` · `app/templates/ponto/ausencias.html:142–146,199–218`.
-5. **FILA — órfã de férias.** Exercite o export real com uma batida pareada que cruza meia-noite e uma órfã. O caso da órfã precisa passar pela fonte: `dia_das_batidas` preenche o dia civil quando falta pareamento, e o export pode republicá-lo como dia do turno. O teste existente cobre a linha sem turno publicado. `app/ponto/turnos.py:3034–3045` · `app/folha/export.py:517–530` · `app/folha/tests/test_retrato_portas_ferias_com_batida.py:67–73,89–104`.
-
-Os dois blobs da cópia conferem com os pós-imagens `2e6dcfc58` e `ad50947c2` do diff anexado. Cadeia Git `48ef409e3..HEAD`, suíte Django completa e estoque real de Retratos [nao verificado]. `app/folha/export.py:1373–1409` · `app/folha/portas_retencao.py:33–221`.
-
-## 28/11 22:02 · sessao 0983060687c7 · FDS-FERIAS-COM-BATIDA-PORTA · construtor · origem=Code
-
-**Conferir ausência** agora abre a lista de ausências do colaborador no dia retido, tanto em `PARCIAL_SEM_PERIODO` quanto em `FATO_EM_AUSENCIA`. Em `FATO_EM_AUSENCIA`, o calendário continua a abrir o dia do turno quando a tarefa o publica. `app/folha/portas_retencao.py:13–14,33–39,63–73,148–165`.
-
-### Diff aplicado [nao verificado]
-
-- `app/folha/export.py` inclui os protestos na mesma publicação que contém data, motivo, veredito e ID da célula. A porta da parcial usa esse protesto publicado. `app/folha/export.py:1373–1376,1399–1409` · `app/folha/portas_retencao.py:37–43`.
-- `app/folha/portas_retencao.py` projeta `('ausencia', (colab.pk, dia))` e publica `id=colab.pk` e `data` ISO. O leitor usa `linha['colab']` e `destino['data']` em todos os Retratos, inclusive nos já gravados. Assim, o PK histórico de ausência deixa de influenciar o link pelo mesmo caminho de leitura. A projeção dos dois motivos dispensa a cobertura e o campo sombra da célula. `app/folha/portas_retencao.py:33–43,63–65,128–138,206–221`.
-
-### Tela e leitores
-
-- **Tela.** `ponto:lista_ausencias` chama `lista_ausencias` e renderiza `ponto/ausencias.html`. A view já aceita `colaborador`, `de` e `ate` e aplica o filtro de vigência. A URL usa `de=ate=dia_retido` e inclui `mes` e `ano` desse dia para posicionar também o cabeçalho da lista. `app/ponto/urls.py:53` · `app/ponto/views.py:2206–2237,2353–2369` · `app/templates/ponto/ausencias.html:35–40,70–81` · `app/folha/portas_retencao.py:73,162–165`.
-- **Quem publica e grava.** O export publica o dia e o protesto. `fora_da_folha::_destinos_da_retencao` é o alias do projetor. `fora_da_folha` agrega os destinos, `montar_linhas` os copia e o lavrador persiste as linhas. `app/folha/export.py:1373–1376` · `app/folha/fora_da_folha.py:38–43,236–243,268–271` · `app/folha/retrato_folha.py:1280–1283` · `app/folha/management/commands/lavrar_retrato_folha.py:65,77–79`.
-- **Quem lê.** `portas_da_retencao` monta a URL. `portas_da_linha` a entrega ao drawer, a **O que destrava** e a `o_que_segura`. O template do Retrato usa o `href` como navegação de página. `app/folha/portas_retencao.py:206–221` · `app/folha/retrato_folha.py:1025–1053,1122–1124` · `app/folha/fora_da_folha.py:312–318` · `app/colaboradores/views.py:1019–1025` · `app/templates/folha/_retrato_o_que_fazer.html:66–80`.
-- **Salvar período.** O admin escolhe a ausência na lista e abre o painel pelo PK da linha escolhida. O formulário existente aparece para ausência aprovada e parcial. O POST usa o PK escolhido e exige permissão de edição. `app/templates/ponto/ausencias.html:142–146,207–218` · `app/ponto/views.py:2095–2112,2835–2847` · `app/templates/ponto/partials/painel_ausencia.html:310–319`.
-
-### REDs para o Opus
-
-| Caso | Resultado esperado e mutante que deve falhar |
-|---|---|
-| **Literal col327**, com `PARCIAL_SEM_PERIODO` publicado no dia e ação concorrente da tarefa. | Exigir a lista filtrada pelo colaborador e pelo dia, como link de página. A expectativa atual de abrir o painel pelo PK precisa mudar. Falham a restauração da URL antiga e o uso da ação concorrente como destino causal. `app/folha/tests/test_retrato_porta_pelo_motivo.py:110–117,150–159` · `app/folha/portas_retencao.py:33–39,73,162–165`. |
-| **Identidade variável nos dois motivos.** Preservar a retenção e variar a ausência atual entre A, B aprovada, B pendente e nenhuma. Incluir carga que acusa qualquer acesso à cobertura ou ao FK sombra. | Exigir o mesmo destino `(colab, dia)` em todas as variantes. Falham os mutantes que voltam à cobertura `folha` ou `cobranca`, ao FK sombra ou a um PK publicado pela tarefa. `app/folha/portas_retencao.py:33–39,63–65` · `app/ponto/portas/celula.py:1257–1274`. |
-| **Relavra entre as leituras.** Publicar a parcial pelo export e devolver à carga a mesma célula com outro protesto, ou nenhuma célula. Fazer também o inverso, com a parcial aparecendo só na carga. | A porta de ausências segue o protesto publicado pelo export. Falham a releitura do protesto para decidir a parcial e a promoção de todo `espelho_indefinida` a ausência. `app/folha/export.py:1373–1376,1399–1409` · `app/folha/portas_retencao.py:37–51`. |
-| **Fato com e sem dia do turno.** Usar dia retido D e turno publicado em E, com D diferente de E. | Ausências filtra D. O calendário filtra E quando publicado. Falham a troca das datas e a criação de calendário sem turno publicado. `app/folha/portas_retencao.py:13–14,63–65,148–165`. |
-| **Retrato já gravado e escolha manual.** Usar um `id` histórico diferente de `linha['colab']` e duas ausências vigentes para o colaborador no dia. | O link filtra pelo colaborador da linha, lista as duas ausências e deixa o admin escolher. Ao abrir a parcial aprovada, **Salvar período** usa o PK escolhido. Falham o uso do `id` histórico, o filtro por `registro` e a abertura automática de uma ausência. `app/folha/portas_retencao.py:162–165,206–221` · `app/ponto/views.py:2227–2237` · `app/templates/ponto/ausencias.html:142–146,199–217` · `app/templates/ponto/partials/painel_ausencia.html:310–319`. |
-
-`git diff --check` e a compilação em memória passaram nos dois arquivos. Suíte do Code, execução dos REDs e certificação do Opus [nao verificado]. `app/folha/export.py:1373–1409` · `app/folha/portas_retencao.py:33–221`.
-
-_9046 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9049 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
