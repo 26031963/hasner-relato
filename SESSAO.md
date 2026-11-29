@@ -6,10 +6,14 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 28/11/2026 22:46:30.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (5.2 MB). Acoes na janela: **164**.
+**Medido em 28/11/2026 22:53:09.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (6.0 MB). Acoes na janela: **168**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 22:52:18 | Bash | Espera unica | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
+| 22:47:15 | Bash | Espera unica | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
+| 22:47:03 | Bash | Lancar inteira FDS e c11l FERIADO | `cd /home/ronald/saas-hasner; F=FDS-FERIAS-COM-BATIDA-PORTA; WF=/home/ronald/wt-codex-fds-ferias-com-batida-porta-182220; DF=logs/$F/c11/inteira; mkdir -p $DF cat > $DF/lanca.sh <<EOF cd /home/ronald/saas-hasner bash bin/suite.sh --dir $WF --motivo "pre-opus $F" > $DF/suite.log 2>&1 </dev/null echo "rc=\$? \$(date +%H:%M:%S)" > $DF/suite.rc EOF setsid bash $DF/lanca.sh >/dev/null 2>&1 </dev/null &  ...` |
+| 22:46:44 | Bash | Colher c11k/ver1 e conferir FDS | `cd /home/ronald/saas-hasner; D=logs/FERIADO-SEM-LIMITE-DO-SUPRIMIDO/c11k/ver1; tail -1 $D/wrapper.out; grep -n -E 'BLOQUEIA\|FILA\|SEM ACHADO' $D/r.md \| cut -c1-260 \| head -14; git -C /home/ronald/wt-codex-fds-ferias-com-batida-porta-182220 log --oneline -3; date +%H:%M` |
 | 22:42:12 | Bash | Espera unica | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
 | 22:42:02 | Bash | Commitar c11k e lancar verificador | `cd /home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443 && git add app/ponto/management/commands/aplicar_09_corte_b.py app/ponto/management/commands/diff_reclassificar_partido.py app/ponto/services/fechamento.py && git commit -q -F - <<'EOF' FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11k (Codex construtor): K6 antes de qualquer trava; guardada sem apply, sem restauracao, ensaio so na sombra Aval VIG ...` |
 | 22:41:41 | Bash | Conferir item ensaio fora de prod | `cd /home/ronald/saas-hasner; grep -n -i 'sombra\\|prod' logs/FERIADO-SEM-LIMITE-DO-SUPRIMIDO/c11k/r.md \| cut -c1-300 \| head -8` |
