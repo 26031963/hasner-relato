@@ -6,10 +6,14 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 29/11/2026 04:25:34.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (22.0 MB). Acoes na janela: **686**.
+**Medido em 29/11/2026 04:32:45.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (22.0 MB). Acoes na janela: **690**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 04:27:58 | Bash | Espera única pelo próximo rc | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
+| 04:27:53 | Bash | Corrigir a marca | `cd /home/ronald/saas-hasner; sed -i '15906s/(04:27, intermediario/(04:27) intermediario/; 15906s/; ele colhe)$/; ele colhe/' app/docs/RELATO.md; sed -n 15906p app/docs/RELATO.md; python3 bin/rc_sem_colher.py; echo r=$?` |
+| 04:27:50 | Bash | Formato das marcas anteriores | `cd /home/ronald/saas-hasner; grep -n 'superado CODEX-FAZ-TUDO-WRAPPER-2' app/docs/RELATO.md \| cut -c1-160; grep -n 'superado\\|colhido' bin/rc_sem_colher.py \| head` |
+| 04:27:46 | Bash | Marcar rc intermediário como superado | `cd /home/ronald/saas-hasner; R=logs/CODEX-FAZ-TUDO-WRAPPER-2/c3/fix_disjuntor.rc; m=$(date -r $R +%H:%M); python3 - "$m" <<'EOF' import time,sys p='app/docs/RELATO.md'; t=open(p).read().split('\n') a=[i for i,l in enumerate(t) if l.startswith('- ') and 'E4D-CONTRATO-ROTA-B: opus final APROVA' in l] assert len(a)==1 t.insert(a[0]+1, f"- {time.strftime('%H:%M')} superado CODEX-FAZ-TUDO-WRAPPER-2 c3/ ...` |
 | 04:24:54 | Bash | Espera única pelo próximo rc | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
 | 04:24:49 | Bash | Ver faixa.sh e processos | `cd /home/ronald/saas-hasner; date +%H:%M; F=logs/FERIADO-SEM-LIMITE-DO-SUPRIMIDO/c11p/diffsonda; cat $F/faixa.sh; pgrep -af 'faixa\|sonda_leitura\|docker run' \| grep -v pgrep \| cut -c1-150` |
 | 04:24:45 | Bash | Progresso do roda4 | `cd /home/ronald/saas-hasner; F=logs/FERIADO-SEM-LIMITE-DO-SUPRIMIDO/c11p/diffsonda; ls -la --time-style=+%H:%M $F/*.r $F/*.out 2>/dev/null \| grep -E 'm11\|txt' \| awk '{print $6,$5,$7}'; pgrep -af roda4 \| grep -v pgrep \| head -2` |
