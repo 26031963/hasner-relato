@@ -11039,6 +11039,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**28/11 22:40 vigia da esteira** -- esteira em espera de janela: 8 fatias prontas, reabre 00:00.
+
 **28/11 22:01:13 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6f986c1202 (127 car., na trilha privada)
 
 **28/11 21:31:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c695b791bc (176 car., na trilha privada)
@@ -15748,6 +15750,8 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 22:29 colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11j/r.rc rc 0: frota devolve {pk: motivo} de barrados_na_escrita, 3 comandos publicam pk+motivo, diff INVALIDO com veto, samefile; 4 arquivos, except 0; commit 2e34b589b -> c11j/ver1 Codex verificador (pede POUSO x ATO x FILA)
 - 22:34 colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11j/ver1/r.rc rc 0: BLOQUEIAs da c11i fechados; 2 BLOQUEIA novos no diff_reclassificar_partido (JSON le de do TipoEscala ja mutado; VALIDO com mensal novo sem antes = falso zero); ato --aplicar segue barrado
 - 22:34 aval VIGILANTE-DO-CODEX-2811-2235 registrado: excecoes (1) WRAPPER c6 opus construtor opcao (a), (2) FDS opus escreve so test_retrato_porta_pelo_motivo; FERIADO pouso do codigo separado do ato, 09 sem apply/restauracao, K6 antes de trava, sem FOR UPDATE na guardada, ensaio 09 fora de prod; REDs FERIADO ao Codex apos pouso da WRAPPER
+- 22:35 PUXADA CODEX-FAZ-TUDO-WRAPPER c6 -> opus construtor (excecao 1, wt-wrapper-faz-tudo-183929); PUXADA FDS-FERIAS-COM-BATIDA-PORTA teste -> opus construtor (excecao 2, wt-codex-fds); 2 opus construtores, sem arquivo em comum
+- 22:35 PUXADA FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11k -> Codex construtor: K6 antes de trava, sem FOR UPDATE na guardada, --aplicar recusado na guardada, ensaio 09 fora de prod, 2 BLOQUEIA do c11j/ver1
 - 21:20 PUXADA FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11f -> vaga Codex construtor: lote por pk crescente com veto so de ordem (supera o "1 por transacao" da c11e) + --aplicar com barrado > 0 sai com erro antes do commit | CODEX 5d: ja escalonado ao opus no c11c (laudo c11c/opus), REDs da sec.6 ao opus depois do verificador
 - 21:16 NOTA ORDEM-VIVA-2811-2120 aplicada: ponteiro ORDEM-VIVA-TOPO movido da 1825, RAIAS reescrita (E4D antes de RAMO2; INSTRUMENTO = WRAPPER, WRAPPER-2, ACORDA, CUSTO, CLAUDE-MD-ENXUTO, SESSAO-LE-SO-O-RESUMO, PISTA3-CHROMIUM-SAI; PISTA3-NA-ESTEIRA e INVENTARIO-GERADOR fora), linha SESSAO-LE-SO-O-RESUMO criada, verordem OK (BACKLOG:1936); aval em logs/AVAIS-1515/ordem_viva_2811_2120.txt; commit depois do push3
 - 21:09 DECIDIDO PELA LEI escala/tests/test_contract_sombra_celula_ausencia.py:29 (ALLOWLIST_LEITORES vazia ate a F4): col327 nao e teste, e codigo -- portas_retencao.py:34 le CelulaDia.ausencia_id (sombra) e volta a ler a cobertura | contestavel | DESPACHO FDS c8 -> Codex construtor, lancado quando c7t/job.rc chegar (nao editar arvore em medicao); FILA: regex do selo sombra cega a getattr (opus)
