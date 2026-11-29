@@ -11069,6 +11069,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 13:43:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:dc3db92e02 (1966 car., na trilha privada)
+
 **29/11 13:09:44 disjuntor (NEGOU B1)** -- agente a6957a0ac98f7de45 -- Bash -- alvo sha1:8dbbc2523d (223 car., na trilha privada)
 
 **29/11 12:50:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:74ba052be6 (229 car., na trilha privada)
@@ -16306,3 +16308,9 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 13:27 colhido FERIADO-L097-MOTOR c9/inteira/r.rc (13:26 mtime) rc=1: Ran 18582, FAILED (failures=1) so em core test_smoke_clique_feriado_vira_trabalho::test_MORDE_excecao_na_medicao (Chromium rc 1, dbus/gpu no stderr) = flake SMOKE-CHROMIUM-ENCERRA-0 do BACKLOG (5a ocorrencia), diff da c9 nao toca front; os 3 do c8 curados. Nova tentativa inteira2 (pre-aprovado, causa = flake de Chromium).
 - 13:34 colhido RAIZ-DA-DISPUTA-17-SEM-PORTA c4/r.rc (13:33 mtime) rc=0: cura 13/28+79 (rejuncao religa a FK no save da costura sob C6/C20/K6) e col265 (tarefa do dia publica Validar no fio); test_e4_expand so dubla fio; col476 RED ativo esperando a lei. 0 except. Commit c4 bbaf4a78a; ver1 + recorte chamados folha. Pouso: col476 sai do ramo de pouso ate a lei (decisao tecnica: RED vermelho nao pousa).
 - 13:34 colhido RAZAO-DA-SOBRA c4/r.rc (13:33 mtime) rc=0: bateria ancorada no efeito pela porta real, 35 testes, mutante c3 / variante ver1 / 3o mutante = 1 F cada, 0 except. Commit c4 62de713faef8b37cd93c5fce38c7013733a0cc31; ver1 lancada; se bloquear, opus 5d. Recorte c3 em voo vira superado ao chegar.
+- 13:41 colhido RAIZ-DA-DISPUTA-17-SEM-PORTA c4/ver1/r.rc (13:40 mtime) rc=0: BLOQUEIA (2o escritor da FK em fio.rechavear_data_evento; reuso grava FK com destino terminal recusado; 79 nao idempotente em 2x; trilha pode sair zero pelo savepoint do observ; col265 oferta sem a pergunta no modal + mutantes <= e sem-C6 sobrevivem). PUXADA c5 construtora com os 5 itens (col476 intocado, espera lei).
+- 13:41 superado RAIZ-DA-DISPUTA-17-SEM-PORTA c5/r.rc (13:41 mtime) rc=2 PRE_CHECK: recorte c4 em curso na wt (pontos de montagem); c5 relanca quando o recorte colher.
+- 13:41 superado RAZAO-DA-SOBRA c3/recorte/r.rc (13:41 mtime) rc=1: Ran 13618 FAILED failures=31, as 31 sao os REDs da propria obra (test_razao_sobra_*; cura ainda nao escrita), 0 fora; superado pela c4 (bateria reancorada, ver1 em voo).
+- 13:42 colhido RAZAO-DA-SOBRA c4/ver1/r.rc (13:42 mtime) rc=0: BLOQUEIA (variantes novas: lavra ignorando o fio, razao fora do card, PDF sem PK, saida vazia nos selos, 2 placares com universo errado). 4 voltas construtor -> ESCALA opus 5d (verificador, PAPEL verificar): separar furo real x caca de variante e dizer se abre a cura.
+- 13:43 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c6/recorte/r.rc (13:42 mtime) rc=1: Ran 13315 FAILED failures=2, ambas do diff c6: ruff F401 nullcontext em test_adesao_cartorio_memoria.py:2 e chokepoint reconciliar 64 > teto 62 (triagem por batidas_apuraveis). PUXADA c7 construtora: tirar o import e voltar a <=62 sem subir teto.
+- 13:44 colhido RAIZ-DA-DISPUTA-17-SEM-PORTA c4/recorte/r.rc (13:43 mtime) rc=1: Ran 7180 FAILED failures=10 errors=25 -- regressoes do diff c4 (carga exige _ancoras_terminais/META em dubles: 24; selo de inventario acusa sitio novo em tarefa_do_dia.py; relogio/desconhecido LU3/M8) + folha (col476 RED). c5 relancada com o adendo (itens 7-10) e a lista anexa.
