@@ -11060,6 +11060,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 11:48:46 disjuntor (NEGOU B1)** -- agente a23cfaeb9b436d017 -- Bash -- alvo sha1:43be8ee325 (202 car., na trilha privada)
+
 **29/11 11:33:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5f49767bee (2789 car., na trilha privada)
 
 **29/11 11:33:29 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:94294a36ab (197 car., na trilha privada)
@@ -16171,3 +16173,6 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 11:42 colhido PAR-PELO-TURNO c1v18/ver1/r.rc (11:41) rc=0: 1 BLOQUEIA procedente (conferido cadastro_realidade.py:1032-1037 x :1052: supressao do C9 antes de um_dono_por_dia pula o juiz com lavras discordantes) + FILA de RED (Motor12x36 fixo, fabrica real e ComEscala; catraca AST deixa alias). c1v19 pronta (logs/PAR-PELO-TURNO/c1v19/q.md), sai no portao.
 - 11:42 PUXADA FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c2-1137 -> vaga Codex (construtor: REDs em ERROR + 6 selos existentes sem afrouxar); PUXADA PAR-PELO-TURNO c1v19 -> vaga Codex (pode cair no portao, load5 ~8).
 - 11:43 superado PAR-PELO-TURNO c1v19/r.rc (11:42) rc=2: PORTAO (load5 8.73, push na VM + OS6 c2 viva); relanco com load5 < 6. OS6 c2-1137 em voo vaga 1 (pid 818153).
+- 11:51 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c2-1137/r.rc (11:50) rc=0: selecao sem leitura da tranca, carregador e porta do insumo nas duas passadas, REDs pela assercao (fixture mensal 11, filtro colaborador_id); 0 except; commit 1732a3930053732ec91ffa05e4d17c0e3b158bcb; recorte ponto+chamados e mutante (cura revertida a bafb36d5b + teste c2) disparados.
+- 11:51 PUXADA PAR-PELO-TURNO c1v19 -> vaga Codex; PUXADA FERIADO-L097-MOTOR c7 -> vaga Codex (portao decide).
+- 11:52 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c2-1137/redcerto/mut.rc (11:51) rc=1: mutante (cura revertida a bafb36d5b) Ran 4 FAILED: RED 1-3 FAIL pela assercao (reconciliados None!=1; chamado em_analise != resolvido/sistema) -- RED-CERTO; RED 4 ERROR PautaRecusada (remetente da fixture, pautas/services.py:57) -- nao conta, vai a c3 com o recorte. superado FERIADO-L097-MOTOR c7/r.rc (11:51) rc=2 PORTAO (load5 7.49), renomeado .portao_1151. WRAPPER-2 c7b: agente encerrado pelo B1 sem commit, edicoes nao commitadas em wt-wrapper2-005159; selo n_vagas pid 519096 vivo ha 34 min.
