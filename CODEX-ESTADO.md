@@ -1,7 +1,183 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/11/2026 22:24** · publicado em **28/11/2026 22:26** (UTC-3)
+> Ultima resposta processada: **28/11/2026 22:29** · publicado em **28/11/2026 22:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/11 22:29 · sessao befcbfd6c930 · FERIADO-SEM-LIMITE-DO-SUPRIMIDO · construtor · origem=Code
+
+## Diff
+
+A frota e o recálculo mensal com `retornar_barrados=True` devolvem o mapa `{pk: motivo}` extraído de `barrados_na_escrita`. O retorno inclui todos os vetos. O limite de 200 fica na trilha de auditoria. [fechamento.py:510](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/services/fechamento.py:510) [fechamento.py:1412](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/services/fechamento.py:1412)
+
+Os três comandos publicam os pares PK e motivo em ordem de PK. No ensaio, `diff_reclassificar_partido` reverte ao detectar veto, marca `comparativo: INVALIDO`, suprime as tabelas de dinheiro e TXT, grava o JSON se solicitado e termina com `CommandError`. Se o mesmo PK tiver motivos diferentes na autópsia e na frota, prevalece o da frota. Nos dois applies financeiros, o erro inclui os pares e ocorre dentro do `atomic`, antes do JSON final. [celula_veredito_velho.py:207](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/celula_veredito_velho.py:207) [aplicar_09_corte_b.py:221](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/aplicar_09_corte_b.py:221) [aplicar_09_corte_b.py:361](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/aplicar_09_corte_b.py:361) [diff_reclassificar_partido.py:229](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/diff_reclassificar_partido.py:229) [diff_reclassificar_partido.py:317](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/diff_reclassificar_partido.py:317)
+
+A entrada dos três comandos recusa destinos iguais por `realpath` ou, quando ambos existem, por `os.path.samefile`. [celula_veredito_velho.py:58](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/celula_veredito_velho.py:58) [aplicar_09_corte_b.py:174](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/aplicar_09_corte_b.py:174) [diff_reclassificar_partido.py:59](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/diff_reclassificar_partido.py:59)
+
+## Censo dos chamadores da frota na cópia
+
+| Chamador | Importação | Chamada |
+|---|---:|---:|
+| `celula_veredito_velho` | `celula_veredito_velho.py:164` | `celula_veredito_velho.py:165` |
+| `aplicar_09_corte_b` | `aplicar_09_corte_b.py:186` | `aplicar_09_corte_b.py:217` |
+| `diff_reclassificar_partido` | `diff_reclassificar_partido.py:73` | `diff_reclassificar_partido.py:229` |
+
+A autópsia chama o mensal diretamente e consome o mesmo mapa. Chamadores externos à cópia [nao verificado]. [diff_reclassificar_partido.py:179](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/diff_reclassificar_partido.py:179)
+
+## REDs e mutantes para o Opus
+
+| RED | Mutante a matar |
+|---|---|
+| **Retorno canônico.** Produzir 201 vetos com os três motivos reais e conferir o mapa inteiro, incluindo o PK que fica fora da trilha. Cobrir lote guardado com várias empresas, chamada por empresa e escopo vazio. `fechamento.py:510`, `:969`, `:1412`, `:1422` | Voltar a `set` de PKs, substituir motivos por texto genérico ou limitar o retorno aos primeiros 200. |
+| **Célula e corte B.** Produzir vetos de motivos distintos em ordem invertida e exigir os mesmos pares ordenados na saída e no JSON. Na célula, com dinheiro idêntico, exigir rollback, `INVALIDO`, erro com e sem `--json` e ausência de `(nenhum campo move)`. No corte B, cobrir o ensaio com DIFF e o apply com rollback antes da restauração, foto preservada e sem JSON final. `celula_veredito_velho.py:178`, `:207`, `:257`, `:268`, `aplicar_09_corte_b.py:206`, `:221`, `:289`, `:361` | Trocar o motivo no texto ou no JSON, publicar falso zero na célula ou deixar o apply do corte B continuar após veto. |
+| **Diff com vetos.** Usar um PK só da autópsia, um só da frota e um em comum com motivos diferentes. Exigir uma entrada por PK, com o motivo da frota no PK em comum. No ensaio, exigir rollback, `INVALIDO`, erro com e sem `--json` e ausência das tabelas. No apply, exigir rollback de cadastro e dinheiro, foto preservada e ausência de JSON final. Usar o ensaio sem vetos como controle de `VALIDO`. `diff_reclassificar_partido.py:170`, `:179`, `:224`, `:229`, `:317` | Descartar o veto da autópsia, duplicar o PK, dar precedência à autópsia, omitir `barrados` no JSON, publicar um DIFF normal após veto ou terminar o ensaio com sucesso. |
+| **Colisão de destinos.** Nos três comandos e nos dois modos, usar uma sentinela com dois hard links. Exigir recusa antes de consulta ou escrita e bytes intactos. Cobrir caminho literal, relativo, alias por symlink, mesmo destino inexistente e destinos distintos como controle. `celula_veredito_velho.py:58`, `aplicar_09_corte_b.py:174`, `diff_reclassificar_partido.py:59` | Remover `samefile`, trocar o `or` por `and`, exigir existência para a igualdade por `realpath` ou atrasar a guarda até depois da foto. |
+
+`git diff --check` passou. Compilei os quatro arquivos em memória e comparei os blocos `except` com a base via AST. Suíte, REDs, mutantes e execução dos comandos [nao verificado]. `fechamento.py:1`, `celula_veredito_velho.py:1`, `aplicar_09_corte_b.py:1`, `diff_reclassificar_partido.py:1` [nao verificado]
+
+<details>
+<summary>Diff aplicado, sem contexto</summary> [nao verificado]
+
+```diff
+--- a/ponto/services/fechamento.py
++++ b/ponto/services/fechamento.py
+@@ -511 +511 @@
+-    """Recalcula as empresas no atomic do chamador e devolve o conjunto de PKs barrados."""
++    """Recalcula as empresas no atomic do chamador e devolve {pk_barrado: motivo}."""
+@@ -517 +517 @@
+-        return set(barrados)
++        return barrados
+@@ -519 +519 @@
+-    barrados = set()
++    barrados = {}
+@@ -521 +521 @@
+-        _, pks_barrados = recalcular_fechamento_mes(
++        _, barrados_da_empresa = recalcular_fechamento_mes(
+@@ -524 +524 @@
+-        barrados.update(pks_barrados)
++        barrados.update(barrados_da_empresa)
+@@ -551,2 +551,2 @@
+-    `retornar_barrados=True` devolve `(resultado, pks_barrados)`, com o retorno habitual
+-    e uma tupla de todos os PKs que a guarda barrou na escrita desta chamada.
++    `retornar_barrados=True` devolve `(resultado, barrados)`, com o retorno habitual
++    e o mapa {pk: motivo} de todos os vetos da guarda na escrita desta chamada.
+@@ -1422 +1422 @@
+-        return retorno, tuple(barrados_na_escrita)
++        return retorno, {pk: motivo for pk, (_, motivo) in barrados_na_escrita.items()}
+--- a/ponto/management/commands/celula_veredito_velho.py
++++ b/ponto/management/commands/celula_veredito_velho.py
+@@ -59,2 +59,7 @@
+-        if o['json'] and o['antes'] and os.path.realpath(o['json']) == os.path.realpath(o['antes']):
+-            raise CommandError('--json e --antes devem apontar para caminhos reais distintos.')
++        json_path, antes_path = o['json'], o['antes']
++        if json_path and antes_path and (
++            os.path.realpath(json_path) == os.path.realpath(antes_path)
++            or (os.path.exists(json_path) and os.path.exists(antes_path)
++                and os.path.samefile(json_path, antes_path))
++        ):
++            raise CommandError('--json e --antes devem apontar para arquivos distintos.')
+@@ -135 +140 @@
+-        barrados = set()
++        barrados = {}
+@@ -202 +207 @@
+-        pks_barrados = sorted(barrados)
++        vetos = sorted(barrados.items())
+@@ -205 +210 @@
+-                              f'PKs: {pks_barrados}')
++                              f'PKs e motivos: {vetos}')
+@@ -268,2 +273,2 @@
+-                           'barrados': [{'pk': pk, 'motivo': 'guarda do recálculo'}
+-                                        for pk in pks_barrados]}, fh, indent=1)
++                           'barrados': [{'pk': pk, 'motivo': motivo} for pk, motivo in vetos]},
++                          fh, indent=1)
+--- a/ponto/management/commands/aplicar_09_corte_b.py
++++ b/ponto/management/commands/aplicar_09_corte_b.py
+@@ -175,3 +175,7 @@
+-        json_path = o.get('json')
+-        if json_path and o['antes'] and os.path.realpath(json_path) == os.path.realpath(o['antes']):
+-            raise CommandError('--json e --antes devem apontar para caminhos reais distintos.')
++        json_path, antes_path = o.get('json'), o['antes']
++        if json_path and antes_path and (
++            os.path.realpath(json_path) == os.path.realpath(antes_path)
++            or (os.path.exists(json_path) and os.path.exists(antes_path)
++                and os.path.samefile(json_path, antes_path))
++        ):
++            raise CommandError('--json e --antes devem apontar para arquivos distintos.')
+@@ -216,0 +221 @@
++                vetos = sorted(barrados.items())
+@@ -220 +225 @@
+-                        f'PKs: {sorted(barrados)}')
++                        f'PKs e motivos: {vetos}')
+@@ -359,2 +364,2 @@
+-                           'barrados': [{'pk': pk, 'motivo': 'guarda do recálculo'}
+-                                        for pk in sorted(barrados)]}, fh, indent=1)
++                           'barrados': [{'pk': pk, 'motivo': motivo} for pk, motivo in vetos]},
++                          fh, indent=1)
+--- a/ponto/management/commands/diff_reclassificar_partido.py
++++ b/ponto/management/commands/diff_reclassificar_partido.py
+@@ -60,2 +60,7 @@
+-        if o['json'] and o['antes'] and os.path.realpath(o['json']) == os.path.realpath(o['antes']):
+-            raise CommandError('--json e --antes devem apontar para caminhos reais distintos.')
++        json_path, antes_path = o['json'], o['antes']
++        if json_path and antes_path and (
++            os.path.realpath(json_path) == os.path.realpath(antes_path)
++            or (os.path.exists(json_path) and os.path.exists(antes_path)
++                and os.path.samefile(json_path, antes_path))
++        ):
++            raise CommandError('--json e --antes devem apontar para arquivos distintos.')
+@@ -174 +179 @@
+-            barrados = set()
++            barrados = {}
+@@ -178 +183 @@
+-                        _, pks_barrados = recalcular_fechamento_mes(
++                        _, barrados = recalcular_fechamento_mes(
+@@ -181 +185,0 @@
+-                        barrados.update(pks_barrados)
+@@ -226,0 +231 @@
++                    vetos = sorted(barrados.items())
+@@ -230 +235 @@
+-                            f'PKs: {sorted(barrados)}')
++                            f'PKs e motivos: {vetos}')
+@@ -233,0 +239 @@
++                        raise _Rollback()
+@@ -281 +287 @@
+-        if cxr:
++        if cxr and not barrados:
+@@ -296 +302 @@
+-        if alvo is not None:
++        if alvo is not None and not barrados:
+@@ -311 +317,20 @@
+-        # ---- o DIFF
++        if barrados:
++            comparativo = 'INVALIDO'
++            self.stdout.write(f'Comparativo de dinheiro/TXT {comparativo}.')
++            por_colab, entram, saem = {}, [], []
++        else:
++            comparativo = 'VALIDO'
++            por_colab, entram, saem = self._comparar(antes_f, depois_f, antes_x, depois_x)
++        if o['json']:
++            with open(o['json'], 'w') as fh:
++                json.dump({'plano': [{'te': t.pk, 'de': t.tipo_base, 'para': n} for t, n in alvos],
++                           'por_colab': {str(k): v for k, v in por_colab.items()},
++                           'entram': entram, 'saem': saem,
++                           'comparativo': comparativo,
++                           'barrados': [{'pk': pk, 'motivo': motivo} for pk, motivo in vetos]},
++                          fh, indent=1)
++            self.stdout.write('lista: %s' % o['json'])
++        if barrados:
++            raise CommandError('A guarda impediu o recálculo completo da frota.')
++
++    def _comparar(self, antes_f, depois_f, antes_x, depois_x):
+@@ -352,6 +377 @@
+-        if o['json']:
+-            with open(o['json'], 'w') as fh:
+-                json.dump({'plano': [{'te': t.pk, 'de': t.tipo_base, 'para': n} for t, n in alvos],
+-                           'por_colab': {str(k): v for k, v in por_colab.items()},
+-                           'entram': entram, 'saem': saem}, fh, indent=1)
+-            self.stdout.write('lista: %s' % o['json'])
++        return por_colab, entram, saem
+```
+
+</details>
 
 ## 28/11 22:24 · sessao 8d411e1e3dcd · FERIADO-SEM-LIMITE-DO-SUPRIMIDO · verificador · origem=Code
 
@@ -761,57 +937,4 @@ O resultado é o mesmo do pré-c8: o `getattr(None, 'ausencia_id', None)` já pr
 
 Suíte Django da c8, incidência em produção e identidade da ausência no col327 real: [nao verificado]. [nao verificado]
 
-## 28/11 21:23 · sessao 736265f2a005 · FERIADO-SEM-LIMITE-DO-SUPRIMIDO · construtor · origem=Code
-
-Implementei a c11f na base `6387618f4`. Na escrita guardada de 09/2026, o recálculo visita os colaboradores por PK crescente. Um PK maior já registrado na transação barra o candidato com `ordem_travas`. PKs menores ou iguais permitem seguir para a conferência da Empresa, que precisa estar registrada antes do primeiro sentinela de Colaborador. Assim, um lote elegível da mesma empresa, sem TXT vigente e com as travas na ordem, pode gravar todos os colaboradores. [fechamento.py](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/services/fechamento.py:618) · `app/ponto/services/fechamento.py:930–959` · `app/folha/export.py:611–623,631–646`
-
-`aplicar_09_corte_b` e `diff_reclassificar_partido` optam pelo retorno com todos os PKs barrados. Com `--aplicar`, qualquer veto gera `CommandError` dentro do `atomic`, com a contagem e os PKs distintos em ordem crescente. O erro desfaz os recálculos anteriores do lote e, no `diff`, a reclassificação dos templates. O `diff` inclui também os vetos da autópsia opcional na contagem. `app/ponto/services/fechamento.py:1387–1390` · [aplicar_09_corte_b.py](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/aplicar_09_corte_b.py:213) · [diff_reclassificar_partido.py](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/diff_reclassificar_partido.py:208) · `app/ponto/management/commands/diff_reclassificar_partido.py:158–165,201–215`
-
-### Ordem das portas
-
-| Porta | Ordem |
-|---|---|
-| Cadastro e transferência | **Colaborador** pela `PerguntaDisputa.trava_na_ordem` → conferência da situação → `save`. `app/colaboradores/services/colaborador.py:72–91,152–160` |
-| Geração e regeração do TXT | **Empresa** por `travar_entrega` (`FOR NO KEY UPDATE`) → montagem → registro do TXT na transação. `app/folha/export.py:587–599` · `app/folha/views.py:104–105,134–135,305–308` · `app/folha/management/commands/regerar_txt_dominio.py:64–67,123–127` |
-| Recálculo guardado | Confere os registros → **Empresa de `e0`** → **Colaborador por PK crescente** pela porta canônica (`FOR UPDATE`) → relê `e1` → consulta K6 se `e1 == e0`. A reabertura adquire Colaborador na mesma ordem de PK. `app/ponto/services/fechamento.py:618–620,930–959,1613–1622` · `app/chamados/models.py:2956–2972` · `app/chamados/services/disputa_emissao.py:1674–1679` |
-
-### Três contraexemplos do ver1
-
-1. **Transferência A → B.** Se a transferência confirma após a carga de A e antes da trava de Colaborador, a releitura encontra B e barra por `empresa_alterada`, com ou sem TXT em B. A única Empresa considerada para aquisição é A. Se o recálculo já chegou ao K6, a transferência espera pela trava de Colaborador. `app/colaboradores/views.py:1423–1428` · `app/colaboradores/services/colaborador.py:152–160` · `app/ponto/services/fechamento.py:935–959`
-2. **TXT entre K6 e `save`.** Esta é a corrida de vigência. Se o recálculo obtém Empresa primeiro, a geração espera a transação terminar. Se o TXT confirma primeiro, o K6 individual encontra a entrega e barra antes de gravar o mensal ou lavrar `DiaPago`. `app/folha/views.py:104–105,134–135,305–308` · `app/ponto/services/fechamento.py:928–959,1006–1009,1198–1218,1257–1258`
-3. **Reativação na leitura pura.** Vale o recorte materializado. É a opção mais restritiva porque somente os PKs já elegíveis naquela lista podem aparecer na resposta, inclusive quando a chamada recebe `[pk]`. Uma reativação posterior só entra na próxima chamada. A leitura pura usa `nullcontext`. `app/ponto/services/fechamento.py:501–506,597–599,621–639,668–670,928–930` · `app/colaboradores/services/desligamento.py:235–247`
-
-### Chamadores com `atomic` externo na 09
-
-Quando o `atomic` atravessa empresas, a próxima Empresa só passa se já estava registrada antes do primeiro Colaborador. Mesmo com Empresas pré-registradas, um PK abaixo do maior já travado recebe `ordem_travas`. Isso vale também quando o primeiro colaborador foi barrado pelo K6 e suas travas permanecem no `atomic` externo. `app/ponto/services/fechamento.py:928–959` · `app/folha/export.py:611–623` · `app/chamados/services/trava_do_colaborador.py:16–24`
-
-| Chamador | Sem TXT vigente | Com TXT vigente |
-|---|---|---|
-| `desvio_o68b` | A autópsia recalcula o lote que satisfaz a ordem e reverte o ensaio. `--reverter` usa a porta própria de restauração. | K6 barra os candidatos que chegam a ele. A autópsia reverte. `app/ponto/management/commands/desvio_o68b.py:89–99,184–199` · `app/ponto/services/fechamento.py:956–959` |
-| `folga_que_sumiu` | O lote ou recorte nomeado recalcula os admissíveis e reverte. | K6 barra os admissíveis pela ordem e o ensaio reverte. `app/ponto/management/commands/folga_que_sumiu.py:48,66–75` · `app/ponto/services/fechamento.py:930–959` |
-| `regen_exportada` | Pelo passivo, Colaborador já chega travado. Sem Empresa anterior, o recálculo barra por ordem. O retrato subsequente pode gravar sob seu próprio K6. | Na mesma entrada pelo passivo, o recálculo barra por ordem e o K6 do retrato barra a escrita. `app/chamados/services/passivo_validado.py:393–409,490–516` · `app/ponto/portas/regen_exportada.py:174–195` · `app/ponto/services/dia_pago.py:481–499,567–578` |
-| `aplicar_09_corte_b` | Recalcula por empresa no mesmo `atomic`. Com zero vetos, segue para as restaurações. Um veto de ordem faz `--aplicar` falhar e reverter. | Um veto do K6 ou de ordem faz `--aplicar` listar os PKs e reverter antes das restaurações. `app/ponto/management/commands/aplicar_09_corte_b.py:197–229,277–290` |
-| `celula_veredito_velho` | Com `--so-recalculo`, seguem os lotes admissíveis pela ordem. Se o cartório já registrou Colaborador sem Empresa anterior, o recálculo barra. O ensaio reverte e `--aplicar` desliga o recálculo. | Além dos vetos de ordem, K6 barra quem chega a ele. `app/ponto/management/commands/celula_veredito_velho.py:90–99,133–159` · `app/ponto/services/cartorio.py:1019–1034` · `app/ponto/services/fechamento.py:930–959` |
-| `plano_b_no_dinheiro` | O lote ou recorte nomeado recalcula os admissíveis e reverte. | K6 barra os admissíveis pela ordem e o ensaio reverte. `app/ponto/management/commands/plano_b_no_dinheiro.py:104–116` · `app/ponto/services/fechamento.py:930–959` |
-| `diff_reclassificar_partido` | A autópsia opcional reverte em transação própria. No lote, `--aplicar` só prossegue se houver zero vetos. Um veto de ordem desfaz também a reclassificação. | Um veto do K6 ou de ordem faz `--aplicar` listar os PKs e reverter antes da restauração de saldo. `app/ponto/management/commands/diff_reclassificar_partido.py:158–167,201–238` |
-
-### Consultas e travas
-
-A c11f acrescenta **zero consultas e zero aquisições à sequência de um candidato que já passava**. A ordenação entra no `SELECT` do lote e o veto por PK lê o registro em memória. Um candidato que agora passa com Empresa já registrada faz **6 consultas** no trecho da guarda, ou **7** com histórico de TXT. Dessas, uma solicita a trava de Colaborador, reentrante se o PK já estiver travado. Se a guarda precisa adquirir Empresa, são **7 ou 8 consultas** e uma aquisição adicional de Empresa. O veto de ordem ocorre antes das consultas e aquisições desse trecho. Contagem por leitura do código, excluindo savepoints, consulta inicial da L-113 e trilha agregada. `app/ponto/services/fechamento.py:603–620,930–959,1367–1383,1552–1559,1613–1622` · `app/chamados/services/trava_do_colaborador.py:39–46` · `app/chamados/models.py:2969–2972` · `app/folha/export.py:595–599,681–687` · `app/folha/models.py:203–215`
-
-### REDs e mutantes para o Opus
-
-A guarda da WRAPPER nesta cópia ainda recusa arquivos de teste. Os casos seguem descritos para o rito RED-CERTO. `CLAUDE.md:386–390` · `bin/codex_pergunta.sh:176–180`
-
-| RED | Asserção e mutante |
-|---|---|
-| **Lote aberto e ordem por PK** | Mesma empresa sem TXT, `C1.pk < C2.pk`, C2 antes por nome. Em `atomic` externo, exigir os dois mensais e as duas lavras, em ordem C1 → C2. Concorrer com a reabertura e exigir que as duas transações terminem. Mutantes: voltar à ordem por nome ou barrar qualquer outro PK já travado. `app/ponto/services/fechamento.py:618–620,935–959,1198–1258` · `app/chamados/services/disputa_emissao.py:1674–1679` |
-| **Registros preexistentes** | Com Empresa registrada primeiro, PK maior já travado barra antes da trava do candidato e do K6 individual. PK menor ou igual permite seguir. Empresa ausente ou registrada depois barra. Mutantes: trocar `>` por `>=` ou aceitar Empresa pela mera presença no registro. `app/ponto/services/fechamento.py:935–956` · `app/folha/export.py:611–623` |
-| **Rollback de `--aplicar`** | Em cada comando, fazer um recálculo gravar antes de um veto posterior. Exigir saída com erro, contagem, todos os PKs e rollback do mensal e do `DiaPago`, incluindo os templates no `diff`. Cobrir dois retornos barrados e mais de 200 PKs. Mutantes: ignorar o retorno, manter só o último retorno, usar a trilha truncada ou levantar o erro fora do `atomic`. `app/ponto/services/fechamento.py:1379–1390` · `app/ponto/management/commands/aplicar_09_corte_b.py:197–220` · `app/ponto/management/commands/diff_reclassificar_partido.py:201–215` |
-| **Transferência entre K6 e `save`** | Após K6 liberar, a transferência espera. Inverta e confirme A → B antes da trava de Colaborador. Exija `empresa_alterada`, sentinelas preservadas e zero tentativa de travar B. Mutantes: retirar a trava de Colaborador, ignorar `e1 != e0` ou tentar travar B. `app/colaboradores/services/colaborador.py:152–160` · `app/ponto/services/fechamento.py:947–959` |
-| **TXT entre K6 e `save`** | Após K6 liberar, a geração espera Empresa. Inverta e confirme o TXT primeiro. Exija veto e preservação do mensal, `DiaPago`, conteúdo e hash do TXT. Cubra mensal aberto, aprovado e lavra avulsa. Mutantes: retirar a trava de Empresa ou decidir com a consulta inicial da L-113. `app/folha/views.py:134–135,305–308` · `app/folha/models.py:174–188` · `app/ponto/services/fechamento.py:593–606,930–959,1198–1258` |
-| **Reativação na leitura pura** | Com TXT vigente, reative um desligado fora da janela após materializar o universo. Exija `{}` em lote e com `[pk]`, zero trava ou trilha da guarda e o mensal sentinela na próxima chamada. Mutante: reconsultar a elegibilidade para montar o laço. `app/ponto/services/fechamento.py:501–506,621–639,683–685,928–930,1367–1390` · `app/colaboradores/services/desligamento.py:235–247` |
-
-Compilação em memória dos três arquivos e `git diff --check` concluídos. Suíte, REDs, mutantes, concorrência em PostgreSQL e estado da 09 em produção **[nao verificado]**. [nao verificado]
-
-_9030 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9031 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
