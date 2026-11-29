@@ -11089,6 +11089,10 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 20:06:57 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:ab17f826bf (929 car., na trilha privada)
+
+**29/11 20:04:49 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b11036b91e (318 car., na trilha privada)
+
 **29/11 19:21:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:145edc159f (188 car., na trilha privada)
 
 **29/11 19:21:06 disjuntor (NEGOU CHAVE)** -- agente a16d6b8c268e8b6d1 -- Bash -- alvo sha1:f493e78a0c (2809 car., na trilha privada)
@@ -16144,6 +16148,12 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 19:55 colhido PISTA3-CHROMIUM-SAI c3/r.rc (19:53) rc=2: PORTAO (load5 9,01), Codex nao chamado; redisparo no 1o despertar com load5 < 6
 - 20:00 colhido CLASSE-D-NA-FRENTE-DA-E4D residual/r.rc (20:00) rc=0: SOMBRA pela censo_alcance de agora -- universo 1647, fio_morto_alcance 35, a=3 b=0 c=1 **d=23** e=8 (24/11: d=31); os 23 = colab_na_lista_cxr_dia_fora, sem_porta, oper, semC5 (22 emp2, 1 emp4). Pela linha DECIDIDO 19:20: d>0 -> construtor do residual
 - 20:00 PUXADA CLASSE-D-NA-FRENTE-DA-E4D c4 -> vaga 2 (1a da espinha, na frente da F8 c1 na ordem de disparo): montada em /home/ronald/wt-codex-classe-d-residual-200048, brief pede classificar ESTRUTURA x CADASTRO (L-099) antes de curar; disparo com load5 < 6 (agora 13,08). Ordem de disparo: CHROMIUM c3, CLASSE-D c4, F8 c1, SUITE c2, F4 c2
+- 20:05 colhido FERIADO-L097-MOTOR pouso/pista3/r.rc (20:00) rc=0: bin/pista_certifica.sh rc 0 -- CERTIFICA sha=cab4c52e6 camadas=5397516d7fb4 Found=18632 podados=3 Ran=18629 rc=0 oom=0; OK (skipped=42, expected failures=46)
+- 20:05 superado FERIADO-L097-MOTOR pouso/inteira2/r.rc (20:04) rc=0: mesma arvore cab4c52e6 na VM, OK (skipped=42, expected failures=46) Ran 18629 -- volta superada pela pista3 que certificou primeiro (PRE-APROVADO (a))
+- 20:05 L097-POUSO-NA-PISTA3 LADO A LADO (arvore cab4c52e6, inteira de pouso): PISTA3 19:47:00 -> 20:00:22 = 13 min 22 s (Ran 18629 em 777 s, certifica rc 0) | VM 19:28 -> 20:04:36 = ~36 min (Ran 18629 em 2060 s, load5 9-14 no cliente) -- vale a da pista3
+- 20:06 FERIADO-L097-MOTOR DIFF de frota na SOMBRA lancado (logs/FERIADO-L097-MOTOR/pouso/diff/; l097diff_antes = main 7313080f5, l097diff_depois = SOMBRA_ARVORE da arvore certificada cab4c52e6; competencias 10, 11 e 12, 3 empresas, recalcular_fechamento_mes somente_leitura em REPEATABLE READ READ ONLY com rollback, hash do FechamentoMensal antes/depois; a forma da herancadiff sem o observador de virada). Depois: opus final com o DIFF anexo
+- 20:06 CODEX-FAZ-TUDO-WRAPPER-2 c10 selo n_vagas RELANCADO pela DECISAO 19:22 (inteira da L097 colhida; load 4,4/6,8): mesmo lanca.sh, codigo da c10 intocado (aval W2-C10-E-DESLIGADO-SEGUE); a rodada sob carga guardada em c10/nvagas/sob_carga/
+- 20:07 superado CODEX-FAZ-TUDO-WRAPPER-2 c10/nvagas/sob_carga/selo.rc (20:06) rc=124: copia da rodada sob carga (timeout 2400), superada pela relancada de 20:06
 - 09:08 REORDENA raia INSTRUMENTO do Codex (aval 0905, motivo: tamanho e lista fechada pelos 4 dossies rc 0): PISTA3-CHROMIUM-SAI (10-20 linhas, so app/docs) > INVENTARIO-GERADOR (220-380, bin/ fora da lista); CODEX-CUSTO-POR-OBRA e PISTA3-NA-ESTEIRA -> fila do opus 02/12. BACKLOG ORDEM-VIVA-2911-0905 e RAIAS atualizados; a vaga de instrumento abre so depois do pouso da WRAPPER-2. PRONTO do 0905: 4 dossies rc 0, verordem verde.
 - 09:09 colhido DESLIGADO-PORTA-DO-CHAMADO c13/inteira/r.rc (09:06) rc=1: job 1129085344_523a8810 sha 523a8810, Ran 18546, FAILED (failures=1), oom=0 -- unico vermelho chamados.tests.test_contract_status_literal em colaboradores/services/desligamento.py:272 (`_vivas_ancoradas('fechado')` casa o PAT de tupla literal); mypy e chromium VERDES na inteira (o INTERNAL ERROR local era do ambiente). PUXADA DESLIGADO-PORTA-DO-CHAMADO c14 -> vaga 1, Codex construtor em wt nova (logs/DESLIGADO-PORTA-DO-CHAMADO/c14/wt.txt), selo intocado, sem allowlist; a wt 170518 fica com o .mypy_cache de root (erro meu 08:5x) ate o descarte.
 - 09:11 colhido DESLIGADO-PORTA-DO-CHAMADO c14/r.rc (09:09) rc=0 (c14/r.md.rc idem): a literal vira decidir(status_local, 'ENCERRAR').novo_estado (mesma via de encerrar, chamados/models.py:1902); conferido aberto/em_analise/registrado -> fechado; commit 63934a5d6 na wt 090726, 0 except, ruff ok, local status_literal 4 OK + sem_banco 10 OK + ancoras 1 OK. Inteira pre-opus da c14 lancada na pista3 (logs/DESLIGADO-PORTA-DO-CHAMADO/c14/inteira/).
