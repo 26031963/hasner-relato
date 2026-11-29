@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 10:02** · publicado em **29/11/2026 10:02** (UTC-3)
+> Ultima resposta processada: **29/11/2026 10:07** · publicado em **29/11/2026 10:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 10:07 · sessao d6edf17cb1d5 · PAR-PELO-TURNO · construtor · origem=Code
+
+Corrigi o **C9 × L-084** sobre `aebeee441`. O pareador julga as pontas do dia depois dos fechos O68b e O95. Se a L-084 descrever o dia como fora do cadastro, o C9 é retirado e os pares continuam fechados. A correção reutiliza o limiar do motor e a saída posicional. `app/ponto/turnos.py:172–210,1551–1556` · `app/ponto/motor_calculo_v2.py:2046–2060`
+
+**Arquivos tocados** · [turnos.py:172](/home/ronald/wt-codex-par-pelo-turno-111717/app/ponto/turnos.py:172), [test_par_pelo_turno_c1v17.py:59](/home/ronald/wt-codex-par-pelo-turno-111717/app/ponto/tests/test_par_pelo_turno_c1v17.py:59) e [test_medida_turno_do_par.py:108](/home/ronald/wt-codex-par-pelo-turno-111717/app/core/tests/test_medida_turno_do_par.py:108). O diff tem **0 `except` novos**. A cópia segue sobre `aebeee441`, sem merge e sem operação de escrita no banco.
+
+### RED → mutante
+
+| Caso | Resultado no `aebeee441` | Mutante |
+|---|---|---|
+| **C9 com vários pares** | Com desvio de 3 h exatas na primeira ponta do dia, o par longo fecha com C9. Com 3 h + 1 s e a outra ponta também distante, a base ainda publica C9. A correção passou. `app/ponto/tests/test_par_pelo_turno_c1v17.py:93–115` | Trocar `return _aplicar_l084_do_dia_a_c9(turnos)` por `return turnos`. Rodei em memória e o C9 indevido voltou. `app/ponto/turnos.py:1556` |
+| **4b, dois donos na folha** | A carga real da folha deu **16 h em 20/10 e 0 h em 21/10**. O teste exige **8 h em cada dono**. O controle de pausa declarada manteve **8 h no primeiro dono e 0 h no seguinte**. Aguarda `RAMO2-HERANCA-VAO`. `app/ponto/tests/test_par_pelo_turno_c1v17.py:59–91` | Restaurar a herança incondicional do dia anterior para qualquer vão de `0 <= gap <= 6 h`. `app/ponto/motor_calculo_v2.py:2516–2536` |
+| **07:00 → 01:00, Gestão de HE** | Com marco de ensaio às 20:00, o par fechou com C9, **1.080 min trabalhados** e **180 min noturnos**. A Gestão recebeu lista vazia e a folha apurou **300 min de HE automática**. O teste exige esses 300 min como pendência. Aguarda `RAMO2-B` para o turno que não cruza no cadastro. `app/ponto/tests/test_par_pelo_turno_c1v17.py:117–149` · `app/docs/PROMPTS.md:3065` | Restaurar o retorno da saída pós-virada com zero minutos para classificação e deixar a cauda entrar no excedente automático. `app/ponto/janela_he.py:188–199` · `app/ponto/motor_calculo_v2.py:2953–2970` |
+| **Col129, 15 → 16/11** | Com CCT de ensaio vigente que concede prorrogação, a base apurou **462 min de relógio**, ante **510 min** esperados. O controle sem prorrogação deu **420 min** e a leitura do dia seguinte deu **0 h noturnas**. Aguarda `RAMO2-B` para o turno que cruza. `app/ponto/tests/test_par_pelo_turno_c1v17.py:151–186` | Voltar a recortar a saída de 06:30 no marco de 05:42 antes de calcular o noturno. `app/ponto/motor_calculo_v2.py:1854–1863,2872–2905` |
+
+Os quatro testes novos falharam na base com **6 falhas de asserção e 0 erros**. Com a cura, ficaram **3 testes vermelhos**, com os pré-requisitos nas docstrings. A execução dos mutantes sobre as três curas pendentes está **[nao verificado]**. A certificação cabe ao Code e ao opus verificador. `app/ponto/tests/test_par_pelo_turno_c1v17.py:59–186`
+
+### Quem escreve e quem lê
+
+| Campo | Escritor e leitores |
+|---|---|
+| `Turno.data_turno`, `entrada`, `saida`, `batidas`, `aberto` e `c9` | `_mk` monta o turno e recebe o C9 de `_c9_do_par`. `_aplicar_l084_do_dia_a_c9` pode limpar só `c9`. `_borda_posicional` lê as marcas e as bordas. `pares_separados_pelo_teto` lê o carimbo, confere os PKs e entrega `hi`, `hf`, `vao_min` e `teto_min` a `teto_na_lista.medir`. Cadastro × Realidade lê o retrato lavrado. `app/ponto/turnos.py:172–230,329–358,688–755` · `app/ponto/services/teto_na_lista.py:51–67,91–105` · `app/escala/services/cadastro_realidade.py:425–429` |
+| `Batida.pk`, `timestamp` e marcos `hi`/`hf` | A inserção pela porta `registrar_batida` grava o instante e recebe a identidade da linha. `_chave_batida` lê o PK e a L-084 lê os instantes. `montar_dna` produz os marcos congelados e `marcos_dna_periodo` os entrega ao pareador. `app/ponto/registro_batida.py:118,171–178` · `app/ponto/turnos.py:167–188,352` · `app/ponto/management/commands/gerar_celulas.py:73,104` · `app/escala/utils.py:84` |
+| `dia_da_jornada`, `horas_trabalhadas`, `minutos_trabalhados`, `minutos_extra` e minutos noturnos | O motor escreve os períodos e o mapa de dias. O fechamento compõe o mapa por fatia e escreve `FechamentoMensal.horas_trabalhadas`. DiaPago, espelho e cartão leem os valores pelas portas existentes. `app/ponto/motor_calculo_v2.py:1038,1117–1119,2898–2970` · `app/ponto/services/fechamento.py:315–321,897–898` · `app/ponto/services/dia_pago.py:174–181` · `app/ponto/services/espelho.py:50` · `app/relatorios/cartao_pela_celula.py:111` |
+| Pendência de HE e régua noturna | `espelho.montar_dias` publica `he_fora_da_janela`. `he_pendente_lavrado` soma os minutos e grava o retrato que a Gestão lê. O cadastro do sindicato grava vigência e prorrogação. `regua_para` seleciona a aplicação e `get_motor_cct` entrega a cláusula ao motor. `app/ponto/services/espelho.py:789` · `app/ponto/services/he_pendente_lavrado.py:138–159,183–212` · `app/ponto/services/gestao_he.py:428–434` · `app/core/views_config.py:290–323` · `app/core/regua_cct.py:231–275,428–466` |
+
+### Verificação local e pista
+
+- **Sem banco**, com dublês de infraestrutura, passaram **63 testes do recorte**, **27 complementares** e **35 da catraca**. Revalidei 4c em **0,00 h**, dia por PK na borda, segunda virada, corte por instante no PDF, espelho e GET, e crédito noturno único. Os controles de limiar estrito, **26 h**, **26 h + 1 s**, pausa real e jornadas distintas também passaram. `app/ponto/tests/test_par_c1v8_reds.py:117,162,202` · `app/ponto/tests/test_par_pelo_turno_c1v11.py:166,184` · `app/ponto/tests/test_par_pelo_turno_c1v12.py:63` · `app/ponto/tests/test_par_pelo_turno.py:303,313,408,420,435,561` · `app/core/tests/test_medida_turno_do_par.py:506`
+- **Ficam para a pista** os três testes de `ParPeloTurnoFinanceiroTest`, incluindo a guarda do TXT e do gravado da 09, e os cinco de `ParPeloTurnoC1v6LeitoresTest`, incluindo 4c e segunda virada no cartão. O gravado real da 09, a CCT efetiva do col129, a matriz dos 29 casos, o diff da competência 11 e a suíte integrada seguem **[nao verificado]**. `app/ponto/tests/test_par_pelo_turno.py:598,637,657,687` · `app/relatorios/tests/test_par_pelo_turno_c1v6_pdf.py:14,51,59,72,100,121`
 
 ## 29/11 10:02 · sessao bcce2cb4cf7f · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
 
@@ -720,48 +751,4 @@ Faltam a janela de quarentena por colaborador, o juiz temporal `colab_em_quarent
 
 **BLOQUEADA PELO PROIBIDO** — a UI depende do núcleo temporal interrompido, e o alerta em `app/ponto/management/commands/escalonar_chamados_supervisao.py:46` ainda lê só o silêncio por chamado. `app/docs/BACKLOG.md:903`, `app/docs/CORTES.md:491`.
 
-## 29/11 09:14 · sessao 6b9fb4e84f69 · AUSENCIA-EFEITO-PELO-ESTADO · leitura · origem=Code
-
-## 1. Já faz?
-
-**O GET cumpre o pedido. A edição pelo painel ainda pode deixar a lista mostrando o efeito antigo.** O BACKLOG registra a obra como **FECHADA em 17/11**. Na cópia lida, `/ponto/ausencias/` chama `lista_ausencias`, que renderiza `ponto/ausencias.html`. `app/docs/BACKLOG.md:846` · `app/config/urls.py:29` · `app/ponto/urls.py:53` · `app/ponto/views.py:2353`
-
-- **Coluna Efeito.** `veredito_de(ausencia)` passa `tipo` e `status` a `veredito_do_tipo`. `rejeitada` devolve `rejeitado` antes de consultar o catálogo. A célula usa `data-value="rejeitado"` e mostra **SEM EFEITO** em cinza. Aprovadas e as duas filas abertas recebem o efeito vigente do tipo. `app/ponto/services/dia_decidido.py:80` · `app/ponto/services/dia_decidido.py:511` · `app/ponto/views.py:2351` · `app/templates/ponto/ausencias.html:158` · `app/ponto/tests/test_ausencia_efeito_pelo_estado.py:164`
-- **Chips e filtro.** A view agrupa por `(tipo, status)` e consulta o mesmo juiz. `?efeito=abona|desconta|suprime` seleciona os pares do veredito correspondente. Rejeitadas ficam fora dos três efeitos e aparecem pelo chip **Rejeitada**. Cada chip conserva o recorte e o filtro da outra dimensão, e conta as linhas que seu link abre. `app/ponto/views.py:2190` · `app/ponto/views.py:2244` · `app/ponto/views.py:2265` · `app/ponto/views.py:2288` · `app/ponto/views.py:2310` · `app/templates/ponto/ausencias.html:48`
-
-O anexo registra **201 de 404 rejeitadas** com tipo que abonava na leitura histórica. Quantidade atual em produção, execução em navegador e identidade Git da cópia com o hash informado ficam **[nao verificado]**. `app/docs/BACKLOG.md:858`
-
-## 2. O que falta
-
-- **Atualizar a lista após salvar no painel.** O POST grava o tipo e pode reavaliar o estado de uma ausência aberta. No sucesso, o JavaScript atualiza apenas **Data** e **Tipo** e reabre o painel. Na simulação em memória do script, trocar um atestado aprovado por falta deixou **Falta | ABONA**, com `data-value="abonado"`. Chips e presença no recorte também ficam antigos. A correção cabe no template, refazendo o GET da mesma URL após o sucesso e reabrindo o painel se a linha ainda estiver no recorte. `app/ponto/views.py:2973` · `app/ponto/services/ausencia.py:646` · `app/ponto/services/ausencia.py:674` · `app/core/respostas.py:63` · `app/templates/ponto/ausencias.html:249`
-- **Conservar o efeito ao clicar em Filtrar.** O formulário GET envia `status` num campo oculto e omite `efeito`. Assim, combinar um chip de efeito com um recorte pelo formulário perde o chip ativo. `app/templates/ponto/ausencias.html:65` · `app/templates/ponto/ausencias.html:71` · `app/ponto/views.py:2261`
-- **C4(c).** A caixa de pendentes já usa `por_status(_base, 'pendente')`. O teste verifica o número das duas filas, e o BACKLOG registra a falta de um teste que detecte se a caixa deixar de passar por essa função. `app/ponto/views.py:2305` · `app/ponto/tests/test_ausencia_efeito_pelo_estado.py:452` · `app/docs/BACKLOG.md:846`
-
-## 3. Censo
-
-| Campo ou valor | Escritores, leitores e juiz |
-|---|---|
-| `Ausencia.tipo` e `status` | `criar_ausencia` grava o par inicial. `editar_ausencia_registro` grava o tipo. Aprovar, rejeitar e cancelar passam por `decidir` → `mudar_estado`. Anexar e reabrir também passam por `mudar_estado`. A rejeição das linhas derivadas de férias tem escritor próprio na mesma porta. A lista lê o par no agrupamento e por linha. `ABERTAS` define a caixa **Pendente**. `app/ponto/services/ausencia.py:483` · `app/ponto/services/ausencia.py:648` · `app/ponto/services/ausencia.py:912` · `app/ponto/services/ausencia.py:1033` · `app/ponto/services/ausencia.py:1088` · `app/ponto/services/ausencia.py:1320` · `app/ponto/services/ausencia.py:1494` · `app/ponto/views.py:2202` · `app/ponto/views.py:2351` · `app/core/juizes.py:265` |
-| `TipoAusencia.efeito`, veredito, texto e `?efeito=` | O cadastro chama `gravar_tipo_ausencia`. O juiz registrado do catálogo é `efeito_vigente`. O juiz que a lista consulta para o registro é `veredito_de` → `veredito_do_tipo`. A view deriva o veredito, o rótulo e os contadores para o GET. O template lê esses valores, e os chips geram o próximo GET. `Ausencia.efeito` continua sendo a propriedade por tipo. `app/ponto/views_tipos_ausencia.py:64` · `app/ponto/services/ausencia.py:1761` · `app/core/juizes.py:261` · `app/ponto/services/dia_decidido.py:80` · `app/ponto/services/dia_decidido.py:511` · `app/ponto/views.py:2267` · `app/ponto/views.py:2310` · `app/templates/ponto/ausencias.html:65` · `app/ponto/models.py:850` |
-| Recorte e selo `ANEXO!` | Formulário e links fornecem o recorte. `ausencias_vigentes` lê a janela, e `registro` válido troca a janela pela busca por PK. O selo lê `tipo_contradiz_documento`, que verifica documento e efeito de catálogo `desconta`. A porta de aprovação também lê esse predicado. `app/templates/ponto/ausencias.html:48` · `app/templates/ponto/ausencias.html:71` · `app/ponto/views.py:2227` · `app/ponto/turnos.py:3231` · `app/templates/ponto/ausencias.html:158` · `app/ponto/services/ausencia.py:745` · `app/ponto/services/ausencia.py:762` |
-
-## 4. Arquivos que a construção tocaria
-
-- `app/templates/ponto/ausencias.html` — template específico em `templates/`, fora do módulo proibido `app/ponto/` e de `app/folha/`. O formulário e o script são locais à página. Pelo aval informado, esse toque fica fora do gatilho de smoke do Ronald. `app/templates/ponto/ausencias.html:71` · `app/templates/ponto/ausencias.html:234`
-- `app/core/tests/test_smoke_clique_ausencia_efeito.py` — novo teste de tela proposto, fora de `ponto/`, `folha/`, `static/js` e dos templates base. Há um ensaio de clique em Chromium para usar como molde. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:21` · `app/core/tests/test_smoke_chromium.py:76`
-
-## 5. Tamanho e RED de tela
-
-**Pequeno**, estimativa de 20–40 linhas no template mais os testes de tela. O GET e o tratamento de recusa já existem. `app/ponto/views.py:2319` · `app/templates/ponto/ausencias.html:249`
-
-- **Salvar com a linha visível.** GET do mês com um atestado aprovado de tipo que abona → editar para `falta` de tipo que desconta → HTML mostra **DESCONTA**, `data-value="descontado"`, **Abona 0** e **Desconta 1**. `app/ponto/tests/test_ausencia_efeito_pelo_estado.py:34` · `app/ponto/services/dia_decidido.py:80` · `app/templates/ponto/ausencias.html:158`
-- **Salvar com `?efeito=abona` ativo.** Mesma edição → a URL mantém o efeito, a linha sai e aparece **Nenhuma ausência encontrada**. `app/ponto/views.py:2288` · `app/ponto/views.py:2320` · `app/templates/ponto/ausencias.html:183`
-- **Combinar chip e formulário.** Uma aprovada que abona e outra que desconta no mesmo recorte → abrir `?efeito=abona`, escolher o colaborador e clicar **Filtrar** → chip **Abona** continua ativo e só a primeira linha aparece. `app/templates/ponto/ausencias.html:65` · `app/templates/ponto/ausencias.html:71` · `app/ponto/views.py:2320`
-
-## 6. Perguntas de lei
-
-**0.** Os REDs usam o veredito, os estados e o recorte já definidos no GET. `app/ponto/services/dia_decidido.py:511` · `app/ponto/views.py:2265` · `app/ponto/views.py:2320`
-
-**CONSTROI NA VAGA 3** — corrigir a atualização após salvar e a perda do filtro no template da lista. `app/templates/ponto/ausencias.html:71` · `app/templates/ponto/ausencias.html:259`
-
-_9129 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9130 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

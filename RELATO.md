@@ -11057,6 +11057,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 10:07:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:28e027019e (251 car., na trilha privada)
+
 **29/11 09:56:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7af9e1b3d6 (310 car., na trilha privada)
 
 **29/11 09:52:49 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:abf9967bdc (45 car., na trilha privada)
@@ -16094,3 +16096,9 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 09:58 push do marco 0950 (bafb36d5b) lancado: logs/ORDEM-VIVA-2911-0950/push/.
 - 10:02 colhido DESLIGADO-PORTA-DO-CHAMADO c16/r.rc (10:02) rc=0: passivo so-dry (--apply/--reverter = CommandError com a fila DESLIGADO-PORTA-DE-REVERSAO), lapide L-111, 4 arquivos +45 -288, 0 except; commit 639401b31. ver5 (verificador) lancado com aval 0850, c12/opus e opus5d anexos.
 - 10:03 colhido FERIADO-L097-MOTOR c4/inteira/r.rc (10:03) rc=0: OK (skipped=42, expected failures=46), Ran 18571, pista3 sobre 923ed1ad7. A ver1 BLOQUEIA (falha aberta em _carregar_decisoes_he; revogacao sem relavratura) segue: c5 com brief pronto espera vaga (ordem 0950: DESLIGADO|C7|L097 depois de PAR e DIA).
+- 10:07 colhido PAR-PELO-TURNO c1v17/r.rc (10:07) rc=0: C9 x L-084 curado em turnos.py (C9 sai quando a L-084 diz dia fora do cadastro), mutante retorno->turnos rodado em memoria pelo construtor; REDs 4b (espera HERANCA), 07:00->01:00 e col129 (esperam RAMO2-B) seguem vermelhos com o pre-requisito na docstring; 0 except; commit bd059925e. Proximo: RED-CERTO pela sessao (motivo + mutante) e recorte ponto na pista.
+- 10:08 PAR-PELO-TURNO c1v17 recorte (4 modulos da obra) na pista3: job 1129100809_bd059925; esperado 3 vermelhos com pre-requisito e o resto verde.
+- 10:09 colhido PAR-PELO-TURNO c1v17/recorte/r.rc (10:09) rc=1: Ran 85, FAILED (failures=5) = so os subtestes dos 3 REDs com pre-requisito (4b x2, 07:00->01:00 x2, col129 prorrogacao); C9 x L-084 e os 81 vizinhos verdes. Esperado, nao reprovacao. Mutante do C9 (return turnos em turnos.py) na pista: logs/PAR-PELO-TURNO/c1v17/mutante/.
+- 10:11 RED-CERTO PAR-PELO-TURNO c1v17 conferido pela sessao: mutante 'return turnos' em turnos.py (logs/PAR-PELO-TURNO/c1v17/mutante/r.rc 10:09 rc=1) derruba test_c9_respeita_a_l084_do_dia_com_varios_pares (6 falhas = 5 dos pre-requisitos + o C9); com a cura o C9 fica verde. wt do mutante descartada. Leitura de estado RAMO2-B (pre-requisito da PAR) lancada: logs/RAMO2-B-EM-TURNO-QUE-CRUZA/estado1015/ (copia d63a32aec, 365 commits atras do main). L097 c5 espera o portao (load5 10,8).
+- 10:11 colhido PAR-PELO-TURNO c1v17/mutante/r.rc (10:09) rc=1: o mutante morre (RED-CERTO do C9 x L-084, linha acima).
+- 10:11 colhido DESLIGADO-PORTA-DO-CHAMADO c16/ver5/r.rc (10:10) rc=0: delta c14->c16 SEM BLOQUEIA (1 passivo so-dry FILA = a porta DESLIGADO-PORTA-DE-REVERSAO; 3 corrida 27 fora da efetivacao FILA; 6 ordem/escopo herdados FILA; 2,4,5,7 sem achado; 0 except). RED-CERTO do so-dry: mutante 'if False' no guard do handle lancado em logs/DESLIGADO-PORTA-DO-CHAMADO/c16/mutante/. Pouso segue esperando a lei DESLIGADO-PRONTO-COM-PASSIVO-SO-DRY; inteira e opus final andam.
