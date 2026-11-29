@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 15:58** · publicado em **29/11/2026 16:00** (UTC-3)
+> Ultima resposta processada: **29/11/2026 16:02** · publicado em **29/11/2026 16:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 16:02 · sessao b5747a888be0 · VIGIA-ORFAS-NO-ESTADO · construtor · origem=Code
+
+**VIGIA-ORFAS-NO-ESTADO c5** sobre `6fb9f0426`. Padrão `n/a` (instrumento). O reconciliador grava o total com carimbo ISO UTC no fim da medição. O vigia publica `nao sei` com motivo quando o total está sem carimbo ou truncado. O `mtime` só serve para detectar alteração durante a leitura. `app/docs/BACKLOG.md:2086` `app/chamados/management/commands/reconciliar_chamados.py:117` `bin/vigia_orfas_estado.py:43`
+
+ESTADO e RELATO usam a mesma frase produzida por `projetar_relato`. Com janela incompleta, ambos publicam `nao sei` pelo mesmo motivo. Se a prova retém o RELATO e falta a cópia pública, o RELATO segue para a raspagem só com cabeçalho e frase. `bin/vigia_orfas_estado.py:93` `bin/gerar_estado.py:324` `bin/relato.sh:69` `bin/relato.sh:121`
+
+### Arquivos tocados, escritores e leitores
+
+| Campo ou arquivo | Quem escreve e quem lê |
+|---|---|
+| Total, carimbo e `logs/reconciliador.log` | `reconciliar_chamados.py` escreve em stdout. A linha de cron encaminha a saída ao log. `vigia_orfas_estado.py` lê o total e o carimbo. `app/chamados/management/commands/reconciliar_chamados.py:118` `app/config/crons.py:395` `app/config/crons.py:1921` `bin/vigia_orfas_estado.py:43` |
+| Leitor adicional encontrado pelo `rg` em `app/` e `bin/` | `test_selo_universo_reconciliador.py` lê o stdout do mesmo comando. Ajustei a extração para consumir o total depois do carimbo e exercitei o leitor com stdout simulado. `app/chamados/tests/test_selo_universo_reconciliador.py:65` |
+| `agora`, `RELATO_FONTE` e `orfas_txt` | A CLI de `gerar_estado.py` captura `agora` e o passa ao vigia. `relato.sh` escolhe a origem a partir da prova. O projetor lê essa origem, insere a frase no RELATO temporário e a devolve para o ESTADO. `bin/gerar_estado.py:438` `bin/relato.sh:59` `bin/relato.sh:71` `bin/vigia_orfas_estado.py:101` `bin/gerar_estado.py:400` |
+| Páginas temporárias e públicas | `gerar_estado.py` grava o ESTADO temporário e `relato.sh` acrescenta o aviso de retenção quando aplicável. `vigia_orfas_estado.py` grava o RELATO temporário. `raspar_publico.py` lê os dois temporários e `nomes.json`, escreve as páginas em `$DEST` e fornece a cópia que a retenção pode reler. `bin/gerar_estado.py:421` `bin/relato.sh:78` `bin/vigia_orfas_estado.py:116` `bin/relato_nomes.sh:21` `bin/raspar_publico.py:19` `bin/raspar_publico.py:40` `bin/relato.sh:73` |
+| Fixtures e checagens | `test_vigia_orfas_no_estado.sh` escreve os insumos sintéticos, executa o recorte de publicação e relê as duas páginas e a origem. `bin/tests/test_vigia_orfas_no_estado.sh:92` `bin/tests/test_vigia_orfas_no_estado.sh:130` `bin/tests/test_vigia_orfas_no_estado.sh:163` |
+
+### Selos e RED-CERTO
+
+- `test_vigia_orfas_no_estado.sh` na base deu `rc=1`, `FALHAS=7`. Na c5 deu `rc=0`, `FALHAS=0`, com 19 casos. `bin/tests/test_vigia_orfas_no_estado.sh:219` `bin/tests/test_vigia_orfas_no_estado.sh:275`
+- `test_relato_afirma_com_prova.sh` e `test_painel_e_do_code.sh` deram `rc=0`, zero falhas. `bin/tests/test_relato_afirma_com_prova.sh:65` `bin/tests/test_painel_e_do_code.sh:28`
+
+| RED na base | Mutante executado na c5 |
+|---|---|
+| O produtor emite o total sem o carimbo do fim. | Remover o carimbo do stdout. `rc=1`, `FALHAS=1`. `bin/tests/test_vigia_orfas_no_estado.sh:175` |
+| Total sem carimbo sai como `3735` com `mtime` recente. | Voltar a datar o total pelo `mtime`. `rc=1`, `FALHAS=1`. `bin/tests/test_vigia_orfas_no_estado.sh:241` |
+| Fragmento truncado deixa sair o `3735` anterior. | Ignorar o fragmento do total. `rc=1`, `FALHAS=1`. `bin/tests/test_vigia_orfas_no_estado.sh:242` |
+| Nos três topos curtos, ESTADO sai com `16` e RELATO com `nao sei`. | Devolver ao ESTADO a medida anterior à decisão sobre a janela. `rc=1`, `FALHAS=3`. `bin/tests/test_vigia_orfas_no_estado.sh:243` |
+| Na retenção sem cópia, sai apenas o ESTADO. | Condicionar o par do RELATO na raspagem à existência da cópia anterior. `rc=1`, `FALHAS=1`. `bin/tests/test_vigia_orfas_no_estado.sh:135` `bin/tests/test_vigia_orfas_no_estado.sh:249` |
+
+O diff tem seis arquivos e zero `except` novos. A fila de formatos da agenda e fuso continua no cálculo existente. A certificação cabe ao Code e ao opus. Suíte Django com banco, crontab instalado, log e páginas em produção, commit e push da publicação **[nao verificado]**. `bin/vigia_orfas_estado.py:26` `CLAUDE.md:387`
 
 ## 29/11 15:58 · sessao 2542b99ea603 · RAZAO-DA-SOBRA · verificador · origem=Code
 
@@ -627,83 +658,4 @@ A conservação na virada de vínculo já falhou no recorte reproduzido. Isso bl
 
 **SEM ACHADO — A/B e os controles locais.** A, B, C, os dois testes D, E e F passaram com substitutos em memória para imports do Django. Para A e B, nas mesmas instâncias e com as mesmas batidas, repetir as janelas 11, 12 e conjunta em ordem intercalada manteve todos os campos do resultado, os donos normalizados por período e os atributos das batidas. Execução com Django completo, banco e lavra [nao verificado]. `app/ponto/tests/test_ramo2_heranca_vao.py:53,63,75,102,119,131,143` · `app/ponto/motor_calculo_v2.py:2448,2454,2563,2582,2646`
 
-## 29/11 15:20 · sessao 343d51486678 · VIGIA-ORFAS-NO-ESTADO · construtor · origem=Code
-
-Restaurei o filtro literal do DISCO em `bin/disco_estado.py`. O DISCO e a publicação do vigia de órfãs continuam usando a mesma rotina de inserção abaixo da janela operacional. [disco_estado.py:426](/home/ronald/wt-codex-vigia-orfas-no-estado-150308/bin/disco_estado.py:426) [disco_estado.py:441](/home/ronald/wt-codex-vigia-orfas-no-estado-150308/bin/disco_estado.py:441) [vigia_orfas_estado.py:52](/home/ronald/wt-codex-vigia-orfas-no-estado-150308/bin/vigia_orfas_estado.py:52)
-
-`topo_dup` troca `if not LINHA_TOPO.match(x.strip())]` por `if True]`. Com isso, a segunda rodada conserva o AVISO anterior e insere outro idêntico. O mutante derrubou três casos da seção H. A segunda rodada gravou de novo, o PAREI deixou o AVISO anterior no topo e o OK deixou linhas do DISCO. [test_disco_estado.sh:663](/home/ronald/wt-codex-vigia-orfas-no-estado-150308/bin/tests/test_disco_estado.sh:663) [test_disco_estado.sh:529](/home/ronald/wt-codex-vigia-orfas-no-estado-150308/bin/tests/test_disco_estado.sh:529) [test_disco_estado.sh:533](/home/ronald/wt-codex-vigia-orfas-no-estado-150308/bin/tests/test_disco_estado.sh:533) [test_disco_estado.sh:537](/home/ronald/wt-codex-vigia-orfas-no-estado-150308/bin/tests/test_disco_estado.sh:537)
-
-- `test_disco_estado.sh` registrou `FALHAS=0` nas oito seções sem mutação, `morde` para os 62 mutantes e `rc=0` no selo. Executei com árvores Git temporárias no lugar dos commits de fixture e com o `fetch` do handoff bloqueado. [test_disco_estado.sh:265](/home/ronald/wt-codex-vigia-orfas-no-estado-150308/bin/tests/test_disco_estado.sh:265) [handoff_sessao.sh:37](/home/ronald/wt-codex-vigia-orfas-no-estado-150308/bin/handoff_sessao.sh:37) [test_disco_estado.sh:716](/home/ronald/wt-codex-vigia-orfas-no-estado-150308/bin/tests/test_disco_estado.sh:716) [nao verificado]
-- `test_vigia_orfas_no_estado.sh` registrou `FALHAS=0`. [test_vigia_orfas_no_estado.sh:164](/home/ronald/wt-codex-vigia-orfas-no-estado-150308/bin/tests/test_vigia_orfas_no_estado.sh:164)
-- `bash -n relato.sh` saiu com `rc=0`. [relato.sh:1](/home/ronald/wt-codex-vigia-orfas-no-estado-150308/bin/relato.sh:1)
-
-O lançador externo retornou `1` após registrar o `rc=0` do selo. Reproduzi esse retorno com o lançador em um diretório temporário vazio e confirmei a remoção dos temporários. Certificação pelo Code e pelo opus verificador [nao verificado].
-
-Cada linha abaixo traz a declaração do mutante no selo e, entre parênteses, o número de casos em que ele mordeu. [test_disco_estado.sh:650](/home/ronald/wt-codex-vigia-orfas-no-estado-150308/bin/tests/test_disco_estado.sh:650) [test_disco_estado.sh:654](/home/ronald/wt-codex-vigia-orfas-no-estado-150308/bin/tests/test_disco_estado.sh:654)
-
-```text
-654  morde aviso76         (2)
-655  morde parei86         (1)
-656  morde nivel_pior      (1)
-657  morde df_piso         (1)
-658  morde df_total        (1)
-659  morde docker_gb       (1)
-660  morde docker_k        (1)
-661  morde foto_velha      (1)
-662  morde topo_i0         (2)
-663  morde topo_dup        (3)
-664  morde topo_faixa      (2)
-665  morde topo_negrito    (3)
-666  morde topo_nega       (1)
-667  morde alarme_disco    (1)
-668  morde hand_disco      (1)
-669  morde ws_trunc        (1)
-670  morde ws_hlink        (1)
-671  morde parei_forma     (2)
-672  morde sem_trava_de    (2)
-673  morde sem_trava_rd    (2)
-674  morde sem_revers      (4)
-675  morde sem_proib       (6)
-676  morde sem_citado      (4)
-677  morde cit_vazio       (1)
-678  morde cit_reler       (2)
-679  morde cit_none        (1)
-680  morde cit_site        (3)
-681  morde ws_reconf       (2)
-682  morde ws_reconf_nome  (1)
-683  morde docs_raso       (6)
-684  morde sem_unquote     (3)
-685  morde assin_meio      (3)
-686  morde suite13d        (3)
-687  morde logs_link       (1)
-688  morde gz_dst          (4)
-689  morde gz_parcial      (2)
-690  morde gz_nlink        (1)
-691  morde gz_inode        (3)
-692  morde ws_exata        (2)
-693  morde ws_extra        (5)
-694  morde ws_blob         (2)
-695  morde ws_desc         (2)
-696  morde ws_head         (3)
-697  morde ws_contem       (3)
-698  morde ws_obra         (3)
-699  morde ws_aberto       (3)
-700  morde ws_nunca        (5)
-701  morde ws_48h          (3)
-702  morde ws_vivos        (1)
-703  morde ws_data         (5)
-704  morde ws_cobre        (1)
-705  morde ws_corrida      (2)
-706  morde ws_dentro       (4)
-707  morde ws_resto        (1)
-708  morde tmp_apaga       (2)
-709  morde ses_gzip        (2)
-710  morde teto_global     (2)
-711  morde teto_real       (3)
-712  morde teto_plano      (1)
-713  morde resumo_num      (1)
-714  morde df_trilha       (2)
-715  morde finally_reg     (1)
-```
-
-_9257 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9258 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
