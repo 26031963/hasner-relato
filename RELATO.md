@@ -11086,6 +11086,10 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 18:06:27 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1d3fdb2f71 (274 car., na trilha privada)
+
+**29/11 18:03:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cde9d63fb8 (279 car., na trilha privada)
+
 **29/11 17:55:29 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:5b3e666ed4 (43 car., na trilha privada)
 
 **29/11 17:55:21 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:ce31ab998e (45 car., na trilha privada)
@@ -16503,3 +16507,12 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 17:58 colhido RAZAO-DA-SOBRA logs/RAZAO-DA-SOBRA/c10/ver1/r.rc (17:58 mtime) rc=0: BLOQUEIA 4 (derivacao paralela PDF x tela sem ata; ata mista com 2 niveis de identidade; cxr_lavrado None vira razao; selo do coletor sem mordida na troca de PK por minuto), FILA 4. c11 construtor pronta (q.md/lanca.sh); travada por: vaga (3 cheias: FERIADO c15, CHROMIUM c1, SUITE c1); fila da vaga: HERANCA c6, depois RAZAO c11.
 - 18:00 colhido FERIADO-L097-MOTOR logs/FERIADO-L097-MOTOR/c15/r.rc (17:59 mtime) rc=0: 4 arquivos (espelho, he_pendente_lavrado, 2 testes), motor intocado, except 0; commit c978b78cd na wt; ver1 c15 e recorte 'ponto folha' (pista3) lancados.
 - 18:00 PUXADA RAMO2-HERANCA-VAO c6 -> vaga 1 (aval HERANCA-MOTOR-2911-1755, bloco calcular_mes da c5/pedido.patch).
+- 18:04 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/c12/recorte/r.rc (18:03 mtime) rc=1: 'ponto chamados' Ran 11836, FAILED failures=1 -- RED_4 com ORM cai na PRE-CONDICAO (_proteger_setembro :294, cods[DIA]=[] != [CSF]): o RED nao mede o que diz. c13 construtor pronta (fixture, nao regra); travada por: vaga; fila da vaga: OS6 c13, RAZAO c11.
+- 18:05 colhido RAMO2-HERANCA-VAO logs/RAMO2-HERANCA-VAO/c6/r.rc (18:03 mtime) rc=0: motor = pedido.patch (cmp das linhas +/- = 0, 23+/8- so em calcular_mes), teste so tira expectedFailure/docstring, mutantes _juizos=None e motor-c5 -> 4 falhas de assercao cada, except 18->18; commit 9af8ef8c4 na wt. Lancados: ver1 c6, recorte 'ponto folha' (pista3) e DESPACHO RAMO2-HERANCA-VAO diffsonda -> Codex leitura (scripts do DIFF de frota 11/12 na sombra, main x c6, separando virada de vinculo).
+- 18:05 colhido CODEX-FAZ-TUDO-WRAPPER-2 logs/CODEX-FAZ-TUDO-WRAPPER-2/c10/inteira/r.rc (18:04 mtime) rc=0: OK (skipped=43, expected failures=44), Ran 18551, job=1129174356_96bcd74c sha=96bcd74c1; espera o n_vagas (c10/nvagas) para o opus final.
+- 18:05 PUXADA FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c13 -> vaga 1 (fixture do RED_4 com ORM).
+- 18:07 colhido CODEX-FAZ-TUDO-WRAPPER-2 c10/inteira/r.rc (18:04 mtime) rc=0: marca na forma do juiz (a linha de 18:05 citou o caminho da raiz).
+- 18:07 colhido PISTA3-CHROMIUM-SAI c1/r.rc (18:04 mtime) rc=0: 4 arquivos em app/core/tests (lancador + RED com filho CDP controlado), except 0; commit 5f1dcda21 na wt; ver1 c1 e recorte 'core' (pista3) lancados.
+- 18:07 colhido FERIADO-L097-MOTOR c15/ver1/r.rc (18:04 mtime) rc=0: 0 BLOQUEIA, os 4 da c14 curados, motor identico byte a byte; FILA: foto herdada da c14 na relavra parcial, paridade entre atos (ate_ontem/hoje/fim), selo O273 por alias de import, borda do relogio. Espera o recorte c15.
+- 18:07 colhido CUSTO-DE-COORDENACAO f4sobra/c1/recorte/r.rc (18:04 mtime) rc=0: 'pautas' OK, Ran 165; ver1 F4 lancado.
+- 18:07 PUXADA RAZAO-DA-SOBRA c11 -> vaga 2 (os 4 BLOQUEIA do c10/ver1).
