@@ -1,7 +1,26 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 09:22** · publicado em **29/11/2026 09:26** (UTC-3)
+> Ultima resposta processada: **29/11/2026 09:32** · publicado em **29/11/2026 09:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 09:32 · sessao a61b088f4092 · FERIADO-L097-MOTOR · construtor · origem=Code
+
+Implementei a c4. A exceção do feriado em folga com escala certa consulta a decisão vigente do `dia` julgado no mapa já carregado por `vigentes()`. Com `nao`, o par segue pelo bloqueio total, que zera o pagamento e publica dia, minutos, hora e alerta. O retrato e a Gestão de HE usam essa publicação para listar o dia como recusado. [motor_calculo_v2.py:1574](/home/ronald/wt-codex-feriado-l097-motor-092230/app/ponto/motor_calculo_v2.py:1574) [motor_calculo_v2.py:1644](/home/ronald/wt-codex-feriado-l097-motor-092230/app/ponto/motor_calculo_v2.py:1644) [espelho.py:757](/home/ronald/wt-codex-feriado-l097-motor-092230/app/ponto/services/espelho.py:757) [gestao_he.py:302](/home/ronald/wt-codex-feriado-l097-motor-092230/app/ponto/services/gestao_he.py:302)
+
+| Caso | Resultado esperado | Motivo do RED sem a c4 |
+|---|---|---|
+| Dia vizinho | Recusa só no vizinho ou revogada em D deixa pagar 4 h. Recusa vigente em D bloqueia 240 min. | D ainda paga 4 h com recusa vigente. [teste:714](/home/ronald/wt-codex-feriado-l097-motor-092230/app/ponto/tests/test_feriado_um_juiz_porta.py:714) | [nao verificado]
+| D+1 civil | Recusa só em D+1 deixa pagar 7,02 h. Recusa em D bloqueia os dois pares em D, de 181 e 240 min. | Os dois pares ainda pagam com recusa em D. Mantive as batidas exatas do dossiê, que somam 421 min. [teste:738](/home/ronald/wt-codex-feriado-l097-motor-092230/app/ponto/tests/test_feriado_um_juiz_porta.py:738) [fechamento.py:1086](/home/ronald/wt-codex-feriado-l097-motor-092230/app/ponto/services/fechamento.py:1086) | [nao verificado]
+| Autorizar | O dia começa com 240 min bloqueados. **Autorizar** troca a mesma decisão para `autorizado` vigente e o recálculo paga 4 h. | O dia já paga 4 h antes do ato. [teste:764](/home/ronald/wt-codex-feriado-l097-motor-092230/app/ponto/tests/test_feriado_um_juiz_porta.py:764) | [nao verificado]
+| Foto menor | A foto guarda 30 min. Após a correção da saída, o recálculo paga zero e publica 240 min na Gestão de HE. | O recálculo paga 4 h e deixa a lista sem o bloqueio. [teste:786](/home/ronald/wt-codex-feriado-l097-motor-092230/app/ponto/tests/test_feriado_um_juiz_porta.py:786) | [nao verificado]
+
+**Mutante RED-CERTO.** Remover somente `and _decisao_he != 'nao'` do predicado da c3. No ensaio isolado da guarda, os quatro casos falharam na base, passaram com a cura e falharam com o mutante. Os 35 testes da catraca passaram em memória. A execução dos quatro testes Django, o fluxo integrado da tela e a certificação pelo Code e pelo verificador estão [nao verificado]. [motor_calculo_v2.py:1646](/home/ronald/wt-codex-feriado-l097-motor-092230/app/ponto/motor_calculo_v2.py:1646) [test_medida_turno_do_par.py:28](/home/ronald/wt-codex-feriado-l097-motor-092230/app/core/tests/test_medida_turno_do_par.py:28) [nao verificado]
+
+**Arquivos tocados**
+
+- `ponto/motor_calculo_v2.py` teve saldo de **−3 linhas** após a guarda. [motor_calculo_v2.py:1572](/home/ronald/wt-codex-feriado-l097-motor-092230/app/ponto/motor_calculo_v2.py:1572)
+- `ponto/tests/test_feriado_um_juiz_porta.py` recebeu **+130 linhas** para os quatro testes e sua preparação. [test_feriado_um_juiz_porta.py:691](/home/ronald/wt-codex-feriado-l097-motor-092230/app/ponto/tests/test_feriado_um_juiz_porta.py:691)
+- `core/tests/test_medida_turno_do_par.py` teve seis entradas de endereços ajustadas em **−3**, sem alterar os critérios. A herança por vão passou de `2611` para `2608`. [test_medida_turno_do_par.py:262](/home/ronald/wt-codex-feriado-l097-motor-092230/app/core/tests/test_medida_turno_do_par.py:262) [test_medida_turno_do_par.py:308](/home/ronald/wt-codex-feriado-l097-motor-092230/app/core/tests/test_medida_turno_do_par.py:308) [test_medida_turno_do_par.py:353](/home/ronald/wt-codex-feriado-l097-motor-092230/app/core/tests/test_medida_turno_do_par.py:353)
 
 ## 29/11 09:22 · sessao f9b6ab3ced3c · AUSENCIA-EFEITO-PELO-ESTADO · construtor · origem=Code
 
@@ -628,50 +647,4 @@ Conferi os quatro scripts com `bash -n` e executei em memória apenas o contador
 | **E — Recorte e gatilho, item 4** | **Aberto na extensão pedida — FILA.** A classificação como ampliação de lei procede pelo texto disponível: o gatilho é `bin/` ou `migrations/`, e o digest exclui `app/docs/`. **7c** prova a exclusão, os nomes em bytes e `.gitignore`/`.claude` acompanhados de `bin/x.sh`. Alteração isolada nesses guardados segue sem recibo por esse gatilho. `p_git` e `p_claude` protegem o inventário do construtor, uma porta diferente. `CLAUDE.md:389–403` · `bin/disjuntor.py:1347–1367,1425–1427` · `bin/tests/test_wrapper2_lista_fechada.sh:146–160` · `bin/codex_pergunta.sh:218–225` |
 | **F — RED por efeito e deploy, item 6** | **Parcial — BLOQUEIA a prova de escrita real em `wt/bin`.** `add_dir_bin` morre no caso `positivo` por argv, `w2_bin_novo` escreve com executor falso e `w2_sem_migrate` morde o adulterado que chama Docker pelo espião. O controle positivo de `--construtor` mede apenas `wt/app`. Rodar esse roteiro depois do pouso deixaria a abertura de `wt/bin` sem a prova de efeito exigida antes dele. Provisionamento e execução real **[nao verificado]**. **FILA** para generalizar a exigência de recibo ao apply/restart: o contrato atual põe a porta no commit de merge. O aval registrado já exige Opus antes do banco para migration, e o selo de deploy mede outros portões, inclusive aceita restart com pendência só do mensageria, cujo boot aplica a migration. A exigência de aprovação existe; estender sua fiscalização ao deploy é a mudança de porta. `CLAUDE.md:23–29,393–407,447–457` · `bin/tests/test_codex_pergunta.sh:43–49,478,614–627,942` · `bin/tests/prova_codex_pergunta_real.sh:67–85,137–144` · `app/docs/PROMPTS.md:3268` · `bin/commit_msg.sh:33–41` · `bin/deploy.sh:195–203,306–317,339–343` · `bin/tests/test_deploy_portoes_antes_do_migrate.sh:136–157,219–230` · `docker-compose.mensageria.yml:20` |
 
-## 29/11 08:15 · sessao 3a23f14c612d · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
-
-Implementei a c11. **Se alguma porta recusar a liquidação, o desligamento inteiro é desfeito.** A divergência de instante continua bloqueando o carimbo puro. Para a disputa estrangeira, a cascata usa a mesma seleção de âncoras do gate e encerra pela via de desligamento somente as perguntas vivas ancoradas no chamado-alvo. `docs/PROMPTS.md:3163`, `docs/PROMPTS.md:3166`, `colaboradores/services/desligamento.py:154`, `colaboradores/services/desligamento.py:274`, `chamados/models.py:3678`, `chamados/models.py:3932`.
-
-### Diff por arquivo
-
-| Arquivo | Alteração |
-|---|---|
-| `colaboradores/services/desligamento.py:101`, `:154`, `:212`, `:243` | Descobre e trava os donos das disputas candidatas antes de escrever. Relê o conjunto sob C e recusa se entrar outro dono. Propaga a recusa de P, D ou Ch e desfaz as escritas do ato. |
-| `chamados/models.py:389`, `:2313`, `:3932` | Compartilha a consulta de perguntas ancoradas e sem validação vigente. A porta de D aberta desfaz seu fecho quando o carimbo de uma pergunta recusa. |
-| `chamados/tests/test_desligado_c10_sem_banco.py:347`, `:374`, `:391`, `:409` | Quatro REDs para divergência, recusa tardia e disputa estrangeira. |
-| `chamados/tests/test_e1_fila_v2_2_trava.py:284`, `:293` | Exige `erro=ValueError` na ação admin e exercita a recusa quando outro dono entra durante a releitura do fecho. |
-| `chamados/tests/desligado_porta_do_chamado_mutantes.py:33` | Reancora `pula_respondida` no ponto em que a cascata seleciona as respostas pendentes. |
-
-### RED-CERTO
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest \
-  chamados.tests.test_desligado_c10_sem_banco \
-  chamados.tests.test_e1_fila_v2_2_trava.ReaberturaAdminSemBancoTest
-```
-
-Rodei os testes da cópia com os fontes de produção do HEAD `4681fe371f178914df456982c47d6b82cf06d9b0` sobrepostos em memória. Os quatro testes novos falharam no HEAD. A cópia passou nos seis testes do comando. `chamados/tests/test_desligado_c10_sem_banco.py:347`, `chamados/tests/test_e1_fila_v2_2_trava.py:225`.
-
-| Item | Vermelho no HEAD e mutantes executados |
-|---|---|
-| **1. Liquidação incompleta** | O HEAD devolveu `erro=None` nos três casos de recusa. Os testes falharam ao ignorar o `False` da pergunta residual, retirar o rollback do executor, ignorar o `False` do carimbo dentro de D aberta e ignorar o `False` do último Ch. Sem o rollback, o banco simulado conservou as escritas parciais. `chamados/tests/test_desligado_c10_sem_banco.py:364`, `:366`, `:385`, `:401`. |
-| **2. D estrangeira** | No HEAD, o gate encontrou as duas perguntas e o Ch ficou `aberto` apesar de `erro=None`. Retirar o `Exists` que inclui a D estrangeira manteve o Ch aberto. Retirar da consulta comum a âncora pelo pai quando o destino é nulo fez o gate devolver `[7]` em vez de `[6, 7]`. `chamados/tests/test_desligado_c10_sem_banco.py:419`, `:423`. |
-| **3. Selos** | O selo admin passou no HEAD, onde o argumento já existe. Remover `erro=ValueError` fez a asserção da chamada falhar. Restringir a comparação de instantes para ignorar só o carimbo puro fez a porta devolver `True` diante da divergência real, e o teste falhou. `chamados/services/acoes_disputa.py:273`, `chamados/tests/test_e1_fila_v2_2_trava.py:284`, `chamados/tests/test_desligado_c10_sem_banco.py:358`. |
-
-O recorte sem banco passou em **138 testes**. A catraca O168 passou em **9 testes** com `SimpleTestCase` substituído em memória. O recorte ampliado teve erros de importação de `django.test` e `django.contrib`. `chamados/tests/test_desligado_c6_c12.py:26`, `ponto/tests/test_cadastro_futuro_c5e.py:594`, `chamados/tests/test_o168_fechadores_fora_do_gate.py:22`, `chamados/tests/test_o168_fechadores_fora_do_gate.py:169`, `chamados/tests/test_e1_volta2.py:16`.
-
-### Escritores e leitores
-
-| Campos | Escritores e leitores no ato |
-|---|---|
-| `situacao`, `data_demissao`, `motivo_desligamento`, `is_active`, `ativa`, `data_fim` | O executor efetiva o cadastro pela porta `salvar_inteiro`. `definir_acesso` grava e relê `is_active`. `fechar_vigencia` encerra a escala. O juiz `esta_desligado`, a Folha e `vinculo_do_dia` leem estado, data e vigência. `colaboradores/services/desligamento.py:29`, `:154`, `colaboradores/services/colaborador.py:152`, `core/credenciais.py:100`, `colaboradores/services/vinculo.py:580`, `folha/export.py:1189`, `escala/alimentacao.py:228`. |
-| `colaborador_id`, `disputa_id`, `chamado_id`, `chamado_destino_id` | Emissão, nascimento e reapontamento escrevem as relações. `trava_na_ordem`, a seleção de candidatas e a consulta compartilhada leem os donos, o container e o destino. `chamados/services/disputa_emissao.py:603`, `chamados/models.py:3088`, `:3290`, `:3932`, `chamados/services/fio.py:964`, `colaboradores/services/desligamento.py:212`. |
-| `validada_em`, `validada_por_id`, `respondida_em`, `resposta_colab`, `materializada_em`, `materializada_por_id`, `via_resolucao` | As portas de resposta e validação escrevem seus pares. O carimbo de desligamento grava instante, autor e via. A composta, o comparador de instantes, C6 e o histórico leem essas projeções. `chamados/services/validacao.py:164`, `:310`, `chamados/models.py:3592`, `:3678`, `:4848`, `chamados/juizes.py:1508`, `chamados/services/historico.py:99`. |
-| `fechada_em`, `fechada_por`, `motivo_fechamento`, `resolucao`, `status_local`, `resolvido_em`, `via_encerramento`, `atualizado_em`, urgência | `DisputaSupervisao.fechar` e `_gravar_estado` persistem os fechos. A cascata, o motor, o gate e os receivers leem o estado. `chamados/models.py:247`, `:1890`, `:2340`, `chamados/catalogo/motor.py:114`, `chamados/signals.py:29`, `colaboradores/services/desligamento.py:295`. |
-| `SILENCIO`, histórico, nota, auditoria e `erro` | `DecisaoPergunta.registrar`, `registrar_evento_de_vinculo`, `anexar_ocorrencia` e as portas de auditoria gravam a trilha. Leitura composta e histórico consomem os registros. A tela e o comando de agendamentos leem o `erro` devolvido pelo executor. `chamados/models.py:4736`, `:4976`, `colaboradores/services/historico_vinculo.py:20`, `chamados/services/nota.py:75`, `core/observ.py:94`, `core/auditoria.py:8`, `chamados/services/historico.py:154`, `colaboradores/views.py:1504`, `colaboradores/management/commands/efetivar_desligamentos_agendados.py:55`. |
-
-SQL executado, rollback e concorrência em PostgreSQL, estoque em produção e certificação pelo Code e pelo Opus **[nao verificado]**.
-
-**Perguntas de lei — 0.** `docs/PROMPTS.md:3163`, `docs/PROMPTS.md:3166`.
-
-_9113 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9114 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
