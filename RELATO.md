@@ -11050,6 +11050,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 05:17:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0221c59967 (1418 car., na trilha privada)
+
 **29/11 04:54:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6974f5c959 (286 car., na trilha privada)
 
 **29/11 03:40 vigia da esteira** -- esteira em espera de janela: 8 fatias prontas, reabre 04:45.
@@ -15917,6 +15919,8 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 05:05 FERIADO c11p inteira pista3 job=1129050405_6a5519eb sha=6a5519ebd (logs/FERIADO-SEM-LIMITE-DO-SUPRIMIDO/c11p/inteira/r.rc)
 - 05:05 RED-CERTO FERIADO c11p (sessao, sem banco, git archive 6a5519ebd; logs/.../c11p/redcerto/): controle OK; 5/5 mutantes mortos pelo motivo (txt_usa_mensal_na_guardada: 59a+RED 09 guardada+cadastro_zero; leitura_pula_guarda: 'leitura guardada entrou na apuracao'; comando_conta_recusa, restauracao_pula_veto, restauracao_cala_motivo: RED_RESTAURACAO). Pai (testes c11p sobre codigo c11o): RED_RESTAURACAO e RED_CADASTRO_GUARDADO vermelhos pelo motivo; RED lavratura verde no pai = selo de guarda ja existente (morde pelo mutante); RED 59a guardada x 11 so com banco -> coberto pelo mutante + inteira.
 - 05:10 superado CODEX-FAZ-TUDO-WRAPPER-2 c4/disjuntor.rc (05:10) intermediario do construtor opus; ele colhe
+- 05:17 colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11p/inteira/r.rc (05:16) rc=1: Ran 18504 FAILED (failures=1) so core.tests.test_smoke_clique_feriado_vira_trabalho::test_MORDE_excecao_na_medicao 'Error: Chromium encerrou (0)' (smoke_feriado_chromium.js:39) -- diff c11p nao toca front; mesma assinatura na C7 c2/c5 e RETRATO item2 = intermitente. Relancada inteira2 no mesmo sha.
+- 05:17 FILA (achado fora do marco): SMOKE-CHROMIUM-ENCERRA-0 -- test_MORDE_excecao_na_medicao cai com 'Chromium encerrou (0)' em 4 inteiras (C7 c2 16:05, C7 c5 02:35, RETRATO item2, FERIADO c11p 05:16); vai ao BACKLOG no proximo marco.
 - 21:20 PUXADA FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11f -> vaga Codex construtor: lote por pk crescente com veto so de ordem (supera o "1 por transacao" da c11e) + --aplicar com barrado > 0 sai com erro antes do commit | CODEX 5d: ja escalonado ao opus no c11c (laudo c11c/opus), REDs da sec.6 ao opus depois do verificador
 - 21:16 NOTA ORDEM-VIVA-2811-2120 aplicada: ponteiro ORDEM-VIVA-TOPO movido da 1825, RAIAS reescrita (E4D antes de RAMO2; INSTRUMENTO = WRAPPER, WRAPPER-2, ACORDA, CUSTO, CLAUDE-MD-ENXUTO, SESSAO-LE-SO-O-RESUMO, PISTA3-CHROMIUM-SAI; PISTA3-NA-ESTEIRA e INVENTARIO-GERADOR fora), linha SESSAO-LE-SO-O-RESUMO criada, verordem OK (BACKLOG:1936); aval em logs/AVAIS-1515/ordem_viva_2811_2120.txt; commit depois do push3
 - 21:09 DECIDIDO PELA LEI escala/tests/test_contract_sombra_celula_ausencia.py:29 (ALLOWLIST_LEITORES vazia ate a F4): col327 nao e teste, e codigo -- portas_retencao.py:34 le CelulaDia.ausencia_id (sombra) e volta a ler a cobertura | contestavel | DESPACHO FDS c8 -> Codex construtor, lancado quando c7t/job.rc chegar (nao editar arvore em medicao); FILA: regex do selo sombra cega a getattr (opus)
