@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 28/11/2026 23:06:26.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (6.3 MB). Acoes na janela: **188**.
+**Medido em 28/11/2026 23:13:04.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (6.3 MB). Acoes na janela: **189**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 23:09:50 | Bash | Espera unica | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
 | 23:04:44 | Bash | Espera unica | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
 | 23:04:35 | Bash | Lancar censo da guarda FERIADO | `cd /home/ronald/saas-hasner; O=FERIADO-SEM-LIMITE-DO-SUPRIMIDO; W=/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443; H=$(git -C $W rev-parse HEAD); D=logs/$O/censo-guarda; mkdir -p $D cat > $D/q.md <<EOF # censo $O: quem escreve ou trava dado de competencia GUARDADA (base ${H:0:9} = c11l na copia; anexos: aval VIGILANTE-2235, laudo c11l/ver1, entrega c11l) Sem construir nada. Responda c ...` |
 | 23:04:25 | Bash | Registrar B3 FDS no RELATO | `cd /home/ronald/saas-hasner; T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys; T=sys.argv[1] p='app/docs/RELATO.md'; L=open(p).read().split('\n') top=['PERGUNTA DE DESENHO FDS-FERIAS-COM-BATIDA-PORTA (%s, B3 recusou o MERGE): obra armada no B3 desde as voltas c8-c10 (identidade da ausencia), respondida pelo aval FDS-PORTA-PELO-DIA-2811-2200; c11 03bde8fd0 com inteira OK Ran 18457 rc 0 (logs/FDS ...` |
