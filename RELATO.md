@@ -11089,6 +11089,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 19:12:40 disjuntor (NEGOU CHAVE)** -- agente a16d6b8c268e8b6d1 -- Bash -- alvo sha1:558f1d85a7 (321 car., na trilha privada)
+
 **29/11 18:54:48 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8877ea2547 (261 car., na trilha privada)
 
 **29/11 18:38:10 disjuntor (NEGOU B1)** -- agente ae221e447e2b4d81f -- Bash -- alvo sha1:4fd438269b (295 car., na trilha privada)
@@ -16585,3 +16587,7 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 19:00 vaga da OS6 c15 livre: F4 c2, SUITE-POR-IMPACTO c2 e CHROMIUM c3 esperam o PORTAO (load5 9,2 com vagas vivas; o portao novo pela saude do cliente e a N4-CONTRATO-V2 em rascunho)
 - 19:03 colhido CUSTO-DE-COORDENACAO b3solta/r.rc (19:03) rc=0: mapa + rascunho (disjuntor.py, hook_stop_fila1.py, alarme_sessao_ociosa.py, verificador.md, 3 selos) -> opus construtor na wt-b3solta-190334 (2o opus ao lado da N4, 0 arquivo em comum, teto 2)
 - 19:04 colhido N-PELA-MEDIDA n4v2/r.rc (19:04) rc=0: rascunho (2) taskset -c TESTE_CPUSET nos dois ramos do codex exec, (3) portao sem load5/sar, /health/ pela serie do access-core.log (%(L)s), helper bin/codex_health.sh, selo test_codex_n_vagas.sh casos carga/health_lento/cpuset. DECISAO: opus aplica na wt-n4-175322 so depois dos selos n4v4 (que montam a wt); os 2 hunks de bin/tests/test_disjuntor.sh (cp de recursos.sh no mutante) ficam para depois do pouso do B3-SOLTA, que toca o mesmo arquivo (RAIAS 1)
+- 19:06 colhido RAMO2-HERANCA-VAO c7/diff/r.rc (19:05) rc=1: comps 11 e 12, universo 610/576 ids iguais, FM intacto (5065 a8431fc9) antes e depois, motor md5 57aa25a7 -> 3a972f6d; SEM virada 0 colab com mudanca, COM virada 0; rc 1 so pelo MD5_C6 fixo do comparador. Falta o tamanho do universo com virada -> Codex leitura comparador c7 (c7/diffcomp/)
+- 19:07 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c15/recorte/r.rc (19:07) rc=0: pista job 1129190025_6c76be40, OK (skipped=10, expected failures=43), Ran 12950 (ponto chamados folha) -> ver1 c15 lancado (c15/ver1/)
+- 19:08 ver1 c15 da OS6 relancado: o 1o lanca levou anexo errado (glob *1630* pegou intervalo_pre_assinalado_contrato_2411_1630.txt); morto em 10 s pelo grupo do proprio lanca, sem resposta; anexo certo leis_do_fim_da_tarde_2911_1630.txt
+- 19:09 colhido RAMO2-HERANCA-VAO c7/diffcomp/r.rc (19:08) rc=0: comparador logs/sombra/herancadiff_compara_c7.py (MD5_C7, universo da virada, rc 1 se vazio; 0 except) -> c7/diff/compara_c7.log rc=0: comp 11 universo 610, COM virada 73 (ids iguais), comp 12 universo 576, COM virada 12; 0 colab com mudanca SEM e COM virada, FM intacto. PROVA sombra do aval HERANCA-MOTOR-C7 cumprida; falta ver1 c7, arvore do pouso, inteira, opus final

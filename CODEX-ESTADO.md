@@ -1,7 +1,137 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 19:04** · publicado em **29/11/2026 19:04** (UTC-3)
+> Ultima resposta processada: **29/11/2026 19:08** · publicado em **29/11/2026 19:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 19:08 · sessao 9b12905a03ce · RAMO2-HERANCA-VAO · leitura · origem=Code
+
+A lista mensal inclui os IDs com virada em qualquer lado. Quando falta o registro do outro lado, a contagem é zero. Os diagnósticos por colaborador exibem IDs e contagens. `logs/sombra/herancadiff_compara_c7.py:40`, `logs/sombra/herancadiff_compara_c7.py:87`, `logs/sombra/herancadiff_compara_c7.py:91`, `logs/sombra/herancadiff_compara_c7.py:93`
+
+O tamanho do universo com virada e o RC da nova versão com os dumps reais seguem [nao verificado].
+
+```python
+import argparse
+import json
+from pathlib import Path
+
+ANO = 2026
+MESES = (11, 12)
+EMPRESAS = [2, 3, 4]
+ARQUIVO_MOTOR = "/app/ponto/motor_calculo_v2.py"
+MD5_C7 = "3a972f6d7a7d17aeb1c258330ff4be43"
+
+
+def ler(rotulo, mes):
+    caminho = Path("logs/sombra") / f"herancadiff_{rotulo}_{mes:02d}.json"
+    with caminho.open(encoding="utf-8") as entrada:
+        dump = json.load(entrada)
+    if (dump["rotulo"], dump["ano"], dump["mes"], dump["empresas"]) != (
+        rotulo, ANO, mes, EMPRESAS,
+    ):
+        raise ValueError(f"Identificação incorreta: {caminho}")
+    if dump["banco"] != "sombra" or dump["arquivo"] != ARQUIVO_MOTOR:
+        raise ValueError(f"Banco ou módulo fora da sombra: {caminho}")
+    if dump["colabs"] != len(dump["dados"]) or not dump["dados"]:
+        raise ValueError(f"Universo vazio ou contagem inválida: {caminho}")
+    return dump
+
+
+def comparar(mes, antes, depois):
+    dados_a = antes["dados"]
+    dados_d = depois["dados"]
+    ids_a, ids_d = dados_a.keys(), dados_d.keys()
+    mesmo_universo = ids_a == ids_d
+    ids_virada_a = {
+        cid for cid, dado in dados_a.items()
+        if dado["dias_virada"] or dado["virada_borda_seguinte"]
+    }
+    ids_virada_d = {
+        cid for cid, dado in dados_d.items()
+        if dado["dias_virada"] or dado["virada_borda_seguinte"]
+    }
+    ids_virada = ids_virada_a | ids_virada_d
+    fm_a = antes["fm_antes"] == antes["fm_depois"]
+    fm_d = depois["fm_antes"] == depois["fm_depois"]
+    mesmo_fm_base = antes["fm_antes"] == depois["fm_antes"]
+    motores_diferem = antes["motor_md5"] != depois["motor_md5"]
+    c7_confere = depois["motor_md5"] == MD5_C7
+
+    print(f"\n{mes:02d}/{ANO}")
+    print(f"FM intacto ANTES={fm_a} DEPOIS={fm_d} FM-base igual={mesmo_fm_base}")
+    print(f"motor_md5 ANTES={antes['motor_md5']} ({antes['arquivo']}) "
+          f"DEPOIS={depois['motor_md5']} ({depois['arquivo']}) "
+          f"diferem={motores_diferem} c7_confere={c7_confere}")
+    print(f"Universo ANTES={len(ids_a)} DEPOIS={len(ids_d)} IDs iguais={mesmo_universo}")
+    if not mesmo_universo:
+        print(f"IDs só ANTES={sorted(ids_a - ids_d, key=int)} "
+              f"só DEPOIS={sorted(ids_d - ids_a, key=int)}")
+    print(f"Universo COM virada ANTES={len(ids_virada_a)} "
+          f"DEPOIS={len(ids_virada_d)} IDs iguais={ids_virada_a == ids_virada_d}")
+
+    grupos = {"SEM virada": [], "COM virada": []}
+    metadados = ("empresa", "janela", "dias_virada", "virada_borda_seguinte")
+    contexto_divergente = []
+    campos_comparados = {}
+    ausente = {"campo_ausente": True}
+
+    for cid in sorted(ids_a & ids_d, key=int):
+        a, d = dados_a[cid], dados_d[cid]
+        contexto_a = {chave: a[chave] for chave in metadados}
+        contexto_d = {chave: d[chave] for chave in metadados}
+        if contexto_a != contexto_d:
+            contexto_divergente.append(int(cid))
+
+        campos_a, campos_d = a["campos"], d["campos"]
+        campos = campos_a.keys() | campos_d.keys()
+        campos_comparados[cid] = len(campos)
+        mudancas = 0
+        for campo in sorted(campos):
+            valor_a = campos_a.get(campo, ausente)
+            valor_d = campos_d.get(campo, ausente)
+            if json.dumps(valor_a, sort_keys=True) != json.dumps(valor_d, sort_keys=True):
+                mudancas += 1
+
+        if mudancas:
+            grupo = "COM virada" if cid in ids_virada_d else "SEM virada"
+            grupos[grupo].append((int(cid), mudancas))
+
+    for cid in sorted(ids_virada, key=int):
+        print(f"COM virada id={int(cid)} campos_comparados={campos_comparados.get(cid, 0)}")
+    for grupo, colaboradores in grupos.items():
+        print(f"{grupo}: {len(colaboradores)} colaboradores com mudança")
+        for cid, mudancas in colaboradores:
+            print(f"id={cid} campos_com_mudanca={mudancas}")
+    for cid in contexto_divergente:
+        print(f"Contexto de vínculo divergente id={cid}")
+
+    valido = all((fm_a, fm_d, mesmo_fm_base, motores_diferem, c7_confere, mesmo_universo,
+                  not contexto_divergente, not grupos["SEM virada"]))
+    return valido, bool(ids_virada)
+
+
+parser = argparse.ArgumentParser()
+parser.add_argument("antes")
+parser.add_argument("depois")
+args = parser.parse_args()
+
+resultados = []
+universos_com_virada = []
+motores = set()
+for mes in MESES:
+    a, d = ler(args.antes, mes), ler(args.depois, mes)
+    valido, tem_virada = comparar(mes, a, d)
+    resultados.append(valido)
+    universos_com_virada.append(tem_virada)
+    motores.add((a["motor_md5"], d["motor_md5"]))
+if len(motores) != 1:
+    print("Os MD5 de um mesmo lado variam entre competências.")
+    resultados.append(False)
+if not any(universos_com_virada):
+    print("Universo COM virada vazio em todas as competências.")
+    resultados.append(False)
+
+raise SystemExit(0 if all(resultados) else 1)
+```
 
 ## 29/11 19:04 · sessao 3fae2415ca13 · N-PELA-MEDIDA · leitura · origem=Code
 
@@ -1401,30 +1531,4 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B manage.py test \
 
 **SEM ACHADO — segundo juiz, segundo escritor persistente e ordem de trava no delta.** `vigentes()` responde pela vigência e o motor pelo alcance financeiro. Lote e relavra gravam pelo mesmo `lavrar`. No lote, a trava do retrato antecede leitura, medição, reconferência e publicação. Na revogação, a ordem exercitada em memória é decisão → mensal → `DiaPago` → retrato. As ressalvas de derivação paralela e de estado herdado estão em (b) e (a). `app/core/juizes.py:319`, `app/ponto/models.py:1282`, `app/ponto/services/he_pendente_lavrado.py:222`, `:266`, `:308`, `app/ponto/portas/he.py:490`, `:525`, `app/ponto/tests/test_feriado_l097_c11.py:399`, `:441`.
 
-## 29/11 18:04 · sessao ec1b88cc068c · PISTA3-CHROMIUM-SAI · construtor · origem=Code
-
-Implementei a cura c1 em quatro arquivos da cópia. O lançador observa as promessas de ambos os comandos Fetch e marca o encerramento antes de `kill()`. Uma saída 0 durante a limpeza preserva o único JSON já aceito. Para a saída 0 antes de `pronto`, explicitei a falha com retorno 1 do Node e preservei o JSON com o motivo. `app/core/tests/smoke_feriado_chromium.js:45–56,74–79,142–156`
-
-**RED e mutantes**
-
-| Caso | Resultado no V8 com pipes simulados | Mutante |
-|---|---|---|
-| Fetch pendente durante a limpeza | Base com rc modelado 1 e duas rejeições não observadas. Cura com rc modelado 0, JSON único intacto e os dois Fetch no diagnóstico de saída. | Recolocar o `.catch()` sob `if (urlRecarga)` reproduziu as duas rejeições e o rc modelado 1. `app/core/tests/test_smoke_feriado_chromium.py:22–41` |
-| Saída 0 antes de `pronto` | Base com rc modelado 0 e JSON de falha. Cura com rc modelado 1 e `DevTools: Chromium encerrou (0)`. | Trocar a guarda de saída prematura por `if (codigo === 0) return;` devolveu rc modelado 0 e suprimiu o JSON. `app/core/tests/test_smoke_feriado_chromium.py:43–49` |
-
-**Arquivos, escritores e leitores**
-
-| Arquivo tocado | Escrita e leitura |
-|---|---|
-| `app/core/tests/smoke_feriado_chromium.js` | Node escreve comandos no fd 3 e lê respostas e eventos do filho no fd 4. O envio grava `id`, `method` e `enviadoEm` no mapa. O `exit` lê o mapa e escreve no stderr `codigo`, `sinal` e os pendentes com `idadeMs`. O `finally` lê `motivoFim` e registra a etapa e o motivo no stderr. O Node escreve o veredito no stdout. `app/core/tests/smoke_feriado_chromium.js:40–88,142–156` |
-| `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py` | Python captura o retorno e os dois fluxos. A asserção de retorno exibe stdout e stderr. O juiz lê as medidas do stdout e os erros de console selecionados do stderr. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:571–586` |
-| `app/core/tests/smoke_feriado_chromium_controlado.js` | O filho lê o modo no ambiente e os comandos no fd 3. Escreve respostas, pausas Fetch e `pronto` no fd 4, além do recebimento de SIGTERM no fd 2. `app/core/tests/smoke_feriado_chromium_controlado.js:6–41` |
-| `app/core/tests/test_smoke_feriado_chromium.py` | O teste escreve o modo no ambiente e o JSON de respostas no fd 0 do Node. Lê o retorno, o veredito e o diagnóstico capturados. `app/core/tests/test_smoke_feriado_chromium.py:14–49` |
-
-Novos tratamentos de exceção no diff, **0 `except`, 0 `try/catch`, 0 `.catch()`**. O `.catch()` existente passou a observar toda resposta Fetch. Durante a medição, encaminha o erro a `falha()`. Durante a limpeza, a saída já tem diagnóstico próprio e qualquer outra rejeição Fetch vai para o stderr. `app/core/tests/smoke_feriado_chromium.js:45–56,74–79`
-
-**Validação local**. A análise sintática no V8, a checagem sintática Python, a asserção Python com subprocesso simulado e `git diff --check` passaram. `node --check` e o `unittest` ficaram bloqueados pela ausência de `node` no host. `bin/node_check.sh` requer Docker e varre `app/static`. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574`, `app/core/tests/test_smoke_feriado_chromium.py:16–20`, `bin/node_check.sh:33–37`
-
-A exigência de recarga e os dois MORDE permanecem no código. A execução com filho Node real, os controles com Chromium, a certificação pelo Code e pelo opus e a ordem dos eventos nos incidentes de produção seguem [nao verificado]. `app/core/tests/smoke_feriado_chromium.js:70–72,126–133`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:175–192`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:606–620`
-
-_9308 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9309 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
