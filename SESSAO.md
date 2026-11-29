@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 29/11/2026 17:19:44.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (73.1 MB). Acoes na janela: **1511**.
+**Medido em 29/11/2026 17:26:59.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (73.1 MB). Acoes na janela: **1510**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -1520,4 +1520,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 05:30:21 | Agent | Opus final FERIADO c11p | `PAPEL: verificar OBRA: FERIADO-SEM-LIMITE-DO-SUPRIMIDO Leia e siga integralmente o brief em /home/ronald/saas-hasner/logs/FERIADO-SEM-LIMITE-DO-SUPRIMIDO/c11p/opus/brief.md (opus FINAL de verificacao da volta c11p, somente leitura). A inteira c11p/inteira2/suite.log terminou rc=0, Ran 18504, OK. Entregue o laudo em /home/ronald/saas-hasner/logs/FERIADO-SEM-LIMITE-DO-SUPRIMIDO/c11p/opus/opus.md (1a ...` |
 | 05:30:16 | Bash | Veredito da inteira2 | `cd /home/ronald/saas-hasner; J=logs/FERIADO-SEM-LIMITE-DO-SUPRIMIDO/c11p/inteira2; cat $J/r.rc; grep -E '^(OK\|FAILED)($\| \()' $J/suite.log \| tail -1; grep '^Ran ' $J/suite.log \| tail -1; grep -E '^(FAIL\|ERROR):' $J/suite.log \| cut -c1-200 \| head; grep 'RECIBO PISTA: imagem' $J/suite.log; date +%H:%M` |
 | 05:28:29 | Bash | Espera única pelo próximo rc | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
-| 05:23:24 | Bash | Espera única pelo próximo rc | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
