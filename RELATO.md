@@ -11079,6 +11079,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 16:49:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a915330e45 (269 car., na trilha privada)
+
 **29/11 16:10:00 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0391bd50d9 (554 car., na trilha privada)
 
 **29/11 15:45:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:317f259b7c (301 car., na trilha privada)
@@ -16441,3 +16443,6 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 16:40 colhido CODEX-FAZ-TUDO-WRAPPER-2 c9/nvagas/r.rc (16:35 mtime) rc=124: test_codex_n_vagas estourou 1800 s sob load5 ~7 (workers Killed :216; a c9 nao toca codex_pergunta.sh; c7c rc 0 as 13:08); relancado. ver1 Codex da c9 -> vaga 2; opus final da c9 em paralelo (verificador, digest guardado=a12ee486... do merge-tree com main).
 - 16:40 superado RAZAO-DA-SOBRA c10/r.rc (16:37 mtime) rc=2: PORTAO; relanca quando o load5 cair.
 - 16:40 superado RAMO2-HERANCA-VAO c4/r.rc (16:37 mtime) rc=2: PORTAO; idem.
+- 16:44 colhido FERIADO-L097-MOTOR c13/r.rc (16:43 mtime) rc=0 (e r.md.rc): o ! 1630 item 1 (A)+(B) -- :1646 `is not None`; loader = vigentes() | recusa sistema (estado nao), falha = None; motor byte-identico fora de 1561-1584 e 1646 (cmp, Codex); except 18->18 (o existente grava None); leitores :1620 e :1828 com `or {}` (conferido). Commit e861bcd5e na wt. ver1 -> vaga 1; recorte "ponto folha" -> pista3 job=1129164433_e861bcd5. DIFF frota 10/11 na sombra depois do recorte.
+- 16:49 colhido opus final CODEX-FAZ-TUDO-WRAPPER-2 c9: APROVADO COM FILA (laudo e recibo em logs/CODEX-FAZ-TUDO-WRAPPER-2/final/laudo_c9.md, guardado=a12ee486..., digest conferido pelo opus); FILA: comentario disjuntor.py:1353 promete que o --no-ff proibe ff (merge_pede_ff :1231 so nega --ff explicito) e LEIS.md:147 EMENDA WRAPPER-2 sem o "1o pai = main". Pouso espera o ver1 Codex da c9 e o n_vagas relancado.
+- 16:49 colhido FERIADO-L097-MOTOR c13/ver1/recorte/r.rc (16:48 mtime) rc=1: FAILED (failures=9) Ran 6913 -- test_o273_recusa_do_sistema_envelhece x2 (MORDE_todo_leitor_passa_por_vigentes, RED_lote_trava_a_foto) e test_feriado_um_juiz_porta x7 (c4, c5 x2, c6 x4). Brief c14 (logs/FERIADO-L097-MOTOR/c14/q.md): classificar cada uma em contrato antigo contradito pelo aval x regressao; cura dentro do ! literal; selo O273 com allowlist de 1 nomeada. Fila de vaga (load5 8,6 > 6, PORTAO): RAMO2 c4, RAZAO c10, OS6 c12, FERIADO c14.
