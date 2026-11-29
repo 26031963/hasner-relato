@@ -1,7 +1,175 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 17:11** · publicado em **29/11/2026 17:12** (UTC-3)
+> Ultima resposta processada: **29/11/2026 17:44** · publicado em **29/11/2026 17:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 17:44 · sessao 889dff9678d0 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
+
+A c12 amplia a guarda do CSF para todas as `PerguntaDisputa` ligadas à célula por `celula_id`. A consulta acontece antes da lavra e inclui perguntas carimbadas, validadas ou ligadas a uma célula cujo veredito acusa. Quando o veto incide, o cartório preserva o protesto, incrementa `csf_competencia_protegida` e segue com a lavra ordinária. `app/ponto/services/cartorio.py:1561`, `app/ponto/services/cartorio.py:1572`, `app/ponto/services/cartorio.py:1581`, `app/ponto/services/cartorio.py:1975`.
+
+**Leis, custo e fila**
+
+- As curas 1 e 2 da c9 seguem no código. A lavra e o carimbo da célula continuam depois da guarda. A precedência do avulso também segue. O veto continua único, em `fio.veto_de_competencia`, sobre os dias lidos por `dias_das_perguntas`. A própria data da célula entra primeiro em `dias_csf` e passa pela janela da empresa até K6. `app/ponto/services/cartorio.py:1574`, `app/ponto/services/cartorio.py:1997`, `app/ponto/services/cartorio.py:2198`, `app/chamados/services/fio.py:1470`, `app/chamados/services/vigia_fio.py:849`, `app/folha/export.py:661`.
+- **Custo incremental.** Um dia aberto deixa de compor quando já é candidato ao CSF, os dias que a c11 examinava passariam pelo veto e uma pergunta adicional da mesma célula traz um dia entregue ou indecidível. F6 considera o dia em memória e o gravado, conforme o indicador `conversa` de cada leitura. Nos cinco cenários em memória que a c11 deixava passar, a c12 contou **um dia protegido por cenário** e lavrou esse dia. O total na frota e o custo SQL em produção ficam [nao verificado]. `app/ponto/services/cartorio.py:1561`, `app/ponto/services/cartorio.py:1572`, `app/chamados/services/fio.py:1478`, `app/chamados/services/fio.py:1514`, `app/ponto/tests/test_adesao_cartorio_memoria.py:222`, `app/ponto/tests/test_adesao_cartorio_memoria.py:428`.
+- **FILA E4C-F1-B2b.** A guarda lê a FK antes da lavra. O rechaveamento pode mudar essa FK, e o E2 síncrono e o do consumidor relêem o colaborador inteiro sob a trava do E2. A corrida e o alcance às outras células continuam possíveis pelo desenho. A ocorrência efetiva fica [nao verificado]. O censo registra o terceiro chamador somente de leitura e a saída prevista quando a B2b pousar. `app/chamados/services/fio.py:1194`, `app/ponto/services/cartorio.py:1069`, `app/chamados/reconciliador.py:679`, `app/chamados/reconciliador.py:1515`, `app/chamados/tests/test_e4c_b2b_f0_espinha.py:630`.
+
+**RED e mutantes**
+
+| Prova | Resultado e mutante |
+|---|---|
+| Guarda larga em memória | **14 testes passaram.** Com a fonte de `5b3f450a0`, os cinco subcasos novos ou repostos falharam na asserção `protegida == 1`, com zero erros. Restaurar `qs_perguntas_absolviveis(c).filter(celula_id=cel.pk)` reproduziu as cinco falhas. Reintroduzir separadamente `materializada_em__isnull=True` ou `validada_em__isnull=True` derrubou o respectivo subcaso. `app/ponto/tests/test_adesao_cartorio_memoria.py:222`, `app/ponto/tests/test_adesao_cartorio_memoria.py:428`. |
+| Lavra e K6 em memória | Acrescentar `continue` após o incremento falhou em `julgada_em`. Retirar a data da célula de `dias_csf` falhou no selo de K6. Manter apenas a data da célula falhou no veto pela pergunta de setembro. `app/ponto/tests/test_adesao_cartorio_memoria.py:213`, `app/ponto/tests/test_adesao_cartorio_memoria.py:232`, `app/ponto/tests/test_adesao_cartorio_memoria.py:431`. |
+| Censo F0 | **2 testes AST passaram.** Acrescentar ao cartório uma quarta chamada via import apelidado de `dias_das_perguntas` produziu exatamente quatro referências e uma falha `[SELO]`, com zero erros. `app/chamados/tests/test_e4c_b2b_f0_espinha.py:620`, `app/chamados/tests/test_e4c_b2b_f0_espinha.py:641`. |
+| RED_4 ORM, acusador e sem conversa | O teste usa `apply_=True`, exige `carimbar.assert_not_called()`, `protegida == 1`, nova lavra em novembro e as fotos de setembro intactas. Roda o consumidor real com os eventos emitidos por esse julgamento e observa a releitura real do E2. A fixture de setembro usa o caso de saída faltante para manter viva a premissa da cobrança de setembro durante o consumo. Mutante para a pista: restaurar o seletor da c11. A execução ORM na base e no mutante fica [nao verificado]. `app/ponto/tests/test_csf_turno_sem_marcos.py:228`, `app/ponto/tests/test_csf_turno_sem_marcos.py:238`, `app/ponto/tests/test_csf_turno_sem_marcos.py:287`. |
+| RED_4 ORM, `concorde` provisório | Caso separado, com a conversa sem resposta da c11 e as mesmas verificações de proteção. Mutante para a pista: reduzir `dias_csf` à data da célula, retirando a data de setembro do veto. Execução ORM [nao verificado]. `app/ponto/tests/test_csf_turno_sem_marcos.py:231`, `app/ponto/tests/test_csf_turno_sem_marcos.py:262`, `app/ponto/tests/test_csf_turno_sem_marcos.py:318`. |
+
+A suíte adjacente de impressão passou **24 testes** com a borda de justificativas dublada em memória. A execução direta parou no import de `django.utils`. Ficam para a pista `CsfTurnoSemMarcosTest` inteira, incluindo os dois RED_4, as classes ORM de `test_e4c_b2b_f0_espinha` e a suíte integral. O import do RED_4 parou em `django.contrib`, antes de qualquer acesso a banco. A certificação cabe ao Code e ao opus verificador. `app/ponto/tests/test_e3_nb_impressao_memoria.py:1`, `app/ponto/tests/test_csf_turno_sem_marcos.py:5`, `app/chamados/tests/test_e4c_b2b_f0_espinha.py:102`, `CLAUDE.md:387`.
+
+**Quem escreve e quem lê**
+
+| Campo | Escritor → leitor |
+|---|---|
+| `CelulaDia.pk`, `data`, `dna` e `PerguntaDisputa.celula_id` | O ORM materializa o PK na criação da célula. A porta da célula fornece `data` e `dna`. `_nascer` grava a FK da pergunta e `rechavear_data_evento` pode trocá-la. O cartório lê a data, exige DNA e recorta as perguntas pelo PK. `app/ponto/portas/celula.py:293`, `app/chamados/models.py:3323`, `app/chamados/services/fio.py:1198`, `app/ponto/services/cartorio.py:1444`, `app/ponto/services/cartorio.py:1572`. |
+| `PerguntaDisputa.pk`, `conversa`, `data_evento` | O nascimento grava a pergunta e o discriminador de conversa. `gravar_dia_do_fato` atribui a data. F6 lê o PK, a conversa e a data da pergunta em memória e no banco. `app/chamados/models.py:3323`, `app/chamados/services/fio.py:950`, `app/chamados/services/fio.py:1514`. |
+| `dias_csf`, `memo_competencia`, `csf_competencia_protegida`, `cods` | O cartório monta os dias, cria o memo, incrementa o contador e publica os códigos. O veto lê os dias. `competencia_do_dia_entregue` lê e preenche o memo. `processar_cartorio` lê o contador, e a lavra e a fábrica leem os códigos. `app/ponto/services/cartorio.py:1442`, `app/ponto/services/cartorio.py:1574`, `app/chamados/services/vigia_fio.py:849`, `app/ponto/management/commands/processar_cartorio.py:72`, `app/ponto/services/cartorio.py:1104`, `app/ponto/services/cartorio.py:1975`. |
+| `ata`, `veredito`, `protestos`, `julgada_em`, `impressao` | A porta da célula lavra e carimba. C6 lê o veredito, a folha lê os protestos e o cartório lê a impressão para decidir o pulo. `app/ponto/portas/celula.py:1127`, `app/ponto/portas/celula.py:1231`, `app/chamados/juizes.py:1554`, `app/folha/export.py:1422`, `app/ponto/services/cartorio.py:1499`. |
+| Carimbo, decisões, TXT, retrato e outbox observados pelo RED | `PerguntaDisputa.carimbar` e `DecisaoPergunta.registrar` gravam a projeção e os atos, lidos por C6. `ExportacaoDominio.registrar` e `invalidar` gravam o TXT e sua invalidação, lidos por K6. `lavrar_retrato_folha` grava o retrato, lido por `linhas_do_retrato`. A porta da célula emite `EventoCelula` e o consumidor lê e dá baixa. O RED fotografa esses registros. `app/chamados/models.py:3523`, `app/chamados/juizes.py:1504`, `app/folha/models.py:158`, `app/folha/models.py:182`, `app/folha/export.py:693`, `app/folha/management/commands/lavrar_retrato_folha.py:77`, `app/folha/retrato_folha.py:134`, `app/ponto/portas/celula.py:981`, `app/chamados/reconciliador.py:1547`, `app/ponto/tests/test_csf_turno_sem_marcos.py:252`. |
+
+O padrão é **Policy Enforcement Point**. O cartório aplica a decisão de competência à composição do CSF. O censo funciona como *fitness function* com a lista autorizada de chamadores. `app/docs/GLOSSARIO.md:33`, `app/docs/PLANO-PADROES.md:9`, `app/ponto/services/cartorio.py:1575`, `app/chamados/tests/test_e4c_b2b_f0_espinha.py:630`.
+
+**Quatro arquivos tocados.** O diff passou em `git diff --check` e acrescentou **0 `except`**. [cartorio.py](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-105023/app/ponto/services/cartorio.py:1567), [test_adesao_cartorio_memoria.py](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-105023/app/ponto/tests/test_adesao_cartorio_memoria.py:222), [test_csf_turno_sem_marcos.py](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-105023/app/ponto/tests/test_csf_turno_sem_marcos.py:228), [test_e4c_b2b_f0_espinha.py](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-105023/app/chamados/tests/test_e4c_b2b_f0_espinha.py:634). [nao verificado]
+
+## 29/11 17:42 · sessao e34778e46899 · CODEX-FAZ-TUDO-WRAPPER-2 · verificador · origem=Code
+
+### 1. O que o 7g pega
+
+| Caso | Veredito | Mutante que cai |
+|---|---|---|
+| **(e)** | **SEM ACHADO** | Exigir `symbolic-ref HEAD = refs/heads/main` além da igualdade dos SHAs. Com `HEAD` destacado no SHA de `main`, o mutante dispensaria o recibo. O teste exige recusa pelo motivo `sem aprovacao do opus final` e confere que `HEAD` e `main` continuam no SHA inicial. [bin/tests/test_wrapper2_lista_fechada.sh:248](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/tests/test_wrapper2_lista_fechada.sh:248) · [bin/disjuntor.py:1437](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:1437) |
+| **(f1)** | **SEM ACHADO** | Reler `HEAD` para decidir se pousa. Com `HEAD=main` e `pai1=main~1`, o mutante cobra recibo e devolve `5`. A chamada direta exige `0`. [bin/tests/test_wrapper2_lista_fechada.sh:261](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/tests/test_wrapper2_lista_fechada.sh:261) · [bin/disjuntor.py:1454](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:1454) |
+| **(f2)** | **SEM ACHADO** | O mesmo mutante, no outro sentido. Com `HEAD=main~1` e `pai1=main`, a releitura libera com `0`. O teste exige `5` com motivo de recibo ausente. [bin/tests/test_wrapper2_lista_fechada.sh:270](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/tests/test_wrapper2_lista_fechada.sh:270) · [bin/disjuntor.py:1485](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:1485) |
+
+**FILA — mutantes que sobrevivem ao 7g.** Confirmei em memória, com respostas Git simuladas, três mutantes que passam pelas asserções do 7g: dispensar o recibo numa **outra branch simbólica no mesmo SHA de `main`**, aceitar apenas SHA-1 numa fixture SHA-1 e tratar erro Git genérico `rc 128` como cópia. Há também uma lacuna no hook: se ele passar uma **segunda leitura de `HEAD`** em `--pai1`, os casos que passam pelo hook mantêm `HEAD` estável, enquanto (f1)/(f2) chamam Python diretamente. [bin/disjuntor.py:1431](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:1431) · [bin/tests/test_wrapper2_lista_fechada.sh:107](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/tests/test_wrapper2_lista_fechada.sh:107) · [bin/tests/test_wrapper2_lista_fechada.sh:261](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/tests/test_wrapper2_lista_fechada.sh:261) · [bin/tests/test_wrapper2_lista_fechada.sh:276](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/tests/test_wrapper2_lista_fechada.sh:276) · [bin/commit_msg.sh:44](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/commit_msg.sh:44)
+
+### 2. Prosa e limite do fast-forward
+
+- **SEM ACHADO — FILA 1 do opus c9 fechada na prosa.** O comentário agora diz que `merge_pede_ff` reconhece pedidos explícitos no Bash do `PreToolUse`. Confirmei em memória que `git merge X` passa por essa guarda e que `--no-ff` posterior prevalece. Com FF habilitado e ancestralidade compatível, o Git pode mover `main` sem criar o commit que acionaria a porta. O instalador põe `merge.ff=false`. A configuração efetiva em produção é `[nao verificado]`. [bin/disjuntor.py:1353](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:1353) · [bin/disjuntor.py:1255](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:1255) · [bin/disjuntor.py:2465](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:2465) · [bin/hooks.sh:83](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/hooks.sh:83)
+- **FILA — precisão da prosa.** O cabeçalho do selo dá a regra certa em 7g: cópia dispensa recibo quando os SHAs diferem. A frase geral “merge numa cópia passa” precisa dessa condição, inclusive para uma branch simbólica no mesmo SHA. A lista do comentário sobre FF também omite `-c merge.ff` sem valor e os valores `yes`, `on` e `1`, que o código reconhece. [bin/tests/test_wrapper2_lista_fechada.sh:4](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/tests/test_wrapper2_lista_fechada.sh:4) · [bin/disjuntor.py:1259](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:1259) · [bin/disjuntor.py:1349](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:1349) · [bin/disjuntor.py:1437](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:1437)
+- **FILA — documentação ainda divergente.** A L-126 e o guia ainda generalizam a cobrança. O guia também manda ir direto ao deploy quando falta `MERGE_HEAD`, embora essa ausência deixe a porta do recibo fora do fluxo. [app/docs/LEIS.md:147](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/app/docs/LEIS.md:147) · [app/docs/MODO-CHAT-CODEX.md:38](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/app/docs/MODO-CHAT-CODEX.md:38) · [app/docs/MODO-CHAT-CODEX.md:62](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/app/docs/MODO-CHAT-CODEX.md:62) · [bin/commit_msg.sh:38](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/commit_msg.sh:38)
+
+### 3. BLOQUEIA do ver1 c9
+
+- **SEM ACHADO — exigir `HEAD` simbólico em `main`.** Fechado por (e). [bin/tests/test_wrapper2_lista_fechada.sh:248](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/tests/test_wrapper2_lista_fechada.sh:248)
+- **SEM ACHADO — o juiz reler `HEAD` em vez de usar `pai1`.** Fechado por (f1) e (f2). [bin/tests/test_wrapper2_lista_fechada.sh:266](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/tests/test_wrapper2_lista_fechada.sh:266) · [bin/disjuntor.py:1437](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:1437)
+- **FILA — a base do digest ainda é `HEAD`.** Simulei diff vazio contra o `HEAD` relido com `pai1` igual a `main`. A porta retornou `0` antes de julgar `pai1`. Um commit real concluir nessa corrida é `[nao verificado]`. [bin/disjuntor.py:1366](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:1366) · [bin/disjuntor.py:1451](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:1451)
+
+### 4. Quem escreve e quem lê
+
+| Valor | **SEM ACHADO** — escritor e leitor |
+|---|---|
+| `PAI1` / `pai1` | O hook captura `HEAD` em `PAI1`, usa o valor como primeiro `-p` do objeto de verificação e envia o mesmo valor em `--pai1`. O CLI e `merge_obra` o repassam à porta, e `_merge_pousa` o valida e compara. [bin/commit_msg.sh:24](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/commit_msg.sh:24) · [bin/commit_msg.sh:44](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/commit_msg.sh:44) · [bin/disjuntor.py:3028](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:3028) · [bin/disjuntor.py:1315](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:1315) · [bin/disjuntor.py:1435](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:1435) |
+| `MERGE_HEAD` | O Git escreve ao iniciar o merge pendente. O hook lê o arquivo para anexar os demais pais e acionar `--merge-obra`. Python consulta a ref na chamada sem árvore, e `mao_unica` a usa no diff de três pontos. [bin/tests/test_wrapper2_lista_fechada.sh:118](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/tests/test_wrapper2_lista_fechada.sh:118) · [bin/commit_msg.sh:26](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/commit_msg.sh:26) · [bin/commit_msg.sh:38](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/commit_msg.sh:38) · [bin/disjuntor.py:1446](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:1446) · [bin/mao_unica.py:274](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/mao_unica.py:274) |
+| `refs/heads/main` | O Git atualiza a ref no commit aceito em `main`. A fixture também a altera por `reset` e renomeia a branch no caso (c). `_merge_pousa` lê `refs/heads/main^{commit}` no repositório do diretório corrente. [bin/tests/test_wrapper2_lista_fechada.sh:227](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/tests/test_wrapper2_lista_fechada.sh:227) · [bin/tests/test_wrapper2_lista_fechada.sh:275](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/tests/test_wrapper2_lista_fechada.sh:275) · [bin/disjuntor.py:1431](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:1431) |
+| `APROVA-DIFF` | O rito atribui a escrita ao opus final. O wrapper reserva `final/` contra suas próprias saídas. `_aprovacoes_da_obra` lê arquivos regulares e casa a identidade da obra, e a porta exige o digest correspondente em cada obra. A autoria efetiva do recibo anexado é `[nao verificado]`. [app/docs/MODO-CHAT-CODEX.md:63](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/app/docs/MODO-CHAT-CODEX.md:63) · [bin/codex_pergunta.sh:151](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/codex_pergunta.sh:151) · [bin/disjuntor.py:1409](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:1409) · [bin/disjuntor.py:1463](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:1463) |
+| Digest | `digest_guardado` calcula SHA-256 dos registros em bytes do diff, excluindo `app/docs/`, quando há caminho guardado. `--digest-guardado` imprime o valor para o recibo. No hook, a porta recalcula a partir da árvore capturada por `git write-tree` e compara com os valores lidos. [bin/disjuntor.py:1366](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:1366) · [bin/disjuntor.py:3010](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:3010) · [bin/commit_msg.sh:20](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/commit_msg.sh:20) · [bin/disjuntor.py:1451](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:1451) · [bin/disjuntor.py:1470](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:1470) |
+
+### 5. `except`, laço e relógio
+
+**SEM ACHADO.** Zero `except` novo, zero laço novo sem teto e zero leitura nova de relógio no diff. O `for` novo percorre três entradas fixas. O `time.time()` já existente continua uma vez na borda do CLI. A nova consulta Git tem uma chamada por julgamento, sem `timeout` explícito. [bin/tests/test_wrapper2_lista_fechada.sh:238](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/tests/test_wrapper2_lista_fechada.sh:238) · [bin/disjuntor.py:1426](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:1426) · [bin/disjuntor.py:3028](/home/ronald/codex_ws/96bcd74c132623ddd853a8634fe1d2e4352d1ba2/bin/disjuntor.py:3028)
+
+A sintaxe Bash passou e os mutantes Python foram exercitados em memória. A execução integral do 7g, a identidade do commit e da base e as três falhas preexistentes citadas no laudo ficaram `[nao verificado]`. [nao verificado]
+
+## 29/11 17:41 · sessao 7ca1ba4c72ae · RAMO2-HERANCA-VAO · construtor · origem=Code
+
+**Caminho 4.** Restaurei `ponto/motor_calculo_v2.py` ao blob de `11c669925`, com `cmp = 0`. Também obtive `cmp = 0` para `ponto/turnos.py`, `core/juizes.py` e os 329 arquivos versionados de `escala/`. O delta sobre a c4 tem dois arquivos: o motor restaurado e os testes dos casos 1, 2, 3 e Espelho, marcados com `expectedFailure` e com o pré-requisito nos docstrings. O caso D já passa e segue como controle. A contagem nos quatro arquivos da c4 ficou em **35 → 35 `except`**. [ponto/motor_calculo_v2.py:2562] [ponto/turnos.py:1192] [core/juizes.py:215] [ponto/tests/test_ramo2_heranca_vao.py:102] [ponto/tests/test_ramo2_heranca_vao.py:155]
+
+### Onde a entrega deixa de bastar
+
+- O fechamento entrega as batidas reais do pad a cada fatia. A entrega da c4 também consulta o juiz com as duas geometrias, guarda as respostas em `motor._turnos_na_virada` e restaura as células da fatia antes de chamar o cálculo. O motor-base faz sua própria consulta com **um** `tipo_escala`, o vínculo da fatia e `self.celulas_alimentadas`. `_turnos_juiz` e `_dia_turno_juiz` nascem dessa consulta dentro de `calcular_mes`. [ponto/services/fechamento.py:327] [ponto/services/fechamento.py:380] [ponto/services/fechamento.py:401] [ponto/motor_calculo_v2.py:944] [ponto/motor_calculo_v2.py:2532]
+- O laço começa com o dia de `_dia_turno_juiz`. Para um vão de 0 a 6 h, só preserva esse dia quando o juízo local reconhece **os dois pares fechados pelas mesmas pontas em dias distintos**. Nos demais casos, sobrescreve o dia com `_prev_dj`. O corte da fatia vem depois. Assim, a resposta do outro vínculo fica fora da decisão, mesmo quando o fechamento já a obteve. [ponto/motor_calculo_v2.py:2562] [ponto/motor_calculo_v2.py:2586] [ponto/motor_calculo_v2.py:2615]
+- O caso 2 fecha a prova: as duas fatias recebem as quatro batidas e a fixture tem zero células. Com a geometria diurna, o juiz põe o segundo par no dia 21 e a fatia antiga o descarta. Com a noturna, põe o mesmo par no dia 20 e a fatia nova o descarta. Trocar o template passado a `calcular_mes` também troca a escala efetiva usada pelo cálculo. No Espelho, alimentar diretamente a consulta local com o DNA real da véspera resolveu a fixture em memória, mas os casos 1–3 continuam sem esse insumo. A entrega aprovada, por si só, não resolve o conjunto. [ponto/tests/test_ramo2_heranca_vao.py:120] [ponto/tests/test_ramo2_heranca_vao.py:146] [ponto/tests/test_ramo2_heranca_vao.py:186] [ponto/services/espelho.py:1087] [ponto/motor_calculo_v2.py:2457] [ponto/motor_calculo_v2.py:2476]
+
+### RED e mutantes em memória
+
+Rodei **54 testes sem banco**, com substitutos para Django e ORM: herança, composição, dia local e regra e partição de feriado, incluindo C7. A cópia entregue deu **50 verdes e 4 falhas esperadas**, com zero erros. Desativando os decoradores em memória, os quatro falharam por asserção. Com o diff abaixo carregado só em memória, os 54 passaram. [ponto/tests/test_ramo2_heranca_vao.py:36] [ponto/tests/test_composicao_de_fatias_e_total.py:67] [ponto/tests/test_composicao_de_fatias_e_total.py:248] [ponto/tests/test_feriado_um_juiz.py:740] [ponto/tests/test_feriado_um_juiz.py:851] [nao verificado]
+
+| Caso | Falha reproduzida |
+|---|---|
+| **1 · Noturno → diurno** | Substituir `_juizos = _turnos_na_virada.get(_dia)` por `_juizos = None` duplica 300 min. Competência 11 / 12 / conjunta: **540 / 300 / 840**, esperado **540 / 0 / 540**. [ponto/tests/test_ramo2_heranca_vao.py:156] |
+| **2 · Diurno → noturno** | O mesmo mutante perde 300 min. **240 / 0 / 240**, esperado **540 / 0 / 540**. [ponto/tests/test_ramo2_heranca_vao.py:164] |
+| **3 · Volta da pausa** | O mesmo mutante duplica a cauda de 90 min. **660 / 90 / 750**, esperado **660 / 0 / 660**. [ponto/tests/test_ramo2_heranca_vao.py:172] |
+| **D · Um dia por vínculo** | Exigir também `data_ini <= _vespera < _dia <= data_fim` põe os **480 min no dia 20** nos vãos de **0 h e 6 h**. O controle de **6 h + 1 s** passa. O mesmo mutante derruba C7. [ponto/tests/test_ramo2_heranca_vao.py:102] [ponto/tests/test_feriado_um_juiz.py:1092] |
+| **Espelho · DNA da véspera** | Carregar células só em `ini..fim` devolve **300 min** na competência 12, esperado **0**. Apagar a leitura dos dois juízos também reproduz a falha. [ponto/services/espelho.py:1087] [ponto/tests/test_ramo2_heranca_vao.py:186] |
+
+### Diff para o pedido de `!` ao Ronald
+
+**23 linhas adicionadas, 8 removidas**, somente em `MotorBase.calcular_mes`. O diff usa a entrega já presente na c4. Fora da virada identificada pelo fechamento, a decisão local da base continua valendo. [ponto/services/fechamento.py:370] [ponto/motor_calculo_v2.py:2562] [ponto/motor_calculo_v2.py:2586]
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2560,11 +2560,15 @@
+         )
+
+         # Duas pontas coincidentes identificam o par fechado do juiz. Sem esse dado, vale a heranca legada.
+-        _dias_dos_pares_do_juiz = {
+-            (localizar(t.entrada.timestamp), localizar(t.saida.timestamp)): t.data_turno
+-            for t in _turnos_juiz or () if t.entrada is not None and t.saida is not None
+-        }
+-        _prev_fim = None
++        def dias_dos_pares(turnos):
++            return {
++                (localizar(t.entrada.timestamp), localizar(t.saida.timestamp)): t.data_turno
++                for t in turnos or () if t.entrada is not None and t.saida is not None
++            }
++
++        _dias_dos_pares_do_juiz = dias_dos_pares(_turnos_juiz)
++        _turnos_na_virada = getattr(self, '_turnos_na_virada', {})
++        _prev_fim = _prev_par = None
+         _prev_dj = _prev_dia_juiz = None
+         # O76 (P7.1, corte Ronald 27/09): O DIA DO TURNO SAI DO JUIZ, e o mapa dele JA EXISTIA --
+         # `self._dia_do_turno`, cuja docstring diz "So o dia sai daqui". O `MotorTurnoPartido` (:1374) e
+@@ -2585,15 +2589,26 @@
+         _dia_jornada_por_periodo = {}
+         for entrada, saida in periodos:
+             entrada_local = localizar(entrada)
+-            _dia_do_par_juiz = _dias_dos_pares_do_juiz.get((entrada_local, localizar(saida)))
++            _par = (entrada_local, localizar(saida))
++            _dia_do_par_juiz = _dias_dos_pares_do_juiz.get(_par)
+             data_jornada = _dia_turno_juiz.get(entrada_local, entrada_local.date())
+             _novo_turno = None not in (_prev_dia_juiz, _dia_do_par_juiz) and _dia_do_par_juiz != _prev_dia_juiz
+             if _prev_fim is not None and _prev_dj is not None:
+                 _gap_h = (entrada_local - _prev_fim).total_seconds() / 3600
+-                if 0 <= _gap_h <= 6 and not _novo_turno:
+-                    data_jornada = _prev_dj
++                if 0 <= _gap_h <= 6:
++                    _dia = entrada_local.date()
++                    _vespera = _dia - datetime.timedelta(days=1)
++                    _juizos = _turnos_na_virada.get(_dia)
++                    if _juizos and _prev_par[0].date() == _vespera:
++                        _novo_turno = all(pares.get(_prev_par) == _vespera and pares.get(_par) == _dia
++                                          for pares in map(dias_dos_pares, _juizos))
++                        if _novo_turno:
++                            data_jornada = _dia
++                    if not _novo_turno:
++                        data_jornada = _prev_dj
+             _prev_dj = data_jornada
+             _prev_dia_juiz = _dia_do_par_juiz
++            _prev_par = _par
+             # O93 (aval Ronald 27/09 ~15:xx): A HERANCA EXIGE PERIODO ANTERIOR QUE TERMINOU. A regra da
+             # cauda (29/07) diz "periodo que comeca ate 6 h DEPOIS DA SAIDA do anterior herda o dia dele";
+             # esta linha dava a um periodo ABERTO um fim FALSO -- a propria entrada dele --, e ai o
+```
+
+**Quem escreve e quem lê no delta.**
+
+| Campo | Escrita e leitura |
+|---|---|
+| `motor._turnos_na_virada` | `apurar_por_fatia` monta a tupla de respostas por dia, escreve o atributo antes de calcular e o remove no `finally`. A c5 conserva essa escrita da c4. O diff recoloca a leitura no laço de herança. [ponto/services/fechamento.py:389] [ponto/services/fechamento.py:401] [ponto/motor_calculo_v2.py:2591] |
+| `entrada.timestamp`, `saida.timestamp`, `data_turno` | `registrar_batida` grava os instantes. O juiz trabalha com cópias e `_mk` escreve as pontas e o dia no `Turno`. `dias_dos_pares` lê os mesmos campos do juízo local e das duas respostas da virada. [ponto/registro_batida.py:171] [ponto/turnos.py:312] [ponto/turnos.py:1524] [ponto/motor_calculo_v2.py:2562] |
+| `_par`, `_prev_par`, `_novo_turno`, `data_jornada` | O próprio laço forma o par corrente, retém o par anterior e usa os dois para decidir a herança. O corte lê `data_jornada` antes de admitir o período. O dia admitido segue para o mapa publicado pelo motor e mesclado pelo fechamento, com o mesmo contrato da c4. [ponto/motor_calculo_v2.py:2586] [ponto/motor_calculo_v2.py:2615] [ponto/motor_calculo_v2.py:2646] [ponto/motor_calculo_v2.py:1169] [ponto/services/fechamento.py:434] | [nao verificado]
+
+**Pista:** suíte com Django e ORM reais, incluindo `DuplaContagemDia20Test`, `CaracterizacaoEspelhoTest` e `FeriadoUmJuizPortaTest`, mais o DIFF da frota por dia e rubrica. O zero fora das viradas na frota e a certificação pelo Code e pelo opus ficam **[nao verificado]**. [ponto/tests/test_dupla_contagem_dia20.py:9] [ponto/tests/test_caracterizacao_espelho.py:16] [ponto/tests/test_feriado_um_juiz_porta.py:16] [ponto/management/commands/diff_calculador.py:214] [nao verificado]
 
 ## 29/11 17:11 · sessao a6ab0fb55de7 · RAMO2-HERANCA-VAO · construtor · origem=Code
 
@@ -632,80 +800,4 @@ Os cinco testes novos e os três testes de relógio passaram localmente sem banc
 
 Os cinco testes em memória do arquivo c7 passaram na cópia com `python3 -B`. Consultei a c6 pelo delta anexado, sem comprovação independente do hash da cópia [nao verificado]. `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:21`.
 
-## 29/11 15:54 · sessao b60bc2694df5 · - · - · origem=Ronald (tmux)
-
-- **V2 — FILA.** A fixture passou a reler `dna`, como o lote e o avulso, e manteve as asserções de cardinalidade, horizonte e igualdade integral das atas. A proteção contra mudança na ordem das chaves ficou menor. Dois DNAs iguais com chaves reordenadas produziram hashes distintos na função real. Restaurar a fixture anterior aparece no anexo como falha da igualdade das atas na c6. A execução ORM da c7 está [nao verificado]. `app/ponto/tests/test_razao_sobra_lavra.py:105`, `app/ponto/tests/test_razao_sobra_lavra.py:162`, `app/ponto/services/cartorio.py:588`, `app/ponto/services/cartorio.py:2295`, `app/ponto/management/commands/processar_cartorio.py:61`.
-- **F9 — SEM ACHADO.** A correção foi na âncora do mutante. `f9_none_nao_veta` agora troca `is False` por `is not True` no predicado ao qual `reter_se_vetada` delega. A mordida sobre `None` continua igual no mesmo caso. Executei o caso com dublês de persistência e o mutante compilado pelo próprio teste. O original passou e o mutante morreu com `AssertionError [NONE]`. O censo `SeloEspinhaDesligadaTest` é outro teste. ORM integral [nao verificado]. `app/chamados/tests/test_e4c_b2b_f0_espinha.py:37`, `app/chamados/tests/test_e4c_b2b_f0_espinha.py:94`, `app/chamados/tests/test_e4c_b2b_f0_espinha.py:339`, `app/chamados/tests/test_e4c_b2b_f0_espinha.py:542`, `app/chamados/tests/test_e4c_b2b_f0_espinha.py:614`, `app/chamados/services/fio.py:1538`, `app/chamados/services/fio.py:1687`.
-- **B1 e `_gravar_estado` — SEM ACHADO.** Os selos passaram nas coordenadas atuais. Restaurar as três coordenadas B1 antigas produziu um `AssertionError` de linhas mudadas. Restaurar as sete coordenadas antigas de `_gravar_estado` produziu sete `AssertionError` de escritor fora da porta. Os mutantes de nova derivação `.date()` e escrita por botão/`update` continuam detectados pelos predicados existentes. `app/core/tests/test_medida_turno_do_par.py:568`, `app/core/tests/test_medida_turno_do_par.py:850`, `app/chamados/tests/e4b_c12_ast.py:18`, `app/chamados/tests/e4b_c12_ast.py:221`, `app/chamados/tests/test_e4b_c12_selo.py:22`, `app/chamados/tests/test_e4b_c12_selo.py:48`.
-- **O317, ambos — SEM ACHADO no ajuste de fixture.** Montar a primeira ata antes da exportação respeita a guarda do cartório e mantém a declaração, o carimbo falso e o reparo no cenário entregue. Restaurar a ordem anterior chega à asserção de estado `declarada`, com `indeterminado` no anexo. As asserções de hash, trilha e idempotência continuam. ORM c7 [nao verificado]. `app/chamados/tests/test_o317_passivo_pela_porta.py:94`, `app/chamados/tests/test_o317_passivo_pela_porta.py:133`, `app/chamados/tests/test_o317_passivo_pela_porta.py:231`, `app/chamados/tests/test_o317_passivo_pela_porta.py:438`, `app/ponto/services/cartorio.py:1617`, `app/chamados/services/declaracao_texto.py:347`.
-- **C4 — SEM ACHADO.** A renomeação corrige a colisão léxica. Executei o teste na cópia e passei. Restaurar `agrupar` em memória produziu três resultados no censo e uma falha por asserção de lista vazia. `app/chamados/services/disputa_emissao.py:1060`, `app/chamados/tests/test_e3_r3_c14_sem_banco.py:236`, `app/chamados/tests/test_e3_r3_c14_sem_banco.py:268`.
-- **Descarimbo — BLOQUEIA.** A validação vigente foi protegida no primeiro degrau, mas a cauda de `estado_atual=True` ainda recorta a resposta no relógio histórico do slot. Em memória, com uma resposta vigente posterior ao instante, testemunha de plantio e ata pendente sob veredito admin, o caminho executou um descarimbo. Conservando o relógio da janela e passando a resposta vigente apenas na leitura do slot, executou zero. O selo novo cobre a saída antecipada por validação, antes desse percurso. Ocorrência em produção [nao verificado]. `app/chamados/juizes.py:369`, `app/chamados/juizes.py:805`, `app/chamados/juizes.py:1506`, `app/chamados/juizes.py:1595`, `app/chamados/services/relavra_via.py:242`, `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:22`.
-
-## 29/11 15:53 · sessao c402036c01bd · - · - · origem=Ronald (tmux)
-
-**BLOQUEIA** para F6. `gravadas` passa a aceitar tanto uma leitura do banco quanto atributos do próprio objeto candidato. Uma prova em memória com data gravada entregue e data proposta aberta vetou no caminho padrão e admitiu com `relidas_sob_trava=True`. E2 carrega após a trava do colaborador e antes da trava da pergunta. S2 carrega depois do `save` do chamado e não adquire trava específica da pergunta. Concorrência ORM [nao verificado]. `app/chamados/services/fio.py:1501`, `app/chamados/services/fio.py:1534`, `app/chamados/reconciliador.py:679`, `app/chamados/reconciliador.py:691`, `app/chamados/models.py:302`, `app/chamados/models.py:322`.
-
-**FILA** para C12 quanto à confirmação ORM. A triagem S2 altera a causa imediata da tentativa de relavra entregue. S143 anota a recusa antes de S2, e S2 anteriormente podia marcar veto no escopo que também contém a pauta. Desliguei a triagem em memória e o teste falhou por `AssertionError`, com duas chamadas à lavra. Pauta e rollback reais [nao verificado]. `app/chamados/signals.py:116`, `app/chamados/services/disputa_emissao.py:2166`, `app/chamados/services/disputa_emissao.py:2185`, `app/chamados/models.py:328`, `app/chamados/services/fecho_runtime.py:161`, `app/chamados/services/fio.py:1627`, `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:119`.
-
-**SEM ACHADO** no retarget F9. O mutante `is False` → `is not True` produz `AssertionError('[NONE]')` em memória na asserção observável do coletor. O mutante antigo perdeu a âncora. A prova conserva a mordida do coletor, com E2 e S2 fora do caso. ORM [nao verificado]. `app/chamados/tests/test_e4c_b2b_f0_espinha.py:94`, `app/chamados/tests/test_e4c_b2b_f0_espinha.py:338`, `app/chamados/tests/test_e4c_b2b_f0_espinha.py:530`, `app/chamados/services/fio.py:1687`.
-
-**BLOQUEIA** a certificação pelos nove E4C. O controle exige pergunta morta na fixture e exige carimbo depois, mas a porta carimba as vivas pelo C6. O controle permanece vermelho na evidência dada, inclusive nas oito comparações agregadas. Os mutantes específicos estão preservados. O anexo acusa a asserção do controle, sem demonstrar nova mordida na c7 [nao verificado]. `app/chamados/tests/test_e4c_b2_cerca_retratar.py:151`, `app/chamados/tests/test_e4c_b2_cerca_retratar.py:526`, `app/chamados/tests/test_e4c_b2_cerca_retratar.py:570`, `app/chamados/tests/test_e4c_b2_cerca_retratar.py:593`, `app/chamados/tests/test_e4c_b2_cerca_retratar.py:608`, `app/chamados/models.py:2139`, `app/chamados/models.py:2191`.
-
-Os cinco casos c7 sem banco e os onze do selo C12 passaram em modo somente leitura. Os cinco mutantes c7 falharam por asserção nas linhas 54, 79, 119, 131 e 144. `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:21`, `app/chamados/tests/test_e4b_c12_selo.py:21`, `app/chamados/tests/test_e4b_c12_selo.py:153`.
-
-## 29/11 15:53 · sessao 11c3fce85753 · VIGIA-ORFAS-NO-ESTADO · verificador · origem=Code
-
-## VIGIA-ORFAS-NO-ESTADO · c4 · BLOQUEIA
-
-O vigia ainda aceita um total antigo sem carimbo quando o `mtime` do arquivo é recente. Também há dois caminhos em que a frase deixa de ser a mesma nas duas páginas, embora essa igualdade esteja registrada no BACKLOG. `bin/vigia_orfas_estado.py:62` `bin/vigia_orfas_estado.py:74` `bin/vigia_orfas_estado.py:103` `bin/relato.sh:101` `app/docs/BACKLOG.md:2086`
-
-Os três blobs da cópia coincidem com os destinos do diff anexo. O intervalo Git `69566b384..HEAD`, o crontab instalado, o log e as páginas em produção ficam **[nao verificado]**. `bin/disco_estado.py:436` `bin/tests/test_vigia_orfas_no_estado.sh:163` `bin/vigia_orfas_estado.py:27`
-
-### Os quatro BLOQUEIA da ver1
-
-| Achado da ver1 | Veredito na c4 |
-|---|---|
-| **Pouso** — ESTADO novo com contador velho ou ausente no RELATO | **BLOQUEIA · DE PÉ.** Se a prova retém o RELATO e falta `$DEST/RELATO.md`, o shell pula o projetor. Reproduzi o trecho do shell com os comandos de escrita simulados. A raspagem recebe o par do ESTADO sem receber o do RELATO. O commit e o push desse cenário ficam **[nao verificado]**. `bin/relato.sh:95` `bin/relato.sh:101` `bin/relato.sh:136` `bin/relato.sh:158` |
-| **Janela incompleta** — cópia existente volta com contador velho ou ausente | **CURADO** para o contador velho ou ausente. O projetor remove o anterior, preserva a linha do DISCO e põe um `nao sei` com motivo. **BLOQUEIA** para o contrato de frase comum. As três fixtures de topo curto exigem `16` no ESTADO e `nao sei` no RELATO. `bin/disco_estado.py:439` `bin/disco_estado.py:448` `bin/disco_estado.py:460` `bin/vigia_orfas_estado.py:103` `bin/tests/test_vigia_orfas_no_estado.sh:133` `bin/tests/test_vigia_orfas_no_estado.sh:148` `bin/tests/test_vigia_orfas_no_estado.sh:184` `app/docs/BACKLOG.md:2086` |
-| **Log velho ou medida antiga preservada** | **BLOQUEIA · DE PÉ.** A c4 barra carimbo velho, `mtime` velho e erro posterior reconhecido. Uma linha antiga sem carimbo, com bytes intactos e `mtime` renovado antes da leitura, ainda passa. Reproduzi `3735` com `mtime` sintético de `16:37` e corte de `16:15`. `bin/vigia_orfas_estado.py:47` `bin/vigia_orfas_estado.py:56` `bin/vigia_orfas_estado.py:62` `bin/vigia_orfas_estado.py:69` `bin/vigia_orfas_estado.py:74` |
-| **Retenção pela prova com cópia pública e janela válida** | **DE PÉ no comportamento · SEM ACHADO no contrato registrado.** O corpo público anterior é preservado e a frase da rodada entra nas duas páginas. O selo exige `16` e o aviso de retenção. A exigência condicional da ver1 de forçar `nao sei` só porque o corpo foi retido fica **[nao verificado]**. `bin/relato.sh:72` `bin/relato.sh:93` `bin/relato.sh:95` `bin/tests/test_vigia_orfas_no_estado.sh:141` `bin/tests/test_vigia_orfas_no_estado.sh:157` `bin/tests/test_vigia_orfas_no_estado.sh:187` |
-
-### (a) Agenda e (b) número velho
-
-- **(a) SEM ACHADO — cadência declarada.** O `15` vem de `CRONS`. O vigia executa `crons.py` com `runpy`, seleciona a entrada única de `reconciliar_chamados` para aquele log e calcula os dois últimos disparos a partir dos minutos da agenda. Em UTC, às `16:37`, `*/15` corta em `16:15` e `*/10` corta em `16:20`. A igualdade no corte é aceita. `app/config/crons.py:395` `bin/vigia_orfas_estado.py:27` `bin/vigia_orfas_estado.py:36` `bin/vigia_orfas_estado.py:77` `bin/tests/test_vigia_orfas_no_estado.sh:174`
-- **(a) FILA — outros formatos.** Horário fixo, entrada ausente ou um formato fora de `*` ou `*/N` com os demais campos `*` dão `nao sei`, com motivo `sem horario reconhecido`, quando a medida chega à checagem da agenda. Confirmei horário fixo e entrada ausente em memória. O cálculo usa o fuso local do processo. A correspondência com o fuso e a agenda efetivamente instalados fica **[nao verificado]**. `bin/vigia_orfas_estado.py:27` `bin/vigia_orfas_estado.py:33` `bin/vigia_orfas_estado.py:74` `bin/crons.sh:29` `bin/crons.sh:40`
-- **(b) BLOQUEIA — sim.** O produtor da cópia escreve o total sem carimbo e o cron anexa stdout e stderr. Com `mtime` recente, uma linha velha sem carimbo pode chegar como número nas duas páginas de janela válida. Também reproduzi `3735` quando o único acréscimo era um total truncado e sem carimbo. O código ignora esse fragmento e usa o `mtime` do arquivo inteiro para datar a linha anterior. `app/chamados/management/commands/reconciliar_chamados.py:115` `app/config/crons.py:1921` `bin/vigia_orfas_estado.py:56` `bin/vigia_orfas_estado.py:62` `bin/gerar_estado.py:419` `bin/relato.sh:102`
-
-### (c) Mordida do selo
-
-**SEM ACHADO** para os REDs abaixo. Rodei as 15 fixtures em memória com as checagens do selo. Os mutantes falharam na checagem de conteúdo indicada, que contabiliza `RED` e leva a `rc=1`. A execução integral do script e os REDs contra o commit-base ficam **[nao verificado]**. `bin/tests/test_vigia_orfas_no_estado.sh:130` `bin/tests/test_vigia_orfas_no_estado.sh:192` `bin/tests/test_vigia_orfas_no_estado.sh:204`
-
-| Regra | Mutante e primeira falha |
-|---|---|
-| Corte e limite inclusivo | Desligar o corte faz `log_velho` devolver `3735`. Trocar `<` por `<=` faz `carimbo_valido_no_limite` devolver `nao sei`. Ambos falham no valor do ESTADO. `bin/vigia_orfas_estado.py:77` `bin/tests/test_vigia_orfas_no_estado.sh:134` `bin/tests/test_vigia_orfas_no_estado.sh:172` `bin/tests/test_vigia_orfas_no_estado.sh:178` |
-| Agenda da entrada e precedência do carimbo | Forçar a agenda original derruba `cron_alterado`. Preferir `mtime` ao carimbo derruba `carimbo_velho_mtime_novo`. Ambos devolvem `3735` onde o ESTADO exige `nao sei`. `bin/vigia_orfas_estado.py:62` `bin/vigia_orfas_estado.py:74` `bin/tests/test_vigia_orfas_no_estado.sh:134` `bin/tests/test_vigia_orfas_no_estado.sh:174` |
-| Saída posterior e rodapé | Ignorar `posterior` derruba `medida_preservada_com_erro` e `inicio_de_outra_rodada`. Tratar rodapé normal como rodada nova derruba `ultima`. As falhas são no valor do ESTADO. `bin/vigia_orfas_estado.py:55` `bin/vigia_orfas_estado.py:71` `bin/tests/test_vigia_orfas_no_estado.sh:134` `bin/tests/test_vigia_orfas_no_estado.sh:164` `bin/tests/test_vigia_orfas_no_estado.sh:180` |
-| Topo incompleto e DISCO | Restaurar a entrada quando falta janela deixa `5` ou nenhuma frase. Contar o DISCO como segunda útil deixa `16`. Os três casos falham na checagem de `nao sei` no RELATO. `bin/disco_estado.py:448` `bin/vigia_orfas_estado.py:103` `bin/tests/test_vigia_orfas_no_estado.sh:149` `bin/tests/test_vigia_orfas_no_estado.sh:184` |
-| Retenção com cópia | Reusar a cópia anterior sem projetar deixa `5` no RELATO. Falha na igualdade com o `16` do ESTADO. `bin/relato.sh:95` `bin/tests/test_vigia_orfas_no_estado.sh:142` `bin/tests/test_vigia_orfas_no_estado.sh:187` |
-
-**FILA — dois mutantes sobrevivem às 15 fixtures.** Remover a comparação dos dois `fstat` e voltar à agenda original quando a agenda fornecida é ausente ou fixa. Os contracasos adicionais em memória derrubaram ambos. O selo também sempre injeta `agora` e sempre cria cópia pública no caso retido. `bin/vigia_orfas_estado.py:69` `bin/vigia_orfas_estado.py:74` `bin/tests/test_vigia_orfas_no_estado.sh:69` `bin/tests/test_vigia_orfas_no_estado.sh:104` `bin/tests/test_vigia_orfas_no_estado.sh:163`
-
-### (d) Quem escreve e quem lê
-
-| Campo ou arquivo | Escritor → leitor |
-|---|---|
-| `CRONS`, `cmd`, `log`, `por_empresa`, `sched` | `C()` e a declaração do reconciliador → `linhas()` para renderizar o crontab e `_penultimo_disparo()` para o corte. O carregamento também lê `crons_duracao.json::dur_s`, gravado por `crons_duracao.py` a partir do placar. A agenda do reconciliador é declarada diretamente. `app/config/crons.py:29` `app/config/crons.py:146` `app/config/crons.py:395` `app/config/crons.py:1905` `bin/crons_duracao.py:61` `bin/crons_duracao.py:94` `bin/vigia_orfas_estado.py:30` |
-| `logs/reconciliador.log`, total, rodapé, `st_size`, `st_mtime`, `st_mtime_ns` | O comando conta o universo, emite total e rodapé, e a linha renderizada anexa stdout e stderr via `cron_run.sh`. O sistema de arquivos mantém os metadados. `_linha_log` lê os bytes, admite carimbo opcional e faz `fstat` duas vezes no mesmo descritor. Escritor de carimbo de linha em produção **[nao verificado]**. `app/chamados/reconciliador.py:1640` `app/chamados/management/commands/reconciliar_chamados.py:97` `app/chamados/management/commands/reconciliar_chamados.py:115` `app/config/crons.py:1921` `bin/cron_run.sh:11` `bin/vigia_orfas_estado.py:44` |
-| `agora`, `orfas_txt`, `ORFAS`, `$TMP/ESTADO.md` | `linha()` captura o epoch e o passa no argv ao leitor. `gerar_estado.py` consome a frase, grava o ESTADO e emite a frase em stdout. `relato.sh` captura `ORFAS` para o projetor e reabre o ESTADO temporário para inserir o aviso da prova quando há retenção. `bin/vigia_orfas_estado.py:84` `bin/vigia_orfas_estado.py:109` `bin/gerar_estado.py:322` `bin/gerar_estado.py:419` `bin/relato.sh:49` `bin/relato.sh:74` `bin/relato.sh:102` |
-| RELATO de origem, painel, faixa e linha DISCO | O painel é editado à mão. O disjuntor escreve a faixa por `esteira_vigia.no_topo`, `no_relato` escreve alarmes e o DISCO grava sua linha pela mesma porta de gravação. `gerar_cortes.py` e `deploy_agendado.sh` também reescrevem a origem. Leem a origem a prova, o Stop/B3 e o projetor da rodada normal. O projetor reutiliza os classificadores do Stop e do DISCO. `app/core/esteira_vigia.py:829` `app/core/esteira_vigia.py:865` `bin/disjuntor.py:334` `bin/disco_estado.py:413` `bin/disco_estado.py:448` `bin/gerar_cortes.py:136` `bin/deploy_agendado.sh:37` `bin/relato.sh:65` `bin/hook_stop_fila1.py:516` `bin/disjuntor.py:770` `bin/vigia_orfas_estado.py:98` |
-| `$TMP/RELATO.md`, `$TMP/nomes.json`, `$DEST/RELATO.md`, `$DEST/ESTADO.md` | O projetor lê a origem ou a cópia pública retida e grava o RELATO temporário com a frase ou o aviso de janela. `relato_nomes.sh` entrega o JSON. `raspar_publico.py` lê o JSON e os temporários e escreve as páginas em `$DEST`. `relato.sh` as leva ao índice, ao commit e ao push. `bin/vigia_orfas_estado.py:102` `bin/relato.sh:95` `bin/relato_nomes.sh:21` `bin/raspar_publico.py:19` `bin/raspar_publico.py:40` `bin/relato.sh:155` |
-| Arquivos e variáveis do selo | O selo lê `relato.sh`, monta a ponte e grava fixtures de log e `mtime`, agenda alternativa, documentos, nomes e cópia pública anterior. A ponte consome `SELO_LOG`, `SELO_AGORA` e `SELO_CRONS`. O selo lê ambas as saídas e relê a origem. `bin/tests/test_vigia_orfas_no_estado.sh:27` `bin/tests/test_vigia_orfas_no_estado.sh:65` `bin/tests/test_vigia_orfas_no_estado.sh:88` `bin/tests/test_vigia_orfas_no_estado.sh:108` `bin/tests/test_vigia_orfas_no_estado.sh:130` `bin/tests/test_vigia_orfas_no_estado.sh:155` |
-
-### (e) `except`, relógio e segundo escritor
-
-- **SEM ACHADO — `except`.** Zero cláusulas novas no diff. O subprocesso devolve `nao sei` pelo `rc`; `abre` já fechava o descritor e relançava, e o carregamento de durações já tinha seu `except`. `bin/vigia_orfas_estado.py:84` `bin/orcamento_contexto.py:75` `app/config/crons.py:146`
-- **BLOQUEIA — relógio fora da borda do comando.** `gerar_estado.py` chama `linha()` sem `agora`, e o default lê `time.time()` dentro da geração. `_linha_log` e `_penultimo_disparo` recebem o instante por parâmetro. A L-128 pede a captura na borda do comando, e a fixture injeta o instante justamente onde o caminho real omite o argumento. `app/docs/PLANO-PADROES.md:101` `app/docs/PLANO-PADROES.md:103` `bin/gerar_estado.py:323` `bin/gerar_estado.py:424` `bin/vigia_orfas_estado.py:90` `bin/tests/test_vigia_orfas_no_estado.sh:69`
-- **SEM ACHADO — segundo escritor introduzido.** O vigia grava o temporário do RELATO. O escritor das páginas públicas continua sendo `raspar_publico.py`, chamado sob `relato.lock`. **FILA** para os escritores preexistentes fora da porta da origem e para a prova e o projetor abrirem a origem em momentos diferentes. `bin/vigia_orfas_estado.py:106` `bin/raspar_publico.py:40` `bin/relato.sh:27` `bin/relato.sh:67` `bin/relato.sh:102` `app/core/esteira_vigia.py:839`
-- **FILA — literal de 11 dígitos.** A expressão do vigia aceita o total, e o raspador o troca por `[cpf]` nas duas páginas. Ocorrência em produção **[nao verificado]**. `bin/vigia_orfas_estado.py:20` `bin/nome_no_texto.py:41` `bin/nome_no_texto.py:110`
-
-_9270 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9273 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
