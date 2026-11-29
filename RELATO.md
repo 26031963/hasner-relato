@@ -11036,6 +11036,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**28/11 21:31:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c695b791bc (176 car., na trilha privada)
+
 **28/11 20:58:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f435227a63 (1315 car., na trilha privada)
 
 **28/11 20:33:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:24158de762 (736 car., na trilha privada)
@@ -15704,6 +15706,15 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 21:19 colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11e/ver1/r.rc (21:18) rc 0: BLOQUEIA 1 procedente -- os 2 ciclos do c11d fechados, mas "1 colaborador por transacao" barra o 2o do lote SEM TXT vigente (fora da guarda) e aplicar_09_corte_b/diff_reclassificar_partido ignoram o retorno; FILA 5; REDs na sec.6 -> c11f
 - 21:25 colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11f/r.rc (21:23) rc 0: lote por pk crescente, veto so de ordem, --aplicar com barrado>0 = CommandError no atomic; except 0; commit 7d4ad415f na wt -> c11f/ver1 Codex verificador lancado
 - 21:26 WRAPPER c3/cp.sh relancado: o lancador escrevia cp.log/cp.rc em logs/ RELATIVO a wt (inexistente) e nunca rodou; caminho absoluto -> logs/CODEX-FAZ-TUDO-WRAPPER/c3/cp.rc
+- 21:30 colhido FDS-FERIAS-COM-BATIDA-PORTA c8/recorte.rc (21:25) rc 0: pista job 1128211911_d0837d83 Ran 6202 OK (skipped=2, xf=15), oom 0 -- col327 verde
+- 21:30 colhido FDS-FERIAS-COM-BATIDA-PORTA c8/ver1/r.rc (21:25) rc 0: BLOQUEIA 1 procedente, conferido (portas_retencao.py:31 le cobertura cobranca = inclui pendente, turnos.py:2555; protesto exige coberto_aprovado, supra_juiz.py:268) -- porta pode levar a ausencia pendente posterior ao julgamento; FILA 4 (sec.2,3,5)
+- 21:30 PUXADA FDS-FERIAS-COM-BATIDA-PORTA c9 -> vaga Codex construtor 1: porta de ausencia aponta a APROVADA que o veredito exigiu (efeito folha), nunca a pendente; so portas_retencao.py
+- 21:33 colhido CODEX-FAZ-TUDO-WRAPPER c3/cp.rc (21:25) rc 0: OK test_codex_pergunta (97 mutantes MORTOS); am.rc rc 0; commit c3 dabc50618 na wt (CLAUDE.md, bin/codex_pergunta.sh, bin/tests/test_agente_no_modelo.sh; sem HANDOFF) -> c3/ver3 Codex verificador lancado
+- 21:33 travada por: L097 c4, C7 c3, E4D c5, RAMO2-B, DESLIGADO c7 = WRAPPER fase 1 (pouso) | FERIADO = ver1 em voo | FDS = c9 em voo | INVENTARIO C4 = WRAPPER
+- 21:35 colhido FDS-FERIAS-COM-BATIDA-PORTA c9/r.rc (21:28) rc 0: 1 linha, portas_retencao.py:34 cobertura folha; except 0; commit e6e857fe5 -> c9/ver1 Codex verificador (vaga 1)
+- 21:35 aval REGISTRA-BECO-ACEITE-AGENDA-2811-2130 registrado: BACKLOG APP-MENSAGENS-BECO-ACEITE-AGENDA (fatia da APP-MENSAGENS, depois do fim de semana, nada construido), PROMPTS.md, logs/AVAIS-1515/registra_beco_aceite_agenda_2811_2130.txt
+- 21:42 colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11f/ver1/r.rc (21:28) rc 0: BLOQUEIA 1 procedente, conferido (aplicar_09_corte_b.py:197-213 laco por Empresa num atomic; fechamento.py:938-946 barra a 2a Empresa por ordem_travas); caso c11e fechado; FILA 2 (sec.6)
+- 21:42 PUXADA FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11g -> vaga Codex construtor: todas as Empresas do lote travadas antes do 1o Colaborador, Colaboradores em pk crescente global, lote todo-ou-nada | DECIDIDO PELA PARADA 5 (mais restritiva)
 - 21:20 PUXADA FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11f -> vaga Codex construtor: lote por pk crescente com veto so de ordem (supera o "1 por transacao" da c11e) + --aplicar com barrado > 0 sai com erro antes do commit | CODEX 5d: ja escalonado ao opus no c11c (laudo c11c/opus), REDs da sec.6 ao opus depois do verificador
 - 21:16 NOTA ORDEM-VIVA-2811-2120 aplicada: ponteiro ORDEM-VIVA-TOPO movido da 1825, RAIAS reescrita (E4D antes de RAMO2; INSTRUMENTO = WRAPPER, WRAPPER-2, ACORDA, CUSTO, CLAUDE-MD-ENXUTO, SESSAO-LE-SO-O-RESUMO, PISTA3-CHROMIUM-SAI; PISTA3-NA-ESTEIRA e INVENTARIO-GERADOR fora), linha SESSAO-LE-SO-O-RESUMO criada, verordem OK (BACKLOG:1936); aval em logs/AVAIS-1515/ordem_viva_2811_2120.txt; commit depois do push3
 - 21:09 DECIDIDO PELA LEI escala/tests/test_contract_sombra_celula_ausencia.py:29 (ALLOWLIST_LEITORES vazia ate a F4): col327 nao e teste, e codigo -- portas_retencao.py:34 le CelulaDia.ausencia_id (sombra) e volta a ler a cobertura | contestavel | DESPACHO FDS c8 -> Codex construtor, lancado quando c7t/job.rc chegar (nao editar arvore em medicao); FILA: regex do selo sombra cega a getattr (opus)
