@@ -11075,6 +11075,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 15:09:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3dcba5ef44 (270 car., na trilha privada)
+
 **29/11 14:48:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:baefe4bf01 (179 car., na trilha privada)
 
 **29/11 14:28:19 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:dad3668d4c (47 car., na trilha privada)
@@ -16366,3 +16368,10 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 15:03 PUXADA VIGIA-ORFAS-NO-ESTADO c2 -> vaga Codex construtor (copia nova /home/ronald/wt-codex-vigia-orfas-no-estado-150308 sobre c8fe9d364; o selo nao nomeia arquivo da LISTA FECHADA).
 - 15:05 colhido FERIADO-L097-MOTOR c12/r.rc (15:05 mtime) rc=0: Codex nao tocou arquivo (parou no limite do aval); PAREI ! FERIADO-L097-MOTOR-GUARDA no topo com (A) :1646 e (B) loader. Vaga 2 livre -> RAIZ c8.
 - 15:07 PUXA PAR-PELO-TURNO -> RAMO2-HERANCA-VAO (pre-requisito do merge da PAR; RAMO2-B travada por: FERIADO-L097 no Partido, que esta em PAREI !). PUXADA RAMO2-HERANCA-VAO c1 -> vaga Codex construtor (wt nova sobre c8fe9d364; dossie com perguntas de lei 0 para os casos literais A/B, pergunta 1 = comportamento de hoje). Arquivo em comum motor_calculo_v2.py com RAMO2-B e FERIADO (ambas sem construtor em voo).
+- 15:10 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c9/r.rc (15:09 mtime) rc=0: cartorio fora da cerca, CSF por dia pelo competencia_do_dia_entregue, contador na linha fim:, RED do lote + selo AST + F3; 0 except; commit 718558cc5 na wt; ver1 Codex do delta e recorte ponto+chamados+core lancados.
+- 15:10 vaga 3 livre sem obra pronta: RAIZ c8 travada por: a wt da c7 com recorte+ver1 em voo | DIA-DA-BATIDA e MOTOR-LE-O-TURNO travadas por: PAR-PELO-TURNO | RAMO2-B por: FERIADO (PAREI !) | DESLIGADO e C7 por: pouso da W2 + rearme B3 | E2-PAI por: lei (ate 04/12) | ORFAS-FOLHA-E-ALARME em voo (VIGIA c2) | RAZAO em recorte.
+- 15:13 colhido VIGIA-ORFAS-NO-ESTADO c2/r.rc (15:10 mtime) rc=0: frase unica ESTADO+topo do reconciliador.log, nao sei com motivo; selo proprio FALHAS=0, 0 except; vizinho test_disco_estado.sh VERMELHO na wt (main verde): mutante topo_dup perdeu a ancora no refactor; o selo nomeia a lista fechada -> c3 Codex devolve a ancora em disco_estado.py (sem tocar o selo).
+- 15:14 colhido RAIZ-DA-DISPUTA-17-SEM-PORTA c7/ver1/r.rc (15:10 mtime) rc=0: BLOQUEIA reversao -- o JSON (migrar_data_evento_dia_do_turno.py:234) guarda a pergunta recusada sob trava (:420) e --reverter (:513-535) pode desfazer correcao posterior; vai a c8 com o item (4) lancar_folga K9 apos o recorte c7.
+- 15:14 superado VIGIA-ORFAS-NO-ESTADO c3/r.rc (15:13 mtime) rc=2 PRE_CHECK: bin/__pycache__ deixado pelos selos que a sessao rodou na wt; removido com guarda, c3 relancada.
+- 15:14 superado VIGIA-ORFAS-NO-ESTADO c3/r.rc (15:14 mtime) rc=2 PRE_CHECK: wt com a c2 sem commit; c2 commitada na wt, c3 relancada.
+- 15:15 colhido RAIZ-DA-DISPUTA-17-SEM-PORTA c7/recorte/r.rc (15:14 mtime) rc=1: FAILED (failures=2) Ran 12954 -- col476 RED do item 4 (SEM-CELULA-VISIVEL) e chokepoint 226>224 em registrar_batida. PUXADA RAIZ c8 -> vaga Codex construtor: 2 BLOQUEIA da ver1 + teto chokepoint (sem subir) + item (4) do LEIS-DA-TARDE-2911-1450.
