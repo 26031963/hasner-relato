@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 29/11/2026 06:23:08.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (25.0 MB). Acoes na janela: **798**.
+**Medido em 29/11/2026 06:30:12.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (25.0 MB). Acoes na janela: **801**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 06:27:48 | Bash | Registrar e esperar | `cd /home/ronald/saas-hasner; python3 - <<'EOF' import time p='app/docs/RELATO.md'; t=open(p).read().split('\n') a=[i for i,l in enumerate(t) if l.startswith('- ') and 'E4D-CONTRATO-ROTA-B POUSADA NO AR: bd8973793' in l] h=time.strftime('%H:%M') t[a[-1]+1:a[-1]+1]=[f"- {h} colhido CODEX-FAZ-TUDO-WRAPPER-2 c4/pasta_pai.rc (06:27) rc=0 (do laco): pai d2899eec3 121 selos, 17 vermelhos (lista em c4/pas ...` |
+| 06:27:40 | Bash | Resultado da pasta do pai | `cd /home/ronald/saas-hasner; D=logs/CODEX-FAZ-TUDO-WRAPPER-2/c4; cat $D/pasta_pai.rc; wc -l < $D/pasta_pai.txt; grep -v ' rc=0 ' $D/pasta_pai.txt \| cut -c1-160; ls -la --time-style=+%H:%M $D/pasta_pai.rc \| awk '{print $6}'` |
+| 06:24:23 | Bash | Espera única pelo próximo rc | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]; date +%H:%M` |
 | 06:19:18 | Bash | Espera única pelo próximo rc | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]; date +%H:%M` |
 | 06:14:13 | Bash | Espera única pelo próximo rc | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]; date +%H:%M` |
 | 06:09:09 | Bash | Espera única pelo próximo rc | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]; date +%H:%M` |
