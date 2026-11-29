@@ -11060,6 +11060,10 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 12:06:33 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1f7be7d3e3 (224 car., na trilha privada)
+
+**29/11 12:02:46 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:89fc90af6b (191 car., na trilha privada)
+
 **29/11 11:48:46 disjuntor (NEGOU B1)** -- agente a23cfaeb9b436d017 -- Bash -- alvo sha1:43be8ee325 (202 car., na trilha privada)
 
 **29/11 11:33:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5f49767bee (2789 car., na trilha privada)
@@ -16181,3 +16185,26 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 11:53 colhido CODEX-FAZ-TUDO-WRAPPER-2 c7b/n_vagas.rc (11:52) rc=1: o rc escrito pela sessao ao matar o selo preso (ver linha 11:52); diagnostico na c7c.
 - 11:58 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c2-1137/recorte/r.rc (11:57) rc=1: Ran 11821 FAILED (failures=1, errors=27): REGRESSAO da c2 NameError _ADESAO_NAO_LIDA em cartorio.py (24 em test_e3_nb_impressao_memoria + 4 em chamados sem banco); os 6 selos da c1 verdes. PUXADA c3-1158 -> vaga Codex (regressao + fixture do RED 4 PautaRecusada).
 - 11:58 DESPACHO CHROMIUM-MEDE-CARGA-2911-1200: medida (a) recorte --only core na pista3 VAZIA (estado: 8 jobs fim, 0 rodando) sobre copia limpa do HEAD 7c6644b26 (/home/ronald/wt-chromium-115844) -> logs/PISTA3-CHROMIUM-SAI/mede1200/a; (b) quando a proxima inteira entrar na pista3 (ou uma inteira da mesma copia, pre-opus PISTA3-CHROMIUM-SAI), registrando a carga pelo estado da pista.
+- 11:59 DESPACHO VAGAS-OCIOSAS-2911-1200:
+  (1) DESLIGADO-PORTA-DO-CHAMADO: o opus final c17 ja foi feito e APROVOU (10:58, 0 BLOQUEIA, 7 FILA; laudo c17/opus/opus.md). O pouso esta travado pelo B3 armado (merge do main na copia c18 recusado, rc 3). E MAO UNICA, e o B3 segura o merge ate "libera B3 DESLIGADO-PORTA-DO-CHAMADO" do Ronald; a sessao nao escreve DESENHO. Segue no PAREI.
+  (2) PUXADA FERIADO-L097-MOTOR c7 -> vaga Codex, 11:59 (triagem do recorte c6 no brief: 3 REDs em ERROR + selo do carimbo).
+  (3) C7-TELA-ADMIN-ENCERRA: o PROXIMO.md (c4) esta superado, a obra ja passou pela c6. Lei C7-SILENCIO-ELEVADO: DECIDIDO PELA LEI F5-CONTRATO-V2 item (3) (CONTRATO-V2.md:1, "SO REABERTURA/DEVOLUCAO/RECUSA"): saida (b) do opus c6, SILENCIO sem max, relogio sob a trava | contestavel: reversao = c6 3835dc128 segue na wt; prova = REDs da c7 + I23. PUXADA C7 c7 -> vaga Codex, 11:59.
+  (4) triagem dos falhou da pista3:
+    - OS6 c2 recorte 1129115058_1732a393 (11:57): VERMELHO REAL, regressao da c2 (NameError _ADESAO_NAO_LIDA, 28 falhas) -> c3 em voo.
+    - OS6 mutante 1129115119_3a3c16b6 (11:51): RED ESPERADO (RED 1-3 pela assercao; o RED 4 da ERROR de fixture -> c3).
+    - PAR c1v18 recorte 1129113515_4a3bbd08 (11:41): RED ESPERADO (so os 3 REDs de pre-requisito RAMO2-B/HERANCA, 5 subtests).
+    - L097 c6 1129112648_c3ac85ee: VERMELHO REAL (3 REDs em ERROR + selo do carimbo) -> c7.
+    - OS6 c1-246 1129112744_d2eddeac: VERMELHO REAL -> curado na c2.
+    - 1129112745_f981b2bd: mutante da OS6 c1-246 (cura revertida), RED em ERROR, superado pela c2.
+    - 1129105008_feb25bce: rc 1, anterior a 11:00; procedencia [nao verificado] nesta triagem, fica na lista.
+- 11:59 vagas: Codex com PAR c1v19, OS6 c3, L097 c7, C7 c7 (o teto vagas_codex decide; quem nao entrou cai rc 75/2 e volta na proxima colheita); agente opus WRAPPER-2 c7c (1 construtor opus); pista3 com a medida CHROMIUM (a).
+- 12:00 superado C7-TELA-ADMIN-ENCERRA c7/r.rc (11:59) rc=75 SEM_VAGA (3 vagas: PAR c1v19, OS6 c3, L097 c7); relanca na primeira vaga livre.
+- 12:01 colhido PUSH logs/PUSH/2911-1127/r.rc (12:01) rc=0: pre-push OK, origin bafb36d5b..7c6644b26; pos_push 595cb42aa (topo do TICKETS).
+- 12:01 colhido PUSH 2911-1127/r.rc (12:01) rc=0 (marca na forma do rc_sem_colher).
+- 12:01 PUXADA C7-TELA-ADMIN-ENCERRA c7 -> vaga liberada pela PAR c1v19.
+- 12:02 colhido PAR-PELO-TURNO c1v19/r.rc (12:01) rc=0: supressao do C9 depois de um_dono_por_dia (juiz 1 consulta, BATIDA); REDs pela fabrica real Motor12x36ComEscala -- 2 REDs do MOTOR (C12 de pontualidade sem causa as 03:59:59) como expectedFailure (motor = zona inviolavel); catraca AST com alias; 0 except; commit f54681909fe38d204f67d7928d6bb5b30cb94ee0; recorte ponto+escala+core e ver1 (verificador, sem teto) disparados.
+- 12:02 superado C7-TELA-ADMIN-ENCERRA c7/r.rc (12:01) rc=2 PORTAO (load5 6.33, 2 vagas vivas); relanca com load5 < 6.
+- 12:02 colhido PISTA3-CHROMIUM-SAI mede1200/a/r.rc (12:01) rc=0: medida (a), recorte --only core na pista3 sem outro job rodando (estado_antes so com 'fim rc='), job 1129115847_7c6644b2, Ran 1492 OK (skipped=21, expected failures=1). test_smoke_clique_feriado_vira_trabalho nao falhou; se ele rodou ou entrou nos 21 skips: [nao verificado], vai ao Codex ler o log. Falta a medida (b), junto de uma inteira.
+- 12:05 colhido FERIADO-L097-MOTOR c7/r.rc (12:04) rc=0: 6 ERROR curados na expectativa dos REDs (pago None) + relavra parcial com calculado_em explicito (valor da linha sob trava); 0 except; commit 8ed21543de649c4f37c65699a3c6dc1605cc822a; recorte ponto+folha e ver1 disparados (ver1 pergunta o significado do carimbo conservado). PUXADA C7 c7 relancada (load5 4,37).
+- 12:05 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c3-1158/r.rc (12:05) rc=0: sentinela _ADESAO_NAO_LIDA removida (27 NameError + 82>81 reproduzidos na c2, 45 verdes sem banco na c3); fixture RED 4 com remetente TI real; 0 except; commit 11660f55e3c746dc19fa2f2dbf8f5335a3f12598; recorte ponto+chamados+pautas e ver1 disparados; mutante refeito depois do recorte.
+- 12:06 PISTA3-CHROMIUM-SAI medida (b): inteira da wt mede1200 (--motivo pre-opus) + recorte core 90 s depois, estado da pista3 gravado antes (mede1200/b/estado_antes.txt).
