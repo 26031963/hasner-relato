@@ -1,7 +1,56 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 07:48** · publicado em **29/11/2026 07:50** (UTC-3)
+> Ultima resposta processada: **29/11/2026 07:54** · publicado em **29/11/2026 07:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 07:54 · sessao 9bfbd8237c4e · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
+
+Implementei as três correções sobre a base `eb686faba845575bd2ee55cceb758ed8654cdc10`. Os três REDs falharam no HEAD e com os mutantes em memória. Na cópia corrigida, passaram no recorte de **151 testes sem banco**. [RED do vínculo](/home/ronald/wt-codex-desligado-porta-do-chamado-170518/app/ponto/tests/test_cadastro_futuro_sem_banco.py:480), [RED da reabertura](/home/ronald/wt-codex-desligado-porta-do-chamado-170518/app/chamados/tests/test_e1_fila_v2_2_trava.py:225), [RED do fecho](/home/ronald/wt-codex-desligado-porta-do-chamado-170518/app/chamados/tests/test_desligado_c10_sem_banco.py:39).
+
+### Diff por arquivo
+
+| Arquivo | Alteração |
+|---|---|
+| `colaboradores/services/vinculo.py:52,174` | `julgar_vinculo` e `executar_vinculo` compartilham o veto que consulta `esta_desligado`. O executor entrega ao veto o cadastro devolvido por C antes da primeira escrita. |
+| `escala/regua_defesa.py:317` | A realocação devolve a recusa do executor pelo contrato existente `(ok, mensagem)`. |
+| `chamados/services/acoes_disputa.py:267` | A ação trava o fio antes de eleger a disputa por R1. O cadastro sob C decide LU-12. Com pai ativo e vivo, a ação reabre a disputa eleita. A recusa pelo irmão vivo continua desfazendo a migração e a nota pelo savepoint. |
+| `chamados/services/disputa_emissao.py:963,1011` | A reabertura reutiliza o fecho relacional do repasse, que inclui o fio do irmão e seus donos legados. O fecho trava um superconjunto do que uma reabertura individual pode escrever. A ação usa sua recusa de negócio existente se o conjunto crescer. |
+| `chamados/models.py:3529,3680` | O carimbo puro de desligamento segue o C6 quando `validada_em` ainda aponta para um ato desfeito. Preserva a resposta e a projeção de validação. A guarda de divergência entre instantes continua aplicada. |
+| `ponto/tests/test_cadastro_futuro_sem_banco.py:480` | RED do vínculo com cadastro anterior ativo e cadastro travado desligado. |
+| `chamados/tests/test_e1_fila_v2_2_trava.py:225` | RED da ordem de aquisição com pergunta estrangeira ligada só ao irmão vivo. |
+| `chamados/tests/test_desligado_c10_sem_banco.py:39` | RED da cascata com disputa já fechada, nos casos de pergunta muda e respondida. |
+
+### RED-CERTO
+
+Cada alvo abaixo pode ser executado individualmente com o mesmo prefixo.
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest \
+  ponto.tests.test_cadastro_futuro_sem_banco.EventosFuturosTest.test_executar_vinculo_recusa_cadastro_desligado_lido_sob_c \
+  chamados.tests.test_e1_fila_v2_2_trava.ReaberturaAdminSemBancoTest.test_reabertura_trava_dono_do_fio_do_irmao_antes_de_d_ch_p \
+  chamados.tests.test_desligado_c10_sem_banco.FechoDesligamentoSemBancoTest.test_ato_desfeito_nao_deixa_alvo_vivo_no_desligamento
+```
+
+1. **Vínculo.** No HEAD, o teste falhou com `ValueError not raised`. O mutante passa o cadastro antigo do chamador ao veto, embora C devolva o cadastro desligado. Reproduziu a mesma falha. `colaboradores/services/vinculo.py:174`, `ponto/tests/test_cadastro_futuro_sem_banco.py:491`.
+2. **Reabertura.** No HEAD, a sequência observada começou em C20, D201, Ch101, Ch102 e só então C10. O mutante substitui o fecho compartilhado pela trava do dono do cartão, das disputas próprias e dos chamados do seu universo, deixando C10 para a migração. Reproduziu a mesma inversão. `chamados/services/acoes_disputa.py:273`, `chamados/services/fio.py:2449`, `chamados/tests/test_e1_fila_v2_2_trava.py:274`.
+3. **Fecho.** No HEAD, C6 deu a pergunta por viva, mas `carimbar` devolveu `par_ato_coluna` e o chamado ficou `aberto` nos dois subcasos. O mutante restaura a guarda de presença ato/coluna para o carimbo puro de desligamento. Reproduziu as duas falhas. A cura fecha o chamado e registra `SILENCIO` somente para a pergunta muda. `chamados/models.py:3680`, `chamados/tests/test_desligado_c10_sem_banco.py:128`, `chamados/tests/test_desligado_c10_sem_banco.py:138`.
+
+### Escritores e leitores
+
+| Campos | Escrita e leitura |
+|---|---|
+| `situacao`, `data_demissao`, `nome` | A efetivação e a reativação gravam situação e demissão. C devolve a situação e `esta_desligado` a julga. O veto usa nome e data na mensagem. `colaboradores/services/desligamento.py:29,150,295`, `chamados/models.py:3133`, `colaboradores/services/vinculo.py:52`. |
+| `ativa`, `data_inicio`, `data_fim`, `tipo_escala`, `posto`, `data_ancora_colaborador` | `executar_vinculo` cria ou atualiza a escala e `fechar_vigencia` encerra a anterior. `julgar_vinculo` lê a proposta vigente e `vinculo_do_dia` lê a vigência. `colaboradores/services/vinculo.py:94,265,284,580`, `escala/alimentacao.py:228`. |
+| `colaborador_id`, `disputa_id`, `chamado_id`, `chamado_destino_id` | Emissão, nascimento e reapontamento escrevem as relações. O fecho compartilhado lê os donos, o container e o destino. `chamados/services/disputa_emissao.py:603,963`, `chamados/models.py:3263`, `chamados/services/fio.py:964`. |
+| `fechada_em`, `fechada_por_id`, `motivo_fechamento`, `resolucao`, `reaberturas_admin`, `motivos` | `fechar` grava o fecho. `reabrir_admin` limpa o fecho e escreve quota e motivos. R1 lê `fechada_em` e PK. A ação lê o estado aberto das disputas cujo container é o pai. `chamados/models.py:2344,2541`, `chamados/services/fio.py:160`, `chamados/services/acoes_disputa.py:278`. |
+| `validada_em`, `validada_por_id`, `respondida_em`, `resposta_colab`, decisões e `SILENCIO` | Validação e resposta escrevem suas projeções pelas portas existentes. `DecisaoPergunta.registrar` grava os atos e o `SILENCIO` da cascata. A seleção lê a face SQL da validação pelo ato. A leitura residual usa a composta, C6 e C21. `chamados/services/validacao.py:164,310`, `chamados/services/disputa_emissao.py:1551`, `chamados/models.py:4839,4967`, `colaboradores/services/desligamento.py:196,249,268`. |
+| `materializada_em`, `materializada_por_id`, `via_resolucao`, estado do chamado e notas | `carimbar` grava instante, autor e via. C6, receivers e histórico leem o carimbo. `encerrar` passa pelo gate do fio antes de `_gravar_estado`. A porta de notas grava o registro lido pelo histórico. `chamados/models.py:469,1897,3596`, `chamados/juizes.py:1521`, `chamados/signals.py:244`, `chamados/services/nota.py:75`, `chamados/services/historico.py:81,118`. |
+
+Oito arquivos compilam em memória. O diff tem zero linhas `except` acrescentadas e zero caminhos protegidos. O recorte adicional de recusa do repasse apresentou os mesmos 13 erros de importação de `django.db` no HEAD e na cópia. Seus oito testes passaram isolando a importação em memória com o corpo real de `esta_desligado`. [Recorte de recusa](/home/ronald/wt-codex-desligado-porta-do-chamado-170518/app/chamados/tests/test_e1_fila_v2_2_recusa.py:116), [juiz](/home/ronald/wt-codex-desligado-porta-do-chamado-170518/app/colaboradores/services/desligamento.py:29). [nao verificado]
+
+ORM, SQL executado, concorrência PostgreSQL, produção e certificação pelo Code e pelo Opus **[nao verificado]**.
+
+**Perguntas de lei — 0.**
 
 ## 29/11 07:48 · sessao 1d2a33329b3f · - · - · origem=Ronald (tmux)
 
@@ -1020,31 +1069,4 @@ Os três arquivos compilam e seus hashes de blob coincidem com os do diff fornec
 | `except` e fallback | **FILA herdada.** O POST de fecho captura `RecusaDaPorta`, e a falha interna tem teste de propagação. C6 registra a exceção do juiz de materialização e pode devolver `False`. Trilha e receivers de fecho têm tratamento best-effort. Sem compensador posterior, o fallback devolve o próprio relógio recebido. `app/chamados/views_disputa_admin.py:75,77` · `app/chamados/tests/test_c7_tela_admin_encerra.py:739` · `app/chamados/juizes.py:1580,1593,1596` · `app/core/observ.py:94,98` · `app/chamados/signals.py:47,166` · `app/chamados/models.py:4878` |
 | Relógio solto em teste | **SEM ACHADO.** As duas classes congelam o relógio. Os REDs movem a hora explicitamente na trava, no carimbo, na recusa e entre A e B. `app/chamados/tests/test_c7_tela_admin_encerra.py:70,645,651,713,725` · `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:56,204,206,211,215` |
 
-## 29/11 02:31 · sessao 15f54ade22c2 · C7-TELA-ADMIN-ENCERRA · construtor · origem=Code
-
-No fecho por pergunta, `fechada_em` passou a guardar `relogio_do_fecho`, lido uma vez sob a trava. C6, `SILENCIO.ato_em` e a releitura C7 usam o mesmo `instante_efetivo`, que pode subir até o ato compensador. Assim, A pode fechar às 12:00 com silêncio efetivo às 12:02, e B, fechada às 12:01, é a escolhida para reabrir. `chamados/models.py:2239,2263,2207,2289,2312,2315` · `chamados/services/fio.py:160,350` · `chamados/services/acoes_disputa.py:296`
-
-### Cura × RED × mutante
-
-| Regra | RED | Mutante e motivo da falha |
-|---|---|---|
-| Ordenar pelo relógio do fecho | Duas disputas do mesmo chamado. A tem `RECUSA` às 12:02. O teste exige que o cartão nomeie B e que o POST reabra B. `chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:197,222,227,234` | Gravar `instante_efetivo` em `fechada_em` faz A ficar com 12:02. A base e o mutante elegeram e reabriram A na sonda. `chamados/models.py:2315` · `chamados/services/fio.py:171` · `chamados/services/acoes_disputa.py:296` |
-| Reusar a leitura sob a trava na virada | O teste move o relógio ao adquirir a trava e novamente no carimbo. C6, C7, silêncio e `fechada_em` devem refletir a leitura da trava nesse cenário. `chamados/tests/test_c7_tela_admin_encerra.py:635,645,651,663,667,669` | Gravar um novo `_tz.now()` no save desloca `fechada_em` para depois da virada. Ler antes da trava deixa o horário um minuto cedo. Omitir `quando` atrasa o silêncio, e antecipar o callback usa o carimbo anterior. `chamados/models.py:2263,2289,2315,3515,3707,3713` |
-| Preservar a `RECUSA` adiantada da c5 | A `RECUSA` das 12:01 deve dar lugar a `silencio_decidido`. `chamados/tests/test_c7_tela_admin_encerra.py:710,728,733` | Filtrar só `REABERTURA` deixa `RECUSA` por último e a tarefa volta a pedir `responder`. `chamados/models.py:4868` · `chamados/services/tarefa_do_dia.py:170,183` |
-| Preservar a `REABERTURA` adiantada | Os testes exigem o silêncio no maior instante entre a trava e a reabertura. `chamados/tests/test_c7_tela_admin_encerra.py:698,704` | Suprimir o piso deixa o silêncio antes da reabertura adiantada. Ler antes da trava perde o instante posterior da trava. `chamados/models.py:2263,4870,4878` |
-| Preservar a chave do reenvio | Persiste a seleção inteira, relê a chave na instância antiga e limpa a chave em ambas as reaberturas. `chamados/tests/test_c7_tela_admin_encerra.py:468,537,564,571` | Gravar só as carimbadas troca `[A, B]` por `[B]`. Omitir a chave do `refresh` deixa a instância antiga sem a seleção. Omiti-la do `save` de uma reabertura conserva a seleção anterior. `chamados/models.py:2247,2319,2548,2573` |
-
-A sonda em memória exercitou o fecho, o seletor e a ação de reabertura com dublês de persistência, trava e C6. Também conferi a compilação dos três arquivos e executei sete verificações estáticas sem banco. Suite Django com ORM, HTML renderizado, contenção real e incidência em produção **[nao verificado]**. A certificação fica com Code e Opus. `chamados/models.py:2263,2315` · `chamados/tests/test_c7_tela_admin_encerra.py:764` · `chamados/tests/test_selo_resolucao_um_escritor.py:152`
-
-### `fechada_em`
-
-- **Escrita.** `DisputaSupervisao.fechar` grava o horário. `reabrir_admin` e `reabrir_sistema` gravam `None`. `chamados/models.py:2315,2322,2542,2568`
-- **Leitura.** O seletor compartilhado pelo cartão e pelo POST ordena por horário e, no empate, pelo maior PK. A mensagem do fecho, a recusa de novo fecho e o modal exibem a data. A propriedade `aberta`, a fila do app e os signals consultam a nulidade. `chamados/services/fio.py:160,350` · `chamados/services/acoes_disputa.py:296` · `chamados/views_disputa_admin.py:84` · `templates/chamados/partials/modal_fio.html:407` · `chamados/models.py:2019,2167` · `chamados/services/pergunta_no_app.py:88` · `chamados/signals.py:29,131,155`
-
-### Fila
-
-- `ATOS_QUE_COMPENSAM` inclui `DEVOLUCAO`, que preserva a resposta e devolve ao admin para validar. `chamados/models.py:4513` · `chamados/services/validacao.py:249,265` · `chamados/services/tarefa_do_dia.py:172`
-- `ABSORCAO` rejeitada pode exigir resposta do colaborador. A porta de rejeição tenta reabrir as perguntas recuperáveis. `chamados/services/tarefa_do_dia.py:185` · `chamados/services/materializacao.py:1287,1293`
-- O modo integral mantém leituras independentes para o carimbo e para o fecho. A cascata de desligamento usa esse modo. `chamados/models.py:2289,2315,3515` · `colaboradores/services/desligamento.py:167`
-
-_9088 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9089 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
