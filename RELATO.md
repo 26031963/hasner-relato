@@ -11054,6 +11054,10 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 07:28:18 disjuntor (NEGOU B1)** -- agente a429e74083fb53b2b -- Edit -- alvo sha1:dc59eb0f9a (66 car., na trilha privada)
+
+**29/11 07:28:11 disjuntor (NEGOU B1)** -- agente a429e74083fb53b2b -- Bash -- alvo sha1:b82dfaca19 (199 car., na trilha privada)
+
 **29/11 06:56:52 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:199a2f0278 (979 car., na trilha privada)
 
 **29/11 06:37:18 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:5d2bae821c (45 car., na trilha privada)
@@ -15952,6 +15956,7 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 07:20 colhido DESLIGADO-PORTA-DO-CHAMADO c8/pai/r.rc (07:20) rc=1: pai e20fc08cb Ran 7036 FAILED (failures=10, errors=27) -- 37 vermelhos de BASE (22 em test_e1_fila_v2_2_trava; a triagem do base_merge2 que o aval 1925 manda ao Codex). RED x pai: 6 testes novos falham so sem a cura (c8/red_novos.txt: LU12 x2, R1 pai vivo, aceite trava antes do UPDATE, I5f, reversao da foto) = RED-CERTO item 'falha sem a regra'; B5/C12/corrida verdes nos dois (regra ja no HEAD) -> so mutante prova. Falta: inteira 664528fc3, mutantes, triagem dos 37.
 - 07:23 colhido DESLIGADO-PORTA-DO-CHAMADO c8/inteira/r.rc (07:22) rc=1: Ran 18532 FAILED (failures=9, errors=31) = os 35 de base (chamados) + 5 NOVOS em ponto.tests.test_cadastro_futuro_* (vinculo.py:181 trava_na_ordem em teste sem banco; catraca do relogio desligamento.py 3x1): regressao da c8.
 - 07:23 DESLIGADO c9: Codex construtor (vaga) -- cura dos 5 de regressao + triagem/cura dos 35 de base pelo dono (brief logs/DESLIGADO-PORTA-DO-CHAMADO/c9/brief_c9.md, anexo dos 40 blocos de falha, censo herdado).
+- 07:28 WRAPPER-2 c5 ENTREGUE pelo opus construtor: 48e91abcd na wt-wrapper2-005159 (4 arquivos bin/, 0 except). Procedentes do ver3 curados: (A) contador da sonda por lexer shlex + contagem em execucao (3 mutantes morrem, eval so pela execucao); (B) fronteira no lado do escritor (#G:logs_canonico/logd_criado/logd_filho/jsonl_dentro, 134 mutantes mortos); (C) prova real inconclusiva rc 2. Descartados como lei/desenho: (D) autoria do recibo, (E) recorte do digest, (F) APROVA-DIFF antes do deploy = leis (3)/(5). Pasta de selos copia x pai EM CURSO (c5/pasta.rc, pasta_pai.rc); laudo c5/laudo.md com secao PASTA_PENDENTE. Agente encerrado.
 - 21:20 PUXADA FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11f -> vaga Codex construtor: lote por pk crescente com veto so de ordem (supera o "1 por transacao" da c11e) + --aplicar com barrado > 0 sai com erro antes do commit | CODEX 5d: ja escalonado ao opus no c11c (laudo c11c/opus), REDs da sec.6 ao opus depois do verificador
 - 21:16 NOTA ORDEM-VIVA-2811-2120 aplicada: ponteiro ORDEM-VIVA-TOPO movido da 1825, RAIAS reescrita (E4D antes de RAMO2; INSTRUMENTO = WRAPPER, WRAPPER-2, ACORDA, CUSTO, CLAUDE-MD-ENXUTO, SESSAO-LE-SO-O-RESUMO, PISTA3-CHROMIUM-SAI; PISTA3-NA-ESTEIRA e INVENTARIO-GERADOR fora), linha SESSAO-LE-SO-O-RESUMO criada, verordem OK (BACKLOG:1936); aval em logs/AVAIS-1515/ordem_viva_2811_2120.txt; commit depois do push3
 - 21:09 DECIDIDO PELA LEI escala/tests/test_contract_sombra_celula_ausencia.py:29 (ALLOWLIST_LEITORES vazia ate a F4): col327 nao e teste, e codigo -- portas_retencao.py:34 le CelulaDia.ausencia_id (sombra) e volta a ler a cobertura | contestavel | DESPACHO FDS c8 -> Codex construtor, lancado quando c7t/job.rc chegar (nao editar arvore em medicao); FILA: regex do selo sombra cega a getattr (opus)
