@@ -1,7 +1,93 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 07:27** · publicado em **29/11/2026 07:28** (UTC-3)
+> Ultima resposta processada: **29/11/2026 07:31** · publicado em **29/11/2026 07:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 07:31 · sessao 4407b16a92df · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
+
+A cópia tem correções para **39 dos 40 blocos** do anexo. O **B6.1** segue vermelho. Reproduzi que `reparar_passivo_desligamento` é o único comando sem cadastro. A entrada pertence a `FORA_DE_PIPELINE`, em `config/crons.py`, que o brief protege. `chamados/tests/test_contract_crons.py:220`, `config/crons.py:758`, `config/crons.py:769`.
+
+Rodei **194 testes sem banco**, todos verdes. O recorte de selos de fonte também passou com **11 testes**, com o LEFT JOIN restrito ao reverso `perguntas`. Os 11 arquivos alterados compilam e `^+.*except` contou **0**. Suíte Django, PostgreSQL e efeitos em produção **[nao verificado]**. `ponto/tests/test_cadastro_futuro_c5e.py:599`, `chamados/tests/test_e1_fila_v2_2_trava.py:393`, `chamados/tests/test_e4b_c4v7_memoria.py:158`, `chamados/tests/test_contract_left_join.py:22`, `chamados/tests/test_contract_leitores_vitalidade.py:361`, `chamados/tests/test_o168_fechadores_fora_do_gate.py:171`, `config/settings/ci.py:6`.
+
+## Diff resumido
+
+| Arquivo | Cura |
+|---|---|
+| `colaboradores/services/desligamento.py:196` | A consulta compartilhada usa `Exists` a partir da pergunta, com a face SQL da validação pelo ato. Em disputa já fechada, o C6 decide se a pergunta continua viva. A leitura composta decide se houve resposta e, portanto, se cabe `SILENCIO`. `colaboradores/services/desligamento.py:247`, `colaboradores/services/desligamento.py:268`, `docs/PROMPTS.md:3166`. |
+| `chamados/management/commands/reparar_passivo_desligamento.py:132` | O passivo usa a mesma consulta de candidatas da cascata. O plano continua consultando a leitura residual e a proteção I5f. `chamados/management/commands/reparar_passivo_desligamento.py:96`. |
+| `chamados/tests/test_desligado_porta_do_chamado.py:398` | RED do alvo ainda segurado por pergunta viva em disputa fechada, com carimbo anterior sem lastro. |
+| `chamados/tests/test_e1_fila_v2_2_trava.py:90` | O dublê de consulta materializa a projeção do cadastro e registra C quando a consulta é avaliada. `chamados/tests/test_e1_fila_v2_2_trava.py:103`, `chamados/models.py:3131`. |
+| `chamados/tests/test_e1_volta2.py:177` | O selo aceita a atribuição do resultado da primeira chamada do agrupador e exige somente C na primeira aquisição do repasse. `chamados/services/disputa_emissao.py:1022`, `chamados/services/disputa_emissao.py:1080`. |
+| `chamados/tests/test_e4b_c4_orm.py:215` | O estímulo do callback representa uma disputa fechada por veredito, conforme o contrato do receiver. `chamados/tests/test_e4b_c4_orm.py:224`, `chamados/signals.py:137`. |
+| `chamados/tests/test_e4b_c4v7_memoria.py:130` | As fixtures fornecem o motivo do fechamento, a via da pergunta e o contexto de execução que os receivers leem. `chamados/tests/test_e4b_c4v7_memoria.py:138`, `chamados/tests/test_e4b_c4v7_memoria.py:207`. |
+| `chamados/tests/test_o168_fechadores_fora_do_gate.py:26` | O selo cadastra a chamada que migrou para `encerrar_pendencias_desligamento`. O mutante de chamada extra usa o sítio atual. `chamados/tests/test_o168_fechadores_fora_do_gate.py:274`, `colaboradores/services/desligamento.py:262`. |
+| `chamados/tests/test_reconciliar_pergunta_a_premissa.py:288` | A disputa sintética fornece `colaborador_id` à Defesa 1, que consulta o contexto da cascata. `chamados/signals.py:29`. |
+| `ponto/tests/test_cadastro_futuro_sem_banco.py:335` | A fixture fornece o dublê de C. O teste de vínculo exige o PK travado no primeiro `UPDATE` da escala, conforme a decisão (3). `ponto/tests/test_cadastro_futuro_sem_banco.py:456`, `colaboradores/services/vinculo.py:181`, `colaboradores/services/vinculo.py:217`, `colaboradores/services/desligamento.py:101`. |
+| `ponto/tests/test_cadastro_futuro_c5e.py:346` | O mesmo censo mediu **42 → 41**. A redução foi em `julgar_desligamento`, de dois `date.today()` para um `timezone.localdate()`. `executar_desligamento` teve uma leitura em cada revisão medida. `6cfa9639d:app/colaboradores/services/desligamento.py:40`, `6cfa9639d:app/colaboradores/services/desligamento.py:60`, `colaboradores/services/desligamento.py:47`, `colaboradores/services/desligamento.py:171`, `ponto/tests/test_cadastro_futuro_c5e.py:382`, `docs/LEIS.md:150`. |
+
+## Laudo dos 40 blocos
+
+Nos blocos da fila, o dublê corrigido fica em `chamados/tests/test_e1_fila_v2_2_trava.py:90`. A leitura de `situacao` sob C faz parte da porta da obra. `chamados/models.py:3131`, `docs/PROMPTS.md:3163`.
+
+| Nº | Teste ou subcasos do anexo | Dono | Cura | [nao verificado]
+|---|---|---|---|
+| 1 | EventosFuturos · executar vínculo | Fixture sem banco | Dublê de C e asserção no primeiro `UPDATE`. `ponto/tests/test_cadastro_futuro_sem_banco.py:445`. |
+| 2 | C3 · atomic desfaz criação | Fixture sem banco | Herda o dublê e alcança a falha de criação que o teste exige propagar. `ponto/tests/test_cadastro_futuro_c3.py:118`, `ponto/tests/test_cadastro_futuro_sem_banco.py:335`. |
+| 3 | C5e · meia-noite com passado regenerado | Fixture sem banco | Herda o dublê e volta a conferir o mesmo dia na regeneração. `ponto/tests/test_cadastro_futuro_c5e.py:97`, `ponto/tests/test_cadastro_futuro_sem_banco.py:335`. |
+| 4 | C5e · meia-noite no meio do salvar | Fixture sem banco | Herda o dublê e volta a conferir a data capturada na borda. `ponto/tests/test_cadastro_futuro_c5e.py:82`, `ponto/tests/test_cadastro_futuro_sem_banco.py:335`. |
+| 5 | C5e · catraca só encolhe | Censo L-128 | Baixa só a entrada que perdeu uma leitura e o total correspondente. `ponto/tests/test_cadastro_futuro_c5e.py:346`, `ponto/tests/test_cadastro_futuro_c5e.py:382`, `ponto/tests/test_cadastro_futuro_c5e.py:599`. |
+| 6–8 | E1 · fecho antigo, `terminal`, `pai_fechada`, `estrangeira` | Dublê de consulta | Materializa o cadastro sob C para os três oráculos do fecho antigo. `chamados/tests/test_e1_fila_v2_2_trava.py:278`. |
+| 9–12 | E1 · sem conferência final, classes C, D, Ch e P | Dublê de consulta | Permite chegar às quatro conferências finais do universo. `chamados/tests/test_e1_fila_v2_2_trava.py:373`. |
+| 13 | E1 · sem reverso do pai | Dublê de consulta | Permite acusar a âncora sem destino omitida pelo mutante. `chamados/tests/test_e1_fila_v2_2_trava.py:364`. |
+| 14–16 | E1 · sem terminais, pais fechados ou reverso, `terminal`, `pai_fechada`, `estrangeira` | Dublê de consulta | Permite ao selo acusar cada perda de cobertura. `chamados/tests/test_e1_fila_v2_2_trava.py:345`. |
+| 17 | E1 · terminal reatável antes de P | Dublê de consulta | Restabelece a observação da ordem das travas. `chamados/tests/test_e1_fila_v2_2_trava.py:234`. |
+| 18 | E1 · âncora sem destino pelo pai | Dublê de consulta | Restabelece o oráculo do alcance pela âncora. `chamados/tests/test_e1_fila_v2_2_trava.py:336`. |
+| 19 | E1 · pai encerrado de disputa fechada antes de P | Dublê de consulta | Restabelece o oráculo de cobertura do pai encerrado. `chamados/tests/test_e1_fila_v2_2_trava.py:237`. |
+| 20 | E1 · pergunta estrangeira trava seu dono | Dublê de consulta | Restabelece o oráculo de C do dono estrangeiro. `chamados/tests/test_e1_fila_v2_2_trava.py:240`. |
+| 21 | E1 · crescimento só de D, Ch e P após C | Dublê de consulta | Restabelece o oráculo do recálculo após C. `chamados/tests/test_e1_fila_v2_2_trava.py:306`. |
+| 22 | E1 · crescimento de C recusa antes de D | Dublê de consulta | Restabelece o oráculo de recusa antes de D. `chamados/tests/test_e1_fila_v2_2_trava.py:244`. |
+| 23–26 | E1 · crescimento sob trava, classes C, D, Ch e P | Dublê de consulta | Restabelece as quatro asserções de recusa. `chamados/tests/test_e1_fila_v2_2_trava.py:260`. |
+| 27 | E1 · espelho AST da primeira trava | Selo AST | Aceita a captura do cadastro e continua exigindo só C. `chamados/tests/test_e1_fila_v2_2_trava.py:393`, `chamados/tests/test_e1_volta2.py:187`. |
+| 28 | E1 volta 2 · agrupador trava antes de gravar | Selo AST | Confere a primeira chamada do `atomic` e a primeira aquisição na ordem do fonte. `chamados/tests/test_e1_volta2.py:177`. |
+| 29 | B6.1 · todo comando tem casa | Cadastro de comandos | **Pendente.** O comando avulso precisa da entrada em `FORA_DE_PIPELINE` no arquivo protegido. `chamados/tests/test_contract_crons.py:220`, `config/crons.py:769`. |
+| 30 | LEFT JOIN · zero reverso `isnull=True` | Código da cascata e do passivo | Substitui os dois filtros reversos pelo `Exists` compartilhado. `chamados/tests/test_contract_left_join.py:22`, `colaboradores/services/desligamento.py:196`, `chamados/management/commands/reparar_passivo_desligamento.py:132`. |
+| 31 | Vitalidade · ninguém julga por carimbo cru | Código da cascata | A pergunta de disputa fechada segue o C6, conforme LEIS-2711-1920, item 4. `chamados/tests/test_contract_leitores_vitalidade.py:361`, `colaboradores/services/desligamento.py:268`, `docs/PROMPTS.md:3166`. |
+| 32 | C4 ORM · callback real de retomada desfaz | Fixture ORM | Fornece `FECHOU_VEREDITO` ao receiver real. Execução **[nao verificado]**. `chamados/tests/test_e4b_c4_orm.py:215`, `chamados/tests/test_e4b_c4_orm.py:224`. |
+| 33 | C4 memória · retomada desfaz e remove só novos | Dublê da disputa | Fornece o motivo ordinário e alcança a captura do callback. `chamados/tests/test_e4b_c4v7_memoria.py:138`, `chamados/tests/test_e4b_c4v7_memoria.py:158`. |
+| 34 | C4 memória · callbacks legítimos em cascata | Dublês da pergunta e do contexto | Modela via ordinária fora da cascata de desligamento. `chamados/tests/test_e4b_c4v7_memoria.py:131`, `chamados/tests/test_e4b_c4v7_memoria.py:201`. |
+| 35 | C4 memória · lote recusado desfaz sentinela de C | Dublê da disputa | Reusa a retomada ordinária para alcançar o rollback da sentinela. `chamados/tests/test_e4b_c4v7_memoria.py:273`, `chamados/tests/test_e4b_c4v7_memoria.py:291`. |
+| 36 | O168 · sétimo fechador de sistema | Cadastro do selo | O sítio legítimo entra na lista e o mutante continua sendo acusado. `chamados/tests/test_o168_fechadores_fora_do_gate.py:26`, `chamados/tests/test_o168_fechadores_fora_do_gate.py:221`. |
+| 37 | O168 · chamada extra em sítio listado | Mutante do selo | Injeta a chamada extra no nome efetivamente cadastrado. `chamados/tests/test_o168_fechadores_fora_do_gate.py:274`. |
+| 38 | O168 · lista fechada bate com o código | Cadastro do selo | Cadastra uma chamada em `encerrar_pendencias_desligamento`, onde perguntas e disputas fecham antes dos chamados. `chamados/tests/test_o168_fechadores_fora_do_gate.py:26`, `chamados/tests/test_o168_fechadores_fora_do_gate.py:171`, `colaboradores/services/desligamento.py:245`. |
+| 39 | Defesa 1 · marco aceso fecha | Fixture da disputa | Fornece `colaborador_id` e preserva a asserção de fechamento com nota. Execução ORM **[nao verificado]**. `chamados/tests/test_reconciliar_pergunta_a_premissa.py:278`, `chamados/tests/test_reconciliar_pergunta_a_premissa.py:288`. |
+| 40 | Defesa 1 · dia furado recusa e fica sem nota | Fixture da disputa | Fornece `colaborador_id` e preserva a asserção da recusa com trilha. Execução ORM **[nao verificado]**. `chamados/tests/test_reconciliar_pergunta_a_premissa.py:268`, `chamados/tests/test_reconciliar_pergunta_a_premissa.py:288`. |
+
+## Escritores e leitores dos campos tocados
+
+| Campos | Escritor e leitores |
+|---|---|
+| `disputa_id`, `colaborador_id`, `chamado_id`, `chamado_destino_id`, `celula_id`, `data_evento` | O nascimento da pergunta e as portas do fio gravam seus vínculos. A consulta de candidatas lê disputa e colaborador. A cascata lê pai e destino para travar o universo. O C6 lê a célula e o dia. `chamados/models.py:3263`, `chamados/services/fio.py:950`, `chamados/services/fio.py:964`, `chamados/services/fio.py:1198`, `colaboradores/services/desligamento.py:203`, `colaboradores/services/desligamento.py:228`, `chamados/juizes.py:1523`, `chamados/juizes.py:1575`. |
+| `validada_em`, `respondida_em`, `resposta_colab` e sequência de decisões | A validação e a resposta passam pelas portas existentes. `DecisaoPergunta.registrar` grava os atos. A consulta candidata lê a validação por `q_nao_validada_pelo_ato`. A leitura residual usa `respostas_sem_veredito`, a composta e o juiz da resposta. `chamados/services/validacao.py:164`, `chamados/services/disputa_emissao.py:1456`, `chamados/models.py:3929`, `chamados/models.py:4837`, `chamados/models.py:4965`, `colaboradores/services/desligamento.py:273`. |
+| `materializada_em`, `materializada_por_id`, `via_resolucao` e `SILENCIO` | `fechar_por_desligamento` escreve pela porta `carimbar`. A cascata registra `SILENCIO` para a muda. C6, receivers, histórico e foto leem esses efeitos. `chamados/models.py:3529`, `chamados/models.py:3596`, `chamados/juizes.py:1506`, `colaboradores/services/desligamento.py:247`, `chamados/signals.py:244`, `chamados/services/historico.py:115`, `chamados/management/commands/reparar_passivo_desligamento.py:47`. |
+| `fechada_em`, `fechada_por_id`, `motivo_fechamento`, `resolucao` | `fechar` grava o fecho e `reabrir_admin` limpa seus campos. Seleção, cascata e receivers leem o fecho. O novo RED confere a preservação do instante histórico da disputa já fechada. `chamados/models.py:2344`, `chamados/models.py:2588`, `colaboradores/services/desligamento.py:205`, `colaboradores/services/desligamento.py:259`, `chamados/signals.py:137`, `chamados/tests/test_desligado_porta_do_chamado.py:425`. |
+| `status_local`, `via_encerramento`, `resolvido_em`, `atualizado_em`, urgências e nota | `encerrar` chega a `_gravar_estado`. `nota.anexar_ocorrencia` grava a nota após o fecho aceito. Seleção da cascata, painel e foto leem estado e carimbos. `chamados/models.py:1897`, `chamados/models.py:247`, `colaboradores/services/desligamento.py:213`, `colaboradores/services/desligamento.py:262`, `chamados/services/nota.py:75`, `chamados/services/painel.py:65`, `chamados/management/commands/reparar_passivo_desligamento.py:24`. |
+| `situacao`, `data_demissao`, `executado_em`, `ativa`, `data_fim` | O executor grava cadastro e auditoria. A trava entrega o cadastro ao juiz `esta_desligado`, e o passivo lê a efetivação. `fechar_vigencia` grava a escala e `vinculo_do_dia` lê a vigência. `colaboradores/services/desligamento.py:29`, `colaboradores/services/desligamento.py:150`, `colaboradores/services/desligamento.py:186`, `chamados/models.py:3131`, `chamados/management/commands/reparar_passivo_desligamento.py:66`, `colaboradores/services/vinculo.py:647`, `escala/alimentacao.py:228`. |
+
+Os anexos `brief_c5.md` e `ver1_r.md`, seção 5, estão **[nao verificado]** na cópia. O quadro acima usa o `r.md` fornecido e os caminhos do código citados.
+
+## RED-CERTO
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 manage.py test \
+  chamados.tests.test_desligado_porta_do_chamado.R6ExecutarDesligamento.test_RED_disputa_ja_fechada_carimbo_sem_lastro_nao_protege_pergunta_viva \
+  --settings=config.settings.ci
+```
+
+- **RED novo.** A fixture exige que o C6 dê a pergunta por viva e que ela segure o alvo. Na c8, a disputa fechada com essa única pergunta carimbada fica fora da seleção. O teste exige via de desligamento, um `SILENCIO`, preservação do fecho histórico da disputa e saída do alvo de `VIVOS`. `HEAD:app/colaboradores/services/desligamento.py:196`, `chamados/tests/test_desligado_porta_do_chamado.py:398`, `chamados/tests/test_desligado_porta_do_chamado.py:422`.
+- **Mutantes.** Primeiro, repor na consulta a exigência de pergunta sem `materializada_em` para incluir disputa fechada. Segundo, manter a consulta corrigida e restaurar na leitura residual a exclusão de pergunta com `materializada_em` preenchido. Ambos deixam a via anterior no cenário do teste. Em memória, a leitura residual da c8 e o segundo mutante omitiram as carimbadas vivas. O teste ORM e os dois mutantes pela entrada Django estão **[nao verificado]**. `colaboradores/services/desligamento.py:196`, `colaboradores/services/desligamento.py:276`, `chamados/tests/test_desligado_porta_do_chamado.py:422`.
+- **Oráculos existentes reforçados.** Em memória, apagar C de `executar_vinculo` fez o teste falhar no `UPDATE`. Reintroduzir uma segunda leitura do dia fez a catraca acusar `2 > 1`. Inserir uma gravação antes da trava do agrupador ou acrescentar D à primeira aquisição fez o selo AST falhar. `ponto/tests/test_cadastro_futuro_sem_banco.py:456`, `colaboradores/services/vinculo.py:181`, `colaboradores/services/desligamento.py:48`, `ponto/tests/test_cadastro_futuro_c5e.py:599`, `chamados/tests/test_e1_volta2.py:187`.
+
+**Perguntas de lei — 0.**
 
 ## 29/11 07:27 · sessao e322f37b422a · - · - · origem=Ronald (tmux)
 
@@ -1236,27 +1322,4 @@ def main():
 main()
 ```
 
-## 29/11 02:19 · sessao c3b6bccc7333 · E4D-CONTRATO-ROTA-B · construtor · origem=Code
-
-O modal agora envia o mesmo par do detalhe. A rota recusa a falta de qualquer campo antes da trava e, sob a trava, confere o PK da disputa e a contagem de corrigíveis antes de reabrir ou recobrar. Zero anunciado continua válido para recobrar perguntas pendentes vivas. [chamados/views.py:1416](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/views.py:1416), [chamados/services/acoes_disputa.py:112](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/services/acoes_disputa.py:112), [chamados/views.py:1430](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/views.py:1430).
-
-### Emissores da rota
-
-A busca pelo nome da rota e pelo trecho `reabrir-disputa` em `templates/` e `static/js/` encontrou estes dois formulários vivos. [chamados/urls.py:20](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/urls.py:20), [detalhe_local.html:319](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/templates/chamados/detalhe_local.html:319), [modal_fio.html:405](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/templates/chamados/partials/modal_fio.html:405).
-
-| Emissor | O que envia |
-|---|---|
-| [Detalhe](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/templates/chamados/detalhe_local.html:319) | POST com CSRF, `disputa_anunciada` igual ao PK exibido e `corrigiveis_anunciadas` igual a `n`, usado no rótulo e na confirmação. |
-| [Modal](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/templates/chamados/partials/modal_fio.html:404) | POST HTMX com CSRF, `next_url`, `disputa_anunciada` igual ao PK do cabeçalho e `corrigiveis_anunciadas` igual a `n_apaga`, usado no rótulo e na confirmação. [Cabeçalho do modal](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/templates/chamados/partials/modal_fio.html:126). |
-
-### RED-CERTO
-
-| Cura | Teste e falha esperada | Mutante | [nao verificado]
-|---|---|---|
-| Modal envia o par do detalhe | O formulário do furo deve enviar o mesmo PK e a mesma contagem do detalhe. O POST deve registrar os dois atos esperados. No c8, a comparação dos campos falha. [Teste:115](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:115). | Remover um dos campos ocultos do [modal:408](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/templates/chamados/partials/modal_fio.html:408). | [nao verificado]
-| Contagem mudou sob a trava | O modal anuncia uma corrigível. Uma segunda chega na intercalação. O POST deve avisar e registrar zero reaberturas. No c8, a primeira resposta reabre. [Teste:209](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:209). | Remover a comparação de contagem em [views.py:1430](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/views.py:1430). O lote recebe as duas respostas. | [nao verificado]
-| Ambos ausentes são recusados | O POST vazio deve avisar, registrar zero reaberturas e deixar de chamar a recobrança. O POST reproduzido a partir da fixture do detalhe c2 também deve avisar, registrar zero reaberturas e preservar a resposta. No c8, o primeiro recobra e o segundo reabre. [Teste do POST vazio:227](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:227), [teste da fixture:167](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:167). | Voltar a guarda de presença para XOR e só comparar a contagem quando ela estiver presente. Com os dois campos ausentes, a ação volta a alcançar a reabertura ou a recobrança. [views.py:1418](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/views.py:1418), [views.py:1430](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/views.py:1430). | [nao verificado]
-
-A sonda em memória reproduziu os ramos do c8, da cura e dos mutantes. Suíte Django, REDs e mutantes na suíte, e comportamento em produção **[nao verificado]**. A certificação cabe ao Code e ao opus. [Regra do construtor](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/CLAUDE.md:385). [nao verificado]
-
-_9083 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9084 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
