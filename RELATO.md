@@ -11067,6 +11067,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 13:09:44 disjuntor (NEGOU B1)** -- agente a6957a0ac98f7de45 -- Bash -- alvo sha1:8dbbc2523d (223 car., na trilha privada)
+
 **29/11 12:50:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:74ba052be6 (229 car., na trilha privada)
 
 **29/11 12:35:13 disjuntor (NEGOU B1)** -- agente a6957a0ac98f7de45 -- Bash -- alvo sha1:d82d4ad2a1 (353 car., na trilha privada)
@@ -16284,3 +16286,6 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 13:05 opus 5e OS6 c5 REPROVOU (laudo logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/c5/opus5e/laudo.md, gravado pela sessao): (b) triagem None x corpo com adesao PROCEDE, defeito novo -> cura: triagem nao le adesao (portao so dias_com_dna), RED + mutante; (a) pre-existente -> FILA (escritores de Batida sem trava_do_colaborador); FURO_PRE_ADOCAO e copias cruas supra_juiz.py:132/emitir_furo_retroativo.py:74 -> FILA. PUXADA FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c6 -> vaga (itens 2 e 5). Recorte c5 vira superado ao chegar.
 - 13:05 colhido PAR-PELO-TURNO c1v21/recorte/r.rc (13:04 mtime) rc=1: FAILED (errors=1) Ran 9564 -- unico erro core test_contract_crons_duracao_horario (CronNaoCabe sombra.sh 87 min x piso 04:05: classe CRON-15-SOMBRA-CABE, nao do diff; igual no c1v20); test_calendario do c1v20 CURADO. PAR segue travada por pre-requisito (merge do main espera RAMO2-B + HERANCA).
 - 13:05 superado RAZAO-DA-SOBRA c2/recorte/r.rc (13:05 mtime) rc=1: recorte dos REDs c2, superado pela c3 em voo (ver1 c2 BLOQUEIA 5).
+- 13:09 colhido CODEX-FAZ-TUDO-WRAPPER-2 c7c/n_vagas.rc (13:08 mtime) rc=0: OK test_codex_n_vagas (55 casos + 84 mutantes), #V:lease_fecho MORTO, 0 'teto de espera estourado'. Proximo: test_codex_pergunta.sh na wt, depois commit e ver6 com o MODELO DE AMEACA.
+- 13:09 colhido RAIZ-DA-DISPUTA-17-SEM-PORTA c2/ver1/r.rc (13:09 mtime) rc=0: 3 BLOQUEIA do c1 fechados (13/28, C20); BLOQUEIA novo col476 pelo caminho do admin (Retrato -> Plano -> Aplicar = lote que recusa 25/10; toggle so por POST direto); FILA K9 nao exercitada, permissao concedida a mao, Django [nao verificado]. PUXADA RAIZ-DA-DISPUTA-17-SEM-PORTA c3 -> vaga (RED pelo caminho da tela + K9 + DP padrao, so testes). Recorte c2 vira superado.
+- 13:10 colhido RAZAO-DA-SOBRA c3/r.rc (13:09 mtime) rc=0: 5 BLOQUEIA nos testes, mutante por item caiu sem banco; 4 arquivos, 0 except. Commit c3 14d199f101afcbc4d86a96aec30267bf9edb0084; ver1 + recorte.
