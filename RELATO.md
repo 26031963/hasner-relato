@@ -11079,6 +11079,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 16:10:00 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0391bd50d9 (554 car., na trilha privada)
+
 **29/11 15:45:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:317f259b7c (301 car., na trilha privada)
 
 **29/11 15:29:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a043a2b8bb (272 car., na trilha privada)
@@ -16419,3 +16421,9 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 16:09 colhido RAZAO-DA-SOBRA c7/recorte/r.rc (16:08 mtime) rc=1: FAILED (failures=16), Ran 15123 -- 8 e4c_b2_cerca_retratar (dl_desligamento + mutantes), 4 selo_chokepoint_escrita, e2_fabrica, out_do_lote, cartao_marca_espuria (logs/RAZAO-DA-SOBRA/c7/recorte/falhas.txt).
 - 16:09 colhido opus RAZAO-DA-SOBRA c7 (escalonamento 5(d), logs/RAZAO-DA-SOBRA/c7/opus/laudo.md): REPROVADO, nao converge -- o desenho A (cerca de chamados) entrou na cura da razao desde a c5, contra o BRIEF-2611:37-41. DECIDIDO PELA PARADA 5 (escopo/encaixe): SEPARAR -- c8 so a razao, chamados/ e a cerca voltam ao blob de 595cb42aa; desenho A vira obra propria RAZAO-DESENHO-A (fila, pos-F5, com as 2 perguntas de lei O44x3A e alcance da cerca 3A, so quando ela abrir) | contestavel. Rotulo do merge: padrao=Single Source of Truth.
 - 16:09 PUXADA RAZAO-DA-SOBRA c8 -> vaga 2: separa a razao do desenho A (reversao ao blob de 595cb42aa), brief logs/RAZAO-DA-SOBRA/c8/q.md.
+- 16:10 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c11/recorte/r.rc (16:08 mtime) rc=0: OK (skipped=33, expected failures=44), Ran 14759 tests -- verde, mas o RED_4 da c11 esta afrouxado (laudo opus c11): verde nao prova a guarda; OS6 espera a PERGUNTA DE DESENHO OS6-GUARDA-X-ESCRITOR.
+- 16:11 colhido VIGIA-ORFAS-NO-ESTADO c5/ver1/r.rc (16:10 mtime) rc=0: 5 BLOQUEIA, 8 FILA, 15 SEM ACHADO -- carimbo e frase unica SEM ACHADO; BLOQUEIA a frase unica apaga numero valido quando falta janela/copia do RELATO (campo com dois significados) e o pouso conjunto produto+instrumento (L-105: o produtor reconciliar_chamados pousa ANTES, merge proprio). c6 (so instrumento: numero separado da disponibilidade) lancada e recusada rc 2 PORTAO (load5 6.12); relanca na proxima espera.
+- 16:11 superado VIGIA-ORFAS-NO-ESTADO c6/r.rc (16:10 mtime) rc=2: PORTAO, Codex nao chamado; relancar.
+- 16:16 colhido RAZAO-DA-SOBRA c8/r.rc (16:15 mtime) rc=0: nao escreveu; parou no ponto 3 -- sem o veto previo da unidade (cartorio.py:1617-1638), a ata nova com razoes_orfas muda a impressao e a lavra regrava celula de competencia exportada. DECIDIDO PELA LEI L-124 (HORIZONTE-PARA-FRENTE): a razao entra como versao em REGRA_VERSOES pelo default aberta+anterior, passado = FOTO, e o veto do desenho A sai | contestavel; reversao = voltar a c7.
+- 16:16 PUXADA RAZAO-DA-SOBRA c9 (L-124 + separacao) e VIGIA-ORFAS-NO-ESTADO c6 (relancada depois do PORTAO).
+- 16:16 superado RAZAO-DA-SOBRA c9/r.rc (16:16 mtime) rc=2: PORTAO (VIGIA c6 pegou a vaga 1 primeiro); relancar na proxima espera.
