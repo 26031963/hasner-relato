@@ -11050,6 +11050,12 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 03:40 vigia da esteira** -- esteira em espera de janela: 8 fatias prontas, reabre 04:45.
+
+**29/11 03:38:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:28a9519cfd (598 car., na trilha privada)
+
+**29/11 03:38:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4ee7fc42ff (1269 car., na trilha privada)
+
 **29/11 02:24:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:93564f0d20 (141 car., na trilha privada)
 
 **29/11 01:56:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a22db1b37f (232 car., na trilha privada)
@@ -15881,6 +15887,10 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 03:29 colhido CODEX-FAZ-TUDO-WRAPPER-2 c2/ver2/r.rc (03:25) rc=0: BLOQUEIA 6 -- (3) e (5) = as leis do topo; conferidos e PROCEDENTES: APROVA_DIFF_RE (\S+) x identidade com cauda O9 (C) (disjuntor.py:1349 x :635), resposta dos papeis de leitura fora de logs/ (restricao #G:resposta so no ramo construtor, codex_pergunta.sh ~:472), fronteira final/ realpath x _cam (:150 x :1367), testes de texto/argv (item 6 no escopo); DESCARTADOS (anexo ao opus final): item 4 (.claude/.gitignore isolados e app/docs fora do digest = literal do contrato, gatilho bin/ e migrations), migration de mensageria/ fora da abertura (mais restritivo, fila)
 - 03:29 DESPACHO CODEX-FAZ-TUDO-WRAPPER-2 c3: curas a-d -> o MESMO opus construtor (SendMessage, mesma construcao do aval 0055 item 1, nao e 2a) | (3) e (5) -> lei no topo | ver3 Codex so o delta. Raia NAO POUSA ate o corte de (3)/(5): com o (3) aberto o deploy aplica migration da arvore viva antes de ler o recibo (bin/deploy.sh:185-234) e migration e mao unica
 - 03:29 NOTA E4D c10: o main emite so reabrir_disputa_admin (modal_fio.html:421); a porta reabrir_disputa simples (fio.py:795) nao tem emissor no ar -> apagar nao quebra aba velha; conferir no colhido se o diff toca static/js ou template incluido pela base (BUG 73 = smoke dele)
+- 03:37 colhido E4D-CONTRATO-ROTA-B c10/r.rc (03:35) rc=0 (CODEX_RESULTADO OK): 14 arquivos +158/-195 + partial _confirmacao_reabrir_disputa.html; views.py::reabrir_disputa_supervisao._responder (:1399) = redirect ao detalhe no POST nativo, fragmento no HTMX; porta generica acao=reabrir_disputa do fio apagada (L-111); 0 except, 0 timezone.now(), sem static/js nem template da base; commit na copia 3e89f657c; ver1 Codex + inteira pre-opus job 1129033633_3e89f657 + mutante mF (POST nativo volta ao fragmento, job 1129033713_862c230a) disparados; entrega em logs/E4D-CONTRATO-ROTA-B/c10/entrega.md
+- 03:38 superado CODEX-FAZ-TUDO-WRAPPER-2 c3/g_codex_pergunta.rc (03:38 rc=1): bateria intermediaria do proprio construtor opus em voo (agente ad177c468965a1cff), que a le e refaz; a sessao colhe a entrega (sha + c3/laudo.md)
+- 03:38 E4D c10 RED-CERTO: mutante mF (POST nativo volta ao fragmento, 862c230a2) MORRE -- FAILED (failures=10), Ran 52, rc 1, nos 3 modulos; RED no pai (producao 1f48b5754 + testes c10, 564df5998) relancado -- 1a tentativa sem commit (commit_so_o_declarado recusou a delecao do partial; HASNER_COMMIT_DEL=1 na copia de mutante)
+- 03:39 colhido E4D-CONTRATO-ROTA-B c10/red_pai/r.rc (03:39) rc=1 = RED NO PAI CONFIRMADO: job 1129033834_564df599, FAILED (failures=15), Ran 52 -- os 11 test_RED_ da entrega falham com a producao do 1f48b5754 (reabrir x3, post_generico x2, recusa_incompleto x2, demais x1); com mF = RED-CERTO FECHADO para a c10; copias de mutante removidas
 - 21:20 PUXADA FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11f -> vaga Codex construtor: lote por pk crescente com veto so de ordem (supera o "1 por transacao" da c11e) + --aplicar com barrado > 0 sai com erro antes do commit | CODEX 5d: ja escalonado ao opus no c11c (laudo c11c/opus), REDs da sec.6 ao opus depois do verificador
 - 21:16 NOTA ORDEM-VIVA-2811-2120 aplicada: ponteiro ORDEM-VIVA-TOPO movido da 1825, RAIAS reescrita (E4D antes de RAMO2; INSTRUMENTO = WRAPPER, WRAPPER-2, ACORDA, CUSTO, CLAUDE-MD-ENXUTO, SESSAO-LE-SO-O-RESUMO, PISTA3-CHROMIUM-SAI; PISTA3-NA-ESTEIRA e INVENTARIO-GERADOR fora), linha SESSAO-LE-SO-O-RESUMO criada, verordem OK (BACKLOG:1936); aval em logs/AVAIS-1515/ordem_viva_2811_2120.txt; commit depois do push3
 - 21:09 DECIDIDO PELA LEI escala/tests/test_contract_sombra_celula_ausencia.py:29 (ALLOWLIST_LEITORES vazia ate a F4): col327 nao e teste, e codigo -- portas_retencao.py:34 le CelulaDia.ausencia_id (sombra) e volta a ler a cobertura | contestavel | DESPACHO FDS c8 -> Codex construtor, lancado quando c7t/job.rc chegar (nao editar arvore em medicao); FILA: regex do selo sombra cega a getattr (opus)
