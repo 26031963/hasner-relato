@@ -6,10 +6,14 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 29/11/2026 03:26:09.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (19.3 MB). Acoes na janela: **606**.
+**Medido em 29/11/2026 03:33:09.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (19.3 MB). Acoes na janela: **610**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 03:29:11 | Bash | RELATO e espera única | `cd /home/ronald/saas-hasner; python3 - <<'EOF' import time t=time.strftime('%H:%M') p='app/docs/RELATO.md'; L=open(p).read().split('\n') j=[k for k,x in enumerate(L) if x.startswith('- ') and 'PUXADA E4D-CONTRATO-ROTA-B c10 -> Codex construtor' in x]; assert len(j)==1 L[j[0]+1:j[0]+1]=[ f"- {t} colhido CODEX-FAZ-TUDO-WRAPPER-2 c2/ver2/r.rc (03:25) rc=0: BLOQUEIA 6 -- (3) e (5) = as leis do topo; c ...` |
+| 03:29:00 | SendMessage |  | `-` |
+| 03:28:38 | Bash | Conferir itens do ver2 no código | `cd /home/ronald/wt-wrapper2-005159; sed -n '626,637p;1347,1349p;1367,1381p' bin/disjuntor.py; echo ----; sed -n '144,151p' bin/codex_pergunta.sh; echo ----; sed -n '447,480p' bin/codex_pergunta.sh \| grep -n -E 'construtor\|logs\|RESPOSTA' \| head -12; echo ---; head -c 900 /home/ronald/saas-hasner/logs/AVAIS-1515/contrato_wrapper_2_2911_0025.txt` |
+| 03:28:31 | Bash | Pid do pai FERIADO e emissor no main | `cd /home/ronald/saas-hasner; ps -o pid,etime,cmd -p 3276657 \| cut -c1-200; pgrep -af 'faixa.sh\|sonda_leitura' \| grep -v pgrep \| cut -c1-160; git grep -n 'reabrir_disputa' main -- app/templates app/static app/api \| grep -v supervisao \| head` |
 | 03:26:06 | Bash | Itens 1-4 do ver2 | `cd /home/ronald/saas-hasner; sed -n '1,40p' logs/CODEX-FAZ-TUDO-WRAPPER-2/c2/ver2/r.md \| cut -c1-700` |
 | 03:25:58 | Bash | Resumo do ver2 WRAPPER-2 | `cd /home/ronald/saas-hasner; D=logs/CODEX-FAZ-TUDO-WRAPPER-2/c2/ver2; cat $D/r.rc; tail -1 $D/wrapper.out; wc -l $D/r.md; grep -n -E '^(BLOQUEIA\|FILA\|SEM ACHADO)' $D/r.md \| tail -3; tail -12 $D/r.md \| cut -c1-400` |
 | 03:25:54 | Bash | Espera única | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
