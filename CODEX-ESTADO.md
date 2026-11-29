@@ -1,7 +1,16 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 08:20** · publicado em **29/11/2026 08:20** (UTC-3)
+> Ultima resposta processada: **29/11/2026 08:25** · publicado em **29/11/2026 08:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 08:25 · sessao 48fd3bb52a3f · - · - · origem=Ronald (tmux)
+
+**SEM ACHADO de escrita de negócio sobrevivendo à recusa.** A efetivação mantém cadastro, credencial, histórico, vigência, regeneração e cascata sob o savepoint. A recusa desfaz esse bloco, relê o cadastro e retorna antes do S89. O S89 fica no `atomic` externo e só roda no sucesso. Agendar tem ramo próprio, anterior à cascata. `app/colaboradores/services/desligamento.py:89`, `app/colaboradores/services/desligamento.py:134`, `app/colaboradores/services/desligamento.py:154`, `app/colaboradores/services/desligamento.py:185`, `app/core/credenciais.py:107`, `app/colaboradores/services/vinculo.py:638`.
+
+- **SEM ACHADO em DB/outbox.** Eventos de auditoria, nota, trilha de recusa do gate e relavra da pergunta herdam o `atomic`. O `SILENCIO` chama `acordar_celulas` pelo próprio `registrar`, mesmo com o receiver de outbox calado. Esse caminho insere `EventoCelula` no banco e reverte com o savepoint. Em sucesso pode acordar a célula estrangeira, cujo consumidor reavalia o colaborador. `app/core/observ.py:145`, `app/chamados/services/nota.py:98`, `app/chamados/models.py:355`, `app/chamados/models.py:449`, `app/chamados/models.py:5008`, `app/chamados/models.py:5028`, `app/ponto/portas/celula.py:981`, `app/chamados/reconciliador.py:1493`.
+- **SEM ACHADO em callbacks rastreados.** Os receivers da disputa e da pergunta pulam nos casos pertinentes, o cartório síncrono fica calado durante a cascata e os callbacks de isento, pai e regeneração passam por `on_commit`. O registro de C antes do savepoint usa sentinela sem efeito. Não identifiquei push, cache compartilhado ou broker nesse fluxo. Execução com banco, sinais configurados fora da cópia e efeitos em produção [nao verificado]. `app/chamados/signals.py:29`, `app/chamados/signals.py:108`, `app/chamados/signals.py:137`, `app/chamados/signals.py:163`, `app/chamados/signals.py:220`, `app/chamados/signals.py:243`, `app/chamados/signals.py:274`, `app/chamados/signals.py:290`, `app/chamados/signals.py:371`, `app/ponto/services/cartorio.py:120`, `app/ponto/portas/celula.py:535`, `app/chamados/services/trava_do_colaborador.py:16`.
+- **FILA — diagnóstico externo e auditoria best-effort.** Um vínculo futuro recusado emite `logger.error` antes de eventual recusa da cascata. Esse registro pode chegar ao stderr e ao arquivo SaaS apesar do rollback. As exceções tratadas por `engolir` também deixam contador de processo e log. S89 e eventos de auditoria podem faltar mesmo em atos aceitos quando sua gravação falha. `app/colaboradores/services/vinculo.py:621`, `app/colaboradores/services/vinculo.py:665`, `app/config/settings/saas.py:136`, `app/config/settings/saas.py:183`, `app/core/observ.py:73`, `app/core/observ.py:94`, `app/core/auditoria.py:17`.
+- O RED do último chamado exige que a gravação de nota, D e `SILENCIO` tenha sido tentada e compara a foto inteira após a recusa. O dublê substitui registrador, auditoria, credencial, eventos e cartório. Rollback real de outbox e callbacks [nao verificado]. `app/chamados/tests/test_desligado_c10_sem_banco.py:176`, `app/chamados/tests/test_desligado_c10_sem_banco.py:213`, `app/chamados/tests/test_desligado_c10_sem_banco.py:382`.
 
 ## 29/11 08:20 · sessao 809fda5029b8 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
 
@@ -842,185 +851,4 @@ if __name__ == "__main__":
     main(*sys.argv[1:])
 ```
 
-## 29/11 04:54 · sessao 6c1c842ba762 · FERIADO-SEM-LIMITE-DO-SUPRIMIDO · leitura · origem=Code
-
-**O `T0` da cura usa um recorte diferente do da guarda.** A sonda chama `montar_linhas_export` sem injetar mensais. Na cópia, a classificação consulta todos os mensais gravados da empresa e da competência, e o montador consulta essa mesma base com o filtro `STATUS_NO_TXT`. A guarda parte dos IDs de `universo_da_competencia` das empresas com vigente e busca os mensais gravados desses IDs. A igualdade efetiva entre os conjuntos da rodada está [nao verificado]. No pai, a sonda faz a mesma chamada sem injeção. O recorte que o exportador do pai efetivamente consultou está [nao verificado]. `sonda_txt.py:54–71` `app/folha/export.py:780,807–816,877–882` `app/ponto/services/fechamento.py:615–620,659–677,1662–1668,1688–1700`
-
-**Para (A) medir a mesma fonte guardada**, fixe por empresa com vigente o conjunto de mensais gravados de 09/2026 cujos `colaborador_id` pertencem ao universo da guarda. Aplique esse mesmo conjunto, com os mesmos valores gravados, aos dois lados **antes** da classificação e da montagem pelo ramo histórico. Preserve todos os status na entrada da classificação e deixe `STATUS_NO_TXT` para o montador. O filtro é pelo ID do colaborador no mensal gravado. Uma interseção dos IDs que já entraram descartaria justamente as entradas e saídas que (A) precisa detectar. `app/ponto/services/fechamento.py:490–507,615–620,659–677` `app/folha/export.py:807–838,868–882,1123–1128`
-
-A saída existente permite comparar os `10`, os `11` e os SHA-256 dos blocos inteiros. Em `T`, os IDs que entram vêm de `H` com `status="entra"`. Em `T0`, há só `n_entra`. Em `V`, há as matrículas com registro quando o conteúdo é legível. Faltam a correspondência ID–matrícula e o conteúdo bruto para aplicar o recorte e calcular seu SHA-256 a partir desses `.out`. O aval de (A) sobre a fonte guardada e os totais da rodada ficam [nao verificado]. `sonda_txt.py:34–50,62–95` `app/folha/export.py:224–255,539–567,807–838`
-
-O comparador usa o `V` da cura como referência comum de (C) e mostra a igualdade dos hashes de `V` entre as duas saídas. Cada total final soma as diferenças de registros `10` e `11` nas empresas comparáveis. Uma troca de valor ou data conta uma vez, como no comparador original. `diff_txt.py:58–69,85–104` `sonda_txt.py:73–87`
-
-```python
-# diff_txt0.py
-import json
-import sys
-from collections import Counter, defaultdict
-from itertools import zip_longest
-
-EMPRESAS = (2, 3, 4)
-BLOCOS = ("T", "T0", "V")
-TAGS_HASH = {tag + "_HASH": tag for tag in BLOCOS}
-CAMPO_POR_REG = {"10": "valor", "11": "data"}
-NAO_VERIFICADO = "[nao verificado]"
-
-
-def ler(caminho):
-    universo, n_entra, hashes = {}, {}, {}
-    linhas = defaultdict(lambda: defaultdict(Counter))
-    ids_entram_t = defaultdict(set)
-    rodada = None
-    fim = False
-    with open(caminho, encoding="utf-8") as arquivo:
-        for linha in arquivo:
-            if not linha.startswith("J "):
-                continue
-            d = json.loads(linha[2:])
-            tag = d["tag"]
-            if fim:
-                raise ValueError(f"{caminho}: registro apos fim")
-            if tag == "fim":
-                fim = True
-            elif tag == "rodada":
-                if rodada is not None:
-                    raise ValueError(f"{caminho}: rodada duplicada")
-                rodada = (d["mes"], d["ano"], d["instante"])
-            elif tag == "universo":
-                emp = d["emp"]
-                ids = frozenset(d["ids"])
-                if len(ids) != d["n"] or emp in universo:
-                    raise ValueError(f"{caminho}: universo invalido na emp={emp}")
-                universo[emp] = ids
-                n_entra["T", emp] = d["n_entra"]
-            elif tag == "universo0":
-                chave = ("T0", d["emp"])
-                if chave in n_entra:
-                    raise ValueError(f"{caminho}: universo0 duplicado {chave}")
-                n_entra[chave] = d["n_entra"]
-            elif tag in TAGS_HASH:
-                chave = (TAGS_HASH[tag], d["emp"])
-                if chave in hashes:
-                    raise ValueError(f"{caminho}: hash duplicado {chave}")
-                hashes[chave] = d
-            elif tag in BLOCOS:
-                reg = d["reg"]
-                chave = (d["matricula"], d["rubrica"], reg)
-                linhas[tag, d["emp"]][chave][d[CAMPO_POR_REG[reg]]] += 1
-            elif tag == "H" and d["tipo"] == "classificacao" and d["status"] == "entra":
-                ids = ids_entram_t[d["emp"]]
-                if d["colab"] in ids:
-                    raise ValueError(f"{caminho}: ID entra duplicado na emp={d['emp']}")
-                ids.add(d["colab"])
-
-    esperadas = {(tag, emp) for tag in BLOCOS for emp in EMPRESAS}
-    esperadas_n_entra = {(tag, emp) for tag in ("T", "T0") for emp in EMPRESAS}
-    if (not fim or rodada is None or rodada[:2] != (9, 2026)
-            or set(universo) != set(EMPRESAS) or set(hashes) != esperadas
-            or set(n_entra) != esperadas_n_entra or set(linhas) - esperadas
-            or set(ids_entram_t) - set(EMPRESAS)):
-        raise ValueError(f"{caminho}: saida incompleta ou fora do escopo")
-
-    for chave, meta in hashes.items():
-        tag, emp = chave
-        registros = linhas[chave]
-        n = sum(sum(c.values()) for c in registros.values())
-        if n != meta["n_linhas"]:
-            raise ValueError(f"{caminho}: contagem de registros inconsistente {chave}")
-        if meta["estado"] == "ok":
-            if not meta["sha256"]:
-                raise ValueError(f"{caminho}: SHA-256 ausente {chave}")
-        elif tag != "V" or n or meta["sha256"] is not None:
-            raise ValueError(f"{caminho}: bloco em estado invalido {chave}")
-        if tag == "T" and len(ids_entram_t[emp]) != n_entra[chave]:
-            raise ValueError(f"{caminho}: contagem de IDs entra inconsistente {chave}")
-        meta["registros"] = registros
-        meta["n_entra"] = n_entra.get(chave, NAO_VERIFICADO)
-        meta["ids_entram"] = sorted(ids_entram_t[emp]) if tag == "T" else NAO_VERIFICADO
-    return rodada, universo, hashes
-
-
-def sim_nao(igual):
-    return "sim" if igual else "nao"
-
-
-def imprimir_diff(rotulo, emp, antes, depois):
-    contagem = Counter()
-    for chave in sorted(antes.keys() | depois.keys()):
-        matricula, rubrica, reg = chave
-        a = antes.get(chave, Counter())
-        b = depois.get(chave, Counter())
-        for velho, novo in zip_longest(sorted((a - b).elements()),
-                                       sorted((b - a).elements())):
-            tipo = "LINHA" if reg == "10" else "DATA"
-            print(rotulo, tipo, json.dumps([emp, matricula, rubrica, velho, novo]))
-            contagem[reg] += 1
-    return contagem
-
-
-def imprimir_hash(rotulo, emp, antes, depois):
-    comparavel = antes["estado"] == depois["estado"] == "ok"
-    a, b = antes["sha256"], depois["sha256"]
-    igual = sim_nao(a == b) if comparavel else "incomparavel"
-    print(f"emp={emp} {rotulo} HASH_IGUAL={igual} sha256_antes={a} sha256_depois={b} "
-          f"estado_antes={antes['estado']} estado_depois={depois['estado']}")
-    return comparavel
-
-
-def comparar(rotulo, emp, antes, depois):
-    print(f"emp={emp} {rotulo} ENTRA", json.dumps({
-        lado: {"n_entra": bloco["n_entra"], "ids": bloco["ids_entram"]}
-        for lado, bloco in (("antes", antes), ("depois", depois))
-    }))
-    if not imprimir_hash(rotulo, emp, antes, depois):
-        print(f"emp={emp} {rotulo} REGISTROS=incomparavel")
-        return None
-
-    a, b = antes["registros"], depois["registros"]
-    ma = {mat for mat, _, reg in a if reg == "10"}
-    mb = {mat for mat, _, reg in b if reg == "10"}
-    print(f"emp={emp} {rotulo} MATRICULAS_COM_REG10", json.dumps({
-        "n_antes": len(ma), "n_depois": len(mb),
-        "so_antes": sorted(ma - mb), "so_depois": sorted(mb - ma),
-    }))
-    contagem = imprimir_diff(rotulo, emp, a, b)
-    print(f"emp={emp} {rotulo} DIFF_10={contagem['10']} DIFF_11={contagem['11']}")
-    return contagem
-
-
-def main(pai_out="txt_pai.out", cura_out="txt_cura.out"):
-    rp, up, pai = ler(pai_out)
-    rc, uc, cura = ler(cura_out)
-    if rp != rc:
-        raise ValueError("Competencia ou instante diferente entre pai e cura")
-
-    totais = defaultdict(Counter)
-    comparaveis = Counter()
-    rotulos = ("T0_PAI_CURA", "TCURA_T0CURA", "T0PAI_V", "T0CURA_V")
-    for emp in EMPRESAS:
-        print(f"emp={emp} UNIVERSO_IGUAL={sim_nao(up[emp] == uc[emp])} "
-              f"n_pai={len(up[emp])} n_cura={len(uc[emp])}")
-        t0_pai, t0_cura = pai["T0", emp], cura["T0", emp]
-        v = cura["V", emp]
-        imprimir_hash("V_PAI_CURA", emp, pai["V", emp], v)
-        pares = ((t0_pai, t0_cura), (cura["T", emp], t0_cura), (t0_pai, v), (t0_cura, v))
-        for rotulo, (antes, depois) in zip(rotulos, pares):
-            contagem = comparar(rotulo, emp, antes, depois)
-            if contagem is not None:
-                totais[rotulo].update(contagem)
-                comparaveis[rotulo] += 1
-
-    for rotulo in rotulos:
-        total = totais[rotulo]
-        print(f"{rotulo} DIFF_10={total['10']} DIFF_11={total['11']} "
-              f"EMPRESAS_COMPARAVEIS={comparaveis[rotulo]}/{len(EMPRESAS)}")
-    print(f"DIFF_T0_PAI_CURA={sum(totais['T0_PAI_CURA'].values())}")
-    print(f"DIFF_TCURA_T0CURA={sum(totais['TCURA_T0CURA'].values())}")
-    print(f"DIFF_T0CURA_V={sum(totais['T0CURA_V'].values())}")
-
-
-if __name__ == "__main__":
-    main(*sys.argv[1:])
-```
-
-_9096 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9097 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
