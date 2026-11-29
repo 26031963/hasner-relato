@@ -11082,6 +11082,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 17:51:22 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c1a3f4d637 (3738 car., na trilha privada)
+
 **29/11 17:43:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0b4ec6e490 (128 car., na trilha privada)
 
 **29/11 16:49:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a915330e45 (269 car., na trilha privada)
@@ -16474,3 +16476,12 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 17:44 colhido CODEX-FAZ-TUDO-WRAPPER-2 c10/ver1/r.rc (17:42 mtime) rc=0: 0 BLOQUEIA; (e)/(f1)/(f2) SEM ACHADO com o mutante de cada; BLOQUEIA do ver1 c9 fechados; FILA (anexo ao opus final, CODEX 5(b)): 3 mutantes sobrevivem ao 7g (outra branch simbolica no sha do main dispensando recibo; so SHA-1; rc 128 como copia), base do digest = HEAD relido (disjuntor.py:1366/:1451, corrida [nao verificado]), prosa 'merge numa copia passa' sem a condicao de sha e lista de merge.ff incompleta, LEIS.md:147 e MODO-CHAT-CODEX.md:38/:62 (docs do marco).
 - 17:45 W2 c10 inteira pre-opus -> pista3 job=1129174356_96bcd74c (logs/CODEX-FAZ-TUDO-WRAPPER-2/c10/inteira/).
 - 17:47 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c12/r.rc (17:44 mtime) rc=0: guarda do CSF sobre TODAS as PerguntaDisputa da celula, 3o chamador so-leitura no censo, K6 pela data da celula, RED_4 ao caso c10; 0 except; commit 5f1260bfa na wt; ver1 c12 lancado (delta sobre 5b3f450a0). Vaga 3 livre: proxima obra andavel da ORDEM VIVA.
+- 17:48 colhido FERIADO-L097-MOTOR c14/r.rc (17:46 mtime) rc=0: 9 falhas da c13 classificadas (contrato antigo pela frase do aval x regressao curada fora do motor), motor intocado; 0 except; commit 4d8b5349f na wt; recorte ponto folha -> pista3 job=1129174703_4d8b5349; ver1 c14 lancado. Vagas 2 e 3 livres: esperam os briefs do censo 1700 (instrumento A).
+- 17:50 colhido ORDEM-VIVA-2911-1700 censo/r.rc (17:46 mtime) rc=0: briefs das (A)/(B)/(C) com mao e pre-requisito; ordem A: CHROMIUM leitura -> SUITE-POR-IMPACTO -> OTIMIZA-1 (depois de SUITE) -> CUSTO-POR-OBRA (rascunho, opus aplica) -> sobra F4 -> INVENTARIO (depois de ACORDA/WRAPPER).
+- 17:50 DESPACHO ORDEM-VIVA-2911-1700 (A): sobra F4 -> Codex construtor | SUITE-POR-IMPACTO dossie -> Codex leitura | CHROMIUM causa -> Codex leitura | CUSTO-POR-OBRA, ENXUTO, VIGIA -> fila do opus depois do N4.
+- 17:50 PUXADA CUSTO-DE-COORDENACAO f4sobra c1 -> vaga 2 (wt-codex-custo-de-coordenacao-NNNNNN sobre c8fe9d364; o selo de host da F4 ja esta no main, sobra = so app/pautas/tests/test_contract_vocabulario.py; 1a tentativa rc 2 PRE_CHECK pelo nome da wt, refeita).
+- 17:50 SUITE-POR-IMPACTO sem dossie: Codex leitura DOSSIE (slot 6); PISTA3-CHROMIUM-SAI causa1 Codex leitura (tracebacks: Chromium sai com codigo 0 antes do fim, smoke_feriado_chromium.js:39). Vaga 3 livre ate o dossie SUITE (WIP).
+- 17:52 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c12/ver1/r.rc (17:49 mtime) rc=0: itens 3/4/5 do aval CURADOS no codigo; unico BLOQUEIA = certificar o RED_4 ORM (a copia do Codex nao tem banco) -> recorte 'ponto chamados' pista3 job=1129175057_5f1260bf; depois o mutante ORM.
+- 17:52 colhido RAZAO-DA-SOBRA c10/r.rc (17:50 mtime) rc=0: selo E1 ancorado na v4 de REGRA_VERSOES pelo numero; models.py so comentario; 0 except; commit 14eefdd97 na wt; recorte 'chamados ponto escala relatorios' -> pista3; ver1 da obra inteira (595cb42aa..14eefdd97). Vaga 1 livre.
+- 17:53 colhido FERIADO-L097-MOTOR c14/ver1/r.rc (17:52 mtime) rc=0: BLOQUEIA (derivacao paralela do alcance no retrato; efeito no 12x36 fora do escopo literal do ! 1630 item 2; estado com dois significados; extensao da foto C5/C6). PUXADA FERIADO-L097-MOTOR c15 -> vaga 2 (cura dos 4); superado FERIADO-L097-MOTOR c14/recorte (job 1129174703_4d8b5349 cancelado na pista3).
+- 17:53 colhido N-PELA-MEDIDA n4v3/r.rc (17:50 mtime) rc=0: rascunho do diff N=4 (7 arquivos, 7 mutantes); patch nao aplica limpo em test_codex_n_vagas.sh:808 e test_codex_pergunta.sh:117. Opus construtor (vaga opus unica, lista fechada) aplica em wt-n4-175322 sobre c8fe9d364; wt-n4-152223 (base f69a1cebf) superada. Medida para subir vagas_codex a 4 = 1a rajada real depois do pouso.
