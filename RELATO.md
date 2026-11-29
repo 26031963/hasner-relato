@@ -11074,6 +11074,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 14:48:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:baefe4bf01 (179 car., na trilha privada)
+
 **29/11 14:28:19 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:dad3668d4c (47 car., na trilha privada)
 
 **29/11 14:28:00 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:dad3668d4c (47 car., na trilha privada)
@@ -16348,3 +16350,6 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 14:29 colhido RAIZ-DA-DISPUTA-17-SEM-PORTA c5/recorte/r.rc (14:27 mtime) rc=1: FAILED failures=8 errors=4 Ran 8679 -- reuso (e1_v15d R1/R4/U/Z, v15e MORDE M2b/M5/abrir, acervo religacao) = 1b do opus5d; col476 3 FAIL = fixture de sessao; mypy_zero. PUXADA c6 -> vaga Codex construtor (brief opus5d + falhas_recorte_c5.txt), logs/RAIZ-DA-DISPUTA-17-SEM-PORTA/c6/r.rc.
 - 14:40 colhido RAIZ-DA-DISPUTA-17-SEM-PORTA c6/r.rc (14:39 mtime) rc=0: construtor c6 itens 1-5 do brief opus5d, commit f0cb9a6fc na wt, 0 except. Recorte c6 (chamados core folha) e ver1 (escopo restrito ao brief) lancados.
 - 14:45 colhido RAZAO-DA-SOBRA c5/recorte/r.rc (14:44 mtime) rc=1: FAILED failures=59 errors=44 Ran 15113 -- quebra do diff (NameError contadores 24x, ImportError em_cerca_de_escrita 7x em disputa_emissao.py:1061, SimpleNamespace META). PUXADA c6 construtor -> vaga Codex, logs/RAZAO-DA-SOBRA/c6/r.rc.
+- 14:48 colhido RAIZ-DA-DISPUTA-17-SEM-PORTA c6/ver1/r.rc (14:48 mtime) rc=0: BLOQUEIA item1/(b) PROCEDENTE (conferido migrar_data_evento_dia_do_turno.py:150/416 x fio.py@c5:1248: a guarda protegia a ida); 2,3,(a),(c),(d),(e) SEM ACHADO; 4,5 FILA (col476 motivo do FAIL pela pista; quem-mais-le no commit ja citado). c7 pronta (guarda vai ao chamador da ida pelo mesmo _dia_do_fato), lanca depois do recorte c6 (wt ocupada).
+- 14:49 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c8/inteira/r.rc (14:48 mtime) rc=0: OK skipped=43 Ran 18561, pista job 1129142141_4c132a71 sha 4c132a710. Opus final (verificador, mao unica) aberto; diff em logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/c8/opus/diff.patch.
+- 14:52 colhido RAIZ-DA-DISPUTA-17-SEM-PORTA c6/recorte/r.rc (14:51 mtime) rc=1: FAILED failures=2 errors=1 Ran 8680 (era 12): acervo FieldError celula (teste, ja na c5), col476 RED vermelho por SEM-CELULA-VISIVEL (motivo da lei RAIZ-CORRECAO), smoke feriado MORDE = dbus do chromium (fora do diff, ambiente). PUXADA c7 -> vaga Codex construtor (BLOQUEIA ida + adendo A/B/C).
