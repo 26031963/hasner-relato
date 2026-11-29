@@ -6,10 +6,14 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 29/11/2026 08:03:48.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (28.1 MB). Acoes na janela: **924**.
+**Medido em 29/11/2026 08:13:43.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (28.2 MB). Acoes na janela: **928**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 08:13:10 | Bash | Espera única | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]; date +%H:%M; wc -l < logs/CODEX-FAZ-TUDO-WRAPPER-2/c5/pasta.txt` |
+| 08:08:04 | Bash | RELATO e espera | `cd /home/ronald/saas-hasner; python3 - <<'EOF' import time p='app/docs/RELATO.md'; t=open(p).read().split('\n') a=[i for i,l in enumerate(t) if l.startswith('- ') and 'colhido DESLIGADO-PORTA-DO-CHAMADO c10/ver2/r.rc' in l] h=time.strftime('%H:%M') t[a[-1]+1:a[-1]+1]=[f"- {h} colhido DESLIGADO-PORTA-DO-CHAMADO c10/inteira/r.rc (08:07) rc=1: pista3 job 1129075503_4681fe37, Ran 18536 FAILED (failure ...` |
+| 08:07:53 | Bash | Única falha da inteira c10 | `cd /home/ronald/saas-hasner; B=logs/DESLIGADO-PORTA-DO-CHAMADO/c10/inteira/suite.log; grep -n -A30 -E '^FAIL:' $B \| grep -v '/usr/local' \| grep -v '^\S*-\s*\^' \| cut -c1-260 \| head -30` |
+| 08:07:49 | Bash | Veredito inteira c10 | `cd /home/ronald/saas-hasner; B=logs/DESLIGADO-PORTA-DO-CHAMADO/c10/inteira; cat $B/r.rc; grep -E '^(OK\|FAILED)($\| \()' $B/suite.log \| tail -1; grep '^Ran ' $B/suite.log\|tail -1; grep -c -E '^(FAIL\|ERROR):' $B/suite.log` |
 | 08:03:23 | Bash | Espera única | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]; date +%H:%M` |
 | 08:03:07 | Bash | Limpar e relançar c11 | `cd /home/ronald/saas-hasner; W=/home/ronald/wt-codex-desligado-porta-do-chamado-170518; docker run --rm -v $W/app:/w saas-hasner-core:latest sh -c 'rmdir /w/.hypothesis /w/.mypy_cache /w/.ruff_cache'; ls -a $W/app \| grep -E '^\.(hyp\|mypy\|ruff)'; D=logs/DESLIGADO-PORTA-DO-CHAMADO/c11; echo "rc=2 $(date +%H:%M:%S) PRE_CHECK pastas tmpfs" > /dev/null; setsid bash $D/lanca.sh >/dev/null 2>&1 </dev/ ...` |
 | 08:03:01 | Bash | Motivo do PRE_CHECK | `cd /home/ronald/saas-hasner; D=logs/DESLIGADO-PORTA-DO-CHAMADO/c11; cat $D/wrapper.out \| cut -c1-250 \| tail -8; git -C /home/ronald/wt-codex-desligado-porta-do-chamado-170518 status --porcelain --ignored -uall` |
