@@ -11035,6 +11035,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**28/11 20:58:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f435227a63 (1315 car., na trilha privada)
+
 **28/11 20:33:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:24158de762 (736 car., na trilha privada)
 
 **28/11 20:18:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4c88abcaed (225 car., na trilha privada)
@@ -15677,6 +15679,15 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 20:49 colhido CODEX-FAZ-TUDO-WRAPPER c1/base/nvagas.rc (20:48) rc 124: test_codex_n_vagas na BASE 2138dcbbc (wt-base-wrapper-201658) tambem estoura 1800 s (workers Killed na :209) = travamento HERDADO, nao do diff da WRAPPER; vai a fila (obra dona: WRAPPER-N-VAGAS), nao segura a c2
 - 20:50 DESPACHO FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11c/opus: 4a volta Codex -> opus verificador (CODEX 5d, nao e o opus final) le c11c/ver1/r.md e o brief_c11d; laudo em c11c/opus/laudo.md; depois Codex construtor c11d
 - 20:51 colhido CODEX-FAZ-TUDO-WRAPPER c2/green2_cp.rc (20:50) rc 0: test_codex_pergunta OK (97 mutantes); com green2_am rc 0 a c2 esta GREEN, commit 6e50244c6 na wt; pre-verificador c2/ver2 (delta c1..c2) lancado
+- 20:53 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c5/mut.rc (20:53) rc 0: job de mutantes do opus construtor c5 (agente vivo, a entrega dele traz o placar)
+- 20:54 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c5 (opus construtor encerrado): RED f5eeaaa2b, CURA ac1288c44, SELO 4db363448 na wt-acorda-sobre-rc-165542; red_certo rc 0, 15 mutantes 0 ruins, 22/24 selos (2 declarados: handoff falso de wt, raias_viva = B4 no pouso), ruff 0; pre-verificador c5/ver1 lancado
+- 20:55 colhido FDS-FERIAS-COM-BATIDA-PORTA c7/r.rc (20:55) rc 0: Codex curou o codigo (folha/portas_retencao.py novo, leitores E3, timezone em chamados/juizes.py:633), commit a9f87d3ea na wt; 5 falhas pedem teste -> opus construtor (guarda viva recusa teste ao Codex ate a WRAPPER pousar)
+- 20:55 DESPACHO FDS-FERIAS-COM-BATIDA-PORTA c7t: 5 testes (col327, drawer GERADO, golden do dono, censo do vinculo, catraca 514->518) -> opus construtor | aval MODO-VALIDADOR-2811-2100 registrado (substitui o 2050; virada = WRAPPER fase 1 + WRAPPER-2 + FERIADO + FDS)
+- 20:57 colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11c/opus (agente encerrado): brief_c11d PRECISA AJUSTE em 5 (ordem Empresa->Colaborador pelas portas travar_entrega/trava_na_ordem com barra se empresa_id muda; atomic externo barra; trava so na GUARDA; leitura pura nao trava; reclassifica a/c); laudo em c11c/opus/laudo.md, ajuste no brief_c11d
+- 20:57 PUXADA FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11d -> vaga 1: Codex construtor sobre dd2baa7f9 com o brief ajustado | FILA da obra: sonda de prod "colab com linha da 09 no TXT de empresa != atual" antes do pouso (>0 = pergunta de desenho)
+- 20:58 colhido CODEX-FAZ-TUDO-WRAPPER c2/ver2/r.rc (20:56) rc 0: BLOQUEIA 2 (p_models abria opus por templates/models/; CODEX 1/2 do CLAUDE.md incoerentes) procedentes, conferidos -> volta c3 na sessao (instrumento: regex `^(?!(.*/)?templates/)(.*/)?models/(.*\.py)?$`, CLAUDE.md:384/:389/:411, 3 casos + mutante wrapper-models-abre-template); test_agente_no_modelo rc 0; FILA (comentarios com sentido velho, hook residual app/core/hooks/pre-push.sh) a lista
+- 20:58 lanc CODEX-FAZ-TUDO-WRAPPER c3/cp.sh (test_codex_pergunta na copia)
+- 20:59 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c5/ver1/r.rc (20:58) rc 0: BLOQUEIA 3 (B3 interprete sem script vira prova; B3 cwd lido depois do 2o starttime; B4 merge sem carimbo RAIAS) -> volta c6 de opus construtor, ESPERA a vaga opus da raia instrumento (aval MODO-VALIDADOR-2811-2100: WRAPPER-2 antes de qualquer outro item dela); PROXIMO.md escrito
 - 13:4x NOTA O30-F3-CONSTRUIR: raia wt-o30f3-pouso2-133746 = main 2ec537701 + merge --no-ff ac4ad27ce (fe5335be7, merge limpo; delecao declarada test_anexar_documento.py, c14 L-111); ERRO-BOBO levado as 2 linhas uteis do topo (o B3 so le la); inteira pre-opus lancada (logs/O30-F3-CONSTRUIR/pouso2/suite.rc); depois opus final (mao unica).
 - 02:18 MOTIVO-AGENTE CODIGO-DOMINIO-VALIDO opus-final (PAPEL verificar, leitura final da mao unica folha/: o opus final nao e papel do Codex, CODEX item 5c) -> logs/CODIGO-DOMINIO-VALIDO/c1/opus/opus.md
 - 01:51 CODIGO-DOMINIO-VALIDO inteira pre-opus na pista em paralelo ao ver1: job 1128015101_f0d213df sha f0d213df9 -> logs/CODIGO-DOMINIO-VALIDO/c1/inteira/i.rc (achado procedente do ver1 = volta nova e cancela este job).
