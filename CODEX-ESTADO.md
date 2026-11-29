@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 13:51** · publicado em **29/11/2026 13:51** (UTC-3)
+> Ultima resposta processada: **29/11/2026 13:57** · publicado em **29/11/2026 13:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 13:57 · sessao 571d77b09eac · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · verificador · origem=Code
+
+# Pre-verificador c7 — FIM-DE-SEMANA-JA-OS-6-DO-RETRATO
+
+**BLOQUEIA a passagem do chokepoint.** O teto de 62 está no código. A contagem SQL e o RED do selo ORM ficam **[nao verificado]**. Os seis testes de adesão passaram em memória, inclusive com um mutante que descarta o mapa completo quando `Exists=False`. `app/ponto/tests/test_selo_chokepoint_escrita.py:134`, `app/ponto/tests/test_selo_chokepoint_escrita.py:450`, `app/ponto/tests/test_adesao_cartorio_memoria.py:34`, `app/ponto/tests/test_adesao_cartorio_memoria.py:150`
+
+## 1. FILA — mapa e trava
+
+- **Sim, `Exists=False` pode coexistir com um mapa necessário.** Se há adesão e só restou chamado terminal, o ramo normal usa o chamado na impressão e em `chamados_total`, que distingue `FURO_COM_COBRANCA_MORTA` de `FURO_SEM_COBRANCA`. A c7 preserva esse caminho. O `False` deixa `chamados=None`, o ramo sem adesão retorna antes da carga e o ramo com adesão busca o mapa completo. `app/ponto/services/cartorio.py:1047`, `app/ponto/services/cartorio.py:1055`, `app/ponto/services/cartorio.py:1095`, `app/ponto/services/cartorio.py:1436`, `app/ponto/services/cartorio.py:1528`, `app/ponto/services/cartorio.py:1598`, `app/ponto/supra_juiz.py:373`
+- **Mesma transação.** `abrir` trava o colaborador antes do `get_or_create`. Um chamado elegível já inserido na mesma conexão entra no `Exists` do `post_save`. Em `reconciliar`, o `save` vem depois da trava e da atribuição do novo estado. Se o chamado acabou de sair de `VIVOS`, ele deixa de satisfazer o `Exists` e continua disponível no mapa completo. `app/chamados/models.py:968`, `app/chamados/models.py:1037`, `app/chamados/models.py:240`, `app/chamados/models.py:302`, `app/chamados/models.py:308`, `app/chamados/models.py:670`, `app/chamados/signals.py:218`, `app/ponto/services/cartorio.py:2195`
+- **Outra conexão.** A trava serializa os escritores que passam por `trava_na_ordem`. A ressalva fica em fila porque `criar` também grava módulo de `FURO_MODULES` sem adquirir essa trava, como na view de entrada bloqueada. Esse nascimento grava contexto sem `data_turno`, e o mapa só inclui chamado com data declarada. Nesse caminho, a ausência do chamado no `Exists` pode mudar a decisão de carregar o mapa, sem suprimir um candidato da cerca. Corrida executada em duas conexões e roteamento efetivo em produção **[nao verificado]**. `app/chamados/models.py:1160`, `app/chamados/models.py:2970`, `app/ponto/views.py:299`, `app/ponto/views.py:310`, `app/chamados/catalogo/furo_modulos.py:15`, `app/chamados/catalogo/modulos.py:182`, `app/chamados/catalogo/modulos.py:219`, `app/ponto/services/cartorio.py:159`
+- **Chamadores.** Toda execução do `Exists` exige `apply_` e registro do `pk` na transação corrente. O `post_save` de `reconciliar` atende à condição. Os sinais de batida e ausência e a view `cobrar_dia` chegam sem adquirir a trava nesse trecho. O cron `processar_cartorio` entra direto no lote, sem anotação. O `vigia_de_hora` usa trava consultiva de empresa, que não preenche o registro do colaborador. Sem anotação, a triagem com DNA carrega o mapa. `app/ponto/services/cartorio.py:1055`, `app/ponto/services/cartorio.py:2192`, `app/chamados/services/trava_do_colaborador.py:39`, `app/chamados/models.py:302`, `app/ponto/signals.py:85`, `app/ponto/signals.py:136`, `app/chamados/views_cobrar.py:343`, `app/chamados/services/cobrar_dia.py:41`, `app/ponto/management/commands/processar_cartorio.py:61`, `app/ponto/services/vigia_de_hora.py:145`, `app/ponto/services/vigia_de_hora.py:182`
+
+## 2. SEM ACHADO — juiz de chamado vivo
+
+O registro `_C1` aponta para `motor.VIVOS`. O `Exists` usa essa mesma constante em SQL, e `_cobra_turno_sem_marcos` usa a mesma constante em memória. O universo de módulos também é compartilhado com o mapa por `_chamados_de_batida`. O `Exists` pode retornar `True` por um vivo de outro dia, pois a triagem ainda aplica dia, classe e ausência de marcos. `app/core/juizes.py:293`, `app/chamados/catalogo/motor.py:24`, `app/ponto/services/cartorio.py:29`, `app/ponto/services/cartorio.py:132`, `app/ponto/services/cartorio.py:968`, `app/ponto/services/cartorio.py:1052`, `app/ponto/services/cartorio.py:2195`
+
+## 3. BLOQUEIA — prova do chokepoint
+
+- **Adesão confirmada.** A triagem abre a cerca sem consultar adesão. Cada passada do corpo chama `primeira_batida`, que lê a vida inteira por `batidas_apuraveis`, com `retratada_em__isnull=True` e ordem por `timestamp`. Recolocar a consulta de adesão no portão fez o RED perder a abertura da cerca e lavrar `cobranca_indevida` fora dela. `app/ponto/services/cartorio.py:1047`, `app/ponto/services/cartorio.py:1287`, `app/ponto/services/adesao.py:30`, `app/ponto/turnos.py:2961`, `app/ponto/tests/test_adesao_cartorio_memoria.py:164`, `app/ponto/tests/test_adesao_cartorio_memoria.py:193`
+- **RED avulso confirmado em memória.** Falhou na c6 reconstituída e nos mutantes sem anotação, com a triagem ignorando `Exists` e com anotação sem trava. O mutante que passa `{}` ao corpo com `Exists=False` sobreviveu aos seis testes. O caso avulso fixa a adesão em `None`, então falta exercitar `Exists=False` com adesão e chamado terminal no mapa. `app/ponto/tests/test_adesao_cartorio_memoria.py:34`, `app/ponto/tests/test_adesao_cartorio_memoria.py:136`, `app/ponto/tests/test_adesao_cartorio_memoria.py:147`, `app/ponto/tests/test_adesao_cartorio_memoria.py:205`, `app/ponto/services/cartorio.py:1437`
+- **Selo SQL pendente.** O selo exige `reconciliar() == True` e contagem `<= 62`. O retorno do fechamento, por si, deixa passar uma falha do cartório registrada por `engolir`. A projeção `64 → ≤62`, a mordida do RED ORM, `ruff` e a suíte integral ficam **[nao verificado]**. `app/ponto/tests/test_selo_chokepoint_escrita.py:134`, `app/ponto/tests/test_selo_chokepoint_escrita.py:343`, `app/ponto/tests/test_selo_chokepoint_escrita.py:450`, `app/chamados/signals.py:210`, `app/core/observ.py:86`, `app/core/tests/test_contract_esmeril.py:22`, `CLAUDE.md:442`
+
+## 4. SEM ACHADO — exceções, relógio e autoria dos campos
+
+A comparação AST do cartório deu **4 `except` na c6 e 4 na c7**. As leituras de relógio seguem na borda do avulso. O delta acrescenta uma consulta booleana ao juiz existente. `app/ponto/services/cartorio.py:648`, `app/ponto/services/cartorio.py:2071`, `app/ponto/services/cartorio.py:2079`, `app/ponto/services/cartorio.py:2180`, `app/ponto/services/cartorio.py:2207`, `app/ponto/services/cartorio.py:2216`, `app/ponto/services/cartorio.py:2230`, `app/core/juizes.py:293`
+
+| Campo ou valor | Quem escreve ou produz | Quem lê |
+|---|---|---|
+| `CelulaDia.colaborador_id`, `data`, `dna`, `trabalha` | Geração e edição da célula. `app/ponto/portas/celula.py:293`, `app/ponto/portas/celula.py:655`, `app/ponto/portas/celula.py:664` | A consulta filtra dono e data, a triagem lê data e DNA e a guarda do dia corrente lê `trabalha`. `app/ponto/services/cartorio.py:1052`, `app/ponto/services/cartorio.py:2191`, `app/ponto/services/cartorio.py:2203` |
+| `ChamadoColaborador.colaborador_id`, `modulo_origem`, `subcategoria`, `contexto_json`, `status_local` | `abrir` e `criar` gravam o nascimento, as portas de contexto alteram o JSON e `_gravar_estado` grava a transição. `app/chamados/models.py:1037`, `app/chamados/models.py:1161`, `app/chamados/services/contexto.py:102`, `app/chamados/services/contexto.py:125`, `app/chamados/models.py:240`, `app/chamados/models.py:308` | A base ORM lê dono e módulo. O `Exists` lê estado. O mapa lê dia pelo catálogo. A triagem lê estado, classe e marcos. O corpo lê estado e total. `app/ponto/services/cartorio.py:136`, `app/ponto/services/cartorio.py:159`, `app/ponto/services/cartorio.py:968`, `app/ponto/services/cartorio.py:1514`, `app/ponto/services/cartorio.py:1598`, `app/ponto/services/cartorio.py:2195` |
+| `PerguntaDisputa.chamado_destino_id`, `DecisaoPergunta.pergunta_id` | `_nascer` e a costura gravam o destino. `DecisaoPergunta.registrar` grava as decisões. `app/chamados/models.py:3323`, `app/chamados/services/fio.py:1085`, `app/chamados/models.py:4828` | O prefetch carrega os vínculos. `fio_vivo` recebe as perguntas e a leitura do ato consome as decisões. `app/ponto/services/cartorio.py:151`, `app/ponto/services/cartorio.py:1519`, `app/chamados/models.py:4562` |
+| Registro da trava, `_tem_chamado_vivo_de_batida` e mapa `chamados` | `trava_na_ordem` registra o dono após o `SELECT FOR UPDATE`. O ORM anota a instância da célula. O carregador monta o mapa em memória. `app/chamados/models.py:2970`, `app/chamados/services/trava_do_colaborador.py:58`, `app/ponto/services/cartorio.py:161`, `app/ponto/services/cartorio.py:2196` | `julgar_celula` consulta a trava. A triagem lê a anotação. A triagem e o corpo consomem o mapa. `app/ponto/services/cartorio.py:2192`, `app/ponto/services/cartorio.py:1055`, `app/ponto/services/cartorio.py:1057`, `app/ponto/services/cartorio.py:1437` |
+
+## Delta c6..c7
+
+- O cartório extrai a base ORM comum, anota o avulso sob trava e usa a anotação somente na triagem. O blob c6 do cartório, reconstituído em memória, e os três blobs c7 conferem com o anexo. O hash do commit da cópia fica **[nao verificado]**. `app/ponto/services/cartorio.py:132`, `app/ponto/services/cartorio.py:1055`, `app/ponto/services/cartorio.py:2191`
+- O teste em memória remove `nullcontext` e acrescenta os dois casos do avulso, com e sem trava. `app/ponto/tests/test_adesao_cartorio_memoria.py:1`, `app/ponto/tests/test_adesao_cartorio_memoria.py:150`, `app/ponto/tests/test_adesao_cartorio_memoria.py:205`
+- A catraca B1 desloca `[1312, 1481]` para `[1319, 1488]` nas mesmas expressões. A igualdade exata passou com os endereços c7 e falhou ao recolocar os da c6 em memória. `app/core/tests/test_medida_turno_do_par.py:326`, `app/core/tests/test_medida_turno_do_par.py:568`, `app/ponto/services/cartorio.py:1319`, `app/ponto/services/cartorio.py:1488`
 
 ## 29/11 13:51 · sessao 4ff40c07ab89 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
 
@@ -653,18 +693,4 @@ Identidade Git do hash, suíte completa e comportamento em produção [nao verif
 
 Os nove blobs da cópia conferem com os destinos do diff anexado. Hash do commit inteiro, teto SQL, suíte ORM, ocorrência dos interleavings em produção e gravado da competência 09 **[nao verificado]**. [nao verificado]
 
-## 29/11 12:54 · sessao 2860294cf124 · FERIADO-L097-MOTOR · construtor · origem=Code
-
-**FERIADO-L097-MOTOR c9.** Os dois selos de AST passaram sem banco, com `unittest.TestCase` no lugar de `SimpleTestCase`. O mypy da casa está **[nao verificado]**. Zero cláusulas `except` adicionadas nos quatro arquivos do delta. `app/core/tests/test_medida_turno_do_par.py:567` `app/chamados/tests/test_e1_v7_catracas.py:390` `app/core/tests/test_contract_mypy.py:19`
-
-| Selo | Cura e RED |
-|---|---|
-| Linhas reais | Atualizei `LINHAS_REGISTRADAS` de 3411 para 3415, a linha de `regularizar_retorno` na cópia. A igualdade exata passou. Restaurar `[3411]` em memória fez o selo falhar com `linhas mudaram: registrar no MESMO commit`. `app/core/tests/test_medida_turno_do_par.py:346,567` `app/ponto/views.py:3415` |
-| Trava na ordem | `travar_retrato` passou a adquirir a trava de linha por `PerguntaDisputa.trava_na_ordem`, inclusive na releitura após a trava consultiva. Restaurar `select_for_update()` no serviço fez o selo apontar `?_snapshots_da_janela`. Trocar `select_for_update().first()` por `first()` dentro da porta também falhou na checagem em memória, que detectou a leitura sem trava. `app/ponto/services/he_pendente_lavrado.py:237` `app/chamados/models.py:2958` `app/chamados/tests/test_e1_v7_catracas.py:390` |
-| Mypy | Anotei a origem provável com `ContextVar[frozenset[int]]`. O comando com `mypy.ini` parou porque o executável e o módulo estão ausentes no ambiente. O `error:` da pista e o mutante que remove a anotação ficam **[nao verificado]**. `app/ponto/models.py:1254` `app/core/tests/test_contract_mypy.py:19` |
-
-**Quem escreve e quem lê.** O censo fornece os endereços e o selo os compara ao registro. `projetar_revogacoes_he` escreve e restaura o conjunto de IDs que `DecisaoHEQuerySet.vigentes()` lê. `trava_na_ordem` adquire a trava de linha e `travar_retrato` recebe o snapshot para o lote, a revogação e a relavra. `lavrar` persiste o retrato. `app/core/tests/test_medida_turno_do_par.py:567` `app/ponto/models.py:1259,1282` `app/chamados/models.py:2960` `app/ponto/services/he_pendente_lavrado.py:199,218,222,244,263` `app/ponto/portas/he.py:494`
-
-Suíte inteira, serialização em PostgreSQL, produção e certificação pelo Code e pelo opus **[nao verificado]**. `app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:399`
-
-_9217 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9218 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
