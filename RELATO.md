@@ -11055,6 +11055,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 09:39:18 disjuntor (NEGOU B1)** -- agente a2cf727880051a0da -- Read -- alvo sha1:2920c0cb67 (101 car., na trilha privada)
+
 **29/11 09:34:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:59e3e3950d (171 car., na trilha privada)
 
 **29/11 09:31:13 disjuntor (NEGOU B1)** -- agente a2cf727880051a0da -- ToolSearch -- alvo sha1:da39a3ee5e (0 car., na trilha privada)
@@ -16060,3 +16062,10 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 09:33 colhido FERIADO-L097-MOTOR c4/r.rc (09:32) rc=0: opcao (a) do RESPOSTA-L097-RECUSA-2811-1530 -- a guarda do feriado em folga certa (motor_calculo_v2.py:1644) ganha `and _decisao_he != 'nao'` lido do mapa vigentes() ja carregado; 4 RED (vizinho, D+1 civil, autorizar, foto menor); mutante sem o predicado = 4 falham (ensaio do construtor); catraca -3 (2611->2608); 0 except. Commit 923ed1ad7; recorte na pista (feriado_um_juiz_porta + medida_turno_do_par) e ver1 Codex lancados (logs/FERIADO-L097-MOTOR/c4/recorte, c4/ver1).
 - 09:35 colhido FERIADO-L097-MOTOR c4/recorte/r.rc (09:34) rc=0: pista job=1129093253_923ed1ad, Ran 94, OK (expected failures=3). Mutante RED-CERTO (sem `and _decisao_he != 'nao'`, commit 38f681dbc numa wt descartavel) lancado no mesmo recorte (c4/redcerto).
 - 09:35 colhido AUSENCIA-EFEITO-PELO-ESTADO c1-0910/redcerto/mut.rc (09:28) rc=1: mutante (template antigo, sha 710f9209) Ran 3 FAILED (failures=3) -- os 3 mordem; cura 590ad9a61: 2 OK, 1 falha no driver (Chromium sai apos o reload) -> c2-0910 espera load5 < 6 (portao).
+- 09:37 colhido DESLIGADO-PORTA-DO-CHAMADO c14/ver4/r.rc (09:36) rc=0: BLOQUEIA -- 26 curado; 3 ancoras de mutante curadas; ABERTOS: passivo (reparar_passivo_desligamento dry x gate divergem, :149/:179), corrida 27 (pergunta estrangeira validada fora da lista do gate, desligamento.py:102/:178), selo B5 aceita em_disputa=False publicado (api/views.py:820, views_core.py:814), RED da literal 'fechado' sem mordida. Migration 0059 SEM ACHADO (so choices). c15 ao construtor (vaga, pid 3806999); [nome] 5(d) ao opus (triagem, nao final) -> logs/DESLIGADO-PORTA-DO-CHAMADO/c14/opus5d/.
+- 09:37 colhido FERIADO-L097-MOTOR c4/redcerto/r.rc (09:37) rc=1: mutante job=1129093512_38f681db Ran 59 FAILED (failures=4) -- exatamente os 4 RED da c4 morrem, o resto do arquivo verde; RED-CERTO fechado. wt do mutante removida. Inteira pre-opus pista3 lancada (c4/inteira).
+- 09:39 colhido FERIADO-L097-MOTOR c4/ver1/r.rc (09:38) rc=0: BLOQUEIA 2 -- (1) falha aberta: _carregar_decisoes_he engole a excecao e deixa {} -> a liberacao nova paga o par (motor_calculo_v2.py:1561-1578, :1613-1648); (2) revogar a recusa passou a mover dinheiro mas a porta (portas/he.py:453-466, :513-524) so carimba, sem o recalculo por evento que decidir_he dispara (:229-231). 09/2026 protegida (fechamento.py:640-676). Os 4 RED mordem. Inteira da c4 superada: cancelada na pista3. c5 ao construtor: 1a tentativa rc 2 PORTAO.
+- 09:40 superado FERIADO-L097-MOTOR c5/r.rc (09:38) rc=2: PORTAO (load5 8.2); relancada agora.
+- 09:40 colhido CODEX-FAZ-TUDO-WRAPPER-2 c6/selo_test_codex_sonda.rc (09:39) rc=0: com test_codex_pergunta 0 (139 mutantes), test_codex_n_vagas 0 (55 casos + 84 mutantes), test_codex_limite 0; 0 except. A sessao fechou a volta (agente cortado pelo B1): commit 8ba369b75 na wt-wrapper2-005159 (4 arquivos de bin/), laudo c6/laudo.md, wt do pai removida. ver5 Codex lancado (c6/ver5).
+- 09:41 superado FERIADO-L097-MOTOR c5/r.rc (09:40) rc=2 e superado AUSENCIA-EFEITO-PELO-ESTADO c2-0910/r.rc (09:40) rc=2: PORTAO (load5 8.5); relanco so com load5 < 6 medido antes.
+- 09:41 superado AUSENCIA-EFEITO-PELO-ESTADO c2-0910/r.rc (09:40) rc=2: PORTAO (load5 8.5); relanco com load5 < 6.
