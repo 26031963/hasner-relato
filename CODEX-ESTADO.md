@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 14:16** · publicado em **29/11/2026 14:20** (UTC-3)
+> Ultima resposta processada: **29/11/2026 14:25** · publicado em **29/11/2026 14:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 14:25 · sessao 16d670a635e9 · FERIADO-L097-MOTOR · construtor · origem=Code
+
+**FERIADO-L097-MOTOR c11.** Retirei a transação por empresa. Cada revogação trava a `DecisaoHE`, executa o escritor do mensal e do `DiaPago` e, quando há relavra individual, trava o retrato por último. O lote mede a frota fora da transação e repete a medição se encontrar uma relavra concorrente antes de publicar. `ponto/portas/he.py:439,492,527` `ponto/services/fechamento.py:1952` `ponto/services/he_pendente_lavrado.py:179,200,221,290`
+
+**O bloqueio do motor fica parcial.** Restaurei o carregador e a checagem de autorização de `595cb42aa`. A comparação byte a byte confirmou o motor idêntico fora de `ALCANCE` até a zeragem. O carregador restaurado entrega `{}` tanto na falha quanto na consulta vazia, e a interface existente perde a distinção antes de chegar ao bloco autorizado. Mantive o bloqueio nos dois casos. O ensaio sem banco deu 0 min trabalhados e 240 min pendentes em ambos. Com isso, o RED `test_RED_l097_certa_e_incerta_pagam_o_mesmo_total_sem_autorizar` fica vermelho no cenário de consulta vazia. `ponto/motor_calculo_v2.py:1561,1619,1642` `ponto/tests/test_feriado_um_juiz_porta.py:601`
+
+### RED-CERTO
+
+Os três testes novos passaram sem banco, falharam por asserção no envelope e voltaram a falhar com seus mutantes em memória. Também passaram 11 testes das catracas de censo e travas. A contagem AST deu zero cláusulas `except` novas. `ponto/tests/test_feriado_l097_c11.py:56,68,143` `core/tests/test_medida_turno_do_par.py:551,567` `chamados/tests/test_e1_v7_catracas.py:385` `ponto/motor_calculo_v2.py:1561` `ponto/portas/he.py:479` `ponto/services/he_pendente_lavrado.py:143`
+
+| RED | Falha no envelope e mutante que a reproduz |
+|---|---|
+| Carregador restaurado | Entregou `None` em vez de `{}`. O mutante recoloca `None` no `except` existente. `ponto/tests/test_feriado_l097_c11.py:56` |
+| Commit por dia | A revogação de A ainda estava invisível ao medir B. O mutante recoloca `@transaction.atomic` em `apurar_lote`. O teste também confere um único `save` e uma única trilha ao repetir. `ponto/tests/test_feriado_l097_c11.py:68,132` |
+| Relavra concorrente | O lote mediu uma vez só. O mutante remove a comparação com o retrato anterior e publica sem medir de novo. `ponto/tests/test_feriado_l097_c11.py:143,170` |
+
+O selo O273 permanece intacto. Sua asserção de que o retrato fica travado durante a medição contradiz o novo escopo de concorrência. A execução desse selo em PostgreSQL está **[nao verificado]**. `ponto/tests/test_o273_recusa_do_sistema_envelhece.py:399,422`
+
+### Escritores e leitores
+
+| Dado | Escritor e leitor |
+|---|---|
+| `DecisaoHE` | `_gravar` cria ou troca estado, origem, motivo e minutos. `_marcar_revogada` grava os carimbos e minutos da revogação e os registra na trilha. `vigentes()` lê `revogada_em`. A porta lê origem, estado e minutos, e o motor e o retrato leem os estados vigentes por dia. `ponto/portas/he.py:66,84,417,493` `ponto/models.py:1282` `ponto/motor_calculo_v2.py:1579` `ponto/services/he_pendente_lavrado.py:96,214` |
+| `FechamentoMensal` e `DiaPago` | `recalcular_fechamento_mes` grava o mensal e chama `dia_pago.lavrar` para persistir os dias. A exportação lê o mensal e a porta de exportação lê o `DiaPago`. `ponto/services/fechamento.py:1245,1261,1301` `ponto/services/dia_pago.py:394` `folha/export.py:825` `folha/porta_export.py:74` |
+| `retrato`, `calculado_em` e `relavrado_em` | `lavrar` grava o detalhe e os totais. O lote recebe `calculado_em` do `auto_now`. A relavra individual preserva esse carimbo e grava `detalhe.relavrado_em`. A publicação e a Gestão leem o retrato, e `recusar_ponta_pequena` lê `calculado_em` para verificar sua idade. `ponto/services/he_pendente_lavrado.py:222,234,245,305,309,318` `inteligencia/models.py:96` `ponto/views.py:820,846` `ponto/management/commands/recusar_ponta_pequena.py:66` |
+
+**Fila 6.** Texto proposto para `app/config/crons.py:2295`: “Lavra o retrato da Gestão de HE a partir do espelho. Em modo de gravação, a porta de HE revê recusas vencidas do sistema e recalcula o fechamento a cada revogação.” `ponto/services/he_pendente_lavrado.py:179,191` `ponto/portas/he.py:527`
+
+Suíte completa, mypy, serialização real no PostgreSQL, impacto por colaborador e dia na comp. 11, reversão, produção e certificação pelo Code e pelo opus **[nao verificado]**. [nao verificado]
 
 ## 29/11 14:16 · sessao 37f006d39ca8 · RAZAO-DA-SOBRA · verificador · origem=Code
 
@@ -668,14 +698,4 @@ O Python disponível parou no import de `django.test` e também não encontrou `
 - **SEM ACHADO no CNPJ implícito, nos identificadores sintéticos e no relógio dos testes.** A fixture explicita o CNPJ e usa CPFs sentinela distintos pelo `save`. Os normalizadores conferem o formato. Os três arquivos compilam por AST, têm zero blocos `except` e zero chamadas a `now`, `today`, `localdate` ou `localtime`. A execução Django integral fica [nao verificado]. `app/chamados/tests/test_raiz_disputa_acervo.py:40` `app/chamados/tests/test_raiz_disputa_acervo.py:247` `app/colaboradores/models.py:172` `app/colaboradores/models.py:415` `app/core/identifiers.py:34` `app/core/identifiers.py:53` `app/chamados/tests/test_raiz_disputa_acervo.py:129` `app/chamados/tests/test_raiz_disputa_col265.py:16` `app/folha/tests/test_raiz_disputa_col476.py:120`
 - **Diff por último — SEM ACHADO nos três pós-blobs.** `git hash-object` sem gravação retornou os prefixos `e78d7cfaf`, `ec37768f4` e `6fc964b02`, iguais aos do anexo. A comparação independente com `main` fica [nao verificado]. `app/chamados/tests/test_raiz_disputa_acervo.py:1` `app/chamados/tests/test_raiz_disputa_col265.py:1` `app/folha/tests/test_raiz_disputa_col476.py:1`
 
-## 29/11 13:06 · sessao 772d831e8c15 · - · - · origem=Ronald (tmux)
-
-**BLOQUEIA col476 pela porta oferecida.** O Retrato monta o link do Plano com empresa, mês e ano. O botão Aplicar envia `plano_folgas_aplicar`. Em 29/11 o lote recusa 25/10 antes da gravação para qualquer corte válido. O controle exige zero gravações, zero relavras e as mesmas quatro perguntas vivas. O `toggle` está registrado sem uso ou smoke de clique. O uso administrativo em produção fica [nao verificado]. `app/folha/portas_retencao.py:87–90,168–180` `app/templates/escala/plano_folgas.html:162–187` `app/ponto/janelas.py:10–51` `app/escala/folgas.py:401–418` `app/folha/tests/test_raiz_disputa_col476.py:121–141` `app/core/juizes.py:1107`
-
-**SEM ACHADO na sensibilidade dos controles de escritor com dublês.** Executei em memória os escritores reais e `janela_atual`. Retirar a guarda de competência fez o lote da sonda gravar uma `FD` e relavrar uma célula, o que mata a asserção de zero gravações/relavras. Retirar a chamada de relavra do lote de 10/11 ou do POST individual de 29/11 preservou `FD` e deixou `trabalha=True`, o que mata a asserção da mesma célula. Django e cartório real ficam [nao verificado]. `app/escala/folgas.py:335–340,401–422` `app/folha/tests/test_raiz_disputa_col476.py:97–109,111–141`
-
-**FILA para RBAC e K9.** A fixture concede `editar_escalas`, ausente no DP padrão. A concessão permite chegar ao escritor por uma permissão real e encobre a autorização efetiva do DP da sonda [nao verificado]. O GET exige `ver_escalas`, os dois POSTs exigem `editar_escalas`, e Aplicar aparece no HTML sem condicional por ação. O teste individual cobre o ramo aberto de K9. Semear TXT vigente ou holerite da pessoa em lote publicado exercitaria a recusa da relavra. A foto `FD` é criada antes da guarda da célula e o resultado pode trazer `ok=True` com `barrados`. Os testes preexistentes de K9 cobrem as fontes fora do POST col476. `app/folha/tests/test_raiz_disputa_col476.py:29–41,132–141` `app/colaboradores/mixins.py:322–331,363–370` `app/escala/views_plano_folgas.py:17–29,96–109,124–145` `app/templates/escala/plano_folgas.html:94–97,118–122` `app/escala/folgas.py:335–340` `app/ponto/portas/celula.py:218–221,284–288,395–400` `app/folha/export.py:702–733` `app/folha/tests/test_k6_fechada_para_celula.py:67–89,109–119`
-
-**Campos.** Empresa, CNPJ e corte são escritos pelo formulário e pelo serviço de estrutura; o Plano lê visibilidade e o lote lê corte. O CNPJ da fixture é explícito e sintético, fora do prefixo que o dropdown esconde; o GET calcula o grid pelo ID mesmo à parte do dropdown. As permissões são semeadas pelo signal e lidas por `tem_acao`. `ExportacaoDominio.registrar` grava TXT, `invalidar` grava a revogação e K6 lê vigência. O motor grava os registros de holerite e o job grava `LoteHolerite.publicado_em`; K9 lê justamente esse carimbo. A célula gravada pelo gerador e pelo cartório é relida por C6, pelo retentor e pelo projetor. `app/colaboradores/views.py:515–524,545–565` `app/colaboradores/services/estrutura.py:13–22` `app/chamados/tests/test_raiz_disputa_acervo.py:40–42` `app/colaboradores/queries.py:78–87` `app/escala/views_plano_folgas.py:35–63` `app/ponto/janelas.py:36–63` `app/colaboradores/signals.py:25–32` `app/colaboradores/mixins.py:322–331` `app/folha/models.py:143–162,174–186` `app/folha/export.py:661–733,1300` `app/holerite/motor.py:479–483` `app/holerite/management/commands/processar_lote_holerite.py:123–146` `app/ponto/portas/celula.py:289–311,1069` `app/chamados/juizes.py:1554–1570` `app/folha/portas_retencao.py:37–60`
-
-_9222 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9223 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
