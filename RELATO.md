@@ -11057,6 +11057,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 10:12:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:603d37c074 (176 car., na trilha privada)
+
 **29/11 10:07:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:28e027019e (251 car., na trilha privada)
 
 **29/11 09:56:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7af9e1b3d6 (310 car., na trilha privada)
@@ -16102,3 +16104,8 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 10:11 RED-CERTO PAR-PELO-TURNO c1v17 conferido pela sessao: mutante 'return turnos' em turnos.py (logs/PAR-PELO-TURNO/c1v17/mutante/r.rc 10:09 rc=1) derruba test_c9_respeita_a_l084_do_dia_com_varios_pares (6 falhas = 5 dos pre-requisitos + o C9); com a cura o C9 fica verde. wt do mutante descartada. Leitura de estado RAMO2-B (pre-requisito da PAR) lancada: logs/RAMO2-B-EM-TURNO-QUE-CRUZA/estado1015/ (copia d63a32aec, 365 commits atras do main). L097 c5 espera o portao (load5 10,8).
 - 10:11 colhido PAR-PELO-TURNO c1v17/mutante/r.rc (10:09) rc=1: o mutante morre (RED-CERTO do C9 x L-084, linha acima).
 - 10:11 colhido DESLIGADO-PORTA-DO-CHAMADO c16/ver5/r.rc (10:10) rc=0: delta c14->c16 SEM BLOQUEIA (1 passivo so-dry FILA = a porta DESLIGADO-PORTA-DE-REVERSAO; 3 corrida 27 fora da efetivacao FILA; 6 ordem/escopo herdados FILA; 2,4,5,7 sem achado; 0 except). RED-CERTO do so-dry: mutante 'if False' no guard do handle lancado em logs/DESLIGADO-PORTA-DO-CHAMADO/c16/mutante/. Pouso segue esperando a lei DESLIGADO-PRONTO-COM-PASSIVO-SO-DRY; inteira e opus final andam.
+- 10:12 colhido DESLIGADO-PORTA-DO-CHAMADO c16/mutante/r.rc (10:11) rc=1: RED-CERTO conferido -- o mutante 'if False' no guard do handle derruba test_RED_opcoes_retiradas_indicam_a_fila_da_porta (2 subtestes); wt do mutante descartada. Inteira c16 639401b31 na pista3 (job 1129101213_639401b3), pre-opus.
+- 10:12 colhido AUSENCIA-EFEITO-PELO-ESTADO c2-0910/r.rc (10:12) rc=0: so driver do smoke + teste (sem static/js nem base); 0 except; commit d4da43c79; recorte dos 2 smokes na pista em logs/AUSENCIA-EFEITO-PELO-ESTADO/c2-0910/recorte/.
+- 10:14 colhido AUSENCIA-EFEITO-PELO-ESTADO c2-0910/recorte/r.rc (10:13) rc=0: Ran 13 OK (smoke ausencia 3 + feriado vira trabalho), 0 skip. Diff da obra = mao dupla (bin/mao_unica.py). wt do mutante c1 descartada. Verificador Codex ver1 lancado em logs/AUSENCIA-EFEITO-PELO-ESTADO/c2-0910/ver1/.
+- 10:16 colhido RAMO2-B-EM-TURNO-QUE-CRUZA estado1015/r.rc (10:16) rc=0: c2x d63a32aec REPROVADO (L-111); proximo c2y pelo Codex DEPOIS da L097 (ordem 0950: DESLIGADO|C7|L097 > RAMO2-B), base nova + PAUSA-NA-BORDA-DO-PAR; PROXIMO.md em logs/RAMO2-B-EM-TURNO-QUE-CRUZA/; celula do BACKLOG atualizada. PAR-PELO-TURNO travada por: RAMO2-B e HERANCA no main.
+- 10:19 colhido AUSENCIA-EFEITO-PELO-ESTADO c2-0910/ver1/r.rc (10:18) rc=0: SEM ACHADO no codigo (quem escreve/le, 2o juiz, relogio, driver, escopo); BLOQUEIA so por evidencia (inteira nao rodada; RED e mutante ja colhidos 09:35/10:13); FILA: chips repetem tokens do mapa do juiz (preexistente), .catch alcanca reload. Inteira d4da43c79 lancada em logs/AUSENCIA-EFEITO-PELO-ESTADO/c2-0910/inteira/.
