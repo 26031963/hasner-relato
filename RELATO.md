@@ -16552,3 +16552,4 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 18:21 fila de vaga (portao fechado, load5 > 6): OS6 c14, HERANCA c7, F4 sobra c2, SUITE c2 -- briefs prontos
 - 18:24 colhido PISTA3-CHROMIUM-SAI c2/r.rc (18:23) rc=0: so os 4 arquivos do smoke de feriado (alvo/contexto/URL do documento criado); except novo 0; commit 4b088e87b na wt; recorte "core" e ver1 c2 lancados
 - 18:24 PUXADA FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c14 -> vaga liberada pela CHROMIUM c2 (brief com os 3 BLOQUEIA do ver1 c13)
+- 18:28 colhido PISTA3-CHROMIUM-SAI c2/ver1/r.rc (18:27) rc=0: BLOQUEIA (a) 2o documento no mesmo frame/URL publica pronto, (b) timeout da c1 em aberto, (c) mordida parcial; brief c3 pronto, na fila de vaga
