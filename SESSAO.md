@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 29/11/2026 00:17:17.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (9.1 MB). Acoes na janela: **274**.
+**Medido em 29/11/2026 00:24:13.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (9.1 MB). Acoes na janela: **277**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 00:22:12 | Bash | Espera unica durante o push | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
+| 00:22:09 | Bash | Registrar inteira da c11n | `cd /home/ronald/saas-hasner; T=$(date +%H:%M); f=logs/FERIADO-SEM-LIMITE-DO-SUPRIMIDO/c11n/inteira.rc; rc=$(head -c 40 $f \| tr '\n' ' '); hm=$(date -r $f +%H:%M); python3 - "$T" "$hm" "$rc" <<'EOF' import sys; T,hm,rc=sys.argv[1:] p='app/docs/RELATO.md'; L=open(p).read().split('\n') j=[k for k,l in enumerate(L) if 'colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11n/ver1/r.rc' in l][0] L.insert(j+1,'- % ...` |
+| 00:20:21 | Bash | Espera unica durante o push | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
 | 00:15:17 | Bash | Espera unica durante o push | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
 | 00:15:13 | Bash | Registrar ver1 da c11n | `cd /home/ronald/saas-hasner; T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys; T=sys.argv[1] p='app/docs/RELATO.md'; L=open(p).read().split('\n') j=[k for k,l in enumerate(L) if 'colhido CODEX-FAZ-TUDO-WRAPPER-2 DOSSIE/r.rc (00:10)' in l][0] import subprocess rc=open('logs/FERIADO-SEM-LIMITE-DO-SUPRIMIDO/c11n/ver1/r.rc').read().split()[0] hm=subprocess.check_output(['date','-r','logs/FERIADO-SE ...` |
 | 00:11:27 | Bash | Espera unica durante o push | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
