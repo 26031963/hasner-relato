@@ -11067,6 +11067,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 12:50:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:74ba052be6 (229 car., na trilha privada)
+
 **29/11 12:35:13 disjuntor (NEGOU B1)** -- agente a6957a0ac98f7de45 -- Bash -- alvo sha1:d82d4ad2a1 (353 car., na trilha privada)
 
 **29/11 12:31:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2681a26861 (179 car., na trilha privada)
@@ -16267,3 +16269,9 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 12:44 nota OS6 c5: o q.md saiu com a palavra 'primeira' comida pela crase no item 2 (heredoc sem aspas); o laudo anexo (c5/opus5d) traz o item inteiro; q.md corrigido depois do lancamento, o verificador ver1 confere o item 2.
 - 12:44 colhido PAR-PELO-TURNO c1v21/ver1/r.rc (12:43 mtime) rc=0: SEM ACHADO em janela/recorte, carga velha, 2o juiz/cache, expectedFailure (so igualdade) e escritor; FILA equivalencia lote x avulso na borda 23h30 (data local x time.min/max) e 2 marcas C9/C12 preexistentes; unico BLOQUEIA = selo do cron (marca_cron15 PRAZO 27/11 vencido) que e da BASE da copia 59600163c -- o main ja tem PRAZO 04/12 (core/tests/marca_cron15.py:27, aval CRON-15-PRAZO-0412) e cai no merge do main (que espera RAMO2-B + HERANCA). Obra segue: recorte c1v21 em voo.
 - 12:45 superado RAZAO-DA-SOBRA c1/recorte/r.rc (12:45 mtime) rc=1: recorte dos REDs c1, superado pela c2 em voo (o ver1 c1 BLOQUEIA).
+- 12:45 colhido RAIZ-DA-DISPUTA-17-SEM-PORTA c1/ver1/r.rc (12:45 mtime) rc=0: 3 BLOQUEIA nos REDs (13/28 sem identidade do episodio; controle C20 verde com C20 retirado; col476 recusado pelo lote na competencia corrente) + FILAs (S128 vazio, 79, classes 1-2); col265 SEM ACHADO. PUXADA RAIZ-DA-DISPUTA-17-SEM-PORTA c2 -> vaga livre (construtor, so testes). Recorte c1 superado ao chegar.
+- 12:50 colhido FERIADO-L097-MOTOR c8/inteira_p2/r.rc (12:49 mtime) rc=1: FAILED (failures=3) Ran 18582 -- 3 selos do diff (catraca test_medida_turno_do_par:567 linhas 3411->3415; mypy_zero 1 erro; trava fora de trava_na_ordem test_e1_v7_catracas:390). PUXADA FERIADO-L097-MOTOR c9 -> vaga (construtor: os 3 selos na origem). Opus final espera a inteira verde da c9.
+- 12:50 colhido RAZAO-DA-SOBRA c2/r.rc (12:49 mtime) rc=0: 6 modulos, 34 metodos, 0 except; mutantes rodados em memoria (R1/V2, L-032, A1, R6, V3). Commit c2 af2cbf631c05fe5963cb20a1b94eb8157f88f36d; ver1 + recorte ponto escala chamados relatorios.
+- 12:51 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c5/r.rc (12:50 mtime) rc=0: adesao por passada ao lado de bs; 4 REDs vermelhos com o mutante de repasse; 9 arquivos, 0 except. Commit c5 c0c0cf495080418ecc9df2acf466582716c390c4; ver1 + recorte ponto chamados core. Recorte c4 superado ao chegar.
+- 12:51 superado RAIZ-DA-DISPUTA-17-SEM-PORTA c1/recorte/r.rc (12:51 mtime) rc=1: recorte dos REDs c1 (vermelho esperado: so REDs), superado pela c2 em voo.
+- 12:52 superado FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c4/recorte/r.rc (12:52 mtime) rc=1: recorte da c4, superado pela c5 (reprovada pela escalada 5d).
