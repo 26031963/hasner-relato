@@ -11078,6 +11078,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 15:45:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:317f259b7c (301 car., na trilha privada)
+
 **29/11 15:29:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a043a2b8bb (272 car., na trilha privada)
 
 **29/11 15:24:55 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:301ebe2a5e (1113 car., na trilha privada)
@@ -16396,3 +16398,6 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 15:36 PUXADA VIGIA-ORFAS-NO-ESTADO c4 -> vaga liberada pela OS6 (log velho pelo penultimo disparo agendado, janela incompleta, erro posterior).
 - 15:36 colhido RAMO2-HERANCA-VAO c3/r.rc (15:35 mtime) rc=0: PAREI no caso D, nada tocado (condicao de vigencia cura os 3 REDs e quebra D) -> PAREI ! RAMO2-HERANCA-FATIA no topo; wt em 11c669925, vaga devolvida.
 - 15:36 vaga livre sem obra andavel: PAR, DIA-DA-BATIDA, MOTOR-LE-O-TURNO travadas por: PAR <- RAMO2-B (FERIADO PAREI !) + HERANCA (PAREI ! RAMO2-HERANCA-FATIA) | DESLIGADO e C7 por: pouso da W2 + rearme B3 | E2-PAI por: lei (ate 04/12) | ORFAS-FOLHA-E-ALARME (item 2 = VIGIA c4) em voo | RAIZ c8 recorte, OS6 c10 ver1+recorte, RAZAO c7 em voo.
+- 15:42 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c10/ver1/r.rc (15:41 mtime) rc=0: curas 1,2,5 SEM ACHADO; BLOQUEIA universo (kwarg superconjunto), corte 0050 (= lei no topo), RED_4 sem mordida no continue; item 4 FILA. PRE-APROVADO (a): recorte c10 job 1129153556_89a772ca cancelado. PUXADA FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c11 -> vaga 2 (universo = o da absolvicao, RED_4 com prova positiva).
+- 15:42 superado FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c10/recorte/r.rc (15:42 mtime) rc=71: recorte da c10 cancelado (volta superada pela c11).
+- 15:44 colhido RAIZ-DA-DISPUTA-17-SEM-PORTA c8/recorte/r.rc (15:43 mtime) rc=1: FAILED failures=3 errors=4 Ran 15888 -- KeyError _linhas_antes (e4_c20), TypeError refresh_from_db from_queryset (costura x2), ImportError fonte_da_lavra (folgas c3), catraca 102->103, smoke feriado x2 (dbus, infra pista3). Brief c9 pronto em logs/RAIZ-DA-DISPUTA-17-SEM-PORTA/c9/; travada por: vaga (3/3 ocupadas: RAZAO c7, VIGIA c4, OS6 c11).
