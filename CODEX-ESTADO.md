@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 05:01** · publicado em **29/11/2026 05:03** (UTC-3)
+> Ultima resposta processada: **29/11/2026 06:36** · publicado em **29/11/2026 06:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 06:36 · sessao deb0486afab4 · CODEX-FAZ-TUDO-WRAPPER-2 · verificador · origem=Code
+
+**BLOQUEIA o pouso da c4.** A identidade do recibo fecha, e o leitor passou a executar a mesma definição de `final/` que o wrapper. Ainda ficam abertos a autoria do recibo, o recorte do digest, saídas efetivas fora da fronteira validada e lacunas nos selos. A prova real de leitura pode dar verde sem chamar o Codex. `bin/disjuntor.py:1347–1444` · `bin/codex_pergunta.sh:153–182,659–660,787–788` · `bin/tests/prova_codex_pergunta_real.sh:169–190`
+
+Conferi a cópia em só leitura e executei apenas checagens de sintaxe e avaliações em memória. A cópia veio sem metadados Git. Hash e autoria dos commits, resultados integrais dos selos e mutantes, pouso do FERIADO, hooks ativos, logs e produção **[nao verificado]**. [nao verificado]
+
+## BLOQUEIA
+
+| Item do c2/ver2 | O que fecha na c4 e qual selo morde |
+|---|---|
+| **1. Autoria e fronteira de escrita — parcial** | A recusa ordinária de resposta e `LOGD` fora de `logs/` vale para os cinco papéis. `w2_resposta_todos` e o mutante `saidas_todos` cobram os quatro de leitura. `w2_final_reservado` e `w2_final_topologia` cobram a reserva de `final/` no wrapper. O **7e** cobra ancestral symlink com controle positivo. O **7f** cobra que o leitor siga a alteração no bloco vizinho e recuse bloco ausente. A identidade de quem gravou o recibo segue sem verificação. O merge aceita o texto correspondente de um arquivo regular, e o próprio selo fabrica esse recibo com `echo`. `bin/codex_pergunta.sh:153–182,500–502` · `bin/disjuntor.py:1370–1412,1432–1444` · `bin/tests/test_codex_pergunta.sh:500–533,856–859` · `bin/tests/test_wrapper2_lista_fechada.sh:117–128,176–205` |
+| **2. Um recibo por obra e identidade com cauda — fecha** | O **7b** exige o segundo recibo e recusa o segundo digest errado. O **7d** exige o positivo `O9 (C)` e recusa recibo sem cauda, com outra cauda ou partido em duas linhas. A mensagem do merge e o recibo usam `_OBRA_TOK` e `_obra_lida`, linha a linha. `bin/disjuntor.py:167–178,626–637,1143,1308–1315,1349–1352,1408–1410,1432–1444` · `bin/tests/test_wrapper2_lista_fechada.sh:135–143,163–173` |
+| **4. Recorte e gatilho do digest — parcial** | O digest usa registros Git em bytes. O **7c** agora exige dois digests de 64 caracteres para os dois nomes com bytes inválidos. Continua excluindo todo `app/docs/` e só dispara para `bin/` ou segmento `migrations/`. O 7c afirma a exclusão de `app/docs/` e põe `.gitignore` e `.claude/settings.json` junto de `bin/x.sh`. Uma mudança isolada nesses guardados continua sem recibo e sem caso que cobre essa lacuna. `bin/disjuntor.py:1347–1367,1425–1427` · `bin/tests/test_wrapper2_lista_fechada.sh:146–160` |
+| **6. RED pelo motivo e por efeito — parcial** | `MUTANTE_FECHADA` exige a acusação do item removido. O bloco 4 exige mão única **pela regra de migrations** em `app/core`, com `bin/x.sh` como controle de mão dupla. O bloco 5 agora exige `None` nos positivos. `w2_git_em_bin` cobra o motivo `.git*`, e `w2_bin_link` cobra a recusa antes do executor. `w2_sem_migrate` observa chamadas aos espiões e demonstra que a chamada adulterada a Docker chega ao espião. A abertura real de escrita em `wt/bin` ainda tem apenas prova de argv e executor falso. O selo do deploy mede os portões existentes e permite restart com pendência só no mensageria, sem medir `APROVA-DIFF` antes do apply ou do restart. `bin/tests/test_wrapper2_lista_fechada.sh:47–57,72–98` · `bin/tests/test_codex_pergunta.sh:43–49,119–129,489–497,537–554,854–860` · `bin/tests/prova_codex_pergunta_real.sh:67–85,137–144` · `bin/tests/test_deploy_portoes_antes_do_migrate.sh:136–157,219–230` |
+
+- **A fronteira valida os argumentos e deixa destinos efetivos sem a mesma guarda.** `_saidas_sob_logs` usa o caminho resolvido de `R/logs` como limite. Se esse próprio diretório for um symlink, o destino dele passa a valer como limite de escrita. A fronteira de `final/` resolve o candidato em relação a `R`, enquanto o merge exige que o destino ainda tenha a forma `R/logs/<obra>/final`. Além disso, a guarda valida `LOGD` como diretório e as escritas posteriores abrem seus filhos, como `chamadas.log` e `slot.gate`, sem conferir o destino desses arquivos. O selo novo cobre symlink na pasta da resposta e `LOGD` explicitamente fora, deixando esses dois casos sem mordida. Topologia e permissões na viva **[nao verificado]**. `bin/codex_pergunta.sh:153–179,619–625,659–660,725,787–788,846–847` · `bin/disjuntor.py:1388–1395,1432–1439` · `bin/tests/test_codex_pergunta.sh:518–533`
+- **A prova real de leitura pode dar falso verde.** Quando `mktemp -d` cai fora de `R/logs`, as duas chamadas com respostas em `$T` são recusadas com rc 2. A preparação descarta essa saída, a segunda chamada só imprime o rc e o script depois atribui `rc=0`. Com a cópia ausente antes e depois, `sha` devolve `ausente` dos dois lados. A igualdade e a ausência dos arquivos intrusos podem aprovar uma prova sem executor. A prova manual fica fora do glob da régua. `bin/codex_pergunta.sh:170–182` · `bin/tests/prova_codex_pergunta_real.sh:2,169–190` · `bin/regua.sh:138–145`
+- **O contador da sonda corrige o falso vermelho da mensagem e deixa chamadas passarem.** Apliquei o próprio contador em memória. O trecho atual fora do construtor dá **1**, a prosa de `_prazo_espera` dá **0**, e subshell, pipe e `r=$(codex exec -)` dão **1** cada quando literais na mesma linha. `"$CX" exec -` dá **0**, assim como `codex \` seguido de `exec -` na próxima linha. `codex exec -; codex exec -` dá **1** porque `grep -c` conta linhas. Portanto, acrescentar uma segunda chamada na mesma linha da existente pode manter o total em **1**. Prosa entre aspas contendo `; codex exec -` também dá **1**. A checagem de `--sandbox read-only` usa outro grep e não vincula a opção a cada invocação. `bin/tests/test_codex_sonda.sh:90–98` · `bin/codex_pergunta.sh:731,828–847`
+
+## Quem escreve e quem lê
+
+As raízes coincidem na chamada documentada a partir da principal. O wrapper usa `bin/..` para as saídas, `CODEX_VIVO` para resolver o hash e o common-dir para as vagas. O `commit-msg` instalado executa o `bin/commit_msg.sh` da casa, entrega a árvore do índice do merge ao disjuntor e, por padrão, o recibo é lido na casa do disjuntor. `HOOK_STOP_RAIZ` ou `raiz=` podem mudar a raiz dos dados do leitor. A fonte do bloco continua sendo o wrapper **ao lado do `disjuntor.py` executado**. `app/docs/MODO-CHAT-CODEX.md:6–13,24–27,60–67` · `bin/codex_pergunta.sh:89–90,109–118,533–536` · `bin/hooks.sh:73–83` · `bin/commit_msg.sh:13–24,33–41` · `bin/disjuntor.py:121,1370–1395`
+
+| Campo ou caminho | Escritor e leitores |
+|---|---|
+| **`RESPOSTA`, `.novo`, `.lock`, `.id`** | O chamador escolhe o terceiro argumento. O executor escreve `.novo.<pid>` e o wrapper promove o arquivo. Em rc 0 com resposta nova, o wrapper grava `.id` em pares `chave<TAB>valor` com `obra`, `papel`, `hash`, `pid`, `fim` e `sha`. A triagem recebe o caminho explicitamente, pode criar `.lock`, toma trava compartilhada, exige `verificador` e confere o SHA da resposta. Ela grava na própria raiz de estado e usa `obra` tal como veio do sidecar. `bin/codex_pergunta.sh:100–101,766–797,833–851,907–912` · `bin/disjuntor.py:861–891,902–926` |
+| **`.rc`, `.inventario`, `.recusa`** | O ramo construtor grava inventário e recusa e publica `<resposta>.rc` com `chamada=… rc=… fim=…` quando tem a trava da resposta. O disjuntor oferece a espera por `*.rc`, `rc_sem_colher` varre `logs/<obra>` e a prova real recolhe os três sidecars. O guia também grava `$D/r.rc` com outro formato, enquanto o wrapper para `$D/r.md` grava `$D/r.md.rc`. São dois sinais de fim que entram no mesmo glob. `bin/codex_pergunta.sh:623–625,789–790,853–877` · `bin/disjuntor.py:2145–2151` · `bin/rc_sem_colher.py:50–82` · `bin/tests/prova_codex_pergunta_real.sh:85–97` · `app/docs/MODO-CHAT-CODEX.md:24–31` |
+| **`LOGD`, trilhas e sinal de espera** | O chamador pode definir `CODEX_LOGD`. O wrapper escreve `chamadas.log` (`ini`/`fim` por obra, hash e PID), `limite.log`, JSONL e stderr, e abre as travas de slot. `codex_limite_estado` lê os nomes fixos em `logs/codex`; estado, painel do disjuntor e retenção usam essa localização. Um `LOGD` alternativo aceito fica fora dessas leituras por padrão. O Stop lê o caminho do JSONL no `ESPERANDO` e verifica PID e avanço do arquivo. Para `PAREI` de censo, procura o wrapper de sua própria raiz pelo processo, obra e papel. `bin/codex_pergunta.sh:144,612–625,725–743,787–791,833–847,885–890` · `bin/codex_limite_estado.py:20–27,49–68` · `bin/gerar_estado.py:275–278` · `bin/disjuntor.py:2646–2657,2746–2748` · `bin/retencao_disco.py:531` · `bin/hook_stop_fila1.py:693–712,779–819,863–885` |
+| **`FRONTEIRA-FINAL`, `final/`, `APROVA-DIFF`** | A definição está no wrapper. Ele executa o bloco contra os dois caminhos de saída. O disjuntor extrai o mesmo bloco e exige `(obra, True)` para a pasta composta do recibo. O guia manda o Opus final gravar a linha. `--digest-guardado` calcula o SHA, e o merge o recalcula sobre `HEAD` e a árvore recebida do hook. `APROVA_DIFF_RE` só é lida por `_aprovacoes_da_obra`. `_obra_lida` também serve aos leitores de prompt, linha do B3, `OBRA:` do merge e célula do backlog. O `CODEX_OBRA` do wrapper é outro contrato: na leitura basta estar preenchido e vai cru à trilha e ao sidecar. `app/docs/MODO-CHAT-CODEX.md:60–66` · `bin/codex_pergunta.sh:119–123,153–164,481,659–660,909–912` · `bin/disjuntor.py:612–648,1310,1347–1444,1988–2002,2979–2996` |
+
+Nos selos, `sonda` usa a raiz do wrapper executado. `pergunta` e `n_vagas` instalam o wrapper em raízes de teste e passam resposta sob os `logs/` correspondentes. `limite` resolve `T` pela raiz do próprio **selo**, embora aceite `CODEX_PERGUNTA_ALVO`; se o alvo estiver em outra raiz, resposta e `LOGD` ficam na raiz errada. **7–7e** usam o hook real com repositório Git e raiz de recibos separados. **7f** importa o disjuntor da cópia com o wrapper alterado ao lado. A prova manual de construtor usa resposta sob `R/logs`. A de leitura fica no temporário. O loop de `test_*.sh` é da **régua**. O `pre-push` chama selos específicos e lê `LABELS` da régua para a suite. `bin/tests/test_codex_sonda.sh:10–12,46–51` · `bin/tests/test_codex_pergunta.sh:79,143–154,672–676` · `bin/tests/test_codex_n_vagas.sh:35–40,198–202,494–496` · `bin/tests/test_codex_limite.sh:7–9,24–25` · `bin/tests/test_wrapper2_lista_fechada.sh:101–116,189–205` · `bin/tests/prova_codex_pergunta_real.sh:84–91,169–182` · `bin/regua.sh:138–145` · `bin/pre-push.sh:13–19,33–42,184–199`
+
+## FILA
+
+- **Leis abertas (3) e (5), conforme o recorte pedido.** O recibo segue na porta do commit com `MERGE_HEAD`. Apply e restart têm guardas próprias, e as dependências decisórias continuam carregadas à parte. A migration do mensageria também segue fora da abertura executável do construtor, que libera caminhos em `app/` e `bin/`. Sua inclusão na matriz original consta do relato fornecido **[nao verificado]**. `bin/commit_msg.sh:33–43` · `bin/deploy.sh:302–317,339–343` · `docker-compose.mensageria.yml:20` · `bin/disjuntor.py:197–200` · `bin/pre-push.sh:91–92` · `bin/codex_pergunta.sh:208–219,834–838` · `mensageria/nucleo/migrations/0001_initial.py:4–9`
+- **Derivação paralela e formatos.** O inventário classifica selo pelo texto da worktree **e** da base. `agente_nega` oferece ao mesmo juiz apenas o arquivo regular da sua raiz. Um selo novo ausente ali pode ser protegido pelo inventário quando aparece na cópia e ficar sem abertura de Opus se declarado sozinho. O guia também publica `r.rc` ao lado de `r.md.rc`, com formatos distintos. O BACKLOG ainda registra o falso vermelho anterior da sonda. `bin/codex_pergunta.sh:226–231,276–286` · `bin/disjuntor.py:2313–2328` · `app/docs/MODO-CHAT-CODEX.md:24–31` · `app/docs/BACKLOG.md:2504`
+
+## SEM ACHADO
+
+- **`_xwprep` preserva o alvo nos controles e mutantes.** Cada um recebe `M/bin`, deriva `RD` de `M/bin/..` e executa wrapper e disjuntor por esse mesmo `B`. A árvore de estado `A` e o Git fictício `$_tmp/vivo` têm funções separadas. Há uso de `$R/bin` no passe-base deliberado. Nos controles e mutantes, `$R/bin` fornece os arquivos a copiar, e a execução do alvo usa `M/bin`. O `cx12` verifica o sidecar preso e `b3cx_resposta_trava` verifica a espera, a triagem sob trava e a resposta velha sem novo `.id`. Resultados integrais desses casos **[nao verificado]**. `bin/tests/test_disjuntor.sh:1322–1336,1362–1371,1549–1567,1617–1655,1738`
+- **Segundo juiz, relógio, ordem de trava e `except`.** Uma função decide a geometria de `final/`, e um validador normaliza a identidade do recibo e do merge. O CLI lê o relógio na borda e o passa ao B3. A guarda nova antecede a vaga e a trava da resposta, e a triagem usa a mesma trava para ler o par. A leitura e compilação do bloco deixam erros subirem, e o hook recusa qualquer rc diferente de zero. A falha de append do `fim` ainda pode ficar silenciosa no wrapper, em trecho preexistente. Corridas efetivas, suite inteira verde, Opus final desta árvore e cumprimento do pré-requisito de pouso **[nao verificado]**. `bin/codex_pergunta.sh:153–182,500–502,619–631,766–795` · `bin/disjuntor.py:626–637,885–899,1326–1331,1370–1385,2985–2996` · `bin/commit_msg.sh:39–41` · `CLAUDE.md:447–457`
 
 ## 29/11 05:01 · sessao 21da500e177c · FERIADO-SEM-LIMITE-DO-SUPRIMIDO · leitura · origem=Code
 
@@ -1319,251 +1361,4 @@ Nos caminhos de **projeção** rastreados, nenhum manda a 09 guardada pelo ramo 
 | `except` que engole erro | **FILA preexistente.** `aplicar_09_he_intra` reduz falhas de medição a um contador e segue. Falha de gravação da reversão depois do apply vira mensagem, sem alterar o resultado do comando. `app/ponto/management/commands/aplicar_09_he_intra.py:104,121,157,182,188` |
 | Escrita na 09 | **SEM ACHADO de escrita monetária nova na 09 já guardada.** Recálculo, restauração e retrato têm veto. “Zero escrita na 09” seria mais amplo: O140 escreve `furo_apurado` e `lavrado_em`, e gerar TXT pode carimbar aprovação. No comparativo do `aplicar_09_corte_b`, segue **FILA**: o JSON traz deltas e vetos, sem um estado explícito de validade do comparativo. Execução em produção [nao verificado]. `app/ponto/services/fechamento.py:722,977,1507` · `app/ponto/services/dia_pago.py:485,704` · `app/folha/views.py:256,260` · `app/ponto/management/commands/aplicar_09_corte_b.py:234,376` |
 
-## 29/11 01:56 · sessao d3698349ae7a · FERIADO-SEM-LIMITE-DO-SUPRIMIDO · leitura · origem=Code
-
-`T` chama `montar_linhas_export`, a mesma função chamada por `regerar_txt_dominio` e pela tela `gerar_dominio_txt`. A sonda segue a entrada da tela, que passa os objetos do fechamento em modo de leitura e o veredito de `classificar_export`. O regerador usa a entrada padrão do montador, que consulta o gravado. Na 09 guardada, o recálculo em modo de leitura também devolve os fechamentos gravados das empresas abrangidas pela guarda. `app/folha/export.py:783`, `app/folha/export.py:804`, `app/folha/management/commands/regerar_txt_dominio.py:90`, `app/folha/views.py:215`, `app/folha/views.py:273`, `app/ponto/services/fechamento.py:659`
-
-`V` usa `competencia_entregue(..., registro=True)`, a mesma seleção do comparador de produção. `H` imprime o catálogo e o veredito por colaborador que alimentou a montagem. `feriado_emitivel` é uma condição interna desse classificador. Na cópia, a vigência a partir de 11/2026 faz `feriado_no_mensal` ser falso na 09, o que torna `feriado_emitivel` falso onde a condição é avaliada. `app/folha/export.py:681`, `app/folha/export.py:747`, `app/folha/export.py:807`, `app/folha/export.py:883`, `app/folha/export.py:1003`, `app/folha/export.py:1077`, `app/folha/export.py:385`, `app/folha/export.py:1123`
-
-Fixei o mesmo relógio nos dois lados em `2026-11-29 12:00 -03:00`, horário local usado no teste da 09 guardada. A execução na sombra, a compatibilidade com a árvore pai e os resultados da frota ficam [nao verificado]. `app/ponto/tests/test_feriado_um_juiz.py:63`, `app/config/settings/base.py:94`, `app/requirements.txt:43`
-
-### `sonda_txt.py`
-
-```python
-import json
-import logging
-import sys
-
-from django.db import connection, transaction
-from django_tenants.utils import schema_context
-from freezegun import freeze_time
-
-from colaboradores.models import Empresa
-from folha.export import (
-    _feriado_no_mensal,
-    classificar_export,
-    codigos_homologados,
-    competencia_entregue,
-    conteudo_do_txt,
-    hash_do_txt,
-    montar_linhas_export,
-    partes_da_linha,
-    validar_layout_dominio,
-)
-from ponto.services.fechamento import recalcular_fechamento_mes, universo_da_competencia
-
-MES, ANO = 9, 2026
-EMPRESAS = (2, 3, 4)
-INSTANTE = "2026-11-29T12:00:00-03:00"
-
-
-def out(tag, **campos):
-    print("J " + json.dumps(dict(tag=tag, **campos), sort_keys=True), flush=True)
-
-
-def emitir_txt(tag, emp, conteudo, linhas, **meta):
-    erros = validar_layout_dominio(linhas)
-    if erros:
-        raise ValueError(f"{tag} emp={emp}: layout invalido ({len(erros)}): {erros[0]}")
-
-    out(tag + "_HASH", emp=emp, estado="ok", sha256=hash_do_txt(conteudo),
-        n_linhas=len(linhas), **meta)
-    dono = None
-    for pos, linha in enumerate(linhas, 1):
-        parte = partes_da_linha(linha)
-        if parte is None:
-            raise ValueError(f"{tag} emp={emp} linha={pos}: registro desconhecido")
-        if parte["reg"] == "10":
-            dono = {"matricula": parte["matricula"], "rubrica": parte["rubrica"]}
-            out(tag, emp=emp, reg="10", valor=parte["valor"], **dono)
-        else:
-            if dono is None or dono["rubrica"] != "8792":
-                raise ValueError(f"{tag} emp={emp} linha={pos}: reg11 sem dono")
-            out(tag, emp=emp, reg="11", data=parte["data"], **dono)
-
-
-def medir_empresa(eid):
-    empresa = Empresa.objects.get(pk=eid)
-    ids = list(universo_da_competencia(MES, ANO, empresa_id=eid)
-               .order_by("pk").values_list("pk", flat=True))
-    fechamentos = list(recalcular_fechamento_mes(
-        MES, ANO, empresa_id=eid, somente_leitura=True, retornar_objeto=True,
-        propagar_falha=True,
-    ).values())
-    itens = classificar_export(empresa, MES, ANO, fechamentos=fechamentos)
-    linhas, entra_ids = montar_linhas_export(
-        empresa, MES, ANO, itens=itens, fechamentos=fechamentos,
-    )
-    out("universo", emp=eid, n=len(ids), ids=ids,
-        n_fechamentos=len(fechamentos), n_entra=len(entra_ids))
-    emitir_txt("T", eid, conteudo_do_txt(linhas), linhas)
-
-    vigente = competencia_entregue(eid, MES, ANO, registro=True)
-    if vigente is None:
-        out("V_HASH", emp=eid, estado="sem_vigente", sha256=None, n_linhas=0)
-    else:
-        meta = dict(export_id=vigente.pk, hash_gravado=vigente.hash_sha256,
-                    linhas_gravadas=vigente.total_linhas)
-        conteudo = vigente.conteudo
-        if not conteudo and (vigente.total_linhas or vigente.hash_sha256 != hash_do_txt("")):
-            out("V_HASH", emp=eid, estado="sem_conteudo", sha256=None, n_linhas=0, **meta)
-        else:
-            emitir_txt("V", eid, conteudo, conteudo.splitlines(), **meta)
-
-    out("H", emp=eid, tipo="empresa",
-        feriado_no_mensal=_feriado_no_mensal(MES, ANO, eid),
-        codigos_homologados=sorted(codigos_homologados(empresa)))
-    for item in sorted(itens, key=lambda item: item["colaborador_id"]):
-        out("H", emp=eid, tipo="classificacao", colab=item["colaborador_id"],
-            status=item["status"], motivo=item["motivo"],
-            codigos_nao_homologados=item.get("codigos_nao_homologados", []))
-
-
-def main():
-    with schema_context("juliani"), transaction.atomic(durable=True):
-        with connection.cursor() as cursor:
-            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-            cursor.execute(
-                "SELECT current_database(), current_schema(), "
-                "current_setting('transaction_read_only')"
-            )
-            if cursor.fetchone() != ("sombra", "juliani", "on"):
-                raise RuntimeError("A sonda exige banco sombra, schema juliani e READ ONLY")
-
-        nivel = logging.root.manager.disable
-        logging.disable(sys.maxsize)
-        try:
-            with freeze_time(INSTANTE):
-                out("rodada", mes=MES, ano=ANO, instante=INSTANTE)
-                for eid in EMPRESAS:
-                    medir_empresa(eid)
-        finally:
-            logging.disable(nivel)
-    out("fim")
-
-
-main()
-```
-
-### `diff_txt.py`
-
-Uso `python3 diff_txt.py pai.out cura.out`. A chave é a matrícula escrita no TXT, e o valor é o inteiro do registro `10`. O diff cancela ocorrências idênticas, pareia os valores restantes em ordem e usa `null` para ausência. A última linha conta as diferenças de registro `10` entre pai e cura. As datas do registro `11` também saem no diff, com contagem própria. O hash cobre o conteúdo inteiro, inclusive a ordem e os terminadores. `app/folha/export.py:224`, `app/folha/export.py:539`, `app/folha/export.py:556`, `app/folha/services/vigia_txt.py:120`, `app/folha/services/vigia_txt.py:187`
-
-```python
-import json
-import sys
-from collections import Counter, defaultdict
-from itertools import zip_longest
-
-EMPRESAS = (2, 3, 4)
-
-
-def ler(caminho):
-    universo, hashes = {}, {}
-    linhas = defaultdict(lambda: defaultdict(Counter))
-    rodada = None
-    fim = False
-    with open(caminho, encoding="utf-8") as arquivo:
-        for linha in arquivo:
-            if not linha.startswith("J "):
-                continue
-            d = json.loads(linha[2:])
-            tag = d["tag"]
-            if fim:
-                raise ValueError(f"{caminho}: registro apos fim")
-            if tag == "fim":
-                fim = True
-            elif tag == "rodada":
-                rodada = (d["mes"], d["ano"], d["instante"])
-            elif tag == "universo":
-                ids = frozenset(d["ids"])
-                if len(ids) != d["n"] or d["emp"] in universo:
-                    raise ValueError(f"{caminho}: universo invalido na emp={d['emp']}")
-                universo[d["emp"]] = ids
-            elif tag in ("T_HASH", "V_HASH"):
-                chave = (tag[0], d["emp"])
-                if chave in hashes:
-                    raise ValueError(f"{caminho}: hash duplicado {chave}")
-                hashes[chave] = d
-            elif tag in ("T", "V"):
-                reg = d["reg"]
-                campo = {"10": "valor", "11": "data"}[reg]
-                chave = (d["matricula"], d["rubrica"], reg)
-                linhas[tag, d["emp"]][chave][d[campo]] += 1
-
-    esperadas = {(tag, emp) for tag in ("T", "V") for emp in EMPRESAS}
-    if (not fim or rodada is None or rodada[:2] != (9, 2026)
-            or set(universo) != set(EMPRESAS) or set(hashes) != esperadas
-            or set(linhas) - esperadas):
-        raise ValueError(f"{caminho}: saida incompleta ou fora do escopo")
-    for chave, meta in hashes.items():
-        n = sum(sum(c.values()) for c in linhas[chave].values())
-        if n != meta["n_linhas"]:
-            raise ValueError(f"{caminho}: contagem inconsistente {chave}")
-    return rodada, universo, hashes, linhas
-
-
-def sim_nao(igual):
-    return "sim" if igual else "nao"
-
-
-def imprimir_diff(rotulo, emp, antes, depois):
-    contagem = Counter()
-    for chave in sorted(antes.keys() | depois.keys()):
-        matricula, rubrica, reg = chave
-        a = antes.get(chave, Counter())
-        b = depois.get(chave, Counter())
-        for velho, novo in zip_longest(sorted((a - b).elements()),
-                                       sorted((b - a).elements())):
-            tipo = "LINHA" if reg == "10" else "DATA"
-            print(rotulo, tipo, json.dumps([emp, matricula, rubrica, velho, novo]))
-            contagem[reg] += 1
-    return contagem
-
-
-def main(pai_out, cura_out):
-    rp, up, hp, lp = ler(pai_out)
-    rc, uc, hc, lc = ler(cura_out)
-    if rp != rc:
-        raise ValueError("Competencia ou instante diferente entre pai e cura")
-
-    print("UNIVERSO_IGUAL=" + sim_nao(up == uc))
-    total = Counter()
-    total_v = Counter()
-    comparaveis = 0
-    for emp in EMPRESAS:
-        print(f"emp={emp} UNIVERSO_IGUAL={sim_nao(up[emp] == uc[emp])} "
-              f"n_pai={len(up[emp])} n_cura={len(uc[emp])}")
-
-        t = ("T", emp)
-        v = ("V", emp)
-        hash_pai, hash_cura = hp[t]["sha256"], hc[t]["sha256"]
-        print(f"emp={emp} PAI_CURA HASH_IGUAL={sim_nao(hash_pai == hash_cura)} "
-              f"pai={hash_pai} cura={hash_cura}")
-        total.update(imprimir_diff("PAI_CURA", emp, lp[t], lc[t]))
-
-        vp, vc = hp[v], hc[v]
-        if vp["estado"] == vc["estado"] == "ok":
-            print(f"emp={emp} VIGENTE_PAI_CURA HASH_IGUAL="
-                  f"{sim_nao(vp['sha256'] == vc['sha256'])}")
-        if vc["estado"] != "ok":
-            print(f"emp={emp} VIGENTE_CURA HASH_IGUAL=incomparavel estado={vc['estado']}")
-            continue
-
-        comparaveis += 1
-        hash_v = vc["sha256"]
-        print(f"emp={emp} VIGENTE_CURA HASH_IGUAL={sim_nao(hash_v == hash_cura)} "
-              f"vigente={hash_v} cura={hash_cura} hash_gravado={vc['hash_gravado']}")
-        total_v.update(imprimir_diff("VIGENTE_CURA", emp, lc[v], lc[t]))
-
-    print(f"DIFF_LINHAS_VIGENTE_CURA={total_v['10']} "
-          f"DIFF_DATAS_VIGENTE_CURA={total_v['11']} EMPRESAS_COMPARAVEIS={comparaveis}")
-    print(f"DIFF_DATAS={total['11']}")
-    print(f"DIFF_LINHAS={total['10']}")
-
-
-if __name__ == "__main__":
-    main(*sys.argv[1:])
-```
-
-_9078 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9079 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

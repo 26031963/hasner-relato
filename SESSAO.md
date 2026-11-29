@@ -6,10 +6,21 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 29/11/2026 06:30:12.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (25.0 MB). Acoes na janela: **801**.
+**Medido em 29/11/2026 06:37:11.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (25.2 MB). Acoes na janela: **812**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 06:37:00 | Bash | Linha ARQUIVOS do brief | `cd /home/ronald/saas-hasner; grep -h '^ARQUIVOS' logs/CODEX-FAZ-TUDO-WRAPPER-2/c1/brief.md \| cut -c1-600` |
+| 06:36:54 | Bash | Conferir amostra do ver3 (contador) | `cd /home/ronald/wt-wrapper2-005159; grep -n 'exec -' bin/codex_pergunta.sh \| head; sed -n 90,98p bin/tests/test_codex_sonda.sh` |
+| 06:36:48 | Bash | BLOQUEIA e FILA do ver3 | `cd /home/ronald/saas-hasner; sed -n 5,35p logs/CODEX-FAZ-TUDO-WRAPPER-2/c4/ver3/r.md \| cut -c1-420` |
+| 06:36:45 | Bash | Resumo do ver3 | `cd /home/ronald/saas-hasner; D=logs/CODEX-FAZ-TUDO-WRAPPER-2/c4/ver3; wc -l $D/r.md; grep -n -E 'BLOQUEIA\|FILA\|SEM ACHADO' $D/r.md \| head -20 \| cut -c1-300` |
+| 06:36:42 | Bash | Resultado do ver3 | `cd /home/ronald/saas-hasner; D=logs/CODEX-FAZ-TUDO-WRAPPER-2/c4/ver3; cat $D/r.rc; tail -1 $D/wrapper.out; tail -5 $D/wrapper.out \| cut -c1-300` |
+| 06:32:37 | Bash | Espera única pelo próximo rc | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]; date +%H:%M` |
+| 06:32:32 | Bash | Disparar verificador ver3 WRAPPER-2 | `cd /home/ronald/saas-hasner; O=CODEX-FAZ-TUDO-WRAPPER-2; W=/home/ronald/wt-wrapper2-005159; H=$(git -C $W rev-parse HEAD); D=logs/$O/c4/ver3; mkdir -p $D; git -C $W diff d2899eec3 $H > $D/diff.patch; wc -c $D/diff.patch cat > $D/q.md <<'EOF' OBRA: CODEX-FAZ-TUDO-WRAPPER-2 -- pre-verificador (CLAUDE.md 7b CODEX item 5a), voltas c3+c4 (diff d2899eec3..HEAD, ultimo anexo). O ver2 (c2/ver2/r.md, anexo ...` |
+| 06:32:16 | Bash | Modelo do ver2 e laudo c3 | `cd /home/ronald/saas-hasner; ls logs/CODEX-FAZ-TUDO-WRAPPER-2/c2/ver2/; cat logs/CODEX-FAZ-TUDO-WRAPPER-2/c2/ver2/lanca.sh 2>/dev/null; head -20 logs/CODEX-FAZ-TUDO-WRAPPER-2/c3/laudo.md \| cut -c1-250` |
+| 06:32:13 | Bash | Verificadores anteriores da WRAPPER-2 | `cd /home/ronald/saas-hasner; ls logs/CODEX-FAZ-TUDO-WRAPPER-2/c2 logs/CODEX-FAZ-TUDO-WRAPPER-2/c1 \| head -30; grep -n 'WRAPPER-2' app/docs/RELATO.md \| grep -i 'ver\b\\|ver1\\|ver2\\|verificador' \| tail -5 \| cut -c1-250` |
+| 06:32:09 | Bash | Estrutura de logs da WRAPPER-2 | `cd /home/ronald/saas-hasner; ls logs/CODEX-FAZ-TUDO-WRAPPER-2/c3/ \| head -30; ls logs/CODEX-FAZ-TUDO-WRAPPER-2/` |
+| 06:32:04 | Bash | Comparar pasta cópia x pai | `cd /home/ronald/saas-hasner; D=logs/CODEX-FAZ-TUDO-WRAPPER-2/c4; cat $D/pasta.rc; wc -l < $D/pasta.txt; diff <(awk '{print $1,$2}' $D/pasta_pai.txt \| sort) <(awk '{print $1,$2}' $D/pasta.txt \| sort)` |
 | 06:27:48 | Bash | Registrar e esperar | `cd /home/ronald/saas-hasner; python3 - <<'EOF' import time p='app/docs/RELATO.md'; t=open(p).read().split('\n') a=[i for i,l in enumerate(t) if l.startswith('- ') and 'E4D-CONTRATO-ROTA-B POUSADA NO AR: bd8973793' in l] h=time.strftime('%H:%M') t[a[-1]+1:a[-1]+1]=[f"- {h} colhido CODEX-FAZ-TUDO-WRAPPER-2 c4/pasta_pai.rc (06:27) rc=0 (do laco): pai d2899eec3 121 selos, 17 vermelhos (lista em c4/pas ...` |
 | 06:27:40 | Bash | Resultado da pasta do pai | `cd /home/ronald/saas-hasner; D=logs/CODEX-FAZ-TUDO-WRAPPER-2/c4; cat $D/pasta_pai.rc; wc -l < $D/pasta_pai.txt; grep -v ' rc=0 ' $D/pasta_pai.txt \| cut -c1-160; ls -la --time-style=+%H:%M $D/pasta_pai.rc \| awk '{print $6}'` |
 | 06:24:23 | Bash | Espera única pelo próximo rc | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]; date +%H:%M` |

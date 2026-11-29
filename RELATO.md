@@ -1,3 +1,5 @@
+PAREI: censo-CODEX-FAZ-TUDO-WRAPPER-2 | espera Codex
+
 PAREI: ! B3-FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11p PRONTA PARA POUSO (05:36) | espera Ronald (libera B3; o B3 foi rearmado pela reprovacao da c11o 01:40, a ERRO-BOBO do B3-FERIADO-C8-E-C7 foi consumida) -- c11p 6a5519ebd: opus final APROVA sem BLOQUEIA (c11p/opus/opus.md), inteira pista3 Ran 18504 OK oom=0 (c11p/inteira2), RED-CERTO 5/5 mutantes mortos (c11p/redcerto), DIFF 09 = 0 nas 3 empresas (c11p/sonda_g/diff_txtg.txt), DIFF frota m10 = c8 e m11 deltas = c8 (opus item 6). FILA do opus: itens 2-5, 8 e 9.
 lei: FERIADO-GUARDA-11 (05:36, opus final c11p item 1, conferido fechamento.py:37-43 so (9,2026)) -- competencia >= 11 com linha na GUARDA_COMPETENCIA: o TXT rele o gravado pelo ramo historico (export.py:1126-1127) e o 0200 sai como 0201 (caso (11, True, {'0201': 200}) em test_export_59a.py); hoje 0 atingidos. Pergunta: antes de qualquer 2a linha na guarda, a competencia >= 11 guardada le o feriado_classificado gravado ou o ramo historico?
 
@@ -11053,6 +11055,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 06:37:18 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:5d2bae821c (45 car., na trilha privada)
+
 **29/11 05:17:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0221c59967 (1418 car., na trilha privada)
 
 **29/11 04:54:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6974f5c959 (286 car., na trilha privada)
@@ -15932,6 +15936,10 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 06:03 E4D-CONTRATO-ROTA-B POUSADA NO AR: bd8973793 (revert de bf7b6deba; tree = merge a6b4feb71, git diff vazio) + bin/deploy.sh --sem-migrate rc 0 (janela_auth OK 06:02; tres cascas HUP, tres rotas, importerror_500=0) -- log logs/E4D-CONTRATO-ROTA-B/deploy_repouso.log. INCOMPLETO: smoke de clique do Ronald nas duas cascas (BUG 73); FILA (a)-(i) do opus final c11.
 - 06:27 colhido CODEX-FAZ-TUDO-WRAPPER-2 c4/pasta_pai.rc (06:27) rc=0 (do laco): pai d2899eec3 121 selos, 17 vermelhos (lista em c4/pasta_pai.txt; varios de ambiente do clone --shared: hook_pre_push AUSENTE, handoff/clear, hora_da_secao); veredito so pela comparacao com c4/pasta.txt quando a copia fechar.
 - 06:27 push do marco E4D lancado 06:03 (bin/push.sh em fundo, logs/E4D-CONTRATO-ROTA-B/push/r.rc no fim).
+- 06:32 colhido CODEX-FAZ-TUDO-WRAPPER-2 c4/pasta.rc (06:32) rc=0: copia 6fe2d2331 121 selos, 14 vermelhos TODOS tambem vermelhos no pai; 3 vermelho->verde (test_codex_sonda, test_commit_so_o_declarado, test_hook_mensagem_em_toda_copia); 0 vermelho novo (diff c4/pasta.txt x pasta_pai.txt).
+- 06:32 WRAPPER-2: Codex verificador c4/ver3 disparado (delta d2899eec3..6fe2d2331, c2/ver2 + laudos c3/c4 anexos). Pouso so depois do corte das leis (3)/(5) do topo.
+- 06:37 colhido CODEX-FAZ-TUDO-WRAPPER-2 c4/ver3/r.rc (06:36) rc=0: BLOQUEIA -- itens 1/4/6 do c2/ver2 parciais (2 fecha); fronteira valida argumento e nao destino (R/logs symlink); prova real de leitura com falso verde (mktemp fora de R/logs); contador da sonda conta LINHA. Conferido test_codex_sonda.sh:94 (grep -c por linha, '"$CX" exec' = 0): PROCEDENTE.
+- 06:37 WRAPPER-2 c5: opus construtor aberto (brief logs/CODEX-FAZ-TUDO-WRAPPER-2/c5_brief.md, censo herdado do c1; ARQUIVOS so bin/); entrega c5/laudo.md.
 - 21:20 PUXADA FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11f -> vaga Codex construtor: lote por pk crescente com veto so de ordem (supera o "1 por transacao" da c11e) + --aplicar com barrado > 0 sai com erro antes do commit | CODEX 5d: ja escalonado ao opus no c11c (laudo c11c/opus), REDs da sec.6 ao opus depois do verificador
 - 21:16 NOTA ORDEM-VIVA-2811-2120 aplicada: ponteiro ORDEM-VIVA-TOPO movido da 1825, RAIAS reescrita (E4D antes de RAMO2; INSTRUMENTO = WRAPPER, WRAPPER-2, ACORDA, CUSTO, CLAUDE-MD-ENXUTO, SESSAO-LE-SO-O-RESUMO, PISTA3-CHROMIUM-SAI; PISTA3-NA-ESTEIRA e INVENTARIO-GERADOR fora), linha SESSAO-LE-SO-O-RESUMO criada, verordem OK (BACKLOG:1936); aval em logs/AVAIS-1515/ordem_viva_2811_2120.txt; commit depois do push3
 - 21:09 DECIDIDO PELA LEI escala/tests/test_contract_sombra_celula_ausencia.py:29 (ALLOWLIST_LEITORES vazia ate a F4): col327 nao e teste, e codigo -- portas_retencao.py:34 le CelulaDia.ausencia_id (sombra) e volta a ler a cobertura | contestavel | DESPACHO FDS c8 -> Codex construtor, lancado quando c7t/job.rc chegar (nao editar arvore em medicao); FILA: regex do selo sombra cega a getattr (opus)
