@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 29/11/2026 03:57:38.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (20.6 MB). Acoes na janela: **647**.
+**Medido em 29/11/2026 04:04:33.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (20.6 MB). Acoes na janela: **650**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 04:04:00 | Bash | Espera única | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
+| 03:58:56 | Bash | RELATO e espera | `cd /home/ronald/saas-hasner; python3 - <<'EOF' import time t=time.strftime('%H:%M') p='app/docs/RELATO.md'; L=open(p).read().split('\n') j=[k for k,x in enumerate(L) if x.startswith('- ') and 'colhido E4D-CONTRATO-ROTA-B c11/mutante_mA/r.rc (03:56)' in x]; assert len(j)==1 L[j[0]+1:j[0]+1]=[f"- {t} colhido E4D-CONTRATO-ROTA-B c11/ver2/r.rc (03:58) rc=0: SEM ACHADO (garantias substituidas por mais  ...` |
+| 03:58:49 | Bash | Colher ver2 c11 | `cd /home/ronald/saas-hasner; V=logs/E4D-CONTRATO-ROTA-B/c11/ver2; cat $V/r.rc; tail -1 $V/wrapper.out \| cut -c1-80; tail -3 $V/r.md \| cut -c1-900` |
 | 03:56:42 | Bash | RELATO e espera | `cd /home/ronald/saas-hasner; python3 - <<'EOF' import time t=time.strftime('%H:%M') p='app/docs/RELATO.md'; L=open(p).read().split('\n') j=[k for k,x in enumerate(L) if x.startswith('- ') and 'colhido E4D-CONTRATO-ROTA-B c11/r.rc (03:55)' in x]; assert len(j)==1 L[j[0]+1:j[0]+1]=[f"- {t} colhido E4D-CONTRATO-ROTA-B c11/mutante_mA/r.rc (03:56) rc=1 = MUTANTE MORRE: job 1129035600_a96999aa FAILED (f ...` |
 | 03:56:36 | Bash | Veredito mutante mA | `cd /home/ronald/saas-hasner; E=logs/E4D-CONTRATO-ROTA-B/c11/mutante_mA; L=$E/suite.log; cat $E/r.rc; grep -E '^ROTA PISTA' $L\|tail -1; grep -E '^(OK\|FAILED)($\| \()' $L \| tail -1; grep '^Ran ' $L\|tail -1; grep -E '^(FAIL\|ERROR):' $L \| sed -E 's/ \(.*//' \| sort \| uniq -c; git worktree remove --force "$(cat $E/wt.txt)" && echo removida` |
 | 03:56:04 | Bash | RELATO e espera | `cd /home/ronald/saas-hasner; python3 - <<'EOF' import time t=time.strftime('%H:%M') p='app/docs/RELATO.md'; L=open(p).read().split('\n') j=[k for k,x in enumerate(L) if x.startswith('- ') and 'PUXADA E4D-CONTRATO-ROTA-B c11 -> Codex construtor' in x]; assert len(j)==1 L[j[0]+1:j[0]+1]=[f"- {t} colhido E4D-CONTRATO-ROTA-B c11/r.rc (03:55) rc=0 (OK): 2 testes +53/-20, selos renderizam o partial e o  ...` |
