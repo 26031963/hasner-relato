@@ -1,7 +1,342 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 04:54** · publicado em **29/11/2026 04:56** (UTC-3)
+> Ultima resposta processada: **29/11/2026 05:01** · publicado em **29/11/2026 05:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 05:01 · sessao 21da500e177c · FERIADO-SEM-LIMITE-DO-SUPRIMIDO · leitura · origem=Code
+
+O item (A) fica demonstrado para cada empresa em que `G_IGUAL=sim` e o SHA-256 de `TG_PAI_CURA` é igual. A igualdade de `G` confere os IDs dos colaboradores, os IDs dos mensais e um SHA-256 dos demais campos gravados de cada mensal. `entra` registra o veredito da classificação. A montagem aplica `STATUS_NO_TXT`, e os registros `10` e `11` mostram o que foi emitido. Os totais contam diferenças de registros, com multiplicidade. Uma troca de valor ou data na mesma chave conta uma vez. Uma mudança só de ordem aparece no hash do bloco. `app/ponto/services/fechamento.py:659–677,1880–1886` `app/folha/export.py:539–567,780–838,857–882` `diff_txt.py:58–69`
+
+Validei os dois scripts em memória, com dados sintéticos e as funções de layout e hash da cópia. A execução no banco sombra, a árvore pai e os resultados reais de (A) ficam [nao verificado]. `app/folha/export.py:224–307,539–567`
+
+| Chamada ou contrato | Cura `6a5519eb` | Pai `6b0c2d19` |
+|---|---|---|
+| `competencia_entregue(..., registro=True)` | `app/folha/export.py:649–687`, `app/folha/models.py:192–226` | [nao verificado] |
+| `Empresa.objects.get`, `universo_da_competencia`, consulta e construção do `FechamentoMensal` destacado | `app/colaboradores/models.py:40`, `app/ponto/services/fechamento.py:444–507,615–620,659–677,1880–1886`, `app/ponto/models.py:398–485` | [nao verificado] |
+| `classificar_export` e `montar_linhas_export` com os mesmos objetos | `app/folha/export.py:783–838,857–882`, `app/folha/views.py:215–220,270–276` | [nao verificado] |
+| `_feriado_no_mensal`, corte de vigência e detecção de `empresas_com_competencia_guardada` | `app/folha/export.py:383–397,1123–1128`, `app/ponto/services/fechamento.py:1688–1700` | [nao verificado] |
+| `recalcular_fechamento_mes` para `T`, com propagação de erro | `app/ponto/services/fechamento.py:528–553,659–677,1397–1409`, `sonda_txt.py:54–71` | [nao verificado] |
+| `validar_layout_dominio`, `partes_da_linha`, `conteudo_do_txt` e `hash_do_txt` | `app/folha/export.py:224–307,539–567` | [nao verificado] |
+| `schema_context`, `transaction.atomic`, cursor e `freeze_time` | Envelope do anexo `sonda_txt.py:5–7,98–119` | Execução [nao verificado] |
+
+### `sonda_txtg.py`
+
+```python
+import json
+import logging
+import sys
+from datetime import datetime
+from decimal import Decimal
+from hashlib import sha256
+
+from django.db import connection, transaction
+from django_tenants.utils import schema_context
+from freezegun import freeze_time
+
+from colaboradores.models import Empresa
+from folha import export
+from ponto.models import FechamentoMensal
+from ponto.services import fechamento
+
+MES, ANO = 9, 2026
+EMPRESAS = (2, 3, 4)
+INSTANTE = "2026-11-29T12:00:00-03:00"
+
+
+def out(tag, **campos):
+    print("J " + json.dumps(dict(tag=tag, **campos), sort_keys=True), flush=True)
+
+
+def codificar_valor(valor):
+    if isinstance(valor, Decimal):
+        return str(valor)
+    if isinstance(valor, datetime):
+        return valor.isoformat(timespec="microseconds")
+    raise TypeError(f"Tipo de campo nao previsto: {type(valor).__name__}")
+
+
+def ler_g(eid):
+    ids = set(fechamento.universo_da_competencia(MES, ANO, empresa_id=eid)
+              .order_by().values_list("pk", flat=True))
+    gravados = FechamentoMensal.objects.filter(
+        mes=MES, ano=ANO, colaborador_id__in=ids,
+    ).select_related("colaborador")
+
+    g, foto = [], {}
+    for gravado in gravados:
+        cid = gravado.colaborador_id
+        if cid in foto:
+            raise ValueError(f"emp={eid}: mensal duplicado para colab_id={cid}")
+        valores = {
+            campo.attname: getattr(gravado, campo.attname)
+            for campo in gravado._meta.concrete_fields
+            if not campo.primary_key and campo.name != "colaborador"
+        }
+        g.append(FechamentoMensal(colaborador=gravado.colaborador, **valores))
+        serializado = json.dumps(valores, default=codificar_valor, sort_keys=True,
+                                 separators=(",", ":"))
+        codigo = (gravado.colaborador.codigo_dominio or "").strip()
+        foto[cid] = dict(mensal_id=gravado.pk, status=gravado.status,
+                         matricula=codigo.zfill(10) if codigo else None,
+                         sha256_valores=sha256(serializado.encode("utf-8")).hexdigest())
+    return g, foto
+
+
+def conferir_ramo_historico(eid):
+    seletor = getattr(export, "_feriado_no_mensal", None)
+    if seletor is not None:
+        novo_ramo = seletor(MES, ANO, eid)
+    else:
+        corte = getattr(export, "_FERIADO_CLASSIFICADO_NO_MENSAL", None)
+        novo_ramo = corte is not None and (ANO, MES) >= corte
+    if novo_ramo:
+        raise ValueError(f"TG emp={eid}: competencia fora do ramo historico")
+
+
+def emitir_txt(tag, eid, linhas, entra_ids):
+    erros = export.validar_layout_dominio(linhas)
+    if erros:
+        raise ValueError(f"{tag} emp={eid}: layout invalido ({len(erros)}): {erros[0]}")
+
+    conteudo = export.conteudo_do_txt(linhas)
+    out(tag + "_HASH", emp=eid, estado="ok", sha256=export.hash_do_txt(conteudo),
+        n_linhas=len(linhas), ids_entra=sorted(entra_ids))
+    dono = None
+    for pos, linha in enumerate(linhas, 1):
+        parte = export.partes_da_linha(linha)
+        if parte is None:
+            raise ValueError(f"{tag} emp={eid} linha={pos}: registro desconhecido")
+        if parte["reg"] == "10":
+            dono = dict(matricula=parte["matricula"], rubrica=parte["rubrica"])
+            out(tag, emp=eid, reg="10", linha=linha, valor=parte["valor"], **dono)
+        elif parte["reg"] == "11" and dono is not None and dono["rubrica"] == "8792":
+            out(tag, emp=eid, reg="11", linha=linha, data=parte["data"], **dono)
+        else:
+            raise ValueError(f"{tag} emp={eid} linha={pos}: registro sem dono ou invalido")
+
+
+def montar(empresa, mensais):
+    itens = export.classificar_export(empresa, MES, ANO, fechamentos=mensais)
+    linhas, entra_ids = export.montar_linhas_export(
+        empresa, MES, ANO, itens=itens, fechamentos=mensais,
+    )
+    return itens, linhas, entra_ids
+
+
+def medir_empresa(eid, tem_guarda):
+    vigente = export.competencia_entregue(eid, MES, ANO, registro=True)
+    if vigente is None:
+        out("empresa", emp=eid, vigente_id=None, n_g=0)
+        return
+
+    empresa = Empresa.objects.get(pk=eid)
+    conferir_ramo_historico(eid)
+    g, foto = ler_g(eid)
+    itens, linhas, entra_ids = montar(empresa, g)
+    ids_classificados = {item["colaborador_id"] for item in itens}
+    if len(ids_classificados) != len(itens) or ids_classificados != foto.keys():
+        raise ValueError(f"TG emp={eid}: classificacao nao cobre G uma vez por colab")
+
+    out("empresa", emp=eid, vigente_id=vigente.pk, n_g=len(g))
+    for cid, valores in sorted(foto.items()):
+        out("G", emp=eid, colab_id=cid, entra=cid in entra_ids, **valores)
+    emitir_txt("TG", eid, linhas, entra_ids)
+
+    if tem_guarda:
+        mensais = list(fechamento.recalcular_fechamento_mes(
+            MES, ANO, empresa_id=eid, somente_leitura=True, retornar_objeto=True,
+            propagar_falha=True,
+        ).values())
+        _, linhas_t, entra_t = montar(empresa, mensais)
+        emitir_txt("T", eid, linhas_t, entra_t)
+
+
+def main():
+    with schema_context("juliani"), transaction.atomic(durable=True):
+        with connection.cursor() as cursor:
+            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+            cursor.execute(
+                "SELECT current_database(), current_schema(), "
+                "current_setting('transaction_read_only')"
+            )
+            if cursor.fetchone() != ("sombra", "juliani", "on"):
+                raise RuntimeError("A sonda exige banco sombra, schema juliani e READ ONLY")
+
+        nivel = logging.root.manager.disable
+        logging.disable(sys.maxsize)
+        try:
+            with freeze_time(INSTANTE):
+                tem_guarda = callable(getattr(fechamento, "empresas_com_competencia_guardada", None))
+                out("rodada", mes=MES, ano=ANO, instante=INSTANTE, guarda=tem_guarda)
+                for eid in EMPRESAS:
+                    medir_empresa(eid, tem_guarda)
+        finally:
+            logging.disable(nivel)
+    out("fim")
+
+
+main()
+```
+
+### `diff_txtg.py`
+
+```python
+import json
+import sys
+from collections import Counter, defaultdict
+from hashlib import sha256
+from itertools import zip_longest
+
+EMPRESAS = (2, 3, 4)
+RODADA = (9, 2026, "2026-11-29T12:00:00-03:00")
+TAGS_HASH = {"TG_HASH": "TG", "T_HASH": "T"}
+REGISTROS = ("10", "11")
+NAO_VERIFICADO = "[nao verificado]"
+
+
+def guardar_unico(destino, chave, d, caminho):
+    if chave in destino:
+        raise ValueError(f"{caminho}: registro duplicado tag={d['tag']} chave={chave}")
+    destino[chave] = d
+
+
+def ler(caminho):
+    rodada, fim = None, False
+    empresas, hashes = {}, {}
+    g, linhas = defaultdict(dict), defaultdict(list)
+    with open(caminho, encoding="utf-8") as arquivo:
+        for linha in arquivo:
+            if not linha.startswith("J "):
+                continue
+            d = json.loads(linha[2:])
+            tag = d["tag"]
+            if fim:
+                raise ValueError(f"{caminho}: registro apos fim")
+            if tag == "fim":
+                fim = True
+                continue
+            if tag == "rodada":
+                if rodada is not None:
+                    raise ValueError(f"{caminho}: rodada duplicada")
+                rodada = (d["mes"], d["ano"], d["instante"], d["guarda"])
+                continue
+
+            emp = d["emp"]
+            if emp not in EMPRESAS:
+                raise ValueError(f"{caminho}: empresa fora do escopo {emp}")
+            if tag == "empresa":
+                guardar_unico(empresas, emp, d, caminho)
+            elif tag == "G":
+                guardar_unico(g[emp], d["colab_id"], d, caminho)
+            elif tag in TAGS_HASH:
+                guardar_unico(hashes, (TAGS_HASH[tag], emp), d, caminho)
+            elif tag in ("TG", "T") and d["reg"] in REGISTROS:
+                linhas[tag, emp].append(d)
+            else:
+                raise ValueError(f"{caminho}: registro invalido tag={tag} emp={emp}")
+
+    if (not fim or rodada is None or rodada[:3] != RODADA
+            or type(rodada[3]) is not bool or set(empresas) != set(EMPRESAS)):
+        raise ValueError(f"{caminho}: rodada incompleta ou fora do escopo")
+
+    vigentes = {emp for emp, meta in empresas.items() if meta["vigente_id"] is not None}
+    blocos = ("TG", "T") if rodada[3] else ("TG",)
+    esperados = {(tag, emp) for emp in vigentes for tag in blocos}
+    if set(hashes) != esperados or set(linhas) - esperados or set(g) - vigentes:
+        raise ValueError(f"{caminho}: blocos incompletos ou fora do escopo")
+
+    for emp, meta in empresas.items():
+        if meta["n_g"] != len(g[emp]):
+            raise ValueError(f"{caminho}: n_g inconsistente emp={emp}")
+    for (tag, emp), meta in hashes.items():
+        registros = linhas[tag, emp]
+        # Reconstrói os mesmos bytes a partir dos registros J, na ordem de emissão.
+        conteudo = "".join(d["linha"] + "\r\n" for d in registros)
+        if (meta["estado"] != "ok" or meta["n_linhas"] != len(registros)
+                or meta["sha256"] != sha256(conteudo.encode("utf-8")).hexdigest()):
+            raise ValueError(f"{caminho}: hash ou contagem invalida bloco={tag} emp={emp}")
+        ids_entra = meta["ids_entra"]
+        if len(ids_entra) != len(set(ids_entra)):
+            raise ValueError(f"{caminho}: ids_entra duplicados bloco={tag} emp={emp}")
+        if tag == "TG" and set(ids_entra) != {cid for cid, d in g[emp].items() if d["entra"]}:
+            raise ValueError(f"{caminho}: ids_entra de TG nao conferem com G emp={emp}")
+    return empresas, g, hashes, linhas
+
+
+def sim_nao(igual):
+    return "sim" if igual else "nao"
+
+
+def comparar_g(emp, pai, cura):
+    ids_pai = {cid: d["mensal_id"] for cid, d in pai.items()}
+    ids_cura = {cid: d["mensal_id"] for cid, d in cura.items()}
+    valores_pai = {cid: d["sha256_valores"] for cid, d in pai.items()}
+    valores_cura = {cid: d["sha256_valores"] for cid, d in cura.items()}
+    ids_iguais = ids_pai == ids_cura
+    valores_iguais = valores_pai == valores_cura
+    print(f"emp={emp} G_IGUAL={sim_nao(ids_iguais and valores_iguais)} "
+          f"G_IDS_IGUAIS={sim_nao(ids_iguais)} G_VALORES_IGUAIS={sim_nao(valores_iguais)} "
+          f"n_g_pai={len(pai)} n_g_cura={len(cura)}")
+
+
+def agrupar(registros):
+    grupos = defaultdict(Counter)
+    for d in registros:
+        chave = (d["matricula"], d["rubrica"], d["reg"])
+        grupos[chave][d["linha"]] += 1
+    return grupos
+
+
+def comparar_txt(rotulo, emp, hash_a, linhas_a, hash_b, linhas_b):
+    a, b = hash_a["sha256"], hash_b["sha256"]
+    print(f"emp={emp} {rotulo} HASH_IGUAL={sim_nao(a == b)} antes={a} depois={b}")
+    entra_a, entra_b = set(hash_a["ids_entra"]), set(hash_b["ids_entra"])
+    print(f"emp={emp} {rotulo} ENTRA", json.dumps({
+        "so_antes": sorted(entra_a - entra_b), "so_depois": sorted(entra_b - entra_a),
+    }))
+    grupos_a, grupos_b = agrupar(linhas_a), agrupar(linhas_b)
+    contagem = Counter()
+    for chave in sorted(grupos_a.keys() | grupos_b.keys()):
+        matricula, rubrica, reg = chave
+        antes = grupos_a.get(chave, Counter())
+        depois = grupos_b.get(chave, Counter())
+        removidas = sorted((antes - depois).elements())
+        adicionadas = sorted((depois - antes).elements())
+        for velha, nova in zip_longest(removidas, adicionadas):
+            print(rotulo, f"REG{reg}", json.dumps([emp, matricula, rubrica, velha, nova]))
+            contagem[reg] += 1
+    print(f"emp={emp} {rotulo} DIFF_10={contagem['10']} DIFF_11={contagem['11']}")
+    return sum(contagem.values())
+
+
+def main(pai_out="txtg_pai.out", cura_out="txtg_cura.out"):
+    ep, gp, hp, lp = ler(pai_out)
+    ec, gc, hc, lc = ler(cura_out)
+    diff_tg = diff_t = comparaveis_tg = comparaveis_t = 0
+    for emp in EMPRESAS:
+        tg, t = ("TG", emp), ("T", emp)
+        if tg in hp and tg in hc:
+            comparar_g(emp, gp[emp], gc[emp])
+            diff_tg += comparar_txt("TG_PAI_CURA", emp, hp[tg], lp[tg], hc[tg], lc[tg])
+            comparaveis_tg += 1
+        else:
+            print(f"emp={emp} G_IGUAL={NAO_VERIFICADO} TG_HASH_IGUAL={NAO_VERIFICADO} "
+                  f"vigente_pai={ep[emp]['vigente_id']} vigente_cura={ec[emp]['vigente_id']}")
+
+        if t in hc:
+            diff_t += comparar_txt("TCURA_TGCURA", emp, hc[t], lc[t], hc[tg], lc[tg])
+            comparaveis_t += 1
+
+    n = len(EMPRESAS)
+    print(f"EMPRESAS_COMPARAVEIS_TG_PAI_CURA={comparaveis_tg}/{n}")
+    print(f"EMPRESAS_COMPARAVEIS_TCURA_TGCURA={comparaveis_t}/{n}")
+    print(f"DIFF_TG_PAI_CURA={diff_tg}")
+    print(f"DIFF_TCURA_TGCURA={diff_t}")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])
+```
 
 ## 29/11 04:54 · sessao 6c1c842ba762 · FERIADO-SEM-LIMITE-DO-SUPRIMIDO · leitura · origem=Code
 
@@ -1231,55 +1566,4 @@ if __name__ == "__main__":
     main(*sys.argv[1:])
 ```
 
-## 29/11 01:53 · sessao 3f7f64ec5f8e · E4D-CONTRATO-ROTA-B · verificador · origem=Code
-
-**BLOQUEIA o c7.** O empate está curado na origem: GET e POST agora elegem a maior PK pelo mesmo juiz. Restam dois problemas no caminho novo: o detalhe aceita perguntas de uma disputa de outro colaborador se houver vínculo cruzado, e o POST pode reabrir uma disputa diferente da que o GET anunciou se a eleição mudar entre as requisições. `app/chamados/services/fio.py:148`, `app/chamados/services/fio.py:153`, `app/chamados/services/acoes_chamado.py:346`, `app/chamados/services/acoes_chamado.py:358`, `app/chamados/views.py:1413`, `app/chamados/services/acoes_disputa.py:112`.
-
-## 1. BLOQUEIA do c6/ver1 e mutantes do c7
-
-| Item | Veredito e mutante de 1–3 linhas |
-|---|---|
-| Empate no Reabrir | **SEM ACHADO no empate com os dados estáveis.** No GET, voltar à consulta própria com `.order_by('-aberta_em', 'pk').first()` força a menor PK. O rótulo e a confirmação passam a contar uma resposta, enquanto o POST grava dois atos na maior PK. O teste também exige a chamada ao juiz, portanto o `.first()` antigo sem desempate cai mesmo se o banco devolver a maior PK. `app/chamados/services/acoes_chamado.py:346`, `app/chamados/models.py:1969`, `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:48`, `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:59`, `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:71`. |
-| Disputa eleita pelo destino | **SEM ACHADO para o caso coberto.** Zerar `disputa_aberta` quando a eleita pertence a outro container derruba a asserção de formulário único. Trocar o predicado da lista por `if _viva(_p)` deixa a irmã aparecer e derruba `assertNotContains`, mesmo com a contagem correta. `app/chamados/services/acoes_chamado.py:346`, `app/chamados/services/acoes_chamado.py:358`, `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:40`, `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:79`. |
-| Detalhe histórico | **SEM ACHADO na lacuna de renderização apontada pelo c6.** Apagar `chamado.disputa_obj = disputa_aberta` faz a guarda histórica entrar e o filtro atual levantar `AttributeError`. Apagar a entrada do detalhe no loader também derruba o teste: o formulário do template atual está no corpo, e a asserção o procura no `<title>`. `app/chamados/services/acoes_chamado.py:347`, `app/chamados/templatetags/chamados_tags.py:242`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:41`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:167`, `app/templates/chamados/detalhe_local.html:315`. |
-| Regularizar e selo da eleição | **SEM ACHADO para a eleição e a recusa no POST.** Voltar à consulta própria que elege a menor PK derruba a chamada esperada ao juiz ou o argumento exigido pelo teste. Tirar `or disputa.chamado_id != chamado.pk` encaminha o furo ao serviço mockado, devolve `204` e derruba o redirect esperado. O teste mede encaminhamento e recusa. `app/chamados/views.py:475`, `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:96`, `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:106`. |
-| Exclusividade de `todas_validadas` | **FILA — mutante sobrevivente.** Tirar `eh_container and` faz o GET publicar `True` num furo cuja eleita tem perguntas, mas nenhuma viva ancorada ali. O RED do furo mantém uma viva no cartão. O RED do Regularizar só faz POST. Voltar o `{% elif disputa_aberta.chamado_id == chamado.pk %}` para `{% else %}` também passa pelas asserções novas e devolve o aviso indevido no furo. `app/chamados/services/acoes_chamado.py:402`, `app/templates/chamados/detalhe_local.html:308`, `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:79`, `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:96`. |
-
-## 2. Mudança de comportamento
-
-- **BLOQUEIA — vínculo cruzado.** A fixture existente mostra que o juiz aceita uma disputa de outro colaborador por destino e que o fio mantém a lista de perguntas desse cartão vazia. O detalhe c7 carrega as perguntas da eleita e filtra por âncora e vida, sem conferir o colaborador. Com uma pergunta viva nesse vínculo, o detalhe pode exibir a resposta alheia e oferecer Reabrir usando a permissão do chamado exibido. O POST de Reabrir também carece dessa guarda. O Validar inline já compara os dois colaboradores. Ocorrência em produção **[nao verificado]**. `app/chamados/tests/test_e4c_f5_82_render_le_o_juiz.py:159`, `app/chamados/services/acoes_chamado.py:351`, `app/templates/chamados/partials/_pergunta_card.html:33`, `app/chamados/views.py:1406`, `app/chamados/views_cobrar.py:166`.
-- **BLOQUEIA — alvo e contagem entre GET e POST.** O formulário envia o PK do chamado. Se outra disputa passar a ser eleita antes do POST, ou se mudarem as corrigíveis, o POST usa a eleição e a contagem novas. A conferência sob trava compara com a eleição feita **no próprio POST**. O RED de empate prova o caso estável. `app/templates/chamados/detalhe_local.html:318`, `app/templates/chamados/detalhe_local.html:322`, `app/chamados/views.py:1413`, `app/chamados/views.py:1442`, `app/chamados/services/acoes_disputa.py:112`, `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:52`.
-- **SEM ACHADO — recusa nova no furo sem disputa própria.** A consulta do c6 já recusava esse Regularizar, conforme o diff fornecido. Validar, Rejeitar e Corrigir continuam autorizando pelo PK da pergunta e por `chamado_que_lista`. A lista do furo agora segue essa âncora **dentro da eleita**. Um POST por pergunta pode continuar válido para outra disputa aberta que aponte ao mesmo furo. No container, o detalhe conserva a lista de todas as vivas da eleita, inclusive as destinadas a outro chamado. Os controles dessas perguntas já podiam receber `Pergunta invalida` quando acionados no container. `app/chamados/views.py:475`, `app/chamados/views.py:498`, `app/chamados/views.py:516`, `app/chamados/views.py:534`, `app/chamados/services/acoes_chamado.py:358`, `app/chamados/tests/test_validar_pergunta_listada.py:109`, `app/chamados/tests/test_validar_pergunta_listada.py:148`.
-- **FILA — controles no limite da mudança.** No empate em que o c6 escolhia a menor PK, o Regularizar pode passar de uma disputa quitada para uma com pergunta sem resposta, perder o botão no GET e receber a recusa do serviço no POST. No furo, o Reabrir depende de haver uma viva **no recorte do cartão**. Se a pergunta que ancora a eleição estiver morta e houver corrigíveis em outras âncoras da mesma disputa, o detalhe esconde o botão e o modal ainda pode exibi-lo. Incidência **[nao verificado]**. `app/chamados/models.py:1969`, `app/chamados/services/fio.py:148`, `app/chamados/services/fio.py:153`, `app/chamados/services/acoes_disputa.py:169`, `app/templates/chamados/detalhe_local.html:288`, `app/templates/chamados/detalhe_local.html:315`, `app/templates/chamados/partials/modal_fio.html:363`, `app/templates/chamados/partials/modal_fio.html:404`.
-
-## 3. Quem escreve e quem lê
-
-| Campo | Escritores, leitores e significado |
-|---|---|
-| `disputa_obj` | **FILA — diferença residual.** Duas atribuições em memória. O detalhe grava a aberta eleita ou `None`. O fio usa a mesma eleita quando existe e pode publicar a fechada histórica. Leem a guarda e o filtro do detalhe, a contagem do modal por PK, as cores e o pedido de correção do atendimento. Os leitores do fio distinguem aberta de fechada. `app/chamados/services/acoes_chamado.py:347`, `app/chamados/services/fio.py:352`, `app/chamados/services/fio.py:363`, `app/templates/chamados/detalhe_local.html:315`, `app/chamados/templatetags/chamados_tags.py:242`, `app/chamados/templatetags/chamados_tags.py:249`, `app/templates/chamados/partials/modal_fio.html:363`, `app/templates/chamados/fio_colaborador.html:164`, `app/templates/chamados/partials/_card_atendimento.html:200`. |
-| `disputa_aberta` | **SEM ACHADO no leitor atual.** O montador publica a eleita. O cabeçalho lê identidade, abertura e motivos. O ramo de aviso agora confere o container explicitamente. **FILA no histórico:** o `else` ainda exibe o aviso no furo quando `todas_validadas=False`. O `disputa_aberta` do espelho tem produtor próprio e significa bloqueio do colaborador. `app/chamados/services/acoes_chamado.py:421`, `app/templates/chamados/detalhe_local.html:270`, `app/templates/chamados/detalhe_local.html:308`, `app/chamados/tests/fixtures/rota_b_legacy/detalhe_local.html:334`, `app/ponto/views.py:142`, `app/ponto/views.py:223`, `app/templates/ponto/espelho.html:13`, `app/templates/ponto/espelho_bloqueado.html:26`. |
-| `perguntas_disputa` | **SEM ACHADO nos leitores antigos do contexto do detalhe.** O montador publica as vivas da eleita, recortadas por âncora no furo. O detalhe itera e usa a lista na guarda do Reabrir. S124 e o teste de resposta leem o cartão esperado. `chamado.perguntas_disputa` é outra projeção, produzida pelo fio por âncora e lida pelo modal, atendimento e proposta. A API também publica uma chave própria. `app/chamados/services/acoes_chamado.py:358`, `app/chamados/services/acoes_chamado.py:422`, `app/templates/chamados/detalhe_local.html:281`, `app/templates/chamados/detalhe_local.html:315`, `app/chamados/tests/test_s124_evidencia.py:38`, `app/chamados/tests/test_ui_resposta_diz_o_que_e.py:297`, `app/chamados/services/fio.py:319`, `app/chamados/services/fio.py:349`, `app/templates/chamados/partials/modal_fio.html:158`, `app/templates/chamados/partials/_card_atendimento.html:73`, `app/chamados/services/proposta_no_fio.py:75`, `app/api/views.py:1148`. |
-| `todas_validadas` | **FILA — o nome é mais forte que a condição.** O montador publica `True` para container com perguntas e nenhuma viva. O juiz de vida também retira pergunta de competência trancada. Os dois templates leem a flag para oferecer Regularizar. O fechamento efetivo usa `pode_fechar()`, que também exige ausência de resposta sem veredito. `app/chamados/services/acoes_chamado.py:402`, `app/chamados/services/acoes_chamado.py:423`, `app/chamados/juizes.py:1503`, `app/templates/chamados/detalhe_local.html:288`, `app/chamados/tests/fixtures/rota_b_legacy/detalhe_local.html:314`, `app/chamados/models.py:2038`, `app/chamados/services/materializacao.py:2164`. |
-
-## 4. Janela de deploy [nao verificado]
-
-**SEM ACHADO para Python atual + detalhe c2 no render de servidor.** O loader em memória tem precedência e troca o detalhe integral e os parciais. O teste chama o GET real e usa o filtro atual. As asserções conferem HTTP 200, rótulo e confirmação no `<title>` e resposta no cartão. A fixture local tem o hash de blob `40c33f667…` declarado no diff. `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:31`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:46`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:167`, `app/chamados/views.py:557`, `app/chamados/tests/fixtures/rota_b_legacy/detalhe_local.html:5`.
-
-**FILA para a matriz inteira.** O cenário `c2=False` substitui os dois parciais e deixa o detalhe atual. O caso c2 usa superusuário e verifica a fonte de `<title>` com `HTMLParser`. O template histórico guarda esse trecho apenas por disputa e perguntas, sem as guardas de gestor e área do template atual. Comportamento em navegador e troca real de workers **[nao verificado]**. `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:28`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:41`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:176`, `app/chamados/tests/_fixture_rota_b.py:52`, `app/chamados/tests/fixtures/rota_b_legacy/detalhe_local.html:6`, `app/templates/chamados/detalhe_local.html:270`, `app/templates/chamados/detalhe_local.html:315`.
-
-## 5. Classes de reprovação
-
-| Classe | Veredito |
-|---|---|
-| Segundo juiz | **SEM ACHADO na eleição do detalhe.** GET, Regularizar e Reabrir passam pelo mesmo seletor de abertas. `app/chamados/services/acoes_chamado.py:346`, `app/chamados/views.py:479`, `app/chamados/views.py:1413`, `app/chamados/services/fio.py:133`. |
-| Segundo escritor | **SEM ACHADO de escritor persistente novo.** O detalhe atribui contexto em memória. A reabertura e a regularização seguem para as portas existentes. `app/chamados/services/acoes_chamado.py:347`, `app/chamados/views.py:482`, `app/chamados/views.py:1448`, `app/chamados/services/disputa_emissao.py:1699`, `app/chamados/services/acoes_disputa.py:178`. |
-| Relógio fora da borda | **FILA herdada.** HTMX lê a data civil após o ato e os GETs a resolvem sob demanda. Virada de dia entre ato e render **[nao verificado]**. `app/chamados/views.py:408`, `app/chamados/views.py:937`, `app/chamados/services/acoes_chamado.py:426`, `app/chamados/juizes.py:2110`. |
-| Derivação paralela | **FILA herdada.** Fio e detalhe duplicam o rito de Regularizar. O modal usa `todas_respondidas` e pode oferecer a ação por destino. A restrição ao container vale na porta do detalhe. `app/chamados/services/fio.py:478`, `app/chamados/services/fio.py:800`, `app/chamados/services/acoes_disputa.py:156`, `app/templates/chamados/partials/modal_fio.html:389`, `app/chamados/views.py:480`. |
-| Selo e RED sem mordida | **FILA** para o mutante de `todas_validadas` e a falta de um caso com mudança entre requisições. A execução da suíte Django, dos REDs nos pais e a linha do selo no commit **[nao verificado]**. Compilei os cinco Python alterados e rodei sondas em memória dos ramos de eleição, âncora, atributo ausente e Regularizar. `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:48`, `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:79`, `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:96`, `CLAUDE.md:28`, `CLAUDE.md:62`. |
-| Ordem de trava | **SEM ACHADO de inversão nova.** Reabrir mantém Colaborador → Disputa → Chamado e relê sob trava. **FILA** para o Regularizar, cuja conferência da eleita fica fora das travas por pergunta do materializador. `app/chamados/services/acoes_disputa.py:112`, `app/chamados/models.py:2969`, `app/chamados/models.py:2979`, `app/chamados/models.py:2991`, `app/chamados/views.py:479`, `app/chamados/services/materializacao.py:2297`. |
-| Campo com dois significados | **FILA.** A aberta converge em `disputa_obj`. A fechada histórica continua possível no fio. `todas_validadas` descreve o recorte de vivas do container. `app/chamados/services/fio.py:352`, `app/chamados/services/fio.py:363`, `app/chamados/services/acoes_chamado.py:347`, `app/chamados/services/acoes_chamado.py:402`. |
-| `except` que engole erro e fallback | **FILA herdada.** O filtro de Reabrir propaga exceções. A classificação ainda converte exceção em ausência de alerta e frase. O juiz de vida tem ramo que registra e devolve `False`. A guarda de deploy pode ocultar o formulário. `app/chamados/templatetags/chamados_tags.py:197`, `app/chamados/templatetags/chamados_tags.py:242`, `app/chamados/juizes.py:1586`, `app/templates/chamados/detalhe_local.html:315`. |
-| Teste com relógio solto | **SEM ACHADO nos REDs novos.** As duas classes congelam o instante e a fixture fixa o fuso. `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:19`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:94`, `app/chamados/tests/_fixture_rota_b.py:17`, `app/chamados/tests/_fixture_rota_b.py:51`. |
-| N+1 novo | **FILA no GET do furo.** O seletor faz até duas consultas. A rota agora alcança o laço de evidência, que carrega o destino por pergunta e pode repetir a busca de batidas do mesmo dia. `chamado_que_lista` usa os IDs disponíveis. O custo em SQL e a escala em produção **[nao verificado]**. `app/chamados/services/fio.py:112`, `app/chamados/services/fio.py:148`, `app/chamados/services/acoes_chamado.py:352`, `app/chamados/services/acoes_chamado.py:367`, `app/chamados/services/acoes_chamado.py:391`. |
-
-_9077 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9078 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
