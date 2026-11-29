@@ -11089,6 +11089,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 19:21:06 disjuntor (NEGOU CHAVE)** -- agente a16d6b8c268e8b6d1 -- Bash -- alvo sha1:f493e78a0c (2809 car., na trilha privada)
+
 **29/11 19:12:40 disjuntor (NEGOU CHAVE)** -- agente a16d6b8c268e8b6d1 -- Bash -- alvo sha1:558f1d85a7 (321 car., na trilha privada)
 
 **29/11 18:54:48 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8877ea2547 (261 car., na trilha privada)
@@ -16591,3 +16593,12 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 19:07 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c15/recorte/r.rc (19:07) rc=0: pista job 1129190025_6c76be40, OK (skipped=10, expected failures=43), Ran 12950 (ponto chamados folha) -> ver1 c15 lancado (c15/ver1/)
 - 19:08 ver1 c15 da OS6 relancado: o 1o lanca levou anexo errado (glob *1630* pegou intervalo_pre_assinalado_contrato_2411_1630.txt); morto em 10 s pelo grupo do proprio lanca, sem resposta; anexo certo leis_do_fim_da_tarde_2911_1630.txt
 - 19:09 colhido RAMO2-HERANCA-VAO c7/diffcomp/r.rc (19:08) rc=0: comparador logs/sombra/herancadiff_compara_c7.py (MD5_C7, universo da virada, rc 1 se vazio; 0 except) -> c7/diff/compara_c7.log rc=0: comp 11 universo 610, COM virada 73 (ids iguais), comp 12 universo 576, COM virada 12; 0 colab com mudanca SEM e COM virada, FM intacto. PROVA sombra do aval HERANCA-MOTOR-C7 cumprida; falta ver1 c7, arvore do pouso, inteira, opus final
+- 19:16 aval ESPINHA-NA-VAGA-4-2911-1910 (logs/AVAIS-1515/espinha_na_vaga_4_2911_1910.txt): BACKLOG ORDEM-VIVA-2911-1910 (= 1700 inteira + N4 1o do opus + vaga 4 RAIA ESPINHA), 1700 SUPERADA, marcador ORDEM-VIVA-TOPO movido; verordem OK (test_hook_le_o_marcador, test_hook_estado_e_a_coluna, test_handoff_sessao rc 0; HANDOFF item EM CURSO = 1910)
+- 19:16 DECISAO: o "E4C-CLASSE-D" do aval = CLASSE-D-NA-FRENTE-DA-E4D (BACKLOG:2343, espinha, entra apos E4c F1); o dossie confere | contestavel
+- 19:16 DESPACHO ESPINHA-NA-VAGA-4: dossies CLASSE-D-NA-FRENTE-DA-E4D, E4C-F8, E4C-F1-B2b -> Codex leitura sem vaga (logs/<OBRA>/DOSSIE/); vaga 4 abre so com vagas_codex=4 (pouso N4)
+- 19:16 aval B3-SOLTA-E-CLEAR-2911-1915 (substitui o 1845; logs/AVAIS-1515/b3_solta_e_clear_2911_1915.txt): item (3) CLEAR mandado ao opus construtor da wt-b3solta-190334 (mesma copia); DESPACHO CUSTO-DE-COORDENACAO clear: rascunho (3) -> Codex leitura logs/CUSTO-DE-COORDENACAO/b3solta/clear/
+- 19:17 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c15/ver1/r.rc (19:14) rc=0: BLOQUEIA (c) relogio fora da borda (fio_vivo na impressao cartorio.py:1479 sem hoje/agora -- conferido na wt; E2 juizes.py:1505/1571, gate 1622, _gravar_estado models.py:256, S2 reconciliador.py:783) e (d) REDs sem os eventos da 2a lavra e sem o fecho ordinario (R6); (a)(e) FILA; (b)(f) SEM ACHADO; 0 except
+- 19:17 PUXADA FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c16 -> vaga Codex (slot 5, admitida): cura (c)+(d) sobre 6c76be40d, desenho da c15 fica; logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/c16/
+- 19:20 colhido CLASSE-D-NA-FRENTE-DA-E4D DOSSIE/r.rc (19:19) rc=0: E4C-CLASSE-D = CLASSE-D-NA-FRENTE-DA-E4D confirmado; fatia R1+LU2-07 JA POUSADA 24/11 (16630e80c, ancestral do HEAD -- conferido); mao dupla; padrao lampada; cruza PAR-PELO-TURNO em cadastro_realidade.py; 1 pergunta de escopo: fatia pousada = cumprida (vez a F8) ou residual (D1/D2/LU2-08)
+- 19:20 DECIDIDO PELA LEI-AKITA 8 (zero numero sem medicao na fonte): CLASSE-D segue 1a da espinha com o RESIDUAL medido -- antes do construtor, alcance_d de hoje por censo_alcance(agora=...) na sombra; alcance_d=0 -> CLASSE-D fecha e F8 pega a vaga 4; >0 -> construtor do residual com o dossie | contestavel; reversao: Ronald diz 'cumprida' e a F8 sobe
+- 19:21 colhido E4C-F1-B2b DOSSIE/r.rc (19:20) rc=0: F0 pousada, coletor_de_retidas (fio.py:1666) com 0 chamador de producao; MAO UNICA (cartorio.py); padrao Policy Enforcement Point; cruza OS6 (cartorio.py, reconciliador E2), DESLIGADO (chamados/models.py), RAZAO; 0 pergunta de lei para OS6(a)/CENSO-F0/F7; falta para abrir: tabela canonica por sitio, censo ampliado, X15 -> complemento de dossie quando a vaga 4 chegar a ela (3a da espinha)
