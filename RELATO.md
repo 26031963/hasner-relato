@@ -11050,6 +11050,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 04:54:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6974f5c959 (286 car., na trilha privada)
+
 **29/11 03:40 vigia da esteira** -- esteira em espera de janela: 8 fatias prontas, reabre 04:45.
 
 **29/11 03:38:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:28a9519cfd (598 car., na trilha privada)
@@ -15906,6 +15908,8 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 04:27 superado CODEX-FAZ-TUDO-WRAPPER-2 c3/fix_disjuntor.rc (04:27) intermediario do agente construtor opus; ele colhe
 - 04:34 superado CODEX-FAZ-TUDO-WRAPPER-2 c3/fix_disjuntor.rc (04:34) nova rodada intermediaria do construtor opus; ele colhe
 - 04:46 colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11p/diffsonda/diff4.rc (04:45) rc=0 banco dump20261129: m11 pai x cura = c8 salvo cartao_x_txt (0->2 x 6->8); m10 = c8; c11o = cura; TXT 09 PAI_CURA 168 linhas, VIGENTE_CURA 199, VIGENTE_PAI_CURA hash igual. NAO concluido '09 = 0': leitura ao Codex (c11p/leitura_diff, DESPACHO FERIADO leitura -> Codex).
+- 04:51 colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11p/leitura_diff/r.rc (04:50) rc=0: 1 SEM ACHADO (pai recalcula, cura le o gravado na guardada), 2 FILA (168/199 por rubrica, troca de fonte), 3 BLOQUEIA (DIFF 09 sobre a mesma fonte guardada sem medida: T0 emitido e nao comparado), 4 SEM ACHADO (690->577 = recorte da guarda, 99/12/2), 5 SEM ACHADO (m10/m11 = c8). Comparador T0 pedido ao Codex (c11p/leitura_diff2).
+- 04:55 colhido FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11p/leitura_diff2/r.rc (04:54) rc=0: T0 nao usa o recorte da guarda (consulta todos os mensais da emp); hashes ja vistos T0_pai=T0_cura e T_cura=T0_cura nas 3 emp NAO bastam para (A). Sonda G (mensais gravados do universo da guarda injetados nos dois lados) pedida ao Codex (c11p/sonda_g).
 - 21:20 PUXADA FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11f -> vaga Codex construtor: lote por pk crescente com veto so de ordem (supera o "1 por transacao" da c11e) + --aplicar com barrado > 0 sai com erro antes do commit | CODEX 5d: ja escalonado ao opus no c11c (laudo c11c/opus), REDs da sec.6 ao opus depois do verificador
 - 21:16 NOTA ORDEM-VIVA-2811-2120 aplicada: ponteiro ORDEM-VIVA-TOPO movido da 1825, RAIAS reescrita (E4D antes de RAMO2; INSTRUMENTO = WRAPPER, WRAPPER-2, ACORDA, CUSTO, CLAUDE-MD-ENXUTO, SESSAO-LE-SO-O-RESUMO, PISTA3-CHROMIUM-SAI; PISTA3-NA-ESTEIRA e INVENTARIO-GERADOR fora), linha SESSAO-LE-SO-O-RESUMO criada, verordem OK (BACKLOG:1936); aval em logs/AVAIS-1515/ordem_viva_2811_2120.txt; commit depois do push3
 - 21:09 DECIDIDO PELA LEI escala/tests/test_contract_sombra_celula_ausencia.py:29 (ALLOWLIST_LEITORES vazia ate a F4): col327 nao e teste, e codigo -- portas_retencao.py:34 le CelulaDia.ausencia_id (sombra) e volta a ler a cobertura | contestavel | DESPACHO FDS c8 -> Codex construtor, lancado quando c7t/job.rc chegar (nao editar arvore em medicao); FILA: regex do selo sombra cega a getattr (opus)

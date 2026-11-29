@@ -1,7 +1,226 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 03:58** · publicado em **29/11/2026 04:04** (UTC-3)
+> Ultima resposta processada: **29/11/2026 04:54** · publicado em **29/11/2026 04:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 04:54 · sessao 6c1c842ba762 · FERIADO-SEM-LIMITE-DO-SUPRIMIDO · leitura · origem=Code
+
+**O `T0` da cura usa um recorte diferente do da guarda.** A sonda chama `montar_linhas_export` sem injetar mensais. Na cópia, a classificação consulta todos os mensais gravados da empresa e da competência, e o montador consulta essa mesma base com o filtro `STATUS_NO_TXT`. A guarda parte dos IDs de `universo_da_competencia` das empresas com vigente e busca os mensais gravados desses IDs. A igualdade efetiva entre os conjuntos da rodada está [nao verificado]. No pai, a sonda faz a mesma chamada sem injeção. O recorte que o exportador do pai efetivamente consultou está [nao verificado]. `sonda_txt.py:54–71` `app/folha/export.py:780,807–816,877–882` `app/ponto/services/fechamento.py:615–620,659–677,1662–1668,1688–1700`
+
+**Para (A) medir a mesma fonte guardada**, fixe por empresa com vigente o conjunto de mensais gravados de 09/2026 cujos `colaborador_id` pertencem ao universo da guarda. Aplique esse mesmo conjunto, com os mesmos valores gravados, aos dois lados **antes** da classificação e da montagem pelo ramo histórico. Preserve todos os status na entrada da classificação e deixe `STATUS_NO_TXT` para o montador. O filtro é pelo ID do colaborador no mensal gravado. Uma interseção dos IDs que já entraram descartaria justamente as entradas e saídas que (A) precisa detectar. `app/ponto/services/fechamento.py:490–507,615–620,659–677` `app/folha/export.py:807–838,868–882,1123–1128`
+
+A saída existente permite comparar os `10`, os `11` e os SHA-256 dos blocos inteiros. Em `T`, os IDs que entram vêm de `H` com `status="entra"`. Em `T0`, há só `n_entra`. Em `V`, há as matrículas com registro quando o conteúdo é legível. Faltam a correspondência ID–matrícula e o conteúdo bruto para aplicar o recorte e calcular seu SHA-256 a partir desses `.out`. O aval de (A) sobre a fonte guardada e os totais da rodada ficam [nao verificado]. `sonda_txt.py:34–50,62–95` `app/folha/export.py:224–255,539–567,807–838`
+
+O comparador usa o `V` da cura como referência comum de (C) e mostra a igualdade dos hashes de `V` entre as duas saídas. Cada total final soma as diferenças de registros `10` e `11` nas empresas comparáveis. Uma troca de valor ou data conta uma vez, como no comparador original. `diff_txt.py:58–69,85–104` `sonda_txt.py:73–87`
+
+```python
+# diff_txt0.py
+import json
+import sys
+from collections import Counter, defaultdict
+from itertools import zip_longest
+
+EMPRESAS = (2, 3, 4)
+BLOCOS = ("T", "T0", "V")
+TAGS_HASH = {tag + "_HASH": tag for tag in BLOCOS}
+CAMPO_POR_REG = {"10": "valor", "11": "data"}
+NAO_VERIFICADO = "[nao verificado]"
+
+
+def ler(caminho):
+    universo, n_entra, hashes = {}, {}, {}
+    linhas = defaultdict(lambda: defaultdict(Counter))
+    ids_entram_t = defaultdict(set)
+    rodada = None
+    fim = False
+    with open(caminho, encoding="utf-8") as arquivo:
+        for linha in arquivo:
+            if not linha.startswith("J "):
+                continue
+            d = json.loads(linha[2:])
+            tag = d["tag"]
+            if fim:
+                raise ValueError(f"{caminho}: registro apos fim")
+            if tag == "fim":
+                fim = True
+            elif tag == "rodada":
+                if rodada is not None:
+                    raise ValueError(f"{caminho}: rodada duplicada")
+                rodada = (d["mes"], d["ano"], d["instante"])
+            elif tag == "universo":
+                emp = d["emp"]
+                ids = frozenset(d["ids"])
+                if len(ids) != d["n"] or emp in universo:
+                    raise ValueError(f"{caminho}: universo invalido na emp={emp}")
+                universo[emp] = ids
+                n_entra["T", emp] = d["n_entra"]
+            elif tag == "universo0":
+                chave = ("T0", d["emp"])
+                if chave in n_entra:
+                    raise ValueError(f"{caminho}: universo0 duplicado {chave}")
+                n_entra[chave] = d["n_entra"]
+            elif tag in TAGS_HASH:
+                chave = (TAGS_HASH[tag], d["emp"])
+                if chave in hashes:
+                    raise ValueError(f"{caminho}: hash duplicado {chave}")
+                hashes[chave] = d
+            elif tag in BLOCOS:
+                reg = d["reg"]
+                chave = (d["matricula"], d["rubrica"], reg)
+                linhas[tag, d["emp"]][chave][d[CAMPO_POR_REG[reg]]] += 1
+            elif tag == "H" and d["tipo"] == "classificacao" and d["status"] == "entra":
+                ids = ids_entram_t[d["emp"]]
+                if d["colab"] in ids:
+                    raise ValueError(f"{caminho}: ID entra duplicado na emp={d['emp']}")
+                ids.add(d["colab"])
+
+    esperadas = {(tag, emp) for tag in BLOCOS for emp in EMPRESAS}
+    esperadas_n_entra = {(tag, emp) for tag in ("T", "T0") for emp in EMPRESAS}
+    if (not fim or rodada is None or rodada[:2] != (9, 2026)
+            or set(universo) != set(EMPRESAS) or set(hashes) != esperadas
+            or set(n_entra) != esperadas_n_entra or set(linhas) - esperadas
+            or set(ids_entram_t) - set(EMPRESAS)):
+        raise ValueError(f"{caminho}: saida incompleta ou fora do escopo")
+
+    for chave, meta in hashes.items():
+        tag, emp = chave
+        registros = linhas[chave]
+        n = sum(sum(c.values()) for c in registros.values())
+        if n != meta["n_linhas"]:
+            raise ValueError(f"{caminho}: contagem de registros inconsistente {chave}")
+        if meta["estado"] == "ok":
+            if not meta["sha256"]:
+                raise ValueError(f"{caminho}: SHA-256 ausente {chave}")
+        elif tag != "V" or n or meta["sha256"] is not None:
+            raise ValueError(f"{caminho}: bloco em estado invalido {chave}")
+        if tag == "T" and len(ids_entram_t[emp]) != n_entra[chave]:
+            raise ValueError(f"{caminho}: contagem de IDs entra inconsistente {chave}")
+        meta["registros"] = registros
+        meta["n_entra"] = n_entra.get(chave, NAO_VERIFICADO)
+        meta["ids_entram"] = sorted(ids_entram_t[emp]) if tag == "T" else NAO_VERIFICADO
+    return rodada, universo, hashes
+
+
+def sim_nao(igual):
+    return "sim" if igual else "nao"
+
+
+def imprimir_diff(rotulo, emp, antes, depois):
+    contagem = Counter()
+    for chave in sorted(antes.keys() | depois.keys()):
+        matricula, rubrica, reg = chave
+        a = antes.get(chave, Counter())
+        b = depois.get(chave, Counter())
+        for velho, novo in zip_longest(sorted((a - b).elements()),
+                                       sorted((b - a).elements())):
+            tipo = "LINHA" if reg == "10" else "DATA"
+            print(rotulo, tipo, json.dumps([emp, matricula, rubrica, velho, novo]))
+            contagem[reg] += 1
+    return contagem
+
+
+def imprimir_hash(rotulo, emp, antes, depois):
+    comparavel = antes["estado"] == depois["estado"] == "ok"
+    a, b = antes["sha256"], depois["sha256"]
+    igual = sim_nao(a == b) if comparavel else "incomparavel"
+    print(f"emp={emp} {rotulo} HASH_IGUAL={igual} sha256_antes={a} sha256_depois={b} "
+          f"estado_antes={antes['estado']} estado_depois={depois['estado']}")
+    return comparavel
+
+
+def comparar(rotulo, emp, antes, depois):
+    print(f"emp={emp} {rotulo} ENTRA", json.dumps({
+        lado: {"n_entra": bloco["n_entra"], "ids": bloco["ids_entram"]}
+        for lado, bloco in (("antes", antes), ("depois", depois))
+    }))
+    if not imprimir_hash(rotulo, emp, antes, depois):
+        print(f"emp={emp} {rotulo} REGISTROS=incomparavel")
+        return None
+
+    a, b = antes["registros"], depois["registros"]
+    ma = {mat for mat, _, reg in a if reg == "10"}
+    mb = {mat for mat, _, reg in b if reg == "10"}
+    print(f"emp={emp} {rotulo} MATRICULAS_COM_REG10", json.dumps({
+        "n_antes": len(ma), "n_depois": len(mb),
+        "so_antes": sorted(ma - mb), "so_depois": sorted(mb - ma),
+    }))
+    contagem = imprimir_diff(rotulo, emp, a, b)
+    print(f"emp={emp} {rotulo} DIFF_10={contagem['10']} DIFF_11={contagem['11']}")
+    return contagem
+
+
+def main(pai_out="txt_pai.out", cura_out="txt_cura.out"):
+    rp, up, pai = ler(pai_out)
+    rc, uc, cura = ler(cura_out)
+    if rp != rc:
+        raise ValueError("Competencia ou instante diferente entre pai e cura")
+
+    totais = defaultdict(Counter)
+    comparaveis = Counter()
+    rotulos = ("T0_PAI_CURA", "TCURA_T0CURA", "T0PAI_V", "T0CURA_V")
+    for emp in EMPRESAS:
+        print(f"emp={emp} UNIVERSO_IGUAL={sim_nao(up[emp] == uc[emp])} "
+              f"n_pai={len(up[emp])} n_cura={len(uc[emp])}")
+        t0_pai, t0_cura = pai["T0", emp], cura["T0", emp]
+        v = cura["V", emp]
+        imprimir_hash("V_PAI_CURA", emp, pai["V", emp], v)
+        pares = ((t0_pai, t0_cura), (cura["T", emp], t0_cura), (t0_pai, v), (t0_cura, v))
+        for rotulo, (antes, depois) in zip(rotulos, pares):
+            contagem = comparar(rotulo, emp, antes, depois)
+            if contagem is not None:
+                totais[rotulo].update(contagem)
+                comparaveis[rotulo] += 1
+
+    for rotulo in rotulos:
+        total = totais[rotulo]
+        print(f"{rotulo} DIFF_10={total['10']} DIFF_11={total['11']} "
+              f"EMPRESAS_COMPARAVEIS={comparaveis[rotulo]}/{len(EMPRESAS)}")
+    print(f"DIFF_T0_PAI_CURA={sum(totais['T0_PAI_CURA'].values())}")
+    print(f"DIFF_TCURA_T0CURA={sum(totais['TCURA_T0CURA'].values())}")
+    print(f"DIFF_T0CURA_V={sum(totais['T0CURA_V'].values())}")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])
+```
+
+## 29/11 04:50 · sessao d9b81b77a2f7 · FERIADO-SEM-LIMITE-DO-SUPRIMIDO · leitura · origem=Code
+
+### 1. SEM ACHADO — Fonte do TXT da 09
+
+- **Pai (`T`).** A sonda chama `recalcular_fechamento_mes(somente_leitura=True, retornar_objeto=True)` e injeta o retorno na classificação e na montagem. Os anexos são compatíveis com recálculo em memória no pai. O ramo exato de `6b0c2d19` está [nao verificado]. Na cópia da cura, o caminho que calcula fora da guarda também pode usar o mensal gravado como base do objeto antes de preencher os campos apurados. `sonda_txt.py:54–68` `m9_pai_cura_head.txt:1–9` `app/ponto/services/fechamento.py:1045–1048,1069–1075,1231–1237`
+- **Cura (`T`).** A mesma chamada, para a 09 das empresas com exportação vigente, devolve cópias destacadas dos `FechamentoMensal` gravados. A guarda roda sobre os IDs do universo, devolve os mensais existentes e tira esses colaboradores da apuração. A montagem recebe essa lista e aplica o ramo histórico do 59-A. `difftxt_pai_cura.txt:147,401,457` `app/ponto/services/fechamento.py:37–51,659–677,1688–1700,1880–1886` `app/folha/export.py:388–397,807–824,1123–1128`
+- **Quem grava e quem lê.** `recalcular_fechamento_mes` grava os números do mensal no modo de escrita e veta a escrita nas empresas guardadas. `classificar_export` e `montar_linhas_export` leem a lista injetada ou consultam o mensal diretamente, como em `T0`. A geração pela tela usa a lista da leitura e grava o arquivo em `ExportacaoDominio.registrar`. `V` lê o `conteudo` desse registro vigente. O histórico também serve esse conteúdo no download. `app/ponto/services/fechamento.py:971–979,1231–1245,1261–1291` `app/folha/export.py:811–816,877–882` `app/folha/views.py:215–220,273–276,303–308,575–589` `app/folha/models.py:174–187` `sonda_txt.py:69–87`
+
+### 2. FILA — Origem das diferenças por rubrica
+
+A contagem abaixo usa os registros `10` impressos no anexo. O comparador agrupa por empresa, matrícula, rubrica e tipo de registro. Uma troca de valor pode ocupar uma única linha do DIFF. As datas do registro `11` têm contagem própria. `diff_txt.py:31–40,58–69` `difftxt_pai_cura.txt:1–469` `app/folha/export.py:224–255`
+
+| Rubrica | PAI_CURA | VIGENTE_CURA | Fonte na montagem |
+|---|---:|---:|---|
+| `0025` | 43 | 36 | Adicional noturno de `horas_noturnas`. O subconjunto de HE100 noturna é outro campo. `app/folha/export.py:441–461` |
+| `0243` | 16 | 80 | Intrajornada indenizada de `horas_intra_indenizada`. `app/folha/export.py:462` `app/folha/tests/test_sm1_monster_export.py:72–83` |
+| `8069` | 85 | 32 | Atraso mais saída antecipada. Um total zero deixa de emitir linha. `app/folha/export.py:400–416,463–466,824–831` |
+| `8792` | 0 | 20, mais 86 datas | Ausências aprovadas que descontam, recortadas à janela. O registro `10` traz a quantidade e os `11` trazem as datas. `app/folha/export.py:71–92,169–185,215–220,832–836` |
+| `0200` | 24 | 28 | Pode receber HE100 de feriado, sujeita ao 59-A histórico, e folga trabalhada conforme o mapa da empresa. `app/folha/export.py:437–460,824–831,1087–1094` |
+| `0150` e `0270` | 0 | 3 | Uma inclusão `0150` e duas saídas `0270`. Na empresa 4, as duas saídas têm valores iguais às inclusões `0243` nas mesmas matrículas, padrão compatível com troca de vínculo de rubrica. O cadastro histórico que produziu o vigente está [nao verificado]. `difftxt_pai_cura.txt:149–377,459–462` `app/folha/export.py:1087–1094` `app/folha/tests/test_sm1_monster_export.py:72–83` |
+| **Total** | **168, zero datas** | **199, mais 86 datas** | `difftxt_pai_cura.txt:467–469` |
+
+Na cura, a execução do motor sobre os mensais guardados contribui **zero por construção**. A retirada do suprimido atua na HE100 da dobra quando o motor roda. As 168 diferenças atravessam a troca de fonte, inclusive as 24 da `0200`, que incluem 23 entradas e uma redução. A parcela isolada da obra nessas 168 linhas está [nao verificado]. As 199 linhas e 86 datas comparam a foto entregue com a montagem atual, que consulta também ausências, cadastro e rubricas. O motivo de cada entrada ou saída do vigente está [nao verificado]. `app/ponto/services/fechamento.py:659–676` `app/ponto/motor_calculo_v2.py:753–765,1942–1947` `app/folha/export.py:807–836,1071–1094` `difftxt_pai_cura.txt:1–469`
+
+### 3. BLOQUEIA — O DIFF exigido para a 09 segue sem medida
+
+O anexo mede `T_pai × T_cura` com a troca de fonte e `V × T_cura` com a foto entregue. Ele confirma igualdade dos hashes de `V` nas três empresas. A sonda também emite `T0`, mas o comparador só lê `T` e `V`. Portanto, o **DIFF da montagem sobre a mesma fonte guardada** está [nao verificado]. A prova no código cobre a leitura do mensal guardado e o ramo histórico. `aval_comp09.txt:1` `sonda_txt.py:58–87` `diff_txt.py:31–45` `difftxt_pai_cura.txt:147,401,457` `app/ponto/tests/test_feriado_um_juiz.py:64–91` `app/folha/tests/test_export_59a.py:99–134`
+
+**Sonda que mede o aval.** Nas duas árvores, usar o mesmo dump, o mesmo instante e transação `READ ONLY`. Confirmar as empresas guardadas pelo juiz de vigência e montar dos dois lados com o **mesmo conjunto de mensais gravados no universo da guarda**, passando-o à classificação e ao montador histórico. Comparar os IDs que entram, os registros `10` e `11` e o hash do conteúdo. `T0_pai × T0_cura` mede a consulta direta ao gravado e serve como controle. Ele só representa o caminho guardado se o conjunto de mensais coincidir com o recorte da guarda. `sonda_txt.py:69–71,98–115` `app/ponto/services/fechamento.py:615–620,659–677,1688–1700` `app/folha/export.py:681–687,807–836,1123–1128`
+
+### 4. SEM ACHADO — O 690 → 577 é do retorno mensal
+
+O `m9` registra 113 chaves mensais a menos, distribuídas em **99 na empresa 2, 12 na 3 e 2 na 4**. O código começa no universo cadastral e, para empresa guardada, só insere no retorno quem tem mensal gravado. A sonda de TXT, por sua vez, conta os IDs de `universo_da_competencia` antes dessa seleção e mostra **538 + 130 + 22 = 690** em ambos os lados da sua rodada. A queda do `m9` é explicada pelo recorte do retorno da guarda. A conferência dos 113 IDs contra as linhas gravadas do dump do `m9` está [nao verificado]. `m9_pai_cura_head.txt:1–9` `difftxt_pai_cura.txt:1–2,378,451` `sonda_txt.py:56–67` `app/ponto/services/fechamento.py:490–507,659–677,1430–1433`
+
+### 5. SEM ACHADO — Mesmo delta de frota da c8 em m10/m11
+
+Os anexos coincidem no universo, nos deltas mensais e por colaborador, nos dias G, nos blocos P e no vigia de minuto em duas rubricas. Em m11, `cartao_x_txt` sobe **+2 nas duas rodadas**, de `6 → 8` na c8 e de `0 → 2` na c11p. O código conta colaboradores divergentes em toda a competência, comparando o resumo do cartão com valores do mensal gravado. `medir()` repete esse total para cada empresa, copia-o em `falhas_da_competencia` e soma-o às falhas próprias. Isso explica as outras linhas de contadores que acompanham o deslocamento de seis. Os seis já aparecem no pai da rodada c8. Quais colaboradores, rubricas ou dados de entrada explicam esse patamar estão [nao verificado]. O anexo sustenta a igualdade do **delta** pedido pelo B3 nesses dois meses. `aval_b3.txt:1` `diff_m10.txt:1–43` `difffrota_m10_pai_cura.txt:1–43` `diff_m11.txt:1–104` `difffrota_m11_pai_cura.txt:1–104` `app/relatorios/management/commands/cartao_x_txt_divergentes.py:51–75` `app/relatorios/cartao_pela_celula.py:250–278` `app/folha/porta_export.py:679–685,777–779`
 
 ## 29/11 03:58 · sessao 8bca111d244d · E4D-CONTRATO-ROTA-B · verificador · origem=Code
 
@@ -1063,74 +1282,4 @@ if __name__ == "__main__":
 | Teste com relógio solto | **SEM ACHADO nos REDs novos.** As duas classes congelam o instante e a fixture fixa o fuso. `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:19`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:94`, `app/chamados/tests/_fixture_rota_b.py:17`, `app/chamados/tests/_fixture_rota_b.py:51`. |
 | N+1 novo | **FILA no GET do furo.** O seletor faz até duas consultas. A rota agora alcança o laço de evidência, que carrega o destino por pergunta e pode repetir a busca de batidas do mesmo dia. `chamado_que_lista` usa os IDs disponíveis. O custo em SQL e a escala em produção **[nao verificado]**. `app/chamados/services/fio.py:112`, `app/chamados/services/fio.py:148`, `app/chamados/services/acoes_chamado.py:352`, `app/chamados/services/acoes_chamado.py:367`, `app/chamados/services/acoes_chamado.py:391`. |
 
-## 29/11 01:50 · sessao 5bc295f4e37d · FERIADO-SEM-LIMITE-DO-SUPRIMIDO · construtor · origem=Code
-
-A c11p faz a 09 guardada ler o mensal gravado e emitir pelo ramo histórico do 59-A. No 12x36 sem cláusula de dobra, esse ramo suprime a HE100 de feriado e preserva a HE100 comum. A 11 sem guarda usa a classificação mensal. A decisão consulta `empresas_com_competencia_guardada` antes do corte mensal existente. (`ponto/services/fechamento.py:659`, `folha/export.py:388`, `folha/export.py:437`, `folha/export.py:1123`)
-
-| Item | Cura | Teste | Mutante e motivo do RED | [nao verificado]
-|---|---|---|---|
-| 1–2. TXT e homologação | Guarda seleciona o ramo histórico. (`folha/export.py:1123`) | Corrigido o caso `(9, True, False, False, 0)`. O novo teste usa a mesma empresa e o mesmo colaborador na 09 guardada e na 11 aberta. Inclui uma 11 guardada sintética para testar a precedência da guarda. (`folha/tests/test_export_59a.py:77`, `folha/tests/test_export_59a.py:99`) | Repor o corte antes da guarda e `return bool(empresa_id and empresas_com_competencia_guardada(...))` no fim. Reaparece a rubrica de feriado `0200`, com valor bruto `2000`, na 09. (`ponto/tests/feriado_um_juiz_mutantes.py:92`) |
-| 1. `feriado_emitivel` | A mesma decisão alimenta a retenção por `cadastro_zero`. (`folha/export.py:885`, `folha/export.py:1003`) | A 09 guardada com jornada zerada, batidas e sem previsto deve ficar `fora`, com motivo `cadastro_zero`. (`ponto/tests/test_feriado_um_juiz.py:702`) | O mutante do TXT torna `feriado_emitivel` verdadeiro e troca o veredito para `entra`. (`ponto/tests/feriado_um_juiz_mutantes.py:92`) |
-| 3. Fila 2 | A porta informa o motivo via `retornar_motivo=True`. `aplicar_09_he_intra` imprime cada recusa e conta somente atualizações efetivas. O retorno padrão da porta continua sendo a lista de campos. (`ponto/services/fechamento.py:1480`, `ponto/services/fechamento.py:1504`, `ponto/services/fechamento.py:1518`, `ponto/management/commands/aplicar_09_he_intra.py:147`) | Ensaio simulado exige 0 restaurações na 09 e 1 na 10, além dos motivos por colaborador. (`ponto/tests/test_feriado_um_juiz.py:13`) | Trocar `if escritos:` por `if True:` infla a contagem. Apagar as duas linhas do veto permite 2 atualizações simuladas na 09. Trocar `'linha_da_guarda'` por `None` apaga o motivo. (`ponto/tests/feriado_um_juiz_mutantes.py:207`) |
-| 4. Fila 5 | O teste cobre a leitura já existente do gravado. (`ponto/services/fechamento.py:659`) | A 09 guardada devolve as 7,25 h gravadas na fixture e qualquer chamada à apuração falha. (`ponto/tests/test_feriado_um_juiz.py:64`) | Em `recalcular_fechamento_mes`, substituir `elif not grava and (mes, ano) in GUARDA_COMPETENCIA:` por `elif False:`. A leitura entra em `apurar_por_fatia` e dispara a asserção. (`ponto/tests/feriado_um_juiz_mutantes.py:204`) |
-
-### Censo da c10 contra `6b0c2d19`
-
-| Sítio | Efeito na 09 guardada |
-|---|---|
-| TXT e homologação | A c10 mudou a projeção. A c11p recupera o ramo histórico da base para o mesmo mensal de entrada. (`6b0c2d19:app/folha/export.py:388`, `folha/export.py:824`, `folha/export.py:1077`, `folha/export.py:1105`) |
-| `feriado_emitivel` | Volta a `False`, como na base. A dispensa de `cadastro_zero` pela rubrica mensal deixa de alcançar a 09 guardada. (`6b0c2d19:app/folha/export.py:989`, `folha/export.py:1003`) |
-| Cartão | A projeção de HE100 feriado e a soma das rubricas voltam ao ramo histórico para o mesmo mensal. O total de HE100 bruta lê o campo do mensal diretamente. (`relatorios/cartao_pela_celula.py:73`, `relatorios/cartao_pela_celula.py:90`) |
-| Fechamento e leitores do mensal | A leitura guardada conserva a mudança pedida no aval: usa o gravado onde a base derivava em memória. Alcança a geração do TXT, o cartão, as telas de ponto, o ranking, a foto E4B, os scores, a simulação, a pauta, os medidores de frota e a coleta de furos. Valores reais contra a base [nao verificado]. (`6b0c2d19:app/ponto/services/fechamento.py:604`, `ponto/services/fechamento.py:659`, `folha/views.py:215`, `relatorios/cartao_pela_celula.py:73`, `ponto/views.py:1021`, `ponto/views.py:1508`, `folha/services/ranking_he.py:206`, `chamados/services/foto_e4b.py:328`, `inteligencia/management/commands/calcular_scores.py:91`, `folha/management/commands/simular_folha.py:130`, `pautas/management/commands/pauta_pago_x_devido_exportada.py:135`, `ponto/services/diff_frota.py:85`, `ponto/management/commands/apurar_furo_da_exportada.py:112`) |
-| `retratar_exportada` e `diff_calculador` | O retrato conserva o veto da base à escrita de `DiaPago`. O medidor conserva a mudança da c10: mostra o total gravado no escopo guardado e declara que ali não fez DIFF diário. (`6b0c2d19:app/ponto/services/dia_pago.py:463`, `ponto/services/dia_pago.py:485`, `ponto/management/commands/diff_calculador.py:98`) |
-
-**Quem escreve e quem lê.** `feriado_classificado` é local ao recálculo, com atribuição também no medidor. O recálculo o usa na composição do mensal e o passa a `rubricas_por_dia`, que o repassa a `do_dia`. O campo monetário persistido é `horas_extras_100_feriado`, alimentado pelo fechamento e lido pela emissão e pela classificação. (`ponto/services/fechamento.py:611`, `ponto/services/fechamento.py:1074`, `ponto/services/fechamento.py:1100`, `ponto/services/fechamento.py:1269`, `ponto/services/fechamento.py:1356`, `ponto/management/commands/diff_calculador.py:123`, `ponto/calculador/alimentacao.py:592`, `ponto/calculador/regras.py:790`, `ponto/models.py:418`, `folha/export.py:437`, `folha/export.py:1003`)
-
-O ramo histórico combina o ciclo do colaborador e a cláusula CCT. TXT, homologação e cartão consomem essa projeção. `GUARDA_COMPETENCIA` declara as competências, e `empresas_com_competencia_guardada` cruza a linha com a entrega vigente pelo K6. Emissão, recálculo em leitura e escrita, retrato e medidores consultam esse juiz. A restauração mantém o veto preexistente pela linha, com motivo explícito. (`folha/export.py:341`, `folha/export.py:363`, `folha/export.py:395`, `folha/export.py:824`, `folha/export.py:1105`, `relatorios/cartao_pela_celula.py:90`, `ponto/services/fechamento.py:37`, `ponto/services/fechamento.py:640`, `ponto/services/fechamento.py:659`, `ponto/services/fechamento.py:1507`, `ponto/services/fechamento.py:1667`, `ponto/services/fechamento.py:1688`, `folha/export.py:649`, `folha/export.py:1126`, `ponto/services/dia_pago.py:485`, `ponto/management/commands/diff_calculador.py:98`, `ponto/management/commands/diff_reclassificar_partido.py:240`)
-
-### DIFF de frota na sombra
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python manage.py tenant_command vigiar_txt_dominio \
-  --schema=juliani --settings=config.settings.sombra
-```
-
-Leia os blocos `09/2026` da Q1. O comando varre a frota sem `--empresa`. Para recortar, aceita `--empresa ID1,ID2`. A saída mostra empresa, matrícula Domínio, rubrica e valores dos dois lados. A Q1 compara o TXT vigente com o TXT montado a partir do gravado. (`config/settings/sombra.py:13`, `config/settings/sombra.py:49`, `folha/management/commands/vigiar_txt_dominio.py:47`, `folha/management/commands/vigiar_txt_dominio.py:75`, `folha/management/commands/vigiar_txt_dominio.py:95`, `folha/services/vigia_txt.py:207`)
-
-Para comparar diretamente os arquivos de `6b0c2d19` e da c11p com o mesmo gravado, o comando existente é `regerar_txt_dominio --mes 9 --ano 2026 --empresas "$EMPRESAS_09"`, no mesmo tenant e settings de sombra. Passe os IDs da frota no snapshot e omita `--aplicar`. O ensaio gera arquivos e hashes por empresa. O DIFF de frota da 09 e o eventual DIFF da 10 guardada estão [nao verificado]. (`folha/management/commands/regerar_txt_dominio.py:35`, `folha/management/commands/regerar_txt_dominio.py:90`, `folha/management/commands/regerar_txt_dominio.py:103`, `folha/management/commands/regerar_txt_dominio.py:121`)
-
-**Verificação local.** Foram 69 casos sem banco, com uma falha esperada preexistente, 41 verificações estruturais e cinco mutantes c11p com controle verde e falhas de asserção. A primeira sonda da base teve a abertura da saída legada em `/tmp` bloqueada pelo sandbox. Repeti com arquivo e relógio simulados e confirmei o RED pela contagem. A suite inteira e a certificação do Code e do Opus estão [nao verificado]. (`ponto/tests/feriado_um_juiz_mutantes.py:92`, `ponto/tests/feriado_um_juiz_mutantes.py:204`, `ponto/tests/feriado_um_juiz_mutantes.py:528`, `core/tests/test_medida_turno_do_par.py:333`, `ponto/management/commands/aplicar_09_he_intra.py:132`, `ponto/tests/test_feriado_um_juiz.py:46`)
-
-**Fora desta volta.** Fila 3, retorno do veto `ordem_travas` da Fila 4, mutantes de admissão `--aplicar` e `HASNER_SOMBRA`, Fila 6 e comparativo da Fila 7. Nenhum `--aplicar` na 09 ou escrita no banco. Motor, `chamados/`, migrações, crons e infraestrutura ficaram fora do diff. (`ponto/services/fechamento.py:985`, `ponto/services/fechamento.py:1507`, `ponto/tests/test_feriado_guarda_c11n.py:165`, `ponto/management/commands/aplicar_09_corte_b.py:371`, `ponto/tests/test_feriado_um_juiz.py:46`)
-
-## 29/11 01:48 · sessao ee475e83e45f · E4D-CONTRATO-ROTA-B · construtor · origem=Code
-
-O GET do detalhe e o POST de **Reabrir** agora elegem a disputa por `fio._disputa_do_chamado`. O rótulo e a confirmação contam as respostas da disputa eleita, e o POST consulta novamente o juiz e as perguntas corrigíveis sob trava. [GET](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/services/acoes_chamado.py:346) [Contagem](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/templatetags/chamados_tags.py:242) [POST](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/views.py:1413) [Trava](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/services/acoes_disputa.py:105)
-
-### BLOQUEIA do ver1 → cura → RED → mutante
-
-| BLOQUEIA | Cura e teste | Mutante e motivo do RED | [nao verificado]
-|---|---|---|
-| GET e POST podiam divergir com duas abertas próprias empatadas | O teste confronta o número no rótulo e na confirmação com os atos de reabertura gravados pelo POST. Exige duas perguntas da maior PK e preserva a resposta da menor. [Cura](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/services/acoes_chamado.py:346) [RED](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:48) | Substituir a eleição do GET por `filter(chamado=chamado, fechada_em__isnull=True).order_by('-aberta_em', 'pk').first()`. O GET anuncia uma resposta e o POST reabre duas. | [nao verificado]
-| Furo sem disputa própria ficava sem Reabrir | O detalhe lista a pergunta ancorada no furo e anuncia as duas respostas corrigíveis da disputa inteira, como o modal. [Cura](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/services/acoes_chamado.py:350) [RED](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:79) | Após a eleição do GET, atribuir `None` a `disputa_aberta` quando `disputa_aberta.chamado_id != chamado.pk`. O formulário do furo desaparece. |
-| O cruzamento com Python novo omitia o detalhe histórico inteiro | O loader usa o blob integral de `5bf72df5d`. O GET do furo exige HTTP 200 e confere rótulo e confirmação dentro do `<title>` histórico. [Loader](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:41) [Fixture](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/tests/fixtures/rota_b_legacy/detalhe_local.html:21) [RED](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:167) | Apagar `chamado.disputa_obj = disputa_aberta`. A guarda histórica entra e o filtro atual levanta `AttributeError`. |
-| O selo acusava uma eleição paralela | **Regularizar** também passa pelo juiz. O teste exige o encaminhamento da maior PK no empate e a recusa quando o POST parte do furo. [Cura](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/views.py:475) [RED](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:96) | Trocar a eleição de Regularizar pela consulta da primeira linha. Alternativamente, apagar `or disputa.chamado_id != chamado.pk` para fazer o POST do furo alcançar a ação. | [nao verificado]
-
-### Quem escreve e quem lê
-
-- **`disputa_aberta`** é publicada pelo GET a partir do juiz. O cabeçalho lê PK, abertura e motivos. A montagem usa a mesma disputa para listar as perguntas vivas, com a ancoragem de `chamado_que_lista` no furo. A regularização do detalhe continua restrita ao chamado dono da disputa. O template histórico também usa `disputa_aberta` na guarda do `<title>`. [Montagem](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/services/acoes_chamado.py:346) [Cabeçalho](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/templates/chamados/detalhe_local.html:270) [Regularizar](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/views.py:479) [Guarda histórica](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/tests/fixtures/rota_b_legacy/detalhe_local.html:6) [nao verificado]
-- **`chamado.disputa_obj`** é atribuído em memória pelo detalhe e pelo montador do fio. No detalhe, a guarda e o filtro de Reabrir leem esse atributo. No fio, modal e cartões leem a disputa do cartão, que pode representar uma fechada histórica quando o juiz não elege uma aberta. [Escritor do detalhe](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/services/acoes_chamado.py:347) [Escritor do fio](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/services/fio.py:348) [Detalhe](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/templates/chamados/detalhe_local.html:315) [Filtro](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/chamados/templatetags/chamados_tags.py:242) [Modal](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/templates/chamados/partials/modal_fio.html:363) [Fio](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/templates/chamados/fio_colaborador.html:164) [Atendimento](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/templates/chamados/partials/_card_atendimento.html:200)
-
-### Para a mensagem de commit [nao verificado]
-
-```text
-LEI-AKITA: origem=chamados/services/acoes_chamado.py::montar_contexto_detalhe + chamados/views.py::detalhe_chamado_local (Regularizar), testemunha=chamados/services/fio.py::_disputa_do_chamado, RED=test_RED_empate_no_detalhe_anuncia_a_contagem_do_post + test_RED_detalhe_do_furo_mostra_reabrir_da_disputa_por_destino + test_RED_python_novo_conta_reabrir_no_title_do_detalhe_c2 + test_RED_regularizar_no_detalhe_encaminha_a_disputa_eleita_do_container, quem-mais-le=detalhe_local.html atual e c2 + chamados_tags.py + montar_chamados_fio + POST Reabrir, juizes novos=0, padrao=Single Source of Truth
-```
-
-O juiz está registrado em [JUIZES.md](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/docs/JUIZES.md:43).
-
-**Verificação.** `git diff --check`, compilação em memória e comparação byte a byte das fixtures HTML com os blobs passaram. As sondas com dados simulados reproduziram as divergências da base, conferiram as eleições corrigidas e exercitaram os mutantes descritos. Suíte Django, REDs e mutantes na suíte, troca real de workers e produção **[nao verificado]**. A certificação da suíte e dos REDs fica com o Code e o veredito com o opus. [Configuração da suíte](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/app/config/settings/ci.py:6) [Rito](/home/ronald/wt-codex-e4d-contrato-rota-b-010240/CLAUDE.md:386) [nao verificado]
-
-**Fora da entrega.** Arquivos do C7 em voo, migrations, motor de cálculo, banco, Docker, rede, crons e operações de commit, merge, push ou deploy, conforme o brief. [nao verificado]
-
-_9075 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9077 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
