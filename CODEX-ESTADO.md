@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 13:42** · publicado em **29/11/2026 13:44** (UTC-3)
+> Ultima resposta processada: **29/11/2026 13:51** · publicado em **29/11/2026 13:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 13:51 · sessao 4ff40c07ab89 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
+
+Implementei a c7 na cópia. O caminho de `reconciliar()` já segura a trava do colaborador quando o `post_save` chama o cartório. Nesse avulso, a consulta que busca a célula traz um `Exists` sobre os chamados vivos. Se o resultado é falso e o corpo confirma ausência de adesão, o caminho dispensa o `SELECT` do mapa de chamados e o prefetch de perguntas. A projeção é de **64 para, no máximo, 62 consultas** no cenário informado. A captura SQL fica para a pista **[nao verificado]**. [chamados/models.py:302](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-105023/app/chamados/models.py:302) · [chamados/signals.py:218](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-105023/app/chamados/signals.py:218) · `ponto/services/cartorio.py:151,1055,1436,2191` · `ponto/tests/test_selo_chokepoint_escrita.py:134`
+
+A triagem continua sem consultar adesão. `primeira_batida` continua lendo a vida inteira pela porta `batidas_apuraveis`, que exclui `retratada_em` preenchido. O teto segue em 62 e a contagem por AST deu **0 `except` novos**. `ponto/services/cartorio.py:1047,1287` · `ponto/services/adesao.py:30` · `ponto/turnos.py:2961` · `ponto/tests/test_selo_chokepoint_escrita.py:134`
+
+**Arquivos tocados**
+
+- [ponto/services/cartorio.py](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-105023/app/ponto/services/cartorio.py:2191) — reaproveita a consulta da célula na triagem do avulso sob trava.
+- [ponto/tests/test_adesao_cartorio_memoria.py](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-105023/app/ponto/tests/test_adesao_cartorio_memoria.py:1) — remove o `nullcontext` que causava o F401 e acrescenta o RED do avulso na linha 205.
+- [core/tests/test_medida_turno_do_par.py](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-105023/app/core/tests/test_medida_turno_do_par.py:326) — atualiza os dois endereços deslocados. A asserção continua exigindo igualdade exata na linha 568.
+
+**Quem escreve e quem lê**
+
+| Campo ou insumo | Quem escreve ou produz | Quem lê |
+|---|---|---|
+| `CelulaDia.colaborador_id`, `data`, `dna`, `trabalha` | Portas de geração e edição. `ponto/portas/celula.py:293,655` | Consulta avulsa, triagem por DNA e guarda do dia corrente. `ponto/services/cartorio.py:1052,2191,2203` |
+| `ChamadoColaborador.colaborador_id`, `modulo_origem`, `subcategoria`, `contexto_json`, `status_local` | `abrir` grava o nascimento, `renovar_contexto` atualiza o contexto e `_gravar_estado` grava o status. `chamados/models.py:1037,240` · `chamados/services/contexto.py:102` | O carregador e o `Exists` filtram colaborador, módulo e estado. A triagem usa o dia, a classe e os marcos do chamado. `ponto/services/cartorio.py:136,159,967,2195` |
+| `PerguntaDisputa.chamado_destino_id`, `DecisaoPergunta.pergunta_id` | A porta de costura grava o destino e `DecisaoPergunta.registrar` insere as decisões. `chamados/services/fio.py:1085` · `chamados/models.py:4828` | O prefetch carrega os vínculos. `fio_vivo` recebe as perguntas e a leitura do ato consome as decisões. `ponto/services/cartorio.py:151,1519` · `chamados/models.py:4562` |
+| Registro da trava, `_tem_chamado_vivo_de_batida` e mapa `chamados` | `trava_na_ordem` registra a trava. A consulta avulsa produz o booleano e o carregador monta o mapa em memória. `chamados/models.py:2972` · `ponto/services/cartorio.py:161,2196` | `julgar_celula` lê a trava, a triagem lê o booleano e o corpo usa o mapa quando há adesão. `ponto/services/cartorio.py:1055,1437,2192` |
+
+**RED e verificação**
+
+- O **RED novo** falhou na c6 e nos mutantes que retiram a anotação ou fazem a triagem ignorá-la. Nos três casos, a triagem chamou o carregador mesmo com a ausência de chamados vivos já informada. O mutante que elimina a exigência da trava falhou no caso sem trava, pois executou `annotate`. `ponto/tests/test_adesao_cartorio_memoria.py:147,205`
+- O **RED da c6**, originalmente na linha 150, passou na c7. Falhou na c5 e no mutante que recoloca `primeira_batida(c) is not None` no portão. A cerca deixou de abrir e apareceu `cobranca_indevida` no lugar de `nunca_bateu`. `ponto/tests/test_adesao_cartorio_memoria.py:164,193`
+- **96 testes passaram sem banco**, com dublês de Django na rodada ampliada. O recorte cobriu adesão, impressão `nunca_bateu`, pós-suíte E3, tranca, catracas de turno e universo apurável e reversão de regeneração. `ponto/tests/test_adesao_cartorio_memoria.py:14` · `ponto/tests/test_e3_nb_impressao_memoria.py:94` · `chamados/tests/test_e3_pos_suite_sem_banco.py:21` · `chamados/tests/test_e4b_c4_tranca_memoria.py:25` · `core/tests/test_medida_turno_do_par.py:507` · `ponto/tests/test_tripwire_b5j_universo_de_apuracao.py:194` · `ponto/tests/test_reverter_regen_sem_banco.py:81`
+
+Para a pista ficam `test_ruff_zero`, pois o executável `ruff` estava ausente, e o selo SQL `test_gate_da_premissa_fecha_com_dia_e_celula` **[nao verificado]**. A certificação da suíte, dos REDs e dos mutantes cabe ao Code e ao opus verificador. `core/tests/test_contract_esmeril.py:21` · `ponto/tests/test_selo_chokepoint_escrita.py:450` · `docs/LEIS.md:147`
 
 ## 29/11 13:42 · sessao 237376791834 · RAZAO-DA-SOBRA · verificador · origem=Code
 
@@ -638,39 +667,4 @@ Os nove blobs da cópia conferem com os destinos do diff anexado. Hash do commit
 
 Suíte inteira, serialização em PostgreSQL, produção e certificação pelo Code e pelo opus **[nao verificado]**. `app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:399`
 
-## 29/11 12:50 · sessao ffd0af46a26a · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
-
-A c5 lê `primeira_batida(c)` uma vez por passada, imediatamente antes de carregar `batidas_apuraveis`. A triagem consulta a adesão apenas quando há célula com DNA e a cerca pode abrir. A reentrada adquire a trava e chama o corpo sem repassar a adesão. A primeira passada, a B5.3b e a O222 fazem suas próprias leituras. `ponto/services/cartorio.py:998,1042,1075,1088,1125,1183,1234,1280`
-
-### RED-CERTO
-
-Os quatro casos falharam por asserção na c4 e passaram na c5. Os mutantes foram aplicados em memória. `ponto/tests/test_adesao_cartorio_memoria.py:14,51,98`
-
-| Caso | Mutante e resultado observado |
-|---|---|
-| Cerca CSF | Repassar a primeira batida da triagem e usá-la no corpo sob a trava. **VERMELHO**: `nunca_bateu` ficou em `0`, esperado `1`. `ponto/tests/test_adesao_cartorio_memoria.py:108,116` |
-| B5.3b com segunda consulta `None` | Repassar a primeira batida da primeira passada e usá-la na B5.3b. **VERMELHO**: `nunca_bateu` ficou em `[0, 0]`, esperado `[0, 1]`. `ponto/tests/test_adesao_cartorio_memoria.py:108,119` |
-| O222 com segunda consulta `None` | Repassar a primeira batida da primeira passada e usá-la na O222. **VERMELHO**: `nunca_bateu` ficou em `[0, 0]`, esperado `[0, 1]`. `ponto/tests/test_adesao_cartorio_memoria.py:108,122` |
-| B5.3b com batida retroativa entre passadas | O mesmo mutante de repasse da B5.3b ficou **VERMELHO**. A janela da segunda passada já incluía a retroativa, mas `em_operacao_desde` ficou em **08/11/2026**. Com a cura, mudou para **06/11/2026**. `ponto/tests/test_adesao_cartorio_memoria.py:64,101,125` |
-
-Inverter a ordem das consultas também deixou os quatro casos vermelhos na asserção de ordem. `ponto/tests/test_adesao_cartorio_memoria.py:111`
-
-### Testes sem banco e arquivos tocados [nao verificado]
-
-- **40 passaram** no recorte de adesão, impressão e contexto, com bordas do Django dubladas em memória. [test_adesao_cartorio_memoria.py](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-105023/app/ponto/tests/test_adesao_cartorio_memoria.py:14), `ponto/tests/test_e3_nb_impressao_memoria.py:180` · `chamados/tests/test_e3_pos_suite_sem_banco.py:163` · `chamados/tests/test_e4b_c4_tranca_memoria.py:124`
-- **23 passaram** no recorte em memória de ordenação, protestos e filas. As asserções dos seis testes vizinhos foram preservadas. `chamados/tests/test_o261e_f1_codex_v5.py:165` · `ponto/tests/test_a_tela_v18_protestos_gravado.py:268` · `ponto/tests/test_out_do_lote.py:273`
-- **35 passaram** na catraca. O censo da cópia mediu `[1312, 1481]`, com **78 B1** e **81 derivações**. Restaurar `[1313, 1482]` em memória falhou na igualdade exata. `core/tests/test_medida_turno_do_par.py:111,326,552,569`
-- O nono arquivo tocado foi o serviço do cartório. A contagem por AST ficou em **4 → 4** `except` no serviço e **5 → 5** no conjunto dos nove arquivos. A leitura usa o juiz de adesão existente. `ponto/services/cartorio.py:643,1280,2064,2072,2216` · `core/tests/test_medida_turno_do_par.py:122` · `ponto/services/adesao.py:31`
-
-### Quem escreve e quem lê
-
-| Campo ou valor | Escritor ou produtor | Leitor |
-|---|---|---|
-| Presença de `Batida`, `colaborador_id`, `timestamp`, `retratada_em` | `registrar_batida` cria a linha com pessoa e instante. `anotar` grava a retratação, a restauração e o desfazer humano. `apagar` remove a linha. A regularização existente também cria pela porta, altera o instante e remove linhas. `ponto/registro_batida.py:171,177,273,294,317,330` · `ponto/services/retratar_humano.py:203` · `chamados/services/regularizacao_ext.py:78,137,156` | `primeira_batida` lê a primeira viva da pessoa. `batidas_apuraveis` lê as vivas da janela. O corpo lê o `timestamp` para a adesão civil e para o recorte diário. `ponto/services/adesao.py:31` · `ponto/turnos.py:2961` · `ponto/services/cartorio.py:1312,1481` |
-| `c`, `c.pk`, `cels`, `CelulaDia.data`, `dna` | Lote e avulso fornecem a pessoa e as células. As portas de geração e edição gravam data e DNA. `ponto/management/commands/processar_cartorio.py:59` · `ponto/services/cartorio.py:2183,2202` · `ponto/portas/celula.py:293,655,659,950,961` | A cerca usa `c.pk` na trava. A triagem lê `data` e `dna`. O corpo usa as datas extremas para a janela. `ponto/services/cartorio.py:998,1046,1238` |
-| Chamado `colaborador_id`, `modulo_origem`, `subcategoria`, `status_local`, `contexto_json` e mapa `chamados` | `abrir` grava o nascimento, `_gravar_estado` grava o estado e `renovar_contexto` atualiza o contexto. O carregador monta o mapa por dia. `chamados/models.py:240,1004,1037` · `ponto/management/commands/processar_alertas_turno.py:335` · `ponto/management/commands/detectar_ausencias.py:559` · `chamados/services/contexto.py:102` · `ponto/services/cartorio.py:145` | O carregador filtra pessoa e módulo e lê a data pelo catálogo. A triagem lê estado, classe e marcos cobrados. O corpo consulta o mapa de chamados do dia. `chamados/catalogo/modulos.py:219` · `ponto/services/lastro.py:62` · `ponto/services/cartorio.py:959,1050,1430,1478` |
-| `primeira`, `bs`, `adesao`, `em_operacao_desde` | O corpo produz os três valores locais em cada passada e entrega a data ao classificador. `ponto/services/cartorio.py:1280,1312,1380,1471` | A grade recebe `bs`. O corpo usa `adesao` para escolher o ramo. `classificar_dia` compara `em_operacao_desde` com a data julgada. `ponto/services/cartorio.py:1284,1318` · `ponto/supra_juiz.py:301` |
-
-Concorrência com conexões reais, teto SQL, suíte ORM, gravado da competência 09 e certificação pelo Code e pelo opus verificador **[nao verificado]**. [nao verificado]
-
-_9216 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9217 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
