@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 28/11/2026 22:10:21.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (4.7 MB). Acoes na janela: **139**.
+**Medido em 28/11/2026 22:16:57.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (4.9 MB). Acoes na janela: **142**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 22:15:46 | Bash | Espera unica (c11i) | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
+| 22:15:36 | Bash | Gravar laudo opus, atualizar topo, lancar c11i | `cd /home/ronald/saas-hasner; O=FERIADO-SEM-LIMITE-DO-SUPRIMIDO; cat > logs/$O/c11h/opus/opus.md <<'EOF' POUSO-BLOQUEIA (opus verificador escalado CODEX 5(d), 28/11 ~22:12; texto integral no transcript da sessao) A: 1 da obra, segura pouso (retorno de recalcular_fechamento_frota descartado em celula_veredito_velho.py:153, "(nenhum campo move)" :212; ensaio dos 2 applies so le barrados sob aplicar:  ...` |
+| 22:15:14 | Bash | Conferir amostra do laudo opus | `cd /home/ronald/saas-hasner; W=/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443; sed -n 2970,2982p $W/app/chamados/models.py; grep -n "propagar_falha\\|barrados" $W/app/ponto/management/commands/diff_reclassificar_partido.py \| head` |
 | 22:10:09 | Bash | Espera unica (opus FERIADO) | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]` |
 | 22:10:05 | Bash | Registrar colheita FDS c11/ver1 | `cd /home/ronald/saas-hasner; T=$(date +%H:%M); python3 - "$T" <<'EOF' import sys; T=sys.argv[1] p='app/docs/RELATO.md'; L=open(p).read().split('\n') assert L[0].startswith('PAREI: ! CODEX-FAZ-TUDO-WRAPPER-SEM-CONSTRUTOR') L[0]+=' \| FDS c11/ver1 (%s): codigo cumpre o aval (SEM ACHADO porta/lista/filtro/permissao); o UNICO BLOQUEIA e o teste existente app/folha/tests/test_retrato_porta_pelo_motivo. ...` |
 | 22:09:58 | Bash | Colher FDS c11/ver1 | `cd /home/ronald/saas-hasner; F=logs/FDS-FERIAS-COM-BATIDA-PORTA/c11/ver1/r.md; tail -1 logs/FDS-FERIAS-COM-BATIDA-PORTA/c11/ver1/wrapper.out \| cut -c1-80; head -c 1500 $F; echo; grep -n 'BLOQUEIA' $F \| cut -c1-350` |
