@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 01:10** · publicado em **29/11/2026 01:15** (UTC-3)
+> Ultima resposta processada: **29/11/2026 01:18** · publicado em **29/11/2026 01:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 01:18 · sessao 2482a90b6495 · E4D-CONTRATO-ROTA-B · verificador · origem=Code
+
+**BLOQUEIA o c5.** O teste de **Reabrir** no detalhe procura um formulário emitido dentro de `<title>` e espera uma contagem que o GET não fornece ao filtro. Os testes de deploy exercitam os GETs com respostas de hora, mas deixam de fora o HTMX do worker legado e os estados sem resposta do HTML c2. O verde da inteira, os REDs nos pais e o placar de mutantes executados ficam **[nao verificado]**. `app/templates/base.html:7`, `app/templates/chamados/detalhe_local.html:5`, `app/chamados/services/acoes_chamado.py:411`, `app/chamados/templatetags/chamados_tags.py:241`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:96`, `CLAUDE.md:28`, `CLAUDE.md:439`.
+
+## 1. Mordida por sítio
+
+Os mutantes abaixo são alterações independentes de 1–3 linhas. “Sobrevive” indica que as asserções auditadas deixam a alteração passar por inspeção estática. A sobrevivência na inteira é **[nao verificado]**.
+
+| Sítio | Veredito e mutante sobrevivente |
+|---|---|
+| `RespostaParaTela` e os dois cartões | **FILA.** Os casos com `DEVOLUCAO` e `RECUSA` distinguem a composta da coluna. O render exige `P` às `05:20` nos dois cartões e o teste tipado distingue o rótulo da projeção do rótulo do ato. Sobrevive devolver `self.resposta_colab` diretamente em `resposta_display` só para `posto_dropdown` e `escala_dropdown`. O c5 verifica o rótulo tipado apenas para `escolha`; perderia o nome do posto ou da escala no detalhe. `app/chamados/tests/test_ui_resposta_diz_o_que_e.py:270`, `:292`, `:314`, `:331`, `app/chamados/services/apresentacao_resposta.py:39`, `app/chamados/models.py:4008`. |
+| `_classificacao_para_tela` e o filtro | **FILA.** O c5 exige uma chamada ao classificador ao ler os dois contratos, nenhuma ao ler somente `respondida` e nenhuma após recusa. Sobrevive inserir `if _impl: _cl = {**_cl, 'ampm': False}` depois de calcular `_impl`. O alerta, `impl.resp`, `fr.alerta` e os controles continuam iguais para as asserções. O aviso específico de troca AM/PM some dos cartões. `app/chamados/templatetags/chamados_tags.py:155`, `:191`, `app/chamados/tests/test_ui_resposta_diz_o_que_e.py:350`, `:371`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:121`, `app/templates/chamados/partials/_pergunta_card.html:65`, `app/templates/chamados/partials/modal_fio.html:294`. |
+| Entrada `com_recibo`, escritor e API | **BLOQUEIA a prova da origem do recibo.** O teste distingue o ato anterior, o ato deste POST e a instância alterada em memória. Sobrevive trocar a captura em `:1572` por `instante_resposta = None` e, antes do retorno, reler `respondida_em` do banco se `com_recibo`. A sonda do teste altera só a instância, então a releitura ainda dá `09:00`. Fora da transação do ato, essa releitura pode devolver o instante de outra resposta. Um mutante ainda menor, `atos[-1].ato_em` → `_agora`, também passa: `RESPOSTA` conserva o instante recebido pela porta. `app/api/tests/test_responder_valor.py:59`, `app/chamados/services/disputa_emissao.py:1489`, `:1531`, `:1567`, `:1619`, `:1628`, `app/chamados/models.py:4732`, `app/api/views.py:2653`. |
+| Contexto HTMX | **BLOQUEIA a prova do fragmento depois do ato.** O teste exige o prefetch, o adaptador e os dois regimes, mas usa motivo vazio. Sobrevive trocar o adaptador por `_p` só quando `tipo == 'sucesso'`. O c5 entra em `erro`. Os testes anteriores de sucesso conferem fragmento, ID e canal do toast, sem exigir os carimbos da composta. `app/chamados/views.py:402`, `:407`, `:511`, `:528`, `app/chamados/services/acoes_disputa.py:94`, `app/chamados/tests/test_guard_s116_detalhe_local.py:100`, `app/chamados/tests/test_selo_porta_recusa.py:201`, `:227`. |
+| HTML novo + Python legado | **BLOQUEIA a cobertura da janela.** Sobrevive retirar o `{% with folha_julga_pontualidade=folha_julga_pontualidade %}` do cartão e seu fechamento. Os GETs simulados mantêm essa chave. O HTMX de `fdbc1f782` entrega só `perg` e `pode_agir` e perde o vínculo que permite resolver o argumento do filtro. A simulação ainda troca o filtro por uma versão que omite as guardas de texto vazio, classificação ausente e exceção do filtro histórico. Os quatro templates armazenados ou reconstruídos conferem byte a byte com os respectivos blobs. `app/templates/chamados/partials/_pergunta_card.html:20`, `:56`, `:138`, `fdbc1f782:app/chamados/views.py:397`, `fdbc1f782:app/chamados/templatetags/chamados_tags.py:161`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:28`, `:53`, `:63`, `:129`. |
+| Python novo + HTML legado/c2 | **BLOQUEIA a cobertura da janela.** Sobrevive publicar `'resposta': tela.leitura.resposta if tela.respondida else None`. O teste direto lê `lr.respondida`, `impl` e `fr`. Os cruzamentos só usam perguntas respondidas. O HTML c2 usa `lr.resposta` como presença da leitura e para o selo de validação sem resposta. Esse mutante apagaria o selo e a guarda de pergunta cega no c2. `app/chamados/templatetags/chamados_tags.py:162`, `app/chamados/tests/test_ui_resposta_diz_o_que_e.py:361`, `:377`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:96`, `:136`, `app/chamados/tests/fixtures/rota_b_legacy/c2.json:56`, `:82`. |
+| Reabrir renderizado | **BLOQUEIA.** O detalhe tem um único formulário, dentro do bloco `title`. A sonda em memória com `FormulariosRotaB` encontrou zero formulários em `<title>` e um no corpo. Mesmo com parser permissivo, o filtro do detalhe cai em `0`: procura `chamado.disputa_obj` ou `chamado.disputa`, enquanto o GET entrega `disputa_aberta` no contexto e a relação do modelo se chama `disputa_origem`. No modal, sobrevive trocar “Isto devolve as perguntas ao colaborador” por “Isto encerra as perguntas para o colaborador”, preservando `as 1 resposta(s)` e `Respostas anteriores.`. São os dois trechos positivos que o teste exige nessa confirmação. `app/templates/base.html:7`, `:336`, `app/templates/chamados/detalhe_local.html:5`, `:21`, `app/chamados/tests/_fixture_rota_b.py:62`, `app/chamados/tests/test_ui_resposta_diz_o_que_e.py:383`, `app/chamados/services/acoes_chamado.py:411`, `app/chamados/models.py:1914`, `app/chamados/templatetags/chamados_tags.py:241`, `app/templates/chamados/partials/modal_fio.html:406`. |
+
+**FILA nos demais sítios do diff.** O teste c4 morde a volta de `acao` no ramo puro `admin_validar`. A volta de `<strong>VALIDAR</strong>` no cabeçalho do modal, da instrução na evidência física, ou do texto de ação fora de `pt.aceita` fica fora das asserções novas. O teste do explicador que entra em `aguarda_validacao` confere estado e dono, deixando a frase livre. `app/chamados/services/desenlace.py:89`, `app/chamados/tests/test_desenlace.py:12`, `app/templates/chamados/partials/modal_fio.html:119`, `:136`, `:480`, `app/templates/chamados/partials/_pergunta_card.html:40`, `app/chamados/tests/test_explicador_disputa.py:58`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:103`.
+
+## 2. Relógio, ordem e fixture vazia
+
+- **SEM ACHADO nos 11 casos novos quanto a relógio solto ou dependência da ordem entre métodos.** A API congela o instante, os outros casos usam `relogio_rota_b`, e o fuso é fixado na autenticação da fixture. Os subcasos de deploy gravam a hora de cada rodada antes do GET. O `timezone.now()` de `_montar` pertence aos testes antigos do Guard S116. `app/api/tests/test_responder_valor.py:57`, `app/chamados/tests/_fixture_rota_b.py:17`, `:51`, `app/chamados/tests/test_ui_resposta_diz_o_que_e.py:189`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:90`, `:96`, `app/chamados/tests/test_guard_s116_detalhe_local.py:35`, `:99`.
+- **BLOQUEIA a alegação de cobertura dos ramos.** As asserções positivas de hora, frase e formulário impedem que os cenários felizes passem com cartão vazio. O HTMX novo exercita a recusa do **pedido**, antes de registrar `RECUSA`. A fixture de deploy nasce com texto e instante e jamais os limpa. O parser de Reabrir exige exatamente um formulário, então a ausência no detalhe produz erro no desempacotamento ou, com parser permissivo, falha na contagem. `app/chamados/tests/_fixture_rota_b.py:45`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:103`, `app/chamados/tests/test_guard_s116_detalhe_local.py:101`, `app/chamados/services/validacao.py:955`, `:1020`, `app/chamados/tests/test_ui_resposta_diz_o_que_e.py:392`.
+
+## 3. Quem escreve e quem lê
+
+| Campo ou valor | Escritor ou produtor → leitores |
+|---|---|
+| `resposta_colab`, `respondida_em`, `validada_em`, `validada_por` na projeção | Resposta humana grava o par e limpa a validação anterior. Resposta automática e reparo pela trilha têm portas próprias. A validação grava pela sua porta, o carimbo de sistema escreve os campos que lhe cabem e recusa/reabertura limpam pelo lote. `registrar` persiste a projeção quando recebida. Leem a projeção `composta` para o texto, `leitura` para o passivo, a face SQL de respondida para a seleção e a auditoria do par para comparar coluna e ato. `app/chamados/services/disputa_emissao.py:1531`, `:1665`, `:1762`, `:1798`, `app/chamados/services/validacao.py:164`, `:310`, `:388`, `:1020`, `app/chamados/models.py:3479`, `:3674`, `:4562`, `:4625`, `:4661`, `:4823`, `app/chamados/juizes.py:1676`. |
+| `decisoes`, `ato`, `ato_em`, `ato_texto`, `ato_por`, `resposta_mantem_validacao` e fotos anteriores | O core monta `RESPOSTA` sob trava. Validação e recusa/reabertura montam seus atos. `DecisaoPergunta.registrar` insere e devolve as linhas. `_reduzir` lê a sequência para os carimbos vigentes, `respostas_anteriores` lê o histórico do modal, e o core lê `atos[-1].ato_em` para o recibo. `app/chamados/services/disputa_emissao.py:1489`, `:1567`, `:1699`, `app/chamados/services/validacao.py:176`, `app/chamados/models.py:3983`, `:4577`, `:4827`, `:4844`, `app/templates/chamados/partials/modal_fio.html:207`. |
+| `resposta_vigente`, `respondida`, `resposta_display`, `pk`, `tipo_resposta`, `opcoes`, `motivo`, `pergunta`, `data_evento`, `chamado_destino` | A emissão passa os campos da pergunta a `PerguntaDisputa.abrir`. Detalhe, fio admin e HTMX anexam o adaptador em memória. O adaptador lê a composta e o C21. O detalhe lê o rótulo via `fget` com o texto da composta, o modal lê esse texto diretamente, e o `resposta_display` normal lê o texto do ato para API, atendimento e follow-up. Tipo e opções também são lidos pela guarda do POST. `app/chamados/services/disputa_emissao.py:851`, `:1440`, `:1606`, `app/chamados/services/acoes_chamado.py:366`, `app/chamados/services/fio.py:444`, `app/chamados/views.py:407`, `app/chamados/services/apresentacao_resposta.py:14`, `:19`, `:39`, `app/core/juizes.py:313`, `app/chamados/models.py:3975`, `:4002`, `app/templates/chamados/partials/_pergunta_card.html:35`, `app/templates/chamados/partials/modal_fio.html:219`, `app/templates/chamados/partials/_card_atendimento.html:106`, `app/api/views.py:1164`, `:2580`. |
+| `lr.resposta`, `lr.respondida`, `classificacao`, `impl`, `fr`, `folha_julga_pontualidade` | O filtro publica os dois formatos. `classificar_resposta_validacao` produz `classe`, `resp`, `esperada`, `delta_min`, `ampm`, `sinal_min` e `tipo` no caminho de hora. `frase_da_resposta` produz frase, consequência e rótulo. O regime vem dos montadores GET/HTMX, que consultam escala, fábrica CCT e a tabela do motor. Os cartões leem esses resultados; o c2 também lê `lr.resposta`. `app/chamados/templatetags/chamados_tags.py:147`, `:191`, `app/chamados/juizes.py:2030`, `:2081`, `:2136`, `app/ponto/calculador/regras.py:593`, `:608`, `app/chamados/rotulos.py:114`, `app/chamados/services/acoes_chamado.py:424`, `app/chamados/services/fio.py:602`, `app/chamados/views.py:408`, `:939`, `app/templates/chamados/partials/_pergunta_card.html:56`, `app/templates/chamados/partials/modal_fio.html:284`, `app/chamados/tests/fixtures/rota_b_legacy/c2.json:82`. |
+| `com_recibo`, `exige_viva`, `ja_respondida`, `resultado`, JSON e envelope HTMX | A API produz os argumentos e serializa `status`, `pergunta_id` e `respondida_em` do retorno. `models` reexporta a entrada que liga o veto da absorção. Web e declaração de hora leem `(ok, erro)` pelo padrão sem recibo. Correção administrativa chama o escritor direto. Os cartões emitem `pergunta_id`, `acao`, `recusa_motivo` ou `confirmar_implausivel`; as cascas leem o POST, chamam as portas e `_resp_card` publica `perg`, `pode_agir`, regime e `HX-Trigger.showToast`. Consumidor externo do JSON **[nao verificado]**. `app/api/views.py:2637`, `:2653`, `app/chamados/models.py:5087`, `app/chamados/views.py:394`, `:415`, `:511`, `:528`, `:1288`, `app/chamados/services/disputa_emissao.py:1511`, `:1622`, `app/chamados/services/acoes_disputa.py:23`, `:95`, `:442`, `app/chamados/services/declaracao_texto.py:447`, `:729`, `app/templates/chamados/partials/_pergunta_card.html:83`, `:124`, `app/templates/chamados/partials/modal_fio.html:298`. |
+| `n`/`n_apaga`, disputa, histórico e confirmações | `perguntas_corrigiveis` produz o conjunto; filtro e tag contam. O fio anexa `disputa_obj` pela eleição do fio. O POST reelege e reapura o conjunto sob trava antes de `reabrir_para_correcao`. Os templates escrevem os atributos da confirmação e o diálogo os consome. A falta do elo no detalhe está no item 1. `app/docs/JUIZES.md:43`, `:102`, `app/chamados/services/fio.py:120`, `:363`, `app/chamados/juizes.py:1855`, `app/chamados/templatetags/chamados_tags.py:241`, `:251`, `app/chamados/services/acoes_disputa.py:105`, `app/chamados/views.py:1414`, `:1447`, `app/chamados/services/disputa_emissao.py:1699`, `app/templates/chamados/detalhe_local.html:21`, `app/templates/chamados/partials/modal_fio.html:403`, `app/templates/core/_dialogo.html:228`, `:251`. |
+| Estado de aplicação, evidência, pendência, datas, propostas e textos | Materialização produz `estado_aplicacao` e grava `pendencia_admin`/`recusa_motivo`; o detalhe e o fio adaptam a testemunha. O detalhe monta `evid_hora_tentativa` e `evid_batidas`. `data_do_fato_de` fornece o dia e a divergência; a validação grava a conferência. `propostas_do_chamado` produz `pt.aceita`, hora, tipo, dia, marco, texto e ID do follow-up. O fio anexa propostas, explicação, `todas_respondidas` e desenlace; o modal consome. `app/chamados/services/materializacao.py:896`, `:1482`, `app/chamados/templatetags/chamados_tags.py:133`, `app/chamados/services/acoes_chamado.py:367`, `app/chamados/services/fio.py:40`, `:409`, `:469`, `:478`, `:542`, `app/chamados/services/validacao.py:1085`, `:1091`, `app/chamados/services/declaracao_texto.py:660`, `app/chamados/services/explicador.py:107`, `app/templates/chamados/partials/_pergunta_card.html:38`, `:46`, `app/templates/chamados/partials/modal_fio.html:117`, `:128`, `:165`, `:227`, `:371`, `:473`. |
+
+**FILA documental.** O intervalo também traz alterações de fila, avais e relato. `hook_stop_fila1` lê o marcador de ordem e `rc_sem_colher` lê o relato. Esses registros não demonstram o resultado do c5. `app/docs/BACKLOG.md:8`, `:1935`, `:2225`, `app/docs/PROMPTS.md:3263`, `app/docs/RELATO.md:15588`, `bin/hook_stop_fila1.py:247`, `bin/rc_sem_colher.py:101`.
+
+## 4. Classes que já reprovaram obra
+
+- **SEM ACHADO — segundo juiz e segundo escritor persistente.** O adaptador chama a composta e C21. A classificação delega ao classificador existente. O recibo lê o retorno do `registrar`, e as três atribuições de `resposta_vigente` são de apresentação. O `__getattr__` expõe `save` e demais métodos ORM, **FILA** de interface. `app/docs/JUIZES.md:38`, `:102`, `app/chamados/services/apresentacao_resposta.py:14`, `:19`, `app/chamados/templatetags/chamados_tags.py:191`, `app/chamados/services/disputa_emissao.py:1567`, `app/chamados/models.py:4823`.
+- **FILA — relógio.** O recibo usa o instante do ato sob trava. O HTMX lê `localdate()` na view depois da ação e injeta `data=hoje`. Os GETs ainda deixam o juiz ler o próprio relógio sob demanda. O teste fixa uma única data civil e deixa a virada entre ação e render **[nao verificado]**. `app/chamados/services/disputa_emissao.py:1526`, `:1572`, `app/chamados/views.py:408`, `:939`, `app/chamados/services/acoes_chamado.py:424`, `app/chamados/juizes.py:2110`, `app/chamados/tests/test_guard_s116_detalhe_local.py:99`, `app/docs/PLANO-PADROES.md:97`.
+- **FILA — fonte única, dois significados e fallback.** `resposta_display` tem duas fontes de texto, divergência que o próprio teste demonstra. O segundo valor de `(ok, resultado)` carrega erro, `None` ou instante conforme estado e opção. A frase `Resposta aguardando decisão.` é escrita no explicador e repetida literalmente no modal, que ignora `it.acao` nesse ramo. O `except` da classificação é herdado. São novos os defaults de template e a construção local do adaptador, sem retirada demonstrada **[nao verificado]**. `app/chamados/models.py:4005`, `app/chamados/services/apresentacao_resposta.py:39`, `app/chamados/tests/test_ui_resposta_diz_o_que_e.py:331`, `app/chamados/services/disputa_emissao.py:1475`, `app/chamados/services/explicador.py:109`, `:197`, `app/templates/chamados/partials/modal_fio.html:160`, `:480`, `app/chamados/templatetags/chamados_tags.py:151`, `:197`, `fdbc1f782:app/chamados/templatetags/chamados_tags.py:177`.
+- **BLOQUEIA — selo/RED sem mordida suficiente.** O detalhe de Reabrir falha antes de verificar a retirada da frase. A catraca anterior ainda lista `leitura_da_resposta`, enquanto a classificação passou para `_classificacao_para_tela` e a leitura foi delegada ao adaptador. O teste de uma chamada ao classificador mede chamadas, e a contagem real de queries do modal permanece **[nao verificado]**. `CLAUDE.md:28`, `:433`, `app/chamados/tests/test_ui_resposta_diz_o_que_e.py:350`, `:392`, `app/chamados/tests/test_e4c_f5_selo_catraca.py:17`, `:27`, `app/chamados/templatetags/chamados_tags.py:159`, `:171`.
+
+## 5. Linha LEI-AKITA
+
+**BLOQUEIA como selo da obra inteira.** A linha existe no corpo de `20f48ef4a` (`git log -1 --format=%B`, linha 17). As três origens e os quatro alvos RED existem. `Single Source of Truth` consta no glossário e descreve a delegação à composta, ao C21 e à porta do ato. O contrato duplo de deploy é compatibilidade transitória, e a origem da forma dupla é `leitura_da_resposta`. `_classificacao_para_tela` monta seu conteúdo, mas não publica as duas formas. Para o recibo, a testemunha é o `ato_em` da linha devolvida por `registrar`, enquanto a linha declara apenas `DecisaoPergunta.composta`. A linha nomeia testes escritos. RED certo, morte dos mutantes e inteira verde do c5 continuam **[nao verificado]**. `CLAUDE.md:28`, `:62`, `:439`, `app/docs/GLOSSARIO.md:11`, `:19`, `app/chamados/services/apresentacao_resposta.py:8`, `app/chamados/templatetags/chamados_tags.py:147`, `:171`, `app/chamados/services/disputa_emissao.py:1567`, `:1622`, `app/api/tests/test_responder_valor.py:59`, `app/chamados/tests/test_guard_s116_detalhe_local.py:100`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:91`, `app/chamados/tests/test_ui_resposta_diz_o_que_e.py:190`.
 
 ## 29/11 01:10 · sessao f4c61b5c1fe5 · E4D-CONTRATO-ROTA-B · construtor · origem=Code
 
@@ -639,180 +689,4 @@ A proteção na porta compartilhada também alcança `aplicar_09_he_intra`. Esse
 
 Os quatro arquivos da cópia correspondem aos blobs finais do patch e compilaram em memória. O intervalo Git `b4f83e568..HEAD`, a suíte integral, os comandos com Django e banco, os consumidores externos dos JSONs e efeitos em produção ficam **[nao verificado]**. `fechamento.py:510`, `celula_veredito_velho.py:58`, `aplicar_09_corte_b.py:174`, `diff_reclassificar_partido.py:59`.
 
-## 28/11 22:29 · sessao befcbfd6c930 · FERIADO-SEM-LIMITE-DO-SUPRIMIDO · construtor · origem=Code
-
-## Diff
-
-A frota e o recálculo mensal com `retornar_barrados=True` devolvem o mapa `{pk: motivo}` extraído de `barrados_na_escrita`. O retorno inclui todos os vetos. O limite de 200 fica na trilha de auditoria. [fechamento.py:510](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/services/fechamento.py:510) [fechamento.py:1412](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/services/fechamento.py:1412)
-
-Os três comandos publicam os pares PK e motivo em ordem de PK. No ensaio, `diff_reclassificar_partido` reverte ao detectar veto, marca `comparativo: INVALIDO`, suprime as tabelas de dinheiro e TXT, grava o JSON se solicitado e termina com `CommandError`. Se o mesmo PK tiver motivos diferentes na autópsia e na frota, prevalece o da frota. Nos dois applies financeiros, o erro inclui os pares e ocorre dentro do `atomic`, antes do JSON final. [celula_veredito_velho.py:207](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/celula_veredito_velho.py:207) [aplicar_09_corte_b.py:221](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/aplicar_09_corte_b.py:221) [aplicar_09_corte_b.py:361](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/aplicar_09_corte_b.py:361) [diff_reclassificar_partido.py:229](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/diff_reclassificar_partido.py:229) [diff_reclassificar_partido.py:317](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/diff_reclassificar_partido.py:317)
-
-A entrada dos três comandos recusa destinos iguais por `realpath` ou, quando ambos existem, por `os.path.samefile`. [celula_veredito_velho.py:58](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/celula_veredito_velho.py:58) [aplicar_09_corte_b.py:174](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/aplicar_09_corte_b.py:174) [diff_reclassificar_partido.py:59](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/diff_reclassificar_partido.py:59)
-
-## Censo dos chamadores da frota na cópia
-
-| Chamador | Importação | Chamada |
-|---|---:|---:|
-| `celula_veredito_velho` | `celula_veredito_velho.py:164` | `celula_veredito_velho.py:165` |
-| `aplicar_09_corte_b` | `aplicar_09_corte_b.py:186` | `aplicar_09_corte_b.py:217` |
-| `diff_reclassificar_partido` | `diff_reclassificar_partido.py:73` | `diff_reclassificar_partido.py:229` |
-
-A autópsia chama o mensal diretamente e consome o mesmo mapa. Chamadores externos à cópia [nao verificado]. [diff_reclassificar_partido.py:179](/home/ronald/wt-codex-feriado-sem-limite-do-suprimido-183443/app/ponto/management/commands/diff_reclassificar_partido.py:179)
-
-## REDs e mutantes para o Opus
-
-| RED | Mutante a matar |
-|---|---|
-| **Retorno canônico.** Produzir 201 vetos com os três motivos reais e conferir o mapa inteiro, incluindo o PK que fica fora da trilha. Cobrir lote guardado com várias empresas, chamada por empresa e escopo vazio. `fechamento.py:510`, `:969`, `:1412`, `:1422` | Voltar a `set` de PKs, substituir motivos por texto genérico ou limitar o retorno aos primeiros 200. |
-| **Célula e corte B.** Produzir vetos de motivos distintos em ordem invertida e exigir os mesmos pares ordenados na saída e no JSON. Na célula, com dinheiro idêntico, exigir rollback, `INVALIDO`, erro com e sem `--json` e ausência de `(nenhum campo move)`. No corte B, cobrir o ensaio com DIFF e o apply com rollback antes da restauração, foto preservada e sem JSON final. `celula_veredito_velho.py:178`, `:207`, `:257`, `:268`, `aplicar_09_corte_b.py:206`, `:221`, `:289`, `:361` | Trocar o motivo no texto ou no JSON, publicar falso zero na célula ou deixar o apply do corte B continuar após veto. |
-| **Diff com vetos.** Usar um PK só da autópsia, um só da frota e um em comum com motivos diferentes. Exigir uma entrada por PK, com o motivo da frota no PK em comum. No ensaio, exigir rollback, `INVALIDO`, erro com e sem `--json` e ausência das tabelas. No apply, exigir rollback de cadastro e dinheiro, foto preservada e ausência de JSON final. Usar o ensaio sem vetos como controle de `VALIDO`. `diff_reclassificar_partido.py:170`, `:179`, `:224`, `:229`, `:317` | Descartar o veto da autópsia, duplicar o PK, dar precedência à autópsia, omitir `barrados` no JSON, publicar um DIFF normal após veto ou terminar o ensaio com sucesso. |
-| **Colisão de destinos.** Nos três comandos e nos dois modos, usar uma sentinela com dois hard links. Exigir recusa antes de consulta ou escrita e bytes intactos. Cobrir caminho literal, relativo, alias por symlink, mesmo destino inexistente e destinos distintos como controle. `celula_veredito_velho.py:58`, `aplicar_09_corte_b.py:174`, `diff_reclassificar_partido.py:59` | Remover `samefile`, trocar o `or` por `and`, exigir existência para a igualdade por `realpath` ou atrasar a guarda até depois da foto. |
-
-`git diff --check` passou. Compilei os quatro arquivos em memória e comparei os blocos `except` com a base via AST. Suíte, REDs, mutantes e execução dos comandos [nao verificado]. `fechamento.py:1`, `celula_veredito_velho.py:1`, `aplicar_09_corte_b.py:1`, `diff_reclassificar_partido.py:1` [nao verificado]
-
-<details>
-<summary>Diff aplicado, sem contexto</summary> [nao verificado]
-
-```diff
---- a/ponto/services/fechamento.py
-+++ b/ponto/services/fechamento.py
-@@ -511 +511 @@
--    """Recalcula as empresas no atomic do chamador e devolve o conjunto de PKs barrados."""
-+    """Recalcula as empresas no atomic do chamador e devolve {pk_barrado: motivo}."""
-@@ -517 +517 @@
--        return set(barrados)
-+        return barrados
-@@ -519 +519 @@
--    barrados = set()
-+    barrados = {}
-@@ -521 +521 @@
--        _, pks_barrados = recalcular_fechamento_mes(
-+        _, barrados_da_empresa = recalcular_fechamento_mes(
-@@ -524 +524 @@
--        barrados.update(pks_barrados)
-+        barrados.update(barrados_da_empresa)
-@@ -551,2 +551,2 @@
--    `retornar_barrados=True` devolve `(resultado, pks_barrados)`, com o retorno habitual
--    e uma tupla de todos os PKs que a guarda barrou na escrita desta chamada.
-+    `retornar_barrados=True` devolve `(resultado, barrados)`, com o retorno habitual
-+    e o mapa {pk: motivo} de todos os vetos da guarda na escrita desta chamada.
-@@ -1422 +1422 @@
--        return retorno, tuple(barrados_na_escrita)
-+        return retorno, {pk: motivo for pk, (_, motivo) in barrados_na_escrita.items()}
---- a/ponto/management/commands/celula_veredito_velho.py
-+++ b/ponto/management/commands/celula_veredito_velho.py
-@@ -59,2 +59,7 @@
--        if o['json'] and o['antes'] and os.path.realpath(o['json']) == os.path.realpath(o['antes']):
--            raise CommandError('--json e --antes devem apontar para caminhos reais distintos.')
-+        json_path, antes_path = o['json'], o['antes']
-+        if json_path and antes_path and (
-+            os.path.realpath(json_path) == os.path.realpath(antes_path)
-+            or (os.path.exists(json_path) and os.path.exists(antes_path)
-+                and os.path.samefile(json_path, antes_path))
-+        ):
-+            raise CommandError('--json e --antes devem apontar para arquivos distintos.')
-@@ -135 +140 @@
--        barrados = set()
-+        barrados = {}
-@@ -202 +207 @@
--        pks_barrados = sorted(barrados)
-+        vetos = sorted(barrados.items())
-@@ -205 +210 @@
--                              f'PKs: {pks_barrados}')
-+                              f'PKs e motivos: {vetos}')
-@@ -268,2 +273,2 @@
--                           'barrados': [{'pk': pk, 'motivo': 'guarda do recálculo'}
--                                        for pk in pks_barrados]}, fh, indent=1)
-+                           'barrados': [{'pk': pk, 'motivo': motivo} for pk, motivo in vetos]},
-+                          fh, indent=1)
---- a/ponto/management/commands/aplicar_09_corte_b.py
-+++ b/ponto/management/commands/aplicar_09_corte_b.py
-@@ -175,3 +175,7 @@
--        json_path = o.get('json')
--        if json_path and o['antes'] and os.path.realpath(json_path) == os.path.realpath(o['antes']):
--            raise CommandError('--json e --antes devem apontar para caminhos reais distintos.')
-+        json_path, antes_path = o.get('json'), o['antes']
-+        if json_path and antes_path and (
-+            os.path.realpath(json_path) == os.path.realpath(antes_path)
-+            or (os.path.exists(json_path) and os.path.exists(antes_path)
-+                and os.path.samefile(json_path, antes_path))
-+        ):
-+            raise CommandError('--json e --antes devem apontar para arquivos distintos.')
-@@ -216,0 +221 @@
-+                vetos = sorted(barrados.items())
-@@ -220 +225 @@
--                        f'PKs: {sorted(barrados)}')
-+                        f'PKs e motivos: {vetos}')
-@@ -359,2 +364,2 @@
--                           'barrados': [{'pk': pk, 'motivo': 'guarda do recálculo'}
--                                        for pk in sorted(barrados)]}, fh, indent=1)
-+                           'barrados': [{'pk': pk, 'motivo': motivo} for pk, motivo in vetos]},
-+                          fh, indent=1)
---- a/ponto/management/commands/diff_reclassificar_partido.py
-+++ b/ponto/management/commands/diff_reclassificar_partido.py
-@@ -60,2 +60,7 @@
--        if o['json'] and o['antes'] and os.path.realpath(o['json']) == os.path.realpath(o['antes']):
--            raise CommandError('--json e --antes devem apontar para caminhos reais distintos.')
-+        json_path, antes_path = o['json'], o['antes']
-+        if json_path and antes_path and (
-+            os.path.realpath(json_path) == os.path.realpath(antes_path)
-+            or (os.path.exists(json_path) and os.path.exists(antes_path)
-+                and os.path.samefile(json_path, antes_path))
-+        ):
-+            raise CommandError('--json e --antes devem apontar para arquivos distintos.')
-@@ -174 +179 @@
--            barrados = set()
-+            barrados = {}
-@@ -178 +183 @@
--                        _, pks_barrados = recalcular_fechamento_mes(
-+                        _, barrados = recalcular_fechamento_mes(
-@@ -181 +185,0 @@
--                        barrados.update(pks_barrados)
-@@ -226,0 +231 @@
-+                    vetos = sorted(barrados.items())
-@@ -230 +235 @@
--                            f'PKs: {sorted(barrados)}')
-+                            f'PKs e motivos: {vetos}')
-@@ -233,0 +239 @@
-+                        raise _Rollback()
-@@ -281 +287 @@
--        if cxr:
-+        if cxr and not barrados:
-@@ -296 +302 @@
--        if alvo is not None:
-+        if alvo is not None and not barrados:
-@@ -311 +317,20 @@
--        # ---- o DIFF
-+        if barrados:
-+            comparativo = 'INVALIDO'
-+            self.stdout.write(f'Comparativo de dinheiro/TXT {comparativo}.')
-+            por_colab, entram, saem = {}, [], []
-+        else:
-+            comparativo = 'VALIDO'
-+            por_colab, entram, saem = self._comparar(antes_f, depois_f, antes_x, depois_x)
-+        if o['json']:
-+            with open(o['json'], 'w') as fh:
-+                json.dump({'plano': [{'te': t.pk, 'de': t.tipo_base, 'para': n} for t, n in alvos],
-+                           'por_colab': {str(k): v for k, v in por_colab.items()},
-+                           'entram': entram, 'saem': saem,
-+                           'comparativo': comparativo,
-+                           'barrados': [{'pk': pk, 'motivo': motivo} for pk, motivo in vetos]},
-+                          fh, indent=1)
-+            self.stdout.write('lista: %s' % o['json'])
-+        if barrados:
-+            raise CommandError('A guarda impediu o recálculo completo da frota.')
-+
-+    def _comparar(self, antes_f, depois_f, antes_x, depois_x):
-@@ -352,6 +377 @@
--        if o['json']:
--            with open(o['json'], 'w') as fh:
--                json.dump({'plano': [{'te': t.pk, 'de': t.tipo_base, 'para': n} for t, n in alvos],
--                           'por_colab': {str(k): v for k, v in por_colab.items()},
--                           'entram': entram, 'saem': saem}, fh, indent=1)
--            self.stdout.write('lista: %s' % o['json'])
-+        return por_colab, entram, saem
-```
-
-</details>
-
-_9050 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9051 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
