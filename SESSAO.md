@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 29/11/2026 06:08:48.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (24.9 MB). Acoes na janela: **795**.
+**Medido em 29/11/2026 06:16:00.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (25.0 MB). Acoes na janela: **797**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 06:14:13 | Bash | Espera única pelo próximo rc | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]; date +%H:%M` |
+| 06:09:09 | Bash | Espera única pelo próximo rc | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]; date +%H:%M` |
 | 06:04:03 | Bash | Espera única pelo próximo rc | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; [ $r = 0 -o $r = 3 ]; date +%H:%M` |
 | 06:03:58 | Bash | Lançar push em fundo | `cd /home/ronald/saas-hasner; mkdir -p logs/E4D-CONTRATO-ROTA-B/push; cat > logs/E4D-CONTRATO-ROTA-B/push/lanca.sh <<'EOF' cd /home/ronald/saas-hasner bash bin/push.sh > logs/E4D-CONTRATO-ROTA-B/push/push.log 2>&1 </dev/null echo "rc=$? $(date +%H:%M:%S)" > logs/E4D-CONTRATO-ROTA-B/push/r.rc EOF setsid bash logs/E4D-CONTRATO-ROTA-B/push/lanca.sh >/dev/null 2>&1 </dev/null & date +%H:%M` |
 | 06:03:53 | Bash | Commit dos docs do marco | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/-home-ronald-saas-hasner/c68ef5fd-0ed1-4737-bd15-71fbd19b34f8/scratchpad; cat > $S/msg_docs.txt <<'EOF' E4D-CONTRATO-ROTA-B: docs do marco do pouso bd8973793 -- RELATO (pouso NO AR, FERIADO c11p opus APROVA com PAREI ! B3, lei FERIADO-GUARDA-11, WRAPPER-2 c4), BACKLOG (E4D NO AR, fila SMOKE-CHROMIUM-ENCERRA-0) OBRA: E4D-CONTRATO-ROTA-B LEI-AKITA: ori ...` |
