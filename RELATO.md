@@ -11109,6 +11109,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**30/11 04:03:00 disjuntor (NEGOU CHAVE)** -- agente a5989598db02cc692 -- Bash -- alvo sha1:4d28bd2083 (6931 car., na trilha privada)
+
 **30/11 03:40 vigia da esteira** -- esteira em espera de janela: 8 fatias prontas, reabre 04:45.
 
 **30/11 03:07:29 disjuntor (NEGOU CHAVE)** -- agente a591d1035575c495f -- Bash -- alvo sha1:d11d1c702f (7126 car., na trilha privada)
