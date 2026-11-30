@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 30/11/2026 11:35:00.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (159.3 MB). Acoes na janela: **1176**.
+**Medido em 30/11/2026 11:46:00.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (159.3 MB). Acoes na janela: **1162**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -1172,17 +1172,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 23:50:11 | Bash | Trees com ponto/f e roda o test_disjuntor de novo | `S=/tmp/claude-1001/-home-ronald-saas-hasner/c68ef5fd-0ed1-4737-bd15-71fbd19b34f8/scratchpad; cd /home/ronald/wt-b3solta-190334; python3 - <<'PY' p='bin/tests/test_disjuntor.sh'; s=open(p).read() a='''s/\\$/\\tf/" \| git mktree')"''' assert s.count(a)==2, s.count(a) s=s.replace(a, '''s/\\$/\\tf/" \| git mktree \| sed "s/^/040000 tree /;s/\\$/\\tponto/" \| git mktree')"''') a2=''' # c5: a arvore e o ...` |
 | 23:50:00 | Bash | Regra do juiz mao_unica | `cd /home/ronald/wt-b3solta-190334; grep -n "def mao_unica" -A40 bin/mao_unica.py \| head -60` |
 | 23:49:54 | Bash | Como o selo b3_solta faz o merge ser mão única | `cd /home/ronald/wt-b3solta-190334; grep -n '^_arv()' -A8 bin/tests/test_b3_solta_sozinho.sh \| grep -n 'mktree\\|ponto\\|app/' \| head; grep -n 'def merge_obra' -A40 bin/disjuntor.py \| grep -n 'mao_unica\\|dupla' \| head` |
-| 23:43:09 | Bash | Aplica a adaptação e roda o test_disjuntor | `S=/tmp/claude-1001/-home-ronald-saas-hasner/c68ef5fd-0ed1-4737-bd15-71fbd19b34f8/scratchpad; python3 - $S/b3c6_viz.py <<'PY' import sys; p=sys.argv[1]; s=open(p).read() a="""assert s.count(a) == 2 s = s.replace(a, '" est, mot = estado_b3(ob, None, raiz, agora, solta)"')""" b="""assert s.count(a) == 3 s = s.replace(a, '" est, mot = estado_b3(ob, None, raiz, agora, solta)"') troca('" est, mot = esta ...` |
-| 23:43:02 | Bash | Mutante v4 inteiro | `cd /home/ronald/wt-b3solta-190334; sed -n 1968p bin/tests/test_disjuntor.sh` |
-| 23:42:58 | Bash | As 3 ocorrências da âncora | `cd /home/ronald/wt-b3solta-190334; grep -n 'est, mot = estado_b3(ob, None, raiz, agora)"' bin/tests/test_disjuntor.sh \| cut -c1-140` |
-| 23:42:55 | Bash | Confere a âncora literal | `cd /home/ronald/wt-b3solta-190334; grep -c 'est, mot = estado_b3(ob, None, raiz, agora)"' bin/tests/test_disjuntor.sh; sed -n 1766p bin/tests/test_disjuntor.sh \| cut -c1-80 \| cat -A \| head -2` |
-| 23:42:51 | Bash | Aplica a adaptação e roda o test_disjuntor | `S=/tmp/claude-1001/-home-ronald-saas-hasner/c68ef5fd-0ed1-4737-bd15-71fbd19b34f8/scratchpad; sed -i 's/\[ \$? = 3 \] \|\| return 49 # a arvore reprovada/[ $? = 3 ] \|\| return 147 # a arvore reprovada/' $S/b3c6_viz.py; grep -c 'return 147' $S/b3c6_viz.py; cd /home/ronald/wt-b3solta-190334 && python3 $S/b3c6_viz.py && bash -n bin/tests/test_disjuntor.sh && timeout 590 bash bin/tests/test_disjuntor. ...` |
-| 23:42:44 | Bash | Resto do caso b3 | `cd /home/ronald/wt-b3solta-190334; sed -n 420,445p bin/tests/test_disjuntor.sh` |
-| 23:42:41 | Write |  | `/tmp/claude-1001/-home-ronald-saas-hasner/c68ef5fd-0ed1-4737-bd15-71fbd19b34f8/scratchpad/b3c6_viz.py` |
-| 23:42:23 | Bash | Lê os casos b3 e b3_codex | `cd /home/ronald/wt-b3solta-190334; sed -n 405,420p bin/tests/test_disjuntor.sh; grep -n '^_livre()' -A8 bin/tests/test_disjuntor.sh; sed -n 1300,1330p bin/tests/test_disjuntor.sh` |
-| 23:42:19 | Bash | Onde os casos b3 e b3_codex caem | `cd /home/ronald/wt-b3solta-190334; grep -n 'return 50\\|return 60' bin/tests/test_disjuntor.sh;` |
-| 23:42:12 | Bash | Falhas do test_disjuntor na c5 | `cd /home/ronald/saas-hasner/logs/CUSTO-DE-COORDENACAO/b3solta; grep 'FALHA' c5/disjuntor.log \| cut -c1-80; tail -1 c5/disjuntor.log` |
-| 23:42:09 | Bash | Procura baseline do test_disjuntor | `cd /home/ronald/saas-hasner/logs/CUSTO-DE-COORDENACAO/b3solta; ls c5 c4; grep -l 'disjuntor: ' -r c5 c4 2>/dev/null \| head` |
-| 23:42:04 | Bash | Âncora estado_b3 na c5 e na c6 | `cd /home/ronald/wt-b3solta-190334; grep -n 'estado_b3(ob' bin/disjuntor.py; git show HEAD:bin/disjuntor.py \| grep -n 'estado_b3(ob'; ls -t logs/../../saas-hasner/logs/CUSTO-DE-COORDENACAO/b3solta/ 2>/dev/null \| head` |
-| 23:41:56 | Bash | Âncoras dos mutantes cx1/cx2 | `cd /home/ronald/wt-b3solta-190334; grep -n 'cx1-porta-le-estado\\|cx2-porta-nao-libera' -A3 bin/tests/test_disjuntor.sh \| head -12` |
-| 23:35:38 | Bash | Conta except e roda test_disjuntor | `S=/tmp/claude-1001/-home-ronald-saas-hasner/c68ef5fd-0ed1-4737-bd15-71fbd19b34f8/scratchpad; cd /home/ronald/wt-b3solta-190334; git diff \| grep -c '^+.*except'; git status --porcelain; timeout 590 bash bin/tests/test_disjuntor.sh > $S/b3c6_disj.txt 2>&1; echo "rc=$?"; grep -iE 'FALH\|FAIL' $S/b3c6_disj.txt \| head; tail -1 $S/b3c6_disj.txt` |
