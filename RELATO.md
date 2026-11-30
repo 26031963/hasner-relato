@@ -11111,6 +11111,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**30/11 06:02:58 disjuntor (NEGOU CHAVE)** -- agente a750f17305d0449b6 -- Bash -- alvo sha1:eaa4bfaa6c (11665 car., na trilha privada)
+
 **30/11 05:47:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:eb320ed6c6 (225 car., na trilha privada)
 
 **30/11 04:29:10 disjuntor (NEGOU MODELO)** -- agente principal -- Agent general-purpose -- alvo sha1:ff4e55fcb4 (43 car., na trilha privada)
@@ -16650,6 +16652,12 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 05:47 PUXADA CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c9/opus5d -> opus leitura (escalada 5d: fronteira de ameaca DENTRO/FORA) | travada por: nada
 - 05:55 colhido TELA-DIZ-TIPO-DO-TOQUE tipo12/r.rc (05:54 mtime) rc=0 -- commit cf126302a: Batida.ENTRADA/SAIDA em proximo_tipo_de/POST legado/glifo, catraca por no, cor pela sugestao, resposta sem expansao; git grep -w nomes removidos = 0 importador
 - 05:55 PUXADA TELA-DIZ-TIPO-DO-TOQUE tipo12 recorte ponto api core relatorios --dir -> pista | travada por: nada
+- 06:01 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c9/opus5d (agente, handback em c9/opus5d/laudo.md) -- FRONTEIRA: so erro da sessao; hardlink/symlink/TOCTOU/Stops concorrentes FORA; DENTRO 1#,2,3,6,7b,9prime; 4 = PERGUNTA DE DESENHO
+- 06:01 DECIDIDO PELA LEI contrato item 2 (lancado na hora, setsid) + 7b PARADA 5 (mais restritiva): despacho DESTACADO, marca no ato, reserva nunca solta | contestavel
+- 06:01 PUXADA CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c10 -> Codex construtor (rc_sem_colher.py + selo); itens 5/7b ao opus depois | travada por: nada
+- 06:02 colhido TELA-DIZ-TIPO-DO-TOQUE tipo12/recorte.rc (06:01 mtime) rc=1 -- FAILED 6/8154, todas do diff: ruff B023, contrato cru, JS por posicao bater_ponto_v2, lista sem relogio, dedup 127 nos 2 kernels
+- 06:02 PUXADA TELA-DIZ-TIPO-DO-TOQUE tipo13 -> Codex construtor (as 6 na origem, sem teto) | travada por: nada
+- 06:03 TELA-DIZ-TIPO-DO-TOQUE tipo13 recusada pelo PORTAO (janela 06:00-07:30, 2a vaga com a c10 do ACORDA viva; rc 2, Codex nao chamado) -- relanca quando a vaga soltar | travada por: vaga
 - 09:08 REORDENA raia INSTRUMENTO do Codex (aval 0905, motivo: tamanho e lista fechada pelos 4 dossies rc 0): PISTA3-CHROMIUM-SAI (10-20 linhas, so app/docs) > INVENTARIO-GERADOR (220-380, bin/ fora da lista); CODEX-CUSTO-POR-OBRA e PISTA3-NA-ESTEIRA -> fila do opus 02/12. BACKLOG ORDEM-VIVA-2911-0905 e RAIAS atualizados; a vaga de instrumento abre so depois do pouso da WRAPPER-2. PRONTO do 0905: 4 dossies rc 0, verordem verde.
 - 09:09 colhido DESLIGADO-PORTA-DO-CHAMADO c13/inteira/r.rc (09:06) rc=1: job 1129085344_523a8810 sha 523a8810, Ran 18546, FAILED (failures=1), oom=0 -- unico vermelho chamados.tests.test_contract_status_literal em colaboradores/services/desligamento.py:272 (`_vivas_ancoradas('fechado')` casa o PAT de tupla literal); mypy e chromium VERDES na inteira (o INTERNAL ERROR local era do ambiente). PUXADA DESLIGADO-PORTA-DO-CHAMADO c14 -> vaga 1, Codex construtor em wt nova (logs/DESLIGADO-PORTA-DO-CHAMADO/c14/wt.txt), selo intocado, sem allowlist; a wt 170518 fica com o .mypy_cache de root (erro meu 08:5x) ate o descarte.
 - 09:11 colhido DESLIGADO-PORTA-DO-CHAMADO c14/r.rc (09:09) rc=0 (c14/r.md.rc idem): a literal vira decidir(status_local, 'ENCERRAR').novo_estado (mesma via de encerrar, chamados/models.py:1902); conferido aberto/em_analise/registrado -> fechado; commit 63934a5d6 na wt 090726, 0 except, ruff ok, local status_literal 4 OK + sem_banco 10 OK + ancoras 1 OK. Inteira pre-opus da c14 lancada na pista3 (logs/DESLIGADO-PORTA-DO-CHAMADO/c14/inteira/).
