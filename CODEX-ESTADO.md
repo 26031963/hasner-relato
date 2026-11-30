@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 06:44** · publicado em **30/11/2026 06:43** (UTC-3)
+> Ultima resposta processada: **30/11/2026 06:51** · publicado em **30/11/2026 06:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/11 06:51 · sessao b5f0dacd37d6 · TELA-DIZ-TIPO-DO-TOQUE · verificador · origem=Code
+
+BLOQUEIA 2
+
+## FILA
+
+### 1. Os três bloqueios do ver9
+
+1. **Resposta ainda aberta. Cor e ícone do botão principal curados.** Painel e confirmação v2 calculam `tipo_sugerido` pelo mesmo `proximo_tipo_de`, cada um no instante da própria requisição. Os dois usam a sugestão para pintar o botão e o SVG herda `currentColor`. Na fixture das 12h30, a sugestão `E` dá verde nos dois. Às 08h30, `S` dá laranja. A confirmação adicional do POST legado é outra tela, com botão laranja e `E` fixo. `app/core/views.py:242–259,275–278` · `app/ponto/services/triagem_batida.py:193–209` · `app/templates/core/dashboard_colaborador_v2.html:30–38` · `app/templates/ponto/bater_ponto_v2.html:28–30,110–117` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:83–113,133–141` · `app/templates/ponto/triagem/turno_confirmar.html:9–18`
+
+   - **Os dois kernels** obtêm a mensagem de criação, dedup, reuso e colisão de `resposta_batida.py`. **O writer do POST HTML continua ativo**, inclusive em `/ponto/bater-v2/`. No dedup antecipado escreve só `status='ja_registrada'` e `id`. Na colisão descarta o conflito da porta, reconsulta e escreve `status`, `id`, `tipo` e uma `mensagem` fixa. No reuso delega ao serializador. No sucesso escreve `tipo_batida`, `rotulo_batida` pelo catálogo e `hora_registro` pelo relógio do ramo, também passado à porta. `apto` e v2 HTML compõem “registrada” e exibem essa hora. `app/api/views.py:529–532,660–664,772–792` · `app/api/views_core.py:515–518,651–655,766–786` · `app/ponto/urls.py:11–12` · `app/ponto/views.py:369–381` · `app/ponto/services/triagem_batida.py:631–632,669–673,703–730,762–771` · `app/templates/ponto/triagem/apto.html:4–17` · `app/templates/ponto/bater_ponto_v2.html:42–53`
+   - **Contraexemplo em memória.** Retratei a batida oposta entre o retorno da porta e a montagem do JSON. Os dois kernels preservaram `id=2`, `tipo=E` e `18:02` do conflito. O HTML devolveu `id=null`, `tipo=null` e o aviso genérico. `app/ponto/tests/test_dedup_retratada_c2.py:255–264,344–357` · `app/ponto/services/triagem_batida.py:705,718–727`
+
+2. **Fonte única dos códigos ainda aberta.** `proximo_tipo_de` e as guardas do POST HTML agora leem `Batida.ENTRADA/SAIDA`. O caminho ativo da fila retroativa ainda pode devolver `E/S` da tupla literal de `tipo_por_marcos`. A v2 compara `S`, preenche `E` se faltar sugestão e valida `E/S` no JS. `apto` compara literais para pintar, e a confirmação adicional envia `E` fixo. A declaração de `Batida.tipo` e a migração inicial têm os mesmos `choices` e `max_length=1`, conferidos por AST. `app/ponto/turnos.py:2462–2485,2501–2533` · `app/api/views.py:565–587` · `app/api/views_core.py:551–573` · `app/ponto/views.py:298,339,369` · `app/templates/ponto/bater_ponto_v2.html:83,104–117,160–178` · `app/templates/ponto/triagem/apto.html:4–9,88–97` · `app/templates/ponto/triagem/turno_confirmar.html:11` · `app/ponto/models.py:11–29` · `app/ponto/migrations/0001_initial.py:63`
+
+3. **Leitor do PDF curado.** O teste importa o desenhador do PDF e os códigos de `Batida`, tal como o desenho e a legenda. A busca na cópia pelos antigos exports `pdf_espelho.ENTRADA/SAIDA` ficou sem consumidor. O import e o desenho com ReportLab em execução ficam [nao verificado]. `app/relatorios/pdf_espelho.py:27,59–74,99–109` · `app/ponto/tests/test_glifo_saida.py:87–113`
+
+### 2. Leitores fora do delta
+
+Nos leitores da cópia abaixo, a inspeção encontrou os contratos preservados pelo delta. O JSON curto do HTML e os sinais offline são caminhos já presentes no laudo fornecido. `app/ponto/services/triagem_batida.py:669–673,718–730` · `app/templates/ponto/bater_ponto_v2.html:383–399` · `app/static/pwa.js:107–165`
+
+| Valor | Quem lê |
+|---|---|
+| `Batida.ENTRADA/SAIDA` | O modelo monta `TIPO_CHOICES`. Os kernels usam os códigos na validação, nas guardas e na resolução da entrada sincronizada. O POST HTML, a triagem, o painel, o PDF e o dublê C2 também leem o modelo. `app/ponto/models.py:11–17` · `app/api/views.py:424,591,619,762` · `app/api/views_core.py:410,582,610,756` · `app/ponto/views.py:298,339,369` · `app/ponto/services/triagem_batida.py:642` · `app/core/views.py:258,277` · `app/relatorios/pdf_espelho.py:67,106` · `app/ponto/tests/test_dedup_retratada_c2.py:61–65` |
+| `proximo_tipo_de` e `tipo_sugerido` | Painel e triagem chamam o juiz. Os dois `/api/me` publicam o resultado como `proxima_batida`. Os dois kernels consultam o juiz no registro ao vivo. A v2 e `apto` leem a sugestão no formulário, no botão e, pelo formulário, no aviso offline. O teste de `/api/me` passou em memória nos dois kernels com o dublê atualizado. Leitura pelo APK [nao verificado]. `app/core/views.py:255–278` · `app/ponto/services/triagem_batida.py:193–209` · `app/ponto/views.py:268–283` · `app/api/views.py:306–307,354,556–564` · `app/api/views_core.py:294–295,342,542–550` · `app/templates/ponto/bater_ponto_v2.html:83,104–117,357–399` · `app/templates/ponto/triagem/apto.html:88–97,229–232,275–280` · `app/ponto/tests/test_api_me_hora_entrada.py:24,39–55` |
+| `data-col="mensagem"` | Os dois leitores encontrados são `v2Sucesso` e `v2Aviso`. Cada um cria o próprio nó e usa `querySelector` nele. Rodei os dois fragmentos JS em memória com DOM dublê. O texto chegou ao nó esperado em sucesso `E`, sucesso `S` e aviso. `app/templates/ponto/bater_ponto_v2.html:151–167` |
+| `ja_registrada`, `resposta_batida_existente`, `resposta_se_reutilizada` | Os kernels chamam `resposta_batida_existente` no dedup e `resposta_se_reutilizada` após a porta. A triagem chama a segunda no reuso, e ela delega à primeira. A v2 online lê `status` e `d.mensagem`, ficando com o aviso sem texto quando o campo falta. `apto` submete o formulário normal e o POST devolve o JSON cedo nos ramos de dedup, colisão e reuso. Os testes de API, F7 e offline também leem o status. `app/api/views.py:529–532,660–664` · `app/api/views_core.py:515–518,651–655` · `app/ponto/services/resposta_batida.py:49–75` · `app/ponto/services/triagem_batida.py:669–673,718–730` · `app/ponto/views.py:373–381` · `app/templates/ponto/bater_ponto_v2.html:169–186,365–377` · `app/templates/ponto/triagem/apto.html:204–230` · `app/api/tests/test_api_bater_ponto.py:271–283` · `app/ponto/tests/test_f7_ramo_quente.py:102–111` · `app/ponto/tests/test_batida_offline.py:78–89` |
+
+**PWA/offline.** O aviso local usa tipo e rótulo do formulário e hora do navegador. O PWA guarda e reenvia o tipo a `/api/ponto/bater/`, lê o JSON de `2xx` e remove a fila sem usar `status`, `tipo` ou `mensagem`. A API pode gravar outro tipo ao sincronizar. O comando antigo `testar_pwa` ainda espera `200/201` ou `400` da rota offline aposentada, que já devolve `410`. `app/templates/ponto/bater_ponto_v2.html:383–399` · `app/templates/ponto/triagem/apto.html:229–232,275–280` · `app/static/pwa.js:107–165` · `app/api/views.py:552–587` · `app/api/views_core.py:538–573` · `app/ponto/management/commands/testar_pwa.py:235–271` · `app/ponto/views.py:440–452`
+
+### 3. Mordida em memória
+
+Usei `unittest`, dublês de Django e Jinja2 para os fragmentos. Na cópia original passaram **2** testes AST do BUG127, **12** do contrato de tipo, **3** do relógio, **3** do painel/legado e **10** do C3 que dispensam `_meta` do ORM. Django integrado, navegador, banco, logs, ancestralidade Git e o recorte informado de 8.154 testes [nao verificado]. `app/api/tests/test_bug127_dedup_unico.py:66–93` · `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:327–550` · `app/core/tests/test_selo_teste_sem_relogio.py:66–84` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:95–205` · `app/ponto/tests/test_dedup_retratada_c3.py:52–61,86–245`
+
+| Mutação | Resultado |
+|---|---|
+| `{'status':'ja_registrada'}` direto ou segunda chamada direta a `resposta_batida_existente` | **Falhou nos dois kernels.** Uma segunda chamada via alias e um retorno montado com `payload['status'] = 'ja_registrada'` **passaram**. Trocar `ts_efetivo` por `agora` na atribuição original falhou. Sobrescrever `janela_ini` com `agora` logo antes da consulta passou. `app/api/tests/test_bug127_dedup_unico.py:54–93` · `app/api/views.py:526–532` · `app/api/views_core.py:512–518` |
+| Mensagem direta ou expansão às 07h04 | **Falhou nos dois kernels.** Desligar `_mutacoes_de_payload` derrubou os 12 subcasos de expansão, `dict`, `update` e subscript. Com chave calculada `'mensa' + 'gem'`, a catraca e o C3 de criação passaram. Executei o mutante nos dois kernels com catálogo `E → Chegada`: às 07h03 saiu “Chegada registrada às 07:03” e às 07h04 saiu “Entrada registrada às 07:04”. `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:240–263,293–314,402–419` · `app/ponto/tests/test_dedup_retratada_c3.py:129–147` · `app/api/views.py:781–792` · `app/api/views_core.py:775–786` |
+| Reintroduzir literal de tipo | A fronteira falhou para `return 'S'` em `proximo_tipo_de` e para `TIPO_ENTRADA: str = 'E'` no catálogo. A varredura nominal ainda aceita a declaração anotada fora dessa fronteira. `app/ponto/turnos.py:2533` · `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:33–41,342–371` |
+| Relógio e cor | Reintroduzir `timezone.now()` em `test_bater_turno_aberto_por_dia` falhou. Repor só a entrada da lista também falhou, assim como zerar o detector. Um comentário `# freeze_time` ainda basta para esconder uma leitura. Restaurar a cor por `turno_aberto` falhou na fixture das 12h30. `app/core/tests/testes_sem_relogio.txt:339–343` · `app/core/tests/test_selo_teste_sem_relogio.py:28–45,66–84` · `app/ponto/tests/test_bater_turno_aberto_por_dia.py:10–29` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:100–141` |
+
+### 4. Classes
+
+- **Segundo juiz e derivação paralela.** O juiz registrado da sugestão é `proximo_tipo_de`. Sobrevive `ponto.utils.proxima_batida_de`, que alterna pela última batida e cujo consumidor encontrado é o teste. No fluxo ativo, o POST HTML usa o `tipo` do formulário. Na fixture das 12h30, passei `S` e o ramo de registro recebeu `S` com `tipo_sugerido=E`. As listas de órfãs ainda pareiam sem ata, e `/ponto/turnos-abertos/` aplica o recorte próprio de 26 h. O censo B1 passou nas quatro verificações, com **78 B1, 81 derivações e 785 arquivos**. `app/core/juizes.py:215–219` · `app/ponto/utils.py:240–246` · `app/ponto/tests/test_proxima_batida.py:19–21` · `app/ponto/views.py:291–298,369–375,385–407` · `app/ponto/services/triagem_batida.py:176–209` · `app/ponto/utils_turno_orfao.py:19–47` · `app/core/tests/test_medida_turno_do_par.py:505–525,550–579`
+- **Segundo escritor e campo com dois significados.** As três cascas gravam pela mesma porta. O segundo escritor de **resposta** é o HTML. Nele, `ja_registrada` pode ser só status/ID ou o retrato completo do reuso. `turno_aberto` é booleano no painel e no `/api/me`, e retrato ou `None` na triagem. O `tipo` da fila descreve o toque enfileirado, enquanto o `tipo` da resposta descreve a batida devolvida pelo servidor. `app/api/views.py:639–664` · `app/api/views_core.py:630–655` · `app/ponto/services/triagem_batida.py:193–205,669–730` · `app/ponto/services/resposta_batida.py:61–75` · `app/core/views.py:253–254,275–277` · `app/api/views.py:352–354,781–787` · `app/api/views_core.py:340–342` · `app/static/pwa.js:107–118`
+- **Relógio, `except` e fallback.** O painel passa o mesmo `agora` às duas consultas. Continua possível chamar `proximo_tipo_de` sem instante e ler o relógio dentro do juiz. O HTML lê o relógio na triagem e de novo no ramo quente. O último delta não introduz `except` de produção. Permanecem o `except Exception` retroativo que troca os marcos por `None`, o retorno do tipo do cliente quando faltam marcos ou há ambiguidade e o `default:'E'` da v2. `app/core/views.py:242–259` · `app/ponto/turnos.py:2462–2485,2488–2502` · `app/ponto/services/triagem_batida.py:129–130,629–632` · `app/api/views.py:575–587` · `app/api/views_core.py:561–573` · `app/templates/ponto/bater_ponto_v2.html:104`
+- **Batida de chão em runtime.** O último delta preserva as guardas do POST. S126 sinaliza e segue para o registro. Uma entrada com turno aberto fora desse ramo ainda retorna a confirmação antes de chegar à porta. A v2 ainda aborta o envio sem selfie e prossegue sem GPS. Os kernels mantêm `403` por situação e `400` por tipo inválido. Na porta, competência fechada poupa o fato de chão, e a colisão oposta automática continua podendo devolver `None`. `CLAUDE.md:145–148` · `app/ponto/views.py:298–353,369–375` · `app/templates/ponto/bater_ponto_v2.html:335–347,357–363` · `app/api/views.py:401–425` · `app/api/views_core.py:387–411` · `app/ponto/registro_batida.py:153–175`
 
 ## 30/11 06:44 · sessao d5014332c34b · CUSTO-DE-COORDENACAO · verificador · origem=Code
 
@@ -644,54 +692,4 @@ BLOQUEIA 2
 }
 ```
 
-## 30/11 03:18 · sessao 0113e48ca18a · E4C-F8 · sonda · origem=Code
-
-**1. Rodou segundo o anexo.** A sonda emitiu o JSON das três empresas. O anexo não contém linha de erro. O código de saída efetivo do envelope está [nao verificado]. [bin/sonda_leitura.sh:249](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/bin/sonda_leitura.sh:249)
-
-**2. `total_AUTO`, `itens_AUTO` e `batida_pks_AUTO` completa por empresa.** Transcrição do anexo [nao verificado].
-
-```json
-{
-  "2": {"total_AUTO": 3, "itens_AUTO": 2, "batida_pks_AUTO": [168529, 168553, 168598]},
-  "3": {"total_AUTO": 0, "itens_AUTO": 0, "batida_pks_AUTO": []},
-  "4": {"total_AUTO": 0, "itens_AUTO": 0, "batida_pks_AUTO": []}
-}
-```
-
-**3. `pergunta_pks_consulta_fonte2` por empresa.** Transcrição do anexo [nao verificado].
-
-```json
-{
-  "2": [51350, 51682, 51683, 52312, 52313, 53231, 53232, 53971, 53972, 54688, 58661, 58803, 60953, 61270, 62790],
-  "3": [],
-  "4": []
-}
-```
-
-**4. `recusa_motivo_por_contagem` por empresa.** Transcrição do anexo [nao verificado].
-
-```json
-{
-  "2": [
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 51350, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 51682, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 51683, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 52312, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 52313, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 53231, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 53232, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 53971, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 53972, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 54688, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 58661, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 58803, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 60953, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 61270, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 62790, "total": 1}
-  ],
-  "3": [],
-  "4": []
-}
-```
-
-_9483 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9484 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
