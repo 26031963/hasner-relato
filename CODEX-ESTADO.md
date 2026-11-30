@@ -1,7 +1,232 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 22:44** · publicado em **29/11/2026 22:45** (UTC-3)
+> Ultima resposta processada: **29/11/2026 22:53** · publicado em **29/11/2026 22:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 22:53 · sessao f683ed6c4dd9 · CLAUDE-MD-ENXUTO-2 · leitura · origem=Code
+
+# RASCUNHO CLAUDE-MD-ENXUTO-2 v2
+
+## MEDIDA
+
+A cópia indicada como `b81fa076e21ae096b04f196469acd031fc2e5c04` tem **61.345 B e 537 linhas** em `CLAUDE.md`. São **13.185 B** a mais que os 48.160 B registrados no vivo em 21/11 e **13.767 B** a mais que os 47.578 B da cópia usada na leitura anterior. A cópia atual não tem `.git`. A identidade do objeto Git e a medição atual de `/usage` ficam [nao verificado]. (CLAUDE.md:1–537, app/docs/BACKLOG.md:3086, app/docs/RELATO.md:1056)
+
+**O recorte conservador chega a 57.456 B e 498 linhas. Faltam 11.956 B para 45.500 B.** A montagem em memória substituiu 10.142 B por 6.253 B, incluindo os ponteiros, para uma economia líquida de **3.889 B**. Uma segunda montagem, com seis transferências de texto operativo, chegou a **44.546 B e 397 linhas**, 954 B abaixo do teto. A segunda montagem exige corte de localização e precedência dos textos da 7b. Os dois números medem `CLAUDE.md`, incluindo títulos, UTF-8 e quebras de linha. (CLAUDE.md:1–537,255,293–314,363–369,381–420,447–470,512–532, app/docs/PISTA.md:3–14)
+
+| Seção na cópia | Bytes / linhas | Trecho candidato a sair e texto que fica | Destino do literal | B poupados líquidos |
+|---|---:|---|---|---:|
+| Primer | 793 / 13 | Detalhe de geração e guarda do diagrama. Fica `Diagrama: app/docs/INFRA.md#diagrama`. (CLAUDE.md:7–8) | **INFRA**, novo `#diagrama`. A geração já é descrita no PRIMER. (app/docs/PRIMER.md:2–5) | 68 |
+| 0. LEI-AKITA | 5.350 / 64 | Repetição após o fim da citação L-110. Ficam a citação completa, o item 13 e `Aplicacao: LAPIDES.md#lap-74. Condicoes de dinheiro: 7b.` (CLAUDE.md:45–60,501–502) | **LAPIDES**, nova `lap-74`, com o trecho literal de aplicação. (app/docs/LAPIDES.md:3–11,788–798) | 375 |
+| 1. O QUE E | 323 / 6 | Seção integral. (CLAUDE.md:78–83) | — | 0 |
+| 2. INFRA | 2.430 / 11 | Geometria da VM, rotas, lista de apps e repetição do merge. Ficam `INFRA.md#vm`, `#rotas`, `#apps`, `#merge`, a autoridade de `Empresa`, `FAST-FORWARD` e a remissão a RAIAS E POUSO 5. Ficam também cpuset, fronteiras dos bancos, deploy e sombra. (CLAUDE.md:84–94,358–362) | **INFRA**, sob as quatro âncoras. VM, rotas, merge e apps já têm locais de consulta. (app/docs/INFRA.md:4–12,24–37,70–78,89–90) | 322 |
+| 3. TESTES | 5.910 / 50 | História O182 `lap-03` **184 + 93 B**, senha `lap-04` **322 B**, resize e container irmão `lap-06`/`lap-39` **74 B**, explicação do veredito `lap-40`/`lap-41` **448 B**, entrada de `holerite` `lap-42` **18 B**, falhas de montagem `lap-44` **456 B**. Ficam o comando junto ao título, composição e trava, fonte e modo da senha, isolamento, comando de veredito com `tail -1` e rc, `--dir` e escritor único da montagem. (CLAUDE.md:95–127,130–143) | **LAPIDES**, nos locais nomeados, com os excertos literais que ainda faltarem. (app/docs/LAPIDES.md:81–128,457–519) | 1.595 |
+| 4. ZONAS INVIOLAVEIS | 2.247 / 28 | História forense da `CELULA-DIA` **214 B** e histórico do tripwire B5-j **363 B**. Ficam os três campos do carimbo, a exceção por cadastro, escritores e leitores, o universo e as fronteiras dos dois selos. Ponteiros `LAPIDES.md#lap-75` e `LAPIDES.md#lap-63`. (CLAUDE.md:153–171) | **LAPIDES**, nova `lap-75` e complemento literal da `lap-63`. (app/docs/LAPIDES.md:697–709,788–798) | 577 |
+| 4a. TABULEIRO E LAMPADAS | 533 / 7 | Quatro enunciados operativos e ponteiro existentes. (CLAUDE.md:173–179) | — | 0 |
+| 4b. ENCERRAMENTO DO ESTRUTURAL | 2.222 / 6 | Prosa da ordem histórica da RODADA 3. Ficam `ESTRUTURAL.md#rodada-3`, os sete nomes congelados da linha, L-099, teto, contratos e os quatro parâmetros atuais. (CLAUDE.md:180–185, bin/tests/claude_md_regras.ref:1–115) | **ESTRUTURAL**, âncora na RODADA 3 e complemento com a redação literal da origem. (app/docs/ESTRUTURAL.md:22–27,46) | 124 |
+| 5. OS JUIZES | 235 / 4 | Proveniência O224. Fica `A TABELA mora em app/docs/JUIZES.md (lookup).` (CLAUDE.md:186–189) | **JUIZES**, proveniência e tabela já no destino. (app/docs/JUIZES.md:3–17) | 47 |
+| 6. CONDUTAS | 3.454 / 23 | Exemplo decimal **17 B** e menção ao incidente de 27/08 **18 B**. Ficam o ponteiro de abertura para `app/docs/CONDUTAS.md`, a conversão obrigatória, as três condições do smoke e a trilha de auditoria. (CLAUDE.md:190–191,205–209) | **CONDUTAS**, exemplo no texto e incidente na descrição do smoke. (app/docs/CONDUTAS.md:48–49,73–81) | 35 |
+| 6b. CCT VIGILANTES | 2.215 / 30 | Números históricos e transição O211 **366 B**, explicação da confusão entre hora reduzida e adicional **164 B**. Ficam `LAPIDES.md#lap-76` e `#lap-71`, vigência e cobertura, aplicação por empresa, desempate, lacunas, regra de 60 min, adicional de 20% e rubrica 0025. (CLAUDE.md:213–241) | **LAPIDES**, nova `lap-76` e complemento literal da `lap-71`. (app/docs/LAPIDES.md:773–780,788–798) | 530 |
+| 7. CRON | 914 / 12 | Proveniência O224 e explicação da espera por arquivo. Ficam a fonte única, a espera pelo arquivo anterior, o lookup em `app/docs/CRONS.md`, `LAPIDES.md#lap-68`, o aviso SUPRA_JUIZ e a idempotência. (CLAUDE.md:243–254) | **CRONS**, proveniência e explicação já registradas. (app/docs/CRONS.md:3–16,36–51) | 126 |
+| 7b. MODO DE TRABALHO | 34.448 / 279 | Prosa de apresentação das cinco consolidações. Ficam nomes, apelidos, textos operativos e os 17 ponteiros de PISTA. `LAPIDES.md#lap-77` guarda os cabeçalhos originais. O ponteiro específico de NOTURNO após CODEX 6 custa **30 B** e o ponteiro geral do PRINCIPIO à `lap-73` custa **8 B**, ambos já debitados. (CLAUDE.md:269–275,316–322,376–380,458–465,476–478,509–512) | **LAPIDES**, nova `lap-77` e `lap-73` existente. **PISTA** mantém os 17 blocos de referência byte a byte. (app/docs/LAPIDES.md:788–798, app/docs/PISTA.md:8–18, bin/tests/pista_blocos.ref:1–17) | 90 |
+| 8. MANUTENCAO | 271 / 4 | Seção integral. (CLAUDE.md:534–537) | — | 0 |
+| **Total** | **61.345 / 537** | **57.456 B / 498 linhas** na montagem conservadora. (CLAUDE.md:1–537) | | **3.889** |
+
+Os destinos numerados `lap-74` a `lap-77` e as novas âncoras de consulta são escolhas deste rascunho. Na montagem, toda redação removida que ainda não consta literal no destino tem local indicado para cópia. A presença dos novos destinos no commit fica [nao verificado]. (app/docs/LAPIDES.md:3–11,31–34,788–798)
+
+## DESENHO
+
+**Do `c8807a4598c8`, seguem valendo** o teto de 45.500 B, a revisão cláusula a cláusula com o mutante 30→90, a transferência literal com ponteiro, a preservação dos nomes e dos blocos de PISTA e o pouso próprio de instrumento. O aval registra o arquivo `c8807a4598c8` e o corpo `46b054bc1f93`. Os 8k tokens ficam para nova medição do `/usage`. O ENXUTO original consta **NO AR** e o RACIONAL tem pouso registrado em `5693e462`, embora o BACKLOG ainda diga “registrada”. PISTA-NO-ANEXO segue aberta em obra própria. (app/docs/PROMPTS.md:2741, app/docs/BACKLOG.md:1098–1100,3086, app/docs/RELATO.md:1047,1056,6169,6245)
+
+**O que envelheceu.** A conta anterior de 45.145 B pertencia à cópia de 47.578 B. Hoje, a 7b sozinha tem **34.448 B**, 11.914 B acima dos 22.534 B do rascunho fornecido. A seção 3 cresceu **1.331 B**, a 4b **313 B**, a 6 **163 B** e a 0 **46 B**. Não há base para transpor a margem de 355 B do rascunho anterior. O rito geral AVAL-RASCUNHADO-PELO-CODEX, o congelamento de 21/11 e a exigência de LEI-AKITA no texto do aval foram suspensos. O recorte volta agora pela ordem específica de 29/11, que manda o Codex reconferir, o opus aplicar e a obra esperar a W2. O texto e os bytes após o pouso da W2 ficam [nao verificado]. (CLAUDE.md:14–77,95–144,180–185,190–212,255–533, app/docs/RELATO.md:1056,16481, app/docs/CORTES.md:621–630, app/docs/BACKLOG.md:8,1940, app/docs/PROMPTS.md:3304)
+
+**NOTURNO já mora na `lap-73`.** A linha registra “NOTURNO (e) 1,5 / (b) 2,3 / (b) parcial 4,6, falha Codex 0”, conforme o aval de 10:4x que substituiu o de 10:3x. CODEX 6 manteve a classificação e a tabela de dez obras. O movimento da v2 é pôr `(historia: LAPIDES.md#lap-73)` ao fim de CODEX 6, com âncora explícita no destino. A economia por remoção na cópia atual é **0 B**. A igualdade byte a byte com a linha histórica de 87 B fica [nao verificado]. (CLAUDE.md:458–466, app/docs/LAPIDES.md:788–798, app/docs/PROMPTS.md:1671–1672, app/docs/RELATO.md:6232–6239, app/docs/BACKLOG.md:3086)
+
+| Entrada posterior a 21/11 | Texto desta cópia e origem |
+|---|---|
+| SIMPLIFICA-V3 e CUSTO F1 v2 | PRINCIPIO passou a reger classificação MAO UNICA/MAO DUPLA, proporcionalidade, suite verde e LEI-AKITA no commit. Fila pendente vira aviso por mudança de estado, B1 sai a cada Stop, cota é aviso e B3 segura o merge de MAO UNICA. A seção 6 ficou proporcional, com a porta de abertura do construtor declarada mais restritiva. O pré-verificador de **todo construtor** segue escrito em CODEX 5. (CLAUDE.md:62–70,199–200,255–292,447–457,467–469, app/docs/CORTES.md:626–630, app/docs/PROMPTS.md:2795,3099,3200, app/docs/RELATO.md:847) |
+| Suites e pistas | Pista 2 certifica por **camadas, SHA e run inteiro**, com LABELS, `Ran = Found − podados`, rc 0 e `oom=0`. `--dir` com recorte ou inteira `pre-opus` roteia à pista 3, com as bordas de VM e transporte escritas na seção 3. A pista 2 fica sob pedido direto. (CLAUDE.md:99–106,129,267–268, app/docs/PROMPTS.md:2802,2853–2855,3253, app/docs/RELATO.md:14137–14140,14168) |
+| Fim do ESTRUTURAL | BATERIA pela regra verde nas quatro famílias de dinheiro entrou como quarto parâmetro, junto a 20/20, ESPELHO-VERDADE e FOLHA-ONLINE. (CLAUDE.md:182, app/docs/CORTES.md:649, app/docs/PROMPTS.md:3005) |
+| DINHEIRO 2 | A guarda delimita onde a L-092 veda o caminho genérico. Fora da guarda, L-113 com impacto publicado antes e aviso ao DP. O corte GUARDA-10-B tirou a 10 e manteve a 09 no registro. Estado atual do banco [nao verificado]. (CLAUDE.md:486–495, app/docs/LEIS.md:156, app/docs/PROMPTS.md:2957–2958,2967) |
+| Agentes, coleta e vagas | AGENTE-NO-MODELO v6 traz papel e modelo na fonte, exceção sonnet, espera única de qualquer obra e limite de polling. V6-LISTA-ORFAS define o rc ainda não colhido. O wrapper passou a ter vagas por lease, teto 3 na cópia e N4 em obra própria. Dossiê, DEPENDENCIA-PUXA e VAGA-NUNCA-OCIOSA entram na abertura das obras. Opus verificador fica sem teto de vaga, com teto geral de dois construtores no texto e despacho específico na ordem viva. (CLAUDE.md:330–352,406–440,467–470, app/docs/PROMPTS.md:2951,3004,3011,3058–3059,3091–3093,3146,3243, app/docs/BACKLOG.md:1940) |
+| CODEX-FAZ-TUDO e WRAPPER-2 | O veto da CCM-OPCAO-A a teste/RED foi superado pelo RED-CERTO. A cópia descreve escrita de `bin/` comum e migrations, lista fechada do opus, limites `models/` × `models.py` e recibo `APROVA-DIFF`. O corte posterior do primeiro pai `refs/heads/main` está registrado para a W2, enquanto a prosa desta cópia ainda descreve a porta em termos gerais de merge. Rebasear e medir depois da W2 é parte do despacho. (CLAUDE.md:381–409,421–433, app/docs/PISTA.md:16–18, app/docs/PROMPTS.md:3177,3258,3265–3268,3282,3302, app/docs/BACKLOG.md:1940, app/docs/RELATO.md:16481–16483) |
+
+## RISCO
+
+O `git grep` indexado falhou por ausência de `.git`. `git grep --no-index -n -F CLAUDE.md -- bin/ app/` encontrou referências em **60 arquivos de `bin/` e 333 de `app/`**. Em `app/`, as referências inspecionadas são documentação, comentários, mensagens ou fixtures. Um parser de `CLAUDE.md` executado em `app/` fica [nao verificado]. (bin/codex_pergunta.sh:766–775, app/Dockerfile:12, app/core/hooks/pre-push.sh:48,79, app/core/placar_estrutural.py:105, app/chamados/tests/e3_r3_c11_mutantes.txt:467)
+
+| Leitor ou selo | O que ancora e o que quebra se mover |
+|---|---|
+| `test_suite_sh.sh` | Começa no prefixo `## 3. TESTES - COMANDO CANONICO` e lê até a primeira linha sem `\` final. Exige o comando `bin/suite.sh` e um único `--motivo` válido. Título renomeado, linha em branco, cerca Markdown ou link antes do comando quebram a leitura. A prosa após o comando fica fora do recorte. O selo também confere trava, LABELS, chamada de teste e imagem por ID. (CLAUDE.md:95–110, bin/tests/test_suite_sh.sh:22–74) |
+| `test_claude_md_regras_preservadas.sh` | Cobra 115 nomes da referência na união CLAUDE + PISTA, os nomes de pista nos dois arquivos, 17 hashes e seus ponteiros com `)`, além de destino para cada `lap-NN`. Remover `FAST-FORWARD`, tirar só a linha operativa, deixar lápide órfã ou alterar um byte de bloco PISTA faz o juiz cair. A base e as duas montagens mantêm 149 nomes no CLAUDE, 157 na união e 23 `L-NNN` no CLAUDE. O conservador mantém os 38 destinos já citados e passa a citar 43. (CLAUDE.md:1–537, bin/tests/test_claude_md_regras_preservadas.sh:43–78,89–118, bin/tests/claude_md_regras.ref:1–115, bin/tests/pista_blocos.ref:1–17) |
+| `test_lei_akita.sh`, pre-push e commit-msg | Lê o blob pelo SHA, procura `## 0. LEI-AKITA`, conta 13 itens até `## 1.` e exige `LEI-AKITA: origem=`. Mover um item para fora, trocar sua sintaxe ou retirar o molde quebra a checagem. O pre-push passa o SHA do push e o commit-msg usa o modo `--commit`. (CLAUDE.md:14–78, bin/tests/test_lei_akita.sh:17–47, bin/pre-push.sh:30–39, bin/commit_msg.sh:35–43) |
+| `test_agente_no_modelo.sh` | Recorta `3. AGENTES` até `4. SUITE UMA VEZ POR ARVORE` e `2. DESPACHO.` até `3. PERGUNTA.`. Compara papéis, modelo da exceção, rc 75/falha Codex, lista e âncora por nome do wrapper, forma da espera, teto 5 min/300 s e 3ª consulta em 10 min com o disjuntor. Trocar qualquer bloco por ponteiro quebra o selo. As duas montagens conservam os dois blocos byte a byte. (CLAUDE.md:330–353,421–441, bin/tests/test_agente_no_modelo.sh:290–337,371–400) |
+| `test_segredo_fora_do_argv.sh` | Varre todo `CLAUDE.md` pelo literal `-e DB_PASSWORD=`. Se a frase histórica reaparecer ali numa linha sem crase, dá vermelho. A montagem move a frase para a `lap-04` e conserva a porta e o modo do env-file. (CLAUDE.md:111–116, bin/tests/test_segredo_fora_do_argv.sh:17–48) |
+| `relato.sh`, raspador e selo de publicação | Ancoram o caminho da raiz e os três pontos de publicação: par de raspagem, `git add` e pathspec do commit. Mover o arquivo da raiz quebra esse contrato. Os documentos de destino da tabela ficam fora da lista explícita do espelho. Uma revisão que receba só o espelho precisa receber também os excertos movidos. (bin/relato.sh:125–157, bin/raspar_publico.py:19–40, bin/tests/test_relato_publica_claude_md.sh:10–31) |
+| Wrapper, disjuntor e guardas de caminho | `--anexo` concatena e raspa o conteúdo. ANEXO-ENXUTO decide pelo basename e admite `CLAUDE.md` nesse filtro em `1`, `contrato` e `final`. A regex do inventário veda o caminho ao Codex construtor. `raia_agente.sh` e seu selo usam a existência do arquivo para provar a raiz. Em `ARQUIVOS:`, `CLAUDE.md` sozinho também não abre Agent construtor opus. Reordenar prosa preserva esses predicados de caminho. (bin/codex_pergunta.sh:146–155,264–269,779–790, bin/disjuntor.py:1623–1625,1753–1760, bin/raia_agente.sh:19–29, bin/tests/test_raia_declarada_no_estado.sh:17, bin/tests/test_codex_pergunta.sh:980, bin/tests/test_agente_no_modelo.sh:162–168) |
+| Stop, B3 e censo do brief | Stop lê BACKLOG/RELATO e usa o estado para o aviso. B3 consulta o RELATO e valida `arquivo:linha`. Se uma referência antiga passar do fim do arquivo, o sítio deixa de valer. Se a linha ainda existir com outro texto, o número continua válido para o predicado e requer conferência humana. O censo lê os campos do brief, com herança, e o `CLAUDE.md:8` de `test_codex_n_vagas.sh` pertence à fixture. (bin/hook_stop_fila1.py:1550–1568,1693–1732,1751–1768, bin/disjuntor.py:684–757,1803–1878, bin/tests/test_codex_n_vagas.sh:61,484–491) |
+| Instruções e leitores registrados | Fabricante e verificador mandam ler o arquivo, com seção 0 explícita. O ODOMETRO teria recorte da 7b e teto de 25.000 B, mas consta estacionado sem commit. O gerador proposto de AGENTS consumiria 2/4/4a/4b e consta com questão de teto aberta. Execução desses dois leitores [nao verificado]. (bin/fabricante_prompt.md:4,51, .claude/agents/verificador.md:7–9, app/docs/BACKLOG.md:951,1101, app/docs/RELATO.md:6194–6201,6257) |
+
+Como prova em leitura, rodei `_julgar` com a base e as montagens em memória. Os quatro MORDE deram rc 1, assim como retirar `FAST-FORWARD`. O recorte da seção 3 deu rc 0 nas três versões e rc 1 com linha vazia ou cerca antes do comando. As checagens textuais de RAIAS 3/CODEX 2 passaram nas três versões e acusaram respectivamente 12 e 7 falhas ao trocar as aberturas dos blocos por ponteiros. O mutante **30→90 passou no juiz lexical**, por isso a revisão de cláusulas é condição de pouso. Os selos integrais, o pre-push, a régua e o `/usage` ficam [nao verificado]. (CLAUDE.md:95–96,330–357,421–441, bin/tests/test_suite_sh.sh:22–53, bin/tests/test_claude_md_regras_preservadas.sh:43–118, bin/tests/test_agente_no_modelo.sh:290–346)
+
+## PROIBIDO
+
+Apagar histórico, trocar predicado, teto ou precedência, substituir regra vigente por bloco histórico de PISTA, regravar `.ref` para obter verde ou tocar os leitores, hooks, wrapper, cron, código de negócio e produção nesta obra. `CLAUDE.md` está vedado ao Codex construtor. A aplicação cabe ao opus pelo despacho da ordem viva. (CLAUDE.md:142–171,255–269,389–405,520–521, app/docs/LEIS.md:135, app/docs/PISTA.md:8–18, app/docs/BACKLOG.md:1940, bin/codex_pergunta.sh:264–269)
+
+## NAO MUDA
+
+Ficam vigentes as 13 cláusulas e o molde AKITA, a porta literal da seção 3, os nomes e ponteiros, o PRINCIPIO, PARADA 1–4, RAIAS 3 e 4, CODEX 2, os `!`, DINHEIRO integral, o pré-verificador de todo construtor, a proporcionalidade do opus final e a precedência sobre PISTA. A tabela de dez obras de CODEX 6 continua vigente. Só sua linha retroativa de NOTURNO recebe o ponteiro histórico. (CLAUDE.md:14–76,95–110,255–292,330–357,421–465,476–505, app/docs/PISTA.md:8–14, app/docs/LAPIDES.md:792–794)
+
+## PRONTO
+
+1. No SHA candidato depois da W2, rodar `wc -c -l CLAUDE.md` e `test "$(wc -c < CLAUDE.md)" -le 45500`. Para a tabela, rodar `LC_ALL=C awk '/^# |^## /{if(NR>1)print b,n,s;s=$0;b=n=0}{b+=length($0)+1;n++}END{print b,n,s}' CLAUDE.md`. Registrar base, candidato e a medida antes/depois no RELATO. O `/usage` antes/depois é a medida separada pedida pela ordem viva. (CLAUDE.md:1–537,516–521, app/docs/BACKLOG.md:1940,3086)
+2. Rodar `git diff --check` e revisar `git diff --word-diff=porcelain "$base" "$candidato" -- CLAUDE.md app/docs`. Conferir cada remoção no destino com comparação literal, resolver os ponteiros e conferir o ator, gatilho, prazo, exceção e precedência de cada cláusula. Reprovar explicitamente 30→90 mesmo com o selo lexical verde. (CLAUDE.md:353–357, app/docs/LAPIDES.md:31–34,49–51, app/docs/BACKLOG.md:3086, bin/tests/test_claude_md_regras_preservadas.sh:55–78)
+3. Na cópia de aplicação, passar `bin/tests/test_claude_md_regras_preservadas.sh`, `bin/tests/test_suite_sh.sh`, `bin/tests/test_agente_no_modelo.sh`, `bin/tests/test_segredo_fora_do_argv.sh`, `bin/tests/test_relato_publica_claude_md.sh` e `LEI_AKITA_R="$PWD" LEI_AKITA_HEAD="$candidato" bash bin/tests/test_lei_akita.sh`. Conferir os 17 hashes e a igualdade dos conjuntos de nomes e `L-NNN` com a base. O PRONTO inclui o pré-verificador, a régua da árvore e pouso próprio conforme a ordem viva. (bin/tests/test_claude_md_regras_preservadas.sh:43–118, bin/tests/test_agente_no_modelo.sh:349–426, bin/tests/test_lei_akita.sh:17–47, bin/regua.sh:134–145, CLAUDE.md:358–362,447–457, app/docs/BACKLOG.md:1940)
+
+LEI-AKITA: origem=CLAUDE.md:1–537 e app/docs/BACKLOG.md:3086, testemunha=texto da cópia e app/docs/LAPIDES.md:788–798, RED=mutantes de forma e nome rc 1 e 30→90 detectado na revisão de cláusula, quem-mais-le=selos e leitores do censo, juizes novos=0, padrao=n/a (instrumento). (CLAUDE.md:62–70,353–357, bin/tests/test_suite_sh.sh:22–53, bin/tests/test_claude_md_regras_preservadas.sh:55–78)
+
+## PERGUNTAS-DA-FICHA
+
+1. **Autoriza transferir literalmente os seis blocos abaixo, com as linhas operativas e os ponteiros na 7b, e declarar que o literal nos novos destinos tem a mesma vigência do texto transferido?** A montagem mede **44.546 B**, co
+
+[truncado em 20000 de 22071 caracteres]
+
+## 29/11 22:51 · sessao 0d5ee676d83b · CUSTO-DE-COORDENACAO · leitura · origem=Code
+
+# RASCUNHO CUSTO-DE-COORDENACAO F2v2+F3 r2
+
+## MEDIDA
+
+Base informada `b81fa076e21ae096b04f196469acd031fc2e5c04`. A leitura foi da cópia exportada, sem metadados Git. Os hashes abaixo são os registrados nos documentos versionados. A atribuição por `git blame` é [nao verificado]. `CLAUDE.md:381–383` · `app/docs/RELATO.md:14137,14168,15643,16381`
+
+| Aval e item | Estado neste HEAD |
+|---|---|
+| **F2 v2 (1) — escritor fora da lei** | **PARCIAL. JÁ FEITO:** a F1 v8, pouso `824500282`, pôs o juiz único no merge. O B3 registra aviso e libera mão dupla depois da checagem de `APROVA-DIFF`. O recibo do opus final para merge que traz `bin/` ou migrations entrou com WRAPPER-2, pouso `c8fe9d364`. **Falta:** mandar o achado do pré-verificador e do escalonado à lista da obra, sem abrir volta nas admitidas pelo canário. O texto vigente ainda manda corrigir e chamar de novo. A triagem conta procedentes e o leitor de reprovação reconhece o final pelo prompt. `bin/mao_unica.py:220–237` · `bin/disjuntor.py:607–609,654–676,902–924,1011–1026,1299–1337,1415–1455` · `CLAUDE.md:447–457` · `app/docs/RELATO.md:15643,16380–16381` |
+| **F2 v2 (2) — regressão** | **PARCIAL. JÁ FEITO:** o recorte explícito tem transporte pela rota, pouso `b0cf0c2cd`. A pré-opus inteira da cópia ganhou a mesma rota no pouso `a6e4ed534`. **SUPERADO:** o host pista 2 dessa rota virou pista3 pelo `ROTA-PISTA3-2811-1625`. Hash desse corte [nao verificado]. **Falta:** a chamada pré-opus escolher automaticamente donos do diff e selos globais, ou executar só os selos de host quando o recorte for vazio. Hoje `--volta` calcula vizinhos e a pré-opus sem seleção envia todas as `LABELS`. O certificador de pouso exige a inteira. `bin/suite.sh:195–226,379–383,443–446,501–507` · `bin/pista_certifica.sh:61–95` · `app/docs/RELATO.md:14137,14168,15665` · `app/docs/PROMPTS.md:3253` |
+| **F2 v2 (3) — canário** | **ABERTO.** `bin/canario.py`, `bin/canario.conf` e `bin/tests/test_canario.sh` estão previstos no brief e ausentes da cópia. A classificação da F1 já existe. Falta aplicá-la ao canário nos dois consumidores, ler a etapa de `main` e registrar as transições. Ativação e pousos do canário [nao verificado]. `app/docs/RELATO.md:14209` · `bin/mao_unica.py:220–237` · `bin/disjuntor.py:902–924` · `bin/suite.sh:273–300,501–507` |
+| **F2 v2 (4) — CLAUDE.md no mesmo commit** | **ABERTO.** A §3 ainda anuncia a inteira pré-opus, e CODEX 5(b)–(d) ainda prescreve a volta após achado, a inteira e o escalonamento. PARADA 4 já descreve o B3 de mão dupla, pelo pouso `824500282`. Falta casar §3, PARADA 4 e CODEX 5 com a mesma regra de canário, no commit da F2 e antes da F3. `CLAUDE.md:95–110,288–292,447–457` · `app/docs/RELATO.md:14209,15643` · `app/docs/PROMPTS.md:3098,3101` |
+| **F3 — §7b vira índice** | **ABERTO.** SIMPLIFICA-V3 já pôs o PRINCÍPIO no vivo, pouso `6f48ecf3b`, merge `f71acc4bb`. A §7b ainda tem **279 linhas**, da 255 à 533, com regra executável e conduta no mesmo texto. O pedido de índice segue registrado depois da F2. `CLAUDE.md:255–533` · `app/docs/BACKLOG.md:2103,2285` · `app/docs/PROMPTS.md:3098` |
+| **F3 — selo v6 confere uma linha por regra** | **ABERTO.** `divergencia()` ainda extrai os blocos RAIAS 3 e CODEX 2, compara números e frases e exercita o juiz. Falta o selo de presença e destino de cada linha do índice, mantendo as provas de comportamento do juiz. `bin/tests/test_agente_no_modelo.sh:290–349,371–400` |
+| **F3 — seções protegidas e Pronto** | **ABERTO.** O arquivo tem **537 linhas**. Nesta base, mantendo o restante do arquivo, cabem **41 linhas** na §7b, incluindo o título, para chegar a 299. As seções a conservar são 0, 3, 4, 6, 6b e 7, com a §3 tomada **depois** da F2. `/usage` atual e posterior [nao verificado]. `CLAUDE.md:14,95,145,190,213,243,255,534–537` · `app/docs/PROMPTS.md:3098` |
+
+**SUPERADO na autoria.** O despacho de F2 inteira para opus, registrado em 26/11, cede ao aval anexo `SO-A-LISTA-FECHADA-NO-OPUS-2911-2115`. O juiz que permite dividir a obra já está no código, pelo pouso `c8fe9d364`. Nesta cópia, o ponteiro ainda é `ORDEM-VIVA-2911-1700` e a linha ainda agrupa F2/F3 na raia opus. A publicação da nova ordem e do novo ponteiro [nao verificado]. `app/docs/RELATO.md:14209,16380–16381` · `app/docs/BACKLOG.md:8,1940` · `bin/codex_pergunta.sh:266–285,802` · `bin/disjuntor.py:2221–2234`
+
+**Produção no dossiê raspado de 26/11.** O verificador somava **157.754.998 tokens em 58 chamadas** às 20:38:04 e **168.862.787 em 64 chamadas** às 21:29:38. A meta usa a referência publicada de 157,8 M, portanto **abaixo de 78,9 M tokens/dia**. Tokens atuais, inteiras atuais por obra, regressões escapadas e os dois pousos qualificadores [nao verificado]. `r.txt`, seção 5 · `app/docs/RELATO.md:14197` · `bin/codex_limite_estado.py:185–213`
+
+## DESENHO
+
+**F2 (1) e (3).** Um leitor do blob `refs/heads/main:bin/canario.conf`, com `etapa=1|2|parado`, atende suite e triagem. Etapa 1 admite mão dupla com diff sem `app/`. Etapa 2 admite mão dupla. Configuração inválida ou ausente, diff ilegível e mão única mantêm a inteira e a conduta anterior. A triagem usa o hash da chamada, mantém o registro de procedentes e devolve o aviso para a sessão lançar o achado na linha da obra no BACKLOG. O escalonado é identificado como `nao e a leitura final`. A reprovação do opus final exigido continua voltando a 5(a). A sessão é a única escritora da etapa, por commit e linha no RELATO. `app/docs/RELATO.md:14197,14209` · `bin/codex_pergunta.sh:539–541,1055–1066` · `bin/disjuntor.py:187–189,902–924,1011–1026,1313–1332` · `CLAUDE.md:262–264,447–457`
+
+**F2 (2).** Usar o diff da base comum com `main` até o HEAD da obra, com status para preservar o julgamento de apagados. Selecionar donos diretos em `app/<label>/` e `app/templates/<label>/` pela fonte `LABELS`, mais a lista existente de selos globais quando houver dono. Enviar a seleção pela rota atual. Recorte vazio é um ramo próprio, antes do transporte e do Django, com a pasta de selos de host e o marcador `PRE-OPUS RECORTE VAZIO: so selos de host` após o verde. Hoje seleção vazia vira inteira, e o laço dos selos de host mora na régua. `app/docs/RELATO.md:14197` · `bin/mao_unica.py:220–258` · `bin/suite.sh:195–226,274–290,443–446,501–512,561–569` · `bin/vizinhos_da_volta.py:126–129` · `bin/regua.sh:23,134–145`
+
+**Arquivos da cura e autoria.** Para os selos, o juiz lê o texto da base e o da cópia. A coluna indica a classificação pelo texto desta cópia e, para o selo novo, pelo conteúdo descrito neste rascunho. `bin/codex_pergunta.sh:276–285,330–340`
+
+| Item | Arquivos e responsável | Arquivo em comum |
+|---|---|---|
+| F2 (1) e (3) | **Opus:** `bin/disjuntor.py` e `bin/tests/test_disjuntor.sh`. **Codex construtor:** `bin/canario.py` e `bin/canario.conf` na construção inicial. A sessão grava as mudanças de etapa. **Opus:** `bin/tests/test_canario.sh` no desenho proposto, pois nomeia o juiz e o disjuntor para provar os dois consumidores. `bin/codex_pergunta.sh:276–285` · `bin/tests/test_disjuntor.sh:2–6` · `app/docs/RELATO.md:14209` | `bin/disjuntor.py` × **B3-SOLTA**. O despacho está registrado. Estado atual da execução [nao verificado]. `app/docs/RELATO.md:16573` |
+| F2 (2) | **Codex construtor:** `bin/suite.sh`, `bin/tests/test_suite_motivo.sh` e, se reutilizar a leitura do diff ou ajustar a descrição da cobertura, `bin/vizinhos_da_volta.py`. **Opus:** `bin/mao_unica.py` se expuser ali a leitura comum de status, `bin/tests/test_mao_unica.sh` para essa mudança e `bin/tests/test_suite_rota_pista.sh`, que já nomeia `pista_certifica.sh`. `bin/codex_pergunta.sh:276–285` · `bin/mao_unica.py:240–258` · `bin/tests/test_mao_unica.sh:6–17` · `bin/tests/test_suite_rota_pista.sh:79,173–186` · `bin/vizinhos_da_volta.py:12–30` | `bin/suite.sh` × **PISTA3-NA-ESTEIRA** e **SUITE-POR-IMPACTO**. O restante da primeira e a retomada da segunda estão no BACKLOG. Trabalho simultâneo sobre o arquivo [nao verificado]. `app/docs/BACKLOG.md:1177,1940,2223` |
+| F2 (4) e F3 | **Opus aplica:** `CLAUDE.md`, com rascunho Codex. **Opus:** `bin/tests/test_agente_no_modelo.sh`. **Codex construtor**, se precisarem de ajuste: `bin/tests/test_suite_sh.sh` e `bin/tests/test_claude_md_regras_preservadas.sh`, mantendo o conteúdo sem menção a arquivo fechado. `CLAUDE.md:389–393` · `bin/codex_pergunta.sh:266–285` · `bin/tests/test_agente_no_modelo.sh:7–27` · `bin/tests/test_suite_sh.sh:22–53` · `bin/tests/test_claude_md_regras_preservadas.sh:55–77` | `CLAUDE.md` × **F2/F3**, **CLAUDE-MD-ENXUTO-2** e WRAPPER-2 c10, registrado na fila da cópia. Aplicação em série. `app/docs/BACKLOG.md:1940,2285,3086` |
+| F3 — referência ao Stop | `bin/hook_stop_fila1.py` é **fechado, opus**. Para a F3 ele entra como referência do índice. `bin/codex_pergunta.sh:280` · `bin/hook_stop_fila1.py:997,1642` | `bin/hook_stop_fila1.py` × **OBRA-PRONTA-ACORDA**. Entrega c5 e retorno para c6 registrados. Estado atual [nao verificado]. `app/docs/RELATO.md:15879,15886` |
+
+A trilha da sessão vai em `app/docs/RELATO.md` e na lista da obra em `app/docs/BACKLOG.md`. São registros do rito, fora da lista fechada. A reclassificação administrativa do aval 2115 inclui a ordem inteira e seu ponteiro no mesmo commit. As linhas 2235 e 2451 do anexo apontam para outras entradas nesta cópia. A célula de TELA-DIZ com `CONSTRUTOR opus` está na 2446. `CLAUDE.md:421–425,516–521` · `bin/codex_pergunta.sh:266–285` · `app/docs/BACKLOG.md:8,1940,2235,2446,2451` · `so_a_lista_fechada_no_opus_2911_2115.txt:1`
+
+### CLAUDE.md — literal de F2
+
+**§3, antes**, do parágrafo da rota até a frase de `rc 75`. `CLAUDE.md:99–107`
+
+```text
+`--only "ponto core"` recorta (na arvore viva SEGUE pela trava, de proposito), `--dir <copia>` roda contra COPIA
+(com recorte -- `--only` ou `--volta` -- ou com a INTEIRA `--motivo "pre-opus <OBRA>"` VAI A PISTA3 sozinho (pista 2 so por pedido direto, reserva -- ROTA-PISTA3-2811-1625), `ROTA PISTA: job=<id> sha=<40>`; pista fora ou fila
+acima de 30 min = `ROTA VM: <motivo>` pela trava; depois do aceite nunca cai na VM: falha de transporte = `ERRO-INFRA PISTA`
+rc 71; a inteira `pouso`, `--seco`, chamada sem `--dir`, `REGUA_DB`, flag depois de `--`, pre-push e sombra ficam na VM; selo `bin/tests/test_suite_rota_pista.sh`),
+`--parallel N` (1 a 8; teto do aval PISTA-2-CERTIFICA-EM-8, `auto` recusado) e `--espera <segundos>` repassam, `-- <resto>` leva so flag da lista fechada de `bin/suite.sh`.
+INTEIRA SO COM MOTIVO (aval TRAVA-MENOS-FILA-COM-SELO 11/11): sem `--only`/`--volta`, ou com um recorte que cubra todo app
+das LABELS, `--motivo "pre-opus <OBRA>"` ou `--motivo "pouso <OBRA>"`, senao rc 2; volta do meio = `bin/volta_intermediaria.sh`
+(`--volta <base>`: obra + vizinhos + selos globais, mais ruff e `test_disjuntor.sh`). Selo: `bin/tests/test_suite_motivo.sh`. **rc 75 = a vez nao
+chegou, NAO e vermelho.**
+```
+
+**§3, depois.** O comando canônico da linha 96 continua sendo a primeira linha da seção. O texto abaixo termina no mesmo ponto, antes de `` `bin/regua.sh` e `bin/pre-push.sh` seguem... ``. `CLAUDE.md:95–110` · `bin/tests/test_suite_sh.sh:22–53` · `app/docs/RELATO.md:14197,14209`
+
+```text
+`--only "ponto core"` recorta. Na arvore viva segue pela trava. `--dir <copia>` roda contra COPIA.
+INTEIRA SO COM MOTIVO (TRAVA-MENOS-FILA-COM-SELO): a selecao inteira exige `--motivo "pre-opus <OBRA>"` ou `--motivo "pouso <OBRA>"`. Sem motivo valido, rc 2. [nao verificado]
+PRE-OPUS COM CANARIO (CUSTO-DE-COORDENACAO-F2 v2): `bin/suite.sh --motivo "pre-opus <OBRA>" --dir <copia>` seleciona os apps donos do diff e os selos globais da volta quando o canario admite a obra. Recorte vazio roda a pasta de selos de host e, se verde, imprime `PRE-OPUS RECORTE VAZIO: so selos de host`. MAO UNICA, NAO SEI e obra fora do canario seguem com a inteira.
+Canario em `bin/canario.conf` de `refs/heads/main`. Etapa 1 admite so MAO DUPLA sem `app/` no diff. Etapa 2 admite toda MAO DUPLA. A sessao registra cada mudanca por commit e linha no RELATO. Dois pousos de instrumento sem regressao pega na inteira de pouso liberam a etapa 2. Regressao que escapou do recorte poe `etapa=parado` e volta ao inteiro. Configuracao ausente ou invalida vale como parado.
+A rota da copia com selecao ou inteira pre-opus usa pista3. Pista 2 fica por pedido direto. Fora ou fila acima de 30 min segue `ROTA VM` pela trava. Depois do aceite, falha de transporte da rc 71. A inteira `pouso` por esta porta, `--seco`, chamada sem `--dir`, `REGUA_DB`, flag depois de `--`, pre-push e sombra ficam na VM. Selo `bin/tests/test_suite_rota_pista.sh`.
+`--parallel N` aceita 1 a 8. `--espera <segundos>` repassa. `-- <resto>` leva so flag da lista fechada de `bin/suite.sh`.
+Volta do meio usa `bin/volta_intermediaria.sh` com `--volta <base>` para obra, vizinhos e selos globais, mais ruff e `test_disjuntor.sh`. Selo `bin/tests/test_suite_motivo.sh`. **rc 75 = a vez nao chegou, NAO e vermelho.**
+```
+
+**CODEX 5(b)–(d), antes**, entre o `(b)` e o `(e)` existentes. `CLAUDE.md:450–455`
+
+```text
+Achado: confere arquivo:linha; procedente -> corrige e chama de novo; descartado ("fila", "fora do escopo", "nao
+procede") -> 1 linha de motivo E vai ANEXO ao opus (resposta + linha da triagem), que decide fila ou bloqueio; sem opus,
+vai a lista do que falta. (c) Suite INTEIRA da arvore da obra VERDE; o opus final, UM so e depois dela [nao verificado]
+(SUITE-ANTES-DO-OPUS), e PROPORCIONAL (PRINCIPIO); opus reprovou -> volta ao (a), nunca direto a outro opus. (d) Mais de [nao verificado]
+3 voltas Codex na mesma obra -> [nome] ao opus sem esperar (nao e o opus final; vale quando o PRINCIPIO exige opus).
+```
+
+**CODEX 5(b)–(d), depois.** `app/docs/RELATO.md:14197,14209` · `CLAUDE.md:262–264,376–380,447–457` · `bin/disjuntor.py:1313–1337`
+
+```text
+Achado do CODEX-PRE-VERIFICADOR: confere arquivo:linha e registra a triagem. Na obra admitida pelo canario, procedente vira AVISO na lista da obra no BACKLOG e segue sem abrir volta. Fora do canario, procedente corrige e chama de novo. Descartado leva uma linha de motivo e vai anexo ao opus com a resposta e a triagem ou, sem opus, a lista do que falta.
+(c) SUITE-ANTES-DO-OPUS: pre-opus verde na arvore da obra, pelo recorte da secao 3 quando o canario admite e pela inteira nos demais casos. O opus final vem depois desse verde, uma vez por volta, guardado o PRINCIPIO e o APROVA-DIFF devido. Opus final reprovou, volta ao (a). [nao verificado]
+(d) Mais de 3 voltas Codex na mesma obra escalam ao opus sem esperar quando o PRINCIPIO exige opus. Identifique a chamada como `nao e a leitura final`. Na obra admitida pelo canario, achado do escalonado vira AVISO na lista da obra no BACKLOG e segue sem abrir volta.
+```
+
+**PARADA 4, antes e depois.** O acréscimo entra após a última linha literal abaixo. `CLAUDE.md:288–292` · `app/docs/RELATO.md:14197` · `bin/disjuntor.py:1011–1026,1313–1332`
+
+```diff
+      proprio merge): mao dupla passa com `AVISO B3 mao dupla <obra>: reprovacoes vao a lista` na trilha.
++     Na MAO DUPLA admitida pelo canario, achado do CODEX-PRE-VERIFICADOR e do opus escalonado vai a lista da obra no BACKLOG, sem abrir volta. A triagem continua contando. A reprovacao do opus final exigido segue CODEX 5(c).
+```
+
+### CLAUDE.md — literal de F3
+
+**Antes.** O título literal é `## 7b. MODO DE TRABALHO (regras de conduta -- vivem AQUI, nao se repetem em prompt)`. Os trechos que hoje repetem o código estão em PRINCÍPIO/PARADA 4, RAIAS 3 e CODEX 1–2. A versão a substituir é a resultante da F2. `CLAUDE.md:255–269,288–292,330–352,381–440` · `app/docs/PROMPTS.md:3098`
+
+**Depois.** Texto proposto para o índice. A prosa de conduta da F2 e a de título `PARADA E AUTONOMIA`, referida pela §0, continuam com título e texto próprios. A revisão integral de destino da prosa e das âncoras para fechar as 299 linhas depende da pergunta 3. `CLAUDE.md:72,270–314,353–374,441–505,509–532` · `bin/tests/test_claude_md_regras_preservadas.sh:55–77`
+
+```text
+## 7b. MODO DE TRABALHO
+
+CLASSIFICACAO PADRAO DE MAO UNICA: imposta em bin/mao_unica.py:mao_unica
+B1 E ENTREGA DO AGENTE: imposta em bin/disjuntor.py:_pretool
+AGENTE-NO-MODELO-CERTO (PISTA.md#agente-no-modelo-certo): imposta em bin/disjuntor.py:agente_nega
+AGENTE-NAO-ESPERA (PISTA.md#agente-nao-espera): imposta em bin/disjuntor.py:espera_nega
+POLLING POR ALVO: imposta em bin/disjuntor.py:polling_nega
+CENSO-ANTES-DA-VAGA: imposta em bin/disjuntor.py:_censo_nega
+CODEX-TRIAGEM-INDEPENDENTE (PISTA.md#codex-triagem-independente): imposta em bin/disjuntor.py:triagem
+IDENTIDADE DO VERIFICADOR FINAL: imposta em bin/disjuntor.py:_pretool
+REPROVA-E-DESENHO, CONTAGEM E LIBERACAO B3: imposta em bin/disjuntor.py:decide_b3
+B3 NO MERGE: imposta em bin/disjuntor.py:merge_obra
+APROVA-DIFF: imposta em bin/disjuntor.py:aprovacao_do_guardado
+AVISO DO STOP POR BORDA: imposta em bin/hook_stop_fila1.py:_avisos_por_borda
+LISTA FECHADA DO CONSTRUTOR: imposta em bin/codex_pergunta.sh:fechada
+INTEIRA SO COM MOTIVO: imposta em bin/suite.sh:_suite_inteira
+ROTA PISTA: imposta em bin/suite.sh:_rota_pista
+FORMA DA LEI-AKITA NO COMMIT: imposta em bin/tests/test_lei_akita.sh:julgar
+SUITE DO PRE-PUSH: imposta em bin/pre-push.sh:_teste_irmao
+```
+
+As âncoras acima apontam para símbolos da cópia. `_suite_inteira` classifica a seleção e o `if` seguinte impõe a recusa. A regra de pouso certificado e a conduta `SUITE-ANTES-DO-OPUS` pedem linhas próprias com seus destinos reais. A lista literal acima é o núcleo redigido do índice, com cobertura integral da §7b e preservação das referências ainda abertas. `bin/disjuntor.py:879,970,1299,1415,2031,2280,2373,2393,2434–2488` · `bin/hook_stop_fila1.py:997` · `bin/codex_pergunta.sh:283–285` · `bin/suite.sh:274–300,352` · `bin/pre-push.sh:122,184–198` · `bin/tests/test_lei_akita.sh:357` · `bin/pista_certifica.sh:41–100` · `bin/tests/pista_blocos.ref:1–17`
+
+## RISCO
+
+- **B3 e aprovação final são portas distintas.** O merge checa `APROVA-DIFF` antes de liberar a mão dupla pelo B3. O aviso de triagem precisa preservar a recusa por recibo ausente ou divergente e o retorno de 5(c) quando o opus final reprova. A entrada como escalonado também precisa ser distinta no prompt que o leitor realmente julga. `bin/disjuntor.py:187–189,607–609,654–676,1313–1332,1415–1455` · `CLAUDE.md:453–457`
+- **Seleção e árvore executada podem divergir.** O brief calcula o diff até HEAD. A rota pista3 pode fotografar `app/` sujo. Hoje o recorte vazio também tem o mesmo valor de shell que a seleção da inteira. São dois casos que o RED deve distinguir expressamente. `bin/suite.sh:198–216,274–277,418–445,561–569` · `brief_f2.md`, item 2
+- **A F3 pode deixar um texto fiel ao selo antigo e infiel ao índice, ou o contrário.** O selo v6 exige frases literais. O selo da dieta exige nomes, ponteiros e hash dos blocos históricos. As cláusulas de dinheiro, exportada e `!` da própria §7b também precisam de destino explícito no cotejo. `bin/tests/test_agente_no_modelo.sh:290–345` · `bin/tests/test_claude_md_regras_preservadas.sh:55–77` · `CLAUDE.md:278–281,476–505`
+
+## PROIBIDO
+
+Tocar produto, motor, `bin/pista_certifica.sh`, `bin/pre-push.sh`, `bin/regua.sh`, `bin/codex_pergunta.sh`, `.claude/` ou o bloco histórico de `app/docs/PISTA.md` pela F2. Introduzir `except` novo. Na F3, retirar lei de negócio, zona inviolável ou LEI-AKITA. Na reclassificação 2115, criar instrumento, tirar vaga de obra em voo ou mexer na N4 e na B3-SOLTA. `brief_f2.md`, PROIBIDO · `app/docs/PROMPTS.md:3098,3101` · `bin/tests/test_claude_md_regras_preservadas.sh:66–75` · `so_a_lista_fechada_no_opus_2911_2115.txt:1`
+
+## NAO MUDA
+
+Conservar a catraca, o `APROVA-DIFF` do diff que pousa onde devido, a inteira certificada no pouso e a régua vigente do pre-push. Mão única conserva a pré-opus inteira e o pré-verificador bloqueante em todas as etapas. Concorrência, schema e multi-tenant seguem o PRINCÍPIO. A F3 parte da §3 já entregue pela F2 e conserva, além dela, §0, §4, §6, §6b e §7. `bin/commit_msg.sh:29–45` · `bin/disjuntor.py:1313–1332,1415–1455` · `bin/pista_certifica.sh:41–100` · `bin/pre-push.sh:52–7
+
+[truncado em 20000 de 25170 caracteres]
 
 ## 29/11 22:44 · sessao 51359d36d955 · VIGIA-DISCO · construtor · origem=Code
 
@@ -568,65 +793,4 @@ Completei o dublê com uma pergunta respondida, a interface de leitura composta,
 - **Sem banco.** Passaram os 10 testes LU3 e os 20 do recorte R3/C6. O recorte ampliado executou 154 testes e teve 24 erros locais de importação, reproduzidos na c1. O executor legado derrubou 58 de 60 mutantes. Os outros dois tinham âncoras ausentes já na c1. `chamados/tests/test_e3_degrau_dono_e_porta.py:676` · `chamados/tests/test_e3_r3_c6_sem_banco.py:3` · `chamados/tests/e3_lu2_suite.py:10` · `chamados/tests/e3_degrau_mutantes.py:61`, `:86`, `:199`
 - **Pista e certificação [nao verificado].** Ficam com o Code o recorte `chamados ponto colaboradores`, a matriz F8, os selos ORM de calendário e procedência e os controles FIO-DUP/C8 e SILÊNCIO. O custo SQL real, a suíte inteira e o efeito em produção seguem **[nao verificado]**. A certificação cabe ao Code e ao opus. `chamados/tests/test_e4c_f8_matriz.py:34` · `colaboradores/tests/test_calendario_ultimo_recurso_le_o_c6.py:21` · `ponto/tests/test_procedencia_batida.py:117` · `ponto/tests/test_fechar3_troca_escala_gate.py:360` · `chamados/tests/test_f5_v5_guarda_sob_trava.py:326` · `docs/LEIS.md:147`
 
-## 29/11 21:26 · sessao 7d3b366839a1 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
-
-Corrigi os três testes no helper comum `_proteger_setembro`. O único arquivo alterado foi [ponto/tests/test_csf_turno_sem_marcos.py](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-105023/app/ponto/tests/test_csf_turno_sem_marcos.py:378). O diff tem 0 `except` novos. [nao verificado]
-
-**Causa.** A c18 passou a exigir `retratar_perguntas_absolvidas_por_celula(self.colab, hoje=timezone.localdate(self.agora), agora=self.agora)` no spy externo. `_consumir_lavra` substituía temporariamente esse spy por outro que chamava a função original. O consumidor entregava o par ao E2 e o spy externo registrava zero chamadas. A asserção agora fica no spy do próprio consumidor e exige uma única chamada com o colaborador e o par exatos. `3e3a1700:ponto/tests/test_csf_turno_sem_marcos.py:382,406,469` `chamados/reconciliador.py:1538` `ponto/tests/test_csf_turno_sem_marcos.py:462`
-
-**Raio da guarda.** A cura 1 do laudo já está no cartório. O veto preserva os protestos e a lavra ordinária de novembro segue. As asserções continuam exigindo `julgada_em` no ato, impressão nova, retenção `espelho_cobranca_indevida`, zero carimbo durante a lavra protegida e seu consumo, e igualdade das fotos da pergunta, decisões, célula da 09, TXT e retrato. No R1/R3, o consumo separado *depois* do fecho e da segunda lavra ainda caracteriza o carimbo legado cujo veto está na fila B2b. `ponto/services/cartorio.py:1577,1588,2008` `ponto/tests/test_csf_turno_sem_marcos.py:382,402,436,446` `chamados/services/fio.py:1549`
-
-| Campo observado | Quem escreve | Quem lê |
-|---|---|---|
-| `colab` | A fixture cria `self.colab`. O consumidor carrega o colaborador pelo ID do evento. `ponto/tests/test_csf_turno_sem_marcos.py:53` `chamados/reconciliador.py:1522,1529` | O E2 usa o colaborador na seleção e o spy confere o argumento. `chamados/reconciliador.py:681` `ponto/tests/test_csf_turno_sem_marcos.py:468` |
-| `hoje`, `agora` | O consumidor lê o instante e deriva o dia civil. A fixture fixa o instante esperado em cada consumo. `chamados/reconciliador.py:1508` `ponto/tests/test_csf_turno_sem_marcos.py:64,424,449` | O E2 usa o par na seleção e no carimbo. A asserção confere ambos. `chamados/reconciliador.py:664,686,707` `ponto/tests/test_csf_turno_sem_marcos.py:468` |
-| `EventoCelula.processado_em` | O consumidor grava `agora` após processar o lote. `chamados/reconciliador.py:1574,1582` | `eventos_pendentes` filtra pelo campo e o helper confere o instante de cada evento. `chamados/reconciliador.py:1412` `ponto/tests/test_csf_turno_sem_marcos.py:471` |
-
-**Sem banco.** Passaram 28 testes de adesão do cartório e relógio OS6. Na extração em memória, a c18 reproduziu `Actual: not called`, a c19 passou e o consumidor da c16 falhou por omitir o par. Morreram os mutantes que retiram `hoje` e `agora`, suprimem a chamada ou a duplicam. No RED da guarda, forçar o veto a falso derrubou a asserção do contador e recolocar `continue` após o contador derrubou a asserção da lavra de novembro. `ponto/tests/test_adesao_cartorio_memoria.py:208,591,605` `chamados/tests/test_os6_relogio_memoria.py:18` `chamados/reconciliador.py:1538` `ponto/tests/test_csf_turno_sem_marcos.py:468`
-
-**Pista 3 [nao verificado].** Módulo ORM `ponto.tests.test_csf_turno_sem_marcos`, incluindo os dois RED_4 e o R1/R3, e recorte `chamados ponto folha`. A certificação da suíte, dos motivos do RED e dos mutantes fica com o Code e o opus verificador. Gravado de produção da 09 e efeito nos seis do retrato **[nao verificado]**. `ponto/tests/test_csf_turno_sem_marcos.py:232,235,311`
-
-## 29/11 21:23 · sessao 55aae71bd88e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-A F4g alterou um único arquivo. No bloco `if _cids` de `PerguntaDisputa.trava_na_ordem`, o Colaborador passou a usar `select_for_update(no_key=True)`. O diff contém só esse argumento, com **0 `except` novos**, conferidos por AST. [chamados/models.py:2938](/home/ronald/wt-codex-dia-da-batida-juiz-unico-103044/app/chamados/models.py:2938) [nao verificado]
-
-Os selos dispensaram ajuste. A catraca E1 v7 reconhece o atributo `select_for_update` por AST e usa o método real para provar que enxerga as quatro travas. As ocorrências da forma antiga nas linhas 419 e 440 são fixtures de escopo. `git diff --check` passou. [chamados/tests/test_e1_v7_catracas.py:116](/home/ronald/wt-codex-dia-da-batida-juiz-unico-103044/app/chamados/tests/test_e1_v7_catracas.py:116) · [chamados/tests/test_e1_v7_catracas.py:392](/home/ronald/wt-codex-dia-da-batida-juiz-unico-103044/app/chamados/tests/test_e1_v7_catracas.py:392) · [chamados/tests/test_e1_v7_catracas.py:417](/home/ronald/wt-codex-dia-da-batida-juiz-unico-103044/app/chamados/tests/test_e1_v7_catracas.py:417) · [chamados/tests/test_e1_v7_catracas.py:438](/home/ronald/wt-codex-dia-da-batida-juiz-unico-103044/app/chamados/tests/test_e1_v7_catracas.py:438) [nao verificado]
-
-### Chamadores e `KEY SHARE`
-
-O censo estático encontrou 71 chamadas diretas e 13 pelo atalho `trava_do_colaborador`. **Nenhum chamador examinado exige explicitamente barrar o `KEY SHARE` da FK.** A emissão e a regularização se serializam pela mesma porta, e a regularização relê a disputa depois da aquisição. `FOR NO KEY UPDATE` mantém a exclusão entre escritores da linha e permite `KEY SHARE`. O veredito também lê e pode gravar batidas sob a trava. A intercalação desse caminho com um `INSERT` do app está [nao verificado]. [chamados/models.py:2898](/home/ronald/wt-codex-dia-da-batida-juiz-unico-103044/app/chamados/models.py:2898) · [chamados/services/disputa_emissao.py:539](/home/ronald/wt-codex-dia-da-batida-juiz-unico-103044/app/chamados/services/disputa_emissao.py:539) · [chamados/services/regularizacao_ext.py:117](/home/ronald/wt-codex-dia-da-batida-juiz-unico-103044/app/chamados/services/regularizacao_ext.py:117) · [colaboradores/services/feriado_do_posto.py:319](/home/ronald/wt-codex-dia-da-batida-juiz-unico-103044/app/colaboradores/services/feriado_do_posto.py:319) · [ponto/services/veredito_celula.py:231](/home/ronald/wt-codex-dia-da-batida-juiz-unico-103044/app/ponto/services/veredito_celula.py:231) · [ponto/services/veredito_celula.py:328](/home/ronald/wt-codex-dia-da-batida-juiz-unico-103044/app/ponto/services/veredito_celula.py:328)
-
-**Chamadas diretas**, caminhos a partir de `app/`
-
-| Área | Arquivo e linhas |
-| --- | --- |
-| Modelos, reconciliador e view | `chamados/models.py:302,506,777,971,1655,2123,2139,2253,2259,2469,2898,3225` · `chamados/reconciliador.py:576,691,1267` · `chamados/views_cobrar.py:218` |
-| Serviços de Chamados | `chamados/services/abertura.py:164` · `chamados/services/acoes_disputa.py:112,423` · `chamados/services/becos.py:53` · `chamados/services/declaracao_texto.py:301,303` · `chamados/services/disputa_emissao.py:539,1018,1024,1345,1500,1677,2001` · `chamados/services/fabrica_da_celula.py:365` |
-| Serviços de Chamados, continuação | `chamados/services/fio.py:750,923,1044,1059,1165,1667,2446` · `chamados/services/limbo_folgas.py:275` · `chamados/services/materializacao.py:1253,2204` · `chamados/services/regularizacao_ext.py:117,122` · `chamados/services/relavra_via.py:230` · `chamados/services/validacao.py:287,368,465,552,584,1156` |
-| Comandos de Chamados | `chamados/management/commands/backfill_decisoes_pergunta.py:247,261` · `chamados/management/commands/backfill_fio_morto_e4b.py:163,244,255` · `chamados/management/commands/estoque_l130_instante_sem_texto.py:78` · `chamados/management/commands/migrar_data_evento_dia_do_turno.py:389,403,488,500` · `chamados/management/commands/reatar_beco_folga_ao_limbo.py:112` · `chamados/management/commands/validar_classe_a.py:124` |
-| Colaboradores, Pautas e Ponto | `colaboradores/models.py:436` · `colaboradores/services/colaborador.py:81` · `pautas/management/commands/pauta_pago_x_devido_exportada.py:193` · `ponto/registro_batida.py:329` · `ponto/services/cluster_espurio.py:279` · `ponto/services/flip_batida.py:19` · `ponto/services/justificativa.py:41,80,129` · `ponto/services/veredito_celula.py:185` |
-
-**Pelo atalho** — `api/foto_recebida.py:73,90` · `chamados/models.py:3040,3123` · `chamados/reconciliador.py:679` · `chamados/services/disputa_emissao.py:1490,1746,1784` · `chamados/services/materializacao.py:1075` · `chamados/services/validacao.py:975` · `ponto/services/declarar_dia.py:190` · `ponto/services/veredito_celula.py:176,231`.
-
-### Testes sem banco e RED-CERTO [nao verificado]
-
-- **45 testes passaram sem banco.** Foram 15 de `test_e1_fila_v2_2_trava` e 30 de `test_e1_v7_catracas` e `test_selo_ordem_de_trava_disputa_colaborador`. Para os dois selos estáticos, usei `unittest.TestCase` em memória como substituto de `SimpleTestCase`, pois `django.test` estava indisponível. [chamados/tests/test_e1_fila_v2_2_trava.py:206](/home/ronald/wt-codex-dia-da-batida-juiz-unico-103044/app/chamados/tests/test_e1_fila_v2_2_trava.py:206) · [chamados/tests/test_e1_v7_catracas.py:51](/home/ronald/wt-codex-dia-da-batida-juiz-unico-103044/app/chamados/tests/test_e1_v7_catracas.py:51) · [chamados/tests/test_selo_ordem_de_trava_disputa_colaborador.py:25](/home/ronald/wt-codex-dia-da-batida-juiz-unico-103044/app/chamados/tests/test_selo_ordem_de_trava_disputa_colaborador.py:25) [nao verificado]
-- **`colaborador-for-update`** restaura em memória o método da base F4e. Conferi que o corpo restaurado difere do candidato apenas pela remoção de `no_key=True`. O RED esperado é o teste `test_insert_app_e_correcao_da_mesma_chave` falhar em `assertNotIn('40P01', estados)`, pois o `INSERT` espera o `KEY SHARE` da FK e a correção espera a chave única ocupada pelo `INSERT`. O candidato exige `INSERT` concluído e `23505` no `UPDATE`. A execução em PostgreSQL, a morte por essa asserção com `ERROR=0` e a certificação por Code e Opus estão [nao verificado]. [ponto/tests/test_f4e_ordem_batida.py:48](/home/ronald/wt-codex-dia-da-batida-juiz-unico-103044/app/ponto/tests/test_f4e_ordem_batida.py:48) · [ponto/tests/test_f4e_ordem_batida.py:241](/home/ronald/wt-codex-dia-da-batida-juiz-unico-103044/app/ponto/tests/test_f4e_ordem_batida.py:241) · [ponto/tests/test_f4e_ordem_batida.py:349](/home/ronald/wt-codex-dia-da-batida-juiz-unico-103044/app/ponto/tests/test_f4e_ordem_batida.py:349) · [ponto/models.py:106](/home/ronald/wt-codex-dia-da-batida-juiz-unico-103044/app/ponto/models.py:106) [nao verificado]
-
-**Na pista PostgreSQL**, a partir de `app/`. [config/settings/ci.py:6](/home/ronald/wt-codex-dia-da-batida-juiz-unico-103044/app/config/settings/ci.py:6) · [ponto/tests/test_f4e_ordem_batida.py:145](/home/ronald/wt-codex-dia-da-batida-juiz-unico-103044/app/ponto/tests/test_f4e_ordem_batida.py:145)
-
-```bash
-export PYTHONDONTWRITEBYTECODE=1
-alvo=ponto.tests.test_f4e_ordem_batida.OrdemBatidaF4e
-
-F4E_VARIANTE= python3 manage.py test "$alvo" \
-  --settings=config.settings.ci --parallel 1 --verbosity 2
-
-F4E_VARIANTE=colaborador-for-update python3 manage.py test \
-  "$alvo.test_insert_app_e_correcao_da_mesma_chave" \
-  --settings=config.settings.ci --parallel 1 --verbosity 2
-
-python3 manage.py test --settings=config.settings.ci --parallel 1
-```
-
-_9367 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9369 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
