@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 02:23** · publicado em **30/11/2026 02:23** (UTC-3)
+> Ultima resposta processada: **30/11/2026 02:28** · publicado em **30/11/2026 02:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/11 02:28 · sessao 95e899c13fc8 · TELA-DIZ-TIPO-DO-TOQUE · verificador · origem=Code
+
+BLOQUEIA 1
+
+**A catraca ainda deixa voltar o rótulo fixo no reuso da porta.** Recoloquei em memória, apenas no ramo `ja_registrada`, o ternário `'Entrada' if tipo == 'E' else 'Saída'` sobre a variável local do serializador. Com o catálogo de teste `S → Partida`, os dois kernels passaram a devolver `Saída já registrada às 18:02` em vez de `Partida já registrada às 18:02`. A catraca e os 45 testes Python da catraca e de dedup C1–C4 ficaram verdes. O teste com catálogo alternativo cobre a colisão, e o teste da tela recebe o catálogo padrão no reuso. O bloqueio fecha quando esse mutante cair no selo e o reuso tiver um RED com catálogo alternativo. `app/ponto/services/resposta_batida.py:7-18,42-63` · `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:45-68` · `app/ponto/tests/test_dedup_retratada_c2.py:296-306` · `app/ponto/tests/test_dedup_retratada_c3.py:58-73` · `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:242-253`
+
+### Os três contraexemplos da ver2
+
+| Contraexemplo | Resultado em memória na tipo5 |
+|---|---|
+| Comparação direta do campo `tipo` | **Fechado nas formas pedidas.** `.tipo`, `['tipo']` e `.get('tipo')` comparados com `'E'` foram barrados nos três arquivos. Ao restaurar o detector só de atributo, os seis subcasos do RED por chave e `.get` falharam. A comparação por variável intermediária e `batida['tipo'] in ('E','S')` ainda passam nos três arquivos. É a mesma lacuna do bloqueio acima. `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:17-28,45-95,97-132` |
+| Motivo da justificativa | **Fechado.** Rodei os corpos dos testes com a view, os dois serviços e `resposta_acao` reais, com estado, transação e mensagens simulados. O controle passou. Interpolar o dict inteiro ou trocar o motivo por `TEXTO SEM O MOTIVO` fez a asserção da frase falhar nos três caminhos, com a justificativa pendente e o chamado em análise. `app/ponto/tests/test_justificativa_encerra_origem.py:323-349,572-603` · `app/ponto/views.py:1854-1889` · `app/ponto/services/justificativa.py:187-196,480-493` · `app/core/respostas.py:47-71` |
+| Oposta `X`, toque `E` | **Fechado no servidor.** Os dois kernels devolveram `ignorada_intervalo`, `tipo='X'` e os dados da oposta, sem nova batida ou efeitos de criação. Retirar a guarda do catálogo voltou a gerar `KeyError('X')` nos dois. Inventar o rótulo `Entrada` derrubou as duas asserções do envelope. `app/ponto/registro_batida.py:105-119,168-175` · `app/ponto/services/resposta_batida.py:7-38` · `app/ponto/tests/test_dedup_retratada_c2.py:308-322` |
+
+### Primeira entrada
+
+`primeira_entrada_gravada` é uma projeção dos registros já carregados para exibição. Seus dois chamadores na cópia são os `api_me`, que passam os registros do **dia civil**, ordenados por `timestamp`, incluindo retratadas e voltas de intervalo. A extração é legítima para essa pergunta. A autoridade de jornada responde outra pergunta por `turno_aberto_de(...).entrada`, usando batidas vivas, pareamento e janela que atravessa a meia-noite. O dashboard já lê essa entrada. O diagnóstico de escala também seleciona uma primeira entrada, a partir dos turnos pareados por `data_turno`. O censo encontrou esses contratos distintos e nenhuma segunda autoridade para a mesma projeção de `api_me`. `app/api/views.py:293-309,354-357` · `app/api/views_core.py:281-297,342-345` · `app/core/juizes.py:215-222` · `app/ponto/turnos.py:2242-2261,2304-2334` · `app/core/views.py:167-182` · `app/ponto/services/diagnostico_escala.py:139-172`
+
+Nos dois `api_me`, executei a seleção e o pareamento com uma entrada às 21h da véspera e o turno ainda aberto às 03h. `hora_entrada` saiu `null` com o dia civil vazio, `00:10` com uma `E` retratada e `01:00` com a volta do intervalo. A entrada do turno seguiu às 21h nos três casos. Essa diferença já estava na seleção anterior do delta. O backlog documenta que o app usa `turno_aberto` para o botão. O significado que Android ou iOS atribuem a `hora_entrada` é [nao verificado]. `app/api/views.py:293-309,354-357` · `app/api/views_core.py:281-297,342-345` · `app/ponto/turnos.py:2252-2261,2304-2334` · `app/docs/BACKLOG.md:2346`
+
+### Tela, fila e checklist
+
+- **Web/PWA online.** No JS real em V8, a v2 exibiu “Batida já registrada às 18:02 com tipo fora do catálogo ('X'). Aguarde um instante antes de bater de novo.” em aviso neutro, sem confirmação de gravação, toast de erro ou reenfileiramento. A frase carrega o código gravado. Mensagem ausente ou inconversível ficou sem texto. Forçar `String(texto)` no lugar da guarda voltou a enfileirar, e substituir a frase por texto fixo alterou o aviso. `app/ponto/services/resposta_batida.py:7-18,21-38` · `app/templates/ponto/bater_ponto_v2.html:159-181,366-385` · `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:233-264`
+- **Fila offline.** No replay com o JS real, o 2xx com `X` removeu a pendência local silenciosamente. Um 400 removeu e registrou aviso no console, e um 500 conservou a pendência. A regra herdada baixa qualquer 2xx com JSON legível pelo `id` local, sem consultar `status`, `tipo`, `sucesso` ou `mensagem` do corpo. O service worker delega o sync à página. O APK é outro leitor do endpoint, e sua apresentação é [nao verificado]. `app/static/pwa.js:126-182` · `app/static/sw.js:33-36,112-129` · `app/docs/BACKLOG.md:2455`
+- **Escritor, relógio e `except`.** O censo AST de escrita passou e sua contraprova detectou `create` e `update` fora da porta. A ressalva herdada do lote é a escrita do estado da **justificativa** na view, já registrada no próprio código. O relógio do fato continua entrando pelas APIs e o serializador só converte o instante recebido. O delta de produção acrescenta uma guarda de catálogo, sem `except` novo. `app/ponto/tests/test_chokepoint_batida_gate.py:42-74` · `app/ponto/registro_batida.py:163-187` · `app/ponto/views.py:1824-1838` · `app/api/views.py:497-508` · `app/api/views_core.py:483-495` · `app/ponto/services/resposta_batida.py:7-38`
+
+### Quem escreve e quem lê
+
+| Campo | Escrita e leitura na cópia |
+|---|---|
+| `conflito.motivo` | A porta escreve a recusa de competência ou a colisão. Lote e serviços de justificativa leem para formar a mensagem entregue a `resposta_acao`. Exceção autorizada, veredito, materialização e regularização externa também leem. Na materialização, a prosa ainda alimenta a tradução para código de recusa. `app/ponto/registro_batida.py:163-181` · `app/ponto/views.py:1854-1889,1948-1952,3329-3335` · `app/ponto/services/justificativa.py:195-205,492-501` · `app/chamados/services/acoes_chamado.py:52-56` · `app/ponto/services/veredito_celula.py:328-336` · `app/chamados/services/materializacao.py:1618-1654,1736-1740` · `app/chamados/services/regularizacao_ext.py:78-89` |
+| `conflito.batida` e seu `id`, `tipo`, `timestamp`, `sequencia` | A porta projeta a oposta viva mais recente na recusa automática e põe `None` nos outros conflitos. Os dois kernels passam o conflito ao serializador, que lê o retrato. A triagem legada descarta o conflito e relê a oposta. `app/ponto/registro_batida.py:105-119,163-181` · `app/api/views.py:652-673` · `app/api/views_core.py:643-664` · `app/ponto/services/resposta_batida.py:21-38` · `app/ponto/services/triagem_batida.py:698-724` |
+| JSON do toque `status`, `id`, `tipo`, `timestamp`, `sequencia`, `mensagem`, `sucesso`, `em_disputa`, `motivos_disputa` | Os kernels escrevem o `ok` e o dedup antecipado. O serializador escreve colisão e reuso. `tipo` identifica a batida representada pelo ramo, inclusive a oposta na colisão. A v2 lê `status` e usa `tipo`/`timestamp` para `ok`, ou `mensagem` para os avisos. `sucesso=True` também sai na recusa e, sozinho, é ambíguo como confirmação de gravação. A v2 e a fila dispensam esse bool, `id`, `sequencia`, `em_disputa` e `motivos_disputa` no corpo. Outros leitores desses campos no app nativo são [nao verificado]. `app/api/views.py:528-545,791-802` · `app/api/views_core.py:514-531,785-796` · `app/ponto/services/resposta_batida.py:21-63` · `app/templates/ponto/bater_ponto_v2.html:167-181` · `app/static/pwa.js:153-175` |
+| `/api/me` `hora_entrada` e os campos associados | Os kernels escrevem `hora_entrada` a partir do `timestamp` do primeiro retrato `E` civil, `turno_aberto` a partir do juiz de jornada, `proxima_batida` a partir do juiz de tipo e `batidas_hoje` a partir da lista civil. O uso de `turno_aberto` no botão consta do backlog. Os leitores nativos dos demais campos são [nao verificado]. `app/api/views.py:293-309,354-357` · `app/api/views_core.py:281-297,342-345` · `app/docs/BACKLOG.md:2346` |
+
+Os oito blobs da cópia conferiram com o delta fornecido. Passaram 50 testes Python/AST no controle, incluindo a paridade dos kernels. As sondas adicionais rodaram em memória. Ancestralidade do HEAD, smoke Chromium nas duas cascas, ORM/SQL real e incidência de `X` em produção ficam [nao verificado]. `app/api/tests/test_contract_paridade_kernels.py:18-39` · `app/ponto/tests/test_dedup_retratada_c2.py:1-5` · `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:163-186`
 
 ## 30/11 02:23 · sessao 67bd7edb870e · E4C-F8 · verificador · origem=Code
 
@@ -1223,8 +1260,4 @@ Em somente leitura, passaram **41 testes** de dedup e forma JS e **quatro verifi
 
 Os 33 testes C1–C3 passaram sem banco e sem gravar arquivos. Em memória, restaurar o retorno `str` derrubou a asserção de `.batida`, e restaurar a releitura do anexo deu `id=None` após retratação nas duas APIs, contra `id=2` exigido. Os nove blobs coincidem com os prefixos do lado novo no diff anexo. Ancestralidade Git, Chromium e execução com banco [nao verificado]. `app/ponto/tests/test_dedup_retratada_c1.py:1`, `app/ponto/tests/test_dedup_retratada_c2.py:1`, `:269`, `:282`, `app/ponto/tests/test_dedup_retratada_c3.py:1`.
 
-## 30/11 01:46 · sessao 871e87f088b7 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-_9450 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9451 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
