@@ -1,3 +1,5 @@
+PAREI: censo-E4C-F5-82-FALTA | espera Codex
+
 PERGUNTA DE DESENHO CUSTO-DE-COORDENACAO B3-SOLTA item 1a -- espera Ronald (04:22): o vinculo arvore-obra hoje e "o que o repositorio diz" (_tree_da_obra); o ataque "aprovador le HEAD de X e declara a arvore B de Y cujo unico commit alcancavel declara X" so fecha com (a) prova de LEITURA no transcript (saida pura de git rev-parse HEAD^{tree}) ou (b) regra nova no .claude/agents/verificador.md fazendo o handback citar a saida. Medido 30/11: 384 verificadores finais, 3 com HEAD^{tree} (todos em comando composto), 0 na forma pura; 4 finais com arvore=, 0 iguais a uma saida lida -> (a) hoje recusaria 100% das aprovacoes reais. Opcoes: (a)+(b) juntas, ou fica no LIMITE declarado. Laudo logs/CUSTO-DE-COORDENACAO/b3solta/c11/laudo.md sec.1. A obra segue (1b,2-5 curados na c11, ver8 em voo)
 
 AVISO: CLEAR devido desde 03:46 -- (03:46) MORTE-LIMPA item 1: marco E4C-F8 FILA 3 fechado (flip AUTO 07:12 velho x novo igual por pk) com contexto acima de 120k. Vivos so destacados: Codex verificador ver7 B3-SOLTA c10 e Codex construtor tipo8 TELA; PROXIMO.md de cada obra escrito (quem: sessao). OS6 segue PAREI pelo 4o conflito; ACORDA espera a PERGUNTA DE DESENHO e a c9 opus -- RESPONDIDA por compact (03:48)
@@ -11111,6 +11113,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**30/11 06:35:58 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:2997904205 (41 car., na trilha privada)
+
 **30/11 06:02:58 disjuntor (NEGOU CHAVE)** -- agente a750f17305d0449b6 -- Bash -- alvo sha1:eaa4bfaa6c (11665 car., na trilha privada)
 
 **30/11 05:47:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:eb320ed6c6 (225 car., na trilha privada)
@@ -16661,6 +16665,9 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 06:23 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c10/r.rc (06:22 mtime) rc=3 -- INVENTARIO: bin/tests/test_rc_sem_colher.sh e JUIZ-FECHADA (nomeia hook_stop_fila1/disjuntor desde a c8); wt DESCARTADA pelo comando da recusa (diff forense em /tmp/acorda_c10_descartada.patch, nao reusado). Achado do r.md: a forma exata de 3 argv nao cabe no lanca real (--construtor <wt>, --anexo)
 - 06:23 PUXADA CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c10 -> opus construtor em /home/ronald/wt-acorda-c10-062313 (rc_sem_colher.py + selo + hook itens 5/7b; sem arquivo em comum com a B3-SOLTA c12) | travada por: nada
 - 06:23 relancada TELA-DIZ-TIPO-DO-TOQUE tipo13 (vaga soltou) | travada por: nada
+- 06:31 colhido TELA-DIZ-TIPO-DO-TOQUE tipo13/r.rc (06:30 mtime) rc=0 -- 6 curas na origem, 0 except, 0 teto; selo do dedup pergunta por AST ao escritor unico resposta_batida_existente (mordida conferida pela sessao); commit na wt
+- 06:31 PUXADA TELA-DIZ-TIPO-DO-TOQUE tipo13 recorte ponto api core relatorios --dir -> pista | travada por: nada
+- 06:31 PUXADA E4C-F5-82-FALTA DOSSIE -> Codex censo (vaga livre; obra ociosa sem dossie; itens vivos no HEAD) | travada por: nada
 - 09:08 REORDENA raia INSTRUMENTO do Codex (aval 0905, motivo: tamanho e lista fechada pelos 4 dossies rc 0): PISTA3-CHROMIUM-SAI (10-20 linhas, so app/docs) > INVENTARIO-GERADOR (220-380, bin/ fora da lista); CODEX-CUSTO-POR-OBRA e PISTA3-NA-ESTEIRA -> fila do opus 02/12. BACKLOG ORDEM-VIVA-2911-0905 e RAIAS atualizados; a vaga de instrumento abre so depois do pouso da WRAPPER-2. PRONTO do 0905: 4 dossies rc 0, verordem verde.
 - 09:09 colhido DESLIGADO-PORTA-DO-CHAMADO c13/inteira/r.rc (09:06) rc=1: job 1129085344_523a8810 sha 523a8810, Ran 18546, FAILED (failures=1), oom=0 -- unico vermelho chamados.tests.test_contract_status_literal em colaboradores/services/desligamento.py:272 (`_vivas_ancoradas('fechado')` casa o PAT de tupla literal); mypy e chromium VERDES na inteira (o INTERNAL ERROR local era do ambiente). PUXADA DESLIGADO-PORTA-DO-CHAMADO c14 -> vaga 1, Codex construtor em wt nova (logs/DESLIGADO-PORTA-DO-CHAMADO/c14/wt.txt), selo intocado, sem allowlist; a wt 170518 fica com o .mypy_cache de root (erro meu 08:5x) ate o descarte.
 - 09:11 colhido DESLIGADO-PORTA-DO-CHAMADO c14/r.rc (09:09) rc=0 (c14/r.md.rc idem): a literal vira decidir(status_local, 'ENCERRAR').novo_estado (mesma via de encerrar, chamados/models.py:1902); conferido aberto/em_analise/registrado -> fechado; commit 63934a5d6 na wt 090726, 0 except, ruff ok, local status_literal 4 OK + sem_banco 10 OK + ancoras 1 OK. Inteira pre-opus da c14 lancada na pista3 (logs/DESLIGADO-PORTA-DO-CHAMADO/c14/inteira/).
