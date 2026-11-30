@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 05:46** · publicado em **30/11/2026 05:47** (UTC-3)
+> Ultima resposta processada: **30/11/2026 05:54** · publicado em **30/11/2026 05:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/11 05:54 · sessao 63e63a9b9904 · TELA-DIZ-TIPO-DO-TOQUE · construtor · origem=Code
+
+**Tipo12 aplicado na cópia.** `Batida` declara os códigos que `proximo_tipo_de` devolve, que o POST legado valida e que o teste de glifos lê. O painel publica `tipo_sugerido` e `Batida.SAIDA` para o botão, que ficou verde às 12h30 e laranja às 08h30 nas fixtures. `app/ponto/models.py:11`, `app/ponto/turnos.py:2502`, `app/ponto/views.py:298`, `app/ponto/views.py:339`, `app/ponto/views.py:369`, `app/ponto/tests/test_glifo_saida.py:90`, `app/core/views.py:257`, `app/core/views.py:276`, `app/templates/core/dashboard_colaborador_v2.html:32`
+
+A catraca compara cada `ast.Constant` com os códigos de `Batida.TIPO_CHOICES`. O selo lista `proximo_tipo_de`, `api_bater_ponto` dos dois kernels, `triagem_bater_ponto`, `ramo_regularizar_saida`, `ramo_solicitar_anuencia`, `ramo_registrar_es`, `bater_ponto` legado e `dashboard`, e inclui os módulos de `ponto.catalogo`. O selo de resposta acusa expansão de dict, `.update()` e escrita em `['mensagem']`. A colisão legada diz apenas “Batida oposta”, o dedup direto devolve `status` e `id`, e o sucesso HTML lê `rotulos_batida()`. `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:33`, `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:241`, `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:301`, `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:324`, `app/ponto/services/triagem_batida.py:669`, `app/ponto/services/triagem_batida.py:722`, `app/ponto/services/triagem_batida.py:762`
+
+### RED-CERTO em memória
+
+| Prova | Tipo11 | Mutante morto |
+|---|---|---|
+| Códigos | 13 ocorrências, nove em `proximo_tipo_de` e quatro no POST legado. | `TIPO_ENTRADA: str = "E"` no pacote e `return "E"` em `proximo_tipo_de` produziram uma ocorrência cada. `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:324` |
+| Cor | Às 12h30, a borda esperada era `#3B6D11` e veio `#FF6B00`. | Trocar somente `==` por `!=` na condição da cor derrubou os casos de 12h30 e 08h30. `app/templates/core/dashboard_colaborador_v2.html:32`, `app/ponto/tests/test_bater_legado_tipo_sugerido.py:100` |
+| Resposta | A catraca do tipo11 deixou passar os 12 subcasos, devolvendo `[]` onde o teste esperava a linha da escrita. | Apagar separadamente cada guarda derrubou seus três subcasos. Acrescentar `**` após `mensagem` para sobrescrevê-la somente às 07h04 caiu nos dois kernels. `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:241`, `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:387`, `app/api/views.py:781`, `app/api/views_core.py:775` |
+| Glifo | `ImportError: cannot import name 'ENTRADA'`. | Restaurar o import antigo reproduziu o erro. Com a correção, o teste do triângulo passou com dublê de `Canvas`. `app/ponto/tests/test_glifo_saida.py:84`, `app/relatorios/pdf_espelho.py:61` |
+
+**Saída de `git grep -w` em `app/`, filtrada por importador com AST** (`app/ponto/tests/test_glifo_saida.py:90`):
+
+```text
+git grep -w TIPO_ENTRADA -- app/ -> 0 importador(es)
+git grep -w TIPO_SAIDA -- app/ -> 0 importador(es)
+git grep -w ENTRADA -- app/ (relatorios.pdf_espelho) -> 0 importador(es)
+git grep -w SAIDA -- app/ (relatorios.pdf_espelho) -> 0 importador(es)
+git grep -w primeira_entrada_gravada -- app/ -> 0 importador(es)
+git grep -w _turno_aberto_raw -- app/ -> 0 importador(es)
+```
+
+O grep de `dashboard_colaborador` em `app/*/tests` retornou o teste do botão e sua asserção do template. `app/ponto/tests/test_bater_legado_tipo_sugerido.py:100`, `app/ponto/tests/test_bater_legado_tipo_sugerido.py:133`
+
+Passaram em memória 85 testes dos recortes pedidos e duas verificações de glifo. O censo mediu 78 B1, 81 derivações e 785 arquivos. A execução usou dublês de Django e Jinja2 para os fragmentos. Suíte integrada, PDF real, efeito em produção e certificação pelo Code e pelo opus verificador [nao verificado]. `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:318`, `app/ponto/tests/test_bater_legado_tipo_sugerido.py:16`, `app/ponto/tests/test_dedup_retratada_c2.py:180`, `app/ponto/tests/test_dedup_retratada_c3.py:51`, `app/ponto/tests/test_api_me_hora_entrada.py:12`, `app/ponto/tests/test_bater_turno_aberto_por_dia.py:10`, `app/ponto/tests/test_glifo_saida.py:6`, `app/core/tests/test_medida_turno_do_par.py:505`
+
+LEI-AKITA: origem=`Batida.TIPO_CHOICES` (`app/ponto/models.py:11`) e `proximo_tipo_de` (`app/ponto/turnos.py:2488`), testemunha=botão do colaborador (`app/templates/core/dashboard_colaborador_v2.html:32`), RED=cor, códigos e resposta (`app/ponto/tests/test_bater_legado_tipo_sugerido.py:100`, `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:324`, `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:387`), quem-mais-le=triagem e os dois `/api/me` (`app/ponto/services/triagem_batida.py:206`, `app/api/views.py:306`, `app/api/views_core.py:294`), juizes novos=0 (`app/core/juizes.py:217`, `app/ponto/turnos.py:2488`), padrao=Single Source of Truth
 
 ## 30/11 05:46 · sessao 72c50b303e86 · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · verificador · origem=Code
 
@@ -618,18 +650,4 @@ BLOQUEIA 9
 - Para `OBRA PARADA`, conferi em memória a mesma foto de OB-B, rc 11:40 e relógio 12:00. Colhido às 11:43 lista desde 11:44. Superado às 11:43 devolve lista vazia. Um brief há 960 s e rc anterior sem colheita também devolvem lista vazia. Sem `PROXIMO.md`, o brief posterior suprime ainda `RC SEM COLHER`. `bin/rc_sem_colher.py:242-262,302-308,488-506`.
 - Timeout ou carimbo inválido preservam silêncio via falha-aberto, mas pulam a transição que o Stop fazia depois de `BACKLOG ilegivel`. Exemplo `PAREI` com borda preenchida e carimbo symlink conserva a borda antiga, pois `_libera_zerando` deixa de rodar. Retorno estranho ou script `.py` ausente produz retorno não zero capturado e segue a decisão. Dois Stops concorrentes podem ler o carimbo vencido antes da gravação e ambos chamar o juiz. `bin/hook_stop_fila1.py:143-153,696-703,1092-1097,1709-1727,1781-1802,1863-1864`.
 
-## 30/11 03:01 · sessao 23b933445bd1 · - · - · origem=Ronald (tmux)
-
-OBRA PARADA diverge do contrato c7 para `superado`. Com RAIAS fresca, `OB-B/v1/r.rc` às 11:40 e apenas `- 11:43 superado OB-B v1/r.rc (11:40)`, às 12:00 sem job a obra some de PARADA e de SEM COLHER. Reproduzi PARADA em memória. A marca suprime SEM COLHER e invalida a colheita usada por PARADA. `bin/rc_sem_colher.py:156-158,255-264,302-308,488-493`
-
-O passo de sessão na própria D8 é `merge`, mas a asserção exige o estado da célula, `verificador devido`. O c7 pede o estado no caso geral. Para o caso específico do contrato v2 item 3(c), o plano da sessão sequer é lido. A publicação recente do plano também não reinicia o prazo, pois `PROXIMO.md` é excluído da foto de atividade. `bin/tests/test_rc_sem_colher.sh:924-945,989-992`; `bin/rc_sem_colher.py:222-223,475-506`
-
-Uma lease realmente viva pode deixar a obra listar se outra chamada segura simultaneamente `meta.lock`. A sonda escolhe `False` sem examinar o JSON ou o flock da vaga. O vigia usa `_ocupada` para PARADA, enquanto OCIOSA recompõe o mesmo predicado e pode sondar a mesma obra outra vez. `bin/rc_sem_colher.py:392-408,456-472,503-506,723-725`
-
-Os IDs da lista vêm de todas as raias, e o estado terminal é delegado ao juiz existente. A interseção com a foto perde pastas e `.rc` com mais de 24h, embora o ID ainda esteja em RAIAS. O início normal usa o fim do minuto de colheita e o mtime da volta montada, escolhendo o maior, e exige mais de 900 s. `bin/rc_sem_colher.py:119,195-245,475-506`; `bin/hook_stop_fila1.py:156-175`
-
-A marca automática também usa o horário da entrada do juiz depois que o lançamento síncrono termina. Um lançamento iniciado às 01:36 que termina às 02:04 com rc 1 e sem `.rc` novo grava `01:36` na colheita de 02:04. Com brief de 01:35, a avaliação seguinte pode acusar desde 01:37. `bin/rc_sem_colher.py:493-506,537-540,578-586,713`
-
-Amostrei três mutantes em memória. `parada-cabeca-R1` eliminou a não-cabeça OB-B. `parada-do-rc-R2` trocou `desde=11:44` por `11:30`. `parada-fora-da-raia-R4` reinseriu PUSH. O harness exige âncora única e `AssertionError`. A suíte integral escreve arquivos e ficou [nao verificado]. `bin/tests/test_rc_sem_colher.sh:924-943,989-992,1200-1216,1358-1365`
-
-_9478 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9479 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
