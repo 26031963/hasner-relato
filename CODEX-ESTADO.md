@@ -1,7 +1,134 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 15:23** · publicado em **30/11/2026 15:23** (UTC-3)
+> Ultima resposta processada: **30/11/2026 15:37** · publicado em **30/11/2026 15:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/11 15:37 · sessao 99a55fa07714 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
+
+Apliquei o corte da OS6 reduzida na cópia. **42148 ficou verde em memória com o cartório de `6d43fe48f`.** O consumidor religou a pergunta sem FK, executou a fábrica antes da baixa e não repetiu o efeito na segunda passada. As provas de concorrência em PostgreSQL e de paridade ORM estão na árvore. A execução delas fica **[nao verificado]** porque o brief veda acesso a banco. `ponto/tests/test_os6_turno_aberto_saida.py:54` `ponto/tests/test_os6_turno_aberto_saida.py:57` `ponto/tests/test_atomicidade_porta_he.py:97` `chamados/tests/test_e4c_f2_leitura_do_ato.py:179`
+
+### Ficou
+
+| Bloco | Arquivos e comportamento |
+|---|---|
+| A · Consumidor e religação | `chamados/reconciliador.py:1479` seleciona os eventos da rodada, trava o colaborador pela ordem comum e dá baixa depois das etapas. `chamados/rejuncao.py:119` liga a pergunta à célula do fato. |
+| B · Costura e fecho | `chamados/services/fio.py:983` grava FK, lavra S2 e trilha pela mesma porta. O corte segue explicitamente pelos portões, pelo fecho e pelo S143 síncrono. `chamados/models.py:355` `chamados/models.py:668` `chamados/services/fecho_runtime.py:146` `chamados/signals.py:118` `chamados/services/disputa_emissao.py:1992` `chamados/veredito_lavrado.py:254` `ponto/services/lastro.py:364` |
+| C · HE | `ponto/portas/he.py:151` usa `trava_na_ordem` antes da primeira consulta travante a `DecisaoHE` nas portas humana, ponta, revogação com escrita e autorização em lote. O consumidor toma a mesma trava antes das etapas. `ponto/portas/he.py:203` `ponto/portas/he.py:360` `ponto/portas/he.py:502` `ponto/portas/he.py:618` `chamados/reconciliador.py:1523` |
+| D · C6 e SQL | No corte, C6 usa instante e texto da mesma leitura histórica, inclusive na comparação com a luz. A face SQL recorta os atos antes de aplicar as compensações, preservando `desde` e a ordem por instante e PK. E2 conserva também seu filtro pela coluna crua. `chamados/juizes.py:1431` `chamados/models.py:3751` `chamados/models.py:3768` `chamados/models.py:4723` `chamados/reconciliador.py:747` |
+
+### Teste × mutante [nao verificado]
+
+Os mutantes executados foram aplicados em memória. Cada retirada abaixo marcou **FAIL por asserção**, com zero erros de execução. Os três casos de banco têm o mutante descrito e execução **[nao verificado]**. [nao verificado]
+
+| Teste | Mutante e resultado | [nao verificado]
+|---|---|
+| `test_os6_turno_aberto_saida.py::test_RED_depois_da_c20_saida_supera_o_turno_com_marco_nomeado` | Trocar a chamada a `p.carimbar` por `_gravou = False`. Falhou pela ausência de `celula_absolveu`. `ponto/tests/test_os6_turno_aberto_saida.py:54` `chamados/reconciliador.py:702` |
+| `test_os6_turno_aberto_saida.py::test_RED_outbox_religa_a_pergunta_e_executa_a_fabrica_antes_da_baixa` | Suprimir a religação bloqueou o fecho. Suprimir a fábrica deixou vazia a lista de execuções. Trancar o dono em um `atomic` e executar as etapas em outro falhou pela identidade da transação. `ponto/tests/test_os6_turno_aberto_saida.py:57` `chamados/reconciliador.py:1523` `chamados/reconciliador.py:1553` |
+| `test_os6_turno_aberto_saida.py::test_RED_outbox_reserva_evento_posterior_ao_inicio_da_rodada` | Remover `criado_em__lte=agora`. A rodada contou dois eventos onde deveria contar um. `ponto/tests/test_os6_turno_aberto_saida.py:60` `chamados/reconciliador.py:1505` |
+| `test_os6_ordem_trava_he_memoria.py::test_portas_de_escrita_travam_colaborador_antes_de_consultar_decisao` | Substituir a chamada a `trava_na_ordem` no helper por `pass`. Os quatro subcasos falharam pela ordem da primeira consulta. `ponto/tests/test_os6_ordem_trava_he_memoria.py:16` `ponto/portas/he.py:151` |
+| `test_atomicidade_porta_he.py::test_RED_primeira_decisao_humana_concorre_com_ponta_pequena` | Retirar a trava da porta humana antes de seu `SELECT FOR UPDATE`. A asserção exige que o primeiro `FOR UPDATE` humano seja no colaborador, com a ponta segurando o dono. O teste exige o término das duas transações e uma só linha vigente. **[nao verificado]** `ponto/tests/test_atomicidade_porta_he.py:97` |
+| `test_os6_relogio_memoria.py::test_RED_c6_compara_a_luz_com_o_texto_do_mesmo_ato` | Relê `p.resposta_colab` na composta ou, em mutante separado, na comparação com a luz. O primeiro trocou `19:00` por `20:00` no par histórico. O segundo manteve viva a pergunta que a luz já respondia. `chamados/tests/test_os6_relogio_memoria.py:47` `chamados/models.py:4723` `chamados/juizes.py:1536` |
+| `test_os6_relogio_memoria.py::test_RED_reapontar_ignora_validacao_da_concorrente_posterior_ao_corte` | Retirar `**corte` da chamada a `_colisao_ao_datar`. A validação posterior fez a porta recusar o reaponte. `chamados/tests/test_os6_relogio_memoria.py:69` `chamados/services/fio.py:1004` |
+| `test_e4c_f2_leitura_do_ato.py::test_RED_face_sql_recorta_antes_de_reduzir_e_preserva_desde_e_empate` | Usar a sequência inteira nas subconsultas históricas. A devolução posterior passa a apagar a validação que o teste espera no corte. O teste também compara passivo, empate, `desde` e complemento PK a PK. **[nao verificado]** `chamados/tests/test_e4c_f2_leitura_do_ato.py:179` `chamados/models.py:3768` |
+| `test_e4c_f2_leitura_do_ato.py::test_RED_e2_e_ancoradas_selecionam_a_validacao_no_corte` | Retirar o corte da face usada pelos seletores ou retirar só o filtro de coluna crua do E2. Os conjuntos esperados distinguem validação posterior, devolução posterior e projeção residual. **[nao verificado]** `chamados/tests/test_e4c_f2_leitura_do_ato.py:211` `chamados/reconciliador.py:747` `chamados/models.py:355` |
+
+**Recorte executado.** Com `PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest`, passaram **23 testes** no recorte de turno, HE em memória, C6, costura, calendário e fábrica. Passaram **71 testes** no recorte de escritor único, fecho e S143 em memória. O teste de turno usa dublês de ORM e do seletor E2. Os controles ORM de furo e a suíte completa ficam **[nao verificado]**. Uma tentativa mais ampla encontrou dependências locais ausentes em `django.utils` e `freezegun`. `ponto/tests/test_os6_turno_aberto_saida.py:204` `chamados/tests/test_raiz_disputa_costura.py:48` `chamados/tests/test_e3_degrau_dono_e_porta.py:809` `chamados/tests/test_e4b_c12_selo.py:21` `chamados/tests/test_e4b_c12_memoria.py:32` `chamados/tests/test_e4b_classe_e_memoria.py:215` `chamados/tests/test_c20_juiz3_outbox.py:270` `chamados/tests/test_e4_c20.py:52` `chamados/tests/test_e4c_f5_4c1_instante_unico.py:25`
+
+### Saiu
+
+Os arquivos abaixo saíram integralmente do delta contra `6d43fe48f`. Os números apontam para os hunks na cópia recebida, `3439a3266`. Nos arquivos mistos do delta final, ficaram os testes e os selos ligados ao consumidor e ao fecho. Os casos gerais de relógio de `test_os6_relogio_memoria.py` deram lugar às duas provas de D. `chamados/tests/test_os6_relogio_memoria.py:47` `chamados/tests/test_os6_relogio_memoria.py:69`
+
+```text
+app/chamados/management/commands
+  consumir_eventos_celula.py:35
+app/chamados/services
+  fabrica_da_celula.py:160  materializacao.py:2333  relavra_via.py:187
+app/chamados/tests
+  test_contract_leitores_vitalidade.py:14  test_e1_fila.py:558
+  test_e1_v15e_contrato_de_saida.py:202  test_e1_v15g_portas.py:198  test_e1_v9.py:396
+  test_e3_pos_suite_sem_banco.py:141  test_e4a_relogio_injetado.py:8
+  test_e4b_c4_tranca_memoria.py:133  test_e4b_c4v11_memoria.py:56
+  test_e4b_c4v14_memoria.py:27  test_e4b_c6_orm.py:309
+  test_e4c_b2b_f0_espinha.py:6  test_e4c_f5_4c1_instante_unico.py:129
+  test_fabrica_por_evento.py:67  test_fechar3_retorno_do_gate.py:21
+  test_jv3_reconciliar_vira_vigia.py:152  test_o261_julgamento_desfaz_carimbo.py:69
+  test_o261e_f1_codex_v5.py:170  test_o261e_f1_porta_encerramento.py:309
+  test_o261e_f2_fila.py:216  test_orfas_pelo_evento.py:370
+  test_os6_consumidor_horizonte_memoria.py:1
+app/core
+  relogio_ato.py:1  tests/test_medida_turno_do_par.py:274
+app/docs
+  TICKETS.md:357
+app/escala
+  regua_defesa.py:688  tests/test_cobertura_parcial_periodo.py:225
+  tests/test_d3_guarda_da_linha_celula.py:161
+app/folha/tests
+  _celulas.py:24
+app/ponto/management/commands
+  celula_veredito_velho.py:86  detectar_cluster_espurio.py:70
+  processar_alertas_turno.py:316  processar_cartorio.py:37
+app/ponto/services
+  adesao.py:24  cartorio.py:131  cluster_espurio.py:153
+app/ponto
+  supra_juiz.py:561
+app/ponto/tests
+  test_adesao_cartorio_memoria.py:1  test_cadastro_futuro_c5e.py:379
+  test_cobparc7_cluster_le_a_lista.py:17  test_cobparc7_instante_do_ato.py:64
+  test_csf_turno_sem_marcos.py:1  test_dst_l2_jz1_c3_lote_portao.py:174
+  test_e3_nb_impressao_memoria.py:11  test_justificativa_encerra_origem.py:243
+  test_lastro_rele_o_chamado.py:53  test_o169_cluster_encerrado_sem_lastro.py:124
+  test_o169_cluster_nao_fecha_por_idade.py:59  test_o169_legado_encerrado_por_idade.py:63
+  test_out_do_lote.py:290  test_saida_pendente_marco_previsto.py:1
+  test_varredura_cluster_evento.py:82
+app/relatorios/tests
+  test_ranking_furos_view.py:22
+```
+
+**36403, texto literal retirado.** `3439a3266:app/ponto/tests/test_os6_turno_aberto_saida.py:35`
+
+```python
+    def test_RED_antes_da_c20_saida_supera_o_turno_sem_marco_nomeado(self):
+        self._conferir(dt.date(2026, 11, 3), marco_no_contexto=False)
+```
+
+### FILA
+
+- **TURNO-ABERTO-CLASSE** recebe o 36403 com o cartório. A execução dessa fatia fica **[nao verificado]**. `3439a3266:app/ponto/tests/test_os6_turno_aberto_saida.py:35`
+- **E4C, modelo F8** recebe relógio geral, foto e recaptura, testemunhas de lavra e efeitos pós-commit. `3439a3266:app/core/relogio_ato.py:10` `3439a3266:app/chamados/reconciliador.py:1493`
+- **E4C-F1-B2b** recebe a guarda intercelular do CSF e o RED m2b #4. Registro nesse destino **[nao verificado]**. `3439a3266:app/ponto/services/cartorio.py:1562` `3439a3266:app/ponto/tests/test_csf_turno_sem_marcos.py:232`
+
+### `git diff --stat 6d43fe48f`
+
+```text
+ app/chamados/juizes.py                             |  10 +-
+ app/chamados/models.py                             | 123 +++---
+ app/chamados/reconciliador.py                      | 167 ++++----
+ app/chamados/rejuncao.py                           |   2 +-
+ app/chamados/services/disputa_emissao.py           |  46 +--
+ app/chamados/services/fecho_runtime.py             |   5 +-
+ app/chamados/services/fio.py                       |  25 +-
+ app/chamados/signals.py                            |   8 +-
+ app/chamados/tests/e4b_c12_ast.py                  |  16 +-
+ app/chamados/tests/e4b_c12_sitios.json             |   6 +-
+ app/chamados/tests/e4c_f5_volta3_mutantes.py       |   4 +-
+ app/chamados/tests/e4c_f5_voltaD_mutantes.py       |   2 +-
+ app/chamados/tests/test_contract_dedup_status.py   |   2 +-
+ app/chamados/tests/test_e3_degrau_dono_e_porta.py  |   6 +-
+ app/chamados/tests/test_e4_c20.py                  |  12 -
+ app/chamados/tests/test_e4b_classe_e_memoria.py    |  14 +-
+ app/chamados/tests/test_e4c_f2_leitura_do_ato.py   |  50 +++
+ .../tests/test_e4c_f5_guarda_reconciliador.py      |   4 +-
+ .../tests/test_o261e_f1_selo_encerramento.py       |   2 +-
+ app/chamados/tests/test_os6_relogio_memoria.py     | 110 ++++++
+ app/chamados/veredito_lavrado.py                   |   7 +-
+ app/ponto/portas/he.py                             |  12 +
+ app/ponto/services/lastro.py                       |   7 +-
+ app/ponto/tests/test_atomicidade_porta_he.py       |  55 +++
+ app/ponto/tests/test_o_outbox_celula.py            |  19 -
+ app/ponto/tests/test_os6_ordem_trava_he_memoria.py |  96 +++++
+ app/ponto/tests/test_os6_turno_aberto_saida.py     | 434 +++++++++++++++++++++
+ 27 files changed, 1015 insertions(+), 229 deletions(-)
+```
 
 ## 30/11 15:23 · sessao 40a564376e11 · PISTA3-NA-ESTEIRA · verificador · origem=Code
 
@@ -471,28 +598,4 @@ FILA
 
 - **`except`, juiz e relógio.** A remoção simulada preserva o restante da árvore sintática das duas views. As APIs já capturam `agora` na entrada e o passam a `hora_do_aparelho`. O calculador já lê o relógio dentro da função, em `_tz.localdate()`, e usa essa data para montar a janela. `app/api/views.py:416`, `app/api/views.py:495–506`, `app/api/views_core.py:402`, `app/api/views_core.py:481–492`, `app/inteligencia/calculadores.py:320`, `app/inteligencia/calculadores.py:332`. No delta efetivo, `except` novo, juiz novo e leitura nova de relógio fora da borda ficam [nao verificado].
 
-## 30/11 15:00 · sessao 2ed54dd14a71 · C7-TELA-ADMIN-ENCERRA · verificador · origem=Code
-
-BLOQUEIA 1
-
-**A trilha da tela pode faltar mesmo quando o POST confirma o fechamento.** A view chama `registrar_log` depois que a porta sai do `atomic`. O gravador trata a inserção como *best effort* e a view segue para a resposta de sucesso se a inserção falhar. O reenvio encontra a disputa fechada e pula a chamada, de modo que a linha faltante fica sem recuperação por esse caminho. Isso deixa sem garantia a gravação pedida pela c8 e pela L-007. `app/chamados/models.py:2235`, `app/chamados/models.py:2322`, `app/chamados/models.py:2160`, `app/chamados/views_disputa_admin.py:81`, `app/core/auditoria.py:17`, `app/core/observ.py:86`, `app/core/observ.py:138`, `app/docs/LEIS.md:65`
-
-**1. Gatilho, reenvio e valores.** No caminho em que a inserção funciona, a guarda está correta. Um carimbo parcial retorna `True` com `fechada_em=None`. O reenvio idêntico compara autor, resolução aparada, motivo e seleção ordenada e retorna `False`. O POST que perdeu a corrida também retorna `False` após reler a disputa sob a trava. A trilha da tela exige `True` e `fechada_em` preenchido. `app/chamados/models.py:2156`, `app/chamados/models.py:2158`, `app/chamados/models.py:2247`, `app/chamados/models.py:2253`, `app/chamados/models.py:2310`, `app/chamados/models.py:2337`, `app/chamados/views_disputa_admin.py:85`
-
-| Campo | Quem escreve | Quem lê |
-|---|---|---|
-| `fechada_em` | `fechar` relê o `None` sob a trava e grava o instante do fechamento. As duas portas de reabertura zeram o campo. `app/chamados/models.py:2247`, `app/chamados/models.py:2315`, `app/chamados/models.py:2542`, `app/chamados/models.py:2568` | A view filtra abertas, formata o instante e copia o valor para o JSON. A porta lê no reenvio, o signal lê para reconciliar o pai e o fio lê para escolher a última fechada. `app/chamados/views_disputa_admin.py:44`, `app/chamados/views_disputa_admin.py:85`, `app/chamados/views_disputa_admin.py:92`, `app/chamados/models.py:2168`, `app/chamados/signals.py:29`, `app/chamados/services/fio.py:170` |
-| `motivo_fechamento` | `fechar` grava o código `admin_encerra` recebido da porta. As reaberturas limpam o campo. `app/chamados/models.py:1956`, `app/chamados/models.py:2318`, `app/chamados/models.py:2340`, `app/chamados/models.py:2545`, `app/chamados/models.py:2571` | Reenvio, trilha da porta, trilha da tela e vigia de disputas vazias. `app/chamados/models.py:2161`, `app/chamados/models.py:2327`, `app/chamados/views_disputa_admin.py:95`, `app/chamados/services/vigia_fio.py:743` |
-| `resolucao` | `admin_encerra` apara o texto e `fechar` o persiste. As reaberturas e a porta de limpeza do resíduo apagam o texto nos seus respectivos fluxos. `app/chamados/models.py:2337`, `app/chamados/models.py:2317`, `app/chamados/models.py:2544`, `app/chamados/models.py:2570`, `app/chamados/models.py:2675` | Reenvio, trilhas, nota do chamado-pai e fallback da materialização. `app/chamados/models.py:2160`, `app/chamados/models.py:2327`, `app/chamados/views_disputa_admin.py:96`, `app/chamados/signals.py:46`, `app/chamados/services/materializacao.py:2176` |
-| `carimbadas_do_ato` e `recusadas_do_ato` | `fechar` zera ambos a cada chamada. Em memória, registra os IDs efetivamente carimbados e a diferença entre a seleção e esses IDs. `app/chamados/models.py:2134`, `app/chamados/models.py:2272`, `app/chamados/models.py:2289`, `app/chamados/models.py:2302` | A view lê ambos na mensagem e os grava como `perguntas_encerradas` e `perguntas_sem_acao`. `app/chamados/views_disputa_admin.py:97`, `app/chamados/views_disputa_admin.py:105` |
-
-**2. Censo por ação.**
-
-- `disputa_fechada` registra a transição da porta. `encerrar_disputa_admin` registra que o fechamento veio desse POST e quais perguntas ele carimbou ou deixou sem ação. As chaves compartilhadas mantêm o mesmo sentido. `perguntas_vivas`, da porta, e `perguntas_encerradas`, da tela, são chaves distintas. Os leitores específicos de `disputa_fechada` encontrados na cópia são testes. O censo de uso das telas descobre `encerrar_disputa_admin` pela chamada literal a `registrar_log` e conta essa ação para a rota. `app/chamados/models.py:2324`, `app/chamados/views_disputa_admin.py:89`, `app/chamados/tests/test_c7_tela_admin_encerra.py:126`, `app/chamados/tests/test_varredura_becos_evento_pergunta.py:94`, `app/core/portas_da_tela.py:123`, `app/core/portas_da_tela.py:149`
-- A tela geral de auditoria exibe e conta **dois registros** quando ambos passam pelos filtros. Seu total é de registros, e o filtro por ação é exato. A foto E4B também coleta as duas linhas por modelo e objeto, mantendo cada PK. O contador de escritas por cron filtra atores `sistema:<cron>`, e o vigia de transições filtra `estado_chamado`. No código examinado, a contagem de duas linhas aparece no total de registros da auditoria. `app/core/views.py:705`, `app/core/views.py:727`, `app/templates/core/log_auditoria.html:10`, `app/chamados/services/foto_e4b.py:247`, `app/chamados/services/foto_e4b.py:311`, `app/chamados/services/vigia_loop.py:28`, `app/chamados/services/vigia_loop.py:84`
-
-**3. RED.** Por inspeção, retirar a chamada faz a asserção final comparar `[]` com uma lista de uma linha. A linha `disputa_fechada` fica fora do filtro. É um `TestCase` com POST pelo cliente Django e consulta ORM ao banco de teste, com relógio congelado e sem dublê para a porta ou o gravador nesse caso. O RED cobre fecho parcial, fecho final e reenvio. A seleção mista existente verifica a mensagem, enquanto o RED novo só verifica `perguntas_sem_acao=[]` no JSON. Execução RED/GREEN e dados de produção [nao verificado]. `app/chamados/tests/test_c7_tela_admin_encerra.py:70`, `app/chamados/tests/test_c7_tela_admin_encerra.py:167`, `app/chamados/tests/test_c7_tela_admin_encerra.py:268`, `app/chamados/tests/test_c7_tela_admin_encerra.py:547`, `app/config/settings/ci.py:6`
-
-**4. Borda.** O delta mantém o `except RecusaDaPorta` e passa a usar os tratamentos de erro já existentes do gravador. O instante de negócio continua vindo da leitura sob a trava. A view só o formata e serializa, e `LogAuditoria.criado_em` carimba a hora de inserção. Há um novo emissor de auditoria na view, com o mesmo escritor de `LogAuditoria`, `core.observ.evento`. A escrita do estado fechado continua em `DisputaSupervisao.fechar`. `app/chamados/views_disputa_admin.py:75`, `app/core/auditoria.py:17`, `app/chamados/models.py:2263`, `app/chamados/models.py:2315`, `app/core/models.py:307`, `app/core/observ.py:153`
-
-_9572 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9573 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
