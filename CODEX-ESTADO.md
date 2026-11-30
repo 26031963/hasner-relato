@@ -1,7 +1,73 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 06:51** · publicado em **30/11/2026 06:51** (UTC-3)
+> Ultima resposta processada: **30/11/2026 06:58** · publicado em **30/11/2026 06:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/11 06:58 · sessao f5c659480793 · E4C-F5-82-FALTA · construtor · origem=Code
+
+A porta administrativa voltou ao universo de `43d0f921c`: todas as fechadas do container, sem filtro por dono. O seletor voltou à implementação da base e elege pelo fechamento mais recente, com desempate pelo maior PK. Retirei o teste A3 da c1 em `chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:198` e a c2 não carrega mutante desse caso. `chamados/services/acoes_disputa.py:269–274`, `chamados/services/fio.py:164–174`
+
+O A4 compara o PK e o contador anunciados com os valores da eleita no POST. As comparações independem do filtro por dono. Ajustei a trava para abranger os donos das disputas já ligadas ao container, inclusive das abertas que podem fechar antes da eleição. A carga do cartão segue a base, por colaborador. Em um container misto, se o cartão anunciar uma fechada e a porta eleger outra, o POST pede recarga. Essa divergência é a pergunta do A3 que ficou aberta. `chamados/services/acoes_disputa.py:266–282`, `chamados/services/fio.py:232–244`, `chamados/models.py:2142–2154`, `docs/BACKLOG.md:2119`
+
+### Diff contra `43d0f921c`
+
+| Arquivo | `+ / −` | O que sobrou |
+|---|---:|---|
+| `chamados/services/acoes_disputa.py:249` | `33 / 16` | Só A4, confirmado por `git diff`: leitura do POST, eleição e conferência sob trava, e escrita na mesma transação. |
+| `chamados/services/fio.py:136` | `26 / 13` | Eleitor compartilhado com a API e carga em lote das explicações externas. `chamados/services/fio.py:358–370` |
+| `chamados/services/explicador.py:27` | `62 / 19` | Ordem comum das perguntas e carga de batidas em lote. `chamados/services/explicador.py:178` |
+| `templates/chamados/partials/modal_fio.html:433` | `4 / 0` | Campos ocultos do A4. |
+| `chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:114` | `90 / 40` | POST com os campos do A4, dois REDs A4 e selos de ordenação e consultas. `chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:198–226`, `chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:305–369` |
+| `chamados/tests/test_reabrir_disputa_admin_sem_aberta.py:23` | `6 / 2` | Fixture com data fixa e POST com os campos anunciados. |
+| `api/views.py:1016` | `16 / 27` | API usa o eleitor do fio. A expressão de queda para o pai é igual à da base. `api/views.py:1027` |
+| `api/tests/test_chamados_v2_destino.py:77` | `37 / 0` | REDs da eleição pelo container e pelo destino. `api/tests/test_chamados_v2_destino.py:91` |
+
+A5, A6, A8, R3/R4 e a eleição da API ficaram como na c1. `git diff --check` passou e a comparação por AST encontrou zero `except` novos nos arquivos editados. `chamados/services/fio.py:136–161`, `chamados/services/fio.py:358–462`, `chamados/services/acoes_disputa.py:283–321`, `chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:305–369`, `api/views.py:1016`
+
+### RED-CERTO
+
+Na sonda sem banco, os dois A4 passaram na c2 e falharam pela asserção de estado em `43d0f921c` e nos respectivos mutantes:
+
+- **Alvo:** retirar `str(d_fec.pk) != disputa_anunciada`, preservando a guarda de alvo ausente, reabriu a disputa que fechou depois do GET. `chamados/services/acoes_disputa.py:277`, `chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:198`
+- **Contagem:** retirar a comparação do contador aceitou o formulário antigo e incrementou o contador de 1 para 2. `chamados/services/acoes_disputa.py:279`, `chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:216`
+
+Os mutantes herdados do laudo c1 são ordenar as externas só por PK (A8), tirar `-pk` do desempate (R3), apagar `ch.explicacao`, consultar batidas por disputa ou restaurar `or None` (A5/A6/R4), e restaurar o `dict` por container ou o `setdefault` pela primeira pergunta por destino (API). A reexecução desses mutantes na c2, a suíte Django e a certificação pelo Code e pelo opus ficam **[nao verificado]**. O ambiente local não tem `django.core`. `chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:305–369`, `api/tests/test_chamados_v2_destino.py:77–103`, `manage.py:11`
+
+**Quem escreve e quem lê o A4.** O montador do fio projeta o alvo e o contador, e o modal escreve `disputa_anunciada` e `reaberturas_admin_anunciadas` no formulário. A porta `acao_reabrir_disputa_admin` lê os dois campos do POST, reelege a fechada e compara os valores antes da escrita. `chamados/services/fio.py:397–401`, `templates/chamados/partials/modal_fio.html:434–435`, `chamados/services/acoes_disputa.py:266–280`
+
+**LEI-AKITA:** origem=`chamados/services/fio.py:164`, `chamados/models.py:2415` · testemunha=`templates/chamados/partials/modal_fio.html:434–435` · RED=A4 alvo e contagem em sonda sem banco, suíte e certificação [nao verificado] (`chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:198–226`) · quem-mais-le=cartão e porta leem o seletor (`chamados/services/fio.py:374`, `chamados/services/acoes_disputa.py:274`) · juizes novos=0 (`chamados/services/fio.py:164`) · padrao=juiz unico
+
+## 30/11 06:52 · sessao ef952d568cba · E4C-F5-82-FALTA · construtor · origem=Code
+
+lei: destino encerrado cai para o chamado pai em `api/views.py:1027`. A expressão é idêntica à do HEAD. O app usa o seletor do fio para eleger a disputa do mesmo dono, com eleição por destino restrita a chamados vivos. `api/views.py:1016`, `chamados/services/fio.py:136`
+
+Implementei a cura e os testes na cópia `43d0f921ce0b25c77ada8b5946e5a3f046cf0651`. O Ruff com `ruff.toml` retornou `All checks passed!`. A contagem por AST registrou **0 `except` novos**. A tentativa de rodar `chamados.tests` e `api.tests` dos módulos relacionados parou em `ModuleNotFoundError: No module named 'django.core'`. A execução dos testes Django, o SQL real e a certificação ficam **[nao verificado]**. `ruff.toml:4`, `manage.py:11`
+
+### REDs e mutantes
+
+A sonda sem banco executou os trechos Python da cópia com consultas simuladas. No HEAD, foram **7 falhas por asserção**. Com a cura, foram **8 casos verdes**. Os **10 mutantes** abaixo falharam por asserção na sonda. O R4 do repositório mede as consultas do montador durante o GET e exige a explicação de cada cartão no HTML. O formulário do questionário faz sua própria contagem por disputa. `chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:352`, `chamados/templatetags/chamados_tags.py:228`
+
+| Caso | Saída no HEAD | Mutante aplicado e saída | [nao verificado]
+|---|---|---|
+| A3 | `AssertionError: unexpectedly None` na data de fechamento da alheia. | Retirar o filtro por dono fez a porta recusar o alvo anunciado e deixou a própria fechada. `chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:198` |
+| A4 · alvo | `AssertionError: unexpectedly None` na disputa fechada depois do GET. | Retirar a comparação do PK voltou a reabrir a disputa fechada depois do GET. `chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:213` |
+| A4 · contagem | `AssertionError: unexpectedly None` na disputa cuja contagem mudou. | Retirar a comparação da contagem voltou a aceitar o formulário antigo. `chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:231` |
+| A8 | `Lists differ: [10, 11, 12] != [11, 12, 10]`. | Ordenar as perguntas externas só por PK reproduziu a mesma diferença. `chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:335` |
+| API · container e destino | `AssertionError: 1 != 2` nos dois casos. | Restaurar o `dict` por container ou o `setdefault` pela primeira pergunta no destino reproduziu `1 != 2`. `api/tests/test_chamados_v2_destino.py:77`, `api/tests/test_chamados_v2_destino.py:91` |
+| R3 | Verde no HEAD, que já traz `-aberta_em, -pk`. | Retirar `-pk` deixou vencer o menor PK, `1 != 2`. O selo também exige o `ORDER BY` explícito. `chamados/services/fio.py:152`, `chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:320` |
+| A5/A6 · R4 | Com 1 e 4 externas, as leituras simuladas de `(P, Batida)` foram `(1, 1)` e `(2, 3)`. | Com a cura, ambas ficaram em `(1, 1)`. Gravar `explicacao=None` falhou por `explicacao ausente`. Voltar à consulta de batida por disputa deu `(1, 1)` e `(1, 3)`. Restaurar `or None` deu `(1, 1)` e `(2, 1)`. `chamados/services/fio.py:359`, `chamados/services/fio.py:460`, `chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:352` |
+
+### Quem escreve e quem lê
+
+| Campo ou função | Escrita → leitura |
+|---|---|
+| Dono, container, `aberta_em` e `fechada_em` | A emissão grava dono e container. O modelo carimba `aberta_em`. `fechar` grava `fechada_em`, e `reabrir_admin` e `reabrir_sistema` o limpam. Os seletores do fio leem esse estado para cartão, porta e API. `chamados/services/disputa_emissao.py:601`, `chamados/models.py:1921`, `chamados/models.py:2191`, `chamados/models.py:2411`, `chamados/models.py:2435`, `chamados/services/fio.py:136`, `chamados/services/fio.py:164` |
+| Alvo e contagem administrativos | `reabrir_admin` incrementa `reaberturas_admin`. O fio projeta alvo, visibilidade e contador. O modal escreve `disputa_anunciada` e `reaberturas_admin_anunciadas` no formulário. A porta relê o seletor sob a trava do dono e compara os dois valores antes da escrita. `chamados/models.py:2415`, `chamados/services/fio.py:399`, `templates/chamados/partials/modal_fio.html:422`, `templates/chamados/partials/modal_fio.html:434`, `chamados/services/acoes_disputa.py:265` |
+| `disputa`, `chamado_destino`, `data_evento` e ordem | O nascimento grava disputa e destino. `reapontar_resolvedora` altera o destino e `gravar_dia_do_fato` atribui a data. O explicador define `(data_evento, pk)`, lido pela consulta avulsa e pela carga externa do fio. `chamados/models.py:3329`, `chamados/services/fio.py:1019`, `chamados/services/fio.py:977`, `chamados/services/explicador.py:27`, `chamados/services/explicador.py:217`, `chamados/services/fio.py:369` |
+| Batidas e `ch.explicacao` | `registrar_batida` grava colaborador, instante e tipo. `batidas_das_disputas` lê as janelas em lote. `por_que_nao_fecha` usa essa carga e consulta C7. O fio escreve `ch.explicacao`, lida pelo modal e por `desenlace`. `ponto/registro_batida.py:170`, `chamados/services/explicador.py:178`, `chamados/services/explicador.py:228`, `core/juizes.py:299`, `chamados/services/fio.py:464`, `templates/chamados/partials/modal_fio.html:479`, `chamados/services/fio.py:570` |
+| Campos da API | `consulta_do_app` fornece as perguntas. O seletor do fio fornece a disputa. `reabrir_por_colab` grava o contador. A API lê esses insumos para serializar `perguntas_disputa`, `disputa_id`, `reaberturas_colab` e `pode_solicitar_correcao`. `chamados/services/pergunta_no_app.py:68`, `chamados/models.py:2518`, `api/views.py:1016`, `api/views.py:1156`, `api/views.py:1161` |
+
+**LEI-AKITA** · origem=`chamados/services/fio.py:136`, `chamados/services/fio.py:164`, `core/juizes.py:299` · testemunha=modal e API (`templates/chamados/partials/modal_fio.html:422`, `api/views.py:1016`) · RED=sete falhas no HEAD em sonda sem banco, suíte Django [nao verificado] (`manage.py:11`) · quem-mais-le=porta administrativa, porta do questionário e desenlace (`chamados/services/acoes_disputa.py:270`, `chamados/services/acoes_disputa.py:112`, `chamados/services/fio.py:570`) · juízes novos=0 (`chamados/services/fio.py:136`, `chamados/services/fio.py:164`, `chamados/services/explicador.py:228`) · padrão=fonte única / um juiz por pergunta (`docs/GLOSSARIO.md:11`, `docs/PLANO-PADROES.md:55`).
 
 ## 30/11 06:51 · sessao b5f0dacd37d6 · TELA-DIZ-TIPO-DO-TOQUE · verificador · origem=Code
 
@@ -626,70 +692,4 @@ BLOQUEIA 2
 - **Retrato da recusa legada.** Se a oposta for retratada entre a decisão da porta e a reconsulta, o POST legado pode devolver `id` e `tipo` nulos. A API conserva o retrato devolvido pela porta. `app/ponto/services/triagem_batida.py:700,713–722` · `app/ponto/services/resposta_batida.py:28–46` · `app/ponto/tests/test_dedup_retratada_c2.py:252–261,339–352`
 - **Alcance da verificação.** Rodei os 50 testes em memória com `SimpleTestCase` substituído por `unittest.TestCase`. O teste de tela usa Chromium e cria diretório temporário. Execução Chromium, suíte Django integrada, ancestralidade Git e incidência em produção [nao verificado]. `app/ponto/tests/test_dedup_retratada_c2.py:59–62,132–167` · `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:165–181`
 
-## 30/11 03:19 · sessao 9f436f6288bb · - · - · origem=Ronald (tmux)
-
-- **BLOQUEIA 1 da ver4 permanece na catraca.** Os mutantes exatos agora são recusados. Um mutante novo substitui a leitura em `resposta_batida.py:22` por `entrada = 'E'` e `rotulo = 'Entrada' if tipo == entrada else catalogo[tipo]`. A catraca exige um literal no par da comparação. A sonda em memória acusou zero sites e os 50 testes da catraca e C1–C4 passaram intactos e mutados. Com `E → Chegada`, o reuso do kernel retornou `Entrada já registrada às 18:03`. Os RED de catálogo alterado exercem S/X. `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:116–149,196–229` · `app/ponto/tests/test_dedup_retratada_c3.py:58–101`
-- **BLOQUEIA 2 da ver4 curado na origem.** Dedup e reuso compartilham `resposta_batida_existente`. Fixar “Saída” no dedup de um kernel derrubou o subcaso correspondente. Fixar “Saída” em `ok` derrubou o subcaso correspondente de cada kernel e remover `rotulo_batida` derrubou o da triagem. Desligar `in`/`not in`/`match` fez quatro subcasos do selo falharem com `AssertionError not raised`. `app/api/views.py:531–534,783–789` · `app/api/views_core.py:517–520,777–783` · `app/ponto/services/resposta_batida.py:49–72` · `app/ponto/tests/test_dedup_retratada_c3.py:74–101` · `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:196–229`
-- **Segundo juiz ativo no template alterado.** Em `/ponto/bater/`, `apto.html` seleciona, rotula e manda `S` quando há `turno_aberto`. O juiz já publica `tipo_sugerido=E` na volta do almoço com turno aberto. Os testes do juiz usam `E 07:02`, `S 12:01` e `12:30` para comprovar as duas premissas. O POST legado entrega `S` à porta. O rótulo selecionado ainda pode divergir do juiz mesmo sendo lido do catálogo. `app/ponto/urls.py:11` · `app/ponto/views.py:244–254,289–294,367–379` · `app/templates/ponto/triagem/apto.html:88–103,211–239` · `app/ponto/services/triagem_batida.py:198–204,698–712` · `app/core/juizes.py:215–219` · `app/ponto/tests/test_turno_aberto_de_marcos.py:50–59,90–98` 
-- **Relógio offline sobrevivente.** A fila captura `timestamp_dispositivo` antes de concluir a gravação local. A v2 e `apto` leem um novo `Date()` depois do `await`. Se a transação cruzar a virada do minuto, o texto pode mostrar outra hora. A leitura já existia no lado anterior do delta. `app/static/pwa.js:107–122,143–147` · `app/templates/ponto/bater_ponto_v2.html:383–399` · `app/templates/ponto/triagem/apto.html:283–288`
-- A sonda dos 50 usou `unittest.TestCase` no lugar de `django.test.SimpleTestCase`, trechos com dublês e aberturas em memória. Chromium, Django integrado, SQL e incidência em produção [nao verificado]. O teste Chromium renderiza a v2 sem `rotulos_batida` e exige contagem offline zero, portanto sua cobertura não inclui os novos textos offline nem `apto`. `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:35,167–181` · `app/ponto/tests/test_camera_alternativa_previa.py:144–158`
-
-## 30/11 03:19 · sessao 4e25e75debbb · E4C-F8 · sonda · origem=Code
-
-**1. Rodou segundo a saída raspada.** A árvore indicada como nova emitiu o JSON das empresas 2, 3 e 4 às 07:12 de 30/11/2026 em São Paulo. O trecho fornecido termina no JSON e não contém linha de erro. O código de saída efetivo, o hash da árvore executada e o rollback estão [nao verificado]. O envelope registra o código de saída na trilha. [bin/sonda_leitura.sh:249](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/bin/sonda_leitura.sh:249)
-
-**2. `total_AUTO`, `itens_AUTO` e `batida_pks_AUTO` completa.** Valores do JSON fornecido. Conferência em produção [nao verificado].
-
-```json
-{
-  "2": {"total_AUTO": 3, "itens_AUTO": 2, "batida_pks_AUTO": [168529, 168553, 168598]},
-  "3": {"total_AUTO": 0, "itens_AUTO": 0, "batida_pks_AUTO": []},
-  "4": {"total_AUTO": 0, "itens_AUTO": 0, "batida_pks_AUTO": []}
-}
-```
-
-**3. `pergunta_pks_consulta_fonte2` por empresa.** Valores do JSON fornecido. Conferência em produção [nao verificado].
-
-```json
-{
-  "2": [51350, 51682, 51683, 52312, 52313, 53231, 53232, 53971, 53972, 54688, 58661, 58803, 60953, 61270, 62790],
-  "3": [],
-  "4": []
-}
-```
-
-**Comparação por PK com `r_velho.md`, nos dois sentidos.** Todas as diferenças abaixo são vazias nos trechos fornecidos. A comparação de `batida_pks_fonte2` está [nao verificado], pois o anexo velho só lista os PKs das perguntas da consulta. A cópia distingue a consulta de perguntas da busca das batidas correspondentes. [app/ponto/services/flip_auto.py:128](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/services/flip_auto.py:128)
-
-| Empresa | AUTO só no velho | AUTO só no novo | Consulta fonte 2 só no velho | Consulta fonte 2 só no novo |
-|---|---|---|---|---|
-| 2 | `[]` | `[]` | `[]` | `[]` |
-| 3 | `[]` | `[]` | `[]` | `[]` |
-| 4 | `[]` | `[]` | `[]` | `[]` |
-
-**4. `recusa_motivo_por_contagem` por empresa.** Valores do JSON fornecido. Conferência em produção [nao verificado].
-
-```json
-{
-  "2": [
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 51350, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 51682, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 51683, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 52312, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 52313, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 53231, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 53232, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 53971, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 53972, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 54688, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 58661, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 58803, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 60953, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 61270, "total": 1},
-    {"codigo": "PARIDADE", "pergunta_pk_representante": 62790, "total": 1}
-  ],
-  "3": [],
-  "4": []
-}
-```
-
-_9484 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9486 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
