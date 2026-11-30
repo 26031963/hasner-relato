@@ -1,7 +1,99 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 02:08** · publicado em **30/11/2026 02:08** (UTC-3)
+> Ultima resposta processada: **30/11/2026 02:15** · publicado em **30/11/2026 02:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/11 02:15 · sessao b877a0a3659d · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
+
+Ajustei somente o teste da colisão. Ele carrega o `fio.py` inteiro em memória, verifica que o C6 recebe o par do ato e exige que a costura aceite a concorrente validada 1 s depois. O teste exige um único save e compara `update_fields` como conjunto. [test_os6_relogio_memoria.py:360](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-105023/app/chamados/tests/test_os6_relogio_memoria.py:360) [nao verificado]
+
+Reconstituí o pouso em memória a partir do anexo inline e dos pais no Git da cópia. Conferi contra o texto fornecido as assinaturas e as instruções de `reapontar_resolvedora`, `_colisao_ao_datar` e `salvar_costura`. Identidade byte a byte do módulo inteiro [nao verificado]. `fio_arvore_do_pouso.py:985`, `fio_arvore_do_pouso.py:1009`, `fio_arvore_do_pouso.py:1172`. [nao verificado]
+
+O mutante removeu em memória apenas `, usar_relogio_do_ato(**relogio)` do `with _tx.atomic(savepoint=False)` de `reapontar_resolvedora`. No pouso, a publicação interna junto ao save ficou intacta. [fio.py:1047](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-105023/app/chamados/services/fio.py:1047) · `fio_arvore_do_pouso.py:1091`, `fio_arvore_do_pouso.py:1161`. [nao verificado]
+
+As quatro saídas abaixo mostram **17 outros testes verdes em cada execução**. Nos dois mutantes, só o teste da colisão falhou, na asserção de aceite. [test_os6_relogio_memoria.py:407](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-105023/app/chamados/tests/test_os6_relogio_memoria.py:407) [nao verificado]
+
+```text
+Obra original
+Ran 18 tests in 0.956s
+OK
+
+Obra com mutante
+Ran 18 tests in 1.012s
+AssertionError: False is not true : pergunta #2: colisao, o fato (orfao_14h, 2026-11-29) ja tem linha encerrada [3]
+FAILED (failures=1)
+
+Pouso original [nao verificado]
+Ran 18 tests in 0.978s
+OK
+
+Pouso com mutante [nao verificado]
+Ran 18 tests in 0.985s
+AssertionError: False is not true : pergunta #2: colisao, o fato (orfao_14h, 2026-11-29) ja tem linha encerrada [3]
+FAILED (failures=1)
+```
+
+A certificação cabe ao Code e ao opus verificador. [CLAUDE.md:387](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-105023/CLAUDE.md:387)
+
+LEI-AKITA: origem=carregamento do teste em `test_os6_relogio_memoria.py:400`, testemunha=C6 real em `juizes.py:938` e `juizes.py:1509`, RED=recusa `ja tem linha encerrada [3]` em `test_os6_relogio_memoria.py:407`, quem-mais-le=guarda do destino em `fio.py:912` e lavra em `veredito_lavrado.py:262`, juizes novos=0, padrao=Clock Injection. [nao verificado]
+
+## 30/11 02:11 · sessao d07bd4057eba · PISTA3-NA-ESTEIRA · verificador · origem=Code
+
+## Veredito ver9 — BLOQUEIA
+
+1. **O certificador ainda dá verde com `rc=` duplicado no cabeçalho.** No recorte em memória, `rc=0 <TAB>rc=1` certificou com as demais provas satisfeitas. O coletor separa por espaço e tab e registra os dois tokens, mas só verifica mudança ou perda entre leituras. O certificador conta ocorrências precedidas por espaço literal e deixa passar a segunda. Reproduzi a mesma divergência com `<TAB>oom=1 oom=0`. Emissão desses formatos pelo lançador real [nao verificado]. `bin/suite.sh:363–384` · `bin/pista_certifica.sh:54–61,95–101`.
+
+### 1. Fechamento dos bloqueios e casos de coleta
+
+**BLOQUEIA 1 da ver8 fechado para o contraexemplo original.** A c11 exige `rc=0` em `L1`. Na sequência da ver8, a coleta publica a segunda leitura porque os tokens continuam iguais, o certificador devolve `1` pela posição do `rc=` e a rota chama a VM. A c9 certificou a mesma entrada no recorte. `bin/suite.sh:526–550,597–602` · `bin/pista_certifica.sh:54–59` · `bin/tests/test_pista_certifica.sh:115–123`.
+
+**BLOQUEIA 3 da c10 fechado.** Ao publicar um recibo, a c11 grava o SSH de origem em `recibo_rc` e o status após normalização em `recibo_efetivo`. Em `0 → 255 idêntico → 255 vazio` e `0 → 255 idêntico → 255 idêntico`, a c11 imprime `espera_rc=255 recibo_rc=255`. Em `0 → 255 vazio → 255 vazio`, preserva a primeira publicação e imprime `espera_rc=255 recibo_rc=0`. Reproduzi as três sequências. `bin/suite.sh:511–512,531–545,559–563` · `bin/tests/test_suite_pouso_na_pista.sh:319–334,405–431`.
+
+| Entrada | Resultado na c11 |
+|---|---|
+| `rc=` duplicado, separado por espaços | O juiz devolve `1`, inclusive com um `rc=0` no cabeçalho e outro `rc=` no corpo. O caso com tab é o bloqueio acima. `bin/pista_certifica.sh:54–59` · `bin/tests/test_pista_certifica.sh:124–126`. |
+| `255` vazio e apenas recibo de outro job | O isolamento deixa vazio e a rota termina em infra `71`, antes do log e do juiz. Um `255` **com** bytes de outro job também dá `71`, pela comparação com o bloco bruto guardado. `bin/suite.sh:513–545,559–571`. |
+| Duas leituras `0` com blocos diferentes | Se chega à segunda leitura, publica o segundo bloco isolado quando os `rc/sha/oom` já lidos permanecem iguais. Campo novo pode aparecer. Mudança ou perda dá `71` antes do juiz, assim como dois cabeçalhos do ID pedido na mesma leitura. `bin/suite.sh:363–384,513–550` · `bin/tests/test_suite_pouso_na_pista.sh:345–352,438–446`. |
+| `oom=` presente e `rc=` ausente | Em leitura com SSH `0`, o juiz devolve `1` e a rota chama a VM. Se um `rc=` já lido desaparece do bloco, a coleta devolve `71` antes do juiz. `bin/suite.sh:378–383,526–529,597–602` · `bin/pista_certifica.sh:54–61`. |
+
+### 2. Escritores e leitores
+
+| Campo | Quem escreve | Quem lê |
+|---|---|---|
+| `recibo_rc` | `_rota_pista` inicializa e limpa o campo, depois grava `ultimo_erc` para a publicação com bytes. `bin/suite.sh:392,511,538–542`. | A suite imprime o campo no diagnóstico de contradição e na linha `coleta`. O selo de pouso lê essas saídas, distinguindo o SSH `0` preservado do SSH `255` republicado. `bin/suite.sh:533,562` · `bin/tests/test_suite_pouso_na_pista.sh:331,361,408–427,443–444,713–716`. |
+| `recibo_efetivo` | `_rota_pista` inicializa e limpa o campo, depois grava `erc` já normalizado para a publicação com bytes. `bin/suite.sh:392,535–543`. | A própria coleta usa o campo para autorizar a comparação de bytes e recuperar o recibo após `255`. O selo o exercita pelas duas decisões e pelas substituições dos mutantes. `bin/suite.sh:531–536` · `bin/tests/test_suite_pouso_na_pista.sh:812–814,823–828,848–852`. |
+
+O certificador recebe SHA, log e `espera.job` e lê o `rc=` textual do recibo. `volta_intermediaria.sh` consome `$?` e agrega `71` como vermelho. A chamada à própria suite via trava devolve o status da VM. Os testes do certificador e de rota usam o arquivo de recibo ou o status do processo. `bin/suite.sh:597–602,713–716,775–776` · `bin/pista_certifica.sh:22–30,54–61` · `bin/volta_intermediaria.sh:33–53` · `bin/tests/test_pista_certifica.sh:54–60` · `bin/tests/test_suite_rota_pista.sh:146–149`.
+
+Na cópia, o uso do significado antigo aparece apenas no código **gerado pelos mutantes** `ignora_recibo_novo`, `reaproveita_pelo_rc_do_ssh` e `compara_pelo_rc_do_ssh`. Leitores externos à cópia [nao verificado]. `bin/tests/test_suite_pouso_na_pista.sh:786–802,815–818,848–852`.
+
+### 3. RED-CERTO e costura
+
+Inverti o delta em memória. Os blobs reconstruídos de `pista_certifica.sh` e `suite.sh` bateram com as pré-imagens do anexo. No recorte, o `rc=0` só no corpo certifica na c9 e no mutante `rc_no_tok`, e recebe `1` na c11. O caso de duplicidade por espaço já recebe `1` na c9. Os dois casos de repetição idêntica reprovam na c9 pela asserção de `recibo_rc`, e a preservação após duas leituras vazias já passa na c9. `bin/pista_certifica.sh:54–61` · `bin/tests/test_pista_certifica.sh:115–126` · `bin/tests/test_suite_pouso_na_pista.sh:319–334,405–431,700–716`.
+
+**Os quatro mutantes novos da coleta morrem no recorte**, com as asserções do selo. `bin/tests/test_suite_pouso_na_pista.sh:700–708,843–852`.
+
+| Mutante | Falha reproduzida |
+|---|---|
+| `grava_erc_normalizado` | Certifica e imprime origem `0` para os bytes republicados por SSH `255`. `bin/tests/test_suite_pouso_na_pista.sh:410–411,843–844`. |
+| `origem_sobrescrita_a_cada_leitura` | Certifica e imprime origem `255` para os bytes guardados do primeiro SSH `0`. `bin/tests/test_suite_pouso_na_pista.sh:328–333,845–847`. |
+| `reaproveita_pelo_rc_do_ssh` | A última leitura vazia apaga o guardado. Sai `71` por recibo ausente, e o selo acusa a ausência do diagnóstico de contradição. `bin/suite.sh:535–545,568–571` · `bin/tests/test_suite_pouso_na_pista.sh:405–410,848–850`. |
+| `compara_pelo_rc_do_ssh` | O terceiro SSH `255` idêntico dá `71` por saída contraditória, com origem guardada `255`. `bin/tests/test_suite_pouso_na_pista.sh:421–427,851–852`. |
+
+**`recibo_sem_isolamento/caso_verde_outro_job` ainda detecta a retirada do isolamento.** Com isolamento, o juiz recusa por identidade e a VM simulada dá `7`. Sem isolamento, o cabeçalho do outro job casa com o log, o juiz recusa por falta de `rc=` na primeira linha e a VM dá os mesmos `7`. A asserção de identidade é o que mata o mutante na c11. O caso perdeu a demonstração do falso verde que produzia na c9. `caso_recibo_misto` ainda muda de `0` para `7` sem isolamento, e `caso_imagem_de_outro` exige `71` antes de log, juiz ou trava. `bin/tests/test_suite_pouso_na_pista.sh:185–218,563–581,599–607,879–887` · `bin/pista_certifica.sh:54–59`.
+
+`caso_recibo_mais_novo` ainda passa sem comparar os tokens, pois a fixture só muda `leitura=`. Os casos de perda de `oom=`, divergência de SHA e releitura não zero exercitam essa comparação. Já retirar a republicação do `255` idêntico mantém a certificação, mas agora derruba a asserção de origem da c11. `bin/suite.sh:526–543` · `bin/tests/test_suite_pouso_na_pista.sh:345–352,384–415,833–855`.
+
+### 4. Classes de reprovação
+
+- **Segundo juiz e derivação paralela.** Zero juízes novos de certificação. O verde remoto de pouso depende de `cert_rc=0`. A gramática de `rc/oom` continua duplicada entre coleta e juiz, com a divergência de tab reproduzida acima. `bin/suite.sh:372–384,592–615` · `bin/pista_certifica.sh:54–61`.
+- **Segundo escritor e relógio.** Um ponto de publicação de `espera.job`, na suite. O juiz escreve em cópias privadas. A estimativa usa o relógio do `ping` remoto. A coleta tem três tentativas, duas pausas de 3 s e keepalive, sem prazo total explícito por `espera`. `bin/suite.sh:425–427,449–462,509–511,538–543,556–558` · `bin/pista_certifica.sh:26–30`.
+- **Selo e `except`.** Os quatro mutantes da coleta e `rc_no_tok` mordem no recorte. **0 `except` novos e 0 exceções novas de aceitação** na c11. A repetição idêntica com SSH `255` já era aceita na c9. `bin/suite.sh:531–543` · `bin/tests/test_pista_certifica.sh:119–123` · `bin/tests/test_suite_pouso_na_pista.sh:710–716,843–852`.
+- **Campo com dois significados.** A origem e o status efetivo agora têm campos próprios. `fim rc=` ainda imprime `erc` efetivo no ramo certificado e `jrc` textual no histórico. `certifica_rc` registra a decisão do juiz. `bin/suite.sh:541–543,573–574,597–601,619–631`.
+
+**FILA.** Reproduzi dois comportamentos herdados na c9 e na c11. Um log com `FAILED` ainda certifica com as demais provas satisfeitas. Um recibo com `oom=0` e sem linha `imagem=` também pode certificar após três tentativas, pois `imagem=` encerra a coleta antecipadamente e o juiz exige `oom=0` no bloco. Ocorrência em produção [nao verificado]. O ponteiro da cópia segue em `ORDEM-VIVA-2911-1700`. Primeira inteira de pouso da c11 com recibo e duração, carimbo no pouso e estado da main [nao verificado]. `bin/pista_certifica.sh:15–17,54–61,89–101` · `bin/suite.sh:549–564` · `app/docs/BACKLOG.md:8` · `app/docs/RELATO.md:15124`.
+
+A verificação foi em memória, com SSH, I/O e VM simulados, sem escrever arquivos. Os quatro pós-blobs batem com o delta fornecido. A execução integral dos selos, a ordem histórica dos REDs e o vínculo Git dos blobs ao commit informado ficam [nao verificado]. `bin/tests/test_pista_certifica.sh:12–14` · `bin/tests/test_suite_pouso_na_pista.sh:4–9,710–716`.
 
 ## 30/11 02:08 · sessao 8c15ff4f7376 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · verificador · origem=Code
 
@@ -750,51 +842,4 @@ As referências são da cópia, salvo quando indicado **merge**.
 
 LEI-AKITA: origem=`EventoCelula` e relógio capturado na entrada (`app/chamados/reconciliador.py:1512` no merge), testemunha=célula atual do dia exato, marco aceso e C6 (`app/chamados/rejuncao.py:140`, `:146`, `:148`), RED=consumidor com dublê incompleto e religação com par explícito (`app/chamados/tests/test_os6_relogio_memoria.py:291`, `:335` conforme `r.md`, `app/chamados/services/fio.py:1136` no merge), quem-mais-le=receiver do outbox, tarefa do dia e vigia (`app/chamados/signals.py:254`, `app/chamados/services/tarefa_do_dia.py:486`, `app/chamados/reconciliador.py:1325` na main), juízes novos=0 nos hunks (`app/chamados/juizes.py:914`, `app/chamados/models.py:2038`), padrão=escritor único (`app/docs/GLOSSARIO.md:12`, `app/chamados/services/fio.py:983`).
 
-## 30/11 01:36 · sessao 65a94bd4aa34 · TELA-DIZ-TIPO-DO-TOQUE · construtor · origem=Code
-
-A cura está na cópia. `registrar_batida` preserva o texto de `conflito` e anexa a batida oposta mais recente da mesma consulta que decidiu a recusa. Core e UI serializam esse retorno diretamente. A segunda consulta e o ramo de busca vazia saíram das duas APIs. A janela, os filtros e a condição de recusa são os mesmos. `ponto/registro_batida.py:115`, `ponto/registro_batida.py:176`, `api/views_core.py:661`, `api/views.py:670`
-
-### Quem escreve e quem lê `conflito`
-
-| Campo | Quem escreve | Quem lê |
-|---|---|---|
-| Texto no segundo elemento do retorno | `registrar_batida` escreve o texto de colisão em `ponto/registro_batida.py:178`, devolve-o como `str` com atributo na recusa em `:183` e como `str` simples no caminho humano em `:189`. A recusa por competência segue em `:175`. | Os leitores legados abaixo. |
-| `batida.id`, `batida.tipo`, `batida.timestamp`, `batida.sequencia` | A projeção de `colisoes_tipo_oposto` lê os quatro valores em `ponto/registro_batida.py:127`. `registrar_batida` entrega a última linha da lista ordenada em `:183`. Incluí `sequencia` porque já fazia parte do JSON. | `resposta_se_colidiu` lê `timestamp` em `ponto/services/resposta_batida.py:12`, `id` em `:16`, `tipo` em `:13` e `:17`, e `sequencia` em `:19`. Core e UI publicam o JSON. `api/views_core.py:661`, `api/views.py:670` |
-
-- **Leitores legados de produção.** Materialização classifica e formata o texto em `chamados/services/materializacao.py:1618`, `:1626`, `:1638`, `:1648`, `:1650`, `:1735` e `:1737`. Ações e regularização usam presença e formatação em `chamados/services/acoes_chamado.py:52`, `:54`, `:55` e `chamados/services/regularizacao_ext.py:84`, `:87`. Justificativa, veredito e views usam presença, formatação ou mensagem de erro em `ponto/services/justificativa.py:196`, `:200`, `:202`, `:203`, `:491`, `:495`, `:497`, `:498`, `ponto/services/veredito_celula.py:331` e `ponto/views.py:1857`, `:1865`, `:1867`, `:1868`. Conferi igualdade do texto, formatação com `%s`, f-string e `str()`, e o resultado `COLISAO` no classificador real. A triagem descarta o segundo retorno. `ponto/registro_batida.py:94`, `chamados/catalogo/recusa.py:96`, `ponto/services/triagem_batida.py:700`
-- **Leitores de teste legados.** Verificam presença, ausência, igualdade, substring, `.lower()` ou usam o valor como mensagem da asserção. `ponto/tests/test_registrar_batida.py:42`, `:55`, `:65`, `:77`, `ponto/tests/test_ajuste_retroativo_folha_fechada.py:32`, `:33`, `:41`, `:47`, `:63`, `:64`, `ponto/tests/test_b5_registro_julga.py:26`, `ponto/tests/test_bater_mesma_chave_idempotente.py:48`, `ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:592`, `:593`, `ponto/tests/test_dedup_envelope_template.py:46`, `:77`, `ponto/tests/test_e3_status_lavrado.py:187`, `chamados/tests/test_bug_par_projetado.py:981`, `chamados/tests/test_e4c_f5_a1c_passagem_da_ausencia.py:286`, `chamados/tests/test_marco_por_motivo.py:194`, `:239`
-- **Leitores do JSON.** A tela lê `mensagem` na colisão e `tipo` e `timestamp` na confirmação. O sync consome o JSON `2xx` sem usar esses campos. Leitura no APK [nao verificado]. `templates/ponto/bater_ponto_v2.html:171`, `:178`, `static/pwa.js:158`
-
-### REDs e mutantes
-
-| Prova | Resultado observado |
-|---|---|
-| Porta | Na base, `conflito.batida` faltava. O mutante que devolve só o texto falhou pelo mesmo motivo. O mutante que escolhe a primeira oposta falhou com `id=1` em vez de `2`. `ponto/tests/test_dedup_retratada_c2.py:260` |
-| Core e UI após retratação | Na base, ambas devolviam campos nulos e `Saida ja registrada as .`. Restaurei a consulta antiga em cada API isoladamente. Os dois mutantes falharam pelo mesmo motivo. `ponto/tests/test_dedup_retratada_c2.py:275` |
-| Hora inválida e fuso | Em V8, a regex da base e o mutante que a restaura confirmaram `99:99`, `24:00`, `07:60` e o timestamp truncado. A cura mostrou o aviso. O caso `07:43+05:30` já preservava `07:43` na base. O mutante que converte para `America/Sao_Paulo` exibiu `23:13` e falhou na expectativa de `07:43`. `templates/ponto/bater_ponto_v2.html:173`, `ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:215`, `:223` |
-| Frase nas duas cascas | O selo usa o JSON produzido pelo trecho de cada API após a retratação simulada. Em V8 com DOM simulado, a base mostrou a frase com hora vazia. A cura mostrou `Entrada ja registrada as 18:02.` O mutante que ignora `d.mensagem` mostrou o aviso genérico. `ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:230`, `templates/ponto/bater_ponto_v2.html:178` |
-
-**46 testes verdes sem banco** em `ponto.tests.test_dedup_retratada_c1` a `c4` e `chamados.tests.test_bug_par_sem_banco`. `ponto/tests/test_dedup_retratada_c1.py:231`, `ponto/tests/test_dedup_retratada_c2.py:257`, `ponto/tests/test_dedup_retratada_c3.py:49`, `ponto/tests/test_dedup_retratada_c4.py:90`, `chamados/tests/test_bug_par_sem_banco.py:22`
-
-**Django/Chromium nas duas cascas [nao verificado].** O comando de `ponto.tests.test_tela_diz_o_que_o_servidor_disse` parou ao importar `django.core`. Os testes ORM de registro e colisão também ficam [nao verificado]: `ponto/tests/test_registrar_batida.py:8`, `ponto/tests/test_bater_colisao_oposto.py:10`, `ponto/tests/test_dedup_envelope_template.py:8`, `ponto/tests/test_f9d_t1_caracterizacao_ramo_quente.py:105`, `api/tests/test_api_bater_ponto.py:634`, `chamados/tests/test_chokepoint_colisao.py:8`, `chamados/tests/test_bug_par_projetado.py:946`. `manage.py:11`
-
-O diff está na cópia, sem commit. Os metadados Git do worktree ficam fora das raízes graváveis. [nao verificado] [nao verificado]
-
-**LEI-AKITA** origem=`ponto/registro_batida.py:176`, testemunha=`ponto/tests/test_dedup_retratada_c2.py:275` e `ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:230`, RED=porta e APIs observado, Chromium [nao verificado], quem-mais-le=`ponto/services/resposta_batida.py:11` e `templates/ponto/bater_ponto_v2.html:178`, juizes novos=zero (`ponto/registro_batida.py:123`), padrao=lampada.
-
-## 30/11 01:33 · sessao 8833d5e584a7 · RAMO2-HERANCA-VAO · construtor · origem=Code
-
-**Corrigi o RED dos oito no PDF. PAREI no motor para os outros quatro.** O coletor consulta `vinculo_do_dia` para o último dia do recorte, com as células e escalas já carregadas. A resposta fornece o vínculo e o tipo de escala do PDF. A apuração vem do espelho. [Coletor](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/relatorios/pdf_espelho.py:198) · [Leitura do vínculo](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/relatorios/pdf_espelho.py:246)
-
-- **Cobertura e feriado.** A sonda em memória reproduziu **240 min de HE em vez de 0** e **0 min de HE100-feriado em vez de 240**. O juiz de turno atribui a cobertura das 00:10 a 11/06. A herança no `MotorBase` publica 10/06. O agrupamento do Partido e a dobra devem ler o dia de início da jornada publicado pelo motor. A data civil fica nos registros de entrada e saída. Corrigir o dia publicado exige mudar a decisão de herança, fora do aval `HERANCA-CLASSE-LE-O-JUIZ-2911-2320`, que autoriza a troca de leitores. [MORDEs](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_motor_partido_dia_do_turno.py:70) · [Herança](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:2608) · [Agrupamento](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:3158) · [Dobra](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:3307) · [Batidas](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:3096) [nao verificado]
-- **RED c4, `motor` e `oraculo`.** As duas lavras exigem 4 h trabalhadas na véspera e 4 h de HE100 no feriado. `particionar_ft` decide a rubrica e preserva o dia publicado. A separação precisa nascer no produtor. O RED da RAMO2 exige herança em outra geometria com o mesmo vão de 5 h, então esse vão por si só não distingue os casos. Execução das duas lavras [nao verificado]. [RED c4](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_feriado_um_juiz_porta.py:543) · [Partição](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/calculador/regras.py:398) · [RED da RAMO2](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_ramo2_heranca_vao.py:63) [nao verificado]
-
-**Quem escreve e quem lê.** `MotorBase.calcular_mes` atribui a data por `id(periodo)`, o teto publica o mapa e o fechamento mescla os mapas das fatias. Comercial e Partido leem o mapa, e o Partido também o republica. A partição de FT, as lavras, o espelho, o PDF e a API leem o dia publicado. A alteração no PDF muda a fonte do vínculo no fim do recorte. Nenhuma data de jornada foi alterada. [Atribuição](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:2677) · [Publicação](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:1169) · [Mescla](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/services/fechamento.py:478) · [Comercial](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:3533) · [Partido](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:3174) · [FT](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/calculador/regras.py:415) · [Lavra motor](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/services/dia_pago.py:262) · [Lavra oráculo](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/calculador/alimentacao.py:376) · [Espelho](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/services/espelho.py:469) · [PDF](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/relatorios/pdf_espelho.py:286) · [API](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/api/views.py:1471) [nao verificado]
-
-**RED-CERTO do PDF.** Em memória, a classe estrutural deu 1 falha na base e 5 testes verdes com a cura. O mutante substituiu a chamada a `vinculo_do_dia` e a leitura do tipo pelo acesso a `_tela['esc']` e `_tela['tipo_escala']`. Só o RED dos oito voltou a falhar, por asserção, apontando o coletor. Os testes existentes foram usados como estavam. [Selo](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_regua_do_periodo_vem_da_janela.py:307) · [Leitura removida pelo mutante](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/relatorios/pdf_espelho.py:246) [nao verificado]
-
-O recorte `ponto folha core relatorios api` parou na importação de `django.core`. Recorte verde, demais REDs e mutantes [nao verificado]. A alteração ficou na cópia sem commit, conforme a proibição expressa no brief. [Entrada da suíte](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/manage.py:11) [nao verificado]
-
-LEI-AKITA
-
-_9444 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9446 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
