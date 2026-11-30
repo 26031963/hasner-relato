@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 30/11/2026 11:46:00.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (159.3 MB). Acoes na janela: **1162**.
+**Medido em 30/11/2026 11:53:17.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (159.3 MB). Acoes na janela: **1159**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -1169,6 +1169,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 23:57:26 | Bash | Lança a ver3 Codex da B3-SOLTA c6 | `cd /home/ronald/saas-hasner; D=logs/CUSTO-DE-COORDENACAO/b3solta/c6/ver3; mkdir -p $D; git -C /home/ronald/wt-b3solta-190334 diff e11f0836c 77fe6b871 > $D/diff_delta.patch; wc -c $D/diff_delta.patch; H=$(git -C /home/ronald/wt-b3solta-190334 rev-parse 77fe6b871); cat > $D/q.md <<EOF OBRA CUSTO-DE-COORDENACAO (B3-SOLTA), VERIFICADOR volta 3 da copia /home/ronald/wt-b3solta-190334, HEAD c6 $H sobre  ...` |
 | 23:57:14 | Bash | Lê o lançamento da ver2 | `cd /home/ronald/saas-hasner/logs/CUSTO-DE-COORDENACAO/b3solta/c5/ver2; ls; cat lanca.sh; head -c 1500 q.md 2>/dev/null \|\| ls ..` |
 | 23:57:08 | Bash | Commita a c6 da B3-SOLTA na wt | `S=/tmp/claude-1001/-home-ronald-saas-hasner/c68ef5fd-0ed1-4737-bd15-71fbd19b34f8/scratchpad; cd /home/ronald/wt-b3solta-190334; git status --porcelain; git diff --stat; git diff \| grep '^+' \| grep -c except; cat > $S/b3c6_msg.txt <<'EOF' CUSTO-DE-COORDENACAO B3-SOLTA c6: a solta por ERRO-BOBO amarra a arvore que o opus final aprovou (o merge le MERGE_HEAD^{tree}, como o commit_msg.sh), o rearme  ...` |
-| 23:50:11 | Bash | Trees com ponto/f e roda o test_disjuntor de novo | `S=/tmp/claude-1001/-home-ronald-saas-hasner/c68ef5fd-0ed1-4737-bd15-71fbd19b34f8/scratchpad; cd /home/ronald/wt-b3solta-190334; python3 - <<'PY' p='bin/tests/test_disjuntor.sh'; s=open(p).read() a='''s/\\$/\\tf/" \| git mktree')"''' assert s.count(a)==2, s.count(a) s=s.replace(a, '''s/\\$/\\tf/" \| git mktree \| sed "s/^/040000 tree /;s/\\$/\\tponto/" \| git mktree')"''') a2=''' # c5: a arvore e o ...` |
-| 23:50:00 | Bash | Regra do juiz mao_unica | `cd /home/ronald/wt-b3solta-190334; grep -n "def mao_unica" -A40 bin/mao_unica.py \| head -60` |
-| 23:49:54 | Bash | Como o selo b3_solta faz o merge ser mão única | `cd /home/ronald/wt-b3solta-190334; grep -n '^_arv()' -A8 bin/tests/test_b3_solta_sozinho.sh \| grep -n 'mktree\\|ponto\\|app/' \| head; grep -n 'def merge_obra' -A40 bin/disjuntor.py \| grep -n 'mao_unica\\|dupla' \| head` |
