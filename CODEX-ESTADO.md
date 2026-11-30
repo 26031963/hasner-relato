@@ -1,7 +1,165 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 02:42** · publicado em **30/11/2026 02:46** (UTC-3)
+> Ultima resposta processada: **30/11/2026 02:51** · publicado em **30/11/2026 02:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/11 02:51 · sessao 26325395ccb6 · E4C-F8 · leitura · origem=Code
+
+A sonda chama `flip_automatico --competencia` em seco, com o relógio fixado em **30/11/2026 às 07:12:00, America/Sao_Paulo**. O comando calcula a janela com todas as empresas ativas e chama o `avaliar_fila` da árvore montada. A separação entre empresas 2, 3 e 4 acontece só na saída. [app/config/crons.py:707](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/config/crons.py:707) · [app/ponto/management/commands/flip_automatico.py:24](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/management/commands/flip_automatico.py:24) · [app/config/settings/base.py:94](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/config/settings/base.py:94)
+
+- **Fronteira seco/apply.** O comando monta o lote e retorna em `:52` com `apply=False`. A chamada a `flip_tipo`, as notas e o push ficam depois desse retorno. A sonda ainda abre uma transação PostgreSQL `READ ONLY` e força rollback antes de imprimir. Uma exceção propagada sai com traceback e código 1 pelo `shell --command`. O seletor conserva seus próprios fallbacks, como o de `marcos_do_dia`. [app/ponto/management/commands/flip_automatico.py:38](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/management/commands/flip_automatico.py:38) · [app/ponto/management/commands/flip_automatico.py:52](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/management/commands/flip_automatico.py:52) · [app/ponto/management/commands/flip_automatico.py:69](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/management/commands/flip_automatico.py:69) · [app/ponto/management/commands/flip_automatico.py:79](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/management/commands/flip_automatico.py:79) · [app/ponto/services/flip_auto.py:71](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/services/flip_auto.py:71)
+- **O que sai.** `total_AUTO` conta PKs distintos de batida, incluindo os membros dos lotes. `itens_AUTO` conta os itens julgados AUTO. A sonda observa as perguntas da consulta real da fonte 2, antes da busca da vizinha, e publica também os PKs das vizinhas que a função devolveu. Agrupa `recusa_motivo` pelo valor exato e publica só o código do catálogo, um PK representativo e a contagem. O texto armazenado pode conter nome. [app/ponto/management/commands/flip_automatico.py:38](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/management/commands/flip_automatico.py:38) · [app/ponto/services/flip_auto.py:128](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/services/flip_auto.py:128) · [app/chamados/catalogo/recusa.py:96](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/chamados/catalogo/recusa.py:96) · [app/chamados/services/validacao.py:1016](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/chamados/services/validacao.py:1016)
+- **Custo.** O caminho seco da árvore nova faz varredura da competência, consulta turnos e simula a grade até duas vezes por candidato. Esse caminho usa pareamento e cálculo do realizado dos turnos, sem executar o motor de folha. O tempo e a carga em produção são [nao verificado]. [app/ponto/services/flip_auto.py:31](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/services/flip_auto.py:31) · [app/ponto/services/flip_auto.py:282](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/services/flip_auto.py:282) · [app/ponto/services/flip_auto.py:300](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/services/flip_auto.py:300) · [app/ponto/services/simular_dia.py:5](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/services/simular_dia.py:5) · [app/escala/utils.py:1952](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/escala/utils.py:1952) · [app/ponto/turnos.py:795](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/turnos.py:795)
+
+**Velho × novo.** Use o mesmo snapshot da sombra para os dois processos. Monte o `app/` de uma cópia já existente de `bf674e931` na primeira execução e o `app/` da nova na segunda. Compare os `batida_pks_AUTO` por empresa nos dois sentidos e confira `pergunta_pks_consulta_fonte2` para localizar diferenças na fonte 2. Use o contêiner direto abaixo. O `bin/sombra.sh --rodar` consulta a lavra em prod, grava arquivos e repõe a lavra na sombra antes de executar a sonda. A disponibilidade da cópia antiga, do snapshot e a compatibilidade da interface antiga são [nao verificado]. [bin/sombra.sh:136](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/bin/sombra.sh:136) · [bin/sombra.sh:157](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/bin/sombra.sh:157) · [bin/sombra.sh:182](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/bin/sombra.sh:182) · [bin/sombra.sh:483](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/bin/sombra.sh:483)
+
+Passe o bloco Python via stdin, por exemplo com um heredoc. Use `SONDA_ARVORE` para o caminho absoluto do `app/` já preparado, com `logs/` e `media/` como pontos de montagem, e `SONDA_ENV` para o env-file existente. Para o par na sombra, use `SONDA_SETTINGS=config.settings.sombra`, `SONDA_HOST=sombra_db`, `SONDA_DB=sombra` e `SONDA_FLIP_ALVO=sombra`. Para uma leitura só da árvore nova em prod, os valores correspondentes são `config.settings.saas`, `saas_db`, `saas_hasner` e `prod`. [bin/sombra.sh:72](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/bin/sombra.sh:72) · [bin/sombra.sh:179](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/bin/sombra.sh:179) · [app/config/settings/sombra.py:47](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/config/settings/sombra.py:47) · [app/config/settings/saas.py:83](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/config/settings/saas.py:83)
+
+`docker run --rm -i --read-only --log-driver=none --cpuset-cpus "${TESTE_CPUSET:-4-7}" --cpus 1 --network saas-hasner_default --env-file "$SONDA_ENV" -e DJANGO_SETTINGS_MODULE="$SONDA_SETTINGS" -e POSTGRES_HOST="$SONDA_HOST" -e POSTGRES_DB="$SONDA_DB" -e POSTGRES_PORT=5432 -e SONDA_FLIP_ALVO="$SONDA_FLIP_ALVO" -e 'PGOPTIONS=-c default_transaction_read_only=on' -e HTTP_PROXY=http://127.0.0.1:9 -e HTTPS_PROXY=http://127.0.0.1:9 --mount "type=bind,source=$SONDA_ARVORE,target=/app,readonly" --tmpfs /app/logs --tmpfs /app/media -w /app saas-hasner-core:latest python -B manage.py shell --command 'import sys; exec(compile(sys.stdin.read(), "<sonda-flip>", "exec"))'` [bin/sombra.sh:182](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/bin/sombra.sh:182) · [bin/recursos.sh:41](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/bin/recursos.sh:41)
+
+Se a cópia antiga estiver indisponível, a evidência histórica fica em **40=40 e 0/187 de paridade**, conforme o laudo fornecido, que remete a `logs/ESPINHA-BRIEFS/F8/brief.md:78` e `:110`. A árvore nova, sozinha, identifica os PKs candidatos **no snapshot lido**, com o relógio de decisão das 07:12. A igualdade por PK com a antiga, os dados presentes na hora real do cron e os flips efetivamente gravados são [nao verificado]. O `--apply` ainda verifica o usuário `sistema` e passa pelas guardas do escritor. [app/ponto/management/commands/flip_automatico.py:59](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/management/commands/flip_automatico.py:59) · [app/ponto/services/flip_batida.py:33](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/services/flip_batida.py:33)
+
+Conferi a sintaxe e o relatório em memória com o comando da cópia e ORM simulado. Totais, PKs, motivos e execução com PostgreSQL real são [nao verificado]. [app/ponto/management/commands/flip_automatico.py:21](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/management/commands/flip_automatico.py:21)
+
+```python
+import io
+import json
+import os
+from collections import Counter, defaultdict
+from datetime import datetime, timezone as datetime_timezone
+from unittest.mock import patch
+from zoneinfo import ZoneInfo
+
+from django.core.management import call_command
+from django.db import connection, transaction
+from django.utils import timezone
+from django_tenants.utils import schema_context
+
+from chamados.catalogo.recusa import traduzir_recusa
+from chamados.models import PerguntaDisputa
+from colaboradores.models import Colaborador
+from ponto.models import Batida
+from ponto.services import flip_auto
+
+
+def sondar():
+    empresas = (2, 3, 4)
+    zona = ZoneInfo("America/Sao_Paulo")
+    referencia = datetime(2026, 11, 30, 7, 12, tzinfo=zona)
+    alvo = os.environ.get("SONDA_FLIP_ALVO", "sombra")
+    banco = {"prod": "saas_hasner", "sombra": "sombra"}[alvo]
+    if connection.settings_dict["NAME"] != banco:
+        raise RuntimeError("Banco configurado diverge do alvo da sonda")
+    if alvo == "sombra" and connection.settings_dict["HOST"] != "sombra_db":
+        raise RuntimeError("O ensaio exige o servidor sombra_db")
+
+    consultas_fonte2 = []
+    candidatos_fonte2 = set()
+    avaliacoes = []
+    avaliar_real = flip_auto.avaliar_fila
+    fonte2_real = flip_auto.fila_flip_recusas
+    manager = PerguntaDisputa.objects
+    filter_real = manager.filter
+
+    def observar_consulta(*args, **kwargs):
+        consulta = filter_real(*args, **kwargs)
+        consultas_fonte2.append(consulta)
+        return consulta
+
+    def observar_fonte2(*args, **kwargs):
+        with patch.object(manager, "filter", new=observar_consulta):
+            candidatos = fonte2_real(*args, **kwargs)
+        candidatos_fonte2.update(candidato[2] for candidato in candidatos)
+        return candidatos
+
+    def observar_avaliacao(*args, **kwargs):
+        resultado = avaliar_real(*args, **kwargs)
+        avaliacoes.append(resultado)
+        return resultado
+
+    with schema_context("juliani"), transaction.atomic(durable=True):
+        with connection.cursor() as cursor:
+            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+            cursor.execute("SELECT current_database(), current_schema()")
+            if cursor.fetchone() != (banco, "juliani"):
+                raise RuntimeError("Banco ou schema efetivo inesperado")
+
+        with (
+            timezone.override(zona),
+            patch.object(timezone, "now", return_value=referencia.astimezone(datetime_timezone.utc)),
+            patch.object(flip_auto, "avaliar_fila", new=observar_avaliacao),
+            patch.object(flip_auto, "fila_flip_recusas", new=observar_fonte2),
+        ):
+            call_command("flip_automatico", competencia=True, apply=False, stdout=io.StringIO())
+
+        if len(avaliacoes) != 1 or not consultas_fonte2:
+            raise RuntimeError("A sonda nao observou uma avaliacao e a consulta da fonte 2")
+
+        # Projeção do lote que o comando monta em flip_automatico.py:38.
+        itens, _ = avaliacoes[0]
+        autos = set()
+        itens_auto = Counter()
+        for item in itens:
+            if item["veredito"] == "auto":
+                batida = item["batida"]
+                itens_auto[batida.colaborador.empresa_id] += 1
+                autos.update(pk for pk, _tipo in (item.get("flips") or [(batida.pk, item["para"])]))
+
+        por_empresa = defaultdict(list)
+        fonte2_por_empresa = defaultdict(list)
+        for pk, empresa in Batida.objects.filter(
+            pk__in=autos | candidatos_fonte2
+        ).values_list("pk", "colaborador__empresa_id"):
+            if pk in autos:
+                por_empresa[empresa].append(pk)
+            if pk in candidatos_fonte2:
+                fonte2_por_empresa[empresa].append(pk)
+
+        perguntas = {pergunta.pk: pergunta for consulta in consultas_fonte2 for pergunta in consulta}
+        empresa_do_colab = dict(Colaborador.objects.filter(
+            pk__in={p.colaborador_id for p in perguntas.values()}
+        ).values_list("pk", "empresa_id"))
+        perguntas_por_empresa = defaultdict(list)
+        motivos_por_empresa = {empresa: defaultdict(list) for empresa in empresas}
+        for pk, pergunta in sorted(perguntas.items()):
+            empresa = empresa_do_colab[pergunta.colaborador_id]
+            if empresa in motivos_por_empresa:
+                perguntas_por_empresa[empresa].append(pk)
+                motivos_por_empresa[empresa][pergunta.recusa_motivo].append(pk)
+
+        relatorio = {}
+        for empresa in empresas:
+            motivos = [
+                {
+                    "codigo": traduzir_recusa(texto)[0] if texto else "VAZIO",
+                    "pergunta_pk_representante": pks[0],
+                    "total": len(pks),
+                }
+                for texto, pks in motivos_por_empresa[empresa].items()
+            ]
+            relatorio[empresa] = {
+                "total_AUTO": len(por_empresa[empresa]),
+                "itens_AUTO": itens_auto[empresa],
+                "batida_pks_AUTO": sorted(por_empresa[empresa]),
+                "batida_pks_fonte2": sorted(fonte2_por_empresa[empresa]),
+                "pergunta_pks_consulta_fonte2": perguntas_por_empresa[empresa],
+                "recusa_motivo_por_contagem": sorted(
+                    motivos, key=lambda grupo: (grupo["codigo"], grupo["pergunta_pk_representante"])
+                ),
+            }
+
+        transaction.set_rollback(True)
+
+    print(json.dumps({
+        "referencia": referencia.isoformat(),
+        "schema": "juliani",
+        "alvo": alvo,
+        "empresas": relatorio,
+    }, sort_keys=True))
+
+
+sondar()
+```
 
 ## 30/11 02:42 · sessao 0fc47aea3b8d · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
 
@@ -1225,49 +1383,4 @@ Contra os pais, **sim**, há diferenças fora dos quatro caminhos. Quatro arquiv
 - **`except` novos:** 0 na resolução e 0 nos três conflitos contra cada pai. Na árvore inteira são 0 adições contra a main e 4 contra a obra, todas herdadas da main. `app/chamados/reconciliador.py:1578`, `app/ponto/motor_calculo_v2.py:1583`, `bin/hook_stop_fila1.py:769`, `bin/hook_stop_fila1.py:791`, `bin/hook_stop_fila1.py:794`.
 - **Campo com dois significados:** `data_evento` já guarda o dia do turno para fato e o dia civil da emissão para conversa. A religação exclui conversa. `app/chamados/models.py:2774`, `app/chamados/models.py:3153`, `app/chamados/services/fio.py:1140`.
 
-## 30/11 01:51 · sessao ba27a9c07290 · CUSTO-DE-COORDENACAO · verificador · origem=Code
-
-**BLOQUEIA — ver5, c8 `28c2dc328`.** A c8 fecha as três reproduções da ver4. Restam quatro bloqueios na identidade da obra, no histórico de árvores e na confirmação de gravação. `bin/disjuntor.py:687`, `bin/disjuntor.py:1002`, `bin/disjuntor.py:1259`, `bin/disjuntor.py:1323`
-
-1. **O vínculo ainda aceita uma declaração ambígua ou forjada.** Em memória, `OBRA: OBRA-X OBRA-Y` produziu `['OBRA-X']` e soltou X. O regex captura Y como cauda e `_identidade` a descarta porque X já tem hífen. O mesmo leitor serve ao merge, que também consulta só X nessa entrada. O selo de duas obras escreve **duas linhas** `OBRA:`, caso que a c8 recusa. O cabeçalho `ERRO-BOBO OBRA-X OBRA-Y:` também é recusado, nas duas ordens. Já um commit alcançável que declara apenas X vincula a X qualquer árvore que ele carregue, inclusive a de Y. A prova aceita qualquer commit alcançável com essa declaração, enquanto o handback pede o `HEAD` efetivamente lido. `bin/disjuntor.py:179`, `bin/disjuntor.py:632`, `bin/disjuntor.py:687`, `bin/disjuntor.py:985`, `bin/disjuntor.py:995`, `bin/disjuntor.py:1008`, `bin/disjuntor.py:1632`, `bin/disjuntor.py:1648`, `bin/tests/test_b3_solta_sozinho.sh:51`, `bin/tests/test_b3_solta_sozinho.sh:319`, `.claude/agents/verificador.md:19`
-2. **Uma árvore reprovada volta a ser admitida quando a reprovação arquivada está em outro transcript.** Reproduzi em memória: A foi reprovada, B soltou a obra, e o estado guardou a chave da reprovação de A em `liberado`. Em outro transcript, C foi reprovada e A mais uma alteração só em docs soltou a obra. A candidatura compara com as árvores presentes nos `selos` da varredura atual. A amarra nova aceita A porque a diferença fora de `app/docs/` é vazia. O selo de reprovação consumida mantém os dois vereditos no mesmo transcript. `bin/disjuntor.py:906`, `bin/disjuntor.py:1208`, `bin/disjuntor.py:1289`, `bin/disjuntor.py:1323`, `bin/disjuntor.py:1658`, `bin/tests/test_b3_solta_sozinho.sh:120`
-3. **O PreToolUse ainda aceita um commit com reprovação que a varredura perdeu.** Injetei `PermissionError` na leitura do `.meta.json` de um verificador com `REPROVADO` legível. `_meta` devolveu `{}`, a varredura pulou o agente e o commit passou sem armar Y. Com o mesmo handback e metadado legível, Y armou. Há outra lacuna no próprio recibo: com `b3_sem_obra_obs` de tipo inválido, `_anota_sem_obra` retorna sem registrar o ID e `registrada` recebe `[True]` após regravar o JSON. `bin/disjuntor.py:467`, `bin/disjuntor.py:909`, `bin/disjuntor.py:1146`, `bin/disjuntor.py:1261`, `bin/disjuntor.py:2788`, `bin/disjuntor.py:3156`
-4. **`B3-NAO-GRAVOU` pode recusar indefinidamente um commit cujo transcript só tem reprovações já arquivadas.** Reproduzi duas recusas seguidas com a chave já em `rearmado` e falha persistente de escrita. A varredura pula a ocorrência arquivada, mas `registrada` continua exigindo uma nova gravação porque `achados` contém a ocorrência. O mesmo vale para `liberado`. A espera pela trava é limitada por tentativa. Estado ilegível ou escrita que nunca sucede mantém a recusa a cada tentativa reconhecida. `bin/disjuntor.py:365`, `bin/disjuntor.py:373`, `bin/disjuntor.py:385`, `bin/disjuntor.py:1172`, `bin/disjuntor.py:1261`, `bin/disjuntor.py:2791`
-
-### As três reproduções da ver4 e a árvore que pousa
-
-- **Árvore exclusiva de Y em handback de X:** a c8 recusa quando os commits alcançáveis com aquele `%T` declaram apenas Y. **Só docs:** para uma reprovação que entra na candidatura, a c8 recusa a aprovação com diferença apenas em `app/docs/`. A solta e o pouso chamam `_difere_da_solta`, com o mesmo filtro. **`OSError` do Git de X:** a gravação de Y termina antes de `_prova_solta`. A exceção ainda devolve `NAO_SEI`, com Y já persistida. Confirmei as três diferenças c7 → c8 em memória. `bin/disjuntor.py:975`, `bin/disjuntor.py:999`, `bin/disjuntor.py:1259`, `bin/disjuntor.py:1318`, `bin/disjuntor.py:1342`
-- **Estado ilegível e trava ocupada:** no merge de mão única, ambos chegam a `NAO_SEI` e RC 4. No PreToolUse de `git commit` ou `git merge` reconhecido, uma reprovação encontrada exige confirmação da primeira gravação. As chamadas de Agent e Codex verificador descartam o retorno. A falha delas fica sem reparo até uma varredura que enxergue a mesma ocorrência. Confirmei também que uma continuação de linha entre `git` e `commit` fica fora do regex do PreToolUse. O `commit-msg` consulta o estado sem transcript. `bin/disjuntor.py:365`, `bin/disjuntor.py:1342`, `bin/disjuntor.py:1466`, `bin/disjuntor.py:1650`, `bin/disjuntor.py:2777`, `bin/disjuntor.py:2804`, `bin/disjuntor.py:2821`, `bin/commit_msg.sh:29`
-- **`_tree_real`:** restam quatro menções textuais, todas em docstring ou comentários de selo. Os mutantes executáveis usam `_tree_da_obra`. A igualdade com `%T` exige o OID completo na prova do handback, inclusive em SHA-256. Na cópia, confirmei a aceitação de um tree real da obra e a recusa de prefixo, OID de commit e ID de outra obra. `bin/disjuntor.py:992`, `bin/disjuntor.py:997`, `bin/tests/test_b3_solta_sozinho.sh:562`, `bin/tests/test_b3_solta_sozinho.sh:588`, `bin/tests/test_disjuntor.sh:409`
-- **Dois pais, octopus e índice depois de `--no-commit`:** o hook captura `git write-tree` e passa esse OID em `--arvore`, inclusive com vários pais. Alterações staged depois de `--no-commit` entram na árvore julgada. A classificação lê o primeiro `MERGE_HEAD` para o diff da base comum e também lê `HEAD → árvore do índice`. Em mão única, a diferença fora de docs dá RC 3 e a falta da prova dá RC 4. Mão dupla sai antes da consulta à amarra. Fast-forward fica fora do `commit-msg`. A instalação fixa `merge.ff=false` e o PreToolUse recusa os pedidos explícitos que reconhece. `bin/commit_msg.sh:19`, `bin/commit_msg.sh:31`, `bin/commit_msg.sh:39`, `bin/mao_unica.py:261`, `bin/disjuntor.py:1553`, `bin/disjuntor.py:1642`, `bin/disjuntor.py:1658`, `bin/hooks.sh:49`, `bin/hooks.sh:82`
-
-### Mutantes retirados e RED-CERTO
-
-**`git-levanta` e `exec-sem-sh` são equivalentes apenas para a asserção “Y ficou gravada”.** Para essa asserção, `prova-sob-a-trava` substitui os dois. Os comportamentos continuam distintos: `None` ou RC 126 deixam a varredura devolver X e Y paradas, enquanto a exceção devolve `{}` com `NAO_SEI`. Reproduzi essa diferença de retorno com o estado de Y gravado nos dois casos. Na comparação do merge, falha retornada vira RC 4 e exceção sobe pela CLI. O hook recusa ambos. Os controles mantidos consultam X e Y depois da chamada, então deixam escapar essa diferença. `bin/disjuntor.py:959`, `bin/disjuntor.py:975`, `bin/disjuntor.py:1263`, `bin/disjuntor.py:1344`, `bin/disjuntor.py:1658`, `bin/disjuntor.py:3354`, `bin/commit_msg.sh:41`, `bin/tests/test_b3_solta_sozinho.sh:268`, `bin/tests/test_b3_solta_sozinho.sh:292`, `bin/tests/test_b3_solta_sozinho.sh:602`
-
-| Caso ou mutante | Asserção que distingue |
-|---|---|
-| RED `c_arvore_de_outra_obra`, `c_docs_nao_readmite`, `c_git_oserror_nao_perde_outra` | Na c7, passos **2 / 2 / 3**. A árvore de Y solta X, a alteração só em docs solta X, e Y fica sem gravação, respectivamente. Reproduzi as três distinções em memória. `bin/tests/test_b3_solta_sozinho.sh:319`, `bin/tests/test_b3_solta_sozinho.sh:339`, `bin/tests/test_b3_solta_sozinho.sh:365` |
-| `arvore-de-qualquer-obra`, `commit-de-duas-obras`, `dois-ids-no-cabecalho`, `arvore-reprovada-falsa` | Passos **2 / 3 / 5 / 8**. Os quatro liberam justamente a entrada vetada na respectiva asserção. O passo 3 cobre duas linhas, deixando o caso do bloqueio 1 sem selo. `bin/tests/test_b3_solta_sozinho.sh:319`, `bin/tests/test_b3_solta_sozinho.sh:325`, `bin/tests/test_b3_solta_sozinho.sh:329`, `bin/tests/test_b3_solta_sozinho.sh:592`, `bin/tests/test_b3_solta_sozinho.sh:612` |
-| `docs-readmite`, `prova-sob-a-trava`, `retorno-descartado` | Passos **2 / 3 / 5**. Respectivamente, solta só com docs, perde Y, e deixa passar com a trava ocupada. `bin/tests/test_b3_solta_sozinho.sh:340`, `bin/tests/test_b3_solta_sozinho.sh:368`, `bin/tests/test_b3_solta_sozinho.sh:374`, `bin/tests/test_b3_solta_sozinho.sh:616` |
-| Reancorados da árvore e do histórico | `arvore-qualquer` cai no **6**, com um OID de commit que `diff-tree` resolve. `arvore-abreviada` cai no **14**, prefixo de outra árvore SHA-256, pois o prefixo da própria reprovada ainda dá diff vazio no **12**. `mesma-arvore`, `so-a-ultima-arvore` e `arvore-consumida-esquecida` miram, respectivamente, os passos **3 / 4 / 5** dos casos associados. `bin/tests/test_b3_solta_sozinho.sh:129`, `bin/tests/test_b3_solta_sozinho.sh:173`, `bin/tests/test_b3_solta_sozinho.sh:187`, `bin/tests/test_b3_solta_sozinho.sh:199`, `bin/tests/test_b3_solta_sozinho.sh:210`, `bin/tests/test_b3_solta_sozinho.sh:575` |
-| Quatro reâncoras de `test_disjuntor.sh` | A asserção de topo exige leitura sob a trava no passo **1** de `b3_atomico`. A de anúncio exige eventos sob a trava no **5** de `b3_v4`. A de ID cru preserva `O9 (C)` no **17** de `b3`. A de quebra de linha preserva `Y9` no **52** de `b3_codex`. `bin/tests/test_disjuntor.sh:475`, `bin/tests/test_disjuntor.sh:957`, `bin/tests/test_disjuntor.sh:1154`, `bin/tests/test_disjuntor.sh:1295` |
-
-Os executores aceitam qualquer RC diferente de zero como morte do mutante. O laudo relata os verdes e os REDs. Minha conferência usou leitura, Git sobre objetos existentes e testes em memória, sem executar as suítes que criam temporários. O passo efetivamente registrado para cada mutante e os quatro RCs integrais são **[nao verificado]**. `bin/tests/test_b3_solta_sozinho.sh:537`, `bin/tests/test_b3_solta_sozinho.sh:550`, `bin/tests/test_disjuntor.sh:1672`
-
-### Quem escreve e quem lê
-
-| Campo ou saída | Escritor e leitores |
-|---|---|
-| `b3`, `reprovados`, `codex`, `disparado` | `decide_b3` cria, acumula reprovações, recalcula `codex` da triagem e arma ou solta. Migração e rearme leem e esvaziam as listas nos respectivos caminhos. `_triagens` lê `codex` para verificar perda da fonte. `_candidata_solta` lê `reprovados`. `_com_estado` lê e grava fisicamente o JSON sob a trava. `bin/disjuntor.py:351`, `bin/disjuntor.py:864`, `bin/disjuntor.py:1090`, `bin/disjuntor.py:1170`, `bin/disjuntor.py:1208`, `bin/disjuntor.py:1234`, `bin/disjuntor.py:1284`, `bin/disjuntor.py:1431` |
-| `rearmado`, `liberado`, `consumidas` | Migração e rearme escrevem `rearmado`. As duas soltas escrevem `liberado` e acrescentam o hash a `consumidas`. A varredura e a candidatura leem os arquivos de chaves para excluir ocorrências, voltas e aprovadores. `DESENHO` lê `consumidas` para barrar reuso. `bin/disjuntor.py:871`, `bin/disjuntor.py:1174`, `bin/disjuntor.py:1181`, `bin/disjuntor.py:1208`, `bin/disjuntor.py:1230`, `bin/disjuntor.py:1289`, `bin/disjuntor.py:1438` |
-| `disparado_em`, `topo_no_disparo`, `b3_limiar` | `_fotografa` escreve instante e hashes. A migração lê o instante e lê/escreve o limiar. A via `DESENHO` lê a fotografia e o instante. `_topo_consistente` delega o recorte das duas linhas ao Stop. `bin/disjuntor.py:849`, `bin/disjuntor.py:862`, `bin/disjuntor.py:882`, `bin/disjuntor.py:1220`, `bin/disjuntor.py:1230`, `bin/hook_stop_fila1.py:500` |
-| `b3_triagem_linhas`, `b3_sem_obra_obs`, `b3_sem_obra` | `_triagens` lê e atualiza o total. `_triagem_sob_trava` tem o outro ponto de atualização, na mesma porta, ao acrescentar uma linha. `_anota_sem_obra` grava `aid` e `ts_observado`, lê os IDs observados e o histórico congelado `b3_sem_obra` para deduplicar. O painel conta cada fonte. `bin/disjuntor.py:1062`, `bin/disjuntor.py:1073`, `bin/disjuntor.py:1087`, `bin/disjuntor.py:1111`, `bin/disjuntor.py:3151`, `bin/disjuntor.py:3180`, `bin/disjuntor.py:3187` |
-| `arvore=`, `arvore_solta`, `--arvore` | O Opus escreve o selo. `_selo_do_handback` o extrai e `_prova_solta` valida. `decide_b3` grava a amarra e a relê na fotografia e na projeção. `DESENHO` e rearme a removem. `julga_b3` e `estado_b3` entregam a amarra ao merge. `commit_msg.sh` fornece a árvore do índice e consome o RC. `.claude/agents/verificador.md:19`, `bin/disjuntor.py:666`, `bin/disjuntor.py:1160`, `bin/disjuntor.py:1211`, `bin/disjuntor.py:1237`, `bin/disjuntor.py:1245`, `bin/disjuntor.py:1312`, `bin/disjuntor.py:1346`, `bin/disjuntor.py:1356`, `bin/disjuntor.py:1441`, `bin/disjuntor.py:1655`, `bin/commit_msg.sh:20`, `bin/commit_msg.sh:39` |
-| `registrada`, paradas, `NAO_SEI`, `LIBERA` | `decide_b3` preenche `registrada` e o PreToolUse do commit a lê. O Stop consome as paradas, o par `(n, nc)` e o motivo, e grava avisos por mudança na sua própria borda. `decide_b3` emite `LIBERA` após gravação, e o painel lê a trilha. No rearme, `_responde_parei_b3` escreve `RESPONDIDA` no RELATO e Stop e alarme leem a marca. `bin/disjuntor.py:1147`, `bin/disjuntor.py:1248`, `bin/disjuntor.py:1261`, `bin/disjuntor.py:1377`, `bin/disjuntor.py:1451`, `bin/disjuntor.py:2790`, `bin/disjuntor.py:2978`, `bin/hook_stop_fila1.py:1030`, `bin/hook_stop_fila1.py:1576`, `bin/hook_stop_fila1.py:1820` |
-
-**Classes da obra.** Um decisor de B3, uma porta física de gravação e uma função de comparação de árvores servindo à solta e ao merge. O redisparo da decisão usa a mesma função sob a segunda trava. O delta acrescenta **0 cláusulas `except`** em `disjuntor.py` (**64 → 64**) e **0 leituras de relógio**. Continuam o fallback de `agora` e os relógios herdados da trilha, da triagem e do rearme. `arvore_solta` conserva o significado de OID aprovado. `liberado` já reúne chaves heterogêneas para excluir recontagem. A ambiguidade nova é o recibo `registrada`, que vale tanto por “nada encontrado” quanto por “JSON gravado”, inclusive no caso sem observação efetivamente registrada do bloqueio 3. `bin/disjuntor.py:209`, `bin/disjuntor.py:351`, `bin/disjuntor.py:1071`, `bin/disjuntor.py:1144`, `bin/disjuntor.py:1208`, `bin/disjuntor.py:1259`, `bin/disjuntor.py:1323`, `bin/disjuntor.py:1344`, `bin/disjuntor.py:1389`, `bin/disjuntor.py:1658`, `bin/disjuntor.py:3156`
-
-**FILA.** Uma entrada legada livre sem `arvore_solta` segue livre sem amarra. Estoque legado, configuração efetiva dos hooks, incidência dos bloqueios em produção e execução integral dos selos são **[nao verificado]**. `bin/disjuntor.py:1245`, `bin/disjuntor.py:1655`, `bin/hooks.sh:43`
-
-_9454 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9455 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
