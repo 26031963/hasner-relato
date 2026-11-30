@@ -1,7 +1,109 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 14:05** · publicado em **30/11/2026 14:04** (UTC-3)
+> Ultima resposta processada: **30/11/2026 14:12** · publicado em **30/11/2026 14:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/11 14:12 · sessao 0878244577f5 · E4C-F5-82-FALTA · construtor · origem=Code
+
+**E4C-F5-82-FALTA c7 aplicada na cópia sobre `0c765d3de`.** Compilei os Python alterados, conferi o diff e rodei 38 verificações estáticas em memória. As sondas abaixo executaram trechos da cópia com dublês, sem banco. A suíte Django, os REDs e os mutantes de integração ficam com o Code e o opus verificador [nao verificado]. [Catraca do turno](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/core/tests/test_medida_turno_do_par.py:548) · [Catraca do relógio](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/core/tests/test_selo_teste_sem_relogio.py:66)
+
+### Arquivos tocados e REDs
+
+1. **Reabertura administrativa.** A ação e o formulário conferem com `43d0f921c`. O POST volta a eleger a fechada na hora e aceita o payload anterior. Removi os dois testes que exigiam recarga e restaurei os payloads dos POSTs existentes. A proteção do questionário segue na sua própria rota. [Ação](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/services/acoes_disputa.py:264) · [Formulário](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/templates/chamados/partials/modal_fio.html:428) · [POST sem aberta](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/tests/test_reabrir_disputa_admin_sem_aberta.py:37) · [Questionário](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/views.py:1418)
+   - **RED do POST.** Reintroduzir a exigência de ID e contador fez a sonda pedir recarga com o payload anterior. A c7 reabriu a disputa. [Teste R1](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:143) [nao verificado]
+   - **RED da trava.** O teste agrupa as aquisições pela transação da porta e exige que a pergunta chegue ao irmão vivo. Repor o `atomic` externo e a pré-trava da c6, mantendo o payload anterior, fez a sonda pedir a trava do chamado antes da D2 fechada. Na c7, a migração pediu D2 antes dos dois chamados. [Teste de ordem](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:197) · [Trava da migração](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/services/fio.py:2519) [nao verificado]
+
+2. **API.** As abertas do próprio colaborador são eleitas por `-aberta_em, -pk`, pelo mesmo seletor direto do fio. A consulta do app volta a preencher os destinos por PK crescente, com queda para o pai quando o destino está fora de `VIVOS`. [API](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/api/views.py:1014) · [Seletor do fio](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/services/fio.py:136)
+   - **REDs e mutantes.** O dicionário de `main` elegeu a aberta mais antiga na sonda. A eleição por destino da c6 devolveu o ID da disputa da pergunta validada, ausente do cartão. Apagar o `setdefault` deixou o cartão sem ID, e retirar o teste de `VIVOS` deixou a pergunta no destino resolvido. Retirar `-pk` também fez o empate da sonda eleger a menor PK. [Duas abertas](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/api/tests/test_chamados_v2_destino.py:77) · [Validada fora do cartão](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/api/tests/test_chamados_v2_destino.py:91) · [Queda para o pai](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/api/tests/test_chamados_v2_destino.py:62) · [R3](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:316) [nao verificado]
+
+3. **Explicação.** A carga de batidas voltou ao explicador, dentro do `try` de cada cartão. As externas seguem ordenadas por `(data_evento, pk)`, e o R4 voltou ao comparativo de custo de `main`. [Proteção do cartão](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/services/fio.py:443) · [Carga avulsa](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/services/explicador.py:172)
+   - **REDs e mutantes.** Restaurar a carga externa antes do `try` propagou `ValueError` pela data legada inválida. Na c7, a sonda preservou a explicação sadia. Retirar a ordenação externa quebrou a sequência do A8. Deixar de entregar as perguntas externas já carregadas ao explicador aumentou as recargas por disputa no dublê do R4. [Isolamento](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:348) · [A8](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:331) · [R4](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:379)
+
+### Fora do recorte
+
+- **Único FAIL da c6.** `test_MORDE_gatilho_ausente` falhou na checagem do subprocesso, antes de avaliar o mutante. O Node registrou `Chromium encerrou (0)` e devolveu código 1. O teste, o executor Chromium e `base.html` conferem com `43d0f921c`. A causa da saída do Chromium fica [nao verificado]. [FAIL no log](/home/ronald/saas-hasner/logs/E4C-F5-82-FALTA/c6/inteira/suite.log:7846) · [Traceback](/home/ronald/saas-hasner/logs/E4C-F5-82-FALTA/c6/inteira/suite.log:7895) · [Asserção do subprocesso](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574)
+- **A3/A4 e custo.** A triagem reservou a decisão sobre o universo do cartão e do POST para outra volta. A janela de `data_hora` distante e o custo da testemunha de perguntas validadas já vêm de `main` e ficaram fora da lista fechada. [Projeção do cartão](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/services/fio.py:374) · [Janela de batidas](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/services/explicador.py:172) · [Testemunha de batida](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/juizes.py:805)
+
+## 30/11 14:11 · sessao 7a47c37332f0 · PISTA3-NA-ESTEIRA · construtor · origem=Code
+
+**Cura entregue em dois arquivos.** Em `bin/suite.sh`, o coletor usa `[[:space:]]`, a mesma classe de brancos do certificador. Quando a releitura contradiz um campo já coletado, a rota retorna `ERRO-INFRA PISTA`, rc 71, antes de buscar o log, chamar o juiz ou entrar na VM. [bin/suite.sh:373](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:373) · [bin/suite.sh:530](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:530) · [bin/pista_certifica.sh:61](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/pista_certifica.sh:61)
+
+**RED-CERTO.** Em `bin/tests/test_suite_pouso_na_pista.sh`, acrescentei um caso para cada branco, CR, VT e FF. Na base c12b, os três chegaram ao juiz e à VM com rc 7. Com a cura, os três deram rc 71 após exatamente duas leituras, sem log, juiz ou VM. O mutante restaura `IFS` de espaço/tab e normaliza apenas a quebra de linha. Os três voltaram a falhar pelo mesmo rc 7 da base. [bin/tests/test_suite_pouso_na_pista.sh:395](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:395) · [bin/tests/test_suite_pouso_na_pista.sh:731](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:731) · [bin/tests/test_suite_pouso_na_pista.sh:868](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:868)
+
+**Vizinho de pouso.** A única falha do selo na base foi `recibo_sem_isolamento/caso_verde_outro_job`. A asserção antiga perdeu poder porque a c12b usa o mesmo diagnóstico para job divergente e chaves repetidas. O caso agora compara os bytes entregues ao juiz com o bloco isolado. O mutante que troca o filtro por `sed -n 'p'` falha nessa comparação. As demais linhas `RED` do anexo são falhas esperadas dos mutantes, inclusive os rc 71 de `ok_antes_do_juiz`, `oom_antes_do_juiz` e `job_antes_do_juiz`. [bin/pista_certifica.sh:67](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/pista_certifica.sh:67) · [bin/tests/test_suite_pouso_na_pista.sh:627](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:627) · [bin/tests/test_suite_pouso_na_pista.sh:721](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:721) · [bin/tests/test_suite_pouso_na_pista.sh:920](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:920) · [bin/tests/test_suite_pouso_na_pista.sh:948](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:948) [nao verificado]
+
+| Selo | Resultado local |
+|---|---|
+| `test_suite_pouso_na_pista.sh` | **rc 0**. [bin/tests/test_suite_pouso_na_pista.sh:976](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:976) |
+| `test_suite_rota_pista.sh` | **rc 125 da guarda de execução**. Interrompi no preparo, antes da criação de `.gitignore` e do `git commit` da fixture. Resultado do selo [nao verificado]. [bin/tests/test_suite_rota_pista.sh:142](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_rota_pista.sh:142) | [nao verificado]
+| `test_pista_certifica.sh` | **rc 0**. [bin/tests/test_pista_certifica.sh:163](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_pista_certifica.sh:163) |
+
+## 30/11 14:11 · sessao a17aa4eaf47c · - · - · origem=Ronald (tmux)
+
+A guarda cobre a corrida original para versões externas de `CelulaDia` e `Batida` antes do lote. A classe permanece aberta no cron de stale e nos callbacks pós-commit. `app/chamados/reconciliador.py:1493–1547,1573–1609`, `app/chamados/management/commands/lavrar_perguntas_stale.py:57–89`.
+
+- **Cron e avulso.** `lavrar` lê T0 antes do juiz. Em T1 entra uma batida registrada no horário anterior do slot. O juiz consulta o horário da marca sem teto em `criado_em`, e a lavra grava `sim` em T0. O leitor entre T0 e T1 exclui a batida dos marcos históricos e pode aceitar esse `sim`. `app/chamados/veredito_lavrado.py:166–185,215–236,256–285`, `app/chamados/juizes.py:240–252,866–872`, `app/ponto/registro_batida.py:176–181`.
+- **Outbox pós-commit.** P1 já carimbada e respondida tem o fio religado à célula cuja lâmpada concorda. Seu save agenda o beco. P2 na mesma disputa, já validada e ainda sem carimbo, fica fora da retratação síncrona. Com pai e destinos terminais, o beco chama S128. Entre o commit do lote e o novo atomic do beco pode entrar a batida do slot de P2. O ContextVar continua em T0, e S128 consulta a batida e grava `sim`/`julgado_em=T0`. `app/chamados/rejuncao.py:130–152`, `app/chamados/juizes.py:1511–1514,1531–1543`, `app/chamados/reconciliador.py:701–707,768–778,1594–1609`, `app/chamados/signals.py:232–243`, `app/chamados/services/becos.py:25–67,80–94`, `app/chamados/services/disputa_emissao.py:2023–2043,2075–2079,2133–2160`, `app/chamados/models.py:3576–3585`. Reprodução concorrente [nao verificado].
+- **Travas.** Consumidor toma Colaborador → células → batidas e só depois executa as portas usuais. Flip toma Colaborador → Batida. Edição de célula pode pedir Colaborador após travar a célula. A célula concorrente pulada produz diferença no conjunto e aborta o trabalho do lote. `registrar_batida` não toma dono antes do `INSERT`, então a FK pode esperar pela trava nova do consumidor. O caso de deadlock identificado é a primeira `DecisaoHE` para o mesmo par colaborador/dia: o admin insere e espera o dono na checagem da FK, e o consumidor que detém o dono tenta inserir a mesma chave única e espera o admin. `app/chamados/reconciliador.py:1530–1547,1594–1602,1661–1664`, `app/chamados/models.py:3023–3026,511–522`, `app/ponto/services/flip_batida.py:20–26`, `app/ponto/portas/celula.py:642–681`, `app/ponto/management/commands/gerar_celulas.py:252–265`, `app/chamados/services/contexto.py:101–104`, `app/ponto/registro_batida.py:170–180`, `app/ponto/views.py:535–553`, `app/ponto/portas/he.py:65–69,158–208,351–390`, `app/ponto/migrations/0069_decisao_he.py:26–42`. DDL e execução PostgreSQL [nao verificado].
+- **Fila.** A rodada seguinte refaz foto e relógio no cron de um minuto. A saída exige conjunto estável e nenhum marco ou evento pendente posterior. Contenção repetida pode manter pendente indefinidamente, sem consumir as cinco tentativas. Retenção apaga apenas eventos baixados. Espera de dono e custo da foto podem exceder 45 s, pois o teto só é consultado após a página. `app/config/crons.py:394`, `app/chamados/reconciliador.py:1377–1381,1416–1438,1530–1547,1573–1591,1611–1625`.
+- **Dinheiro e 09.** Fechar a última disputa pode disparar retomada pós-commit de regularização e criar batida. O caminho de adição usa a porta de recálculo de `FechamentoMensal`; correção e remoção gravam batida diretamente por `save/delete`. A guarda da 09 filtra empresas exportadas no gravado mensal. A lavra reativa da célula tem porta própria e pode gravar ata, veredito e carimbos de dia passado. `app/chamados/signals.py:124–148`, `app/chamados/services/regularizacao_ext.py:57–83,122–189,211–225`, `app/ponto/registro_batida.py:147–180,195–198`, `app/ponto/services/fechamento.py:37–43,640–658,971–997,1941–1985`, `app/ponto/services/cartorio.py:1984–1985,2172–2199`, `app/ponto/portas/celula.py:1127–1135,1226–1253`.
+- **Verificação em memória.** 23 testes passaram. No módulo de cinco, retirar toda a guarda causou quatro falhas, e retirar só a comparação de versões causou uma falha na reescrita que preserva `criado_em`, ambas com zero erros. Os testes usam `atomic` simulado e `RawSQL` abstraído. `app/chamados/tests/e4_apoio.py:8–16`, `app/chamados/tests/test_os6_consumidor_horizonte_memoria.py:31–45,143–147,191–230`.
+
+## 30/11 14:10 · sessao 56bb821ede21 · RAMO2-HERANCA-VAO · construtor · origem=Code
+
+**PAREI no item 3.** A sonda reproduziu os 240 min de HE50 semanal, mas, quando o último período de 14/06 termina às 22h20, o lançamento também muda dois campos fora da lista do aval: `minutos_extra_50_noturna` de **0 para 20 min** e `horas_extra_50_noturna` de **0 para ⅓ h**. A própria `semanal_44` chama o cálculo dessa parcela. [Lançamento semanal](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:3400) · [Campo do período](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:1115) · [Total mensal](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:338)
+
+**Arquivos tocados:** nenhum. A cura foi executada em memória. `git status --short` e `git diff --name-only` retornaram vazio em `app` e `bin`.
+
+### Campos medidos
+
+- **Caso diurno do anexo.** A cobertura passou de 07/06 para 08/06. Em 14/06, `minutos_extra` e `minutos_extra_50` passaram de 0 para 240, surgiu o alerta semanal e `horas_extra_50` mensal passou de 0 para 4 h. No espelho de 14/06, `total_extras` e `total_extras_50` passaram de 0 para 4 h. `he_pontas_por_dia[14/06]` passou de `[]` para `[(15:00, 18:20, 240, 0)]`. [Dia da jornada](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:2608) · [Lançamento](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:3395) · [Total mensal](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:324) · [Espelho](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/services/espelho.py:112) · [Pontas](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/calculador/alimentacao.py:101) [nao verificado]
+- **Com 08/06 marcado como dia previsto.** Em outra sonda, a publicação do dia geométrico também limpou `datas_falta`, reduziu `dias_falta` de 1 para 0 e `horas_falta` de 7h20 para 0. `semanas_dsr_ok` passou de 4 para 5 e `semanas_dsr_perdido` de 1 para 0. [Faltas](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:2816) · [DSR com direito](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:2845) · [DSR perdido](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:2870) [nao verificado]
+
+### RED, mutante e rc
+
+| Recorte em memória, com dublês de Django e ORM | Base | Sonda |
+|---|---:|---:|
+| [Partido](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_motor_partido_dia_do_turno.py:77) | `rc 1` · 37 testes, 2 falhas | `rc 0` · 37 testes | [nao verificado]
+| [12x36](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_motor.py:186) | `rc 1` · 95 testes, 1 erro | `rc 1` · 95 testes, o mesmo [erro de importação de `TipoEscala`](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_feriado_12x36_art59a.py:73) | [nao verificado]
+| [Semanal](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_regua_excedente.py:75) e [tolerância](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_tolerancia_he.py:49) | `rc 0` · 10 testes | `rc 0` · 10 testes | [nao verificado]
+
+1. **Partido.** O mutante restaurou a atribuição incondicional de `_prev_dj` no vão de até seis horas. O módulo focal voltou a `rc 1`, com as duas falhas de asserção em 8 testes: 240 min de HE onde se esperava 0 e 0 min de HE100-feriado onde se esperavam 240. [Mutação](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:2610) · [Asserções](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_motor_partido_dia_do_turno.py:77) [nao verificado]
+2. **Dupla contagem.** Os três novos REDs e seus mutantes, para HE diária, HE100/feriado e cobertura já computada no dia geométrico, ficaram pendentes pela parada do item 3. [nao verificado]
+
+O runner Django retornou `rc 1` antes de carregar os testes, por falta de `django.core`. Suite com ORM, incidência em produção, DIFF de frota e certificações do Code e do opus **[nao verificado]**. [Entrada do runner](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/manage.py:11) [nao verificado]
+
+## 30/11 14:09 · sessao d09de0093248 · TELA-DIZ-TIPO-DO-TOQUE · leitura · origem=Code
+
+**Tipo16 fica com quatro entregas**: paridade da resposta de dedup, selo da V2 pela rota real, primeiro toque legado na volta do almoço e coerência de tipo no PDF. `app/ponto/services/triagem_batida.py:671` · `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:254` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:157` · `app/relatorios/pdf_espelho.py:67`
+
+As referências `main:` usam o lado anterior do diff fornecido. Para arquivos ausentes do diff, uso a linha correspondente da cópia. A identidade do `main` atual e os efeitos em produção ficam [nao verificado].
+
+| Item | D/P/L | arquivo:linha | O que fazer |
+|---|---|---|---|
+| **1. Dedup escolhe batidas diferentes** | **D** | `main:app/ponto/services/triagem_batida.py:666` · `main:app/api/views.py:531` · `main:app/api/views_core.py:517` · `app/ponto/services/triagem_batida.py:674` · `app/ponto/tests/test_dedup_retratada_c2.py:215` | A ordem e a janela são herdadas. A obra amplia a divergência pública ao dar ao legado a frase e o horário da candidata diferente, enquanto o teste de paridade só oferece uma candidata. Unificar a seleção antes de serializar, com a janela ancorada no instante efetivo. |
+| **2. Três leituras do relógio na fila de flip** | **P** | `main:app/ponto/services/flip_auto.py:34` · `main:app/ponto/services/flip_auto.py:126` · `main:app/ponto/services/flip_auto.py:148` · `main:app/ponto/services/flip_auto.py:263` · `main:app/ponto/services/flip_auto.py:268` | Passar o `T` da rodada às duas fontes. Cobrir a inclusão na borda `T − 7 dias` mesmo quando o relógio avança durante a rodada. |
+| **3. Ato futuro apaga a validação lida pelo C6** | **P** | `main:app/chamados/juizes.py:1504` · `main:app/chamados/models.py:4568` · `main:app/chamados/models.py:4579` · `main:app/chamados/models.py:4597` · `main:app/chamados/models.py:4673` | Aplicar o horizonte antes da redução. Resposta em `T−1s` e validação em `T` dão `pergunta_viva=False` em `T`, mesmo com devolução em `T+1s` na trilha. |
+| **4. Fila e procedência leem carimbos com sentidos diferentes** | **P** nas duas pontas | `main:app/ponto/services/flip_auto.py:128` · `main:app/chamados/models.py:3734` · `main:app/ponto/services/procedencia_batida.py:72` · `main:app/ponto/services/procedencia_batida.py:87` · `app/ponto/services/espelho.py:774` · `app/relatorios/pdf_espelho.py:956` | Na fila, consultar a validação vigente pelo ato e aplicar o corte ao instante dela. Na procedência comum ao espelho e ao PDF, distinguir materialização de validação e atribuir data e autor ao ato correspondente. |
+| **5. Casca da V2** | **D** no selo da obra. **P** na ligação da rota. | `main:app/templates/ponto/bater_ponto_v2.html:1` · `main:app/ponto/tests/test_camera_alternativa_previa.py:148` · `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:165` · `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:254` · `app/core/context_processors.py:210` | A nova matriz herda um loader que força a casca. Fechar a prova pela rota real, com a V2 usando `base_tpl`. |
+| **6. Batida de chão para em runtime** | **D** na volta do almoço pelo legado. **P** na selfie V2, na recusa por oposta e na baixa PWA. **L** nos 403 documentados. | **D** `app/templates/ponto/triagem/apto.html:88` · `app/ponto/views.py:339` · `app/ponto/services/triagem_batida.py:631`. **P** `main:app/templates/ponto/bater_ponto_v2.html:323` · `main:app/ponto/registro_batida.py:168` · `main:app/static/pwa.js:158`. **L** `app/docs/LEIS.md:78` · `app/docs/BACKLOG.md:2435` · `app/colaboradores/models.py:295` | O formulário agora envia `E` na volta do almoço e alcança a confirmação antes da porta. Corrigir esse percurso. A colisão ganha um retrato na resposta e continua recusando a gravação. `ferias` e `desligado` têm decisão pendente do DP. A ocorrência de valores fora do catálogo de situações fica [nao verificado]. |
+| **7. PDF interpreta o tipo por conta própria** | **D** | `app/relatorios/pdf_espelho.py:67` · `app/relatorios/pdf_espelho.py:106` · `app/relatorios/pdf_espelho.py:884` · `app/ponto/services/resposta_batida.py:20` · `app/ponto/tests/test_glifo_saida.py:93` | O diff troca os códigos locais por constantes do modelo nesses pontos, mas o PDF passa a divergir do serializador que usa o catálogo e reconhece `X` como desconhecido. Usar o catálogo na legenda e dar ao tipo desconhecido uma representação distinta, com o horário preservado. `X` em produção [nao verificado]. |
+
+### Lista fechada para o construtor tipo16
+
+1. **Dedup.** Com `S` vivas às `18:00` (`id=1`) e `18:02` (`id=2`), enviar `S` às `18:03` ao POST legado e aos dois kernels. Os três devem devolver `id=2`, o timestamp dessa batida e “Saída já registrada às 18:02”, sem chamar a porta. Acrescentar o caso com candidata só depois do toque para cobrar a mesma borda nos três caminhos, preservando a janela de `±5 min` dos kernels como critério proposto. `app/ponto/services/triagem_batida.py:671` · `app/api/views.py:527` · `app/api/views_core.py:513` · `app/ponto/tests/test_dedup_retratada_c1.py:262`;
+2. **V2 nas duas cascas.** Fazer GET autenticado em `/ponto/bater-v2/` e `/ponto/bater-v2/?app=1` com o loader normal. Conferir o template-base efetivamente renderizado e executar a matriz do leitor nas duas páginas. Restaurar o `extends 'base.html'` literal deve deixar vermelho o caso `?app=1`. `app/ponto/urls.py:12` · `app/ponto/views.py:379` · `app/templates/ponto/bater_ponto_v2.html:1` · `app/ponto/tests/test_camera_alternativa_previa.py:144` · `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:254`
+3. **Primeiro toque legado na volta do almoço.** Com `E 07:02`, `S 12:01` e relógio em `12:30`, submeter uma vez o formulário renderizado pelo GET. O primeiro POST deve gravar `E` às `12:30` com uma chamada à porta. O teste atual espera zero chamadas nesse POST. `app/ponto/tests/test_bater_legado_tipo_sugerido.py:84` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:149` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:165` · `app/ponto/services/triagem_batida.py:706`
+4. **Tipo no PDF.** Gerar o espelho com uma marcação `X` e o catálogo de teste `E=Chegada`, `S=Partida`. Cobrar horário visível e representação distinta de `S` para `X`, legenda com `Chegada` e `Partida` e os dois sentidos válidos preservados. `app/relatorios/pdf_espelho.py:106` · `app/relatorios/pdf_espelho.py:164` · `app/ponto/tests/test_dedup_retratada_c2.py:370` · `app/ponto/tests/test_glifo_saida.py:93`
+
+### Fila dos P
+
+- **2 — O258 / CHAMADO-X-JUIZ-EM-RALELO** é a referência provável para o relógio da rodada de `flip_automatico`. `app/docs/BACKLOG.md:1633` · `app/ponto/services/flip_auto.py:248`
+- **3 — `E4D-CONTRATO-ATO-FUTURO`**, com o C6 como consumidor, é o dono provável do corte temporal da leitura. `app/docs/BACKLOG.md:2270` · `app/chamados/juizes.py:1504`
+- **4a — `E4D-PROJECAO-UM-ESCRITOR`** é o dono provável da leitura de validação pelo ato na fonte de recusas do flip. `app/docs/BACKLOG.md:831` · `app/ponto/services/flip_auto.py:128`
+- **4b — `O7 / ORIGEM-DA-BATIDA`** é o dono provável da frase compartilhada por espelho e PDF. `app/docs/BACKLOG.md:1403` · `app/ponto/services/procedencia_batida.py:54`
+- **5 — `TELA-DIZ-O-QUE-O-SERVIDOR-DISSE`** é a referência provável para a ligação herdada da rota. A correção é pré-requisito do selo real listado no item 5. `app/docs/BACKLOG.md:2452` · `app/core/context_processors.py:194`
+- **6 — `TRIAGEM-OFFLINE-SEM-CAMERA`** para a selfie impeditiva da V2. **`BO-0611-05-RESTO-DA-CLASSE`** para a recusa por oposta em 60/300 s. **`PWA-SYNC-NAO-DIZ-STATUS`** para a baixa do `ignorada_intervalo`. `app/docs/BACKLOG.md:2515` · `app/docs/BACKLOG.md:2514` · `app/docs/BACKLOG.md:2453`
 
 ## 30/11 14:05 · sessao 22cc5152f175 · TELA-DIZ-TIPO-DO-TOQUE · verificador · origem=Code
 
@@ -679,557 +781,4 @@ Na religação direta, `celula is None` dá `continue` antes do juiz da lâmpada
 
 **Cenário concreto do bloqueio.** Às 10:00, o consumidor tem um evento elegível para o dia de uma pergunta de hora sem FK de célula, com resposta vigente e carimbo anterior pela via `declaracao`. Ela ainda está viva pelo C6 e aponta para um chamado de turno. Às 10:01, ficam visíveis uma batida com horário de ponto **09:30**, no slot da pergunta, e a célula que absolve o dia, com seu evento posterior. A religação direta pula o dia. Se o chamado ainda está vivo e há outro credor vivo compatível do mesmo dia, a retratação lê a célula nova e o gate reaponta a pergunta para esse credor. `salvar_costura` pode então gravar `sim` com `julgado_em=10:00`. Uma consulta às **10:00:30** pode aceitar essa lavra, pois o marco histórico exclui a batida criada às 10:01. Cenário derivado do código. Ocorrência em produção [nao verificado]. `app/chamados/rejuncao.py:138–158`, `app/chamados/juizes.py:1531–1543,2370–2386,240–252,866–869`, `app/chamados/models.py:413–427,465–479,2068–2074,4320–4323`, `app/chamados/reconciliador.py:1141–1176`, `app/chamados/services/fio.py:1151–1162,991–1001`, `app/chamados/veredito_lavrado.py:163–179,213–234,262–283`, `app/chamados/services/tarefa_do_dia.py:485–489`.
 
-## 30/11 13:40 · sessao 746298c4d636 · E4C-F5-82-FALTA · construtor · origem=Code
-
-`fechada_em` usa uma data fixa, e `le_relogio_solto` retornou `0`. (`app/chamados/tests/test_reabrir_disputa_admin_sem_aberta.py:33`, `app/core/tests/test_selo_teste_sem_relogio.py:32`)  
-Diff da linha 131 de `app/core/tests/testes_sem_relogio.txt`: `-chamados/tests/test_reabrir_disputa_admin_sem_aberta.py`.  
-O diff total contra `55fd45e56` mostrou `1 file changed, 1 deletion(-)`. (`app/core/tests/testes_sem_relogio.txt:131`)  
-RED antes da remoção, estado que o mutante restaura ao recolocar a linha: `FAILED (failures=1)` em `test_a_lista_so_encolhe`. (`app/core/tests/test_selo_teste_sem_relogio.py:74`)  
-Selo inteiro após a remoção: `Ran 3 tests in 5.151s` → `OK`. Usei `unittest.TestCase` em memória porque `django.test` não estava disponível. (`app/core/tests/test_selo_teste_sem_relogio.py:18`)
-
-## 30/11 13:34 · sessao 1ecd7c398111 · RESOLVER-PASSA-NA-FRENTE · sonda · origem=Code
-
-Usei a saída raspada anexada. O wrapper executa a sonda antes de incluir a saída no pedido. Uma nova execução nesta sessão fica [nao verificado]. [bin/codex_pergunta.sh:792](/home/ronald/codex_ws/43d0f921ce0b25c77ada8b5946e5a3f046cf0651/bin/codex_pergunta.sh:792) [bin/codex_pergunta.sh:824](/home/ronald/codex_ws/43d0f921ce0b25c77ada8b5946e5a3f046cf0651/bin/codex_pergunta.sh:824)
-
-O anexo contém a tabela abaixo e nenhum erro literal. O código de saída da execução fica [nao verificado]. [bin/codex_pergunta.sh:824](/home/ronald/codex_ws/43d0f921ce0b25c77ada8b5946e5a3f046cf0651/bin/codex_pergunta.sh:824)
-
-```text
-Empresa | Fonte | Situação | Evidência | Estado atual | Via gravada | N
-2 | Chamado | Atraso | — | — | — | 0
-2 | Chamado | Saída antecipada | — | — | — | 0
-2 | Chamado | Atestado | explícito | aberto | — | 15
-2 | Chamado | Atestado | explícito | em_analise | — | 2
-2 | Chamado | Atestado | explícito | fechado | admin | 2
-2 | Chamado | Atestado | explícito | fechado | cascade | 3
-2 | Chamado | Atestado | explícito | resolvido | sistema | 52
-2 | Chamado | Declaração de comparecimento | explícito | resolvido | sistema | 3
-2 | Chamado | Esquecimento com hora | indício | aberto | — | 1122
-2 | Chamado | Esquecimento com hora | indício | em_analise | — | 258
-2 | Chamado | Esquecimento com hora | indício | fechado | admin | 22
-2 | Chamado | Esquecimento com hora | indício | fechado | cascade | 140
-2 | Chamado | Esquecimento com hora | indício | resolvido | sistema | 1964
-2 | Chamado | Batida duplicada/indevida | indício | aberto | — | 13
-2 | Chamado | Batida duplicada/indevida | indício | resolvido | sistema | 3
-2 | Chamado | Intervalo | — | — | — | 0
-2 | Chamado | Falta justificada | — | — | — | 0
-2 | Chamado | Falta injustificada | — | — | — | 0
-2 | Chamado | Troca de folga/jornada | indício | em_analise | — | 1
-2 | Chamado | Escala x jornada praticada | indício | fechado | cascade | 2
-2 | Chamado | Escala x jornada praticada | indício | registrado | — | 185
-2 | Chamado | Trabalho em folga/feriado | indício | resolvido | sistema | 1
-2 | Chamado | Decisão de HE | indício | em_analise | — | 2
-2 | Chamado | Sem classificação | — | aberto | — | 250
-2 | Chamado | Sem classificação | — | fechado | admin | 60
-2 | Chamado | Sem classificação | — | fechado | cascade | 35
-2 | Chamado | Sem classificação | — | registrado | — | 23
-2 | Chamado | Sem classificação | — | resolvido | admin | 10
-2 | Chamado | Sem classificação | — | resolvido | sistema | 576
-2 | Chamado | Total de registros | — | aberto | — | 1400
-2 | Chamado | Total de registros | — | em_analise | — | 260
-2 | Chamado | Total de registros | — | fechado | admin | 84
-2 | Chamado | Total de registros | — | fechado | cascade | 180
-2 | Chamado | Total de registros | — | registrado | — | 208
-2 | Chamado | Total de registros | — | resolvido | admin | 10
-2 | Chamado | Total de registros | — | resolvido | sistema | 2598
-2 | Pergunta | Atraso | — | — | — | 0
-2 | Pergunta | Saída antecipada | — | — | — | 0
-2 | Pergunta | Atestado | explícito | resolvida | ausencia_dia | 27
-2 | Pergunta | Declaração de comparecimento | — | — | — | 0
-2 | Pergunta | Esquecimento com hora | explícito | resolvida | celula_absolveu | 11
-2 | Pergunta | Esquecimento com hora | explícito | resolvida | declaracao | 293
-2 | Pergunta | Esquecimento com hora | explícito | resolvida | fato_ocupado | 1
-2 | Pergunta | Esquecimento com hora | explícito | resolvida | paridade_recusada | 10
-2 | Pergunta | Esquecimento com hora | explícito | respondida | — | 96
-2 | Pergunta | Esquecimento com hora | indício | pendente | celula_absolveu | 2
-2 | Pergunta | Esquecimento com hora | indício | pendente | — | 2095
-2 | Pergunta | Esquecimento com hora | indício | resolvida | adesao | 1
-2 | Pergunta | Esquecimento com hora | indício | resolvida | admin_decidiu | 193
-2 | Pergunta | Esquecimento com hora | indício | resolvida | ausencia_dia | 66
-2 | Pergunta | Esquecimento com hora | indício | resolvida | celula_absolveu | 1264
-2 | Pergunta | Esquecimento com hora | indício | resolvida | chamado_encerrado | 7
-2 | Pergunta | Esquecimento com hora | indício | resolvida | completude_turno | 8
-2 | Pergunta | Esquecimento com hora | indício | resolvida | fantasma | 232
-2 | Pergunta | Esquecimento com hora | indício | resolvida | sem_turno_aberto | 13
-2 | Pergunta | Esquecimento com hora | indício | respondida | admin_decidiu | 1
-2 | Pergunta | Esquecimento com hora | indício | respondida | — | 80
-2 | Pergunta | Batida duplicada/indevida | — | — | — | 0
-2 | Pergunta | Intervalo | explícito | pendente | celula_absolveu | 2
-2 | Pergunta | Intervalo | explícito | pendente | — | 1976
-2 | Pergunta | Intervalo | explícito | resolvida | admin_decidiu | 154
-2 | Pergunta | Intervalo | explícito | resolvida | ausencia_dia | 16
-2 | Pergunta | Intervalo | explícito | resolvida | celula_absolveu | 1344
-2 | Pergunta | Intervalo | explícito | resolvida | chamado_encerrado | 1
-2 | Pergunta | Intervalo | explícito | resolvida | declaracao | 173
-2 | Pergunta | Intervalo | explícito | resolvida | paridade_recusada | 12
-2 | Pergunta | Intervalo | explícito | respondida | admin_decidiu | 2
-2 | Pergunta | Intervalo | explícito | respondida | celula_absolveu | 1
-2 | Pergunta | Intervalo | explícito | respondida | — | 281
-2 | Pergunta | Falta justificada | — | — | — | 0
-2 | Pergunta | Falta injustificada | explícito | resolvida | ausencia_dia | 22
-2 | Pergunta | Troca de folga/jornada | — | — | — | 0
-2 | Pergunta | Escala x jornada praticada | indício | pendente | celula_absolveu | 10
-2 | Pergunta | Escala x jornada praticada | indício | pendente | — | 86
-2 | Pergunta | Escala x jornada praticada | indício | resolvida | admin_decidiu | 1
-2 | Pergunta | Escala x jornada praticada | indício | resolvida | celula_absolveu | 1030
-2 | Pergunta | Escala x jornada praticada | indício | resolvida | completude_turno | 31
-2 | Pergunta | Escala x jornada praticada | indício | resolvida | declaracao | 23
-2 | Pergunta | Escala x jornada praticada | indício | respondida | — | 66
-2 | Pergunta | Trabalho em folga/feriado | — | — | — | 0
-2 | Pergunta | Decisão de HE | — | — | — | 0
-2 | Pergunta | Sem classificação | — | pendente | celula_absolveu | 4
-2 | Pergunta | Sem classificação | — | pendente | — | 40
-2 | Pergunta | Sem classificação | — | resolvida | celula_absolveu | 63
-2 | Pergunta | Sem classificação | — | resolvida | declaracao | 24
-2 | Pergunta | Sem classificação | — | respondida | — | 11
-2 | Pergunta | Sem classificação | — | sem_fio/pendente | — | 2
-2 | Pergunta | Sem classificação | — | validada | — | 1
-2 | Pergunta | Total de registros | — | pendente | celula_absolveu | 18
-2 | Pergunta | Total de registros | — | pendente | — | 4197
-2 | Pergunta | Total de registros | — | resolvida | adesao | 1
-2 | Pergunta | Total de registros | — | resolvida | admin_decidiu | 348
-2 | Pergunta | Total de registros | — | resolvida | ausencia_dia | 82
-2 | Pergunta | Total de registros | — | resolvida | celula_absolveu | 3712
-2 | Pergunta | Total de registros | — | resolvida | chamado_encerrado | 8
-2 | Pergunta | Total de registros | — | resolvida | completude_turno | 39
-2 | Pergunta | Total de registros | — | resolvida | declaracao | 513
-2 | Pergunta | Total de registros | — | resolvida | fantasma | 232
-2 | Pergunta | Total de registros | — | resolvida | fato_ocupado | 1
-2 | Pergunta | Total de registros | — | resolvida | paridade_recusada | 22
-2 | Pergunta | Total de registros | — | resolvida | sem_turno_aberto | 13
-2 | Pergunta | Total de registros | — | respondida | admin_decidiu | 3
-2 | Pergunta | Total de registros | — | respondida | celula_absolveu | 1
-2 | Pergunta | Total de registros | — | respondida | — | 534
-2 | Pergunta | Total de registros | — | sem_fio/pendente | — | 2
-2 | Pergunta | Total de registros | — | validada | — | 1
-3 | Chamado | Atraso | — | — | — | 0
-3 | Chamado | Saída antecipada | — | — | — | 0
-3 | Chamado | Atestado | explícito | aberto | — | 2
-3 | Chamado | Atestado | explícito | resolvido | sistema | 5
-3 | Chamado | Declaração de comparecimento | — | — | — | 0
-3 | Chamado | Esquecimento com hora | indício | aberto | — | 219
-3 | Chamado | Esquecimento com hora | indício | em_analise | — | 94
-3 | Chamado | Esquecimento com hora | indício | fechado | cascade | 8
-3 | Chamado | Esquecimento com hora | indício | resolvido | sistema | 401
-3 | Chamado | Batida duplicada/indevida | indício | aberto | — | 2
-3 | Chamado | Intervalo | — | — | — | 0
-3 | Chamado | Falta justificada | — | — | — | 0
-3 | Chamado | Falta injustificada | — | — | — | 0
-3 | Chamado | Troca de folga/jornada | — | — | — | 0
-3 | Chamado | Escala x jornada praticada | indício | registrado | — | 25
-3 | Chamado | Trabalho em folga/feriado | — | — | — | 0
-3 | Chamado | Decisão de HE | — | — | — | 0
-3 | Chamado | Sem classificação | — | aberto | — | 60
-3 | Chamado | Sem classificação | — | fechado | cascade | 2
-3 | Chamado | Sem classificação | — | registrado | — | 4
-3 | Chamado | Sem classificação | — | resolvido | admin | 3
-3 | Chamado | Sem classificação | — | resolvido | sistema | 156
-3 | Chamado | Total de registros | — | aberto | — | 283
-3 | Chamado | Total de registros | — | em_analise | — | 94
-3 | Chamado | Total de registros | — | fechado | cascade | 10
-3 | Chamado | Total de registros | — | registrado | — | 29
-3 | Chamado | Total de registros | — | resolvido | admin | 3
-3 | Chamado | Total de registros | — | resolvido | sistema | 562
-3 | Pergunta | Atraso | — | — | — | 0
-3 | Pergunta | Saída antecipada | — | — | — | 0
-3 | Pergunta | Atestado | explícito | resolvida | ausencia_dia | 6
-3 | Pergunta | Declaração de comparecimento | — | — | — | 0
-3 | Pergunta | Esquecimento com hora | explícito | resolvida | celula_absolveu | 8
-3 | Pergunta | Esquecimento com hora | explícito | resolvida | declaracao | 52
-3 | Pergunta | Esquecimento com hora | explícito | resolvida | paridade_recusada | 1
-3 | Pergunta | Esquecimento com hora | explícito | respondida | — | 43
-3 | Pergunta | Esquecimento com hora | indício | pendente | — | 335
-3 | Pergunta | Esquecimento com hora | indício | resolvida | admin_decidiu | 28
-3 | Pergunta | Esquecimento com hora | indício | resolvida | ausencia_dia | 7
-3 | Pergunta | Esquecimento com hora | indício | resolvida | celula_absolveu | 282
-3 | Pergunta | Esquecimento com hora | indício | resolvida | chamado_encerrado | 7
-3 | Pergunta | Esquecimento com hora | indício | resolvida | completude_turno | 2
-3 | Pergunta | Esquecimento com hora | indício | resolvida | fantasma | 47
-3 | Pergunta | Esquecimento com hora | indício | resolvida | sem_turno_aberto | 1
-3 | Pergunta | Esquecimento com hora | indício | respondida | admin_decidiu | 1
-3 | Pergunta | Esquecimento com hora | indício | respondida | — | 35
-3 | Pergunta | Batida duplicada/indevida | — | — | — | 0
-3 | Pergunta | Intervalo | explícito | pendente | — | 361
-3 | Pergunta | Intervalo | explícito | resolvida | admin_decidiu | 14
-3 | Pergunta | Intervalo | explícito | resolvida | ausencia_dia | 1
-3 | Pergunta | Intervalo | explícito | resolvida | celula_absolveu | 319
-3 | Pergunta | Intervalo | explícito | resolvida | chamado_encerrado | 1
-3 | Pergunta | Intervalo | explícito | resolvida | declaracao | 45
-3 | Pergunta | Intervalo | explícito | resolvida | paridade_recusada | 2
-3 | Pergunta | Intervalo | explícito | respondida | — | 90
-3 | Pergunta | Falta justificada | — | — | — | 0
-3 | Pergunta | Falta injustificada | explícito | resolvida | ausencia_dia | 2
-3 | Pergunta | Troca de folga/jornada | — | — | — | 0
-3 | Pergunta | Escala x jornada praticada | indício | pendente | celula_absolveu | 19
-3 | Pergunta | Escala x jornada praticada | indício | pendente | — | 13
-3 | Pergunta | Escala x jornada praticada | indício | resolvida | celula_absolveu | 180
-3 | Pergunta | Escala x jornada praticada | indício | resolvida | declaracao | 5
-3 | Pergunta | Escala x jornada praticada | indício | respondida | — | 10
-3 | Pergunta | Trabalho em folga/feriado | — | — | — | 0
-3 | Pergunta | Decisão de HE | — | — | — | 0
-3 | Pergunta | Sem classificação | — | pendente | — | 2
-3 | Pergunta | Sem classificação | — | resolvida | celula_absolveu | 7
-3 | Pergunta | Sem classificação | — | resolvida | declaracao | 2
-3 | Pergunta | Sem classificação | — | respondida | — | 21
-3 | Pergunta | Sem classificação | — | sem_fio/pendente | — | 1
-3 | Pergunta | Total de registros | — | pendente | celula_absolveu | 19
-3 | Pergunta | Total de registros | — | pendente | — | 711
-3 | Pergunta | Total de registros | — | resolvida | admin_decidiu | 42
-3 | Pergunta | Total de registros | — | resolvida | ausencia_dia | 8
-3 | Pergunta | Total de registros | — | resolvida | celula_absolveu | 796
-3 | Pergunta | Total de registros | — | resolvida | chamado_encerrado | 8
-3 | Pergunta | Total de registros | — | resolvida | completude_turno | 2
-3 | Pergunta | Total de registros | — | resolvida | declaracao | 104
-3 | Pergunta | Total de registros | — | resolvida | fantasma | 47
-3 | Pergunta | Total de registros | — | resolvida | paridade_recusada | 3
-3 | Pergunta | Total de registros | — | resolvida | sem_turno_aberto | 1
-3 | Pergunta | Total de registros | — | respondida | admin_decidiu | 1
-3 | Pergunta | Total de registros | — | respondida | — | 199
-3 | Pergunta | Total de registros | — | sem_fio/pendente | — | 1
-4 | Chamado | Atraso | — | — | — | 0
-4 | Chamado | Saída antecipada | — | — | — | 0
-4 | Chamado | Atestado | explícito | aberto | — | 1
-4 | Chamado | Atestado | explícito | resolvido | sistema | 2
-4 | Chamado | Declaração de comparecimento | — | — | — | 0
-4 | Chamado | Esquecimento com hora | indício | aberto | — | 18
-4 | Chamado | Esquecimento com hora | indício | em_analise | — | 3
-4 | Chamado | Esquecimento com hora | indício | fechado | cascade | 19
-4 | Chamado | Esquecimento com hora | indício | resolvido | sistema | 56
-4 | Chamado | Batida duplicada/indevida | — | — | — | 0
-4 | Chamado | Intervalo | — | — | — | 0
-4 | Chamado | Falta justificada | — | — | — | 0
-4 | Chamado | Falta injustificada | — | — | — | 0
-4 | Chamado | Troca de folga/jornada | — | — | — | 0
-4 | Chamado | Escala x jornada praticada | indício | registrado | — | 5
-4 | Chamado | Escala x jornada praticada | indício | resolvido | sistema | 1
-4 | Chamado | Trabalho em folga/feriado | — | — | — | 0
-4 | Chamado | Decisão de HE | — | — | — | 0
-4 | Chamado | Sem classificação | — | aberto | — | 7
-4 | Chamado | Sem classificação | — | fechado | cascade | 1
-4 | Chamado | Sem classificação | — | registrado | — | 3
-4 | Chamado | Sem classificação | — | resolvido | sistema | 29
-4 | Chamado | Total de registros | — | aberto | — | 26
-4 | Chamado | Total de registros | — | em_analise | — | 3
-4 | Chamado | Total de registros | — | fechado | cascade | 20
-4 | Chamado | Total de registros | — | registrado | — | 8
-4 | Chamado | Total de registros | — | resolvido | sistema | 88
-4 | Pergunta | Atraso | — | — | — | 0
-4 | Pergunta | Saída antecipada | — | — | — | 0
-4 | Pergunta | Atestado | — | — | — | 0
-4 | Pergunta | Declaração de comparecimento | — | — | — | 0
-4 | Pergunta | Esquecimento com hora | explícito | resolvida | declaracao | 4
-4 | Pergunta | Esquecimento com hora | explícito | respondida | — | 2
-4 | Pergunta | Esquecimento com hora | indício | pendente | celula_absolveu | 1
-4 | Pergunta | Esquecimento com hora | indício | pendente | — | 6
-4 | Pergunta | Esquecimento com hora | indício | resolvida | admin_decidiu | 24
-4 | Pergunta | Esquecimento com hora | indício | resolvida | celula_absolveu | 28
-4 | Pergunta | Esquecimento com hora | indício | resolvida | completude_turno | 1
-4 | Pergunta | Esquecimento com hora | indício | resolvida | fantasma | 16
-4 | Pergunta | Esquecimento com hora | indício | respondida | — | 4
-4 | Pergunta | Batida duplicada/indevida | — | — | — | 0
-4 | Pergunta | Intervalo | explícito | pendente | — | 19
-4 | Pergunta | Intervalo | explícito | resolvida | admin_decidiu | 42
-4 | Pergunta | Intervalo | explícito | resolvida | celula_absolveu | 43
-4 | Pergunta | Intervalo | explícito | resolvida | declaracao | 10
-4 | Pergunta | Intervalo | explícito | resolvida | paridade_recusada | 2
-4 | Pergunta | Intervalo | explícito | respondida | — | 12
-4 | Pergunta | Falta justificada | — | — | — | 0
-4 | Pergunta | Falta injustificada | — | — | — | 0
-4 | Pergunta | Troca de folga/jornada | — | — | — | 0
-4 | Pergunta | Escala x jornada praticada | indício | resolvida | admin_decidiu | 2
-4 | Pergunta | Escala x jornada praticada | indício | resolvida | celula_absolveu | 7
-4 | Pergunta | Escala x jornada praticada | indício | respondida | — | 1
-4 | Pergunta | Trabalho em folga/feriado | — | — | — | 0
-4 | Pergunta | Decisão de HE | — | — | — | 0
-4 | Pergunta | Sem classificação | — | resolvida | celula_absolveu | 3
-4 | Pergunta | Total de registros | — | pendente | celula_absolveu | 1
-4 | Pergunta | Total de registros | — | pendente | — | 25
-4 | Pergunta | Total de registros | — | resolvida | admin_decidiu | 68
-4 | Pergunta | Total de registros | — | resolvida | celula_absolveu | 81
-4 | Pergunta | Total de registros | — | resolvida | completude_turno | 1
-4 | Pergunta | Total de registros | — | resolvida | declaracao | 14
-4 | Pergunta | Total de registros | — | resolvida | fantasma | 16
-4 | Pergunta | Total de registros | — | resolvida | paridade_recusada | 2
-4 | Pergunta | Total de registros | — | respondida | — | 19
-```
-
-**Totais por situação**
-
-Somei `N` por situação, empresa e fonte a partir do anexo. Os totais por desfecho estão nas linhas `Total de registros` da saída. [bin/codex_pergunta.sh:824](/home/ronald/codex_ws/43d0f921ce0b25c77ada8b5946e5a3f046cf0651/bin/codex_pergunta.sh:824)
-
-| Situação | 2 Chamado | 2 Pergunta | 3 Chamado | 3 Pergunta | 4 Chamado | 4 Pergunta |
-|---|---:|---:|---:|---:|---:|---:|
-| Atraso | 0 | 0 | 0 | 0 | 0 | 0 |
-| Saída antecipada | 0 | 0 | 0 | 0 | 0 | 0 |
-| Atestado | 74 | 27 | 7 | 6 | 3 | 0 |
-| Declaração de comparecimento | 3 | 0 | 0 | 0 | 0 | 0 |
-| Esquecimento com hora | 3506 | 4373 | 722 | 849 | 96 | 86 |
-| Batida duplicada/indevida | 16 | 0 | 2 | 0 | 0 | 0 |
-| Intervalo | 0 | 3962 | 0 | 833 | 0 | 128 |
-| Falta justificada | 0 | 0 | 0 | 0 | 0 | 0 |
-| Falta injustificada | 0 | 22 | 0 | 2 | 0 | 0 |
-| Troca de folga/jornada | 1 | 0 | 0 | 0 | 0 | 0 |
-| Escala x jornada praticada | 187 | 1247 | 25 | 227 | 6 | 10 |
-| Trabalho em folga/feriado | 1 | 0 | 0 | 0 | 0 | 0 |
-| Decisão de HE | 2 | 0 | 0 | 0 | 0 | 0 |
-| Sem classificação | 954 | 145 | 225 | 33 | 40 | 3 |
-| **Soma das situações** | **4744** | **9776** | **981** | **1950** | **145** | **227** |
-| **Soma das linhas `Total de registros`** | **4740** | **9727** | **981** | **1942** | **145** | **227** |
-
-Os totais pelos critérios F1 e F2 da auditoria ficam [nao verificado]. O código exige, respectivamente, chamado vivo sem pergunta viva e pergunta viva não materializada em disputa fechada de colaborador ativo. [auditar_invariantes_chamados.py:1748](/home/ronald/codex_ws/43d0f921ce0b25c77ada8b5946e5a3f046cf0651/app/chamados/management/commands/auditar_invariantes_chamados.py:1748) [auditar_invariantes_chamados.py:1794](/home/ronald/codex_ws/43d0f921ce0b25c77ada8b5946e5a3f046cf0651/app/chamados/management/commands/auditar_invariantes_chamados.py:1794)
-
-## 30/11 13:34 · sessao ca7c6fd0492e · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
-
-Apliquei a opção A do brief na cópia. Os dois contraexemplos falharam no HEAD, passaram com a cura e voltaram a falhar com o mutante combinado. A execução com PostgreSQL e a ocorrência em produção ficam [nao verificado]. `chamados/tests/test_os6_consumidor_horizonte_memoria.py:42`
-
-### Cura e diff
-
-1. O consumidor só admite eventos com `criado_em <= agora`. O limite é inclusivo e usa o instante capturado na borda. `chamados/reconciliador.py:1517` `chamados/reconciliador.py:1522`
-2. Um evento elegível pode apontar para uma célula atualizada depois da entrada. A consulta da religação exclui os dias do colaborador com evento pendente posterior. A célula e seu evento são gravados no mesmo `atomic`. `chamados/rejuncao.py:138` `ponto/portas/celula.py:994`
-3. A opção A restringe a leitura antes da costura. A lavra usa o relógio do ato e o juiz existente. O diff acrescenta **0 `except`**, **0 leituras de relógio** e **0 juízes**. `chamados/rejuncao.py:149` `chamados/services/fio.py:985` `chamados/veredito_lavrado.py:262`
-
-O diff está em [reconciliador.py](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-132326/app/chamados/reconciliador.py:1522), [rejuncao.py](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-132326/app/chamados/rejuncao.py:138), [test_os6_relogio_memoria.py](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-132326/app/chamados/tests/test_os6_relogio_memoria.py:304) e no [novo teste de regressão](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-132326/app/chamados/tests/test_os6_consumidor_horizonte_memoria.py:42). [nao verificado]
-
-```bash
-git diff -- chamados/reconciliador.py chamados/rejuncao.py chamados/tests/test_os6_relogio_memoria.py
-git diff --no-index -- /dev/null chamados/tests/test_os6_consumidor_horizonte_memoria.py
-```
-
-### RED, GREEN e mutantes
-
-| Rodada | Saída resumida |
-|---|---|
-| RED no HEAD `f75961342` | `2 testes, 2 falhas, 0 erros`. A religação gravou `sim` com `julgado_em=10:00`, anterior à testemunha das `10:01`. `chamados/tests/test_os6_consumidor_horizonte_memoria.py:133` |
-| GREEN | `Ran 20 tests … OK`. O evento posterior ficou pendente no primeiro ato. No segundo, a religação gravou `sim` às `10:02` e `esta_stale` devolveu `False`. `chamados/tests/test_os6_consumidor_horizonte_memoria.py:137` |
-| Mutante da fila | Removi `.filter(criado_em__lte=agora)`. Os dois testes falharam porque o ato consumiu dois eventos. `chamados/reconciliador.py:1522` `chamados/tests/test_os6_consumidor_horizonte_memoria.py:137` |
-| Mutante da religação | Removi `.exclude(data__in=dias_posteriores)`. O teste com evento elegível do mesmo colaborador e dia voltou a gravar às `10:00` com testemunha das `10:01`. `chamados/rejuncao.py:146` `chamados/tests/test_os6_consumidor_horizonte_memoria.py:45` |
-| Mutante combinado | Removi ambos os filtros. Os dois testes voltaram a falhar pelo mesmo motivo do HEAD. `chamados/tests/test_os6_consumidor_horizonte_memoria.py:133` |
-
-Comando do GREEN:
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v \
-  chamados.tests.test_os6_consumidor_horizonte_memoria \
-  chamados.tests.test_os6_relogio_memoria
-```
-
-Comando do RED e dos mutantes em memória:
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'
-import subprocess
-import unittest
-from chamados.tests.e4_catracas import FONTES_MUTADAS, fonte_real
-
-fila = 'chamados/reconciliador.py'
-celula = 'chamados/rejuncao.py'
-cortes = {
-    fila: '.filter(criado_em__lte=agora)',
-    celula: '\n                   .exclude(data__in=dias_posteriores)',
-}
-modulo = 'chamados.tests.test_os6_consumidor_horizonte_memoria'
-
-for modo, arquivos in (
-    ('HEAD', (fila, celula)), ('fila', (fila,)),
-    ('celula', (celula,)), ('fila+celula', (fila, celula)),
-):
-    FONTES_MUTADAS.clear()
-    for arquivo in arquivos:
-        if modo == 'HEAD':
-            fonte = subprocess.check_output(['git', 'show', 'HEAD:app/' + arquivo], text=True)
-        else:
-            fonte = fonte_real(arquivo)
-            assert fonte.count(cortes[arquivo]) == 1
-            fonte = fonte.replace(cortes[arquivo], '', 1)
-        FONTES_MUTADAS[arquivo] = fonte
-    print(modo, flush=True)
-    unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName(modulo))
-PY
-```
-
-### Testes de chamados [nao verificado]
-
-A rodada ampliada executou **359 testes em 24 arquivos**, com **353 aprovados, 0 falhas de asserção e 6 erros de importação do Django**, reproduzidos no HEAD. Outros **183 módulos** ficaram bloqueados na importação por Django ou `freezegun`. Entre eles estão `test_c20_juiz3_outbox.py`, `test_e4c_f5_guarda_reconciliador.py`, `test_selo_rejuncao_celula.py` e `test_selo_lavrado_orfaos.py`. Os 5 testes estruturais de `test_e1_v15e_contrato_de_saida.py` passaram em execução isolada por AST. `requirements.txt:13` `requirements.txt:43` `chamados/tests/test_e1_v15e_contrato_de_saida.py:178`
-
-Arquivos executados na rodada ampliada, sob `chamados/tests/`:
-
-```text
-test_bug_par_sem_banco.py                 test_e1_fila_v2_2_recusa.py
-test_e1_fila_v2_2_trava.py                test_e3_c8c_sem_banco.py
-test_e3_catraca_respondedores.py          test_e3_degrau_dono_e_porta.py
-test_e3_pendentes_app.py                   test_e3_r3_c14_sem_banco.py
-test_e3_r3_c5_sem_banco.py                test_e3_r3_c6_sem_banco.py
-test_e3_r3_c7_sem_banco.py                test_e3_tarefa_admin_sem_banco.py
-test_e4_c20.py                            test_e4_expand.py
-test_e4b_c4v11_memoria.py                 test_e4b_c4v7_memoria.py
-test_e4b_c6_memoria.py                    test_e4b_classe_e_memoria.py
-test_e4c_f5_selo_chamada.py               test_e4c_f6f7_c14_lei3_pela_leitura.py
-test_os6_consumidor_horizonte_memoria.py  test_os6_relogio_memoria.py
-test_raiz_disputa_col265.py               test_raiz_disputa_costura.py
-```
-
-### Quem lê `julgado_em` e `janela_expira_em`
-
-- `esta_stale` lê os dois campos. `relogio_virou` compara a expiração com o dia local. A tarefa do dia e o auditor S6 consultam `esta_stale`. `chamados/veredito_lavrado.py:107` `chamados/veredito_lavrado.py:224` `chamados/services/tarefa_do_dia.py:489` `chamados/management/commands/auditar_invariantes_chamados.py:1192`
-- A varredura do raio-X lê os dois campos e abastece o comando de relavra. `chamados/services/raiox.py:34` `chamados/management/commands/lavrar_perguntas_stale.py:60`
-- A foto usada para desfazer uma lavra e a foto de reversão do passivo leem os dois campos. O backfill compara `janela_expira_em` e também atribui `julgado_em` antes da gravação em lote. `chamados/veredito_lavrado.py:289` `chamados/models.py:3569` `chamados/services/passivo_validado.py:69` `chamados/services/passivo_validado.py:88` `chamados/management/commands/backfill_veredito_lavrado.py:135`
-
-**Commit pendente.** As permissões da cópia deixam `.git` somente leitura. Mensagem preparada: [nao verificado]
-
-```text
-OBRA: FIM-DE-SEMANA-JA-OS-6-DO-RETRATO
-LEI-AKITA: origem=chamados/reconciliador.py:1517, testemunha=escala/models.py:1874 e ponto/portas/celula.py:994, RED=chamados/tests/test_os6_consumidor_horizonte_memoria.py:42, quem-mais-le=chamados/veredito_lavrado.py:224 e chamados/services/raiox.py:34 e chamados/services/tarefa_do_dia.py:489 e chamados/management/commands/auditar_invariantes_chamados.py:1192, juizes novos=0, padrao=juiz unico
-```
-
-## 30/11 13:31 · sessao 8d73a1723e45 · RESOLVER-PASSA-NA-FRENTE · leitura · origem=Code
-
-## 1. JÁ FAZ
-
-**“Resolver dia” hoje fica na grade do calendário e no drawer de diagnóstico.** O juiz oferece o menu para dia passado, anterior à competência corrente, sem pergunta viva e com status `falta`, `irregular`, `aberto` ou `sem_certidao`. A grade também exige `regularizar_batida`. O juiz decide a oferta do **menu inteiro**. Dentro dele, aparecem **Trabalhou no horário da escala**, **Não trabalhou (falta)**, **Justificado** com os tipos vigentes exceto `falta`, e **Cobrar este dia**, que chama outra view para emitir a cobrança pelo cartório. O POST `veredito_celula_view` aceita dia ou lote e confere permissão, data e veredito. A oferta calculada para o dia e o motivo do DP ficam fora dessa validação. (`app/colaboradores/services/calendario.py:94`, `app/colaboradores/services/calendario.py:117`, `app/templates/colaboradores/partials/_drawer_diagnostico.html:35`, `app/templates/colaboradores/partials/_calendario_grade.html:138`, `app/colaboradores/views.py:2028`, `app/templates/ponto/partials/_veredito_dia.html:17`, `app/ponto/views.py:3521`, `app/chamados/services/cobrar_dia.py:39`)
-
-**A cascata comum tem três limites.** O despachante tenta encerrar as perguntas de fato vivas **do dia inteiro**, grava `admin_decidiu` e o ato `silencio`, tenta reconciliar os chamados pelos gates e lavra o veredito humano quando há célula. A nota vai para o chamado que efetivamente reconciliou. A API do app monta seu histórico a partir das perguntas ainda vivas pelo C6, de modo que essa trilha persistida ainda não entrega o histórico com **“resolvido pelo DP: \<motivo\>”**. Na folha, o veredito humano pode tirar a retenção desse dia, mas a elegibilidade continua sendo de `classificar_export` e do portão do TXT. (`app/ponto/services/veredito_celula.py:136`, `app/ponto/services/veredito_celula.py:176`, `app/ponto/services/veredito_celula.py:348`, `app/chamados/services/pergunta_no_app.py:45`, `app/api/views.py:2539`, `app/folha/export.py:1086`, `app/folha/export.py:1409`, `app/folha/porta_export.py:873`)
-
-| Situação | Porta existente e onde a cascata chega |
-|---|---|
-| **F1 · Entrada atrasada / saída antecipada** | `lancar_ausencia` → `criar_ausencia` aceita minutos nos tipos parciais. `atraso` e `saida_antecipada` são tipos sem abono. Para abono, o efeito vem do tipo aprovado e da cobertura. A parcial paga com período abate só a ponta coberta. A 8069 recebe a soma residual de atraso e saída antecipada. A célula é rejulgada e a ausência que muda insumo vence a projeção. **Para aí como ato integrado**. O menu tem **sem porta** para combinar ponta, período e abono integral/parcial com fecho seletivo de pergunta/chamado. (`app/ponto/views.py:2576`, `app/ponto/catalogo/ausencias.py:86`, `app/ponto/services/ausencia.py:338`, `app/ponto/services/credito_parcial.py:15`, `app/ponto/motor_calculo_v2.py:1264`, `app/ponto/signals.py:148`, `app/ponto/services/ausencia.py:154`, `app/folha/export.py:463`) |
-| **F1 · Atestado** | `criar_ausencia`, `anexar_documento` e `decidir` já existem. Sem anexo no fluxo normal que exige documento, nasce `aguardando_documento`. Anexar passa a `aguardando_decisao`. O escape `ATESTADO` já cria ausência pelo fluxo da pergunta. O chamado próprio da ausência fica aberto enquanto ela espera e a decisão aciona o fecho pelo fato. O aprovado entra na cobertura e na projeção. **Para na integração com o menu**. `Justificado` pede criação já aprovada, sem enviar documento ou ID de registro existente. Vincular documento já existente pelo menu: **sem porta**. (`app/ponto/services/ausencia.py:832`, `app/ponto/services/ausencia.py:926`, `app/ponto/services/ausencia.py:1005`, `app/ponto/services/ausencia.py:1057`, `app/chamados/services/materializacao.py:1170`, `app/chamados/services/materializacao.py:1190`, `app/ponto/services/veredito_celula.py:336`) |
-| **F1 · Declaração de comparecimento** | Mesmas portas de ausência, com `declaracao` abonável e parcial. `decidir` também recebe o período. A cobertura parcial com período deixa o restante exigível. O chamado próprio acompanha a decisão e a folha usa o abono e o desconto residual. `declaracao` está fora da seleção 8932. **Para antes de um ato seletivo no menu**, que só envia o tipo e tenta fechar o fio do dia inteiro. (`app/ponto/catalogo/ausencias.py:96`, `app/ponto/catalogo/ausencias.py:290`, `app/ponto/services/ausencia.py:1057`, `app/chamados/services/materializacao.py:60`, `app/ponto/signals.py:255`, `app/ponto/services/veredito_celula.py:180`, `app/ponto/services/veredito_celula.py:342`) |
-| **F1 · Esquecimento com horário informado** | `validar_pergunta` → `_materializar_uma` julga e planta a marcação pela resposta. Para saída informada em justificativa, há também `aprovar_justificativa_dp` e `materializar_saida_dp`. A marcação recompõe a célula e entra nas rubricas normais. A pergunta aplicada e o destino podem fechar por lastro, e o pai depende de C7. **Fecha o fato quando o plantio passa**. Para em recusa, espera de materialização ou outra pendência. `Trabalhou` usa marcos da escala ou a geometria da pausa, sem campo de horário informado. (`app/chamados/services/validacao.py:711`, `app/chamados/services/validacao.py:820`, `app/chamados/services/materializacao.py:626`, `app/chamados/services/materializacao.py:1348`, `app/chamados/services/materializacao.py:2150`, `app/ponto/services/justificativa.py:179`, `app/ponto/services/justificativa.py:451`, `app/ponto/services/veredito_celula.py:274`) |
-| **F1 · Batida duplicada/indevida** | A grade tem `retratar` → `retratar_batida`, por marcação, com motivo. Preserva a linha, grava a retratação, tira a marca da apuração e dispara rejulgamento, reconciliação e recálculo. O efeito nas rubricas e no export vem dessa reapuração. **Para no rejulgamento do lastro**. A porta não dá quitação geral do fio. Há também `flip_tipo`, que altera o tipo na própria linha com trilha de antes/depois. Para duas marcas já gravadas, proximidade sozinha não é o ato de retratação. Na entrada de uma **nova** marcação, a cópia ainda reaproveita a de mesmo tipo em até 60 s. (`app/templates/colaboradores/partials/_calendario_grade.html:134`, `app/ponto/services/retratar_humano.py:146`, `app/ponto/registro_batida.py:118`, `app/ponto/registro_batida.py:287`, `app/ponto/signals.py:137`, `app/ponto/signals.py:211`, `app/ponto/services/flip_batida.py:37`) |
-| **F1 · Intervalo** | `Trabalhou` pode completar pausas da escala. `validar_pergunta` também trata saída/volta por marco e pode aplicar o par. **Fecha o fato quando a aplicação passa**. Divergência entre hora declarada e a que seria gravada, paridade e K6 podem parar o plantio. A apuração tem rubrica de intrajornada. Entrada e saída batidas com furo **só** da pausa têm a exceção própria de retenção. (`app/ponto/services/veredito_celula.py:47`, `app/ponto/services/veredito_celula.py:274`, `app/chamados/services/validacao.py:663`, `app/chamados/services/materializacao.py:751`, `app/chamados/services/materializacao.py:826`, `app/folha/export.py:462`, `app/folha/export.py:1424`) |
-| **F1 · Falta justificada / injustificada** | `Justificado` e `Faltou` → `criar_ausencia` com tipo escolhido ou `falta`, aprovado, mais a cascata comum. **Fecha célula e chamado no caso simples de falta** coberto pelo teste. Sobreposição, folga lançada ou falta em dia sem jornada podem barrar. O efeito é do catálogo. Ausência que desconta alimenta o bloco de falta do TXT conforme rubrica cadastrada. A que abona alimenta minutos próprios. Existe seletor de dias para 8932, mas `montar_linhas_export` emite os eventos usuais e o bloco de falta, sem chamar esse seletor. A projeção da ausência é invalidada e a elegibilidade é reavaliada. (`app/ponto/services/veredito_celula.py:336`, `app/ponto/tests/test_veredito_celula.py:71`, `app/ponto/precedencia.py:508`, `app/ponto/precedencia.py:536`, `app/folha/export.py:169`, `app/folha/export.py:193`, `app/folha/export.py:835`, `app/ponto/services/fechamento.py:1182`) |
-| **F2 · Troca de folga/jornada** | `trocar_plantao` já edita o par com duas cartas e motivo. Cedente vira folga sem desconto, substituto vira trabalho normal. `editar_dia` rejulga, recalcula e encaminha a cobrança para reavaliação. **Fecha a edição do par**, com rollback se um lado falha. Para na reavaliação do fio e da folha. No menu, **sem porta** para confirmar o par. (`app/ponto/portas/celula.py:677`, `app/ponto/portas/celula.py:688`, `app/ponto/portas/celula.py:714`, `app/ponto/portas/celula.py:404`, `app/templates/ponto/partials/_veredito_dia.html:17`) |
-| **F2 · Escala x jornada praticada** | `executar_vinculo` corrige cadastro e regenera as células. `editar_dia` corrige a previsão de um dia. A nova previsão dispara rejulgamento, recálculo e rejunção. **Para no rejulgamento**. A pergunta e o chamado seguem o próprio lastro e a folha ainda pode reter por `cadastro_zero`. No menu, **sem porta** para corrigir vínculo ou jornada praticada. (`app/colaboradores/services/vinculo.py:170`, `app/colaboradores/services/vinculo.py:323`, `app/ponto/portas/celula.py:579`, `app/ponto/portas/celula.py:404`, `app/folha/export.py:1077`, `app/templates/ponto/partials/_veredito_dia.html:17`) |
-| **F2 · Trabalho em folga/feriado e decisão de HE** | O espelho oferece **Decidir HE deste dia** → `decidir_he`. Em dia sem previsto, as batidas permanecem e o motor publica a pendência da L-097. A decisão vigente libera ou mantém o bloqueio dos minutos, relavra a folha e pode retirar a pendência do portão de HE. As rubricas distinguem HE e folga trabalhada. **Pode fechar a pendência de HE do dia**. Pergunta e chamado ficam fora desse ato. Há uma porta distinta, `feriado_vira_trabalho_view` → `editar_dia`, para mudar a **previsão** de feriado que a célula dizia ser folga. No menu, **sem porta** própria para decidir HE ou trabalho em folga/feriado. (`app/templates/ponto/espelho.html:189`, `app/ponto/motor_calculo_v2.py:1587`, `app/ponto/portas/he.py:195`, `app/ponto/portas/he.py:229`, `app/folha/export.py:453`, `app/folha/porta_export.py:873`, `app/ponto/views.py:3627`, `app/templates/ponto/partials/_veredito_dia.html:17`) |
-
-## 2. ATRAVESSA
-
-Casos de matriz abaixo são **respostas esperadas pela regra da cópia**. Execução dos casos nesta sessão [nao verificado].
-
-| Guarda | Cadastro, batidas, ato e resposta esperada |
-|---|---|
-| **Competência entregue, F6 e `GUARDA_COMPETENCIA` 09** | Empresa com corte 21, dia 31/08, jornada prevista, entrada batida e saída faltante. Com mensal 09 aprovado/exportado, plantar saída manual ou inverter tipo é recusado por F6. Com TXT vigente na 09, validar metade de intervalo encontra K6 pelo **dia do fato** e preserva a pergunta. Editar o DNA ou trocar um plantão encontra a guarda da lavra. Já retratar ou decidir HE pode gravar o ato, mas o recálculo da 09 é barrado para a empresa que entregou. `Faltou`/`Justificado` entram pela criação de ausência, que retirou a recusa por período fechado. Portanto, o POST atual não oferece um veto único para todos esses atos. (`app/ponto/janelas.py:75`, `app/ponto/registro_batida.py:154`, `app/ponto/services/flip_batida.py:37`, `app/chamados/services/materializacao.py:826`, `app/folha/export.py:661`, `app/ponto/portas/celula.py:598`, `app/ponto/services/ausencia.py:364`, `app/ponto/services/fechamento.py:37`, `app/ponto/services/fechamento.py:1688`, `app/ponto/portas/he.py:215`) |
-| **C7 por pergunta** | Jornada com saída e retorno da pausa faltantes. O DP valida e materializa só a saída final. O destino pode reconciliar pelo lastro, mas uma irmã viva, ou uma resposta sem veredito, segura a disputa e pode segurar o pai. A conversa fica fora da seleção direta de `fechar_o_fio_do_dia`. A pausa tem testemunha própria. (`app/chamados/models.py:2038`, `app/chamados/models.py:718`, `app/chamados/juizes.py:1547`, `app/chamados/services/materializacao.py:2150`, `app/ponto/services/veredito_celula.py:178`) |
-| **Escritores** | Escala 08–17, pausa 12–13, batidas E 08:01 e S 12:02. `Trabalhou` pode gravar só as duas faltantes por `registrar_batida`. `flip_tipo` passa a mudança de tipo a `anotar`, e `retratar_batida` grava o carimbo de retratação por essa mesma porta. `lavrar_veredito` escreve veredito/via/hora/status da célula, e `editar_dia` escreve DNA/previsão. `criar_ausencia` cria e `mudar_estado` transiciona ausência. `validar_pergunta` é a porta do ato de validação, `carimbar_identidade` grava o trio da materialização pela porta do carimbo, `DecisaoPergunta.registrar` grava a sequência e `_gravar_estado` grava o estado do chamado. (`app/ponto/tests/test_veredito_celula.py:45`, `app/ponto/services/flip_batida.py:44`, `app/ponto/registro_batida.py:287`, `app/ponto/portas/celula.py:587`, `app/ponto/portas/celula.py:1069`, `app/ponto/services/ausencia.py:262`, `app/ponto/services/ausencia.py:955`, `app/chamados/services/validacao.py:711`, `app/chamados/models.py:213`, `app/chamados/models.py:3569`, `app/chamados/models.py:4386`) |
-| **ABONO** | Previsto 07–19, E 08:00 e S 17:00. Aprovar parcial paga 17–19 zera os 120 min de saída antecipada e mantém os 60 min de atraso na 8069. Os minutos abonados têm campo próprio, separado dos realizados e das horas trabalhadas. (`app/ponto/tests/test_abono_parcial_abate_a_ponta.py:159`, `app/folha/export.py:463`, `app/ponto/services/fechamento.py:1182`, `app/ponto/services/dia_pago.py:509`, `app/ponto/services/dia_pago.py:959`) |
-| **`DecisaoHE`** | Folga com previsto zero e E 06:30/S 12:00. O DP com `autorizar_he` decide o dia, com motivo ao autorizar. `_gravar` persiste estado, minutos da decisão, autor, origem, motivo e trilha. Repetir decisão vigente igual é idempotente. Autorização libera os 330 min do caso. A saída do portão depende da decisão vigente e da configuração da empresa. (`app/ponto/tests/test_he100_dia_sem_previsto.py:55`, `app/ponto/tests/test_he100_dia_sem_previsto.py:83`, `app/ponto/portas/he.py:44`, `app/ponto/portas/he.py:110`, `app/ponto/portas/he.py:175`, `app/ponto/portas/he.py:195`, `app/folha/porta_export.py:696`) |
-| **L-097** | Dia 07–19 com janela de HE e E 06:40/S 19:00. Sem decisão ou com `nao`, apura 720 min. Autorizado, apura 740 min. O veredito `Trabalhou` tem caminho próprio de batidas e célula e não escreve `DecisaoHE`. (`app/ponto/tests/test_janela_he_saida.py:224`, `app/ponto/tests/test_janela_he_saida.py:247`, `app/ponto/services/veredito_celula.py:318`, `app/ponto/services/veredito_celula.py:351`, `app/ponto/portas/he.py:206`) |
-| **B2b** | Pergunta de intervalo de dia entregue, batidas e resposta preservadas, tentativa de carimbar. Com coletor ligado e sem cerca, a porta devolve `RETIDA` antes de escrever. Dia indecidível também pode ser retido. Com cerca ativa, a tentativa vetada desfaz o ato pelo savepoint. O coletor nasce desligado. `fechar_o_fio_do_dia` chama a porta de identidade, mas acrescenta “pergunta fechada” sem conferir seu retorno. (`app/chamados/tests/test_e4c_b2b_f0_espinha.py:298`, `app/chamados/tests/test_e4c_b2b_f0_espinha.py:314`, `app/chamados/tests/test_e4c_b2b_f0_espinha.py:330`, `app/chamados/services/fio.py:1544`, `app/chamados/services/fio.py:1662`, `app/chamados/services/fio.py:1696`, `app/ponto/services/veredito_celula.py:200`) |
-
-## 3. QUANTO SE USA
-
-A sonda usa **30 datas locais incluindo hoje**. A safra de chamados é por `criado_em`. A de perguntas de fato é por `data_evento`, o dia do evento. Assim, a sonda de perguntas mede fatos datados no recorte, não emissões no recorte. O desfecho é uma foto atual de estado e via. Uma linha pode contribuir para mais de uma situação, e **Total de registros** conta cada linha uma vez. A consulta usa a empresa atual do colaborador. (`app/chamados/models.py:56`, `app/chamados/models.py:64`, `app/chamados/models.py:79`, `app/chamados/models.py:2724`, `app/chamados/models.py:2736`, `app/chamados/models.py:2864`, `app/chamados/models.py:3348`, `app/colaboradores/models.py:321`)
-
-| Situação | Mapeamento usado na sonda |
-|---|---|
-| **Atraso, saída antecipada, declaração e falta justificada** | Chamado `ausencia_colab`, subcategoria `atraso`, `saida_antecipada`, `declaracao` ou `abono`. Para abono de atraso/saída, o código do chamado, sozinho, não separa a ponta nem integral/parcial. Pergunta dedicada [nao verificado]. (`app/chamados/models.py:56`, `app/ponto/services/ausencia.py:805`, `app/ponto/catalogo/ausencias.py:86`, `app/ponto/services/ausencia.py:483`) |
-| **Atestado e falta injustificada** | Mesmo emissor, subcategorias `atestado`, `atestado_inss`, `atestado_medico` e `falta`. Na pergunta, respostas estruturadas `ATESTADO` e `FALTA_DIA`, sobre a leitura composta. Isso conta a declaração, e o estado/via informa o desfecho da pergunta. (`app/chamados/models.py:2750`, `app/chamados/models.py:4701`, `app/ponto/services/ausencia.py:815`, `app/ponto/migrations/0057_a4_backfill_pendente.py:30`, `app/chamados/services/materializacao.py:1190`) |
-| **Esquecimento com hora e intervalo** | Chamado de furo ou regularização é indício de esquecimento. Justificativa vinculada `esqueci_entrada`/`esqueci_saida` com `saida_informada` é sinal explícito. Na pergunta, motivos de entrada/saída com resposta de hora são explícitos, e sem hora são indícios. Intervalo usa `intervalo_pendente` no chamado e `intervalo_saida`/`intervalo_volta` na pergunta. (`app/chamados/models.py:81`, `app/ponto/models.py:119`, `app/ponto/models.py:149`, `app/ponto/models.py:176`, `app/api/views.py:1971`, `app/chamados/catalogo/modulos.py:103`, `app/chamados/catalogo/modulos.py:151`, `app/chamados/catalogo/motivos.py:33`, `app/chamados/catalogo/motivos.py:47`, `app/chamados/juizes.py:1887`) |
-| **Duplicada/indevida, troca, trabalho em folga/feriado e HE** | `batida_duplicada`, `batida_errada`, `troca_turno`, `folga_trabalhada` e `hora_extra` são tipos de justificativa que podem aparecer vinculados ao chamado ou em sua subcategoria. São indícios do assunto. Par-relâmpago e cluster também são indícios. Pergunta própria dessas decisões [nao verificado]. O ato de HE tem modelo próprio, fora desta contagem de chamados/perguntas. (`app/ponto/models.py:119`, `app/ponto/models.py:1289`, `app/api/views.py:1984`, `app/ponto/services/justificativa.py:409`, `app/chamados/catalogo/modulos.py:113`, `app/chamados/models.py:4220`) |
-| **Escala x jornada praticada** | Indícios em chamados `regua_suspeita`, `geofence` e `batida_fora_escala_leve`, e em perguntas `colisao_escala` e `batida_fora_escala_grave`. Confirmação da divergência pelo DP [nao verificado]. (`app/chamados/catalogo/modulos.py:133`, `app/chamados/catalogo/modulos.py:164`, `app/chamados/catalogo/motivos.py:36`, `app/chamados/catalogo/motivos.py:41`) |
-
-Uma transação PostgreSQL `READ ONLY` envolve as consultas no schema `juliani`. A tabela imprime apenas empresas, rótulos fixos ou de catálogo e contagens. Conferi a sintaxe em memória. Execução no shell Django e números de produção [nao verificado]. (`app/chamados/tests/cef_c3_sonda.py:16`, `app/chamados/catalogo/motor.py:93`, `app/chamados/models.py:40`, `app/chamados/models.py:2828`)
-
-```python
-from collections import Counter, defaultdict
-from datetime import datetime, time, timedelta
-
-from django.db import connection, transaction
-from django.utils import timezone
-from django_tenants.utils import schema_context
-
-from chamados.catalogo.motor import VIAS_ENCERRAMENTO
-from chamados.juizes import declarou_hora, pergunta_respondida, pergunta_viva
-from chamados.models import ChamadoColaborador as C, DecisaoPergunta as D, PerguntaDisputa as P
-from ponto.models import Justificativa as J
-
-empresas = (2, 3, 4)
-atraso, saida, atestado, declaracao, esqueci, duplicada, intervalo, justificada, falta, troca, escala, folga, he = (
-    'Atraso', 'Saída antecipada', 'Atestado', 'Declaração de comparecimento',
-    'Esquecimento com hora', 'Batida duplicada/indevida', 'Intervalo',
-    'Falta justificada', 'Falta injustificada', 'Troca de folga/jornada',
-    'Escala x jornada praticada', 'Trabalho em folga/feriado', 'Decisão de HE',
-)
-situacoes = (atraso, saida, atestado, declaracao, esqueci, duplicada, i
-
-[truncado em 20000 de 28329 caracteres]
-
-## 30/11 13:25 · sessao 5a03306c7b51 · E4C-F5-82-FALTA · construtor · origem=Code
-
-Removi apenas as duas entradas de `_explicar_validada`. A suite principal passou **35/35**. O C8c completo teve **8 testes OK e 1 erro de importação**, reproduzido também com o arquivo da base carregado em memória. [Registro](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/core/tests/test_medida_turno_do_par.py:162) · [Teste de foto temporal](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/tests/test_e3_c8c_sem_banco.py:137) [nao verificado]
-
-```diff
---- a/app/core/tests/test_medida_turno_do_par.py
-+++ b/app/core/tests/test_medida_turno_do_par.py
-@@ -184 +183,0 @@ REGISTRO
--                       ('chamados/services/explicador.py::_explicar_validada', 'B1'),
-@@ -276 +274,0 @@ LINHAS_REGISTRADAS
--                       ('chamados/services/explicador.py::_explicar_validada', 'B1'): [77],
-```
-
-**B2.** O total bruto de B2 não tem catraca registrada no arquivo. A asserção de `CLASSIFICAR` confere `B2_menos_B1`, que ficou idêntico com 113 funções. O recenso mediu B2 **191 → 190** da revisão `43d0f921c` à cópia. Reinserir só `_d0` recuperou B2 = 191 e B1 = 78, confirmando a origem da queda. B2 não exigiu edição. `43d0f921c:app/chamados/services/explicador.py:77` · [Detector B1/B2](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/core/medida_turno_do_par.py:217) · [Totais registrados](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/core/tests/test_medida_turno_do_par.py:111) · [CLASSIFICAR](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/core/tests/test_medida_turno_do_par.py:570)
-
-| Execução | Saída resumida |
-|---|---|
-| `turno red` | `Ran 35 tests`, rc 1. `REGISTRO` falhou com `mudou a identidade: revisar/registrar no MESMO commit`. `LINHAS_REGISTRADAS` falhou com `linhas mudaram: registrar no MESMO commit`. Ambos ainda listavam o sítio removido. `f018a9133:app/core/tests/test_medida_turno_do_par.py:560`, `:567` |
-| `turno green` | `Ran 35 tests`, `OK`, rc 0, incluindo identidade, linhas e `CLASSIFICAR`. [Asserções](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/core/tests/test_medida_turno_do_par.py:548) |
-| `turno mutante` | `Ran 3 tests`, `FAILED (failures=3)`, rc 1. A catraca numérica e o selo C8c acusaram `81 not less than or equal to 80` e `derivacoes_de_dia SUBIU: derivacao nova; ler o juiz do turno`. O selo de linhas acusou `linhas mudaram: registrar no MESMO commit`. A única mutação foi reinserir `_d0 = _tz.localtime(ts).date()` em memória imediatamente antes de `_janela_da_vizinhanca(ts)`. [Sítio](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/services/explicador.py:79) · [Catraca](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/core/tests/test_medida_turno_do_par.py:513) · [Linhas](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/core/tests/test_medida_turno_do_par.py:565) · [Selo C8c](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/tests/test_e3_c8c_sem_banco.py:160) | [nao verificado]
-| `PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v chamados.tests.test_e3_c8c_sem_banco` | `Ran 9 tests`, `FAILED (errors=1)`, rc 1. O selo de turno passou. O teste de foto temporal deu `ImportError: cannot import name 'transaction' from 'django.db'`. O apoio instala um `django.db` em memória sem `transaction`, que o serviço de trava importa. A execução com o arquivo de `f018a9133` em memória deu o mesmo resultado. [Selo](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/tests/test_e3_c8c_sem_banco.py:151) · [Apoio](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/tests/e3_c8b_apoio.py:159) · [Importação](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/services/trava_do_colaborador.py:9) |
-
-Para reproduzir a partir de `app/`, o comando abaixo lê a versão c4 do teste em memória no modo `red` e usa o carregamento sem Django documentado no próprio arquivo. [Comando documentado](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/core/tests/test_medida_turno_do_par.py:28) [nao verificado]
-
-```bash
-turno() {
-  PYTHONDONTWRITEBYTECODE=1 python3 -B - "$1" <<'PY'
-import io
-import sys
-import unittest
-from pathlib import Path
-from subprocess import check_output
-from unittest.mock import patch
-
-mode = sys.argv[1]
-path = Path('core/tests/test_medida_turno_do_par.py').resolve()
-source = (check_output(['git', 'show', 'f018a9133:app/core/tests/test_medida_turno_do_par.py']).decode()
-          if mode == 'red' else path.read_text())
-ns = {'__file__': str(path), '__name__': 'suite_turno'}
-exec(compile(source.replace('from django.test import SimpleTestCase',
-                            'from unittest import TestCase as SimpleTestCase'), str(path), 'exec'), ns)
-case = ns['CatracaTurnoDoParTest']
-runner = unittest.TextTestRunner()
-if mode == 'mutante':
-    from chamados.tests.e4_catracas import FONTES_MUTADAS
-    from chamados.tests.test_e3_c8c_sem_banco import C8cSemBanco
-
-    rel = 'chamados/services/explicador.py'
-    target = Path(rel).resolve()
-    original = target.read_text()
-    anchor = '        inicio_dia, fim_dia = _janela_da_vizinhanca(ts)\n'
-    assert original.count(anchor) == 1
-    mutant = original.replace(anchor, '        _d0 = _tz.localtime(ts).date()\n' + anchor, 1)
-    FONTES_MUTADAS[rel] = mutant
-    real_open = open
-
-    def read(name, *args, **kwargs):
-        if name == str(target):
-            return io.StringIO(mutant)
-        return real_open(name, *args, **kwargs)
-
-    with patch('builtins.open', side_effect=read):
-        result = runner.run(unittest.TestSuite([
-            case('test_CATRACA_numeros_exatos_e_registro_no_mesmo_commit'),
-            case('test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit'),
-            C8cSemBanco('test_selo_turno_sem_derivacao_nova'),
-        ]))
-else:
-    result = runner.run(unittest.defaultTestLoader.loadTestsFromTestCase(case))
-sys.exit(not result.wasSuccessful())
-PY
-}
-turno red
-turno green
-turno mutante
-```
-
-**LEI-AKITA** — origem=`43d0f921c:app/chamados/services/explicador.py:77`, testemunha=`app/chamados/tests/test_e3_c8c_sem_banco.py:151`, RED=`f018a9133:app/core/tests/test_medida_turno_do_par.py:560` e `:567`, quem-mais-lê=`app/core/tests/test_medida_turno_do_par.py:548` e `:564`, juízes novos=0 (diff acima), padrão=n/a (instrumento).
-
-_9512 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9517 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
