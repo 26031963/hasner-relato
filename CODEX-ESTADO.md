@@ -1,7 +1,35 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 04:29** · publicado em **30/11/2026 04:34** (UTC-3)
+> Ultima resposta processada: **30/11/2026 04:38** · publicado em **30/11/2026 04:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/11 04:38 · sessao a10089d17300 · TELA-DIZ-TIPO-DO-TOQUE · construtor · origem=Code
+
+Restaurei a guarda da tipo7 no POST legado. Com `E 07:02`, `S 12:01` e toque às `12:30`, o formulário renderiza `E` e **REGISTRAR CHEGADA**. O POST desse valor sem `confirmar` abre `turno_confirmar.html`, guarda o GPS na sessão e interrompe o registro. Com `confirmar=sim`, encaminha `E` ao ramo de registro. `app/ponto/views.py:339–353` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:16–24,79–107`
+
+A catraca AST passou a seguir a origem do tipo através de `str()` e de aliases. Ela aceita `catalogo.get(tipo)` imediatamente após a guarda de pertinência do catálogo. A cobertura de comportamento usa `E → Chegada` e `S → Partida` para criação, dedup com mensagem, reuso e colisão nos dois kernels, e para criação e reuso no legado. O dedup antecipado do legado devolve status e ID. `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:82–191` · `app/ponto/tests/test_dedup_retratada_c3.py:58–110` · `app/ponto/tests/test_dedup_retratada_c2.py:296–308` · `app/ponto/services/triagem_batida.py:662–668`
+
+### RED-CERTO
+
+| Caso | Saída observada e mutante |
+|---|---|
+| Origem em `str()` | Na tipo8 e com o mutante que trata `str(...)` como opaco, os dois subcasos deram `Lists differ: [] != [5]`. `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:291–306` |
+| `.get()` após a guarda | Na tipo8 e com o mutante que remove o reconhecimento da consulta validada, saiu `Lists differ: [5] != []`. Com a cura, trocar o índice do serializador por `.get(tipo)` deu zero sítios na catraca e quatro testes de comportamento verdes. `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:308–319` · `app/ponto/services/resposta_batida.py:16–25` |
+| Confirmação legada | Na tipo8, ao restaurar sua condição em memória e ao trocar a guarda por `elif False:`, saiu `'ponto/triagem/apto.html' != 'ponto/triagem/turno_confirmar.html'`. `app/ponto/views.py:339` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:91–107` |
+| Rótulo da batida nova | O catálogo já funciona na tipo8 intacta. O mutante do laudo fixa `Entrada` quando `status == 'ok' and str(tipo) == entrada`, com `entrada = 'E'`. Nos dois kernels, saiu `'Entrada registrada às 18:03' != 'Chegada registrada às 18:03'`. Fixar `Entrada` para `E` em todos os status do serializador derrubou nove subcasos de dedup, reuso e colisão. Fixá-la na criação legada deu `('E', 'Entrada') != ('E', 'Chegada')`. `app/ponto/services/resposta_batida.py:16–25` · `app/ponto/services/triagem_batida.py:760` · `app/ponto/tests/test_dedup_retratada_c3.py:58–110` · `app/ponto/tests/test_dedup_retratada_c2.py:296–308` |
+
+**Verificação local.** Passaram 51 testes focados. A prova do formulário usou Jinja2 para renderizar o fragmento e chamou a view com o valor renderizado. O teste do admin parou no import de `django.contrib`. `test_f7_ramos_frios`, `test_f7_ramo_quente`, clique em Chromium, suíte integrada e produção [nao verificado]. A certificação cabe ao Code e ao opus verificador. `app/ponto/tests/test_bater_legado_tipo_sugerido.py:84–107` · `app/ponto/tests/test_chokepoint_batida_gate.py:79` · `app/docs/LEIS.md:147`
+
+### Quem escreve e quem lê
+
+| Campo | Escritor e leitores |
+|---|---|
+| `tipo_sugerido` | A triagem publica o retorno de `proximo_tipo_de`. A view lê para buscar o rótulo. `apto` e v2 leem para preencher o hidden e apresentar o botão. `app/ponto/turnos.py:2492` · `app/ponto/services/triagem_batida.py:198–204` · `app/ponto/views.py:280–283` · `app/templates/ponto/triagem/apto.html:85–98` · `app/templates/ponto/bater_ponto_v2.html:83,104–117` |
+| `rotulo_tipo_sugerido` | A view escreve a partir da projeção de `Batida.TIPO_CHOICES`. `apto` lê no texto do botão e em `data-rotulo`, que o aviso offline consome. A v2 lê o mapa `rotulos_batida` diretamente. `app/ponto/models.py:12–15` · `app/ponto/services/resposta_batida.py:7–13` · `app/ponto/views.py:268–283` · `app/templates/ponto/triagem/apto.html:88–97,280` · `app/templates/ponto/bater_ponto_v2.html:104–117,383–399` |
+| `rotulo_batida` | `ramo_registrar_es` escreve usando o `batida.tipo` gravado. `apto` e v2 leem no sucesso HTML. No fluxo online da v2, os kernels publicam `mensagem` pelo serializador e o JavaScript a exibe. `app/ponto/services/triagem_batida.py:757–761` · `app/templates/ponto/triagem/apto.html:15` · `app/templates/ponto/bater_ponto_v2.html:51,160–184` · `app/api/views.py:789` · `app/api/views_core.py:783` |
+| Código enviado | `apto` escreve o hidden e o formulário o envia. A view lê `POST['tipo']` via `.get()` e o encaminha ao ramo de registro quando cabível. O formulário de confirmação envia `E` e `confirmar=sim`. A v2 envia seu hidden por `FormData`. Offline, os dois templates passam o código ao `pwa.js`, que o guarda e reenvia à API. Os kernels leem `request.data.get('tipo')`. `app/templates/ponto/triagem/apto.html:88,204–232,275` · `app/ponto/views.py:291–296,369–377` · `app/templates/ponto/triagem/turno_confirmar.html:9–14` · `app/templates/ponto/bater_ponto_v2.html:357–396` · `app/static/pwa.js:107–122,137–157` · `app/api/views.py:420` · `app/api/views_core.py:406` |
+
+LEI-AKITA: origem=`proximo_tipo_de` e `Batida.TIPO_CHOICES` (`app/ponto/turnos.py:2492`, `app/ponto/models.py:12`), testemunha=formulário e respostas com Chegada/Partida (`app/ponto/tests/test_bater_legado_tipo_sugerido.py:84`, `app/ponto/tests/test_dedup_retratada_c3.py:95`), RED=tipo8 e mutantes em memória (`app/ponto/tests/test_contract_no_raw_tipo_judgment.py:291`, `app/ponto/tests/test_bater_legado_tipo_sugerido.py:96`), quem-mais-le=v2 e fila PWA (`app/templates/ponto/bater_ponto_v2.html:104`, `app/static/pwa.js:144`), juizes novos=0 (`app/core/juizes.py:215–219`, `app/ponto/views.py:339`), padrao=Single Source of Truth
 
 ## 30/11 04:29 · sessao 322cf141d7d0 · CUSTO-DE-COORDENACAO · verificador · origem=Code
 
@@ -729,40 +757,4 @@ Os dois blobs conferem com o delta tipo5→tipo6, que muda só testes. Rodei 48 
 - **Sync offline e app nativo.** A fila já tem item para tornar visível o desfecho de `ignorada_intervalo`. O texto apresentado pelo app nativo segue [nao verificado]. `app/static/pwa.js:153–175` · `app/docs/BACKLOG.md:2453–2455`
 - **Retrato da recusa legada.** Com retratação entre a porta e o retorno, a triagem perde `id` e `tipo` ao reconsultar. Na mesma sonda, os dois kernels devolveram o retrato da oposta que motivou a recusa. `app/ponto/services/triagem_batida.py:698–722` · `app/ponto/tests/test_dedup_retratada_c2.py:252–261,339–352`
 
-## 30/11 02:35 · sessao e69a4c1fcfae · TELA-DIZ-TIPO-DO-TOQUE · construtor · origem=Code
-
-Fechei o BLOQUEIA 1 na cópia. A tipo5 já montava a `mensagem` do reuso pela mesma função de catálogo usada na colisão. O delta acrescenta o teste de reuso com catálogo alternativo nos dois kernels e faz a catraca detectar `==` e `!=` com `'E'` ou `'S'` quando o campo do retrato passa por uma variável local, inclusive em ternário. O teto continua 0 nos três arquivos, com a mesma allowlist. [resposta_batida.py:7](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/resposta_batida.py:7) · [resposta_batida.py:59](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/resposta_batida.py:59) · [test_dedup_retratada_c3.py:58](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/test_dedup_retratada_c3.py:58) · [test_contract_no_raw_tipo_judgment.py:22](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/test_contract_no_raw_tipo_judgment.py:22) · [test_contract_no_raw_tipo_judgment.py:68](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/test_contract_no_raw_tipo_judgment.py:68) [nao verificado]
-
-### RED e verde [nao verificado]
-
-Reinseri em memória `tipo = batida.tipo` e troquei a chamada ao catálogo pelo ternário `'Entrada' if tipo == 'E' else 'Saída'` no ramo `ja_registrada`. O teste confirmou a chamada à porta e o `status` antes de falhar na frase, nos dois kernels. [test_dedup_retratada_c3.py:58–68](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/test_dedup_retratada_c3.py:58) · [test_contract_no_raw_tipo_judgment.py:189](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/test_contract_no_raw_tipo_judgment.py:189) [nao verificado]
-
-```text
-(sitio='api/views.py') ... FAIL
-(sitio='api/views_core.py') ... FAIL
-AssertionError: 'Saída já registrada às 18:02' != 'Partida já registrada às 18:02'
-FAILED (failures=2)
-
-Sem o mutante
-Ran 1 test in 0.071s
-OK
-```
-
-O selo registrou o ternário do laudo e, nos kernels, a comparação `'S' != tipo_gravado` após ler `['tipo']` do envelope. Com o mutante do laudo, a catraca acusou `ponto/services/resposta_batida.py: 1 site(s) [60] excede teto 0`. Ao retirar do detector o ramo `ast.Name`, o teste do selo deu `FAILED (failures=3)`, com `AssertionError not raised` nos três arquivos. [test_contract_no_raw_tipo_judgment.py:111](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/test_contract_no_raw_tipo_judgment.py:111) · [test_contract_no_raw_tipo_judgment.py:183](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/test_contract_no_raw_tipo_judgment.py:183)
-
-**Recorte Python: `Ran 48 tests in 20.217s` · `OK`.** Incluiu a catraca, dedup C1–C4 e paridade dos kernels. Usei `unittest` com `SimpleTestCase` substituído em memória para os selos AST. ORM real, Chromium e produção ficam [nao verificado]. [test_dedup_retratada_c1.py:1](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/test_dedup_retratada_c1.py:1) · [test_dedup_retratada_c4.py:1](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/test_dedup_retratada_c4.py:1) · [test_contract_paridade_kernels.py:26](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/api/tests/test_contract_paridade_kernels.py:26)
-
-### Quem escreve e quem lê o envelope de reuso
-
-| Campos | Quem escreve | Quem lê |
-|---|---|---|
-| `status` | O serializador escreve `ja_registrada`. [resposta_batida.py:54](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/resposta_batida.py:54) | A tela v2 escolhe o aviso pelo status. [bater_ponto_v2.html:170](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/bater_ponto_v2.html:170) |
-| `mensagem` | O serializador lê o tipo da batida devolvida e monta a frase com `Batida.TIPO_CHOICES` e a hora local. [resposta_batida.py:10](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/resposta_batida.py:10) · [resposta_batida.py:59](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/resposta_batida.py:59) | A tela v2 entrega `d.mensagem` ao aviso, que exibe o texto. [bater_ponto_v2.html:165](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/bater_ponto_v2.html:165) · [bater_ponto_v2.html:177](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/bater_ponto_v2.html:177) |
-| `id`, `tipo`, `timestamp`, `sequencia` | O serializador projeta os dados da batida que a porta devolve, com `timestamp` em ISO local. [registro_batida.py:143](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/registro_batida.py:143) · [resposta_batida.py:52](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/resposta_batida.py:52) | O C3 confere os quatro campos no reuso. A v2 lê `tipo` e `timestamp` no ramo `ok`. Leitores nativos [nao verificado]. [test_dedup_retratada_c3.py:80](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/test_dedup_retratada_c3.py:80) · [bater_ponto_v2.html:171](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/bater_ponto_v2.html:171) |
-| `sucesso`, `em_disputa`, `motivos_disputa` | O serializador escreve `True`, `False` e `[]`. [resposta_batida.py:60](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/resposta_batida.py:60) | O C3 confere os três campos. Leitores nativos [nao verificado]. [test_dedup_retratada_c3.py:84](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/test_dedup_retratada_c3.py:84) |
-
-Os dois kernels e a triagem repassam o envelope do serializador. A fila offline dá baixa pelo `id` local após o 2xx com JSON legível. A certificação fica com o Code e o opus verificador. [api/views.py:671](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/api/views.py:671) · [api/views_core.py:662](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/api/views_core.py:662) · [triagem_batida.py:723](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/triagem_batida.py:723) · [pwa.js:158](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/static/pwa.js:158) · [CLAUDE.md:388](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/CLAUDE.md:388)
-
-LEI-AKITA: origem=ponto/models.py:12, testemunha=ponto/services/resposta_batida.py:59, RED=ponto/tests/test_dedup_retratada_c3.py:58 e ponto/tests/test_contract_no_raw_tipo_judgment.py:183, quem-mais-le=colisão em ponto/services/resposta_batida.py:28 e tela v2 em templates/ponto/bater_ponto_v2.html:178, juizes novos=0, padrao=Single Source of Truth.
-
-_9471 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9472 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
