@@ -2,6 +2,8 @@ PAREI: ! RAMO2-HERANCA-VAO motor c16 | espera Ronald -- (02:07) a c15 curou FT, 
 
 PERGUNTA DE DESENHO (B3 armado) FIM-DE-SEMANA-JA-OS-6-DO-RETRATO -- espera Ronald: o commit do merge da arvore do pouso (main bf674e931 + c23 01a738f8a, 3 conflitos resolvidos pela sessao, wt /home/ronald/wt-os6-pouso-013359, MERGE_HEAD aberto) foi RECUSADO 01:34 pelo bin/commit_msg.sh (rc 3: B3 da obra armado desde 29/11 17:10, id 299016cc). O rearme e dele, no terminal dele (porta de rearme do bin/disjuntor.py com a obra e o motivo); a sessao nao escreve DESENHO/ERRO-BOBO. As voltas seguem: recorte chamados (pista job 1130013442_74456a4a) e Codex verificador do merge em voo; o commit sai na hora do rearme, sobre a MESMA arvore.
 
+PERGUNTA DE DESENHO (B3 armado) RAMO2-B-EM-TURNO-QUE-CRUZA -- espera Ronald: (02:24) o commit do merge main bf674e931 + c2x d63a32aec (9 hunks em 5 arquivos resolvidos pela sessao pelo encaixe logs/RAMO2-B-EM-TURNO-QUE-CRUZA/encaixe-c2y/r.md, wt /home/ronald/wt-ramo2b-c2y-022237, MERGE_HEAD aberto, py_compile ok) foi RECUSADO pelo B3 armado em 27/11 08:22 (2 reprovacoes, logs/sessao/disjuntor_estado.json); a c2y (L-111 + PAUSA-NA-BORDA-DO-PAR) parte desse commit. O rearme e so dele (a linha que o commit_msg imprime); a sessao segue as outras obras.
+
 RESPONDIDA por censo1 (00:55 rc=0, colhido 00:57): censo-TELA-DIZ-TIPO-DO-TOQUE | espera Codex
 
 RESPONDIDA por superado 00:57 (token ambiguo, volta segue como TELA-DIZ-TIPO-DO-TOQUE): censo-TELA-DIZ-O-QUE-O-SERVIDOR-DISSE | espera Codex
@@ -11101,6 +11103,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**30/11 02:24:43 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:690e19703b (1820 car., na trilha privada)
+
 **30/11 02:01:45 disjuntor (NEGOU CHAVE)** -- agente a0421e27a31dd404a -- Bash -- alvo sha1:40103b8c41 (6791 car., na trilha privada)
 
 **30/11 02:00:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:dc8d104c83 (249 car., na trilha privada)
@@ -16536,13 +16540,17 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 02:11 PUXADA TELA-DIZ-TIPO-DO-TOQUE tipo5 -> vaga 4 (os 3 bloqueios, RED primeiro; item 3 para com pergunta se exigir rotulo novo) | travada por: nada
 - 02:12 colhido PISTA3-NA-ESTEIRA c11/ver9/r.rc (02:11 mtime) rc=0 -- BLOQUEIA 1 (novo): rc=/oom= duplicado com TAB certifica (suite.sh:363-384 x pista_certifica.sh:54-61); os bloqueios da ver8 e c10 fechados. c12 e lista fechada -> opus. PROXIMO quem: opus | travada por: vaga opus (2/2: B3-SOLTA c9, ACORDA c8)
 - 02:14 PRE-APROVADO (a): cancelado na pista3 o job 1130020230_8dd4cbac (recorte3 da arvore do pouso da OS6), superado pela c28 que troca o teste; log logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/pouso/recorte3/
-- 02:16 FILA CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA: OBRA OCIOSA conta E4C-F8 com inteira VIVA na pista3 (job 1130015542_5da1db68 rodando desde 01:55, lanca pid 2007648 vivo): job de pista nao cala e o ESPERANDO so vale no topo (b[0]), onde esta o PAREI ! RAMO2 -> rc 3 permanente e a ESPERA_UNICA nao bloqueia. Decisao tecnica (PARADA 5): espera pelo laco interno da ESPERA_UNICA (rc novo ou 5 min) enquanto so a E4C for a ociosa.
-- 02:19 colhido E4C-F8 pouso/inteira/suite.rc (02:14 mtime) rc=0 -- Ran 18646 OK (skipped=42, xfail=46), arvore do pouso main bf674e931 + c7 4e760c4c6
-- 02:19 colhido TELA-DIZ-TIPO-DO-TOQUE tipo4/recorte/suite.rc (02:12 mtime) rc=0 -- superado pela tipo5 (ver2 BLOQUEIA 3)
-- 02:19 superado FIM-DE-SEMANA-JA-OS-6-DO-RETRATO pouso/recorte3/suite.rc (02:12 mtime) rc=71 -- cancelado 02:14 (c28 troca o teste)
-- 02:19 PUXADA E4C-F8 c7/ver3 -> Codex verificador (c5, c6 e c7 sem verificador desde o c4/ver2; CODEX item 5(a) antes do opus final) | travada por: nada
-- 02:22 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c28/r.rc (02:15 mtime) rc=0 -- teste da colisao pela regra (fio.py inteiro, update_fields como conjunto): 18 OK na obra e no pouso, mutante da c27 morre nos dois ("ja tem linha encerrada [3]"); commit cc4430606 na wt
-- 02:22 PUXADA FIM-DE-SEMANA-JA-OS-6-DO-RETRATO pouso/inteira2 -> pista3 job 1130021642_f04d9659: arvore do pouso refeita /home/ronald/wt-os6-pouso-021619 = main + c28, os 3 resolvidos da c27 (cmp igual), tree difere da antiga so no teste da c28; antiga -013359 removida | travada por: nada
+- 02:14 FILA CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA: OBRA OCIOSA conta E4C-F8 com inteira VIVA na pista3 (job 1130015542_5da1db68 rodando desde 01:55, lanca pid 2007648 vivo): job de pista nao cala e o ESPERANDO so vale no topo (b[0]), onde esta o PAREI ! RAMO2 -> rc 3 permanente e a ESPERA_UNICA nao bloqueia. Decisao tecnica (PARADA 5): espera pelo laco interno da ESPERA_UNICA (rc novo ou 5 min) enquanto so a E4C for a ociosa.
+- 02:15 colhido E4C-F8 pouso/inteira/suite.rc (02:14 mtime) rc=0 -- Ran 18646 OK (skipped=42, xfail=46), arvore do pouso main bf674e931 + c7 4e760c4c6
+- 02:15 colhido TELA-DIZ-TIPO-DO-TOQUE tipo4/recorte/suite.rc (02:12 mtime) rc=0 -- superado pela tipo5 (ver2 BLOQUEIA 3)
+- 02:15 superado FIM-DE-SEMANA-JA-OS-6-DO-RETRATO pouso/recorte3/suite.rc (02:12 mtime) rc=71 -- cancelado 02:14 (c28 troca o teste)
+- 02:15 PUXADA E4C-F8 c7/ver3 -> Codex verificador (c5, c6 e c7 sem verificador desde o c4/ver2; CODEX item 5(a) antes do opus final) | travada por: nada
+- 02:17 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c28/r.rc (02:15 mtime) rc=0 -- teste da colisao pela regra (fio.py inteiro, update_fields como conjunto): 18 OK na obra e no pouso, mutante da c27 morre nos dois ("ja tem linha encerrada [3]"); commit cc4430606 na wt
+- 02:17 PUXADA FIM-DE-SEMANA-JA-OS-6-DO-RETRATO pouso/inteira2 -> pista3 job 1130021642_f04d9659: arvore do pouso refeita /home/ronald/wt-os6-pouso-021619 = main + c28, os 3 resolvidos da c27 (cmp igual), tree difere da antiga so no teste da c28; antiga -013359 removida | travada por: nada
+- 02:17 PUXADA INVENTARIO-PELA-REGRA R3a -> Codex leitura (escreve a sonda so-leitura da comp 11: porta_export.medir R4 + leiaute item 5 por empresa 2/3/4); R3b roda pelo envelope da sombra | travada por: nada
+- 02:22 colhido TELA-DIZ-TIPO-DO-TOQUE tipo5/r.rc (02:20 mtime) rc=0 -- 3 BLOQUEIA do ver2 curados (catraca chave/.get teto 0; frase do motivo; tipo fora do catalogo no envelope); commit c587a7322 na wt
+- 02:22 PUXADA TELA-DIZ-TIPO-DO-TOQUE tipo5/recorte (pista3 job 1130022140_c587a732, ponto chamados api) + tipo5/ver3 Codex verificador | travada por: nada
+- 02:22 colhido RAMO2-B-EM-TURNO-QUE-CRUZA encaixe-c2y/r.rc (02:17 mtime) rc=0 -- encaixe dos 9 hunks (5 arquivos) escrito; hunk 9 motor = dobra sem o suprimido sobre a base da HE; reler do test_feriado_um_juiz:814 pede parciais_por_dia vazio; selo do Partido pede hash novo
 - 09:08 REORDENA raia INSTRUMENTO do Codex (aval 0905, motivo: tamanho e lista fechada pelos 4 dossies rc 0): PISTA3-CHROMIUM-SAI (10-20 linhas, so app/docs) > INVENTARIO-GERADOR (220-380, bin/ fora da lista); CODEX-CUSTO-POR-OBRA e PISTA3-NA-ESTEIRA -> fila do opus 02/12. BACKLOG ORDEM-VIVA-2911-0905 e RAIAS atualizados; a vaga de instrumento abre so depois do pouso da WRAPPER-2. PRONTO do 0905: 4 dossies rc 0, verordem verde.
 - 09:09 colhido DESLIGADO-PORTA-DO-CHAMADO c13/inteira/r.rc (09:06) rc=1: job 1129085344_523a8810 sha 523a8810, Ran 18546, FAILED (failures=1), oom=0 -- unico vermelho chamados.tests.test_contract_status_literal em colaboradores/services/desligamento.py:272 (`_vivas_ancoradas('fechado')` casa o PAT de tupla literal); mypy e chromium VERDES na inteira (o INTERNAL ERROR local era do ambiente). PUXADA DESLIGADO-PORTA-DO-CHAMADO c14 -> vaga 1, Codex construtor em wt nova (logs/DESLIGADO-PORTA-DO-CHAMADO/c14/wt.txt), selo intocado, sem allowlist; a wt 170518 fica com o .mypy_cache de root (erro meu 08:5x) ate o descarte.
 - 09:11 colhido DESLIGADO-PORTA-DO-CHAMADO c14/r.rc (09:09) rc=0 (c14/r.md.rc idem): a literal vira decidir(status_local, 'ENCERRAR').novo_estado (mesma via de encerrar, chamados/models.py:1902); conferido aberto/em_analise/registrado -> fechado; commit 63934a5d6 na wt 090726, 0 except, ruff ok, local status_literal 4 OK + sem_banco 10 OK + ancoras 1 OK. Inteira pre-opus da c14 lancada na pista3 (logs/DESLIGADO-PORTA-DO-CHAMADO/c14/inteira/).
