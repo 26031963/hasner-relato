@@ -1,7 +1,83 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 03:20** · publicado em **30/11/2026 03:20** (UTC-3)
+> Ultima resposta processada: **30/11/2026 03:50** · publicado em **30/11/2026 03:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/11 03:50 · sessao 1ea99acf2eed · TELA-DIZ-TIPO-DO-TOQUE · construtor · origem=Code
+
+No cenário `E 07:02 → S 12:01 → toque 12:30`, o juiz existente devolve `E` com o turno ainda aberto. O botão legado agora mostra **REGISTRAR ENTRADA** com o catálogo padrão e envia `E`. A view usa a mesma sugestão para encaminhar esse POST sem pedir confirmação extra. [turnos.py:2492](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/turnos.py:2492) · [apto.html:88](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/triagem/apto.html:88) · [views.py:339](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/views.py:339)
+
+A catraca agora segue a origem do tipo gravado ao detectar comparações, `match` e consultas a mapas locais, inclusive quando o código de comparação é um alias. A origem dos rótulos é `Batida.TIPO_CHOICES`, projetado por `resposta_batida`. [test_contract_no_raw_tipo_judgment.py:126](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/test_contract_no_raw_tipo_judgment.py:126) · [models.py:12](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/models.py:12) · [resposta_batida.py:7](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/resposta_batida.py:7)
+
+### RED-CERTO
+
+- **Catraca na tipo7.** Com o detector da base, os cinco casos novos falharam com `AssertionError: AssertionError not raised`. São o alias do laudo, a coleção nomeada, o `match` com constante qualificada e os mapas locais por índice e por `.get()`. O mutante foi restaurar o detector da tipo7 em memória. [test_contract_no_raw_tipo_judgment.py:234](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/test_contract_no_raw_tipo_judgment.py:234)
+- **Catálogo alternativo.** O caso ampliado passa na tipo7 intacta. Ao trocar `rotulo = catalogo[tipo]` por `entrada = 'E'` e `rotulo = 'Entrada' if tipo == entrada else catalogo[tipo]`, a catraca acusou `1 site(s) [23] excede teto 0`. O teste de comportamento falhou no dedup e no reuso da porta **em cada kernel**, com `AssertionError: 'Entrada já registrada às 18:03' != 'Chegada já registrada às 18:03'`. [resposta_batida.py:22](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/resposta_batida.py:22) · [test_dedup_retratada_c3.py:74](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/test_dedup_retratada_c3.py:74) [nao verificado]
+- **Botão legado na tipo7.** Com `E → Chegada` e `S → Partida`, a execução produziu as três falhas abaixo. Restaurar só o template da tipo7 reproduziu as duas primeiras. Remover só a comparação com `tipo_sugerido` da confirmação na view reproduziu a terceira. [test_bater_legado_tipo_sugerido.py:84](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/test_bater_legado_tipo_sugerido.py:84)
+
+```text
+AssertionError: 'REGISTRAR PARTIDA' != 'REGISTRAR CHEGADA'
+AssertionError: 'S' != 'E'
+AssertionError: 'ponto/triagem/turno_confirmar.html' != 'ponto/triagem/apto.html'
+```
+
+A execução local passou **57 testes** com dublês em memória e Jinja2 para renderizar o fragmento do formulário. A checagem integrada do admin parou na importação de `django.contrib`. Suíte Django integrada, clique em Chromium e produção **[nao verificado]**. [test_bater_legado_tipo_sugerido.py:90](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/test_bater_legado_tipo_sugerido.py:90) · [test_chokepoint_batida_gate.py:79](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/test_chokepoint_batida_gate.py:79) [nao verificado]
+
+### Quem escreve e quem lê
+
+| Campo ou status | Escritor e leitores |
+|---|---|
+| `tipo_sugerido` | A triagem escreve o retorno de `proximo_tipo_de`. A view lê para buscar o rótulo e para verificar se uma entrada em turno aberto diverge da sugestão. `apto.html` e a v2 leem para preencher o formulário e apresentar o botão. O JS legado envia o formulário online e lê o mesmo campo para a fila offline. [triagem_batida.py:198](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/triagem_batida.py:198) · [views.py:283](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/views.py:283) · [views.py:339](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/views.py:339) · [apto.html:88](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/triagem/apto.html:88) · [apto.html:228](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/triagem/apto.html:228) · [bater_ponto_v2.html:104](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/bater_ponto_v2.html:104) |
+| `rotulo_batida` | Após a criação, a triagem escreve o rótulo pelo tipo gravado. `apto.html` e a v2 leem no título da confirmação HTML. [triagem_batida.py:757](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/triagem_batida.py:757) · [apto.html:15](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/triagem/apto.html:15) · [bater_ponto_v2.html:51](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/bater_ponto_v2.html:51) |
+| `ok` | Os kernels publicam a mensagem composta pelo serializador com o tipo e a hora gravados. A v2 valida a resposta e exibe `mensagem` em `textContent`. [api/views.py:774](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/api/views.py:774) · [api/views_core.py:768](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/api/views_core.py:768) · [resposta_batida.py:16](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/resposta_batida.py:16) · [bater_ponto_v2.html:160](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/bater_ponto_v2.html:160) |
+| `ja_registrada` | Nas APIs, dedup e reuso da porta publicam a mensagem de `resposta_batida_existente`. A v2 a exibe como aviso. O navegador legado recebe o JSON por navegação. O reuso da porta inclui a mensagem do serializador e o dedup antecipado legado retorna apenas `status` e `id`. [resposta_batida.py:49](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/resposta_batida.py:49) · [triagem_batida.py:668](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/triagem_batida.py:668) · [triagem_batida.py:723](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/triagem_batida.py:723) · [bater_ponto_v2.html:182](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/bater_ponto_v2.html:182) · [apto.html:228](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/triagem/apto.html:228) |
+| `ignorada_intervalo` | Nas APIs, `resposta_se_colidiu` escreve a mensagem a partir do retrato da batida oposta devolvido pela porta. A v2 a exibe como aviso. No legado, a triagem escreve a frase genérica e o navegador recebe o JSON por navegação. [registro_batida.py:168](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/registro_batida.py:168) · [resposta_batida.py:28](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/resposta_batida.py:28) · [bater_ponto_v2.html:182](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/bater_ponto_v2.html:182) · [triagem_batida.py:713](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/triagem_batida.py:713) · [apto.html:228](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/triagem/apto.html:228) |
+| Offline | Os dois templates escrevem «salva no celular» com o rótulo do catálogo. `static/pwa.js` enfileira o código e, no replay 2xx com JSON legível, remove a pendência pelo ID local sem consumir `status`, `mensagem` ou `rotulo_batida`. [apto.html:275](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/triagem/apto.html:275) · [bater_ponto_v2.html:383](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/bater_ponto_v2.html:383) · [pwa.js:107](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/static/pwa.js:107) · [pwa.js:143](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/static/pwa.js:143) |
+
+LEI-AKITA: origem=`ponto/turnos.py:2492` e `ponto/services/resposta_batida.py:7`, testemunha=`ponto/tests/test_bater_legado_tipo_sugerido.py:16`, RED=`ponto/tests/test_contract_no_raw_tipo_judgment.py:218` e `ponto/tests/test_dedup_retratada_c3.py:74`, quem-mais-le=`templates/ponto/bater_ponto_v2.html:104`, `api/views.py:559` e `api/views_core.py:545`, juizes novos=0 (`ponto/views.py:280`), padrao=Single Source of Truth
+
+## 30/11 03:47 · sessao e60dd66805e0 · CUSTO-DE-COORDENACAO · verificador · origem=Code
+
+BLOQUEIA 5
+
+1. **Vínculo com a árvore lida, ver6b #1.** A c10 barra a árvore compartilhada por commits alcançáveis de X e Y. Ainda solta X se o aprovador leu o `HEAD` de X e declarou a árvore B de Y, cujo único commit alcançável declara X. A sonda gravou B em `arvore_solta`. O handback exige o `HEAD^{tree}` efetivamente lido, e o código confere a declaração do commit alcançável. A prova também pode envelhecer entre as transações. Na sonda, uma ref de Y passou a apontar para B depois da consulta de vínculo, e o merge de mão única devolveu RC 0. `.claude/agents/verificador.md:19`, `bin/disjuntor.py:695`, `bin/disjuntor.py:1062`, `bin/disjuntor.py:1297`, `bin/disjuntor.py:1751`
+2. **Reprovação gravada pela metade, ver6b #2.** Com meta ilegível, a varredura sequencial agora guarda A. Na sonda intercalada, T1 gravou `r1` e armou X com histórico vazio. Antes de T2, houve rearme humano. Outro transcript reprovou C e aprovou A com mudança só em `app/docs/`. O merge de mão única devolveu RC 0 antes e depois de T2. A gravação tardia de A preservou `arvore_solta`. Também reproduzi a soltura no mesmo transcript com `rev-parse` de A retornando 128 e a prova da candidata válida. A soltura ficou gravada e o PreToolUse devolveu `B3-NAO-GRAVOU`. `bin/disjuntor.py:1253`, `bin/disjuntor.py:1293`, `bin/disjuntor.py:1352`, `bin/disjuntor.py:1361`, `bin/disjuntor.py:1382`, `bin/disjuntor.py:1539`
+3. **Meta sem papel, ver6b #3.** Curado para `{}`, `null` e `""`. Com `{"agentType":" "}`, a string passa no teste de papel e cai no `continue` de outro papel. Com um `REPROVADO` final legível, a sonda deixou o commit passar sem gravar a reprovação. `bin/disjuntor.py:919`, `bin/disjuntor.py:943`, `bin/disjuntor.py:1217`, `bin/disjuntor.py:2889`
+4. **Histórico inválido, ver6b #4.** Curado para `[7]`, prefixo curto e ingresso de F40 novo quando o Git confirma ausência. F40 já gravado pela c9 sobrevive à troca de versão e ao rearme. Na sonda, a c10 aceitou a forma do histórico e vetou uma aprovação válida em outro transcript porque `diff-tree` falhou sobre F40. `bin/disjuntor.py:1221` (c9), `bin/disjuntor.py:1011`, `bin/disjuntor.py:1018`, `bin/disjuntor.py:1391`, `bin/disjuntor.py:1424`, `bin/disjuntor.py:1539`
+5. **`b3_sem_obra_obs` aceita um elemento que o contador recusa.** `agent-.jsonl` casa com a varredura e fornece `aid=''`. Com um final sem obra, a sonda gravou `{"aid":"","ts_observado":…}` e o commit passou. O contador devolveu `None`. A guarda valida a lista anterior, e o `append` recebe o ID extraído sem aplicar essa guarda. Ocorrência desse nome no harness real [nao verificado]. `bin/disjuntor.py:942`, `bin/disjuntor.py:948`, `bin/disjuntor.py:3252`, `bin/disjuntor.py:3266`, `bin/disjuntor.py:3274`, `bin/disjuntor.py:3294`
+
+## FILA
+
+| Limite do construtor | Efeito |
+|---|---|
+| OID de commit em `arvore=` | Conservador. Como reprovação ativa, falha no vínculo que exige `%T`. Arquivado, o OID fica no histórico e a comparação usa a árvore do commit, vetando conteúdo igual fora de `app/docs/`. `bin/disjuntor.py:1011`, `bin/disjuntor.py:1035`, `bin/disjuntor.py:1065`, `bin/disjuntor.py:1419` |
+| F40 no mesmo transcript | Conservador com meta legível. Após rearme e novo disparo, F40 continua na união dos selos e o erro no diff veta a soltura. F40 **persistido pela c9** é o bloqueio 4. `bin/disjuntor.py:1391`, `bin/disjuntor.py:1424` |
+| Árvore de DESENHO | DESENHO ativo exige ação humana. Depois do rearme humano e de um novo ACHADO, a árvore antiga pode voltar: a sonda readmitiu A mesmo com `arvore=A` no handback DESENHO arquivado. O formato oficial de DESENHO pede a lei. `.claude/agents/verificador.md:20`, `bin/disjuntor.py:683`, `bin/disjuntor.py:1382`, `bin/disjuntor.py:1539` |
+| Dono inalcançável e commit forjado | **Pode soltar**, conforme o bloqueio 1. O quantificador só cobre os commits enumerados por `git log --all`. `bin/disjuntor.py:1057`, `bin/disjuntor.py:1062`, `bin/disjuntor.py:1072` |
+| `OSError` do Git | A exceção preserva T1 e deixa o recibo vazio quando há reprovação a registrar. O commit é recusado. A árvore continua sem gravação, portanto rearme e outra sessão antes da recuperação abrem a janela do bloqueio 2. `bin/disjuntor.py:998`, `bin/disjuntor.py:1352`, `bin/disjuntor.py:1443`, `bin/disjuntor.py:2889` |
+
+## Escritores, leitores e classes
+
+- **`arvores_reprovadas`.** `decide_b3._fn` é o escritor lógico. `_com_estado` persiste o JSON sob `flock`. `_candidata_solta` é o leitor para decisão e passa a união para `_prova_solta`. Ambos usam `_historico_b3` para a **forma** da lista. A existência é provada na admissão de um OID novo, enquanto a comparação do leitor exige que os OIDs ainda resolvam. O campo aceita tree-ish de reprovação e `arvore_solta` guarda a árvore exata aprovada. `bin/disjuntor.py:351`, `bin/disjuntor.py:1018`, `bin/disjuntor.py:1258`, `bin/disjuntor.py:1304`, `bin/disjuntor.py:1388`, `bin/disjuntor.py:1424`
+- **`b3_sem_obra_obs`.** `_anota_sem_obra` escreve, `_b3_sem_obra` conta IDs distintos e `ler` publica. Compartilham `_obs_sem_obra_valida` para elementos existentes. O novo elemento escapa à validação, conforme o bloqueio 5. O legado `b3_sem_obra` tem campo e contador próprios e é consultado na deduplicação. `bin/disjuntor.py:3128`, `bin/disjuntor.py:3252`, `bin/disjuntor.py:3264`, `bin/disjuntor.py:3274`, `bin/disjuntor.py:3291`
+- **Meta e autoridade.** O harness é identificado como produtor dos arquivos dos agentes, com a implementação da escrita do meta [nao verificado]. `_meta` lê o JSON. B3 passa por `_papel_b3`, B1 usa `_meta(estrito=True)` para sua própria isenção e `_agentes_24h` lê para exibição. Stop, PreToolUse e merge chegam à decisão única `decide_b3`. A distinção entre `selos` e `ilegiveis` reaproveita a mesma extração da reprovação. A derivação que diverge está na união para soltar, que lê os selos legíveis diretamente e depende do histórico para os ilegíveis. `bin/disjuntor.py:449`, `bin/disjuntor.py:467`, `bin/disjuntor.py:529`, `bin/disjuntor.py:919`, `bin/disjuntor.py:1256`, `bin/disjuntor.py:1391`, `bin/disjuntor.py:1457`, `bin/disjuntor.py:2891`, `bin/disjuntor.py:3312`, `bin/hook_stop_fila1.py:1576`
+- **Relógio, trava e exceções.** O delta tem zero cláusulas `except` e zero leituras de relógio novas. O fallback preexistente de `agora` continua. O rearme mantém RELATO → estado → `RESPONDIDA` após confirmação. T2 relê o estado e compara a chave da candidata, mas usa a mesma fotografia do transcript. Na sonda, um novo handback reprovou B durante a prova, e T2 ainda soltou B. A varredura seguinte reconheceu a reprovação. `bin/disjuntor.py:1214`, `bin/disjuntor.py:1225`, `bin/disjuntor.py:1294`, `bin/disjuntor.py:1352`, `bin/disjuntor.py:1409`, `bin/disjuntor.py:1443`, `bin/disjuntor.py:1521`, `bin/disjuntor.py:1550`
+
+## Selos e mutantes
+
+Nas sondas em memória, os seis casos novos reproduziram os passos **2, 4, 1, 2, 2 e 1** na c9, na ordem do selo, e passaram na c10. As 62 âncoras do selo ocorreram uma vez. Os nove mutantes novos atingiram estas asserções. `bin/tests/test_b3_solta_sozinho.sh:641`, `bin/tests/test_b3_solta_sozinho.sh:725`, `bin/tests/test_b3_solta_sozinho.sh:739`, `bin/tests/test_b3_solta_sozinho.sh:812`, `bin/tests/test_b3_solta_sozinho.sh:833`
+
+| Mutante | Passo e motivo |
+|---|---|
+| `vinculo-algum-commit` | 2, solta a árvore compartilhada por X e Y. `bin/tests/test_b3_solta_sozinho.sh:645` |
+| `sem-papel-pula`, `ilegivel-sem-arvore` | 1, `{}` perde a reprovação. 4, o equivalente de A só com docs volta. `bin/tests/test_b3_solta_sozinho.sh:657`, `bin/tests/test_b3_solta_sozinho.sh:673` |
+| `escritor-sem-predicado`, `predicado-frouxo` | 2, aceita `[7]`. 3, aceita o prefixo. `bin/tests/test_b3_solta_sozinho.sh:693` |
+| `oid-sem-prova`, `nao-sei-a-favor`, `oid-inexistente-e-tree` | 2, grava F40. 6, aceita commit sem Git. 2, grava F40. `bin/tests/test_b3_solta_sozinho.sh:701`, `bin/tests/test_b3_solta_sozinho.sh:711` |
+| `sem-obra-obs-forma` | 1, aceita a lista `[7]`. `bin/tests/test_b3_solta_sozinho.sh:721` |
+
+**Há casos que passam com parte da regra apagada.** Relaxar só a validação de prefixo no **leitor** deixa `c_historico_invalido_recusa` verde, porque o caso verifica o recibo do escritor. Apagar só o **acréscimo** de árvores deixa `c_oid_inexistente_nao_veta` verde, porque o controle com Git verifica o recibo. Os selos sequenciais também deixam passar a janela do bloqueio 2. As sondas dos oito mutantes realinhados atingiram suas guardas, e `B3-topo-fora-da-trava` moveu a leitura observada para fora da transação, o que viola `b3_atomico` passo 1. `bin/tests/test_b3_solta_sozinho.sh:652`, `bin/tests/test_b3_solta_sozinho.sh:687`, `bin/tests/test_b3_solta_sozinho.sh:712`, `bin/tests/test_b3_solta_sozinho.sh:767`, `bin/tests/test_b3_solta_sozinho.sh:809`, `bin/tests/test_b3_solta_sozinho.sh:825`, `bin/tests/test_b3_solta_sozinho.sh:847`, `bin/tests/test_disjuntor.sh:957`, `bin/tests/test_disjuntor.sh:1858`
+
+Os blobs dos três arquivos conferem com o delta anexo. As sondas simularam Git, persistência e intercalação em memória. Identidade do commit via `HEAD`, RCs integrais, logs RED, morte efetiva dos 62 mutantes na suíte e incidência em produção [nao verificado]. As suítes integrais criam arquivos temporários. `bin/tests/test_b3_solta_sozinho.sh:29`, `bin/tests/test_disjuntor.sh:37`
 
 ## 30/11 03:20 · sessao d1b4647e5824 · TELA-DIZ-TIPO-DO-TOQUE · verificador · origem=Code
 
@@ -696,274 +772,4 @@ Ao restaurar cada chamada sem `agora`, o RED correspondente falhou na view e no 
 
 Os 15 blobs pós-delta coincidem com os hashes do anexo. Identidade do commit e da árvore de merge, execução independente da matriz ORM e do `Ran 18646 OK`, identidade das candidatas `40 → 12` e efeitos em produção [nao verificado]. [nao verificado]
 
-## 30/11 02:21 · sessao 2a496ed7ea61 · INVENTARIO-PELA-REGRA · leitura · origem=Code
-
-- **Universo.** Banco `sombra`, schema `juliani`, competência 11/2026, empresas 2, 3 e 4, em uma transação `REPEATABLE READ, READ ONLY`. Resultados da rodada [nao verificado]. `app/config/settings/sombra.py:13`, `app/config/settings/sombra.py:49`, `app/chamados/tests/cef_c3_sonda.py:22`
-- **R4.** A chamada `medir(empresa, mes, ano)` copia o chamador real do selo. A saída preserva os contadores e publica o tamanho das listas. `universo` conta quem entra pelo gravado, os contadores de lavratura têm o recorte declarado no retorno e `cartao_x_txt` abrange a competência inteira. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:219`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:238`, `app/folha/porta_export.py:476`, `app/folha/porta_export.py:707`
-- **Item 5.** `recalcular_fechamento_mes` deriva o universo da empresa em memória. `classificar_export` e `montar_linhas_export` recebem os mesmos objetos. A saída conta linhas e erros de `validar_layout_dominio`, identifica por `colNN` o campo `codigo_dominio` quando ele estoura a largura no TXT e conta as saídas por código ausente ou inválido e por `cadastro_zero`. `app/ponto/services/fechamento.py:613`, `app/folha/views.py:215`, `app/folha/views.py:276`, `app/folha/views.py:283`, `app/folha/export.py:34`, `app/folha/export.py:980`, `app/folha/export.py:1077`
-- **Antes e depois.** As contagens são de registros de `FechamentoMensal` e `ExportacaoDominio` por empresa e competência, dentro da mesma transação, com rollback ao sair. O traceback de falha traz os quadros e os tipos das exceções, com mensagens limitadas às da própria sonda. `app/ponto/models.py:401`, `app/folha/models.py:75`, `app/folha/export.py:29`, `app/folha/porta_export.py:686`
-- **R5.** O delta da segunda rodada fica fora porque o ensaio de 10/2026 compara estados persistidos após duas rodadas de cartório com `apply=True` e recálculo gravado. O modo seco do cartório só julga e reporta. `bin/r5_idempotencia_frota.py:26`, `bin/r5_idempotencia_frota.py:104`, `bin/r5_idempotencia_frota.py:124`, `app/ponto/management/commands/processar_cartorio.py:27`
-
-```python
-import json
-import logging
-import sys
-import traceback
-from collections import Counter
-from contextlib import redirect_stderr, redirect_stdout
-from io import StringIO
-
-from django.db import connection, transaction
-
-from colaboradores.models import Empresa
-from folha.export import (
-    classificar_export,
-    montar_linhas_export,
-    validar_layout_dominio,
-)
-from folha.models import ExportacaoDominio
-from folha.porta_export import medir
-from ponto.models import FechamentoMensal
-from ponto.services.fechamento import recalcular_fechamento_mes
-
-
-MES = 11
-ANO = 2026
-EMPRESAS = (2, 3, 4)
-MOTIVOS_CODIGO = ("sem_codigo_dominio", "codigo_dominio_invalido")
-
-
-class FalhaSonda(RuntimeError):
-    pass
-
-
-def publicar(saida, registro):
-    print(json.dumps(registro, ensure_ascii=False, sort_keys=True), file=saida, flush=True)
-
-
-def contagens():
-    return {
-        empresa_id: {
-            "FechamentoMensal": FechamentoMensal.objects.filter(
-                colaborador__empresa_id=empresa_id, mes=MES, ano=ANO
-            ).count(),
-            "ExportacaoDominio": ExportacaoDominio.objects.filter(
-                empresa_id=empresa_id, mes=MES, ano=ANO
-            ).count(),
-        }
-        for empresa_id in EMPRESAS
-    }
-
-
-def resumir_r4(medicao):
-    # Os dois dicionários de motivos e a declaração de universo têm rótulos
-    # do sistema. As listas podem carregar valores associados a colaboradores.
-    # app/folha/porta_export.py:707
-    resumo = {}
-    for chave, valor in medicao.items():
-        if chave == "erro_cartao_x_txt":
-            resumo[chave] = bool(valor)
-        elif isinstance(valor, list):
-            resumo[chave] = len(valor)
-        elif chave in (
-            "universo_dos_contadores",
-            "linha_x_badge_nao_medido",
-            "espelho_x_dia_pago_nao_medido",
-        ):
-            resumo[chave] = valor
-        elif valor is None or type(valor) in (bool, int):
-            resumo[chave] = valor
-        else:
-            raise FalhaSonda("R4 devolveu um formato de saída desconhecido.")
-    return resumo
-
-
-def erros_codigo_no_layout(empresa, fechamentos, itens, entra_ids):
-    # O crivo testa dígitos ASCII. A montagem preenche até dez posições,
-    # e o validador acusa o excesso no comprimento do registro 10.
-    # app/colaboradores/services/cadastro.py:53
-    # app/folha/export.py:34,273,834,980
-    itens_por_id = {item["colaborador_id"]: item for item in itens}
-    achados = []
-    for fechamento in fechamentos:
-        cid = fechamento.colaborador_id
-        if cid not in entra_ids:
-            continue
-
-        item = itens_por_id[cid]
-        if len(item["codigo_dominio"]) <= 10:
-            continue
-
-        # Reusa o objeto derivado e o veredito para localizar o erro pelo
-        # ID interno, inclusive quando matrículas são repetidas.
-        bloco, _ = montar_linhas_export(
-            empresa, MES, ANO, itens=[item], fechamentos=[fechamento]
-        )
-        quantidade = sum(
-            erro.startswith("reg10 len ")
-            for erro in validar_layout_dominio(bloco)
-        )
-        if quantidade:
-            achados.append({
-                "colab": f"col{cid}",
-                "campo": "codigo_dominio",
-                "erros_layout": quantidade,
-            })
-    return achados
-
-
-def medir_item_5(empresa):
-    # app/folha/views.py:215,220,276,283
-    # app/ponto/services/fechamento.py:528,613,1401
-    fechamentos = list(recalcular_fechamento_mes(
-        MES,
-        ANO,
-        empresa_id=empresa.pk,
-        somente_leitura=True,
-        lavrar_dias_pagos=False,
-        retornar_objeto=True,
-        propagar_falha=True,
-    ).values())
-    itens = classificar_export(empresa, MES, ANO, fechamentos=fechamentos)
-
-    retidos_codigo = []
-    cadastro_zero = []
-    for item in sorted(itens, key=lambda item: item["colaborador_id"]):
-        if item["status"] != "fora":
-            continue
-        motivo = item["motivo"]
-        colab = f"col{item['colaborador_id']}"
-        if motivo in MOTIVOS_CODIGO:
-            retidos_codigo.append({
-                "colab": colab,
-                "campo": "codigo_dominio",
-                "motivo": motivo,
-            })
-        elif motivo == "cadastro_zero":
-            cadastro_zero.append(colab)
-
-    linhas, entra_ids = montar_linhas_export(
-        empresa, MES, ANO, itens=itens, fechamentos=fechamentos
-    )
-    erros_layout = validar_layout_dominio(linhas)
-    erros_cadastro = (
-        erros_codigo_no_layout(empresa, fechamentos, itens, entra_ids)
-        if erros_layout else []
-    )
-    por_motivo = Counter(item["motivo"] for item in retidos_codigo)
-    return {
-        "fechamentos_derivados": len(fechamentos),
-        "linhas": len(linhas),
-        "erros_layout": len(erros_layout),
-        "erros_cadastro_no_layout": erros_cadastro,
-        "fora_crivo_cadastral": len(retidos_codigo) + len(cadastro_zero),
-        "fora_crivo_por_motivo": {
-            "sem_codigo_dominio": por_motivo["sem_codigo_dominio"],
-            "codigo_dominio_invalido": por_motivo["codigo_dominio_invalido"],
-            "cadastro_zero": len(cadastro_zero),
-        },
-        "fora_por_codigo_dominio": retidos_codigo,
-        "fora_por_cadastro_zero": cadastro_zero,
-    }
-
-
-def sondar(saida):
-    if (
-        connection.in_atomic_block
-        or getattr(connection, "schema_name", None) != "juliani"
-        or connection.settings_dict["NAME"] != "sombra"
-    ):
-        raise FalhaSonda("Use o shell da sombra no schema juliani, fora de transação.")
-
-    with transaction.atomic():
-        try:
-            with connection.cursor() as cursor:
-                cursor.execute(
-                    "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
-                )
-                cursor.execute("SELECT current_database(), current_schema()")
-                if cursor.fetchone() != ("sombra", "juliani"):
-                    raise FalhaSonda("Banco ou schema fora do recorte da sonda.")
-
-            antes = contagens()
-            resultados = {}
-            for empresa_id in EMPRESAS:
-                empresa = Empresa.objects.get(pk=empresa_id)
-
-                # app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:219
-                medicao = medir(empresa, MES, ANO)
-                # A própria porta devolve certas falhas como valores.
-                # app/folha/porta_export.py:76,681,1256
-                if medicao["cartao_x_txt"] is None:
-                    raise FalhaSonda(f"R4 emp{empresa_id} sem medição de cartão x TXT.")
-                if medicao["espelho_x_dia_pago_nao_medido"].get("autoridade_levantou"):
-                    raise FalhaSonda(f"R4 emp{empresa_id} com falha na autoridade do período.")
-
-                resultados[empresa_id] = {
-                    "R4": resumir_r4(medicao),
-                    "item_5": medir_item_5(empresa),
-                }
-
-            depois = contagens()
-            for empresa_id in EMPRESAS:
-                publicar(saida, {
-                    "schema": "juliani",
-                    "competencia": "11/2026",
-                    "empresa": empresa_id,
-                    "antes": antes[empresa_id],
-                    "depois": depois[empresa_id],
-                    **resultados[empresa_id],
-                })
-            if antes != depois:
-                raise FalhaSonda("As contagens antes e depois divergiram.")
-        finally:
-            transaction.set_rollback(True)
-
-
-def executar():
-    saida, diagnostico = sys.stdout, sys.stderr
-    nivel_anterior = logging.root.manager.disable
-
-    # A configuração herdada inclui handlers que escrevem em arquivo.
-    # app/config/settings/saas.py:136,160,173,181
-    logging.disable(logging.CRITICAL)
-    try:
-        with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
-            sondar(saida)
-    except Exception as erro:
-        falha = erro
-        while falha is not None:
-            print("Traceback (most recent call last):", file=diagnostico)
-            traceback.print_tb(falha.__traceback__, file=diagnostico)
-            if isinstance(falha, FalhaSonda):
-                print(f"FalhaSonda: {falha}", file=diagnostico)
-            else:
-                print(type(falha).__name__, file=diagnostico)
-            falha = falha.__cause__
-        raise SystemExit(1) from None
-    finally:
-        logging.disable(nivel_anterior)
-
-
-executar()
-```
-
-## 30/11 02:20 · sessao ec85e97698db · TELA-DIZ-TIPO-DO-TOQUE · construtor · origem=Code
-
-Implementei a tipo5 na cópia. Os dois kernels agora devolvem `ignorada_intervalo` com o código gravado e a mensagem “Batida já registrada às 18:02 com tipo fora do catálogo ('X'). Aguarde um instante antes de bater de novo.” O serializador usa `Batida.TIPO_CHOICES` para os rótulos conhecidos e descreve o dado gravado quando o código está fora do catálogo. [ponto/services/resposta_batida.py:7-38] [ponto/tests/test_dedup_retratada_c2.py:308-322]
-
-| Item | Saída do RED | Mutante executado |
-|---|---|---|
-| Catraca | Tipo4: `FAILED (failures=6)`, com `AssertionError: AssertionError not raised` para chave e `.get()` nos três arquivos. Na tipo5, as nove reinserções de atributo, chave e `.get()` foram barradas com `excede teto 0`. | Remover a detecção de `Subscript` ou de `.get()` fez o teste falhar em três arquivos por variante. O teto é `0` nos dois kernels e no serializador. A ampliação para dicionários cobre esses três arquivos, sem entrada nova na allowlist. [ponto/tests/test_contract_no_raw_tipo_judgment.py:17-28,45-95,115-132] | [nao verificado]
-| Justificativa | Tipo4 intacta: `Ran 2 tests; failures=0`. Os leitores já extraíam `motivo`. Com os mutantes do laudo: `Ran 2 tests; failures=3` para cada mutante, uma falha no lote e duas nas portas individuais. | Interpolar o dict inteiro ou usar `TEXTO SEM O MOTIVO`. O lote confere a mensagem devolvida pelo servidor. Aprovação individual e materialização conferem a frase inteira. [ponto/views.py:1854-1857,1872-1889] [ponto/services/justificativa.py:195-196,492-493] [ponto/tests/test_justificativa_encerra_origem.py:337-349,589-603] |
-| Catálogo | Tipo4: `KeyError: 'X'` nos dois kernels, antes do envelope. | Apagar o ramo de código fora do catálogo restaurou o `KeyError` nos dois. Trocar o diagnóstico por “como Saída” fez a asserção da mensagem falhar nos dois. [api/views.py:669-670] [api/views_core.py:660-661] [ponto/services/resposta_batida.py:7-38] [ponto/tests/test_dedup_retratada_c2.py:308-322] |
-
-A catraca também encontrou a comparação por chave em cada `api_me`. Movi a seleção da primeira entrada gravada para `ponto.turnos`. A comparação em memória entre tipo4 e tipo5 devolveu respostas iguais nos oito cenários executados. [api/views.py:296-307,355] [api/views_core.py:284-295,343] [ponto/turnos.py:2332-2334]
-
-**Censo de `Batida.tipo`.** A porta grava o `tipo` recebido nas duas criações. `anotar` aceita o campo e grava o valor recebido. O chamador de inversão restringe a escrita a `E/S`. `semear` repassa os campos em banco de ensaio, e o gerador da cópia fornece `E/S`. O importador AEJ desativado repassava o código bruto do arquivo. A view documenta sincronização Nexti direta no banco. Quem efetivamente gravou um código fora de `choices` em produção e se existe algum registro assim ficam [nao verificado]. [ponto/registro_batida.py:176-184,229-232,261-280,376-380] [ponto/services/flip_batida.py:41-49] [ponto/management/commands/gerar_batidas_smoke_motor.py:162-185] [ponto/legacy/aej_importer.py.disabled:1-4,109-114,140-151] [ponto/views.py:55-71]
-
-**Execução local.** `Ran 65 tests … OK` no recorte Python/AST, com 30 testes dos arquivos tocados e 35 vizinhos. Os dois testes de justificativa passaram à parte com a view e os serviços em memória. Dos 28 módulos vizinhos com importação direta, 26 pararam na importação por dependências do Django, um caso de E5 passou e os dois casos de feriado exercitados pararam por falta de `django.conf`. Suite Django/SQL e certificação final [nao verificado]. [ponto/tests/test_contract_no_raw_tipo_judgment.py:72] [ponto/tests/test_dedup_retratada_c2.py:308] [ponto/tests/test_dedup_retratada_c3.py:28] [ponto/tests/test_justificativa_encerra_origem.py:18,323,572] [ponto/tests/test_chokepoint_batida_gate.py:42] [ponto/tests/test_e5_evento_mantem_o_gravado.py:88] [ponto/tests/test_feriado_um_juiz.py:129-140,182-184] [nao verificado]
-
-LEI-AKITA: origem=ponto/registro_batida.py:168-175, testemunha=ponto/models.py:11-27 e ponto/services/resposta_batida.py:21-38, RED=ponto/tests/test_contract_no_raw_tipo_judgment.py:115 e ponto/tests/test_dedup_retratada_c2.py:308 e ponto/tests/test_justificativa_encerra_origem.py:345,599, quem-mais-le=api/views.py:670 e api/views_core.py:661 e templates/ponto/bater_ponto_v2.html:177-178, juizes novos=0, padrao=Single Source of Truth.
-
-_9467 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9469 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
