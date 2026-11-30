@@ -1,7 +1,90 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 21:41** · publicado em **29/11/2026 21:42** (UTC-3)
+> Ultima resposta processada: **29/11/2026 21:49** · publicado em **29/11/2026 21:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 21:49 · sessao c7502b930bb1 · PISTA3-NA-ESTEIRA · construtor · origem=Code
+
+**PISTA3-NA-ESTEIRA c2 sobre `581c6644b`.** O diff ficou restrito a [bin/suite.sh](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:478) e [bin/tests/test_suite_pouso_na_pista.sh](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:288).
+
+- A rota isola o bloco bruto do id devolvido por `pede` e exige um único `AMBIENTE job=` com esse id antes de decidir o verde ou o vermelho. O certificador recebe o log bruto e só o bloco do job pedido. Log de outro job encerra com `71` antes do certificador e da trava. [bin/suite.sh:462](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:462) [bin/suite.sh:478](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:478) [bin/suite.sh:525](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:525) [nao verificado]
+- Rota e VM usam o mesmo predicado de limpeza, inclusive para caminho ignorado entre aspas. A volta confere o SHA pedido antes da fila e remede a cópia sob a trava. Os selos preservam a ida à VM quando a pista cai antes do aceite e a repetição única após vermelho provado, com o rc final da VM. [bin/suite.sh:119](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:119) [bin/suite.sh:145](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:145) [bin/suite.sh:628](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:628) [bin/tests/test_suite_pouso_na_pista.sh:222](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:222) [nao verificado]
+
+### Selos e RED-CERTO
+
+`bash bin/tests/test_suite_pouso_na_pista.sh` saiu `0`, com 15 casos e 18 reprovações de mutantes pelos diagnósticos esperados. O mesmo comando com `--red-base` saiu `0`, exigindo o diagnóstico e os códigos observado e esperado para cada um dos seis REDs em `581c6644b`. `bash -n` e `git diff --check` passaram. Contagem de `except` nos dois arquivos alterados, `0 → 0`. [bin/tests/test_suite_pouso_na_pista.sh:366](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:366) [bin/tests/test_suite_pouso_na_pista.sh:398](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:398)
+
+| Caso | RED observado em `581c6644b` | Mutante reprovado |
+|---|---|---|
+| Recibo misto com log do job pedido | O certificador recusou pela identidade da primeira linha e a VM devolveu `7`. Esperado `0`. | `recibo_sem_isolamento` entrega todo o stdout de `espera` no lugar do bloco selecionado. [selo:288](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:288) [selo:439](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:439) |
+| Recibo do job pedido sem `imagem=` | A rota tomou `imagem=` de outro job e a VM devolveu `7`. Esperado `71`. | O mesmo `recibo_sem_isolamento` deixa entrar a linha do outro bloco. [selo:299](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:299) [selo:439](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:439) |
+| Log verde e log vermelho de outro id, com o mesmo SHA | O verde recebeu certificação `0`. O vermelho abriu a volta à VM e devolveu `7`. Esperado `71` nos dois. | `log_sem_identidade` desativa a guarda comum de `AMBIENTE job=`. [selo:309](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:309) [selo:446](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:446) | [nao verificado]
+| Arquivo físico ignorado, criado durante o `log` ou já na trava | O dublê da VM executou no SHA anterior e devolveu `7` nos dois casos. Esperado `3`, com o diagnóstico correspondente ao momento da alteração. | `ignorado_sem_aspas` volta a reconhecer só `!! app/`. Os casos criam o arquivo na cópia de teste e o dublê Git emite o status entre aspas a partir da presença dele. [selo:25](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:25) [selo:64](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:64) [selo:324](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:324) [selo:451](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:451) | [nao verificado]
+| `--seco` e `EXTRA` só no pouso | As duas regras já passam em `581c6644b`. O selo agora exige `rc=0` no seco e confirma que `--failfast` chega à VM sem chamada à pista. | `seco_rc7` mantém a impressão e sai `7`. `ignora_extra_so_no_pouso` pula a guarda de `EXTRA` apenas no pouso. [selo:343](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:343) [selo:387](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:387) [selo:459](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:459) |
+
+### Escritores e leitores
+
+| Estado ou arquivo | Quem escreve → quem lê |
+|---|---|
+| `st`, `ign`, `SHA_RUN`, `ARVORE_RUN`, `_RP_POUSO_SHA`, `SUITE_ARVORE_MEDIDA` | Git fornece `st`. `_ignorados_app` produz `ign`, lido por `_arvore_suja` e pelo diagnóstico da rota. A rota fixa `_RP_POUSO_SHA` a partir do HEAD. `_mede_arvore` escreve `SHA_RUN` e `ARVORE_RUN`. O pai confere o SHA e passa o par em `SUITE_ARVORE_MEDIDA`; `--na-vez` relê a cópia e compara o par. [suite.sh:119](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:119) [suite.sh:145](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:145) [suite.sh:377](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:377) [suite.sh:628](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:628) | [nao verificado]
+| `id`, `sha`, `_RP_PROVAS`, `espera`, `faixa`, `espera.job`, `esp` | A rota extrai `id` da resposta de `pede`, cria `_RP_PROVAS` e captura `espera`. O `awk` lê esse arquivo e escreve `faixa`, que o `sed` usa para gravar `espera.job`. A rota lê o bloco em `esp` para obter `cab`, `completo`, `jrc`, `ran_r` e `ver_r`. O certificador recebe o arquivo do bloco e faz sua própria cópia. [suite.sh:456](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:456) [suite.sh:470](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:470) [suite.sh:478](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:478) [suite.sh:543](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:543) [pista_certifica.sh:22](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/pista_certifica.sh:22) | [nao verificado]
+| `log`, `lg`, `erc`, `lrc`, `ran_l`, `ver_l`, `cert_rc`, `_RP_VM_JOB` | A rota captura o log e os retornos do SSH. A guarda comum lê o arquivo bruto. O veredito lê `lg`, `ran_l` e `ver_l`. O certificador lê o arquivo bruto e devolve `cert_rc`. A rota escreve `_RP_VM_JOB` quando libera a volta, e o encerramento da VM lê o id para o carimbo final. O teste de ambiente escreve `AMBIENTE job=` a partir de `HASNER_JOB`. [suite.sh:480](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:480) [suite.sh:515](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:515) [suite.sh:541](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:541) [suite.sh:689](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:689) [test_ambiente_do_run.py:55](/home/ronald/wt-codex-pista3-na-esteira-211100/app/core/tests/test_ambiente_do_run.py:55) | [nao verificado]
+| Temporários e variáveis do selo | O selo cria `T` sob `bin/`, prepara `F`, `C`, os dublês e `SELO_*`. Git dublê escreve `ref` e lê `trocou` e o arquivo físico criado pelo SSH ou pela trava. SSH lê `ref`, escreve e lê `pedido` e grava `espera.bruto`, `espera.job` e `log.bruto`. O invólucro do certificador compara os arquivos. Os dublês registram `eventos`; `roda` captura `RC`, `out` e `err`; as asserções os leem. `--red-base` extrai o blob c1 para `F`, e `mutante` lê `de` e `para` e escreve a variante temporária que `reprova` executa. [selo:4](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:4) [selo:24](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:24) [selo:59](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:59) [selo:106](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:106) [selo:178](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:178) [selo:370](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:370) |
+
+### Lista fechada
+
+Diff proposto para chamadas diretas ao certificador. Exige um único cabeçalho `id=` e vincula `rc=0` à linha já associada ao job. A rota entregue já passa o bloco isolado. [bin/pista_certifica.sh:51](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/pista_certifica.sh:51) [bin/suite.sh:543](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:543) [nao verificado]
+
+```diff
+--- a/bin/pista_certifica.sh
++++ b/bin/pista_certifica.sh
+@@ -51,10 +51,11 @@
+ # (3) RUN INTEIRO, rc 0, sem OOM. A saida do `espera` e deste job (o mesmo id do `AMBIENTE job=`) e deste sha, e
+ # traz UM `rc=` e UM `oom=`; sem `oom=` o lancador nao informou e isso nao certifica.
+ L1=$(head -n1 "$ESP"); TOK=" $(tr '\n' ' ' < "$ESP") "
+ RUN_JOB=$(unica '^AMBIENTE job=' 'AMBIENTE job=')
+-{ [ -n "$RUN_JOB" ] && [[ "$L1" == "id=$RUN_JOB sha=$SHA "* ]]; } \
++{ [ -n "$RUN_JOB" ] && [[ "$L1" == "id=$RUN_JOB sha=$SHA "* ]] &&
++  [ "$(grep -ac '^id=' "$ESP")" = 1 ]; } \
+   || nao "saida do espera nao e deste job/sha: '$L1' (AMBIENTE job='$RUN_JOB')"
+-{ [[ "$TOK" == *" rc=0 "* ]] && [ "$(grep -o ' rc=' <<< "$TOK" | wc -l)" = 1 ]; } \
++{ [[ " $L1 " == *" rc=0 "* ]] && [ "$(grep -o ' rc=' <<< "$TOK" | wc -l)" = 1 ]; } \
+   || nao "rc do processo nao e 0: '$L1'"   # PROVA3-rc
+ { [[ "$TOK" == *" oom=0 "* ]] && [ "$(grep -o ' oom=' <<< "$TOK" | wc -l)" = 1 ]; } \
+   || nao "OOM: a saida do espera nao traz um 'oom=0' (lancador do srv-glpi)"   # PROVA3-oom
+```
+
+O selo fechado `test_suite_rota_pista.sh` já fornece o id solicitado em `AMBIENTE job=` e confere o aceite e o fim certificado. A conferência local desse selo foi de sintaxe. Execução funcional **[nao verificado]**. [bin/tests/test_suite_rota_pista.sh:122](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_rota_pista.sh:122) [bin/tests/test_suite_rota_pista.sh:295](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_rota_pista.sh:295)
+
+Lançador real da pista3, montagem real na VM, recibo e tempo da próxima inteira no RELATO, execução do patch proposto, certificação pelo Code e `APROVA-DIFF` do opus **[nao verificado]**.
+
+## 29/11 21:45 · sessao f10d56debd87 · RAMO2-HERANCA-VAO · construtor · origem=Code
+
+Entreguei cinco testes novos em [test_ramo2_heranca_vao.py](/home/ronald/wt-codex-ramo2-heranca-vao-150705/app/ponto/tests/test_ramo2_heranca_vao.py:156), o único arquivo do diff. São 88 linhas adicionadas, zero removidas, zero `except` e `git diff --check` limpo. A cura de (c)/(f) para no `!` porque a guarda está na linha **2616**, após o limite **2615** da base. A de (d) também exige linhas fora do bloco. `app/ponto/motor_calculo_v2.py:2616`, `:3652`, `:3677`, `:3702`, `:3705`.
+
+### RED → mutante
+
+| Selo | Resultado local | Mutante |
+|---|---|---|
+| Virada com as quatro batidas no dia civil 21 | Primeiro RED na base `2055d8760`. Ambos os juízos deram os dias 20 e 21. A apuração deu **480/0 min**, com expectativa de **240/240 min**. `app/ponto/tests/test_ramo2_heranca_vao.py:156` | Restaurar a exigência de batidas na véspera civil na carga e a comparação da data civil da entrada anterior na guarda. A base reproduziu o efeito conjunto. `app/ponto/services/fechamento.py:296`, `app/ponto/motor_calculo_v2.py:2616` |
+| Banco semanal do Comercial | **−3,57 h**, com expectativa de **−7,57 h**. A cauda tinha 4 h extras e o mapa a atribuía ao domingo. `app/ponto/tests/test_ramo2_heranca_vao.py:223`, `:228` | Descontar as extras na semana da entrada civil. `app/ponto/motor_calculo_v2.py:3652` |
+| Presença e reflexo do DSR | Presença **0 OK / 1 perdido**, com expectativa de **1 OK / 0 perdido**. Reflexo **0 h**, com expectativa de **4 h**, tanto na sexta quanto no domingo. `app/ponto/tests/test_ramo2_heranca_vao.py:233`, `:241` | Usar a entrada civil para a presença, para o divisor no caso de sexta ou para a semana das extras no caso de domingo. `app/ponto/motor_calculo_v2.py:3677`, `:3702`, `:3705` |
+| Duas pontas do par | Verde na base. O mutante em memória falhou nas duas divergências de saída. A cauda foi para o dia **21** em ambos os casos, com expectativa de **20**. `app/ponto/tests/test_ramo2_heranca_vao.py:460` | Indexar os dois juízos só por `entrada.timestamp` e consultar `_prev_par[0]` e `_par[0]`, mantendo a exigência de saída presente. `app/ponto/motor_calculo_v2.py:2577`, `:2618` |
+
+### Patch que pede `!`
+
+1. **(c)/(f).** Em `fechamento.py`, substituir a criação de `bordas_com_pares` por candidatos nos dias da fatia e no dia seguinte a cada um. Para cada candidato, a data civil serve para carregar as marcações da véspera, do dia e do pad seguinte disponível. Consultar os dois vínculos pelo `vinculo_do_dia` e indexar a borda pelo dia de jornada devolvido por `_turnos_do_juiz`. No motor, substituir a guarda civil de `2613–2622`: para cada borda `D`, procurar o par anterior em `D−1` e o atual em `D` pelos mapas dos juízos. Quebrar a herança somente quando **ambos** confirmarem os dois pares completos nesses dias. Na divergência, manter `_prev_dj`. `app/ponto/services/fechamento.py:293`, `:371`, `:393`, `:410`, `:419`, `app/ponto/motor_calculo_v2.py:2613`.
+2. **(d).** Antes do retorno de `MotorBase.calcular_mes`, projetar o corte já escrito em memória de `instante da entrada → dia` para `id(periodo) → dia` em `resultado.dia_do_corte_da_virada`. O compositor passa a mesclar o mapa de cada fatia. No Comercial, ler esse campo para agrupar trabalho e extras no banco semanal e para calcular presença, semana das extras e divisor do DSR. Para períodos sem chave publicada, conservar o critério corrente de cada cálculo. `app/ponto/motor_calculo_v2.py:2624`, `:2935`, `:3539`, `:3652`, `:3677`, `:3702`, `:3705`, `app/ponto/services/fechamento.py:445`, `:479`.
+
+### Escritores e leitores
+
+| Campo | Quem escreve e quem lê |
+|---|---|
+| `Batida.timestamp`, `Batida.tipo`, `Turno.entrada`, `Turno.saida`, `Turno.batidas`, `Turno.data_turno` | O registro grava as batidas. O pareador lê as marcações e monta `Turno`. A carga da borda e o laço do motor leem a resposta. `app/ponto/registro_batida.py:170`, `:176`, `app/ponto/turnos.py:323`, `:1192`, `app/ponto/services/fechamento.py:410`, `app/ponto/motor_calculo_v2.py:2577`. |
+| `periodos`, `periodos_ft`, `dia_da_jornada`, `dia_do_corte_da_virada` | O motor monta as listas e escreve o mapa da jornada e o corte por instante. `apurar_por_fatia` compõe as listas e os mapas e publica o corte por identidade do período. Espelho e partição de folga trabalhada leem o corte. O teste isolado de presença escreve sua própria publicação em um `ResultadoMes` de teste. `app/ponto/motor_calculo_v2.py:1169`, `:2624`, `:2708`, `app/ponto/services/fechamento.py:445`, `:454`, `:471`, `:479`, `app/ponto/services/espelho.py:436`, `app/ponto/calculador/regras.py:406`, `app/ponto/tests/test_ramo2_heranca_vao.py:249`. |
+| `minutos_trabalhados`, `minutos_extra_50`, `minutos_extra_100`, `saldo_banco_horas`, `semanas_dsr_ok`, `semanas_dsr_perdido`, `horas_reflexo_dsr` | O Comercial lê o trabalhado e recalcula as extras. Banco e DSR leem os minutos e escrevem os totais da fatia. `apurar_por_fatia` soma esses totais, o fechamento os lê e o PDF lê o saldo do banco. `app/ponto/motor_calculo_v2.py:3543`, `:3626`, `:3652`, `:3667`, `:3673`, `:3698`, `:3711`, `app/ponto/services/fechamento.py:458`, `:1324`, `app/relatorios/pdf_espelho.py:536`. |
+
+**Execução sem banco:** rodei os 21 métodos do arquivo com dublês em memória de Django, ORM e ReportLab. Foram **17 verdes, 4 métodos vermelhos e zero erros**. O reflexo teve duas subasserções vermelhas. Para a pista ficam a bateria O280 com cadastro ORM e `DuplaContagemDia20Test`. O verde das curas, seus mutantes isolados contra a cura verde, o DIFF de frota em pista e sombra, a lista de viradas, o efeito em competências exportadas e a certificação pelo Code e pelo opus estão **[nao verificado]**. `app/ponto/tests/test_ramo2_heranca_vao.py:156`, `:228`, `:233`, `:241`, `:460`, `app/ponto/tests/test_o280_bateria_da_lei.py:1149`, `app/ponto/tests/test_dupla_contagem_dia20.py:17`.
 
 ## 29/11 21:41 · sessao 09d5ffe16a2c · PISTA3-NA-ESTEIRA · verificador · origem=Code
 
@@ -642,94 +725,4 @@ A sonda de 29/11 registrou **23 dias-colaborador em `d`**, 22 da `emp2` e 1 da `
 
 **Sem banco:** passaram 19 testes existentes de C11 e da tarefa do dia e 11 verificações sintéticas em memória do censo, do E6 e dos destinos do Retrato. A classificação atual dos 23 e a certificação pelo Code e pelo Opus ficam [nao verificado]. [test_e3_r3_c5_sem_banco.py:153](/home/ronald/wt-codex-classe-d-na-frente-da-e4d-200048/app/chamados/tests/test_e3_r3_c5_sem_banco.py:153) · [test_e3_r3_c6_sem_banco.py:278](/home/ronald/wt-codex-classe-d-na-frente-da-e4d-200048/app/chamados/tests/test_e3_r3_c6_sem_banco.py:278) · [test_e3_portas_v6_sem_banco.py:15](/home/ronald/wt-codex-classe-d-na-frente-da-e4d-200048/app/chamados/tests/test_e3_portas_v6_sem_banco.py:15) · [test_e3_c8b_sem_banco.py:163](/home/ronald/wt-codex-classe-d-na-frente-da-e4d-200048/app/chamados/tests/test_e3_c8b_sem_banco.py:163) · [e4_apoio.py:8](/home/ronald/wt-codex-classe-d-na-frente-da-e4d-200048/app/chamados/tests/e4_apoio.py:8) [nao verificado]
 
-## 29/11 20:14 · sessao 39e3424db71b · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
-
-Implementei a c17 na cópia de `0e23e0f5777b4ff73b5f0c9d5c13bd4ad5a350ef`. O par `hoje` e `agora` acompanha o julgamento, a fábrica, o fecho e os receivers síncronos. O E2 e o gate aplicam o horizonte desde a seleção. A compensação F5 volta a ler o relógio sob a trava. O diff tem **zero `except` novos**. A certificação fica com o Code e o opus verificador. `core/relogio_ato.py:10` `ponto/services/cartorio.py:993` `chamados/reconciliador.py:629` `chamados/models.py:354` `chamados/models.py:1743` `chamados/signals.py:114`
-
-### Os 16 vermelhos
-
-| # | Teste | Classificação e cura | [nao verificado]
-|---|---|---|
-| 1 | `test_R6_fecho_ordinario_com_destino_direto_e_relavra_s2` | **(iii)** A fixture passa pelo escritor real de Pauta e vincula o autor de sistema ao TI, como já fazia o cenário de setembro. Permanecem as asserções de fecho ordinário, segunda lavra e S2. `ponto/tests/test_csf_turno_sem_marcos.py:265` `ponto/tests/test_csf_turno_sem_marcos.py:315` `pautas/services.py:49` |
-| 2 | `test_MORDE_irma_viva_sai_com_trilha` | **(i)** `fio_vivo` voltou a chamar C6 com a pergunta quando o ato entra sem par. A asserção da trilha ficou intacta. `chamados/juizes.py:1620` `chamados/tests/test_o261e_f2_fila.py:241` |
-| 3 | `test_MORDE_pergunta_viva_trava` | **(i)** A consulta legada do S127 voltou a aceitar o juiz de um argumento. `chamados/juizes.py:1620` `chamados/tests/test_disputa_s127.py:52` |
-| 4 | `test_MORDE_todas_resolvidas_nao_trava` | **(i)** A mesma correção deixa o S127 concluir a leitura quando todas estão resolvidas. `chamados/juizes.py:1620` `chamados/tests/test_disputa_s127.py:57` |
-| 5 | `test_MORDE_uma_viva_entre_varias_ja_trava` | **(i)** A mesma correção preserva a redução `any` sobre as perguntas recebidas. `chamados/juizes.py:1620` `chamados/tests/test_disputa_s127.py:61` |
-| 6 | `test_RED_C7_rele_tranca_apos_cargas` | **(i)** O C7 usa a chamada legada na ausência do par e aplica a projeção temporal quando o recebe. O dublê encaminha o horizonte e o mutante continua retirando a consulta ao C7. `chamados/models.py:2035` `chamados/models.py:2072` `chamados/tests/test_e4b_classe_e_memoria.py:324` `chamados/tests/test_e4b_c4v14_memoria.py:27` `chamados/tests/test_e4b_c4v14_memoria.py:132` |
-| 7 | `test_RED_um_subTest_por_sitio` | **(ii)** Registrei as chamadas atuais de S18 e S33–S39 e as linhas internas do núcleo. IDs, originais, total de sítios e lista vazia de exceções foram preservados. `chamados/tests/e4b_c12_sitios.json:140` `chamados/tests/e4b_c12_sitios.json:262` `chamados/tests/e4b_c12_ast.py:18` `chamados/tests/test_e4b_c12_selo.py:22` |
-| 8 | `test_RED_base_acusa_cada_sitio_S_pelo_id` | **(ii)** A sobreposição continua acusando cada ID pela base congelada. O registro acompanha o texto das chamadas atuais. `chamados/tests/e4b_c12_verificar.py:141` `chamados/tests/test_e4b_c12_base_sitio_mudou.py:36` |
-| 9 | `test_base_nao_acusa_como_escritor_novo_o_arquivo_de_onde_um_sitio_saiu` | **(ii)** O manifesto atualizado conserva os endereços de origem usados na comparação com a base. `chamados/tests/e4b_c12_verificar.py:102` `chamados/tests/test_e4b_c12_base_sitio_mudou.py:44` |
-| 10 | `test_fora_da_base_a_identidade_segue_a_arvore_de_hoje` | **(ii)** O verificador continua localizando cada chamada pela função e pelo segmento exato da árvore corrente. `chamados/tests/e4b_c12_verificar.py:84` `chamados/tests/test_e4b_c12_base_sitio_mudou.py:52` |
-| 11 | `test_MORDE_pergunta_que_o_juiz_da_por_MORTA_mantem_o_carimbo` | **(i)** A fixture lavra em abril, no horizonte que já declarava, e confirma que a validação é visível nesse instante. A porta também poupa carimbo posterior ao ato. A igualdade do carimbo foi preservada. `chamados/tests/test_o261_julgamento_desfaz_carimbo.py:69` `chamados/tests/test_o261_julgamento_desfaz_carimbo.py:106` `chamados/services/relavra_via.py:241` |
-| 12 | `test_MORDE_duas_leituras_do_relogio_na_lavra` | **(ii)** A borda S2 voltou a derivar o dia em `_hoje(_agora)`. A âncora original voltou a exercitar o mutante de uma segunda leitura do relógio. `chamados/veredito_lavrado.py:254` `chamados/tests/test_e1_fila.py:375` |
-| 13 | `test_MORDE_sem_a_chamada_o_tripwire_cai` | **(ii)** A âncora agora apaga a chamada completa a `_vivas_entre`, inclusive o par. O teste continua exigindo a perda da guarda. `chamados/models.py:240` `chamados/tests/test_o261e_f1_selo_encerramento.py:64` |
-| 14 | `test_humano_so_nos_atos_nomeados` | **(i)** As duas reaberturas automáticas chegam a `reabrir` sem expansão de kwargs capaz de transportar `humano`. O contexto carrega o par. A lista de atos humanos ficou igual. `chamados/models.py:1103` `chamados/services/disputa_emissao.py:1989` `chamados/tests/test_o261_veto_na_porta.py:300` |
-| 15 | `test_catraca_so_encolhe` | **(ii)** O censo mediu uma leitura no avulso diante das três registradas. O teto desceu de 42 para 40. As linhas do B1 foram atualizadas e o retrato informativo B2 registra as conversões de dia. `ponto/services/cartorio.py:2156` `ponto/tests/test_cadastro_futuro_c5e.py:379` `ponto/tests/test_cadastro_futuro_c5e.py:599` `core/tests/test_medida_turno_do_par.py:326` `core/tests/test_medida_turno_do_par.py:357` |
-| 16 | `test_c7_signal_confirma_recusa_apos_sucesso` | **(i)** O S143 lê o par da escrita síncrona e chega à confirmação de recusas no savepoint existente. As asserções de sucesso e rollback ficaram intactas. `chamados/models.py:312` `chamados/signals.py:114` `chamados/tests/test_e4b_c6_memoria.py:281` `chamados/tests/test_e4b_c6_memoria.py:295` |
-
-### RED → mutante
-
-Os sete casos abaixo passaram em memória na c17 e falharam por asserção tanto com a fonte da c16 quanto com o mutante aplicado em memória. `chamados/tests/test_os6_relogio_memoria.py:29`
-
-| RED | Mutante que faz falhar |
-|---|---|
-| Fio legado e par | Voltar a enviar `hoje=None, agora=None` ao C6 no caminho legado. `chamados/tests/test_os6_relogio_memoria.py:29` |
-| S2 com meio par | Ignorar a validação de presença do par e entrar pela leitura avulsa. A lavra deixa de recusar a entrada inválida. `chamados/tests/test_os6_relogio_memoria.py:46` |
-| S2 com carimbo futuro | Inverter o comparador do teto. A escolha passa a aceitar um carimbo posterior ao ato. `chamados/tests/test_os6_relogio_memoria.py:65` |
-| C7 com fatos de ambos os lados do teto | Saltar a projeção temporal. O juiz retém a pergunta com resposta futura e perde as duas com resposta anterior e validação ou materialização posterior. `chamados/tests/test_os6_relogio_memoria.py:76` |
-| Emissão da conversa | Repor `localdate()` na porta de nascimento. A conversa recebe o dia da máquina. `chamados/tests/test_os6_relogio_memoria.py:105` |
-| Reabertura após fecho de admin | Omitir `ate` em `houve_fato_novo`. Um fato posterior passa a autorizar a reabertura. `chamados/tests/test_os6_relogio_memoria.py:119` |
-| S143 fora do cartório | Omitir o par do save na chamada ao resolver. O receiver deixa de transmitir o horizonte explícito. `chamados/tests/test_os6_relogio_memoria.py:136` |
-
-Para a pista ORM, os mutantes são reutilizar o instante de entrada em `_agora_r` no F5, repor o filtro corrente em cada seletor do E2 e do gate, e omitir o par na chamada do consumidor ao E2. Os testes cobram, respectivamente, o instante sob a trava, a inclusão da pergunta com validação posterior e o mesmo par usado pelo consumidor. **[nao verificado]** `chamados/tests/test_e4c_f5_4c1_instante_unico.py:249` `ponto/tests/test_csf_turno_sem_marcos.py:295` `ponto/tests/test_csf_turno_sem_marcos.py:466`
-
-### Quem escreve e quem lê
-
-| Campos | Escritor → leitor |
-|---|---|
-| `hoje`, `agora`, `quando`, `ate` | As bordas do cartório, do vínculo, do cluster e do consumidor fornecem o instante. O contexto síncrono o entrega à fábrica e aos receivers. O E2 fornece `quando` à porta de carimbo, e a reabertura fornece `ate` ao juiz do fato novo. `ponto/services/cartorio.py:2156` `escala/regua_defesa.py:680` `ponto/management/commands/detectar_cluster_espurio.py:65` `chamados/reconciliador.py:1484` `core/relogio_ato.py:10` `chamados/models.py:1400` |
-| `status_local`, `resolvido_em`, `via_encerramento`, `urgencia`, `urgencia_original`, `atualizado_em` | `_gravar_estado` e o ritual de urgência escrevem, com `auto_now` em `atualizado_em`. O gate, C6, S143 e a reabertura leem. `chamados/models.py:80` `chamados/models.py:213` `chamados/models.py:649` `chamados/models.py:1400` `chamados/signals.py:101` |
-| `data_evento`, `conversa`, `motivo`, `instancia_marco`, `tipo_resposta`, `celula_id`, `chamado_destino_id`, `disputa_id` | Nascimento, reuso e costura escrevem a identidade e os vínculos. C6, o gate, E2 e F6 leem. `chamados/models.py:3138` `chamados/models.py:3171` `chamados/services/fio.py:952` `chamados/services/fio.py:966` `chamados/services/fio.py:1506` `chamados/juizes.py:1509` `chamados/reconciliador.py:748` |
-| `materializada_em`, `materializada_por_id`, `via_resolucao`, `respondida_em`, `resposta_colab`, `validada_em`, `validada_por_id`, `ato`, `ato_em`, `resposta_mantem_validacao` | Carimbo, descarimbo, resposta, validação e `DecisaoPergunta.registrar` escrevem. A leitura composta, o C6, o C7/O168 e a face SQL da validação leem. `chamados/models.py:3462` `chamados/models.py:3628` `chamados/services/disputa_emissao.py:1540` `chamados/services/validacao.py:164` `chamados/models.py:3774` `chamados/models.py:4716` `chamados/models.py:4844` `chamados/models.py:2035` |
-| `veredito_lavrado`, `julgado_em`, `janela_expira_em` | A S2 escreve. `esta_stale` e a tarefa do dia leem. `chamados/veredito_lavrado.py:254` `chamados/veredito_lavrado.py:213` `chamados/services/tarefa_do_dia.py:440` |
-| `fechada_em`, `fechada_por`, `resolucao`, `motivo_fechamento`, `contexto`, `ultima_em`, `prazo_sla` | A porta de fecho escreve o estado lido por E2, Defesa 1 e S144. A emissão escreve o contexto e o prazo lidos pelo fio e pela régua do SLA. `chamados/models.py:2082` `chamados/signals.py:19` `chamados/signals.py:155` `chamados/services/disputa_emissao.py:486` `chamados/catalogo/motor.py:54` |
-| `veredito`, `ata`, `julgada_em`, `impressao`, `regenerada_em`, `editada_em` e datas dos fatos do dia | As portas da célula escrevem lavra, carimbo, regeneração e edição. Batida, ausência e justificativa têm seus próprios escritores. E2, cartório e o juiz do fato novo leem esses dados. `ponto/portas/celula.py:306` `ponto/portas/celula.py:658` `ponto/portas/celula.py:1069` `ponto/portas/celula.py:1218` `ponto/registro_batida.py:118` `ponto/registro_batida.py:287` `ponto/services/ausencia.py:1094` `ponto/services/justificativa.py:207` `ponto/services/cartorio.py:380` `chamados/reconciliador.py:748` |
-| `EventoCelula.celula_id`, `colaborador_id`, `data`, `processado_em`, `tentativas`, `erro` | A porta da célula insere o evento. O consumidor lê as pendências, entrega as datas à fábrica e grava o resultado. `ponto/portas/celula.py:981` `chamados/reconciliador.py:1484` `chamados/services/fabrica_da_celula.py:294` `chamados/reconciliador.py:1575` |
-
-### Arquivos tocados e verificação
-
-- **Produção, 17 arquivos.** `core/relogio_ato.py:10` `escala/regua_defesa.py:680` `chamados/juizes.py:1620` `chamados/models.py:213` `chamados/reconciliador.py:629` `chamados/signals.py:19` `chamados/veredito_lavrado.py:254` `chamados/services/disputa_emissao.py:486` `chamados/services/fabrica_da_celula.py:160` `chamados/services/fecho_runtime.py:147` `chamados/services/fio.py:901` `chamados/services/materializacao.py:2333` `chamados/services/relavra_via.py:187` `ponto/management/commands/celula_veredito_velho.py:87` `ponto/management/commands/detectar_cluster_espurio.py:65` `ponto/services/cartorio.py:993` `ponto/services/cluster_espurio.py:176` `ponto/supra_juiz.py:561`
-- **Testes e registros.** `chamados/tests/e4b_c12_ast.py:18` `chamados/tests/e4b_c12_sitios.json:140` `chamados/tests/e4c_f5_volta3_mutantes.py:69` `chamados/tests/test_contract_dedup_status.py:146` `chamados/tests/test_e4b_c4v14_memoria.py:27` `chamados/tests/test_e4b_classe_e_memoria.py:72` `chamados/tests/test_e4c_f5_4c1_instante_unico.py:249` `chamados/tests/test_e4c_f5_guarda_reconciliador.py:128` `chamados/tests/test_o261_julgamento_desfaz_carimbo.py:69` `chamados/tests/test_o261e_f1_selo_encerramento.py:64` `chamados/tests/test_os6_relogio_memoria.py:29` `core/tests/test_medida_turno_do_par.py:274` `ponto/tests/test_adesao_cartorio_memoria.py:532` `ponto/tests/test_cadastro_futuro_c5e.py:379` `ponto/tests/test_csf_turno_sem_marcos.py:265` `ponto/tests/test_o169_cluster_encerrado_sem_lastro.py:124` `ponto/tests/test_o169_cluster_nao_fecha_por_idade.py:61` `ponto/tests/test_o169_legado_encerrado_por_idade.py:64` `ponto/tests/test_varredura_cluster_evento.py:82`
-- **Sem banco.** Passaram 126 testes da bateria de adesão, relógio, alcance e C6, os sete REDs novos em execução dedicada, 16 testes C12, 35 do censo do turno, quatro do C7, 20 do S127 e dos selos de encerramento, 66 de impressão e regressões em memória, três de relógio da S2 e os dois selos da espinha desligada. As execuções parciais usaram corpos reais extraídos por AST e dublês de infraestrutura. `ponto/tests/test_adesao_cartorio_memoria.py:273` `chamados/tests/test_os6_relogio_memoria.py:29` `chamados/tests/test_e4b_c12_selo.py:22` `core/tests/test_medida_turno_do_par.py:560` `chamados/tests/test_e4b_c4v14_memoria.py:132` `chamados/tests/test_disputa_s127.py:33` `ponto/tests/test_e3_nb_impressao_memoria.py:187` `chamados/tests/test_e1_fila.py:344` `chamados/tests/test_e4c_b2b_f0_espinha.py:620`
-
-**[nao verificado]** Suite da pista, SQL real e custo dos seletores, mutantes ORM, os quatro casos ORM do recorte e o efeito sobre os seis do retrato. A guarda interina segue no cartório e os dois selos da B2b desligada passaram. `ponto/tests/test_csf_turno_sem_marcos.py:6` `ponto/services/cartorio.py:1579` `chamados/tests/test_e4c_b2b_f0_espinha.py:620`
-
-## 29/11 20:00 · sessao 7c1dcfde601b · CLASSE-D-NA-FRENTE-DA-E4D · sonda · origem=Code
-
-**29/11/2026, sonda da sombra — `alcance_d = 23` dias-colaborador.** As referências à saída de `sonda.py` contam as linhas do anexo a partir de `universo 1647 fio_morto_alcance 35`.
-
-| Indicador | Hoje | Fonte |
-|---|---:|---|
-| `alcance_universo` | 1.647 | Saída de `sonda.py:1` |
-| `fio_morto_alcance` | 35 | Saída de `sonda.py:1` |
-| `alcance_a` | 3 | Saída de `sonda.py:2` |
-| `alcance_b` | 0 | Saída de `sonda.py:2` |
-| `alcance_c` | 1 | Saída de `sonda.py:2` |
-| `alcance_d` | **23** | Saída de `sonda.py:2` |
-| `alcance_e` | 8 | Saída de `sonda.py:2` |
-
-### Causa d por empresa e motivo
-
-O motivo registrado é `colab_na_lista_cxr_dia_fora`: o colaborador aparece na lista, o dia está fora dela e está sem pergunta viva. Os 23 dias aparecem no grupo `sem_porta`, com os marcadores `oper` e `semC5`. O detalhe individual vem vazio na saída. O veredito da célula, o produtor e o dono de cada dia são [nao verificado]. Saída de `sonda.py:7–8,11–39` · [vigia_fio.py:521](/home/ronald/codex_ws/7313080f53cf33da22369012f7b03e917d18c0f5/app/chamados/services/vigia_fio.py:521) · [vigia_fio.py:680](/home/ronald/codex_ws/7313080f53cf33da22369012f7b03e917d18c0f5/app/chamados/services/vigia_fio.py:680)
-
-| Empresa | Motivo | Dias | Linhas por identificador raspado e data |
-|---|---|---:|---|
-| `emp2` | `colab_na_lista_cxr_dia_fora` | 22 | `col97` — 01, 03, 05, 07, 09, 11, 13, 15, 17 e 19/11. `col301` — 03 e 10/11. `col327` — 10/11. `col354` — 21/10. `col442` — 27/11. `col558` — 21/11. `col655` — 21/10. `col922` e `col933` — 24/11, um dia cada. `col994` — 22 e 28/11. `col1044` — 22/11. Saída de `sonda.py:7,14–23,26–28,30,32–39` |
-| `emp4` | `colab_na_lista_cxr_dia_fora` | 1 | `col39` — 26/11. Saída de `sonda.py:8,11` |
-
-### Comparação com 24/11
-
-- A medida de 24/11 registrou **31** dias em `d`: 7 da `emp1` fora de operação, 2 C5 (`nunca_bateu`), 2 `fato_em_ausencia` e 20 com célula `indefinida` sem pergunta viva. Os **23** de hoje são **8 a menos**. Saída de `sonda.py:2` · [RELATO.md:699](/home/ronald/codex_ws/7313080f53cf33da22369012f7b03e917d18c0f5/app/docs/RELATO.md:699)
-- A projeção C1 para a fotografia de 24/11 era **22**. A leitura de hoje ficou **1 acima** dessa projeção. A correspondência caso a caso entre as duas datas é [nao verificado]. `r.md:3` (anexo) · Saída de `sonda.py:2`
-
-_9351 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9353 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
