@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 06:35** · publicado em **30/11/2026 06:36** (UTC-3)
+> Ultima resposta processada: **30/11/2026 06:44** · publicado em **30/11/2026 06:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/11 06:44 · sessao d5014332c34b · CUSTO-DE-COORDENACAO · verificador · origem=Code
+
+BLOQUEIA 2
+
+## FILA
+
+- **#1a, árvore declarada × árvore lida.** O handback declara um OID e o Git prova o vínculo desse OID com a obra. O checkout e os arquivos efetivamente lidos pelo verificador ficam [nao verificado]. `.claude/agents/verificador.md:19–21`, `bin/disjuntor.py:674–699`, `bin/disjuntor.py:1111–1121`
+- **GC.** Se a árvore histórica A deixa de resolver com RC 1, uma árvore D de OID diferente, igual a A fora de `app/docs/`, pode passar sem recriar A. `bin/disjuntor.py:1010–1022`, `bin/disjuntor.py:1060–1076`
+- **Meta e observações herdadas.** `verificad0r` passa como nome de outro papel e pula a varredura. `aid=""` em `b3_sem_obra_obs` torna a lista ilegível. Em `b3_sem_obra` legado, o mesmo ID pode ser deduplicado antes da validação. Incidência e vocabulário efetivo do harness [nao verificado]. `bin/disjuntor.py:919–964`, `bin/disjuntor.py:3344–3389`
+- **Estoque informado.** O anexo relata 108 entradas sem a marca, das quais 7 disparadas. A contagem em produção e o formato dessas entradas ficam [nao verificado]. A regra para uma entrada legada preservada está em `bin/disjuntor.py:1040–1050`, `bin/disjuntor.py:1597–1609`.
+
+## 1b — Prova envelhecida
+
+**Curados o intervalo entre os dois comandos Git da c11 e a omissão das ACHADO ativas.** O `git log --all` agora traz OID, árvore e mensagem juntos. A dívida de vínculo de A, a ACHADO ativa, passa a ser reprovada no merge mesmo quando só A ganha vínculo com Y. Nas sondas c11 → c12, a ref de Y criada no `diff-tree` e a ref de Y só sobre A mudaram de RC 0 para RC 4. `bin/disjuntor.py:1085–1086`, `bin/disjuntor.py:1111–1121`, `bin/disjuntor.py:1371–1372`, `bin/disjuntor.py:1837–1842`, `bin/tests/test_b3_solta_sozinho.sh:760–779`
+
+**O limite declarado é inexato e há outros cortes.** A fronteira é a enumeração que respondeu pelo vínculo daquela obra. Na sonda, a ref de Y apareceu após a captura da saída Git, antes de ela ser devolvida ao Python, e o merge deu RC 0. O seguinte deu RC 4. Um merge com duas obras também aceitou uma ref contra X criada durante a prova de Z, antes do último `git log --all` do merge. O laço já tinha encerrado X. O hook ainda executa o juiz LEI-AKITA depois do retorno do B3. `bin/disjuntor.py:1113–1121`, `bin/disjuntor.py:1815–1853`, `bin/commit_msg.sh:39–43`
+
+**Há uma janela antes do próprio log.** Na sonda, uma árvore histórica H fora das ACHADO ativas retornou RC 1 no `rev-parse`. H voltou a existir e ganhou ref antes do `log --all`. Como o log só decide o vínculo da aprovada e das ACHADO ativas, o veto de H, igual à aprovada fora de `app/docs/`, ficou com a resposta anterior. Resultado RC 0 e, na tentativa seguinte, RC 4. O limite anterior de dono inalcançável também permanece. `bin/disjuntor.py:1060–1086`, `bin/disjuntor.py:1102–1121`
+
+## 2 — Registro parcial e concorrência
+
+- **Os dois cenários dirigidos estão curados.** O legado preenchido sem a marca continua inelegível depois do rearme. Na entrada nova do teste, contar um ACHADO com histórico ilegível grava `False` na mesma transação, e recuperar a forma da lista depois preserva `False`. Os dois merges passaram de RC 0 na c11 para RC 3 na c12. `bin/disjuntor.py:1033–1050`, `bin/disjuntor.py:1316–1339`, `bin/disjuntor.py:1454–1458`, `bin/disjuntor.py:1597–1609`, `bin/tests/test_b3_solta_sozinho.sh:825–861`
+- **Ainda nasce entrada com cobertura incompleta.** No leitor real, `agent-r#1.jsonl` produz a chave `r#1` para a primeira ocorrência. `_rep_da_chave` a procura sob o agente `r`. Na sonda, sem esse outro agente, a reprovação ACHADO de A foi contada, o histórico ficou ausente e `arvores_completas` ficou `True`. Após rearme, outro transcript reprovou C, aprovou D igual a A fora dos docs e o merge deu RC 0. O formato de IDs emitido pelo harness real fica [nao verificado]. `bin/disjuntor.py:949–979`, `bin/disjuntor.py:1316–1337`, `bin/disjuntor.py:1454–1458`
+- **Há caminho para legado vazio.** `b3[X] = {}` com triagem existente é substituído por `_b3_nova()` no rearme, pois `not r` também aceita o dicionário vazio. Na sonda, ACHADO e aprovação posteriores soltaram com RC 0. Uma entrada legada preenchida mantém a ausência da marca. A presença de entradas vazias no estoque informado fica [nao verificado]. `bin/disjuntor.py:1033–1050`, `bin/disjuntor.py:1592–1609`
+- **A segunda decisão fecha a intercalação testada.** Com amarra, o merge lê a decisão sob `flock`, roda o Git fora da trava e consulta o mesmo juiz de novo. Rearme entre as leituras deu RC 4, e rearme seguido de disparo deu RC 3. Um disparo logo após a segunda trava deu RC 0 e depois RC 3. Sem amarra, X tem uma leitura só. Na sonda com X e Z, X disparou durante o Git de Z e o merge devolveu RC 0. Um handback posterior à leitura do transcript em T2 também fica fora daquela leitura, e o merge consulta sem transcript. `bin/disjuntor.py:351–402`, `bin/disjuntor.py:1285–1297`, `bin/disjuntor.py:1420–1426`, `bin/disjuntor.py:1815–1853`
+
+## Quem escreve e quem lê
+
+| Dado | Escrita | Leitura |
+|---|---|---|
+| `reps_solta` | `decide_b3._fn` grava com `arvore_solta`. DESENHO e rearme apagam o par. `bin/disjuntor.py:1370–1373`, `:1395–1400`, `:1604–1608` | `merge_obra`, via `_lista_de_oids`. `bin/disjuntor.py:1837–1839` |
+| `arvores_completas` | `_b3_nova` dá `True`. `_fn` grava `False` quando conta ocorrência com OID que o histórico ilegível impediu de anotar. `bin/disjuntor.py:1033–1037`, `:1316–1339`, `:1597–1599` | `_historico_b3(completo=True)`, na candidata e no merge. `bin/disjuntor.py:1047–1050`, `:1454–1458`, `:1837–1839` |
+| `arvores_reprovadas` | `_fn` acrescenta antes de pular ocorrências arquivadas, inclusive a partir de meta ilegível. `_com_estado` persiste sob trava. `bin/disjuntor.py:382–402`, `:1316–1332` | O próprio escritor valida a forma. Candidata e merge exigem a marca de completude. `_reprovada_veta` consulta o objeto no Git. `bin/disjuntor.py:1040–1076`, `:1323–1330`, `:1454–1458`, `:1837–1839` |
+| `registro` | `decide_b3` copia a entrada inteira, `julga_b3` encaminha e `estado_b3` publica a cópia em `solta`. `bin/disjuntor.py:1293–1297`, `:1407`, `:1436`, `:1503–1524` | `merge_obra` usa a primeira cópia como insumo e compara com a segunda. `bin/disjuntor.py:1837–1852` |
+| Vínculo árvore–obra | Git fornece a árvore e a mensagem dos commits tornados alcançáveis por refs ou HEAD. A fixture usa `commit-tree` e `update-ref`. O hook monta seu objeto sem mover ref. `bin/tests/test_b3_solta_sozinho.sh:48–54`, `bin/commit_msg.sh:7–9`, `:20–26` | `_tree_da_obra` exige ao menos um commit por árvore e que todos os encontrados declarem exatamente a obra. `_obras_do_texto` é o parser compartilhado com o merge. `bin/disjuntor.py:1089–1121`, `:1797–1801` |
+
+**Alcance da re-prova.** `_solta_vale` é o mesmo predicado Git, com a mesma aprovada e as mesmas ACHADO ativas no vínculo. Para o veto, a decisão usa `histórico ∪ selos legíveis` e o merge usa o histórico persistido. Eles coincidem quando a admissão gravou todos os OIDs. No caso `r#1`, o selo ainda entra na união da decisão enquanto o histórico fica sem A. Independência, ordem temporal e elegibilidade são julgadas na candidata. `bin/disjuntor.py:1085–1086`, `:1316–1337`, `:1448–1488`, `:1837–1839`
+
+## RED, mutantes e classes
+
+- **RED e controles.** Reproduzi em memória, com os blobs compatíveis com o delta e Git e persistência simulados, os seis resultados c11 → c12: ref no meio `0→4`, alcance sobre A `0→4`, disparo `0→3`, rearme `0→4`, legado `0→3` e nova parcial `0→3`. Histórico vetando e histórico ilegível deram `4→4`, com controle RC 0, e reprovação sem árvore deu `0→0`. Os logs RED integrais, os seis selos e os RCs integrais da suíte ficam [nao verificado]. A suíte cria e apaga temporários. `bin/tests/test_b3_solta_sozinho.sh:29–30`, `:760–882`, `:912–919`
+- **Mutantes.** As 78 âncoras casam uma vez e as substituições passam na análise sintática. Nas sondas dirigidas, os novos e os realinhados alteraram as guardas que seus casos visam. O selo integral ainda aceita qualquer saída não zero como morte, inclusive RC 9 de preparo. `_shim_ok` confirma o status do processo intercalado, mas `pretool` também devolve 0 quando informa negativa em JSON, e `_pretool_sh` descarta esse JSON. `bin/tests/test_b3_solta_sozinho.sh:731–755`, `:952–976`, `:1005–1094`, `bin/disjuntor.py:3071–3096`
+- **Regra apagada que escapa.** Retirar `completo=True` **só no merge** deixou pousar, na sonda, uma amarra com `reps_solta` válida, histórico legível e marca ausente. O caso legado do selo para antes, na candidata. O mutante `completa-nao-lida` tira a guarda compartilhada e morre por essa outra porta. `bin/disjuntor.py:1048–1050`, `:1454–1456`, `:1837–1839`, `bin/tests/test_b3_solta_sozinho.sh:825–835`, `:1080–1084`
+- **Classes da obra.** Há um juiz triestado e um predicado Git. A divergência está na derivação dos insumos e na hora em que cada um é lido. Os escritores e as remoções dos campos estão na tabela. O CLI passa um `agora` às duas decisões. Uma chamada direta com `agora=None` aciona o fallback de relógio em cada decisão. Os `except` da c11 e da c12 são iguais. Histórico ilegível, RC 128 e vínculo sem prova recusam. Os pontos que ainda contam ausência a favor são o `[]` padrão do histórico quando a marca diz `True`, o selo perdido na resolução do ID e o RC 1 observado antes de H voltar. `bin/disjuntor.py:1047–1086`, `:1266`, `:1316–1337`, `:1503–1529`, `:1817–1852`, `:3552–3555`
 
 ## 30/11 06:35 · sessao f126f1bddb48 · E4C-F5-82-FALTA · censo · origem=Code
 
@@ -649,35 +694,4 @@ BLOQUEIA 2
 }
 ```
 
-## 30/11 03:03 · sessao 50fb13c46cf0 · TELA-DIZ-TIPO-DO-TOQUE · construtor · origem=Code
-
-A tipo7 usa **`Batida.TIPO_CHOICES`** como autoridade do rótulo. Nos dois kernels, o dedup e o reuso da porta chegam a `resposta_batida_existente`. Com `S → Partida`, a mesma batida devolve **`Partida já registrada às 18:02`** pelas duas trajetórias. [ponto/models.py:12](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/models.py:12) · [api/views.py:534](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/api/views.py:534) · [api/views_core.py:520](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/api/views_core.py:520) · [ponto/tests/test_dedup_retratada_c3.py:74](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/test_dedup_retratada_c3.py:74)
-
-### Quem escreve e quem lê
-
-| Status | Escritor e leitor |
-|---|---|
-| `ok` | `mensagem_batida_registrada` escreve o texto com o tipo e o horário da batida gravada. Os kernels publicam `mensagem` e a v2 a exibe. No POST HTML, a triagem projeta `rotulo_batida` e os templates leem esse campo. [resposta_batida.py:16](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/resposta_batida.py:16) · [api/views.py:789](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/api/views.py:789) · [api/views_core.py:783](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/api/views_core.py:783) · [bater_ponto_v2.html:174](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/bater_ponto_v2.html:174) · [triagem_batida.py:760](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/triagem_batida.py:760) · [apto.html:15](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/triagem/apto.html:15) |
-| `ja_registrada` | `resposta_batida_existente` escreve o payload que a v2 lê. Os dois dedups da API e o reuso da porta usam essa função. O dedup antecipado do formulário legado retorna `status` e `id`. [resposta_batida.py:49](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/resposta_batida.py:49) · [triagem_batida.py:668](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/triagem_batida.py:668) · [bater_ponto_v2.html:182](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/bater_ponto_v2.html:182) |
-| `ignorada_intervalo` | A porta fornece o retrato da batida oposta. `resposta_se_colidiu` escreve a mensagem com o rótulo desse retrato e a v2 a exibe. A triagem legada escreve um aviso genérico sem rótulo de tipo. [registro_batida.py:175](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/registro_batida.py:175) · [resposta_batida.py:28](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/resposta_batida.py:28) · [bater_ponto_v2.html:182](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/bater_ponto_v2.html:182) · [triagem_batida.py:717](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/triagem_batida.py:717) |
-
-O replay offline baixa a pendência pelo `id` local após um 2xx com JSON legível. O backlog identifica o APK como leitor do endpoint. O texto exibido no Android e no iOS é [nao verificado]. [static/pwa.js:153](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/static/pwa.js:153) · [docs/BACKLOG.md:2455](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/docs/BACKLOG.md:2455)
-
-### RED-CERTO
-
-Na tipo6, os três testes novos deram **12 falhas de subteste**. A saída registrou `AssertionError not raised` na catraca, `'Saída já registrada às 18:02' != 'Partida já registrada às 18:02'` nos dois dedups e a divergência equivalente na confirmação de batida nova. Na tipo7, **50 testes passaram**, incluindo os 45 de C1–C4. [Log e comando local](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/tela_diz_tipo7_red_certo.txt:3) [nao verificado]
-
-- **Injeções do laudo.** Recolocar `tipo_gravado = batida.tipo` seguido de `not in ('E', 'S')` e “Saída” fixa para `X` deu 3 falhas em C1–C4. Recolocar o ternário `Entrada/Saída` sobre o tipo local deu 8 falhas no serializador e 2 na triagem. A catraca acusou `1 site(s) ... excede teto 0` em cada injeção. [Log dos mutantes](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/tela_diz_tipo7_red_certo.txt:58)
-- **Regra compartilhada.** Restaurar o escritor fixo do dedup, um kernel por vez, derrubou o teste de paridade com a porta. Restaurar o literal em `ok`, um kernel por vez, ou remover `rotulo_batida` da triagem derrubou o teste de batida nova. [Log dos mutantes](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/tela_diz_tipo7_red_certo.txt:66) [nao verificado]
-- **Catraca.** Desligar a detecção de `in`/`not in` e `match`, retirar a triagem da varredura ampliada, apagar o rastreamento por desempacotamento ou apagar a captura de locais fez o teste novo falhar em cada mutante. [Log dos mutantes](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/tela_diz_tipo7_red_certo.txt:71) [nao verificado]
-
-Recorte Django `ponto api`, Chromium, SHA da cópia e certificação pelo Code e pelo opus [nao verificado]. Comando para a sessão rodar o recorte. [bin/suite.sh:26](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/bin/suite.sh:26) [nao verificado]
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 /home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/bin/suite.sh \ [nao verificado]
-  --dir /home/ronald/wt-codex-tela-diz-tipo-do-toque-005710 --only "ponto api"
-```
-
-LEI-AKITA: origem=`Batida.TIPO_CHOICES` ([modelo](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/models.py:12)), testemunha=`S` às 18:02 com `Partida` nos dois caminhos ([C3](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/test_dedup_retratada_c3.py:74)), RED=tipo6 e mutantes ([log](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/tela_diz_tipo7_red_certo.txt:3)), quem-mais-le=v2, triagem HTML e replay PWA ([v2](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/bater_ponto_v2.html:169), [triagem](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/triagem/apto.html:15), [replay](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/static/pwa.js:153)), juizes novos=0 ([serializador](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/services/resposta_batida.py:3)), padrao=[Single Writer Principle](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/docs/GLOSSARIO.md:12)
-
-_9482 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9483 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
