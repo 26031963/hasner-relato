@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/11/2026 21:27** · publicado em **29/11/2026 21:27** (UTC-3)
+> Ultima resposta processada: **29/11/2026 21:41** · publicado em **29/11/2026 21:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/11 21:41 · sessao 09d5ffe16a2c · PISTA3-NA-ESTEIRA · verificador · origem=Code
+
+**BLOQUEIA.** A rota pode devolver `0` com provas associadas a outro job do mesmo SHA. No caminho vermelho, pode autorizar a repetição com um log de outro job. A repetição também pode montar uma cópia alterada e ainda carimbá-la com o SHA pedido. `bin/suite.sh:480,493,524–539,609–620`, `bin/pista_certifica.sh:47–60`, `bin/suite.sh:119–145,376–382`.
+
+Conferi os quatro blobs da cópia contra os identificadores do diff e a sintaxe dos scripts com `bash -n`. A associação do commit à base, a execução dos selos e o recibo e tempo de uma inteira real na pista3 ficam **[nao verificado]**. Os selos criam arquivos e o modo `--red-base` depende do histórico Git. `bin/tests/test_suite_pouso_na_pista.sh:4–8,278–291`, `bin/tests/test_suite_rota_pista.sh:21–24,138–144`.
+
+### 1. BLOQUEIA — rc 0, provas brutas e identidade
+
+- No caminho verde **remoto**, a rota grava o stdout de `espera` e `log` diretamente em arquivos, com stderr separado, e entrega esses arquivos ao certificador. `esp` e `lg` servem às checagens e à impressão. O retorno remoto `0` passa pelo `cert_rc=0`. `bin/suite.sh:464–480,500–527`, `bin/pista_certifica.sh:22–30,94–100`.
+- **O mesmo job não está garantido.** A rota procura o último cabeçalho que casa com o **id pedido** e o SHA completo. O certificador casa a **primeira linha** com `AMBIENTE job=` do log e procura o `rc=0` único no **recibo inteiro**. Com um primeiro cabeçalho parcial de B, sem `rc=`, seguido pelo cabeçalho de A com `rc=0`, ambos no mesmo SHA, a rota aceita A e o certificador aceita o log de B se as outras provas baterem. Conferi em memória as checagens de identidade, rc e OOM desse caso. Se o lançador real pode produzir essa combinação é **[nao verificado]**. `bin/suite.sh:456–460,473–499,524–527`, `bin/pista_certifica.sh:47–60,67–96`.
+- **Há `0` sem aprovação do certificador.** Uma VM verde devolve `0` após queda antes do aceite, após recusa do certificador ou após vermelho remoto. No último caso, o certificador nem é chamado. `--seco` válido também devolve `0`. `bin/suite.sh:303–309,389–399,459–460,521–539,550–556,665–671`.
+
+### 2. BLOQUEIA — volta à VM depois do aceite
+
+- `cert_rc=1` ou remoto não zero com `FAILED`, `Ran` positivo e uma única linha `AMBIENTE sha=` igual ao SHA pedido marcam `_RP_VM_JOB` e liberam **uma passagem** pela trava. Há uma chamada `_run`; as até três tentativas de `espera` e `log` são de coleta. Recusa sem execução no pouso, coleta sem prova e `cert_rc` diferente de `0`/`1` saem `71`. `bin/suite.sh:473–518,521–556,614–623,636–640`.
+- A saída é o rc da passagem pela VM. Verde dá `0`, a trava sem vez dá `75`, e o `3` do comando executado é convertido em `1`. Cópia divergente dá `3` antes do Docker, inclusive se mudar enquanto espera a trava. A linha `ROTA VM: fim` só sai se o fluxo chegar ao encerramento comum. `bin/trava_teste.sh:35–42`, `bin/suite.sh:140–155,609–619,665–671`.
+- **O vermelho de B pode disparar a volta atribuída a A.** O recibo é filtrado pelo id de A, mas o ramo vermelho aceita o log pelo SHA, pelo `Ran` e pelo `FAILED`, sem ler `AMBIENTE job=`. Com recibo curto, a comparação de `Ran` e veredito do recibo é dispensada. `bin/suite.sh:480–499,511–514,532–539`, `app/core/tests/test_ambiente_do_run.py:52–56`.
+- **A repetição pode montar conteúdo fora do SHA.** A limpeza da rota reconhece ignorado em `app/` com caminho entre aspas. `_mede_arvore`, usada antes e dentro da trava, só reconhece `^!! app/`. Conferi em memória que, se um ignorado com caminho entre aspas entrar depois do pedido, a primeira regra o detecta e a segunda devolve `copia-limpa` com o SHA anterior. O Docker recebe `app/` da cópia física. `bin/suite.sh:119–145,372–382,569–576,609–620`.
+
+### 3. SEM ACHADO — destinos nas guardas
+
+| Entrada | Destino observado no código |
+|---|---|
+| Queda antes do aceite | VM pela trava, com `ROTA VM`. Um id no formato esperado conta como aceite mesmo se `pede` sair não zero. Se o remoto enfileirou um job cujo id não chegou ao cliente, **[nao verificado]**. `bin/suite.sh:389–426,451–462,550–556,614–616`. |
+| Raiz suja na chamada elegível | `3` antes de sondar ou chamar a trava. Inclui mudança rastreada, não rastreada e ignorado relevante em `app/`. Flag extra, `REGUA_DB` e incompatibilidades Git podem desviar antes dessa checagem. `bin/suite.sh:358–382,550–556`. |
+| Recorte efetivo de pouso | VM pela trava. Se a seleção for julgada inteira, entra na rota do pouso. O certificador ainda exige os rótulos canônicos da régua. `bin/suite.sh:275–293,547–556,614–623`, `bin/pista_certifica.sh:67–87`. |
+| `--seco` válido | Imprime o que rodaria e sai `0` antes da rota e da trava. `--volta`, se presente, já foi resolvida. `bin/suite.sh:201–218,293–319`. |
+| Sem `--dir` | Árvore viva pela trava, sem entrar no roteador. `bin/suite.sh:547–557,577–579,614–623`. |
+| `REGUA_DB` não vazio | VM sem sondagem. A suite repassa o banco para o Docker e o settings o lê. `bin/suite.sh:358–359,581–586,614–623`, `app/config/settings/ci.py:17`. |
+| Flag depois de `--` | Permitida e com a chamada válida, VM pela trava com `EXTRA` no argv. Fora da lista fechada, `2` antes da rota. `bin/suite.sh:183,234–250,358,614–623`. |
+
+### 4. BLOQUEIA — selos e mutantes
+
+- **Há asserções que mordem.** O selo novo compara os dois arquivos byte a byte e chama o certificador copiado. Confere pedido, coleta, carimbo, rc e ausência de trava no verde. Os mutantes de ausência do juiz, recibo reconstruído, vermelho sem repetição, raiz suja, HEAD trocado e SHA errado têm diagnóstico exigido pelo executor. O selo de rota também confere a inteira positiva e o recorte. `bin/tests/test_suite_pouso_na_pista.sh:28–36,168–189,212–245,293–337`, `bin/tests/test_suite_rota_pista.sh:295–317,406–414,469–472`.
+- **Há mutantes que passam.** Se `--seco` de pouso imprimir e sair `7`, o teste novo ainda passa, pois só confere saída e ausência de eventos. O teste antigo de rc do seco usa `pre-opus` e recorte. Uma mudança que ignore `EXTRA` só no pouso também passa por esses dois selos, pois a chamada com flag usa `pre-opus`. O vermelho usa um dublê que sempre escreve o id pedido, e a troca de árvore simulada só muda o HEAD. Assim, os casos dos itens 1 e 2 ficam descobertos. `bin/tests/test_suite_pouso_na_pista.sh:50–59,96–129,212–245,258–273`, `bin/tests/test_suite_rota_pista.sh:232–247,295–317`.
+- **O RED da base aceita qualquer motivo.** `--red-base` só exige que os oito casos falhem. Por exemplo, `caso_fora` pode ficar vermelho pela falta de sondagem antes de chegar à asserção de fallback. Entre os mutantes isolados, `fallback_depois_da_recusa` só cobre a recusa nua. `bin/tests/test_suite_pouso_na_pista.sh:192–208,248–255,278–284,309–313,332–333`.
+- **Lista fechada.** Apliquei em leitura o predicado do wrapper. `test_suite_rota_pista.sh` cai na lista fechada pelo nome literal do certificador, que já aparece na linha de comentário preservada pelo diff. O selo novo monta o nome em duas strings e fica fora pelo critério textual atual. `CLAUDE.md` também é vedado ao construtor do wrapper. Quem escreveu cada pedaço e o recibo `APROVA-DIFF` ficam **[nao verificado]**. `bin/codex_pergunta.sh:276–285,330–349,802`, `bin/tests/test_suite_rota_pista.sh:7,35,82`, `bin/tests/test_suite_pouso_na_pista.sh:28–36`, `CLAUDE.md:388–396`.
+
+### 5. FILA — `CLAUDE.md` §3 descreve a rota só em parte
+
+A seção acerta pista3, fallback e rc da VM. Omite a guarda da raiz limpa, inclui `--seco` entre os caminhos da VM e usa “depois do aceite nunca cai na VM” no mesmo trecho que descreve o fallback de pouso. Para recorte e `pre-opus`, também existe a exceção de recusa sem execução. “Certificador recusa” precisa distinguir `1` de `2`, e “remoto vermelho” depende de prova no log. A mensagem final do selo de rota repete a generalização sobre o aceite. `CLAUDE.md:99–105`, `bin/suite.sh:303–309,377–382,488–499,521–539`, `bin/tests/test_suite_rota_pista.sh:474`.
+
+### 6. BLOQUEIA — escritores, leitores e autoridades
+
+| Estado ou arquivo | Quem escreve → quem lê |
+|---|---|
+| `DIR`, `MOTIVO`, `ONLY`, `EXTRA`, `ESPERA`, `PARALELO_DADO`, `REGUA_DB`, `LABELS`, `_FLAG_SO` | O parser escreve as opções e `--volta` pode reescrever `ONLY`. Guarda, roteador e executor leem a seleção. `REGUA_DB` vem do ambiente do chamador e chega ao settings pela suite. `regua.sh` define `LABELS` para suite e certificador. A suite define `_FLAG_SO`, lida por sua guarda e pelo certificador. `bin/suite.sh:164–218,234–250,275–301,358–359,402–405,452–455,581–586,614–623`, `app/config/settings/ci.py:17`, `bin/regua.sh:23`, `bin/pista_certifica.sh:67–69`. |
+| `base`, `st`, `ign`, `sha`, `refs/pista/<sha>`, `id` | Git fornece HEAD e status. A rota calcula `ign`, escolhe `sha`, grava a ref e passa o SHA a `pede`. A resposta de `pede` alimenta `id`, lido por `espera`, `log` e pelos carimbos. O dublê antigo lê a ref com Git. O leitor real da ref e o escritor remoto do id ficam **[nao verificado]**. `bin/suite.sh:363–382,428–462,475,502,525–535`, `bin/tests/test_suite_rota_pista.sh:58–63`. |
+| `_RP_POUSO`, `_RP_PROVAS`, `espera`, `log`, `esp`, `lg`, `erc`, `lrc`, `cab`, `jrc`, `completo`, `ran_*`, `ver_*`, `cert_rc` | A guarda marca `_RP_POUSO`. A rota cria `_RP_PROVAS` sob `TMPDIR`, grava os stdout nos dois arquivos, deriva os campos locais das respostas e usa o rc do certificador para decidir. O certificador copia e lê os arquivos. Suite e certificador removem seus próprios temporários. O código remoto que escreve `imagem=`, `oom=`, `inicio=` e `fim=` fica **[nao verificado]**. `bin/suite.sh:346–350,464–539,547–556`, `bin/pista_certifica.sh:22–38,51–60`. |
+| `AMBIENTE`, `Found`, `Ran`, `OK/FAILED`, `QUARENTENA-PODADO` | O teste de ambiente escreve os carimbos a partir de `HASNER_*` e `sys.argv`. O runner da casa chama a descoberta do Django e escreve os podados. A rota lê `Ran`, veredito e, no vermelho, SHA. O certificador lê job, SHA, camadas, argv e contagens. O lançamento local fornece os `HASNER_*` da VM. O escritor remoto desses valores e a implementação de Django/unittest que imprime as linhas de resultado ficam **[nao verificado]**. `app/core/tests/test_ambiente_do_run.py:30–56`, `app/core/runner_quarentena.py:72–95`, `bin/suite.sh:486–487,511–534,619–623`, `bin/pista_certifica.sh:41–92`. |
+| `_RP_POUSO_SHA`, `_RP_VM`, `_RP_VM_JOB`, `SHA_RUN`, `ARVORE_RUN`, `SUITE_ARVORE_MEDIDA`, `_RCF`, `_RC_RUN` | A rota grava o SHA esperado e o job de origem. `_rota_vm` marca a decisão. `_mede_arvore` escreve SHA e classificação, a chamada passa o par ao `--na-vez`, e o filho remede sob a trava. O subshell grava o rc em `_RCF`; o pai lê e remove o arquivo, usa `wait` se necessário e imprime o fim. Os selos leem os carimbos. `bin/suite.sh:119–145,348–349,382,528–536,556,609–620,636–640,657–671`, `bin/tests/test_suite_pouso_na_pista.sh:174–189,216–221`. |
+| Arquivos e variáveis dos selos | O selo novo cria a cópia, porta e dublês, define `SELO_*`/`JOB`, captura `RC`, `out` e `err`. Git e SSH dublês escrevem e leem `ref`, `pedido` e `trocou`; SSH grava os brutos, o invólucro do certificador os compara, e trava, SSH, juiz e Docker escrevem `eventos`, lido pelas asserções. No selo antigo, os dublês escrevem `trava.chamada`, `ssh.chamadas`, `pede.sha`, `pede.arvore` e os marcadores de tentativa. `_roda` captura `out`/`err`/`rc`, e os casos leem chamadas e resultados. Os aplicadores escrevem cópias mutadas, lendo `de`/`para` ou `A`/`B`. `bin/tests/test_suite_pouso_na_pista.sh:4–73,75–166,168–273,293–337`, `bin/tests/test_suite_rota_pista.sh:29–46,58–69,106–126,146–179,250–273,295–317,406–414`. |
+
+**Segundo juiz.** O digest de camadas da VM continua vindo de `camadas_da_imagem`. Já a limpeza da cópia tem dois predicados que divergem, e a identidade do recibo é julgada em linhas diferentes pela rota e pelo certificador. A dupla leitura de `oom=0` já estava em fila, mas a divergência de identidade agora afeta diretamente o verde do pouso. `bin/recursos.sh:145–175`, `bin/suite.sh:119–132,376–382,480–499,606`, `bin/pista_certifica.sh:41–60`, `app/docs/RELATO.md:281`.
+
+**Segundo escritor, relógio e `except`.** Nos temporários de produção, a rota escreve as capturas e o certificador escreve cópias próprias. Os dois ramos que atribuem `_RP_VM_JOB` são mutuamente exclusivos. O diff não introduz `except` nem uma nova leitura de “agora”. A estimativa herdada recebe o relógio do `ping`, mas interpreta datas sem fuso explícito com `date -d` local. A compatibilidade dos fusos reais e o registro do tempo desta inteira no RELATO ficam **[nao verificado]**. `bin/suite.sh:351–354,389–426,464–539,552–555,670–671`, `bin/pista_certifica.sh:26–30`, `bin/tests/test_suite_pouso_na_pista.sh:293–314`.
 
 ## 29/11 21:27 · sessao 0981b477c930 · E4C-F8 · construtor · origem=Code
 
@@ -675,14 +732,4 @@ O motivo registrado é `colab_na_lista_cxr_dia_fora`: o colaborador aparece na l
 - A medida de 24/11 registrou **31** dias em `d`: 7 da `emp1` fora de operação, 2 C5 (`nunca_bateu`), 2 `fato_em_ausencia` e 20 com célula `indefinida` sem pergunta viva. Os **23** de hoje são **8 a menos**. Saída de `sonda.py:2` · [RELATO.md:699](/home/ronald/codex_ws/7313080f53cf33da22369012f7b03e917d18c0f5/app/docs/RELATO.md:699)
 - A projeção C1 para a fotografia de 24/11 era **22**. A leitura de hoje ficou **1 acima** dessa projeção. A correspondência caso a caso entre as duas datas é [nao verificado]. `r.md:3` (anexo) · Saída de `sonda.py:2`
 
-## 29/11 19:56 · sessao 20b7903b2b16 · - · - · origem=Ronald (tmux)
-
-O C12 exige registrar `novo` para S18 e S33–S39 e atualizar sete linhas em `CORPO`. Com apenas o manifesto corrigido em memória, os testes de base por ID passaram e a árvore atual apontou os sete sítios internos deslocados. As identidades, a base congelada, os nove sítios e a lista vazia de exceções devem permanecer. `chamados/tests/e4b_c12_sitios.json:140`, `chamados/tests/e4b_c12_sitios.json:262`, `chamados/tests/e4b_c12_ast.py:18`, `chamados/tests/test_e4b_c12_base_sitio_mudou.py:36`
-
-A catraca de relógio mediu 40 leituras na c16 diante do teto 42. `julgar_celula` caiu de três para uma, e `houve_fato_novo` manteve sua leitura. A catraca B1 mede as mesmas duas conversões de timestamp em outras linhas. O retrato informativo B2 ganhou quatro entradas na c16. Transmiti ao agente principal os endereços e o procedimento para recensear após as mudanças. `ponto/tests/test_cadastro_futuro_c5e.py:379`, `ponto/services/cartorio.py:396`, `ponto/services/cartorio.py:2158`, `core/tests/test_medida_turno_do_par.py:326`, `core/tests/test_medida_turno_do_par.py:574`
-
-O selo de atos humanos acusa os dois `**relogio` em `.reabrir()` por desenho. O fecho automático precisa transmitir o relógio sem uma expansão que permita `humano`. Os testes em memória exigem preservar a chamada sem argumentos no legado. O tripwire e o mutante de segunda leitura em S2 só precisam acompanhar o texto da chamada que apagam ou substituem. `chamados/tests/test_o261_veto_na_porta.py:234`, `chamados/models.py:1090`, `chamados/services/disputa_emissao.py:1980`, `chamados/tests/test_e4b_classe_e_memoria.py:357`, `chamados/tests/test_o261e_f1_selo_encerramento.py:65`, `chamados/tests/test_e1_fila.py:375`
-
-R6 caiu na autorização legítima da Pauta TI. A mesma classe já monta essa autorização em outro cenário. O controle O261 fabrica involuntariamente uma validação posterior ao horizonte fixo de abril. Fixar o instante da lavra da fixture antes desse horizonte permite preservar o controle do carimbo e testar o mesmo juiz no mesmo par. Execução ORM [nao verificado]. `ponto/tests/test_csf_turno_sem_marcos.py:263`, `ponto/tests/test_csf_turno_sem_marcos.py:297`, `pautas/services.py:49`, `chamados/tests/test_o261_julgamento_desfaz_carimbo.py:36`, `chamados/tests/test_o261_julgamento_desfaz_carimbo.py:69`
-
-_9350 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9351 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
