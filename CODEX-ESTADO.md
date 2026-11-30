@@ -1,7 +1,100 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 01:04** · publicado em **30/11/2026 01:03** (UTC-3)
+> Ultima resposta processada: **30/11/2026 01:11** · publicado em **30/11/2026 01:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/11 01:11 · sessao a5b99d177ed5 · PISTA3-NA-ESTEIRA · construtor · origem=Code
+
+Corrigi o **BLOQUEIA 1 da ver7**. A função pura `_rp_recibos_pouso` recebe os blocos do mesmo job em ordem. Um campo `rc=`, `sha=` ou `oom=` pode aparecer durante a publicação. Depois de lido, mudar ou perder esse campo encerra a rota com infra `71`, antes do log, do certificador e da VM. A única publicação do recibo entrega os bytes da última leitura aceita. [bin/suite.sh:363](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:363) · [bin/suite.sh:524](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:524) · [bin/suite.sh:537](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:537) · [bin/suite.sh:643](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:643) [nao verificado]
+
+- **SSH `0`, `255` com bloco e demais status com bloco** passam pela mesma função antes de qualquer decisão por status. Dois blocos do ID pedido na mesma resposta encerram a coleta com `71`. [bin/suite.sh:509](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:509) · [bin/suite.sh:524](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:524) [nao verificado]
+- **SSH `255` vazio** acrescenta zero blocos. Após uma leitura bem-sucedida, **SSH `255` com repetição byte a byte** é idempotente e publica a nova leitura. A prova publicada segue para `pista_certifica.sh`. [bin/suite.sh:529](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:529) · [bin/suite.sh:594](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:594) [nao verificado]
+
+## RED-CERTO
+
+Rodei `--red-base --c8` antes da cura, contra o blob de `900da4cd77ba4e57564089610e00815713040c9b`. O rito saiu `0` após confirmar as seis reprovações abaixo. O selo integral da c9 saiu `0` com os mutantes mortos pelos motivos registrados. [bin/tests/test_suite_pouso_na_pista.sh:691](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:691) · [bin/tests/test_suite_pouso_na_pista.sh:752](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:752) · [bin/tests/test_suite_pouso_na_pista.sh:805](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:805)
+
+| Caso | Saída da c8 | Mutação morta |
+|---|---|---|
+| Perda isolada de `oom=` | `certificou recibo antigo (esperado 71, veio 0)` | Preservar o guardado quando o bloco novo perde `oom=`. |
+| Ver7 §2, segundo bloco com `rc=71` e sem `oom=`, seguido de `255` vazio | `CERTIFICA` sobre `leitura=1` e `certifica_rc=0` | A mesma mutação, que troca o bloco novo pelo guardado antes da comparação. |
+| SHA diferente, SSH `0`, `oom=` presente | `certifica_rc=1`, seguido de `ROTA VM` com `rc=7` | Retirar `sha` da comparação. |
+| Segunda leitura idêntica, SSH `255` | `espera com saida contraditoria` e `esperado 0, veio 71` | Rejeitar a repetição byte a byte. |
+| Segunda leitura contraditória com SSH `1`, terceira igual à primeira | `terceira leitura apagou a contradicao da segunda (esperado 71, veio 0)` | Pular a comparação para leituras com SSH diferente de `0`. |
+| Dois blocos conflitantes do mesmo ID na segunda leitura | `blocos conflitantes do job foi descartada (esperado 71, veio 0)` | Ignorar a duplicidade quando o SSH retorna `0`. |
+
+As saídas e as substituições estão no selo. [bin/tests/test_suite_pouso_na_pista.sh:693](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:693) · [bin/tests/test_suite_pouso_na_pista.sh:795](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:795)
+
+**Vizinhos.** `test_suite_sh.sh` e `test_pista_certifica.sh` deram rc `0` integrais. O recorte de `test_suite_rota_pista.sh`, com Git simulado e sem o caso da foto, deu rc `0` na c8 e na c9. O recorte de `test_suite_motivo.sh`, com a guarda e seus mutantes, deu rc `0`. As execuções integrais de rota e motivo ficam [nao verificado], pois suas fixtures executam `git commit` e escrevem `.gitignore`. [bin/tests/test_suite_sh.sh:139](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_sh.sh:139) · [bin/tests/test_pista_certifica.sh:122](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_pista_certifica.sh:122) · [bin/tests/test_suite_rota_pista.sh:142](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_rota_pista.sh:142) · [bin/tests/test_suite_motivo.sh:193](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_motivo.sh:193) [nao verificado]
+
+## Escritores e leitores
+
+O contrato atribui os cinco campos ao lançador remoto. A implementação do lançador fica [nao verificado]. No selo, o SSH simulado escreve os campos do cabeçalho e do corpo. [bin/pista_certifica.sh:9](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/pista_certifica.sh:9) · [bin/pista_certifica.sh:15](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/pista_certifica.sh:15) · [bin/tests/test_suite_pouso_na_pista.sh:186](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:186)
+
+| Campo | Quem lê |
+|---|---|
+| `id=` | A suite isola o ID pedido e seleciona recibos históricos para estimar a fila. O certificador cruza o ID com `AMBIENTE job=`. [bin/suite.sh:448](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:448) · [bin/suite.sh:512](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:512) · [bin/pista_certifica.sh:54](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/pista_certifica.sh:54) | [nao verificado]
+| `rc=` | A função compara as leituras. O ramo histórico coteja o valor com o status SSH. O certificador exige `rc=0` único no bloco. [bin/suite.sh:378](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:378) · [bin/suite.sh:570](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:570) · [bin/pista_certifica.sh:57](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/pista_certifica.sh:57) | [nao verificado]
+| `sha=` | A função compara as leituras. O ramo histórico e o certificador conferem o SHA do cabeçalho contra o pedido. [bin/suite.sh:378](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:378) · [bin/suite.sh:549](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:549) · [bin/pista_certifica.sh:55](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/pista_certifica.sh:55) | [nao verificado]
+| `oom=` | A função detecta mudança ou perda. O ramo histórico lê o token na linha de imagem. O certificador exige `oom=0` único no bloco. [bin/suite.sh:378](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:378) · [bin/suite.sh:575](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:575) · [bin/pista_certifica.sh:59](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/pista_certifica.sh:59) | [nao verificado]
+| `imagem=` | A suite lê a presença da linha para encerrar a coleta e para verificar a completude no ramo histórico. [bin/suite.sh:547](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:547) · [bin/suite.sh:574](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:574) | [nao verificado]
+
+Certificação pelo Code, veredito do opus e execução real na pista3 [nao verificado].
+
+LEI-AKITA: origem=bin/suite.sh:363, testemunha=ver7 §2 e pista3_pouso_no_codex_2911_2112.txt:1, RED=bin/tests/test_suite_pouso_na_pista.sh:691, quem-mais-le=bin/pista_certifica.sh:53 e bin/volta_intermediaria.sh:34, juizes novos=0, padrao=n/a (instrumento)
+
+## 30/11 01:09 · sessao 6932a74f5977 · CHAT · leitura · origem=Code
+
+Qual é a sua pergunta sobre o repositório CHAT?
+
+## 30/11 01:08 · sessao 553f9b1c004a · TELA-DIZ-TIPO-DO-TOQUE · verificador · origem=Code
+
+BLOQUEIA — 1. A frase de colisão vem de uma segunda consulta. 2. O selo ainda deixa passar uma conversão indevida de fuso, e o RED/GREEN em Chromium nas duas cascas está [nao verificado]. `app/api/views_core.py:660`, `app/ponto/registro_batida.py:162`, `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:62`, `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:209`
+
+1. **A tela passou a exibir uma frase que a porta não decidiu.** `registrar_batida` consulta `colisoes_tipo_oposto`, recebe os IDs e devolve a recusa. Core e UI descartam o conflito retornado e refazem a busca pela batida oposta mais recente. Se a única oposta for retratada entre as consultas, a API devolve `tipo` e `timestamp` nulos, mas ainda monta `Saida ja registrada as . Aguarde um instante antes de bater de novo.` A tela imprime essa frase e o fallback não entra. A consulta duplicada já existia. O diff torna sua frase visível, e o selo injeta uma frase pronta, sem passar pelo produtor. Ocorrência em produção [nao verificado]. `app/ponto/registro_batida.py:94`, `app/ponto/registro_batida.py:162`, `app/ponto/registro_batida.py:294`, `app/api/views_core.py:645`, `app/api/views_core.py:660`, `app/api/views.py:669`, `app/templates/ponto/bater_ponto_v2.html:177`, `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:69`
+
+2. **O selo tem as duas cascas no código, mas a prova de fuso tem uma lacuna.** O helper Django carrega o conteúdo real de `base.html` ou `base_app.html` sob o nome `base.html` e o teste entrega esse HTML ao Chromium. A rota v2 usa o template que fixa `base.html`. Os casos invertem o tipo do toque nos dois sentidos e conferem título e cor. Para a hora, todos os timestamps da sonda têm `-03:00`. Em memória, convertê-los para `America/Sao_Paulo` preservou todos os `HH:MM` da sonda, inclusive `07:43`. Assim, uma implementação que reconverte a hora para São Paulo passa nessa asserção. O laudo relata RED/GREEN com DOM simulado. Django/Chromium nas duas cascas [nao verificado]. `app/ponto/tests/test_camera_alternativa_previa.py:38`, `app/ponto/tests/test_camera_alternativa_previa.py:144`, `app/core/tests/test_smoke_chromium.py:115`, `app/ponto/views.py:375`, `app/templates/ponto/bater_ponto_v2.html:1`, `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:61`, `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:198`
+
+**Juiz e relógio online.** O juiz registrado é `proximo_tipo_de`. A triagem o chama para sugerir o toque e o Core o chama para corrigir o tipo ao vivo. A confirmação lê `d.tipo` para título e cor e recorta `HH:MM` de `d.timestamp`, sem consultar o relógio nem converter o fuso. Core, UI e helper serializam com `timezone.localtime(...).isoformat()` no fuso corrente do Django, cujo padrão na cópia é `America/Sao_Paulo`. Fuso efetivo em produção [nao verificado]. A regex aceita um prefixo incompleto ou impossível, como `2026-11-15T99:99:`, e nesse caso o leitor confirma `às 99:99`. Os escritores auditados geram ISO a partir de datetimes. `app/core/juizes.py:217`, `app/ponto/services/triagem_batida.py:204`, `app/api/views_core.py:555`, `app/api/views_core.py:811`, `app/api/views.py:817`, `app/ponto/services/resposta_batida.py:17`, `app/config/settings/base.py:94`, `app/templates/ponto/bater_ponto_v2.html:159`, `app/templates/ponto/bater_ponto_v2.html:173`
+
+**Escritores e leitores de `POST /api/ponto/bater/`**
+
+| Campo | Quem escreve | Quem lê |
+|---|---|---|
+| `status` | Core/UI escrevem `ok`, `ja_registrada` no dedup e `ignorada_intervalo`. O helper também escreve `ja_registrada` no reuso da porta. `app/api/views_core.py:522`, `:674`, `:808`, `app/api/views.py:536`, `:683`, `:814`, `app/ponto/services/resposta_batida.py:22` | V2 distingue os resultados. O sync usa `resp.ok` e descarta o `status` do JSON. `app/templates/ponto/bater_ponto_v2.html:170`, `app/static/pwa.js:158` |
+| `tipo` e `timestamp` | No `ok`, tipo passado à porta e hora da batida criada. No dedup, tipo usado na busca e hora da existente. No reuso, ambos vêm do objeto retornado. Na colisão, ambos descrevem a oposta encontrada ou são nulos. `app/api/views_core.py:517`, `:524`, `:645`, `:676`, `:810`, `app/api/views.py:538`, `:685`, `:816`, `app/ponto/services/resposta_batida.py:24` | V2 lê ambos só no `ok`. O sync ignora ambos na resposta. Na fila, `tipo` é o do toque e `timestamp` é a hora localmente corrigida usada para ordenar. O POST manda `timestamp_dispositivo`, que é o ISO cru do aparelho. `app/templates/ponto/bater_ponto_v2.html:171`, `app/static/pwa.js:109`, `:137`, `:144`, `:147`, `:158` |
+| `mensagem` | Core/UI escrevem texto de criação, dedup e colisão. O helper escreve o de reuso. Em erro JSON, o middleware também pode copiar `erro` ou outra chave textual para `mensagem`. `app/api/views_core.py:527`, `:679`, `:813`, `app/api/views.py:541`, `:688`, `:819`, `app/ponto/services/resposta_batida.py:27`, `app/core/middleware.py:19`, `:27`, `:40` | V2 usa o campo só na colisão e o insere como texto. O sync ignora o campo. `app/templates/ponto/bater_ponto_v2.html:165`, `:177`, `app/static/pwa.js:158`, `:169` |
+| `erro` | Core/UI escrevem colaborador ausente (`404`), situação recusada (`403`) e tipo inválido (`400`). `app/api/views_core.py:378`, `:397`, `:413`, `app/api/views.py:392`, `:411`, `:427` | V2 usa no toast para HTTP não exitoso. O sync usa no console no `400`. `app/templates/ponto/bater_ponto_v2.html:369`, `:371`, `app/static/pwa.js:166`, `:169` |
+
+**Offline.** Sem rede ou quando o POST lança exceção, a v2 enfileira o tipo do toque e mostra **“salva no celular”** com o `HH:MM` do navegador, lido depois de enfileirar. Na reconexão, o PWA usa o mesmo `/api/ponto/bater/`. O endpoint antigo `batida-offline/` devolve `410`. Qualquer `2xx` cujo JSON seja lido remove a pendência, inclusive `ignorada_intervalo`, sem mostrar o resultado. Um `400` com o corpo previsto também remove a pendência, com registro só no console. Resposta `2xx` com JSON ilegível ou falha de rede deixa a pendência para nova tentativa. A divergência do sync já tem item próprio no backlog. `app/templates/ponto/bater_ponto_v2.html:373`, `:386`, `app/static/pwa.js:153`, `:158`, `:166`, `:178`, `:320`, `app/ponto/urls.py:13`, `app/ponto/views.py:438`, `app/docs/BACKLOG.md:2453`
+
+**APK.** O servidor lê a batida nativa pelo mesmo contrato de entrada e identifica o canal pelo `device_id`. Quais campos da resposta o APK lê, como trata colisão e erro e se converte o horário [nao verificado]. `app/api/views_core.py:451`, `:649`, `app/ponto/registro_batida.py:53`, `app/docs/BACKLOG.md:2455`
+
+## 30/11 01:06 · sessao 00876b539743 · E4B-SCA-25-COBRANCA-INDEVIDA · sonda · origem=Code
+
+**Empresas 2, 3 e 4.** Na ordem da seção 5 de `r.md`: empresa, união dos dois predicados, por marco, por absolvição de turno e veredito literal `cobranca_indevida`. Valores do envelope fornecido. `bin/sonda_leitura.sh:235–241`
+
+```text
+2 42 34 8 30
+3 15 11 4 5
+4 1 1 0 0
+```
+
+**Chamado 36424.** Linha literal do envelope, na ordem da seção 5 de `r.md`. `bin/sonda_leitura.sh:235–241`
+
+```text
+36424 246 2 2 2 1 136215 3 1 0 0 0 1
+```
+
+- Empresa `2`, status `em_analise` (`2`), módulo `turno_aberto` (`2`), na fila (`1`). `app/chamados/catalogo/motor.py:19–20` · `app/chamados/catalogo/furo_modulos.py:15–16` · `app/chamados/services/painel.py:188–190`
+- Célula `136215`, veredito `cobranca_indevida` (`3`), via `cartorio` (`1`), protesto `COBRANCA_SEM_FURO` presente (`1`). `app/escala/models.py:1622–1624,1764–1772,1782–1786`
+- `marcos_acesos` indeterminado (`0`, `None`), `0` marcos pendentes e `0` perguntas do chamado com `celula_absolveu` no dia do fato. `app/ponto/services/lastro.py:138–150,153–181` · `app/chamados/models.py:2787`
+
+**Matriz da seção 6.** A foto confirma a linha **«Literal 36424»**. A linha histórica efetivamente percorrida está **[nao verificado]**. Se houve consumo do evento com os valores dessa foto, o ramo de absolvição de turno teria parado na guarda de `VEREDITOS_ACUSAM`, que inclui `cobranca_indevida`. O fechador por marco seleciona apenas `batida_ausente`. `app/chamados/reconciliador.py:1118–1124,1148–1152` · `app/escala/models.py:1780–1781` · `app/ponto/services/lastro.py:388–396`
+
+A contagem de `celula_absolveu` foi `0`. Esse carimbo pertence à pergunta, e o chamado só fecha quando sua transição é gravada. O cartório tem um ramo que tenta `reconciliar()` quando `COBRANCA_SEM_FURO` sai no julgamento. A execução desse ramo para o `36424` e o resultado das guardas estão **[nao verificado]**. `app/chamados/reconciliador.py:696–699` · `app/chamados/models.py:661–675,702–712` · `app/ponto/services/cartorio.py:1618–1629`
+
+O trecho fornecido contém quatro linhas completas, sem mensagem de erro. Os zeros da empresa `4` aparecem literalmente como `0 0`. Conferi a decodificação em memória. A reexecução em produção e o código de saída do envelope estão **[nao verificado]**. `bin/sonda_leitura.sh:216–218,235–250`
 
 ## 30/11 01:04 · sessao 656a1bdb6017 · TELA-DIZ-TIPO-DO-TOQUE · construtor · origem=Code
 
@@ -677,196 +770,4 @@ Hash e base Git, suíte Django completa e impacto em produção **[nao verificad
 
 A ocorrência do contraexemplo na pista3, a primeira inteira desta entrega com recibo e tempo no `RELATO` e o `APROVA-DIFF` final ficam [nao verificado].
 
-## 30/11 00:26 · sessao 5650e4ba4a32 · TELA-DIZ-O-QUE-O-SERVIDOR-DISSE · censo · origem=Code
-
-# Dossiê TELA-DIZ-O-QUE-O-SERVIDOR-DISSE
-
-**A v2 da cópia já lê o `status` do JSON.** O `r.ok` chama `v2RespostaDoServidor`, e só `d.status === 'ok'` acende a confirmação de êxito. A linha 327 citada na queixa hoje contém um aviso de câmera. O sincronizador PWA ainda baixa a pendência sem distinguir os três resultados. O hash `b81fa076e21ae096b04f196469acd031fc2e5c04` como HEAD está [não verificado]. [bater_ponto_v2.html:327](/home/ronald/codex_ws/b81fa076e21ae096b04f196469acd031fc2e5c04/app/templates/ponto/bater_ponto_v2.html:327), [bater_ponto_v2.html:365](/home/ronald/codex_ws/b81fa076e21ae096b04f196469acd031fc2e5c04/app/templates/ponto/bater_ponto_v2.html:365), [bater_ponto_v2.html:168](/home/ronald/codex_ws/b81fa076e21ae096b04f196469acd031fc2e5c04/app/templates/ponto/bater_ponto_v2.html:168), [pwa.js:158](/home/ronald/codex_ws/b81fa076e21ae096b04f196469acd031fc2e5c04/app/static/pwa.js:158)
-
-## 1. Mapa das telas e da fila
-
-| Caminho | Casca e comportamento na cópia |
-|---|---|
-| **V2, `/ponto/bater-v2/`** | A rota renderiza a v2, que estende `base.html` diretamente. O clique em `Confirmar` faz POST em `/api/ponto/bater/`. O overlay distingue os três estados e a resposta inconclusiva, com retorno ao dashboard em 3 s. Em `ok`, “Entrada registrada” ou “Saída registrada” segue o tipo do toque. O servidor pode corrigir esse tipo. [ponto/urls.py:12](/home/ronald/codex_ws/b81fa076e21ae096b04f196469acd031fc2e5c04/app/ponto/urls.py:12), `app/ponto/views.py:375`, `app/templates/ponto/bater_ponto_v2.html:1`, `:109`, `:150`, `:158`, `:168`, `:348`, `:360`, `app/api/views_core.py:555` |
-| **Clássica ativa, `/ponto/bater/`** | A rota escolhe `triagem/apto.html` ou uma tela de triagem. A raiz é `base.html`. `apto.html` e a confirmação de turno fazem POST de formulário para a própria rota. Criação normalmente renderiza “Entrada registrada” ou “Saída registrada” com hora e retorno ao início. Dedup, reuso e colisão devolvem JSON como resposta da navegação, sem tradução em mensagem da tela. A primeira entrada com turno aberto pode renderizar a confirmação antes da gravação. `app/ponto/urls.py:11`, `app/ponto/views.py:244`, `:335`, `:365`, `app/templates/ponto/triagem/base_triagem.html:1`, `app/templates/ponto/triagem/apto.html:4`, `:86`, `:235`, `app/templates/ponto/triagem/turno_confirmar.html:8`, `app/ponto/services/triagem_batida.py:668`, `:717`, `:725`, `:757` |
-| **Template legado `bater_ponto.html`** | Estende `base.html`. Seu JS faria POST para a própria rota, seguiria redirect e escreveria qualquer 2xx como texto no documento, inclusive os JSON de dedup/reuso e colisão. Para rede ou HTTP não-2xx, tenta salvar na fila. A rota inspecionada hoje seleciona a triagem ou a v2, sem selecionar esse template. `app/templates/ponto/bater_ponto.html:1`, `:11`, `:237`, `:533`, `:543`, `:597`, `app/ponto/views.py:244`, `:375` |
-| **Captura offline** | V2 e `apto.html` mostram “Batida registrada localmente” após salvar no IndexedDB. A v2 também tenta salvar quando o envio lança exceção. `apto.html` agenda retorno ao início em 3 s quando a captura começou offline. A mensagem é sobre persistência local. `app/templates/ponto/bater_ponto_v2.html:122`, `:369`, `:382`, `app/templates/ponto/triagem/apto.html:108`, `:235`, `:282`, `:292`, `app/static/pwa.js:107` |
-| **PWA-sync, nas duas cascas** | Ambas carregam `pwa.js`. O sincronizador roda em página online com meta de colaborador, na carga, na reconexão ou ao receber mensagem do SW. Faz POST por pendência. Para `ok`, `ja_registrada`, `ignorada_intervalo` e qualquer outro JSON legível em 2xx, remove o item sem mensagem individual. O indicador, onde montado, mostra conexão e contagem da fila. As bases têm CSS para ele. Os dashboards de colaborador inspecionados montam o elemento. `app/templates/base.html:16`, `:20`, `:66`, `app/templates/base_app.html:16`, `:20`, `:60`, `app/static/pwa.js:16`, `:126`, `:153`, `:184`, `:320`, `:328`, `app/templates/core/dashboard_colaborador.html:17`, `app/templates/core/dashboard_colaborador_v2.html:17` |
-| **Service worker** | O handler de `fetch` retorna para qualquer método diferente de GET. No evento `sync-batidas`, delega a uma página aberta. Sem página, notifica que há batidas pendentes e pede abrir o app. Nenhum desses ramos mostra o resultado de uma batida. `app/static/sw.js:33`, `:112`, `:119`, `:122` |
-
-**Alcance de `base_app.html`.** O seletor geral entrega `base_tpl`, mas as telas de batida acima estendem `base.html` literal. Na v2, a segunda casca é exercitada pelo teste que substitui o conteúdo de `base.html` em memória. O APK nativo está fora do censo de interface. A cópia identifica esse canal por `device_id`, e o texto exibido pelo APK para cada resultado está [não verificado]. `app/core/context_processors.py:194`, `app/templates/ponto/bater_ponto_v2.html:1`, `app/templates/ponto/triagem/base_triagem.html:1`, `app/ponto/tests/test_camera_alternativa_previa.py:38`, `:144`, `app/ponto/registro_batida.py:53`, `app/docs/BACKLOG.md:2449`
-
-## 2. Censo de escritores e leitores
-
-O vocabulário explícito completo de `body.status` em `POST /api/ponto/bater/` tem **três valores, em quatro caminhos 200**. A configuração Caddy da cópia encaminha `/api/ponto/*` ao core. A URL também existe no URLconf da UI. `Caddyfile:8`, `app/config/urls_core.py:6`, `app/api/urls_core.py:14`, `app/config/urls.py:37`, `app/api/urls.py:67`
-
-| `body.status` | API core | API UI | POST web na própria rota |
-|---|---|---|---|
-| `ok` | Criação. `app/api/views_core.py:808` | Criação. `app/api/views.py:814` | Criação escreve `context.sucesso` e renderiza HTML. `app/ponto/services/triagem_batida.py:757`, `app/ponto/views.py:375` |
-| `ja_registrada` | Dedup pré-porta ou reuso. `app/api/views_core.py:522`, `:686` | Dedup pré-porta ou reuso. `app/api/views.py:536`, `:695` | Dedup pré-porta ou reuso. `app/ponto/services/triagem_batida.py:668`, `:725` |
-| `ignorada_intervalo` | A porta retornou `None` por colisão. `app/api/views_core.py:660`, `:674` | Mesmo caminho. `app/api/views.py:669`, `:683` | Mesmo caminho. `app/ponto/services/triagem_batida.py:713`, `:718` |
-
-- **Onde mora.** `registrar_batida` é a porta de escrita de `Batida`. Devolve `(batida ou None, conflito ou None)` e sinaliza criação com `criada_neste_toque`. O helper `resposta_se_reutilizada` compartilha o JSON de reuso entre os três chamadores. Os outros ramos escrevem literais nas views e na triagem. O vocabulário não está centralizado em enum ou mapa. `app/ponto/registro_batida.py:118`, `:137`, `:144`, `:162`, `:176`, `app/ponto/services/resposta_batida.py:7`, `:22`, `app/api/views_core.py:522`, `:674`, `:808`, `app/api/views.py:536`, `:683`, `:814`, `app/ponto/services/triagem_batida.py:668`, `:718`
-- **Erros têm outro contrato.** Ambos os kernels retornam `erro` em 400 para tipo inválido, 404 para usuário sem colaborador e 403 com `erro` e `codigo` para situação recusada. A rota offline aposentada devolve 410 com `erro` e `codigo: "gone"`. Outro valor, campo ausente e JSON ilegível são casos defensivos do leitor v2. `app/api/views_core.py:378`, `:397`, `:413`, `app/api/views.py:392`, `:411`, `:427`, `app/ponto/views.py:438`, `app/templates/ponto/bater_ponto_v2.html:168`
-- **Leitores.** Há **um leitor web de `body.status`** no censo estático, a v2. Ela lê `erro` para não-2xx. O PWA lê o corpo 2xx para completar o parse e usa `erro` no aviso de console de HTTP 400. Os formulários clássicos deixam a navegação consumir a resposta, e o legado lê `r.text()`. A v2 online não consome `tipo`, `timestamp`, `mensagem`, `sucesso` nem `aviso` do JSON 2xx. `sucesso: true` aparece inclusive na colisão. `aviso` é frase ou string vazia no `ok`. O ramo HTML da própria v2 lê o contexto separado `aviso_do_dia`. `app/templates/ponto/bater_ponto_v2.html:53`, `:168`, `:366`, `app/static/pwa.js:158`, `:166`, `app/templates/ponto/triagem/apto.html:235`, `app/templates/ponto/bater_ponto.html:539`, `app/api/views_core.py:680`, `:807`, `app/api/views.py:689`, `:813`, `app/ponto/services/aviso_da_batida.py:55`
-
-## 3. Leis herdadas
-
-- **Lâmpada, L-061 e UI L2.** A palavra vem do servidor. A v2 traduz o resultado sem reconstruir dedup ou colisão. O rótulo de tipo do sucesso ainda vem do toque, e a cópia registra essa diferença em `TELA-DIZ-TIPO-DO-TOQUE`. [CLAUDE.md:173](/home/ronald/codex_ws/b81fa076e21ae096b04f196469acd031fc2e5c04/CLAUDE.md:173), `app/docs/LEIS.md:95`, `app/docs/LEIS-UI.md:23`, `app/templates/ponto/bater_ponto_v2.html:158`, `:168`, `app/docs/BACKLOG.md:2448`
-- **L-030, batida de chão nunca barrada.** A lei fixa a porta única e veda ao motor fabricar batida. A própria lei registra cumprimento parcial. Os kernels aceitam `ativo` e `afastado`, mantêm 403 para `desligado` e `ferias`, e deixam seguir sem GPS. A porta ainda recusa a colisão automática de tipo oposto. Na v2, a falta de selfie pode parar o clique antes do POST. Esses fatos pertencem ao censo mesmo quando o trabalho é só de apresentação. `app/docs/LEIS.md:78`, `:168`, `app/api/views_core.py:389`, `:422`, `app/api/views.py:403`, `:436`, `app/ponto/registro_batida.py:21`, `:162`, `app/templates/ponto/bater_ponto_v2.html:323`
-- **L-025, Portaria 671 na lei da casa.** A exibição de marcações lê o cru. A apuração usa `batidas_apuraveis`, que exclui retratadas. O dedup pré-porta consulta esse universo. A busca da porta pela chave exata `(colaborador, timestamp)` pode devolver uma retratada. `app/docs/LEIS.md:76`, `app/ponto/turnos.py:2941`, `app/api/views_core.py:514`, `app/ponto/registro_batida.py:140`
-- **BUG 73, L-072.** Smoke de clique do Ronald nas duas cascas para os sítios abrangidos. Chromium e `node_check` são o piso. O BACKLOG também pede expressamente o smoke nas duas cascas para esta obra. `CORTES.md` lista v2, PWA e SW como exceções nominais de classe A. O anexo `backlog.txt:2452` registra reclassificação de raia, enquanto a linha correspondente da cópia ainda diz “opus”. A precedência operacional atual está [não verificado]. [CLAUDE.md:206](/home/ronald/codex_ws/b81fa076e21ae096b04f196469acd031fc2e5c04/CLAUDE.md:206), `app/docs/LEIS.md:99`, `app/docs/CORTES.md:512`, `:514`, `app/docs/BACKLOG.md:2446`
-- **Demais leis de UI que encostam no fluxo.** L5 exige feedback em ação lenta, L7 rege texto de ajuda, L8 veda diálogo nativo, e L10 rege ícones. A v2 desabilita o botão durante a tentativa, usa overlay próprio e SVG na resposta online. O banner offline contém emoji. `app/docs/LEIS-UI.md:56`, `:77`, `:87`, `:120`, `app/templates/ponto/bater_ponto_v2.html:124`, `:158`, `:163`, `:345`
-
-## 4. Contrato de entrada
-
-- **Fonte e unidade.** Uma tentativa de marcação `E` ou `S` de um colaborador, por POST imediato ou por item do IndexedDB reenviado. Para a lâmpada online, a entrada é o corpo da resposta desse POST. Para o estado local, a entrada é a conclusão da transação no IndexedDB. `app/api/views_core.py:374`, `:406`, `app/templates/ponto/bater_ponto_v2.html:168`, `:360`, `app/static/pwa.js:107`, `:138`
-- **Universo e escala do código.** Dois emissores web para a API, v2 e PWA-sync, mais a porta web de formulário. No servidor, dedup da API em ±5 min do instante efetivo, dedup da porta em ±60 s e colisão de oposto em ±60 s ou ±300 s conforme escala e marcos, ressalvado o casamento com marco próprio. O sync envia `timestamp_dispositivo`, aceito pelo servidor até 48 h no passado. Fora da janela vale a hora de chegada. Volume, proporção por status/casca e quantas pendências foram baixadas em produção [não verificado]. `app/templates/ponto/bater_ponto_v2.html:360`, `app/static/pwa.js:147`, `:153`, `app/ponto/views.py:365`, `app/api/views_core.py:514`, `app/ponto/registro_batida.py:21`, `:94`, `:130`, `app/api/hora_do_aparelho.py:63`, `:135`
-- **Exclusões.** O aval anexado cobre a tradução do resultado na v2 online. O sync tem item separado no BACKLOG. APK nativo, anexação de foto, regularização, anuência e apuração ficam fora desse contrato de apresentação. Entram no mapa as rotas clássicas porque também recebem tentativas E/S. `app/docs/BACKLOG.md:2446`, `:2447`, `:2449`, `app/api/views_core.py:821`, `app/ponto/views.py:351`, `:365`, `app/ponto/turnos.py:2941`
-
-## 5. Matriz de transições em casos RED
-
-Cada célula descreve o que o caso deve observar na cópia. Na v2, cada 2xx abaixo exige **um POST, zero gravações na fila e um overlay com retorno agendado em 3 s**. A coluna online `base_app.html` corresponde à renderização por substituição feita pelo selo. Nas colunas offline, a resposta só entra **depois da reconexão**. Antes dela, o caso exige gravação local e zero POST. `app/templates/ponto/bater_ponto_v2.html:150`, `:353`, `:382`, `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:135`, `app/ponto/tests/test_camera_alternativa_previa.py:144`, `app/static/pwa.js:126`
-
-| Entrada do caso | `base.html` online, v2 | `base_app.html` online, v2 no selo | `base.html` offline → sync | `base_app.html` offline → sync |
-|---|---|---|---|---|
-| 200 `ok` | Exigir “Sua batida foi registrada com êxito”. | Exigir a mesma confirmação. | Exigir baixa da pendência, sem mensagem individual. | Exigir a mesma baixa silenciosa. |
-| 200 `ja_registrada` | Exigir “Essa batida já estava registrada”, sem êxito. | Exigir o mesmo aviso. | Exigir baixa da pendência, sem mensagem individual. | Exigir a mesma baixa silenciosa. |
-| 200 `ignorada_intervalo` | Exigir “Não registramos esta batida. Você bateu há pouco.”, sem êxito. | Exigir o mesmo aviso. | Exigir baixa da pendência, sem aviso de colisão. | Exigir a mesma baixa silenciosa. |
-| 200 JSON com status desconhecido ou ausente | Exigir “Não foi possível confirmar. Confira no seu espelho.” para cada corpo. | Exigir o mesmo texto para cada corpo. | Exigir baixa para cada JSON legível, sem mensagem individual. | Exigir a mesma baixa para cada corpo. |
-| 200 JSON ilegível | Exigir o texto inconclusivo e zero fila. | Exigir o mesmo texto e zero fila. | Exigir pendência preservada e aviso de retry no console. | Exigir a mesma retenção e aviso. |
-| HTTP 400 com `erro` | Exigir toast com `erro`, botão reabilitado e zero fila. | Exigir o mesmo toast e zero fila. | Exigir baixa e `erro` só no console. | Exigir a mesma baixa e aviso. |
-| HTTP não-2xx diferente de 400 | Exigir toast com `erro` ou fallback com HTTP, e zero fila. | Exigir o mesmo toast e zero fila. | Exigir pendência preservada. | Exigir a mesma retenção. |
-| Falha de rede, sem resposta | Exigir uma inclusão na fila e confirmação local, se o IndexedDB gravar. | Exigir o mesmo resultado local. | Exigir que a tentativa de sync preserve o item. | Exigir a mesma retenção. |
-| Redirect seguido de HTML 200 | Exigir navegação para `r.url` antes de ler status ou enfileirar. | Exigir a mesma navegação. | Exigir pendência preservada quando o parse do HTML falhar. | Exigir a mesma retenção. |
-
-Âncoras dos casos da matriz em `app/templates/ponto/bater_ponto_v2.html:158`, `:168`, `:364`, `:367`, `:371`, `:384` e `app/static/pwa.js:153`, `:158`, `:166`, `:178`. Na clássica ativa, o caso de criação exige confirmação HTML. Dedup/reuso e colisão exigem o JSON correspondente na navegação. A captura já offline exige confirmação local, seguida dos mesmos casos de sync da coluna `base.html`. `app/templates/ponto/triagem/apto.html:4`, `:235`, `:282`, `app/ponto/services/triagem_batida.py:668`, `:717`, `:725`, `:757`
-
-O selo existente descreve **12 casos 2xx**, seis corpos em cada casca. Ele mede `innerText`, conta POST e enfileiramento e verifica `position: fixed`. Chama `v2Confirmar()` diretamente, intercepta o timer e não verifica a navegação efetiva nem `inset:0`. Execuções da suíte, mutantes, matriz offline e clique humano nas duas cascas [não verificado]. `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:51`, `:67`, `:92`, `:136`, `:140`, `:145`, `app/templates/ponto/bater_ponto_v2.html:153`
-
-## 6. Arquivos × obras em voo
-
-Rodei `git worktree list`, `git rev-parse HEAD` e `git branch -avv --no-abbrev` na raiz da cópia. O Git retornou `fatal: not a git repository (or any of the parent directories): .git`. Portanto, worktrees, commits à frente de `main` e sobreposição atual de arquivos [não verificado]. [nao verificado]
-
-Os sítios identificados para o cruzamento são a v2 e seu selo, o helper de renderização nas cascas, as duas bases, a triagem e o template legado, `pwa.js`, `sw.js`, os dois kernels e a porta com seu helper de resposta. A cópia registra sobreposição temática com `UI-CAMERA-ALTERNATIVA`, `PWA-SYNC-NAO-DIZ-STATUS` e `TELA-DIZ-TIPO-DO-TOQUE`. O relato de 15/11 registra zero arquivos em comum com F1 e R3 naquela revisão. Isso documenta o cruzamento daquela data. `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:32`, `app/ponto/tests/test_camera_alternativa_previa.py:144`, `app/docs/BACKLOG.md:2194`, `:2447`, `:2448`, `app/docs/RELATO.md:3699`
-
-## 7. Perguntas de lei
-
-**0 para o aval original da v2 online.** Os três resultados, o fallback e o comportamento das duas cascas no selo estão definidos. A tradução já está na cópia. A contagem zero diz respeito à lei de apresentação. O cruzamento atual de worktrees permanece [não verificado]. `CLAUDE.md:469`, `app/docs/BACKLOG.md:2446`, `app/templates/ponto/bater_ponto_v2.html:168`, `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:140`
-
-1. **Fila offline, se aberta a obra separada.** Ao receber `ignorada_intervalo`, onde e por quanto tempo o colaborador deve ver o desfecho, inclusive se já saiu da tela de ponto? A baixa silenciosa existe. A regra de apresentação depois da reconexão está [não verificado]. `app/static/pwa.js:158`, `:184`, `app/docs/BACKLOG.md:2447`
-2. **Clássica, se incluída em novo aval.** O POST de formulário deve dar o mesmo feedback da v2 para dedup, reuso e colisão? Hoje devolve JSON diretamente nesses caminhos. Aval de inclusão [não verificado]. `app/ponto/views.py:365`, `app/ponto/services/triagem_batida.py:668`, `:717`, `:725`
-3. **HTTP 400 da fila, se incluído em novo aval.** Qual desfecho deve ficar visível e qual registro deve restar após a rejeição definitiva? A cópia baixa o item e escreve só no console. O BACKLOG registra a borda em item próprio, sem decisão verificada aqui. `app/static/pwa.js:166`, `app/docs/BACKLOG.md:2597`
-
-## 30/11 00:21 · sessao c5b1244c816e · PISTA3-NA-ESTEIRA · construtor · origem=Code
-
-A c7 preserva o último bloco único do pedido recebido com **rc SSH `0`** quando as releituras retornam `255` sem bloco novo. Um bloco novo da segunda espera substitui o primeiro. A coleta faz até três leituras, para em `71` e entrega a prova bruta ao certificador, que decide o verde do pouso. [bin/suite.sh:482](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:482) [bin/suite.sh:495](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:495) [bin/suite.sh:514](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:514) [bin/suite.sh:552](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:552) [nao verificado]
-
-### RED na c6
-
-Antes da cura, o selo confirmou três esperas e `rc=71` antes de buscar o log ou chamar o certificador. O verificador do RED saiu `0` após conferir esse motivo. [bin/tests/test_suite_pouso_na_pista.sh:291](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:291) [bin/tests/test_suite_pouso_na_pista.sh:585](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:585)
-
-```text
-RED base_c6_recibo_antes_da_queda: queda nas releituras apagou o primeiro recibo (esperado 0, veio 71)
-```
-
-Os três mutantes reprovaram pelo motivo esperado.
-
-- **Sobrescrever a prova com a leitura vazia** reproduziu o mesmo RED, com `71` em vez de `0`. [bin/tests/test_suite_pouso_na_pista.sh:653](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:653)
-- **Reaproveitar um bloco recebido com SSH `1`** levou o bloco ao juiz e à VM, com `7` em vez do `71` exigido. [bin/tests/test_suite_pouso_na_pista.sh:656](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:656)
-- **Reter o primeiro bloco diante de uma segunda leitura bem-sucedida** fez o selo acusar que o segundo recibo não substituiu o primeiro. [bin/tests/test_suite_pouso_na_pista.sh:658](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:658)
-
-### Selos
-
-| Selo | Resultado |
-|---|---|
-| [test_suite_pouso_na_pista.sh](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:625) | `0` integral |
-| [test_suite_rota_pista.sh](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_rota_pista.sh:142) | Sintaxe `0`. Execução com guarda `3` antes de criar `.gitignore`. Integral [nao verificado]. |
-| [test_pista_certifica.sh](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_pista_certifica.sh:122) | `0` integral |
-| [test_suite_sh.sh](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_sh.sh:139) | `0` integral |
-| [test_suite_motivo.sh](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_motivo.sh:193) | Sintaxe `0`. Execução com guarda `3` antes de `git init`. Recorte sem fixtures Git `0`. Integral [nao verificado]. |
-
-**Quem escreve:** `bin/suite.sh` grava o bloco isolado em `espera.job` e registra o rc SSH associado. [bin/suite.sh:493](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:493) [bin/suite.sh:499](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:499)
-
-**Quem lê:** a suite lê o bloco para orientar a coleta e exibir o recibo. `bin/pista_certifica.sh` recebe o arquivo, faz sua cópia e julga a prova. [bin/suite.sh:503](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:503) [bin/suite.sh:550](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:550) [bin/pista_certifica.sh:29](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/pista_certifica.sh:29) [bin/pista_certifica.sh:53](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/pista_certifica.sh:53)
-
-LEI-AKITA: origem=saída de `espera` (`bin/suite.sh:484`), testemunha=`caso_recibo_antes_da_queda` (`bin/tests/test_suite_pouso_na_pista.sh:291`), RED=`71` na c6 e no mutante de sobrescrita (`bin/tests/test_suite_pouso_na_pista.sh:587`, `:653`), quem-mais-le=suite e certificador (`bin/suite.sh:503`, `bin/pista_certifica.sh:29`), juizes novos=0 (`bin/suite.sh:552`), padrao=n/a (instrumento).
-
-## 30/11 00:19 · sessao 76a202d2e68b · RAMO2-HERANCA-VAO · construtor · origem=Code
-
-## Caso pela regra
-
-**O motor está certo nas 8 horas.** A fixture tem um vínculo 12×36 ativo desde 21/10/2026, sem fim e sem âncora, com marcos 03h–11h. O primeiro par abre a jornada no dia 20. O segundo começa cinco horas após a saída anterior e herda o dia 20 pela regra da cauda de até seis horas. O dia 21 abre outra competência, sob o mesmo vínculo. [Fixture](ponto/tests/test_ramo2_heranca_vao.py:53) · [L-085](docs/LEIS.md:117) · [Regra da cauda](ponto/motor_calculo_v2.py:2628) · [Janela](ponto/janelas.py:21)
-
-| Batidas | Dia pela regra e pelo motor | Dia no espelho c11 |
-|---|---|---|
-| 20/11, 18h–22h | 20/11, 240 min | 20/11, 240 min |
-| 21/11, 03h–11h | 20/11, 480 min | 21/11, 480 min |
-
-O motor grava o dia depois de resolver a herança. Na c11, o espelho consultava o mapa da virada e, sem chave nessa fixture, usava a data civil no resumo e a geometria da batida para o card. [Escrita do motor](ponto/motor_calculo_v2.py:2677) · [Leitura civil de `_dia_de`](ponto/services/dia_pago.py:126) · [Asserções do RED](ponto/tests/test_ramo2_heranca_vao.py:441)
-
-## RED, cura e mutante
-
-O RED foi executado antes da cura. Saída abreviada do `unittest`, com esperado à esquerda e observado à direita. [Teste](ponto/tests/test_ramo2_heranca_vao.py:434)
-
-```text
-11/2026: minutos 720 != 240.0, turnos 2 != 1
-12/2026: minutos   0 != 480.0, turnos 0 != 1
-cards:   {20: ['18:00', '03:00'], 21: []}
-      != {20: ['18:00'], 21: ['03:00']}
-Ran 1 test
-FAILED (failures=2)
-```
-
-A cura lê `dia_da_jornada[id(p)]` nos três pontos: recorte de `somar_periodos`, contagem de turnos e dia do card. O PDF passa o resultado inteiro à mesma soma. O mutante restaurou em memória as três leituras da c11. Voltaram as duas falhas acima e falhou também o selo estrutural que exige a leitura do mapa na soma. **Zero `except` adicionados ou removidos.** [Soma](ponto/services/espelho.py:84) · [Contagem](ponto/services/espelho.py:446) · [Cards](ponto/services/espelho.py:468) · [PDF](relatorios/pdf_espelho.py:507) · [Selo](ponto/tests/test_espelho_tela_le_o_juiz_do_dia.py:233)
-
-## Quem escreve e quem lê
-
-| Campo ou leitor | Escritor, leitura e efeito |
-|---|---|
-| `dia_da_jornada` | O motor decide por período e publica. O fechamento mescla as fatias. `particionar_ft` pode reatribuir uma FT na promoção por feriado. O espelho lê o mapa publicado e, na fixture, põe os **720 min e 2 turnos em novembro**. `motor_calculo_v2.py:2677`, `:1169`, `:3174` · `services/fechamento.py:478` · `calculador/regras.py:449` · `services/espelho.py:446` |
-| `dias_do_corte` / `dia_do_corte_da_virada` | O motor escreve por instante e o fechamento lê o mapa interno e publica por `id(p)`. O único leitor de produção do campo publicado é `particionar_ft`, para julgar feriado da FT na troca de vínculo. O teste da herança também o lê. O campo tem leitor e foi mantido. `motor_calculo_v2.py:2584`, `:2624` · `services/fechamento.py:188`, `:454`, `:486` · `calculador/regras.py:411`, `:433` · `tests/test_ramo2_heranca_vao.py:266` |
-| `periodos`, `periodos_ft`, resumo e cards | O motor preenche as listas e o fechamento concatena. `somar_periodos` lê ambas e soma as rubricas do motor. `montar_dias` escreve os totais, contadores e cards, lidos pela tela, app e PDF. `motor_calculo_v2.py:2709` · `services/fechamento.py:461` · `services/espelho.py:80`, `:452`, `:459`, `:471`, `:766` · `templates/ponto/espelho.html:39`, `:194` · `api/views.py:1430` · `relatorios/pdf_espelho.py:603`, `:970` |
-| Leitores de `_dia_de` | A lavratura e a dobra agrupam pelo mapa recebido. O calculador lê o mesmo campo na partição e na projeção das FTs. A porta do export já lia o mapa. Na fixture, a porta aceitou 12 h no dia 20 e dezembro vazio, e acusou a linha simulada com 4 h. `services/dia_pago.py:151`, `:198`, `:250`, `:262`, `:276` · `calculador/regras.py:414`, `:450` · `calculador/alimentacao.py:362`, `:376`, `:387` · `folha/porta_export.py:106`, `:122` |
-| PDF, cartão e TXT | Os cards do PDF vêm do espelho. A soma do PDF usa a janela já apurada pelo seu motor. O contador de turnos do PDF consulta a geometria, portanto a igualdade com o contador da tela depende da janela e dos períodos. Em competência, cartão e TXT leem as rubricas do fechamento, e `folha_manda` aplica os totais gravados ao espelho e ao cartão. Paridade dos valores gravados em produção **[nao verificado]**. `relatorios/pdf_espelho.py:422`, `:456`, `:507`, `:607`, `:630` · `relatorios/cartao_pela_celula.py:90`, `:325` · `folha/export.py:836` · `services/espelho.py:1315` |
-
-As chamadas diretas de `_dia_de` em testes estão em `ponto/tests/test_o116_lavratura_le_o_dia_do_motor.py:63`, `:65`, `:74`, `:81` e `ponto/tests/test_feriado_sem_limite_do_suprimido.py:478`.
-
-## Execução na cópia
-
-- **`Ran 81 tests … OK`** no ensaio sem banco, com dublês de Django, ORM e ReportLab. Inclui os **25 testes da herança** e os **4 selos estruturais do espelho**. O teste que renderiza template ficou fora do ensaio. `ponto/tests/test_ramo2_heranca_vao.py:36` · `ponto/tests/test_espelho_tela_le_o_juiz_do_dia.py:134` · `ponto/tests/test_contract_espelho_sem_emoji.py:306`
-- O `rg` encontrou **154 módulos** em `ponto/tests` e `core/tests`. A suíte Django parou em `ModuleNotFoundError: No module named 'django.core'`. A catraca de turno já falhava na c11 ao reconhecer a atribuição em tupla da herança. Registrei a retirada da derivação civil de `somar_periodos` nessa catraca. Suíte Django completa e certificação pelo Code e opus **[nao verificado]**. `manage.py:11` · `core/medida_turno_do_par.py:325` · `ponto/motor_calculo_v2.py:2613` · `core/tests/test_medida_turno_do_par.py:111`
-- Ruff **0.17.4** na cópia inteira: `All checks passed!`. Versão pinada **0.16.4 [nao verificado]**. `ruff.toml:1` · `requirements.txt:34`
-
-LEI-AKITA: origem=`ponto/motor_calculo_v2.py:2677`, testemunha=`ponto/services/espelho.py:84,446,468`, RED=`ponto/tests/test_ramo2_heranca_vao.py:434`, quem-mais-le=`relatorios/pdf_espelho.py:507`, `folha/porta_export.py:108` e `ponto/services/dia_pago.py:198`, juizes novos=0, padrao=fonte unica (`docs/GLOSSARIO.md:11`)
-
-## 30/11 00:07 · sessao 82428e5c1366 · E4C-F8 · construtor · origem=Code
-
-Corrigi a avaliação do flip para exigir `agora` e repassar o mesmo instante UTC da borda às duas fontes da fila, ao juiz de encerramento e às duas simulações. O selo reproduziu o vermelho da c5 em `avaliar_fila:269` e passou com a cura. A matriz de integração ficou bloqueada no import do Django. `app/ponto/services/flip_auto.py:248,265,282,300,301` · `app/escala/tests/test_selo_grade_pede_o_instante.py:157` · `app/chamados/tests/test_e4c_f8_matriz.py:5`
-
-### Leituras de relógio encontradas
-
-- Na c5, quatro leituras condicionais em `flip_auto.py`: `pares_mesmo_tipo` em `:35`, `fila_flip_recusas` em `:129`, `fila_flip` em `:151` e `avaliar_fila` em `:269`. As quatro foram removidas e `agora` ficou obrigatório. `app/ponto/services/flip_auto.py:31,116,144,248`
-- O pareador também alcançava `date.today()` ao pedir à ata o cálculo completo do intervalo. Essa chamada era alcançável pela classificação dos pares, pelo encerramento e pela grade por turno. Por isso editei `turnos.py` e `juiz_batida.py` fora de `services/`: o pareador pede os papéis e as bordas, e o cálculo completo continua disponível aos leitores de intervalo. `app/ponto/services/flip_auto.py:104` · `app/ponto/turnos.py:1633,1952,2112,3193` · `app/escala/utils.py:1952` · `app/ponto/juiz_batida.py:129,153,274,278`
-- As leituras condicionais de `dia_encerrado_motivo` e dos builders legados ficam fora do caminho do flip. Esse caminho fornece `agora` ao primeiro e `ref` aos builders. `app/ponto/turnos.py:2091,2111` · `app/escala/utils.py:708,1000,1037,2143,2391`
-
-### Quem escreve e quem lê `agora`
-
-| Sítio | Origem e consumo |
-|---|---|
-| View e comando de flip | A view lê `timezone.now()` na chamada. O comando lê uma vez e usa o valor para derivar a data civil da competência e chamar `avaliar_fila`. `app/ponto/views.py:3510` · `app/ponto/management/commands/flip_automatico.py:24,29,33` |
-| Tripwire | O comando lê o relógio na borda e entrega o instante a `pares_mesmo_tipo`. `app/ponto/management/commands/tripwire_tipo_batida.py:43` |
-| Avaliação e fila | `avaliar_fila` repassa o instante à fila, ao encerramento e às duas simulações. `fila_flip` o encaminha a pares e recusas, que derivam o corte com `agora - dias`. A grade deriva a data civil do mesmo valor. `app/ponto/services/flip_auto.py:34,126,146,148,265,282,300,301` · `app/ponto/services/simular_dia.py:7` · `app/escala/utils.py:2386,2391` |
-
-O significado é o mesmo em todos os repasses: instante UTC do ato. Os testes que chamavam os leitores diretamente passaram a fornecer esse instante, inclusive os três sítios em `chamados/tests` editados para acompanhar a assinatura obrigatória. `app/config/settings/base.py:96` · `app/ponto/tests/test_flip_fila.py:9` · `app/ponto/tests/test_flip_auto_pergunta_ao_juiz.py:76,100` · `app/chamados/tests/test_e4c_f8_sem_banco.py:92` · `app/chamados/tests/test_e4c_f8_matriz.py:84` · `app/chamados/tests/test_a27_recusa_com_dono.py:86`
-
-### Vereditos e RED
-
-- **Selo da grade: 10/10 passaram** no executor sem Django, com os corpos do selo e as assinaturas reais extraídas por AST. O caso apontado no anexo falhou na c5 pelo mesmo `avaliar_fila:269`. `app/escala/tests/test_selo_grade_pede_o_instante.py:157,201,207`
-- **25/25 passaram sem banco**: F8 5/5, incluindo view, tripwire, corte da fila, competência e procedência. Resolver dia/LU3 11/11. M1/C21 7/7. Testes novos 2/2. `app/chamados/tests/test_e4c_f8_sem_banco.py:20` · `app/chamados/tests/test_e3_degrau_dono_e_porta.py:676,809` · `app/chamados/tests/test_e3_r3_c6_sem_banco.py:279,323` · `app/ponto/tests/test_flip_auto_relogio.py:15`
-- **Integração [nao verificado]**: matriz F8 de flip e Resolver dia, fila, competência, encerramento e segunda fonte A27 pararam no import do Django. A checagem adicional de âncoras apontou uma divergência já presente na c5: o registro do comando aponta `:64`, e a ocorrência está em `:65`. `app/chamados/tests/test_e4c_f8_matriz.py:5,68,110,122` · `app/ponto/tests/test_flip_fila.py:3` · `app/ponto/tests/test_flip_por_competencia.py:13` · `app/ponto/tests/test_flip_auto_pergunta_ao_juiz.py:21` · `app/chamados/tests/test_a27_recusa_com_dono.py:5` · `app/core/tests/test_medida_turno_do_par.py:297` · `app/ponto/management/commands/flip_automatico.py:65`
-- **RED-CERTO**: o teste de assinatura falhou nos quatro leitores na c5. Cada mutante que restaurou `agora=None` e a leitura condicional morreu por aceitar a omissão. O teste do pareador falhou porque o cadastro de intervalo foi consultado uma vez. Remover `com_intervalo=False` da chamada ou apagar o retorno antecipado reproduziu a mesma falha. O teste F8 da fila também derrubou três releituras: sobrescrever `agora` na avaliação e trocar o repasse por `timezone.now()` em cada uma das duas fontes. `app/ponto/tests/test_flip_auto_relogio.py:16,22,50` · `app/ponto/turnos.py:1633` · `app/ponto/juiz_batida.py:274` · `app/chamados/tests/test_e4c_f8_sem_banco.py:48,68`
-
-LEI-AKITA: origem=app/ponto/views.py:3510 + app/ponto/management/commands/flip_automatico.py:24 + app/ponto/management/commands/tripwire_tipo_batida.py:43, testemunha=app/ponto/services/flip_auto.py:265,282,300,301, RED=app/ponto/tests/test_flip_auto_relogio.py:16,22, quem-mais-le=app/ponto/services/flip_auto.py:34,126 + app/ponto/turnos.py:2138 + app/escala/utils.py:2386, juizes novos=0 (app/ponto/juiz_batida.py:153), padrao=Clock Injection (app/docs/GLOSSARIO.md:20)
-
-_9406 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9410 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
