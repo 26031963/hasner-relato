@@ -305,7 +305,8 @@ PARADA E AUTONOMIA (31/10; funde PAREI-DE-LEI-NAO-DEVOLVE-TURNO, PAREI-SO-LEI, A
      PRE-APROVADO-AMPLIA (corte Ronald 31/10 23:1x), sempre com linha `PRE-APROVADO <item>: o que, obra, log` no RELATO: (a)
      cancelar job na fila ou rodando de VOLTA SUPERADA da mesma obra; (b) topo do RELATO: linha respondida ou superada desce
      com `RESPONDIDA por <aval/hora>`, e nunca duas linhas da mesma obra dizendo coisas opostas; (c) ordem das vagas: fila 1
-     (contrato 20 e itens do placar L-099), depois negocio, depois instrumento, teto 2 construtores conferido ANTES de abrir;
+     (contrato 20 e itens do placar L-099), depois negocio, depois instrumento, teto = vagas_codex do wrapper (medido, ver CODEX item 1) conferido ANTES de abrir;
+     esse e o teto das VAGAS Codex construtoras; o de OPUS construtores e outro e nao muda com ele (o "Teto:" no fim do CODEX item 1);
      (d) agente esperando job proprio so para se o job estiver destacado (trava/setsid) E uma obra de fila 1 precisar da vaga;
      (e) sobra de opus final: "trava o contrato 20 ou item do placar L-099?" sim -> fila 1, nao -> ESMERIL-V2. CONTINUA com
      aval: lei, todo `!`, dinheiro e a liberacao de B3 (DESENHO/ERRO-BOBO nao e escrita pela propria obra).
@@ -408,13 +409,15 @@ CODEX (PISTA, 31/10; funde GPT6-CODEX-SO-LEITURA, CODE-CHAMA-CODEX, CODEX-PADRAO
      Code (o wrapper nao remove a wt) e SO pelo comando da `.recusa`, `flock -n <wt> git -C <vivo> worktree remove --force <wt>`
      (lease da wt presa por outra chamada = recusa), EXCETO rc 3 motivo=LEASE_PERDIDA (titular da lease sem prova de vida):
      nada se usa e a wt NAO se remove, outra chamada pode estar nela. O wrapper guarda ate N Codex construtores por repositorio, N = `vagas_codex` do blob
-     `bin/codex_vagas.conf` de `refs/heads/main` (universo das vagas 1..3; o codigo RECUSA vagas_codex acima do teto `bin/codex_admissao.py::TETO_ANTES_DA_MEDIDA` (3 pelo corte CODEX-3-JA-E-4-DEPOIS-2611; era 2 pelo WRAPPER-N-VAGAS-ENTRA-V2), na abertura e no CONFERE; 4 = obra N4, universo 1..N; o ambiente nao conta). LEASE (M-LEASE): a vaga k e o flock do kernel em
+     `bin/codex_vagas.conf` de `refs/heads/main` (universo das vagas derivado de `bin/codex_admissao.py::TETO_CONSTRUTORES`, o teto medido; o codigo RECUSA vagas_codex acima do teto na abertura e no CONFERE; o ambiente nao conta). LEASE (M-LEASE): a vaga k e o flock do kernel em
      `logs/vagas/vaga.k` (inodes registrados UMA vez pelo Code no ato do pouso, com trilha -- aval WRAPPER-N-VAGAS-ENTRA-V2; o wrapper nunca os cria), segurado pelo
      titular `bin/codex_admissao.py` e passado so ao executor (codex e descendentes) por pass_fds; `vaga.k.json` e projecao,
      PID/boot sao diagnostico; `logs/construtor.vaga` legado e a gemea da k=1. Admissao pela meta-trava `logs/vagas/meta.lock`
      (prazo `meta_timeout_s`, nunca espera vaga); sem vaga = 75 SEM_VAGA; toda saida termina com
-     `CODEX_RESULTADO rc=<rc> motivo=<MOTIVO>`; com outra vaga viva so entra quem passa o PORTAO lido na abertura (load5 < nproc-2, fora de 06:00-07:30, media do
-     dia do ldavg-5 <= 7, /health/ do saas_core 200 em 5 s); UMA chamada por wt (o titular segura tambem flock no diretorio da wt; presa = 2 MESMA_WT); arquivo em comum entre wts diferentes e conduta do Code (RAIAS item 1) e o merge acusa no pouso (L-107); trilha
+     `CODEX_RESULTADO rc=<rc> motivo=<MOTIVO>`; com outra vaga viva so entra quem passa o PORTAO lido na abertura, que mede SO a saude do cliente (aval N4-CONTRATO-V2, item 3: carga da VM
+     e media do dia sairam): fora de 06:00-07:30 e /health/ do saas_core 200 em 5 s pelo `bin/codex_health.sh` com latencia ate o p95 da serie
+     do proprio /health/ no `app/logs/access-core.log*` (a sonda fora da serie); o Codex roda preso nos vCPU de TESTE (`TESTE_CPUSET` de
+     `bin/recursos.sh`, fonte unica, o ambiente nao conta); UMA chamada por wt (o titular segura tambem flock no diretorio da wt; presa = 2 MESMA_WT); arquivo em comum entre wts diferentes e conduta do Code (RAIAS item 1) e o merge acusa no pouso (L-107); trilha
      `logs/codex/vagas.log`, leitor `bin/codex_vagas_estado.py`, selo `bin/tests/test_codex_n_vagas.sh`; o opus
      final (PROPORCIONAL, PRINCIPIO) e o teto MODO-PADRAO-POS-RESET sao CONDUTA: o wrapper nao os guarda. Teto: 2 opus construtores, um por RAIA sem arquivo em comum (corte ORDEM-VIVA-2811-1355, supera o teto 1);
      verificador sem teto (opus final/verificador abre em paralelo, sem esperar vaga -- aval OPUS-VERIFICA-EM-PARALELO-2711-1223).
