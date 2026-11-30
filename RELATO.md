@@ -11093,6 +11093,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**30/11 00:43:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:19769fbd60 (224 car., na trilha privada)
+
 **30/11 00:36:24 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:c1a4d727a3 (335 car., na trilha privada)
 
 **30/11 00:15:37 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7f3b39d6c0 (452 car., na trilha privada)
@@ -16386,6 +16388,16 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 00:36 colhido RAMO2-HERANCA-VAO c13/r.rc (00:36) rc=2 -- PORTAO novo: /health/ 0,109 s > p95 0,104 s (serie magra, FILA do opus); relanca na proxima espera
 - 00:36 POUSO N-PELA-MEDIDA 4c9321cdc (merge --no-ff 591d4b191 + L-126 1..N) -> bin/deploy.sh --sem-migrate rc 0, 3 cascas, importerror_500=0 (logs/N-PELA-MEDIDA/deploy_4c9321cdc.log). PENDENTE: 1a rajada com 4 vagas medida
 - 00:36 PUXADA PISTA3-NA-ESTEIRA c8 -> vaga (relance). travada por: HERANCA c13 = portao /health/ | B3 c7 = cura na sessao (lista fechada)
+- 00:40 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c22/inteira/suite.rc (00:30) rc=1 -- 18597 testes, 1 ERROR da obra: test_ranking_furos_view.py:39 congela localdate com lambda de aridade 0 e a guarda nova cartorio.py:1030 chama localdate(agora); cura no teste, guarda intacta
+- 00:40 PUXADA FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c23 (construtor) -> vaga. PUXADA RAMO2-HERANCA-VAO c13 -> vaga 4 (2a tentativa; OS6 c23 na vaga 3, HERANCA c13 na 4 = 1a rajada com 4 vagas, load5 5,07, PENDENTE da N4 medido) travada por: B3 c7 = selos c7b em voo (sessao, lista fechada)
+- 00:41 colhido DIA-DA-BATIDA-JUIZ-UNICO F4j/inteira/suite.rc (00:40) rc=1 -- 18678 testes, 1 FAIL: precondicao do test_espelho_app_fonte_e_geometria.py:318 ("o motor ja concorda com a geometria"); efeito pedido x regressao x helper -> F4k
+- 00:41 PUXADA DIA-DA-BATIDA-JUIZ-UNICO F4k (construtor) -> vaga 2. VAGAS 4/4 ocupadas (PISTA3 c8, F4k, OS6 c23, HERANCA c13). travada por: OS6/F4j opus final = inteiras vermelhas | B3 c7 = selos c7b em voo
+- 00:43 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c7/r.rc (00:41) rc=3 -- INVENTARIO: o Codex escreveu bin/tests/test_rc_sem_colher.sh, que nomeia disjuntor.py 7x e codex_pergunta.sh 1x = lista fechada (JUIZ-FECHADA); wt descartada pelo comando da .recusa (rm=0). c6 guardada em raia-acorda-c6 (dad12431f), merge-tree limpo sobre 4c9321cdc (17e3d9875a). DECISAO TECNICA: c7 (selo) e do OPUS construtor, rc_sem_colher.py pode ir ao Codex so sem tocar o selo
+- 00:43 DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c6: opus final (verificador, sem teto) aberto sobre 17e3d9875a. travada por: nada
+- 00:44 colhido E4C-F8 c6/recorte/suite.rc (00:42) rc=0 -- 14237 testes OK, pista3 job 1130001120_381d4995; PUXADA inteira pre-opus E4C-F8 c6 -> pista3 job 1130004332_381d4995. travada por: nada
+- 00:46 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c23/r.rc (00:45) rc=0 -- fixture do ranking congela timezone.now (guarda localdate(agora) intacta), censo 0 outro duble alcanca a obra; commit 01a738f8a na wt
+- 00:46 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c23/r.md.rc (00:45) rc=0 -- sidecar da mesma volta
+- 00:46 PUXADA inteira pre-opus FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c23 -> pista3 job 1130004607_01a738f8. Vaga 3 livre. travada por: nada
 - 09:08 REORDENA raia INSTRUMENTO do Codex (aval 0905, motivo: tamanho e lista fechada pelos 4 dossies rc 0): PISTA3-CHROMIUM-SAI (10-20 linhas, so app/docs) > INVENTARIO-GERADOR (220-380, bin/ fora da lista); CODEX-CUSTO-POR-OBRA e PISTA3-NA-ESTEIRA -> fila do opus 02/12. BACKLOG ORDEM-VIVA-2911-0905 e RAIAS atualizados; a vaga de instrumento abre so depois do pouso da WRAPPER-2. PRONTO do 0905: 4 dossies rc 0, verordem verde.
 - 09:09 colhido DESLIGADO-PORTA-DO-CHAMADO c13/inteira/r.rc (09:06) rc=1: job 1129085344_523a8810 sha 523a8810, Ran 18546, FAILED (failures=1), oom=0 -- unico vermelho chamados.tests.test_contract_status_literal em colaboradores/services/desligamento.py:272 (`_vivas_ancoradas('fechado')` casa o PAT de tupla literal); mypy e chromium VERDES na inteira (o INTERNAL ERROR local era do ambiente). PUXADA DESLIGADO-PORTA-DO-CHAMADO c14 -> vaga 1, Codex construtor em wt nova (logs/DESLIGADO-PORTA-DO-CHAMADO/c14/wt.txt), selo intocado, sem allowlist; a wt 170518 fica com o .mypy_cache de root (erro meu 08:5x) ate o descarte.
 - 09:11 colhido DESLIGADO-PORTA-DO-CHAMADO c14/r.rc (09:09) rc=0 (c14/r.md.rc idem): a literal vira decidir(status_local, 'ENCERRAR').novo_estado (mesma via de encerrar, chamados/models.py:1902); conferido aberto/em_analise/registrado -> fechado; commit 63934a5d6 na wt 090726, 0 except, ruff ok, local status_literal 4 OK + sem_banco 10 OK + ancoras 1 OK. Inteira pre-opus da c14 lancada na pista3 (logs/DESLIGADO-PORTA-DO-CHAMADO/c14/inteira/).
