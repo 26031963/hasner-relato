@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 06:58** · publicado em **30/11/2026 06:58** (UTC-3)
+> Ultima resposta processada: **30/11/2026 13:09** · publicado em **30/11/2026 13:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/11 13:09 · sessao 0862b6c46285 · E4C-F5-82-FALTA · construtor · origem=Code
+
+Registrei `80` em `NUMEROS_REGISTRADOS['derivacoes_de_dia']`. Foi a única linha alterada. `app/core/tests/test_medida_turno_do_par.py:111`
+
+A c1 removeu uma única ocorrência B1, `_d0 = _tz.localtime(ts).date()`, em `_explicar_validada`. A remoção é intencional no recorte da obra. `_d0` era atribuído e nunca lido, e a janela de consulta manteve os limites de meia-noite −6 h e +30 h no helper compartilhado. A c2 manteve essa remoção. `43d0f921c:app/chamados/services/explicador.py:77`, `app/chamados/services/explicador.py:79`, `app/chamados/services/explicador.py:152`
+
+O selo existente falhou com `80 < 81` antes da edição e passou com `80`. O mutante reinsere em memória a atribuição `_d0` imediatamente antes da chamada ao helper. Com ele, o mesmo selo falhou com `81 > 80` (`SUBIU`). `app/chamados/tests/test_e3_c8c_sem_banco.py:151`, `app/core/tests/test_medida_turno_do_par.py:515`, `app/core/tests/test_medida_turno_do_par.py:517`
+
+A checagem mais ampla de critérios ainda falha em `B1`, que registra `78` e mede `77`. Esse registro está fora da edição pedida. `app/core/tests/test_medida_turno_do_par.py:112`, `app/core/tests/test_medida_turno_do_par.py:552`
+
+LEI-AKITA: origem=`43d0f921c:app/chamados/services/explicador.py:77`, testemunha=`app/chamados/tests/test_e3_c8c_sem_banco.py:151`, RED=`app/core/tests/test_medida_turno_do_par.py:517` com registro 81 e `:515` com mutante, quem-mais-le=`app/core/tests/test_medida_turno_do_par.py:550`, juizes novos=0, padrao=juiz unico.
 
 ## 30/11 06:58 · sessao f5c659480793 · E4C-F5-82-FALTA · construtor · origem=Code
 
@@ -660,36 +672,4 @@ Nas sondas em memória, os seis casos novos reproduziram os passos **2, 4, 1, 2,
 
 Os blobs dos três arquivos conferem com o delta anexo. As sondas simularam Git, persistência e intercalação em memória. Identidade do commit via `HEAD`, RCs integrais, logs RED, morte efetiva dos 62 mutantes na suíte e incidência em produção [nao verificado]. As suítes integrais criam arquivos temporários. `bin/tests/test_b3_solta_sozinho.sh:29`, `bin/tests/test_disjuntor.sh:37`
 
-## 30/11 03:20 · sessao d1b4647e5824 · TELA-DIZ-TIPO-DO-TOQUE · verificador · origem=Code
-
-BLOQUEIA 2
-
-1. **A catraca pega os mutantes da ver4, mas ainda deixa passar a mesma derivação por um alias do literal.** Em memória, troquei `rotulo = catalogo[tipo]` por `entrada = 'E'` seguido de `rotulo = 'Entrada' if tipo == entrada else catalogo[tipo]`. Com `E → Chegada`, o reuso devolveu `Entrada já registrada às 18:03`. Os 50 testes da catraca e de C1–C4 passaram com a mutação. O detector exige o literal `E` ou `S` na comparação, e os REDs de reuso com catálogo renomeado exercitam `S` e `X`. `app/ponto/services/resposta_batida.py:22` · `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:116–149` · `app/ponto/tests/test_dedup_retratada_c3.py:58–101`
-2. **O botão legado ainda é um segundo juiz do tipo do toque.** A triagem entrega `tipo_sugerido` de `proximo_tipo_de`, mas `/ponto/bater/` escolhe o rótulo e o código enviado pelo botão a partir de `turno_aberto`. Com `E` às 07:02, `S` às 12:01 e toque às 12:30, o turno segue aberto e o juiz devolve `E`. O botão oferece `SAÍDA` e envia `S`. A sonda em memória confirmou que o POST legado pode gravar essa `S`. A escolha é preexistente e está nas linhas do botão tocadas pelo delta. `app/core/juizes.py:217` · `app/ponto/urls.py:11` · `app/ponto/services/triagem_batida.py:198–204,698–712` · `app/templates/ponto/triagem/apto.html:88–103,229–239` · `app/ponto/views.py:367–375` · `app/ponto/registro_batida.py:182–187` · `app/ponto/tests/test_turno_aberto_de_marcos.py:50–60,90–98`
-
-**BLOQUEIA 2 da ver4 — curado na origem.** Nos dois kernels, o dedup antecipado e o reuso da porta convergem em `resposta_batida_existente`. Para a mesma `S` às 18:02 com catálogo `S → Partida`, ambos devolvem `Partida já registrada às 18:02`. Reintroduzi o literal no dedup de cada kernel, um por vez. O RED falhou pela troca de `Partida` por `Saída`, com as duas trajetórias distinguidas pelo asserto de chamada à porta. `app/api/views.py:531–534,662–666` · `app/api/views_core.py:517–520,653–657` · `app/ponto/services/resposta_batida.py:49–75` · `app/ponto/tests/test_dedup_retratada_c3.py:74–86`
-
-### Quem escreve e quem lê
-
-| Campo ou texto | Escritor e leitor |
-|---|---|
-| `rotulos_batida` | `Batida.TIPO_CHOICES` fornece os nomes. `rotulos_batida()` projeta o mapa e aplica o acento de `Saída` fora da colisão. A view publica o mapa no contexto. A v2 lê o mapa no selo de saída, no botão e nos atributos `data-rotulo-*`. O `apto` lê no aviso de saída sem entrada, no cartão de turno, nos botões e nos mesmos atributos. `turno_confirmar` e `turno_regularizar` usam o mapa nos textos e controles. `app/ponto/models.py:12–15` · `app/ponto/services/resposta_batida.py:7–25` · `app/ponto/views.py:268–270` · `app/templates/ponto/bater_ponto_v2.html:83,104–117` · `app/templates/ponto/triagem/apto.html:39–42,56–59,88–103` · `app/templates/ponto/triagem/turno_confirmar.html:6–7,18` · `app/templates/ponto/triagem/turno_regularizar.html:16,25–28` |
-| `ok` e `mensagem` | Os dois kernels publicam `ok`, `tipo` e `timestamp` da batida gravada. O serializador compõe `mensagem` com o catálogo e a hora desse registro. A v2 valida `tipo`, `timestamp` e `mensagem`, usa o tipo para a cor e exibe o texto recebido literalmente. `app/api/views.py:774,783–793` · `app/api/views_core.py:768,777–787` · `app/ponto/services/resposta_batida.py:16–25` · `app/templates/ponto/bater_ponto_v2.html:160–186` |
-| `rotulo_batida` na confirmação HTML | A triagem escreve `sucesso`, `tipo_batida`, `rotulo_batida` e `hora_registro` após a criação. `apto` e v2 leem o rótulo no título e usam `tipo_batida` para a cor. `app/ponto/services/triagem_batida.py:757–761` · `app/templates/ponto/triagem/apto.html:4–17` · `app/templates/ponto/bater_ponto_v2.html:43–53` |
-| `ja_registrada` e `mensagem` | O serializador escreve o payload nos dois caminhos da API e no reuso da porta pelo POST legado. O dedup antecipado do POST legado escreve só `status` e `id`. A v2 online exibe `mensagem` como aviso. O formulário legado faz POST por navegação e recebe o JSON diretamente. `app/ponto/services/resposta_batida.py:49–75` · `app/ponto/services/triagem_batida.py:664–668,723–725` · `app/templates/ponto/bater_ponto_v2.html:182–184` · `app/templates/ponto/triagem/apto.html:229–236` · `app/ponto/views.py:374–375` |
-| `ignorada_intervalo` e `mensagem` | A porta fornece o retrato da oposta. Nas APIs, `resposta_se_colidiu` escreve o status e o aviso com o tipo e a hora desse retrato, e a v2 mostra a frase. No POST legado, a triagem reconsulta a oposta e escreve um aviso genérico. `app/ponto/registro_batida.py:116–119,168–175` · `app/ponto/services/resposta_batida.py:28–46` · `app/api/views.py:662–663` · `app/api/views_core.py:653–654` · `app/templates/ponto/bater_ponto_v2.html:182–184` · `app/ponto/services/triagem_batida.py:700,713–722` |
-| Rótulo offline e replay | A v2 e o `apto` compõem «salva no celular» com o rótulo do toque lido do mapa no HTML. `pwa.js` enfileira o código e os horários, envia o POST e, em 2xx com JSON legível, baixa pelo `id` local sem consumir `status`, `mensagem` ou `rotulo_batida`. O service worker delega o replay à página. `app/templates/ponto/bater_ponto_v2.html:381–402` · `app/templates/ponto/triagem/apto.html:283–288` · `app/static/pwa.js:107–122,137–180` · `app/static/sw.js:112–129` |
-
-### Classes de reprovação
-
-- **Escritor e relógio.** As três cascas gravam pela porta `registrar_batida`. As quatro verificações estáticas da porta passaram em memória. O delta da API formata o `timestamp` gravado para o ISO e para a mensagem. As leituras de relógio da triagem e do feedback offline são preexistentes. `app/core/portas.py:103–105` · `app/ponto/registro_batida.py:176–187` · `app/ponto/tests/test_chokepoint_batida_gate.py:42–74` · `app/api/views.py:774,783–789` · `app/api/views_core.py:768,777–783` · `app/ponto/services/triagem_batida.py:129,626–627,761`
-- **Selo e RED.** A catraca acusa os casos diretos da ver4. Desligar `in`/`not in` e `match` fez quatro subcasos falharem com `AssertionError not raised`. Restaurar a mensagem fixa em `ok` derrubou um subcaso por kernel. Suprimir `rotulo_batida` derrubou o da triagem. A catraca percorre Python e deixa os templates e o JS fora da varredura. `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:134–149,173–229` · `app/ponto/tests/test_dedup_retratada_c3.py:88–101`
-- **Semântica, `except` e fallback.** `tipo` identifica a batida referenciada pelo `id`, inclusive a oposta em `ignorada_intervalo`. `sucesso=True` já é compartilhado entre criação, reuso e colisão, então a v2 distingue o desfecho pelo `status`. O delta não acrescenta `except` em produção. Acrescenta a exigência de `mensagem` em `ok`. Se faltar, a v2 usa o aviso de não confirmação. O serializador explicita código fora do catálogo. A indexação direta da triagem depende de o código gravado estar no catálogo, e o POST só encaminha `E` ou `S` para criação. `app/ponto/services/resposta_batida.py:16–25,36–45,66–75` · `app/api/views.py:783–793` · `app/ponto/views.py:264–270,367–375` · `app/ponto/services/triagem_batida.py:759–761` · `app/templates/ponto/bater_ponto_v2.html:169–186`
-
-### FILA
-
-- **Replay e nativos.** `ignorada_intervalo` ainda sai da fila offline sem aviso visível. A hora exibida ao salvar no celular é lida após o enfileiramento e pode divergir da hora capturada para a fila. O backlog identifica o APK como leitor do endpoint. O texto exibido no Android e no iOS é [nao verificado]. `app/static/pwa.js:107–122,153–175` · `app/templates/ponto/bater_ponto_v2.html:383–399` · `app/templates/ponto/triagem/apto.html:283–288` · `app/docs/BACKLOG.md:2453–2455`
-- **Retrato da recusa legada.** Se a oposta for retratada entre a decisão da porta e a reconsulta, o POST legado pode devolver `id` e `tipo` nulos. A API conserva o retrato devolvido pela porta. `app/ponto/services/triagem_batida.py:700,713–722` · `app/ponto/services/resposta_batida.py:28–46` · `app/ponto/tests/test_dedup_retratada_c2.py:252–261,339–352`
-- **Alcance da verificação.** Rodei os 50 testes em memória com `SimpleTestCase` substituído por `unittest.TestCase`. O teste de tela usa Chromium e cria diretório temporário. Execução Chromium, suíte Django integrada, ancestralidade Git e incidência em produção [nao verificado]. `app/ponto/tests/test_dedup_retratada_c2.py:59–62,132–167` · `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:165–181`
-
-_9486 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9487 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
