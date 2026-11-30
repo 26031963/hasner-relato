@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 30/11/2026 09:54:07.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (159.3 MB). Acoes na janela: **1479**.
+**Medido em 30/11/2026 10:01:37.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (159.3 MB). Acoes na janela: **1477**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -1487,5 +1487,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 22:01:59 | Bash | Prepara diff da OS6 c19 | `cd /home/ronald/saas-hasner; O=FIM-DE-SEMANA-JA-OS-6-DO-RETRATO; W=/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-105023; H=$(git -C $W rev-parse HEAD); MB=$(git merge-base main $H); echo $H $MB; D=logs/$O/c19/ver1; mkdir -p $D; git diff $MB..$H > $D/diff.patch; git diff 0e23e0f57..$H > $D/delta.patch; wc -c $D/*.patch; ls logs/$O/c16/ver1/r.md logs/$O/c17/r.md logs/$O/c19/r.md` |
 | 22:01:53 | Bash | Último verificador da OS6 | `cd /home/ronald/saas-hasner; O=FIM-DE-SEMANA-JA-OS-6-DO-RETRATO; find logs/$O -name lanca.sh -path '*ver*' \| xargs ls -t \| head -2; f=$(find logs/$O -name lanca.sh -path '*ver*' \| xargs ls -t \| head -1); cat $f \| cut -c1-700; cat $(dirname $f)/q.md \| head -20 \| cut -c1-300; cat logs/PROXIMO.md 2>/dev/null \| head -2; ls logs/$O/*.md 2>/dev/null` |
 | 22:01:48 | Bash | Estado da OS6 | `cd /home/ronald/saas-hasner; O=FIM-DE-SEMANA-JA-OS-6-DO-RETRATO; ls -t logs/$O \| head -8; ls logs/$O/c18 logs/$O/c19 2>/dev/null; cat logs/$O/c18/ver*/lanca.sh 2>/dev/null \| tail -3 \| cut -c1-400; W=/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-105023; git -C $W log --oneline -4 \| cut -c1-100; git -C $W status --porcelain \| head -3` |
-| 22:01:33 | Bash | Lança verificador Codex ver2 da PISTA3 | `cd /home/ronald/saas-hasner; O=PISTA3-NA-ESTEIRA; W=/home/ronald/wt-codex-pista3-na-esteira-211100; H=731c0fc5587e039254d1c7dab87c4d8f44702ff5; D=logs/$O/c2/ver2; mkdir -p $D; git -C $W diff b81fa076e..$H > $D/diff.patch; wc -c $D/diff.patch cat > $D/q.md <<'EOF' OBRA PISTA3-NA-ESTEIRA, VERIFICADOR volta ver2 sobre 731c0fc55 (c2), base b81fa076e. Anexos: aval PISTA3-POUSO-NO-CODEX-2911-2112, laudo ...` |
-| 22:01:21 | Bash | Commit da PISTA3 c2 na wt | `S=/tmp/claude-1001/-home-ronald-saas-hasner/c68ef5fd-0ed1-4737-bd15-71fbd19b34f8/scratchpad; cat > $S/msg_pista3_c2.txt <<'EOF' PISTA3-NA-ESTEIRA c2: a rota do pouso aceita so recibo e log do job pedido (um predicado de identidade para verde e vermelho) e um predicado unico de copia limpa para rota e VM Cura dos BLOQUEIA 1, 2, 4 e 6 do verificador c1/ver1 (logs/PISTA3-NA-ESTEIRA/c1/ver1/r.md): a r ...` |
