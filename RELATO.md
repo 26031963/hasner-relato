@@ -11094,6 +11094,10 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 23:34:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4be45ae326 (887 car., na trilha privada)
+
+**29/11 23:30:10 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:2e0083a53b (4428 car., na trilha privada)
+
 **29/11 23:03:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b34ed60592 (653 car., na trilha privada)
 
 **29/11 23:01:52 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:bdd91f9e1f (119 car., na trilha privada)
