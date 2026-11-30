@@ -1,7 +1,159 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 13:20** · publicado em **30/11/2026 13:24** (UTC-3)
+> Ultima resposta processada: **30/11/2026 13:31** · publicado em **30/11/2026 13:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/11 13:31 · sessao 8d73a1723e45 · RESOLVER-PASSA-NA-FRENTE · leitura · origem=Code
+
+## 1. JÁ FAZ
+
+**“Resolver dia” hoje fica na grade do calendário e no drawer de diagnóstico.** O juiz oferece o menu para dia passado, anterior à competência corrente, sem pergunta viva e com status `falta`, `irregular`, `aberto` ou `sem_certidao`. A grade também exige `regularizar_batida`. O juiz decide a oferta do **menu inteiro**. Dentro dele, aparecem **Trabalhou no horário da escala**, **Não trabalhou (falta)**, **Justificado** com os tipos vigentes exceto `falta`, e **Cobrar este dia**, que chama outra view para emitir a cobrança pelo cartório. O POST `veredito_celula_view` aceita dia ou lote e confere permissão, data e veredito. A oferta calculada para o dia e o motivo do DP ficam fora dessa validação. (`app/colaboradores/services/calendario.py:94`, `app/colaboradores/services/calendario.py:117`, `app/templates/colaboradores/partials/_drawer_diagnostico.html:35`, `app/templates/colaboradores/partials/_calendario_grade.html:138`, `app/colaboradores/views.py:2028`, `app/templates/ponto/partials/_veredito_dia.html:17`, `app/ponto/views.py:3521`, `app/chamados/services/cobrar_dia.py:39`)
+
+**A cascata comum tem três limites.** O despachante tenta encerrar as perguntas de fato vivas **do dia inteiro**, grava `admin_decidiu` e o ato `silencio`, tenta reconciliar os chamados pelos gates e lavra o veredito humano quando há célula. A nota vai para o chamado que efetivamente reconciliou. A API do app monta seu histórico a partir das perguntas ainda vivas pelo C6, de modo que essa trilha persistida ainda não entrega o histórico com **“resolvido pelo DP: \<motivo\>”**. Na folha, o veredito humano pode tirar a retenção desse dia, mas a elegibilidade continua sendo de `classificar_export` e do portão do TXT. (`app/ponto/services/veredito_celula.py:136`, `app/ponto/services/veredito_celula.py:176`, `app/ponto/services/veredito_celula.py:348`, `app/chamados/services/pergunta_no_app.py:45`, `app/api/views.py:2539`, `app/folha/export.py:1086`, `app/folha/export.py:1409`, `app/folha/porta_export.py:873`)
+
+| Situação | Porta existente e onde a cascata chega |
+|---|---|
+| **F1 · Entrada atrasada / saída antecipada** | `lancar_ausencia` → `criar_ausencia` aceita minutos nos tipos parciais. `atraso` e `saida_antecipada` são tipos sem abono. Para abono, o efeito vem do tipo aprovado e da cobertura. A parcial paga com período abate só a ponta coberta. A 8069 recebe a soma residual de atraso e saída antecipada. A célula é rejulgada e a ausência que muda insumo vence a projeção. **Para aí como ato integrado**. O menu tem **sem porta** para combinar ponta, período e abono integral/parcial com fecho seletivo de pergunta/chamado. (`app/ponto/views.py:2576`, `app/ponto/catalogo/ausencias.py:86`, `app/ponto/services/ausencia.py:338`, `app/ponto/services/credito_parcial.py:15`, `app/ponto/motor_calculo_v2.py:1264`, `app/ponto/signals.py:148`, `app/ponto/services/ausencia.py:154`, `app/folha/export.py:463`) |
+| **F1 · Atestado** | `criar_ausencia`, `anexar_documento` e `decidir` já existem. Sem anexo no fluxo normal que exige documento, nasce `aguardando_documento`. Anexar passa a `aguardando_decisao`. O escape `ATESTADO` já cria ausência pelo fluxo da pergunta. O chamado próprio da ausência fica aberto enquanto ela espera e a decisão aciona o fecho pelo fato. O aprovado entra na cobertura e na projeção. **Para na integração com o menu**. `Justificado` pede criação já aprovada, sem enviar documento ou ID de registro existente. Vincular documento já existente pelo menu: **sem porta**. (`app/ponto/services/ausencia.py:832`, `app/ponto/services/ausencia.py:926`, `app/ponto/services/ausencia.py:1005`, `app/ponto/services/ausencia.py:1057`, `app/chamados/services/materializacao.py:1170`, `app/chamados/services/materializacao.py:1190`, `app/ponto/services/veredito_celula.py:336`) |
+| **F1 · Declaração de comparecimento** | Mesmas portas de ausência, com `declaracao` abonável e parcial. `decidir` também recebe o período. A cobertura parcial com período deixa o restante exigível. O chamado próprio acompanha a decisão e a folha usa o abono e o desconto residual. `declaracao` está fora da seleção 8932. **Para antes de um ato seletivo no menu**, que só envia o tipo e tenta fechar o fio do dia inteiro. (`app/ponto/catalogo/ausencias.py:96`, `app/ponto/catalogo/ausencias.py:290`, `app/ponto/services/ausencia.py:1057`, `app/chamados/services/materializacao.py:60`, `app/ponto/signals.py:255`, `app/ponto/services/veredito_celula.py:180`, `app/ponto/services/veredito_celula.py:342`) |
+| **F1 · Esquecimento com horário informado** | `validar_pergunta` → `_materializar_uma` julga e planta a marcação pela resposta. Para saída informada em justificativa, há também `aprovar_justificativa_dp` e `materializar_saida_dp`. A marcação recompõe a célula e entra nas rubricas normais. A pergunta aplicada e o destino podem fechar por lastro, e o pai depende de C7. **Fecha o fato quando o plantio passa**. Para em recusa, espera de materialização ou outra pendência. `Trabalhou` usa marcos da escala ou a geometria da pausa, sem campo de horário informado. (`app/chamados/services/validacao.py:711`, `app/chamados/services/validacao.py:820`, `app/chamados/services/materializacao.py:626`, `app/chamados/services/materializacao.py:1348`, `app/chamados/services/materializacao.py:2150`, `app/ponto/services/justificativa.py:179`, `app/ponto/services/justificativa.py:451`, `app/ponto/services/veredito_celula.py:274`) |
+| **F1 · Batida duplicada/indevida** | A grade tem `retratar` → `retratar_batida`, por marcação, com motivo. Preserva a linha, grava a retratação, tira a marca da apuração e dispara rejulgamento, reconciliação e recálculo. O efeito nas rubricas e no export vem dessa reapuração. **Para no rejulgamento do lastro**. A porta não dá quitação geral do fio. Há também `flip_tipo`, que altera o tipo na própria linha com trilha de antes/depois. Para duas marcas já gravadas, proximidade sozinha não é o ato de retratação. Na entrada de uma **nova** marcação, a cópia ainda reaproveita a de mesmo tipo em até 60 s. (`app/templates/colaboradores/partials/_calendario_grade.html:134`, `app/ponto/services/retratar_humano.py:146`, `app/ponto/registro_batida.py:118`, `app/ponto/registro_batida.py:287`, `app/ponto/signals.py:137`, `app/ponto/signals.py:211`, `app/ponto/services/flip_batida.py:37`) |
+| **F1 · Intervalo** | `Trabalhou` pode completar pausas da escala. `validar_pergunta` também trata saída/volta por marco e pode aplicar o par. **Fecha o fato quando a aplicação passa**. Divergência entre hora declarada e a que seria gravada, paridade e K6 podem parar o plantio. A apuração tem rubrica de intrajornada. Entrada e saída batidas com furo **só** da pausa têm a exceção própria de retenção. (`app/ponto/services/veredito_celula.py:47`, `app/ponto/services/veredito_celula.py:274`, `app/chamados/services/validacao.py:663`, `app/chamados/services/materializacao.py:751`, `app/chamados/services/materializacao.py:826`, `app/folha/export.py:462`, `app/folha/export.py:1424`) |
+| **F1 · Falta justificada / injustificada** | `Justificado` e `Faltou` → `criar_ausencia` com tipo escolhido ou `falta`, aprovado, mais a cascata comum. **Fecha célula e chamado no caso simples de falta** coberto pelo teste. Sobreposição, folga lançada ou falta em dia sem jornada podem barrar. O efeito é do catálogo. Ausência que desconta alimenta o bloco de falta do TXT conforme rubrica cadastrada. A que abona alimenta minutos próprios. Existe seletor de dias para 8932, mas `montar_linhas_export` emite os eventos usuais e o bloco de falta, sem chamar esse seletor. A projeção da ausência é invalidada e a elegibilidade é reavaliada. (`app/ponto/services/veredito_celula.py:336`, `app/ponto/tests/test_veredito_celula.py:71`, `app/ponto/precedencia.py:508`, `app/ponto/precedencia.py:536`, `app/folha/export.py:169`, `app/folha/export.py:193`, `app/folha/export.py:835`, `app/ponto/services/fechamento.py:1182`) |
+| **F2 · Troca de folga/jornada** | `trocar_plantao` já edita o par com duas cartas e motivo. Cedente vira folga sem desconto, substituto vira trabalho normal. `editar_dia` rejulga, recalcula e encaminha a cobrança para reavaliação. **Fecha a edição do par**, com rollback se um lado falha. Para na reavaliação do fio e da folha. No menu, **sem porta** para confirmar o par. (`app/ponto/portas/celula.py:677`, `app/ponto/portas/celula.py:688`, `app/ponto/portas/celula.py:714`, `app/ponto/portas/celula.py:404`, `app/templates/ponto/partials/_veredito_dia.html:17`) |
+| **F2 · Escala x jornada praticada** | `executar_vinculo` corrige cadastro e regenera as células. `editar_dia` corrige a previsão de um dia. A nova previsão dispara rejulgamento, recálculo e rejunção. **Para no rejulgamento**. A pergunta e o chamado seguem o próprio lastro e a folha ainda pode reter por `cadastro_zero`. No menu, **sem porta** para corrigir vínculo ou jornada praticada. (`app/colaboradores/services/vinculo.py:170`, `app/colaboradores/services/vinculo.py:323`, `app/ponto/portas/celula.py:579`, `app/ponto/portas/celula.py:404`, `app/folha/export.py:1077`, `app/templates/ponto/partials/_veredito_dia.html:17`) |
+| **F2 · Trabalho em folga/feriado e decisão de HE** | O espelho oferece **Decidir HE deste dia** → `decidir_he`. Em dia sem previsto, as batidas permanecem e o motor publica a pendência da L-097. A decisão vigente libera ou mantém o bloqueio dos minutos, relavra a folha e pode retirar a pendência do portão de HE. As rubricas distinguem HE e folga trabalhada. **Pode fechar a pendência de HE do dia**. Pergunta e chamado ficam fora desse ato. Há uma porta distinta, `feriado_vira_trabalho_view` → `editar_dia`, para mudar a **previsão** de feriado que a célula dizia ser folga. No menu, **sem porta** própria para decidir HE ou trabalho em folga/feriado. (`app/templates/ponto/espelho.html:189`, `app/ponto/motor_calculo_v2.py:1587`, `app/ponto/portas/he.py:195`, `app/ponto/portas/he.py:229`, `app/folha/export.py:453`, `app/folha/porta_export.py:873`, `app/ponto/views.py:3627`, `app/templates/ponto/partials/_veredito_dia.html:17`) |
+
+## 2. ATRAVESSA
+
+Casos de matriz abaixo são **respostas esperadas pela regra da cópia**. Execução dos casos nesta sessão [nao verificado].
+
+| Guarda | Cadastro, batidas, ato e resposta esperada |
+|---|---|
+| **Competência entregue, F6 e `GUARDA_COMPETENCIA` 09** | Empresa com corte 21, dia 31/08, jornada prevista, entrada batida e saída faltante. Com mensal 09 aprovado/exportado, plantar saída manual ou inverter tipo é recusado por F6. Com TXT vigente na 09, validar metade de intervalo encontra K6 pelo **dia do fato** e preserva a pergunta. Editar o DNA ou trocar um plantão encontra a guarda da lavra. Já retratar ou decidir HE pode gravar o ato, mas o recálculo da 09 é barrado para a empresa que entregou. `Faltou`/`Justificado` entram pela criação de ausência, que retirou a recusa por período fechado. Portanto, o POST atual não oferece um veto único para todos esses atos. (`app/ponto/janelas.py:75`, `app/ponto/registro_batida.py:154`, `app/ponto/services/flip_batida.py:37`, `app/chamados/services/materializacao.py:826`, `app/folha/export.py:661`, `app/ponto/portas/celula.py:598`, `app/ponto/services/ausencia.py:364`, `app/ponto/services/fechamento.py:37`, `app/ponto/services/fechamento.py:1688`, `app/ponto/portas/he.py:215`) |
+| **C7 por pergunta** | Jornada com saída e retorno da pausa faltantes. O DP valida e materializa só a saída final. O destino pode reconciliar pelo lastro, mas uma irmã viva, ou uma resposta sem veredito, segura a disputa e pode segurar o pai. A conversa fica fora da seleção direta de `fechar_o_fio_do_dia`. A pausa tem testemunha própria. (`app/chamados/models.py:2038`, `app/chamados/models.py:718`, `app/chamados/juizes.py:1547`, `app/chamados/services/materializacao.py:2150`, `app/ponto/services/veredito_celula.py:178`) |
+| **Escritores** | Escala 08–17, pausa 12–13, batidas E 08:01 e S 12:02. `Trabalhou` pode gravar só as duas faltantes por `registrar_batida`. `flip_tipo` passa a mudança de tipo a `anotar`, e `retratar_batida` grava o carimbo de retratação por essa mesma porta. `lavrar_veredito` escreve veredito/via/hora/status da célula, e `editar_dia` escreve DNA/previsão. `criar_ausencia` cria e `mudar_estado` transiciona ausência. `validar_pergunta` é a porta do ato de validação, `carimbar_identidade` grava o trio da materialização pela porta do carimbo, `DecisaoPergunta.registrar` grava a sequência e `_gravar_estado` grava o estado do chamado. (`app/ponto/tests/test_veredito_celula.py:45`, `app/ponto/services/flip_batida.py:44`, `app/ponto/registro_batida.py:287`, `app/ponto/portas/celula.py:587`, `app/ponto/portas/celula.py:1069`, `app/ponto/services/ausencia.py:262`, `app/ponto/services/ausencia.py:955`, `app/chamados/services/validacao.py:711`, `app/chamados/models.py:213`, `app/chamados/models.py:3569`, `app/chamados/models.py:4386`) |
+| **ABONO** | Previsto 07–19, E 08:00 e S 17:00. Aprovar parcial paga 17–19 zera os 120 min de saída antecipada e mantém os 60 min de atraso na 8069. Os minutos abonados têm campo próprio, separado dos realizados e das horas trabalhadas. (`app/ponto/tests/test_abono_parcial_abate_a_ponta.py:159`, `app/folha/export.py:463`, `app/ponto/services/fechamento.py:1182`, `app/ponto/services/dia_pago.py:509`, `app/ponto/services/dia_pago.py:959`) |
+| **`DecisaoHE`** | Folga com previsto zero e E 06:30/S 12:00. O DP com `autorizar_he` decide o dia, com motivo ao autorizar. `_gravar` persiste estado, minutos da decisão, autor, origem, motivo e trilha. Repetir decisão vigente igual é idempotente. Autorização libera os 330 min do caso. A saída do portão depende da decisão vigente e da configuração da empresa. (`app/ponto/tests/test_he100_dia_sem_previsto.py:55`, `app/ponto/tests/test_he100_dia_sem_previsto.py:83`, `app/ponto/portas/he.py:44`, `app/ponto/portas/he.py:110`, `app/ponto/portas/he.py:175`, `app/ponto/portas/he.py:195`, `app/folha/porta_export.py:696`) |
+| **L-097** | Dia 07–19 com janela de HE e E 06:40/S 19:00. Sem decisão ou com `nao`, apura 720 min. Autorizado, apura 740 min. O veredito `Trabalhou` tem caminho próprio de batidas e célula e não escreve `DecisaoHE`. (`app/ponto/tests/test_janela_he_saida.py:224`, `app/ponto/tests/test_janela_he_saida.py:247`, `app/ponto/services/veredito_celula.py:318`, `app/ponto/services/veredito_celula.py:351`, `app/ponto/portas/he.py:206`) |
+| **B2b** | Pergunta de intervalo de dia entregue, batidas e resposta preservadas, tentativa de carimbar. Com coletor ligado e sem cerca, a porta devolve `RETIDA` antes de escrever. Dia indecidível também pode ser retido. Com cerca ativa, a tentativa vetada desfaz o ato pelo savepoint. O coletor nasce desligado. `fechar_o_fio_do_dia` chama a porta de identidade, mas acrescenta “pergunta fechada” sem conferir seu retorno. (`app/chamados/tests/test_e4c_b2b_f0_espinha.py:298`, `app/chamados/tests/test_e4c_b2b_f0_espinha.py:314`, `app/chamados/tests/test_e4c_b2b_f0_espinha.py:330`, `app/chamados/services/fio.py:1544`, `app/chamados/services/fio.py:1662`, `app/chamados/services/fio.py:1696`, `app/ponto/services/veredito_celula.py:200`) |
+
+## 3. QUANTO SE USA
+
+A sonda usa **30 datas locais incluindo hoje**. A safra de chamados é por `criado_em`. A de perguntas de fato é por `data_evento`, o dia do evento. Assim, a sonda de perguntas mede fatos datados no recorte, não emissões no recorte. O desfecho é uma foto atual de estado e via. Uma linha pode contribuir para mais de uma situação, e **Total de registros** conta cada linha uma vez. A consulta usa a empresa atual do colaborador. (`app/chamados/models.py:56`, `app/chamados/models.py:64`, `app/chamados/models.py:79`, `app/chamados/models.py:2724`, `app/chamados/models.py:2736`, `app/chamados/models.py:2864`, `app/chamados/models.py:3348`, `app/colaboradores/models.py:321`)
+
+| Situação | Mapeamento usado na sonda |
+|---|---|
+| **Atraso, saída antecipada, declaração e falta justificada** | Chamado `ausencia_colab`, subcategoria `atraso`, `saida_antecipada`, `declaracao` ou `abono`. Para abono de atraso/saída, o código do chamado, sozinho, não separa a ponta nem integral/parcial. Pergunta dedicada [nao verificado]. (`app/chamados/models.py:56`, `app/ponto/services/ausencia.py:805`, `app/ponto/catalogo/ausencias.py:86`, `app/ponto/services/ausencia.py:483`) |
+| **Atestado e falta injustificada** | Mesmo emissor, subcategorias `atestado`, `atestado_inss`, `atestado_medico` e `falta`. Na pergunta, respostas estruturadas `ATESTADO` e `FALTA_DIA`, sobre a leitura composta. Isso conta a declaração, e o estado/via informa o desfecho da pergunta. (`app/chamados/models.py:2750`, `app/chamados/models.py:4701`, `app/ponto/services/ausencia.py:815`, `app/ponto/migrations/0057_a4_backfill_pendente.py:30`, `app/chamados/services/materializacao.py:1190`) |
+| **Esquecimento com hora e intervalo** | Chamado de furo ou regularização é indício de esquecimento. Justificativa vinculada `esqueci_entrada`/`esqueci_saida` com `saida_informada` é sinal explícito. Na pergunta, motivos de entrada/saída com resposta de hora são explícitos, e sem hora são indícios. Intervalo usa `intervalo_pendente` no chamado e `intervalo_saida`/`intervalo_volta` na pergunta. (`app/chamados/models.py:81`, `app/ponto/models.py:119`, `app/ponto/models.py:149`, `app/ponto/models.py:176`, `app/api/views.py:1971`, `app/chamados/catalogo/modulos.py:103`, `app/chamados/catalogo/modulos.py:151`, `app/chamados/catalogo/motivos.py:33`, `app/chamados/catalogo/motivos.py:47`, `app/chamados/juizes.py:1887`) |
+| **Duplicada/indevida, troca, trabalho em folga/feriado e HE** | `batida_duplicada`, `batida_errada`, `troca_turno`, `folga_trabalhada` e `hora_extra` são tipos de justificativa que podem aparecer vinculados ao chamado ou em sua subcategoria. São indícios do assunto. Par-relâmpago e cluster também são indícios. Pergunta própria dessas decisões [nao verificado]. O ato de HE tem modelo próprio, fora desta contagem de chamados/perguntas. (`app/ponto/models.py:119`, `app/ponto/models.py:1289`, `app/api/views.py:1984`, `app/ponto/services/justificativa.py:409`, `app/chamados/catalogo/modulos.py:113`, `app/chamados/models.py:4220`) |
+| **Escala x jornada praticada** | Indícios em chamados `regua_suspeita`, `geofence` e `batida_fora_escala_leve`, e em perguntas `colisao_escala` e `batida_fora_escala_grave`. Confirmação da divergência pelo DP [nao verificado]. (`app/chamados/catalogo/modulos.py:133`, `app/chamados/catalogo/modulos.py:164`, `app/chamados/catalogo/motivos.py:36`, `app/chamados/catalogo/motivos.py:41`) |
+
+Uma transação PostgreSQL `READ ONLY` envolve as consultas no schema `juliani`. A tabela imprime apenas empresas, rótulos fixos ou de catálogo e contagens. Conferi a sintaxe em memória. Execução no shell Django e números de produção [nao verificado]. (`app/chamados/tests/cef_c3_sonda.py:16`, `app/chamados/catalogo/motor.py:93`, `app/chamados/models.py:40`, `app/chamados/models.py:2828`)
+
+```python
+from collections import Counter, defaultdict
+from datetime import datetime, time, timedelta
+
+from django.db import connection, transaction
+from django.utils import timezone
+from django_tenants.utils import schema_context
+
+from chamados.catalogo.motor import VIAS_ENCERRAMENTO
+from chamados.juizes import declarou_hora, pergunta_respondida, pergunta_viva
+from chamados.models import ChamadoColaborador as C, DecisaoPergunta as D, PerguntaDisputa as P
+from ponto.models import Justificativa as J
+
+empresas = (2, 3, 4)
+atraso, saida, atestado, declaracao, esqueci, duplicada, intervalo, justificada, falta, troca, escala, folga, he = (
+    'Atraso', 'Saída antecipada', 'Atestado', 'Declaração de comparecimento',
+    'Esquecimento com hora', 'Batida duplicada/indevida', 'Intervalo',
+    'Falta justificada', 'Falta injustificada', 'Troca de folga/jornada',
+    'Escala x jornada praticada', 'Trabalho em folga/feriado', 'Decisão de HE',
+)
+situacoes = (atraso, saida, atestado, declaracao, esqueci, duplicada, i
+
+[truncado em 20000 de 28329 caracteres]
+
+## 30/11 13:25 · sessao 5a03306c7b51 · E4C-F5-82-FALTA · construtor · origem=Code
+
+Removi apenas as duas entradas de `_explicar_validada`. A suite principal passou **35/35**. O C8c completo teve **8 testes OK e 1 erro de importação**, reproduzido também com o arquivo da base carregado em memória. [Registro](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/core/tests/test_medida_turno_do_par.py:162) · [Teste de foto temporal](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/tests/test_e3_c8c_sem_banco.py:137) [nao verificado]
+
+```diff
+--- a/app/core/tests/test_medida_turno_do_par.py
++++ b/app/core/tests/test_medida_turno_do_par.py
+@@ -184 +183,0 @@ REGISTRO
+-                       ('chamados/services/explicador.py::_explicar_validada', 'B1'),
+@@ -276 +274,0 @@ LINHAS_REGISTRADAS
+-                       ('chamados/services/explicador.py::_explicar_validada', 'B1'): [77],
+```
+
+**B2.** O total bruto de B2 não tem catraca registrada no arquivo. A asserção de `CLASSIFICAR` confere `B2_menos_B1`, que ficou idêntico com 113 funções. O recenso mediu B2 **191 → 190** da revisão `43d0f921c` à cópia. Reinserir só `_d0` recuperou B2 = 191 e B1 = 78, confirmando a origem da queda. B2 não exigiu edição. `43d0f921c:app/chamados/services/explicador.py:77` · [Detector B1/B2](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/core/medida_turno_do_par.py:217) · [Totais registrados](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/core/tests/test_medida_turno_do_par.py:111) · [CLASSIFICAR](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/core/tests/test_medida_turno_do_par.py:570)
+
+| Execução | Saída resumida |
+|---|---|
+| `turno red` | `Ran 35 tests`, rc 1. `REGISTRO` falhou com `mudou a identidade: revisar/registrar no MESMO commit`. `LINHAS_REGISTRADAS` falhou com `linhas mudaram: registrar no MESMO commit`. Ambos ainda listavam o sítio removido. `f018a9133:app/core/tests/test_medida_turno_do_par.py:560`, `:567` |
+| `turno green` | `Ran 35 tests`, `OK`, rc 0, incluindo identidade, linhas e `CLASSIFICAR`. [Asserções](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/core/tests/test_medida_turno_do_par.py:548) |
+| `turno mutante` | `Ran 3 tests`, `FAILED (failures=3)`, rc 1. A catraca numérica e o selo C8c acusaram `81 not less than or equal to 80` e `derivacoes_de_dia SUBIU: derivacao nova; ler o juiz do turno`. O selo de linhas acusou `linhas mudaram: registrar no MESMO commit`. A única mutação foi reinserir `_d0 = _tz.localtime(ts).date()` em memória imediatamente antes de `_janela_da_vizinhanca(ts)`. [Sítio](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/services/explicador.py:79) · [Catraca](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/core/tests/test_medida_turno_do_par.py:513) · [Linhas](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/core/tests/test_medida_turno_do_par.py:565) · [Selo C8c](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/tests/test_e3_c8c_sem_banco.py:160) | [nao verificado]
+| `PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v chamados.tests.test_e3_c8c_sem_banco` | `Ran 9 tests`, `FAILED (errors=1)`, rc 1. O selo de turno passou. O teste de foto temporal deu `ImportError: cannot import name 'transaction' from 'django.db'`. O apoio instala um `django.db` em memória sem `transaction`, que o serviço de trava importa. A execução com o arquivo de `f018a9133` em memória deu o mesmo resultado. [Selo](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/tests/test_e3_c8c_sem_banco.py:151) · [Apoio](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/tests/e3_c8b_apoio.py:159) · [Importação](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/services/trava_do_colaborador.py:9) |
+
+Para reproduzir a partir de `app/`, o comando abaixo lê a versão c4 do teste em memória no modo `red` e usa o carregamento sem Django documentado no próprio arquivo. [Comando documentado](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/core/tests/test_medida_turno_do_par.py:28) [nao verificado]
+
+```bash
+turno() {
+  PYTHONDONTWRITEBYTECODE=1 python3 -B - "$1" <<'PY'
+import io
+import sys
+import unittest
+from pathlib import Path
+from subprocess import check_output
+from unittest.mock import patch
+
+mode = sys.argv[1]
+path = Path('core/tests/test_medida_turno_do_par.py').resolve()
+source = (check_output(['git', 'show', 'f018a9133:app/core/tests/test_medida_turno_do_par.py']).decode()
+          if mode == 'red' else path.read_text())
+ns = {'__file__': str(path), '__name__': 'suite_turno'}
+exec(compile(source.replace('from django.test import SimpleTestCase',
+                            'from unittest import TestCase as SimpleTestCase'), str(path), 'exec'), ns)
+case = ns['CatracaTurnoDoParTest']
+runner = unittest.TextTestRunner()
+if mode == 'mutante':
+    from chamados.tests.e4_catracas import FONTES_MUTADAS
+    from chamados.tests.test_e3_c8c_sem_banco import C8cSemBanco
+
+    rel = 'chamados/services/explicador.py'
+    target = Path(rel).resolve()
+    original = target.read_text()
+    anchor = '        inicio_dia, fim_dia = _janela_da_vizinhanca(ts)\n'
+    assert original.count(anchor) == 1
+    mutant = original.replace(anchor, '        _d0 = _tz.localtime(ts).date()\n' + anchor, 1)
+    FONTES_MUTADAS[rel] = mutant
+    real_open = open
+
+    def read(name, *args, **kwargs):
+        if name == str(target):
+            return io.StringIO(mutant)
+        return real_open(name, *args, **kwargs)
+
+    with patch('builtins.open', side_effect=read):
+        result = runner.run(unittest.TestSuite([
+            case('test_CATRACA_numeros_exatos_e_registro_no_mesmo_commit'),
+            case('test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit'),
+            C8cSemBanco('test_selo_turno_sem_derivacao_nova'),
+        ]))
+else:
+    result = runner.run(unittest.defaultTestLoader.loadTestsFromTestCase(case))
+sys.exit(not result.wasSuccessful())
+PY
+}
+turno red
+turno green
+turno mutante
+```
+
+**LEI-AKITA** — origem=`43d0f921c:app/chamados/services/explicador.py:77`, testemunha=`app/chamados/tests/test_e3_c8c_sem_banco.py:151`, RED=`f018a9133:app/core/tests/test_medida_turno_do_par.py:560` e `:567`, quem-mais-lê=`app/core/tests/test_medida_turno_do_par.py:548` e `:564`, juízes novos=0 (diff acima), padrão=n/a (instrumento).
 
 ## 30/11 13:20 · sessao ee29460add72 · TELA-DIZ-TIPO-DO-TOQUE · construtor · origem=Code
 
@@ -643,64 +795,4 @@ BLOQUEIA 2
 - **Caracterização antiga.** `test_bater_turno_aberto_por_dia` inverte a asserção da `E` de dois dias atrás e remove o contador local por dia civil. Há razão válida: o teste antigo exercitava a própria réplica, e o juiz vigente carrega dois dias anteriores e admite turno sem expiração pela escala. O teste novo caracteriza o juiz para o caso sem escala rígida. A caracterização de ponta do noturno expirado continua em outro teste. O legado voltou a exigir o render final `apto.html` e `sucesso=True`, com sucesso injetado pelo dublê. `app/ponto/tests/test_bater_turno_aberto_por_dia.py:15–29` · `app/ponto/turnos.py:2013–2026,2029–2043,2242–2261` · `app/ponto/tests/test_api_me_turno_aberto_nucleo.py:44–66` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:39–45,119–124`
 - **Prova executada.** O desvio da ver7 aos 07:03 no próprio serializador caiu na catraca e na matriz de 25.920 combinações. A rodada em memória teve 53 testes verdes com dublês, mais 8 da catraca em rodada separada. Usei Jinja2 para o fragmento legado porque o ambiente não tinha Django completo. No delta fornecido, as mudanças de produção preservam as chamadas à porta e reutilizam `agora`; não identifiquei novo escritor de `Batida`, leitura de relógio, `except` ou fallback nesses trechos. Suite integrada, admin, Chromium, ancestralidade Git e comportamento em produção [nao verificado]. `app/ponto/tests/test_dedup_retratada_c3.py:52–82` · `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:241–268,316–357` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:10,58–80,101–106` · `app/ponto/tests/test_chokepoint_batida_gate.py:42–81` · `app/ponto/services/triagem_batida.py:129–130,193–205,642–655,703–717` · `app/api/views.py:294–305,645–646` · `app/api/views_core.py:282–293,636–637`
 
-## 30/11 05:10 · sessao 5738a71526ed · TELA-DIZ-TIPO-DO-TOQUE · construtor · origem=Code
-
-Implementei a tipo10 na cópia. A triagem e os dois kernels de `/api/me` agora publicam a entrada devolvida por `turno_aberto_de`. Removi `_turno_aberto_raw` e `primeira_entrada_gravada`. A caracterização por dia passou a consultar o juiz porque sua janela admite um turno vivo iniciado em outra data. `ponto/services/triagem_batida.py:193` · `api/views.py:304` · `api/views_core.py:292` · `ponto/turnos.py:2332` · `ponto/tests/test_bater_turno_aberto_por_dia.py:17`
-
-### RED-CERTO
-
-| Teste | Saída e mutante em memória | [nao verificado]
-|---|---|
-| Catraca estrutural | Na tipo9, acusou 5 ocorrências em cada kernel e 2 no ramo legado. Na tipo10, os três ficaram em zero e o teto de comparação crua continuou em zero. O rastreio da tipo9 devolveu `[]` para os cinco mutantes. A catraca nova acusou o desvio matinal do ver7 com `entrada='E'` e `f'{tipo}' == entrada`, `format(tipo)`, `'%s' % tipo`, `catalogo.get(tipo)` e o ternário com `'Entrada'`. Fazer cada regra do detector devolver `[]` derrubou seu respectivo teste. `ponto/tests/test_contract_no_raw_tipo_judgment.py:242` · `ponto/tests/test_contract_no_raw_tipo_judgment.py:247` · `ponto/tests/test_contract_no_raw_tipo_judgment.py:316` · `ponto/tests/test_contract_no_raw_tipo_judgment.py:335` |
-| Serializador | As **25.920 combinações** passaram na tipo9 e na tipo10. O ver7 derrubou 720 casos do catálogo alternativo. Às 07:03, a saída foi `'Entrada registrada às 07:03' != 'Chegada registrada às 07:03'`. `ponto/tests/test_dedup_retratada_c3.py:52` |
-| Legado com ata | Na tipo9 e ao restaurar `_turno_aberto_raw if _tad(...) else None`, a saída foi `unexpectedly None`, `apto.html != turno_confirmar.html` e `Called 1 times` no ramo de registro. Com a cura, o retrato aponta para a entrada das 23:00 e o POST abre a confirmação sem chamar o ramo. `ponto/tests/test_bater_legado_tipo_sugerido.py:126` |
-| `/api/me` | Na tipo9 e ao restaurar `primeira_entrada_gravada` com a consulta antiga, os dois kernels deram `None != '22:00'`. Com a cura, ambos devolvem `22:00`. `ponto/tests/test_api_me_hora_entrada.py:13` |
-| POST confirmado | A asserção restaurada passou na tipo9 e na tipo10. Forçar o retorno da v2 deu `bater_ponto_v2.html != apto.html`. Retirar `sucesso` do contexto final deu `None is not True`. `ponto/tests/test_bater_legado_tipo_sugerido.py:119` |
-
-A rodada em memória teve **63 testes verdes**, incluindo C1–C4, legado, paridade dos kernels e selos estáticos. Rodei também os três casos da caracterização por dia com dublês. Usei Jinja2 para o fragmento do formulário. Admin e os 12 módulos vizinhos integrados pararam no import por falta de `django.test`, `django.contrib` ou `freezegun`. O verde integrado fica **[nao verificado]**. A certificação cabe ao Code e ao opus verificador. `ponto/tests/test_bater_legado_tipo_sugerido.py:95` · `ponto/tests/test_bater_turno_aberto_por_dia.py:17` · `ponto/tests/test_chokepoint_batida_gate.py:79` · `docs/LEIS.md:147`
-
-### Quem escreve e quem lê
-
-| Campo | Escritor e leitores |
-|---|---|
-| `turno_aberto` | O juiz devolve o `Turno`. A triagem escreve o retrato que a guarda do POST, `apto` e `turno_confirmar` leem. Os dois `/api/me` publicam o booleano. `ponto/turnos.py:2320` · `ponto/services/triagem_batida.py:194` · `ponto/views.py:339` · `templates/ponto/triagem/apto.html:56` · `templates/ponto/triagem/turno_confirmar.html:6` · `api/views.py:352` · `api/views_core.py:340` |
-| `hora_entrada` | Os dois `api_me` escrevem a hora local de `Turno.entrada.timestamp`. Leitor no cliente nativo **[nao verificado]**. `api/views.py:353` · `api/views_core.py:341` |
-| `tipo_sugerido` | A triagem escreve o resultado de `proximo_tipo_de`. A view lê para indexar o catálogo. Legado e v2 leem no botão e no hidden. `/api/me` publica o mesmo juiz como `proxima_batida`. `ponto/turnos.py:2488` · `ponto/services/triagem_batida.py:209` · `ponto/views.py:283` · `templates/ponto/triagem/apto.html:88` · `templates/ponto/bater_ponto_v2.html:104` · `api/views.py:354` · `api/views_core.py:342` |
-| `rotulo_tipo_sugerido` | A view escreve a partir de `rotulos_batida`. O legado lê no botão e no `data-rotulo` usado pelo aviso offline. A v2 lê o mapa diretamente. `ponto/views.py:270` · `ponto/views.py:283` · `templates/ponto/triagem/apto.html:88` · `templates/ponto/triagem/apto.html:280` · `templates/ponto/bater_ponto_v2.html:105` |
-| `rotulo_batida` | O ramo de registro escreve do catálogo usando o tipo devolvido pela porta. `apto` e v2 leem no sucesso HTML. A v2 online lê a `mensagem` serializada pelos kernels. `ponto/services/triagem_batida.py:765` · `templates/ponto/triagem/apto.html:15` · `templates/ponto/bater_ponto_v2.html:51` · `templates/ponto/bater_ponto_v2.html:160` · `api/views.py:787` · `api/views_core.py:781` |
-| Código enviado | Legado e v2 escrevem o hidden a partir da sugestão. A confirmação envia `E` com `confirmar=sim`. A PWA grava o código na fila e o reenvia à API. A view lê o POST e encaminha E/S ao ramo. Os kernels leem `request.data`, validam o código e podem corrigi-lo pelo juiz ao vivo ou pelos marcos no retroativo. `registrar_batida` grava o tipo efetivo. `templates/ponto/triagem/apto.html:88` · `templates/ponto/bater_ponto_v2.html:368` · `templates/ponto/triagem/turno_confirmar.html:11` · `static/pwa.js:107` · `static/pwa.js:143` · `ponto/views.py:292` · `ponto/views.py:369` · `api/views.py:418` · `api/views.py:557` · `api/views_core.py:404` · `api/views_core.py:543` · `ponto/registro_batida.py:182` |
-
-LEI-AKITA: origem=`turno_aberto_de`, `proximo_tipo_de` e `Batida.TIPO_CHOICES` (`ponto/turnos.py:2320`, `ponto/turnos.py:2488`, `ponto/models.py:12`), testemunha=triagem, `/api/me` e serializador (`ponto/services/triagem_batida.py:193`, `api/views.py:304`, `api/views_core.py:292`, `ponto/services/resposta_batida.py:16`), RED=ata 23:00, virada 22:00 e ver7 07:03 (`ponto/tests/test_bater_legado_tipo_sugerido.py:126`, `ponto/tests/test_api_me_hora_entrada.py:13`, `ponto/tests/test_dedup_retratada_c3.py:52`), quem-mais-le=painel e ping geo (`core/views.py:177`, `ponto/views.py:3136`, `api/views.py:2359`, `api/views_core.py:877`), juizes novos=0 (`core/juizes.py:215`), padrao=Single Source of Truth
-
-## 30/11 04:47 · sessao e219d329f92f · TELA-DIZ-TIPO-DO-TOQUE · verificador · origem=Code
-
-BLOQUEIA 2
-
-### BLOQUEIA 1 — O mutante da ver6 caiu, mas o selo ainda deixa passar rótulo fora do catálogo
-
-- **Na cópia, os rótulos dos fluxos ativos de toque vêm do catálogo.** `rotulos_batida()` projeta `Batida.TIPO_CHOICES`. O legado usa essa projeção no botão, no aviso offline e no sucesso HTML. Na v2, o botão e o aviso offline leem a projeção, e o sucesso online mostra `mensagem` da API. Nos dois kernels, criação, dedup, reuso e colisão passam pelo serializador. Tipo desconhecido recebe mensagem genérica com o código. A colisão do legado devolve texto genérico, sem rótulo E/S. `app/ponto/models.py:12–15` · `app/ponto/services/resposta_batida.py:7–25,28–46,49–76` · `app/ponto/views.py:268–283` · `app/ponto/services/triagem_batida.py:713–725,757–761` · `app/templates/ponto/triagem/apto.html:15,85–98,275–280` · `app/templates/ponto/bater_ponto_v2.html:51,83,104–117,160–186,383–399` · `app/api/views.py:531–534,663–666,774–789` · `app/api/views_core.py:517–520,654–657,768–783`
-- **Os REDs novos mordem os casos que exercitam.** Reintroduzi `str(tipo) == entrada` no ramo `ok`. A catraca acusou um sítio e o teste de `E` nova com catálogo `E → Chegada` falhou nos dois kernels. Retirar do detector o tratamento de `str` ou a permissão do `.get()` adjacente à guarda também derrubou os respectivos REDs. `app/ponto/services/resposta_batida.py:16–25` · `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:82–86,134–155,291–319` · `app/ponto/tests/test_dedup_retratada_c3.py:95–110`
-- **A classe segue aberta.** Em memória, troquei `str(tipo)` por `f'{tipo}'` e limitei o desvio à manhã. A catraca marcou zero sítios e os 45 testes C1–C4 passaram. Uma `E` nova às 07:03 com catálogo `E → Chegada` respondeu **“Entrada registrada às 07:03”**. O detector perde a origem dentro da f-string, e o ensaio de batida nova usa 18:03. Há ainda falso positivo: `catalogo.get(tipo)` passa logo após a guarda, mas inserir uma atribuição sem efeito sobre o mapa entre a guarda e a leitura volta a acusar um sítio. `app/ponto/services/resposta_batida.py:16–25` · `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:51–58,134–155,183–191` · `app/ponto/tests/test_dedup_retratada_c1.py:19–27` · `app/ponto/tests/test_dedup_retratada_c3.py:95–110`
-
-### BLOQUEIA 2 — O legado ainda grava entrada com turno vivo sem a confirmação extra
-
-- **A regressão da tipo8 foi corrigida no ramo comum.** O botão usa `proximo_tipo_de`. No POST, uma `E` com `turno_aberto` preenchido e sem `confirmar` guarda GPS e selfie na sessão e retorna antes do registro. Na sonda da `E` de 15 horas com regularização pendente, houve confirmação e zero chamadas à porta. O teste de volta do almoço também caiu ao remover a guarda ou restaurar o predicado da tipo8. `app/core/juizes.py:215–219` · `app/ponto/services/triagem_batida.py:198–219` · `app/templates/ponto/triagem/apto.html:85–98` · `app/ponto/views.py:244–254,298,339–353,369–375` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:79–107`
-- **Há um caminho fora da faixa de 14 horas.** Na sonda em memória, um intermitente tinha `E 23:00` na véspera e `S 07:00 → S 10:00` no dia. A ata deu papel `E` à `S` das 07:00. Para o juiz, `07:00 → 10:00` fechou e a `E` das 23:00 continuou viva. A triagem pareou pelos tipos gravados, ficou sem retrato aberto e publicou `turno_aberto=None`, embora o juiz tivesse devolvido um turno. Às 11:00 a sugestão era `E`. O POST sem `confirmar` passou pela view e pela porta real, com armazenamento em memória, e criou outra `E`. É a derivação paralela que decide se a guarda tem insumo. O RED do almoço usa ata vazia e dubla o ramo de registro. `app/ponto/juiz_batida.py:194–198,230–264` · `app/ponto/turnos.py:1377–1421,1802–1806,2309–2329,2502–2515` · `app/ponto/services/triagem_batida.py:175–206,660–668,698–712` · `app/ponto/views.py:339–353,369–375` · `app/ponto/registro_batida.py:182–187` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:41–44,74–78`
-- **S126 também tem um caminho sem confirmação.** Na mesma sonda de 15 horas, retirar a regularização pendente fez o primeiro `if` criar o chamado, pular o `elif` de confirmação e gravar a `E` para revisão. Esse caminho é anterior ao delta e tem teste que exige a gravação. `app/ponto/services/triagem_batida.py:17–30,205–223,691–710` · `app/ponto/views.py:298–339,369–375` · `app/ponto/tests/test_f7_ramo_quente.py:113–127`
-
-### Quem escreve e quem lê
-
-| Campo | Escritor e leitores |
-|---|---|
-| `tipo_sugerido` | A triagem escreve o retorno de `proximo_tipo_de`. A view lê para indexar o catálogo. O legado lê no hidden e na cor. A v2 lê no selo, hidden, cor e texto do botão. `/api/me` publica o mesmo juiz sob a chave `proxima_batida`. `app/ponto/services/triagem_batida.py:198–204` · `app/ponto/views.py:280–283` · `app/templates/ponto/triagem/apto.html:88–97` · `app/templates/ponto/bater_ponto_v2.html:83,104–117` · `app/api/views.py:308–309,356` · `app/api/views_core.py:296–297,344` |
-| `rotulo_tipo_sugerido` | A view escreve ao indexar `rotulos_batida`. `apto` lê no botão e em `data-rotulo`, que o JS lê no aviso offline. A v2 usa o mapa diretamente. O cartão de `apto` e as telas de confirmação e regularização também leem o mapa. `app/ponto/views.py:268–283` · `app/templates/ponto/triagem/apto.html:39–59,88–97,280` · `app/templates/ponto/bater_ponto_v2.html:83,104–117,386,399` · `app/templates/ponto/triagem/turno_confirmar.html:6–18` · `app/templates/ponto/triagem/turno_regularizar.html:16–28` |
-| `rotulo_batida` | O ramo de registro escreve com o `tipo` do objeto devolvido pela porta. `apto` e v2 leem no título de sucesso HTML. A v2 online lê `mensagem` da API, também calculada com o tipo gravado. `app/ponto/services/triagem_batida.py:723–725,757–761` · `app/templates/ponto/triagem/apto.html:15` · `app/templates/ponto/bater_ponto_v2.html:51,160–186` · `app/api/views.py:774–789` · `app/api/views_core.py:768–783` |
-| POST `tipo` | `apto` envia o hidden. `turno_confirmar` envia `E` e `confirmar=sim`. Os formulários frios usam `tipo` como ação, com `regularizar_saida` e `solicitar_anuencia`. A view lê, despacha as ações e encaminha `E/S` ao registro. A v2 envia seu hidden via `FormData`. Offline, os dois templates entregam o código a `pwa.js`, que o grava na fila e reenvia à API. Os kernels leem `request.data`, validam `E/S`, fazem dedup e podem corrigir o código pelo juiz ao vivo ou pelos marcos no retroativo. A escrita da `Batida` nas três cascas passa por `registrar_batida`. `app/templates/ponto/triagem/apto.html:88,204–232,275` · `app/templates/ponto/triagem/turno_confirmar.html:9–14` · `app/templates/ponto/triagem/turno_regularizar.html:19–21` · `app/templates/ponto/triagem/fora_horario.html:20–24` · `app/ponto/views.py:291–296,355–375` · `app/templates/ponto/bater_ponto_v2.html:357–399` · `app/static/pwa.js:107–122,137–157` · `app/api/views.py:420–427,528–589,647–663` · `app/api/views_core.py:406–413,514–575,638–654` · `app/ponto/services/triagem_batida.py:698–712` · `app/core/portas.py:98–105` |
-
-### FILA
-
-- **Asserções antigas.** A troca do primeiro POST de `apto.html` para `turno_confirmar.html` acompanha a regra restaurada. O POST confirmado ainda exige uma chamada com `E`, mas descarta o render. Um mutante que devolve a v2 no POST que chega ao registro passou. No C3, a mensagem exata `Partida registrada às 18:03` passou a usar a hora do objeto gravado. Isso exige fidelidade ao objeto, mas afrouxa a cobrança de `18:03` naquele caso. Outros testes fixam o instante gravado. C2 preserva o subcaso de `S` e adiciona `E`, status e chamada à porta. Justificativa para perder a asserção do render final e a hora fixa no próprio caso [nao verificado]. `app/ponto/tests/test_bater_legado_tipo_sugerido.py:89–107` · `app/ponto/tests/test_dedup_retratada_c2.py:296–308` · `app/ponto/tests/test_dedup_retratada_c3.py:95–110,134–142` · `app/ponto/tests/test_dedup_retratada_c4.py:59–66`
-- **Clique e telas fora do toque.** Passaram no RED legado tanto a troca do hidden para `S` antes de `submit()` quanto o retorno de rótulos literais no aviso offline. O RED renderiza o formulário e monta o POST diretamente. Na cópia, há uma rota do DP que de fato mostra `Entrada` ou `Saída` por literal, em `/ponto/offline-pendentes/`. O template antigo `bater_ponto.html` também conserva literais. As rotas de toque verificadas selecionam a triagem ou a v2. Uso do template antigo por outra rota [nao verificado]. `app/ponto/tests/test_bater_legado_tipo_sugerido.py:84–105` · `app/templates/ponto/triagem/apto.html:227–232,275–280` · `app/ponto/urls.py:11–12,79` · `app/ponto/views.py:244–254,379–381,457–469,511–516` · `app/templates/ponto/batidas_offline_pendentes.html:59–64` · `app/templates/ponto/bater_ponto.html:22,546,602`
-- **Limites da verificação.** O delta de produção fornecido troca a guarda da view, sem acrescentar escritor, leitura de relógio, `except` ou fallback. A rodada em memória teve 57 testes verdes, incluindo os três selos estáticos da porta, e um erro de dependência no teste de admin. Usei Jinja2 no fragmento do botão e dublês de ORM. Django integrado, admin, Chromium, incidência em produção e ancestralidade Git [nao verificado]. `app/ponto/views.py:298–353` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:9,41–62,84–86` · `app/ponto/tests/test_chokepoint_batida_gate.py:42–95`
-
-_9492 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9494 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
