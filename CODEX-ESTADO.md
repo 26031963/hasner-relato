@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 04:47** · publicado em **30/11/2026 04:50** (UTC-3)
+> Ultima resposta processada: **30/11/2026 05:10** · publicado em **30/11/2026 05:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/11 05:10 · sessao 5738a71526ed · TELA-DIZ-TIPO-DO-TOQUE · construtor · origem=Code
+
+Implementei a tipo10 na cópia. A triagem e os dois kernels de `/api/me` agora publicam a entrada devolvida por `turno_aberto_de`. Removi `_turno_aberto_raw` e `primeira_entrada_gravada`. A caracterização por dia passou a consultar o juiz porque sua janela admite um turno vivo iniciado em outra data. `ponto/services/triagem_batida.py:193` · `api/views.py:304` · `api/views_core.py:292` · `ponto/turnos.py:2332` · `ponto/tests/test_bater_turno_aberto_por_dia.py:17`
+
+### RED-CERTO
+
+| Teste | Saída e mutante em memória | [nao verificado]
+|---|---|
+| Catraca estrutural | Na tipo9, acusou 5 ocorrências em cada kernel e 2 no ramo legado. Na tipo10, os três ficaram em zero e o teto de comparação crua continuou em zero. O rastreio da tipo9 devolveu `[]` para os cinco mutantes. A catraca nova acusou o desvio matinal do ver7 com `entrada='E'` e `f'{tipo}' == entrada`, `format(tipo)`, `'%s' % tipo`, `catalogo.get(tipo)` e o ternário com `'Entrada'`. Fazer cada regra do detector devolver `[]` derrubou seu respectivo teste. `ponto/tests/test_contract_no_raw_tipo_judgment.py:242` · `ponto/tests/test_contract_no_raw_tipo_judgment.py:247` · `ponto/tests/test_contract_no_raw_tipo_judgment.py:316` · `ponto/tests/test_contract_no_raw_tipo_judgment.py:335` |
+| Serializador | As **25.920 combinações** passaram na tipo9 e na tipo10. O ver7 derrubou 720 casos do catálogo alternativo. Às 07:03, a saída foi `'Entrada registrada às 07:03' != 'Chegada registrada às 07:03'`. `ponto/tests/test_dedup_retratada_c3.py:52` |
+| Legado com ata | Na tipo9 e ao restaurar `_turno_aberto_raw if _tad(...) else None`, a saída foi `unexpectedly None`, `apto.html != turno_confirmar.html` e `Called 1 times` no ramo de registro. Com a cura, o retrato aponta para a entrada das 23:00 e o POST abre a confirmação sem chamar o ramo. `ponto/tests/test_bater_legado_tipo_sugerido.py:126` |
+| `/api/me` | Na tipo9 e ao restaurar `primeira_entrada_gravada` com a consulta antiga, os dois kernels deram `None != '22:00'`. Com a cura, ambos devolvem `22:00`. `ponto/tests/test_api_me_hora_entrada.py:13` |
+| POST confirmado | A asserção restaurada passou na tipo9 e na tipo10. Forçar o retorno da v2 deu `bater_ponto_v2.html != apto.html`. Retirar `sucesso` do contexto final deu `None is not True`. `ponto/tests/test_bater_legado_tipo_sugerido.py:119` |
+
+A rodada em memória teve **63 testes verdes**, incluindo C1–C4, legado, paridade dos kernels e selos estáticos. Rodei também os três casos da caracterização por dia com dublês. Usei Jinja2 para o fragmento do formulário. Admin e os 12 módulos vizinhos integrados pararam no import por falta de `django.test`, `django.contrib` ou `freezegun`. O verde integrado fica **[nao verificado]**. A certificação cabe ao Code e ao opus verificador. `ponto/tests/test_bater_legado_tipo_sugerido.py:95` · `ponto/tests/test_bater_turno_aberto_por_dia.py:17` · `ponto/tests/test_chokepoint_batida_gate.py:79` · `docs/LEIS.md:147`
+
+### Quem escreve e quem lê
+
+| Campo | Escritor e leitores |
+|---|---|
+| `turno_aberto` | O juiz devolve o `Turno`. A triagem escreve o retrato que a guarda do POST, `apto` e `turno_confirmar` leem. Os dois `/api/me` publicam o booleano. `ponto/turnos.py:2320` · `ponto/services/triagem_batida.py:194` · `ponto/views.py:339` · `templates/ponto/triagem/apto.html:56` · `templates/ponto/triagem/turno_confirmar.html:6` · `api/views.py:352` · `api/views_core.py:340` |
+| `hora_entrada` | Os dois `api_me` escrevem a hora local de `Turno.entrada.timestamp`. Leitor no cliente nativo **[nao verificado]**. `api/views.py:353` · `api/views_core.py:341` |
+| `tipo_sugerido` | A triagem escreve o resultado de `proximo_tipo_de`. A view lê para indexar o catálogo. Legado e v2 leem no botão e no hidden. `/api/me` publica o mesmo juiz como `proxima_batida`. `ponto/turnos.py:2488` · `ponto/services/triagem_batida.py:209` · `ponto/views.py:283` · `templates/ponto/triagem/apto.html:88` · `templates/ponto/bater_ponto_v2.html:104` · `api/views.py:354` · `api/views_core.py:342` |
+| `rotulo_tipo_sugerido` | A view escreve a partir de `rotulos_batida`. O legado lê no botão e no `data-rotulo` usado pelo aviso offline. A v2 lê o mapa diretamente. `ponto/views.py:270` · `ponto/views.py:283` · `templates/ponto/triagem/apto.html:88` · `templates/ponto/triagem/apto.html:280` · `templates/ponto/bater_ponto_v2.html:105` |
+| `rotulo_batida` | O ramo de registro escreve do catálogo usando o tipo devolvido pela porta. `apto` e v2 leem no sucesso HTML. A v2 online lê a `mensagem` serializada pelos kernels. `ponto/services/triagem_batida.py:765` · `templates/ponto/triagem/apto.html:15` · `templates/ponto/bater_ponto_v2.html:51` · `templates/ponto/bater_ponto_v2.html:160` · `api/views.py:787` · `api/views_core.py:781` |
+| Código enviado | Legado e v2 escrevem o hidden a partir da sugestão. A confirmação envia `E` com `confirmar=sim`. A PWA grava o código na fila e o reenvia à API. A view lê o POST e encaminha E/S ao ramo. Os kernels leem `request.data`, validam o código e podem corrigi-lo pelo juiz ao vivo ou pelos marcos no retroativo. `registrar_batida` grava o tipo efetivo. `templates/ponto/triagem/apto.html:88` · `templates/ponto/bater_ponto_v2.html:368` · `templates/ponto/triagem/turno_confirmar.html:11` · `static/pwa.js:107` · `static/pwa.js:143` · `ponto/views.py:292` · `ponto/views.py:369` · `api/views.py:418` · `api/views.py:557` · `api/views_core.py:404` · `api/views_core.py:543` · `ponto/registro_batida.py:182` |
+
+LEI-AKITA: origem=`turno_aberto_de`, `proximo_tipo_de` e `Batida.TIPO_CHOICES` (`ponto/turnos.py:2320`, `ponto/turnos.py:2488`, `ponto/models.py:12`), testemunha=triagem, `/api/me` e serializador (`ponto/services/triagem_batida.py:193`, `api/views.py:304`, `api/views_core.py:292`, `ponto/services/resposta_batida.py:16`), RED=ata 23:00, virada 22:00 e ver7 07:03 (`ponto/tests/test_bater_legado_tipo_sugerido.py:126`, `ponto/tests/test_api_me_hora_entrada.py:13`, `ponto/tests/test_dedup_retratada_c3.py:52`), quem-mais-le=painel e ping geo (`core/views.py:177`, `ponto/views.py:3136`, `api/views.py:2359`, `api/views_core.py:877`), juizes novos=0 (`core/juizes.py:215`), padrao=Single Source of Truth
 
 ## 30/11 04:47 · sessao e219d329f92f · TELA-DIZ-TIPO-DO-TOQUE · verificador · origem=Code
 
@@ -697,53 +726,4 @@ def sondar():
 sondar()
 ```
 
-## 30/11 02:42 · sessao 0fc47aea3b8d · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
-
-Corrigi a única âncora de mutação quebrada que encontrei. Em P4, o mutante troca o `with` combinado por `with usar_relogio_do_ato(**relogio):`, retirando apenas o `atomic`. O teste agora exige duas escritas e verifica que a segunda ocorre na profundidade do chamador. O diff contém somente esse teste. [chamados/tests/test_e1_v15g_portas.py:198] [chamados/services/fio.py:1047] [nao verificado]
-
-### Prova RED-CERTO
-
-Rodei os métodos de teste existentes sobre o fonte da cópia compilado em memória, com dublês da conexão e do ORM. O mutante manual foi aplicado ao fonte completo em memória, independentemente do helper `mutante`. O chamador estava na profundidade `1`. [chamados/tests/test_e1_v15g_portas.py:43] [chamados/tests/test_e1_v15g_portas.py:182] [chamados/tests/test_e1_v15e_contrato_de_saida.py:342] [nao verificado]
-
-| Execução | Resultado observado |
-|---|---|
-| `test_MORDE_sem_o_atomic_proprio` de c28 | **VERMELHO** na montagem. A âncora antiga casou `0` vezes e nenhuma escrita foi medida. `chamados/tests/test_e1_v15g_portas.py:198` · `chamados/tests/test_e1_v15e_contrato_de_saida.py:346` |
-| `test_as_escritas_sao_dentro_do_atomic_proprio` com o fonte intacto | **VERDE**. Profundidades `[3, 2]`. `chamados/tests/test_e1_v15g_portas.py:192` |
-| `test_MORDE_sem_o_atomic_proprio` corrigido | **VERDE**. Profundidades `[2, 1]`. A segunda escrita igualou a profundidade do chamador e o relógio permaneceu disponível nas duas escritas. `chamados/tests/test_e1_v15g_portas.py:196` · `chamados/services/fio.py:1093` |
-| `test_as_escritas_sao_dentro_do_atomic_proprio` com a remoção manual | **VERMELHO** no asserto de profundidade. `AssertionError: False is not true : (1, [2, 1])`. `chamados/tests/test_e1_v15g_portas.py:194` |
-
-### Censo das âncoras
-
-As contagens usam o trecho que cada instrumento consulta. Para `mutante`, esse trecho é a função extraída do arquivo. Nas linhas agrupadas, a contagem vale para cada ocorrência listada. [chamados/tests/test_e1_v15e_contrato_de_saida.py:331]
-
-| Arquivo e linhas | Contagem na cópia |
-|---|---|
-| `chamados/tests/test_e1_v15g_portas.py:122, 198, 254` | P3 `1`, P4 `0 → 1`, P5 `1` |
-| `chamados/tests/test_e1_v15h.py:121` | `1` |
-| `chamados/tests/test_e1_v15e_contrato_de_saida.py:515, 519, 527` | `1` cada. Os três controles recompilam uma definição cada, sem substituição textual. |
-| `chamados/tests/test_e1_fila.py:167, 312, 535, 558, 577` | `1` cada |
-| `chamados/tests/test_e1_v15_escritor_pelo_juiz.py:380, 383, 395, 399, 401, 403, 405, 409, 412, 415, 421, 423` | `1` cada |
-| `chamados/tests/test_e1_v15d_um_ponto_de_escrita.py:130, 131, 157, 166` | `1` cada |
-| `chamados/tests/test_e3_catraca_respondedores.py:580, 828` | `1` cada |
-| `chamados/tests/test_e4c_b2b_f0_espinha.py:64, 84, 93, 96` | `1` cada |
-| `chamados/tests/e4c_f5_volta3_mutantes.py:71, 75, 101` | `1` cada |
-| `chamados/tests/e4c_f5_volta2_mutantes.py:35` | `1` após a renomeação do parâmetro |
-| `chamados/tests/test_e4c_f5_voltaA_sitios.py:59, 60, 67` | `1` chamada do compositor por mutante |
-| `chamados/tests/e4c_f5_voltaA_mutantes.py:12, 13, 15, 16, 18` e `chamados/tests/e4c_f5_voltaC_mutantes.py:13` | `1` prefetch por alvo |
-| `chamados/tests/test_e4c_f5_guarda_reconciliador.py:74, 81, 82, 97` | `2` blocos `atomic` no AST. O seletor usa o primeiro, com `1` trava, `1` alvo `frescas` na posição esperada e `1` guarda direta com `exists()` |
-| `chamados/tests/test_e2_pergunta_so_ao_c6.py:38, 216` | `1` guarda de veto no AST |
-| `chamados/tests/e4b_c12_sitios.json:40, 48, 435` | `1` segmento executável por sítio, S05, S06 e E08 |
-| `chamados/tests/test_contract_leitores_vitalidade.py:304` | `1` |
-| `chamados/tests/test_selo_derivacao_pela_data_da_pergunta.py:130` e `chamados/tests/test_selo_desempate_destino.py:170` | `1` cada |
-| `chamados/tests/test_validar_pergunta_listada.py:87, 88` | `1` e `3`. Ambos os asserts verificam presença. |
-| `chamados/tests/test_e4_c20.py:121, 122, 123, 124` | `2` referências de `_linhas_antes` no asserto de presença. A atribuição, a troca de destino, `acordar_celulas(` e `p.save(` casam `1` vez cada. |
-
-### Recorte Python
-
-Passaram **93 testes** nos quatro módulos executáveis do recorte da obra, incluindo os **18** de OS6 e o cenário da colisão no reapontamento. Os módulos E1 pedidos e outros módulos da obra pararam na importação por falta de Django. O resultado do recorte com Django e ORM fica **[nao verificado]**. [chamados/tests/test_os6_relogio_memoria.py:360] [chamados/tests/test_e4b_c4v11_memoria.py:48] [chamados/tests/test_e4b_classe_e_memoria.py:328] [ponto/tests/test_adesao_cartorio_memoria.py:34] [chamados/tests/test_e1_v15g_portas.py:16] [chamados/tests/test_e1_v15h.py:13] [chamados/tests/test_e1_v15e_contrato_de_saida.py:34] [nao verificado]
-
-No recorte complementar, passaram os dois selos C12 e os dois casos C20 que leem diretamente os fontes censados. O módulo C20 completo teve um erro de importação de `django.utils` na fixture de cadastro. [chamados/tests/test_e4b_c12_selo.py:21] [chamados/tests/test_e4b_c12_base_sitio_mudou.py:19] [chamados/tests/test_e4_c20.py:30] [chamados/tests/test_e4_c20.py:117] [chamados/services/fabrica_da_celula.py:333]
-
-LEI-AKITA: origem=chamados/services/fio.py:1047, testemunha=chamados/tests/test_e1_v15g_portas.py:196, RED=chamados/tests/test_e1_v15g_portas.py:194 com mutante manual em memória, quem-mais-le=chamados/tests/test_os6_relogio_memoria.py:360 e chamados/reconciliador.py:1099, juizes novos=0, padrao=n/a (instrumento).
-
-_9473 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9474 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
