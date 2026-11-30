@@ -11111,6 +11111,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**30/11 05:47:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:eb320ed6c6 (225 car., na trilha privada)
+
 **30/11 04:29:10 disjuntor (NEGOU MODELO)** -- agente principal -- Agent general-purpose -- alvo sha1:ff4e55fcb4 (43 car., na trilha privada)
 
 **30/11 04:03:00 disjuntor (NEGOU CHAVE)** -- agente a5989598db02cc692 -- Bash -- alvo sha1:4d28bd2083 (6931 car., na trilha privada)
@@ -16637,6 +16639,15 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 05:19 PUXADA TELA-DIZ-TIPO-DO-TOQUE tipo11 -> Codex construtor | travada por: nada
 - 05:33 colhido TELA-DIZ-TIPO-DO-TOQUE tipo11/r.rc (05:33 mtime) rc=0 -- commit b9d2f1939 na wt: Batida.ENTRADA/SAIDA fonte unica (sai ponto/catalogo e o par do pdf_espelho), catraca de mensagem, painel le proximo_tipo_de; 0 except, timezone.now unico na borda da view
 - 05:33 PUXADA TELA-DIZ-TIPO-DO-TOQUE tipo11/ver9 -> Codex verificador | travada por: nada
+- 05:42 colhido CUSTO-DE-COORDENACAO b3solta/c11/ver8/r.rc (04:29 mtime) rc=0 -- BLOQUEIA 2: 1b (ref muda depois do git log --all da re-prova) e 2 (reprovacao pela metade / D igual a A fora de app/docs solta) abertos; 3,4,5 curados. Colhido tarde (espera so via rc novo): causa = rc anterior ao inicio da espera, sem rc_sem_colher no laco
+- 05:42 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c9/ver2/r.rc (05:10 mtime) rc=1 -- Codex turn.failed (filtro de risco cyber do provedor), r.md vazio; relance UMA vez em c9/ver2b com a mesma pergunta
+- 05:42 colhido TELA-DIZ-TIPO-DO-TOQUE tipo11/ver9/r.rc (05:39 mtime) rc=0 -- BLOQUEIA 3: cor do botao do painel por turno_aberto, mensagem/colisao legado e expansao ** na resposta, literais E/S em proximo_tipo_de/POST legado/confirmacao, test_glifo_saida importa o par removido do pdf_espelho
+- 05:42 PUXADA CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c9/ver2b -> Codex verificador (relance) | travada por: nada
+- 05:42 PUXADA CUSTO-DE-COORDENACAO b3solta c12 -> opus construtor (lista fechada: bin/disjuntor.py) | travada por: nada
+- 05:43 DECIDIDO PELA LEI secao 0 item 2: cor do botao do painel le tipo_sugerido como o texto | contestavel (smoke a frente). FRONTEIRA da TELA escrita em logs/TELA-DIZ-TIPO-DO-TOQUE/tipo12/triagem_sessao.md; v2 default E e turno_confirmar E fixo sao anteriores = FILA
+- 05:43 PUXADA TELA-DIZ-TIPO-DO-TOQUE tipo12 -> Codex construtor | travada por: nada
+- 05:47 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c9/ver2b/r.rc (05:46 mtime) rc=0 -- BLOQUEIA 7 (gramatica com # avulso, hardlink/symlink de ancestral, reserva .despacho, listas divergentes por corrida, OSError do vigia, colheita antiga fora da foto, dois Stops); 4/8 FILA de desenho. Sem convergir (ver1 -> ver2)
+- 05:47 PUXADA CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c9/opus5d -> opus leitura (escalada 5d: fronteira de ameaca DENTRO/FORA) | travada por: nada
 - 09:08 REORDENA raia INSTRUMENTO do Codex (aval 0905, motivo: tamanho e lista fechada pelos 4 dossies rc 0): PISTA3-CHROMIUM-SAI (10-20 linhas, so app/docs) > INVENTARIO-GERADOR (220-380, bin/ fora da lista); CODEX-CUSTO-POR-OBRA e PISTA3-NA-ESTEIRA -> fila do opus 02/12. BACKLOG ORDEM-VIVA-2911-0905 e RAIAS atualizados; a vaga de instrumento abre so depois do pouso da WRAPPER-2. PRONTO do 0905: 4 dossies rc 0, verordem verde.
 - 09:09 colhido DESLIGADO-PORTA-DO-CHAMADO c13/inteira/r.rc (09:06) rc=1: job 1129085344_523a8810 sha 523a8810, Ran 18546, FAILED (failures=1), oom=0 -- unico vermelho chamados.tests.test_contract_status_literal em colaboradores/services/desligamento.py:272 (`_vivas_ancoradas('fechado')` casa o PAT de tupla literal); mypy e chromium VERDES na inteira (o INTERNAL ERROR local era do ambiente). PUXADA DESLIGADO-PORTA-DO-CHAMADO c14 -> vaga 1, Codex construtor em wt nova (logs/DESLIGADO-PORTA-DO-CHAMADO/c14/wt.txt), selo intocado, sem allowlist; a wt 170518 fica com o .mypy_cache de root (erro meu 08:5x) ate o descarte.
 - 09:11 colhido DESLIGADO-PORTA-DO-CHAMADO c14/r.rc (09:09) rc=0 (c14/r.md.rc idem): a literal vira decidir(status_local, 'ENCERRAR').novo_estado (mesma via de encerrar, chamados/models.py:1902); conferido aberto/em_analise/registrado -> fechado; commit 63934a5d6 na wt 090726, 0 except, ruff ok, local status_literal 4 OK + sem_banco 10 OK + ancoras 1 OK. Inteira pre-opus da c14 lancada na pista3 (logs/DESLIGADO-PORTA-DO-CHAMADO/c14/inteira/).
