@@ -1,7 +1,400 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 13:31** · publicado em **30/11/2026 13:31** (UTC-3)
+> Ultima resposta processada: **30/11/2026 13:34** · publicado em **30/11/2026 13:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/11 13:34 · sessao 1ecd7c398111 · RESOLVER-PASSA-NA-FRENTE · sonda · origem=Code
+
+Usei a saída raspada anexada. O wrapper executa a sonda antes de incluir a saída no pedido. Uma nova execução nesta sessão fica [nao verificado]. [bin/codex_pergunta.sh:792](/home/ronald/codex_ws/43d0f921ce0b25c77ada8b5946e5a3f046cf0651/bin/codex_pergunta.sh:792) [bin/codex_pergunta.sh:824](/home/ronald/codex_ws/43d0f921ce0b25c77ada8b5946e5a3f046cf0651/bin/codex_pergunta.sh:824)
+
+O anexo contém a tabela abaixo e nenhum erro literal. O código de saída da execução fica [nao verificado]. [bin/codex_pergunta.sh:824](/home/ronald/codex_ws/43d0f921ce0b25c77ada8b5946e5a3f046cf0651/bin/codex_pergunta.sh:824)
+
+```text
+Empresa | Fonte | Situação | Evidência | Estado atual | Via gravada | N
+2 | Chamado | Atraso | — | — | — | 0
+2 | Chamado | Saída antecipada | — | — | — | 0
+2 | Chamado | Atestado | explícito | aberto | — | 15
+2 | Chamado | Atestado | explícito | em_analise | — | 2
+2 | Chamado | Atestado | explícito | fechado | admin | 2
+2 | Chamado | Atestado | explícito | fechado | cascade | 3
+2 | Chamado | Atestado | explícito | resolvido | sistema | 52
+2 | Chamado | Declaração de comparecimento | explícito | resolvido | sistema | 3
+2 | Chamado | Esquecimento com hora | indício | aberto | — | 1122
+2 | Chamado | Esquecimento com hora | indício | em_analise | — | 258
+2 | Chamado | Esquecimento com hora | indício | fechado | admin | 22
+2 | Chamado | Esquecimento com hora | indício | fechado | cascade | 140
+2 | Chamado | Esquecimento com hora | indício | resolvido | sistema | 1964
+2 | Chamado | Batida duplicada/indevida | indício | aberto | — | 13
+2 | Chamado | Batida duplicada/indevida | indício | resolvido | sistema | 3
+2 | Chamado | Intervalo | — | — | — | 0
+2 | Chamado | Falta justificada | — | — | — | 0
+2 | Chamado | Falta injustificada | — | — | — | 0
+2 | Chamado | Troca de folga/jornada | indício | em_analise | — | 1
+2 | Chamado | Escala x jornada praticada | indício | fechado | cascade | 2
+2 | Chamado | Escala x jornada praticada | indício | registrado | — | 185
+2 | Chamado | Trabalho em folga/feriado | indício | resolvido | sistema | 1
+2 | Chamado | Decisão de HE | indício | em_analise | — | 2
+2 | Chamado | Sem classificação | — | aberto | — | 250
+2 | Chamado | Sem classificação | — | fechado | admin | 60
+2 | Chamado | Sem classificação | — | fechado | cascade | 35
+2 | Chamado | Sem classificação | — | registrado | — | 23
+2 | Chamado | Sem classificação | — | resolvido | admin | 10
+2 | Chamado | Sem classificação | — | resolvido | sistema | 576
+2 | Chamado | Total de registros | — | aberto | — | 1400
+2 | Chamado | Total de registros | — | em_analise | — | 260
+2 | Chamado | Total de registros | — | fechado | admin | 84
+2 | Chamado | Total de registros | — | fechado | cascade | 180
+2 | Chamado | Total de registros | — | registrado | — | 208
+2 | Chamado | Total de registros | — | resolvido | admin | 10
+2 | Chamado | Total de registros | — | resolvido | sistema | 2598
+2 | Pergunta | Atraso | — | — | — | 0
+2 | Pergunta | Saída antecipada | — | — | — | 0
+2 | Pergunta | Atestado | explícito | resolvida | ausencia_dia | 27
+2 | Pergunta | Declaração de comparecimento | — | — | — | 0
+2 | Pergunta | Esquecimento com hora | explícito | resolvida | celula_absolveu | 11
+2 | Pergunta | Esquecimento com hora | explícito | resolvida | declaracao | 293
+2 | Pergunta | Esquecimento com hora | explícito | resolvida | fato_ocupado | 1
+2 | Pergunta | Esquecimento com hora | explícito | resolvida | paridade_recusada | 10
+2 | Pergunta | Esquecimento com hora | explícito | respondida | — | 96
+2 | Pergunta | Esquecimento com hora | indício | pendente | celula_absolveu | 2
+2 | Pergunta | Esquecimento com hora | indício | pendente | — | 2095
+2 | Pergunta | Esquecimento com hora | indício | resolvida | adesao | 1
+2 | Pergunta | Esquecimento com hora | indício | resolvida | admin_decidiu | 193
+2 | Pergunta | Esquecimento com hora | indício | resolvida | ausencia_dia | 66
+2 | Pergunta | Esquecimento com hora | indício | resolvida | celula_absolveu | 1264
+2 | Pergunta | Esquecimento com hora | indício | resolvida | chamado_encerrado | 7
+2 | Pergunta | Esquecimento com hora | indício | resolvida | completude_turno | 8
+2 | Pergunta | Esquecimento com hora | indício | resolvida | fantasma | 232
+2 | Pergunta | Esquecimento com hora | indício | resolvida | sem_turno_aberto | 13
+2 | Pergunta | Esquecimento com hora | indício | respondida | admin_decidiu | 1
+2 | Pergunta | Esquecimento com hora | indício | respondida | — | 80
+2 | Pergunta | Batida duplicada/indevida | — | — | — | 0
+2 | Pergunta | Intervalo | explícito | pendente | celula_absolveu | 2
+2 | Pergunta | Intervalo | explícito | pendente | — | 1976
+2 | Pergunta | Intervalo | explícito | resolvida | admin_decidiu | 154
+2 | Pergunta | Intervalo | explícito | resolvida | ausencia_dia | 16
+2 | Pergunta | Intervalo | explícito | resolvida | celula_absolveu | 1344
+2 | Pergunta | Intervalo | explícito | resolvida | chamado_encerrado | 1
+2 | Pergunta | Intervalo | explícito | resolvida | declaracao | 173
+2 | Pergunta | Intervalo | explícito | resolvida | paridade_recusada | 12
+2 | Pergunta | Intervalo | explícito | respondida | admin_decidiu | 2
+2 | Pergunta | Intervalo | explícito | respondida | celula_absolveu | 1
+2 | Pergunta | Intervalo | explícito | respondida | — | 281
+2 | Pergunta | Falta justificada | — | — | — | 0
+2 | Pergunta | Falta injustificada | explícito | resolvida | ausencia_dia | 22
+2 | Pergunta | Troca de folga/jornada | — | — | — | 0
+2 | Pergunta | Escala x jornada praticada | indício | pendente | celula_absolveu | 10
+2 | Pergunta | Escala x jornada praticada | indício | pendente | — | 86
+2 | Pergunta | Escala x jornada praticada | indício | resolvida | admin_decidiu | 1
+2 | Pergunta | Escala x jornada praticada | indício | resolvida | celula_absolveu | 1030
+2 | Pergunta | Escala x jornada praticada | indício | resolvida | completude_turno | 31
+2 | Pergunta | Escala x jornada praticada | indício | resolvida | declaracao | 23
+2 | Pergunta | Escala x jornada praticada | indício | respondida | — | 66
+2 | Pergunta | Trabalho em folga/feriado | — | — | — | 0
+2 | Pergunta | Decisão de HE | — | — | — | 0
+2 | Pergunta | Sem classificação | — | pendente | celula_absolveu | 4
+2 | Pergunta | Sem classificação | — | pendente | — | 40
+2 | Pergunta | Sem classificação | — | resolvida | celula_absolveu | 63
+2 | Pergunta | Sem classificação | — | resolvida | declaracao | 24
+2 | Pergunta | Sem classificação | — | respondida | — | 11
+2 | Pergunta | Sem classificação | — | sem_fio/pendente | — | 2
+2 | Pergunta | Sem classificação | — | validada | — | 1
+2 | Pergunta | Total de registros | — | pendente | celula_absolveu | 18
+2 | Pergunta | Total de registros | — | pendente | — | 4197
+2 | Pergunta | Total de registros | — | resolvida | adesao | 1
+2 | Pergunta | Total de registros | — | resolvida | admin_decidiu | 348
+2 | Pergunta | Total de registros | — | resolvida | ausencia_dia | 82
+2 | Pergunta | Total de registros | — | resolvida | celula_absolveu | 3712
+2 | Pergunta | Total de registros | — | resolvida | chamado_encerrado | 8
+2 | Pergunta | Total de registros | — | resolvida | completude_turno | 39
+2 | Pergunta | Total de registros | — | resolvida | declaracao | 513
+2 | Pergunta | Total de registros | — | resolvida | fantasma | 232
+2 | Pergunta | Total de registros | — | resolvida | fato_ocupado | 1
+2 | Pergunta | Total de registros | — | resolvida | paridade_recusada | 22
+2 | Pergunta | Total de registros | — | resolvida | sem_turno_aberto | 13
+2 | Pergunta | Total de registros | — | respondida | admin_decidiu | 3
+2 | Pergunta | Total de registros | — | respondida | celula_absolveu | 1
+2 | Pergunta | Total de registros | — | respondida | — | 534
+2 | Pergunta | Total de registros | — | sem_fio/pendente | — | 2
+2 | Pergunta | Total de registros | — | validada | — | 1
+3 | Chamado | Atraso | — | — | — | 0
+3 | Chamado | Saída antecipada | — | — | — | 0
+3 | Chamado | Atestado | explícito | aberto | — | 2
+3 | Chamado | Atestado | explícito | resolvido | sistema | 5
+3 | Chamado | Declaração de comparecimento | — | — | — | 0
+3 | Chamado | Esquecimento com hora | indício | aberto | — | 219
+3 | Chamado | Esquecimento com hora | indício | em_analise | — | 94
+3 | Chamado | Esquecimento com hora | indício | fechado | cascade | 8
+3 | Chamado | Esquecimento com hora | indício | resolvido | sistema | 401
+3 | Chamado | Batida duplicada/indevida | indício | aberto | — | 2
+3 | Chamado | Intervalo | — | — | — | 0
+3 | Chamado | Falta justificada | — | — | — | 0
+3 | Chamado | Falta injustificada | — | — | — | 0
+3 | Chamado | Troca de folga/jornada | — | — | — | 0
+3 | Chamado | Escala x jornada praticada | indício | registrado | — | 25
+3 | Chamado | Trabalho em folga/feriado | — | — | — | 0
+3 | Chamado | Decisão de HE | — | — | — | 0
+3 | Chamado | Sem classificação | — | aberto | — | 60
+3 | Chamado | Sem classificação | — | fechado | cascade | 2
+3 | Chamado | Sem classificação | — | registrado | — | 4
+3 | Chamado | Sem classificação | — | resolvido | admin | 3
+3 | Chamado | Sem classificação | — | resolvido | sistema | 156
+3 | Chamado | Total de registros | — | aberto | — | 283
+3 | Chamado | Total de registros | — | em_analise | — | 94
+3 | Chamado | Total de registros | — | fechado | cascade | 10
+3 | Chamado | Total de registros | — | registrado | — | 29
+3 | Chamado | Total de registros | — | resolvido | admin | 3
+3 | Chamado | Total de registros | — | resolvido | sistema | 562
+3 | Pergunta | Atraso | — | — | — | 0
+3 | Pergunta | Saída antecipada | — | — | — | 0
+3 | Pergunta | Atestado | explícito | resolvida | ausencia_dia | 6
+3 | Pergunta | Declaração de comparecimento | — | — | — | 0
+3 | Pergunta | Esquecimento com hora | explícito | resolvida | celula_absolveu | 8
+3 | Pergunta | Esquecimento com hora | explícito | resolvida | declaracao | 52
+3 | Pergunta | Esquecimento com hora | explícito | resolvida | paridade_recusada | 1
+3 | Pergunta | Esquecimento com hora | explícito | respondida | — | 43
+3 | Pergunta | Esquecimento com hora | indício | pendente | — | 335
+3 | Pergunta | Esquecimento com hora | indício | resolvida | admin_decidiu | 28
+3 | Pergunta | Esquecimento com hora | indício | resolvida | ausencia_dia | 7
+3 | Pergunta | Esquecimento com hora | indício | resolvida | celula_absolveu | 282
+3 | Pergunta | Esquecimento com hora | indício | resolvida | chamado_encerrado | 7
+3 | Pergunta | Esquecimento com hora | indício | resolvida | completude_turno | 2
+3 | Pergunta | Esquecimento com hora | indício | resolvida | fantasma | 47
+3 | Pergunta | Esquecimento com hora | indício | resolvida | sem_turno_aberto | 1
+3 | Pergunta | Esquecimento com hora | indício | respondida | admin_decidiu | 1
+3 | Pergunta | Esquecimento com hora | indício | respondida | — | 35
+3 | Pergunta | Batida duplicada/indevida | — | — | — | 0
+3 | Pergunta | Intervalo | explícito | pendente | — | 361
+3 | Pergunta | Intervalo | explícito | resolvida | admin_decidiu | 14
+3 | Pergunta | Intervalo | explícito | resolvida | ausencia_dia | 1
+3 | Pergunta | Intervalo | explícito | resolvida | celula_absolveu | 319
+3 | Pergunta | Intervalo | explícito | resolvida | chamado_encerrado | 1
+3 | Pergunta | Intervalo | explícito | resolvida | declaracao | 45
+3 | Pergunta | Intervalo | explícito | resolvida | paridade_recusada | 2
+3 | Pergunta | Intervalo | explícito | respondida | — | 90
+3 | Pergunta | Falta justificada | — | — | — | 0
+3 | Pergunta | Falta injustificada | explícito | resolvida | ausencia_dia | 2
+3 | Pergunta | Troca de folga/jornada | — | — | — | 0
+3 | Pergunta | Escala x jornada praticada | indício | pendente | celula_absolveu | 19
+3 | Pergunta | Escala x jornada praticada | indício | pendente | — | 13
+3 | Pergunta | Escala x jornada praticada | indício | resolvida | celula_absolveu | 180
+3 | Pergunta | Escala x jornada praticada | indício | resolvida | declaracao | 5
+3 | Pergunta | Escala x jornada praticada | indício | respondida | — | 10
+3 | Pergunta | Trabalho em folga/feriado | — | — | — | 0
+3 | Pergunta | Decisão de HE | — | — | — | 0
+3 | Pergunta | Sem classificação | — | pendente | — | 2
+3 | Pergunta | Sem classificação | — | resolvida | celula_absolveu | 7
+3 | Pergunta | Sem classificação | — | resolvida | declaracao | 2
+3 | Pergunta | Sem classificação | — | respondida | — | 21
+3 | Pergunta | Sem classificação | — | sem_fio/pendente | — | 1
+3 | Pergunta | Total de registros | — | pendente | celula_absolveu | 19
+3 | Pergunta | Total de registros | — | pendente | — | 711
+3 | Pergunta | Total de registros | — | resolvida | admin_decidiu | 42
+3 | Pergunta | Total de registros | — | resolvida | ausencia_dia | 8
+3 | Pergunta | Total de registros | — | resolvida | celula_absolveu | 796
+3 | Pergunta | Total de registros | — | resolvida | chamado_encerrado | 8
+3 | Pergunta | Total de registros | — | resolvida | completude_turno | 2
+3 | Pergunta | Total de registros | — | resolvida | declaracao | 104
+3 | Pergunta | Total de registros | — | resolvida | fantasma | 47
+3 | Pergunta | Total de registros | — | resolvida | paridade_recusada | 3
+3 | Pergunta | Total de registros | — | resolvida | sem_turno_aberto | 1
+3 | Pergunta | Total de registros | — | respondida | admin_decidiu | 1
+3 | Pergunta | Total de registros | — | respondida | — | 199
+3 | Pergunta | Total de registros | — | sem_fio/pendente | — | 1
+4 | Chamado | Atraso | — | — | — | 0
+4 | Chamado | Saída antecipada | — | — | — | 0
+4 | Chamado | Atestado | explícito | aberto | — | 1
+4 | Chamado | Atestado | explícito | resolvido | sistema | 2
+4 | Chamado | Declaração de comparecimento | — | — | — | 0
+4 | Chamado | Esquecimento com hora | indício | aberto | — | 18
+4 | Chamado | Esquecimento com hora | indício | em_analise | — | 3
+4 | Chamado | Esquecimento com hora | indício | fechado | cascade | 19
+4 | Chamado | Esquecimento com hora | indício | resolvido | sistema | 56
+4 | Chamado | Batida duplicada/indevida | — | — | — | 0
+4 | Chamado | Intervalo | — | — | — | 0
+4 | Chamado | Falta justificada | — | — | — | 0
+4 | Chamado | Falta injustificada | — | — | — | 0
+4 | Chamado | Troca de folga/jornada | — | — | — | 0
+4 | Chamado | Escala x jornada praticada | indício | registrado | — | 5
+4 | Chamado | Escala x jornada praticada | indício | resolvido | sistema | 1
+4 | Chamado | Trabalho em folga/feriado | — | — | — | 0
+4 | Chamado | Decisão de HE | — | — | — | 0
+4 | Chamado | Sem classificação | — | aberto | — | 7
+4 | Chamado | Sem classificação | — | fechado | cascade | 1
+4 | Chamado | Sem classificação | — | registrado | — | 3
+4 | Chamado | Sem classificação | — | resolvido | sistema | 29
+4 | Chamado | Total de registros | — | aberto | — | 26
+4 | Chamado | Total de registros | — | em_analise | — | 3
+4 | Chamado | Total de registros | — | fechado | cascade | 20
+4 | Chamado | Total de registros | — | registrado | — | 8
+4 | Chamado | Total de registros | — | resolvido | sistema | 88
+4 | Pergunta | Atraso | — | — | — | 0
+4 | Pergunta | Saída antecipada | — | — | — | 0
+4 | Pergunta | Atestado | — | — | — | 0
+4 | Pergunta | Declaração de comparecimento | — | — | — | 0
+4 | Pergunta | Esquecimento com hora | explícito | resolvida | declaracao | 4
+4 | Pergunta | Esquecimento com hora | explícito | respondida | — | 2
+4 | Pergunta | Esquecimento com hora | indício | pendente | celula_absolveu | 1
+4 | Pergunta | Esquecimento com hora | indício | pendente | — | 6
+4 | Pergunta | Esquecimento com hora | indício | resolvida | admin_decidiu | 24
+4 | Pergunta | Esquecimento com hora | indício | resolvida | celula_absolveu | 28
+4 | Pergunta | Esquecimento com hora | indício | resolvida | completude_turno | 1
+4 | Pergunta | Esquecimento com hora | indício | resolvida | fantasma | 16
+4 | Pergunta | Esquecimento com hora | indício | respondida | — | 4
+4 | Pergunta | Batida duplicada/indevida | — | — | — | 0
+4 | Pergunta | Intervalo | explícito | pendente | — | 19
+4 | Pergunta | Intervalo | explícito | resolvida | admin_decidiu | 42
+4 | Pergunta | Intervalo | explícito | resolvida | celula_absolveu | 43
+4 | Pergunta | Intervalo | explícito | resolvida | declaracao | 10
+4 | Pergunta | Intervalo | explícito | resolvida | paridade_recusada | 2
+4 | Pergunta | Intervalo | explícito | respondida | — | 12
+4 | Pergunta | Falta justificada | — | — | — | 0
+4 | Pergunta | Falta injustificada | — | — | — | 0
+4 | Pergunta | Troca de folga/jornada | — | — | — | 0
+4 | Pergunta | Escala x jornada praticada | indício | resolvida | admin_decidiu | 2
+4 | Pergunta | Escala x jornada praticada | indício | resolvida | celula_absolveu | 7
+4 | Pergunta | Escala x jornada praticada | indício | respondida | — | 1
+4 | Pergunta | Trabalho em folga/feriado | — | — | — | 0
+4 | Pergunta | Decisão de HE | — | — | — | 0
+4 | Pergunta | Sem classificação | — | resolvida | celula_absolveu | 3
+4 | Pergunta | Total de registros | — | pendente | celula_absolveu | 1
+4 | Pergunta | Total de registros | — | pendente | — | 25
+4 | Pergunta | Total de registros | — | resolvida | admin_decidiu | 68
+4 | Pergunta | Total de registros | — | resolvida | celula_absolveu | 81
+4 | Pergunta | Total de registros | — | resolvida | completude_turno | 1
+4 | Pergunta | Total de registros | — | resolvida | declaracao | 14
+4 | Pergunta | Total de registros | — | resolvida | fantasma | 16
+4 | Pergunta | Total de registros | — | resolvida | paridade_recusada | 2
+4 | Pergunta | Total de registros | — | respondida | — | 19
+```
+
+**Totais por situação**
+
+Somei `N` por situação, empresa e fonte a partir do anexo. Os totais por desfecho estão nas linhas `Total de registros` da saída. [bin/codex_pergunta.sh:824](/home/ronald/codex_ws/43d0f921ce0b25c77ada8b5946e5a3f046cf0651/bin/codex_pergunta.sh:824)
+
+| Situação | 2 Chamado | 2 Pergunta | 3 Chamado | 3 Pergunta | 4 Chamado | 4 Pergunta |
+|---|---:|---:|---:|---:|---:|---:|
+| Atraso | 0 | 0 | 0 | 0 | 0 | 0 |
+| Saída antecipada | 0 | 0 | 0 | 0 | 0 | 0 |
+| Atestado | 74 | 27 | 7 | 6 | 3 | 0 |
+| Declaração de comparecimento | 3 | 0 | 0 | 0 | 0 | 0 |
+| Esquecimento com hora | 3506 | 4373 | 722 | 849 | 96 | 86 |
+| Batida duplicada/indevida | 16 | 0 | 2 | 0 | 0 | 0 |
+| Intervalo | 0 | 3962 | 0 | 833 | 0 | 128 |
+| Falta justificada | 0 | 0 | 0 | 0 | 0 | 0 |
+| Falta injustificada | 0 | 22 | 0 | 2 | 0 | 0 |
+| Troca de folga/jornada | 1 | 0 | 0 | 0 | 0 | 0 |
+| Escala x jornada praticada | 187 | 1247 | 25 | 227 | 6 | 10 |
+| Trabalho em folga/feriado | 1 | 0 | 0 | 0 | 0 | 0 |
+| Decisão de HE | 2 | 0 | 0 | 0 | 0 | 0 |
+| Sem classificação | 954 | 145 | 225 | 33 | 40 | 3 |
+| **Soma das situações** | **4744** | **9776** | **981** | **1950** | **145** | **227** |
+| **Soma das linhas `Total de registros`** | **4740** | **9727** | **981** | **1942** | **145** | **227** |
+
+Os totais pelos critérios F1 e F2 da auditoria ficam [nao verificado]. O código exige, respectivamente, chamado vivo sem pergunta viva e pergunta viva não materializada em disputa fechada de colaborador ativo. [auditar_invariantes_chamados.py:1748](/home/ronald/codex_ws/43d0f921ce0b25c77ada8b5946e5a3f046cf0651/app/chamados/management/commands/auditar_invariantes_chamados.py:1748) [auditar_invariantes_chamados.py:1794](/home/ronald/codex_ws/43d0f921ce0b25c77ada8b5946e5a3f046cf0651/app/chamados/management/commands/auditar_invariantes_chamados.py:1794)
+
+## 30/11 13:34 · sessao ca7c6fd0492e · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
+
+Apliquei a opção A do brief na cópia. Os dois contraexemplos falharam no HEAD, passaram com a cura e voltaram a falhar com o mutante combinado. A execução com PostgreSQL e a ocorrência em produção ficam [nao verificado]. `chamados/tests/test_os6_consumidor_horizonte_memoria.py:42`
+
+### Cura e diff
+
+1. O consumidor só admite eventos com `criado_em <= agora`. O limite é inclusivo e usa o instante capturado na borda. `chamados/reconciliador.py:1517` `chamados/reconciliador.py:1522`
+2. Um evento elegível pode apontar para uma célula atualizada depois da entrada. A consulta da religação exclui os dias do colaborador com evento pendente posterior. A célula e seu evento são gravados no mesmo `atomic`. `chamados/rejuncao.py:138` `ponto/portas/celula.py:994`
+3. A opção A restringe a leitura antes da costura. A lavra usa o relógio do ato e o juiz existente. O diff acrescenta **0 `except`**, **0 leituras de relógio** e **0 juízes**. `chamados/rejuncao.py:149` `chamados/services/fio.py:985` `chamados/veredito_lavrado.py:262`
+
+O diff está em [reconciliador.py](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-132326/app/chamados/reconciliador.py:1522), [rejuncao.py](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-132326/app/chamados/rejuncao.py:138), [test_os6_relogio_memoria.py](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-132326/app/chamados/tests/test_os6_relogio_memoria.py:304) e no [novo teste de regressão](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-132326/app/chamados/tests/test_os6_consumidor_horizonte_memoria.py:42). [nao verificado]
+
+```bash
+git diff -- chamados/reconciliador.py chamados/rejuncao.py chamados/tests/test_os6_relogio_memoria.py
+git diff --no-index -- /dev/null chamados/tests/test_os6_consumidor_horizonte_memoria.py
+```
+
+### RED, GREEN e mutantes
+
+| Rodada | Saída resumida |
+|---|---|
+| RED no HEAD `f75961342` | `2 testes, 2 falhas, 0 erros`. A religação gravou `sim` com `julgado_em=10:00`, anterior à testemunha das `10:01`. `chamados/tests/test_os6_consumidor_horizonte_memoria.py:133` |
+| GREEN | `Ran 20 tests … OK`. O evento posterior ficou pendente no primeiro ato. No segundo, a religação gravou `sim` às `10:02` e `esta_stale` devolveu `False`. `chamados/tests/test_os6_consumidor_horizonte_memoria.py:137` |
+| Mutante da fila | Removi `.filter(criado_em__lte=agora)`. Os dois testes falharam porque o ato consumiu dois eventos. `chamados/reconciliador.py:1522` `chamados/tests/test_os6_consumidor_horizonte_memoria.py:137` |
+| Mutante da religação | Removi `.exclude(data__in=dias_posteriores)`. O teste com evento elegível do mesmo colaborador e dia voltou a gravar às `10:00` com testemunha das `10:01`. `chamados/rejuncao.py:146` `chamados/tests/test_os6_consumidor_horizonte_memoria.py:45` |
+| Mutante combinado | Removi ambos os filtros. Os dois testes voltaram a falhar pelo mesmo motivo do HEAD. `chamados/tests/test_os6_consumidor_horizonte_memoria.py:133` |
+
+Comando do GREEN:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v \
+  chamados.tests.test_os6_consumidor_horizonte_memoria \
+  chamados.tests.test_os6_relogio_memoria
+```
+
+Comando do RED e dos mutantes em memória:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'
+import subprocess
+import unittest
+from chamados.tests.e4_catracas import FONTES_MUTADAS, fonte_real
+
+fila = 'chamados/reconciliador.py'
+celula = 'chamados/rejuncao.py'
+cortes = {
+    fila: '.filter(criado_em__lte=agora)',
+    celula: '\n                   .exclude(data__in=dias_posteriores)',
+}
+modulo = 'chamados.tests.test_os6_consumidor_horizonte_memoria'
+
+for modo, arquivos in (
+    ('HEAD', (fila, celula)), ('fila', (fila,)),
+    ('celula', (celula,)), ('fila+celula', (fila, celula)),
+):
+    FONTES_MUTADAS.clear()
+    for arquivo in arquivos:
+        if modo == 'HEAD':
+            fonte = subprocess.check_output(['git', 'show', 'HEAD:app/' + arquivo], text=True)
+        else:
+            fonte = fonte_real(arquivo)
+            assert fonte.count(cortes[arquivo]) == 1
+            fonte = fonte.replace(cortes[arquivo], '', 1)
+        FONTES_MUTADAS[arquivo] = fonte
+    print(modo, flush=True)
+    unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName(modulo))
+PY
+```
+
+### Testes de chamados [nao verificado]
+
+A rodada ampliada executou **359 testes em 24 arquivos**, com **353 aprovados, 0 falhas de asserção e 6 erros de importação do Django**, reproduzidos no HEAD. Outros **183 módulos** ficaram bloqueados na importação por Django ou `freezegun`. Entre eles estão `test_c20_juiz3_outbox.py`, `test_e4c_f5_guarda_reconciliador.py`, `test_selo_rejuncao_celula.py` e `test_selo_lavrado_orfaos.py`. Os 5 testes estruturais de `test_e1_v15e_contrato_de_saida.py` passaram em execução isolada por AST. `requirements.txt:13` `requirements.txt:43` `chamados/tests/test_e1_v15e_contrato_de_saida.py:178`
+
+Arquivos executados na rodada ampliada, sob `chamados/tests/`:
+
+```text
+test_bug_par_sem_banco.py                 test_e1_fila_v2_2_recusa.py
+test_e1_fila_v2_2_trava.py                test_e3_c8c_sem_banco.py
+test_e3_catraca_respondedores.py          test_e3_degrau_dono_e_porta.py
+test_e3_pendentes_app.py                   test_e3_r3_c14_sem_banco.py
+test_e3_r3_c5_sem_banco.py                test_e3_r3_c6_sem_banco.py
+test_e3_r3_c7_sem_banco.py                test_e3_tarefa_admin_sem_banco.py
+test_e4_c20.py                            test_e4_expand.py
+test_e4b_c4v11_memoria.py                 test_e4b_c4v7_memoria.py
+test_e4b_c6_memoria.py                    test_e4b_classe_e_memoria.py
+test_e4c_f5_selo_chamada.py               test_e4c_f6f7_c14_lei3_pela_leitura.py
+test_os6_consumidor_horizonte_memoria.py  test_os6_relogio_memoria.py
+test_raiz_disputa_col265.py               test_raiz_disputa_costura.py
+```
+
+### Quem lê `julgado_em` e `janela_expira_em`
+
+- `esta_stale` lê os dois campos. `relogio_virou` compara a expiração com o dia local. A tarefa do dia e o auditor S6 consultam `esta_stale`. `chamados/veredito_lavrado.py:107` `chamados/veredito_lavrado.py:224` `chamados/services/tarefa_do_dia.py:489` `chamados/management/commands/auditar_invariantes_chamados.py:1192`
+- A varredura do raio-X lê os dois campos e abastece o comando de relavra. `chamados/services/raiox.py:34` `chamados/management/commands/lavrar_perguntas_stale.py:60`
+- A foto usada para desfazer uma lavra e a foto de reversão do passivo leem os dois campos. O backfill compara `janela_expira_em` e também atribui `julgado_em` antes da gravação em lote. `chamados/veredito_lavrado.py:289` `chamados/models.py:3569` `chamados/services/passivo_validado.py:69` `chamados/services/passivo_validado.py:88` `chamados/management/commands/backfill_veredito_lavrado.py:135`
+
+**Commit pendente.** As permissões da cópia deixam `.git` somente leitura. Mensagem preparada: [nao verificado]
+
+```text
+OBRA: FIM-DE-SEMANA-JA-OS-6-DO-RETRATO
+LEI-AKITA: origem=chamados/reconciliador.py:1517, testemunha=escala/models.py:1874 e ponto/portas/celula.py:994, RED=chamados/tests/test_os6_consumidor_horizonte_memoria.py:42, quem-mais-le=chamados/veredito_lavrado.py:224 e chamados/services/raiox.py:34 e chamados/services/tarefa_do_dia.py:489 e chamados/management/commands/auditar_invariantes_chamados.py:1192, juizes novos=0, padrao=juiz unico
+```
 
 ## 30/11 13:31 · sessao 8d73a1723e45 · RESOLVER-PASSA-NA-FRENTE · leitura · origem=Code
 
@@ -727,72 +1120,4 @@ BLOQUEIA 3
 
 **B1 e alcance da prova.** No delta fornecido, o registro B1 só realinha endereços. Na cópia, as quatro verificações de contagem, identidade, linhas e composição passaram. O censo mediu **78 B1**, **81 derivações registradas** e **785 arquivos no universo**. No delta de produção, as três cascas mantêm a gravação em `registrar_batida`. A leitura de relógio introduzida no painel fica na borda. O `except` do retroativo e o `default:'E'` da v2 seguem como caminhos existentes. As sondas rodaram em memória, com dublês e Jinja2 para os fragmentos. Ancestralidade Git, suíte integrada, navegador, APK, banco, logs e efeito em produção [nao verificado]. `app/core/tests/test_medida_turno_do_par.py:111–112,263–264,338–349,505–525,550–579` · `app/api/views.py:556–587,639–659` · `app/api/views_core.py:542–573,630–650` · `app/ponto/services/triagem_batida.py:703–717` · `app/ponto/registro_batida.py:168–187` · `app/core/views.py:242–259` · `app/templates/ponto/bater_ponto_v2.html:104`
 
-## 30/11 05:33 · sessao ecf04a18a388 · TELA-DIZ-TIPO-DO-TOQUE · construtor · origem=Code
-
-A tipo11 está implementada na cópia. Com `E 07:02`, `S 12:01` e relógio fixo às `12:30`, o painel mostra **Bater ponto** e mantém a cor de turno aberto. Quando o juiz sugere `S`, o botão usa o rótulo do catálogo em minúsculas. A view passa o mesmo `agora` para presença, alertas e próximo tipo. [core/views.py:243](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/core/views.py:243) · `templates/core/dashboard_colaborador_v2.html:32,38` · `ponto/tests/test_bater_legado_tipo_sugerido.py:100`
-
-### RED-CERTO
-
-| Regra | Saída na tipo10 | Mutante executado em memória |
-|---|---|---|
-| Códigos nomeados em `Batida` | `AssertionError` apontou `ponto/catalogo/__init__.py:3 TIPO_ENTRADA`, `:4 TIPO_SAIDA` e o par `ENTRADA, SAIDA` do PDF na linha 58. | Reintroduzir os literais no pacote ou no PDF derrubou a catraca em duas execuções independentes. `ponto/tests/test_contract_no_raw_tipo_judgment.py:295` |
-| `mensagem` dos kernels | `AssertionError: 0 != 1 : desvio às 07:03` nos dois kernels. A catraca antiga também deixou passar a variável sobrescrita e a escrita por subscript. | Substituir o valor de `mensagem` por uma expressão que fabrica `Entrada registrada às 07:03` nesse minuto caiu na catraca nas linhas `787` e `781`. O C3 caiu com `Entrada registrada às 07:03 != Chegada registrada às 07:03`. Apagar a nova checagem estrutural também derrubou o teste da catraca. `ponto/tests/test_contract_no_raw_tipo_judgment.py:229,314` · `api/views.py:787` · `api/views_core.py:781` · `ponto/tests/test_dedup_retratada_c3.py:129` |
-| Texto do painel | `AssertionError: 'Bater saída' != 'Bater ponto'` às `12:30` e `'Bater saída' != 'Bater partida'` às `08:30` com o catálogo de teste. | Restaurar a condição `turno_aberto` e o texto literal reproduziu as duas falhas. `templates/core/dashboard_colaborador_v2.html:38` · `ponto/tests/test_bater_legado_tipo_sugerido.py:100` |
-
-O C3 ampliado passou no HEAD limpo e caiu com o desvio do ver8. Ele exercita criação nas três cascas às `07:03` e `18:03`, com instantes injetados. O campo `Batida.tipo` resolveu para o mesmo `CharField(max_length=1)` e as mesmas escolhas antes e depois, no ensaio em memória. O C3 agora importa `Batida.TIPO_CHOICES` e inclui a asserção de `deconstruct()` para o Django. `ponto/tests/test_dedup_retratada_c3.py:52,129` · `ponto/migrations/0001_initial.py:63`
-
-### Quem escreve e quem lê
-
-| Campo | Escritor e leitores |
-|---|---|
-| `Batida.ENTRADA` / `Batida.SAIDA` | `ponto/models.py:12` define os códigos e monta as escolhas. Leem os dois kernels (`api/views.py:424,591,619,762` e `api/views_core.py:410,582,610,756`), a triagem (`ponto/services/triagem_batida.py:642`), o painel (`core/views.py:258`), o C2 (`ponto/tests/test_dedup_retratada_c2.py:65`) e os glifos do PDF (`relatorios/pdf_espelho.py:67,106`). |
-| `TIPO_CHOICES` | `ponto/models.py:14` define. Leem o campo (`ponto/models.py:29`), `rotulos_batida()` (`ponto/services/resposta_batida.py:7`), o diagnóstico (`ponto/services/diagnostico_escala.py:130`), a frase do dia (`ponto/services/dia_decidido.py:114`) e o C3 (`ponto/tests/test_dedup_retratada_c3.py:63`). |
-| `tipo_sugerido` e rótulo | `proximo_tipo_de` decide (`ponto/turnos.py:2488`). O painel publica `tipo_sugerido` e deriva `rotulo_botao` de `rotulos_batida()` (`core/views.py:257,276,277`). O botão lê as duas chaves (`templates/core/dashboard_colaborador_v2.html:38`). A triagem publica `tipo_sugerido` (`ponto/services/triagem_batida.py:209`) e a view projeta `rotulo_tipo_sugerido` (`ponto/views.py:283`). Leem `templates/ponto/triagem/apto.html:88,96,275` e `templates/ponto/bater_ponto_v2.html:83,104,117`. |
-| `mensagem` | `mensagem_batida_registrada` compõe o texto (`ponto/services/resposta_batida.py:16`). Os kernels publicam criação, dedup, reuso e colisão (`api/views.py:532,661,787` e `api/views_core.py:518,652,781`). A v2 lê `d.mensagem` no sucesso e no aviso (`templates/ponto/bater_ponto_v2.html:177,183`). Leitura pelo APK [nao verificado]. |
-| `turno_aberto` | O painel escreve o booleano de presença (`core/views.py:254,275`). O único leitor desse booleano no template é a cor do botão (`templates/core/dashboard_colaborador_v2.html:32`). A triagem escreve o retrato do turno (`ponto/services/triagem_batida.py:193`), lido pela guarda do POST, pelo cartão e pela confirmação (`ponto/views.py:339`, `templates/ponto/triagem/apto.html:56`, `templates/ponto/triagem/turno_confirmar.html:6`). Os dois `/api/me` publicam seu booleano (`api/views.py:352`, `api/views_core.py:340`). |
-
-**Verificação local** — `Ran 70 tests … OK` e `Ran 54 tests … OK` nas rodadas em memória, com dublês de Django e Jinja2 para os fragmentos. O pacote `ponto/catalogo` ficou vazio. Também migrei os glifos do PDF para `Batida` e comparei as coordenadas e a legenda antes e depois. Atualizei sete endereços de um registro de linhas que já divergia no HEAD, com os mesmos critérios e contagens. `ponto/catalogo/__init__.py` · `relatorios/pdf_espelho.py:67,106` · `core/tests/test_medida_turno_do_par.py:263,338,566` · `api/tests/test_contract_paridade_kernels.py:26`
-
-A suíte Django integrada ficou bloqueada por `ModuleNotFoundError: No module named 'django.core'`. Dashboard com banco, S126 integrado, admin, Chromium, a lista exata do item 6 do brief tipo10 e produção [nao verificado]. Nenhum arquivo de migration foi acrescentado. `manage.py:9` · `core/tests/test_dashboard_badge.py:10` · `ponto/tests/test_f7_ramo_quente.py:113` · `ponto/tests/test_dedup_retratada_c3.py:59`
-
-LEI-AKITA: origem=`ponto/models.py:12`, `ponto/turnos.py:2488`, `ponto/services/resposta_batida.py:16`, testemunha=`core/views.py:257` e `api/views.py:787` / `api/views_core.py:781`, RED=`ponto/tests/test_contract_no_raw_tipo_judgment.py:295,314`, `ponto/tests/test_dedup_retratada_c3.py:129` e `ponto/tests/test_bater_legado_tipo_sugerido.py:100`, quem-mais-le=`ponto/services/triagem_batida.py:209,642`, `relatorios/pdf_espelho.py:106` e `templates/ponto/bater_ponto_v2.html:177`, juizes novos=0 (`core/views.py:255`), padrao=Single Source of Truth
-
-## 30/11 05:18 · sessao 730d103f19b2 · TELA-DIZ-TIPO-DO-TOQUE · verificador · origem=Code
-
-BLOQUEIA 2
-
-**BLOQUEIA 1 — Item 1 do opus 5d. A cura fecha o desvio no serializador, mas a classe segue aberta.** `mensagem_batida_registrada` só lê `tipo` na guarda `not in catalogo`, em `{tipo!r}` para código desconhecido e em `catalogo[tipo]`. A permissão para `.get()` saiu. Nos formulários ativos, o legado e a v2 leem o catálogo, e o sucesso online da v2 mostra a mensagem da API. `app/ponto/services/resposta_batida.py:7–25` · `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:200–238,316–333` · `app/templates/ponto/triagem/apto.html:85–98` · `app/templates/ponto/bater_ponto_v2.html:83,104–117,160–184`
-
-- **Trajetória na cópia.** O dashboard do colaborador mostra **“Bater saída”** pelo booleano `turno_aberto`, com texto literal, no link para `/ponto/bater-v2/`. Na volta do almoço, o juiz de presença pode devolver turno aberto enquanto o juiz do próximo tipo devolve `E`. É o mesmo caso exercitado pelo RED legado. `app/core/views.py:248–271` · `app/ponto/utils.py:214–219` · `app/templates/core/dashboard_colaborador_v2.html:31–38` · `app/ponto/turnos.py:2488–2495` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:82–106`
-- **Mutante que sobrevive.** Em memória, desloquei o desvio das 07:03 para o campo `mensagem` de cada kernel. A comparação por f-string e o rótulo montado fora do catálogo deram zero achados nos dois detectores. Os 46 testes C1–C4 passaram. Com `E → Chegada`, os dois mutantes responderam **“Entrada registrada às 07:03”**. O produto tipo × status × minuto cobre o serializador. O teste de criação nas três cascas usa o instante fixo de 18:03. `app/api/views.py:782–787` · `app/api/views_core.py:775–781` · `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:142–177,200–245` · `app/ponto/tests/test_dedup_retratada_c3.py:52–82,127–142` · `app/ponto/tests/test_dedup_retratada_c1.py:19–26`
-
-**BLOQUEIA 2 — `TIPO_ENTRADA` e `TIPO_SAIDA` são uma segunda fonte do código.** O pacote declara `E/S` por literal. O modelo declara os mesmos códigos de forma independente em `Batida.TIPO_CHOICES`, que alimenta o campo e a projeção de rótulos. A mudança também contorna a catraca na prática: ela veda os literais dentro das funções de registro, enquanto as declarações importadas ficam fora dessa inspeção. A intenção do autor é [nao verificado]. `app/ponto/catalogo/__init__.py:1–4` · `app/ponto/models.py:11–15,25–27` · `app/ponto/services/resposta_batida.py:7–13` · `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:25–31,223–245,247–259`
-
-- **Quem escreve e lê.** O pacote escreve ambos os nomes. Cada kernel lê ambos na validação, `TIPO_SAIDA` no ramo de saída e `TIPO_ENTRADA` na anomalia de entrada e na resolução da entrada sincronizada. A triagem lê `TIPO_SAIDA` na guarda de saída órfã. O C2 importa `TIPO_ENTRADA` e o injeta no ambiente de teste. `app/ponto/catalogo/__init__.py:3–4` · `app/api/views.py:9,424,591,619,762` · `app/api/views_core.py:10,410,582,610,756` · `app/ponto/services/triagem_batida.py:13,642` · `app/ponto/tests/test_dedup_retratada_c2.py:16,153`
-- **Fonte única.** Hoje o contrato do campo está em `Batida.TIPO_CHOICES`. Uma definição nomeada dos códigos pode morar em `ponto.catalogo` se o modelo construir `TIPO_CHOICES` a partir dela e os validadores lerem essa mesma definição. O C3 hoje exige uma lista literal no modelo via `ast.literal_eval`, então essa prova teria de ler as escolhas resultantes. `app/ponto/models.py:11–15,27` · `app/ponto/catalogo/__init__.py:3–4` · `app/ponto/tests/test_dedup_retratada_c3.py:55–65`
-
-### Itens 2–5 do opus 5d
-
-| Item | Resultado |
-|---|---|
-| **2. Retrato e confirmação da triagem** | **Curado para o retrato de presença.** `turno_aberto` recebe `None` ou uma projeção de `Turno.entrada` do juiz registrado, com ID, data, hora e idade. A confirmação comum lê esse retrato. O mutante que volta a usar o pareamento sem ata perdeu a entrada das 23:00, deixou de pedir confirmação e chamou o ramo de registro. Tirar a guarda também derrubou os REDs. A sonda usa dublê do ramo de registro. `app/core/juizes.py:215–219` · `app/ponto/services/triagem_batida.py:193–211` · `app/ponto/views.py:339–375` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:39–45,108–157` |
-| **3. `hora_entrada` em `/api/me`** | **Curado nos dois kernels.** O booleano e a hora vêm do mesmo `Turno`. A consulta do dia só conta batidas. `primeira_entrada_gravada` foi removida. Reintroduzir a busca da primeira `E` de hoje derrubou o teste em cada kernel, com `None` no lugar de `22:00` quando `batidas_hoje=0`. `app/api/views.py:294–307,352–355` · `app/api/views_core.py:282–295,340–343` · `app/ponto/turnos.py:2320–2334` · `app/ponto/tests/test_api_me_hora_entrada.py:13–25,39–55` |
-| **4. FILA — S126** | **Intocado no delta.** O primeiro `if` abre ou atualiza o chamado e segue para o registro para revisão, pulando o `elif` da confirmação. O teste antigo exige o chamado, a gravação e a marca de revisão. `app/ponto/views.py:298–339,369–375` · `app/ponto/services/triagem_batida.py:689–717` · `app/ponto/tests/test_f7_ramo_quente.py:113–127` |
-| **5. FILA — `entradas_sem_saida` e `tem_bloqueio_turno`** | **Intocados no delta.** A triagem ainda roda `parear_turnos` sem ata, e o helper de órfãs chamado pelos dois `/api/me` também. Em memória, com `E 20:00` e `E 07:00` cujo papel na ata era `S`, o juiz devolveu turno fechado às 11:00. A lista legada manteve as duas entradas, disparou S126 e chamou o ramo de registro no dublê. Nos `/api/me`, `regularizacao_obrigatoria=False` mantém `entradas_pendentes=[]`. `app/ponto/services/triagem_batida.py:18–32,176–191,210–228` · `app/ponto/turnos.py:2305–2317` · `app/ponto/utils_turno_orfao.py:19–47` · `app/ponto/views.py:298–338,369–375` · `app/api/views.py:324–351` · `app/api/views_core.py:312–339` |
-
-### Quem escreve e quem lê
-
-| Campo | Escritor e leitores |
-|---|---|
-| `turno_aberto` e `hora_entrada` | A triagem escreve o retrato lido pela guarda do POST, pelo cartão de `apto` e pela confirmação. Os kernels escrevem o booleano e `hora_entrada` no JSON. O dashboard escreve seu próprio booleano via `colaborador_tem_turno_aberto`; o botão inicial o lê para cor e texto. Geofence e ping geo também leem `Turno.entrada` pelo juiz. Leitura de `hora_entrada` pelo cliente nativo [nao verificado]. `app/ponto/services/triagem_batida.py:193–205` · `app/ponto/views.py:339,3134–3142` · `app/templates/ponto/triagem/apto.html:56–59` · `app/templates/ponto/triagem/turno_confirmar.html:4–7` · `app/api/views.py:304–305,352–353` · `app/api/views_core.py:292–293,340–341` · `app/core/views.py:248–271` · `app/templates/core/dashboard_colaborador_v2.html:31–38` · `app/ponto/services/geofence.py:217–223` |
-| `tipo_sugerido` e `rotulo_tipo_sugerido` | A triagem escreve o retorno de `proximo_tipo_de`. A view lê o código, indexa `rotulos_batida` e escreve o rótulo. `apto` lê ambos no botão e no hidden, e seu JS lê `data-rotulo` no aviso offline. A v2 lê o código no selo, no hidden e no botão, e usa o mapa diretamente. Os kernels publicam a sugestão como `proxima_batida`. `app/ponto/services/triagem_batida.py:206–209` · `app/ponto/views.py:268–283` · `app/templates/ponto/triagem/apto.html:88–97,275–280` · `app/templates/ponto/bater_ponto_v2.html:83,104–117,383–399` · `app/api/views.py:306–307,354` · `app/api/views_core.py:294–295,342` |
-| `rotulo_batida` | O ramo quente escreve a partir de `batida.tipo` devolvido pela porta. `apto` e v2 leem no sucesso HTML. Na v2 online, o texto vem de `mensagem`. Nos kernels, criação, dedup, reuso e colisão usam o serializador. O dedup direto e a colisão do legado têm respostas próprias, sem rótulo de tipo. `app/ponto/services/triagem_batida.py:669–673,718–730,762–766` · `app/templates/ponto/triagem/apto.html:15` · `app/templates/ponto/bater_ponto_v2.html:51,160–184` · `app/api/views.py:529–532,660–664,772–789` · `app/api/views_core.py:515–518,651–655,766–783` |
-| Código enviado `tipo` | `apto` envia o hidden. A confirmação envia `E` e `confirmar=sim`. Os formulários frios já usam a mesma chave para ações. A v2 envia `FormData` à API. Offline, os templates passam o código ao PWA, que o escreve no IndexedDB, relê e reenvia. A view legada lê `POST` e encaminha `E/S`. Os kernels leem `request.data`, validam, fazem dedup e podem corrigir o tipo pelo juiz ao vivo ou pelos marcos no retroativo. A gravação nas três cascas passa por `registrar_batida`. `app/templates/ponto/triagem/apto.html:88,227–232,275` · `app/templates/ponto/triagem/turno_confirmar.html:9–14` · `app/templates/ponto/triagem/turno_regularizar.html:19–21` · `app/templates/ponto/triagem/fora_horario.html:20–24` · `app/templates/ponto/bater_ponto_v2.html:357–399` · `app/static/pwa.js:107–122,126–157` · `app/ponto/views.py:291–296,355–375` · `app/api/views.py:418–424,527–532,552–587,645–646` · `app/api/views_core.py:404–410,513–518,538–573,636–637` · `app/ponto/services/triagem_batida.py:703–717` · `app/ponto/registro_batida.py:175–187` |
-
-### FILA e alcance da prova
-
-- **Outros leitores.** O painel `/ponto/turnos-abertos/` escolhe a última entrada de `turnos_do_colab` com corte próprio de 26 h. É pendência registrada, fora dos três retratos reparados. A tela do DP `/ponto/offline-pendentes/` mostra `Entrada`/`Saída` por literal. O template antigo também guarda literais. Rota ativa que renderize esse template antigo [nao verificado]. `app/ponto/views.py:385–423,511–516` · `app/core/juizes.py:808–809` · `app/ponto/urls.py:11–15,79` · `app/templates/ponto/batidas_offline_pendentes.html:59–64` · `app/templates/ponto/bater_ponto.html:14–24,161–178`
-- **Caracterização antiga.** `test_bater_turno_aberto_por_dia` inverte a asserção da `E` de dois dias atrás e remove o contador local por dia civil. Há razão válida: o teste antigo exercitava a própria réplica, e o juiz vigente carrega dois dias anteriores e admite turno sem expiração pela escala. O teste novo caracteriza o juiz para o caso sem escala rígida. A caracterização de ponta do noturno expirado continua em outro teste. O legado voltou a exigir o render final `apto.html` e `sucesso=True`, com sucesso injetado pelo dublê. `app/ponto/tests/test_bater_turno_aberto_por_dia.py:15–29` · `app/ponto/turnos.py:2013–2026,2029–2043,2242–2261` · `app/ponto/tests/test_api_me_turno_aberto_nucleo.py:44–66` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:39–45,119–124`
-- **Prova executada.** O desvio da ver7 aos 07:03 no próprio serializador caiu na catraca e na matriz de 25.920 combinações. A rodada em memória teve 53 testes verdes com dublês, mais 8 da catraca em rodada separada. Usei Jinja2 para o fragmento legado porque o ambiente não tinha Django completo. No delta fornecido, as mudanças de produção preservam as chamadas à porta e reutilizam `agora`; não identifiquei novo escritor de `Batida`, leitura de relógio, `except` ou fallback nesses trechos. Suite integrada, admin, Chromium, ancestralidade Git e comportamento em produção [nao verificado]. `app/ponto/tests/test_dedup_retratada_c3.py:52–82` · `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:241–268,316–357` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:10,58–80,101–106` · `app/ponto/tests/test_chokepoint_batida_gate.py:42–81` · `app/ponto/services/triagem_batida.py:129–130,193–205,642–655,703–717` · `app/api/views.py:294–305,645–646` · `app/api/views_core.py:282–293,636–637`
-
-_9494 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9496 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
