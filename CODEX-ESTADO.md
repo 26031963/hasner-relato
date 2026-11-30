@@ -1,7 +1,45 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 05:10** · publicado em **30/11/2026 05:13** (UTC-3)
+> Ultima resposta processada: **30/11/2026 05:18** · publicado em **30/11/2026 05:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/11 05:18 · sessao 730d103f19b2 · TELA-DIZ-TIPO-DO-TOQUE · verificador · origem=Code
+
+BLOQUEIA 2
+
+**BLOQUEIA 1 — Item 1 do opus 5d. A cura fecha o desvio no serializador, mas a classe segue aberta.** `mensagem_batida_registrada` só lê `tipo` na guarda `not in catalogo`, em `{tipo!r}` para código desconhecido e em `catalogo[tipo]`. A permissão para `.get()` saiu. Nos formulários ativos, o legado e a v2 leem o catálogo, e o sucesso online da v2 mostra a mensagem da API. `app/ponto/services/resposta_batida.py:7–25` · `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:200–238,316–333` · `app/templates/ponto/triagem/apto.html:85–98` · `app/templates/ponto/bater_ponto_v2.html:83,104–117,160–184`
+
+- **Trajetória na cópia.** O dashboard do colaborador mostra **“Bater saída”** pelo booleano `turno_aberto`, com texto literal, no link para `/ponto/bater-v2/`. Na volta do almoço, o juiz de presença pode devolver turno aberto enquanto o juiz do próximo tipo devolve `E`. É o mesmo caso exercitado pelo RED legado. `app/core/views.py:248–271` · `app/ponto/utils.py:214–219` · `app/templates/core/dashboard_colaborador_v2.html:31–38` · `app/ponto/turnos.py:2488–2495` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:82–106`
+- **Mutante que sobrevive.** Em memória, desloquei o desvio das 07:03 para o campo `mensagem` de cada kernel. A comparação por f-string e o rótulo montado fora do catálogo deram zero achados nos dois detectores. Os 46 testes C1–C4 passaram. Com `E → Chegada`, os dois mutantes responderam **“Entrada registrada às 07:03”**. O produto tipo × status × minuto cobre o serializador. O teste de criação nas três cascas usa o instante fixo de 18:03. `app/api/views.py:782–787` · `app/api/views_core.py:775–781` · `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:142–177,200–245` · `app/ponto/tests/test_dedup_retratada_c3.py:52–82,127–142` · `app/ponto/tests/test_dedup_retratada_c1.py:19–26`
+
+**BLOQUEIA 2 — `TIPO_ENTRADA` e `TIPO_SAIDA` são uma segunda fonte do código.** O pacote declara `E/S` por literal. O modelo declara os mesmos códigos de forma independente em `Batida.TIPO_CHOICES`, que alimenta o campo e a projeção de rótulos. A mudança também contorna a catraca na prática: ela veda os literais dentro das funções de registro, enquanto as declarações importadas ficam fora dessa inspeção. A intenção do autor é [nao verificado]. `app/ponto/catalogo/__init__.py:1–4` · `app/ponto/models.py:11–15,25–27` · `app/ponto/services/resposta_batida.py:7–13` · `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:25–31,223–245,247–259`
+
+- **Quem escreve e lê.** O pacote escreve ambos os nomes. Cada kernel lê ambos na validação, `TIPO_SAIDA` no ramo de saída e `TIPO_ENTRADA` na anomalia de entrada e na resolução da entrada sincronizada. A triagem lê `TIPO_SAIDA` na guarda de saída órfã. O C2 importa `TIPO_ENTRADA` e o injeta no ambiente de teste. `app/ponto/catalogo/__init__.py:3–4` · `app/api/views.py:9,424,591,619,762` · `app/api/views_core.py:10,410,582,610,756` · `app/ponto/services/triagem_batida.py:13,642` · `app/ponto/tests/test_dedup_retratada_c2.py:16,153`
+- **Fonte única.** Hoje o contrato do campo está em `Batida.TIPO_CHOICES`. Uma definição nomeada dos códigos pode morar em `ponto.catalogo` se o modelo construir `TIPO_CHOICES` a partir dela e os validadores lerem essa mesma definição. O C3 hoje exige uma lista literal no modelo via `ast.literal_eval`, então essa prova teria de ler as escolhas resultantes. `app/ponto/models.py:11–15,27` · `app/ponto/catalogo/__init__.py:3–4` · `app/ponto/tests/test_dedup_retratada_c3.py:55–65`
+
+### Itens 2–5 do opus 5d
+
+| Item | Resultado |
+|---|---|
+| **2. Retrato e confirmação da triagem** | **Curado para o retrato de presença.** `turno_aberto` recebe `None` ou uma projeção de `Turno.entrada` do juiz registrado, com ID, data, hora e idade. A confirmação comum lê esse retrato. O mutante que volta a usar o pareamento sem ata perdeu a entrada das 23:00, deixou de pedir confirmação e chamou o ramo de registro. Tirar a guarda também derrubou os REDs. A sonda usa dublê do ramo de registro. `app/core/juizes.py:215–219` · `app/ponto/services/triagem_batida.py:193–211` · `app/ponto/views.py:339–375` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:39–45,108–157` |
+| **3. `hora_entrada` em `/api/me`** | **Curado nos dois kernels.** O booleano e a hora vêm do mesmo `Turno`. A consulta do dia só conta batidas. `primeira_entrada_gravada` foi removida. Reintroduzir a busca da primeira `E` de hoje derrubou o teste em cada kernel, com `None` no lugar de `22:00` quando `batidas_hoje=0`. `app/api/views.py:294–307,352–355` · `app/api/views_core.py:282–295,340–343` · `app/ponto/turnos.py:2320–2334` · `app/ponto/tests/test_api_me_hora_entrada.py:13–25,39–55` |
+| **4. FILA — S126** | **Intocado no delta.** O primeiro `if` abre ou atualiza o chamado e segue para o registro para revisão, pulando o `elif` da confirmação. O teste antigo exige o chamado, a gravação e a marca de revisão. `app/ponto/views.py:298–339,369–375` · `app/ponto/services/triagem_batida.py:689–717` · `app/ponto/tests/test_f7_ramo_quente.py:113–127` |
+| **5. FILA — `entradas_sem_saida` e `tem_bloqueio_turno`** | **Intocados no delta.** A triagem ainda roda `parear_turnos` sem ata, e o helper de órfãs chamado pelos dois `/api/me` também. Em memória, com `E 20:00` e `E 07:00` cujo papel na ata era `S`, o juiz devolveu turno fechado às 11:00. A lista legada manteve as duas entradas, disparou S126 e chamou o ramo de registro no dublê. Nos `/api/me`, `regularizacao_obrigatoria=False` mantém `entradas_pendentes=[]`. `app/ponto/services/triagem_batida.py:18–32,176–191,210–228` · `app/ponto/turnos.py:2305–2317` · `app/ponto/utils_turno_orfao.py:19–47` · `app/ponto/views.py:298–338,369–375` · `app/api/views.py:324–351` · `app/api/views_core.py:312–339` |
+
+### Quem escreve e quem lê
+
+| Campo | Escritor e leitores |
+|---|---|
+| `turno_aberto` e `hora_entrada` | A triagem escreve o retrato lido pela guarda do POST, pelo cartão de `apto` e pela confirmação. Os kernels escrevem o booleano e `hora_entrada` no JSON. O dashboard escreve seu próprio booleano via `colaborador_tem_turno_aberto`; o botão inicial o lê para cor e texto. Geofence e ping geo também leem `Turno.entrada` pelo juiz. Leitura de `hora_entrada` pelo cliente nativo [nao verificado]. `app/ponto/services/triagem_batida.py:193–205` · `app/ponto/views.py:339,3134–3142` · `app/templates/ponto/triagem/apto.html:56–59` · `app/templates/ponto/triagem/turno_confirmar.html:4–7` · `app/api/views.py:304–305,352–353` · `app/api/views_core.py:292–293,340–341` · `app/core/views.py:248–271` · `app/templates/core/dashboard_colaborador_v2.html:31–38` · `app/ponto/services/geofence.py:217–223` |
+| `tipo_sugerido` e `rotulo_tipo_sugerido` | A triagem escreve o retorno de `proximo_tipo_de`. A view lê o código, indexa `rotulos_batida` e escreve o rótulo. `apto` lê ambos no botão e no hidden, e seu JS lê `data-rotulo` no aviso offline. A v2 lê o código no selo, no hidden e no botão, e usa o mapa diretamente. Os kernels publicam a sugestão como `proxima_batida`. `app/ponto/services/triagem_batida.py:206–209` · `app/ponto/views.py:268–283` · `app/templates/ponto/triagem/apto.html:88–97,275–280` · `app/templates/ponto/bater_ponto_v2.html:83,104–117,383–399` · `app/api/views.py:306–307,354` · `app/api/views_core.py:294–295,342` |
+| `rotulo_batida` | O ramo quente escreve a partir de `batida.tipo` devolvido pela porta. `apto` e v2 leem no sucesso HTML. Na v2 online, o texto vem de `mensagem`. Nos kernels, criação, dedup, reuso e colisão usam o serializador. O dedup direto e a colisão do legado têm respostas próprias, sem rótulo de tipo. `app/ponto/services/triagem_batida.py:669–673,718–730,762–766` · `app/templates/ponto/triagem/apto.html:15` · `app/templates/ponto/bater_ponto_v2.html:51,160–184` · `app/api/views.py:529–532,660–664,772–789` · `app/api/views_core.py:515–518,651–655,766–783` |
+| Código enviado `tipo` | `apto` envia o hidden. A confirmação envia `E` e `confirmar=sim`. Os formulários frios já usam a mesma chave para ações. A v2 envia `FormData` à API. Offline, os templates passam o código ao PWA, que o escreve no IndexedDB, relê e reenvia. A view legada lê `POST` e encaminha `E/S`. Os kernels leem `request.data`, validam, fazem dedup e podem corrigir o tipo pelo juiz ao vivo ou pelos marcos no retroativo. A gravação nas três cascas passa por `registrar_batida`. `app/templates/ponto/triagem/apto.html:88,227–232,275` · `app/templates/ponto/triagem/turno_confirmar.html:9–14` · `app/templates/ponto/triagem/turno_regularizar.html:19–21` · `app/templates/ponto/triagem/fora_horario.html:20–24` · `app/templates/ponto/bater_ponto_v2.html:357–399` · `app/static/pwa.js:107–122,126–157` · `app/ponto/views.py:291–296,355–375` · `app/api/views.py:418–424,527–532,552–587,645–646` · `app/api/views_core.py:404–410,513–518,538–573,636–637` · `app/ponto/services/triagem_batida.py:703–717` · `app/ponto/registro_batida.py:175–187` |
+
+### FILA e alcance da prova
+
+- **Outros leitores.** O painel `/ponto/turnos-abertos/` escolhe a última entrada de `turnos_do_colab` com corte próprio de 26 h. É pendência registrada, fora dos três retratos reparados. A tela do DP `/ponto/offline-pendentes/` mostra `Entrada`/`Saída` por literal. O template antigo também guarda literais. Rota ativa que renderize esse template antigo [nao verificado]. `app/ponto/views.py:385–423,511–516` · `app/core/juizes.py:808–809` · `app/ponto/urls.py:11–15,79` · `app/templates/ponto/batidas_offline_pendentes.html:59–64` · `app/templates/ponto/bater_ponto.html:14–24,161–178`
+- **Caracterização antiga.** `test_bater_turno_aberto_por_dia` inverte a asserção da `E` de dois dias atrás e remove o contador local por dia civil. Há razão válida: o teste antigo exercitava a própria réplica, e o juiz vigente carrega dois dias anteriores e admite turno sem expiração pela escala. O teste novo caracteriza o juiz para o caso sem escala rígida. A caracterização de ponta do noturno expirado continua em outro teste. O legado voltou a exigir o render final `apto.html` e `sucesso=True`, com sucesso injetado pelo dublê. `app/ponto/tests/test_bater_turno_aberto_por_dia.py:15–29` · `app/ponto/turnos.py:2013–2026,2029–2043,2242–2261` · `app/ponto/tests/test_api_me_turno_aberto_nucleo.py:44–66` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:39–45,119–124`
+- **Prova executada.** O desvio da ver7 aos 07:03 no próprio serializador caiu na catraca e na matriz de 25.920 combinações. A rodada em memória teve 53 testes verdes com dublês, mais 8 da catraca em rodada separada. Usei Jinja2 para o fragmento legado porque o ambiente não tinha Django completo. No delta fornecido, as mudanças de produção preservam as chamadas à porta e reutilizam `agora`; não identifiquei novo escritor de `Batida`, leitura de relógio, `except` ou fallback nesses trechos. Suite integrada, admin, Chromium, ancestralidade Git e comportamento em produção [nao verificado]. `app/ponto/tests/test_dedup_retratada_c3.py:52–82` · `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:241–268,316–357` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:10,58–80,101–106` · `app/ponto/tests/test_chokepoint_batida_gate.py:42–81` · `app/ponto/services/triagem_batida.py:129–130,193–205,642–655,703–717` · `app/api/views.py:294–305,645–646` · `app/api/views_core.py:282–293,636–637`
 
 ## 30/11 05:10 · sessao 5738a71526ed · TELA-DIZ-TIPO-DO-TOQUE · construtor · origem=Code
 
@@ -568,162 +606,4 @@ As referências `stdout JSON:1`, `:2` e `:3` identificam as três linhas JSON do
 
 **Próxima menor medição:** contar as órfãs sem evento nas empresas 2/3/4, recortando pela janela da comp. 11 de cada empresa e reaproveitando o predicado de leitura do vigia. O comando aceita filtro por colaborador, então o recorte por empresa e competência precisa ser aplicado na coleta. [app/ponto/management/commands/reconciliar_perguntas_orfas.py:24](/home/ronald/codex_ws/bf674e931a7acb37646a2aefc3be4e580d9bf787/app/ponto/management/commands/reconciliar_perguntas_orfas.py:24) · [app/chamados/reconciliador.py:1325](/home/ronald/codex_ws/bf674e931a7acb37646a2aefc3be4e580d9bf787/app/chamados/reconciliador.py:1325) · [app/ponto/janelas.py:54](/home/ronald/codex_ws/bf674e931a7acb37646a2aefc3be4e580d9bf787/app/ponto/janelas.py:54)
 
-## 30/11 02:51 · sessao 26325395ccb6 · E4C-F8 · leitura · origem=Code
-
-A sonda chama `flip_automatico --competencia` em seco, com o relógio fixado em **30/11/2026 às 07:12:00, America/Sao_Paulo**. O comando calcula a janela com todas as empresas ativas e chama o `avaliar_fila` da árvore montada. A separação entre empresas 2, 3 e 4 acontece só na saída. [app/config/crons.py:707](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/config/crons.py:707) · [app/ponto/management/commands/flip_automatico.py:24](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/management/commands/flip_automatico.py:24) · [app/config/settings/base.py:94](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/config/settings/base.py:94)
-
-- **Fronteira seco/apply.** O comando monta o lote e retorna em `:52` com `apply=False`. A chamada a `flip_tipo`, as notas e o push ficam depois desse retorno. A sonda ainda abre uma transação PostgreSQL `READ ONLY` e força rollback antes de imprimir. Uma exceção propagada sai com traceback e código 1 pelo `shell --command`. O seletor conserva seus próprios fallbacks, como o de `marcos_do_dia`. [app/ponto/management/commands/flip_automatico.py:38](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/management/commands/flip_automatico.py:38) · [app/ponto/management/commands/flip_automatico.py:52](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/management/commands/flip_automatico.py:52) · [app/ponto/management/commands/flip_automatico.py:69](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/management/commands/flip_automatico.py:69) · [app/ponto/management/commands/flip_automatico.py:79](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/management/commands/flip_automatico.py:79) · [app/ponto/services/flip_auto.py:71](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/services/flip_auto.py:71)
-- **O que sai.** `total_AUTO` conta PKs distintos de batida, incluindo os membros dos lotes. `itens_AUTO` conta os itens julgados AUTO. A sonda observa as perguntas da consulta real da fonte 2, antes da busca da vizinha, e publica também os PKs das vizinhas que a função devolveu. Agrupa `recusa_motivo` pelo valor exato e publica só o código do catálogo, um PK representativo e a contagem. O texto armazenado pode conter nome. [app/ponto/management/commands/flip_automatico.py:38](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/management/commands/flip_automatico.py:38) · [app/ponto/services/flip_auto.py:128](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/services/flip_auto.py:128) · [app/chamados/catalogo/recusa.py:96](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/chamados/catalogo/recusa.py:96) · [app/chamados/services/validacao.py:1016](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/chamados/services/validacao.py:1016)
-- **Custo.** O caminho seco da árvore nova faz varredura da competência, consulta turnos e simula a grade até duas vezes por candidato. Esse caminho usa pareamento e cálculo do realizado dos turnos, sem executar o motor de folha. O tempo e a carga em produção são [nao verificado]. [app/ponto/services/flip_auto.py:31](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/services/flip_auto.py:31) · [app/ponto/services/flip_auto.py:282](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/services/flip_auto.py:282) · [app/ponto/services/flip_auto.py:300](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/services/flip_auto.py:300) · [app/ponto/services/simular_dia.py:5](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/services/simular_dia.py:5) · [app/escala/utils.py:1952](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/escala/utils.py:1952) · [app/ponto/turnos.py:795](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/turnos.py:795)
-
-**Velho × novo.** Use o mesmo snapshot da sombra para os dois processos. Monte o `app/` de uma cópia já existente de `bf674e931` na primeira execução e o `app/` da nova na segunda. Compare os `batida_pks_AUTO` por empresa nos dois sentidos e confira `pergunta_pks_consulta_fonte2` para localizar diferenças na fonte 2. Use o contêiner direto abaixo. O `bin/sombra.sh --rodar` consulta a lavra em prod, grava arquivos e repõe a lavra na sombra antes de executar a sonda. A disponibilidade da cópia antiga, do snapshot e a compatibilidade da interface antiga são [nao verificado]. [bin/sombra.sh:136](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/bin/sombra.sh:136) · [bin/sombra.sh:157](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/bin/sombra.sh:157) · [bin/sombra.sh:182](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/bin/sombra.sh:182) · [bin/sombra.sh:483](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/bin/sombra.sh:483)
-
-Passe o bloco Python via stdin, por exemplo com um heredoc. Use `SONDA_ARVORE` para o caminho absoluto do `app/` já preparado, com `logs/` e `media/` como pontos de montagem, e `SONDA_ENV` para o env-file existente. Para o par na sombra, use `SONDA_SETTINGS=config.settings.sombra`, `SONDA_HOST=sombra_db`, `SONDA_DB=sombra` e `SONDA_FLIP_ALVO=sombra`. Para uma leitura só da árvore nova em prod, os valores correspondentes são `config.settings.saas`, `saas_db`, `saas_hasner` e `prod`. [bin/sombra.sh:72](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/bin/sombra.sh:72) · [bin/sombra.sh:179](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/bin/sombra.sh:179) · [app/config/settings/sombra.py:47](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/config/settings/sombra.py:47) · [app/config/settings/saas.py:83](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/config/settings/saas.py:83)
-
-`docker run --rm -i --read-only --log-driver=none --cpuset-cpus "${TESTE_CPUSET:-4-7}" --cpus 1 --network saas-hasner_default --env-file "$SONDA_ENV" -e DJANGO_SETTINGS_MODULE="$SONDA_SETTINGS" -e POSTGRES_HOST="$SONDA_HOST" -e POSTGRES_DB="$SONDA_DB" -e POSTGRES_PORT=5432 -e SONDA_FLIP_ALVO="$SONDA_FLIP_ALVO" -e 'PGOPTIONS=-c default_transaction_read_only=on' -e HTTP_PROXY=http://127.0.0.1:9 -e HTTPS_PROXY=http://127.0.0.1:9 --mount "type=bind,source=$SONDA_ARVORE,target=/app,readonly" --tmpfs /app/logs --tmpfs /app/media -w /app saas-hasner-core:latest python -B manage.py shell --command 'import sys; exec(compile(sys.stdin.read(), "<sonda-flip>", "exec"))'` [bin/sombra.sh:182](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/bin/sombra.sh:182) · [bin/recursos.sh:41](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/bin/recursos.sh:41)
-
-Se a cópia antiga estiver indisponível, a evidência histórica fica em **40=40 e 0/187 de paridade**, conforme o laudo fornecido, que remete a `logs/ESPINHA-BRIEFS/F8/brief.md:78` e `:110`. A árvore nova, sozinha, identifica os PKs candidatos **no snapshot lido**, com o relógio de decisão das 07:12. A igualdade por PK com a antiga, os dados presentes na hora real do cron e os flips efetivamente gravados são [nao verificado]. O `--apply` ainda verifica o usuário `sistema` e passa pelas guardas do escritor. [app/ponto/management/commands/flip_automatico.py:59](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/management/commands/flip_automatico.py:59) · [app/ponto/services/flip_batida.py:33](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/services/flip_batida.py:33)
-
-Conferi a sintaxe e o relatório em memória com o comando da cópia e ORM simulado. Totais, PKs, motivos e execução com PostgreSQL real são [nao verificado]. [app/ponto/management/commands/flip_automatico.py:21](/home/ronald/codex_ws/6d43fe48ff020298dc59f145368c2e7cf08aa41a/app/ponto/management/commands/flip_automatico.py:21)
-
-```python
-import io
-import json
-import os
-from collections import Counter, defaultdict
-from datetime import datetime, timezone as datetime_timezone
-from unittest.mock import patch
-from zoneinfo import ZoneInfo
-
-from django.core.management import call_command
-from django.db import connection, transaction
-from django.utils import timezone
-from django_tenants.utils import schema_context
-
-from chamados.catalogo.recusa import traduzir_recusa
-from chamados.models import PerguntaDisputa
-from colaboradores.models import Colaborador
-from ponto.models import Batida
-from ponto.services import flip_auto
-
-
-def sondar():
-    empresas = (2, 3, 4)
-    zona = ZoneInfo("America/Sao_Paulo")
-    referencia = datetime(2026, 11, 30, 7, 12, tzinfo=zona)
-    alvo = os.environ.get("SONDA_FLIP_ALVO", "sombra")
-    banco = {"prod": "saas_hasner", "sombra": "sombra"}[alvo]
-    if connection.settings_dict["NAME"] != banco:
-        raise RuntimeError("Banco configurado diverge do alvo da sonda")
-    if alvo == "sombra" and connection.settings_dict["HOST"] != "sombra_db":
-        raise RuntimeError("O ensaio exige o servidor sombra_db")
-
-    consultas_fonte2 = []
-    candidatos_fonte2 = set()
-    avaliacoes = []
-    avaliar_real = flip_auto.avaliar_fila
-    fonte2_real = flip_auto.fila_flip_recusas
-    manager = PerguntaDisputa.objects
-    filter_real = manager.filter
-
-    def observar_consulta(*args, **kwargs):
-        consulta = filter_real(*args, **kwargs)
-        consultas_fonte2.append(consulta)
-        return consulta
-
-    def observar_fonte2(*args, **kwargs):
-        with patch.object(manager, "filter", new=observar_consulta):
-            candidatos = fonte2_real(*args, **kwargs)
-        candidatos_fonte2.update(candidato[2] for candidato in candidatos)
-        return candidatos
-
-    def observar_avaliacao(*args, **kwargs):
-        resultado = avaliar_real(*args, **kwargs)
-        avaliacoes.append(resultado)
-        return resultado
-
-    with schema_context("juliani"), transaction.atomic(durable=True):
-        with connection.cursor() as cursor:
-            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-            cursor.execute("SELECT current_database(), current_schema()")
-            if cursor.fetchone() != (banco, "juliani"):
-                raise RuntimeError("Banco ou schema efetivo inesperado")
-
-        with (
-            timezone.override(zona),
-            patch.object(timezone, "now", return_value=referencia.astimezone(datetime_timezone.utc)),
-            patch.object(flip_auto, "avaliar_fila", new=observar_avaliacao),
-            patch.object(flip_auto, "fila_flip_recusas", new=observar_fonte2),
-        ):
-            call_command("flip_automatico", competencia=True, apply=False, stdout=io.StringIO())
-
-        if len(avaliacoes) != 1 or not consultas_fonte2:
-            raise RuntimeError("A sonda nao observou uma avaliacao e a consulta da fonte 2")
-
-        # Projeção do lote que o comando monta em flip_automatico.py:38.
-        itens, _ = avaliacoes[0]
-        autos = set()
-        itens_auto = Counter()
-        for item in itens:
-            if item["veredito"] == "auto":
-                batida = item["batida"]
-                itens_auto[batida.colaborador.empresa_id] += 1
-                autos.update(pk for pk, _tipo in (item.get("flips") or [(batida.pk, item["para"])]))
-
-        por_empresa = defaultdict(list)
-        fonte2_por_empresa = defaultdict(list)
-        for pk, empresa in Batida.objects.filter(
-            pk__in=autos | candidatos_fonte2
-        ).values_list("pk", "colaborador__empresa_id"):
-            if pk in autos:
-                por_empresa[empresa].append(pk)
-            if pk in candidatos_fonte2:
-                fonte2_por_empresa[empresa].append(pk)
-
-        perguntas = {pergunta.pk: pergunta for consulta in consultas_fonte2 for pergunta in consulta}
-        empresa_do_colab = dict(Colaborador.objects.filter(
-            pk__in={p.colaborador_id for p in perguntas.values()}
-        ).values_list("pk", "empresa_id"))
-        perguntas_por_empresa = defaultdict(list)
-        motivos_por_empresa = {empresa: defaultdict(list) for empresa in empresas}
-        for pk, pergunta in sorted(perguntas.items()):
-            empresa = empresa_do_colab[pergunta.colaborador_id]
-            if empresa in motivos_por_empresa:
-                perguntas_por_empresa[empresa].append(pk)
-                motivos_por_empresa[empresa][pergunta.recusa_motivo].append(pk)
-
-        relatorio = {}
-        for empresa in empresas:
-            motivos = [
-                {
-                    "codigo": traduzir_recusa(texto)[0] if texto else "VAZIO",
-                    "pergunta_pk_representante": pks[0],
-                    "total": len(pks),
-                }
-                for texto, pks in motivos_por_empresa[empresa].items()
-            ]
-            relatorio[empresa] = {
-                "total_AUTO": len(por_empresa[empresa]),
-                "itens_AUTO": itens_auto[empresa],
-                "batida_pks_AUTO": sorted(por_empresa[empresa]),
-                "batida_pks_fonte2": sorted(fonte2_por_empresa[empresa]),
-                "pergunta_pks_consulta_fonte2": perguntas_por_empresa[empresa],
-                "recusa_motivo_por_contagem": sorted(
-                    motivos, key=lambda grupo: (grupo["codigo"], grupo["pergunta_pk_representante"])
-                ),
-            }
-
-        transaction.set_rollback(True)
-
-    print(json.dumps({
-        "referencia": referencia.isoformat(),
-        "schema": "juliani",
-        "alvo": alvo,
-        "empresas": relatorio,
-    }, sort_keys=True))
-
-
-sondar()
-```
-
-_9474 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9475 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
