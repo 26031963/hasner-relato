@@ -1,7 +1,114 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 13:17** · publicado em **30/11/2026 13:17** (UTC-3)
+> Ultima resposta processada: **30/11/2026 13:20** · publicado em **30/11/2026 13:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/11 13:20 · sessao ee29460add72 · TELA-DIZ-TIPO-DO-TOQUE · construtor · origem=Code
+
+Restaurei as frases da matriz conferida em `fd34afb9d:app/templates/ponto/bater_ponto_v2.html:172–173`. A v2 mostra a `mensagem` da API quando é uma string não vazia. Se vier ausente, vazia ou não textual, mostra “Não registramos esta batida. Você bateu há pouco.” para `ignorada_intervalo` e “Essa batida já estava registrada” para `ja_registrada`. [app/templates/ponto/bater_ponto_v2.html:182–187]
+
+**RED → GREEN.** Executei as asserções do selo com `PYTHONDONTWRITEBYTECODE=1 python3 -`, alimentadas pelo JavaScript real em V8 com DOM dublê. Antes da cura, `rc=1`, com 12 falhas por texto vazio. Depois, `rc=0`, com as frases exatas nos 12 casos parametrizados para `base.html` e `base_app.html`, aviso em tela cheia, uma volta e zero enfileiramentos. [app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:165–185,254–268] [nao verificado]
+
+- **Mutante do aviso vazio.** Em memória, troquei a regra por `v2Aviso(d.mensagem)`. O novo RED falhou nos 12 casos por texto vazio, `rc=1`. [app/templates/ponto/bater_ponto_v2.html:182–187] [app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:254–268]
+- **Mutante do tipo do toque.** Em memória, troquei `v2Sucesso(d.tipo, d.mensagem)` por `v2Sucesso($('v2-tipo').value, d.mensagem)`. O RED de tipo oposto passou com a cura, `rc=0`, e falhou por cor invertida nos quatro casos do mutante, `rc=1`. [app/templates/ponto/bater_ponto_v2.html:178] [app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:206–215] [nao verificado]
+
+O comando `PYTHONDONTWRITEBYTECODE=1 python3 manage.py test ponto.tests.test_tela_diz_o_que_o_servidor_disse --settings=config.settings.ci` parou com `rc=1` na importação de `django.core`. O selo inteiro em Chromium nas duas cascas fica **[nao verificado]**. `bin/node_check.sh` ficou sem execução porque chama `docker exec`; o JavaScript inline passou na análise sintática em V8. [app/manage.py:11] [app/core/tests/test_smoke_chromium.py:104–125] [bin/node_check.sh:33–37] [app/templates/ponto/bater_ponto_v2.html:137–409]
+
+**QUEM ESCREVE** — Os kernels UI e core emitem `status`, `tipo`, `timestamp` e `mensagem`. Os serializadores compartilhados montam os retornos de colisão e batida existente. [app/api/views.py:660–664,781–787] [app/api/views_core.py:651–655,775–781] [app/ponto/services/resposta_batida.py:28–42,61–72]
+
+**QUEM LE** — `v2RespostaDoServidor` lê `status`, valida `tipo` e `timestamp` no `ok` e encaminha `mensagem` ao overlay. [app/templates/ponto/bater_ponto_v2.html:160–189]
+
+**LEI-AKITA** — `origem=JSON dos kernels e matriz anterior`, `testemunha=selo de tela nas duas cascas`, `RED=test_RED_sem_motivo_restaura_matriz_nas_DUAS_cascas`, `quem-mais-le=PWA faz parse do 2xx e lê erro no 400`, `juizes novos=0`, `padrao=lampada`. [app/api/views.py:781–787] [app/templates/ponto/bater_ponto_v2.html:182–187] [app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:254–268] [app/static/pwa.js:153–169]
+
+## 30/11 13:19 · sessao 3e80417502ab · RAMO2-HERANCA-VAO · construtor · origem=Code
+
+**PAROU.** A sonda em memória corrigiu os dois REDs do Partido, mas também lançou **240 min de HE50 em 14/06**, um dia comum fora da virada de 07 para 08/06. A régua `semanal_44` recebeu os 240 min da cobertura na semana de 08/06, passou de 2.640 para 2.880 min e lançou o excedente no último período de 14/06. A trava do brief impediu a escrita. `app` e `bin` ficaram com diff vazio, e o HEAD de `app` permaneceu em `3f691ecfc9b804392e54ccfef144d4398b06240d`. [Agrupamento e lançamento semanal](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:3370)
+
+| Mudança fora da virada e do feriado | c15 | Sonda em memória | Ponto de leitura ou escrita |
+|---|---:|---:|---|
+| `minutos_extra` e `minutos_extra_50` do período das 15h de 14/06 | 0 min | 240 min | [Partido](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:3390) |
+| Alerta no mesmo período | Ausente | `HE semanal: 240min acima de 44h na semana de 08/06.` | `ponto/motor_calculo_v2.py:3397` |
+| `horas_extra_50` no resultado mensal | 0 h | 4 h | `ponto/motor_calculo_v2.py:324`. O fechamento lê esse total em `ponto/services/fechamento.py:1179`. |
+| `horas_extras_50` na linha de 14/06 preparada para a lavra do motor | 0 h | 4 h | [Lavra com ORM substituído em memória](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/services/dia_pago.py:198) |
+| `total_extras` e `total_extras_50` no subtotal do espelho recortado a 14/06 | 0 h | 4 h | [Espelho](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/services/espelho.py:82) |
+| `he_pontas_por_dia[14/06]` na alimentação do calculador | `[]` | `(15:00, 18:20, 240, 0)` | [Alimentação](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/calculador/alimentacao.py:101) |
+
+O DIFF de frota das competências 10/11/12 por rubrica, a incidência desse caso em produção e os valores finais do oráculo ficam **[nao verificado]**.
+
+### RED, GREEN e mutante
+
+Usei os oito testes existentes do Partido com substitutos de Django e ORM. Na sonda, o turno partido anterior tinha fechamento confirmado na véspera e as duas pontas da cobertura coincidiam com as do novo turno geométrico. A entrada das 00:10 passou a publicar **11/06**, antes do agrupamento e da dobra. O mutante restaurou a atribuição incondicional de `_prev_dj` dentro do vão de seis horas. Voltaram o dia **10/06**, os **240 min de HE** no caso comum e os **0 min de HE100-feriado** no feriado. [Decisão](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:2605) · [Agrupamento](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:3158) · [Dobra](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:3296) · [REDs](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_motor_partido_dia_do_turno.py:77) [nao verificado]
+
+```text
+c15                 Ran 8 tests — FAILED (failures=2)
+  linha 78          AssertionError: 240.0 != 0
+  linha 82          AssertionError: 0.0 != 240
+sonda em memória    Ran 8 tests — OK
+mutante             Ran 8 tests — FAILED (failures=2)
+  linha 78          AssertionError: 240.0 != 0
+  linha 82          AssertionError: 0.0 != 240
+```
+
+- **RAMO2 inteiro em memória** — 31 testes, uma falha por asserção e zero erros, tanto na c15 quanto na sonda. O subcaso do PDF com entrada `22:00` e DNA `06:00` deu `5 != 0.0`. A fixture substitui `montar_dias` por um mock, e o PDF lê o subtotal entregue pelo espelho. [Mock](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_ramo2_heranca_vao.py:493) · [Asserção](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_ramo2_heranca_vao.py:507) · [Subtotal](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/relatorios/pdf_espelho.py:238) [nao verificado]
+- **FERIADO-UM-JUIZ c4** — seis REDs sem banco verdes nas duas rodadas, incluindo a partição da rubrica e a borda 20/21. As duas lavras com ORM ficam **[nao verificado]**. [Partição](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_feriado_um_juiz.py:957) · [Borda](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_feriado_um_juiz.py:981) · [Lavras](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_feriado_um_juiz_porta.py:543)
+
+### Quem mais lê o dia publicado [nao verificado]
+
+| Leitor | Valores que o código pode afetar |
+|---|---|
+| Base, Partido e Comercial | Seleção da jornada na janela, classificação de FT, crédito de aberto, faltas, abonos, DSR, intra, atraso, antecipada, HE e banco. `ponto/motor_calculo_v2.py:2646`, `:2665`, `:2733`, `:2795`, `:2855`, `:2910`, `:3158`, `:3183`, `:3243`, `:3299`, `:3533`, `:3652`, `:3670`, `:3695`. |
+| Fechamento, FT e lavra | Composição por identidade, classificação da FT, rateio da dobra e rubricas de cada linha. `ponto/services/fechamento.py:478`, `:1194`, `:1426`, `:1483`. `ponto/calculador/regras.py:420`, `:434`. `ponto/services/dia_pago.py:151`, `:198`, `:250`, `:262`, `:276`. |
+| Calculador | Dia dos pares, abertos, minutos fora da janela, pontas de HE, marcos, pontualidade, partição de FT e dobra normal. `ponto/calculador/alimentacao.py:73`, `:193`, `:239`, `:360`, `:529`. `ponto/calculador/periodo.py:592`. |
+| Espelho, API e PDF | Subtotais e cards do espelho, horas por dia no app, subtotal e abertos do PDF. `ponto/services/espelho.py:84`, `:442`, `:466`. `api/views.py:1471`, `:1524`. `relatorios/pdf_espelho.py:241`, `:282`. |
+| Conferência e DIFF | Horas do motor comparadas às lavradas por dia e mapa por instante de entrada. `folha/porta_export.py:106`, `:122`. `ponto/management/commands/diff_calculador.py:214`, `:225`. |
+
+### Módulos de ponto
+
+O runner Django parou antes de carregar os testes com `ModuleNotFoundError: No module named 'django.core'`. A rodada em memória incluiu os **89 módulos** com import de `motor_calculo_v2`. A lista usa o prefixo `ponto/tests/` e a extensão `.py`. [Entrada do runner](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/manage.py:11) [nao verificado]
+
+**52 com `OK` na sonda**
+
+```text
+test_12x36_atraso_pela_autoridade  test_12x36_com_escala_noturna  test_a6_12x36_tolerancia
+test_an_prorrogacao_sumula60  test_antecipada_intervalo_12x36  test_atraso_cross_midnight
+test_banco_horas_art59  test_banco_horas_pergunta_ao_vinculo  test_campos_residuais
+test_dia_da_jornada_e_legivel  test_dsr_reflexo_sumula172  test_factory_e_turno_partido_noturno
+test_falta_abono_sumula172  test_he50_isolada  test_he_noturna_sumula264
+test_horas_atraso  test_horas_trabalhadas  test_intervalo_universal
+test_intra_suprimida_art71  test_l084_acusa_com_dia  test_l093_trabalhado_real
+test_motor_comercial_dia_do_turno  test_motor_folga_pergunta_ao_vinculo  test_motor_partido_dia_do_turno
+test_motor_partido_intervalo_pelo_juiz  test_motor_plantao_24x48  test_motor_pula_intra
+test_motor_turno_partido  test_noturno_sitio_unico  test_perto_do_marco_e_o_mesmo_no_motor
+test_plantao_dsr_sumula172  test_plantao_he_8a_hora  test_plantao_he_distribuicao
+test_pontualidade_em_turno_aberto  test_regua_excedente  test_s125_selecao_periodo
+test_s5b_regra_noturnas  test_s5b_regra_pontualidade  test_s5b_split_noturno_tem_um_dono
+test_selo_l086_feriado_previsto_nao_dobra  test_sumula444  test_teto_pareamento_motor
+test_tolerancia_he  test_turno_entrada_3h_suspeita_de_escala  test_turno_meia_noite_comercial
+test_turno_meia_noite_zona5_partido  test_turno_partido_zona2  test_turno_partido_zona3
+test_turno_partido_zona4  test_turno_partido_zona5  test_turno_partido_zona5_marco_pela_grade
+test_v3_parei_p5_parte_menor_que_todo
+```
+
+**37 com falha ou erro na rodada em memória**
+
+```text
+test_abono_parcial_abate_a_ponta  test_auditoria  test_bug100_intra_da_autoridade
+test_cl38d_hora_reduzida_12x36  test_comercial_he_marcos  test_composicao_de_fatias_e_total
+test_e3_completa_o_marco_manda  test_e3_metade_intervalo_cadastrado  test_f0_conformidade
+test_feriado_12x36_art59a  test_feriado_sem_limite_do_suprimido  test_feriado_sumula146
+test_feriado_um_juiz  test_feriado_um_juiz_porta  test_filtro_do_marco_pelo_dia_da_jornada
+test_intermitente  test_intra_tolerancia  test_janela_he_regra  test_janela_he_saida
+test_l084_vence_o_t8  test_motor  test_motor_dna  test_motor_dna_m2  test_motor_dna_m3
+test_motor_escala_marcos_do_dia  test_motor_pareia_pelo_dna  test_noturno_desconta_intervalo
+test_o271_pontualidade_no_comercial  test_o280_bateria_da_lei  test_o68b_papel_da_ata_no_motor
+test_prorrogacao_pos5h_por_cadastro  test_ramo2_heranca_vao  test_s5b_porta_unica
+test_selo_motor_nao_pareia_pelo_tipo_gravado  test_sombra_c1_motor_feriado_injetado
+test_tolerancia_excedente  test_turno_partido_zona5_marcos_do_vinculo
+```
+
+Certificação do Code e verificação do opus **[nao verificado]**.
+
+**LEI-AKITA:** origem=`ponto/motor_calculo_v2.py::MotorBase.calcular_mes` (`:2605`), testemunha=`resultado.dia_da_jornada` (`ponto/motor_calculo_v2.py:1169`), RED=`ponto/tests/test_motor_partido_dia_do_turno.py:77` e `:80`, quem-mais-le=`ponto/motor_calculo_v2.py:3158`, `ponto/calculador/regras.py:434`, `ponto/services/dia_pago.py:198`, `ponto/services/espelho.py:442`, `api/views.py:1471`, `relatorios/pdf_espelho.py:282` e demais sítios da tabela, juizes novos=0, padrao=juiz unico.
 
 ## 30/11 13:17 · sessao f63bdb520271 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · verificador · origem=Code
 
@@ -596,66 +703,4 @@ BLOQUEIA 2
 - **Clique e telas fora do toque.** Passaram no RED legado tanto a troca do hidden para `S` antes de `submit()` quanto o retorno de rótulos literais no aviso offline. O RED renderiza o formulário e monta o POST diretamente. Na cópia, há uma rota do DP que de fato mostra `Entrada` ou `Saída` por literal, em `/ponto/offline-pendentes/`. O template antigo `bater_ponto.html` também conserva literais. As rotas de toque verificadas selecionam a triagem ou a v2. Uso do template antigo por outra rota [nao verificado]. `app/ponto/tests/test_bater_legado_tipo_sugerido.py:84–105` · `app/templates/ponto/triagem/apto.html:227–232,275–280` · `app/ponto/urls.py:11–12,79` · `app/ponto/views.py:244–254,379–381,457–469,511–516` · `app/templates/ponto/batidas_offline_pendentes.html:59–64` · `app/templates/ponto/bater_ponto.html:22,546,602`
 - **Limites da verificação.** O delta de produção fornecido troca a guarda da view, sem acrescentar escritor, leitura de relógio, `except` ou fallback. A rodada em memória teve 57 testes verdes, incluindo os três selos estáticos da porta, e um erro de dependência no teste de admin. Usei Jinja2 no fragmento do botão e dublês de ORM. Django integrado, admin, Chromium, incidência em produção e ancestralidade Git [nao verificado]. `app/ponto/views.py:298–353` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:9,41–62,84–86` · `app/ponto/tests/test_chokepoint_batida_gate.py:42–95`
 
-## 30/11 04:38 · sessao a10089d17300 · TELA-DIZ-TIPO-DO-TOQUE · construtor · origem=Code
-
-Restaurei a guarda da tipo7 no POST legado. Com `E 07:02`, `S 12:01` e toque às `12:30`, o formulário renderiza `E` e **REGISTRAR CHEGADA**. O POST desse valor sem `confirmar` abre `turno_confirmar.html`, guarda o GPS na sessão e interrompe o registro. Com `confirmar=sim`, encaminha `E` ao ramo de registro. `app/ponto/views.py:339–353` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:16–24,79–107`
-
-A catraca AST passou a seguir a origem do tipo através de `str()` e de aliases. Ela aceita `catalogo.get(tipo)` imediatamente após a guarda de pertinência do catálogo. A cobertura de comportamento usa `E → Chegada` e `S → Partida` para criação, dedup com mensagem, reuso e colisão nos dois kernels, e para criação e reuso no legado. O dedup antecipado do legado devolve status e ID. `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:82–191` · `app/ponto/tests/test_dedup_retratada_c3.py:58–110` · `app/ponto/tests/test_dedup_retratada_c2.py:296–308` · `app/ponto/services/triagem_batida.py:662–668`
-
-### RED-CERTO
-
-| Caso | Saída observada e mutante |
-|---|---|
-| Origem em `str()` | Na tipo8 e com o mutante que trata `str(...)` como opaco, os dois subcasos deram `Lists differ: [] != [5]`. `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:291–306` |
-| `.get()` após a guarda | Na tipo8 e com o mutante que remove o reconhecimento da consulta validada, saiu `Lists differ: [5] != []`. Com a cura, trocar o índice do serializador por `.get(tipo)` deu zero sítios na catraca e quatro testes de comportamento verdes. `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:308–319` · `app/ponto/services/resposta_batida.py:16–25` |
-| Confirmação legada | Na tipo8, ao restaurar sua condição em memória e ao trocar a guarda por `elif False:`, saiu `'ponto/triagem/apto.html' != 'ponto/triagem/turno_confirmar.html'`. `app/ponto/views.py:339` · `app/ponto/tests/test_bater_legado_tipo_sugerido.py:91–107` |
-| Rótulo da batida nova | O catálogo já funciona na tipo8 intacta. O mutante do laudo fixa `Entrada` quando `status == 'ok' and str(tipo) == entrada`, com `entrada = 'E'`. Nos dois kernels, saiu `'Entrada registrada às 18:03' != 'Chegada registrada às 18:03'`. Fixar `Entrada` para `E` em todos os status do serializador derrubou nove subcasos de dedup, reuso e colisão. Fixá-la na criação legada deu `('E', 'Entrada') != ('E', 'Chegada')`. `app/ponto/services/resposta_batida.py:16–25` · `app/ponto/services/triagem_batida.py:760` · `app/ponto/tests/test_dedup_retratada_c3.py:58–110` · `app/ponto/tests/test_dedup_retratada_c2.py:296–308` |
-
-**Verificação local.** Passaram 51 testes focados. A prova do formulário usou Jinja2 para renderizar o fragmento e chamou a view com o valor renderizado. O teste do admin parou no import de `django.contrib`. `test_f7_ramos_frios`, `test_f7_ramo_quente`, clique em Chromium, suíte integrada e produção [nao verificado]. A certificação cabe ao Code e ao opus verificador. `app/ponto/tests/test_bater_legado_tipo_sugerido.py:84–107` · `app/ponto/tests/test_chokepoint_batida_gate.py:79` · `app/docs/LEIS.md:147`
-
-### Quem escreve e quem lê
-
-| Campo | Escritor e leitores |
-|---|---|
-| `tipo_sugerido` | A triagem publica o retorno de `proximo_tipo_de`. A view lê para buscar o rótulo. `apto` e v2 leem para preencher o hidden e apresentar o botão. `app/ponto/turnos.py:2492` · `app/ponto/services/triagem_batida.py:198–204` · `app/ponto/views.py:280–283` · `app/templates/ponto/triagem/apto.html:85–98` · `app/templates/ponto/bater_ponto_v2.html:83,104–117` |
-| `rotulo_tipo_sugerido` | A view escreve a partir da projeção de `Batida.TIPO_CHOICES`. `apto` lê no texto do botão e em `data-rotulo`, que o aviso offline consome. A v2 lê o mapa `rotulos_batida` diretamente. `app/ponto/models.py:12–15` · `app/ponto/services/resposta_batida.py:7–13` · `app/ponto/views.py:268–283` · `app/templates/ponto/triagem/apto.html:88–97,280` · `app/templates/ponto/bater_ponto_v2.html:104–117,383–399` |
-| `rotulo_batida` | `ramo_registrar_es` escreve usando o `batida.tipo` gravado. `apto` e v2 leem no sucesso HTML. No fluxo online da v2, os kernels publicam `mensagem` pelo serializador e o JavaScript a exibe. `app/ponto/services/triagem_batida.py:757–761` · `app/templates/ponto/triagem/apto.html:15` · `app/templates/ponto/bater_ponto_v2.html:51,160–184` · `app/api/views.py:789` · `app/api/views_core.py:783` |
-| Código enviado | `apto` escreve o hidden e o formulário o envia. A view lê `POST['tipo']` via `.get()` e o encaminha ao ramo de registro quando cabível. O formulário de confirmação envia `E` e `confirmar=sim`. A v2 envia seu hidden por `FormData`. Offline, os dois templates passam o código ao `pwa.js`, que o guarda e reenvia à API. Os kernels leem `request.data.get('tipo')`. `app/templates/ponto/triagem/apto.html:88,204–232,275` · `app/ponto/views.py:291–296,369–377` · `app/templates/ponto/triagem/turno_confirmar.html:9–14` · `app/templates/ponto/bater_ponto_v2.html:357–396` · `app/static/pwa.js:107–122,137–157` · `app/api/views.py:420` · `app/api/views_core.py:406` |
-
-LEI-AKITA: origem=`proximo_tipo_de` e `Batida.TIPO_CHOICES` (`app/ponto/turnos.py:2492`, `app/ponto/models.py:12`), testemunha=formulário e respostas com Chegada/Partida (`app/ponto/tests/test_bater_legado_tipo_sugerido.py:84`, `app/ponto/tests/test_dedup_retratada_c3.py:95`), RED=tipo8 e mutantes em memória (`app/ponto/tests/test_contract_no_raw_tipo_judgment.py:291`, `app/ponto/tests/test_bater_legado_tipo_sugerido.py:96`), quem-mais-le=v2 e fila PWA (`app/templates/ponto/bater_ponto_v2.html:104`, `app/static/pwa.js:144`), juizes novos=0 (`app/core/juizes.py:215–219`, `app/ponto/views.py:339`), padrao=Single Source of Truth
-
-## 30/11 04:29 · sessao 322cf141d7d0 · CUSTO-DE-COORDENACAO · verificador · origem=Code
-
-BLOQUEIA 2
-
-## FILA
-
-- **1a — árvore declarada × árvore lida.** O handback já manda declarar o `HEAD^{tree}` da árvore lida. O código extrai o OID declarado e exige que pelo menos um commit enumerado por `git log --all` tenha esse `%T` e que todos os commits enumerados com esse `%T` declarem exatamente a obra. Se B foi lida em Y, mas os únicos commits enumerados com B declaram X, declarar B para X ainda pode soltar. Uma saída de `rev-parse` vincularia o OID ao checkout no instante do comando. Os arquivos efetivamente lidos continuariam [nao verificado]. Os dois bloqueios abaixo se reproduzem com OIDs corretamente declarados. Os números of erecidos no laudo sobre transcripts reais e a projeção de 100% [nao verificado]. `.claude/agents/verificador.md:19–21`, `bin/disjuntor.py:690–739`, `bin/disjuntor.py:1074–1099`
-- **GC.** O limite é maior que o descrito no laudo. Se o GC apagar a árvore reprovada A, uma árvore D de OID diferente, igual a A fora de `app/docs/`, pode soltar sem recriar A. Reproduzi com o `rev-parse` de A retornando 1. `bin/disjuntor.py:1010–1022`, `bin/disjuntor.py:1042–1058`
-- **Observações herdadas.** Uma lista com `aid=""` gravada pela c10 continua ilegível para o contador e impede novos registros, inclusive de IDs válidos. Se `""` já estiver no campo legado `b3_sem_obra`, a deduplicação pula o ID antes de validá-lo e o recibo dá `[True]`, com zero observações novas. Reproduzi os dois estados em memória. Ocorrência em produção [nao verificado]. `bin/disjuntor.py:1286–1291`, `bin/disjuntor.py:3293–3344`
-
-## Bloqueios e curas da ver7
-
-| Item | Veredito |
-|---|---|
-| **1b — prova envelhecida** | **Aberto.** Se a ref de Y já aponta para B quando começa a re-prova, a c11 devolve RC 4. Se a ref passa a apontar para B **depois** do `git log --all` da re-prova, a consulta seguinte lê mensagens só dos OIDs já enumerados. A sonda devolveu RC 0 e a tentativa seguinte, RC 4. Há outra diferença de alcance: se só a árvore A do ACHADO ativo passa a ter vínculo com Y, a prova integral da decisão recusaria, mas o merge ainda pode aceitar B. [bin/disjuntor.py:1089](/home/ronald/codex_ws/188a4d269001cd032f6949a66fc5155340c2d190/bin/disjuntor.py:1089) `bin/disjuntor.py:1454–1459`, `bin/disjuntor.py:1793–1808` |
-| **2 — reprovação pela metade e concorrência** | **Aberto.** Para registros novos, T1 grava a árvore junto com a reprovação e RC 128 veta a soltura. Ainda assim, reconstituí na c10 uma reprovação `r1` de A gravada sem A no histórico após RC 128. Na c11, rearmei, usei outro transcript para reprovar C e aprovar D, que só difere de A em `app/docs/`. O merge deu RC 0. Também reproduzi com estado inteiramente c11: o merge leu `LIVRE` com B, houve rearme e disparo por C, e a segunda leitura só aproveitou o histórico. Como C difere de B, o merge deu RC 0 com a obra já parada. A tentativa seguinte deu RC 3. [bin/disjuntor.py:1782](/home/ronald/codex_ws/188a4d269001cd032f6949a66fc5155340c2d190/bin/disjuntor.py:1782) `bin/disjuntor.py:1025–1032`, `bin/disjuntor.py:1292–1326`, `bin/disjuntor.py:1570–1576` |
-| **3 — meta sem papel** | **Curado** para `{}`, `null`, vazio, espaço e `"verificador "`. A reprovação entra e a aprovação não habilita solta. O limite da guarda é sintático. `"verificad0r"` é aceito como declaração de outro papel e faz o handback ser pulado. O vocabulário efetivo do harness [nao verificado]. `bin/disjuntor.py:919–964` |
-| **4 — F40 persistido** | **Curado** para o F40 herdado quando `rev-parse` dá RC 1. A forma continua exigindo OID inteiro e RC 128 ou ausência de resposta veta. Um F40 que ainda seja a reprovação **ativa** também precisa passar pelo vínculo da obra. `bin/disjuntor.py:1025–1058`, `bin/disjuntor.py:1454–1457` |
-| **5 — elemento novo incompatível com o contador** | **Curado.** Em estado limpo, `agent-.jsonl` gera `aid=""`, o escritor recusa o lote antes do `extend` e o PreToolUse devolve `B3-NAO-GRAVOU`. O `setdefault` pode persistir a lista vazia. Ficam os casos herdados da FILA. `bin/disjuntor.py:949–959`, `bin/disjuntor.py:1286–1291`, `bin/disjuntor.py:2930–2934`, `bin/disjuntor.py:3293–3319` |
-
-## Quem escreve, quem lê e ordem da trava
-
-- **`arvores_reprovadas`.** `decide_b3._fn` é o escritor lógico, inclusive para rejeições arquivadas e de meta ilegível. `_com_estado` persiste sob `flock`. `_candidata_solta` lê por `_historico_b3` e une o histórico aos selos legíveis. `merge_obra` lê pelo mesmo validador e entrega só o histórico a `_solta_vale`. O campo guarda OIDs **declarados** em reprovações ACHADO. `_reprovada_veta` verifica se cada OID resolve para árvore e se veta a candidata. `bin/disjuntor.py:351–402`, `bin/disjuntor.py:1025–1065`, `bin/disjuntor.py:1292–1306`, `bin/disjuntor.py:1422–1426`, `bin/disjuntor.py:1793–1794`
-- **Prova e amarra.** `_prova_solta` e `merge_obra` chamam o mesmo `_solta_vale` para o vínculo da aprovada e o veto pelas reprovadas. A decisão acrescenta elegibilidade, independência, ordem temporal e vínculo das ACHADO ativas. `_fn` grava `arvore_solta`, DESENHO e rearme a removem. O merge lê a amarra via `estado_b3` e compara com o `write-tree` do índice, fora de `app/docs/`. Stop e PreToolUse chegam a `decide_b3` por `julga_b3`. `bin/disjuntor.py:1330–1368`, `bin/disjuntor.py:1408–1497`, `bin/disjuntor.py:1572–1575`, `bin/disjuntor.py:1782–1808`, `bin/commit_msg.sh:20–41`, `bin/hook_stop_fila1.py:1572–1576`, `bin/disjuntor.py:2930–2934`
-- **`b3_sem_obra_obs` e meta.** `_anota_sem_obra` escreve e deduplica. `_b3_sem_obra` conta IDs distintos com o mesmo predicado e `ler` publica a contagem. `ts_observado` vem da primeira observação pelo hook. O legado `b3_sem_obra` tem contador próprio. `_meta` lê o JSON, `_papel_b3` decide sua admissão no B3, `medir_b1` consulta o meta estrito para isenção e `_agentes_24h` o usa no placar. Implementação do escritor do meta no harness [nao verificado]. `bin/disjuntor.py:449–477`, `bin/disjuntor.py:527–533`, `bin/disjuntor.py:919–964`, `bin/disjuntor.py:3169`, `bin/disjuntor.py:3293–3355`
-- **Trava.** Há uma leitura inicial do transcript fora da trava, para o recibo, e outra dentro de cada `_fn`. Entre T1 e T2 roda `_prova_solta` com Git. T2 só roda se há alguma prova positiva, relê o estado e exige a mesma chave de candidata. A chave cobre obra, árvores e aprovações. Uma ref alterada durante a prova fica fora dela. Um handback que entra depois da leitura de T2 também pode escapar dessa decisão. Na sonda, B soltou e o merge deu RC 0 até a próxima varredura do transcript. O rearme toma RELATO → estado e só marca `RESPONDIDA` após a gravação. `bin/disjuntor.py:1244–1274`, `bin/disjuntor.py:1330–1342`, `bin/disjuntor.py:1388–1404`, `bin/disjuntor.py:1442–1459`, `bin/disjuntor.py:1543–1596`
-
-## RED, mutantes e classes
-
-- **RED em memória.** Reconstituí o blob Python da c10 pelo delta, com hash `c5326a4cfb6021f38b8faeb4e0a1047c2468b7d5`. Com Git, persistência e intercalações simulados, os casos de ref envelhecida, rearme, RC 128, transcript em T2, F40 herdado, ID vazio e meta com espaço falharam na c10 nos passos **3, 2, 1, 3, 2, 1 e 1**, respectivamente, e passaram na c11. Prefixo passou nas duas. O caso de ingresso do F40 mudou de contrato e a c10 falhou no passo 2. `bin/tests/test_b3_solta_sozinho.sh:667–678`, `bin/tests/test_b3_solta_sozinho.sh:698–716`, `bin/tests/test_b3_solta_sozinho.sh:747–819`
-- **Mutantes.** As 68 âncoras do selo casam uma vez e as substituições compilam. Nas sondas, os novos e os realinhados caíram nas guardas esperadas. `B3-topo-fora-da-trava` moveu a leitura observada para fora de `_fn`, violando o passo 1. Os RCs integrais e os logs RED do construtor, a identidade por `HEAD` e a incidência em produção [nao verificado]. As suítes criam temporários. `bin/tests/test_b3_solta_sozinho.sh:29`, `bin/tests/test_b3_solta_sozinho.sh:829–851`, `bin/tests/test_b3_solta_sozinho.sh:868`, `bin/tests/test_b3_solta_sozinho.sh:911–960`, `bin/tests/test_disjuntor.sh:37`, `bin/tests/test_disjuntor.sh:934–963`, `bin/tests/test_disjuntor.sh:1858–1867`
-- **Regra apagada que passa.** Troquei somente o histórico lido no merge por `[]`. O caso de ref envelhecida continuou verde, mas um B que já constava como reprovado passou de RC 4 para RC 0. Os casos de ref e rearme também aceitam qualquer RC diferente de zero, inclusive RC 9 da preparação do merge. No caso de rearme, a ação tem um caminho que roda depois da varredura e os retornos dos comandos intercalados ficam sem asserção. `bin/disjuntor.py:1793–1797`, `bin/tests/test_b3_solta_sozinho.sh:99–114`, `bin/tests/test_b3_solta_sozinho.sh:747–769`
-- **Classes da obra.** O predicado Git e os escritores dos campos têm uma origem cada. A divergência está nos insumos e nas fotografias que a decisão e o merge usam. O delta não acrescenta `except` nem leitura de relógio. `agora` vem das bordas, com o fallback preexistente, e o timestamp do handback vem do registro. O merge ganha o fallback `or {}` na segunda leitura, que trata uma entrada de obra falsa como histórico vazio. RC 128 e erro no diff vetam. Um `OSError` da prova ainda pode deixar o recibo vazio **depois** de T1 gravar a reprovação, levando a `B3-NAO-GRAVOU`. O caso perigoso de evidência faltante contada a favor é o histórico parcial herdado. `bin/disjuntor.py:681–684`, `bin/disjuntor.py:1018–1058`, `bin/disjuntor.py:1244`, `bin/disjuntor.py:1388–1398`, `bin/disjuntor.py:1472–1482`, `bin/disjuntor.py:1793`, `bin/disjuntor.py:2930–2934`, `bin/disjuntor.py:3020`, `bin/disjuntor.py:3508`, `bin/hook_stop_fila1.py:1572–1576`
-
-_9490 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9492 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
