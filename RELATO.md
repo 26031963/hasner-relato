@@ -11097,6 +11097,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**30/11 01:36:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5aeb11d662 (1045 car., na trilha privada)
+
 **30/11 00:51:52 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3f37ffef61 (139 car., na trilha privada)
 
 **30/11 00:50:33 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:c2d963bde3 (48 car., na trilha privada)
@@ -16468,6 +16470,16 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 01:23 PUXADA RAMO2-HERANCA-VAO c13/triagem leitura -> vaga 3 (5 FAIL do recorte, DA OBRA x DA MAIN). travada por: nada
 - 01:23 CLEAR adiado: marco TRIAGEM fechado (b6d106c7d) com contexto >120k, mas o agente opus B3-SOLTA c8 (a1c84a3dab4579e01) esta VIVO em processo; PAREI ! CLEAR so sem vivo (VIGIA-CONGELA-2311-1810) -> CLEAR ao entregar o c8
 - 01:24 C7-SILENCIO-ELEVADO-3011-0125: lei (a) gravada em logs/E4C-F5/CONTRATO-V2.md:4 e na celula da C7 (BACKLOG); PAREI da C7 -> espera vez (posicao na ORDEM-VIVA-3011-0125 intocada, 6a da PRODUTO); (b) registrada sem vez. travada por: vez
+- 01:29 colhido TRIAGEM-DAS-PENDURADAS r.rc (01:13 mtime) rc=0: aplicada em b6d106c7d. travada por: nada
+- 01:29 colhido TELA-DIZ-TIPO-DO-TOQUE tipo2/r.rc (01:15 mtime) rc=0: parou no BLOQUEIA 1 (o conflito devolvido so traz string) -> DECIDIDO (PARADA 5): origem registrar_batida devolve a batida das mesmas colisoes_tipo_oposto; PUXADA tipo3 -> vaga 2. travada por: nada
+- 01:29 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c24/r.rc (01:17 mtime) rc=0: Codex sem escrita em .git; c25 (merge aberto pela sessao) rc 2 PRE_CHECK pelos caminhos protegidos da main; merge abortado, wt limpa -> PROXIMO: a sessao integra (3 conflitos em chamados). travada por: integracao da sessao
+- 01:29 colhido PISTA3-NA-ESTEIRA c9/ver8/r.rc (01:21 mtime) rc=0: BLOQUEIA 3 (rc= fora do cabecalho, ponteiro da copia em 1700, recibo_rc normalizado) -> PUXADA c10 construtor -> vaga 1. travada por: nada
+- 01:29 colhido E4C-F8 c7/r.rc (01:24 mtime) rc=0: B1 [64]->[65], RED e mutante mostrados; Codex nao commita na wt -> recorte ponto core na pista (foto 81ffbd38c). travada por: nada
+- 01:30 colhido DIA-DA-BATIDA-JUIZ-UNICO F4k/inteira/suite.rc (01:25 mtime) rc=0: OK Ran 18678 na pista3 (job 1130005229_ec20533b) -> PROXIMO opus final (MAO UNICA). travada por: nada
+- 01:30 colhido RAMO2-HERANCA-VAO c13/triagem/r.rc (01:26 mtime) rc=0: as 5 FAIL sao DA OBRA (2 da c11 em motor_calculo_v2.py:3158/:3307; RED_c4 de FERIADO-UM-JUIZ; RED dos oito da REGUA-DO-PERIODO) -> PUXADA c14 construtor -> vaga 1. travada por: nada
+- 01:30 colhido RAMO2-HERANCA-VAO c13/ver1/r.rc (01:16 mtime) rc=0: BLOQUEIA 4 (fechamento 240/480 x RED 720/0, FT aceita dia civil, 3 projecoes PDF/tela/API, PDF com dois limites e relogio) -> vai a c15 junto do veredito da c14. travada por: c14
+- 01:30 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c7b/r.rc (01:28 mtime) rc=3: inventario descartou (cp -r de fixture com symlink fez mutante escrever bin/disjuntor.py da copia) -> PROXIMO wt nova + c7c. travada por: vaga de instrumento
+- 01:30 colhido PISTA3-NA-ESTEIRA c10/r.rc (01:28 mtime) rc=0: PAROU no BLOQUEIA 1 -- cura em bin/pista_certifica.sh:57 (lista fechada: rc=0 em L1, nao em TOK) e RED no selo test_pista_certifica.sh = OPUS. travada por: fila do opus (aval 0120 item 2: B3-SOLTA > ACORDA c7 > ENXUTO-2)
 - 09:08 REORDENA raia INSTRUMENTO do Codex (aval 0905, motivo: tamanho e lista fechada pelos 4 dossies rc 0): PISTA3-CHROMIUM-SAI (10-20 linhas, so app/docs) > INVENTARIO-GERADOR (220-380, bin/ fora da lista); CODEX-CUSTO-POR-OBRA e PISTA3-NA-ESTEIRA -> fila do opus 02/12. BACKLOG ORDEM-VIVA-2911-0905 e RAIAS atualizados; a vaga de instrumento abre so depois do pouso da WRAPPER-2. PRONTO do 0905: 4 dossies rc 0, verordem verde.
 - 09:09 colhido DESLIGADO-PORTA-DO-CHAMADO c13/inteira/r.rc (09:06) rc=1: job 1129085344_523a8810 sha 523a8810, Ran 18546, FAILED (failures=1), oom=0 -- unico vermelho chamados.tests.test_contract_status_literal em colaboradores/services/desligamento.py:272 (`_vivas_ancoradas('fechado')` casa o PAT de tupla literal); mypy e chromium VERDES na inteira (o INTERNAL ERROR local era do ambiente). PUXADA DESLIGADO-PORTA-DO-CHAMADO c14 -> vaga 1, Codex construtor em wt nova (logs/DESLIGADO-PORTA-DO-CHAMADO/c14/wt.txt), selo intocado, sem allowlist; a wt 170518 fica com o .mypy_cache de root (erro meu 08:5x) ate o descarte.
 - 09:11 colhido DESLIGADO-PORTA-DO-CHAMADO c14/r.rc (09:09) rc=0 (c14/r.md.rc idem): a literal vira decidir(status_local, 'ENCERRAR').novo_estado (mesma via de encerrar, chamados/models.py:1902); conferido aberto/em_analise/registrado -> fechado; commit 63934a5d6 na wt 090726, 0 except, ruff ok, local status_literal 4 OK + sem_banco 10 OK + ancoras 1 OK. Inteira pre-opus da c14 lancada na pista3 (logs/DESLIGADO-PORTA-DO-CHAMADO/c14/inteira/).
