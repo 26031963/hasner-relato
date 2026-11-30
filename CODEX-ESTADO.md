@@ -1,7 +1,103 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 01:33** · publicado em **30/11/2026 01:34** (UTC-3)
+> Ultima resposta processada: **30/11/2026 01:42** · publicado em **30/11/2026 01:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/11 01:42 · sessao 65837bff0e09 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · verificador · origem=Code
+
+BLOQUEIA 2
+
+1. **O RED do consumidor para no import da rejunção.** A composição importa `rejuntar_perguntas_dos_eventos` junto com `rejuntar_celula_dos_vivos`. O dublê da obra omite o primeiro nome. O `except` já existente captura o `ImportError`, registra a falha do colaborador e deixa o evento pendente com mais uma tentativa. O teste atingido é o RED de `consumir_eventos_celula` que confere o par `hoje/agora`. A c24 relata que ele passou ao acrescentar a função ao dublê em memória. **A cura desse bloqueio cabe só no teste da obra**: expor um spy com assinatura `(colab, lote, agora)` e preservar a prova de que a rejunção antecede a absolvição. O nome exato do método e uma segunda falha independente em `:291/:335` ficam [nao verificado]. A correção fica fora dos três arquivos da resolução. `app/chamados/tests/test_os6_relogio_memoria.py:291`, `app/chamados/tests/test_os6_relogio_memoria.py:335` conforme `r.md`, `app/chamados/reconciliador.py:1545` no merge, `app/chamados/reconciliador.py:1544` e `:1551` na main.
+2. **O relógio explícito se perde no C6 que autoriza religar a FK.** `reapontar_resolvedora` aceita `religar_celula=True` junto com `hoje/agora`. A guarda do destino recebe o par. A guarda da FK chama `_viva_em_competencia_aberta`, que chama `pergunta_viva(p)` antes de entrar em `usar_relogio_do_ato`. Executei esse ramo em memória, sem ato ambiente, com a mesma pergunta e o mesmo destino: a guarda do destino e a lavra receberam o par, e o C6 da religação recebeu vazio. Isso permite decidir a elegibilidade da FK e lavrar a costura em horizontes diferentes. A cura nos arquivos do conflito é passar o mesmo par ao C6 por `_viva_em_competencia_aberta`. A ocorrência desse caso em produção fica [nao verificado]. `app/chamados/services/fio.py:1121`, `:1136` e `:1156` no merge, `app/chamados/reconciliador.py:874` na main.
+
+## Conferência dos hunks
+
+Os três blobs da cópia coincidem com os índices de origem de `diff_vs_main`. As linhas abaixo são os inícios dos hunks **no lado de origem** de cada anexo. A árvore completa do merge fica [nao verificado]. `app/chamados/reconciliador.py:1`, `app/chamados/services/fio.py:1`, `app/chamados/tests/test_e1_v15e_contrato_de_saida.py:1`.
+
+| Anexo e hunks | Origem e o que ficou |
+|---|---|
+| `diff_vs_main` · `app/chamados/reconciliador.py:626`, `:656`, `:673`, `:693`, `:715` | c23. Entram o par na assinatura, a recusa barata e a releitura sob trava no mesmo horizonte, o C6 com o par, `quando=agora` no carimbo e o C7/fecho com o par. A coluna `materializada_em` já preenchida impede novo carimbo, inclusive quando posterior ao horizonte. |
+| `diff_vs_main` · `app/chamados/reconciliador.py:737`, `:760`, `:780` | c23. O seletor preserva a testemunha da célula julgada que deixou de acusar. Sem par exige colunas nulas. Com par admite nulo ou posterior a `agora` e consulta `q_nao_validada_pelo_ato`. O gerador entrega a decisão ao C6 e conserva o veto de tranca. |
+| `diff_vs_main` · `app/chamados/reconciliador.py:995`, `:1179`, `:1197`, `:1228` | c23. C2 troca o relógio do cartório pelo contexto do ato, com `timezone.now()` quando vazio. `parcial_so_lista` e a foto do julgamento anterior continuam. Para órfãs, `agora` vira obrigatório no predicado e no wrapper. O C6 recebe o par e precede a comparação com a data civil local. |
+| `diff_vs_main` · `app/chamados/reconciliador.py:1245`, `:1276`, `:1287`, `:1326`, `:1431` | c23. O encerrador usa um `instante` para julgar e carimbar cada órfã. O vigia e a semeadura capturam o instante uma vez na entrada quando omitido. |
+| `diff_vs_main` · `app/chamados/reconciliador.py:1483`, `:1502`, `:1513`, `:1523`, `:1531`, `:1544` | c23 fornece a leitura única na entrada, o contexto por colaborador, o par para absolvição, `agora` para órfãs e lastro, e `finally` antes da baixa. A main fornece as duas rejunções, ambas antes da absolvição. |
+| `diff_vs_main` · `app/chamados/services/fio.py:910`, `:920`, `:950`, `:984`, `:991`, `:1001`, `:1056`, `:1111`, `:1123`, `:1146` | c23 fornece o par à guarda do destino e `agora` à retratação de duplicatas. A main fornece a porta `salvar_costura` e `religar_celula`. O encaixe faz a porta ler o contexto e instala o par ao redor da chamada literal. A guarda de elegibilidade da FK ficou antes desse contexto, como demonstrado no bloqueio 2. |
+| `diff_vs_main` · `app/chamados/services/fio.py:1567`, `:2465`, `:2522`, `:2534`, `:2588` | c23. `dias_das_perguntas` muda só a docstring. A migração passa o par aos C6 de origem e destino e ao reapontamento, e passa `agora` à retratação final. |
+| `diff_vs_main` · `app/chamados/tests/test_e1_v15e_contrato_de_saida.py:199` | c23 fornece a âncora `data_evento=hoje` da conversa. Os dois retornos de reúso da main continuam na catraca. |
+| `diff_vs_c23` · `app/chamados/reconciliador.py:1096`, `:1542` | main. C2 pede `religar_celula=True`. O consumidor incorpora a rejunção das perguntas do lote antes da absolvição com `hoje/agora`. |
+| `diff_vs_c23` · `app/chamados/services/fio.py:225`, `:249`, `:289` | main. Volta a extração do seletor compartilhado, com chave `(colaborador_id, chamado_id)`, primeira aberta própria por cartão e conjunto de fechadas retirado em `so_janela`. A tarefa do dia também lê esse seletor. `app/chamados/services/tarefa_do_dia.py:474`. |
+| `diff_vs_c23` · `app/chamados/services/fio.py:963`, `:1017`, `:1028`, `:1052`, `:1086` | main fornece preparação da FK, releitura sob trava, foto anterior, célula do dia exato, retorno sem save se a costura já está feita e deduplicação do despertar anterior. A lavra direta da c23 vira `salvar_costura` com o par no contexto. |
+| `diff_vs_c23` · `app/chamados/services/fio.py:1163`, `:1196` | main. Rechavear carrega a célula inteira, prepara a FK e salva pela porta. Se ambas as FKs são nulas, a lista leva o dia e a lavra. Se ganha a primeira FK, a porta também exige a trilha da religação. Continuam a recusa quando a célula antiga existe e a nova falta, o despertar da antiga e a trilha do rechaveamento. |
+| `diff_vs_c23` · `app/chamados/tests/test_e1_v15e_contrato_de_saida.py:201`, `:517` | main. Entram as duas âncoras de reúso com indentação exata e o M2b que troca `campos` por `campos[1:]`. No ensaio em memória, a porta real persistiu o dia novo. O mutante conservou o dia velho na releitura e levantou `SemDiaNaSaida`. `app/chamados/models.py:3273`, `app/chamados/services/fio.py:1353`. |
+
+A chamada literal do mutante de `bulk_update` continua ocorrendo uma vez. Rodei a catraca AST da cópia sobre o reapontamento reconstruído: zero violações no real e `bulk_update` detectado no mutante. A matriz Django do merge fica [nao verificado]. `app/chamados/tests/test_e1_v15_escritor_pelo_juiz.py:395`, `:431`.
+
+## Relógio dos outros chamadores de `salvar_costura`
+
+Na main, os três chamavam a porta que lavrava sem par. `lavrar` consultava o juiz sem horizonte explícito, lia `timezone.now()` para `julgado_em` e derivava o dia civil local desse instante para `janela_expira_em`. No encaixe, a mudança observável é que a porta entrega à lavra o par ambiente, quando houver. O corpo integral de `core.relogio_ato` e o fallback interno de `lavrar` na c23 ficam [nao verificado]. `app/chamados/services/fio.py:983` na main e `:986` no merge, `app/chamados/veredito_lavrado.py:254` e `:271` na main.
+
+| Chamador | De onde vem o relógio no encaixe |
+|---|---|
+| Rejunção de perguntas | **Entra no ato do consumidor.** Está entre `entrar_no_ato` e `sair_do_ato`. A seleção usa `EventoCelula.data`, o C6 recebe `agora` e a lavra herda o par do consumidor. `app/chamados/reconciliador.py:1533`, `:1547` e `:1577` no merge, `app/chamados/rejuncao.py:130`, `:148`, `:152`. |
+| Reúso em `_nascer` | A chamada direta **herda** o ato que já estiver aberto. A cópia mostra um caminho pelo consumidor → fábrica → emissão → `PerguntaDisputa.abrir`. No caminho avulso da cópia, o trecho do reúso abre transação, e a chamada à costura chega sem par próprio. A existência de outra borda em `_nascer` na c23 fica [nao verificado]. `app/chamados/reconciliador.py:1571` no merge, `app/chamados/services/fabrica_da_celula.py:301`, `:219`, `:174`, `app/chamados/services/disputa_emissao.py:453`, `app/chamados/models.py:3321`. |
+| `rechavear_data_evento` | A porta **herda** o ato no caminho do reúso. O comando de migração e sua reversão a chamam diretamente na cópia. A porta abre `atomic`, recebe `novo_dia` e chama `salvar_costura` sem instalar par próprio. O contexto do comando na c23 fica [nao verificado]. `app/chamados/models.py:3267`, `app/chamados/services/fio.py:1227`, `:1264`, `:1295`, `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:445`, `:559`. |
+
+**Pode mudar o dia civil da lavra.** Se o ato fixa `agora` antes da meia-noite local e o save ocorre depois, a main gravaria `julgado_em` no dia seguinte. O encaixe entrega à lavra o instante anterior. `janela_expira_em` também pode mudar, pois o cálculo parte de `max(hoje, data_evento)`. O dia do fato continua vindo do juiz do turno, e no rechaveamento muda para `novo_dia` por decisão da porta. O dia da conversa continua sendo civil, agora representado por `hoje` na âncora da c23. Linhas afetadas em produção ficam [nao verificado]. `app/chamados/veredito_lavrado.py:95`, `:119`, `:141`, `:271`, `app/chamados/services/fio.py:1075`, `:1258`, `app/chamados/models.py:3105`, `app/chamados/tests/test_e1_v15e_contrato_de_saida.py:202` no merge.
+
+## Escritores e leitores dos campos atingidos
+
+As referências são da cópia, salvo quando indicado **merge**.
+
+| Campo | Quem escreve e quem lê |
+|---|---|
+| `PerguntaDisputa.celula` e `chamado_destino` | `_nascer` insere ambos. Na pergunta existente, `preparar_celula_da_costura` e o reapontamento/reúso preparam os valores e `salvar_costura` persiste. Leem C6, o seletor de absolvição, a listagem do fio e o receiver que acorda a célula gravada, com reserva pelo par colaborador/dia quando falta FK. `app/chamados/models.py:3282`, `:3312`, `:3321`, `:3329`, `:3616`, `:3622`, `app/chamados/services/fio.py:977`, `:983`, `:1147`, `:309`, `:332`, `app/chamados/juizes.py:1519`, `app/chamados/reconciliador.py:747`, `app/chamados/signals.py:254`. |
+| `PerguntaDisputa.data_evento` | `gravar_dia_do_fato` atribui. `_nascer` insere e a costura persiste ao datar ou rechavear. Leem o juiz da resolvedora, a rejunção, a lavra, o outbox e o contrato de saída sobre a linha relida. `app/chamados/services/fio.py:975`, `:1078`, `:1258`, `:1353`, `app/chamados/models.py:3273`, `:3331`, `:3616`, `app/chamados/juizes.py:2417`, `app/chamados/rejuncao.py:132`, `app/chamados/veredito_lavrado.py:273`. |
+| `veredito_lavrado`, `julgado_em`, `janela_expira_em` | `lavrar` calcula os três, `salvar_costura` os grava no save da costura e o backfill tem a escrita em lote. Leem `esta_stale`, a tarefa do dia e o raio-X. `julgado_em` é instante e `janela_expira_em` é data civil local. `app/chamados/veredito_lavrado.py:107`, `:213`, `:240`, `:270`, `app/chamados/services/fio.py:998` no merge, `app/chamados/management/commands/backfill_veredito_lavrado.py:138`, `app/chamados/services/tarefa_do_dia.py:486`, `app/chamados/services/raiox.py:34`. |
+| `materializada_em`, `materializada_por`, `via_resolucao`, `recusa_motivo` | `_escrever_carimbo` atribui os três primeiros. `carimbar` grava absolvição e fantasma via `DecisaoPergunta.registrar`. `carimbar_identidade` grava a duplicata e seu motivo e conserva instante/autor já gravados. Leem o seletor, o C6 e a trilha de órfãs. `app/chamados/models.py:3426`, `:3528`, `:3572`, `:3695`, `:4807`, `app/chamados/services/fio.py:1754`, `app/chamados/reconciliador.py:749`, `:1287`, `app/chamados/juizes.py:1479`. |
+| `validada_em`, `respondida_em`, `resposta_colab`, sequência de decisões | São insumos da absolvição, das órfãs e do C7. A porta de decisão registra a sequência e persiste a projeção. O seletor da absolvição com par lê a coluna e a face SQL da sequência. O C6 lê a projeção temporal. Já `veredito_orfa` consulta `pergunta_respondida(DecisaoPergunta.composta(p))` antes do C6 e sem lhe passar `agora`, inclusive no vigia avulso. `app/chamados/models.py:2032`, `:3759`, `:4829`, `app/chamados/juizes.py:1479`, `:1504`, `app/chamados/reconciliador.py:768`, `:1220` e `:1351` no merge. |
+| `DisputaSupervisao.fechada_em`, `fechada_por`, `resolucao`, `motivo_fechamento` e campos de estado do chamado | `DisputaSupervisao.fechar` grava o fecho. Leem o reconciliador, `aberta`, o seletor do fio e o receiver do chamado-pai. A mudança do chamado passa por `reconciliar` e `_gravar_estado`, que escreve `status_local`, `resolvido_em`, `via_encerramento` e `atualizado_em`. O fio e os gates de reemissão leem o status. `app/chamados/models.py:1988`, `:2191`, `:240`, `:661`, `app/chamados/signals.py:29`, `app/chamados/services/fio.py:228`, `app/chamados/reconciliador.py:960` e `:723` no merge. |
+| `EventoCelula.celula_id`, `colaborador_id`, `data`, `criado_em`, `processado_em`, `tentativas`, `erro` | `emitir_evento_celula` insere identidade e dia. O modelo põe `criado_em` no insert. O consumidor lê, agrupa e grava `processado_em=agora` ou incrementa `tentativas` e grava `erro`. Leem pendências, mortos, retenção, rejunção e fábrica. `app/ponto/portas/celula.py:991`, `app/escala/models.py:1871`, `app/chamados/reconciliador.py:1389`, `:1493`, `:1549`, `:1564`, `app/chamados/rejuncao.py:130`, `app/chamados/services/fabrica_da_celula.py:297`. |
+| Testemunha `CelulaDia.data`, `ata`, `veredito`, `julgada_em` | A geração escreve o dia, `lavrar_veredito` grava ata/veredito e `carimbar` grava o instante do julgamento. Rejunção lê a célula atual do dia do fato e a lâmpada do marco. Absolvição lê o veredito. C2 lê ata e julgamento anterior. `app/ponto/portas/celula.py:950`, `:1128`, `:1231`, `app/chamados/rejuncao.py:140`, `:146`, `app/chamados/reconciliador.py:747`, `:1000`. |
+
+## Exceções, fallback e borda
+
+- **Zero cláusulas `except` novas nos hunks.** O consumidor ganha `finally`. O `RuntimeError` por religação sem trilha vem da main e reverte a FK e o outbox do save. Esse é um efeito que o rechaveamento passa a ter frente à c23 quando liga a primeira FK. `app/chamados/reconciliador.py:1577` no merge, `app/chamados/services/fio.py:983` na main e `:1264` no merge, `app/chamados/tests/test_raiz_disputa_costura.py:166`.
+- **Os hunks continuam consultando os mesmos juízes.** O dia exato vem do juiz do fato, a vida vem do C6, o fecho da disputa vem do C7 e `parcial_so_lista` continua no cartório. O filtro SQL da absolvição seleciona candidatas, e o teste da coluna preenchida protege a escrita do carimbo. O bloqueio 2 é o mesmo C6 consultado sem o par em um dos caminhos. `app/chamados/services/fio.py:1136` no merge, `app/chamados/reconciliador.py:768` e `:800` no merge, `app/chamados/models.py:2038`, `app/ponto/services/cartorio.py:416`.
+- **Há relógio fora da borda do consumidor.** C2 lê `timezone.now()` dentro da reemissão se o contexto estiver vazio. Na main, essa reserva ficava em `houve_fato_novo`; a c23 a antecipa quando encontra a célula. O encerrador avulso de órfãs ainda pode ler por candidata. Na migração sem par explícito, os C6 de origem/destino recebem `**relogio` produzido pelos argumentos, enquanto o reapontamento também consulta o ambiente. A herança efetiva do relógio nos demais leitores da c23 fora dos anexos fica [nao verificado]. `app/chamados/reconciliador.py:1015`, `:1299` no merge, `app/ponto/services/cartorio.py:391`, `app/chamados/services/fio.py:2534`, `:2548`, `:2604` no merge.
+
+LEI-AKITA: origem=`EventoCelula` e relógio capturado na entrada (`app/chamados/reconciliador.py:1512` no merge), testemunha=célula atual do dia exato, marco aceso e C6 (`app/chamados/rejuncao.py:140`, `:146`, `:148`), RED=consumidor com dublê incompleto e religação com par explícito (`app/chamados/tests/test_os6_relogio_memoria.py:291`, `:335` conforme `r.md`, `app/chamados/services/fio.py:1136` no merge), quem-mais-le=receiver do outbox, tarefa do dia e vigia (`app/chamados/signals.py:254`, `app/chamados/services/tarefa_do_dia.py:486`, `app/chamados/reconciliador.py:1325` na main), juízes novos=0 nos hunks (`app/chamados/juizes.py:914`, `app/chamados/models.py:2038`), padrão=escritor único (`app/docs/GLOSSARIO.md:12`, `app/chamados/services/fio.py:983`).
+
+## 30/11 01:36 · sessao 65a94bd4aa34 · TELA-DIZ-TIPO-DO-TOQUE · construtor · origem=Code
+
+A cura está na cópia. `registrar_batida` preserva o texto de `conflito` e anexa a batida oposta mais recente da mesma consulta que decidiu a recusa. Core e UI serializam esse retorno diretamente. A segunda consulta e o ramo de busca vazia saíram das duas APIs. A janela, os filtros e a condição de recusa são os mesmos. `ponto/registro_batida.py:115`, `ponto/registro_batida.py:176`, `api/views_core.py:661`, `api/views.py:670`
+
+### Quem escreve e quem lê `conflito`
+
+| Campo | Quem escreve | Quem lê |
+|---|---|---|
+| Texto no segundo elemento do retorno | `registrar_batida` escreve o texto de colisão em `ponto/registro_batida.py:178`, devolve-o como `str` com atributo na recusa em `:183` e como `str` simples no caminho humano em `:189`. A recusa por competência segue em `:175`. | Os leitores legados abaixo. |
+| `batida.id`, `batida.tipo`, `batida.timestamp`, `batida.sequencia` | A projeção de `colisoes_tipo_oposto` lê os quatro valores em `ponto/registro_batida.py:127`. `registrar_batida` entrega a última linha da lista ordenada em `:183`. Incluí `sequencia` porque já fazia parte do JSON. | `resposta_se_colidiu` lê `timestamp` em `ponto/services/resposta_batida.py:12`, `id` em `:16`, `tipo` em `:13` e `:17`, e `sequencia` em `:19`. Core e UI publicam o JSON. `api/views_core.py:661`, `api/views.py:670` |
+
+- **Leitores legados de produção.** Materialização classifica e formata o texto em `chamados/services/materializacao.py:1618`, `:1626`, `:1638`, `:1648`, `:1650`, `:1735` e `:1737`. Ações e regularização usam presença e formatação em `chamados/services/acoes_chamado.py:52`, `:54`, `:55` e `chamados/services/regularizacao_ext.py:84`, `:87`. Justificativa, veredito e views usam presença, formatação ou mensagem de erro em `ponto/services/justificativa.py:196`, `:200`, `:202`, `:203`, `:491`, `:495`, `:497`, `:498`, `ponto/services/veredito_celula.py:331` e `ponto/views.py:1857`, `:1865`, `:1867`, `:1868`. Conferi igualdade do texto, formatação com `%s`, f-string e `str()`, e o resultado `COLISAO` no classificador real. A triagem descarta o segundo retorno. `ponto/registro_batida.py:94`, `chamados/catalogo/recusa.py:96`, `ponto/services/triagem_batida.py:700`
+- **Leitores de teste legados.** Verificam presença, ausência, igualdade, substring, `.lower()` ou usam o valor como mensagem da asserção. `ponto/tests/test_registrar_batida.py:42`, `:55`, `:65`, `:77`, `ponto/tests/test_ajuste_retroativo_folha_fechada.py:32`, `:33`, `:41`, `:47`, `:63`, `:64`, `ponto/tests/test_b5_registro_julga.py:26`, `ponto/tests/test_bater_mesma_chave_idempotente.py:48`, `ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:592`, `:593`, `ponto/tests/test_dedup_envelope_template.py:46`, `:77`, `ponto/tests/test_e3_status_lavrado.py:187`, `chamados/tests/test_bug_par_projetado.py:981`, `chamados/tests/test_e4c_f5_a1c_passagem_da_ausencia.py:286`, `chamados/tests/test_marco_por_motivo.py:194`, `:239`
+- **Leitores do JSON.** A tela lê `mensagem` na colisão e `tipo` e `timestamp` na confirmação. O sync consome o JSON `2xx` sem usar esses campos. Leitura no APK [nao verificado]. `templates/ponto/bater_ponto_v2.html:171`, `:178`, `static/pwa.js:158`
+
+### REDs e mutantes
+
+| Prova | Resultado observado |
+|---|---|
+| Porta | Na base, `conflito.batida` faltava. O mutante que devolve só o texto falhou pelo mesmo motivo. O mutante que escolhe a primeira oposta falhou com `id=1` em vez de `2`. `ponto/tests/test_dedup_retratada_c2.py:260` |
+| Core e UI após retratação | Na base, ambas devolviam campos nulos e `Saida ja registrada as .`. Restaurei a consulta antiga em cada API isoladamente. Os dois mutantes falharam pelo mesmo motivo. `ponto/tests/test_dedup_retratada_c2.py:275` |
+| Hora inválida e fuso | Em V8, a regex da base e o mutante que a restaura confirmaram `99:99`, `24:00`, `07:60` e o timestamp truncado. A cura mostrou o aviso. O caso `07:43+05:30` já preservava `07:43` na base. O mutante que converte para `America/Sao_Paulo` exibiu `23:13` e falhou na expectativa de `07:43`. `templates/ponto/bater_ponto_v2.html:173`, `ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:215`, `:223` |
+| Frase nas duas cascas | O selo usa o JSON produzido pelo trecho de cada API após a retratação simulada. Em V8 com DOM simulado, a base mostrou a frase com hora vazia. A cura mostrou `Entrada ja registrada as 18:02.` O mutante que ignora `d.mensagem` mostrou o aviso genérico. `ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:230`, `templates/ponto/bater_ponto_v2.html:178` |
+
+**46 testes verdes sem banco** em `ponto.tests.test_dedup_retratada_c1` a `c4` e `chamados.tests.test_bug_par_sem_banco`. `ponto/tests/test_dedup_retratada_c1.py:231`, `ponto/tests/test_dedup_retratada_c2.py:257`, `ponto/tests/test_dedup_retratada_c3.py:49`, `ponto/tests/test_dedup_retratada_c4.py:90`, `chamados/tests/test_bug_par_sem_banco.py:22`
+
+**Django/Chromium nas duas cascas [nao verificado].** O comando de `ponto.tests.test_tela_diz_o_que_o_servidor_disse` parou ao importar `django.core`. Os testes ORM de registro e colisão também ficam [nao verificado]: `ponto/tests/test_registrar_batida.py:8`, `ponto/tests/test_bater_colisao_oposto.py:10`, `ponto/tests/test_dedup_envelope_template.py:8`, `ponto/tests/test_f9d_t1_caracterizacao_ramo_quente.py:105`, `api/tests/test_api_bater_ponto.py:634`, `chamados/tests/test_chokepoint_colisao.py:8`, `chamados/tests/test_bug_par_projetado.py:946`. `manage.py:11`
+
+O diff está na cópia, sem commit. Os metadados Git do worktree ficam fora das raízes graváveis. [nao verificado] [nao verificado]
+
+**LEI-AKITA** origem=`ponto/registro_batida.py:176`, testemunha=`ponto/tests/test_dedup_retratada_c2.py:275` e `ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:230`, RED=porta e APIs observado, Chromium [nao verificado], quem-mais-le=`ponto/services/resposta_batida.py:11` e `templates/ponto/bater_ponto_v2.html:178`, juizes novos=zero (`ponto/registro_batida.py:123`), padrao=lampada.
 
 ## 30/11 01:33 · sessao 8833d5e584a7 · RAMO2-HERANCA-VAO · construtor · origem=Code
 
@@ -499,59 +595,4 @@ BLOQUEIA — 1. A frase de colisão vem de uma segunda consulta. 2. O selo ainda
 
 **APK.** O servidor lê a batida nativa pelo mesmo contrato de entrada e identifica o canal pelo `device_id`. Quais campos da resposta o APK lê, como trata colisão e erro e se converte o horário [nao verificado]. `app/api/views_core.py:451`, `:649`, `app/ponto/registro_batida.py:53`, `app/docs/BACKLOG.md:2455`
 
-## 30/11 01:06 · sessao 00876b539743 · E4B-SCA-25-COBRANCA-INDEVIDA · sonda · origem=Code
-
-**Empresas 2, 3 e 4.** Na ordem da seção 5 de `r.md`: empresa, união dos dois predicados, por marco, por absolvição de turno e veredito literal `cobranca_indevida`. Valores do envelope fornecido. `bin/sonda_leitura.sh:235–241`
-
-```text
-2 42 34 8 30
-3 15 11 4 5
-4 1 1 0 0
-```
-
-**Chamado 36424.** Linha literal do envelope, na ordem da seção 5 de `r.md`. `bin/sonda_leitura.sh:235–241`
-
-```text
-36424 246 2 2 2 1 136215 3 1 0 0 0 1
-```
-
-- Empresa `2`, status `em_analise` (`2`), módulo `turno_aberto` (`2`), na fila (`1`). `app/chamados/catalogo/motor.py:19–20` · `app/chamados/catalogo/furo_modulos.py:15–16` · `app/chamados/services/painel.py:188–190`
-- Célula `136215`, veredito `cobranca_indevida` (`3`), via `cartorio` (`1`), protesto `COBRANCA_SEM_FURO` presente (`1`). `app/escala/models.py:1622–1624,1764–1772,1782–1786`
-- `marcos_acesos` indeterminado (`0`, `None`), `0` marcos pendentes e `0` perguntas do chamado com `celula_absolveu` no dia do fato. `app/ponto/services/lastro.py:138–150,153–181` · `app/chamados/models.py:2787`
-
-**Matriz da seção 6.** A foto confirma a linha **«Literal 36424»**. A linha histórica efetivamente percorrida está **[nao verificado]**. Se houve consumo do evento com os valores dessa foto, o ramo de absolvição de turno teria parado na guarda de `VEREDITOS_ACUSAM`, que inclui `cobranca_indevida`. O fechador por marco seleciona apenas `batida_ausente`. `app/chamados/reconciliador.py:1118–1124,1148–1152` · `app/escala/models.py:1780–1781` · `app/ponto/services/lastro.py:388–396`
-
-A contagem de `celula_absolveu` foi `0`. Esse carimbo pertence à pergunta, e o chamado só fecha quando sua transição é gravada. O cartório tem um ramo que tenta `reconciliar()` quando `COBRANCA_SEM_FURO` sai no julgamento. A execução desse ramo para o `36424` e o resultado das guardas estão **[nao verificado]**. `app/chamados/reconciliador.py:696–699` · `app/chamados/models.py:661–675,702–712` · `app/ponto/services/cartorio.py:1618–1629`
-
-O trecho fornecido contém quatro linhas completas, sem mensagem de erro. Os zeros da empresa `4` aparecem literalmente como `0 0`. Conferi a decodificação em memória. A reexecução em produção e o código de saída do envelope estão **[nao verificado]**. `bin/sonda_leitura.sh:216–218,235–250`
-
-## 30/11 01:04 · sessao 656a1bdb6017 · TELA-DIZ-TIPO-DO-TOQUE · construtor · origem=Code
-
-A confirmação online da v2 usa o `tipo` devolvido pela API para o título e a cor e exibe o `HH:MM` do `timestamp` no fuso em que o servidor o serializou. Um `ok` sem tipo ou horário fica inconclusivo. Na colisão, a tela exibe `mensagem` como texto. No HTTP 400, o toast exibe `erro`. Sem motivo, cada ramo usa o texto da matriz. [bater_ponto_v2.html](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/templates/ponto/bater_ponto_v2.html:159), `app/templates/ponto/bater_ponto_v2.html:167`, `app/templates/ponto/bater_ponto_v2.html:371`.
-
-### RED e mutantes
-
-O selo cobre `base.html` e `base_app.html`. Rodei suas cinco asserções de teste com `PYTHONDONTWRITEBYTECODE=1 python3 -`, alimentando o `unittest` com a sonda JavaScript executada em V8 com DOM simulado. A versão original deu **rc 1**, com 12 falhas de asserção. A cura deu **rc 0**. [Selo de tela](/home/ronald/wt-codex-tela-diz-tipo-do-toque-005710/app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:152). [nao verificado]
-
-| Mutante aplicado em memória | Resultado simulado | [nao verificado]
-|---|---|
-| Passar `$('v2-tipo').value` no lugar de `d.tipo` | **rc 1**. Título invertido nos dois sentidos, nas duas cascas. `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:198` |
-| Remover ` às HH:MM` do título | **rc 1**. `às 07:43` ausente nas duas cascas. `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:209` |
-| Usar sempre a frase genérica na colisão | **rc 1**. Motivo devolvido ausente nas duas cascas. `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:215` |
-| Retirar, separadamente, a exigência de tipo, a exigência de hora e a leitura de `erro` | **rc 1** por mutante. Cada um derrubou o controle correspondente nas duas cascas. `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:184` |
-
-`PYTHONDONTWRITEBYTECODE=1 python3 manage.py test ponto.tests.test_tela_diz_o_que_o_servidor_disse --settings=config.settings.ci` deu **rc 1** na importação de `django.core`. O smoke real nas duas cascas, a suíte e a certificação pelo Code e pelo opus ficam **[nao verificado]**. A sondagem `node --check </dev/null` deu **rc 127**, Node ausente. O `node_check.sh` cobre arquivos estáticos e exclui scripts inline. `app/manage.py:11`, `bin/node_check.sh:17`, `bin/node_check.sh:33`.
-
-### Quem escreve e quem lê
-
-| Campo | Quem escreve | Quem lê na v2 |
-|---|---|---|
-| `status` | Core e UI nos ramos de criação, colisão e dedup. O helper escreve o reuso. `app/api/views_core.py:808`, `:674`, `:522`, `app/api/views.py:814`, `:683`, `:536`, `app/ponto/services/resposta_batida.py:22` | `app/templates/ponto/bater_ponto_v2.html:170` |
-| `tipo` no `ok` | Core e UI devolvem o tipo final. `app/api/views_core.py:810`, `app/api/views.py:816` | Título e cor. `app/templates/ponto/bater_ponto_v2.html:159`, `:174` |
-| `timestamp` no `ok` | Core e UI serializam `batida.timestamp` em ISO local. `app/api/views_core.py:811`, `app/api/views.py:817` | Hora do título. `app/templates/ponto/bater_ponto_v2.html:173` |
-| `mensagem` na colisão | Core e UI montam a frase do motivo. `app/api/views_core.py:679`, `app/api/views.py:688` | Texto do aviso. `app/templates/ponto/bater_ponto_v2.html:165`, `:177` |
-| `erro` no HTTP 400 | Core e UI escrevem a frase da recusa. `app/api/views_core.py:413`, `app/api/views.py:427` | Toast. `app/templates/ponto/bater_ponto_v2.html:371` |
-
-**LEI-AKITA** — origem=tipo do toque na confirmação anterior, com correção possível pelo servidor (`app/templates/ponto/bater_ponto_v2.html:352`, `app/api/views_core.py:555`), testemunha=JSON da API na tabela, RED=selo de tela (`app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:198`), quem-mais-le=PWA lê `erro` no sync e os selos da API e do reuso conferem campos do contrato (`app/static/pwa.js:169`, `app/api/tests/test_a8_tipagem_kernels.py:68`, `app/api/tests/test_bug127_dedup_unico.py:99`, `app/ponto/tests/test_dedup_retratada_c3.py:145`). APK **[nao verificado]**. juizes novos=0, padrao=lampada (`app/core/juizes.py:217`, `app/docs/BACKLOG.md:2454`).
-
-_9425 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9427 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
