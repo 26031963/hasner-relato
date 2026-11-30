@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 30/11/2026 08:50:36.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (159.3 MB). Acoes na janela: **1687**.
+**Medido em 30/11/2026 08:58:07.** Transcript: `c68ef5fd-0ed1-4737-bd15-71fbd19b34f8.jsonl` (159.3 MB). Acoes na janela: **1685**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -1695,5 +1695,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 20:59:52 | Bash | Lê precedente de reversão em prod | `cd /home/ronald/saas-hasner; head -60 logs/ACERVO-TRANCA/reversao_prod.py; ls logs/ACERVO-TRANCA \| grep -i -E 'revers\|lanca'` |
 | 20:59:49 | Bash | Lê o envelope de sonda e precedentes | `cd /home/ronald/saas-hasner; sed -n 1,40p bin/sonda_leitura.sh \| cut -c1-200; ls -d logs/*/*revers* logs/*/*/*revers* 2>/dev/null \| head` |
 | 20:59:41 | Bash | Grava aval e confere selos | `cd /home/ronald/saas-hasner; cat > logs/AVAIS-1515/retoma_pos_clear_2911_2100.txt <<'EOF' aval Ronald: RETOMA-POS-CLEAR-2911-2100. Retomar pelo HANDOFF-SESSAO.md e pelo logs/FERIADO-L097-MOTOR/PROXIMO.md. (1) L097 POUSA JA: as 3 condicoes do opus final sao rito da L-113 (comp 10 fora da GUARDA, DINHEIRO item 2): snapshot de reversao da 10 de prod antes do deploy, lista devido x pago dos 9 colabs e ...` |
-| 20:51:16 | Bash | RELATO N4 e handoff | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/-home-ronald-saas-hasner/c68ef5fd-0ed1-4737-bd15-71fbd19b34f8/scratchpad; T=$(date +%H:%M) printf '%s\n' "- $T N-PELA-MEDIDA n4v5 ENTREGUE pelo agente opus: a causa do aval (ADM[0] unbound em codex_pergunta.sh:619) REFUTADA -- :618 ja le \${ADM[0]-}; as linhas unbound do n4v4/nvagas.log:88-90 sao MORTO de mutante; falha real = mutante #V:adm:gemea_pa ...` |
-| 20:51:05 | Bash | Estado do selo n4v5 | `cd /home/ronald/saas-hasner; D=logs/N-PELA-MEDIDA/n4v5; ls $D; cat $D/selo.rc 2>/dev/null; ps -eo pid,etimes,args \| grep '[t]est_codex_n_vagas' \| cut -c1-120 \| head -3; tail -c 300 $D/selo.out 2>/dev/null; date +%H:%M` |
