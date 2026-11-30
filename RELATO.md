@@ -11111,6 +11111,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**30/11 04:29:10 disjuntor (NEGOU MODELO)** -- agente principal -- Agent general-purpose -- alvo sha1:ff4e55fcb4 (43 car., na trilha privada)
+
 **30/11 04:03:00 disjuntor (NEGOU CHAVE)** -- agente a5989598db02cc692 -- Bash -- alvo sha1:4d28bd2083 (6931 car., na trilha privada)
 
 **30/11 03:40 vigia da esteira** -- esteira em espera de janela: 8 fatias prontas, reabre 04:45.
@@ -16617,6 +16619,8 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 04:22 colhido CUSTO-DE-COORDENACAO b3solta/c11/r.rc (04:21 mtime) rc=0 -- opus c11 188a4d269: 1b (_solta_vale predicado unico, re-prova no merge_obra), 2-5 curados; 1a = PERGUNTA DE DESENHO no topo
 - 04:22 PUXADA CUSTO-DE-COORDENACAO b3solta/c11/ver8 -> Codex verificador (delta c10..c11) | travada por: nada
 - 04:22 ESPERANDO: bin/push.sh | arquivo=logs/PUSH/3011-0405/push3.rc (89 commits; 1a e 2a tentativa recusadas pelos derivados TICKETS placar/rodape, curados em f23e29913 e no seguinte)
+- 04:29 encerrado agente opus B3-SOLTA c11 (handback: 6 selos rc 0 no 188a4d269, 68 mutantes; deixou na wt +1 caso c_merge_historico_ilegivel e mutante sem commit nem selo verde -> entra na proxima volta)
+- 04:29 PUXADA TELA-DIZ-TIPO-DO-TOQUE tipo9 -> Codex construtor (o opus foi recusado pelo DISJUNTOR MODELO: app/ e do Codex) | travada por: nada
 - 09:08 REORDENA raia INSTRUMENTO do Codex (aval 0905, motivo: tamanho e lista fechada pelos 4 dossies rc 0): PISTA3-CHROMIUM-SAI (10-20 linhas, so app/docs) > INVENTARIO-GERADOR (220-380, bin/ fora da lista); CODEX-CUSTO-POR-OBRA e PISTA3-NA-ESTEIRA -> fila do opus 02/12. BACKLOG ORDEM-VIVA-2911-0905 e RAIAS atualizados; a vaga de instrumento abre so depois do pouso da WRAPPER-2. PRONTO do 0905: 4 dossies rc 0, verordem verde.
 - 09:09 colhido DESLIGADO-PORTA-DO-CHAMADO c13/inteira/r.rc (09:06) rc=1: job 1129085344_523a8810 sha 523a8810, Ran 18546, FAILED (failures=1), oom=0 -- unico vermelho chamados.tests.test_contract_status_literal em colaboradores/services/desligamento.py:272 (`_vivas_ancoradas('fechado')` casa o PAT de tupla literal); mypy e chromium VERDES na inteira (o INTERNAL ERROR local era do ambiente). PUXADA DESLIGADO-PORTA-DO-CHAMADO c14 -> vaga 1, Codex construtor em wt nova (logs/DESLIGADO-PORTA-DO-CHAMADO/c14/wt.txt), selo intocado, sem allowlist; a wt 170518 fica com o .mypy_cache de root (erro meu 08:5x) ate o descarte.
 - 09:11 colhido DESLIGADO-PORTA-DO-CHAMADO c14/r.rc (09:09) rc=0 (c14/r.md.rc idem): a literal vira decidir(status_local, 'ENCERRAR').novo_estado (mesma via de encerrar, chamados/models.py:1902); conferido aberto/em_analise/registrado -> fechado; commit 63934a5d6 na wt 090726, 0 except, ruff ok, local status_literal 4 OK + sem_banco 10 OK + ancoras 1 OK. Inteira pre-opus da c14 lancada na pista3 (logs/DESLIGADO-PORTA-DO-CHAMADO/c14/inteira/).
