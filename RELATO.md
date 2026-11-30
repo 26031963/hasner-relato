@@ -11092,6 +11092,10 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**29/11 22:40 vigia da esteira** -- esteira em espera de janela: 8 fatias prontas, reabre 00:00.
+
+**29/11 22:36:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:52ffdd2239 (545 car., na trilha privada)
+
 **29/11 22:23:14 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a04f37798c (260 car., na trilha privada)
 
 **29/11 21:42:54 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:48cab4c87b (3063 car., na trilha privada)
@@ -16252,6 +16256,19 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 22:24 colhido E4C-F8 c3/recorte/suite.rc (22:23) rc=0 -- OK (skipped=10, expected failures=43), Ran 12792; o verificador Codex espera vaga
 - 22:24 colhido PISTA3-NA-ESTEIRA c3/r.rc (22:23) rc=0 -- recorte por metodo fica na VM e a repeticao na VM monta o app/ extraido do SHA (arvore_do_push.sh); commit 4f82ab68d na copia; selos rodando (logs/PISTA3-NA-ESTEIRA/c3/selos)
 - 22:24 PUXADA E4C-F8 c3/ver1 -> vaga 1 (Codex verificador sobre 7313080f5..1aff6a633)
+- 22:32 colhido DIA-DA-BATIDA-JUIZ-UNICO F4h/r.rc (22:30) rc=0 -- os 8 conflitos resolvidos (HE no ato da L097 e linhas_antes da RAIZ preservados); COL129 e catraca 85 != 86 eram da obra (duble _mpd sem celulas=; assert do mapa por PK restaurado em test_e3_c8b_sem_banco); crons de base velha; commit 3c9487f4e
+- 22:32 PUXADA DIA-DA-BATIDA-JUIZ-UNICO F4h recorte -> pista ("ponto chamados core")
+- 22:32 colhido E4C-F8 c3/ver1/r.rc (22:30) rc=0 -- BLOQUEIA 3: Resolver dia reduz antes de cortar em agora (calendario.py:504-509); fila de flip le outro relogio (flip_auto.py:34 e :126 contra :263, conferido); procedencia atribui V ao carimbo de materializacao (procedencia_batida.py:72/:93); catraca 135 confirmada
+- 22:32 PUXADA E4C-F8 c4 -> vaga 3 (Codex construtor, os 3 BLOQUEIA)
+- 22:32 PUXADA CUSTO-DE-COORDENACAO B3-SOLTA c4/ver1 -> vaga 1 (Codex verificador sobre 7313080f5..77e90f558)
+- 22:34 colhido PISTA3-NA-ESTEIRA c3/selos/selos.rc (22:32) rc=1 -- pouso_na_pista, rota_pista, suite_sh e red-base rc 0; test_suite_motivo rc 1: a ancora do mutante sha_com_sufixo (`else SHA_RUN="$h";`) virou `then SHA_RUN="$h";` (suite.sh:139) -- c4 = realinhar a ancora sem afrouxar, espera vaga
+- 22:35 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c20/r.rc (22:34) rc=0 -- _ancoradas() com o horizonte do ato no CSF e no S143, quando explicito ate C6/S2/orfas/lastro; commit ee675e826
+- 22:35 PUXADA FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c20 recorte -> pista ("chamados ponto escala core")
+- 22:35 PUXADA PISTA3-NA-ESTEIRA c4 -> vaga 2 (Codex construtor, realinhar o mutante sha_com_sufixo)
+- 22:39 colhido CUSTO-DE-COORDENACAO b3solta/c4/ver1/r.rc (22:36) rc=0 -- BLOQUEIA: (1) reprovacao de agente com ultimo handback APROVADO fica fora de achados (disjuntor.py:719/1155); (2) prefixo de 40 hex de tree sha256 aceito (:660/:676); RED sem evidencia; armar do CLEAR no PreToolUse ignora ESPERANDO/PAREI; rearme parcial em falha de gravacao. FILA: cx12, _responde_parei_b3. except 0. -> c5 construtor OPUS (lista fechada, bin/disjuntor.py), agente PAPEL: construir
+- 22:39 superado VIGIA-DISCO v3c/r.rc (22:38) rc=2 -- PRE_CHECK: wt sem nome wt-codex-vigia-disco-NNNNNN; copia nova no mesmo 360dd8ebd
+- 22:39 PUXADA VIGIA-DISCO v3c -> vaga 1 (construtor Codex: mutante gz_nlink sem caso + selo test_hook_esperando_com_prova sem disco_estado.py)
+- 22:39 E4C-F5-INSTANTE travada por: nada -- POUSADA 28/11 eb3611186 (sai da ORDEM); TELA-DIZ-O-QUE-O-SERVIDOR-DISSE travada por: aval DEVOLVIDO 15/11 (logs/TELA-DIZ-O-QUE-O-SERVIDOR-DISSE/revisao.r itens 1-4) espera reemissao
 - 09:08 REORDENA raia INSTRUMENTO do Codex (aval 0905, motivo: tamanho e lista fechada pelos 4 dossies rc 0): PISTA3-CHROMIUM-SAI (10-20 linhas, so app/docs) > INVENTARIO-GERADOR (220-380, bin/ fora da lista); CODEX-CUSTO-POR-OBRA e PISTA3-NA-ESTEIRA -> fila do opus 02/12. BACKLOG ORDEM-VIVA-2911-0905 e RAIAS atualizados; a vaga de instrumento abre so depois do pouso da WRAPPER-2. PRONTO do 0905: 4 dossies rc 0, verordem verde.
 - 09:09 colhido DESLIGADO-PORTA-DO-CHAMADO c13/inteira/r.rc (09:06) rc=1: job 1129085344_523a8810 sha 523a8810, Ran 18546, FAILED (failures=1), oom=0 -- unico vermelho chamados.tests.test_contract_status_literal em colaboradores/services/desligamento.py:272 (`_vivas_ancoradas('fechado')` casa o PAT de tupla literal); mypy e chromium VERDES na inteira (o INTERNAL ERROR local era do ambiente). PUXADA DESLIGADO-PORTA-DO-CHAMADO c14 -> vaga 1, Codex construtor em wt nova (logs/DESLIGADO-PORTA-DO-CHAMADO/c14/wt.txt), selo intocado, sem allowlist; a wt 170518 fica com o .mypy_cache de root (erro meu 08:5x) ate o descarte.
 - 09:11 colhido DESLIGADO-PORTA-DO-CHAMADO c14/r.rc (09:09) rc=0 (c14/r.md.rc idem): a literal vira decidir(status_local, 'ENCERRAR').novo_estado (mesma via de encerrar, chamados/models.py:1902); conferido aberto/em_analise/registrado -> fechado; commit 63934a5d6 na wt 090726, 0 except, ruff ok, local status_literal 4 OK + sem_banco 10 OK + ancoras 1 OK. Inteira pre-opus da c14 lancada na pista3 (logs/DESLIGADO-PORTA-DO-CHAMADO/c14/inteira/).
