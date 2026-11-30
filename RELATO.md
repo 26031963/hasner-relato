@@ -1,3 +1,7 @@
+PAREI: censo-TELA-DIZ-TIPO-DO-TOQUE | espera Codex
+
+PAREI: censo-TELA-DIZ-O-QUE-O-SERVIDOR-DISSE | espera Codex
+
 RESPONDIDA por HERANCA-MOTOR-C8-2911-2250 (22:47): ! RAMO2-HERANCA-VAO-MOTOR c8 | espera Ronald -- (22:21, corrige a de 22:14) a cura dos BLOQUEIA do ver1 sai do bloco 2566-2615 do aval HERANCA-MOTOR-C7-2911-1857. Linhas EXATAS do patch (logs/RAMO2-HERANCA-VAO/c8/r.md, secao "Patch que pede !"): (c)/(f) no motor_calculo_v2.py, a guarda civil de 2613-2622 (as duas pontas tambem em 2577 e 2618), e no services/fechamento.py a carga bordas_com_pares em 293, 371, 393, 410 e 419; (d) no motor_calculo_v2.py, 2624 (publicar dia_do_corte_da_virada antes do retorno de calcular_mes), 2935, 3539, 3652, 3677, 3702 e 3705 (banco semanal e DSR do Comercial), e no fechamento.py 445 e 479 (o compositor mescla o mapa). REDs commitados na copia, 146ada8a6, SO SEM BANCO (o recorte com ORM nao rodou): 21 metodos, 17 verdes e 4 vermelhos (480/0 min com esperado 240/240; banco -3,57 h com esperado -7,57 h; DSR 0 OK/1 perdido com esperado 1/0, reflexo 0 h com esperado 4 h). O pedido: `!` do motor nas linhas acima. RAMO2-B e PAR seguem travados por este pouso.
 RESPONDIDA por HERANCA-COMERCIAL-LE-O-JUIZ-2911-2315 (23:10): ! RAMO2-HERANCA-VAO motor fora do item 1 | espera Ronald -- c9 263772058 (23:01): item 1 do aval HERANCA-MOTOR-C8-2911-2250 aplicado (guarda por juizos motor 2613-2621 + carga bordas_com_pares), virada 4 batidas no dia 21 = 240/240 (era 480/0); 3 REDs seguem vermelhos: banco -3,57 h (esperado -7,57), presenca DSR 0 OK/1 perdida (esperado 1/0), reflexo DSR 0 h/0 h (esperado 4 h/4 h). LEITOR que nao le o juiz: MotorComercial com localizar(p.entrada).date() CIVIL em motor_calculo_v2.py:3659 (extras_semana), :3677 (datas_trabalho), :3702 e :3705-3707 (reflexo/divisor) -- conferido no arquivo. Curar = motor fora do ! do item 1. dia_do_corte_da_virada FICA: particionar_ft regras.py:406-445 precisa da distincao (so dia_da_jornada quebrou 2 testes do feriado). laudo logs/RAMO2-HERANCA-VAO/c9/r.md
 RESPONDIDA por colheita 21:42 (PISTA3 c1 rc 0): antes: ESPERANDO: Codex construtor PISTA3-NA-ESTEIRA c1 | pid=2643831
@@ -11093,6 +11097,16 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**30/11 00:51:52 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3f37ffef61 (139 car., na trilha privada)
+
+**30/11 00:50:33 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:c2d963bde3 (48 car., na trilha privada)
+
+**30/11 00:50:25 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:c2d963bde3 (48 car., na trilha privada)
+
+**30/11 00:50:18 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:9ca2df68eb (57 car., na trilha privada)
+
+**30/11 00:50:07 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:9ca2df68eb (57 car., na trilha privada)
+
 **30/11 00:43:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:19769fbd60 (224 car., na trilha privada)
 
 **30/11 00:36:24 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:c1a4d727a3 (335 car., na trilha privada)
@@ -16398,6 +16412,32 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 00:46 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c23/r.rc (00:45) rc=0 -- fixture do ranking congela timezone.now (guarda localdate(agora) intacta), censo 0 outro duble alcanca a obra; commit 01a738f8a na wt
 - 00:46 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c23/r.md.rc (00:45) rc=0 -- sidecar da mesma volta
 - 00:46 PUXADA inteira pre-opus FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c23 -> pista3 job 1130004607_01a738f8. Vaga 3 livre. travada por: nada
+- 00:48 POUSO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c6 fd34afb9d (ponteiro RAIAS ORDEM-VIVA-2911-2115 no mesmo commit, condicao do opus laudo_c6.md) + deploy --sem-migrate rc 0; test_raias_viva OK
+- 00:48 colhido CUSTO-DE-COORDENACAO b3solta/c7b/selos.rc (00:45) rc=2 -- t2 do test_disjuntor nao amarrava a guarda (mutante v4 vivo); cura c7c (_xw + mensagem da guarda) lancada 00:47 em b3solta/c7c
+- 00:49 colhido PISTA3-NA-ESTEIRA c8/r.rc (00:46) rc=0 -- 255 com stdout vazio recupera o recibo, senao infra 71; commit 900da4cd7 na copia; verificador ver7 lancado. travada por: nada
+- 00:50 PUXADA TELA-DIZ-TIPO-DO-TOQUE -> vaga 3 (TELA-DIZ-O-QUE-O-SERVIDOR-DISSE ambiguo no censo: 2 linhas no BACKLOG; seguimento com token proprio); censo Codex censo1 antes do construtor. travada por: censo
+- 00:51 superado E4D-CONTRATO-ROTA-B push/r.rc (06:39) -- push empurrado
+- 00:51 PUXA/espera CODEX-CUSTO-POR-OBRA DOSSIE/r.rc (09:05): PROXIMO.md escrito. travada por: ordem (dossie pronto, fora do topo da ORDEM-VIVA-2911-2115)
+- 00:51 PUXA/espera LISTA-DE-QUARENTENA DOSSIE-0910/r.rc (09:14): PROXIMO.md escrito. travada por: ordem (dossie pronto)
+- 00:51 PUXA/espera RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER DOSSIE-0910/r.rc (09:14): PROXIMO.md escrito. travada por: ordem (dossie pronto)
+- 00:51 superado FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11p/push/r.rc (09:56) -- push empurrado
+- 00:51 superado ORDEM-VIVA-2911-0950 push/r.rc (11:06) -- ordem superada pela ORDEM-VIVA-2911-2115
+- 00:51 superado PUSH 2911-1127/r.rc (12:01) -- push empurrado
+- 00:51 PUXA/espera C7-TELA-ADMIN-ENCERRA c7/r.rc (12:06): PROXIMO.md escrito. travada por: ! Ronald (PAREI B3 opus c6 reprovou)
+- 00:51 PUXA/espera E2-PAI-FECHADO-COM-DISPUTA-VIVA DOSSIE/r.rc (12:37): PROXIMO.md escrito. travada por: lei E2-PAI-FECHADO-COM-DISPUTA-VIVA
+- 00:51 PUXA/espera PAR-PELO-TURNO c1v21/recorte/r.rc (13:04): PROXIMO.md escrito. travada por: ordem (fila do motor, aval P0-[nome]-2511)
+- 00:51 PUXA/espera VIGIA-ORFAS-NO-ESTADO c6/ver1/r.rc (16:29): PROXIMO.md escrito. travada por: ordem
+- 00:51 superado ORDEM-VIVA-2911-1700 censo/r.rc (17:46) -- ordem superada pela ORDEM-VIVA-2911-2115
+- 00:51 PUXA/espera RAZAO-DA-SOBRA c10/recorte/r.rc (18:17): PROXIMO.md escrito. travada por: ordem
+- 00:51 PUXA/espera CLASSE-D-NA-FRENTE-DA-E4D c4/r.rc (20:17): PROXIMO.md escrito. travada por: ordem
+- 00:51 PUXA/espera PISTA3-CHROMIUM-SAI c3/ver1/r.rc (20:29): PROXIMO.md escrito. travada por: ordem
+- 00:51 PUXA/espera SUITE-POR-IMPACTO c2/r.rc (20:34): PROXIMO.md escrito. travada por: pre-requisito PISTA3-NA-ESTEIRA (pousa depois dela, SO-A-LISTA-FECHADA-NO-OPUS-2911-2115)
+- 00:51 PUXA/espera CODEX-FAZ-TUDO-WRAPPER-2 c10/nvagas/selo.rc (20:46): PROXIMO.md escrito. travada por: pre-requisito (pouso da WRAPPER c1)
+- 00:51 superado SO-A-LISTA-FECHADA-NO-OPUS censo/r.rc (21:16) -- censo absorvido na ORDEM-VIVA-2911-2115
+- 00:51 PUXA/espera VIGIA-DISCO v3c/r.rc (22:44): PROXIMO.md escrito. travada por: vaga (4o da fila Codex da ORDEM-VIVA-2911-2115)
+- 00:51 PUXA/espera CLAUDE-MD-ENXUTO-2 r2/r.rc (22:53): PROXIMO.md escrito. travada por: vaga (fila Codex da ORDEM-VIVA-2911-2115)
+- 00:52 colhido DIA-DA-BATIDA-JUIZ-UNICO F4k/r.rc (00:51) rc=0 -- causa (b) efeito pedido: o selo do espelho app passa a ler o periodo do motor por PK (06:57 aberta e de 31/08); commit ec20533bf; PUXADA inteira pre-opus F4k -> pista3. travada por: nada
+- 00:53 PUXA/espera INVENTARIO-PELA-REGRA (OBRA OCIOSA LEITURA): PROXIMO.md escrito. travada por: vaga (fora da fila Codex da ORDEM-VIVA-2911-2115)
 - 09:08 REORDENA raia INSTRUMENTO do Codex (aval 0905, motivo: tamanho e lista fechada pelos 4 dossies rc 0): PISTA3-CHROMIUM-SAI (10-20 linhas, so app/docs) > INVENTARIO-GERADOR (220-380, bin/ fora da lista); CODEX-CUSTO-POR-OBRA e PISTA3-NA-ESTEIRA -> fila do opus 02/12. BACKLOG ORDEM-VIVA-2911-0905 e RAIAS atualizados; a vaga de instrumento abre so depois do pouso da WRAPPER-2. PRONTO do 0905: 4 dossies rc 0, verordem verde.
 - 09:09 colhido DESLIGADO-PORTA-DO-CHAMADO c13/inteira/r.rc (09:06) rc=1: job 1129085344_523a8810 sha 523a8810, Ran 18546, FAILED (failures=1), oom=0 -- unico vermelho chamados.tests.test_contract_status_literal em colaboradores/services/desligamento.py:272 (`_vivas_ancoradas('fechado')` casa o PAT de tupla literal); mypy e chromium VERDES na inteira (o INTERNAL ERROR local era do ambiente). PUXADA DESLIGADO-PORTA-DO-CHAMADO c14 -> vaga 1, Codex construtor em wt nova (logs/DESLIGADO-PORTA-DO-CHAMADO/c14/wt.txt), selo intocado, sem allowlist; a wt 170518 fica com o .mypy_cache de root (erro meu 08:5x) ate o descarte.
 - 09:11 colhido DESLIGADO-PORTA-DO-CHAMADO c14/r.rc (09:09) rc=0 (c14/r.md.rc idem): a literal vira decidir(status_local, 'ENCERRAR').novo_estado (mesma via de encerrar, chamados/models.py:1902); conferido aberto/em_analise/registrado -> fechado; commit 63934a5d6 na wt 090726, 0 except, ruff ok, local status_literal 4 OK + sem_banco 10 OK + ancoras 1 OK. Inteira pre-opus da c14 lancada na pista3 (logs/DESLIGADO-PORTA-DO-CHAMADO/c14/inteira/).
