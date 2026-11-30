@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 05:54** · publicado em **30/11/2026 05:54** (UTC-3)
+> Ultima resposta processada: **30/11/2026 06:22** · publicado em **30/11/2026 06:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/11 06:22 · sessao df0b21fc4311 · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · construtor · origem=Code
+
+Implementei a c10 em [bin/rc_sem_colher.py](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-013612/bin/rc_sem_colher.py:575) e [bin/tests/test_rc_sem_colher.sh](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-013612/bin/tests/test_rc_sem_colher.sh:1288). O diff tem esses dois arquivos e **0 ocorrências de `except`**.
+
+O juiz valida as três linhas do `lanca.sh`, recusa desvios com motivo e preserva o `PROXIMO.md`. No despacho, grava a reserva, abre uma sessão destacada e registra a colheita do RC de origem no lançamento. O filho grava `r.rc` ao terminar. `despachados` conta lançamentos. A leitura de `.despacho` ainda reconhece cancelamentos históricos da c9. `bin/rc_sem_colher.py:575,672,704,898`
+
+**Limite operacional.** O argv exato pedido tem três argumentos. Para o papel `construtor`, o wrapper da cópia exige `--construtor <wt>` e recusa com rc 2 quando a opção falta. Os exemplos documentados com `--anexo` também ficam fora da forma exata. A cópia veio sem `logs/`, com **0 lançadores disponíveis** para a comparação. As contagens da frota na c9 e na forma exata ficam **[nao verificado]**. `bin/rc_sem_colher.py:605` · `bin/codex_pergunta.sh:174,535` · `app/docs/MODO-CHAT-CODEX.md:24,43` · `.gitignore:53`
+
+### RED e mutantes
+
+| Regra | RED em `c9ceee7a8362fd4b04454b3ede7d3427d018eaf4` e mutante morto |
+|---|---|
+| Forma exata | Os 12 casos `F-*` despacharam formas inválidas na base. Os mutantes retiram `#` de `_SHELL_RE`, aceitam `cd` ausente ou com barra final, ignoram linha extra, completam a linha de RC ausente ou retiram as verificações de SHA, aridade e caminhos de `q.md`, `r.md`, `wrapper.out` e `r.rc`. `bin/tests/test_rc_sem_colher.sh:1116,1689` |
+| Despacho e reserva | `D15` mostrou que a base esperava o wrapper. Seu mutante recoloca `.wait()`. `D5` e `D5-2`, com a linha real de RC, mostraram a reserva cancelada na base. `solta-nunca-D5` e `solta-nunca-D5-2` voltam a apendar `-<hash>` após os marcadores `SEM_VAGA` e `PRE_CHECK`. Os mutantes de `D11` cancelam só pelo RC 2/75. Os de `D14` suprimem `r.rc` ou gravam zero no lugar do 17. `bin/tests/test_rc_sem_colher.sh:1141,1204,1231,1708` |
+| OCIOSA e PARADA | Em `D16`, a lease adquirida durante o despacho fazia as duas linhas sumirem na base. Cada mutante desloca uma das listas para depois do despacho. `bin/rc_sem_colher.py:885` · `bin/tests/test_rc_sem_colher.sh:1178,1724` |
+| Obra sem volta | `R17` sumia da PARADA na base. Os mutantes restauram o `continue`, descartam um dos mtimes, antecipam o aviso para 900 s ou trocam `desde=?` por uma hora. O caso cobre o rename de `PROXIMO.md`, o limite de 900/901 s e o mtime mais recente. `bin/rc_sem_colher.py:535` · `bin/tests/test_rc_sem_colher.sh:933,1734` |
+
+**Execução em raízes falsas.** `test_rc_sem_colher.sh` retornou **rc 0**, com **85 mutantes mortos por asserção**. `test_hook_stop_borda`, `test_hook_esperando_com_prova`, `test_censo_antes_da_vaga` e `test_hook_parei_so_lei` retornaram **rc 0**. `bin/tests/test_rc_sem_colher.sh:1475,1744` · `bin/tests/test_hook_stop_borda.sh:734` · `bin/tests/test_hook_esperando_com_prova.sh:255` · `bin/tests/test_censo_antes_da_vaga.sh:970` · `bin/tests/test_hook_parei_so_lei.sh:80`
+
+`test_disjuntor` retornou **rc 2 na c10 e na base**, com as mesmas cinco falhas: `b3_codex` (54), `b3cx_resposta_trava` (5), `controle-b3_codex`, `controle-b3cx_resposta_trava` e âncora ausente de `mutante-cx12-sidecar-preso-passa`. A certificação cabe ao Code e ao opus verificador. `bin/tests/test_disjuntor.sh:1311,1565,1630,1738` · `bin/codex_pergunta.sh:811`
+
+### Quem escreve e quem lê
+
+| Campo | Escritor e leitor |
+|---|---|
+| `PROXIMO.md` e `lanca.sh` | A sessão publica `quem`, `passo`, `lanca`, `rc` e a chamada. O juiz lê no planejamento e reconfere sob a trava. O wrapper recebe SHA, pergunta e resposta nos argumentos e obra e papel no ambiente. `bin/rc_sem_colher.py:76,194,619,713,728,738` · `bin/codex_pergunta.sh:109,126` |
+| `.despacho` | O executor grava hash e volta. O planejador lê a reserva e o executor a reconfere sob `flock`. `bin/rc_sem_colher.py:672,690,719,775` |
+| `q.md`, `r.md`, `wrapper.out` e `r.rc` | A sessão prepara `q.md` e o wrapper o lê, publica `r.md` e escreve em `wrapper.out`. A sessão consulta a saída com `tail`. O `/bin/sh` destacado grava `r.rc`; o juiz lê conteúdo e mtime, e a espera observa o `ctime`. `app/docs/MODO-CHAT-CODEX.md:24,40` · `bin/codex_pergunta.sh:109,822,993` · `bin/rc_sem_colher.py:154,246,723` · `bin/disjuntor.py:2149` |
+| Marca `colhido` | A sessão e o juiz registram a colheita. O juiz lê obra, caminho e minuto do RC para conferir a marca. `CLAUDE.md:339` · `bin/rc_sem_colher.py:163,274,305,646` |
+| `desde`, `passo` e `--resumo` | A sessão publica o plano e o estado no BACKLOG. O juiz lê os mtimes da foto e a coluna de estado, calcula as listas antes do despacho e imprime os contadores. A espera e o Stop consomem a saída normal. O selo lê `--resumo`; leitor operacional dessa opção **[nao verificado]**. `bin/rc_sem_colher.py:235,532,885,922` · `bin/disjuntor.py:2149` · `bin/hook_stop_fila1.py:1715` · `bin/tests/test_rc_sem_colher.sh:1222` |
+
+LEI-AKITA: origem=bin/rc_sem_colher.py:575,704,885, testemunha=CLAUDE.md:339 e foto de bin/rc_sem_colher.py:217, RED=bin/tests/test_rc_sem_colher.sh:933,1116,1178,1204,1231, quem-mais-le=bin/disjuntor.py:2149 e bin/hook_stop_fila1.py:1715, juizes novos=0, padrao=n/a (instrumento)
 
 ## 30/11 05:54 · sessao 63e63a9b9904 · TELA-DIZ-TIPO-DO-TOQUE · construtor · origem=Code
 
@@ -640,14 +673,4 @@ BLOQUEIA 9
 - O bloqueio de duração procede. O `timeout 300` envolve só o laço posterior ao juiz, que aguarda o lançador e, transitivamente, o Codex. A diferença dos horários do laudo é 27m33s. A origem dos horários e o tempo ponta a ponta estão [nao verificado]. O mtime de uma trava já existente não prova o começo da chamada, pois o wrapper a abre por append e toma flock sem escrever nela. `CLAUDE.md:345-352`, `bin/disjuntor.py:2144-2151`, `bin/rc_sem_colher.py:578-579`, `bin/codex_pergunta.sh:187-206,888-906,948-989`.
 - O mesmo plano pode lançar duas vezes se um verificador de leitura executar e o Codex retornar 2 sem produzir `.rc`. O wrapper normaliza 2 e 75 só no papel construtor. Um `relance rc 124` sobre o rc já colhido volta a passar mesmo com novos arquivos locais e, depois do `-hash`, pode lançar de novo. A condição é demonstrável no código. Ocorrência real [nao verificado]. `bin/codex_pergunta.sh:723-734,987-989,1059-1067,1085`, `bin/rc_sem_colher.py:567-582,603-608,620-634`.
 
-## 30/11 03:02 · sessao fc2f3fe02035 · - · - · origem=Ronald (tmux)
-
-- O despacho aceita um `lanca.sh` que executa ação proibida. O filtro procura palavras no texto bruto e o Bash interpreta o arquivo depois. Conferi em memória que `git 'mer''ge' main` passa. Trocar o arquivo entre a leitura e a execução também basta, pois sob a trava só se relê `PROXIMO.md`. A fixture aprovada roda `printf` sem passar pela admissão. `bin/rc_sem_colher.py:136-139,510-536,557-560,578-579`, `bin/tests/test_rc_sem_colher.sh:997-1002,1043-1046`.
-- A reserva de execução é SHA-256 do texto de `PROXIMO.md`, com `<hash> <volta>` em `.despacho` sob `flock` exclusivo não bloqueante. O juiz sincroniza a reserva antes de executar e a cancela no rc 2/75. O wrapper também devolve 75 por `LIMITE` depois de executar Codex. Exemplo com papel verificador, saída fora de `logs/OB-B` e limite após iniciar Codex, o `.rc` original continua colhível e a rodada seguinte chama o mesmo plano. D5 já demonstra o efeito seguido de retry ao remover o recibo entre rodadas. `bin/rc_sem_colher.py:176-192,553-589`, `bin/codex_admissao.py:93-100`, `bin/codex_pergunta.sh:96,217-238,718-725,985-989,1047-1056`, `bin/tests/test_rc_sem_colher.sh:1062-1068`.
-- Pausa presente no check recusa. A publicação sob a meta-trava pode ocorrer entre o check e o subprocesso, e o verificador não passa pelo ramo que revalida a pausa do construtor. `bin/pausar.sh:23-30,69-71`, `bin/rc_sem_colher.py:557-579`, `bin/codex_pergunta.sh:467,539-552,942-946`.
-- A marca de colheita usa a foto anterior ao lançamento e escreve depois sem reler o RELATO sob sua trava. Se a sessão colher o mesmo rc enquanto o launcher roda, o juiz apenda outra marca. A hora escrita vem da borda anterior ao lançamento. A trava de obra segue tomada através da execução e do `flock` bloqueante do diretório do RELATO. Outro titular que detenha esse último inode mantém a espera aberta após o launcher retornar. O mesmo inode tem aquisição limitada na porta canônica do arquivo. `bin/rc_sem_colher.py:539-589,595-605,632-634,713`, `app/docs/RELATO.md:16409`, `app/core/esteira_vigia.py:834-860`.
-- A medida informada de 01:36:39 a 02:04:12 dá 27min33s. Timestamps brutos [nao verificado]. O shell só aplica `timeout 300` ao laço posterior, o juiz espera Bash e o wrapper espera Codex. O `.rc` novo só encerra o laço e é listado, o juiz é consultado no início de outra espera. O carimbo do Stop é limitação de frequência por evento e inexiste disparo de parede independente na configuração inspecionada. `bin/disjuntor.py:2144-2151`, `bin/rc_sem_colher.py:578-579`, `bin/codex_pergunta.sh:980-989`, `CLAUDE.md:348-351`, `.claude/settings.json:3-10`, `bin/hook_stop_fila1.py:1704-1727,1790`.
-- Para `OBRA PARADA`, conferi em memória a mesma foto de OB-B, rc 11:40 e relógio 12:00. Colhido às 11:43 lista desde 11:44. Superado às 11:43 devolve lista vazia. Um brief há 960 s e rc anterior sem colheita também devolvem lista vazia. Sem `PROXIMO.md`, o brief posterior suprime ainda `RC SEM COLHER`. `bin/rc_sem_colher.py:242-262,302-308,488-506`.
-- Timeout ou carimbo inválido preservam silêncio via falha-aberto, mas pulam a transição que o Stop fazia depois de `BACKLOG ilegivel`. Exemplo `PAREI` com borda preenchida e carimbo symlink conserva a borda antiga, pois `_libera_zerando` deixa de rodar. Retorno estranho ou script `.py` ausente produz retorno não zero capturado e segue a decisão. Dois Stops concorrentes podem ler o carimbo vencido antes da gravação e ambos chamar o juiz. `bin/hook_stop_fila1.py:143-153,696-703,1092-1097,1709-1727,1781-1802,1863-1864`.
-
-_9479 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9480 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
