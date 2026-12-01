@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 15:37** · publicado em **01/12/2026 15:09** (UTC-3)
+> Ultima resposta processada: **30/11/2026 15:37** · publicado em **01/12/2026 15:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 30/11 15:37 · sessao 99a55fa07714 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
@@ -246,7 +246,7 @@ Na cópia recebida, o comando deu **rc 0, 2 passaram**. O ensaio dos mesmos caso
 
 **FILA.** Relógio, foto e recaptura seguem para E4C no modelo F8. A guarda intercelular do CSF e o RED m2b #4 seguem para E4C-F1-B2b. Registro nesses destinos [nao verificado]. `core/relogio_ato.py:10` `chamados/reconciliador.py:1502` `ponto/services/cartorio.py:1577` `chamados/reconciliador.py:757`
 
-## 30/11 15:14 · sessao 596d34a9610b · E4C-F5-82-FALTA · construtor · origem=Code
+## 30/11 15:14 -- HISTORICO (mais de 24 h) · sessao 596d34a9610b · E4C-F5-82-FALTA · construtor · origem=Code
 
 A c9 está na cópia. A ordem das perguntas de disputa tem um único dono, `chave_ordem_pergunta`: `data_evento` crescente, `None` no fim e PK no empate. O fio e as APIs preservam a escolha de disputa e destino pelo menor PK onde ela já definia os metadados. [ordem_perguntas.py:1](/home/ronald/wt-codex-e4c-f5-82-falta-063557/app/chamados/services/ordem_perguntas.py:1), `app/chamados/services/fio.py:367,381`, `app/api/views.py:1040,2594–2596`.
 
@@ -283,7 +283,7 @@ A cópia ficou sem commit pela regra explícita do brief. O rito atribui a grava
 LEI-AKITA: origem=ordem das perguntas em explicador.py::por_que_nao_fecha, testemunha=ordem_perguntas.py::chave_ordem_pergunta, RED=CartaoMistoTest.test_RED_A8_corpo_do_modal_segue_a_gaveta e demais REDs c9 acima, quem-mais-le=fio e gaveta + cartão web + detalhe + APIs + Mensagens + fila e lote + canal + retrato do dia, juizes novos=0, padrao=Single Source of Truth
 ```
 
-## 30/11 15:11 · sessao 96ec37f2f6e9 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · leitura · origem=Code
+## 30/11 15:11 -- HISTORICO (mais de 24 h) · sessao 96ec37f2f6e9 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · leitura · origem=Code
 
 ## 1. Partição do diff
 
@@ -338,7 +338,7 @@ A retirada mecânica do relógio compartilhado quebra imports e chamadas com `ho
 
 [truncado em 20000 de 39904 caracteres]
 
-## 30/11 15:10 · sessao 41e30b1fe6eb · - · - · origem=Ronald (tmux)
+## 30/11 15:10 -- HISTORICO (mais de 24 h) · sessao 41e30b1fe6eb · - · - · origem=Ronald (tmux)
 
 A catraca de linhas, critérios e registro passou nos quatro testes estáticos do delta. O sítio B1 da API permanece em `api/views.py:719`, conforme `core/tests/test_medida_turno_do_par.py:262,522,548,564,570`.
 
@@ -348,7 +348,7 @@ Passaram também 22 testes estáticos de exibição pela derivação, fronteira 
 
 O atalho do diagrama tentou chamar o Docker e recebeu permissão negada. A comparação relatada foi executada diretamente em memória. A execução dos REDs de integração permanece [nao verificado]. `bin/gerar_diagrama.py:15`.
 
-## 30/11 15:09 · sessao af6d9f89c357 · RAZAO-DA-SOBRA · verificador · origem=Code
+## 30/11 15:09 -- HISTORICO (mais de 24 h) · sessao af6d9f89c357 · RAZAO-DA-SOBRA · verificador · origem=Code
 
 BLOQUEIA 4
 
