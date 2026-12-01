@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 15:37** · publicado em **01/12/2026 15:16** (UTC-3)
+> Ultima resposta processada: **30/11/2026 15:37** · publicado em **01/12/2026 15:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 30/11 15:37 · sessao 99a55fa07714 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
@@ -146,7 +146,7 @@ app/relatorios/tests
 
 **RED.** Pelo fluxo dos casos, cada mutante novo tem uma asserção que distingue o desvio: CR/VT/FF e duplicado legado deixam sair 0, OOM contraditório leva à VM com 7, aceitar bytes novos com SSH 255 deixa certificar com 0, tirar a normalização do legado dá 71 nos dois casos e os mutantes da estimativa dão 7 e 0, respectivamente. `parcial_255` é controle verde contra c13 e RED contra o mutante do `cmp`. Execução integral dos selos e comparação Git entre os hashes [nao verificado]. `bin/tests/test_suite_pouso_na_pista.sh:492–547, 805–827, 967–986`
 
-## 30/11 15:20 · sessao 4fd176be9611 · RAZAO-DA-SOBRA · censo · origem=Code
+## 30/11 15:20 -- HISTORICO (mais de 24 h) · sessao 4fd176be9611 · RAZAO-DA-SOBRA · censo · origem=Code
 
 ## 1–2. Censo da c14 e resultado nos dois cenários
 
@@ -188,7 +188,7 @@ app/relatorios/tests
 
 [truncado em 20000 de 31153 caracteres]
 
-## 30/11 15:19 · sessao 94f6a14607f4 · PISTA3-NA-ESTEIRA · construtor · origem=Code
+## 30/11 15:19 -- HISTORICO (mais de 24 h) · sessao 94f6a14607f4 · PISTA3-NA-ESTEIRA · construtor · origem=Code
 
 A c14 usa `[[:space:]]` nos leitores do recibo. Cabeçalho repetido do mesmo job, com valores iguais ou contraditórios, encerra com `ERRO-INFRA PISTA` e rc 71 antes do log, do certificador ou da VM. O certificador recebe os bytes brutos do bloco selecionado. [Gramática](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:363) · [Pouso](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:546) · [Legado](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:571) · [Estimativa](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:479) · [Entrega ao juiz](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:625) [nao verificado]
 
@@ -225,7 +225,7 @@ O executor de RED na base `2d6fb9165c21509b5ec5d3f6cc80a0544d2959e6` saiu com rc
 **SHA-256 do diff** `7360a393b3ab6f5a0025d384bb2ed8ca8310eab74f049ac4f2b80c33d6e21e44`  
 [bin/suite.sh](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/suite.sh:363) · [bin/tests/test_suite_pouso_na_pista.sh](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:815) [nao verificado]
 
-## 30/11 15:17 · sessao d178e49dd5fc · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
+## 30/11 15:17 -- HISTORICO (mais de 24 h) · sessao d178e49dd5fc · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
 
 **PAREI no 36403.** Com o cartório de `6d43fe48f` em memória, o turno fechou, o núcleo emitiu o evento e a saída das 19:00 acendeu na ata. A premissa do chamado caiu e o portão da folha liberou. O portão que segurou o chamado foi `_gate_pergunta_viva`, com a recusa `pergunta_viva_na_competencia_aberta`. `ponto/nucleo.py:86` `chamados/models.py:720` `chamados/models.py:727` `chamados/models.py:452`
 
