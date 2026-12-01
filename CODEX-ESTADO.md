@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 15:37** · publicado em **01/12/2026 15:02** (UTC-3)
+> Ultima resposta processada: **30/11/2026 15:37** · publicado em **01/12/2026 15:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 30/11 15:37 · sessao 99a55fa07714 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
@@ -382,13 +382,13 @@ BLOQUEIA 4
 
 **Selos.** Rodei 23 testes sem banco, todos verdes. As reversões em memória fizeram falhar os REDs do PK legado, da captura obrigatória e do repasse de `agora`. Os novos testes de HTML exercitam somente `realizado_grade` vazio. Os de relógio conferem argumentos em `folha_manda`, sem vigiar as leituras dentro do fechamento. O render Django, o teste integrado com banco, a suíte completa e o impacto em produção ficam [nao verificado]. (`app/ponto/tests/test_razao_sobra_c11_sem_banco.py:250`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:284`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:351`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:370`, `app/ponto/tests/test_razao_sobra_leitores.py:194`)
 
-## 30/11 15:08 · sessao f2cc9ee8ab24 · - · - · origem=Ronald (tmux)
+## 30/11 15:08 -- HISTORICO (mais de 24 h) · sessao f2cc9ee8ab24 · - · - · origem=Ronald (tmux)
 
 - A fixture A8 própria pode ser reaproveitada para testar o corpo do modal GET e POST, o cartão web e a API v2. Cada teste deve comparar a saída da sua superfície com `DIA-15, DIA-16, SEM-DATA` antes de compará-la com a gaveta. Na base, ambos os caminhos preservam a ordem de criação. `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:106,111,344,360`, `43d0f921c:app/chamados/services/fio.py:317,335,361`, `43d0f921c:app/api/views.py:1033,1039`. A execução em Django e dos mutantes segue [nao verificado].
 - A mesma ordem também alcança a fila de mensageria, a prévia e amostra da validação em lote, o JSON de perguntas mudas com resposta no fio e a projeção do dia para o copiloto. `app/api/views_mensageria.py:540,566,1979`, `app/chamados/views_cobrar.py:186,309,381`, `app/templates/chamados/partials/_lote_preview.html:24`, `app/ponto/services/dia_do_colab.py:67,101`.
 - A ordem por `respondida_em` da fila de validação define a prioridade de execução. Os mínimos por PK no fio e nas APIs preservam a eleição dos metadados enquanto as listas exibidas seguem a chave comum. `app/chamados/juizes.py:1872`, `app/chamados/services/validacao.py:1378`, `app/chamados/services/fio.py:380`, `app/api/views.py:1039,2592`.
 
-## 30/11 15:08 · sessao a487da2ff195 · - · - · origem=Ronald (tmux)
+## 30/11 15:08 -- HISTORICO (mais de 24 h) · sessao a487da2ff195 · - · - · origem=Ronald (tmux)
 
 O censo encontrou estas sequências de perguntas além das enumeradas no brief:
 
@@ -402,7 +402,7 @@ O histórico e as respostas anteriores listam eventos e decisões. O detalhe HTM
 
 Preservar a eleição técnica por menor PK evita que a nova ordem troque os IDs de disputa e destino na API ou a fechada eleita no fio. `api/views.py:1029`, `api/views.py:2588`, `api/views.py:2595`, `chamados/services/fio.py:342`, `chamados/services/fio.py:380`.
 
-## 30/11 15:07 · sessao 880f490f700d · - · - · origem=Ronald (tmux)
+## 30/11 15:07 -- HISTORICO (mais de 24 h) · sessao 880f490f700d · - · - · origem=Ronald (tmux)
 
 A comparação por conteúdo com a cópia local `6d43fe48ff020298dc59f145368c2e7cf08aa41a` reproduz os 75 arquivos de `os6_stat.txt` e encontra uma alteração adicional de adesão em `app/docs/TICKETS.md:357`. `app/core/juizes.py`, `app/docs/JUIZES.md` e `app/chamados/rejuncao.py` são idênticos nas duas cópias. Ancestralidade Git [nao verificado].
 
@@ -413,7 +413,7 @@ A comparação por conteúdo com a cópia local `6d43fe48ff020298dc59f145368c2e7
 
 O caso crítico já está na fixture `app/ponto/tests/test_csf_turno_sem_marcos.py:134–184`: premissa morta, lâmpada acesa, pergunta viva, E2 exclui e o gate recusa. Tirar B remove a lavra `concorde` usada pelo teste para abrir esse caminho. O novo RED do consumidor precisa chegar ao gate com o evento de saída real e provar o resultado sem composição CSF. O teste de previsão altera uma lâmpada em memória e examina `marcos_acesos`, sem drenar a fila. `app/ponto/tests/test_saida_pendente_marco_previsto.py:70–84`. Presença do RED nominal nesta cópia e execução em PostgreSQL [nao verificado].
 
-## 30/11 15:07 · sessao f7ffb429ca14 · - · - · origem=Ronald (tmux)
+## 30/11 15:07 -- HISTORICO (mais de 24 h) · sessao f7ffb429ca14 · - · - · origem=Ronald (tmux)
 
 ## 2. Mapa do consumidor
 
@@ -435,13 +435,13 @@ Juízes tocados como autoridades chamadas incluem geometria e núcleo, C1/C2/C3/
 
 A configuração põe o consumidor a cada minuto, o vigia sem escrita a cada 15 e a relavra stale com `--apply` a cada 5. Os alertas estão a cada 5/30, o cartório com `--apply` e a ponta pequena como `--alarme`. O command lê totais e detém advisory lock. A ocorrência ou resultado em produção [nao verificado]. `app/config/crons.py:362`, `app/config/crons.py:390`, `app/config/crons.py:394`, `app/config/crons.py:616`, `app/config/crons.py:1599`, `app/chamados/management/commands/consumir_eventos_celula.py:19`, `app/chamados/management/commands/consumir_eventos_celula.py:31`.
 
-## 30/11 15:06 · sessao 43aefdabdd8b · - · - · origem=Ronald (tmux)
+## 30/11 15:06 -- HISTORICO (mais de 24 h) · sessao 43aefdabdd8b · - · - · origem=Ronald (tmux)
 
 A comparação em três vias dos snapshots confirmou conflitos de texto no C7 em `fio_vivo`, no fechamento e na face SQL. A RAZAO também colide na face SQL, além dos registros e da saída do cartório que pertencem ao bloco B. TIPO tem funções distintas no mesmo arquivo de materialização. F5 tem funções distintas no fio e uma colisão de texto no censo. B3 tem interseção vazia pela lista fornecida [nao verificado como ancestralidade Git ou resultado de integração]. `app/chamados/juizes.py:1619`, `app/chamados/models.py:2023,2077,2087,3420,3789`, `app/chamados/services/materializacao.py:1427,1691,2333`, `app/chamados/services/fio.py:120,136,260,985,1010`, `app/core/tests/test_medida_turno_do_par.py:274,326`, `app/ponto/management/commands/processar_cartorio.py:64`.
 
 O RED existente do C20 separa o fechamento do pai quando chega a saída do fechamento do `turno_aberto` que ainda guarda um furo da folha. Com a célula rejulgada pela porta canônica, o consumidor fecha o chamado. O teste novo poderá incluir religação e controle por entrada no mesmo dia, e deve preservar essa separação. O RED literal do aval e o brief da m4 estão [nao verificado]. `app/chamados/tests/test_c20_juiz3_outbox.py:250,270,286,299`, `app/chamados/reconciliador.py:118,1637`, `app/chamados/rejuncao.py:119`, `app/chamados/models.py:803`.
 
-## 30/11 15:03 · sessao 5bb2d2bacbc0 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
+## 30/11 15:03 -- HISTORICO (mais de 24 h) · sessao 5bb2d2bacbc0 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
 
 A m4 está na cópia. O `HEAD` segue em `cbefa8e70712f8da3ab8a165c443aec1ab8f67a2`. O commit ficou pendente porque os metadados Git estão em modo somente leitura nesta sessão. SHA-256 do diff local, incluindo os dois arquivos novos: `48213534f22a863504f7d87b8853bb1ace36b6a827383474a90c80010eb163af`.
 
@@ -472,7 +472,7 @@ O mutante substitui `p.carimbar(...VIA_CELULA_ABSOLVEU...)` por `_gravou = False
 
 `LEI-AKITA: origem=OS6 m4, testemunha=CelulaDia/Batida e trava do colaborador, RED=saída tardia/horizonte/HE/selos C e E, quem-mais-le=cartório/consumidor/vigia de hora, juizes novos=0, padrao=O-OUTBOX` · `app/docs/GLOSSARIO.md:17`; `app/ponto/services/vigia_de_hora.py:100`.
 
-## 30/11 15:03 · sessao 0ee6d902291f · CUSTO-DE-COORDENACAO · verificador · origem=Code
+## 30/11 15:03 -- HISTORICO (mais de 24 h) · sessao 0ee6d902291f · CUSTO-DE-COORDENACAO · verificador · origem=Code
 
 BLOQUEIA 2
 
@@ -507,7 +507,7 @@ BLOQUEIA 2
 
 Conferi os dois blobs do anexo, a sintaxe Bash e os cenários citados com I/O simulado em memória. Execução integral do selo, hash do commit e estado de produção **[nao verificado]**. [nao verificado]
 
-## 30/11 15:02 · sessao 8a11e94a9a67 · E4C-F5-82-FALTA · verificador · origem=Code
+## 30/11 15:02 -- HISTORICO (mais de 24 h) · sessao 8a11e94a9a67 · E4C-F5-82-FALTA · verificador · origem=Code
 
 BLOQUEIA 2
 
