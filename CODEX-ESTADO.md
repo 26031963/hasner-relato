@@ -1,9 +1,9 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 15:37** · publicado em **01/12/2026 15:30** (UTC-3)
+> Ultima resposta processada: **30/11/2026 15:37** · publicado em **01/12/2026 15:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
-## 30/11 15:37 · sessao 99a55fa07714 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
+## 30/11 15:37 -- HISTORICO (mais de 24 h) · sessao 99a55fa07714 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
 
 Apliquei o corte da OS6 reduzida na cópia. **42148 ficou verde em memória com o cartório de `6d43fe48f`.** O consumidor religou a pergunta sem FK, executou a fábrica antes da baixa e não repetiu o efeito na segunda passada. As provas de concorrência em PostgreSQL e de paridade ORM estão na árvore. A execução delas fica **[nao verificado]** porque o brief veda acesso a banco. `ponto/tests/test_os6_turno_aberto_saida.py:54` `ponto/tests/test_os6_turno_aberto_saida.py:57` `ponto/tests/test_atomicidade_porta_he.py:97` `chamados/tests/test_e4c_f2_leitura_do_ato.py:179`
 
