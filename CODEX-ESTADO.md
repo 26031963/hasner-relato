@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/11/2026 15:37** · publicado em **30/11/2026 15:38** (UTC-3)
+> Ultima resposta processada: **30/11/2026 15:37** · publicado em **01/12/2026 15:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 30/11 15:37 · sessao 99a55fa07714 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
@@ -534,7 +534,7 @@ FILA
 - **Lista recebida.** O fio escreve `perguntas_por_disputa` nas cargas própria e externa. `[]` marca uma aberta carregada e vazia. Para fechada, o fio passa `None`, porque só carregou as vivas e o C7 precisa do universo inteiro. O explicador cria uma lista própria, ordena, monta os itens e entrega as mesmas instâncias a `pode_fechar`. A lista do cartão é montada à parte por chamado. `app/chamados/services/fio.py:303`, `app/chamados/services/fio.py:328`, `app/chamados/services/fio.py:337`, `app/chamados/services/fio.py:363`, `app/chamados/services/fio.py:368`, `app/chamados/services/fio.py:454`, `app/chamados/services/explicador.py:163`, `app/chamados/services/explicador.py:183`.
 - **`except`, juiz e relógio.** Zero `except` novo. O isolamento da explicação já existia na base. O seletor por container extrai o primeiro passo do juiz existente e a API passa a lê-lo. O fechamento continua no C7. A c8 introduz zero leitura de relógio. A janela do explicador deriva das datas gravadas, e o `localdate()` de `abrir_conversa` é anterior à obra. Impacto em produção [nao verificado]. `../43d0f921ce0b25c77ada8b5946e5a3f046cf0651/app/chamados/services/fio.py:450`, `app/chamados/services/fio.py:457`, `app/chamados/services/fio.py:136`, `app/chamados/services/fio.py:155`, `app/api/views.py:1016`, `app/chamados/services/explicador.py:174`, `app/chamados/models.py:2043`, `app/chamados/models.py:3112`.
 
-## 30/11 15:01 · sessao d47e618c10f9 · TELA-DIZ-TIPO-DO-TOQUE · verificador · origem=Code
+## 30/11 15:01 -- HISTORICO (mais de 24 h) · sessao d47e618c10f9 · TELA-DIZ-TIPO-DO-TOQUE · verificador · origem=Code
 
 APROVA
 
@@ -563,7 +563,7 @@ FILA
 
 Execução em produção [nao verificado].
 
-## 30/11 15:01 · sessao f1b6e1e3f71f · - · - · origem=Ronald (tmux)
+## 30/11 15:01 -- HISTORICO (mais de 24 h) · sessao f1b6e1e3f71f · - · - · origem=Ronald (tmux)
 
 Implementei os dois selos em memória. A m3 passou nos dois casos, `rc=0`, sem alteração de produção para a Parte 1. O mutante que substitui a chamada a `p.carimbar(...VIA_CELULA_ABSOLVEU...)` por `_gravou = False` falhou nos dois, `rc=1`. A saída acendeu a lâmpada e o chamado encerrou, mas a trilha do encerramento da pergunta ficou ausente. [test_os6_turno_aberto_saida.py](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-142255/app/ponto/tests/test_os6_turno_aberto_saida.py:312) [nao verificado]
 
@@ -571,7 +571,7 @@ As duas formas exercitam o emissor `processar_alertas_turno`. O legado entra sem
 
 O selo executa os receivers de núcleo, cartório e reconciliação, a emissão do evento pelo fechamento do turno e as etapas do consumidor por colaborador. A persistência foi simulada. PostgreSQL e o emissor efetivo dos IDs de produção seguem [nao verificado]. [test_os6_turno_aberto_saida.py](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-142255/app/ponto/tests/test_os6_turno_aberto_saida.py:299)
 
-## 30/11 15:00 · sessao 34304622ec0f · - · - · origem=Ronald (tmux)
+## 30/11 15:00 -- HISTORICO (mais de 24 h) · sessao 34304622ec0f · - · - · origem=Ronald (tmux)
 
 BLOQUEIA 2
 
