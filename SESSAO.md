@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 02/12/2026 18:35:41.** Transcript: `798143c7-8009-4498-8335-9fdede8bb9d1.jsonl` (9.7 MB). Acoes na janela: **82**.
+**Medido em 02/12/2026 18:42:36.** Transcript: `798143c7-8009-4498-8335-9fdede8bb9d1.jsonl` (9.7 MB). Acoes na janela: **83**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 18:38:15 | Bash | ESPERA_UNICA | `cd /home/ronald/saas-hasner; M=$(mktemp); timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; date +%H:%M` |
 | 18:35:04 | Bash | ESPERA_UNICA | `cd /home/ronald/saas-hasner; M=$(mktemp); timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; date +%H:%M` |
 | 18:32:09 | Bash | ESPERA_UNICA | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py >/dev/null; r=$?; [ $r = 0 -o $r = 3 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; date +%H:%M` |
 | 18:27:06 | Bash | ESPERA_UNICA | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py >/dev/null; r=$?; [ $r = 0 -o $r = 3 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; date +%H:%M` |
