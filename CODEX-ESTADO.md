@@ -1,7 +1,470 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/12/2026 19:37** · publicado em **02/12/2026 19:37** (UTC-3)
+> Ultima resposta processada: **02/12/2026 19:44** · publicado em **02/12/2026 19:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/12 19:44 · sessao 65f50c5dbd59 · RAMO2-HERANCA-VAO · construtor · origem=Code
+
+Cura c18 aplicada no diff da WT sobre `c41ef452d`. A entrega ficou sem commit pela vedação explícita a `git commit` no brief. [regras.py:471](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/calculador/regras.py:471)
+
+No recorte sem banco, as duas lavras produziram `(4, 0, 0)` em 01/11 e `(0, 0, 4)` em 02/11. O controle da cauda que cruza a meia-noite conservou os 420 minutos no dia de origem. [test_feriado_um_juiz_porta.py:461](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_feriado_um_juiz_porta.py:461) [test_feriado_um_juiz_porta.py:1281](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_feriado_um_juiz_porta.py:1281)
+
+Os códigos de retorno abaixo seguem a ordem **c17b / cura / mutante**. Medi os recortes em memória, os selos de fonte e o Ruff. A suíte Django e a persistência em banco ficam **[nao verificado]**. O comando local parou no import de `django.core`. [manage.py:11](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/manage.py:11) [nao verificado]
+
+| Item | Sítio | RED | Mutante | rc |
+|---|---|---|---|---|
+| 1 | [regras.py:471](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/calculador/regras.py:471) | A lavra motor concentra `(4, 0, 4)` na véspera. [fechamento.py:1424](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/services/fechamento.py:1424) | Suprimir a publicação do dia do turno fechado em `dia_da_jornada`. | `1 / 0 / 1` |
+| 2 | [alimentacao.py:353](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/calculador/alimentacao.py:353) | O oráculo concentra as mesmas horas na véspera. O RED também exige as duas datas na projeção. [test_ramo2_heranca_vao.py:82](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_ramo2_heranca_vao.py:82) | Suprimir a mesma gravação no mapa compartilhado. | `1 / 0 / 1` |
+| 3 | [test_ramo2_heranca_vao.py:104](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_ramo2_heranca_vao.py:104) | Ruff acusa `B023` na captura de `feriado`. [test_contract_esmeril.py:22](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/core/tests/test_contract_esmeril.py:22) | Retirar `feriado=feriado` da `lambda`. | `1 / 0 / 1` |
+| 4 | [juizes.py:909](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/core/juizes.py:909) | O selo encontra a impressão antiga ausente do espelho. [test_contract_juiz_tela.py:34](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/core/tests/test_contract_juiz_tela.py:34) | Restaurar a impressão `resultados_por_entrada[p.entrada] = p`. | `1 / 0 / 1` |
+| 5 | [alimentacao.py:189](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/escala/alimentacao.py:189) · [fechamento.py:311](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/services/fechamento.py:311) | O censo conta um tomador em `fechamento.py`. `vinculo_do_dia` segue como decisor. [test_contract_juiz_escala.py:232](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/escala/tests/test_contract_juiz_escala.py:232) | Voltar a extrair `geradora` em `carregar_dono` e passá-la em `mais=`. | `1 / 0 / 1` |
+| 7 | [pdf_espelho.py:290](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/relatorios/pdf_espelho.py:290) | O selo acusa ausência da lápide. [test_chave_sem_leitor_nao_volta.py:100](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/relatorios/tests/test_chave_sem_leitor_nao_volta.py:100) | Apagar o comentário `trab_feriado/trab_normal morrem`. | `1 / 0 / 1` |
+| 8 | [test_ramo2_heranca_vao.py:464](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_ramo2_heranca_vao.py:464) | A geometria entrega 300 min e o PDF recebe `0.0` no lugar de 5 h. [test_ramo2_heranca_vao.py:519](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_ramo2_heranca_vao.py:519) | Trocar o `side_effect` que chama `somar_periodos` por `return_value=[]`. | `1 / 0 / 1` |
+| 11 | [test_feriado_um_juiz_porta.py:1277](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_feriado_um_juiz_porta.py:1277) | C2 calcula `(0, 0, 4)` e o decorador registra sucesso inesperado. | Repor `@unittest.expectedFailure` nesse caso. | `1 / 0 / 1` |
+
+**FILA**
+
+1. **Code e Opus verificador** — certificar a suíte, os motivos dos REDs e os mutantes, incluindo a lavra integral das duas versões. [test_feriado_um_juiz_porta.py:543](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_feriado_um_juiz_porta.py:543) [nao verificado]
+2. **Cópia de integração** — medir `LINHAS_REGISTRADAS` e regenerar MAPA/ARQUITETURA. [test_medida_turno_do_par.py:568](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/core/tests/test_medida_turno_do_par.py:568) [gerar_diagrama.py:921](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/core/management/commands/gerar_diagrama.py:921)
+
+## 02/12 19:43 · sessao 6cb4d7d795d9 · CUSTO-DE-COORDENACAO · verificador · origem=Code
+
+BLOQUEIA 1
+
+**#2 do c17 — O executor ainda aceita morte pelo motivo errado.** O c18 distingue as cinco falhas reproduzidas no anexo quando aparece a marca de preparo, a mensagem de recusa antecipada, o `Traceback` ou um rastro de falha diferente do controle. Espécie e classe ajudam a distinguir `OSError` de `RuntimeError`, mas duas falhas de mesma espécie e classe na mesma posição ficam iguais para o executor. A comparação usa apenas o campo `crash` e descarta o detalhe da exceção. [bin/tests/test_b3_solta_sozinho.sh:1265](/home/ronald/codex_ws/5bcea9bf3d8c4ac338838a98f3e3995acb47d0b0/bin/tests/test_b3_solta_sozinho.sh:1265) [bin/tests/test_b3_solta_sozinho.sh:1299](/home/ronald/codex_ws/5bcea9bf3d8c4ac338838a98f3e3995acb47d0b0/bin/tests/test_b3_solta_sozinho.sh:1299)
+
+- **(a) `registros-da-foto-lida`.** Em memória, o mutante devolveu `0` com W gravada. A cópia intacta devolveu `0` com W ausente quando simulei falha na publicação final. Com as linhas `FALHA`, o executor recusou essa morte. Quando simulei também a perda da escrita na trilha, ele aceitou o passo 4. `trilha()` engole a exceção de escrita. `bin/disjuntor.py:209` `bin/disjuntor.py:388` `bin/disjuntor.py:1457` `bin/disjuntor.py:1477` `bin/tests/test_b3_solta_sozinho.sh:1148`
+- **(b) `nova-incompleta`.** A falha de `_ag` deixa marca e `mensagem ilegivel` produz `antecipada`. Com a aprovação montada e um `git log --all` devolvendo `124` na prova da solta, a cópia intacta manteve X parada, devolveu `3` sem rastro de falha e foi aceita no passo 2, como o mutante. `bin/tests/test_b3_solta_sozinho.sh:72` `bin/tests/test_b3_solta_sozinho.sh:131` `bin/disjuntor.py:1131` `bin/disjuntor.py:1900` `bin/disjuntor.py:3649`
+- **(c) `fase3-so-com-amarra`.** A entrada intercalada agora tem instrumentação. Após gravar W, simulei `SystemExit(1)` na decisão final. O `rc 1` sem `Traceback` ficou com `crash=` vazio e o executor aceitou o passo 4. Na outra entrada, `_pretool_oserror`, um `OSError` antes de gravar Y produziu o mesmo `crash` do `OSError` esperado do fork, que ocorre depois de gravar Y. O merge de Y caiu no passo 3 e o executor também aceitou essa morte. `bin/tests/test_b3_solta_sozinho.sh:375` `bin/tests/test_b3_solta_sozinho.sh:1042` `bin/tests/test_b3_solta_sozinho.sh:1269` `bin/disjuntor.py:1461` `bin/disjuntor.py:1552`
+
+**Mordida.** Os três mutantes nomeados chegaram aos passos esperados, 4, 2 e 4, nas sondas em memória. O executor acusa sobrevivência quando o caso retorna `0`. O falso verde demonstrado foi contar uma falha alheia como morte. Execução integral do selo e resultado dos demais mutantes [nao verificado]. `bin/tests/test_b3_solta_sozinho.sh:1312` `bin/tests/test_b3_solta_sozinho.sh:1432` `bin/tests/test_b3_solta_sozinho.sh:1478` `bin/tests/test_b3_solta_sozinho.sh:1497`
+
+**Quem lê o rastro.** O shim Python lê `stderr` e as linhas novas de `disjuntor.log`, depois grava `crash=` em `portas.log`. `_mutante` guarda o controle e lê esse campo por posição. O painel também lê `disjuntor.log`, mas seu contador `FALHA` só contabiliza `relato_negacao`. `bin/tests/test_b3_solta_sozinho.sh:1258` `bin/tests/test_b3_solta_sozinho.sh:1270` `bin/tests/test_b3_solta_sozinho.sh:1296` `bin/disjuntor.py:3248` `bin/disjuntor.py:3267` `bin/gerar_estado.py:297`
+
+## 02/12 19:42 · sessao fb001ac33dad · PISTA3-NA-ESTEIRA · verificador · origem=Code
+
+BLOQUEIA 1
+
+1. **Veto de OOM no pouso vermelho — curado na origem.** Com `espera` efetivo não zero, a exigência de `oom=0` ficou restrita às rotas sem pouso. O pouso busca o log, confere a identidade do job e entrega as provas brutas ao certificador. Se o juiz devolve `1`, a repetição pela trava exige `FAILED`, `Ran` positivo e o SHA pedido. Sem essa prova, sai `71`. `bin/suite.sh:610–672`
+2. **Selos anteriores — bloqueio mantido.** O selo de pouso passou a exigir que o juiz receba OOM ausente ou duplicado e que histórico ambíguo siga à VM quando falta medida. O selo de rota ainda exige uma ida à trava para as duas recusas `71` após aceite, que hoje terminam em infra. Também há âncoras removidas, como `recusa_com_imagem`. A régua aborta antes da suíte se esse selo falhar. `bin/tests/test_suite_pouso_na_pista.sh:487–498,559–562,609–624` · `bin/tests/test_suite_rota_pista.sh:327–339,379–380,407–408,430–446` · `bin/suite.sh:602–617` · `bin/regua.sh:138–145`
+
+**RED e mutantes**
+
+- **OOM vermelho.** Executei em memória a guarda c17, a guarda c16 do anexo e `veto_oom_vermelho`. OOM ausente, duplicado ou `1` passa pela guarda c17. A guarda c16 e o mutante saem `71` antes de `log`, exatamente onde o selo exige `nao buscou o log`. `bin/suite.sh:618–627` · `bin/tests/test_suite_pista_c16.sh:115–121,201–215,250–254,312–315`
+- **Segundo escritor.** Nos três casos, `reescreve_recibo_vermelho` perde a linha vazia final. Confirmei a diferença de bytes em memória. O dublê rejeita no `cmp` com `2`, antes de chamar o juiz real. O RED pega essa mutação pela ausência de `rc do processo nao e 0`. Essa asserção também aceitaria outra falha que silenciasse o juiz. `bin/suite.sh:578–595` · `bin/tests/test_suite_pista_c16.sh:51–59,120,208–212,316–322`
+- **Selo de rota sem mordida.** Mesmo entre as âncoras que ainda existem, `recusa_qualquer_71` sobrevive por leitura. Ele ignora a divergência entre SSH `255` e recibo `71`, mas a fixture segue sem `imagem=` e cai na próxima guarda com `71`. O caso usado pelo mutante aceita qualquer `ERRO-INFRA` para esse job. `bin/tests/test_suite_rota_pista.sh:72–74,276–285,368,424–425` · `bin/suite.sh:611–617`
+
+**Quem escreve e quem lê**
+
+- **Recibo.** O contrato atribui `espera` e `oom=` ao lançador remoto. Na cópia, `suite.sh` grava a resposta em `espera`, recorta em `espera.leitura` e publica `espera.job` por `mv`. A própria suíte relê o arquivo para a coleta e entrega o original ao certificador. O juiz copia a entrada uma vez para seu diretório privado e lê `id`, `sha`, `rc` e `oom` dessa cópia. Implementação e bytes do lançador em produção [nao verificado]. `bin/pista_certifica.sh:9–16,22–30,59–72` · `bin/suite.sh:559–595,656`
+- **Log.** O teste de ambiente imprime `AMBIENTE job/sha/imagem_camadas/argv`, e o runner imprime os podados. A suíte grava o retorno de `pista3 log` e lê job, `Ran`, veredito e SHA. O certificador lê sua cópia privada para julgar camadas, identidade, rótulos e contagens. `app/core/tests/test_ambiente_do_run.py:50–56` · `app/core/runner_quarentena.py:86–90` · `bin/suite.sh:625–667` · `bin/pista_certifica.sh:26–49,66–72,79–104`
+- **Campos e relógio.** Em `ROTA PISTA: fim`, `rc` vem de `erc` efetivo. No ramo vermelho, ele já foi conferido contra `rc=` do recibo. `certifica_rc` é do juiz, e `ROTA VM: fim` leva o código da rodada local. A frase do juiz «a suite do pouso roda na pista da VM» pode aparecer antes de um `71` quando falta prova de vermelho. A volta intermediária decide pelo código de saída. A estimativa usa a hora do `ping` e compara o dobro da espera com `2 * lim`. Um `rodando desde` posterior ao `ping` ainda pode inflar o restante. `bin/suite.sh:462–470,505–512,574–582,611–613,654–672,820–821` · `bin/pista_certifica.sh:106–112` · `bin/volta_intermediaria.sh:32–46`
+
+Execução integral dos selos, `--red-base` e comportamento na pista real [nao verificado].
+
+## 02/12 19:39 · sessao 88324d8998c0 · TURNO-ABERTO-CLASSE · leitura · origem=Code
+
+O BO-719 usou a **hora prevista da saída** em `marcos_faltantes`. A `S` real prova que aquele turno fechou. Na ata, `hora` identifica o marco previsto e `luz` registra a hora batida. Para chamado sem marco nomeado, a porta é `renovar_contexto` com o `hf` do dia-turno, seguido de `julgar_celula`. Se o contexto já nomeia esse marco, basta `julgar_celula`. O cartório consulta todos os marcos nomeados antes de tirar a cobrança e pode entrar no ciclo de lavrar, retratar a pergunta e reconciliar o chamado. (`app/docs/RELATO.md:16842`, `app/docs/RELATO.md:16861`, `app/ponto/services/lastro.py:82`, `app/ponto/services/lastro.py:153`, `app/ponto/services/cartorio.py:730`, `app/ponto/services/cartorio.py:1019`, `app/ponto/services/cartorio.py:1498`)
+
+**Referência de 02/12 às 19:24:** `turno_aberto` / `saida_pendente` = emp2 `46 / 77`, emp3 `13 / 20`, emp4 `1 / 1`, total `158`. A referência vem do raspado. A reprodução em produção, os dez pares e o resultado do dry estão [nao verificado].
+
+Os três scripts estão abaixo em texto. Para montar o S2, use a linha `ETAPA = 2`, o bloco S1 e o bloco S2, nessa ordem. Para montar o S3, use `ETAPA = 3`, S1, S2 e S3. Em ambos, preencha `ALVOS` com `{pk_do_chamado: pk_da_batida_s}` das linhas `LOTE` do S1. A composição deixa cada script em um único arquivo para o respectivo envelope. (`bin/sonda_leitura.sh:240`, `bin/sombra.sh:481`, `bin/sombra.sh:490`)
+
+## S1 — `universo.py`
+
+Rode pelo envelope de sonda de produção. `VIVOS` é o conjunto de estados do **chamado**. `pergunta_viva` julga a **pergunta**. O script mede as duas populações e usa o estado do chamado como filtro do lote. O emissor de `saida_pendente` grava também `categoria` e `modulo_origem` como `turno_aberto`, por isso o subtipo tem precedência na contagem. A definição exata da sonda das 19:24, inclusive a escolha de campos e o recuo do legado, está [nao verificado]. (`app/chamados/catalogo/motor.py:24`, `app/chamados/juizes.py:914`, `app/chamados/juizes.py:1502`, `app/chamados/services/fio.py:97`, `app/ponto/management/commands/processar_alertas_turno.py:335`, `bin/sonda_leitura.sh:54`)
+
+O recorte abaixo usa `dia_do_fato`, a entrada declarada quando disponível e uma única entrada do pareador naquele dia no legado sem instante. A janela é `E < S ≤ E + 20 h`, no universo de `batidas_apuraveis`. Quando há várias saídas candidatas, prefere a que o pareador atribui àquela entrada. Se o pareador não confirmar nenhuma, conserva a primeira `S` candidata para mostrar a diferença entre proximidade e pareamento. As contagens `com_pg_viva`, `pareadas` e `EXCLUIDO` ajudam a localizar uma divergência. A causa de qualquer diferença real para 158 está [nao verificado]. (`app/chamados/juizes.py:89`, `app/chamados/reconciliador.py:118`, `app/ponto/turnos.py:1850`, `app/ponto/turnos.py:2005`, `app/ponto/turnos.py:2941`, `app/ponto/services/fechamento.py:1747`)
+
+```python
+from collections import Counter
+from datetime import datetime, timedelta
+from typing import NamedTuple
+import logging
+
+from django.db.models import Q
+from django.utils import timezone
+
+from chamados.catalogo.motor import VIVOS
+from chamados.juizes import dia_do_fato, pergunta_viva
+from chamados.models import ChamadoColaborador, PerguntaDisputa
+from ponto.services.fechamento import competencia_do_fato
+from ponto.turnos import batidas_apuraveis, turnos_do_colab
+
+ETAPA = globals().get("ETAPA", 1)
+TIPOS = ("turno_aberto", "saida_pendente")
+ESPERADO = {(2, TIPOS[0]): 46, (2, TIPOS[1]): 77,
+            (3, TIPOS[0]): 13, (3, TIPOS[1]): 20,
+            (4, TIPOS[0]): 1, (4, TIPOS[1]): 1}
+CLASSE = (Q(modulo_origem__in=TIPOS) | Q(categoria__in=TIPOS)
+          | Q(subcategoria="saida_pendente"))
+UM_DIA = timedelta(days=1)
+VINTE_H = timedelta(hours=20)
+CH = ChamadoColaborador
+PG = PerguntaDisputa
+
+
+class Fora(Exception):
+    pass
+
+
+class Linha(NamedTuple):
+    ch: object
+    dia: object
+    entrada: object
+    saida: object
+    comp: tuple
+    pareada: bool
+
+
+def tipo(ch):
+    campos = (ch.modulo_origem, ch.categoria, ch.subcategoria)
+    return TIPOS[1] if TIPOS[1] in campos else TIPOS[0]
+
+
+def hora(ts):
+    return timezone.localtime(ts).strftime("%H:%M")
+
+
+def comp_txt(comp):
+    return f"{comp[0]:02d}/{comp[1]}"
+
+
+def chamados():
+    return CH.objects.select_related("colaborador__empresa", "celula")
+
+
+def perguntas(ch_pk, incluir=()):
+    return (PG.objects.filter(
+        Q(chamado_destino_id=ch_pk)
+        | Q(chamado_destino__isnull=True, disputa__chamado_id=ch_pk)
+        | Q(pk__in=incluir))
+        .select_related("disputa__colaborador__empresa", "chamado_destino", "celula")
+        .prefetch_related("decisoes").order_by("pk"))
+
+
+def turnos_janela(ch, dia):
+    return turnos_do_colab(ch.colaborador, dia - UM_DIA, dia + UM_DIA)
+
+
+def linha(ch, agora, saida_pk=None):
+    if ch.status_local not in VIVOS:
+        raise Fora("chamado_nao_vivo")
+    dia = dia_do_fato(ch)
+    if dia is None:
+        raise Fora("dia_sem_ancora")
+    turnos = turnos_janela(ch, dia)
+    batidas = batidas_apuraveis(ch.colaborador, fim=agora)
+    raw = (ch.contexto_json or {}).get("entrada_timestamp")
+    if raw:
+        try:
+            instante = datetime.fromisoformat(raw)
+        except (TypeError, ValueError):
+            raise Fora("entrada_invalida") from None
+        if timezone.is_naive(instante):
+            raise Fora("entrada_sem_fuso")
+        entradas = list(batidas.filter(tipo="E", timestamp=instante)[:2])
+    else:
+        ids = {t.entrada.pk for t in turnos if t.data_turno == dia and t.entrada}
+        entradas = list(batidas.filter(tipo="E", pk__in=ids)[:2])
+    if len(entradas) != 1:
+        raise Fora("entrada_ausente_ou_ambigua")
+    entrada = entradas[0]
+    saidas = batidas.filter(tipo="S", timestamp__gt=entrada.timestamp,
+                           timestamp__lte=min(agora, entrada.timestamp + VINTE_H))
+    pares = {t.saida.pk for t in turnos
+             if t.data_turno == dia and not t.aberto and t.entrada and t.saida
+             and t.entrada.pk == entrada.pk}
+    if saida_pk is None:
+        saida = (saidas.filter(pk__in=pares).order_by("timestamp", "pk").first()
+                 or saidas.order_by("timestamp", "pk").first())
+    else:
+        saida = saidas.filter(pk=saida_pk).first()
+    if saida is None:
+        raise Fora("sem_S_apuravel_em_20h" if saida_pk is None
+                   else "S_do_recibo_fora_da_janela_ou_retratada")
+    return Linha(ch, dia, entrada, saida, competencia_do_fato(ch.colaborador, dia),
+                 saida.pk in pares)
+
+
+def universo():
+    agora = timezone.now()
+    conta, excluidos = Counter(), Counter()
+    print(f"SONDA em={timezone.localtime(agora).isoformat()}")
+    for ch in chamados().filter(CLASSE, status_local__in=VIVOS).order_by("pk").iterator():
+        grupo = (ch.colaborador.empresa_id, tipo(ch))
+        conta[(*grupo, "vivos")] += 1
+        try:
+            item = linha(ch, agora)
+        except Fora as exc:
+            excluidos[(*grupo, str(exc))] += 1
+            continue
+        conta[(*grupo, "lote")] += 1
+        conta[(*grupo, "pareadas")] += item.pareada
+        conta[(*grupo, "com_pg_viva")] += any(
+            pergunta_viva(p, agora=agora) for p in perguntas(ch.pk))
+        print(f"LOTE ch={ch.pk} emp={grupo[0]} colab={ch.colaborador_id}"
+              f" tipo={grupo[1]} dia={item.dia} entrada={hora(item.entrada.timestamp)}"
+              f" saida={hora(item.saida.timestamp)} batida_s={item.saida.pk}"
+              f" comp={comp_txt(item.comp)}")
+
+    grupos = set(ESPERADO) | {(emp, tp) for emp, tp, _ in conta}
+    total = 0
+    for emp, tp in sorted(grupos):
+        n = conta[emp, tp, "lote"]
+        total += n
+        ref = ESPERADO.get((emp, tp), 0)
+        print(f"CONTA emp={emp} tipo={tp} vivos={conta[emp,tp,'vivos']} lote={n}"
+              f" ref={ref} delta={n-ref:+d} pareadas={conta[emp,tp,'pareadas']}"
+              f" com_pg_viva={conta[emp,tp,'com_pg_viva']}")
+    for (emp, tp, motivo), n in sorted(excluidos.items()):
+        print(f"EXCLUIDO emp={emp} tipo={tp} motivo={motivo} n={n}")
+    print(f"TOTAL lote={total} ref=158 delta={total-158:+d}")
+
+
+logging.disable(logging.CRITICAL)
+if ETAPA == 1:
+    universo()
+```
+
+## S2 — `amostra10.py`
+
+A prova exige o mesmo `data_turno`, o PK exato da entrada e o PK exato da `S` no **mesmo objeto de turno fechado** retornado pelo pareador. A amostra percorre os estratos empresa × tipo em rodadas. A grade usa o vínculo do dia e o DNA da célula, com a virada de meia-noite na cadeia prevista. O script imprime os minutos corridos após `hf`. (`app/ponto/turnos.py:1850`, `app/ponto/turnos.py:2005`, `app/escala/alimentacao.py:289`, `app/escala/models.py:1109`, `app/escala/utils.py:330`, `app/escala/utils.py:353`, `app/ponto/janela_he.py:139`)
+
+**L-097.** Minuto após `hf` passa pela regra de HE da empresa e pela decisão aplicável. A emenda RAMO2 preserva trabalhado e noturno no cenário que o código reconhece quando a saída atravessa a meia-noite de um turno cujo marco vinha antes dela. A cópia ainda aplica o recorte da janela nos demais ramos habilitados, conforme piso, teto e decisão. Feriado elegível tem o tratamento próprio do ciclo, e a trava de export lê a pendência e a configuração da empresa. `alem_min` na amostra é uma distância em minutos. A repercussão em rubrica vem do motor. (`app/docs/LEIS.md:115`, `app/ponto/janela_he.py:181`, `app/ponto/motor_calculo_v2.py:1635`, `app/ponto/motor_calculo_v2.py:1908`, `app/folha/porta_export.py:696`)
+
+```python
+from collections import defaultdict, deque
+
+from escala.alimentacao import vinculo_do_dia_carregado
+from escala.models import CelulaDia
+from escala.utils import cadeia_do_dia
+from ponto.janela_he import minutos_apos_o_marco
+
+ALVOS = globals().get("ALVOS", {})  # Preencha com {ch_pk: batida_s_pk} do S1.
+
+
+def alvos():
+    if not ALVOS:
+        raise SystemExit("RECIBO_S1_VAZIO")
+    por_pk = chamados().filter(CLASSE, pk__in=ALVOS).in_bulk()
+    return [(pk, por_pk.get(pk), ALVOS[pk]) for pk in sorted(ALVOS)]
+
+
+def prova(item):
+    if not item.pareada:
+        raise Fora("S_nao_pareada_a_E_no_dia_do_chamado")
+    ch, dia = item.ch, item.dia
+    cela = CelulaDia.objects.filter(colaborador_id=ch.colaborador_id, data=dia).first()
+    if cela is None:
+        raise Fora("sem_celula")
+    vinculo = vinculo_do_dia_carregado(ch.colaborador_id, dia)
+    if vinculo is None or cela.trabalha is not True:
+        raise Fora("sem_grade_de_trabalho")
+    mapa = {(ch.colaborador_id, dia): cela}
+    cadeia = cadeia_do_dia(dia, vinculo.marcos_do_dia(dia, celulas=mapa),
+                           vinculo.pausas_do_dia(dia, celulas=mapa))
+    if not cadeia:
+        raise Fora("sem_hi_hf")
+    return cela, vinculo.pk, cadeia[0][1], cadeia[-1][1]
+
+
+def amostra10():
+    agora = timezone.now()
+    grupos = defaultdict(deque)
+    for pk, ch, s_pk in alvos():
+        if ch is None:
+            print(f"FORA ch={pk} batida_s={s_pk} motivo=ausente_ou_fora_da_classe")
+            continue
+        grupos[ch.colaborador.empresa_id, tipo(ch)].append((ch, s_pk))
+
+    fila = deque(sorted(grupos))
+    n = 0
+    while fila and n < 10:
+        emp, tp = chave = fila.popleft()
+        ch, s_pk = grupos[chave].popleft()
+        if grupos[chave]:
+            fila.append(chave)
+        try:
+            item = linha(ch, agora, s_pk)
+            cela, escala_pk, hi, hf = prova(item)
+        except Fora as exc:
+            print(f"FORA ch={ch.pk} emp={emp} batida_s={s_pk} motivo={exc}")
+            continue
+        n += 1
+        e = timezone.localtime(item.entrada.timestamp)
+        s = timezone.localtime(item.saida.timestamp)
+        alem = max(0, minutos_apos_o_marco(s, hf))
+        print(f"PAR ch={ch.pk} emp={emp} colab={ch.colaborador_id} tipo={tp}"
+              f" dia_turno={item.dia} cel={cela.pk} escala={escala_pk}"
+              f" batida_e={item.entrada.pk} entrada={e.isoformat()}"
+              f" batida_s={item.saida.pk} saida={s.isoformat()}"
+              f" hi={timezone.localtime(hi).isoformat()}"
+              f" hf={timezone.localtime(hf).isoformat()} alem_min={alem:.2f}")
+    print(f"AMOSTRA provados={n} alvo=10")
+
+
+if ETAPA == 2:
+    amostra10()
+```
+
+## S3 — `dry_lote.py`
+
+Rode com `bash bin/sombra.sh --rodar logs/sombra/dry_lote.py turno_aberto_dry`. O script usa um savepoint por célula, agrupa os chamados que compartilham aquela lavra e termina com `raise Desfaz` no atomic externo. A recusa de uma célula devolve seu grupo ao estado anterior. O dry exige desfecho em `ENCERRADOS`, perguntas associadas sem vida e lastro do marco de saída. Registra o veredito final da célula, que pode ainda apontar outro fato. A conferência de escopo existe porque o cartório chama a retratação e o reconciliador de cluster com alcance por colaborador. (`bin/sombra.sh:483`, `app/config/settings/sombra.py:29`, `app/config/settings/sombra.py:47`, `app/chamados/catalogo/motor.py:30`, `app/chamados/juizes.py:1502`, `app/ponto/services/cartorio.py:1026`, `app/ponto/services/cartorio.py:1066`, `app/ponto/services/cartorio.py:1560`)
+
+```python
+import io
+import re
+from contextlib import redirect_stdout, redirect_stderr
+
+from django.conf import settings
+from django.db import connection, transaction
+
+from chamados.catalogo.motor import ENCERRADOS
+from chamados.services.contexto import renovar_contexto
+from folha.export import conteudo_do_txt, montar_linhas_export
+from folha.services.vigia_txt import diff_de_linhas
+from ponto.models import Batida
+from ponto.services.cartorio import chamados_que_falam_de_batida, julgar_celula
+from ponto.services.fechamento import recalcular_fechamento_mes
+from ponto.services.lastro import marcos_acesos
+
+COMP_DIFF = (11, 2026)
+
+
+class Desfaz(Exception):
+    pass
+
+
+def foto(tag, ch, dia, incluir=()):
+    ch = chamados().get(pk=ch.pk)
+    pg = list(perguntas(ch.pk, incluir=incluir))
+    agora = timezone.now()
+    vivas = {p.pk for p in pg if pergunta_viva(p, agora=agora)}
+    cel = CelulaDia.objects.filter(colaborador_id=ch.colaborador_id, data=dia).first()
+    ctx = ch.contexto_json or {}
+    marcos = ctx.get("marcos_faltantes")
+    horas = []
+    for m in marcos if isinstance(marcos, list) else ():
+        tp = m.get("tipo") if isinstance(m, dict) else None
+        hh = m.get("hora") if isinstance(m, dict) else None
+        horas.append(f"{tp}@{hh}" if tp in ("E", "S") and isinstance(hh, str)
+                     and re.fullmatch(r"\d{2}:\d{2}", hh) else "?")
+    print(f"{tag} CH ch={ch.pk} emp={ch.colaborador.empresa_id} colab={ch.colaborador_id}"
+          f" dia={dia} status={ch.status_local} via={ch.via_encerramento or '-'}"
+          f" resolvido_em={ch.resolvido_em} atualizado_em={ch.atualizado_em}"
+          f" tem_chave={int('marcos_faltantes' in ctx)}"
+          f" marcos_nulos={int(marcos is None)} marcos={','.join(horas) or '-'}")
+    for p in pg:
+        print(f"{tag} PG ch={ch.pk} pg={p.pk} disputa={p.disputa_id}"
+              f" pai={p.disputa.chamado_id} dest={p.chamado_destino_id}"
+              f" dia={p.data_evento} viva={int(p.pk in vivas)}"
+              f" via={p.via_resolucao or '-'} materializada_em={p.materializada_em}"
+              f" validada_em={p.validada_em}")
+    if cel:
+        print(f"{tag} CE ch={ch.pk} cel={cel.pk} dia={cel.data}"
+              f" veredito={cel.veredito or '-'} via={cel.veredito_via or '-'}"
+              f" julgada_em={cel.julgada_em} veredito_em={cel.veredito_em}")
+    else:
+        print(f"{tag} CE ch={ch.pk} cel=0")
+    return ch, cel, pg, vivas
+
+
+def estado_externo(colab_pk, cel_pk, ch_ids, pg_ids):
+    return (
+        list(Batida.objects.filter(colaborador_id=colab_pk).order_by("pk").values_list()),
+        list(CH.objects.filter(colaborador_id=colab_pk).exclude(pk__in=ch_ids)
+             .order_by("pk").values_list("pk", "atualizado_em", "status_local", "via_encerramento")),
+        list(PG.objects.filter(disputa__colaborador_id=colab_pk).exclude(pk__in=pg_ids)
+             .order_by("pk").values_list("pk", "chamado_destino_id", "materializada_em",
+                                        "validada_em", "via_resolucao")),
+        list(CelulaDia.objects.filter(colaborador_id=colab_pk).exclude(pk=cel_pk)
+             .order_by("pk").values_list("pk", "julgada_em", "veredito_em", "ata")),
+    )
+
+
+def tentar(grupo):
+    item, cela, _ = grupo[0]
+    ce_pk, dia, colab = cela.pk, item.dia, item.ch.colaborador
+    fotos = {l.ch.pk: foto("ANTES", l.ch, dia) for l, _, _ in grupo}
+    pg_ids = {p.pk for _, _, ps, _ in fotos.values() for p in ps}
+    pais = {p.disputa.chamado_id for _, _, ps, _ in fotos.values() for p in ps}
+    ch_ids = set(fotos) | (pais - set(ALVOS))
+    escopo = (colab.pk, ce_pk, ch_ids, pg_ids)
+    antes_externo = estado_externo(*escopo)
+    marcos = {}
+
+    with transaction.atomic():
+        com_dia = {c.pk for c in chamados_que_falam_de_batida(colab).get(dia.isoformat(), ())}
+        agora = timezone.now()
+        for l, _, hf in grupo:
+            ch = fotos[l.ch.pk][0]
+            if ch.pk not in com_dia:
+                raise Fora("cartorio_nao_le_o_chamado_neste_dia")
+            marco = {"tipo": "S", "hora": hora(hf)}
+            marcos[ch.pk] = marco
+            atuais = (ch.contexto_json or {}).get("marcos_faltantes")
+            if not atuais:
+                renovar_contexto(ch, marcos_faltantes=[marco])
+            elif not isinstance(atuais, list) or not any(
+                isinstance(m, dict) and m.get("tipo") == "S"
+                and str(m.get("hora", ""))[:5] == marco["hora"] for m in atuais
+            ):
+                raise Fora("contexto_cobra_outro_marco")
+
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            resultado = julgar_celula(colab, dia, agora=agora, apply_=True, forcar=True)
+
+        depois = {pk: foto("DEPOIS", anterior[0], dia, [p.pk for p in anterior[2]])
+                  for pk, anterior in fotos.items()}
+        depois_externo = estado_externo(*escopo)
+        if depois_externo[0] != antes_externo[0]:
+            raise Fora("batida_mudou_na_tentativa")
+        if depois_externo[1:] != antes_externo[1:]:
+            raise Fora("efeito_fora_do_grupo")
+        if not resultado or not resultado["julgadas"]:
+            raise Fora("cartorio_nao_julgou")
+        for l, _, _ in grupo:
+            ch, ce, _, vivas = depois[l.ch.pk]
+            marco = marcos[ch.pk]
+            lampadas = ((ce.ata or {}).get("lampadas") or []) if ce else []
+            luz = any(m.get("tipo") == "S" and m.get("hora") == marco["hora"]
+                      and m.get("acesa") is True and m.get("luz") == hora(l.saida.timestamp)
+                      for m in lampadas)
+            if not luz or marcos_acesos(ch, ce) is not True:
+                raise Fora(f"marco_sem_lastro_ch_{ch.pk}")
+            if vivas:
+                raise Fora(f"pergunta_segue_viva_ch_{ch.pk}")
+            if ch.status_local not in ENCERRADOS:
+                raise Fora(f"porta_deixou_chamado_{ch.status_local}_ch_{ch.pk}")
+
+
+def foto_folha(empresa, colabs):
+    mes, ano = COMP_DIFF
+    with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+        calculados = recalcular_fechamento_mes(
+            mes, ano, empresa_id=empresa.pk, colaborador_ids=sorted(colabs),
+            somente_leitura=True, retornar_objeto=True, propagar_falha=True)
+        linhas, entram = montar_linhas_export(
+            empresa, mes, ano, fechamentos=list(calculados.values()))
+    return linhas, entram, set(calculados)
+
+
+def diff11(escopo, antes, aceitos):
+    for emp, (empresa, colabs) in sorted(escopo.items()):
+        depois = foto_folha(empresa, colabs)
+        velho, entra_antes, calc_antes = antes[emp]
+        novo, entra_depois, calc_depois = depois
+        por_matricula = {}
+        for pk, c in colabs.items():
+            codigo = (c.codigo_dominio or "").strip()
+            if codigo:
+                mat = codigo.zfill(10)
+                if mat in por_matricula:
+                    raise Fora("matricula_ambigua_no_diff")
+                por_matricula[mat] = pk
+
+[truncado em 20000 de 28526 caracteres]
 
 ## 02/12 19:37 · sessao 8182341df548 · C7-TELA-ADMIN-ENCERRA · construtor · origem=Code
 
@@ -1133,113 +1596,4 @@ Os números são do `CLAUDE.md` vivo. Cada nome de skill indica `.claude/skills/
 - **Cron SUPRA_JUIZ.** A redação herdada «9 entradas, 1 por empresa» diverge da configuração da cópia, que declara três entradas por empresa e nove no total. A instalação em produção está [nao verificado]. `CLAUDE.md:250–252`, `app/config/crons.py:17,29–33,599–604`.
 - **Gerador de contexto do Codex.** `bin/gerar_agents_md.py` aparece no BACKLOG como instrumento pendente dependente das antigas seções 2, 4, 4a e 4b. O arquivo não apareceu na cópia. `app/docs/BACKLOG.md:1102`, `app/docs/PROMPTS.md:1716`.
 
-## 02/12 19:24 · sessao 68e0199befc7 · C7-TELA-ADMIN-ENCERRA · verificador · origem=Code
-
-BLOQUEIA 1
-
-- **I23 ainda pode contar a mesma pergunta duas vezes.** O `OR` conta uma linha uma vez quando `ato_em` e `materializada_em` estão adiantados nela. O `~Exists` restringe apenas o ramo de `materializada_em`. Assim, dois `SILENCIO` com `ato_em` adiantado na mesma pergunta retornam duas linhas. Um `SILENCIO` histórico com `ato_em` adiantado e outro selecionado pelo carimbo atual também retornam duas. Ocorrência em produção [nao verificado]. `auditar_invariantes_chamados.py:1127–1135`
-- **Comentário curado.** Descreve o `max` dos compensadores, o instante compartilhado por `SILENCIO.ato_em` e `materializada_em` sob a trava e o instante recebido da `RESPOSTA`, em linha com o código descrito na c8. Comentário e vigia estão no mesmo delta. Mesmo commit [nao verificado], pois a cópia veio sem metadados Git. `models.py:4510–4513`, `models.py:4902–4910` no laudo c8, `auditar_invariantes_chamados.py:1122–1135`, `logs/E4C-F5/CONTRATO-V2.md:4`
-- **Os dois RED mordem pelo motivo certo, por inspeção.** O primeiro exige a contagem por `ato_em` sozinho e depois exige `1` com os dois campos adiantados na mesma linha. O segundo exige a contagem só pelo carimbo diante de dois `SILENCIO` com `ato_em` dentro do limite. Ambos esperariam `1` onde o I23 antigo retornaria `0`. A duplicação entre linhas fica sem caso. Execução [nao verificado]. `test_f5_contrato_v2_itens_3_5.py:175–190`, `auditar_invariantes_chamados.py:1132–1134` no laudo c8
-- **Leitores, relógio e exceção.** O delta altera a leitura no I23. O único `timezone.now()` novo calcula o limite do comando. O filtro por maior `pk` só atribui o carimbo no vigia. O delta não altera outro leitor nem acrescenta `except` ou juiz de negócio. Inventário de leitores fora do delta [nao verificado]. `auditar_invariantes_chamados.py:1126–1135`, `models.py:4510–4513`, `test_f5_contrato_v2_itens_3_5.py:175–190`
-
-**FILA**
-
-- A c8 já apontava duas leituras de “último ato” e a cópia do predicado de admin em `_exigir_admin`. `models.py:4908`, `models.py:4936`, `views_disputa_admin.py:38–40` no laudo c8
-- Efeito em folha do carimbo `ADMIN_DECIDIU` na competência 11 [nao verificado].
-
-## 02/12 19:24 · sessao 54576e2b66e8 · INVENTARIO-PELA-REGRA · leitura · origem=Code
-
-# Brief C4 · INVENTÁRIO-PELA-REGRA
-
-**Base C3 indicada: `39cac5b51f20d6bd161a3d71f47133f8b3f4c182`.** Os quatro blobs dos testes da cópia coincidem com o lado antigo de `wt_suja.diff`. A leitura estática contou 50 métodos, sete skips LEI e 39 chamadas a `sem_campo`. O ensaio local `controle` passou. O hash do commit pelo Git e a execução nominal da suíte ficam **[nao verificado]**. `wt_suja.diff:2` · `app/folha/tests/_inventario_c3_mutantes.py:12–22,74–103,174–178` · `app/ponto/tests/test_inventario_escala.py:173–175`
-
-## Arquivos a tocar
-
-- `app/ponto/tests/test_inventario_escala.py` para ESC-08/09 e `app/ponto/tests/test_inventario_ausencia.py` para AUS-05/09/11/12. Reusar as fixtures da bateria. `app/ponto/tests/test_inventario_escala.py:45–175,300–332` · `app/ponto/tests/test_inventario_ausencia.py:98–128,167–212`
-- `app/folha/tests/test_inventario_competencia.py` para os casos CMP abaixo e `app/folha/tests/test_inventario_folha.py` para FOL-15 quando houver especificação externa. Ajustar apenas os instrumentos de teste necessários em `app/folha/tests/_celulas.py` e `app/folha/tests/_inventario_c3_mutantes.py`. O verificador exige ID único, etiqueta com nascente válida, contagem de 50 métodos e a lista explícita de skips LEI. Atualizar a contagem com o censo nominal da ampliação. `app/folha/tests/_celulas.py:7–29` · `app/folha/tests/_inventario_c3_mutantes.py:12–22,74–103,146–156` · `parcial_interrompida.diff:242–246`
-- BAT-01–15, CCT-01–12 e INT-01–05 entram no censo `ID → teste → rodada → hash`. Os três grupos estão ausentes dos quatro módulos C3. Recuperar os enunciados e implementar somente os IDs com gabarito decidido. A correspondência nas outras rodadas, os gabaritos por ID e os mutantes correspondentes ficam **[nao verificado]**. `app/folha/tests/_inventario_c3_mutantes.py:12–16,74–103` · `L3/r.md:9–23` · `L5/r.md:15–38`
-
-## REDs da retomada
-
-Escrever a resposta da regra na docstring antes da asserção e manter a `ETIQUETA`. Os mutantes abaixo são alvos de teste. A morte deles no recorte fica **[nao verificado]**. `app/docs/LEIS.md:136,154` · `app/folha/tests/_inventario_c3_mutantes.py:74–103`
-
-| Caso | Regra escrita primeiro e asserção RED | Mutante que deve morrer |
-|---|---|---|
-| **ESC-08** | **L-086/L-095 e corte CLASSE3-FOLGA-100.** Em folga comum autorizada com escala certa, 240 min vão uma vez para `horas_folga_trabalhada`. Previsto, trabalhadas comuns, HE50, HE100 e HE100 feriado ficam em zero na lavra. | Lançar os 240 em trabalhadas comuns, duplicá-los em HE100 ou tratá-los como feriado. `parcial_interrompida.diff:371–391` · `app/ponto/services/dia_pago.py:202–210,234–250` · `app/folha/export.py:441–446` |
-| **ESC-09** | **CLT art. 66.** Das 22h às 8h há 600 min de descanso, com déficit de 60 min sobre o mínimo de 660. Aproveitar a fixture e a prova do intervalo. A OJ 355 e os 60 min na HE50 do dia seguinte e do fechamento constam do rascunho. O aval desse lançamento na bateria está **[nao verificado]**. | Aceitar 600 min como descanso integral. Para o RED monetário, a confirmação do gabarito HE50 é a pendência. `parcial_interrompida.diff:393–412` · `app/ponto/utils.py:152–154` · `app/docs/BACKLOG.md:2029` · `app/folha/export.py:439–448` |
-| **AUS-05** | **L-039/L-088.** Uma entrada às 8h com pergunta aberta mantém o furo, com 480 min previstos e zero falta decidida e descontada. Conferir pergunta sem resposta e sem validação, `furo_apurado=True` e `horas_falta=0`. O desconto de DSR por evento segue SEM-CAMPO. | Converter marco faltante em falta ou apagar o furo enquanto a pergunta está aberta. `app/docs/LEIS.md:87,120` · `app/ponto/tests/test_inventario_ausencia.py:98–128` · `app/ponto/services/dia_pago.py:340–357` |
-| **AUS-09** | **L-088 e efeito `suprime` do afastamento INSS.** Nos cinco dias aprovados, de 26 a 30/10, esperar lista de faltas vazia, zero falta/atraso/saída antecipada e zero cobrança viva. Usar o retorno batido de 31/10 como controle da borda. | Tratar o dia coberto como falta ou continuar cobrando durante o afastamento. `parcial_interrompida.diff:271–286,296–306` · `app/docs/LEIS.md:120` · `app/ponto/catalogo/ausencias.py:86–95` · `app/ponto/tests/test_o322_afastado_nao_se_cobra.py:135–164` |
-| **AUS-11** | **Regra disponível do cadastro.** `TipoAusencia.efeito` distingue `abona`, `desconta` e `suprime`. O diff acrescenta apenas um SEM-CAMPO para `remunerada`. O enunciado e o aval que escolhem os efeitos da licença particular ficam **[nao verificado]**, assim como o RED específico do ID. | Com o enunciado recuperado, o alvo é decidir pelo nome ou código da licença, ignorando o efeito cadastrado. `parcial_interrompida.diff:316–320` · `app/ponto/models.py:562–586` |
-| **AUS-12** | **CLT arts. 130/134 e L-026/L-088/L-090.** Um gozo contínuo de 09/11 a 08/12 tem 12 dias na competência 11 e 18 na 12. Nos dois recortes, conferir as datas do mesmo gozo, zero falta e zero cobrança. Férias e terço saem pelo módulo próprio do Domínio. | Perder dias no corte, transformar dia de gozo em falta 8792 ou emitir cobrança durante o gozo. `app/ponto/tests/test_inventario_ausencia.py:149–165` · `parcial_interrompida.diff:322–337` · `app/folha/export.py:207–214,749–753` |
-| **CMP-09** | **L-026/L-088, Lei 605/49 arts. 6º–7º.** Preservar 04/12 fora do vínculo, 240 min na admissão de 05/12 e o repouso de 06/12 na competência 12. Acrescentar o RED de zero falta, desconto e cobrança no repouso. | Cobrar o primeiro repouso ou incluir 04/12 no vínculo. `app/folha/tests/test_inventario_competencia.py:273–289` · `app/docs/LEIS.md:77,120` · `parcial_interrompida.diff:117–136,271–286` |
-| **CMP-10** | **L-026/L-088, Lei 605/49 arts. 6º–8º.** Feriado de 20/11 fora do vínculo e na competência 11. Admissão em 21/11 com 240 min e repouso em 22/11 na competência 12. Esperar zero falta, desconto e cobrança no repouso. | Levar o dia 20 para a competência 12 ou cobrar o repouso de 22/11. `app/folha/tests/test_inventario_competencia.py:291–310` · `app/docs/LEIS.md:77,120` · `parcial_interrompida.diff:138–157,271–286` |
-| **CMP-11** | **L-026/L-088, Lei 605/49 arts. 6º–7º.** Dia 19/01 fora do vínculo, 240 min em cada dia de 20 a 22/01, dia 20 na competência 01 e dias 21 a 24 na 02. Esperar zero falta, desconto e cobrança nos dois repousos, 23 e 24/01. | Perder o trabalho de 20/01 na virada ou cobrar qualquer um dos repousos. `app/folha/tests/test_inventario_competencia.py:312–333` · `app/docs/LEIS.md:77,120` · `parcial_interrompida.diff:159–183,271–286` |
-| **CMP-15** | **CLT arts. 130/142/145, CF art. 7º XVII e L-026.** Gozo único de 15/11 a 14/12, com 6 e 24 dias nos recortes, sem falta, desconto ou cobrança. Preservar os feriados dentro do gozo e o retorno de 480 min em 15/12. O export documenta férias e terço no módulo próprio. | Perder dias na virada, emitir 8792 durante o gozo ou suprimir o dia de retorno. `app/folha/tests/test_inventario_competencia.py:408–444` · `app/folha/export.py:207–214` · `parcial_interrompida.diff:191–225,271–286` |
-| **FOL-15** | **Contrato externo do Domínio.** O diff só reserva o ID com `skip externo`. Códigos, unidades, arredondamento, sinal e zeros exigem especificação externa **[nao verificado]**. O montador e o catálogo da cópia servem para confronto com a especificação. | Registrar, com a especificação em mãos, um mutante por divergência de código, unidade, arredondamento, sinal ou emissão de zero. `parcial_interrompida.diff:242–246` · `app/folha/export.py:34–45,739–753` · `app/folha/catalogo_rubricas.py:13–46` |
-
-## Evidência nominal pedida para C5
-
-O censo pede nova saída com instrumento corrigido para CMP-02/03/04 e AUS-05, com H12 para CMP-12/13, e o veredito específico de DSR de CMP-14. A saída e o hash da C5 ficam **[nao verificado]**. Na cópia, `_EmissorMudo._espelhar_marcos` já aceita `reaberto` por nome e retorna `False`. Preservar essa assinatura e exigir falha na asserção de regra ao matar cada mutante. `vermelhos.txt:1–8` · `app/folha/tests/_celulas.py:7–29` · `app/ponto/services/cartorio.py:1895,1904` · `app/folha/tests/_inventario_c3_mutantes.py:45–71`
-
-| Caso | Regra e RED | Mutante que deve morrer |
-|---|---|---|
-| **CMP-02** | **Lei 605/49 art. 9º, Súmula 146 e L-026/L-095.** Feriado municipal trabalhado sem compensação, com 480 min de base em dobro e `800` na rubrica de feriado da fixture. DSR preservado. | Zerar a rubrica, deslocá-la para outra competência ou duplicar a base para `1600`. `app/folha/tests/test_inventario_competencia.py:77–90,162–183` · `app/folha/tests/test_inventario_folha.py:33–41` |
-| **CMP-03** | **Lei 605/49 arts. 6º/9º, Súmula 146 e L-026.** A compensação integral de 11/12 mantém 480 min trabalhados no feriado de 10/12, zera a rubrica de dobra e preserva o DSR. | Ignorar a compensação e emitir a dobra, ou apagar os 480 min trabalhados. `app/folha/tests/test_inventario_competencia.py:185–211` |
-| **CMP-04** | **Lei 605/49 arts. 1º/6º–9º e L-023/L-026.** O domingo da fixture é feriado estadual e conta um repouso, com uma semana de DSR preservado, zero perdido e zero reflexo. | Contar dois repousos pela coincidência ou perder o DSR. `app/folha/tests/test_inventario_competencia.py:77–82,213–228` |
-| **CMP-12** | **CLT art. 477, L-026/L-095, H12 e corte DESLIGADO-NAO-TRAVA.** Dia 20/01 pertence à competência 01. Preservar 720 min até o último dia. A pendência de 15/01 deixa de reter, fica informativa para o DP e a classificação é `fora/rescisao_modulo_proprio`. | Exigir demissão estritamente antes do fim da janela, manter a retenção ou incluir o acerto no TXT mensal. `app/folha/tests/test_inventario_competencia.py:335–359` · `app/folha/export.py:54–60,865–880,1206–1237` |
-| **CMP-13** | **CLT art. 477, L-026/L-095 e H12.** Preservar 240 min em cada competência. A demissão em 21/12 libera dezembro do motivo rescisório e classifica janeiro como `fora/rescisao_modulo_proprio`. A entrada efetiva de dezembro passa pelos demais portões. Os `400` centesimais de normais no TXT ficam **[nao verificado]**. | Reter dezembro só pela presença da data de demissão ou liberar janeiro para o TXT mensal. `app/folha/tests/test_inventario_competencia.py:120–141,361–380` · `app/folha/export.py:54–60,865–890` · `app/folha/tests/test_rescisao_modulo_proprio.py:43–49` |
-| **CMP-14** | **L-026/L-095 e H12.** Preservar 1.920 min até 10/12. De 11 a 13/12, conferir fora do vínculo, zero previsto e trabalhado, zero semana de DSR e zero reflexo. Colher o resultado de DSR em subteste próprio. Dezembro segue pela rescisão. | Contar o repouso de 13/12 após o desligamento ou levar o acerto ao TXT mensal. `app/folha/tests/test_inventario_competencia.py:382–406` · `app/folha/export.py:54–60,865–880` |
-
-O ensaio local `red-rescisao` caiu em **CMP-12/01, CMP-13/01 e CMP-14/12**, exatamente onde ainda exige a entrada do gabarito antigo. Atualizar o oráculo do ensaio para H12 junto com os testes. Validar a classificação pelo motivo e os minutos no espelho. O helper de movimento da C3 aceita qualquer registro `10` com o valor esperado, excetuadas duas rubricas, e por isso é insuficiente para provar normais. `app/folha/tests/_inventario_c3_mutantes.py:146–156` · `app/folha/tests/test_inventario_competencia.py:120–141` · `app/folha/export.py:54–60,439–460`
-
-## Aproveitamento de `wt_suja.diff`
-
-- **Reaproveitar** as fixtures de ESC-08/09 e AUS-09/12 e a ideia de conferir falta, descontos e cobrança por dia. Para provar cobrança zero, conferir que a célula foi julgada pelo emissor real e usar um controle que emita cobrança. `julgar_celula` pode retornar sem julgamento se faltar a célula. Para provar ausência de 8792 no TXT, cadastrar `falta_diurna` na fixture e provar a emissão no controle positivo. A fixture atual de CMP só cadastra feriado e adicional noturno. `parcial_interrompida.diff:271–306,322–337,371–412` · `app/ponto/services/cartorio.py:2078–2096,2113–2115` · `app/ponto/tests/test_o322_afastado_nao_se_cobra.py:139–164` · `app/folha/tests/test_inventario_competencia.py:52–56` · `app/folha/export.py:749–753`
-- **Preservar as asserções da C3 em CMP-09/10/11/15.** O diff remove os skips LEI e substitui verificações de janela, vínculo, minutos, gozo e retorno por ausência de falta e cobrança. Aproveitar essa última verificação em testes dedicados, com os sete skips legais preservados. O código documenta reflexo de DSR calculado pelo Domínio e férias no módulo próprio. Fórmula, divisor, arredondamento e código de primeiro DSR, códigos de férias e terço e o literal do aval citado pelo diff ficam **[nao verificado]**. `app/folha/tests/test_inventario_competencia.py:273–333,408–444` · `app/folha/tests/_inventario_c3_mutantes.py:22,95–103` · `app/folha/export.py:207–214,453–460` · `app/folha/models.py:31`
-- **CMP-06/07/08 e ESC-14 ficam fora desta construção.** O diff troca os três skips por dobra zero no 12×36 e acrescenta controles 6×1. Para ESC-14, a fixture histórica representa o ACT com um vínculo sintético. A C3 registra a pergunta de cláusula e base, e o export prevê dobra quando há cláusula aplicável. O ACT de 2016 e a cláusula aplicável aos vigilantes ficam **[nao verificado]**. `app/folha/tests/test_inventario_competencia.py:92–113,247–271` · `app/folha/export.py:402–423` · `parcial_interrompida.diff:421–444`
-
-## Recorte e fechamento do censo
-
-Comando para o construtor, em cópia executável. `bin/suite.sh:25–33,310–326`
-
-```bash
-bin/suite.sh --dir <copia> --only "folha ponto"
-```
-
-Anexar `ID → método → asserção → veredito`, motivo de cada skip, saída dos mutantes e hash da árvore rodada. Para saída nominal, a porta aceita `-- --verbosity 2`, que encaminha a execução para a VM. Recuperar L2/L4 e a saída nominal **da própria C3** para AUS-07, FOL-03, FOL-13, CMP-01 e CMP-05. As cinco marcas resumidas em `s.log` deixam esses verdes **[nao verificado]** por nome. `bin/suite.sh:109–131,234–245,354,558–569` · `censo_item1b/r.md:56` · `s.log:9–16`
-
-A sonda fica fechada pelo dado fornecido, `pk=32`, 10/12/2026, municipal, PR, Londrina, com data e localidade iguais às fixtures CMP-02/03. Nome, fonte e conferência independente em produção ficam **[nao verificado]**. O catálogo efetivamente importado também fica **[nao verificado]**. `app/core/models.py:5–22` · `app/folha/tests/test_inventario_competencia.py:58–63,166–169,189–192` · `app/folha/catalogo_rubricas.py:13–46`
-
-## 02/12 19:23 · sessao 3e29407be9ca · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · verificador · origem=Code
-
-BLOQUEIA 1
-
-- **B2 segue aberto no S143.** Reproduzi em memória uma resposta vigente no corte com validação posterior só na coluna. O carimbo monta o ato histórico e preserva a coluna posterior, mas a guarda de instantes compara o ato novo com a coluna e ignora o legado que seria gravado junto. Resultado: `par_ato_coluna`, zero carimbos. `app/chamados/models.py:3511–3538,3556–3557,4590–4594,4757–4769`
-- **O S143 ainda pode ler o dia da máquina.** A prova direta de lastro recebe `agora` sem `hoje`. Mantive o corte fixo e avancei o dia da máquina de 20 para 21. O fallback do destino mudou de `False` para `True`. `app/chamados/services/disputa_emissao.py:2032,2118`, `app/chamados/juizes.py:643–650,841–852`
-- **S144 e juiz das irmãs curados.** S144 deriva o dia civil por `_hoje(agora)` e passa o mesmo corte ao lastro e ao carimbo. O teto é inclusivo nas batidas da janela, na última batida que prova a pausa e na batida reapresentada. A reabertura consulta o juiz existente das irmãs com o corte. `app/chamados/services/materializacao.py:2361–2381`, `app/chamados/juizes.py:450–453,872–873,2230–2233`, `app/ponto/turnos.py:1870–1873,1905–1908,1921–1929`, `app/chamados/services/disputa_emissao.py:2140–2149`
-- **K6 curado.** A retenção por item chama `evento(estrito=True)`. A exceção do `INSERT` sai do `atomic` do grupo, e o consumidor grava tentativa e erro com o evento pendente. Nenhum `except` novo engole a falha. `app/core/observ.py:94–110,137–153`, `app/chamados/reconciliador.py:528,1523–1547,1566–1569`
-- **REDs.** Os 17 testes em memória passaram. Reverti as mudanças isoladamente em memória. Os REDs barraram a saída às 01:01, a prova futura da pausa, o veto pela coluna corrente, a perda do corte nas irmãs e a baixa após falha no `INSERT`. O selo do dia civil verifica a chamada a `_hoje`. O RED de validação posterior usa uma linha real e deixa o caso legado de fora. `app/chamados/tests/test_os6_relogio_memoria.py:163–182,222–229,261–264,332–335,396–404`, `app/ponto/tests/test_os6_turno_aberto_saida.py:406–410,549–585`
-- **Fora do fecho.** API, espelho PDF e reapresentação C13 chamam `turnos_do_colab` sem `ate` e mantêm o recorte anterior. A leitura avulsa do C6 com `agora`, inclusive no app, passa a limitar a prova do turno. A materialização comum e a de irmãs chamam `carimbar` sem `agora` e seguem pela coluna. `evento` mantém o padrão anterior, inclusive em `evento_kw`. `app/api/views.py:1447`, `app/relatorios/pdf_espelho.py:451`, `app/ponto/turnos.py:1850,1870–1873,2999`, `app/chamados/services/pergunta_no_app.py:65`, `app/chamados/juizes.py:450–453,872–873,1593–1596`, `app/chamados/services/materializacao.py:1124,2116–2117`, `app/chamados/models.py:3506–3529`, `app/core/observ.py:94–110,156–162`
-
-**FILA**
-
-- O lote do C6 segue pela carga, que recorta por dias e pode divergir da leitura avulsa com `agora`. `app/chamados/juizes.py:450–453`, `app/chamados/services/carga_pergunta_viva.py:165–184`
-- E4C-F1-B2b segue na fila. Cartório ordinário e batida ainda chamam E2 com o coletor desligado. `app/ponto/services/cartorio.py:1019–1027`, `app/chamados/reconciliador.py:1614–1619`, `app/chamados/services/fio.py:1702–1704`
-- Hash da cópia, execução com ORM/PostgreSQL e efeito nos seis casos em produção [nao verificado].
-
-## 02/12 19:19 · sessao ccdfd304e10e · E4C-F5-82-FALTA · verificador · origem=Code
-
-APROVA
-
-1. **Eleitor.** Cabeçalho e corpo compartilham o mapa do fio. Guarda e API v2 chamam o mesmo eleitor, com a ordem `-aberta_em, -pk` definida no serviço. A guarda recorta por chamado e a API por colaborador. `app/chamados/services/fio.py:136`, `app/chamados/services/fio.py:154`, `app/chamados/services/fio.py:256`, `app/chamados/juizes.py:2591`, `app/api/views.py:1016`.
-3. **Lote.** A ação da mensageria dispara a proposta. Só `fila_validar_classificada()['refs_lote']` abastece a sessão lida pelo `sim`. O teste compara a lista ordenada recebida pelo executor com a da tela. `app/core/views_ia.py:133`, `app/core/views_ia.py:140`, `app/core/views_ia.py:149`, `app/core/views_ia.py:180`, `app/chamados/tests/test_fila_validar_lote.py:224`, `app/chamados/tests/test_fila_validar_lote.py:243`.
-
-- **RED.** Trocar o eleitor por consulta própria derruba a asserção de chamada. Restaurar a exigência de `refs` derruba o caso sem refs no `sim`. Usar a ordem sugerida derruba a igualdade de listas. Restaurar a comparação por conjunto para decidir o texto derruba a asserção do rótulo no caso invertido. Execução dos mutantes [nao verificado]. `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:341`, `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:351`, `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:362`, `app/chamados/tests/test_fila_validar_lote.py:228`, `app/chamados/tests/test_fila_validar_lote.py:241`.
-- **Outros leitores.** `disputas_do_chamado_em_lote`, também chamado por `_disputa_do_chamado`, conserva o recorte de abertas e recebe os mesmos IDs para o fallback. A carga do fio conserva o recorte do histórico e a ordem. Outros leitores fora do delta [nao verificado]. `app/chamados/services/fio.py:133`, `app/chamados/services/fio.py:148`, `app/chamados/services/fio.py:172`, `app/chamados/services/fio.py:256`.
-
-**FILA**
-
-- **Relógio e exceções.** O chat continua passando `agora` da borda. A leitura interna preexistente continua disponível para proposta, contador e prévia da tela. Os trechos alterados não acrescentam `except`. `app/core/views_ia.py:139`, `app/chamados/services/validacao.py:1367`, `app/chamados/views_cobrar.py:306`, `app/chamados/views_cobrar.py:369`, `app/chamados/views_cobrar.py:382`, `app/chamados/services/fio.py:136`, `app/chamados/juizes.py:2591`, `app/api/views.py:1016`.
-- **Segundo juiz.** A mensageria conserva o recorte de exibição registrado no c11. As refs desse recorte ficam sem efeito no lote executável. `mensageria/nucleo/ferramentas.py:194`, `mensageria/nucleo/ferramentas.py:218`, `app/core/views_ia.py:140`, `app/core/views_ia.py:149`.
-
-_9629 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9633 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
