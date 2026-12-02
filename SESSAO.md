@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 02/12/2026 18:28:47.** Transcript: `798143c7-8009-4498-8335-9fdede8bb9d1.jsonl` (9.6 MB). Acoes na janela: **80**.
+**Medido em 02/12/2026 18:35:41.** Transcript: `798143c7-8009-4498-8335-9fdede8bb9d1.jsonl` (9.7 MB). Acoes na janela: **82**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 18:35:04 | Bash | ESPERA_UNICA | `cd /home/ronald/saas-hasner; M=$(mktemp); timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; date +%H:%M` |
+| 18:32:09 | Bash | ESPERA_UNICA | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py >/dev/null; r=$?; [ $r = 0 -o $r = 3 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; date +%H:%M` |
 | 18:27:06 | Bash | ESPERA_UNICA | `cd /home/ronald/saas-hasner; M=$(mktemp); python3 bin/rc_sem_colher.py >/dev/null; r=$?; [ $r = 0 -o $r = 3 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; date +%H:%M` |
 | 18:27:03 | Bash | Save aval, mark vigor in RELATO | `cd /home/ronald/saas-hasner; cat > logs/AVAIS-0212/verifica_enxuto_0212_1830.txt <<'EOF' aval Ronald: VERIFICA-ENXUTO-0212-1830 (medida RITO-DOIS-NIVEIS: opus final pegou bloqueio novo em 7/30 pousos, 50% em folha/motor; custo maior = opus repetidos e a releitura da sessao). Valem JA, para toda obra: (1) REVERIFICACAO SO NO DELTA: depois da 1a reprovacao, o proximo opus final le o diff da cura + a ...` |
 | 18:26:39 | Bash | Launch ENXUTO-2 r3 Codex draft | `cd /home/ronald/saas-hasner; ls bin/tests \| grep -i "claude_md\\|enxuto\\|nomes_de_regra" ; D=logs/CLAUDE-MD-ENXUTO-2/r3; mkdir -p $D; cat > $D/q.md <<'EOF' OBRA CLAUDE-MD-ENXUTO-2, PAPEL leitura (aval CURAS-PRIMEIRO-0212-1815: 3a cura de consumo; contrato v2 = BACKLOG linha CLAUDE-MD-ENXUTO-2: meta <= 45.500 B; item (5) NOTURNO vira lapide com ponteiro; revisao clausula a clausula; nenhuma regra ...` |
