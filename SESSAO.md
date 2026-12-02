@@ -6,10 +6,16 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 02/12/2026 20:45:03.** Transcript: `5c288e5a-923e-4ab3-863f-88b91eb09243.jsonl` (15.7 MB). Acoes na janela: **501**.
+**Medido em 02/12/2026 20:52:10.** Transcript: `5c288e5a-923e-4ab3-863f-88b91eb09243.jsonl` (15.8 MB). Acoes na janela: **507**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 20:45:53 | Bash | Patch instrument, refresh sombra | `python3 - <<'EOF' p='logs/sombra/ta_apply_v5.py'; s=open(p).read() for a,b in [('desconhecidas=len(diff["desconhecidas"]),','desconhecidas=diff["desconhecidas"],'),('datas_sem_dono=len(diff["datas_sem_dono"]),','datas_sem_dono=diff["datas_sem_dono"],')]: assert s.count(a)==1; s=s.replace(a,b) open(p,'w').write(s) EOF python3 -m py_compile logs/sombra/ta_apply_v5.py && echo ok; cp logs/ta_apply_v5. ...` |
+| 20:45:47 | Bash | Check por_chave filtering | `sed -n '160,172p' app/folha/services/vigia_txt.py` |
+| 20:45:42 | Bash | See returned dict keys | `sed -n '150,260p' app/folha/services/vigia_txt.py \| /bin/grep -nE "return\|'[a-z_]+':\|\"[a-z_]+\":\|len\(" \| head -30` |
+| 20:45:40 | Bash | Check diff_de_linhas return shape | `/bin/grep -n 'def diff_de_linhas' -A40 app/folha/services/vigia_txt.py \| /bin/grep -nE 'def \|return\|\b(por_chave\|datas_por_chave\|porta_moveu\|desconhecidas\|datas_sem_dono\|mesmo_multiset)\b' \| head -20; /bin/grep -n 'def conteudo_do_txt' -A6 app/folha/export.py` |
+| 20:45:36 | Bash | Inspect output and comparar_folha | `/bin/grep -vE '^\s+File\|^\s{4}' logs/ta_apply_v5.out \| cut -c1-260 \| head -40; sed -n '517,556p' logs/sombra/ta_apply_v5.py` |
+| 20:45:06 | Bash | Run v5 SOMBRA_REAL in sombra | `timeout 900 bash bin/sombra.sh --rodar ta_apply_v5.py ta_apply_v5 > logs/TURNO-ABERTO-CLASSE/apply_v5/sombra.runner 2>&1; echo rc=$?; tail -5 logs/TURNO-ABERTO-CLASSE/apply_v5/sombra.runner \| cut -c1-300; ls -la logs/ta_apply_v5.out 2>&1 \| tail -1` |
 | 20:45:01 | Bash | Check sombra flag and main | `/bin/grep -rn 'HASNER_SOMBRA' app/config/settings/ \| head -3; /bin/grep -nE 'observ\|mkdir\|connections\[' logs/sombra/ta_apply_v5.py \| head; sed -n '906,955p' logs/sombra/ta_apply_v5.py` |
 | 20:44:58 | Bash | Extract v5 script, check compile | `R=logs/TURNO-ABERTO-CLASSE/apply_v5/r.md; sed -n '2,955p' $R > logs/sombra/ta_apply_v5.py; python3 -m py_compile logs/sombra/ta_apply_v5.py && echo compila; /bin/grep -nE 'set_schema\|/sombra/\|ANEXO\|timezone.now\(\|transaction_timeout' logs/sombra/ta_apply_v5.py \| head; /bin/grep -n 'sombra' bin/sombra.sh \| /bin/grep -n 'rodar' \| head -3` |
 | 20:44:53 | Bash | Read v5 config block | `R=logs/TURNO-ABERTO-CLASSE/apply_v5/r.md; sed -n '61,175p' $R` |
