@@ -11126,6 +11126,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**02/12 18:20:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1435ebb384 (2059 car., na trilha privada)
+
 **02/12 03:40 vigia da esteira** -- esteira em espera de janela: 8 fatias prontas, reabre 04:45.
 
 **01/12 22:40 vigia da esteira** -- esteira em espera de janela: 8 fatias prontas, reabre 00:00.
@@ -16892,6 +16894,9 @@ LEI-AKITA: origem=medida, testemunha=RF.dono_da_linha + EX.motivos_retencao_celu
 - 18:12 DECIDIDO pela condicao do aval RETOMADA (2): logs/RAMO2-HERANCA-VAO/dsr/r.md confirma que o reflexo DSR vem do MotorComercial lendo dia_da_jornada (motor_calculo_v2.py:3674-3720) -> DSR dentro do ! por classe HERANCA-CLASSE-LE-O-JUIZ-2911-2320; causa individual 922/297 e exportacao da comp 11: PUXADA RAMO2-HERANCA-VAO causa922 -> Codex leitura (logs/RAMO2-HERANCA-VAO/causa922/).
 - 18:12 PUXADA RITO-DOIS-NIVEIS medida -> Codex leitura slot 5 (logs/RITO-DOIS-NIVEIS/medida/; bundle de 30 pousos, 9 sem laudo achado por glob -- o Codex procura no corpo do commit).
 - CURAS-MEDIDA (aval CURAS-PRIMEIRO-0212-1815 (3)) | cura | pouso | hora1 %/h turnos sub ctx | hora2 %/h turnos sub ctx | turnos Code no pouso | -- BASE 30/11 13h 1,36 %/h 432 turnos 201 sub; 14h 1,97 %/h 642 turnos 296 sub | B3-SOLTA: em voo c17 | ACORDA: ver_c12 | CLAUDE-MD-ENXUTO-2: a abrir
+- 18:16 colhido CUSTO-DE-COORDENACAO 0 (18:16): b3solta/c17/verde_c17 rc 0 (test_b3_solta_sozinho verde); opus construtor a9b955bc2 segue para a entrega.
+- 18:16 colhido RAMO2-HERANCA-VAO 0 (18:16): causa922 (Codex leitura devolveu sonda); 18:17 sombra main x c17b rc 0/0 (logs/causa922_main.out, logs/causa922_obra.out). 922 comp 11: +5,4463 h todo na semana 19/10-25/10 -- turno 26/10 07:00-23:10 (490 min extra) a 3h40 da saida anterior vai pelo vao a jornada 25/10, sai da semana 26/10 perdida e entra na semana ok. 297 comp 10: -0,18 h na semana 28/09-04/10 por divisor (6 -> 7 dias distintos pela jornada). Classe HERANCA confirmada nos 2. Comp 11 empresa 2 NAO exportada (competencia_entregue vigente=False) -> sem L-113 B. Aviso ao DP pronto em logs/RAMO2-HERANCA-VAO/causa922/aviso_dp.md, vai com o pouso.
+- 18:20 colhido PISTA3-NA-ESTEIRA 0 (18:20): c15 cura os 2 bloqueios da ver12 (TAB em imagem=, recorte por faixa do job); commit f36297260 na wt; patch de test_suite_rota_pista.sh (lista fechada) guardado em logs/PISTA3-NA-ESTEIRA/c15/patch_fechada.diff -- travada por: vaga opus exclusiva das 3 curas (CURAS-PRIMEIRO (1)).
 - 18:09 colhido E4C-F5-82-FALTA rec9/r.rc (30/11 15:29) rc=1: recorte api chamados ponto da c9 FAILED (failures=2): mutantes E3 chamados_v2_sem_C6 e chamados_v2_perde_respondida sem alvo (0) no codigo da c9 (test_e3_mutantes_alvo + test_e3_volta7_sem_banco.test_alvos). PUXADA E4C c10 -> vaga 3 (Codex construtor: re-ancorar sem afrouxar) | travada por: c10
 - 18:09 colhido E4C-F5-82-FALTA red9/r.rc (30/11 15:35) rc=1: RED na base FAILED (failures=10), esperado; motivo a conferir no RED-CERTO depois da c10 | travada por: c10
 - 18:09 colhido PISTA3-NA-ESTEIRA ver12/r.rc (30/11 15:23) rc=0: BLOQUEIA 2 (#1 gramatica de imagem= diverge entre pouso e legado -> rc 71; #2 leitor fora do pouso le a resposta inteira, nao a faixa). c14/selos rc=0. PUXADA PISTA3 c15 -> vaga 4 (Codex construtor; lista fechada devolvida como patch ao opus) | travada por: c15
