@@ -1,7 +1,301 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/12/2026 20:09** · publicado em **02/12/2026 20:08** (UTC-3)
+> Ultima resposta processada: **02/12/2026 20:22** · publicado em **02/12/2026 20:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/12 20:22 · sessao 2bb80c21b4dd · TURNO-ABERTO-CLASSE · leitura · origem=Code
+
+**O `apply_v3` abaixo é uma revisão estática.** Li a cópia e o dado raspado. A execução do script, o tempo da nova janela de trava, os valores da comp. 12 e o resultado da compensação estão [nao verificado].
+
+1. **Caminho completo.** Com `ENSAIO=True`, `SO_FOTO=False`, `ENSAIO_COMPLETO=True`, o mesmo processo grava a foto em `/app/logs`, relê o JSON, revalida, executa o ato e suas guardas, ensaia a compensação e dá rollback. Depois, uma transação vazia exercita o despacho real dos sentinelas. Com `True, False, False`, roda o ensaio simples sem arquivo nem compensação. Com `False, True, False`, só grava a foto de produção. Com `False, False, False`, relê a foto e executa o apply. As demais combinações abortam. `--rodar` executa o arquivo em um shell Django no schema `juliani`, com `/app/logs` em tmpfs. O indicador de sucesso do ensaio é `ENSAIO_COMPLETO_DESFEITO`. [bin/sombra.sh:182](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/bin/sombra.sh:182) [bin/sombra.sh:483](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/bin/sombra.sh:483) [nao verificado]
+2. **Guardas.** A cópia de `medir_callbacks` executa os callbacks admitidos dentro da transação e limpa a cauda medida. O script imprime a lista efetivamente lida pelo medidor, exige a fila final com exatamente um sentinela por empresa e por colaborador do recorte, e aborta por divergência dos conjuntos, dos eventos ou do TXT. Usei igualdade do conteúdo final do TXT, incluindo ordem, além do DIFF. O anexo registra 21 fechamentos, quatro `FORA` e deltas vazios na comp. 11. A lista de callbacks da rodada anterior está [nao verificado]. [app/chamados/services/foto_e4b.py:30](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/chamados/services/foto_e4b.py:30) [app/folha/services/vigia_txt.py:185](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/folha/services/vigia_txt.py:185)
+3. **Trava e batida.** Os dois objetos são sentinelas sem efeito. A trava real de entrega é `FOR NO KEY UPDATE` na `Empresa`. A do colaborador é `FOR UPDATE` no `Colaborador`, seguida das travas em disputa e chamado e, quando solicitadas, pergunta. A batida de chão passa pela exceção da guarda de competência, mas o `INSERT` tem FK para o colaborador e pode esperar pelo `FOR UPDATE`. O `post_save` também chama o reconciliador síncrono, que pode pedir a mesma trava. Uma requisição pode esperar mais de 30 s. No `gthread`, `timeout=30` é do worker e a cópia documenta uma requisição de 152 s que voltou 200. Mantive um único commit, tirei a leitura inicial do motor e a preparação da janela de travas, e limitei a transação de produção a 25 s no servidor. A leitura inicial só vale se o snapshot continuar igual quando as travas forem obtidas. A checagem é conservadora e pode abortar por atividade concorrente fora do lote. Os 31,076 s são do anexo anterior. A nova duração e o DDL efetivo da FK em produção estão [nao verificado]. [app/folha/export.py:582](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/folha/export.py:582) [app/chamados/models.py:2975](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/chamados/models.py:2975) [app/ponto/models.py:25](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/ponto/models.py:25) [app/ponto/registro_batida.py:147](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/ponto/registro_batida.py:147) [app/ponto/signals.py:211](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/ponto/signals.py:211) [app/chamados/reconciliador.py:567](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/chamados/reconciliador.py:567) [app/gunicorn.core.conf.py:3](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/gunicorn.core.conf.py:3) [app/holerite/views.py:597](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/holerite/views.py:597)
+4. **Borda.** O script exige `40131 / 983 / 20-11` na comp. 11, verifica que o dia seguinte pertence à 12 e mede os eventos do 983 nessa competência. Compara seis hashes SHA-256 de linhas integrais de `FechamentoMensal`, um por par empresa e competência, para 09 e 10 nas empresas 2, 3 e 4. Os hashes e o delta da 12 estão [nao verificado]. [app/ponto/services/fechamento.py:1747](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/ponto/services/fechamento.py:1747) [app/ponto/models.py:401](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/ponto/models.py:401)
+5. **Leis.** Mantive os critérios do anexo. Cada chamado imprime os marcos nomeados no contexto original, se falta `entrada_timestamp` e o total de turnos ancorados no dia. Qualquer dos 21 que incida na lei 1 ou na 2 impede o ato. O anexo mostra `marcos=-` nos 21, mas não fornece a contagem de turnos por chamado. O marco de pouso usado pelo anexo está em [app/docs/RELATO.md:13741](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/docs/RELATO.md:13741). A contagem da nova rodada está [nao verificado].
+6. **EventoCelula.** O modelo não tem coluna de tipo nem payload de notificação. O script imprime cada PK inserida com `tipo=lavra_ou_reprocessamento_interno`, confere o destino e veta emissão de cobrança, criação de chamado/pergunta/disputa e tentativas de push durante o ato. O anexo dá as contagens 296:3, 941:2, 165:1 e 947:1. O consumidor assíncrono pode reler o colaborador e executar outras portas depois de um commit real. Os efeitos concretos desse consumo após o apply estão [nao verificado]. [app/escala/models.py:1858](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/escala/models.py:1858) [app/ponto/portas/celula.py:981](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/ponto/portas/celula.py:981) [app/chamados/reconciliador.py:1505](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/chamados/reconciliador.py:1505)
+7. **Reversão.** Completo a frase assim. “A restauração integral da foto, incluindo a ata anterior, os carimbos, o estado das perguntas e as trilhas, é garantida para as linhas transacionais pelo rollback antes do commit. Depois do commit, a compensação pelas portas existentes relavra o estado e deve ser comparada com a foto campo a campo.” A reabertura pode recusar e, quando aceita, leva o chamado a `em_analise`, inclusive se antes estava `aberto`. A relavra recalcula a ata e carimba o julgamento. Uma restauração integral pós-commit exigiria uma porta própria capaz de repor os estados históricos ou intervenção direta nas linhas. A necessidade de **SQL cru** é [nao verificado]. O script usa as três portas pedidas, imprime `voltou` e `nao_voltou` por linha e campo, e descarta a compensação antes do rollback externo. O resultado dessa medição está [nao verificado]. [app/chamados/services/contexto.py:108](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/chamados/services/contexto.py:108) [app/chamados/models.py:1456](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/chamados/models.py:1456) [app/chamados/catalogo/motor.py:113](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/chamados/catalogo/motor.py:113) [app/ponto/portas/celula.py:1127](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/ponto/portas/celula.py:1127)
+8. **Inventário de escrita.** O script chama `renovar_contexto` e, só na compensação, `retirar_contexto` e `reabrir`. `julgar_celula` e os callbacks admitidos podem atualizar `ChamadoColaborador`, `PerguntaDisputa`, `DisputaSupervisao`, `CelulaDia` e `Justificativa`, e inserir `DecisaoPergunta`, `FollowupChamado`, `EventoCelula` e `LogAuditoria` pelas portas ORM. A cerca imprime verbo, tabela e contagem e proíbe `DELETE`. Os `cursor.execute` do script são `SELECT` de envelope/snapshot, `SHOW`, `SET` de isolamento e tempos e `SET CONSTRAINTS ALL IMMEDIATE`. Nenhum deles faz DML. A outra escrita é o JSON da foto, criado exclusivamente com permissão `0600`. O inventário efetivo da nova rodada está [nao verificado]. [app/chamados/services/contexto.py:97](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/chamados/services/contexto.py:97) [app/chamados/models.py:292](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/chamados/models.py:292) [app/chamados/models.py:4861](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/chamados/models.py:4861) [app/chamados/services/nota.py:103](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/chamados/services/nota.py:103) [app/ponto/portas/celula.py:990](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/ponto/portas/celula.py:990) [app/ponto/services/justificativa.py:348](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/ponto/services/justificativa.py:348) [app/core/observ.py:138](/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880/app/core/observ.py:138)
+
+```python
+import json
+import os
+import re
+from collections import Counter, defaultdict
+from contextlib import contextmanager
+from datetime import date, datetime, timedelta
+from hashlib import sha256
+from pathlib import Path
+from time import monotonic
+from unittest.mock import patch
+
+from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.db import DatabaseError, transaction
+from django.db.models import Q
+from django.utils import timezone
+
+from chamados import fcm_utils, push_utils [nao verificado]
+from chamados.catalogo.motor import ENCERRADOS, VIVOS
+from chamados.juizes import dia_do_fato, pergunta_viva
+from chamados.models import (
+    ChamadoColaborador as CH, DecisaoPergunta, DisputaSupervisao, FollowupChamado,
+    PerguntaDisputa as PG, RegularizacaoExterna, RegularizacaoItemBatida,
+)
+from chamados.services.contexto import renovar_contexto, retirar_contexto
+from chamados.services.disputa_emissao import fecho_do_repasse, push_disputa_silenciado [nao verificado]
+from chamados.services.foto_e4b import capturar_escritas, medir_callbacks
+from chamados.services.trava_do_colaborador import _TravaDoColaborador
+from colaboradores.models import Colaborador
+from core.models import LogAuditoria
+from escala.alimentacao import vinculo_do_dia_carregado
+from escala.models import CelulaDia, EventoCelula
+from escala.utils import cadeia_do_dia
+from folha.export import (
+    _TravaDaEntrega, conteudo_do_txt, eventos_do_fechamento_da_competencia,
+    montar_linhas_export, travar_entrega,
+)
+from folha.models import ExportacaoDominio
+from folha.services.vigia_txt import diff_de_linhas
+from pautas.models import ContadorPauta, Pauta
+from ponto.management.commands.detectar_ausencias import Command as Emissor
+from ponto.models import (
+    Ausencia, Batida, DecisaoHE, DiaPago, FechamentoMensal, FotoBatida,
+    Justificativa, TurnoMaterializado,
+)
+from ponto.services.cartorio import chamados_que_falam_de_batida, julgar_celula
+from ponto.services.fechamento import (
+    competencia_do_fato, empresas_exportadas_no_escopo, recalcular_fechamento_mes,
+)
+from ponto.services.lastro import marcos_acesos
+from ponto.turnos import batidas_apuraveis, turnos_do_colab
+
+ENSAIO = True
+SO_FOTO = False
+ENSAIO_COMPLETO = True
+
+REVERSAO = Path("/app/logs/TURNO-ABERTO-CLASSE/reversao_comp11.json")
+COMP11 = (11, 2026)
+COMP12 = (12, 2026)
+POUSO_C20 = date(2026, 11, 5)  # app/docs/RELATO.md:13741
+BORDA = date(2026, 11, 20)
+UM_DIA = timedelta(days=1)
+VINTE_HORAS = timedelta(hours=20)
+CLASSES = ("turno_aberto", "saida_pendente")
+CLASSE = (
+    Q(modulo_origem__in=CLASSES) | Q(categoria__in=CLASSES)
+    | Q(subcategoria="saida_pendente")
+)
+HORA_VALIDA = re.compile(r"(?:[01]\d|2[0-3]):[0-5]\d")
+DB = transaction.get_connection()
+
+# ch -> empresa, colaborador, celula, batida S do recibo raspado
+LOTE = {
+    36171: (2, 826, 124826, 142541), 36213: (2, 265, 135811, 142974),
+    36612: (3, 171, 140339, 143937), 36824: (2, 788, 129211, 145274),
+    37274: (3, 165, 128345, 147476), 37387: (2, 941, 130040, 154093),
+    37586: (2, 833, 129545, 148489), 37589: (2, 869, 129483, 148500),
+    38278: (2, 670, 138363, 150949), 38289: (2, 877, 129951, 151471),
+    38343: (2, 296, 137154, 151774), 38536: (2, 340, 132928, 152740),
+    38675: (2, 1003, 142995, 152912), 38693: (2, 428, 134428, 152940),
+    38947: (2, 1038, 144142, 154805), 39041: (2, 833, 129552, 154852),
+    39044: (2, 869, 129490, 154917), 39045: (2, 985, 127393, 154859),
+    39078: (2, 947, 129831, 163479), 39085: (2, 877, 129955, 155369),
+    39679: (2, 934, 130423, 158366), 39755: (2, 55, 136821, 158438),
+    39759: (2, 670, 138371, 158929), 39760: (2, 947, 129835, 159568),
+    40131: (2, 983, 127895, 160838),
+}
+FECHAM = {
+    37274, 37387, 37586, 37589, 38278, 38289, 38343, 38536, 38675, 38693,
+    38947, 39041, 39044, 39045, 39078, 39085, 39679, 39755, 39759, 39760, 40131,
+}
+FORA_ESPERADO = {36171, 36213, 36612, 36824}
+EMPRESAS = (2, 3)
+COLABS = sorted({cid for _, cid, _, _ in LOTE.values()})
+CELULAS_ALVO = {LOTE[pk][2] for pk in FECHAM}
+
+
+class Fora(RuntimeError):
+    pass
+
+
+def exigir(condicao, motivo):
+    if not condicao:
+        raise Fora(motivo)
+
+
+def emitir(tag, **campos):
+    print(f"{tag} {serializar(campos)}")
+
+
+def serializar(objeto):
+    return json.dumps(objeto, default=str, ensure_ascii=False, sort_keys=True)
+
+
+def tabela(modelo):
+    return modelo._meta.db_table
+
+
+def valores(qs):
+    campos = [campo.attname for campo in qs.model._meta.concrete_fields
+              if not campo.primary_key]
+    return list(qs.order_by("pk").values("pk", *campos))
+
+
+def sql(comando, *, db=DB):
+    with db.cursor() as cursor:
+        cursor.execute(comando)
+        if cursor.description is not None:
+            return cursor.fetchone()
+
+
+def envelope():
+    exigir(not DB.in_atomic_block and DB.get_autocommit(), "transacao_externa")
+    exigir(not SO_FOTO or not ENSAIO, "so_foto_exige_modo_prod")
+    exigir(not ENSAIO_COMPLETO or ENSAIO, "ensaio_completo_exige_sombra")
+    exigir(DB.vendor == "postgresql" and DB.schema_name == "juliani", "envelope")
+    cfg = DB.settings_dict
+    sombra = bool(getattr(settings, "HASNER_SOMBRA", False))
+    if ENSAIO:
+        esperado = "sombra"
+        exigir(sombra and cfg["HOST"] == "sombra_db" and cfg["NAME"] == esperado,
+               "ensaio_exige_sombra")
+    else:
+        esperado = "saas_hasner"
+        exigir(not sombra and cfg["HOST"] == "saas_db" and cfg["NAME"] == esperado,
+               "foto_e_apply_exigem_prod")
+    exigir(sql("SELECT current_database(), current_schema()") == (esperado, "juliani"),
+           "banco_ou_schema_real")
+    exigir(int(sql("SHOW server_version_num")[0]) >= 170000, "exige_postgresql_17")
+    exigir(set(LOTE) == FECHAM | FORA_ESPERADO and not FECHAM & FORA_ESPERADO
+           and len(COLABS) == 20, "recibo_invalido")
+    return esperado
+
+
+def consultas_do_fio(cids):
+    ch = CH.objects.filter(colaborador_id__in=cids)
+    pg = PG.objects.filter(
+        Q(colaborador_id__in=cids) | Q(disputa__colaborador_id__in=cids)
+        | Q(chamado_destino_id__in=ch.values("pk"))
+    )
+    return {
+        CH: ch,
+        PG: pg,
+        DisputaSupervisao: DisputaSupervisao.objects.filter(
+            Q(colaborador_id__in=cids) | Q(chamado_id__in=ch.values("pk"))
+            | Q(pk__in=pg.values("disputa_id"))
+        ),
+        DecisaoPergunta: DecisaoPergunta.objects.filter(pergunta_id__in=pg.values("pk")),
+        FollowupChamado: FollowupChamado.objects.filter(chamado_id__in=ch.values("pk")),
+        Justificativa: Justificativa.objects.filter(
+            Q(colaborador_id__in=cids) | Q(chamado_origem_id__in=ch.values("pk"))
+            | Q(pk__in=ch.values("justificativa_relacionada_id"))
+        ),
+    }
+
+
+PROTEGIDOS = (
+    Batida, Ausencia, TurnoMaterializado, RegularizacaoExterna,
+    DecisaoHE, DiaPago, FechamentoMensal, FotoBatida,
+    RegularizacaoItemBatida, ExportacaoDominio, Pauta, ContadorPauta,
+)
+INSERCAO = {tabela(m) for m in (DecisaoPergunta, FollowupChamado, EventoCelula, LogAuditoria)}
+ATUALIZACAO = {tabela(m) for m in (CH, PG, DisputaSupervisao, CelulaDia, Justificativa)}
+FOTO_VOLATIL = {tabela(EventoCelula), tabela(LogAuditoria)}
+
+
+def foto_reversao():
+    qs = consultas_do_fio(COLABS)
+    ancora = (
+        Q(ancora_tipo="colab", ancora_id__in=[str(cid) for cid in COLABS])
+        | Q(ancora_tipo="chamado", ancora_id__in=[
+            str(pk) for pk in qs[CH].values_list("pk", flat=True)
+        ])
+        | Q(ancora_tipo="competencia", ancora_id__in=[f"{e}:2026-11" for e in EMPRESAS])
+    )
+    for cid in COLABS:
+        ancora |= Q(ancora_tipo="dia", ancora_id__startswith=f"{cid}:")
+    pautas = Pauta.objects.filter(ancora)
+    destinos = Q(departamento="dp", user__isnull=True)
+    for dep, uid in pautas.values_list("destinatario_departamento", "destinatario_user_id"):
+        destinos |= Q(departamento=dep, user_id=uid)
+    qs.update({m: m.objects.filter(colaborador_id__in=COLABS) for m in (
+        Batida, Ausencia, TurnoMaterializado, RegularizacaoExterna,
+        DecisaoHE, DiaPago, FechamentoMensal, CelulaDia, EventoCelula,
+    )})
+    qs.update({
+        FotoBatida: FotoBatida.objects.filter(batida__colaborador_id__in=COLABS),
+        RegularizacaoItemBatida: RegularizacaoItemBatida.objects.filter(
+            regularizacao__colaborador_id__in=COLABS),
+        ExportacaoDominio: ExportacaoDominio.objects.filter(empresa_id__in=EMPRESAS),
+        Pauta: pautas,
+        ContadorPauta: ContadorPauta.objects.filter(destinos),
+    })
+    sujeitos = Q(pk__in=[])
+    for modelo, consulta in qs.items():
+        sujeitos |= Q(modelo=modelo.__name__, objeto_id__in=consulta.values("pk"))
+    qs[LogAuditoria] = LogAuditoria.objects.filter(sujeitos)
+    return json.loads(serializar({
+        "schema": DB.schema_name,
+        "comp": COMP11,
+        "lote": LOTE,
+        "tabelas": {tabela(modelo): valores(consulta) for modelo, consulta in qs.items()},
+        "usuario_sistema": list(get_user_model().objects.filter(username="sistema")
+                                .order_by("pk").values("pk", "username")),
+    }))
+
+
+def gravar_foto():
+    with transaction.atomic(durable=True):
+        sql("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+        foto = foto_reversao()
+    REVERSAO.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    fd = os.open(REVERSAO, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as arquivo:
+        arquivo.write(serializar(foto) + "\n")
+        arquivo.flush()
+        os.fsync(arquivo.fileno())
+    for diretorio in (REVERSAO.parent, REVERSAO.parent.parent):
+        fd = os.open(diretorio, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+    emitir("REVERSAO", arquivo=REVERSAO)
+
+
+def conferir_foto(guardada, atual):
+    exigir(isinstance(guardada, dict) and guardada.keys() == atual.keys(),
+           "estrutura_da_foto")
+    for campo in ("schema", "comp", "lote", "usuario_sistema"):
+        exigir(guardada[campo] == atual[campo], f"foto_divergiu:{campo}")
+    a, b = guardada["tabelas"], atual["tabelas"]
+    exigir(isinstance(a, dict) and a.keys() == b.keys(), "tabelas_da_foto")
+    for nome in sorted(b.keys() - FOTO_VOLATIL):
+        exigir(a[nome] == b[nome], f"foto_desatualizada:{nome}")
+    emitir("FOTO_REVALIDADA", tabelas=len(b.keys() - FOTO_VOLATIL))
+
+
+def hhmm(instante):
+    return timezone.localtime(instante).strftime("%H:%M")
+
+
+def hora_nomeada(marco):
+    if isinstance(marco, dict) and marco.get("tipo") in ("E", "S"):
+        hora = str(marco.get("hora", ""))[:5]
+        if HORA_VALIDA.fullmatch(hora):
+            return f"{marco['tipo']}@{hora}"
+    return None
+
+
+def preparar(agora):
+    chamados = (CH.objects.filter(CLASSE, pk__in=LOTE)
+                .select_related("colaborador__empresa").in_bulk())
+    plano, recusados = {}, {}
+    for pk, (emp, cid, cela_pk, s_pk) in sorted(LOTE.items()):
+        ch = chamados.get(pk)
+        exigir(ch is not None and ch.st
+
+[truncado em 20000 de 43227 caracteres]
 
 ## 02/12 20:09 · sessao c8e6f71c1a2d · TURNO-ABERTO-CLASSE · leitura · origem=Code
 
@@ -2303,23 +2597,4 @@ def diff11(escopo, antes, aceitos):
 
 [truncado em 20000 de 28526 caracteres]
 
-## 02/12 19:37 · sessao 8182341df548 · C7-TELA-ADMIN-ENCERRA · construtor · origem=Code
-
-**C7 c10 — BLOQUEIA 1 corrigido na wt.** O I23 conta e amostra cada `PerguntaDisputa` uma vez, mesmo quando várias linhas da mesma pergunta satisfazem o filtro. A amostra agora mostra os PKs das perguntas. [auditar_invariantes_chamados.py:1125](/home/ronald/wt-codex-c7-tela-admin-encerra-144608/app/chamados/management/commands/auditar_invariantes_chamados.py:1125)
-
-| Item | Sítio | RED | Mutante | rc |
-|---|---|---|---|---|
-| Dois `SILENCIO` adiantados na mesma pergunta | [teste:192](/home/ronald/wt-codex-c7-tela-admin-encerra-144608/app/chamados/tests/test_f5_contrato_v2_itens_3_5.py:192) | Base retorna `2`, esperado `1` | Retorna `2` | Base `1`, cura `0`, mutante `1` | [nao verificado]
-| `SILENCIO` histórico adiantado e carimbo atual adiantado | [teste:199](/home/ronald/wt-codex-c7-tela-admin-encerra-144608/app/chamados/tests/test_f5_contrato_v2_itens_3_5.py:199) | Base retorna `2`, esperado `1` | Retorna `2` | Base `1`, cura `0`, mutante `1` | [nao verificado]
-| Dois RED da c9 | [teste:175](/home/ronald/wt-codex-c7-tela-admin-encerra-144608/app/chamados/tests/test_f5_contrato_v2_itens_3_5.py:175) | Ambos passam | Ambos passam | Cura `0` | [nao verificado]
-
-O mutante entrega `_atos_i23.order_by('pk')` ao contador, retirando a seleção por PK de pergunta. Os RCs são da simulação em memória, com dublês para as consultas. Suíte Django e certificação [nao verificado]. [auditar_invariantes_chamados.py:1136](/home/ronald/wt-codex-c7-tela-admin-encerra-144608/app/chamados/management/commands/auditar_invariantes_chamados.py:1136) [nao verificado]
-
-O delta fica na wt, conforme a vedação de `git commit` no brief. [nao verificado]
-
-**FILA**
-
-- Leituras de último ato e predicado de admin. [models.py:4868](/home/ronald/wt-codex-c7-tela-admin-encerra-144608/app/chamados/models.py:4868), [models.py:4896](/home/ronald/wt-codex-c7-tela-admin-encerra-144608/app/chamados/models.py:4896), [views_disputa_admin.py:38](/home/ronald/wt-codex-c7-tela-admin-encerra-144608/app/chamados/views_disputa_admin.py:38)
-- Efeito em folha do `ADMIN_DECIDIU` na competência 11 [nao verificado].
-
-_9648 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9649 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

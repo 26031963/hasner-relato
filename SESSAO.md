@@ -6,10 +6,18 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 02/12/2026 20:16:52.** Transcript: `5c288e5a-923e-4ab3-863f-88b91eb09243.jsonl` (13.0 MB). Acoes na janela: **424**.
+**Medido em 02/12/2026 20:23:50.** Transcript: `5c288e5a-923e-4ab3-863f-88b91eb09243.jsonl` (13.2 MB). Acoes na janela: **432**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 20:23:07 | Bash | Build and launch ensaio5, wait | `D=logs/TURNO-ABERTO-CLASSE; mkdir -p $D/ensaio5; python3 - <<'EOF' D='logs/TURNO-ABERTO-CLASSE' base=open(f'{D}/lote/dry_lote.py').read().split('\n'); base[0]='ETAPA = 4' r=open(f'{D}/apply_v3/r.md').read().split('\n') bloco='\n'.join(r[12:808]) import re for k,v in (('ENSAIO','True'),('SO_FOTO','False'),('ENSAIO_COMPLETO','True')): n=len(re.findall(rf'^{k} = (True\|False)$',bloco,re.M)); assert n ...` |
+| 20:22:53 | Bash | Read lock item and restructuring | `D=logs/TURNO-ABERTO-CLASSE/apply_v3; /bin/grep -n '^3\. \*\*Trava' $D/r.md \| cut -c1-8; /bin/grep '^3\. \*\*Trava' $D/r.md \| cut -c500-2000; /bin/grep -nE 'POR_CHAMADO\|statement_timeout\|lock_timeout\|por chamado' $D/r.md \| head \| cut -c1-200` |
+| 20:22:50 | Bash | Read item 3 remainder | `D=logs/TURNO-ABERTO-CLASSE/apply_v3; awk 'NR==7' $D/r.md \| cut -c560-2200` |
+| 20:22:49 | Bash | Read item 3 fully and tail | `D=logs/TURNO-ABERTO-CLASSE/apply_v3; sed -n '4p' $D/r.md \| cut -c600-2500; echo; sed -n '9,11p' $D/r.md \| cut -c1-900` |
+| 20:22:46 | Bash | Read apply_v3 head | `D=logs/TURNO-ABERTO-CLASSE/apply_v3; cat $D/r.rc; wc -l < $D/r.md; /bin/grep -n '```' $D/r.md; sed -n '1,14p' $D/r.md \| cut -c1-600` |
+| 20:21:17 | Bash | Wait for next rc | `M=$(mktemp); python3 bin/rc_sem_colher.py >/dev/null; r=$?; [ $r = 0 -o $r = 3 ] && timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -v '/evidencia/' \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -v /evidencia/; echo r=$r` |
+| 20:21:15 | Bash | Collect INVENTARIO red_C4 and fix marks | `L=$(ls logs/INVENTARIO-PELA-REGRA/red_C4/*.log\|head -1); /bin/grep -E '^(OK\|FAILED)($\| \()' $L \| tail -1; /bin/grep -E '^Ran ' $L \| tail -1; /bin/grep -E '^(FAIL\|ERROR):' $L \| head -8 \| cut -c1-160 python3 - <<EOF p='app/docs/RELATO.md'; L=open(p).read().split('\n') i=next(k for k,l in enumerate(L) if l.startswith('RC A COLHER NA RETOMADA')) t='$(date +%H:%M)' L[i:i]=[f'- {t} colhido CLAUD ...` |
+| 20:21:08 | Bash | List uncollected rcs | `python3 bin/rc_sem_colher.py 2>&1 \| tail -15 \| cut -c1-200` |
 | 20:16:05 | Bash | Collect CHROMIUM red5 and wait | `O=PISTA3-CHROMIUM-SAI; cat logs/$O/red5/r.rc; L=$(ls logs/$O/red5/*.log \| head -1); /bin/grep -E '^(OK\|FAILED)($\| \()' $L \| tail -1; /bin/grep -E '^Ran ' $L \| tail -1; python3 - <<EOF p='app/docs/RELATO.md'; L=open(p).read().split('\n') i=next(k for k,l in enumerate(L) if l.startswith('RC A COLHER NA RETOMADA')) import subprocess v=subprocess.run("grep -E '^(OK\|FAILED)(\$\| \\()' $L \| tail  ...` |
 | 20:13:39 | Bash | Record and wait | `O=FIM-DE-SEMANA-JA-OS-6-DO-RETRATO; sed -i "s\|^passo:.*\|passo: red5 FAILED 14f/19e; red5_base (6d43fe48f) OK 13396 -> os 33 sao da obra, nao da base\|; s\|^lanca:.*\|lanca: em voo r6/r.rc (construtor, triagem+cura dos 33) -- travada por: r6\|" logs/$O/PROXIMO.md python3 - <<EOF p='app/docs/RELATO.md'; L=open(p).read().split('\n') i=next(k for k,l in enumerate(L) if l.startswith('RC A COLHER NA R ...` |
 | 20:13:33 | Bash | Read OS6 red5_base result | `O=FIM-DE-SEMANA-JA-OS-6-DO-RETRATO; cat logs/$O/red5_base/r.rc; ls logs/$O/red5_base/; /bin/grep -E '^(OK\|FAILED)($\| \()' logs/$O/red5_base/*.log \| tail -1; /bin/grep -E '^Ran ' logs/$O/red5_base/*.log \| tail -1; cat logs/$O/PROXIMO.md` |
