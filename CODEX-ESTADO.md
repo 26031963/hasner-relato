@@ -1,7 +1,35 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 00:30** · publicado em **03/12/2026 00:31** (UTC-3)
+> Ultima resposta processada: **03/12/2026 00:38** · publicado em **03/12/2026 00:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 00:38 · sessao cfc320f8f92c · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
+
+1. **A rodada10-fatia (`6366cf8e0`) deslocou três ocorrências `B1`.** No main de base (`ba5074c67`), o censo confere com o registro congelado. As três expressões permanecem iguais no diff. [credito_parcial.py:116](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/ponto/services/credito_parcial.py:116) · [turnos.py:3033](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/ponto/turnos.py:3033) · [turnos.py:3056](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/ponto/turnos.py:3056)
+
+2. **ERRO-BOBO.** O selo ficou com três endereços antigos. Os contadores ficaram em 9 pareadores e 81 derivações de dia. Variação de turno por colaborador e dia em produção **[nao verificado]**. [test_medida_turno_do_par.py:111](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/core/tests/test_medida_turno_do_par.py:111) · [test_medida_turno_do_par.py:567](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/core/tests/test_medida_turno_do_par.py:567)
+
+3. **Cura exata.** No mesmo commit da fatia, substitua as três entradas existentes em `LINHAS_REGISTRADAS['derivacoes_de_dia']`. Conferi em memória que as três substituições satisfazem a igualdade do selo. [test_medida_turno_do_par.py:567](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/core/tests/test_medida_turno_do_par.py:567) [nao verificado]
+
+| Onde editar | Valor congelado | Linha de registro corrigida |
+|---|---:|---|
+| [test_medida_turno_do_par.py:325](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/core/tests/test_medida_turno_do_par.py:325) | `[77]` | `('ponto/services/credito_parcial.py::dia_do_periodo', 'B1'): [116],` |
+| [test_medida_turno_do_par.py:342](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/core/tests/test_medida_turno_do_par.py:342) | `[3044]` | `('ponto/turnos.py::_dia_das_batidas_puro', 'B1'): [3056],` |
+| [test_medida_turno_do_par.py:343](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/core/tests/test_medida_turno_do_par.py:343) | `[3021]` | `('ponto/turnos.py::dia_do_turno_da_batida', 'B1'): [3033],` |
+
+## 03/12 00:36 · sessao 8b55da5573a2 · RAMO2-HERANCA-VAO · construtor · origem=Code
+
+- **Execução direta** — `rc=1` em cada um dos quatro módulos por falta de Django. Suíte com Django [nao verificado]. [nao verificado]
+- **Em memória, com substitutos para Django e ORM** — catraca `rc=0` (36/36) e turno partido `rc=0` (13/13). [Catraca](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/core/tests/test_medida_turno_do_par.py:569) · [Turno partido](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_motor_partido_dia_do_turno.py:167)
+- **Em memória** — noturno V8 `rc=0` (2/2) e composição de fatias `rc=0` (11/11). [Noturno V8](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_noturno_v8_ft_no_dia_da_lavra.py:37) · [Composição](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_composicao_de_fatias_e_total.py:67)
+- **M1 do c20** — `rc=1` em memória por falha de asserção no segundo caso do noturno V8. [Asserção](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_noturno_v8_ft_no_dia_da_lavra.py:52)
+- **`git diff --stat`** — 2 arquivos, 24 inserções, 17 remoções. `git diff --check` deu `rc=0`. [Registro do censo](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/core/tests/test_medida_turno_do_par.py:251) · [Mapa semanal](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_motor_partido_dia_do_turno.py:183)
+
+Atualizei `LINHAS_REGISTRADAS` com os endereços emitidos pelo próprio censo. A igualdade exata deu `rc=1` com o registro anterior e também ao trocar em memória um endereço medido de `518` para `500`. [Catraca](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/core/tests/test_medida_turno_do_par.py:569)
+
+O teste semanal confere a cobertura das chaves nas duas apurações e monta o mapa esperado com os IDs semanais e as datas diárias correspondentes. A igualdade integral, os subtotais e os insumos passaram. A versão anterior deu `rc=1` na igualdade por comparar mapas com IDs distintos. Com o teste corrigido, avançar em um dia a data do último período semanal também deu `rc=1` na igualdade. [Comparação](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_motor_partido_dia_do_turno.py:183) · [Subtotais e insumos](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_motor_partido_dia_do_turno.py:192) [nao verificado]
+
+O M1 substituiu em memória `resultado.dia_da_jornada[id(p)]` por `p.entrada.date()` em `particionar_ft`. Com a data civil, a FT caiu na partição de feriado e a asserção que exige folga certa falhou. [Leitura do dia](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/calculador/regras.py:406) · [Asserção](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_noturno_v8_ft_no_dia_da_lavra.py:52)
 
 ## 03/12 00:30 · sessao aadfef948584 · RAMO2-HERANCA-VAO · leitura · origem=Code
 
@@ -362,39 +390,4 @@ Os hashes da coluna identificam as rodadas. A conferência por `git show` usou a
 **Adicionais procedentes** — **46 por rodada**, incluindo achados que o Opus registrou em fila e a repetição de c11o. `sonnet.md`, 8, 1–7 e 9–10, itens conferidos na tabela.  
 **Custo e tokens totais do Sonnet** — **US$ 11,6562367** · **150 / 95.770 / 2.365.415 / 12.365.767** (`in/out/cache_cre/cache_read`). `sonnet.md`, campos `custo_usd` e `usage` das 11 rodadas.
 
-## 02/12 22:45 · sessao 201fbd5d2b02 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · verificador · origem=Code
-
-APROVA
-
-1. **O contrato fecha na origem.** O S143 encaminha o corte a `PerguntaDisputa.carimbar`, que monta a `VALIDACAO` com o texto vigente no corte. Se uma validação posterior segue vigente ou uma devolução posterior a desfez, o ato histórico entra no lote e a coluna conserva o valor vigente. O mesmo `registrar` salva a projeção e insere o lote sob a trava, no mesmo `atomic`. O delta não introduz outro escritor da coluna no S143. `app/chamados/signals.py:119`, `app/chamados/services/disputa_emissao.py:2132`, `app/chamados/models.py:3513`, `app/chamados/models.py:3525`, `app/chamados/models.py:3534`, `app/chamados/models.py:3564`, `app/chamados/models.py:4920`.
-
-2. **`not corte or` preserva a recusa da r8.** Sem `agora`, a porta aplica a validação em memória e confere o par antes de gravar. Com corte, a escolha da coluna e a conferência do lote usam `coluna_pelo_ato` → `_reais_reduzidos` → `_reduzir`, ordenado por `(ato_em, ordem, pk)`. A guarda compara o valor que será persistido, inclusive `None`, e restaura a instância se o par divergir. O juiz continua sendo o C6. A costura chama o mesmo `salvar_costura` diretamente e repassa `**corte`. **`except` no diff: 0 adicionados, 0 removidos.** `app/chamados/models.py:3490`, `app/chamados/models.py:3534`, `app/chamados/models.py:3545`, `app/chamados/models.py:4669`, `app/chamados/models.py:4737`, `app/chamados/models.py:4745`, `app/chamados/services/fio.py:1151`, `delta.diff:1`.
-
-3. **O dublê do outbox executa a guarda real.** `funcao` compila o corpo de `models.py`, e o dublê o vincula como `classmethod`. No teste da saída após a varredura, confirmei uma chamada ao corpo real com lote vazio. O teste do S143 exercita a guarda com `VALIDACAO` no lote. `app/chamados/tests/e4_apoio.py:8`, `app/ponto/tests/test_os6_turno_aberto_saida.py:91`, `app/ponto/tests/test_os6_turno_aberto_saida.py:168`, `app/chamados/tests/test_e4c_f5_volta3_selos.py:120`.
-
-4. **Os REDs mordem as regressões pedidas.** Rodei 26 testes locais com sucesso. Em memória, `s143_coluna_diverge_do_vigente` morreu na igualdade entre coluna gravada e ato vigente, tanto com validação posterior quanto com devolução. Remover só a guarda do lote fez aceitar a coluna vazia diante de validação posterior vigente. Remover só `not corte or` fez aceitar o carimbo sem corte após devolução posterior. Esse último RED fica verde com a condição da r8, como esperado para um teste que preserva a recusa. No ensaio AST isolado, o selo marcou o mutante do S143 e `v_ato_sem_coluna`. O RED da costura rejeitou a volta do `partial`. `app/chamados/tests/test_os6_relogio_memoria.py:148`, `app/chamados/tests/test_os6_relogio_memoria.py:168`, `app/chamados/tests/test_os6_relogio_memoria.py:322`, `app/chamados/tests/test_e4c_f5_volta3_selos.py:96`, `app/chamados/tests/test_e1_v15_escritor_pelo_juiz.py:366`.
-
-5. **Quem escreve e quem lê.**
-   - **Escrita:** `carimbar` monta o ato e atribui o par de colunas quando a validação fica vigente. A validação administrativa faz isso em `_carimbar_validacao`. `linhas_da_projecao_sem_linha` monta o ato do legado a partir da coluna. O insert é de `registrar`. Devolução, nova resposta humana, reabertura e ressuscitação limpam a projeção pelas portas existentes. `app/chamados/models.py:3525`, `app/chamados/models.py:3536`, `app/chamados/models.py:4597`, `app/chamados/models.py:4926`, `app/chamados/services/validacao.py:171`, `app/chamados/services/validacao.py:310`, `app/chamados/services/validacao.py:388`, `app/chamados/services/disputa_emissao.py:1544`, `app/chamados/services/disputa_emissao.py:1718`, `app/chamados/models.py:1738`.
-   - **Leitura:** a composta alimenta C6, estado e cartão. A face SQL lê atos por horizonte, e a tarefa do dia lê a sequência até o corte. Esses leitores históricos passam a ver a validação no corte gravado pelo S143. Na leitura corrente, uma validação posterior segue com seu instante e autor, ou a devolução mantém a validação vazia. Os leitores diretos da coluna, como painel, placar e a guarda do par, conservam esse valor nos casos em que o S143 só acrescenta histórico. `app/chamados/models.py:4652`, `app/chamados/models.py:3381`, `app/chamados/models.py:3786`, `app/chamados/models.py:4749`, `app/chamados/juizes.py:1509`, `app/chamados/services/apresentacao_resposta.py:19`, `app/chamados/services/tarefa_do_dia.py:410`, `app/chamados/services/painel.py:270`, `app/chamados/services/verbos.py:264`.
-
-Os 13.425 testes da pista 3, as nove falhas da r8 e os efeitos em produção ficaram [nao verificado]. [nao verificado]
-
-## 02/12 22:42 · sessao fbcff0fa5c08 · TURNO-ABERTO-CLASSE · verificador · origem=Code
-
-VEREDITO: APROVA
-
-| Classe | Resposta | Caminho |
-|---|---|---|
-| A — desfecho e recibo por chamado | **NAO** | Se o commit deixa uma `INTENCAO` órfã, a reentrada lê o chamado em `REPEATABLE READ, READ ONLY`. A pós-imagem gera `COMMITADO_RECONCILIADO` e veta o lote. A pré-imagem permite seguir para a revalidação da foto. Qualquer outro resultado mantém o chamado incerto e veta o lote. Se o commit só ficar visível depois da reconciliação, a releitura sob trava exige que o chamado ainda esteja vivo antes de `aplicar`. `ta_apply_v8.py:173–186`, `ta_apply_v8.py:302–310`, `ta_apply_v8.py:470–474`, `ta_apply_v8.py:594–596`, `ta_apply_v8.py:1057–1076`. | [nao verificado]
-| B — falha pós-commit sem `LOTE_PARADO` ou com rc 0 | **NAO** | O retorno de `DB.commit()` confirma o ato, e o `pos_check` relê o banco e compara o estado atual com o esperado. Uma exceção pós-commit aciona a tentativa de registrar `LOTE_PARADO` com `concluiu=false`. Se a tentativa de registro também falhar, a exceção original segue para fora. `SystemExit` com código de sucesso vira rc 1. `ta_apply_v8.py:1043–1048`, `ta_apply_v8.py:788–820`, `ta_apply_v8.py:230–267`, `ta_apply_v8.py:326–343`, `ta_apply_v8.py:71–79`. | [nao verificado]
-| C — `concluiu=true` com pendente | **NAO** | Em `APPLY` e `SOMBRA_REAL`, o plano precisa cobrir todo `FECHAM`. Um `55P03` antes do commit entra em `adiados`. Mesmo no último chamado, passar no `pos_check` final deixa o lote incompleto e leva a `SystemExit(1)` antes de `LOTE_OK`. Em `SO_FOTO`, `concluiu=true` indica que a foto foi gerada. `ta_apply_v8.py:669–679`, `ta_apply_v8.py:1085–1089`, `ta_apply_v8.py:1147–1149`, `ta_apply_v8.py:209–219`, `ta_apply_v8.py:297–312`, `ta_apply_v8.py:317–325`. | [nao verificado]
-
-### Bordas que falham fechado — nao bloqueia
-
-- **Escrita parcial, `fsync` ou interrupção na gravação do recibo.** Uma linha inválida interrompe a reentrada. Uma `INTENCAO` íntegra e órfã passa pela leitura do banco antes de qualquer ato novo. Um marcador `INDETERMINADO` mantém o veto. `ta_apply_v8.py:104–118`, `ta_apply_v8.py:126–154`, `ta_apply_v8.py:302–310`, `ta_apply_v8.py:1091–1107`.
-- **Falha na saída ou no fechamento do JSONL.** `LOTE_PARADO` pode faltar se a própria testemunha estiver indisponível. A exceção segue para fora. Se `LOTE_OK` já tiver sido gravado quando o fechamento falha, o lote já passou pelo crivo de completude e o script tenta registrar a parada. `ta_apply_v8.py:247–267`, `ta_apply_v8.py:317–343`, `ta_apply_v8.py:412–416`. [nao verificado]
-
-**Escopo.** O SHA-256 do anexo colado confere. O veredito cobre os 21 chamados de `FECHAM`, em um `LOTE` de 25 com quatro `FORA`. Há zero `except` genérico. `ta_apply_v8.py:1–1154`, `ta_apply_v8.py:367–384`, `ta_apply_v8.py:340`, `ta_apply_v8.py:415`, `ta_apply_v8.py:627`, `ta_apply_v8.py:884`, `ta_apply_v8.py:1085`. A equivalência de regra, universo, `MODO` e formato com o v7, a correspondência com os 158 citados no aval e a execução em produção ficam [nao verificado].
-
-_9689 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9691 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

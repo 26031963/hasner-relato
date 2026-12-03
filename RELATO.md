@@ -1,3 +1,7 @@
+PAREI: E4C-F5-82-FALTA PISTA3-NA-ESTEIRA INVENTARIO-PELA-REGRA | espera OS6 (E4C atras da OS6 pelo FREIO-SO-CONSTRUCAO-0303-0005); PISTA3 e INVENTARIO fora dos 6 itens da ORDEM-VIVA-0212-2340, com pista e sombra TOMADAS (00:36)
+
+B3 ARMADO FABLE-NA-MAO-UNICA (00:33): PERGUNTA DE DESENHO -- o opus final REPROVOU d3fded5e5 (CLASSE DESENHO, logs/FABLE-NA-MAO-UNICA/final/laudo.md): a regra 'BLOQUEIA de qualquer um vale' do aval FABLE-NA-MAO-UNICA-0212-2345 fica so na conduta; _reprovacoes_finais (bin/disjuntor.py:951) ignora o papel verificador-fable e aprovacao_do_guardado (:2050-2060) passa com um APROVA-DIFF so do opus. Pergunta: (a) B3/B3-MERGE passam a ler o laudo do fable (2 APROVA-DIFF em mao unica), ou (b) a conduta basta? Itens menores (texto do .md:19 e frontmatter sem model em :2932) se curam junto. Rearme e so dele; a fila segue (OS6, C7, RAMO2, ABONO).
+
 TRIAGEM B3-ARMADAS-TRIAGEM-0303-0010 (00:16; classificacao do Codex leitura, logs/B3-ARMADAS-TRIAGEM/r.md; o B3 SEGUE ARMADO nas 3, rearme e so dele)
 | obra | classe (Codex) | motivo do laudo | cura proposta |
 |---|---|---|---|
@@ -17650,3 +17654,11 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 00:25 colhido CUSTO-DE-COORDENACAO deploy_ba5074c/ensaio.rc (00:20) rc=refazer:0 bloco:0 conferir:1 -- ensaio diverge=0 erros=0, mas o carimbo saiu com dia=20261202 (a corrida virou a meia-noite) e o --conferir exige HOJE: NAO e verde para o portao do deploy. OS6 (item 1) relanca o ensaio: logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/ensaio_0303/ (00:24, pid 1156320), sem --sem-sombra (COMPLEMENTO-0212-2350). travada por: ensaio_0303
 - 00:25 colhido C7-TELA-ADMIN-ENCERRA inteira10/r.rc (00:23) rc=1 -- 18685 testes, 2 FAIL em core.tests.test_selo_diagrama_do_codigo (mmd commitado x codigo, na copia wt-c7-pouso10-000141). DESPACHO C7-TELA-ADMIN-ENCERRA triagem10: leitura da divergencia do mmd + classe + comando de regerar na copia -> Codex leitura (logs/C7-TELA-ADMIN-ENCERRA/triagem10/). travada por: triagem10
 - 00:26 colhido RAMO2-HERANCA-VAO inteira20/r.rc (00:24) rc=1 -- FAILED failures=2 (CatracaTurnoDoParTest linhas congeladas; CoberturaDoPartidoTest semanal preserva rubricas); DESPACHO RAMO2-HERANCA-VAO triagem20: leitura -> Codex (logs/RAMO2-HERANCA-VAO/triagem20)
+- 00:33 colhido C7-TELA-ADMIN-ENCERRA triagem10/r.rc (00:29) rc=0 -- ERRO-BOBO: MAPA.md:236 diz 171 portas, codigo gera 172 (merge juntou reabertura do main + encerrar_disputa_admin da C7); cura = regerar docs na copia wt-c7-pouso10-000141. travada por: regerar docs
+- 00:33 colhido RAMO2-HERANCA-VAO triagem20/r.rc (00:30) rc=0 -- ERRO-BOBO de teste (LINHAS_REGISTRADAS deslocadas; dia_da_jornada na igualdade integral); DESPACHO RAMO2-HERANCA-VAO c20c -> Codex construtor (logs/RAMO2-HERANCA-VAO/c20c). travada por: c20c
+- 00:33 colhido FABLE-NA-MAO-UNICA final/laudo.rc (00:33) rc=1 -- opus final REPROVOU, CLASSE DESENHO (ver topo); merge nao feito, B3 armado.
+- 00:34 DESPACHO C7-TELA-ADMIN-ENCERRA inteira11: MAPA.md regerado na copia (171->172 portas, container de teste montado nela), suite pre-opus (logs/C7-TELA-ADMIN-ENCERRA/inteira11). travada por: inteira11
+- 00:36 superado B3-ARMADAS-TRIAGEM r.rc (00:15) -- triagem entregue no topo; rearme e do Ronald
+- 00:36 colhido ABONO-X-SAIDA-ANTECIPADA inteira10/r.rc (00:35) -- rc=1, 1 FAIL (CATRACA test_medida_turno_do_par); DESPACHO ABONO triagem10 -> Codex leitura (logs/ABONO-X-SAIDA-ANTECIPADA/triagem10)
+- 00:37 colhido RAMO2-HERANCA-VAO c20c/r.rc (00:36) -- rc=0, 2 selos re-alinhados (4711b77fc na wt); DESPACHO inteira21 na fila da pista (atras da C7 inteira11)
+- 00:38 colhido ABONO-X-SAIDA-ANTECIPADA triagem10/r.rc (00:38) -- rc=0, ERRO-BOBO: 3 enderecos B1 deslocados na catraca; DESPACHO rodada11-catraca -> Codex construtor (base 6366cf8e0)
