@@ -1,7 +1,67 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 06:39** · publicado em **03/12/2026 06:39** (UTC-3)
+> Ultima resposta processada: **03/12/2026 06:48** · publicado em **03/12/2026 06:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 06:48 · sessao 1c26e5176c4f · C7-TELA-ADMIN-ENCERRA · construtor · origem=Code
+
+RESUMO: c11 recomposta na cópia sobre `dc4b9867d`, sem commit | proximo: Code executar o recorte e certificar os REDs | onde: app/chamados/models.py:2095 e app/chamados/juizes.py:1617
+
+**Resolução das sete marcas**
+
+- `juizes.py:1617` e `:1629` — `fio_vivo` aceita `agora=None` e `**corte`. Encaminha o instante quando recebido e preserva os demais argumentos do C6.
+- `models.py:2049` e `:2084` — `sem_veredito_entre` conserva a projeção temporal da OS6. `pode_fechar` passa o mesmo corte à lista de respostas sem veredito e ao C6. `fechar` aceita `perguntas=` e `agora=` (`models.py:2095`).
+- `models.py:2210` e `:2228` — a guarda calcula o instante efetivo sob a trava no modo por pergunta, filtra as respostas pendentes pela seleção e usa o mesmo corte para escolher as vivas.
+- `models.py:2304` e `:2315` — o carimbo, a releitura final e o signal recebem o instante efetivo. O mesmo `save` grava a seleção e mantém em `fechada_em` o relógio do ato, preservando a ordem dos fechamentos (`models.py:2330`).
+
+A migration `0059` está idêntica à da c10. O `MAPA.md` passou de 171 para 172 portas de escrita ao somar a rota da C7 à contagem do main (`chamados/migrations/0059_disputa_selecao_do_fechamento.py:9`, `docs/MAPA.md:236`, `chamados/urls.py:24`).
+
+**Verificação local e RED**
+
+- Três testes estáticos passaram. Trocar `except RecusaDaPorta` por `except ValueError` derrubou o teste da view. Remover o descarte do prefetch derrubou o teste Q4(b). O teste estático da guarda da OS6 passou com `**corte` (`chamados/tests/test_c7_tela_admin_encerra.py:786`, `chamados/tests/test_f5_v4_guarda_sob_trava.py:351`, `chamados/tests/test_contract_dedup_status.py:135`).
+- Quatro cenários em memória, com dublês de ORM, passaram. Os mutantes falharam ao reler o relógio com `agora` já injetado, omitir o corte da guarda inicial, omiti-lo da releitura final, entregar ao signal o instante anterior à compensação ou gravar o instante compensado em `fechada_em` (`chamados/models.py:2093`, `:2215`, `:2278`, `:2330`, `:2338`).
+- O recorte Django e os REDs de integração seguem **[não verificado]**. `suite.sh --dir --only` usa rede e pode recorrer ao Docker. As regras da volta também vedam o commit, por isso a entrega ficou na cópia (`bin/suite.sh:320`, `:436`, `:564`, instruções da volta).
+
+LEI-AKITA: origem=app/chamados/models.py, testemunha=juizes de chamados, RED=chamados.tests.test_c7_tela_admin_encerra, quem-mais-le=leitores de fio_vivo/pode_fechar/fechar/respostas_sem_veredito, juizes novos=0, padrao=Single Source of Truth
+
+## 03/12 06:47 · sessao d2cf69bd6c8e · E4C-F5-82-FALTA · leitura · origem=Code
+
+RESUMO: C2 (b), teste preso a um recorte de 2.200 caracteres. Smoke (b), `Chromium encerrou (0)` | proximo: testar o contrato da janela pelo GET | onde: `app/chamados/tests/test_c2_endpoints_janela.py:58`, `app/core/tests/smoke_feriado_chromium.js:41`
+
+1. **C2 — (b), fragilidade do teste.** A asserção exige o literal `chamados_visiveis_colab` nos primeiros 2.200 caracteres a partir de `def api_chamados_v2`. A segunda asserção proíbe `[:30]` no mesmo trecho. A primeira falha porque o recorte acaba em `chamados_visiveis_c`, quatro caracteres antes do fim do nome. O GET ainda importa e chama o juiz da janela. (`app/chamados/tests/test_c2_endpoints_janela.py:58–66`, `app/api/views.py:965`, `app/api/views.py:1006–1007`)
+
+   Na cópia, o import de `chave_ordem_pergunta` fica antes do juiz da janela e serve para ordenar as perguntas por chamado. A remoção **em memória** só dessa linha já faz o literal caber no recorte. O delta exato da c14 contra o merge-base com `dc4b9867d` fica **[nao verificado]**. A cópia foi extraída por `git archive` e `git merge-base` retornou `not a git repository`. (`app/api/views.py:998–1007`, `app/api/views.py:1037–1038`, `bin/codex_pergunta.sh:775–781`)
+
+2. **Smoke — (b), Chromium, mesma assinatura registrada na tri12.** A linha da saída é `Error: Chromium encerrou (0)` (`/app/core/tests/smoke_feriado_chromium.js:41:49`). O Node retornou `1` em `_mede`, antes de o teste conferir a exceção simulada. A assinatura deste anexo é a de encerramento. A causa do encerramento fica **[nao verificado]**. (`app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:619–620`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:764–767`, `app/docs/RELATO.md:155`, `app/docs/RELATO.md:162`)
+
+3. **Nenhum (a) identificado nestas duas falhas.** Para o C2, a próxima volta pode conferir pelo GET se a lista segue o juiz da janela e devolve mais de 30 chamados elegíveis. (`app/chamados/tests/test_c2_endpoints_janela.py:58–66`, `app/api/views.py:1002–1007`, `app/api/urls.py:73`)
+
+## 03/12 06:47 · sessao a5fbc3ba70d7 · TURNO-ABERTO-CLASSE · leitura · origem=Code
+
+RESUMO: `hash_09_10_antes` barrou a sombra por divergência só em 10/2026 da empresa 2, com zero commits (`sombra.out:4–12`) | proximo: refazer a medida de referência da etapa `ANTES` e validar o recibo antes de repetir o ensaio | onde: `conferir_base` → `exigir` (`sombra.out:39–42`) [nao verificado]
+
+1. **O que compara.** O anexo mostra que `conferir_base` exige que os SHA-256 de fechamento medidos na fase `ANTES`, por empresa e competência, coincidam com os esperados do recibo (`igual_recibo`). O medido vem do banco `sombra`, no schema `juliani`, onde `--rodar` executa o script. O RELATO identifica a guarda original como hash de `FechamentoMensal` de 09/10. O v8 está referenciado em `logs/`, fora desta cópia por `git archive`. A chave ou constante que fornece o esperado, o arquivo de origem do recibo e os campos exatos que entram no hash ficam [nao verificado]. `sombra.out:4–10,39–42`, `bin/sombra.sh:483–492`, `app/docs/RELATO.md:82,211`, `.gitignore:53`, `bin/codex_pergunta.sh:775–781`
+
+2. **Por que parou.** A empresa 2 em **10/2026** deu `igual_recibo: false`, com **533 linhas** e SHA-256 `6746a6a25edd…`. Setembro bateu nas três empresas, e outubro bateu nas empresas 3 e 4. Isso estabelece uma diferença entre a sombra e o recibo naquele recorte. A base e a hora do carimbo esperado, o que mudou no conteúdo e se houve alteração em **prod** desde o carimbo ficam [nao verificado]. O `--refazer` restaura os backups selecionados e aplica máscaras. Uma delas alcança `FechamentoMensal.observacao`. Se esse campo entrou no hash ou explica a divergência fica [nao verificado]. `sombra.out:4–9`, `bin/sombra.sh:248–273`, `bin/sombra_regras_pessoais.py:110`, `bin/sombra_mascara_pessoal.py:44–65`
+
+3. **Como avançar.** Sim. A guarda interrompeu o lote diante de uma base que divergiu da referência, com zero commits e 21 pendentes. A etapa a refazer é a **medição `ANTES` de 09/10**, com a mesma rotina de hash do v8 e na base que vai receber a execução. Para o ensaio, a nova referência deve vir da sombra já restaurada e mascarada. Para o apply em prod, a referência precisa ser validada em prod em leitura, pela etapa de hash antes/depois da **DINHEIRO 1(b)**. A cópia fornece o envelope `bin/sonda_leitura.sh [--sombra] <arquivo.py>`. O comando específico da obra que gera o recibo esperado, inclusive se `SO_FOTO` faz isso, fica [nao verificado]. O carimbo de `--refazer` registra o estado da sombra, e o SHA divergente do anexo serve para diagnosticar a recusa. `sombra.out:5,10–12`, `bin/sombra.sh:301–305`, `bin/sonda_leitura.sh:4–5`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:20–23`
+
+## 03/12 06:40 · sessao 546c16309ab3 · RAMO2-HERANCA-VAO · construtor · origem=Code
+
+RESUMO: NAO SEPARA -- o filtro literal do main retira o par de 300 min que o RED exige manter em 20/11 (`b81fa076e:app/ponto/services/fechamento.py:170`, `ponto/tests/test_ramo2_heranca_vao.py:730`) | proximo: Ronald decidir qual regra prevalece nesse caso | onde: `ponto/services/fechamento.py:390`
+
+No caso do RED, o primeiro par vai de 20/11 às 22h a 21/11 às 02h. O segundo vai de 06h a 11h, após um vão de 4h. O juízo do vínculo anterior atribui o segundo par a 21/11, enquanto o juízo do vínculo seguinte o atribui a 20/11. Sem acordo entre os dois, a herança mantém o segundo par em 20/11. O filtro do main consulta o vínculo da fatia e retira as duas batidas do segundo par antes de o motor aplicar a herança. [Caso do RED](ponto/tests/test_ramo2_heranca_vao.py#L708) · [Consulta aos dois vínculos](ponto/services/fechamento.py#L365) · [Regra de herança](ponto/motor_calculo_v2.py#L2595)
+
+Ensaiei o encaixe em memória, com substitutos para as dependências de Django e sem acesso ao banco. O RED existente passou no HEAD e falhou na asserção de 20/11 com a chamada restaurada: esperava **240 + 300 min** e recebeu **240 min**. A retirada da chamada é o mutante que devolve os 300 min nesse ensaio. A cópia ficou sem alterações. [Asserção](ponto/tests/test_ramo2_heranca_vao.py#L730) · [Entrada do motor](ponto/services/fechamento.py#L390)
+
+- **VOLTA-(c), ensaiado em memória.** Corpo literal do main (`b81fa076e:app/ponto/services/fechamento.py:155`), cortes por competência (`:225`) e chamada depois de montar `batidas_fatia`, antes de `calcular_mes` (`:340`). A chamada é o ponto em que o RED perde o par.
+- **FICA-HERANCA.** A coleta dos dois juízos e a entrega de `_turnos_na_virada` ao motor preservam a regra testada. Manter o par com o filtro ativo exigiria contrariar a decisão de retirada do main nesse caso. [Coleta dos juízos](ponto/services/fechamento.py#L345) · [Entrega ao motor](ponto/services/fechamento.py#L393)
+
+Suite do Code [nao verificado]. O comando com `--dir` usa a pista remota. [bin/suite.sh:321](../bin/suite.sh#L321)
+
+```bash
+bin/suite.sh --dir /home/ronald/wt-codex-ramo2-heranca-vao-000938 --only "ponto.tests.test_fechamento_escritor_guardas ponto.tests.test_composicao_de_fatias_e_total ponto.tests.test_janela_fechamento_corte ponto.tests.test_dupla_contagem_dia20 ponto.tests.test_ramo2_heranca_vao ponto.tests.test_feriado_um_juiz ponto.tests.test_feriado_um_juiz_porta ponto.tests.test_feriado_l097_c11 ponto.tests.test_dia_da_jornada_e_legivel ponto.tests.test_espelho_tela_le_o_juiz_do_dia ponto.tests.test_motor_partido_dia_do_turno ponto.tests.test_noturno_v8_ft_no_dia_da_lavra ponto.tests.test_o116_lavratura_le_o_dia_do_motor core.tests.test_medida_turno_do_par relatorios.tests.test_falta_um_significado relatorios.tests.test_pdf_nao_calcula relatorios.tests.test_ramo2_c15_pdf"
+```
 
 ## 03/12 06:39 · sessao f2b24ca6830c · SITUACAO-LEITOR-CRU · leitura · origem=Code
 
@@ -524,119 +584,4 @@ O commit ficou pendente pela restrição de escrita em `.git` declarada no ambie
 LEI-AKITA: origem=app/chamados/tests/test_desligados_retidos_por_furo_espelho.py (teste dependia de bin/ do host), testemunha=esta_desligado, RED=o proprio teste no red1 refeito, quem-mais-le=bin/tests/test_fio_estado.sh (cobre o fio_estado real), juizes novos=0, padrao=Architectural Invariants + Fitness Functions [nao verificado]
 ```
 
-## 03/12 05:12 · sessao 0bd36c9d1f10 · SITUACAO-LEITOR-CRU · construtor · origem=Code
-
-C1 aplicada na cópia de trabalho. O fio, o refresh e a batida nos dois kernels usam o juiz existente `esta_desligado`. O refresh do não ativo segue em 401. A batida conserva os códigos de férias e situação inválida, além da passagem do afastado com aviso e cobrança à supervisão. [r.md:5](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/r.md:5) [nao verificado]
-
-Na execução isolada, a base falhou nas cinco asserções esperadas, os três testes passaram com a cura e cada mutante falhou no ponto alterado. Os seis testes AST do L-030 também passaram. [r.md:21](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/r.md:21) [nao verificado]
-
-- **Mutante do fio** — substitui o juiz por `colaborador.situacao != 'ativo'`. Com o juiz forçado a `False`, `desligada` volta a sair como `True`. [resumo.py:62](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/inteligencia/resumo.py:62)
-- **Dois mutantes do refresh** — substituem, um kernel por vez, o juiz por `colab.situacao == 'desligado'` na escolha do `detail`. Com o juiz forçado a `True`, o 401 traz `colaborador inativo`. [views.py:119](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/api/views.py:119) [views_core.py:175](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/api/views_core.py:175)
-- **Dois mutantes da batida** — fazem a mesma substituição na guarda de desligamento, um kernel por vez. Com o juiz forçado a `True`, o 403 cai em `colab_ferias`. [views.py:403](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/api/views.py:403) [views_core.py:389](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/api/views_core.py:389)
-
-A suíte Django e a prova de zero gravação no PostgreSQL ficam [nao verificado]. A entrega segue sem commit, conforme a proibição do cabeçalho, com a mensagem pronta no relatório. [r.md:23](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/r.md:23) [Mensagem do commit](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/r.md:30) [nao verificado]
-
-## 03/12 05:04 · sessao c9b6b9af13f5 · SITUACAO-LEITOR-CRU · censo · origem=Code
-
-RESUMO: achado 3 | proximo: c1 construtor | onde: app/inteligencia/resumo.py:61
-
-## CENSO
-
-leitores:
-
-- Fio: `fio_colaborador` chama `resumo_colaborador` e repassa o dicionário como `resumo` ao template. `app/chamados/views.py:695`, `app/chamados/views.py:712`
-- Fio: o template lê `resumo.desligada` para exibir o banner “Colaboradora desligada.” e, quando preenchido, o motivo cadastrado. É a única leitura direta da chave encontrada na cópia. `app/templates/chamados/fio_colaborador.html:70`, `app/templates/chamados/fio_colaborador.html:72`
-- Refresh: `test_refresh_colab_inativo_bloqueado` grava `situacao='inativo'`, exige 401 e procura `desligado` no `detail`. O teste da empresa inativa procura `empresa` no `detail`. `app/api/tests/test_api_login.py:238`, `app/api/tests/test_api_login.py:244`, `app/api/tests/test_api_login.py:253`
-- Refresh: o contrato de troca de senha no core fixa o 401 com `detail` igual a `senha alterada; entre de novo`. O selo R15 exige `confere` e `CLAIM` nos dois kernels. `app/core/tests/test_contrato_trocar_senha.py:121`, `app/core/tests/test_contrato_trocar_senha.py:124`, `app/api/tests/test_r15_token_por_credencial.py:162`
-- PWA/JS: a fila offline chama `/api/ponto/bater/`, trata sucesso e 400 e deixa o 403 pendente sem ler seu `codigo`. A tela V2 mostra `erro` no toast, sem ler `codigo`. A busca no JS da cópia não encontrou chamada ao refresh. O service worker só intercepta GET. `app/static/pwa.js:153`, `app/static/pwa.js:158`, `app/static/pwa.js:166`, `app/templates/ponto/bater_ponto_v2.html:360`, `app/templates/ponto/bater_ponto_v2.html:367`, `app/static/sw.js:36`
-- Batida: o teste L-030 exige, nos dois kernels, 403 com `colab_desligado`, `colab_ferias` ou `colab_situacao_invalida`, conforme o caso, sem chamar a porta nem gravar batida. Também confirma que ativo e afastado gravam. `app/api/tests/test_l030_batida_pela_porta.py:59`, `app/api/tests/test_l030_batida_pela_porta.py:65`, `app/api/tests/test_l030_batida_pela_porta.py:74`
-- Batida: a bateria BO-0611-05 lê `codigo` nos dois kernels e exige zero batidas nos casos barrados, incluindo férias F1s/F2s e desligamento D1/D2/D3. `app/ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:571`, `app/ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:742`, `app/ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:751`, `app/ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:764`, `app/ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:771`, `app/ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:779`
-- Batida: o selo de afastamento exige `colab_ferias` mesmo com afastamento cobrindo o dia e exige 200 sem código de bloqueio para afastado. O teste da API também exige o campo `aviso` e a pauta à supervisão. `app/ponto/tests/test_afastado_na_batida.py:110`, `app/ponto/tests/test_afastado_na_batida.py:118`, `app/api/tests/test_api_bater_ponto.py:75`
-- Batida: dois selos fixam a forma atual. O selo AST exige uma guarda com a expressão exata `colab.situacao not in ('ativo', 'afastado')` e os três códigos no mesmo bloco. O outro exige literalmente a entrada `'desligado': (...)` do dicionário, com mensagem e código, nos dois kernels. `app/api/tests/test_l030_selo_porta.py:21`, `app/api/tests/test_l030_selo_porta.py:136`, `app/api/tests/test_l030_selo_porta.py:165`, `app/ponto/tests/test_afastado_nunca_bloqueia.py:24`, `app/ponto/tests/test_afastado_nunca_bloqueia.py:36`
-- Outros clientes: há registro de chamadas do app ao refresh, e o código identifica o Android como cliente da mesma rota de batida. A dependência do `detail` ou dos códigos em clientes nativos ou externos está [nao verificado]. `app/docs/RELATO-ARQUIVO.md:14307`, `app/static/pwa.js:141`, `app/docs/[nome]-IOS-PASSO6.md:316`
-
-escritores:
-
-- Fio: `resumo_colaborador` escreve `desligada` com `colaborador.situacao != 'ativo'` e copia `motivo_desligamento` para o contexto. `app/inteligencia/resumo.py:61`, `app/inteligencia/resumo.py:62`
-- Refresh: `HasnerTokenRefreshView.post` escreve o 401 com `detail='colaborador desligado'` para todo colaborador não ativo que chega à guarda, em UI e core. `app/api/views.py:115`, `app/api/views.py:118`, `app/api/views_core.py:171`, `app/api/views_core.py:174`
-- Batida: `api_bater_ponto` usa a situação crua para escolher `colab_desligado`, `colab_ferias` ou `colab_situacao_invalida` e escreve 403 com `erro` e `codigo`. Afastamento segue para a cobrança à supervisão e o retorno da batida leva `aviso`. `app/api/views.py:403`, `app/api/views.py:411`, `app/api/views.py:412`, `app/api/views.py:823`, `app/api/views_core.py:389`, `app/api/views_core.py:397`, `app/api/views_core.py:398`, `app/api/views_core.py:817`
-- Estado de origem: `executar_desligamento` grava `situacao='desligado'`. `esta_desligado` lê esse estado gravado. `app/colaboradores/services/desligamento.py:32`, `app/colaboradores/services/desligamento.py:129`, `app/colaboradores/services/desligamento.py:133`
-
-decisoes:
-
-- Recorte c1 = seção 2(b): fio, motivo do 401 de refresh e ramo de desligamento da batida nos dois kernels. Dinheiro, elegibilidade de `ativo` e lista operacional equivalente ficam fora do recorte informado. `CLAUDE.md:14`, `CLAUDE.md:24`, `app/docs/BACKLOG.md:739`, `app/inteligencia/resumo.py:61`, `app/api/views.py:116`, `app/api/views.py:403`, `app/api/views_core.py:172`, `app/api/views_core.py:389`
-- Motivo desligado só pelo juiz `esta_desligado`: o banner, o motivo do refresh e a escolha de `colab_desligado` seguem seu veredito. `app/colaboradores/services/desligamento.py:23`, `app/core/juizes.py:283`
-- Recusa do não ativo preservada: o refresh continua devolvendo 401 ao não ativo mesmo quando o juiz responde `False`. Atualizar o selo que hoje exige `desligado` para `inativo`. `app/api/views.py:116`, `app/api/views_core.py:172`, `app/api/tests/test_api_login.py:243`, `app/api/tests/test_api_login.py:244`
-- Ramos férias, inválido e afastado preservados: manter `colab_ferias`, `colab_situacao_invalida`, a passagem do afastado, seu aviso e a cobrança à supervisão. Atualizar os selos que fixam a estrutura atual e manter as provas de código, status e ausência de gravação. `app/api/tests/test_l030_selo_porta.py:165`, `app/ponto/tests/test_afastado_nunca_bloqueia.py:36`, `app/api/tests/test_l030_batida_pela_porta.py:74`, `app/ponto/tests/test_afastado_na_batida.py:116`, `app/api/tests/test_api_bater_ponto.py:75`
-- Zero juiz novo. Reusar o registro existente. `app/core/juizes.py:283`
-- RED primeiro com `esta_desligado` forçado por patch. Com `situacao='ferias'` fixa, alternar o veredito e exigir que o banner acompanhe o juiz, que o refresh mantenha 401 e alterne o motivo, e que a batida mantenha 403 e alterne entre `colab_ferias` e `colab_desligado`. Cobrir os dois kernels nas provas da API. `CLAUDE.md:22`, `app/escala/tests/test_esemvivab_desligado_nunca_bateu.py:137`, `app/inteligencia/resumo.py:61`, `app/api/views.py:118`, `app/api/views_core.py:174`, `app/api/tests/test_l030_batida_pela_porta.py:68`
-
-Perguntas de lei: 0
-
-## NOTAS
-
-O consumidor confirmado do texto `desligado` no `detail` do refresh é `app/api/tests/test_api_login.py:244`. Na batida, a chave crua coincide com o juiz real para `situacao='desligado'`. O patch é a prova de quem escolhe o ramo. `app/api/views.py:405`, `app/api/views_core.py:391`, `app/colaboradores/services/desligamento.py:32`
-
-Censo estático pela cópia. Dossiê ausente e hash sem metadados Git para conferência [nao verificado].
-
-## 03/12 05:04 · sessao 56af70e03339 · DESLIGADOS-RETIDOS-UNIVERSO · construtor · origem=Code
-
-A cura B está na cópia de trabalho. O produtor, o vigia e o carimbo agora publicam `desligados_retidos_por_furo_espelho`. A conta foi preservada, com zero juízes novos. O `git grep` por palavra inteira encontrou zero ocorrências do nome antigo fora de docs. [r.md](/home/ronald/wt-codex-desligados-retidos-universo-044647/app/docs/DESLIGADOS-RETIDOS-UNIVERSO/c1/r.md:3)
-
-O RED falhou na base pela ausência da chave em `censo`. Com a cura, o mesmo desligado produziu **0** em `fora/sem_codigo_dominio` e **1** em `fora/furo_espelho` no VFM e no carimbo. O ESTADO exibiu a divergência de 1 contra o esperado 0. [Teste RED](/home/ronald/wt-codex-desligados-retidos-universo-044647/app/chamados/tests/test_desligados_retidos_por_furo_espelho.py:94) [nao verificado]
-
-Os três mutantes falharam nas asserções esperadas. Restaurar o nome genérico em todo o fluxo derrubou a presença da chave no carimbo. Restaurá-lo só no VFM derrubou a asserção do log. Fixar a soma em zero derrubou o cenário que exigia 1. [Evidência dos mutantes](/home/ronald/wt-codex-desligados-retidos-universo-044647/app/docs/DESLIGADOS-RETIDOS-UNIVERSO/c1/r.md:9)
-
-Passaram 20 testes sem banco e 9 casos C5 com dublês adicionais. Os 14 arquivos Python compilaram em memória. A suíte Django e a certificação pelo Code e pelo opus seguem [nao verificado]. A proibição de `git commit` do brief foi respeitada, e a mensagem solicitada está no relatório. [Verificação local](/home/ronald/wt-codex-desligados-retidos-universo-044647/app/docs/DESLIGADOS-RETIDOS-UNIVERSO/c1/r.md:15) [nao verificado]
-
-## 03/12 04:52 · sessao b696e39a15b0 · DESLIGADOS-RETIDOS-UNIVERSO · censo · origem=Code
-
-RESUMO: achado 9 | proximo: c1 construtor | onde: bin/gerar_estado.py:261
-
-## CENSO
-
-leitores:
-
-- app/chamados/services/vigia_fio.py:580 — `censo_alcance` lê a lista `desligados_retidos` e soma seu tamanho por empresa e competência. A chamada à fonte está em app/chamados/services/vigia_fio.py:577.
-- app/chamados/management/commands/vigiar_fio_morto.py:251 — lê o total de `alc` para a linha `VFM`. A mesma chave é lida para preencher `censo` no JSON em app/chamados/management/commands/vigiar_fio_morto.py:296.
-- bin/fio_estado.py:125 — compara `censo` com `esperado` pelas chaves do próprio carimbo. O leitor começa em bin/fio_estado.py:121, exibe o nome da chave divergente em bin/fio_estado.py:191 e devolve o resultado pela CLI JSON em bin/fio_estado.py:215.
-- bin/gerar_estado.py:261 — chama `ler` e `linha` de `fio_estado` para publicar a seção de fio morto do ESTADO. A publicação do documento inteiro passa por bin/relato.sh:128 e bin/raspar_publico.py:28.
-- app/folha/tests/test_lei_desligado_nao_trava.py:175 — selo da lista vazia e do regressivo com apenas o desligado em app/folha/tests/test_lei_desligado_nao_trava.py:179. O comentário do selo está em app/folha/tests/test_lei_desligado_nao_trava.py:171.
-- app/chamados/tests/test_o261_vigia_fio.py:954 — lê o campo de `censo_alcance` para conferir `censo` no carimbo. A asserção de `esperado` começa em app/chamados/tests/test_o261_vigia_fio.py:970 e exige a chave com zero em app/chamados/tests/test_o261_vigia_fio.py:977.
-- bin/tests/test_fio_estado.sh:74 — selo indireto de `fora_do_esperado`. O caso indicado em bin/tests/test_fio_estado.sh:82 exercita `fio_morto`. O carimbo sintético em bin/tests/test_fio_estado.sh:48 não inclui `desligados_retidos`.
-
-escritores:
-
-- app/folha/fora_da_folha.py:183 — `dias_que_seguram` publica a lista de IDs. O recorte `furo_espelho` está em app/folha/fora_da_folha.py:165, o filtro `esta_desligado` em app/folha/fora_da_folha.py:181 e o contrato do retorno em app/folha/fora_da_folha.py:139.
-- app/chamados/services/vigia_fio.py:565 — inicializa o contador em zero e grava a soma em app/chamados/services/vigia_fio.py:580.
-- app/chamados/management/commands/vigiar_fio_morto.py:110 — declara `desligados_retidos=0` em `ESPERADO_DO_CARIMBO`, cuja definição começa em app/chamados/management/commands/vigiar_fio_morto.py:107.
-- app/chamados/management/commands/vigiar_fio_morto.py:250 — publica `VFM|DESLIGADOS_RETIDOS` na saída do comando.
-- app/chamados/management/commands/vigiar_fio_morto.py:271 — condiciona o carimbo à rodada de frota. O JSON recebe a chave em `esperado`, `censo` e `alcance` em app/chamados/management/commands/vigiar_fio_morto.py:282, app/chamados/management/commands/vigiar_fio_morto.py:296 e app/chamados/management/commands/vigiar_fio_morto.py:303.
-- app/chamados/tests/e3_volta7_apoio.py:129 — dublê de `dias_que_seguram`.
-- app/chamados/tests/e3_v8_apoio.py:85 — dublê de `dias_que_seguram`.
-- app/chamados/tests/test_e4c_f5_voltaC_lotes.py:67 — dublê de `dias_que_seguram`.
-- app/chamados/tests/test_n1_perguntas_do_app.py:405 — dublê de `dias_que_seguram`.
-- app/chamados/tests/test_sombra_c1_resolver_em_lote.py:55 — dublê de `dias_que_seguram`.
-- app/chamados/tests/test_e4a2_c5_memoria.py:126 — dublê de `censo_alcance`.
-- app/core/tests/test_fio_mudo_placar.py:121 — dublê de `censo_alcance`.
-- app/folha/tests/test_retrato_porta_pelo_motivo.py:92 — dublê do universo do retrato. O consumidor usa as outras chaves em app/folha/fora_da_folha.py:213 e app/folha/fora_da_folha.py:214.
-
-decisoes:
-
-- cura B — corrigir o rótulo para refletir o universo já contado, conforme a opção registrada em app/docs/BACKLOG.md:740.
-- renomear para `desligados_retidos_por_furo_espelho` — nome pedido para a chave publicada em app/folha/fora_da_folha.py:183.
-- a conta nao muda — conservar o recorte em app/folha/fora_da_folha.py:165, o filtro em app/folha/fora_da_folha.py:181 e a soma por empresa e competência em app/chamados/services/vigia_fio.py:580.
-- zero juiz novo — reutilizar `classificar_export` em app/folha/fora_da_folha.py:156 e `esta_desligado` em app/folha/fora_da_folha.py:181.
-- RED primeiro — CLAUDE.md:22. Usar os selos da lista e do carimbo em app/folha/tests/test_lei_desligado_nao_trava.py:175 e app/chamados/tests/test_o261_vigia_fio.py:936.
-
-Perguntas de lei: 0
-
-## NOTAS
-
-Os nove achados são o caminho de publicação do ESTADO em bin/gerar_estado.py:261 e os oito dublês listados. O contrato documental do contador aparece em app/docs/BACKLOG.md:732, app/docs/BACKLOG.md:736 e app/docs/BACKLOG.md:740.
-
-A busca na cópia não encontrou a chave em templates ou JSON estático. O `retidos` da API conta todos os itens `fora` em app/api/views_mensageria.py:301. O placar lê outros campos do mesmo carimbo em app/core/management/commands/pipeline_placar.py:135.
-
-Censo feito por leitura do código. Dossiê e confirmação do hash via Git [nao verificado].
-
-_9754 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9758 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
