@@ -1,7 +1,519 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 18:03** · publicado em **03/12/2026 18:06** (UTC-3)
+> Ultima resposta processada: **03/12/2026 18:13** · publicado em **03/12/2026 18:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 18:13 · sessao 292e52d5eaf8 · RAZAO-DA-SOBRA · leitura · origem=Code
+
+[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
+
+## 03/12 18:10 · sessao 706c1cac02f9 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
+
+`PARES_ESPERADOS` vale **34**. É uma constante escrita no anexo `diagnostico.py:19`. O relato de `diff_frota22_tri` registra 34 mudanças em `fm.minutos_abonados`, somando −8.167,66 minutos. O relato que aponta para `DIFF-FROTA/DIFF.md` descreve mudanças em saída antecipada e atraso nas competências 11 e 12. A correspondência entre os quatro JSONs montados e o universo dos 34 pares está [nao verificado]. [app/docs/RELATO.md:198](/home/ronald/codex_ws/a9ad14fcc39f24d713d95c5c2b4917842160f023/app/docs/RELATO.md:198) [app/docs/RELATO.md:1063](/home/ronald/codex_ws/a9ad14fcc39f24d713d95c5c2b4917842160f023/app/docs/RELATO.md:1063)
+
+| Medida pedida | Resultado |
+|---|---|
+| Pares com delta em 11/2026 | [nao verificado] |
+| Pares com delta em 12/2026 | [nao verificado] |
+| Total de pares com delta nos dumps | [nao verificado] |
+| IDs no DIFF fora dos deltas dos dumps | [nao verificado] |
+| IDs nos deltas dos dumps fora do DIFF | [nao verificado] |
+
+Os quatro JSONs e a lista integral dos 34 pares ficaram indisponíveis na cópia. A mensagem fornecida indica que a guarda de contagem disparou, com o número observado [nao verificado]. `sonda.err:1` (anexo), `lanca_sombra.sh:24–31` (anexo).
+
+O texto completo abaixo preserva o JSON de `antes` para `obra` e publica `CONTAGENS` e `DIFERENCAS` antes do veredito. `CHAVES_DIFF` fica em `None` até haver a lista integral de chaves do DIFF. O lançador fornecido aponta para `dia_c6` na linha 11. Para executar o texto no destino pedido, o lançador de `dia_c7` precisa apontar `sonda` para `dia_c7`. Execução na sombra [nao verificado]. `lanca_sombra.sh:11,71–94` (anexo), `diagnostico.py:23,129,380` (texto abaixo).
+
+```python
+import io
+import json
+import logging
+import os
+import sys
+from collections import Counter
+from contextlib import redirect_stderr, redirect_stdout
+from datetime import date, datetime, time, timedelta
+from decimal import Decimal
+from hashlib import sha256
+from zoneinfo import ZoneInfo
+
+INCERTO = "[nao verificado]"
+ZERO = Decimal("0")
+CENTESIMO = Decimal("0.01")
+PARES_ESPERADOS = 34  # Anexo diagnostico.py:19 e app/docs/RELATO.md:198.
+TOTAL_DIFF = Decimal("-8167.66")  # app/docs/RELATO.md:198.
+REFERENCIA = (4, 42, 2026, 11)  # Anexo diagnostico.py:18.
+DELTA_REFERENCIA = Decimal("-307")  # app/docs/RELATO.md:198.
+
+# Preencher somente com a lista integral do diff_frota22_tri.
+# Cada chave tem a forma (empresa_id, colab_id, ano, mes).
+CHAVES_DIFF = None
+
+
+class Falha(RuntimeError):
+    pass
+
+
+def numero(valor):
+    resultado = Decimal(str(valor))
+    if not resultado.is_finite():
+        raise Falha("minutos fora do dominio numerico")
+    return resultado
+
+
+def minutos(valor):
+    return None if valor is None else format(numero(valor), "f")
+
+
+def inteiro_fm(valor):
+    if type(valor) is int:
+        return valor
+    if (
+        isinstance(valor, Decimal)
+        and valor.is_finite()
+        and valor == valor.to_integral_value()
+    ):
+        return int(valor)
+    raise Falha("valor nao inteiro na chave FM ou na competencia do dump")
+
+
+def objeto_fm(pares):
+    objeto = {}
+    for chave, valor in pares:
+        if chave in objeto:
+            raise Falha("chave JSON repetida no dump FM")
+        objeto[chave] = valor
+    return objeto
+
+
+def ler_dump_fm(caminho_11, caminho_12):
+    foto = {}
+    competencias = set()
+    for mes_esperado, caminho in ((11, caminho_11), (12, caminho_12)):
+        with open(caminho, encoding="utf-8") as arquivo:
+            dump = json.load(arquivo, parse_float=Decimal, object_pairs_hook=objeto_fm)
+        if not isinstance(dump, dict) or not isinstance(dump.get("dados"), dict):
+            raise Falha("dump FM fora do formato esperado")
+
+        ano_topo = inteiro_fm(dump["ano"])
+        mes_topo = inteiro_fm(dump["mes"])
+        if mes_topo != mes_esperado:
+            raise Falha("mes do topo do dump FM diverge do mes esperado")
+        date(ano_topo, mes_topo, 1)
+        competencias.add((ano_topo, mes_topo))
+        for colab_id, registro in dump["dados"].items():
+            if not colab_id.isascii() or not colab_id.isdecimal():
+                raise Falha("colab_id invalido no dump FM")
+            if not isinstance(registro, dict):
+                raise Falha("registro fora do formato esperado no dump FM")
+            empresa = inteiro_fm(registro["empresa"])
+            cid = int(colab_id)
+            ano = inteiro_fm(registro["ano"])
+            mes = inteiro_fm(registro["mes"])
+            if (ano, mes) != (ano_topo, mes_topo):
+                raise Falha("competencia do registro FM diverge do topo do dump")
+            chave = empresa, cid, ano, mes
+            if empresa <= 0 or cid <= 0 or chave in foto:
+                raise Falha("chave FM invalida ou repetida")
+            valor = registro["minutos_abonados"]
+            foto[chave] = None if valor is None else numero(valor)
+    return foto, competencias
+
+
+def medir_dumps(contagens, diferencas):
+    antes, comps_antes = ler_dump_fm("/fm-antes-11.json", "/fm-antes-12.json")
+    obra, comps_obra = ler_dump_fm("/fm-obra-11.json", "/fm-obra-12.json")
+
+    deltas = {}
+    com_null = []
+    for par in sorted(antes.keys() & obra.keys()):
+        valor_antes, valor_obra = antes[par], obra[par]
+        if valor_antes == valor_obra:
+            continue
+        if valor_antes is None or valor_obra is None:
+            com_null.append(par)
+            continue
+        deltas[par] = valor_obra - valor_antes
+
+    por_comp = Counter(par[2:] for par in deltas)
+    contagens.update(
+        pares_dumps=len(deltas),
+        pares_dumps_por_competencia={
+            f"{ano:04d}-{mes:02d}": por_comp[ano, mes]
+            for ano, mes in sorted(comps_antes | comps_obra)
+        },
+        soma_delta_fm=minutos(sum(deltas.values(), ZERO)),
+        delta_fm_id_42=minutos(deltas.get(REFERENCIA)),
+    )
+    diferencas.update(
+        chaves_apenas_antes=sorted(antes.keys() - obra.keys()),
+        chaves_apenas_obra=sorted(obra.keys() - antes.keys()),
+        transicoes_com_null=com_null,
+    )
+    return deltas
+
+
+def medir_diferencas(deltas, diferencas):
+    if CHAVES_DIFF is None:
+        return
+
+    chaves = set()
+    for chave in CHAVES_DIFF:
+        empresa, cid, ano, mes = chave
+        if any(type(valor) is not int or valor <= 0 for valor in chave):
+            raise Falha("chave invalida na lista do DIFF")
+        date(ano, mes, 1)
+        chaves.add((empresa, cid, ano, mes))
+    if len(chaves) != len(CHAVES_DIFF) or len(chaves) != PARES_ESPERADOS:
+        raise Falha("lista do DIFF deve conter as 34 chaves distintas")
+
+    diferencas.update(
+        diff_fora_dos_dumps=sorted(chaves - deltas.keys()),
+        dumps_fora_do_diff=sorted(deltas.keys() - chaves),
+    )
+
+
+def divergencia(deltas, diferencas):
+    if diferencas["chaves_apenas_antes"] or diferencas["chaves_apenas_obra"]:
+        return "universos dos dumps FM divergem"
+    if diferencas["transicoes_com_null"]:
+        return "delta FM envolve NULL e a regra do DIFF esta [nao verificado]"
+    if len(deltas) != PARES_ESPERADOS:
+        return "contagem de pares dos dumps diverge da referencia do DIFF"
+    if deltas.get(REFERENCIA) != DELTA_REFERENCIA:
+        return "delta FM do ID 42 em 11/2026 diverge da referencia"
+    if sum(deltas.values(), ZERO).quantize(CENTESIMO) != TOTAL_DIFF:
+        return "soma dos deltas dos dumps diverge da referencia do DIFF"
+    if CHAVES_DIFF is not None and (
+        diferencas["diff_fora_dos_dumps"] or diferencas["dumps_fora_do_diff"]
+    ):
+        return "conjuntos de pares dos dumps e do DIFF divergem"
+    return None
+
+
+def candidatos_relavra(fech, celulas, agora):
+    from django.utils import timezone
+    from escala.utils import montar_grade_prevista_periodo
+    from folha.export import competencia_entregue
+    from ponto.turnos import batidas_apuraveis
+
+    colab = fech.colaborador
+    hoje = timezone.localtime(agora).date()
+    datas = sorted(dia for dia in celulas if dia < hoje)
+    if not datas or competencia_entregue(colab.empresa_id, fech.mes, fech.ano):
+        return set()
+
+    d0, d1 = datas[0], datas[-1]
+    ini = timezone.make_aware(datetime.combine(d0 - timedelta(days=1), time.min))
+    fim = timezone.make_aware(datetime.combine(d1 + timedelta(days=3), time.min))
+    batidas = list(batidas_apuraveis(colab, ini, fim - timedelta(microseconds=1)))
+    ref = d1 + timedelta(days=1)
+    grade = montar_grade_prevista_periodo(
+        colab, batidas, dias=(d1 - d0).days + 2, ref=ref, agora=agora,
+    )
+    por_data = {
+        ref - timedelta(days=i): dia
+        for i, dia in enumerate(grade["dias"])
+    }
+    if not set(datas) <= por_data.keys():
+        raise Falha("grade da jornada incompleta")
+    return {
+        dia for dia in datas
+        if (por_data[dia].get("minutos_abonados") or 0) > 0
+    }
+
+
+def retrato_dia(dia, ata, abono, realizado_fm):
+    tipo = dia["tipo_dia"]
+    cobertura = dia.get("cobertura_parcial")
+    periodo = dia.get("periodo_parcial")
+    if tipo not in {
+        "trabalho", "ausencia", "falta", "folga", "indefinido",
+        "fora_vinculo", "sem_celula",
+    }:
+        raise Falha("tipo de dia fora do dominio esperado")
+    if periodo not in (None, "sem_periodo", "dentro", "fora", "nao_sei"):
+        raise Falha("periodo parcial fora do dominio esperado")
+    return {
+        "tipo_dia": tipo,
+        "cobertura_parcial": None if cobertura is None else bool(cobertura),
+        "periodo_parcial": periodo,
+        "ata.minutos_abonados_presente": "minutos_abonados" in ata,
+        "ata.minutos_abonados": minutos(ata.get("minutos_abonados")),
+        "previsto": minutos(dia["minutos_previstos"]),
+        "realizado": minutos(dia["minutos_realizados"]),
+        "realizado_fm": minutos(realizado_fm),
+        "abono": minutos(abono),
+    }
+
+
+def coletar(lado, deltas, agora):
+    from escala.models import CelulaDia
+    from folha.export import grade_do_fechamento, janela_competencia
+    from ponto.models import FechamentoMensal
+    from ponto.services.dia_pago import por_dia_da_grade
+
+    linhas = []
+    insumos = []
+    for par in sorted(deltas, key=lambda chave: (chave != REFERENCIA, chave)):
+        empresa, cid, ano, mes = par
+        fech = FechamentoMensal.objects.select_related("colaborador__empresa").get(
+            colaborador__empresa_id=empresa, colaborador_id=cid, ano=ano, mes=mes,
+        )
+        ini, fim = janela_competencia(fech.colaborador.empresa, mes, ano)
+        celulas = {
+            dia: (pk, trabalha, ata)
+            for dia, pk, trabalha, ata in CelulaDia.objects.filter(
+                colaborador_id=cid, data__range=(ini, fim),
+            ).values_list("data", "pk", "trabalha", "ata")
+        }
+        insumos.append([
+            par, fech.pk, fech.minutos_abonados,
+            [(dia.isoformat(), *celulas[dia]) for dia in sorted(celulas)],
+        ])
+
+        grade = grade_do_fechamento(fech)
+        abono, _, realizado_fm = por_dia_da_grade(grade)
+        dias = {dia["data"]: dia for dia in grade["dias"]}
+        datas = {ini + timedelta(days=i) for i in range((fim - ini).days + 1)}
+        if dias.keys() != datas or len(dias) != len(grade["dias"]):
+            raise Falha("grade do FM incompleta ou com data repetida")
+        candidatos = candidatos_relavra(fech, celulas, agora) if lado == "obra" else set()
+
+        for dia in sorted(datas):
+            ata = celulas[dia][2] if dia in celulas else None
+            foto = retrato_dia(
+                dias[dia], {} if ata is None else ata,
+                abono.get(dia, ZERO), realizado_fm.get(dia),
+            )
+            if lado == "obra":
+                foto["candidato_relavra"] = "S" if dia in candidatos else "N"
+            linhas.append((par, dia.isoformat(), foto))
+
+    selo = sha256(json.dumps(insumos, sort_keys=True, allow_nan=False).encode()).hexdigest()
+    return {"selo": selo, "linhas": linhas}
+
+
+def indexar(foto):
+    indice = {}
+    for (empresa, cid, ano, mes), dia, retrato in foto["linhas"]:
+        chave = empresa, cid, dia
+        if chave in indice:
+            raise Falha("empresa, colab e data repetidos na coleta")
+        indice[chave] = ((empresa, cid, ano, mes), retrato)
+    return indice
+
+
+def comparar(foto_antes, foto_obra, deltas_fm, publicar):
+    antes = indexar(foto_antes)
+    obra = indexar(foto_obra)
+    if foto_antes["selo"] != foto_obra["selo"] or antes.keys() != obra.keys():
+        raise Falha("FM, atas ou chaves diarias mudaram entre as leituras")
+
+    saidas = []
+    somas = dict.fromkeys(deltas_fm, ZERO)
+    for (empresa, cid, dia), (par, retrato_obra) in obra.items():
+        par_antes, retrato_antes = antes[empresa, cid, dia]
+        if par_antes != par:
+            raise Falha("competencia mudou entre as leituras")
+        _, _, ano, mes = par
+        a = numero(retrato_antes["abono"])
+        o = numero(retrato_obra["abono"])
+        delta = o - a
+        somas[par] += delta
+        saidas.append(("DIA", {
+            "empresa": empresa,
+            "colab_id": cid,
+            "comp": f"{mes:02d}/{ano}",
+            "data": dia,
+            "antes": retrato_antes,
+            "obra": {k: v for k, v in retrato_obra.items() if k != "candidato_relavra"},
+            "abono_antes": minutos(a),
+            "abono_obra": minutos(o),
+            "delta": minutos(delta),
+            "candidato_relavra": retrato_obra["candidato_relavra"],
+            "fonte": (
+                "app/escala/services/leitor_celula.py:375-440, "
+                "app/ponto/services/dia_pago.py:399-437, "
+                "app/ponto/services/cartorio.py:1192-1223, antes [nao verificado]"
+            ),
+        }))
+
+    for (empresa, cid, ano, mes), soma in somas.items():
+        delta_fm = deltas_fm[empresa, cid, ano, mes]
+        saidas.append(("PAR", {
+            "empresa": empresa,
+            "colab_id": cid,
+            "comp": f"{mes:02d}/{ano}",
+            "soma_delta_dias": minutos(soma),
+            "delta_fm": minutos(delta_fm),
+            "residuo": minutos(soma - delta_fm),
+            "fonte": "app/ponto/services/fechamento.py:1181-1183, dumps montados",
+        }))
+
+    total = sum(somas.values(), ZERO)
+    saidas.append(("TOTAL", {
+        "pares": len(somas),
+        "soma_delta_dias": minutos(total),
+        "soma_delta_fm": minutos(sum(deltas_fm.values(), ZERO)),
+        "referencia_fm": minutos(TOTAL_DIFF),
+        "residuo": minutos(total - TOTAL_DIFF),
+        "fonte": "app/docs/RELATO.md:198, app/ponto/services/fechamento.py:1181-1183",
+    }))
+    textos = [f"{tipo} {json.dumps(linha, allow_nan=False)}" for tipo, linha in saidas]
+    publicar("\n".join(textos))
+
+
+def coletar_sombra(lado, deltas):
+    import django
+    from django.conf import settings
+    from freezegun import freeze_time
+
+    instante = datetime.fromisoformat(os.environ["TRI_C7_INSTANTE"])
+    fuso = ZoneInfo("America/Sao_Paulo")
+    if instante.utcoffset() is None or (
+        instante.astimezone(fuso).date().isoformat() != os.environ["TRI_C7_DIA"]
+    ):
+        raise Falha("instante fora do dia da sombra")
+
+    with freeze_time(instante):
+        settings.LOGGING_CONFIG = None
+        logging.disable(logging.CRITICAL)
+        alvo = settings.DATABASES["default"]
+        # app/config/settings/sombra.py:29,47-51.
+        if (alvo["HOST"], alvo["NAME"]) != ("sombra_db", "sombra"):
+            raise Falha("banco fora da sombra")
+        opcoes = alvo.setdefault("OPTIONS", {})
+        opcoes["options"] = (
+            opcoes.get("options", "") + " -c default_transaction_read_only=on"
+        ).strip()
+        django.setup()
+        from django.db import connection, transaction
+        from django.utils import timezone
+        from django_tenants.utils import schema_context
+
+        with schema_context("juliani"), transaction.atomic():
+            with connection.cursor() as cursor:
+                cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+                cursor.execute(
+                    "SELECT current_database(), current_schema(), "
+                    "current_setting('transaction_read_only')"
+                )
+                if cursor.fetchone() != ("sombra", "juliani", "on"):
+                    raise Falha("banco, schema ou modo da transacao invalido")
+            return coletar(lado, deltas, timezone.now())
+
+
+def executar():
+    saida = sys.stdout
+    contagens = {
+        "pares_dumps": INCERTO,
+        "pares_dumps_por_competencia": INCERTO,
+        "pares_esperados": PARES_ESPERADOS,
+        "soma_delta_fm": INCERTO,
+        "soma_referencia_fm": minutos(TOTAL_DIFF),
+        "delta_fm_id_42": INCERTO,
+        "delta_referencia_id_42": minutos(DELTA_REFERENCIA),
+    }
+    diferencas = dict.fromkeys((
+        "diff_fora_dos_dumps", "dumps_fora_do_diff",
+        "chaves_apenas_antes", "chaves_apenas_obra", "transicoes_com_null",
+    ), INCERTO)
+    medicao_publicada = False
+
+    def publicar(texto):
+        print(texto, file=saida, flush=True)
+
+    def publicar_medicao():
+        nonlocal medicao_publicada
+        if medicao_publicada:
+            return
+        publicar(f"CONTAGENS {json.dumps(contagens, allow_nan=False)}")
+        publicar(f"DIFERENCAS {json.dumps(diferencas, allow_nan=False)}")
+        medicao_publicada = True
+
+    def veredito(causa):
+        publicar_medicao()
+        publicar(
+            f"VEREDITO: pares_dumps={contagens['pares_dumps']} "
+            f"pares_esperados={PARES_ESPERADOS} causa={causa}"
+        )
+
+    def erro(tipo, valor, trilha):
+        while trilha.tb_next is not None:
+            trilha = trilha.tb_next
+        codigo = trilha.tb_frame.f_code
+        local = f"{codigo.co_filename}:{trilha.tb_lineno}"
+        causa = str(valor) if tipo is Falha else f"falha {tipo.__name__}"
+        publicar_medicao()
+        publicar(f"FALHA {causa} {local} {INCERTO}")
+        veredito(f"{causa} {local} {INCERTO}")
+
+    sys.excepthook = erro
+    with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+        if len(sys.argv) != 2 or sys.argv[1] not in ("antes", "obra"):
+            raise Falha("lado invalido")
+        lado = sys.argv[1]
+        deltas = medir_dumps(contagens, diferencas)
+        medir_diferencas(deltas, diferencas)
+        motivo = divergencia(deltas, diferencas)
+        if lado == "antes":
+            # null leva o launcher ao lado obra para publicar a divergencia.
+            foto = None if motivo else coletar_sombra(lado, deltas)
+            publicar(json.dumps(foto, allow_nan=False))
+            return 0
+
+        publicar_medicao()
+        if motivo:
+            veredito(motivo)
+            return 1
+
+        foto_antes = json.load(sys.stdin)
+        if not isinstance(foto_antes, dict):
+            raise Falha("coleta antes ausente ou invalida")
+        foto_obra = coletar_sombra(lado, deltas)
+        comparar(foto_antes, foto_obra, deltas, publicar)
+        causa = "contagem dos dumps coincide com a referencia do DIFF"
+        if CHAVES_DIFF is None:
+            causa += f" com a igualdade dos conjuntos {INCERTO}"
+        veredito(causa)
+        return 0
+
+
+if __name__ == "__main__":
+    sys.exit(executar())
+```
+
+VEREDITO: pares_dumps=[nao verificado] pares_esperados=34 causa=Os quatro JSONs e a lista integral dos pares do DIFF ficaram indisponíveis para conferência [nao verificado].
+
+## 03/12 18:09 · sessao d11f62233fa9 · - · - · origem=Ronald (tmux)
+
+A fonte da medição é `recalcular_fechamento_mes(..., somente_leitura=True, lavrar_dias_pagos=False, retornar_objeto=True, propagar_falha=True)`, com censo por `universo_da_competencia`. A lista `RUBRICAS` do próprio comando de recálculo contém as 24 grandezas mensais. Some os valores retornados e compare cada ID antes de agregar. Preserve os nulos e conte mudanças de disponibilidade à parte. [app/ponto/services/fechamento.py:444](../../app/ponto/services/fechamento.py#L444) [app/ponto/services/fechamento.py:528](../../app/ponto/services/fechamento.py#L528) [app/ponto/services/fechamento.py:1208](../../app/ponto/services/fechamento.py#L1208) [app/ponto/management/commands/recalcular_fechamento.py:54](../../app/ponto/management/commands/recalcular_fechamento.py#L54)
+
+Se o relatório também trouxer rubricas do Domínio, `montar_linhas_export` aceita os fechamentos destacados, chama o juiz de entrada e aplica o cadastro de rubricas. `partes_da_linha` extrai os valores no formato original. Atrele as matrículas emitidas aos IDs somente em memória e interrompa se uma matrícula emitida tiver mais de um ID na empresa. [app/folha/export.py:224](../../app/folha/export.py#L224) [app/folha/export.py:795](../../app/folha/export.py#L795) [app/colaboradores/models.py:311](../../app/colaboradores/models.py#L311)
+
+Use o molde com flock contínuo, verificação dos hashes Git e do carimbo da sombra, código em bind somente leitura, mesmo instante congelado e transação PostgreSQL `REPEATABLE READ, READ ONLY`. A configuração precisa encontrar `/app/logs` no import, portanto o `tmpfs` do lançador existente resolve o caso da worktree sem esse diretório. [logs/ABONO-X-SAIDA-ANTECIPADA/dia_c6/lanca_sombra.sh:33] [app/config/settings/saas.py:118](../../app/config/settings/saas.py#L118) [bin/simular_folha.sh:47](../../bin/simular_folha.sh#L47)
+
+O resultado mede diferença das duas árvores sobre as atas existentes. O dry-run do cartório lê a coluna vigente e descarta as atas temporárias, enquanto a relavratura e a persistência entram por `apply_`. O efeito pós-relavratura fica [nao verificado]. [obra app/ponto/services/cartorio.py:1152] [obra app/ponto/services/cartorio.py:1197] [obra app/ponto/services/cartorio.py:1960]
+
+## 03/12 18:07 · sessao 3ce9054b58d4 · - · - · origem=Ronald (tmux)
+
+A reversão deve ler `FechamentoMensal` pelo `CAMPOS` canônico, que o próprio fechamento usa, e `DiaPago` pelo `CAMPOS` de lavratura. Preserve identificadores, competência, versão, valores `NULL` e decimais. Inclua os IDs do universo do escritor para identificar ausências de linha no snapshot. Gere o SHA-256 dos bytes exatos de `reversao_antes.json`. [Campos do mensal](/home/ronald/codex_ws/a9ad14fcc39f24d713d95c5c2b4917842160f023/app/ponto/management/commands/aplicar_09_corte_b.py:71) [Campos diários](/home/ronald/codex_ws/a9ad14fcc39f24d713d95c5c2b4917842160f023/app/ponto/services/dia_pago.py:33) [Universo](/home/ronald/codex_ws/a9ad14fcc39f24d713d95c5c2b4917842160f023/app/ponto/services/fechamento.py:444) [Aval do SHA](/home/ronald/codex_ws/a9ad14fcc39f24d713d95c5c2b4917842160f023/app/docs/PROMPTS.md:3435)
+
+A sombra pode chamar `recalcular_fechamento_mes` em leitura e passar os objetos a `montar_linhas_export` e `agregar_export_dominio`. Inclua a apuração dos retidos para capturar movimentos que o TXT omite. O `julgar_colab(apply_=False)` conserva a ata gravada, então o efeito pós-relavratura permanece [nao verificado]. [Recálculo](/home/ronald/wt-codex-razao-da-sobra-121013/app/ponto/services/fechamento.py:528) [Montagem do TXT](/home/ronald/wt-codex-razao-da-sobra-121013/app/folha/export.py:795) [Agregação](/home/ronald/wt-codex-razao-da-sobra-121013/app/folha/export.py:310) [Retidos](/home/ronald/codex_ws/a9ad14fcc39f24d713d95c5c2b4917842160f023/app/folha/management/commands/simular_folha.py:46) [Cartório](/home/ronald/wt-codex-razao-da-sobra-121013/app/ponto/services/cartorio.py:1148)
+
+O SHA das exportações deve usar `hash_do_txt`, a mesma função chamada na gravação de `ExportacaoDominio`. [Hash](/home/ronald/codex_ws/a9ad14fcc39f24d713d95c5c2b4917842160f023/app/folha/export.py:568) [Registro](/home/ronald/codex_ws/a9ad14fcc39f24d713d95c5c2b4917842160f023/app/folha/models.py:174)
+
+Para inicializar Django com as cópias montadas somente para leitura, monte o código em `/codigo` e deixe `/app/logs` em tmpfs sob `/app` da imagem. A configuração cria `/app/logs` na importação e o lançador comum exige o ponto de montagem preexistente quando sobrepõe `/app`. [Configuração](/home/ronald/codex_ws/a9ad14fcc39f24d713d95c5c2b4917842160f023/app/config/settings/saas.py:118) [Lançador](/home/ronald/codex_ws/a9ad14fcc39f24d713d95c5c2b4917842160f023/bin/sombra.sh:180) [Imagem](/home/ronald/codex_ws/a9ad14fcc39f24d713d95c5c2b4917842160f023/app/Dockerfile:8)
+
+## 03/12 18:07 · sessao 01fd53714680 · - · - · origem=Ronald (tmux)
+
+`hash_exportadas.py` deve ler o acervo completo de `ExportacaoDominio`, agrupar por `(empresa_id, ano, mes)` e publicar o SHA-256 de cada revisão, em ordem de PK. A rotina real é `folha.export.hash_do_txt(reg.conteudo)`, usada também na gravação da prova. Para marcar as competências entregues, use `anotar_vigencia` sobre o lote e chame `competencia_entregue(..., exportacoes=grupo)`. Inclua as revisões substituídas e revogadas no manifesto para que sua remoção ou alteração apareça na comparação. `app/folha/models.py:75–102,173–187,203–226`; `app/folha/export.py:568–579,661–699`; `app/folha/services/vigia_txt.py:287–321`.
+
+Mantenha no manifesto somente IDs, competência, hashes e indicadores de vigência, invalidação e presença de cópia. Para conteúdo vazio, o SHA-256 descreve o valor persistido. Os bytes do TXT original ficam [nao verificado] quando a cópia histórica não existe. `app/folha/migrations/0005_exportacaodominio_conteudo.py:12–17`; `app/folha/views.py:575–588`.
+
+Os artefatos podem usar a transação PostgreSQL `REPEATABLE READ, READ ONLY` com `schema_context('juliani')`, conforme a sonda do projeto. Para a sombra, o cálculo real é `recalcular_fechamento_mes(..., somente_leitura=True, lavrar_dias_pagos=False, retornar_objeto=True, propagar_falha=True)`. `eventos_do_fechamento_da_competencia` e `datas_falta` dão as rubricas apuradas. `montar_linhas_export` dá as linhas que passariam pelas portas do TXT. Os retidos podem ter valores de rubrica alterados mesmo quando o TXT fica idêntico. `app/chamados/tests/cef_c3_sonda.py:16–25`; `app/ponto/services/fechamento.py:528–549,611–620`; `app/folha/export.py:169–185,388–466,795–850`; `app/folha/management/commands/simular_folha.py:46–51`.
+
+Para iniciar Django no contêiner com a árvore montada em somente leitura, use a cópia em `/codigo` e um `tmpfs` em `/app/logs` sobre o filesystem da imagem. O settings cria `/app/logs` durante o import, e os pontos de montagem inexistentes dentro de um bind somente leitura impedem a inicialização. O `LOGGING_CONFIG=None` antes de `django.setup()` evita que os handlers em arquivo abram logs. `app/config/settings/saas.py:117–119,136–139,160–163`; `app/Dockerfile:8,40`; `bin/sombra.sh:179–189`; `bin/sonda_leitura.sh:197–203`.
 
 ## 03/12 18:03 · sessao 69577c565be8 · ROTA-PISTA-PRIMEIRO · construtor · origem=Code
 
@@ -335,115 +847,4 @@ LEI-AKITA: origem=app/chamados/tests/test_e4c_f5_duble_conforme.py::ASSERTS_MAIN
 
 [resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
 
-## 03/12 17:00 · sessao 18c6d8ea428d · PISTA3-NA-ESTEIRA · leitura · origem=Code
-
-RESUMO: efeito=ainda nao [nao verificado] | proximo=primeira inteira de pouso real pela pista3 com o código de `d7c36fda1` (`app/docs/RELATO.md:148`)
-
-1. **Trilha.** No aceite, a suite imprime `ROTA PISTA: job=<id> sha=<sha>`. Recortes e inteiras pre-opus já usavam essa linha. Na inteira de pouso, a saída distintiva é `ROTA PISTA: fim job=<id> sha=<sha> rc=<rc> certifica_rc=<rc>`, com `rc=0 certifica_rc=0` quando certificada. [bin/suite.sh:566](/home/ronald/codex_ws/91d38bfb93509995bc54ac439d981318679a0ff0/bin/suite.sh:566) · [bin/tests/test_suite_rota_pista.sh:5](/home/ronald/codex_ws/91d38bfb93509995bc54ac439d981318679a0ff0/bin/tests/test_suite_rota_pista.sh:5) · [bin/suite.sh:675](/home/ronald/codex_ws/91d38bfb93509995bc54ac439d981318679a0ff0/bin/suite.sh:675)
-
-   No recorte/pre-opus, recibo inconsistente sai como `ERRO-INFRA PISTA` com rc 71. Um 71 com recibo e log validados pode fechar como `ROTA PISTA: fim job=<id> rc=71 -> 71`. Na borda da fila, `ROTA ESTIMATIVA` preserva o `.5` e manda à VM se passar do limite, inclusive por meio segundo. O diff exato de `a0b0eae83` contra a base está [nao verificado], pois a cópia veio sem histórico Git. [bin/suite.sh:358](/home/ronald/codex_ws/91d38bfb93509995bc54ac439d981318679a0ff0/bin/suite.sh:358) · [bin/suite.sh:631](/home/ronald/codex_ws/91d38bfb93509995bc54ac439d981318679a0ff0/bin/suite.sh:631) · [bin/tests/test_suite_rota_pista.sh:395](/home/ronald/codex_ws/91d38bfb93509995bc54ac439d981318679a0ff0/bin/tests/test_suite_rota_pista.sh:395) · [bin/suite.sh:528](/home/ronald/codex_ws/91d38bfb93509995bc54ac439d981318679a0ff0/bin/suite.sh:528)
-
-2. **Primeira ocorrência após 16:35:49.** A cópia veio sem `logs/`. Arquivo, linha e hora da primeira ocorrência em produção seguem [nao verificado]. O RELATO registra **NO AR SEM EFEITO** às 16:38. Os `r.rc` de FIO-DUP às 16:36 e de SITUACAO às 16:50 encerram jobs relançados às 16:07, antes do pouso. [app/docs/RELATO.md:148](/home/ronald/codex_ws/91d38bfb93509995bc54ac439d981318679a0ff0/app/docs/RELATO.md:148) · [app/docs/RELATO.md:144](/home/ronald/codex_ws/91d38bfb93509995bc54ac439d981318679a0ff0/app/docs/RELATO.md:144) · [app/docs/RELATO.md:137](/home/ronald/codex_ws/91d38bfb93509995bc54ac439d981318679a0ff0/app/docs/RELATO.md:137) · [app/docs/RELATO.md:101](/home/ronald/codex_ws/91d38bfb93509995bc54ac439d981318679a0ff0/app/docs/RELATO.md:101)
-
-3. **Próximo ato.** A próxima inteira real com `--dir <cópia-limpa> --motivo "pouso <OBRA>"` que for aceita pela pista3 usando o código pousado. A `inteira_c4` da ROTA-PISTA-PRIMEIRO consta como pre-opus em voo. A `inteira_pouso2_p2` de INSTRUMENTO-SO-COM-EFEITO consta na pista 2. Qual obra fará primeiro o pouso pela pista3 e a que hora segue [nao verificado]. [bin/suite.sh:31](/home/ronald/codex_ws/91d38bfb93509995bc54ac439d981318679a0ff0/bin/suite.sh:31) · [app/docs/RELATO.md:148](/home/ronald/codex_ws/91d38bfb93509995bc54ac439d981318679a0ff0/app/docs/RELATO.md:148) · [app/docs/RELATO.md:14](/home/ronald/codex_ws/91d38bfb93509995bc54ac439d981318679a0ff0/app/docs/RELATO.md:14) · [app/docs/RELATO.md:10](/home/ronald/codex_ws/91d38bfb93509995bc54ac439d981318679a0ff0/app/docs/RELATO.md:10)
-
-## 03/12 17:00 · sessao f6df32a7e8b7 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
-
-RESUMO: delta=nao medido | exportada=nao sei | proximo=validar as contagens da sombra e relançar `dia_c1/lanca_sombra.sh` (`app/docs/RELATO.md:126–128,147`)
-
-1. **Dumps de `dia_c3`.** A cópia não contém `logs/ABONO-X-SAIDA-ANTECIPADA/dia_c3/`. O lançador guarda `antes` e `obra` em variáveis e entrega as duas saídas ao comparador por substituição de processo. A existência de arquivos salvos fora da cópia fica [nao verificado]. O anexo registra 28 candidatos e 0 carimbos, sem os valores de `minutos_abonados`. Pares alterados, somas por competência e exportadas no delta ficam [nao verificado]. `lanca_sombra.sh:74–84` · `sonda.err:1`
-
-2. **Comando exato**, na raiz da árvore da sombra que contém os scripts do anexo. Ele gera as duas saídas e chama o comparador existente. `lanca_sombra.sh:2,5–21,74–84`
-
-   ```bash
-   bash logs/ABONO-X-SAIDA-ANTECIPADA/dia_c1/lanca_sombra.sh
-   ```
-
-   Com o mesmo resultado de `dia_c3`, a guarda volta a rejeitar `(5,0)` onde espera `(5,5)`. Um modo existente que emita o delta nessas condições fica [nao verificado]. A `obra` pula competências entregues e confere os hashes de `DiaPago` e `FechamentoMensal` das exportadas após a coleta. `sonda.err:1` · `app/docs/RELATO.md:126–128,147` · `logs/sombra/abono_dia1_obra.py:40–66,125–128`
-
-3. **Veredito — sim, o delta mede a variação do abono entre as duas coletas.** O `DiaPago` recebe os minutos por dia e o `FechamentoMensal` soma o mesmo mapa. No fluxo comum, uma ata divergente entra em `lavrados` e segue ao `save`. Se os 28 pares passaram pela guarda anterior à lavra ou chegaram ao carimbo sem campos alterados fica [nao verificado]. `app/ponto/services/dia_pago.py:316–323` · `app/ponto/services/fechamento.py:1181–1183` · `app/ponto/services/cartorio.py:1443–1449,1905–1913,1930–1932` · `app/ponto/portas/celula.py:1086–1104,1127–1142,1226–1239`
-
-## 03/12 16:59 · sessao 3bbc170ab5d9 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-## 03/12 16:59 · sessao 8d8b9e2eb2a4 · SITUACAO-LEITOR-CRU · construtor · origem=Code
-
-O piso I6s passou a usar `esta_desligado`. Entre as perguntas sem célula, ele conta as de colaborador desligado ou sem vínculo que cubra a data. [auditar_invariantes_chamados.py:363](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/chamados/management/commands/auditar_invariantes_chamados.py:363) [nao verificado]
-
-Na base, o teste com data fixa falhou para afastado e férias com vínculo vigente. Com a cura, os cinco testes locais passaram, incluindo os casos de desligado e de ativo sem vínculo. [test_auditor_desligamento.py:70](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/chamados/tests/test_auditor_desligamento.py:70) · [r.md:31](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/r.md:31) [nao verificado]
-
-- **Mutante A** restaura `!= 'ativo'`. O teste falha porque afastado e férias voltam a contar. [r.md:16](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/r.md:16) [nao verificado]
-- **Mutante B** usa apenas `situacao == 'desligado'`. O teste falha porque o ativo sem vínculo deixa de contar. [r.md:22](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/r.md:22) [nao verificado]
-
-A cobertura do I6s ficou no teste comportamental. Estender o selo exigiria rastrear o contador entre o retorno da função auxiliar e a linha do relatório. A mensagem de commit e o censo da LEI-AKITA estão no `r.md`. [r.md:7](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/r.md:7) · [r.md:38](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/r.md:38) [nao verificado]
-
-Suíte integral, certificação pelo Code, verificação pelo Opus e impacto em produção [nao verificado]. [nao verificado]
-
-## 03/12 16:56 · sessao 86cbfe55e527 · FIO-DUP · construtor · origem=Code
-
-RESUMO — Removi a guarda externa dos dois fechos FIO-DUP. Ambos chamam `reconciliar` pela pauta, e a guarda de conversa continua restrita a `disputa_supervisao`. `condicao_do_ato` ficou sem chamadores na cópia. `app/ponto/services/cartorio.py:1706-1723` · `app/chamados/models.py:713-750` · `app/chamados/services/fecho_runtime.py:146-174`
-
-O `rc` da sondagem vem da execução em memória dos dois ramos e do gate, com dublês para o ORM. A suíte ORM ficou pendente pela proibição de acesso a banco nesta volta. O RED-CERTO dos testes Django segue [nao verificado]. `app/config/settings/ci.py:6-16`
-
-| item | sitio | RED | rc |
-|---|---|---|---|
-| FIO-DUP `x` | `app/ponto/services/cartorio.py:1706` | `Ausencia` ficou viva em c8 e fechou em c9. O mutante de `x` restaurou a recusa. `app/ponto/tests/test_fechar3_troca_escala_gate.py:463` | Sonda `1 → 0`, mutante `1` |
-| FIO-DUP-C8 `y` | `app/ponto/services/cartorio.py:1722` | O irmão `Ausencia` ficou vivo em c8 e fechou em c9. O mutante de `y` restaurou a recusa. `app/ponto/tests/test_fechar3_troca_escala_gate.py:477` | Sonda `1 → 0`, mutante `1` |
-| Espelhos da c7 | `app/ponto/tests/test_fechar3_troca_escala_gate.py:495` e `:528` | O pai ficou vivo nos dois ramos em c8 e c9. Sem a guarda, fechou. Sem o filtro de categoria, o `reconciliar` direto de `Ausencia` foi recusado. `app/chamados/models.py:721-750` | Espelhos na sonda `0 → 0`, mutantes `1` |
-| Selos sem banco | `app/chamados/tests/test_e4b_c12_selo.py:21` · `app/chamados/tests/test_e4b_c12_base_sitio_mudou.py:19` · `app/ponto/tests/test_os6_turno_aberto_saida.py:90` | 24 testes passaram. O manifesto atualiza o texto das chamadas S37 e S38. `app/chamados/tests/e4b_c12_sitios.json:294-307` | `0` |
-| Catraca O168 | `app/chamados/tests/test_o168_fechadores_fora_do_gate.py:169` | 9 testes passaram com `unittest.TestCase` no lugar de `SimpleTestCase`, em memória. | `0` |
-| Suíte ORM | `app/ponto/tests/test_fechar3_troca_escala_gate.py:30` · `app/chamados/tests/test_laco_hx_x_bug31.py:45` · `app/chamados/tests/test_fio_disputa_resolvido.py:22` · `app/ponto/tests/test_selo_chokepoint_escrita.py:322` | Inclui os dois REDs novos e os dois REDs da c7. | [nao verificado] |
-| Compilação e lint | `app/ponto/services/cartorio.py:1690` · `app/ponto/tests/test_fechar3_troca_escala_gate.py:436` | `py_compile` em memória e Ruff `--no-cache` passaram nos dois arquivos Python alterados. | `0` |
-
-As descrições da guarda externa da c8 ficaram desatualizadas com a remoção. `app/chamados/juizes.py:2717-2719` · `app/docs/JUIZES.md:113`
-
-```json
-[
-  {
-    "nome": "repor_guarda_sem_filtro_em_x",
-    "arquivo": "app/ponto/services/cartorio.py",
-    "antes": "Em 1706-1707, a chamada termina com ato=x.reconciliar.",
-    "depois": "Reinsira a função _liberar_fecho_fio_dup de eb11c4691:app/ponto/services/cartorio.py:1690-1702 antes de _tem_resposta_do_colab. Passe condicao_do_ato=_liberar_fecho_fio_dup somente na chamada de x.",
-    "deve_cair": "test_RED_fio_dup_c9_fecha_ausencia_com_resposta_so_na_origem, no contador esperado 1. app/ponto/tests/test_fechar3_troca_escala_gate.py:472"
-  },
-  {
-    "nome": "repor_guarda_sem_filtro_em_y",
-    "arquivo": "app/ponto/services/cartorio.py",
-    "antes": "Em 1722-1723, a chamada termina com ato=y.reconciliar.",
-    "depois": "Reinsira a função _liberar_fecho_fio_dup de eb11c4691:app/ponto/services/cartorio.py:1690-1702 antes de _tem_resposta_do_colab. Passe condicao_do_ato=_liberar_fecho_fio_dup somente na chamada de y.",
-    "deve_cair": "test_RED_fio_dup_c9_fecha_irmao_ausencia_com_resposta_so_na_origem, no contador esperado 1. app/ponto/tests/test_fechar3_troca_escala_gate.py:487"
-  },
-  {
-    "nome": "remover_filtro_de_categoria_do_gate",
-    "arquivo": "app/chamados/models.py",
-    "antes": "if not self.pk or self.categoria != 'disputa_supervisao':",
-    "depois": "if not self.pk:",
-    "deve_cair": "test_RED_fio_dup_preserva_resposta_sem_veredito_so_na_origem, no assertTrue do reconciliar direto de Ausencia. app/ponto/tests/test_fechar3_troca_escala_gate.py:511"
-  },
-  {
-    "nome": "pular_guarda_do_pai",
-    "arquivo": "app/chamados/models.py",
-    "antes": "if not self._gate_conversa_do_pai(registrar=registrar, perguntas=perguntas, **corte):",
-    "depois": "if False:",
-    "deve_cair": "Os dois REDs da c7, no contador esperado 0 para o pai. app/ponto/tests/test_fechar3_troca_escala_gate.py:520 e :545"
-  }
-]
-```
-
-```text
-FIO-DUP c9: restringe a guarda de conversa ao gate do pai
-
-OBRA: FIO-DUP
-
-Remove a condição externa dos dois fechos do cartório.
-app/ponto/services/cartorio.py:1706 e :1722
-
-Cobre o fecho de Ausencia e a retenção de disputa_supervisao com
-resposta sem veredito cujo destino é outro chamado.
-app/ponto/tests/test_fechar3_troca_escala_gate.py:463-548
-
-LEI-AKITA: origem=app/ponto/supra_juiz.py:561, testemunha=app/chamados/models.py:721-750, RED=app/ponto/tests/test_fechar3_troca_escala_gate.py:463-548, quem-mais-le=app/ponto/supra_juiz.py:588, juizes novos=0, padrao=juiz unico
-```
-
-_10010 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10015 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
