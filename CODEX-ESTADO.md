@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/12/2026 22:31** · publicado em **02/12/2026 22:32** (UTC-3)
+> Ultima resposta processada: **02/12/2026 22:45** · publicado em **02/12/2026 22:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/12 22:45 · sessao 201fbd5d2b02 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · verificador · origem=Code
+
+APROVA
+
+1. **O contrato fecha na origem.** O S143 encaminha o corte a `PerguntaDisputa.carimbar`, que monta a `VALIDACAO` com o texto vigente no corte. Se uma validação posterior segue vigente ou uma devolução posterior a desfez, o ato histórico entra no lote e a coluna conserva o valor vigente. O mesmo `registrar` salva a projeção e insere o lote sob a trava, no mesmo `atomic`. O delta não introduz outro escritor da coluna no S143. `app/chamados/signals.py:119`, `app/chamados/services/disputa_emissao.py:2132`, `app/chamados/models.py:3513`, `app/chamados/models.py:3525`, `app/chamados/models.py:3534`, `app/chamados/models.py:3564`, `app/chamados/models.py:4920`.
+
+2. **`not corte or` preserva a recusa da r8.** Sem `agora`, a porta aplica a validação em memória e confere o par antes de gravar. Com corte, a escolha da coluna e a conferência do lote usam `coluna_pelo_ato` → `_reais_reduzidos` → `_reduzir`, ordenado por `(ato_em, ordem, pk)`. A guarda compara o valor que será persistido, inclusive `None`, e restaura a instância se o par divergir. O juiz continua sendo o C6. A costura chama o mesmo `salvar_costura` diretamente e repassa `**corte`. **`except` no diff: 0 adicionados, 0 removidos.** `app/chamados/models.py:3490`, `app/chamados/models.py:3534`, `app/chamados/models.py:3545`, `app/chamados/models.py:4669`, `app/chamados/models.py:4737`, `app/chamados/models.py:4745`, `app/chamados/services/fio.py:1151`, `delta.diff:1`.
+
+3. **O dublê do outbox executa a guarda real.** `funcao` compila o corpo de `models.py`, e o dublê o vincula como `classmethod`. No teste da saída após a varredura, confirmei uma chamada ao corpo real com lote vazio. O teste do S143 exercita a guarda com `VALIDACAO` no lote. `app/chamados/tests/e4_apoio.py:8`, `app/ponto/tests/test_os6_turno_aberto_saida.py:91`, `app/ponto/tests/test_os6_turno_aberto_saida.py:168`, `app/chamados/tests/test_e4c_f5_volta3_selos.py:120`.
+
+4. **Os REDs mordem as regressões pedidas.** Rodei 26 testes locais com sucesso. Em memória, `s143_coluna_diverge_do_vigente` morreu na igualdade entre coluna gravada e ato vigente, tanto com validação posterior quanto com devolução. Remover só a guarda do lote fez aceitar a coluna vazia diante de validação posterior vigente. Remover só `not corte or` fez aceitar o carimbo sem corte após devolução posterior. Esse último RED fica verde com a condição da r8, como esperado para um teste que preserva a recusa. No ensaio AST isolado, o selo marcou o mutante do S143 e `v_ato_sem_coluna`. O RED da costura rejeitou a volta do `partial`. `app/chamados/tests/test_os6_relogio_memoria.py:148`, `app/chamados/tests/test_os6_relogio_memoria.py:168`, `app/chamados/tests/test_os6_relogio_memoria.py:322`, `app/chamados/tests/test_e4c_f5_volta3_selos.py:96`, `app/chamados/tests/test_e1_v15_escritor_pelo_juiz.py:366`.
+
+5. **Quem escreve e quem lê.**
+   - **Escrita:** `carimbar` monta o ato e atribui o par de colunas quando a validação fica vigente. A validação administrativa faz isso em `_carimbar_validacao`. `linhas_da_projecao_sem_linha` monta o ato do legado a partir da coluna. O insert é de `registrar`. Devolução, nova resposta humana, reabertura e ressuscitação limpam a projeção pelas portas existentes. `app/chamados/models.py:3525`, `app/chamados/models.py:3536`, `app/chamados/models.py:4597`, `app/chamados/models.py:4926`, `app/chamados/services/validacao.py:171`, `app/chamados/services/validacao.py:310`, `app/chamados/services/validacao.py:388`, `app/chamados/services/disputa_emissao.py:1544`, `app/chamados/services/disputa_emissao.py:1718`, `app/chamados/models.py:1738`.
+   - **Leitura:** a composta alimenta C6, estado e cartão. A face SQL lê atos por horizonte, e a tarefa do dia lê a sequência até o corte. Esses leitores históricos passam a ver a validação no corte gravado pelo S143. Na leitura corrente, uma validação posterior segue com seu instante e autor, ou a devolução mantém a validação vazia. Os leitores diretos da coluna, como painel, placar e a guarda do par, conservam esse valor nos casos em que o S143 só acrescenta histórico. `app/chamados/models.py:4652`, `app/chamados/models.py:3381`, `app/chamados/models.py:3786`, `app/chamados/models.py:4749`, `app/chamados/juizes.py:1509`, `app/chamados/services/apresentacao_resposta.py:19`, `app/chamados/services/tarefa_do_dia.py:410`, `app/chamados/services/painel.py:270`, `app/chamados/services/verbos.py:264`.
+
+Os 13.425 testes da pista 3, as nove falhas da r8 e os efeitos em produção ficaram [nao verificado]. [nao verificado]
+
+## 02/12 22:42 · sessao fbcff0fa5c08 · TURNO-ABERTO-CLASSE · verificador · origem=Code
+
+VEREDITO: APROVA
+
+| Classe | Resposta | Caminho |
+|---|---|---|
+| A — desfecho e recibo por chamado | **NAO** | Se o commit deixa uma `INTENCAO` órfã, a reentrada lê o chamado em `REPEATABLE READ, READ ONLY`. A pós-imagem gera `COMMITADO_RECONCILIADO` e veta o lote. A pré-imagem permite seguir para a revalidação da foto. Qualquer outro resultado mantém o chamado incerto e veta o lote. Se o commit só ficar visível depois da reconciliação, a releitura sob trava exige que o chamado ainda esteja vivo antes de `aplicar`. `ta_apply_v8.py:173–186`, `ta_apply_v8.py:302–310`, `ta_apply_v8.py:470–474`, `ta_apply_v8.py:594–596`, `ta_apply_v8.py:1057–1076`. | [nao verificado]
+| B — falha pós-commit sem `LOTE_PARADO` ou com rc 0 | **NAO** | O retorno de `DB.commit()` confirma o ato, e o `pos_check` relê o banco e compara o estado atual com o esperado. Uma exceção pós-commit aciona a tentativa de registrar `LOTE_PARADO` com `concluiu=false`. Se a tentativa de registro também falhar, a exceção original segue para fora. `SystemExit` com código de sucesso vira rc 1. `ta_apply_v8.py:1043–1048`, `ta_apply_v8.py:788–820`, `ta_apply_v8.py:230–267`, `ta_apply_v8.py:326–343`, `ta_apply_v8.py:71–79`. | [nao verificado]
+| C — `concluiu=true` com pendente | **NAO** | Em `APPLY` e `SOMBRA_REAL`, o plano precisa cobrir todo `FECHAM`. Um `55P03` antes do commit entra em `adiados`. Mesmo no último chamado, passar no `pos_check` final deixa o lote incompleto e leva a `SystemExit(1)` antes de `LOTE_OK`. Em `SO_FOTO`, `concluiu=true` indica que a foto foi gerada. `ta_apply_v8.py:669–679`, `ta_apply_v8.py:1085–1089`, `ta_apply_v8.py:1147–1149`, `ta_apply_v8.py:209–219`, `ta_apply_v8.py:297–312`, `ta_apply_v8.py:317–325`. | [nao verificado]
+
+### Bordas que falham fechado — nao bloqueia
+
+- **Escrita parcial, `fsync` ou interrupção na gravação do recibo.** Uma linha inválida interrompe a reentrada. Uma `INTENCAO` íntegra e órfã passa pela leitura do banco antes de qualquer ato novo. Um marcador `INDETERMINADO` mantém o veto. `ta_apply_v8.py:104–118`, `ta_apply_v8.py:126–154`, `ta_apply_v8.py:302–310`, `ta_apply_v8.py:1091–1107`.
+- **Falha na saída ou no fechamento do JSONL.** `LOTE_PARADO` pode faltar se a própria testemunha estiver indisponível. A exceção segue para fora. Se `LOTE_OK` já tiver sido gravado quando o fechamento falha, o lote já passou pelo crivo de completude e o script tenta registrar a parada. `ta_apply_v8.py:247–267`, `ta_apply_v8.py:317–343`, `ta_apply_v8.py:412–416`. [nao verificado]
+
+**Escopo.** O SHA-256 do anexo colado confere. O veredito cobre os 21 chamados de `FECHAM`, em um `LOTE` de 25 com quatro `FORA`. Há zero `except` genérico. `ta_apply_v8.py:1–1154`, `ta_apply_v8.py:367–384`, `ta_apply_v8.py:340`, `ta_apply_v8.py:415`, `ta_apply_v8.py:627`, `ta_apply_v8.py:884`, `ta_apply_v8.py:1085`. A equivalência de regra, universo, `MODO` e formato com o v7, a correspondência com os 158 citados no aval e a execução em produção ficam [nao verificado].
 
 ## 02/12 22:31 · sessao fa366c3cb657 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
 
@@ -2728,24 +2763,4 @@ def relatar_residuos(v, pk, antes, ato, pre_comp, pos_comp):
 - Pela numeração do anexo colado, começando em `99 objects…`, a foto revalidada está em `ensaio5_sombra.out:39`, os atos em `:40–109`, o motor/TXT em `:110–132`, os hashes posteriores em `:133–138`, a guarda aos 27,163 s em `:140`, a compensação em `:141–380` e o tempo sob trava de 39,243 s em `:382`. Tempos por fase e por chamado estão [nao verificado].
 - A justificação por chamado se atribui com a FK `chamado_origem` ou o ponteiro `justificativa_relacionada` na foto. A porta grava somente `status` e `descricao` nessa rejeição. O recorte de `COMPENSACAO_DIFF` fornece os PKs e campos, e o DML aponta os 13 chamados, mas a ligação individual entre essas duas listas permanece [nao verificado] sem a foto. `app/ponto/services/justificativa.py:279–289,347–355`, `ensaio5_sombra.out:368–380`.
 
-## 02/12 20:27 · sessao 961b46a13946 · - · - · origem=Ronald (tmux)
-
-O raspado mostra sete resíduos em `status_local`: 37274, 37387, 38343, 38536, 39078, 39085 e 39679. Todos os 21 mantêm diferenças em `atualizado_em`. Os quatro com `reabriu=false` também mantêm `resolvido_em`, `urgencia`, `urgencia_original` e `via_encerramento`. `ensaio5_sombra.out:141–241`.
-
-As quatro células com `veredito` residual são 128345, 129831, 130040 e 137154. `status_dia` e `status_rotulo` aparecem nas três primeiras, `ata` nas duas primeiras. Todas as 21 mantêm `insumos_em` e `julgada_em`. `ensaio5_sombra.out:323–343`.
-
-Há 27 entradas de auditoria do ato e 21 da compensação, 13 follow-ups do ato, sete eventos do ato e 17 da compensação. Só os eventos trazem a associação explícita de PK ao chamado. PG, Justificativa, Followup e Log exigem a fotografia de campos/vínculos por chamado para associar seus PKs históricos sem inferência. `ensaio5_sombra.out:40–109,141–220,242–322,344–380`. A rejeição automática seleciona justificativas pendentes por origem ou pelo ponteiro do chamado e grava `status`/`descricao`. `app/ponto/services/justificativa.py:267–288,348–356`.
-
-Uma reversão exata exigiria os valores anteriores por PK, conferência dos valores atuais para detectar escrita posterior, autorização para restaurá-los e tratamento auditado dos efeitos de trilha e outbox. A compensação medida retira uma chave do contexto e pede nova decisão de reabertura e de julgamento. `app/chamados/services/contexto.py:108–128`, `app/chamados/models.py:1456–1471,1503–1518`, `app/ponto/services/cartorio.py:2078–2134`. O consumidor da outbox pode reprocessar o estado corrente após commit. `app/chamados/reconciliador.py:1464–1477`. O raspado comprova fechamento dentro da transação e cancelamento do ensaio. `ensaio5_sombra.out:40–109,383`.
-
-## 02/12 20:26 · sessao 7f09accf5e77 · - · - · origem=Ronald (tmux)
-
-O delta autoritativo por chamado exige acesso ao estado pós-ato antes do commit. A porta canônica consulta CélulaDia, Batida e Justificativa no ORM e não recebe uma projeção do estado pós-ato. O `apply_=False` do cartório omite a lavra e devolve contadores. Assim, a leitura fica na própria transação ou vira uma verificação após commit. `app/ponto/services/fechamento.py:528-532,706-708,725-769`; `app/ponto/services/cartorio.py:1905-1932,2106-2134`.
-
-Se “pesada” significar só a varredura global, a varredura e o TXT podem ficar fora, com recálculo pós-ato restrito ao CID dentro da transação. Ele ainda usa o mesmo motor mensal. O tempo abaixo de 5 s por chamado é [nao verificado]. `app/ponto/services/fechamento.py:615-620,1896-1904`.
-
-A pré-checagem TXT pode comparar a leitura atual com uma referência independente do mesmo escopo. A verificação de ausência de alteração pelo ato exige estado pós-ato, e o raspado contém contadores, sem bytes ou hashes do TXT. Convém comparar também `entra_ids`: `porta_moveu` considera matrículas representadas por linhas e pode omitir uma entrada/saída sem rubricas. `app/folha/export.py:795-850`; `app/folha/services/vigia_txt.py:149-197`; referência física do raspado [nao verificado].
-
-Savepoint liberado conserva as travas até o fim da transação externa. Rollback do savepoint solta as travas adquiridas nele e desfaz as escritas correspondentes. Logo, o ensaio cumulativo pode medir trabalho por chamado, mas a duração real da retenção precisa incluir o período até o rollback externo. `app/chamados/services/trava_do_colaborador.py:17-22`; `app/chamados/models.py:2934-2941`; `app/folha/export.py:582-586`.
-
-_9669 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9671 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
