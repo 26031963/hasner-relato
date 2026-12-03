@@ -11359,6 +11359,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**03/12 02:11:56 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:72571a7bc4 (268 car., na trilha privada)
+
 **03/12 02:02:03 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:587cd9876d (1739 car., na trilha privada)
 
 **03/12 01:51:49 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:13da17d81a (184 car., na trilha privada)
@@ -17700,3 +17702,13 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 01:50 C7-TELA-ADMIN-ENCERRA: plano de pouso escrito em pouso/plano.md; obra estacionada no PAREI ! B3-C7 (espera libera B3 do Ronald)
 - 01:53 colhido DASHBOARD-V2-ROTULO-A-MAO inteira1/r.rc (01:51) -- rc=1: Ran 18648, FAILED failures=2 (chamados test_e3_mutantes_alvo e test_e3_volta7_sem_banco.test_alvos: alvo textual de mutante E3 provavelmente no trecho que a cura trocou). DESPACHO DASHBOARD-V2-ROTULO-A-MAO triagem1: leitura -> Codex (logs/DASHBOARD-V2-ROTULO-A-MAO/triagem1)
 - 01:53 medida PARALELO-24H h1: Claude 7% ritmo 3h 0,67 %/h (<1,2: freio segue fora), Codex 8% 0,33 %/h; em voo: DASHBOARD triagem1 (Codex), OS6 ensaio_0303 (sombra), RAMO2 diff_frota2 (fila da sombra); C7 estacionada no B3; pousos de produto: 0
+- 02:12 ORDEM-VIVA-E-SO-O-TOPO-0303-0210 gravada na skill fila-e-dossie (linhas 20-26, 32); aplica nas vagas livres. Conferencia de vaga, travada por: RAMO2-B-EM-TURNO-QUE-CRUZA B3 | PAR-PELO-TURNO B3 (RAMO2-B) | RAZAO-DA-SOBRA B3+lei | C7 B3 | ABONO nada (volta11 em voo) | DASHBOARD nada (c2 em voo) | OS6 nada (ensaio colhido) | APLICACAO-CONVENCAO-SEM-VIGENCIA nada (sem dossie) | INVENTARIO-PELA-REGRA nada
+- 02:12 DESPACHO DASHBOARD-V2-ROTULO-A-MAO: c2 -> Codex construtor (pid 1487877, wt-013001)
+- 02:12 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO ensaio_0303/ensaio.rc (02:10) -- refazer:0 bloco:0 conferir:1, carimbo FALHOU diverge=1 erros=0; DESPACHO OS6: leitura da divergencia -> Codex (ensaio_0303/diverge/r.rc); merge/deploy segura ate o laudo
+- 02:12 PUXADA APLICACAO-CONVENCAO-SEM-VIGENCIA -> vaga 3; DESPACHO APLICACAO-CONVENCAO-SEM-VIGENCIA: dossie (mao unica) -> Codex leitura (DOSSIE/r.rc)
+- 02:12 PUXADA INVENTARIO-PELA-REGRA -> vaga 4; DESPACHO INVENTARIO-PELA-REGRA: lista contra o main -> Codex leitura (INVENTARIO/RETOMA-0303/r.rc)
+- 02:13 colhido DASHBOARD-V2-ROTULO-A-MAO c2/r.rc (02:12) -- rc=0: alvo do mutante dashboard_disputas migrado para a linha da projecao_do_app (core/views.py:256); M1 FAIL 1!=2 e OK restaurado; commit 7a45d4cd2 na wt-013001; inteira pre-opus lancada na pista (job 1203021452) -> inteira2/r.rc
+- 02:13 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO ensaio_0303/diverge/r.rc (02:12) -- rc=2: CODEX_PAPEL vazio no lancamento (erro meu); relancado com CODEX_PAPEL=leitura no HEAD 25e4a4475
+- 02:13 colhido INVENTARIO-PELA-REGRA RETOMA-0303/r.rc (02:12) -- rc=2: CODEX_PAPEL vazio; relancado com CODEX_PAPEL=leitura
+- 02:13 colhido APLICACAO-CONVENCAO-SEM-VIGENCIA DOSSIE/r.rc (02:12) -- rc=2: CODEX_PAPEL vazio; relancado com CODEX_PAPEL=leitura
+- 02:17 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO ensaio_0303/diverge/r.rc (02:15) -- RESUMO Codex: diverge=1 e a DATA DO DUMP (dumps de 02/12 restaurados em 03/12; colunas/migracoes/erros/incompletude = 0); nao e regressao do 798966abd, e pre-condicao do ensaio. Rito: `--refazer --dump-agora` -> `--bloco` -> `--conferir` rc 0. Relancado em ensaio_0303b (pid 1507130), na fila da trava da sombra atras do diff_frota2 do RAMO2; merge+deploy da OS6 so com conferir:0.
