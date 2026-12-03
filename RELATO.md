@@ -286,6 +286,14 @@ DESPACHO DESTRAVA-0303-0645: RAIOX cura do laudo (raiox_export le furos_por_dia,
 - 19:36 DESPACHO COLHEITA-1936: RAZAO red_espelho_c2 -> Codex leitura (mut.json + MOD), depois roda.sh RED-CERTO e inteira
 - 19:37 colhido ABONO-X-SAIDA-ANTECIPADA dia_c16/r.rc (19:37) rc=0: CONDICAO fura (9 pares fora dos 7 >0, +1442 min) -> PAREI ! no topo; DIFF-PUBLICAVEL nao (classe A 24 dias -5415 min sem adjudicacao)
 - 19:37 DESPACHO COLHEITA-1937: ABONO dia_c17 -> Codex leitura escreve a sonda de adjudicacao da classe A (molde dia_c15)
+- 19:40 colhido RAZAO-DA-SOBRA red_espelho_c2/r.rc (19:39) rc=0: MUTANTES n=2 (fixture defaultdict, cartorio da base) + MOD 17 modulos; r.rc do Codex guardado em r.rc.codex
+- 19:40 DESPACHO COLHEITA-1940: RAZAO red_espelho_c2/roda.sh (RED_base 027e07fb7, GREEN 5f0f2dc62, 2 mutantes) -> pista3 destacado
+- 19:44 colhido ABONO-X-SAIDA-ANTECIPADA dia_c17/r.rc (19:43) -- sonda de adjudicacao da classe A pronta (24 dias, py_compile ok)
+- 19:44 DESPACHO COLHEITA-1944: ABONO dia_c18 (sonda da classe A na sombra sobre a wt, ADJUDICA-A) -> Codex sonda; PAREI ! ABONO-MOTOR-TETO-2611 segue esperando Ronald
+- 19:47 colhido SITUACAO-LEITOR-CRU inteira_pouso_c11_p2/r.rc (19:45) -- rc=0 cert=0 -> pouso_c11 lancado
+- 19:47 colhido SITUACAO-LEITOR-CRU pouso_c11/r.rc (19:45) -- rc=3: B3 recusou o merge (o ERRO-BOBO do final_c10 solta so a arvore 39d4f618; a c11 e 68375130), merge abortado, MERGE_HEAD vazio
+- 19:47 colhido TELA-VOLTA-AO-CONTEXTO inteira_red_ok/r.rc (19:46) -- rc=1 FAILED (failures=6, errors=1): 5 em chamados test_e3_degrau_dono_e_porta (RelogioEDesconhecimentoLU3) + test_ruff_zero
+- 19:47 DESPACHO COLHEITA-1947: SITUACAO final_c11 (opus final novo sobre a arvore 68375130) -> opus verificador | TELA tria_red_ok (obra x base x ambiente) -> Codex leitura
 - 16:40 colhido FIO-DUP inteira_c8/r.rc (16:36 mtime) rc=0: pista3 job 1203160718_eb11c469 Ran 18723 OK (skipped=42, expected failures=46) -> opus final c8 no subagente verificador
 - 16:40 colhido E4C-F5-82-FALTA tri21/r.rc (16:36 mtime) rc=0: 5 classes, 3 da obra (9 linhas de CORPO em e4b_c12_ast.py e api_bater_ponto 719->721 na CatracaTurnoDoPar, deslocadas pela c20/c21), 2 de ambiente (smokes Chromium) -> construtor c22
 - 16:40 colhido INTERVALO-PRE-ASSINALADO-CONTRATO dono_frota/r.rc (16:38 mtime) rc=0: A=0 B=0 C=2 (HE50 col1023 comp 11 +2,33 h; residuo 28 pares, col504 -20/-16/-5 h), exportada nao; apply segue parado -> roteiro sonda_dia no Codex

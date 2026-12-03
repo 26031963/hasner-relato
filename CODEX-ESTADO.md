@@ -1,7 +1,302 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 19:37** · publicado em **03/12/2026 19:36** (UTC-3)
+> Ultima resposta processada: **03/12/2026 19:43** · publicado em **03/12/2026 19:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 19:43 · sessao b179c234d63c · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
+
+O anexo identifica **24 colab-dias, 15 IDs e redução de 5.415,00 min**. As datas, os valores diários de ANTES e OBRA e as linhas de origem de cada par estão **[nao verificado]**. A sonda recebe esses dados em `DIAS` e confere a contagem, os IDs e a redução total antes de consultar a sombra. `r_dia_c16.md:23`; `app/docs/RELATO.md:224,252`; `sonda.py:25,31`.
+
+O `devido_min` vem da grade da obra `a558b4740`, que chama o juiz da ponta coberta e aplica o teto do saldo da jornada. `saida_antecipada_min` mostra os minutos de trabalho previstos após a saída apurada, antes do abono. `min_obra` e `min_antes` somam os minutos devidos dos casos adjudicados a cada lado. `app/docs/PROMPTS.md:3031`; `app/docs/CORTES.md:564`; `app/escala/utils.py:2145,2161`; `sonda.py:164,228`.
+
+`SONDA_ARVORE` seleciona a árvore da obra. A sonda restringe o SQL a `SELECT`. O lançador provisiona a role e grava a própria trilha. A execução na sombra está **[nao verificado]**. `bin/sonda_leitura.sh:126,140,232,239,248`; `sonda.py:211`.
+
+=== SONDA.PY ===
+import datetime
+import json
+import sys
+from contextlib import ExitStack
+from types import SimpleNamespace
+
+from django.db import connection
+from django.db.models import Q
+from django.utils import timezone
+
+from colaboradores.models import Colaborador
+from escala.models import CelulaDia
+from escala.utils import _marcar_ausencias, montar_grade_prevista_periodo_por_turno
+from ponto.models import Ausencia, TipoAusencia
+from ponto.turnos import (
+    _dia_das_batidas_puro, _q_cobertura, batidas_apuraveis, limites_da_parcial_no_dia,
+)
+
+
+# r_dia_c16.md:23; app/docs/RELATO.md:224,252.
+COLABS_A = {42, 205, 258, 259, 266, 327, 349, 354, 368, 369, 655, 707, 892, 905, 936}
+# Cada tupla: (pk, data ISO, antes_cent, obra_cent, linha_comparacao,
+#              linha_antes_wrapper, linha_obra_wrapper).
+# Valores em centésimos de minuto. None em obra_cent indica chave ausente.
+DIAS = (
+    # As linhas individuais dos dumps e do comparativo estão [nao verificado].
+)
+UM_DIA = datetime.timedelta(days=1)
+
+
+def carregar_dias():
+    dias = []
+    for cid, data, antes, obra, l_cmp, l_antes, l_obra in DIAS:
+        dia = datetime.date.fromisoformat(data)
+        obra_min = 0 if obra is None else obra
+        if not 0 <= obra_min < antes or min(l_cmp, l_antes, l_obra) < 1:
+            raise ValueError(f"Linha da classe A invalida: colab={cid} data={dia}")
+        dias.append((cid, dia, antes, obra_min, obra is not None, l_cmp, l_antes, l_obra))
+    if (len(dias) != 24 or len({(d[0], d[1]) for d in dias}) != 24
+            or {d[0] for d in dias} != COLABS_A
+            or sum(d[2] - d[3] for d in dias) != 541500):
+        raise RuntimeError("DIAS precisa dos 24 pares da classe A, com reducao total de 5415.00 min.")
+    return sorted(dias)
+
+
+def meia_noite(dia):
+    return timezone.make_aware(datetime.datetime.combine(dia, datetime.time.min))
+
+
+def local(instante):
+    return timezone.localtime(instante).isoformat() if instante is not None else None
+
+
+def compacto(valor):
+    return json.dumps(valor, separators=(",", ":"), default=str)
+
+
+def minutos(centesimos):
+    return "NA" if centesimos is None else f"{centesimos / 100:.2f}"
+
+
+def periodo(a):
+    limites = limites_da_parcial_no_dia(SimpleNamespace(**a))
+    fim = a["data_fim"]
+    if limites is not None:
+        fim = max(fim or a["data"], a["data"] + UM_DIA * (limites[1] // 1440))
+    elif fim is None and a["tipo"] not in Ausencia.TIPOS_EM_ABERTO:
+        fim = a["data"]
+    return {
+        "data_inicio": a["data"], "hora_inicio": a["hora_ini"], "data_fim": fim,
+        "hora_fim": a["hora_fim"], "data_fim_cadastro": a["data_fim"],
+    }
+
+
+def grade_do_dia(colab, dia, batidas, agora):
+    dados = {}
+
+    def inspecionar(frame, evento, retorno):
+        if evento != "return" or retorno is None:
+            return
+        if frame.f_code is _marcar_ausencias.__code__:
+            origens = frame.f_locals["parciais_com_ponta"].get(dia, ())
+            dados["origens"] = [a.pk for a, _ in origens]
+        elif frame.f_code is montar_grade_prevista_periodo_por_turno.__code__:
+            valores = frame.f_locals
+            dados["previstos"] = valores["_trechos_previstos"].get(dia, ())
+            dados["turnos"] = valores["_turnos_juiz"]
+            dados["realizado_do_dia"] = valores["realizado_do_dia"]
+            dados["bordas"] = valores["bordas_realizadas"]
+            dados["coberto"] = valores["coberto"] if dados["bordas"] is not None else None
+
+    # app/ponto/services/cartorio.py:1192,1207,1208,1213.
+    with ExitStack() as pilha:
+        pilha.callback(sys.setprofile, sys.getprofile())
+        sys.setprofile(inspecionar)
+        grade = montar_grade_prevista_periodo_por_turno(
+            colab, batidas, dias=2, ref=dia + UM_DIA, agora=agora,
+        )
+    dados["dia"] = grade["dias"][1]
+    return dados
+
+
+def sondar(cid, dia, antes, obra, agora):
+    colab = next(iter(Colaborador.objects.filter(pk=cid)), None)
+    if colab is None:
+        return None, "NAO_SEI", "colaborador_ausente", {}
+    celula = next(iter(CelulaDia.objects.filter(colaborador_id=cid, data=dia).values(
+        "pk", "trabalha", "dna", "ata", "julgada_em",
+    )), None)
+    cel = celula or {}
+    ata = cel.get("ata") or {}
+    marcos = CelulaDia.marcos_presentes((cel.get("dna") or {}).get("marcos"))
+    batidas = [
+        SimpleNamespace(**b)
+        for b in batidas_apuraveis(colab, meia_noite(dia - UM_DIA))
+        .filter(timestamp__lt=meia_noite(dia + 3 * UM_DIA))
+        .values("pk", "timestamp", "tipo", "is_intervalo")
+    ]
+    vivo = grade_do_dia(colab, dia, batidas, agora)
+    linha = vivo["dia"]
+    trechos = vivo["previstos"]
+    ids_vivos = (set(vivo["origens"]) | {linha.get("ausencia_id")}) - {None}
+    ids = (ids_vivos | {ata.get("ausencia_id")}) - {None}
+    ausencias = list(Ausencia.objects.filter(colaborador_id=cid).filter(
+        _q_cobertura(dia, dia) | Q(pk__in=ids),
+    ).values("pk", "tipo", "status", "data", "data_fim", "hora_ini", "hora_fim",
+             "minutos", "aprovado_por_id", "aprovada_em"))
+    tipos = {t["codigo"]: t for t in TipoAusencia.objects.filter(
+        codigo__in={a["tipo"] for a in ausencias},
+    ).values("codigo", "efeito", "ativo", "parcial")}
+
+    motivos = []
+    if celula is None:
+        motivos.append("celula_ausente")
+    if linha["tipo_dia"] == "trabalho" and (
+        not trechos or not {"hi", "hf"}.issubset(chave for _, chave, _ in marcos)
+    ):
+        motivos.append("previsto_sem_bordas")
+    if ids - {a["pk"] for a in ausencias}:
+        motivos.append("ausencia_referenciada_ausente")
+    if any(a["tipo"] not in tipos for a in ausencias):
+        motivos.append("efeito_do_tipo_ausente")
+    if any(a["pk"] in ids_vivos and (
+        a["status"] != "aprovada" or a["aprovado_por_id"] is None or a["aprovada_em"] is None
+    ) for a in ausencias):
+        motivos.append("aprovacao_sem_trilha")
+    if linha.get("realizado_turno_aberto"):
+        motivos.append("turno_aberto")
+
+    registros = [{
+        "id": a["pk"], "tipo": a["tipo"], "efeito": tipos.get(a["tipo"], {}).get("efeito"),
+        "tipo_ativo": tipos.get(a["tipo"], {}).get("ativo"),
+        "tipo_aceita_parcial": tipos.get(a["tipo"], {}).get("parcial"),
+        "status": a["status"], "aprovada": a["status"] == "aprovada",
+        "tem_aprovador": a["aprovado_por_id"] is not None, "aprovada_em": local(a["aprovada_em"]),
+        "periodo": periodo(a), "minutos_declarados": a["minutos"],
+    } for a in sorted(ausencias, key=lambda a: (a["data"], a["pk"]))]
+    alocacao = _dia_das_batidas_puro(vivo["turnos"], batidas)
+    bordas = vivo["bordas"]
+    if bordas is None and trechos and linha.get("minutos_realizados"):
+        bordas = []
+        vivo["realizado_do_dia"](colab, dia, turnos=vivo["turnos"], bordas=bordas)
+    saida = max(bordas) if bordas and not linha.get("realizado_turno_aberto") else None
+    saida_antecipada = None
+    if saida is not None and trechos:
+        saida_antecipada = round(sum(
+            max(0, (fim - max(ini, saida)).total_seconds()) for ini, fim in trechos
+        ) / 60, 2)
+    evidencia = {
+        "ausencias": registros, "parciais_atribuidas": vivo["origens"],
+        "ausencia_id_grade": linha.get("ausencia_id"),
+        "ata": {"ausencia_id": ata.get("ausencia_id"), "minutos_abonados": ata.get("minutos_abonados"),
+                "julgada_em": local(cel.get("julgada_em"))},
+        "previsto": {"trabalha": cel.get("trabalha"), "marcos": marcos,
+                     "trechos": [[local(ini), local(fim)] for ini, fim in trechos],
+                     "minutos": linha.get("minutos_previstos")},
+        "batidas": [[b.tipo, local(b.timestamp), b.is_intervalo] for b in batidas if alocacao[b.pk] == dia],
+        "tipo_dia": linha["tipo_dia"], "realizado_min": linha.get("minutos_realizados"),
+        "saida_real": local(saida), "saida_antecipada_min": saida_antecipada,
+        "ponta_coberta_min": vivo["coberto"], "abono_grade_min": linha.get("minutos_abonados"),
+    }
+
+    # A grade aplica o juiz da ponta e o teto (app/escala/utils.py:2155,2161).
+    # A rubrica lê o campo explícito quando presente (app/ponto/services/dia_pago.py:423,431).
+    valor = linha.get("minutos_abonados")
+    if valor is None and linha["tipo_dia"] == "ausencia" and not linha.get("cobertura_parcial"):
+        motivos.append("ausencia_integral_fora_da_regra_da_parcial")
+        devido = None
+    else:
+        devido = round((valor or 0) * 100)
+    if motivos:
+        return devido, "NAO_SEI", ",".join(motivos), evidencia
+    if devido == obra:
+        return devido, "DEVIDO_OBRA", "grade_confere_obra", evidencia
+    if devido == antes:
+        return devido, "DEVIDO_ANTES", "grade_confere_antes", evidencia
+    return devido, "NAO_SEI", "grade_diverge_dos_dois", evidencia
+
+
+def main():
+    dias = carregar_dias()
+    if connection.settings_dict["NAME"] != "sombra" or connection.schema_name != "juliani":
+        raise RuntimeError("A sonda requer o banco sombra e o schema juliani.")
+
+    erros_sql = []
+
+    def registrar_erro(tipo, erro, traceback):
+        if erro is not None:
+            erros_sql.append(erro)
+
+    def somente_select(execute, sql, params, many, context):
+        with ExitStack() as consulta:
+            consulta.push(registrar_erro) [nao verificado]
+            if many or not sql.lstrip().upper().startswith("SELECT "):
+                raise RuntimeError("A sonda aceita somente consultas SELECT.")
+            return execute(sql, params, many, context)
+
+    contagem = dict.fromkeys(("DEVIDO_OBRA", "DEVIDO_ANTES", "NAO_SEI"), 0)
+    somas = dict.fromkeys(("DEVIDO_OBRA", "DEVIDO_ANTES"), 0)
+    agora = timezone.now()
+    with connection.execute_wrapper(somente_select):
+        for cid, dia, antes, obra, chave_obra, l_cmp, l_antes, l_obra in dias:
+            devido, veredito, motivo, evidencia = sondar(cid, dia, antes, obra, agora)
+            if erros_sql:
+                raise erros_sql[0]
+            contagem[veredito] += 1
+            if veredito in somas:
+                somas[veredito] += devido
+            prefixo = f"colab={cid} data={dia}"
+            print(f"EVIDENCIA {prefixo} comparacao.txt:{l_cmp} antes.wrapper:{l_antes} "
+                  f"obra.wrapper:{l_obra} obra_chave={int(chave_obra)} dados={compacto(evidencia)}", flush=True)
+            print(f"DIA {prefixo} antes_min={minutos(antes)} obra_min={minutos(obra)} "
+                  f"devido_min={minutos(devido)} veredito={veredito} motivo={motivo}", flush=True)
+    print(f"ADJUDICA-A: obra_certa={contagem['DEVIDO_OBRA']} antes_certo={contagem['DEVIDO_ANTES']} "
+          f"nao_sei={contagem['NAO_SEI']} min_obra={minutos(somas['DEVIDO_OBRA'])} "
+          f"min_antes={minutos(somas['DEVIDO_ANTES'])}", flush=True)
+
+
+main()
+=== FIM ===
+
+| import | arquivo:linha |
+|---|---|
+| `datetime`, `json`, `sys`, `ExitStack`, `SimpleNamespace` | `sonda_c15.py:8–12` |
+| `connection`, `Q`, `timezone` | `sonda_c15.py:14–16` |
+| `Colaborador` | `app/colaboradores/models.py:283` |
+| `CelulaDia` | `app/escala/models.py:1646` |
+| `_marcar_ausencias`, `montar_grade_prevista_periodo_por_turno` | `app/escala/utils.py:1195,1342` |
+| `Ausencia`, `TipoAusencia` | `app/ponto/models.py:663,565` |
+| `_dia_das_batidas_puro`, `_q_cobertura`, `batidas_apuraveis`, `limites_da_parcial_no_dia` | `app/ponto/turnos.py:3056,2864,2963,2663` |
+
+SONDA-ADJUDICA-A: pronta | dias=24 | prova: r_dia_c16.md:23
+
+## 03/12 19:39 · sessao 55c4462c48d2 · RAZAO-DA-SOBRA · leitura · origem=Code
+
+=== MUT.JSON ===
+{
+  "mutantes": [
+    {
+      "nome": "MUT_FOLHA_ACUMULADOR_DEFAULTDICT",
+      "arquivo": "app/folha/tests/_celulas.py",
+      "antes": "import datetime\nfrom django.utils import timezone\n\n\nclass _EmissorMudo:\n    def _abrir_chamado(self, *a, **k):\n        return None\n\n    def _espelhar_marcos(self, chamado, marcos, *, reaberto):\n        return False\n\n\ndef materializar_e_julgar(colab, empresa, mes, ano, hoje=None):\n    from folha.export import janela_competencia\n    from ponto.management.commands.gerar_celulas import gerar_celulas_periodo\n    from ponto.services.cartorio import contadores, julgar_colab\n    from escala.models import CelulaDia\n    ini, fim = janela_competencia(empresa, mes, ano)\n    hoje = hoje or fim + datetime.timedelta(days=1)\n    gerar_celulas_periodo(ini, fim, hoje=hoje, colaborador_id=colab.id)\n    cels = list(CelulaDia.objects.filter(colaborador=colab, data__range=(ini, fim)).order_by('data'))\n    if not cels:\n        return 0\n    out = contadores()\n",
+      "depois": "import datetime\nfrom collections import defaultdict\nfrom django.utils import timezone\n\n\nclass _EmissorMudo:\n    def _abrir_chamado(self, *a, **k):\n        return None\n\n    def _espelhar_marcos(self, chamado, marcos, *, reaberto):\n        return False\n\n\ndef materializar_e_julgar(colab, empresa, mes, ano, hoje=None):\n    from folha.export import janela_competencia\n    from ponto.management.commands.gerar_celulas import gerar_celulas_periodo\n    from ponto.services.cartorio import julgar_colab\n    from escala.models import CelulaDia\n    ini, fim = janela_competencia(empresa, mes, ano)\n    hoje = hoje or fim + datetime.timedelta(days=1)\n    gerar_celulas_periodo(ini, fim, hoje=hoje, colaborador_id=colab.id)\n    cels = list(CelulaDia.objects.filter(colaborador=colab, data__range=(ini, fim)).order_by('data'))\n    if not cels:\n        return 0\n    out = defaultdict(int)\n"
+    },
+    {
+      "nome": "MUT_OS6_CARTORIO_NAMESPACE_DA_BASE",
+      "arquivo": "app/ponto/tests/test_os6_turno_aberto_saida.py",
+      "antes": "        ambiente = dict(\n            dt=dt, hashlib=hashlib, Counter=Counter, VIVOS=VIVOS, _tl=N(), _tz=tz, _tx_fecho=transacao,\n            carimbar=carimbar, chamados_que_falam_de_batida=lambda c: {dia.isoformat(): chamados},\n            versao_para=lambda *a: None, sem_adesao_no_horizonte=lambda *a: False, com_insumo_dia_sem_trabalho=com_insumo_dia_sem_trabalho,\n            emissao_no_horizonte=lambda *a: False, parcial_so_lista=lambda *a: False,\n            fatos_do_status=lambda *a, **kw: {}, insumos_da_ata=lambda *a: (True, len(batidas) == 2),\n            aplicar_precedencia_na_celula=Mock(), _MOTIVO_REJEICAO_NAO_PROTESTO='nao_protesto',\n        )\n        extrair(CARTORIO, {'ata_do_dia', 'lampadas_do_dia', '_carimbar_isencao', 'dispensar_por_ausencia',\n                          'ata_deste_julgamento', 'veredito_deste_julgamento', 'julgar_celula', 'julgar_colab',\n                          '_julgar_colab_corpo', '_dia_novo_no_ato', 'contadores', 'impressao_insumos',\n                          '_cob_parcial_da_impressao', '_ata_ate_o_teto', 'julgada_antes_deste_julgamento',\n                          'VERSAO_RAZAO_SOBRA', 'medir_razoes_sobras'},\n                ambiente, fonte_real(CARTORIO))\n",
+      "depois": "        ambiente = dict(\n            dt=dt, hashlib=hashlib, VIVOS=VIVOS, _tl=N(), _tz=tz, _tx_fecho=transacao,\n            carimbar=carimbar, chamados_que_falam_de_batida=lambda c: {dia.isoformat(): chamados},\n            versao_para=lambda *a: None, sem_adesao_no_horizonte=lambda *a: False, com_insumo_dia_sem_trabalho=com_insumo_dia_sem_trabalho,\n            emissao_no_horizonte=lambda *a: False, parcial_so_lista=lambda *a: False,\n            fatos_do_status=lambda *a, **kw: {}, insumos_da_ata=lambda *a: (True, len(batidas) == 2),\n            aplicar_precedencia_na_celula=Mock(), _MOTIVO_REJEICAO_NAO_PROTESTO='nao_protesto',\n        )\n        extrair(CARTORIO, {'ata_do_dia', 'lampadas_do_dia', '_carimbar_isencao', 'dispensar_por_ausencia',\n                          'ata_deste_julgamento', 'veredito_deste_julgamento', 'julgar_celula', 'julgar_colab',\n                          '_julgar_colab_corpo', '_dia_novo_no_ato', 'contadores', 'impressao_insumos',\n                          '_cob_parcial_da_impressao', '_ata_ate_o_teto', 'julgada_antes_deste_julgamento'},\n                ambiente, fonte_real(CARTORIO))\n"
+    }
+  ]
+}
+=== FIM ===
+
+- `MUT_FOLHA_ACUMULADOR_DEFAULTDICT` é morto pelo teste novo `test_materializar_e_julgar_acumula_razao_da_sobra`. Com o mutante em memória, `defaultdict(int)` entrega `0` para `sobras_por_razao`, e a soma com `Counter` lança `TypeError`. `app/folha/tests/_celulas.py:25`, `app/folha/tests/test_celulas_acumulador_sem_banco.py:15`, `app/ponto/services/cartorio.py:1164`.
+- `MUT_OS6_CARTORIO_NAMESPACE_DA_BASE` é morto pelos oito testes de OS6 que já existiam na base, incluindo `test_RED_42148_saida_religa_no_corte_carimba_e_fecha_antes_da_baixa`. Esse caso detecta a falha do receiver depois que `contadores()` lança `NameError` por falta de `Counter` no ambiente extraído. O teste novo da folha passou com este mutante. A reversão cobre o bloco `ambiente`/`extrair`, e o import de `Counter` fica fora do trecho. `app/ponto/tests/test_os6_turno_aberto_saida.py:91` (base `027e07fb7`), `app/ponto/tests/test_os6_turno_aberto_saida.py:2`, `app/ponto/tests/test_os6_turno_aberto_saida.py:273`, `app/ponto/tests/test_os6_turno_aberto_saida.py:613`, `app/ponto/services/cartorio.py:2079`, `app/folha/tests/test_celulas_acumulador_sem_banco.py:29`.
+
+Os nove casos do recorte c2 passaram no HEAD. Na rodada adicional, dois casos de renderização ficaram sem validação porque o ambiente não tinha `django.template`. A correspondência com os 14 caídos informados é [nao verificado]. `app/folha/tests/test_celulas_acumulador_sem_banco.py:15`, `app/ponto/tests/test_os6_turno_aberto_saida.py:91`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:408`.
+
+A lista inclui a bateria de fonte, lavra, leitores e PDF, os contratos do horizonte e dos leitores e os inventários que exercitam a fixture na v5. `app/escala/tests/test_razao_sobra_fonte.py:101`, `app/ponto/tests/test_razao_sobra_lavra.py:109`, `app/ponto/tests/test_razao_sobra_leitores.py:131`, `app/ponto/tests/test_razao_sobra_porta_pdf.py:179`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:391`, `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:148`, `app/ponto/tests/test_o219_versao_da_regra.py:79`, `app/ponto/tests/test_e3_isento_na_impressao.py:103`, `app/chamados/tests/test_e1_v6_horizonte.py:36`, `app/escala/tests/test_contract_juiz_escala.py:164`, `app/colaboradores/tests/test_calendario_le_dia_pago.py:276`, `app/colaboradores/tests/test_espuria_tela_retratar_orfa.py:43`, `app/ponto/tests/test_impar_em_aberto.py:94`, `app/folha/tests/test_inventario_competencia.py:237`, `app/ponto/tests/test_inventario_escala.py:160`, `app/ponto/tests/test_inventario_escala.py:242`.
+
+=== MOD ===
+chamados.tests.test_e1_v6_horizonte colaboradores.tests.test_calendario_le_dia_pago colaboradores.tests.test_espuria_tela_retratar_orfa escala.tests.test_contract_juiz_escala escala.tests.test_razao_sobra_fonte folha.tests.test_celulas_acumulador_sem_banco folha.tests.test_inventario_competencia ponto.tests.test_c7_razao_sobra_sem_banco ponto.tests.test_e3_isento_na_impressao ponto.tests.test_impar_em_aberto ponto.tests.test_inventario_escala ponto.tests.test_o219_versao_da_regra ponto.tests.test_os6_turno_aberto_saida ponto.tests.test_razao_sobra_c11_sem_banco ponto.tests.test_razao_sobra_lavra ponto.tests.test_razao_sobra_leitores ponto.tests.test_razao_sobra_porta_pdf
+=== FIM ===
+MUTANTES: n=2
 
 ## 03/12 19:37 · sessao 3fc3cefcd5d7 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
 
@@ -773,20 +1068,4 @@ for mes, a, b in ((11, *sys.argv[1:3]), (12, *sys.argv[3:5])):
 
 HIPOTESE: c | prova: app/docs/RELATO.md:232,1097 e dia_c7/diagnostico.py:16–23,96–126
 
-## 03/12 18:32 · sessao ee0320d557d2 · E4C-F5-82-FALTA · construtor · origem=Code
-
-Escrevi o [teste c24](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_e4c_f5_82_falta.py:11). Ele exige que a guarda recuse a correção quando a disputa eleita, relida sob a trava, já atingiu o limite e `self` ainda tem o contador antigo. [nao verificado]
-
-A sonda em memória passou com `eleita`, falhou na asserção de negócio com `MUT_C23_SELF_NA_ELEITA` e passou após a retirada do mutante. A execução dos quatro módulos parou com `ModuleNotFoundError: No module named 'django.core'`. O resultado da suíte e da trava no banco fica [não verificado]. [Saídas e veredito em r.md](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/r.md:7) [nao verificado]
-
-LEI-AKITA: origem=app/chamados/models.py:2495, testemunha=DisputaSupervisao.permite_correcao_no_cartao na eleita (app/chamados/models.py:2468), RED=test_RED_c24_disponibilidade_rele_a_eleita_sob_a_trava (app/chamados/tests/test_e4c_f5_82_falta.py:11), quem-mais-le=D1 antes e sob a trava (app/chamados/models.py:2547 e app/chamados/models.py:2569) + cartão Web (app/chamados/services/fio.py:526 e app/templates/chamados/partials/_card_atendimento.html:199) + API v2 (app/api/views.py:1164), juizes novos=0, padrao=fonte unica
-
-## 03/12 18:31 · sessao e583eff0ba8e · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
-
-O [r.md](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-175612/app/r.md:1) contém o caso, as duas saídas do teste e a linha LEI-AKITA. [nao verificado]
-
-O teste novo passou com o código atual (`rc=0`). Com `MUT_C9_SEM_FILTRO_MOTIVO`, falhou (`rc=1`) porque `espelho_nunca_bateu` recebeu `(41, 42)` onde esperava `()`. O controle de cobrança indevida passou nas duas execuções. O export foi restaurado byte a byte. (`app/ponto/tests/test_os6_lastro_sem_banco.py:49`, `app/folha/export.py:1412`, `app/r.md:9`)
-
-O módulo sem banco passou com 3 testes. Os dois módulos de folha pararam na importação de `django.contrib` e `freezegun`, respectivamente. Seus testes ficam [nao verificado]. (`app/r.md:53`)
-
-_10039 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10041 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
