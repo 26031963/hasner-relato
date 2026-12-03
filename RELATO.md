@@ -11382,6 +11382,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**03/12 04:07:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:07f5ee1153 (130 car., na trilha privada)
+
 **03/12 03:54:35 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4814ec5a90 (203 car., na trilha privada)
 
 **03/12 03:42:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f8882365d4 (1602 car., na trilha privada)
@@ -17824,3 +17826,5 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 03:47 VAGA 4 Codex OCIOSA (VAGAS-JA-0303-0300): fila 1 sem item andavel -- RAMO2 e E4C em PAREI (OS6/sombra), E4B (OS6, reconciliador.py), DIA-DA-BATIDA (sombra TOMADA), C7 e DESLIGADO-PORTA-DO-CHAMADO em B3 do Ronald, RAZAO-DA-SOBRA travada por lei, E2-PAI espera, RESOLVER espera pouso F5, EXPIRACAO apos ORFAS; instrumento PISTA3-NA-ESTEIRA SEGURADA por CONSUMO-PELO-USAGE-0212-2005 (2). Em voo: RAIOX C1, INVENTARIO C6, ABONO v13. Segue a espera unica.
 - 03:50 colhido RAIOX-DIAS-DERIVA C1/r.rc (03:48) rc=0: a matriz, o preview e o PDF de retidos passam a ler dias_que_seguram (folha/views.py, fora_da_folha.py:186 quantidade_dias_retidos, retidos_pdf.py); 3 testes novos em folha/tests/test_raiox_dias_deriva.py; mutantes do Codex em memoria. Proxima: RED-CERTO da sessao em logs/RAIOX-DIAS-DERIVA/red1 (pid 1702567), depois commit na wt e inteira na pista3
 - 03:56 DESPACHO ABONO-COBERTURA-0303-0400: cura da grade (4o leitor de parciais_pagas_por_dia) + RED/skips/mutantes -> Codex construtor volta14 sobre 25e472806 (logs/ABONO-X-SAIDA-ANTECIPADA/volta14, pid 1715367); suite e opus final novo depois; portoes de dinheiro (DIFF, reversao SHA, hash exportadas) antes do merge
+- 04:02 colhido ABONO-X-SAIDA-ANTECIPADA volta14/r.rc (04:02) -- rc=0: grade le parciais_com_ponta_por_dia (4o leitor), RED verde no recorte, skips removidos (0 faltantes, 240 min S01); commit cb411fb4a na wt; suite14 'ponto escala folha' lancada; depois RED-CERTO/mutantes em Django, opus final novo e portoes de dinheiro
+- 04:06 colhido INVENTARIO-PELA-REGRA inteira6/r.rc (04:05) -- rc=1: Ran 18154, errors=15, todos em selos de crons (chamados test_contract_crons, test_cron_longo_sai_da_medida, core test_contract_crons_duracao_horario); suspeita: colisao com a suite14 do ABONO no mesmo banco (lancada 04:03) ou medida de cron do diff; DESPACHO INVENTARIO-PELA-REGRA: causa -> Codex leitura (tri6, pid 1734549)

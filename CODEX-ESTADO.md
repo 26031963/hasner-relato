@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 03:51** · publicado em **03/12/2026 03:54** (UTC-3)
+> Ultima resposta processada: **03/12/2026 04:07** · publicado em **03/12/2026 04:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 04:07 · sessao fcac63faf0cd · INVENTARIO-PELA-REGRA · leitura · origem=Code
+
+RESUMO: a medida versionada de `sombra.sh` excede a janela em 9 min | proximo: encurtar o processo e medir de novo, com teto de 78 min | onde: app/config/crons.py:271  
+1) Os 15 erros são `config.crons.CronNaoCabe`, lançada por `inicio_derivado` em app/config/crons.py:271.  
+Mensagem: “CRON QUE NAO CABE: `sombra.sh` mede 87 min e o vizinho comeca 05:25; com a tolerancia de 2 min ele teria de comecar 03:56, antes do piso 04:05. Duas saidas, e as duas sao decisao: mover o vizinho para mais tarde, ou encurtar o processo. Nao ha terceira -- comecar antes do piso faria a sombra ler um dump que nao e do dia.” app/config/crons.py:272–276  
+2) O `diff --stat` de `48e42ef7a^` para `48e42ef7a` lista só documentação e testes do inventário. Os arquivos de cron, a medida e os insumos dos 15 caminhos ficaram fora do diff. app/docs/FILA.md:11, app/folha/tests/_inventario_c3_mutantes.py:416, app/ponto/tests/test_inventario_escala.py:424  
+A causa está no JSON versionado: `5188 s` arredondam para `87 min`. A leitura usa o JSON local, sem consultar banco ou log do host. Sem a medida, a mensagem seria `CRON SEM DURACAO MEDIDA`. Estado do host e colisão de banco [nao verificado]. app/config/crons_duracao.json:78, app/config/crons.py:146–160, app/config/crons.py:259–271  
+3) Pela leitura, os 15 também falham na `main` (`cf4ddbd76`): os testes e o cálculo relevante são os mesmos, com `5188 s`, piso `04:05`, vizinho `05:25` e tolerância de `2 min`. Execução na base [nao verificado]. app/config/crons_duracao.json:78, app/config/crons.py:182–183, app/config/crons.py:219, app/config/crons.py:266–271  
+Com a grade atual, a medida precisa cair para `≤ 4680 s`. Mantendo `5188 s`, a alternativa exigiria liberar a janela até pelo menos `05:34`, incluindo rever o `health_crawl` das `05:30`. app/config/crons.py:266–271, app/config/crons.py:350–352, app/config/crons.py:404–406
+
+## 03/12 04:02 · sessao f14af6827a8f · ABONO-X-SAIDA-ANTECIPADA · construtor · origem=Code
+
+RESUMO: marco 07h dispensado, grade e ata com (0, 0) faltantes e supra_juiz sem furo | proximo: Code roda a suíte e opus verifica | onde: app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:92
+
+O crédito lê `parciais_pagas_por_dia` (`app/ponto/services/credito_parcial.py:50`). O teto do motor e o calculador leem `parciais_com_ponta_por_dia` (`app/ponto/motor_calculo_v2.py:1364`, `app/ponto/calculador/alimentacao.py:573`). A grade agora chama as mesmas funções. Para o rótulo e o link, conserva um lançamento por linha, com preferência pelo lançamento da própria data. Para dispensar o marco, consulta todos os períodos retornados. A cobertura de dia inteiro segue o desempate B5-s. (`app/escala/utils.py:1231`, `:1254`, `:1302`, `app/ponto/turnos.py:2878`)
+
+Na base, o RED reproduziu `(1, 1)` faltantes e `FURO_PARCIAL`. Com a cura, o recorte local passou com **14 testes**, usando simulações de Django e ORM. Os dois skips foram removidos. S01 confirmou **240 minutos restantes** no motor e na regra do calculador, e os três invariantes passaram. (`app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:107`, `:111`, `:113`, `:122`, `:139`, `:154`, `:186`, `app/ponto/tests/test_cobparc_marco_no_periodo.py:68`)
+
+**Mutantes rodados em memória**
+
+- **A.** Descartar na grade a parcial movida quando D já tem cobertura. O RED voltou a acusar `(1, 1)` faltantes e `FURO_PARCIAL`. (`app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:107`, `:111`)
+- **B.** Alimentar a grade com as parciais extraídas do dict de cobertura. Com dois lançamentos na mesma data civil, o dict perdeu a parcial que dispensava as 07h e a asserção falhou. (`app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:165`)
+- **C.** Trocar `out[d] = a` por `out.setdefault(d, []).append(a)`. O teste B5-s rejeitou a lista nos desempates por data e por PK. (`app/ponto/turnos.py:2878`, `app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:204`)
+- **S01.** Retirar a parcial movida da lista comum. Motor e calculador voltaram a **300 minutos**, e a asserção de 240 falhou. (`app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:186`)
+
+Suíte oficial, DIFF de dinheiro, reversão com SHA e hash das exportadas [nao verificado]. O comando abaixo usa a pista remota. (`bin/suite.sh:321`)
+
+```bash
+bin/suite.sh --dir /home/ronald/wt-codex-abono-x-saida-antecipada-235957 --only "ponto escala folha"
+```
 
 ## 03/12 03:51 · sessao 3da2a2b019d3 · ABONO-X-SAIDA-ANTECIPADA · construtor · origem=Code
 
@@ -639,22 +670,4 @@ As 46 ocorrências da seção 2 foram reconciliadas em 16 grupos e enviadas ao a
 - **ESC-09** mantém o intervalo do art. 66 da CLT como referência, mas a OJ 355 que o aval interno usa para a rubrica foi cancelada. `app/docs/RELATO.md:15442`, `app/docs/BACKLOG.md:2097`. [Resolução TST 225/2025](https://juslaboris.tst.jus.br/handle/20.500.12178/251919)
 - **Novo achado pela regra de CMP-06**. Um teste exige dobra de feriado em 12×36 em 2026 pela Súmula 444 cancelada. A fábrica de produção aplica o piso por ciclo e mantém a exceção por cláusula. `app/ponto/tests/test_sumula444.py:21–31`, `app/ponto/motor_calculo_v2.py:3888–3899`, `app/core/regua_cct.py:473–479`. [Resolução TST 225/2025](https://juslaboris.tst.jus.br/handle/20.500.12178/251919)
 
-## 03/12 02:18 · sessao d82a9f24091e · - · - · origem=Ronald (tmux)
-
-Classe (10) **MUDOU**. O apply do FERIADO-UM-JUIZ criou os três fechamentos ausentes e preservou os quatro gravados fora do universo. O predicado continua em `app/ponto/services/fechamento.py:501`, e o export continua excluindo a rescisão em `app/folha/export.py:974`. L-090/L-099 seguem em `app/docs/LEIS.md:123,122`. A classe residual está sem dono. O BACKLOG registra a divergência e marcou a aposentadoria por status como superada. `app/docs/RELATO.md:17215,17221,17224` · `app/docs/BACKLOG.md:2288,3113`
-
-BECO-a e BECO-f **MUDARAM** com a porta por motivo de `2ec3775a5`. BECO-f e BECO-b também receberam cura parcial de `7313080f5` para perguntas órfãs e publicação da ação. Os demais sítios existem. `app/folha/portas_retencao.py:37,80,187` · `app/chamados/reconciliador.py:1515,1641` · `app/docs/RELATO.md:16388,17419,17631`
-
-R3b mantém os dez sítios. A validação cadastral de código inválido `3545ebc07` e a decomposição de `falhas` `2613da74a` antecedem a lista. O código e o agregado seguem presentes. `app/folha/export.py:981,986` · `app/folha/porta_export.py:778` · `app/docs/BACKLOG.md:1739,2110`
-
-O R5 da competência 11 registrou zero no delta da segunda rodada. O alarme de órfãs encerráveis sem evento vivo registrou 0/0/0 em seu recorte. O cruzamento com o nominal BECO-a e a incidência atual ficam [nao verificado]. `logs/INVENTARIO-PELA-REGRA/R5b/out.txt:405,407` · `app/docs/RELATO.md:17117,17154`
-
-## 03/12 02:18 · sessao f620f1fdfd3d · - · - · origem=Ronald (tmux)
-
-Enviei 17 linhas consolidadas das seções 1, 3 e 5, com sítios do HEAD, regras e donos. C4 `3d7815248` ficou fora do main e alterou somente testes. Seu recorte manteve ESC-12, AUS-03/05, CMP-02/03/04/14 e FOL-14 vermelhos. `app/docs/RELATO.md:186,210` · `logs/INVENTARIO-PELA-REGRA/red_C4/falhas.txt:1–10`.
-
-ESC-08 e AUS-12 têm os commits históricos `77b869322` e `3c5fd386e`. A H12 já estava no main em `ca278fc4` antes da lista anterior. A C4 alterou o gabarito de CMP-12/13 e deixou sem prova os 400 centésimos de dezembro em CMP-13. `app/folha/export.py:207–214,458–460,970–979` · `app/docs/BACKLOG.md:2036` · `logs/INVENTARIO-PELA-REGRA/ver_C4/r.md:5–6`.
-
-ESC-09 mantém o mínimo de 11 horas do art. 66. O aval interno de HE50 cita a OJ 355, cancelada pela Resolução TST 225/2025. A obra registrada cobre o alerta. `app/docs/RELATO.md:15442` · `app/docs/BACKLOG.md:2097`. [CLT compilada](https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm) · [Resolução TST 225/2025](https://juslaboris.tst.jus.br/handle/20.500.12178/251919?show=full).
-
-_9720 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9722 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
