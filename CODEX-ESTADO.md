@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 00:40** · publicado em **03/12/2026 00:46** (UTC-3)
+> Ultima resposta processada: **03/12/2026 01:12** · publicado em **03/12/2026 01:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 01:12 · sessao 59e30529934e · ORDEM-VIVA-0212-2340 · leitura · origem=Code
+
+PRONTAS: nenhuma (`app/docs/BACKLOG.md:9`, fontes por obra abaixo)  
+E4B-SCA-25-COBRANCA-INDEVIDA | NAO | Dossiê e brief prontos. Aguarda pouso da OS6 por conflito em `reconciliador.py` (`app/docs/RELATO.md:40`, `logs/E4B-SCA-25-COBRANCA-INDEVIDA/PROXIMO.md:3–4`) | construtor após OS6, com RED do 36424 | `logs/E4B-SCA-25-COBRANCA-INDEVIDA/brief1/r.md:1`  
+DIA-DA-BATIDA-JUIZ-UNICO | NAO | A linha exige o pouso da PAR. A F4k foi reprovada por falta de DIFF e p95 (`app/docs/BACKLOG.md:1889`, `logs/DIA-DA-BATIDA-JUIZ-UNICO/PROXIMO.md:3–4`) | RED/provas da F4k, com DIFF e p95 | `logs/DIA-DA-BATIDA-JUIZ-UNICO/F4k/q.md:1`  
+DESLIGADO-PORTA-DO-CHAMADO | NAO | B3 rearmado. A pergunta sobre o aceite com passivo só em dry segue registrada sem resposta expressa (`app/docs/RELATO.md:293,362`) | construtor em espera pela resposta, depois integração e inteira da c18 | `logs/DESLIGADO-PORTA-DO-CHAMADO/c17/q.md:1` (c17), `logs/AVAIS-1515/w2_c10_e_desligado_segue_2911_1925.txt:1` (c18)  
+ORFAS-FOLHA-E-ALARME | NAO | O alarme do item 2 é instrumento. O item 3 foi registrado na RAIZ (`app/docs/BACKLOG.md:2105,2118`, `app/docs/RELATO.md:15204`) | brief da fatia de produto na RAIZ | `logs/VIGIA-ORFAS-NO-ESTADO/brief.md:1` (alarme)  
+MOTOR-LE-O-TURNO | NAO | Dossiê com zero perguntas de lei. Aguarda PAR, DIA e `!` específico para o motor (`logs/MOTOR-LE-O-TURNO/PROXIMO.md:9–10`) | brief de construção sobre a base pós-pouso | `logs/CONTRATO-MOTOR-LE-O-TURNO/contrato.md:1` (contrato de leitura)  
+RESOLVER-PASSA-NA-FRENTE | NAO | F5 base no ar, mas a triagem põe F5-82-FALTA antes. Dossiê canônico [nao verificado] (`app/docs/RELATO.md:992`, `logs/TRIAGEM-DAS-PENDURADAS/r.md:28`) | brief pelo contrato reduzido vigente | `app/docs/BACKLOG.md:2095`  
+EXPIRACAO-DA-ABERTA-COPIA-ANTIGA | NAO | Aguarda DIA e PAR pelo `turnos.py` compartilhado (`app/docs/BACKLOG.md:1216,1965`, `logs/TRIAGEM-DAS-PENDURADAS/r.md:18`) | brief | —  
+SAIDA-NOTURNA-NO-DIA-CERTO | NAO | Matriz D1–D3 decidida e E3 absorvida. A triagem mantém a dependência de DIA. Dossiê canônico [nao verificado] (`app/docs/RELATO.md:4853`, `app/docs/BACKLOG.md:2427`, `logs/TRIAGEM-DAS-PENDURADAS/r.md:42`) | brief sobre a matriz | `app/docs/RELATO.md:4853` (matriz)  
+FERIADO-L097-HERANCA-D1 | NAO | L097-MOTOR no ar. Aguarda RAMO2-HERANCA pelo trecho de herança compartilhado (`app/docs/BACKLOG.md:2250–2251`, `logs/TRIAGEM-DAS-PENDURADAS/r.md:33`) | brief com os dois REDs do caso D+1 | —  
+[nome]-NA-IMPRESSAO | NAO | Horizonte decidido. Aguarda FIO-DUP em `cartorio.py` e o aval exige simulação antes da construção (`app/docs/BACKLOG.md:1965,2741`, `logs/AVAIS-1515/resposta_cura_chega_item1_1811_1925.txt:1`) | brief com a simulação | —  
+DASHBOARD-V2-ROTULO-A-MAO | NAO | UI-PAINEL pousada. A variante do dashboard ficou fora do brief daquela obra. Dossiê e brief próprios [nao verificado] (`app/docs/BACKLOG.md:1292`, `app/docs/RELATO.md:5006`, `logs/UI-PAINEL/censo_v1.r:15`) | brief | —  
+APLICACAO-CONVENCAO-SEM-VIGENCIA | NAO | RÉGUA-DO-PERÍODO no ar. Há desenho proposto para a vigência, com dossiê e brief de construção [nao verificado] (`app/docs/BACKLOG.md:1776,1803`, `logs/aplicacao_convencao/ITEM1_2_DESENHO_E_INSTRUMENTOS_19-10.md:1–3`) | brief do item 1 | —
+
+Ordem da raia PRODUTO do hash informado (`app/docs/BACKLOG.md:8–9`). Consultei os `logs/` no repositório de origem. A versão dos logs no hash é [nao verificado] (`.gitignore:53–54`).
 
 ## 03/12 00:40 · sessao aaf3e4d9d65c · ABONO-X-SAIDA-ANTECIPADA · construtor · origem=Code
 
@@ -370,20 +388,4 @@ Usei os corpos das funções da cópia com dependências de banco substituídas 
 
 `git log -S` e `git log -L` retornaram erro por ausência de `.git` [nao verificado]. O snapshot `f75961342` ainda tem a chamada sem `agora`, `f75961342:app/chamados/juizes.py:371`. O hash da cura posterior informado no anexo fica [nao verificado].
 
-## 02/12 23:42 · sessao f432b094e79f · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
-
-**ABONO-X-SAIDA-ANTECIPADA — cópia `ba5074c67`.** Chamei as funções reais de pontualidade, crédito e lavratura com casos 12x36 em memória, sem banco, logs ou gravação de arquivos. A cópia veio sem metadados Git. Commit posterior de cura **[nao verificado]**. Pontos executados em `app/ponto/motor_calculo_v2.py:1118`, `app/ponto/services/credito_parcial.py:35`, `app/ponto/calculador/periodo.py:430` e `app/ponto/services/dia_pago.py:160`.
-
-| Item | Caso pela regra e resultado na cópia | Classificação |
-|---|---|---|
-| **#1** | 12x36 **19:00–07:00**, E 19:00 em D, S 01:00 em D+1, parcial aprovada **01:00–03:00**. Com a data civil correta **D+1**, são 360 min trabalhados de 720 previstos, 120 min abonados na ponta e **240 min de saída antecipada**. O v2 e o oráculo S5 deram **360** porque a lista é indexada em D+1 e a jornada consulta D. Com o lançamento em D do anexo, ambos também deram 360, pois a janela vira `60–180` e a ponta é `1500–1860`. `app/docs/PROMPTS.md:3031,3074`, `app/docs/LEIS.md:111,117`, `app/ponto/turnos.py:2673-2680`, `app/ponto/services/credito_parcial.py:29-31,62-70`, `app/ponto/motor_calculo_v2.py:1286-1290,1362-1365` | **BUG-NOSSO** para D+1, fila de BO. **NAO-BUG** para o lançamento em D, que é CADASTRO pelo corte vigente. `app/docs/PROMPTS.md:3074` |
-| **#2** | No mesmo caso, `creditos_por_dia` devolveu `{}` com a parcial em D ou D+1. Pela regra, os 120 min cobrem a saída, o atraso é **0** e o crédito de 17/09 fica reservado à parcial sem período. O desconto a mais vem do #1. `app/docs/PROMPTS.md:3031`, `app/ponto/services/credito_parcial.py:35-59`, `app/ponto/motor_calculo_v2.py:1264-1269` | **NAO-BUG** |
-| **#4** | A alimentação busca as parciais com período e `do_dia` repassa `parciais` a `pontualidade_do_dia`. No controle 12x36 **07:00–19:00**, E 07:00, S 17:00 e parcial aprovada 17:00–19:00, o S5 deu **0 min** de saída antecipada, como manda a regra. `app/ponto/calculador/alimentacao.py:568-578,600-604`, `app/ponto/calculador/regras.py:956-963`, `app/docs/PROMPTS.md:3031` | **NAO-BUG** |
-| **#5** | No mesmo controle do #4, `pontualidade_no_dia` da v3 deu **120 min** de saída antecipada. A chamada segue sem `parciais`, inclusive via `reler`. A bateria O280 lê esse caminho. Chamador de produção na cópia **[nao verificado]**. `app/ponto/calculador/periodo.py:460-473,785-789`, `app/ponto/tests/test_o280_bateria_da_lei.py:3628`, `app/docs/BACKLOG.md:1857` | **BUG-NOSSO** na v3, fila de BO |
-| **#6** | 12x36 **07:00–19:00**, E 07:30, S 19:00, parcial aprovada de **30 min sem período**. Pela regra de 17/09, o atraso líquido é **0**. O v2 direto devolveu **30** antes do crédito. A conta do FM e a lavra `motor` deram **0**. A lavra `oraculo` deu **30** porque sobrescreve o valor líquido com o do S5. O teste ainda fixa a divergência. Entrada específica no backlog **[nao verificado]**. `app/ponto/services/fechamento.py:1110-1123`, `app/ponto/services/dia_pago.py:291-298,354-362`, `app/ponto/tests/test_abono_parcial_abate_a_ponta.py:235-249` | **BUG-NOSSO** na lavra S5, fila de BO |
-
-O **v2** alimenta o FM e o `DiaPago motor`. O **#1** pode chegar à rubrica **8069** do TXT pelo FM e ao espelho, calendário e PDF pela lavra `motor`. A grade também chama os juízes de período e batida para classificar a célula e dispensar marcos. O **#6** fica na lavra paralela `oraculo` desde 10/2026, com os leitores de folha e tela consultados usando `motor`. Essa lavra chama o S5 de `alimentacao.py`, enquanto o **#5** está no caminho da v3. A sonda fornecida registrou **0** parciais inteiras na madrugada no recorte. Ocorrência fora desse recorte e desconto efetivo em produção **[nao verificado]**. `app/core/regua_cct.py:428-434`, `app/ponto/services/fechamento.py:1122-1123,1300-1306,1344-1381`, `app/folha/export.py:400-416,463-466`, `app/ponto/services/dia_pago.py:866-889`, `app/ponto/services/espelho.py:426-430`, `app/colaboradores/services/calendario.py:319,694`, `app/relatorios/pdf_espelho.py:840-848`, `app/escala/utils.py:1276-1294`, `app/docs/RELATO.md:398`.
-
-`bin/sombra.sh --bloco` ensaia os crons da manhã na cópia e segura a trava até terminar. Pela ordem anexada, **TURNO-ABERTO** aguarda o ensaio antes do APPLY dos 158, e o deploy da **OS6** depende do carimbo verde quando o portão se aplica. PID 942794, duração e fila efetiva da trava **[nao verificado]**. `bin/sombra.sh:328-351,400-406,451-456`, `bin/sombra_trava.sh:21-38`, `bin/deploy.sh:151-167`.
-
-_9692 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9693 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
