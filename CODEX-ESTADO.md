@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 08:09** · publicado em **03/12/2026 08:10** (UTC-3)
+> Ultima resposta processada: **03/12/2026 08:15** · publicado em **03/12/2026 08:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 08:15 · sessao a2ac9ffcfd1c · PISTA3-CHROMIUM-SAI · construtor · origem=Code
+
+RESUMO: A c8 usa o binding nativo do Chromium como prova da sonda, registra cada erro de comando e faz a falha no fd 3 sair com código `1`. [smoke_feriado_chromium_controlado.js:215](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium_controlado.js:215) · [smoke_feriado_chromium.js:47](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium.js:47) · [smoke_feriado_chromium.js:78](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium.js:78)
+
+| Item | Sítio | RED na c7, em memória | Mutante e motivo da falha | rc do teste c7 / c8 / mutante | [nao verificado]
+|---|---|---|---|---|
+| 1. Sinal da sonda | [Filho controlado:173](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium_controlado.js:173) | O listener tardio preenche o atributo sem chamar a sonda. A c7 publica `pronto: true`. [Teste:97](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_feriado_chromium.py:97) | Restaurar `--dump-dom` e a leitura de `data-smoke-cdp` da c7. Volta a publicar `pronto: true`. | `1 / 0 / 1` | [nao verificado]
+| 2a. Dois erros em voo | [Lançador:47](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium.js:47) | A c7 preserva o primeiro motivo no stdout, mas omite os dois diagnósticos por método antes de `finally`. [Teste:193](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_feriado_chromium.py:193) | Condicionar o registro a `method && (encerrando \|\| !erroFatal)`. O diagnóstico de `Fetch.failRequest` desaparece. | `1 / 0 / 1` | [nao verificado]
+| 2b. Erro no pipe de envio | [Lançador:78](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium.js:78) | A falha injetada no fechamento fica sem diagnóstico e o processo sai com `0`. A c8 registra `CDP fd 3` após `finally` e sai com `1`. [Teste:220](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_feriado_chromium.py:220) | Religar `falha` diretamente ao evento `error` do fd 3. O diagnóstico desaparece e o processo volta a sair com `0`. | `1 / 0 / 1` | [nao verificado]
+
+Em memória, as 27 provas passaram na c8, incluindo as regressões da c4 à c7. A execução direta parou por falta de Node e Chromium. Suite, REDs e mutantes ponta a ponta [nao verificado]. [test_smoke_feriado_chromium.py:29](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_feriado_chromium.py:29) [nao verificado]
+
+```text
+Corrige a origem da medição e os diagnósticos do pipe CDP
+
+OBRA: PISTA3-CHROMIUM-SAI
+LEI-AKITA: padrao=n/a (instrumento)
+```
+
+**FILA** → Code para suite, motivos dos REDs e mutantes → Opus verificador. [nao verificado] [nao verificado]
+
+## 03/12 08:14 · sessao 31a594a13377 · RAIOX-DIAS-DERIVA · construtor · origem=Code
+
+**RESUMO** — C4 corrigiu os oito erros do anexo nas fixtures. Os 116 testes dos quatro módulos e os 10 testes da c3 passaram com adaptações de dependências em memória. [e3_portas_apoio.py:18](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/chamados/tests/e3_portas_apoio.py:18) · [test_raiox_dias_deriva.py:124](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/folha/tests/test_raiox_dias_deriva.py:124) [nao verificado]
+
+A c3 passou a importar `quantidade_dias_retidos` no lavrador. Para furo de espelho, ele copia `dias` e `datas` já publicados em `colabs`. Quando essa contagem não foi publicada, como em férias com batida, ele aplica a função compartilhada com o preview e o PDF à lista que já veio em `itens`. A consulta continua única. Por isso, o dublê passou a publicar a função real, carregada por AST, junto com o resultado fixo da consulta. [retrato_folha.py:1225](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/folha/retrato_folha.py:1225) · [fora_da_folha.py:186](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/folha/fora_da_folha.py:186) · [views.py:427](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/folha/views.py:427) · [retidos_pdf.py:91](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/folha/retidos_pdf.py:91) · [e4_apoio.py:8](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/chamados/tests/e4_apoio.py:8) [nao verificado]
+
+| Erro | Causa | Sítio | Cura | rc |
+|---|---|---|---|---|
+| 7 `ImportError` | Os dublês em `sys.modules` publicavam apenas `fora_da_folha` | `test_e3_degrau_dono_e_porta.py:916`, `test_e3_r3_c5_sem_banco.py:82` e `:145`, `test_e3_r3_c6_sem_banco.py:80` e `:102`, `test_e3_r3_c7_sem_banco.py:143` | Publicar `quantidade_dias_retidos` da fonte real em `chamados/tests/e3_portas_apoio.py:18` | C4 `0` · M1 `1` |
+| 1 `IndexError` | O C5 executa a função real com `furo=[7]` e `itens=[]`. A c3 passou a montar `colabs` percorrendo `itens`, que nesse caso estava vazio | `chamados/tests/test_e3_r3_c5_sem_banco.py:19`, `:31` e `:42`, `folha/fora_da_folha.py:231` | Declarar em `itens` o mesmo retido por `furo_espelho` já presente em `furo` e `dias` | C4 `0` · M2 `1` |
+
+**RED-CERTO.** Reusei os testes do anexo com as asserções originais. Em memória, **M1** omitiu `quantidade_dias_retidos` do módulo falso e reproduziu os sete `ImportError`. **M2** restaurou `itens=[]` e `fora_por_motivo={}` com `furo=[7]` e reproduziu o `IndexError` em `colabs[0]`. [e3_portas_apoio.py:18](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/chamados/tests/e3_portas_apoio.py:18) · [test_e3_r3_c5_sem_banco.py:31](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/chamados/tests/test_e3_r3_c5_sem_banco.py:31) [nao verificado]
+
+**Validação local.** Os oito casos do anexo passaram na execução direta. Nos quatro módulos completos, a execução direta retornou `rc=1` por dois imports de Django que já falhavam na base. Com esses dois pontos adaptados em memória, rodaram 116 testes com `rc=0`. Os dois módulos da c3 rodaram 10 testes com `rc=0`, usando os corpos reais e dublês de Django e ReportLab. A execução oficial do `red_C3` e da inteira4 sobre a C4 segue **[nao verificado]**. [chamados/juizes.py:8](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/chamados/juizes.py:8) · [tarefa_do_dia.py:567](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/chamados/services/tarefa_do_dia.py:567) · [requirements.txt:13](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/requirements.txt:13) · [requirements.txt:28](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/requirements.txt:28) [nao verificado]
+
+```text
+RAIOX-DIAS-DERIVA C4: alinhar os dublês do retrato à fonte de dias
+
+OBRA: RAIOX-DIAS-DERIVA
+LEI-AKITA: origem=folha/fora_da_folha.py:186, testemunha=chamados/tests/e3_portas_apoio.py:18, RED=chamados/tests/test_e3_r3_c5_sem_banco.py:31+chamados/tests/test_e3_r3_c5_sem_banco.py:82, quem-mais-le=folha/retrato_folha.py:1241+folha/views.py:427+folha/retidos_pdf.py:91, juizes novos=0, padrao=Single Source of Truth
+```
+
+**FILA** — Code roda os quatro módulos, `red_C3` e a inteira4, conferindo os motivos dos dois REDs. Depois, opus faz a verificação final. [docs/LEIS.md:147](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/docs/LEIS.md:147)
 
 ## 03/12 08:09 · sessao 584dd41224d9 · TURNO-ABERTO-CLASSE · leitura · origem=Code
 
@@ -1009,22 +1054,4 @@ LEI-AKITA: origem=app/chamados/tests/test_c2_endpoints_janela.py, testemunha=cha
 OBRA: E4C-F5-82-FALTA
 ```
 
-## 03/12 07:33 · sessao f43c26773fe5 · - · - · origem=Ronald (tmux)
-
-A suíte real depende de SSH e, na rota local, de Docker e PostgreSQL. O `--seco` valida os rótulos e imprime o comando, com saída antes dessas rotas. [bin/suite.sh:302](/home/ronald/wt-codex-situacao-leitor-cru-050637/bin/suite.sh:302), [bin/suite.sh:377](/home/ronald/wt-codex-situacao-leitor-cru-050637/bin/suite.sh:377), [bin/suite.sh:564](/home/ronald/wt-codex-situacao-leitor-cru-050637/bin/suite.sh:564) [nao verificado]
-
-Na base, o selo de batida executável via `unittest` passou em 6 de 6 testes. Os módulos `django.core`, `django.db` e `rest_framework` estão indisponíveis no Python local [nao verificado por arquivo:linha]. [api/tests/test_l030_selo_porta.py:1](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/api/tests/test_l030_selo_porta.py:1) [nao verificado]
-
-Para o RED local, a fonte da base pode ser lida em memória com `git show`. As situações do teste de lote devem vir das `CHOICES`. A catraca pode receber diretamente uma fonte com `return colab.situacao == 'desligado'`, seguindo o padrão de mutantes do selo de posto. [colaboradores/models.py:295](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/colaboradores/models.py:295), [colaboradores/tests/test_selo_marca_do_posto_um_escritor.py:240](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/colaboradores/tests/test_selo_marca_do_posto_um_escritor.py:240) [nao verificado]
-
-A forma por objeto precisa aceitar `SimpleNamespace` sem PK, pois a porta avalia uma situação proposta antes de gravá-la. Os testes existentes também cobram 403 sem batida para férias e situação inválida, 401 no refresh de situação legada `inativo` e o bloco de recusa por desligamento nos dois kernels. [colaboradores/services/colaborador.py:55](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/colaboradores/services/colaborador.py:55), [api/tests/test_l030_batida_pela_porta.py:65](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/api/tests/test_l030_batida_pela_porta.py:65), [api/tests/test_api_login.py:238](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/api/tests/test_api_login.py:238), [ponto/tests/test_afastado_nunca_bloqueia.py:33](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/ponto/tests/test_afastado_nunca_bloqueia.py:33) [nao verificado]
-
-## 03/12 07:33 · sessao 14f706698723 · - · - · origem=Ronald (tmux)
-
-`padrao=juiz unico` consta no glossário e é aceito no campo da LEI-AKITA. [GLOSSARIO.md](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/docs/GLOSSARIO.md:12) [PLANO-PADROES.md](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/docs/PLANO-PADROES.md:58)
-
-O recorte real usa SSH para `pista3`, pode gerar um `commit-tree` e atualiza a ref da pista. O fallback executa Docker com rede e banco. `--seco` retorna após validar e imprimir a seleção. [suite.sh](/home/ronald/wt-codex-raiox-dias-deriva-033939/bin/suite.sh:302) [suite.sh](/home/ronald/wt-codex-raiox-dias-deriva-033939/bin/suite.sh:379) [suite.sh](/home/ronald/wt-codex-raiox-dias-deriva-033939/bin/suite.sh:438) [suite.sh](/home/ronald/wt-codex-raiox-dias-deriva-033939/bin/suite.sh:564) [nao verificado]
-
-Os dois selos estruturais podem rodar em memória com `unittest.TestCase` no lugar de `SimpleTestCase`, conforme receita do próprio selo de turno. A sessão verifica cada RED na base e no mutante. [test_medida_turno_do_par.py](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/core/tests/test_medida_turno_do_par.py:28) [test_retrato_folha_um_derivador.py](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/folha/tests/test_retrato_folha_um_derivador.py:28) [PROMPTS.md](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/docs/PROMPTS.md:3225)
-
-_9794 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9796 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
