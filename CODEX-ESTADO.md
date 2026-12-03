@@ -1,7 +1,182 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 06:48** · publicado em **03/12/2026 06:48** (UTC-3)
+> Ultima resposta processada: **03/12/2026 06:55** · publicado em **03/12/2026 06:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 06:55 · sessao 2703918a5049 · TURNO-ABERTO-CLASSE · leitura · origem=Code
+
+RESUMO — A sonda compara os seis pares de empresa e competência com o recibo, em uma única transação `READ ONLY`, e aplica a máscara de `observacao` em memória (`ta_apply_v8.py:385-392`, `ta_apply_v8.py:469-474`, `ta_apply_v8.py:723-727`, `bin/sombra_regras_pessoais.py:29-33`, `bin/sombra_regras_pessoais.py:110`). Resultado em PROD [nao verificado].
+
+```python
+import hashlib
+import json
+import re
+from hashlib import sha256
+
+from django.db import connection, transaction
+from django_tenants.utils import schema_context
+
+from ponto.models import FechamentoMensal
+
+
+# ta_apply_v8.py:385-392 (anexo).
+HASH_RECIBO = {
+    (2, 9): "f59f45f0929fcf2ad826c40d5e3cfc62f4fbfd27fd74d3c0f4dbad4b340256d0",
+    (2, 10): "14aaf408f4b01807d841db08e683e61952f864678102ad6ad2697f1df2984579",
+    (3, 9): "49235d96bbea93b2eb6fcf0c4671ba04a3dd5c2d8b15f6bc1f0216be90fd872c",
+    (3, 10): "99407f8af06485f41961713fee8a62fdea608af44679f2d51bca0f9d1316ec79",
+    (4, 9): "e5b9fe7172f6f8c6314e75e4a72776ef155c21f25ffe57156ad815ccf3a66e81",
+    (4, 10): "41cfba0fa5898e7bf4b96a017ec7953b7f552fc6f8cd5a801af7fa478d254fb4",
+}
+
+
+# ta_apply_v8.py:404-405 (anexo).
+def serializar(objeto):
+    return json.dumps(objeto, default=str, ensure_ascii=False, sort_keys=True)
+
+
+# ta_apply_v8.py:419-420 (anexo).
+def digest(texto):
+    return sha256(texto.encode("utf-8")).hexdigest()
+
+
+# ta_apply_v8.py:436-438 (anexo).
+def valores(qs):
+    campos = [campo.attname for campo in qs.model._meta.concrete_fields if not campo.primary_key]
+    return list(qs.order_by("pk").values("pk", *campos))
+
+
+# bin/sombra_regras_pessoais.py:21-24.
+MANTER = r'^(\d{4}-\d{2}-\d{2}([T ][0-9:.+Z-]{2,32})?|\d{1,2}:\d{2}(:\d{2})?|[a-z][a-z0-9_]{0,19}|[A-Z]{1,4}|\d+x\d+|True|False|None|\d{1,6}([.,]\d+)?)$'
+MASCARADO = r'^(\[[A-Z0-9/_ .-]{2,40}\] ?)?… [0-9a-f]{10}$'
+_MANTER, _MASCARADO = re.compile(MANTER), re.compile(MASCARADO)
+_MARCADOR = re.compile(r'^(\[[A-Z0-9/_ .-]{2,40}\] ?)')
+
+
+# bin/sombra_regras_pessoais.py:29-33.
+def texto(s):
+    if not isinstance(s, str) or s == '' or _MANTER.match(s) or _MASCARADO.match(s):
+        return s
+    m = _MARCADOR.match(s)
+    return '%s… %s' % (m.group(1) if m else '', hashlib.sha1(s.encode('utf-8')).hexdigest()[:10])
+
+
+def sondar_hashes():
+    # bin/sonda_leitura.sh:38-46, bin/sonda_leitura.sh:93-97.
+    if connection.vendor != "postgresql" or connection.settings_dict["HOST"] != "saas_db":
+        raise RuntimeError("A sonda exige PostgreSQL no host de produção saas_db.")
+    if connection.in_atomic_block or not connection.get_autocommit():
+        raise RuntimeError("A sonda exige uma transação própria de leitura.")
+
+    # ta_apply_v8.py:469-474 (anexo), app/chamados/tests/cef_c3_sonda.py:20-22.
+    with schema_context("juliani"), transaction.atomic(durable=True):
+        with connection.cursor() as cursor:
+            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+            cursor.execute("SELECT current_database(), current_schema()")
+            if cursor.fetchone() != ("saas_hasner", "juliani"):
+                raise RuntimeError("A sonda exige o banco saas_hasner e o schema juliani.")
+
+        for (emp, mes), recibo in HASH_RECIBO.items():
+            # ta_apply_v8.py:723-727 (anexo).
+            linhas = valores(FechamentoMensal.objects.filter(
+                colaborador__empresa_id=emp, mes=mes, ano=2026,
+            ))
+            cru = digest(serializar(linhas))
+
+            # bin/sombra_regras_pessoais.py:110, bin/sombra_mascara_pessoal.py:44-55.
+            linhas_mascaradas = [
+                {**linha, "observacao": texto(linha["observacao"])}
+                for linha in linhas
+            ]
+            mascarado = digest(serializar(linhas_mascaradas))
+
+            print(
+                f"HASH emp={emp} comp={mes:02d}/2026 linhas={len(linhas)} "
+                f"cru={cru[:12]} mascarado={mascarado[:12]} recibo={recibo[:12]} "
+                f"igual_cru={cru == recibo} igual_mascarado={mascarado == recibo}",
+                flush=True,
+            )
+
+
+sondar_hashes()
+```
+
+## 03/12 06:52 · sessao 664861da6467 · TURNO-ABERTO-CLASSE · leitura · origem=Code
+
+RESUMO: a guarda parou antes do lote, só em 10/2026 da empresa 2 (`sombra.out:4-10`, `ta_apply_v8.py:306-312`) | proximo: medir os seis hashes em prod, com e sem a transformação de `observacao` (`ta_apply_v8.py:723-727`, `bin/sombra_regras_pessoais.py:29-33`) | onde: `HASH_RECIBO` em `ta_apply_v8.py:385-392`
+
+### 1. De onde vem o esperado
+
+O v8 lê o esperado da constante `HASH_RECIBO`. Para emp. 2, 10/2026, espera `14aaf408f4b0…`; a sombra leu 533 linhas e calculou `6746a6a25edd…`. A guarda compara os seis SHA-256 por igualdade. A contagem é emitida para diagnóstico. `ta_apply_v8.py:385-392, 723-741`; `sombra.out:4-10`.
+
+O RELATO registra que o script foi guardado em `logs/TURNO-ABERTO-CLASSE/apply_v8/ta_apply_v8.py` às 22:20 de 02/12, e que a guarda de 09/10 já existia no v3 às 20:23. O caminho do recibo **original**, quem extraiu os seis hashes, o comando usado e a hora da leitura que produziu `14aaf408…` estão **[nao verificado]**. A foto de reversão é outro artefato. O v8 a grava na sombra antes da guarda, e em `SO_FOTO` só a grava depois da guarda. O destino de prod é `/app/logs/TURNO-ABERTO-CLASSE/reversao_comp11_v5.json`. `app/docs/RELATO.md:82,211`; `ta_apply_v8.py:277-300,349`; `sombra.out:3`.
+
+O hash cobre todas as linhas de `ponto_fechamentomensal` das empresas 2, 3 e 4, em setembro e outubro de 2026. O FK de `Colaborador` serve para filtrar pela empresa atual. O conteúdo é `pk` mais **todos os campos concretos** de `FechamentoMensal`, em ordem de `pk`: `colaborador_id`, mês, ano, status, horas e rubricas, minutos e dias, DSR, banco, inconsistências, motivos e causa do espelho, `observacao`, `aprovado_por_id` e todos os carimbos, inclusive `criado_em`, `atualizado_em`, `previsto_em` e `derivado_em`. O script serializa com `json.dumps(default=str, ensure_ascii=False, sort_keys=True)` e aplica SHA-256 ao UTF-8. `ta_apply_v8.py:404-405,419-420,436-438,723-727`; `app/ponto/models.py:401-482`.
+
+### 2. A máscara explica a divergência?
+
+**A máscara toca o hash. A causa desta divergência está [nao verificado].** O `--refazer` restaura o dump e roda a máscara pessoal. Ela aplica `R.texto` a `FechamentoMensal.observacao` e grava só essa coluna nas linhas alteradas. Vazio, códigos aceitos e texto já mascarado ficam como estão. Outro texto vira `… <sha1[:10]>`, preservando o marcador inicial quando houver. Isso pode mudar o SHA com as mesmas 533 linhas e os mesmos valores de folha. `bin/sombra.sh:236-273`; `bin/sombra_regras_pessoais.py:21-33,110`; `bin/sombra_mascara_pessoal.py:44-65`; `ta_apply_v8.py:436-438,723-727`.
+
+A regra roda para toda a tabela, sem condição de empresa ou mês. Se o recibo veio do gravado bruto e só esse grupo tinha texto que a regra transformaria no snapshot comparado, o padrão de um único par divergente é compatível com a máscara. A distribuição das observações e a origem bruta ou mascarada do recibo estão **[nao verificado]**. A hora no nome da reversão identifica a execução do v8. O dump pode vir do backup mais recente ou de `--dump-agora`, conforme a chamada. `bin/sombra_mascara_pessoal.py:44-65`; `bin/sombra.sh:239-253`; `ta_apply_v8.py:275-282`; `sombra.out:3-9`.
+
+### 3. Sonda SELECT em prod
+
+Para cada um dos seis pares, emitir `n`, `sha_bruto`, `sha_com_mascara` e a contagem de observações transformadas, sem imprimir o texto. No corpo da sonda, copiar `texto` e seus padrões literalmente de `bin/sombra_regras_pessoais.py:16-33`. A consulta e a serialização são as da guarda. `ta_apply_v8.py:404-405,419-420,436-438,723-727`.
+
+```python
+from hashlib import sha256
+import json
+
+from django.db.models import F
+from ponto.models import FechamentoMensal
+
+def digest(linhas):
+    payload = json.dumps(linhas, default=str, ensure_ascii=False, sort_keys=True)
+    return sha256(payload.encode("utf-8")).hexdigest()
+
+campos = [
+    campo.attname for campo in FechamentoMensal._meta.concrete_fields
+    if not campo.primary_key
+]
+grupos = {(emp, mes): [] for emp in (2, 3, 4) for mes in (9, 10)}
+qs = FechamentoMensal.objects.filter(
+    ano=2026, mes__in=(9, 10), colaborador__empresa_id__in=(2, 3, 4),
+)
+for linha in qs.order_by("pk").values("pk", *campos, empresa=F("colaborador__empresa_id")):
+    grupos[linha.pop("empresa"), linha["mes"]].append(linha)
+
+for (emp, mes), bruto in sorted(grupos.items()):
+    mascarado = [dict(linha, observacao=texto(linha["observacao"])) for linha in bruto]
+    mudou = sum(a["observacao"] != b["observacao"] for a, b in zip(bruto, mascarado))
+    print(emp, mes, len(bruto), digest(bruto), digest(mascarado), mudou)
+```
+
+Se, **para o mesmo snapshot do dump**, o bruto reproduzir `14aaf408…` e a transformação reproduzir `6746a6a25edd…`, a máscara explica o resultado. Se o bruto já divergir de um recibo comprovadamente bruto, comparar as duas fotos por `pk` e por campo, incluindo linhas que entraram ou saíram do filtro de empresa. Uma sonda de hoje mede o estado de hoje. Sem a foto original ou o dump correspondente, a diferença histórica por linha fica **[nao verificado]**. `ta_apply_v8.py:436-438,723-741`; `bin/sombra.sh:239-260`; `sombra.out:5`.
+
+Para atribuir uma alteração em prod, usar a janela entre a leitura **original do recibo** e o snapshot **do dump**. As duas horas estão **[nao verificado]**. No ORM, `q = FechamentoMensal.objects.filter(colaborador__empresa_id=2, mes=10, ano=2026)` é o recorte. Os sinais são estes. `ta_apply_v8.py:723-727`.
+
+| Hipótese | SELECT e interpretação |
+|---|---|
+| **Reabertura ou aprovação** | Ler `PeriodoFechado.objects.filter(empresa_id=2, mes=10, ano=2026).values("pk", "ativo", "reaberto_em", "reaberto_por_id")`. No `LogAuditoria` da janela, buscar `reabrir_fech_colab` com `objeto_id__in=q.values("pk")`, `reavaliar_vazios` para emp. 2/10 e `editar` de `PeriodoFechado` pelo PK do período. Reabertura individual ou em lote pode mudar status e aprovação sem atualizar `atualizado_em`. Aprovar em lote também pode escrever `observacao`. `app/ponto/services/fechamento.py:1445-1476,1559-1579`; `app/ponto/views.py:1390-1395,1443-1459,1482-1486,1575-1579`. |
+| **Regeneração, invalidação ou recálculo** | Ler `q.values("pk", "colaborador_id", "status", "criado_em", "atualizado_em", "previsto_em", "derivado_em", "aprovado_em")` e cruzar com `CelulaDia.objects.filter(colaborador__empresa_id=2, data__range=janela_fechamento(10, 2026, 2), regenerada_em__range=(t0, t1))` e a auditoria `regenerar_celulas_vinculo` dos vínculos desses colaboradores. A regeneração pode chamar recálculo pela competência do fato. Um recálculo pode criar linha ou mover carimbos com rubricas iguais. A invalidação pode apenas zerar um carimbo de frescor. `app/ponto/janelas.py:36-57`; `app/ponto/portas/celula.py:369-394,490-503`; `app/ponto/services/fechamento.py:1050-1054,1237-1262,1287-1290,1752-1758,1793-1801`. |
+| **Apply anterior** | O v8 desta execução parou antes do lote. A lista de DML do v8 exclui `FechamentoMensal`. Um apply de **recálculo** é candidato, mas `derivado_em` sozinho não identifica o comando nem o autor. O comando `recalcular_fechamento --apply` tem foto própria em `/app/logs/recalculo/`. A execução anterior e sua autoria estão **[nao verificado]**. `sombra.out:10-12`; `ta_apply_v8.py:306-312,427-429,788-802`; `app/ponto/management/commands/recalcular_fechamento.py:117-147`. |
+
+### 4. O que refazer e qual aval vale
+
+**Refazer a coleta do recibo antes de `SO_FOTO`.** O v8 em `SO_FOTO` já exige o recibo, então serve para gerar a reversão após a conferência. O comando original do recibo está **[nao verificado]**. Para a nova etapa, com nomes propostos para os arquivos da obra, a chamada exata do wrapper é esta. `ta_apply_v8.py:297-300,739-741`; `bin/codex_pergunta.sh:10-13,787-798`.
+
+```bash
+CODEX_OBRA=TURNO-ABERTO-CLASSE CODEX_PAPEL=sonda \
+  bin/codex_pergunta.sh \
+  --sonda logs/TURNO-ABERTO-CLASSE/recibo_v8/sonda.py \
+  dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362 \
+  logs/TURNO-ABERTO-CLASSE/recibo_v8/pergunta.md \
+  logs/TURNO-ABERTO-CLASSE/recibo_v8/resposta.md
+```
+
+- **Se for só máscara**, preservar os seis esperados brutos para `SO_FOTO` e `APPLY`, e fornecer ao `SOMBRA_REAL` os seis esperados calculados com a máscara a partir da mesma base verificada. Manter a igualdade integral dos seis hashes na entrada e a comparação integral antes/depois em cada ambiente. Se houver **mudança real**, identificar e registrar o delta em relação ao recibo anterior antes de aceitar a nova base. O RELATO aponta o reensaio em `logs/TURNO-ABERTO-CLASSE/sombra_v8/lanca.sh`. O conteúdo do lançador está **[nao verificado]**. `ta_apply_v8.py:348-349,385-392,739-741,788-802`; `bin/sombra.sh:482-493`; `app/docs/RELATO.md:39,82`.
+- **A coleta SELECT não exige aval de apply.** Para saber se a competência está entregue agora, consultar `competencia_entregue(emp, mes, 2026, registro=True)` para 09/10 nas empresas 2, 3 e 4 e para 11 nas empresas 2 e 3. O predicado é TXT vigente. O registro de 02/12 às 19:46 apontava 09 exportada nas três, 10 paga sem export em 2/3 e 11 aberta. O estado atual em prod está **[nao verificado]**. `bin/codex_pergunta.sh:21-27`; `app/folha/export.py:661-699`; `app/docs/RELATO.md:184`.
+- **O apply autorizado da obra é o de 11**, condicionado à reversão prévia, à prova de preservação e à prova de frota. O v8 veta 11 entregue em 2 ou 3. Se a investigação pedir correção em **09 guardada**, isso exige `!` pela regra de dinheiro. **10 saiu da guarda** pelo aval GUARDA-10-B-2511. Se houver diferença entre devido e pago à mão, o destino registrado é a lista ao DP. Emitir um novo recibo por SELECT apenas mede esses estados. `app/docs/PROMPTS.md:2967,3358`; `ta_apply_v8.py:350-353,713-718`; `app/ponto/services/fechamento.py:37-50`; `.claude/skills/dinheiro-e-exportacao/SKILL.md:18-34`.
 
 ## 03/12 06:48 · sessao 1c26e5176c4f · C7-TELA-ADMIN-ENCERRA · construtor · origem=Code
 
@@ -562,26 +737,4 @@ A cópia falha na catraca de linhas. A revisão também encontrou mudança no ab
 
 RED v13 com 10 quedas, GREEN informado e `periodos=()` com 20 quedas, conforme o relato fornecido. Logs, DIFF por rubrica em produção, reversão com SHA e hashes das exportadas [não verificado].
 
-## 03/12 05:22 · sessao adca140f283e · E4C-F5-82-FALTA · construtor · origem=Code
-
-Implementei a c14 na cópia. A API v2, o cabeçalho do fio e o N3 leem o mesmo eleitor. O ID, o contador e a permissão de correção da API passam a usar a disputa eleita. [API v2](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/views.py:1040) · [Fio](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/services/fio.py:365) · [N3](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/ponto/management/commands/escalonar_chamados_supervisao.py:149)
-
-Os três casos falharam na c13 e passaram com a cura na prova em memória. Os quatro mutantes isolados restauraram a eleição pela pergunta de menor PK na lista, a avaliação da permissão com todas as perguntas do cartão, o ID da disputa da pergunta-âncora no resumo do APK e o `.first()` sem desempate no N3. Cada mutante derrubou seu caso. Os dois RED da c12 estão preservados. [Mutantes](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/r.md:22) · [RED da c12](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/r.md:29)
-
-`py_compile` passou em oito módulos. O Django local parou no import de `django.core`, então o RED-CERTO de integração está **[nao verificado]**. O `r.md` traz os comandos exatos e a mensagem com o censo atualizado da LEI-AKITA. A entrega ficou sem commit pela proibição expressa no brief. [Evidência local](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/r.md:51) · [Mensagem preparada](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/r.md:57) [nao verificado]
-
-## 03/12 05:21 · sessao 6e65177cd2d9 · DESLIGADOS-RETIDOS-UNIVERSO · construtor · origem=Code
-
-A c2 substitui a leitura de `bin/fio_estado.py` por um dublê local que compara `censo` e `esperado` no carimbo. A única alteração está no [teste de publicação](/home/ronald/wt-codex-desligados-retidos-universo-044647/app/chamados/tests/test_desligados_retidos_por_furo_espelho.py:38).
-
-- **RED/GREEN local.** A c1 reproduziu o `FileNotFoundError` na linha 38 com a montagem exclusiva de `app/` simulada. A c2 passou na mesma simulação e verificou a publicação no JSON e na saída do vigia. [Teste corrigido](/home/ronald/wt-codex-desligados-retidos-universo-044647/app/chamados/tests/test_desligados_retidos_por_furo_espelho.py:108) [nao verificado]
-- **Mutante.** Em memória, troquei `_desl = sorted(cid for cid, c in _colabs.items() if esta_desligado(c))` por `_desl = []`. No subteste `furo_espelho`, o censo publicou `0` e a asserção esperava `1`. [Regra](/home/ronald/wt-codex-desligados-retidos-universo-044647/app/folha/fora_da_folha.py:182) · [Asserção](/home/ronald/wt-codex-desligados-retidos-universo-044647/app/chamados/tests/test_desligados_retidos_por_furo_espelho.py:118)
-- **Três módulos.** A execução conjunta parou na importação de `django.core`. O resultado da suíte conjunta segue [nao verificado]. [Ponto da falha](/home/ronald/wt-codex-desligados-retidos-universo-044647/app/manage.py:11) [nao verificado]
-
-O commit ficou pendente pela restrição de escrita em `.git` declarada no ambiente. [nao verificado por tentativa de escrita] [nao verificado]
-
-```text
-LEI-AKITA: origem=app/chamados/tests/test_desligados_retidos_por_furo_espelho.py (teste dependia de bin/ do host), testemunha=esta_desligado, RED=o proprio teste no red1 refeito, quem-mais-le=bin/tests/test_fio_estado.sh (cobre o fio_estado real), juizes novos=0, padrao=Architectural Invariants + Fitness Functions [nao verificado]
-```
-
-_9758 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9760 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
