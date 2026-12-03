@@ -1,7 +1,45 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 10:56** · publicado em **03/12/2026 10:56** (UTC-3)
+> Ultima resposta processada: **03/12/2026 11:02** · publicado em **03/12/2026 11:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 11:02 · sessao 2cb63d4437a1 · PISTA3-NA-ESTEIRA · verificador · origem=Code
+
+BLOQUEIA 1
+
+**O `OK` do selo ainda descreve uma rota que `bin/suite.sh` não executa.** A mensagem diz que “o aceite nunca cai na VM”. No pouso, depois do aceite, a porta segue para a trava se o certificador devolve `1` com `espera` efetivo `0`, ou se o vermelho remoto é comprovado. A mesma mensagem diz que “o resto fica na VM”, mas `--seco` sai antes da rota e da trava. O cabeçalho novo também precisa registrar que, no recorte e no `pre-opus`, os códigos remotos `3` e `75` viram `1`. `bin/tests/test_suite_rota_pista.sh:9–11,241–246,528–529` · `bin/suite.sh:312–319,654–677,683–692,758–761`
+
+**RED da rota e mutantes.**
+
+- **As duas recusas cobradas no c17 foram corrigidas no teste.** Pelas asserções antigas, `recusa` e `recusa_nua` reprovam porque esperam uma ida à trava e recebem zero. Na sonda em memória da rota c18, ambas saíram `71`, com uma chamada de `espera`, zero de `log` e sem liberar a VM. O selo novo exige aceite do job, `ERRO-INFRA` desse job e o motivo específico. O literal `3 tentativas` de `recibo incompleto` também aparece após uma só tentativa, pois o `71` encerra a coleta. Execução integral com `rc 1` no c17 e `rc 0` no c18 [nao verificado]. `r.md:4` · `bin/tests/test_suite_rota_pista.sh:199–206,277–297,380,403` · `bin/suite.sh:602–617`
+- **`recusa_qualquer_71` morre pelo motivo certo.** Com `imagem=` e `oom=0`, o mutante atravessa a divergência SSH `255` × recibo `71`, chama `log` uma vez e termina com o mesmo `71`. A contagem de `log` e a exigência do diagnóstico de divergência pegam a regressão. **`recusa_com_imagem` também morre.** A rota da cópia busca o log do job e imprime `rc=71 -> 71`. O mutante libera a VM antes do log, acionando a asserção de ida à trava. Confirmei esses efeitos em memória com Git e trava dublados. Todas as âncoras do c18 tiveram uma ocorrência e as substituições passaram em `bash -n`. `bin/tests/test_suite_rota_pista.sh:72–74,86–87,292–305,381,386–395,430–478` · `bin/suite.sh:611–635,675–691`
+- **O selo mede efeitos da porta da cópia.** A fixture fornece respostas SSH e registra chamadas. O código real de `suite.sh` decide o aceite, o diagnóstico, a busca do log e se libera a trava. Para OOM no pouso e histórico ambíguo, as asserções cobradas no c17 continuam no selo de pouso. A régua aborta antes da suíte se um selo de host sair com erro. `bin/tests/test_suite_rota_pista.sh:29–46,147–159,277–297` · `bin/suite.sh:542–548,599–635,683–692` · `bin/tests/test_suite_pouso_na_pista.sh:487–498,559–562,609–624` · `bin/regua.sh:138–145`
+
+**Escritas, relógio e campos.**
+
+- **Diretório temporário.** A fixture aponta `git init`, `git commit` e `git worktree add` para a árvore criada sob `$T`. Há uma saída possível fora dos temporários: a fixture chama `--volta` e preserva `VOLTA_PORQUE` do ambiente. Se a variável apontar para fora, a porta redireciona o stderr do helper para esse caminho. Efeitos de hooks Git e escritas externas em execução [nao verificado]. `bin/tests/test_suite_rota_pista.sh:19–31,139–150,225–230,425–447` · `bin/suite.sh:210–219`
+- **Segundo escritor.** No pouso vermelho, a porta publica o bloco recortado em `espera.job` e entrega esse arquivo ao juiz, que lê uma cópia privada. O mutante de reescrita continua sendo detectado pelo `cmp` do dublê. A ressalva do c17 continua válida: a asserção exige a ausência de um diagnóstico do juiz, que também pode faltar por outra falha. `bin/suite.sh:559–595,625–628,654–656` · `bin/pista_certifica.sh:26–30` · `bin/tests/test_suite_pista_c16.sh:51–59,208–212,316–322`
+- **Relógio fora da borda.** O corte usa o dobro da espera e preserva a fração de meio segundo. Um `rodando desde` posterior ao `ping` ainda produz restante maior que a duração medida. Ocorrência em produção [nao verificado]. `bin/suite.sh:462–470,499–512`
+- **Campo com dois significados.** No recorte, `71` pode ser o código transportado de um job com recibo válido ou a saída de infra. O selo distingue os dois pela linha `ROTA PISTA: fim` ou `ERRO-INFRA PISTA`. No pouso, o `rc` do fim da pista é o `espera` efetivo, `certifica_rc` vem do juiz e o `rc` do fim da VM vem da rodada local. `bin/tests/test_suite_rota_pista.sh:277–305,386–395` · `bin/suite.sh:357–358,574–582,654–677,820–821`
+
+A sonda usou apenas trechos em memória, sem criar, editar ou apagar arquivos. `--red-base`, execução na pista real e bytes do lançador em produção [nao verificado].
+
+## 03/12 10:57 · sessao 2ee380e0b0f0 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · leitura · origem=Code
+
+**RESUMO — 25 blocos (18 ERROR, 7 FAIL), em 8 grupos. As causas já estão em `7a6449c79`, pai da c2. O merge-base é `8cca5719b`. A `main` local (`77523e84e`) tem os mesmos trechos relevantes da base, portanto não há commit de cura na `main` nem necessidade de recompor a cópia para estes 25.** `main:app/docs/RELATO.md:68`, `8cca5719b:app/chamados/services/vigia_fio.py:634`, `7a6449c79:app/chamados/services/vigia_fio.py:636`, `7a6449c79:app/folha/retrato_folha.py:1248`
+
+| Grupo | Testes (n) | Causa | Da obra? | Cura | Sítio | [nao verificado]
+|---|---|---|---|---|---|
+| Lavrador do Retrato | **12 ERROR** em `LavradorGravaOsTresEixosTest`. Onze passam por `_monta` e um chama `montar_linhas` diretamente. `app/folha/tests/test_retrato_folha_quadros.py:1347`, `:1478` | Os testes passam `object()` como empresa. A publicação dos bloqueios passou a ler `empresa.pk`, inclusive antes de o publicador descartar um item `entra`. `app/folha/retrato_folha.py:1244`, `app/chamados/services/tarefa_do_dia.py:961` | **Sim**, em `7a6449c79`. A base só lia `empresa.pk` para destino agregado que exigia empresa. `8cca5719b:app/folha/retrato_folha.py:1284` | **Teste.** Dar `pk` ao dublê nos dois pontos, como exige a chamada real do lavrador. O selo de chaves também precisa admitir `tarefas_retencao` como adição do contrato, preservando as chaves antigas e a leitura de retratos legados. `app/folha/management/commands/lavrar_retrato_folha.py:51`, `:65`, `app/folha/retrato_folha.py:1025`, `:1272`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:929` | `app/folha/tests/test_retrato_folha_quadros.py:1347`, `:1425`, `:1478` |
+| Dias retidos nos dublês do vigia | **4 ERROR**. Volta C sítios e lotes, N1 e Sombra C1. `app/chamados/tests/test_e4c_f5_voltaC_sitios.py:142`, `app/chamados/tests/test_e4c_f5_voltaC_lotes.py:194`, `app/chamados/tests/test_n1_perguntas_do_app.py:412`, `app/chamados/tests/test_sombra_c1_resolver_em_lote.py:61` | Os dublês omitem `motivo`. O vigia passou a entregar o registro inteiro ao publicador, que exige `data` e `motivo`. A fonte real já emitia ambos. `app/chamados/services/vigia_fio.py:636`, `app/chamados/services/tarefa_do_dia.py:908`, `8cca5719b:app/folha/export.py:1395` | **Sim**, em `7a6449c79`. A base extraía a data e a convertia para `date` antes de chamar a tarefa. `8cca5719b:app/chamados/services/vigia_fio.py:583`, `:634` | **Teste.** Fornecer `data` como `date`, inclusive no dublê de lotes, e um `motivo` real compatível com o cenário. Preservar a premissa de dia sem porta e os asserts do vigia. `app/folha/export.py:1395`, `app/chamados/services/tarefa_do_dia.py:706`, `:925` | `app/chamados/tests/test_e4c_f5_voltaC_lotes.py:62`, `app/chamados/tests/test_n1_perguntas_do_app.py:405`, `app/chamados/tests/test_sombra_c1_resolver_em_lote.py:55` |
+| C5 no vigia | **3 FAIL**. Premissa sem porta, dia com dono `CADASTRO` e dia sem dono. `app/escala/tests/test_classe_d_c5_por_dia.py:265`, `:275`, `:283` | `espelho_nunca_bateu` ganha `porta_acao` e dono admin pelo motivo. O `continue` do vigia pula a leitura do dono daquele dia na C5. `app/chamados/services/tarefa_do_dia.py:937`, `:941`, `app/chamados/services/vigia_fio.py:639`, `:653` | **Sim**, em `7a6449c79`. Na base, sem rota da tarefa, o dia chegava à classificação pela lista. `8cca5719b:app/chamados/services/vigia_fio.py:642`, `:656` | **Produção.** Usar o dono lavrado da lista por dia para autorizar o destino C5 e preservar o balde `fio_do_admin` quando a lista tem `BATIDA` ou `CADASTRO`. Dia da lista sem dono segue em `sem_porta/e/dia_na_lista_dono_nenhum`. É o contrato `FIO-MORTO-DONO-NA-LISTA`, sobre a L-099. `app/docs/PROMPTS.md:1670`, `app/chamados/services/vigia_fio.py:202`, `:273`, `:680` | `app/chamados/services/tarefa_do_dia.py:937`, `app/chamados/services/vigia_fio.py:636` |
+| Links C11 | **2**. Um FAIL no calendário e um ERROR no link de ausência. `app/chamados/tests/test_e3_r3_c11_sem_banco.py:52`, `:315` | Os testes entregam só `colab` e `acoes`. A guarda nova exige fio com dono, inclusive na leitura legada, e devolve `[]`. `app/folha/retrato_folha.py:1025`, `:1035` | **Sim**, em `7a6449c79`. A guarda da base exigia apenas `colab`. `8cca5719b:app/folha/retrato_folha.py:1035` | **Teste.** Usar linha lavrada com dono e publicação real da tarefa, como no teste LU-03 de persistência. Manter a prova dos dois dias de turno e de `somente_decisao=1`. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:901`, `:928`, `app/folha/portas_retencao.py:85`, `:112` | `app/chamados/tests/test_e3_r3_c11_sem_banco.py:52`, `:315` |
+| Instante da borda C15 | **1 ERROR** em `test_RED_o_que_segura_entrega_o_dia_do_instante_as_duas_portas`. `app/chamados/tests/test_e3_r3_c15_sem_banco.py:268` | O módulo simulado oferece `porta_da_tarefa`. `o_que_segura` passou a importar `publicacao_da_retencao`, antes de examinar a lista vazia. `app/chamados/tests/test_e3_r3_c15_sem_banco.py:278`, `app/folha/fora_da_folha.py:269` | **Sim**, em `7a6449c79`. A base importava `porta_da_tarefa`. `8cca5719b:app/folha/fora_da_folha.py:291` | **Teste.** Atualizar o dublê do import e manter o assert G2 de que retenção e informativo recebem o mesmo dia civil do `agora` da borda. `app/chamados/tests/test_e3_r3_c15_sem_banco.py:282`, `app/folha/fora_da_folha.py:273`, `:279`, `:295` | `app/chamados/tests/test_e3_r3_c15_sem_banco.py:278` |
+| Marcas por data C14 | **1 FAIL** em `test_RED_grupo_nao_promete_marcar_o_que_a_tela_nao_marca`. `app/chamados/tests/test_e3_r3_c14_sem_banco.py:436` | O teste espera só `dias_sem_porta`. O drawer também marca `dias_sem_leitura`. `app/chamados/tests/test_e3_r3_c14_sem_banco.py:440`, `app/templates/folha/_retrato_o_que_fazer.html:46` | **Sim**, em `7a6449c79`. A base só marcava `dias_sem_porta`. `8cca5719b:app/templates/folha/_retrato_o_que_fazer.html:46` | **Teste.** Esperar as duas marcas e manter a checagem da docstring. O contrato `DESENHOS-DA-NOITE 2B` + L-099 preserva os dois tipos de dia na linha mista, e `_grupo` documenta a marca junto à data. `app/folha/fora_da_folha.py:94`, `:99` | `app/chamados/tests/test_e3_r3_c14_sem_banco.py:440` |
+| Contagem de asserts | **1 FAIL** no subteste `test_e3_degrau_dono_e_porta`. `app/chamados/tests/test_e4c_f5_duble_conforme.py:77` | A obra acrescentou o assert de persistência de `tarefas_retencao`. O contador AST dá 137 na obra e 136 no merge-base e na `main`. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:930`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:20`, `:29` | **Sim**, em `7a6449c79`. `7a6449c79:app/chamados/tests/test_e3_degrau_dono_e_porta.py:930` | **Teste.** Atualizar a referência de 136 para 137 e manter o assert novo, conforme o contrato do selo de contagem. `app/chamados/tests/test_e4c_f5_duble_conforme.py:14`, `:49` | `app/chamados/tests/test_e4c_f5_duble_conforme.py:20` |
+| Ruff | **1 FAIL** em `test_ruff_zero`. `app/core/tests/test_contract_esmeril.py:22` | B023. A lambda captura `tarefas`, variável do laço, sem vinculá-la na assinatura. `app/chamados/tests/test_e3_r3_c5_sem_banco.py:129`, `:137` | **Sim**, em `7a6449c79`. A base usava um dublê de `_porta` com `side_effect`. `8cca5719b:app/chamados/tests/test_e3_r3_c5_sem_banco.py:135` | **Teste.** Vincular o valor da iteração com `lambda c, d, tarefas=tarefas: tarefas[d]`, conforme o contrato Esmeril de corrigir na origem. `app/core/tests/test_contract_esmeril.py:24` | **`app/chamados/tests/test_e3_r3_c5_sem_banco.py:137:82`** |
+
+A atribuição à base é por comparação de código. Resultado de uma inteira no merge-base ou após as curas [nao verificado].
 
 ## 03/12 10:56 · sessao e0e43724d05a · E4C-F5-82-FALTA · leitura · origem=Code
 
@@ -693,236 +731,4 @@ A unidade é **uma view de escrita**, incluindo os verbos que ela despacha e os 
 
 [truncado em 20000 de 23704 caracteres]
 
-## 03/12 10:13 · sessao 5b4370a4feb6 · E4C-F5-82-FALTA · construtor · origem=Code
-
-RESUMO — c18 aplica a regra do cartão inteiro aos POSTs web e API e usa a âncora do fio para listar a pergunta no destino terminal. [app/chamados/services/fio.py:262] [app/chamados/views.py:1338] [app/api/views.py:1020] [app/api/views.py:2707]
-
-| Item | Sítio | RED | rc sem cura / com cura / mutante |
-|---|---|---|---|
-| POST web | `app/chamados/views.py:1338`, `app/api/views.py:2707` | Com `p1` pendente em outra disputa, a web recusa como a API e preserva a resposta de `p2` e o contador. `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:431` | `1 / 0 / 1` |
-| Âncora da lista | `app/chamados/services/fio.py:97`, `app/api/views.py:1020` | O destino resolvido lista a pergunta e oferece correção. O pai fica sem pergunta e sem botão. `app/api/tests/test_chamados_v2_destino.py:73` | `1 / 0 / 1` |
-
-Os rc são de ensaios em memória com as funções da cópia e dependências de banco substituídas. No mutante web, troquei a chamada à guarda por `estado = None`. O contador passou de `1` para `2` e a data da resposta foi limpa. No mutante da lista, restaurei o desvio `HX-ALVO-VIVO` para o pai. O destino voltou a listar `[]` com o botão ativo. A execução dos testes Django e a certificação pelo Code e pelo opus estão [nao verificado]. [app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:446] [app/api/tests/test_chamados_v2_destino.py:81] [nao verificado]
-
-O formulário web envia o `chamado_id` já aceito pela API. Sem ID, a solicitação procura um cartão vinculado elegível. Sem cartão, a guarda recusa. Atualizei três fixtures antigas para exercitar disputas vinculadas. A lista da API preserva a seleção pelo C6 e usa a âncora do fio para o agrupamento. [app/templates/chamados/partials/_card_atendimento.html:202] [app/chamados/services/fio.py:262] [app/chamados/tests/test_b8_smoke_portas.py:34] [app/chamados/tests/test_chamados_views_s109.py:118] [app/chamados/tests/test_regressao_etapa7.py:149] [app/api/views.py:998] [app/api/views.py:1020]
-
-**Quem mais lê (`rg`)**
-
-- `pode_solicitar_correcao` é lido pelo montador web, pelo GET da API e pela guarda comum dos POSTs web e REST. O formulário consome o resultado do montador. [app/chamados/services/fio.py:551] [app/api/views.py:1162] [app/chamados/services/fio.py:277] [app/chamados/views.py:1320] [app/api/views.py:2707] [app/templates/chamados/partials/_card_atendimento.html:199]
-- A lista `perguntas_disputa` é lida pelo cartão web, pelo modal e pela projeção de proposta no fio. A API agrupa pela mesma `chamado_que_lista` usada na carga do fio. [app/templates/chamados/partials/_card_atendimento.html:76] [app/templates/chamados/partials/modal_fio.html:159] [app/chamados/services/proposta_no_fio.py:75] [app/api/views.py:1020] [app/chamados/services/fio.py:368]
-
-```text
-Unifica a guarda de correção e a âncora da lista da API
-
-OBRA: E4C-F5-82-FALTA
-LEI-AKITA (origem=app/chamados/services/fio.py:97 e :254,
-testemunha=app/chamados/services/fio.py:277 e :368,
-RED=app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:431 e app/api/tests/test_chamados_v2_destino.py:73,
-quem-mais-le=app/chamados/views.py:1320, app/api/views.py:1020, :1162 e :2707, app/chamados/services/fio.py:551,
-juizes novos=0, padrao=Single Source of Truth)
-```
-
-## 03/12 10:11 · sessao bedd284ed2fe · INTERVALO-SEM-PREVISTO · leitura · origem=Code
-
-RESUMO — O emissor pela ata lê a célula, mas não aplica `TipoEscala.intervalo_indenizavel`. O repasse de `intervalo_ausente` aceita os marcos do chamado sem conferi-los na célula. Qual caminho gerou as perguntas dos chamados 41733 e 42642, a classe dos dois casos e o total nas empresas 2, 3 e 4 estão [nao verificado]. `app/chamados/services/fabrica_da_celula.py:52`, `app/chamados/services/disputa_emissao.py:1149`
-
-### Mapa do emissor
-
-| Caminho | O que a cópia faz |
-|---|---|
-| **Cartório → fábrica pela ata** | O cartório chama `perguntar_pela_celula`. A fábrica lê `_ata_do_dia` → `_marcos_faltantes` → `grade_da_celula`, usa os marcos `missing` e converte saída e volta em `intervalo_saida` e `intervalo_volta`. A lista ainda passa pelo teto de vencimento antes de chegar a `gerar_perguntas_disputa` → `PerguntaDisputa.abrir`. Esse caminho lê a célula e deixa passar motivos de intervalo sem consultar a flag. `app/ponto/services/cartorio.py:1073`, `app/chamados/services/fabrica_da_celula.py:52`, `app/chamados/services/fabrica_da_celula.py:172`, `app/chamados/services/declaracao_texto.py:43`, `app/chamados/services/declaracao_texto.py:101`, `app/chamados/services/declaracao_texto.py:131`, `app/chamados/services/disputa_emissao.py:453` |
-| **Repasse de chamados órfãos** | O ramo `intervalo_ausente` lê `contexto_json.marcos_faltantes`, deriva o motivo e chama `_criar_pergunta_se_couber`. A função checa cobertura por ausência e deduplicação, depois chama `PerguntaDisputa.abrir`. O ramo seguinte, de `batida_ausente` de dia passado com marcos nomeados, consulta a ata. `app/chamados/services/disputa_emissao.py:736`, `app/chamados/services/disputa_emissao.py:837`, `app/chamados/services/disputa_emissao.py:1149`, `app/chamados/services/disputa_emissao.py:1180` |
-| **Porta comum** | `PerguntaDisputa.abrir` chega a `_nascer`, que resolve o dia do fato e busca a célula por colaborador e dia. Usa a célula para identidade e vínculo da pergunta, sem exigir que o marco de intervalo ainda esteja previsto e sem ler a flag. O comando `detectar_intervalo_ausente` lê DNA e ata para detectar furos, mas seu ramo de emissão foi aposentado. `app/chamados/models.py:3241`, `app/chamados/models.py:3345`, `app/chamados/models.py:3363`, `app/chamados/models.py:3483`, `app/ponto/management/commands/detectar_intervalo_ausente.py:46`, `app/ponto/management/commands/detectar_intervalo_ausente.py:150` |
-
-**Onde aplicar O49 e a célula soberana.** Na seleção de `intervalo_saida` e `intervalo_volta`, o emissor deve resolver `escala_vigente(colaborador, dia)`, que dá precedência à geradora da célula dentro da vigência, e ler `tipo_escala.intervalo_indenizavel`. Para os motivos ainda elegíveis, o marco precisa existir no DNA do dia e estar faltante na ata. O ponto comum para conferir isso na cobrança automática é depois de resolver a célula do fato em `_nascer`, antes de inserir ou reapontar. O DNA guarda o tipo e os pares de pausa, mas o produtor não congela a flag. `app/docs/LEIS.md:79`, `app/escala/models.py:108`, `app/escala/servico_jornada.py:15`, `app/escala/alimentacao.py:269`, `app/ponto/management/commands/gerar_celulas.py:85`, `app/chamados/models.py:3363`
-
-**Por que pode escapar.** Uma escala com a flag ligada ainda pode ter horários de pausa no DNA, pois `marcos_do_dia` suprime esses horários pelo modo de duração. A fábrica pela ata pode cobrar a pausa se a lâmpada estiver apagada, e o repasse pode cobrar um marco que só consta no contexto do chamado. Se a ata já estava sem faltantes quando a pergunta nasceu, o caminho pela ata não explica a emissão. O dado dos dois chamados não traz a ata da época, o contexto nem os carimbos necessários para atribuir a execução a um desses caminhos [nao verificado]. `app/escala/models.py:243`, `app/escala/models.py:326`, `app/chamados/services/declaracao_texto.py:131`, `app/chamados/services/disputa_emissao.py:1157`
-
-### Comparação com 40588
-
-No 40588, as perguntas 61520 e 61521 nasceram às 12:36, quando a célula 122468 previa a pausa de 11:00–12:00. Às 12:42, a regeneração retirou a pausa. Isso caracteriza **ÓRFÃ-DE-REGENERAÇÃO**. `app/docs/BACKLOG.md:2755`
-
-A sonda compara `criada_em` da pergunta com `regenerada_em` da **célula do dia perguntado**. `criada_em < regenerada_em` torna a pergunta candidata à mesma classe. Para fechar o diagnóstico, é preciso evidência de que o marco cobrado existia e foi retirado. `criada_em > regenerada_em` exclui a última regeneração como causa de uma pergunta já existente. Empate, ausência de célula ou falta de carimbo de emissão deixam a comparação inconclusiva. A sonda também mostra `editada_em` e `dna_anterior`, que guarda só a versão imediatamente anterior à última regeneração. Para 41733 e 42642, **mesma classe ou outra permanece [nao verificado]**. `app/chamados/models.py:3494`, `app/escala/models.py:1725`, `app/ponto/portas/celula.py:305`
-
-### Sonda somente leitura
-
-Cole o bloco na entrada do `manage.py shell` da cópia, com Python em modo `-B`, sem gravar o script em arquivo. A sonda abre uma transação PostgreSQL `READ ONLY`. A sintaxe foi conferida em memória. Execução com banco, PKs e totais de produção [nao verificado]. `app/config/settings/prod.py:9`
-
-`PerguntaDisputa` não tem coluna `criada_em` na cópia. A saída usa esse rótulo para o primeiro `LogAuditoria.criado_em` com `acao='pergunta_emitida'` e o PK da pergunta. É o carimbo de auditoria do nascimento, em hora local. Se a trilha faltar, a saída marca `[nao verificado]`. `app/chamados/models.py:2863`, `app/chamados/models.py:3486`, `app/core/models.py:295`, `app/core/models.py:307`, `app/config/settings/base.py:94`
-
-Para o censo, **ABERTA** significa sem materialização e sem validação vigente. Isso inclui perguntas aguardando resposta e respostas sem desfecho. É uma leitura do estado gravado. A vitalidade C6 é uma medida distinta, cujo caminho pode importar constantes do cálculo. O censo usa a empresa do colaborador e a data do fato, com total geral e recorte da competência 11/2026 pelo corte de cada empresa. `app/chamados/models.py:3966`, `app/chamados/models.py:4021`, `app/chamados/models.py:4050`, `app/chamados/juizes.py:1479`, `app/chamados/juizes.py:2036`, `app/colaboradores/models.py:321`, `app/ponto/janelas.py:54`
-
-```python
-import json
-import logging
-from functools import lru_cache
-
-from django.db import connection, transaction
-from django.db.models import Min, Q
-from django.utils import timezone
-
-from chamados.juizes import dia_do_fato
-from chamados.models import ChamadoColaborador, PerguntaDisputa
-from core.models import LogAuditoria
-from escala.models import CelulaDia
-from escala.servico_jornada import escala_vigente
-from ponto.janelas import janela_fechamento
-
-CASOS = {41733: (63862, 63911), 42642: ()}
-EMPRESAS = (2, 3, 4)
-MOTIVOS = ("intervalo_saida", "intervalo_volta")
-NAO_VERIFICADO = "[nao verificado]"
-
-
-def imprimir(**dados):
-    print(json.dumps(dados, ensure_ascii=False, default=str))
-
-
-def local(instante):
-    return timezone.localtime(instante).isoformat() if instante else None
-
-
-@lru_cache(maxsize=4096)
-def dia_escalado(colab_pk, dia):
-    if dia is None:
-        return None, None, None
-    cel = (CelulaDia.objects.filter(colaborador_id=colab_pk, data=dia)
-           .select_related("escala_geradora__tipo_escala").first())
-    mapa = {(colab_pk, dia): cel} if cel else {}
-    ec = escala_vigente(colab_pk, dia, celulas=mapa)
-    return cel, ec, ec.tipo_escala if ec else None
-
-
-def dna_publico(dna):
-    if not isinstance(dna, dict):
-        return None
-    chaves = ("dna_versao", "vinculo_id", "tipo_escala_id", "tipo_ciclo",
-              "minutos_jornada", "intervalo_livre")
-    marcos = dna.get("marcos") or {}
-    return {**{k: dna.get(k) for k in chaves},
-            "marcos": {k: marcos.get(k) for _, k in CelulaDia.chaves_do_turno()},
-            "intervalo": [[marcos.get(a), marcos.get(b)]
-                          for a, b in CelulaDia.PARES_PAUSA_DNA
-                          if marcos.get(a) or marcos.get(b)]}
-
-
-def foto(colab_pk, dia):
-    cel, ec, te = dia_escalado(colab_pk, dia)
-    return {
-        "dia": dia,
-        "celula_pk": cel.pk if cel else None,
-        "dna": dna_publico(cel.dna) if cel else None,
-        "dna_anterior": dna_publico(cel.dna_anterior) if cel else None,
-        "n_missing_ata": (cel.ata or {}).get("n_missing") if cel else None,
-        "regenerada_em": local(cel.regenerada_em) if cel else None,
-        "editada_em": local(cel.editada_em) if cel else None,
-        "escala_colaborador_pk": ec.pk if ec else None,
-        "tipo_escala_pk": te.pk if te else None,
-        "tipo_ciclo": te.tipo_ciclo if te else None,
-        "intervalo_indenizavel": te.intervalo_indenizavel if te else None,
-    }
-
-
-def ordem_temporal(nascimento, cel):
-    if nascimento is None or cel is None:
-        return NAO_VERIFICADO
-    regen = cel.regenerada_em
-    if regen is None:
-        return "sem_regeneracao_carimbada"
-    if nascimento < regen:
-        return "pergunta_anterior_a_regeneracao"
-    if nascimento > regen:
-        return "pergunta_posterior_a_regeneracao"
-    return "mesmo_instante"
-
-
-def casos():
-    chamados = ChamadoColaborador.objects.select_related("celula").in_bulk(CASOS)
-    imprimir(mesmo_colaborador=(
-        len({ch.colaborador_id for ch in chamados.values()}) == 1
-        if len(chamados) == len(CASOS) else NAO_VERIFICADO
-    ))
-    for chamado_pk, perguntas_dadas in CASOS.items():
-        ch = chamados.get(chamado_pk)
-        if ch is None:
-            imprimir(chamado_pk=chamado_pk, resultado=NAO_VERIFICADO)
-            continue
-        elos = (
-            Q(chamado_destino_id=ch.pk) | Q(disputa__chamado_id=ch.pk)
-            | Q(chamados_relacionados_ids__contains=[ch.pk])
-            | Q(pk__in=perguntas_dadas)
-        )
-        perguntas = list(PerguntaDisputa.objects.filter(
-            elos, colaborador_id=ch.colaborador_id,
-        ).order_by("pk"))
-        datas = {p.data_evento for p in perguntas if p.data_evento and not p.conversa}
-        dia = dia_do_fato(ch, fortes=True)
-        if dia is None and len(datas) == 1:
-            dia = next(iter(datas))
-        imprimir(chamado_pk=ch.pk, colab_pk=ch.colaborador_id,
-                 chamado_celula_pk=ch.celula_id,
-                 categoria_intervalo_ausente=ch.categoria == "intervalo_ausente",
-                 contexto_tem_marcos_faltantes=bool((ch.contexto_json or {}).get("marcos_faltantes")),
-                 pks_informados_ausentes=sorted(set(perguntas_dadas) - {p.pk for p in perguntas}),
-                 **foto(ch.colaborador_id, dia))
-        trilha = dict(LogAuditoria.objects.filter(
-            acao="pergunta_emitida", modelo="PerguntaDisputa",
-            objeto_id__in=[p.pk for p in perguntas],
-        ).values("objeto_id").annotate(
-            nascimento=Min("criado_em"),
-        ).order_by().values_list("objeto_id", "nascimento"))
-        for p in perguntas:
-            dia_p = None if p.conversa else p.data_evento
-            cel, _, _ = dia_escalado(ch.colaborador_id, dia_p)
-            nascimento = trilha.get(p.pk)
-            imprimir(chamado_pk=ch.pk, pergunta_pk=p.pk, tipo=p.motivo,
-                     tipo_resposta=p.tipo_resposta, chamado_destino_pk=p.chamado_destino_id,
-                     pergunta_celula_pk=p.celula_id,
-                     criada_em=local(nascimento) or NAO_VERIFICADO,
-                     ordem_temporal=ordem_temporal(nascimento, cel),
-                     **foto(ch.colaborador_id, dia_p))
-
-
-def censo():
-    base = PerguntaDisputa.objects.filter(
-        PerguntaDisputa.q_nao_validada_pelo_ato(),
-        conversa=False, motivo__in=MOTIVOS, materializada_em__isnull=True,
-    ).order_by("pk")
-    for empresa_pk in EMPRESAS:
-        inicio, fim = janela_fechamento(11, 2026, empresa_pk)
-        pks, pks_comp11, sem_escala, sem_dia = [], [], [], []
-        linhas = base.filter(colaborador__empresa_id=empresa_pk).values_list(
-            "pk", "colaborador_id", "data_evento",
-        )
-        for pk, colab_pk, dia in linhas.iterator(chunk_size=500):
-            if dia is None:
-                sem_dia.append(pk)
-                continue
-            _, _, te = dia_escalado(colab_pk, dia)
-            if te is None:
-                sem_escala.append(pk)
-            elif te.intervalo_indenizavel:
-                pks.append(pk)
-                if inicio <= dia <= fim:
-                    pks_comp11.append(pk)
-        imprimir(empresa_pk=empresa_pk, total=len(pks), pks=pks,
-                 comp11_inicio=inicio, comp11_fim=fim,
-                 total_comp11=len(pks_comp11), pks_comp11=pks_comp11,
-                 pks_sem_dia=sem_dia, pks_sem_escala=sem_escala)
-
-
-nivel_anterior = logging.root.manager.disable
-logging.disable(logging.CRITICAL)
-try:
-    with transaction.atomic():
-        with connection.cursor() as cursor:
-            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-        casos()
-        censo()
-finally:
-    logging.disable(nivel_anterior)
-```
-
-Perguntas de lei: 0
-
-_9868 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9870 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
