@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 02:35** · publicado em **03/12/2026 02:39** (UTC-3)
+> Ultima resposta processada: **03/12/2026 02:59** · publicado em **03/12/2026 03:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 02:59 · sessao dbb866f684f9 · FIO-DUP · construtor · origem=Code
+
+RESUMO: FIO-DUP e FIO-DUP-C8 consultam o juiz O168 existente antes de fechar o candidato. [cartorio.py:1707](/home/ronald/wt-codex-fio-dup-025056/app/ponto/services/cartorio.py:1707) · [cartorio.py:1723](/home/ronald/wt-codex-fio-dup-025056/app/ponto/services/cartorio.py:1723)  
+Ensaio em memória, com dependências de banco simuladas, deu **base rc 1, cura rc 0, mutante rc 1**. Os casos 1 e 2 falharam na base e no mutante porque o chamado ficou `resolvido`. Os controles 3–7 passaram nas três versões. [test_fechar3_troca_escala_gate.py:348](/home/ronald/wt-codex-fio-dup-025056/app/ponto/tests/test_fechar3_troca_escala_gate.py:348)  
+Suíte Django e vizinhos deram **rc 1** antes de carregar os testes, por falta de `django.core`. Ruff deu **rc 127**, executável ausente. [manage.py:11](/home/ronald/wt-codex-fio-dup-025056/app/manage.py:11) · [ruff.toml:1](/home/ronald/wt-codex-fio-dup-025056/app/ruff.toml:1)   [nao verificado]
+`git diff --stat` mostrou **2 arquivos, +226/−16**. `git diff --check` e a compilação em memória deram **rc 0**. [cartorio.py:1689](/home/ronald/wt-codex-fio-dup-025056/app/ponto/services/cartorio.py:1689) · [test_fechar3_troca_escala_gate.py:354](/home/ronald/wt-codex-fio-dup-025056/app/ponto/tests/test_fechar3_troca_escala_gate.py:354)  
+**[nao verificado]** RED-CERTO dos testes integrados, suíte de cartório e certificação pelo Code e pelo opus. [nao verificado]
+
+O mutante removeu em memória as duas consultas a `perguntas_que_seguram_csf`, mantendo as chamadas a `transicionar_com_pauta`. A base veio de `git show HEAD:app/ponto/services/cartorio.py`, sem `stash`, para evitar escrita em `.git`. [cartorio.py:1707](/home/ronald/wt-codex-fio-dup-025056/app/ponto/services/cartorio.py:1707) · [cartorio.py:1723](/home/ronald/wt-codex-fio-dup-025056/app/ponto/services/cartorio.py:1723)
 
 ## 03/12 02:35 · sessao 595f4ae06540 · PARALELO-24H · leitura · origem=Code
 
@@ -488,23 +498,4 @@ APLICACAO-CONVENCAO-SEM-VIGENCIA | NAO | RÉGUA-DO-PERÍODO no ar. Há desenho p
 
 Ordem da raia PRODUTO do hash informado (`app/docs/BACKLOG.md:8–9`). Consultei os `logs/` no repositório de origem. A versão dos logs no hash é [nao verificado] (`.gitignore:53–54`).
 
-## 03/12 00:40 · sessao aaf3e4d9d65c · ABONO-X-SAIDA-ANTECIPADA · construtor · origem=Code
-
-Atualizei somente os três endereços B1 em `LINHAS_REGISTRADAS['derivacoes_de_dia']`, conforme o censo do selo.
-
-- `ponto/services/credito_parcial.py:77` → `ponto/services/credito_parcial.py:116` ([registro](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/core/tests/test_medida_turno_do_par.py:325))
-- `ponto/turnos.py:3021` → `ponto/turnos.py:3033` ([registro](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/core/tests/test_medida_turno_do_par.py:343))
-- `ponto/turnos.py:3044` → `ponto/turnos.py:3056` ([registro](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/core/tests/test_medida_turno_do_par.py:342))
-
-**Selo completo em memória** — 35 testes passaram, `rc=0`, com 9 pareadores e 81 derivações de dia. [Execução em memória](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/core/tests/test_medida_turno_do_par.py:28) · [Catraca dos contadores](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/core/tests/test_medida_turno_do_par.py:550) [nao verificado]
-
-**RED e mutante** — Antes da edição, a catraca de endereços falhou com `rc=1`. Restaurar em memória os três valores antigos (`77`, `3021` e `3044`) reproduziu a mesma falha de igualdade, também com `rc=1`. [Asserção da catraca](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/core/tests/test_medida_turno_do_par.py:567)
-
-A correção ficou no diff da cópia. O commit e a gravação do `r.md` ficaram pendentes pelas proibições expressas de executar `git commit` e de tocar outro arquivo. O relato do `r.md` está acima. [nao verificado]
-
-```text
-OBRA: ABONO-X-SAIDA-ANTECIPADA
-LEI-AKITA: origem=core/tests/test_medida_turno_do_par.py::LINHAS_REGISTRADAS (registro da catraca), testemunha=censo do proprio selo, RED=inteira10 rc=1 (test_CATRACA), quem-mais-le=so o selo, juizes novos=0, padrao=n/a (instrumento)
-```
-
-_9711 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9712 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

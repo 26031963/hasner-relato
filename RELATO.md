@@ -9,7 +9,10 @@ ENCERRADA CODEX-ENCHE-REDS por PAUSAS-2711-REVISTAS-0303-0245 (02:55): superada 
 PAUSADA RC-SEM-PROXIMA por PAUSAS-2711-REVISTAS-0303-0245 (02:55): fica pausada
 DASHBOARD-V2-ROTULO-A-MAO NO AR (deploy cf4ddbd7 02:45 rc 0); falta: recontar Tracebacks pos-deploy e smoke ao Fernando
 
-PAREI: E4C-F5-82-FALTA PISTA3-NA-ESTEIRA INVENTARIO-PELA-REGRA RAMO2-HERANCA-VAO | espera OS6 (RAMO2: diff_frota2 pid=1306365 na fila da trava da sombra atras do --bloco do ensaio_0303 da OS6, 01:20; E4C atras da OS6 pelo FREIO-SO-CONSTRUCAO-0303-0005); PISTA3 e INVENTARIO fora dos 6 itens da ORDEM-VIVA-0212-2340, com pista e sombra TOMADAS (00:36)
+RESPONDIDA RAMO2-HERANCA-VAO por VAGAS-JA-0303-0300 (02:58): diff_frota2 rc 0 (02:29) e leitura_diff2 rc 0 (02:33) colhidos; segue ao opus final, nao espera a sombra
+RESPONDIDA INVENTARIO-PELA-REGRA por VAGAS-JA-0303-0300 (02:58): solto (PAUSAS-2711-REVISTAS); volta C5 do red_C4 na vaga Codex
+RESPONDIDA PISTA3-NA-ESTEIRA por VAGAS-JA-0303-0300 (02:58): capacidade, nao controle; entra na vaga pela ORDEM-VIVA-E-SO-O-TOPO
+PAREI: E4C-F5-82-FALTA | espera OS6 (disputa chamados/models.py com a OS6 em voo; VAGAS-JA-0303-0300 item 2)
 
 ARQUIVADA FABLE-NA-MAO-UNICA por DECISOES-B3-0303-0055 (00:55): causa -- construida furando o FREIO-SO-CONSTRUCAO-0303-0005 (construcao nova com o freio) e o COMPLEMENTO-0212-2350 (esperar a OS6); sem merge, wt-fable-030017 (d3fded5e5) guardada, fora da ORDEM VIVA. B3 rearmado por ele em PAR-PELO-TURNO, RAMO2-B (ERRO-BOBO) e RAZAO-DA-SOBRA (DESENHO, desenho A em fatia propria sem vez); curas entram pela ORDEM VIVA quando o freio permitir
 
@@ -11370,6 +11373,12 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 **PERGUNTA DE LEI -- O DIA DA DEMISSAO E APURAVEL COMO FURO? A LEI ESCRITA NAO RESPONDE (10:0x).** Antes de abrir fatia nova fui atras do bug, que pela LEI-AKITA 6 vem primeiro. **NAO HA bug de universo no codigo de HOJE**, e duas leituras dizem isso: (a) `ponto/services/dia_pago.py:259-263` (O140) da linha a TODO dia de furo ainda que sem uma hora -- `_linha(d)` dentro de `for d in (_furos or ())` --, entao furo SEM linha nao existe no codigo de hoje; (b) o gravado da 09 tem **10.759 das 10.893 linhas com `furo_apurado` NULL**, que no idioma declarado na docstring de `lavrar` e `furos_do_motor=None`, *"nao perguntei"*: a 09 foi lavrada por chamador que ainda nao passava furo. E o CLAMP da borda (defeito 2 do `9632cdbd`) explica no maximo **1 dos 28**, porque 27 dos 28 dias TEM celula (`celula_trabalho_true=28`, `sem_celula=1`). Logo criar a linha que falta e **RELAVRAR a 09**, o PROIBIDO da L-092 -- nao e cura de universo, e por isso nao jumpa a fila como bug provado. O QUE SOBRA E PERGUNTA DE LEI, e eu nao a proponho (L-117): **19 dos 28 dias sao exatamente o dia da demissao, e a celula desse dia diz trabalho=True**. O seu corte de 19/10 `DESLIGADO-FORA-DA-JANELA-APOSENTA-A-LINHA` **nao responde**: ele e literal sobre `data_demissao` **ANTERIOR** a janela (*"sai do universo de derivacao"*), e aqui a demissao cai DENTRO da competencia. Se o dia da demissao e previsto, o furo e real e o dono e CADASTRO/BATIDA; se nao e, o motor chama furo **19 dias que nao existem** -- e ai o furo mente para todo desligado da frota, nao so na 09. A fila SEGUE (PAREI-DE-LEI-NAO-DEVOLVE-TURNO): a linha esta no BACKLOG (`MOTOR-CHAMA-FURO-DIA-QUE-A-LAVRATURA-DA-09-NAO-COBRE`) e **nada se aplica na 09**.
 
 ## ALARMES DA ESTEIRA
+
+**03/12 03:01:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f12cf8d6f1 (112 car., na trilha privada)
+
+**03/12 02:58:06 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:18e8f90afe (195 car., na trilha privada)
+
+**03/12 02:56:00 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5de3c15359 (265 car., na trilha privada)
 
 **03/12 02:54:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:61296bcde7 (182 car., na trilha privada)
 
