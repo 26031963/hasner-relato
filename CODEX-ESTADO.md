@@ -1,7 +1,419 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 09:22** · publicado em **03/12/2026 09:26** (UTC-3)
+> Ultima resposta processada: **03/12/2026 09:33** · publicado em **03/12/2026 09:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 09:33 · sessao 862edb03cea5 · RAMO2-B-EM-TURNO-QUE-CRUZA · leitura · origem=Code
+
+**RESUMO** Referência antiga no teste, com a divergência já presente na base da c2y (`59600163c:app/ponto/motor_calculo_v2.py:3213`, `039c869f3:app/ponto/motor_calculo_v2.py:3432`) | Cura em `app/ponto/tests/test_ramo2b_c2u_escopo.py:73–75` | Próximo passo proposto: **c2z construtor, só no teste**.
+
+1. **O que o teste compara.** Para cada classe, calcula o SHA-256 do texto-fonte inteiro retornado por `inspect.getsource`, retirando as quebras de linha finais, e compara com um hash literal. Os dois literais foram extraídos de `59600163c`. O teste consulta o fonte das classes importadas na execução e usa os hashes fixos como referência. `app/ponto/tests/test_ramo2b_c2u_escopo.py:13,72–79`, `59600163c:app/ponto/motor_calculo_v2.py:2975,3677`.
+
+2. **Por que caiu e de quem é a queda.** No corpo antigo de `MotorTurnoPartido`, o laço registrava todos os minutos trabalhados de cada período na dobra do feriado e o alerta usava `trab_dia`. Na c2y, o bloco chama `_escrever_dobra_do_dia(periodos_dia)`, que exclui o suprimido da dobra, e o alerta usa `_dobra`. A mudança veio de `20d14dfaa` e entrou no `main` em `03e430f59`, antes da C7. Os corpos das duas classes são idênticos no `main` usado no encaixe (`bf674e931`), na base `039c869f3`, na c2y e em `57796e460`. A falha registrada é do teste com a referência antiga. `59600163c:app/ponto/motor_calculo_v2.py:3213–3228`, `20d14dfaa:app/ponto/motor_calculo_v2.py:3272`, `03e430f59:app/ponto/motor_calculo_v2.py:3287`, `bf674e931:app/ponto/motor_calculo_v2.py:3062,3755`, `039c869f3:app/ponto/motor_calculo_v2.py:3193,3902`, `f4ac27a9c:app/ponto/motor_calculo_v2.py:3164,3402–3411,3873`, `57796e460:app/ponto/motor_calculo_v2.py:3062,3755`, `green_falha.txt:18–32`.
+
+3. **Cura exata.** Na linha 73, documentar `bf674e931:app/ponto/motor_calculo_v2.py` como fonte dos hashes. Na linha 75, trocar o esperado de `MotorTurnoPartido` por `1f7ea603d29fdfbd9c499be22f1b1c63db9b870a14ce7e068d8a6decfbde0152`. Preservar o hash de `MotorTurnoPartidoNoturno` e a igualdade exata do SHA-256 do fonte inteiro para as duas classes. O recálculo em leitura bateu para ambas na base e na c2y. `app/ponto/tests/test_ramo2b_c2u_escopo.py:73–79`, `bf674e931:app/ponto/motor_calculo_v2.py:3062,3755`, `039c869f3:app/ponto/motor_calculo_v2.py:3193,3902`, `f4ac27a9c:app/ponto/motor_calculo_v2.py:3164,3873`. Placar da pista após a cura: [nao verificado].
+
+## 03/12 09:32 · sessao 06ff8a0ae23c · PISTA3-CHROMIUM-SAI · verificador · origem=Code
+
+RESUMO: BLOQUEIA 2 | próximo: tratar falhas CDP durante o encerramento e ajustar os controles de falha esperada | onde: [smoke_feriado_chromium_sonda.js:107](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/smoke_feriado_chromium_sonda.js:107), [test_smoke_clique_feriado_vira_trabalho.py:611](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:611)
+
+### 1. Os três bloqueios da c9
+
+1. **Aceite sem medição concluída — curado no lançador, com regressão nos testes consumidores.** Na c9, o coletor de console podia emitir `pronto: true` com `motivo` antes de o corpo da medição rodar, e o lançador aceitava esse sinal. A c10 exige a etapa final e `motivo` nulo ou ausente. A rejeição preserva as medidas, grava `pronto: false` e marca saída `1`. Com isso, os três controles de falha esperada — gatilho ausente, drawer fechado e exceção na medição — param na exigência de saída `0`, antes de conferir o diagnóstico. O validador desses controles também exige `pronto: true`. [Coletor:44](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:44) · [Lançador:182](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/smoke_feriado_chromium.js:182) · [Validador:532](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:532) · [Controles:634](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:634)
+2. **Erros CDP e de pipe — cura parcial.** O auxiliar da c9 aceitava `exceptionDetails` com texto vazio, o prazo podia terminar com saída `0` e JSON inválido ou falhas dos pipes herdados escapavam do diagnóstico estruturado. A c10 trata esses casos e invalida o sinal se a limpeza do auxiliar falhar. Ainda há uma saída `0` com erro de CDP no encerramento, descrita no item 3. [Resposta CDP:58](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/smoke_feriado_chromium_sonda.js:58) · [Leitura e escrita:27](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/smoke_feriado_chromium_sonda.js:27) · [Prazo:318](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/smoke_feriado_chromium.js:318) · [Limpeza:264](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/smoke_feriado_chromium_controlado.js:264)
+3. **Ponte de ações do feriado — curada.** Na c9, a string local `acao`, lida do JSON, encobria a função da ponte. A c10 usa `pedeAcao` nas chamadas geradas. Em memória, a fonte atual pediu `temDrawer`, `abreDrawer` e `fechaDrawer` tanto para `feriado` quanto para `batida`. Com o nome antigo, as duas variantes falharam antes do primeiro pedido com `acao is not a function`. [String local:136](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:136) · [Ponte:190](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/smoke_feriado_chromium_sonda.js:190) · [Transformação:237](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/smoke_feriado_chromium_sonda.js:237)
+
+### 2. A página consegue produzir sucesso sem a sonda?
+
+**Nenhum caminho encontrado no código revisado.** O aceite exige o binding nativo do mundo isolado, na sessão e no frame esperados. O lançador ainda compara a identidade do documento. Atribuições a `window.*` e `postMessage` ficam fora desse caminho. O encaminhamento do console chama o coletor isolado com um texto serializado e produz um `motivo`, inclusive quando o texto é vazio. A c10 rejeita esse terminal. O simulador pode fabricar um evento de binding sem executar a medição, por construção. Esse evento vem do filho CDP controlado. Chromium real fica [nao verificado]. [Registro do binding:292](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/smoke_feriado_chromium.js:292) · [Identidade:165](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/smoke_feriado_chromium.js:165) · [Console:243](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/smoke_feriado_chromium.js:243) · [Simulador:88](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/smoke_feriado_chromium_controlado.js:88)
+
+### 3. Diagnóstico e código de saída
+
+- **Saída `0` com erro confirmado em memória.** Após publicar `pronto: true`, o lançador entra em encerramento. A guarda `!encerrando` descarta `Inspector.targetCrashed` mesmo na sessão correta. Com o filho fechando em `0` e os pipes completos, o lançador também termina em `0`, sem diagnóstico do crash. A ocorrência dessa sequência em Chromium real fica [nao verificado]. [Guarda:105](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/smoke_feriado_chromium_sonda.js:105) · [Fechamento:129](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/smoke_feriado_chromium_sonda.js:129)
+- **Saída `1` com diagnóstico incompleto, também confirmado em memória.** Um quadro inválido aborta o laço de leitura do lote. Um erro válido de `Runtime.evaluate` que venha logo depois, no mesmo trecho, é descartado. Só o erro de JSON do `CDP fd 4` aparece. [Parser:27](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/smoke_feriado_chromium_sonda.js:27)
+
+### 4. Onde os testes novos mordem [nao verificado]
+
+Os resultados e diagnósticos esperados apareceram em memória, com CDP e pipes simulados. A execução integral da suíte em Node e Chromium fica [nao verificado]. [nao verificado]
+
+| Caso | Primeira asserção que acusa a falta da cura |
+|---|---|
+| Três terminais inválidos | Espera saída `1`. Sem a guarda, os três saem `0`. [Teste:166](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/test_smoke_feriado_chromium.py:166) |
+| Prazo sem medição e com parcial | O motivo já existia. A diferença é a saída `1`. A largura parcial também é conferida. [Teste:180](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/test_smoke_feriado_chromium.py:180) |
+| Alvo fechado com Chromium vivo | Exige o par `Target.detachedFromTarget` e motivo. Sem o tratamento, só aparece o prazo. [Caso:186](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/test_smoke_feriado_chromium.py:186) · [Asserção:560](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/test_smoke_feriado_chromium.py:560) |
+| JSON inválido | Exige diagnóstico estruturado de `CDP fd 4`. Na c9 o parser lançava antes do diagnóstico. [Teste:232](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/test_smoke_feriado_chromium.py:232) |
+| Exceção CDP com texto vazio | Exige o diagnóstico de `Runtime.evaluate`. Sem a cura, o sinal sobrevive e a saída é `0`. [Teste:258](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/test_smoke_feriado_chromium.py:258) |
+| Pipes herdados, fd 3 e fd 4 | Exige o canal e o motivo no diagnóstico do simulador. Na c9 faltava o tratador de leitura e a escrita síncrona podia lançar direto. [Teste:289](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/test_smoke_feriado_chromium.py:289) |
+| Ponte do drawer, nas duas ações | Com o nome antigo, o processo ainda sai `0`. A comparação dos pedidos e do motivo acusa a regressão. [Teste:335](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/test_smoke_feriado_chromium.py:335) · [Asserção:338](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/test_smoke_feriado_chromium.py:338) |
+
+### 5. Capturas e escopo
+
+Os novos tratadores de rejeição registram por método ou canal, ou devolvem o erro como resposta CDP. A deduplicação suprime a repetição do mesmo objeto de erro após o primeiro registro. Os silêncios que encontrei são a guarda de encerramento e o descarte do restante do lote. [Deduplicação:17](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/smoke_feriado_chromium_sonda.js:17) · [Resposta do auxiliar:335](/home/ronald/codex_ws/f3327e376a12575f7b0cc3042b8744e2e98a1339/app/core/tests/smoke_feriado_chromium_controlado.js:335)
+
+Os quatro blobs da cópia conferem com o `delta.diff` anexo e estão no escopo autorizado. O `HEAD~1..HEAD` completo e a ausência de alterações fora do anexo ficam [nao verificado].
+
+## 03/12 09:31 · sessao 20583d251025 · E4C-F5-82-FALTA · construtor · origem=Code
+
+RESUMO — A c17 verifica por AST as duas chamadas da cadeia `montar_chamados_fio → carga_dos_cartoes_do_fio → chamado_que_lista`. O selo passou com rc 0 e caiu com rc 1 em cada mutante. O diff ficou restrito ao teste. `app/chamados/tests/test_validar_pergunta_listada.py:83`
+
+| item | sitio | RED | mutante | rc |
+|---|---|---|---|---:|
+| c16 | `dfb96e003:app/chamados/tests/test_validar_pergunta_listada.py:87` | A busca textual falha porque a chamada ao juiz está no helper. | — | 1 |
+| c17 | `app/chamados/tests/test_validar_pergunta_listada.py:89` | — | — | 0 |
+| Helper → juiz | `app/chamados/services/fio.py:346` | A asserção da linha 98 acusa a falta de `chamado_que_lista`. | Usa só `p.chamado_destino_id` e deixa a chamada original em comentário. | 1 |
+| Montador → helper | `app/chamados/services/fio.py:377` | A asserção da linha 98 acusa a falta de `carga_dos_cartoes_do_fio`. | Atribui cinco dicionários vazios e deixa a chamada original em comentário. | 1 |
+
+Executei apenas `test_um_juiz_tres_consumidores` com `unittest`, sem banco e com os mutantes em memória. O módulo completo no runner Django fica [nao verificado]. `app/chamados/tests/test_validar_pergunta_listada.py:54` · `app/chamados/tests/test_validar_pergunta_listada.py:83`
+
+```text
+OBRA: E4C-F5-82-FALTA
+
+Verifica por AST a cadeia de chamadas do fio ao juiz da âncora
+
+LEI-AKITA origem=app/chamados/tests/test_validar_pergunta_listada.py:87, testemunha=chamado_que_lista, RED=c16 falha na busca textual e a c17 falha pela chamada ausente em cada mutante (rc 1), quem-mais-le=processar_post_fio (app/chamados/services/fio.py:784) e detalhe_local (app/chamados/views.py:506), juizes novos=0, padrao=n/a (instrumento)
+```
+
+## 03/12 09:31 · sessao 921f61ae5795 · FIO-DUP · leitura · origem=Code
+
+**RESUMO — 13 falhas: 4 tetos de queries excedidos após a ampliação do gate, 1 teste novo de ressurreição que registrou zero chamadas à porta e 7 falhas de OS6 ligadas ao mesmo dublê incompleto. Nenhuma queda em `8cca5719b` está demonstrada [nao verificado].** `app/ponto/tests/test_selo_chokepoint_escrita.py:349`, `app/ponto/tests/test_fechar3_troca_escala_gate.py:622`, `app/ponto/tests/test_os6_turno_aberto_saida.py:481`, `app/chamados/models.py:733`.
+
+| teste | causa | sítio | da c3? | [nao verificado]
+|---|---|---|---|
+| `test_gate_da_premissa_fecha_com_dia_e_celula` | Teto **64 > 62**. O fechamento passou na asserção anterior. `app/ponto/tests/test_selo_chokepoint_escrita.py:453–454` | **Código:** reduzir as leituras do gate de conversa em `app/chamados/models.py:735–736` e `app/ponto/supra_juiz.py:572–575`. O teto está em `app/ponto/tests/test_selo_chokepoint_escrita.py:134`. | **Sim, pelo caminho de código.** A categoria `Ausencia` antes pulava o gate. `app/ponto/tests/test_selo_chokepoint_escrita.py:439–442`, `8cca5719b:app/chamados/models.py:743`. |
+| `test_gravar_estado_sem_pergunta` | Teto **32 > 30**. Apesar do nome, a captura envolve `reconciliar()` inteiro, que chama o gate antes de gravar o estado. `app/ponto/tests/test_selo_chokepoint_escrita.py:417–421`, `app/chamados/models.py:678–682`, `:713` | **Código:** mesmo gate e mesmas leituras. O teto está em `app/ponto/tests/test_selo_chokepoint_escrita.py:124`. | **Sim, pelo caminho de código.** A categoria `turno_aberto` antes pulava o gate. `app/ponto/tests/test_selo_chokepoint_escrita.py:356–360`, `8cca5719b:app/chamados/models.py:743`. |
+| `test_registrar_batida_com_1_furo_vivo_que_ela_fecha` | Teto **255 > 254**. O chamado fechou. `app/ponto/tests/test_selo_chokepoint_escrita.py:491–494` | **Código:** reaproveitar a carga de destino do cartório e tratar em lote a leitura de origem que hoje roda no gate de cada chamado. `app/ponto/services/cartorio.py:145–146`, `:1583–1587`, `app/ponto/supra_juiz.py:552–575`. Teto em `app/ponto/tests/test_selo_chokepoint_escrita.py:218`. | **Sim, pelo caminho de código.** A batida leva um chamado `Ausencia` ao gate ampliado. `app/ponto/tests/test_selo_chokepoint_escrita.py:472–485`, `app/chamados/models.py:733–736`. |
+| `test_registrar_batida_com_3_furos_vivos_que_ela_fecha` | Teto **321 > 318**. Os três chamados fecharam. O excesso de **+3**, ante **+1** com um chamado, é compatível com a consulta de origem por chamado. A atribuição de cada SQL é [nao verificado]. `app/ponto/tests/test_selo_chokepoint_escrita.py:491–499`, `app/ponto/supra_juiz.py:558`, `:573` | **Código:** mesma correção em lote. `app/ponto/services/cartorio.py:145–146`, `:1583–1587`, `app/ponto/supra_juiz.py:572–575`. Teto em `app/ponto/tests/test_selo_chokepoint_escrita.py:254`. | **Sim, pelo caminho de código.** O lote chama `reconciliar()` para cada candidato. `app/ponto/services/cartorio.py:1587`, `app/chamados/models.py:713`, `:733–736`. |
+| `test_fio_dup_pula_sem_resolvedora_e_fio_vivo_mas_ressuscita_fio_morto` | **Zero chamadas** a `ressuscitar_perguntas`. A fixture prova que `p` morreu, mas o cartório decide pelo conjunto de resolvedoras e pelo estado do chamado. O desvio exato antes da chamada é [nao verificado]. `app/ponto/tests/test_fechar3_troca_escala_gate.py:602–622`, `app/ponto/services/cartorio.py:1697–1728` | **Teste:** montar o caso positivo com chamado vivo, fio inteiro morto, sem resposta e com uma pergunta elegível. Há uma fixture de referência em `app/ponto/tests/test_o261_cobrado_le_o_fio.py:267–291`. Validar essas pré-condições antes da segunda chamada e incluir `out` e `linhas` no diagnóstico em `app/ponto/tests/test_fechar3_troca_escala_gate.py:602–629`. | **O teste é novo na c3.** A porta de ressurreição fica fora do gate alterado. Regressão funcional da c3 [nao verificado]. `app/ponto/tests/test_fechar3_troca_escala_gate.py:589`, `app/ponto/services/cartorio.py:1705–1728`. |
+| `test_RED_42148_saida_religa_no_corte_carimba_e_fecha_antes_da_baixa` | `ImportError` na retratação de premissa. O dublê de `ponto.supra_juiz` omite `perguntas_que_seguram_csf`. `app/ponto/tests/test_os6_turno_aberto_saida.py:481`, `:587` | **Teste:** fornecer essa função no dublê, com `**corte` e retorno `[]` para o cenário sem resposta pendente. `app/ponto/tests/test_os6_turno_aberto_saida.py:481–482`, `app/chamados/models.py:735–738`. | **Sim, efeito da c3 sobre a fixture.** |
+| `test_RED_e2_falha_de_c7_desfaz_carimbo_e_segunda_passada_fecha` | Mesmo `ImportError` na segunda passada, após a falha de C7 injetada. `app/ponto/tests/test_os6_turno_aberto_saida.py:544–545`, `:570–587` | **Teste:** completar o mesmo dublê. `app/ponto/tests/test_os6_turno_aberto_saida.py:481–482`. | **Sim, mesmo gate.** `app/chamados/models.py:733–736`. |
+| `test_RED_e2_falha_de_carimbo_interrompe_as_etapas_que_dependem_dele` | Mesmo `ImportError` na repetição após a falha de carimbo injetada. `app/ponto/tests/test_os6_turno_aberto_saida.py:180–185`, `:570–587` | **Teste:** completar o mesmo dublê. `app/ponto/tests/test_os6_turno_aberto_saida.py:481–482`. | **Sim, mesmo gate.** `app/chamados/models.py:733–736`. |
+| `test_RED_e2_falha_python_do_c6_impede_baixa_e_permite_repetir` | Mesmo `ImportError` na repetição após a falha de C6 injetada. `app/ponto/tests/test_os6_turno_aberto_saida.py:546–554`, `:570–587` | **Teste:** completar o mesmo dublê. `app/ponto/tests/test_os6_turno_aberto_saida.py:481–482`. | **Sim, mesmo gate.** `app/chamados/models.py:733–736`. |
+| `test_RED_e2_retem_setembro_entregue_e_processa_novembro` | Mesmo `ImportError` no consumidor, antes das asserções finais de retenção. `app/ponto/tests/test_os6_turno_aberto_saida.py:586–605` | **Teste:** completar o mesmo dublê. `app/ponto/tests/test_os6_turno_aberto_saida.py:481–482`. | **Sim, mesmo gate.** `app/chamados/models.py:733–736`. |
+| `test_RED_falha_da_fabrica_mantem_evento_pendente_e_preserva_carimbo_e_fecho` | O trace mostra o chamado ainda `aberto`. O código explica o sintoma: a retratação captura o erro da premissa e o consumidor ainda chega à fábrica. A falha injetada da fábrica, o carimbo e o fecho da disputa passam nas asserções anteriores. `app/chamados/reconciliador.py:1655–1660`, `:1532–1546`, `app/ponto/tests/test_os6_turno_aberto_saida.py:558–567` | **Teste:** completar o mesmo dublê e manter a asserção de fechamento. `app/ponto/tests/test_os6_turno_aberto_saida.py:481–482`, `:567`. | **Sim, por inferência da mesma lacuna no dublê.** O trace deste caso mostra o status, e o import vem do gate. `app/ponto/tests/test_os6_turno_aberto_saida.py:481–482`, `:567`, `app/chamados/models.py:733–736`. |
+| `test_RED_k6_falha_no_insert_da_retencao_de_setembro_impede_baixa` | Mesmo `ImportError` na repetição, depois das asserções sobre a falha de inserção K6. `app/ponto/tests/test_os6_turno_aberto_saida.py:570–587` | **Teste:** completar o mesmo dublê. `app/ponto/tests/test_os6_turno_aberto_saida.py:481–482`. | **Sim, mesmo gate.** `app/chamados/models.py:733–736`. |
+| `test_RED_outbox_reserva_evento_posterior_ao_inicio_da_rodada` | Mesmo `ImportError` no evento corrente. O teste cai antes de conferir que o evento futuro ficou pendente. `app/ponto/tests/test_os6_turno_aberto_saida.py:555–557`, `:586–592` | **Teste:** completar o mesmo dublê. `app/ponto/tests/test_os6_turno_aberto_saida.py:481–482`. | **Sim, mesmo gate.** `app/chamados/models.py:733–736`. |
+
+Os sete testes OS6 **já estão em `8cca5719b`**. Nessa base, o gate retorna antes do import para a categoria `turno_aberto` usada pela fixture. Isso explica por que o dublê passou a quebrar com a c3. O resultado da suíte na base segue [nao verificado]. `8cca5719b:app/ponto/tests/test_os6_turno_aberto_saida.py:91–113`, `8cca5719b:app/chamados/models.py:743–746`, `app/ponto/management/commands/processar_alertas_turno.py:335–345`.
+
+Para os quatro tetos, a c4 deve preservar a proteção de **origem e destino** e medir o custo após reduzir as leituras. Se sobrar um custo legítimo, C8 exige justificar a subida ao lado de cada teto. `app/ponto/supra_juiz.py:561–576`, `PLANO_PISCADA.md:10–15`.
+
+## 03/12 09:28 · sessao 42db9795c9cf · E4C-F5-82-FALTA · leitura · origem=Code
+
+RESUMO — A c16 quebrou a asserção textual da linha 87 ao extrair a carga do fio para um helper. A base da worktree já satisfazia essa asserção. A cura é no teste. `app/chamados/tests/test_validar_pergunta_listada.py:87` · `app/chamados/services/fio.py:346` · `app/chamados/services/fio.py:377` · `dc4b9867d:app/chamados/services/fio.py:332`
+
+1. **Causa.** O trace falha no `assertIn` que procura `chamado_que_lista` no fonte de `montar_chamados_fio`. Na c16, o montador chama `carga_dos_cartoes_do_fio` na linha 377. O helper chama `chamado_que_lista` na linha 346 e usa o resultado para agrupar as perguntas por cartão na linha 349. `app/chamados/tests/test_validar_pergunta_listada.py:87` · `app/chamados/services/fio.py:377` · `app/chamados/services/fio.py:346` · `app/chamados/services/fio.py:349`
+
+2. **Efeito da c16.** Conferi as três buscas textuais no fonte. Todas são satisfeitas na base `dc4b9867d` e no pai imediato `5b3135424`. Na c16, só a busca da linha 87 falha. A chamada direta ainda estava dentro do montador na linha 332 da base e na linha 354 do pai. Execução do teste Django nesses dois commits [nao verificado]. `app/chamados/tests/test_validar_pergunta_listada.py:87` · `app/chamados/tests/test_validar_pergunta_listada.py:88` · `app/chamados/tests/test_validar_pergunta_listada.py:89` · `dc4b9867d:app/chamados/services/fio.py:332` · `5b3135424:app/chamados/services/fio.py:354`
+
+3. **Cura.** Na linha 87, verificar a cadeia `montar_chamados_fio` → `carga_dos_cartoes_do_fio` → `chamado_que_lista`. A **Lei Única da Âncora** exige que a listagem e a validação usem a mesma regra: a pergunta fica no `chamado_destino` quando ele existe e cai no chamado da disputa quando falta destino. A listagem em lote e as duas portas de validação já leem essa regra. `app/chamados/tests/test_validar_pergunta_listada.py:87` · `app/chamados/services/fio.py:100` · `app/chamados/services/fio.py:117` · `app/chamados/services/fio.py:377` · `app/chamados/services/fio.py:346` · `app/chamados/services/fio.py:784` · `app/chamados/views.py:506`
+
+## 03/12 09:27 · sessao 7f64aad74f38 · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · leitura · origem=Code
+
+RESUMO — A `ESPERA_UNICA` já detecta a chegada do `.rc`. O rascunho põe o disparo em `bin/acorda.py`, fora do turno da sessão, para executar uma vez o `lanca.sh` que a sessão armou no `PROXIMO.md`. O diff passou em `git apply --check` contra a cópia. A identidade do HEAD e a meta de 6 h estão [nao verificado]. `bin/disjuntor.py:2767–2774` · `app/docs/PROMPTS.md:3402–3404`
+
+## 1. Onde o rc chega
+
+- **`ESPERA_UNICA` é o ponto que já vê a chegada.** Ela consulta os órfãos ao entrar, procura `.rc` por `ctime` para pegar publicação por `rename`, e lista os caminhos encontrados. Seu laço depende de um comando da sessão e só entra se a consulta inicial devolver `0`. Há registro de `rc 3` por OCIOSA impedindo que ela durma. Serve como referência de observação. O escritor único do disparo proposto é o executor destacado. `bin/disjuntor.py:2767–2774` · `app/docs/RELATO.md:87`
+- **`rc_sem_colher.py` é a consulta.** Ele seleciona o `.rc` mais recente da obra e cruza caminho, hora e marcas de colheita. O Stop prova `ESPERANDO` e libera ou avisa no fechamento do turno. O wrapper publica um sidecar terminal do construtor, uma borda específica desse produtor. `bin/rc_sem_colher.py:135–181,441–467` · `bin/hook_stop_fila1.py:896–905,1818–1828` · `bin/codex_pergunta.sh:723–744`
+
+## 2. O mínimo no `PROXIMO.md`
+
+A sessão admite a obra, prepara a cópia e escreve o lançador. Para esta fatia, proponho armar **RED-CERTO e inteira pré-Opus**. O RED pode ser armado quando o produtor publicar um `r.rc` verde que certifique que `mut.json` e os insumos foram preparados. A inteira pode ser armada no `r.rc` verde do RED-CERTO da mesma candidata congelada. Chamadas Codex ficam com a sessão nesta entrega. A entrada interna ainda precisa da porta comum de anexos e B3 e da vinculação da reserva ao início efetivo. `app/docs/PROMPTS.md:3364,3402–3404` · `app/docs/RELATO.md:72–79` · `bin/disjuntor.py:2340–2379,3078–3102` · `bin/codex_pergunta.sh:938–984`
+
+Formato proposto, com caminhos relativos a `logs/<OBRA>/`. Os literais `armada` e `pista` são a adesão explícita ao disparo. Os valores dos arquivos vivos estão [nao verificado]. `app/docs/PROMPTS.md:3404` · `app/docs/RELATO.md:75` · `bin/acorda.py:19–42` no diff
+
+```markdown
+- estado: armada
+- quem: pista
+- travada por: red19/r.rc
+- proximo: inteira pre-opus da volta 19
+- lanca: inteira19/lanca.sh
+```
+
+A sessão publica o cabeçalho por `rename` sob `logs/acorda/lanca.lock`. Para passo armado, `travada por` aponta para **um recibo terminal exato**, publicado por `rename` com `rc=0` ou `0`. Se houver várias condições, a sessão aponta para um recibo que já as certifique ou deixa a etapa para despacho manual. Cada execução usa caminhos novos e imutáveis, inclusive para o recibo e o lançador. A sessão deixa `ACORDA_SHA` fixado no lançador para cada chamada à suite. `proximo` é texto para a sessão. `bin/acorda.py:19–42,52–91` no diff · `bin/suite.sh:344–365` no diff · `app/docs/PROMPTS.md:3404`
+
+## 3. Rascunho do patch
+
+Depois do gatilho autorizado, a sessão pode subir o executor destacado a partir da raiz com `mkdir -p logs/acorda && setsid -f python3 bin/acorda.py </dev/null >>logs/acorda/observador.log 2>&1`. Ele confere os planos armados a cada 5 s, inclusive na retomada, sem ordenar obras ou inferir etapas. A `ESPERA_UNICA` desta cópia continua podendo acordar por `.rc`. O disparo automático independe desse turno. O re-pouso que autoriza a ativação está [nao verificado]. `app/docs/PROMPTS.md:3402` · `bin/disjuntor.py:2767–2774` · `bin/acorda.py:52–112` no diff
+
+- **Uma vez e com trilha.** Sob a mesma trava, `RESERVADO` grava e sincroniza a marca antes de abrir o shell. Tanto o caminho do `rc` quanto o do `lanca.sh` impedem repetição. `LANCADO` grava data, `HH:MM:SS`, PID do executor e do shell, recibo e lançador. Prova de início do job vem do ID e do recibo da suite. Uma reserva sem confirmação fica pendente de reconciliação. A trilha fica em `logs/acorda/disparos.tsv`, fora da pasta da obra que o leitor usa para inferir colheita. `bin/acorda.py:45–91` no diff · `bin/suite.sh:446–498` · `bin/rc_sem_colher.py:135–181`
+- **Banco e sombra.** A VM já passa por `trava_teste.sh`. A rota remota chama `pista3 pede` e acompanha o ID aceito. O executor remoto e a exclusão por banco na pista viva estão [nao verificado]. A sombra já usa `logs/sombra.lock` para `--refazer`, `--bloco` e `--com-a-sombra`. O rascunho reaproveita as filas existentes, sem acrescentar trava de banco ou de sombra. A trava nova ordena reserva, pausa e envio. O ajuste na suite fecha a ida à VM quando a rota automática encontra um aceite incerto. A ordem do portão da sombra segue sendo uma decisão da sessão. `bin/suite.sh:441–453,501–507,559–570` · `bin/trava_teste.sh:21–42` · `bin/sombra_trava.sh:15–38` · `bin/sombra.sh:436–461` · `app/docs/PROMPTS.md:3403`
+- **Verificação.** A cópia veio sem `.git`. Conferi a aplicação do diff em modo de checagem, a sintaxe e, em memória, o disparo, as recusas e a deduplicação com `Popen` simulado. Pista, concorrência real e recuperação após queda estão [nao verificado]. `bin/acorda.py:19–91` no diff · `bin/tests/test_suite_rota_pista.sh:189–213`
+
+```diff
+diff --git a/bin/acorda.py b/bin/acorda.py
+new file mode 100644
+--- /dev/null
++++ b/bin/acorda.py
+@@ -0,0 +1,112 @@
++#!/usr/bin/env python3
++"""Dispara passos mecanicos ja armados no PROXIMO.md da obra."""
++import argparse
++import fcntl
++import os
++import re
++import subprocess
++import time
++from pathlib import Path
++
++
++_CAMPOS = {'- estado', '- quem', '- travada por', '- lanca'}
++
++
++def _arquivo(p):
++    return p.is_file() and p.resolve() == p
++
++
++def _plano(p):
++    if not _arquivo(p):
++        return None
++    campos = {}
++    for linha in p.read_text().splitlines():
++        chave, _, valor = linha.partition(':')
++        if chave in _CAMPOS:
++            if chave in campos:
++                return None
++            campos[chave] = valor.strip()
++    if (campos.get('- estado'), campos.get('- quem')) != ('armada', 'pista'):
++        return None
++
++    etapa = r'[A-Za-z0-9][A-Za-z0-9_.-]*'
++    rc = campos.get('- travada por', '')
++    lanca = campos.get('- lanca', '')
++    if not re.fullmatch(etapa + r'/r\.rc', rc) or not re.fullmatch(etapa + r'/lanca\.sh', lanca):
++        return None
++    rc, lanca = p.parent / rc, p.parent / lanca
++    if rc.parent == lanca.parent or os.path.lexists(lanca.with_name('r.rc')):
++        return None
++    if _arquivo(rc) and _arquivo(lanca) and rc.read_text().strip() in ('rc=0', '0'):
++        return rc, lanca
++    return None
++
++
++def _registra(trilha, evento, rc, lanca, geracao, filho='-'):
++    hora = time.strftime('%Y-%m-%d %H:%M:%S')
++    trilha.write(f'{hora}\t{evento}\tacorda:{os.getpid()}\t{rc}\t{lanca}\t{geracao}\t{filho}\n')
++    trilha.flush()
++    os.fsync(trilha.fileno())
++
++
++def _passagem(raiz, registro, filhos):
++    with (registro / 'lanca.lock').open('a') as trava:
++        fcntl.flock(trava, fcntl.LOCK_EX)
++        if os.path.lexists(registro / 'pausada'):
++            return
++        seq = registro / 'geracao'
++        geracao = seq.read_text().strip() if seq.exists() else '0'
++        if not re.fullmatch(r'[0-9]+', geracao):
++            raise ValueError('acorda: geracao invalida')
++
++        with (registro / 'disparos.tsv').open('a+') as trilha:
++            trilha.seek(0)
++            rcs, lancas = set(), set()
++            for linha in trilha:
++                if not linha.endswith('\n'):
++                    raise ValueError('acorda: trilha incompleta')
++                _, evento, _, rc, lanca, _, _ = linha.rstrip('\n').split('\t')
++                if evento == 'RESERVADO':
++                    rcs.add(rc)
++                    lancas.add(lanca)
++
++            for p in (raiz / 'logs').glob('*/PROXIMO.md'):
++                if not re.fullmatch(r'[A-Z0-9][A-Z0-9-]+', p.parent.name):
++                    continue
++                plano = _plano(p)
++                if plano is None:
++                    continue
++                rc, lanca = plano
++                rc_rel, lanca_rel = str(rc.relative_to(raiz)), str(lanca.relative_to(raiz))
++                if rc_rel in rcs or lanca_rel in lancas:
++                    continue
++                with (registro / f'{p.parent.name}.{lanca.parent.name}.out').open('ab') as saida:
++                    _registra(trilha, 'RESERVADO', rc_rel, lanca_rel, geracao)
++                    filho = subprocess.Popen(
++                        ['/bin/bash', str(lanca)], cwd=raiz, start_new_session=True,
++                        env=dict(os.environ, ACORDA_GERACAO=geracao),
++                        stdin=subprocess.DEVNULL, stdout=saida, stderr=subprocess.STDOUT,
++                    )
++                _registra(trilha, 'LANCADO', rc_rel, lanca_rel, geracao, filho.pid)
++                filhos.append(filho)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--raiz', type=Path, default=Path(__file__).resolve().parent.parent)
++    parser.add_argument('--uma-vez', action='store_true')
++    args = parser.parse_args()
++    raiz = args.raiz.resolve()
++    registro = raiz / 'logs' / 'acorda'
++    registro.mkdir(parents=True, exist_ok=True)
++    filhos = []
++    while True:
++        _passagem(raiz, registro, filhos)
++        filhos[:] = [filho for filho in filhos if filho.poll() is None]
++        if args.uma_vez:
++            return
++        time.sleep(5)
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/bin/pausar.sh b/bin/pausar.sh
+--- a/bin/pausar.sh
++++ b/bin/pausar.sh
+@@ -30,4 +30,14 @@
+   flock -w 30 "$_PM" || { echo "pausar: meta-trava $_VG/meta.lock nao veio em 30 s: nada mudou" >&2; exit 3; }   #V:meta
+ }
+ 
++_ACORDA_SEQ=''
++_meta_acorda() {
++  local registro="$RAIZ/logs/acorda"
++  [ "$(realpath -m -- "$1")" = "$registro/pausada" ] || return 0
++  exec {_PA}>>"$registro/lanca.lock" && flock -w 75 "$_PA" || {
++    echo "pausar: trava do ACORDA indisponivel" >&2; exit 3;
++  }
++  _ACORDA_SEQ="$registro/geracao"
++}
++
+ case "${1:-}" in
+@@ -39,3 +49,4 @@
+   --soltar)
+     f="${2:?uso: --soltar <arquivo> \"<quem>\"}"; quem="${3:-?}"
++    _meta_acorda "$f"
+     [ -f "$f" ] || { echo "nao estava pausado: $f"; exit 0; }
+@@ -62,3 +73,10 @@
+ cobre="${5:-}"
++_meta_acorda "$f"
++if [ -n "$_ACORDA_SEQ" ]; then
++  s=0
++  [ ! -e "$_ACORDA_SEQ" ] || s=$(cat "$_ACORDA_SEQ") || exit 3
++  [[ "$s" =~ ^[0-9]+$ ]] || exit 3
++  printf '%s\n' "$((10#$s + 1))" > "$_ACORDA_SEQ.novo" && mv -fT "$_ACORDA_SEQ.novo" "$_ACORDA_SEQ" || exit 3
++fi
+ {
+   echo "QUEM=$quem"
+diff --git a/bin/suite.sh b/bin/suite.sh
+--- a/bin/suite.sh
++++ b/bin/suite.sh
+@@ -344,7 +344,21 @@
+ _RP_SSH=(ssh -o BatchMode=yes -o ConnectTimeout=5)
+ _RP_VM=''
+ _rota_vm() { echo "ROTA VM: $*"; _RP_VM=1; }
+ _rota_infra() { echo "ERRO-INFRA PISTA: $*"; echo "bin/suite.sh: ERRO-INFRA PISTA: $* -- rc 71, nao cai na VM" >&2; return 71; } [nao verificado]
++_pede_pista() (
++  local sha_pedido="$1" registro="$RAIZ/logs/acorda" geracao=0
++  shift
++  if [ -n "${ACORDA_GERACAO:-}" ]; then
++    [ "$sha_pedido" = "${ACORDA_SHA:-}" ] || { echo "ACORDA: SHA fora do plano" >&2; return 71; }
++    exec 9>>"$registro/lanca.lock" && flock -w 75 9 || return 71
++    [ ! -e "$registro/geracao" ] || geracao=$(cat "$registro/geracao") || return 71
++    if [ -e "$registro/pausada" ] || [ -L "$registro/pausada" ] || [ "$geracao" != "$ACORDA_GERACAO" ]; then
++      echo "ACORDA: pausa ou geracao superada" >&2
++      return 71
++    fi
++  fi
++  timeout -k 5 60 "${_RP_SSH[@]}" pista3 "$@" 2>&1
++)
+ _rp_ts() {   # "AAAA-MM-DD HH:MM:SS" -> epoch; saida vazia = nao leu (o `date -d ""` do GNU daria a meia-noite)
+   [[ "$1" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}\ [0-9]{2}:[0-9]{2}:[0-9]{2}$ ]] || return 0
+   date -d "$1" +%s 2>/dev/null
+@@ -369,3 +383,7 @@
+   st=$(timeout -k 5 30 git --no-optional-locks -C "$DIR" status --porcelain --ignore-submodules=none --untracked-files=all --ignored=matching 2>/dev/null) \
+     || { _rota_vm "git status de '$DIR' falhou"; return; }
++  if [ -n "${ACORDA_GERACAO:-}" ] && [ -n "$(sed '/^!! /d' <<< "$st")" ]; then
++    _rota_infra "ACORDA: copia suja"
++    return 71
++  fi
+   # o run da VM monta app/ inteiro; a foto so leva o que o git ve: IGNORADO em app/ (fora __pycache__/.pyc e o
+@@ -443,5 +461,5 @@
+   # --only por ultimo: o resto sao labels (ja na forma de label, sem glob: set -f). Sem recorte (a inteira pre-opus) vao as
+   # LABELS da regua, a MESMA fonte que o executor da VM usa (${ONLY:-$LABELS}); recorte explicito leva o argv que a VM receberia
+   args+=(--only ${ONLY:-$LABELS})
+-  out=$(timeout -k 5 60 "${_RP_SSH[@]}" pista3 "${args[@]}" 2>&1); rc=$?
++  out=$(_pede_pista "$sha" "${args[@]}" 2>&1); rc=$?
+   id=$(/bin/grep -xE "[0-9]{10}_${sha:0:8}" <<< "$out" | tail -1)   # a linha do id; aviso no stderr nao a apaga
+@@ -505,6 +523,10 @@
+   case "$MOTIVO" in pouso*) _rota_vm "--motivo '$MOTIVO': pouso fica na VM (a pista nao certifica pouso por esta porta)" ;; [nao verificado]
+     *) _rota_pista; _rp=$? ;; esac
+   [ -n "$_RP_VM" ] || exit "$_rp"   # aceito: o rc e o do job (ou 71 ERRO-INFRA); so ROTA VM segue para a trava
+ fi
++if [ -n "${ACORDA_GERACAO:-}" ]; then
++  _rota_infra "ACORDA: pedido de pista sem comprovacao de execucao"
++  exit 71
++fi
+ 
+ # A SENHA SO PELO ARQUIVO, NUNCA NO ARGV (corte 25/09 08:4x, SEGREDO-FORA-DO-ARGV): argv e publico e
+```
+
+## 4. RED e mutantes
+
+Num selo de host, usar uma árvore descartável, um `lanca.sh` que só acrescente uma linha a um contador e `acorda.py --raiz <árvore> --uma-vez`. Esperar o contador aparecer antes de concluir o positivo. Nos negativos, usar o mesmo lançador e terminar com um controle positivo para provar que o preparo estava válido. Para a suite, reaproveitar o SSH e a trava simulados do selo da rota. Os resultados abaixo são asserções propostas. O ensaio ponta a ponta está [nao verificado]. `bin/acorda.py:82–108` no diff · `bin/tests/test_rc_sem_colher.sh:835–843` · `bin/tests/test_suite_rota_pista.sh:189–213`
+
+| caso | sitio | sem patch | com patch |
+|---|---|---|---|
+| Publicar por `rename` o `r.rc` verde nomeado no plano armado | `bin/disjuntor.py:2767–2774` · `bin/acorda.py:19–42,73–91` no diff | A espera vê o rc. Contador `0`, RED. | Contador `1`, uma reserva e um lançamento para o par. Morre o mutante que só registra e omite `Popen`. |
+| Chega `outro/r.rc`, enquanto `travada por: red/r.rc` segue ausente | `bin/acorda.py:32–42` no diff | Contador `0`. Controle negativo. | Contador `0` e zero reservas. Ao publicar `red/r.rc` verde, sobe para `1`. Morrem os mutantes que usam qualquer rc da obra ou dispensam o rc da trava. |
+| O rc da trava chega vermelho | `bin/acorda.py:36–42` no diff | Contador `0`. Controle negativo. | Contador `0`. Morre o mutante que aceita qualquer conteúdo terminal. |
+| Repetir a observação, inclusive com dois executores concorrentes. Depois trocar só o rc ou só o lançador | `bin/acorda.py:52–91` no diff | Contador `0`, RED na asserção de exatamente um. | Contador `1`. Morrem os mutantes que retiram a trava, registram só depois de abrir o shell ou deduplicam apenas pelo par completo. |
+| Simular queda após persistir `RESERVADO`, antes de `LANCADO` | `bin/acorda.py:45–50,63–91` no diff | A reserva inexiste. | A retomada conserva a reserva. Morre o mutante que deduplica só por `LANCADO`. |
+| `PROXIMO.md` sem `lanca`, escrito antes do rc órfão | `bin/rc_sem_colher.py:168–181,447–454` · `bin/acorda.py:32–42` no diff | Contador `0` e `RC SEM COLHER`. Controle de regressão. | Mesma saída e zero reservas. Morre o mutante que descobre um lançador por conta própria. |
+| A pista pode ter aceitado o pedido, mas a resposta vem sem ID | `bin/suite.sh:446–453,501–507` · `bin/suite.sh:523–532` no diff | A rota atual pode chegar à trava da VM. | Um `pede`, zero idas à VM, `rc 71`. Morre o mutante que restaura o fallback no disparo armado. |
+| Pausar e soltar entre a abertura do shell e o envio à pista | `bin/pausar.sh:73–82` · `bin/suite.sh:348–361` no diff | A borda de envio desconhece a geração do piloto. | Zero `pede` para a geração anterior. Morre o mutante que confere só a presença atual do arquivo de pausa. |
+
+## 5. Medida do PRONTO
+
+Medir **do `fim` da tentativa anterior ao `ini` da seguinte, na mesma obra**, com os dois `ini` dentro da janela de 6 h. O comando casa `ini` e `fim` pela chave do wrapper, conta sobreposição como zero espera e informa pares cujo `fim` ficou fora da janela ou faltou. `chamadas.log` mede tentativas do wrapper. Os disparos mecânicos têm prova na trilha do ACORDA. A linha de base publicada informa 70 passagens e mediana de 16 min. O algoritmo usado para produzi-la e o resultado pós-patch estão [nao verificado]. `bin/codex_pergunta.sh:709–714,729–734,772–773` · `app/docs/PROMPTS.md:3402` · `bin/acorda.py:45–50,82–91` no diff
+
+Rodar na raiz, no relógio local do log, ao fechar as 6 h de uso. Para repetir a mesma janela, substituir `$(date '+%F %T')` pelo fim impresso na primeira execução. A saída é `0` para mediana **estritamente abaixo** de 5 min, `1` para 5 min ou mais e `2` para janela sem pares mensuráveis. `bin/codex_pergunta.sh:729–734,772–773` · `app/docs/PROMPTS.md:3402`
+
+```bash
+python3 - logs/codex/chamadas.log "$(date '+%F %T')" <<'PY'
+from collections import defaultdict
+from datetime import datetime, timedelta
+from itertools import pairwise
+from statistics import median
+import sys
+
+fim = datetime.fromisoformat(sys.argv[2])
+inicio = fim - timedelta(hours=6)
+por_obra = defaultdict(list)
+pendentes = {}
+
+with open(sys.argv[1], encoding='utf-8', errors='replace') as entrada:
+    for linha in entrada:
+        p = linha.split('\t', 6)
+        if len(p) < 7 or p[5] not in ('ini', 'fim'):
+            continue
+        hora = datetime.fromisoformat(p[0])
+        chave = (p[1], p[3], p[4])
+        if p[5] == 'ini':
+            chamada = [hora, None]
+            pendentes[chave] = chamada
+            if inicio <= hora < fim:
+                por_obra[p[1]].append(chamada)
+        elif chave in pendentes:
+            pendentes.pop(chave)[1] = hora
+
+intervalos = []
+sem_fim = sobrepostas = 0
+for chamadas in por_obra.values():
+    chamadas.sort(key=lambda c: c[0])
+    for anterior, atual in pairwise(chamadas):
+        if anterior[1] is None or anterior[1] >= fim:
+            sem_fim += 1
+            continue
+        segundos = (atual[0] - anterior[1]).total_seconds()
+        sobrepostas += segundos < 0
+        intervalos.append(max(0, segundos))
+
+print(f'janela=[{inicio}, {fim}) n={len(intervalos)} sem_fim_na_janela={sem_fim} sobrepostas={sobrepostas}')
+if not intervalos:
+    raise SystemExit(2)
+m = median(intervalos)
+print(f'mediana_min={m / 60:.3f} pronto={int(m < 300)}')
+raise SystemExit(0 if m < 300 else 1)
+PY
+```
 
 ## 03/12 09:22 · sessao 1ba597f117a7 · C7-TELA-ADMIN-ENCERRA · sonda · origem=Code
 
@@ -621,213 +1033,4 @@ Aplicar a guarda O168 em reconciliar() a todas as categorias
 LEI-AKITA (origem=app/chamados/models.py:735, testemunha=juiz O168 em app/ponto/supra_juiz.py:561, RED=casos 1 e 2 em app/ponto/tests/test_fechar3_troca_escala_gate.py:436 e :468 [nao verificado], quem-mais-le=FIO-DUP, FIO-DUP-C8 e os quatro fechos irmãos do cartório em app/ponto/services/cartorio.py:1034, :1587, :1605, :1626, :1706 e :1721, juizes novos=0, padrao=Policy Enforcement Point)
 ```
 
-## 03/12 08:48 · sessao 2324288a5eb2 · SITUACAO-LEITOR-CRU · construtor · origem=Code
-
-RESUMO — As oito ocorrências do anexo surgiram na c3, persistiram na c4 e passaram nas verificações locais da c5. A integração Django da escala e do red4 ficou [nao verificado]. [Catraca](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/core/tests/test_medida_turno_do_par.py:566) · [Matriz](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/chamados/tests/test_e4a2_matriz_memoria.py:173) · [Escala](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/escala/tests/test_esemvivab_desligado_nunca_bateu.py:134)
-
-Comparei a merge-base `dc4b9867` com a c3 `57529e0d`, o topo c4 `831a835a1` e a cópia c5. As oito ocorrências deram `rc=1` na c3 e na c4. Na tabela, os RCs da escala são do teste citado, executado com a C5 real e as bordas de ORM e lavra dubladas. Os RCs da matriz cobrem os seis casos do anexo. [Catraca sem Django](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/core/tests/test_medida_turno_do_par.py:28) · [Leitor da C5](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/escala/services/cadastro_realidade.py:168) · [Executor dos mutantes da matriz](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/chamados/tests/test_e4a2_matriz_memoria.py:370)
-
-| Teste | Causa | Sítio | rc base | rc c5 | [nao verificado]
-|---|---|---|---:|---:|
-| `test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit` | A c3 deslocou sete entradas B1 do registro | [Registro B1](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/core/tests/test_medida_turno_do_par.py:263) | 0 | 0 |
-| `test_RED_encerrado_pela_tranca_fora_dos_contadores` | O juiz extraído por AST ficou sem `Mapping` | [Matriz:279](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/chamados/tests/test_e4a2_matriz_memoria.py:279) | 0 | 0 |
-| `test_RED_pergunta_materializada_viva_nao_conta` | Mesma dependência ausente | [Matriz:270](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/chamados/tests/test_e4a2_matriz_memoria.py:270) | 0 | 0 |
-| `test_RED_retido_fora_da_c5_diverge_sem_escrever` | Mesma dependência ausente | [Matriz:253](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/chamados/tests/test_e4a2_matriz_memoria.py:253) | 0 | 0 |
-| Subteste `contador_nao_compara_c5` | `NameError` no controle anterior à mutação | [Matriz:30](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/chamados/tests/test_e4a2_matriz_memoria.py:30) | 0 | 0 |
-| Subteste `pergunta_viva_vira_alvo` | `NameError` no controle anterior à mutação | [Matriz:47](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/chamados/tests/test_e4a2_matriz_memoria.py:47) | 0 | 0 |
-| Subteste `chamado_encerrado_vira_alvo` | `NameError` no controle anterior à mutação | [Matriz:50](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/chamados/tests/test_e4a2_matriz_memoria.py:50) | 0 | 0 |
-| `test_MORDE_mutante_juiz_respondendo_false_poe_de_volta` | O mock devolvia `False` para uma consulta em lote, causando `TypeError` na checagem de pertinência | [Escala:134](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/escala/tests/test_esemvivab_desligado_nunca_bateu.py:134) · [Leitor:171](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/escala/services/cadastro_realidade.py:171) | 0 | 0 |
-
-| Sítio corrigido | c4 | c5 |
-|---|---|---|
-| `api_bater_ponto`, público e core | `721`, `715` | `724`, `718`. [Registro:263](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/core/tests/test_medida_turno_do_par.py:263) |
-| `_julgar_colab_corpo` | `1235, 1392` | `1236, 1393`. [Registro:324](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/core/tests/test_medida_turno_do_par.py:324) |
-| `_so_a_data` e `recalcular_fechamento_mes` | `1714` e `760, 762, 768, 788, 859, 898, 944, 956` | `1712` e `758, 760, 766, 786, 857, 896, 942, 954`. [Registro:333](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/core/tests/test_medida_turno_do_par.py:333) |
-| `regularizar_retorno` e `extrato_parcial` | `3415` e `552, 659` | `3417` e `553, 660`. [Registro:346](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/core/tests/test_medida_turno_do_par.py:346) |
-| Fixture da matriz e mock da escala | `Mapping` ausente e retorno `False` | `Mapping` disponível no ambiente AST e retorno `set()` para o lote vazio. [Matriz:173](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/chamados/tests/test_e4a2_matriz_memoria.py:173) · [Escala:137](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/escala/tests/test_esemvivab_desligado_nunca_bateu.py:137) |
-
-**Verificação local e mutantes**
-
-- **Catraca:** 35 testes verdes. Repor `721` no registro do kernel público derrubou a asserção de linhas com `rc=1`. [Registro:263](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/core/tests/test_medida_turno_do_par.py:263) [nao verificado]
-- **Matriz:** 20 testes verdes com as bordas do vigia dubladas no comando. Retirar `Mapping` do ambiente AST trouxe de volta os seis `NameError`, `rc=1`. Sem as dublagens adicionais, o módulo deu `rc=1` na base e na c5 pelos mesmos dois erros de importação no caminho de `placar_ignora_fio_mudo`. Esses casos ficaram fora da cura. [Fixture do vigia:139](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/chamados/tests/test_e4a2_c5_memoria.py:139) · [Importação:170](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/chamados/management/commands/vigiar_fio_morto.py:170) · [Matriz:175](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/chamados/tests/test_e4a2_matriz_memoria.py:175) [nao verificado]
-- **Escala:** o teste afetado e os cinco selos AST passaram na sonda. Repor `False` no mock trouxe de volta o `TypeError`, `rc=1`. A execução direta do módulo parou na importação de `django.core`. Módulo Django completo [nao verificado]. [Importação:15](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/escala/tests/test_esemvivab_desligado_nunca_bateu.py:15) · [Mutante:134](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/escala/tests/test_esemvivab_desligado_nunca_bateu.py:134) [nao verificado]
-- **Red4:** `api.tests.test_l030_selo_porta` passou com 6 testes. A sonda sobre os dois corpos reais da batida passou com 8 casos. Voltar à tupla `('ativo', 'afastado')` devolveu `403` onde o juiz `False` deveria deixar chegar ao `400` de tipo inválido. Remover a guarda `if esta_desligado(colab)` perdeu a consulta e devolveu `colab_ferias` quando o juiz respondeu `True`. Ambos os mutantes deram `rc=1`. A execução direta de `api.tests.test_situacao_leitor_cru_pelo_juiz` parou na importação de `django.contrib`. Módulo Django completo [nao verificado]. [Selo L030:159](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/api/tests/test_l030_selo_porta.py:159) · [Red4:89](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/api/tests/test_situacao_leitor_cru_pelo_juiz.py:89) [nao verificado]
-
-```text
-SITUACAO-LEITOR-CRU c5: registrar linhas B1 e alinhar fixtures ao juiz de desligamento
-
-Atualiza os sete registros B1 deslocados na c3.
-Fornece Mapping à extração AST do juiz e usa um conjunto vazio no mock em lote da C5.
-
-OBRA: SITUACAO-LEITOR-CRU
-LEI-AKITA: origem=app/colaboradores/services/desligamento.py:25 + app/core/tests/test_medida_turno_do_par.py:263, testemunha=esta_desligado e censo B1, RED=app/chamados/tests/test_e4a2_matriz_memoria.py:253 + app/escala/tests/test_esemvivab_desligado_nunca_bateu.py:134 + app/core/tests/test_medida_turno_do_par.py:566, quem-mais-le=contador de chamados e C5 da escala, juizes novos=0, padrao=juiz unico
-```
-
-## 03/12 08:47 · sessao 01591d8f9909 · PISTA3-CHROMIUM-SAI · verificador · origem=Code
-
-RESUMO: BLOQUEIA 3 | proximo: exigir medição concluída para publicar sucesso, fechar os caminhos de erro do CDP e corrigir a chamada de ações do feriado | onde: [smoke_feriado_chromium.js:144](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium.js:144), [smoke_feriado_chromium_controlado.js:220](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium_controlado.js:220), [smoke_feriado_chromium_sonda.js:113](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium_sonda.js:113)
-
-### 1–2. Bloqueio 1 da c8 e origem do veredito
-
-**A c9 cura a chamada direta ao binding que o laudo apontou.** Na c8, o JavaScript servido compartilhava o contexto padrão com `smokeRegistra`. Uma chamada imediata ou em `load` passava pelos filtros de sessão, contexto e documento porque vinha do próprio documento esperado. Na c9, os dois lançadores registram o binding pelo nome do mundo isolado e exigem um contexto não padrão no frame principal. O lançador principal também confere a identidade do documento. Atributos DOM, valores em `window.*` e `postMessage` não alimentam o caminho que aceita o payload. `r.md` anexo, item 1. [smoke_feriado_chromium.js:109](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium.js:109) · [smoke_feriado_chromium.js:173](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium.js:173) · [smoke_feriado_chromium.js:331](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium.js:331) · [smoke_feriado_chromium_controlado.js:232](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium_controlado.js:232) · [smoke_feriado_chromium_controlado.js:275](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium_controlado.js:275) · [smoke_feriado_chromium_sonda.js:8](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium_sonda.js:8)
-
-**Ainda há um caminho para `pronto: true` e saída `0` sem o corpo da medição.** No modo feriado, o lançador encaminha `console.error` e exceções do contexto padrão a `smokeErroConsole`. O coletor isolado fica disponível antes da checagem do marcador em `DOMContentLoaded` e publica `pronto: true` com `motivo` preenchido. O lançador aceita esse sinal terminal. Executei o coletor em memória sem o marcador e ele publicou exatamente esse tipo de sinal. O teste de clique rejeita esse resultado pelas medidas ausentes, pelo motivo ou pelos erros de console. Execução ponta a ponta no Chromium e caminho da página para `pronto: true` **com `motivo: null`** sem rodar a medição ficam [nao verificado]. [smoke_feriado_chromium.js:144](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium.js:144) · [smoke_feriado_chromium.js:204](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium.js:204) · [smoke_feriado_chromium.js:273](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium.js:273) · [smoke_feriado_chromium_sonda.js:51](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium_sonda.js:51) · [test_smoke_clique_feriado_vira_trabalho.py:42](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:42) · [test_smoke_clique_feriado_vira_trabalho.py:527](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:527)
-
-### 3. Bloqueio 2 da c8 e erros restantes
-
-**A c9 corrige os casos específicos do laudo.** Na c8, o contexto destruído resolvia `Runtime.evaluate` como `undefined`, `Page.navigate.errorText` escapava do diagnóstico por método, a saída `2` do filho após `pronto` preservava a saída `0` e faltava o listener de erro do fd 4. O auxiliar também podia manter o sinal após erro na limpeza. Na c9, esses casos registram método ou canal e motivo, marcam saída `1` e, no auxiliar, o erro da limpeza invalida o sinal. `r.md` anexo, itens 2 e 4. [smoke_feriado_chromium.js:58](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium.js:58) · [smoke_feriado_chromium.js:77](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium.js:77) · [smoke_feriado_chromium.js:95](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium.js:95) · [smoke_feriado_chromium_sonda.js:12](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium_sonda.js:12) · [smoke_feriado_chromium_controlado.js:199](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium_controlado.js:199) · [smoke_feriado_chromium_controlado.js:288](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium_controlado.js:288)
-
-**O tratamento ainda tem lacunas.**
-
-- **Saída `0` com erro.** Simulei `exceptionDetails` com `text: ''` no auxiliar após o sinal. O ramo aceita a resposta e preserva `pronto: true` e saída `0`. Também simulei navegação sem medição e sem erro de transporte. O prazo expirou, o lançador escreveu o motivo e saiu `0`. A ocorrência da resposta com texto vazio em Chromium real fica [nao verificado]. [smoke_feriado_chromium_controlado.js:221](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium_controlado.js:221) · [smoke_feriado_chromium.js:345](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium.js:345)
-- **Erro sem diagnóstico estruturado.** JSON inválido terminado por NUL lança `SyntaxError` fora de `falha` e `interrompe`. O lado simulado do auxiliar também lê o fd 3 sem listener de `error` e escreve no fd 4 com `writeSync` sem tratamento próprio. Esses caminhos escapam do contrato de registrar método ou canal mais motivo. [smoke_feriado_chromium.js:90](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium.js:90) · [smoke_feriado_chromium_controlado.js:42](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium_controlado.js:42) · [smoke_feriado_chromium_controlado.js:216](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium_controlado.js:216) · [smoke_feriado_chromium_controlado.js:307](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium_controlado.js:307)
-
-### 4. Testes e regressão [nao verificado]
-
-As asserções abaixo distinguem a c9 da versão com a respectiva correção retirada na simulação em memória, com CDP e pipes simulados. A execução da suíte em Node e Chromium fica [nao verificado]. Os casos de HTML criam perfil temporário e o teste da limpeza também grava um prelúdio. [test_smoke_feriado_chromium.py:39](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/test_smoke_feriado_chromium.py:39)
-
-| Caso | Asserção que falha sem a correção |
-|---|---|
-| Binding da página imediato e em `load`, direto e controlado | `assertFalse(pronto)` falha quando se restaura o aceite do contexto padrão. [teste:138](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/test_smoke_feriado_chromium.py:138) |
-| Contexto destruído em `Runtime.evaluate` | A c8 já registrava o erro. O teste morde em `pronto` falso e saída `1`. [teste:220](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/test_smoke_feriado_chromium.py:220) · [asserções:383](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/test_smoke_feriado_chromium.py:383) |
-| `Page.navigate.errorText`, saída `2` do filho, erro no fd 4 e fechamento prematuro dos fds 3 e 4 | Em cada caso, falta o par `(method, motivo)` exigido na primeira asserção do auxiliar. O erro emitido no fd 4 pode lançar mesmo sem o diagnóstico. [teste:261](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/test_smoke_feriado_chromium.py:261) · [teste:294](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/test_smoke_feriado_chromium.py:294) · [asserção:376](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/test_smoke_feriado_chromium.py:376) |
-| Erro na limpeza do Chromium do auxiliar, nos dois fds | Sem a propagação após `await fechamento`, o sinal sobrevive e falha `assertFalse(pronto)`. O teste também exige diagnóstico do fd e saída `1`. [teste:348](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/test_smoke_feriado_chromium.py:348) |
-| Caso positivo reescrito, direto e controlado | Sem injetar a fonte, a asserção de saída `0` com JSON exato e largura `1365` deixa de ser satisfeita. [teste:76](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/test_smoke_feriado_chromium.py:76) |
-
-**Terceiro bloqueio.** A transformação do feriado injeta chamadas `acao(...)` dentro de uma função que já declara `acao` a partir do JSON. O valor local é a string `feriado` ou `batida` e encobre a função da ponte. Executei a fonte gerada em memória e confirmei `Exceção na sonda: acao is not a function` ao abrir o drawer, sem pedido à ponte. O teste positivo reescrito injeta uma sonda mínima que não passa por `preparaSonda`. [smoke_feriado_chromium_sonda.js:61](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium_sonda.js:61) · [smoke_feriado_chromium_sonda.js:108](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium_sonda.js:108) · [test_smoke_clique_feriado_vira_trabalho.py:133](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:133) · [test_smoke_clique_feriado_vira_trabalho.py:257](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:257) · [test_smoke_feriado_chromium.py:76](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/test_smoke_feriado_chromium.py:76)
-
-### 5. Capturas e escopo
-
-O delta altera um `.catch()` existente. A nova guarda `if (!erroFatal)` silencia também uma rejeição **distinta** que chegue após a primeira falha. O novo tratador de rejeição do auxiliar encaminha o erro como resposta de `Fetch.fulfillRequest`. [smoke_feriado_chromium.js:160](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium.js:160) · [smoke_feriado_chromium_controlado.js:334](/home/ronald/codex_ws/00b499b1bbb5ee35040c65583ed7ed33b1ebdbc7/app/core/tests/smoke_feriado_chromium_controlado.js:334)
-
-Os quatro arquivos do `delta.diff` anexo estão no escopo autorizado e os quatro hashes de blob da cópia conferem com o anexo. O `HEAD~1..HEAD` completo e a ausência de diferenças fora do anexo ficam [nao verificado], pois a cópia não tem metadados Git.
-
-## 03/12 08:47 · sessao dec8e9517c89 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · verificador · origem=Code
-
-RESUMO — As cinco trocas têm uma ocorrência cada, compilam em memória e derrubam as asserções esperadas com dublês (`app/chamados/services/tarefa_do_dia.py:922`, `app/chamados/services/tarefa_do_dia.py:931`, `app/chamados/services/tarefa_do_dia.py:936`, `app/chamados/services/tarefa_do_dia.py:948`, `app/folha/retrato_folha.py:1036`, `app/folha/tests/test_e4c_f5_instante_destinos_da_retencao.py:36`, `app/folha/tests/test_retrato_porta_pelo_motivo.py:212`, `app/folha/tests/test_retrato_porta_pelo_motivo.py:359`, `app/folha/tests/test_retrato_porta_pelo_motivo.py:384`, `app/folha/tests/test_retrato_porta_pelo_motivo.py:429`). `RED_base` tem sete módulos com falha por asserção ao usar o código da cópia de `8cca5719b` (`app/folha/tests/test_e4c_f5_instante_destinos_da_retencao.py:33`, `app/folha/tests/test_retrato_porta_pelo_motivo.py:212`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:378`, `app/chamados/tests/test_e3_r3_c6_sem_banco.py:407`, `app/folha/tests/test_l129_fora_da_folha_so_le_a_tarefa.py:88`, `app/folha/tests/test_raiz_disputa_col476.py:140`, `app/folha/tests/test_retrato_folha_drawer.py:141`). Na cópia alvo, o selo de `test_retrato_por_que_por_dia` acusa a gravação do lastro (`app/folha/tests/test_retrato_por_que_por_dia.py:1107`, `app/folha/export.py:1400`). Execução Django integral [nao verificado].
-
-```json
-{
-  "modulos": [
-    "chamados.tests.test_e3_degrau_dono_e_porta",
-    "chamados.tests.test_e3_r3_c6_sem_banco",
-    "folha.tests.test_e4c_f5_instante_destinos_da_retencao",
-    "folha.tests.test_l129_fora_da_folha_so_le_a_tarefa",
-    "folha.tests.test_raiz_disputa_col476",
-    "folha.tests.test_retrato_folha_drawer",
-    "folha.tests.test_retrato_porta_pelo_motivo"
-  ],
-  "mutantes": [
-    {
-      "nome": "MUT_chamado",
-      "arquivo": "app/chamados/services/tarefa_do_dia.py",
-      "antes": "        acusadores = set(retido.get('chamados_acusadores', ()))\n        if dono:\n            enderecos = [('chamado', pk) for pk in fila if pk in acusadores]",
-      "depois": "        if dono:\n            enderecos = [('chamado', pk) for pk in fila]",
-      "deve_cair": "folha.tests.test_e4c_f5_instante_destinos_da_retencao"
-    },
-    {
-      "nome": "MUT_ausencia_parcial",
-      "arquivo": "app/chamados/services/tarefa_do_dia.py",
-      "antes": "            acao_dp = 'conferir_ausencia'",
-      "depois": "            acao_dp = 'conferir_ausencia' if motivo != 'espelho_indefinida' else None",
-      "deve_cair": "folha.tests.test_retrato_porta_pelo_motivo"
-    },
-    {
-      "nome": "MUT_folga_indefinida",
-      "arquivo": "app/chamados/services/tarefa_do_dia.py",
-      "antes": "                acao_dp = escala[0]",
-      "depois": "                acao_dp = escala[0] if escala[0] != 'plano_folgas' else None",
-      "deve_cair": "folha.tests.test_retrato_porta_pelo_motivo"
-    },
-    {
-      "nome": "MUT_passivo_e_linha_mista",
-      "arquivo": "app/chamados/services/tarefa_do_dia.py",
-      "antes": "        elif nome_acao in (VALIDAR, 'decidir') or (nome_acao == 'resolver_dia' and turno):",
-      "depois": "        elif nome_acao == 'decidir' or (nome_acao == 'resolver_dia' and turno):",
-      "deve_cair": "folha.tests.test_retrato_porta_pelo_motivo"
-    },
-    {
-      "nome": "MUT_botao_implica_dono",
-      "arquivo": "app/folha/retrato_folha.py",
-      "antes": "    if not _cid or DONO_DO_FIO.get(fio_da_linha(linha)) not in ('admin', 'colab'):",
-      "depois": "    if not _cid:",
-      "deve_cair": "folha.tests.test_retrato_porta_pelo_motivo"
-    }
-  ]
-}
-```
-
-## 03/12 08:40 · sessao 28f0962f278b · E4C-F5-82-FALTA · construtor · origem=Code
-
-**RESUMO — c16 entregue na cópia 5b3135424.** O web, a API v2 e o POST de correção leem o botão pelo cartão inteiro. A disputa é eleita pelo chamado antes do filtro de titularidade. As contraprovas em memória deram verde na c16. [fio.py:136](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/services/fio.py:136) · [fio.py:254](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/services/fio.py:254) · [api/views.py:1098](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/views.py:1098)
-
-| Item | Sítio | RED | Mutante | rc em memória |
-|---|---|---|---|---|
-| c12 · Eleição | [cartão misto:333](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:333) | Em `dc4b9867d`, o montador faz zero chamadas ao eleitor compartilhado. Na c15, a externa vence no fio e a API devolve a própria que perdeu. | M1 restringe as candidatas à titularidade antes de eleger. [fio.py:148](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/services/fio.py:148) | Base `1` · c15 `1` · c16 `0` · M1 `1` |
-| c16 · Botão web e API | [cartão misto:408](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:408) · [destino:94](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/tests/test_chamados_v2_destino.py:94) | Na c15, web/API dão `False/True` com pendência na outra disputa e `True/False` com a pergunta respondida no cartão. | M2 volta a passar ao leitor do botão só as perguntas da eleita. [api/views.py:1166](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/views.py:1166) | c15 `1` · c16 `0` · M2 `1` |
-| c16 · Guarda do POST | [cartão misto:422](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:422) | Na c15, o POST chama o escritor com pergunta pendente no cartão. A c16 devolve `400` antes da chamada. | M3 suprime o ramo `if not permitido`. [api/views.py:2729](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/views.py:2729) | c15 `1` · c16 `0` · M3 `1` |
-| c12 · 200 refs | [lote:196](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_fila_validar_lote.py:196) | Em `dc4b9867d`, a ordem da mensageria diverge. Isolado, o chat histórico também diverge nas refs e perde a confirmação quando a sugestão vem vazia. A c15 já passa. | M4 troca `fila['refs_lote']` por `p.get('refs', [])`. [core/views_ia.py:141](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/core/views_ia.py:141) | Base `1` · c15 `0` · c16 `0` · M4 `1` |
-
-**Quem mais lê.** A carga do fio atende Meu Atendimento, fio administrativo, modal e seu re-render. A eleição também abastece a API de perguntas, a guarda de encerramento, a tarefa do dia e o escalonamento. [chamados/views.py:577](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/views.py:577) · [chamados/views.py:685](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/views.py:685) · [chamados/views.py:897](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/views.py:897) · [fio.py:632](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/services/fio.py:632) · [api/views.py:2587](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/views.py:2587) · [chamados/juizes.py:2597](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/juizes.py:2597) · [tarefa_do_dia.py:476](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/services/tarefa_do_dia.py:476) · [escalonar_chamados_supervisao.py:149](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/ponto/management/commands/escalonar_chamados_supervisao.py:149)
-
-**Decisões na cópia.** O POST aceita `chamado_id` opcional. Com apenas `disputa_pk`, procura um cartão vinculado que eleja a disputa e libere o botão. Para disputas legadas sem vínculo com cartão, aplica o mesmo leitor às perguntas da disputa. No GET, o destino terminal passa a informar a eleita, com a pergunta ainda exibida no pai. A fixture da correção de resposta validada agora tem cartão. [api/views.py:2708](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/views.py:2708) · [destino:64](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/tests/test_chamados_v2_destino.py:64) · [test_wedge_correcao_assimetrica.py:26](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_wedge_correcao_assimetrica.py:26)
-
-```text
-E4C-F5-82-FALTA c16: ler a correção pelo cartão inteiro e eleger pelo chamado
-
-OBRA: E4C-F5-82-FALTA
-LEI-AKITA: origem=app/chamados/services/fio.py:136 e :254, testemunha=aguarda_o_colaborador e disputas_do_chamado_em_lote, RED=app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:333 e :408 mais app/api/tests/test_chamados_v2_destino.py:94 e app/chamados/tests/test_fila_validar_lote.py:196, quem-mais-le=Meu Atendimento e fio/modal admin e API de perguntas e guarda e tarefa do dia e escalonamento, juizes novos=0, padrao=single source of truth / um juiz por pergunta
-```
-
-**FILA —** Code certifica a suíte ORM, os motivos dos RED e os mutantes, seguido do opus verificador. Os rc da tabela vêm de execução em memória com fontes da cópia e bordas dubladas. Suíte ORM e produção [nao verificado]. [chamados/tests/e4_apoio.py:8](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/e4_apoio.py:8) · [config/settings_test.py:4](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/config/settings_test.py:4) [nao verificado]
-
-## 03/12 08:38 · sessao 85d950705203 · PISTA3-CHROMIUM-SAI · construtor · origem=Code
-
-RESUMO: Cura c9 aplicada aos dois bloqueios. Os lançadores aceitam o veredito da sonda apenas no mundo isolado, e falhas de CDP ou dos pipes registram a causa e saem com `rc 1`. `app/core/tests/smoke_feriado_chromium.js:58`, `:182`, `:331`; `app/core/tests/smoke_feriado_chromium_controlado.js:199`, `:244`, `:275`
-
-| Item | Sítio | RED | Mutante | rc c8 / c9 / mutante em memória |
-|---|---|---|---|---|
-| 1. Veredito forjado nos dois lançadores | `smoke_feriado_chromium.js:182`, `:331`; `smoke_feriado_chromium_controlado.js:236`, `:275` | HTML chama `window.smokeRegistra` com `pronto: true` e largura `999`, imediatamente e no `load`. `test_smoke_feriado_chromium.py:129` | Expor o binding no mundo principal e voltar a aceitar o contexto padrão do frame. | `0 / 1 / 0` |
-| 2. `Runtime.evaluate` com contexto destruído | `smoke_feriado_chromium.js:98` | Exige diagnóstico `Runtime.evaluate: uniqueContextId not found` e saída `1`. `test_smoke_feriado_chromium.py:220` | Resolver a avaliação como `undefined` e preservar apenas o diagnóstico. | `0 / 1 / 0` |
-| 2. `Page.navigate` com `errorText` | `smoke_feriado_chromium.js:102` | Envia `errorText` sozinho e exige método, motivo e saída `1`. `test_smoke_feriado_chromium.py:261` | Rejeitar a navegação sem passar pela rotina que diagnostica e fixa a saída. | `0 / 1 / 0` |
-| 2. Filho sai com `2` após `pronto` | `smoke_feriado_chromium.js:85` | Exige diagnóstico do Chromium e saída `1` mesmo após publicar a medição. `test_smoke_feriado_chromium.py:267` | Ignorar o código do filho durante o encerramento. | `0 / 1 / 0` |
-| 2. Erro no fd 4 durante o encerramento | `smoke_feriado_chromium_sonda.js:23` | Injeta erro no recebimento e exige diagnóstico com `CDP fd 4` e motivo. `test_smoke_feriado_chromium.py:294` | Remover o tratador `error` do fd 4. | `1 / 1 / 1`, diagnóstico estruturado só na c9 |
-| 2. Fechamento prematuro dos fd 3 e 4 | `smoke_feriado_chromium_sonda.js:16`, `:24`, `:30` | Fecha cada pipe durante o encerramento e exige canal, motivo e saída `1`. `test_smoke_feriado_chromium.py:309` | Dispensar a verificação de escrita concluída no fd 3 ou remover o tratador `close` do fd 4. | `0 / 1 / 0` |
-| 2. Erro de pipe na limpeza do auxiliar | `smoke_feriado_chromium_controlado.js:199`, `:288` | Injeta erro em cada fd após a medição e exige diagnóstico do canal, invalidação do sinal e saída `1`. `test_smoke_feriado_chromium.py:331` | Retirar a marcação de saída `1` do auxiliar e deixar a limpeza devolver o sinal mesmo com falha registrada. | `0 / 1 / 0` |
-
-Os 27 cenários de CDP simulado concluíram com os resultados esperados. A suíte local coletou 34 testes e parou por falta de Node e Chromium. A execução real dos RED c4–c9, dos mutantes e dos chamadores de feriado e ausência fica [nao verificado]. `app/core/tests/test_smoke_feriado_chromium.py:31`, `:129`
-
-Para preservar os chamadores atuais, a c9 carrega as sondas dos fontes de teste da cópia e encaminha ao mundo principal apenas ações das APIs da aplicação. Em `file://`, o lançador usa uma cópia temporária do HTML sem os blocos de sonda embutidos. `app/core/tests/smoke_feriado_chromium_sonda.js:33`, `:96`; `app/core/tests/smoke_feriado_chromium.js:13`, `:261`
-
-```text
-PISTA3-CHROMIUM-SAI c9: isola a sonda e propaga falhas de CDP e dos pipes
-
-OBRA: PISTA3-CHROMIUM-SAI
-LEI-AKITA: origem=app/core/tests/smoke_feriado_chromium.js:58 e app/core/tests/smoke_feriado_chromium_controlado.js:199, testemunha=diagnóstico e rc dos lançadores, RED=app/core/tests/test_smoke_feriado_chromium.py:129, quem-mais-le=app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:598 e app/core/tests/test_smoke_clique_ausencia_efeito.py:161, juizes novos=0, padrao=n/a (instrumento)
-```
-
-**FILA:** Code para suíte, motivo dos RED e mutantes, seguido do opus verificador. [nao verificado] [nao verificado]
-
-## 03/12 08:37 · sessao 47fc1d313381 · DESLIGADOS-RETIDOS-UNIVERSO · construtor · origem=Code
-
-RESUMO: `desligados_retidos` agora conta apenas quem `esta_desligado` identifica como desligado e tem dias já calculados em `_por_colab[cid][1]`. O teste da c4 deu `rc=1` na base e `rc=0` com a cura. [app/folha/fora_da_folha.py:181](/home/ronald/wt-codex-desligados-retidos-universo-044647/app/folha/fora_da_folha.py:181) [app/chamados/tests/test_desligados_retidos.py:59](/home/ronald/wt-codex-desligados-retidos-universo-044647/app/chamados/tests/test_desligados_retidos.py:59) [nao verificado]
-
-| Item | Sítio | RED | Mutante | rc |
-|---|---|---|---|---|
-| Teste da c4 | `app/chamados/tests/test_desligados_retidos.py:59` | Na base `a7348b443`, `[41, 42] != [41]`. Só o nome e o docstring do teste foram ajustados, nas linhas 1 e 15. | Remover o filtro de dias inclui o desligado 42. Remover `esta_desligado` inclui o ativo 43. Ambos falham na mesma asserção. `app/folha/fora_da_folha.py:181` | Base `1`, cura `0`, mutantes `1/1` |
-| Fixture de folha | `app/folha/tests/test_lei_desligado_nao_trava.py:179` | A expectativa passou de `[self.d.pk]` para `[]` quando só o rótulo `furo_espelho` é forçado. | Sem o filtro de dias, o corpo do teste com I/O simulado falha com `[41] != []`. `app/folha/fora_da_folha.py:181` | Cura `0`, mutante `1` em memória |
-| Censo e carimbo | `app/chamados/services/vigia_fio.py:580`, `app/chamados/management/commands/vigiar_fio_morto.py:251` e `:296` | — | — | `0` em memória. O censo somou `1` e o vigia publicou `1` na saída e no carimbo. |
-| Testes vizinhos | `app/chamados/tests/test_e3_volta7_sem_banco.py:18`, `app/chamados/tests/test_e3_r3_c15_sem_banco.py:256`, `app/chamados/management/commands/vigiar_fio_morto.py:170`, `app/folha/tests/test_lei_desligado_nao_trava.py:18` | O recorte ampliado repetiu os mesmos 14 erros de importação em 27 testes na base e na cópia. | — | Recorte sem banco com a c4 `0` (22 testes), ampliado `1` em ambos |
-
-Suíte completa, produção e certificação pelo Code e pelo Opus [nao verificado]. [nao verificado]
-
-```text
-DESLIGADOS-RETIDOS-UNIVERSO c5: conta desligados com dias retidos pelo juiz
-
-OBRA: DESLIGADOS-RETIDOS-UNIVERSO
-Reaproveita os dias de _dias_que_retem já guardados em _por_colab.
-Ajusta a expectativa do fixture de folha em app/folha/tests/test_lei_desligado_nao_trava.py:179.
-LEI-AKITA: origem=app/folha/fora_da_folha.py:181, testemunha=_por_colab[cid][1], RED=app/chamados/tests/test_desligados_retidos.py:59, quem-mais-le=censo_alcance+vigiar_fio_morto, juizes novos=0, padrao=juiz unico
-```
-
-_9823 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9829 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
