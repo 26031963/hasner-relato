@@ -6,10 +6,19 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 03/12/2026 03:22:49.** Transcript: `fbdb4dde-e508-4a19-b093-063dc13fb324.jsonl` (77.5 MB). Acoes na janela: **1055**.
+**Medido em 03/12/2026 03:32:11.** Transcript: `fbdb4dde-e508-4a19-b093-063dc13fb324.jsonl` (79.7 MB). Acoes na janela: **1064**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 03:25:41 | Bash | Conferir hora, pasta da obra e lancador | `cd /home/ronald/saas-hasner; date +%H:%M; ls logs/RAIOX-DIAS-DERIVA/ logs/RAIOX-DIAS-DERIVA/DOSSIE; head -40 bin/lanca.sh; ls -d logs/*/C*/ 2>/dev/null \| head; ls -t logs/*/*/q.md 2>/dev/null \| head -3` |
+| 03:25:39 | Bash | Conferir hora, pasta da obra e lancador | `cd /home/ronald/saas-hasner; date +%H:%M; ls logs/RAIOX-DIAS-DERIVA/ logs/RAIOX-DIAS-DERIVA/DOSSIE; ls -t logs/INVENTARIO-PELA-REGRA/ \| head -5; ls bin/lanca.sh; head -30 bin/lanca.sh` |
+| 03:24:47 | Bash | Conferir hora, vagas e topo do dossie RAIOX | `date +%H:%M && python3 bin/codex_vagas_estado.py 2>&1 \| head -8; ls logs/RAIOX-DIAS-DERIVA/ logs/RAIOX-DIAS-DERIVA/DOSSIE/; head -40 logs/RAIOX-DIAS-DERIVA/DOSSIE/r.md` |
+| 03:23:58 | Skill |  | `codex-e-agentes` |
+| 03:23:54 | Bash | Ver saida completa do rc_sem_colher e conteudo das vagas | `python3 bin/rc_sem_colher.py; echo rc=$?; for f in logs/vagas/vaga.*.json; do echo "== $f"; cat "$f"; echo; done; ls -la --time-style=+%H:%M logs/vagas/; date +%H:%M` |
+| 03:23:06 | Bash | Corrigir marcas e conferir vagas Codex ocupadas | `python3 - <<'EOF' p='app/docs/RELATO.md' s=open(p).read() for a,b in [('- 03:22 superado INVENTARIO-PELA-REGRA RETOMA-0303/r.rc (02:22)','- 03:22 superado INVENTARIO RETOMA-0303/r.rc (02:22)'), ('- 03:22 superado PARALELO-24H-0303-0110 triagem_backlog/r.rc (02:35)','- 03:22 superado PARALELO-24H triagem_backlog/r.rc (02:35)')]: assert s.count(a)==1; s=s.replace(a,b) open(p,'w').write(s) EOF python ...` |
+| 03:23:00 | Bash | Ler o critério de obra ociosa | `sed -n 36,50p bin/rc_sem_colher.py` |
+| 03:22:58 | Bash | Conferir nomes das obras e o critério de ociosa | `ls -d logs/INVENTARIO* logs/PARALELO-24H* 2>/dev/null; /bin/grep -n -i 'ociosa\\|motivo\\|vaga' bin/rc_sem_colher.py \| head -20` |
+| 03:22:54 | Bash | Atualizar topo e marcas do RELATO e reconferir rc sem colher | `python3 - <<'EOF' p='app/docs/RELATO.md' s=open(p).read() old='ESPERANDO: codex RAMO2-HERANCA-VAO autopsia13 \| pid=1613221 \| arquivo=logs/RAMO2-HERANCA-VAO/autopsia13/r.rc\n' assert s.count(old)==1 s=s.replace(old,'PAREI: RAMO2-HERANCA-VAO \| espera sombra (OS6) para a sonda pareada dos 13 IDs da comp11 e amostra dos 353 da comp12 (opus REPROVADO 03:18, LEI-AKITA 9 + L-099)\n',1) add='''- 03:22  ...` |
 | 03:22:45 | Bash | Ler a hora, o topo e o fim do RELATO | `date +%H:%M && head -3 app/docs/RELATO.md \| cut -c1-250 && wc -l app/docs/RELATO.md && tail -3 app/docs/RELATO.md \| cut -c1-200` |
 | 03:21:57 | Bash | Ler as seções e as perguntas de lei do dossiê | `/bin/grep -n '^## ' logs/RAIOX-DIAS-DERIVA/DOSSIE/r.md; sed -n "$(/bin/grep -n -i '^## .*pergunt' logs/RAIOX-DIAS-DERIVA/DOSSIE/r.md \| cut -d: -f1),\$p" logs/RAIOX-DIAS-DERIVA/DOSSIE/r.md \| cut -c1-400 \| head -15` |
 | 03:21:54 | Bash | Ler o topo do dossiê RAIOX e as regras de aviso | `head -c 1500 logs/RAIOX-DIAS-DERIVA/DOSSIE/r.md; echo; wc -l logs/RAIOX-DIAS-DERIVA/DOSSIE/r.md; /bin/grep -n 'SEM PROXIMA\\|superado\\|OCIOSA' bin/rc_sem_colher.py \| head -20` |
