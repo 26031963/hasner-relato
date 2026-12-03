@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 10:39** · publicado em **03/12/2026 10:40** (UTC-3)
+> Ultima resposta processada: **03/12/2026 10:44** · publicado em **03/12/2026 10:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 10:44 · sessao 7507406e6e8e · FIO-DUP · construtor · origem=Code
+
+RESUMO — FIO-DUP c5 ajustada em três arquivos de teste. O selo e o OS6 passaram com `rc=0`. Os mutantes `botao` e `update` deram `rc=1` por escrita fora da porta. O recorte completo e a inteira seguem [nao verificado]. [S143 e O168](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_fio_disputa_resolvido.py:118) · [BUG 31](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_laco_hx_x_bug31.py:133) · [Selo](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/e4b_c12_ast.py:18) · [OS6](/home/ronald/wt-codex-fio-dup-103832/app/ponto/tests/test_os6_turno_aberto_saida.py:90) [nao verificado]
+
+| Item | Arquivo | Antes | Depois | rc |
+|---|---|---|---|---|
+| S143 e O168 | [test_fio_disputa_resolvido.py](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_fio_disputa_resolvido.py:118) | A resposta da fixture retinha o fecho antes do signal, conforme a triagem. | A pergunta muda exercita `reconciliar()`, o carimbo e o fecho da disputa nas três classes. O caso novo usa relógio fixo e exige retenção da resposta sem veredito mesmo com o marco aceso. | `1` no import |
+| BUG 31 | [test_laco_hx_x_bug31.py](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_laco_hx_x_bug31.py:133) | O MORDE exigia que o pai fechasse. | Com relógio fixo, exige o crédito no destino vivo, lista vazia para o pai e retenção do pai na integração com a trilha O168. | `1` no import |
+| Selo e identidade | [e4b_c12_ast.py](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/e4b_c12_ast.py:18) · [test_e4b_c12_selo.py](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_e4b_c12_selo.py:22) · [test_e4b_c12_base_sitio_mudou.py](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_e4b_c12_base_sitio_mudou.py:52) | Sete coordenadas antigas provocavam oito falhas de asserção. | As sete chamadas mantêm função, alvo e argumentos. `CORPO` tem 9 entradas e `EXCECOES` está vazia. | `1 → 0`, 16 testes | [nao verificado]
+| Mutantes do selo | [test_e4b_c12_selo.py](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_e4b_c12_selo.py:9) | Botão direto com `transicionar('fechado', request.user)` e escrita com `qs.update(status_local='fechado')`. | Cada mutante provocou uma falha por `Novo escritor fora da porta`. | `1` cada |
+| C7 | [models.py](/home/ronald/wt-codex-fio-dup-103832/app/chamados/models.py:2113) · [test_c7_tela_admin_encerra.py](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_c7_tela_admin_encerra.py:786) | Fechamento por pergunta e `selecao_do_fechamento` no re-pouso `57796e460`. | Campo, sete métodos, view, migration, juízes e módulo de testes conferidos contra o re-pouso. | `0` no teste AST isolado, `1` no import do módulo |
+| FECHAR3 | [test_fechar3_troca_escala_gate.py](/home/ronald/wt-codex-fio-dup-103832/app/ponto/tests/test_fechar3_troca_escala_gate.py:436) | Casos de resposta só na origem presentes na cópia. | Execução das asserções [nao verificado]. | `1` no import |
+| OS6 | [test_os6_turno_aberto_saida.py](/home/ronald/wt-codex-fio-dup-103832/app/ponto/tests/test_os6_turno_aberto_saida.py:90) | 8 testes passaram antes do ajuste. | 8 testes passaram na árvore final. | `0 → 0` | [nao verificado]
+
+Os quatro módulos Django pararam no import de `django.contrib` ou `django.conf`. O recorte com banco, a inteira e a repetição do smoke Chromium seguem [nao verificado]. [Imports do C7](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_c7_tela_admin_encerra.py:8) · [Configuração da suíte](/home/ronald/wt-codex-fio-dup-103832/app/config/settings/ci.py:6) · [Registro do smoke](/home/ronald/wt-codex-fio-dup-103832/app/docs/BACKLOG.md:842) [nao verificado]
+
+**RED-CERTO para Code e opus**
+
+- **S143.** Suprimir a chamada ao resolver no receiver. O RED esperado é o chamado resolvido com a pergunta muda ainda sem carimbo. Execução [nao verificado]. [Receiver](/home/ronald/wt-codex-fio-dup-103832/app/chamados/signals.py:121) · [Asserção](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_fio_disputa_resolvido.py:126)
+- **O168 em todas as categorias.** Repor a isenção por categoria anterior à c4, ou forçar a guarda a liberar. O RED esperado é `reconciliar()` devolver `True` para `turno_aberto` com resposta sem veredito. Execução [nao verificado]. [Guarda](/home/ronald/wt-codex-fio-dup-103832/app/chamados/models.py:732) · [Asserção](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_fio_disputa_resolvido.py:143)
+- **BUG 31 e origem.** Remover a exclusão do destino vivo na consulta do BUG 31 deve pôr o PK na lista do pai e derrubar a asserção de crédito. Omitir `incluir_origem=True` na carga compartilhada deve derrubar a asserção de retenção na integração. Execução [nao verificado]. [Crédito](/home/ronald/wt-codex-fio-dup-103832/app/chamados/juizes.py:2234) · [Carga compartilhada](/home/ronald/wt-codex-fio-dup-103832/app/chamados/models.py:717) · [Asserções](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_laco_hx_x_bug31.py:140)
+
+```text
+OBRA: FIO-DUP
+
+Ajustar os testes de S143, O168 e BUG 31 e alinhar o selo à árvore c5 [nao verificado]
+
+LEI-AKITA: origem=app/chamados/models.py (reconciliar, O168), testemunha=app/chamados/tests/test_fio_disputa_resolvido.py:118 e :133 + app/chamados/tests/test_laco_hx_x_bug31.py:133, RED=coordenadas antigas e mutantes botao/update deram rc=1; mutantes de comportamento [nao verificado], quem-mais-le=CSF (app/ponto/supra_juiz.py:578) e retratação (app/chamados/reconciliador.py:440 e :606), juizes novos=0, padrao=juiz unico
+```
+
+## 03/12 10:44 · sessao 216c73f7026e · RAMO2-B-EM-TURNO-QUE-CRUZA · construtor · origem=Code
+
+**RESUMO — c3 com os 10 casos verdes no recorte local, `rc=0`. A c2z reproduziu os mesmos 10 vermelhos, `rc=1` (4 `FAIL`, 6 `ERROR`). Diff restrito aos dois testes.** [test_feriado_l097_c11.py:102](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/tests/test_feriado_l097_c11.py:102) · [test_ramo2b_motor_reds.py:120](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/tests/test_ramo2b_motor_reds.py:120) [nao verificado]
+
+| Item | Arquivo | Antes | Depois | Regra | rc |
+|---|---|---|---|---|---|
+| L-097, 6 casos | [test_feriado_l097_c11.py:102](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/tests/test_feriado_l097_c11.py:102) | `AttributeError` pela ausência do escritor no dublê | O dublê expõe a função estática real via AST. A nova asserção verifica a limpeza dos dois campos preenchidos. As asserções originais foram preservadas. | [L-097](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/docs/LEIS.md:115) · [motor, bloqueio](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/motor_calculo_v2.py:1682) · [motor, escritor](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/motor_calculo_v2.py:2000) | c2z `1`, c3 `0`, mutante `1` |
+| Dobra de feriado, 4 subcasos | [test_ramo2b_motor_reds.py:123](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/tests/test_ramo2b_motor_reds.py:123) | Esperava `(320, 240)` e falhava na HE100 de feriado | Dos 560 min trabalhados, 20 ficam na intra indenizada do 2º par. Como esse par é todo noturno, o abatimento sai do diurno do 1º. A HE100 e a HE100 de feriado ficam em `(320 − 20, 240) = (300, 240)`. | [L-110](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/docs/LEIS.md:136) · [FERIADO-C1-LEIS-2511](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/docs/PROMPTS.md:2956) · [CLT art. 71 § 4º e aplicação no motor](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/motor_calculo_v2.py:776) | c2z `1`, c3 `0`, mutante `1` |
+
+**Mutantes em memória**
+
+- Troquei o escritor do dublê por um `lambda` vazio. Os seis casos falharam na asserção de limpeza porque os dois campos conservaram os valores iniciais. [test_feriado_l097_c11.py:126](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/tests/test_feriado_l097_c11.py:126)
+- Passei zero como intervalo suprimido somente à função de dobra. Os quatro subcasos falharam na HE100 de feriado com `(320, 240)` em vez de `(300, 240)`. [motor_calculo_v2.py:2035](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/motor_calculo_v2.py:2035) · [test_ramo2b_motor_reds.py:100](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/tests/test_ramo2b_motor_reds.py:100)
+
+O recorte conjunto rodou 13 métodos com `unittest` e substitutos em memória para dependências ausentes do Django. O módulo L-097 também rodou diretamente com `unittest`, 9 métodos e `rc=0`. O recorte com Django completo e a certificação independente ficam [nao verificado]. [test_ramo2b_motor_reds.py:8](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/tests/test_ramo2b_motor_reds.py:8) · [test_feriado_l097_c11.py:101](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/tests/test_feriado_l097_c11.py:101) [nao verificado]
+
+Mensagem de commit proposta. [GLOSSARIO.md:12](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/docs/GLOSSARIO.md:12) [nao verificado]
+
+```text
+OBRA: RAMO2-B-EM-TURNO-QUE-CRUZA
+
+Exercita o escritor da base da HE no bloqueio da L-097
+e corrige a expectativa da dobra de feriado pela regra escrita.
+
+LEI-AKITA (7 e 13, juizes novos=0, padrao=escritor unico)
+```
 
 ## 03/12 10:39 · sessao 2e8e55d89e9f · INVENTARIO-PELA-REGRA · leitura · origem=Code
 
@@ -1051,25 +1108,4 @@ sonda()
 
 Perguntas de lei: 0
 
-## 03/12 10:07 · sessao de01ef3b99cd · - · - · origem=Ronald (tmux)
-
-- `ExportacaoDominio.conteudo` é a cópia do TXT entregue, pesquisável por `empresa_id`, `mes` e `ano`. O POST grava o mesmo `conteudo` que envia na resposta e o download histórico reenvia esse campo. [app/folha/models.py:75-102](/home/ronald/codex_ws/231a2166685169e8f092df68ce823a13aa7a1110/app/folha/models.py:75) [app/folha/views.py:288-308](/home/ronald/codex_ws/231a2166685169e8f092df68ce823a13aa7a1110/app/folha/views.py:288) [app/folha/views.py:575-589](/home/ronald/codex_ws/231a2166685169e8f092df68ce823a13aa7a1110/app/folha/views.py:575)
-- `competencia_entregue(..., registro=True)` identifica o vigente pelo maior `(gerado_em, pk)` e exige `invalidada_em=None` no escolhido. A eventual importação do TXT pelo Domínio continua [nao verificado]. [app/folha/export.py:661-699](/home/ronald/codex_ws/231a2166685169e8f092df68ce823a13aa7a1110/app/folha/export.py:661) [app/folha/views.py:314-317](/home/ronald/codex_ws/231a2166685169e8f092df68ce823a13aa7a1110/app/folha/views.py:314)
-- `partes_da_linha` lê o registro 10 por matrícula, competência, rubrica e valor cru. O 11 identifica a data do registro 10 de falta imediatamente anterior. A matrícula de busca vem de `Colaborador.codigo_dominio.strip().zfill(10)`. Mostre apenas código da rubrica, quantidade e datas, com `pk` como identificador. [app/folha/export.py:215-255](/home/ronald/codex_ws/231a2166685169e8f092df68ce823a13aa7a1110/app/folha/export.py:215) [app/folha/export.py:829-848](/home/ronald/codex_ws/231a2166685169e8f092df68ce823a13aa7a1110/app/folha/export.py:829) [app/colaboradores/models.py:311-321](/home/ronald/codex_ws/231a2166685169e8f092df68ce823a13aa7a1110/app/colaboradores/models.py:311)
-- Rubricas ativas por empresa prevalecem sobre globais. Campos `evento`, `codigo_fopag`, `tipo`, `empresa_id` e `ativo`. O formato grava horas em centésimos e dias em inteiros, sem tipo ou data de origem para a HE100. Códigos podem se repetir entre eventos. [app/folha/models.py:46-68](/home/ronald/codex_ws/231a2166685169e8f092df68ce823a13aa7a1110/app/folha/models.py:46) [app/folha/export.py:1102-1109](/home/ronald/codex_ws/231a2166685169e8f092df68ce823a13aa7a1110/app/folha/export.py:1102) [app/folha/export.py:34-45](/home/ronald/codex_ws/231a2166685169e8f092df68ce823a13aa7a1110/app/folha/export.py:34) [app/folha/export.py:241-252](/home/ronald/codex_ws/231a2166685169e8f092df68ce823a13aa7a1110/app/folha/export.py:241)
-- A classificação do export separa HE100 normal, parcela de feriado e folga trabalhada. O subconjunto noturno já integra HE100. DSR reflexo em horas é mensal no `DiaPago` de ajuste e no `FechamentoMensal`. O export não emite evento de DSR e documenta o cálculo do reflexo pelo Domínio. [app/folha/export.py:437-475](/home/ronald/codex_ws/231a2166685169e8f092df68ce823a13aa7a1110/app/folha/export.py:437) [app/ponto/services/dia_pago.py:380-390](/home/ronald/codex_ws/231a2166685169e8f092df68ce823a13aa7a1110/app/ponto/services/dia_pago.py:380) [app/ponto/models.py:467-470](/home/ronald/codex_ws/231a2166685169e8f092df68ce823a13aa7a1110/app/ponto/models.py:467) [app/folha/tests/test_export_dsr_reflexo.py:30-36](/home/ronald/codex_ws/231a2166685169e8f092df68ce823a13aa7a1110/app/folha/tests/test_export_dsr_reflexo.py:30)
-- O endpoint de emissão usa fechamentos calculados em memória e consulta faltas na geração. A sonda deve comparar cada fonte já persistida diretamente. O envelope aceita um arquivo Python e executa Django no tenant `juliani`. Executar o envelope criaria arquivos auxiliares e trilha. [app/folha/views.py:215-220](/home/ronald/codex_ws/231a2166685169e8f092df68ce823a13aa7a1110/app/folha/views.py:215) [app/folha/views.py:270-276](/home/ronald/codex_ws/231a2166685169e8f092df68ce823a13aa7a1110/app/folha/views.py:270) [app/folha/export.py:844-849](/home/ronald/codex_ws/231a2166685169e8f092df68ce823a13aa7a1110/app/folha/export.py:844) [bin/sonda_leitura.sh:216-250](/home/ronald/codex_ws/231a2166685169e8f092df68ce823a13aa7a1110/bin/sonda_leitura.sh:216)
-
-## 03/12 10:07 · sessao 044f84f33f81 · - · - · origem=Ronald (tmux)
-
-`DiaPago` guarda a composição diária por `colaborador_id`, `mes`, `ano`, `versao='motor'`, `tipo='dia'` e `data`. A competência deve vir do registro, pois o corte pode alcançar outubro. A data gravada segue o mapa da jornada. [app/ponto/models.py:314] [app/ponto/services/fechamento.py:1314] [app/ponto/janelas.py:10]
-
-- `horas_extras_100` inclui os subconjuntos feriado e noturno. `horas_folga_trabalhada` é uma parcela própria que pode cair na mesma rubrica de 100% do TXT. Em 01/11, a sonda deve mostrar ambas separadamente e ler a linha pela data gravada. [app/ponto/services/dia_pago.py:249] [app/ponto/services/dia_pago.py:934] [app/folha/export.py:437]
-- DSR fica na linha `tipo='ajuste', data=None` em `horas_reflexo_dsr` e no mensal junto das contagens semanais. O Domínio calcula o reflexo no próprio sistema e a exportação omite o evento DSR. [app/ponto/services/dia_pago.py:380] [app/ponto/models.py:468] [app/folha/export.py:467]
-- Dias com falta decidida podem ser identificados por `detalhe['falta_min']` inclusive quando zero. `horas_falta` guarda o desconto e `furo_apurado` descreve outra ocorrência. O TXT conserva a quantidade no registro 10 e as datas nos 11. [app/ponto/services/dia_pago.py:305] [app/ponto/models.py:356] [app/folha/export.py:215]
-- `FechamentoMensal` deve ser consultado diretamente. `fechamento_lido` chama a rotina de recálculo. `ExportacaoDominio.conteudo` conserva a cópia do TXT entregue e `partes_da_linha` a decompõe sem gerar outro. [app/ponto/models.py:401] [app/ponto/services/fechamento.py:1896] [app/folha/models.py:75] [app/folha/export.py:224]
-- O envelope executa a sonda dentro do shell Django com `exec`, mas o próprio wrapper reescreve a credencial e reafirma grants. A pesquisa ficou na leitura estática. [bin/sonda_leitura.sh:121] [bin/sonda_leitura.sh:153] [bin/sonda_leitura.sh:235]
-
-Totais efetivos de col991 e quantidade de 01/11 [nao verificado].
-
-_9865 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9867 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
