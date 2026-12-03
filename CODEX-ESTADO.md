@@ -1,7 +1,26 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 05:27** · publicado em **03/12/2026 05:27** (UTC-3)
+> Ultima resposta processada: **03/12/2026 05:38** · publicado em **03/12/2026 05:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 05:38 · sessao c42de7b84fdc · INVENTARIO-PELA-REGRA · construtor · origem=Code
+
+A C8 ficou na cópia `692a61b0a`, com alterações em testes, instrumento e fila. A [FILA.md](/home/ronald/wt-codex-inventario-pela-regra-192419/app/docs/FILA.md:15) atribui `ESTRUTURA` aos sete achados restantes, com justificativa pela L-099. Os dez skips e o `CMP-13-MOVIMENTO` apontam para suas perguntas. Os skips de subteste também têm destino na fila. [Perguntas](/home/ronald/wt-codex-inventario-pela-regra-192419/app/docs/FILA.md:27) · [Cobertura](/home/ronald/wt-codex-inventario-pela-regra-192419/app/docs/FILA.md:43)
+
+| Caso | Regra afirmada na suíte Django | Mutante proposto | [nao verificado]
+|---|---|---|
+| ESC-12 | A saída das 12h fecha 240 min de repouso trabalhado, com DSR preservado e rubrica própria na lavra. [Teste](/home/ronald/wt-codex-inventario-pela-regra-192419/app/ponto/tests/test_inventario_escala.py:425) | Reaplicar a pausa comercial das 12h à folga declarada. | [nao verificado]
+| CMP-03 | A compensação integral preserva os 480 min trabalhados e o DSR, com zero dobra no TXT. [Teste](/home/ronald/wt-codex-inventario-pela-regra-192419/app/folha/tests/test_inventario_competencia.py:216) | Promover o trabalho em feriado à dobra mesmo com a compensação declarada. | [nao verificado]
+| FOL-14 | A reemissão preserva o histórico e os 60 min de HE50. O aviso ao DP traz os dois valores de atraso, 30 e 0 min. [Teste](/home/ronald/wt-codex-inventario-pela-regra-192419/app/folha/tests/test_inventario_folha.py:365) | Suprimir o aviso após gravar o TXT corrigido ou omitir um dos valores. | [nao verificado]
+| AUS-05 | A entrada aberta deixa 480 min previstos, furo lavrado e zero falta ou desconto. [Teste](/home/ronald/wt-codex-inventario-pela-regra-192419/app/ponto/tests/test_inventario_ausencia.py:105) | Apagar o furo da entrada aberta antes da lavra, mantendo o desconto zerado. | [nao verificado]
+
+`controle`, `censo` e `git diff --check` passaram. O instrumento usa a base `dc4b9867d`. O `red-rescisao` falhou com a condição histórica pré-H12 para uma demissão em 24/12. O mutante `rescisao-qualquer-demissao` retirou o limite da competência e falhou no caso separado de 21/12. O mutante de férias removeu o ramo de classificação e falhou ao admitir no TXT um caso que a regra retém. O selo agora verifica a classe e o destino no TXT. [Instrumento](/home/ronald/wt-codex-inventario-pela-regra-192419/app/folha/tests/_inventario_c3_mutantes.py:222) · [RED histórico](/home/ronald/wt-codex-inventario-pela-regra-192419/app/folha/tests/_inventario_c3_mutantes.py:319) · [Selo de férias](/home/ronald/wt-codex-inventario-pela-regra-192419/app/folha/tests/_celulas.py:45)
+
+A invocação dos quatro módulos parou antes da suíte com `ModuleNotFoundError: No module named 'django.core'`. Os quatro REDs com os skips removidos e seus mutantes ficam **[nao verificado]**. O Ruff também estava ausente. O commit ficou pendente pela proibição explícita no brief. [Entrada da suíte](/home/ronald/wt-codex-inventario-pela-regra-192419/app/manage.py:11) · [Ruff da casa](/home/ronald/wt-codex-inventario-pela-regra-192419/app/ruff.toml:1) [nao verificado]
+
+```text
+LEI-AKITA: origem=app/folha/tests + app/ponto/tests (casos pela regra), testemunha=motor/celula/folha lidos pelos casos, RED=ESC-12/CMP-03/FOL-14/AUS-05 na suite Django, quem-mais-le=app/docs/FILA.md (fila de achados por dono L-099), juizes novos=0, padrao=Architectural Invariants + Fitness Functions [nao verificado]
+```
 
 ## 03/12 05:27 · sessao 495695a7f724 · ABONO-X-SAIDA-ANTECIPADA · verificador · origem=Code
 
@@ -808,14 +827,4 @@ O import carrega a duração e guarda o horário como uma `lambda`. A avaliaçã
 
 **3. Diferença que explica a inteira6.** É `app/core/tests/marca_cron15.py:27`. A WT tem `2026-11-27`, e o main e `cf4ddbd76` têm `2026-12-04`. O decorador lê a data local no import e aplica `unittest.expectedFailure` até o prazo inclusive. O relato registra a prorrogação no merge `93e305860`. Duas sondas em memória, uma pelo render e outra pela chamada direta, confirmaram em 03/12 dois erros na WT e duas falhas esperadas no main. A partir de 05/12, com a mesma medida e o mesmo código, os 15 voltam a contar como erros no main. Execução da suíte inteira no main [nao verificado]. `app/core/tests/marca_cron15.py:27,32–65`, `app/config/crons.py:266–276`, `app/docs/RELATO.md:15601–15603`.
 
-## 03/12 04:07 · sessao fcac63faf0cd · INVENTARIO-PELA-REGRA · leitura · origem=Code
-
-RESUMO: a medida versionada de `sombra.sh` excede a janela em 9 min | proximo: encurtar o processo e medir de novo, com teto de 78 min | onde: app/config/crons.py:271  
-1) Os 15 erros são `config.crons.CronNaoCabe`, lançada por `inicio_derivado` em app/config/crons.py:271.  
-Mensagem: “CRON QUE NAO CABE: `sombra.sh` mede 87 min e o vizinho comeca 05:25; com a tolerancia de 2 min ele teria de comecar 03:56, antes do piso 04:05. Duas saidas, e as duas sao decisao: mover o vizinho para mais tarde, ou encurtar o processo. Nao ha terceira -- comecar antes do piso faria a sombra ler um dump que nao e do dia.” app/config/crons.py:272–276  
-2) O `diff --stat` de `48e42ef7a^` para `48e42ef7a` lista só documentação e testes do inventário. Os arquivos de cron, a medida e os insumos dos 15 caminhos ficaram fora do diff. app/docs/FILA.md:11, app/folha/tests/_inventario_c3_mutantes.py:416, app/ponto/tests/test_inventario_escala.py:424  
-A causa está no JSON versionado: `5188 s` arredondam para `87 min`. A leitura usa o JSON local, sem consultar banco ou log do host. Sem a medida, a mensagem seria `CRON SEM DURACAO MEDIDA`. Estado do host e colisão de banco [nao verificado]. app/config/crons_duracao.json:78, app/config/crons.py:146–160, app/config/crons.py:259–271  
-3) Pela leitura, os 15 também falham na `main` (`cf4ddbd76`): os testes e o cálculo relevante são os mesmos, com `5188 s`, piso `04:05`, vizinho `05:25` e tolerância de `2 min`. Execução na base [nao verificado]. app/config/crons_duracao.json:78, app/config/crons.py:182–183, app/config/crons.py:219, app/config/crons.py:266–271  
-Com a grade atual, a medida precisa cair para `≤ 4680 s`. Mantendo `5188 s`, a alternativa exigiria liberar a janela até pelo menos `05:34`, incluindo rever o `health_crawl` das `05:30`. app/config/crons.py:266–271, app/config/crons.py:350–352, app/config/crons.py:404–406
-
-_9741 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9742 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
