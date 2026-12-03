@@ -17664,3 +17664,5 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 00:38 colhido ABONO-X-SAIDA-ANTECIPADA triagem10/r.rc (00:38) -- rc=0, ERRO-BOBO: 3 enderecos B1 deslocados na catraca; DESPACHO rodada11-catraca -> Codex construtor (base 6366cf8e0)
 - 00:41 colhido ABONO-X-SAIDA-ANTECIPADA rodada11-catraca/r.rc (00:40) -- rc=0, 3 enderecos B1 re-registrados, juntado ao commit da fatia (ffce4716e na wt); DESPACHO inteira11 na fila da pista
 - 00:41 superado CUSTO-DE-COORDENACAO deploy_ba5074c/ensaio.rc (00:20) -- obra mergeada e no ar (ba5074c67); ensaio relancado em ensaio_0303
+- 00:52 superado FABLE-NA-MAO-UNICA final/laudo.rc (00:33) -- B3 armado (DESENHO); proxima etapa e o corte do Ronald, nenhuma minha
+- 00:52 vigia OBRA OCIOSA RAMO2-HERANCA-VAO: inteira21 (pid 1236463) na fila do flock do juliani_db_test atras da C7 inteira11 (pid 1227944, desde 00:34); acorda sozinha quando a C7 soltar; sem ESPERANDO no topo para nao empurrar a pergunta do B3 para fora da janela
