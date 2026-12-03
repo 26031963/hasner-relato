@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 05:04** · publicado em **03/12/2026 05:07** (UTC-3)
+> Ultima resposta processada: **03/12/2026 05:12** · publicado em **03/12/2026 05:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 05:12 · sessao 0bd36c9d1f10 · SITUACAO-LEITOR-CRU · construtor · origem=Code
+
+C1 aplicada na cópia de trabalho. O fio, o refresh e a batida nos dois kernels usam o juiz existente `esta_desligado`. O refresh do não ativo segue em 401. A batida conserva os códigos de férias e situação inválida, além da passagem do afastado com aviso e cobrança à supervisão. [r.md:5](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/r.md:5) [nao verificado]
+
+Na execução isolada, a base falhou nas cinco asserções esperadas, os três testes passaram com a cura e cada mutante falhou no ponto alterado. Os seis testes AST do L-030 também passaram. [r.md:21](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/r.md:21) [nao verificado]
+
+- **Mutante do fio** — substitui o juiz por `colaborador.situacao != 'ativo'`. Com o juiz forçado a `False`, `desligada` volta a sair como `True`. [resumo.py:62](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/inteligencia/resumo.py:62)
+- **Dois mutantes do refresh** — substituem, um kernel por vez, o juiz por `colab.situacao == 'desligado'` na escolha do `detail`. Com o juiz forçado a `True`, o 401 traz `colaborador inativo`. [views.py:119](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/api/views.py:119) [views_core.py:175](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/api/views_core.py:175)
+- **Dois mutantes da batida** — fazem a mesma substituição na guarda de desligamento, um kernel por vez. Com o juiz forçado a `True`, o 403 cai em `colab_ferias`. [views.py:403](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/api/views.py:403) [views_core.py:389](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/api/views_core.py:389)
+
+A suíte Django e a prova de zero gravação no PostgreSQL ficam [nao verificado]. A entrega segue sem commit, conforme a proibição do cabeçalho, com a mensagem pronta no relatório. [r.md:23](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/r.md:23) [Mensagem do commit](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/r.md:30) [nao verificado]
 
 ## 03/12 05:04 · sessao c9b6b9af13f5 · SITUACAO-LEITOR-CRU · censo · origem=Code
 
@@ -806,12 +818,4 @@ Suíte Django e lavra do ESC-12 [nao verificado]. Comando para o Code executar n
 bin/suite.sh --dir /home/ronald/wt-codex-inventario-pela-regra-192419 --only "folha ponto"
 ```
 
-## 03/12 03:48 · sessao 2fc82dd6d4dc · RAIOX-DIAS-DERIVA · construtor · origem=Code
-
-A matriz do Raio-X, o preview e o PDF de retidos agora leem os dias publicados por `dias_que_seguram`. A matriz pinta o dia retido mesmo com todos os marcos batidos e exibe o motivo do juiz. Preview e PDF mostram `2` quando dois dias têm o mesmo motivo. [app/folha/views.py:617](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/folha/views.py:617) · [app/folha/fora_da_folha.py:186](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/folha/fora_da_folha.py:186) [nao verificado]
-
-Os três testes falharam na base antes da cura e passaram na sonda isolada com a cura. Restaurar `len(motivos_espelho)` fez falhar os testes do preview e do PDF. Restaurar `furos_por_dia` com o recorte próprio de demissão fez falhar o teste da matriz pela ausência de D2. O censo da cópia encontrou zero chamadores de produção de `furos_por_dia`. [app/r.md:9](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/r.md:9) · [app/r.md:31](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/r.md:31) [nao verificado]
-
-O Ruff 0.17.4 passou com a configuração da casa. O runner Django parou no import de `django.core.management`. A suíte inteira, a emissão real do PDF e a certificação pelo Code e pelo opus ficam [nao verificado]. A vedação a `git commit` foi respeitada. O `r.md` registra a sequência RED → cura e a linha LEI-AKITA. [app/r.md:24](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/r.md:24) · [app/r.md:32](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/r.md:32) [nao verificado]
-
-_9737 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9738 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
