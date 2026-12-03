@@ -1,7 +1,56 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 08:31** · publicado em **03/12/2026 08:31** (UTC-3)
+> Ultima resposta processada: **03/12/2026 08:38** · publicado em **03/12/2026 08:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 08:38 · sessao 85d950705203 · PISTA3-CHROMIUM-SAI · construtor · origem=Code
+
+RESUMO: Cura c9 aplicada aos dois bloqueios. Os lançadores aceitam o veredito da sonda apenas no mundo isolado, e falhas de CDP ou dos pipes registram a causa e saem com `rc 1`. `app/core/tests/smoke_feriado_chromium.js:58`, `:182`, `:331`; `app/core/tests/smoke_feriado_chromium_controlado.js:199`, `:244`, `:275`
+
+| Item | Sítio | RED | Mutante | rc c8 / c9 / mutante em memória |
+|---|---|---|---|---|
+| 1. Veredito forjado nos dois lançadores | `smoke_feriado_chromium.js:182`, `:331`; `smoke_feriado_chromium_controlado.js:236`, `:275` | HTML chama `window.smokeRegistra` com `pronto: true` e largura `999`, imediatamente e no `load`. `test_smoke_feriado_chromium.py:129` | Expor o binding no mundo principal e voltar a aceitar o contexto padrão do frame. | `0 / 1 / 0` |
+| 2. `Runtime.evaluate` com contexto destruído | `smoke_feriado_chromium.js:98` | Exige diagnóstico `Runtime.evaluate: uniqueContextId not found` e saída `1`. `test_smoke_feriado_chromium.py:220` | Resolver a avaliação como `undefined` e preservar apenas o diagnóstico. | `0 / 1 / 0` |
+| 2. `Page.navigate` com `errorText` | `smoke_feriado_chromium.js:102` | Envia `errorText` sozinho e exige método, motivo e saída `1`. `test_smoke_feriado_chromium.py:261` | Rejeitar a navegação sem passar pela rotina que diagnostica e fixa a saída. | `0 / 1 / 0` |
+| 2. Filho sai com `2` após `pronto` | `smoke_feriado_chromium.js:85` | Exige diagnóstico do Chromium e saída `1` mesmo após publicar a medição. `test_smoke_feriado_chromium.py:267` | Ignorar o código do filho durante o encerramento. | `0 / 1 / 0` |
+| 2. Erro no fd 4 durante o encerramento | `smoke_feriado_chromium_sonda.js:23` | Injeta erro no recebimento e exige diagnóstico com `CDP fd 4` e motivo. `test_smoke_feriado_chromium.py:294` | Remover o tratador `error` do fd 4. | `1 / 1 / 1`, diagnóstico estruturado só na c9 |
+| 2. Fechamento prematuro dos fd 3 e 4 | `smoke_feriado_chromium_sonda.js:16`, `:24`, `:30` | Fecha cada pipe durante o encerramento e exige canal, motivo e saída `1`. `test_smoke_feriado_chromium.py:309` | Dispensar a verificação de escrita concluída no fd 3 ou remover o tratador `close` do fd 4. | `0 / 1 / 0` |
+| 2. Erro de pipe na limpeza do auxiliar | `smoke_feriado_chromium_controlado.js:199`, `:288` | Injeta erro em cada fd após a medição e exige diagnóstico do canal, invalidação do sinal e saída `1`. `test_smoke_feriado_chromium.py:331` | Retirar a marcação de saída `1` do auxiliar e deixar a limpeza devolver o sinal mesmo com falha registrada. | `0 / 1 / 0` |
+
+Os 27 cenários de CDP simulado concluíram com os resultados esperados. A suíte local coletou 34 testes e parou por falta de Node e Chromium. A execução real dos RED c4–c9, dos mutantes e dos chamadores de feriado e ausência fica [nao verificado]. `app/core/tests/test_smoke_feriado_chromium.py:31`, `:129`
+
+Para preservar os chamadores atuais, a c9 carrega as sondas dos fontes de teste da cópia e encaminha ao mundo principal apenas ações das APIs da aplicação. Em `file://`, o lançador usa uma cópia temporária do HTML sem os blocos de sonda embutidos. `app/core/tests/smoke_feriado_chromium_sonda.js:33`, `:96`; `app/core/tests/smoke_feriado_chromium.js:13`, `:261`
+
+```text
+PISTA3-CHROMIUM-SAI c9: isola a sonda e propaga falhas de CDP e dos pipes
+
+OBRA: PISTA3-CHROMIUM-SAI
+LEI-AKITA: origem=app/core/tests/smoke_feriado_chromium.js:58 e app/core/tests/smoke_feriado_chromium_controlado.js:199, testemunha=diagnóstico e rc dos lançadores, RED=app/core/tests/test_smoke_feriado_chromium.py:129, quem-mais-le=app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:598 e app/core/tests/test_smoke_clique_ausencia_efeito.py:161, juizes novos=0, padrao=n/a (instrumento)
+```
+
+**FILA:** Code para suíte, motivo dos RED e mutantes, seguido do opus verificador. [nao verificado] [nao verificado]
+
+## 03/12 08:37 · sessao 47fc1d313381 · DESLIGADOS-RETIDOS-UNIVERSO · construtor · origem=Code
+
+RESUMO: `desligados_retidos` agora conta apenas quem `esta_desligado` identifica como desligado e tem dias já calculados em `_por_colab[cid][1]`. O teste da c4 deu `rc=1` na base e `rc=0` com a cura. [app/folha/fora_da_folha.py:181](/home/ronald/wt-codex-desligados-retidos-universo-044647/app/folha/fora_da_folha.py:181) [app/chamados/tests/test_desligados_retidos.py:59](/home/ronald/wt-codex-desligados-retidos-universo-044647/app/chamados/tests/test_desligados_retidos.py:59) [nao verificado]
+
+| Item | Sítio | RED | Mutante | rc |
+|---|---|---|---|---|
+| Teste da c4 | `app/chamados/tests/test_desligados_retidos.py:59` | Na base `a7348b443`, `[41, 42] != [41]`. Só o nome e o docstring do teste foram ajustados, nas linhas 1 e 15. | Remover o filtro de dias inclui o desligado 42. Remover `esta_desligado` inclui o ativo 43. Ambos falham na mesma asserção. `app/folha/fora_da_folha.py:181` | Base `1`, cura `0`, mutantes `1/1` |
+| Fixture de folha | `app/folha/tests/test_lei_desligado_nao_trava.py:179` | A expectativa passou de `[self.d.pk]` para `[]` quando só o rótulo `furo_espelho` é forçado. | Sem o filtro de dias, o corpo do teste com I/O simulado falha com `[41] != []`. `app/folha/fora_da_folha.py:181` | Cura `0`, mutante `1` em memória |
+| Censo e carimbo | `app/chamados/services/vigia_fio.py:580`, `app/chamados/management/commands/vigiar_fio_morto.py:251` e `:296` | — | — | `0` em memória. O censo somou `1` e o vigia publicou `1` na saída e no carimbo. |
+| Testes vizinhos | `app/chamados/tests/test_e3_volta7_sem_banco.py:18`, `app/chamados/tests/test_e3_r3_c15_sem_banco.py:256`, `app/chamados/management/commands/vigiar_fio_morto.py:170`, `app/folha/tests/test_lei_desligado_nao_trava.py:18` | O recorte ampliado repetiu os mesmos 14 erros de importação em 27 testes na base e na cópia. | — | Recorte sem banco com a c4 `0` (22 testes), ampliado `1` em ambos |
+
+Suíte completa, produção e certificação pelo Code e pelo Opus [nao verificado]. [nao verificado]
+
+```text
+DESLIGADOS-RETIDOS-UNIVERSO c5: conta desligados com dias retidos pelo juiz
+
+OBRA: DESLIGADOS-RETIDOS-UNIVERSO
+Reaproveita os dias de _dias_que_retem já guardados em _por_colab.
+Ajusta a expectativa do fixture de folha em app/folha/tests/test_lei_desligado_nao_trava.py:179.
+LEI-AKITA: origem=app/folha/fora_da_folha.py:181, testemunha=_por_colab[cid][1], RED=app/chamados/tests/test_desligados_retidos.py:59, quem-mais-le=censo_alcance+vigiar_fio_morto, juizes novos=0, padrao=juiz unico
+```
 
 ## 03/12 08:31 · sessao 2d2bd2efe5e8 · DESLIGADOS-RETIDOS-UNIVERSO · construtor · origem=Code
 
@@ -542,32 +591,4 @@ A rodada prova 25 chamados, fotografa históricos de 20 colaboradores e exporta�
 - **`HASNER_SOMBRA` precisa ser falso ou ausente.** A variável de ambiente escolhe `SO_FOTO`, mas o `envelope` ainda exige essa configuração, autocommit fora de transação externa, host `saas_db`, banco `saas_hasner`, schema real `juliani` e PostgreSQL 17 ou superior. Configuração efetiva de PROD [nao verificado]. `ta_apply_v10.py:357–360`, `:459–480`
 - **Recibo anterior é dispensado.** Com `HASH_RECIBO = {}`, os seis `igual_recibo=False` são esperados e a comparação fica desativada. A rodada ainda pode abortar se novembro já tiver exportação vigente para 2 ou 3, se o lote divergir das provas ou se faltar colaborador no retorno da folha. Estado atual desses dados [nao verificado]. `ta_apply_v10.py:398`, `:461–468`, `:683–693`, `:736–768`
 
-## 03/12 07:45 · sessao 78763916eebb · SITUACAO-LEITOR-CRU · construtor · origem=Code
-
-RESUMO: juiz em lote, login, refresh e leitores migrados; batida pendente | proximo: definir o contrato de férias e situação inválida | onde: api/views.py:411 e api/views_core.py:397
-
-`esta_desligado` agora atende QuerySets e lotes de PKs, e a chamada por objeto delega a um lote de um. O login de afastado devolve `403` com “Colaborador inativo.” O refresh usa o mesmo motivo e mantém a exigência de situação `ativo`. O censo por sítio e o texto para o commit estão em `docs/SITUACAO-LEITOR-CRU.commit.txt:1`. Sem commit, conforme a proibição do brief. `colaboradores/services/desligamento.py:25`, `api/login_helpers.py:114`, `api/views.py:119`, `api/views_core.py:175`
-
-**Batida.** A base exige `403` com códigos próprios para `ferias` e situação inválida. Deixar apenas `esta_desligado` elimina essas recusas. Mantive as asserções enquanto essa decisão está pendente. O novo RED confirma que, com situação `desligado` e juiz retornando `False`, os dois kernels ainda devolvem `403 colab_situacao_invalida`. `api/tests/test_l030_batida_pela_porta.py:65`, `api/tests/test_situacao_leitor_cru_pelo_juiz.py:89`, `api/views.py:411`, `api/views_core.py:397`
-
-**RED-CERTO local**
-
-- **Login:** na base, o teste falhou com “Colaborador desligado.” para afastado. Passou com a cura usando autenticação simulada. O mutante que restaura esse rótulo para `colab_inativo` fez o teste falhar novamente. `api/tests/test_login_helpers.py:81`
-- **Lote:** a base rejeitou o argumento `lote`. Com a cura, a paridade passou para todas as `CHOICES` usando um substituto do ORM. Esvaziar o conjunto de situações desligadas quebrou a paridade esperada. Trocar a delegação por comparação direta quebrou a asserção de chamada em lote. `api/tests/test_situacao_leitor_cru_pelo_juiz.py:38`
-- **Catraca:** o recorte da base acusou `core/busca.py:104`. Na cópia, o selo passou. O mutante que faz o detector devolver zero achados deixou escapar os seis leitores plantados e fez o teste falhar. `core/tests/test_selo_leitores_de_desligamento.py:118`
-
-**Execução:** 7 testes locais passaram. O recorte de `suite.sh --dir … --only … --seco` retornou `0` para os dez módulos tocados. A execução integrada ficou [nao verificado], pois a rota real usa SSH e grava referência Git, com alternativa em Docker e banco. `api/tests/test_l030_selo_porta.py:92`, `core/tests/test_selo_leitores_de_desligamento.py:118`, `bin/suite.sh:302`, `bin/suite.sh:379`, `bin/suite.sh:441`, `bin/suite.sh:564`
-
-## 03/12 07:44 · sessao ffcc54b5833a · PISTA3-CHROMIUM-SAI · verificador · origem=Code
-
-RESUMO: BLOQUEIA 2
-
-1. **Documento servido — falso verde.** A regex do filho aceita `x-data-smoke-cdp` como se fosse `data-smoke-cdp`. Em memória, com o marcador real vazio e `x-data-smoke-cdp` contendo as medidas codificadas, a expressão extraiu `pronto: true` e largura `1366`. O filho transforma esse valor em um binding mesmo sem chamada à sonda. A reprodução ponta a ponta no Chromium fica [nao verificado]. [smoke_feriado_chromium_controlado.js:178](/home/ronald/codex_ws/97ccc16b6a8cb7433a6e35668f626b67ae8c9d52/app/core/tests/smoke_feriado_chromium_controlado.js:178) · [smoke_feriado_chromium_controlado.js:190](/home/ronald/codex_ws/97ccc16b6a8cb7433a6e35668f626b67ae8c9d52/app/core/tests/smoke_feriado_chromium_controlado.js:190)
-
-2. **Erro CDP — ainda pode ficar fora do veredito.** A c6 corrige o caso injetado na c5. Um `-32603` após a destruição do contexto chega a `falha` enquanto o smoke está ativo. A publicação de `pronto`, porém, espera só a liberação e a confirmação da própria medição. Se um erro interno de um comando concorrente chega com `encerrando` ativo, o handler rejeita a promessa sem chamar `falha` nem marcar saída `1`. O teste novo entrega o erro junto da destruição e cobre a ordem anterior ao encerramento. A reprodução ponta a ponta da resposta tardia fica [nao verificado]. [smoke_feriado_chromium.js:74](/home/ronald/codex_ws/97ccc16b6a8cb7433a6e35668f626b67ae8c9d52/app/core/tests/smoke_feriado_chromium.js:74) · [smoke_feriado_chromium.js:162](/home/ronald/codex_ws/97ccc16b6a8cb7433a6e35668f626b67ae8c9d52/app/core/tests/smoke_feriado_chromium.js:162) · [smoke_feriado_chromium_controlado.js:283](/home/ronald/codex_ws/97ccc16b6a8cb7433a6e35668f626b67ae8c9d52/app/core/tests/smoke_feriado_chromium_controlado.js:283)
-
-**Contexto e documento — curado no delta.** A guarda de documento atual passou a valer também para parciais. O filho usa comandos CDP para liberar a resposta antiga depois da nova, sem atraso cronometrado. O RED compara primeiro a largura, `999` contra `1366`, que é a falha observada na c5. O RED de erro interno compara primeiro o motivo que a c5 omitia. A execução dos testes novos contra a c5 fica [nao verificado]. [smoke_feriado_chromium.js:168](/home/ronald/codex_ws/97ccc16b6a8cb7433a6e35668f626b67ae8c9d52/app/core/tests/smoke_feriado_chromium.js:168) · [smoke_feriado_chromium_controlado.js:259](/home/ronald/codex_ws/97ccc16b6a8cb7433a6e35668f626b67ae8c9d52/app/core/tests/smoke_feriado_chromium_controlado.js:259) · [test_smoke_feriado_chromium.py:141](/home/ronald/codex_ws/97ccc16b6a8cb7433a6e35668f626b67ae8c9d52/app/core/tests/test_smoke_feriado_chromium.py:141) · `r.md:5` · `r.md:7`
-
-**RED do documento e mutante nomeado.** O anexo confirma que o HTML inteiro comentado matou o mutante da regex restaurada na c5. Também confirma que `nomodule` devolveu `pronto: true` e `1366` na c5, o que dispara a primeira asserção do RED novo pelo motivo certo. A morte do mutante na c6 e o verde nativo dos dois casos ficam [nao verificado]. `r.md:3` · [test_smoke_feriado_chromium.py:69](/home/ronald/codex_ws/97ccc16b6a8cb7433a6e35668f626b67ae8c9d52/app/core/tests/test_smoke_feriado_chromium.py:69)
-
-_9803 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9805 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
