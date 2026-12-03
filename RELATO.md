@@ -1,4 +1,5 @@
 ESPERANDO: codex_pergunta.sh construtor RAIOX-DIAS-DERIVA C1 | pid=1683873
+PERGUNTA DE DESENHO ABONO-X-SAIDA-ANTECIPADA (03:42; B3, opus final REPROVOU 4a1c5937e, final2/laudo_pouso.md; B3 segura so o merge, o turno segue): a grade guarda UMA cobertura por dia (app/escala/utils.py:1239 apaga _aus_por_dia[a.data]; :1244 so grava o destino se d nao esta coberto), e o motor guarda uma LISTA por dia (app/ponto/services/credito_parcial.py:74-76 setdefault/append). Com D ja coberto, a parcial da madrugada some da grade e o motor a abate em D: o marco 07 fica missing e o supra_juiz acusa furo com o motor ja abatido. Dinheiro (e): muda o GRAVADO (tipo_dia e minutos_abonados[D] = previsto - coberto, dia_pago.py:400-440); faltam DIFF medido, reversao com SHA e hash das exportadas (sombra tomada pela OS6). Pergunta: a cobertura da grade passa a ser LISTA por dia (o desenho do motor), ou a parcial movida para D ja coberto tem regra propria? A volta 13 (RED do subcaso) segue sem esperar | segue a fila
 
 PAREI: RAMO2-HERANCA-VAO | espera sombra (OS6) para a sonda pareada dos 13 IDs da comp11 e amostra dos 353 da comp12 (opus REPROVADO 03:18, LEI-AKITA 9 + L-099)
 
@@ -11376,6 +11377,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**03/12 03:42:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f8882365d4 (1602 car., na trilha privada)
+
 **03/12 03:40 vigia da esteira** -- esteira em espera de janela: 8 fatias prontas, reabre 04:45.
 
 **03/12 03:39:40 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:5c2ef83135 (43 car., na trilha privada)
@@ -17807,3 +17810,8 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 03:40 superado RAIOX-DIAS-DERIVA DOSSIE/r.rc (03:21) -- proxima: construtor C1 em voo (wt ~/wt-codex-raiox-dias-deriva-033939 @ cf4ddbd76)
 - DESPACHO RAIOX-DIAS-DERIVA-C1: construtor (RED secao 5 + cura padrao=fonte unica em folha/views.py, retidos_pdf.py) -> Codex construtor
 - 03:40 superado RAIOX-DIAS-DERIVA C1/r.rc (03:39) rc=2 PRE_CHECK censo sem brief -- brief C1/brief_c1.md escrito do DOSSIE, construtor relancado
+
+- 03:44 colhido ABONO-X-SAIDA-ANTECIPADA final2/r.rc (03:42) rc=1 REPROVA classe DESENHO, B3 segura o merge -- proxima: volta 13 (RED do subcaso D ja coberto) ao Codex construtor; DIFF/reversao/hash quando a sombra liberar- 03:45 colhido INVENTARIO-PELA-REGRA tri5/r.rc (03:43) rc=0 -- 3 classes: CRON-15 da BASE (sombra.sh 5188 s, crons_duracao.json:78), ESC-12 e Ruff da obra
+- 03:45 DESPACHO INVENTARIO-PELA-REGRA C6: cura ESC-12 (test_inventario_escala.py:441, classificar teste x ACHADO) + Ruff -> Codex construtor sobre 715ed8ff4 (pid 1689905, logs/INVENTARIO-PELA-REGRA/C6)
+- 03:45 DESPACHO ABONO-X-SAIDA-ANTECIPADA volta13: RED do subcaso do laudo final2 (D ja coberto + parcial da madrugada), sem decidir o desenho -> Codex construtor sobre 4a1c5937e (pid 1691727); B3 segue segurando o merge
+- 03:47 VAGA 4 Codex OCIOSA (VAGAS-JA-0303-0300): fila 1 sem item andavel -- RAMO2 e E4C em PAREI (OS6/sombra), E4B (OS6, reconciliador.py), DIA-DA-BATIDA (sombra TOMADA), C7 e DESLIGADO-PORTA-DO-CHAMADO em B3 do Ronald, RAZAO-DA-SOBRA travada por lei, E2-PAI espera, RESOLVER espera pouso F5, EXPIRACAO apos ORFAS; instrumento PISTA3-NA-ESTEIRA SEGURADA por CONSUMO-PELO-USAGE-0212-2005 (2). Em voo: RAIOX C1, INVENTARIO C6, ABONO v13. Segue a espera unica.

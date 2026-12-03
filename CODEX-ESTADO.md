@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 03:21** · publicado em **03/12/2026 03:22** (UTC-3)
+> Ultima resposta processada: **03/12/2026 03:43** · publicado em **03/12/2026 03:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 03:43 · sessao 228888bf2591 · INVENTARIO-PELA-REGRA · leitura · origem=Code
+
+RESUMO: 3 classes de falha; ESC-12 e Ruff na obra, CRON-15 na base | proximo: volta de cura | onde: app/ponto/tests/test_inventario_escala.py:441
+
+### 1. Os 15 ERRORs de cron têm uma causa comum
+
+Os 15 nomes do anexo coincidem com a lista `CRON-15`. O JSON está presente e registra `sombra.sh` com **5.188 s**, arredondados para 87 min. Para terminar 2 min antes do vizinho das 05:25, a sombra teria de começar às 03:56. O piso é 04:05. `inicio_derivado` levanta `CronNaoCabe` por esse conflito de janela. O diff da obra contra a base `59600163c` não altera a medida, a derivação nem a marca. [app/core/tests/marca_cron15.py:32](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/core/tests/marca_cron15.py:32) · [app/config/crons_duracao.json:78](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/config/crons_duracao.json:78) · [app/config/crons.py:182](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/config/crons.py:182) · [app/config/crons.py:266](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/config/crons.py:266)
+
+**O rebase sobre `cf4ddbd76` tira os 15 da coluna `ERROR` para uma execução em 03/12.** Na base da worktree, a marca venceu em **27/11**. No main, vale até **04/12 inclusive**. Conferi o decorador e a derivação em memória nas duas versões com a data do anexo. O main classifica os casos como falhas esperadas, e a derivação continua levantando a mesma exceção. A correção definitiva é do item de infraestrutura `CRON-NAO-CABE-SOMBRA-87-MIN`. A suíte inteira pós-rebase fica [nao verificado]. [marca na base:27](/home/ronald/codex_ws/59600163ccc9cffb8f3ae148beede7cd7866ae86/app/core/tests/marca_cron15.py:27) · [marca no main:27](/home/ronald/codex_ws/cf4ddbd76cc241010583a21d5e472f284a2e6b98/app/core/tests/marca_cron15.py:27) · [app/core/tests/marca_cron15.py:55](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/core/tests/marca_cron15.py:55) · [app/docs/BACKLOG.md:862](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/docs/BACKLOG.md:862)
+
+### 2. ESC-12 tem gabarito correto e expõe um defeito de pareamento
+
+**Resposta pela regra.** Na fixture CLT 6×1, domingo **01/11/2026** é o repouso semanal, com **0 min previstos**. O trabalho autorizado das **08h às 12h**, sem folga compensatória, rende **240 min em repouso trabalhado, remunerados em dobro**, com o DSR preservado. Na lavra com escala certa, são **240 min em `horas_folga_trabalhada`**, com zero em trabalhadas comuns, HE50, HE100 comum e HE100 de feriado. É o gabarito do caso pelo art. 67 da CLT, pela Lei 605/49, pela Súmula 146 e pela L-086. [app/ponto/tests/test_inventario_escala.py:53](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/ponto/tests/test_inventario_escala.py:53) · [app/ponto/tests/test_inventario_escala.py:73](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/ponto/tests/test_inventario_escala.py:73) · [app/ponto/tests/test_inventario_escala.py:424](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/ponto/tests/test_inventario_escala.py:424) · [app/docs/LEIS.md:118](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/docs/LEIS.md:118) · [app/ponto/services/dia_pago.py:234](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/ponto/services/dia_pago.py:234)
+
+**De onde vem o zero.** A célula de folga fica sem marcos. O pareador recorre ao intervalo do modelo comercial, de 12h a 13h, e absorve a saída das 12h como início de pausa. Sem batida posterior, o turno continua aberto. O motor comercial devolve zero para o período sem saída. Reproduzi esse pareamento isolado, em memória, tanto no C5 quanto no main. O anexo confirma o `0 != 240` no espelho, antes de `fechar()`. O resultado da lavra para esse caso fica [nao verificado]. [app/ponto/management/commands/gerar_celulas.py:85](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/ponto/management/commands/gerar_celulas.py:85) · [app/ponto/turnos.py:1229](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/ponto/turnos.py:1229) · [app/ponto/turnos.py:1356](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/ponto/turnos.py:1356) · [app/ponto/turnos.py:1166](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/ponto/turnos.py:1166) · [app/ponto/motor_calculo_v2.py:3331](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/ponto/motor_calculo_v2.py:3331) · [app/ponto/tests/test_inventario_escala.py:439](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/ponto/tests/test_inventario_escala.py:439)
+
+É um **RED de regra não declarado no C5**. A obra introduziu o teste sobre um defeito preexistente. A asserção que caiu já vinha do C1. O C5 mudou a asserção posterior da lavra e declarou como REDs CMP-03, CMP-14 DSR e AUS-03. [app/ponto/tests/test_inventario_escala.py:424](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/ponto/tests/test_inventario_escala.py:424) · [app/ponto/tests/test_inventario_escala.py:441](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/ponto/tests/test_inventario_escala.py:441) · [app/docs/FILA.md:15](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/docs/FILA.md:15) · mensagem do commit `715ed8ff`, linha 5.
+
+### 3. Ruff
+
+O anexo acusa **um único `B023`**, introduzido no diff do C5. Em `app/folha/tests/_inventario_c3_mutantes.py:321:72`, a `lambda` captura `data` do laço da linha 320 sem fixar seu valor por iteração. [app/folha/tests/_inventario_c3_mutantes.py:320](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/folha/tests/_inventario_c3_mutantes.py:320) · [app/core/tests/test_contract_esmeril.py:22](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/core/tests/test_contract_esmeril.py:22)
+
+### 4. Volta de cura por arquivo
+
+- `app/folha/tests/_inventario_c3_mutantes.py` — fixar a data corrente na função, por exemplo `lambda *args, data=data: {colab.pk: [data]}`. O chamador passa os quatro argumentos da consulta por posição. [app/folha/tests/_inventario_c3_mutantes.py:321](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/folha/tests/_inventario_c3_mutantes.py:321) · [app/folha/export.py:800](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/folha/export.py:800)
+- `app/escala/utils.py`, `app/ponto/turnos.py` e `app/ponto/motor_calculo_v2.py` — levar ao pareador a informação de que a célula **declara folga sem pausa prevista**, distinguindo-a de dia sem informação de escala. Usar essa resposta na absorção de pausas e mantê-la na alimentação do motor e da leitura de turnos. Preservar o turno aberto durante o almoço quando o dia tem intervalo declarado. [app/escala/utils.py:84](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/escala/utils.py:84) · [app/ponto/turnos.py:1229](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/ponto/turnos.py:1229) · [app/ponto/turnos.py:2005](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/ponto/turnos.py:2005) · [app/ponto/motor_calculo_v2.py:494](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/ponto/motor_calculo_v2.py:494) · [app/ponto/tests/test_o95_pausa_so_absorve_quem_voltou.py:80](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/ponto/tests/test_o95_pausa_so_absorve_quem_voltou.py:80)
+- `app/ponto/tests/test_inventario_escala.py` — preservar a fixture de domingo sem batida posterior, conferir que o turno fecha às 12h e manter as asserções de 240 min na apuração e na rubrica única da lavra. Se a volta continuar restrita ao inventário, registrar o RED e sua origem em `app/docs/FILA.md`. [app/ponto/tests/test_inventario_escala.py:430](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/ponto/tests/test_inventario_escala.py:430) · [app/ponto/tests/test_inventario_escala.py:344](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/ponto/tests/test_inventario_escala.py:344) · [app/docs/FILA.md:11](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/docs/FILA.md:11)
+
+A volta proposta corrige as origens, sem `except`, `skip`, `expectedFailure` ou supressão do Ruff. O rebase traz a marca de cron já versionada no main. [app/core/tests/test_contract_esmeril.py:22](/home/ronald/codex_ws/715ed8ff446a455232a7c4d40ce8211c590ada89/app/core/tests/test_contract_esmeril.py:22) · [marca no main:27](/home/ronald/codex_ws/cf4ddbd76cc241010583a21d5e472f284a2e6b98/app/core/tests/marca_cron15.py:27)
 
 ## 03/12 03:21 · sessao 077c42214c82 · RAIOX-DIAS-DERIVA · censo · origem=Code
 
@@ -612,20 +642,4 @@ Migrei `dashboard_disputas` para o literal único do dashboard e mantive `APP` n
 
 A execução nativa de `APP` e `test_e3_mutantes_alvo` parou no import de `django.test`. O commit ficou pendente porque o diretório Git está fora das raízes graváveis. O `app/r.md` registra os resultados e contém a mensagem preparada com `OBRA` e `LEI-AKITA`. [r.md:15](/home/ronald/wt-codex-ordem-viva-0212-2340-013001/app/r.md:15)
 
-## 03/12 01:53 · sessao b6d9b6ec83ca · ORDEM-VIVA-0212-2340 · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: migrar o alvo de dashboard_disputas e confirmar a mordida no M1 | onde: app/chamados/tests/e3_mutantes.py:27
-
-1. **Mensagens do log**
-   - `AlvoDosMutantesE3Test.test_todo_mutante_da_E3_tem_alvo_unico` — `AssertionError: {'dashboard_disputas': 0} != {}`. O diff da asserção termina com `+ {} : mutante sem alvo (0) ou com alvo repetido (>1)`. `logs/DASHBOARD-V2-ROTULO-A-MAO/inteira1/r.log:7873`
-   - `SelosAnexadosTest.test_alvos` — `AssertionError: {'dashboard_disputas': 0} != {}`. O diff termina com a mesma mensagem, `+ {} : mutante sem alvo (0) ou com alvo repetido (>1)`. Esse teste executa o corpo da primeira checagem. `logs/DASHBOARD-V2-ROTULO-A-MAO/inteira1/r.log:7889` `logs/DASHBOARD-V2-ROTULO-A-MAO/inteira1/r.log:7907`
-
-2. **Alvo antigo.** `dashboard_disputas` procura literalmente `len(consulta_do_app(colaborador)['pendentes'])`. Na base `bd55d2d1f`, esse trecho aparecia uma vez, na atribuição de `questionarios_pendentes` em `dashboard`. `app/chamados/tests/e3_mutantes.py:27` `bd55d2d1f:app/core/views.py:253`
-
-3. **Cura pela LEI-AKITA.** O alvo deve migrar. O dashboard continua consumindo a contagem de perguntas pendentes. Agora chama `no_app = projecao_do_app(colaborador)` e lê o campo publicado pela projeção. O alvo literal novo, com uma ocorrência na cópia, é **`questionarios_pendentes = no_app['questionarios_pendentes']`**. `CLAUDE.md:14` `CLAUDE.md:19` `app/core/views.py:254` `app/core/views.py:256`
-
-   A substituição do mutante pode ser `questionarios_pendentes = len({p.disputa_id for p in no_app['pendentes']})`. Assim, o M1 continua distinguindo duas perguntas da mesma disputa de uma contagem por disputa, pela asserção do contexto do dashboard. A mordida com o alvo novo fica [não verificado]. `app/chamados/tests/e3_mutantes.py:28` `app/chamados/services/pergunta_no_app.py:124` `app/chamados/tests/test_e3_app_orm.py:37` `app/chamados/tests/test_e3_app_orm.py:47`
-
-4. **Outros selos ou contratos.** O `git grep -n -F` na cópia encontrou apenas `dashboard_disputas` enumerando o literal antigo para `core/views.py`. As demais ocorrências são do leitor de cobrança e do seu mutante `cobranca_inclui_historico`. `app/chamados/tests/e3_mutantes.py:27` `app/chamados/tests/e3_mutantes.py:40` `app/chamados/services/cobranca.py:48`
-
-_9716 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9717 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
