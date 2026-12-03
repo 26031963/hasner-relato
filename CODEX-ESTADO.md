@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 13:54** · publicado em **03/12/2026 13:58** (UTC-3)
+> Ultima resposta processada: **03/12/2026 14:11** · publicado em **03/12/2026 14:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 14:11 · sessao 88c45fd59b87 · E4C-F5-82-FALTA · construtor · origem=Code
+
+RESUMO — A guarda de correção está na D1. Ela devolve `correcao_indisponivel` antes da trava e repete a leitura sob a trava. O botão usa o predicado exposto pela porta, e WEB e API traduzem o estado em toast e JSON. [app/chamados/models.py:2468](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/models.py:2468) [app/chamados/models.py:2546](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/models.py:2546) [app/chamados/models.py:2568](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/models.py:2568) [app/chamados/views.py:1320](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/views.py:1320) [app/api/views.py:2689](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/views.py:2689)
+
+A API sem `chamado_id` passa `None` à D1, que procura um cartão vinculado elegível. A chamada interna que omite o argumento preserva a correção de disputa sem cartão. A comparação AST confirmou que a âncora da lista da c19 segue igual. [app/api/views.py:2706](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/views.py:2706) [app/chamados/models.py:2475](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/models.py:2475) [app/chamados/services/fio.py:97](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/services/fio.py:97) [app/api/views.py:1015](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/views.py:1015)
+
+| item | sítio | RED e mutante | rc sem cura / com cura / mutante |
+| --- | --- | --- | --- |
+| D1 direta, antes da trava | [cartao_misto.py:455](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:455) | A c19 reabre. Apagar a recusa barata faz a porta chegar à trava. | `1 / 0 / 1` |
+| D1 sob a trava | [cartao_misto.py:469](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:469) | A pergunta da outra disputa volta a pender antes da trava. Apagar a releitura permite a reabertura. | `1 / 0 / 1` |
+| POST WEB | [cartao_misto.py:432](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:432) | O teste exige o mesmo erro da API, resposta e contador intactos e uma chamada à D1. Restaurar a pré-guarda WEB deixa a chamada em zero. | `1 / 0 / 1` | [nao verificado]
+| POST API, com e sem ID | [cartao_misto.py:409](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:409) | A c19 recusa antes da D1. Restaurar a pré-guarda REST volta a deixar a chamada em zero nos dois pedidos. | `1 / 0 / 1` |
+| Botão | [cartao_misto.py:488](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:488) | Repor a expressão copiada no fio deixa o botão disponível quando o predicado da D1 devolve `False`. | `1 / 0 / 1` |
+| Selo AST das cascas | [test_porta_disputa_ciclo.py:216](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_porta_disputa_ciclo.py:216) | O selo acusa as duas pré-guardas da c19. Reintroduzir a consulta antes da D1 em cada casca, separadamente, derruba o selo. | `1 / 0 / 1` em cada casca |
+| Vocabulário da D1 | [test_porta_disputa_ciclo.py:247](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_porta_disputa_ciclo.py:247) | Trocar `correcao_indisponivel` pelo estado anterior nos dois retornos faz o literal novo faltar no selo. | `1 / 0 / 1` |
+
+Os rc do selo AST foram medidos sobre o código-fonte. Os rc comportamentais foram medidos em memória com dublês de ORM, HTTP e trava. Execução da suíte Django com banco e certificação pelo Code e Opus [nao verificado]. [nao verificado]
+
+**Quem-mais-lê (`git grep -n`)**
+
+- `reabrir_por_colab` — os dois POSTs. [app/chamados/views.py:1320](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/views.py:1320) [app/api/views.py:2689](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/views.py:2689)
+- `pode_solicitar_correcao` — o serializador da API, o montador do fio e o template WEB. [app/api/views.py:1162](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/views.py:1162) [app/chamados/services/fio.py:526](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/services/fio.py:526) [app/templates/chamados/partials/_card_atendimento.html:199](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/templates/chamados/partials/_card_atendimento.html:199)
+- `aguarda_o_colaborador` — o predicado da D1, `todas_respondidas` no fio e o relatório de disputas. [app/chamados/models.py:2473](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/models.py:2473) [app/chamados/services/fio.py:527](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/services/fio.py:527) [app/chamados/relatorios_disputa.py:28](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/relatorios_disputa.py:28)
+
+```text
+OBRA: E4C-F5-82-FALTA
+Aplica a guarda de correção do cartão na porta D1
+
+LEI-AKITA: origem=app/chamados/models.py::DisputaSupervisao.reabrir_por_colab, testemunha=app/chamados/services/fio.py::aguarda_o_colaborador, RED=app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:409 e app/chamados/tests/test_porta_disputa_ciclo.py:216 (rc 1/0/1 em memória), quem-mais-le=app/chamados/views.py:1320 + app/api/views.py:2689 + app/api/views.py:1162 + app/chamados/services/fio.py:526 + app/chamados/relatorios_disputa.py:28 + app/templates/chamados/partials/_card_atendimento.html:199, juizes novos=0, padrao=Policy Enforcement Point
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+```
 
 ## 03/12 13:54 · sessao 2ba1e3385b13 · RESOLVER-PASSA-NA-FRENTE · construtor · origem=Code
 
@@ -667,51 +700,4 @@ Alinha as fixtures e o selo de rótulos ao fio publicado pela tarefa do dia [nao
 LEI-AKITA (origem=chamados/services/tarefa_do_dia.py:774–782, testemunha=folha/tests/test_raiz_disputa_col476.py:119–148 e folha/tests/test_retrato_por_que_por_dia.py:1178–1194, RED=scanner anterior e mutante que lê apenas o último retorno rc 1 em memória e RED_base 90cc0adb0 rc 1 em memória, quem-mais-le=folha/fora_da_folha.py:70–83 e chamados/services/vigia_fio.py:391, juizes novos=0, padrao=juiz unico)
 ```
 
-## 03/12 12:49 · sessao 33ae9c512174 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · leitura · origem=Code
-
-RESUMO (A=0 B=13 C=9) — 22 ocorrências no GREEN, contando cada subteste caído. `placar.txt:31`, `GREEN_c6.log:32–688`.
-
-**C.** Os nove erros vêm de três fixtures sem banco que chamam `tarefa` com um `SimpleNamespace` sem `_cels`. A carga real inicializa esse atributo, e a c6 o lê para localizar a célula do dia. A correção é acrescentar `_cels={}` às três fixtures, que simulam dias sem célula. `test_e3_degrau_dono_e_porta.py:363–369,634–639,755–760`, `tarefa_do_dia.py:565–566,774–779`, `turnos.py:3062–3073`.
-
-**B, col476.** O dublê de `relavra` sempre publica `fio='nada'`, `rota=None` e `acao=None`. Pela c6, essa entrada dá `sem_acao_disponivel` para o dia passado. Para testar o Plano de Folgas, o dublê deve publicar a saída da tarefa para a célula indefinida 6×1: `fio='admin'`, `rota='porta_acao'`, `acao='plano_folgas'`. A asserção do balde exige `admin`, e a do botão exige `escala:plano_folgas` para o dia retido. `test_raiz_disputa_col476.py:96–102,119–147`, `fora_da_folha.py:70–91`, `retrato_folha.py:230–231,523–530`, `tarefa_do_dia.py:774–782`, `portas_retencao.py:14–30,49–52,117–121,164–167`.
-
-**B, selo AST.** O scanner reconhece o literal e a concatenação inline. A c6 agora atribui `motivo_do_veredito_retido(c, protestos)` a `motivo` e passa essa variável a `_retem`. A correção comum é resolver essa atribuição no AST, seguir o retorno textual do helper e expandir `CelulaDia.VEREDITOS_ACUSAM`, preservando o diagnóstico para formas desconhecidas. O conjunto esperado tem oito códigos: `sem_celula` e os sete `espelho_…`. `test_retrato_por_que_por_dia.py:565–601,977–988,1015–1022`, `export.py:1355–1374,1422–1431`, `escala/models.py:1780–1781`.
-
-| Teste | Classe | Sítio | Correção | [nao verificado]
-|---|---|---|---|
-| `test_M8_lote_so_sem_dono_uma_chamada_por_colab_memo_e_agora` | C | Fixture em `test_e3_degrau_dono_e_porta.py:634–639`. `AttributeError` em `GREEN_c6.log:43–49`. | Acrescentar `_cels={}` ao dublê do lote. |
-| `test_tarefa_publica_o_app_pelas_pendentes_da_carga` | C | Fixture em `test_e3_degrau_dono_e_porta.py:363–369`. `AttributeError` em `GREEN_c6.log:63–69`. | Acrescentar `_cels={}` ao dublê das pendentes. |
-| `test_M8_carga_inteira_nao_engole_relogio` (`turno_aberto=False`) | C | Fixture em `test_e3_degrau_dono_e_porta.py:755–761`. `AttributeError` em `GREEN_c6.log:79–88`. | Acrescentar `_cels={}` ao helper `carga`. |
-| `test_M8_carga_inteira_nao_engole_relogio` (`turno_aberto=True`) | C | Fixture em `test_e3_degrau_dono_e_porta.py:755–761`. `AttributeError` em `GREEN_c6.log:98–107`. | Acrescentar `_cels={}` ao helper `carga`. |
-| `test_falha_capturada_da_folha_nao_vira_negativa_certa` | C | Fixture em `test_e3_degrau_dono_e_porta.py:755–761`. `AttributeError` em `GREEN_c6.log:121–130`. | Acrescentar `_cels={}` ao helper `carga`. |
-| `test_falha_real_do_contexto_e_None_e_tarefa_nao_sei` | C | Fixture em `test_e3_degrau_dono_e_porta.py:755–761`. `AttributeError` em `GREEN_c6.log:144–153`. | Acrescentar `_cels={}` ao helper `carga`. |
-| `test_oferta_sim_nao_e_desconhecida_sao_tres_respostas` (`oferta=True`) | C | Fixture em `test_e3_degrau_dono_e_porta.py:755–761`. `AttributeError` em `GREEN_c6.log:163–172`. | Acrescentar `_cels={}` ao helper `carga`. |
-| `test_oferta_sim_nao_e_desconhecida_sao_tres_respostas` (`oferta=False`) | C | Fixture em `test_e3_degrau_dono_e_porta.py:755–761`. `AttributeError` em `GREEN_c6.log:182–191`. | Acrescentar `_cels={}` ao helper `carga`. |
-| `test_oferta_sim_nao_e_desconhecida_sao_tres_respostas` (`oferta=None`) | C | Fixture em `test_e3_degrau_dono_e_porta.py:755–761`. `AttributeError` em `GREEN_c6.log:201–210`. | Acrescentar `_cels={}` ao helper `carga`. |
-| `test_RED_col476_admin_lanca_fd_pelo_controle_oferecido_pelo_retrato` | B | `dono_da_linha == 'admin'` em `test_raiz_disputa_col476.py:140,223`. `GREEN_c6.log:231–246`. | Publicar `admin / porta_acao / plano_folgas` na tarefa do dublê para alcançar a verificação do controle FD. |
-| `test_controle_col476_competencia_anterior_recusa_o_lote_e_conserva_a_prova` | B | `dono_da_linha == 'admin'` em `test_raiz_disputa_col476.py:140,179,241`. `GREEN_c6.log:269–287`. | Publicar `admin / porta_acao / plano_folgas` para alcançar a asserção de recusa do lote em `test_raiz_disputa_col476.py:242–246`. |
-| `test_controle_col476_lote_corrente_remove_a_causa_das_quatro_vivas` | B | `dono_da_linha == 'admin'` em `test_raiz_disputa_col476.py:140,179,232`. `GREEN_c6.log:304–322`. | Publicar `admin / porta_acao / plano_folgas` para alcançar a asserção de gravação de FD em `test_raiz_disputa_col476.py:232–234`. |
-| `test_dp_padrao_abre_o_plano_mas_nao_pode_editar_escalas` | B | `dono_da_linha == 'admin'` em `test_raiz_disputa_col476.py:140,259`. `GREEN_c6.log:339–354`. | Publicar `admin / porta_acao / plano_folgas` para alcançar as asserções de acesso e permissão em `test_raiz_disputa_col476.py:260–266`. |
-| `test_MORDE_codigo_faltante_e_NOMEADO` | B | `assertIn` em `test_retrato_por_que_por_dia.py:1031–1032`. `GREEN_c6.log:371–380`. | Resolver a emissão pelo helper. Ao tirar `espelho_cobrado` do mapa, o diagnóstico esperado é `SEM ROTULO: espelho_cobrado`. |
-| `test_MORDE_rotulo_cru` | B | `assertIn` em `test_retrato_por_que_por_dia.py:1050–1052`. `GREEN_c6.log:394–403`. | Resolver `espelho_furo` como código emitido. Com o rótulo adulterado, o esperado é `ROTULO CRU OU VAZIO: espelho_furo -> 'espelho_furo'`. |
-| `test_RED_todo_codigo_emitido_tem_rotulo_no_mapa_de_export` | B | `assertEqual([], _problemas(...))` em `test_retrato_por_que_por_dia.py:1003–1005`. `GREEN_c6.log:417–446`. | Resolver o helper e comparar os oito códigos emitidos com o mapa real. Esperado `[]`. |
-| `test_a_varredura_real_NAO_e_vazia` | B | `assertEqual([], _nr)` em `test_retrato_por_que_por_dia.py:1018–1022`. `GREEN_c6.log:461–484`. | Resolver a chamada com `motivo`. Esperados `_nr == []` e `_cod` com os oito códigos. |
-| `test_o_selo_FICA_verde_com_mapa_completo` | B | `assertEqual([], _problemas(...))` em `test_retrato_por_que_por_dia.py:1024–1028`. `GREEN_c6.log:497–519`. | Fazer `_falso()` receber os oito códigos da fonte real. Esperado `[]`. |
-| `test_MORDE_dicionario_literal` | B | `assertEqual([2], ...)` em `test_retrato_por_que_por_dia.py:1302–1304`. `GREEN_c6.log:533–557`. | Repor `espelho_furo` no conjunto que alimenta a busca. Esperado `[2]` para o literal na linha 2. |
-| `test_MORDE_informativo_que_fabrica_linha` | B | Controle com retorno vazio em `test_retrato_por_que_por_dia.py:1268–1272`. `GREEN_c6.log:571–599`. | Completar `_mapa()` via scanner. Esperado `[]` para o retorno vazio e `FORMA NAO RESOLVIDA` para a linha fabricada. |
-| `test_MORDE_nonlocal_aninhado_religa_o_parametro_DENTRO_do_retem` | B | Controle com `lambda motivo` em `test_retrato_por_que_por_dia.py:1254–1259`. `GREEN_c6.log:613–641`. | Completar `_mapa()` via scanner. Esperado `[]` para o `lambda` e `FORMA NAO RESOLVIDA` para a religação por `nonlocal`. |
-| `test_o_molde_e_VERDE_antivacuidade` | B | `assertEqual([], _problemas(_PRODUTOR_MOLDE, self._mapa()))` em `test_retrato_por_que_por_dia.py:1090–1103`. `GREEN_c6.log:655–683`. | Fazer `_mapa()` cobrir os oito códigos que o molde emite. Esperado `[]`. |
-
-**Mutantes.** Sim, os cinco produziram falhas novas no módulo indicado por `deve_cair`. Comparando os resultados por teste e parâmetros de subteste, cada MUT também repetiu as 22 ocorrências do GREEN. O `roda.sh` imprime a anotação `deve_cair` antes do bloco do respectivo mutante, por isso a associação vem de `mut.json`. `placar.txt:31–224`, `roda.sh:9,16–20`, `mut.json:4–36`. [nao verificado]
-
-| Mutante | Ocorrências novas | Falha no alvo de `deve_cair` |
-|---|---:|---|
-| `MUT_FIO_UNICO_SUPRIME` | 27 | O teste do fio único recebeu `colab` em 10/11 e `nada` em 25/10, ambos onde exigia `admin`. `mut.json:4–8`, `placar.txt:55,103–104`, `MUT_FIO_UNICO_SUPRIME.log:1599–1645`. | [nao verificado]
-| `MUT_TABELA_SEM_SELETOR_INDEFINIDA` | 20 | Sem o seletor de `espelho_indefinida`, o mesmo teste recebeu `colab` em 10/11 e `nada` em 25/10, ambos onde exigia `admin`. `mut.json:11–15`, `placar.txt:106,147–148`, `MUT_TABELA_SEM_SELETOR_INDEFINIDA.log:1308–1354`. | [nao verificado]
-| `MUT_ESCRITOR_SEM_ACUSADORES` | 1 | `test_cartorio_lavra_ids_dos_chamados_que_protestaram` recebeu a ata sem `chamados_acusadores: [41, 42]`. `mut.json:18–22`, `placar.txt:150,173`, `MUT_ESCRITOR_SEM_ACUSADORES.log:688–713`. |
-| `MUT_PROPAGADOR_VAZIO` | 1 | `test_export_propaga_ids_da_ata_para_os_dias_retidos` recebeu `()` no dia retido, com `(41, 42)` esperado. `mut.json:25–29`, `placar.txt:175,198`, `MUT_PROPAGADOR_VAZIO.log:688–721`. |
-| `MUT_LEGADO_SEM_DESTINOS` | 2 | `test_retrato_gravado_com_id_historico_filtra_pelo_colab_DA_LINHA` recebeu o modal de chamados em vez da lista de ausências filtrada pelo colaborador da linha e pelo dia. `mut.json:32–36`, `placar.txt:200,223–224`, `MUT_LEGADO_SEM_DESTINOS.log:689–729`. |
-
-A execução com as correções propostas e o resultado dos cliques e POSTs após `plano_oferecido` ficam [nao verificado].
-
-_9922 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9923 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
