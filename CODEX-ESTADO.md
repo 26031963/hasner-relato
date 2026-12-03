@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 12:37** · publicado em **03/12/2026 12:40** (UTC-3)
+> Ultima resposta processada: **03/12/2026 12:42** · publicado em **03/12/2026 12:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 12:42 · sessao ca72eca70f0e · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · verificador · origem=Code
+
+APROVA
+
+**(a) Os itens 1–3 estão fechados.** Na verificação em memória, removi uma condição por vez. Em cada cenário, o original deixou a trilha vazia e a remoção produziu `RESERVADO` e `LANCADO`, o que reprova o `_rastro` do caso. As âncoras abaixo conferem com o laudo. [bin/tests/test_acorda.sh:90](/home/ronald/codex_ws/82d263629f215d8fb69fba08465091a8a147d891/bin/tests/test_acorda.sh:90) · `bin/acorda.py:83–91`
+
+| Item | Caso / mutante correspondente | Âncora conferida |
+|---|---|---|
+| 1 | Caso 9 / M9, rejeita `estado: aberta` | `bin/acorda.py:29–30` · `bin/tests/test_acorda.sh:427` |
+| 1 | Caso 10 / M10, rejeita `quem: sessao` | `bin/acorda.py:29–30` · `bin/tests/test_acorda.sh:444` |
+| 1 | Caso 11 / M11, rejeita `estado` duplicado | `bin/acorda.py:26–27` · `bin/tests/test_acorda.sh:461` |
+| 2 | Caso 12 / M12, roda `_passa` com a pausa presente | `bin/acorda.py:55–56` · `bin/tests/test_acorda.sh:481` |
+| 3 | Caso 13 / M13, rejeita `r.rc` já presente na etapa de destino | `bin/acorda.py:38`, lado `lexists` · `bin/tests/test_acorda.sh:502` |
+| 3 | Caso 14 / M14, rejeita a mesma etapa. O teste mascara só a consulta ao recibo para isolar a igualdade dos diretórios. | `bin/acorda.py:38`, lado `rc.parent == lanca.parent` · `bin/tests/test_acorda.sh:519–548` |
+| 3 | Caso 15 / M15, rejeita `lanca.sh` que é symlink | `bin/acorda.py:16`, condição `p.resolve() == p` · `bin/tests/test_acorda.sh:552` |
+
+Os sete `rc=1` e a inteira com `18716 OK` são os resultados informados. A edição exata aplicada a cada mutante do placar e os resultados dos logs ficam [nao verificado]. O selo completo cria e remove arquivos temporários, por isso a conferência foi em memória. `bin/tests/test_acorda.sh:10–11`
+
+**(b) As ressalvas do item 5 seguem iguais.** Erro de decodificação ou trilha curta pode encerrar o vigia. A reserva sem lançamento continua impedindo nova tentativa para o mesmo `rc` ou lançador. O vigia ainda decide pelo estado declarado no `PROXIMO.md`. A volta só acrescentou testes. O destino efetivo do erro em `observador.log` fica [nao verificado]. `bin/acorda.py:19–30,38–41,62–82,103–108` · `bin/tests/test_acorda.sh:426–581`
+
+**(c) O item 4 segue contestável e, sozinho, não reprova.** O vigia executa o `lanca.sh` de um plano aceito, e `quem: pista` é um campo desse plano. A cerca de pista fica em `suite.sh`. O diff não remove trava de merge ou deploy. `bin/acorda.py:29–41,85–89` · `bin/suite.sh:348–360,527–530` · `bin/commit_msg.sh:29–41` · `bin/deploy.sh:293–317`
+
+**(d) O diff inteiro tem zero `except` novo.** Além de `acorda.py` e do selo, o c1 integra a pausa e a geração em `pausar.sh` e os portões de pista em `suite.sh`, dentro da fatia 2. Há também a troca de vocabulário em `PROMPTS.md:3391`. O histórico registra rascunho e RED pelo Codex, com aplicação pela sessão. Os quatro commits têm `padrao=n/a (instrumento)` na linha `LEI-AKITA`. `bin/acorda.py:1–112` · `bin/pausar.sh:33–40,51,74–79` · `bin/suite.sh:348–360,385–388,464,527–530` · `bin/tests/test_acorda.sh:1–581` · `app/docs/PROMPTS.md:3391,3402` · mensagens Git `8e3fde286:3–5,17`, `99747e9ec:3–4,9`, `f3eec50ef:8` e `82d263629:5–9`
+
+**(e) Há dependência de tempo decorrido.** Os casos usam `SECONDS`, `sleep` e `timeout`. Hora e data ficam fora das comparações. Os casos 9–15 usam dados e gravam resultados na árvore temporária, sem rede. Os acessos externos são a leitura dos scripts sob `$R` e o uso de ferramentas do host. `bin/tests/test_acorda.sh:5–13,26–63,90–98,484–495,525–539` · `bin/pausar.sh:62,83,90`
 
 ## 03/12 12:37 · sessao 49ee2218049a · PISTA3-CHROMIUM-SAI · leitura · origem=Code
 
@@ -841,48 +867,4 @@ No cenário OS6, a c1 também introduziu o mesmo import em `app/ponto/services/c
 
 A comparação em memória dos seis testes da catraca deu **6 passaram na base e 6 falharam na c1**. A triagem foi feita em leitura, sem sonda em banco. Resultado da suíte inteira na base e na `main` **[nao verificado]**. `app/core/tests/test_medida_turno_do_par.py:512–518`, `app/core/tests/test_medida_turno_do_par.py:550–587`, `app/core/tests/test_medida_turno_do_par.py:718–724`, `app/core/tests/test_medida_turno_do_par.py:857–863`.
 
-## 03/12 11:21 · sessao 8645b7dda563 · ESCOPO-POR-BASE · leitura · origem=Code
-
-**RESUMO —** Hoje, `supervisao` vê os postos ativos das empresas dos seus setores. O acesso geral é compartilhado por vários perfis, incluindo `gestor_regional`. `Posto.praca` já aponta para um cadastro de praças. [app/colaboradores/mixins.py:210](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/mixins.py:210) [app/colaboradores/models.py:230](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/models.py:230)
-
-### 1. Perfis e papéis
-
-| Onde | Regra atual |
-|---|---|
-| `Colaborador.perfil` | Campo ligado ao `auth.User`. Choices: `colaborador` (padrão), `supervisor_posto`, `dp_rh`, `gestor_regional`, `admin_ti`. [app/colaboradores/models.py:284](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/models.py:284) [app/colaboradores/models.py:351](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/models.py:351) |
-| `Setor.competencia` + Django `Group` | Cada setor pertence a uma empresa. Choices: `supervisao`, `dp`, `rh`, `financeiro`, `ti`, `juridico`, `seguranca`, `comercial`, `hasner`. `supervisao` é a competência usada no recorte por empresa. `supervisor_posto` é o perfil legado com recorte por posto. São aliases nas checagens de perfil. [app/colaboradores/models.py:595](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/models.py:595) [app/colaboradores/mixins.py:33](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/mixins.py:33) [app/colaboradores/mixins.py:78](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/mixins.py:78) [app/colaboradores/mixins.py:213](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/mixins.py:213) |
-| `get_perfil(user)` | Ordem: `is_superuser` → `admin_ti`; competência de maior prioridade entre setores ativos dos grupos; `Colaborador.perfil`; fallback `is_staff` → `dp_rh`; padrão `colaborador`. [app/colaboradores/mixins.py:110](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/mixins.py:110) [app/colaboradores/mixins.py:154](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/mixins.py:154) |
-| Opções na criação de usuários | **Supervisão** atribui `gestor` e os grupos de setores de supervisão existentes. **DP** atribui `dp_rh` e os grupos de DP existentes. **Chefe** combina os dois conjuntos, com `is_superuser=False`. **[nome]** usa o grupo `admin_ti` e ativa `is_superuser`. A criação grava grupos e flags. Com setor DP ativo, **Chefe** resolve para `dp`, que tem prioridade sobre `supervisao`. [app/core/views_usuarios.py:35](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/core/views_usuarios.py:35) [app/core/views_usuarios.py:295](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/core/views_usuarios.py:295) [app/colaboradores/mixins.py:59](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/mixins.py:59) |
-| Gerência e leitores | O juiz atual tem um ramo geral compartilhado, sem perfil exclusivo `gerencia`. `get_postos_visiveis` e `get_colaboradores_visiveis` leem o perfil efetivo. O dashboard usa `tem_acao('ver_dashboard_gestao')` para a entrada e encaminha `supervisor_posto` ao painel próprio. Chamados também usa `is_staff` ou os grupos legados `dp_rh`, `gestor`, `admin_ti` para acesso ao painel de gestão. [app/colaboradores/mixins.py:209](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/mixins.py:209) [app/colaboradores/mixins.py:247](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/mixins.py:247) [app/core/views.py:159](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/core/views.py:159) [app/core/views.py:229](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/core/views.py:229) [app/chamados/views.py:24](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/chamados/views.py:24) [app/chamados/views.py:731](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/chamados/views.py:731) |
-
-### 2. `get_postos_visiveis`
-
-| Ramo ou chamada | Comportamento |
-|---|---|
-| Assinatura | `get_postos_visiveis(user)` retorna um `QuerySet` de `Posto`. [app/colaboradores/mixins.py:200](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/mixins.py:200) |
-| Geral | Todos os postos ativos, sem filtro de empresa, para `admin_ti`, `dp_rh`, `dp`, `rh`, `financeiro`, `juridico`, `seguranca`, `comercial`, `ti`, `gestor_regional`. Superusuário entra via `admin_ti`. [app/colaboradores/mixins.py:163](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/mixins.py:163) [app/colaboradores/mixins.py:210](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/mixins.py:210) |
-| Supervisão | `supervisao` recebe postos ativos das empresas dos setores ativos de supervisão dos seus grupos. `supervisor_posto` recebe postos ativos vinculados por `PostoSupervisor.ativo=True`. [app/colaboradores/mixins.py:213](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/mixins.py:213) |
-| Demais perfis | Próprio posto, inclusive se inativo. Sem posto, queryset vazio. [app/colaboradores/mixins.py:229](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/mixins.py:229) |
-| Duas chamadas diretas localizadas | `core.views.dashboard_supervisor`, rota `/supervisor/`, usa os postos para buscar colaboradores ativos. `get_colaboradores_visiveis` chama o juiz para `gestor_regional` e `supervisor_posto`. O ramo `supervisao` desse segundo helper aplica seu próprio filtro por empresa. [app/core/urls.py:28](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/core/urls.py:28) [app/core/views.py:354](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/core/views.py:354) [app/colaboradores/mixins.py:251](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/mixins.py:251) |
-
-### 3. Praça, Base e Regional
-
-| Item | Evidência |
-|---|---|
-| `Posto.praca` | FK obrigatória para `Praca`, com `on_delete=PROTECT`. `Praca` tem `nome`, `cidade`, `estado` e `ativa`. [app/colaboradores/models.py:177](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/models.py:177) [app/colaboradores/models.py:230](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/models.py:230) |
-| Base e Regional | Cadastro próprio de `Base` ou `Regional` [nao verificado]. Os cadastros próximos encontrados são `Praca` e `Setor`. `Setor` tem nome e empresa. `gestor_regional` é uma choice de perfil. [app/colaboradores/models.py:177](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/models.py:177) [app/colaboradores/models.py:284](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/models.py:284) [app/colaboradores/models.py:604](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/models.py:604) |
-| `A definir` | O relato histórico identifica o rótulo como praça sem nome no cadastro. A tabela de postos renderiza `p.praca`, cujo texto vem de `Praca.nome` e `estado`. Origem do registro operacional [nao verificado]. [app/docs/RELATO-ARQUIVO.md:11867](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/docs/RELATO-ARQUIVO.md:11867) [app/templates/colaboradores/partials/_postos_tabela.html:20](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/templates/colaboradores/partials/_postos_tabela.html:20) [app/colaboradores/models.py:193](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/models.py:193) |
-| `T` | O teste `ToleranciaExcedente` cria explicitamente uma praça `T`. Origem do `T` operacional [nao verificado]. [app/ponto/tests/test_tolerancia_excedente.py:16](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/ponto/tests/test_tolerancia_excedente.py:16) |
-
-### 4. Telas de cadastro
-
-| Referência | Onde fica |
-|---|---|
-| Posto e praça | Rotas de lista, criação e edição em `colaboradores/urls.py`. Views `form_posto` e `form_praca`, com templates `posto_form.html` e `praca_form.html`. [app/colaboradores/urls.py:32](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/urls.py:32) [app/colaboradores/views.py:583](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/views.py:583) [app/colaboradores/views.py:739](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/views.py:739) |
-| Entidade com nome e várias praças | Cadastro de **Sindicato**. O formulário tem campo de nome e checkboxes de praças. `form_sindicato` lê `request.POST.getlist('pracas')`. [app/core/urls.py:46](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/core/urls.py:46) [app/templates/core/config/sindicato_form.html:9](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/templates/core/config/sindicato_form.html:9) [app/templates/core/config/sindicato_form.html:41](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/templates/core/config/sindicato_form.html:41) [app/core/views_config.py:273](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/core/views_config.py:273) |
-| Vínculo usuário → entidade | **Usuários e Permissões**, em `/configuracoes/usuarios-ad/`. A ficha do usuário tem controles de vincular e desvincular setor, tratados por `vincular_setor_usuario`. [app/core/urls.py:65](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/core/urls.py:65) [app/templates/core/config/_ficha_usuario.html:38](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/templates/core/config/_ficha_usuario.html:38) [app/core/views_usuarios.py:191](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/core/views_usuarios.py:191) |
-| Supervisor | A Gestão de Usuários dos colaboradores edita `supervisor_posto` pelo seletor de perfil. Tela dedicada ao vínculo `PostoSupervisor` [nao verificado]. [app/colaboradores/urls.py:56](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/urls.py:56) [app/colaboradores/views.py:1512](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/colaboradores/views.py:1512) [app/templates/colaboradores/gestao_usuarios.html:33](/home/ronald/codex_ws/ee17a3e9504bbd1ca03ffec73e4c49afacd700a5/app/templates/colaboradores/gestao_usuarios.html:33) |
-
-Leitura estática do snapshot, sem escrita ou consulta ao banco. Hash Git [nao verificado].
-
-_9901 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9902 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
