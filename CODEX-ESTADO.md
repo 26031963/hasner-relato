@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 01:12** · publicado em **03/12/2026 01:15** (UTC-3)
+> Ultima resposta processada: **03/12/2026 01:18** · publicado em **03/12/2026 01:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 01:18 · sessao ca997c136274 · ORDEM-VIVA-0212-2340 · leitura · origem=Code
+
+RESUMO: verde | proximo: redigir o brief de DASHBOARD-V2-ROTULO-A-MAO | onde: app/docs/BACKLOG.md:1292
+
+## DASHBOARD-V2-ROTULO-A-MAO
+
+**(a)** Dossiê próprio [nao verificado]. O censo documenta a variante do dashboard, e o brief de UI-PAINEL a deixou expressamente fora do seu escopo. Os logs foram lidos no repositório de origem. A versão deles no hash é [nao verificado]. `logs/UI-PAINEL/censo_v1.r:15`, `logs/UI-PAINEL-MOSTRA-O-APP/brief_v1.md:27`, `logs/PARALELO-24H/triagem_vagas/r.md:15`
+
+**(b)** Nenhuma pergunta aberta identificada para o rótulo. O BACKLOG manda usar a projeção comum, que já resolve pendentes, não lidos e ausência de badge. A pergunta de desenho sobre `data_evento` está no item vizinho da fila do opus. `app/docs/BACKLOG.md:1292`, `app/chamados/services/pergunta_no_app.py:115`, `app/docs/BACKLOG.md:3149`
+
+**(c)** Nenhum arquivo de edição compartilhado com OS6, RAMO2-HERANCA-VAO, C7, PAR ou DIA nos diffs conferidos. A troca cabe em `app/core/views.py` e `app/templates/core/dashboard_colaborador_v2.html`, consumindo a projeção já pousada com UI-PAINEL. `app/core/views.py:252`, `app/templates/core/dashboard_colaborador_v2.html:78`, `app/docs/RELATO.md:5010`
+
+**(d)** Não. O recorte é o badge de Chamados na view e no template. **Mão dupla** pelo escopo identificado. `app/core/views.py:263`, `app/templates/core/dashboard_colaborador_v2.html:78`, `bin/mao_unica.py:23`
+
+**(e)** Produto, na raia de UI. `app/docs/BACKLOG.md:9`, `app/docs/BACKLOG.md:1292`
+
+**(f) PRONTA-PARA-BRIEF** — O censo localiza a duplicação, a projeção já pousou e a troca cabe no dashboard. `logs/UI-PAINEL/censo_v1.r:15`, `app/docs/RELATO.md:5010`, `app/docs/BACKLOG.md:1292`
+
+## APLICACAO-CONVENCAO-SEM-VIGENCIA
+
+**(a)** Existe a proposta de desenho dos itens 1 e 2. Dossiê canônico e brief próprio [nao verificado]. `logs/aplicacao_convencao/ITEM1_2_DESENHO_E_INSTRUMENTOS_19-10.md:1`, `logs/PARALELO-24H/triagem_vagas/r.md:13`
+
+**(b)** Sim. Ronald definiu os campos e o recorte por competência, e registrou o enquadramento vindo do DP. O corte para **desde quando** vale cada aplicação, se desde o início da vigência ou daqui para frente, é [nao verificado]. A precedência por categoria/CBO, município, empresa e regime segue como proposta do DP. Na obra irmã há ainda um corte do Ronald pendente sobre invalidar a lavra já feita ou só avisar quando a convenção mudar na competência aberta. `app/docs/PROMPTS.md:1288`, `app/docs/PROMPTS.md:1290`, `app/docs/PROMPTS.md:1291`, `logs/aplicacao_convencao/ITEM1_2_DESENHO_E_INSTRUMENTOS_19-10.md:21`, `app/docs/BACKLOG.md:1792`
+
+**(c)** Nenhum bloqueio por edição do mesmo arquivo foi identificado para o item 1. Há dois arquivos compartilhados como dependências do código: RAMO2-HERANCA-VAO altera `app/escala/alimentacao.py`, de onde `regua_para` lê o vínculo do dia, e OS6 altera `app/core/observ.py`, que a porta usa para auditoria. Os diffs de C7, PAR e DIA conferidos também ficaram fora dos arquivos do item 1. `app/docs/BACKLOG.md:1803`, `app/core/regua_cct.py:328`, `logs/RAMO2-HERANCA-VAO/final/pouso.diff:330`, `app/core/services/aplicacao_convencao.py:93`, `logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/final/pouso.diff:2788`
+
+**(d)** **Mão única.** O item 1 prevê migration em `core` e alteração de `core/regua_cct.py`, caminho classificado como dinheiro. Fechamento em `ponto/` e export em `folha/` consomem a régua. A edição direta prevista fica em `core`. `app/docs/BACKLOG.md:1803`, `bin/mao_unica.py:23`, `bin/mao_unica.py:28`, `app/ponto/services/fechamento.py:840`, `app/folha/export.py:368`
+
+**(e)** Produto estrutural. O vigia de duas réguas está declarado como instrumento. `app/docs/BACKLOG.md:9`, `app/docs/BACKLOG.md:1803`
+
+**(f) NAO** — O desenho ainda é proposta e falta confirmar o corte temporal para fechar o brief de construção do item 1. `app/docs/PROMPTS.md:1290`, `logs/aplicacao_convencao/ITEM1_2_DESENHO_E_INSTRUMENTOS_19-10.md:17`, `.claude/skills/fila-e-dossie/SKILL.md:25`
 
 ## 03/12 01:12 · sessao 59e30529934e · ORDEM-VIVA-0212-2340 · leitura · origem=Code
 
@@ -371,21 +403,4 @@ As duas checagens AST passaram em memória no pai com OS6, que ainda importa `_d
 
 Usei os corpos das funções da cópia com dependências de banco substituídas em memória, conforme o carregador por AST do selo. Os nove testes sem banco desse arquivo passaram, incluindo o teste de commit por ato. `app/ponto/tests/test_feriado_l097_c11.py:1–27,328–404`. Ancestralidade por `git log -S/-L` e incidência dos casos em produção [nao verificado].
 
-## 02/12 23:52 · sessao f0a73cbcb9fb · - · - · origem=Ronald (tmux)
-
-| Rodada | # | Existe? | Obra dona | Balde | Dinheiro | Prova |
-|---|---|---|---|---|---|---|
-| 8 | 5 | Sim | E4C-F8-FILA-POS-POUSO | bug | Sim, pode chegar ao motor pelo `--apply`. Alteração de valor [nao verificado]. | `app/docs/BACKLOG.md:2327`, `app/ponto/services/flip_auto.py:126-140,248-265,282-310`, `app/chamados/models.py:3734-3766`, `app/ponto/management/commands/flip_automatico.py:33-52,63-70`, `app/ponto/services/flip_batida.py:37-55`. |
-| 8 | 1 | Sim | E4C-F8-FILA-POS-POUSO | bug | Não demonstrado [nao verificado]. | `app/docs/BACKLOG.md:2327`, `app/chamados/juizes.py:369-402,805-815,1479-1505`, `app/chamados/models.py:4588-4614,4701-4709`. |
-| 8 | 2 | Sim | E4C-F8-FILA-POS-POUSO | nao verificavel | Não demonstrado [nao verificado]. | `app/docs/BACKLOG.md:2327`, `app/chamados/services/tarefa_do_dia.py:400-443,482`, `app/chamados/models.py:4600-4614`. Duplicação presente. Na chamada real em memória, a tarefa e a leitura conservaram a mesma resposta após RECUSA posterior ao horizonte. |
-| 8 | 3 | Sim | E4C-F8-FILA-POS-POUSO | nao verificavel | Não demonstrado [nao verificado]. | `app/docs/BACKLOG.md:2327`, `app/colaboradores/services/calendario.py:494-512`, `app/escala/services/cadastro_realidade.py:574-583`, `app/chamados/models.py:4611-4614`. O corte extra do calendário só alteraria a resposta se seu instante fosse posterior a `agora`, condição que a leitura já exclui. |
-| 8 | 4 | Sim | E4C-F8 | nao verificavel | Não. O retorno alimenta a legenda da batida. | `app/docs/BACKLOG.md:2326`, `app/chamados/models.py:3751-3788,4616-4636`, `app/ponto/services/procedencia_batida.py:54-109`. O teste sem banco usa dublê. A matriz com SQL testa cinco casos sem parear com `leitura`, `app/chamados/tests/test_e4c_f8_sem_banco.py:115-123`, `app/chamados/tests/test_e4c_f8_matriz.py:39-65`. |
-
-**FILA DE BO**
-
-- **BO-E4C-F8-FILA-POS-POUSO-FLIP-FUTURO.** A fonte da fila de flip tem de respeitar o `agora` da rodada. Em 17/11/2026 às 15h UTC, uma validação às 15h01 UTC para recusa por paridade ainda não existe. A `leitura(agora)` retorna validação `None` e a função real `fila_flip_recusas(30, agora=...)` devolve a candidata #13 de 16/11, `S → E`. A avaliação em memória executou também os dois métodos reais que produzem o filtro, com dublê genérico do ORM. SQL executado em banco [nao verificado]. RED deve exigir fila vazia no caso futuro, presença com validação exatamente às 15h e presença se a validação até `agora` só for devolvida depois. `app/ponto/services/flip_auto.py:126-140,248-253`, `app/chamados/models.py:3734-3766,4588-4614`.
-- **BO-E4C-F8-FILA-POS-POUSO-SLOT-HORIZONTE.** Às 15h UTC em 17/11/2026, vale a RESPOSTA das 14h40 UTC declarando 07h13 UTC−3. Há uma batida `E` plantada às 07h13 sem retratação. Uma RECUSA às 15h20 UTC ainda não vale nesse horizonte. Em memória, com a projeção de texto conservada como na forma da matriz F8, as funções reais devolveram `SEM_RESPOSTA_VIGENTE` e `False` para testemunha. Com projeção corrente válida após outra RESPOSTA igual às 15h40 UTC, devolveram `VETO_TEMPORAL` e `False`. O controle com a mesma resposta e batida sem ato futuro devolveu `SLOT` e `True`. RED deve exigir o mesmo `SLOT` e a mesma testemunha com e sem a RECUSA e a nova RESPOSTA posteriores. `app/docs/LEIS.md:100,151`, `app/chamados/juizes.py:369-402,805-815,1479-1505`, `app/chamados/models.py:4588-4614,4701-4709`, `app/chamados/tests/test_e4c_f8_matriz.py:99-107`.
-
-`git log -S` e `git log -L` retornaram erro por ausência de `.git` [nao verificado]. O snapshot `f75961342` ainda tem a chamada sem `agora`, `f75961342:app/chamados/juizes.py:371`. O hash da cura posterior informado no anexo fica [nao verificado].
-
-_9693 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9694 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -1,4 +1,4 @@
-PAREI: E4C-F5-82-FALTA PISTA3-NA-ESTEIRA INVENTARIO-PELA-REGRA | espera OS6 (E4C atras da OS6 pelo FREIO-SO-CONSTRUCAO-0303-0005); PISTA3 e INVENTARIO fora dos 6 itens da ORDEM-VIVA-0212-2340, com pista e sombra TOMADAS (00:36)
+PAREI: E4C-F5-82-FALTA PISTA3-NA-ESTEIRA INVENTARIO-PELA-REGRA RAMO2-HERANCA-VAO | espera OS6 (RAMO2: diff_frota2 pid=1306365 na fila da trava da sombra atras do --bloco do ensaio_0303 da OS6, 01:20; E4C atras da OS6 pelo FREIO-SO-CONSTRUCAO-0303-0005); PISTA3 e INVENTARIO fora dos 6 itens da ORDEM-VIVA-0212-2340, com pista e sombra TOMADAS (00:36)
 
 ARQUIVADA FABLE-NA-MAO-UNICA por DECISOES-B3-0303-0055 (00:55): causa -- construida furando o FREIO-SO-CONSTRUCAO-0303-0005 (construcao nova com o freio) e o COMPLEMENTO-0212-2350 (esperar a OS6); sem merge, wt-fable-030017 (d3fded5e5) guardada, fora da ORDEM VIVA. B3 rearmado por ele em PAR-PELO-TURNO, RAMO2-B (ERRO-BOBO) e RAZAO-DA-SOBRA (DESENHO, desenho A em fatia propria sem vez); curas entram pela ORDEM VIVA quando o freio permitir
 
@@ -11359,6 +11359,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**03/12 01:17:09 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:21e7802e62 (702 car., na trilha privada)
+
 **03/12 00:27:04 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:48768d241b (406 car., na trilha privada)
 
 **03/12 00:16:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a33007bdf2 (198 car., na trilha privada)
@@ -17676,3 +17678,7 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 01:12 CODEX-FECHA-A-VOLTA-VIVA-0303-0110 gravada na skill codex-e-agentes; vale a partir do proximo pedido (a triagem_vagas das 01:09 saiu antes, colheita dela le o topo pelo formato livre)
 - 01:16 colhido PARALELO-24H triagem_vagas/r.md (01:12 rc=0, so a 1a linha): PRONTAS: nenhuma -- 12/12 NAO (E4B atras da OS6; DIA/PAR/MOTOR/EXPIRACAO/SAIDA atras de DIA e PAR; FERIADO-L097 atras da RAMO2; DESLIGADO com B3 rearmado; ORFAS item 2 e instrumento; [nome] exige simulacao; RESOLVER atras da F5-82). Vagas 3/4 livres sem obra pronta: VAGA-NUNCA-OCIOSA puxa o pre-requisito
 - 01:16 DESPACHO PARALELO-24H prontidao2: DASHBOARD-V2-ROTULO-A-MAO e APLICACAO-CONVENCAO-SEM-VIGENCIA (proximo passo = brief, dossie [nao verificado]) -> Codex leitura, logs/PARALELO-24H/prontidao2/r.md, 1a linha RESUMO (1o pedido sob CODEX-FECHA-A-VOLTA-VIVA)
+- 01:24 colhido PARALELO-24H prontidao2/w.log (01:23) -- RESUMO verde: DASHBOARD-V2-ROTULO-A-MAO PRONTA-PARA-BRIEF (BACKLOG.md:1292); APLICACAO-CONVENCAO-SEM-VIGENCIA NAO (corte temporal do item 1 em aberto, PROMPTS.md:1290)
+- 01:24 DESPACHO DASHBOARD-V2-ROTULO-A-MAO: brief -> Codex leitura (logs/DASHBOARD-V2-ROTULO-A-MAO/brief, VAGA-NUNCA-OCIOSA pelo PARALELO-24H)
+- 01:24 superado ABONO-X-SAIDA-ANTECIPADA final/r.rc (01:05) -- volta 10 REPROVADA pelo opus final e encerrada; a volta 11 so nasce do rearme do B3 pelo Ronald (DECISOES-B3-0303-0055)
+- 01:25 colhido C7-TELA-ADMIN-ENCERRA inteira11/r.rc (01:25) rc=0 -- Ran 18685 OK (skipped=42, xfail=46) na copia wt-c7-pouso10-000141 (main ba5074c67 + c10 c0b40693e + MAPA.md regerado). DESPACHO C7-TELA-ADMIN-ENCERRA final c10: opus final (laudo+APROVA-DIFF) -> opus verificador (logs/C7-TELA-ADMIN-ENCERRA/final/opus_final_c10.md); merge SO com libera B3 do Ronald + smoke de clique nas 2 cascas. travada por: final c10
