@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 20:10** · publicado em **03/12/2026 20:10** (UTC-3)
+> Ultima resposta processada: **03/12/2026 20:17** · publicado em **03/12/2026 20:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 20:17 · sessao 8c01f548c481 · RAMO2-HERANCA-VAO · construtor · origem=Code
+
+Atualizei somente as duas entradas B1 confirmadas pelo censo. `_so_a_data` ficou com `[1757]` e `recalcular_fechamento_mes` com `[802, 804, 810, 830, 901, 941, 987, 999]`. [Registro:326](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:326) · [Registro:328](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:328)
+
+A execução pelo Django falhou na importação de `django.core`. Com `unittest.TestCase` como classe-base em memória, os 36 testes do módulo passaram. O RED anterior à edição falhou na igualdade do registro. Cada mutante restaurou em memória os números antigos de uma das duas entradas, separadamente, e provocou a mesma falha. [manage.py:11](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/manage.py:11) · [Catraca:569](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:569) [nao verificado]
+
+O commit ficou pendente porque os metadados Git da worktree estão fora das pastas graváveis. [.git:1](/home/ronald/wt-codex-ramo2-heranca-vao-184823/.git:1) [nao verificado]
+
+C3-HERANCA: commit=nenhum | catraca=FALHA | arquivos=app/core/tests/test_medida_turno_do_par.py [nao verificado]
+
+## 03/12 20:12 · sessao c741466f43d6 · RAMO2-HERANCA-VAO · leitura · origem=Code
+
+1. A catraca exige igualdade exata entre `LINHAS_REGISTRADAS` e os números de linha que o censo encontra para as ocorrências A1, B1 e nomeadas. O registro deve acompanhar a alteração no mesmo commit. [app/core/tests/test_medida_turno_do_par.py:25](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:25) · [app/core/tests/test_medida_turno_do_par.py:569](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:569) [nao verificado]
+
+2. A falha é de **REGISTRO**. O commit `03a73709f` (`espelho_c1`) trocou uma linha por cinco em `apurar_por_fatia`. O retorno B1 de `_so_a_data` ficou idêntico e passou de `1753` no pai `6e8c40463` para `1757`. As oito ocorrências B1 de `recalcular_fechamento_mes` também avançaram quatro linhas. O censo isolado encontrou exatamente essas duas divergências e a catraca passou com as duas entradas corrigidas em memória. Isso explica a falha independentemente da ordem da suíte. [app/ponto/services/fechamento.py:407](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/services/fechamento.py:407) · [app/ponto/services/fechamento.py:1757](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/services/fechamento.py:1757) · [app/core/tests/test_medida_turno_do_par.py:328](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:328) · [app/core/tests/test_medida_turno_do_par.py:569](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:569)
+
+3. A cura é substituir as duas entradas existentes no registro. O bloco que deslocou as linhas implementa a regra da obra. O adaptador conserva o `t.data_turno` publicado pelo pareador, e o fechamento só conta a anomalia na fatia que cobre esse dia. Os testes exigem uma única contagem para a saída órfã em vínculos sobrepostos e atribuem a entrada de 21/11 às 03h ao turno de 20/11, na competência de novembro. O efeito colateral é o deslocamento dos endereços B1. [app/ponto/adaptador_motor.py:45](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/adaptador_motor.py:45) · [app/ponto/services/fechamento.py:410](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/services/fechamento.py:410) · [app/ponto/tests/test_ramo2_heranca_vao.py:852](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:852) · [app/ponto/tests/test_ramo2_heranca_vao.py:865](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:865) [nao verificado]
+
+Substituições exatas nas linhas [326](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:326) e [328](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:328) do registro.
+
+```python
+                       ('ponto/services/fechamento.py::_so_a_data', 'B1'): [1757],
+                       ('ponto/services/fechamento.py::recalcular_fechamento_mes', 'B1'): [802, 804, 810, 830, 901, 941, 987, 999],
+```
+
+Nova execução da suíte inteira [nao verificado]. [nao verificado]
+
+**Brief de construtor** — Atualize as duas entradas B1 em `app/core/tests/test_medida_turno_do_par.py` no commit de `espelho_c1` e rode a catraca isolada. [app/core/tests/test_medida_turno_do_par.py:569](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:569)
+
+TRIA-HERANCA: REGISTRO | arquivos: app/core/tests/test_medida_turno_do_par.py | prova: app/core/tests/test_medida_turno_do_par.py:569
+
+## 03/12 20:12 · sessao 34a0b5010cb4 · - · - · origem=Ronald (tmux)
+
+**REGISTRO.** A catraca exige igualdade entre `LINHAS_REGISTRADAS` e os números das linhas que o censo AST encontra para cada ocorrência A1/B1 e nomeada. A atualização deve entrar no mesmo commit. O teste lê fontes em `setUpClass` e compara os resultados, sem consultar banco ou histórico Git. [app/core/tests/test_medida_turno_do_par.py:25] [app/core/tests/test_medida_turno_do_par.py:509] [app/core/tests/test_medida_turno_do_par.py:568] [app/core/medida_turno_do_par.py:446] [nao verificado]
+
+`03a73709f` (`espelho_c1`) deslocou em quatro linhas a ocorrência B1 de `_so_a_data`, de `1753` no pai `6e8c40463` para `1757`, e as oito ocorrências de `recalcular_fechamento_mes`. O registro permaneceu com os números anteriores. [app/ponto/services/fechamento.py:405] [app/ponto/services/fechamento.py:1757] [app/core/tests/test_medida_turno_do_par.py:326] [app/core/tests/test_medida_turno_do_par.py:328]
+
+Substituições exatas em `LINHAS_REGISTRADAS`. [app/core/tests/test_medida_turno_do_par.py:326] [app/core/tests/test_medida_turno_do_par.py:328]
+
+```python
+                       ('ponto/services/fechamento.py::_so_a_data', 'B1'): [1757],
+                       ('ponto/services/fechamento.py::recalcular_fechamento_mes', 'B1'): [802, 804, 810, 830, 901, 941, 987, 999],
+```
+
+O censo em memória reproduziu exatamente essas duas divergências. Com as fontes do pai, o registro antigo conferiu. Com as duas substituições em memória, o próprio método da catraca passou. [app/core/tests/test_medida_turno_do_par.py:28] [app/core/tests/test_medida_turno_do_par.py:568] [nao verificado]
+
+A regra funcional usa o `t.data_turno` publicado pelo pareador para contar anomalias nos dias cobertos pelo vínculo da fatia. As testemunhas verificam a exclusão fora da competência, a contagem única em vínculos sobrepostos e a entrada aberta de madrugada atribuída ao turno da véspera. A regra explica o acréscimo no código e o consequente deslocamento das ocorrências B1. [app/ponto/adaptador_motor.py:45] [app/ponto/adaptador_motor.py:54] [app/ponto/services/fechamento.py:326] [app/ponto/services/fechamento.py:405] [app/ponto/tests/test_ramo2_heranca_vao.py:796] [app/ponto/tests/test_ramo2_heranca_vao.py:834] [app/ponto/tests/test_ramo2_heranca_vao.py:855] [nao verificado]
+
+TRIA-HERANCA: REGISTRO | arquivos: app/core/tests/test_medida_turno_do_par.py | prova: app/core/tests/test_medida_turno_do_par.py:569
 
 ## 03/12 20:10 · sessao d7da5f5693d4 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
 
@@ -1236,110 +1286,4 @@ SONDA-ADJUDICA: pronta | dias=28 | prova: app/escala/utils.py:2155, app/ponto/mo
 
 TRIAGEM: ambiente | prova: logs/SITUACAO-LEITOR-CRU/inteira_pouso_c10_p2/g.log:7945
 
-## 03/12 19:10 · sessao b676c819e55f · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
-
-| Item | Sítio | Prova |
-|---|---|---|
-| 1. Reprodução da `diff_frota22_tri` | **Não.** A dia_c11 tem **36 pares e −1.796,66 min**. Por competência, 10/2026 tem 14 pares e −2.499,00 min, 11/2026 tem 17 e +76,00 min, e 12/2026 tem 5 e +626,34 min. A referência anterior tem **34 pares e −8.167,66 min**. Os dois pares adicionais são os IDs 294 e 354, empresa 2, em 12/2026. | [comparacao.txt:18](/home/ronald/saas-hasner/logs/sombra/abono_diff22/comparacao.txt:18), [comparacao.txt:39](/home/ronald/saas-hasner/logs/sombra/abono_diff22/comparacao.txt:39), [comparacao.txt:47](/home/ronald/saas-hasner/logs/sombra/abono_diff22/comparacao.txt:47), [comparacao.txt:41](/home/ronald/saas-hasner/logs/sombra/abono_diff22/comparacao.txt:41), [comparacao.txt:43](/home/ronald/saas-hasner/logs/sombra/abono_diff22/comparacao.txt:43), [diff_frota22_tri/r.md:1](/home/ronald/saas-hasner/logs/ABONO-X-SAIDA-ANTECIPADA/diff_frota22_tri/r.md:1) |
-| 2. Conciliação diária com a FM | **Sim, 36/36 pares.** A soma diária é igual à FM em **1.806/1.806 registros numéricos de cada lado**, com a mesma aritmética do dumper. Há 23 registros com ambos os campos nulos por lado. Os **52 deltas de colab-dia** somam −1.796,66 min e fecham com `comparacao.txt` em cada par, a duas casas. O `0` na tabela indica dia ausente do mapa daquele lado. | `antes.wrapper:4–6`, `obra.wrapper:24–26`, `comparacao.txt:2–45`, [abono_diff22_dump.py:112](/home/ronald/saas-hasner/logs/sombra/abono_diff22_dump.py:112) |
-| 3. Classe b confirmada | **28 colab-dias** ganharam abono, totalizando **+3.618,34 min**. Cada data e valor consta abaixo. O mapa passou de chave ausente para valor positivo nesses dias. | `antes.wrapper:4–6`, `obra.wrapper:24–26` | [nao verificado]
-| 3. Classe a | **[nao verificado]** nos **24 colab-dias** em que o abono sumiu, totalizando **−5.415,00 min**. O dump grava abono por dia e saída antecipada na FM mensal. Para demonstrar a classe a, faltam a saída antecipada da data e o intervalo de trabalho que o abono cobria. O `APPLY` da dia_c11 registrou **zero dias relavrados** em todos os lotes. | [abono_diff22_dump.py:114](/home/ronald/saas-hasner/logs/sombra/abono_diff22_dump.py:114), `antes.wrapper:4–6`, `obra.wrapper:14–22,24–26` |
-| 3. ID 42, empresa 4, comp. 11/2026 | Em **22/10/2026**, o mapa passa de `{2026-10-22: 307}` para `{}`. A FM mostra `horas_saida_antecipada=0` e `minutos_realizados=3900` nos dois lados. O lote registra **0 candidatos e 0 relavrados**. A causa diária fica **[nao verificado]**. | `antes.wrapper:5`, `obra.wrapper:11,21,25`, `comparacao.txt:20` |
-
-Os arquivos `antes.wrapper`, `obra.wrapper` e `comparacao.txt` citados abaixo estão em `logs/sombra/abono_diff22/`, sob `/home/ronald/saas-hasner`. [dia_c11/lanca.sh:1](/home/ronald/saas-hasner/logs/ABONO-X-SAIDA-ANTECIPADA/dia_c11/lanca.sh:1) · [dia_c11/r.rc:1](/home/ronald/saas-hasner/logs/ABONO-X-SAIDA-ANTECIPADA/dia_c11/r.rc:1)
-
-| Colab | Empresa | Comp. | Dia | Antes (min) | Obra (min) | Delta (min) | Classe | Prova |
-|---:|---:|---|---|---:|---:|---:|---|---|
-| 42 | 4 | 10/2026 | 2026-10-01 | 0 | 217 | +217 | b | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:2` |
-| 42 | 4 | 10/2026 | 2026-10-08 | 240 | 0 | −240 | [nao verificado] | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:2` |
-| 42 | 4 | 10/2026 | 2026-10-09 | 0 | 210 | +210 | b | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:2` |
-| 42 | 4 | 10/2026 | 2026-10-15 | 214 | 0 | −214 | [nao verificado] | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:2` |
-| 205 | 2 | 10/2026 | 2026-09-21 | 71 | 0 | −71 | [nao verificado] | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:3` |
-| 258 | 2 | 10/2026 | 2026-09-28 | 86 | 0 | −86 | [nao verificado] | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:4` |
-| 258 | 2 | 10/2026 | 2026-10-02 | 119 | 0 | −119 | [nao verificado] | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:4` |
-| 258 | 2 | 10/2026 | 2026-10-05 | 0 | 84 | +84 | b | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:4` |
-| 258 | 2 | 10/2026 | 2026-10-16 | 0 | 60 | +60 | b | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:4` |
-| 258 | 2 | 10/2026 | 2026-10-19 | 143 | 0 | −143 | [nao verificado] | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:4` |
-| 259 | 2 | 10/2026 | 2026-09-30 | 0 | 75 | +75 | b | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:5` |
-| 259 | 2 | 10/2026 | 2026-10-14 | 88 | 0 | −88 | [nao verificado] | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:5` |
-| 259 | 2 | 10/2026 | 2026-10-15 | 96 | 0 | −96 | [nao verificado] | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:5` |
-| 266 | 2 | 10/2026 | 2026-10-20 | 242 | 0 | −242 | [nao verificado] | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:6` |
-| 274 | 2 | 10/2026 | 2026-10-04 | 0 | 80 | +80 | b | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:7` |
-| 349 | 2 | 10/2026 | 2026-10-07 | 83 | 0 | −83 | [nao verificado] | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:8` |
-| 354 | 2 | 10/2026 | 2026-10-19 | 480 | 0 | −480 | [nao verificado] | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:9` |
-| 368 | 2 | 10/2026 | 2026-09-21 | 66 | 0 | −66 | [nao verificado] | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:10` |
-| 369 | 2 | 10/2026 | 2026-09-28 | 420 | 0 | −420 | [nao verificado] | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:11` |
-| 655 | 2 | 10/2026 | 2026-09-30 | 114 | 0 | −114 | [nao verificado] | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:12` |
-| 885 | 2 | 10/2026 | 2026-09-28 | 0 | 211 | +211 | b | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:13` |
-| 892 | 2 | 10/2026 | 2026-09-28 | 314 | 0 | −314 | [nao verificado] | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:14` |
-| 905 | 2 | 10/2026 | 2026-10-16 | 660 | 0 | −660 | [nao verificado] | `antes.wrapper:4`, `obra.wrapper:24`, `comparacao.txt:15` |
-| 42 | 4 | 11/2026 | 2026-10-22 | 307 | 0 | −307 | [nao verificado] | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:20` |
-| 204 | 2 | 11/2026 | 2026-11-11 | 0 | 80 | +80 | b | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:21` |
-| 222 | 2 | 11/2026 | 2026-10-28 | 0 | 240 | +240 | b | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:22` |
-| 258 | 2 | 11/2026 | 2026-10-23 | 0 | 60 | +60 | b | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:23` |
-| 258 | 2 | 11/2026 | 2026-10-26 | 0 | 60 | +60 | b | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:23` |
-| 258 | 2 | 11/2026 | 2026-10-30 | 0 | 101 | +101 | b | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:23` |
-| 258 | 2 | 11/2026 | 2026-11-06 | 0 | 100 | +100 | b | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:23` |
-| 258 | 2 | 11/2026 | 2026-11-09 | 0 | 102 | +102 | b | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:23` |
-| 288 | 2 | 11/2026 | 2026-10-30 | 0 | 185 | +185 | b | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:24` |
-| 298 | 2 | 11/2026 | 2026-10-31 | 0 | 146 | +146 | b | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:25` |
-| 307 | 2 | 11/2026 | 2026-11-06 | 0 | 180 | +180 | b | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:26` |
-| 327 | 2 | 11/2026 | 2026-11-10 | 109 | 0 | −109 | [nao verificado] | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:27` |
-| 327 | 2 | 11/2026 | 2026-11-14 | 95 | 0 | −95 | [nao verificado] | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:27` |
-| 354 | 2 | 11/2026 | 2026-10-21 | 116 | 0 | −116 | [nao verificado] | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:28` |
-| 622 | 2 | 11/2026 | 2026-11-11 | 0 | 200 | +200 | b | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:29` |
-| 622 | 2 | 11/2026 | 2026-11-19 | 0 | 200 | +200 | b | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:29` |
-| 655 | 2 | 11/2026 | 2026-10-21 | 101 | 0 | −101 | [nao verificado] | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:30` |
-| 707 | 2 | 11/2026 | 2026-11-16 | 432 | 0 | −432 | [nao verificado] | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:31` |
-| 827 | 2 | 11/2026 | 2026-10-27 | 0 | 248 | +248 | b | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:32` |
-| 885 | 2 | 11/2026 | 2026-10-27 | 0 | 69 | +69 | b | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:33` |
-| 892 | 2 | 11/2026 | 2026-11-09 | 343 | 0 | −343 | [nao verificado] | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:34` |
-| 936 | 2 | 11/2026 | 2026-11-04 | 476 | 0 | −476 | [nao verificado] | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:35` |
-| 991 | 2 | 11/2026 | 2026-11-17 | 0 | 84 | +84 | b | `antes.wrapper:5`, `obra.wrapper:25`, `comparacao.txt:36` |
-| 294 | 2 | 12/2026 | 2026-11-21 | 0 | 40 | +40 | b | `antes.wrapper:6`, `obra.wrapper:26`, `comparacao.txt:41` |
-| 306 | 2 | 12/2026 | 2026-11-24 | 0 | 185,34 | +185,34 | b | `antes.wrapper:6`, `obra.wrapper:26`, `comparacao.txt:42` |
-| 306 | 2 | 12/2026 | 2026-11-26 | 0 | 110 | +110 | b | `antes.wrapper:6`, `obra.wrapper:26`, `comparacao.txt:42` |
-| 354 | 2 | 12/2026 | 2026-12-01 | 0 | 164 | +164 | b | `antes.wrapper:6`, `obra.wrapper:26`, `comparacao.txt:43` |
-| 371 | 2 | 12/2026 | 2026-11-27 | 0 | 37 | +37 | b | `antes.wrapper:6`, `obra.wrapper:26`, `comparacao.txt:44` |
-| 504 | 2 | 12/2026 | 2026-12-01 | 0 | 90 | +90 | b | `antes.wrapper:6`, `obra.wrapper:26`, `comparacao.txt:45` |
-
-CONCILIA: nao | pares=36 soma=-1796,66 classe_b=28 | prova: `logs/sombra/abono_diff22/comparacao.txt:18,39,47`, `antes.wrapper:4–6`, `obra.wrapper:24–26`
-
-## 03/12 18:57 · sessao 726e2917b75b · TELA-VOLTA-AO-CONTEXTO · construtor · origem=Code
-
-Apliquei as correções da c2 na cópia. O commit ficou pendente porque o brief proíbe `git commit` e os metadados do Git estão em modo somente leitura nesta sessão. [nao verificado]
-
-| Cura | Contraexemplo e RED |
-|---|---|
-| A raiz do calendário voltou a ter apenas `data-calendario-raiz`. O recorte ficou num filho que envolve a grade e o formulário de lote. | Repor o atributo na raiz quebra o teste de `outerHTML`. Remover o atributo do filho faz o teste novo perder os filtros nos dois formulários. `app/templates/colaboradores/calendario_partial.html:39`, `:67` e `app/chamados/tests/test_e3_r3_c14_sem_banco.py:95`, `:102` |
-| O serviço serializa em ISO os limites da janela já resolvida. O template recebe a query pronta. | Para corte 26, o teste cobra `2026-08-26` a `2026-09-25`. O mutante que apaga `data_fim` da query falhou nos dois formulários. `app/colaboradores/services/calendario.py:205`, `:866`, `:870` e `app/chamados/tests/test_e3_r3_c14_sem_banco.py:102` |
-| A chamada literal de três argumentos voltou. No retorno ao mesmo colaborador, o Espelho abre depois que o drawer insere e processa o painel. | A versão anterior falhou ao passar quatro argumentos. O mutante que apaga `trocarAbaColab('espelho')` falhou porque o painel carregou sem reabrir a aba. `app/templates/core/_drawer_generico.html:109` e `app/colaboradores/tests/test_volta_calendario_drawer.py:21` |
-
-O registro congelado teve uma única alteração, de `3415` para `3414`, conforme a medição final. `app/core/tests/test_medida_turno_do_par.py:346` e `app/ponto/views.py:3414`
-
-**Quem mais lê.** O drawer é incluído em `base.html`, `base_app.html`, Gestão de Atendimento e Folha. O callback de quarto argumento continua disponível para Postos e Raio-X de Chamados. O calendário é servido pela rota que atende o perfil do colaborador, a aba Espelho do drawer e o Resolver dia da Folha. `app/templates/base.html:399`, `app/templates/base_app.html:154`, `app/templates/chamados/painel_gestao.html:2`, `:633`, `app/templates/folha/index.html:2`, `app/templates/colaboradores/postos.html:65`, `app/colaboradores/views.py:2038`, `app/templates/colaboradores/detalhe.html:215`, `app/templates/core/_drawer_generico.html:160` e `app/folha/retrato_folha.py:1020`
-
-**Dos oito casos do anexo:**
-
-- **Quatro passaram localmente.** Raiz do calendário, painel em memória, guarda da competência e catraca. A rodada combinada teve **34 testes verdes**, com `SimpleTestCase` substituído por `unittest.TestCase` nas checagens estruturais. O teste novo do drawer passou à parte em Duktape. `app/chamados/tests/test_e3_r3_c14_sem_banco.py:95`, `app/colaboradores/tests/test_ui_painel_mostra_o_app.py:112`, `app/colaboradores/tests/test_ui_cal_competencia.py:147`, `app/core/tests/test_medida_turno_do_par.py:566` e `app/colaboradores/tests/test_volta_calendario_drawer.py:21`
-- **Quatro ficaram sem veredito local.** As duas renderizações ORM pararam na importação de `django.contrib`. Os dois selos do diagrama, tentados com escrita simulada em memória, pararam na dependência de `django.conf`. A regeneração de `MAPA.md` e `ARQUITETURA.mmd` ficou para a sessão, conforme o brief. `app/colaboradores/tests/test_ui_painel_mostra_o_app_orm.py:16`, `:197`, `app/core/tests/test_selo_diagrama_do_codigo.py:44`, `:85` e `app/core/portas_da_tela.py:135`
-
-## 03/12 18:52 · sessao 72b8170a637c · RAMO2-HERANCA-VAO · construtor · origem=Code
-
-Acrescentei dois testes RED em `test_ramo2_heranca_vao.py`. A correção de `espelho_c1` passou nos dois casos, então o diff contém apenas os testes. [test_ramo2_heranca_vao.py:834](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:834) [nao verificado]
-
-- **`MUT_E1_JANELA`** troca `a.dia_turno in _dias_da_fatia` por `fatia_ini <= a.dia_turno <= fatia_fim`. Com células atribuídas a A, B e A em 20, 21 e 22/11, a janela civil de A inclui 21/11, mas sua fatia julga apenas 20 e 22/11. A saída órfã de 22/11 às 07h pertence ao turno de 21/11 e deve contar uma vez. O mutante contou duas. [fechamento.py:307](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/services/fechamento.py:307) · [fechamento.py:410](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/services/fechamento.py:410) · [test_ramo2_heranca_vao.py:852](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:852)
-- **`MUT_E1_DIA_CIVIL`** troca `t.data_turno` por `_tz.localtime(e_ts).date()` na anomalia de entrada sem saída. A entrada de 21/11 às 03h pertence ao turno noturno de 20/11 e deve contar na competência 11. O mutante retirou a anomalia da 11 e a incluiu na 12. [adaptador_motor.py:53](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/adaptador_motor.py:53) · [test_ramo2_heranca_vao.py:858](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:858)
-
-Na checagem em memória, os dois testes falharam por asserção com o código anterior a `espelho_c1` e também com `MUT_E1_SEM_RECORTE`, que desativa o filtro de anomalias. Usei substitutos apenas nas interfaces de Django exigidas pelo caminho testado, pois `django.conf` está indisponível no Python local. A suíte oficial e a certificação pelo Code e pelo Opus ficam **[não verificado]**. [motor_calculo_v2.py:14](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/motor_calculo_v2.py:14) · [fechamento.py:408](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/services/fechamento.py:408) [nao verificado]
-
-O commit ficou pendente pela proibição explícita de `git commit` nas REGRAS do brief. Mensagem preparada: [nao verificado]
-
-```text
-RAMO2-HERANCA-VAO espelho_c2: cobre anomalias na virada noturna e em fatias alternadas
-
-OBRA: RAMO2-HERANCA-VAO
-LEI-AKITA: origem=app/ponto/turnos.py:312, testemunha=app/ponto/services/fechamento.py:410, RED=app/ponto/tests/test_ramo2_heranca_vao.py:834,855, quem-mais-le=fechamento e PDF, juizes novos=0, padrao=celula soberana
-```
-
-_10047 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10050 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
