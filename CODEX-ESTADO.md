@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 01:18** · publicado em **03/12/2026 01:24** (UTC-3)
+> Ultima resposta processada: **03/12/2026 01:26** · publicado em **03/12/2026 01:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 01:26 · sessao c4ba1392d63c · ORDEM-VIVA-0212-2340 · leitura · origem=Code
+
+RESUMO: achado | proximo: escrever o RED do dashboard | onde: app/templates/core/dashboard_colaborador_v2.html:78
+
+## Brief do construtor Codex — DASHBOARD-V2-ROTULO-A-MAO
+
+**Autoridade única.** `projecao_do_app(colab)` entrega `chamados_badge` com `rotulo`, `count` e `cor`. Perguntas pendentes têm prioridade e dão `Responder DP` em âmbar (`#f59e0b`). Só chamados vivos com nota do DP não lida dão `Chamados` em vermelho (`#ef4444`). Sem ambos, o badge é `None`. O padrão da obra é projeção reconstruível. `app/chamados/services/pergunta_no_app.py:95`, `app/chamados/services/pergunta_no_app.py:109`, `app/chamados/services/pergunta_no_app.py:115`, `app/docs/BACKLOG.md:1292`, `app/docs/RELATO.md:5010`
+
+**Leitores já migrados.** Os dois `/me/` leem o badge em `api.views.api_me` e `api.views_core.api_me`. A view `colaboradores.views.painel_colaborador` passa a mesma projeção ao partial, que renderiza `cor`, `rotulo` e `count` na aba Mensagens. O drawer das duas cascas usa esse painel. `app/api/views.py:315`, `app/api/views_core.py:303`, `app/colaboradores/views.py:977`, `app/colaboradores/views.py:1044`, `app/templates/colaboradores/partials/painel_colaborador.html:190`, `app/colaboradores/tests/test_ui_painel_mostra_o_app_orm.py:197`
+
+**Troca.** Em `core.views.dashboard`, no ramo do colaborador, substitua a chamada a `consulta_do_app` e o `len` por uma chamada a `projecao_do_app(colaborador)`. Passe `chamados_badge` e preserve a chave `questionarios_pendentes` com o valor projetado. Sem colaborador, use `None` e `0`, respectivamente. No cartão Solicitações, o link começa na linha 78, o selo está na 79 e o rótulo literal na 80. Renderize os três campos do badge diretamente. Com `None`, exiba apenas o nome fixo do link, `Chamados`, sem selo. Preserve `?aba=cham` quando houver questionários pendentes. `app/core/views.py:118`, `app/core/views.py:233`, `app/core/views.py:239`, `app/core/views.py:252`, `app/core/views.py:263`, `app/templates/core/dashboard_colaborador_v2.html:78`, `app/templates/core/dashboard_colaborador_v2.html:79`, `app/templates/core/dashboard_colaborador_v2.html:80`
+
+**RED e mutante.** Acrescente a regressão em `test_dashboard_badge.py` pelo GET autenticado de `core:dashboard`. Para o mesmo colaborador, com zero perguntas pendentes e um chamado vivo com nota do DP não lida, confira no HTML do cartão o mesmo resultado dos dois `/me/` e do painel: `Chamados`, selo `1`, cor `#ef4444`. Hoje o texto coincide, mas o selo vermelho falta. Como controle, acrescente uma pergunta pendente e confira que `Responder DP` em âmbar prevalece. Para provar que o rótulo vem da fonte, injete um badge com rótulo, número e cor sentinelas e exija os três no cartão. O mutante repõe a renderização antiga baseada em `questionarios_pendentes`: perde o selo no caso vermelho e ignora as sentinelas. `app/core/tests/test_dashboard_badge.py:21`, `app/templates/core/dashboard_colaborador_v2.html:79`, `app/templates/core/dashboard_colaborador_v2.html:80`, `app/colaboradores/tests/test_ui_painel_mostra_o_app_orm.py:138`, `app/colaboradores/tests/test_ui_painel_mostra_o_app_orm.py:150`, `app/colaboradores/tests/test_ui_painel_mostra_o_app_orm.py:180`, `app/colaboradores/tests/test_ui_painel_mostra_o_app_orm.py:215`, `bin/codex_pergunta.sh:811`
+
+**Quem mais lê e classificação.** A URL legada redireciona para `core:dashboard`. O teste do dashboard e a matriz E3 também leem `questionarios_pendentes` do contexto. Os dois `/me/` e o painel são os leitores de referência da projeção. O recorte de `app/core/views.py`, `app/templates/core/dashboard_colaborador_v2.html` e `app/core/tests/test_dashboard_badge.py` foi classificado como **mão dupla**, com retorno `0` de `bin/mao_unica.py`. `app/core/urls.py:17`, `app/core/tests/test_dashboard_badge.py:31`, `app/chamados/tests/test_e3_app_orm.py:28`, `app/chamados/services/pergunta_no_app.py:95`, `bin/mao_unica.py:220`, `bin/mao_unica.py:281`
+
+**Proibido.** Sem `except`, conforme o pedido. Sem tocar `models/`, `crons.py`, `.claude/`, `.git*` ou a lista fechada de `bin/`, inclusive os selos cobertos pelo JUIZ-FECHADA. Sem lógica própria de rótulo, contagem ou precedência no template. A testemunha lê a projeção. `bin/codex_pergunta.sh:258`, `bin/codex_pergunta.sh:278`, `CLAUDE.md:14`
+
+O censo original `logs/UI-PAINEL/censo_v1.r` consta como referência no backlog. A execução do RED, do mutante e a confirmação do hash ficaram [nao verificado]. `app/docs/BACKLOG.md:1292`
 
 ## 03/12 01:18 · sessao ca997c136274 · ORDEM-VIVA-0212-2340 · leitura · origem=Code
 
@@ -386,21 +406,4 @@ Os **sete selos da §3 existem e caem na lista fechada**, pelo texto desta cópi
 
 As duas checagens AST passaram em memória no pai com OS6, que ainda importa `_dia_de`. `603d04713:app/ponto/calculador/regras.py:402` · `603d04713:app/ponto/tests/test_noturno_v8_ft_no_dia_da_lavra.py:45`
 
-## 02/12 23:52 · sessao daf2254100f3 · - · - · origem=Ronald (tmux)
-
-| Rodada | # | Existe na cópia? | Obra dona | Balde | Dinheiro | Prova |
-|---|---:|---|---|---|---|---|
-| 2 | 1 | Sim | FERIADO-L097-MOTOR (`app/docs/BACKLOG.md:2232`) | bug | sim, HE100 | Recusa vigente do sistema entra no mapa e bloqueia o feriado. O corte manda pagar feriado elegível e reserva a decisão ao admin. A exceção posterior descreve a recusa **revogada por envelhecimento**. `app/ponto/motor_calculo_v2.py:1577–1582,1645–1666`, `app/docs/LEIS.md:115,118`, `app/docs/RELATO.md:175,181`. |
-| 2 | 2 | Sim | O214 (`app/docs/BACKLOG.md:1313`) | bug | sim, HE100 | A porta cria `'nao'` de origem sistema sem recalcular. O contrato da O214 exige recusa automática sem mover dinheiro. `app/ponto/portas/he.py:316–319,388–391`, `app/ponto/services/ponta_pequena.py:65–79,83–106`, `app/ponto/services/fechamento.py:1076–1089`. |
-| 2 | 6 | Sim, interrupção. Atomic por empresa removido na c11 `b6a1f1f8f`, registrado no RELATO e incorporado pelo pouso `b81fa076e`. | FERIADO-L097-FILA-OPUS-FINAL (`app/docs/BACKLOG.md:2532`) | bug | sim, pendência de HE e portão do TXT se ligado | Exceção sai da revogação, pula a foto final e interrompe o laço de empresas. `app/docs/RELATO.md:17320,16472`, `app/ponto/services/he_pendente_lavrado.py:162–165,184–212,222–233`, `app/ponto/services/fechamento.py:1952–1959,1968–1970`, `app/ponto/management/commands/lavrar_he_pendente.py:34–42`, `app/folha/porta_export.py:205–242,695–706`. |
-| 2 | 4 | Sim, redação | FERIADO-L097-MOTOR (`app/docs/BACKLOG.md:2232`) | doc | não | A L-097 já registra a emenda que paga o feriado direto, ainda generaliza a equivalência do `Não` e não explicita a recusa administrativa do feriado. `app/docs/LEIS.md:115`, `app/docs/PROMPTS.md:3251`, `app/docs/RELATO.md:181`. |
-| 2 | 5 | Sim, comentário | FERIADO-L097-MOTOR (`app/docs/BACKLOG.md:2232`) | doc | não | A explicação da invariância cita apenas `== 'autorizado'` nas vigentes. O motor também lê `'nao'` e o caso de sistema revogado. `app/ponto/models.py:1338–1353`, `app/ponto/motor_calculo_v2.py:1575–1582,1619–1621,1645–1647`. |
-
-**Fila de BO**
-
-- **BO-FERIADO-L097-MOTOR-RECUSA-SISTEMA-VIGENTE** e **BO-O214-RECUSA-MUDA-HE**. Em memória, folga elegível em feriado, 6x1, janela ativa, 20/11/2026, batidas 07:00–11:00, limite de cadastro 240. O motor sem decisão calculou 240 min de HE100. Uma indisponibilidade transitória na consulta de decisões produziu 240 min de ponta no espelho. A porta real aceitou esses 240 min, registrou `nao` vigente do sistema e chamou o recálculo zero vezes. A revogação em dry devolveu `ainda cabe no limite`. Com a consulta restabelecida, o novo cálculo deu 0 min HE100. RED #1 exige 240 min com recusa **vigente** do sistema nesse ramo. RED #2 exige identidade do valor apurado antes/depois da recusa automática, nos termos do contrato da O214. `app/ponto/tests/test_feriado_l097_c11.py:15,19–27,102–121,211–258`, `app/colaboradores/models.py:79–89`, `app/ponto/services/espelho.py:763–768`, `app/ponto/services/he_pendente_lavrado.py:58–71`, `app/ponto/portas/he.py:316–319,388–391,514–519`, `app/ponto/motor_calculo_v2.py:753–794,1561–1584,1645–1666`, `app/docs/BACKLOG.md:1313`.
-- **BO-FERIADO-L097-FILA-OPUS-FINAL-LOTE-INTERROMPIDO**. Duas empresas em memória, limite 15, recusa automática de 12 min e 40 min vivos. O273 exige reavaliar e devolver dia acima do limite ao humano. Com falha de lavra simulada só na primeira, comando, serviço, porta e função de evento reais levantaram `evento revogar_recusa_do_sistema sem lavra`, visitaram só a primeira e publicaram zero fotos. O portão real devolveu `[]` para a segunda empresa, cuja recusa ficou vigente. Ao executar o mesmo serviço para a segunda com lavra bem-sucedida, a linha foi revogada e o portão indicou o dia. RED exige preservar a atomicidade da falha local e processar a próxima empresa, voltando a barrar o TXT quando a trava estiver ligada. `app/docs/BACKLOG.md:1704,2532`, `app/ponto/portas/he.py:439–440,520–529`, `app/ponto/services/he_pendente_lavrado.py:162–165,184–212`, `app/ponto/services/fechamento.py:1952–1970`, `app/ponto/management/commands/lavrar_he_pendente.py:34–42`, `app/ponto/services/gestao_he.py:87–95`, `app/folha/porta_export.py:205–242,695–706`.
-
-Usei os corpos das funções da cópia com dependências de banco substituídas em memória, conforme o carregador por AST do selo. Os nove testes sem banco desse arquivo passaram, incluindo o teste de commit por ato. `app/ponto/tests/test_feriado_l097_c11.py:1–27,328–404`. Ancestralidade por `git log -S/-L` e incidência dos casos em produção [nao verificado].
-
-_9694 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9695 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

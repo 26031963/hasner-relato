@@ -11359,6 +11359,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**03/12 01:30:02 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:d9a239d2f2 (46 car., na trilha privada)
+
 **03/12 01:17:09 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:21e7802e62 (702 car., na trilha privada)
 
 **03/12 00:27:04 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:48768d241b (406 car., na trilha privada)
@@ -17682,3 +17684,6 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 01:24 DESPACHO DASHBOARD-V2-ROTULO-A-MAO: brief -> Codex leitura (logs/DASHBOARD-V2-ROTULO-A-MAO/brief, VAGA-NUNCA-OCIOSA pelo PARALELO-24H)
 - 01:24 superado ABONO-X-SAIDA-ANTECIPADA final/r.rc (01:05) -- volta 10 REPROVADA pelo opus final e encerrada; a volta 11 so nasce do rearme do B3 pelo Ronald (DECISOES-B3-0303-0055)
 - 01:25 colhido C7-TELA-ADMIN-ENCERRA inteira11/r.rc (01:25) rc=0 -- Ran 18685 OK (skipped=42, xfail=46) na copia wt-c7-pouso10-000141 (main ba5074c67 + c10 c0b40693e + MAPA.md regerado). DESPACHO C7-TELA-ADMIN-ENCERRA final c10: opus final (laudo+APROVA-DIFF) -> opus verificador (logs/C7-TELA-ADMIN-ENCERRA/final/opus_final_c10.md); merge SO com libera B3 do Ronald + smoke de clique nas 2 cascas. travada por: final c10
+- 01:32 colhido C7-TELA-ADMIN-ENCERRA final/r.rc (01:29) -- opus final APROVADO, APROVA-DIFF 61b3ca91757a186603eaa56f0d2c8c15726d23d4b6c27b09ac4b6483bc7d9512 (conferido pela sessao contra o diff da copia wt-c7-pouso10-000141); 5 observacoes nao bloqueantes em final/opus_final_c10.md. Merge SO com "libera B3" do Ronald + smoke de clique nas 2 cascas: PAREI ! B3-C7 espera Ronald (aviso, nao trava a fila).
+- 01:32 colhido DASHBOARD-V2-ROTULO-A-MAO brief/r.md -- RESUMO achado: dashboard deriva o rotulo a mao (core/views.py:252) em vez de projecao_do_app (pergunta_no_app.py:95); mao dupla.
+- 01:32 DESPACHO DASHBOARD-V2-ROTULO-A-MAO: c1 -> Codex construtor (pid 1419403, wt-codex-ordem-viva-0212-2340-013001, brief do censo logs/ORDEM-VIVA-0212-2340/dashboard-v2_brief.md; censo recusado 01:30 por falta do brief na pasta da obra, PAREI de censo retirado com o censo fechado 01:31)
