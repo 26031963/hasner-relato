@@ -1,7 +1,86 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 16:27** · publicado em **03/12/2026 16:30** (UTC-3)
+> Ultima resposta processada: **03/12/2026 16:38** · publicado em **03/12/2026 16:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 16:38 · sessao ec4e083f8df8 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: A=0 B=0 C=2 | exportada tocada: nao | proximo: sonda por dia
+
+O `nao` vale para o DIFF fornecido. Os dois contadores de exportadas ficaram em zero e os 21 recortes têm `entregue=false`. O estado em produção é [nao verificado]. `diff_frota/comparacao.json:5464–5658`.
+
+Comparei `587a3f6` com `7fdaec9a3`. O anexo mediu `87b4d1f2` como obra. Os dois SHAs da obra têm o mesmo motor, fechamento e exportador nos caminhos citados abaixo. No motor, a mudança funcional é a entrada da pausa pré-assinalada no cálculo de `Motor12x36` e `MotorComercial`. `diff_frota/comparacao.json:5659–5665`, `app/ponto/motor_calculo_v2.py:2028–2080,3011–3041,3488–3515`, `app/ponto/services/fechamento.py:859–861,1069–1074`, `app/folha/export.py:453–456`.
+
+### Classe 1 · HE50 nova — C
+
+`col1023`, empresa 2, 11/2026, teve **+2,33 h na 0150 e na HE50 mensal, −4,72 h trabalhadas, −4,00 h de intra indenizada e −7,05 h de saldo de banco**. Os valores são mensais. `diff_frota/comparacao.json:1228–1243,4418–4457`.
+
+O ramo novo deduz a pausa e deixa a intra indenizada em zero para o período elegível. O cálculo de HE já existente usa `trabalhado − limite`, e o limite soma ao previsto o menor valor entre o suprimido indenizado e o intervalo já retirado do previsto. Assim, o excedente bruto pode subir se esse complemento do limite cair mais que o trabalhado **no mesmo dia**. O `Motor12x36` calcula por período. O `MotorComercial` zera a HE por período e refaz a conta por dia no fechamento. A tolerância e a faixa de HE50 são aplicadas nessas contas. O fechamento soma a HE50 e o exportador a leva ao evento da 0150. `app/ponto/motor_calculo_v2.py:1980–1998,3011–3041,3093–3112,3488–3515,3578–3596,3639–3678`, `app/ponto/services/fechamento.py:1069–1074`, `app/folha/export.py:453–456`.
+
+A L-031 e o aval V2 mandam deduzir a pausa cadastrada elegível sem gerar HE pela pausa. Falta ver, **por dia**, qual motor e limite foram usados, quanto a pausa reduziu o trabalhado e o limite, e em que trecho ficaram os minutos novos de HE50 após a janela L-097 e a decisão de HE. Se a divergência nascer no complemento do limite, o ponto a julgar é `BUG-HE-INTRA-DOBRADA`. Se nascer na aceitação de uma ponta, o juiz é `JANELA-DE-HE` (L-097). O ramo que explica os **+2,33 h** e o dono pela L-099 seguem [nao verificado]. `app/docs/LEIS.md:79–80,115,122,410`, `app/docs/BACKLOG.md:2763`, `app/docs/PROMPTS.md:2901`, `app/ponto/motor_calculo_v2.py:1924–1935,1960–1998`.
+
+### Classe 2 · Resíduo de trabalhadas e banco — C
+
+São **28 pares** com queda de trabalhadas sem delta mensal de intra, **15** com quedas de magnitudes diferentes, **2** só com queda de intra e **1** só com queda de banco (`col826`, 10/2026, **−0,01 h**). Em `col504`, trabalhadas e banco caem **20 h, 16 h e 5 h**, respectivamente em 10, 11 e 12/2026. O par de `col1023` também entra no grupo de magnitudes diferentes. `diff_frota/comparacao.json:1773,2266,3474,4418–4457,4842`.
+
+O ramo novo exige um único turno fechado, duas batidas de borda, dia de trabalho e vínculo com `intervalo_indenizavel=False`. A pausa fixa é recortada à janela efetiva, que pode devolver zero minuto. A pausa livre deduz a duração cadastrada limitada ao tamanho do par. O comercial entra nesse ramo acima de **240 min**, enquanto a indenização no caminho anterior exige mais de **360 min** após a pausa batida. Isso permite cair trabalhadas com intra já zerada, cair só intra quando o recorte da pausa é zero, ou as duas caírem em magnitudes diferentes. No comercial, o banco soma por semana **trabalhado − extras pagos − jornada proporcional**, com tratamento próprio para a dobra e arredondamento ao fim da fatia. `app/ponto/motor_calculo_v2.py:2000–2080,2130–2138,3011–3041,3488–3515,3680–3712`, `app/ponto/services/fechamento.py:344–360,1225`.
+
+Esses caminhos são compatíveis com o aval V2, que manda descontar o cadastrado e preservar o cálculo da pausa batida curta. Falta provar **por dia** o ramo escolhido, a pausa cadastrada e a efetivamente deduzida, o suprimido anterior e os componentes do banco antes do arredondamento. Isso vale também para os **−41 h de `col504`** e para o banco isolado. A atribuição de cada diferença à obra, a outro juiz, ao cadastro ou à batida segue [nao verificado]. A competência 10 integra a investigação como Pauta DP, conforme o aval. `app/docs/BACKLOG.md:2763`, `app/docs/LEIS.md:79–80,122`, `app/ponto/management/commands/e6_oraculo.py:98–110,182–195`.
+
+### Sonda por dia · roteiro para execução futura
+
+O molde `logs/RAMO2-HERANCA-VAO/sombra_dono4/lanca.sh` na cópia está [nao verificado]. O roteiro usa o `diff_frota/lanca.sh` fornecido e a entrada de leitura do fechamento. `diff_frota/lanca.sh:33–65`, `app/ponto/services/fechamento.py:528–553`.
+
+1. **Recorte.** Ler `mensal.deltas`, agrupar por empresa, ID de colaborador e competência e calcular os deltas com `Decimal`. Selecionar os quatro grupos da classe 2 pelos campos trabalhadas, intra e saldo. Incluir `col1023` na 11/2026 e deduplicar o par. Rodar a **competência inteira**, com o corte da empresa e as batidas da véspera e do dia seguinte. `diff_frota/comparacao.json:1773,4418–4457`, `app/ponto/services/fechamento.py:725–738`.
+2. **Coletor.** Chamar `recalcular_fechamento_mes(..., colaborador_ids=ids, somente_leitura=True, retornar_objeto=True, lavrar_dias_pagos=False, propagar_falha=True)`. Instrumentar em memória a apuração por fatia e os ramos citados. Imprimir JSONL por `colab_id`, competência e `data_turno`, com **previsto, trabalhado, pausa deduzida, intra indenizada, HE50, HE100 e contribuição ao banco**, em minutos com a precisão do cálculo. Juntar motor, flag do vínculo, marcos, pausa declarada e recortada, limite de HE antes e depois do complemento, decisão de HE e batidas com tipo e `timezone.localtime(b.timestamp).isoformat()`. Para o banco, imprimir também os componentes por semana e fatia, preservando o agrupamento por dia que cada parcela realmente usa. A saída usa uma lista explícita de campos e o script propaga falhas sem `try/except`. `app/ponto/services/fechamento.py:325–374,528–553,859–861`, `app/ponto/motor_calculo_v2.py:2030–2079,3583–3588,3694–3712`, `app/ponto/management/commands/e6_oraculo.py:149–154`.
+3. **Lançador.** Conferir as duas árvores com `git --no-optional-locks -C "$arvore" rev-parse HEAD` e `git --no-optional-locks -C "$arvore" status --porcelain=v1 --untracked-files=all`. Usar a base `7fdaec9a3` e o SHA pedido `587a3f6`. Sob a mesma trava, `exec 8<"$raiz/logs/sombra.lock"` e `flock -x -w 7200 8`, fazer `bash bin/sombra.sh --conferir` e conferir `sha256sum .sombra_stamp` antes, entre e depois das rodadas. Para cada árvore, usar o `docker run` do anexo com `--read-only`, mounts `readonly`, `config.settings.sombra`, `POSTGRES_HOST=sombra_db` e `PGOPTIONS='-c default_transaction_read_only=on'`. O comando do coletor é `python -B /sombra/sonda_dia.py "$sha" "$stamp_sha" "$instante"`, no schema `juliani`, com o mesmo instante nas duas rodadas. Se o carimbo disponível diferir do anexo, identificar a rodada como nova medição. `diff_frota/lanca.sh:7–12,33–87`, `diff_frota/comparacao.json:5659–5665`, `bin/sombra.sh:410–429`, `app/config/settings/sombra.py:29,47–51`.
+4. **Conferência e dono.** Comparar antes × obra pela chave diária e reconciliar as somas com o fechamento em memória, incluindo os arredondamentos da fatia e do mensal. Na classe 1, localizar os minutos que entraram na HE50. Na classe 2, fechar trabalhadas e intra por dia e banco por semana e fatia. Para a divergência que sobrar após conferir o contrato, passar os insumos do dia a `InsumosDoDono.dono(data)`. A L-099 encaminha CADASTRO e BATIDA ao admin e dá à ESTRUTURA o ramo que divergiu. A reconciliação e os donos efetivos seguem [nao verificado]. `app/ponto/motor_calculo_v2.py:3663–3712`, `app/ponto/services/fechamento.py:1069–1074,1100–1105,1125,1225`, `app/ponto/management/commands/e6_oraculo.py:98–110,182–195`, `app/docs/LEIS.md:122`.
+
+## 03/12 16:36 · sessao b9b26622fddc · E4C-F5-82-FALTA · leitura · origem=Code
+
+RESUMO: 5 classes | da obra: 3 | ambiente/pre-existente: 2 | proximo: c22 construtor
+
+1. **`SeloEscritorUnicoTest` — da obra, 9 subtests.** A inclusão de `_CARTAO_NAO_INFORMADO` deslocou os nove sítios em uma linha. Como `CORPO` usa a linha na identidade de cada chamada, o censo reporta os mesmos escritores como novos. O teste passou na base `dc4b9867d3`. **Cura mínima:** atualizar as nove linhas de `CORPO` em `app/chamados/tests/e4b_c12_ast.py:18`. `app/chamados/models.py:26`, `app/chamados/models.py:212`, `app/chamados/tests/e4b_c12_ast.py:221`, `app/chamados/tests/test_e4b_c12_selo.py:32`.
+
+2. **`BaseDaIdentidadeATodoSitioTest` — da obra, mesma causa.** A asserção sobre os sítios conhecidos passou. A seguinte recebeu os nove escritores em `outros`. O teste passou na base `dc4b9867d3`. **Cura mínima:** o mesmo ajuste em `CORPO`. Com as nove linhas corrigidas em memória, o verificador encontrou 55 sítios na porta e zero escritores adicionais. `app/chamados/tests/test_e4b_c12_base_sitio_mudou.py:54`, `app/chamados/tests/test_e4b_c12_base_sitio_mudou.py:57`, `app/chamados/tests/e4b_c12_verificar.py:138`, `app/chamados/tests/e4b_c12_ast.py:18`.
+
+3. **`CatracaTurnoDoParTest` — da obra.** O `import re` deslocou a ocorrência B1 de `api_bater_ponto` da linha 719 para a 721. Foi a única divergência entre o censo e `LINHAS_REGISTRADAS` no SHA. Na base `dc4b9867d3`, o censo bateu com o registro. **Cura mínima:** trocar `[719]` por `[721]` nessa entrada de `app/core/tests/test_medida_turno_do_par.py:262`. `app/api/views.py:1`, `app/api/views.py:721`, `app/core/tests/test_medida_turno_do_par.py:565`.
+
+4. **`SmokeCliqueAusenciaEfeitoTest` — ambiente/pre-existente.** O runner devolveu `Invalid InterceptionId.` enquanto aguardava o GET após o clique. A falha ocorreu na checagem de `motivo`, antes das asserções de efeito, chips e painel. O teste e o runner são idênticos aos da base. Qual requisição perdeu o ID e por quê [nao verificado]. **Cura mínima proposta:** relançar o smoke. Se repetir, identificar a requisição no tratamento de `Fetch.requestPaused` e tolerar apenas o cancelamento confirmado de recurso secundário, preservando a checagem do GET principal. `app/core/tests/test_smoke_clique_ausencia_efeito.py:168`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:176`, `app/core/tests/smoke_feriado_chromium.js:58`.
+
+5. **`SmokeCliqueFeriadoViraTrabalhoTest` — ambiente/pre-existente.** O Node saiu com código 1 após `Chromium encerrou (0)`, antes da checagem do mutante. Nesse cenário, o runner recebe respostas HTMX sem `urlRecarga`. Por esse caminho, a promessa de interceptação fica sem `catch` e o `finally` chama `kill()` com `encerrando` falso. O teste e o runner são idênticos aos da base. O gatilho exato da saída [nao verificado]. **Cura mínima proposta:** tratar as promessas de interceptação também nesse caminho e marcar o encerramento antes do `kill()`, distinguindo a limpeza esperada de uma saída prematura. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:561`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:764`, `app/core/tests/smoke_feriado_chromium.js:41`, `app/core/tests/smoke_feriado_chromium.js:58`, `app/core/tests/smoke_feriado_chromium.js:131`.
+
+A reprodução na main `df390502d` fica **[nao verificado]** para as cinco classes.
+
+## 03/12 16:33 · sessao 4084cfc8a266 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
+
+RESUMO: causa=a [nao verificado] | A sonda encontrou um par diferente do `(5, 5)` fixado pelo DIFF22 para a empresa 2 em 10/2026 (`compara_dia.py:10–17,52–55`, `sonda.err:1`) | proximo: medir o par no `obra_saida` da sombra atual (`lanca_sombra.sh:82–88`).
+
+1. **De onde vieram as contagens?** O comentário de `CONTAGENS_DIFF22` aponta para `anexo_tri.md` e para os registros de `sombra.out:2–4,8–9,12–14,18–19`. O par registrado para empresa 2 em 10/2026 é `(5, 5)`. O identificador exato do DIFF, a base restaurada e a hora da medição estão [nao verificado]. (`compara_dia.py:10–17`)
+
+   Nesta rodada, o cartório veio de `abono_dia1_obra.py`, com a árvore em `a558b47409f02b04fca7c3d0719c6e77584ac018`, no banco `sombra`, schema `juliani`, host `sombra_db`. O lançador usa a sombra já disponível, exige carimbo do dia com status `OK` e confere se os hashes do carimbo e da lavra se mantêm entre as duas coletas. A data e a hora do `--refazer`, os dumps restaurados e o uso de `--dump-agora` nesta rodada estão [nao verificado]. Para identificar a restauração, faltam `SOMBRA_REFEITA`, `SOMBRA_DUMP` e a linha que lista os nomes dos dumps. (`lanca_sombra.sh:11–18,25–35,53–54,62–88`, `app/config/settings/sombra.py:29,47–51`, `bin/sombra.sh:236–253,302–305`)
+
+2. **Por que (a) fica como hipótese?** O relato do hash `09_10` da empresa 2 em 10/2026 e dos cinco casos fora aponta para o mesmo lote [nao verificado]. Para ligar essa mudança à falha, faltam os carimbos das duas medições e os pares `(id, dia)` do cartório histórico e do atual. A guarda confirma apenas que o tamanho dos conjuntos divergiu. Para testar **(b)**, compare o JSON bruto com os conjuntos deduplicados pelo comparador. Para testar **(c)**, compare o recorte do produtor com o do DIFF22 sobre a mesma base. As duas verificações dependem do JSON atual e do produtor ou registro histórico correspondente [nao verificado]. (`compara_dia.py:37–55`, `sonda.err:1`)
+
+3. **Como medir?** Com `obra_saida` em memória, após a conferência de `lanca_sombra.sh:84`, rode o comando abaixo. Ele imprime só empresa, competência e o par de contagens, com a mesma deduplicação da guarda. A medição na sombra atual está [nao verificado]. (`lanca_sombra.sh:82–88`, `compara_dia.py:39–45,52–55`)
+
+   ```bash
+   printf '%s\n' "$obra_saida" | python3 -B -c '
+   import json
+   import sys
+
+   linhas = [s.removeprefix("ABONO_DIA ") for s in sys.stdin if s.startswith("ABONO_DIA ")]
+   if len(linhas) != 1:
+       sys.exit("dump obra ausente ou duplicado [nao verificado]")
+   dump = json.loads(linhas[0])
+   if (dump["fase"], dump["banco"], dump["schema"]) != ("obra", "sombra", "juliani"):
+       sys.exit("origem divergente [nao verificado]")
+   for lote in dump["cartorio"]:
+       candidatos = len(set(map(tuple, lote["candidatos"])))
+       relavrados = len(set(map(tuple, lote["relavrados"])))
+       print(lote["empresa"], lote["competencia"], (candidatos, relavrados))
+   '
+   ```
 
 ## 03/12 16:27 · sessao 6162396f2dcc · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -754,83 +833,4 @@ RESUMO: ambiente | rodar o módulo isolado na pista3
      --only core.tests.test_smoke_clique_feriado_vira_trabalho
    ```
 
-## 03/12 16:02 · sessao 26a968a375f1 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-## 03/12 16:01 · sessao eb94e3efb2de · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
-
-**C8 aplicada na cópia sobre `c0b36e571`.** O juiz da tarefa preserva a porta exigível do colaborador, do chamado e do modal de validação. A Folha lê desse mesmo juiz o destino cadastral e o dono para compor o balde e o botão. O C11, a reata e a Pauta DP continuam usando a porta exigível para selecionar o dia. No C5, `nunca_bateu` deixou de atribuir uma porta automática aos dias sem dono. `app/chamados/services/tarefa_do_dia.py:774`, `app/chamados/services/tarefa_do_dia.py:888`, `app/folha/fora_da_folha.py:222`, `app/escala/services/cadastro_realidade.py:491`, `app/escala/services/cadastro_realidade.py:557`, `app/folha/portas_retencao.py:58`, `app/chamados/services/vigia_fio.py:682`.
-
-Vinculei `dia` no lambda, completei o dublê do C6 e ajustei a fixture do C13 que usa `__new__`. O construtor real já inicializa `_cels`. `app/folha/tests/test_os6_fio_unico_sem_banco.py:132`, `app/chamados/tests/test_e3_c8b_sem_banco.py:235`, `app/chamados/tests/test_e4c_f6f7_c13_caso_pela_regra.py:40`, `app/ponto/turnos.py:3071`.
-
-- **Testes locais sem banco:** rc 0, 58 executados, incluindo 2 dos 32 da triagem. A sondagem ampliada teve rc 1 em 92 testes, com 16 erros no import de `django.db.transaction`. Reproduzi esse erro na c7 em um caso. [Resultados locais](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-155051/app/r.md:11). [nao verificado]
-- **Recorte `--only --seco`:** rc 0, 32 selecionados, 0 executados. Os outros 30, incluindo Ruff, seguem **[nao verificado]**. A execução real exige pista remota ou Docker com banco de teste, operações vedadas pelo brief. A certificação do Code e do verificador segue **[nao verificado]**. [Tabela caso a caso](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-155051/app/r.md:22). `bin/suite.sh:321`, `bin/suite.sh:586`.
-- **Commit pendente.** O patch ficou na cópia porque o brief veda `git commit` e o ambiente protege os metadados do Git contra escrita. A mensagem com `OBRA:` e `LEI-AKITA` está no relatório. [Mensagem preparada](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-155051/app/r.md:73). [nao verificado]
-
-O caso OS6 e o caso do modal C6 ficaram vermelhos por asserção na c7. Na c8, cada mutante abaixo deu rc 1 por asserção em memória, sem erro de execução. Os resultados dos selos com banco seguem **[nao verificado]**. [Motivos de cada RED](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-155051/app/r.md:61).
-
-```json MUTANTES
-[
-  {
-    "id": "M1",
-    "arquivo": "app/chamados/services/tarefa_do_dia.py",
-    "ancora": "            if tarefa['rota'] is not None and tarefa.get('acao') != 'resolver_dia':\n                return tarefa\n",
-    "troca": "",
-    "teste_da_tabela": "test_carga_da_tarefa_pergunta_ao_c6_avulso_lote_e_idempotencia",
-    "prova": "app/chamados/tests/test_e3_c8b_sem_banco.py:275"
-  },
-  {
-    "id": "M2",
-    "arquivo": "app/chamados/services/tarefa_do_dia.py",
-    "ancora": "return dict(tarefa, porta_cadastral=porta_dp)",
-    "troca": "return dict(tarefa, **porta_dp)",
-    "teste_da_tabela": "test_RED_dia_da_competencia_aberta_vai_a_lista_com_dono_CADASTRO",
-    "prova": "app/escala/tests/test_f3_beco1_folga_na_lista.py:147"
-  },
-  {
-    "id": "M3",
-    "arquivo": "app/chamados/services/tarefa_do_dia.py",
-    "ancora": "    if para_retencao and tarefa.get('porta_cadastral'):\n        tarefa = dict(tarefa, **tarefa['porta_cadastral'])\n",
-    "troca": "",
-    "teste_da_tabela": "test_RED_dia_da_competencia_aberta_vai_a_lista_com_dono_CADASTRO",
-    "prova": "app/escala/tests/test_f3_beco1_folga_na_lista.py:150"
-  },
-  {
-    "id": "M4",
-    "arquivo": "app/folha/fora_da_folha.py",
-    "ancora": "porta_da_tarefa(carga.tarefa(colab, dia), para_retencao=True)",
-    "troca": "porta_da_tarefa(carga.tarefa(colab, dia))",
-    "teste_da_tabela": "test_RED_dia_da_competencia_aberta_vai_a_lista_com_dono_CADASTRO",
-    "prova": "app/escala/tests/test_f3_beco1_folga_na_lista.py:150"
-  },
-  {
-    "id": "M5",
-    "arquivo": "app/folha/portas_retencao.py",
-    "ancora": "'espelho_nunca_bateu': (True, (",
-    "troca": "'espelho_nunca_bateu': ('c5', (",
-    "teste_da_tabela": "test_MORDE_dia_C5_sem_dono_fica_no_alarme_como_e",
-    "prova": "app/escala/tests/test_classe_d_c5_por_dia.py:285"
-  }
-]
-```
-
-## 03/12 15:55 · sessao dfd922b6b22f · TURNO-ABERTO-CLASSE · sonda · origem=Code
-
-RESUMO: 0/5 canonicos | fora: 5 | exportada: nao | proximo: DINHEIRO
-
-A saída raspada fornecida classifica quatro toques como fora do escritor canônico. O quinto tem classificação `[nao verificado]` e entra na contagem de fora pela regra da v13. A competência 10/2026 aparece aberta e sem exportação nas empresas `2` e `3`. Nova execução em PROD `[nao verificado]`. [app/ponto/services/fechamento.py:1238](/home/ronald/codex_ws/01987fb8b4f3e9acc391936a64e4951666e2d113/app/ponto/services/fechamento.py:1238), [app/ponto/services/fechamento.py:1591](/home/ronald/codex_ws/01987fb8b4f3e9acc391936a64e4951666e2d113/app/ponto/services/fechamento.py:1591), [app/folha/export.py:693](/home/ronald/codex_ws/01987fb8b4f3e9acc391936a64e4951666e2d113/app/folha/export.py:693)
-
-| Empresa / colaborador / fechamento | Toque em 03/12/2026, UTC−3 | Classificação | Escritor (`arquivo:função`) e autor do toque | Trilha exibida na saída, UTC−3 |
-|---|---|---|---|---|
-| `2` / `493` / `5181` | `10:14:18.717026` | Fora | `[nao verificado]` | `LogAuditoria` `1047842`, chamado `27595`, usuário `666`, às `10:13:09.594590`. `EventoCelula` `102888` e `102889` com `processado_em` às `10:15:05.839714`. |
-| `2` / `259` / `5297` | `10:15:30.431219` | Fora | `[nao verificado]` | `LogAuditoria` `1047902`, edição da ausência `4603`, usuário `657`, às `10:15:30.426382`. Eventos `102907`–`102909` com `processado_em` às `10:16:03.336463`. |
-| `2` / `298` / `5559` | `10:15:59.529346` | Fora | `[nao verificado]` | `LogAuditoria` `1047904`, edição da ausência `4555`, usuário `657`, às `10:15:59.474637`. Eventos `102910`–`102913` com `processado_em` às `10:16:03.336463`. |
-| `2` / `843` / `5049` | `10:16:18.269894` | Fora | `[nao verificado]` | `LogAuditoria` `1047907`, disputa `6078`, usuário `666`, às `10:16:17.988543`, e `1047909`, edição da ausência `4674`, usuário `657`, às `10:16:18.187360`. Eventos `102914`–`102916` com `processado_em` às `10:17:02.504287`. |
-| `3` / `137` / `5117` | `09:36:54.872198` | `[nao verificado]` | `[nao verificado]` | `LogAuditoria` `1047433`, chamado `42837`, usuário `657`, às `09:34:18.063239`. `HistoricoVinculo` `2978`, usuário `657`, às `09:36:56.694011`. |
-
-Os quatro primeiros registros estão com `derivado_em` nulo. O `5117` conserva `derivado_em` de `25/11/2026` às `21:04:28.455000` UTC−3. O escritor canônico `recalcular_fechamento_mes` grava um `derivado_em` novo nos dois ramos de escrita. [app/ponto/models.py:456](/home/ronald/codex_ws/01987fb8b4f3e9acc391936a64e4951666e2d113/app/ponto/models.py:456), [app/ponto/services/fechamento.py:528](/home/ronald/codex_ws/01987fb8b4f3e9acc391936a64e4951666e2d113/app/ponto/services/fechamento.py:528), [app/ponto/services/fechamento.py:1244](/home/ronald/codex_ws/01987fb8b4f3e9acc391936a64e4951666e2d113/app/ponto/services/fechamento.py:1244), [app/ponto/services/fechamento.py:1290](/home/ronald/codex_ws/01987fb8b4f3e9acc391936a64e4951666e2d113/app/ponto/services/fechamento.py:1290)
-
-Os registros exibidos na tabela identificam atos nos respectivos objetos. O vínculo desses atos com a escrita de cada mensal, o agendamento e a execução de `on_commit` para cada toque, e a execução efetiva dos crons previstos ficam `[nao verificado]`. [app/core/models.py:295](/home/ronald/codex_ws/01987fb8b4f3e9acc391936a64e4951666e2d113/app/core/models.py:295), [app/chamados/reconciliador.py:1547](/home/ronald/codex_ws/01987fb8b4f3e9acc391936a64e4951666e2d113/app/chamados/reconciliador.py:1547), [app/colaboradores/models.py:570](/home/ronald/codex_ws/01987fb8b4f3e9acc391936a64e4951666e2d113/app/colaboradores/models.py:570), [app/ponto/services/fechamento.py:1984](/home/ronald/codex_ws/01987fb8b4f3e9acc391936a64e4951666e2d113/app/ponto/services/fechamento.py:1984), [app/config/crons.py:1905](/home/ronald/codex_ws/01987fb8b4f3e9acc391936a64e4951666e2d113/app/config/crons.py:1905), [bin/cron_run.sh:13](/home/ronald/codex_ws/01987fb8b4f3e9acc391936a64e4951666e2d113/bin/cron_run.sh:13)
-
-_9978 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9981 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
