@@ -1,7 +1,94 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 12:15** · publicado em **03/12/2026 12:16** (UTC-3)
+> Ultima resposta processada: **03/12/2026 12:22** · publicado em **03/12/2026 12:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 12:22 · sessao 7fef3cce1408 · SITUACAO-LEITOR-CRU · construtor · origem=Code
+
+**RESUMO — C7 ajustada nos dois testes. Ambos passaram na cópia e falharam com seus mutantes em memória.** `app/chamados/tests/test_e3_r3_c17_sem_banco.py:193` · `app/chamados/tests/test_selo_f3_celula_soberana.py:86`
+
+| Item | Sítio | RED na c6 | Mutante | rc c6 / c7 / mutante |
+|---|---|---|---|---|
+| 1 | `test_07_dataset_exige_instante_e_transporta_identico_ao_D4_e_calendario` · `app/chamados/tests/test_e3_r3_c17_sem_banco.py:193` | `NameError` por falta do juiz no namespace. Injetar só o juiz expôs o `TypeError` do dublê que recusava a condição posicional. `6c5cf99ec:app/chamados/tests/test_e3_r3_c17_sem_banco.py:39` e `:216` | Trocar `Colaborador.objects.filter(~esta_desligado(filtro=True))` por `Colaborador.objects.all()` fez o próprio `test_07` falhar na nova asserção da condição negada. `app/relatorios/furos.py:123` · `app/chamados/tests/test_e3_r3_c17_sem_banco.py:227` | **1 / 0 / 1** |
+| 2 | `test_so_o_DESLIGADO_sai_do_fio_mudo` · `app/chamados/tests/test_selo_f3_celula_soberana.py:86` | `AssertionError` porque o selo procurava a comparação antiga. `6c5cf99ec:app/chamados/tests/test_selo_f3_celula_soberana.py:93` | Restaurar `if getattr(_colab, 'situacao', '') != 'ativo':` no F1p fez o selo falhar pela ausência de `if esta_desligado(_colab):`. `app/chamados/management/commands/auditar_invariantes_chamados.py:1689` · `app/chamados/tests/test_selo_f3_celula_soberana.py:93` | **1 / 0 / 1** |
+
+Os nove testes do módulo C17 passaram. Além do ajuste do anexo, acrescentei ao `test_07` a verificação da chamada ao juiz e da condição passada ao filtro. O selo F1 usou a fonte real do auditor com dublês locais do Django. Inteira oficial [nao verificado]. `app/chamados/tests/test_e3_r3_c17_sem_banco.py:96` e `:227` · `app/chamados/tests/test_selo_f3_celula_soberana.py:29` e `:82` · `bin/suite.sh:564`
+
+```text
+SITUACAO-LEITOR-CRU c7: alinhar os testes de dataset_furos e F1p a esta_desligado [nao verificado]
+
+OBRA: SITUACAO-LEITOR-CRU
+LEI-AKITA: origem=app/chamados/tests/test_e3_r3_c17_sem_banco.py:193 + app/chamados/tests/test_selo_f3_celula_soberana.py:86, testemunha=esta_desligado, RED=app/chamados/tests/test_e3_r3_c17_sem_banco.py:193 + app/chamados/tests/test_selo_f3_celula_soberana.py:86, quem-mais-le=app/relatorios/services.py:111 + app/inteligencia/calculadores.py:39 + app/colaboradores/services/vinculo.py:92, juizes novos=0, padrao=juiz unico
+```
+
+## 03/12 12:20 · sessao 9878f19e8c47 · SITUACAO-LEITOR-CRU · leitura · origem=Code
+
+**RESUMO — A=2, B=0, C=0, D=0. Volta nova com os dois ajustes de teste abaixo. Rodar a inteira antes do Opus.** `app/chamados/tests/test_e3_r3_c17_sem_banco.py:216` · `app/chamados/tests/test_selo_f3_celula_soberana.py:93`
+
+| Falha | Classe | Evidência arquivo:linha |
+|---|---|---|
+| `test_07_dataset_exige_instante_e_transporta_identico_ao_D4_e_calendario` | **A** | `NameError: name 'esta_desligado' is not defined` na chamada da linha 216, antes da asserção da linha 217. Na base `dc4b9867d`, o filtro recebia `situacao__in` por palavra-chave. A c6 passou `~esta_desligado(filtro=True)` como argumento posicional. O helper AST compila só a função, então o import do módulo fica fora e o teste injeta apenas `datetime`. Ao injetar o juiz em memória, apareceu o segundo erro: `Consulta.filter` aceita apenas palavras-chave. `dc4b9867d:app/relatorios/furos.py:121` · `app/relatorios/furos.py:14,123` · `app/chamados/tests/e4_apoio.py:8–16` · `app/chamados/tests/test_e3_r3_c17_sem_banco.py:39,198,216–217` |
+| `test_so_o_DESLIGADO_sai_do_fio_mudo` | **A** | `AssertionError: "getattr(_colab, 'situacao', '') != 'ativo'" not found in …` na asserção da linha 93. A base continha esse literal. A c6 trocou a guarda por `if esta_desligado(_colab):`, e o juiz identifica apenas a situação `desligado`. O selo faz duas verificações diretas no bloco, sem entradas de allowlist. A cura é exigir a nova guarda na asserção positiva. `dc4b9867d:app/chamados/management/commands/auditar_invariantes_chamados.py:1688` · `app/chamados/management/commands/auditar_invariantes_chamados.py:1688–1691` · `app/colaboradores/services/desligamento.py:34–39` · `app/chamados/tests/test_selo_f3_celula_soberana.py:82–96` |
+
+**Diff mínimo proposto**
+
+```diff
+--- a/app/chamados/tests/test_e3_r3_c17_sem_banco.py
++++ b/app/chamados/tests/test_e3_r3_c17_sem_banco.py
+@@ -12,3 +12,3 @@
+ import unittest
+-from unittest.mock import Mock, patch
++from unittest.mock import MagicMock, Mock, patch
+ 
+@@ -38,3 +38,3 @@
+ 
+-    def filter(self, **kw):
++    def filter(self, *_condicoes, **kw):
+         if 'empresa_id__in' in kw:
+@@ -197,3 +197,3 @@
+         self.assertTrue(_sem_default(no, 'agora'))
+-        f = funcao(FU, 'dataset_furos', dict(datetime=dt))
++        f = funcao(FU, 'dataset_furos', dict(datetime=dt, esta_desligado=MagicMock()))
+         colab = N(pk=7, telefone='', telefone2='')
+--- a/app/chamados/tests/test_selo_f3_celula_soberana.py
++++ b/app/chamados/tests/test_selo_f3_celula_soberana.py
+@@ -92,3 +92,3 @@
+         bloco = self._fonte_do_f1()
+-        self.assertIn("getattr(_colab, 'situacao', '') != 'ativo'", bloco)
++        self.assertIn("if esta_desligado(_colab):", bloco)
+         self.assertNotIn('_exportada(', bloco,
+```
+
+Na checagem isolada em memória, os dois casos passaram com a base, reproduziram as falhas na c6 e passaram com o diff proposto. `app/chamados/tests/test_e3_r3_c17_sem_banco.py:193–223` · `app/chamados/tests/test_selo_f3_celula_soberana.py:72–96`. Resultado da próxima inteira [nao verificado].
+
+## 03/12 12:19 · sessao 18cfe8425422 · FIO-DUP · leitura · origem=Code
+
+**RESUMO — A=1, B=0, C=0, D=0. Volta nova: retirar a entrada obsoleta e rodar a inteira antes do Opus.** `app/core/tests/testes_sem_relogio.txt:90`, `app/core/tests/test_selo_teste_sem_relogio.py:72–74`
+
+| Falha | Classe | Evidência arquivo:linha |
+|---|---|---|
+| `TesteSemRelogioTest.test_a_lista_so_encolhe` | **A — causada pelo diff da obra** | A asserção em `app/core/tests/test_selo_teste_sem_relogio.py:74` falhou com `curado (ou sumiu): tire de core/tests/testes_sem_relogio.txt:` seguido de `chamados/tests/test_fio_disputa_resolvido.py`. A entrada ficou em `app/core/tests/testes_sem_relogio.txt:90`. |
+
+Na base da obra na `main` (`c4b20682b`), o selo detectava três chamadas `timezone.now()` em `c4b20682b:app/chamados/tests/test_fio_disputa_resolvido.py:70,85,103`. O diff de `f7d1610ca` adicionou o import e o decorador `freeze_time` em `app/chamados/tests/test_fio_disputa_resolvido.py:4,132`. Ao encontrar esse marcador, o varredor retorna zero para o arquivo inteiro. A obra deixou de retirar a entrada que já existia na base, então ela passou a sobrar em `lista() - soltos()`. `app/core/tests/test_selo_teste_sem_relogio.py:28–35,58–74`, `c4b20682b:app/core/tests/testes_sem_relogio.txt:90`
+
+**Diff mínimo proposto, sem `except`** (`app/core/tests/testes_sem_relogio.txt:90`)
+
+```diff
+diff --git a/app/core/tests/testes_sem_relogio.txt b/app/core/tests/testes_sem_relogio.txt
+--- a/app/core/tests/testes_sem_relogio.txt
++++ b/app/core/tests/testes_sem_relogio.txt
+@@ -87,7 +87,6 @@
+ chamados/tests/test_fila_por_causa.py
+ chamados/tests/test_fio_aberto_servidor.py
+ chamados/tests/test_fio_ancora.py
+-chamados/tests/test_fio_disputa_resolvido.py
+ chamados/tests/test_fio_intervalo.py
+ chamados/tests/test_form_catalogo.py
+ chamados/tests/test_geofence_validar_e_recusar.py
+```
+
+Com a remoção simulada em memória, os três testes do selo passaram. `app/core/tests/test_selo_teste_sem_relogio.py:66–84`  
+Resultado da inteira após a correção: [nao verificado].
 
 ## 03/12 12:15 · sessao 65eb22df22b4 · PISTA3-CHROMIUM-SAI · leitura · origem=Code
 
@@ -810,380 +897,4 @@ Duas listas ficam no contexto de renderização, fora do total de saídas visív
 | Praça e cidade no posto | `Posto.praca` é FK obrigatória, `Posto.municipio` é FK opcional e `Posto.cidade` é texto opcional. As relações reversas de empresa, praça e município se chamam `postos`. `app/colaboradores/models.py:221`, `app/colaboradores/models.py:230–231`, `app/colaboradores/models.py:237` |
 | Cadastro de praça | Existe. `Praca` tem nome, cidade e UF. Há lista com `ver_cadastro`, criação e edição com `editar_cadastro`, além de registro no Django admin. `app/colaboradores/models.py:177–180`, `app/colaboradores/urls.py:32–34`, `app/colaboradores/views.py:574–611`, `app/colaboradores/admin.py:22–29` |
 
-## 03/12 11:16 · sessao 972b8fe4d467 · - · - · origem=Ronald (tmux)
-
-`get_postos_visiveis(user)` fica em `app/colaboradores/mixins.py:200`. `get_perfil` resolve superuser como `admin_ti`, depois competência de Setor, perfil cadastral e fallback de staff ou colaborador (`app/colaboradores/mixins.py:154–179`). O juiz retorna todos os ativos para os perfis globais (`:209–212`), ativos das empresas dos Setores ativos da supervisão (`:213–220`), ativos dos vínculos ativos de `supervisor_posto` (`:221–228`) ou apenas o posto cadastral, mesmo inativo, com fallback vazio (`:229–235`). Aplicação direta no dashboard em `app/core/views.py:354` e indireta em `app/colaboradores/mixins.py:259`.
-
-`PostoSupervisor` fica em `app/colaboradores/models.py:646–664`, com par único supervisor/posto e flag `ativo`. Os leitores ORM localizados são `app/colaboradores/mixins.py:223` e `app/escala/services/furos_diarios.py:143`, este último no ranking por supervisor. `app/core/portas.py:83` registra a entidade no inventário.
-
-`Posto` tem FK obrigatória `praca` em `app/colaboradores/models.py:230`, FK opcional `municipio` em `:231` e texto opcional `cidade` em `:237`. `Praca` tem nome, cidade e UF em `:177–180`. O cadastro existe nas rotas `app/colaboradores/urls.py:32–34`, com leitura controlada por `ver_cadastro` e criação/edição por `editar_cadastro` em `app/colaboradores/views.py:574–611`, e no admin em `app/colaboradores/admin.py:22–29`.
-
-As listas e contadores indiretos localizados, sem juiz, incluem Empresas e Praças (`app/templates/colaboradores/empresas.html:40`, `app/templates/colaboradores/pracas.html:31`), benefícios (`app/colaboradores/views.py:1816`), inconsistências por posto (`app/colaboradores/views.py:3099`, `app/ponto/worklist.py:49`), painel lateral de um posto (`app/colaboradores/views.py:626`, `app/templates/colaboradores/partials/painel_posto.html:46`), retrato da folha (`app/folha/views_retrato.py:301`), entrega de holerites (`app/holerite/views.py:463`), gestão HE (`app/ponto/services/gestao_he.py:293`, `app/ponto/views.py:986`), builder PDF/CSV agrupado (`app/relatorios/views.py:1427`, `:1486`, `:1551`, `:1562`) e autocomplete Django de aparelho (`app/colaboradores/admin.py:92`).
-
-A mensageria entrega ao copiloto a saúde por posto (`app/api/views_mensageria.py:611`, `mensageria/nucleo/ferramentas.py:380`), pendências sem GPS (`app/api/views_mensageria.py:1302`, `mensageria/nucleo/ferramentas.py:1373`), semana por posto (`app/escala/services/semana_do_posto.py:229`, `mensageria/nucleo/ferramentas.py:422`) e revisão de geofence (`app/colaboradores/services/geofence_raios.py:41`, `app/api/views_mensageria.py:2231`, `mensageria/nucleo/ferramentas.py:411`). O login e a permissão de copiloto são conferidos em `app/core/views_ia.py:857–866` e `app/core/ia_acoes.py:63–69`.
-
-Entre os internos, `preenchimento_espelho` gera snapshot por posto (`app/inteligencia/calculadores.py:38`, `:77`, `:100`, `app/config/crons.py:400`). A sugestão de feriado por posto é lida no comando (`app/colaboradores/services/feriado_do_posto.py:95`, `app/colaboradores/management/commands/marcar_feriado_do_posto.py:50`). A API de sinais abastece o coletor (`app/api/views_mensageria.py:439`, `mensageria/nucleo/management/commands/coletar_sinais.py:3`). O comando de worklist reaproveita o agrupador do painel (`app/ponto/management/commands/worklist_dp.py:12`), e a vigia de escala reaproveita o diagnóstico de geofence da revisão (`app/ponto/management/commands/vigiar_familia_escala.py:33`). O meio período agrupa por posto em `app/escala/services/meio_periodo.py:152`, `:188`, com API de serviço em `app/api/views_mensageria.py:1374`, e chamador humano [nao verificado].
-
-`git grep --no-index -n -w -e Posto -e posto_set -e get_postos_visiveis -e PostoSupervisor -- '*.py' '*.html' ':!**/tests/**' ':!**/migrations/**' ':!**/test*.py' | wc -l` retornou 319 linhas de busca, entre elas 55 com `Posto.objects` [nao verificado no histórico Git].
-
-## 03/12 11:15 · sessao fe1c41890211 · - · - · origem=Ronald (tmux)
-
-Fora de `app/core`, identifiquei 28 sítios com saída para usuário e 12 usos internos sob a regra de uma linha por função que monta a lista ou KPI. Esse recorte inclui o Copiloto, o admin Django e seletores derivados de relações. O censo literal retornou 55 linhas com `Posto.objects` e o ampliado retornou 630 linhas candidatas, conforme os comandos enviados.
-
-- Os contadores reversos de postos aparecem em `app/templates/colaboradores/empresas.html:40` e `app/templates/colaboradores/pracas.html:31`.
-- O seletor de postos de Vínculos está no painel lateral, em `app/colaboradores/views.py:275` e `app/templates/colaboradores/partials/painel_vinculo.html:120`. A consulta de `app/colaboradores/views.py:56` só entrega o queryset ao contexto da tela principal, cujas linhas exibem o posto atual do colaborador. `app/colaboradores/views.py:121`, `app/templates/colaboradores/partials/vinculos_tabela.html:1`, `app/templates/colaboradores/partials/vinculo_row.html:16`.
-- O seletor de disputa usa postos ativos da empresa do colaborador e fica gravado nas opções da pergunta, servidas no fio e na API do colaborador. `app/chamados/services/disputa_emissao.py:343`, `app/chamados/services/disputa_emissao.py:448`, `app/templates/chamados/partials/_card_atendimento.html:153`, `app/api/views.py:2538`, `app/api/views.py:2578`.
-- `PostoSupervisor` tem dois leitores ORM de produção encontrados, em `app/colaboradores/mixins.py:223` e `app/escala/services/furos_diarios.py:143`. O cadastro de praça tem modelo, rotas operacionais de lista/criação/edição e registro no Django admin. `app/colaboradores/models.py:177`, `app/colaboradores/urls.py:32`, `app/colaboradores/admin.py:22`.
-
-## 03/12 11:14 · sessao 63a283568438 · INVENTARIO-PELA-REGRA · leitura · origem=Code
-
-RESUMO — Sonda para `bin/sonda_leitura.sh`, com janela fixa de 21/10 a 20/11/2026. Ela lê o mensal da 0243, as células e a lavratura diária para a 0200 e as datas aprovadas da 8792. Contagens de produção e interseção com o CSV do DP [nao verificado]. [bin/sonda_leitura.sh:235–241; app/folha/export.py:388–397,437–462,844–848]
-
-| Saída | Fonte na cópia |
-|---|---|
-| **S2 · total e unidade da 0243** | O export lê `FechamentoMensal.horas_intra_indenizada`. O mensal soma os períodos normais e de folga trabalhada. A sonda exige o mapeamento ativo para `0243` e inclui todos os fechamentos gravados com valor emitível pelo leitor do evento. [app/folha/export.py:434–462,836–843,1102–1109; app/ponto/services/fechamento.py:1125; app/ponto/motor_calculo_v2.py:363–370] |
-| **S2 · dia, pausa, mínimo, cadastro e O49** | A indenização vem de `DiaPago`. Pausa e mínimos vêm da leitura em memória do espelho, pelos segmentos efetivos do motor e pelo juiz de turnos no partido. `intervalo_modo` é o campo que o cadastro usa para declarar pausa por duração. `pre_assinalada_no_juiz` indica que o juiz respondeu com a pausa cadastrada. A flag `intervalo_indenizavel` é lida separadamente para cruzar com a indenização gravada. Os quadrantes incluem todos os dias lavrados dos colabs de S2, inclusive os dias com zero. O vínculo ausente entra com `null`. [app/ponto/services/dia_pago.py:197–210,238–240,583–596,934–959; app/ponto/services/espelho.py:1205–1212,1239–1240; app/ponto/motor_calculo_v2.py:899–909,2005–2042,2092–2112,2964–2984,3165–3208,3433–3452; app/ponto/turnos.py:502–546; app/escala/models.py:103–110,243–250; app/ponto/juiz_batida.py:294–340; app/docs/BACKLOG.md:1488] |
-| **S3 · célula, feriado e sindicato** | Trabalho e origem vêm da célula. Os marcos vêm do DNA, assim como o ciclo quando presente. O vínculo do dia resolve o ciclo quando o DNA não o traz. O feriado vem do calendário que alimenta o motor. A cláusula é consultada na data inicial da fatia da régua aplicada e o carimbo gravado sai junto. A cláusula histórica em si [nao verificado]. [app/escala/models.py:1682–1712; app/escala/alimentacao.py:228–286,334–358; app/ponto/management/commands/gerar_celulas.py:104–112; app/core/feriados.py:135–167; app/core/models.py:56–58; app/core/regua_cct.py:231–275,328–380,428–479; app/ponto/services/fechamento.py:332–339; app/ponto/models.py:376–383] |
-| **S3 · horas e 22,0 h** | Os campos de hora vêm de `DiaPago`. HE100 de feriado já integra HE100. A sonda conta pares de células com 22,0 h trabalhadas, marca o subconjunto sem HE ou folga e também conta pares com 22,0 h de HE100 mais folga. HE100 zero nas células exige lavratura em todas as células selecionadas. O mensal tem contador próprio. [app/ponto/models.py:328–336; app/ponto/services/dia_pago.py:197–208,249–274,934–949; app/folha/export.py:437–460; app/ponto/services/fechamento.py:1073–1098] |
-| **S4 · datas, tipo, situação e afastamento** | `datas_falta_janela` é o leitor da 8792 para a janela explícita. A sonda preserva ocorrências repetidas e conta também os dias distintos. Situação vem do cadastro e do leitor da tela na data de corte. Afastamento no período vem das ausências aprovadas do tipo que o juiz de afastamento reconhece. [app/folha/export.py:63–92,146–185,215–220,844–848; app/ponto/catalogo/ausencias.py:331–333; app/colaboradores/models.py:323–325; app/colaboradores/services/situacao_exibida.py:37–63; app/ponto/turnos.py:2785–2813; app/folha/export.py:54–60] |
-
-Para a leitura em memória, a sonda passa **20/11/2026** onde o leitor legado de intervalo usaria a data corrente. Os valores de pausa, mínimo e régua dessa leitura descrevem os insumos disponíveis na execução. A coincidência com os insumos da lavratura original [nao verificado]. Conferi a sintaxe, as restrições estáticas e casos sintéticos de S2, S3 e S4 em memória. Execução pelo envelope contra o banco [nao verificado]. [app/ponto/juiz_batida.py:106–131,277–278,311–321; app/ponto/services/espelho.py:1014–1032,1205–1212; app/ponto/models.py:376–383]
-
-```python
-import json
-from collections import Counter, defaultdict
-from datetime import date
-from itertools import combinations, product
-from unittest.mock import patch
-
-from colaboradores.models import Colaborador
-from colaboradores.services.situacao_exibida import palavra
-from core.regua_cct import fonte_da_regua, impressao_da_regua, regua_para
-from escala.alimentacao import celulas_do_periodo, vinculos_dos_dias
-from escala.models import CelulaDia, TipoEscala
-from folha.export import (
-    _feriado_no_mensal, _rubricas_map, ausencias_na_janela, datas_falta_janela,
-    datas_no_periodo, eventos_do_fechamento_da_competencia, sai_pela_rescisao,
-)
-from ponto import juiz_batida
-from ponto.catalogo.ausencias import descontam_vigentes
-from ponto.models import Ausencia, DiaPago, FechamentoMensal
-from ponto.motor_calculo_v2 import MotorTurnoPartido
-from ponto.services.dia_pago import _dia_de, rubricas_do_dia, soma_da_competencia
-from ponto.services.espelho import autoridade_do_periodo
-from ponto.turnos import TIPOS_AFASTADO, intervalos_do_turno, turnos_do_colab
-
-ANO, MES = 2026, 11
-INI, FIM = date(2026, 10, 21), date(2026, 11, 20)
-DATAS_S3 = tuple(date(ANO, MES, dia) for dia in (2, 15, 20))
-CICLO = TipoEscala.CICLO_12x36
-INTERVALO_CADASTRADO = juiz_batida.intervalo_cadastrado
-
-
-def intervalo_com_data_fixa(tipo_escala, dia=None):
-    # app/ponto/juiz_batida.py:126-131,277-278
-    return INTERVALO_CADASTRADO(tipo_escala, dia=FIM if dia is None else dia)
-
-
-def emitir(secao, **campos):
-    print(json.dumps({"secao": secao, **campos}, ensure_ascii=False, default=str))
-
-
-def mensais_s2(mensais):
-    config = {}
-    for cid, mensal in mensais.items():
-        if not mensal.horas_intra_indenizada:
-            continue
-        empresa = mensal.colaborador.empresa
-        if mensal.colaborador.empresa_id not in config:
-            config[mensal.colaborador.empresa_id] = (
-                _rubricas_map(empresa).get("intrajornada_diurna"),
-                _feriado_no_mensal(MES, ANO, mensal.colaborador.empresa_id),
-            )
-        rubrica, feriado_no_mensal = config[mensal.colaborador.empresa_id]
-        if rubrica and rubrica.codigo_fopag.zfill(4) == "0243":
-            eventos = dict(eventos_do_fechamento_da_competencia(
-                mensal, feriado_no_mensal=feriado_no_mensal,
-            ))
-            valor = eventos.get("intrajornada_diurna")
-            if valor:
-                yield cid, (valor, rubrica.tipo)
-
-
-def ciclo_do_dia(celula, tipo_escala):
-    congelado = (celula.dna or {}).get("tipo_ciclo") if celula else None
-    return congelado if congelado is not None else (
-        tipo_escala.tipo_ciclo if tipo_escala else None
-    )
-
-
-def medidas_intra(colab, autoridade, datas):
-    resultado = autoridade.resultado
-    por_dia = defaultdict(list)
-    for periodo in (*resultado.periodos, *resultado.periodos_ft):
-        dia = _dia_de(periodo, resultado.dia_da_jornada)
-        if dia in datas and periodo.efetivo_saida is not None:
-            contexto = (autoridade.contexto_por_periodo_ft.get(id(periodo))
-                        or autoridade.contexto_por_dia.get(dia))
-            if contexto is not None:
-                por_dia[dia].append((periodo, contexto[0]))
-
-    turnos_por_dia = defaultdict(list)
-    if any(isinstance(m, MotorTurnoPartido) for pares in por_dia.values() for _, m in pares):
-        for turno in turnos_do_colab(colab, INI, FIM):
-            turnos_por_dia[turno.data_turno].append(turno)
-
-    medidas = {}
-    for dia, pares in por_dia.items():
-        pares.sort(key=lambda item: item[0].entrada)
-        partido = any(isinstance(m, MotorTurnoPartido) for _, m in pares)
-        if partido:
-            pausas = [par for t in turnos_por_dia[dia] for par in intervalos_do_turno(t)]
-            pausa = pares[0][1]._intra_real(pausas) if turnos_por_dia[dia] else None
-        else:
-            pausa = sum(m._intra_real(p.intervalos_do_motor) for p, m in pares)
-
-        normais = [(p, m) for p, m in pares if not p.folga_trabalhada]
-        anteriores = {id(p): anterior for (anterior, _), (p, _) in zip(normais, normais[1:])}
-        minimos = set()
-        for p, motor in pares:
-            if not p.minutos_intrajornada_indenizada:
-                continue
-            if isinstance(motor, MotorTurnoPartido):
-                anterior = anteriores.get(id(p))
-                if anterior is not None:
-                    bruto = sum(q.minutos_trabalhados for q, m in normais if m is motor)
-                    minimos.add(motor._intra_minima(anterior.saida, bruto))
-            else:
-                bruto = (p.efetivo_saida - p.efetivo_entrada).total_seconds() / 60
-                minimos.add(motor._intra_minima(p.efetivo_entrada, bruto))
-        medidas[dia] = (pausa, sorted(minimos) or None)
-    return medidas
-
-
-def sondar_s2(colab, valor_unidade, linhas, vinculos, celulas, autoridade, contagens):
-    valor, unidade = valor_unidade
-    faixa = {1.0: "1,0", 2.0: "2,0"}.get(valor, "outro")
-    totais, combinacoes, quadrantes = contagens
-    totais[faixa] += 1
-    intra = {d: rubricas_do_dia(linha)["intra"] for d, linha in linhas.items()}
-    medidas = medidas_intra(colab, autoridade, {d for d, h in intra.items() if h})
-    soma = soma_da_competencia(colab, MES, ANO)
-    dias = []
-    for dia, horas in sorted(intra.items()):
-        par = (colab.pk, dia)
-        ec = vinculos[par]
-        tipo = ec.tipo_escala if ec else None
-        flag = tipo.intervalo_indenizavel if tipo else None
-        quadrantes[bool(horas), flag] += 1
-        linha = dict(data=dia, intra_indenizada_min=horas * 60, intervalo_indenizavel=flag)
-        if horas:
-            celula = celulas.get(par)
-            intervalo = juiz_batida.periodos_do_dia(celula, tipo)["intervalo"] if celula and tipo else None
-            pre = None if intervalo is None else (
-                intervalo["minutos"] > 0
-                and intervalo["fonte"] in ("janela declarada", "duracao declarada")
-            )
-            pausa, minimos = medidas.get(dia, (None, None))
-            combinacoes[None if pausa is None else pausa == 0, flag, pre] += 1
-            linha |= dict(
-                tipo_ciclo=ciclo_do_dia(celula, tipo),
-                intervalo_modo=tipo.intervalo_modo if tipo else None,
-                pausa_reconhecida_min=pausa,
-                minimos_exigidos_min=minimos,
-                pre_assinalada_no_juiz=pre,
-                fonte_intervalo_juiz=intervalo["fonte"] if intervalo else None,
-            )
-        dias.append(linha)
-    emitir("S2", colab_id=colab.pk, total_h=valor, faixa_h=faixa, unidade_rubrica=unidade,
-           soma_lavratura_comp_h=soma["horas_intra_indenizada"] if soma else None, dias=dias)
-
-
-def clausula_aplicada(colab, dia, autoridade):
-    contexto = autoridade.contexto_por_dia.get(dia)
-    if contexto is None:
-        return None, None
-    motor, _ = contexto
-    if motor.regua_excedente != "legais":
-        return None, motor.feriado_em_dobra
-    fonte, impressao = fonte_da_regua(motor), impressao_da_regua(motor)
-    inicios = [
-        ini for ini, fim, origem, carimbo in autoridade.regua_por_fatia
-        if ini <= dia <= fim and origem == fonte and carimbo == impressao
-    ]
-    if not inicios:
-        return None, motor.feriado_em_dobra
-    ciclo = motor.escala.tipo_ciclo
-    regua = regua_para(colab, inicios[-1], tipo_ciclo=ciclo)
-    return regua["feriado_12x36_em_dobra"], motor.feriado_em_dobra
-
-
-def sondar_s3(colab, celulas, linhas, mensal, autoridade, contagem):
-    dias, lavrados = [], {}
-    for cel in celulas:
-        dia = cel.data
-        linha = linhas.get(dia)
-        clausula, dobra = clausula_aplicada(colab, dia, autoridade)
-        campos = None if linha is None else {
-            "horas_trabalhadas": linha.horas_trabalhadas,
-            "horas_extras_50": linha.horas_extras_50,
-            "horas_extras_100": linha.horas_extras_100,
-            "horas_extras_100_feriado": linha.horas_extras_100_feriado,
-            "horas_folga_trabalhada": linha.horas_folga_trabalhada,
-        }
-        if campos is not None:
-            campos["horas_normais_sem_HE_ou_folga"] = (
-                linha.horas_trabalhadas if not any(
-                    campos[k] for k in ("horas_extras_50", "horas_extras_100",
-                                        "horas_extras_100_feriado", "horas_folga_trabalhada")
-                ) else None
-            )
-        dias.append(dict(
-            data=dia, tipo_ciclo=CICLO,
-            celula=dict(eh_dia_trabalho=cel.trabalha, origem=cel.origem,
-                        marcos={chave: hora for _, chave, hora in cel.marcos_presentes(
-                            (cel.dna or {}).get("marcos"))}),
-            feriado_reconhecido=dia in autoridade.feriados,
-            sindicato_feriado_12x36_em_dobra=clausula,
-            motor_feriado_em_dobra=dobra,
-            regua_lavrada=linha.versao_motor if linha else None,
-            horas_gravadas=campos,
-        ))
-        if linha is not None:
-            lavrados[dia] = campos
-
-    pares_22h, pares_22h_normais, pares_22h_he100_e_folga = [], [], []
-    for a, b in combinations(lavrados, 2):
-        par = (lavrados[a], lavrados[b])
-        if round(sum(d["horas_trabalhadas"] for d in par), 2) == 22:
-            pares_22h.append((a, b))
-            if all(d["horas_normais_sem_HE_ou_folga"] is not None for d in par):
-                pares_22h_normais.append((a, b))
-        if round(sum(d["horas_extras_100"] + d["horas_folga_trabalhada"] for d in par), 2) == 22:
-            pares_22h_he100_e_folga.append((a, b))
-
-    completo = len(lavrados) == len(celulas)
-    he100_zero = all(d["horas_extras_100"] == 0 for d in lavrados.values()) if completo else None
-    mensal_he100 = mensal.horas_extras_100 if mensal else None
-    contagem["n"] += 1
-    contagem["n_com_par_22h_trabalhadas"] += bool(pares_22h)
-    contagem["n_com_par_22h_normais"] += bool(pares_22h_normais)
-    contagem["n_com_par_22h_HE100_e_folga"] += bool(pares_22h_he100_e_folga)
-    contagem["n_HE100_zero_nas_celulas"] += he100_zero is True
-    contagem["n_sem_lavratura_em_alguma_celula"] += not completo
-    contagem["n_HE100_zero_no_mensal"] += mensal_he100 == 0
-    contagem["n_sem_mensal"] += mensal is None
-    emitir("S3", colab_id=colab.pk, dias=dias, pares_22h_trabalhadas=pares_22h,
-           pares_22h_normais=pares_22h_normais, pares_22h_HE100_e_folga=pares_22h_he100_e_folga,
-           HE100_zero_nas_celulas=he100_zero, HE100_mensal_h=mensal_he100)
-
-
-def sondar_s4(colab, datas, tipos_desconto):
-    tipos = sorted({a.tipo for a in ausencias_na_janela(colab, tipos_desconto, INI, FIM)
-                    if datas_no_periodo(a, INI, FIM)})
-    afastamentos = [(a, datas_no_periodo(a, INI, FIM))
-                    for a in ausencias_na_janela(colab, TIPOS_AFASTADO, INI, FIM)]
-    afastamentos = [(a, ds) for a, ds in afastamentos if ds]
-    perfil = dict(
-        tipos=tipos, situacao_cadastro=colab.situacao,
-        situacao_em_20_11=palavra(colab, dia=FIM),
-        tipos_afastamento=sorted({a.tipo for a, _ in afastamentos}),
-        sai_pela_rescisao=sai_pela_rescisao(colab, FIM),
-    )
-    emitir("S4", colab_id=colab.pk, n_datas=len(datas), n_dias_distintos=len(set(datas)),
-           datas=datas, afastamentos=[
-               dict(tipo=a.tipo, status=a.status, inicio=a.data, fim=a.data_fim, n_dias=len(ds))
-               for a, ds in afastamentos
-           ], **perfil)
-    return perfil
-
-
-def main():
-    mensais = {m.colaborador_id: m for m in FechamentoMensal.objects.filter(
-        ano=ANO, mes=MES,
-    ).select_related("colaborador__empresa")}
-    s2 = dict(mensais_s2(mensais))
-    candidatos_s3 = list(CelulaDia.objects.filter(
-        data__in=DATAS_S3, trabalha=True,
-    ).order_by().values_list("colaborador_id", flat=True).distinct())
-    celulas = celulas_do_periodo(sorted(set(s2) | set(candidatos_s3)), INI, FIM)
-    pares_s3 = {par for par, cel in celulas.items() if par[1] in DATAS_S3 and cel.trabalha is True}
-    vinculos_s3 = vinculos_dos_dias(pares_s3)
-    s3 = defaultdict(list)
-    for par in sorted(pares_s3):
-        ec = vinculos_s3[par]
-        if ciclo_do_dia(celulas[par], ec.tipo_escala if ec else None) == CICLO:
-            s3[par[0]].append(celulas[par])
-
-    linhas = defaultdict(dict)
-    for linha in DiaPago.objects.filter(
-        colaborador_id__in=sorted(set(s2) | set(s3)), ano=ANO, mes=MES, versao="motor",
-        tipo=DiaPago.TIPO_DIA, data__range=(INI, FIM),
-    ):
-        linhas[linha.colaborador_id][linha.data] = linha
-    vinculos_s2 = vinculos_dos_dias((cid, d) for cid in s2 for d in linhas[cid])
-
-    tipos_desconto = descontam_vigentes()
-    candidatos_s4 = list(Ausencia.objects.filter(
-        status="aprovada", data__lte=FIM, tipo__in=tipos_desconto,
-    ).order_by().values_list("colaborador_id", flat=True).distinct())
-    colabs = Colaborador.objects.in_bulk(set(s2) | set(s3) | set(candidatos_s4))
-    totais = Counter({faixa: 0 for faixa in ("1,0", "2,0", "outro")})
-    combinacoes = Counter({chave: 0 for chave in product((False, True), repeat=3)})
-    quadrantes = Counter({chave: 0 for chave in product((False, True), repeat=2)})
-    contagem_s3 = Counter()
-    with patch.object(juiz_batida, "intervalo_cadastrado", new=intervalo_com_data_fixa):
-        for cid in sorted(set(s2) | set(s3)):
-            colab = colabs[cid]
-            autoridade = autoridade_do_periodo(colab, INI, FIM, competencia=(ANO, MES))
-            if cid in s2:
-                sondar_s2(colab, s2[cid], linhas[cid], vinculos_s2, celulas, autoridade,
-                          (totais, combinacoes, quadrantes))
-            if cid in s3:
-                sondar_s3(colab, s3[cid], linhas[cid], mensais.get(cid), autoridade, contagem_s3)
-
-    perfis, n4, n25_datas, n25_dias = Counter(), 0, 0, 0
-    for cid in sorted(candidatos_s4):
-        colab = colabs[cid]
-        datas = datas_falta_janela(colab, INI, FIM)
-        if not datas:
-            continue
-        n4 += 1
-        perfil = sondar_s4(colab, datas, tipos_desconto)
-        tem25_datas, tem25_dias = len(datas) == 25, len(set(datas)) == 25
-        n25_datas += tem25_datas
-        n25_dias += tem25_dias
-        if tem25_datas or tem25_dias:
-            perfis[json.dumps(perfil, sort_keys=True, ensure_ascii=False)] += 1
-
-    emitir("S2_AGREGADO", n=len(s2), n_por_total=totais,
-           combinacoes=[
-               dict(pausa_zero=p, intervalo_indenizavel=i, pre_assinalada_no_juiz=a, n_dias=n)
-               for (p, i, a), n in combinacoes.items()
-           ], quadrantes_o49=[
-               dict(intra_gravada=g, intervalo_indenizavel=i, n_dias=n)
-               for (g, i), n in quadrantes.items()
-           ])
-    emitir("S3_AGREGADO", **{chave: contagem_s3[chave] for chave in (
-        "n", "n_com_par_22h_trabalhadas", "n_com_par_22h_normais", "n_com_par_22h_HE100_e_folga",
-        "n_HE100_zero_nas_celulas", "n_sem_lavratura_em_alguma_celula",
-        "n_HE100_zero_no_mensal", "n_sem_mensal",
-    )})
-    grupos_25 = [dict(n=n, **json.loads(perfil)) for perfil, n in sorted(perfis.items())]
-    comum = {}
-    if grupos_25:
-        for campo in ("situacao_cadastro", "situacao_em_20_11", "sai_pela_rescisao"):
-            valores = {g[campo] for g in grupos_25}
-            if len(valores) == 1:
-                comum[campo] = valores.pop()
-        for campo in ("tipos", "tipos_afastamento"):
-            comum[campo] = sorted(set.intersection(*(set(g[campo]) for g in grupos_25)))
-    emitir("S4_AGREGADO", n=n4, n_com_25_datas=n25_datas, n_com_25_dias_distintos=n25_dias,
-           comum_25=comum, perfis_25=grupos_25)
-    print(f"FIM S2={len(s2)} S3={len(s3)} S4={n4}")
-
-
-main()
-```
-
-_9896 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9899 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
