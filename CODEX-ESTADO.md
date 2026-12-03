@@ -1,7 +1,516 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 11:02** · publicado em **03/12/2026 11:06** (UTC-3)
+> Ultima resposta processada: **03/12/2026 11:16** · publicado em **03/12/2026 11:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 11:16 · sessao 972b8fe4d467 · - · - · origem=Ronald (tmux)
+
+`get_postos_visiveis(user)` fica em `app/colaboradores/mixins.py:200`. `get_perfil` resolve superuser como `admin_ti`, depois competência de Setor, perfil cadastral e fallback de staff ou colaborador (`app/colaboradores/mixins.py:154–179`). O juiz retorna todos os ativos para os perfis globais (`:209–212`), ativos das empresas dos Setores ativos da supervisão (`:213–220`), ativos dos vínculos ativos de `supervisor_posto` (`:221–228`) ou apenas o posto cadastral, mesmo inativo, com fallback vazio (`:229–235`). Aplicação direta no dashboard em `app/core/views.py:354` e indireta em `app/colaboradores/mixins.py:259`.
+
+`PostoSupervisor` fica em `app/colaboradores/models.py:646–664`, com par único supervisor/posto e flag `ativo`. Os leitores ORM localizados são `app/colaboradores/mixins.py:223` e `app/escala/services/furos_diarios.py:143`, este último no ranking por supervisor. `app/core/portas.py:83` registra a entidade no inventário.
+
+`Posto` tem FK obrigatória `praca` em `app/colaboradores/models.py:230`, FK opcional `municipio` em `:231` e texto opcional `cidade` em `:237`. `Praca` tem nome, cidade e UF em `:177–180`. O cadastro existe nas rotas `app/colaboradores/urls.py:32–34`, com leitura controlada por `ver_cadastro` e criação/edição por `editar_cadastro` em `app/colaboradores/views.py:574–611`, e no admin em `app/colaboradores/admin.py:22–29`.
+
+As listas e contadores indiretos localizados, sem juiz, incluem Empresas e Praças (`app/templates/colaboradores/empresas.html:40`, `app/templates/colaboradores/pracas.html:31`), benefícios (`app/colaboradores/views.py:1816`), inconsistências por posto (`app/colaboradores/views.py:3099`, `app/ponto/worklist.py:49`), painel lateral de um posto (`app/colaboradores/views.py:626`, `app/templates/colaboradores/partials/painel_posto.html:46`), retrato da folha (`app/folha/views_retrato.py:301`), entrega de holerites (`app/holerite/views.py:463`), gestão HE (`app/ponto/services/gestao_he.py:293`, `app/ponto/views.py:986`), builder PDF/CSV agrupado (`app/relatorios/views.py:1427`, `:1486`, `:1551`, `:1562`) e autocomplete Django de aparelho (`app/colaboradores/admin.py:92`).
+
+A mensageria entrega ao copiloto a saúde por posto (`app/api/views_mensageria.py:611`, `mensageria/nucleo/ferramentas.py:380`), pendências sem GPS (`app/api/views_mensageria.py:1302`, `mensageria/nucleo/ferramentas.py:1373`), semana por posto (`app/escala/services/semana_do_posto.py:229`, `mensageria/nucleo/ferramentas.py:422`) e revisão de geofence (`app/colaboradores/services/geofence_raios.py:41`, `app/api/views_mensageria.py:2231`, `mensageria/nucleo/ferramentas.py:411`). O login e a permissão de copiloto são conferidos em `app/core/views_ia.py:857–866` e `app/core/ia_acoes.py:63–69`.
+
+Entre os internos, `preenchimento_espelho` gera snapshot por posto (`app/inteligencia/calculadores.py:38`, `:77`, `:100`, `app/config/crons.py:400`). A sugestão de feriado por posto é lida no comando (`app/colaboradores/services/feriado_do_posto.py:95`, `app/colaboradores/management/commands/marcar_feriado_do_posto.py:50`). A API de sinais abastece o coletor (`app/api/views_mensageria.py:439`, `mensageria/nucleo/management/commands/coletar_sinais.py:3`). O comando de worklist reaproveita o agrupador do painel (`app/ponto/management/commands/worklist_dp.py:12`), e a vigia de escala reaproveita o diagnóstico de geofence da revisão (`app/ponto/management/commands/vigiar_familia_escala.py:33`). O meio período agrupa por posto em `app/escala/services/meio_periodo.py:152`, `:188`, com API de serviço em `app/api/views_mensageria.py:1374`, e chamador humano [nao verificado].
+
+`git grep --no-index -n -w -e Posto -e posto_set -e get_postos_visiveis -e PostoSupervisor -- '*.py' '*.html' ':!**/tests/**' ':!**/migrations/**' ':!**/test*.py' | wc -l` retornou 319 linhas de busca, entre elas 55 com `Posto.objects` [nao verificado no histórico Git].
+
+## 03/12 11:15 · sessao fe1c41890211 · - · - · origem=Ronald (tmux)
+
+Fora de `app/core`, identifiquei 28 sítios com saída para usuário e 12 usos internos sob a regra de uma linha por função que monta a lista ou KPI. Esse recorte inclui o Copiloto, o admin Django e seletores derivados de relações. O censo literal retornou 55 linhas com `Posto.objects` e o ampliado retornou 630 linhas candidatas, conforme os comandos enviados.
+
+- Os contadores reversos de postos aparecem em `app/templates/colaboradores/empresas.html:40` e `app/templates/colaboradores/pracas.html:31`.
+- O seletor de postos de Vínculos está no painel lateral, em `app/colaboradores/views.py:275` e `app/templates/colaboradores/partials/painel_vinculo.html:120`. A consulta de `app/colaboradores/views.py:56` só entrega o queryset ao contexto da tela principal, cujas linhas exibem o posto atual do colaborador. `app/colaboradores/views.py:121`, `app/templates/colaboradores/partials/vinculos_tabela.html:1`, `app/templates/colaboradores/partials/vinculo_row.html:16`.
+- O seletor de disputa usa postos ativos da empresa do colaborador e fica gravado nas opções da pergunta, servidas no fio e na API do colaborador. `app/chamados/services/disputa_emissao.py:343`, `app/chamados/services/disputa_emissao.py:448`, `app/templates/chamados/partials/_card_atendimento.html:153`, `app/api/views.py:2538`, `app/api/views.py:2578`.
+- `PostoSupervisor` tem dois leitores ORM de produção encontrados, em `app/colaboradores/mixins.py:223` e `app/escala/services/furos_diarios.py:143`. O cadastro de praça tem modelo, rotas operacionais de lista/criação/edição e registro no Django admin. `app/colaboradores/models.py:177`, `app/colaboradores/urls.py:32`, `app/colaboradores/admin.py:22`.
+
+## 03/12 11:14 · sessao 63a283568438 · INVENTARIO-PELA-REGRA · leitura · origem=Code
+
+RESUMO — Sonda para `bin/sonda_leitura.sh`, com janela fixa de 21/10 a 20/11/2026. Ela lê o mensal da 0243, as células e a lavratura diária para a 0200 e as datas aprovadas da 8792. Contagens de produção e interseção com o CSV do DP [nao verificado]. [bin/sonda_leitura.sh:235–241; app/folha/export.py:388–397,437–462,844–848]
+
+| Saída | Fonte na cópia |
+|---|---|
+| **S2 · total e unidade da 0243** | O export lê `FechamentoMensal.horas_intra_indenizada`. O mensal soma os períodos normais e de folga trabalhada. A sonda exige o mapeamento ativo para `0243` e inclui todos os fechamentos gravados com valor emitível pelo leitor do evento. [app/folha/export.py:434–462,836–843,1102–1109; app/ponto/services/fechamento.py:1125; app/ponto/motor_calculo_v2.py:363–370] |
+| **S2 · dia, pausa, mínimo, cadastro e O49** | A indenização vem de `DiaPago`. Pausa e mínimos vêm da leitura em memória do espelho, pelos segmentos efetivos do motor e pelo juiz de turnos no partido. `intervalo_modo` é o campo que o cadastro usa para declarar pausa por duração. `pre_assinalada_no_juiz` indica que o juiz respondeu com a pausa cadastrada. A flag `intervalo_indenizavel` é lida separadamente para cruzar com a indenização gravada. Os quadrantes incluem todos os dias lavrados dos colabs de S2, inclusive os dias com zero. O vínculo ausente entra com `null`. [app/ponto/services/dia_pago.py:197–210,238–240,583–596,934–959; app/ponto/services/espelho.py:1205–1212,1239–1240; app/ponto/motor_calculo_v2.py:899–909,2005–2042,2092–2112,2964–2984,3165–3208,3433–3452; app/ponto/turnos.py:502–546; app/escala/models.py:103–110,243–250; app/ponto/juiz_batida.py:294–340; app/docs/BACKLOG.md:1488] |
+| **S3 · célula, feriado e sindicato** | Trabalho e origem vêm da célula. Os marcos vêm do DNA, assim como o ciclo quando presente. O vínculo do dia resolve o ciclo quando o DNA não o traz. O feriado vem do calendário que alimenta o motor. A cláusula é consultada na data inicial da fatia da régua aplicada e o carimbo gravado sai junto. A cláusula histórica em si [nao verificado]. [app/escala/models.py:1682–1712; app/escala/alimentacao.py:228–286,334–358; app/ponto/management/commands/gerar_celulas.py:104–112; app/core/feriados.py:135–167; app/core/models.py:56–58; app/core/regua_cct.py:231–275,328–380,428–479; app/ponto/services/fechamento.py:332–339; app/ponto/models.py:376–383] |
+| **S3 · horas e 22,0 h** | Os campos de hora vêm de `DiaPago`. HE100 de feriado já integra HE100. A sonda conta pares de células com 22,0 h trabalhadas, marca o subconjunto sem HE ou folga e também conta pares com 22,0 h de HE100 mais folga. HE100 zero nas células exige lavratura em todas as células selecionadas. O mensal tem contador próprio. [app/ponto/models.py:328–336; app/ponto/services/dia_pago.py:197–208,249–274,934–949; app/folha/export.py:437–460; app/ponto/services/fechamento.py:1073–1098] |
+| **S4 · datas, tipo, situação e afastamento** | `datas_falta_janela` é o leitor da 8792 para a janela explícita. A sonda preserva ocorrências repetidas e conta também os dias distintos. Situação vem do cadastro e do leitor da tela na data de corte. Afastamento no período vem das ausências aprovadas do tipo que o juiz de afastamento reconhece. [app/folha/export.py:63–92,146–185,215–220,844–848; app/ponto/catalogo/ausencias.py:331–333; app/colaboradores/models.py:323–325; app/colaboradores/services/situacao_exibida.py:37–63; app/ponto/turnos.py:2785–2813; app/folha/export.py:54–60] |
+
+Para a leitura em memória, a sonda passa **20/11/2026** onde o leitor legado de intervalo usaria a data corrente. Os valores de pausa, mínimo e régua dessa leitura descrevem os insumos disponíveis na execução. A coincidência com os insumos da lavratura original [nao verificado]. Conferi a sintaxe, as restrições estáticas e casos sintéticos de S2, S3 e S4 em memória. Execução pelo envelope contra o banco [nao verificado]. [app/ponto/juiz_batida.py:106–131,277–278,311–321; app/ponto/services/espelho.py:1014–1032,1205–1212; app/ponto/models.py:376–383]
+
+```python
+import json
+from collections import Counter, defaultdict
+from datetime import date
+from itertools import combinations, product
+from unittest.mock import patch
+
+from colaboradores.models import Colaborador
+from colaboradores.services.situacao_exibida import palavra
+from core.regua_cct import fonte_da_regua, impressao_da_regua, regua_para
+from escala.alimentacao import celulas_do_periodo, vinculos_dos_dias
+from escala.models import CelulaDia, TipoEscala
+from folha.export import (
+    _feriado_no_mensal, _rubricas_map, ausencias_na_janela, datas_falta_janela,
+    datas_no_periodo, eventos_do_fechamento_da_competencia, sai_pela_rescisao,
+)
+from ponto import juiz_batida
+from ponto.catalogo.ausencias import descontam_vigentes
+from ponto.models import Ausencia, DiaPago, FechamentoMensal
+from ponto.motor_calculo_v2 import MotorTurnoPartido
+from ponto.services.dia_pago import _dia_de, rubricas_do_dia, soma_da_competencia
+from ponto.services.espelho import autoridade_do_periodo
+from ponto.turnos import TIPOS_AFASTADO, intervalos_do_turno, turnos_do_colab
+
+ANO, MES = 2026, 11
+INI, FIM = date(2026, 10, 21), date(2026, 11, 20)
+DATAS_S3 = tuple(date(ANO, MES, dia) for dia in (2, 15, 20))
+CICLO = TipoEscala.CICLO_12x36
+INTERVALO_CADASTRADO = juiz_batida.intervalo_cadastrado
+
+
+def intervalo_com_data_fixa(tipo_escala, dia=None):
+    # app/ponto/juiz_batida.py:126-131,277-278
+    return INTERVALO_CADASTRADO(tipo_escala, dia=FIM if dia is None else dia)
+
+
+def emitir(secao, **campos):
+    print(json.dumps({"secao": secao, **campos}, ensure_ascii=False, default=str))
+
+
+def mensais_s2(mensais):
+    config = {}
+    for cid, mensal in mensais.items():
+        if not mensal.horas_intra_indenizada:
+            continue
+        empresa = mensal.colaborador.empresa
+        if mensal.colaborador.empresa_id not in config:
+            config[mensal.colaborador.empresa_id] = (
+                _rubricas_map(empresa).get("intrajornada_diurna"),
+                _feriado_no_mensal(MES, ANO, mensal.colaborador.empresa_id),
+            )
+        rubrica, feriado_no_mensal = config[mensal.colaborador.empresa_id]
+        if rubrica and rubrica.codigo_fopag.zfill(4) == "0243":
+            eventos = dict(eventos_do_fechamento_da_competencia(
+                mensal, feriado_no_mensal=feriado_no_mensal,
+            ))
+            valor = eventos.get("intrajornada_diurna")
+            if valor:
+                yield cid, (valor, rubrica.tipo)
+
+
+def ciclo_do_dia(celula, tipo_escala):
+    congelado = (celula.dna or {}).get("tipo_ciclo") if celula else None
+    return congelado if congelado is not None else (
+        tipo_escala.tipo_ciclo if tipo_escala else None
+    )
+
+
+def medidas_intra(colab, autoridade, datas):
+    resultado = autoridade.resultado
+    por_dia = defaultdict(list)
+    for periodo in (*resultado.periodos, *resultado.periodos_ft):
+        dia = _dia_de(periodo, resultado.dia_da_jornada)
+        if dia in datas and periodo.efetivo_saida is not None:
+            contexto = (autoridade.contexto_por_periodo_ft.get(id(periodo))
+                        or autoridade.contexto_por_dia.get(dia))
+            if contexto is not None:
+                por_dia[dia].append((periodo, contexto[0]))
+
+    turnos_por_dia = defaultdict(list)
+    if any(isinstance(m, MotorTurnoPartido) for pares in por_dia.values() for _, m in pares):
+        for turno in turnos_do_colab(colab, INI, FIM):
+            turnos_por_dia[turno.data_turno].append(turno)
+
+    medidas = {}
+    for dia, pares in por_dia.items():
+        pares.sort(key=lambda item: item[0].entrada)
+        partido = any(isinstance(m, MotorTurnoPartido) for _, m in pares)
+        if partido:
+            pausas = [par for t in turnos_por_dia[dia] for par in intervalos_do_turno(t)]
+            pausa = pares[0][1]._intra_real(pausas) if turnos_por_dia[dia] else None
+        else:
+            pausa = sum(m._intra_real(p.intervalos_do_motor) for p, m in pares)
+
+        normais = [(p, m) for p, m in pares if not p.folga_trabalhada]
+        anteriores = {id(p): anterior for (anterior, _), (p, _) in zip(normais, normais[1:])}
+        minimos = set()
+        for p, motor in pares:
+            if not p.minutos_intrajornada_indenizada:
+                continue
+            if isinstance(motor, MotorTurnoPartido):
+                anterior = anteriores.get(id(p))
+                if anterior is not None:
+                    bruto = sum(q.minutos_trabalhados for q, m in normais if m is motor)
+                    minimos.add(motor._intra_minima(anterior.saida, bruto))
+            else:
+                bruto = (p.efetivo_saida - p.efetivo_entrada).total_seconds() / 60
+                minimos.add(motor._intra_minima(p.efetivo_entrada, bruto))
+        medidas[dia] = (pausa, sorted(minimos) or None)
+    return medidas
+
+
+def sondar_s2(colab, valor_unidade, linhas, vinculos, celulas, autoridade, contagens):
+    valor, unidade = valor_unidade
+    faixa = {1.0: "1,0", 2.0: "2,0"}.get(valor, "outro")
+    totais, combinacoes, quadrantes = contagens
+    totais[faixa] += 1
+    intra = {d: rubricas_do_dia(linha)["intra"] for d, linha in linhas.items()}
+    medidas = medidas_intra(colab, autoridade, {d for d, h in intra.items() if h})
+    soma = soma_da_competencia(colab, MES, ANO)
+    dias = []
+    for dia, horas in sorted(intra.items()):
+        par = (colab.pk, dia)
+        ec = vinculos[par]
+        tipo = ec.tipo_escala if ec else None
+        flag = tipo.intervalo_indenizavel if tipo else None
+        quadrantes[bool(horas), flag] += 1
+        linha = dict(data=dia, intra_indenizada_min=horas * 60, intervalo_indenizavel=flag)
+        if horas:
+            celula = celulas.get(par)
+            intervalo = juiz_batida.periodos_do_dia(celula, tipo)["intervalo"] if celula and tipo else None
+            pre = None if intervalo is None else (
+                intervalo["minutos"] > 0
+                and intervalo["fonte"] in ("janela declarada", "duracao declarada")
+            )
+            pausa, minimos = medidas.get(dia, (None, None))
+            combinacoes[None if pausa is None else pausa == 0, flag, pre] += 1
+            linha |= dict(
+                tipo_ciclo=ciclo_do_dia(celula, tipo),
+                intervalo_modo=tipo.intervalo_modo if tipo else None,
+                pausa_reconhecida_min=pausa,
+                minimos_exigidos_min=minimos,
+                pre_assinalada_no_juiz=pre,
+                fonte_intervalo_juiz=intervalo["fonte"] if intervalo else None,
+            )
+        dias.append(linha)
+    emitir("S2", colab_id=colab.pk, total_h=valor, faixa_h=faixa, unidade_rubrica=unidade,
+           soma_lavratura_comp_h=soma["horas_intra_indenizada"] if soma else None, dias=dias)
+
+
+def clausula_aplicada(colab, dia, autoridade):
+    contexto = autoridade.contexto_por_dia.get(dia)
+    if contexto is None:
+        return None, None
+    motor, _ = contexto
+    if motor.regua_excedente != "legais":
+        return None, motor.feriado_em_dobra
+    fonte, impressao = fonte_da_regua(motor), impressao_da_regua(motor)
+    inicios = [
+        ini for ini, fim, origem, carimbo in autoridade.regua_por_fatia
+        if ini <= dia <= fim and origem == fonte and carimbo == impressao
+    ]
+    if not inicios:
+        return None, motor.feriado_em_dobra
+    ciclo = motor.escala.tipo_ciclo
+    regua = regua_para(colab, inicios[-1], tipo_ciclo=ciclo)
+    return regua["feriado_12x36_em_dobra"], motor.feriado_em_dobra
+
+
+def sondar_s3(colab, celulas, linhas, mensal, autoridade, contagem):
+    dias, lavrados = [], {}
+    for cel in celulas:
+        dia = cel.data
+        linha = linhas.get(dia)
+        clausula, dobra = clausula_aplicada(colab, dia, autoridade)
+        campos = None if linha is None else {
+            "horas_trabalhadas": linha.horas_trabalhadas,
+            "horas_extras_50": linha.horas_extras_50,
+            "horas_extras_100": linha.horas_extras_100,
+            "horas_extras_100_feriado": linha.horas_extras_100_feriado,
+            "horas_folga_trabalhada": linha.horas_folga_trabalhada,
+        }
+        if campos is not None:
+            campos["horas_normais_sem_HE_ou_folga"] = (
+                linha.horas_trabalhadas if not any(
+                    campos[k] for k in ("horas_extras_50", "horas_extras_100",
+                                        "horas_extras_100_feriado", "horas_folga_trabalhada")
+                ) else None
+            )
+        dias.append(dict(
+            data=dia, tipo_ciclo=CICLO,
+            celula=dict(eh_dia_trabalho=cel.trabalha, origem=cel.origem,
+                        marcos={chave: hora for _, chave, hora in cel.marcos_presentes(
+                            (cel.dna or {}).get("marcos"))}),
+            feriado_reconhecido=dia in autoridade.feriados,
+            sindicato_feriado_12x36_em_dobra=clausula,
+            motor_feriado_em_dobra=dobra,
+            regua_lavrada=linha.versao_motor if linha else None,
+            horas_gravadas=campos,
+        ))
+        if linha is not None:
+            lavrados[dia] = campos
+
+    pares_22h, pares_22h_normais, pares_22h_he100_e_folga = [], [], []
+    for a, b in combinations(lavrados, 2):
+        par = (lavrados[a], lavrados[b])
+        if round(sum(d["horas_trabalhadas"] for d in par), 2) == 22:
+            pares_22h.append((a, b))
+            if all(d["horas_normais_sem_HE_ou_folga"] is not None for d in par):
+                pares_22h_normais.append((a, b))
+        if round(sum(d["horas_extras_100"] + d["horas_folga_trabalhada"] for d in par), 2) == 22:
+            pares_22h_he100_e_folga.append((a, b))
+
+    completo = len(lavrados) == len(celulas)
+    he100_zero = all(d["horas_extras_100"] == 0 for d in lavrados.values()) if completo else None
+    mensal_he100 = mensal.horas_extras_100 if mensal else None
+    contagem["n"] += 1
+    contagem["n_com_par_22h_trabalhadas"] += bool(pares_22h)
+    contagem["n_com_par_22h_normais"] += bool(pares_22h_normais)
+    contagem["n_com_par_22h_HE100_e_folga"] += bool(pares_22h_he100_e_folga)
+    contagem["n_HE100_zero_nas_celulas"] += he100_zero is True
+    contagem["n_sem_lavratura_em_alguma_celula"] += not completo
+    contagem["n_HE100_zero_no_mensal"] += mensal_he100 == 0
+    contagem["n_sem_mensal"] += mensal is None
+    emitir("S3", colab_id=colab.pk, dias=dias, pares_22h_trabalhadas=pares_22h,
+           pares_22h_normais=pares_22h_normais, pares_22h_HE100_e_folga=pares_22h_he100_e_folga,
+           HE100_zero_nas_celulas=he100_zero, HE100_mensal_h=mensal_he100)
+
+
+def sondar_s4(colab, datas, tipos_desconto):
+    tipos = sorted({a.tipo for a in ausencias_na_janela(colab, tipos_desconto, INI, FIM)
+                    if datas_no_periodo(a, INI, FIM)})
+    afastamentos = [(a, datas_no_periodo(a, INI, FIM))
+                    for a in ausencias_na_janela(colab, TIPOS_AFASTADO, INI, FIM)]
+    afastamentos = [(a, ds) for a, ds in afastamentos if ds]
+    perfil = dict(
+        tipos=tipos, situacao_cadastro=colab.situacao,
+        situacao_em_20_11=palavra(colab, dia=FIM),
+        tipos_afastamento=sorted({a.tipo for a, _ in afastamentos}),
+        sai_pela_rescisao=sai_pela_rescisao(colab, FIM),
+    )
+    emitir("S4", colab_id=colab.pk, n_datas=len(datas), n_dias_distintos=len(set(datas)),
+           datas=datas, afastamentos=[
+               dict(tipo=a.tipo, status=a.status, inicio=a.data, fim=a.data_fim, n_dias=len(ds))
+               for a, ds in afastamentos
+           ], **perfil)
+    return perfil
+
+
+def main():
+    mensais = {m.colaborador_id: m for m in FechamentoMensal.objects.filter(
+        ano=ANO, mes=MES,
+    ).select_related("colaborador__empresa")}
+    s2 = dict(mensais_s2(mensais))
+    candidatos_s3 = list(CelulaDia.objects.filter(
+        data__in=DATAS_S3, trabalha=True,
+    ).order_by().values_list("colaborador_id", flat=True).distinct())
+    celulas = celulas_do_periodo(sorted(set(s2) | set(candidatos_s3)), INI, FIM)
+    pares_s3 = {par for par, cel in celulas.items() if par[1] in DATAS_S3 and cel.trabalha is True}
+    vinculos_s3 = vinculos_dos_dias(pares_s3)
+    s3 = defaultdict(list)
+    for par in sorted(pares_s3):
+        ec = vinculos_s3[par]
+        if ciclo_do_dia(celulas[par], ec.tipo_escala if ec else None) == CICLO:
+            s3[par[0]].append(celulas[par])
+
+    linhas = defaultdict(dict)
+    for linha in DiaPago.objects.filter(
+        colaborador_id__in=sorted(set(s2) | set(s3)), ano=ANO, mes=MES, versao="motor",
+        tipo=DiaPago.TIPO_DIA, data__range=(INI, FIM),
+    ):
+        linhas[linha.colaborador_id][linha.data] = linha
+    vinculos_s2 = vinculos_dos_dias((cid, d) for cid in s2 for d in linhas[cid])
+
+    tipos_desconto = descontam_vigentes()
+    candidatos_s4 = list(Ausencia.objects.filter(
+        status="aprovada", data__lte=FIM, tipo__in=tipos_desconto,
+    ).order_by().values_list("colaborador_id", flat=True).distinct())
+    colabs = Colaborador.objects.in_bulk(set(s2) | set(s3) | set(candidatos_s4))
+    totais = Counter({faixa: 0 for faixa in ("1,0", "2,0", "outro")})
+    combinacoes = Counter({chave: 0 for chave in product((False, True), repeat=3)})
+    quadrantes = Counter({chave: 0 for chave in product((False, True), repeat=2)})
+    contagem_s3 = Counter()
+    with patch.object(juiz_batida, "intervalo_cadastrado", new=intervalo_com_data_fixa):
+        for cid in sorted(set(s2) | set(s3)):
+            colab = colabs[cid]
+            autoridade = autoridade_do_periodo(colab, INI, FIM, competencia=(ANO, MES))
+            if cid in s2:
+                sondar_s2(colab, s2[cid], linhas[cid], vinculos_s2, celulas, autoridade,
+                          (totais, combinacoes, quadrantes))
+            if cid in s3:
+                sondar_s3(colab, s3[cid], linhas[cid], mensais.get(cid), autoridade, contagem_s3)
+
+    perfis, n4, n25_datas, n25_dias = Counter(), 0, 0, 0
+    for cid in sorted(candidatos_s4):
+        colab = colabs[cid]
+        datas = datas_falta_janela(colab, INI, FIM)
+        if not datas:
+            continue
+        n4 += 1
+        perfil = sondar_s4(colab, datas, tipos_desconto)
+        tem25_datas, tem25_dias = len(datas) == 25, len(set(datas)) == 25
+        n25_datas += tem25_datas
+        n25_dias += tem25_dias
+        if tem25_datas or tem25_dias:
+            perfis[json.dumps(perfil, sort_keys=True, ensure_ascii=False)] += 1
+
+    emitir("S2_AGREGADO", n=len(s2), n_por_total=totais,
+           combinacoes=[
+               dict(pausa_zero=p, intervalo_indenizavel=i, pre_assinalada_no_juiz=a, n_dias=n)
+               for (p, i, a), n in combinacoes.items()
+           ], quadrantes_o49=[
+               dict(intra_gravada=g, intervalo_indenizavel=i, n_dias=n)
+               for (g, i), n in quadrantes.items()
+           ])
+    emitir("S3_AGREGADO", **{chave: contagem_s3[chave] for chave in (
+        "n", "n_com_par_22h_trabalhadas", "n_com_par_22h_normais", "n_com_par_22h_HE100_e_folga",
+        "n_HE100_zero_nas_celulas", "n_sem_lavratura_em_alguma_celula",
+        "n_HE100_zero_no_mensal", "n_sem_mensal",
+    )})
+    grupos_25 = [dict(n=n, **json.loads(perfil)) for perfil, n in sorted(perfis.items())]
+    comum = {}
+    if grupos_25:
+        for campo in ("situacao_cadastro", "situacao_em_20_11", "sai_pela_rescisao"):
+            valores = {g[campo] for g in grupos_25}
+            if len(valores) == 1:
+                comum[campo] = valores.pop()
+        for campo in ("tipos", "tipos_afastamento"):
+            comum[campo] = sorted(set.intersection(*(set(g[campo]) for g in grupos_25)))
+    emitir("S4_AGREGADO", n=n4, n_com_25_datas=n25_datas, n_com_25_dias_distintos=n25_dias,
+           comum_25=comum, perfis_25=grupos_25)
+    print(f"FIM S2={len(s2)} S3={len(s3)} S4={n4}")
+
+
+main()
+```
+
+## 03/12 11:14 · sessao 12f7f1dafc27 · - · - · origem=Ronald (tmux)
+
+No recorte de `app/core`, são **5 sítios de consulta para usuário e 0 internos**, contando uma vez o serviço compartilhado pelo painel e seus lotes. `git grep -n -w --no-index -F 'Posto.objects' -- app/core ':!app/core/tests'` retornou 5 linhas.
+
+| Sítio | Função e saída | Juiz | Acesso |
+|---|---|---|---|
+| `app/core/busca.py:173` | `_posto`. Até 20 nomes e IDs de postos para autocomplete de âncora em Pautas. `app/core/busca.py:175-176`, `app/templates/core/_copiloto.html:507-520` | Não | Login, GET e `is_staff`. `app/core/views.py:87-103` |
+| `app/core/services/painel_op.py:274` | `montar_painel_operacional`. Cartões de cobertura e contagens por posto na primeira página, fragmento e lotes. `app/core/services/painel_op.py:275-301`, `app/core/views.py:611-621,635-640,665,683-685` | Não | Login e `ver_painel_situacional`. `app/core/views.py:592-602,624-627` |
+| `app/core/views.py:652` | `painel_operacional`. Total global de postos ativos, usado para calcular sem escala e percentual coberto. `app/core/views.py:650-656`, `app/templates/core/_painel_stats.html:22-24` | Não | Login e `ver_painel_situacional`. `app/core/views.py:624-627` |
+| `app/core/views.py:846` | `painel_tv`. Lista de postos ativos, filtro opcional de empresa, cobertura, previsto, presente e alertas por posto. `app/core/views.py:846-848,870-899` | Não | Login e `ver_painel_situacional`. `app/core/views.py:752-755` |
+| `app/core/views_config.py:530` | `saude_sistema`. Contador global de postos ativos. `app/templates/core/config/saude.html:13-14` | Não | Login e `ver_saude_sistema`. `app/core/views_config.py:512-515` |
+
+`ver_painel_situacional` é semeada para `supervisao`, `dp` e `ti` no código atual. A migração inicial de grupos existentes dava essa ação a `supervisao` e `ti`. `ver_saude_sistema` é semeada para `ti`. `tem_acao` aceita superusuário ou a permissão efetiva da conta. Permissões cadastradas no banco [nao verificado]. `app/colaboradores/mixins.py:322-331,354-377`, `app/colaboradores/migrations/0035_catalogo_acoes_rbac_2.py:17-20,35-38`
+
+Como referência, `dashboard_supervisor` usa o juiz para o contador de postos sob responsabilidade. Login e `ver_dashboard_gestao`. `app/core/views.py:338-356,430-431`, `app/templates/core/dashboard_supervisor.html:8`
+
+`get_postos_visiveis(user)` resolve o perfil por superusuário (`admin_ti`), competência prioritária de setor ativo, perfil do colaborador, legado staff (`dp_rh`) e padrão `colaborador`. Devolve todos os ativos para `admin_ti`, `dp_rh`, `dp`, `rh`, `financeiro`, `juridico`, `seguranca`, `comercial`, `ti` e `gestor_regional`. `supervisao` recebe ativos das empresas de seus setores ativos. `supervisor_posto` recebe ativos dos vínculos ativos em `PostoSupervisor`, ou vazio em exceção. O ramo restante devolve o próprio posto sem exigir atividade, ou vazio. `app/colaboradores/mixins.py:110-123,154-179,200-235`
+
+`PostoSupervisor` tem FKs de colaborador supervisor e posto, marca de atividade e unicidade do par. Os leitores diretos localizados são o juiz e o eixo supervisor do ranking de furos. Chamador de produção desse eixo [nao verificado]. `app/colaboradores/models.py:646-664`, `app/colaboradores/mixins.py:223-225`, `app/escala/services/furos_diarios.py:123,140-152`
+
+`Posto` tem FK obrigatória `praca`, FK opcional `municipio` e campo de texto `cidade` opcional. Há cadastro de praça com lista, criação e edição, mais registro no Django admin. `app/colaboradores/models.py:177-191,219-237`, `app/colaboradores/views.py:574-612`, `app/colaboradores/urls.py:31-34`, `app/colaboradores/admin.py:22-29`
+
+Casos fora de `core` comunicados para consolidação incluem os contadores de postos por empresa e praça, o filtro de postos de Benefícios e os consumidores do admin. `app/templates/colaboradores/empresas.html:40`, `app/templates/colaboradores/pracas.html:31`, `app/colaboradores/views.py:1816-1820`, `app/templates/colaboradores/beneficios_lista.html:57`, `app/colaboradores/admin.py:32-36,92`
+
+## 03/12 11:13 · sessao f7959042da50 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
+
+**RESUMO — O C7 agora retira em memória a marca “Sem leitura” do laço de datas. A catraca registrou `19/19 mortos` e o módulo sem banco passou `18/18`, ambos com `rc=0`.** `app/chamados/tests/e3_r3_c14_mutantes.py:60`, `app/chamados/tests/e3_r3_c14_mutantes.py:103`, `app/chamados/tests/test_e3_r3_c14_sem_banco.py:3`
+
+| Item | Sítio | rc |
+|---|---|---|
+| C7 na base | `app/chamados/tests/e3_r3_c14_mutantes.py:90` | `1` — alvo antigo ausente, `0/1 mortos` |
+| RED do C7 | `app/chamados/tests/test_e3_r3_c14_sem_banco.py:440` | Catraca `0` — `MORTO`, uma falha de asserção e zero erros |
+| Catraca completa (`python3 -m chamados.tests.e3_r3_c14_mutantes`) | `app/chamados/tests/e3_r3_c14_mutantes.py:103` | `0` — `TOTAL: 19/19 mortos` |
+| Módulo sem banco | `app/chamados/tests/test_e3_r3_c14_sem_banco.py:3` | `0` — `Ran 18 tests`, `OK` |
+
+O mutante apaga `{% elif d in retrato_linha.dias_sem_leitura %} · Sem leitura`. O conjunto passa a conter só `dias_sem_porta`, e a asserção aponta a ausência de `dias_sem_leitura`. A docstring de `_grupo` descreve as duas marcas. `app/templates/folha/_retrato_o_que_fazer.html:46`, `app/chamados/tests/test_e3_r3_c14_sem_banco.py:440`, `app/folha/fora_da_folha.py:99`
+
+Certificação pelo Code e pelo opus verificador [nao verificado].
+
+```text
+Retargeta o mutante C7 para a marca Sem leitura do drawer
+
+OBRA: FIM-DE-SEMANA-JA-OS-6-DO-RETRATO
+LEI-AKITA: origem=app/docs/PROMPTS.md:2315 e app/folha/fora_da_folha.py:99, testemunha=app/templates/folha/_retrato_o_que_fazer.html:46, RED=ausência de dias_sem_leitura em app/chamados/tests/test_e3_r3_c14_sem_banco.py:440, quem-mais-le=app/folha/retrato_folha.py:1266 e app/folha/vigia_retido_calado.py:84, juizes novos=0, padrao=n/a (instrumento)
+```
+
+## 03/12 11:12 · sessao cc45586ae310 · PISTA3-NA-ESTEIRA · verificador · origem=Code
+
+BLOQUEIA 1
+
+**Texto que promete o que o código não faz.** O `OK` ainda diz que “o resto vai a trava com ROTA VM”. A chamada sem `--dir` pula o bloco que emite esse diagnóstico e segue pelo caminho local. A inteira com motivo inválido sai com `rc 2` antes da trava, como o próprio selo exige. O `OK` também põe `3 ou 75 vira 1` no parêntese que inclui o pouso. Essa conversão só é executada no recorte e no `pre-opus`. `bin/tests/test_suite_rota_pista.sh:241–246,530` · `bin/suite.sh:302–309,357,654–677,683–692,758–761,820`
+
+O cabeçalho novo descreve os ramos pedidos. `bin/tests/test_suite_rota_pista.sh:10–13`
+
+- No recorte e no `pre-opus`, o aceite vem do ID válido. Com recibo e log validados, a rota devolve o `rc` do job, convertendo `3` e `75` em `1`. `bin/suite.sh:542–548,611–649,675–691`
+- No pouso aceito, certificador `1` com `espera` efetivo `0` ou vermelho remoto provado encaminham para a trava. `bin/suite.sh:574–582,654–672,683–691,758–761`
+- `--seco` sai antes da rota e da trava. Após o aceite, recusa sem prova e falha de transporte que impede validar a coleta encerram com `ERRO-INFRA PISTA`, `rc 71`. `bin/suite.sh:312–319,357–358,605–617,625–635,665–673,683–691`
+
+**Nenhuma asserção mudou.** Ao reverter em memória os dois trechos do anexo, o hash do arquivo voltou ao blob anterior indicado no diff. Mudaram os comentários e a mensagem de sucesso. A condição que emite `OK` e o `exit "$falhou"` são os mesmos. `delta.diff:2,5–22` · `bin/tests/test_suite_rota_pista.sh:530–531`
+
+## 03/12 11:09 · sessao e8e045f613a6 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
+
+**RESUMO — O teste C14 agora exige `dias_sem_porta` e `dias_sem_leitura`, e a docstring de `_grupo` descreve as duas marcas do drawer. Os 18 testes do módulo passaram (`rc=0`).** `app/chamados/tests/test_e3_r3_c14_sem_banco.py:3`, `:436`, `app/folha/fora_da_folha.py:99`, `app/templates/folha/_retrato_o_que_fazer.html:46`
+
+| Item | Sítio | Lei | rc |
+|---|---|---|---|
+| Base c3 | `app/chamados/tests/test_e3_r3_c14_sem_banco.py:440` | DESENHOS-DA-NOITE (2)(A), `app/docs/PROMPTS.md:2315` | `1` — o esperado antigo rejeitava `dias_sem_leitura` |
+| Teste corrigido e checagem da docstring | `app/chamados/tests/test_e3_r3_c14_sem_banco.py:436`, `:441`, `app/folha/fora_da_folha.py:99` | (2)(A) atribui “sem leitura (sistema)” à ESTRUTURA. L-099 atribui dono às divergências. `app/docs/PROMPTS.md:2315`, `app/docs/RELATO-ARQUIVO.md:31147` | `0` — 1/1 |
+| Módulo sem banco | `app/chamados/tests/test_e3_r3_c14_sem_banco.py:3` | Mesmo contrato C14 | `0` — 18/18 |
+| Mutante do drawer | Em memória, retirei o ramo `{% elif d in retrato_linha.dias_sem_leitura %} · Sem leitura`. `app/templates/folha/_retrato_o_que_fazer.html:46`, `app/chamados/tests/e4_catracas.py:8` | DESENHOS-DA-NOITE (2)(A), `app/docs/PROMPTS.md:2315` | `1` — uma falha de asserção pela ausência de `dias_sem_leitura`, zero erros. `app/chamados/tests/test_e3_r3_c14_sem_banco.py:440` |
+
+O mutante preexistente `C7_grupo_promete_marca` também retornou `rc=1`, por procurar uma frase ausente na docstring. O RED da tabela veio da retirada do ramo do template. `app/chamados/tests/e3_r3_c14_mutantes.py:60`, `:91`, `app/folha/fora_da_folha.py:99`
+
+Certificação pelo Code e pelo opus [nao verificado].
+
+```text
+Alinha o teste C14 e a docstring às marcas do drawer [nao verificado]
+
+OBRA: FIM-DE-SEMANA-JA-OS-6-DO-RETRATO
+LEI-AKITA: origem=app/docs/PROMPTS.md:2315 e app/folha/fora_da_folha.py:228, testemunha=marcas por data em app/templates/folha/_retrato_o_que_fazer.html:46, RED=app/chamados/tests/test_e3_r3_c14_sem_banco.py:440, quem-mais-le=lavrador em app/folha/retrato_folha.py:1266 e vigia em app/folha/vigia_retido_calado.py:84, juizes novos=0, padrao=Single Source of Truth
+```
+
+## 03/12 11:07 · sessao b319724158a4 · E4C-F5-82-FALTA · construtor · origem=Code
+
+RESUMO — Retirei a entrada obsoleta da lista de relógio e regenerei os diagramas na cópia. Só `testes_sem_relogio.txt` e `MAPA.md` ficaram no diff. Os três testes afetados e os dois módulos completos passaram na execução local adaptada. `app/core/tests/testes_sem_relogio.txt:15` `app/docs/MAPA.md:236` `app/core/tests/test_selo_teste_sem_relogio.py:72` `app/core/tests/test_selo_diagrama_do_codigo.py:44`
+
+| Item | Sítio | Antes | Depois | rc |
+|---|---|---|---|---|
+| `test_a_lista_so_encolhe` | `app/core/tests/testes_sem_relogio.txt:15` · `app/api/tests/test_chamados_v2_destino.py:20` | O teste congelado ainda constava na lista. | Entrada removida, com `@freeze_time` preservado. | `1 → 0` |
+| Comparação dos diagramas | `app/core/tests/test_selo_diagrama_do_codigo.py:44` · `app/docs/MAPA.md:236` | Mapa com 171 portas e 150 sem `registrar_log` na view. | Mapa regenerado com 172 e 151. `ARQUITETURA.mmd` idêntico byte a byte. | `1 → 0` |
+| Aresta a mais no `.mmd` | `app/core/tests/test_selo_diagrama_do_codigo.py:85` · `app/core/tests/test_selo_diagrama_do_codigo.py:98` | Após restaurar o `.mmd`, o mapa ainda divergia. | O selo rejeitou a aresta plantada e aceitou os artefatos restaurados. | `1 → 0` |
+| Rota de correção | `app/chamados/views.py:1338` · `app/core/portas_da_tela.py:53` · `app/core/portas_da_tela.py:123` | Fora do censo. | Conta como porta de escrita sem `registrar_log` na view. A trilha de negócio é gravada pelos escritores abaixo. | Gerador `0` |
+| Módulos completos | `app/core/tests/test_selo_teste_sem_relogio.py:66` · `app/core/tests/test_selo_diagrama_do_codigo.py:42` | Três falhas reproduzidas no recorte. | Relógio `3/3` e diagrama `21/21`. | `0` em cada módulo |
+
+**Trilha da rota.** Escreve. `reabrir_por_colab` atualiza o contador e delega a reabertura a `reabrir_para_correcao`, que grava o ato com autor em `DecisaoPergunta`. Havendo chamado pai, `reabrir_por_colab` também tenta gravar a nota `pedido_de_correcao` em `FollowupChamado`. No limite, `anotar_contexto` grava o carimbo e a view tenta anexar a nota `supervisao_omissa`. Esses ramos têm trilha de negócio, sem evento próprio em `LogAuditoria`. `app/chamados/views.py:1342` `app/chamados/views.py:1354` `app/chamados/views.py:1369` `app/chamados/models.py:2389` `app/chamados/models.py:2537` `app/chamados/models.py:2545` `app/chamados/models.py:4926` `app/chamados/services/disputa_emissao.py:1699` `app/chamados/services/nota.py:103` `app/core/observ.py:152`
+
+**RED e mutantes.** Recolocar só a entrada de relógio derrubou apenas `test_a_lista_so_encolhe`. Restaurar só os contadores `171/150` derrubou apenas os dois testes de diagrama, ambos por divergência de `MAPA.md`. Cada mutante deu `rc=1`. Após restaurar a cura, o recorte e o `--check` do gerador deram `rc=0`. `app/core/tests/test_selo_teste_sem_relogio.py:74` `app/core/tests/test_selo_diagrama_do_codigo.py:46` `app/core/tests/test_selo_diagrama_do_codigo.py:98` `app/core/management/commands/gerar_diagrama.py:923`
+
+**Execução.** O comando nativo saiu com `rc=1` no import de `django.core`. Os resultados da tabela vieram dos selos existentes via `unittest` e da mesma função `gerar()` que o selo chama, com resolução de rotas por AST em memória. Suíte Django nativa [nao verificado]. `app/manage.py:11` `app/core/tests/test_selo_diagrama_do_codigo.py:29`
+
+```text
+Encolhe a lista de relógio e regenera o mapa de portas
+
+OBRA: E4C-F5-82-FALTA
+LEI-AKITA: origem=app/core/tests/test_selo_teste_sem_relogio.py:72 + app/core/management/commands/gerar_diagrama.py:841, testemunha=app/api/tests/test_chamados_v2_destino.py:20 + app/core/portas_da_tela.py:123, RED=app/core/tests/test_selo_teste_sem_relogio.py:74 + app/core/tests/test_selo_diagrama_do_codigo.py:46 e :98, quem-mais-le=bin/placar_code.sh:458 + app/core/tests/test_selo_diagrama_do_codigo.py:36, juizes novos=0, padrao=n/a (instrumento)
+```
+
+## 03/12 11:07 · sessao 34e7cd980b9a · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
+
+**RESUMO — Corrigi o C5 no vigia e atualizei os testes de seis grupos. C14 segue vermelho porque a correção exige mudar o valor esperado. O conjunto dos 25 verdes [nao verificado].** `app/chamados/services/vigia_fio.py:641`, `app/chamados/tests/test_e3_r3_c14_sem_banco.py:440`
+
+| Grupo | Sítio | Produção/teste | Lei ou fonte real | rc | [nao verificado]
+|---|---|---|---|---|
+| C5 no vigia | `app/chamados/services/vigia_fio.py:641`, `:655` | Produção | FIO-MORTO-DONO-NA-LISTA e L-099. O vigia lê o dono lavrado por dia. `BATIDA` e `CADASTRO` vão para `fio_do_admin`. Dia da lista sem dono fica em `sem_porta/e/dia_na_lista_dono_nenhum`. `app/docs/PROMPTS.md:1670`, `app/escala/services/cadastro_realidade.py:1247`, `app/chamados/services/vigia_fio.py:202`, `:273`, `:682` | `0` com a cura, `1` com o mutante. Três asserções executadas em memória com fontes sintéticas. ORM [nao verificado]. `app/escala/tests/test_classe_d_c5_por_dia.py:265`, `:275`, `:283` |
+| Lavrador do Retrato | `app/folha/tests/test_retrato_folha_quadros.py:1348`, `:1431`, `:1479` | Teste | O comando passa uma empresa com `pk`. O selo preserva o conjunto de chaves legadas e admite `tarefas_retencao`, que a lavra grava e o leitor trata como adição. `app/folha/management/commands/lavrar_retrato_folha.py:51`, `:65`, `app/folha/retrato_folha.py:1038`, `:1248`, `:1272` | `0`, 12 casos em memória. Módulo Django [nao verificado]. |
+| Dias retidos nos dublês do vigia | `app/chamados/tests/test_e4c_f5_voltaC_lotes.py:62`, `app/chamados/tests/test_e4c_f5_voltaC_sitios.py:142`, `app/chamados/tests/test_n1_perguntas_do_app.py:405`, `app/chamados/tests/test_sombra_c1_resolver_em_lote.py:55` | Teste | O retentor entrega `date` e `motivo`. Volta C usa `sem_celula` para a célula sem veredito. N1 e Sombra usam `espelho_furo` para a célula lavrada como `furo`. `app/folha/export.py:1393`, `:1437`, `:1439`, `app/chamados/services/tarefa_do_dia.py:908`, `app/chamados/tests/test_n1_perguntas_do_app.py:341` | ORM [nao verificado]. |
+| Links C11 | `app/chamados/tests/test_e3_r3_c11_sem_banco.py:47`, `:317` | Teste | LU-03. As linhas de teste levam o fio gravado e a publicação real da tarefa. Os asserts cobrem os dois dias de turno e `somente_decisao=1`. `app/folha/retrato_folha.py:1035`, `app/folha/portas_retencao.py:85`, `:89`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:928` | `0`, dois casos no recorte sem banco. |
+| Instante C15 | `app/chamados/tests/test_e3_r3_c15_sem_banco.py:278` | Teste | G2. O dublê acompanha o import de `publicacao_da_retencao`. A asserção continua cobrando o mesmo dia civil na retenção e no informativo. `app/folha/fora_da_folha.py:269`, `:274`, `:279`, `:295` | `0`, módulo sem banco. |
+| Marcas C14 | `app/chamados/tests/test_e3_r3_c14_sem_banco.py:440` | Teste, pendente | DESENHOS-DA-NOITE 2B e L-099. O drawer marca `dias_sem_porta` e `dias_sem_leitura`. Preservei a asserção literal conforme o brief. `app/folha/fora_da_folha.py:94`, `app/templates/folha/_retrato_o_que_fazer.html:46` | `1`, falha pelo conjunto de marcas. |
+| Contagem de asserts | `app/chamados/tests/test_e4c_f5_duble_conforme.py:20` | Teste | O selo AST passa de 136 para 137 pelo assert de persistência da publicação. `app/chamados/tests/test_e4c_f5_duble_conforme.py:29`, `:49`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:930` | `0`, selo e contraprova executados por AST. Módulo Django [nao verificado]. |
+| Ruff B023 | `app/chamados/tests/test_e3_r3_c5_sem_banco.py:137` | Teste | O Esmeril exige a cura na origem. A lambda recebe `tarefas` por argumento padrão, vinculado à iteração. `app/core/tests/test_contract_esmeril.py:22` | `0` na árvore com Ruff 0.17.4. Versão fixada 0.16.4 [nao verificado]. `app/requirements.txt:34` |
+
+**Mutante C5.** Em memória, troquei `if rota and publicacao['acao']['acao'] != 'c5':` por `if rota:`, restaurando o alcance original do `continue`. Os três casos falharam por classificação como `porta_acao`, com zero erros de execução. `app/chamados/services/vigia_fio.py:641`, `:648`, `app/escala/tests/test_classe_d_c5_por_dia.py:272`, `:278`, `:285`
+
+Os quatro casos identificados da `red_c2` deram `rc=0` em execução por AST. A execução integral e a certificação pelo Code e pelo opus [nao verificado]. A tentativa de carregar os módulos Django deu `rc=1` por dependência indisponível. `app/folha/tests/test_retrato_por_que_por_dia.py:1003`, `:1015`, `:1027`, `:1105`, `app/requirements.txt:13`
+
+```text
+Lê o dono lavrado do dia C5 no vigia e alinha os dublês ao Retrato
+
+OBRA: FIM-DE-SEMANA-JA-OS-6-DO-RETRATO
+LEI-AKITA: origem=app/escala/services/cadastro_realidade.py:1247, testemunha=dono_do_dia lido por ListaDoAdmin em app/chamados/services/vigia_fio.py:202, RED=app/escala/tests/test_classe_d_c5_por_dia.py:265/275/283, quem-mais-le=censo em app/chamados/services/vigia_fio.py:419 e tela C5 em app/escala/services/cadastro_realidade.py:1102, juizes novos=0, padrao=Single Source of Truth
+```
 
 ## 03/12 11:02 · sessao 2cb63d4437a1 · PISTA3-NA-ESTEIRA · verificador · origem=Code
 
@@ -436,299 +945,4 @@ S3, rubrica 0200. Os 13 casos e os seis valores de 22,00 h vêm da auditoria rel
 
 Dois plantões líquidos de 11 h, possivelmente 02 e 20/11, são uma hipótese para 22,00 h [não verificado]. A leitura útil é o `DiaPago.versao_motor` com `fd=0/1/?`, os minutos e a classificação gravados dos três dias, a decisão HE e o TXT arquivado. A cláusula aplicável e as datas efetivamente pagas pelo DP seguem [não verificado]. [regua_cct.py:396](/home/ronald/codex_ws/654fc5b2911263321450003c0d3c1f5b69bce916/app/core/regua_cct.py:396) [views.py:303](/home/ronald/codex_ws/654fc5b2911263321450003c0d3c1f5b69bce916/app/folha/views.py:303)
 
-## 03/12 10:34 · sessao f0125028e397 · - · - · origem=Ronald (tmux)
-
-A 8792 conta datas de `Ausencia` aprovada com efeito vigente `desconta`, dentro do corte da empresa. O exportador expande cada período, concatena as datas e grava `len(datas)` no registro 10, com um registro 11 por data. Sem deduplicação, períodos sobrepostos podem repetir datas. Com corte 21, a competência 11 vai de 21/10 a 20/11. [app/folha/export.py:87](/home/ronald/codex_ws/654fc5b2911263321450003c0d3c1f5b69bce916/app/folha/export.py:87) [app/folha/export.py:159](/home/ronald/codex_ws/654fc5b2911263321450003c0d3c1f5b69bce916/app/folha/export.py:159) [app/folha/export.py:179](/home/ronald/codex_ws/654fc5b2911263321450003c0d3c1f5b69bce916/app/folha/export.py:179) [app/folha/export.py:215](/home/ronald/codex_ws/654fc5b2911263321450003c0d3c1f5b69bce916/app/folha/export.py:215) [app/ponto/turnos.py:2871](/home/ronald/codex_ws/654fc5b2911263321450003c0d3c1f5b69bce916/app/ponto/turnos.py:2871) [app/ponto/janelas.py:10](/home/ronald/codex_ws/654fc5b2911263321450003c0d3c1f5b69bce916/app/ponto/janelas.py:10)
-
-O evento usado é `falta_diurna`, que lê a rubrica ativa da empresa com fallback global. Os minutos de falta têm rateio próprio em `DiaPago.horas_falta` e `detalhe['falta_min']`, e somam em horas no fechamento mensal. O export usa diretamente a lista de datas. [app/folha/export.py:844](/home/ronald/codex_ws/654fc5b2911263321450003c0d3c1f5b69bce916/app/folha/export.py:844) [app/folha/export.py:1102](/home/ronald/codex_ws/654fc5b2911263321450003c0d3c1f5b69bce916/app/folha/export.py:1102) [app/ponto/services/dia_pago.py:305](/home/ronald/codex_ws/654fc5b2911263321450003c0d3c1f5b69bce916/app/ponto/services/dia_pago.py:305) [app/ponto/services/fechamento.py:1028](/home/ronald/codex_ws/654fc5b2911263321450003c0d3c1f5b69bce916/app/ponto/services/fechamento.py:1028) [app/ponto/services/fechamento.py:1124](/home/ronald/codex_ws/654fc5b2911263321450003c0d3c1f5b69bce916/app/ponto/services/fechamento.py:1124)
-
-Causas previstas incluem datas fora do corte, ausência pendente ou rejeitada e efeito `abona` ou `suprime`. O catálogo padrão põe afastamento INSS em `suprime` e férias e licenças em `abona`. A porta humana veta `falta` quando o vínculo vigente responde que o dia está fora da jornada, e o contador do TXT ainda lê diretamente ausências aprovadas já armazenadas. O universo mensal inclui status `afastado` e exclui `desligado` com demissão anterior ao início ou sem data. O TXT manda demissão até o fim ao módulo de rescisão e aplica os demais filtros de código, férias com batida, cadastro zero com batida, espelho e homologação. [app/ponto/catalogo/ausencias.py:87](/home/ronald/codex_ws/654fc5b2911263321450003c0d3c1f5b69bce916/app/ponto/catalogo/ausencias.py:87) [app/ponto/catalogo/ausencias.py:331](/home/ronald/codex_ws/654fc5b2911263321450003c0d3c1f5b69bce916/app/ponto/catalogo/ausencias.py:331) [app/ponto/precedencia.py:536](/home/ronald/codex_ws/654fc5b2911263321450003c0d3c1f5b69bce916/app/ponto/precedencia.py:536) [app/ponto/services/fechamento.py:490](/home/ronald/codex_ws/654fc5b2911263321450003c0d3c1f5b69bce916/app/ponto/services/fechamento.py:490) [app/folha/export.py:54](/home/ronald/codex_ws/654fc5b2911263321450003c0d3c1f5b69bce916/app/folha/export.py:54) [app/folha/export.py:974](/home/ronald/codex_ws/654fc5b2911263321450003c0d3c1f5b69bce916/app/folha/export.py:974) [app/folha/export.py:1077](/home/ronald/codex_ws/654fc5b2911263321450003c0d3c1f5b69bce916/app/folha/export.py:1077)
-
-Os cinco casos e o critério do DP são [não verificado]. A comparação exige as datas correspondentes aos 25 dias no Domínio e as datas dos registros 11 do TXT gravado ou o motivo gravado de exclusão em `RetratoFolha`. [app/folha/export.py:233](/home/ronald/codex_ws/654fc5b2911263321450003c0d3c1f5b69bce916/app/folha/export.py:233) [app/folha/models.py:298](/home/ronald/codex_ws/654fc5b2911263321450003c0d3c1f5b69bce916/app/folha/models.py:298)
-
-## 03/12 10:33 · sessao c9395b9f07cc · FIO-DUP · leitura · origem=Code
-
-**CURA-NO-TESTE** para o caso rastreável pelo código. Classificação da inteira [nao verificado]. [app/chamados/tests/test_fio_disputa_resolvido.py:117](/home/ronald/codex_ws/a7bf3fe8c92d6405e8101399185057920677a9c8/app/chamados/tests/test_fio_disputa_resolvido.py:117)
-
-Comparei as duas cópias locais com `git diff --no-index`, em modo somente leitura e sem rodar a suíte. O recorte traz `rc=1`, mas omite os nomes dos testes que falharam, as linhas das pilhas e o resumo de `FAIL` e `ERROR`. A lista efetiva de falhas e o resultado da execução na base ficam [nao verificado]. [nao verificado]
-
-| Teste | Cai na base? | Causa | Sítio | Cura proposta | [nao verificado]
-|---|---|---|---|---|
-| `test_reconciliar_resolve_pergunta_orfa_via_signal` | **Não, pela leitura do caminho.** A base dispensava a guarda de conversa para a categoria `turno_aberto`. Presença entre as falhas do recorte [nao verificado]. [base/app/chamados/models.py:743](/home/ronald/codex_ws/57796e46069723f2bef312484fef88060963fa77/app/chamados/models.py:743) | A fixture cria uma pergunta com resposta e sem veredito. A batida coincide com a resposta, o que permitia ao C6 liberar o fecho na base. Na WT, a guarda recusa antes da mudança de estado que dispararia o S143. [test_fio_disputa_resolvido.py:47](/home/ronald/codex_ws/a7bf3fe8c92d6405e8101399185057920677a9c8/app/chamados/tests/test_fio_disputa_resolvido.py:47) [app/chamados/juizes.py:1529](/home/ronald/codex_ws/a7bf3fe8c92d6405e8101399185057920677a9c8/app/chamados/juizes.py:1529) [app/chamados/models.py:681](/home/ronald/codex_ws/a7bf3fe8c92d6405e8101399185057920677a9c8/app/chamados/models.py:681) | `app/chamados/models.py:717–720` passa a carga ao juiz e interrompe o fecho na recusa. `:739–744` estende a guarda aos chamados com PK, incluindo `turno_aberto`. [models.py:717](/home/ronald/codex_ws/a7bf3fe8c92d6405e8101399185057920677a9c8/app/chamados/models.py:717) [models.py:739](/home/ronald/codex_ws/a7bf3fe8c92d6405e8101399185057920677a9c8/app/chamados/models.py:739) | **No teste.** Usar `_disputa_com(ch, respondidas=(False,))` e manter a batida e as asserções do S143. Assim a fixture usa uma pergunta muda para exercitar a cascata. [test_fio_disputa_resolvido.py:56](/home/ronald/codex_ws/a7bf3fe8c92d6405e8101399185057920677a9c8/app/chamados/tests/test_fio_disputa_resolvido.py:56) |
-| `test_MORDE_falha_na_premissa_deixa_o_evento_do_colab_pendente` | Queda [nao verificado]. | A fixture injeta `RuntimeError: juiz da premissa` nas duas cópias. O reconciliador captura a exceção e a registra em `falhas`, que o teste confere. [test_c20_juiz3_outbox.py:323](/home/ronald/codex_ws/a7bf3fe8c92d6405e8101399185057920677a9c8/app/chamados/tests/test_c20_juiz3_outbox.py:323) | [app/chamados/reconciliador.py:1657](/home/ronald/codex_ws/a7bf3fe8c92d6405e8101399185057920677a9c8/app/chamados/reconciliador.py:1657) | A exceção injetada já existe na base e é alheia à obra. Cura para uma eventual falha do teste [nao verificado]. [teste na base:323](/home/ronald/codex_ws/57796e46069723f2bef312484fef88060963fa77/app/chamados/tests/test_c20_juiz3_outbox.py:323) |
-| `test_MORDE_lista_sem_resposta_nao_e_sem_porta_elegivel` e `test_MORDE_C_falha_da_C5_e_sem_resposta_no_vigia` | Queda [nao verificado]. | Ambos injetam `RuntimeError: c5`. A lista registra a exceção e, quando chamada pelo vigia, a propaga para a captura do vigia. [test_e4_backfill.py:149](/home/ronald/codex_ws/a7bf3fe8c92d6405e8101399185057920677a9c8/app/chamados/tests/test_e4_backfill.py:149) [test_classe_d_c5_por_dia.py:187](/home/ronald/codex_ws/a7bf3fe8c92d6405e8101399185057920677a9c8/app/escala/tests/test_classe_d_c5_por_dia.py:187) | [app/escala/services/cadastro_realidade.py:1044](/home/ronald/codex_ws/a7bf3fe8c92d6405e8101399185057920677a9c8/app/escala/services/cadastro_realidade.py:1044) [app/chamados/services/vigia_fio.py:196](/home/ronald/codex_ws/a7bf3fe8c92d6405e8101399185057920677a9c8/app/chamados/services/vigia_fio.py:196) | A injeção já existe na base e é alheia à obra. Cura para uma eventual falha [nao verificado]. [backfill na base:158](/home/ronald/codex_ws/57796e46069723f2bef312484fef88060963fa77/app/chamados/tests/test_e4_backfill.py:158) [C5 na base:194](/home/ronald/codex_ws/57796e46069723f2bef312484fef88060963fa77/app/escala/tests/test_classe_d_c5_por_dia.py:194) |
-| `test_RED_c7_recusa_rollback_nao_entrega` nas versões ORM e memória | Queda [nao verificado]. | As duas fixtures levantam `ValueError: resolver falhou depois de coletar` para verificar o rollback. O S143 captura a exceção. [test_e4b_c6_orm.py:305](/home/ronald/codex_ws/a7bf3fe8c92d6405e8101399185057920677a9c8/app/chamados/tests/test_e4b_c6_orm.py:305) [test_e4b_c6_memoria.py:281](/home/ronald/codex_ws/a7bf3fe8c92d6405e8101399185057920677a9c8/app/chamados/tests/test_e4b_c6_memoria.py:281) | [app/chamados/signals.py:118](/home/ronald/codex_ws/a7bf3fe8c92d6405e8101399185057920677a9c8/app/chamados/signals.py:118) | A injeção já existe na base e é alheia à obra. Cura para uma eventual falha [nao verificado]. [ORM na base:312](/home/ronald/codex_ws/57796e46069723f2bef312484fef88060963fa77/app/chamados/tests/test_e4b_c6_orm.py:312) [memória na base:284](/home/ronald/codex_ws/57796e46069723f2bef312484fef88060963fa77/app/chamados/tests/test_e4b_c6_memoria.py:284) |
-| `test_abrir_liga_celula`, compatível com o `KeyError` do recorte | Queda e correspondência com o recorte [nao verificado]. | A fixture chama `abrir()` com `modulo_origem='ponto'`. A abertura captura o `KeyError` do catálogo, registra o traceback e segue para o vínculo com a célula. [test_f1b_celula.py:17](/home/ronald/codex_ws/a7bf3fe8c92d6405e8101399185057920677a9c8/app/chamados/tests/test_f1b_celula.py:17) [app/core/observ.py:73](/home/ronald/codex_ws/a7bf3fe8c92d6405e8101399185057920677a9c8/app/core/observ.py:73) | [app/chamados/catalogo/modulos.py:216](/home/ronald/codex_ws/a7bf3fe8c92d6405e8101399185057920677a9c8/app/chamados/catalogo/modulos.py:216) [app/chamados/models.py:1013](/home/ronald/codex_ws/a7bf3fe8c92d6405e8101399185057920677a9c8/app/chamados/models.py:1013) | O caminho de captura já existe na base e é alheio à obra. Cura para uma eventual falha [nao verificado]. [base/app/chamados/models.py:1017](/home/ronald/codex_ws/57796e46069723f2bef312484fef88060963fa77/app/chamados/models.py:1017) |
-| `RuntimeError: boom` | Teste e queda [nao verificado]. | A mensagem é usada por mais de uma fixture, inclusive nos testes do registro da batida e do cron. [test_b5_registro_julga.py:22](/home/ronald/codex_ws/a7bf3fe8c92d6405e8101399185057920677a9c8/app/ponto/tests/test_b5_registro_julga.py:22) [test_fio_resolve_cron.py:91](/home/ronald/codex_ws/a7bf3fe8c92d6405e8101399185057920677a9c8/app/ponto/tests/test_fio_resolve_cron.py:91) | [nao verificado] | [nao verificado] |
-| `AttributeError` em `SimpleNamespace.celula_id` e tracebacks sem mensagem | Teste e queda [nao verificado]. | [nao verificado] | [nao verificado] | [nao verificado] | [nao verificado]
-
-## 03/12 10:23 · sessao 51a77c009845 · ABONO-X-SAIDA-ANTECIPADA · construtor · origem=Code
-
-**RESUMO** Itens 4 e 5 implementados. A falha na leitura anterior interrompe o `save`, e o abono usa a saída selecionada por `realizado_dos_turnos`. [app/ponto/signals.py:165](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/ponto/signals.py:165) · [app/escala/utils.py:2150](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/escala/utils.py:2150)
-
-| Item | Sítio | RED na base `29478d2c7` | Mutante | rc no ensaio |
-|---|---|---|---|---|
-| 4 | [app/ponto/signals.py:165](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/ponto/signals.py:165) | O `save` prossegue após a consulta lançar `DatabaseError`. [Teste:27](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/ponto/tests/test_abono_pre_save_leitura_anterior.py:27) | Recoloca `with engolir(...)` ao redor da consulta. A exceção volta a ser absorvida. | Base `1` · cura `0` · mutante `1` | [nao verificado]
-| 5 | [app/ponto/turnos.py:726](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/ponto/turnos.py:726) · [app/escala/utils.py:2150](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/escala/utils.py:2150) | `E08 S12 E13 E16`, parcial 13h–15h, dá 420 realizados e abona 60. A cura dá 420 e abono 0. O controle com `S16` e parcial 16h–17h dá 420 e abono 60 na base e na cura. [Teste:100](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/escala/tests/test_abono_parcial_sem_par_fechado.py:100) | Faz a grade voltar a buscar a saída com `_fim_fechado`. O abono posicional volta a 60. | Base `1` · cura `0` · mutante `1` | [nao verificado]
-
-Os códigos da tabela são do ensaio em memória com dependências Django simuladas. Nesse ensaio, 37 testes de abono e 38 da autoridade do realizado passaram (`rc=0`). O runner Django saiu com `rc=1` na importação de `django.core`, antes de executar testes. Suíte completa dos vizinhos e certificação pelo Code e pelo opus [nao verificado]. [app/manage.py:11](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/manage.py:11) [nao verificado]
-
-```text
-OBRA: ABONO-X-SAIDA-ANTECIPADA
-
-Propagar falha na leitura anterior da parcial e recortar o abono pela saída do realizado.
-
-LEI-AKITA (origem=app/ponto/signals.py:165 e app/ponto/turnos.py:726, testemunha=realizado_dos_turnos, RED=app/ponto/tests/test_abono_pre_save_leitura_anterior.py:27 e app/escala/tests/test_abono_parcial_sem_par_fechado.py:190, quem-mais-le=ata_do_dia em app/ponto/services/cartorio.py:788 e espelho em app/ponto/services/espelho.py:289, juizes novos=0, padrao=juiz unico)
-```
-
-## 03/12 10:21 · sessao 30d5fd9564c2 · PISTA3-CHROMIUM-SAI · verificador · origem=Code
-
-RESUMO: LIBERA | proximo: confirmar a suíte em Node e Chromium real [nao verificado] | onde: app/core/tests/smoke_feriado_chromium.js:330
-
-### 1. Os dois bloqueios da c10
-
-- **Falha CDP durante o encerramento — curado.** Na c10, o lançador escrevia `pronto:true` antes de iniciar a limpeza, e a guarda `!encerrando` descartava o crash da sessão. Se o filho fechasse em `0`, o lançador também saía em `0`. Na c11, `Inspector.targetCrashed` e `Inspector.detached` inesperado da sessão medida registram falha mesmo durante o encerramento. O lançador espera o fechamento, preserva as medidas e publica `pronto:false` com o motivo e saída `1`. O parser também continua lendo o lote após um quadro inválido, preservando o diagnóstico CDP seguinte. [r.md, seção 3](#1-os-dois-bloqueios-da-c10) · `smoke_feriado_chromium_sonda.js:17,27,41,105` · `smoke_feriado_chromium.js:330`
-- **Controles de falha esperada — curado.** Na c10, o lançador já invalidava os terminais com motivo, mas `_mede` exigia saída `0` e o validador exigia `pronto:true`. Na c11, o motivo esperado chega a `_mede`, que exige saída `1`. O validador exige o booleano `false`, as medidas e a etapa previstas para o controle e o motivo exato no JSON. `smoke_feriado_chromium.js:182` · `test_smoke_clique_feriado_vira_trabalho.py:532,537,546,548,613,799`
-
-### 2. Publicação de sucesso
-
-**Nenhum caminho encontrado no fluxo revisado.** A única escrita do veredito em stdout vem depois de `await cdp.encerra()` e da leitura de `cdp.erro`. A promessa resolve no `close` do filho, depois da verificação do seu código ou sinal. Erros de resposta, de pipe e de sessão registram saída `1`. Em memória, o fechamento normal publicou `pronto:true` e saída `0` depois do `close`. Crash, perda inesperada da sessão, saída `2` do filho e falhas nos pipes publicaram `pronto:false` e saída `1`. `smoke_feriado_chromium.js:324–335` · `smoke_feriado_chromium_sonda.js:17,39,90,105,118–139,153–159`
-
-### 3. Os três controles
-
-**Gatilho ausente, drawer fechado e exceção na medição exigem os três itens** — saída `1`, `pronto:false` e o motivo exato. Saída `0` falha na linha 614. Um JSON que só traz o motivo falha na linha 537. As medidas parciais previstas para cada falha são obrigatórias como evidência do controle. O caminho de sucesso exige `pronto:true` e etapa `medição concluída`. `test_smoke_clique_feriado_vira_trabalho.py:120–131,532–548,613–615,637–652,767–768`
-
-### 4. Onde os testes mordem [nao verificado]
-
-Conferi em memória os cenários JS com filho e pipes simulados e os cinco testes do validador extraídos para `unittest`. A execução integral em Node, Django e Chromium real fica [nao verificado]. `test_smoke_feriado_chromium.py:451–553` · `test_smoke_clique_feriado_vira_trabalho.py:812–856` [nao verificado]
-
-| Caso | Primeira asserção que acusa a regressão |
-|---|---|
-| Crash e sessão interrompida no encerramento | `test_smoke_feriado_chromium.py:458` exige `1`. Com a guarda e a publicação da c10, ambos saem em `0`. |
-| Quadro inválido seguido de erro no mesmo lote | `test_smoke_feriado_chromium.py:488` exige o diagnóstico de `Runtime.evaluate`. Com o parser da c10, só aparece o erro de JSON do fd 4. |
-| Filho sai em `2`, erro nos fd 3/4 e fechamento prematuro dos fd 3/4 | `test_smoke_feriado_chromium.py:603`, chamada por `:493,510,531,553`, reprova o `pronto:true` publicado pela c10. A linha 608 também confere o JSON completo com o motivo. | [nao verificado]
-| Três controles de falha esperada | `test_smoke_clique_feriado_vira_trabalho.py:614` reprova a saída `1` com a expectativa antiga. As linhas 817–820 verificam a aceitação de `false` e a rejeição de `true`. |
-| Etapa final, motivo no JSON, medidas obrigatórias e booleano estrito | `test_smoke_clique_feriado_vira_trabalho.py:827,836,847,855`, respectivamente. Os cinco testes passam com a c11. O teste de medidas ausentes também podia passar na c10 por rejeitar `pronto:false` antes de conferir as chaves. Na c11, retirar a exigência das chaves derruba esse teste. | [nao verificado]
-
-### 5. Capturas e escopo
-
-A rejeição nova no lançador passa por `falha`, e a do parser registra o fd. O callback vazio novo está no teste e consome a rejeição da promessa cuja falha o próprio teste exige ver no diagnóstico. `smoke_feriado_chromium.js:324–326` · `smoke_feriado_chromium_sonda.js:17–24,41–46` · `test_smoke_feriado_chromium.py:479–490` [nao verificado]
-
-O delta anexo contém só os três `smoke_feriado_chromium*.js` e os dois `test_smoke_*.py` indicados. Os cinco hashes de blob conferem com a cópia. A completude de `HEAD~1..HEAD` fica [nao verificado], pois a cópia veio sem metadados Git. `delta.diff:1`
-
-## 03/12 10:21 · sessao 920ef28d466f · E4C-F5-82-FALTA · verificador · origem=Code
-
-RESUMO — No RED_base, devem cair `chamados.tests.test_e4c_f5_82c3c_cartao_misto` pela recusa do POST e `api.tests.test_chamados_v2_destino` pela pergunta ausente no destino resolvido. [app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:431] [app/api/tests/test_chamados_v2_destino.py:73] Os três trechos `antes` ocorrem uma vez cada e as trocas compilam em memória. [app/chamados/views.py:1338] [app/api/views.py:2707] [app/api/views.py:1020] A lista inclui os três módulos com fixtures ajustadas e os quatro arquivos de código indicados no anexo. [app/chamados/tests/test_b8_smoke_portas.py:34] [app/chamados/tests/test_chamados_views_s109.py:118] [app/chamados/tests/test_regressao_etapa7.py:149] [app/chamados/services/fio.py:262] [app/chamados/views.py:1338] [app/api/views.py:1020] [app/templates/chamados/partials/_card_atendimento.html:202] A cópia não traz metadados Git. SHA pai, diff exato e execução dos testes Django [nao verificado]. [nao verificado]
-
-```json
-{
-  "pai": "[nao verificado]",
-  "modulos": [
-    "chamados.tests.test_e4c_f5_82c3c_cartao_misto",
-    "api.tests.test_chamados_v2_destino",
-    "chamados.tests.test_b8_smoke_portas",
-    "chamados.tests.test_chamados_views_s109",
-    "chamados.tests.test_regressao_etapa7"
-  ],
-  "codigo_da_volta": [
-    "app/api/views.py",
-    "app/chamados/services/fio.py",
-    "app/chamados/views.py",
-    "app/templates/chamados/partials/_card_atendimento.html"
-  ],
-  "mutantes": [
-    {
-      "nome": "MUT_POST_WEB",
-      "arquivo": "app/chamados/views.py",
-      "antes": "    estado = recusa_da_solicitacao_de_correcao(d, request.POST.get('chamado_id'))",
-      "depois": "    estado = None",
-      "deve_cair": "chamados.tests.test_e4c_f5_82c3c_cartao_misto"
-    },
-    {
-      "nome": "MUT_POST_REST",
-      "arquivo": "app/api/views.py",
-      "antes": "    estado = recusa_da_solicitacao_de_correcao(d, dados.get('chamado_id'))",
-      "depois": "    estado = None",
-      "deve_cair": "chamados.tests.test_e4c_f5_82c3c_cartao_misto"
-    },
-    {
-      "nome": "MUT_HX_ALVO_VIVO",
-      "arquivo": "app/api/views.py",
-      "antes": "        alvo = chamado_que_lista(p, p.disputa)",
-      "depois": "        alvo = p.disputa.chamado_id\n        if p.chamado_destino_id and p.chamado_destino.status_local in VIVOS:\n            alvo = p.chamado_destino_id",
-      "deve_cair": "api.tests.test_chamados_v2_destino"
-    }
-  ]
-}
-```
-
-## 03/12 10:17 · sessao 32dcfdc5df1b · RAZAO-DA-SOBRA · construtor · origem=Code
-
-RESUMO: a c16 restaura a marca de espúria com a razão do juiz e corrige a comparação do espelho por linha. Os cenários #1/#2 passaram em memória. A suíte de 14 módulos e o HTML==PDF integral na c16 ficam [nao verificado]. (`templates/colaboradores/partials/_calendario_grade.html:135`, `ponto/tests/test_razao_sobra_leitores.py:108`, `ponto/tests/test_razao_sobra_c11_sem_banco.py:128`, `ponto/tests/test_razao_sobra_c11_sem_banco.py:145`)
-
-| Item | Sítio | Causa | Correção | rc |
-|---|---|---|---|---|
-| (a) 10/11 e 11/11 | `ponto/tests/test_razao_sobra_leitores.py:108` | O `assertIn` comparava o dicionário inteiro, e o espelho acrescentava `hora`. | Comparar `batida_id`, `instante` e `razao` na linha do dia. `hora` é apresentação: o formatador compartilhado lê a hora lavrada ou extrai `HH:MM` do instante da própria ocorrência. (`ponto/services/espelho.py:874`, `escala/services/leitor_celula.py:180`) | `0` em sonda com o coletor em memória |
-| (b) Com `pode_veredito` | `templates/colaboradores/partials/_calendario_grade.html:136`, `colaboradores/tests/test_espuria_tela_retratar_orfa.py:39` | Os títulos passaram a publicar só a razão. | Publicar a marca e a razão no título da batida e no do menu. As duas portas continuam cobertas pelo teste. | `0` em Jinja adaptado. Django [nao verificado] |
-| (b) Sem `pode_veredito` | `templates/colaboradores/partials/_calendario_grade.html:136`, `colaboradores/tests/test_espuria_tela_retratar_orfa.py:46` | O título direto também passou a publicar só a razão. | Publicar a marca e a razão no título direto. O template usa `orfa` e `razao_orfa` já entregues pelo serviço. (`colaboradores/services/calendario.py:658`) | `0` em Jinja adaptado. Django [nao verificado] |
-
-**RED e mutantes.** No espelho, apaguei em memória um campo de cada vez da ocorrência publicada, mantendo `hora`. Cada mutante derrubou os dois subtestes com `rc=1`. Na grade, removi a marca dos três títulos e, em outro mutante, removi a razão. Cada mutante derrubou os dois testes de publicação com `rc=1` na sonda adaptada. (`ponto/tests/test_razao_sobra_leitores.py:108`, `templates/colaboradores/partials/_calendario_grade.html:136`, `colaboradores/tests/test_espuria_tela_retratar_orfa.py:39`)
-
-**Execução local.** Passaram 25 testes com `unittest`, incluindo #1/#2, quatro verificações AST da S3 com `unittest.TestCase` e cinco testes da grade na sonda Jinja. A renderização Django ficou bloqueada pela ausência de `django.template`. (`ponto/tests/test_razao_sobra_c11_sem_banco.py:128`, `ponto/tests/test_c7_razao_sobra_sem_banco.py:24`, `ponto/tests/test_razao_sobra_porta_pdf.py:174`, `ponto/tests/test_s3_leitor_nao_chama_motor.py:29`, `colaboradores/tests/test_espuria_tela_retratar_orfa.py:14`)
-
-**Suíte com banco para o Code.** O anexo identifica dois módulos nas falhas e omite a lista completa do `--only` [nao verificado]. O comando recebe em `MODULOS_RED_C15` os 14 labels originais, separados por espaço. (`bin/suite.sh:26`, `bin/suite.sh:219`)
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 ../bin/suite.sh \
-  --dir /home/ronald/wt-codex-razao-da-sobra-121013 \
-  --only "${MODULOS_RED_C15:?informe os 14 labels do --only original}"
-```
-
-```text
-RAZAO-DA-SOBRA c16: restaurar a marca de espúria e conferir a ocorrência por linha
-
-OBRA: RAZAO-DA-SOBRA
-LEI-AKITA: origem=ata e projeção da ocorrência (app/escala/services/leitor_celula.py:191), testemunha=grade do calendário (app/templates/colaboradores/partials/_calendario_grade.html:135) e espelho (app/ponto/services/espelho.py:874), RED=red_c15 GREEN 4 falhas, quem-mais-le=PDF (app/relatorios/pdf_espelho.py:841) e supra (app/ponto/supra_juiz.py:539), juizes novos=0, padrao=Single Source of Truth
-```
-
-## 03/12 10:16 · sessao 3111aedcfda2 · INTERVALO-SEM-PREVISTO · sonda · origem=Code
-
-**RESUMO** — (1) 41733 e 42642 têm escala 1648, tipo 35, `intervalo_indenizavel=True`, 720 min previstos e 0 marcos faltantes na ata atual. As quatro perguntas são anteriores à regeneração e o caminho pela ata é o mais compatível. `DADO RASPADO:3-9`, `app/chamados/services/fabrica_da_celula.py:52`, `app/ponto/services/cartorio.py:881`. (2) **66 abertas**, **26 na comp 11**, **0 sem dia**, **27 sem escala**. `DADO RASPADO:10-12`. (3) Mesma classe emissora de 40588 e contagem dessa classe **[nao verificado]**.
-
-| Empresa | Abertas em dia com `intervalo_indenizavel=True` | Dessas, na comp 11 | Sem dia | Sem escala | Fonte |
-|---|---:|---:|---:|---:|---|
-| 2 | 28 | 9 | 0 | 19 | `DADO RASPADO:10` |
-| 3 | 34 | 17 | 0 | 8 | `DADO RASPADO:11` |
-| 4 | 4 | 0 | 0 | 0 | `DADO RASPADO:12` |
-| **Total** | **66** | **26** | **0** | **27** | `DADO RASPADO:10-12` |
-
-A comp 11 vai de 21/10 a 20/11/2026. As referências a `DADO RASPADO` contam a partir da linha `sonda_leitura`. `DADO RASPADO:10-12`.
-
-| Chamado e célula do dia | Escala e ata atuais | Emissão registrada e regeneração (`−03:00`) |
-|---|---|---|
-| **41733**, célula **156953**, 28/11/2026 | Escala **1648**, tipo **35** (12×36), `True`, **720 min** (07:00–19:00), **0 min** de pausa prevista e **0** marcos faltantes. | Em 28/11, **63862** (`intervalo_saida`) às **12:30:12.132523** e **63911** (`intervalo_volta`) às **13:30:10.616600**. Regeneração em 03/12 às **09:41:26.607887**. `DADO RASPADO:3-5`. |
-| **42642**, célula **156957**, 02/12/2026 | Escala **1648**, tipo **35** (12×36), `True`, **720 min** (07:00–19:00), **0 min** de pausa prevista e **0** marcos faltantes. | Em 02/12, **65807** (`intervalo_saida`) às **12:30:11.444188** e **65843** (`intervalo_volta`) às **13:30:11.993996**. Regeneração em 03/12 às **09:41:26.613451**. `DADO RASPADO:7-9`. |
-
-**Caminho emissor.** Para os dois chamados, a hipótese mais compatível é **pela ata**. O DNA anterior guardado traz o tipo **297** e a pausa **12:00–13:00**. As perguntas saíram logo após o limite de **30 min** de cada marco, como prevê a fábrica pela ata. O repasse de `intervalo_ausente` exige a categoria e `marcos_faltantes` no contexto, ambos ausentes no retrato da sonda. O caminho efetivamente executado, os marcos faltantes e o valor cadastral no instante da emissão ficam **[nao verificado]**. `DADO RASPADO:3-9`, `app/chamados/services/fabrica_da_celula.py:52`, `app/ponto/services/cartorio.py:881`, `app/chamados/services/disputa_emissao.py:1149`.
-
-**Comparação com 40588.** Pelo critério pedido, é preciso comprovar o **mesmo caminho emissor** e a **mesma falta de leitura de `TipoEscala.intervalo_indenizavel`**. No código, a fábrica decide pelos marcos vencidos da ata e o repasse decide pelos marcos do contexto. Ambos os trechos formam os motivos sem uma consulta explícita ao campo. O número demonstrado para os dois chamados é **4 perguntas anteriores à regeneração**. Os totais **66** e **26** medem o cadastro atual da escala. A coincidência com 40588 pelo critério completo e o número de perguntas dessa classe ficam **[nao verificado]**. `app/chamados/services/fabrica_da_celula.py:52`, `app/chamados/services/disputa_emissao.py:1149`, `app/escala/models.py:108`, `DADO RASPADO:3-12`.
-
-## 03/12 10:16 · sessao 1a6a03c7f890 · ESCALA-NAO-DESCREVE · sonda · origem=Code
-
-**RESUMO — col991, 11/2026.** (1) HE 100% em 02/11, 15/11 e 20/11, toda em feriado, com 0 de folga trabalhada e de HE noturna (`DADO RASPADO:15`, `:24`, `:29`, `:30`). (2) DiaPago soma **21h04min / 21,058994166666666 h** e o FechamentoMensal grava **21h04min / 21,06 h**. Ante as **21h00min / 21,00 h** do holerite, a diferença é **+0h04min** na exibição, **+0,058994166666666 h** pela soma diária e **+0,06 h** pelo fechamento. Diferença por dia com o holerite [nao verificado] (`ENUNCIADO:9`, `DADO RASPADO:4`, `:30`). (3) 01/11 ficou fora da soma, com **0 min / 0h00min / 0,0 h** (`DADO RASPADO:32`). (4) Reflexo de DSR gravado **0h00min / 0,0 h**. HE 100% e DSR no TXT arquivado [nao verificado] (`DADO RASPADO:4`, `:31`, `:37`). (5) Falta gravada **0h00min / 0,00 h**, sem datas de falta (`DADO RASPADO:4`, `:30`).
-
-| Data | HE 100% (min) | HE 100% (h+min) | HE 100% (h decimal) | Feriado (min) | Folga trabalhada (min) | HE noturna (min) | Fonte |
-|---|---:|---:|---:|---:|---:|---:|---|
-| 21/10 | 0 | 0h00min | 0,0 | 0 | 0 | 0 | `DADO RASPADO:5` |
-| 23/10 | 0 | 0h00min | 0,0 | 0 | 0 | 0 | `DADO RASPADO:6` |
-| 24/10 | 0 | 0h00min | 0,0 | 0 | 0 | 0 | `DADO RASPADO:7` |
-| 25/10 | 0 | 0h00min | 0,0 | 0 | 0 | 0 | `DADO RASPADO:8` |
-| 26/10 | 0 | 0h00min | 0,0 | 0 | 0 | 0 | `DADO RASPADO:9` |
-| 27/10 | 0 | 0h00min | 0,0 | 0 | 0 | 0 | `DADO RASPADO:10` |
-| 28/10 | 0 | 0h00min | 0,0 | 0 | 0 | 0 | `DADO RASPADO:11` |
-| 30/10 | 0 | 0h00min | 0,0 | 0 | 0 | 0 | `DADO RASPADO:12` |
-| 31/10 | 0 | 0h00min | 0,0 | 0 | 0 | 0 | `DADO RASPADO:13` |
-| 01/11 | 0 | 0h00min | 0,0 | 0 | 0 | 0 | `DADO RASPADO:14` |
-| **02/11** | **423** | **7h03min** | **7,042927222222222** | **423** | 0 | 0 | `DADO RASPADO:15` |
-| 03/11 | 0 | 0h00min | 0,0 | 0 | 0 | 0 | `DADO RASPADO:16` |
-| 04/11 | 0 | 0h00min | 0,0 | 0 | 0 | 0 | `DADO RASPADO:17` |
-| 06/11 | 0 | 0h00min | 0,0 | 0 | 0 | 0 | `DADO RASPADO:18` |
-| 07/11 | 0 | 0h00min | 0,0 | 0 | 0 | 0 | `DADO RASPADO:19` |
-| 09/11 | 0 | 0h00min | 0,0 | 0 | 0 | 0 | `DADO RASPADO:20` |
-| 10/11 | 0 | 0h00min | 0,0 | 0 | 0 | 0 | `DADO RASPADO:21` |
-| 11/11 | 0 | 0h00min | 0,0 | 0 | 0 | 0 | `DADO RASPADO:22` |
-| 13/11 | 0 | 0h00min | 0,0 | 0 | 0 | 0 | `DADO RASPADO:23` |
-| **15/11** | **422** | **7h02min** | **7,026201944444444** | **422** | 0 | 0 | `DADO RASPADO:24` |
-| 16/11 | 0 | 0h00min | 0,0 | 0 | 0 | 0 | `DADO RASPADO:25` |
-| 17/11 | 0 | 0h00min | 0,0 | 0 | 0 | 0 | `DADO RASPADO:26` |
-| 18/11 | 0 | 0h00min | 0,0 | 0 | 0 | 0 | `DADO RASPADO:27` |
-| **20/11** | **419** | **6h59min** | **6,989865** | **419** | 0 | 0 | `DADO RASPADO:28` |
-| **Soma DiaPago** | **1.264** | **21h04min** | **21,058994166666666** | **1.264** | 0 | 0 | `DADO RASPADO:30` |
-| **FechamentoMensal** | **1.264** | **21h04min** | **21,06** | **1.264** | 0 | 0 | `DADO RASPADO:4` |
-
-- **DSR.** O FechamentoMensal `6051` e o ajuste DiaPago `3135324` registram **0h00min / 0,0 h** de reflexo. O fechamento registra **4 semanas OK e 1 perdida**. (`DADO RASPADO:4`, `:31`; [app/ponto/models.py:468](/home/ronald/codex_ws/29af96c2e617238189c56a9f2c1edf3a359b697d/app/ponto/models.py:468))
-- **TXT.** A sonda aponta o código **0200**, tipo **horas**, no cadastro atual de HE 100% diurna, HE de feriado diurna e folga trabalhada diurna. O exportador da cópia deixa o cálculo do reflexo de DSR para o Domínio. A sonda não encontrou registro do TXT para a empresa atual e a competência, então as linhas e quantidades efetivamente exportadas de HE 100% e DSR ficam [nao verificado]. (`DADO RASPADO:33–37`; [app/folha/export.py:453](/home/ronald/codex_ws/29af96c2e617238189c56a9f2c1edf3a359b697d/app/folha/export.py:453), [app/folha/export.py:467](/home/ronald/codex_ws/29af96c2e617238189c56a9f2c1edf3a359b697d/app/folha/export.py:467))
-
-`DADO RASPADO` conta as linhas do bloco fornecido a partir de `sonda_leitura`, incluindo a linha em branco. `ENUNCIADO` conta as linhas do pedido a partir de `OBRA`. Os minutos inteiros seguem a apresentação h+min da sonda. Dias sem linha no trecho fornecido ficam [nao verificado].
-
-## 03/12 10:13 · sessao 2c05ca2db878 · TELA-VOLTA-AO-CONTEXTO · leitura · origem=Code
-
-**RESUMO: 75 views administrativas inventariadas. 70 têm pelo menos um fluxo sem o contexto completo, 11 podem redirecionar para destino recebido sem validação equivalente à do Django, e 1 usa a validação de host e protocolo.** `app/core/portas_da_tela.py:103`, `app/core/respostas.py:63`, `app/chamados/views.py:56`, `app/ponto/views.py:3602`
-
-A unidade é **uma view de escrita**, incluindo os verbos que ela despacha e os clientes JavaScript que consomem JSON. O recorte cobre regularização de chamados, ponto, ausências, HE, fechamento, folgas, escala, agenda, cobertura e férias. Criar e editar calendário de folgas são duas rotas da mesma view. A leitura é estática. A execução no navegador e a correspondência do checkout com o hash informado ficam [nao verificado]. `app/core/portas_da_tela.py:103`, `app/config/urls.py:26`, `app/escala/urls.py:36`
-
-**Como ler.** **SEM** marca perda de pelo menos um dos quatro elementos aplicáveis em um fluxo da porta, mesmo quando parte do contexto sobrevive. `—` indica que a resposta não transporta o campo. `Em tela` indica permanência no DOM de origem. `Scroll da base` depende de um evento de submit e do mesmo path no POST clássico. Em HTMX, a base restaura a janela e o scroll de um alvo com `id`. Nas portas que usam `resposta_acao`, **302** descreve o ramo clássico. O ramo HTMX devolve **204 + `HX-Trigger`**. `app/templates/base.html:401`, `app/templates/base_app.html:157`, `app/core/respostas.py:63`
-
-| Porta | Arquivo:linha | Devolve para | Colab | Mês/ano | Filtros | Posição | `next` validado |
-|---|---|---|---|---|---|---|---|
-| **SEM** · Detalhe local: responder, aprovar exceção, aceitar folga de limbo, corroborar/realocar escala, pedir confirmação, regularizar disputa, aplicar declaração, validar/recusar/corrigir pergunta, decidir geofence | `app/chamados/views.py:359` | 302 ao detalhe local por padrão. Validar, recusar e corrigir podem renderizar só o cartão em HX. `app/chamados/views.py:394`, `:419`, `:434`, `:475`, `:531`, `:546` | Pelo chamado ou cartão | Em tela no cartão | Em tela no cartão. O 302 padrão perde a query | Cartão no lugar em HX. Scroll condicional no clássico | POST `next_url`, teste de prefixo apenas. `app/chamados/views.py:56` |
-| **SEM** · Fio completo: responder/mudar status, decidir proposta de escala, pedidos de confirmação, atos de disputa e geofence | `app/chamados/views.py:667` | 302 ao fio do colaborador ou render do fragmento de modal, conforme o verbo. `app/chamados/views.py:675`, `app/chamados/services/fio.py:645`, `:660`, `:684`, `:709`, `:874` | Sim | — | O 302 descarta a query de origem | Scroll da base no mesmo path. Ramo de fragmento pode devolver o modal como documento | GET `next`/`voltar` sem validação no **link** Voltar. O POST não o usa. `app/chamados/views.py:698`, `app/templates/chamados/fio_colaborador.html:10` |
-| **SEM** · Modal do fio: responder/mudar status, validar/recusar/corrigir, regularizar/reabrir disputa, iniciar disputa de órfãos, decidir proposta e geofence | `app/chamados/views.py:877` | Render HX do fio no painel lateral. `app/chamados/views.py:935`, `:959`, `app/chamados/services/fio.py:645`, `:700`, `:732`, `:791`, `:809` | Sim | Em tela, se aplicável | Central em tela. O render recompõe `modo` pela query do POST | Scroll do alvo. Geofence pede foco no **próximo** chamado. `app/templates/chamados/partials/modal_fio.html:69`, `:543` | — |
-| **SEM** · Conferir data da pergunta | `app/chamados/views.py:1295` | HX 204, `hx-swap="none"`. Clássico 302 ao Referer ou `/`. `app/chamados/views.py:1317`, `app/templates/chamados/partials/modal_fio.html:175` | Em tela no HX, variável no 302 | Idem | Idem | Em tela no HX. Sem âncora no 302 | `HTTP_REFERER` sem validação no clássico. `app/core/respostas.py:70` |
-| **SEM** · Reabrir ou recobrar disputa pela supervisão | `app/chamados/views.py:1375` | 302 ao detalhe local ou render HX do modal do mesmo colaborador. `app/chamados/views.py:1399` | Sim | Em tela no HX | Em tela no HX. 302 sem query | Painel em HX. 302 sem âncora | O formulário do modal envia `next_url`, que a view ignora. `app/templates/chamados/partials/modal_fio.html:405` |
-| **SEM** · Encerrar disputa e decidir perguntas selecionadas | `app/chamados/views_disputa_admin.py:63` | Render de `chamados/disputa_admin.html` na URL do POST. `app/chamados/views_disputa_admin.py:43`, `:110` | Sim | — | Só `app=1` no formulário, quando presente | Sem foco na disputa selecionada. `app/templates/chamados/disputa_admin.html:14` | — |
-| Validar inline na Central | `app/chamados/views_cobrar.py:145` | JSON e aviso. O JS só pede refresh da lista se o alvo tiver `hx-get`, ausente no contêiner da Central. `app/chamados/views_cobrar.py:231`, `app/templates/chamados/partials/_lista_chamados.html:143`, `:163`, `app/templates/chamados/painel_gestao.html:237` | Em tela | Em tela | Em tela | Em tela no retorno imediato | — |
-| **SEM** · Validar lote pelo Copiloto | `app/chamados/views_cobrar.py:250` | JSON, resultado no chat. `app/chamados/views_cobrar.py:283`, `app/templates/core/_copiloto.html:247` | Em tela de origem, lote múltiplo | Em tela | Em tela | Chat rola ao fim. `app/templates/core/_copiloto.html:157` | — |
-| Validar lote pela prévia da Central | `app/chamados/views_cobrar.py:390` | Render HX do resultado no lugar da prévia. `app/chamados/views_cobrar.py:404`, `app/templates/chamados/partials/_lote_preview.html:21` | Origem em tela, lote múltiplo | Em tela | Em tela | Mesmo painel e alvo | — |
-| **SEM** · Criar lote de regularização externa | `app/chamados/views_regularizacao.py:42` | 302 ao editor do lote. `app/chamados/views_regularizacao.py:55` | Pelo lote | — | — | Troca de página | — |
-| **SEM** · Adicionar, corrigir ou retirar marcação dentro do lote externo | `app/chamados/views_regularizacao.py:74` | 302 ao editor. `app/chamados/views_regularizacao.py:102`, `:131` | Pelo lote | — | — | Scroll da base, sem foco no item | — |
-| **SEM** · Remover item do lote externo | `app/chamados/views_regularizacao.py:137` | 302 ao editor. `app/chamados/views_regularizacao.py:148` | Pelo lote | — | — | Scroll da base, sem foco no item | — |
-| **SEM** · Enviar lote externo ao colaborador | `app/chamados/views_regularizacao.py:154` | 302 ao painel de regularizações do colaborador. `app/chamados/views_regularizacao.py:182` | Sim | — | — | Troca de página | — |
-| **SEM** · Cobrar pergunta pelo dia do calendário | `app/chamados/views_cobrar.py:324` | 302 por `volta`, padrão ficha do colaborador. `app/chamados/views_cobrar.py:342`, `app/templates/ponto/partials/_veredito_dia.html:19` | Sim na ficha | — no formulário do calendário | — | Sem foco no dia | POST `volta` sem validação. Recusas antecipadas admitem Referer. `app/chamados/views_cobrar.py:331` |
-| **SEM** · Regularização manual no diagnóstico do colaborador | `app/colaboradores/views.py:3025` | 302 ao Painel Situacional sem query. `app/colaboradores/views.py:3063`, `:2643` | — | — | Perde período/filtros do painel | Fecha o contexto do colaborador | — |
-| **SEM** · Inverter tipo de marcação | `app/ponto/views.py:3443` | 302 por `volta`. Na grade, ficha. Na fila de flip, a própria fila. Padrão da view, espelho por `colab`. `app/ponto/views.py:3450`, `app/colaboradores/views.py:2032`, `app/templates/ponto/flip_fila.html:16` | Sim na ficha/espelho. Fila sem seleção | — | Só `dias` na fila de flip | Sem foco na marcação | POST `volta` sem validação. Referer na recusa de permissão |
-| **SEM** · Retratar marcação | `app/ponto/views.py:3457` | 302 por `volta`. Grade envia ficha. Padrão, espelho por `colab`. `app/ponto/views.py:3465`, `app/templates/colaboradores/partials/_calendario_grade.html:134` | Sim | — | — | Sem foco na marcação | POST `volta` sem validação. Referer na recusa de permissão |
-| **SEM** · Desfazer retratação | `app/ponto/views.py:3469` | Mesmo retorno da retratação. `app/ponto/views.py:3476`, `app/templates/colaboradores/partials/_calendario_grade.html:134` | Sim | — | — | Sem foco na marcação | POST `volta` sem validação. Referer na recusa de permissão |
-| **SEM** · Decidir par-relâmpago | `app/ponto/views.py:3482` | 302 a Cadastro × Realidade. `app/ponto/views.py:3489`, `:3503` | — | — | — | Scroll da base, sem âncora na linha | — |
-| **SEM** · Resolver dia ou lote: trabalhou, faltou, justificou/abonou | `app/ponto/views.py:3521` | 302 por `volta`. Grade e diagnóstico mandam a ficha. Sem `volta`, espelho com `colab`, mês e ano do primeiro dia recebido. `app/ponto/views.py:3541`, `app/colaboradores/views.py:2032`, `app/colaboradores/services/drawer.py:162` | Sim | Só no fallback. É o mês do ato | Perde modo, dia em foco e demais filtros da grade | Sem foco na célula | POST `volta` sem validação. Referer nas recusas sem destino |
-| **SEM** · Tornar feriado dia de trabalho | `app/ponto/views.py:3596` | 302 para `volta` validado. A grade manda ficha do colaborador, também usada como fallback. `app/ponto/views.py:3602`, `:3621`, `app/colaboradores/views.py:2037` | Sim | — | — | Sem âncora na célula | **Sim**, host atual e protocolo. `app/ponto/views.py:3604` |
-| **SEM** · Aprovar justificativa | `app/ponto/views.py:1943` | 302 à fila de justificativas. `app/ponto/views.py:1950` | — | — | Perde `status`, `empresa`, `q`. `app/ponto/views.py:1732` | Perde painel do item | — |
-| **SEM** · Rejeitar justificativa | `app/ponto/views.py:1955` | 302 à fila de justificativas. `app/ponto/views.py:1962` | — | — | — | Perde painel do item | — |
-| **SEM** · Aprovar justificativas em lote | `app/ponto/views.py:1795` | 302 à fila de justificativas. `app/ponto/views.py:1888` | — | — | — | Scroll da base, sem seleção do lote | — |
-| **SEM** · Rejeitar justificativas em lote | `app/ponto/views.py:1891` | 302 à fila de justificativas. `app/ponto/views.py:1940` | — | — | — | Scroll da base, sem seleção do lote | — |
-| **SEM** · Materializar saída retroativa | `app/ponto/views.py:3289` | 302 à fila no aceite. Recusa volta ao formulário `jid`. `app/ponto/views.py:3330` | Pelo `jid` só na recusa | — | — | Sem foco na fila | — |
-| **SEM** · Lançar ausência ou abono | `app/ponto/views.py:2505` | 302 ao formulário de lançamento. Há recusas por render da página. `app/ponto/views.py:2607`, `:2632` | — | — | — | Scroll da base, sem foco no lançamento | — |
-| **SEM** · Aprovar ausência | `app/ponto/views.py:2774` | 302 à lista de ausências. `app/ponto/views.py:2832` | — | — | — | Perde painel | — |
-| **SEM** · Rejeitar ausência | `app/ponto/views.py:2858` | 302 à lista de ausências. `app/ponto/views.py:2893` | — | — | — | Perde painel | — |
-| **SEM** · Cancelar ausência individual | `app/ponto/views.py:2901` | 302 à lista de ausências. `app/ponto/views.py:2923` | — | — | — | Perde painel | — |
-| **SEM** · Declarar/editar horário de ausência parcial | `app/ponto/views.py:2840` | 302 à lista de ausências. `app/ponto/views.py:2846`, `:2854` | — | — | — | Perde painel | — |
-| **SEM** · Editar ausência | `app/ponto/views.py:2934` | O drawer faz POST com `HX-Request`, recebe 204 e recarrega a mesma URL. Clássico 302 à lista sem query. `app/ponto/views.py:2998`, `app/templates/ponto/ausencias.html:257` | Reabre o registro se a linha ainda existir | Sim no reload | Sim no reload | Reabre condicionalmente pelo ID, sem restaurar a posição interna. `app/templates/ponto/ausencias.html:201` | — |
-| **SEM** · Anexar/substituir documento de ausência | `app/ponto/views.py:2169` | 302 à lista de ausências. `app/ponto/views.py:2191` | — | — | — | Perde painel | — |
-| **SEM** · Reverter rejeição de ausência | `app/ponto/views.py:2744` | 302 por `volta` ou à lista. O template pede `volta_url`, que a view do painel não fornece. `app/ponto/views.py:2756`, `:2111`, `app/templates/ponto/partials/painel_ausencia.html:294` | — no retorno padrão | — | — | Perde painel | POST `volta` sem validação |
-| **SEM** · Aprovar ausências em lote | `app/ponto/views.py:2384` | JSON, depois reload da URL atual. `app/ponto/views.py:2420`, `app/templates/ponto/ausencias.html:308` | Se já filtrado na URL | Sim, pela URL | Sim, pela URL | Seleção e posição do lote sem restauro explícito | — |
-| **SEM** · Rejeitar ausências em lote | `app/ponto/views.py:2425` | JSON, depois reload da URL atual. `app/ponto/views.py:2456`, `app/templates/ponto/ausencias.html:321` | Se já filtrado na URL | Sim, pela URL | Sim, pela URL | Seleção e posição do lote sem restauro explícito | — |
-| **SEM** · Cancelar ausências em lote | `app/ponto/views.py:2461` | JSON, depois reload da URL atual. `app/ponto/views.py:2500`, `app/templates/ponto/ausencias.html:278` | Se já filtrado na URL | Sim, pela URL | Sim, pela URL | Seleção e posição do lote sem restauro explícito | — |
-| **SEM** · Decidir HE de um dia | `app/ponto/views.py:515` | 302 por `voltar` ou para Gestão de HE. A tela envia `get_full_path`. `app/ponto/views.py:540`, `app/templates/ponto/gestao_he.html:260` | Se `colab` já estava na URL | Pela query | Pela query | Sem foco novo. `form.submit()` passa fora do listener de scroll. `app/templates/ponto/gestao_he.html:422` | POST `voltar` sem validação |
-| **SEM** · Recusar/dar ciência de HE em lote | `app/ponto/views.py:565` | 302 por `voltar` ou para Gestão de HE. `app/ponto/views.py:588`, `app/templates/ponto/gestao_he.html:76`, `:150` | Se já filtrado na URL | Pela query | Pela query | Sem foco novo. Envio por `form.submit()`. `app/templates/ponto/gestao_he.html:349`, `:359` | POST `voltar` sem validação |
-| **SEM** · Autorizar HE do período | `app/ponto/views.py:744` | 302 por `voltar` retransmitido pela prévia. `app/ponto/views.py:667`, `:784`, `app/templates/ponto/gestao_he_periodo_previa.html:86` | Se já filtrado na URL | Pela query | Pela query | A prévia troca o path e envia por `form.submit()`. `app/templates/ponto/gestao_he_periodo_previa.html:111` | POST `voltar` sem validação |
-| **SEM** · Recalcular fechamento | `app/ponto/views.py:1258` | 302 a `/ponto/fechamento/`. `app/ponto/views.py:1272`, `:1285` | — | Sim | Só `empresa` | Sem alvo para reabrir linha/painel | — |
-| **SEM** · Aprovar fechamento em lote | `app/ponto/views.py:1289` | 302 ao fechamento. `app/ponto/views.py:1411` | — | Sim | Só `empresa` | Sem foco no lote | — |
-| **SEM** · Reavaliar fechamentos vazios | `app/ponto/views.py:1415` | 302 ao fechamento. `app/ponto/views.py:1460` | — | Sim | Só `empresa` | Sem foco no lote | — |
-| **SEM** · Reabrir fechamento de um colaborador | `app/ponto/views.py:1466` | 302 ao fechamento geral. `app/ponto/views.py:1487` | — | Sim | Só `empresa` | Perde painel do colaborador | — |
-| **SEM** · Aprovar fechamento de um colaborador | `app/ponto/views.py:1493` | 302 ao fechamento geral. `app/ponto/views.py:1548` | — | Sim | Só `empresa` | Perde painel do colaborador | — |
-| **SEM** · Reabrir competência | `app/ponto/views.py:1552` | 302 ao fechamento. `app/ponto/views.py:1580` | — | Sim | Só `empresa` | Sem foco explícito | — |
-| Lançar/retirar folga individual na grade | `app/escala/views_plano_folgas.py:103` | JSON, JS repinta a mesma célula. `app/escala/views_plano_folgas.py:156`, `app/templates/escala/plano_folgas.html:144` | Mesma linha | Em tela | Em tela | Mesma célula | — |
-| Aplicar folgas em lote na grade | `app/escala/views_plano_folgas.py:161` | JSON, JS repinta as células aceitas. `app/escala/views_plano_folgas.py:207`, `app/templates/escala/plano_folgas.html:203` | Mesmas linhas | Em tela | Em tela | Mesma grade | — |
-| Vincular calendário de folga ao colaborador | `app/colaboradores/views.py:218` | HX 200 com aviso e `hx-swap="none"`. JSON para cliente comum. `app/colaboradores/views.py:257`, `app/templates/colaboradores/partials/painel_vinculo.html:191` | Em tela no fluxo HX | Em tela | Em tela | Mesmo painel no fluxo HX | — |
-| **SEM** · Aplicar calendário de folga ao tipo de escala | `app/escala/views.py:379` | JSON de resultado. Cliente de tela [nao verificado]. `app/escala/views.py:425`, `app/escala/urls.py:39` | — | — | — | Sem posição na resposta | — |
-| **SEM** · Criar/editar calendário de folgas | `app/escala/views.py:319` | 302 à lista de calendários. Na recusa, volta ao `request.path`. `app/escala/views.py:363` | — | — | — | Sem foco no calendário salvo | — |
-| **SEM** · Corroborar régua em Cadastro × Realidade | `app/escala/views.py:459` | 302 à lista. `app/escala/views.py:443`, `:455` | — | — | — | Scroll da base, sem alvo da linha | — |
-| **SEM** · Realocar pela régua em Cadastro × Realidade | `app/escala/views.py:466` | 302 à lista. `app/escala/views.py:455`, `:475` | — | — | — | Scroll da base, sem alvo da linha | — |
-| **SEM** · Aplicar proposta de escala da lista | `app/escala/views.py:479` | 302 à lista. `app/escala/views.py:511` | — | — | — | Scroll da base, sem alvo da linha | — |
-| **SEM** · Corrigir vínculo de posto | `app/colaboradores/views.py:328` | Render HX da linha ou 302 a Vínculos. `app/colaboradores/views.py:392`, `:394`, `app/templates/colaboradores/partials/painel_vinculo.html:112` | No HX | Em tela no HX | Em tela no HX. 302 sem query | Mesma linha no HX. Sem foco no 302 | — |
-| **SEM** · Corrigir vínculo de escala ou enviar para aceite | `app/colaboradores/views.py:398` | Render da linha no aceite e no HX. Ramo clássico comum 302 a Vínculos. `app/colaboradores/views.py:450`, `:473` | No render | Em tela no HX | Em tela no HX. 302 sem query | Mesma linha no HX. Sem foco no 302 | — |
-| **SEM** · Criar bloco de agenda | `app/colaboradores/views.py:2338` | JSON. Cliente recria o editor do mesmo dia. `app/colaboradores/views.py:2381`, `app/templates/colaboradores/partials/agenda_edit_dia.html:176`, `:217` | Sim | Pelo dia editado | Página de fundo em tela | O editor é substituído inteiro | — |
-| **SEM** · Remover bloco de agenda, `DELETE` | `app/colaboradores/views.py:2392` | JSON. Cliente recria o editor do mesmo dia. `app/colaboradores/views.py:2412`, `app/templates/colaboradores/partials/agenda_edit_dia.html:197`, `:217` | Sim | Pelo dia editado | Página de fundo em tela | O editor é substituído inteiro | — |
-| **SEM** · Enviar agenda para aceite | `app/colaboradores/views.py:2417` | JSON. Cliente fecha o modal. `app/colaboradores/views.py:2469`, `app/templates/colaboradores/partials/agenda_modal.html:201` | Sai do modal do colab | Perde semana do modal | Página de fundo em tela | Fecha o modal | — |
-| **SEM** · Designar cobertura | `app/ponto/views.py:3220` | JSON. Cliente fecha o modal e dispara refresh do painel ou reload. `app/ponto/services/cobertura.py:22`, `app/templates/core/painel_operacional.html:423`, `:431` | Sem foco no titular/substituto | Sem a janela do modal | Página de fundo ou URL atual | Fecha o modal | — |
-| **SEM** · Desvincular colaborador de uma escala | `app/escala/views.py:259` | JSON `ok`. Cliente de tela [nao verificado]. `app/escala/views.py:282`, `app/escala/urls.py:33` | — | — | — | Sem posição na resposta | — |
-| **SEM** · Agendar férias | `app/ferias/views.py:288` | Render HX da seção de férias ou 302 ao saldo do colab. `app/ferias/views.py:329`, `:876` | Sim | Em tela no HX | Em tela no HX. 302 sem query | Seção em HX. Clássico sem foco | — |
-| **SEM** · Cancelar agendamento de férias | `app/ferias/views.py:348` | Seção HX ou 302 ao saldo. `app/ferias/views.py:366` | Sim | Em tela no HX | Em tela no HX. 302 sem query | Seção em HX. Clássico sem foco | — |
-| **SEM** · Cancelar férias como admin | `app/ferias/views.py:371` | Seção HX ou 302 ao saldo. `app/ferias/views.py:382` | Sim | Em tela no HX | Em tela no HX. 302 sem query | Seção em HX. Clássico sem foco | — |
-| **SEM** · Corrigir férias concluídas | `app/ferias/views.py:420` | Seção HX ou 302 ao saldo. `app/ferias/views.py:430` | Sim | Em tela no HX | Em tela no HX. 302 sem query | Seção em HX. Clássico sem foco | — |
-| **SEM** · Corrigir datas de férias como admin | `app/ferias/views.py:470` | Seção HX ou 302 ao saldo. `app/ferias/views.py:493` | Sim | Em tela no HX | Em tela no HX. 302 sem query | Seção em HX. Clássico sem foco | — |
-| **SEM** · Cancelar férias em massa | `app/ferias/views.py:574` | 302 ao próprio can
-
-[truncado em 20000 de 23704 caracteres]
-
-_9870 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9879 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
