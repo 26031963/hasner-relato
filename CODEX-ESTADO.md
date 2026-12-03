@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 14:42** · publicado em **03/12/2026 14:44** (UTC-3)
+> Ultima resposta processada: **03/12/2026 14:50** · publicado em **03/12/2026 14:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 14:50 · sessao 0f58710164e9 · RAMO2-HERANCA-VAO · leitura · origem=Code
+
+RESUMO: A=2 B=6 C=5 | exportada tocada: nao sei | proximo: dono ESTRUTURA — pareamento da borda
+
+Contagem por **competência × ID × rubrica**: 13 deltas em 8 IDs, no par `a7db5c67a → 848b71c76`. [comparacao.txt:1–23, anexo] [PROXIMO.md:2–3, anexo]
+
+| Comp. | ID | Rubrica, antes → obra | Classe e ramo |
+|---|---:|---|---|
+| 10 | 297 | `horas_reflexo_dsr` 0,8367 → 0,6529 | **A — HERANÇA.** A semana das extras e o divisor de dias trabalhados passam a usar o dia publicado da jornada. O teste da obra fixa esse comportamento. Semana, classe do motor e parcela exata do delta [nao verificado]. [comparacao.txt:4, anexo] [app/docs/PROMPTS.md:3328] [app/ponto/motor_calculo_v2.py:2850–2874 e 3679–3695] [app/ponto/tests/test_ramo2_heranca_vao.py:383–394 e 430–436] | [nao verificado]
+| 11 | 82 | `horas_extras` 8,18 → 15,29<br>`horas_extras_100` 6,96 → 14,07<br>`horas_extras_100_feriado` 6,96 → 14,07 | **C nas três.** Os três `+7,11 h` têm a assinatura da dobra de feriado. O fechamento propaga a dobra às três rubricas tanto a partir dos períodos normais quanto pela promoção de folga trabalhada. Para ligar o delta à herança autorizada, faltam os pares antes/depois, o dia publicado e o caminho da dobra. [nao verificado] [comparacao.txt:14, anexo] [app/ponto/motor_calculo_v2.py:1918–1939 e 2595–2629] [app/ponto/calculador/regras.py:404–432] [app/ponto/services/fechamento.py:1109–1128] [app/docs/CORTES.md:654] | [nao verificado]
+| 11 | 82 | `inconsistencias` 3 → 2 | **B — pareamento da borda.** Mudou a contagem de anomalias emitidas antes do laço de herança. Motivo da anomalia removida [nao verificado]. [comparacao.txt:14, anexo] [rastreio B abaixo] |
+| 11 | 114 | `inconsistencias` 8 → 7 | **B — pareamento da borda.** Uma anomalia líquida a menos. Dia e motivo [nao verificado]. [comparacao.txt:15, anexo] [rastreio B abaixo] |
+| 11 | 215 | `horas_saida_antecipada` 0 → 1,05 | **C.** A rubrica soma as antecipadas dos períodos normais, e o teto de pontualidade agrupa esses períodos pelo dia da jornada. Falta o par que gerou o valor, sua classificação normal/folga, o marco de saída e o valor antes/depois do teto. [nao verificado] [comparacao.txt:16, anexo] [app/ponto/motor_calculo_v2.py:352–361, 1150–1158 e 2667–2682] [app/ponto/services/fechamento.py:1162] |
+| 11 | 215 | `inconsistencias` 3 → 2 | **B — pareamento da borda.** Uma anomalia líquida a menos. A identidade com o período aberto que saiu da contagem [nao verificado]. [comparacao.txt:16, anexo] [rastreio B abaixo] |
+| 11 | 215 | `turnos_abertos` 3 → 2 | **C.** O contador olha apenas os períodos normais com `turno_aberto`. Falta saber se o par ganhou saída no pareamento, saiu do recorte da competência ou passou para folga trabalhada. [nao verificado] [comparacao.txt:16, anexo] [app/ponto/motor_calculo_v2.py:374–375, 2651–2654, 2690–2716 e 2972–2977] | [nao verificado]
+| 11 | 278 | `inconsistencias` 1 → 0 | **B — pareamento da borda.** Uma anomalia líquida a menos. Dia e motivo [nao verificado]. [comparacao.txt:17, anexo] [rastreio B abaixo] |
+| 11 | 468 | `inconsistencias` 5 → 3 | **B — pareamento da borda.** Duas anomalias líquidas a menos. Dias e motivos [nao verificado]. [comparacao.txt:18, anexo] [rastreio B abaixo] |
+| 11 | 922 | `horas_reflexo_dsr` 0 → 5,4463 | **A — HERANÇA.** A apuração semanal usa o dia publicado para atribuir extras e contar dias trabalhados. A semana que passou a contribuir e o par que explica o valor [nao verificado]. [comparacao.txt:19, anexo] [app/docs/PROMPTS.md:3328] [app/ponto/motor_calculo_v2.py:2850–2874 e 3679–3695] [app/ponto/tests/test_ramo2_heranca_vao.py:383–394 e 430–436] | [nao verificado]
+| 12 | 446 | `inconsistencias` 1 → 2 | **B — pareamento da borda.** Uma anomalia líquida a mais. Dia e motivo [nao verificado]. [comparacao.txt:23, anexo] [rastreio B abaixo] |
+
+**Rastreio B.** Na main, `_batidas_na_borda_do_feriado` podia retirar batidas de turnos fechados da borda antes de chamar o motor. A obra entrega a borda ao motor, que emite as anomalias em `montar_periodos` **antes** de decidir a herança. O mensal conta essas anomalias e tem um acréscimo separado para `sem_movimento`, calculado sobre a carga bruta. O dono do efeito estrutural no contador é o pareamento da borda (`parear_turnos` → `periodos_de_turnos`). O dono L-099 de cada ocorrência original depende do fato do dia [nao verificado]. O aval vigente autoriza a remoção do filtro para preservar a cauda do feriado e substitui o item anterior que remetia os casos à `FERIADO-POR-POSTO`. [a7db5c67a, app/ponto/services/fechamento.py:155–173 e 340–349] [app/ponto/services/fechamento.py:389–399, 774–783 e 1260–1266] [app/ponto/motor_calculo_v2.py:531–559, 2522–2533 e 2595–2629] [app/ponto/adaptador_motor.py:24–45] [app/docs/LEIS.md:122] [app/docs/PROMPTS.md:3396 e 3401] [app/docs/CORTES.md:654]
+
+**Exportação.** A cópia registra que a **10** foi paga à mão e que a checagem de 25/11 encontrou zero `ExportacaoDominio` em todas as empresas. Para a **11**, o corte registra pagamento e manda recalcular pela L-113 sem TXT de reposição. O estado de exportação das **10, 11 e 12 na foto do diff** está [nao verificado]. A medição é por empresa e competência, pelo K6 `competencia_entregue`, que exige uma `ExportacaoDominio` vigente e sem invalidação. [app/ponto/services/fechamento.py:38–51 e 1662–1684] [app/docs/CORTES.md:654] [app/folha/export.py:661–699] [comparacao.txt:1–23, anexo]
+
+**Sonda pendente, só leitura.** Na mesma foto, comparar os dois SHAs para os oito IDs e emitir apenas ID, competência, fatia, pares, dia da jornada e motivo da anomalia. Para 82, incluir a origem da dobra. Para 215, incluir o estado aberto, o marco e a antecipada antes/depois do teto. Consultar o K6 para as empresas desses IDs. Sonda e reversão com SHA [nao verificado]. [app/ponto/services/fechamento.py:389–417 e 1109–1128] [app/ponto/motor_calculo_v2.py:1150–1158 e 2590–2654] [app/folha/export.py:685–699] [PROXIMO.md:5, anexo]
+
+## 03/12 14:45 · sessao a229ff52c129 · ESCALA-NAO-DESCREVE · sonda · origem=Code
+
+RESUMO — A sonda registrou 212 `FolgaDia` ainda presentes. As seis contagens conferem com os IDs do dado raspado. `sonda/anexos:3–8`
+
+| empresa | origem | contagem |
+|---:|---|---:|
+| 2 | `sem_calendario` | 47 |
+| 2 | `com_calendario` | 147 |
+| 3 | `sem_calendario` | 10 |
+| 3 | `com_calendario` | 8 |
+| 4 | `sem_calendario` | 0 |
+| 4 | `com_calendario` | 0 |
+
+A proxy conta registros criados nos últimos 30 dias cujo dia antecede o início da competência atual da empresa. O agrupamento usa a origem atual e inclui recriações de calendário ainda presentes. Nova execução de `sonda.py` em banco [nao verificado]. `folga_mapa1/r.md:26` · `app/ponto/janelas.py:60` · `app/escala/models.py:1600,1609` · `app/escala/folgas.py:193`
+
+A proxy não mede tentativas recusadas, trocas de tipo nem remoções. Os ramos de recusa citados devolvem erros sem gravar trilha de auditoria. Retenção de logs HTTP [nao verificado]. `app/escala/views_plano_folgas.py:117,143,206` · `app/escala/folgas.py:375,383,427,432`
+
+Perguntas de lei: 0 (`app/docs/RELATO.md:255`)
 
 ## 03/12 14:42 · sessao f1a624abdc5d · TURNO-ABERTO-CLASSE · leitura · origem=Code
 
@@ -1456,39 +1501,4 @@ Oferece o Resolver na competência corrente com pergunta aberta e publica o hist
 LEI-AKITA (origem=RESOLVER-B3-0312-1325 + CONTRATO-RESOLVER-REDUZIDO-V2-2411-1520, testemunha=chamados/juizes.py::dia_da_pergunta_trancado, RED=ponto/tests/test_resolver_passa_na_frente.py:471 R1-R6, quem-mais-le=chamados/juizes.py:1522 + chamados/reconciliador.py:804 + chamados/services/disputa_emissao.py:2115 + chamados/models.py:2080 + chamados/services/tarefa_do_dia.py:600, juizes novos=0, padrao=juiz unico)
 ```
 
-## 03/12 13:34 · sessao 15e54bf4b1a7 · PISTA3-NA-ESTEIRA · verificador · origem=Code
-
-BLOQUEIA 2
-
-1. **Selo sem mordida no `--volta`.** A frase põe `--only` e o recorte derivado de `--volta` sob a conversão `3/75 → 1`. Os casos e os dois mutantes de conversão usam apenas `--only appA`. O caso `--volta HEAD` exige o pedido `--only appA.tests`, `rc 0` e zero idas à trava. O código usa a mesma conversão nos dois recortes e na inteira `pre-opus`. `bin/tests/test_suite_rota_pista.sh:227–233,301–307,415–416,515–516,530` · `bin/suite.sh:210–226,654–677,683–686`
-2. **Texto que promete o que o código não faz.** “A inteira de pouso […] só é verde pelo certificador” precisa limitar o verde à pista. O próprio selo exige `pede`, `espera` e `log` do job esperado, usa o certificador real e exige `certifica_rc=0`, `rc 0` e zero idas à trava. A recusa é exercitada em outro arquivo. Em caso de recusa com `espera` igual a `0`, a suite pode seguir para a VM e devolver o código da rodada pela trava, inclusive `0`. `bin/tests/test_suite_rota_pista.sh:37,309–324,530` · `bin/tests/test_suite_pouso_na_pista.sh:626–632` · `bin/suite.sh:654–663,691,758–761,820–821`
-
-**Demais trechos conferidos no próprio selo**
-
-- Com `--dir`, `--only appA` e o recorte de `--volta HEAD` têm pedido à pista assertado. A inteira `pre-opus` tem um `pede` para o SHA esperado, `espera` e `log` para o ID derivado desse pedido, e `rc 0`. A frase deixa a conversão fora da cláusula da inteira. `bin/tests/test_suite_rota_pista.sh:60–65,167–176,185–195,227–233,530`
-- O recorte de pouso exige uma ida à trava e zero chamadas à pista. `--seco` exige zero chamadas a ambas e `rc 0` na inteira `pre-opus` e no recorte. `bin/tests/test_suite_rota_pista.sh:243–248,326–330`
-- Sem `--dir`, com `REGUA_DB=test_raia` e com `-- --failfast`, os casos exigem uma ida à trava e zero chamadas à pista. A frase nomeia a flag exercitada e reserva a recusa por motivo inválido à inteira, cujo caso exige `rc 2` e zero chamadas a ambas. `bin/tests/test_suite_rota_pista.sh:237–250,530`
-
-**Delta.** O blob da cópia bate com `c4413221e`. A reversão em memória do texto do `echo` reproduz `ca76c36fc`. As asserções, os mutantes, a condição `OK`/`RED` e `exit "$falhou"` são idênticos. `delta.diff:2,5–11` · `bin/tests/test_suite_rota_pista.sh:527–531`
-
-Execução funcional do selo e dos mutantes [nao verificado].
-
-## 03/12 13:31 · sessao 9a341b1c95e6 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
-
-**DELTA — Atualize no mesmo commit as cinco entradas de `LINHAS_REGISTRADAS` e inclua `Command._processar` em `CLASSIFICAR['B2_menos_B1']`.** `app/core/tests/test_medida_turno_do_par.py:568`, `app/core/tests/test_medida_turno_do_par.py:574`
-
-Rodei apenas o módulo da catraca em memória, pelo procedimento de `app/core/tests/test_medida_turno_do_par.py:28`. A wt `6ebf8989d` reproduziu as duas falhas em 35 testes. O `main` atual `bb88e1691` passou os 35, e os dois testes também passaram no ancestral comum `dc4b9867d`. A correção dessas falhas independe de recompor a wt com o `main`. `app/core/tests/test_medida_turno_do_par.py:568`, `app/core/tests/test_medida_turno_do_par.py:574`
-
-A catraca lê os `.py` de produção sob `app/` e congela a linha da ocorrência na AST. O `812 → 820` do anexo é o mesmo `zip` de `_pares_marcados`: o delta da ABONO acrescentou oito linhas acima, e a entrada do registro continuou em `[812]`. O delta também alterou `cartorio.py`, `processar_cartorio.py` e parte do próprio registro. `app/core/medida_turno_do_par.py:203`, `app/core/medida_turno_do_par.py:448`, `app/ponto/turnos.py:820`, `app/ponto/services/cartorio.py:1249`, `app/ponto/management/commands/processar_cartorio.py:67`, `app/core/tests/test_medida_turno_do_par.py:259`, `app/core/tests/test_medida_turno_do_par.py:325`
-
-| Entrada de `LINHAS_REGISTRADAS` | Registro na wt | Valor medido |
-|---|---|---|
-| `_pares_marcados` · A1 | `app/core/tests/test_medida_turno_do_par.py:259` | `[812]` → `[820]` em `app/ponto/turnos.py:820` |
-| `_julgar_colab_corpo` · B1 | `app/core/tests/test_medida_turno_do_par.py:325` | `[1238, 1395]` → `[1249, 1406]` em `app/ponto/services/cartorio.py:1249` e `app/ponto/services/cartorio.py:1406` |
-| `_dia_das_batidas_puro` · B1 | `app/core/tests/test_medida_turno_do_par.py:343` | `[3058]` → `[3066]` em `app/ponto/turnos.py:3066` |
-| `dia_do_turno_da_batida` · B1 | `app/core/tests/test_medida_turno_do_par.py:344` | `[3035]` → `[3043]` em `app/ponto/turnos.py:3043` |
-| `par_completo` · B1 | `app/core/tests/test_medida_turno_do_par.py:345` | `[2237]` → `[2245]` em `app/ponto/turnos.py:2245` |
-
-Em `CLASSIFICAR['B2_menos_B1']`, insira `ponto/management/commands/processar_cartorio.py::Command._processar` entre as linhas 451 e 452. O `agora.date()` é a única entrada nova nessa lista. Com essas seis mudanças aplicadas só em memória, passaram os dois testes que falharam e os de contagem e composição, com as asserções originais. `app/core/tests/test_medida_turno_do_par.py:451`, `app/ponto/management/commands/processar_cartorio.py:67`, `app/core/tests/test_medida_turno_do_par.py:525`, `app/core/tests/test_medida_turno_do_par.py:551`, `app/core/tests/test_medida_turno_do_par.py:568`, `app/core/tests/test_medida_turno_do_par.py:574`
-
-_9933 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9935 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
