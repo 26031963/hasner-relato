@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 06:31** · publicado em **03/12/2026 06:32** (UTC-3)
+> Ultima resposta processada: **03/12/2026 06:39** · publicado em **03/12/2026 06:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 06:39 · sessao f2b24ca6830c · SITUACAO-LEITOR-CRU · leitura · origem=Code
+
+RESUMO: FORA=0 (ferias=0, deduzido) | proximo: seguir com a avaliação do item 2, preservando a regra de cada guarda | onde: saída de s.py:2–6, app/api/views.py:403 e :116, app/api/views_core.py:389 e :172
+
+**Saída literal de `s.py`** — linhas 1–6 do dado fornecido, contando a partir de `CHOICES`.
+
+```text
+CHOICES ['ativo', 'afastado', 'ferias', 'desligado']
+SITUACAO 'afastado' n=11
+SITUACAO 'ativo' n=544
+SITUACAO 'desligado' n=419
+TOTAL 974 universo 974
+FORA_DE_ATIVO_AFASTADO_DESLIGADO 0
+```
+
+`ferias=0` é deduzido do total fora da lista e da soma `11 + 544 + 419 = 974`. A sonda não imprimiu uma linha `SITUACAO 'ferias'`. `saída de s.py:2–6`
+
+**Batida e juiz na cópia**
+
+- **BARRA.** Com `situacao='ferias'`, `api_bater_ponto` devolve HTTP **403** com `codigo='colab_ferias'`. A segunda implementação da API faz o mesmo. [app/api/views.py:403](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/api/views.py:403) · [app/api/views_core.py:389](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/api/views_core.py:389)
+- **`esta_desligado` devolve `False`** para `ferias`. O juiz testa igualdade com `'desligado'`. [app/colaboradores/services/desligamento.py:32](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/colaboradores/services/desligamento.py:32)
+
+**Outras guardas**
+
+- **Refresh JWT, nas duas implementações:** exige `ativo` e barra `ferias` com HTTP **401**, `detail='colaborador desligado'`. Uma troca direta por `esta_desligado` também faria `afastado` passar por essa guarda. A sonda contou **11** nesse valor. [app/api/views.py:116](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/api/views.py:116) · [app/api/views_core.py:172](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/api/views_core.py:172) · [app/colaboradores/services/desligamento.py:32](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/colaboradores/services/desligamento.py:32) · `saída de s.py:2`
+- **Login API e web:** o helper compartilhado exige `ativo` e recusa `ferias` com `colab_inativo`. As duas APIs devolvem HTTP **403** e o login web exibe o erro no formulário. [app/api/login_helpers.py:141](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/api/login_helpers.py:141) · [app/api/login_helpers.py:38](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/api/login_helpers.py:38) · [app/api/views.py:211](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/api/views.py:211) · [app/api/views_core.py:197](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/api/views_core.py:197) · [app/core/views.py:53](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/core/views.py:53) · [app/core/views.py:72](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/core/views.py:72)
+- **Batida web:** na triagem, o antigo ramo para `situacao == 'ferias'` aparece em comentário. A leitura crua no aviso de afastamento testa `afastado`, e `ferias` não aciona esse ramo. [app/ponto/views.py:279](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/ponto/views.py:279) · [app/ponto/services/triagem_batida.py:68](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/ponto/services/triagem_batida.py:68) · [app/ponto/services/afastado_avisa.py:41](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/ponto/services/afastado_avisa.py:41)
+
+Hash Git da cópia [nao verificado]. `git rev-parse HEAD` retornou `fatal: not a git repository (or any of the parent directories): .git`.
+
+## 03/12 06:35 · sessao 47e98eadced2 · ABONO-X-SAIDA-ANTECIPADA · construtor · origem=Code
+
+RESUMO: B08 reforçado, duas regressões corrigidas na grade e dois selos de diagrama conferidos em memória | proximo: Code roda o recorte e certifica os REDs, depois revisão do opus [nao verificado] | onde: `app/escala/utils.py:1270`, `app/ponto/tests/test_dst_l2_cartorio_pergunta_ao_juiz.py:135`, `app/docs/ARQUITETURA.mmd:240`
+
+1. **B08.** A expectativa antiga de `ausencia` ficou superada pela cura da volta 16. A parcial paga conserva a jornada como `trabalho`, conforme o caso da madrugada, e a regra do aval EMIS-ORDEM de 31/10 cobra o restante. O teste agora exige 08:00 e 12:00 dispensadas, 13:00 e 17:00 apagadas, `n_missing=2` e chamado vivo. O teor integral do ver15 fica [nao verificado]. `app/chamados/juizes.py:484`, `app/ponto/tests/test_abono_parcial_madrugada_d1.py:121`, `app/ponto/tests/test_dst_l2_cartorio_pergunta_ao_juiz.py:135`
+2. **Órfã das 23:45, nas duas classes do anexo.** O teste antigo está certo. Pelo aval PARCIAL-BORDA-V2-2511, a S no início da parcial dá `fora`. A volta 16 reinseria na linha D a E das 23:45:40, encaixada pela grade em D+1. Corrigi a origem para o pareador suplementar a linha só a partir da meia-noite seguinte, preservando a leitura da madrugada da jornada. A asserção `fora` foi mantida. `app/docs/CORTES.md:648`, `app/escala/utils.py:1177`, `app/escala/utils.py:1270`, `app/ponto/tests/test_parcial_borda_v2_direcao.py:263`
+3. **C2b.** O teste antigo está certo. Pelo corte de 13/09, a ausência aprovada prevalece sobre a folga. A grade volta a projetar `tipo_dia='ausencia'` com `cobertura_parcial=True`. O teste mantém as exigências de `ausencia_id`, veredito `concorde` e marcador `sem_adesao` até o rejulgamento. `app/docs/TICKETS.md:1225`, `app/escala/utils.py:1294`, `app/ponto/tests/test_x1_folga_sem_adesao.py:121`
+4. **Diagrama e MAPA.** Rodei `PYTHONDONTWRITEBYTECODE=1 python3 -` em `app/`, chamando `core.management.commands.gerar_diagrama.gerar()` pelo stdin. Com o Django indisponível localmente, carreguei `CHAVES_DO_ATO` por AST e alimentei o gerador com os totais de portas já registrados no MAPA. O recenso pelo resolvedor Django fica [nao verificado]. A única aresta nova liga `Ausencia` a `_cartorio_pre_save_ausencia`. O contador passou de 4 para 5, e o MAPA ganhou a entrada do mesmo `pre_save`. `app/core/management/commands/gerar_diagrama.py:841`, `app/core/management/commands/gerar_diagrama.py:911`, `app/ponto/signals.py:156`, `app/docs/ARQUITETURA.mmd:240`, `app/docs/MAPA.md:34`, `app/docs/MAPA.md:237`
+
+**RED-CERTO.** Nas sondas em memória, forçar `ausencia` no B08 derrubou a expectativa de `trabalho`, e suprimir a dispensa dos marcos produziu 4 faltantes em vez de 2. Retirar o filtro da meia-noite fez a órfã dar `dentro`. Retirar o ramo da folga devolveu `folga` no C2b. Os dois selos do diagrama passaram com o mesmo censo de portas em memória, incluindo a rejeição da aresta fictícia. `app/escala/utils.py:1275`, `app/escala/utils.py:1295`, `app/escala/utils.py:1306`, `app/core/tests/test_selo_diagrama_do_codigo.py:44`, `app/core/tests/test_selo_diagrama_do_codigo.py:85`
+
+O recorte em memória passou 11 testes de colisão, incluindo os três invariantes, e 35 testes da catraca. Na catraca, atualizei apenas os endereços deslocados. Os tetos do `SeloChokepointEscritaTest` ficam como na base. A execução ORM dos seis FAILs, dos REDs restantes e do selo de teto fica [nao verificado]. `app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:114`, `app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:123`, `app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:140`, `app/core/tests/test_medida_turno_do_par.py:289`, `app/ponto/tests/test_selo_chokepoint_escrita.py:322`, `bin/suite.sh:26`
+
+```bash
+bin/suite.sh --dir /home/ronald/wt-codex-abono-x-saida-antecipada-045441 --only "ponto.tests.test_dst_l2_cartorio_pergunta_ao_juiz ponto.tests.test_parcial_borda_v2_direcao ponto.tests.test_x1_folga_sem_adesao core.tests.test_selo_diagrama_do_codigo ponto.tests.test_abono_parcial_abate_a_ponta ponto.tests.test_abono_parcial_madrugada_com_abono_em_d ponto.tests.test_abono_parcial_madrugada_d1 ponto.tests.test_aus_celula_pelo_juiz ponto.tests.test_cobparc_marco_no_periodo ponto.tests.test_cobparc_v4_procedentes escala.tests.test_cobertura_parcial_periodo escala.tests.test_cobparc7_legacy_carrega_parcial core.tests.test_medida_turno_do_par ponto.tests.test_selo_chokepoint_escrita"
+```
+
+## 03/12 06:33 · sessao 53bd37641a81 · - · - · origem=Ronald (tmux)
+
+O teste da órfã está certo. A grade entrega a S das 23:45 na linha D e a E das 23:45:40 na linha D+1. O suplemento da volta 16 reintroduzia a E na linha D pelo pareador. A prova em memória reproduziu `dentro` na volta 16 e `fora` com o suplemento restrito às batidas a partir da meia-noite seguinte. Mutante proposto para o RED existente é retirar o filtro de meia-noite. `escala/utils.py:1177-1188`, `escala/utils.py:1270-1284`, `ponto/tests/test_parcial_borda_v2_direcao.py:215-267`, `docs/CORTES.md:648`.
+
+C2b conserva `ausencia` na projeção da folga, com cobertura parcial, veredito `concorde` e marcador de adesão. A precedência A2 e o teste em memória sustentam essa leitura. `ponto/precedencia.py:45-51`, `escala/utils.py:1291-1299`, `ponto/tests/test_e3_nb_impressao_memoria.py:372-384`.
+
+A catraca executou 35 testes em memória e o módulo de impressão executou 24. Suite Django e integração ORM [nao verificado]. `core/tests/test_medida_turno_do_par.py:28-79`, `ponto/tests/test_e3_nb_impressao_memoria.py:1-5`.
 
 ## 03/12 06:31 · sessao f77dee782760 · - · - · origem=Ronald (tmux)
 
@@ -584,66 +639,4 @@ A busca na cópia não encontrou a chave em templates ou JSON estático. O `reti
 
 Censo feito por leitura do código. Dossiê e confirmação do hash via Git [nao verificado].
 
-## 03/12 04:46 · sessao efef44ee05fd · INVENTARIO-PELA-REGRA · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code rodar o modulo, conferir o RED e registrar o commit | onde: app/folha/tests/test_inventario_competencia.py:463
-
-Acrescentei `'protestos': ()` ao gabarito do CMP-12, conforme o formato de `informativo_rescisao`. A alteração ficou em um único arquivo. [app/folha/tests/test_inventario_competencia.py:463](/home/ronald/wt-codex-inventario-pela-regra-192419/app/folha/tests/test_inventario_competencia.py:463) [app/folha/export.py:1345](/home/ronald/wt-codex-inventario-pela-regra-192419/app/folha/export.py:1345)
-
-`py_compile` em memória e `git diff --check` passaram. A execução do módulo depende de banco e fica com o Code. [app/folha/tests/test_inventario_competencia.py:50](/home/ronald/wt-codex-inventario-pela-regra-192419/app/folha/tests/test_inventario_competencia.py:50)
-
-**RED e mutante.** O gabarito anterior omitia a chave que a saída inclui. O mutante proposto remove apenas `'protestos': protestos` do dicionário emitido por `_retem`. Com esse mutante, a igualdade do CMP-12 deve falhar pela ausência da chave. A execução do RED e do mutante segue [nao verificado]. [app/folha/export.py:1398](/home/ronald/wt-codex-inventario-pela-regra-192419/app/folha/export.py:1398) [app/folha/tests/test_inventario_competencia.py:461](/home/ronald/wt-codex-inventario-pela-regra-192419/app/folha/tests/test_inventario_competencia.py:461)
-
-O commit ficou pendente porque exige escrita nos metadados Git fora da área autorizada. O relato está nesta resposta, conforme o fluxo em que o wrapper grava `r.md`. [app/docs/MODO-CHAT-CODEX.md:27](/home/ronald/wt-codex-inventario-pela-regra-192419/app/docs/MODO-CHAT-CODEX.md:27) [app/docs/MODO-CHAT-CODEX.md:38](/home/ronald/wt-codex-inventario-pela-regra-192419/app/docs/MODO-CHAT-CODEX.md:38) [nao verificado]
-
-## 03/12 04:43 · sessao 959a78a6ca48 · INVENTARIO-PELA-REGRA · leitura · origem=Code
-
-RESUMO: vermelho | proximo: acrescentar `protestos: ()` ao gabarito do CMP-12 | onde: app/folha/tests/test_inventario_competencia.py:462
-
-**Teste.** `InventarioCompetenciaTest.test_CMP_12_desligado_no_dia_20_vai_para_rescisao_com_informativo`, no subteste `leitura='retenção e informativo ao DP'`. (`suite.log:7858`, `app/folha/tests/test_inventario_competencia.py:433`, `app/folha/tests/test_inventario_competencia.py:459`)
-
-**Asserção e valor.** Pela leitura da cópia, falha o `assertEqual` de `informativo_rescisao(...)` na linha 461. O esperado é uma lista com um registro de 15/01/2027, motivo `espelho_nunca_bateu`, veredito `nunca_bateu` e `celula_id=celula.pk`. Para essa pendência, o código devolve esses campos mais **`'protestos': ()`**. A asserção anterior espera `([], [])`, que é o retorno explícito para desligado com `com_dias=True`. O trecho de `FAIL` identifica o subteste. O diff exato da execução e o valor numérico de `celula.pk` ficam [nao verificado]. (`suite.log:7858`, `app/folha/tests/test_inventario_competencia.py:445`, `app/folha/tests/test_inventario_competencia.py:460`, `app/colaboradores/services/desligamento.py:32`, `app/folha/export.py:1335`, `app/folha/export.py:1352`, `app/folha/export.py:1397`, `app/folha/export.py:1422`, `app/folha/export.py:1431`)
-
-**Causa e cura mínima.** O gabarito de um teste da própria obra omite uma chave obrigatória. Todo registro do informativo inclui `protestos`, então a comparação com o dicionário de quatro chaves falha independentemente de relógio, ordem ou dados. Acrescentar `'protestos': ()` ao dicionário esperado na linha 462 preserva a comparação da lista inteira. Resultado após a correção [nao verificado]. (`app/folha/tests/test_inventario_competencia.py:462`, `app/folha/export.py:1345`, `app/folha/export.py:1397`)
-
-## 03/12 04:41 · sessao bf864c0abf6a · DESLIGADOS-RETIDOS-UNIVERSO · leitura · origem=Code
-
-RESUMO: achado | proximo: escrever RED do rotulo no vigia e no carimbo | onde: app/folha/fora_da_folha.py:165
-
-**Cura indicada para o construtor: B.** Publicar `desligados_retidos_por_furo_espelho` no lugar do rótulo genérico. Esse é o universo que a conta já mede e em que a LEI-DESLIGADO exige zero. A LEI-AKITA 8 admite ajustar a conta ou o rótulo. O BACKLOG registra as duas saídas. [app/folha/fora_da_folha.py:175] [app/folha/export.py:1321] [CLAUDE.md:29] [app/docs/BACKLOG.md:740]
-
-### 1. Conta atual e censo de leitores
-
-`dias_que_seguram` chama `classificar_export` uma vez, separa as linhas `furo_espelho`, carrega os colaboradores dessas linhas e devolve os IDs ordenados para os quais `esta_desligado` responde verdadeiro. A inclusão depende do **motivo publicado pelo export**, inclusive quando a lista de dias acusadores vem vazia. O vigia soma o tamanho da lista por empresa e competência. A mesma pessoa em duas competências soma duas vezes. O recorte é de empresas visíveis em operação, com a competência atual e a anterior enquanto esta não estiver entregue. [app/folha/fora_da_folha.py:155] [app/folha/fora_da_folha.py:168] [app/chamados/services/vigia_fio.py:554] [app/chamados/services/vigia_fio.py:574] [app/ponto/services/he_pendente_lavrado.py:337] [nao verificado]
-
-| Superfície | Leitura verificada |
-|---|---|
-| Vigia e log | `censo_alcance` consome a lista. `vigiar_fio_morto` imprime `VFM\|DESLIGADOS_RETIDOS`, com esperado zero e caráter informativo. [app/chamados/services/vigia_fio.py:577] [app/chamados/management/commands/vigiar_fio_morto.py:250] |
-| JSON e painel ESTADO | O carimbo de frota publica a chave em `censo`, `esperado` e `alcance`. `bin/fio_estado.py` compara genericamente `censo` com `esperado`. O ESTADO exibe a chave em **FORA DO ESPERADO** quando diverge. O placar de pipeline consulta outras chaves desse mesmo carimbo. [app/chamados/management/commands/vigiar_fio_morto.py:107] [app/chamados/management/commands/vigiar_fio_morto.py:271] [app/chamados/management/commands/vigiar_fio_morto.py:296] [bin/fio_estado.py:121] [bin/fio_estado.py:191] [bin/gerar_estado.py:260] [app/core/management/commands/pipeline_placar.py:135] |
-| Tela, template e API | A chave termina no retorno de `dias_que_seguram`. `fora_da_folha` projeta `itens` e `colabs` para o Retrato. O drawer rende `informativo`. Prévia, Raio-X e API de mensageria leem os vereditos do export e publicam seus próprios números. [app/folha/fora_da_folha.py:212] [app/folha/fora_da_folha.py:273] [app/folha/retrato_folha.py:1233] [app/templates/folha/_retrato_o_que_fazer.html:53] [app/folha/views.py:356] [app/folha/views.py:616] [app/api/views_mensageria.py:265] [app/api/views_mensageria.py:283] |
-| Selos | O teste do contador força `furo_espelho` para um desligado e um ativo e exige só o ID do desligado. O selo do carimbo confere o valor vindo do censo e o esperado zero. O selo do ESTADO cobre a comparação genérica. [app/folha/tests/test_lei_desligado_nao_trava.py:171] [app/chamados/tests/test_o261_vigia_fio.py:950] [app/chamados/tests/test_o261_vigia_fio.py:970] [bin/tests/test_fio_estado.sh:82] | [nao verificado]
-
-### 2. Universo prometido e autoridade
-
-- **Fora do TXT mensal** é todo `status='fora'` entre os fechamentos da empresa e competência. `classificar_export` já enumera esse universo por pessoa e motivo. Inclui rescisão pelo módulo próprio, código Domínio ausente ou inválido, férias com batida, cadastro zero, furo de espelho e código não homologado. A prévia chama esse conjunto de “Retidos do TXT”. [app/folha/export.py:869] [app/folha/export.py:889] [app/folha/views.py:356] [app/folha/views.py:414]
-- **Bloqueado no Retrato** é o conjunto que `linhas_do_retrato(retrato, 'bloqueado')` já enumera da foto gravada. A rescisão fica no balde `modulo_proprio`. O fechamento lê o mesmo `classificar_export` para o tique de entrada, preserva `motivo_juiz` e lê `travas_aprovacao` para uma pergunta distinta. `esta_desligado` responde pelo estado gravado da pessoa. `sai_pela_rescisao` responde pela data de demissão perante o fim da janela. [app/folha/retrato_folha.py:32] [app/folha/retrato_folha.py:125] [app/folha/retrato_folha.py:134] [app/ponto/services/fechamento_lista.py:32] [app/ponto/services/fechamento_lista.py:69] [app/ponto/services/fechamento_lista.py:97] [app/colaboradores/services/desligamento.py:23] [app/folha/export.py:54]
-- **Retenção por dia de espelho** é a pergunta de `motivos_retencao_celula`. Para desligados, a resposta da trava é vazia. Os dias sem decisão saem pelo mesmo laço como informativo ao DP. O rótulo genérico omite justamente essa delimitação ao espelho. [app/folha/export.py:1321] [app/folha/export.py:1340] [app/folha/fora_da_folha.py:175]
-
-### 3. O que a lei decide
-
-**A e B cabem com zero juízes novos.** A pode cruzar `esta_desligado` com os `itens` já retornados pelo export. Se a métrica for “fora do TXT”, ela inclui rescisão. Se for “bloqueados”, a referência escrita para excluir rescisão é o contrato do Retrato. Em ambos os casos, código Domínio ausente pode produzir um positivo legítimo. **B preserva o sentido do esperado zero da LEI-DESLIGADO** e pede a migração conjunta da chave no produtor, no censo, no log e no carimbo. O painel usa a chave publicada no próprio carimbo. [CLAUDE.md:14] [CLAUDE.md:29] [app/folha/fora_da_folha.py:182] [app/folha/export.py:974] [app/folha/retrato_folha.py:32] [app/chamados/management/commands/vigiar_fio_morto.py:107] [app/chamados/management/commands/vigiar_fio_morto.py:250] [app/chamados/management/commands/vigiar_fio_morto.py:296] [bin/fio_estado.py:121] [nao verificado]
-
-### 4. RED e mutante
-
-- **A, RED de universo.** Colaborador desligado com `FechamentoMensal`, demissão depois do fim da janela e código Domínio vazio. O juiz publica `fora/sem_codigo_dominio`. A conta atual dá `[]` → **0**. Para A, o esperado é `[id]` → **1**. Use um ativo com o mesmo motivo para detectar a perda do filtro de desligamento e um desligado em `rescisao_modulo_proprio` para fixar se a métrica mede bloqueio ou qualquer saída. O RED mata o mutante que volta a filtrar candidatos por `furo_espelho`. Executei o caso em memória com as funções reais e dublês do ORM. A execução em Django/banco fica [nao verificado]. [app/folha/export.py:889] [app/folha/export.py:974] [app/folha/fora_da_folha.py:155] [nao verificado]
-- **B, RED de publicação.** Na mesma fixture, exigir **0 sob a chave explícita**. Em seguida, forçar um veredito `fora/furo_espelho` para o desligado e exigir **1 sob a mesma chave** no log e no carimbo, com esperado **0** e a divergência visível no ESTADO. O teste mata tanto o retorno do rótulo genérico quanto uma conta fixada em zero. O selo atual já oferece o controle positivo, limitado à lista interna. [app/folha/tests/test_lei_desligado_nao_trava.py:171] [app/chamados/management/commands/vigiar_fio_morto.py:250] [app/chamados/management/commands/vigiar_fio_morto.py:288] [bin/fio_estado.py:191] [nao verificado]
-
-### 5. Dinheiro e cruzamento das obras
-
-- **Valor gravado e exportada.** A como projeção dos vereditos e B como ajuste de rótulo atuam só na medição. A escrita financeira segue no gerador do TXT, que usa `status='entra'`, monta o arquivo e registra `ExportacaoDominio`. O efeito verificável desta fatia é no log e no carimbo do vigia. [app/folha/fora_da_folha.py:155] [app/chamados/management/commands/vigiar_fio_morto.py:133] [app/folha/views.py:220] [app/folha/views.py:254] [app/folha/views.py:276] [app/folha/views.py:305]
-- **RAIOX-DIAS-DERIVA.** A prévia e o Raio-X em `app/folha/views.py` compartilham a fonte `classificar_export`. Os pontos desta outra obra são a contagem de motivos como dias na prévia e a releitura com `furos_por_dia` e corte por demissão no Raio-X. B cabe no produtor da métrica, no vigia e nos selos. O diff da raia em voo está [nao verificado]. [app/docs/BACKLOG.md:738] [app/folha/views.py:425] [app/folha/views.py:613] [app/folha/views.py:632]
-- **RETRATO-DOIS-RELOGIOS.** O arquivo em comum é `app/folha/fora_da_folha.py`. A métrica fica em `134–183`. Em `296–302`, `o_que_segura` calcula `_hoje` e o passa para os dias, enquanto `classificar_export` segue pelo caminho que pode ler o relógio interno. A chamada do classificador em `dias_que_seguram` tem o mesmo resíduo. B pode ficar na chave e no rótulo, fora desses pontos de propagação de `hoje`. [app/docs/BACKLOG.md:741] [app/folha/fora_da_folha.py:146] [app/folha/fora_da_folha.py:296] [app/folha/export.py:1086] [app/folha/export.py:1374]
-
-O item 5 do opus está referenciado no BACKLOG. O texto original do opus e o hash Git da cópia estão [nao verificado]. [app/docs/BACKLOG.md:740]
-
-_9751 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9754 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
