@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 12:22** · publicado em **03/12/2026 12:24** (UTC-3)
+> Ultima resposta processada: **03/12/2026 12:25** · publicado em **03/12/2026 12:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 12:25 · sessao 50477f881b10 · PISTA3-CHROMIUM-SAI · construtor · origem=Code
+
+RESUMO — Apliquei as sete correções da c12. Nas provas locais com dublês, as sete curas deram rc 0 e os sete mutantes deram rc 1. Os três módulos deram rc 1 antes de carregar os testes, por falta de `django.core`. A inteira e os RED no Chromium real ficam [nao verificado]. [manage.py:11](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/manage.py:11) [nao verificado]
+
+| Classe | Sítio | RED local | Mutante | rc cura / mutante |
+|---|---|---|---|---|
+| Fechamento CDP | [smoke_feriado_chromium_sonda.js:168](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium_sonda.js:168) | O filho simulado devolve `Render process gone.` se receber SIGTERM com a sessão ainda ligada. O teste novo exige a resposta e o evento da sessão medida, nas duas ordens. [test_smoke_feriado_chromium.py:62](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_feriado_chromium.py:62) | Pular `Target.detachFromTarget` e sinalizar o filho imediatamente. | 0 / 1 | [nao verificado]
+| Drawer sem espaço | [test_smoke_clique_feriado_vira_trabalho.py:401](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:401) | O ramo termina com `abriu=false`, medidas de fechamento e etapa concluída. O cenário que exige abertura ainda devolve o motivo de falha. | Retirar `registra('medição concluída')` antes do `return`. | 0 / 1 |
+| Histórico HTMX | [smoke_feriado_chromium_sonda.js:256](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium_sonda.js:256) | A ponte entrega a string do cache. Cache miss gera `Histórico HTMX sem snapshot no cache`. [test_smoke_clique_feriado_vira_trabalho.py:190](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:190) | Voltar a ler `evento.detail.item.content` no mundo isolado. | 0 / 1 |
+| Recarga de ausência | [test_smoke_clique_ausencia_efeito.py:35](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_clique_ausencia_efeito.py:35) | O submit não emite parcial. A recarga simulada entrega `inicio` no veredito terminal. | Recolocar a medição parcial logo após o clique de submit. | 0 / 1 |
+| Temporário do Chromium | [test_smoke_feriado_chromium.py:39](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_feriado_chromium.py:39) | A chamada direta e a controlada recebem `TMPDIR` no temporário criado em `/tmp`. A prova inspeciona os argumentos e o ambiente, com o subprocesso simulado. | Restaurar o perfil e `TMPDIR` em `app`. | 0 / 1 |
+| Dublê Node | [test_smoke_feriado_chromium.py:345](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_feriado_chromium.py:345) | As duas ações mantêm as três chamadas da ponte e o veredito `Drawer fechado`. | Devolver um objeto para `calendario-container`, gerando `addEventListener is not a function`. | 0 / 1 |
+| Saída antecipada | [test_smoke_feriado_chromium.py:194](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_feriado_chromium.py:194) | Com EOF primeiro, o lançador dá rc 1, sem `pronto`, com motivo e evento `exit` de código 0 com `Page.navigate` pendente. | Restaurar a exigência textual `Chromium encerrou (0)` no stderr. | 0 / 1 |
+
+Executei 31 cenários de protocolo em V8 com pipes simulados. Os 31 passaram, incluindo os controles de erro de comando, perda de contexto, crash e saída anormal. A execução integral dos RED c4–c11 fica [nao verificado]. [smoke_feriado_chromium_controlado.js:307](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium_controlado.js:307) [nao verificado]
+
+**Módulos.** `core.tests.test_smoke_feriado_chromium`, `core.tests.test_smoke_clique_feriado_vira_trabalho` e `core.tests.test_smoke_clique_ausencia_efeito` deram **rc 1 cada** na tentativa individual via `manage.py test`, por `ModuleNotFoundError: No module named 'django.core'`. A tentativa direta de dois controles via `unittest` também deu rc 1, por falta de `node`. [manage.py:11](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/manage.py:11) [test_smoke_feriado_chromium.py:52](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_feriado_chromium.py:52)
+
+```text
+PISTA3-CHROMIUM-SAI c12: corrige sete classes do instrumento Chromium
+
+Aguarda o desanexo confirmado da sessão CDP e corrige os vereditos
+do drawer, do histórico, da recarga e da saída antecipada. Move
+perfil e TMPDIR para /tmp e ajusta o dublê do drawer fechado.
+
+OBRA: PISTA3-CHROMIUM-SAI
+LEI-AKITA: origem=app/core/tests/smoke_feriado_chromium_sonda.js:168, testemunha=veredito JSON e eventos CDP, RED=app/core/tests/test_smoke_feriado_chromium.py:78, quem-mais-le=app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:620 e app/core/tests/test_smoke_clique_ausencia_efeito.py:172, juizes novos=0, padrao=n/a (instrumento)
+```
+
+**FILA** — Code roda a suite, confere o motivo de cada RED e aplica os mutantes. Opus verifica a volta c12. [nao verificado] [nao verificado]
 
 ## 03/12 12:22 · sessao 7fef3cce1408 · SITUACAO-LEITOR-CRU · construtor · origem=Code
 
@@ -798,103 +829,4 @@ Leitura estática do snapshot, sem escrita ou consulta ao banco. Hash Git [nao v
 
 A última linha do anexo termina com `... "fonte_intervalo_juiz": "duracao declarada"}---- FIM DO DADO ----` (`S2`, `colab_id=195`). O marcador esperado `FIM S2=.. S3=.. S4=..` está ausente. Conclusão da sonda [nao verificado].
 
-## 03/12 11:18 · sessao af10eff5489b · ESCOPO-POR-PRACA · leitura · origem=Code
-
-**RESUMO — (a) 33 leitores para usuário e (b) 17 usos internos sem `get_postos_visiveis`, conforme as tabelas.**
-
-`app/core/views.py:652` conta todos os postos ativos, sem recorte por empresa. `app/core/views.py:846` lista os ativos e aplica empresa somente quando selecionada. A grade do painel operacional e seus lotes têm uma terceira consulta, compartilhada, com filtro opcional de empresa. O `dashboard_supervisor` usa `get_postos_visiveis(request.user)`. `app/core/views.py:611–617`, `app/core/views.py:635–656`, `app/core/views.py:846–848`, `app/core/services/painel_op.py:274–277`, `app/core/views.py:354–356`
-
-**Censo.** O diretório foi lido com `--no-index`. SHA pelo Git e permissões efetivas no banco [nao verificado]. A busca ampla retornou **3.567 linhas brutas**, das quais **630** após retirar testes e migrações. A busca literal de `Posto.objects` retornou **55 linhas** com o mesmo filtro. Os totais do resumo contam cada lista ou bloco de KPI uma vez por categoria. Página, fragmentos e lotes que compartilham a montagem ficam na mesma linha. `app/core/views.py:605–621`, `app/core/views.py:632–656`
-
-```bash
-git grep -n -w --no-index -e Posto -e PostoSupervisor -e get_postos_visiveis \
-  -e posto_set -e postos -e 'posto__[[:alnum:]_]*' \
-  -e 'colaborador__posto[[:alnum:]_]*' \
-  -- '*.py' '*.html' '*.js' '*.sql' '*.sh' | wc -l
-
-git grep -n -w --no-index -e Posto -e PostoSupervisor -e get_postos_visiveis \
-  -e posto_set -e postos -e 'posto__[[:alnum:]_]*' \
-  -e 'colaborador__posto[[:alnum:]_]*' \
-  -- '*.py' '*.html' '*.js' '*.sql' '*.sh' \
-  ':!**/tests/**' ':!**/migrations/**' ':!**/test*.py' | wc -l
-
-git grep -n -w --no-index -F 'Posto.objects' \
-  -- '*.py' ':!**/tests/**' ':!**/migrations/**' ':!**/test*.py' | wc -l
-```
-
-### (a) Tela, KPI, export ou API que abastece usuário
-
-Nas linhas com ação RBAC, vale a permissão efetiva da conta ou o passe de superusuário. Os perfis entre parênteses são os padrões de semeadura. **Copiloto** indica login e qualquer ação da união do mapa, com acesso de serviço por token. O pedido ao serviço leva cliente, pergunta e histórico. `app/colaboradores/mixins.py:322–331`, `app/colaboradores/mixins.py:354–386`, `app/core/ia_acoes.py:22–69`, `app/core/views_ia.py:857–866`, `app/core/views_ia.py:907–910`, `app/api/views_mensageria.py:33–38`
-
-| Arquivo:linha | Função/view | O que chega ao usuário | Juiz? | Acesso |
-|---|---|---|---|---|
-| `app/core/views.py:652` | `painel_operacional` | Total global de ativos usado no KPI de cobertura, sem escala e percentual. | Não | Login + `ver_painel_situacional` (`supervisao`, `dp`, `ti`). `app/core/views.py:624–627` |
-| `app/core/views.py:846` | `painel_tv` | Lista de postos ativos e cobertura por posto, com empresa opcional. | Não | Login + `ver_painel_situacional` (`supervisao`, `dp`, `ti`). `app/core/views.py:752–755` |
-| `app/core/services/painel_op.py:274` | `montar_painel_operacional` | Cartões por posto, com cobertura, pessoas em turno, geofence e chamados. Abastece página e lotes. | Não | Login + `ver_painel_situacional` (`supervisao`, `dp`, `ti`). `app/core/views.py:592–617`, `app/core/views.py:624–640` |
-| `app/core/busca.py:173` | `_posto` → `buscar` | Autocomplete de posto para âncora de pauta. A mesma busca resolve candidatos no Copiloto. | Não | Login + GET + `is_staff` na busca web. Copiloto na busca de semana. `app/core/views.py:87–103`, `app/templates/core/_copiloto.html:507–520`, `app/api/views_mensageria.py:2084`, `app/api/views_mensageria.py:2110–2117` |
-| `app/core/views_config.py:530` | `saude_sistema` | Total de postos ativos. | Não | Login + `ver_saude_sistema` (`ti`). `app/core/views_config.py:512–515` |
-| `app/colaboradores/views.py:275` | `painel_vinculo` | Seletor de postos ativos no painel lateral de vínculo. `app/templates/colaboradores/partials/painel_vinculo.html:120` | Não | `ver_cadastro` (`supervisao`, `dp`, `ti`). `app/colaboradores/views.py:268–271` |
-| `app/colaboradores/views.py:709` | `lista_postos` | Cadastro filtrável por empresa, praça e status, com total de pessoas ativas por posto. `app/colaboradores/views.py:710–735`, `app/templates/colaboradores/partials/_postos_tabela.html:29` | Não | Login + `ver_postos` (`supervisao`, `ti`). `app/colaboradores/views.py:705–708` |
-| `app/colaboradores/views.py:626` | `painel_posto` | Lista e total de pessoas ativas no posto aberto. Inclusão e remoção reapresentam o painel. `app/templates/colaboradores/partials/painel_posto.html:45–47`, `app/colaboradores/views.py:679`, `app/colaboradores/views.py:702` | Não | Login + `ver_postos` e `ver_cadastro` (`supervisao`, `ti`). `app/colaboradores/views.py:619–627` |
-| `app/colaboradores/views.py:1147` | `admitir_colaborador` | Seletor de postos ativos na admissão. `app/templates/colaboradores/admitir.html:80` | Não | `editar_cadastro` (`dp`, `ti`). `app/colaboradores/views.py:1143–1145` |
-| `app/colaboradores/views.py:1290` | `editar_colaborador` | Seletor de postos ativos na edição. `app/templates/colaboradores/editar.html:219` | Não | Login + `editar_cadastro` (`dp`, `ti`). `app/colaboradores/views.py:1284–1287` |
-| `app/colaboradores/views.py:1816` | `lista_beneficios` | Sugestões de nomes distintos de postos ligados a colaboradores ativos. `app/colaboradores/views.py:1817–1819`, `app/templates/colaboradores/beneficios_lista.html:57` | Não | Login + `ver_beneficios` (`dp`, `ti`). `app/colaboradores/views.py:1727–1730` |
-| `app/templates/colaboradores/empresas.html:40` | `lista_empresas` | `e.postos.count`, total de postos por empresa. | Não | Login + `ver_cadastro` (`supervisao`, `dp`, `ti`). `app/colaboradores/views.py:501–506` |
-| `app/templates/colaboradores/pracas.html:31` | `lista_pracas` | `p.postos.count`, total de postos por praça. | Não | Login + `ver_cadastro` (`supervisao`, `dp`, `ti`). `app/colaboradores/views.py:574–579` |
-| `app/ponto/worklist.py:49`, `app/ponto/worklist.py:77` | `painel_inconsistencias_posto` | Inconsistências agrupadas por posto e total de postos com lacunas. `app/colaboradores/views.py:3098–3106` | Não | Login + `ver_inconsistencias` (`supervisao`, `dp`, `ti`). `app/colaboradores/views.py:3090–3097` |
-| `app/colaboradores/admin.py:32` | `PostoAdmin` | Lista do Django admin por nome, empresa, praça e status. | Não | Staff ativo com permissão Django de visualização do modelo, via admin. `app/config/urls.py:24`, `app/core/admin.py:53–75` |
-| `app/colaboradores/admin.py:92` | `DeviceColaboradorAdmin` | Autocomplete de posto no cadastro de aparelho, com pesquisa por nome do `PostoAdmin`. `app/colaboradores/admin.py:32–36` | Não | Staff ativo com permissão Django de visualização de `Posto` no autocomplete. `app/config/urls.py:24`, `app/colaboradores/admin.py:74–93` |
-| `app/comunicados/views.py:123` | `console` | Seletor de posto para definir destinatários de comunicado. `app/templates/comunicados/console.html:67` | Não | Login + `gerir_comunicados` (`supervisao`, `dp`, `ti`). `app/comunicados/views.py:91–100` |
-| `app/escala/views_plano_folgas.py:45` | `plano_folgas` | Seletor de postos com escala ativa de colaboradores da empresa selecionada. | Não | Login + `user_passes_test` com `ver_escalas` (`supervisao`, `dp`, `ti`). `app/escala/views_plano_folgas.py:18–30` |
-| `app/ferias/views.py:52` | `lista_ferias` | Sugestões de posto no filtro de férias. `app/templates/ferias/lista.html:33–35` | Não | Login + `ver_ferias` (`supervisao`, `dp`, `ti`). `app/ferias/views.py:22–25` |
-| `app/inteligencia/views.py:67` | `index` | KPIs de total de postos, sem GPS e sem colaborador. `app/inteligencia/views.py:107–109` | Não | Login + `ver_dashboard_gestao` (`supervisao`, `dp`, `ti`). `app/inteligencia/views.py:24–28`, `app/inteligencia/views.py:53–55` |
-| `app/inteligencia/views.py:213` | `api_kpi` | Listas dos três modais de postos em Inteligência. `app/inteligencia/views.py:300–316` | Não | Login + `ver_dashboard_gestao` (`supervisao`, `dp`, `ti`). `app/inteligencia/views.py:24–28`, `app/inteligencia/views.py:200–202` |
-| `app/relatorios/views.py:909` | `filtro_search_ajax` | Autocomplete de postos no caderno de espelhos, com quantidade de pessoas por opção. `app/relatorios/views.py:873–879`, `app/relatorios/views.py:909–914` | Não | `ver_relatorios` (`supervisao`, `dp`, `ti`). `app/relatorios/views.py:885–886` |
-| `app/relatorios/views.py:1567` | `relatorio_builder` | Seletor de postos das empresas retornadas por `empresas_visiveis()`. `app/templates/relatorios/builder.html:24–25` | Não | Login + `ver_relatorios` (`supervisao`, `dp`, `ti`). `app/relatorios/views.py:19–22`, `app/relatorios/views.py:1494–1497` |
-| `app/relatorios/views.py:1504`, `app/relatorios/views.py:1427` | `_grupos_por_posto` → `relatorio_builder` | CSV e PDF opcionais agrupados pela lotação cadastral, com total por grupo no PDF. `app/relatorios/views.py:1484–1488`, `app/relatorios/views.py:1547–1562` | Não | Login + `ver_relatorios` (`supervisao`, `dp`, `ti`). `app/relatorios/views.py:19–22`, `app/relatorios/views.py:1494–1497` |
-| `app/relatorios/views.py:1650` | `_pilulas` → `ranking_furos` | Filtro de posto com percentual de furos e quantidade de colaboradores. `app/relatorios/views.py:1643–1659`, `app/relatorios/views.py:1711` | Não | `is_staff`. `app/relatorios/views.py:1662–1667` |
-| `app/folha/views_retrato.py:301` | `retrato_folha` | Seletor dos postos do universo do retrato, via cadastro ou escala. `app/folha/views_retrato.py:104–121` | Não | Login + `ver_folha` (`dp`, `ti`). `app/folha/views_retrato.py:251–258` |
-| `app/holerite/views.py:463` | `drawer_celula` | Seletor dos postos da célula de empresa e competência, via escala ou cadastro. `app/holerite/views.py:306–312`, `app/holerite/views.py:445–453` | Não | Login + `ver_folha` (`dp`, `ti`). `app/holerite/views.py:414–423` |
-| `app/chamados/services/disputa_emissao.py:343` | `gerar_perguntas_disputa` | Opções gravadas de postos ativos da empresa para o seletor da pergunta no fio e no app. `app/chamados/services/disputa_emissao.py:448–458`, `app/templates/chamados/partials/_card_atendimento.html:153–160` | Não | Colaborador autenticado, no próprio atendimento ou na API `IsAuthenticated`. `app/chamados/views.py:566–577`, `app/api/views.py:2536–2554` |
-| `app/api/views_mensageria.py:611` | `api_mensageria_saude` | Ranking de postos com pior preenchimento e contagem de postos sem medida. `app/api/views_mensageria.py:608–626`, `mensageria/nucleo/ferramentas.py:380` | Não | Copiloto. Token na API. `app/api/views_mensageria.py:581–594` |
-| `app/api/views_mensageria.py:1302` | `_postos_sem_coordenada` | Lista e total de postos ativos sem coordenadas nas pendências de cadastro. `app/api/views_mensageria.py:1271`, `mensageria/nucleo/ferramentas.py:1373` | Não | Copiloto. Token na API. `app/api/views_mensageria.py:1207–1215` |
-| `app/escala/services/semana_do_posto.py:229` | `contador_por_posto` | Ranking semanal de postos com dias sem explicação e pares prováveis. `app/api/views_mensageria.py:2091–2102` | Não | Copiloto. Token na API. `app/api/views_mensageria.py:2067–2085`, `mensageria/nucleo/ferramentas.py:422` |
-| `app/api/views_mensageria.py:2118` | `api_mensageria_semana_do_posto`, com termo | Totais de pessoas, dias sem explicação e batidas sem previsão para o posto selecionado. `app/api/views_mensageria.py:2122–2136` | Não | Copiloto. Token na API. `app/api/views_mensageria.py:2067–2085` |
-| `app/colaboradores/services/geofence_raios.py:41` | `raios_fora_do_padrao` → revisão semanal | Totais e amostras de postos com problemas de cerca ou raio. `app/colaboradores/services/geofence_raios.py:78–102`, `app/escala/services/fase_12x36.py:274`, `app/api/views_mensageria.py:2227–2232` | Não | Copiloto. Token na API. `app/api/views_mensageria.py:2204–2216`, `mensageria/nucleo/ferramentas.py:411` |
-
-Duas listas ficam no contexto de renderização, fora do total de saídas visíveis. `vincular_colaboradores` carrega `postos`, mas a tabela usa o posto de cada colaborador. `gestao_he` carrega as opções de posto, mas o formulário atual exibe empresa, competência e busca. `app/colaboradores/views.py:56`, `app/colaboradores/views.py:126–135`, `app/templates/colaboradores/partials/vinculo_row.html:16–21`, `app/ponto/views.py:981–989`, `app/templates/ponto/gestao_he.html:26–35`
-
-### (b) Cron, comando, motor ou serviço interno
-
-| Arquivo:linha | Função/entrada | Uso | Juiz? |
-|---|---|---|---|
-| `app/api/views_mensageria.py:439` | `api_mensageria_sinais` | Lista postos sem coordenadas para o coletor de sinais, com total de ativos por posto. `mensageria/nucleo/management/commands/coletar_sinais.py:18` | Não |
-| `app/colaboradores/management/commands/backfill_municipio_posto.py:53` | `_rodar` | Varre postos ativos e conta os que têm município. `app/colaboradores/management/commands/backfill_municipio_posto.py:70–73` | Não |
-| `app/inteligencia/management/commands/gerar_alertas.py:145` | `handle` | Conta postos vazios para alerta do cron. `app/config/crons.py:746` | Não |
-| `app/ponto/management/commands/checklist_golive.py:77` | `handle` | Conta postos ativos, sem GPS e com nome provisório. `app/ponto/management/commands/checklist_golive.py:77–79` | Não |
-| `app/ponto/management/commands/detectar_vinculo_divergente.py:36` | `handle` | Conta postos ativos sem latitude. | Não |
-| `app/ponto/management/commands/reconciliar_alertas_geofence.py:32` | `handle` | Mapa de coordenadas e raios de postos para reconciliar alertas. | Não |
-| `app/ponto/management/commands/zerar_dados_operacionais.py:64` | `handle` | Total de postos no inventário do comando. | Não |
-| `app/ponto/services/vinculo_na_lista.py:48` | `achar` | Lista de postos geolocalizados para detectar vínculo divergente. `app/ponto/management/commands/detectar_vinculo_divergente.py:34–35` | Não |
-| `app/ponto/services/pautas_do_esmeril.py:31`, `app/ponto/services/pautas_do_esmeril.py:74` | `alvo_da_lavra` → `sincronizar` | Agrupa por posto e ação e carrega os postos das pautas automáticas. | Não |
-| `app/colaboradores/services/feriado_do_posto.py:95` | `presenca_em_feriado` | Percentuais por posto para o comando de sugestões de feriado. `app/colaboradores/services/feriado_do_posto.py:114–145`, `app/colaboradores/management/commands/marcar_feriado_do_posto.py:50–64` | Não |
-| `app/colaboradores/management/commands/marcar_feriado_do_posto.py:112` | `_marcar` | Contagens de chamados, vínculos e células afetadas no posto escolhido. `app/colaboradores/management/commands/marcar_feriado_do_posto.py:79–101`, `app/colaboradores/management/commands/marcar_feriado_do_posto.py:129–141` | Não |
-| `app/escala/services/furos_diarios.py:118`, `app/escala/services/furos_diarios.py:159` | `ranking` | Agregado de furos no eixo posto. Chamador de produção [nao verificado]. | Não |
-| `app/escala/services/meio_periodo.py:152`, `app/escala/services/meio_periodo.py:187` | `observado_meio_periodo` | Lista e total de postos com sinal de meio período, via API com token. Chamador humano [nao verificado]. `app/api/views_mensageria.py:1374–1399`, `eval/oraculo.py:77` | Não |
-| `app/inteligencia/calculadores.py:38`, `app/inteligencia/calculadores.py:77` | `preenchimento_espelho` | Métrica por posto para o snapshot do cron. `app/inteligencia/calculadores.py:99–105`, `app/config/crons.py:400` | Não |
-| `app/escala/services/cadastro_realidade.py:850`, `app/escala/services/cadastro_realidade.py:1170` | `lista` | Agrupamento `dados['postos']` consumido pela vigia e pelos comandos. A tela e o PDF usam posto como coluna da lista de pessoas. `app/chamados/services/vigia_fio.py:198`, `app/escala/management/commands/fechar_avisos_regua_na_lista.py:30`, `app/escala/services/cadastro_realidade.py:943–945` | Não |
-| `app/ponto/management/commands/worklist_dp.py:20` | `handle` | Saída de console com lacunas por posto, pelo agrupador do painel. `app/ponto/management/commands/worklist_dp.py:22–30`, `app/ponto/worklist.py:77` | Não |
-| `app/ponto/management/commands/vigiar_familia_escala.py:33` | `handle` | Reusa o diagnóstico de raio e cerca na vigia semanal. `app/escala/services/fase_12x36.py:274`, `app/colaboradores/services/geofence_raios.py:41` | Não |
-
-### Juiz, vínculo de supervisão e praça
-
-| Item | O que existe |
-|---|---|
-| Assinatura e resolução de perfil | `get_postos_visiveis(user)` retorna queryset de `Posto`. `get_perfil(user)` resolve, em ordem, superusuário como `admin_ti`, competência prioritária de Setor ativo via grupo, perfil cadastral, staff como `dp_rh` e padrão `colaborador`. `app/colaboradores/mixins.py:110–123`, `app/colaboradores/mixins.py:154–179`, `app/colaboradores/mixins.py:200–212` |
-| Ramos do juiz | `admin_ti`, `dp_rh`, `dp`, `rh`, `financeiro`, `juridico`, `seguranca`, `comercial`, `ti` e `gestor_regional` veem todos os postos ativos. `supervisao` vê os ativos das empresas de seus Setores ativos de supervisão. `supervisor_posto` vê postos ativos com vínculo ativo em `PostoSupervisor`, com retorno vazio em caso de exceção. O ramo restante devolve o posto cadastral mesmo se inativo, ou vazio. `app/colaboradores/mixins.py:209–235` |
-| Quem usa o juiz | `dashboard_supervisor` **sim**, diretamente. `get_colaboradores_visiveis` **sim**, nos ramos `gestor_regional` e `supervisor_posto`. `app/core/views.py:354–356`, `app/colaboradores/mixins.py:258–260` |
-| `PostoSupervisor` e leitores | Modelo com FK para colaborador de perfil `supervisor_posto`, FK para `Posto`, flag `ativo` e par supervisor/posto único. As leituras ORM localizadas são o juiz e `furos_diarios.ranking` no eixo `supervisor`. Chamador de produção desse eixo [nao verificado]. `app/colaboradores/models.py:646–664`, `app/colaboradores/mixins.py:223–225`, `app/escala/services/furos_diarios.py:140–152` |
-| Praça e cidade no posto | `Posto.praca` é FK obrigatória, `Posto.municipio` é FK opcional e `Posto.cidade` é texto opcional. As relações reversas de empresa, praça e município se chamam `postos`. `app/colaboradores/models.py:221`, `app/colaboradores/models.py:230–231`, `app/colaboradores/models.py:237` |
-| Cadastro de praça | Existe. `Praca` tem nome, cidade e UF. Há lista com `ver_cadastro`, criação e edição com `editar_cadastro`, além de registro no Django admin. `app/colaboradores/models.py:177–180`, `app/colaboradores/urls.py:32–34`, `app/colaboradores/views.py:574–611`, `app/colaboradores/admin.py:22–29` |
-
-_9899 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9900 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
