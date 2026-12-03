@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 19:53** · publicado em **03/12/2026 19:53** (UTC-3)
+> Ultima resposta processada: **03/12/2026 19:54** · publicado em **03/12/2026 20:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 19:54 · sessao e8f816826415 · TELA-VOLTA-AO-CONTEXTO · construtor · origem=Code
+
+**TELA-VOLTA-AO-CONTEXTO c3.** As seis ocorrências da LU3 passaram após a correção. O Ruff passou nos dois arquivos alterados e na raiz do app, com o `ruff.toml` da cópia. O diff ficou restrito aos dois arquivos de teste, com as asserções existentes preservadas. [e3_lu3_apoio.py:70](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/tests/e3_lu3_apoio.py:70) · [test_e3_r3_c14_sem_banco.py:113](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/tests/test_e3_r3_c14_sem_banco.py:113) · [ruff.toml:4](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/ruff.toml:4) [nao verificado]
+
+| Cura | Contraexemplo e mutante | Quem mais lê |
+|---|---|---|
+| A fixture LU3 carrega o `_filtros_de_volta` real no namespace do calendário. [e3_lu3_apoio.py:70](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/tests/e3_lu3_apoio.py:70) | Removi essa linha em memória e reproduzi o RED dos quatro métodos, com **5 falhas e 1 erro**. M8 publicou `nao_sei` nos dois turnos, o recorte emitiu três avisos, C6 devolveu `None` nos dois instantes e a chamada direta levantou `NameError`. [test_e3_degrau_dono_e_porta.py:763](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/tests/test_e3_degrau_dono_e_porta.py:763) · [test_e3_degrau_dono_e_porta.py:800](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/tests/test_e3_degrau_dono_e_porta.py:800) · [calendario.py:866](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/colaboradores/services/calendario.py:866) | A tarefa do dia lê a oferta pela consulta plural. O parcial do calendário lê `filtros_volta` para os formulários da grade e do lote. [tarefa_do_dia.py:764](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/services/tarefa_do_dia.py:764) · [calendario_partial.html:67](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/templates/colaboradores/calendario_partial.html:67) |
+| Os dois laços do teste de navegação usam `alvo_`. [test_e3_r3_c14_sem_banco.py:113](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/tests/test_e3_r3_c14_sem_banco.py:113) · [test_e3_r3_c14_sem_banco.py:120](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/tests/test_e3_r3_c14_sem_banco.py:120) | Restaurei `alvo` em um laço por vez via stdin. Cada mutante voltou a acusar **F402** na linha do próprio laço. [test_e3_r3_c14_sem_banco.py:22](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/tests/test_e3_r3_c14_sem_banco.py:22) | `C2ResidualDecidirDizDecidir` chama o `alvo` importado. `test_ruff_zero` usa a saída do Ruff para verificar o contrato. [test_e3_r3_c14_sem_banco.py:133](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/tests/test_e3_r3_c14_sem_banco.py:133) · [test_contract_esmeril.py:22](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/core/tests/test_contract_esmeril.py:22) | [nao verificado]
+
+**Resultado local.** A classe LU3 passou com **11 testes**, e o módulo C14 passou com **19**. O `test_ruff_zero` passou isolado com `unittest.TestCase` no lugar de `SimpleTestCase`; a execução pelo Django ficou pendente por falta de `django.test`. Na rodada ampliada de **94 testes**, o único erro foi no teste vizinho `test_consulta_default_preserva_em_lote_e_agora_atual`, por falta de `django.utils`. [test_e3_degrau_dono_e_porta.py:676](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/tests/test_e3_degrau_dono_e_porta.py:676) · [test_e3_r3_c14_sem_banco.py:3](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/tests/test_e3_r3_c14_sem_banco.py:3) · [test_contract_esmeril.py:9](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/core/tests/test_contract_esmeril.py:9) · [juizes.py:8](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/juizes.py:8) [nao verificado]
+
+**Commit pendente.** O brief proíbe `git commit` e a sessão dá acesso somente de leitura a `.git`. A certificação fica com o Code e o opus. [LEIS.md:147](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/docs/LEIS.md:147) [nao verificado]
 
 ## 03/12 19:53 · sessao e10997a19eb1 · SITUACAO-LEITOR-CRU · leitura · origem=Code
 
@@ -1030,16 +1043,4 @@ def dump():
     print("ABONO_DUMP_OK", flush=True)
 ```
 
-## 03/12 18:38 · sessao 9db96cae2478 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
-
-| item | sítio | prova |
-|---|---|---|
-| 1. Cadeia dos 34 pares | `logs/ABONO-X-SAIDA-ANTECIPADA/` | O relato registra `diff_roteiro/r.rc` (14:54) → `diff_frota22/r.rc` (15:14), com `comparacao.txt` de 45 linhas → `diff_frota22_tri/r.rc` (15:21), com 34 mudanças em `fm.minutos_abonados` e soma de −8.167,66 min. [RELATO.md:256](/home/ronald/codex_ws/cb6b3398929cf9d04a3a15abc93fba01f9e97e04/app/docs/RELATO.md:256) · [RELATO.md:248](/home/ronald/codex_ws/cb6b3398929cf9d04a3a15abc93fba01f9e97e04/app/docs/RELATO.md:248) · [RELATO.md:237](/home/ronald/codex_ws/cb6b3398929cf9d04a3a15abc93fba01f9e97e04/app/docs/RELATO.md:237) |
-| 1. Entradas efetivas e metadados | `diff_roteiro/`, `diff_frota22/`, `diff_frota22_tri/` | O `find` retornou `No such file or directory` nos três diretórios. Caminhos dos arquivos efetivamente lidos, tamanhos em bytes e `mtime` [nao verificado]. |
-| 2(a). Contagem por campo | `DIFF-FROTA/{antes_11,depois_11,antes_12,depois_12}.json` | Rodei o comando do anexo com `stderr` visível. Saída: `FileNotFoundError: [Errno 2] No such file or directory: 'logs/ABONO-X-SAIDA-ANTECIPADA/DIFF-FROTA/antes_11.json'`. Código de saída 1, `stdout` vazio. O `stat` retornou `No such file or directory` para os quatro caminhos. |
-| 2(b) e 3(b). Contagem e reprodução | Entradas da `diff_frota22_tri` | Sem execução em (b). O `find` falhou nos diretórios da cadeia e o relato registra o total histórico. Contagem por campo e reprodução dos 34 pares [nao verificado]. [RELATO.md:237](/home/ronald/codex_ws/cb6b3398929cf9d04a3a15abc93fba01f9e97e04/app/docs/RELATO.md:237) |
-| 3(a). Divergência publicada | `DIFF-FROTA` de 26/11 e `diff_frota22_tri` | Segundo `r_dia_c8.md`, item 1, o DIFF de 26/11 publicou zero mudanças em `minutos_abonados` para 11 e 12, com mudanças em atraso e saída antecipada. A cadeia dos 34 também registra atividade na competência 10. Identidade das entradas, igualdade integral dos dumps e causa da divergência [nao verificado]. [RELATO.md:1102](/home/ronald/codex_ws/cb6b3398929cf9d04a3a15abc93fba01f9e97e04/app/docs/RELATO.md:1102) · [RELATO.md:248](/home/ronald/codex_ws/cb6b3398929cf9d04a3a15abc93fba01f9e97e04/app/docs/RELATO.md:248) |
-
-CAUSA: outra ([nao verificado] para a divergência histórica; entradas indisponíveis para reprodução) | prova: app/docs/RELATO.md:237,248,1102 e saídas de `find` e `stat` acima
-
-_10043 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10044 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
