@@ -1,4 +1,4 @@
-ESPERANDO: codex FIO-DUP c2 | pid=1579241 | arquivo=logs/FIO-DUP/c2/r.rc
+ESPERANDO: codex RAMO2-HERANCA-VAO autopsia13 | pid=1613221 | arquivo=logs/RAMO2-HERANCA-VAO/autopsia13/r.rc
 
 SOLTA INVENTARIO-PELA-REGRA por INVENTARIO-SOLTA-0303-0245 (02:55): o freio CONSUMO-PELO-USAGE (2) esta revogado pelo PARALELO-24H-0303-0110 para medida; volta de cura do red_C4 (logs/INVENTARIO-PELA-REGRA/red_C4/falhas.txt) + os 6 BLOQUEIA do ver_C4 na proxima vaga Codex construtor
 SOLTA E4C-F5-INSTANTE por PAUSAS-2711-REVISTAS-0303-0245 (02:55): solta com trilha, volta ao BACKLOG na ordem
@@ -9,7 +9,7 @@ ENCERRADA CODEX-ENCHE-REDS por PAUSAS-2711-REVISTAS-0303-0245 (02:55): superada 
 PAUSADA RC-SEM-PROXIMA por PAUSAS-2711-REVISTAS-0303-0245 (02:55): fica pausada
 DASHBOARD-V2-ROTULO-A-MAO NO AR (deploy cf4ddbd7 02:45 rc 0); falta: recontar Tracebacks pos-deploy e smoke ao Fernando
 
-RESPONDIDA RAMO2-HERANCA-VAO por VAGAS-JA-0303-0300 (02:58): diff_frota2 rc 0 (02:29) e leitura_diff2 rc 0 (02:33) colhidos; segue ao opus final, nao espera a sombra
+RESPONDIDA RAMO2-HERANCA-VAO por VAGAS-JA-0303-0300 (02:58): diff_frota2 rc 0 (02:29) e leitura_diff2 rc 0 (02:33) colhidos; NAO POUSA: leitura_diff2 comp11 14 movidos, so o 922 com nexo (lei DINHEIRO + aval RAMO2: DIFF da comp11 antes do pouso); autopsia13 dos 13 colaterais no Codex (03:05)
 RESPONDIDA INVENTARIO-PELA-REGRA por VAGAS-JA-0303-0300 (02:58): solto (PAUSAS-2711-REVISTAS); volta C5 do red_C4 na vaga Codex
 RESPONDIDA PISTA3-NA-ESTEIRA por VAGAS-JA-0303-0300 (02:58): capacidade, nao controle; entra na vaga pela ORDEM-VIVA-E-SO-O-TOPO
 PAREI: E4C-F5-82-FALTA | espera OS6 (disputa chamados/models.py com a OS6 em voo; VAGAS-JA-0303-0300 item 2)
@@ -17765,3 +17765,10 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 02:55 colhido ABONO-X-SAIDA-ANTECIPADA inteira12/r.rc (02:39) rc=1 -- 1 FAIL test_MORDE_a_grade_pergunta_a_cobertura (app/ponto/tests/test_aus_celula_pelo_juiz.py:45, a volta 11 mudou a chamada _cob); proximo: volta 12 sem afrouxar o selo
 - 02:55 colhido DASHBOARD-V2-ROTULO-A-MAO pouso3/deploy.rc (02:45) rc=0 -- NO AR
 - 02:38 JANELA-NAO-SEGURA-POUSO-0303-0240 recebido (logs/AVAIS-0303/janela_nao_segura_pouso_0303_0240.txt; PROMPTS + BACKLOG). JANELA DE AUTH = bin/janela_auth.sh:56-60 `proibido()` barra SO 23:20-06:00, qualquer dia (:60 `hhmm -lt 600`; reabre "hoje as 06:00", :64-68); chamada em bin/deploy.sh:146; saida por ATO em bin/deploy.sh:144-145 `SEM_JANELA_AUTH_MOTIVO` (imprime "JANELA DE AUTH ATRAVESSADA POR ATO", motivo no log). DECIDIDO PELA LEI de 14/11 (HJ-091): re-pouso da DASHBOARD-V2-ROTULO-A-MAO agora por revert do revert f5381f8e2 (remerge de 7a45d4cd2 nao traz nada: ja e ancestral).
+- 03:06 colhido FIO-DUP c2/r.rc (02:59) rc=0 -- consulta ao juiz O168 existente antes de fechar o candidato (cartorio.py:1707/1723 na wt-codex-fio-dup-025056); ensaio base rc 1, cura rc 0, mutante rc 1; casos 1-2 RED, controles 3-7 verdes; proximo: verificador adversarial -> suite -> pouso pelo lanca.sh unico
+- 03:06 PUXADA INVENTARIO-PELA-REGRA C5 -> vaga 1 (pid 1604288)
+- 03:06 PUXADA ABONO-X-SAIDA-ANTECIPADA v12 -> vaga 2 (pid 1607309)
+- 03:06 DESPACHO RAMO2-HERANCA-VAO autopsia13: leitura dos 13 colaterais da comp11 -> Codex (vaga 3, pid 1613221)
+- 03:06 vaga PISTA3-NA-ESTEIRA vazia: c18 rc 3 (JUIZ-FECHADA bin/tests/test_suite_rota_pista.sh e do opus); c19 dividido: selo pelo opus em wt-*, resto ao Codex
+- 03:06 vaga E4C-F5-82-FALTA vazia: espera OS6 (disputa chamados/models.py; VAGAS-JA item 2)
+- 03:06 pista sem suite: proxima e a do FIO-DUP c2, depois do verificador (03:1x)

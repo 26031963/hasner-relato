@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 02:59** · publicado em **03/12/2026 03:01** (UTC-3)
+> Ultima resposta processada: **03/12/2026 03:05** · publicado em **03/12/2026 03:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 03:05 · sessao ae17060dadf5 · ABONO-X-SAIDA-ANTECIPADA · construtor · origem=Code
+
+**Decisão (1)** — Mantive `ref + 1`. Com `ref=D`, a parcial de D+1 das 03h às 07h precisa chegar ao juiz para dispensar a saída das 07h na linha de D. No ensaio em memória, trocar o limite por `ref` deixou essa saída `missing`. O caso c3 da obra já cobre esse recorte. [escala/utils.py:1231](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/escala/utils.py:1231) · [ponto/tests/test_abono_parcial_madrugada_d1.py:167](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/ponto/tests/test_abono_parcial_madrugada_d1.py:167)
+
+**Diff** — Um arquivo, `+27/-4`. O selo agora usa AST para conferir que `_aus_por_dia` vem de `_cob(colab, ini, …, para='folha')` e rejeitar `setdefault` nos mapas de cobertura dentro de `_marcar_ausencias`. `git diff --check` retornou 0. [ponto/tests/test_aus_celula_pelo_juiz.py:43](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/ponto/tests/test_aus_celula_pelo_juiz.py:43)
+
+| Ensaio isolado com `unittest`, fora do Django | rc | Resultado |
+|---|---:|---|
+| Selo literal da base sobre a janela `ref + 1` | 1 | Falhou pela comparação literal. [ponto/tests/test_aus_celula_pelo_juiz.py:43 na base] |
+| Selo AST sobre a mesma janela | 0 | Passou. [ponto/tests/test_aus_celula_pelo_juiz.py:43] | [nao verificado]
+| Substituir `_cob(...)` por expansão com `cobertura.setdefault(a.data, (a.tipo, a.get_tipo_display(), a.pk))` | 1 | Falhou pela expansão própria. [ponto/tests/test_aus_celula_pelo_juiz.py:52] |
+| Remover `para='folha'` da chamada a `_cob` | 1 | Falhou pela ausência do efeito explícito. [ponto/tests/test_aus_celula_pelo_juiz.py:67] |
+
+**Censo** — `_aus_por_dia` é local a `_marcar_ausencias`. O overlay lê o mapa para selecionar e mover parciais, preservar a cobertura do destino, recortar `[ini, ref]` e julgar batidas e marcos. Os três chamadores são o montador de um vínculo, o segmento sem vínculo do legado e o montador por turno. O cartório consome a linha da grade e a folha lê a célula lavrada. [escala/utils.py:827, :1029, :1231, :1249, :1294, :1917] · [ponto/services/cartorio.py:1205, :1471] · [folha/export.py:329]
+
+**Contraexemplos** — No ensaio em memória, uma parcial de D+1 das 13h às 15h após o turno 19h–07h deu células idênticas e os mesmos minutos de abono, previsto e realizado nas duas janelas. O efeito acompanha a jornada: no turno 22h–10h, uma parcial das 08h às 10h de D+1 também dispensou a saída de D. Há efeito possível fora da ponta coberta: no cenário sintético 19h–07h com 660 minutos realizados, uma parcial interna de 03h–04h deixou os marcos iguais, mudou o tipo do dia para `ausencia` e levou o abono calculado por `por_dia_da_grade` de 0 a 60 minutos. O efeito desse último cenário no fechamento e no TXT está [nao verificado]. [ponto/turnos.py:285] · [escala/utils.py:1237, :1278, :1305] · [ponto/services/dia_pago.py:421]
+
+**FILA** — Diff na worktree para o Code fazer o commit, conforme a vedação expressa a `git commit` no brief. Recorte Django e certificação pelo Code e pelo opus verificador pendentes. [docs/LEIS.md:147] · [bin/suite.sh:26] [nao verificado]
+
+```bash
+bin/suite.sh --dir /home/ronald/wt-codex-abono-x-saida-antecipada-235957 --only "folha ponto escala"
+```
 
 ## 03/12 02:59 · sessao dbb866f684f9 · FIO-DUP · construtor · origem=Code
 
@@ -480,22 +503,4 @@ RESUMO: verde | proximo: redigir o brief de DASHBOARD-V2-ROTULO-A-MAO | onde: ap
 
 **(f) NAO** — O desenho ainda é proposta e falta confirmar o corte temporal para fechar o brief de construção do item 1. `app/docs/PROMPTS.md:1290`, `logs/aplicacao_convencao/ITEM1_2_DESENHO_E_INSTRUMENTOS_19-10.md:17`, `.claude/skills/fila-e-dossie/SKILL.md:25`
 
-## 03/12 01:12 · sessao 59e30529934e · ORDEM-VIVA-0212-2340 · leitura · origem=Code
-
-PRONTAS: nenhuma (`app/docs/BACKLOG.md:9`, fontes por obra abaixo)  
-E4B-SCA-25-COBRANCA-INDEVIDA | NAO | Dossiê e brief prontos. Aguarda pouso da OS6 por conflito em `reconciliador.py` (`app/docs/RELATO.md:40`, `logs/E4B-SCA-25-COBRANCA-INDEVIDA/PROXIMO.md:3–4`) | construtor após OS6, com RED do 36424 | `logs/E4B-SCA-25-COBRANCA-INDEVIDA/brief1/r.md:1`  
-DIA-DA-BATIDA-JUIZ-UNICO | NAO | A linha exige o pouso da PAR. A F4k foi reprovada por falta de DIFF e p95 (`app/docs/BACKLOG.md:1889`, `logs/DIA-DA-BATIDA-JUIZ-UNICO/PROXIMO.md:3–4`) | RED/provas da F4k, com DIFF e p95 | `logs/DIA-DA-BATIDA-JUIZ-UNICO/F4k/q.md:1`  
-DESLIGADO-PORTA-DO-CHAMADO | NAO | B3 rearmado. A pergunta sobre o aceite com passivo só em dry segue registrada sem resposta expressa (`app/docs/RELATO.md:293,362`) | construtor em espera pela resposta, depois integração e inteira da c18 | `logs/DESLIGADO-PORTA-DO-CHAMADO/c17/q.md:1` (c17), `logs/AVAIS-1515/w2_c10_e_desligado_segue_2911_1925.txt:1` (c18)  
-ORFAS-FOLHA-E-ALARME | NAO | O alarme do item 2 é instrumento. O item 3 foi registrado na RAIZ (`app/docs/BACKLOG.md:2105,2118`, `app/docs/RELATO.md:15204`) | brief da fatia de produto na RAIZ | `logs/VIGIA-ORFAS-NO-ESTADO/brief.md:1` (alarme)  
-MOTOR-LE-O-TURNO | NAO | Dossiê com zero perguntas de lei. Aguarda PAR, DIA e `!` específico para o motor (`logs/MOTOR-LE-O-TURNO/PROXIMO.md:9–10`) | brief de construção sobre a base pós-pouso | `logs/CONTRATO-MOTOR-LE-O-TURNO/contrato.md:1` (contrato de leitura)  
-RESOLVER-PASSA-NA-FRENTE | NAO | F5 base no ar, mas a triagem põe F5-82-FALTA antes. Dossiê canônico [nao verificado] (`app/docs/RELATO.md:992`, `logs/TRIAGEM-DAS-PENDURADAS/r.md:28`) | brief pelo contrato reduzido vigente | `app/docs/BACKLOG.md:2095`  
-EXPIRACAO-DA-ABERTA-COPIA-ANTIGA | NAO | Aguarda DIA e PAR pelo `turnos.py` compartilhado (`app/docs/BACKLOG.md:1216,1965`, `logs/TRIAGEM-DAS-PENDURADAS/r.md:18`) | brief | —  
-SAIDA-NOTURNA-NO-DIA-CERTO | NAO | Matriz D1–D3 decidida e E3 absorvida. A triagem mantém a dependência de DIA. Dossiê canônico [nao verificado] (`app/docs/RELATO.md:4853`, `app/docs/BACKLOG.md:2427`, `logs/TRIAGEM-DAS-PENDURADAS/r.md:42`) | brief sobre a matriz | `app/docs/RELATO.md:4853` (matriz)  
-FERIADO-L097-HERANCA-D1 | NAO | L097-MOTOR no ar. Aguarda RAMO2-HERANCA pelo trecho de herança compartilhado (`app/docs/BACKLOG.md:2250–2251`, `logs/TRIAGEM-DAS-PENDURADAS/r.md:33`) | brief com os dois REDs do caso D+1 | —  
-[nome]-NA-IMPRESSAO | NAO | Horizonte decidido. Aguarda FIO-DUP em `cartorio.py` e o aval exige simulação antes da construção (`app/docs/BACKLOG.md:1965,2741`, `logs/AVAIS-1515/resposta_cura_chega_item1_1811_1925.txt:1`) | brief com a simulação | —  
-DASHBOARD-V2-ROTULO-A-MAO | NAO | UI-PAINEL pousada. A variante do dashboard ficou fora do brief daquela obra. Dossiê e brief próprios [nao verificado] (`app/docs/BACKLOG.md:1292`, `app/docs/RELATO.md:5006`, `logs/UI-PAINEL/censo_v1.r:15`) | brief | —  
-APLICACAO-CONVENCAO-SEM-VIGENCIA | NAO | RÉGUA-DO-PERÍODO no ar. Há desenho proposto para a vigência, com dossiê e brief de construção [nao verificado] (`app/docs/BACKLOG.md:1776,1803`, `logs/aplicacao_convencao/ITEM1_2_DESENHO_E_INSTRUMENTOS_19-10.md:1–3`) | brief do item 1 | —
-
-Ordem da raia PRODUTO do hash informado (`app/docs/BACKLOG.md:8–9`). Consultei os `logs/` no repositório de origem. A versão dos logs no hash é [nao verificado] (`.gitignore:53–54`).
-
-_9712 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9713 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
