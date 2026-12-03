@@ -6,10 +6,14 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 02/12/2026 23:16:23.** Transcript: `fbdb4dde-e508-4a19-b093-063dc13fb324.jsonl` (5.8 MB). Acoes na janela: **239**.
+**Medido em 02/12/2026 23:23:23.** Transcript: `fbdb4dde-e508-4a19-b093-063dc13fb324.jsonl` (6.4 MB). Acoes na janela: **243**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 23:21:08 | Bash | Espera unica pelo proximo rc | `cd /home/ronald/saas-hasner; M=$(mktemp); timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; date +%H:%M; wc -l < logs/sombra/resultado.tsv` |
+| 23:21:03 | Bash | Ler log do lavrar_he_pendente | `cd /home/ronald/saas-hasner; cat logs/sombra/cmd/0636_lavrar_he_pendente.log; grep -h 'lavrar_he_pendente' logs/sombra/*.tsv 2>/dev/null \| head -3` |
+| 23:20:58 | Bash | Ver comando parado do ensaio | `cd /home/ronald/saas-hasner; tail -2 logs/sombra/resultado.tsv \| cut -c1-100; sed -n 25p logs/sombra/bloco.txt; ls -lt --time-style=+%H:%M:%S logs/sombra/cmd \| head -3; docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}' \| grep -v -E '^saas_(core\|ui\|db) ' \| head` |
+| 23:20:53 | Bash | Colher o que chegou | `cd /home/ronald/saas-hasner; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/fbdb4dde-e508-4a19-b093-063dc13fb324/tasks/b6egy81jk.output; wc -l < logs/sombra/resultado.tsv; cat logs/CUSTO-DE-COORDENACAO/deploy_ba5074c/ensaio.rc 2>/dev/null` |
 | 23:15:50 | Bash | Corrigir custos e espera unica | `cd /home/ronald/saas-hasner; python3 - <<'EOF' p='app/docs/RELATO.md'; t=open(p).read() a="('falta de prova') \| ~0.4 \|"; b="nao bloqueou \| ~0.6 \|" assert t.count(a)==1 and t.count(b)==1 t=t.replace(a,"('falta de prova') \| 0.34 \|").replace(b,"nao bloqueou \| 0.52 \|") open(p,'w').write(t) EOF M=$(mktemp); timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \|  ...` |
 | 23:15:46 | Bash | Ler custo real das rodadas 9 e 10 | `cd /home/ronald/saas-hasner; S=logs/RITO-DOIS-NIVEIS/vestibulinho/serie; for n in 9_e62b7091c 10_19810f51c; do python3 -c "import json;print('$n',round(json.load(open('$S/$n/saida/out.json'))['total_cost_usd'],2))"; done` |
 | 23:15:42 | Bash | Gravar tabela condensada no RELATO | `cd /home/ronald/saas-hasner; H=$(date +%H:%M); python3 - "$H" <<'EOF' import sys H=sys.argv[1]; p='app/docs/RELATO.md'; t=open(p).read().split('\n') i=next(k for k,l in enumerate(t) if l.startswith('- ')) bloco=[f"- {H} colhido RITO-DOIS-NIVEIS vestibulinho tabela/r.rc (23:15) rc 0 -- TABELA DO VESTIBULINHO (aval VESTIBULINHO-JA-0212-2250 item 3; Codex leitura, completa com arquivo:linha em logs/R ...` |
