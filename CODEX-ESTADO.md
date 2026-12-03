@@ -1,7 +1,21 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 05:12** · publicado em **03/12/2026 05:14** (UTC-3)
+> Ultima resposta processada: **03/12/2026 05:21** · publicado em **03/12/2026 05:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 05:21 · sessao 6e65177cd2d9 · DESLIGADOS-RETIDOS-UNIVERSO · construtor · origem=Code
+
+A c2 substitui a leitura de `bin/fio_estado.py` por um dublê local que compara `censo` e `esperado` no carimbo. A única alteração está no [teste de publicação](/home/ronald/wt-codex-desligados-retidos-universo-044647/app/chamados/tests/test_desligados_retidos_por_furo_espelho.py:38).
+
+- **RED/GREEN local.** A c1 reproduziu o `FileNotFoundError` na linha 38 com a montagem exclusiva de `app/` simulada. A c2 passou na mesma simulação e verificou a publicação no JSON e na saída do vigia. [Teste corrigido](/home/ronald/wt-codex-desligados-retidos-universo-044647/app/chamados/tests/test_desligados_retidos_por_furo_espelho.py:108) [nao verificado]
+- **Mutante.** Em memória, troquei `_desl = sorted(cid for cid, c in _colabs.items() if esta_desligado(c))` por `_desl = []`. No subteste `furo_espelho`, o censo publicou `0` e a asserção esperava `1`. [Regra](/home/ronald/wt-codex-desligados-retidos-universo-044647/app/folha/fora_da_folha.py:182) · [Asserção](/home/ronald/wt-codex-desligados-retidos-universo-044647/app/chamados/tests/test_desligados_retidos_por_furo_espelho.py:118)
+- **Três módulos.** A execução conjunta parou na importação de `django.core`. O resultado da suíte conjunta segue [nao verificado]. [Ponto da falha](/home/ronald/wt-codex-desligados-retidos-universo-044647/app/manage.py:11) [nao verificado]
+
+O commit ficou pendente pela restrição de escrita em `.git` declarada no ambiente. [nao verificado por tentativa de escrita] [nao verificado]
+
+```text
+LEI-AKITA: origem=app/chamados/tests/test_desligados_retidos_por_furo_espelho.py (teste dependia de bin/ do host), testemunha=esta_desligado, RED=o proprio teste no red1 refeito, quem-mais-le=bin/tests/test_fio_estado.sh (cobre o fio_estado real), juizes novos=0, padrao=Architectural Invariants + Fitness Functions [nao verificado]
+```
 
 ## 03/12 05:12 · sessao 0bd36c9d1f10 · SITUACAO-LEITOR-CRU · construtor · origem=Code
 
@@ -801,21 +815,4 @@ A sonda usou substitutos para as dependências do Django e executou os mutantes 
 bin/suite.sh --dir /home/ronald/wt-codex-abono-x-saida-antecipada-235957 --only "ponto folha"
 ```
 
-## 03/12 03:50 · sessao 2f9b3a6fd0ea · INVENTARIO-PELA-REGRA · construtor · origem=Code
-
-RESUMO: ESC-12 registrado como achado de regra e Ruff zerado | proximo: certificação pelo Code e pelo Opus | onde: [app/ponto/tests/test_inventario_escala.py:424](/home/ronald/wt-codex-inventario-pela-regra-192419/app/ponto/tests/test_inventario_escala.py:424)
-
-**ESC-12, classificação (b).** No domingo de repouso, a regra exige 0 min previstos, DSR preservado e 240 min de folga trabalhada remunerados em dobro. O espelho mediu 0 min porque o pareador absorveu a saída das 12h como pausa comercial. Mantive a fixture e todas as asserções, acrescentei o skip `ACHADO-ESC-12` e registrei a divergência no FILA. [Teste:424](/home/ronald/wt-codex-inventario-pela-regra-192419/app/ponto/tests/test_inventario_escala.py:424) · [Pareador:1229](/home/ronald/wt-codex-inventario-pela-regra-192419/app/ponto/turnos.py:1229) · [FILA:15](/home/ronald/wt-codex-inventario-pela-regra-192419/app/docs/FILA.md:15) [nao verificado]
-
-- **RED e mutante do pareamento.** `red-esc12` retornou `rc 1` com turno aberto e 0 min no par fechado. O controle usa uma guarda hipotética em memória que impede aplicar a pausa comercial à folga declarada. `esc12-repoe-pausa-na-folga` remove essa guarda e faz a mesma asserção falhar. [Instrumento:416](/home/ronald/wt-codex-inventario-pela-regra-192419/app/folha/tests/_inventario_c3_mutantes.py:416)
-- **Censo.** `controle` e `censo` retornaram `rc 0`, com 64 métodos e 8 skips de achado. Os 45 negativos retornaram `rc 1`. `esc12-sem-skip` omite o decorador na leitura do censo e acusa a ausência de ESC-12. [Censo:89](/home/ronald/wt-codex-inventario-pela-regra-192419/app/folha/tests/_inventario_c3_mutantes.py:89) · [Modos:705](/home/ronald/wt-codex-inventario-pela-regra-192419/app/folha/tests/_inventario_c3_mutantes.py:705)
-- **Ruff.** `ruff check --config ruff.toml` passou nos arquivos tocados. Retirar `data=data` da `lambda` em memória fez o Ruff voltar a acusar `B023`, com `rc 1`. [Instrumento:323](/home/ronald/wt-codex-inventario-pela-regra-192419/app/folha/tests/_inventario_c3_mutantes.py:323) [nao verificado]
-- **CRON-15.** O diff contra `59600163c` confirmou medida, derivação e marca idênticas. `sombra.sh` continua registrado com 5.188 s. [Medida:78](/home/ronald/wt-codex-inventario-pela-regra-192419/app/config/crons_duracao.json:78) · [Derivação:182](/home/ronald/wt-codex-inventario-pela-regra-192419/app/config/crons.py:182) · [Marca:27](/home/ronald/wt-codex-inventario-pela-regra-192419/app/core/tests/marca_cron15.py:27)
-
-Suíte Django e lavra do ESC-12 [nao verificado]. Comando para o Code executar na pista. [suite.sh:26](/home/ronald/wt-codex-inventario-pela-regra-192419/bin/suite.sh:26) [nao verificado]
-
-```sh
-bin/suite.sh --dir /home/ronald/wt-codex-inventario-pela-regra-192419 --only "folha ponto"
-```
-
-_9738 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9739 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

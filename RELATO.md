@@ -1,4 +1,4 @@
-ESPERANDO: bin/codex_pergunta.sh | pid=1862319 | arquivo=logs/SITUACAO-LEITOR-CRU/c1/r.rc
+ESPERANDO: bin/codex_pergunta.sh | pid=1876113 | arquivo=logs/E4C-F5-82-FALTA/c14/r.rc
 PAREI: RAMO2-HERANCA-VAO | espera sombra (cron refazer+bloco 04:11; script da sonda por rubrica em voo, logs/RAMO2-HERANCA-VAO/sonda14) para a sonda pareada dos 13 IDs da comp11 e amostra dos 353 da comp12 (opus REPROVADO 03:18, LEI-AKITA 9 + L-099)
 PAREI: PISTA3-NA-ESTEIRA | espera fim da moratoria de instrumento (PARALELO-24H-0303-0110 a mantem; CONSUMO-PELO-USAGE-0212-2005 (2) segura ate a ACORDA pousar; c18 colhido, nada em voo; logs/PISTA3-NA-ESTEIRA/PROXIMO.md)
 
@@ -17890,3 +17890,9 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 05:11 colhido ABONO-X-SAIDA-ANTECIPADA red15/r.rc (GREEN OK; RED_base e MUT quebraram no MaybeEncodingError do subTest em --parallel 2, caidos ilegiveis) -> red15b com --parallel 1 em voo (RED_base + MUT)
 - 05:11 DESLIGADOS red1 GREEN_c1 ERROR: o teste novo roda bin/fio_estado.py do host por runpy (ROOT.parent) e o conteiner nao tem bin/ -> volta c2 ao Codex depois do rc do red1 (a wt esta tomada pelo mutante)
 - 05:12 DESPACHO E4C-F5-82-FALTA c14: cura dos 4 achados da ver_c13 -> Codex construtor (wt 042408, base 4ed92a996, slot 2), rc em logs/E4C-F5-82-FALTA/c14/r.rc; depois RED-CERTO pela sessao, inteira, opus final novo (B3 so solta com DESENHO do Ronald ou APROVA novo)
+- 05:21 colhido DESLIGADOS-RETIDOS-UNIVERSO red1/r.rc (05:10) rc=0 -- RED_base 3 errors, GREEN_c1 1 ERROR (FileNotFoundError /bin/fio_estado.py: o teste le bin/ do host, test_desligados_retidos_por_furo_espelho.py:38), MUT 1 FAIL+1 ERROR; RED-CERTO NAO fecha -> c2
+- 05:21 colhido ABONO-X-SAIDA-ANTECIPADA red15b/r.rc (05:12) rc=0 -- --parallel 1: RED_base FAILED 10 caidos, MUT_sem_ponta FAILED 20 caidos; com o GREEN OK do red15, RED-CERTO da volta15 provado
+- 05:21 colhido SITUACAO-LEITOR-CRU c1/r.rc (05:12) rc=0 -- Codex aplicou sem commitar; sessao conferiu o diff (0 except/skip/fallback) e commitou 9c6135570 na wt 050637 com a LEI-AKITA do r.md (padrao=Architectural Invariants + Fitness Functions); r.md movido para c1/r_wt.md
+- 05:21 DESPACHO SITUACAO-LEITOR-CRU red1: RED-CERTO pela sessao (base dc4b9867d + testes c1, GREEN, mutante bater em views.py sem a recusa pelo juiz), 4 modulos, --parallel 1, logs/SITUACAO-LEITOR-CRU/red1/r.rc
+- 05:21 DESPACHO DESLIGADOS-RETIDOS-UNIVERSO c2: teste sem bin/fio_estado.py (duble no proprio teste; o fio_estado real fica no bin/tests/test_fio_estado.sh), sem except/skip -> Codex construtor wt 044647, logs/DESLIGADOS-RETIDOS-UNIVERSO/c2/r.rc
+- 05:21 LANCA ABONO-X-SAIDA-ANTECIPADA inteira15 (pista job=1203052013_e50d250c, sha e50d250c3, pre-opus) + DESPACHO ver15: pre-verificador Codex 5(a) da volta15 (logs/ABONO-X-SAIDA-ANTECIPADA/ver15/r.rc); opus final depois dos dois; B3 segura o merge, portoes de dinheiro antes
