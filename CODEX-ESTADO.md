@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 06:05** · publicado em **03/12/2026 06:05** (UTC-3)
+> Ultima resposta processada: **03/12/2026 06:09** · publicado em **03/12/2026 06:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 06:09 · sessao 83730e56d3e1 · RAMO2-HERANCA-VAO · leitura · origem=Code
+
+**Col82 — OBRA CERTA: 7,1091 h de HE 100% em 20/11. Col215 — OBRA CERTA: 1,0548 h de saída antecipada em 20/11 e correção mensal de 3 para 2 nos dois contadores.** `main.wrapper:22–25,46–51` · `obra.wrapper:22–25,46–51`
+
+### Col82 · vínculo 1539 · MotorComercial
+
+| Dia | Batidas locais (UTC−03, à precisão de segundos) | Célula e feriado | Turno semanal → jornada no MAIN / na OBRA | JSONDUMPs de `main.wrapper` e `obra.wrapper`, nas mesmas linhas |
+|---|---|---|---|---|
+| 19/11 | E 06:56:57 · S 13:01:35 · E 14:30:29 · S 15:50:32 | Trabalho, 440 min. `hi/hii/hfi/hf` 07:00 / 14:00 / 15:30 / 15:50. Feriado não. | Semanal fechado em 19. Fechado e normal em 19 nos dois. | `4–7 batida`, `16 celula`, `19 pareamento_semanal`, `20 fatia`, `21 periodo_motor`, `24 dia` |
+| 20/11 | E 06:57:06 · S 12:56:28 · E 14:23:18 · S 15:30:29 | Folga, 0 min, sem marcos. Feriado sim. | Semanal fechado em 20. MAIN aberto em 20, sem saída. OBRA fechado em 20, com a saída das 15:30:29. FT de feriado nos dois. | `8–11 batida`, `17 celula`, `19 pareamento_semanal`, `20 fatia`, `22 periodo_motor`, `25 dia` |
+| 21/11 | E 06:57:28 · S 13:00:32 · E 14:30:04 · S 15:50:04 | Trabalho, 440 min. `hi/hii/hfi/hf` 07:00 / 14:00 / 15:30 / 15:50. Feriado não. | Semanal fechado em 21. Fechado e normal em 21 nos dois, na competência 12. | `12–15 batida`, `18 celula`, `19 pareamento_semanal`, `26 fatia`, `27 periodo_motor`, `29 dia` |
+
+### Col215 · vínculo 183 · MotorComercial
+
+| Dia | Batidas locais (UTC−03, à precisão de segundos) | Célula e feriado | Turno semanal → jornada no MAIN / na OBRA | JSONDUMPs de `main.wrapper` e `obra.wrapper`, nas mesmas linhas |
+|---|---|---|---|---|
+| 19/11 | E 12:00:04 · S 16:00:04 · E 17:00:18 · S 20:00:35 | Trabalho, 420 min. `hi/hii/hfi/hf` 12:00 / 16:00 / 17:00 / 20:00. Feriado não. | Semanal fechado em 19. Fechado e normal em 19 nos dois. | `30–33 batida`, `42 celula`, `45 pareamento_semanal`, `46 fatia`, `47 periodo_motor`, `50 dia` |
+| 20/11 | E 11:04:03 · S 16:00:11 · E 17:00:35 · S 18:01:10 | Trabalho, 420 min. `hi/hii/hfi/hf` 12:00 / 16:00 / 17:00 / 20:00. Feriado sim. | Semanal fechado em 20. MAIN aberto em 20, sem saída. OBRA fechado em 20, com a saída das 18:01:10. Grupo normal nos dois. | `34–37 batida`, `43 celula`, `45 pareamento_semanal`, `46 fatia`, `48 periodo_motor`, `51 dia` |
+| 21/11 | E 12:00:03 · S 16:00:18 · E 17:00:06 · S 20:00:45 | Trabalho, 420 min. `hi/hii/hfi/hf` 12:00 / 16:00 / 17:00 / 20:00. Feriado não. | Semanal fechado em 21. Fechado e normal em 21 nos dois, na competência 12. | `38–41 batida`, `44 celula`, `45 pareamento_semanal`, `52 fatia`, `53 periodo_motor`, `55 dia` |
+
+### O que mudou
+
+- **Mudou o fechamento do turno de 20/11 dentro da fatia mensal.** Em ambos os colaboradores, `dia_motor` e `dia_lavra` coincidem nos dois lados. Os vãos entre jornadas consecutivas ficam entre 15 e 18 horas, acima do limite de 6 horas para herança. Na OBRA, as quatro batidas de 21 chegam à fatia de novembro como contexto, e o turno de 21 segue apurado em dezembro. O MAIN entrega ao motor de novembro somente as batidas de 19 e 20 entre os dias sondados. `main.wrapper:20–22,26–27,46–48,52–53` · `obra.wrapper:20–22,26–27,46–48,52–53` · `app/ponto/motor_calculo_v2.py:2600–2632`
+- **O próprio feriado de 20/11 ativa a regra de borda.** É o feriado nacional da Consciência Negra, Lei 14.759/2023. A borda da competência é 20→21 e `dobra` vale `true` no dia 20 nos dois lados. O código da cópia prevê retirar do contexto da fatia o turno fechado do dia vizinho quando o juiz separa os dois turnos. Preservar esse contexto na OBRA coincide com o fechamento de 20 usando a própria saída de 20. A rotina que fecha uma última `S` tratada como pausa exige uma batida posterior e explica esse comportamento. O carimbo interno da `S` e o ramo exato executado em cada caso estão [nao verificado]. `main.wrapper:20,25,46,51` · `obra.wrapper:20,25,46,51` · `app/core/views_config.py:112–121` · `app/ponto/services/fechamento.py:155–173,227–231,297–307,340–348` · `app/ponto/turnos.py:1156–1188`
+
+### Quanto vale 20/11
+
+- **Col82, HE 100% e HE 100% feriado — OBRA CERTA.** Cadastro 1539, folga em feriado com dobra e zero previsto. As batidas formam dois trechos trabalhados, das 06:56? **06:57:06 às 12:56:28** e das **14:23:18 às 15:30:29**. Com as frações de segundo do dump, somam **426,5482522 min**, com zero de intervalo suprimido. Pela regra dada, o dia vale **7,1091375 h** em `horas_extras_100_feriado`, incluídas em `horas_extras_100` e no total `horas_extras`. O MAIN lavrou zero com o turno aberto. `main.wrapper:8–11,17,20,22,25` · `obra.wrapper:8–11,17,20,22,25` · `app/ponto/services/dia_pago.py:139–154,261–274,934–939`
+- **Col215, saída antecipada — OBRA CERTA.** Cadastro 183, trabalho previsto de **420 min**, com saída marcada para 20:00. As batidas de **11:04:03–16:00:11** e **17:00:35–18:01:10** somam **356,71275 min** realizados pela jornada. A grade mostra **357 min**. Com os instantes completos, `420 − 356,71275 = 63,28725 min`, que dá **63,29 min = 1,0548 h** na rubrica. A saída ocorreu cerca de 118,83 min antes do marco, e o teto diário limita a cobrança aos 63,29 min que faltaram. O MAIN zerou a antecipada com o turno aberto. `main.wrapper:34–37,43,46,48,51` · `obra.wrapper:34–37,43,46,48,51` · `app/ponto/motor_calculo_v2.py:1250–1263,1310–1336` · `app/ponto/services/dia_pago.py:316–323`
+- **Col215, mensal — OBRA CERTA na correção de 3 para 2 em `turnos_abertos` e em `inconsistencias`.** A saída das 18:01:10 fecha a entrada das 11:04:03 e elimina a ocorrência de 20/11. As ocorrências de 07/11 e 11/11 seguem listadas nos dois lados. A validade dessas duas ocorrências está [nao verificado] porque suas batidas não vieram no anexo. No col82, o mensal mostra **1→1 aberto** e **3→2 inconsistências**. O contador de abertos soma apenas os períodos do grupo normal, e o de 20/11 era FT. `main.wrapper:20,22–23,46,48–49` · `obra.wrapper:20,22–23,46,48–49` · `app/ponto/adaptador_motor.py:37–44` · `app/ponto/motor_calculo_v2.py:373–374` · `app/ponto/services/fechamento.py:1126,1221`
 
 ## 03/12 06:05 · sessao 4c36cc31bb20 · RAMO2-HERANCA-VAO · leitura · origem=Code
 
@@ -661,29 +692,4 @@ Passaram 21 testes sem banco e os cinco casos da guarda S127 com dublês. Em mem
 
 **Recorte Django e RED-CERTO de integração [nao verificado].** As quatro importações pararam por falta de Django no ambiente local. A certificação segue com o Code e a revisão com o opus. [Limite da verificação](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/r.md:56).
 
-## 03/12 04:28 · sessao dab583bf5a1c · ABONO-X-SAIDA-ANTECIPADA · construtor · origem=Code
-
-RESUMO: carga única de ausências até `ref + 1`, com cobertura civil até `ref` | proximo: Code medir os cinco tetos na suite | onde: `app/escala/utils.py:1232`
-
-A grade entrega a mesma carga de ausências aprovadas ao juiz da cobertura e às duas funções do universo único de parciais. A cobertura mantém uma ausência por dia com desempate B5-s por maior `(data, pk)`. A grade por turno também reaproveita as células, escalas e folgas da janela. `app/escala/utils.py:1232`, `:1922` · `app/ponto/turnos.py:2848` · `app/ponto/services/credito_parcial.py:103`
-
-**Ensaio local com ORM simulado.** Os 13 testes passaram, incluindo o RED da madrugada, os três invariantes e o selo AST. Com o código da volta 13, o RED encontrou um faltante na grade e na ata e acusou `FURO_PARCIAL`. O teste novo de custo contou duas cargas na volta 14 e ao retirar `ausencias=ausencias` do leitor de parciais. Com a cura, contou uma. `app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:89`, `:110`, `:119`, `:136`, `:204`
-
-**Mutantes executados em memória.** A correspondência literal com os patches da volta 14 fica [nao verificado].
-
-- **(a)** Limitar a leitura das parciais a `ref` fez a dispensa das 07h desaparecer. `app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:151`
-- **(b)** Guardar só a última parcial de cada data civil fez a grade perder a parcial que dispensava as 07h. `app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:162`
-- **(c)** Trocar a sobrescrita da cobertura por `setdefault` fez vencer a ausência errada nos desempates por data e por PK. Remover apenas a ordenação da carga compartilhada também derrubou os dois subcasos na grade. `app/ponto/turnos.py:2880` · `app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:185`
-- **Controle de dinheiro.** Excluir D+1 do leitor de pontas deixou 300 minutos de saída antecipada no motor e no calculador. A expectativa é 240 nos dois. `app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:169`
-
-O selo AST exige as chamadas às funções autorizadas, `para='folha'`, a carga compartilhada até `ref + 1` e a cobertura até `ref`. O mutante que reintroduz `cobertura.setdefault(...)` na grade continua caindo na trava contra expansão local. `app/ponto/tests/test_aus_celula_pelo_juiz.py:48`, `:54`, `:62`
-
-Os tetos continuam em **62, 254, 148, 318 e 224**. A contagem SQL dos cinco casos fica [nao verificado]. `app/ponto/tests/test_selo_chokepoint_escrita.py:134`, `:218`, `:277`, `:254`, `:291`
-
-Comando para o Code, conforme `bin/suite.sh:26`.
-
-```bash
-bin/suite.sh --dir /home/ronald/wt-codex-abono-x-saida-antecipada-235957 --only "ponto escala folha chamados"
-```
-
-_9747 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9748 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
