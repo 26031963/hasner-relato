@@ -1,7 +1,181 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 13:39** · publicado em **03/12/2026 13:41** (UTC-3)
+> Ultima resposta processada: **03/12/2026 13:54** · publicado em **03/12/2026 13:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 13:54 · sessao 2ba1e3385b13 · RESOLVER-PASSA-NA-FRENTE · construtor · origem=Code
+
+RESUMO — Atualizei duas linhas de `LINHAS_REGISTRADAS`. O módulo passou sem banco com **35 testes, rc=0**. [Registro](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/core/tests/test_medida_turno_do_par.py:282) [Comando documentado](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/core/tests/test_medida_turno_do_par.py:28) [nao verificado]
+
+A comparação da c4 com o commit pai `e3bed7c8` encontrou os mesmos sítios A1, B1 e nomeados. As duas expressões registradas são idênticas às do pai. [Censo](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/core/medida_turno_do_par.py:392)
+
+| Chave | Linha antes | Linha depois | Por que mudou |
+|---|---:|---:|---|
+| `colaboradores/services/calendario.py::contexto_calendario` · B1 | 273 | [270](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/colaboradores/services/calendario.py:270) | O hunk de `resolver_dia_oferecido_nas_datas` encurtou em três linhas o trecho acima da ocorrência. [Hunk da c4](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/colaboradores/services/calendario.py:140) |
+| `ponto/janelas.py::competencia_fechada` · B1 | 120 | [84](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/ponto/janelas.py:84) | O hunk no topo removeu 36 linhas com `recorte_do_resolver`, `trechos_do_resolver` e seus imports. [Hunk da c4](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/ponto/janelas.py:7) |
+
+**RED e mutante.** Antes da edição, o mesmo comando retornou `rc=1` com falha apenas na igualdade de `LINHAS_REGISTRADAS`. O mutante restaurou em memória `[273]` e `[120]` nas duas entradas. O teste focal retornou `rc=1` pela mesma asserção, pois o censo mediu `[270]` e `[84]`. [Asserção](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/core/tests/test_medida_turno_do_par.py:569) [nao verificado]
+
+**Comando executado em `app/`**
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PY'
+import pathlib
+import types
+import unittest
+
+path = pathlib.Path('core/tests/test_medida_turno_do_par.py').resolve()
+suite = types.ModuleType('suite_turno') [nao verificado]
+suite.__file__ = str(path) [nao verificado]
+source = path.read_text().replace('from django.test import SimpleTestCase',
+                                  'from unittest import TestCase as SimpleTestCase')
+exec(compile(source, str(path), 'exec'), suite.__dict__) [nao verificado]
+unittest.main(module=suite, verbosity=1) [nao verificado]
+PY
+```
+
+```text
+OBRA: RESOLVER-PASSA-NA-FRENTE
+
+Atualiza na catraca as duas linhas B1 deslocadas pela c4.
+
+LEI-AKITA: origem=app/core/tests/test_medida_turno_do_par.py, testemunha=app/core/tests/test_medida_turno_do_par.py:569, RED=red_c4 GREEN 1 falha da catraca, quem-mais-le=app/chamados/tests/e3_r3_c12_verificar.py:78 e app/chamados/tests/e3_pos_suite_sem_banco.py:23, juizes novos=0, padrao=n/a (instrumento).
+```
+
+## 03/12 13:53 · sessao 32e2afd2c9c4 · RAZAO-DA-SOBRA · construtor · origem=Code
+
+RESUMO: O filtro fica. Sem ele, o fechamento sobrescreve a contagem do juiz. No teste sem banco, o resumo manteve `1` com o filtro e publicou `2` com o mutante. `relatorios/cartao_pela_celula.py:202–212, 351–355` · `ponto/tests/test_razao_sobra_c11_sem_banco.py:156–195`
+
+A tela e o PDF põem a contagem do juiz em `turnos_abertos` antes de chamar `folha_manda`. Na competência, `fechamento_lido` pode devolver a linha gravada quando ela está sob guarda. O mapeamento copia `fe.turnos_abertos`, e `aplicar_nos_totais` grava todo valor diferente de `None`. A lavratura atual retorna seus totais sem essa chave. `ponto/services/espelho.py:595–598, 677–681, 1341–1342` · `relatorios/pdf_espelho.py:550–569` · `ponto/services/fechamento.py:659–672` · `relatorios/cartao_pela_celula.py:69–76, 112, 173–212`
+
+| Item | Sítio | Causa | Correção | rc |
+|---|---|---|---|---|
+| Sem banco | `ponto/tests/test_razao_sobra_c11_sem_banco.py:156–195` | A folha traz `2` e o juiz admite `1` | O resumo mantém `1` e recebe as horas da folha. Passaram 24 testes locais. | `0` |
+| RED | `relatorios/cartao_pela_celula.py:353–355` · `ponto/tests/test_razao_sobra_c11_sem_banco.py:195` | O mutante remove a exclusão de `turnos_abertos` antes da aplicação dos totais | O mesmo recorte teve uma única falha, `2 != 1`, com o mutante aplicado em memória. | `1` |
+| HTML e PDF | `ponto/tests/test_razao_sobra_leitores.py:151–200` · `templates/ponto/espelho.html:90–94` · `relatorios/pdf_espelho.py:624–633, 921` | A folha traz `1` e a entrada vinculada à sobra deixa `0` para publicação | O teste passa a conferir `0` nos dois resumos, a ausência do aviso no HTML e a sinalização por linha no PDF. | `1` no import de `django.template`. Resultado da integração [nao verificado]. |
+
+Comando `--only` para o Code, a partir de `app/`. A execução na Pista e a verificação do opus ficam [nao verificado]. `bin/suite.sh:25–26, 320–329`
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 ../bin/suite.sh \
+  --dir /home/ronald/wt-codex-razao-da-sobra-121013 \
+  --only "ponto.tests.test_razao_sobra_c11_sem_banco ponto.tests.test_razao_sobra_leitores"
+```
+
+```json
+{
+  "mutantes": [
+    {
+      "nome": "MUT_FOLHA_SOBRESCREVE_ABERTOS",
+      "arquivo": "app/relatorios/cartao_pela_celula.py",
+      "antes": "        if _tot:\n            _tot = {chave: valor for chave, valor in _tot.items() if chave != 'turnos_abertos'}\n        aplicar_nos_totais(resumo, _tot)",
+      "depois": "        aplicar_nos_totais(resumo, _tot)"
+    }
+  ]
+}
+```
+
+```text
+Fixa a contagem do juiz quando o resumo recebe os totais da folha
+
+OBRA: RAZAO-DA-SOBRA
+LEI-AKITA: origem=ponto/juiz_dia_aberto.py:4, testemunha=relatorios/cartao_pela_celula.py:352, RED=red_c16 MUT_FOLHA_SOBRESCREVE_ABERTOS sobrevive, quem-mais-le=templates/ponto/espelho.html:90 e relatorios/pdf_espelho.py:556 e api/views.py:1433, juizes novos=0, padrao=fonte unica
+```
+
+## 03/12 13:52 · sessao 1dc44ae97081 · FIO-DUP · construtor · origem=Code
+
+RESUMO: achado | próximo: Code rodar os RED de integração e o Ruff | onde: app/ponto/tests/test_fechar3_troca_escala_gate.py:436
+
+O gate de `reconciliar()` voltou a aplicar O168 à categoria `disputa_supervisao`. Os dois fechos FIO-DUP do cartório consultam o mesmo juiz sob a trava do fecho. O materializador delega o fecho dessa categoria ao gate e mantém a leitura do veredito no universo do crédito para o destino comum. [app/chamados/models.py:734] [app/ponto/services/cartorio.py:1690] [app/chamados/services/materializacao.py:1375]
+
+O BUG 31 usa `DisputaSupervisao.respostas_sem_veredito` no universo do crédito. A declaração O168 responde pela conversa do chamado no fecho pelo sistema. A distinção está no universo consultado. [app/chamados/juizes.py:2213] [app/core/juizes.py:315]
+
+| item | sítio | RED | rc |
+|---|---|---|---|
+| 1. FIO-DUP | `app/ponto/services/cartorio.py:1720` | A base fecha com resposta pendente na origem. A c7 conserva o chamado e registra a recusa. `app/ponto/tests/test_fechar3_troca_escala_gate.py:436` | Base `1`, c7 `0`, mutante `1` em memória |
+| 1. FIO-DUP-C8 | `app/ponto/services/cartorio.py:1736` | A base fecha o irmão C8 com resposta pendente na origem. A c7 conserva o irmão. `app/ponto/tests/test_fechar3_troca_escala_gate.py:475` | Base `1`, c7 `0`, mutante `1` em memória |
+| 2. BUG 31 × O168 | `app/chamados/services/materializacao.py:1375` | Ao morrer o destino, a base muda a trilha do pai para BUG 31. A c7 mantém a recusa O168. `app/chamados/tests/test_laco_hx_x_bug31.py:133` | Base `1`, c7 `0`, mutante `1` em memória |
+| 3. Rótulos e fixtures | `app/chamados/juizes.py:2713`, `app/docs/JUIZES.md:113` | O contador filtra a categoria. O RED do cartório cobre o fecho comum e a exclusão da contagem. As fixtures de S143 e OS6 voltaram ao escopo da base. `app/ponto/tests/test_fechar3_troca_escala_gate.py:458`, `app/chamados/tests/test_fio_disputa_resolvido.py:117`, `app/chamados/tests/test_os6_relogio_memoria.py:462`, `app/ponto/tests/test_os6_turno_aberto_saida.py:479` | Ambos os mutantes `1` em memória |
+| 4. Verificação | `app/chamados/tests/e4b_c12_sitios.json:294`, `app/requirements.txt:34` | 91 testes sem banco passaram. `py_compile` em memória passou em 11 arquivos e `git diff --check` passou. | `0`. Ruff indisponível nesta cópia. RED de integração e módulos Django [nao verificado] |
+
+O RED direto de c6 foi retirado junto com a regra generalizada. A cobertura ficou no RED do cartório, que verifica o fecho comum antes de verificar a retenção no FIO-DUP. Uma rodada adicional parou na importação de `django.test` e `django.utils`. A certificação em Django fica com o Code. [app/chamados/tests/test_fio_disputa_resolvido.py:117] [app/ponto/tests/test_fechar3_troca_escala_gate.py:458] [app/ponto/tests/test_out_do_lote.py:24] [app/core/fmt.py:8]
+
+**Comandos de integração para o Code**, em cópia de verificação com os testes da c7, a partir da raiz. A rodada c7 deve dar `0`. Cada execução com produção de `c4b20682b` deve dar `1` pelo motivo da tabela. [nao verificado]
+
+```bash
+r1=ponto.tests.test_fechar3_troca_escala_gate.TrocaDeEscalaNaoPrendeOChamadoTest.test_RED_fio_dup_preserva_resposta_sem_veredito_so_na_origem
+r2=ponto.tests.test_fechar3_troca_escala_gate.TrocaDeEscalaNaoPrendeOChamadoTest.test_RED_fio_dup_c8_preserva_irmao_com_resposta_so_na_origem
+r3=chamados.tests.test_laco_hx_x_bug31.LacoHxBug31Test.test_RED_materializacao_delega_o_fecho_do_pai_ao_o168
+
+teste() { [nao verificado]
+    (cd app && PYTHONDONTWRITEBYTECODE=1 python3 manage.py test --settings=config.settings.ci "$@")
+}
+
+teste "$r1" "$r2" "$r3" [nao verificado]
+
+git checkout c4b20682b -- app/chamados/models.py app/chamados/juizes.py app/ponto/supra_juiz.py app/ponto/services/cartorio.py
+teste "$r1" [nao verificado]
+teste "$r2" [nao verificado]
+
+git checkout c4b20682b -- app/chamados/services/materializacao.py
+teste "$r3" [nao verificado]
+```
+
+```json
+[
+  {
+    "nome": "MUT_sem_guarda_cartorio",
+    "arquivo": "app/ponto/services/cartorio.py",
+    "antes": "                if pendentes:\n                    chamado._registrar_recusa_por_conversa(pendentes)\n                    return False\n",
+    "depois": "",
+    "deve_cair": [
+      "test_RED_fio_dup_preserva_resposta_sem_veredito_so_na_origem",
+      "test_RED_fio_dup_c8_preserva_irmao_com_resposta_so_na_origem"
+    ]
+  },
+  {
+    "nome": "MUT_gate_sem_categoria",
+    "arquivo": "app/chamados/models.py",
+    "antes": "if not self.pk or self.categoria != 'disputa_supervisao':",
+    "depois": "if not self.pk:",
+    "deve_cair": ["test_RED_fio_dup_preserva_resposta_sem_veredito_so_na_origem"]
+  },
+  {
+    "nome": "MUT_contador_sem_categoria",
+    "arquivo": "app/chamados/juizes.py",
+    "antes": "pais = ChamadoColaborador.objects.filter(pk__in=_ids, categoria='disputa_supervisao')",
+    "depois": "pais = ChamadoColaborador.objects.filter(pk__in=_ids)",
+    "deve_cair": ["test_RED_fio_dup_preserva_resposta_sem_veredito_so_na_origem"]
+  },
+  {
+    "nome": "MUT_sobrepoe_credito_ao_o168",
+    "arquivo": "app/chamados/services/materializacao.py",
+    "antes": "pend = [] if alvo.categoria == 'disputa_supervisao' else irmas_respondidas_sem_consumo(alvo)",
+    "depois": "pend = irmas_respondidas_sem_consumo(alvo)",
+    "deve_cair": ["test_RED_materializacao_delega_o_fecho_do_pai_ao_o168"]
+  }
+]
+```
+
+```text
+OBRA: FIO-DUP
+
+Restaurar o escopo do O168 e preservar a conversa nos fechos FIO-DUP
+
+LEI-AKITA: origem=app/chamados/models.py:734 e app/ponto/services/cartorio.py:1690, testemunha=app/core/juizes.py:315-316, RED=app/ponto/tests/test_fechar3_troca_escala_gate.py:436 e :475 e app/chamados/tests/test_laco_hx_x_bug31.py:133 (base e mutantes rc=1 em memória, c7 rc=0 em memória, integração [nao verificado]), quem-mais-le=app/chamados/services/materializacao.py:1375 e app/chamados/juizes.py:2713 e app/ponto/management/commands/supra_juiz.py:261, juizes novos=0, padrao=juiz unico
+```
+
+## 03/12 13:50 · sessao c9b8ff2ac36e · PISTA3-NA-ESTEIRA · verificador · origem=Code
+
+APROVA
+
+Os dois pontos do c21 foram resolvidos. Dentro do delta, cada afirmação de cobertura tem asserção no selo indicado. `bin/tests/test_suite_rota_pista.sh:7–12,530`
+
+- **Conversão `3/75 → 1`.** Os dois casos e os dois mutantes exercitam `--only appA`. `--volta HEAD` exige o pedido `--only appA.tests`, `rc 0` e zero chamadas à trava. A conversão em `--volta` e na inteira `pre-opus` continua sem caso direto, limite agora explícito no cabeçalho. `bin/tests/test_suite_rota_pista.sh:11,185–195,227–233,301–307,415–416,515–516,530`
+- **Verde do pouso pela pista.** O selo de rota usa o certificador real e exige `pede`, `espera` e `log` do job esperado, `CERTIFICA`, `certifica_rc=0`, `rc` final `0` e zero chamadas à trava. O certificador confere o ID do recibo contra o do log. O selo de pouso exige uma ida à trava na queda antes do aceite, na recusa do certificador com `espera=0` e no vermelho remoto provado. `bin/tests/test_suite_rota_pista.sh:37,309–324` · `bin/pista_certifica.sh:59–70` · `bin/tests/test_suite_pouso_na_pista.sh:626–632,674–705`
+- **Demais cláusulas do OK.** O selo exige pedido à pista para `--only` e `--volta`, e `pede`, `espera` e `log` do mesmo ID para a inteira `pre-opus`. Exige uma chamada à trava e zero à pista para recorte de pouso, chamada sem `--dir`, `REGUA_DB=test_raia` e `-- --failfast`. Para `--seco`, exige zero chamadas a ambos. Para a inteira com motivo inválido, exige também `rc 2`. `bin/tests/test_suite_rota_pista.sh:167–176,185–195,227–250,326–330`
+
+A sessão informou `rota=0` e `pouso=0` às 13:47. Execução independente nesta revisão [nao verificado]. [nao verificado]
 
 ## 03/12 13:39 · sessao 4b195e024372 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · leitura · origem=Code
 
@@ -540,139 +714,4 @@ RESUMO (A=0 B=13 C=9) — 22 ocorrências no GREEN, contando cada subteste caíd
 
 A execução com as correções propostas e o resultado dos cliques e POSTs após `plano_oferecido` ficam [nao verificado].
 
-## 03/12 12:42 · sessao ca72eca70f0e · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · verificador · origem=Code
-
-APROVA
-
-**(a) Os itens 1–3 estão fechados.** Na verificação em memória, removi uma condição por vez. Em cada cenário, o original deixou a trilha vazia e a remoção produziu `RESERVADO` e `LANCADO`, o que reprova o `_rastro` do caso. As âncoras abaixo conferem com o laudo. [bin/tests/test_acorda.sh:90](/home/ronald/codex_ws/82d263629f215d8fb69fba08465091a8a147d891/bin/tests/test_acorda.sh:90) · `bin/acorda.py:83–91`
-
-| Item | Caso / mutante correspondente | Âncora conferida |
-|---|---|---|
-| 1 | Caso 9 / M9, rejeita `estado: aberta` | `bin/acorda.py:29–30` · `bin/tests/test_acorda.sh:427` |
-| 1 | Caso 10 / M10, rejeita `quem: sessao` | `bin/acorda.py:29–30` · `bin/tests/test_acorda.sh:444` |
-| 1 | Caso 11 / M11, rejeita `estado` duplicado | `bin/acorda.py:26–27` · `bin/tests/test_acorda.sh:461` |
-| 2 | Caso 12 / M12, roda `_passa` com a pausa presente | `bin/acorda.py:55–56` · `bin/tests/test_acorda.sh:481` |
-| 3 | Caso 13 / M13, rejeita `r.rc` já presente na etapa de destino | `bin/acorda.py:38`, lado `lexists` · `bin/tests/test_acorda.sh:502` |
-| 3 | Caso 14 / M14, rejeita a mesma etapa. O teste mascara só a consulta ao recibo para isolar a igualdade dos diretórios. | `bin/acorda.py:38`, lado `rc.parent == lanca.parent` · `bin/tests/test_acorda.sh:519–548` |
-| 3 | Caso 15 / M15, rejeita `lanca.sh` que é symlink | `bin/acorda.py:16`, condição `p.resolve() == p` · `bin/tests/test_acorda.sh:552` |
-
-Os sete `rc=1` e a inteira com `18716 OK` são os resultados informados. A edição exata aplicada a cada mutante do placar e os resultados dos logs ficam [nao verificado]. O selo completo cria e remove arquivos temporários, por isso a conferência foi em memória. `bin/tests/test_acorda.sh:10–11`
-
-**(b) As ressalvas do item 5 seguem iguais.** Erro de decodificação ou trilha curta pode encerrar o vigia. A reserva sem lançamento continua impedindo nova tentativa para o mesmo `rc` ou lançador. O vigia ainda decide pelo estado declarado no `PROXIMO.md`. A volta só acrescentou testes. O destino efetivo do erro em `observador.log` fica [nao verificado]. `bin/acorda.py:19–30,38–41,62–82,103–108` · `bin/tests/test_acorda.sh:426–581`
-
-**(c) O item 4 segue contestável e, sozinho, não reprova.** O vigia executa o `lanca.sh` de um plano aceito, e `quem: pista` é um campo desse plano. A cerca de pista fica em `suite.sh`. O diff não remove trava de merge ou deploy. `bin/acorda.py:29–41,85–89` · `bin/suite.sh:348–360,527–530` · `bin/commit_msg.sh:29–41` · `bin/deploy.sh:293–317`
-
-**(d) O diff inteiro tem zero `except` novo.** Além de `acorda.py` e do selo, o c1 integra a pausa e a geração em `pausar.sh` e os portões de pista em `suite.sh`, dentro da fatia 2. Há também a troca de vocabulário em `PROMPTS.md:3391`. O histórico registra rascunho e RED pelo Codex, com aplicação pela sessão. Os quatro commits têm `padrao=n/a (instrumento)` na linha `LEI-AKITA`. `bin/acorda.py:1–112` · `bin/pausar.sh:33–40,51,74–79` · `bin/suite.sh:348–360,385–388,464,527–530` · `bin/tests/test_acorda.sh:1–581` · `app/docs/PROMPTS.md:3391,3402` · mensagens Git `8e3fde286:3–5,17`, `99747e9ec:3–4,9`, `f3eec50ef:8` e `82d263629:5–9`
-
-**(e) Há dependência de tempo decorrido.** Os casos usam `SECONDS`, `sleep` e `timeout`. Hora e data ficam fora das comparações. Os casos 9–15 usam dados e gravam resultados na árvore temporária, sem rede. Os acessos externos são a leitura dos scripts sob `$R` e o uso de ferramentas do host. `bin/tests/test_acorda.sh:5–13,26–63,90–98,484–495,525–539` · `bin/pausar.sh:62,83,90`
-
-## 03/12 12:37 · sessao 49ee2218049a · PISTA3-CHROMIUM-SAI · leitura · origem=Code
-
-RESUMO — Li os arquivos com `git -C /home/ronald/wt-codex-pista3-chromium-sai-175520 show "64856890c:$arquivo"`. `fonte.count(antes)` retornou `1, 1, 1, 1, 1, 1, 1` na ordem do JSON. As seis variantes `.py` passaram em `compile(mutado, arquivo, 'exec')` e o JavaScript alterado passou na verificação de sintaxe em V8. Com dublês, a inspeção de `TMPDIR` detectou o mutante, mas o teste indicado passou nas duas versões. O mutante de recarga emitiu a parcial e preservou o veredito terminal simulado. As quedas na suíte real ficam [nao verificado]. Sítios na ordem do JSON: `smoke_feriado_chromium_sonda.js:171`, `test_smoke_clique_feriado_vira_trabalho.py:403`, `test_smoke_clique_feriado_vira_trabalho.py:190`, `test_smoke_clique_ausencia_efeito.py:35`, `test_smoke_feriado_chromium.py:41`, `test_smoke_feriado_chromium.py:362`, `test_smoke_feriado_chromium.py:205`. Testes na mesma ordem: `test_smoke_feriado_chromium.py:78`, `test_smoke_clique_feriado_vira_trabalho.py:620`, `test_smoke_clique_feriado_vira_trabalho.py:623`, `test_smoke_clique_ausencia_efeito.py:172`, `test_smoke_feriado_chromium.py:127`, `test_smoke_feriado_chromium.py:345`, `test_smoke_feriado_chromium.py:194`.
-
-```json
-{
-  "mutantes": [
-    {
-      "nome": "Fechamento CDP",
-      "arquivo": "app/core/tests/smoke_feriado_chromium_sonda.js",
-      "antes": "      if (medicaoValida && !canal.erro && !pendentes.size && sessao !== undefined) {\n        const evento = new Promise((resolve, reject) => { desanexo = {resolve, reject}; });\n        const resposta = comando('Target.detachFromTarget', {sessionId: sessao});\n        await Promise.all([resposta, evento]).then(undefined, erro => falha(erro, 'Target.detachFromTarget'));\n        desanexo = undefined;\n      }\n      return sinalizaFilho();",
-      "depois": "      return sinalizaFilho();",
-      "deve_cair": "core.tests.test_smoke_feriado_chromium.SmokeFeriadoChromiumTest.test_desanexo_aguarda_resposta_e_evento_da_sessao_medida"
-    },
-    {
-      "nome": "Drawer sem espaço",
-      "arquivo": "app/core/tests/test_smoke_clique_feriado_vira_trabalho.py",
-      "antes": "    if (alturaCurta !== 'sem espaço') return 'O clique não abriu um painel visível';\n    registra('medição concluída');\n    return;",
-      "depois": "    if (alturaCurta !== 'sem espaço') return 'O clique não abriu um painel visível';\n    return;",
-      "deve_cair": "core.tests.test_smoke_clique_feriado_vira_trabalho.SmokeCliqueFeriadoViraTrabalhoTest.test_clica_no_feriado_na_pagina_e_no_drawer_das_duas_cascas"
-    },
-    {
-      "nome": "Histórico HTMX",
-      "arquivo": "app/core/tests/test_smoke_clique_feriado_vira_trabalho.py",
-      "antes": "  async function restaura(direcao) {\n    const executouScript = new Promise(resolve => {\n      function carregou(evento) {\n        if (!evento.target.matches?.(seletorScript)) return;\n        document.removeEventListener('load', carregou, true);\n        resolve();\n      }\n      document.addEventListener('load', carregou, true);\n    });\n    const restaurou = pedeAcao('restauraHistorico', direcao).then(conteudo => {\n      if (typeof conteudo !== 'string') throw new Error('Histórico HTMX sem snapshot no cache');\n      return conteudo;\n    });\n    const [conteudo] = await Promise.all([restaurou, executouScript]);\n    const snapshot = document.createElement('template');\n    snapshot.innerHTML = conteudo;",
-      "depois": "  async function restaura(direcao) {\n    const restaurou = new Promise(resolve => {\n      document.addEventListener('htmx:historyRestore', resolve, {once: true});\n    });\n    const executouScript = new Promise(resolve => {\n      function carregou(evento) {\n        if (!evento.target.matches?.(seletorScript)) return;\n        document.removeEventListener('load', carregou, true);\n        resolve();\n      }\n      document.addEventListener('load', carregou, true);\n    });\n    history[direcao]();\n    const [evento] = await Promise.all([restaurou, executouScript]);\n    const snapshot = document.createElement('template');\n    snapshot.innerHTML = evento.detail.item.content;",
-      "deve_cair": "core.tests.test_smoke_clique_feriado_vira_trabalho.SmokeCliqueFeriadoViraTrabalhoTest.test_historico_htmx_do_feriado_e_de_inverter_retratar"
-    },
-    {
-      "nome": "Recarga de ausência",
-      "arquivo": "app/core/tests/test_smoke_clique_ausencia_efeito.py",
-      "antes": "  const mede = () => window.smokeRegistra(JSON.stringify({\n    pronto: true,\n    etapa: 'lista recarregada',\n    inicio: JSON.parse(sessionStorage.getItem('ausencia-smoke-inicio')),\n    url: location.pathname + location.search,\n    efeito: efeito(),\n    chips: [...document.querySelectorAll('.chip-efeito strong')].map(el => Number(el.textContent)),\n    aprovadas: Number(document.querySelector('.status-card.aprovada:not(.chip-efeito) strong').textContent),\n    chipAtivo: document.querySelector('.chip-efeito.ativo')?.textContent.trim().split(/\\s+/)[0] ?? null,\n    vazia: document.querySelector('[data-key=\"ausencias\"] tbody').textContent.includes('Nenhuma ausência encontrada.'),\n    painelAberto: painelAberto(),\n    tipoNoPainel: form()?.elements.tipo.value ?? null,\n  }));\n\n  function aguardaFormulario() {\n    if (form()) return Promise.resolve(form());\n    return new Promise(resolve => {\n      const observa = new MutationObserver(() => {\n        if (form()) { observa.disconnect(); resolve(form()); }\n      });\n      observa.observe(document.getElementById('drawer-geral-corpo'), {childList: true, subtree: true});\n    });\n  }\n\n  window.addEventListener('load', async () => {\n    if (!dados.post) {\n      if (painelAberto()) await aguardaFormulario();\n      mede();\n      return;\n    }\n\n    // O documento inicial está em /p.html no servidor virtual do smoke.\n    history.replaceState(history.state, '', dados.url);\n    const fetchReal = window.fetch;\n    window.fetch = (url, opcoes) => {\n      const rota = new URL(url, location.href).pathname;\n      if (rota === dados.painel) return Promise.resolve(new Response(dados.htmlPainel));\n      if (rota === dados.editar && opcoes?.method === 'POST') {\n        sessionStorage.setItem('ausencia-smoke-inicio', JSON.stringify({\n          efeito: efeito(), tipo: opcoes.body.get('tipo'), data: opcoes.body.get('data'),\n          hx: opcoes.headers['HX-Request'],\n        }));\n        return Promise.resolve(new Response(null, {\n          status: 204, headers: {'HX-Trigger': dados.post},\n        }));\n      }\n      return fetchReal(url, opcoes);\n    };\n    linha().click();\n    const formulario = await aguardaFormulario();\n    formulario.elements.tipo.value = 'falta';\n    formulario.querySelector('button[type=\"submit\"]').click();",
-      "depois": "  const mede = () => window.smokeRegistra(JSON.stringify({\n    pronto: !dados.post,\n    etapa: dados.post ? 'aguardando o GET após o clique' : 'lista recarregada',\n    inicio: JSON.parse(sessionStorage.getItem('ausencia-smoke-inicio')),\n    url: location.pathname + location.search,\n    efeito: efeito(),\n    chips: [...document.querySelectorAll('.chip-efeito strong')].map(el => Number(el.textContent)),\n    aprovadas: Number(document.querySelector('.status-card.aprovada:not(.chip-efeito) strong').textContent),\n    chipAtivo: document.querySelector('.chip-efeito.ativo')?.textContent.trim().split(/\\s+/)[0] ?? null,\n    vazia: document.querySelector('[data-key=\"ausencias\"] tbody').textContent.includes('Nenhuma ausência encontrada.'),\n    painelAberto: painelAberto(),\n    tipoNoPainel: form()?.elements.tipo.value ?? null,\n  }));\n\n  function aguardaFormulario() {\n    if (form()) return Promise.resolve(form());\n    return new Promise(resolve => {\n      const observa = new MutationObserver(() => {\n        if (form()) { observa.disconnect(); resolve(form()); }\n      });\n      observa.observe(document.getElementById('drawer-geral-corpo'), {childList: true, subtree: true});\n    });\n  }\n\n  window.addEventListener('load', async () => {\n    if (!dados.post) {\n      if (painelAberto()) await aguardaFormulario();\n      mede();\n      return;\n    }\n\n    // O documento inicial está em /p.html no servidor virtual do smoke.\n    history.replaceState(history.state, '', dados.url);\n    const fetchReal = window.fetch;\n    window.fetch = (url, opcoes) => {\n      const rota = new URL(url, location.href).pathname;\n      if (rota === dados.painel) return Promise.resolve(new Response(dados.htmlPainel));\n      if (rota === dados.editar && opcoes?.method === 'POST') {\n        sessionStorage.setItem('ausencia-smoke-inicio', JSON.stringify({\n          efeito: efeito(), tipo: opcoes.body.get('tipo'), data: opcoes.body.get('data'),\n          hx: opcoes.headers['HX-Request'],\n        }));\n        return Promise.resolve(new Response(null, {\n          status: 204, headers: {'HX-Trigger': dados.post},\n        }));\n      }\n      return fetchReal(url, opcoes);\n    };\n    linha().click();\n    const formulario = await aguardaFormulario();\n    formulario.elements.tipo.value = 'falta';\n    formulario.querySelector('button[type=\"submit\"]').click();\n    // Guarda o estado antigo como diagnóstico do caso em que o clique não recarrega.\n    await Promise.resolve();\n    mede();",
-      "deve_cair": "core.tests.test_smoke_clique_ausencia_efeito.SmokeCliqueAusenciaEfeitoTest.test_salvar_atestado_como_falta_atualiza_efeito_chips_e_painel"
-    },
-    {
-      "nome": "Temporário do Chromium",
-      "arquivo": "app/core/tests/test_smoke_feriado_chromium.py",
-      "antes": "                perfil = recursos.enter_context(TemporaryDirectory(dir='/tmp'))\n            if cenario == 'normal':\n                self.assertIsNotNone(CHROMIUM, 'Chromium é obrigatório para executar o documento servido')\n                ambiente.update(SMOKE_CDP_CHROMIUM=CHROMIUM, SMOKE_CDP_PERFIL=perfil,\n                                XDG_CONFIG_HOME=perfil, XDG_CACHE_HOME=perfil, TMPDIR=perfil)",
-      "depois": "                perfil = recursos.enter_context(TemporaryDirectory(dir=LANCADOR.parents[2]))\n            if cenario == 'normal':\n                self.assertIsNotNone(CHROMIUM, 'Chromium é obrigatório para executar o documento servido')\n                ambiente.update(SMOKE_CDP_CHROMIUM=CHROMIUM, SMOKE_CDP_PERFIL=perfil,\n                                XDG_CONFIG_HOME=perfil, XDG_CACHE_HOME=perfil, TMPDIR=str(LANCADOR.parents[2]))",
-      "deve_cair": "core.tests.test_smoke_feriado_chromium.SmokeFeriadoChromiumTest.test_normal_publica_a_medicao_do_html_atendido"
-    },
-    {
-      "nome": "Dublê Node",
-      "arquivo": "app/core/tests/test_smoke_feriado_chromium.py",
-      "antes": "                            document: {addEventListener, removeEventListener, getElementById: id => id === 'calendario-container' ? null : ({",
-      "depois": "                            document: {addEventListener, removeEventListener, getElementById: id => ({",
-      "deve_cair": "core.tests.test_smoke_feriado_chromium.SmokeFeriadoChromiumTest.test_ponte_do_feriado_abre_e_fecha_o_drawer_para_as_duas_acoes"
-    },
-    {
-      "nome": "Saída antecipada",
-      "arquivo": "app/core/tests/test_smoke_feriado_chromium.py",
-      "antes": "        saidas = [evento for evento in self._eventos(processo) if evento['evento'] == 'exit']\n        self.assertEqual(len(saidas), 1, diagnostico)\n        self.assertEqual(saidas[0]['codigo'], 0, diagnostico)\n        self.assertIn('Page.navigate', [pedido['method'] for pedido in saidas[0]['pendentes']], diagnostico)",
-      "depois": "        self.assertIn('Chromium encerrou (0)', processo.stderr, diagnostico)",
-      "deve_cair": "core.tests.test_smoke_feriado_chromium.SmokeFeriadoChromiumTest.test_saida_zero_antes_de_pronto_reprova_o_instrumento"
-    }
-  ]
-}
-```
-
-## 03/12 12:25 · sessao 50477f881b10 · PISTA3-CHROMIUM-SAI · construtor · origem=Code
-
-RESUMO — Apliquei as sete correções da c12. Nas provas locais com dublês, as sete curas deram rc 0 e os sete mutantes deram rc 1. Os três módulos deram rc 1 antes de carregar os testes, por falta de `django.core`. A inteira e os RED no Chromium real ficam [nao verificado]. [manage.py:11](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/manage.py:11) [nao verificado]
-
-| Classe | Sítio | RED local | Mutante | rc cura / mutante |
-|---|---|---|---|---|
-| Fechamento CDP | [smoke_feriado_chromium_sonda.js:168](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium_sonda.js:168) | O filho simulado devolve `Render process gone.` se receber SIGTERM com a sessão ainda ligada. O teste novo exige a resposta e o evento da sessão medida, nas duas ordens. [test_smoke_feriado_chromium.py:62](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_feriado_chromium.py:62) | Pular `Target.detachFromTarget` e sinalizar o filho imediatamente. | 0 / 1 | [nao verificado]
-| Drawer sem espaço | [test_smoke_clique_feriado_vira_trabalho.py:401](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:401) | O ramo termina com `abriu=false`, medidas de fechamento e etapa concluída. O cenário que exige abertura ainda devolve o motivo de falha. | Retirar `registra('medição concluída')` antes do `return`. | 0 / 1 |
-| Histórico HTMX | [smoke_feriado_chromium_sonda.js:256](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium_sonda.js:256) | A ponte entrega a string do cache. Cache miss gera `Histórico HTMX sem snapshot no cache`. [test_smoke_clique_feriado_vira_trabalho.py:190](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:190) | Voltar a ler `evento.detail.item.content` no mundo isolado. | 0 / 1 |
-| Recarga de ausência | [test_smoke_clique_ausencia_efeito.py:35](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_clique_ausencia_efeito.py:35) | O submit não emite parcial. A recarga simulada entrega `inicio` no veredito terminal. | Recolocar a medição parcial logo após o clique de submit. | 0 / 1 |
-| Temporário do Chromium | [test_smoke_feriado_chromium.py:39](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_feriado_chromium.py:39) | A chamada direta e a controlada recebem `TMPDIR` no temporário criado em `/tmp`. A prova inspeciona os argumentos e o ambiente, com o subprocesso simulado. | Restaurar o perfil e `TMPDIR` em `app`. | 0 / 1 |
-| Dublê Node | [test_smoke_feriado_chromium.py:345](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_feriado_chromium.py:345) | As duas ações mantêm as três chamadas da ponte e o veredito `Drawer fechado`. | Devolver um objeto para `calendario-container`, gerando `addEventListener is not a function`. | 0 / 1 |
-| Saída antecipada | [test_smoke_feriado_chromium.py:194](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_feriado_chromium.py:194) | Com EOF primeiro, o lançador dá rc 1, sem `pronto`, com motivo e evento `exit` de código 0 com `Page.navigate` pendente. | Restaurar a exigência textual `Chromium encerrou (0)` no stderr. | 0 / 1 |
-
-Executei 31 cenários de protocolo em V8 com pipes simulados. Os 31 passaram, incluindo os controles de erro de comando, perda de contexto, crash e saída anormal. A execução integral dos RED c4–c11 fica [nao verificado]. [smoke_feriado_chromium_controlado.js:307](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium_controlado.js:307) [nao verificado]
-
-**Módulos.** `core.tests.test_smoke_feriado_chromium`, `core.tests.test_smoke_clique_feriado_vira_trabalho` e `core.tests.test_smoke_clique_ausencia_efeito` deram **rc 1 cada** na tentativa individual via `manage.py test`, por `ModuleNotFoundError: No module named 'django.core'`. A tentativa direta de dois controles via `unittest` também deu rc 1, por falta de `node`. [manage.py:11](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/manage.py:11) [test_smoke_feriado_chromium.py:52](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_feriado_chromium.py:52)
-
-```text
-PISTA3-CHROMIUM-SAI c12: corrige sete classes do instrumento Chromium
-
-Aguarda o desanexo confirmado da sessão CDP e corrige os vereditos
-do drawer, do histórico, da recarga e da saída antecipada. Move
-perfil e TMPDIR para /tmp e ajusta o dublê do drawer fechado.
-
-OBRA: PISTA3-CHROMIUM-SAI
-LEI-AKITA: origem=app/core/tests/smoke_feriado_chromium_sonda.js:168, testemunha=veredito JSON e eventos CDP, RED=app/core/tests/test_smoke_feriado_chromium.py:78, quem-mais-le=app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:620 e app/core/tests/test_smoke_clique_ausencia_efeito.py:172, juizes novos=0, padrao=n/a (instrumento)
-```
-
-**FILA** — Code roda a suite, confere o motivo de cada RED e aplica os mutantes. Opus verifica a volta c12. [nao verificado] [nao verificado]
-
-## 03/12 12:22 · sessao 7fef3cce1408 · SITUACAO-LEITOR-CRU · construtor · origem=Code
-
-**RESUMO — C7 ajustada nos dois testes. Ambos passaram na cópia e falharam com seus mutantes em memória.** `app/chamados/tests/test_e3_r3_c17_sem_banco.py:193` · `app/chamados/tests/test_selo_f3_celula_soberana.py:86`
-
-| Item | Sítio | RED na c6 | Mutante | rc c6 / c7 / mutante |
-|---|---|---|---|---|
-| 1 | `test_07_dataset_exige_instante_e_transporta_identico_ao_D4_e_calendario` · `app/chamados/tests/test_e3_r3_c17_sem_banco.py:193` | `NameError` por falta do juiz no namespace. Injetar só o juiz expôs o `TypeError` do dublê que recusava a condição posicional. `6c5cf99ec:app/chamados/tests/test_e3_r3_c17_sem_banco.py:39` e `:216` | Trocar `Colaborador.objects.filter(~esta_desligado(filtro=True))` por `Colaborador.objects.all()` fez o próprio `test_07` falhar na nova asserção da condição negada. `app/relatorios/furos.py:123` · `app/chamados/tests/test_e3_r3_c17_sem_banco.py:227` | **1 / 0 / 1** |
-| 2 | `test_so_o_DESLIGADO_sai_do_fio_mudo` · `app/chamados/tests/test_selo_f3_celula_soberana.py:86` | `AssertionError` porque o selo procurava a comparação antiga. `6c5cf99ec:app/chamados/tests/test_selo_f3_celula_soberana.py:93` | Restaurar `if getattr(_colab, 'situacao', '') != 'ativo':` no F1p fez o selo falhar pela ausência de `if esta_desligado(_colab):`. `app/chamados/management/commands/auditar_invariantes_chamados.py:1689` · `app/chamados/tests/test_selo_f3_celula_soberana.py:93` | **1 / 0 / 1** |
-
-Os nove testes do módulo C17 passaram. Além do ajuste do anexo, acrescentei ao `test_07` a verificação da chamada ao juiz e da condição passada ao filtro. O selo F1 usou a fonte real do auditor com dublês locais do Django. Inteira oficial [nao verificado]. `app/chamados/tests/test_e3_r3_c17_sem_banco.py:96` e `:227` · `app/chamados/tests/test_selo_f3_celula_soberana.py:29` e `:82` · `bin/suite.sh:564`
-
-```text
-SITUACAO-LEITOR-CRU c7: alinhar os testes de dataset_furos e F1p a esta_desligado [nao verificado]
-
-OBRA: SITUACAO-LEITOR-CRU
-LEI-AKITA: origem=app/chamados/tests/test_e3_r3_c17_sem_banco.py:193 + app/chamados/tests/test_selo_f3_celula_soberana.py:86, testemunha=esta_desligado, RED=app/chamados/tests/test_e3_r3_c17_sem_banco.py:193 + app/chamados/tests/test_selo_f3_celula_soberana.py:86, quem-mais-le=app/relatorios/services.py:111 + app/inteligencia/calculadores.py:39 + app/colaboradores/services/vinculo.py:92, juizes novos=0, padrao=juiz unico
-```
-
-_9918 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9922 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
