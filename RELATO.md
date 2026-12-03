@@ -1,5 +1,3 @@
-PAREI: censo-DESLIGADOS-RETIDOS-UNIVERSO | espera Codex
-
 PAREI: RAMO2-HERANCA-VAO | espera sombra (cron refazer+bloco 04:11; script da sonda por rubrica em voo, logs/RAMO2-HERANCA-VAO/sonda14) para a sonda pareada dos 13 IDs da comp11 e amostra dos 353 da comp12 (opus REPROVADO 03:18, LEI-AKITA 9 + L-099)
 
 SOLTA INVENTARIO-PELA-REGRA por INVENTARIO-SOLTA-0303-0245 (02:55): o freio CONSUMO-PELO-USAGE (2) esta revogado pelo PARALELO-24H-0303-0110 para medida; volta de cura do red_C4 (logs/INVENTARIO-PELA-REGRA/red_C4/falhas.txt) + os 6 BLOQUEIA do ver_C4 na proxima vaga Codex construtor
@@ -11,6 +9,9 @@ ENCERRADA CODEX-ENCHE-REDS por PAUSAS-2711-REVISTAS-0303-0245 (02:55): superada 
 PAUSADA RC-SEM-PROXIMA por PAUSAS-2711-REVISTAS-0303-0245 (02:55): fica pausada
 DASHBOARD-V2-ROTULO-A-MAO NO AR (deploy cf4ddbd7 02:45 rc 0); falta: recontar Tracebacks pos-deploy e smoke ao Fernando
 
+PERGUNTA DE DESENHO (B3 armado) RAIOX-DIAS-DERIVA -- espera Ronald: (04:56) opus final REPROVADO, CLASSE-REPROVACAO: DESENHO lei=LEI-AKITA 2/11 (logs/RAIOX-DIAS-DERIVA/final/r.md), bloqueia 2: (1) app/folha/views.py:~613-650 raiox_export recalcula apagados/total inline copiando relatorios/furos.py:190-212 furos_por_dia SEM as guardas sem_ancora e dia-nao-trabalho (dois juizes); (2) folha/fora_da_folha.py:186-191 quantidade_dias_retidos x retrato_folha.py:1243-1255 montar_linhas divergem na lista vazia (0 x None). Mais: inteira2 certificou copia suja 9bb61734b, nao o c1. Cura proposta pelo laudo: a matriz chama furos_por_dia e uma unica contagem de dias retidos; a obra para ate a sua linha DESENHO ou o rearme; o resto da fila segue.
+RESPONDIDA por censo1 rc 0 (04:52, logs/DESLIGADOS-RETIDOS-UNIVERSO/censo1/brief.md; 0 perguntas de lei; c1b relancado 04:59): PAREI: censo-DESLIGADOS-RETIDOS-UNIVERSO | espera Codex
+RESPONDIDA por clear_auto (04:59): clear da sessao (handoff 04:55); nao havia linha `PAREI: ! CLEAR` aberta no topo -- retomada pelo HANDOFF-SESSAO e rc_sem_colher
 RESPONDIDA RAMO2-HERANCA-VAO por VAGAS-JA-0303-0300 (02:58): diff_frota2 rc 0 (02:29) e leitura_diff2 rc 0 (02:33) colhidos; NAO POUSA: leitura_diff2 comp11 14 movidos, so o 922 com nexo (lei DINHEIRO + aval RAMO2: DIFF da comp11 antes do pouso); autopsia13 dos 13 colaterais no Codex (03:05)
 RESPONDIDA INVENTARIO-PELA-REGRA por VAGAS-JA-0303-0300 (02:58): solto (PAUSAS-2711-REVISTAS); volta C5 do red_C4 na vaga Codex
 RESPONDIDA PISTA3-NA-ESTEIRA por VAGAS-JA-0303-0300 (02:58): capacidade, nao controle; entra na vaga pela ORDEM-VIVA-E-SO-O-TOPO
@@ -17869,3 +17870,8 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 04:52 colhido RAIOX-DIAS-DERIVA inteira2/r.rc (04:46) -- suite OK 18651; proximo opus final e pouso
 - 04:52 colhido ABONO-X-SAIDA-ANTECIPADA suite15/r.rc (04:46) -- suite OK 8396; proximo RED-CERTO, opus e portoes de dinheiro
 - 04:52 colhido INVENTARIO-PELA-REGRA c7/r.rc (04:46) -- bloqueia 1 (commit pendente): commitado na wt, inteira9 lancada
+
+- 04:59 recebido retomada pos clear_auto (PROMPTS): HANDOFF 04:55 lido; topo sem PAREI ! CLEAR aberto (linha RESPONDIDA por clear_auto registrada)
+- 04:59 colhido DESLIGADOS-RETIDOS-UNIVERSO censo1/r.rc (04:52) rc=0 -- RESUMO achado 9 (bin/gerar_estado.py:261 publica o fio morto + 8 dubles); brief com leitores/escritores arquivo:linha, DECISOES (cura B, rotulo desligados_retidos_por_furo_espelho, conta nao muda, zero juiz novo), 0 perguntas de lei; c1b construtor relancado (setsid, logs/DESLIGADOS-RETIDOS-UNIVERSO/c1b/r.rc)
+- 04:59 colhido RAIOX-DIAS-DERIVA final/r.md (04:56, opus final gravado pela sessao anterior antes do clear, sem linha no RELATO) -- REPROVADO DESENHO, bloqueia 2; B3 armado; PERGUNTA DE DESENHO no topo; obra parada
+- 05:00 DESPACHO ABONO-X-SAIDA-ANTECIPADA red15: RED-CERTO da volta15 na wt rebaseada ~/wt-codex-abono-x-saida-antecipada-045441 (topo e50d250c3 sobre dc4b9867d): RED_base = codigo v13 7ec457ffa + testes v15, GREEN v15, mutante periodos=() (grade sem parciais com ponta, escala/utils.py); 4 modulos; setsid, logs/ABONO-X-SAIDA-ANTECIPADA/red15/r.rc
