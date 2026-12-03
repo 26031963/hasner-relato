@@ -1,7 +1,67 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/12/2026 21:28** · publicado em **02/12/2026 21:30** (UTC-3)
+> Ultima resposta processada: **02/12/2026 21:51** · publicado em **02/12/2026 21:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/12 21:51 · sessao 4be4d373e9ea · TURNO-ABERTO-CLASSE · verificador · origem=Code
+
+**BLOQUEIA 3 para PROD.** Um commit confirmado pode ficar sem o desfecho durável no JSONL. Uma falha após o último commit pode sair com código 0, sem `LOTE_PARADO` e com `concluiu=false`. Um rollback decidido antes do commit pode deixar uma `INTENCAO` que a reentrada classifica como commit indeterminado. `ta_apply_v6.py:886–891`, `ta_apply_v6.py:925–949`, `ta_apply_v6.py:1032–1079` [nao verificado]
+
+A numeração abaixo segue o anexo colado. A identidade byte a byte com `2185ac1f…`, o resultado de `SOMBRA_REAL` v6 e o comportamento observado em PROD ficam [nao verificado]. `ta_apply_v6.py:17–18`
+
+## 1. Os três bloqueios da v5, refeitos contra a v6
+
+| Bloqueio da v5 | Resultado na v6 |
+|---|---|
+| **1. Commit sem recibo gravado** | **Fecha o caso original.** Se o commit de `37274` retorna e o stdout falha em `TRAVA`, `DML` ou `REVERSAO_PENDENTE`, o JSONL já recebeu `INTENCAO` com o recibo completo e `COMMITADO`. **Bloqueio 1 da v6:** se a escrita de `COMMITADO` falha antes de acrescentar a linha, o banco já confirmou `37274`, mas o JSONL fica só com `INTENCAO`. As preimagens, pós-imagens e IDs estão preservados. O desfecho confirmado pode faltar, ficar truncado ou ficar sem confirmação de durabilidade. A execução corrente já pode listar o chamado como commitado, enquanto a reentrada o trata como indeterminado. `ta_apply_v6.py:383–411`, `ta_apply_v6.py:850–877`, `ta_apply_v6.py:886–891`, `ta_apply_v6.py:925–959` | [nao verificado]
+| **2. Falha pós-commit sem `LOTE_PARADO`** | **Fecha os dois exemplos dentro de `pos_check`.** `TypeError` gera `LOTE_PARADO` e propaga. `SystemExit(0)` gera `LOTE_PARADO` e passa a código 1. **Bloqueio 2 da v6:** se `SystemExit(0)` ocorre em `emitir("TRAVA")` do último chamado, depois de gravar `COMMITADO`, a checagem final nem começa. O handler de `main` deixa a exceção passar. Como todos já constam em `commitados`, `incompleto` é falso e o código 0 sobrevive. Sai `RESUMO concluiu=false`, sem `LOTE_PARADO`. `ta_apply_v6.py:937–950`, `ta_apply_v6.py:978–982`, `ta_apply_v6.py:997–1011`, `ta_apply_v6.py:1044–1079` | [nao verificado]
+| **3. `concluiu=true` com pendente** | **Fecha.** Refeito com `55P03` na trava de `40131`, o último chamado entra em `adiados` e em `pendentes`. Mesmo que o pós-check final do prefixo passe, saem `LOTE_INCOMPLETO` e `RESUMO concluiu=false`, com `SystemExit(1)`. A expressão de `concluiu` também exclui qualquer `incerto`. `ta_apply_v6.py:900–902`, `ta_apply_v6.py:927–944`, `ta_apply_v6.py:968–980`, `ta_apply_v6.py:1057–1079` |
+
+**Bloqueio 3 da v6 — rollback conhecido vira indeterminado na reentrada.** Em `37274`, deixe a gravação e o `fsync` de `INTENCAO` terminarem com o tempo observado já em `5,1 s`. A guarda seguinte levanta `Fora` antes de chamar o commit. O ato reverte e o resumo corrente põe `37274` em `pendentes`. O JSONL fica com `INTENCAO` sem desfecho. Ao reler a mesma foto, a v6 põe `37274` em `commit_indeterminado` e veta o APPLY mesmo se o banco ainda corresponder à foto. O leitor só aceita `COMMITADO` e `INDETERMINADO` como desfechos. `ta_apply_v6.py:383–411`, `ta_apply_v6.py:919–938`, `ta_apply_v6.py:1032–1038`, `ta_apply_v6.py:1057–1065` [nao verificado]
+
+## 2. Banco, foto e JSONL por ramo
+
+Em APPLY, o JSON de reversão é a foto inicial, aberta para leitura. As gravações por chamado vão ao arquivo irmão `<nome-da-foto>.atos.jsonl`. Cada ato tem seu próprio `atomic`, então os commits anteriores permanecem quando o chamado corrente falha. `ta_apply_v6.py:367–388`, `ta_apply_v6.py:893–895`, `ta_apply_v6.py:969–982`, `ta_apply_v6.py:1032–1043` [nao verificado]
+
+| Ramo | Banco e JSONL do chamado corrente |
+|---|---|
+| `55P03` após `pedido`, antes de iniciar commit | Rollback do ato, sem recibo unitário nesse caminho de trava. Entra em `adiados`, emite `ADIADO` e o lote pode tentar o próximo. A cerca preserva o `55P03` capturado mesmo se uma porta interna o engolir. `55P03` fora dessa condição segue como erro de banco ou, se o commit já iniciou, como tentativa indeterminada. `ta_apply_v6.py:725–732`, `ta_apply_v6.py:748–755`, `ta_apply_v6.py:900–902`, `ta_apply_v6.py:927–944` | [nao verificado]
+| Timeout ou veto antes do commit | `transaction_timeout=4900ms` e `statement_timeout=4s` são limites do servidor. Um erro de banco que chega ao script antes do commit para o lote, salvo o ramo específico de `55P03`. Se falhar o próprio `SET SESSION`, ainda não há `TRAVA` unitária. Vetos da cerca, do fecho, do delta ou da fila revertem o ato antes de `INTENCAO`. Se falhar a guarda de `5 s` depois do `fsync`, sobra a intenção do bloqueio 3. A cerca memoriza especificamente `55P03`. Uma dependência pode capturar outro erro, cabendo às verificações seguintes vetar o estado resultante. `ta_apply_v6.py:725–755`, `ta_apply_v6.py:782–847`, `ta_apply_v6.py:893–938`, `ta_apply_v6.py:1045–1054`, `app/chamados/signals.py:112–119` |
+| Erro ou interrupção durante o commit, antes de registrar seu retorno | O resultado no banco é indeterminado para o script. A `INTENCAO` já foi sincronizada. O `finally` acrescenta o PK a `incertos` e tenta gravar `INDETERMINADO`. Se essa gravação falhar, o desfecho pode faltar ou ficar incompleto. Se o commit retorna e a duração medida é `>= 5 s`, o ato permanece confirmado e o lote para depois do pós-check, se chegar a essa guarda. `ta_apply_v6.py:886–891`, `ta_apply_v6.py:925–938`, `ta_apply_v6.py:973–982` | [nao verificado]
+| `TypeError`, outro erro, `SystemExit` ou `KeyboardInterrupt` dentro de `pos_check` | Os atos confirmados e seus desfechos permanecem. A guarda tenta `LOTE_PARADO` com classe da exceção, chamado e fase. A exceção propaga, com normalização de `SystemExit` que representaria código 0. O resumo, se emitido, tem `concluiu=false`, inclusive se a falha for no pós-check do último chamado e todos os atos estiverem commitados. `ta_apply_v6.py:937–938`, `ta_apply_v6.py:978–982`, `ta_apply_v6.py:997–1011`, `ta_apply_v6.py:1044–1076` | [nao verificado]
+| `OSError` de arquivo ou saída | Na abertura, no `flock` ou no `fsync` do diretório do JSONL, o lote ainda não começou. Na escrita de `INTENCAO`, o ato reverte e a linha pode estar ausente, parcial ou completa sem confirmação de durabilidade. Na escrita de `COMMITADO`, vale o bloqueio 1. Se falhar a criação da foto em `SO_FOTO` ou `SOMBRA_REAL`, nenhum ato terá sido aplicado e a foto pode estar ausente, parcial ou completa. Para mensagens de encerramento há fallback de stdout para stderr em `OSError` ou `ValueError`. Se ambos falham, a mensagem pode faltar e `DB.close()` ainda é tentado pelo `finally` interno. `ta_apply_v6.py:206–210`, `ta_apply_v6.py:350–388`, `ta_apply_v6.py:925–959`, `ta_apply_v6.py:1018–1043`, `ta_apply_v6.py:1045–1076` | [nao verificado]
+| `SystemExit` ou `KeyboardInterrupt` fora de `pos_check` | Antes da tentativa de commit, o ato reverte, com possível `INTENCAO` se já escrita. Durante a tentativa, vale o ramo indeterminado. Após confirmação, o commit permanece e o JSONL depende de onde ocorreu a interrupção. O handler externo não captura essas classes para emitir `LOTE_PARADO`. Se há pendência, `finally` tenta `LOTE_INCOMPLETO` e força código 1 para `SystemExit`. Uma interrupção entre atribuir `fim_commit` e acrescentar o recibo à lista ainda permite `COMMITADO` no JSONL com o PK aparecendo como pendente no resumo corrente. `ta_apply_v6.py:886–891`, `ta_apply_v6.py:925–949`, `ta_apply_v6.py:1045–1076` | [nao verificado]
+
+**Resposta direta.** O caminho de commit exige o recibo prévio sincronizado em `INTENCAO`, mas pode deixar **commit confirmado sem desfecho durável**. O script só escreve `COMMITADO` após o retorno de `commit_real()`. A fórmula de `concluiu` impede `true` com adiado, indeterminado ou pendente. `ta_apply_v6.py:383–388`, `ta_apply_v6.py:886–891`, `ta_apply_v6.py:925–938`, `ta_apply_v6.py:1057–1065` [nao verificado]
+
+## 3. Reentrada com a mesma foto
+
+- **Zero DML do ato, zero segunda trilha e zero retomada do restante** quando já há histórico. O script lê o JSONL sob `flock` exclusivo antes da preparação global. Um par `INTENCAO` + `COMMITADO` põe o PK em `ja_commitados_antes`. Se `37274` segue encerrado, a preparação para em `alvo_ausente_ou_nao_vivo:37274`, antes da comparação da foto e de `executar_lote`. Mesmo que a preparação e a comparação passem, `foto_com_atos_anteriores` veta a execução. `ta_apply_v6.py:367–372`, `ta_apply_v6.py:391–411`, `ta_apply_v6.py:437–439`, `ta_apply_v6.py:509–517`, `ta_apply_v6.py:1032–1043`, `app/chamados/catalogo/motor.py:24–30`
+- `INTENCAO` sem desfecho e `INTENCAO` seguida de `INDETERMINADO` ficam ambas em `commit_indeterminado`. O arquivo distingue as duas formas pela presença da segunda linha. O resumo as reúne e o leitor não resolve o resultado pelo banco. Uma linha sem `\n` veta a leitura. Se a intenção anterior já foi lida, o PK fica em `incertos` mesmo com o veto no desfecho truncado. `ta_apply_v6.py:391–411`, `ta_apply_v6.py:1032–1038`, `ta_apply_v6.py:1057–1065` [nao verificado]
+
+## 4. Escritor, exceções, relógio e SQL
+
+- **Nenhum novo escritor de domínio apareceu no caminho da v6.** `aplicar` continua chamando `renovar_contexto` e `julgar_celula`. A cerca existe durante `aplicar`, observa DML por verbo e tabela, vigia push e emissão, executa apenas callbacks reconhecidos e preserva o primeiro veto. O fecho posterior confere estado encerrado, identidade e vivacidade das perguntas e lastro da saída. O delta confere preimagens, alvos e inventário de trilha. Para `CH`, `PG` e `CelulaDia`, o delta delimita as linhas. Para `Justificativa`, também delimita as colunas. A atribuição de cada comando efetivo a uma porta em `SOMBRA_REAL` v6 fica [nao verificado]. `CLAUDE.md:32`, `ta_apply_v5.py:637–699`, `ta_apply_v6.py:712–755`, `ta_apply_v6.py:758–839`, `ta_apply_v6.py:916–925`, `app/chamados/services/foto_e4b.py:51–84`
+- **Exceções.** O script usa `except` tipados. A cobertura ampla do pós-check vem de `finally`. Há `except Exception` nas dependências, por exemplo no S143, na lavra da pergunta, na precedência do cartório e no recálculo. `ta_apply_v6.py:206–210`, `ta_apply_v6.py:725–732`, `ta_apply_v6.py:927–932`, `ta_apply_v6.py:997–1011`, `ta_apply_v6.py:1045–1054`, `app/chamados/signals.py:118`, `app/chamados/veredito_lavrado.py:265`, `app/ponto/services/cartorio.py:2127`, `app/ponto/services/fechamento.py:1401`
+- **Relógios.** O script captura `timezone.now()` uma vez e fixa a função durante o lote. `monotonic()` continua real e inclui o tempo de persistir `INTENCAO` na medição até o retorno do commit. Os timeouts correm no servidor. Há também relógio de banco fora do patch se houver inserção de `DecisaoPergunta`: `entrada_em` usa `db_default=Now()`. A ocorrência dessa inserção no lote v6 fica [nao verificado]. `ta_apply_v6.py:886–900`, `ta_apply_v6.py:925–938`, `ta_apply_v6.py:1015–1016`, `app/ponto/services/fechamento.py:717`, `app/chamados/models.py:4445–4463`, `app/chamados/models.py:4867–4868`
+- **SQL explícito.** Um `cursor.execute`, em `sql()`. Os nove comandos são `SELECT current_database(), current_schema()`, `SHOW server_version_num`, `SET SESSION transaction_timeout` de `60s` e de `4900ms`, os dois `SET TRANSACTION` (`REPEATABLE READ, READ ONLY` e `READ COMMITTED`), os dois `SET LOCAL` de timeout e `SET CONSTRAINTS ALL IMMEDIATE`. Este último atua na transação do chamado e força a checagem das constraints diferidas. O caminho de folha usa recálculo somente-leitura e montagem em memória. `ta_apply_v6.py:237`, `ta_apply_v6.py:256–267`, `ta_apply_v6.py:536–566`, `ta_apply_v6.py:748`, `ta_apply_v6.py:893–898`, `app/ponto/services/fechamento.py:613`, `app/folha/export.py:795`
+
+## 5. Quem escreve e quem lê os campos no app
+
+A tabela rastreia os campos alcançáveis pelas portas do ato. O conjunto efetivamente alterado por chamado em v6 fica [nao verificado]. `JUIZES.md` indica as autoridades de decisão e remete ao código vivo. `ta_apply_v6.py:807–839`, `ta_apply_v6.py:850–877`, `app/docs/JUIZES.md:7–15`
+
+| Campos | Escritor e leitores |
+|---|---|
+| **Chamado — `contexto_json.marcos_faltantes`, `atualizado_em`** | `renovar_contexto` grava o JSON e inclui `atualizado_em`. `lastro.marcos_acesos` lê os marcos e a ata. O painel lê `atualizado_em` na versão do placar. O cartório pode chamar `_espelhar_marcos`, que usa a mesma porta e pode gravar também `_marco_por`. Leitor de `_marco_por` neste fluxo [nao verificado]. `app/chamados/services/contexto.py:52`, `app/chamados/services/contexto.py:82–105`, `app/chamados/models.py:80`, `app/ponto/services/lastro.py:75`, `app/ponto/services/lastro.py:170–180`, `app/chamados/services/painel.py:65`, `app/ponto/management/commands/detectar_ausencias.py:544–568` |
+| **Chamado — `status_local`, `resolvido_em`, `via_encerramento`, `atualizado_em`, `urgencia`, `urgencia_original`** | O cartório chama `reconciliar`, que consulta `decidir` e grava via `_gravar_estado`. O par de urgência entra quando há rebaixamento. S143 e a fila leem `status_local`, `verbos` lê `resolvido_em`, I16 lê `via_encerramento`, e a própria transição lê o par de urgência para restaurá-lo. É a autoridade de Chamados indicada em `JUIZES.md`. `app/ponto/services/cartorio.py:1587`, `app/chamados/models.py:240–265`, `app/chamados/models.py:304–308`, `app/chamados/models.py:479–493`, `app/chamados/models.py:661–694`, `app/chamados/signals.py:91–105`, `app/chamados/services/painel.py:188–190`, `app/chamados/services/verbos.py:253–262`, `app/chamados/management/commands/auditar_invariantes_chamados.py:1077–1078`, `app/docs/JUIZES.md:37`, `app/docs/JUIZES.md:62–66` |
+| **Pergunta — `materializada_em`, `materializada_por_id`, `via_resolucao`, condicionalmente `respondida_em`, `validada_em`, `validada_por_id`; lavra `veredito_lavrado`, `julgado_em`, `janela_expira_em`** | S143 e a absolvição pela célula usam `carimbar`. S143 pode pedir `resposta='validar'` e relavra. `veredito_lavrado.lavrar` escreve o trio da lavra. C6, histórico e validação leem o carimbo e a resposta projetada, o placar lê `validada_por_id` e a tarefa do dia lê a lavra via `esta_stale`. A autoridade de validação em `JUIZES.md` distingue o ato de validar dos demais escritores de `validada_em`. `app/chamados/services/disputa_emissao.py:2120–2125`, `app/chamados/reconciliador.py:699`, `app/chamados/models.py:3467–3529`, `app/chamados/veredito_lavrado.py:213–234`, `app/chamados/veredito_lavrado.py:270–275`, `app/chamados/juizes.py:1502–1553`, `app/chamados/services/historico.py:96–111`, `app/chamados/services/validacao.py:381–382`, `app/chamados/services/verbos.py:263–270`, `app/chamados/services/tarefa_do_dia.py:486–489`, `app/docs/JUIZES.md:38–39`, `app/docs/JUIZES.md:81–87` |
+| **Sequência `DecisaoPergunta` — pergunta, `ato`, `ato_em`, `ato_por_id`, `ato_texto`, `ato_motivo`, `resposta_mantem_validacao` e metadados de entrada** | Se o carimbo produz atos, grava por `DecisaoPergunta.registrar`. `leitura` reduz a sequência para resposta e validação, e `divergencia_ato_x_coluna` lê os metadados de entrada. `JUIZES.md` aponta a sequência como insumo da tarefa do dia. `app/chamados/models.py:3484–3529`, `app/chamados/models.py:4415–4463`, `app/chamados/models.py:4587–4614`, `app/chamados/models.py:4648`, `app/chamados/models.py:4829–4868`, `app/docs/JUIZES.md:81–87` |
+| **Célula — `veredito`, `veredito_via`, `veredito_em`, `protestos`, `ata`, `status_dia`, `status_rotulo`** | O cartório fornece os fatos. A porta da célula lavra os campos e persiste via `salvar_e_emitir`. `fatos_do_dia` fornece a precedência e `carimbar_precedencia` a grava na ata. Lastro lê as lâmpadas, folha lê veredito e protestos, o serviço de veredito lê via e instante, e `status_do_dia_lavrado` lê status e rótulo. `app/ponto/services/cartorio.py:1905–1931`, `app/ponto/services/cartorio.py:2065–2074`, `app/ponto/portas/celula.py:994–1003`, `app/ponto/portas/celula.py:1046–1066`, `app/ponto/portas/celula.py:1127–1142`, `app/ponto/portas/celula.py:1242–1254`, `app/ponto/services/lastro.py:82–94`, `app/folha/export.py:1422–1432`, `app/ponto/services/veredito_celula.py:104–111`, `app/ponto/status_dia.py:286–289`, `app/docs/JUIZES.md:127–134` |
+| **Célula — `julgada_em`, `impressao`, `ausencia_id`, `tem_entrada`, `tem_saida`, `insumos_em`** | `carimbar` grava com os campos da lavra. O cartório lê `julgada_em` e `impressao` para decidir se a célula já está em dia. O vigia B5 lê os campos de ausência, batida e insumos. `app/ponto/portas/celula.py:1218–1238`, `app/ponto/services/cartorio.py:1443`, `app/ponto/management/commands/vigia_b5_ausencia.py:55–80` |
+| **Justificativa — `status`, `descricao`; nota no fio** | `rejeitar_justificativas_dos_chamados` grava os dois campos no fecho elegível. A seleção de pendentes lê `status`, e o painel lê ambos. `nota.anexar_ocorrencia` grava a nota com chamado, autoria, conteúdo, hash e chave de evento, conforme o ramo. Histórico e tela leem a nota, e a própria porta lê a chave para deduplicar. `app/ponto/services/cartorio.py:48–56`, `app/ponto/services/cartorio.py:1587–1592`, `app/ponto/services/justificativa.py:279–288`, `app/ponto/services/justificativa.py:351–353`, `app/templates/ponto/partials/painel_justificativa.html:9`, `app/templates/ponto/partials/painel_justificativa.html:33–36`, `app/chamados/services/nota.py:75–109`, `app/chamados/services/historico.py:80–85`, `app/templates/chamados/detalhe_local.html:90–111` |
+| **Outbox `EventoCelula` e `LogAuditoria`** | `emitir_evento_celula` insere célula, colaborador e data, com timestamp e defaults do modelo. O consumidor lê a fila por `processado_em`, `tentativas` e `criado_em`, agrupa por colaborador, usa a data nos serviços e grava `processado_em`, `tentativas` e `erro` em transação própria. Na auditoria, `core.observ.evento` insere usuário, ação, modelo, objeto, descrição, antes/depois, IP e ator. Tela, histórico e leitores de trilha consomem esses campos. `app/ponto/portas/celula.py:981–1003`, `app/chamados/models.py:3622–3639`, `app/escala/models.py:1871–1877`, `app/chamados/reconciliador.py:1389–1392`, `app/chamados/reconciliador.py:1493–1500`, `app/chamados/reconciliador.py:1549–1557`, `app/chamados/rejuncao.py:130`, `app/core/observ.py:127–153`, `app/core/models.py:295–307`, `app/templates/core/log_auditoria.html:55–74`, `app/chamados/services/historico.py:86–95`, `app/ponto/services/veredito_celula.py:115–122`, `app/ponto/services/flip_batida.py:89` |
+
+**Disputa é um caso de veto.** A cerca permite `UPDATE` em `DisputaSupervisao`, e o S143 pode chegar à porta canônica `DisputaSupervisao.fechar`, que grava `fechada_em`, `fechada_por`, `resolucao` e `motivo_fechamento`. Uma mudança líquida nessa tabela é vetada pelo delta antes do commit, pois ela não está entre os alvos atualizáveis do ato. O juiz de fechamento da disputa é `pode_fechar`, como indica `JUIZES.md`. `ta_apply_v6.py:221–223`, `ta_apply_v6.py:807–839`, `app/chamados/services/disputa_emissao.py:2219–2231`, `app/chamados/models.py:2038`, `app/chamados/models.py:2191–2195`, `app/docs/JUIZES.md:65`
 
 ## 02/12 21:28 · sessao 2c4542bd27bf · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
 
@@ -2883,323 +2943,4 @@ def ler():
 
 [truncado em 20000 de 29618 caracteres]
 
-## 02/12 19:58 · sessao 87d4e15ab4e4 · TURNO-ABERTO-CLASSE · leitura · origem=Code
-
-**A porta, com as guardas do dry, fechou 39 de 155 chamados (25,2%). Ficaram `FORA` 116 (74,8%).** Destes, 69 foram barrados antes do cartório e 47 voltaram ao estado anterior à tentativa. O recorte para a ETAPA 4 tem 25 chamados, em 25 células de 20 colaboradores. O rollback final do dry desfez também os 39 `FECHOU`. Correção da atualização anterior: `DESFEITO dry=1` está na linha 1430 do anexo. `s3.out:12–472`, `s3.out:473–1350`, `s3.out:1359–1392`, `s3.out:1430`, `dry_lote.py:410–468`.
-
-A numeração dos anexos começa em `ETAPA = 3` e `lavra_de_prod=OK`, respectivamente. O hash da cópia não pôde ser confirmado pelo Git [nao verificado].
-
-### 1. REPOSTO e fechamentos
-
-`DEPOIS` mostra o estado **antes da reposição**, ainda dentro da tentativa. `REPOSTO` é a releitura **depois do rollback do grupo**, ainda dentro da transação maior. Os 47 `REPOSTO CH` contam chamados revertidos. Os 85 `REPOSTO PG` contam linhas de perguntas fotografadas na releitura, inclusive perguntas que já estavam mortas ou que ficaram iguais. Por exemplo, `36424` aparece resolvido com a PG `52715` morta em `DEPOIS`, e volta a `em_analise` com a PG viva em `REPOSTO`. `dry_lote.py:248–279`, `dry_lote.py:295–348`, `dry_lote.py:436–468`, `s3.out:490–499`, `s3.out:480–1335`.
-
-| Empresa | 09/2026 | 10/2026 | 11/2026 | 12/2026 | `FECHOU` sem reposição do grupo | `FORA` |
-|---|---:|---:|---:|---:|---:|---:|
-| 2 | 7 | 0 | 23 | 6 | 36 | 79 |
-| 3 | 0 | 0 | 2 | 0 | 2 | 31 |
-| 4 | 0 | 0 | 0 | 1 | 1 | 1 |
-| 0 — empresa desconhecida | 0 | 0 | 0 | 0 | 0 | 5 |
-| **Total** | **7** | **0** | **25** | **7** | **39** | **116** |
-
-A tabela conta `FECHOU` antes do rollback externo. Ao término do dry, **zero fechamentos persistiram**. `s3.out:473–1394`, `s3.out:1430`, `dry_lote.py:439–468`.
-
-### 2. O que cada FORA prova
-
-| Motivo | N | O que foi observado |
-|---|---:|---|
-| `S_nao_pareada_a_E_no_dia_do_chamado` | 64 | A S do recibo passou pelo filtro de batidas apuráveis e estava depois da E, dentro de 20 horas, mas seu PK não estava entre as saídas de turnos **fechados** com aquela E no dia do chamado. O S1 admite uma S avulsa nessa janela. O S3 exige o par e barra antes da porta. `s3.out:4–467`, `dry_lote.py:73–110`, `dry_lote.py:169–171`, `dry_lote.py:418–427`. | [nao verificado]
-| `efeito_fora_do_grupo` | 11 | Depois da porta, mudou alguma linha ou campo monitorado de CH, PG ou outra CE do colaborador, segundo os PKs que o script excluiu da comparação. A saída não identifica a linha responsável em cada caso. `s3.out:499`, `s3.out:562`, `s3.out:576`, `s3.out:651`, `s3.out:672`, `s3.out:867`, `s3.out:1019`, `s3.out:1123`, `s3.out:1133`, `s3.out:1143`, `s3.out:1321`, `dry_lote.py:282–303`, `dry_lote.py:329–333`. |
-| `ausente_ou_fora_da_classe` | 5 | Os PKs `42584`, `42697`, `42706`, `42724` e `42733` ficaram sem linha no `in_bulk` filtrado por `CLASSE`. Qual dos dois motivos vale para cada PK e qual é sua empresa [nao verificado]. `s3.out:468–472`, `dry_lote.py:22–23`, `dry_lote.py:162–166`, `dry_lote.py:412–416`. |
-| `marco_sem_lastro_ch_*` | 21 | Falhou pelo menos um dos dois testes do script: lâmpada S do HF acesa com `luz` igual ao `HH:MM` da S do recibo, ou `marcos_acesos(...) is True`. A foto não imprime a ata nem o resultado de cada teste. Há fechamento transitório nessa classe, como `35548`. `s3.out:480–1335`, `s3.out:808–817`, `dry_lote.py:248–279`, `dry_lote.py:336–344`, `app/ponto/services/lastro.py:153–181`. |
-| `pergunta_segue_viva_ch_*` | 15 | Passou pelo teste de lastro e pelo menos uma PG fotografada seguia viva. A releitura inclui por PK perguntas que trocaram de destino. Em `36176`, o CH chegou a `resolvido`, mas a PG `53962` foi para `36139` e seguiu viva. `s3.out:480–1335`, `s3.out:591–603`, `dry_lote.py:60–66`, `dry_lote.py:327–348`. | [nao verificado]
-
-Há um **falso “fora do grupo” demonstrável**. A PG `65689` nasceu no próprio `36617`, com `dest=36617`, e apareceu em `DEPOIS`. Como `pg_ids` foi fixado em `ANTES`, o comparador contou a nova PG como externa. Corrigir essa classificação não torna o chamado elegível: a mesma PG nasceu viva e o CH permaneceu `aberto`. Nos outros dez `efeito_fora_do_grupo`, o registro responsável [nao verificado]. Nos 21 `marco_sem_lastro`, qual teste falhou em cada caso [nao verificado]. `s3.out:552–562`, `dry_lote.py:287–289`, `dry_lote.py:295–303`, `dry_lote.py:327–348`. [nao verificado]
-
-### 3. As sete células da comp 09
-
-| Célula | Colab | Dia | Chamado | Evidência |
-|---:|---:|---|---:|---|
-| 26834 | 371 | 14/09 | 22109 | `s3.out:957`, `s3.out:1351` |
-| 29129 | 564 | 05/09 | 20353 | `s3.out:979`, `s3.out:1352` |
-| 29131 | 564 | 07/09 | 20915 | `s3.out:988`, `s3.out:1353` |
-| 29134 | 564 | 10/09 | 21381 | `s3.out:997`, `s3.out:1354` |
-| 29136 | 564 | 12/09 | 21734 | `s3.out:1006`, `s3.out:1355` |
-| 33164 | 701 | 05/09 | 20352 | `s3.out:1152`, `s3.out:1356` |
-| 33178 | 701 | 19/09 | 23793 | `s3.out:1161`, `s3.out:1357` |
-
-As sete saem do APPLY pelo recorte da **competência do dia do fato**, calculada pela janela da empresa. Isso inclui dias civis de outubro na comp 11, como `36213` em 31/10. A chamada direta `julgar_celula(colab, dia)` busca a célula daquele colaborador e dia e passa `[cel]` ao cartório. O cartório também executa operações por colaborador e há efeitos após o commit. Por isso o recorte sozinho prova o alvo da chamada direta, enquanto o dry só prova a igualdade dos campos externos que comparou antes do rollback. Alcance posterior em produção [nao verificado]. `s3.out:513–519`, `s3.out:1351–1358`, `dry_lote.py:109–110`, `dry_lote.py:282–294`, `dry_lote.py:324–333`, `app/ponto/services/fechamento.py:1718–1749`, `app/ponto/services/cartorio.py:1020–1027`, `app/ponto/services/cartorio.py:2092–2115`, `app/chamados/signals.py:229–240`, `app/chamados/signals.py:355–375`.
-
-### 4. DIFF da comp 11
-
-O chamado **36213**, emp 2, colab 265, célula 135811, é o único `FECHOU` desse colaborador. O `FOLHA` mostra cálculo dos dois lados e entrada no TXT de `0 → 1`. A rubrica **8069**, *Horas Faltas Parcial*, soma atraso e saída antecipada. O TXT usa centésimos de hora, então `254` significa **2,54 horas decimais**. O `0` é a ausência da chave no TXT simulado anterior. A parcela dessas 2,54 horas que veio de atraso ou de saída antecipada [nao verificado]. `s3.out:513–519`, `s3.out:1399`, `s3.out:1419–1420`, `app/folha/export.py:34–45`, `app/folha/export.py:400–416`, `app/folha/services/vigia_txt.py:153–166`.
-
-**O contador de cálculo fecha para o universo do script. A cobertura de rubricas é a do TXT emitível.** O `FOLHA` cobre 32 colaboradores que passaram pela pré-prova da comp 11, 24 da emp 2 e 8 da emp 3, todos calculados dos dois lados. Inclui os 20 colaboradores dos `FECHOU` da 11. Entre esses 20, seis entram no TXT dos dois lados, um passa a entrar e **13 ficam sem linha nos dois lados**. Nos 13, o DIFF não mede variação das rubricas calculadas. O anexo também não demonstra cobertura de frota, igualdade do TXT já entregue ou o efeito isolado de rodar somente a comp 11. O `diff11` roda depois de o dry tentar as demais competências. `s3.out:1359–1429`, `dry_lote.py:351–394`, `dry_lote.py:428–465`, `app/ponto/services/fechamento.py:615–620`, `app/folha/export.py:819–850`, `app/folha/services/vigia_txt.py:130–166`.
-
-### 5. ETAPA 4 — texto para usar com o anexo
-
-No `dry_lote.py` fornecido, troque a primeira linha por `ETAPA = 4` e acrescente o bloco abaixo ao fim. O bloco reutiliza S1, S2 e S3 e filtra o `ALVOS` original pelos 25 pares CH/CE comprovados. A foto grava os campos concretos antes da primeira escrita. A ETAPA 4 revalida a competência e a célula, mede os efeitos síncronos e usa a guarda de callbacks existente, porque fechar uma disputa pode agendar materialização de batida. O DIFF esperado é conferido antes do commit e a prova de frota é relida depois. O bloco imprime os IDs para o DP e roda a sonda S1 ao fim. Execução, resultados em produção e efeitos posteriores do consumidor de eventos [nao verificado]. `dry_lote.py:1–2`, `dry_lote.py:73–110`, `dry_lote.py:169–184`, `dry_lote.py:295–394`, `s3.out:473–874`, `s3.out:1359–1392`, `app/chamados/services/foto_e4b.py:30–84`, `app/chamados/signals.py:122–146`, `app/ponto/portas/celula.py:975–1002`, `app/chamados/reconciliador.py:1523–1543`, `CLAUDE.md:479–488`, `app/docs/LEIS.md:155–156`.
-
-```python
-import json
-import os
-from hashlib import sha256
-
-from chamados.services.disputa_emissao import push_disputa_silenciado [nao verificado]
-from chamados.services.foto_e4b import medir_callbacks
-from colaboradores.models import Empresa
-from escala.models import EventoCelula
-from folha.export import eventos_do_fechamento_da_competencia, hash_do_txt
-from folha.models import ExportacaoDominio
-from ponto.models import DiaPago, FechamentoMensal
-from ponto.services.fechamento import (
-    empresas_exportadas_no_escopo,
-    universo_da_competencia,
-)
-
-# ch_pk -> cel_pk. A S de cada CH vem do recibo original em ALVOS.
-CELULAS_11 = {
-    36171: 124826, 36213: 135811, 36612: 140339, 36824: 129211,
-    37274: 128345, 37387: 130040, 37586: 129545, 37589: 129483,
-    38278: 138363, 38289: 129951, 38343: 137154, 38536: 132928,
-    38675: 142995, 38693: 134428, 38947: 144142, 39041: 129552,
-    39044: 129490, 39045: 127393, 39078: 129831, 39085: 129955,
-    39679: 130423, 39755: 136821, 39759: 138371, 39760: 129835,
-    40131: 127895,
-}
-REVERSAO_11 = "/tmp/turno_aberto_antes_comp11.txt"
-
-
-def json_linha(valor):
-    # O default=str preserva os microssegundos dos campos datetime.
-    return json.dumps(valor, default=str, ensure_ascii=False, sort_keys=True)
-
-
-def hash_linhas(qs):
-    digest = sha256()
-    for linha in qs.order_by("pk").values().iterator(chunk_size=2000):
-        digest.update((json_linha(linha) + "\n").encode("utf-8"))
-    return digest.hexdigest()
-
-
-def protegidos():
-    exportacoes = []
-    for linha in ExportacaoDominio.objects.order_by("pk").values():
-        linha["sha256_conteudo"] = hash_do_txt(linha.pop("conteudo"))
-        exportacoes.append(linha)
-    return {
-        "exportacoes": exportacoes,
-        "batidas": hash_linhas(Batida.objects.all()),
-        "outras_celulas": hash_linhas(CelulaDia.objects.exclude(pk__in=CELULAS_11.values())),
-        "mensal_09": hash_linhas(FechamentoMensal.objects.filter(mes=9, ano=2026)),
-        "dia_pago_09": hash_linhas(DiaPago.objects.filter(mes=9, ano=2026)),
-    }
-
-
-def foto_reversao(grupos):
-    ch_ids, pg_ids, cel_ids = set(), set(), set()
-    por_grupo = {}
-    for chave, grupo in grupos.items():
-        ids = {item.ch.pk for item, _, _ in grupo}
-        pks = {p.pk for pk in ids for p in perguntas(pk)}
-        ch_ids.update(ids)
-        pg_ids.update(pks)
-        cel_ids.update(cel.pk for _, cel, _ in grupo)
-        por_grupo[chave] = pks
-
-    foto_antes = {
-        "competencia": comp_txt(COMP_DIFF),
-        "chamados": list(CH.objects.filter(pk__in=ch_ids).order_by("pk").values()),
-        "perguntas": list(PG.objects.filter(pk__in=pg_ids).order_by("pk").values()),
-        "celulas": list(CelulaDia.objects.filter(pk__in=cel_ids).order_by("pk").values()),
-    }
-    texto = json_linha(foto_antes)
-    fd = os.open(REVERSAO_11, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    with os.fdopen(fd, "w", encoding="utf-8") as arq:
-        arq.write(texto + "\n")
-        arq.flush()
-        os.fsync(arq.fileno())
-    print(f"REVERSAO arquivo={REVERSAO_11}", flush=True)
-    print(texto, flush=True)
-    return por_grupo
-
-
-def fora_do_ato(grupo, pg_ids):
-    item, cel, _ = grupo[0]
-    cid = item.ch.colaborador_id
-    ch_ids = [l.ch.pk for l, _, _ in grupo]
-    consultas = (
-        CH.objects.filter(colaborador_id=cid).exclude(pk__in=ch_ids),
-        PG.objects.filter(disputa__colaborador_id=cid).exclude(pk__in=pg_ids),
-        CelulaDia.objects.filter(colaborador_id=cid).exclude(pk=cel.pk),
-        EventoCelula.objects.filter(colaborador_id=cid).exclude(celula_id=cel.pk),
-    )
-    return tuple(list(qs.order_by("pk").values()) for qs in consultas)
-
-
-def foto_frota11():
-    mes, ano = COMP_DIFF
-    frota = {}
-    with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
-        for empresa in Empresa.objects.order_by("pk"):
-            ids = set(universo_da_competencia(mes, ano, empresa.pk)
-                      .values_list("pk", flat=True))
-            if not ids:
-                continue
-            calculados = recalcular_fechamento_mes(
-                mes, ano, empresa_id=empresa.pk, colaborador_ids=sorted(ids),
-                somente_leitura=True, retornar_objeto=True, propagar_falha=True,
-            )
-            linhas, entram = montar_linhas_export(
-                empresa, mes, ano, fechamentos=list(calculados.values()),
-            )
-            eventos = {
-                pk: dict(eventos_do_fechamento_da_competencia(fech))
-                for pk, fech in calculados.items()
-            }
-            frota[empresa.pk] = (ids, linhas, entram, eventos)
-    return frota
-
-
-def conferir_frota11(antes, depois, aceitos, matricula_265, imprimir=False):
-    if antes.keys() != depois.keys():
-        raise Fora("empresas_da_frota_mudaram")
-    for emp, (ids, linhas, entram, eventos) in antes.items():
-        ids_depois, novas, entram_depois, eventos_depois = depois[emp]
-        if ids != ids_depois or eventos.keys() != eventos_depois.keys():
-            raise Fora(f"universo_ou_cobertura_mudou_emp_{emp}")
-        movidos = {pk for pk in eventos if eventos[pk] != eventos_depois[pk]}
-        mudou_entrada = entram ^ entram_depois
-        if any((emp, pk) not in aceitos for pk in movidos | mudou_entrada):
-            raise Fora(f"folha_moveu_fora_do_recorte_emp_{emp}")
-
-        diff = diff_de_linhas(conteudo_do_txt(linhas), novas)
-        valores = {(d["matricula"], d["rubrica"], d["valor_vigente"], d["valor_hoje"])
-                   for d in diff["por_chave"]}
-        esperado = {(matricula_265, "8069", 0, 254)} if (
-            emp == 2 and (2, 265) in aceitos
-        ) else set()
-        if (valores != esperado or diff["datas_por_chave"]
-                or diff["desconhecidas"] or diff["datas_sem_dono"]):
-            raise Fora(f"diff_txt_divergiu_do_dry_emp_{emp}")
-
-        if imprimir:
-            print(f"FROTA emp={emp} comp={comp_txt(COMP_DIFF)} universo={len(ids)}"
-                  f" calculo_antes={len(eventos)} calculo_depois={len(eventos_depois)}"
-                  f" sem_calculo={len(ids - eventos.keys())}"
-                  f" entra_antes={len(entram)} entra_depois={len(entram_depois)}"
-                  f" rubricas_txt_movidas={len(valores)}")
-            for pk in sorted(movidos):
-                a, b = eventos[pk], eventos_depois[pk]
-                delta = {k: [a.get(k), b.get(k)]
-                         for k in sorted(a.keys() | b.keys()) if a.get(k) != b.get(k)}
-                print(f"FROTA_EVENTOS emp={emp} colab={pk} {json_linha(delta)}")
-
-
-def apply11():
-    if (connection.schema_name != "juliani"
-            or getattr(settings, "HASNER_SOMBRA", False)
-            or connection.settings_dict["HOST"] == "sombra_db"
-            or connection.settings_dict["NAME"] == "sombra"):
-        print("APPLY_CANCELADO motivo=envelope_invalido")
-        return
-
-    grupos, escopo = defaultdict(list), {}
-    aceitos, fechados = set(), []
-    saida_folha = io.StringIO()
-
-    try:
-        with transaction.atomic(durable=True), push_disputa_silenciado(): [nao verificado]
-            PG.trava_na_ordem(
-                sorted({ch.colaborador_id for _, ch, _ in alvos() if ch is not None}),
-                chamados=sorted(ALVOS), abertas_do_colaborador=True,
-            )
-            agora = timezone.now()
-            for pk, ch, s_pk in alvos():
-                emp = ch.colaborador.empresa_id if ch else 0
-                try:
-                    if ch is None:
-                        raise Fora("ausente_ou_fora_da_classe")
-                    item = linha(ch, agora, s_pk)
-                    cel, _, _, hf = prova(item)
-                    if (item.comp != COMP_DIFF or cel.pk != CELULAS_11[pk]
-                            or competencia_do_fato(ch.colaborador, cel.data) != COMP_DIFF):
-                        raise Fora("competencia_ou_celula_divergiu_do_dry")
-                except Fora as exc:
-                    print(f"FORA ch={pk} emp={emp} motivo={exc}")
-                    continue
-                grupos[emp, ch.colaborador_id, item.dia].append((item, cel, hf))
-                _, colabs = escopo.setdefault(emp, (ch.colaborador.empresa, {}))
-                colabs[ch.colaborador_id] = ch.colaborador
-
-            if not grupos:
-                print("APPLY_VAZIO")
-                return
-            if empresas_exportadas_no_escopo(*COMP_DIFF, empresa_ids=escopo):
-                raise Fora("competencia_11_exportada_no_recorte")
-
-            matricula_265 = ""
-            if 2 in escopo and 265 in escopo[2][1]:
-                matricula_265 = (escopo[2][1][265].codigo_dominio or "").strip().zfill(10)
-            guarda_antes = protegidos()
-            print("PROTEGIDOS_ANTES", json_linha(guarda_antes), flush=True)
-            frota_antes = foto_frota11()
-            antes = {emp: foto_folha(empresa, cs) for emp, (empresa, cs) in escopo.items()}
-            perguntas_antes = foto_reversao(grupos)
-
-            for chave, grupo in sorted(grupos.items()):
-                emp, cid, dia = chave
-                pg_ids = perguntas_antes[chave]
-                try:
-                    with transaction.atomic():
-                        externo = fora_do_ato(grupo, pg_ids)
-                        inicio = len(connection.run_on_commit)
-                        tentar(grupo)
-                        _, recusas = medir_callbacks(connection, inicio)
-                        if recusas:
-                            raise Fora(recusas[0][1])
-                        if fora_do_ato(grupo, pg_ids) != externo:
-                            raise Fora("efeito_fora_do_grupo_apply")
-                        for item, _, _ in grupo:
-                            ch, ce, _, vivas = foto("CONFERIDO", item.ch, dia, sorted(pg_ids))
-                            if (ce is None or ce.pk != CELULAS_11[ch.pk]
-                                    or ch.status_local not in ENCERRADOS or vivas
-                                    or marcos_acesos(ch, ce) is not True):
-                                raise Fora("desfecho_divergiu_apos_callbacks")
-                except Fora as exc:
-                    for item, _, _ in grupo:
-                        foto("REPOSTO", item.ch, dia)
-                        print(f"FORA ch={item.ch.pk} emp={emp} motivo={exc}")
-                    continue
-                aceitos.add((emp, cid))
-                fechados.extend((item, cel) for item, cel, _ in grupo)
-
-            if protegidos() != guarda_antes:
-                raise Fora("estado_protegido_mudou")
-            if empresas_exportadas_no_escopo(*COMP_DIFF, empresa_ids=escopo):
-                raise Fora("competencia_11_exportada_durante_o_ato")
-            conferir_frota11(frota_antes, foto_frota11(), aceitos, matricula_265)
-            with redirect_stdout(saida_folha):
-                diff11(escopo, antes, aceitos)
-    except Exception as exc:
-        motivo = str(exc) if isinstance(exc, Fora) else type(exc).__name__
-        print(f"APPLY_CANCELADO motivo={motivo}")
-        return
-
-    print(f"APPLY_GRAVADO comp={comp_txt(COMP_DIFF)} fechou={len(fechados)}")
-    for item, cel in fechados:
-        ch = item.ch
-        print(f"FECHOU ch={ch.pk} emp={ch.colaborador.empresa_id} cel={cel.pk}"
-              f" batida_e={item.entrada.pk} batida_s={item.saida.pk}"
-              f" comp={comp_txt(COMP_DIFF)}")
-        print(f"DP emp={ch.colaborador.empresa_id} colab={ch.colaborador_id}"
-              f" ch={ch.pk} dia={item.dia} cel={cel.pk}")
-    print(saida_folha.getvalue(), end="")
-    try:
-        guarda_depois = protegidos()
-        print("PROTEGIDOS_DEPOIS", json_linha(guarda_depois))
-        if guarda_depois != guarda_antes:
-            raise Fora("estado_protegido_d
-
-[truncado em 20000 de 20385 caracteres]
-
-_9661 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9662 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
