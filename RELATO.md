@@ -1,5 +1,4 @@
-ESPERANDO: codex_pergunta.sh construtor RAIOX-DIAS-DERIVA C1 | pid=1683873
-PERGUNTA DE DESENHO ABONO-X-SAIDA-ANTECIPADA (03:42; B3, opus final REPROVOU 4a1c5937e, final2/laudo_pouso.md; B3 segura so o merge, o turno segue): a grade guarda UMA cobertura por dia (app/escala/utils.py:1239 apaga _aus_por_dia[a.data]; :1244 so grava o destino se d nao esta coberto), e o motor guarda uma LISTA por dia (app/ponto/services/credito_parcial.py:74-76 setdefault/append). Com D ja coberto, a parcial da madrugada some da grade e o motor a abate em D: o marco 07 fica missing e o supra_juiz acusa furo com o motor ja abatido. Dinheiro (e): muda o GRAVADO (tipo_dia e minutos_abonados[D] = previsto - coberto, dia_pago.py:400-440); faltam DIFF medido, reversao com SHA e hash das exportadas (sombra tomada pela OS6). Pergunta: a cobertura da grade passa a ser LISTA por dia (o desenho do motor), ou a parcial movida para D ja coberto tem regra propria? A volta 13 (RED do subcaso) segue sem esperar | segue a fila
+ESPERANDO: inteira6 INVENTARIO-PELA-REGRA (48e42ef7a) e em seguida inteira1 RAIOX-DIAS-DERIVA (21ee1e0c9), lancador unico | pid=1708816
 
 PAREI: RAMO2-HERANCA-VAO | espera sombra (OS6) para a sonda pareada dos 13 IDs da comp11 e amostra dos 353 da comp12 (opus REPROVADO 03:18, LEI-AKITA 9 + L-099)
 
@@ -33,6 +32,12 @@ RESPONDIDA por POSRESTART-0212-2145 (1)+(2) (21:50): B3 ARMADO CUSTO-DE-COORDENA
 RESPONDIDA por POSRESTART-0212-2145 (1) (21:50): B3 ARMADO CLAUDE-MD-ENXUTO-2 (21:31, aval FINAIS-JA-0212-2125 (3)), espera o rearme do Ronald pela porta dele no terminal: o opus final da c3b APROVOU so o delta (logs/CLAUDE-MD-ENXUTO-2/final/laudo_c3b.md, sha256 5a6e5b41, APROVA-DIFF guardado=87eb9882); inteira4 OK com Ran 18646 na arvore 7c446870f; o merge --no-ff foi ensaiado, deu a arvore c15cd00c (cmp 26/26 iguais) e o commit_msg o RECUSOU porque o B3 esta armado desde a reprovacao de 20:35. Merge abortado, arvore viva no HEAD. Depois do rearme: merge+deploy+push no mesmo ato
 RESPONDIDA por restart (02/12 18:49, aval RETOMA-POS-RESTART-0212-1850): PAREI: ! CLEAR | espera Ronald (aval RESTART-ATUALIZA-0212-1845; 02/12 18:47)
 RESPONDIDA por restart (02/12 18:49, aval RETOMA-POS-RESTART-0212-1850): AVISO: CLEAR devido desde 18:05 (aval RETOMADA-0212-1810 (0); janela sem operador, o hook manda seguir a fila) -- 0 job vivo, 0 container de suite, trava livre desde 30/11 15:41. Retomada pela ordem do aval (logs/AVAIS-0212/retomada_0212_1810.txt): 1a B3-SOLTA c15 -> ACORDA c12 -> CLAUDE-MD-ENXUTO-2; b OS6 r2; c HERANCA c17b; d TURNO-ABERTO-CLASSE; e resto.
+- 03:54 colhido INVENTARIO-PELA-REGRA red_C6/r.rc (03:52) rc=1 -- RED-CERTO da C6: sem o skip so cai test_ESC_12_domingo_dsr_trabalhado (0.0 != 240; pista 1203035142_6e1b32ae, 15 testes, failures=1, skipped=14); instrumento controle/censo rc 0, red-esc12/esc12-repoe-pausa-na-folga/esc12-sem-skip rc 1. Commit C6 48e42ef7a na wt-codex-inventario-pela-regra-192419; copia wt-inv-red6-035128 removida; inteira6 em voo (logs/INVENTARIO-PELA-REGRA/inteira6/r.rc).
+- 03:54 colhido INVENTARIO-PELA-REGRA C6/r.rc (03:50) rc=0 -- volta C6 do Codex (ACHADO-ESC-12 em skip de achado); RED-CERTO acima.
+- 03:54 colhido RAIOX-DIAS-DERIVA red1/r.rc (03:51) rc=0 -- placar: RED_base 6 caidos (4 FAIL + 2 ERROR no RetidosPdfTest), GREEN OK, MUT_contagem 2 FAIL, MUT_matriz 1 FAIL; commit 21ee1e0c9; inteira1 na fila atras da inteira6 (mesmo lancador).
+- 03:54 colhido ABONO-X-SAIDA-ANTECIPADA volta13/r.rc (03:51) rc=0 -- RED do subcaso madrugada com abono ja em D (grade/ata dao (1,1), motor implica (0,0)) VERMELHO de proposito ate a PERGUNTA DE DESENHO; 3 invariantes verdes; 2 skips da pergunta. Commit 25e472806 na wt; modulo em voo (logs/ABONO-X-SAIDA-ANTECIPADA/red13/r.rc, esperado 1 FAIL so no test_red). B3 segura o merge.
+- 03:54 colhido ABONO-X-SAIDA-ANTECIPADA red13/r.rc (03:53) -- rc=1 esperado: Ran 6, FAILED failures=1 so no test_red (grade/ata (1,1) vs (0,0)), skipped=2 (PERGUNTA)
+- 03:54 PERGUNTA DE DESENHO ABONO-X-SAIDA-ANTECIPADA (03:42) RESPONDIDA por ABONO-COBERTURA-0303-0400: dia inteiro 1/dia (B5-s); parciais a grade le de parciais_pagas_por_dia/parciais_com_ponta_por_dia (4o leitor); B3 segue segurando o merge ate opus novo; proxima = volta14 Codex construtor
 - 00:17 superado CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA ver_v4/r.rc (23:53) -- APTO COM AJUSTES; o contrato v5 entra na vaga opus no item 4 da ORDEM-VIVA-0212-2340, depois do FABLE
 - 00:17 superado RITO-DOIS-NIVEIS triagem/dinheiro/r.rc (23:54) -- os BO da triagem ja arquivados no BACKLOG; nada a despachar desta volta
 - 00:17 superado CUSTO-DE-COORDENACAO deploy_ba5074c/deploy2.rc (23:46) -- deploy ba5074c6 no ar; a proxima etapa da OS6 e o ensaio.rc (em voo), nao este rc
@@ -11377,6 +11382,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**03/12 03:54:35 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4814ec5a90 (203 car., na trilha privada)
+
 **03/12 03:42:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f8882365d4 (1602 car., na trilha privada)
 
 **03/12 03:40 vigia da esteira** -- esteira em espera de janela: 8 fatias prontas, reabre 04:45.
@@ -17815,3 +17822,5 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 03:45 DESPACHO INVENTARIO-PELA-REGRA C6: cura ESC-12 (test_inventario_escala.py:441, classificar teste x ACHADO) + Ruff -> Codex construtor sobre 715ed8ff4 (pid 1689905, logs/INVENTARIO-PELA-REGRA/C6)
 - 03:45 DESPACHO ABONO-X-SAIDA-ANTECIPADA volta13: RED do subcaso do laudo final2 (D ja coberto + parcial da madrugada), sem decidir o desenho -> Codex construtor sobre 4a1c5937e (pid 1691727); B3 segue segurando o merge
 - 03:47 VAGA 4 Codex OCIOSA (VAGAS-JA-0303-0300): fila 1 sem item andavel -- RAMO2 e E4C em PAREI (OS6/sombra), E4B (OS6, reconciliador.py), DIA-DA-BATIDA (sombra TOMADA), C7 e DESLIGADO-PORTA-DO-CHAMADO em B3 do Ronald, RAZAO-DA-SOBRA travada por lei, E2-PAI espera, RESOLVER espera pouso F5, EXPIRACAO apos ORFAS; instrumento PISTA3-NA-ESTEIRA SEGURADA por CONSUMO-PELO-USAGE-0212-2005 (2). Em voo: RAIOX C1, INVENTARIO C6, ABONO v13. Segue a espera unica.
+- 03:50 colhido RAIOX-DIAS-DERIVA C1/r.rc (03:48) rc=0: a matriz, o preview e o PDF de retidos passam a ler dias_que_seguram (folha/views.py, fora_da_folha.py:186 quantidade_dias_retidos, retidos_pdf.py); 3 testes novos em folha/tests/test_raiox_dias_deriva.py; mutantes do Codex em memoria. Proxima: RED-CERTO da sessao em logs/RAIOX-DIAS-DERIVA/red1 (pid 1702567), depois commit na wt e inteira na pista3
+- 03:56 DESPACHO ABONO-COBERTURA-0303-0400: cura da grade (4o leitor de parciais_pagas_por_dia) + RED/skips/mutantes -> Codex construtor volta14 sobre 25e472806 (logs/ABONO-X-SAIDA-ANTECIPADA/volta14, pid 1715367); suite e opus final novo depois; portoes de dinheiro (DIFF, reversao SHA, hash exportadas) antes do merge

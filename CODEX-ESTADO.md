@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 03:43** · publicado em **03/12/2026 03:47** (UTC-3)
+> Ultima resposta processada: **03/12/2026 03:51** · publicado em **03/12/2026 03:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 03:51 · sessao 3da2a2b019d3 · ABONO-X-SAIDA-ANTECIPADA · construtor · origem=Code
+
+RESUMO: 1 RED reproduzido, 3 invariantes passaram e 2 casos ficaram com skip | proximo: Code roda a suíte e opus verifica | onde: app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:92
+
+Na sonda em memória, o RED do marco das 07h falhou por `AssertionError`. A cobertura admitida pelo motor implica `(0, 0)` faltantes na grade e na ata, que registraram `(1, 1)`. O teste passou com cada candidata aplicada de forma coerente. O mutante que descarta a parcial movida quando D já está coberto reproduziu a falha. [app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:92, app/escala/utils.py:1237]
+
+| Invariante que passou na base | Mutante executado e resultado | [nao verificado]
+|---|---|
+| Parcial com período gera zero crédito solto | Removi o filtro `not tem_ponta(a)`. Apareceram 180 min em D e 120 min em D+1. [app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:107, app/ponto/services/credito_parcial.py:49] |
+| Trabalhado, abonado e devido somam 720 min | Contei o minuto uma vez por declaração. Os 60 min de sobreposição foram abatidos em dobro e a soma caiu para 660 min. [app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:116, app/ponto/motor_calculo_v2.py:471] |
+| Reaplicar o teto preserva o saldo | Removi a guarda `_pontas_parcial`. A segunda aplicação baixou o saldo de 240 para 120 min. [app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:133, app/ponto/motor_calculo_v2.py:1282] |
+
+Os dois skips `PERGUNTA-DESENHO-ABONO-X-SAIDA-ANTECIPADA` registram as medições. Com precedência da cobertura de D, há 1 faltante na grade e 1 na ata no caso sem saída, e restam 300 min de antecipada no caso com S01. Com a lista das duas coberturas, são 0 faltantes em cada leitor e restam 240 min. [app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:148, app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:157]
+
+A sonda usou substitutos para as dependências do Django e executou os mutantes apenas em memória. Conferi o comando em modo seco. Execução da suíte pelo Django [nao verificado]. [bin/suite.sh:302, bin/suite.sh:320]
+
+```bash
+bin/suite.sh --dir /home/ronald/wt-codex-abono-x-saida-antecipada-235957 --only "ponto folha"
+```
+
+## 03/12 03:50 · sessao 2f9b3a6fd0ea · INVENTARIO-PELA-REGRA · construtor · origem=Code
+
+RESUMO: ESC-12 registrado como achado de regra e Ruff zerado | proximo: certificação pelo Code e pelo Opus | onde: [app/ponto/tests/test_inventario_escala.py:424](/home/ronald/wt-codex-inventario-pela-regra-192419/app/ponto/tests/test_inventario_escala.py:424)
+
+**ESC-12, classificação (b).** No domingo de repouso, a regra exige 0 min previstos, DSR preservado e 240 min de folga trabalhada remunerados em dobro. O espelho mediu 0 min porque o pareador absorveu a saída das 12h como pausa comercial. Mantive a fixture e todas as asserções, acrescentei o skip `ACHADO-ESC-12` e registrei a divergência no FILA. [Teste:424](/home/ronald/wt-codex-inventario-pela-regra-192419/app/ponto/tests/test_inventario_escala.py:424) · [Pareador:1229](/home/ronald/wt-codex-inventario-pela-regra-192419/app/ponto/turnos.py:1229) · [FILA:15](/home/ronald/wt-codex-inventario-pela-regra-192419/app/docs/FILA.md:15) [nao verificado]
+
+- **RED e mutante do pareamento.** `red-esc12` retornou `rc 1` com turno aberto e 0 min no par fechado. O controle usa uma guarda hipotética em memória que impede aplicar a pausa comercial à folga declarada. `esc12-repoe-pausa-na-folga` remove essa guarda e faz a mesma asserção falhar. [Instrumento:416](/home/ronald/wt-codex-inventario-pela-regra-192419/app/folha/tests/_inventario_c3_mutantes.py:416)
+- **Censo.** `controle` e `censo` retornaram `rc 0`, com 64 métodos e 8 skips de achado. Os 45 negativos retornaram `rc 1`. `esc12-sem-skip` omite o decorador na leitura do censo e acusa a ausência de ESC-12. [Censo:89](/home/ronald/wt-codex-inventario-pela-regra-192419/app/folha/tests/_inventario_c3_mutantes.py:89) · [Modos:705](/home/ronald/wt-codex-inventario-pela-regra-192419/app/folha/tests/_inventario_c3_mutantes.py:705)
+- **Ruff.** `ruff check --config ruff.toml` passou nos arquivos tocados. Retirar `data=data` da `lambda` em memória fez o Ruff voltar a acusar `B023`, com `rc 1`. [Instrumento:323](/home/ronald/wt-codex-inventario-pela-regra-192419/app/folha/tests/_inventario_c3_mutantes.py:323) [nao verificado]
+- **CRON-15.** O diff contra `59600163c` confirmou medida, derivação e marca idênticas. `sombra.sh` continua registrado com 5.188 s. [Medida:78](/home/ronald/wt-codex-inventario-pela-regra-192419/app/config/crons_duracao.json:78) · [Derivação:182](/home/ronald/wt-codex-inventario-pela-regra-192419/app/config/crons.py:182) · [Marca:27](/home/ronald/wt-codex-inventario-pela-regra-192419/app/core/tests/marca_cron15.py:27)
+
+Suíte Django e lavra do ESC-12 [nao verificado]. Comando para o Code executar na pista. [suite.sh:26](/home/ronald/wt-codex-inventario-pela-regra-192419/bin/suite.sh:26) [nao verificado]
+
+```sh
+bin/suite.sh --dir /home/ronald/wt-codex-inventario-pela-regra-192419 --only "folha ponto"
+```
+
+## 03/12 03:48 · sessao 2fc82dd6d4dc · RAIOX-DIAS-DERIVA · construtor · origem=Code
+
+A matriz do Raio-X, o preview e o PDF de retidos agora leem os dias publicados por `dias_que_seguram`. A matriz pinta o dia retido mesmo com todos os marcos batidos e exibe o motivo do juiz. Preview e PDF mostram `2` quando dois dias têm o mesmo motivo. [app/folha/views.py:617](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/folha/views.py:617) · [app/folha/fora_da_folha.py:186](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/folha/fora_da_folha.py:186) [nao verificado]
+
+Os três testes falharam na base antes da cura e passaram na sonda isolada com a cura. Restaurar `len(motivos_espelho)` fez falhar os testes do preview e do PDF. Restaurar `furos_por_dia` com o recorte próprio de demissão fez falhar o teste da matriz pela ausência de D2. O censo da cópia encontrou zero chamadores de produção de `furos_por_dia`. [app/r.md:9](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/r.md:9) · [app/r.md:31](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/r.md:31) [nao verificado]
+
+O Ruff 0.17.4 passou com a configuração da casa. O runner Django parou no import de `django.core.management`. A suíte inteira, a emissão real do PDF e a certificação pelo Code e pelo opus ficam [nao verificado]. A vedação a `git commit` foi respeitada. O `r.md` registra a sequência RED → cura e a linha LEI-AKITA. [app/r.md:24](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/r.md:24) · [app/r.md:32](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/r.md:32) [nao verificado]
 
 ## 03/12 03:43 · sessao 228888bf2591 · INVENTARIO-PELA-REGRA · leitura · origem=Code
 
@@ -612,34 +657,4 @@ ESC-08 e AUS-12 têm os commits históricos `77b869322` e `3c5fd386e`. A H12 já
 
 ESC-09 mantém o mínimo de 11 horas do art. 66. O aval interno de HE50 cita a OJ 355, cancelada pela Resolução TST 225/2025. A obra registrada cobre o alerta. `app/docs/RELATO.md:15442` · `app/docs/BACKLOG.md:2097`. [CLT compilada](https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm) · [Resolução TST 225/2025](https://juslaboris.tst.jus.br/handle/20.500.12178/251919?show=full).
 
-## 03/12 02:17 · sessao b0d44b4d86c4 · ABONO-X-SAIDA-ANTECIPADA · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: sessão rodar RED, mutante e suite | onde: app/ponto/services/credito_parcial.py:106  
-Antes, a contenção em `ffce4716e:app/ponto/services/credito_parcial.py:104` decidia o dia. Agora, os instantes da parcial passam por `_data_do_turno`, e a grade usa o mesmo resultado. O motor já lia esse índice. `app/ponto/services/credito_parcial.py:106` · `app/escala/utils.py:1237` · `app/ponto/motor_calculo_v2.py:1362`.  
-O `diff --stat` dos rastreados soma 4 arquivos, +252/−80, além dos dois Markdown. Contagem de `except` em `app` e `bin` +0/−0. `app/core/tests/test_medida_turno_do_par.py:325` · `app/docs/ABONO-X-SAIDA-ANTECIPADA/rodada11/r.md:3`.  
-C1 dá 240 min. C2 dá 0 min, com 120 min fora do previsto e sem crédito. C3 dispensa o marco das 07h em D. C4 espera 4,00 h no FM e nas duas lavras, com 400 centésimos no TXT 8069. C5 fica em 360 min e cabe ao CADASTRO na lista do admin. O controle diurno fica em 60 min. `app/ponto/tests/test_abono_parcial_madrugada_d1.py:118,159,167,189,202` · `app/docs/CORTES.md:558` · `app/docs/PROMPTS.md:3074`.  
-O mutante troca a atribuição do juiz por `dia = data`. C1/C4 devem ler 360 min, C2 deve ler 60 min e C3 deve perder a dispensa em D. `app/ponto/services/credito_parcial.py:106` [nao verificado].  
-A reversão, a sonda D/D+1, os comandos do runner e os leitores estão no roteiro. Os dois Markdown ficaram em `app/docs` porque o Git ignora `logs/`. [reversao.md](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/docs/ABONO-X-SAIDA-ANTECIPADA/rodada11/reversao.md:3) · `.gitignore:53`.  
-A compilação em memória e o censo estático passaram. Ruff indisponível no host. Suite Django, RED nas duas bases, mutante e sonda de banco ficam para a sessão. A sonda lista os candidatos C5 para o admin, e a inclusão automática na fila ficou pendente. `app/docs/ABONO-X-SAIDA-ANTECIPADA/rodada11/reversao.md:14,84` [nao verificado].
-
-## 03/12 02:15 · sessao 32788894aee3 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · leitura · origem=Code
-
-RESUMO: diverge=1 em dump_de_hoje (sem rubrica/colab/competência) | esperado pela obra NAO | refazer com dump de hoje → bloco → conferir. [refazer.log:8](/home/ronald/saas-hasner/logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/ensaio_0303/refazer.log:8) [bin/sombra.sh:299](/home/ronald/saas-hasner/bin/sombra.sh:299)
-
-- **A divergência é a data do dump.** O ensaio de 03/12 restaurou dumps de 02/12. Colunas, migrações, erros de restore não aceitos e incompletude deram zero. O `--refazer` somou 1 pela data e o `--bloco` manteve esse 1, gravando `FALHOU` com zero erros em 82 comandos. [refazer.log:1](/home/ronald/saas-hasner/logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/ensaio_0303/refazer.log:1) [refazer.log:8](/home/ronald/saas-hasner/logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/ensaio_0303/refazer.log:8) [bloco.log:5](/home/ronald/saas-hasner/logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/ensaio_0303/bloco.log:5) [bin/sombra.sh:400](/home/ronald/saas-hasner/bin/sombra.sh:400)
-- **O `--conferir` leu o carimbo de hoje (`20261203`).** Ele checa se o banco sombra responde com migrações e exige dia de hoje e `status=OK`. Neste ensaio, o que era de ontem era o **dump**. O carimbo de ontem foi a falha do ensaio anterior, com `diverge=0`. [conferir.log:1](/home/ronald/saas-hasner/logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/ensaio_0303/conferir.log:1) [bin/sombra.sh:428](/home/ronald/saas-hasner/bin/sombra.sh:428) [RELATO.md:17666](/home/ronald/codex_ws/25e4a44751c9af041dc07cdbd4ca7259bdc12917/app/docs/RELATO.md:17666)
-- **É uma falha de pré-condição do ensaio.** O diff de `798966abd` trata da validação de perguntas com e sem corte temporal. O laudo aprova a árvore e registra que nenhum valor de folha muda. O `1` deste ensaio fica com a rotina da sombra. A L-094 rege impacto financeiro e a L-099 atribui dono a divergências de estrutura, cadastro ou batida. [pouso.diff:493](/home/ronald/saas-hasner/logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/final/pouso.diff:493) [laudo_pouso.md:2](/home/ronald/saas-hasner/logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/final/laudo_pouso.md:2) [laudo_pouso.md:7](/home/ronald/saas-hasner/logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/final/laudo_pouso.md:7) [LEIS.md:112](/home/ronald/codex_ws/25e4a44751c9af041dc07cdbd4ca7259bdc12917/app/docs/LEIS.md:112) [LEIS.md:122](/home/ronald/codex_ws/25e4a44751c9af041dc07cdbd4ca7259bdc12917/app/docs/LEIS.md:122)
-- **Rito do portão.** Usar o backup do dia ou `bin/sombra.sh --refazer --dump-agora`, rodar `--bloco` e exigir `--conferir` com rc 0 antes de liberar merge/deploy. O aval da OS6 exige ensaio verde sem `--sem-sombra`. [bin/sombra.sh:236](/home/ronald/saas-hasner/bin/sombra.sh:236) [bin/sombra.sh:433](/home/ronald/saas-hasner/bin/sombra.sh:433) [complemento_0212_2350.txt:1](/home/ronald/saas-hasner/logs/AVAIS-0212/complemento_0212_2350.txt:1) [RELATO.md:17707](/home/ronald/codex_ws/25e4a44751c9af041dc07cdbd4ca7259bdc12917/app/docs/RELATO.md:17707)
-
-## 03/12 02:12 · sessao 325534a95b56 · ORDEM-VIVA-0212-2340 · construtor · origem=Code
-
-RESUMO: bloqueia 2 | proximo: Code roda os testes nativos e registra o commit | onde: app/chamados/tests/e3_mutantes.py:27
-
-Migrei `dashboard_disputas` para o literal único do dashboard e mantive `APP` na matriz. O mutante troca a contagem de perguntas pendentes por `len({p.disputa_id for p in no_app['pendentes']})`, contando uma vez cada disputa. [e3_mutantes.py:27](/home/ronald/wt-codex-ordem-viva-0212-2340-013001/app/chamados/tests/e3_mutantes.py:27) · [core/views.py:256](/home/ronald/wt-codex-ordem-viva-0212-2340-013001/app/core/views.py:256)
-
-- **M1 em memória**, com a view e a projeção reais e dados sintéticos: `FAIL` com `1 != 2` no assert do dashboard. Após restaurar a fonte em memória, `OK`. [test_e3_app_orm.py:37](/home/ronald/wt-codex-ordem-viva-0212-2340-013001/app/chamados/tests/test_e3_app_orm.py:37)
-- **Selos de alvo**: `test_e3_volta7_sem_banco` passou 12/12. Os três testes de `test_e3_mutantes_alvo` passaram com a classe original executada via AST e `unittest.TestCase` como base. [r.md:12](/home/ronald/wt-codex-ordem-viva-0212-2340-013001/app/r.md:12) [nao verificado]
-
-A execução nativa de `APP` e `test_e3_mutantes_alvo` parou no import de `django.test`. O commit ficou pendente porque o diretório Git está fora das raízes graváveis. O `app/r.md` registra os resultados e contém a mensagem preparada com `OBRA` e `LEI-AKITA`. [r.md:15](/home/ronald/wt-codex-ordem-viva-0212-2340-013001/app/r.md:15)
-
-_9717 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9720 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
