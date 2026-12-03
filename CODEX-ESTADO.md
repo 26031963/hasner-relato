@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 07:11** · publicado em **03/12/2026 07:10** (UTC-3)
+> Ultima resposta processada: **03/12/2026 07:12** · publicado em **03/12/2026 07:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 07:12 · sessao 0b4697fe7529 · TURNO-ABERTO-CLASSE · leitura · origem=Code
+
+RESUMO: `invalidar_previsto` `app/ponto/services/fechamento.py:1752–1758` (autoria em PROD [nao verificado]) | muda valor: nao (rubricas) | proximo: conferir o delta, reemitir `HASH_RECIBO` e gerar nova foto com `SO_FOTO` `ta_apply_v8.py:297–311,738–741`
+
+- O `post_save` de `EscalaColaborador` chama `invalidar_previsto`. Um único `UPDATE` zera `previsto_em` e grava o mesmo `atualizado_em` nas linhas daquele colaborador cujo previsto estava preenchido, em qualquer competência. Os IDs 4397 e 5053 são compatíveis com essa assinatura. Para atribuí-los à mesma chamada, faltam o colaborador comum e os valores anteriores de `previsto_em` [nao verificado]. `app/escala/signals.py:137–151`, `app/ponto/services/fechamento.py:1752–1758`, `r2.md:9`.
+- `invalidar_fechamento` zera `derivado_em` por competência. O 5053 aparece com `derivado_em` de 25/11. Já os três carimbos próximos do 5136 são compatíveis com recálculo, que pode regravar rubricas. O delta do 5136 e sua posição frente à emissão do recibo estão [nao verificado]. `app/ponto/services/fechamento.py:1204–1225,1238–1245,1261–1290,1793–1804`, `r2.md:8–11`.
+- A agenda da cópia tem `gerar_celulas` às 05:50, `termometro_regua` às 06:00 e `consumir_eventos_celula` a cada minuto. O HUP diário está às 03:30 e troca workers. Uma batida nova aciona recálculo de uma competência, a do fato. Os acessos de 03/12 e as mensagens de fechamento de 28–30/11 deixam o nexo com os dois IDs [nao verificado]. `app/config/crons.py:326–327,393–394,425–429`, `bin/deploy.sh:323–330,357–360`, `app/ponto/registro_batida.py:176–198`, `app/ponto/services/fechamento.py:1952–1966`, `log_0559.txt:1–36`.
+- **O hash bruto deve mudar se só os carimbos mudaram.** `valores()` lê o PK e todos os campos concretos em ordem de PK, incluindo `previsto_em`, `atualizado_em` e `derivado_em`. O script serializa essas linhas e aplica SHA-256 por empresa e competência. O invalidador altera dois campos dessa entrada. O delta efetivo contra o recibo está [nao verificado]. `ta_apply_v8.py:404–405,419–420,436–438,723–727`, `app/ponto/models.py:456–467,481–482`, `app/ponto/services/fechamento.py:1755–1758`, `r2.md:11`.
+- **Para este apply, manteria o hash bruto.** Conferir o delta campo a campo contra a pré-imagem e, se aceito, atualizar o `HASH_RECIBO` antes de gerar a foto. `SO_FOTO` exige igualdade com o recibo antes de gravar só `base["foto"]`. O caminho é fixo e `O_EXCL` exige um destino livre. `APPLY` revalida o hash e a foto antes do lote. `ta_apply_v8.py:297–311,348–349,385–392,556–557,733–741`.
+- Se a regra passar a proteger apenas valores, a projeção do hash deve tratar também `previsto_em` e `derivado_em`, além de `atualizado_em`, e gerar o recibo com a mesma projeção. Há precedente no hash de regeneração em exportada. A foto integral dos colaboradores do lote tem sua própria comparação e também pode acusar carimbos. `app/ponto/portas/regen_exportada.py:35–38,56–74`, `ta_apply_v8.py:533–535,571–579,788–809`.
+
+## 03/12 07:11 · sessao f23e1496436d · - · - · origem=Ronald (tmux)
+
+O escritor canônico compatível com o toque em lote é `invalidar_previsto`. Ele atualiza, numa instrução, todas as linhas com previsto preenchido de um colaborador, limpando `previsto_em` e aplicando um único `atualizado_em`. O `post_save` de `EscalaColaborador` chama essa função e só registra falhas. A autoria em PROD, o colaborador comum aos dois IDs e o previsto anterior das linhas seguem [nao verificado]. `app/ponto/services/fechamento.py:1752-1758`, `app/escala/signals.py:137-151`.
+
+A cópia agenda `consumir_eventos_celula` a cada minuto, `lavrar_foto_folgas` às 05:47, `gerar_celulas` às 05:50 e `termometro_regua` às 06:00. A gravação da régua usa `update()` sem emitir o signal. O outbox processa chamados, perguntas e HE, além de marcar `EventoCelula`. Execução e nexo em PROD [nao verificado]. `app/config/crons.py:393-394,425-429`, `app/colaboradores/services/vinculo.py:1061-1064,1079-1083`, `app/chamados/reconciliador.py:1527-1557,1575-1591`.
+
+O reload diário está declarado para 03:30. O HUP substitui os workers e o boot registra o signal. O agendador também aceita deploy avulso em horário informado. Um deploy às 05:59 em PROD está [nao verificado]. `app/config/crons.py:319-327`, `bin/deploy.sh:323-330,344-373`, `app/escala/apps.py:8-9`, `bin/deploy_agendado.sh:49-57,63-76`.
+
+A batida nova aciona recálculo de um colaborador na competência do fato. Upload de foto pode validar pergunta e acionar a mesma porta. O trecho de 03/12 tem acessos HTTP e as mensagens de fechamento no anexo são de 28–30/11. O vínculo entre requisições e os dois IDs está [nao verificado]. `app/ponto/registro_batida.py:137-146,176-180,195-198`, `app/ponto/services/fechamento.py:1952-1966`, `app/api/foto_recebida.py:89-95,109-116`, `app/chamados/services/validacao.py:802-814`, `log_0559.txt:1-36`.
 
 ## 03/12 07:11 · sessao 6271feafa242 · - · - · origem=Ronald (tmux)
 
@@ -770,48 +791,4 @@ C2b conserva `ausencia` na projeção da folga, com cobertura parcial, veredito 
 
 A catraca executou 35 testes em memória e o módulo de impressão executou 24. Suite Django e integração ORM [nao verificado]. `core/tests/test_medida_turno_do_par.py:28-79`, `ponto/tests/test_e3_nb_impressao_memoria.py:1-5`.
 
-## 03/12 06:31 · sessao f77dee782760 · - · - · origem=Ronald (tmux)
-
-O recorte cobre os seis FAILs, todos os módulos de teste tocados nas voltas 13–16 e o selo de teto. Os três invariantes estão em `ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:114`, `:123` e `:140`. O comando foi enviado ao agente principal. `bin/suite.sh:26` encaminha esse recorte à pista por SSH, por isso o resultado Django fica [nao verificado].
-
-Em memória, o gerador acrescentou somente `Ausencia --> _cartorio_pre_save_ausencia` e passou de quatro para cinco receivers em `docs/ARQUITETURA.mmd:240`. O MAPA ganhou o registro do mesmo receiver em `docs/MAPA.md:34`. O censo de portas manteve os números que já constavam em `docs/MAPA.md:236`, pois a instalação local carece de `django.core` e `django.conf`. A obtenção desses números pelo resolvedor Django fica [nao verificado].
-
-O aval `ABONO-COBERTURA-0303-0400` aparece em `escala/utils.py:1237`, `ponto/services/credito_parcial.py:24` e `ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:155`. O teor literal do laudo ver15 fica [nao verificado].
-
-## 03/12 06:30 · sessao 3aaee0b0dfc5 · FLAKE-SMOKE-CHROMIUM · leitura · origem=Code
-
-## (a) Interceptação e corrida
-
-O helper usa CDP por pipe. Quando recebe fixtures, habilita `Fetch.enable` para `*` no estágio `Request`, antes de `Page.navigate`. Para cada `Fetch.requestPaused`, usa o `requestId` e o `sessionId` do evento. Responde a GETs da origem virtual com `Fetch.fulfillRequest` (fixture, estático ou 404) e bloqueia os demais pedidos com `Fetch.failRequest`. O helper envia um comando terminal por evento de pausa. [smoke_feriado_chromium.js:18](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/core/tests/smoke_feriado_chromium.js:18) · [smoke_feriado_chromium.js:58](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/core/tests/smoke_feriado_chromium.js:78) · [smoke_feriado_chromium.js:110](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/core/tests/smoke_feriado_chromium.js:110)
-
-**`Invalid InterceptionId.` nasce no Chromium quando o comando chega e o ID já está ausente da tabela de interceptações.** Cancelar o pedido entre a pausa e o comando produz essa condição. Enviar um segundo comando depois que o primeiro removeu o ID também produz. O timeout local de 30 s segue outro ramo, com mensagem própria. [Chromium `devtools_url_loader_interceptor.h:256`](https://chromium.googlesource.com/experimental/chromium/src/%2B/HEAD/content/browser/devtools/devtools_url_loader_interceptor.h#256) · [Chromium `devtools_url_loader_interceptor.cc:1192`](https://chromium.googlesource.com/experimental/chromium/src/%2B/HEAD/content/browser/devtools/devtools_url_loader_interceptor.cc#1192) · [Chromium `devtools_url_loader_interceptor.cc:1987`](https://chromium.googlesource.com/experimental/chromium/src/%2B/HEAD/content/browser/devtools/devtools_url_loader_interceptor.cc#1987) · [smoke_feriado_chromium.js:113](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/core/tests/smoke_feriado_chromium.js:113)
-
-Na ausência, `aguardando o GET após o clique` é a última etapa publicada pela sonda. O helper copia `mensagem.error.message` para `motivo`, sem registrar o comando, o ID ou a URL rejeitados. A hipótese é que a recarga cancelou uma requisição entre a pausa e a resposta. Qual pedido perdeu o ID e se houve cancelamento ou comando duplicado ficam **[nao verificado]**. No feriado, `red12` registra `Chromium encerrou (0)`. O helper tem uma corrida de encerramento demonstrável: só observa a rejeição de `responde()` e só marca a intenção de encerrar quando há `urlRecarga`, argumento que o feriado omite. Se o `exit(0)` daquele log veio antes da medição ou durante a limpeza fica **[nao verificado]**. [Ausência:35](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/core/tests/test_smoke_clique_ausencia_efeito.py:35) · [Helper:34](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/core/tests/smoke_feriado_chromium.js:34) · [Helper:51](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/core/tests/smoke_feriado_chromium.js:51) · [Helper:132](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/core/tests/smoke_feriado_chromium.js:132) · [Feriado:566](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:566) · [red12:4568](/home/ronald/saas-hasner/logs/E4C-F5-82-FALTA/red12/suite.log:4568)
-
-## (b) Censo no hash solicitado
-
-**Sim, ambos chamam `smoke_feriado_chromium.js`.** O `git grep -n -w -e CHROMIUM_JS -e smoke_feriado_chromium` no commit encontrou **zero outros módulos de teste** que chamam esse helper. Por método, são **12 usuários** nos dois módulos: 2 da ausência e 10 do feriado. Tomando como referência o caso da ausência citado e o `test_MORDE_excecao_na_medicao` do `red12`, são **10 outros métodos**. [Ausência:162](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/core/tests/test_smoke_clique_ausencia_efeito.py:162) · [Ausência:175](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/core/tests/test_smoke_clique_ausencia_efeito.py:175) · [Feriado:34](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:34) · [Feriado:588](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:588) · [Feriado:764](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:764)
-
-## (c) Logs adicionais
-
-Nos 140 arquivos que batiam com `logs/*/*/suite.log`, `Invalid InterceptionId.` apareceu só nos dois citados. Houve **cinco logs adicionais** com `FAIL` no módulo do feriado. [SITUACAO-LEITOR-CRU/inteira2/suite.log:7878](/home/ronald/saas-hasner/logs/SITUACAO-LEITOR-CRU/inteira2/suite.log:7878) · [E4C-F5-82-FALTA/red12/suite.log:4481](/home/ronald/saas-hasner/logs/E4C-F5-82-FALTA/red12/suite.log:4481)
-
-| `suite.log` | Falha | [nao verificado]
-|---|---|
-| [ABONO-X-SAIDA-ANTECIPADA/inteira15:7931](/home/ronald/saas-hasner/logs/ABONO-X-SAIDA-ANTECIPADA/inteira15/suite.log:7931) | `test_MORDE_gatilho_ausente`, [Chromium encerrou (0):7984](/home/ronald/saas-hasner/logs/ABONO-X-SAIDA-ANTECIPADA/inteira15/suite.log:7984) |
-| [CRON-NAO-CABE-SOMBRA-87-MIN/inteira1:7852](/home/ronald/saas-hasner/logs/CRON-NAO-CABE-SOMBRA-87-MIN/inteira1/suite.log:7852) | `test_MORDE_painel_sobre_o_gatilho`, [Chromium encerrou (0):7905](/home/ronald/saas-hasner/logs/CRON-NAO-CABE-SOMBRA-87-MIN/inteira1/suite.log:7905) |
-| [FERIADO-BOTAO-CORTADO/s4:13](/home/ronald/saas-hasner/logs/FERIADO-BOTAO-CORTADO/s4/suite.log:13) | `test_clica_no_feriado_na_pagina_e_no_drawer_das_duas_cascas`, [5 subtestes:85](/home/ronald/saas-hasner/logs/FERIADO-BOTAO-CORTADO/s4/suite.log:85) |
-| [FERIADO-BOTAO-CORTADO/s6:8](/home/ronald/saas-hasner/logs/FERIADO-BOTAO-CORTADO/s6/suite.log:8) | Mesmo método, [4 subtestes:46](/home/ronald/saas-hasner/logs/FERIADO-BOTAO-CORTADO/s6/suite.log:46) |
-| [FERIADO-BOTAO-CORTADO/s7:13](/home/ronald/saas-hasner/logs/FERIADO-BOTAO-CORTADO/s7/suite.log:13) | Mesmo método, [5 subtestes:61](/home/ronald/saas-hasner/logs/FERIADO-BOTAO-CORTADO/s7/suite.log:61) |
-
-## (d) Cura no helper, em cinco linhas
-
-1. Sirva as fixtures e os estáticos por HTTP em `127.0.0.1` com porta efêmera, eliminando as pausas `Fetch` e seus IDs desse caminho. [Helper:78](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/core/tests/smoke_feriado_chromium.js:78)
-2. Abra a página inicial nessa origem e deixe o clique disparar o `location.reload()` real, com o GET atendido pela fixture da URL filtrada. [ausencias.html:267](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/templates/ponto/ausencias.html:267) · [Fixture da ausência:156](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/core/tests/test_smoke_clique_ausencia_efeito.py:156)
-3. Correlacione o `pronto` à sessão, ao frame principal e ao contexto do documento esperado. Na ausência, exija o documento do GET de recarga. [Helper:54](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/core/tests/smoke_feriado_chromium.js:54) · [REDs de recarga:155](/home/ronald/codex_ws/c0cfd6abba07310f31d9cab15e8175cc644fbe69/app/core/tests/test_smoke_feriado_chromium.py:155)
-4. Observe todos os comandos CDP e propague erros com método, sessão, etapa e URL quando disponível. Trate saída do Chromium antes do veredito como falha do instrumento. [Helper:34](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/core/tests/smoke_feriado_chromium.js:34) · [Helper:70](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/core/tests/smoke_feriado_chromium.js:70)
-5. Marque o encerramento planejado para ambos os consumidores antes de fechar o pipe e recolher o Chromium. Publique um único veredito. [Helper:128](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/core/tests/smoke_feriado_chromium.js:128) · [RED de encerramento:70](/home/ronald/codex_ws/c0cfd6abba07310f31d9cab15e8175cc644fbe69/app/core/tests/test_smoke_feriado_chromium.py:70)
-
-**RED determinístico existente, na c5 da PISTA3.** O filho CDP controlado entrega o binding `pronto` antes da rejeição do `Fetch.fulfillRequest` da recarga. A c4 publicou sucesso indevido. A c5 devolveu a rejeição e saiu com código 1. Há também o RED com Fetch pendente durante o encerramento planejado. A reprodução, em Chromium real, da invalidação específica vista nos dois logs da ausência segue **[nao verificado]**. [RED da recarga:164](/home/ronald/codex_ws/c0cfd6abba07310f31d9cab15e8175cc644fbe69/app/core/tests/test_smoke_feriado_chromium.py:164) · [Verificação c5:9](/home/ronald/saas-hasner/logs/PISTA3-CHROMIUM-SAI/ver_c5/r.md:9) · [RED de encerramento:70](/home/ronald/codex_ws/c0cfd6abba07310f31d9cab15e8175cc644fbe69/app/core/tests/test_smoke_feriado_chromium.py:70)
-
-_9769 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9771 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
