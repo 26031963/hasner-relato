@@ -291,6 +291,7 @@ lei: E2-PAI-FECHADO-COM-DISPUTA-VIVA (12:38, dossie logs/E2-PAI-FECHADO-COM-DISP
 lei: E4C-F5-82-FALTA API queda para o pai (06:38, dossie logs/E4C-F5-82-FALTA/DOSSIE/r.md pergunta 3) -- com o destino encerrado, app/api/views.py:1172-1180 publica a D do chamado pai; o fio (fio.py:136-156) nao cai. Qual universo de donos/destinos rege o disputa_id do app? A c1 deixa esse ramo intocado e cura so o 2o eleitor entre abertas do mesmo dono.
 lei: E4C-F5-82-FALTA A3 (06:51, dossie pergunta 1; PROMPTS.md:2859 82-C SUBSTITUI INTEIRO a 82-B; A9 REABERTURA-QUE-A-PORTA-RECUSA BACKLOG:2120) -- mesmo container, D propria fechada e D alheia fechada mais recente: o cartao nomeia a propria e a porta (acoes_disputa.py:264) reabre a alheia. Estreitar a porta ao dono e regra de negocio; a 82-C proibe esconder o que a porta aceita. A porta reabre fechada alheia? O brief c1 citou a 82-B por engano: o A3 sai do pouso da c1 e espera esta resposta.
 lei: CLAUDE-MD-ENXUTO-2 (13:49, logs/CLAUDE-MD-ENXUTO-2/r2/r.md PERGUNTAS-DA-FICHA) -- CLAUDE.md 61.733 B; so movimento sem mudar regra chega a 57.456 B, faltam 11.956 B para a meta 45.500 B do aval 21/11. (1) autoriza transferir LITERAL 6 blocos da 7b (PARADA 5-8 2.106 B, RAIAS 6 644, CODEX 1 5.224, CODEX 5-6 1.935, DOSSIE/DEPENDENCIA 1.233, RELATO/BACKLOG 1.768) para CONDUTAS/INFRA com ponteiro e mesma vigencia (mede 44.546 B)? (2) ou novo teto? A parte conservadora (3.889 B) anda sem a resposta.
+lei: APLICACAO-CONVENCAO-SEM-VIGENCIA 1 (02:25, logs/APLICACAO-CONVENCAO-SEM-VIGENCIA/DOSSIE/r.md sec.(h)) -- troca valida de AplicacaoConvencao no mesmo escopo no meio da competencia governa por TRECHOS a partir da data declarada ou so no corte da competencia? Prod 03/12 02:16: 7 aplicacoes, 3 ativas, 0 empresas com 2 reguas na competencia 12; caso historico de 10/2026: 1 empresa (emp2 396 colabs na regua anterior x 28 na nova). L-026/L-090 (janela), O211/L-034 (precedencia na data), L-021/L-112 (vigencia de VINCULO), L-099/L-110/L-113 lidas: nao respondem. | a esteira segue; construtor da obra nao abre ate a resposta
 
 RESPONDIDA por brief_c1/brief_c2 com CENSO fechado (12:38; construtores RAIZ c1 e RAZAO c1/c2 ja rodaram): antes: PAREI: censo-RAIZ-DA-DISPUTA-17-SEM-PORTA e censo-RAZAO-DA-SOBRA | espera Codex
 
@@ -11359,6 +11360,10 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**03/12 02:26:31 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:688acbd9dc (270 car., na trilha privada)
+
+**03/12 02:24:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1bedaaa4a5 (100 car., na trilha privada)
+
 **03/12 02:11:56 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:72571a7bc4 (268 car., na trilha privada)
 
 **03/12 02:02:03 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:587cd9876d (1739 car., na trilha privada)
@@ -17714,3 +17719,15 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 02:17 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO ensaio_0303/diverge/r.rc (02:15) -- RESUMO Codex: diverge=1 e a DATA DO DUMP (dumps de 02/12 restaurados em 03/12; colunas/migracoes/erros/incompletude = 0); nao e regressao do 798966abd, e pre-condicao do ensaio. Rito: `--refazer --dump-agora` -> `--bloco` -> `--conferir` rc 0. Relancado em ensaio_0303b (pid 1507130), na fila da trava da sombra atras do diff_frota2 do RAMO2; merge+deploy da OS6 so com conferir:0.
 - 02:18 colhido ABONO-X-SAIDA-ANTECIPADA rodada11/r.rc (02:17) -- rc=0: predicado de credito_parcial.py:104 trocado pelo juiz _data_do_turno (credito_parcial.py:106), grade escala/utils.py:1237 le o mesmo; motor intocado; casos C1-C5 (TXT 8069 = 400 centesimos); except +0. Reversao estava em app/docs da wt -> movida para logs/ABONO-X-SAIDA-ANTECIPADA/rodada11/reversao.md. Proximo: RED-CERTO + mutante dia=data, ruff, commit, inteira11, DIFF de frota, opus final.
 - 02:23 colhido INVENTARIO RETOMA-0303/r.rc (02:22) -- rc=0: RESUMO 58 itens | 46 vivos no main | 3 ja curados | 9 mudaram (logs/INVENTARIO/RETOMA-0303/r.md); vaga 4 livre -> proxima do bloco OBRAS.
+- 02:23 vaga 4 livre; triagem_vagas: PRONTAS nenhuma. Travada por: E4B OS6 | DIA PAR (B3) | DESLIGADO B3+lei | ORFAS item 3 na RAIZ (B3) | MOTOR PAR | RESOLVER E4C-F5 (OS6) | EXPIRACAO/SAIDA-NOTURNA DIA | FERIADO-L097-HERANCA-D1 RAMO2-HERANCA | [nome]-NA-IMPRESSAO FIO-DUP (pre-requisito, O168 no ar desde 13/11)
+- 02:23 PUXA [nome]-NA-IMPRESSAO -> FIO-DUP: pre-requisito (cartorio.py), O168 no ar; PUXADA FIO-DUP -> vaga 4; DESPACHO FIO-DUP: dossie -> Codex leitura (DOSSIE/r.rc)
+- 02:24 aval REGISTRA-FOLHA11-E-RESOLVER-0303-0230: BACKLOG item FOLHA11-PELA-PRATICA registrado (sem construir); celula RESOLVER-PASSA-NA-FRENTE completada (F2 'trabalho em folga/feriado' + lista F1 do aval + estado do mapa: pronto 30/11 13:38, HEAD 43d0f921c)
+
+- 02:26 colhido APLICACAO-CONVENCAO-SEM-VIGENCIA DOSSIE/r.rc (02:23) -- rc=0: RESUMO 1 pergunta de lei | 0 arquivos | pronta para construtor nao; lei no topo; vaga 3 -> proxima do bloco OBRAS (travada por: lei).
+- 02:26 colhido ABONO-X-SAIDA-ANTECIPADA red11/r.rc (02:23) -- rc=0: placar RED_base FAILED 5 (C1-C4 + CATRACA do registro), GREEN_v11 OK 0 caidos, MUT_dia_data FAILED 3 (morde C1/C2/C3); RED-CERTO. Proximo: ruff, commit v11 na wt, inteira12, DIFF de frota, opus final.
+- 02:26 FIO-DUP DOSSIE em voo (w.log slot=1 hash=25e4a4475, r.md.lock).- 02:27 LANCA ABONO-X-SAIDA-ANTECIPADA inteira12 (pista job=1203022709_eb674510, sha eb6745102, logs/ABONO-X-SAIDA-ANTECIPADA/inteira12/suite.log, pre-opus)
+- 02:27 vaga 3 livre (APLICACAO travada por lei); topo esgotado -> bloco OBRAS em ordem (ORDEM-VIVA-E-SO-O-TOPO); DESPACHO PARALELO-24H triagem_backlog: primeiras 25 abertas com 'travada por' -> Codex leitura (logs/PARALELO-24H/triagem_backlog/r.rc)
+- 02:29 colhido DASHBOARD-V2-ROTULO-A-MAO inteira2/r.rc (02:27) -- rc=0: Ran 18648, OK (skipped=42, expected failures=46), job 1203021452_7a45d4cd sha 7a45d4cd2; proximo: opus final (verificador) sobre 2b16a0786..7a45d4cd2 na wt-013001 -> logs/DASHBOARD-V2-ROTULO-A-MAO/opus_final/
+- 02:30 LANCA DASHBOARD-V2-ROTULO-A-MAO opus_final (verificador, so leitura) -> logs/DASHBOARD-V2-ROTULO-A-MAO/opus_final/laudo.md
+- 02:29 colhido DASHBOARD-V2-ROTULO-A-MAO opus_final -- APROVA (laudo em logs/DASHBOARD-V2-ROTULO-A-MAO/opus_final/laudo.md); achado pre-existente fora do cartao: painel_colaborador.html:39 soma chamados|length + questionarios_pendentes (derivacao propria, LEI-AKITA 2) -- vira item no BACKLOG; proximo: pouso (merge --no-ff + bin/deploy.sh)
+- 02:30 colhido RAMO2-HERANCA-VAO diff_frota2/r.rc (02:29) -- rc main:0 obra:0 compara:0, 411 linhas em comparacao.txt (comp10 ja mostra 1 colab movido); DESPACHO RAMO2-HERANCA-VAO leitura_diff2: leitura do DIFF por competencia -> Codex (logs/RAMO2-HERANCA-VAO/leitura_diff2)
