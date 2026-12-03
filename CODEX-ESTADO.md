@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 18:13** · publicado em **03/12/2026 18:15** (UTC-3)
+> Ultima resposta processada: **03/12/2026 18:26** · publicado em **03/12/2026 18:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 18:26 · sessao feb5e1190289 · ROTA-PISTA-PRIMEIRO · construtor · origem=Code
+
+Implementei a rota c6. Vermelho comprovado sai com `rc 1` sem repetir. Só o smoke Chromium da pista3 refaz uma vez na pista 2. Pedido sem id e infra de pouso após recibo final tentam a outra pista elegível antes da VM. A coleta fica no host do aceite, e a saída do certificador passa inteira. [bin/suite.sh](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/suite.sh:635) · [classificação do resultado](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/suite.sh:790) [nao verificado]
+
+Os três selos pedidos saíram com **rc 0** na cópia: `test_suite_sh.sh`, `test_suite_pista_c16.sh` e `test_suite_pouso_na_pista.sh`. [Execuções](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/r.md:92)
+
+O `r.md` traz a LEI-AKITA, as saídas exatas e os mutantes. Eles preservam o rc remoto, repetem vermelho real, desativam a repetição do Chromium, pulam a outra pista em infra, mandam o pedido sem id direto à VM, cortam a saída do juiz ou removem o host do aceite. O aceite com host e a repetição do Chromium já passavam isoladamente em `711894cda`. As linhas do c5 são [nao verificado]. [Casos para o opus](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/r.md:7) · [RED dos selos](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/r.md:85)
+
+O selo fechado fica para o opus. `cheia/sem_prova` e `cheia/esgota_log` ainda esperam `rc 71`. Com os dublês, ambos concluíram na pista3 com `rc 0`. A execução integral do selo fechado é [nao verificado]. [Selo fechado](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/r.md:100)
+
+## 03/12 18:25 · sessao c568118092c7 · RAMO2-HERANCA-VAO · construtor · origem=Code
+
+O fechamento agora conta as anomalias pelo dia atribuído pelo pareador, dentro dos dias cobertos por cada fatia. Com corte 21, uma anomalia julgada em 20/11 pertence à competência 11. O corte da empresa e o dia julgado no caso de produção estão [não verificado]. [fechamento.py:405](/home/ronald/wt-codex-ramo2-heranca-vao-181357/app/ponto/services/fechamento.py:405) · [teste sintético](/home/ronald/wt-codex-ramo2-heranca-vao-181357/app/ponto/tests/test_ramo2_heranca_vao.py:796) [nao verificado]
+
+O teste passou com a cura e falhou por asserção nas duas bases. Os três mutantes também falharam em memória com substitutos do Django. [RED-CERTO](/home/ronald/wt-codex-ramo2-heranca-vao-181357/app/r.md:42) [nao verificado]
+
+- Remover o filtro da fatia fez a competência 12 contar anomalias da borda. [fechamento.py:410](/home/ronald/wt-codex-ramo2-heranca-vao-181357/app/ponto/services/fechamento.py:410)
+- Trocar o filtro da fatia pela janela inteira duplicou uma anomalia entre duas fatias. [fechamento.py:410](/home/ronald/wt-codex-ramo2-heranca-vao-181357/app/ponto/services/fechamento.py:410)
+- Trocar `t.data_turno` pela data civil da saída deslocou a anomalia noturna da competência 11 para a 12. [adaptador_motor.py:48](/home/ronald/wt-codex-ramo2-heranca-vao-181357/app/ponto/adaptador_motor.py:48)
+
+A cura está na árvore de trabalho sobre `6e8c40463`. A proibição inicial de `git commit` prevaleceu. O `r.md` reúne a mensagem com `LEI-AKITA`, o dono de crédito parcial, o comando de leitura da 09 e a matriz RED. Hashes da 09, execução na pista e certificação pelo Code e pelo opus seguem [não verificado]. [r.md](/home/ronald/wt-codex-ramo2-heranca-vao-181357/app/r.md:1)
+
+## 03/12 18:24 · sessao 3091fc0d11fa · RAZAO-DA-SOBRA · construtor · origem=Code
+
+Reapliquei o delta nos quatro arquivos da cópia. O calendário preserva a projeção temporal de C6 da main, vincula as sobras por ocorrência e consulta `dia_aberto_descontada_a_sobra`. [calendario.py:519](/home/ronald/wt-codex-razao-da-sobra-181451/app/colaboradores/services/calendario.py:519)
+
+O censo AST confirmou 137 asserções no módulo do dublê e sete deslocamentos B1. A leitura estática encontrou `classificar_orfas` apenas na lápide e no teste de remoção. [r.md:8](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:8) [nao verificado]
+
+A entrega ficou no diff local, sem commit, conforme a regra inicial. O relatório inclui a linha `LEI-AKITA` e os mutantes por teste, com arquivo, linha e troca. A execução da suíte e dos mutantes fica com a sessão. Certificação e efeito em produção [nao verificado]. [r.md:14](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:14) [nao verificado]
 
 ## 03/12 18:13 · sessao 292e52d5eaf8 · RAZAO-DA-SOBRA · leitura · origem=Code
 
@@ -817,34 +847,4 @@ A simulação em memória passou 12 de 12 checagens. Ao remover `exitCode = 2` a
 
 As cinco rodadas da suite seguem **[nao verificado]**. O recorte usa SSH ou Docker, ambos vetados no brief, e a tentativa local parou por falta de `node`. O commit ficou pendente pelo veto a `git commit`. O relatório inclui as causas por teste, os mutantes e a linha `LEI-AKITA`. [r.md](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/r.md:15) [nao verificado]
 
-## 03/12 17:18 · sessao c5d28dfcce71 · RESOLVER-PASSA-NA-FRENTE · construtor · origem=Code
-
-**O assert novo é legítimo.** O diff `8a6e82432..9e540b73a` acrescentou `self.assertIn('carga', parametros)`. Ele verifica que o dublê de backfill declara `carga`, assim como o resolvedor real. A chamada seguinte passa `carga=object()` e confere que o dublê preserva a resposta. O mutante `duble_e4_sem_carga` retirou `carga=None` da assinatura em memória e falhou nessa asserção, com 1 falha e 0 erros. [Assert e chamada](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/chamados/tests/test_e3_degrau_dono_e_porta.py:710) · [Dublê](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/chamados/tests/test_e4_backfill.py:36) · [Assinatura real](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/colaboradores/services/calendario.py:158) · [Mutante](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/chamados/tests/e3_degrau_mutantes.py:183)
-
-**O selo exige igualdade exata** entre a contagem AST de `assert` e chamadas `self.assert*` de cada módulo migrado e a referência em `ASSERTS_MAIN`. O `136` vinha de 134 no main `eb1e49c1e`, mais um assert da F8 c2 e um da F8 c4. O mesmo arquivo também sela os campos e sua ordem, a assinatura de `composta` e os valores dos atos do dublê. [Referência e contador](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/chamados/tests/test_e4c_f5_duble_conforme.py:14) · [Contrato](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/chamados/tests/test_e4c_f5_duble_conforme.py:41)
-
-**Diff.** Só alterei a entrada do módulo em `ASSERTS_MAIN`, seguindo o precedente do selo de registrar a origem do acréscimo junto à contagem. A comparação continua exata. [Declaração](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/chamados/tests/test_e4c_f5_duble_conforme.py:19) · [Comparação](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/chamados/tests/test_e4c_f5_duble_conforme.py:50)
-
-```diff
--    'test_e3_degrau_dono_e_porta': 136,
-+    # RESOLVER-PASSA-NA-FRENTE c8: +1 self.assertIn para 'carga' na assinatura do dublê de backfill.
-+    'test_e3_degrau_dono_e_porta': 137,
-```
-
-**Veredito local.** A execução direta travou no ambiente: o selo não importou `django.test`, e o módulo de degrau teve 74 testes passando e 1 erro por falta de `django.utils`. Com `unittest.TestCase` e as definições relevantes extraídas dos fontes por AST, o selo passou **6/6** e o módulo passou **75/75**. Nesse recorte, o selo deu `137 != 136` antes da cura e `136 != 137` ao remover só o assert novo em memória. A execução com Django completo fica [nao verificado]. [Import do selo](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/chamados/tests/test_e4c_f5_duble_conforme.py:8) · [Import de `timezone`](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/chamados/juizes.py:8) · [Teste de contagem](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/chamados/tests/test_e4c_f5_duble_conforme.py:78) [nao verificado]
-
-**Commit.** O HEAD permanece em `9e540b73a19ae36cd2bb3b8bca70c7694a36eee6`. Não há SHA novo: a regra do construtor proíbe `git commit` e os metadados Git ficam fora da área gravável. [Regra do construtor](/home/ronald/wt-codex-resolver-passa-na-frente-130357/bin/codex_pergunta.sh:809)
-
-```text
-LEI-AKITA: origem=app/chamados/tests/test_e4c_f5_duble_conforme.py::ASSERTS_MAIN, testemunha=_contar_asserts sobre a fonte do módulo, RED=test_contagem_dos_asserts_igual_ao_main (137 != 136), quem-mais-le=test_contagem_dos_asserts_igual_ao_main, juizes novos=0, padrao=n/a (instrumento)
-```
-
-## 03/12 17:18 · sessao 178931508a35 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-## 03/12 17:08 · sessao 75d797661263 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-_10015 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10018 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
