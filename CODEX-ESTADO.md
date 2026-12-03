@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/12/2026 21:51** · publicado em **02/12/2026 21:51** (UTC-3)
+> Ultima resposta processada: **02/12/2026 21:57** · publicado em **02/12/2026 21:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/12 21:57 · sessao 798807cc088a · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · verificador · origem=Code
+
+## P1. Onde o desenho falha contra o código atual
+
+1. **BLOQUEIA — Despertar e retomada.** O v3 exige que a primeira decisão pendente acorde a sessão, inclusive se for publicada durante o armamento. Hoje a espera tira uma foto inicial, faz `find` de qualquer `*.rc` por `ctime` a cada 5 s por até 300 s e termina com o status do juiz inicial, inclusive após timeout. Os settings da cópia registram um Stop síncrono e `SessionStart` só para `compact` e `clear`. Faltam a borda por ID de decisão, a confirmação de consumo e o caminho de recuperação após timeout ou fechamento. A entrega pelo `asyncRewake` na instalação é [nao verificado]. `bin/disjuntor.py:2144–2151` · `.claude/settings.json:3–13,34–73` · `app/docs/RELATO.md:66`
+
+2. **BLOQUEIA — Identidade da execução e recuperação.** O v3 supõe que pode retomar pela chave obra + volta + etapa + execução. `rc_sem_colher.py` escolhe o `.rc` mais novo por obra e usa caminho e `HH:MM` para conferir a marca no RELATO. O wrapper emite `.rc` próprio só para o construtor, quando chegou ao caminho elegível do trap, e `.id` no sucesso com SHA **da resposta**. O `.rc` sai antes do fechamento do pipe do titular e do `CODEX_RESULTADO`. Nenhum desses sinais sozinho comprova a execução, a árvore candidata e a soltura da vaga que o v3 precisa reconciliar antes de relançar. `bin/rc_sem_colher.py:135–181,424–467` · `bin/codex_pergunta.sh:715–744,1070–1085`
+
+3. **BLOQUEIA — Árvore provada e selos de host.** O v3 exige recorte, laudo e inteira da mesma candidata. `--volta` calcula labels pelo diff de `app/` até o `HEAD`, enquanto a pista pode testar uma foto do `app/` sujo sobre esse `HEAD`, deixando de fora alterações não commitadas em `bin/` e `.claude/`. O verificador do wrapper lê o commit passado por hash. Além disso, chamar `suite.sh` diretamente pula o ruff e o selo do disjuntor que a porta da volta intermediária chama à parte. Uma suite verde pode, portanto, deixar de provar o delta protegido da própria ACORDA. A inteira da candidata também precisa permanecer distinta da certificação da árvore de pouso e do `APROVA-DIFF` guardado. `bin/vizinhos_da_volta.py:25–30,126–132` · `bin/suite.sh:195–216,418–439,453–498` · `bin/codex_pergunta.sh:768–785` · `bin/volta_intermediaria.sh:19–34` · `bin/pista_certifica.sh:2–17` · `bin/disjuntor.py:1310–1321,1449–1455`
+
+4. **BLOQUEIA — Porta da chamada direta.** O v3 supõe que chamar o wrapper por dentro do script conserva as mesmas guardas. O censo do construtor de fato roda dentro do wrapper. Já a varredura B3 da chamada de verificador e a guarda `ANEXO-ENXUTO` rodam no `PreToolUse`, que examina o texto do Bash apresentado pela sessão. Uma chamada interna ao wrapper precisa ter um caminho explícito para essas guardas. `bin/codex_pergunta.sh:579–584` · `bin/disjuntor.py:1744–1760,2434–2447,2457–2469`
+
+5. **BLOQUEIA — RED mecânico, triagem e aprovação.** O desenho deixa um laudo intermediário disparar cura ou escalada automática. A triagem atual confere papel, sidecar e SHA da resposta e recebe `procedente` ou `descartado` do chamador. Ela não valida o achado nem conhece sua classe. O aval delega o RED mecânico e preserva o Opus verificador. Usar afirmações intermediárias do Codex para decidir uma cura exige resolver também a conferência do Code prevista em CODEX 4 e 5(b). `bin/disjuntor.py:879–923,2975–2978` · `.claude/skills/codex-e-agentes/SKILL.md:21–23` · `.claude/skills/cura-e-selos/SKILL.md:35–46` · `app/docs/PROMPTS.md:3364`
+
+6. **BLOQUEIA — Três contagens com efeitos diferentes.** O v3 conta duas reprovações procedentes da mesma classe e três voltas automáticas totais. O B3 arma na primeira reprovação final ou na terceira chamada Codex verificador triada como procedente, quaisquer que sejam as classes. Ele trava o merge de MÃO ÚNICA, com aviso em MÃO DUPLA. Já CODEX 5(d) escala **depois de mais de três** voltas quando o PRINCÍPIO exige Opus. A transição do v3 precisa publicar a decisão da sessão no teto sem apagar o B3, sem liberar merge por conta própria e sem tornar 5(d) inalcançável numa continuação autorizada. `bin/disjuntor.py:134–137,879–884,1000–1049,1299–1332` · `.claude/skills/cura-e-selos/SKILL.md:42–48` · `app/docs/CORTES.md:628`
+
+7. **BLOQUEIA — Vaga livre de outro produtor.** O término de um filho próprio não cobre a vaga que outro produtor soltou. No construtor Codex, `fechou` é gravado ainda com a lease presa. O titular solta no EOF, e a admissão reconfere os flocks. O v3 ainda precisa ligar essa soltura à prova de obra apta e à publicação única, inclusive enquanto a sessão estiver fechada. Um evento geral de vaga efetivamente livre e a sobrevivência do produtor à sessão fechada são [nao verificado]. `bin/codex_pergunta.sh:495–532,598–625` · `bin/codex_admissao.py:166–176,260–279,301–307` · `.claude/skills/fila-e-dossie/SKILL.md:15–20`
+
+8. **BLOQUEIA — Pausa do piloto.** `pausar.sh` grava dono, motivo e saída. A integração especial existente é a pausa de **todos os construtores Codex do repositório**, que o wrapper reconfere antes do `GO`. Ela não é a porta de admissão do piloto nem cobre RED, verificação e suite. O contrato do v3 precisa definir onde a pausa impede novas admissões e lançamentos e como preserva ou encerra o que já está em voo. `bin/pausar.sh:17–30,55–74` · `bin/codex_pergunta.sh:534–552,938–968`
+
+- **MENOR — Ajustes no mapa do código.** O Stop usa `text=True` sem `errors='replace'` e converte erro de leitura em “checador não rodou”. A prova de `ESPERANDO` já é compartilhada com a consulta, com `memoriza=False`. Para o selo do Stop, `rc 0` e stdout vazio também cabem na falha aberta. Na suite, `ROTA VM` pode ocorrer antes do aceite ou após recusa sem execução. O v3 já manda conservar a candidata pendente nesse caso. Timer e service da c12 em produção [nao verificado]. `bin/hook_stop_fila1.py:143–153,896–906,1676–1710,1817–1820` · `bin/rc_sem_colher.py:322–336` · `bin/suite.sh:446–478,501–507`
+
+## P2. Respostas do Ronald contra as regras vigentes
+
+| Resposta | Confronto e efeito do aval |
+|---|---|
+| **1** | **Contraria com corte literal para o mesmo pouso.** RAIAS 3 manda acordar no primeiro `.rc` ou em cinco minutos, colher e despachar. A ficha exige despertar por ociosidade, prevê `OBRA PARADA` e veda instrumento novo. A resposta troca o gatilho por decisão e passa OCIOSA/PARADA a diagnóstico. O corte ainda precisa aparecer nos sítios vigentes e no selo que compara o texto com `ESPERA_UNICA`. `CLAUDE.md:198–212` · `app/docs/BACKLOG.md:2299` · `bin/tests/test_agente_no_modelo.sh:313–326` |
+| **2** | **Corte literal de CODEX 1.** A skill ainda atribui à sessão conferir o motivo do RED e o mutante. A resposta delega o aceite mecânico e conserva o Opus verificador e o final. **Contraria sem corte explícito de CODEX 4 e 5(b)** se a restrição da conferência à candidata pronta, MÃO ÚNICA e lei for usada para deixar o script decidir, por laudo intermediário, uma cura ou escalada. Essas linhas ainda exigem conferir a evidência antes de usá-la na decisão. `.claude/skills/codex-e-agentes/SKILL.md:21–33` · `.claude/skills/cura-e-selos/SKILL.md:35–48` |
+| **3** | **Compatível.** A lista fechada continua com o Opus, incluindo o wrapper, o disjuntor, o Stop e os selos que os nomeiam. `CLAUDE.md:223–229` · `.claude/skills/codex-e-agentes/SKILL.md:24–28` · `bin/codex_pergunta.sh:278–288` |
+| **4** | **Corte literal para as duas novas bordas do piloto.** A segunda procedente da mesma classe vai ao Ronald, e três voltas sem repetição vão à sessão. A resposta preserva expressamente CODEX 5(d). O aval de 24/11 no CORTES confirma a segunda reprovação da mesma classe **para o NOTURNO**. A formulação geral atribuída a 24/11 está no anexo e sua fonte independente é [nao verificado]. Interpretar as duas bordas como substituição do B3, de 5(d) ou da passagem ao construtor Opus com postmortem após a segunda reprovação final da L-126, quando aplicável, contraria essas regras **sem corte**. `app/docs/CORTES.md:628–629,644` · `app/docs/LEIS.md:147` · `.claude/skills/paradas-e-avais/SKILL.md:19–24` · `.claude/skills/cura-e-selos/SKILL.md:44–53` |
+| **5** | **Compatível quanto à autoria da admissão.** A sessão continua admitindo e registrando a `PUXADA`. A resposta autoriza literalmente guardar a decisão para a retomada com a sessão fechada. Se publicar a decisão passar a valer como puxada, ou autorizar adiá-la com a sessão disponível, contraria **sem corte** a obrigação de puxar a obra apta `NA HORA`. A resposta mantém VAGA-NUNCA-OCIOSA. `.claude/skills/fila-e-dossie/SKILL.md:15–20` · `app/docs/PROMPTS.md:3364` |
+
+## P3. As cinco linhas no RELATO
+
+**BLOQUEIA — O contrato solicitado está ausente da cópia.** A busca pelo prefixo exato retornou zero linhas. O RELATO registra o aval, remete as cinco linhas ao rascunho e ainda traz a pergunta de lei. Isso não cumpre o registro de cinco linhas no próprio RELATO exigido antes da construção. `app/docs/RELATO.md:7,131–132,187` · `app/docs/PISTA.md:174–180` · `.claude/skills/fila-e-dossie/SKILL.md:27`
+
+As cinco linhas **do anexo** também precisam de ajuste antes de valerem como transcrição do aval. “Quem chama” preserva a admissão pela sessão e a lista fechada. “Quem espera” descreve o mecanismo, mas não fixa onde ficam a conferência e os dois papéis do Opus. “Falha e limite” omite os destinatários distintos no segundo achado da classe e no teto. “Medida” propõe critérios do piloto. “Quem desliga” propõe pausa e reversão. Esses dois últimos itens pertencem ao contrato de instrumento, mas seus detalhes não são respostas 1–5. `app/docs/RELATO.md:132,187` · `app/docs/PROMPTS.md:3364` · `app/docs/PISTA.md:174–179` · `.claude/skills/codex-e-agentes/SKILL.md:21–33`
+
+A condição de início continua aberta no registro. O RELATO anota o pouso da ENXUTO e a reprovação da árvore de merge da B3-SOLTA, com cura e novo Opus final pendentes. Pouso posterior da B3-SOLTA e identidade Git exata da cópia [nao verificado]. `app/docs/RELATO.md:3,7–8` · `app/docs/PROMPTS.md:3364`
+
+BLOQUEIA 9
 
 ## 02/12 21:51 · sessao 4be4d373e9ea · TURNO-ABERTO-CLASSE · verificador · origem=Code
 
@@ -2627,320 +2669,4 @@ Em memória, o pareador fechou a entrada declarada nas duas fixtures e o C6 mant
 
 **FILA** — Code colhe o RED na base e repete após o pouso da OS6. Depois da cura, Code colhe a suíte e os mutantes, com verificação final pelo opus. [docs/PROMPTS.md:3349](/home/ronald/wt-codex-turno-aberto-classe-195040/app/docs/PROMPTS.md:3349) · [docs/LEIS.md:147](/home/ronald/wt-codex-turno-aberto-classe-195040/app/docs/LEIS.md:147) [nao verificado]
 
-## 02/12 19:58 · sessao 080e53f94cbd · INVENTARIO-PELA-REGRA · leitura · origem=Code
-
-**A porta, o ato e o efeito têm provas distintas.** `porta_da_tarefa` diz o que está disponível naquele dia. A sequência de `DecisaoPergunta` diz o que foi decidido. A lâmpada do próprio marco e a lavra vigente dizem o que o espelho reconheceu. A v3 cruza essas três leituras pelo mesmo colaborador, turno, célula e pergunta. `app/chamados/services/tarefa_do_dia.py:145`, `:863`; `app/chamados/models.py:4587`; `app/chamados/juizes.py:982`.
-
-Os números abaixo são os da v2 fornecida. A execução da v3 e os totais recalculados estão **[nao verificado]**.
-
-| EMP | A | B | C | D | E | ? | TOTAL | B+C+D |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 0 | 3 | 0 | 0 | 118 | 713 | 834 | 3 |
-| 3 | 0 | 1 | 0 | 0 | 38 | 115 | 154 | 1 |
-| 4 | 0 | 0 | 0 | 0 | 2 | 4 | 6 | 0 |
-
-### 1. A e precedência com B
-
-- **Porta do dia.** `tarefa_do_dia` ou `carga.tarefa` calcula a tarefa. `porta_da_tarefa` publica rota, fio, ação e fila. `_portas_da_tarefa` valida o alcance das ações administrativas e pode publicar `resolver_dia` a partir da oferta do calendário. `fio="admin"` também pode vir de um verbo residual, como `decidir`. `app/chamados/services/tarefa_do_dia.py:706`, `:756`, `:805`, `:835`, `:849`, `:863`, `:884`.
-- **Porta da pergunta e da ausência.** A ação do fio chega a `acao_validar_pergunta` → `validar_pergunta` → `_carimbar_validacao`. `Resolver dia` chega a `veredito_celula_view` → `veredito_celula`, que pode gravar batidas ou criar ausência aprovada e lavrar via `admin`. A aprovação de ausência existente passa por `aprovar_ausencia`. O efeito da cobertura pode aparecer como `acesa=True` com `dispensada` na ata. `app/chamados/services/acoes_disputa.py:13`; `app/chamados/services/validacao.py:164`, `:711`, `:802`; `app/ponto/views.py:2774`, `:3521`, `:3548`; `app/ponto/services/veredito_celula.py:328`, `:337`, `:357`; `app/ponto/services/cartorio.py:800`.
-- **A por validação.** A v3 exige validação vigente com linha de ato administrativo, materialização no horizonte posterior ao ato, julgamento da célula no mesmo horizonte, `fato_do_marco_no_espelho(p) is True` e `_pela_decisao == ("encerrada_pelo_juiz", [])`. Para ausência absorvida, exige `absorvida_aprovada`, aprovação da ausência que cobre o dia e dispensa lavrada. A v3 só usa essa prova para A quando a retenção é de marcos, todos os marcos físicos estão acesos e a tarefa terminou a leitura. Isso mede reconhecimento no espelho. O desfecho da retenção inteira exige a leitura do retentor. `app/chamados/models.py:4587`; `app/chamados/services/tarefa_do_dia.py:180`, `:191`, `:297`, `:485`; `app/chamados/juizes.py:982`; `app/ponto/services/cartorio.py:819`; `app/folha/export.py:1409`.
-- **B vem antes de A.** No marco apagado e vencido da mesma célula, `validada_sem_efeito` atesta lavra vigente `nao`. `efeito_sem_lampada` atesta lavra `sim` e batida de origem quando o marco ainda está apagado. Para B, a v3 exige também a linha de validação vigente da pergunta. `aguarda_validacao` atesta ação ainda exigível. A função `_pela_decisao` isolada pode devolver `efeito_sem_lampada` para uma pergunta cujo marco já está aceso, pois ela recebe a batida de origem e a lavra, enquanto `_tarefa_pura` lê a lâmpada antes de chegar a essa função. A sonda cruza os dois resultados. `app/chamados/services/tarefa_do_dia.py:145`, `:172`, `:180`, `:303`, `:347`, `:485`; `app/chamados/models.py:4587`.
-
-### 2. C, ausência conhecida
-
-A resposta positiva é a composição que a própria Folha usa. `porta_da_tarefa(tarefa) is None` significa ausência conhecida de porta. Com `nao_sei=True`, a função devolve um envelope, inclusive quando `rota=None`. Para a outra perna, `_destinos_publicados` executa o projetor da causa. A v3 aceita a lista vazia quando a projeção foi feita com os insumos exigidos. Por exemplo, `_alvos_indefinida` também pode devolver vazio porque faltou a célula correspondente. A v3 conserva esse caso como `?`. `app/chamados/services/tarefa_do_dia.py:863`; `app/folha/fora_da_folha.py:233`; `app/folha/portas_retencao.py:17`, `:25`, `:37`, `:122`.
-
-### 3. Os 243 de cadastro + app
-
-`chamado_que_lista` liga a pergunta ao destino ou ao chamado da disputa. `_alvos_indefinida` liga a **causa da retenção** à ausência, vínculo, agenda ou Plano de Folgas. A ligação entre esses dois caminhos pode ser provada quando a cobrança por marco do mesmo dia contraria a regra do emissor, por exemplo `parcial_so_lista` para `PARCIAL_SEM_PERIODO`, ou `_veto_da_regua` com `VETO_DEGENERADA` e vínculo ausente. A v3 exige pergunta pendente no app, marco da mesma célula e chamado de furo com dia forte coincidente para atribuir D por essas regras. `app/chamados/services/fio.py:97`; `app/folha/portas_retencao.py:37`; `app/ponto/services/cartorio.py:416`; `app/chamados/models.py:1192`; `app/ponto/services/furos_vetados.py:18`.
-
-Em `col1000/08-11`, os quatro marcos têm resposta de horário efetivamente pendente no app, e a retenção por cadastro aponta para Plano de Folgas. Isso prova a pendência das perguntas. A prova de que responder a elas resolve o protesto do dia está **[nao verificado]**. Em `col1052/19-11`, há ainda um marco esperando validação administrativa, embora o fio agregado publique `porta_app`. A v3 conserva a prova por pergunta e deixa o dia em `?` quando falta o nexo com o cadastro. O total dos 243 que mudaria de balde está **[nao verificado]**. `amostra_interrogacao.txt:1`, `:46`; `app/chamados/services/tarefa_do_dia.py:665`, `:802`, `:820`; `app/folha/portas_retencao.py:37`.
-
-### 4. Os 24 com `tarefa_publica_nao_sei`
-
-| Evidência da tarefa | Tratamento na v3 |
-|---|---|
-| `passivo_sem_linha` | `?` com `falta_linha_do_ato_passivo`. A projeção antiga pode ter data de validação sem a linha que sustenta a decisão. `app/chamados/services/tarefa_do_dia.py:157`; `amostra_interrogacao.txt:8`, `:9`. |
-| `veredito_sem_lavra_vigente` | `?` com `falta_lavra_vigente_da_pergunta`. Em `col192/15-11`, a batida de origem e a lâmpada apagada aparecem junto desse retorno. `app/chamados/services/tarefa_do_dia.py:180`; `amostra_interrogacao.txt:54`. |
-| `absorcao_pendente` com `aguardando_decisao` | E quando o conjunto dos marcos que explicam a retenção tem pendência comprovada. O estado identifica o DP. `app/chamados/services/tarefa_do_dia.py:191`, `:351`; `app/ponto/models.py:704`. |
-| Célula, ata, lâmpada, teto ou identidade ausentes | `?` com a perna específica publicada pela tarefa. `app/chamados/services/tarefa_do_dia.py:244`, `:254`, `:313`, `:337`. |
-| Incerteza da tarefa sem razão por marco | `?` com `falta_resposta_da_autoridade_da_porta`. A oferta plural do Resolver pode devolver `None`. `app/chamados/services/tarefa_do_dia.py:768`, `:786`; `app/colaboradores/services/calendario.py:125`. |
-
-A repartição dessas razões nos 24 está **[nao verificado]**.
-
-### PERGUNTAS
-
-1. **Porta administrativa esperando o primeiro ato.** `aguarda_validacao` e oferta de `resolver_dia` podem coexistir com a retenção sem ato aplicável. Em `col1007/20-11` a validação está disponível e as quatro perguntas ainda aguardam o ato. O aval quer contar essa validação pendente em E como trabalho do DP, inclusive quando a tarefa só identifica `admin`? A v3 conta em E a decisão de ausência com estado explícito do DP. `amostra_interrogacao.txt:7`; `app/chamados/services/tarefa_do_dia.py:172`, `:835`; `app/ponto/models.py:704`.
-2. **A medido pela saída da retenção.** Se A exigir saída do retentor, qual é a lista anterior de dias retidos para cruzar com o resultado posterior? A lavra `admin` grava `trabalhou`, `faltou` ou `justificado`, que ficam fora dos vereditos acusadores usados para montar o universo atual. `app/ponto/services/veredito_celula.py:357`; `app/escala/models.py:1772`, `:1780`; `app/folha/export.py:1409`.
-3. **Pendência real junto de outra causa.** Qual prova autoriza fechar o dia inteiro em E quando a resposta está pendente no app, mas o retentor ainda acusa cadastro, batida órfã ou dívida de adesão? A v3 preserva `?` nesses casos enquanto a pendência observada só explica os marcos. `app/folha/portas_retencao.py:37`; `app/ponto/supra_juiz.py:517`; `app/ponto/services/cartorio.py:1314`; `amostra_interrogacao.txt:1`, `:3`.
-4. **Férias com batida.** Qual efeito encerra o item civil para a métrica quando o anexo só tem o cruzamento férias × batida e os destinos para conferir? A v3 mantém o dia civil com o motivo próprio. `app/folha/export.py:478`, `:990`; `app/folha/portas_retencao.py:80`.
-
-### Sonda v3 inteira
-
-A ordem adotada é **D → B → A → E → C**. Cada `?` recebe uma perna principal para a soma de `NAO_SEI` conferir com `PERGUNTAS`. A v3 usa o calendário completo. Na v2, `NAO_PERGUNTADO` pulava uma dependência cuja falha pode tornar a oferta desconhecida. Para as obras, a sonda atribui cobertura quando mede a assinatura da obra e imprime `RESIDUO` quando a cobertura permanece **[nao verificado]**. Os registros da OS6, TURNO-ABERTO-CLASSE, HERANÇA e E4C definem recortes próprios. `app/colaboradores/services/calendario.py:600`, `:629`, `:814`; `app/docs/BACKLOG.md:2077`, `:2095`, `:2096`, `:2122`, `:2241`, `:2435`.
-
-```python
-import sys
-
-BYTECODE_ANTES = sys.dont_write_bytecode
-sys.dont_write_bytecode = True
-
-import json
-import logging
-import re
-from collections import Counter, defaultdict
-from contextlib import ExitStack
-from datetime import date, datetime
-from unittest.mock import patch
-
-EMPRESAS = (2, 3, 4)
-JANELA = (date(2026, 10, 21), date(2026, 11, 20))
-AGORA = datetime.fromisoformat("2026-12-02T19:30:00-03:00")
-NV = "[nao verificado]"
-
-T = "app/chamados/services/tarefa_do_dia.py"
-J = "app/chamados/juizes.py"
-P = "app/folha/portas_retencao.py"
-X = "app/folha/export.py"
-R = "app/colaboradores/services/calendario.py"
-L = "app/ponto/services/cartorio.py"
-V = "app/chamados/models.py"
-S = "app/ponto/services/lastro.py"
-F = "app/chamados/services/disputa_emissao.py"
-O = "app/docs/BACKLOG.md"
-
-CADASTRO = {
-    "PREVISTO_COM_DIA_INDEFINIDO",
-    "FASE_NAO_DECLARADA_COM_PREVISTO",
-    "PARCIAL_SEM_PERIODO",
-}
-FURO_DE_MARCO = {"FURO_PARCIAL", "FURO_SEM_COBRANCA", "FURO_COM_COBRANCA_MORTA"}
-B = {"validada_sem_efeito": f"{T}:185", "efeito_sem_lampada": f"{T}:187"}
-DOC = {
-    "ausencia_aguarda_documento": f"{T}:327",
-    "absorcao_aguarda_documento": f"{T}:197",
-}
-FALTA_DA_TAREFA = {
-    "sem_celula": (f"{T}:244", "falta_celula"),
-    "ata_sem_lampadas": (f"{T}:254", "falta_ata_com_lampadas"),
-    "passivo_sem_linha": (f"{T}:162", "falta_linha_do_ato_passivo"),
-    "veredito_sem_lavra_vigente": (f"{T}:183", "falta_lavra_vigente_da_pergunta"),
-    "lampada_nao_sabe": (f"{T}:313", "falta_estado_da_lampada"),
-    "marco_fora_do_turno": (f"{T}:317", "falta_teto_do_marco_no_turno"),
-    "instancia_sem_identidade": (f"{T}:335", "falta_identidade_da_instancia"),
-}
-OBRAS = {
-    "OS6": f"{O}:2095",
-    "TURNO-ABERTO-CLASSE": f"{O}:2096",
-    "E4B-SCA-25": f"{O}:2435",
-    "RESOLVER": f"{O}:2077",
-    "RAMO2-HERANCA-VAO": f"{O}:2241",
-    "E4C-F5-82-FALTA": f"{O}:2122",
-    "RESIDUO": NV,
-}
-
-
-def tem_acao(marco, acao, dono):
-    return any(a["acao"] == acao and a["de"] == dono for a in marco["acoes"])
-
-
-def resultado(balde, causa, perna=None, obra="-"):
-    return {
-        "balde": balde,
-        "causa": causa,
-        "perna": perna,
-        "obra": obra,
-        "cobre": OBRAS.get(obra, "-"),
-    }
-
-
-def ler_pergunta(p, carga, sistema, D, pela_decisao, chamado_que_lista):
-    atos = carga._dec.get(p.pk, ())
-    leitura = carga._leituras[p.pk]
-    razao, acoes = pela_decisao(
-        p, atos, carga._efeitos, carga._fila, carga._passivo,
-        carga._lavra, leitura=leitura,
-    )
-    ato = next(
-        (a for a in reversed(atos)
-         if a.ato == D.VALIDACAO and a.ato_em == leitura.validada_em),
-        None,
-    )
-    validacao_admin = (
-        ato is not None and ato.ato_por_id not in (None, sistema)
-        and ato.ato_motivo not in (D.MOTIVO_PROJECAO_SEM_LINHA, D.MOTIVO_DO_CARIMBO)
-        and p.pk not in carga._passivo
-    )
-    absorcao = atos[-1].absorcao_ausencia if atos and atos[-1].ato == D.ABSORCAO else None
-    return {
-        "p": p,
-        "razao": razao,
-        "acoes": acoes,
-        "ancora": chamado_que_lista(p),
-        "validacao_admin": ato.ato_em if validacao_admin else None,
-        "absorcao": absorcao,
-        "app": p.pk in carga._pendentes_app,
-        "lavra": carga._lavra.get(p.pk),
-        "efeito": p.pk in carga._efeitos,
-    }
-
-
-def prova_a(perguntas, cel, cobertura, sistema, fato_do_marco):
-    for q in perguntas.values():
-        p = q["p"]
-        if p.fora_do_fato() or fato_do_marco(p) is not True:
-            continue
-        ato, efeito, julgamento = q["validacao_admin"], p.materializada_em, cel.julgada_em
-        if (q["razao"] == "encerrada_pelo_juiz" and q["acoes"] == []
-                and p.via_resolucao == p.VIA_DECLARACAO
-                and ato and efeito and julgamento and ato <= efeito <= julgamento <= AGORA):
-            return f"{J}:982"
-
-        aus = q["absorcao"]
-        if (q["razao"] == "absorvida_aprovada" and q["acoes"] == []
-                and aus is not None and cobertura is not None and cobertura.pk == aus.pk
-                and aus.aprovado_por_id not in (None, sistema)
-                and aus.aprovada_em and julgamento and aus.aprovada_em <= julgamento <= AGORA
-                and any(lp.get("acesa") is True and lp.get("dispensada") == aus.tipo
-                        for lp in (cel.ata or {}).get("lampadas", ()) if isinstance(lp, dict))):
-            return f"{L}:819"
-    return None
-
-
-def pendencia_marco(m, q, porta, cobertura):
-    razao = m["razao"]
-    if razao in DOC and tem_acao(m, "entregar_documento", "colaborador"):
-        return DOC[razao]
-    if tem_acao(m, "decidir_ausencia", "admin"):
-        aus = q["absorcao"] if razao == "absorcao_pendente" and q else cobertura
-        if (razao in ("absorcao_pendente", "ausencia_a_decidir") and aus is not None
-                and aus.status == "aguardando_decisao"
-                and any(a.get("ausencia") == aus.pk for a in m["acoes"])):
-            return "app/ponto/models.py:705"
-    if (q and q["app"] and porta and porta["rota"] == "porta_app"
-            and tem_acao(m, "responder", "colaborador")):
-        return f"{T}:802"
-    return None
-
-
-def classificar(d, tarefa, porta, destinos, cel, perguntas, cobertura,
-                d_prova, sca, veto_resolver, turno_virada, sistema, fato_do_marco):
-    cods = set(d["protestos"])
-    motivo = d["motivo"]
-    marco = [m for m in tarefa["instancias"] if m["tipo"] in ("E", "S")]
-    faltam = [m for m in marco if m["lampada"] is False and m["vencido"] is True]
-    cadastro = motivo == "espelho_indefinida" and bool(cods) and cods <= CADASTRO
-    furo_de_marco = (
-        motivo in ("espelho_furo", "espelho_cobrado")
-        and ((bool(cods) and cods <= FURO_DE_MARCO)
-             or (motivo == "espelho_cobrado" and not cods))
-    )
-
-    if d_prova:
-        return resultado("D", d_prova, obra="RESIDUO")
-
-    if cel is not None and motivo in ("espelho_furo", "espelho_cobrado"):
-        for m in faltam:
-            q = perguntas.get(m["pergunta_id"])
-            razao = m["razao"]
-            if q and razao in B and q["razao"] == razao and q["validacao_admin"]:
-                return resultado("B", B[razao], obra="RESIDUO")
-
-    if (cel is not None and furo_de_marco and marco and not tarefa["nao_sei"]
-            and all(m["lampada"] is True and m["vencido"] is True for m in marco)
-            and not any(m["acoes"] for m in tarefa["instancias"])):
-        a = prova_a(perguntas, cel, cobertura, sistema, fato_do_marco)
-        if a:
-            return resultado("A", a)
-
-    if cel is not None and furo_de_marco and faltam:
-        leitura_completa = (
-            all(m["lampada"] is not None and m["vencido"] is not None for m in marco)
-            and (not tarefa["nao_sei"]
-                 or (porta is not None and porta["rota"] is not None
-                     and all(m in faltam or m["razao"] == "aceso"
-                             for m in tarefa["instancias"])
-                     and any(m["razao"] == "absorcao_pendente" for m in faltam)))
-        )
-        pendencias = [
-            pendencia_marco(m, perguntas.get(m["pergunta_id"]), porta, cobertura)
-            for m in faltam
-        ]
-        if leitura_completa and all(pendencias):
-            return resultado("E", pendencias[0])
-
-    if cel is not None and cadastro and destinos and porta is None:
-        return resultado("E", f"{P}:37")
-
-    destinos_conhecidos = (
-        motivo not in ("espelho_indefinida", "espelho_cobranca_indevida")
-        or cel is not None or "PARCIAL_SEM_PERIODO" in cods
-    )
-    if porta is None and destinos == [] and destinos_conhecidos:
-        if sca:
-            return resultado("C", f"{S}:153", obra="E4B-SCA-25")
-        if turno_virada:
-            return resultado("C", f"{F}:790", obra="TURNO-ABERTO-CLASSE")
-        if veto_resolver:
-            return resultado("C", f"{R}:511", obra="RESOLVER")
-        return resultado("C", f"{T}:873", obra="RESIDUO")
-
-    if cel is None and d["celula_id"] is not None:
-        return resultado("?", f"{P}:25", "falta_mesma_celula_no_julgamento")
-    razoes = [tarefa["razao"]] + [m["razao"] for m in tarefa["instancias"]]
-    for razao in razoes:
-        if razao in FALTA_DA_TAREFA:
-            causa, perna = FALTA_DA_TAREFA[razao]
-            return resultado("?", causa, perna)
-        if razao.startswith("ato_desconhecido:"):
-            return resultado("?", f"{T}:200", "falta_leitura_do_ato")
-    if tarefa["nao_sei"]:
-        return resultado("?", f"{T}:786", "falta_resposta_da_autoridade_da_porta")
-    if cadastro and porta and porta["rota"] == "porta_app":
-        return resultado("?", f"{P}:37", "falta_nexo_pergunta_causa_cadastro")
-    if any(m["razao"] in B for m in faltam):
-        return resultado("?", f"{V}:4587", "falta_linha_da_validacao_admin_vigente")
-    if any(m["razao"] == "sem_pergunta" for m in faltam):
-        return resultado("?", f"{T}:343", "falta_pergunta_do_marco")
-    if (porta and porta["fio"] == "admin"
-            and not any(q["validacao_admin"] for q in perguntas.values())):
-        return resultado("?", f"{T}:805", "falta_ato_admin_para_medir_efeito")
-    if "BATIDA_ORFA_FORA_TOLERANCIA" in cods:
-        return resultado("?", "app/ponto/supra_juiz.py:517", "falta_nexo_orfa_marco_retido")
-    if motivo == "espelho_nunca_bateu":
-        return resultado("?", f"{L}:1314", "falta_desfecho_da_adesao")
-    if motivo == "espelho_cobranca_indevida":
-        return resultado("?", f"{S}:153", "falta_desfecho_da_cobranca_do_marco")
-    return resultado("?", f"{X}:1430", "falta_desfecho_ligado_ao_motivo_da_retencao")
-
-
-def ler():
-    from django.contrib.auth import get_user_model
-    from django.core.management.base import CommandError
-    from django.db import connections
-    from django.utils import timezone
-
-    from chamados.catalogo.furo_modulos import FURO_MODULES
-    from chamados.juizes import dia_do_fato, fato_do_marco_no_espelho, tranca_em_lote
-    from chamados.management.commands.diff_e3_sombra import somente_leitura
-    from chamados.models import ChamadoColaborador, DecisaoPergunta
-    from chamados.services.disputa_emissao import motivo_fora_da_fabrica
-    from chamados.services.fio import chamado_que_lista
-    from chamados.services.painel import qs_na_fila, qs_vivos
-    from chamados.services.tarefa_do_dia import _pela_decisao, carga_da_tarefa, porta_da_tarefa
-    from colaboradores.models import Empresa
-    from colaboradores.services import calendario
-    from folha import export
-    from folha.fora_da_folha import dias_que_seguram
-    from folha.portas_retencao import _acao_publicada, _destinos_publicados, telas_da_retencao
-    from ponto.janelas import janela_atual, janela_fechamento
-    from ponto.services.cartorio import parcial_so_lista
-    from ponto.services.furos_vetados import vinculo_do_emissor
-    from ponto.services.lastro import marcos_acesos
-
-    hoje = timezone.localdate(AGORA)
-    recusadas, vetados,
-
-[truncado em 20000 de 29618 caracteres]
-
-_9662 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9663 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
