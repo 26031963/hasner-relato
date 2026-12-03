@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 10:44** · publicado em **03/12/2026 10:48** (UTC-3)
+> Ultima resposta processada: **03/12/2026 10:56** · publicado em **03/12/2026 10:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 10:56 · sessao e0e43724d05a · E4C-F5-82-FALTA · leitura · origem=Code
+
+RESUMO — A c18 deixou uma entrada obsoleta na lista de relógios e fez o censo contar uma rota web já existente. A mesma divergência em `MAPA.md` explica os dois selos de diagrama. `app/api/tests/test_chamados_v2_destino.py:20` `app/core/tests/testes_sem_relogio.txt:15` `app/chamados/views.py:1338` `app/core/management/commands/gerar_diagrama.py:923`
+
+| Falha | Causa | Da obra? | Cura | Sítio |
+|---|---|---|---|---|
+| `test_a_lista_so_encolhe` | O `freeze_time` faz o varredor devolver zero para o arquivo inteiro. A entrada ficou na lista e caiu em `lista − soltos`. `app/core/tests/test_selo_teste_sem_relogio.py:28–35,72–74` | **c18.** Ela congelou a classe e o `timezone.now()` novo já roda sob esse congelamento. Na c16 e em `c4b20682b`, o `localdate()` antigo ainda era detectado e a entrada era válida. `app/api/tests/test_chamados_v2_destino.py:20,43,75` `dfb96e003:app/api/tests/test_chamados_v2_destino.py:41` `c4b20682b:app/api/tests/test_chamados_v2_destino.py:37` | A obra mantém `@freeze_time('2026-10-20 12:00:00')` e retira a entrada da lista. `app/api/tests/test_chamados_v2_destino.py:20` `app/core/tests/testes_sem_relogio.txt:15` | `app/core/tests/testes_sem_relogio.txt:15` |
+| `test_MORDE_o_mmd_commitado_bate_com_o_codigo` | O rótulo da asserção cita o `.mmd`, mas a saída do gerador aponta `MAPA.md`. Ao aparecer `request.POST.get('chamado_id')`, a rota existente de correção passa a contar como uma porta de escrita sem trilha. `app/core/tests/test_selo_diagrama_do_codigo.py:44–47` `app/chamados/urls.py:19` `app/chamados/views.py:1338` `app/core/portas_da_tela.py:53–55,115–124` | **c18.** Na c16, em `c4b20682b` e na base ancestral `dc4b9867d`, a view barrava outros métodos com `!= 'POST'`, forma que o censo não reconhece. O import novo de `recusa_da_solicitacao_de_correcao` fica fora das portas que geram arestas. `dfb96e003:app/chamados/views.py:1325` `c4b20682b:app/chamados/views.py:1325` `dc4b9867d:app/chamados/views.py:1325` `app/chamados/views.py:1323` `app/core/management/commands/gerar_diagrama.py:45–56,209–224` | A obra roda `python3 bin/gerar_diagrama.py` na cópia da c18 e inclui o `MAPA.md` regenerado. O delta estático é **+1 porta e +1 sem trilha**. O `.mmd` coincide com o código. `bin/gerar_diagrama.py:15–16` `app/core/management/commands/gerar_diagrama.py:841–844,923–934` | `app/docs/MAPA.md:236` |
+| `test_MORDE_uma_aresta_a_mais_no_mmd_derruba_o_selo` | A falha ocorre no segundo check. O `finally` já restaurou o `.mmd` após inserir `c_gerar_celulas --> c_health_crawl`, e o check conjunto ainda encontra o `MAPA.md` divergente. `app/core/tests/test_selo_diagrama_do_codigo.py:88–98` `app/core/management/commands/gerar_diagrama.py:923–930` | **c18**, pelo mesmo efeito de `request.POST` no censo. `app/chamados/views.py:1338` `app/core/portas_da_tela.py:53–55` | A mesma regeneração do mapa pela obra resolve a causa dos dois selos. `app/core/management/commands/gerar_diagrama.py:920–934` | `app/core/tests/test_selo_diagrama_do_codigo.py:98` `app/docs/MAPA.md:236` |
 
 ## 03/12 10:44 · sessao 7507406e6e8e · FIO-DUP · construtor · origem=Code
 
@@ -915,197 +925,4 @@ finally:
 
 Perguntas de lei: 0
 
-## 03/12 10:10 · sessao 1500f564885c · ESCALA-NAO-DESCREVE · leitura · origem=Code
-
-**RESUMO** — Sonda pronta para col991 em 11/2026. Os totais reais, os dias de falta e os minutos de 01/11 em produção seguem [nao verificado].
-
-- **`ponto.DiaPago`** guarda a apuração pela competência e pela `data` da jornada. A sonda lê `versao='motor'` e mostra HE100, feriado, subconjunto noturno e folga trabalhada. Feriado e noturno já integram `horas_extras_100`. A folga tem campo próprio e pode sair na mesma rubrica do TXT. As faltas lavradas aparecem em `horas_falta` e `detalhe['falta_min']`. O reflexo de DSR fica em horas na linha `tipo='ajuste', data=NULL`, inclusive quando zero. [app/ponto/models.py:318] [app/ponto/services/dia_pago.py:249] [app/ponto/services/dia_pago.py:305] [app/ponto/services/dia_pago.py:380] [app/ponto/services/dia_pago.py:934]
-- **`ponto.FechamentoMensal`** guarda `horas_extras_100`, os subconjuntos, `horas_folga_trabalhada` e `horas_falta` em horas decimais. Guarda também `horas_reflexo_dsr` e as semanas de DSR OK e perdido. A consulta usa a linha gravada por `colaborador_id`, `mes` e `ano`. [app/ponto/models.py:408] [app/ponto/models.py:420] [app/ponto/models.py:467] [app/ponto/models.py:488]
-- **`folha.ExportacaoDominio`**, **`folha.RubricaDominio`** e **`colaboradores.Colaborador`** dão o TXT arquivado, o mapeamento ativo de rubricas e a chave de busca. A sonda usa empresa e código Domínio atuais, mantém a matrícula fora da saída e mostra o arquivo vigente e o histórico. O registro 10 traz quantidade mensal por rubrica, em centésimos quando o tipo é `horas`. O registro 11 traz as datas de falta. A emissão usa fechamentos derivados em memória, por isso o TXT arquivado é a evidência do que saiu. Qual arquivo o Domínio efetivamente importou [nao verificado]. [app/colaboradores/models.py:311] [app/folha/models.py:46] [app/folha/models.py:75] [app/folha/export.py:34] [app/folha/export.py:215] [app/folha/export.py:661] [app/folha/export.py:1102] [app/folha/views.py:215] [app/folha/views.py:270] [app/folha/views.py:305]
-- **Conferência do holerite** — A referência informada é 30 dias e R$ 1.900,00, HE100 de 21 h e R$ 486,51, DSR de R$ 148,07, sem falta [nao verificado]. A sonda confere as 21 h com a `0200` quando o cadastro atual identifica a unidade como horas. O reflexo em reais é calculado no Domínio. O sistema guarda seu reflexo em horas e a emissão omite esse evento do TXT. [app/folha/migrations/0009_evento_he100_rubrica_200.py:7] [app/folha/export.py:467] [app/ponto/models.py:470]
-
-Validei a sintaxe e exercitei a leitura com dados sintéticos em memória. A execução em produção segue [nao verificado]. O envelope já abre o shell Django no schema `juliani` e, quando acionado, atualiza arquivos operacionais. A sonda abaixo usa `timezone.localtime` para os carimbos e exibe as datas civis como gravadas. [bin/sonda_leitura.sh:121] [bin/sonda_leitura.sh:235] [bin/sonda_leitura.sh:245] [app/ponto/models.py:322] [app/config/settings/base.py:94]
-
-```python
-from collections import Counter, defaultdict
-from datetime import date
-from decimal import Decimal, ROUND_HALF_UP
-
-from django.utils import timezone
-
-from colaboradores.models import Colaborador
-from folha.export import _rubricas_map, partes_da_linha
-from folha.models import ExportacaoDominio
-from ponto.models import DiaPago, FechamentoMensal
-
-
-PK, MES, ANO = 991, 11, 2026
-DIA_ALVO = date(ANO, MES, 1)
-COMP_TXT = f"{ANO:04d}{MES:02d}"
-HE, FERIADO, NOTURNA, FOLGA, FALTA, DSR = (
-    "horas_extras_100", "horas_extras_100_feriado", "horas_extras_100_noturna",
-    "horas_folga_trabalhada", "horas_falta", "horas_reflexo_dsr",
-)
-CAMPOS = (HE, FERIADO, NOTURNA, FOLGA, FALTA, DSR)
-
-
-def dec(valor):
-    return Decimal(str(valor))
-
-
-def horas(valor):
-    valor = dec(valor)
-    minutos = int((abs(valor) * 60).to_integral_value(rounding=ROUND_HALF_UP))
-    h, m = divmod(minutos, 60)
-    sinal = "-" if valor < 0 else ""
-    return f"{valor:f} h ({sinal}{h}h{m:02d}min)"
-
-
-def local(instante):
-    return timezone.localtime(instante).isoformat(timespec="seconds") if instante else "NULL"
-
-
-def parcelas(linha):
-    he, feriado, noturna, folga = (dec(linha[k]) for k in (HE, FERIADO, NOTURNA, FOLGA))
-    return (
-        f"HE100={horas(he)} | normal={horas(he - feriado)}"
-        f" | feriado={horas(feriado)} | subconjunto_noturno={horas(noturna)}"
-        f" | folga={horas(folga)} | HE100+folga={horas(he + folga)}"
-    )
-
-
-def imprimir_lavratura(filtro):
-    linhas = list(
-        DiaPago.objects.filter(**filtro, versao="motor")
-        .order_by("data", "pk")
-        .values("pk", "tipo", "data", "lavrado_em", "detalhe", *CAMPOS)
-    )
-    dias = [r for r in linhas if r["tipo"] == DiaPago.TIPO_DIA and r["data"] is not None]
-    ajustes = [r for r in linhas if r["tipo"] == DiaPago.TIPO_AJUSTE and r["data"] is None]
-    faltas = []
-    for r in dias:
-        falta_min = (r["detalhe"] or {}).get("falta_min")
-        if falta_min is not None or r[FALTA] > 0:
-            faltas.append(r["data"].isoformat())
-        print(f"DiaPago pk={r['pk']} data={r['data'].isoformat()}"
-              f" lavrado_em={local(r['lavrado_em'])} | {parcelas(r)}"
-              f" | falta={horas(r[FALTA])} falta_min_gravado={falta_min}"
-              f" | coluna_DSR={horas(r[DSR])}")
-
-    if dias:
-        somas = {k: sum((dec(r[k]) for r in dias), Decimal(0)) for k in CAMPOS}
-        print(f"Soma DiaPago ({len(dias)} dias gravados) | {parcelas(somas)}"
-              f" | falta={horas(somas[FALTA])} | datas_de_falta={faltas}")
-    else:
-        print("DiaPago sem linhas de dia nesta competência [nao verificado]")
-
-    for r in ajustes:
-        print(f"DiaPago ajuste pk={r['pk']} data=NULL lavrado_em={local(r['lavrado_em'])}"
-              f" | DSR mensal={horas(r[DSR])}")
-    if len(ajustes) != 1:
-        print(f"DSR no DiaPago | ajustes gravados={len(ajustes)} [nao verificado]")
-
-    alvo = next((r for r in dias if r["data"] == DIA_ALVO), None)
-    if alvo is None:
-        print(f"{DIA_ALVO} sem DiaPago de dia nesta competência [nao verificado]")
-    else:
-        he, folga = dec(alvo[HE]), dec(alvo[FOLGA])
-        print(f"{DIA_ALVO} DiaPago pk={alvo['pk']} | entra no campo HE100={he > 0}"
-              f" | HE100_min={he * 60:.6f} | folga_min={folga * 60:.6f}"
-              f" | HE100_com_folga_min={(he + folga) * 60:.6f}")
-
-
-def imprimir_txt(empresa_id, matricula):
-    rubricas = _rubricas_map(empresa_id)
-    por_codigo = defaultdict(list)
-    for evento, r in rubricas.items():
-        por_codigo[r.codigo_fopag.zfill(4)].append((evento, r.tipo))
-    for evento in ("hora_extra_100_diurna", "hora_extra_feriado_diurna",
-                   "folga_trabalhada_diurna", "falta_diurna", "dsr"):
-        r = rubricas.get(evento)
-        if r is not None:
-            print(f"Rubrica atual pk={r.pk} evento={evento} código={r.codigo_fopag.zfill(4)} tipo={r.tipo}")
-
-    if not matricula or len(matricula) > 10 or not matricula.isdecimal():
-        print("TXT sem chave Domínio utilizável no cadastro atual [nao verificado]")
-        return
-    matricula = matricula.zfill(10)
-    exports = list(
-        ExportacaoDominio.objects.filter(empresa_id=empresa_id, mes=MES, ano=ANO)
-        .order_by("-gerado_em", "-pk")
-        .values("pk", "gerado_em", "invalidada_em", "conteudo")
-    )
-    if not exports:
-        print("TXT sem registro para empresa atual e competência [nao verificado]")
-    for indice, export in enumerate(exports):
-        vigente = indice == 0 and export["invalidada_em"] is None
-        print(f"TXT pk={export['pk']} vigente={vigente} gerado_em={local(export['gerado_em'])}"
-              f" invalidada_em={local(export['invalidada_em'])}")
-        if not export["conteudo"]:
-            print("TXT sem conteúdo para leitura [nao verificado]")
-            continue
-
-        totais = Counter()
-        faltas = []
-        pai = None
-        for numero, linha in enumerate(export["conteudo"].splitlines(), 1):
-            parte = partes_da_linha(linha)
-            if parte is None:
-                pai = None
-            elif parte["reg"] == "10":
-                pai = None
-                if parte["competencia"] == COMP_TXT and parte["matricula"] == matricula:
-                    pai = parte["rubrica"]
-                    totais[pai] += parte["valor"]
-                    print(f"  reg10 linha={numero} rubrica={pai} valor_cru={parte['valor']}")
-            elif pai is not None:
-                d = parte["data"]
-                data_iso = f"{d[:4]}-{d[4:6]}-{d[6:]}"
-                faltas.append(data_iso)
-                print(f"  reg11 linha={numero} rubrica_pai={pai} data_falta={data_iso}")
-
-        if not totais:
-            print("  Nenhum reg10 para a chave atual e a competência [nao verificado]")
-            continue
-        for codigo, cru in sorted(totais.items()):
-            mapeamento = sorted(por_codigo[codigo])
-            tipos = {tipo for _, tipo in mapeamento}
-            print(f"  total rubrica={codigo} cru={cru} | cadastro_atual={mapeamento}")
-            if tipos == {"horas"}:
-                quantidade = Decimal(cru) / 100
-                print(f"  rubrica={codigo} em horas pelo cadastro atual | {horas(quantidade)}")
-                if codigo == "0200":
-                    print(f"  rubrica=0200 | bate com as 21 h informadas={quantidade == Decimal(21)}")
-        print(f"  rubrica_0200_presente={'0200' in totais} | datas_falta_reg11={sorted(set(faltas))}")
-
-
-def sonda():
-    print(f"RESUMO col{PK} {MES:02d}/{ANO} | DiaPago, FechamentoMensal e TXT arquivado")
-    filtro = {"colaborador_id": PK, "mes": MES, "ano": ANO}
-    col = (Colaborador.objects.filter(pk=PK).order_by()
-           .values("empresa_id", "codigo_dominio").first())
-    if col is None:
-        print(f"Colaborador pk={PK} ausente no schema desta leitura [nao verificado]")
-        return
-
-    mensal = (FechamentoMensal.objects.filter(**filtro).order_by()
-              .values("pk", "status", "derivado_em", "atualizado_em",
-                      "semanas_dsr_ok", "semanas_dsr_perdido", *CAMPOS).first())
-    if mensal is None:
-        print("FechamentoMensal sem linha [nao verificado]")
-    else:
-        print(f"FechamentoMensal pk={mensal['pk']} status={mensal['status']}"
-              f" derivado_em={local(mensal['derivado_em'])} atualizado_em={local(mensal['atualizado_em'])}"
-              f" | {parcelas(mensal)} | falta={horas(mensal[FALTA])}"
-              f" | DSR={horas(mensal[DSR])} semanas_ok={mensal['semanas_dsr_ok']}"
-              f" semanas_perdidas={mensal['semanas_dsr_perdido']}")
-    imprimir_lavratura(filtro)
-    imprimir_txt(col["empresa_id"], (col["codigo_dominio"] or "").strip())
-
-
-sonda()
-```
-
-Perguntas de lei: 0
-
-_9867 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9868 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
