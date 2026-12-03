@@ -1,7 +1,136 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 10:16** · publicado em **03/12/2026 10:16** (UTC-3)
+> Ultima resposta processada: **03/12/2026 10:23** · publicado em **03/12/2026 10:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 10:23 · sessao 51a77c009845 · ABONO-X-SAIDA-ANTECIPADA · construtor · origem=Code
+
+**RESUMO** Itens 4 e 5 implementados. A falha na leitura anterior interrompe o `save`, e o abono usa a saída selecionada por `realizado_dos_turnos`. [app/ponto/signals.py:165](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/ponto/signals.py:165) · [app/escala/utils.py:2150](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/escala/utils.py:2150)
+
+| Item | Sítio | RED na base `29478d2c7` | Mutante | rc no ensaio |
+|---|---|---|---|---|
+| 4 | [app/ponto/signals.py:165](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/ponto/signals.py:165) | O `save` prossegue após a consulta lançar `DatabaseError`. [Teste:27](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/ponto/tests/test_abono_pre_save_leitura_anterior.py:27) | Recoloca `with engolir(...)` ao redor da consulta. A exceção volta a ser absorvida. | Base `1` · cura `0` · mutante `1` | [nao verificado]
+| 5 | [app/ponto/turnos.py:726](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/ponto/turnos.py:726) · [app/escala/utils.py:2150](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/escala/utils.py:2150) | `E08 S12 E13 E16`, parcial 13h–15h, dá 420 realizados e abona 60. A cura dá 420 e abono 0. O controle com `S16` e parcial 16h–17h dá 420 e abono 60 na base e na cura. [Teste:100](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/escala/tests/test_abono_parcial_sem_par_fechado.py:100) | Faz a grade voltar a buscar a saída com `_fim_fechado`. O abono posicional volta a 60. | Base `1` · cura `0` · mutante `1` | [nao verificado]
+
+Os códigos da tabela são do ensaio em memória com dependências Django simuladas. Nesse ensaio, 37 testes de abono e 38 da autoridade do realizado passaram (`rc=0`). O runner Django saiu com `rc=1` na importação de `django.core`, antes de executar testes. Suíte completa dos vizinhos e certificação pelo Code e pelo opus [nao verificado]. [app/manage.py:11](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/manage.py:11) [nao verificado]
+
+```text
+OBRA: ABONO-X-SAIDA-ANTECIPADA
+
+Propagar falha na leitura anterior da parcial e recortar o abono pela saída do realizado.
+
+LEI-AKITA (origem=app/ponto/signals.py:165 e app/ponto/turnos.py:726, testemunha=realizado_dos_turnos, RED=app/ponto/tests/test_abono_pre_save_leitura_anterior.py:27 e app/escala/tests/test_abono_parcial_sem_par_fechado.py:190, quem-mais-le=ata_do_dia em app/ponto/services/cartorio.py:788 e espelho em app/ponto/services/espelho.py:289, juizes novos=0, padrao=juiz unico)
+```
+
+## 03/12 10:21 · sessao 30d5fd9564c2 · PISTA3-CHROMIUM-SAI · verificador · origem=Code
+
+RESUMO: LIBERA | proximo: confirmar a suíte em Node e Chromium real [nao verificado] | onde: app/core/tests/smoke_feriado_chromium.js:330
+
+### 1. Os dois bloqueios da c10
+
+- **Falha CDP durante o encerramento — curado.** Na c10, o lançador escrevia `pronto:true` antes de iniciar a limpeza, e a guarda `!encerrando` descartava o crash da sessão. Se o filho fechasse em `0`, o lançador também saía em `0`. Na c11, `Inspector.targetCrashed` e `Inspector.detached` inesperado da sessão medida registram falha mesmo durante o encerramento. O lançador espera o fechamento, preserva as medidas e publica `pronto:false` com o motivo e saída `1`. O parser também continua lendo o lote após um quadro inválido, preservando o diagnóstico CDP seguinte. [r.md, seção 3](#1-os-dois-bloqueios-da-c10) · `smoke_feriado_chromium_sonda.js:17,27,41,105` · `smoke_feriado_chromium.js:330`
+- **Controles de falha esperada — curado.** Na c10, o lançador já invalidava os terminais com motivo, mas `_mede` exigia saída `0` e o validador exigia `pronto:true`. Na c11, o motivo esperado chega a `_mede`, que exige saída `1`. O validador exige o booleano `false`, as medidas e a etapa previstas para o controle e o motivo exato no JSON. `smoke_feriado_chromium.js:182` · `test_smoke_clique_feriado_vira_trabalho.py:532,537,546,548,613,799`
+
+### 2. Publicação de sucesso
+
+**Nenhum caminho encontrado no fluxo revisado.** A única escrita do veredito em stdout vem depois de `await cdp.encerra()` e da leitura de `cdp.erro`. A promessa resolve no `close` do filho, depois da verificação do seu código ou sinal. Erros de resposta, de pipe e de sessão registram saída `1`. Em memória, o fechamento normal publicou `pronto:true` e saída `0` depois do `close`. Crash, perda inesperada da sessão, saída `2` do filho e falhas nos pipes publicaram `pronto:false` e saída `1`. `smoke_feriado_chromium.js:324–335` · `smoke_feriado_chromium_sonda.js:17,39,90,105,118–139,153–159`
+
+### 3. Os três controles
+
+**Gatilho ausente, drawer fechado e exceção na medição exigem os três itens** — saída `1`, `pronto:false` e o motivo exato. Saída `0` falha na linha 614. Um JSON que só traz o motivo falha na linha 537. As medidas parciais previstas para cada falha são obrigatórias como evidência do controle. O caminho de sucesso exige `pronto:true` e etapa `medição concluída`. `test_smoke_clique_feriado_vira_trabalho.py:120–131,532–548,613–615,637–652,767–768`
+
+### 4. Onde os testes mordem [nao verificado]
+
+Conferi em memória os cenários JS com filho e pipes simulados e os cinco testes do validador extraídos para `unittest`. A execução integral em Node, Django e Chromium real fica [nao verificado]. `test_smoke_feriado_chromium.py:451–553` · `test_smoke_clique_feriado_vira_trabalho.py:812–856` [nao verificado]
+
+| Caso | Primeira asserção que acusa a regressão |
+|---|---|
+| Crash e sessão interrompida no encerramento | `test_smoke_feriado_chromium.py:458` exige `1`. Com a guarda e a publicação da c10, ambos saem em `0`. |
+| Quadro inválido seguido de erro no mesmo lote | `test_smoke_feriado_chromium.py:488` exige o diagnóstico de `Runtime.evaluate`. Com o parser da c10, só aparece o erro de JSON do fd 4. |
+| Filho sai em `2`, erro nos fd 3/4 e fechamento prematuro dos fd 3/4 | `test_smoke_feriado_chromium.py:603`, chamada por `:493,510,531,553`, reprova o `pronto:true` publicado pela c10. A linha 608 também confere o JSON completo com o motivo. | [nao verificado]
+| Três controles de falha esperada | `test_smoke_clique_feriado_vira_trabalho.py:614` reprova a saída `1` com a expectativa antiga. As linhas 817–820 verificam a aceitação de `false` e a rejeição de `true`. |
+| Etapa final, motivo no JSON, medidas obrigatórias e booleano estrito | `test_smoke_clique_feriado_vira_trabalho.py:827,836,847,855`, respectivamente. Os cinco testes passam com a c11. O teste de medidas ausentes também podia passar na c10 por rejeitar `pronto:false` antes de conferir as chaves. Na c11, retirar a exigência das chaves derruba esse teste. | [nao verificado]
+
+### 5. Capturas e escopo
+
+A rejeição nova no lançador passa por `falha`, e a do parser registra o fd. O callback vazio novo está no teste e consome a rejeição da promessa cuja falha o próprio teste exige ver no diagnóstico. `smoke_feriado_chromium.js:324–326` · `smoke_feriado_chromium_sonda.js:17–24,41–46` · `test_smoke_feriado_chromium.py:479–490` [nao verificado]
+
+O delta anexo contém só os três `smoke_feriado_chromium*.js` e os dois `test_smoke_*.py` indicados. Os cinco hashes de blob conferem com a cópia. A completude de `HEAD~1..HEAD` fica [nao verificado], pois a cópia veio sem metadados Git. `delta.diff:1`
+
+## 03/12 10:21 · sessao 920ef28d466f · E4C-F5-82-FALTA · verificador · origem=Code
+
+RESUMO — No RED_base, devem cair `chamados.tests.test_e4c_f5_82c3c_cartao_misto` pela recusa do POST e `api.tests.test_chamados_v2_destino` pela pergunta ausente no destino resolvido. [app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:431] [app/api/tests/test_chamados_v2_destino.py:73] Os três trechos `antes` ocorrem uma vez cada e as trocas compilam em memória. [app/chamados/views.py:1338] [app/api/views.py:2707] [app/api/views.py:1020] A lista inclui os três módulos com fixtures ajustadas e os quatro arquivos de código indicados no anexo. [app/chamados/tests/test_b8_smoke_portas.py:34] [app/chamados/tests/test_chamados_views_s109.py:118] [app/chamados/tests/test_regressao_etapa7.py:149] [app/chamados/services/fio.py:262] [app/chamados/views.py:1338] [app/api/views.py:1020] [app/templates/chamados/partials/_card_atendimento.html:202] A cópia não traz metadados Git. SHA pai, diff exato e execução dos testes Django [nao verificado]. [nao verificado]
+
+```json
+{
+  "pai": "[nao verificado]",
+  "modulos": [
+    "chamados.tests.test_e4c_f5_82c3c_cartao_misto",
+    "api.tests.test_chamados_v2_destino",
+    "chamados.tests.test_b8_smoke_portas",
+    "chamados.tests.test_chamados_views_s109",
+    "chamados.tests.test_regressao_etapa7"
+  ],
+  "codigo_da_volta": [
+    "app/api/views.py",
+    "app/chamados/services/fio.py",
+    "app/chamados/views.py",
+    "app/templates/chamados/partials/_card_atendimento.html"
+  ],
+  "mutantes": [
+    {
+      "nome": "MUT_POST_WEB",
+      "arquivo": "app/chamados/views.py",
+      "antes": "    estado = recusa_da_solicitacao_de_correcao(d, request.POST.get('chamado_id'))",
+      "depois": "    estado = None",
+      "deve_cair": "chamados.tests.test_e4c_f5_82c3c_cartao_misto"
+    },
+    {
+      "nome": "MUT_POST_REST",
+      "arquivo": "app/api/views.py",
+      "antes": "    estado = recusa_da_solicitacao_de_correcao(d, dados.get('chamado_id'))",
+      "depois": "    estado = None",
+      "deve_cair": "chamados.tests.test_e4c_f5_82c3c_cartao_misto"
+    },
+    {
+      "nome": "MUT_HX_ALVO_VIVO",
+      "arquivo": "app/api/views.py",
+      "antes": "        alvo = chamado_que_lista(p, p.disputa)",
+      "depois": "        alvo = p.disputa.chamado_id\n        if p.chamado_destino_id and p.chamado_destino.status_local in VIVOS:\n            alvo = p.chamado_destino_id",
+      "deve_cair": "api.tests.test_chamados_v2_destino"
+    }
+  ]
+}
+```
+
+## 03/12 10:17 · sessao 32dcfdc5df1b · RAZAO-DA-SOBRA · construtor · origem=Code
+
+RESUMO: a c16 restaura a marca de espúria com a razão do juiz e corrige a comparação do espelho por linha. Os cenários #1/#2 passaram em memória. A suíte de 14 módulos e o HTML==PDF integral na c16 ficam [nao verificado]. (`templates/colaboradores/partials/_calendario_grade.html:135`, `ponto/tests/test_razao_sobra_leitores.py:108`, `ponto/tests/test_razao_sobra_c11_sem_banco.py:128`, `ponto/tests/test_razao_sobra_c11_sem_banco.py:145`)
+
+| Item | Sítio | Causa | Correção | rc |
+|---|---|---|---|---|
+| (a) 10/11 e 11/11 | `ponto/tests/test_razao_sobra_leitores.py:108` | O `assertIn` comparava o dicionário inteiro, e o espelho acrescentava `hora`. | Comparar `batida_id`, `instante` e `razao` na linha do dia. `hora` é apresentação: o formatador compartilhado lê a hora lavrada ou extrai `HH:MM` do instante da própria ocorrência. (`ponto/services/espelho.py:874`, `escala/services/leitor_celula.py:180`) | `0` em sonda com o coletor em memória |
+| (b) Com `pode_veredito` | `templates/colaboradores/partials/_calendario_grade.html:136`, `colaboradores/tests/test_espuria_tela_retratar_orfa.py:39` | Os títulos passaram a publicar só a razão. | Publicar a marca e a razão no título da batida e no do menu. As duas portas continuam cobertas pelo teste. | `0` em Jinja adaptado. Django [nao verificado] |
+| (b) Sem `pode_veredito` | `templates/colaboradores/partials/_calendario_grade.html:136`, `colaboradores/tests/test_espuria_tela_retratar_orfa.py:46` | O título direto também passou a publicar só a razão. | Publicar a marca e a razão no título direto. O template usa `orfa` e `razao_orfa` já entregues pelo serviço. (`colaboradores/services/calendario.py:658`) | `0` em Jinja adaptado. Django [nao verificado] |
+
+**RED e mutantes.** No espelho, apaguei em memória um campo de cada vez da ocorrência publicada, mantendo `hora`. Cada mutante derrubou os dois subtestes com `rc=1`. Na grade, removi a marca dos três títulos e, em outro mutante, removi a razão. Cada mutante derrubou os dois testes de publicação com `rc=1` na sonda adaptada. (`ponto/tests/test_razao_sobra_leitores.py:108`, `templates/colaboradores/partials/_calendario_grade.html:136`, `colaboradores/tests/test_espuria_tela_retratar_orfa.py:39`)
+
+**Execução local.** Passaram 25 testes com `unittest`, incluindo #1/#2, quatro verificações AST da S3 com `unittest.TestCase` e cinco testes da grade na sonda Jinja. A renderização Django ficou bloqueada pela ausência de `django.template`. (`ponto/tests/test_razao_sobra_c11_sem_banco.py:128`, `ponto/tests/test_c7_razao_sobra_sem_banco.py:24`, `ponto/tests/test_razao_sobra_porta_pdf.py:174`, `ponto/tests/test_s3_leitor_nao_chama_motor.py:29`, `colaboradores/tests/test_espuria_tela_retratar_orfa.py:14`)
+
+**Suíte com banco para o Code.** O anexo identifica dois módulos nas falhas e omite a lista completa do `--only` [nao verificado]. O comando recebe em `MODULOS_RED_C15` os 14 labels originais, separados por espaço. (`bin/suite.sh:26`, `bin/suite.sh:219`)
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 ../bin/suite.sh \
+  --dir /home/ronald/wt-codex-razao-da-sobra-121013 \
+  --only "${MODULOS_RED_C15:?informe os 14 labels do --only original}"
+```
+
+```text
+RAZAO-DA-SOBRA c16: restaurar a marca de espúria e conferir a ocorrência por linha
+
+OBRA: RAZAO-DA-SOBRA
+LEI-AKITA: origem=ata e projeção da ocorrência (app/escala/services/leitor_celula.py:191), testemunha=grade do calendário (app/templates/colaboradores/partials/_calendario_grade.html:135) e espelho (app/ponto/services/espelho.py:874), RED=red_c15 GREEN 4 falhas, quem-mais-le=PDF (app/relatorios/pdf_espelho.py:841) e supra (app/ponto/supra_juiz.py:539), juizes novos=0, padrao=Single Source of Truth
+```
 
 ## 03/12 10:16 · sessao 3111aedcfda2 · INTERVALO-SEM-PREVISTO · sonda · origem=Code
 
@@ -943,617 +1072,4 @@ As janelas `app/inteligencia/views.py:207–213` e `:510–516` são idênticas.
 
 O hash pai e os literais históricos estão [nao verificado]. A cópia disponível veio sem `.git` e os mutantes restauram as condições descritas no anexo.
 
-## 03/12 09:49 · sessao d22e584a21cd · - · - · origem=Ronald (tmux)
-
-A4d e F1p têm trechos únicos na cópia. As reversões individuais compilam e fazem cair `chamados.tests.test_auditor_desligamento`, com contagem de 2 em ambos os casos. O selo também identifica cada reversão. `app/chamados/management/commands/auditar_invariantes_chamados.py:1502`, `app/chamados/management/commands/auditar_invariantes_chamados.py:1689`, `app/chamados/tests/test_auditor_desligamento.py:44–63`, `app/core/tests/test_selo_leitores_de_desligamento.py:183–186`.
-
-O mutante do item c faz cair somente os cinco subtestes positivos, com zero erros. Os quatro testes passam na cópia sem mutação. `app/core/tests/test_selo_leitores_de_desligamento.py:154–159`, `app/core/tests/test_selo_leitores_de_desligamento.py:183–216`, `app/chamados/tests/test_auditor_desligamento.py:44–63`.
-
-SHA pai, diff exato e execução de `RED_base` contra o pai [nao verificado].
-
-## 03/12 09:49 · sessao 3141681e0c8b · FIO-DUP · construtor · origem=Code
-
-RESUMO — FIO-DUP c4: O168 e C6 compartilham a leitura de origem e destino no `reconciliar()`. Os 8 casos OS6 passaram em memória. Os 4 tetos, a ressurreição e os REDs 1 e 2 da c3 seguem [nao verificado]. `app/chamados/models.py:716`, `app/ponto/tests/test_os6_turno_aberto_saida.py:90`, `app/ponto/tests/test_fechar3_troca_escala_gate.py:436`.
-
-| Item | Sítio | RED | Mutante | rc |
-|---|---|---|---|---|
-| 1. Quatro tetos | `app/chamados/models.py:355`, `:716` e `app/ponto/supra_juiz.py:561` | Anexo c3: `64>62`, `32>30`, `255>254`, `321>318`. Tetos mantidos em `app/ponto/tests/test_selo_chokepoint_escrita.py:124`, `:134`, `:218`, `:254`. | Restaurar as consultas separadas de origem e destino no O168 antes da leitura do C6. `app/ponto/supra_juiz.py:573`, `app/chamados/models.py:716`. | `1` no import de `django.contrib`. Contagem SQL [nao verificado]. `app/ponto/tests/test_selo_chokepoint_escrita.py:61`. |
-| 2. Ressurreição | `app/ponto/tests/test_fechar3_troca_escala_gate.py:589` | A fixture desfaz a primeira passada e confirma o chamado vivo, o fio inteiro morto e sem resposta, e uma única pergunta elegível. As asserções da segunda passada mostram `out` e `linhas`. `app/ponto/tests/test_fechar3_troca_escala_gate.py:606`, `:632`, `:646`. | Pular a chamada a `ressuscitar_perguntas()` derruba a asserção de uma chamada. `app/ponto/services/cartorio.py:1728`, `app/ponto/tests/test_fechar3_troca_escala_gate.py:649`. | `1` no import de `django.contrib`. Chamada à porta e mutante [nao verificado]. `app/ponto/tests/test_fechar3_troca_escala_gate.py:16`. |
-| 3. OS6 | `app/ponto/tests/test_os6_turno_aberto_saida.py:481` | Na c3, 7 falhas por import e 1 com o chamado ainda aberto. `app/ponto/tests/test_os6_turno_aberto_saida.py:568`, `:588`. | Remover `perguntas_que_seguram_csf` do dublê reproduziu as 8 falhas. `app/ponto/tests/test_os6_turno_aberto_saida.py:483`. | c3 `1`, c4 `0`, mutante `1`. `app/ponto/tests/test_os6_turno_aberto_saida.py:90`. |
-| REDs 1 e 2 da c3 | `app/ponto/tests/test_fechar3_troca_escala_gate.py:436`, `:468` | No selo complementar em memória, o pai `8cca5719b` autorizou o fecho de `Ausencia` com resposta pendente na origem e no destino. `app/chamados/tests/test_os6_relogio_memoria.py:462`, `:487`. | Restaurar `if not self.pk or self.categoria != 'disputa_supervisao': return True` derrubou os dois subcasos em memória. `app/chamados/models.py:739`, `app/chamados/tests/test_os6_relogio_memoria.py:493`. | Selo em memória: pai `1`, c4 `0`, mutante `1`. RC dos dois REDs com ORM [nao verificado]. `app/ponto/tests/test_fechar3_troca_escala_gate.py:16`. |
-
-```text
-OBRA: FIO-DUP
-
-Compartilhar a leitura de origem e destino entre O168 e C6
-Corrigir as fixtures de ressurreição e de saída OS6
-
-LEI-AKITA: origem=app/chamados/models.py:735, testemunha=juiz O168 em app/ponto/supra_juiz.py:561, RED=casos 1 e 2 em app/ponto/tests/test_fechar3_troca_escala_gate.py:436 e :468 [nao verificado] e selo em memória em app/chamados/tests/test_os6_relogio_memoria.py:452 (pai 1, c4 0, mutante 1), quem-mais-le=CSF em app/ponto/supra_juiz.py:588 e fechos do cartório em app/ponto/services/cartorio.py:1034, :1587, :1605, :1626, :1706 e :1721, juizes novos=0, padrao=Policy Enforcement Point
-```
-
-## 03/12 09:47 · sessao bb69853bc72a · RAMO2-B-EM-TURNO-QUE-CRUZA · verificador · origem=Code
-
-RESUMO O teste do pai sobre o SHA e o mutante falham na igualdade de `MotorTurnoPartido` (`app/ponto/tests/test_ramo2b_c2u_escopo.py:79`). No RED_base que reverte só código, nenhum módulo deve cair, pois o diff altera apenas o comentário e o hash do teste (`app/ponto/tests/test_ramo2b_c2u_escopo.py:73`, `app/ponto/tests/test_ramo2b_c2u_escopo.py:75`). O trecho do mutante ocorre uma vez e a troca compila em memória (`app/ponto/motor_calculo_v2.py:3165`). Execução pelo Django [nao verificado].
-
-```json
-{
-  "pai": "f4ac27a9c787ab6da7ab4f8d47ec4bcab37c62af",
-  "modulos": ["ponto.tests.test_ramo2b_c2u_escopo"],
-  "codigo_da_volta": [],
-  "mutantes": [
-    {
-      "nome": "MUT_AUT_INTRA_MAX_S",
-      "arquivo": "app/ponto/motor_calculo_v2.py",
-      "antes": "    AUT_INTRA_MAX_S = 0          # gap S->E = jornada partida, nao intra\n",
-      "depois": "    AUT_INTRA_MAX_S = 1          # gap S->E = jornada partida, nao intra\n",
-      "deve_cair": "ponto.tests.test_ramo2b_c2u_escopo"
-    }
-  ]
-}
-```
-
-## 03/12 09:43 · sessao 0db4c6da88e1 · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · leitura · origem=Code
-
-RESUMO — Selo de host com os oito casos da seção 4 e 11 mutantes. Conferi a sintaxe do selo e as âncoras dos patches em memória. Execução integral, morte dos mutantes e identidade do HEAD [nao verificado]. `bin/acorda.py:19–108` · `bin/pausar.sh:33–63,73–91` · `bin/suite.sh:348–360,459–530`
-
-O selo usa dublês de SSH, trava e Docker no padrão do vizinho. O dublê de Git fornece a cópia limpa, a ref da pista e o BACKLOG de teste sem criar commits. No caso 8, o selo captura a geração efetivamente entregue ao shell e a passa à suite depois de pausar e soltar. O `lanca.sh` só incrementa o contador. `bin/tests/test_suite_rota_pista.sh:27–66,129–149` · `bin/rc_sem_colher.py:378–409` · `bin/suite.sh:374–386,436–464` · `bin/acorda.py:83–91` · `bin/pausar.sh:49–63,73–90`
-
-### `bin/tests/test_acorda.sh`
-
-~~~bash
-#!/usr/bin/env bash
-# SELO ACORDA FATIA 2. bin/acorda.py:19-108, bin/pausar.sh:33-63,73-91.
-set -uo pipefail
-unset BASH_ENV ENV PYTHONPATH PYTHONHOME
-export PATH=/usr/bin:/bin LC_ALL=C TZ=UTC
-R=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P) || exit 1
-for f in acorda.py pausar.sh rc_sem_colher.py suite.sh; do [nao verificado]
-  [[ -f "$R/bin/$f" ]] || { printf 'FALHA: falta bin/%s\n' "$f" >&2; exit 1; }
-done
-T=$(mktemp -d /tmp/selo-acorda.XXXXXX) || exit 1
-trap 'rm -rf -- "${T:?}"' EXIT
-fis=$(cd "$T" && pwd -P) || exit 1
-T=$fis
-SHA=0123456789abcdef0123456789abcdef01234567
-
-_igual() {
-  [[ "$2" == "$3" ]] && return 0
-  printf 'FALHA %s: esperado <%s>, veio <%s>\n' "$1" "$2" "$3" >&2
-  return 1
-}
-
-_linhas() {
-  if [[ -f "$1" ]]; then wc -l < "$1"; else printf '0\n'; fi
-}
-
-_espera_contador() {
-  local esperado=$1 prazo=$((SECONDS + 5)) n
-  while :; do
-    n=$(_linhas "$C")
-    [[ "$n" == "$esperado" ]] && return 0
-    if (( n > esperado || SECONDS >= prazo )); then
-      _igual contador "$esperado" "$n"
-      return 1
-    fi
-    /usr/bin/sleep 0.05
-  done
-}
-
-_quieto() {
-  local esperado=$1 prazo=$((SECONDS + 2))
-  while (( SECONDS < prazo )); do
-    _igual contador "$esperado" "$(_linhas "$C")" || return 1
-    /usr/bin/sleep 0.05
-  done
-  _igual contador "$esperado" "$(_linhas "$C")"
-}
-
-# Plano exato e publicacao por rename. bin/acorda.py:19-42.
-_arvore() {
-  A="$T/c$1"
-  O="$A/logs/OBRA-SELO"
-  D="$A/logs/acorda/disparos.tsv"
-  C="$A/contador"
-  mkdir -p "$O/red" "$O/outro" "$A/logs/acorda"
-  _lancador inteira
-}
-
-_lancador() {
-  mkdir -p "$O/$1"
-  cat > "$O/$1/lanca.sh" <<'LANCA'
-#!/bin/bash
-printf '%s\n' disparo >> "$SELO_CONTADOR"
-LANCA
-}
-
-_plano() {
-  local rc=$1 lanca=${2-}
-  {
-    printf '%s\n' '- estado: armada' '- quem: pista' "- travada por: $rc/r.rc"
-    if [[ -n "$lanca" ]]; then printf '%s\n' "- lanca: $lanca/lanca.sh"; fi
-  } > "$O/PROXIMO.md.novo"
-  mv -T -- "$O/PROXIMO.md.novo" "$O/PROXIMO.md"
-}
-
-_publica() {
-  printf 'rc=%s 12:34:56\n' "$2" > "$O/$1/r.rc.novo"
-  mv -T -- "$O/$1/r.rc.novo" "$O/$1/r.rc"
-}
-
-_evento() {
-  printf '%s\tlogs/OBRA-SELO/%s/r.rc\tlogs/OBRA-SELO/%s/lanca.sh\t%s\n' \
-    "$1" "$2" "$3" "${4:-0}"
-}
-
-_par() {
-  _evento RESERVADO "$@"
-  _evento LANCADO "$@"
-}
-
-_rastro() {
-  local atual=''
-  if [[ -f "$D" ]]; then atual=$(cut -f2,4,5,6 "$D"); fi
-  _igual trilha "$(printf '%s\n' "$@")" "$atual"
-}
-
-_passa() {
-  SELO_CONTADOR="$C" timeout -k 1 10 python3 -B "$R/bin/acorda.py" --raiz "$A" --uma-vez
-}
-
-# Intercepta a chamada no limite de Popen. bin/acorda.py:45-54,62-91.
-_borda() {
-  SELO_CONTADOR="$C" timeout -k 1 10 python3 -B - "$R/bin/acorda.py" "$A" "$1" <<'PY'
-import os
-from pathlib import Path
-import runpy
-import subprocess
-import sys
-
-script, raiz, modo = sys.argv[1:]
-a = Path(raiz)
-abre = subprocess.Popen
-
-def borda(argv, **kwargs):
-    if modo == 'queda':
-        os._exit(44)
-    if modo == 'confere':
-        registro = a / 'logs' / 'acorda'
-        trava = registro / 'lanca.lock'
-        rc = abre(['/usr/bin/flock', '-n', '-E', '42', str(trava), '/bin/true']).wait()
-        assert rc == 42, f'lanca.lock livre ao abrir o shell (flock rc={rc})'
-        trilha = registro / 'disparos.tsv'
-        campos = [linha.split('\t') for linha in trilha.read_text().splitlines()]
-        par = ['logs/OBRA-SELO/red/r.rc', 'logs/OBRA-SELO/inteira/lanca.sh', '0']
-        assert [c[1] for c in campos if c[3:6] == par] == ['RESERVADO'], (
-            'reserva do par precisa estar gravada antes do shell'
-        )
-    filho = abre(argv, **kwargs)
-    if modo == 'captura':
-        (a / 'geracao.shell').write_text(kwargs['env']['ACORDA_GERACAO'] + '\n')
-    return filho
-
-subprocess.Popen = borda
-sys.argv = [script, '--raiz', raiz, '--uma-vez']
-runpy.run_path(script, run_name='__main__')
-PY
-}
-
-caso_1() (
-  set -e
-  _arvore 1
-  _plano red inteira
-  _publica red 0
-  _passa
-  _espera_contador 1
-  _rastro "$(_par red inteira)"
-)
-
-caso_2() (
-  set -e
-  _arvore 2
-  _plano red inteira
-  _publica outro 0
-  _passa
-  _rastro
-  _quieto 0
-  _publica red 0
-  _passa
-  _espera_contador 1
-  _rastro "$(_par red inteira)"
-)
-
-caso_3() (
-  set -e
-  _arvore 3
-  _plano red inteira
-  _publica red 1
-  _passa
-  _rastro
-  _quieto 0
-  _publica red 0
-  _passa
-  _espera_contador 1
-  _rastro "$(_par red inteira)"
-)
-
-caso_4() (
-  set -e
-  _arvore 4
-  _plano red inteira
-  _publica red 0
-  _borda confere & p1=$!
-  _borda confere & p2=$!
-  s1=0
-  s2=0
-  wait "$p1" || s1=$?
-  wait "$p2" || s2=$?
-  _igual executor_1 0 "$s1"
-  _igual executor_2 0 "$s2"
-  _espera_contador 1
-  _passa
-  _rastro "$(_par red inteira)"
-  mkdir -p "$O/red2"
-  _publica red2 0
-  _plano red2 inteira
-  _passa
-  _rastro "$(_par red inteira)"
-  _quieto 1
-  _lancador inteira2
-  _plano red inteira2
-  _passa
-  _rastro "$(_par red inteira)"
-  _quieto 1
-  _plano red2 inteira2
-  _passa
-  _espera_contador 2
-  _rastro "$(_par red inteira)" "$(_par red2 inteira2)"
-)
-
-caso_5() (
-  set -e
-  _arvore 5
-  _plano red inteira
-  _publica red 0
-  rc=0
-  _borda queda || rc=$?
-  _igual queda 44 "$rc"
-  _rastro "$(_evento RESERVADO red inteira)"
-  antes=$(cat "$D")
-  _passa
-  _igual reserva_preservada "$antes" "$(cat "$D")"
-  _quieto 0
-  mkdir -p "$O/red2"
-  _lancador inteira2
-  _plano red2 inteira2
-  _publica red2 0
-  _passa
-  _espera_contador 1
-  _rastro "$(_evento RESERVADO red inteira)" "$(_par red2 inteira2)"
-)
-
-# Git de fixture para a consulta do BACKLOG e a copia limpa da suite. [nao verificado]
-# bin/rc_sem_colher.py:378-409; bin/suite.sh:374-386,436-459.
-_duble_git() {
-  mkdir -p "$A/fakebin" "$A/git-comum"
-  cat > "$A/fakebin/git" <<'GIT'
-#!/bin/bash
-set -u
-[[ "${1:-}" != --no-optional-locks ]] || shift
-[[ "${1:-}" == -C ]] || exit 98
-arvore=$2
-shift 2
-case "$*" in
-  'show HEAD:app/docs/BACKLOG.md')
-    [[ "$arvore" == "$SELO_RAIZ" ]] && cat "$SELO_RAIZ/backlog.head" ;;
-  'rev-parse --verify -q HEAD^{commit}') [nao verificado]
-    [[ "$arvore" == "$SELO_COPIA" ]] && printf '%s\n' "$SELO_SHA" ;;
-  'rev-parse --show-toplevel')
-    [[ "$arvore" == "$SELO_COPIA" ]] && printf '%s\n' "$arvore" ;;
-  'rev-parse --path-format=absolute --git-common-dir')
-    [[ "$arvore" == "$SELO_RAIZ" || "$arvore" == "$SELO_COPIA" ]] &&
-      printf '%s\n' "$SELO_RAIZ/git-comum" ;;
-  'status --porcelain --ignore-submodules=none --untracked-files=all --ignored=matching')
-    [[ "$arvore" == "$SELO_COPIA" ]] ;;
-  'config --bool core.sparseCheckout') exit 1 ;;
-  "update-ref refs/pista/$SELO_SHA $SELO_SHA")
-    [[ "$arvore" == "$SELO_COPIA" ]] && printf '%s\n' "$SELO_SHA" > "$SELO_RAIZ/pista.ref" ;;
-  *) printf 'git inesperado: %s\n' "$*" >&2; exit 98 ;;
-esac
-GIT
-  chmod +x "$A/fakebin/git"
-}
-
-_orfao() {
-  local rc=0
-  PATH="$A/fakebin:$PATH" SELO_RAIZ="$A" SELO_COPIA='' SELO_SHA="$SHA" \
-    timeout -k 1 10 python3 -B "$R/bin/rc_sem_colher.py" --raiz "$A" > "$1" || rc=$?
-  _igual rc_sem_colher 3 "$rc"
-}
-
-# bin/rc_sem_colher.py:168-181,441-467; bin/tests/test_rc_sem_colher.sh:73-79.
-caso_6() (
-  set -e
-  _arvore 6
-  _duble_git
-  mkdir -p "$A/app/docs"
-  printf '# RELATO\n' > "$A/app/docs/RELATO.md"
-  cat > "$A/app/docs/BACKLOG.md" <<'BACKLOG'
-<!-- ORDEM-VIVA-TOPO: OB-ORDEM -->
-<!-- RAIAS OB-ORDEM: PRODUTO=; INSTRUMENTO= -->
-<!-- OBRAS:INICIO -->
-| id | o que | estado | aval | nota | quando |
-|---|---|---|---|---|---|
-| OB-ORDEM | a ordem | em curso | - | - | 26/11 |
-<!-- OBRAS:FIM -->
-BACKLOG
-  cp "$A/app/docs/BACKLOG.md" "$A/backlog.head"
-  _plano red
-  touch -d '2 minutes ago' "$O/PROXIMO.md" "$O/inteira/lanca.sh"
-  _publica red 0
-  _orfao "$A/antes"
-  _igual orfao "RC SEM COLHER OBRA-SELO red/r.rc $(date -r "$O/red/r.rc" +%H:%M) rc=0" "$(cat "$A/antes")"
-  _passa
-  _rastro
-  _quieto 0
-  _orfao "$A/depois"
-  cmp "$A/antes" "$A/depois"
-  _plano red inteira
-  _passa
-  _espera_contador 1
-  _rastro "$(_par red inteira)"
-)
-
-# SSH/trava nos moldes de bin/tests/test_suite_rota_pista.sh:27-66,108-140.
-_arvore_suite() {
-  _duble_git
-  COPIA="$A-copia"
-  mkdir -p "$A/bin" "$COPIA/app"
-  cp "$R/bin/suite.sh" "$R/bin/pausar.sh" "$A/bin/" [nao verificado]
-  cat > "$A/bin/recursos.sh" <<'RECURSOS'
-TESTE_DOCKER=''
-TESTE_ENVFILE=/dev/null
-teste_envfile() { :; }
-camadas_da_imagem() { echo sha256:camadas-duble; }
-RECURSOS
-  printf 'LABELS="appA appB"\n' > "$A/bin/regua.sh"
-  printf '#!/bin/bash\nprintf "\\n"\n' > "$A/bin/arvore_do_push.sh"
-  cat > "$A/bin/trava_teste.sh" <<'TRAVA'
-#!/bin/bash
-printf '%s\n' "$*" >> "$SELO_RAIZ/trava.chamada"
-exit 0
-TRAVA
-  cat > "$A/fakebin/docker" <<'DOCKER'
-#!/bin/bash
-[[ "$*" == 'image inspect -f {{.Id}} saas-hasner-core:latest' ]] || exit 98
-printf 'sha256:duble\n'
-DOCKER
-  cat > "$A/fakebin/ssh" <<'SSH'
-#!/bin/bash
-set -eu
-while (($#)) && [[ "$1" != pista3 ]]; do shift; done
-[[ "${1:-}" == pista3 ]] || exit 98
-shift
-printf '%s\n' "$*" >> "$SELO_RAIZ/ssh.chamadas"
-case "$1" in
-  ping) printf 'pista ok srv-glpi nucleos=16 2026-11-26 12:00:00\n' ;;
-  estado) printf '1126090000_bbbbbbbb fim rc=0\n' ;;
-  pede)
-    [[ "$2" == "$(cat "$SELO_RAIZ/pista.ref")" ]] || exit 98
-    printf '%s\n' "$2" > "$SELO_RAIZ/pede.sha"
-    if [[ "$SELO_PISTA" == sem_id ]]; then
-      printf 'Connection reset by peer\n' >&2
-      exit 255
-    fi
-    printf '1126120000_%s\n' "${2:0:8}" ;;
-  espera)
-    sha=$(cat "$SELO_RAIZ/pede.sha")
-    [[ "$2" == "1126120000_${sha:0:8}" ]] || exit 98
-    printf 'id=%s sha=%s rc=0 inicio=2026-11-26 12:00:01 fim=2026-11-26 12:01:00\n' "$2" "$sha"
-    printf 'imagem=5397516d7fb4 pg=postgres nucleos=8 oom=0\nRan 2 tests in 0.5s\nOK\n' ;;
-  log)
-    sha=$(cat "$SELO_RAIZ/pede.sha")
-    [[ "$2" == "1126120000_${sha:0:8}" ]] || exit 98
-    printf 'Ran 2 tests in 0.5s\nOK\n' ;;
-  *) exit 98 ;;
-esac
-SSH
-  chmod +x "$A/fakebin/ssh" "$A/fakebin/docker"
-}
-
-_suite() {
-  : > "$A/ssh.chamadas"
-  : > "$A/trava.chamada"
-  rm -f -- "$A/pede.sha" "$A/pista.ref"
-  SUITE_RC=0
-  env -i PATH="$A/fakebin:$PATH" LC_ALL=C TZ=UTC TMPDIR="$T" \
-    SELO_RAIZ="$A" SELO_COPIA="$COPIA" SELO_SHA="$SHA" SELO_PISTA="$1" \
-    ACORDA_GERACAO="$2" ACORDA_SHA="$SHA" \
-    /usr/bin/timeout -k 1 12 /bin/bash "$A/bin/suite.sh" \ [nao verificado]
-    --dir "$COPIA" --motivo 'pre-opus OBRA-SELO' > "$A/suite.out" 2>&1 || SUITE_RC=$? [nao verificado]
-}
-
-_pedes() { grep -c '^pede ' "$A/ssh.chamadas" || :; }
-
-_pedido() {
-  _igual pede 1 "$(_pedes)"
-  grep -Fxq "pede $SHA --only appA appB" "$A/ssh.chamadas"
-  _igual sha_recebido "$SHA" "$(cat "$A/pede.sha")"
-}
-
-_pista_ok() {
-  _suite ok "$1"
-  _igual suite_rc 0 "$SUITE_RC"
-  _pedido
-  _igual trava 0 "$(_linhas "$A/trava.chamada")"
-  grep -Fxq "ROTA PISTA: fim job=1126120000_${SHA:0:8} rc=0 -> 0" "$A/suite.out" [nao verificado]
-}
-
-# bin/suite.sh:459-469,521-530,574-585.
-caso_7() (
-  set -e
-  _arvore 7
-  _arvore_suite
-  _suite sem_id 0
-  _pedido
-  _igual trava 0 "$(_linhas "$A/trava.chamada")"
-  _igual suite_rc 71 "$SUITE_RC"
-  _pista_ok 0
-)
-
-# bin/acorda.py:55-60,84-90; bin/pausar.sh:49-63,73-90; bin/suite.sh:348-360,464-468,527-530.
-caso_8() (
-  set -e
-  _arvore 8
-  _arvore_suite
-  _plano red inteira
-  _publica red 0
-  _borda captura
-  _espera_contador 1
-  antiga=$(cat "$A/geracao.shell")
-  _igual geracao_do_shell 0 "$antiga"
-  pausa="$A/logs/acorda/pausada"
-  timeout -k 1 10 bash "$A/bin/pausar.sh" "$pausa" selo pulso soltar >/dev/null
-  [[ -f "$pausa" ]]
-  timeout -k 1 10 bash "$A/bin/pausar.sh" --soltar "$pausa" selo >/dev/null
-  [[ ! -e "$pausa" && ! -L "$pausa" ]]
-  nova=$(cat "$A/logs/acorda/geracao")
-  _igual geracao_apos_pulso 1 "$nova"
-  _suite ok "$antiga"
-  _igual pede 0 "$(_pedes)"
-  _igual trava 0 "$(_linhas "$A/trava.chamada")"
-  _igual suite_rc 71 "$SUITE_RC"
-  grep -Fq 'ACORDA: pausa ou geracao superada' "$A/suite.out" [nao verificado]
-  _pista_ok "$nova"
-)
-
-falhou=0
-for n in {1..8}; do
-  "caso_$n"
-  rc=$?
-  if (( rc == 0 )); then
-    printf 'OK caso %s\n' "$n"
-  else
-    printf 'FALHA caso %s (rc=%s)\n' "$n" "$rc" >&2
-    if [[ -f "$T/c$n/suite.out" ]]; then cat "$T/c$n/suite.out" >&2; fi [nao verificado]
-    falhou=1
-  fi
-done
-exit "$falhou"
-~~~
-
-### Mutantes
-
-Cada chamada abaixo aplica um mutante sobre uma cópia limpa da árvore. As âncoras são as da cópia fornecida. A coluna final indica a primeira asserção esperada no caso-alvo. Mortes em execução [nao verificado].
-
-| mutante | patch | caso que morre |
-|---|---|---|
-| Só registra | `mut_acorda so_registra` | **1** — o contador fica em zero. `bin/acorda.py:83–91` |
-| Usa qualquer recibo da obra | `mut_acorda qualquer_rc` | **2** — `outro/r.rc` gera reserva com `red/r.rc` ausente. `bin/acorda.py:32–42` |
-| Dispensa o recibo ausente | `mut_acorda dispensa_rc` | **2** — o plano sem `red/r.rc` gera reserva. `bin/acorda.py:37–42` |
-| Aceita recibo vermelho | `mut_acorda aceita_vermelho` | **3** — `rc=1 12:34:56` gera reserva. `bin/acorda.py:37–42` |
-| Retira o `flock` | `mut_acorda sem_flock` | **4** — a sonda independente consegue tomar a trava na abertura do shell. `bin/acorda.py:52–54,83–89` |
-| Reserva depois de abrir o shell | `mut_acorda reserva_depois` | **4** — falta `RESERVADO` na borda de `Popen`. **5** também cai, pois a queda deixa a trilha sem reserva. `bin/acorda.py:45–49,83–91` |
-| Deduplica pelo par completo | `mut_acorda dedup_par` | **4** — trocar só o recibo acrescenta uma reserva. O selo também testa a troca isolada do lançador. `bin/acorda.py:63–71,79–84` |
-| Deduplica por `LANCADO` | `mut_acorda dedup_lancado` | **5** — a retomada altera a trilha que continha só `RESERVADO`. `bin/acorda.py:63–71,79–91` |
-| Descobre lançador | `mut_acorda descobre_lanca` | **6** — o plano sem `lanca` gera reserva. `bin/acorda.py:32–42,73–84` |
-| Restaura fallback à VM | `mut_suite fallback_vm` | **7** — o pedido sem ID chega à trava simulada. `bin/suite.sh:464–468,521–530,574–585` |
-| Confere só a pausa atual | `mut_suite so_pausa_atual` | **8** — a geração anterior envia um `pede` depois de soltar. `bin/suite.sh:348–360` · `bin/pausar.sh:49–63,73–79` |
-
-#### Patches de `bin/acorda.py`
-
-~~~bash
-mut_acorda() {
-  python3 -B - "$1" bin/acorda.py <<'PY'
-from pathlib import Path
-import sys
-
-nome, arquivo = sys.argv[1:]
-p = Path(arquivo)
-s = p.read_text()
-
-def troca(antes, depois):
-    global s
-    assert s.count(antes) == 1, antes
-    s = s.replace(antes, depois, 1)
-
-rc_campo = "    rc = campos.get('- travada por', '')\n"
-lanca_campo = "    lanca = campos.get('- lanca', '')\n"
-verde = "rc.read_text().split()[:1] in (['rc=0'], ['0'])" [nao verificado]
-valida = f"    if _arquivo(rc) and _arquivo(lanca) and {verde}:\n" [nao verificado]
-reserva = "_registra(trilha, 'RESERVADO', rc_rel, lanca_rel, geracao)\n"
-lancado = "                _registra(trilha, 'LANCADO', rc_rel, lanca_rel, geracao, filho.pid)\n"
-
-if nome == 'so_registra':
-    abre = """                    filho = subprocess.Popen(
-                        ['/bin/bash', str(lanca)], cwd=raiz, start_new_session=True,
-                        env=dict(os.environ, ACORDA_GERACAO=geracao),
-                        stdin=subprocess.DEVNULL, stdout=saida, stderr=subprocess.STDOUT,
-                    )
-"""
-    troca(abre + lancado + '                filhos.append(filho)\n',
-          lancado.replace('filho.pid', 'os.getpid()'))
-elif nome == 'qualquer_rc':
-    troca(rc_campo, rc_campo + """    if not (p.parent / rc).is_file():
-        rc = next((str(q.relative_to(p.parent)) for q in sorted(p.parent.glob('*/r.rc'))), rc)
-""")
-elif nome == 'dispensa_rc':
-    troca(valida, f"    if _arquivo(lanca) and (not rc.exists() or (_arquivo(rc) and {verde})):\n") [nao verificado]
-elif nome == 'aceita_vermelho':
-    troca(valida, '    if _arquivo(rc) and _arquivo(lanca):\n')
-elif nome == 'sem_flock':
-    troca('        fcntl.flock(trava, fcntl.LOCK_EX)\n', '')
-elif nome == 'reserva_depois':
-    troca('                    ' + reserva, '')
-    troca(lancado, '                ' + reserva + lancado)
-elif nome == 'dedup_par':
-    troca('            rcs, lancas = set(), set()\n', '            pares = set()\n')
-    troca('                    rcs.add(rc)\n                    lancas.add(lanca)\n',
-          '                    pares.add((rc, lanca))\n')
-    troca('                if rc_rel in rcs or lanca_rel in lancas:\n',
-          '                if (rc_rel, lanca_rel) in pares:\n')
-elif nome == 'dedup_lancado':
-    troca("                if evento == 'RESERVADO':\n", "                if evento == 'LANCADO':\n")
-elif nome == 'descobre_lanca':
-    troca(lanca_campo, lanca_campo + """    if not lanca:
-        lanca = next((str(q.relative_to(p.parent)) for q in sorted(p.parent.glob('*/lanca.sh'))), '')
-""")
-else:
-    raise SystemExit(f'mutante desconhecido: {nome}')
-
-p.write_text(s)
-PY
-}
-~~~
-
-#### Patches de `bin/suite.sh`
-
-~~~bash
-mut_suite() {
-  python3 -B - "$1" bin/suite.sh <<'PY'
-from pathlib import Path
-import sys
-
-nome, arquivo = sys.argv[1:]
-p = Path(arquivo)
-s = p.read_text()
-
-if nome == 'fallback_vm':
-    antes = '''if [ -n "${ACORDA_GERACAO:-}" ]; then
-  _rota_infra "ACORDA: pedido de pista sem comprovacao de execucao"
-  exit 71
-fi
-'''
-    depois = ''
-elif nome == 'so_pausa_atual':
-    antes = ' || [ "$geracao" != "$ACORDA_GERACAO" ]'
-    depois = ''
-else:
-    raise SystemExit(f'mutante desconhecido: {nome}')
-
-assert s.count(antes) == 1, antes
-p.write_text(s.replace(antes, depois, 1))
-PY
-}
-~~~
-
-_9853 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9857 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
