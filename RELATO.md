@@ -1,9 +1,8 @@
-PAREI: ! INVENTARIO-PELA-REGRA | espera Ronald: pouso recusado rc 3 2x (09:43); ver_final2 APROVADO arvore=963b96e2b, mas a FOTO da pista refs/pista/e3aabf463 tem o mesmo tree sem OBRA e veta o dono unico da solta; apagar o ref foi negado ao Code -- caminho e dele; logs/INVENTARIO-PELA-REGRA/PROXIMO.md
-ESPERANDO: Codex leitura folga_mapa1 ESCALA-NAO-DESCREVE fatia FOLGA-ALCANCA-O-DIA (MAPA CURTO, aval 09:50) | pid=2534749 | arquivo=logs/ESCALA-NAO-DESCREVE/folga_mapa1/r.rc
+ESPERANDO: pouso2 INVENTARIO-PELA-REGRA (merge 8d172035f + deploy, aval REARME-INVENTARIO-0312-0955) | pid=0 | arquivo=logs/INVENTARIO-PELA-REGRA/pouso2/r.rc
 ESPERANDO: Codex construtor c11 PISTA3-CHROMIUM-SAI (ver_c10) | pid=2509566 | arquivo=logs/PISTA3-CHROMIUM-SAI/c11/r.rc
-ESPERANDO: Codex construtor c4 FIO-DUP (tri4) | pid=2510646 | arquivo=logs/FIO-DUP/c4/r.rc
+ESPERANDO: RED-CERTO + inteira pre-opus red_c4 FIO-DUP | pid=2544106 | arquivo=logs/FIO-DUP/red_c4/r.rc
 ESPERANDO: Codex construtor c2 FIM-DE-SEMANA-JA-OS-6-DO-RETRATO (tri10, 3 classes) | pid=2519356 | arquivo=logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/c2/r.rc
-ESPERANDO: inteira19 pre-opus E4C-F5-82-FALTA | pid=2498107 | arquivo=logs/E4C-F5-82-FALTA/inteira19/r.rc
+ESPERANDO: opus final E4C-F5-82-FALTA (opus_final19, arvore da inteira19 a6df4a5f1) | pid=0 | arquivo=logs/E4C-F5-82-FALTA/opus_final19/r.rc
 ESPERANDO: inteira20 pre-opus ABONO-X-SAIDA-ANTECIPADA | pid=2498112 | arquivo=logs/ABONO-X-SAIDA-ANTECIPADA/inteira20/r.rc
 ESPERANDO: red_c15 RED-CERTO RAZAO-DA-SOBRA (c15 ea98b6dc9, 10 mutantes) | pid=2444797 | arquivo=logs/RAZAO-DA-SOBRA/red_c15/r.rc
 ESPERANDO: sombra_v9 TURNO-ABERTO-CLASSE (refazer + bloco + ensaio ta_apply_v11) | pid=2407589 | arquivo=logs/TURNO-ABERTO-CLASSE/sombra_v9/r.rc
@@ -63,6 +62,10 @@ DESPACHO DESTRAVA-0303-0645: RAIOX cura do laudo (raiox_export le furos_por_dia,
 - 08:55 ABONO-X-SAIDA-ANTECIPADA opus_final19 REPROVA (logs/ABONO-X-SAIDA-ANTECIPADA/opus_final19/r.md) -> volta19 Codex construtor
 - 08:55 colhido TURNO-ABERTO-CLASSE sofoto_v11/r.rc (08:11) rc=0: reversao_comp11_v5.json sha256 5c010615b45a, HASH_RECIBO 6 hashes, FORA 4, FOTO 25 -> espera pouso14 da C7 e sombra_v9 com --bloco
 - 08:55 colhido RAIOX-DIAS-DERIVA C4/r.rc (08:14) rc=0: commit 0bafdf4d2 na wt; estacionada atras da OS6 (ORDEM-ACERTO-0303-0850 (1)), recompoe depois do pouso dela
+- 10:00 colhido E4C-F5-82-FALTA inteira19/r.rc (09:59) rc=0: RECIBO PISTA OK 18698 testes sobre a6df4a5f1 (HEAD da wt 042408); opus final novo lancado (opus_final19)
+- 10:00 REARME-INVENTARIO-0312-0955 recebido: PAREI ! da INVENTARIO baixado; pouso2 relancado sobre o HEAD novo (so docs na main desde 57796e46, nenhum .py; tree difere de 963b96e2b so em app/docs); achado da foto de pista registrado em logs/CUSTO-DE-COORDENACAO-B3-SOLTA/achado_0312_0955.md
+- 09:56 colhido ESCALA-NAO-DESCREVE folga_mapa1/r.rc (09:54) rc=0: MAPA CURTO, Perguntas de lei 0; (1) 4 vetos ao passado + reparentamento so_rejulgar; (2) 6 casos da matriz (K6, K9, TORNEIRA, C10, L-113, col991 01/11); (3) recusas do Plano sem trilha, proxy FolgaDia pronta em folga_sonda1 (espera a sombra)
+- 09:52 colhido FIO-DUP c4/r.rc (09:49) rc=0: O168 e C6 leem a mesma lista de origem+destino no reconciliar (uma consulta, _ancoradas incluir_origem); 0 except; commit a7bf3fe8c na wt-codex-fio-dup-084834; red_c4 lancado (pid 2544106: RED_base pai b41a8cc78, GREEN_c4, MUT_consultas_separadas, MUT_sem_gate, inteira pre-opus)
 - 09:01 colhido DESLIGADOS-RETIDOS-UNIVERSO inteira6/r.rc (08:56) rc=0: inteira verde sobre a1835862a (c5); red5 RED-CERTO verde; opus final novo lancado (opus_final6; o anterior, que reprovou a c1, foi para opus_final_c4ant)
 - 09:01 colhido FIO-DUP c3/r.rc (08:56) rc=0: _gate_conversa_do_pai sem o filtro de categoria (O168 vale para toda categoria), 7 casos novos em test_fechar3_troca_escala_gate.py, 0 except; commit b41a8cc78 na wt-codex-fio-dup-084834; red4 lancado (pid 2368223, 2 mutantes + teto de query do selo chokepoint)
 - 09:01 PISTA3-CHROMIUM-SAI c10 relancada 08:58 (pid 2366567; rc 75 anterior em c10/r.rc75_0853)
