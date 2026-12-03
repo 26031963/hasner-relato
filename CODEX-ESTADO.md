@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 18:47** · publicado em **03/12/2026 18:51** (UTC-3)
+> Ultima resposta processada: **03/12/2026 18:57** · publicado em **03/12/2026 19:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 18:57 · sessao 726e2917b75b · TELA-VOLTA-AO-CONTEXTO · construtor · origem=Code
+
+Apliquei as correções da c2 na cópia. O commit ficou pendente porque o brief proíbe `git commit` e os metadados do Git estão em modo somente leitura nesta sessão. [nao verificado]
+
+| Cura | Contraexemplo e RED |
+|---|---|
+| A raiz do calendário voltou a ter apenas `data-calendario-raiz`. O recorte ficou num filho que envolve a grade e o formulário de lote. | Repor o atributo na raiz quebra o teste de `outerHTML`. Remover o atributo do filho faz o teste novo perder os filtros nos dois formulários. `app/templates/colaboradores/calendario_partial.html:39`, `:67` e `app/chamados/tests/test_e3_r3_c14_sem_banco.py:95`, `:102` |
+| O serviço serializa em ISO os limites da janela já resolvida. O template recebe a query pronta. | Para corte 26, o teste cobra `2026-08-26` a `2026-09-25`. O mutante que apaga `data_fim` da query falhou nos dois formulários. `app/colaboradores/services/calendario.py:205`, `:866`, `:870` e `app/chamados/tests/test_e3_r3_c14_sem_banco.py:102` |
+| A chamada literal de três argumentos voltou. No retorno ao mesmo colaborador, o Espelho abre depois que o drawer insere e processa o painel. | A versão anterior falhou ao passar quatro argumentos. O mutante que apaga `trocarAbaColab('espelho')` falhou porque o painel carregou sem reabrir a aba. `app/templates/core/_drawer_generico.html:109` e `app/colaboradores/tests/test_volta_calendario_drawer.py:21` |
+
+O registro congelado teve uma única alteração, de `3415` para `3414`, conforme a medição final. `app/core/tests/test_medida_turno_do_par.py:346` e `app/ponto/views.py:3414`
+
+**Quem mais lê.** O drawer é incluído em `base.html`, `base_app.html`, Gestão de Atendimento e Folha. O callback de quarto argumento continua disponível para Postos e Raio-X de Chamados. O calendário é servido pela rota que atende o perfil do colaborador, a aba Espelho do drawer e o Resolver dia da Folha. `app/templates/base.html:399`, `app/templates/base_app.html:154`, `app/templates/chamados/painel_gestao.html:2`, `:633`, `app/templates/folha/index.html:2`, `app/templates/colaboradores/postos.html:65`, `app/colaboradores/views.py:2038`, `app/templates/colaboradores/detalhe.html:215`, `app/templates/core/_drawer_generico.html:160` e `app/folha/retrato_folha.py:1020`
+
+**Dos oito casos do anexo:**
+
+- **Quatro passaram localmente.** Raiz do calendário, painel em memória, guarda da competência e catraca. A rodada combinada teve **34 testes verdes**, com `SimpleTestCase` substituído por `unittest.TestCase` nas checagens estruturais. O teste novo do drawer passou à parte em Duktape. `app/chamados/tests/test_e3_r3_c14_sem_banco.py:95`, `app/colaboradores/tests/test_ui_painel_mostra_o_app.py:112`, `app/colaboradores/tests/test_ui_cal_competencia.py:147`, `app/core/tests/test_medida_turno_do_par.py:566` e `app/colaboradores/tests/test_volta_calendario_drawer.py:21`
+- **Quatro ficaram sem veredito local.** As duas renderizações ORM pararam na importação de `django.contrib`. Os dois selos do diagrama, tentados com escrita simulada em memória, pararam na dependência de `django.conf`. A regeneração de `MAPA.md` e `ARQUITETURA.mmd` ficou para a sessão, conforme o brief. `app/colaboradores/tests/test_ui_painel_mostra_o_app_orm.py:16`, `:197`, `app/core/tests/test_selo_diagrama_do_codigo.py:44`, `:85` e `app/core/portas_da_tela.py:135`
+
+## 03/12 18:52 · sessao 72b8170a637c · RAMO2-HERANCA-VAO · construtor · origem=Code
+
+Acrescentei dois testes RED em `test_ramo2_heranca_vao.py`. A correção de `espelho_c1` passou nos dois casos, então o diff contém apenas os testes. [test_ramo2_heranca_vao.py:834](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:834) [nao verificado]
+
+- **`MUT_E1_JANELA`** troca `a.dia_turno in _dias_da_fatia` por `fatia_ini <= a.dia_turno <= fatia_fim`. Com células atribuídas a A, B e A em 20, 21 e 22/11, a janela civil de A inclui 21/11, mas sua fatia julga apenas 20 e 22/11. A saída órfã de 22/11 às 07h pertence ao turno de 21/11 e deve contar uma vez. O mutante contou duas. [fechamento.py:307](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/services/fechamento.py:307) · [fechamento.py:410](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/services/fechamento.py:410) · [test_ramo2_heranca_vao.py:852](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:852)
+- **`MUT_E1_DIA_CIVIL`** troca `t.data_turno` por `_tz.localtime(e_ts).date()` na anomalia de entrada sem saída. A entrada de 21/11 às 03h pertence ao turno noturno de 20/11 e deve contar na competência 11. O mutante retirou a anomalia da 11 e a incluiu na 12. [adaptador_motor.py:53](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/adaptador_motor.py:53) · [test_ramo2_heranca_vao.py:858](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:858)
+
+Na checagem em memória, os dois testes falharam por asserção com o código anterior a `espelho_c1` e também com `MUT_E1_SEM_RECORTE`, que desativa o filtro de anomalias. Usei substitutos apenas nas interfaces de Django exigidas pelo caminho testado, pois `django.conf` está indisponível no Python local. A suíte oficial e a certificação pelo Code e pelo Opus ficam **[não verificado]**. [motor_calculo_v2.py:14](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/motor_calculo_v2.py:14) · [fechamento.py:408](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/services/fechamento.py:408) [nao verificado]
+
+O commit ficou pendente pela proibição explícita de `git commit` nas REGRAS do brief. Mensagem preparada: [nao verificado]
+
+```text
+RAMO2-HERANCA-VAO espelho_c2: cobre anomalias na virada noturna e em fatias alternadas
+
+OBRA: RAMO2-HERANCA-VAO
+LEI-AKITA: origem=app/ponto/turnos.py:312, testemunha=app/ponto/services/fechamento.py:410, RED=app/ponto/tests/test_ramo2_heranca_vao.py:834,855, quem-mais-le=fechamento e PDF, juizes novos=0, padrao=celula soberana
+```
 
 ## 03/12 18:47 · sessao 5bab4eb2b774 · TELA-VOLTA-AO-CONTEXTO · leitura · origem=Code
 
@@ -824,37 +861,4 @@ Os quatro selos pedidos saíram com **rc 0**. Os cinco casos novos deram **rc 1*
 
 Certificação por Code e Opus verificador e comportamento em produção [nao verificado].
 
-## 03/12 18:00 · sessao 8ea3dd19ee3a · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
-
-`chamados_acusadores` agora nasce em um único ponto e só sai com `com_lastro=True`. O informativo do DP volta a devolver exatamente cinco campos. A linha `LEI-AKITA` e o censo dos leitores estão em `r.md`. [export.py:1404](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-175612/app/folha/export.py:1404) · [r.md:5](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-175612/app/r.md:5)
-
-- **RED em memória.** A asserção original do CMP_12 e o caso novo falharam na base pela sexta chave e passaram após a correção. Trocar `if com_lastro` por `if True` reproduziu as duas falhas. Remover a expansão fez o caso com lastro falhar pela chave ausente. [r.md:13](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-175612/app/r.md:13)
-- **Selo AST.** Ajustei o selo existente para reconhecer a expansão específica de `chamados_acusadores`. O mutante que aceitava qualquer chave fez falhar a contraprova de `motivo` computado. A execução em memória passou com 45 casos, e os dois módulos OS6 passaram com 5 testes. [r.md:15](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-175612/app/r.md:15) [nao verificado]
-- **Suíte do inventário.** Na cópia, `manage.py test` saiu com `rc=1` na importação de `django.core.management`. A tentativa via `unittest` parou na importação de `freezegun`. CMP_12 integral e suíte integral [nao verificado]. [r.md:17](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-175612/app/r.md:17) [nao verificado]
-
-## 03/12 17:58 · sessao 2a971f733afa · RAZAO-DA-SOBRA · leitura · origem=Code
-
-As referências `saída anexada:N` contam a partir de `sonda_leitura` como linha 1, incluindo a linha em branco. No resumo, as contagens de `FechamentoMensal` somam as sete empresas, e `FECHADA` e `GUARDA_COMPETENCIA` refletem os valores das sete linhas por empresa.
-
-| Competência | Empresa | EXPORTADA | FECHADA | Linha na GUARDA_COMPETENCIA | Total | Aberto | Aprovado | Exportado | Outros | Fonte |
-|---|---|:---:|:---:|:---:|---:|---:|---:|---:|---:|---|
-| 11/2026 | 1 | N | N | N | 3 | 3 | 0 | 0 | 0 | `saída anexada:3` |
-| 11/2026 | 2 | N | N | N | 479 | 479 | 0 | 0 | 0 | `saída anexada:4` |
-| 11/2026 | 3 | N | N | N | 116 | 116 | 0 | 0 | 0 | `saída anexada:5` |
-| 11/2026 | 4 | N | N | N | 23 | 23 | 0 | 0 | 0 | `saída anexada:6` |
-| 11/2026 | 20 | N | N | N | 0 | 0 | 0 | 0 | 0 | `saída anexada:7` |
-| 11/2026 | 21 | N | N | N | 0 | 0 | 0 | 0 | 0 | `saída anexada:8` |
-| 11/2026 | 29 | N | N | N | 0 | 0 | 0 | 0 | 0 | `saída anexada:9` |
-| **11/2026** | **Resumo** | **N (0/7)** | **N** | **N** | **621** | **621** | **0** | **0** | **0** | `saída anexada:3–10` |
-| 12/2026 | 1 | N | N | N | 1 | 1 | 0 | 0 | 0 | `saída anexada:11` |
-| 12/2026 | 2 | N | N | N | 397 | 397 | 0 | 0 | 0 | `saída anexada:12` |
-| 12/2026 | 3 | N | N | N | 93 | 93 | 0 | 0 | 0 | `saída anexada:13` |
-| 12/2026 | 4 | N | N | N | 17 | 17 | 0 | 0 | 0 | `saída anexada:14` |
-| 12/2026 | 20 | N | N | N | 0 | 0 | 0 | 0 | 0 | `saída anexada:15` |
-| 12/2026 | 21 | N | N | N | 0 | 0 | 0 | 0 | 0 | `saída anexada:16` |
-| 12/2026 | 29 | N | N | N | 0 | 0 | 0 | 0 | 0 | `saída anexada:17` |
-| **12/2026** | **Resumo** | **N (0/7)** | **N** | **N** | **508** | **508** | **0** | **0** | **0** | `saída anexada:11–18` |
-
-VEREDITO: comp11 exportada=N guardada=N; comp12 exportada=N guardada=N
-
-_10027 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10029 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
