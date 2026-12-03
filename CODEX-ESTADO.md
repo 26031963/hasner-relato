@@ -1,7 +1,198 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 14:11** · publicado em **03/12/2026 14:17** (UTC-3)
+> Ultima resposta processada: **03/12/2026 14:25** · publicado em **03/12/2026 14:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 14:25 · sessao 3b3702a77a7e · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO — Os oito casos da O280 agora cobram a jornada líquida da L-031. `py_compile` e Ruff 0.17.4 passaram nos dez módulos do recorte. Suíte na pista, RED-CERTO e Ruff 0.16.4 [nao verificado]. [r.md:1](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-114642/app/r.md:1) · [requirements.txt:34](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-114642/app/requirements.txt:34) [nao verificado]
+
+Cada expectativa cita a L-031 e o cadastro `intervalo_indenizavel=False`. As fixtures COM e D12 têm pausa de 12:00 a 13:00. Nos dois casos I26, o líquido também determina o teto de atraso pela L-093. [Fixtures:1162](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-114642/app/ponto/tests/test_o280_bateria_da_lei.py:1162) · [Cadastro:108](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-114642/app/escala/models.py:108) · [L-031](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-114642/app/docs/LEIS.md:79) · [L-093](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-114642/app/docs/LEIS.md:111)
+
+| Caso | Arquivo:linha | Conta pela L-031 em minutos | Antigo → novo |
+|---|---|---|---|
+| O280 A15 | [test_o280_bateria_da_lei.py:2568](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-114642/app/ponto/tests/test_o280_bateria_da_lei.py:2568) | Span 1.439 − pausa 60 = líquido 1.379 | `trab` 1.439 → 1.379 |
+| O280 A7 | [test_o280_bateria_da_lei.py:2372](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-114642/app/ponto/tests/test_o280_bateria_da_lei.py:2372) | Span 1.560 − pausa 60 = líquido 1.500 | `trab` 1.560 → 1.500 |
+| O280 A9 | [test_o280_bateria_da_lei.py:2418](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-114642/app/ponto/tests/test_o280_bateria_da_lei.py:2418) | Span 900 − pausa 60 = líquido 840 | `trab` 900 → 840 |
+| O280 v3_A9 | [test_o280_bateria_da_lei.py:4882](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-114642/app/ponto/tests/test_o280_bateria_da_lei.py:4882) | Span 900 − pausa 60 = líquido 840 | `trab` 900 → 840 |
+| O280 v3_A_a_resposta A7 | [test_o280_bateria_da_lei.py:4759](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-114642/app/ponto/tests/test_o280_bateria_da_lei.py:4759) | Span 1.560 − pausa 60 = líquido 1.500 | `trab` 1.560 → 1.500 |
+| O280 v3_A_a_resposta A15 | [test_o280_bateria_da_lei.py:4779](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-114642/app/ponto/tests/test_o280_bateria_da_lei.py:4779) | Span 1.439 − pausa 60 = líquido 1.379 | `trab` 1.439 → 1.379 |
+| I26-E2 | [test_o280_bateria_da_lei.py:5882](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-114642/app/ponto/tests/test_o280_bateria_da_lei.py:5882) | Span 630 − pausa 60 = líquido 570. Teto 660 − 570 = 90 | `trab` 630 → 570, `atraso` 30 → 90 |
+| I26-E5 | [test_o280_bateria_da_lei.py:5908](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-114642/app/ponto/tests/test_o280_bateria_da_lei.py:5908) | Span 540 − pausa 60 = líquido 480. Teto 660 − 480 = 180 | `trab` 540 → 480, `atraso` 120 → 180 |
+
+O comando exato para a sessão está em [r.md:21](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-114642/app/r.md:21). Cada substituição abaixo corresponde a um trecho único e compila em memória. As falhas esperadas são 60 minutos de indenização com `False`, zero com `True` após remover a guarda, e 360 em vez de 420 minutos de adicional noturno ao usar a janela contratual. [r.md:24](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-114642/app/r.md:24)
+
+```json
+[
+  {
+    "nome": "sempre_indenizavel",
+    "arquivo": "app/ponto/motor_calculo_v2.py",
+    "antes": "                or vinculo.tipo_escala.intervalo_indenizavel\n",
+    "depois": "                or vinculo.tipo_escala.intervalo_indenizavel or True\n",
+    "deve_cair": [
+      "ponto.tests.test_he_intra_dobrada.HeIntraDobradaTest.test_RED_L031_pausa_ausente_obedece_ao_vinculo_do_dia"
+    ]
+  },
+  {
+    "nome": "sem_guarda_da_flag",
+    "arquivo": "app/ponto/motor_calculo_v2.py",
+    "antes": "                or vinculo.tipo_escala.intervalo_indenizavel\n",
+    "depois": "",
+    "deve_cair": [
+      "ponto.tests.test_he_intra_dobrada.HeIntraDobradaTest.test_RED_L031_pausa_ausente_obedece_ao_vinculo_do_dia",
+      "ponto.tests.test_e3_metade_intervalo_cadastrado.MetadeIntervaloCadastradoTest.test_ESTRUTURAL_o_motor_LE_intervalo_indenizavel"
+    ]
+  },
+  {
+    "nome": "an_pela_janela_contratual",
+    "arquivo": "app/ponto/motor_calculo_v2.py",
+    "antes": "        self._escrever_noturnas(periodo, e, s, intervalos)\n        # Hora extra — acima da jornada contratual\n",
+    "depois": "        self._escrever_noturnas(periodo, e, s, janelas if pre_assinalado is not None else intervalos)\n        # Hora extra — acima da jornada contratual\n",
+    "deve_cair": [
+      "ponto.tests.test_noturno_desconta_intervalo.NoturnoDescontaIntervalo.test_RED_L031_pausa_pre_assinalada_nao_reduz_adicional_noturno"
+    ]
+  }
+]
+```
+
+```text
+INTERVALO c3: cobrar a jornada líquida da L-031 na O280
+
+OBRA: INTERVALO-PRE-ASSINALADO-CONTRATO
+
+Descontar nas oito expectativas a pausa pré-assinalada do cadastro e
+recalcular o teto da L-093 nos dois casos de pontualidade.
+
+LEI-AKITA: origem=app/ponto/motor_calculo_v2.py:2058, testemunha=TipoEscala.intervalo_indenizavel pelo DNA do dia, RED=test_RED_L031_pausa_ausente_obedece_ao_vinculo_do_dia + test_ESTRUTURAL_o_motor_LE_intervalo_indenizavel + test_RED_L031_pausa_pre_assinalada_nao_reduz_adicional_noturno + oito casos O280 em app/r.md, quem-mais-le=motor (total:363, dobra:1937, limite de HE:1960) + DiaPago (app/ponto/services/dia_pago.py:203) + exportação (app/folha/porta_export.py:550) + calculador (app/ponto/calculador/periodo.py:741) + espelho/PDF (app/relatorios/pdf_espelho.py:850), juizes novos=0, padrao=celula soberana
+```
+
+## 03/12 14:24 · sessao 1f78be36818c · FIO-DUP · construtor · origem=Code
+
+RESUMO — Os dois fechos FIO-DUP passam `ato=<ch>.reconciliar`. A guarda da conversa continua dentro da transação do fecho, e a guarda do modelo segue restrita ao pai de `disputa_supervisao`. [cartorio.py:1720](/home/ronald/wt-codex-fio-dup-103832/app/ponto/services/cartorio.py:1720) · [cartorio.py:1736](/home/ronald/wt-codex-fio-dup-103832/app/ponto/services/cartorio.py:1736) · [fecho_runtime.py:168](/home/ronald/wt-codex-fio-dup-103832/app/chamados/services/fecho_runtime.py:168) · [models.py:734](/home/ronald/wt-codex-fio-dup-103832/app/chamados/models.py:734)
+
+O wrapper recebe a guarda que o cartório já usava e a executa antes do ato, sob a mesma trava. Atualizei o texto das chamadas S37 e S38 no manifesto E4B para que o selo encontre os mesmos dois sítios. [cartorio.py:1690](/home/ronald/wt-codex-fio-dup-103832/app/ponto/services/cartorio.py:1690) · [fecho_runtime.py:147](/home/ronald/wt-codex-fio-dup-103832/app/chamados/services/fecho_runtime.py:147) · [e4b_c12_sitios.json:294](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/e4b_c12_sitios.json:294)
+
+| Item | Sítio | RED | rc |
+|---|---|---|---|
+| Catraca O168 | [test_o168_fechadores_fora_do_gate.py:171](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_o168_fechadores_fora_do_gate.py:171) | A cópia pré-cura acusa dois fechos fora do gate. Cada mutante que remove um `ato` acusa um. | Pré-cura `1`, mutantes `1`, c8 `0` em 9 testes com `unittest.TestCase` no lugar de `SimpleTestCase` | [nao verificado]
+| Autorização do ato | [test_e4b_c12_memoria.py:36](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_e4b_c12_memoria.py:36) | A cópia pré-cura rejeita o argumento `autorizar_ato`. Com o mutante, o gate executa apesar da recusa e o teste acusa `True is not False`. | Pré-cura `1`, mutante `1`, c8 `0` | [nao verificado]
+| Selos E4B | [test_e4b_c12_selo.py:21](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_e4b_c12_selo.py:21) · [test_e4b_c12_base_sitio_mudou.py:19](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_e4b_c12_base_sitio_mudou.py:19) | Identidade dos sítios na árvore atual e na base congelada. | `0`, 26 testes com o módulo em memória | [nao verificado]
+| OS6 e selo D2 | [test_os6_turno_aberto_saida.py:90](/home/ronald/wt-codex-fio-dup-103832/app/ponto/tests/test_os6_turno_aberto_saida.py:90) · [test_dst_l2_jz1_rejeita_justificativa.py:414](/home/ronald/wt-codex-fio-dup-103832/app/ponto/tests/test_dst_l2_jz1_rejeita_justificativa.py:414) | Regressões existentes de saída e dos fechos nomeados. | `0`, 8 testes OS6 e 3 do selo D2 executado em isolamento | [nao verificado]
+| Preservação da conversa na origem | [test_fechar3_troca_escala_gate.py:436](/home/ronald/wt-codex-fio-dup-103832/app/ponto/tests/test_fechar3_troca_escala_gate.py:436) · [test_fechar3_troca_escala_gate.py:475](/home/ronald/wt-codex-fio-dup-103832/app/ponto/tests/test_fechar3_troca_escala_gate.py:475) | Os dois REDs da c7 dependem de banco. | [nao verificado] |
+| Demais módulos com banco | [test_laco_hx_x_bug31.py:45](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_laco_hx_x_bug31.py:45) · [test_fio_disputa_resolvido.py:22](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_fio_disputa_resolvido.py:22) · [test_selo_chokepoint_escrita.py:322](/home/ronald/wt-codex-fio-dup-103832/app/ponto/tests/test_selo_chokepoint_escrita.py:322) | Execução pendente na pista. | [nao verificado] |
+| `py_compile` e Ruff | [fecho_runtime.py:153](/home/ronald/wt-codex-fio-dup-103832/app/chamados/services/fecho_runtime.py:153) · [cartorio.py:1720](/home/ronald/wt-codex-fio-dup-103832/app/ponto/services/cartorio.py:1720) · [test_e4b_c12_memoria.py:36](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_e4b_c12_memoria.py:36) | Compilação em memória e lint nos três arquivos Python alterados. | `0` nos dois com Ruff local `0.17.4`. A versão fixada `0.16.4` fica [nao verificado]. [requirements.txt:34](/home/ronald/wt-codex-fio-dup-103832/app/requirements.txt:34) |
+
+Certificação pelo Code e parecer do opus verificador [nao verificado].
+
+```json
+[
+  {
+    "nome": "tirar_ato_fio_dup",
+    "arquivo": "app/ponto/services/cartorio.py",
+    "antes": "transicionar_com_pauta(x, 'resolvido', None, ato=x.reconciliar,\n                                              autorizar_ato=_liberar_fecho_fio_dup)",
+    "depois": "transicionar_com_pauta(x, 'resolvido', None,\n                                              autorizar_ato=_liberar_fecho_fio_dup)",
+    "deve_cair": [
+      "app/chamados/tests/test_o168_fechadores_fora_do_gate.py:171",
+      "app/chamados/tests/test_o168_fechadores_fora_do_gate.py:221"
+    ]
+  },
+  {
+    "nome": "tirar_ato_fio_dup_c8",
+    "arquivo": "app/ponto/services/cartorio.py",
+    "antes": "transicionar_com_pauta(y, 'resolvido', None, ato=y.reconciliar,\n                                                               autorizar_ato=_liberar_fecho_fio_dup)",
+    "depois": "transicionar_com_pauta(y, 'resolvido', None,\n                                                               autorizar_ato=_liberar_fecho_fio_dup)",
+    "deve_cair": [
+      "app/chamados/tests/test_o168_fechadores_fora_do_gate.py:171",
+      "app/chamados/tests/test_o168_fechadores_fora_do_gate.py:221"
+    ]
+  },
+  {
+    "nome": "ignorar_autorizacao_do_ato",
+    "arquivo": "app/chamados/services/fecho_runtime.py",
+    "antes": "ato = partial(_executar_ato_autorizado, chamado, autorizar_ato, ato)",
+    "depois": "pass",
+    "deve_cair": [
+      "app/chamados/tests/test_e4b_c12_memoria.py:36"
+    ]
+  }
+]
+```
+
+```text
+FIO-DUP c8: passar os dois fechos do cartório por reconciliar
+
+OBRA: FIO-DUP
+
+Passa os atos de FIO-DUP e FIO-DUP-C8 por reconciliar e avalia
+a guarda do cartório dentro da transação do ato.
+Atualiza o texto dos sítios S37 e S38 no manifesto E4B.
+
+LEI-AKITA: origem=app/ponto/services/cartorio.py:1690, testemunha=app/chamados/tests/test_o168_fechadores_fora_do_gate.py:171, RED=app/chamados/tests/test_e4b_c12_memoria.py:36, quem-mais-le=app/chamados/models.py:734, juizes novos=0, padrao=juiz unico
+```
+
+## 03/12 14:18 · sessao f52f6a310650 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO — Dos 37 FAIL do anexo, classifiquei 2 como R, 27 como F e 0 como L. Oito ficaram para decisão da sessão. A catraca passou com 35 testes (`rc=0`). O verde dos módulos Django segue [nao verificado]. `docs/LEIS.md:79`, `escala/models.py:108`, `core/tests/test_medida_turno_do_par.py:566`
+
+No 12x36 e no comercial, o adicional noturno do motor voltou a usar a pausa batida. A pausa pré-assinalada continua entrando no desconto contratual e no carimbo da jornada líquida. O `DiaPago` da versão `motor` recebe o adicional do período. A releitura v3 usa o carimbo para recalcular o noturno, e a equivalência entre as duas leituras segue [nao verificado]. `ponto/motor_calculo_v2.py:3011`, `ponto/motor_calculo_v2.py:3488`, `ponto/services/dia_pago.py:203`, `ponto/calculador/periodo.py:741`
+
+**Triagem dos 37 blocos.** `—` indica caso fora de R/F/L, com a asserção preservada. `NV` significa `[nao verificado]` para o `rc` do módulo Django. Em F, `True` é declarado na fixture e a asserção original é preservada. `docs/LEIS.md:79`, `escala/models.py:108`
+
+| Teste | Classe R/F/L | Regra citada | Mudança ou decisão da sessão | rc | [nao verificado]
+|---|---|---|---|---|
+| DiaPago `MORDE_intra_e_HE` | F | O dia sem batida «tem intra indenizada» em `ponto/tests/test_dia_pago_soma.py:170` | `DP-12x36=True` | NV |
+| Feriado `B1_o_dia_em_dobra` | F | O dia paga 480 de HE100 e 60 de intra em `ponto/tests/test_feriado_sem_limite_do_suprimido.py:203` | `COM=True` | NV |
+| Feriado `CONTROLE_o_mesmo_dia` | F | Controle da mesma geometria sem feriado, com 60 de intra em `ponto/tests/test_feriado_sem_limite_do_suprimido.py:192` | `COM=True` | NV |
+| Feriado `SEM_PAUSA_noturna_da_dobra` | F | «S 60 → 420», saindo dos diurnos, em `ponto/tests/test_feriado_sem_limite_do_suprimido.py:185` | `COM=True` | NV |
+| Noturno `sem_intervalo_batido_conta_janela_cheia` | F | «Intra suprimida/indenizada» em `ponto/tests/test_noturno_desconta_intervalo.py:61` | `NI_1236=True` | NV |
+| Troca `G03_substituto` | R | «AN igual ao do mesmo turno sem troca» em `ponto/tests/test_o10b_editar_dia_troca.py:186` | Corrigida a entrada do cálculo de AN no motor | NV |
+| O280 `B_O273` | F | L-097 com «60 suprimidos e indenizados» em `ponto/tests/test_o280_bateria_da_lei.py:2696` | `D12=True` | NV |
+| O280 `FC4` | F | Feriado sem dobra, com intra de 60, em `ponto/tests/test_o280_bateria_da_lei.py:6293` | `D12=True` | NV |
+| O280 `FC5` | F | Dia comum, «os 60 são a intra», em `ponto/tests/test_o280_bateria_da_lei.py:6299` | `COM=True` | NV |
+| O280 `FC6` | F | Controle do mesmo suprimido, com 120 de excesso, em `ponto/tests/test_o280_bateria_da_lei.py:6298` | `COM=True` | NV |
+| O280 `FN1` | F | 60 suprimidos saem dos diurnos da dobra em `ponto/tests/test_o280_bateria_da_lei.py:6207` | `N12=True` | NV |
+| O280 `FS1` | F | «540 trabalhados, 60 indenizados» em `ponto/tests/test_o280_bateria_da_lei.py:6157` | `COM=True` | NV |
+| O280 `FS3` | F | Dobra de 720 menos 60 de intra no cenário indenizado em `ponto/tests/test_o280_bateria_da_lei.py:6136` e `:6173` | `D12=True` | NV |
+| O280 `FS5` | F | 60 suprimidos saem dos diurnos em `ponto/tests/test_o280_bateria_da_lei.py:6198` | `N12=True` | NV |
+| O280 `A15` | — | Envelope de 26 h, com asserção de 1.439 trabalhados em `ponto/tests/test_o280_bateria_da_lei.py:2556` | Para provar o fecho, o teste deve cobrar o span bruto ou o trabalhado líquido da L-031? | NV |
+| O280 `A6` | F | «60 suprimidos indenizados» em `ponto/tests/test_o280_bateria_da_lei.py:2277` | `D12=True` | NV |
+| O280 `A6b` | F | «60 min de intervalo suprimido indenizado» em `ponto/tests/test_o280_bateria_da_lei.py:2347` | `COM=True` | NV |
+| O280 `A7` | — | Borda de 26 h e asserção de 1.560 trabalhados em `ponto/tests/test_o280_bateria_da_lei.py:2360` | A borda deve cobrar o span bruto ou o trabalhado líquido? | NV |
+| O280 `A9` | — | L-073 e testemunha do par futuro com 900 trabalhados em `ponto/tests/test_o280_bateria_da_lei.py:2397` | A testemunha do futuro deve cobrar o span bruto ou o trabalhado líquido? | NV |
+| O280 `v3_A6_e_A6b`, A6 | F | 60 suprimidos indenizados com excesso real em `ponto/tests/test_o280_bateria_da_lei.py:3939` | `D12=True` | NV |
+| O280 `v3_A6_e_A6b`, A6b | F | «Mínimo 60, gozado 0 → 60» em `ponto/tests/test_o280_bateria_da_lei.py:3940` | `COM=True` | NV |
+| O280 `v3_A9` | — | Mesmo total da testemunha do futuro em `ponto/tests/test_o280_bateria_da_lei.py:4866` | O v3 deve cobrar o span bruto ou o trabalhado líquido? | NV |
+| O280 `v3_A_a_resposta`, A6 | F | Cenário dos «60 suprimidos indenizados» reaplicado à releitura em `ponto/tests/test_o280_bateria_da_lei.py:2277` e `:4749` | `D12=True` no subcaso | NV |
+| O280 `v3_A_a_resposta`, A6b | F | Cenário dos «60 min de intervalo suprimido indenizado» em `ponto/tests/test_o280_bateria_da_lei.py:2347` e `:4752` | `COM=True` no subcaso | NV |
+| O280 `v3_A_a_resposta`, A7 | — | Releitura da borda com 1.560 trabalhados em `ponto/tests/test_o280_bateria_da_lei.py:4755` | A borda em v3 deve cobrar o span bruto ou o trabalhado líquido? | NV |
+| O280 `v3_A_a_resposta`, A15 | — | Releitura do envelope com 1.439 trabalhados em `ponto/tests/test_o280_bateria_da_lei.py:4774` | O caso em v3 deve cobrar o span bruto ou o trabalhado líquido? | NV |
+| O280 `I26-E2` | — | L-084/L-093 fixam o teto como `660 − 630` em `ponto/tests/test_o280_bateria_da_lei.py:5874` | O teto deve usar o realizado líquido da L-031 ou o cenário deve declarar `D12=True`? | NV |
+| O280 `I26-E5` | — | L-084/L-093, controle com janela cadastrada e teto `660 − 540` em `ponto/tests/test_o280_bateria_da_lei.py:5892` e `:5902` | O controle deve usar o realizado líquido ou declarar `D12=True`? | NV |
+| O280 `v3_B_P4b` | F | Um só turno, com «60 min suprimidos e indenizados», em `ponto/tests/test_o280_bateria_da_lei.py:5403` | `D12=True` | NV |
+| O287 `B17`, rubricas | F | L-090/L-085 e «o intervalo não gozado se indeniza» em `ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:267` | `N12=True` | NV |
+| O287 `B17`, soma das competências | F | L-090 conserva o total do mesmo turno indenizado em `ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:269` | Mesma fixture de B17 | NV |
+| O287 `B21`, rubricas | F | Mesmo turno de B17 com 60 de intra, em `ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:281` | `N12=True` | NV |
+| O287 `B21`, soma de trabalho e abono | F | Uma jornada paga no mesmo cenário de B21 em `ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:315` | Mesma fixture de B21 | NV |
+| O287 `caso_a_caso`, B19 | F | L-084 e 60 de intervalo não gozado indenizados em `ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:201` | `N12=True` | NV |
+| O287 `caso_a_caso`, B22 | F | R3/L-115 e par fechado com «intervalo indenizado» em `ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:209` | `N12=True` | NV |
+| V3 dobra `MORDE_gemeos_sem_pausa` | F | A dobra retira 60 suprimidos em `ponto/tests/test_v3_dobra_split_noturno_porta.py:88` | `N6=True` | NV |
+| Core `CATRACA_linhas_reais_congeladas` | R | Registro das ocorrências A1/B1 e nomeadas em `core/tests/test_medida_turno_do_par.py:25` | Atualizados 11 endereços do motor em `core/tests/test_medida_turno_do_par.py:254` | **0** |
+
+**RED e mutantes.** As sondas em memória, com a aritmética do motor da cópia, deram `rc=1` em `edf254f7d` e `rc=0` com a cura para as verificações correspondentes aos dois RED da c1. O mutante que força sempre o caminho indenizável morreu no caso `False`. O mutante que remove a guarda da flag e pré-assinala também com `True` morreu no caso `True`. O mutante que volta a alimentar o AN com a janela contratual morreu com **360 contra 420 minutos**, a mesma falha observada na c1 pela sonda do novo RED. `ponto/tests/test_he_intra_dobrada.py:78`, `ponto/tests/test_e3_metade_intervalo_cadastrado.py:152`, `ponto/tests/test_noturno_desconta_intervalo.py:66`, `ponto/motor_calculo_v2.py:2058`
+
+A execução integral de `red_c1`, `red_c1b`, dos módulos afetados e dos vizinhos está **[nao verificado]**. O Python disponível retornou `ModuleNotFoundError` para `django.test`, e a configuração da suíte aponta para PostgreSQL. `requirements.txt:13`, `config/settings/ci.py:6`
+
+```text
+INTERVALO c2: preservar o adicional noturno na pausa pré-assinalada
+
+OBRA: INTERVALO-PRE-ASSINALADO-CONTRATO
+
+Manter a pausa contratual no cálculo da jornada líquida e usar a pausa batida
+no adicional noturno do motor. Declarar a flag nas fixtures indenizáveis
+e registrar os endereços deslocados da catraca.
+
+LEI-AKITA: origem=app/ponto/motor_calculo_v2.py:2058, testemunha=TipoEscala.intervalo_indenizavel pelo DNA do dia, RED=test_RED_L031_pausa_ausente_obedece_ao_vinculo_do_dia + test_ESTRUTURAL_o_motor_LE_intervalo_indenizavel + test_RED_L031_pausa_pre_assinalada_nao_reduz_adicional_noturno, quem-mais-le=motor (total:363, dobra:1937, limite de HE:1960) + DiaPago (app/ponto/services/dia_pago.py:203) + exportação (app/folha/porta_export.py:550) + calculador (app/ponto/calculador/periodo.py:741) + espelho/PDF (app/relatorios/pdf_espelho.py:850), juizes novos=0, padrao=celula soberana
+```
 
 ## 03/12 14:11 · sessao 88c45fd59b87 · E4C-F5-82-FALTA · construtor · origem=Code
 
@@ -621,83 +812,4 @@ A cópia permite localizar as decisões e colisões. A correspondência criptogr
 
 Se a retirada da tupla eliminar a própria fonte da proteção seletiva, a pergunta residual é de onde ler o escopo dessa proteção. A L-113 x DINHEIRO 2 manda preservar a seleção, a decisão posterior exclui 10 e o BACKLOG manda retirar a tupla manual. O conjunto de competências pagas sozinho não distingue as três regras. `app/docs/LEIS.md:156`, `app/docs/PROMPTS.md:2967`, `app/docs/BACKLOG.md:2415`.
 
-## 03/12 13:00 · sessao 7ee1c53f4b18 · - · - · origem=Ronald (tmux)
-
-O corte de pagamento está em `app/docs/BACKLOG.md:2415`. O juiz deve consultar o K6, `competencia_entregue`, e a marca efetiva do cadastro por empresa, mês e ano. O K6 consulta a última exportação pela ordem `(gerado_em, pk)` e exige `invalidada_em IS NULL`. A revogação da última sem substituta deixa a competência sem entrega, ainda que haja versões anteriores. `app/folha/export.py:661–699` `app/folha/models.py:192–226`
-
-- `marcos_da_competencia['paga']` hoje consulta holerite de lote publicado, por `empresa_folha` ou pela empresa do cadastro como fallback. `['exportada']` já consulta K6. `['aprovada']` consulta `FechamentoMensal.status` aprovado/exportado. O status individual tem `aberto`, `aprovado` e `exportado`; a tranca K4/K7 consulta `PeriodoFechado.reaberto_em IS NULL`. `app/ponto/services/fechamento.py:1591–1607,1648–1685` `app/ponto/models.py:401–413`
-- K9 combina K6 com holerite publicado do próprio colaborador. A condição do holerite tem corte próprio, referente ao papel que chegou à pessoa, e deve continuar distinta da resposta de pagamento. `app/folha/export.py:702–733` `app/core/juizes.py:341–360`
-- A guarda de dinheiro combina a tupla manual `(9, 2026)` com K6. A L-113 permite recálculo de exportadas fora da guarda e o corte de 25/11 trata 10/2026 paga fora, sem TXT, pela L-113 e lista ao DP. O precedente de ampliar a guarda a todas as exportadas foi superado. `app/ponto/services/fechamento.py:37–51,1688–1700` `app/docs/LEIS.md:155–156` `app/docs/PROMPTS.md:2967` `app/docs/RELATO.md:1079`
-
-Não localizei model, campo ou tela de pagamento externo. Os pontos consultados de admin são `app/folha/admin.py:1–2` e `app/ponto/admin.py:1–48`. A busca lexical por `competencia_ja_paga` e pagamento externo no código retornou somente comentários sobre o fato. `app/ponto/services/fechamento.py:585` `app/ponto/services/cartorio.py:298–313` `app/ponto/management/commands/passivo_disputa_retro.py:34–38`
-
-O corte requer cadastro por tripla, migration, tela admin que permita marcar e desfazer pela mesma porta, trilha de usuário, antes, depois e motivo. A trilha pode usar a infraestrutura existente. A carga abrange competências anteriores a 09/2026 de todas as empresas, e o pouso prevê a marcação de 10/2026 das empresas 2, 3 e 4 na tela. `app/docs/BACKLOG.md:2415` `app/docs/CORTES.md:577` `app/docs/LEIS.md:64–65` `app/core/models.py:285–307` `app/core/observ.py:94–106,137–141`
-
-Casos pela regra, em fixtures:
-
-| Cadastro e competência | Resultado do leitor |
-|---|---|
-| Emp2, 09/2026, TXT vigente, sem marca e sem holerite | Paga. `app/docs/BACKLOG.md:2415` `app/folha/tests/test_k6_competencia_entregue.py:65–70` |
-| Emp2, 10/2026, marca efetiva e sem TXT | Paga; K6 responde sem entrega. Desfeita a marca, deixa de ser paga se continuar sem TXT. `app/docs/CORTES.md:577` `app/folha/export.py:693–699` |
-| Emp2, 11/2026, sem marca nem TXT, FM aprovado ou holerite isolado | Paga = falso; aprovação e holerite são fatos distintos. `app/docs/BACKLOG.md:2415` `app/ponto/services/fechamento.py:1663–1670` |
-| Emp2, 09/2026, último TXT revogado sem marca; depois nova exportação vigente | Paga = falso após revogar, verdadeiro com a substituta. Com marca externa efetiva, a revogação não muda o resultado de paga. `app/docs/BACKLOG.md:2415` `app/folha/tests/test_k6_competencia_entregue.py:72–91` |
-| Pergunta ressuscitada cujo dia é pago fora ou entregue, comparada à de competência aberta | Primeiro caso vai à lista textual do DP; segundo fica com o admin, que pode resolver ou cobrar. `app/docs/CORTES.md:594` |
-
-Censo adicional de consumidores que podem confundir entrega com pagamento: autorização de HE consulta K6 para disparar Pauta DP. A pauta pago × devido recusa sem K6 como aberta e usa FM gravado como pago, portanto não prova o valor externo. O passivo validado consulta K6 para decidir REGEN e Pauta DP. `app/ponto/services/autorizacao_he_periodo.py:113–118,286–296` `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:121–141` `app/chamados/services/passivo_validado.py:121–134,405–410,479–506`
-
-A confirmação criptográfica do SHA ficou `[nao verificado]`: a pasta fornecida não possui metadados Git acessíveis.
-
-## 03/12 12:58 · sessao ccc23ffe54f7 · FIO-DUP · construtor · origem=Code
-
-**RESUMO — Retirada a única entrada pedida. O selo deu rc 1 com a linha e rc 0 após a retirada.** `app/core/tests/testes_sem_relogio.txt:90`, `app/core/tests/test_selo_teste_sem_relogio.py:72`
-
-| item | sitio | RED | rc |
-|---|---|---|---|
-| Selo com a entrada | `app/core/tests/test_selo_teste_sem_relogio.py:74` | Mutante: manter a linha removida. Só `test_a_lista_so_encolhe` falhou e apontou a entrada obsoleta. | 1 |
-| Selo após a retirada | `app/core/tests/test_selo_teste_sem_relogio.py:66` | Os três testes passaram. | 0 |
-| `chamados.tests.test_fio_disputa_resolvido` | `app/chamados/tests/test_fio_disputa_resolvido.py:23` | Execução depende de banco. | [nao verificado] |
-
-Os dois retornos do selo vieram das asserções originais, executadas com `unittest.TestCase` em memória porque o Django estava indisponível. O selo verifica a entrada individual e o placar também lê o arquivo para contar as entradas. `app/core/tests/test_selo_teste_sem_relogio.py:18`, `app/core/tests/test_selo_teste_sem_relogio.py:62`, `bin/placar_code.sh:458`
-
-```text
-OBRA: FIO-DUP
-
-Retira a entrada obsoleta de test_fio_disputa_resolvido da lista de testes sem relógio. [nao verificado]
-
-LEI-AKITA (origem=app/core/tests/testes_sem_relogio.txt:90, testemunha=core/tests/test_selo_teste_sem_relogio.py, RED=test_a_lista_so_encolhe, quem-mais-le=so o selo, juizes novos=0, padrao=n/a (instrumento))
-```
-
-## 03/12 12:57 · sessao c71b1004b153 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
-
-RESUMO — c7 aplicada em três arquivos de teste. As 18 ocorrências de fixtures e do selo passaram localmente. O col476 publicou o Plano de Folgas na projeção em memória. Os quatro testes com banco e o `--only` completo ficam [nao verificado]. (`test_e3_degrau_dono_e_porta.py:365,636,757`, `test_retrato_por_que_por_dia.py:565–674`, `test_raiz_disputa_col476.py:119–148`) [nao verificado]
-
-| item | sitio | antes | depois | rc |
-|---|---|---|---|---|
-| Fixtures C | `test_e3_degrau_dono_e_porta.py:365,636,757` | Nove `AttributeError` por falta de `_cels` | Três adições de `_cels={}`. Os seis métodos que cobrem as nove ocorrências passaram. | `1 → 0` |
-| Col476 B | `test_raiz_disputa_col476.py:119–148,198–270` | `nada`, sem porta | `admin / porta_acao / plano_folgas` para 25/10, com as asserções FD preservadas. | Projeção `0`; clique e POST [nao verificado] |
-| Selo AST B | `test_retrato_por_que_por_dia.py:565–674,1050–1061,1088–1095` | `motivo` caía em `FORMA NAO RESOLVIDA` | O scanner segue a atribuição e os retornos textuais do helper. A fonte real emite `sem_celula` e os sete códigos do modelo. Os 57 testes extraídos passaram. | `1 → 0` | [nao verificado]
-| RED novo | `test_retrato_por_que_por_dia.py:1178–1194` | O scanner antigo rejeita a atribuição válida. | O teste exige `SEM ROTULO` para o literal novo e `FORMA NAO RESOLVIDA` para o retorno computado. O mutante que lê apenas o último `return` omite o literal e derruba o teste. | RED `1`, GREEN `0`, MUT `1` | [nao verificado]
-| MORDE | `test_retrato_por_que_por_dia.py:547–552,1103–1125,1178–1363,1392–1395,1443–1447,1478–1485` | Mutações definidas pelos controles | Os 42 controles passaram. As sondas com as mutações em memória reprovaram nas asserções correspondentes. | Controles `0`, mutantes `1` |
-| RED_base `90cc0adb0` | `test_os6_fio_unico_sem_banco.py:157–162,173–198` | Produção c5 com os testes da cópia c7 | Quatro falhas de asserção em três métodos, cobrindo o fio em duas datas, o bloqueio e o destino legado. | `1` em memória |
-
-Reproduzi em memória cinco mutações da c6, todas com `rc 1` no alvo:
-
-| item | sitio | antes | depois | rc |
-|---|---|---|---|---|
-| Fio único | `tarefa_do_dia.py:774–782`, `test_os6_fio_unico_sem_banco.py:159` | Publicação administrativa | Suprimir a publicação devolve `colab` e `nada` onde se espera `admin`. | `1` |
-| Seletor da indefinida | `portas_retencao.py:49–52`, `test_os6_fio_unico_sem_banco.py:159` | Seletor da tela | Trocar o seletor por `True` provoca as mesmas duas falhas. | `1` |
-| Escritor | `cartorio.py:1908–1911`, `test_os6_lastro_sem_banco.py:39` | Ata com `[41, 42]` | Suprimir a gravação retira `chamados_acusadores` da ata. | `1` |
-| Propagador | `export.py:1410–1413`, `test_os6_lastro_sem_banco.py:62` | Dia retido com `(41, 42)` | Forçar `()` elimina os IDs da saída. | `1` |
-| Legado | `portas_retencao.py:251–257`, `test_os6_fio_unico_sem_banco.py:194–198` | Link de ausência para o colaborador da linha | Esvaziar os destinos gravados faz a sonda receber “Validar no fio” em vez de “Conferir ausência”. | `1` |
-
-A execução de `manage.py test` parou no import de `django.core`, com `rc 1`. O recorte de cópia por `suite.sh --only` usa `ssh`. O GREEN integral e a certificação pelo Code e pelo opus ficam [nao verificado]. (`manage.py:9–16`, `bin/suite.sh:320–329`)
-
-```text
-OBRA: FIM-DE-SEMANA-JA-OS-6-DO-RETRATO
-
-Alinha as fixtures e o selo de rótulos ao fio publicado pela tarefa do dia [nao verificado]
-
-LEI-AKITA (origem=chamados/services/tarefa_do_dia.py:774–782, testemunha=folha/tests/test_raiz_disputa_col476.py:119–148 e folha/tests/test_retrato_por_que_por_dia.py:1178–1194, RED=scanner anterior e mutante que lê apenas o último retorno rc 1 em memória e RED_base 90cc0adb0 rc 1 em memória, quem-mais-le=folha/fora_da_folha.py:70–83 e chamados/services/vigia_fio.py:391, juizes novos=0, padrao=juiz unico)
-```
-
-_9923 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9926 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
