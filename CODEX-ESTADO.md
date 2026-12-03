@@ -1,7 +1,85 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 08:15** · publicado em **03/12/2026 08:17** (UTC-3)
+> Ultima resposta processada: **03/12/2026 08:23** · publicado em **03/12/2026 08:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 08:23 · sessao 8d1af4160d84 · ABONO-X-SAIDA-ANTECIPADA · construtor · origem=Code
+
+RESUMO: parcial paga abona 240 min sem trabalho e respeita o teto de 180 min no caso com par fechado | proximo: Code rodar o RED-CERTO e a suíte, depois Opus verificar | onde: escala/utils.py:2146
+
+A grade usa o cálculo existente de cobertura e limita o abono ao saldo entre previsto e trabalhado. O teste usa uma pausa prevista de 12h a 13h na célula e o modo duração para que o par fechado de 12h a 17h some 300 minutos trabalhados. [escala/utils.py:2146](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/escala/utils.py:2146) [escala/tests/test_abono_parcial_sem_par_fechado.py:20](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/escala/tests/test_abono_parcial_sem_par_fechado.py:20) [nao verificado]
+
+- **Antes da cura**, C1 e C2 falharam com `240 != 0`. C3 passou como contra-prova. Com a cura, os três passaram em memória. [escala/tests/test_abono_parcial_sem_par_fechado.py:52](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/escala/tests/test_abono_parcial_sem_par_fechado.py:52) [nao verificado]
+- **Mutantes em memória.** Remover `trabalhado == 0 or` da condição fez C1 e C2 voltarem a 0. Trocar `round(min(saldo, coberto), 2)` por `round(coberto, 2)` fez C3 retornar 240 em vez de 180. [escala/utils.py:2147](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/escala/utils.py:2147) [escala/utils.py:2164](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/escala/utils.py:2164)
+
+A mensagem de commit manteve `padrao=juiz unico` e registrou como `retratar_exportada`, `_gravado_x_grade` e `_cumprido` leem o abono e em que condições seus resultados podem mudar. [docs/ABONO-X-SAIDA-ANTECIPADA.commit.txt:4](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/docs/ABONO-X-SAIDA-ANTECIPADA.commit.txt:4) [nao verificado]
+
+A catraca passou nos 35 testes em memória. A execução pelo Django parou na importação do framework. Suíte Django e efeitos em produção ficam **[nao verificado]**. [core/tests/test_medida_turno_do_par.py:28](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/core/tests/test_medida_turno_do_par.py:28) [manage.py:11](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/manage.py:11) [nao verificado]
+
+## 03/12 08:21 · sessao 885de946f5c2 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
+
+RESUMO: cura e cinco REDs na cópia | proximo: certificação do Code e do Opus, seguida do smoke | onde: app/chamados/services/tarefa_do_dia.py:899
+
+A tarefa publica fio, dono e destinos no mesmo registro diário. `fora_da_folha` agrega esses fios, o lavrador grava os registros e o Retrato lê o balde por `DONO_DO_FIO`. A tabela de portas traduz os destinos gravados em links. `app/folha/fora_da_folha.py:221`, `app/folha/retrato_folha.py:230`, `app/folha/retrato_folha.py:1036`, `app/folha/retrato_folha.py:1273`, `app/folha/portas_retencao.py:118`
+
+| Caso | Resultado esperado na nova lavra |
+|---|---|
+| **col246 · 01/11** | **Sem ação disponível**, sem **Conferir chamado**, para o `cobrar` residual do anexo. O botão exige que o mesmo chamado esteja no lastro do protesto e na fila autorizada pela tarefa. `app/chamados/services/tarefa_do_dia.py:816`, `app/chamados/services/tarefa_do_dia.py:921`, `app/ponto/services/cartorio.py:1910` |
+| **col327 · 10/11** | **Admin** com **Conferir ausência**. `PARCIAL_SEM_PERIODO` autoriza a lista de ausências filtrada pelo colaborador e pelo dia. Cobertura incidental fica fora da escolha do destino. `app/chamados/services/tarefa_do_dia.py:928`, `app/folha/portas_retencao.py:77` |
+| **col476 · 25/10** | **Admin** com **Plano de Folgas** em **10/2026**, para o vínculo e ciclo do literal. Sem vínculo, a porta é **Vínculo da escala**. Fora dos ciclos do Plano, é o editor da agenda. A asserção anterior foi invertida para exigir o dono junto com o Plano. `app/chamados/services/tarefa_do_dia.py:879`, `app/folha/portas_retencao.py:83`, `app/folha/tests/test_raiz_disputa_col476.py:140` |
+| **col265 · 31/10** | A porta existente é **Validar no fio**. Resposta legível e âncora elegível no modal dão **Admin** e botão datado. Se a pergunta 52184 ainda cair em `passivo_sem_linha` sem outra ação alcançável, o dia fica em **Sem leitura (sistema)**, sem botão. A elegibilidade atual em produção está [nao verificado]. `app/chamados/services/tarefa_do_dia.py:157`, `app/chamados/services/tarefa_do_dia.py:467`, `app/chamados/services/tarefa_do_dia.py:946`, `app/chamados/urls.py:39` |
+
+Lista, barra, pílulas, Raio-X e PDF do Retrato compartilham o recorte. O vigia de retido calado lê o balde e conta os dias sem leitura separadamente. O vigia do fio consome a publicação diária, e a pauta dos discordantes lê o fio diário da tarefa. O TXT e o PDF de retidos continuam usando a classificação do export. `app/folha/views_retrato.py:232`, `app/folha/views_retrato.py:260`, `app/folha/views_retrato.py:394`, `app/folha/views_retrato.py:520`, `app/folha/retrato_folha.py:853`, `app/folha/vigia_retido_calado.py:78`, `app/chamados/services/vigia_fio.py:636`, `app/ponto/services/pautas_dos_discordantes.py:84`, `app/folha/export.py:1336`, `app/folha/views.py:867`
+
+**Legado.** Sem relavra, o balde gravado permanece. Destinos causais diários antigos ficam ocultos porque a foto não registrou o dono por dia. As portas gerais do legado ainda exigem fio com dono. Uma ata antiga de cobrança sem lastro também fica sem **Conferir chamado** até que o cartório grave esse lastro. `app/folha/retrato_folha.py:473`, `app/folha/retrato_folha.py:1025`, `app/chamados/services/tarefa_do_dia.py:921`, `app/ponto/services/cartorio.py:1906`
+
+### RED-CERTO
+
+Os cinco testes falharam por asserção na base `8cca5719b`, passaram com a cura e cada um falhou com seu mutante em memória. O recorte local passou **16 testes com dublês** e **57 testes sem banco**. A certificação e a execução Django integral estão [nao verificado]. `app/folha/tests/test_e4c_f5_instante_destinos_da_retencao.py:14`, `app/folha/tests/test_retrato_porta_pelo_motivo.py:201`, `app/folha/tests/test_retrato_porta_pelo_motivo.py:350`, `app/chamados/tests/test_e3_r3_c6_sem_banco.py:60`
+
+| RED | Mutante que falhou |
+|---|---|
+| Chamado | Tirar o filtro pelo lastro e aceitar qualquer chamado da fila do dono. `app/folha/tests/test_e4c_f5_instante_destinos_da_retencao.py:35` |
+| Ausência parcial | Manter o endereço da ausência e suprimir a publicação do fio `admin`. `app/folha/tests/test_retrato_porta_pelo_motivo.py:350` |
+| Folga indefinida | Manter o endereço do Plano e suprimir a publicação do fio `admin` só para o Plano. `app/folha/tests/test_retrato_porta_pelo_motivo.py:201` |
+| Passivo e linha mista | Retirar `validar` dos destinos publicados. `app/folha/tests/test_retrato_porta_pelo_motivo.py:365` |
+| Propriedade fixa | Remover a guarda de `DONO_DO_FIO` da linha e deixar aparecer botão sem dono. `app/folha/tests/test_retrato_porta_pelo_motivo.py:411` |
+
+`bin/suite.sh --dir … --only … --seco` retornou **0** para 18 módulos. A execução efetiva ficou pendente porque a pista usa SSH e a rota local usa Docker e banco. O diff ficou na cópia, com o `HEAD` na base, conforme a restrição de escrita e a proibição de commit do brief. `bin/suite.sh:302`, `bin/suite.sh:325`, `bin/suite.sh:564`
+
+### Texto de smoke para Fernando
+
+> Fernando, na competência 11/2026 da empresa 2, abra o Retrato relavrado e confirme os dois casos já liberados. Na mesma tela, confira col246 sem botão, col327 em Admin com **Conferir ausência** em 10/11 e col476 em Admin com **Plano de Folgas** em outubro. Para col265, confira se **Validar no fio** abre a pergunta de 31/10. Se ainda aparecer **Sem leitura (sistema)**, registre se a pergunta 52184 segue em `passivo_sem_linha`. Resultado em produção [nao verificado].
+
+### Corpo preparado para o commit único [nao verificado]
+
+```text
+Publica fio e destinos do Retrato pela tarefa do dia
+
+Inverte a caracterização de col476 para exigir Admin junto ao Plano de Folgas.
+Leitores: lista, barra, Raio-X, PDF do Retrato, pílulas, vigia de retido
+calado, vigia do fio e pauta dos discordantes.
+
+LEI-AKITA: origem=app/chamados/services/tarefa_do_dia.py, testemunha=fio do cartorio via DONO_DO_FIO, RED=chamado/ausencia parcial/folga indefinida/passivo e linha mista/botao implica dono, quem-mais-le=lista/barra/Raio-X/PDF do Retrato/pilulas/vigia de retido calado/vigia do fio/pauta dos discordantes, juizes novos=0, padrao=Single Source of Truth
+OBRA: FIM-DE-SEMANA-JA-OS-6-DO-RETRATO
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+```
+
+## 03/12 08:19 · sessao 4f22e31f7c2d · PISTA3-CHROMIUM-SAI · verificador · origem=Code
+
+RESUMO: BLOQUEIA 2 | proximo: isolar a sonda do JavaScript servido e fazer falhas de CDP e do transporte saírem com diagnóstico e código 1 | onde: app/core/tests/smoke_feriado_chromium_controlado.js:245, app/core/tests/smoke_feriado_chromium.js:90
+
+1. **BLOQUEIA 1 continua.** O auxiliar abandonou a leitura do DOM. Atributos, inclusive quando escritos em `load` ou `DOMContentLoaded`, valores em `window.*`, console e `postMessage` por si só ficam fora do caminho que aceita o veredito. O binding nativo `window.smokeRegistra`, porém, está disponível no mesmo contexto padrão em que o HTML servido executa. O filtro confere sessão, nome do binding e contexto do frame principal. Qualquer script nesse contexto pode chamar o binding, inclusive de um listener tardio enquanto o auxiliar ainda coleta o sinal. A c8 aceita o payload sem distinguir qual script chamou. O lançador principal também expõe o binding à página e usa `pronto: true` do payload depois de conferir a identidade do documento. Reprodução ponta a ponta no Chromium: [nao verificado]. `smoke_feriado_chromium_controlado.js:173`, `:207–220`, `:244–251`, `:261–268`; `smoke_feriado_chromium.js:130`, `:182–196`, `:286`.
+
+2. **BLOQUEIA 2 continua.** A c8 registra `method` e motivo antes da guarda de `erroFatal` e fixa saída `1` para erros de comandos pendentes e erros emitidos pelo fd 3, inclusive no encerramento. Ainda há caminhos com saída `0`. Na simulação em memória, `Runtime.evaluate` com contexto destruído registrou o erro e preservou saída `0`, comportamento exigido pelo teste existente. `Page.navigate` com `errorText` sozinho produziu saída `0` e diagnóstico sem `method`. Um filho com código `2` no encerramento após `pronto` também deixou o lançador sair `0`. O fd 4 do lançador principal tem leitura, mas carece de tratamento `error` com diagnóstico do canal. `smoke_feriado_chromium.js:47–78`, `:87–95`, `:231–234`, `:302–325`; `test_smoke_feriado_chromium.py:176–183`, `:256–260`. [nao verificado]
+
+3. **Os três testes novos exercitam estas linhas.** A execução da suíte em Node e Chromium fica [nao verificado]. O teste de HTML cria um perfil temporário, o que exige escrita. `test_smoke_feriado_chromium.py:30–45`. [nao verificado]
+
+   - **Listener de `load`** — a primeira asserção reprovaria na c7 quando o marcador escrito pelo listener fosse lido. Na c8, o único sinal aceito vem do binding e, sem ele, o auxiliar devolve `documento atendido sem executar a sonda`. O teste cobre a escrita do atributo. `test_smoke_feriado_chromium.py:97–110`; `smoke_feriado_chromium_controlado.js` c7 `:184–201`, c8 `:215–217`, `:303–307`. [nao verificado]
+   - **Dois erros em voo** — na simulação com o lançador c7, a saída já era `1`, mas faltavam os dois eventos. Com a c8 apareceram ambos, em ordem, antes de `finally`. A asserção de eventos em `test_smoke_feriado_chromium.py:199–204` exige o diagnóstico antes da guarda em `smoke_feriado_chromium.js:47–52`.
+   - **Erro no fd 3 durante o encerramento** — com `finish` e `error` simulados, a c7 manteve o JSON de sucesso, sem diagnóstico do canal e com saída `0`. A c8 manteve o JSON, registrou `CDP fd 3` e saiu `1`. As asserções de `test_smoke_feriado_chromium.py:233–240` exercitam `smoke_feriado_chromium.js:48–50` e `:78`.
+
+4. **Escopo e tratamento de erros.** A comparação das duas cópias encontrou diferenças só nos três arquivos do delta, que não introduz `except` nem `.catch()`. Ainda assim, o auxiliar novo pode perder erro de pipe durante a limpeza: o listener chama `abort`, mas, depois de `navega()` resolver com o sinal, a limpeza só aguarda a promessa de fechamento, que resolve sem registrar nem propagar a causa. `delta.diff`; `smoke_feriado_chromium_controlado.js:193–200`, `:250–257`.
 
 ## 03/12 08:15 · sessao a2ac9ffcfd1c · PISTA3-CHROMIUM-SAI · construtor · origem=Code
 
@@ -1007,51 +1085,4 @@ def envelope():
 
 [truncado em 20000 de 50121 caracteres]
 
-## 03/12 07:34 · sessao fa264584bed5 · - · - · origem=Ronald (tmux)
-
-A contagem existente em `app/folha/fora_da_folha.py:186-191` pode ser a autoridade. Preserve `None` para férias com lista vazia ou ausência de leitura e preserve `0` para a lista publicada de furo vazia. O retrato já distingue esses casos, e `fora_da_folha` também deve chamar a autoridade ao publicar `dias`. A ordenação de `fora_da_folha` usa a contagem numérica da linha de furo. `app/folha/retrato_folha.py:1246-1255`, `app/folha/fora_da_folha.py:234,263-265,284`, `app/folha/tests/test_retrato_folha_quadros.py:1409-1418`.
-
-- Preview escreve travessão para `None` ou `0`. PDF de retidos escreve hífen para ambos. `app/folha/views.py:427-431`, `app/folha/retidos_pdf.py:89-97`.
-- Lista do retrato deixa `None` em branco e imprime `0`. Drawer omite o sufixo para `None` e imprime `· 0`. PDF do retrato deixa `None` em branco, imprime `0` e o ordena antes de `None` no mesmo dono. `app/templates/folha/_retrato_lista.html:66`, `app/templates/folha/_retrato_raiox.html:74`, `app/folha/views_retrato.py:407-409,450-456`, `app/folha/tests/test_retrato_pdf_pacote.py:386-390`.
-- Saldo trata os dois valores igualmente e mantém a faixa Cadastro. O recorte sem janela preserva o valor publicado. `app/folha/retrato_folha.py:459-465,1368-1379`.
-- O RED das férias vazias deve testar o valor antes da formatação além das apresentações. Remover a conversão para `None` faz a autoridade voltar a devolver `0`, embora as duas saídas formatadas permaneçam idênticas. `app/folha/fora_da_folha.py:186-191`, `app/folha/views.py:427-431`, `app/folha/retidos_pdf.py:89-97`.
-- As guardas de `furos_por_dia` limitam os detalhes de marcos e a severidade. A ausência de data no retorno também ocorre quando todos os marcos foram batidos. A matriz precisa manter a retenção publicada por discordância, conforme o teste existente. `app/relatorios/furos.py:198-208`, `app/folha/tests/test_raiox_dias_deriva.py:118-119`.
-- `fonte unica` e `juiz unico` estão no glossário. `app/docs/GLOSSARIO.md:11-12`.
-- O wrapper efetivo requer SSH e pode criar um commit e uma ref da cópia suja. O fallback usa Docker e rede. `--seco` termina antes das rotas. `bin/suite.sh:302-308,321-329,385-386,427-446,552-566`.
-
-## 03/12 07:33 · sessao 6c2218f9ac51 · - · - · origem=Ronald (tmux)
-
-O login e o refresh recusam toda situação diferente de `ativo`. A batida aceita `ativo` e `afastado` e tem códigos próprios para `desligado`, `ferias` e valores inválidos. A migração pode preservar os três contratos fazendo `esta_desligado` devolver o motivo de recusa conforme a operação e mantendo a chamada padrão como predicado booleano de desligamento. [api/login_helpers.py](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/api/login_helpers.py:141), [api/views.py](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/api/views.py:117), [api/tests/test_l030_batida_pela_porta.py](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/api/tests/test_l030_batida_pela_porta.py:65)
-
-O RED focal executado com a função da base e autenticação simulada confirmou 403 e `colab_inativo` para afastado. A asserção da mensagem falhou com `Colaborador desligado.` O diagnóstico de login também calcula a recusa pela situação crua e pode consumir a mesma decisão. [api/login_helpers.py](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/api/login_helpers.py:38), [diagnostico_login.py](/home/ronald/wt-codex-situacao-leitor-cru-050637/app/colaboradores/management/commands/diagnostico_login.py:36)
-
-A execução integral do recorte ficou [nao verificado]. A rota do wrapper usa SSH e grava referência Git, com fallback para Docker. `--seco` permite conferir os argumentos dentro das restrições. [suite.sh](/home/ronald/wt-codex-situacao-leitor-cru-050637/bin/suite.sh:302), [rota SSH](/home/ronald/wt-codex-situacao-leitor-cru-050637/bin/suite.sh:379), [referência Git](/home/ronald/wt-codex-situacao-leitor-cru-050637/bin/suite.sh:441), [fallback Docker](/home/ronald/wt-codex-situacao-leitor-cru-050637/bin/suite.sh:564) [nao verificado]
-
-## 03/12 07:33 · sessao df5d2c3c773f · E4C-F5-82-FALTA · construtor · origem=Code
-
-RESUMO: teste AST passou sobre o fonte da base e falhou nas duas mutações esperadas | proximo: Code rodar o `--only` e certificar | onde: app/chamados/tests/test_c2_endpoints_janela.py:59–84
-
-A única alteração da cópia está no teste. Ele verifica a chamada a `chamados_visiveis_colab` por `Name` ou `Attribute`, aceita apelido de import e rejeita fatias com limite superior literal `30`, inclusive em funções aninhadas. `git diff --check` passou. (app/chamados/tests/test_c2_endpoints_janela.py:4,59–84)
-
-**RED-CERTO em memória**, com o método isolado e o fonte de `api/views.py` lido do hash `ba3dec0ba58f8490e1eeb1c0d181229e259877ad`:
-
-- **Base:** a versão antiga falhou na busca pelo nome no recorte. A versão AST passou as duas asserções. (app/chamados/tests/test_c2_endpoints_janela.py:59–84, app/api/views.py:965,1006–1007)
-- **Cópia inline:** mantive o import e troquei a chamada pela cópia da consulta do juiz no próprio GET. Falhou na asserção que exige a chamada. (app/api/views.py:1006–1007, app/chamados/services/janela_colab.py:49–74, app/chamados/tests/test_c2_endpoints_janela.py:73–79)
-- **Teto de 30:** mantive a chamada e inseri `chamados = chamados[:30]` após a ordenação. Falhou na asserção da fatia. (app/api/views.py:1007–1015, app/chamados/tests/test_c2_endpoints_janela.py:80–84)
-
-**`--only chamados.tests.test_c2_endpoints_janela`: [nao verificado].** O recorte oficial exige pista remota ou Docker com banco, operações vedadas nesta volta. (bin/suite.sh:320–329,561–566)
-
-Mensagem do commit único para o Code. `HEAD` segue em `ba3dec0ba58f8490e1eeb1c0d181229e259877ad`. (app/docs/LEIS.md:147)
-
-```text
-E4C-F5-82-FALTA c15 (Codex construtor): test_api_v2_usa_o_juiz_unico pergunta por AST, sem recorte de 2.200 caracteres (tri14 item 1)
-
-Verifica no corpo de api_chamados_v2 a chamada ao juiz e a ausência de fatia
-com limite superior 30. Os mutantes em memória falham nas respectivas
-asserções em app/chamados/tests/test_c2_endpoints_janela.py:73–84.
-
-LEI-AKITA: origem=app/chamados/tests/test_c2_endpoints_janela.py, testemunha=chamados_visiveis_colab, RED=mutantes da copia inline e do [:30], quem-mais-le=so o proprio teste, juizes novos=0, padrao=n/a (instrumento) [nao verificado]
-OBRA: E4C-F5-82-FALTA
-```
-
-_9796 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9799 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
