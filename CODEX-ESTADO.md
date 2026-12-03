@@ -1,7 +1,69 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 11:30** · publicado em **03/12/2026 11:32** (UTC-3)
+> Ultima resposta processada: **03/12/2026 11:34** · publicado em **03/12/2026 11:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 11:34 · sessao b5f2fdeec7bb · INVENTARIO-PELA-REGRA · sonda · origem=Code
+
+RESUMO — S2 **339** · S3 **382** · S4 **54** colaboradores. `sonda/anexos:6`
+
+```text
+{"secao": "S2_AGREGADO", "n": 339, "n_por_total": {"1,0": 56, "2,0": 21, "outro": 262}, "combinacoes": [{"pausa_zero": false, "intervalo_indenizavel": false, "pre_assinalada_no_juiz": false, "n_dias": 154}, {"pausa_zero": false, "intervalo_indenizavel": false, "pre_assinalada_no_juiz": true, "n_dias": 21}, {"pausa_zero": false, "intervalo_indenizavel": true, "pre_assinalada_no_juiz": false, "n_dias": 4}, {"pausa_zero": false, "intervalo_indenizavel": true, "pre_assinalada_no_juiz": true, "n_dias": 9}, {"pausa_zero": true, "intervalo_indenizavel": false, "pre_assinalada_no_juiz": false, "n_dias": 10}, {"pausa_zero": true, "intervalo_indenizavel": false, "pre_assinalada_no_juiz": true, "n_dias": 568}, {"pausa_zero": true, "intervalo_indenizavel": true, "pre_assinalada_no_juiz": false, "n_dias": 0}, {"pausa_zero": true, "intervalo_indenizavel": true, "pre_assinalada_no_juiz": true, "n_dias": 1669}, {"pausa_zero": false, "intervalo_indenizavel": false, "pre_assinalada_no_juiz": null, "n_dias": 8}, {"pausa_zero": true, "intervalo_indenizavel": false, "pre_assinalada_no_juiz": null, "n_dias": 17}, {"pausa_zero": true, "intervalo_indenizavel": null, "pre_assinalada_no_juiz": null, "n_dias": 1}, {"pausa_zero": true, "intervalo_indenizavel": true, "pre_assinalada_no_juiz": null, "n_dias": 10}, {"pausa_zero": null, "intervalo_indenizavel": null, "pre_assinalada_no_juiz": null, "n_dias": 6}, {"pausa_zero": false, "intervalo_indenizavel": true, "pre_assinalada_no_juiz": null, "n_dias": 1}], "quadrantes_o49": [{"intra_gravada": false, "intervalo_indenizavel": false, "n_dias": 3129}, {"intra_gravada": false, "intervalo_indenizavel": true, "n_dias": 633}, {"intra_gravada": true, "intervalo_indenizavel": false, "n_dias": 778}, {"intra_gravada": true, "intervalo_indenizavel": true, "n_dias": 1693}, {"intra_gravada": false, "intervalo_indenizavel": null, "n_dias": 28}, {"intra_gravada": true, "intervalo_indenizavel": null, "n_dias": 7}]}
+{"secao": "S3_AGREGADO", "n": 382, "n_com_par_22h_trabalhadas": 3, "n_com_par_22h_normais": 3, "n_com_par_22h_HE100_e_folga": 0, "n_HE100_zero_nas_celulas": 349, "n_sem_lavratura_em_alguma_celula": 33, "n_HE100_zero_no_mensal": 361, "n_sem_mensal": 17}
+{"secao": "S4_AGREGADO", "n": 54, "n_com_25_datas": 0, "n_com_25_dias_distintos": 0, "comum_25": {}, "perfis_25": []}
+FIM S2=339 S3=382 S4=54
+```
+
+As referências `sonda/anexos:N` contam as linhas do anexo colado a partir de `sonda_leitura`, incluindo a linha em branco.
+
+### S2 · Intrajornada 0243
+
+Dos **339 colaboradores**, **56** têm **1,0 h**, **21** têm **2,0 h** e **262** têm outro total. Em **2.237 dos 2.478 dias com intrajornada gravada (90,3%)**, a pausa reconhecida foi zero e o juiz indicou pré-assinalação. Foram **568 dias** com `intervalo_indenizavel=False` e **1.669** com `True`. `sonda/anexos:3`
+
+| Pausa reconhecida = 0 | `intervalo_indenizavel` | Pré-assinalada no juiz | Dias · `sonda/anexos:3` |
+|---|---|---|---:|
+| `false` | `false` | `false` | 154 |
+| `false` | `false` | `true` | 21 |
+| `false` | `true` | `false` | 4 |
+| `false` | `true` | `true` | 9 |
+| `true` | `false` | `false` | 10 |
+| `true` | `false` | `true` | 568 |
+| `true` | `true` | `false` | 0 |
+| `true` | `true` | `true` | 1.669 |
+| `false` | `false` | `null` | 8 |
+| `true` | `false` | `null` | 17 |
+| `true` | `null` | `null` | 1 |
+| `true` | `true` | `null` | 10 |
+| `null` | `null` | `null` | 6 |
+| `false` | `true` | `null` | 1 |
+
+**O49.** Com a flag `False`, foram **778 dias com** intrajornada indenizada gravada e **3.129 sem**. Com a flag `True`, foram **1.693 com** e **633 sem**. Com `null`, foram **7 com** e **28 sem**. `sonda/anexos:3`
+
+**A saída, sozinha, não prova que o motor ignora a flag.** Ela prova que `False` **não impediu a indenização gravada em 778 dias**, dos quais **568** tinham pausa zero e pré-assinalação no juiz. Esse é o grupo que mais diretamente contrasta com a O49, que prevê `False` sem indenização para intervalo não batido. Na cópia, o código confirma que o motor não consulta a flag para decidir a indenização. O ramo 12x36 calcula o mínimo menos a pausa reconhecida e grava o suprimido acima da tolerância. `sonda/anexos:3` · `app/docs/BACKLOG.md:1488` · `app/ponto/motor_calculo_v2.py:899` · `app/ponto/motor_calculo_v2.py:2971`
+
+**INTERVALO-PRE-ASSINALADO-CONTRATO** explicaria o padrão de intervalo cadastrado que o juiz trata como pré-assinalado enquanto o motor reconhece zero de pausa e grava o suprimido. No `colab_id` 32, em 22/10, a amostra mostra janela declarada, pausa zero e 60 min indenizados com a flag `False`. A regra proposta no BACKLOG descontaria o intervalo cadastrado da jornada, zeraria a intra e dispensaria cobrança no dia sem batida de intervalo. Com batida curta, seguiria indenizando o suprimido. Quantos dos **2.237 dias** satisfazem todas as condições da proposta [nao verificado]. `sonda/anexos:3` · `sonda/anexos:14` · `app/ponto/juiz_batida.py:302` · `app/docs/BACKLOG.md:2761`
+
+### S3 · HE100 0200 no 12x36 em 02/11, 15/11 e 20/11
+
+| Medida | Resultado | Fonte |
+|---|---|---|
+| Colaboradores no recorte | 382 | `sonda/anexos:4` |
+| Com pelo menos um par de 22,0 h | **3** em horas trabalhadas, **3** em horas normais e **0** em HE100 + folga | `sonda/anexos:4` |
+| HE100 nas células gravadas | **349** com zero. **33** sem lavratura em pelo menos uma célula | `sonda/anexos:4` |
+| HE100 no mensal | **361** com zero, **4** com valor diferente de zero e **17** sem mensal | `sonda/anexos:4` |
+| Traço no detalhe visível | Feriado reconhecido nas três datas. A flag sindical aparece como `false` ou `null`. Onde há lavratura no trecho, a dobra do motor aparece como `false`. | `sonda/anexos:8` · `sonda/anexos:13` · `sonda/anexos:24` |
+
+O padrão visível é coerente com o BUG 91. No 12x36, o código parte de hora simples no feriado e habilita a dobra por cláusula cadastrada. Os `colab_id` dos três pares de 22,0 h e a flag sindical específica desses casos ficam [nao verificado]. `app/core/models.py:49` · `app/core/regua_cct.py:473` · `sonda/anexos:4`
+
+### S4 · 8792
+
+| Medida | Resultado | Fonte |
+|---|---|---|
+| Colaboradores no recorte | 54 | `sonda/anexos:5` |
+| Com 25 datas ou com 25 dias distintos | **0** em ambas as contagens | `sonda/anexos:5` |
+| Tipos, situação e afastamento em comum no grupo de 25 | Grupo vazio, com `comum_25={}` e `perfis_25=[]`. O perfil dos casos da auditoria do DP fica [nao verificado]. | `sonda/anexos:5` · `app/docs/BACKLOG.md:2758` |
+
+Na cópia, a 8792 conta as datas de ausências aprovadas cujo efeito vigente é desconto, recortadas à competência. O catálogo-base classifica `falta` como desconto e `afastamento_inss` como supressão. `app/folha/export.py:88` · `app/folha/export.py:179` · `app/folha/export.py:218` · `app/ponto/catalogo/ausencias.py:88` · `app/ponto/catalogo/ausencias.py:93`
 
 ## 03/12 11:30 · sessao a312d402c22d · RESOLVER-PASSA-NA-FRENTE · construtor · origem=Code
 
@@ -802,34 +864,4 @@ RESUMO — A c18 deixou uma entrada obsoleta na lista de relógios e fez o censo
 | `test_MORDE_o_mmd_commitado_bate_com_o_codigo` | O rótulo da asserção cita o `.mmd`, mas a saída do gerador aponta `MAPA.md`. Ao aparecer `request.POST.get('chamado_id')`, a rota existente de correção passa a contar como uma porta de escrita sem trilha. `app/core/tests/test_selo_diagrama_do_codigo.py:44–47` `app/chamados/urls.py:19` `app/chamados/views.py:1338` `app/core/portas_da_tela.py:53–55,115–124` | **c18.** Na c16, em `c4b20682b` e na base ancestral `dc4b9867d`, a view barrava outros métodos com `!= 'POST'`, forma que o censo não reconhece. O import novo de `recusa_da_solicitacao_de_correcao` fica fora das portas que geram arestas. `dfb96e003:app/chamados/views.py:1325` `c4b20682b:app/chamados/views.py:1325` `dc4b9867d:app/chamados/views.py:1325` `app/chamados/views.py:1323` `app/core/management/commands/gerar_diagrama.py:45–56,209–224` | A obra roda `python3 bin/gerar_diagrama.py` na cópia da c18 e inclui o `MAPA.md` regenerado. O delta estático é **+1 porta e +1 sem trilha**. O `.mmd` coincide com o código. `bin/gerar_diagrama.py:15–16` `app/core/management/commands/gerar_diagrama.py:841–844,923–934` | `app/docs/MAPA.md:236` |
 | `test_MORDE_uma_aresta_a_mais_no_mmd_derruba_o_selo` | A falha ocorre no segundo check. O `finally` já restaurou o `.mmd` após inserir `c_gerar_celulas --> c_health_crawl`, e o check conjunto ainda encontra o `MAPA.md` divergente. `app/core/tests/test_selo_diagrama_do_codigo.py:88–98` `app/core/management/commands/gerar_diagrama.py:923–930` | **c18**, pelo mesmo efeito de `request.POST` no censo. `app/chamados/views.py:1338` `app/core/portas_da_tela.py:53–55` | A mesma regeneração do mapa pela obra resolve a causa dos dois selos. `app/core/management/commands/gerar_diagrama.py:920–934` | `app/core/tests/test_selo_diagrama_do_codigo.py:98` `app/docs/MAPA.md:236` |
 
-## 03/12 10:44 · sessao 7507406e6e8e · FIO-DUP · construtor · origem=Code
-
-RESUMO — FIO-DUP c5 ajustada em três arquivos de teste. O selo e o OS6 passaram com `rc=0`. Os mutantes `botao` e `update` deram `rc=1` por escrita fora da porta. O recorte completo e a inteira seguem [nao verificado]. [S143 e O168](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_fio_disputa_resolvido.py:118) · [BUG 31](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_laco_hx_x_bug31.py:133) · [Selo](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/e4b_c12_ast.py:18) · [OS6](/home/ronald/wt-codex-fio-dup-103832/app/ponto/tests/test_os6_turno_aberto_saida.py:90) [nao verificado]
-
-| Item | Arquivo | Antes | Depois | rc |
-|---|---|---|---|---|
-| S143 e O168 | [test_fio_disputa_resolvido.py](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_fio_disputa_resolvido.py:118) | A resposta da fixture retinha o fecho antes do signal, conforme a triagem. | A pergunta muda exercita `reconciliar()`, o carimbo e o fecho da disputa nas três classes. O caso novo usa relógio fixo e exige retenção da resposta sem veredito mesmo com o marco aceso. | `1` no import |
-| BUG 31 | [test_laco_hx_x_bug31.py](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_laco_hx_x_bug31.py:133) | O MORDE exigia que o pai fechasse. | Com relógio fixo, exige o crédito no destino vivo, lista vazia para o pai e retenção do pai na integração com a trilha O168. | `1` no import |
-| Selo e identidade | [e4b_c12_ast.py](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/e4b_c12_ast.py:18) · [test_e4b_c12_selo.py](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_e4b_c12_selo.py:22) · [test_e4b_c12_base_sitio_mudou.py](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_e4b_c12_base_sitio_mudou.py:52) | Sete coordenadas antigas provocavam oito falhas de asserção. | As sete chamadas mantêm função, alvo e argumentos. `CORPO` tem 9 entradas e `EXCECOES` está vazia. | `1 → 0`, 16 testes | [nao verificado]
-| Mutantes do selo | [test_e4b_c12_selo.py](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_e4b_c12_selo.py:9) | Botão direto com `transicionar('fechado', request.user)` e escrita com `qs.update(status_local='fechado')`. | Cada mutante provocou uma falha por `Novo escritor fora da porta`. | `1` cada |
-| C7 | [models.py](/home/ronald/wt-codex-fio-dup-103832/app/chamados/models.py:2113) · [test_c7_tela_admin_encerra.py](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_c7_tela_admin_encerra.py:786) | Fechamento por pergunta e `selecao_do_fechamento` no re-pouso `57796e460`. | Campo, sete métodos, view, migration, juízes e módulo de testes conferidos contra o re-pouso. | `0` no teste AST isolado, `1` no import do módulo |
-| FECHAR3 | [test_fechar3_troca_escala_gate.py](/home/ronald/wt-codex-fio-dup-103832/app/ponto/tests/test_fechar3_troca_escala_gate.py:436) | Casos de resposta só na origem presentes na cópia. | Execução das asserções [nao verificado]. | `1` no import |
-| OS6 | [test_os6_turno_aberto_saida.py](/home/ronald/wt-codex-fio-dup-103832/app/ponto/tests/test_os6_turno_aberto_saida.py:90) | 8 testes passaram antes do ajuste. | 8 testes passaram na árvore final. | `0 → 0` | [nao verificado]
-
-Os quatro módulos Django pararam no import de `django.contrib` ou `django.conf`. O recorte com banco, a inteira e a repetição do smoke Chromium seguem [nao verificado]. [Imports do C7](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_c7_tela_admin_encerra.py:8) · [Configuração da suíte](/home/ronald/wt-codex-fio-dup-103832/app/config/settings/ci.py:6) · [Registro do smoke](/home/ronald/wt-codex-fio-dup-103832/app/docs/BACKLOG.md:842) [nao verificado]
-
-**RED-CERTO para Code e opus**
-
-- **S143.** Suprimir a chamada ao resolver no receiver. O RED esperado é o chamado resolvido com a pergunta muda ainda sem carimbo. Execução [nao verificado]. [Receiver](/home/ronald/wt-codex-fio-dup-103832/app/chamados/signals.py:121) · [Asserção](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_fio_disputa_resolvido.py:126)
-- **O168 em todas as categorias.** Repor a isenção por categoria anterior à c4, ou forçar a guarda a liberar. O RED esperado é `reconciliar()` devolver `True` para `turno_aberto` com resposta sem veredito. Execução [nao verificado]. [Guarda](/home/ronald/wt-codex-fio-dup-103832/app/chamados/models.py:732) · [Asserção](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_fio_disputa_resolvido.py:143)
-- **BUG 31 e origem.** Remover a exclusão do destino vivo na consulta do BUG 31 deve pôr o PK na lista do pai e derrubar a asserção de crédito. Omitir `incluir_origem=True` na carga compartilhada deve derrubar a asserção de retenção na integração. Execução [nao verificado]. [Crédito](/home/ronald/wt-codex-fio-dup-103832/app/chamados/juizes.py:2234) · [Carga compartilhada](/home/ronald/wt-codex-fio-dup-103832/app/chamados/models.py:717) · [Asserções](/home/ronald/wt-codex-fio-dup-103832/app/chamados/tests/test_laco_hx_x_bug31.py:140)
-
-```text
-OBRA: FIO-DUP
-
-Ajustar os testes de S143, O168 e BUG 31 e alinhar o selo à árvore c5 [nao verificado]
-
-LEI-AKITA: origem=app/chamados/models.py (reconciliar, O168), testemunha=app/chamados/tests/test_fio_disputa_resolvido.py:118 e :133 + app/chamados/tests/test_laco_hx_x_bug31.py:133, RED=coordenadas antigas e mutantes botao/update deram rc=1; mutantes de comportamento [nao verificado], quem-mais-le=CSF (app/ponto/supra_juiz.py:578) e retratação (app/chamados/reconciliador.py:440 e :606), juizes novos=0, padrao=juiz unico
-```
-
-_9886 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9887 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
