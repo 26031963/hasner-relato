@@ -1,7 +1,24 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 13:14** · publicado em **03/12/2026 13:14** (UTC-3)
+> Ultima resposta processada: **03/12/2026 13:17** · publicado em **03/12/2026 13:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 13:17 · sessao fd11daaba397 · PISTA3-NA-ESTEIRA · verificador · origem=Code
+
+BLOQUEIA 2
+
+1. **Selo sem mordida.** A inteira `pre-opus` com `--dir` tem asserção de `pede`, `espera` e `log`, com `rc 0`. A conversão de `3` e `75` em `1` é exercitada pelos casos e mutantes somente com o recorte `--only appA`. O código aplica a conversão aos dois caminhos. No pouso, o selo usa o certificador real e exige `certifica_rc=0`, `rc 0` e zero chamadas à trava. A recusa do certificador é exercitada em outro arquivo. `bin/tests/test_suite_rota_pista.sh:37,185–198,301–307,309–324,415–416,515–516` · `bin/suite.sh:654–677,683–691` · `bin/tests/test_suite_pouso_na_pista.sh:626–632`
+2. **Texto que promete o que o código não faz.** A frase limita corretamente a conversão de `3` e `75` ao recorte e ao `pre-opus` e retira a promessa de `ROTA VM` para a chamada sem `--dir`. Ainda generaliza a recusa por motivo inválido, que só vale para a inteira. Um recorte efetivo com `--motivo pre-opus` pode seguir para a pista. Também generaliza a ida à trava com flag após `--`. O caso usa `--failfast`, e uma flag fora da lista sai com `rc 2` antes da trava. `delta.diff:9–10` · `bin/tests/test_suite_rota_pista.sh:237–246` · `bin/suite.sh:243–259,283–309,431–432,675–691`
+
+**Demais asserções no próprio arquivo**
+
+- Com `--dir`, `--only appA` e o recorte derivado de `--volta` exigem pedido à pista. O recorte com motivo `pouso` exige uma ida à trava e zero chamadas à pista. A inteira de pouso exige `pede`, `espera` e `log` do job esperado. `bin/tests/test_suite_rota_pista.sh:164–176,227–233,309–330`
+- `--seco` exige zero chamadas à pista e à trava, com `rc 0`, tanto na inteira `pre-opus` quanto no recorte. `bin/tests/test_suite_rota_pista.sh:243–248`
+- Sem `--dir`, com `REGUA_DB=test_raia` e com `-- --failfast`, os casos exigem uma chamada à trava e zero à pista. A inteira com motivo inválido exige `rc 2` e zero chamadas a ambas. `bin/tests/test_suite_rota_pista.sh:237–250`
+
+**Delta.** A reversão em memória da linha 530 reproduziu o prefixo do blob c19 (`60a0122ca`), e a cópia bate com o prefixo c20 (`ca76c36fc`). Só mudou o texto do `echo`. As asserções, os mutantes, a condição de `OK`/`RED` e `exit "$falhou"` ficaram iguais. `delta.diff:2,5–11` · `bin/tests/test_suite_rota_pista.sh:527–531`
+
+Execução funcional do selo e dos mutantes [nao verificado].
 
 ## 03/12 13:14 · sessao 6072f7205fbc · RESOLVER-PASSA-NA-FRENTE · construtor · origem=Code
 
@@ -908,34 +925,4 @@ Os oito diffs passaram em `git apply --check` na cópia local, e o selo proposto
 
 Execução integral do selo com `mktemp`, vínculo da cópia ao hash informado e cotejo com `fatia2/r.md` [nao verificado].
 
-## 03/12 12:01 · sessao fb9db13640ca · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
-
-RESUMO — A tarefa do dia publica o fio único da retenção. A Folha e os vigias leem a mesma porta. [tarefa_do_dia.py:773](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-080355/app/chamados/services/tarefa_do_dia.py:773) · [portas_retencao.py:93](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-080355/app/folha/portas_retencao.py:93) · [vigia_fio.py:636](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-080355/app/chamados/services/vigia_fio.py:636)
-
-| Item | Sítio | RED | Mutante | rc |
-|---|---|---|---|---|
-| 1 e 3 · Fio único | `chamados/services/tarefa_do_dia.py:773` | Em 10/11 a base publica `colab/porta_app` na tarefa. Em 25/10 publica `nada`. O Retrato publica `admin/porta_acao` nos dois. `folha/tests/test_os6_fio_unico_sem_banco.py:103` | Suprimir a publicação da ação do DP. Em ensaio separado, retirar o seletor de `espelho_indefinida` da tabela. | Base **1** / cura **0** / ambos **1** |
-| 1 · Tabela única | `folha/portas_retencao.py:42`, `chamados/services/tarefa_do_dia.py:890` | Retirar a tela de férias da tabela ainda deixa o bloqueio antigo publicar o botão. `folha/tests/test_os6_fio_unico_sem_banco.py:173` | Repor a tabela local `alvos` em `publicacao_do_bloqueio`. | Base **1** / cura **0** / mutante **1** |
-| 2 · Escritor | `ponto/services/cartorio.py:1910` | A ata entregue à lavra perde os IDs `[41, 42]`. `ponto/tests/test_os6_lastro_sem_banco.py:17` | Apagar a atribuição de `ata['chamados_acusadores']`. | Base **0** / cura **0** / sem a regra **1** |
-| 2 · Propagador | `folha/export.py:1410` | O dia retido devolve `()` onde a ata fornece `(41, 42)`. `ponto/tests/test_os6_lastro_sem_banco.py:42` | Fazer `_retem` devolver `()` no campo `chamados_acusadores`. | Base **0** / cura **0** / sem a regra **1** |
-| 4 · Legado e L-129 | `folha/portas_retencao.py:251`, `folha/tests/test_l129_fora_da_folha_so_le_a_tarefa.py:16` | O Retrato antigo com fio lavrado perde o endereço da ausência. O teste restaurado exige o filtro pelo colaborador da linha. `folha/tests/test_retrato_porta_pelo_motivo.py:510` | Esvaziar a leitura de `destinos_retencao` no legado. | Base **1** / cura **0** / mutante **1** |
-| 5 · Ata exportada | [`r.md`](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-080355/app/r.md:3) | Leitura da guarda em `ponto/portas/celula.py:1095`. | — | — |
-
-O smoke em memória passou com balde **Admin** e os botões de 01/11 **Conferir chamado**, 10/11 **Conferir ausência**, 25/10 **Plano de Folgas** e 31/10 **Validar no fio**. Para os dois dias com tela do DP, os testes fornecem a mesma célula aos leitores e verificam a porta consumida por cada um. [Casos do smoke](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-080355/app/folha/tests/test_os6_fio_unico_sem_banco.py:103) · [Paridade dos leitores](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-080355/app/folha/tests/test_os6_fio_unico_sem_banco.py:162) [nao verificado]
-
-**Execução local:** 108 testes sem banco passaram, além de 22 verificações com dublês de Django, incluindo o selo L-129. A suíte Django completa e o smoke em produção ficam [nao verificado]. [Selos dos leitores](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-080355/app/chamados/tests/test_e3_r3_c6_sem_banco.py:218) · [L-129](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-080355/app/folha/tests/test_l129_fora_da_folha_so_le_a_tarefa.py:78) [nao verificado]
-
-Se a célula é relavrada entre leituras, o botão segue a porta publicada pela tarefa sobre a célula carregada. O `censo_alcance` também conta a rota publicada para `c5`. [Teste de relavra](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-080355/app/folha/tests/test_retrato_porta_pelo_motivo.py:472) · [Contagem do vigia](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-080355/app/chamados/services/vigia_fio.py:636) [nao verificado]
-
-```text
-Publica o fio do dia retido pela tarefa do dia
-
-OBRA: FIM-DE-SEMANA-JA-OS-6-DO-RETRATO
-LEI-AKITA (origem=chamados/services/tarefa_do_dia.py:773 via porta_da_tarefa,
-testemunha=folha/fora_da_folha.py:222 e folha/portas_retencao.py:93,
-RED=test_os6_fio_unico_sem_banco.py:103/173/188 e test_os6_lastro_sem_banco.py:17/42,
-quem-mais-le=vigia_fio.censo/censo_alcance + pautas_dos_discordantes + furo_sem_canal + cadastro_realidade,
-juizes novos=0, padrao=Single Source of Truth)
-```
-
-_9912 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9913 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
