@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 17:58** · publicado em **03/12/2026 17:58** (UTC-3)
+> Ultima resposta processada: **03/12/2026 18:03** · publicado em **03/12/2026 18:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 18:03 · sessao 69577c565be8 · ROTA-PISTA-PRIMEIRO · construtor · origem=Code
+
+Implementei a c5. Vermelho comprovado sai com rc 1 sem repetição. O smoke Chromium isolado na pista3 ganha uma tentativa na pista 2. Pedido sem ID e infra após o encerramento do job passam pela outra pista elegível antes da VM. A coleta de um job cujo encerramento ainda não foi comprovado devolve rc 71. A saída do certificador passa inteira. [Rota em suite.sh](/home/ronald/wt-codex-rota-pista-primeiro-161343/bin/suite.sh:636) · [Saída do certificador](/home/ronald/wt-codex-rota-pista-primeiro-161343/bin/suite.sh:790) [nao verificado]
+
+Os quatro selos pedidos saíram com **rc 0**. Os cinco casos novos deram **rc 1** em `711894cda` pelos motivos registrados e rejeitaram os mutantes correspondentes. A fixture da rota usou índices isolados em um repositório bare temporário. [r.md com LEI-AKITA, comandos e resultados](/home/ronald/wt-codex-rota-pista-primeiro-161343/bin/r.md:3)
+
+- `vermelho_rc_do_runner` devolve o rc bruto do job.
+- `chromium_perde_vermelho` perde o rc 1 quando a tentativa na pista 2 fica sem ID.
+- `infra_sem_pista2` encerra após a recusa de camadas, antes de tentar a pista 2.
+- `sem_id_na_vm` abre a rota VM assim que o `pede` fica sem ID.
+- `corta_saida_do_certificador` volta a apagar a frase da testemunha. [Definições dos cinco mutantes](/home/ronald/wt-codex-rota-pista-primeiro-161343/bin/tests/test_suite_rota_pista.sh:793)
+
+Certificação por Code e Opus verificador e comportamento em produção [nao verificado].
+
+## 03/12 18:00 · sessao 8ea3dd19ee3a · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
+
+`chamados_acusadores` agora nasce em um único ponto e só sai com `com_lastro=True`. O informativo do DP volta a devolver exatamente cinco campos. A linha `LEI-AKITA` e o censo dos leitores estão em `r.md`. [export.py:1404](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-175612/app/folha/export.py:1404) · [r.md:5](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-175612/app/r.md:5)
+
+- **RED em memória.** A asserção original do CMP_12 e o caso novo falharam na base pela sexta chave e passaram após a correção. Trocar `if com_lastro` por `if True` reproduziu as duas falhas. Remover a expansão fez o caso com lastro falhar pela chave ausente. [r.md:13](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-175612/app/r.md:13)
+- **Selo AST.** Ajustei o selo existente para reconhecer a expansão específica de `chamados_acusadores`. O mutante que aceitava qualquer chave fez falhar a contraprova de `motivo` computado. A execução em memória passou com 45 casos, e os dois módulos OS6 passaram com 5 testes. [r.md:15](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-175612/app/r.md:15) [nao verificado]
+- **Suíte do inventário.** Na cópia, `manage.py test` saiu com `rc=1` na importação de `django.core.management`. A tentativa via `unittest` parou na importação de `freezegun`. CMP_12 integral e suíte integral [nao verificado]. [r.md:17](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-175612/app/r.md:17) [nao verificado]
 
 ## 03/12 17:58 · sessao 2a971f733afa · RAZAO-DA-SOBRA · leitura · origem=Code
 
@@ -424,55 +446,4 @@ app/ponto/tests/test_fechar3_troca_escala_gate.py:463-548
 LEI-AKITA: origem=app/ponto/supra_juiz.py:561, testemunha=app/chamados/models.py:721-750, RED=app/ponto/tests/test_fechar3_troca_escala_gate.py:463-548, quem-mais-le=app/ponto/supra_juiz.py:588, juizes novos=0, padrao=juiz unico
 ```
 
-## 03/12 16:55 · sessao a5c9282ea5de · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
-
-RESUMO: zero=nao sei | prova=sonda.err:1 | proximo=conferir o delta diário e mensal de abono no comparador existente
-
-1. **O que foi contado.** No modo `--abono-parcial` descrito pelo tri_c4, o DRY lista os pares `(id, dia)` com `minutos_abonados > 0` na grade. O critério da lista se esgota nesse valor. A comparação com a ata gravada ocorre em `lavrar_veredito`. O APPLY conta o retorno não vazio de `carimbar`, que grava quando há campos lavrados ou quando o carimbo está ausente ou mudou. O roteiro confere essa contagem contra os pares observados e só depois desfaz a transação. O resultado foi **28 candidatos e 0 carimbos**. `r.md:3,7` · `logs/sombra/abono_dia1_obra.py:64–104,127–140` · `app/ponto/portas/celula.py:1086–1104,1226–1239` · `sonda.err:1`
-
-2. **O que pode ter rodado antes.** No trecho visível da corrida, o lançador chama o dump `antes` e depois a `obra`, que faz DRY → APPLY. A execução interna do dump e uma gravação anterior dos mesmos 28 pares ficam [nao verificado]. O `sonda.err` de `dia_c3` traz as contagens, sem o histórico das atas. `lanca_sombra.sh:74–84` · `logs/sombra/abono_dia1_obra.py:20,114–140` · `dia_c3/sonda.err:1`
-
-   O cron da sombra encadeia `--refazer && --bloco`. O `--refazer` restaura as linhas do dump, que podem trazer `ata`, `julgada_em` e `impressao` de prod. O `--bloco` executa `processar_cartorio --apply` por empresa no banco da sombra. No fluxo da cópia, é o bloco que publica o `SOMBRA_STATUS=OK` exigido pelo lançador. Isso sustenta uma passada anterior do Cartório no fluxo normal. Quais dos 28 pares ela julgou, e se suas atas já eram iguais às calculadas no APPLY medido, ficam [nao verificado]. `app/config/crons.py:350–352,616,1951–1965` · `bin/sombra.sh:236–260,302–305,378–406` · `app/escala/models.py:1756–1757,1791` · `lanca_sombra.sh:25–35`
-
-3. **Medida da cura e caminho do save.** Se as atas já estavam iguais, a medida é o delta de `minutos_abonados` entre `antes` e `obra`, por `(id, dia)` no `DiaPago` e no total mensal por ID e competência no `FechamentoMensal`, usando a coleta e o comparador existentes. O delta desta corrida fica [nao verificado]. `logs/sombra/abono_dia1_obra.py:127–142` · `r.md:9` · `app/ponto/services/dia_pago.py:316–323` · `app/ponto/services/fechamento.py:1181–1183`
-
-   Se havia ata divergente, o ponto exato da perda fica [nao verificado]. Na cópia, ao receber uma ata diferente, `lavrar_veredito` inclui `ata` nos campos alterados e `carimbar` passa esses campos ao `save`. A cópia local expõe o comando comum, sem a opção `--abono-parcial` descrita no tri_c4. A execução desse ramo na corrida é sustentada pelo anexo, e o módulo efetivamente importado fica [nao verificado]. `app/ponto/portas/celula.py:994–1002,1086–1104,1127–1142,1226–1239` · `app/ponto/management/commands/processar_cartorio.py:25–31` · `r.md:3–5`
-
-## 03/12 16:52 · sessao aa3f6d6b09e0 · TELA-VOLTA-AO-CONTEXTO · construtor · origem=Code
-
-Migrei **12 das 70 portas** para `resposta_acao`, incluindo as 11 com validação insuficiente no censo. A porta valida o destino e recompõe colaborador, período, filtros, âncora e posição na rota padrão quando o destino é recusado. O `r.md` nomeia as **58 pendências** com arquivo e linha. A catraca AST permite até **47 exceções HTTP**, por identidade de view. [respostas.py:38](/home/ronald/wt-codex-tela-volta-ao-contexto-155630/app/core/respostas.py:38) · [r.md:107](/home/ronald/wt-codex-tela-volta-ao-contexto-155630/app/r.md:107) · [selo AST:167](/home/ronald/wt-codex-tela-volta-ao-contexto-155630/app/core/tests/test_selo_volta_ao_contexto.py:167)
-
-**RED local.** O selo AST na base deu **rc 1**, com 1 teste e 1 falha pelas saídas fora do contrato. Na cópia, deu **rc 0**, com 1 teste. Os dois mutantes de desvio, um em ramo irmão e outro em serviço delegado, deram **rc 1** cada, com 1 falha de asserção. O parser da cópia aceitou a forma do `CENSO`. [r.md:5](/home/ronald/wt-codex-tela-volta-ao-contexto-155630/app/r.md:5) · [r.md:182](/home/ronald/wt-codex-tela-volta-ao-contexto-155630/app/r.md:182) [nao verificado]
-
-**Recorte `--only "core chamados ponto"`.** Pré-checagem local **rc 1**, com **0 testes Django executados**, por ausência de `django.core`. O teste de navegador deu **rc 1** na pré-condição de Chromium. A suíte da pista, os cliques, os demais mutantes, a identidade Git da cópia e a certificação pelo Code e pelo opus ficam **[nao verificado]**. [r.md:185](/home/ronald/wt-codex-tela-volta-ao-contexto-155630/app/r.md:185) [nao verificado]
-
-**Commit pendente** pela proibição expressa no brief. A mensagem para `-F` está no `r.md`, com `LEI-AKITA: padrao=Single Writer Principle` e `OBRA: TELA-VOLTA-AO-CONTEXTO`. [r.md:191](/home/ronald/wt-codex-tela-volta-ao-contexto-155630/app/r.md:191) · [GLOSSARIO.md:12](/home/ronald/wt-codex-tela-volta-ao-contexto-155630/app/docs/GLOSSARIO.md:12) [nao verificado]
-
-As 20 âncoras abaixo foram conferidas como únicas. Os dois mutantes do selo AST foram executados em memória. A execução dos demais fica **[nao verificado]**. [r.md:201](/home/ronald/wt-codex-tela-volta-ao-contexto-155630/app/r.md:201)
-
-```json MUTANTES
-[
-  {"arquivo":"app/core/respostas.py","ancora":"allowed_hosts={request.get_host()}","troca":"allowed_hosts={urlsplit(alvo).netloc}","teste":"test_host_externo_cai_no_padrao"}, [nao verificado]
-  {"arquivo":"app/core/respostas.py","ancora":"and not alvo.replace('\\\\', '/').startswith('//')","troca":"and True","teste":"test_url_sem_esquema_cai_no_padrao_mesmo_no_host_proprio"}, [nao verificado]
-  {"arquivo":"app/core/respostas.py","ancora":"and url_has_allowed_host_and_scheme(\n            alvo, allowed_hosts={request.get_host()}, require_https=request.is_secure(),\n        )","troca":"and True","teste":["test_javascript_cai_no_padrao_da_resposta_e_do_link","test_outro_esquema_cai_no_padrao"]}, [nao verificado]
-  {"arquivo":"app/core/respostas.py","ancora":"require_https=request.is_secure()","troca":"require_https=False","teste":"test_https_nao_volta_para_http"}, [nao verificado]
-  {"arquivo":"app/core/respostas.py","ancora":"origem = dados.get('destino', '') if candidato is None else candidato","troca":"origem = request.path if candidato is None else candidato","teste":"test_origem_e_contexto_sobrevivem_ao_post"}, [nao verificado]
-  {"arquivo":"app/core/respostas.py","ancora":"query[nome_colab] = dados['colab']","troca":"pass","teste":"test_origem_e_contexto_sobrevivem_ao_post"}, [nao verificado]
-  {"arquivo":"app/core/respostas.py","ancora":"for chave in ('mes', 'ano', 'competencia'):","troca":"for chave in ():","teste":"test_origem_e_contexto_sobrevivem_ao_post"}, [nao verificado]
-  {"arquivo":"app/core/respostas.py","ancora":"query.update(_parametros_url(dados.get('filtros', '')))","troca":"pass","teste":"test_origem_e_contexto_sobrevivem_ao_post"}, [nao verificado]
-  {"arquivo":"app/core/respostas.py","ancora":"fragment=dados.get('ancora') or url.fragment","troca":"fragment=url.fragment","teste":"test_origem_e_contexto_sobrevivem_ao_post"}, [nao verificado]
-  {"arquivo":"app/core/respostas.py","ancora":"query[_POSICAO_VOLTA] = dados['posicao']","troca":"pass","teste":"test_origem_e_contexto_sobrevivem_ao_post"}, [nao verificado]
-  {"arquivo":"app/core/respostas.py","ancora":"    url = urlsplit(destino)","troca":"    if not permitida:\n        dados = {}\n    url = urlsplit(destino)","teste":"test_recusa_recompoe_contexto_no_fallback"}, [nao verificado]
-  {"arquivo":"app/ponto/views.py","ancora":"'contexto_volta': contexto_volta(request)","troca":"'contexto_volta': ''","teste":"test_previa_repassa_contexto_ate_confirmacao"}, [nao verificado]
-  {"arquivo":"app/templates/core/_posicao_volta.html","ancora":"if (contexto !== null) evento.formData.set(nome, contexto);","troca":"void contexto;","teste":"test_envio_nativo_e_programatico_preservam_o_recorte_e_o_scroll"}, [nao verificado]
-  {"arquivo":"app/templates/core/_posicao_volta.html","ancora":"if (contexto !== null) evento.detail.parameters[nome] = contexto;","troca":"void contexto;","teste":"test_envio_nativo_e_programatico_preservam_o_recorte_e_o_scroll"}, [nao verificado]
-  {"arquivo":"app/templates/core/_posicao_volta.html","ancora":"requestAnimationFrame(restaurarPosicao);","troca":"requestAnimationFrame(function(){});","teste":"test_envio_nativo_e_programatico_preservam_o_recorte_e_o_scroll"}, [nao verificado]
-  {"arquivo":"app/chamados/views.py","ancora":"return resposta_acao(request, ok=r['ok'], msg=r['msg'], volta_padrao=volta_padrao)","troca":"return redirect(volta_padrao)","teste":"test_catraca_por_identidade_e_ramo"}, [nao verificado]
-  {"arquivo":"app/chamados/services/acoes_chamado.py","ancora":"    return resp('aviso', 'Nada a enviar.')","troca":"    from django.shortcuts import redirect\n    return redirect('/')","teste":"test_catraca_por_identidade_e_ramo"}, [nao verificado]
-  {"arquivo":"app/core/portas_da_tela.py","ancora":"verbos = {'POST', 'DELETE'}","troca":"verbos = {'POST'}","teste":"test_censo_inclui_as_75_identidades"}, [nao verificado]
-  {"arquivo":"app/core/portas_da_tela.py","ancora":"if _e_post(fonte, funcao, vistos | {alvo, delegado}):","troca":"if False:","teste":"test_censo_inclui_as_75_identidades"}, [nao verificado]
-  {"arquivo":"app/core/portas_da_tela.py","ancora":"no.id.lstrip('_') == 'require_POST'","troca":"no.id == 'require_POST'","teste":"test_censo_inclui_as_75_identidades"} [nao verificado]
-]
-```
-
-_10008 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10010 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
