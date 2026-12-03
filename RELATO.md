@@ -11382,6 +11382,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**03/12 04:49:25 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:81e7799988 (2391 car., na trilha privada)
+
 **03/12 04:46:48 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:ec65bf4ac0 (53 car., na trilha privada)
 
 **03/12 04:40:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4e1c7cac9e (96 car., na trilha privada)
@@ -17863,3 +17865,7 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 04:42 superado INVENTARIO-PELA-REGRA triagem8/r.rc (04:40) -- rc 2 'pergunta ilegivel': o wrapper pede a pergunta em ARQUIVO; relancada em triagem8b com pergunta.txt
 - 04:44 colhido INVENTARIO-PELA-REGRA triagem8b/r.rc (04:43) -- vermelho: gabarito CMP-12 sem `protestos: ()` (test_inventario_competencia.py:462); construtor c9 na wt
 - 04:44 colhido DESLIGADOS-RETIDOS-UNIVERSO dossie1/r.rc (04:41) -- achado: cura B (chave desligados_retidos_por_furo_espelho, fora_da_folha.py:165); construtor c1 do RED na wt
+- 04:48 colhido DESLIGADOS-RETIDOS-UNIVERSO c1/r.rc (04:46) -- rc 2 PRE_CHECK: censo sem brief; censo1 ao Codex (brief com secao CENSO), depois relanca c1
+- 04:52 colhido RAIOX-DIAS-DERIVA inteira2/r.rc (04:46) -- suite OK 18651; proximo opus final e pouso
+- 04:52 colhido ABONO-X-SAIDA-ANTECIPADA suite15/r.rc (04:46) -- suite OK 8396; proximo RED-CERTO, opus e portoes de dinheiro
+- 04:52 colhido INVENTARIO-PELA-REGRA c7/r.rc (04:46) -- bloqueia 1 (commit pendente): commitado na wt, inteira9 lancada

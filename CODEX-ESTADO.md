@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 04:46** · publicado em **03/12/2026 04:46** (UTC-3)
+> Ultima resposta processada: **03/12/2026 04:52** · publicado em **03/12/2026 04:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 04:52 · sessao b696e39a15b0 · DESLIGADOS-RETIDOS-UNIVERSO · censo · origem=Code
+
+RESUMO: achado 9 | proximo: c1 construtor | onde: bin/gerar_estado.py:261
+
+## CENSO
+
+leitores:
+
+- app/chamados/services/vigia_fio.py:580 — `censo_alcance` lê a lista `desligados_retidos` e soma seu tamanho por empresa e competência. A chamada à fonte está em app/chamados/services/vigia_fio.py:577.
+- app/chamados/management/commands/vigiar_fio_morto.py:251 — lê o total de `alc` para a linha `VFM`. A mesma chave é lida para preencher `censo` no JSON em app/chamados/management/commands/vigiar_fio_morto.py:296.
+- bin/fio_estado.py:125 — compara `censo` com `esperado` pelas chaves do próprio carimbo. O leitor começa em bin/fio_estado.py:121, exibe o nome da chave divergente em bin/fio_estado.py:191 e devolve o resultado pela CLI JSON em bin/fio_estado.py:215.
+- bin/gerar_estado.py:261 — chama `ler` e `linha` de `fio_estado` para publicar a seção de fio morto do ESTADO. A publicação do documento inteiro passa por bin/relato.sh:128 e bin/raspar_publico.py:28.
+- app/folha/tests/test_lei_desligado_nao_trava.py:175 — selo da lista vazia e do regressivo com apenas o desligado em app/folha/tests/test_lei_desligado_nao_trava.py:179. O comentário do selo está em app/folha/tests/test_lei_desligado_nao_trava.py:171.
+- app/chamados/tests/test_o261_vigia_fio.py:954 — lê o campo de `censo_alcance` para conferir `censo` no carimbo. A asserção de `esperado` começa em app/chamados/tests/test_o261_vigia_fio.py:970 e exige a chave com zero em app/chamados/tests/test_o261_vigia_fio.py:977.
+- bin/tests/test_fio_estado.sh:74 — selo indireto de `fora_do_esperado`. O caso indicado em bin/tests/test_fio_estado.sh:82 exercita `fio_morto`. O carimbo sintético em bin/tests/test_fio_estado.sh:48 não inclui `desligados_retidos`.
+
+escritores:
+
+- app/folha/fora_da_folha.py:183 — `dias_que_seguram` publica a lista de IDs. O recorte `furo_espelho` está em app/folha/fora_da_folha.py:165, o filtro `esta_desligado` em app/folha/fora_da_folha.py:181 e o contrato do retorno em app/folha/fora_da_folha.py:139.
+- app/chamados/services/vigia_fio.py:565 — inicializa o contador em zero e grava a soma em app/chamados/services/vigia_fio.py:580.
+- app/chamados/management/commands/vigiar_fio_morto.py:110 — declara `desligados_retidos=0` em `ESPERADO_DO_CARIMBO`, cuja definição começa em app/chamados/management/commands/vigiar_fio_morto.py:107.
+- app/chamados/management/commands/vigiar_fio_morto.py:250 — publica `VFM|DESLIGADOS_RETIDOS` na saída do comando.
+- app/chamados/management/commands/vigiar_fio_morto.py:271 — condiciona o carimbo à rodada de frota. O JSON recebe a chave em `esperado`, `censo` e `alcance` em app/chamados/management/commands/vigiar_fio_morto.py:282, app/chamados/management/commands/vigiar_fio_morto.py:296 e app/chamados/management/commands/vigiar_fio_morto.py:303.
+- app/chamados/tests/e3_volta7_apoio.py:129 — dublê de `dias_que_seguram`.
+- app/chamados/tests/e3_v8_apoio.py:85 — dublê de `dias_que_seguram`.
+- app/chamados/tests/test_e4c_f5_voltaC_lotes.py:67 — dublê de `dias_que_seguram`.
+- app/chamados/tests/test_n1_perguntas_do_app.py:405 — dublê de `dias_que_seguram`.
+- app/chamados/tests/test_sombra_c1_resolver_em_lote.py:55 — dublê de `dias_que_seguram`.
+- app/chamados/tests/test_e4a2_c5_memoria.py:126 — dublê de `censo_alcance`.
+- app/core/tests/test_fio_mudo_placar.py:121 — dublê de `censo_alcance`.
+- app/folha/tests/test_retrato_porta_pelo_motivo.py:92 — dublê do universo do retrato. O consumidor usa as outras chaves em app/folha/fora_da_folha.py:213 e app/folha/fora_da_folha.py:214.
+
+decisoes:
+
+- cura B — corrigir o rótulo para refletir o universo já contado, conforme a opção registrada em app/docs/BACKLOG.md:740.
+- renomear para `desligados_retidos_por_furo_espelho` — nome pedido para a chave publicada em app/folha/fora_da_folha.py:183.
+- a conta nao muda — conservar o recorte em app/folha/fora_da_folha.py:165, o filtro em app/folha/fora_da_folha.py:181 e a soma por empresa e competência em app/chamados/services/vigia_fio.py:580.
+- zero juiz novo — reutilizar `classificar_export` em app/folha/fora_da_folha.py:156 e `esta_desligado` em app/folha/fora_da_folha.py:181.
+- RED primeiro — CLAUDE.md:22. Usar os selos da lista e do carimbo em app/folha/tests/test_lei_desligado_nao_trava.py:175 e app/chamados/tests/test_o261_vigia_fio.py:936.
+
+Perguntas de lei: 0
+
+## NOTAS
+
+Os nove achados são o caminho de publicação do ESTADO em bin/gerar_estado.py:261 e os oito dublês listados. O contrato documental do contador aparece em app/docs/BACKLOG.md:732, app/docs/BACKLOG.md:736 e app/docs/BACKLOG.md:740.
+
+A busca na cópia não encontrou a chave em templates ou JSON estático. O `retidos` da API conta todos os itens `fora` em app/api/views_mensageria.py:301. O placar lê outros campos do mesmo carimbo em app/core/management/commands/pipeline_placar.py:135.
+
+Censo feito por leitura do código. Dossiê e confirmação do hash via Git [nao verificado].
 
 ## 03/12 04:46 · sessao efef44ee05fd · INVENTARIO-PELA-REGRA · construtor · origem=Code
 
@@ -822,42 +872,4 @@ Cenários sintéticos, com fechamento e cadastro elegível quando aplicável. Co
 
 **0 — nenhuma. Abre no critério de lei.** L-002 e O267 já dão a autoridade e a unidade da contagem. LEI-DESLIGADO-NAO-TRAVA dá o destino do informativo. H12 dá o encaminhamento da rescisão. O256 dá a fonte da lente do retrato, cuja URL é própria. Transporte de `hoje`, representação de um dia sem horário faltante e ligação do PDF à mesma lista são decisões técnicas. A verificação de sobreposição de worktrees segue `[nao verificado]`. `app/docs/LEIS.md:60` · `app/docs/PROMPTS.md:1211,1217,1860` · `app/docs/BACKLOG.md:732,738` · `app/docs/CORTES.md:401,517` · `app/folha/urls.py:24–29` · `app/folha/fora_da_folha.py:146–149`
 
-## 03/12 03:13 · sessao 5e6a60eedce7 · INVENTARIO-PELA-REGRA · construtor · origem=Code
-
-C5 ficou na cópia de trabalho sobre `3d7815248b449092cfe891c10c0e2f8ac7cc7719`, com alterações em testes, no instrumento e na [FILA](docs/FILA.md#inventário-pela-regra-volta-c5-sobre-a-c4). A proibição de `git commit` e o acesso somente leitura a `.git` impediram a entrega em commit. A suíte Django e a certificação pelo Code e pelo opus ficam [nao verificado].
-
-O instrumento rodou **44 modos**. `controle` e `censo` deram **rc 0**. Os 42 modos negativos deram **rc 1** pelos motivos conferidos. A tabela reporta esses ensaios em memória. [Instrumento](/home/ronald/wt-codex-inventario-pela-regra-192419/app/folha/tests/_inventario_c3_mutantes.py:661) [nao verificado]
-
-| ID | Classe | Regra | Arquivo:linha | RED | Mutante | rc |
-|---|---|---|---|---|---|---|
-| CMP-02 | a | Feriado municipal sem compensação gera `[800]` na rubrica de dobra. | `folha/tests/test_inventario_competencia.py:201` | Sem município no posto, 10/12 fica fora dos feriados. | Zera a rubrica de feriado e obtém `[]`. | 1 |
-| CMP-03 | b | Compensação integral tira a dobra. Lei 605/49, art. 9º. | `folha/tests/test_inventario_competencia.py:224` | O ramo de promoção dá 480 min em vez de zero. | Regra ausente nesse ramo. | 1 RED |
-| CMP-04 | a | Feriado estadual coincidente com domingo conta um repouso. | `folha/tests/test_inventario_competencia.py:259` | Sem município no posto, 13/12 fica fora dos feriados. | Soma dois repousos e obtém `(2, 0, 0)`. | 1 |
-| CMP-14, DSR | b | Fora do vínculo, zero semanas preservadas ou perdidas e zero reflexo. | `folha/tests/test_inventario_competencia.py:534` | O motor devolve `(1, 0)` em vez de `(0, 0)`. | Regra ausente no recorte posterior. | 1 RED |
-| FOL-14, reemissão | a | L-093/L-113. A correção remove o atraso e preserva a HE50 de 60 min. | `folha/tests/test_inventario_folha.py:357` | A massa anterior termina com TXT vazio. | Zera a HE50 na segunda montagem e volta a dar `[]`. | 1 |
-| FOL-14, vigência | a | L-113. O TXT corrigido vira vigente e o anterior fica guardado. | `folha/tests/test_inventario_folha.py:426` | O TXT vazio sai antes do registro. | A retirada da HE50 reproduz a saída precoce. A vigência em Django fica [nao verificado]. | 1 na montagem |
-| FOL-14, aviso | b | L-113. A reemissão que muda valores deve avisar o DP. | `folha/tests/test_inventario_folha.py:365`, `folha/views.py:292` | A porta registra e entrega o TXT sem publicar pauta nesse caminho. | [nao verificado] | [nao verificado] |
-| ESC-12 | a | Os 240 min de domingo sem compensação saem na parcela de folga trabalhada. | `ponto/tests/test_inventario_escala.py:424` | A lavra usa a parcela própria, enquanto a C4 lia HE100 genérica. | Desvia a parcela para horas comuns ou duplica em HE100. | 1 |
-| AUS-03 | b | L-089. Atestado em folga preserva a folga com zero efeito. | `ponto/tests/test_inventario_ausencia.py:68` | `('ausencia', 0)` em vez de `('folga', 0)`. | A sobreposição atual reproduz a divergência. | 1 RED |
-| AUS-05 | b | L-039/L-088. Entrada aberta deixa furo com zero desconto. | `ponto/tests/test_inventario_ausencia.py:105` | O ramo do motor devolve `datas_falta=[]` para o dia previsto com entrada aberta. | Apaga o carimbo do furo ou converte o furo em 480 min de falta. | 1 |
-| ESC-09 | b | CLT art. 66. Entre 22h e 8h, a autoridade deve apontar 60 min de déficit. | `ponto/tests/test_inventario_escala.py:349`, `docs/BACKLOG.md:2029` | O adaptador preserva os turnos e a lista de anomalias vem vazia. | Apaga um alerta fornecido ao transporte. O cálculo do déficit continua pendente. | 1 |
-| CMP-09/10/11-PONTO | a | Repouso dentro do vínculo tem tipo `folga`, zero previsto, falta, desconto e cobrança. | `folha/tests/test_inventario_competencia.py:170` | Os quatro repousos falham se o leitor os devolver como `fora_vinculo` ou `sem_celula`. | Força cada um desses tipos para célula de folga. | 1 |
-| CMP-12/13/14, rescisão | a | H12 inclui a demissão no último dia e preserva a competência anterior. | `docs/PROMPTS.md:1860`, `folha/tests/_inventario_c3_mutantes.py:271` | O portão antigo barra dezembro de CMP-13. Remover o portão gera três destinos errados. | Troca `<=` por `<`, inclui qualquer demissão ou manda sempre ao mensal. | 1 |
-| CMP-13, movimento | a/b | O caso ativo exige `[400]` de folga trabalhada. A exigência original de `[400]` de normais segue como achado. | `folha/tests/test_inventario_competencia.py:466` | O emissor devolve `[]` na massa com 240 min exclusivamente normais. | Devolve `linhas=[]` mantendo a matrícula elegível e derruba o controle da verba variável. | 1 |
-| AUS-12 / CMP-15-PONTO | a | Gozo em 12+18 e 6+24 dias. Férias e terço cabem ao módulo próprio. | `folha/tests/_celulas.py:45` | A asserção observa a orientação local ao DP diante de batida no gozo. | Apaga a orientação, emite férias ou terço como evento mensal, perde o dia 20 ou lança 8792. | 1 |
-| Selo LEI | a | Somente pendências de interpretação legal ou de CCT recebem `lei`. | `folha/tests/_inventario_c3_mutantes.py:89` | Reclassificar AUS-11 como LEI diverge do censo nominal. | Troca a categoria, retira a etiqueta ou retira o skip. | 1 |
-
-**ACHADOS para virar obra** — `CMP-03`, `CMP-13-MOVIMENTO`, `CMP-14-DSR`, `FOL-14-AVISO`, `ESC-09`, `AUS-03` e `AUS-05`. A [FILA](/home/ronald/wt-codex-inventario-pela-regra-192419/app/docs/FILA.md:11) registra a divergência e a reprodução de cada um.
-
-**Skips e lacunas do censo** — dos **64 métodos**, **47** estão sem decorador de skip, **7** são achados, **3** são LEI e **7** aguardam enunciado, lançamento, fórmula ou contrato. Há mais **32 IDs sem método e sem enunciado** (`BAT-01–15`, `CCT-01–12`, `INT-01–05`). [Censo](/home/ronald/wt-codex-inventario-pela-regra-192419/app/folha/tests/_inventario_c3_mutantes.py:24)
-
-- **LEI** — `CMP-06` aguarda a cláusula da CCT sobre dobra e base do plantão previsto. `CMP-07` e `CMP-08` aguardam a aplicação da cláusula às horas civis de Natal e Ano-Novo diante da L-085. [Casos da CCT](/home/ronald/wt-codex-inventario-pela-regra-192419/app/folha/tests/test_inventario_competencia.py:294)
-- **Demais pendências** — `AUS-11` aguarda enunciado e efeito cadastrado. `ESC-09-HE50` aguarda decisão de lançamento. `CMP-09/10/11` aguardam fórmula e arredondamento do DSR. `CMP-15` e `FOL-15` aguardam contrato externo. A emissão do recibo de férias e do terço no Domínio fica [nao verificado]. [Censo nominal](/home/ronald/wt-codex-inventario-pela-regra-192419/app/folha/tests/_inventario_c3_mutantes.py:24)
-
-Comando da suíte para o Code. [Roteamento da suíte](/home/ronald/wt-codex-inventario-pela-regra-192419/bin/suite.sh:320) [nao verificado]
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 bin/suite.sh --dir /home/ronald/wt-codex-inventario-pela-regra-192419 --only "folha ponto"
-```
-
-_9734 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9735 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
