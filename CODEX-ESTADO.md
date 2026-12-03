@@ -1,7 +1,83 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 18:32** · publicado em **03/12/2026 18:35** (UTC-3)
+> Ultima resposta processada: **03/12/2026 18:38** · publicado em **03/12/2026 18:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 18:38 · sessao 9db96cae2478 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
+
+| item | sítio | prova |
+|---|---|---|
+| 1. Cadeia dos 34 pares | `logs/ABONO-X-SAIDA-ANTECIPADA/` | O relato registra `diff_roteiro/r.rc` (14:54) → `diff_frota22/r.rc` (15:14), com `comparacao.txt` de 45 linhas → `diff_frota22_tri/r.rc` (15:21), com 34 mudanças em `fm.minutos_abonados` e soma de −8.167,66 min. [RELATO.md:256](/home/ronald/codex_ws/cb6b3398929cf9d04a3a15abc93fba01f9e97e04/app/docs/RELATO.md:256) · [RELATO.md:248](/home/ronald/codex_ws/cb6b3398929cf9d04a3a15abc93fba01f9e97e04/app/docs/RELATO.md:248) · [RELATO.md:237](/home/ronald/codex_ws/cb6b3398929cf9d04a3a15abc93fba01f9e97e04/app/docs/RELATO.md:237) |
+| 1. Entradas efetivas e metadados | `diff_roteiro/`, `diff_frota22/`, `diff_frota22_tri/` | O `find` retornou `No such file or directory` nos três diretórios. Caminhos dos arquivos efetivamente lidos, tamanhos em bytes e `mtime` [nao verificado]. |
+| 2(a). Contagem por campo | `DIFF-FROTA/{antes_11,depois_11,antes_12,depois_12}.json` | Rodei o comando do anexo com `stderr` visível. Saída: `FileNotFoundError: [Errno 2] No such file or directory: 'logs/ABONO-X-SAIDA-ANTECIPADA/DIFF-FROTA/antes_11.json'`. Código de saída 1, `stdout` vazio. O `stat` retornou `No such file or directory` para os quatro caminhos. |
+| 2(b) e 3(b). Contagem e reprodução | Entradas da `diff_frota22_tri` | Sem execução em (b). O `find` falhou nos diretórios da cadeia e o relato registra o total histórico. Contagem por campo e reprodução dos 34 pares [nao verificado]. [RELATO.md:237](/home/ronald/codex_ws/cb6b3398929cf9d04a3a15abc93fba01f9e97e04/app/docs/RELATO.md:237) |
+| 3(a). Divergência publicada | `DIFF-FROTA` de 26/11 e `diff_frota22_tri` | Segundo `r_dia_c8.md`, item 1, o DIFF de 26/11 publicou zero mudanças em `minutos_abonados` para 11 e 12, com mudanças em atraso e saída antecipada. A cadeia dos 34 também registra atividade na competência 10. Identidade das entradas, igualdade integral dos dumps e causa da divergência [nao verificado]. [RELATO.md:1102](/home/ronald/codex_ws/cb6b3398929cf9d04a3a15abc93fba01f9e97e04/app/docs/RELATO.md:1102) · [RELATO.md:248](/home/ronald/codex_ws/cb6b3398929cf9d04a3a15abc93fba01f9e97e04/app/docs/RELATO.md:248) |
+
+CAUSA: outra ([nao verificado] para a divergência histórica; entradas indisponíveis para reprodução) | prova: app/docs/RELATO.md:237,248,1102 e saídas de `find` e `stat` acima
+
+## 03/12 18:38 · sessao 41cde8bb0eb2 · ESCALA-NAO-DESCREVE · construtor · origem=Code
+
+Entreguei a cura e o relato em [r.md](/home/ronald/wt-codex-escala-nao-descreve-144940/app/r.md:1).
+
+- **Caso 3.** O `DoesNotExist` vinha da fixture: a ata já tinha sido relavrada, mas a folga sem batidas podia deixar apenas a linha de ajuste da competência. O teste agora usa um dia batido, mantém a consulta estrita por `DiaPago` e verifica que a ata muda antes do recálculo. [Causa e correção](/home/ronald/wt-codex-escala-nao-descreve-144940/app/r.md:3) [nao verificado]
+- **Caso 8.** O Plano individual e em lote mostra quem editou, quando e o que muda. O aceite do DIFF habilita a edição pela porta existente, com trilha L-007 e Pauta DP quando o cálculo muda. [Resumo do diff](/home/ronald/wt-codex-escala-nao-descreve-144940/app/r.md:9)
+- **Verificação.** A tentativa de RED anterior à implementação e a rodada das quatro suítes pararam antes da coleta por falta de `django.core`. As sondas em memória reproduziram o efeito dos dois mutantes. RED, GREEN e morte dos mutantes no Django **[nao verificado]**. [Execuções e mutantes](/home/ronald/wt-codex-escala-nao-descreve-144940/app/r.md:16)
+
+LEI-AKITA: origem=escala/folgas.py:416 e ponto/portas/celula.py:586, testemunha=ESPELHO-ONLINE-0312-1810 item 3 (literal do brief) + docs/CORTES.md:658 + docs/LEIS.md:65, RED=escala/tests/test_folga_alcanca_o_dia.py:323 e escala/tests/test_folga_alcanca_o_dia.py:348, quem-mais-le=toggle e lote em escala/views_plano_folgas.py:159 e escala/views_plano_folgas.py:227, diálogo em templates/escala/plano_folgas.html:158, declaração em ponto/services/declarar_dia.py:191, feriado em ponto/views.py:3636 e troca em ponto/portas/celula.py:754, juizes novos=0, padrao=Single Writer Principle (docs/GLOSSARIO.md:12)
+
+## 03/12 18:36 · sessao 303169643623 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
+
+| item | sítio | prova |
+|---|---|---|
+| 1. Origem dos 34 pares e de −8167,66 min | `app/docs/RELATO.md:232,243,251` · `dia_c7/diagnostico.py:16–23` | A referência vem da triagem `diff_frota22_tri`. O RELATO registra 34 mudanças em `fm.minutos_abonados`, somando −8167,66 min, com −307 min para o colab 42 em 11/2026. A cadeia registrada é `diff_roteiro/r.rc` → `diff_frota22/r.rc` e `comparacao.txt` de 45 linhas → `diff_frota22_tri/r.rc`. O comando literal e os JSON de entrada dessa rodada estão [nao verificado]. A rodada inclui a comp. 10, mas a divisão dos 34 por competência está [nao verificado]. |
+| 1. Medida do `DIFF.md` anexado | `DIFF.md`, trechos “ANTES”, tabelas de 11 e 12 e “Prova sombra / nada gravado” · `app/docs/RELATO.md:1097` | A medida de 26/11 rodou `recalcular_fechamento_mes(mes, 2026, empresa_id=e, somente_leitura=True)` na sombra, para as empresas 2, 3 e 4, em `transaction.atomic()` com rollback. O anexo identifica `bin/sombra.sh --rodar` como executor. O nome do script passado ao comando está [nao verificado]. O conjunto informado é `DIFF-FROTA/{antes_11,depois_11,antes_12,depois_12}.json`, com resumo em `DIFF.md` e evidência de parciais em `evidencia_parciais.out`. As duas tabelas publicam zero mudanças em `minutos_abonados`. Os movimentos publicados são em atraso e saída antecipada. |
+| 2. Chave, campo e filtro | `dia_c7/diagnostico.py:62–126` | O leitor percorre `dump["dados"]`. Monta `(empresa, colab_id, ano, mes)` com o ID na chave JSON e os demais valores no registro, validando a competência contra o topo. Lê `registro["minutos_abonados"]` como `Decimal` ou `None`. Conta só chaves comuns com dois valores numéricos diferentes e soma `obra − antes`. Iguais são pulados. Chaves exclusivas e transições com `null` têm contadores próprios. |
+| 3. Causa e alcance | `dia_c7/sonda.err:1–3` · `dia_c7/diagnostico.py:91–126,149–159` · `dia_c7/lanca_sombra.sh:24–31,38–43,72–75` | A sonda publicou zero nas duas competências, sem chaves exclusivas nem transições com `null`. Portanto, o campo lido coincidiu para cada chave dos arquivos que ela abriu. Um campo ausente em registro lido interromperia o acesso direto da linha 91. A divergência está na referência usada pelo diagnóstico: ele aplicou o total da `diff_frota22_tri` à leitura de quatro entradas configuráveis. A identidade histórica dessas entradas com os quatro arquivos de 26/11 está [nao verificado]. O hash do FM publicado no `DIFF.md`, trecho “Prova sombra / nada gravado”, cobre sete colunas e deixa `minutos_abonados` fora. A igualdade integral dos quatro dumps e do estado do FM está [nao verificado]. |
+| 4. Como interpretar a contagem | Comando abaixo · `dia_c7/diagnostico.py:96–131` · `DIFF.md`, tabelas de 11 e 12 | `minutos_abonados` com `sem_campo=0`, `transicoes_null=0`, `mudam=0` e zero chaves exclusivas reproduz o zero nos arquivos testados. Se atraso ou saída tiver `mudam>0`, há registros diferentes nesses mesmos pares de dumps. Se `minutos_abonados` tiver `mudam>0`, esses arquivos produzem deltas e a reprodução diverge da sonda. `sem_campo>0` identifica campo ausente, `transicoes_null>0` identifica mudança excluída do delta numérico e chaves exclusivas indicam universos diferentes. Erro de leitura ou formato deixa a competência sem resultado [nao verificado]. Execute também com os quatro caminhos efetivos de `TRI_C6_*`, se recuperados, na mesma ordem. |
+
+```bash
+d=logs/ABONO-X-SAIDA-ANTECIPADA/DIFF-FROTA
+setsid --wait python3 -I -B -c '
+import json
+import sys
+from decimal import Decimal
+
+def objeto(pares):
+    resultado = dict(pares)
+    assert len(resultado) == len(pares)
+    return resultado
+
+def ler(caminho, mes):
+    with open(caminho, encoding="utf-8") as arquivo:
+        dump = json.load(arquivo, parse_float=Decimal, object_pairs_hook=objeto)
+    assert (dump["ano"], dump["mes"]) == (2026, mes)
+    foto = {}
+    for cid, registro in dump["dados"].items():
+        assert cid.isascii() and cid.isdecimal()
+        chave = (registro["empresa"], int(cid), registro["ano"], registro["mes"])
+        assert chave[0] > 0 and chave[1] > 0
+        assert chave[2:] == (2026, mes) and chave not in foto
+        foto[chave] = registro
+    return foto
+
+for mes, a, b in ((11, *sys.argv[1:3]), (12, *sys.argv[3:5])):
+    antes, depois = ler(a, mes), ler(b, mes)
+    comuns = antes.keys() & depois.keys()
+    print(mes, "comuns", len(comuns),
+          "so_antes", len(antes.keys() - depois.keys()),
+          "so_depois", len(depois.keys() - antes.keys()))
+    for campo in ("minutos_abonados", "horas_atraso", "horas_saida_antecipada"):
+        ausentes = sum(campo not in r for foto in (antes, depois) for r in foto.values())
+        pares = [(antes[k][campo], depois[k][campo]) for k in comuns
+                 if campo in antes[k] and campo in depois[k]]
+        nulos = sum((x is None) != (y is None) for x, y in pares)
+        mudam = sum(Decimal(str(x)) != Decimal(str(y)) for x, y in pares
+                    if x is not None and y is not None)
+        print(mes, campo, "sem_campo", ausentes, "transicoes_null", nulos, "mudam", mudam)
+' "$d/antes_11.json" "$d/depois_11.json" "$d/antes_12.json" "$d/depois_12.json" 2>/dev/null
+```
+
+HIPOTESE: c | prova: app/docs/RELATO.md:232,1097 e dia_c7/diagnostico.py:16–23,96–126
 
 ## 03/12 18:32 · sessao ee0320d557d2 · E4C-F5-82-FALTA · construtor · origem=Code
 
@@ -872,42 +948,4 @@ LEI-AKITA: origem=app/chamados/models.py:2468, testemunha=DisputaSupervisao.perm
 LEI-AKITA: origem=app/chamados/models.py:2499, testemunha=DisputaSupervisao.reabrir_por_colab com o ID do chamado visto pelo colaborador, RED=app/api/tests/test_chamados_v2_destino.py:140 + :152, quem-mais-le=app/api/views.py:2712 + app/chamados/views.py:1343, juizes novos=0, padrao=juiz unico
 ```
 
-## 03/12 17:47 · sessao a6ed8715248e · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · leitura · origem=Code
-
-RESUMO A=0 B=1 C=1; próximo passo único: recompor `c0b36e571` e `faec7515f` sobre a `main`, corrigindo na reaplicação de `c0b36e571` a montagem do retorno para emitir `chamados_acusadores` só com `com_lastro=True`. `app/folha/export.py:1352` `app/folha/export.py:1410`
-
-| Teste | Classe | Prova | [nao verificado]
-|---|---|---|
-| `test_salvar_atestado_como_falta_atualiza_efeito_chips_e_painel` | **C — Chromium/CDP** | O anexo registra `Invalid InterceptionId.` enquanto a sonda aguardava o GET após o clique. O helper repassa a rejeição da interceptação em `motivo`, e o teste falha nesse campo antes das asserções sobre efeito e chips. `app/core/tests/smoke_feriado_chromium.js:51` `app/core/tests/smoke_feriado_chromium.js:58` `app/core/tests/test_smoke_clique_ausencia_efeito.py:168` `app/core/tests/test_smoke_clique_ausencia_efeito.py:177`. A requisição exata que perdeu o ID e a intermitência são [nao verificado]. |
-| `CMP_12_desligado_no_dia_20_vai_para_rescisao_com_informativo` | **B — preexistente em `c0b36e571`** | O teste exige igualdade com um dicionário de cinco chaves. A base já acrescenta `chamados_acusadores: ()` mesmo com `com_lastro=False`, que é o padrão usado pelo informativo. A `main` consultada conserva os cinco campos. `app/folha/tests/test_inventario_competencia.py:453` `c0b36e571:app/folha/export.py:1352` `c0b36e571:app/folha/export.py:1377` `c0b36e571:app/folha/export.py:1410` `743de014f:app/folha/export.py:1397`. A linha exata da asserção na execução é [nao verificado] porque o anexo termina antes dela. |
-
-**Regra da correção:** `LEI-DESLIGADO-NAO-TRAVA` manda levar a pendência do desligado ao informativo do DP. O contrato do informativo enumera cinco campos, então o ajuste é no retorno de produção. `app/docs/CORTES.md:522` `app/folha/export.py:1343` `app/folha/tests/test_inventario_competencia.py:452`
-
-**Recompor antes da próxima inteira: sim.** Na `main` consultada (`743de014f`), o `git log c0b36e571..main -- <10 arquivos do diff>` veio vazio. A simulação de merge em leitura, com ancestral comum `7fdaec9a3`, apontou zero conflitos textuais. A série reaplicada inclui o hunk da base que introduziu a chave extra, por isso a correção precisa entrar na recomposição. `.git/refs/heads/main:1` `c0b36e571:app/folha/export.py:1410`
-
-## 03/12 17:45 · sessao 334c51c081a5 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-## 03/12 17:34 · sessao 8711ba86ca3d · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
-
-NAO CONCILIA falta medir o abono efetivamente somado por dia, antes e na obra, nos 34 pares com delta. `r.md:1` · `app/ponto/services/fechamento.py:1181–1183`
-
-Os **−8.167,66 min** são do fechamento mensal. Os 28 candidatos tiveram delta zero em `carimbar`; a seleção da relavra só inclui dias com abono **positivo na grade da obra**. Um dia que contribuía antes e passou a zero pode ficar fora dessa seleção. `r.md:1` · `sonda.out:1–30` · `app/ponto/services/cartorio.py:1215–1223`
-
-**Antes (`a7db5c67a`)** — segundo o registro da cópia, `por_dia_da_grade` incluía o saldo `previsto − min(realizado, previsto)` para `tipo_dia='ausencia'` com `cobertura_parcial` e sem `minutos_abonados` na ata. Linha exata no SHA anterior [nao verificado]. `app/docs/RELATO.md:29`
-
-**Obra** — o leitor transporta o abono explícito da ata. Sem esse valor, `por_dia_da_grade` só incorpora o saldo de ausência **integral**. A ata parcial antiga deixa de contribuir mesmo intacta, e o FM soma esse mapa diário. `app/escala/services/leitor_celula.py:397–399,418–440` · `app/ponto/services/dia_pago.py:423–440` · `app/ponto/services/fechamento.py:1134–1135,1181–1183`
-
-**ID 42, 11/2026** — os **−307 min** cabem nessa classe se os saldos antes pagos por essas atas somarem 307. A empresa 4 teve zero candidatos e zero relavrados nessa competência. As datas e a causa efetiva do −307 seguem [nao verificado]. `r.md:28` · `sombra.out:9,19` · `app/ponto/services/dia_pago.py:429–434`
-
-**Escopo** — limitar o abono ao saldo previsto coberto pela parcial é o desenho. Zerar o saldo pela falta do campo na ata, sem verificar a cobertura da saída, tem alcance a mais: o aval exige relavrar o passado pela mesma fonte e fecha o escopo em C1–C6. Quanto do DIFF caiu nesse caminho [nao verificado]. `app/escala/utils.py:2145–2161` · `app/ponto/services/dia_pago.py:429–434` · `app/docs/PROMPTS.md:3411`
-
-**Sonda mínima na sombra, só leitura**
-
-1. Em `sombra/juliani`, use `BEGIN READ ONLY`. Consulte `FechamentoMensal` e `CelulaDia` dos 34 pares pela `janela_competencia`, começando pelo ID 42 em 11/2026. Use os estados que alimentaram os dois dumps. `r.md:1,28` · `app/folha/export.py:329–338`
-2. Por empresa, ID, competência e data, leia `tipo_dia`, `cobertura_parcial`, `periodo_parcial`, presença e valor de `ata.minutos_abonados`, previsto e realizado. `app/escala/services/leitor_celula.py:375–440`
-3. Rode `grade_do_fechamento` → `por_dia_da_grade` nos dois SHAs. Compare também com a mesma ata anterior nos dois leitores para isolar a mudança de leitura. Emita abono antes, obra, delta e indicador de candidato. `app/ponto/services/fechamento.py:1134–1135,1181–1183` · `app/ponto/services/cartorio.py:1215–1217`
-4. Nos dias com delta, leia o período aprovado por jornada, inclusive D+1, a saída contada no realizado e os minutos cobertos na ponta. Some os deltas por ID e competência e confronte com **−307** e **−8.167,66**, exibindo qualquer resíduo. `app/ponto/services/credito_parcial.py:68–87` · `app/escala/utils.py:2126–2161` · `r.md:1,28`
-
-_10021 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10024 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
