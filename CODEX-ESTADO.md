@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 13:17** · publicado em **03/12/2026 13:24** (UTC-3)
+> Ultima resposta processada: **03/12/2026 13:31** · publicado em **03/12/2026 13:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 13:31 · sessao 9a341b1c95e6 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
+
+**DELTA — Atualize no mesmo commit as cinco entradas de `LINHAS_REGISTRADAS` e inclua `Command._processar` em `CLASSIFICAR['B2_menos_B1']`.** `app/core/tests/test_medida_turno_do_par.py:568`, `app/core/tests/test_medida_turno_do_par.py:574`
+
+Rodei apenas o módulo da catraca em memória, pelo procedimento de `app/core/tests/test_medida_turno_do_par.py:28`. A wt `6ebf8989d` reproduziu as duas falhas em 35 testes. O `main` atual `bb88e1691` passou os 35, e os dois testes também passaram no ancestral comum `dc4b9867d`. A correção dessas falhas independe de recompor a wt com o `main`. `app/core/tests/test_medida_turno_do_par.py:568`, `app/core/tests/test_medida_turno_do_par.py:574`
+
+A catraca lê os `.py` de produção sob `app/` e congela a linha da ocorrência na AST. O `812 → 820` do anexo é o mesmo `zip` de `_pares_marcados`: o delta da ABONO acrescentou oito linhas acima, e a entrada do registro continuou em `[812]`. O delta também alterou `cartorio.py`, `processar_cartorio.py` e parte do próprio registro. `app/core/medida_turno_do_par.py:203`, `app/core/medida_turno_do_par.py:448`, `app/ponto/turnos.py:820`, `app/ponto/services/cartorio.py:1249`, `app/ponto/management/commands/processar_cartorio.py:67`, `app/core/tests/test_medida_turno_do_par.py:259`, `app/core/tests/test_medida_turno_do_par.py:325`
+
+| Entrada de `LINHAS_REGISTRADAS` | Registro na wt | Valor medido |
+|---|---|---|
+| `_pares_marcados` · A1 | `app/core/tests/test_medida_turno_do_par.py:259` | `[812]` → `[820]` em `app/ponto/turnos.py:820` |
+| `_julgar_colab_corpo` · B1 | `app/core/tests/test_medida_turno_do_par.py:325` | `[1238, 1395]` → `[1249, 1406]` em `app/ponto/services/cartorio.py:1249` e `app/ponto/services/cartorio.py:1406` |
+| `_dia_das_batidas_puro` · B1 | `app/core/tests/test_medida_turno_do_par.py:343` | `[3058]` → `[3066]` em `app/ponto/turnos.py:3066` |
+| `dia_do_turno_da_batida` · B1 | `app/core/tests/test_medida_turno_do_par.py:344` | `[3035]` → `[3043]` em `app/ponto/turnos.py:3043` |
+| `par_completo` · B1 | `app/core/tests/test_medida_turno_do_par.py:345` | `[2237]` → `[2245]` em `app/ponto/turnos.py:2245` |
+
+Em `CLASSIFICAR['B2_menos_B1']`, insira `ponto/management/commands/processar_cartorio.py::Command._processar` entre as linhas 451 e 452. O `agora.date()` é a única entrada nova nessa lista. Com essas seis mudanças aplicadas só em memória, passaram os dois testes que falharam e os de contagem e composição, com as asserções originais. `app/core/tests/test_medida_turno_do_par.py:451`, `app/ponto/management/commands/processar_cartorio.py:67`, `app/core/tests/test_medida_turno_do_par.py:525`, `app/core/tests/test_medida_turno_do_par.py:551`, `app/core/tests/test_medida_turno_do_par.py:568`, `app/core/tests/test_medida_turno_do_par.py:574`
 
 ## 03/12 13:17 · sessao fd11daaba397 · PISTA3-NA-ESTEIRA · verificador · origem=Code
 
@@ -711,218 +729,4 @@ Aplicar L-031 à pausa sem batidas pelo cadastro do vínculo do dia.
 LEI-AKITA: origem=app/ponto/motor_calculo_v2.py:2058, testemunha=TipoEscala.intervalo_indenizavel pelo DNA do dia, RED=test_RED_L031_pausa_ausente_obedece_ao_vinculo_do_dia + test_ESTRUTURAL_o_motor_LE_intervalo_indenizavel, quem-mais-le=total mensal/limite de HE/dobra do motor + DiaPago + porta_export + espelho/PDF + calculador + DIFF, juizes novos=0, padrao=celula soberana / fonte unica
 ```
 
-## 03/12 12:03 · sessao b22b24b8ef29 · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · leitura · origem=Code
-
-RESUMO — Patch com os casos 9–15 do selo ACORDA e sete mutantes independentes. [bin/tests/test_acorda.sh:426](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/tests/test_acorda.sh:426)
-
-~~~diff
-diff --git a/bin/tests/test_acorda.sh b/bin/tests/test_acorda.sh
---- a/bin/tests/test_acorda.sh
-+++ b/bin/tests/test_acorda.sh
-@@ -424,7 +424,150 @@
- )
- 
-+# bin/acorda.py:29-30.
-+caso_9() (
-+  set -e
-+  _arvore 9
-+  _publica red 0
-+  _plano red inteira
-+  sed 's/^- estado: armada$/- estado: aberta/' "$O/PROXIMO.md" > "$O/PROXIMO.md.novo"
-+  mv -T -- "$O/PROXIMO.md.novo" "$O/PROXIMO.md"
-+  _passa
-+  _rastro
-+  _quieto 0
-+  _plano red inteira
-+  _passa
-+  _espera_contador 1
-+  _rastro "$(_par red inteira)"
-+)
-+
-+# bin/acorda.py:29-30.
-+caso_10() (
-+  set -e
-+  _arvore 10
-+  _publica red 0
-+  _plano red inteira
-+  sed 's/^- quem: pista$/- quem: sessao/' "$O/PROXIMO.md" > "$O/PROXIMO.md.novo"
-+  mv -T -- "$O/PROXIMO.md.novo" "$O/PROXIMO.md"
-+  _passa
-+  _rastro
-+  _quieto 0
-+  _plano red inteira
-+  _passa
-+  _espera_contador 1
-+  _rastro "$(_par red inteira)"
-+)
-+
-+# bin/acorda.py:25-28.
-+caso_11() (
-+  set -e
-+  _arvore 11
-+  _publica red 0
-+  _plano red inteira
-+  {
-+    cat "$O/PROXIMO.md"
-+    printf '%s\n' '- estado: armada'
-+  } > "$O/PROXIMO.md.novo"
-+  mv -T -- "$O/PROXIMO.md.novo" "$O/PROXIMO.md"
-+  _passa
-+  _rastro
-+  _quieto 0
-+  _plano red inteira
-+  _passa
-+  _espera_contador 1
-+  _rastro "$(_par red inteira)"
-+)
-+
-+# bin/acorda.py:53-58; bin/pausar.sh:34-40,49-63,74-91.
-+caso_12() (
-+  set -e
-+  _arvore 12
-+  mkdir -p "$A/bin"
-+  cp "$R/bin/pausar.sh" "$A/bin/"
-+  _publica red 0
-+  _plano red inteira
-+  pausa="$A/logs/acorda/pausada"
-+  timeout -k 1 10 bash "$A/bin/pausar.sh" "$pausa" selo pulso soltar >/dev/null
-+  [[ -f "$pausa" ]]
-+  _passa
-+  _rastro
-+  _quieto 0
-+  timeout -k 1 10 bash "$A/bin/pausar.sh" --soltar "$pausa" selo >/dev/null
-+  [[ ! -e "$pausa" && ! -L "$pausa" ]]
-+  _passa
-+  _espera_contador 1
-+  _rastro "$(_par red inteira 1)"
-+)
-+
-+# bin/acorda.py:38-39.
-+caso_13() (
-+  set -e
-+  _arvore 13
-+  _publica red 0
-+  _plano red inteira
-+  _publica inteira 0
-+  _passa
-+  _rastro
-+  _quieto 0
-+  rm -- "$O/inteira/r.rc"
-+  _passa
-+  _espera_contador 1
-+  _rastro "$(_par red inteira)"
-+)
-+
-+# bin/acorda.py:35-41. O r.rc de entrada da mesma etapa tambem e o recibo
-+# do lancador. Isole a consulta ao recibo para exercitar o portao de diretorio.
-+caso_14() (
-+  set -e
-+  _arvore 14
-+  _lancador red
-+  _publica red 0
-+  _plano red red
-+  passa_sem_marcador() {
-+    SELO_CONTADOR="$C" timeout -k 1 10 python3 -B - "$R/bin/acorda.py" "$A" "$O/$1/r.rc" <<'PY'
-+import os
-+import runpy
-+import sys
-+
-+script, raiz, recibo = sys.argv[1:]
-+lexists_real = os.path.lexists
-+
-+def lexists(caminho):
-+    return os.fspath(caminho) != recibo and lexists_real(caminho)
-+
-+os.path.lexists = lexists
-+sys.argv = [script, '--raiz', raiz, '--uma-vez']
-+runpy.run_path(script, run_name='__main__')
-+PY
-+  }
-+  passa_sem_marcador red
-+  _rastro
-+  _quieto 0
-+  _plano red inteira
-+  passa_sem_marcador inteira
-+  _espera_contador 1
-+  _rastro "$(_par red inteira)"
-+)
-+
-+# bin/acorda.py:15-16,40.
-+caso_15() (
-+  set -e
-+  _arvore 15
-+  _publica red 0
-+  _plano red inteira
-+  mv -T -- "$O/inteira/lanca.sh" "$O/inteira/lanca.real"
-+  ln -s -- lanca.real "$O/inteira/lanca.sh"
-+  _passa
-+  _rastro
-+  _quieto 0
-+  rm -- "$O/inteira/lanca.sh"
-+  mv -T -- "$O/inteira/lanca.real" "$O/inteira/lanca.sh"
-+  _passa
-+  _espera_contador 1
-+  _rastro "$(_par red inteira)"
-+)
-+
- falhou=0
--for n in {1..8}; do
-+for n in {1..15}; do
-   "caso_$n"
-   rc=$?
-   if (( rc == 0 )); then
-~~~
-
-| Mutante | Patch | Caso que morre |
-|---|---|---|
-| Remove a exigência de `estado: armada` | `mutante 9` | 9, plano com `estado: aberta`. [bin/acorda.py:29](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:29) |
-| Remove a exigência de `quem: pista` | `mutante 10` | 10, plano com `quem: sessao`. [bin/acorda.py:29](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:29) |
-| Remove a rejeição de campo duplicado | `mutante 11` | 11, duas linhas idênticas de `estado`. [bin/acorda.py:26](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:26) |
-| Remove o retorno quando `pausada` existe | `mutante 12` | 12, `_passa` durante a pausa. [bin/acorda.py:55](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:55) |
-| Remove a consulta ao `r.rc` do lançador | `mutante 13` | 13, `inteira/r.rc` já presente. [bin/acorda.py:38](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:38) |
-| Remove a exigência de diretórios distintos | `mutante 14` | 14, `red/r.rc` e `red/lanca.sh` na mesma etapa. [bin/acorda.py:38](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:38) |
-| Remove a comparação com o caminho resolvido | `mutante 15` | 15, `lanca.sh` é um symlink para um arquivo regular. [bin/acorda.py:16](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:16) |
-
-Cada chamada de `mutante` emite um diff independente para stdout e exige que o trecho original apareça uma única vez. [bin/acorda.py:15](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:15) [bin/acorda.py:26](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:26) [bin/acorda.py:38](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:38) [bin/acorda.py:55](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:55)
-
-```bash
-mutante() {
-  python3 -B - "$1" <<'PY'
-import difflib
-import sys
-from pathlib import Path
-
-arquivo = 'bin/acorda.py'
-portao = "    if (campos.get('- estado'), campos.get('- quem')) != ('armada', 'pista'):\n"
-recibo = "os.path.lexists(lanca.with_name('r.rc'))"
-etapa = 'rc.parent == lanca.parent'
-linha = f'    if {etapa} or {recibo}:\n'
-mutantes = {
-    '9': (portao, "    if campos.get('- quem') != 'pista':\n"),
-    '10': (portao, "    if campos.get('- estado') != 'armada':\n"),
-    '11': ('            if chave in campos:\n                return None\n', ''),
-    '12': ("        if os.path.lexists(registro / 'pausada'):\n            return\n", ''),
-    '13': (linha, f'    if {etapa}:\n'),
-    '14': (linha, f'    if {recibo}:\n'),
-    '15': ('    return p.is_file() and p.resolve() == p\n', '    return p.is_file()\n'),
-}
-antes, depois = mutantes[sys.argv[1]]
-fonte = Path(arquivo).read_text()
-count = fonte.count(antes)
-assert count == 1, (sys.argv[1], count)
-mudado = fonte.replace(antes, depois, 1)
-sys.stdout.writelines(difflib.unified_diff(
-    fonte.splitlines(keepends=True), mudado.splitlines(keepends=True),
-    fromfile='a/' + arquivo, tofile='b/' + arquivo,
-))
-PY
-}
-```
-
-No caso 14, o `r.rc` de entrada também é o `r.rc` consultado para o lançador. O teste substitui `lexists` apenas para esse caminho. Com a consulta real, M14 ainda barra o lançamento pelo `r.rc` existente. [bin/acorda.py:35](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:35) [bin/acorda.py:38](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:38)
-
-Os oito diffs passaram em `git apply --check` na cópia local, e o selo proposto passou em `bash -n`. Na simulação em memória de `_passagem`, cada negativo barrou no original, lançou com seu mutante e lançou no controle positivo com o original. [bin/tests/test_acorda.sh:426](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/tests/test_acorda.sh:426) [bin/acorda.py:52](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:52)
-
-Execução integral do selo com `mktemp`, vínculo da cópia ao hash informado e cotejo com `fatia2/r.md` [nao verificado].
-
-_9913 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9914 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
