@@ -1,7 +1,56 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 20:24** · publicado em **03/12/2026 20:29** (UTC-3)
+> Ultima resposta processada: **03/12/2026 20:37** · publicado em **03/12/2026 20:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 20:37 · sessao 1dd5ccc6c0a5 · ESCALA-NAO-DESCREVE · leitura · origem=Code
+
+**Os sete caídos são OBRA.** Rodei os seis testes estáticos isoladamente, com os arquivos de cada revisão em memória. Todos passaram na base `6df340d414d699f4266f81defb8aa9669fff7614` e reproduziram as falhas no HEAD `2834a9100`. Para o mutante, executei a montagem real nas duas revisões. O alvo encaixou na base e a montagem falhou no HEAD. O cenário completo da troca à meia-noite ficou [nao verificado]. [app/colaboradores/tests/test_feriado_matriz_p1.py:80](/home/ronald/wt-codex-escala-nao-descreve-144940/app/colaboradores/tests/test_feriado_matriz_p1.py:80)
+
+1. **`test_MUTANTE_editar_perde_o_dia_morre` — OBRA.** A obra passou a calcular `hoje` em `editar_dia` e a despachá-lo como `hoje=hoje`. O mutante ainda procura o trecho literal com `hoje=timezone.localdate(agora)` e falha na montagem. **Cura:** atualizar a âncora para `hoje=hoje` e manter a substituição por `hoje=timezone.localdate()` no despacho, preservando a exigência de que o cenário mate o mutante. [app/ponto/portas/celula.py:666](/home/ronald/wt-codex-escala-nao-descreve-144940/app/ponto/portas/celula.py:666) [app/ponto/portas/celula.py:698](/home/ronald/wt-codex-escala-nao-descreve-144940/app/ponto/portas/celula.py:698) [app/colaboradores/tests/test_feriado_matriz_p1.py:67](/home/ronald/wt-codex-escala-nao-descreve-144940/app/colaboradores/tests/test_feriado_matriz_p1.py:67) [app/colaboradores/tests/test_feriado_matriz_p1.py:199](/home/ronald/wt-codex-escala-nao-descreve-144940/app/colaboradores/tests/test_feriado_matriz_p1.py:199) [nao verificado]
+
+2. **`test_a_lista_so_encolhe` — OBRA.** A obra congelou o relógio em `test_bug136_plano_em_lote_relavra.py` e `test_torneira_folgas.py`. Os dois arquivos saíram do censo de relógio solto e ficaram na lista. **Cura:** remover as duas entradas de `testes_sem_relogio.txt`. [app/escala/tests/test_bug136_plano_em_lote_relavra.py:69](/home/ronald/wt-codex-escala-nao-descreve-144940/app/escala/tests/test_bug136_plano_em_lote_relavra.py:69) [app/escala/tests/test_torneira_folgas.py:37](/home/ronald/wt-codex-escala-nao-descreve-144940/app/escala/tests/test_torneira_folgas.py:37) [app/core/tests/testes_sem_relogio.txt:267](/home/ronald/wt-codex-escala-nao-descreve-144940/app/core/tests/testes_sem_relogio.txt:267) [app/core/tests/testes_sem_relogio.txt:292](/home/ronald/wt-codex-escala-nao-descreve-144940/app/core/tests/testes_sem_relogio.txt:292) [app/core/tests/test_selo_teste_sem_relogio.py:72](/home/ronald/wt-codex-escala-nao-descreve-144940/app/core/tests/test_selo_teste_sem_relogio.py:72)
+
+3. **`test_o_censo_e_a_lista_congelada_nos_dois_sentidos` — OBRA.** `_vinculos_do_mes` reescreve em SQL os limites da vigência. O selo exige zero cópias. **Cura:** estender `q_vinculo_cobre_a_data` para aceitar o fim da janela e usá-la na view, preservando o `QuerySet` e `COPIAS` vazio. [app/escala/views_plano_folgas.py:61](/home/ronald/wt-codex-escala-nao-descreve-144940/app/escala/views_plano_folgas.py:61) [app/escala/alimentacao.py:219](/home/ronald/wt-codex-escala-nao-descreve-144940/app/escala/alimentacao.py:219) [app/escala/tests/test_contract_juiz_escala.py:354](/home/ronald/wt-codex-escala-nao-descreve-144940/app/escala/tests/test_contract_juiz_escala.py:354)
+
+4. **`test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit` — OBRA.** A documentação de `calcular_devido` deslocou em duas linhas os sítios B1 de `_so_a_data` e `recalcular_fechamento_mes`. **Cura:** registrar no mesmo commit as duas entradas de `LINHAS_REGISTRADAS`: `[1716]` e `[762, 764, 770, 790, 861, 900, 946, 958]`, respectivamente. [app/ponto/services/fechamento.py:550](/home/ronald/wt-codex-escala-nao-descreve-144940/app/ponto/services/fechamento.py:550) [app/ponto/services/fechamento.py:1716](/home/ronald/wt-codex-escala-nao-descreve-144940/app/ponto/services/fechamento.py:1716) [app/core/tests/test_medida_turno_do_par.py:333](/home/ronald/wt-codex-escala-nao-descreve-144940/app/core/tests/test_medida_turno_do_par.py:333) [app/core/tests/test_medida_turno_do_par.py:566](/home/ronald/wt-codex-escala-nao-descreve-144940/app/core/tests/test_medida_turno_do_par.py:566) [nao verificado]
+
+5. **`test_a_classificar_publicado_sem_entrar_como_criterio_amplo` — OBRA.** `localdate(agora)` acrescentou `plano_folgas_aplicar` e `plano_folgas_toggle` ao censo `B2_menos_B1`. **Cura:** registrar os dois nomes em `CLASSIFICAR['B2_menos_B1']` no mesmo commit, mantendo os critérios e os contadores. [app/escala/views_plano_folgas.py:166](/home/ronald/wt-codex-escala-nao-descreve-144940/app/escala/views_plano_folgas.py:166) [app/escala/views_plano_folgas.py:238](/home/ronald/wt-codex-escala-nao-descreve-144940/app/escala/views_plano_folgas.py:238) [app/core/tests/test_medida_turno_do_par.py:364](/home/ronald/wt-codex-escala-nao-descreve-144940/app/core/tests/test_medida_turno_do_par.py:364) [app/core/tests/test_medida_turno_do_par.py:572](/home/ronald/wt-codex-escala-nao-descreve-144940/app/core/tests/test_medida_turno_do_par.py:572) [nao verificado]
+
+6. **`test_MORDE_nenhuma_escrita_de_celula_fora_da_porta` — OBRA.** A prévia instancia `CelulaDia(...)` em memória, e o censo conta o próprio construtor como operação `nova`. **Cura:** passar a `minutos_previstos_do_dia` um `SimpleNamespace` com `escala_geradora_id=ec.pk`, `trabalha` e `dna`. A allowlist fica vazia. [app/escala/folgas.py:766](/home/ronald/wt-codex-escala-nao-descreve-144940/app/escala/folgas.py:766) [app/core/censo_escritas.py:536](/home/ronald/wt-codex-escala-nao-descreve-144940/app/core/censo_escritas.py:536) [app/escala/alimentacao.py:269](/home/ronald/wt-codex-escala-nao-descreve-144940/app/escala/alimentacao.py:269) [app/escala/utils.py:2314](/home/ronald/wt-codex-escala-nao-descreve-144940/app/escala/utils.py:2314) [app/ponto/tests/test_chokepoint_celula_gate.py:22](/home/ronald/wt-codex-escala-nao-descreve-144940/app/ponto/tests/test_chokepoint_celula_gate.py:22)
+
+7. **`test_d2_ato_de_linha_do_tempo_declara_que_substitui` — OBRA.** `_relavrar_folgas_corrigidas` acrescenta o 14º chamador de `regenerar_futuras_do_cadastro`. O teste isolado passou com 13 na base e caiu com `14 != 13` no HEAD. **Cura:** declarar `substitui_dono=False` no novo chamador e registrá-lo nominalmente no D2 como evento de atributo, atualizando a igualdade exata para 14 e preservando a checagem dos atos de linha do tempo. [app/escala/folgas.py:447](/home/ronald/wt-codex-escala-nao-descreve-144940/app/escala/folgas.py:447) [app/ponto/services/cadastro_futuro.py:28](/home/ronald/wt-codex-escala-nao-descreve-144940/app/ponto/services/cadastro_futuro.py:28) [app/ponto/tests/test_cadastro_futuro_c5b.py:148](/home/ronald/wt-codex-escala-nao-descreve-144940/app/ponto/tests/test_cadastro_futuro_c5b.py:148) [app/ponto/tests/test_cadastro_futuro_c5b.py:171](/home/ronald/wt-codex-escala-nao-descreve-144940/app/ponto/tests/test_cadastro_futuro_c5b.py:171) [nao verificado]
+
+TRI-C3: obra=7 base=0 flake=0 | cura: âncora P1, lista do relógio, vigência canônica, linhas B1, CLASSIFICAR, prévia sem ORM, registro D2
+
+## 03/12 20:33 · sessao 94e0baf8195a · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
+
+Os sete pares são **OBRA_PELA_LEI** no campo `minutos_abonados` da grade. São seis reduções a zero e um aumento de 0 para 185 minutos, no colab 288. `dias.txt:16`, `dias.txt:17`, `dias.txt:22`, `dias.txt:23`, `dias.txt:31`, `dias.txt:41`, `dias.txt:42` · [app/escala/utils.py:1299](/home/ronald/wt-codex-abono-pouso-144436/app/escala/utils.py:1299) · [app/escala/utils.py:2161](/home/ronald/wt-codex-abono-pouso-144436/app/escala/utils.py:2161) [nao verificado]
+
+### Lei escrita
+
+- **JUSTIFICATIVA-COMPLETA-ATE-O-PREVISTO** manda pagar, mediante justificativa aprovada, o que falta para o trabalhado chegar ao previsto, contando inclusive os pares fechados anteriores. O teto da parcial na grade é o período cadastrado. O corte está em `d50207bfa:app/docs/CORTES.md:558` e na linha 563 da árvore do DIFF. [app/docs/CORTES.md:563](/home/ronald/wt-codex-abono-pouso-144436/app/docs/CORTES.md:563) · [app/docs/PROMPTS.md:3086](/home/ronald/wt-codex-abono-pouso-144436/app/docs/PROMPTS.md:3086)
+- **ABONO-FECHA-0312-1025 (1)(b)** manda que a saída do recorte seja a de `realizado_dos_turnos`. O mesmo aval aprova o escopo C1–C6. C2 cobre expressamente a parcial paga com uma única entrada em aberto e zero realizado. **ABONO-AMPLIA-0312-2005** exige que cada mudança decorra da regra. [app/docs/PROMPTS.md:3411](/home/ronald/wt-codex-abono-pouso-144436/app/docs/PROMPTS.md:3411) · [app/escala/tests/test_abono_parcial_sem_par_fechado.py:53](/home/ronald/wt-codex-abono-pouso-144436/app/escala/tests/test_abono_parcial_sem_par_fechado.py:53) · [app/docs/PROMPTS.md:3442](/home/ronald/codex_ws/d47924c9c9310f71ab16ab797856f4c8e34012d4/app/docs/PROMPTS.md:3442)
+
+### De onde saem os minutos
+
+Nos sete registros, `saida_real=null`. A entrada solta deixa o turno aberto. `realizado_dos_turnos` ainda pode entregar em `bordas` a saída do último par fechado que contou. Com apenas uma entrada, o realizado é zero e a lista de bordas fica vazia. A grade pede essa lista quando há parcial paga com período e, se houver trabalho contado, recorta pelo primeiro e pelo último timestamp entregues. [app/ponto/turnos.py:609](/home/ronald/wt-codex-abono-pouso-144436/app/ponto/turnos.py:609) · [app/ponto/turnos.py:737](/home/ronald/wt-codex-abono-pouso-144436/app/ponto/turnos.py:737) · [app/ponto/turnos.py:778](/home/ronald/wt-codex-abono-pouso-144436/app/ponto/turnos.py:778) · [app/escala/utils.py:2126](/home/ronald/wt-codex-abono-pouso-144436/app/escala/utils.py:2126) · [app/escala/utils.py:2145](/home/ronald/wt-codex-abono-pouso-144436/app/escala/utils.py:2145) [nao verificado]
+
+O antes rotulava a parcial como `ausencia` e, por esse rótulo, `dia_pago.py` abonava `previsto − min(realizado, previsto)`. Essa conta reproduz os seis valores positivos do anexo e dispensa qualquer saída posicional ou fabricada. Na obra, a parcial sem período gera zero no campo de abono da grade. O crédito por minutos declarados tem caminho próprio. A parcial de efeito `desconta` fica fora do universo pago. `dia_pago.py` lê o valor explícito da grade e reserva a conta do saldo para ausência integral. [app/escala/utils.py antes:1262](/home/ronald/codex_ws/d47924c9c9310f71ab16ab797856f4c8e34012d4/app/escala/utils.py:1262) · [app/ponto/services/dia_pago.py antes:428](/home/ronald/codex_ws/d47924c9c9310f71ab16ab797856f4c8e34012d4/app/ponto/services/dia_pago.py:428) · [app/escala/utils.py:1259](/home/ronald/wt-codex-abono-pouso-144436/app/escala/utils.py:1259) · [app/escala/utils.py:1299](/home/ronald/wt-codex-abono-pouso-144436/app/escala/utils.py:1299) · [app/ponto/services/credito_parcial.py:35](/home/ronald/wt-codex-abono-pouso-144436/app/ponto/services/credito_parcial.py:35) · [app/ponto/services/credito_parcial.py:41](/home/ronald/wt-codex-abono-pouso-144436/app/ponto/services/credito_parcial.py:41) · [app/ponto/services/dia_pago.py:431](/home/ronald/wt-codex-abono-pouso-144436/app/ponto/services/dia_pago.py:431)
+
+### Veredito por dia
+
+| Colab e data | Saída que o realizado conta | Antes → obra, em minutos | Veredito e prova |
+|---|---|---|---|
+| 349 · 2026-10-07 | S **12:59:18.183** do par fechado. E 13:53 fica aberta. | **440 − 357 = 83 → 0**. A parcial tem efeito `desconta`. | **OBRA_PELA_LEI** `app/docs/CORTES.md:350` · `dias.txt:16` |
+| 354 · 2026-10-19 | Nenhuma. Só E 14:16. | **480 − 0 = 480 → 0**. Declaração sem período. | **OBRA_PELA_LEI** `app/docs/PROMPTS.md:3086` · `dias.txt:17` |
+| 905 · 2026-10-16 | Nenhuma. Só E 13:00. | **660 − 0 = 660 → 0**. Atestado do dia sem período. | **OBRA_PELA_LEI** `app/docs/PROMPTS.md:3086` · `dias.txt:22` |
+| 42 · 2026-10-22 | S **11:00:14.660** do par fechado. As batidas de 12:12 e 13:29 são entradas. | **528 − 221 = 307 → 0**. Declaração sem período. | **OBRA_PELA_LEI** `app/docs/PROMPTS.md:3086` · `dias.txt:23` |
+| 288 · 2026-10-30 | Nenhuma. Só E 18:22. | **0 → 185**. Com zero realizado, o atestado **18:56–22:01** cabe inteiro no trecho previsto **17:00–23:00**. São 185 minutos, abaixo do saldo de 660. O anexo mostra `antes_chave=false`. A linha de grade consumida pelo antes está [nao verificado]. | **OBRA_PELA_LEI** `app/docs/PROMPTS.md:3411` · `app/docs/CORTES.md:563` · `app/escala/utils.py:2145` · `dias.txt:31` |
+| 892 · 2026-11-09 | S **12:02:29.876** do par fechado. E 12:59 fica aberta. | **660 − 317 = 343 → 0**. A parcial tem efeito `desconta`. | **OBRA_PELA_LEI** `app/docs/CORTES.md:350` · `dias.txt:41` |
+| 936 · 2026-11-04 | Última S contada **13:19:04.273**. E 19:00 fica aberta. | **720 − 244 = 476 → 0**. Declaração sem período. | **OBRA_PELA_LEI** `app/docs/PROMPTS.md:3086` · `dias.txt:42` |
+
+DIA-C21: obra_pela_lei=7 antes_pela_lei=0 lei_nova=0 | prova: app/docs/PROMPTS.md:3411
 
 ## 03/12 20:24 · sessao 75d5326404de · ABONO-X-SAIDA-ANTECIPADA · sonda · origem=Code
 
@@ -1004,283 +1053,4 @@ No A4, o caso com tarefa usa uma fixture. Os itens agregados do export da cópia
 
 LEI-AKITA: origem=app/folha/portas_retencao.py:94 e app/folha/retrato_folha.py:1064 e app/chamados/services/tarefa_do_dia.py:899, testemunha=app/folha/retrato_folha.py:231 e :389 e :996 e :1005 e :1018 e app/chamados/services/tarefa_do_dia.py:878, RED=app/folha/tests/test_os6_fio_unico_sem_banco.py:103 e :123 e :147 e :164 e app/folha/tests/test_retrato_folha_drawer.py:141, quem-mais-le=app/r.md:87, juizes novos=0, padrao=juiz unico
 
-## 03/12 19:26 · sessao eeafc2134b65 · RAZAO-DA-SOBRA · leitura · origem=Code
-
-| Teste | Classe | Causa | [nao verificado]
-|---|---|---|
-| `test_CMP_02_feriado_municipal_trabalhado_sem_compensacao` | OBRA | O novo acumulador soma um `Counter` ao `0` fornecido por `defaultdict(int)`, causando `TypeError`. [app/folha/tests/_celulas.py:26](/home/ronald/wt-codex-razao-da-sobra-181451/app/folha/tests/_celulas.py:26), [app/ponto/services/cartorio.py:1164](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:1164) |
-| `test_ESC_13_comercial_trabalhado_em_feriado_dispensado` | OBRA | O fechamento do feriado chega à nova soma de `int` com `Counter`. [app/ponto/tests/test_inventario_escala.py:470](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_inventario_escala.py:470), [app/ponto/services/cartorio.py:1164](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:1164) |
-| `test_FOL_03_dsr_trabalhado_em_rubrica_propria` | OBRA | O fechamento do DSR chega à nova soma de `int` com `Counter`. [app/folha/tests/test_inventario_folha.py:172](/home/ronald/wt-codex-razao-da-sobra-181451/app/folha/tests/test_inventario_folha.py:172), [app/ponto/services/cartorio.py:1164](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:1164) |
-| `test_FOL_04_feriado_trabalhado_em_rubrica_propria` | OBRA | O fechamento do feriado chega à nova soma de `int` com `Counter`. [app/folha/tests/test_inventario_folha.py:188](/home/ronald/wt-codex-razao-da-sobra-181451/app/folha/tests/test_inventario_folha.py:188), [app/ponto/services/cartorio.py:1164](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:1164) |
-| `test_FOL_10_partes_do_trabalhado_e_desconto` | OBRA | A preparação das rubricas chega à nova soma de `int` com `Counter`. [app/folha/tests/test_inventario_folha.py:284](/home/ronald/wt-codex-razao-da-sobra-181451/app/folha/tests/test_inventario_folha.py:284), [app/ponto/services/cartorio.py:1164](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:1164) |
-| `test_FOL_11_quatro_dias_de_borda_do_corte` | OBRA | O fechamento dos dias de borda chega à nova soma de `int` com `Counter`. [app/folha/tests/test_inventario_folha.py:307](/home/ronald/wt-codex-razao-da-sobra-181451/app/folha/tests/test_inventario_folha.py:307), [app/ponto/services/cartorio.py:1164](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:1164) |
-| `test_RED_42148_saida_religa_no_corte_carimba_e_fecha_antes_da_baixa` | OBRA | A fixture extrai `contadores()` sem o import de `Counter`. O receiver engole o `NameError` e a checagem do contador falha. [app/ponto/tests/test_os6_turno_aberto_saida.py:280](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:280), [app/ponto/services/cartorio.py:2079](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:2079), [app/ponto/signals.py:88](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/signals.py:88), [app/ponto/tests/test_os6_turno_aberto_saida.py:611](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:611) |
-| `test_RED_e2_falha_de_c7_desfaz_carimbo_e_segunda_passada_fecha` | OBRA | O `Counter` ausente na fixture aborta o julgamento. Sem célula absolvente, o lote retorna antes de chegar ao C7 injetado. [app/ponto/tests/test_os6_turno_aberto_saida.py:280](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:280), [app/ponto/services/cartorio.py:2079](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:2079), [app/chamados/reconciliador.py:678](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/reconciliador.py:678), [app/ponto/tests/test_os6_turno_aberto_saida.py:575](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:575) |
-| `test_RED_e2_falha_de_carimbo_interrompe_as_etapas_que_dependem_dele` | OBRA | O `Counter` ausente na fixture aborta o julgamento. Sem célula absolvente, o lote retorna antes do carimbo injetado. [app/ponto/tests/test_os6_turno_aberto_saida.py:280](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:280), [app/ponto/services/cartorio.py:2079](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:2079), [app/chamados/reconciliador.py:678](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/reconciliador.py:678), [app/ponto/tests/test_os6_turno_aberto_saida.py:575](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:575) |
-| `test_RED_e2_falha_python_do_c6_impede_baixa_e_permite_repetir` | OBRA | O `Counter` ausente na fixture impede a nova ata. Sem o marco aceso, a pergunta fica sem vínculo e o C6 injetado exige esse vínculo para falhar. [app/ponto/tests/test_os6_turno_aberto_saida.py:280](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:280), [app/ponto/services/cartorio.py:2079](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:2079), [app/chamados/rejuncao.py:146](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/rejuncao.py:146), [app/ponto/tests/test_os6_turno_aberto_saida.py:549](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:549) |
-| `test_RED_e2_retem_setembro_entregue_e_processa_novembro` | OBRA | O `Counter` ausente na fixture aborta o julgamento. Setembro copia a célula ainda em `furo`, que o seletor exclui. [app/ponto/tests/test_os6_turno_aberto_saida.py:280](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:280), [app/ponto/services/cartorio.py:2079](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:2079), [app/ponto/tests/test_os6_turno_aberto_saida.py:524](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:524), [app/chamados/reconciliador.py:767](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/reconciliador.py:767) |
-| `test_RED_falha_da_fabrica_mantem_evento_pendente_e_preserva_carimbo_e_fecho` | OBRA | O `Counter` ausente na fixture impede o julgamento que habilitaria o carimbo. A fábrica falha como previsto e encontra `materializada_em=None`. [app/ponto/tests/test_os6_turno_aberto_saida.py:280](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:280), [app/ponto/services/cartorio.py:2079](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:2079), [app/chamados/reconciliador.py:678](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/reconciliador.py:678), [app/ponto/tests/test_os6_turno_aberto_saida.py:563](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:563) |
-| `test_RED_k6_falha_no_insert_da_retencao_de_setembro_impede_baixa` | OBRA | O `Counter` ausente na fixture deixa a célula copiada em `furo`. O seletor exclui setembro e a asserção falha antes do INSERT K6. [app/ponto/tests/test_os6_turno_aberto_saida.py:280](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:280), [app/ponto/services/cartorio.py:2079](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:2079), [app/chamados/reconciliador.py:767](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/reconciliador.py:767), [app/ponto/tests/test_os6_turno_aberto_saida.py:534](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:534) |
-| `test_RED_outbox_reserva_evento_posterior_ao_inicio_da_rodada` | OBRA | O receiver engole o `NameError` do `Counter` ausente na fixture. A falha aparece na checagem final de `engolidos()`. [app/ponto/tests/test_os6_turno_aberto_saida.py:280](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:280), [app/ponto/services/cartorio.py:2079](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:2079), [app/ponto/signals.py:88](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/signals.py:88), [app/ponto/tests/test_os6_turno_aberto_saida.py:611](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:611) |
-| `test_salvar_atestado_como_falta_atualiza_efeito_chips_e_painel` | AMBIENTE | O DevTools do Chromium devolveu `Invalid InterceptionId.` enquanto a sonda aguardava o GET após o clique. [app/core/tests/smoke_feriado_chromium.js:51](/home/ronald/wt-codex-razao-da-sobra-181451/app/core/tests/smoke_feriado_chromium.js:51), [app/core/tests/test_smoke_clique_ausencia_efeito.py:168](/home/ronald/wt-codex-razao-da-sobra-181451/app/core/tests/test_smoke_clique_ausencia_efeito.py:168) |
-
-TRIAGEM: obra=14 ambiente=1 pre=0
-
-## 03/12 19:25 · sessao c55e69ab72de · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
-
-=== SONDA.PY ===
-```python
-# Use a arvore da obra a558b4740. A copia c9599e293 ainda le pelo saldo
-# (app/ponto/services/dia_pago.py:430 da copia c9599e293).
-# SONDA_ARVORE=~/wt-codex-abono-pouso-144436/app bin/sonda_leitura.sh --sombra sonda.py
-# O lancador seleciona a arvore e o schema em bin/sonda_leitura.sh:232 e :239.
-# O lancador provisiona a role e escreve a trilha em bin/sonda_leitura.sh:126,
-# :140 e :248. A execucao com dados da sombra esta [nao verificado].
-
-import datetime
-import json
-import sys
-from contextlib import ExitStack
-from types import SimpleNamespace
-
-from django.db import connection
-from django.db.models import Q
-from django.utils import timezone
-
-from colaboradores.models import Colaborador
-from escala.models import CelulaDia
-from escala.utils import _marcar_ausencias, montar_grade_prevista_periodo_por_turno
-from ponto.models import Ausencia, TipoAusencia
-from ponto.turnos import (
-    _dia_das_batidas_puro, _q_cobertura, batidas_apuraveis, limites_da_parcial_no_dia,
-)
-
-
-# r_dia_c13.md, tabela de 28 dias (comparacao.txt:2 a :45 no anexo).
-# O sufixo NN de colNN e usado como PK conforme o enunciado.
-DIAS = (
-    (42, "2026-10-01"), (42, "2026-10-09"),
-    (258, "2026-10-05"), (258, "2026-10-16"),
-    (259, "2026-09-30"), (274, "2026-10-04"), (885, "2026-09-28"),
-    (204, "2026-11-11"), (222, "2026-10-28"),
-    (258, "2026-10-23"), (258, "2026-10-26"), (258, "2026-10-30"),
-    (258, "2026-11-06"), (258, "2026-11-09"),
-    (288, "2026-10-30"), (298, "2026-10-31"), (307, "2026-11-06"),
-    (622, "2026-11-11"), (622, "2026-11-19"),
-    (827, "2026-10-27"), (885, "2026-10-27"), (991, "2026-11-17"),
-    (294, "2026-11-21"), (306, "2026-11-24"), (306, "2026-11-26"),
-    (354, "2026-12-01"), (371, "2026-11-27"), (504, "2026-12-01"),
-)
-UM_DIA = datetime.timedelta(days=1)
-
-
-def meia_noite(dia):
-    return timezone.make_aware(datetime.datetime.combine(dia, datetime.time.min))
-
-
-def local(instante):
-    return timezone.localtime(instante).isoformat() if instante is not None else None
-
-
-def compacto(valor):
-    return json.dumps(valor, separators=(",", ":"), default=str)
-
-
-def periodo(a):
-    limites = limites_da_parcial_no_dia(SimpleNamespace(**a))
-    fim = a["data_fim"]
-    if limites is not None:
-        fim_das_horas = a["data"] + UM_DIA * (limites[1] // 1440)
-        fim = max(fim, fim_das_horas) if fim is not None else fim_das_horas
-    elif fim is None and a["tipo"] not in Ausencia.TIPOS_EM_ABERTO:
-        fim = a["data"]
-    return {
-        "data_inicio": a["data"], "hora_inicio": a["hora_ini"],
-        "data_fim": fim, "hora_fim": a["hora_fim"], "data_fim_cadastro": a["data_fim"],
-    }
-
-
-def grade_do_dia(colab, dia, batidas, agora):
-    dados = {}
-
-    def inspecionar(frame, evento, retorno):
-        if evento != "return" or retorno is None:
-            return
-        if frame.f_code is _marcar_ausencias.__code__:
-            # Origem civil das parciais atribuidas a jornada
-            # (app/escala/utils.py:1238 e app/ponto/services/credito_parcial.py:90).
-            origens = frame.f_locals["parciais_com_ponta"].get(dia, ())
-            dados["origens"] = [ausencia.pk for ausencia, _ in origens]
-        elif frame.f_code is montar_grade_prevista_periodo_por_turno.__code__:
-            valores = frame.f_locals
-            dados["previstos"] = valores["_trechos_previstos"].get(dia, ())
-            dados["turnos"] = valores["_turnos_juiz"]
-            # A ultima iteracao e D (app/escala/utils.py:2122).
-            # A grade chama _minutos_da_ponta_cobertos (app/ponto/motor_calculo_v2.py:453)
-            # e guarda a soma antes do teto (app/escala/utils.py:2155).
-            if valores["_dk"] == dia and valores["bordas_realizadas"] is not None:
-                dados["coberto"] = valores["coberto"]
-
-    # Janela do cartorio para uma celula, D..D+1 (app/ponto/services/cartorio.py:1208).
-    with ExitStack() as pilha:
-        pilha.callback(sys.setprofile, sys.getprofile())
-        sys.setprofile(inspecionar)
-        grade = montar_grade_prevista_periodo_por_turno(
-            colab, batidas, dias=2, ref=dia + UM_DIA, agora=agora,
-        )
-    # O cartorio indexa a mesma grade por ref - i (app/ponto/services/cartorio.py:1213).
-    dados["dia"] = grade["dias"][1]
-    return dados
-
-
-def sondar(cid, dia, agora):
-    prefixo = f"colab={cid} data={dia}"
-
-    def falta(motivo):
-        return f"FALTA {prefixo} motivo={motivo}"
-
-    colab = next(iter(Colaborador.objects.filter(pk=cid)), None)
-    if colab is None:
-        return falta("colaborador_ausente")
-    celula = next(iter(CelulaDia.objects.filter(colaborador_id=cid, data=dia).values(
-        "pk", "trabalha", "dna", "ata", "julgada_em",
-    )), None)
-    if celula is None:
-        return falta("celula_ausente")
-
-    # Campo lavrado em app/ponto/services/cartorio.py:784, transportado em
-    # app/escala/services/leitor_celula.py:439 e lido em app/ponto/services/dia_pago.py:431.
-    ata = celula["ata"] or {}
-    ata_min = ata.get("minutos_abonados")
-    marcos = CelulaDia.marcos_presentes((celula["dna"] or {}).get("marcos"))
-
-    # Recorte da lavra unitaria (app/ponto/services/cartorio.py:1192 e :1207).
-    batidas = [
-        SimpleNamespace(**b)
-        for b in batidas_apuraveis(colab, meia_noite(dia - UM_DIA))
-        .filter(timestamp__lt=meia_noite(dia + 3 * UM_DIA))
-        .values("pk", "timestamp", "tipo", "is_intervalo")
-    ]
-    vivo = grade_do_dia(colab, dia, batidas, agora)
-    ata_id = ata.get("ausencia_id")
-    ids = set(vivo["origens"])
-    ids.update(pk for pk in (ata_id, vivo["dia"].get("ausencia_id")) if pk is not None)
-    ausencias = list(Ausencia.objects.filter(colaborador_id=cid).filter(
-        _q_cobertura(dia, dia) | Q(pk__in=ids),
-    ).values("pk", "tipo", "status", "data", "data_fim", "hora_ini", "hora_fim",
-             "minutos", "aprovado_por_id", "aprovada_em"))
-    tipos = {t["codigo"]: t for t in TipoAusencia.objects.filter(
-        codigo__in={a["tipo"] for a in ausencias},
-    ).values("codigo", "efeito", "ativo")}
-
-    motivos = []
-    if not ata:
-        motivos.append("ata_ausente")
-    elif not ata.get("cobertura_parcial"):
-        motivos.append("ata_sem_cobertura_parcial")
-    elif ata_min is None:
-        motivos.append("ata_sem_minutos_explicitos")
-    if not {"hi", "hf"}.issubset(chave for _, chave, _ in marcos):
-        motivos.append("marcos_de_borda_ausentes")
-    if not vivo["previstos"]:
-        motivos.append("trechos_previstos_ausentes")
-    if not ausencias:
-        motivos.append("ausencia_ausente")
-    if ids - {a["pk"] for a in ausencias}:
-        motivos.append("ausencia_referenciada_ausente")
-    if any(a["tipo"] not in tipos for a in ausencias):
-        motivos.append("tipo_ausente_no_cadastro")
-    if any(a["status"] == "aprovada" and (
-        a["aprovado_por_id"] is None or a["aprovada_em"] is None
-    ) for a in ausencias):
-        motivos.append("trilha_de_aprovacao_incompleta")
-    if "coberto" not in vivo:
-        motivos.append("grade_sem_calculo_de_pontas")
-    if motivos:
-        return falta(",".join(motivos))
-
-    registros = [{
-        "modelo": Ausencia._meta.label,
-        "id": a["pk"], "tipo": a["tipo"], "efeito": tipos[a["tipo"]]["efeito"],
-        "tipo_ativo": tipos[a["tipo"]]["ativo"],
-        "status": a["status"], "aprovado_por_id": a["aprovado_por_id"],
-        "aprovada_em": local(a["aprovada_em"]), "periodo": periodo(a),
-        "minutos_declarados": a["minutos"],
-    } for a in sorted(ausencias, key=lambda a: (a["data"], a["pk"]))]
-    ausencia = {
-        "registros": registros,
-        "parciais_na_jornada_ids": vivo["origens"],
-        "ata": {"celula_id": celula["pk"], "julgada_em": local(celula["julgada_em"]),
-                "ausencia_id": ata_id, "tipo_dia": ata.get("tipo_dia"),
-                "cobertura_parcial": ata["cobertura_parcial"],
-                "periodo_parcial": ata.get("periodo_parcial")},
-        "abono_grade_min": vivo["dia"].get("minutos_abonados"),
-    }
-    previsto = {
-        "trabalha": celula["trabalha"], "marcos": marcos,
-        "trechos": [[local(ini), local(fim)] for ini, fim in vivo["previstos"]],
-    }
-    alocacao = _dia_das_batidas_puro(vivo["turnos"], batidas)
-    horas = [[b.tipo, local(b.timestamp)] for b in batidas if alocacao[b.pk] == dia]
-    return (
-        f"DIA {prefixo} ausencia={compacto(ausencia)} ata_min={ata_min} "
-        f"previsto={compacto(previsto)} batidas={compacto(horas)} "
-        f"coberto_min={vivo['coberto']:.8f}"
-    )
-
-
-def main():
-    if connection.settings_dict["NAME"] != "sombra" or connection.schema_name != "juliani":
-        raise RuntimeError("A sonda requer o banco sombra e o schema juliani.")
-
-    erros_sql = []
-
-    def registrar_erro(tipo, erro, traceback):
-        if erro is not None:
-            erros_sql.append(erro)
-
-    def somente_select(execute, sql, params, many, context):
-        with ExitStack() as consulta:
-            consulta.push(registrar_erro) [nao verificado]
-            if many or not sql.lstrip().upper().startswith("SELECT "):
-                raise RuntimeError("A sonda aceita somente consultas SELECT.")
-            return execute(sql, params, many, context)
-
-    agora = timezone.now()
-    with connection.execute_wrapper(somente_select):
-        for cid, data_iso in DIAS:
-            linha = sondar(cid, datetime.date.fromisoformat(data_iso), agora)
-            # Relanca falha SQL sob os fallbacks da grade (app/escala/utils.py:1245).
-            if erros_sql:
-                raise erros_sql[0]
-            print(linha, flush=True)
-
-
-main()
-```
-=== FIM ===
-
-| Import | Arquivo:linha na árvore `a558b4740` |
-|---|---|
-| `datetime` | `app/escala/utils.py:15` |
-| `json` | `app/config/esteira.py:13` |
-| `sys` | `app/manage.py:4` |
-| `ExitStack` | `app/ponto/services/vigia_de_hora.py:131` |
-| `SimpleNamespace` | `app/ponto/services/credito_parcial.py:13` |
-| `connection` | `app/escala/management/commands/hub_smoke.py:5` |
-| `Q` | `app/ponto/turnos.py:2866` |
-| `timezone` | `app/escala/utils.py:16` |
-| `Colaborador` | `app/colaboradores/models.py:283` |
-| `CelulaDia` | `app/escala/models.py:1646`, `app/escala/models.py:1683`, `app/escala/models.py:1791` |
-| `_marcar_ausencias` | `app/escala/utils.py:1195` |
-| `montar_grade_prevista_periodo_por_turno` | `app/escala/utils.py:1342` |
-| `Ausencia` | `app/ponto/models.py:663`, `app/ponto/models.py:666`, `app/ponto/models.py:676`, `app/ponto/models.py:771`, `app/ponto/models.py:818` |
-| `TipoAusencia` | `app/ponto/models.py:565`, `app/ponto/models.py:584` |
-| `_dia_das_batidas_puro` | `app/ponto/turnos.py:3056` |
-| `_q_cobertura` | `app/ponto/turnos.py:2864` |
-| `batidas_apuraveis` | `app/ponto/turnos.py:2963` |
-| `limites_da_parcial_no_dia` | `app/ponto/turnos.py:2663` |
-
-SONDA-ADJUDICA: pronta | dias=28 | prova: app/escala/utils.py:2155, app/ponto/motor_calculo_v2.py:453, app/ponto/services/dia_pago.py:431
-
-_10052 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10054 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
