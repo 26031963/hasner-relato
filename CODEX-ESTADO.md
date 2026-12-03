@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 09:17** · publicado em **03/12/2026 09:18** (UTC-3)
+> Ultima resposta processada: **03/12/2026 09:22** · publicado em **03/12/2026 09:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 09:22 · sessao 1ba597f117a7 · C7-TELA-ADMIN-ENCERRA · sonda · origem=Code
+
+RESUMO — Melhor candidato da saída: colab `1058`, disputa `8649`. Marcar só `#66135` e observar `#66136`. Competência aberta, ausência de tranca no dia e elegibilidade de `#66135` para o encerramento em produção [nao verificado].
+
+**Por que esse caso.** O recorte lista exatamente duas vivas, ambas em `02/12/2026`, o par mais recente entre os casos com duas vivas [nao verificado]. O juiz elimina perguntas quando a tranca se aplica, mas um toque administrativo posterior pode devolver a pergunta à fila mesmo com a competência trancada. A seleção também pode ser recusada se `#66135` tiver resposta sem veredito. `app/chamados/juizes.py:1132`, `app/chamados/juizes.py:1141`, `app/chamados/juizes.py:1515`, `app/chamados/models.py:2215`
+
+**Antes.** `/chamados/colaborador/1058/disputas/` lista as disputas abertas. O cartão `#8649` mostra todas as perguntas com caixa de seleção, estado, marco, dia e texto. Marcar só `#66135`, preencher o motivo e enviar. `app/chamados/urls.py:23`, `app/chamados/views_disputa_admin.py:43`, `app/templates/chamados/disputa_admin.html:13`
+
+**Depois, se o ato for aceito e `#66136` seguir viva.** O cartão `#8649` continua na tela com `#66135` como **Resolvida** e `#66136` ainda listada. O aviso exibe `_SEGUE_ABERTA` seguido de `_ENCERRADAS`: “O motivo ficou registrado. A disputa segue aberta: ainda há pergunta viva ou resposta sem veredito. Perguntas encerradas: #66135.” `app/chamados/models.py:2325`, `app/chamados/models.py:3518`, `app/templates/chamados/disputa_admin.html:21`, `app/chamados/views_disputa_admin.py:28`, `app/chamados/views_disputa_admin.py:83`, `app/chamados/views_disputa_admin.py:105`
+
+**Sonda.** Não sei se falhou. O recorte termina em `TOTAL`. `rc`, eventual erro e hash da cópia [nao verificado].
 
 ## 03/12 09:17 · sessao 060175cf84e7 · RESOLVER-PASSA-NA-FRENTE · censo · origem=Code
 
@@ -818,28 +830,4 @@ Ajusta a expectativa do fixture de folha em app/folha/tests/test_lei_desligado_n
 LEI-AKITA: origem=app/folha/fora_da_folha.py:181, testemunha=_por_colab[cid][1], RED=app/chamados/tests/test_desligados_retidos.py:59, quem-mais-le=censo_alcance+vigiar_fio_morto, juizes novos=0, padrao=juiz unico
 ```
 
-## 03/12 08:31 · sessao 2d2bd2efe5e8 · DESLIGADOS-RETIDOS-UNIVERSO · construtor · origem=Code
-
-RESUMO: `desligados_retidos` restaurado no produtor, no censo e no carimbo. O RED reproduziu a divergência `[41, 42] != [41]` e derrubou três mutantes. [app/folha/fora_da_folha.py:183] [app/chamados/services/vigia_fio.py:580] [app/chamados/management/commands/vigiar_fio_morto.py:296] [app/chamados/tests/test_desligados_retidos.py:59]
-
-| Item | Sítio | RED | Mutante | rc |
-|---|---|---|---|---|
-| Contador igual ao universo do juiz | `app/chamados/tests/test_desligados_retidos.py:30` | A c3, com a chave restaurada em memória, e a cópia falham na comparação dos IDs. O contador inclui o desligado 42, que tem zero dias no juiz. `app/chamados/tests/test_desligados_retidos.py:59` | Contar pelo rótulo `furo_espelho` inclui o 42. Contar todos com dias inclui o ativo 43. Publicar `[]` perde o desligado 41. `app/folha/fora_da_folha.py:181` | RED `1`, controle em memória `0`, mutantes `1/1/1` |
-| Opus 2 | `app/docs/BACKLOG.md:740` | Registrado `padrao=n/a (medida)` | — | — |
-| Opus 3 | `a49ee1fce:app/docs/DESLIGADOS-RETIDOS-UNIVERSO/c1/r.md:1` | Relatório removido de `app/docs` | — | — |
-
-O delta sobre `dc4b9867d`, anterior à C1, contém o teste e a linha do BACKLOG. A regra que filtra pelos dias foi exercitada só em memória. O RED segue falhando na cópia entregue. [app/docs/BACKLOG.md:740] [app/folha/fora_da_folha.py:181] [app/chamados/tests/test_desligados_retidos.py:59]
-
-O recorte sem banco passou 12 testes. O recorte ampliado teve os mesmos 9 erros de importação na c3 e na cópia, em 39 testes. Suíte inteira, produção e certificação pelo Code e pelo opus [nao verificado]. [app/chamados/tests/test_e3_volta7_sem_banco.py:18] [app/folha/retrato_folha.py:1030] [app/chamados/management/commands/vigiar_fio_morto.py:170] [nao verificado]
-
-```text
-DESLIGADOS-RETIDOS-UNIVERSO c4: restaura a chave e mede a divergência com o juiz
-
-OBRA: DESLIGADOS-RETIDOS-UNIVERSO
-Restaura desligados_retidos no produtor, leitores e testes da C1. [nao verificado]
-Registra padrao=n/a (medida) no BACKLOG e remove o relato c1 de app/docs.
-LEI-AKITA: origem=app/folha/fora_da_folha.py:124, testemunha=dias_que_seguram, RED=app/chamados/tests/test_desligados_retidos.py:59, quem-mais-le=censo_alcance+vigiar_fio_morto, juizes novos=0, padrao=n/a (medida)
-FILA: Code confere RED, mutantes e suíte. Opus faz a verificação final. [nao verificado]
-```
-
-_9822 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9823 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
