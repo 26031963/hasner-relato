@@ -11355,6 +11355,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**03/12 00:27:04 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:48768d241b (406 car., na trilha privada)
+
 **03/12 00:16:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a33007bdf2 (198 car., na trilha privada)
 
 **03/12 00:02:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:145497b3bb (186 car., na trilha privada)
@@ -17645,3 +17647,6 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 19:34 superado FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c16/r.md.rc (19:33) rc=0: sidecar do mesmo rc
 - 19:34 aval PISTA3-POUSO-NA-FRENTE-2911-1940 (logs/AVAIS-1515/pista3_pouso_na_frente_2911_1940.txt, substitui o 1935 inteiro): BACKLOG ORDEM-VIVA-2911-1940 (= 1910 + roteamento do pouso pela _rota_pista na proxima vaga de opus; pre-push fora do escopo; vermelho na pista3 repete 1x na VM), 1935 SUPERADA, marcador movido; selos do marcador rc 0. O dossie PISTA3-NA-ESTEIRA em voo serve ao recorte menor (o construtor usa so o roteamento do pouso)
 - 19:36 colhido PISTA3-NA-ESTEIRA DOSSIE/r.rc (19:35) rc=0: mapa+censo (44 linhas), 0 pergunta de lei para abrir; escrito sob o aval 1935 (pouso+pre-push) -- o construtor usa so o roteamento do pouso (aval 1940). Travada por: vaga de opus (N4 e b3solta)
+- 00:25 colhido CUSTO-DE-COORDENACAO deploy_ba5074c/ensaio.rc (00:20) rc=refazer:0 bloco:0 conferir:1 -- ensaio diverge=0 erros=0, mas o carimbo saiu com dia=20261202 (a corrida virou a meia-noite) e o --conferir exige HOJE: NAO e verde para o portao do deploy. OS6 (item 1) relanca o ensaio: logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/ensaio_0303/ (00:24, pid 1156320), sem --sem-sombra (COMPLEMENTO-0212-2350). travada por: ensaio_0303
+- 00:25 colhido C7-TELA-ADMIN-ENCERRA inteira10/r.rc (00:23) rc=1 -- 18685 testes, 2 FAIL em core.tests.test_selo_diagrama_do_codigo (mmd commitado x codigo, na copia wt-c7-pouso10-000141). DESPACHO C7-TELA-ADMIN-ENCERRA triagem10: leitura da divergencia do mmd + classe + comando de regerar na copia -> Codex leitura (logs/C7-TELA-ADMIN-ENCERRA/triagem10/). travada por: triagem10
+- 00:26 colhido RAMO2-HERANCA-VAO inteira20/r.rc (00:24) rc=1 -- FAILED failures=2 (CatracaTurnoDoParTest linhas congeladas; CoberturaDoPartidoTest semanal preserva rubricas); DESPACHO RAMO2-HERANCA-VAO triagem20: leitura -> Codex (logs/RAMO2-HERANCA-VAO/triagem20)
