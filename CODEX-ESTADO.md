@@ -1,7 +1,67 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 12:25** · publicado em **03/12/2026 12:32** (UTC-3)
+> Ultima resposta processada: **03/12/2026 12:37** · publicado em **03/12/2026 12:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 12:37 · sessao 49ee2218049a · PISTA3-CHROMIUM-SAI · leitura · origem=Code
+
+RESUMO — Li os arquivos com `git -C /home/ronald/wt-codex-pista3-chromium-sai-175520 show "64856890c:$arquivo"`. `fonte.count(antes)` retornou `1, 1, 1, 1, 1, 1, 1` na ordem do JSON. As seis variantes `.py` passaram em `compile(mutado, arquivo, 'exec')` e o JavaScript alterado passou na verificação de sintaxe em V8. Com dublês, a inspeção de `TMPDIR` detectou o mutante, mas o teste indicado passou nas duas versões. O mutante de recarga emitiu a parcial e preservou o veredito terminal simulado. As quedas na suíte real ficam [nao verificado]. Sítios na ordem do JSON: `smoke_feriado_chromium_sonda.js:171`, `test_smoke_clique_feriado_vira_trabalho.py:403`, `test_smoke_clique_feriado_vira_trabalho.py:190`, `test_smoke_clique_ausencia_efeito.py:35`, `test_smoke_feriado_chromium.py:41`, `test_smoke_feriado_chromium.py:362`, `test_smoke_feriado_chromium.py:205`. Testes na mesma ordem: `test_smoke_feriado_chromium.py:78`, `test_smoke_clique_feriado_vira_trabalho.py:620`, `test_smoke_clique_feriado_vira_trabalho.py:623`, `test_smoke_clique_ausencia_efeito.py:172`, `test_smoke_feriado_chromium.py:127`, `test_smoke_feriado_chromium.py:345`, `test_smoke_feriado_chromium.py:194`.
+
+```json
+{
+  "mutantes": [
+    {
+      "nome": "Fechamento CDP",
+      "arquivo": "app/core/tests/smoke_feriado_chromium_sonda.js",
+      "antes": "      if (medicaoValida && !canal.erro && !pendentes.size && sessao !== undefined) {\n        const evento = new Promise((resolve, reject) => { desanexo = {resolve, reject}; });\n        const resposta = comando('Target.detachFromTarget', {sessionId: sessao});\n        await Promise.all([resposta, evento]).then(undefined, erro => falha(erro, 'Target.detachFromTarget'));\n        desanexo = undefined;\n      }\n      return sinalizaFilho();",
+      "depois": "      return sinalizaFilho();",
+      "deve_cair": "core.tests.test_smoke_feriado_chromium.SmokeFeriadoChromiumTest.test_desanexo_aguarda_resposta_e_evento_da_sessao_medida"
+    },
+    {
+      "nome": "Drawer sem espaço",
+      "arquivo": "app/core/tests/test_smoke_clique_feriado_vira_trabalho.py",
+      "antes": "    if (alturaCurta !== 'sem espaço') return 'O clique não abriu um painel visível';\n    registra('medição concluída');\n    return;",
+      "depois": "    if (alturaCurta !== 'sem espaço') return 'O clique não abriu um painel visível';\n    return;",
+      "deve_cair": "core.tests.test_smoke_clique_feriado_vira_trabalho.SmokeCliqueFeriadoViraTrabalhoTest.test_clica_no_feriado_na_pagina_e_no_drawer_das_duas_cascas"
+    },
+    {
+      "nome": "Histórico HTMX",
+      "arquivo": "app/core/tests/test_smoke_clique_feriado_vira_trabalho.py",
+      "antes": "  async function restaura(direcao) {\n    const executouScript = new Promise(resolve => {\n      function carregou(evento) {\n        if (!evento.target.matches?.(seletorScript)) return;\n        document.removeEventListener('load', carregou, true);\n        resolve();\n      }\n      document.addEventListener('load', carregou, true);\n    });\n    const restaurou = pedeAcao('restauraHistorico', direcao).then(conteudo => {\n      if (typeof conteudo !== 'string') throw new Error('Histórico HTMX sem snapshot no cache');\n      return conteudo;\n    });\n    const [conteudo] = await Promise.all([restaurou, executouScript]);\n    const snapshot = document.createElement('template');\n    snapshot.innerHTML = conteudo;",
+      "depois": "  async function restaura(direcao) {\n    const restaurou = new Promise(resolve => {\n      document.addEventListener('htmx:historyRestore', resolve, {once: true});\n    });\n    const executouScript = new Promise(resolve => {\n      function carregou(evento) {\n        if (!evento.target.matches?.(seletorScript)) return;\n        document.removeEventListener('load', carregou, true);\n        resolve();\n      }\n      document.addEventListener('load', carregou, true);\n    });\n    history[direcao]();\n    const [evento] = await Promise.all([restaurou, executouScript]);\n    const snapshot = document.createElement('template');\n    snapshot.innerHTML = evento.detail.item.content;",
+      "deve_cair": "core.tests.test_smoke_clique_feriado_vira_trabalho.SmokeCliqueFeriadoViraTrabalhoTest.test_historico_htmx_do_feriado_e_de_inverter_retratar"
+    },
+    {
+      "nome": "Recarga de ausência",
+      "arquivo": "app/core/tests/test_smoke_clique_ausencia_efeito.py",
+      "antes": "  const mede = () => window.smokeRegistra(JSON.stringify({\n    pronto: true,\n    etapa: 'lista recarregada',\n    inicio: JSON.parse(sessionStorage.getItem('ausencia-smoke-inicio')),\n    url: location.pathname + location.search,\n    efeito: efeito(),\n    chips: [...document.querySelectorAll('.chip-efeito strong')].map(el => Number(el.textContent)),\n    aprovadas: Number(document.querySelector('.status-card.aprovada:not(.chip-efeito) strong').textContent),\n    chipAtivo: document.querySelector('.chip-efeito.ativo')?.textContent.trim().split(/\\s+/)[0] ?? null,\n    vazia: document.querySelector('[data-key=\"ausencias\"] tbody').textContent.includes('Nenhuma ausência encontrada.'),\n    painelAberto: painelAberto(),\n    tipoNoPainel: form()?.elements.tipo.value ?? null,\n  }));\n\n  function aguardaFormulario() {\n    if (form()) return Promise.resolve(form());\n    return new Promise(resolve => {\n      const observa = new MutationObserver(() => {\n        if (form()) { observa.disconnect(); resolve(form()); }\n      });\n      observa.observe(document.getElementById('drawer-geral-corpo'), {childList: true, subtree: true});\n    });\n  }\n\n  window.addEventListener('load', async () => {\n    if (!dados.post) {\n      if (painelAberto()) await aguardaFormulario();\n      mede();\n      return;\n    }\n\n    // O documento inicial está em /p.html no servidor virtual do smoke.\n    history.replaceState(history.state, '', dados.url);\n    const fetchReal = window.fetch;\n    window.fetch = (url, opcoes) => {\n      const rota = new URL(url, location.href).pathname;\n      if (rota === dados.painel) return Promise.resolve(new Response(dados.htmlPainel));\n      if (rota === dados.editar && opcoes?.method === 'POST') {\n        sessionStorage.setItem('ausencia-smoke-inicio', JSON.stringify({\n          efeito: efeito(), tipo: opcoes.body.get('tipo'), data: opcoes.body.get('data'),\n          hx: opcoes.headers['HX-Request'],\n        }));\n        return Promise.resolve(new Response(null, {\n          status: 204, headers: {'HX-Trigger': dados.post},\n        }));\n      }\n      return fetchReal(url, opcoes);\n    };\n    linha().click();\n    const formulario = await aguardaFormulario();\n    formulario.elements.tipo.value = 'falta';\n    formulario.querySelector('button[type=\"submit\"]').click();",
+      "depois": "  const mede = () => window.smokeRegistra(JSON.stringify({\n    pronto: !dados.post,\n    etapa: dados.post ? 'aguardando o GET após o clique' : 'lista recarregada',\n    inicio: JSON.parse(sessionStorage.getItem('ausencia-smoke-inicio')),\n    url: location.pathname + location.search,\n    efeito: efeito(),\n    chips: [...document.querySelectorAll('.chip-efeito strong')].map(el => Number(el.textContent)),\n    aprovadas: Number(document.querySelector('.status-card.aprovada:not(.chip-efeito) strong').textContent),\n    chipAtivo: document.querySelector('.chip-efeito.ativo')?.textContent.trim().split(/\\s+/)[0] ?? null,\n    vazia: document.querySelector('[data-key=\"ausencias\"] tbody').textContent.includes('Nenhuma ausência encontrada.'),\n    painelAberto: painelAberto(),\n    tipoNoPainel: form()?.elements.tipo.value ?? null,\n  }));\n\n  function aguardaFormulario() {\n    if (form()) return Promise.resolve(form());\n    return new Promise(resolve => {\n      const observa = new MutationObserver(() => {\n        if (form()) { observa.disconnect(); resolve(form()); }\n      });\n      observa.observe(document.getElementById('drawer-geral-corpo'), {childList: true, subtree: true});\n    });\n  }\n\n  window.addEventListener('load', async () => {\n    if (!dados.post) {\n      if (painelAberto()) await aguardaFormulario();\n      mede();\n      return;\n    }\n\n    // O documento inicial está em /p.html no servidor virtual do smoke.\n    history.replaceState(history.state, '', dados.url);\n    const fetchReal = window.fetch;\n    window.fetch = (url, opcoes) => {\n      const rota = new URL(url, location.href).pathname;\n      if (rota === dados.painel) return Promise.resolve(new Response(dados.htmlPainel));\n      if (rota === dados.editar && opcoes?.method === 'POST') {\n        sessionStorage.setItem('ausencia-smoke-inicio', JSON.stringify({\n          efeito: efeito(), tipo: opcoes.body.get('tipo'), data: opcoes.body.get('data'),\n          hx: opcoes.headers['HX-Request'],\n        }));\n        return Promise.resolve(new Response(null, {\n          status: 204, headers: {'HX-Trigger': dados.post},\n        }));\n      }\n      return fetchReal(url, opcoes);\n    };\n    linha().click();\n    const formulario = await aguardaFormulario();\n    formulario.elements.tipo.value = 'falta';\n    formulario.querySelector('button[type=\"submit\"]').click();\n    // Guarda o estado antigo como diagnóstico do caso em que o clique não recarrega.\n    await Promise.resolve();\n    mede();",
+      "deve_cair": "core.tests.test_smoke_clique_ausencia_efeito.SmokeCliqueAusenciaEfeitoTest.test_salvar_atestado_como_falta_atualiza_efeito_chips_e_painel"
+    },
+    {
+      "nome": "Temporário do Chromium",
+      "arquivo": "app/core/tests/test_smoke_feriado_chromium.py",
+      "antes": "                perfil = recursos.enter_context(TemporaryDirectory(dir='/tmp'))\n            if cenario == 'normal':\n                self.assertIsNotNone(CHROMIUM, 'Chromium é obrigatório para executar o documento servido')\n                ambiente.update(SMOKE_CDP_CHROMIUM=CHROMIUM, SMOKE_CDP_PERFIL=perfil,\n                                XDG_CONFIG_HOME=perfil, XDG_CACHE_HOME=perfil, TMPDIR=perfil)",
+      "depois": "                perfil = recursos.enter_context(TemporaryDirectory(dir=LANCADOR.parents[2]))\n            if cenario == 'normal':\n                self.assertIsNotNone(CHROMIUM, 'Chromium é obrigatório para executar o documento servido')\n                ambiente.update(SMOKE_CDP_CHROMIUM=CHROMIUM, SMOKE_CDP_PERFIL=perfil,\n                                XDG_CONFIG_HOME=perfil, XDG_CACHE_HOME=perfil, TMPDIR=str(LANCADOR.parents[2]))",
+      "deve_cair": "core.tests.test_smoke_feriado_chromium.SmokeFeriadoChromiumTest.test_normal_publica_a_medicao_do_html_atendido"
+    },
+    {
+      "nome": "Dublê Node",
+      "arquivo": "app/core/tests/test_smoke_feriado_chromium.py",
+      "antes": "                            document: {addEventListener, removeEventListener, getElementById: id => id === 'calendario-container' ? null : ({",
+      "depois": "                            document: {addEventListener, removeEventListener, getElementById: id => ({",
+      "deve_cair": "core.tests.test_smoke_feriado_chromium.SmokeFeriadoChromiumTest.test_ponte_do_feriado_abre_e_fecha_o_drawer_para_as_duas_acoes"
+    },
+    {
+      "nome": "Saída antecipada",
+      "arquivo": "app/core/tests/test_smoke_feriado_chromium.py",
+      "antes": "        saidas = [evento for evento in self._eventos(processo) if evento['evento'] == 'exit']\n        self.assertEqual(len(saidas), 1, diagnostico)\n        self.assertEqual(saidas[0]['codigo'], 0, diagnostico)\n        self.assertIn('Page.navigate', [pedido['method'] for pedido in saidas[0]['pendentes']], diagnostico)",
+      "depois": "        self.assertIn('Chromium encerrou (0)', processo.stderr, diagnostico)",
+      "deve_cair": "core.tests.test_smoke_feriado_chromium.SmokeFeriadoChromiumTest.test_saida_zero_antes_de_pronto_reprova_o_instrumento"
+    }
+  ]
+}
+```
 
 ## 03/12 12:25 · sessao 50477f881b10 · PISTA3-CHROMIUM-SAI · construtor · origem=Code
 
@@ -825,8 +885,4 @@ A comparação em memória dos seis testes da catraca deu **6 passaram na base e
 
 Leitura estática do snapshot, sem escrita ou consulta ao banco. Hash Git [nao verificado].
 
-## 03/12 11:20 · sessao 0ce2a38adb2a · INVENTARIO-PELA-REGRA · sonda · origem=Code
-
-A última linha do anexo termina com `... "fonte_intervalo_juiz": "duracao declarada"}---- FIM DO DADO ----` (`S2`, `colab_id=195`). O marcador esperado `FIM S2=.. S3=.. S4=..` está ausente. Conclusão da sonda [nao verificado].
-
-_9900 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9901 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
