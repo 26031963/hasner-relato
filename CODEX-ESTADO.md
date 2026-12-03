@@ -1,7 +1,124 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 16:48** · publicado em **03/12/2026 16:47** (UTC-3)
+> Ultima resposta processada: **03/12/2026 16:56** · publicado em **03/12/2026 16:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 16:56 · sessao 86cbfe55e527 · FIO-DUP · construtor · origem=Code
+
+RESUMO — Removi a guarda externa dos dois fechos FIO-DUP. Ambos chamam `reconciliar` pela pauta, e a guarda de conversa continua restrita a `disputa_supervisao`. `condicao_do_ato` ficou sem chamadores na cópia. `app/ponto/services/cartorio.py:1706-1723` · `app/chamados/models.py:713-750` · `app/chamados/services/fecho_runtime.py:146-174`
+
+O `rc` da sondagem vem da execução em memória dos dois ramos e do gate, com dublês para o ORM. A suíte ORM ficou pendente pela proibição de acesso a banco nesta volta. O RED-CERTO dos testes Django segue [nao verificado]. `app/config/settings/ci.py:6-16`
+
+| item | sitio | RED | rc |
+|---|---|---|---|
+| FIO-DUP `x` | `app/ponto/services/cartorio.py:1706` | `Ausencia` ficou viva em c8 e fechou em c9. O mutante de `x` restaurou a recusa. `app/ponto/tests/test_fechar3_troca_escala_gate.py:463` | Sonda `1 → 0`, mutante `1` |
+| FIO-DUP-C8 `y` | `app/ponto/services/cartorio.py:1722` | O irmão `Ausencia` ficou vivo em c8 e fechou em c9. O mutante de `y` restaurou a recusa. `app/ponto/tests/test_fechar3_troca_escala_gate.py:477` | Sonda `1 → 0`, mutante `1` |
+| Espelhos da c7 | `app/ponto/tests/test_fechar3_troca_escala_gate.py:495` e `:528` | O pai ficou vivo nos dois ramos em c8 e c9. Sem a guarda, fechou. Sem o filtro de categoria, o `reconciliar` direto de `Ausencia` foi recusado. `app/chamados/models.py:721-750` | Espelhos na sonda `0 → 0`, mutantes `1` |
+| Selos sem banco | `app/chamados/tests/test_e4b_c12_selo.py:21` · `app/chamados/tests/test_e4b_c12_base_sitio_mudou.py:19` · `app/ponto/tests/test_os6_turno_aberto_saida.py:90` | 24 testes passaram. O manifesto atualiza o texto das chamadas S37 e S38. `app/chamados/tests/e4b_c12_sitios.json:294-307` | `0` |
+| Catraca O168 | `app/chamados/tests/test_o168_fechadores_fora_do_gate.py:169` | 9 testes passaram com `unittest.TestCase` no lugar de `SimpleTestCase`, em memória. | `0` |
+| Suíte ORM | `app/ponto/tests/test_fechar3_troca_escala_gate.py:30` · `app/chamados/tests/test_laco_hx_x_bug31.py:45` · `app/chamados/tests/test_fio_disputa_resolvido.py:22` · `app/ponto/tests/test_selo_chokepoint_escrita.py:322` | Inclui os dois REDs novos e os dois REDs da c7. | [nao verificado] |
+| Compilação e lint | `app/ponto/services/cartorio.py:1690` · `app/ponto/tests/test_fechar3_troca_escala_gate.py:436` | `py_compile` em memória e Ruff `--no-cache` passaram nos dois arquivos Python alterados. | `0` |
+
+As descrições da guarda externa da c8 ficaram desatualizadas com a remoção. `app/chamados/juizes.py:2717-2719` · `app/docs/JUIZES.md:113`
+
+```json
+[
+  {
+    "nome": "repor_guarda_sem_filtro_em_x",
+    "arquivo": "app/ponto/services/cartorio.py",
+    "antes": "Em 1706-1707, a chamada termina com ato=x.reconciliar.",
+    "depois": "Reinsira a função _liberar_fecho_fio_dup de eb11c4691:app/ponto/services/cartorio.py:1690-1702 antes de _tem_resposta_do_colab. Passe condicao_do_ato=_liberar_fecho_fio_dup somente na chamada de x.",
+    "deve_cair": "test_RED_fio_dup_c9_fecha_ausencia_com_resposta_so_na_origem, no contador esperado 1. app/ponto/tests/test_fechar3_troca_escala_gate.py:472"
+  },
+  {
+    "nome": "repor_guarda_sem_filtro_em_y",
+    "arquivo": "app/ponto/services/cartorio.py",
+    "antes": "Em 1722-1723, a chamada termina com ato=y.reconciliar.",
+    "depois": "Reinsira a função _liberar_fecho_fio_dup de eb11c4691:app/ponto/services/cartorio.py:1690-1702 antes de _tem_resposta_do_colab. Passe condicao_do_ato=_liberar_fecho_fio_dup somente na chamada de y.",
+    "deve_cair": "test_RED_fio_dup_c9_fecha_irmao_ausencia_com_resposta_so_na_origem, no contador esperado 1. app/ponto/tests/test_fechar3_troca_escala_gate.py:487"
+  },
+  {
+    "nome": "remover_filtro_de_categoria_do_gate",
+    "arquivo": "app/chamados/models.py",
+    "antes": "if not self.pk or self.categoria != 'disputa_supervisao':",
+    "depois": "if not self.pk:",
+    "deve_cair": "test_RED_fio_dup_preserva_resposta_sem_veredito_so_na_origem, no assertTrue do reconciliar direto de Ausencia. app/ponto/tests/test_fechar3_troca_escala_gate.py:511"
+  },
+  {
+    "nome": "pular_guarda_do_pai",
+    "arquivo": "app/chamados/models.py",
+    "antes": "if not self._gate_conversa_do_pai(registrar=registrar, perguntas=perguntas, **corte):",
+    "depois": "if False:",
+    "deve_cair": "Os dois REDs da c7, no contador esperado 0 para o pai. app/ponto/tests/test_fechar3_troca_escala_gate.py:520 e :545"
+  }
+]
+```
+
+```text
+FIO-DUP c9: restringe a guarda de conversa ao gate do pai
+
+OBRA: FIO-DUP
+
+Remove a condição externa dos dois fechos do cartório.
+app/ponto/services/cartorio.py:1706 e :1722
+
+Cobre o fecho de Ausencia e a retenção de disputa_supervisao com
+resposta sem veredito cujo destino é outro chamado.
+app/ponto/tests/test_fechar3_troca_escala_gate.py:463-548
+
+LEI-AKITA: origem=app/ponto/supra_juiz.py:561, testemunha=app/chamados/models.py:721-750, RED=app/ponto/tests/test_fechar3_troca_escala_gate.py:463-548, quem-mais-le=app/ponto/supra_juiz.py:588, juizes novos=0, padrao=juiz unico
+```
+
+## 03/12 16:55 · sessao a5c9282ea5de · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
+
+RESUMO: zero=nao sei | prova=sonda.err:1 | proximo=conferir o delta diário e mensal de abono no comparador existente
+
+1. **O que foi contado.** No modo `--abono-parcial` descrito pelo tri_c4, o DRY lista os pares `(id, dia)` com `minutos_abonados > 0` na grade. O critério da lista se esgota nesse valor. A comparação com a ata gravada ocorre em `lavrar_veredito`. O APPLY conta o retorno não vazio de `carimbar`, que grava quando há campos lavrados ou quando o carimbo está ausente ou mudou. O roteiro confere essa contagem contra os pares observados e só depois desfaz a transação. O resultado foi **28 candidatos e 0 carimbos**. `r.md:3,7` · `logs/sombra/abono_dia1_obra.py:64–104,127–140` · `app/ponto/portas/celula.py:1086–1104,1226–1239` · `sonda.err:1`
+
+2. **O que pode ter rodado antes.** No trecho visível da corrida, o lançador chama o dump `antes` e depois a `obra`, que faz DRY → APPLY. A execução interna do dump e uma gravação anterior dos mesmos 28 pares ficam [nao verificado]. O `sonda.err` de `dia_c3` traz as contagens, sem o histórico das atas. `lanca_sombra.sh:74–84` · `logs/sombra/abono_dia1_obra.py:20,114–140` · `dia_c3/sonda.err:1`
+
+   O cron da sombra encadeia `--refazer && --bloco`. O `--refazer` restaura as linhas do dump, que podem trazer `ata`, `julgada_em` e `impressao` de prod. O `--bloco` executa `processar_cartorio --apply` por empresa no banco da sombra. No fluxo da cópia, é o bloco que publica o `SOMBRA_STATUS=OK` exigido pelo lançador. Isso sustenta uma passada anterior do Cartório no fluxo normal. Quais dos 28 pares ela julgou, e se suas atas já eram iguais às calculadas no APPLY medido, ficam [nao verificado]. `app/config/crons.py:350–352,616,1951–1965` · `bin/sombra.sh:236–260,302–305,378–406` · `app/escala/models.py:1756–1757,1791` · `lanca_sombra.sh:25–35`
+
+3. **Medida da cura e caminho do save.** Se as atas já estavam iguais, a medida é o delta de `minutos_abonados` entre `antes` e `obra`, por `(id, dia)` no `DiaPago` e no total mensal por ID e competência no `FechamentoMensal`, usando a coleta e o comparador existentes. O delta desta corrida fica [nao verificado]. `logs/sombra/abono_dia1_obra.py:127–142` · `r.md:9` · `app/ponto/services/dia_pago.py:316–323` · `app/ponto/services/fechamento.py:1181–1183`
+
+   Se havia ata divergente, o ponto exato da perda fica [nao verificado]. Na cópia, ao receber uma ata diferente, `lavrar_veredito` inclui `ata` nos campos alterados e `carimbar` passa esses campos ao `save`. A cópia local expõe o comando comum, sem a opção `--abono-parcial` descrita no tri_c4. A execução desse ramo na corrida é sustentada pelo anexo, e o módulo efetivamente importado fica [nao verificado]. `app/ponto/portas/celula.py:994–1002,1086–1104,1127–1142,1226–1239` · `app/ponto/management/commands/processar_cartorio.py:25–31` · `r.md:3–5`
+
+## 03/12 16:52 · sessao aa3f6d6b09e0 · TELA-VOLTA-AO-CONTEXTO · construtor · origem=Code
+
+Migrei **12 das 70 portas** para `resposta_acao`, incluindo as 11 com validação insuficiente no censo. A porta valida o destino e recompõe colaborador, período, filtros, âncora e posição na rota padrão quando o destino é recusado. O `r.md` nomeia as **58 pendências** com arquivo e linha. A catraca AST permite até **47 exceções HTTP**, por identidade de view. [respostas.py:38](/home/ronald/wt-codex-tela-volta-ao-contexto-155630/app/core/respostas.py:38) · [r.md:107](/home/ronald/wt-codex-tela-volta-ao-contexto-155630/app/r.md:107) · [selo AST:167](/home/ronald/wt-codex-tela-volta-ao-contexto-155630/app/core/tests/test_selo_volta_ao_contexto.py:167)
+
+**RED local.** O selo AST na base deu **rc 1**, com 1 teste e 1 falha pelas saídas fora do contrato. Na cópia, deu **rc 0**, com 1 teste. Os dois mutantes de desvio, um em ramo irmão e outro em serviço delegado, deram **rc 1** cada, com 1 falha de asserção. O parser da cópia aceitou a forma do `CENSO`. [r.md:5](/home/ronald/wt-codex-tela-volta-ao-contexto-155630/app/r.md:5) · [r.md:182](/home/ronald/wt-codex-tela-volta-ao-contexto-155630/app/r.md:182) [nao verificado]
+
+**Recorte `--only "core chamados ponto"`.** Pré-checagem local **rc 1**, com **0 testes Django executados**, por ausência de `django.core`. O teste de navegador deu **rc 1** na pré-condição de Chromium. A suíte da pista, os cliques, os demais mutantes, a identidade Git da cópia e a certificação pelo Code e pelo opus ficam **[nao verificado]**. [r.md:185](/home/ronald/wt-codex-tela-volta-ao-contexto-155630/app/r.md:185) [nao verificado]
+
+**Commit pendente** pela proibição expressa no brief. A mensagem para `-F` está no `r.md`, com `LEI-AKITA: padrao=Single Writer Principle` e `OBRA: TELA-VOLTA-AO-CONTEXTO`. [r.md:191](/home/ronald/wt-codex-tela-volta-ao-contexto-155630/app/r.md:191) · [GLOSSARIO.md:12](/home/ronald/wt-codex-tela-volta-ao-contexto-155630/app/docs/GLOSSARIO.md:12) [nao verificado]
+
+As 20 âncoras abaixo foram conferidas como únicas. Os dois mutantes do selo AST foram executados em memória. A execução dos demais fica **[nao verificado]**. [r.md:201](/home/ronald/wt-codex-tela-volta-ao-contexto-155630/app/r.md:201)
+
+```json MUTANTES
+[
+  {"arquivo":"app/core/respostas.py","ancora":"allowed_hosts={request.get_host()}","troca":"allowed_hosts={urlsplit(alvo).netloc}","teste":"test_host_externo_cai_no_padrao"}, [nao verificado]
+  {"arquivo":"app/core/respostas.py","ancora":"and not alvo.replace('\\\\', '/').startswith('//')","troca":"and True","teste":"test_url_sem_esquema_cai_no_padrao_mesmo_no_host_proprio"}, [nao verificado]
+  {"arquivo":"app/core/respostas.py","ancora":"and url_has_allowed_host_and_scheme(\n            alvo, allowed_hosts={request.get_host()}, require_https=request.is_secure(),\n        )","troca":"and True","teste":["test_javascript_cai_no_padrao_da_resposta_e_do_link","test_outro_esquema_cai_no_padrao"]}, [nao verificado]
+  {"arquivo":"app/core/respostas.py","ancora":"require_https=request.is_secure()","troca":"require_https=False","teste":"test_https_nao_volta_para_http"}, [nao verificado]
+  {"arquivo":"app/core/respostas.py","ancora":"origem = dados.get('destino', '') if candidato is None else candidato","troca":"origem = request.path if candidato is None else candidato","teste":"test_origem_e_contexto_sobrevivem_ao_post"}, [nao verificado]
+  {"arquivo":"app/core/respostas.py","ancora":"query[nome_colab] = dados['colab']","troca":"pass","teste":"test_origem_e_contexto_sobrevivem_ao_post"}, [nao verificado]
+  {"arquivo":"app/core/respostas.py","ancora":"for chave in ('mes', 'ano', 'competencia'):","troca":"for chave in ():","teste":"test_origem_e_contexto_sobrevivem_ao_post"}, [nao verificado]
+  {"arquivo":"app/core/respostas.py","ancora":"query.update(_parametros_url(dados.get('filtros', '')))","troca":"pass","teste":"test_origem_e_contexto_sobrevivem_ao_post"}, [nao verificado]
+  {"arquivo":"app/core/respostas.py","ancora":"fragment=dados.get('ancora') or url.fragment","troca":"fragment=url.fragment","teste":"test_origem_e_contexto_sobrevivem_ao_post"}, [nao verificado]
+  {"arquivo":"app/core/respostas.py","ancora":"query[_POSICAO_VOLTA] = dados['posicao']","troca":"pass","teste":"test_origem_e_contexto_sobrevivem_ao_post"}, [nao verificado]
+  {"arquivo":"app/core/respostas.py","ancora":"    url = urlsplit(destino)","troca":"    if not permitida:\n        dados = {}\n    url = urlsplit(destino)","teste":"test_recusa_recompoe_contexto_no_fallback"}, [nao verificado]
+  {"arquivo":"app/ponto/views.py","ancora":"'contexto_volta': contexto_volta(request)","troca":"'contexto_volta': ''","teste":"test_previa_repassa_contexto_ate_confirmacao"}, [nao verificado]
+  {"arquivo":"app/templates/core/_posicao_volta.html","ancora":"if (contexto !== null) evento.formData.set(nome, contexto);","troca":"void contexto;","teste":"test_envio_nativo_e_programatico_preservam_o_recorte_e_o_scroll"}, [nao verificado]
+  {"arquivo":"app/templates/core/_posicao_volta.html","ancora":"if (contexto !== null) evento.detail.parameters[nome] = contexto;","troca":"void contexto;","teste":"test_envio_nativo_e_programatico_preservam_o_recorte_e_o_scroll"}, [nao verificado]
+  {"arquivo":"app/templates/core/_posicao_volta.html","ancora":"requestAnimationFrame(restaurarPosicao);","troca":"requestAnimationFrame(function(){});","teste":"test_envio_nativo_e_programatico_preservam_o_recorte_e_o_scroll"}, [nao verificado]
+  {"arquivo":"app/chamados/views.py","ancora":"return resposta_acao(request, ok=r['ok'], msg=r['msg'], volta_padrao=volta_padrao)","troca":"return redirect(volta_padrao)","teste":"test_catraca_por_identidade_e_ramo"}, [nao verificado]
+  {"arquivo":"app/chamados/services/acoes_chamado.py","ancora":"    return resp('aviso', 'Nada a enviar.')","troca":"    from django.shortcuts import redirect\n    return redirect('/')","teste":"test_catraca_por_identidade_e_ramo"}, [nao verificado]
+  {"arquivo":"app/core/portas_da_tela.py","ancora":"verbos = {'POST', 'DELETE'}","troca":"verbos = {'POST'}","teste":"test_censo_inclui_as_75_identidades"}, [nao verificado]
+  {"arquivo":"app/core/portas_da_tela.py","ancora":"if _e_post(fonte, funcao, vistos | {alvo, delegado}):","troca":"if False:","teste":"test_censo_inclui_as_75_identidades"}, [nao verificado]
+  {"arquivo":"app/core/portas_da_tela.py","ancora":"no.id.lstrip('_') == 'require_POST'","troca":"no.id == 'require_POST'","teste":"test_censo_inclui_as_75_identidades"} [nao verificado]
+]
+```
 
 ## 03/12 16:48 · sessao 17162a5d9021 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
 
@@ -606,38 +723,4 @@ O RED esperado na base e no mutante é a falta do diagnóstico `Chromium encerro
 ]
 ```
 
-## 03/12 16:21 · sessao 6b15bfac5754 · ROTA-PISTA-PRIMEIRO · construtor · origem=Code
-
-Recompus a c2 sobre `8591adb0b`. A rota prioriza a `pista3`, depois a `pista`, e coleta no host do aceite. O ACORDA confere o status cru antes do filtro, aplica a trava e a guarda de geração e pausa nos dois hosts, e sai com rc 71 quando as duas pistas estão cheias, com zero chamadas à trava da VM. [bin/suite.sh](/home/ronald/wt-codex-rota-pista-primeiro-161343/bin/suite.sh:373)
-
-| Selo | Resultado |
-|---|---|
-| `test_suite_sh.sh` | **rc 0**, 3 casos novos aprovados. Na base, **rc 1** pela recusa dos resíduos da montagem. [Teste](/home/ronald/wt-codex-rota-pista-primeiro-161343/bin/tests/test_suite_sh.sh:146) | [nao verificado]
-| `test_acorda.sh` | **rc 0**, 15/15 casos. Redirecionei os temporários para dentro da cópia durante a execução. [Teste](/home/ronald/wt-codex-rota-pista-primeiro-161343/bin/tests/test_acorda.sh:10) | [nao verificado]
-| `test_suite_rota_pista.sh` original | **rc 1**, 40 acusações esperadas. O aceite agora inclui `host=`. A âncora de `oom_ignorado` ficou duplicada, a de `espera_sem_teto` ainda fixa `pista3`, e `recusa_qualquer_71` espera uma chamada ao log que a guarda de transporte intercepta. [Diagnóstico](/home/ronald/wt-codex-rota-pista-primeiro-161343/app/r.md:15) |
-
-O [bloco SELO do r.md](/home/ronald/wt-codex-rota-pista-primeiro-161343/app/r.md:39) contém o diff exato para o opus. A proposta rodou em memória com **rc 0**. Pular o `flock` só na pista 2 acusou `lanca.lock livre durante o pede`. Liberar a VM no ramo das duas pistas cheias acusou `chamou a trava da VM`. O relatório também registra os mutantes de remedição e os demais REDs da c2. [RED-CERTO](/home/ronald/wt-codex-rota-pista-primeiro-161343/app/r.md:20) [nao verificado]
-
-**Commit pendente.** Os metadados Git da worktree ficam na árvore viva, fora do escopo gravável. A mensagem para `-F`, com a linha `LEI-AKITA` exata da c2, está no relatório. [Mensagem](/home/ronald/wt-codex-rota-pista-primeiro-161343/app/r.md:322) [nao verificado]
-
-## 03/12 16:18 · sessao a587916ba305 · RESOLVER-PASSA-NA-FRENTE · leitura · origem=Code
-
-RESUMO: 1 classe | da obra: 1 | ambiente/pre-existente: 0 | proximo: c8 construtor
-
-**`TypeError` por argumento `carga` inesperado — 19 erros.** Os 19 tracebacks terminam no mesmo mock. Ao consultar a oferta de Resolver dia, `CargaDaTarefa.tarefa()` passa `carga=self`, mas o `setUp` de `BaseE4b` substitui o resolvedor por `_juiz(False)`, cujo `lambda` só aceita `agora` como argumento nomeado. (`falhas.txt:7840` a `falhas.txt:8701`, `app/chamados/services/tarefa_do_dia.py:766`, `app/chamados/tests/test_e4_backfill.py:36` e `:74`.)
-
-**Origem na obra.** No main `19ef7cbe1`, a chamada só passava `agora`, de acordo com a assinatura do mock. A c6 da obra (`1c1a1506c`), incluída na c7, adicionou `carga` à chamada e ao resolvedor real. O mock ficou com a assinatura anterior. (Main `app/chamados/services/tarefa_do_dia.py:765` e `app/colaboradores/services/calendario.py:125`. C7 `app/chamados/services/tarefa_do_dia.py:766`, `app/colaboradores/services/calendario.py:158` e `app/chamados/tests/test_e4_backfill.py:36`.)
-
-**Cura mínima.** Adicionar `carga=None` após `agora=None` no `lambda` de `_juiz`, preservando `dict.fromkeys(datas, sim)`. A conferência em memória reproduziu o `TypeError` com a chamada da c7 e confirmou o retorno esperado com a assinatura proposta. (`app/chamados/tests/test_e4_backfill.py:36`, `app/chamados/services/tarefa_do_dia.py:766`.) Resultado da suíte inteira após a correção [nao verificado].
-
-## 03/12 16:18 · sessao 0b9d8604fcd9 · PISTA3-CHROMIUM-SAI · leitura · origem=Code
-
-RESUMO: corrida entre SIGTERM e EOF no filho controlado (app/core/tests/smoke_feriado_chromium_controlado.js:308–335) | da obra sim | proximo: c13 construtor
-
-1. **Causa.** O lançador chama `kill()` e fecha o fd 3 com `envio.end()` sem esperar o filho processar o sinal. O filho só arma `process.exitCode = 2` no callback de `SIGTERM`. Se o EOF deixar o processo terminar antes desse callback, ele pode sair com `0`. Foi esse código que o lançador registrou, com `sinal:null`, `pendentes:[]` e `pronto:true`. A ordem exata dos callbacks nessa execução é [nao verificado]. (`app/core/tests/smoke_feriado_chromium_sonda.js:138–160`, `app/core/tests/smoke_feriado_chromium_controlado.js:308–335`, `traceback.txt:25–27`)
-2. **Classificação.** Defeito intermitente da fixture JS da c12. `saida-no-encerramento` executa o filho controlado. O Chromium real só é acionado pelo cenário `normal`. (`app/core/tests/test_smoke_feriado_chromium.py:32–47`, `app/core/tests/test_smoke_feriado_chromium.py:544–547`, `app/core/tests/smoke_feriado_chromium_controlado.js:272–277`, `app/core/tests/smoke_feriado_chromium_controlado.js:355–359`)
-3. **Cura mínima.** Em `app/core/tests/smoke_feriado_chromium_controlado.js:323–331`, manter o código `2` no caminho de `SIGTERM` e armá-lo também no EOF do cenário `saida-no-encerramento`, antes de fechar o fd 4 com `saida.end()`. Preservar eventual código de erro já registrado. O tratamento existente já converte `close(2, null)` em `Chromium encerrou (2)`, invalida `pronto` e marca saída `1`. (`app/core/tests/smoke_feriado_chromium_sonda.js:17–24`, `app/core/tests/smoke_feriado_chromium_sonda.js:138–144`, `app/core/tests/smoke_feriado_chromium.js:328–334`)
-
-As linhas são da cópia fornecida. A confirmação do SHA via Git é [nao verificado].
-
-_9988 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9991 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
