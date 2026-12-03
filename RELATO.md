@@ -17662,3 +17662,5 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 00:36 colhido ABONO-X-SAIDA-ANTECIPADA inteira10/r.rc (00:35) -- rc=1, 1 FAIL (CATRACA test_medida_turno_do_par); DESPACHO ABONO triagem10 -> Codex leitura (logs/ABONO-X-SAIDA-ANTECIPADA/triagem10)
 - 00:37 colhido RAMO2-HERANCA-VAO c20c/r.rc (00:36) -- rc=0, 2 selos re-alinhados (4711b77fc na wt); DESPACHO inteira21 na fila da pista (atras da C7 inteira11)
 - 00:38 colhido ABONO-X-SAIDA-ANTECIPADA triagem10/r.rc (00:38) -- rc=0, ERRO-BOBO: 3 enderecos B1 deslocados na catraca; DESPACHO rodada11-catraca -> Codex construtor (base 6366cf8e0)
+- 00:41 colhido ABONO-X-SAIDA-ANTECIPADA rodada11-catraca/r.rc (00:40) -- rc=0, 3 enderecos B1 re-registrados, juntado ao commit da fatia (ffce4716e na wt); DESPACHO inteira11 na fila da pista
+- 00:41 superado CUSTO-DE-COORDENACAO deploy_ba5074c/ensaio.rc (00:20) -- obra mergeada e no ar (ba5074c67); ensaio relancado em ensaio_0303
