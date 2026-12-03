@@ -1,7 +1,3 @@
-ESPERANDO: codex construtor CRON-NAO-CABE-SOMBRA-87-MIN c1 | pid=1787008 | arquivo=logs/CRON-NAO-CABE-SOMBRA-87-MIN/c1/r.rc
-
-ESPERANDO: inteira6 INVENTARIO-PELA-REGRA (48e42ef7a) e em seguida inteira1 RAIOX-DIAS-DERIVA (21ee1e0c9), lancador unico | pid=1708816
-
 PAREI: RAMO2-HERANCA-VAO | espera sombra (cron refazer+bloco 04:11; script da sonda por rubrica em voo, logs/RAMO2-HERANCA-VAO/sonda14) para a sonda pareada dos 13 IDs da comp11 e amostra dos 353 da comp12 (opus REPROVADO 03:18, LEI-AKITA 9 + L-099)
 
 SOLTA INVENTARIO-PELA-REGRA por INVENTARIO-SOLTA-0303-0245 (02:55): o freio CONSUMO-PELO-USAGE (2) esta revogado pelo PARALELO-24H-0303-0110 para medida; volta de cura do red_C4 (logs/INVENTARIO-PELA-REGRA/red_C4/falhas.txt) + os 6 BLOQUEIA do ver_C4 na proxima vaga Codex construtor
@@ -17851,3 +17847,8 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 04:26 colhido RAIOX-DIAS-DERIVA C2/r.rc (04:23) -- RESUMO: c2 registrou retidos_pdf em B2_menos_B1; proximo inteira2 + RED-CERTO + opus
 - 04:27 DESPACHO CRON-NAO-CABE-SOMBRA-87-MIN: c1 cura do medidor (amostra valida no horario instalado grava mesmo com JSON anterior acima do teto; RED 1-2 do dossie1) -> Codex construtor (wt-codex-cron-nao-cabe-042647, logs/CRON-NAO-CABE-SOMBRA-87-MIN/c1) | parte em app/config/crons.py, se houver -> opus | corte (c)(1) N1/lavrar_he ja entregues; continuacao 139 s/dia segue na fila
 - 04:29 superado CRON-NAO-CABE-SOMBRA-87-MIN c1/r.rc (04:27) -- rc 2 PRE_CHECK censo sem brief; brief c1/brief_c1.md herdado do dossie1 sec.2-3, `disjuntor.py --censo` rc 0; c1 relancado
+- 04:31 colhido ABONO-X-SAIDA-ANTECIPADA volta15/r.rc (04:28) -- rc 0, RESUMO verde: carga unica de ausencias ate ref+1, cobertura uma por dia (B5-s); volta15 commitada 72a3d2293 na wt; suite15 em voo (logs/ABONO-X-SAIDA-ANTECIPADA/suite15) para medir os cinco tetos
+- 04:31 superado FIM-DE-SEMANA-JA-OS-6-DO-RETRATO pouso/r.rc (04:11) -- obra NO AR (dc4b9867d, deploy ok); resta so smoke em prod e docs do marco, sem etapa de rc
+- 04:34 DESPACHO SITUACAO-LEITOR-CRU: dossie1 (censo leitores de Colaborador.situacao cru x esta_desligado, RED, quem-mais-le) -> Codex leitura | construtor depois -> Codex. DESPACHO DESLIGADOS-RETIDOS-UNIVERSO: dossie1 (universo do contador desligados_retidos, rotulo x conta, leitores) -> Codex leitura (VAGA-NUNCA-OCIOSA, triagem BACKLOG:739-740)
+- 04:40 colhido E4C-F5-82-FALTA c13/r.rc (04:34) -- verde, commit 4ed92a996 na wt; inteira13 em voo (job 1203043704_4ed92a99)
+- 04:40 colhido CRON-NAO-CABE-SOMBRA-87-MIN c1/r.rc (04:35) -- verde; medidor le o crontab instalado; RED-CERTO base rc=1 (3 FAIL) / cura rc=0; commit 84f240832 na wt; proximo: suite pre-opus

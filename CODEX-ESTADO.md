@@ -1,7 +1,35 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 04:28** · publicado em **03/12/2026 04:29** (UTC-3)
+> Ultima resposta processada: **03/12/2026 04:35** · publicado em **03/12/2026 04:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 04:35 · sessao 39f10c9454a2 · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir REDs e opus verificar | onde: bin/crons_duracao.py:35
+
+O medidor passou a usar o crontab instalado no momento da medição e reaproveita o filtro de horário existente. No ensaio, a corrida das 04:11 atualizou **5188 → 4680 s**. Corridas manuais fora da janela foram excluídas. Sem amostra elegível, o JSON conservou 5188 s. `bin/crons_duracao.py:35–58,84–114` · `bin/tests/test_medicao_de_cron_nao_expira.sh:88–126`
+
+A sondagem do teto confirmou **4680 s → 04:05**, **4681 s → `CronNaoCabe`** e **duração ausente → `ValueError`**. Com data injetada de 05/12, a função de render usada pelo install recusou 4681 e 5188 s. Horário instalado real, nova medida em produção e suíte Django inteira [nao verificado]. `app/config/crons.py:245–278` · `app/core/management/commands/crons.py:91–99`
+
+Os cinco REDs falharam no HEAD antes da edição do medidor. Na cura, o selo completo retornou `Ran 6 tests` e `OK`. Os comandos individuais, as saídas e os mutantes estão no relatório. [r.md](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-042720/app/r.md:11)
+
+| RED | Saída no HEAD, rc 1 | Mutante, rc 1 |
+| --- | --- | --- |
+| Recuperar de 5188 s | `CronNaoCabe` antes da gravação | Remover `mod.CRONS = instalados` reproduz a exceção. `bin/tests/test_medicao_de_cron_nao_expira.sh:88` · `bin/crons_duracao.py:53` |
+| Usar o horário instalado com medida dentro do teto | `6000 != 4500` | A mesma remoção volta a contar a corrida manual e grava 6000. `bin/tests/test_medicao_de_cron_nao_expira.sh:94` · `bin/crons_duracao.py:53` |
+| Preservar sem amostra elegível | `CronNaoCabe` | Suprimir a chamada ao filtro grava 5250 em vez de 5188. `bin/tests/test_medicao_de_cron_nao_expira.sh:111` · `bin/crons_duracao.py:56` |
+| Excluir corrida sem linha instalada | `CronNaoCabe` | Retirar a guarda de nomes ausentes grava 4680 em vez de 5188. `bin/tests/test_medicao_de_cron_nao_expira.sh:121` · `bin/crons_duracao.py:56` |
+| Propagar falha da leitura do crontab | `CalledProcessError not raised` | Trocar a leitura por `crontab = ''` reproduz a falha. `bin/tests/test_medicao_de_cron_nao_expira.sh:128` · `bin/crons_duracao.py:37` |
+
+Arquivos tocados na cópia: [bin/crons_duracao.py](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-042720/bin/crons_duracao.py:35), [bin/tests/test_medicao_de_cron_nao_expira.sh](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-042720/bin/tests/test_medicao_de_cron_nao_expira.sh:5) e [app/r.md](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-042720/app/r.md:1).
+
+## 03/12 04:34 · sessao c11f63ffaea2 · E4C-F5-82-FALTA · construtor · origem=Code
+
+Reapliquei o delta funcional da c12 e seus testes sobre `dc4b9867d`, preservando as regras da OS6. O delta tem **24 arquivos, 552 inserções, 123 remoções e 0 `except` adicionados**. O [r.md](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/r.md:1) registra a composição dos oito arquivos e o diff stat.
+
+Passaram 21 testes sem banco e os cinco casos da guarda S127 com dublês. Em memória, retirar `-pk` derrubou a asserção do desempate. Restaurar a regra da c11 que exige referências sugeridas e condiciona o rótulo à diferença entre conjuntos derrubou os casos sem referências e com a ordem inversa. [Verificação e mapa dos mutantes](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/r.md:51). [nao verificado]
+
+**Recorte Django e RED-CERTO de integração [nao verificado].** As quatro importações pararam por falta de Django no ambiente local. A certificação segue com o Code e a revisão com o opus. [Limite da verificação](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/r.md:56).
 
 ## 03/12 04:28 · sessao dab583bf5a1c · ABONO-X-SAIDA-ANTECIPADA · construtor · origem=Code
 
@@ -844,72 +872,4 @@ BACKFILL-ATO-DO-DIA-REABRIR :: travada por: nada :: mao dupla :: dossie n | app/
 - **Recorte.** Mantive `COERENCIA-DAS-LEIS` entre as abertas porque a entrega consolidada está [nao verificado]. O aval a destina à leitura em paralelo, sem ocupar a vaga de construtor. Mantive `HJ-091-FILA-3` porque a conferência específica do vigia anterior ao backfill está [nao verificado]. Retirei `E3-RESTO-R2` porque a precedência já foi decidida pela L-129 e entrou no pouso da E3. `logs/AVAIS-1313/coerencia_das_leis.txt:1,8-12` · `logs/HJ-091/opus_final/r.md:10` · `app/docs/RELATO.md:4251,4379` · `app/docs/LEIS.md:149`
 - **Estado operacional.** Nenhuma das 25 apareceu armada no B3 persistido ou em voo no cruzamento de `git worktree list` com `PUXADA` e `LANCA` das últimas três horas. Os `dossie n` vêm da checagem de `logs/<id>/DOSSIE` no repositório de origem. A mão é projetada pelos caminhos indicados, antes do diff. `bin/disjuntor.py:129,140-141,1382-1397` · `logs/sessao/disjuntor_estado.json:1` · `app/docs/RELATO.md:26-44,17708-17709` · `RELATO.md` da origem `:17723,17728,17731` · `.gitignore:53-54` · `bin/mao_unica.py:199-237`
 
-## 03/12 02:34 · sessao df49e2a4b464 · - · - · origem=Ronald (tmux)
-
-As três primeiras andáveis pela ordem do bloco são RAIOX-DIAS-DERIVA, DESLIGADOS-RETIDOS-UNIVERSO e RETRATO-DOIS-RELOGIOS, todas mão única. A obra de base já pousou e os três comportamentos seguem no código. SITUACAO-LEITOR-CRU entra junto da O50. (`app/docs/BACKLOG.md:732,738–741,1490`, `app/docs/RELATO.md:4593`, `app/folha/views.py:643`, `app/folha/fora_da_folha.py:146–149,165,175–183`, `bin/mao_unica.py:199–210`.)
-
-- FERIADO-1609-FILA aguarda FERIADO-USA-A-LEI-DE-1609, que segue no ponto FERIADO-G. Mão única pelo caminho de fechamento. (`app/docs/BACKLOG.md:731`, `app/docs/RELATO.md:3942–3945`.)
-- HJ-091-REJEITADA-SOBREVIVE-A-JANELA aguarda lei sobre a sobrevivência da rejeição do DP na troca da janela. Mão única pelo caminho de ausência. (`app/docs/BACKLOG.md:735`, `app/ponto/services/ausencia.py:1451`.)
-- Exclusões com prova posterior à célula antiga incluem as duas DESLIGAR-LIQUIDA-TUDO, DESLIGADOS-RETIDOS-CONTADOR, PARIDADE-ABSOLVIDAS-168, JANELA-NAO-SEGURA-POUSO, RC1-3-FRACAO-14 e E3-RESTO-R2. (`app/docs/BACKLOG.md:2265,2502`, `app/docs/RELATO.md:4354,4386,4593,4632,4639`, `app/docs/LEIS.md:149`, `app/docs/CORTES.md:534`, `app/docs/RELATO.md:4251`.)
-- E3-RESTO-I3a aguarda lei do universo do furo, mão dupla. E3-RESTO-I3b aguarda lei da unidade comum do dia sem célula, mão única pelo escopo da Folha. PORTA-DO-ADMIN-NA-PERGUNTA-VENCIDA tem pergunta de lei própria e a mão segue [nao verificado]. (`app/docs/BACKLOG.md:764–765,773`, `app/chamados/services/furo_sem_canal.py:62–64`, `logs/E3-FORMA-SQL/resto/para_o_corte.md:9–10`, `app/docs/CORTES.md:534`.)
-
-## 03/12 02:33 · sessao 8604ded0d438 · RAMO2-HERANCA-VAO · leitura · origem=Code
-
-RESUMO: comp10 2 movidos, comp11 14 movidos (fora de escopo), comp12 353 movidos; nao pousavel pelo DIFF -- na 11, só o 922 tem nexo comprovado com a herança do vão e há outras mudanças em rubricas de folha. [comparacao.txt:8] [comparacao.txt:29] [comparacao.txt:58] [causa922/aviso_dp.md:2] [dossie/aval.txt:1]
-
-### 1. Deltas somados por competência
-
-A rodada comparou `main a7c5db259` com `merge_44d25af20` e registrou `main:0 obra:0 compara:0`. Cada delta abaixo é **obra − main**, somado por campo na unidade original. As três linhas de HE da 11 representam os mesmos movimentos em um total e seus subconjuntos. [diff_frota2/r.rc:1] [diff_frota2/compara.py:16–23] [diff_frota2/comparacao.txt:31–41]
-
-| Rubrica ou campo | Comp. 10 · 2 movidos | Comp. 11 · 14 movidos | Comp. 12 · 353 movidos |
-|---|---:|---:|---:|
-| `dias_incertos` | — | — | −3,00 |
-| `dias_previstos` | — | +4,00 | −18,00 |
-| `horas_atraso` | — | +0,31 | +11,15 |
-| `horas_extras` | — | +14,08 | — |
-| `horas_extras_100` | — | +14,08 | — |
-| `horas_extras_100_feriado` | — | +14,08 | — |
-| `horas_intra_indenizada` | +1,00 | −1,00 | +69,35 |
-| `horas_noturnas` | — | — | +481,77 |
-| `horas_reflexo_dsr` | −0,18 | +5,45 | — |
-| `horas_saida_antecipada` | — | +1,97 | +22,69 |
-| `horas_trabalhadas` | +12,00 | +38,88 | +2.358,79 |
-| `inconsistencias` | −1,00 | −8,00 | +24,00 |
-| `minutos_abonados` | — | +420,00 | −1.440,00 |
-| `minutos_previstos` | — | +1.740,00 | −2.100,00 |
-| `minutos_realizados` | +720,00 | +2.695,00 | +111.501,00 |
-| `saldo_banco_horas` | — | −2,99 | +866,98 |
-| `semanas_dsr_ok` | — | +1,00 | — |
-| `semanas_dsr_perdido` | — | −1,00 | — |
-| `turnos_abertos` | −1,00 | −3,00 | +24,00 |
-| Fonte | [comparacao.txt:1–10](/home/ronald/saas-hasner/logs/RAMO2-HERANCA-VAO/diff_frota2/comparacao.txt:1) | [comparacao.txt:11–29](/home/ronald/saas-hasner/logs/RAMO2-HERANCA-VAO/diff_frota2/comparacao.txt:11) | [comparacao.txt:44–58](/home/ronald/saas-hasner/logs/RAMO2-HERANCA-VAO/diff_frota2/comparacao.txt:44) |
-
-### 2. Competência 11 · antes → depois por ID
-
-O aval exige que os movimentos se limitem aos dias de herança. O comparador entrega totais mensais. Para os outros 13 IDs, **possível efeito colateral** indica que o vínculo com um dia de herança está **[nao verificado]**. Essa lacuna impede o aval de pouso. [dossie/aval.txt:1] [dossie/r.md:83–85] [diff_frota2/compara.py:11–25] [nao verificado]
-
-| ID | Mudanças de main → obra | Classificação |
-|---:|---|---|
-| 39 | `horas_atraso` 0 → 0,31, `horas_intra_indenizada` 1 → 0, `horas_trabalhadas` 175,95 → 174,95 | Possível efeito colateral. [comparacao.txt:30] |
-| 82 | `horas_extras` 8,18 → 15,29, `horas_extras_100` e `horas_extras_100_feriado` 6,96 → 14,07 cada, `inconsistencias` 3 → 2 | Possível efeito colateral. [comparacao.txt:31] |
-| 114 | `inconsistencias` 8 → 7 | Possível efeito colateral. [comparacao.txt:32] |
-| 215 | `horas_saida_antecipada` 0 → 1,05, `inconsistencias` 3 → 2, `turnos_abertos` 3 → 2 | Possível efeito colateral. [comparacao.txt:33] |
-| 242 | `dias_previstos` 27 → 28, `horas_extras`, `horas_extras_100` e `horas_extras_100_feriado` 0 → 6,98 cada, `horas_trabalhadas` 102,38 → 109,36, `minutos_previstos` 10.500 → 10.920, `minutos_realizados` 6.150 → 6.570 | Possível efeito colateral. [comparacao.txt:34] |
-| 269 | `horas_trabalhadas` 165,11 → 170,10, `inconsistencias` 2 → 1, `minutos_abonados` 300 → 0, `minutos_realizados` 9.908 → 10.208, `turnos_abertos` 2 → 1 | Possível efeito colateral. [comparacao.txt:35] |
-| 278 | `inconsistencias` 1 → 0 | Possível efeito colateral. [comparacao.txt:36] |
-| 468 | `inconsistencias` 5 → 3 | Possível efeito colateral. [comparacao.txt:37] |
-| 549 | `horas_trabalhadas` 196,62 → 197,56, `minutos_realizados` 11.935 → 11.932, `saldo_banco_horas` −8,48 → −7,54 | Possível efeito colateral. [comparacao.txt:38] |
-| 887 | `horas_intra_indenizada` 14 → 15, `horas_trabalhadas` 167,04 → 178,97, `inconsistencias` 1 → 0, `minutos_realizados` 10.052 → 10.768, `turnos_abertos` 1 → 0 | Possível efeito colateral. [comparacao.txt:39] |
-| 922 | `horas_reflexo_dsr` 0 → 5,4463 | **Herança do vão confirmada.** Com vão de 3h40, o turno de 26/10 passa à jornada de 25/10. A HE passa da semana com DSR perdido para a semana com DSR devido. [comparacao.txt:40] [causa922/aviso_dp.md:2] |
-| 991 | `dias_previstos` 21 → 24, `horas_extras`, `horas_extras_100` e `horas_extras_100_feriado` 21,07 → 21,06 cada, `horas_saida_antecipada` 5,75 → 6,67, `horas_trabalhadas` 146,62 → 162,66, `minutos_previstos` 9.240 → 10.560, `minutos_realizados` 8.382 → 9.644, `saldo_banco_horas` −46,13 → −49,06 | Possível efeito colateral. [comparacao.txt:41] |
-| 1040 | `horas_intra_indenizada` 1 → 0, `horas_trabalhadas` 52,99 → 51,99, `saldo_banco_horas` −17,41 → −18,41 | Possível efeito colateral. [comparacao.txt:42] |
-| 1041 | `minutos_abonados` 0 → 720, `semanas_dsr_ok` 1 → 2, `semanas_dsr_perdido` 1 → 0 | Possível efeito colateral. [comparacao.txt:43] |
-
-**Exportação e fechamento.** A sonda de 02/12 registrou a comp. 11/2026 da empresa 2, do ID 922, **sem exportação vigente** (`vigente: false`) dos dois lados. A medição de 15/11 registrou a 11 como aberta em todas as empresas. No marco do DIFF de 03/12, a situação das demais empresas e o fechamento individual por aprovação ou holerite publicado ficam **[nao verificado]**. [causa922/main.out:4] [causa922/obra.out:4] [causa922/aviso_dp.md:1–2] [logs/OITO-LEITORES/e-lavra-comp11-parada/entrega.md:1] [logs/OITO-LEITORES/e-lavra-comp11-parada/entrega.md:90] [app/ponto/janelas.py:86–89] [app/folha/export.py:702–733]
-
-### 3. Dinheiro e IDs exclusivos
-
-- **Há mudanças em rubricas de folha fora do escopo de aplicação registrado**, que prevê somente o ID 922 na 11. Na 11, mudam HE 100% de feriado nos IDs 82, 242 e 991, intraindenizada nos IDs 39, 887 e 1040, e atraso ou saída antecipada nos IDs 39, 215 e 991. Na 10, o ID 556 ganha 1 h de intraindenizada, e o DSR do ID 297 decorre da herança e vai para a lista do DP. Na 12, destacam-se +481,77 h noturnas e +69,35 h de intraindenizada. A causa diária dos demais movimentos e seu impacto efetivo em reais ficam **[nao verificado]**. [PROXIMO.md:5] [brief_apply/r.md:3] [comparacao.txt:9–10] [comparacao.txt:30–42] [comparacao.txt:47–50] [causa922/aviso_dp.md:3] [app/folha/export.py:437–466] [logs/sombra/diff_ramo2_frota.py:9–18]
-- **Nenhum ID só de um lado** nas três competências. São 656 IDs em cada lado na 10, 612 na 11 e 560 na 12. [comparacao.txt:1] [comparacao.txt:11] [comparacao.txt:44]
-
-_9728 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9730 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
