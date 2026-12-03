@@ -1,19 +1,19 @@
 
 
-ESPERANDO: folga_c2 ESCALA-NAO-DESCREVE (construtor Codex sobre 77e5a82fa: fixture TipoEscala com campos inexistentes derrubou o setUpClass do GREEN) | pid=518311 | arquivo=logs/ESCALA-NAO-DESCREVE/folga_c2/r.rc
+ESPERANDO: red_c2 ESCALA-NAO-DESCREVE (RED-CERTO sobre c83ef9a5f: RED_base, GREEN, 10 mutantes) | pid=554445 | arquivo=logs/ESCALA-NAO-DESCREVE/red_c2/r.rc
 
 
 
 RESPONDIDA por FIODUP-B3-0312-1340: PERGUNTA DE DESENHO FIO-DUP -- (13:33) opus final da c6 REPROVADO, CLASSE-REPROVACAO: DESENHO lei=LEI-AKITA 9 (logs/FIO-DUP/final_c6/r.md, arvore=9173fd9d9): (1) a guarda O168 saiu do filtro disputa_supervisao (chamados/models.py:740) e vale em todo reconciliar() de qualquer categoria, ~20 chamadores sem censo nem N, e o aval O168-GUARDA-NO-GATE-DO-PAI diz "segurar so o PAI"; (2) BUG 31 (destino vivo vence o pai) e O168 respondem diferente ao mesmo pai (test_laco_hx_x_bug31.py:135-148 invertido); ERRO-BOBO (3) pais_segurados_pela_conversa e JUIZES.md:113 com rotulo falso, cura depois do (1)
 ESPERANDO: pouso da RAMO2-HERANCA-VAO para RAMO2-B-EM-TURNO-QUE-CRUZA (final_c3 REPROVADO ACHADO: falta DIFF de frota + DiaPago na sombra e LEI-AKITA no commit; recompoe depois da HERANCA) | pid=3277861 | arquivo=logs/RAMO2-HERANCA-VAO/inteira24/r.rc
-ESPERANDO: inteira_c8 FIM-DE-SEMANA-JA-OS-6-DO-RETRATO (pre-opus, pista3 job 1203172049_faec7515, sha faec7515f) | pid=521358 | arquivo=logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/inteira_c8/r.rc
+ESPERANDO: Codex leitura c8_tri FIM-DE-SEMANA-JA-OS-6-DO-RETRATO (inteira_c8 failures=2: smoke clique ausencia_efeito e CMP_12) | pid=560669 | arquivo=logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/c8_tri/r.rc
 ESPERANDO: inteira_pouso3_p2 INSTRUMENTO-SO-COM-EFEITO (comboio: candidato 692ae5559 = c22c45b26 sobre o candidato da ACORDA b8bf28bb4, pista 2 job 1203172924_692ae555) | pid=541999 | arquivo=logs/INSTRUMENTO-SO-COM-EFEITO/inteira_pouso3_p2/r.rc
 PAREI: ! E4C-F5-82-FALTA | espera Ronald: PERGUNTA DE DESENHO E4C -- (17:30) opus final da c22 8d0a5edeb REPROVADO, CLASSE-REPROVACAO: DESENHO lei=juiz unico: a disponibilidade da correcao decide pelas perguntas do cartao inteiro (qualquer disputa, chamados/models.py:2468-2496) e a reabertura age so na disputa eleita (_corrig(self) :2548/:2572); no cartao misto desfaz a validada da outra disputa. A guarda e o botao devem perguntar so a disputa que reabre, ou a D1 deve eleger pela pergunta que o colab ve? + c17149aa5 sem linha LEI-AKITA: valida. logs/E4C-F5-82-FALTA/opus_final22/r.md
 ESPERANDO: inteira_c9 FIO-DUP pre-opus (c9 5b5a2c249, RED-CERTO red_c9 conferido) | pid=537645 | arquivo=logs/FIO-DUP/inteira_c9/r.rc
 ESPERANDO: inteira_c8 SITUACAO-LEITOR-CRU pre-opus (c8 388403765, RED-CERTO red_c8 conferido) | pid=537641 | arquivo=logs/SITUACAO-LEITOR-CRU/inteira_c8/r.rc
 PAREI: ! ROTA-PISTA-PRIMEIRO | espera Ronald: PERGUNTA DE DESENHO ROTA -- (17:2x) opus final do c4 711894cda REPROVADO, CLASSE-REPROVACAO: DESENHO lei=ROTA-PISTA-PRIMEIRO-0312-1445 x PISTA3-POUSO-NO-CODEX-2911-2112: com o certificador rc 1 (recusa que nao e transporte) ou o remoto vermelho, o pouso repete UMA vez na VM (lei escrita na skill) ou sai rc 71 / rc 1 da pista (codigo do c4)? Achados de mao dupla junto (pista3 sem id -> VM sem tentar pista 2; 2 selos de host, skill e pista_certifica.sh nao migrados) em logs/ROTA-PISTA-PRIMEIRO/opus_final_c4/r.md; a PISTA2-ATE-A-ROTA-0312-1650 segue valendo
 ESPERANDO: RED-CERTO red_c1c TELA-VOLTA-AO-CONTEXTO (3de8ea9f8; RED_base fs de 7fdaec9a3, GREEN, 20 mutantes do c1c) | pid=442723 | arquivo=logs/TELA-VOLTA-AO-CONTEXTO/red_c1c/r.rc
-ESPERANDO: Codex leitura tri_c9 ABONO-X-SAIDA-ANTECIPADA (tri_c8 ESPERADO: 28 candidatos ramo carimbar, antes==obra; conciliar o DIFF de frota -8.167 min com o 0 por candidato) | pid=546130 | arquivo=logs/ABONO-X-SAIDA-ANTECIPADA/tri_c9/r.rc
+ESPERANDO: Codex leitura dia_c5 ABONO-X-SAIDA-ANTECIPADA (monta a sonda por dia antes x obra nos 34 pares; a sessao extrai e lanca na sombra) | pid=561826 | arquivo=logs/ABONO-X-SAIDA-ANTECIPADA/dia_c5/r.rc
 ESPERANDO: inteira_pouso1_p2 CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA (arvore do merge 1d8eaa9f2 = candidato b8bf28bb4 sobre 861b6c441, pista 2 job 1203171407_b8bf28bb; main andou em bin/suite.sh pelo pouso da PISTA3 depois da base certificada) | pid=502143 | arquivo=logs/CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA/inteira_pouso1_p2/r.rc
 ESPERANDO: inteira_c9 RESOLVER-PASSA-NA-FRENTE pre-opus (c9 ffdecbf34: ASSERTS_MAIN 137) | pid=537651 | arquivo=logs/RESOLVER-PASSA-NA-FRENTE/inteira_c9/r.rc
 ESPERANDO: red_c14 PISTA3-CHROMIUM-SAI (RED-CERTO sobre 2ce2266b1: RED_base, MUT_eof, GREEN x5) | pid=534427 | arquivo=logs/PISTA3-CHROMIUM-SAI/red_c14/r.rc
@@ -164,6 +164,9 @@ DESPACHO DESTRAVA-0303-0645: RAIOX cura do laudo (raiox_export le furos_por_dia,
 - 17:3x colhido INSTRUMENTO-SO-COM-EFEITO inteira_pouso2_p2/r.rc (17:25) rc=0 cert=0: certificou c22c45b26, mas a main andou fora de docs; comboio inteira_pouso3_p2 sobre o candidato da ACORDA
 - 17:3x colhido FIO-DUP red_c9/r.rc (17:26) rc=0: RED-CERTO conferido (mutantes mortos pelo deve_cair); inteira_c9 lancada
 - 17:3x colhido ABONO-X-SAIDA-ANTECIPADA tri_c8/r.rc (17:30) rc=0: ESPERADO (ramo carimbar, 0 de 28 com antes != obra); tri_c9 lancada para conciliar o DIFF de frota
+- 17:39 colhido ESCALA-NAO-DESCREVE folga_c2/r.rc (17:27) rc=0: c2 commitada na wt como c83ef9a5f (fixture + calcular_devido na Pauta DP); red_c2 lancado
+- 17:39 colhido ABONO-X-SAIDA-ANTECIPADA tri_c9/r.rc (17:34) rc=0: NAO CONCILIA (falta abono por dia antes x obra nos 34 pares); dia_c5 a montar
+- 17:42 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO inteira_c8/r.rc (17:39) rc=1: FAILED (failures=2, Ran 18789); triagem Codex c8_tri lancada
 - 16:40 colhido FIO-DUP inteira_c8/r.rc (16:36 mtime) rc=0: pista3 job 1203160718_eb11c469 Ran 18723 OK (skipped=42, expected failures=46) -> opus final c8 no subagente verificador
 - 16:40 colhido E4C-F5-82-FALTA tri21/r.rc (16:36 mtime) rc=0: 5 classes, 3 da obra (9 linhas de CORPO em e4b_c12_ast.py e api_bater_ponto 719->721 na CatracaTurnoDoPar, deslocadas pela c20/c21), 2 de ambiente (smokes Chromium) -> construtor c22
 - 16:40 colhido INTERVALO-PRE-ASSINALADO-CONTRATO dono_frota/r.rc (16:38 mtime) rc=0: A=0 B=0 C=2 (HE50 col1023 comp 11 +2,33 h; residuo 28 pares, col504 -20/-16/-5 h), exportada nao; apply segue parado -> roteiro sonda_dia no Codex
