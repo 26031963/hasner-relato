@@ -11359,6 +11359,10 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**03/12 01:51:49 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:13da17d81a (184 car., na trilha privada)
+
+**03/12 01:51:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:381d842233 (454 car., na trilha privada)
+
 **03/12 01:30:02 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:d9a239d2f2 (46 car., na trilha privada)
 
 **03/12 01:17:09 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:21e7802e62 (702 car., na trilha privada)
@@ -17691,3 +17695,6 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 01:39 colhido DASHBOARD-V2-ROTULO-A-MAO red1/r.rc (01:38) -- rc=1: os 2 testes novos (:79 e :116) FALHAM sem a cura; RED-CERTO parte 1 verde
 - 01:39 colhido DASHBOARD-V2-ROTULO-A-MAO mut1/r.rc (01:38) -- rc=1: os mesmos 2 testes MORREM com o mutante (template de volta ao rotulo a mao); RED-CERTO parte 2 verde; proximo: inteira pre-opus na wt-013001
 - 01:41 DASHBOARD-V2-ROTULO-A-MAO: mao_unica.py = mao dupla (3 caminhos); inteira pre-opus lancada na wt-013001 (2b16a0786) -> inteira1/r.rc
+- 01:50 C7-TELA-ADMIN-ENCERRA: plano de pouso escrito em pouso/plano.md; obra estacionada no PAREI ! B3-C7 (espera libera B3 do Ronald)
+- 01:53 colhido DASHBOARD-V2-ROTULO-A-MAO inteira1/r.rc (01:51) -- rc=1: Ran 18648, FAILED failures=2 (chamados test_e3_mutantes_alvo e test_e3_volta7_sem_banco.test_alvos: alvo textual de mutante E3 provavelmente no trecho que a cura trocou). DESPACHO DASHBOARD-V2-ROTULO-A-MAO triagem1: leitura -> Codex (logs/DASHBOARD-V2-ROTULO-A-MAO/triagem1)
+- 01:53 medida PARALELO-24H h1: Claude 7% ritmo 3h 0,67 %/h (<1,2: freio segue fora), Codex 8% 0,33 %/h; em voo: DASHBOARD triagem1 (Codex), OS6 ensaio_0303 (sombra), RAMO2 diff_frota2 (fila da sombra); C7 estacionada no B3; pousos de produto: 0
