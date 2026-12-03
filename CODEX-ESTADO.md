@@ -1,7 +1,24 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 17:34** · publicado em **03/12/2026 17:33** (UTC-3)
+> Ultima resposta processada: **03/12/2026 17:47** · publicado em **03/12/2026 17:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 17:47 · sessao a6ed8715248e · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · leitura · origem=Code
+
+RESUMO A=0 B=1 C=1; próximo passo único: recompor `c0b36e571` e `faec7515f` sobre a `main`, corrigindo na reaplicação de `c0b36e571` a montagem do retorno para emitir `chamados_acusadores` só com `com_lastro=True`. `app/folha/export.py:1352` `app/folha/export.py:1410`
+
+| Teste | Classe | Prova | [nao verificado]
+|---|---|---|
+| `test_salvar_atestado_como_falta_atualiza_efeito_chips_e_painel` | **C — Chromium/CDP** | O anexo registra `Invalid InterceptionId.` enquanto a sonda aguardava o GET após o clique. O helper repassa a rejeição da interceptação em `motivo`, e o teste falha nesse campo antes das asserções sobre efeito e chips. `app/core/tests/smoke_feriado_chromium.js:51` `app/core/tests/smoke_feriado_chromium.js:58` `app/core/tests/test_smoke_clique_ausencia_efeito.py:168` `app/core/tests/test_smoke_clique_ausencia_efeito.py:177`. A requisição exata que perdeu o ID e a intermitência são [nao verificado]. |
+| `CMP_12_desligado_no_dia_20_vai_para_rescisao_com_informativo` | **B — preexistente em `c0b36e571`** | O teste exige igualdade com um dicionário de cinco chaves. A base já acrescenta `chamados_acusadores: ()` mesmo com `com_lastro=False`, que é o padrão usado pelo informativo. A `main` consultada conserva os cinco campos. `app/folha/tests/test_inventario_competencia.py:453` `c0b36e571:app/folha/export.py:1352` `c0b36e571:app/folha/export.py:1377` `c0b36e571:app/folha/export.py:1410` `743de014f:app/folha/export.py:1397`. A linha exata da asserção na execução é [nao verificado] porque o anexo termina antes dela. |
+
+**Regra da correção:** `LEI-DESLIGADO-NAO-TRAVA` manda levar a pendência do desligado ao informativo do DP. O contrato do informativo enumera cinco campos, então o ajuste é no retorno de produção. `app/docs/CORTES.md:522` `app/folha/export.py:1343` `app/folha/tests/test_inventario_competencia.py:452`
+
+**Recompor antes da próxima inteira: sim.** Na `main` consultada (`743de014f`), o `git log c0b36e571..main -- <10 arquivos do diff>` veio vazio. A simulação de merge em leitura, com ancestral comum `7fdaec9a3`, apontou zero conflitos textuais. A série reaplicada inclui o hunk da base que introduziu a chave extra, por isso a correção precisa entrar na recomposição. `.git/refs/heads/main:1` `c0b36e571:app/folha/export.py:1410`
+
+## 03/12 17:45 · sessao 334c51c081a5 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
+
+[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
 
 ## 03/12 17:34 · sessao 8711ba86ca3d · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
 
@@ -296,49 +313,4 @@ RESUMO: outra categoria alcancavel=sim | fecho muda vs base=sim | correcao=app/p
 
 3. Remover o callback local e seus dois argumentos mantém `ato=x.reconciliar` e `ato=y.reconciliar`. `reconciliar` recarrega e trava, julga a premissa e chama `_gate_conversa_do_pai`, que já aplica o filtro de categoria e lê o juiz em um único lugar. Se for requisito manter o callback, a alternativa localizada é delegar seu teste de conversa a `chamado._gate_conversa_do_pai(registrar=True)` após a checagem de status, com a desvantagem de antecipar a guarda e repeti-la para o pai liberado. `app/ponto/services/cartorio.py:1690-1702,1721,1737`, `app/chamados/models.py:681-686,703-724,734-750,766-786`.
 
-## 03/12 16:45 · sessao e4d2fc855e57 · E4C-F5-82-FALTA · construtor · origem=Code
-
-RESUMO: c22 corrigiu dez números em dois registros. Os três módulos passaram, com 51 testes e `rc 0`. O censo encontrou 55 sítios na porta e zero escritores novos. `app/chamados/tests/e4b_c12_ast.py:18`, `app/chamados/tests/e4b_c12_verificar.py:138`, `app/core/tests/test_medida_turno_do_par.py:262`.
-
-Antes de gravar, comparei por AST os métodos e as chamadas com `dc4b9867d3`. Cada sítio manteve o mesmo método, chamada e argumentos. No censo da catraca sobre `c17149aa5`, a única divergência de linha foi a ocorrência B1 de `api_bater_ponto`. `app/chamados/tests/e4b_c12_ast.py:221`, `app/core/tests/test_medida_turno_do_par.py:565`.
-
-| Item | Sítio | Linha antes → depois | Prova | rc |
-|---|---|---:|---|---:|
-| 1+2 | `ChamadoColaborador.transicionar` | 211 → 212 | `self._aplicar(novo_status, user=user)` em `app/chamados/models.py:212` | 0 |
-| 1+2 | `ChamadoColaborador._gravar_estado` | 312 → 313 | `self.save(update_fields=campos)` em `app/chamados/models.py:313` | 0 |
-| 1+2 | `ChamadoColaborador._aplicar` | 476 → 477 | `self._gravar_estado` com via `TRANSICAO_HUMANA` em `app/chamados/models.py:477` | 0 |
-| 1+2 | `ChamadoColaborador.reconciliar` | 682 → 683 | `self._gravar_estado` com via `RECONCILIAR` em `app/chamados/models.py:683` | 0 |
-| 1+2 | `ChamadoColaborador.cancelar` | 862 → 863 | `self._gravar_estado` com via `CANCELAR` em `app/chamados/models.py:863` | 0 |
-| 1+2 | `ChamadoColaborador.analisar` | 880 → 881 | `self._gravar_estado(_d.novo_estado)` em `app/chamados/models.py:881` | 0 |
-| 1+2 | `ChamadoColaborador.reabrir` | 1516 → 1517 | `self._gravar_estado(_d.novo_estado)` em `app/chamados/models.py:1517` | 0 |
-| 1+2 | `ChamadoColaborador.encerrar` | 1792 → 1793 | `self._gravar_estado` com via `ENCERRAR` em `app/chamados/models.py:1793` | 0 |
-| 1+2 | `ChamadoColaborador.encerrar_por_competencia_trancada` | 1812 → 1813 | `self._gravar_estado` com `VIA_COMPETENCIA_TRANCADA` em `app/chamados/models.py:1813` | 0 |
-| 3 | `api_bater_ponto`, B1 | 719 → 721 | `_tzc9.localdate(batida.timestamp)` em `app/api/views.py:721` | 0 |
-
-- `test_e4b_c12_selo` passou com 11 testes. `app/chamados/tests/test_e4b_c12_selo.py:22`.
-- `test_e4b_c12_base_sitio_mudou` passou com 5 testes. `app/chamados/tests/test_e4b_c12_base_sitio_mudou.py:19`.
-- `test_medida_turno_do_par` passou com 35 testes. Como `django.test` estava indisponível, usei em memória a substituição por `unittest.TestCase` que o repositório usa nos testes estruturais. A execução com Django fica [nao verificado]. `app/core/tests/test_medida_turno_do_par.py:503`, `app/ponto/tests/feriado_um_juiz_mutantes.py:633`.
-
-**RED e mutante.** Antes da edição, os três testes-alvo saíram com `rc 1`. Depois da correção, o mutante restaurou em memória os nove números antigos de `CORPO` e o `[719]` de `LINHAS_REGISTRADAS`. Voltaram as mesmas 11 falhas de asserção, com `rc 1`: nove subtestes de escritor, uma falha em `outros` e uma na igualdade de linhas da catraca. `app/chamados/tests/test_e4b_c12_selo.py:32`, `app/chamados/tests/test_e4b_c12_base_sitio_mudou.py:57`, `app/core/tests/test_medida_turno_do_par.py:565`.
-
-O diff está na WT. A proibição expressa de `git commit` no brief deixa o commit pendente. [nao verificado]
-
-```text
-OBRA: E4C-F5-82-FALTA
-
-c22: atualiza as linhas registradas pelos selos C12 e B1
-
-LEI-AKITA (origem=registro de linha dos selos, testemunha=censo AST dos selos, RED=tri21 classes 1-3, quem-mais-le=app/chamados/tests/e4b_c12_ast.py:223 + app/chamados/tests/test_e4b_c12_selo.py:6 + app/core/tests/test_medida_turno_do_par.py:565 + app/ponto/tests/feriado_um_juiz_mutantes.py:641, juizes novos=0, padrao=n/a (instrumento))
-```
-
-## 03/12 16:44 · sessao eea6f96fbd62 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
-
-RESUMO: causa=d | onde=lanca_sombra.sh:82 | proximo=conferir a chamada e a contagem em abono_dia1_obra.py [nao verificado]
-
-**1. Origem do zero.** A guarda recebeu zero pares distintos em `cartorio[].relavrados` nos nove lotes. Ela só lê esse campo do JSON e conta os pares. Quem produz o JSON da fase `obra` é `logs/sombra/abono_dia1_obra.py`, cujo conteúdo não está nos anexos nem nas cópias consultadas. Por isso, `d` indica **causa do zero indeterminada**. O dado disponível não distingue erro de contagem **(b)** de ausência de escrita durante o ensaio **(c)**. `dia_c3/sonda.err:1` · `compara_dia.py:37–60` · `lanca_sombra.sh:53–57,71,82` · [nao verificado]
-
-O lançador exige `a558b474…` e monta o `app` dessa árvore em `/app`. A cópia desse SHA tem o mesmo código de relavra que a de `d50207bf…`, incluindo `--abono-parcial MES ANO`. A diferença de SHA, por si só, não sustenta **(a)**. O módulo efetivamente importado na corrida fica [nao verificado]. `lanca_sombra.sh:12–18,70–74` · `app/ponto/management/commands/processar_cartorio.py:27–59,91–103` nas duas cópias.
-
-**2. Correção mínima proposta no roteiro da sonda.** No produtor de `relavrados`, conferir que a rodada de escrita usa `--apply` e coletar os pares `(id, dia)` com escrita confirmada em `CelulaDia`, por exemplo comparando `julgada_em` antes e depois do ato, antes de eventual rollback. As linhas por dia com `minutos_abonados=` saem apenas no DRY. No apply, o Cartório grava a ata e o carimbo quando há mudança, e a repetição idempotente pode gravar zero. Manter `CONTAGENS_DIFF22` e o esperado `(5,5)`. O ajuste exato no produtor e o resultado de uma nova rodada ficam [nao verificado]. `app/ponto/management/commands/processar_cartorio.py:27–33,91–103` · `app/ponto/services/cartorio.py:1215–1223,1919–1946` · `app/ponto/portas/celula.py:1218–1239` · `compara_dia.py:11–17,52–60`
-
-_10002 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10004 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
