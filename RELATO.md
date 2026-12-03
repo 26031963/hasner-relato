@@ -11386,6 +11386,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**03/12 06:02:52 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4afddfedf8 (103 car., na trilha privada)
+
 **03/12 04:49:25 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:81e7799988 (2391 car., na trilha privada)
 
 **03/12 04:46:48 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:ec65bf4ac0 (53 car., na trilha privada)
@@ -17916,3 +17918,7 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 05:54 colhido RAMO2-HERANCA-VAO rubrica15/r.rc (05:52) rc=0 -- main:0 obra:0 compara:0 (arvore da obra merge_44d25af20); SUMARIO completo, 1334 dias, 0 em borda, 2 movidos fora de borda (col82 20/11 HE100 0->7,11; col215 20/11 saida antecipada 0->1,05) + mensais de inconsistencias e reflexo_dsr (col922 0->5,45); DESPACHO RAMO2-HERANCA-VAO: leitura dos 2 movidos fora de borda contra a regra -> Codex quando abrir vaga
 - 05:59 colhido ABONO-X-SAIDA-ANTECIPADA volta16/r.rc (05:57) rc=0 -- Codex curou os 4 achados do ver15 (grade abona 120 so na ponta coberta; B5-s guarda parcial sem abono; signal e invalidante rejulgam pela jornada com versao anterior; supra le cobertura carimbada) + catraca; 15 arquivos +268/-121, 0 except; volta16 499876f6e na wt; DESPACHO ABONO-X-SAIDA-ANTECIPADA: inteira16 -> pista (pre-opus; cobre os 5 failures da inteira15: cobparc5, catraca, smoke feriado), depois RED-CERTO red16 e opus final
 - 06:01 DESPACHO RAMO2-HERANCA-VAO: dia16 -> Codex leitura (hunk que move col82 HE100 e col215 saida antecipada em 20/11, caso pela regra, script de sonda pareada 19-21/11 para a sombra); logs/RAMO2-HERANCA-VAO/dia16
+- 06:04 colhido DESLIGADOS-RETIDOS-UNIVERSO inteira2/r.rc (06:02) rc=1 -- Ran 18678, 1 failure so: test_ruff_zero (B023 em chamados/tests/test_desligados_retidos_por_furo_espelho.py:112 e :114, lambda no laco do subTest); DESPACHO DESLIGADOS-RETIDOS-UNIVERSO: c3 -> Codex construtor (default arg no lambda, so o teste); depois inteira3 e opus final
+- 06:05 colhido E4C-F5-82-FALTA red14/r.rc (06:02) rc=0 -- RED-CERTO da c14 ba3dec0ba: RED_base 7 FAIL, GREEN_v14 OK, MUT_permissao 1 FAIL, MUT_apk 1 FAIL, MUT_n3 2 FAIL (os 3 mutantes morrem); DESPACHO E4C-F5-82-FALTA: inteira14 -> pista (pre-opus), depois opus final (a PERGUNTA DE DESENHO do B3 segue no topo)
+- 06:07 colhido DESLIGADOS-RETIDOS-UNIVERSO c3/r.rc (06:03) rc=0 -- 2 lambdas com default arg (_j, _s), 0 except; c3 commitada na wt; DESPACHO DESLIGADOS-RETIDOS-UNIVERSO: inteira3 -> pista (pre-opus)
+- 06:09 colhido RAMO2-HERANCA-VAO dia16/r.rc (06:05) rc=0 -- causa dos 2 dias [nao verificado] pelo codigo; nota: 20/11 e feriado nacional (Consciencia Negra) e a borda da rubrica15 so olhava vespera/seguinte; script extraido para logs/sombra/dia_ramo2_82_215.py (le, rollback forcado, ERRO contado); DESPACHO RAMO2-HERANCA-VAO: sonda17 -> sombra (main + obra merge_44d25af20)

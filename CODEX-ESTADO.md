@@ -1,7 +1,260 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 05:57** · publicado em **03/12/2026 05:58** (UTC-3)
+> Ultima resposta processada: **03/12/2026 06:05** · publicado em **03/12/2026 06:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 06:05 · sessao 4c36cc31bb20 · RAMO2-HERANCA-VAO · leitura · origem=Code
+
+RESUMO — Em 20/11, o col82 ganhou **7,109 h** nas três rubricas de HE e o col215 ganhou **1,0548 h** de saída antecipada. O código sustenta hipóteses de mudança de jornada e de pareamento. A causa de cada delta está [nao verificado]. `comparacao.txt:1–5` · `app/ponto/motor_calculo_v2.py:2546` · `app/ponto/motor_calculo_v2.py:2588` (obra)
+
+### 1. Hunks e hipóteses
+
+A rubrica15 chama de borda o dia que tem feriado **na véspera ou no dia seguinte**. O `borda_feriado=nao` dos dois registros deixa em aberto se o próprio dia 20 acionou a dobra ou a exceção à herança. O diff anexado e a comparação de frota também têm bases diferentes. A contribuição dessa diferença está [nao verificado]. `diff_ramo2_rubrica.py:110–119` · `comparacao.txt:2,5` · `r.md:3` · `app/docs/RELATO.md:17687`
+
+- **Col82.** Se as mesmas batidas formarem um turno fechado em 19 e outro em 20, com vão de 0 a 6 h, o hunk mantém a jornada do dia 20 quando o juiz confirma os dois pares e a condição de feriado em dobra se cumpre. Se o período ficar no grupo normal, Partido/Comercial passam a calcular a dobra pelo dia publicado. Se ficar em **folga trabalhada**, a nova partição pode promovê-lo a HE de feriado pelo dia publicado e pelo vínculo da fatia. Os dois caminhos são **pretendidos** e compatíveis com as três altas iguais. Se primeiro mudar a lista de batidas entregue à fatia ou o par formado, a hipótese passa a ser **colateral**. Batidas, célula, vão e caminho efetivo [nao verificado]. `app/ponto/motor_calculo_v2.py:2549,2588,3151,3519` (obra) · `app/ponto/calculador/regras.py:395,414` (obra) · `app/ponto/services/fechamento.py:342,1116` (obra) · `app/ponto/services/dia_pago.py:261`
+- **Col215.** A hipótese **colateral** é o hunk de `apurar_por_fatia` mudar as marcações de 19–21 entregues ao motor. Uma saída antes órfã pode passar a fechar uma entrada, liberando a comparação com o marco da célula de 20. Com os mesmos pares, há uma hipótese **pretendida** para a antecipada: um vão de até 6 h muda a jornada de um par ou o separa do aberto que zerava a pontualidade do grupo. No Partido, também pode mudar qual saída ocupa o marco. O motor registra as anomalias **antes** de decidir a herança, então essa segunda hipótese, sozinha, não explica a queda mensal de inconsistências. A coincidência entre o aberto removido e a antecipada de 20 está [nao verificado]. `app/ponto/services/fechamento.py:342` (obra) · `app/ponto/motor_calculo_v2.py:2588,3151` (obra) · `app/ponto/motor_calculo_v2.py:1250,2554,3228,3276` · `app/ponto/services/fechamento.py:1126,1221` · `comparacao.txt:4–5`
+
+### 2. Sonda só leitura
+
+Passe o bloco pela entrada padrão de `python -B manage.py tenant_command shell --schema=juliani`, na mesma foto da sombra para os dois lados. O pareamento de diagnóstico recebe a semana inteira de **16–22/11**, com o contexto das pontas, em cada geometria de vínculo. `dia_turno` é a resposta desse pareamento. `dia_motor` e `dia_lavra` mostram a atribuição da apuração mensal antes e depois da partição de folga trabalhada. Se 21 cair na competência seguinte, a sonda apura essa competência também. As batidas retornadas por `batidas_apuraveis` têm `retratada_em=None` pelo filtro da própria função. A sintaxe foi conferida em memória. Execução na sombra [nao verificado]. `bin/sombra.sh:378` · `app/ponto/turnos.py:1192,1847,2941` · `app/ponto/janelas.py:54,60` · `app/ponto/services/fechamento.py:611,1231` · `app/ponto/services/dia_pago.py:389`
+
+```python
+import json
+import sys
+from copy import copy
+from datetime import date, datetime, time, timedelta
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from colaboradores.models import Colaborador
+from escala.alimentacao import celulas_do_periodo, escalas_do_periodo, vinculo_do_dia
+from escala.utils import marcos_dna_periodo, minutos_previstos_do_dia
+from ponto import turnos
+from ponto.janelas import janela_atual
+from ponto.models import DiaPago
+from ponto.motor_calculo_v2 import MotorBase
+from ponto.services import dia_pago, fechamento
+
+ANO, MES = 2026, 11
+DIAS = tuple(date(ANO, MES, d) for d in (19, 20, 21))
+SEMANA = (date(ANO, MES, 16), date(ANO, MES, 22))
+UM = timedelta(days=1)
+CAMPOS = (
+    ("ft_certa", "_ft_certa"), ("ft_feriado", "_ft_feriado"),
+    ("ft_sem_escala", "_ft_sem_escala"), ("orfaos_por_dia", "_orfaos_por_dia"),
+    ("faltas_por_dia", "_faltas_por_dia"), ("atraso_por_dia", "_atrasos_dia"),
+    ("credito_por_dia", "_creditos_dia"), ("abono_por_dia", "_abono_dia"),
+    ("previsto_por_dia", "_prev_dia_m"), ("realizado_por_dia", "_real_dia_m"),
+    ("furos_do_motor", "_furos_afirmaveis"),
+)
+
+
+def emitir(tipo, cid, **dados):
+    print("JSONDUMP " + json.dumps(dict(tipo=tipo, colab=cid, **dados),
+                                   default=str, allow_nan=False), flush=True)
+
+
+def local(ts):
+    return timezone.localtime(ts).isoformat() if ts is not None else None
+
+
+def turno(t):
+    return dict(dia_turno=t.data_turno, aberto=t.aberto, batidas=[b.pk for b in t.batidas],
+                entrada=local(t.entrada.timestamp) if t.entrada else None,
+                saida=local(t.saida.timestamp) if t.saida else None)
+
+
+def semanal(colab):
+    cid = colab.pk
+    ini, fim = turnos.janela_com_pad(*SEMANA)
+    lo = timezone.make_aware(datetime.combine(ini, time.min))
+    hi = timezone.make_aware(datetime.combine(fim + UM, time.min))
+    bs = list(turnos.batidas_apuraveis(colab, lo, hi).filter(timestamp__lt=hi))
+    for b in bs:
+        if timezone.localtime(b.timestamp).date() in DIAS:
+            emitir("batida", cid, pk=b.pk, timestamp=local(b.timestamp), tipo_gravado=b.tipo,
+                   intervalo=b.is_intervalo, retratada_em=local(b.retratada_em))
+
+    celulas = celulas_do_periodo([cid], ini, fim)
+    escalas = escalas_do_periodo(cid, ini, fim,
+                                mais=[c.escala_geradora_id for c in celulas.values()])
+    donos = {}
+    for d in (SEMANA[0] + i * UM for i in range(7)):
+        ec = vinculo_do_dia(cid, d, escalas, celulas=celulas)
+        donos[getattr(ec, "pk", None)] = ec
+        if d in DIAS:
+            c = celulas.get((cid, d))
+            if c is None:
+                emitir("celula", cid, dia=d, tipo_dia="sem_celula")
+            else:
+                tipo = {True: "trabalho", False: "folga", None: "indefinido"}[c.trabalha]
+                emitir("celula", cid, dia=d, tipo_dia=(c.ata or {}).get("tipo_dia") or tipo,
+                       trabalha=c.trabalha, marcos=(c.dna or {}).get("marcos"), origem=c.origem,
+                       regenerada_em=local(c.regenerada_em), geradora=c.escala_geradora_id,
+                       vinculo=getattr(ec, "pk", None),
+                       previsto_min=minutos_previstos_do_dia(colab, d, celulas=celulas))
+
+    dna = marcos_dna_periodo(cid, ini, fim, celulas=celulas)
+    papel = turnos.papel_por_minuto_da_ata(
+        colab, ini, fim, celulas={d: c for (_, d), c in celulas.items()}, batidas=bs)
+    for vinculo, ec in donos.items():
+        mi, mb = turnos.marcos_do_template(ec.tipo_escala if ec else None)
+        entrada = [copy(b) for b in bs]
+        turnos._marca_ecos_flush(entrada)
+        pares = turnos.parear_turnos(
+            entrada, marcos_intervalo=mi, marcos_borda=mb,
+            marcos_por_dia=dna if len(mi or ()) <= 2 else None,
+            papel_por_minuto=papel)
+        emitir("pareamento_semanal", cid, semana=SEMANA, pad=(ini, fim),
+               vinculo=vinculo, turnos=[turno(t) for t in pares])
+
+
+def mensal(colab, mes):
+    cid = colab.pk
+    recalcular = fechamento.recalcular_fechamento_mes
+    forma = fechamento._forma_da_leitura
+    apurar = fechamento.apurar_por_fatia
+    calcular = MotorBase.calcular_mes
+    captura = {}
+
+    def colher(objeto, retornar_objeto):
+        frame = sys._getframe(1)
+        if frame.f_code is recalcular.__code__ and frame.f_locals.get("fechamento") is objeto:
+            captura.update(frame.f_locals)
+            captura["objeto"] = objeto
+        return forma(objeto, retornar_objeto)
+
+    def antes_da_ft(*args, **kwargs):
+        ap = apurar(*args, **kwargs)
+        captura["antes_ft"] = dict(getattr(ap.resultado, "dia_da_jornada", {}) or {})
+        return ap
+
+    def ver_fatia(motor, batidas, ini, fim, tipo_escala=None, escala_colaborador=None,
+                  colaborador_id=None):
+        r = calcular(motor, batidas, ini, fim, tipo_escala, escala_colaborador, colaborador_id)
+        if ini <= DIAS[-1] + UM and fim >= DIAS[0] - UM:
+            emitir("fatia", cid, mes=mes, janela=(ini, fim), motor=type(motor).__name__,
+                   vinculo=getattr(escala_colaborador, "pk", None),
+                   batidas=[b.pk for b in batidas if timezone.localtime(b.timestamp).date() in DIAS],
+                   juizo=[turno(t) for t in motor._turnos_juiz_calc
+                          if t.data_turno in DIAS or any(
+                              timezone.localtime(b.timestamp).date() in DIAS for b in t.batidas)],
+                   viradas={d.isoformat(): [[turno(t) for t in juizo] for juizo in juizos]
+                            for d, juizos in getattr(motor, "_turnos_na_virada", {}).items()
+                            if d in DIAS},
+                   dobra={d.isoformat(): motor._feriado_dobra_no_dia(d) for d in DIAS},
+                   anomalias=repr(r.anomalias))
+        return r
+
+    with patch.object(fechamento, "_forma_da_leitura", colher), \
+         patch.object(fechamento, "apurar_por_fatia", antes_da_ft), \
+         patch.object(MotorBase, "calcular_mes", ver_fatia):
+        leitura = recalcular(mes, ANO, colaborador_ids=[cid], somente_leitura=True,
+                             lavrar_dias_pagos=False, retornar_objeto=True, propagar_falha=True)
+    if cid not in leitura or leitura[cid] is not captura.get("objeto"):
+        raise RuntimeError(f"sem apuracao corrente em {mes:02d}/{ANO}")
+
+    r, obj = captura["resultado"], leitura[cid]
+    mapa = r.dia_da_jornada
+    promovidos = {id(f.periodo) for f in captura["_ft_feriado"]}
+    for grupo, periodos in (("normal", r.periodos), ("FT", r.periodos_ft)):
+        for p in periodos:
+            d = dia_pago._dia_de(p, mapa)
+            antes = captura["antes_ft"].get(id(p))
+            if (d in DIAS or antes in DIAS
+                    or any(ts and timezone.localtime(ts).date() in DIAS for ts in (p.entrada, p.saida))):
+                emitir("periodo_motor", cid, mes=mes, dia_motor=antes, dia_lavra=d, grupo=grupo,
+                       ft_feriado=id(p) in promovidos, entrada=local(p.entrada), saida=local(p.saida),
+                       aberto=p.turno_aberto, trabalhado_min=p.minutos_trabalhados,
+                       suprimido_min=p.minutos_intrajornada_indenizada,
+                       he_feriado_min=p.minutos_extra_100_feriado,
+                       antecipada_min=p.minutos_saida_antecipada)
+
+    linhas = []
+    destino = SimpleNamespace(filter=lambda **_: SimpleNamespace(delete=lambda: None),
+                              bulk_create=linhas.extend)
+    with patch.object(DiaPago, "objects", destino):
+        total = dia_pago.lavrar(
+            colab, mes, ANO, versao="motor", periodos=r.periodos, dia_da_jornada=mapa,
+            reflexo_dsr=obj.horas_reflexo_dsr, banco=obj.saldo_banco_horas,
+            **{k: captura[v] for k, v in CAMPOS})
+    por_dia = {linha.data: linha for linha in linhas if linha.tipo == DiaPago.TIPO_DIA}
+    ajustes = sum(linha.tipo == DiaPago.TIPO_AJUSTE for linha in linhas)
+    if ajustes != 1 or len(por_dia) + 1 != total or total != len(linhas):
+        raise RuntimeError(f"lavra em memoria incompleta em {mes:02d}/{ANO}")
+
+    ini, fim = captura["_data_ini"], captura["_data_fim"]
+    emitir("mensal", cid, mes=mes, janela=(ini, fim), abertos=obj.turnos_abertos,
+           inconsistencias=obj.inconsistencias)
+    for d in DIAS:
+        linha = por_dia.get(d)
+        if ini <= d <= fim or linha is not None:
+            valores = {k: float(getattr(linha, k, 0.0)) for k in dia_pago.CAMPOS_DIA}
+            valores["horas_extras"] = dia_pago.rubricas_do_dia(linha)["minutos_extra"] / 60
+            valores["horas_reflexo_dsr"] = None
+            emitir("dia", cid, mes=mes, dia=d, na_janela=ini <= d <= fim,
+                   feriado=d in captura["feriados"], tem_linha=linha is not None, rubricas=valores)
+
+
+if connection.settings_dict["HOST"] != "sombra_db" or not connection.get_autocommit():
+    raise RuntimeError("use sombra_db com autocommit")
+
+erros = 0
+with transaction.atomic(durable=True):
+    with connection.cursor() as cursor:
+        cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+        cursor.execute("SELECT current_database(), current_schema()")
+        if cursor.fetchone() != ("sombra", "juliani"):
+            raise RuntimeError("alvo deve ser sombra/juliani")
+    for cid in (82, 215):
+        try:
+            with transaction.atomic():
+                colab = Colaborador.objects.get(pk=cid)
+                semanal(colab)
+                meses = {MES} | {janela_atual(d, colab.empresa)[1].month for d in DIAS}
+                for mes in sorted(meses):
+                    mensal(colab, mes)
+                if transaction.get_rollback():
+                    raise RuntimeError("transacao do colaborador marcada para rollback")
+        except Exception as exc:
+            print(f"ERRO {cid} {exc!r}", flush=True)
+            erros += 1
+    transaction.set_rollback(True)
+
+print(f"SUMARIO erros={erros}", flush=True)
+raise SystemExit(1 if erros else 0)
+```
+
+### 3. Valor esperado por condição
+
+- **Col82, HE em 20/11.** Se as batidas fecharem trabalho da jornada iniciada em 20, o feriado for elegível à dobra pelo ciclo e os minutos trabalhados menos o intervalo suprimido indenizado somarem **426,5483 min**, o dia vale **7,1091 h** em `horas_extras_100_feriado`, com a mesma parcela em `horas_extras_100` e `horas_extras`. Se as batidas forem só a cauda de 19, ou se o ciclo aplicar feriado simples do art. 59-A, essa parcela vale **0 h** em 20 nos três campos. Eventual HE comum segue o excedente elegível sobre o previsto da célula, pela regra aplicável do art. 59 e da L-097. A intra indenizável e o noturno são calculados à parte, conforme pausa efetiva, arts. 71 e 73 e a régua aplicável. `comparacao.txt:2` · `app/docs/LEIS.md:79,83,115,117–118` · `app/ponto/motor_calculo_v2.py:753,991,1063,1942,2005,3328` · `app/ponto/services/dia_pago.py:261,934`
+- **Col215, antecipada em 20/11.** Se as batidas fecharem o par da jornada de 20 e a saída válida ficar **63,29 min** antes do marco que a célula declara para aquele par, o dia vale **1,0548 h**, desde que tolerância, abono e teto preservem esses 63,29 min. O teto da L-093 limita **atraso + antecipada** ao previsto líquido menos o trabalhado. Se o par terminar no marco ou depois, o grupo continuar aberto, ou a célula declarar folga, a antecipada vale **0 h**. Se o par pertencer a 19 ou 21, ele contribui **0 h** à antecipada de 20. Os contadores mensais só caem de 3 para 2 por esse caso se ele eliminar exatamente um aberto e uma inconsistência, com o restante igual [nao verificado]. `comparacao.txt:4–5` · `app/docs/LEIS.md:111,116–117` · `app/ponto/motor_calculo_v2.py:373,1250,1264,1310,2151,3276` · `app/ponto/services/dia_pago.py:222` · `app/ponto/services/fechamento.py:1126,1221`
+
+## 03/12 06:03 · sessao 4f85754989a4 · DESLIGADOS-RETIDOS-UNIVERSO · construtor · origem=Code
+
+RESUMO — As duas lambdas agora capturam os buffers de cada iteração por argumentos default. O teste existente passou. [test_desligados_retidos_por_furo_espelho.py:24](/home/ronald/wt-codex-desligados-retidos-universo-044647/app/chamados/tests/test_desligados_retidos_por_furo_espelho.py:24) [nao verificado]
+
+Ruff [nao verificado]: executável indisponível. Os mutantes em memória reverteram, separadamente, `_j=json_gravado` e `_s=saida` às referências diretas. Cada reversão fez a lambda da primeira iteração usar o buffer da segunda. [Captura do JSON](/home/ronald/wt-codex-desligados-retidos-universo-044647/app/chamados/tests/test_desligados_retidos_por_furo_espelho.py:112) · [Captura da saída](/home/ronald/wt-codex-desligados-retidos-universo-044647/app/chamados/tests/test_desligados_retidos_por_furo_espelho.py:114)
+
+```diff
+--- a/app/chamados/tests/test_desligados_retidos_por_furo_espelho.py
++++ b/app/chamados/tests/test_desligados_retidos_por_furo_espelho.py
+@@ -109,9 +109,9 @@
+                 with self.subTest(motivo=motivo):
+                     linha['motivo'] = motivo
+                     saida, json_gravado = StringIO(), StringIO()
+-                    comando['open'] = lambda *a, **kw: nullcontext(json_gravado)
++                    comando['open'] = lambda *a, _j=json_gravado, **kw: nullcontext(_j)
+                     vigia = comando['Command']()
+-                    vigia.stdout = SimpleNamespace(write=lambda texto: saida.write(texto + '\n'))
++                    vigia.stdout = SimpleNamespace(write=lambda texto, _s=saida: _s.write(texto + '\n'))
+                     vigia.handle(empresa='', celulas=False, alarme=False, alarme_passivo=False)
+                     carimbo = json.loads(json_gravado.getvalue())
+                     self.assertIn(CHAVE, carimbo['censo'])
+```
 
 ## 03/12 05:57 · sessao 81418808c9d5 · ABONO-X-SAIDA-ANTECIPADA · construtor · origem=Code
 
@@ -433,65 +686,4 @@ Comando para o Code, conforme `bin/suite.sh:26`.
 bin/suite.sh --dir /home/ronald/wt-codex-abono-x-saida-antecipada-235957 --only "ponto escala folha chamados"
 ```
 
-## 03/12 04:23 · sessao 28a8bad1a156 · RAIOX-DIAS-DERIVA · construtor · origem=Code
-
-RESUMO: c2 registrou retidos_pdf em B2_menos_B1 | proximo: Code rodar core folha e opus verificar | onde: app/core/tests/test_medida_turno_do_par.py:429
-
-Registrei a única entrada nova em `CLASSIFICAR`, com o comentário `RAIOX-DIAS-DERIVA`. A alteração ficou na cópia de trabalho, sem commit. [test_medida_turno_do_par.py:429](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/core/tests/test_medida_turno_do_par.py:429) · [r.md:1](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/r.md:1) [nao verificado]
-
-| Chave | Antes → depois | Entradas | Saídas |
-|---|---:|---|---|
-| `A2_menos_A1` | 9 → 9 | Nenhuma | Nenhuma |
-| `B2_menos_B1` | 113 → 114 | `folha/views.py::retidos_pdf` | Nenhuma |
-
-O teste com `maxDiff=None` mostrou esse delta exato. A comparação do censo entre o pai do c1 e o c1 confirmou o resultado. [r.md:5](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/r.md:5) [nao verificado]
-
-O c1 passou a fornecer `agora.date()` como `hoje` a `dias_que_seguram` no PDF de retidos. O medidor reconhece `.date()` sem argumentos como B2, e `agora` carece das marcas lexicais exigidas por B1. O preview e a matriz chamam `timezone.localdate()` sem argumento, o que deixa vazio o operando que o medidor procura. [folha/views.py:885](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/folha/views.py:885) · [folha/views.py:358](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/folha/views.py:358) · [folha/views.py:617](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/folha/views.py:617) · [core/medida_turno_do_par.py:215](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/core/medida_turno_do_par.py:215) [nao verificado]
-
-- **RED e mutante:** antes do registro, a igualdade falhou com `publicacao mudou: registrar CLASSIFICAR no MESMO commit`. Remover em memória apenas a entrada `folha/views.py::retidos_pdf` de `CLASSIFICAR['B2_menos_B1']` reproduziu a mesma `AssertionError`, com `rc 1`. [r.md:18](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/r.md:18)
-- **GREEN local:** o teste isolado e os 35 testes do módulo passaram. Como `django.test` estava indisponível no host, usei o procedimento documentado com `unittest.TestCase` em memória. [r.md:20](/home/ronald/wt-codex-raiox-dias-deriva-033939/app/r.md:20) [nao verificado]
-
-Comando para o Code. Resultado do recorte [nao verificado]. [bin/suite.sh:26](/home/ronald/wt-codex-raiox-dias-deriva-033939/bin/suite.sh:26) [nao verificado]
-
-```sh
-bin/suite.sh --dir /home/ronald/wt-codex-raiox-dias-deriva-033939 --only "core folha"
-```
-
-## 03/12 04:23 · sessao f0bba7b7beac · CRON-NAO-CABE-SOMBRA-87-MIN · leitura · origem=Code
-
-RESUMO — Recomendo seguir **(c)(1), reduzir o custo na origem e recuperar a medição automática**. N1 e `lavrar_he_pendente` já constam como entregues. O portão por comando de (c)(2) mudaria a prova exigida no deploy, mas a linha atual continuaria rodando a sombra inteira. Nenhum dos dois tem fechamento demonstrado até 04/12. Com os `5188 s` da cópia, o render segue recusando e os 15 testes perdem a marca em 05/12. `app/docs/BACKLOG.md:868–869,894–897,2016`, `app/config/crons.py:266–276,350–352`, `app/core/tests/marca_cron15.py:27–30,52–65` [nao verificado: resultado da suíte inteira em 05/12].
-
-### 1. As duas curas e a duração medida
-
-- **(c)(1) N1-PERGUNTAS-DO-APP → `lavrar_he_pendente`.** N1 reutiliza a mesma instância do colaborador nos laços de perguntas, de modo que a consulta da tranca possa ser reaproveitada por competência. Entram `perguntas_do_app`, `_marco_ja_perguntado`, a alimentação do vigia e a ficha, que passa a ler `perguntas_do_app`. O BACKLOG registra `214.516 → 101.944` consultas no `censo_alcance`, com SHA igual. Na sequência, `apurar_por_fatia` entrega aos vínculos o mapa de `CelulaDia` já carregado. Dentro da janela, o vínculo lê o mapa. Fora dela, consulta o banco. O BACKLOG registra `611.739 → 386.047` consultas, oito retratos com SHA igual e zero diferenças de fechamento na frota medida. `app/chamados/services/pergunta_no_app.py:45–65,173–187`, `app/chamados/juizes.py:1275–1296,1742–1783`, `app/chamados/services/vigia_fio.py:596–613`, `app/colaboradores/services/ficha.py:164–166`, `app/ponto/services/fechamento.py:324–344`, `app/escala/alimentacao.py:24–51`, `app/escala/models.py:1059–1078,1098–1107,1128–1135`, `app/docs/BACKLOG.md:894–895`.
-- **A continuação de (c)(1)** registra um corte posterior de cerca de **139 s/dia**, associado à resolução do vigia e ao uso do conjunto de feriados já injetado no motor. A fila nomeia, em ordem, `pergunta_viva` no alarme passivo, alimentação em lote de `minutos_previstos_do_dia` e `dia_encerrado`. É o caminho que pode reduzir a duração da corrida agendada preservando o bloco. Atingir **p95 bruto ≤ 3120 s** com esses cortes está [nao verificado]. `app/docs/RELATO.md:6114,6139`, `app/docs/BACKLOG.md:2016`, `app/ponto/motor_calculo_v2.py:867–872,1050–1061`, `app/config/crons.py:350–352`.
-- **(c)(2) SOMBRA-PORTAO-POR-COMANDO.** Prevê que `bin/deploy.sh` exija prova de hoje para os comandos atingidos pela fatia, identificados pelo fecho de imports do diff. A base existente é `bin/sombra.sh --refazer --incremental`, `bin/sombra_incremental.sh` e `app/core/sombra_cobertura.py`. O incremental exige base completa de hoje, atualiza quatro tabelas da janela com prova e carimba `SOMBRA_BLOCO_NA_JANELA=nao`. O deploy desta cópia ainda pede o `--conferir` global. Para retirar trabalho do corredor, seria preciso alterar também a corrida agendada, que hoje executa `--refazer && --bloco`. O aval posterior exige todas as etapas e horário de produção preservado. `app/docs/BACKLOG.md:897,2317`, `app/docs/PROMPTS.md:3193`, `bin/deploy.sh:151–166`, `bin/sombra.sh:194–232,410–433`, `bin/sombra_incremental.sh:31–38,70–85`, `app/core/sombra_cobertura.py:32–49`, `app/config/crons.py:350–352`.
-
-**Últimas sete noites e decomposição dos 5188 s [nao verificado].** O anexo traz o agregado e a cópia o data de **31/10**. O medidor lê `app/logs/placar.jsonl`, que tem um tempo total por corrida, incluindo as duas invocações da sombra. O detalhamento vem de outros registros. `resultado_hist` guarda os tempos por comando, com o cronômetro começando depois da reposição da lavra. A espera pelas travas vai para `logs/sombra_espera.jsonl`. A cópia não contém esses registros brutos. `app/config/crons_duracao.json:78,106–109`, `bin/crons_duracao.py:25–30,54–76`, `bin/cron_run.sh:6–13`, `app/config/crons.py:350–352`, `bin/sombra.sh:378–398,436–451`, `bin/sombra_trava.sh:15–31` [nao verificado: logs brutos].
-
-| O que o RELATO registra | Duração |
-|---|---|
-| Histórico de 28/10 a 04/11 | Soma dos comandos de **2865 a 3240 s** entre as pontas da série. `vigiar_fio_morto` saltou de **75 para 258 s** e `lavrar_he_pendente` chegou a **825 s**. `app/docs/RELATO.md:6259` |
-| Janela registrada de 15 a 28/11 | **5095 s de p95 do bloco serial**. Maiores p95 por comando, em segundos: `selo_leitores` **1222**, `lavrar_he` **670**, `lavrar_cxr` **634**, cartório empresa 2 **497**, auditoria de invariantes **334** e esmeril **333**. `refazer` foi estimado em **357 s** entre travas, com **261 s** na máscara pessoal. O RELATO registra que o p95 ponta a ponta ficou sem medir. `app/docs/RELATO.md:15714` |
-
-### 2. Censo de leitores
-
-| Artefato | Leitores encontrados na cópia |
-|---|---|
-| `crons_duracao.json`, leitura direta | `config/crons.py` carrega `dur_s` no import e alimenta `DUR_MAX_S`. O próprio escritor lê o JSON anterior para conservar chaves sem amostra nova. Testes com JSON fabricado exercitam essas duas leituras. `app/config/crons.py:146–160`, `bin/crons_duracao.py:77–98`, `app/chamados/tests/test_cron_longo_sai_da_medida.py:255–288`, `bin/tests/test_medicao_de_cron_nao_expira.sh:32–62` |
-| Medida ou horário derivado, por `config.crons` | `manage.py crons render`, usado por `check` e `install`, e `pipeline_placar`, ao montar os horários esperados. O `placar_code.sh` chama `check`. `gerar_diagrama` importa a configuração e lê horários do bloco de comandos, filtrando os RAW nessa passagem. Os contratos usam a medida para testar dependências, sobreposição e presença de duração dos RAWs. `app/core/management/commands/crons.py:23,43–60`, `bin/crons.sh:19–33`, `app/core/management/commands/pipeline_placar.py:9,39–50`, `bin/placar_code.sh:33–39`, `app/core/management/commands/gerar_diagrama.py:164–172`, `app/chamados/tests/test_contract_crons.py:250–266,277–294,331–353,369–382` |
-| `marca_cron15` | O `install` lê prazo e item de fila no fallback que preserva a linha exata do host. Importam o decorador **11 casos** de `test_contract_crons`, **3** de `test_cron_longo_sai_da_medida` e **1** de `test_contract_crons_duracao_horario`. `test_marca_cron15` fiscaliza lista e prazo, e `test_crons_marca_cobre_install` testa o fallback. `app/core/management/commands/crons.py:91–119`, `app/chamados/tests/test_contract_crons.py:16,49–397`, `app/chamados/tests/test_cron_longo_sai_da_medida.py:27,53–125`, `app/core/tests/test_contract_crons_duracao_horario.py:11,52–57`, `app/core/tests/test_marca_cron15.py:18,48–91`, `app/core/tests/test_crons_marca_cobre_install.py:21,94–172` |
-
-### 3. Prazo e casos RED
-
-**Há um bloqueio na própria medição.** Confirmei em memória, com uma amostra sintética, que o medidor importa a configuração e depois, ao filtrar uma corrida de `sombra.sh`, avalia o horário a partir dos **5188 s antigos**. O `CronNaoCabe` sobe antes de o escritor abrir o JSON de saída. O `check --medir` então segue com o JSON anterior. A sonda também mostrou que, com **4680 s**, o horário derivado é **04:05** e o filtro descarta um início às **04:11**. A medição precisa reconhecer o horário que realmente disparou a corrida para comprovar a cura. `bin/crons_duracao.py:34–43,54–98`, `app/config/crons.py:92–99,266–278,2341–2369`, `bin/crons.sh:19–27` [nao verificado: horário instalado e efeito em produção].
-
-**Prazo.** Com sete corridas elegíveis, o p95 implementado é a maior delas. Uma corrida lenta ainda na janela pode segurar a cura. No corredor do render, **3120 s brutos → 4680 s com folga** cabe exatamente às 04:05. Se a linha instalada ainda for **04:11** e esse minuto tiver de ser preservado, o orçamento até 05:23 é **4320 s com folga**, ou **2880 s brutos**. O aval posterior registra ainda o alvo de **04:05–05:00**, equivalente a **2200 s brutos**, e o dossiê da cópia registra o desenho como pendente. A decisão sustentada para 05/12 é deixar o vermelho aparecer se a medida válida ainda exceder o corredor. `bin/crons_duracao.py:28–30,46–76`, `app/config/crons.py:182–183,219,266–278`, `app/docs/RELATO.md:6259,15958`, `app/docs/BACKLOG.md:868,2317`, `app/core/tests/marca_cron15.py:27–30,52–65` [nao verificado: cumprimento do prazo].
-
-**Casos RED para (c)(1)**
-
-1. **Medição recuperável.** Com JSON anterior em `5188`, uma amostra válida da sombra no horário efetivamente instalado deve chegar ao cálculo e à gravação em memória. Corrida manual fora do horário fica excluída. Sem amostra elegível, o valor anterior permanece. `bin/crons_duracao.py:54–98`, `app/core/tests/test_contract_crons_duracao_horario.py:16–34`, `bin/tests/test_medicao_de_cron_nao_expira.sh:51–62`.
-2. **Teto e expiração.** `4680` deve derivar `04:05`. `4681` deve levantar `CronNaoCabe`. Duração ausente deve levantar erro. Em 05/12, `install` deve recusar a sombra que excede o corredor. A aceitação final exige render com medida real e os 15 testes verdes sem a marca. `app/config/crons.py:259–278`, `app/core/tests/test_crons_marca_cobre_install.py:109–133`, `app/core/tests/marca_cron15.py:12–14,27–32,52–65`, `app/docs/BACKLOG.md:2317`.
-3. **Ganho com paridade.** Reintroduzir a consulta da tranca por pergunta deve quebrar o caso de três perguntas na mesma competência. Reintroduzir a busca de `CelulaDia` por dia deve quebrar o contador de queries. Trocar o DNA congelado pelo template deve quebrar a apuração esperada. A prova de tempo deve cobrir a corrida inteira e os resultados do bloco, pois o script registra `SOMBRA_STATUS=FALHOU` no carimbo mesmo quando chega ao `echo` final. `app/chamados/tests/test_n1_perguntas_do_app.py:84–105`, `app/ponto/tests/test_he_pendente_identity_map.py:109–137,149–169`, `bin/sombra.sh:390–407`, `bin/cron_run.sh:6–13`.
-
-_9745 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9747 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
