@@ -1,3 +1,5 @@
+PAREI: censo-FIO-DUP | espera Codex
+
 PAREI: E4C-F5-82-FALTA PISTA3-NA-ESTEIRA INVENTARIO-PELA-REGRA RAMO2-HERANCA-VAO | espera OS6 (RAMO2: diff_frota2 pid=1306365 na fila da trava da sombra atras do --bloco do ensaio_0303 da OS6, 01:20; E4C atras da OS6 pelo FREIO-SO-CONSTRUCAO-0303-0005); PISTA3 e INVENTARIO fora dos 6 itens da ORDEM-VIVA-0212-2340, com pista e sombra TOMADAS (00:36)
 
 ARQUIVADA FABLE-NA-MAO-UNICA por DECISOES-B3-0303-0055 (00:55): causa -- construida furando o FREIO-SO-CONSTRUCAO-0303-0005 (construcao nova com o freio) e o COMPLEMENTO-0212-2350 (esperar a OS6); sem merge, wt-fable-030017 (d3fded5e5) guardada, fora da ORDEM VIVA. B3 rearmado por ele em PAR-PELO-TURNO, RAMO2-B (ERRO-BOBO) e RAZAO-DA-SOBRA (DESENHO, desenho A em fatia propria sem vez); curas entram pela ORDEM VIVA quando o freio permitir
@@ -11360,6 +11362,10 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**03/12 02:37:04 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:00b23eb91a (33 car., na trilha privada)
+
+**03/12 02:36:41 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0244a12a83 (150 car., na trilha privada)
+
 **03/12 02:26:31 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:688acbd9dc (270 car., na trilha privada)
 
 **03/12 02:24:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1bedaaa4a5 (100 car., na trilha privada)
@@ -17731,3 +17737,5 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 02:30 LANCA DASHBOARD-V2-ROTULO-A-MAO opus_final (verificador, so leitura) -> logs/DASHBOARD-V2-ROTULO-A-MAO/opus_final/laudo.md
 - 02:29 colhido DASHBOARD-V2-ROTULO-A-MAO opus_final -- APROVA (laudo em logs/DASHBOARD-V2-ROTULO-A-MAO/opus_final/laudo.md); achado pre-existente fora do cartao: painel_colaborador.html:39 soma chamados|length + questionarios_pendentes (derivacao propria, LEI-AKITA 2) -- vira item no BACKLOG; proximo: pouso (merge --no-ff + bin/deploy.sh)
 - 02:30 colhido RAMO2-HERANCA-VAO diff_frota2/r.rc (02:29) -- rc main:0 obra:0 compara:0, 411 linhas em comparacao.txt (comp10 ja mostra 1 colab movido); DESPACHO RAMO2-HERANCA-VAO leitura_diff2: leitura do DIFF por competencia -> Codex (logs/RAMO2-HERANCA-VAO/leitura_diff2)
+- 02:33 POUSO DASHBOARD-V2-ROTULO-A-MAO: merge cd4f90648 commitado; `bin/deploy.sh --sem-migrate` rc 1 -- auth fora da janela (`bin/janela_auth.sh`, sitio `app/core/views.py`), proxima janela 06:00. Estado no ar: o template novo ja vale (bind-mount) com a view velha -> `chamados_badge` indefinido = cartao "Chamados" sem badge (sem erro; o badge laranja "Responder DP" some ate 06:00). O reload das 03:30 recusa pela mesma janela (`bin/deploy.sh:134-147`), entao a view nao sobe na surdina. DECIDIDO PELA LEI JANELA-NAO-SEGURA-POUSO + precedente E4D-CONTRATO-ROTA-B 29/11 04:18: revert no ato (f5381f8e2), que devolve template+view ao par que prod roda (views/template iguais a ba5074c67); repouso do merge 7a45d4cd2 as 06:00 com janela_auth ANTES do merge | contestavel. Erro meu: memoria janela-auth-antes-do-merge nao aplicada (conferir janela ANTES do merge de sitio de auth).
+- 02:38 JANELA-NAO-SEGURA-POUSO-0303-0240 recebido (logs/AVAIS-0303/janela_nao_segura_pouso_0303_0240.txt; PROMPTS + BACKLOG). JANELA DE AUTH = bin/janela_auth.sh:56-60 `proibido()` barra SO 23:20-06:00, qualquer dia (:60 `hhmm -lt 600`; reabre "hoje as 06:00", :64-68); chamada em bin/deploy.sh:146; saida por ATO em bin/deploy.sh:144-145 `SEM_JANELA_AUTH_MOTIVO` (imprime "JANELA DE AUTH ATRAVESSADA POR ATO", motivo no log). DECIDIDO PELA LEI de 14/11 (HJ-091): re-pouso da DASHBOARD-V2-ROTULO-A-MAO agora por revert do revert f5381f8e2 (remerge de 7a45d4cd2 nao traz nada: ja e ancestral).

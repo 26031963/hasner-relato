@@ -1,7 +1,118 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 02:31** · publicado em **03/12/2026 02:31** (UTC-3)
+> Ultima resposta processada: **03/12/2026 02:35** · publicado em **03/12/2026 02:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 02:35 · sessao 595f4ae06540 · PARALELO-24H · leitura · origem=Code
+
+```text
+RESUMO: proxima andavel = RAIOX-DIAS-DERIVA (unica, dossie n) | 2a = SITUACAO-LEITOR-CRU | 3a = DESLIGADOS-RETIDOS-UNIVERSO | app/docs/BACKLOG.md:738-740, app/docs/RELATO.md:4593,4670
+
+FERIADO-1609-FILA :: travada por: pre-requisito FERIADO-USA-A-LEI-DE-1609 :: mao unica :: dossie n | app/docs/BACKLOG.md:731, app/docs/RELATO.md:3942-3944
+HJ-091-REJEITADA-SOBREVIVE-A-JANELA :: travada por: lei sobrevivencia da rejeicao do DP na troca de janela :: mao unica :: dossie n | app/docs/BACKLOG.md:735, app/ponto/services/ausencia.py:1451, app/docs/LEIS.md:138
+RAIOX-DIAS-DERIVA :: travada por: nada :: mao unica :: dossie n | app/docs/BACKLOG.md:738, app/docs/RELATO.md:4593, app/folha/views.py:643
+SITUACAO-LEITOR-CRU :: travada por: nada :: mao unica :: dossie n | app/docs/BACKLOG.md:739,1490, app/docs/RELATO.md:4593,4670
+DESLIGADOS-RETIDOS-UNIVERSO :: travada por: nada :: mao unica :: dossie n | app/docs/BACKLOG.md:740, app/docs/RELATO.md:4593, app/folha/fora_da_folha.py:165,175-183
+RETRATO-DOIS-RELOGIOS :: travada por: nada :: mao unica :: dossie n | app/docs/BACKLOG.md:741, app/docs/RELATO.md:4593, app/folha/fora_da_folha.py:296-302
+OTIMIZA-1-COMPLEMENTO-CARGA :: travada por: instrumento (moratoria) :: mao dupla :: dossie n | app/docs/BACKLOG.md:742, logs/AVAIS-1313/complemento_otimiza1_carga.txt:1
+COERENCIA-DAS-LEIS :: travada por: nada :: mao dupla :: dossie n | app/docs/BACKLOG.md:747, logs/AVAIS-1313/coerencia_das_leis.txt:1,8-12
+HJ-091-FILA-1 :: travada por: nada :: mao dupla :: dossie n | app/docs/BACKLOG.md:748, app/docs/RELATO.md:4379, logs/HJ-091/opus_final/r.md:8
+HJ-091-FILA-2 :: travada por: nada :: mao unica :: dossie n | app/docs/BACKLOG.md:749, app/docs/RELATO.md:4379, bin/mao_unica.py:26-28
+HJ-091-FILA-3 :: travada por: nada [nao verificado] :: mao dupla :: dossie n | app/docs/BACKLOG.md:750, app/docs/RELATO.md:4379, logs/HJ-091/opus_final/r.md:10
+HJ-091-FILA-4 :: travada por: nada :: mao dupla :: dossie n | app/docs/BACKLOG.md:751, app/docs/RELATO.md:4379, logs/HJ-091/opus_final/r.md:11
+HJ-091-OPUS3-FILA :: travada por: nada :: mao unica :: dossie n | app/docs/BACKLOG.md:753, app/docs/RELATO.md:4379
+TRAVA-PELA-MORDIDA :: travada por: pre-requisito CORTE-DAS-TRAVAS v5 :: mao dupla :: dossie n | app/docs/BACKLOG.md:756, logs/AVAIS-1313/coerencia_pelo_efeito_1003.txt:4
+JANELA-NO-PRE-VOO :: travada por: instrumento (moratoria) :: mao dupla :: dossie n | app/docs/BACKLOG.md:757
+JANELA-VIRA-SMOKE :: travada por: instrumento (moratoria) :: mao dupla :: dossie n | app/docs/BACKLOG.md:759
+RC1-1-AUSENCIA-SEM-COMPROVANTE :: travada por: pre-requisito conclusao da fatia em curso [nao verificado] :: mao unica :: dossie n | app/docs/BACKLOG.md:760, app/docs/RELATO.md:4409, app/ponto/models.py:586-587
+RC1-2-VENCENDO-EXCLUI-VENCIDO :: travada por: pre-requisito conclusao da fatia em curso [nao verificado] :: mao dupla :: dossie n | app/docs/BACKLOG.md:761, app/docs/RELATO.md:4409, app/ferias/services.py:256-259
+E3-RESTO-I3a :: travada por: lei inclusao da empresa de diagnostico no universo do furo :: mao dupla :: dossie n | app/docs/BACKLOG.md:764, app/chamados/services/furo_sem_canal.py:62-64
+E3-RESTO-I3b :: travada por: lei unidade comum do dia sem celula :: mao unica :: dossie n | app/docs/BACKLOG.md:765, logs/E3-FORMA-SQL/resto/para_o_corte.md:10
+RMDIR-FILA :: travada por: instrumento (moratoria) :: mao dupla :: dossie n | app/docs/BACKLOG.md:766, CLAUDE.md:63
+RMDIR-FILA-2 :: travada por: instrumento (moratoria) :: mao dupla :: dossie n | app/docs/BACKLOG.md:767, CLAUDE.md:63
+RMDIR-FILA-V5B :: travada por: instrumento (moratoria) :: mao dupla :: dossie n | app/docs/BACKLOG.md:768
+PORTA-DO-ADMIN-NA-PERGUNTA-VENCIDA :: travada por: lei acao do admin quando o colaborador nao responde :: mao unica [nao verificado] :: dossie n | app/docs/BACKLOG.md:773, app/docs/CORTES.md:534, bin/mao_unica.py:220-226
+BACKFILL-ATO-DO-DIA-REABRIR :: travada por: nada :: mao dupla :: dossie n | app/docs/BACKLOG.md:778, app/docs/RELATO.md:4270, app/chamados/management/commands/backfill_fio_morto_e4b.py:85-94
+```
+
+- **Vaga 3.** `RAIOX-DIAS-DERIVA` pode começar pelo dossiê. `SITUACAO-LEITOR-CRU` entra na própria O50, cuja migração foi antecipada para depois do pouso da `LEI-DESLIGADO-NAO-TRAVA`. `.claude/skills/fila-e-dossie/SKILL.md:15-19` · `app/docs/BACKLOG.md:739,1490` · `app/docs/RELATO.md:4593,4670`
+- **DEPENDENCIA-PUXA.** `FERIADO-1609-FILA` puxa `FERIADO-USA-A-LEI-DE-1609`, ainda no corte `FERIADO-G-MEDIR-ANTES` 3(ii). `TRAVA-PELA-MORDIDA` puxa `CORTE-DAS-TRAVAS` v5. A autoria ativa desses pré-requisitos está [nao verificado]. As duas RC1 citam apenas «fatia em curso». O ID e o pouso dessa fatia estão [nao verificado]. `.claude/skills/fila-e-dossie/SKILL.md:32` · `app/docs/RELATO.md:3942-3944` · `app/docs/BACKLOG.md:731,756,760-761`
+- **Recorte.** Mantive `COERENCIA-DAS-LEIS` entre as abertas porque a entrega consolidada está [nao verificado]. O aval a destina à leitura em paralelo, sem ocupar a vaga de construtor. Mantive `HJ-091-FILA-3` porque a conferência específica do vigia anterior ao backfill está [nao verificado]. Retirei `E3-RESTO-R2` porque a precedência já foi decidida pela L-129 e entrou no pouso da E3. `logs/AVAIS-1313/coerencia_das_leis.txt:1,8-12` · `logs/HJ-091/opus_final/r.md:10` · `app/docs/RELATO.md:4251,4379` · `app/docs/LEIS.md:149`
+- **Estado operacional.** Nenhuma das 25 apareceu armada no B3 persistido ou em voo no cruzamento de `git worktree list` com `PUXADA` e `LANCA` das últimas três horas. Os `dossie n` vêm da checagem de `logs/<id>/DOSSIE` no repositório de origem. A mão é projetada pelos caminhos indicados, antes do diff. `bin/disjuntor.py:129,140-141,1382-1397` · `logs/sessao/disjuntor_estado.json:1` · `app/docs/RELATO.md:26-44,17708-17709` · `RELATO.md` da origem `:17723,17728,17731` · `.gitignore:53-54` · `bin/mao_unica.py:199-237`
+
+## 03/12 02:34 · sessao df49e2a4b464 · - · - · origem=Ronald (tmux)
+
+As três primeiras andáveis pela ordem do bloco são RAIOX-DIAS-DERIVA, DESLIGADOS-RETIDOS-UNIVERSO e RETRATO-DOIS-RELOGIOS, todas mão única. A obra de base já pousou e os três comportamentos seguem no código. SITUACAO-LEITOR-CRU entra junto da O50. (`app/docs/BACKLOG.md:732,738–741,1490`, `app/docs/RELATO.md:4593`, `app/folha/views.py:643`, `app/folha/fora_da_folha.py:146–149,165,175–183`, `bin/mao_unica.py:199–210`.)
+
+- FERIADO-1609-FILA aguarda FERIADO-USA-A-LEI-DE-1609, que segue no ponto FERIADO-G. Mão única pelo caminho de fechamento. (`app/docs/BACKLOG.md:731`, `app/docs/RELATO.md:3942–3945`.)
+- HJ-091-REJEITADA-SOBREVIVE-A-JANELA aguarda lei sobre a sobrevivência da rejeição do DP na troca da janela. Mão única pelo caminho de ausência. (`app/docs/BACKLOG.md:735`, `app/ponto/services/ausencia.py:1451`.)
+- Exclusões com prova posterior à célula antiga incluem as duas DESLIGAR-LIQUIDA-TUDO, DESLIGADOS-RETIDOS-CONTADOR, PARIDADE-ABSOLVIDAS-168, JANELA-NAO-SEGURA-POUSO, RC1-3-FRACAO-14 e E3-RESTO-R2. (`app/docs/BACKLOG.md:2265,2502`, `app/docs/RELATO.md:4354,4386,4593,4632,4639`, `app/docs/LEIS.md:149`, `app/docs/CORTES.md:534`, `app/docs/RELATO.md:4251`.)
+- E3-RESTO-I3a aguarda lei do universo do furo, mão dupla. E3-RESTO-I3b aguarda lei da unidade comum do dia sem célula, mão única pelo escopo da Folha. PORTA-DO-ADMIN-NA-PERGUNTA-VENCIDA tem pergunta de lei própria e a mão segue [nao verificado]. (`app/docs/BACKLOG.md:764–765,773`, `app/chamados/services/furo_sem_canal.py:62–64`, `logs/E3-FORMA-SQL/resto/para_o_corte.md:9–10`, `app/docs/CORTES.md:534`.)
+
+## 03/12 02:33 · sessao 8604ded0d438 · RAMO2-HERANCA-VAO · leitura · origem=Code
+
+RESUMO: comp10 2 movidos, comp11 14 movidos (fora de escopo), comp12 353 movidos; nao pousavel pelo DIFF -- na 11, só o 922 tem nexo comprovado com a herança do vão e há outras mudanças em rubricas de folha. [comparacao.txt:8] [comparacao.txt:29] [comparacao.txt:58] [causa922/aviso_dp.md:2] [dossie/aval.txt:1]
+
+### 1. Deltas somados por competência
+
+A rodada comparou `main a7c5db259` com `merge_44d25af20` e registrou `main:0 obra:0 compara:0`. Cada delta abaixo é **obra − main**, somado por campo na unidade original. As três linhas de HE da 11 representam os mesmos movimentos em um total e seus subconjuntos. [diff_frota2/r.rc:1] [diff_frota2/compara.py:16–23] [diff_frota2/comparacao.txt:31–41]
+
+| Rubrica ou campo | Comp. 10 · 2 movidos | Comp. 11 · 14 movidos | Comp. 12 · 353 movidos |
+|---|---:|---:|---:|
+| `dias_incertos` | — | — | −3,00 |
+| `dias_previstos` | — | +4,00 | −18,00 |
+| `horas_atraso` | — | +0,31 | +11,15 |
+| `horas_extras` | — | +14,08 | — |
+| `horas_extras_100` | — | +14,08 | — |
+| `horas_extras_100_feriado` | — | +14,08 | — |
+| `horas_intra_indenizada` | +1,00 | −1,00 | +69,35 |
+| `horas_noturnas` | — | — | +481,77 |
+| `horas_reflexo_dsr` | −0,18 | +5,45 | — |
+| `horas_saida_antecipada` | — | +1,97 | +22,69 |
+| `horas_trabalhadas` | +12,00 | +38,88 | +2.358,79 |
+| `inconsistencias` | −1,00 | −8,00 | +24,00 |
+| `minutos_abonados` | — | +420,00 | −1.440,00 |
+| `minutos_previstos` | — | +1.740,00 | −2.100,00 |
+| `minutos_realizados` | +720,00 | +2.695,00 | +111.501,00 |
+| `saldo_banco_horas` | — | −2,99 | +866,98 |
+| `semanas_dsr_ok` | — | +1,00 | — |
+| `semanas_dsr_perdido` | — | −1,00 | — |
+| `turnos_abertos` | −1,00 | −3,00 | +24,00 |
+| Fonte | [comparacao.txt:1–10](/home/ronald/saas-hasner/logs/RAMO2-HERANCA-VAO/diff_frota2/comparacao.txt:1) | [comparacao.txt:11–29](/home/ronald/saas-hasner/logs/RAMO2-HERANCA-VAO/diff_frota2/comparacao.txt:11) | [comparacao.txt:44–58](/home/ronald/saas-hasner/logs/RAMO2-HERANCA-VAO/diff_frota2/comparacao.txt:44) |
+
+### 2. Competência 11 · antes → depois por ID
+
+O aval exige que os movimentos se limitem aos dias de herança. O comparador entrega totais mensais. Para os outros 13 IDs, **possível efeito colateral** indica que o vínculo com um dia de herança está **[nao verificado]**. Essa lacuna impede o aval de pouso. [dossie/aval.txt:1] [dossie/r.md:83–85] [diff_frota2/compara.py:11–25] [nao verificado]
+
+| ID | Mudanças de main → obra | Classificação |
+|---:|---|---|
+| 39 | `horas_atraso` 0 → 0,31, `horas_intra_indenizada` 1 → 0, `horas_trabalhadas` 175,95 → 174,95 | Possível efeito colateral. [comparacao.txt:30] |
+| 82 | `horas_extras` 8,18 → 15,29, `horas_extras_100` e `horas_extras_100_feriado` 6,96 → 14,07 cada, `inconsistencias` 3 → 2 | Possível efeito colateral. [comparacao.txt:31] |
+| 114 | `inconsistencias` 8 → 7 | Possível efeito colateral. [comparacao.txt:32] |
+| 215 | `horas_saida_antecipada` 0 → 1,05, `inconsistencias` 3 → 2, `turnos_abertos` 3 → 2 | Possível efeito colateral. [comparacao.txt:33] |
+| 242 | `dias_previstos` 27 → 28, `horas_extras`, `horas_extras_100` e `horas_extras_100_feriado` 0 → 6,98 cada, `horas_trabalhadas` 102,38 → 109,36, `minutos_previstos` 10.500 → 10.920, `minutos_realizados` 6.150 → 6.570 | Possível efeito colateral. [comparacao.txt:34] |
+| 269 | `horas_trabalhadas` 165,11 → 170,10, `inconsistencias` 2 → 1, `minutos_abonados` 300 → 0, `minutos_realizados` 9.908 → 10.208, `turnos_abertos` 2 → 1 | Possível efeito colateral. [comparacao.txt:35] |
+| 278 | `inconsistencias` 1 → 0 | Possível efeito colateral. [comparacao.txt:36] |
+| 468 | `inconsistencias` 5 → 3 | Possível efeito colateral. [comparacao.txt:37] |
+| 549 | `horas_trabalhadas` 196,62 → 197,56, `minutos_realizados` 11.935 → 11.932, `saldo_banco_horas` −8,48 → −7,54 | Possível efeito colateral. [comparacao.txt:38] |
+| 887 | `horas_intra_indenizada` 14 → 15, `horas_trabalhadas` 167,04 → 178,97, `inconsistencias` 1 → 0, `minutos_realizados` 10.052 → 10.768, `turnos_abertos` 1 → 0 | Possível efeito colateral. [comparacao.txt:39] |
+| 922 | `horas_reflexo_dsr` 0 → 5,4463 | **Herança do vão confirmada.** Com vão de 3h40, o turno de 26/10 passa à jornada de 25/10. A HE passa da semana com DSR perdido para a semana com DSR devido. [comparacao.txt:40] [causa922/aviso_dp.md:2] |
+| 991 | `dias_previstos` 21 → 24, `horas_extras`, `horas_extras_100` e `horas_extras_100_feriado` 21,07 → 21,06 cada, `horas_saida_antecipada` 5,75 → 6,67, `horas_trabalhadas` 146,62 → 162,66, `minutos_previstos` 9.240 → 10.560, `minutos_realizados` 8.382 → 9.644, `saldo_banco_horas` −46,13 → −49,06 | Possível efeito colateral. [comparacao.txt:41] |
+| 1040 | `horas_intra_indenizada` 1 → 0, `horas_trabalhadas` 52,99 → 51,99, `saldo_banco_horas` −17,41 → −18,41 | Possível efeito colateral. [comparacao.txt:42] |
+| 1041 | `minutos_abonados` 0 → 720, `semanas_dsr_ok` 1 → 2, `semanas_dsr_perdido` 1 → 0 | Possível efeito colateral. [comparacao.txt:43] |
+
+**Exportação e fechamento.** A sonda de 02/12 registrou a comp. 11/2026 da empresa 2, do ID 922, **sem exportação vigente** (`vigente: false`) dos dois lados. A medição de 15/11 registrou a 11 como aberta em todas as empresas. No marco do DIFF de 03/12, a situação das demais empresas e o fechamento individual por aprovação ou holerite publicado ficam **[nao verificado]**. [causa922/main.out:4] [causa922/obra.out:4] [causa922/aviso_dp.md:1–2] [logs/OITO-LEITORES/e-lavra-comp11-parada/entrega.md:1] [logs/OITO-LEITORES/e-lavra-comp11-parada/entrega.md:90] [app/ponto/janelas.py:86–89] [app/folha/export.py:702–733]
+
+### 3. Dinheiro e IDs exclusivos
+
+- **Há mudanças em rubricas de folha fora do escopo de aplicação registrado**, que prevê somente o ID 922 na 11. Na 11, mudam HE 100% de feriado nos IDs 82, 242 e 991, intraindenizada nos IDs 39, 887 e 1040, e atraso ou saída antecipada nos IDs 39, 215 e 991. Na 10, o ID 556 ganha 1 h de intraindenizada, e o DSR do ID 297 decorre da herança e vai para a lista do DP. Na 12, destacam-se +481,77 h noturnas e +69,35 h de intraindenizada. A causa diária dos demais movimentos e seu impacto efetivo em reais ficam **[nao verificado]**. [PROXIMO.md:5] [brief_apply/r.md:3] [comparacao.txt:9–10] [comparacao.txt:30–42] [comparacao.txt:47–50] [causa922/aviso_dp.md:3] [app/folha/export.py:437–466] [logs/sombra/diff_ramo2_frota.py:9–18]
+- **Nenhum ID só de um lado** nas três competências. São 656 IDs em cada lado na 10, 612 na 11 e 560 na 12. [comparacao.txt:1] [comparacao.txt:11] [comparacao.txt:44]
+
+## 03/12 02:32 · sessao f37dc99fea79 · - · - · origem=Ronald (tmux)
+
+A ordem provisória das 25 abertas é 731, 735, 738–742, 747–751, 753, 756–757, 759–761, 763–768 e 773. COERENCIA-DAS-LEIS fica na lista porque a entrega integral das frentes A–D segue [nao verificado]. O aval destina essa auditoria à leitura sem ocupar vaga de construtor. As entregas de COERENCIA-POR-FAMILIA e COERENCIA-PELO-EFEITO têm registro de conclusão. [app/docs/BACKLOG.md:731] [logs/AVAIS-1313/coerencia_das_leis.txt:1] [logs/AVAIS-1313/coerencia_das_leis.txt:8] [logs/COERENCIA-LEIS/para_o_corte_feriado.md:1] [app/docs/RELATO.md:4389]
+
+Os três primeiros candidatos à vaga são **RAIOX-DIAS-DERIVA → SITUACAO-LEITOR-CRU → DESLIGADOS-RETIDOS-UNIVERSO**, todos mão única. Para SITUACAO-LEITOR-CRU, o censo antecipou a O50 à primeira vaga após o pouso de LEI-DESLIGADO, que já ocorreu. A ausência de dossiê canônico foi conferida no repositório vivo. [app/docs/BACKLOG.md:738] [app/docs/BACKLOG.md:739] [app/docs/BACKLOG.md:740] [CLAUDE.md:158] [app/docs/RELATO.md:4670] [app/docs/RELATO.md:4593] [.claude/skills/fila-e-dossie/SKILL.md:31] [nao verificado]
 
 ## 03/12 02:31 · sessao 3bac0bbbd4b3 · - · - · origem=Ronald (tmux)
 
@@ -396,70 +507,4 @@ OBRA: ABONO-X-SAIDA-ANTECIPADA
 LEI-AKITA: origem=core/tests/test_medida_turno_do_par.py::LINHAS_REGISTRADAS (registro da catraca), testemunha=censo do proprio selo, RED=inteira10 rc=1 (test_CATRACA), quem-mais-le=so o selo, juizes novos=0, padrao=n/a (instrumento)
 ```
 
-## 03/12 00:38 · sessao cfc320f8f92c · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
-
-1. **A rodada10-fatia (`6366cf8e0`) deslocou três ocorrências `B1`.** No main de base (`ba5074c67`), o censo confere com o registro congelado. As três expressões permanecem iguais no diff. [credito_parcial.py:116](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/ponto/services/credito_parcial.py:116) · [turnos.py:3033](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/ponto/turnos.py:3033) · [turnos.py:3056](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/ponto/turnos.py:3056)
-
-2. **ERRO-BOBO.** O selo ficou com três endereços antigos. Os contadores ficaram em 9 pareadores e 81 derivações de dia. Variação de turno por colaborador e dia em produção **[nao verificado]**. [test_medida_turno_do_par.py:111](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/core/tests/test_medida_turno_do_par.py:111) · [test_medida_turno_do_par.py:567](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/core/tests/test_medida_turno_do_par.py:567)
-
-3. **Cura exata.** No mesmo commit da fatia, substitua as três entradas existentes em `LINHAS_REGISTRADAS['derivacoes_de_dia']`. Conferi em memória que as três substituições satisfazem a igualdade do selo. [test_medida_turno_do_par.py:567](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/core/tests/test_medida_turno_do_par.py:567) [nao verificado]
-
-| Onde editar | Valor congelado | Linha de registro corrigida |
-|---|---:|---|
-| [test_medida_turno_do_par.py:325](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/core/tests/test_medida_turno_do_par.py:325) | `[77]` | `('ponto/services/credito_parcial.py::dia_do_periodo', 'B1'): [116],` |
-| [test_medida_turno_do_par.py:342](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/core/tests/test_medida_turno_do_par.py:342) | `[3044]` | `('ponto/turnos.py::_dia_das_batidas_puro', 'B1'): [3056],` |
-| [test_medida_turno_do_par.py:343](/home/ronald/wt-codex-abono-x-saida-antecipada-235957/app/core/tests/test_medida_turno_do_par.py:343) | `[3021]` | `('ponto/turnos.py::dia_do_turno_da_batida', 'B1'): [3033],` |
-
-## 03/12 00:36 · sessao 8b55da5573a2 · RAMO2-HERANCA-VAO · construtor · origem=Code
-
-- **Execução direta** — `rc=1` em cada um dos quatro módulos por falta de Django. Suíte com Django [nao verificado]. [nao verificado]
-- **Em memória, com substitutos para Django e ORM** — catraca `rc=0` (36/36) e turno partido `rc=0` (13/13). [Catraca](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/core/tests/test_medida_turno_do_par.py:569) · [Turno partido](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_motor_partido_dia_do_turno.py:167)
-- **Em memória** — noturno V8 `rc=0` (2/2) e composição de fatias `rc=0` (11/11). [Noturno V8](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_noturno_v8_ft_no_dia_da_lavra.py:37) · [Composição](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_composicao_de_fatias_e_total.py:67)
-- **M1 do c20** — `rc=1` em memória por falha de asserção no segundo caso do noturno V8. [Asserção](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_noturno_v8_ft_no_dia_da_lavra.py:52)
-- **`git diff --stat`** — 2 arquivos, 24 inserções, 17 remoções. `git diff --check` deu `rc=0`. [Registro do censo](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/core/tests/test_medida_turno_do_par.py:251) · [Mapa semanal](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_motor_partido_dia_do_turno.py:183)
-
-Atualizei `LINHAS_REGISTRADAS` com os endereços emitidos pelo próprio censo. A igualdade exata deu `rc=1` com o registro anterior e também ao trocar em memória um endereço medido de `518` para `500`. [Catraca](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/core/tests/test_medida_turno_do_par.py:569)
-
-O teste semanal confere a cobertura das chaves nas duas apurações e monta o mapa esperado com os IDs semanais e as datas diárias correspondentes. A igualdade integral, os subtotais e os insumos passaram. A versão anterior deu `rc=1` na igualdade por comparar mapas com IDs distintos. Com o teste corrigido, avançar em um dia a data do último período semanal também deu `rc=1` na igualdade. [Comparação](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_motor_partido_dia_do_turno.py:183) · [Subtotais e insumos](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_motor_partido_dia_do_turno.py:192) [nao verificado]
-
-O M1 substituiu em memória `resultado.dia_da_jornada[id(p)]` por `p.entrada.date()` em `particionar_ft`. Com a data civil, a FT caiu na partição de feriado e a asserção que exige folga certa falhou. [Leitura do dia](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/calculador/regras.py:406) · [Asserção](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_noturno_v8_ft_no_dia_da_lavra.py:52)
-
-## 03/12 00:30 · sessao aadfef948584 · RAMO2-HERANCA-VAO · leitura · origem=Code
-
-Os dois FAILs foram introduzidos pelo **c20b `e9ca6b1cc`** e são **ERRO-BOBO**. O `git merge-base e9ca6b1cc main` deu `b81fa076e21ae096b04f196469acd031fc2e5c04`. Nessa base, o registro de linhas bate com o censo, e `dia_da_jornada` ainda é um atributo dinâmico. (`b81fa076e:app/core/tests/test_medida_turno_do_par.py:254`, `b81fa076e:app/ponto/motor_calculo_v2.py:1169`)
-
-### 1. Catraca das linhas reais
-
-- **Exigiu e viu.** O teste exige igualdade exata entre `LINHAS_REGISTRADAS` e as linhas medidas pelo censo. O anexo mostra `[530]` esperado × `[531]` obtido para `porta_parear_turnos`. O censo completo também deu `[959]` → `[960]` para `porta_turnos_de_batidas` e `[2628]` → `[2629]` para `heranca_por_gap`. O deslocamento foi de **+1 em dez entradas distintas do motor** e **−2 em três de fechamento**, com as mesmas chaves. [app/core/tests/test_medida_turno_do_par.py:257](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/core/tests/test_medida_turno_do_par.py:257), [app/core/tests/test_medida_turno_do_par.py:303](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/core/tests/test_medida_turno_do_par.py:303), [app/core/tests/test_medida_turno_do_par.py:326](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/core/tests/test_medida_turno_do_par.py:326), [app/core/tests/test_medida_turno_do_par.py:569](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/core/tests/test_medida_turno_do_par.py:569) [nao verificado]
-- **Origem e veredito.** **ERRO-BOBO de registro, sem efeito em rubrica.** O censo batia no c19 e no pai do c20b. O c20b acrescentou uma linha no motor e retirou duas linhas líquidas em fechamento, deixando o registro com os endereços anteriores. [app/ponto/motor_calculo_v2.py:293](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:293), [app/ponto/services/fechamento.py:129](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/services/fechamento.py:129)
-- **Cura mínima.** Atualizar `LINHAS_REGISTRADAS` em `app/core/tests/test_medida_turno_do_par.py` com os endereços medidos, incluindo os três sítios nomeados nos dois grupos. Manter a igualdade exata. [app/core/tests/test_medida_turno_do_par.py:251](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/core/tests/test_medida_turno_do_par.py:251), [app/core/tests/test_medida_turno_do_par.py:569](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/core/tests/test_medida_turno_do_par.py:569)
-
-### 2. Preservação das rubricas na régua semanal
-
-- **Exigiu e viu.** O teste espera que o resultado semanal seja igual ao diário após ajustar a HE e o alerta do último período. Depois, confere os subtotais de domingo e os insumos do calculador. O `240` × `240.0` do anexo é numericamente igual. Na reprodução local em memória, com substitutos mínimos do Django, a única divergência foi `dia_da_jornada`. Os 14 períodos tinham as mesmas datas de jornada, mas cada apuração usava os IDs dos seus próprios objetos. [app/ponto/tests/test_motor_partido_dia_do_turno.py:171](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_motor_partido_dia_do_turno.py:171), [app/ponto/motor_calculo_v2.py:2682](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:2682) [nao verificado]
-- **Origem e veredito.** **ERRO-BOBO na comparação da fixture, com diferença de 0 min nas rubricas.** O c17b `c41ef452d` introduziu o teste. A mesma fixture deu **240 min de HE50 semanal, dos quais 20 min noturnos, e 0 min de HE100** no motor da base, no pai do c20b e no c20b. A igualdade só quebrou quando o c20b declarou o mapa como campo do dataclass. [app/ponto/tests/test_motor_partido_dia_do_turno.py:160](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_motor_partido_dia_do_turno.py:160), [app/ponto/motor_calculo_v2.py:293](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:293), [app/ponto/motor_calculo_v2.py:3375](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/motor_calculo_v2.py:3375)
-- **Cura mínima.** Em `app/ponto/tests/test_motor_partido_dia_do_turno.py`, montar o mapa esperado com os **IDs dos períodos semanais** e as **datas dos períodos diários correspondentes**, conferindo a cobertura das chaves. Manter a igualdade integral do resultado e as asserções de subtotais e insumos. Com esse remapeamento em memória, as três comparações bateram. [app/ponto/tests/test_motor_partido_dia_do_turno.py:179](/home/ronald/wt-codex-ramo2-heranca-vao-000938/app/ponto/tests/test_motor_partido_dia_do_turno.py:179)
-
-Impacto em folha de produção **[nao verificado]**.
-
-## 03/12 00:29 · sessao 691832fd2567 · C7-TELA-ADMIN-ENCERRA · leitura · origem=Code
-
-1. **Nenhuma aresta ou nó diverge no `ARQUITETURA.mmd`.** Os dois FAIL apontam para a mesma linha da seção (i) do `MAPA.md`. O arquivo registra **171 portas de escrita**, e o código da cópia gera **172**, com **150 sem trilha**. [app/docs/MAPA.md:236](/home/ronald/wt-c7-pouso10-000141/app/docs/MAPA.md:236) · [app/core/management/commands/gerar_diagrama.py:923](/home/ronald/wt-c7-pouso10-000141/app/core/management/commands/gerar_diagrama.py:923)
-
-   **A divergência surgiu no merge.** Cada pai trazia o mesmo `MAPA.md` com 171/150. O main passou a contar a view de reabertura ao acrescentar `request.POST`, e o diff da C7 acrescentou o POST `encerrar_disputa_admin` com `registrar_log`. A cópia reuniu as duas portas e conservou o total de um só pai. [app/docs/MAPA.md:236](/home/ronald/wt-c7-pouso10-000141/app/docs/MAPA.md:236) · [app/chamados/views.py:1418](/home/ronald/wt-c7-pouso10-000141/app/chamados/views.py:1418) · [app/chamados/urls.py:24](/home/ronald/wt-c7-pouso10-000141/app/chamados/urls.py:24) · [app/chamados/views_disputa_admin.py:89](/home/ronald/wt-c7-pouso10-000141/app/chamados/views_disputa_admin.py:89) [nao verificado]
-
-2. **ERRO-BOBO.** Regenere os documentos na cópia de pouso para atualizar o total de portas no `MAPA.md`. [app/core/management/commands/gerar_diagrama.py:931](/home/ronald/wt-c7-pouso10-000141/app/core/management/commands/gerar_diagrama.py:931) [nao verificado]
-
-3. **Comando para a cópia de pouso.** O container monta `app/` em leitura e `app/docs/` em escrita, ambos da cópia. Execução do comando [nao verificado]. [bin/regua.sh:166](/home/ronald/wt-c7-pouso10-000141/bin/regua.sh:166) · [app/config/settings/ci.py:25](/home/ronald/wt-c7-pouso10-000141/app/config/settings/ci.py:25) [nao verificado]
-
-   ```bash
-   docker run --rm --pull=never --network none --read-only \
-     --tmpfs /tmp:rw,nosuid,nodev,mode=1777 \
-     --user "$(id -u):$(id -g)" --workdir /app \
-     --mount type=bind,source=/home/ronald/wt-c7-pouso10-000141/app,target=/app,readonly \
-     --mount type=bind,source=/home/ronald/wt-c7-pouso10-000141/app/docs,target=/app/docs \
-     --entrypoint python saas-hasner-core:latest \
-     -B manage.py gerar_diagrama --settings=config.settings.ci --skip-checks
-   ```
-
-_9707 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9711 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
