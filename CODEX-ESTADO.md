@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 16:09** · publicado em **03/12/2026 16:10** (UTC-3)
+> Ultima resposta processada: **03/12/2026 16:18** · publicado em **03/12/2026 16:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 16:18 · sessao a587916ba305 · RESOLVER-PASSA-NA-FRENTE · leitura · origem=Code
+
+RESUMO: 1 classe | da obra: 1 | ambiente/pre-existente: 0 | proximo: c8 construtor
+
+**`TypeError` por argumento `carga` inesperado — 19 erros.** Os 19 tracebacks terminam no mesmo mock. Ao consultar a oferta de Resolver dia, `CargaDaTarefa.tarefa()` passa `carga=self`, mas o `setUp` de `BaseE4b` substitui o resolvedor por `_juiz(False)`, cujo `lambda` só aceita `agora` como argumento nomeado. (`falhas.txt:7840` a `falhas.txt:8701`, `app/chamados/services/tarefa_do_dia.py:766`, `app/chamados/tests/test_e4_backfill.py:36` e `:74`.)
+
+**Origem na obra.** No main `19ef7cbe1`, a chamada só passava `agora`, de acordo com a assinatura do mock. A c6 da obra (`1c1a1506c`), incluída na c7, adicionou `carga` à chamada e ao resolvedor real. O mock ficou com a assinatura anterior. (Main `app/chamados/services/tarefa_do_dia.py:765` e `app/colaboradores/services/calendario.py:125`. C7 `app/chamados/services/tarefa_do_dia.py:766`, `app/colaboradores/services/calendario.py:158` e `app/chamados/tests/test_e4_backfill.py:36`.)
+
+**Cura mínima.** Adicionar `carga=None` após `agora=None` no `lambda` de `_juiz`, preservando `dict.fromkeys(datas, sim)`. A conferência em memória reproduziu o `TypeError` com a chamada da c7 e confirmou o retorno esperado com a assinatura proposta. (`app/chamados/tests/test_e4_backfill.py:36`, `app/chamados/services/tarefa_do_dia.py:766`.) Resultado da suíte inteira após a correção [nao verificado].
+
+## 03/12 16:18 · sessao 0b9d8604fcd9 · PISTA3-CHROMIUM-SAI · leitura · origem=Code
+
+RESUMO: corrida entre SIGTERM e EOF no filho controlado (app/core/tests/smoke_feriado_chromium_controlado.js:308–335) | da obra sim | proximo: c13 construtor
+
+1. **Causa.** O lançador chama `kill()` e fecha o fd 3 com `envio.end()` sem esperar o filho processar o sinal. O filho só arma `process.exitCode = 2` no callback de `SIGTERM`. Se o EOF deixar o processo terminar antes desse callback, ele pode sair com `0`. Foi esse código que o lançador registrou, com `sinal:null`, `pendentes:[]` e `pronto:true`. A ordem exata dos callbacks nessa execução é [nao verificado]. (`app/core/tests/smoke_feriado_chromium_sonda.js:138–160`, `app/core/tests/smoke_feriado_chromium_controlado.js:308–335`, `traceback.txt:25–27`)
+2. **Classificação.** Defeito intermitente da fixture JS da c12. `saida-no-encerramento` executa o filho controlado. O Chromium real só é acionado pelo cenário `normal`. (`app/core/tests/test_smoke_feriado_chromium.py:32–47`, `app/core/tests/test_smoke_feriado_chromium.py:544–547`, `app/core/tests/smoke_feriado_chromium_controlado.js:272–277`, `app/core/tests/smoke_feriado_chromium_controlado.js:355–359`)
+3. **Cura mínima.** Em `app/core/tests/smoke_feriado_chromium_controlado.js:323–331`, manter o código `2` no caminho de `SIGTERM` e armá-lo também no EOF do cenário `saida-no-encerramento`, antes de fechar o fd 4 com `saida.end()`. Preservar eventual código de erro já registrado. O tratamento existente já converte `close(2, null)` em `Chromium encerrou (2)`, invalida `pronto` e marca saída `1`. (`app/core/tests/smoke_feriado_chromium_sonda.js:17–24`, `app/core/tests/smoke_feriado_chromium_sonda.js:138–144`, `app/core/tests/smoke_feriado_chromium.js:328–334`)
+
+As linhas são da cópia fornecida. A confirmação do SHA via Git é [nao verificado].
+
+## 03/12 16:15 · sessao c8021d4969fe · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · construtor · origem=Code
+
+O Acorda agora exige `- sha` com 40 caracteres hexadecimais minúsculos e exporta o valor do plano como `ACORDA_SHA`. O evento `SHA_PLANO` registra o hash na sétima coluna de `disparos.tsv` e preserva a deduplicação por `RESERVADO`. [bin/acorda.py:32](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-161013/bin/acorda.py:32) · [bin/r.md:7](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-161013/bin/r.md:7)
+
+`bash bin/tests/test_acorda.sh` saiu com **rc 0, 19 casos verdes**. Na base `43523b6c6`, o selo novo saiu com **rc 1**. O teste passa pelo Acorda real e pelo `lanca.sh`. Com SHA igual, a suíte pede a pista. Com SHA divergente, devolve rc 71 e `ACORDA: SHA fora do plano`, com zero pedidos e zero chamadas à trava da VM. [bin/r.md:15](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-161013/bin/r.md:15)
+
+Os três mutantes saíram com **rc 1**. M1 deixou o SHA vazio no filho, M2 permitiu um disparo sem SHA e M3 permitiu um disparo com SHA de 39 caracteres. [bin/r.md:20](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-161013/bin/r.md:20)
+
+```json MUTANTES
+[
+  {"id":"M1","arquivo":"bin/acorda.py","ancora":"env=dict(os.environ, ACORDA_GERACAO=geracao, ACORDA_SHA=sha),","troca":"env=dict(os.environ, ACORDA_GERACAO=geracao),"},
+  {"id":"M2","arquivo":"bin/acorda.py","ancora":"if not re.fullmatch(r'[0-9a-f]{40}', sha):","troca":"if sha and not re.fullmatch(r'[0-9a-f]{40}', sha):"},
+  {"id":"M3","arquivo":"bin/acorda.py","ancora":"if not re.fullmatch(r'[0-9a-f]{40}', sha):","troca":"if not re.fullmatch(r'[0-9a-f]+', sha):"}
+]
+```
+
+O patch ficou na worktree. O commit exigiria escrita no `.git` da árvore viva, fora das raízes autorizadas. A mensagem com `OBRA` e `LEI-AKITA` está no relatório para o Code e o opus. [bin/r.md:34](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-161013/bin/r.md:34) [nao verificado]
+
+## 03/12 16:13 · sessao ccc54f785e0c · RAZAO-DA-SOBRA · construtor · origem=Code
+
+As três correções da c20 estão na árvore de trabalho, com o resumo na primeira linha do `r.md`. A entrega ficou sem commit porque o brief proíbe `git commit`. [r.md:1](/home/ronald/wt-codex-razao-da-sobra-121013/app/r.md:1) [nao verificado]
+
+- **Calendário.** O teste carrega o helper real no ambiente do prólogo, corta antes da carga e confirma 1–30/09/2026. Na base, dava `NameError`. Com o mutante, devolve setembro de 2025. [test_e3_r3_c11_sem_banco.py:64](/home/ronald/wt-codex-razao-da-sobra-121013/app/chamados/tests/test_e3_r3_c11_sem_banco.py:64) [nao verificado]
+- **Censo.** A AST de `test_e3_degrau_dono_e_porta.py` mede **135** assertos, ante os 134 esperados na base. Como o censo lê exclusivamente fontes de testes, o mutante remove um asserto da fonte contada e faz o selo falhar com `134 != 135`. [test_e4c_f5_duble_conforme.py:19](/home/ronald/wt-codex-razao-da-sobra-121013/app/chamados/tests/test_e4c_f5_duble_conforme.py:19) [nao verificado]
+- **Batidas.** O alvo está em `test_e3_c8b_sem_banco.py`. Ele percorre `dia_das_batidas()` com o cache de turnos preenchido e observa uma leitura do lote sem executar o pareador. Na base, observava zero leituras. Com o mutante, observa duas. [test_e3_c8b_sem_banco.py:522](/home/ronald/wt-codex-razao-da-sobra-121013/app/chamados/tests/test_e3_c8b_sem_banco.py:522)
+
+Os três alvos passaram localmente, com o censo executado por AST. A execução mais ampla de 119 testes reproduziu os mesmos 18 erros de importação do Django na base e na c20. Suíte oficial e certificação pelo Code e pelo Opus [não verificado]. [r.md:13](/home/ronald/wt-codex-razao-da-sobra-121013/app/r.md:13) [nao verificado]
+
+```json MUTANTES
+[
+  {
+    "id": "calendario_ignora_ano_recebido",
+    "arquivo": "app/colaboradores/services/calendario.py",
+    "ancora": "    ano = ano_ou(GET.get('ano'), hoje.year)",
+    "troca": "    ano = hoje.year"
+  },
+  {
+    "id": "censo_perde_um_asserto",
+    "arquivo": "app/chamados/tests/test_e3_degrau_dono_e_porta.py",
+    "ancora": "            self.assertEqual(hoje, agora_do_relogio.date())\n",
+    "troca": ""
+  },
+  {
+    "id": "batidas_rele_lote",
+    "arquivo": "app/ponto/turnos.py",
+    "ancora": "        if self._bats is None:",
+    "troca": "        if True:"
+  }
+]
+```
 
 ## 03/12 16:09 · sessao d237883c01fd · TELA-VOLTA-AO-CONTEXTO · censo · origem=Code
 
@@ -1199,56 +1270,4 @@ As horas estão em UTC−3. Onde o anexo §1 tem cabeçalho de commit, usei sua 
 
 O pouso do restante de **PISTA3-NA-ESTEIRA**, de **PISTA3-CHROMIUM-SAI**, de **CUSTO F4** e de **CRON-NAO-CABE-SOMBRA-87-MIN** está [nao verificado]; os registros disponíveis ainda mostram rodadas de pouso, verificação, cópia ou lançamento recusado. Os marcos `25e4a4475` e `bd55d2d1f` são rotulados como docs no anexo, e `2bdf699ce` e `93e305860` estão documentados como alterações de selo. Os blocos sem cabeçalho deixam [nao verificado] o vínculo de alterações adicionais em `bin/`, `.claude/` e `app/config/crons.py` com outros pousos. `app/docs/RELATO.md:83`, `:18324`, `:16387`, `:18315`, `:15018`, `:16061`, `anexo2.txt §1`
 
-## 03/12 15:30 · sessao 47a59a51d800 · - · - · origem=Ronald (tmux)
-
-- **CODEX-3-JA** — `f69a1cebf`, 26/11 entre 14:30 e 16:26, hora Git [nao verificado]. O wrapper lê a configuração e chama `codex_admissao.py`. A vaga 3 foi ocupada às 17:48, com registro em `app/docs/RELATO.md:841`. A trilha de vagas é agregada no anexo §3. **COM EFEITO.** `app/docs/PROMPTS.md:3058`, `app/docs/RELATO.md:895`, `bin/codex_pergunta.sh:362-366,542-549,662-664`.
-
-- **AGENTE-NO-MODELO-NA-FONTE v6** — `78cb8aee4`, 26/11 20:29 pelo anexo §1. PreToolUse ativo. A projeção automática registra POLLING de 26/11 21:38:10 a 03/12 15:09:15 e MODELO de 27/11 10:14:28 a 30/11 04:29:10. O último POLLING coincide com o carimbo final de `logs/sessao/disjuntor.log` no anexo §3. Linhas na trilha privada [nao verificado]. **COM EFEITO.** `.claude/settings.json:68`, `bin/disjuntor.py:128,209-215,272-314,3178-3181`, `app/docs/RELATO.md:11733,11893,12321,12359`.
-
-- **PAR-RELAMPAGO-A-LISTA-DO-ADMIN** — `e216b756a`, 26/11 12:49 no RELATO. O cron vivo da sonda conserva `--retratar`, opção retirada do comando na cópia. A saída normal da lavra vai para `logs/par_relampago.log`, mtime 03/12 06:26, 248 linhas e sem carimbos no anexo §3. O conteúdo do log e a existência de outra execução da nova lavra ficam [nao verificado]. **NO AR SEM EFEITO** pelo chamador apresentado. `app/docs/RELATO.md:973`, `app/config/crons.py:605`, `app/ponto/management/commands/detectar_par_relampago.py:214-220,274-277`.
-
-- **CODEX-CONSTROI-MOTOR** — `279aac944`, 28/11 00:25. `bin/codex_pergunta.sh`, `bin/disjuntor.py`. O RELATO documenta a trava de testes da CCM Opção A em uso. A escrita de motor/models continuou bloqueada antes do próximo pouso, segundo o RELATO. Primeira/última linha atribuível à trava de teste particular da CCM [nao verificado]. `app/docs/BACKLOG.md:2330`, `app/docs/RELATO.md:15948,16053,16592-16593,16677-16679`.
-
-- **CUSTO-DE-COORDENACAO F1 v8** — `824500282`, 28/11 após 15:26:20 e até 15:47, hora Git [nao verificado]. PreToolUse, Stop, commit-msg e `codex_pergunta.sh --censo`. A recusa de merge da C7 pelo B3 aparece às 18:03 no RELATO do dia 28. O CENSO do VIGIA-ORFAS foi fechado e a obra relançada às 14:28 de 29/11. Linhas na trilha privada [nao verificado]. **COM EFEITO.** `app/docs/RELATO.md:695,744,16533,17912`, `.claude/settings.json:9,68`, `bin/commit_msg.sh:39`, `bin/codex_pergunta.sh:584`, `bin/disjuntor.py:209-215,2687-2690,3054-3058,3594-3607`. F4 ficou em cópia segundo `app/docs/RELATO.md:16303,16387`.
-
-- **CODEX-FAZ-TUDO-WRAPPER fase 1** — `c833c0c83`, 28/11 23:33. Chamador operacional `lanca.sh` por obra, descrito em `app/docs/MODO-CHAT-CODEX.md:24-30`. Em 29/11, o construtor de E4D c5 abriu às 01:03 e concluiu às 01:10 com 11 testes, tipo de escrita liberado na fase 1. O anexo §3 agrega o log de chamadas. **COM EFEITO.** `app/docs/RELATO.md:16849,16863,16866`, `bin/codex_pergunta.sh:259-263,729-735,976-978,1023-1026`.
-
-- **CODEX-FAZ-TUDO-WRAPPER-2** — `c8fe9d364`, 29/11 14:13. Chamadores `lanca.sh` e `bin/commit_msg.sh:39`. O primeiro efeito identificado foi a recusa APROVA-DIFF às 14:21 de 29/11. A lista fechada barrou o construtor às 14:39 de 29/11 e 00:41 de 30/11, último exemplo localizado. Arquivos/linhas privadas [nao verificado]. **COM EFEITO.** `app/docs/KIT-EMERGENCIA.md:32`, `app/docs/RELATO.md:17903,17919,17227`, `bin/disjuntor.py:2029-2069`, `bin/codex_pergunta.sh:1019,1023-1026,1038`. CODEX-ALIVIA-1 foi absorvida neste pouso. `app/docs/RELATO.md:17283`.
-
-- **N-PELA-MEDIDA** — `4c9321cdc`, 30/11 00:35 pelo KIT, pouso/deploy relatado às 00:36. `bin/codex_pergunta.sh:545,609,636` chama `codex_admissao.py` e `codex_health.sh`. A primeira recusa documentada pelo novo p95 foi às 00:36. A quarta vaga abriu às 00:40 e houve 4/4 ocupadas às 00:41. Trilhas `logs/codex/vagas.log` e `logs/vagas/vaga.k.json`, agregadas no anexo §3. **COM EFEITO.** `app/docs/KIT-EMERGENCIA.md:35`, `app/docs/RELATO.md:17220-17226`, `bin/codex_admissao.py:54,97`, `bin/codex_vagas.conf:1`, `bin/codex_pergunta.sh:362-366,443,500,587,662-664`, `bin/codex_health.sh:11-13`.
-
-- **B3-SOLTA** — `ba5074c67`, 02/12 entre 22:34 e 22:37 no `main`, deploy às 23:46:57, hora Git [nao verificado]. Stop, PreToolUse e commit-msg. O RELATO documenta três rearmes por Ronald em 03/12 00:55. `logs/sessao/disjuntor.log` vai até 15:09:15 e o estado tem mtime 15:22, anexo §3. O evento `LIBERA B3 (erro-bobo)` automático e a atribuição do `orcamento.log` ao PreToolUse ficam [nao verificado]. `app/docs/RELATO.md:53,410,444-446`, `.claude/settings.json:9,68`, `bin/hook_stop_fila1.py:1567,1625`, `bin/commit_msg.sh:39`, `bin/disjuntor.py:386-388,1407-1413,1450-1453,1635-1639,1687-1694,3154,3183`.
-
-## 03/12 15:29 · sessao b8cb20542586 · - · - · origem=Ronald (tmux)
-
-- ACORDA fatia 2 pousou em `01987fb8b`, 03/12 14:56. A primeira chamada operacional documentada foi pela sessão antes da espera única, registrada às 15:20 com rc 0 e sem disparo. `logs/acorda/disparos.tsv` tinha 0 linhas às 15:23, com mtime 15:18. **NO AR SEM EFEITO** se a chamada comprovada pela sessão conta como chamador. A chamada automática em código permanece [nao verificado]. `app/docs/RELATO.md:87`, `app/docs/RELATO.md:91`, `bin/acorda.py:47`, `bin/acorda.py:62`, `bin/disjuntor.py:2772`, anexo §3.
-- B3-SOLTA entrou em `ba5074c67` em 02/12, registrada no main às 22:37 e com deploy verde às 23:46. O evento automático exige `LIBERA ... (erro-bobo)` na trilha compartilhada. O anexo dá o último carimbo global, 03/12 15:09:15, e omite a ocorrência específica [nao verificado]. O rearme manual é outro ramo, com evidência documentada às 09:55 do dia 03/12. `app/docs/RELATO.md:444`, `app/docs/RELATO.md:410`, `app/docs/RELATO.md:286`, `bin/disjuntor.py:1412`, `bin/disjuntor.py:1453`, `bin/disjuntor.py:1689`, `.claude/settings.json:68`, `bin/commit_msg.sh:39`, anexo §3.
-- CLAUDE-MD-ENXUTO-2 `f10f329c0` em 02/12 21:50. O marco documental `b83e72304` registra o pouso às 21:51. Alterações descritas como redistribuição do texto a skills e selos. Escritor operacional da fatia [nao verificado]. `app/docs/RELATO.md:474`, `app/docs/TICKETS.md:801`, `CLAUDE.md:114`, `bin/tests/test_claude_md_regras_preservadas.sh:26`.
-- DASHBOARD-V2-ROTULO-A-MAO `cd4f90648` 03/12 02:33, revertido em `f5381f8e2`. Re-pouso `cf4ddbd76` com deploy verde 02:45. Hora do commit do re-pouso [nao verificado]. A view e o template geram resposta HTTP. Escrita própria em `logs/` e smoke real [nao verificado]. `app/docs/RELATO.md:18193`, `app/docs/RELATO.md:18197`, `app/docs/RELATO.md:18218`, `app/docs/BACKLOG.md:1971`, `app/core/urls.py:17`, `app/core/views.py:253`, `app/core/views.py:275`, `app/templates/core/dashboard_colaborador_v2.html:80`.
-- ROTA-PISTA3 `b836e7d63`, aval 28/11 16:25 e mudança registrada 16:29. Hora de git [nao verificado]. Uso operacional documentado em 03/12 14:47. `bin/suite.sh` imprime o recibo no stdout, e `bin/volta_intermediaria.sh` tem redirecionamento para o arquivo do chamador. Primeira e última entradas em arquivo de `logs/` [nao verificado]. As demais fatias PISTA3-NA-ESTEIRA, PISTA3-CHROMIUM-SAI e PISTA3-CACHE-NAO-E-FONTE figuram em cópia, na rodada de pouso ou aguardando pré-requisito. Pouso no main [nao verificado]. `app/docs/PROMPTS.md:3253`, `app/docs/RELATO.md:77`, `app/docs/RELATO.md:16555`, `app/docs/RELATO.md:102`, `app/docs/RELATO.md:11`, `app/docs/RELATO.md:15`, `app/docs/RELATO.md:73`, `bin/suite.sh:471`, `bin/suite.sh:513`, `bin/volta_intermediaria.sh:33`, `bin/volta_intermediaria.sh:48`.
-- `clear_auto` rodava conforme o aval de 28/11 21:25, pelo `~/clear_auto.py` e pelo timer do host. O marco do push3 tinha `e619a68f3` publicado às 21:19. Commit do script, `ExecStart` instalado e escritor da trilha do próprio timer [nao verificado]. O RELATO atribui clears ao timer, incluindo 28/11 21:23 e 03/12 04:59. `logs/sessao/ultimo_clear.json` é escrito pelo hook `SessionStart` em `clear` ou `compact`, e o anexo registra 03/12 15:21:22 sem o campo de origem. `app/docs/PROMPTS.md:3275`, `app/docs/RELATO.md:16788`, `app/docs/RELATO.md:687`, `app/docs/RELATO.md:47`, `.claude/settings.json:44`, `.claude/settings.json:57`, `bin/marco_de_clear.py:32`, `bin/marco_de_clear.py:59`, anexo §§2–3.
-- Pousos complementares recuperados da documentação. V6-LISTA-ORFAS `123713978` 26/11 21:45, `app/docs/RELATO.md:15095`. CODEX-CONSTROI-MOTOR `279aac944` 28/11 00:25, `app/docs/BACKLOG.md:2330`. CUSTO F1 v8 `824500282` 28/11 entre 15:26:20 e 15:47, hora de git [nao verificado], `app/docs/RELATO.md:744`, `app/docs/RELATO.md:16533`. CODEX-FAZ-TUDO-WRAPPER fase 1 `c833c0c83` 28/11 23:33, `app/docs/RELATO.md:16849`. Fase 2 `c8fe9d364` 29/11 14:13, `app/docs/KIT-EMERGENCIA.md:32`. N-PELA-MEDIDA `4c9321cdc` 30/11 00:35, com primeira rajada de 4 vagas documentada às 00:40 e trilhas individuais [nao verificado], `app/docs/KIT-EMERGENCIA.md:35`, `app/docs/RELATO.md:17224`, `bin/codex_pergunta.sh:709`.
-- A execução de `git --no-optional-locks log --merges --since=2026-11-26 main` retornou ausência de `.git`. O anexo §1 perdeu cabeçalhos de vários blocos, então a completude do censo permanece [nao verificado].
-
-## 03/12 15:28 · sessao e7d30fc7daa3 · - · - · origem=Ronald (tmux)
-
-- **VIGIA-DISCO v3 — COM EFEITO.** `c335fc504`, 26/11 18:55 UTC−3. `hasner-relato.timer` aciona o serviço listado no `anexo2.txt §2`, cujo `ExecStart` chega a `bin/relato.sh:44-46` por `bin/hasner-relato.service:15`. `logs/disco/df.tsv` e `logs/disco/retencao.tsv` tiveram mtime 03/12 15:19. A foto `logs/disco/linha.md` teve mtime 03/12 15:19 e `consumidores.tsv`, 14:26. A primeira entrada pós-pouso e as horas das entradas estão [nao verificado]. `anexo2.txt §1, §3`, `app/docs/RELATO.md:15017`, `bin/disco_estado.py:210-217,244-255,345-352`, `bin/retencao_disco.py:486-491`.
-- **CLEAR-NAO-PARA-A-NOITE v4b — COM EFEITO.** `b4798cbf4`, 26/11 18:54 UTC−3. O Stop chama `bin/hook_stop_fila1.py`, que consulta `janela_ausente` e grava `CLEAR-NOITE` em `logs/sessao/orcamento.log`. O RELATO confirma aviso em 28/11 às 16:18 e atuação do hook em 02/12 às 18:05. A trilha geral tem 1.816 linhas e último carimbo de 03/12 às 15:21:57. Primeira e última linha do tipo `CLEAR-NOITE` [nao verificado]. `anexo2.txt §1-3`, `.claude/settings.json:9`, `bin/orcamento_contexto.py:95`, `bin/hook_stop_fila1.py:1131-1133,1370-1405,1804`, `app/docs/RELATO.md:68,687,714,15016`.
-- **clear_auto — [nao verificado] na métrica de trilha.** `~/clear_auto.py` é declarado no aval de 28/11 21:25. O último acionamento de `clear-auto.timer → clear-auto.service` foi em 03/12 às 15:22:12. O RELATO registra clears automáticos em 28/11 às 21:23, 30/11 às 14:43, 02/12 às 21:41 e 03/12 às 04:59. `logs/sessao/ultimo_clear.json` tem carimbo de 03/12 às 15:21:22, mas `marco_de_clear.py` atende tanto `compact` quanto `clear`. Faltam `ExecStart`, código do escritor externo, origem do último marco e SHA/hora Git. `app/docs/PROMPTS.md:3275`, `app/docs/RELATO.md:47,64,604,687,18268`, `anexo2.txt §2-3`, `.claude/settings.json:44,57`, `bin/marco_de_clear.py:44,55-61`.
-- **SUITE-ROTEIA-PARA-PISTA — NO AR SEM EFEITO pelo critério de trilha elegível.** `b0cf0c2cd`, 26/11 19:35 UTC−3. `bin/volta_intermediaria.sh:33` chama `bin/suite.sh --volta`. O mecanismo grava Git refs para a suite, envia o pedido e transmite o recibo e o log via stdout. `anexo2.txt §1`, `app/docs/RELATO.md:15027`, `bin/suite.sh:459-471,513-516,521-525`.
-- **SUITE-ROTEIA-F2 — NO AR SEM EFEITO se a sessão conta como chamador.** `a6e4ed534`, 26/11 20:59 UTC−3. O comando de sessão `--motivo "pre-opus"` consta na skill e o RELATO documenta uma rodada pós-pouso. A chamada automática específica da inteira com `--dir` ficou [nao verificado]. A rota tem as mesmas saídas de teste da F1. `anexo2.txt §1`, `app/docs/RELATO.md:15058,17811,17840`, `.claude/skills/suite-e-pistas/SKILL.md:12-16`, `bin/suite.sh:459-471,513-525`.
-- **ROTA-PISTA3-2811-1625, fatia de host fixo da PISTA3-NA-ESTEIRA — NO AR SEM EFEITO pelo critério de trilha elegível.** `b836e7d63` está associado ao código vivo. Aval de 28/11 às 16:25 e nota de aplicação às 16:29. Hora Git [nao verificado]. Usa os chamadores e saídas da SUITE-ROTEIA. A rota para a inteira de pouso, a escolha de pista por vaga e PISTA3-CHROMIUM-SAI ainda constam em preparação ou verificação. `app/docs/PROMPTS.md:3253,3426`, `app/docs/RELATO.md:77,80,83,145,16555,18324`, `app/docs/BACKLOG.md:2271-2272,2766`, `bin/suite.sh:360,397,401,478,500,519-525`.
-- **V6-LISTA-ORFAS — NO AR SEM EFEITO pelo critério de trilha elegível.** `123713978`, 26/11 21:45 pela documentação, hora Git [nao verificado]. A espera de sessão chama `bin/rc_sem_colher.py` via `bin/disjuntor.py:2772-2774`. O juiz lê arquivos e informa à sessão em stdout. `app/docs/BACKLOG.md:2328`, `app/docs/RELATO.md:15061-15065,15095`, `bin/rc_sem_colher.py:442-465`.
-- **Cron.** `CRON-15-PRAZO-0412` (`93e305860`, 28/11 00:56 na documentação) alterou a marca de teste em `app/core/tests/marca_cron15.py:27,60`, fora dos instrumentos operacionais pedidos. `CRON-NAO-CABE-SOMBRA-87-MIN` teve lançamento de pouso recusado no registro disponível. `app/docs/RELATO.md:16060-16063,18315`.
-
-## 03/12 15:28 · sessao ea0aec8201f4 · RAZAO-DA-SOBRA · leitura · origem=Code
-
-RESUMO — causa **c18** | sítio `app/colaboradores/services/calendario.py:188–197` | cura: testar o comportamento do relógio na borda em `app/chamados/tests/test_e3_degrau_dono_e_porta.py:647–663`.
-
-1. **Na base `1702efa66`, o teste passa por leitura.** Ele conta chamadas diretas a `timezone.now()` na AST de `contexto_calendario`. A base tem exatamente uma, no ramo `agora is None`. Quando o teste passa `AGORA`, esse ramo fica sem execução e o prólogo devolve `AGORA.date()`. O hunk `@@ -185,12 +185,16 @@` da c18 extrai a expressão para `_instante_do_calendario`, uma função separada. A contagem dentro de `contexto_calendario` cai de `1` para `0`, o `0 != 1` do anexo, antes de o teste executar o prólogo. `app/colaboradores/services/calendario.py:188–193` (base), `:188–197` (c18) e `app/chamados/tests/test_e3_degrau_dono_e_porta.py:650–663`.
-
-2. **A c18 preserva a regra.** O contrato de *Clock Injection* manda ler o relógio uma vez na borda e repassar o instante. No calendário, `agora` recebido dá `hoje` e segue para a grade. Quando `agora` é `None`, o helper lê o relógio uma vez. O detalhe fixado pelo teste é a posição sintática de `timezone.now()` dentro de `contexto_calendario`. A extração aparece também na adaptação da fixture, que carrega o helper real. `app/docs/PLANO-PADROES.md:98–103`, `app/colaboradores/services/calendario.py:188–197` e `:360` (c18), `app/chamados/tests/test_e3_degrau_dono_e_porta.py:653–655` e `app/chamados/tests/e3_lu3_apoio.py:67–68` (c18).
-
-3. **Cura mínima no teste.** Carregar `_instante_do_calendario` real no mesmo ambiente do prólogo e trocar `len(nows) == 1` por duas verificações: com `agora=AGORA`, `localtime` recebe `AGORA` e `now` tem zero chamadas. Sem `agora`, `now` tem uma chamada e `localtime` recebe o instante devolvido. O teste pode manter a guarda AST contra chamadas diretas a `now` depois da atribuição de `hoje`. Trocar só a contagem para zero deixaria o helper ausente do ambiente de execução. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:653–663` e `app/chamados/tests/e3_lu3_apoio.py:67–68` (c18).
-
-_9966 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9970 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
