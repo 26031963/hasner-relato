@@ -6,10 +6,17 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 02/12/2026 20:59:11.** Transcript: `5c288e5a-923e-4ab3-863f-88b91eb09243.jsonl` (16.1 MB). Acoes na janela: **519**.
+**Medido em 02/12/2026 21:06:14.** Transcript: `5c288e5a-923e-4ab3-863f-88b91eb09243.jsonl` (16.2 MB). Acoes na janela: **526**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 21:03:19 | Bash | Record and wait | `python3 - <<EOF p='app/docs/RELATO.md'; L=open(p).read().split('\n') i=next(k for k,l in enumerate(L) if l.startswith('RC A COLHER NA RETOMADA')) L[i:i]=['- $(date +%H:%M) colhido CUSTO-DE-COORDENACAO b3solta/c19/ver/r.rc (21:02 rc 0): BLOQUEIA 1 -- comparador aceita morte pelo rc com rastro vazio/truncado (test_b3_solta_sozinho.sh:1414-1499), 5 contra-exemplos; c20 devolvida ao mesmo opus constru ...` |
+| 21:03:13 | SendMessage |  | `-` |
+| 21:03:04 | ToolSearch |  | `-` |
+| 21:02:57 | Bash | Read ver_c19 | `cat logs/CUSTO-DE-COORDENACAO/b3solta/c19/ver/r.rc; head -c 5000 logs/CUSTO-DE-COORDENACAO/b3solta/c19/ver/r.md` |
+| 21:00:08 | Bash | Spot-check, mark, wait | `cd /home/ronald/wt-enxuto-194144 && sed -n 3p .claude/skills/raias-e-pouso/SKILL.md \| /bin/grep -o 'git pull[^,]*' ; cd /home/ronald/saas-hasner && python3 - <<EOF p='app/docs/RELATO.md'; L=open(p).read().split('\n') i=next(k for k,l in enumerate(L) if l.startswith('RC A COLHER NA RETOMADA')) L[i:i]=['- $(date +%H:%M) colhido CLAUDE-MD-ENXUTO-2 pre_ver3/r.rc (20:59 rc 0): APROVA c3b (ref recalcul ...` |
+| 21:00:02 | Bash | Read pre_ver3 | `cat logs/CLAUDE-MD-ENXUTO-2/pre_ver3/r.rc; head -c 3500 logs/CLAUDE-MD-ENXUTO-2/pre_ver3/r.md` |
+| 20:59:14 | Bash | Mark and wait | `python3 - <<EOF p='app/docs/RELATO.md'; L=open(p).read().split('\n') i=next(k for k,l in enumerate(L) if l.startswith('RC A COLHER NA RETOMADA')) L[i:i]=['- $(date +%H:%M) colhido TURNO-ABERTO-CLASSE reentrada/r.rc (20:58 rc 0): LOTE_PARADO limpo, 0 DML (ver linha acima)'] open(p,'w').write('\n'.join(L)) EOF python3 bin/rc_sem_colher.py \| tail -5; M=$(mktemp); python3 bin/rc_sem_colher.py >/dev/n ...` |
 | 20:59:08 | Bash | Check reentry DML and record | `O=logs/ta_apply_v5_reentrada.out; /bin/grep -cE '^(DML\|TRAVA\|REVERSAO_PENDENTE)' $O; /bin/grep -E '^[A-Z_]+ ' $O \| cut -d' ' -f1 \| sort \| uniq -c; cat logs/TURNO-ABERTO-CLASSE/reentrada/r.rc python3 - <<EOF p='app/docs/RELATO.md'; L=open(p).read().split('\n') i=next(k for k,l in enumerate(L) if l.startswith('RC A COLHER NA RETOMADA')) L[i:i]=['- $(date +%H:%M) colhido TURNO-ABERTO-CLASSE appl ...` |
 | 20:58:53 | Bash | Confirm launches alive | `sleep 5; tail -3 logs/TURNO-ABERTO-CLASSE/reentrada/runner.out \| cut -c1-200; for d in logs/CUSTO-DE-COORDENACAO/b3solta/c19/ver logs/CLAUDE-MD-ENXUTO-2/pre_ver3 logs/TURNO-ABERTO-CLASSE/ver_v5; do echo "$d: $(tail -1 $d/wrapper.out \| cut -c1-120)"; done` |
 | 20:58:30 | Bash | Launch TURNO verifier and reentry, all four | `wc -c logs/TURNO-ABERTO-CLASSE/apply_v5/sombra2.out logs/sombra/ta_apply_v5.py; T=logs/TURNO-ABERTO-CLASSE/ver_v5; mkdir -p $T; /bin/grep -vE '^(EVENTOS_FOLHA\|HASH_FECHAMENTO)' logs/TURNO-ABERTO-CLASSE/apply_v5/sombra2.out \| cut -c1-1500 > $T/sombra2_resumo.out; wc -c $T/sombra2_resumo.out cat > $T/q.md <<'EOF' OBRA TURNO-ABERTO-CLASSE -- verificador do SCRIPT de apply (anexo ta_apply_v5.py, sha ...` |
