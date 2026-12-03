@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 08:38** · publicado em **03/12/2026 08:38** (UTC-3)
+> Ultima resposta processada: **03/12/2026 08:40** · publicado em **03/12/2026 08:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 08:40 · sessao 28f0962f278b · E4C-F5-82-FALTA · construtor · origem=Code
+
+**RESUMO — c16 entregue na cópia 5b3135424.** O web, a API v2 e o POST de correção leem o botão pelo cartão inteiro. A disputa é eleita pelo chamado antes do filtro de titularidade. As contraprovas em memória deram verde na c16. [fio.py:136](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/services/fio.py:136) · [fio.py:254](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/services/fio.py:254) · [api/views.py:1098](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/views.py:1098)
+
+| Item | Sítio | RED | Mutante | rc em memória |
+|---|---|---|---|---|
+| c12 · Eleição | [cartão misto:333](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:333) | Em `dc4b9867d`, o montador faz zero chamadas ao eleitor compartilhado. Na c15, a externa vence no fio e a API devolve a própria que perdeu. | M1 restringe as candidatas à titularidade antes de eleger. [fio.py:148](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/services/fio.py:148) | Base `1` · c15 `1` · c16 `0` · M1 `1` |
+| c16 · Botão web e API | [cartão misto:408](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:408) · [destino:94](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/tests/test_chamados_v2_destino.py:94) | Na c15, web/API dão `False/True` com pendência na outra disputa e `True/False` com a pergunta respondida no cartão. | M2 volta a passar ao leitor do botão só as perguntas da eleita. [api/views.py:1166](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/views.py:1166) | c15 `1` · c16 `0` · M2 `1` |
+| c16 · Guarda do POST | [cartão misto:422](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:422) | Na c15, o POST chama o escritor com pergunta pendente no cartão. A c16 devolve `400` antes da chamada. | M3 suprime o ramo `if not permitido`. [api/views.py:2729](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/views.py:2729) | c15 `1` · c16 `0` · M3 `1` |
+| c12 · 200 refs | [lote:196](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_fila_validar_lote.py:196) | Em `dc4b9867d`, a ordem da mensageria diverge. Isolado, o chat histórico também diverge nas refs e perde a confirmação quando a sugestão vem vazia. A c15 já passa. | M4 troca `fila['refs_lote']` por `p.get('refs', [])`. [core/views_ia.py:141](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/core/views_ia.py:141) | Base `1` · c15 `0` · c16 `0` · M4 `1` |
+
+**Quem mais lê.** A carga do fio atende Meu Atendimento, fio administrativo, modal e seu re-render. A eleição também abastece a API de perguntas, a guarda de encerramento, a tarefa do dia e o escalonamento. [chamados/views.py:577](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/views.py:577) · [chamados/views.py:685](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/views.py:685) · [chamados/views.py:897](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/views.py:897) · [fio.py:632](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/services/fio.py:632) · [api/views.py:2587](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/views.py:2587) · [chamados/juizes.py:2597](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/juizes.py:2597) · [tarefa_do_dia.py:476](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/services/tarefa_do_dia.py:476) · [escalonar_chamados_supervisao.py:149](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/ponto/management/commands/escalonar_chamados_supervisao.py:149)
+
+**Decisões na cópia.** O POST aceita `chamado_id` opcional. Com apenas `disputa_pk`, procura um cartão vinculado que eleja a disputa e libere o botão. Para disputas legadas sem vínculo com cartão, aplica o mesmo leitor às perguntas da disputa. No GET, o destino terminal passa a informar a eleita, com a pergunta ainda exibida no pai. A fixture da correção de resposta validada agora tem cartão. [api/views.py:2708](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/views.py:2708) · [destino:64](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/tests/test_chamados_v2_destino.py:64) · [test_wedge_correcao_assimetrica.py:26](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_wedge_correcao_assimetrica.py:26)
+
+```text
+E4C-F5-82-FALTA c16: ler a correção pelo cartão inteiro e eleger pelo chamado
+
+OBRA: E4C-F5-82-FALTA
+LEI-AKITA: origem=app/chamados/services/fio.py:136 e :254, testemunha=aguarda_o_colaborador e disputas_do_chamado_em_lote, RED=app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:333 e :408 mais app/api/tests/test_chamados_v2_destino.py:94 e app/chamados/tests/test_fila_validar_lote.py:196, quem-mais-le=Meu Atendimento e fio/modal admin e API de perguntas e guarda e tarefa do dia e escalonamento, juizes novos=0, padrao=single source of truth / um juiz por pergunta
+```
+
+**FILA —** Code certifica a suíte ORM, os motivos dos RED e os mutantes, seguido do opus verificador. Os rc da tabela vêm de execução em memória com fontes da cópia e bordas dubladas. Suíte ORM e produção [nao verificado]. [chamados/tests/e4_apoio.py:8](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/e4_apoio.py:8) · [config/settings_test.py:4](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/config/settings_test.py:4) [nao verificado]
 
 ## 03/12 08:38 · sessao 85d950705203 · PISTA3-CHROMIUM-SAI · construtor · origem=Code
 
@@ -549,46 +573,4 @@ No recorte executado, caiu só a CATRACA, que compara números de linha. Com os 
 
 Partir de `d1d3ac2bf` e incluir no recorte os dois testes existentes, com a grade por turno ativa. Rodar sequencialmente `RED_base` com os dois vermelhos de comportamento, `GREEN` todo verde, `MUT_sem_filtro` derrubando a órfã e `MUT_sem_folga` derrubando o C2b. Registrar teste, campo, esperado e obtido em cada falha. Manter o diff de produção da v17, sem ampliar escopo e sem introduzir `except`. [roda.sh:17 (anexo)] [app/ponto/tests/test_parcial_borda_v2_direcao.py:263] [app/ponto/tests/test_x1_folga_sem_adesao.py:121] [bin/codex_pergunta.sh:811]
 
-## 03/12 07:55 · sessao 2aa1414d7f1e · TURNO-ABERTO-CLASSE · leitura · origem=Code
-
-RESUMO: LIBERA `SO_FOTO` quanto a escrita no banco (`ta_apply_v10.py:289`, `:306`, `:484`) | proximo: `docker cp ./ta_apply_v10.py saas_core:/tmp/ta_apply_v10.py` (`bin/relato_nomes.sh:17`) | onde: host de PROD → `saas_core` → `saas_db/saas_hasner`, schema `juliani` (`ta_apply_v10.py:470`)
-
-### 1. Chamadas alcançáveis
-
-| Caminho | Escreve no banco? |
-|---|---|
-| `envelope` → `DB.get_autocommit`, `sql` | **Não.** Confere a conexão e executa `SELECT current_database(), current_schema()` e `SHOW server_version_num`. `ta_apply_v10.py:447`, `:459–480` |
-| `leitura_global` → `transacao_de_leitura`, `competencia_entregue` | **Não.** Define `transaction_timeout` na sessão e abre um `atomic` em `REPEATABLE READ, READ ONLY`. A verificação de entrega consulta a exportação vigente. `ta_apply_v10.py:483–488`, `:736–742`, `app/folha/export.py:693` |
-| `preparar` → `provar_chamado`, `assinatura` | **Não.** `dia_do_fato`, `turnos_do_colab`, `batidas_apuraveis`, a busca de `CelulaDia`, `competencia_do_fato`, `vinculo_do_dia_carregado`, `marcos_do_dia` e `pausas_do_dia` leem dados. `hora_nomeada`, `cadeia_do_dia`, `hhmm` e `assinatura` calculam em memória. `ta_apply_v10.py:596–693`, `app/ponto/turnos.py:1850`, `app/escala/alimentacao.py:350`, `app/escala/utils.py:353` |
-| `foto_reversao` → `consultas_do_fio`, `fotografar`, `valores`, `tabela`, `get_user_model` | **Não.** `LogAuditoria` entra por `objects.filter`. Os `qs.update()` acrescentam consultas a um dicionário Python. `ta_apply_v10.py:442–444`, `:491–518`, `:531–567` |
-| `linhas_do_hash` → `valores`, `serializar`, `digest` | **Não.** Lê `FechamentoMensal` por grupo e calcula os SHA-256 em memória. `ta_apply_v10.py:425`, `:727–749` |
-| `ler_folha` → `recalcular_fechamento_mes`, `eventos_do_fechamento_da_competencia`, `montar_linhas_export` | **Não.** O motor é chamado com `somente_leitura=True` e `lavrar_dias_pagos=False`. Essas flags pulam `get_or_create`, `save`, `update`, a lavra de `DiaPago` e a trilha de bloqueio da escrita. As linhas do TXT são montadas em memória. `ta_apply_v10.py:696–724`, `app/ponto/services/fechamento.py:613`, `:1031`, `:1231`, `:1292`, `:1410`, `app/folha/export.py:795` |
-| `timezone.now`, `patch.object`, `conferir_base`, `emitir_hashes`, `exigir`, `mkdir`, `gravar_foto`, `emitir`, `print`, `DB.close` e os caminhos de resumo ou erro | **Não.** Tratam relógio, validação, arquivo, saída e encerramento da conexão. `atos` fica `None` também na falha. `ta_apply_v10.py:197–270`, `:279–350`, `:570–582`, `:755–768` |
-
-O ramo `SO_FOTO` pula `executar_lote`, o caminho de `renovar_contexto`, `fecho_do_repasse`, `julgar_celula(apply_=True)`, push/FCM e criação de `LogAuditoria`. Não encontrei `save`, `update`, `create`, `delete`, `bulk_*` ou SQL de escrita alcançável nesse modo. A comparação de delta ainda está no anexo, fora do caminho da foto. `ta_apply_v10.py:297–324`, `:771`, `app/chamados/services/contexto.py:82`, `app/chamados/services/disputa_emissao.py:959`
-
-### 2. Disco e saída
-
-- A foto vai para **`/app/logs/TURNO-ABERTO-CLASSE/reversao_comp11_v5.json`**. Cria o diretório se faltar e abre o arquivo com `O_CREAT | O_EXCL`, modo `0600`. **O destino precisa estar livre.** Se já existir, a rodada falha com `FileExistsError`, depois das leituras e antes de `HASH_RECIBO`. Uma falha após a criação pode deixar o arquivo no caminho. `ta_apply_v10.py:289–310`, `:360`, `:570–582`
-- O stdout recebe a foto inteira e `HASH_RECIBO` com seis SHA-256 de `FechamentoMensal`, para as empresas 2, 3 e 4 em setembro e outubro de 2026. Também saem `HASH_FECHAMENTO`, `FORA`, `REVERSAO` e `RESUMO` conforme o fluxo. O modo pula o `.atos.jsonl`. `ta_apply_v10.py:297–310`, `:336`, `:397–398`, `:570–582`, `:755–768`
-- A cópia indica o bind mount de `/app/logs` para `app/logs` no host. A configuração SaaS também abre `/app/logs/errors.log` e `/app/logs/ponto.log` para logging. Montagem, permissão de escrita e destino livre no `saas_core` vivo [nao verificado]. `bin/recusa_estado.py:25`, `app/config/settings/saas.py:118`, `:139`, `:163`
-
-### 3. Comando e custo
-
-No host de PROD, a partir do diretório onde o anexo já está salvo. O comando segue o rito de cópia para `/tmp` e seleção explícita do tenant. `bin/relato_nomes.sh:16–19`, `ta_apply_v10.py:359`, `:470–478`
-
-```bash
-docker cp ./ta_apply_v10.py saas_core:/tmp/ta_apply_v10.py &&
-docker exec -e TURNO_ABERTO_MODO=SO_FOTO saas_core \
-  python manage.py tenant_command shell --schema=juliani \
-  --command "exec(open('/tmp/ta_apply_v10.py').read())"
-```
-
-A rodada prova 25 chamados, fotografa históricos de 20 colaboradores e exportações das empresas 2/3/4, consulta `LogAuditoria` com subconsultas e lê seis grupos inteiros de `FechamentoMensal`. **O motor mensal roda** para novembro nas empresas 2 e 3 e para o colaborador 983 em dezembro na empresa 2. A montagem do TXT de novembro também roda em memória. Isso consome CPU e I/O enquanto a batida atende no mesmo `saas_core`. Tempo total e impacto na latência da batida em PROD [nao verificado]. Os **60 s** são o timeout da transação de leitura. A gravação e a impressão da foto vêm depois. `ta_apply_v10.py:289–310`, `:378–397`, `:484–488`, `:513–518`, `:531–567`, `:683–751`, `app/ponto/services/fechamento.py:344`, `bin/recursos.sh:4–11`
-
-### 4. Guardas de PROD
-
-- **`HASNER_SOMBRA` precisa ser falso ou ausente.** A variável de ambiente escolhe `SO_FOTO`, mas o `envelope` ainda exige essa configuração, autocommit fora de transação externa, host `saas_db`, banco `saas_hasner`, schema real `juliani` e PostgreSQL 17 ou superior. Configuração efetiva de PROD [nao verificado]. `ta_apply_v10.py:357–360`, `:459–480`
-- **Recibo anterior é dispensado.** Com `HASH_RECIBO = {}`, os seis `igual_recibo=False` são esperados e a comparação fica desativada. A rodada ainda pode abortar se novembro já tiver exportação vigente para 2 ou 3, se o lote divergir das provas ou se faltar colaborador no retorno da folha. Estado atual desses dados [nao verificado]. `ta_apply_v10.py:398`, `:461–468`, `:683–693`, `:736–768`
-
-_9805 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9806 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
