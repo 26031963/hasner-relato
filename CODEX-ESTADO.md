@@ -1,7 +1,160 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 19:26** · publicado em **03/12/2026 19:27** (UTC-3)
+> Ultima resposta processada: **03/12/2026 19:37** · publicado em **03/12/2026 19:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 19:37 · sessao 3fc3cefcd5d7 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
+
+### 1. Condição do aval
+
+**CONDIÇÃO: fura** — nas competências 11 e 12, **9 pares colab–competência fora dos sete** tiveram delta mensal positivo de abono, somando **+1.442,00 min em 10 colab-dias**. No recorte completo 10–12, **25 dos 36 pares** tiveram algum delta fora dos sete e **14 dos 28 colab-dias da classe B** ficaram fora da lista, somando **+2.024,00 min**. `app/docs/PROMPTS.md:3031`, `app/docs/BACKLOG.md:2247`, `antes.wrapper:4–6`, `obra.wrapper:24–26`, `comparacao.txt:2–45`.
+
+O literal do aval é “DIFF frota comp 11 e 12 por rubrica, fora dos 7 colabs (col258 327 354 827 885 + 2 da 12) >0 = PAREI”. Os cinco da 11 são **col258, col327, col354, col827 e col885**. Os dois da 12 são **col294 e col306**, identificados no DIFF anterior. Em `CORTES.md`, a regra associada determina que a justificativa aprovada paga até completar o previsto. A linha dessa regra na cópia é **564**, referida como 558 no BACKLOG. O literal do aval do motor em `CORTES.md` fica **[nao verificado]**. `app/docs/PROMPTS.md:3031`, `app/docs/RELATO.md:1137`, `app/docs/CORTES.md:564`, `app/docs/BACKLOG.md:2247`.
+
+| Competência do aval | Deltas mensais positivos fora dos sete |
+|---|---|
+| 11/2026 | col204 +80, col222 +240, col288 +185, col298 +146, col307 +180, col622 +400, col991 +84 min. `comparacao.txt:21–36`. |
+| 12/2026 | col371 +37, col504 +90 min. `comparacao.txt:44–45`. |
+
+### 2. Competências
+
+**COMPETÊNCIAS: 10/2026=7 colab-dias, +937,00 min · 11/2026=15 colab-dias, +2.055,00 min · 12/2026=6 colab-dias, +626,34 min · 09/2026=0 colab-dias, 0 min.** `antes.wrapper:4–6`, `obra.wrapper:24–26`, `comparacao.txt:2–45`.
+
+A guarda da cópia contém somente **09/2026**. Nenhuma exportada foi identificada entre as competências atingidas nos registros disponíveis. A 10 consta como paga à mão e sem TXT, e a medição registrada para 11 e 12 indica `exportada=N`. O anexo da dia_c12 não traz o estado da exportação por empresa naquela execução **[nao verificado]**. `app/ponto/services/fechamento.py:37–51`, `app/docs/BACKLOG.md:2100`, `app/docs/RELATO.md:185,254,313`.
+
+### 3. Publicação
+
+| Classe | IDs | Colab-dias | Delta de abono | Devido / indevido | Regra ou lei citada |
+|---|---|---:|---:|---|---|
+| **B — chave ausente → abono positivo** | col42, col204, col222, col258, col259, col274, col288, col294, col298, col306, col307, col354, col371, col504, col622, col827, col885, col991 | 28 | +3.618,34 min | **28 devidos, 0 indevidos**, pela dia_c15 | A parcial cobre os trechos previstos descobertos pelas batidas, até o saldo da jornada. O aval cita a opção B e a Lei 605/49, art. 6º. `r_dia_c15.md:1,7–36`, `app/docs/CORTES.md:564`, `app/docs/PROMPTS.md:3031`. |
+| **Abono removido — classe A [nao verificado]** | col42, col205, col258, col259, col266, col327, col349, col354, col368, col369, col655, col707, col892, col905, col936 | 24 | −5.415,00 min | **24 sem adjudicação** | Faltam a saída antecipada por dia e o intervalo de trabalho que o abono cobria para aplicar a regra da ponta coberta. `abono_diff22_dump.py:114`, `antes.wrapper:4–6`, `obra.wrapper:14–26`, `comparacao.txt:2–36`, `app/docs/PROMPTS.md:3031`. |
+
+A dia_c13 atribui o código e os testes do DIFF à ABONO e registra a presença de outras obras em `app/docs`. Os 52 deltas fecham com a FM da própria execução em **−1.796,66 min**, e a referência anterior registra **34 pares e −8.167,66 min**. `app/docs/RELATO.md:254,261,302`, `comparacao.txt:18,39,47`.
+
+**DIFF-PUBLICAVEL: nao** — como DIFF de pouso, ainda faltam as explicações dos 24 dias com abono removido e o tratamento dos deltas positivos fora dos sete. A dia_c15 fecha a adjudicação da classe B. `app/docs/PROMPTS.md:3031,3411`, `r_dia_c15.md:36`, `antes.wrapper:4–6`, `obra.wrapper:24–26`.
+
+### 4. Próxima etapa
+
+O `opus_final20` reprovou por desenho, com alcance ampliado, problema na grade gravada antiga e falta de DIFF de frota e reversão. O aval posterior fechou o escopo em C1–C6. A volta 21 tem **RED-CERTO verde** registrado. A inteira da volta 22 terminou com **1 falha**, e o módulo isolado passou depois. O laudo integral, uma inteira verde posterior, um novo `APROVA` e a reversão com SHA da volta candidata ficam **[nao verificado]**. `app/docs/RELATO.md:36,346,363,377,402,497`, `app/docs/PROMPTS.md:3411`.
+
+**PROXIMO: fechar a explicação dos 24 dias e resolver o PAREI do DIFF. Para o pouso, comprovar RED-CERTO e inteira verde na árvore candidata, obter novo opus final APROVA, publicar o DIFF de frota 10/11/12 com cada dia explicado e comprovar a reversão em `logs/` com SHA e o hash das exportadas antes do pouso.** `app/docs/BACKLOG.md:2247`, `app/docs/PROMPTS.md:3031,3382,3411`, `app/docs/RELATO.md:346,363,402`.
+
+## 03/12 19:36 · sessao e4ad41c1e78d · RAZAO-DA-SOBRA · construtor · origem=Code
+
+Corrigi as duas causas compartilhadas pelos 14 casos de OBRA. Os oito testes de turno aberto passaram com as asserções originais. Para os seis inventários, o novo teste sem banco reproduziu o erro da fixture comum e passou após a cura. A execução integral dos seis inventários ficou [nao verificado]. [folha/tests/_celulas.py:25](/home/ronald/wt-codex-razao-da-sobra-181451/app/folha/tests/_celulas.py:25) [test_os6_turno_aberto_saida.py:92](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:92) [test_celulas_acumulador_sem_banco.py:15](/home/ronald/wt-codex-razao-da-sobra-181451/app/folha/tests/test_celulas_acumulador_sem_banco.py:15) [nao verificado]
+
+### Acumulador da folha — 6 casos
+
+A fixture entregava `defaultdict(int)`, que fornecia `0` para `sobras_por_razao`. A regra do cartório inicializa esse campo como `Counter`. A fixture passou a chamar `contadores()` na origem. O RED `test_materializar_e_julgar_acumula_razao_da_sobra` caiu antes da cura com `TypeError` na soma. O mutante que repõe `out = defaultdict(int)` reproduziu o mesmo erro. Com a cura, o teste confirmou uma ocorrência na razão esperada. [folha/tests/_celulas.py:25](/home/ronald/wt-codex-razao-da-sobra-181451/app/folha/tests/_celulas.py:25) [cartorio.py:2077](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:2077) [cartorio.py:1164](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:1164) [test_celulas_acumulador_sem_banco.py:49](/home/ronald/wt-codex-razao-da-sobra-181451/app/folha/tests/test_celulas_acumulador_sem_banco.py:49) [nao verificado]
+
+Casos da triagem que passam pela fixture:
+
+- `CMP_02` e `ESC_13`. [test_inventario_competencia.py:204](/home/ronald/wt-codex-razao-da-sobra-181451/app/folha/tests/test_inventario_competencia.py:204) [test_inventario_escala.py:470](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_inventario_escala.py:470)
+- `FOL_03`, `FOL_04`, `FOL_10` e `FOL_11`, via `linhas()` e `fechar()`. [test_inventario_folha.py:88](/home/ronald/wt-codex-razao-da-sobra-181451/app/folha/tests/test_inventario_folha.py:88) [test_inventario_escala.py:159](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_inventario_escala.py:159)
+
+### Dependências da fixture de turno aberto — 8 casos
+
+A extração por AST passou a receber `Counter` e a carregar `VERSAO_RAZAO_SOBRA` e `medir_razoes_sobras` diretamente do cartório. São as dependências usadas para inicializar o acumulador, aplicar o horizonte e contar as sobras. Antes da cura, os oito testes falharam. Em memória, remover `Counter` voltou a derrubar os oito. Remover a versão ou o medidor, um por vez, derrubou `test_RED_42148_saida_religa_no_corte_carimba_e_fecha_antes_da_baixa` com o `NameError` correspondente. [test_os6_turno_aberto_saida.py:273](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:273) [cartorio.py:2079](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:2079) [cartorio.py:1496](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:1496) [cartorio.py:1162](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:1162) [nao verificado]
+
+Os oito casos são saída no corte, reserva no outbox, falhas de C7, C6 e carimbo, retenção de setembro, falha no INSERT K6 e falha da fábrica. [test_os6_turno_aberto_saida.py:92](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:92)
+
+**Verificação local:** passaram 13 testes, incluindo o novo RED após a cura, os oito de turno aberto e quatro de razão da sobra. A rodada ampliada encontrou 24 erros de importação por ausência de `django.utils` ou `django.template`. O caso Chromium classificado como AMBIENTE no anexo ficou [nao verificado]. A certificação da inteira, dos REDs e dos mutantes cabe ao Code e ao Opus. [test_celulas_acumulador_sem_banco.py:15](/home/ronald/wt-codex-razao-da-sobra-181451/app/folha/tests/test_celulas_acumulador_sem_banco.py:15) [test_os6_turno_aberto_saida.py:92](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:92) [test_c7_razao_sobra_sem_banco.py:138](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_c7_razao_sobra_sem_banco.py:138) [core/fmt.py:8](/home/ronald/wt-codex-razao-da-sobra-181451/app/core/fmt.py:8) [test_razao_sobra_c11_sem_banco.py:408](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_razao_sobra_c11_sem_banco.py:408) [docs/LEIS.md:147](/home/ronald/wt-codex-razao-da-sobra-181451/app/docs/LEIS.md:147) [nao verificado]
+
+LEI-AKITA: origem=folha/tests/_celulas.py:25 + ponto/tests/test_os6_turno_aberto_saida.py:273, testemunha=ponto/services/cartorio.py:2077 + ponto/services/cartorio.py:1496 + ponto/services/cartorio.py:804, RED=folha/tests/test_celulas_acumulador_sem_banco.py:15 + ponto/tests/test_os6_turno_aberto_saida.py:92, quem-mais-le=prontidão folha/tests/test_prontidao.py:42 e folha/tests/test_prontidao_cap_dia.py:45 + cartão relatorios/tests/test_s3_cartao_le_dia_pago.py:335 + lote ponto/management/commands/processar_cartorio.py:43 + julgamento avulso ponto/services/cartorio.py:2163, juizes novos=0, padrao=fonte unica
+
+## 03/12 19:34 · sessao ccf428f9b05e · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · leitura · origem=Code
+
+=== MUT.JSON ===
+{
+  "mutantes": [
+    {
+      "nome": "MUT_A1_DONO_LOCAL_DA_RETENCAO",
+      "arquivo": "app/folha/portas_retencao.py",
+      "antes": "    from folha.retrato_folha import DONO_DO_FIO, FIO_GRAVADO_DO_CARTORIO, PORTA_DA_ACAO\n\n    fio = _fio_da_porta(porta)\n    dono = DONO_DO_FIO.get(FIO_GRAVADO_DO_CARTORIO.get(fio, fio))\n    tem_porta = dono in ('admin', 'colab')",
+      "depois": "    from folha.retrato_folha import PORTA_DA_ACAO\n\n    fio = _fio_da_porta(porta)\n    dono = {'admin': 'admin', 'colab': 'colaborador', 'chamado': 'admin'}.get(fio)\n    tem_porta = bool(dono)"
+    },
+    {
+      "nome": "MUT_A2_TELAS_DA_TAREFA_LOCAIS",
+      "arquivo": "app/folha/portas_retencao.py",
+      "antes": "    from folha.retrato_folha import _link_da_tarefa",
+      "depois": "    TELAS_DA_TAREFA = {\n        'validar': ('Validar no fio', 'chamados:modal_fio'),\n        'decidir': ('Decidir no fio', 'chamados:modal_fio'),\n        'colab': ('Cobrar no fio', 'chamados:modal_fio'),\n        'chamado': ('Abrir no fio', 'chamados:modal_fio'),\n        'resolver_dia': ('Resolver dia no calendário', 'colaboradores:calendario_ponto'),\n        'decidir_ausencia': ('Decidir ausência', 'ponto:painel_ausencia'),\n    }\n\n    def _link_da_tarefa(tela, chave, *, dia_do_turno=None):\n        porta = TELAS_DA_TAREFA.get(tela)\n        if porta is None or chave is None:\n            return None\n\n        from django.urls import reverse\n        from urllib.parse import urlencode\n\n        consulta = {}\n        if tela == 'resolver_dia':\n            if dia_do_turno is None:\n                return None\n            consulta = {'ano': dia_do_turno.year, 'mes': dia_do_turno.month, 'dia': dia_do_turno.day}\n        elif tela == 'decidir_ausencia':\n            consulta = {'somente_decisao': 1}\n        rotulo, rota = porta\n        href = reverse(rota, args=[chave])\n        if consulta:\n            href += '?' + urlencode(consulta)\n        return {'rotulo': rotulo, 'href': href}"
+    },
+    {
+      "nome": "MUT_A3_RETRATO_GRAVADO_SEM_PORTA_DO_TIPO",
+      "arquivo": "app/folha/retrato_folha.py",
+      "antes": "        # A porta do tipo complementa os dias sem destino causal, como na leitura do legado.\n        if somente_com_destino or (publicacoes and all(registro['causal'] for registro in publicacoes)):\n            return botoes\n        return _com_porta_do_tipo(linha, botoes, {porta['href'] for _, porta in portas})",
+      "depois": "        return botoes"
+    },
+    {
+      "nome": "MUT_A4_BLOQUEIO_PUBLICA_FIO_ADMIN",
+      "arquivo": "app/chamados/services/tarefa_do_dia.py",
+      "antes": "    from folha.fora_da_folha import _fio_da_porta\n    from folha.portas_retencao import telas_da_retencao\n    from folha.retrato_folha import DONO_DO_FIO, FIO_GRAVADO_DO_CARTORIO, _fio_cru\n\n    tarefa = item.get('tarefa')\n    fio = (_fio_da_porta(porta_da_tarefa(tarefa, para_retencao=True)) if tarefa is not None\n           else _fio_cru(item.get('status'), motivo, None))",
+      "depois": "    from folha.portas_retencao import telas_da_retencao\n    from folha.retrato_folha import DONO_DO_FIO, FIO_GRAVADO_DO_CARTORIO\n\n    fio = 'admin'"
+    }
+  ]
+}
+=== FIM ===
+
+- **A1** — `test_RED_publicacao_le_o_dono_de_cada_fio_do_retrato` mata o mutante na comparação do dono publicado. `app/folha/portas_retencao.py:97` · `app/folha/tests/test_os6_fio_unico_sem_banco.py:119`
+- **A2** — `test_RED_retencao_e_legado_leem_a_mesma_rota_da_acao` mata o mutante na comparação dos `href` de `resolver_dia` e `decidir_ausencia`. `app/folha/portas_retencao.py:187` · `app/folha/tests/test_os6_fio_unico_sem_banco.py:144`
+- **A3** — `test_RED_retrato_gravado_preserva_a_porta_do_tipo` mata o mutante pela ausência dos botões de escala e cadastro. `app/folha/retrato_folha.py:1084` · `app/folha/tests/test_os6_fio_unico_sem_banco.py:162`
+- **A4** — `test_RED_bloqueio_publica_o_fio_da_tarefa` mata o mutante na comparação de `(fio, dono)` para `colab` e `chamado`. `app/chamados/services/tarefa_do_dia.py:905` · `app/folha/tests/test_os6_fio_unico_sem_banco.py:183`
+
+=== MOD ===
+folha.tests.test_os6_fio_unico_sem_banco folha.tests.test_retrato_folha_drawer
+=== FIM ===
+MUTANTES: n=4
+
+## 03/12 19:34 · sessao f68c28d7a777 · ABONO-X-SAIDA-ANTECIPADA · sonda · origem=Code
+
+A saída raspada mostra `ata_min` igual a `abono_grade_min` nos 28 dias. Pela regra da cópia `a558b4740`, a grade cruza o período da parcial com os trechos previstos descobertos pelas batidas e limita o abono ao saldo da jornada. A tabela usa os minutos já calculados pela sonda. `app/escala/utils.py:2145`, `app/escala/utils.py:2161`, `app/ponto/motor_calculo_v2.py:475`, `app/ponto/services/dia_pago.py:431`.
+
+Reexecução na sombra [nao verificado]. O lançador grava arquivos de credencial e de trilha. `bin/sonda_leitura.sh:126`, `bin/sonda_leitura.sh:248`.
+
+| colab_id | dia | minutos | DEVIDO/INDEVIDO | prova |
+|---:|---|---:|---|---|
+| 42 | 2026-10-01 | 217 | DEVIDO | `app/escala/utils.py:2161` |
+| 42 | 2026-10-09 | 210 | DEVIDO | `app/escala/utils.py:2161` |
+| 258 | 2026-10-05 | 84 | DEVIDO | `app/escala/utils.py:2161` |
+| 258 | 2026-10-16 | 60 | DEVIDO | `app/escala/utils.py:2161` |
+| 259 | 2026-09-30 | 75 | DEVIDO | `app/escala/utils.py:2161` |
+| 274 | 2026-10-04 | 80 | DEVIDO | `app/escala/utils.py:2161` |
+| 885 | 2026-09-28 | 211 | DEVIDO | `app/escala/utils.py:2161` |
+| 204 | 2026-11-11 | 80 | DEVIDO | `app/escala/utils.py:2161` |
+| 222 | 2026-10-28 | 240 | DEVIDO | `app/escala/utils.py:2161` |
+| 258 | 2026-10-23 | 60 | DEVIDO | `app/escala/utils.py:2161` |
+| 258 | 2026-10-26 | 60 | DEVIDO | `app/escala/utils.py:2161` |
+| 258 | 2026-10-30 | 101 | DEVIDO | `app/escala/utils.py:2161` |
+| 258 | 2026-11-06 | 100 | DEVIDO | `app/escala/utils.py:2161` |
+| 258 | 2026-11-09 | 102 | DEVIDO | `app/escala/utils.py:2161` |
+| 288 | 2026-10-30 | 185 | DEVIDO | `app/escala/utils.py:2161` |
+| 298 | 2026-10-31 | 146 | DEVIDO | `app/escala/utils.py:2161` |
+| 307 | 2026-11-06 | 180 | DEVIDO | `app/escala/utils.py:2161` |
+| 622 | 2026-11-11 | 200 | DEVIDO | `app/escala/utils.py:2161` |
+| 622 | 2026-11-19 | 200 | DEVIDO | `app/escala/utils.py:2161` |
+| 827 | 2026-10-27 | 248 | DEVIDO | `app/escala/utils.py:2161` |
+| 885 | 2026-10-27 | 69 | DEVIDO | `app/escala/utils.py:2161` |
+| 991 | 2026-11-17 | 84 | DEVIDO | `app/escala/utils.py:2161` |
+| 294 | 2026-11-21 | 40 | DEVIDO | `app/escala/utils.py:2161` |
+| 306 | 2026-11-24 | 185.34 | DEVIDO | `app/escala/utils.py:2161` |
+| 306 | 2026-11-26 | 110 | DEVIDO | `app/escala/utils.py:2161` |
+| 354 | 2026-12-01 | 164 | DEVIDO | `app/escala/utils.py:2161` |
+| 371 | 2026-11-27 | 37 | DEVIDO | `app/escala/utils.py:2161` |
+| 504 | 2026-12-01 | 90 | DEVIDO | `app/escala/utils.py:2161` |
+
+ADJUDICA: devido=28 indevido=0 min_devido=3618.34 min_indevido=0
+
+## 03/12 19:30 · sessao 1ca1c4059369 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
+
+A cura A1–A4 está na cópia. O [r.md](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-192108/app/r.md:1) registra os sítios antes e depois, as saídas dos testes, os mutantes e o censo de leitores. [nao verificado]
+
+Os quatro REDs e a asserção legada isolada falharam na base e passaram com a cura. Os mutantes restauraram o mapa de donos duplicado, a rota fixa de Resolver dia, a supressão da porta do tipo e o fio fixo `admin`. Cada mutante fez falhar a asserção correspondente. O teste de lastro também falhou quando removi o filtro do motivo em memória. [Resultados locais](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-192108/app/r.md:69) [nao verificado]
+
+`ponto.tests.test_os6_lastro_sem_banco` passou com 3 testes. Drawer, Por Que por Dia e Tarefa do Dia pararam no import de `django.contrib`. Inventário parou no import de `freezegun`. Os quatro módulos completos e a certificação pelo Code e pelo opus estão [nao verificado]. [Veredito por módulo](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-192108/app/r.md:73) [nao verificado]
+
+No A4, o caso com tarefa usa uma fixture. Os itens agregados do export da cópia chegam sem `tarefa` e leem `_fio_cru`. [Caso e autoridade](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-192108/app/r.md:54)
+
+LEI-AKITA: origem=app/folha/portas_retencao.py:94 e app/folha/retrato_folha.py:1064 e app/chamados/services/tarefa_do_dia.py:899, testemunha=app/folha/retrato_folha.py:231 e :389 e :996 e :1005 e :1018 e app/chamados/services/tarefa_do_dia.py:878, RED=app/folha/tests/test_os6_fio_unico_sem_banco.py:103 e :123 e :147 e :164 e app/folha/tests/test_retrato_folha_drawer.py:141, quem-mais-le=app/r.md:87, juizes novos=0, padrao=juiz unico
 
 ## 03/12 19:26 · sessao eeafc2134b65 · RAZAO-DA-SOBRA · leitura · origem=Code
 
@@ -636,115 +789,4 @@ O teste novo passou com o código atual (`rc=0`). Com `MUT_C9_SEM_FILTRO_MOTIVO`
 
 O módulo sem banco passou com 3 testes. Os dois módulos de folha pararam na importação de `django.contrib` e `freezegun`, respectivamente. Seus testes ficam [nao verificado]. (`app/r.md:53`)
 
-## 03/12 18:28 · sessao ae489538c8f6 · FIO-DUP · construtor · origem=Code
-
-RESUMO — FIO-DUP c10 restaurou [fecho_runtime.py](/home/ronald/wt-codex-fio-dup-143112/app/chamados/services/fecho_runtime.py:146) à base `c4b20682b` e corrigiu os dois textos sobre a recusa exclusiva do gate de `disputa_supervisao`. [juizes.py](/home/ronald/wt-codex-fio-dup-143112/app/chamados/juizes.py:2717) · [JUIZES.md](/home/ronald/wt-codex-fio-dup-143112/app/docs/JUIZES.md:113)
-
-**LEI-AKITA** — origem=`app/ponto/services/cartorio.py:1706/1722` e gate=`app/chamados/models.py:742`, quem-mais-le=`app/chamados/models.py:745`, `app/ponto/supra_juiz.py:588`, `app/chamados/juizes.py:2729` e os chamadores de `transicionar_com_pauta` no censo abaixo, padrao=juiz unico (`app/docs/GLOSSARIO.md:12`).
-
-| Item | Sítio | Prova | rc |
-|---|---|---|---|
-| 1 | `app/chamados/services/fecho_runtime.py:146` | Antes da restauração, `git grep -w condicao_do_ato` encontrou apenas a implementação; os sítios alterados do cartório passavam `ato=` em `app/ponto/services/cartorio.py:1706/1722`. Depois da restauração, `git diff c4b20682b -- app/chamados/services/fecho_runtime.py` ficou vazio. | 0 |
-| 2 | `app/chamados/juizes.py:2717/2729` | A comparação por AST mostrou alteração apenas na docstring. O filtro está em `:2729`; a categoria e a escrita do motivo estão em `app/chamados/models.py:742/757`. | 0 |
-| 3 | `app/docs/JUIZES.md:113` | O texto registra que os dois fechos passam por `reconciliar` e que a recusa na trilha e no fio vem do gate de `disputa_supervisao`. `app/ponto/services/cartorio.py:1706/1722`, `app/chamados/models.py:742/749/757/764`. | 0 |
-| 4 | `app/ponto/services/cartorio.py:1706/1722` | LEI-AKITA e censo de 55 chamadas no código de aplicação, em 33 arquivos, listados abaixo. | 0 |
-| `py_compile` | `app/chamados/juizes.py:2717`, `app/chamados/services/fecho_runtime.py:146` | Compilação dos dois arquivos Python editados com a escrita de bytecode interceptada. | 0 |
-| Ruff | `app/chamados/juizes.py:2717`, `app/chamados/services/fecho_runtime.py:146` | Os dois arquivos passaram com o Ruff 0.17.4 disponível no cache. A versão fixada em `app/requirements.txt:34` ficou [nao verificado]. | 0 |
-| `chamados.tests.test_e4b_c12_selo` | `app/chamados/tests/test_e4b_c12_selo.py:21` | 11 testes passaram. | 0 |
-| `chamados.tests.test_e4b_c12_base_sitio_mudou` | `app/chamados/tests/test_e4b_c12_base_sitio_mudou.py:19` | 5 testes passaram. | 0 |
-| `chamados.tests.test_laco_hx_x_bug31` | `app/chamados/tests/test_laco_hx_x_bug31.py:24/45` | A tentativa parou na importação de `django.conf`. Resultado do módulo [nao verificado]. | 1 |
-| `ponto.tests.test_fechar3_troca_escala_gate` | `app/ponto/tests/test_fechar3_troca_escala_gate.py:16/30` | A tentativa parou na importação de `django.conf`. Resultado do módulo [nao verificado]. | 1 |
-| `chamados.tests.test_o168_fechadores_fora_do_gate` | `app/chamados/tests/test_o168_fechadores_fora_do_gate.py:22/169/189` | A tentativa nativa parou na importação de `django.conf`. Os 9 testes passaram com `unittest.TestCase` e `FORA_DE_PIPELINE` lido por AST. | 1 nativo, 0 por AST |
-| `chamados.tests.test_fio_disputa_resolvido` | `app/chamados/tests/test_fio_disputa_resolvido.py:1/22` | A tentativa parou na importação de `django.conf`. Resultado do módulo [nao verificado]. | 1 |
-| `ponto.tests.test_selo_chokepoint_escrita` | `app/ponto/tests/test_selo_chokepoint_escrita.py:61/322` | A tentativa parou na importação de `django.conf`. Resultado do módulo [nao verificado]. | 1 |
-| `ponto.tests.test_os6_turno_aberto_saida` | `app/ponto/tests/test_os6_turno_aberto_saida.py:90` | 8 testes passaram. | 0 |
-| RED em memória | `app/chamados/tests/test_os6_relogio_memoria.py:452/493` | O módulo passou com 16 testes. `MUT_pula_guarda_do_pai`, aplicado em memória, fez a asserção de `:493` falhar nos subtestes de origem e destino. | 0 sem mutação, 1 com mutação |
-
-Os RED da c9 e da c7 foram preservados. Os quatro mutantes abaixo têm âncoras únicas e sintaxe válida na cópia. A execução ORM desses mutantes nesta volta fica [nao verificado]. `app/ponto/tests/test_fechar3_troca_escala_gate.py:463/477/495/528`, `app/chamados/tests/test_laco_hx_x_bug31.py:133`, `app/chamados/tests/test_os6_relogio_memoria.py:452`.
-
-**Censo de `git grep -w transicionar_com_pauta`**
-
-- `app/chamados/management/commands/` — `auditar_chamados_orfaos.py:68`, `smoke_chamados.py:135/148/164`.
-- `app/chamados/` — `models.py:484`, `reconciliador.py:542/606`, `signals.py:45`.
-- `app/chamados/services/` — `acoes_chamado.py:71/110/155/229/241/286/325`, `adesao.py:116/151`, `competencia_trancada.py:209`, `feriado_reavaliar.py:48`, `fio.py:888`, `limbo_folgas.py:102/284/287`, `materializacao.py:1175/1387`, `regularizacao_ext.py:206`, `silencio_ausencia.py:102`.
-- `app/colaboradores/` — `services/desligamento.py:187`, `services/feriado_do_posto.py:354`, `services/pos_vinculo.py:43`, `services/vinculo.py:406`, `views.py:2145`.
-- `app/escala/management/commands/fechar_avisos_regua_na_lista.py:48`.
-- `app/ponto/management/commands/` — `curar_residuo_bug115.py:155`, `detectar_ausencias.py:159/826/837/849`, `detectar_intervalo_ausente.py:139`, `fechar_chamados_meio_periodo.py:110`, `fechar_chamados_vinculo_na_lista.py:58`.
-- `app/ponto/services/` — `ausencia.py:841`, `cartorio.py:1034/1587/1605/1626/1706/1722`, `cluster_espurio.py:190`, `cobertura.py:123/319`, `entrada_sincronizada.py:32`, `lastro.py:402`, `triagem_batida.py:598`, `veredito_celula.py:208`.
-
-```json
-[
-  {
-    "nome": "MUT_guarda_em_x",
-    "arquivo": "app/ponto/services/cartorio.py",
-    "antes": "                    if transicionar_com_pauta(\n                            x, 'resolvido', None, ato=x.reconciliar):",
-    "depois": "                    from ponto.supra_juiz import pode_executar_csf\n                    if pode_executar_csf(x) and transicionar_com_pauta(\n                            x, 'resolvido', None, ato=x.reconciliar):",
-    "deve_cair": ["app/ponto/tests/test_fechar3_troca_escala_gate.py:463"]
-  },
-  {
-    "nome": "MUT_guarda_em_y",
-    "arquivo": "app/ponto/services/cartorio.py",
-    "antes": "                        _out_dup = [y for y in vivos\n                                    if y is not x and y.status_local in VIVOS\n                                    and y.modulo_origem in CALADOS_POR_ISENCAO\n                                    # a MESMA isencao do laco, pelo MESMO predicado (achado 2 do verificador Codex)\n                                    and not _tem_resposta_do_colab(y.perguntas_que_resolvem.all())\n                                    and transicionar_com_pauta(\n                                        y, 'resolvido', None, ato=y.reconciliar)]",
-    "depois": "                        from ponto.supra_juiz import pode_executar_csf\n                        _out_dup = [y for y in vivos\n                                    if y is not x and y.status_local in VIVOS\n                                    and y.modulo_origem in CALADOS_POR_ISENCAO\n                                    # a MESMA isencao do laco, pelo MESMO predicado (achado 2 do verificador Codex)\n                                    and not _tem_resposta_do_colab(y.perguntas_que_resolvem.all())\n                                    and pode_executar_csf(y)\n                                    and transicionar_com_pauta(\n                                        y, 'resolvido', None, ato=y.reconciliar)]",
-    "deve_cair": ["app/ponto/tests/test_fechar3_troca_escala_gate.py:477"]
-  },
-  {
-    "nome": "MUT_gate_sem_categoria",
-    "arquivo": "app/chamados/models.py",
-    "antes": "        if not self.pk or self.categoria != 'disputa_supervisao':\n            return True\n        from ponto.supra_juiz import perguntas_que_seguram_csf",
-    "depois": "        if not self.pk:\n            return True\n        from ponto.supra_juiz import perguntas_que_seguram_csf",
-    "deve_cair": [
-      "app/ponto/tests/test_fechar3_troca_escala_gate.py:463",
-      "app/ponto/tests/test_fechar3_troca_escala_gate.py:477"
-    ]
-  },
-  {
-    "nome": "MUT_pula_guarda_do_pai",
-    "arquivo": "app/chamados/models.py",
-    "antes": "        if not self._gate_conversa_do_pai(registrar=registrar, perguntas=perguntas, **corte):\n            self._f1_ancoradas = None\n            return None     # a trilha do DEDUP pendente cai com a recusa: o chamado nao fechou\n",
-    "depois": "",
-    "deve_cair": [
-      "app/ponto/tests/test_fechar3_troca_escala_gate.py:495",
-      "app/ponto/tests/test_fechar3_troca_escala_gate.py:528",
-      "app/chamados/tests/test_laco_hx_x_bug31.py:133",
-      "app/chamados/tests/test_os6_relogio_memoria.py:452"
-    ]
-  }
-]
-```
-
-## 03/12 18:26 · sessao feb5e1190289 · ROTA-PISTA-PRIMEIRO · construtor · origem=Code
-
-Implementei a rota c6. Vermelho comprovado sai com `rc 1` sem repetir. Só o smoke Chromium da pista3 refaz uma vez na pista 2. Pedido sem id e infra de pouso após recibo final tentam a outra pista elegível antes da VM. A coleta fica no host do aceite, e a saída do certificador passa inteira. [bin/suite.sh](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/suite.sh:635) · [classificação do resultado](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/suite.sh:790) [nao verificado]
-
-Os três selos pedidos saíram com **rc 0** na cópia: `test_suite_sh.sh`, `test_suite_pista_c16.sh` e `test_suite_pouso_na_pista.sh`. [Execuções](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/r.md:92)
-
-O `r.md` traz a LEI-AKITA, as saídas exatas e os mutantes. Eles preservam o rc remoto, repetem vermelho real, desativam a repetição do Chromium, pulam a outra pista em infra, mandam o pedido sem id direto à VM, cortam a saída do juiz ou removem o host do aceite. O aceite com host e a repetição do Chromium já passavam isoladamente em `711894cda`. As linhas do c5 são [nao verificado]. [Casos para o opus](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/r.md:7) · [RED dos selos](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/r.md:85)
-
-O selo fechado fica para o opus. `cheia/sem_prova` e `cheia/esgota_log` ainda esperam `rc 71`. Com os dublês, ambos concluíram na pista3 com `rc 0`. A execução integral do selo fechado é [nao verificado]. [Selo fechado](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/r.md:100)
-
-## 03/12 18:25 · sessao c568118092c7 · RAMO2-HERANCA-VAO · construtor · origem=Code
-
-O fechamento agora conta as anomalias pelo dia atribuído pelo pareador, dentro dos dias cobertos por cada fatia. Com corte 21, uma anomalia julgada em 20/11 pertence à competência 11. O corte da empresa e o dia julgado no caso de produção estão [não verificado]. [fechamento.py:405](/home/ronald/wt-codex-ramo2-heranca-vao-181357/app/ponto/services/fechamento.py:405) · [teste sintético](/home/ronald/wt-codex-ramo2-heranca-vao-181357/app/ponto/tests/test_ramo2_heranca_vao.py:796) [nao verificado]
-
-O teste passou com a cura e falhou por asserção nas duas bases. Os três mutantes também falharam em memória com substitutos do Django. [RED-CERTO](/home/ronald/wt-codex-ramo2-heranca-vao-181357/app/r.md:42) [nao verificado]
-
-- Remover o filtro da fatia fez a competência 12 contar anomalias da borda. [fechamento.py:410](/home/ronald/wt-codex-ramo2-heranca-vao-181357/app/ponto/services/fechamento.py:410)
-- Trocar o filtro da fatia pela janela inteira duplicou uma anomalia entre duas fatias. [fechamento.py:410](/home/ronald/wt-codex-ramo2-heranca-vao-181357/app/ponto/services/fechamento.py:410)
-- Trocar `t.data_turno` pela data civil da saída deslocou a anomalia noturna da competência 11 para a 12. [adaptador_motor.py:48](/home/ronald/wt-codex-ramo2-heranca-vao-181357/app/ponto/adaptador_motor.py:48)
-
-A cura está na árvore de trabalho sobre `6e8c40463`. A proibição inicial de `git commit` prevaleceu. O `r.md` reúne a mensagem com `LEI-AKITA`, o dono de crédito parcial, o comando de leitura da 09 e a matriz RED. Hashes da 09, execução na pista e certificação pelo Code e pelo opus seguem [não verificado]. [r.md](/home/ronald/wt-codex-ramo2-heranca-vao-181357/app/r.md:1)
-
-## 03/12 18:24 · sessao 3091fc0d11fa · RAZAO-DA-SOBRA · construtor · origem=Code
-
-Reapliquei o delta nos quatro arquivos da cópia. O calendário preserva a projeção temporal de C6 da main, vincula as sobras por ocorrência e consulta `dia_aberto_descontada_a_sobra`. [calendario.py:519](/home/ronald/wt-codex-razao-da-sobra-181451/app/colaboradores/services/calendario.py:519)
-
-O censo AST confirmou 137 asserções no módulo do dublê e sete deslocamentos B1. A leitura estática encontrou `classificar_orfas` apenas na lápide e no teste de remoção. [r.md:8](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:8) [nao verificado]
-
-A entrega ficou no diff local, sem commit, conforme a regra inicial. O relatório inclui a linha `LEI-AKITA` e os mutantes por teste, com arquivo, linha e troca. A execução da suíte e dos mutantes fica com a sessão. Certificação e efeito em produção [nao verificado]. [r.md:14](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:14) [nao verificado]
-
-## 03/12 18:13 · sessao 292e52d5eaf8 · RAZAO-DA-SOBRA · leitura · origem=Code
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-_10034 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10039 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
