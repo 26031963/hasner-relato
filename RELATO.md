@@ -11374,6 +11374,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**03/12 03:10:37 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:872ae95fe9 (289 car., na trilha privada)
+
 **03/12 03:01:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f12cf8d6f1 (112 car., na trilha privada)
 
 **03/12 02:58:06 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:18e8f90afe (195 car., na trilha privada)
@@ -17772,3 +17774,10 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 03:06 vaga PISTA3-NA-ESTEIRA vazia: c18 rc 3 (JUIZ-FECHADA bin/tests/test_suite_rota_pista.sh e do opus); c19 dividido: selo pelo opus em wt-*, resto ao Codex
 - 03:06 vaga E4C-F5-82-FALTA vazia: espera OS6 (disputa chamados/models.py; VAGAS-JA item 2)
 - 03:06 pista sem suite: proxima e a do FIO-DUP c2, depois do verificador (03:1x)
+- 03:11 LANCA ABONO-X-SAIDA-ANTECIPADA inteira13 (pista job=1203031046_4a1c5937, sha 4a1c5937e, logs/ABONO-X-SAIDA-ANTECIPADA/inteira13/suite.log, pre-opus)
+- 03:09 colhido FIO-DUP verificador c2 -- REPROVA: guarda fora da origem (gate chamados/models.py:735), RED sem banco, leitores irmaos sem guarda, pulo sem trilha; cura na origem cruza chamados/models.py com a OS6 em voo -> FIO-DUP travada por OS6 (RAIAS 1)
+- 03:09 colhido ABONO-X-SAIDA-ANTECIPADA v12/r.rc (03:05) rc=0 -- selo em AST, ref+1 mantido (escala/utils.py:1231), except 0; ruff rc 0, commit 4a1c5937e na wt
+- 03:13 PUXADA RAIOX-DIAS-DERIVA -> vaga 4 (vaga da FIO-DUP, travada por OS6; 1a andavel da triagem_backlog do PARALELO-24H; LEI-DESLIGADO-NAO-TRAVA ja pousada no main; mao unica, sem dossie)
+- 03:13 DESPACHO RAIOX-DIAS-DERIVA: dossie -> Codex leitura (logs/RAIOX-DIAS-DERIVA/DOSSIE/r.rc), destacado; construtor so depois do dossie conferido
+- 03:15 colhido RAMO2-HERANCA-VAO autopsia13/r.rc (03:10) rc=0 -- 4 mecanismos, 3 pretendidos; mecanismo 4 (apurar_por_fatia/escalas_do_dia/_turnos_na_virada antes do calcular_mes) = regressao possivel [nao verificado]; so ID 922 com nexo diario (vao 3h40, DSR 0->5,4463h); base a7c5 x cf4ddbd76 -> opus final (VAGAS-JA item 1) com essas duas perguntas explicitas
+- 03:15 colhido INVENTARIO-PELA-REGRA C5/r.rc (03:13) rc=0 -- instrumento 44 modos (controle+censo rc 0, 42 negativos rc 1), 7 arquivos sem commit na wt-codex-inventario-pela-regra-192419; proximo: commit na wt + suite destacada
