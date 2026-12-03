@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 17:08** · publicado em **03/12/2026 17:13** (UTC-3)
+> Ultima resposta processada: **03/12/2026 17:24** · publicado em **03/12/2026 17:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 17:24 · sessao f48e63336f7c · PISTA3-CHROMIUM-SAI · construtor · origem=Code
+
+A c14 corrige a corrida no dublê. O EOF do fd 3 agora dispara a resposta tardia de `Fetch.failRequest` ou o evento de perda da sessão antes de fechar o fd 4. Os testes de `Inspector.targetCrashed`, `Inspector.detached` e saída 2 por EOF têm casos independentes. [Dublê](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium_controlado.js:326) · [Testes](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_feriado_chromium.py:484) [nao verificado]
+
+A simulação em memória passou 12 de 12 checagens. Ao remover `exitCode = 2` apenas do ramo de EOF, o filho e o lançador retornaram 0 e a medição saiu `pronto: true`. [r.md](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/r.md:27) [nao verificado]
+
+As cinco rodadas da suite seguem **[nao verificado]**. O recorte usa SSH ou Docker, ambos vetados no brief, e a tentativa local parou por falta de `node`. O commit ficou pendente pelo veto a `git commit`. O relatório inclui as causas por teste, os mutantes e a linha `LEI-AKITA`. [r.md](/home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/r.md:15) [nao verificado]
+
+## 03/12 17:18 · sessao c5d28dfcce71 · RESOLVER-PASSA-NA-FRENTE · construtor · origem=Code
+
+**O assert novo é legítimo.** O diff `8a6e82432..9e540b73a` acrescentou `self.assertIn('carga', parametros)`. Ele verifica que o dublê de backfill declara `carga`, assim como o resolvedor real. A chamada seguinte passa `carga=object()` e confere que o dublê preserva a resposta. O mutante `duble_e4_sem_carga` retirou `carga=None` da assinatura em memória e falhou nessa asserção, com 1 falha e 0 erros. [Assert e chamada](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/chamados/tests/test_e3_degrau_dono_e_porta.py:710) · [Dublê](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/chamados/tests/test_e4_backfill.py:36) · [Assinatura real](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/colaboradores/services/calendario.py:158) · [Mutante](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/chamados/tests/e3_degrau_mutantes.py:183)
+
+**O selo exige igualdade exata** entre a contagem AST de `assert` e chamadas `self.assert*` de cada módulo migrado e a referência em `ASSERTS_MAIN`. O `136` vinha de 134 no main `eb1e49c1e`, mais um assert da F8 c2 e um da F8 c4. O mesmo arquivo também sela os campos e sua ordem, a assinatura de `composta` e os valores dos atos do dublê. [Referência e contador](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/chamados/tests/test_e4c_f5_duble_conforme.py:14) · [Contrato](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/chamados/tests/test_e4c_f5_duble_conforme.py:41)
+
+**Diff.** Só alterei a entrada do módulo em `ASSERTS_MAIN`, seguindo o precedente do selo de registrar a origem do acréscimo junto à contagem. A comparação continua exata. [Declaração](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/chamados/tests/test_e4c_f5_duble_conforme.py:19) · [Comparação](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/chamados/tests/test_e4c_f5_duble_conforme.py:50)
+
+```diff
+-    'test_e3_degrau_dono_e_porta': 136,
++    # RESOLVER-PASSA-NA-FRENTE c8: +1 self.assertIn para 'carga' na assinatura do dublê de backfill.
++    'test_e3_degrau_dono_e_porta': 137,
+```
+
+**Veredito local.** A execução direta travou no ambiente: o selo não importou `django.test`, e o módulo de degrau teve 74 testes passando e 1 erro por falta de `django.utils`. Com `unittest.TestCase` e as definições relevantes extraídas dos fontes por AST, o selo passou **6/6** e o módulo passou **75/75**. Nesse recorte, o selo deu `137 != 136` antes da cura e `136 != 137` ao remover só o assert novo em memória. A execução com Django completo fica [nao verificado]. [Import do selo](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/chamados/tests/test_e4c_f5_duble_conforme.py:8) · [Import de `timezone`](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/chamados/juizes.py:8) · [Teste de contagem](/home/ronald/wt-codex-resolver-passa-na-frente-130357/app/chamados/tests/test_e4c_f5_duble_conforme.py:78) [nao verificado]
+
+**Commit.** O HEAD permanece em `9e540b73a19ae36cd2bb3b8bca70c7694a36eee6`. Não há SHA novo: a regra do construtor proíbe `git commit` e os metadados Git ficam fora da área gravável. [Regra do construtor](/home/ronald/wt-codex-resolver-passa-na-frente-130357/bin/codex_pergunta.sh:809)
+
+```text
+LEI-AKITA: origem=app/chamados/tests/test_e4c_f5_duble_conforme.py::ASSERTS_MAIN, testemunha=_contar_asserts sobre a fonte do módulo, RED=test_contagem_dos_asserts_igual_ao_main (137 != 136), quem-mais-le=test_contagem_dos_asserts_igual_ao_main, juizes novos=0, padrao=n/a (instrumento)
+```
+
+## 03/12 17:18 · sessao 178931508a35 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
+
+[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
 
 ## 03/12 17:08 · sessao 75d797661263 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -349,115 +383,4 @@ RESUMO: 5 classes | da obra: 3 | ambiente/pre-existente: 2 | proximo: c22 constr
 
 A reprodução na main `df390502d` fica **[nao verificado]** para as cinco classes.
 
-## 03/12 16:33 · sessao 4084cfc8a266 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
-
-RESUMO: causa=a [nao verificado] | A sonda encontrou um par diferente do `(5, 5)` fixado pelo DIFF22 para a empresa 2 em 10/2026 (`compara_dia.py:10–17,52–55`, `sonda.err:1`) | proximo: medir o par no `obra_saida` da sombra atual (`lanca_sombra.sh:82–88`).
-
-1. **De onde vieram as contagens?** O comentário de `CONTAGENS_DIFF22` aponta para `anexo_tri.md` e para os registros de `sombra.out:2–4,8–9,12–14,18–19`. O par registrado para empresa 2 em 10/2026 é `(5, 5)`. O identificador exato do DIFF, a base restaurada e a hora da medição estão [nao verificado]. (`compara_dia.py:10–17`)
-
-   Nesta rodada, o cartório veio de `abono_dia1_obra.py`, com a árvore em `a558b47409f02b04fca7c3d0719c6e77584ac018`, no banco `sombra`, schema `juliani`, host `sombra_db`. O lançador usa a sombra já disponível, exige carimbo do dia com status `OK` e confere se os hashes do carimbo e da lavra se mantêm entre as duas coletas. A data e a hora do `--refazer`, os dumps restaurados e o uso de `--dump-agora` nesta rodada estão [nao verificado]. Para identificar a restauração, faltam `SOMBRA_REFEITA`, `SOMBRA_DUMP` e a linha que lista os nomes dos dumps. (`lanca_sombra.sh:11–18,25–35,53–54,62–88`, `app/config/settings/sombra.py:29,47–51`, `bin/sombra.sh:236–253,302–305`)
-
-2. **Por que (a) fica como hipótese?** O relato do hash `09_10` da empresa 2 em 10/2026 e dos cinco casos fora aponta para o mesmo lote [nao verificado]. Para ligar essa mudança à falha, faltam os carimbos das duas medições e os pares `(id, dia)` do cartório histórico e do atual. A guarda confirma apenas que o tamanho dos conjuntos divergiu. Para testar **(b)**, compare o JSON bruto com os conjuntos deduplicados pelo comparador. Para testar **(c)**, compare o recorte do produtor com o do DIFF22 sobre a mesma base. As duas verificações dependem do JSON atual e do produtor ou registro histórico correspondente [nao verificado]. (`compara_dia.py:37–55`, `sonda.err:1`)
-
-3. **Como medir?** Com `obra_saida` em memória, após a conferência de `lanca_sombra.sh:84`, rode o comando abaixo. Ele imprime só empresa, competência e o par de contagens, com a mesma deduplicação da guarda. A medição na sombra atual está [nao verificado]. (`lanca_sombra.sh:82–88`, `compara_dia.py:39–45,52–55`)
-
-   ```bash
-   printf '%s\n' "$obra_saida" | python3 -B -c '
-   import json
-   import sys
-
-   linhas = [s.removeprefix("ABONO_DIA ") for s in sys.stdin if s.startswith("ABONO_DIA ")]
-   if len(linhas) != 1:
-       sys.exit("dump obra ausente ou duplicado [nao verificado]")
-   dump = json.loads(linhas[0])
-   if (dump["fase"], dump["banco"], dump["schema"]) != ("obra", "sombra", "juliani"):
-       sys.exit("origem divergente [nao verificado]")
-   for lote in dump["cartorio"]:
-       candidatos = len(set(map(tuple, lote["candidatos"])))
-       relavrados = len(set(map(tuple, lote["relavrados"])))
-       print(lote["empresa"], lote["competencia"], (candidatos, relavrados))
-   '
-   ```
-
-## 03/12 16:27 · sessao 6162396f2dcc · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: 197 mudancas | exportada tocada: nao | sem dono: 2 | proximo: PARADA do apply por HE50 e residuo mensal
-
-As **197 mudanças de rubrica** atingem **153 pares colaborador–competência**, com **99 colaboradores distintos**. O mensal tem **461 mudanças de campo** em **177 pares**, com **113 colaboradores distintos**. Todos os pares com rubrica alterada também aparecem no mensal. **Colaborador–dia, inclusive por rubrica [nao verificado]**. O anexo traz valores por competência e não traz datas de turno. A unidade de “sem dono” no resumo é **classe de mudança**. `diff_frota/comparacao.json:63`, `:1773`, `:5467`.
-
-**Exportada tocada: 0.** Os dois contadores, rubricas e mensal, são zero. Os 21 recortes empresa–competência estão marcados `entregue=false`. O estado das exportadas em produção [nao verificado]. `diff_frota/comparacao.json:5464–5658`.
-
-### Impacto por rubrica
-
-Cada célula mostra **pares colaborador–competência · delta em horas e minutos (horas decimais)**. Os minutos foram arredondados depois da soma. As duas contagens da última coluna são deduplicadas dentro de cada recorte. `diff_frota/comparacao.json:20`, `:63`, `:5467`.
-
-| Competência | Empresa | 0243 · intrajornada | 8069 · faltas parciais | 0150 · HE50 | Pares rubrica / mensal |
-|---|---:|---:|---:|---:|---:|
-| 10/2026 | 1 | 1 · −2h00 (−2,00) | — | — | 1 / 1 |
-| 10/2026 | 2 | 39 · −219h00 (−219,00) | 18 · +21h47 (+21,78) | — | 41 / 47 |
-| 10/2026 | 3 | 9 · −48h30 (−48,50) | 1 · +0h16 (+0,27) | — | 9 / 11 |
-| 10/2026 | 4 | 3 · −12h00 (−12,00) | — | — | 3 / 3 |
-| **10/2026** | **Total** | **52 · −281h30 (−281,50)** | **19 · +22h03 (+22,05)** | — | **54 / 62** |
-| 11/2026 | 1 | 1 · −13h00 (−13,00) | — | — | 1 / 1 |
-| 11/2026 | 2 | 46 · −244h12 (−244,20) | 18 · +15h42 (+15,70) | 1 · +2h20 (+2,33) | 49 / 54 |
-| 11/2026 | 3 | 8 · −49h20 (−49,33) | 2 · +2h28 (+2,47) | — | 9 / 10 |
-| 11/2026 | 4 | 1 · −1h12 (−1,20) | 1 · +1h12 (+1,20) | — | 1 / 1 |
-| **11/2026** | **Total** | **56 · −307h44 (−307,73)** | **21 · +19h22 (+19,37)** | **1 · +2h20 (+2,33)** | **60 / 66** |
-| 12/2026 | 1 | 1 · −1h00 (−1,00) | 1 · +0h59 (+0,99) | — | 1 / 1 |
-| 12/2026 | 2 | 28 · −92h00 (−92,00) | 10 · +5h11 (+5,18) | — | 30 / 39 |
-| 12/2026 | 3 | 6 · −19h30 (−19,50) | — | — | 6 / 7 |
-| 12/2026 | 4 | 2 · −3h00 (−3,00) | — | — | 2 / 2 |
-| **12/2026** | **Total** | **37 · −115h30 (−115,50)** | **11 · +6h10 (+6,17)** | — | **39 / 49** |
-| **Frota** | | **145 · −704h44 (−704,73)** | **51 · +47h35 (+47,59)** | **1 · +2h20 (+2,33)** | **153 / 177** |
-
-As empresas 20, 21 e 29 têm zero pares e delta zero nas três competências. Os 145, 51 e 1 pares da frota correspondem a 93, 35 e 1 colaboradores distintos, respectivamente. `diff_frota/comparacao.json:4–18`, `:5467–5658`.
-
-| Campo mensal | Pares | Delta |
-|---|---:|---:|
-| Intrajornada indenizada | 148 | −709h44 (−709,73 h) |
-| Horas trabalhadas | 174 | −763h50 (−763,84 h) |
-| Saldo de banco de horas | 70 | −172h30 (−172,50 h) |
-| Atraso | 42 | +29h52 (+29,86 h) |
-| Saída antecipada | 25 | +18h22 (+18,36 h) |
-| Horas extras totais / HE50 | 1 em cada campo, mesmo par | +2h20 (+2,33 h) em cada campo |
-
-Fonte dos campos mensais: `diff_frota/comparacao.json:1643–1772`.
-
-### Regra, dono e alcance
-
-- **0243 e redução da jornada líquida.** A L-031 explica a classe. Em dia de trabalho com turno fechado, duas batidas de borda e pausa cadastrada, `intervalo_indenizavel=False` deduz a pausa e zera a indenização daquele período. O intervalo indenizável ou batido curto segue o cálculo do suprimido. Menos horas líquidas também podem reduzir o banco. A elegibilidade de cada dia [nao verificado]. No cruzamento, os 148 pares com queda de intra no mensal incluem os 145 da 0243 e três pares de `col868`. O motivo da diferença de cobertura [nao verificado]. `app/docs/LEIS.md:79–80`, `app/docs/BACKLOG.md:2767`, `app/ponto/motor_calculo_v2.py:2028–2080`, `:3011–3041`, `:3491–3515`, `:3680–3712`, `diff_frota/comparacao.json:63`, `:1773`.
-- **8069.** É um efeito indireto compatível com a L-093. Menos tempo trabalhado eleva o teto `previsto − trabalhado`, o que pode aumentar o desconto de pontualidade que já existia antes do teto. Nos **51 pares**, o aumento da rubrica bate com a soma dos deltas de atraso e saída antecipada e cabe na redução mensal de trabalhadas. O teto aplicado em cada dia [nao verificado]. `app/docs/LEIS.md:111`, `app/ponto/motor_calculo_v2.py:1113–1138`, `app/folha/export.py:400–416`, `diff_frota/comparacao.json:63`, `:1773`.
-- **SEM DONO 1 — HE50 nova.** `col1023`, empresa 2, 11/2026, ganha **+2h20 (+2,33 h)** na 0150 e perde **−4h43 (−4,72 h)** de trabalhadas. A pausa pré-assinalada em si não gera HE pela L-031. O motor também recalcula o limite de HE quando cai o suprimido indenizado. O dia e a origem do excedente [nao verificado]. Abrir pela L-099 com o cálculo de HE por dia e os limites antes/depois. `diff_frota/comparacao.json:1228`, `:4426`, `:4442`, `app/docs/LEIS.md:79`, `:122`, `app/ponto/motor_calculo_v2.py:1960–1998`, `:3093–3112`.
-- **SEM DONO 2 — resíduo de trabalhadas e banco.** **28 pares** perdem **−56h41 (−56,69 h)** de trabalhadas sem delta de intra no mensal. `col504` concentra **−41h00 (−41,00 h)** em três competências, também refletidas no banco. Há ainda **15 pares** em que as duas quedas têm magnitudes diferentes, **2** em que só a intra cai e **1** com banco isolado. O contrato usa a duração cadastrada para deduzir a pausa e o mínimo para calcular o suprimido, então a igualdade dos deltas mensais não é exigida. Atribuir o resíduo por dia a **ESTRUTURA, CADASTRO ou BATIDA** requer os insumos diários da L-099 [nao verificado]. `diff_frota/comparacao.json:1773`, `:2266`, `:3474`, `:4842`, `app/ponto/motor_calculo_v2.py:2000–2026`, `:2062–2079`, `app/ponto/management/commands/e6_oraculo.py:53–70`, `:98–110`.
-
-**Batida fabricada e efeito fora da pausa.** O ramo lido exige as duas batidas reais nas bordas do turno, recorta a pausa cadastrada à janela efetiva e grava o desconto no objeto de cálculo. A pausa livre lança minutos sem criar uma janela. A criação, alteração ou reatribuição de batidas na frota [nao verificado]. A 8069 mostra efeito financeiro nas pontas do turno, compatível com o teto da L-093. A HE50 nova e o resíduo mensal são os sinais pendentes. Alteração efetiva de minutos fora da pausa [nao verificado]. `app/ponto/motor_calculo_v2.py:2028–2091`, `:2130–2138`, `:2511–2518`, `diff_frota/comparacao.json:14–18`, `:1228`, `:1773`.
-
-**Próximo passo.** Manter o apply parado enquanto se apuram as duas classes, depois preparar a reversão com SHA antes do apply autorizado. Outubro integra a medição, e o contrato V2 registra 09/10 só para Pauta DP. O `stamp_sha256` identifica o carimbo informado no anexo. Snapshot de reversão e carimbo conferido de forma independente [nao verificado]. `app/docs/BACKLOG.md:1962`, `:2767`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:20–24`, `diff_frota/comparacao.json:5659–5665`.
-
-## 03/12 16:27 · sessao 1b05f4df9e83 · RAMO2-HERANCA-VAO · leitura · origem=Code
-
-RESUMO: parte 2 | 8 ids 13 linhas com delta | exportada tocada: nao | proximo: juntar as 3 partes
-
-Os 13 deltas vêm do diff reproduzido em `r.md`, com as classes A/B/C preservadas. A sonda detalha 11 desses deltas nas competências correspondentes. Para 297 e 446, ela traz 11/2026, enquanto os deltas do diff são de 10/2026 e 12/2026, respectivamente. [r.md:3–17, anexo] [saida_p2.txt:1–8,15, anexo]
-
-**Exportação.** Nas seis combinações consultadas, empresas 2 e 3 × competências 10, 11 e 12/2026, `ExportacaoDominio = 0`, `competencia_entregue = false` e `exportada_tocada = false` antes e depois. Nenhuma combinação consultada acionou os três indicadores. A coluna **Exportada** reflete esse recorte. O vínculo de cada ID com a empresa está [nao verificado]. [saida_p2.txt:1–15, anexo] [app/folha/export.py:685–699]
-
-Na cópia, o item (c) está em [CORTES.md:654](/home/ronald/codex_ws/848b71c763f557cdb0b2801b80a3b81ca4c46556/app/docs/CORTES.md:654). A remoção do filtro entrega as batidas da borda ao motor. As anomalias são registradas no pareamento, antes do recorte pelo dia da jornada. [app/ponto/services/fechamento.py:389–399,1260–1266] [app/ponto/motor_calculo_v2.py:2522–2533,2651–2654]
-
-| ID colab | Competência | Empresa | Rubrica | Antes | Depois | Delta | Classe | Motivo pela regra | Exportada |
-|---:|:---:|---|---|---:|---:|---|:---:|---|---|
-| 297 | 10/2026 | [nao verificado] | `horas_reflexo_dsr` | 0,8367 h | 0,6529 h | ≈ −0 h 11 min (−0,1838 h) | A | A semana das extras e o divisor usam o dia publicado da jornada. Semana e contribuição exata em outubro [nao verificado]. [r.md:7, anexo] [saida_p2.txt:5, anexo] [app/ponto/motor_calculo_v2.py:2850–2874] | Não no recorte | [nao verificado]
-| 82 | 11/2026 | [nao verificado] | `horas_extras` | 8,18 h | 15,29 h | ≈ +7 h 07 min (+7,11 h) | C | Com a borda no pareamento, o turno de 20/11 fechou às 15:30 no próprio dia. A folga promovida gerou 426,55 min de dobra, somados ao total. [r.md:8, anexo] [saida_p2.txt:1, anexo] [app/ponto/services/fechamento.py:1121–1128] | Não no recorte |
-| 82 | 11/2026 | [nao verificado] | `horas_extras_100` | 6,96 h | 14,07 h | ≈ +7 h 07 min (+7,11 h) | C | A dobra da folga promovida de 20/11 também entra nas extras de 100%. [r.md:8, anexo] [saida_p2.txt:1, anexo] [app/ponto/services/fechamento.py:1121–1127] | Não no recorte |
-| 82 | 11/2026 | [nao verificado] | `horas_extras_100_feriado` | 6,96 h | 14,07 h | ≈ +7 h 07 min (+7,11 h) | C | A mesma dobra entra na rubrica de 100% de feriado. [r.md:8, anexo] [saida_p2.txt:1, anexo] [app/ponto/services/fechamento.py:1121–1126] | Não no recorte |
-| 82 | 11/2026 | [nao verificado] | `inconsistencias` | 3 | 2 | −1 ocorrência | B | A saída de 20/11 às 15:30 fechou a entrada das 06:57 e eliminou a anomalia de entrada sem saída. [r.md:9, anexo] [saida_p2.txt:1, anexo] | Não no recorte |
-| 114 | 11/2026 | [nao verificado] | `inconsistencias` | 8 | 7 | −1 ocorrência | B | Em 21/11, a batida das 19:09 passou a fechar o par iniciado às 09:58. O par foi recortado e a anomalia de entrada sem saída desapareceu. [r.md:10, anexo] [saida_p2.txt:2, anexo] | Não no recorte | [nao verificado]
-| 215 | 11/2026 | [nao verificado] | `horas_saida_antecipada` | 0 h | 1,05 h | +1 h 03 min (+1,05 h) | C | O par normal de 20/11 fechou às 18:01, com marco às 20:00. O teto reduziu a antecipada de 118,83 para 63,29 min, gravados como 1,05 h. [r.md:11, anexo] [saida_p2.txt:3, anexo] [app/ponto/services/fechamento.py:1162] | Não no recorte |
-| 215 | 11/2026 | [nao verificado] | `inconsistencias` | 3 | 2 | −1 ocorrência | B | A saída das 18:01 fechou a entrada de 20/11 às 11:04 e eliminou a anomalia. [r.md:12, anexo] [saida_p2.txt:3, anexo] | Não no recorte |
-| 215 | 11/2026 | [nao verificado] | `turnos_abertos` | 3 | 2 | −1 turno | C | O mesmo par normal de 20/11 passou de aberto a fechado dentro da competência. [r.md:13, anexo] [saida_p2.txt:3, anexo] [app/ponto/motor_calculo_v2.py:374–375] | Não no recorte | [nao verificado]
-| 278 | 11/2026 | [nao verificado] | `inconsistencias` | 1 | 0 | −1 ocorrência | B | Em 21/11, a batida das 15:45 passou a fechar o par iniciado às 08:03. O par foi recortado e a anomalia desapareceu. [r.md:14, anexo] [saida_p2.txt:4, anexo] | Não no recorte | [nao verificado]
-| 468 | 11/2026 | [nao verificado] | `inconsistencias` | 5 | 3 | −2 ocorrências | B | Em 21/11, as batidas das 17:15 e das 18:00 passaram de duas entradas sem saída a um par fechado, recortado da competência. [r.md:15, anexo] [saida_p2.txt:7, anexo] | Não no recorte |
-| 922 | 11/2026 | [nao verificado] | `horas_reflexo_dsr` | 0 h | 5,4463 h | ≈ +5 h 27 min (+5,4463 h) | A | A apuração semanal lê o dia publicado. A sonda mostra o par de 26/10 às 07:00 herdando 25/10 dos dois lados, com vão de cerca de 3 h 40 min. A contribuição exata por semana está [nao verificado]. [r.md:16, anexo] [saida_p2.txt:8, anexo] [app/ponto/motor_calculo_v2.py:2590–2629,2850–2874] | Não no recorte | [nao verificado]
-| 446 | 12/2026 | [nao verificado] | `inconsistencias` | 1 | 2 | +1 ocorrência | B | O diff registra uma anomalia líquida a mais, classificada como pareamento de borda. Dia e motivo em dezembro [nao verificado]. [r.md:17,19, anexo] [saida_p2.txt:6, anexo] | Não no recorte |
-
-_9996 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9999 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
