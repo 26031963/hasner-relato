@@ -1,3 +1,5 @@
+PAREI: censo-DESLIGADOS-RETIDOS-UNIVERSO | espera Codex
+
 PAREI: RAMO2-HERANCA-VAO | espera sombra (cron refazer+bloco 04:11; script da sonda por rubrica em voo, logs/RAMO2-HERANCA-VAO/sonda14) para a sonda pareada dos 13 IDs da comp11 e amostra dos 353 da comp12 (opus REPROVADO 03:18, LEI-AKITA 9 + L-099)
 
 SOLTA INVENTARIO-PELA-REGRA por INVENTARIO-SOLTA-0303-0245 (02:55): o freio CONSUMO-PELO-USAGE (2) esta revogado pelo PARALELO-24H-0303-0110 para medida; volta de cura do red_C4 (logs/INVENTARIO-PELA-REGRA/red_C4/falhas.txt) + os 6 BLOQUEIA do ver_C4 na proxima vaga Codex construtor
@@ -11380,6 +11382,10 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**03/12 04:46:48 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:ec65bf4ac0 (53 car., na trilha privada)
+
+**03/12 04:40:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4e1c7cac9e (96 car., na trilha privada)
+
 **03/12 04:27:21 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:3861976548 (53 car., na trilha privada)
 
 **03/12 04:25:56 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0d58cad1e3 (127 car., na trilha privada)
@@ -17852,3 +17858,8 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 04:34 DESPACHO SITUACAO-LEITOR-CRU: dossie1 (censo leitores de Colaborador.situacao cru x esta_desligado, RED, quem-mais-le) -> Codex leitura | construtor depois -> Codex. DESPACHO DESLIGADOS-RETIDOS-UNIVERSO: dossie1 (universo do contador desligados_retidos, rotulo x conta, leitores) -> Codex leitura (VAGA-NUNCA-OCIOSA, triagem BACKLOG:739-740)
 - 04:40 colhido E4C-F5-82-FALTA c13/r.rc (04:34) -- verde, commit 4ed92a996 na wt; inteira13 em voo (job 1203043704_4ed92a99)
 - 04:40 colhido CRON-NAO-CABE-SOMBRA-87-MIN c1/r.rc (04:35) -- verde; medidor le o crontab instalado; RED-CERTO base rc=1 (3 FAIL) / cura rc=0; commit 84f240832 na wt; proximo: suite pre-opus
+- 04:40 colhido INVENTARIO-PELA-REGRA inteira8/r.rc (04:38) -- VERMELHO 1 failure em 18741 (job 1203042045_4c0cc32a); triagem da falha ao Codex antes da proxima volta
+- 04:40 colhido SITUACAO-LEITOR-CRU dossie1/r.rc (04:39) -- RESUMO achado: RED do fio e dos dois refreshes, selo de delegacao nos vetos, decisao de escopo dos filtros de dinheiro (inteligencia/resumo.py:61, api/views.py:116, folha/export.py:918); proximo: construtor c1
+- 04:42 superado INVENTARIO-PELA-REGRA triagem8/r.rc (04:40) -- rc 2 'pergunta ilegivel': o wrapper pede a pergunta em ARQUIVO; relancada em triagem8b com pergunta.txt
+- 04:44 colhido INVENTARIO-PELA-REGRA triagem8b/r.rc (04:43) -- vermelho: gabarito CMP-12 sem `protestos: ()` (test_inventario_competencia.py:462); construtor c9 na wt
+- 04:44 colhido DESLIGADOS-RETIDOS-UNIVERSO dossie1/r.rc (04:41) -- achado: cura B (chave desligados_retidos_por_furo_espelho, fora_da_folha.py:165); construtor c1 do RED na wt
