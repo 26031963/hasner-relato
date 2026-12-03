@@ -1,12 +1,17 @@
 PAREI: censo-RESOLVER-PASSA-NA-FRENTE | espera Codex
+ESPERANDO: Codex censo RESOLVER-PASSA-NA-FRENTE (construtor c1_0303 recusado rc 2 PRE_CHECK sem CENSO; wt-codex-resolver-passa-na-frente-091238 sobre 57796e460) | pid=2403948 | arquivo=logs/RESOLVER-PASSA-NA-FRENTE/censo_0303/r.rc
+ESPERANDO: Codex verificador mut_v19 ABONO-X-SAIDA-ANTECIPADA (volta19 29478d2c7; mut.json para o red_v19) | pid=2398647 | arquivo=logs/ABONO-X-SAIDA-ANTECIPADA/mut_v19/r.rc
+ESPERANDO: Codex verificador mut_c15 RAZAO-DA-SOBRA (c15 ea98b6dc9; mut.json para o red_c15) | pid=2398653 | arquivo=logs/RAZAO-DA-SOBRA/mut_c15/r.rc
+ESPERANDO: sombra_v9 TURNO-ABERTO-CLASSE (refazer + bloco + ensaio ta_apply_v11; SOMBRA-PORTAO-0303-0820) | pid=2407589 | arquivo=logs/TURNO-ABERTO-CLASSE/sombra_v9/r.rc
+ESPERANDO: inteira_comb pre-opus INVENTARIO-PELA-REGRA (main 57796e460 + 62abe6faa em merge aberto na wt-codex-inventario-pouso-091551, arvore 7a11930e9; o merge foi recusado pelo B3 rc 3: ERRO-BOBO era arvore=6a9cac3c4, a combinada inclui o delta da C7 -> opus final novo na arvore combinada) | pid=2411416 | arquivo=logs/INVENTARIO-PELA-REGRA/inteira_comb/r.rc
+ESPERANDO: inteira22 pouso RAMO2-HERANCA-VAO (wt-codex-heranca-pouso-091551 4b988a940 = main + 4711b77fc; wt antes = wt-codex-heranca-antes-091551) | pid=2410186 | arquivo=logs/RAMO2-HERANCA-VAO/inteira22/r.rc
+ESPERANDO: Codex leitura ACORDA fatia 2 (rascunho bin/ + RED + mutantes; ACORDA-FATIA2-0303-0810) | pid=2416128 | arquivo=logs/CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA/fatia2/r.rc
+ESPERANDO: Codex sonda smoke C7-TELA-ADMIN-ENCERRA (so leitura em prod: colab com disputa aberta e 2+ perguntas vivas, so id) | pid=2424004 | arquivo=logs/C7-TELA-ADMIN-ENCERRA/sonda_smoke/r.rc
+lei: PERGUNTA-DUPLICATA-1110 DOSSIE 1 (09:09, logs/PERGUNTA-DUPLICATA-1110/DOSSIE/r.md; universo integral, nao a D8 nem os 6 RED) -- com identidade provada pela D8 e admin_decidiu com resposta na SEM, a decisao de merito segue efetiva depois da saida da SEM; D8, E1-V9 e O168/L-130 lidos e citados como nao respondendo
 
 RESPONDIDA por RAMO2-LEI-A-0303-0755 (07:55; lei no CORTES, o (c) entra na obra, portoes DIFF 10/11/12 + reversao SHA + lista ao Fernando): PAREI: ! RAMO2-HERANCA-VAO | espera Ronald: a heranca NAO SEPARA do (c) (volta21): com _batidas_na_borda_do_feriado como no main (b81fa076e:fechamento.py:170) o RED de 20/11 cai de 240+300 para 240 min -- o filtro consulta o vinculo da fatia e tira o 2o par (06h-11h de 21/11, vao de 4h) antes da heranca do motor (motor_calculo_v2.py:2595); qual regra prevalece nesse dia; logs/RAMO2-HERANCA-VAO/volta21/r.md
-ESPERANDO: pouso14 RE-POUSO C7-TELA-ADMIN-ENCERRA (revert do revert 57796e460 + deploy.sh; depois smoke ao Fernando, RESOLVER, ACORDA fatia 2, RAMO2-HERANCA-VAO, INVENTARIO, sombra_v9 TURNO) | pid=2390310 | arquivo=logs/C7-TELA-ADMIN-ENCERRA/pouso14/r.rc
 ESPERANDO: red_c2y RED-CERTO RAMO2-B-EM-TURNO-QUE-CRUZA (c2y f4ac27a9c, 4 mutantes) | pid=2388352 | arquivo=logs/RAMO2-B-EM-TURNO-QUE-CRUZA/red_c2y/r.rc
-ESPERANDO: Codex construtor RAZAO-DA-SOBRA c15 (B3 liberado ORDEM-ACERTO-0303-0850 (4)) | pid=2343126 | arquivo=logs/RAZAO-DA-SOBRA/c15/r.rc
 ESPERANDO: red4 RED-CERTO FIO-DUP (c3 b41a8cc78, 2 mutantes) | pid=2368223 | arquivo=logs/FIO-DUP/red4/r.rc
-ESPERANDO: Codex construtor ABONO-X-SAIDA-ANTECIPADA volta19 (contra-exemplo (a) do opus_final19 + casos C4 C5 C6) | pid=2352425 | arquivo=logs/ABONO-X-SAIDA-ANTECIPADA/volta19/r.rc
-ESPERANDO: Codex DOSSIE PERGUNTA-DUPLICATA-1110 (ESPINHA, ORDEM-ACERTO-0303-0850 (2)) | pid=2375834 | arquivo=logs/PERGUNTA-DUPLICATA-1110/DOSSIE/r.rc
 ESPERANDO: inteira18 pre-opus E4C-F5-82-FALTA (c16 dfb96e003; red17 RED-CERTO verde) | pid=2350380 | arquivo=logs/E4C-F5-82-FALTA/inteira18/r.rc
 ESPERANDO: inteira5 pre-opus SITUACAO-LEITOR-CRU (c5 90e4e083a, so testes) | pid=2350895 | arquivo=logs/SITUACAO-LEITOR-CRU/inteira5/r.rc
 ESPERANDO: red10 RED-CERTO FIM-DE-SEMANA-JA-OS-6-DO-RETRATO (c1_balde 7a6449c79, 5 mutantes) | pid=2351616 | arquivo=logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/red10/r.rc
@@ -63,6 +68,11 @@ DESPACHO DESTRAVA-0303-0645: RAIOX cura do laudo (raiox_export le furos_por_dia,
 - 09:01 colhido DESLIGADOS-RETIDOS-UNIVERSO inteira6/r.rc (08:56) rc=0: inteira verde sobre a1835862a (c5); red5 RED-CERTO verde; opus final novo lancado (opus_final6; o anterior, que reprovou a c1, foi para opus_final_c4ant)
 - 09:01 colhido FIO-DUP c3/r.rc (08:56) rc=0: _gate_conversa_do_pai sem o filtro de categoria (O168 vale para toda categoria), 7 casos novos em test_fechar3_troca_escala_gate.py, 0 except; commit b41a8cc78 na wt-codex-fio-dup-084834; red4 lancado (pid 2368223, 2 mutantes + teto de query do selo chokepoint)
 - 09:01 PISTA3-CHROMIUM-SAI c10 relancada 08:58 (pid 2366567; rc 75 anterior em c10/r.rc75_0853)
+- 09:15 colhido C7-TELA-ADMIN-ENCERRA pouso14/r.rc (09:09) rc=0: repouso 57796e460 deploy ok (3 cascas, importerror_500=0); falta smoke ao Fernando
+- 09:15 colhido PERGUNTA-DUPLICATA-1110 DOSSIE/r.rc (09:09) rc=0: padrao Idempotencia pela chave do fato; 0 perguntas de lei na D8 e nos 6 RED, 1 no universo integral (linha lei: no topo); travada por FIO-DUP (models.py) e E4C (fio.py)
+- 09:15 colhido ABONO-X-SAIDA-ANTECIPADA volta19/r.rc (09:00) rc=0: commit 29478d2c7 na wt 045441 (0 except); mut_v19 lancado
+- 09:15 colhido RAZAO-DA-SOBRA c15/r.rc (09:03) rc=0: commit ea98b6dc9 na wt 121013 (17 arquivos; juizes novos com corte ORDEM-ACERTO (4); HTML==PDF com banco [nao verificado]); mut_c15 lancado
+- 09:15 RESOLVER-PASSA-NA-FRENTE c1_0303 recusado rc 2 PRE_CHECK (CENSO sem decisoes no brief vivo v0815/brief_v3.md); censo_0303 lancado 09:14
 - 09:10 colhido C7-TELA-ADMIN-ENCERRA ensaio14/r.rc (09:09) rc=0: sombra OK diverge=0 erros=0; pouso14 lancado 09:09 (lanca.sh ajustado ao HEAD 3f8f5dfd1 e a guarda de arvore sem .claude/, copia em pouso14/lanca.sh.0850); revert do revert = 57796e460
 - 09:09 colhido RAMO2-B-EM-TURNO-QUE-CRUZA mut_c2y/r.rc (09:07) rc=0: 4 ancoras de codigo (L111, entrada efetiva, marco da base, censo AST); aridade e hash sem mutante de codigo; red_c2y lancado (pid 2388352)
 - 09:03 colhido RAMO2-B-EM-TURNO-QUE-CRUZA c2y/r.rc (09:01) rc=0: aridade reler, L-111 orfao fora da base da HE, pausa na borda nos dois recortes, hash do Partido, censo AST 564->550; 0 except; commit f4ac27a9c na wt-codex-ramo2-b-em-turno-que-cruza-084712; mut_c2y (ancoras, Codex) lancado 09:01
@@ -11497,6 +11507,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 **PERGUNTA DE LEI -- O DIA DA DEMISSAO E APURAVEL COMO FURO? A LEI ESCRITA NAO RESPONDE (10:0x).** Antes de abrir fatia nova fui atras do bug, que pela LEI-AKITA 6 vem primeiro. **NAO HA bug de universo no codigo de HOJE**, e duas leituras dizem isso: (a) `ponto/services/dia_pago.py:259-263` (O140) da linha a TODO dia de furo ainda que sem uma hora -- `_linha(d)` dentro de `for d in (_furos or ())` --, entao furo SEM linha nao existe no codigo de hoje; (b) o gravado da 09 tem **10.759 das 10.893 linhas com `furo_apurado` NULL**, que no idioma declarado na docstring de `lavrar` e `furos_do_motor=None`, *"nao perguntei"*: a 09 foi lavrada por chamador que ainda nao passava furo. E o CLAMP da borda (defeito 2 do `9632cdbd`) explica no maximo **1 dos 28**, porque 27 dos 28 dias TEM celula (`celula_trabalho_true=28`, `sem_celula=1`). Logo criar a linha que falta e **RELAVRAR a 09**, o PROIBIDO da L-092 -- nao e cura de universo, e por isso nao jumpa a fila como bug provado. O QUE SOBRA E PERGUNTA DE LEI, e eu nao a proponho (L-117): **19 dos 28 dias sao exatamente o dia da demissao, e a celula desse dia diz trabalho=True**. O seu corte de 19/10 `DESLIGADO-FORA-DA-JANELA-APOSENTA-A-LINHA` **nao responde**: ele e literal sobre `data_demissao` **ANTERIOR** a janela (*"sai do universo de derivacao"*), e aqui a demissao cai DENTRO da competencia. Se o dia da demissao e previsto, o furo e real e o dono e CADASTRO/BATIDA; se nao e, o motor chama furo **19 dias que nao existem** -- e ai o furo mente para todo desligado da frota, nao so na 09. A fila SEGUE (PAREI-DE-LEI-NAO-DEVOLVE-TURNO): a linha esta no BACKLOG (`MOTOR-CHAMA-FURO-DIA-QUE-A-LAVRATURA-DA-09-NAO-COBRE`) e **nada se aplica na 09**.
 
 ## ALARMES DA ESTEIRA
+
+**03/12 09:17:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:93d0a4500a (3249 car., na trilha privada)
 
 **03/12 09:12:39 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:626d43e037 (50 car., na trilha privada)
 
