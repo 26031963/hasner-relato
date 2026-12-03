@@ -1,7 +1,353 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 11:53** · publicado em **03/12/2026 11:56** (UTC-3)
+> Ultima resposta processada: **03/12/2026 12:05** · publicado em **03/12/2026 12:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 12:05 · sessao 7d591589f3e3 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+**RESUMO — L-031 aplicada na cópia. Com `False`, a pausa sem batidas deduz 60 min e gera 0 de intra e de HE pela pausa. Com `True`, indeniza os 60 min suprimidos.** `app/ponto/motor_calculo_v2.py:2056` · `app/ponto/tests/test_he_intra_dobrada.py:95`
+
+A decisão é única para 12x36 e comercial. O motor consulta `escala_vigente`, que usa `vinculo_do_dia`, e lê a pausa do DNA pelo vínculo. A cura exige um turno fechado com apenas as duas batidas de borda. `_intra_minima` continua calculando o mínimo e `_limite_com_suprimido` continua limitando a HE pela intra apurada. A pergunta segue pela fábrica chamada pelo cartório. `app/ponto/motor_calculo_v2.py:1960` · `app/ponto/motor_calculo_v2.py:2000` · `app/ponto/motor_calculo_v2.py:2028` · `app/ponto/motor_calculo_v2.py:3013` · `app/ponto/motor_calculo_v2.py:3489` · `app/escala/servico_jornada.py:62` · `app/ponto/services/cartorio.py:1073`
+
+| Item | Sítio | RED na base `edf254f7d` | Mutante | rc |
+|---|---|---|---|---|
+| A · `False`, pausa ausente | `app/ponto/tests/test_he_intra_dobrada.py:95` | Intra de 60 min, esperados 0, nos dois motores | Trocar a leitura da flag por `True` na condição. Volta a indenizar 60 min com `False`. | Base 1 · cura 0 · mutante 1 |
+| B · `True`, pausa ausente | `app/ponto/tests/test_he_intra_dobrada.py:95` | Controle verde na base. 720 min trabalhados, 60 de intra e 0 de HE. | Acrescentar `and False` à leitura da flag. A pausa passa a ser pré-assinalada também com `True` e a intra cai para 0. | Cura 0 · mutante 1 |
+| C · Pausa completa e fronteira da curta | `app/ponto/tests/test_he_intra_dobrada.py:97` | Controles verdes na base com as duas flags. Completa deduz 60 min. Curta de 30 min deduz 30 e indeniza 30. | Remover a exigência de duas batidas. A pausa de 5 min passa indevidamente a pré-assinalada com `False`. | Cura 0 · mutante 1 |
+| Selo invertido | `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:152` | Encontrou 0 leituras da flag, esperada 1. | Trocar a leitura por `True` remove a única leitura e derruba o selo. | Base 1 · cura 0 · mutante 1 |
+| Partes, previsto e idempotência | `app/ponto/tests/test_he_intra_dobrada.py:103` | Conferidos na mesma matriz. Previsto de 660 min para todos os casos. | Cobertos pela matriz acima. | Cura 0 |
+
+Os três módulos vizinhos passaram no ensaio isolado com persistência em memória, **18 testes, rc 0**. A suíte Django encerrou com **rc 1** no import de `django.core`, antes de executar os testes. A certificação pelo Code e pelo opus fica **[nao verificado]**. `app/manage.py:11` · `app/ponto/tests/test_he_intra_dobrada.py:78` · `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:152` · `app/ponto/tests/test_intervalo_ausente.py:22`
+
+**Leitores.** `DiaPago` soma o valor do motor para lavrar a rubrica. O espelho exibe a rubrica lavrada e agrega o resultado do motor no resumo. `porta_export` lê o lavrado na conferência e usa o valor apurado no vigia de rubricas. O TXT lê `FechamentoMensal.horas_intra_indenizada`. Também há leituras no PDF, no calculador e no DIFF. `app/ponto/services/dia_pago.py:210` · `app/ponto/services/dia_pago.py:958` · `app/ponto/services/espelho.py:104` · `app/ponto/services/espelho.py:836` · `app/folha/porta_export.py:550` · `app/folha/porta_export.py:603` · `app/folha/export.py:462` · `app/relatorios/pdf_espelho.py:850` · `app/ponto/calculador/regras.py:417` · `app/ponto/management/commands/diff_calculador.py:254`
+
+**DIFF 10/11/12 na sessão da sombra [nao verificado].** O comando usa o fechamento em leitura e desliga a cura em memória para medir a coluna `HOJE`. `app/config/settings/sombra.py:47` · `app/ponto/services/diff_frota.py:45` · `app/ponto/motor_calculo_v2.py:2028`
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 DJANGO_SETTINGS_MODULE=config.settings.sombra \
+python3 manage.py tenant_command shell --schema=juliani --command "$(cat <<'PY'
+import json
+from unittest.mock import patch
+
+from django.db import connection
+from ponto.management.commands.aplicar_09_corte_b import CAMPOS
+from ponto.models import FechamentoMensal
+from ponto.motor_calculo_v2 import MotorBase
+from ponto.services import diff_frota
+
+with connection.cursor() as cursor:
+    cursor.execute('SELECT current_database()')
+    if cursor.fetchone()[0] != 'sombra':
+        raise SystemExit('Banco diferente de sombra')
+
+campos = tuple(c for c in CAMPOS if c not in ('mes', 'ano'))
+regra = MotorBase._intervalo_pre_assinalado
+
+def ligar(*_):
+    MotorBase._intervalo_pre_assinalado = regra
+
+for mes in (10, 11, 12):
+    empresas = list(FechamentoMensal.objects.filter(mes=mes, ano=2026)
+                    .order_by().values_list('colaborador__empresa_id', flat=True).distinct())
+    for empresa in sorted(set(empresas) - {None}):
+        with patch.object(MotorBase, '_intervalo_pre_assinalado', lambda *_: (None, ())):
+            dados = diff_frota.medir(mes, 2026, [empresa], ligar, campos=campos,
+                                     motivo_exportada='DIFF L-031 em sombra')
+        soma, _, por_colab = diff_frota.somar(*dados, campos)
+        print(json.dumps(dict(mes=mes, empresa=empresa, comparados=diff_frota.comparados(*dados),
+                              soma=soma, por_colab=por_colab)))
+PY
+)"
+```
+
+```text
+OBRA: INTERVALO-PRE-ASSINALADO-CONTRATO
+
+Aplicar L-031 à pausa sem batidas pelo cadastro do vínculo do dia.
+
+LEI-AKITA: origem=app/ponto/motor_calculo_v2.py:2058, testemunha=TipoEscala.intervalo_indenizavel pelo DNA do dia, RED=test_RED_L031_pausa_ausente_obedece_ao_vinculo_do_dia + test_ESTRUTURAL_o_motor_LE_intervalo_indenizavel, quem-mais-le=total mensal/limite de HE/dobra do motor + DiaPago + porta_export + espelho/PDF + calculador + DIFF, juizes novos=0, padrao=celula soberana / fonte unica
+```
+
+## 03/12 12:03 · sessao b22b24b8ef29 · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · leitura · origem=Code
+
+RESUMO — Patch com os casos 9–15 do selo ACORDA e sete mutantes independentes. [bin/tests/test_acorda.sh:426](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/tests/test_acorda.sh:426)
+
+~~~diff
+diff --git a/bin/tests/test_acorda.sh b/bin/tests/test_acorda.sh
+--- a/bin/tests/test_acorda.sh
++++ b/bin/tests/test_acorda.sh
+@@ -424,7 +424,150 @@
+ )
+ 
++# bin/acorda.py:29-30.
++caso_9() (
++  set -e
++  _arvore 9
++  _publica red 0
++  _plano red inteira
++  sed 's/^- estado: armada$/- estado: aberta/' "$O/PROXIMO.md" > "$O/PROXIMO.md.novo"
++  mv -T -- "$O/PROXIMO.md.novo" "$O/PROXIMO.md"
++  _passa
++  _rastro
++  _quieto 0
++  _plano red inteira
++  _passa
++  _espera_contador 1
++  _rastro "$(_par red inteira)"
++)
++
++# bin/acorda.py:29-30.
++caso_10() (
++  set -e
++  _arvore 10
++  _publica red 0
++  _plano red inteira
++  sed 's/^- quem: pista$/- quem: sessao/' "$O/PROXIMO.md" > "$O/PROXIMO.md.novo"
++  mv -T -- "$O/PROXIMO.md.novo" "$O/PROXIMO.md"
++  _passa
++  _rastro
++  _quieto 0
++  _plano red inteira
++  _passa
++  _espera_contador 1
++  _rastro "$(_par red inteira)"
++)
++
++# bin/acorda.py:25-28.
++caso_11() (
++  set -e
++  _arvore 11
++  _publica red 0
++  _plano red inteira
++  {
++    cat "$O/PROXIMO.md"
++    printf '%s\n' '- estado: armada'
++  } > "$O/PROXIMO.md.novo"
++  mv -T -- "$O/PROXIMO.md.novo" "$O/PROXIMO.md"
++  _passa
++  _rastro
++  _quieto 0
++  _plano red inteira
++  _passa
++  _espera_contador 1
++  _rastro "$(_par red inteira)"
++)
++
++# bin/acorda.py:53-58; bin/pausar.sh:34-40,49-63,74-91.
++caso_12() (
++  set -e
++  _arvore 12
++  mkdir -p "$A/bin"
++  cp "$R/bin/pausar.sh" "$A/bin/"
++  _publica red 0
++  _plano red inteira
++  pausa="$A/logs/acorda/pausada"
++  timeout -k 1 10 bash "$A/bin/pausar.sh" "$pausa" selo pulso soltar >/dev/null
++  [[ -f "$pausa" ]]
++  _passa
++  _rastro
++  _quieto 0
++  timeout -k 1 10 bash "$A/bin/pausar.sh" --soltar "$pausa" selo >/dev/null
++  [[ ! -e "$pausa" && ! -L "$pausa" ]]
++  _passa
++  _espera_contador 1
++  _rastro "$(_par red inteira 1)"
++)
++
++# bin/acorda.py:38-39.
++caso_13() (
++  set -e
++  _arvore 13
++  _publica red 0
++  _plano red inteira
++  _publica inteira 0
++  _passa
++  _rastro
++  _quieto 0
++  rm -- "$O/inteira/r.rc"
++  _passa
++  _espera_contador 1
++  _rastro "$(_par red inteira)"
++)
++
++# bin/acorda.py:35-41. O r.rc de entrada da mesma etapa tambem e o recibo
++# do lancador. Isole a consulta ao recibo para exercitar o portao de diretorio.
++caso_14() (
++  set -e
++  _arvore 14
++  _lancador red
++  _publica red 0
++  _plano red red
++  passa_sem_marcador() {
++    SELO_CONTADOR="$C" timeout -k 1 10 python3 -B - "$R/bin/acorda.py" "$A" "$O/$1/r.rc" <<'PY'
++import os
++import runpy
++import sys
++
++script, raiz, recibo = sys.argv[1:]
++lexists_real = os.path.lexists
++
++def lexists(caminho):
++    return os.fspath(caminho) != recibo and lexists_real(caminho)
++
++os.path.lexists = lexists
++sys.argv = [script, '--raiz', raiz, '--uma-vez']
++runpy.run_path(script, run_name='__main__')
++PY
++  }
++  passa_sem_marcador red
++  _rastro
++  _quieto 0
++  _plano red inteira
++  passa_sem_marcador inteira
++  _espera_contador 1
++  _rastro "$(_par red inteira)"
++)
++
++# bin/acorda.py:15-16,40.
++caso_15() (
++  set -e
++  _arvore 15
++  _publica red 0
++  _plano red inteira
++  mv -T -- "$O/inteira/lanca.sh" "$O/inteira/lanca.real"
++  ln -s -- lanca.real "$O/inteira/lanca.sh"
++  _passa
++  _rastro
++  _quieto 0
++  rm -- "$O/inteira/lanca.sh"
++  mv -T -- "$O/inteira/lanca.real" "$O/inteira/lanca.sh"
++  _passa
++  _espera_contador 1
++  _rastro "$(_par red inteira)"
++)
++
+ falhou=0
+-for n in {1..8}; do
++for n in {1..15}; do
+   "caso_$n"
+   rc=$?
+   if (( rc == 0 )); then
+~~~
+
+| Mutante | Patch | Caso que morre |
+|---|---|---|
+| Remove a exigência de `estado: armada` | `mutante 9` | 9, plano com `estado: aberta`. [bin/acorda.py:29](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:29) |
+| Remove a exigência de `quem: pista` | `mutante 10` | 10, plano com `quem: sessao`. [bin/acorda.py:29](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:29) |
+| Remove a rejeição de campo duplicado | `mutante 11` | 11, duas linhas idênticas de `estado`. [bin/acorda.py:26](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:26) |
+| Remove o retorno quando `pausada` existe | `mutante 12` | 12, `_passa` durante a pausa. [bin/acorda.py:55](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:55) |
+| Remove a consulta ao `r.rc` do lançador | `mutante 13` | 13, `inteira/r.rc` já presente. [bin/acorda.py:38](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:38) |
+| Remove a exigência de diretórios distintos | `mutante 14` | 14, `red/r.rc` e `red/lanca.sh` na mesma etapa. [bin/acorda.py:38](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:38) |
+| Remove a comparação com o caminho resolvido | `mutante 15` | 15, `lanca.sh` é um symlink para um arquivo regular. [bin/acorda.py:16](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:16) |
+
+Cada chamada de `mutante` emite um diff independente para stdout e exige que o trecho original apareça uma única vez. [bin/acorda.py:15](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:15) [bin/acorda.py:26](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:26) [bin/acorda.py:38](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:38) [bin/acorda.py:55](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:55)
+
+```bash
+mutante() {
+  python3 -B - "$1" <<'PY'
+import difflib
+import sys
+from pathlib import Path
+
+arquivo = 'bin/acorda.py'
+portao = "    if (campos.get('- estado'), campos.get('- quem')) != ('armada', 'pista'):\n"
+recibo = "os.path.lexists(lanca.with_name('r.rc'))"
+etapa = 'rc.parent == lanca.parent'
+linha = f'    if {etapa} or {recibo}:\n'
+mutantes = {
+    '9': (portao, "    if campos.get('- quem') != 'pista':\n"),
+    '10': (portao, "    if campos.get('- estado') != 'armada':\n"),
+    '11': ('            if chave in campos:\n                return None\n', ''),
+    '12': ("        if os.path.lexists(registro / 'pausada'):\n            return\n", ''),
+    '13': (linha, f'    if {etapa}:\n'),
+    '14': (linha, f'    if {recibo}:\n'),
+    '15': ('    return p.is_file() and p.resolve() == p\n', '    return p.is_file()\n'),
+}
+antes, depois = mutantes[sys.argv[1]]
+fonte = Path(arquivo).read_text()
+count = fonte.count(antes)
+assert count == 1, (sys.argv[1], count)
+mudado = fonte.replace(antes, depois, 1)
+sys.stdout.writelines(difflib.unified_diff(
+    fonte.splitlines(keepends=True), mudado.splitlines(keepends=True),
+    fromfile='a/' + arquivo, tofile='b/' + arquivo,
+))
+PY
+}
+```
+
+No caso 14, o `r.rc` de entrada também é o `r.rc` consultado para o lançador. O teste substitui `lexists` apenas para esse caminho. Com a consulta real, M14 ainda barra o lançamento pelo `r.rc` existente. [bin/acorda.py:35](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:35) [bin/acorda.py:38](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:38)
+
+Os oito diffs passaram em `git apply --check` na cópia local, e o selo proposto passou em `bash -n`. Na simulação em memória de `_passagem`, cada negativo barrou no original, lançou com seu mutante e lançou no controle positivo com o original. [bin/tests/test_acorda.sh:426](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/tests/test_acorda.sh:426) [bin/acorda.py:52](/home/ronald/codex_ws/f3eec50ef54c6265f20c17cbd6aa5c97bb14582d/bin/acorda.py:52)
+
+Execução integral do selo com `mktemp`, vínculo da cópia ao hash informado e cotejo com `fatia2/r.md` [nao verificado].
+
+## 03/12 12:01 · sessao fb9db13640ca · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
+
+RESUMO — A tarefa do dia publica o fio único da retenção. A Folha e os vigias leem a mesma porta. [tarefa_do_dia.py:773](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-080355/app/chamados/services/tarefa_do_dia.py:773) · [portas_retencao.py:93](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-080355/app/folha/portas_retencao.py:93) · [vigia_fio.py:636](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-080355/app/chamados/services/vigia_fio.py:636)
+
+| Item | Sítio | RED | Mutante | rc |
+|---|---|---|---|---|
+| 1 e 3 · Fio único | `chamados/services/tarefa_do_dia.py:773` | Em 10/11 a base publica `colab/porta_app` na tarefa. Em 25/10 publica `nada`. O Retrato publica `admin/porta_acao` nos dois. `folha/tests/test_os6_fio_unico_sem_banco.py:103` | Suprimir a publicação da ação do DP. Em ensaio separado, retirar o seletor de `espelho_indefinida` da tabela. | Base **1** / cura **0** / ambos **1** |
+| 1 · Tabela única | `folha/portas_retencao.py:42`, `chamados/services/tarefa_do_dia.py:890` | Retirar a tela de férias da tabela ainda deixa o bloqueio antigo publicar o botão. `folha/tests/test_os6_fio_unico_sem_banco.py:173` | Repor a tabela local `alvos` em `publicacao_do_bloqueio`. | Base **1** / cura **0** / mutante **1** |
+| 2 · Escritor | `ponto/services/cartorio.py:1910` | A ata entregue à lavra perde os IDs `[41, 42]`. `ponto/tests/test_os6_lastro_sem_banco.py:17` | Apagar a atribuição de `ata['chamados_acusadores']`. | Base **0** / cura **0** / sem a regra **1** |
+| 2 · Propagador | `folha/export.py:1410` | O dia retido devolve `()` onde a ata fornece `(41, 42)`. `ponto/tests/test_os6_lastro_sem_banco.py:42` | Fazer `_retem` devolver `()` no campo `chamados_acusadores`. | Base **0** / cura **0** / sem a regra **1** |
+| 4 · Legado e L-129 | `folha/portas_retencao.py:251`, `folha/tests/test_l129_fora_da_folha_so_le_a_tarefa.py:16` | O Retrato antigo com fio lavrado perde o endereço da ausência. O teste restaurado exige o filtro pelo colaborador da linha. `folha/tests/test_retrato_porta_pelo_motivo.py:510` | Esvaziar a leitura de `destinos_retencao` no legado. | Base **1** / cura **0** / mutante **1** |
+| 5 · Ata exportada | [`r.md`](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-080355/app/r.md:3) | Leitura da guarda em `ponto/portas/celula.py:1095`. | — | — |
+
+O smoke em memória passou com balde **Admin** e os botões de 01/11 **Conferir chamado**, 10/11 **Conferir ausência**, 25/10 **Plano de Folgas** e 31/10 **Validar no fio**. Para os dois dias com tela do DP, os testes fornecem a mesma célula aos leitores e verificam a porta consumida por cada um. [Casos do smoke](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-080355/app/folha/tests/test_os6_fio_unico_sem_banco.py:103) · [Paridade dos leitores](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-080355/app/folha/tests/test_os6_fio_unico_sem_banco.py:162) [nao verificado]
+
+**Execução local:** 108 testes sem banco passaram, além de 22 verificações com dublês de Django, incluindo o selo L-129. A suíte Django completa e o smoke em produção ficam [nao verificado]. [Selos dos leitores](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-080355/app/chamados/tests/test_e3_r3_c6_sem_banco.py:218) · [L-129](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-080355/app/folha/tests/test_l129_fora_da_folha_so_le_a_tarefa.py:78) [nao verificado]
+
+Se a célula é relavrada entre leituras, o botão segue a porta publicada pela tarefa sobre a célula carregada. O `censo_alcance` também conta a rota publicada para `c5`. [Teste de relavra](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-080355/app/folha/tests/test_retrato_porta_pelo_motivo.py:472) · [Contagem do vigia](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-080355/app/chamados/services/vigia_fio.py:636) [nao verificado]
+
+```text
+Publica o fio do dia retido pela tarefa do dia
+
+OBRA: FIM-DE-SEMANA-JA-OS-6-DO-RETRATO
+LEI-AKITA (origem=chamados/services/tarefa_do_dia.py:773 via porta_da_tarefa,
+testemunha=folha/fora_da_folha.py:222 e folha/portas_retencao.py:93,
+RED=test_os6_fio_unico_sem_banco.py:103/173/188 e test_os6_lastro_sem_banco.py:17/42,
+quem-mais-le=vigia_fio.censo/censo_alcance + pautas_dos_discordantes + furo_sem_canal + cadastro_realidade,
+juizes novos=0, padrao=Single Source of Truth)
+```
+
+## 03/12 12:00 · sessao f2ea0314e9f9 · ABONO-X-SAIDA-ANTECIPADA · construtor · origem=Code
+
+RESUMO — A relavra pelo cartório recuperou os 240 minutos de C1 no teste em memória. Os quatro testes novos deram `rc 1` na base e `rc 0` com a cura. [test_relavra_abono_parcial.py](/home/ronald/wt-codex-abono-x-saida-antecipada-045441/app/ponto/tests/test_relavra_abono_parcial.py:149) [nao verificado]
+
+A grade persistida é o JSON `CelulaDia.ata`. O cartório monta a grade da jornada com batidas apuráveis e parciais pagas, copia `minutos_abonados` em `ata_do_dia` e grava pela porta `lavrar_veredito`. A folha lê essa ata via `grade_da_celula`. `dia_pago` recebe os minutos persistidos. `escala/models.py:1791` · `escala/utils.py:1234,2161` · `ponto/services/cartorio.py:788,1210,1922` · `ponto/portas/celula.py:1069` · `folha/export.py:329` · `escala/services/leitor_celula.py:433` · `ponto/services/dia_pago.py:431`
+
+O modo `--abono-parcial` do comando existente seleciona, dentro da competência, os dias cujo abono projetado é positivo. Ele pula a competência exportada e imprime `exportadas_puladas`. O recorte mantém os eventos das atas lavradas e deixa as varreduras E2 e de cluster fora desse ato. `ponto/management/commands/processar_cartorio.py:32,51,77,96` · `ponto/services/cartorio.py:1022,1071,1215` · `ponto/portas/celula.py:994`
+
+| Item | Sítio | RED na base | Mutante rejeitado | rc base / cura / mutante |
+|---|---|---|---|---|
+| C1 e idempotência | `ponto/tests/test_relavra_abono_parcial.py:149` | A ata seguiu sem os 240 minutos | Retirar a relavra e pagar 240 pelo ramo de chave ausente em `dia_pago`. Forçar novo carimbo na segunda passada | `1 / 0 / 1, 1` |
+| Escopo | `ponto/tests/test_relavra_abono_parcial.py:164` | A base gravou o dia sem período e o dia de outra competência | Retirar o filtro de abono positivo. Retirar o filtro da janela | `1 / 0 / 1, 1` |
+| Exportada | `ponto/tests/test_relavra_abono_parcial.py:171` | DRY omitiu a contagem e o apply gravou | Processar mesmo com `competencia_entregue=True` | `1 / 0 / 1` |
+| DRY | `ponto/tests/test_relavra_abono_parcial.py:182` | A projeção de 240 não apareceu | Passar `apply_=True` ao cartório no DRY | `1 / 0 / 1` |
+
+**DRY na sombra.** O comando usa as empresas do roteiro de frota da cópia e as competências 10, 11 e 12 de 2026. `bin/r5_idempotencia_frota.py:26` · `app/config/settings/sombra.py:29` · `app/ponto/management/commands/processar_cartorio.py:29`
+
+```bash
+for empresa in 2 3 4; do
+  for mes in 10 11 12; do
+    PYTHONDONTWRITEBYTECODE=1 DJANGO_SETTINGS_MODULE=config.settings.sombra \
+      python3 manage.py tenant_command processar_cartorio --schema=juliani \
+      --empresa "$empresa" --abono-parcial "$mes" 2026 || exit
+  done
+done
+```
+
+O recorte local somou 37 testes verdes com dublês de Django e ORM, incluindo os vizinhos de abono, `dia_pago` e cartório. O teste novo recebe a grade C1 como fixture e executa o caminho de relavra e leitura. Execução na sombra, contagem real de exportadas e suíte Django completa [nao verificado]. `ponto/tests/test_relavra_abono_parcial.py:37,50,149` · `escala/tests/test_abono_parcial_sem_par_fechado.py:16` · `ponto/tests/test_retrato_exportada.py:43` · `ponto/tests/test_out_do_lote.py:188`
+
+```text
+OBRA: ABONO-X-SAIDA-ANTECIPADA
+
+Relavra o abono parcial pela grade da jornada
+
+LEI-AKITA: origem=escala/utils.py:2161 e ponto/services/cartorio.py:788, testemunha=dia_pago le a grade, RED=ponto/tests/test_relavra_abono_parcial.py:149, quem-mais-le=ponto/services/fechamento.py:1181 e folha/porta_export.py:145 e folha/export.py:1202, juizes novos=0, padrao=projecao reconstruivel
+```
 
 ## 03/12 11:53 · sessao 46f66a8a213a · INTERVALO-PRE-ASSINALADO-CONTRATO · censo · origem=Code
 
@@ -785,87 +1131,4 @@ Como referência, `dashboard_supervisor` usa o juiz para o contador de postos so
 
 Casos fora de `core` comunicados para consolidação incluem os contadores de postos por empresa e praça, o filtro de postos de Benefícios e os consumidores do admin. `app/templates/colaboradores/empresas.html:40`, `app/templates/colaboradores/pracas.html:31`, `app/colaboradores/views.py:1816-1820`, `app/templates/colaboradores/beneficios_lista.html:57`, `app/colaboradores/admin.py:32-36,92`
 
-## 03/12 11:13 · sessao f7959042da50 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
-
-**RESUMO — O C7 agora retira em memória a marca “Sem leitura” do laço de datas. A catraca registrou `19/19 mortos` e o módulo sem banco passou `18/18`, ambos com `rc=0`.** `app/chamados/tests/e3_r3_c14_mutantes.py:60`, `app/chamados/tests/e3_r3_c14_mutantes.py:103`, `app/chamados/tests/test_e3_r3_c14_sem_banco.py:3`
-
-| Item | Sítio | rc |
-|---|---|---|
-| C7 na base | `app/chamados/tests/e3_r3_c14_mutantes.py:90` | `1` — alvo antigo ausente, `0/1 mortos` |
-| RED do C7 | `app/chamados/tests/test_e3_r3_c14_sem_banco.py:440` | Catraca `0` — `MORTO`, uma falha de asserção e zero erros |
-| Catraca completa (`python3 -m chamados.tests.e3_r3_c14_mutantes`) | `app/chamados/tests/e3_r3_c14_mutantes.py:103` | `0` — `TOTAL: 19/19 mortos` |
-| Módulo sem banco | `app/chamados/tests/test_e3_r3_c14_sem_banco.py:3` | `0` — `Ran 18 tests`, `OK` |
-
-O mutante apaga `{% elif d in retrato_linha.dias_sem_leitura %} · Sem leitura`. O conjunto passa a conter só `dias_sem_porta`, e a asserção aponta a ausência de `dias_sem_leitura`. A docstring de `_grupo` descreve as duas marcas. `app/templates/folha/_retrato_o_que_fazer.html:46`, `app/chamados/tests/test_e3_r3_c14_sem_banco.py:440`, `app/folha/fora_da_folha.py:99`
-
-Certificação pelo Code e pelo opus verificador [nao verificado].
-
-```text
-Retargeta o mutante C7 para a marca Sem leitura do drawer
-
-OBRA: FIM-DE-SEMANA-JA-OS-6-DO-RETRATO
-LEI-AKITA: origem=app/docs/PROMPTS.md:2315 e app/folha/fora_da_folha.py:99, testemunha=app/templates/folha/_retrato_o_que_fazer.html:46, RED=ausência de dias_sem_leitura em app/chamados/tests/test_e3_r3_c14_sem_banco.py:440, quem-mais-le=app/folha/retrato_folha.py:1266 e app/folha/vigia_retido_calado.py:84, juizes novos=0, padrao=n/a (instrumento)
-```
-
-## 03/12 11:12 · sessao cc45586ae310 · PISTA3-NA-ESTEIRA · verificador · origem=Code
-
-BLOQUEIA 1
-
-**Texto que promete o que o código não faz.** O `OK` ainda diz que “o resto vai a trava com ROTA VM”. A chamada sem `--dir` pula o bloco que emite esse diagnóstico e segue pelo caminho local. A inteira com motivo inválido sai com `rc 2` antes da trava, como o próprio selo exige. O `OK` também põe `3 ou 75 vira 1` no parêntese que inclui o pouso. Essa conversão só é executada no recorte e no `pre-opus`. `bin/tests/test_suite_rota_pista.sh:241–246,530` · `bin/suite.sh:302–309,357,654–677,683–692,758–761,820`
-
-O cabeçalho novo descreve os ramos pedidos. `bin/tests/test_suite_rota_pista.sh:10–13`
-
-- No recorte e no `pre-opus`, o aceite vem do ID válido. Com recibo e log validados, a rota devolve o `rc` do job, convertendo `3` e `75` em `1`. `bin/suite.sh:542–548,611–649,675–691`
-- No pouso aceito, certificador `1` com `espera` efetivo `0` ou vermelho remoto provado encaminham para a trava. `bin/suite.sh:574–582,654–672,683–691,758–761`
-- `--seco` sai antes da rota e da trava. Após o aceite, recusa sem prova e falha de transporte que impede validar a coleta encerram com `ERRO-INFRA PISTA`, `rc 71`. `bin/suite.sh:312–319,357–358,605–617,625–635,665–673,683–691`
-
-**Nenhuma asserção mudou.** Ao reverter em memória os dois trechos do anexo, o hash do arquivo voltou ao blob anterior indicado no diff. Mudaram os comentários e a mensagem de sucesso. A condição que emite `OK` e o `exit "$falhou"` são os mesmos. `delta.diff:2,5–22` · `bin/tests/test_suite_rota_pista.sh:530–531`
-
-## 03/12 11:09 · sessao e8e045f613a6 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
-
-**RESUMO — O teste C14 agora exige `dias_sem_porta` e `dias_sem_leitura`, e a docstring de `_grupo` descreve as duas marcas do drawer. Os 18 testes do módulo passaram (`rc=0`).** `app/chamados/tests/test_e3_r3_c14_sem_banco.py:3`, `:436`, `app/folha/fora_da_folha.py:99`, `app/templates/folha/_retrato_o_que_fazer.html:46`
-
-| Item | Sítio | Lei | rc |
-|---|---|---|---|
-| Base c3 | `app/chamados/tests/test_e3_r3_c14_sem_banco.py:440` | DESENHOS-DA-NOITE (2)(A), `app/docs/PROMPTS.md:2315` | `1` — o esperado antigo rejeitava `dias_sem_leitura` |
-| Teste corrigido e checagem da docstring | `app/chamados/tests/test_e3_r3_c14_sem_banco.py:436`, `:441`, `app/folha/fora_da_folha.py:99` | (2)(A) atribui “sem leitura (sistema)” à ESTRUTURA. L-099 atribui dono às divergências. `app/docs/PROMPTS.md:2315`, `app/docs/RELATO-ARQUIVO.md:31147` | `0` — 1/1 |
-| Módulo sem banco | `app/chamados/tests/test_e3_r3_c14_sem_banco.py:3` | Mesmo contrato C14 | `0` — 18/18 |
-| Mutante do drawer | Em memória, retirei o ramo `{% elif d in retrato_linha.dias_sem_leitura %} · Sem leitura`. `app/templates/folha/_retrato_o_que_fazer.html:46`, `app/chamados/tests/e4_catracas.py:8` | DESENHOS-DA-NOITE (2)(A), `app/docs/PROMPTS.md:2315` | `1` — uma falha de asserção pela ausência de `dias_sem_leitura`, zero erros. `app/chamados/tests/test_e3_r3_c14_sem_banco.py:440` |
-
-O mutante preexistente `C7_grupo_promete_marca` também retornou `rc=1`, por procurar uma frase ausente na docstring. O RED da tabela veio da retirada do ramo do template. `app/chamados/tests/e3_r3_c14_mutantes.py:60`, `:91`, `app/folha/fora_da_folha.py:99`
-
-Certificação pelo Code e pelo opus [nao verificado].
-
-```text
-Alinha o teste C14 e a docstring às marcas do drawer [nao verificado]
-
-OBRA: FIM-DE-SEMANA-JA-OS-6-DO-RETRATO
-LEI-AKITA: origem=app/docs/PROMPTS.md:2315 e app/folha/fora_da_folha.py:228, testemunha=marcas por data em app/templates/folha/_retrato_o_que_fazer.html:46, RED=app/chamados/tests/test_e3_r3_c14_sem_banco.py:440, quem-mais-le=lavrador em app/folha/retrato_folha.py:1266 e vigia em app/folha/vigia_retido_calado.py:84, juizes novos=0, padrao=Single Source of Truth
-```
-
-## 03/12 11:07 · sessao b319724158a4 · E4C-F5-82-FALTA · construtor · origem=Code
-
-RESUMO — Retirei a entrada obsoleta da lista de relógio e regenerei os diagramas na cópia. Só `testes_sem_relogio.txt` e `MAPA.md` ficaram no diff. Os três testes afetados e os dois módulos completos passaram na execução local adaptada. `app/core/tests/testes_sem_relogio.txt:15` `app/docs/MAPA.md:236` `app/core/tests/test_selo_teste_sem_relogio.py:72` `app/core/tests/test_selo_diagrama_do_codigo.py:44`
-
-| Item | Sítio | Antes | Depois | rc |
-|---|---|---|---|---|
-| `test_a_lista_so_encolhe` | `app/core/tests/testes_sem_relogio.txt:15` · `app/api/tests/test_chamados_v2_destino.py:20` | O teste congelado ainda constava na lista. | Entrada removida, com `@freeze_time` preservado. | `1 → 0` |
-| Comparação dos diagramas | `app/core/tests/test_selo_diagrama_do_codigo.py:44` · `app/docs/MAPA.md:236` | Mapa com 171 portas e 150 sem `registrar_log` na view. | Mapa regenerado com 172 e 151. `ARQUITETURA.mmd` idêntico byte a byte. | `1 → 0` |
-| Aresta a mais no `.mmd` | `app/core/tests/test_selo_diagrama_do_codigo.py:85` · `app/core/tests/test_selo_diagrama_do_codigo.py:98` | Após restaurar o `.mmd`, o mapa ainda divergia. | O selo rejeitou a aresta plantada e aceitou os artefatos restaurados. | `1 → 0` |
-| Rota de correção | `app/chamados/views.py:1338` · `app/core/portas_da_tela.py:53` · `app/core/portas_da_tela.py:123` | Fora do censo. | Conta como porta de escrita sem `registrar_log` na view. A trilha de negócio é gravada pelos escritores abaixo. | Gerador `0` |
-| Módulos completos | `app/core/tests/test_selo_teste_sem_relogio.py:66` · `app/core/tests/test_selo_diagrama_do_codigo.py:42` | Três falhas reproduzidas no recorte. | Relógio `3/3` e diagrama `21/21`. | `0` em cada módulo |
-
-**Trilha da rota.** Escreve. `reabrir_por_colab` atualiza o contador e delega a reabertura a `reabrir_para_correcao`, que grava o ato com autor em `DecisaoPergunta`. Havendo chamado pai, `reabrir_por_colab` também tenta gravar a nota `pedido_de_correcao` em `FollowupChamado`. No limite, `anotar_contexto` grava o carimbo e a view tenta anexar a nota `supervisao_omissa`. Esses ramos têm trilha de negócio, sem evento próprio em `LogAuditoria`. `app/chamados/views.py:1342` `app/chamados/views.py:1354` `app/chamados/views.py:1369` `app/chamados/models.py:2389` `app/chamados/models.py:2537` `app/chamados/models.py:2545` `app/chamados/models.py:4926` `app/chamados/services/disputa_emissao.py:1699` `app/chamados/services/nota.py:103` `app/core/observ.py:152`
-
-**RED e mutantes.** Recolocar só a entrada de relógio derrubou apenas `test_a_lista_so_encolhe`. Restaurar só os contadores `171/150` derrubou apenas os dois testes de diagrama, ambos por divergência de `MAPA.md`. Cada mutante deu `rc=1`. Após restaurar a cura, o recorte e o `--check` do gerador deram `rc=0`. `app/core/tests/test_selo_teste_sem_relogio.py:74` `app/core/tests/test_selo_diagrama_do_codigo.py:46` `app/core/tests/test_selo_diagrama_do_codigo.py:98` `app/core/management/commands/gerar_diagrama.py:923`
-
-**Execução.** O comando nativo saiu com `rc=1` no import de `django.core`. Os resultados da tabela vieram dos selos existentes via `unittest` e da mesma função `gerar()` que o selo chama, com resolução de rotas por AST em memória. Suíte Django nativa [nao verificado]. `app/manage.py:11` `app/core/tests/test_selo_diagrama_do_codigo.py:29`
-
-```text
-Encolhe a lista de relógio e regenera o mapa de portas
-
-OBRA: E4C-F5-82-FALTA
-LEI-AKITA: origem=app/core/tests/test_selo_teste_sem_relogio.py:72 + app/core/management/commands/gerar_diagrama.py:841, testemunha=app/api/tests/test_chamados_v2_destino.py:20 + app/core/portas_da_tela.py:123, RED=app/core/tests/test_selo_teste_sem_relogio.py:74 + app/core/tests/test_selo_diagrama_do_codigo.py:46 e :98, quem-mais-le=bin/placar_code.sh:458 + app/core/tests/test_selo_diagrama_do_codigo.py:36, juizes novos=0, padrao=n/a (instrumento)
-```
-
-_9891 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9895 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
