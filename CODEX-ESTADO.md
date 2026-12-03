@@ -1,7 +1,45 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 19:43** · publicado em **03/12/2026 19:44** (UTC-3)
+> Ultima resposta processada: **03/12/2026 19:53** · publicado em **03/12/2026 19:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 19:53 · sessao e10997a19eb1 · SITUACAO-LEITOR-CRU · leitura · origem=Code
+
+| Condição | Valor lido | Passa/falha | Prova |
+|---|---|---|---|
+| `_eh_final` no primeiro prompt de `ae66e33648feec936` | O prompt diz `opus final NOVO e independente`. `_FINAL_RE` não encontra `final` na mesma linha que `leitura`, `verificacao`, `review` ou `revisao`. `_DESENHO_RE` também não casa. | **Falha decisiva.** `_eh_final=False` faz `_veredito_e_obra` retornar `(None, None)` no primeiro prompt. O agente fica fora de `selos`. | `agent-ae66e33648feec936.jsonl:1`, `bin/disjuntor.py:193`, `bin/disjuntor.py:613`, `bin/disjuntor.py:714`, `bin/disjuntor.py:963` |
+| `_obra_de` no mesmo prompt | Avaliado isoladamente, retorna `SITUACAO-LEITOR-CRU`, lido de `Obra SITUACAO-LEITOR-CRU`. A varredura retorna antes dessa chamada. O `.meta.json` tem `agentType=verificador`. | Passa isoladamente. | `agent-ae66e33648feec936.jsonl:1`, `agent-ae66e33648feec936.meta.json:1`, `bin/disjuntor.py:185`, `bin/disjuntor.py:618`, `bin/disjuntor.py:714`, `bin/disjuntor.py:950` |
+| `_candidata_solta` — selo de `a8e42cfb377df01af` | `REPROVADO`, `classe=ACHADO`, `opus=True` (`claude-opus-5-5`), `ts=2026-12-03T12:31:52.337Z` (`1796301112.337`), árvore `1d3f7f6f54efd523962c2d9e6ec1a7760e6ff7f5`. O primeiro prompt é final e identifica a obra. | Passa. | `agent-a8e42cfb377df01af.meta.json:1`, `agent-a8e42cfb377df01af.jsonl:1`, `agent-a8e42cfb377df01af.jsonl:125`, `bin/disjuntor.py:681`, `bin/disjuntor.py:1491` |
+| `_candidata_solta` — selo de `a7b77bfc9fedbc29f` | `REPROVADO`, `classe=ACHADO`, `opus=True` (`claude-opus-5-5`), `ts=2026-12-03T19:54:11.557Z` (`1796327651.557`), árvore `e47a7416f72e689099a90239f70811480ff2ec3d`. O primeiro prompt é final e identifica a obra. Este `ts` é `ult`. | Passa. | `agent-a7b77bfc9fedbc29f.meta.json:1`, `agent-a7b77bfc9fedbc29f.jsonl:1`, `agent-a7b77bfc9fedbc29f.jsonl:90`, `bin/disjuntor.py:681`, `bin/disjuntor.py:1491`, `bin/disjuntor.py:1500` |
+| Histórico completo e união das árvores reprovadas | O anexo informa `arvores_completas=True` e os dois prefixos. Os dois selos fornecem os OIDs integrais acima. | Passa com o histórico reconstruído. Os OIDs completos no JSON de estado estão [nao verificado]. | Anexo `fatos.md`, `bin/disjuntor.py:1028`, `bin/disjuntor.py:1047`, `bin/disjuntor.py:1495` |
+| Aprovador fora de `fora_aprov` e sem reprovação própria | `ae66e33648feec936` é distinto dos dois reprovadores ativos e seus dois handbacks são `APROVADO`. Os campos `rearmado` e `liberado` do estado estão [nao verificado]. | Passa quanto às reprovações. A exclusão completa está [nao verificado]. | `agent-ae66e33648feec936.jsonl:72`, `agent-ae66e33648feec936.jsonl:78`, `bin/disjuntor.py:1494`, `bin/disjuntor.py:1503` |
+| `ini > ult` | Primeiro registro `user` às `2026-12-03T22:46:56.908Z` (`1796338016.908`), posterior a `ult=1796327651.557`. O leitor retorna antes de atribuir `ini`. | Passaria se o prompt fosse reconhecido. | `agent-ae66e33648feec936.jsonl:1`, `bin/disjuntor.py:714`, `bin/disjuntor.py:718`, `bin/disjuntor.py:1511` |
+| Primeiro `APROVADO` — `ts`, `opus` e `erro_bobo` | `ts=2026-12-03T22:47:53.287Z` (`1796338073.287`) `> ult`, `opus=True` (`claude-opus-5-5`). A linha `ERRO-BOBO SITUACAO-LEITOR-CRU arvore=6837513086ee14b8a99fc87824dbf9299613b41a` não tem `:`. Seu selo isolado dá `erro_bobo=None`. | Falha no formato desse handback. O leitor, se chegasse aos handbacks, guardaria o segundo `APROVADO`. | `agent-ae66e33648feec936.jsonl:72`, `bin/disjuntor.py:690`, `bin/disjuntor.py:737`, `bin/disjuntor.py:821` |
+| Segundo `APROVADO` — mesma obra, `ts`, `opus` e `erro_bobo` | `ts=2026-12-03T22:48:25.259Z` (`1796338105.259`) `> ult`, `opus=True` (`claude-opus-5-5`). O selo isolado aceita `ERRO-BOBO SITUACAO-LEITOR-CRU: c11 refaz … arvore=6837513086ee14b8a99fc87824dbf9299613b41a`. Seria `apr`, com `k=2`, se o prompt passasse. | Passa isoladamente. A varredura não produz esse `apr`. | `agent-ae66e33648feec936.jsonl:78`, `bin/disjuntor.py:690`, `bin/disjuntor.py:737`, `bin/disjuntor.py:1508` |
+| `_candidata_solta` — `aprs` não vazio | Sem o agente em `selos`, nenhum dos dois handbacks dele entra em `aprs`. Com os selos dos três transcripts citados, `aprs=[]` e a candidata é `None`. | **Falha.** `decide_b3` só encaminha uma candidata existente à prova Git. | `bin/disjuntor.py:963`, `bin/disjuntor.py:1399`, `bin/disjuntor.py:1462`, `bin/disjuntor.py:1502`, `bin/disjuntor.py:1513` |
+| `_prova_solta` → `_solta_vale` — `provas`, `reps` e veto do histórico | Uma candidata com o segundo `APROVADO` teria uma prova e duas árvores ativas em `reps`. Os três OIDs são distintos. O veto exige verificar as árvores reprovadas e comparar seus caminhos com a aprovada fora de `app/docs/`. Os resultados dessas comparações estão [nao verificado]. | `provas` e `reps` estariam preenchidos. O veto está [nao verificado]. | `agent-a8e42cfb377df01af.jsonl:125`, `agent-a7b77bfc9fedbc29f.jsonl:90`, `agent-ae66e33648feec936.jsonl:78`, `bin/disjuntor.py:1018`, `bin/disjuntor.py:1079`, `bin/disjuntor.py:1093`, `bin/disjuntor.py:1527`, `bin/disjuntor.py:1962` |
+| `_tree_da_obra` — aprovada `6837513086ee…` | `git rev-parse` registra a árvore de `5bfb8cb76`, e a worktree c11 aparece com esse HEAD. O registro de pouso tem `OBRA: SITUACAO-LEITOR-CRU`. O corpo completo do commit e a lista de todos os commits alcançáveis com a mesma árvore estão [nao verificado]. | [nao verificado] | `agent-ae66e33648feec936.jsonl:18`, `agent-ae66e33648feec936.jsonl:48`, `agent-ae66e33648feec936.jsonl:58`, `agent-ae66e33648feec936.jsonl:63`, `bin/disjuntor.py:1131`, `bin/disjuntor.py:1138` |
+| `_tree_da_obra` — reprovada `1d3f7f6f54ef…` | O transcript liga a árvore a `90e4e083a` e registra `OBRA: SITUACAO-LEITOR-CRU` na mensagem desse commit. O alcance e a declaração de cada commit que carrega a árvore no momento da decisão estão [nao verificado]. | [nao verificado] | `agent-a8e42cfb377df01af.jsonl:17`, `agent-a8e42cfb377df01af.jsonl:18`, `bin/disjuntor.py:1131`, `bin/disjuntor.py:1138` |
+| `_tree_da_obra` — reprovada `e47a7416f72e…` | `git rev-parse HEAD HEAD^{tree}` liga a árvore a `fdd9e1a78`. A saída de `%B` para esse commit foi filtrada para hashes e `LEI-AKITA`. A declaração `OBRA:` e o alcance no momento da decisão estão [nao verificado]. | [nao verificado] | `agent-a7b77bfc9fedbc29f.jsonl:17`, `agent-a7b77bfc9fedbc29f.jsonl:18`, `agent-a7b77bfc9fedbc29f.jsonl:24`, `agent-a7b77bfc9fedbc29f.jsonl:25`, `bin/disjuntor.py:1131`, `bin/disjuntor.py:1138` |
+| Remédio permitido à sessão | A obra parada pode receber um novo verificador. Abrir um Opus independente com `OBRA: SITUACAO-LEITOR-CRU` e `LEITURA FINAL` no primeiro prompt. Se aprovar a volta curada, o verificador entrega `ERRO-BOBO SITUACAO-LEITOR-CRU: <motivo> arvore=<OID inteiro>`. A solta ainda depende da prova Git. | Via permitida. Resultado Git [nao verificado]. | `bin/disjuntor.py:193`, `bin/disjuntor.py:1093`, `bin/disjuntor.py:2072`, `bin/disjuntor.py:3106`, `.claude/agents/verificador.md:21` |
+
+B3-SOLTA: falha=_eh_final(primeiro prompt de ae66e33648feec936) == False, logo o agente fica fora de selos e aprs fica vazio | remedio=abrir novo verificador Opus independente com OBRA e LEITURA FINAL no primeiro prompt e, se aprovar a volta curada, colher ERRO-BOBO com motivo e arvore inteira para a prova Git
+
+## 03/12 19:49 · sessao 3aaa68e7e2dd · TELA-VOLTA-AO-CONTEXTO · leitura · origem=Code
+
+A base da TELA antecede o pouso do RESOLVER, mas a chamada a `_filtros_de_volta` reproduziu em memória os cinco `FAIL` e o `ERROR` do calendário. Os quatro métodos passaram na cópia e voltaram a passar com um dublê do helper no namespace da fixture. [RELATO.md:248](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/docs/RELATO.md:248) [RELATO.md:257](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/docs/RELATO.md:257) [e4_catracas.py:8](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/chamados/tests/e4_catracas.py:8) [e3_lu3_apoio.py:59](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/chamados/tests/e3_lu3_apoio.py:59)
+
+| Teste | Classe a/b/c | Prova | Cura proposta | [nao verificado]
+|---|---|---|---|
+| `test_nao_perguntado_intencional_preserva_o_juiz_da_oferta` | **a** | A chamada direta expõe o `NameError` em `colaboradores/services/calendario.py:866` do job. A fixture compila `contexto_calendario` isoladamente e o namespace precisa receber o helper. `falhas.txt:7881` e `falhas.txt:7898`. [e3_lu3_apoio.py:59](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/chamados/tests/e3_lu3_apoio.py:59) [e4_apoio.py:8](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/chamados/tests/e4_apoio.py:8) | Carregar `_filtros_de_volta` e suas dependências na fixture LU3. |
+| `test_M8_carga_inteira_nao_engole_relogio` (`turno_aberto=False`) | **a** | A consulta plural captura a exceção e devolve `None`. A tarefa publica `('nao_sei', None, None)`. `falhas.txt:7949`. [calendario.py:194](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/colaboradores/services/calendario.py:194) [tarefa_do_dia.py:787](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/chamados/services/tarefa_do_dia.py:787) [tarefa_do_dia.py:821](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/chamados/services/tarefa_do_dia.py:821) | Corrigir o namespace da fixture LU3. |
+| `test_M8_carga_inteira_nao_engole_relogio` (`turno_aberto=True`) | **a** | O turno aberto percorre a mesma consulta plural e recebe o mesmo `None`. `falhas.txt:7981`. [test_e3_degrau_dono_e_porta.py:769](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/chamados/tests/test_e3_degrau_dono_e_porta.py:769) [calendario.py:200](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/colaboradores/services/calendario.py:200) | Corrigir o namespace da fixture LU3. |
+| `test_RED_resolver_dia_recorta_devolucao_antes_de_reduzir` | **a** | O teste consulta três instantes. Cada chamada cai no `except` que emite o aviso do anexo, totalizando três avisos. `falhas.txt:8008`. [test_e3_degrau_dono_e_porta.py:846](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/chamados/tests/test_e3_degrau_dono_e_porta.py:846) [calendario.py:202](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/colaboradores/services/calendario.py:202) | Corrigir o namespace da fixture LU3. |
+| `test_resolver_dia_so_e_bloqueado_por_c6_com_resposta_ate_agora` (`segundos=0`) | **a** | A consulta devolve `None` pelo caminho de exceção. A asserção espera `False`. `falhas.txt:8014`. [calendario.py:203](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/colaboradores/services/calendario.py:203) [test_e3_degrau_dono_e_porta.py:806](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/chamados/tests/test_e3_degrau_dono_e_porta.py:806) | Corrigir o namespace da fixture LU3. |
+| `test_resolver_dia_so_e_bloqueado_por_c6_com_resposta_ate_agora` (`segundos=1`) | **a** | A mesma exceção devolve `None` no subteste que espera `True`. O resultado consta no traceback da asserção em `chamados/tests/test_e3_degrau_dono_e_porta.py:806` do job. [calendario.py:203](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/colaboradores/services/calendario.py:203) [test_e3_degrau_dono_e_porta.py:810](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/chamados/tests/test_e3_degrau_dono_e_porta.py:810) | Corrigir o namespace da fixture LU3. |
+| `test_ruff_zero` | **a, provável** | **F402** em `app/chamados/tests/test_e3_r3_c14_sem_banco.py:113:22` no job. A variável de laço `alvo` sombreia o import da linha 22. A cópia usa `alvo_` nesse teste de navegação, e a inteira anterior da TELA não lista Ruff entre as falhas. A atribuição ao diff exato da TELA fica [nao verificado]. [test_contract_esmeril.py:23](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/core/tests/test_contract_esmeril.py:23) [test_e3_r3_c14_sem_banco.py:81](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/chamados/tests/test_e3_r3_c14_sem_banco.py:81) [RELATO.md:229](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/docs/RELATO.md:229) | Renomear a variável de laço para `alvo_`, como na cópia. |
+
+TRIAGEM-TELA: obra=7 base=0 ambiente=0 | proximo=curar na obra
 
 ## 03/12 19:43 · sessao b179c234d63c · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
 
@@ -1004,68 +1042,4 @@ def dump():
 
 CAUSA: outra ([nao verificado] para a divergência histórica; entradas indisponíveis para reprodução) | prova: app/docs/RELATO.md:237,248,1102 e saídas de `find` e `stat` acima
 
-## 03/12 18:38 · sessao 41cde8bb0eb2 · ESCALA-NAO-DESCREVE · construtor · origem=Code
-
-Entreguei a cura e o relato em [r.md](/home/ronald/wt-codex-escala-nao-descreve-144940/app/r.md:1).
-
-- **Caso 3.** O `DoesNotExist` vinha da fixture: a ata já tinha sido relavrada, mas a folga sem batidas podia deixar apenas a linha de ajuste da competência. O teste agora usa um dia batido, mantém a consulta estrita por `DiaPago` e verifica que a ata muda antes do recálculo. [Causa e correção](/home/ronald/wt-codex-escala-nao-descreve-144940/app/r.md:3) [nao verificado]
-- **Caso 8.** O Plano individual e em lote mostra quem editou, quando e o que muda. O aceite do DIFF habilita a edição pela porta existente, com trilha L-007 e Pauta DP quando o cálculo muda. [Resumo do diff](/home/ronald/wt-codex-escala-nao-descreve-144940/app/r.md:9)
-- **Verificação.** A tentativa de RED anterior à implementação e a rodada das quatro suítes pararam antes da coleta por falta de `django.core`. As sondas em memória reproduziram o efeito dos dois mutantes. RED, GREEN e morte dos mutantes no Django **[nao verificado]**. [Execuções e mutantes](/home/ronald/wt-codex-escala-nao-descreve-144940/app/r.md:16)
-
-LEI-AKITA: origem=escala/folgas.py:416 e ponto/portas/celula.py:586, testemunha=ESPELHO-ONLINE-0312-1810 item 3 (literal do brief) + docs/CORTES.md:658 + docs/LEIS.md:65, RED=escala/tests/test_folga_alcanca_o_dia.py:323 e escala/tests/test_folga_alcanca_o_dia.py:348, quem-mais-le=toggle e lote em escala/views_plano_folgas.py:159 e escala/views_plano_folgas.py:227, diálogo em templates/escala/plano_folgas.html:158, declaração em ponto/services/declarar_dia.py:191, feriado em ponto/views.py:3636 e troca em ponto/portas/celula.py:754, juizes novos=0, padrao=Single Writer Principle (docs/GLOSSARIO.md:12)
-
-## 03/12 18:36 · sessao 303169643623 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
-
-| item | sítio | prova |
-|---|---|---|
-| 1. Origem dos 34 pares e de −8167,66 min | `app/docs/RELATO.md:232,243,251` · `dia_c7/diagnostico.py:16–23` | A referência vem da triagem `diff_frota22_tri`. O RELATO registra 34 mudanças em `fm.minutos_abonados`, somando −8167,66 min, com −307 min para o colab 42 em 11/2026. A cadeia registrada é `diff_roteiro/r.rc` → `diff_frota22/r.rc` e `comparacao.txt` de 45 linhas → `diff_frota22_tri/r.rc`. O comando literal e os JSON de entrada dessa rodada estão [nao verificado]. A rodada inclui a comp. 10, mas a divisão dos 34 por competência está [nao verificado]. |
-| 1. Medida do `DIFF.md` anexado | `DIFF.md`, trechos “ANTES”, tabelas de 11 e 12 e “Prova sombra / nada gravado” · `app/docs/RELATO.md:1097` | A medida de 26/11 rodou `recalcular_fechamento_mes(mes, 2026, empresa_id=e, somente_leitura=True)` na sombra, para as empresas 2, 3 e 4, em `transaction.atomic()` com rollback. O anexo identifica `bin/sombra.sh --rodar` como executor. O nome do script passado ao comando está [nao verificado]. O conjunto informado é `DIFF-FROTA/{antes_11,depois_11,antes_12,depois_12}.json`, com resumo em `DIFF.md` e evidência de parciais em `evidencia_parciais.out`. As duas tabelas publicam zero mudanças em `minutos_abonados`. Os movimentos publicados são em atraso e saída antecipada. |
-| 2. Chave, campo e filtro | `dia_c7/diagnostico.py:62–126` | O leitor percorre `dump["dados"]`. Monta `(empresa, colab_id, ano, mes)` com o ID na chave JSON e os demais valores no registro, validando a competência contra o topo. Lê `registro["minutos_abonados"]` como `Decimal` ou `None`. Conta só chaves comuns com dois valores numéricos diferentes e soma `obra − antes`. Iguais são pulados. Chaves exclusivas e transições com `null` têm contadores próprios. |
-| 3. Causa e alcance | `dia_c7/sonda.err:1–3` · `dia_c7/diagnostico.py:91–126,149–159` · `dia_c7/lanca_sombra.sh:24–31,38–43,72–75` | A sonda publicou zero nas duas competências, sem chaves exclusivas nem transições com `null`. Portanto, o campo lido coincidiu para cada chave dos arquivos que ela abriu. Um campo ausente em registro lido interromperia o acesso direto da linha 91. A divergência está na referência usada pelo diagnóstico: ele aplicou o total da `diff_frota22_tri` à leitura de quatro entradas configuráveis. A identidade histórica dessas entradas com os quatro arquivos de 26/11 está [nao verificado]. O hash do FM publicado no `DIFF.md`, trecho “Prova sombra / nada gravado”, cobre sete colunas e deixa `minutos_abonados` fora. A igualdade integral dos quatro dumps e do estado do FM está [nao verificado]. |
-| 4. Como interpretar a contagem | Comando abaixo · `dia_c7/diagnostico.py:96–131` · `DIFF.md`, tabelas de 11 e 12 | `minutos_abonados` com `sem_campo=0`, `transicoes_null=0`, `mudam=0` e zero chaves exclusivas reproduz o zero nos arquivos testados. Se atraso ou saída tiver `mudam>0`, há registros diferentes nesses mesmos pares de dumps. Se `minutos_abonados` tiver `mudam>0`, esses arquivos produzem deltas e a reprodução diverge da sonda. `sem_campo>0` identifica campo ausente, `transicoes_null>0` identifica mudança excluída do delta numérico e chaves exclusivas indicam universos diferentes. Erro de leitura ou formato deixa a competência sem resultado [nao verificado]. Execute também com os quatro caminhos efetivos de `TRI_C6_*`, se recuperados, na mesma ordem. |
-
-```bash
-d=logs/ABONO-X-SAIDA-ANTECIPADA/DIFF-FROTA
-setsid --wait python3 -I -B -c '
-import json
-import sys
-from decimal import Decimal
-
-def objeto(pares):
-    resultado = dict(pares)
-    assert len(resultado) == len(pares)
-    return resultado
-
-def ler(caminho, mes):
-    with open(caminho, encoding="utf-8") as arquivo:
-        dump = json.load(arquivo, parse_float=Decimal, object_pairs_hook=objeto)
-    assert (dump["ano"], dump["mes"]) == (2026, mes)
-    foto = {}
-    for cid, registro in dump["dados"].items():
-        assert cid.isascii() and cid.isdecimal()
-        chave = (registro["empresa"], int(cid), registro["ano"], registro["mes"])
-        assert chave[0] > 0 and chave[1] > 0
-        assert chave[2:] == (2026, mes) and chave not in foto
-        foto[chave] = registro
-    return foto
-
-for mes, a, b in ((11, *sys.argv[1:3]), (12, *sys.argv[3:5])):
-    antes, depois = ler(a, mes), ler(b, mes)
-    comuns = antes.keys() & depois.keys()
-    print(mes, "comuns", len(comuns),
-          "so_antes", len(antes.keys() - depois.keys()),
-          "so_depois", len(depois.keys() - antes.keys()))
-    for campo in ("minutos_abonados", "horas_atraso", "horas_saida_antecipada"):
-        ausentes = sum(campo not in r for foto in (antes, depois) for r in foto.values())
-        pares = [(antes[k][campo], depois[k][campo]) for k in comuns
-                 if campo in antes[k] and campo in depois[k]]
-        nulos = sum((x is None) != (y is None) for x, y in pares)
-        mudam = sum(Decimal(str(x)) != Decimal(str(y)) for x, y in pares
-                    if x is not None and y is not None)
-        print(mes, campo, "sem_campo", ausentes, "transicoes_null", nulos, "mudam", mudam)
-' "$d/antes_11.json" "$d/depois_11.json" "$d/antes_12.json" "$d/depois_12.json" 2>/dev/null
-```
-
-HIPOTESE: c | prova: app/docs/RELATO.md:232,1097 e dia_c7/diagnostico.py:16–23,96–126
-
-_10041 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10043 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

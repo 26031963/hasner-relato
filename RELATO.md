@@ -294,6 +294,14 @@ DESPACHO DESTRAVA-0303-0645: RAIOX cura do laudo (raiox_export le furos_por_dia,
 - 19:47 colhido SITUACAO-LEITOR-CRU pouso_c11/r.rc (19:45) -- rc=3: B3 recusou o merge (o ERRO-BOBO do final_c10 solta so a arvore 39d4f618; a c11 e 68375130), merge abortado, MERGE_HEAD vazio
 - 19:47 colhido TELA-VOLTA-AO-CONTEXTO inteira_red_ok/r.rc (19:46) -- rc=1 FAILED (failures=6, errors=1): 5 em chamados test_e3_degrau_dono_e_porta (RelogioEDesconhecimentoLU3) + test_ruff_zero
 - 19:47 DESPACHO COLHEITA-1947: SITUACAO final_c11 (opus final novo sobre a arvore 68375130) -> opus verificador | TELA tria_red_ok (obra x base x ambiente) -> Codex leitura
+- 19:51 colhido SITUACAO-LEITOR-CRU pouso_c11/r.rc (19:48) -- 2a recusa rc 3 pelo B3 com o ERRO-BOBO do final_c11 (ae66e33648feec936) ja no handback; merge abortado, fora_docs vazio
+- 19:51 DESPACHO COLHEITA-1951: SITUACAO b3_solta (qual condicao de _candidata_solta/_prova_solta falha) -> Codex leitura (19:49)
+- 19:51 colhido TELA-VOLTA-AO-CONTEXTO tria_red_ok/r.rc (19:49) -- TRIAGEM-TELA obra=7 base=0 ambiente=0, proximo=curar na obra
+- 19:51 DESPACHO COLHEITA-1951: TELA c3 (curar RelogioEDesconhecimentoLU3 x6 + F402 test_e3_r3_c14_sem_banco.py:113) -> Codex construtor na wt-codex-tela-volta-ao-contexto-184835
+- 19:54 colhido SITUACAO-LEITOR-CRU b3_solta/r.rc (19:53) -- B3-SOLTA falha=_eh_final(1o prompt do final_c11)=False (bin/disjuntor.py:193 _FINAL_RE pede 'leitura ... final' na mesma linha), o APROVA nao entra em selos
+- 19:54 DESPACHO COLHEITA-1954: SITUACAO final_c11b (LEITURA FINAL + OBRA: no 1o prompt, arvore 6837513086ee) -> opus verificador; com APROVA, relancar pouso_c11
+- 19:54 colhido TELA-VOLTA-AO-CONTEXTO c3/r.rc (19:54) -- construtor: fixture LU3 carrega _filtros_de_volta + F402 alvo_; LU3 11 ok, C14 19 ok no Codex; commit f11628e91 na wt pela sessao (Codex sem escrita em .git)
+- 19:54 DESPACHO COLHEITA-1954: TELA inteira_c3 (pre-opus, f11628e91) -> pista3
 - 16:40 colhido FIO-DUP inteira_c8/r.rc (16:36 mtime) rc=0: pista3 job 1203160718_eb11c469 Ran 18723 OK (skipped=42, expected failures=46) -> opus final c8 no subagente verificador
 - 16:40 colhido E4C-F5-82-FALTA tri21/r.rc (16:36 mtime) rc=0: 5 classes, 3 da obra (9 linhas de CORPO em e4b_c12_ast.py e api_bater_ponto 719->721 na CatracaTurnoDoPar, deslocadas pela c20/c21), 2 de ambiente (smokes Chromium) -> construtor c22
 - 16:40 colhido INTERVALO-PRE-ASSINALADO-CONTRATO dono_frota/r.rc (16:38 mtime) rc=0: A=0 B=0 C=2 (HE50 col1023 comp 11 +2,33 h; residuo 28 pares, col504 -20/-16/-5 h), exportada nao; apply segue parado -> roteiro sonda_dia no Codex
