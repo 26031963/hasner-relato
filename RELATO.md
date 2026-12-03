@@ -1,3 +1,5 @@
+ESPERANDO: codex_pergunta.sh construtor RAIOX-DIAS-DERIVA C1 | pid=1683873
+
 PAREI: RAMO2-HERANCA-VAO | espera sombra (OS6) para a sonda pareada dos 13 IDs da comp11 e amostra dos 353 da comp12 (opus REPROVADO 03:18, LEI-AKITA 9 + L-099)
 
 SOLTA INVENTARIO-PELA-REGRA por INVENTARIO-SOLTA-0303-0245 (02:55): o freio CONSUMO-PELO-USAGE (2) esta revogado pelo PARALELO-24H-0303-0110 para medida; volta de cura do red_C4 (logs/INVENTARIO-PELA-REGRA/red_C4/falhas.txt) + os 6 BLOQUEIA do ver_C4 na proxima vaga Codex construtor
@@ -11374,6 +11376,10 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**03/12 03:40 vigia da esteira** -- esteira em espera de janela: 8 fatias prontas, reabre 04:45.
+
+**03/12 03:39:40 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:5c2ef83135 (43 car., na trilha privada)
+
 **03/12 03:25:39 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4d0dc1c45c (183 car., na trilha privada)
 
 **03/12 03:20:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0a9e882a43 (316 car., na trilha privada)
@@ -17794,3 +17800,10 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 03:22 superado PARALELO-24H triagem_backlog/r.rc (02:35) -- triagem consumida nas puxadas 02:5x
 - 03:22 superado DASHBOARD-V2-ROTULO-A-MAO pouso3/deploy.rc (02:45) -- NO AR cf4ddbd7; faltam Tracebacks e smoke
 - 03:22 vaga E4C-F5-82-FALTA: espera OS6 (chamados/models.py em comum); vaga PISTA3-NA-ESTEIRA: moratoria de instrumento
+- 03:39 colhido ABONO-X-SAIDA-ANTECIPADA inteira13/r.rc (03:26) rc=0 Ran 18651 OK -- proxima: opus final novo (final2/) sobre a wt 4a1c5937e, conferindo os 2 achados da reprovacao 01:05
+- 03:39 colhido INVENTARIO-PELA-REGRA inteira5/r.rc (03:32) rc=1 (2 FAIL: ESC_12 domingo DSR, ruff_zero; 15 ERROR contrato de crons) -- proxima: triagem tri5 no Codex, depois volta de cura
+- 03:39 colhido RAMO2-HERANCA-VAO autopsia13/r.rc (03:10) -- proxima: sonda pareada na sombra (13 IDs comp11, amostra comp12, e a diferenca de base a7c5db259/44d25af20 x cf4ddbd76); sombra TOMADA (sombra.sh --bloco pid 1522427), PAREI segue
+- DESPACHO RETOMA-POS-THRASH-0303-0340: tri5 INVENTARIO -> Codex leitura | opus final ABONO final2 -> opus verificador | sonda RAMO2 -> espera sombra (OS6)
+- 03:40 superado RAIOX-DIAS-DERIVA DOSSIE/r.rc (03:21) -- proxima: construtor C1 em voo (wt ~/wt-codex-raiox-dias-deriva-033939 @ cf4ddbd76)
+- DESPACHO RAIOX-DIAS-DERIVA-C1: construtor (RED secao 5 + cura padrao=fonte unica em folha/views.py, retidos_pdf.py) -> Codex construtor
+- 03:40 superado RAIOX-DIAS-DERIVA C1/r.rc (03:39) rc=2 PRE_CHECK censo sem brief -- brief C1/brief_c1.md escrito do DOSSIE, construtor relancado
