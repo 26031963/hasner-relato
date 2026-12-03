@@ -1,7 +1,86 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 12:05** · publicado em **03/12/2026 12:06** (UTC-3)
+> Ultima resposta processada: **03/12/2026 12:15** · publicado em **03/12/2026 12:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 12:15 · sessao 65eb22df22b4 · PISTA3-CHROMIUM-SAI · leitura · origem=Code
+
+**RESUMO — A=15, B=0, C=0, D=0. Volta c12 para corrigir o instrumento de smoke e, depois, roda a inteira de pouso na VM.** [Lançador CDP][fim] · [Asserção do clique][clique] · [Asserção de ausência][ausencia] · [Rota do pouso][rota] [nao verificado]
+
+O diff de `c8fe9d364` até `c6ba4e466` toca cinco arquivos dos smokes. `bin/suite.sh` e `app/Dockerfile` têm os mesmos blobs nos dois commits. A inteira `--motivo "pouso …"` segue pela VM, que usa o ID inspecionado de `saas-hasner-core:latest` e monta a cópia em `/app`. A instalação de Chromium na imagem já existia. [bin/suite.sh:501][rota] · [bin/suite.sh:552][imagem] · [bin/suite.sh:564][montagem] · [app/Dockerfile:30][docker]
+
+O `Permission denied` dos dois testes com Chromium real entra em **A** porque a própria obra passou `TMPDIR=/app` aos subprocessos. O anexo mostra falha de memória compartilhada nesse caminho. O ID efetivo da imagem, OOM e falha de recurso independente do diff ficam **[nao verificado]**. Também fica **[nao verificado]** o mesmo `FAIL` na `main` em `logs/*/inteira*/suite.log` ou uma alternância passa/falha em execução repetida. O relato versionado cita `test_MORDE_gatilho_ausente`, um caso diferente dos 15 abaixo. [test_smoke_feriado_chromium.py:41][tmp] · [app/docs/RELATO.md:15349][relato] [nao verificado]
+
+| Falha | Classe | Evidência arquivo:linha e mensagem |
+|---|---|---|
+| `test_clica_no_feriado_na_pagina_e_no_drawer_das_duas_cascas` — `base.html`, página | A | `1 != 0` · `Render process gone.` em `Inspector.detached`, depois de `finally: pronto`. [test_smoke_clique_feriado_vira_trabalho.py:614][clique] |
+| Mesmo teste — `base.html`, drawer normal | A | `1 != 0` · `Render process gone.` depois de `finally: pronto`; o stdout já tinha `fechamentoDrawer.fechado=true`. [test_smoke_clique_feriado_vira_trabalho.py:614][clique] | [nao verificado]
+| Mesmo teste — `base.html`, drawer lateral | A | `1 != 0` · `Render process gone.` depois de `finally: pronto`. [test_smoke_clique_feriado_vira_trabalho.py:614][clique] | [nao verificado]
+| Mesmo teste — `base.html`, drawer sem espaço | A | `1 != 0` · `Chromium sem medição concluída na etapa "abrindo o formulário"`. `abriu=false` é o esperado desse cenário. [test_smoke_clique_feriado_vira_trabalho.py:614][clique] · [test_smoke_clique_feriado_vira_trabalho.py:722][esperado] | [nao verificado]
+| Mesmo teste — `base_app.html`, drawer sem espaço | A | `1 != 0` · `Chromium sem medição concluída na etapa "abrindo o formulário"`. A sonda termina nesse ramo sem registrar a etapa final. [test_smoke_clique_feriado_vira_trabalho.py:614][clique] · [test_smoke_clique_feriado_vira_trabalho.py:401][semespaco] | [nao verificado]
+| `test_historico_htmx_do_feriado_e_de_inverter_retratar` — `feriado` | A | `1 != 0` · `Exceção na sonda: Cannot read properties of null (reading 'item')`, depois de `paginou=true`. A leitura que falha é `evento.detail.item` na sonda agora isolada. [test_smoke_clique_feriado_vira_trabalho.py:614][clique] · [test_smoke_clique_feriado_vira_trabalho.py:205][historico] · [smoke_feriado_chromium.js:299][isolado] |
+| Mesmo teste — `batida` | A | `1 != 0` · `Exceção na sonda: Cannot read properties of null (reading 'item')`, no mesmo passo de voltar pelo histórico. [test_smoke_clique_feriado_vira_trabalho.py:614][clique] · [test_smoke_clique_feriado_vira_trabalho.py:205][historico] | [nao verificado]
+| `test_MORDE_painel_recortado_na_ficha_real` | A | `1 != 0` · `Render process gone.` depois de `finally: pronto`; o stdout já tinha a divergência esperada `painelSemRecorte=false`. [test_smoke_clique_feriado_vira_trabalho.py:614][clique] · [test_smoke_clique_feriado_vira_trabalho.py:628][recortado] |
+| `test_MORDE_painel_sobre_o_gatilho` | A | `1 != 0` · `Render process gone.` depois de `finally: pronto`; o stdout já tinha `distancia=0` e `painelEncostado=false`. [test_smoke_clique_feriado_vira_trabalho.py:614][clique] · [test_smoke_clique_feriado_vira_trabalho.py:655][sobre] |
+| `test_salvar_atestado_como_falta_atualiza_efeito_chips_e_painel` | A | `1 != 0` · `Runtime.evaluate: uniqueContextId not found`. O erro vem do lançador compartilhado alterado pela obra; a chamada específica a `Runtime.evaluate` fica **[nao verificado]**. [test_smoke_clique_ausencia_efeito.py:165][ausencia] · [smoke_feriado_chromium.js:226][avalia] |
+| `test_salvar_atestado_como_falta_retira_linha_do_filtro_abona` | A | `1 != 0` · `Runtime.evaluate: uniqueContextId not found`, na mesma asserção do subprocesso. [test_smoke_clique_ausencia_efeito.py:165][ausencia] · [test_smoke_clique_ausencia_efeito.py:185][filtro] |
+| `test_binding_da_pagina_nao_emite_veredito_imediato_nem_no_load` — `direto=False`, script imediato | A | Esperava `documento atendido sem executar a sonda`; recebeu `DevTools: Fetch.fulfillRequest: Render process gone.`. O stderr registra `Permission denied (13)` ao criar memória compartilhada em `/app`. [test_smoke_feriado_chromium.py:142][binding] · [test_smoke_feriado_chromium.py:45][tmp] |
+| `test_normal_publica_a_medicao_do_html_atendido` — `direto=True` | A | `1 != 0` · `sessão CDP da página encerrou` em `Inspector.targetCrashed`, com o mesmo `Permission denied (13)` em `/app`. [test_smoke_feriado_chromium.py:86][normal] · [test_smoke_feriado_chromium.py:45][tmp] |
+| `test_ponte_do_feriado_abre_e_fecha_o_drawer_para_as_duas_acoes` | A | `1 != 0` · `TypeError: containerFicha.addEventListener is not a function`. O dublê Node devolve objeto até para `calendario-container`, e a sonda tenta instalar um listener nele. [test_smoke_feriado_chromium.py:335][ponte] · [test_smoke_feriado_chromium.py:310][stub] · [test_smoke_clique_feriado_vira_trabalho.py:148][container] |
+| `test_saida_zero_antes_de_pronto_reprova_o_instrumento` | A | Esperava `Chromium encerrou (0)` no stderr. O filho controlado saiu com `codigo=0` e `Page.navigate` pendente; o fd 4 fechou primeiro e já acionou a limpeza. O lançador devolveu `rc=1`, sem `pronto`. [test_smoke_feriado_chromium.py:156][saizero] · [smoke_feriado_chromium_controlado.js:451][filhozero] · [smoke_feriado_chromium_sonda.js:118][pipe] |
+
+**Diff mínimo proposto para c12, sem `except`**
+
+| Trecho | Mudança proposta |
+|---|---|
+| Fechamento CDP, 5 falhas | No caminho com medição válida e zero comandos pendentes, pedir `Target.detachFromTarget` para a sessão medida e aguardar a confirmação antes de sinalizar o filho. Correlacionar o evento de detach ao pedido. Manter a invalidação por crash, erro de comando, pipe ou saída anormal. O c11 hoje sinaliza o filho com a sessão ainda conectada e rebaixa a medição se chega `Render process gone.` durante essa limpeza. [smoke_feriado_chromium_sonda.js:104][detach] · [smoke_feriado_chromium_sonda.js:153][encerra] · [smoke_feriado_chromium.js:329][fim] |
+| Drawer sem espaço, 2 falhas | No ramo `!medidas.abriu`, manter a falha quando o cenário exige abertura. Para `alturaCurta === 'sem espaço'`, registrar `medição concluída` antes do `return`, preservando `abriu=false` e as medidas de fechamento. [test_smoke_clique_feriado_vira_trabalho.py:401][semespaco] · [test_smoke_clique_feriado_vira_trabalho.py:516][terminal] |
+| Histórico HTMX, 2 falhas | Na ponte existente, ouvir `htmx:historyRestore` e ler `detail.item.content` no mundo principal. Devolver a string do snapshot à sonda isolada, que continua esperando o `load` e contando os painéis órfãos. Um cache miss deve continuar falhando explicitamente. [smoke_feriado_chromium_sonda.js:228][acoes] · [test_smoke_clique_feriado_vira_trabalho.py:190][historico] · [app/core/tests/vendor/htmx-1.9.10.min.js:1][htmx] |
+| Recarga de ausência, 2 falhas | Retirar da sonda de ausência o envio da parcial logo após o clique de submit. Essa é uma origem plausível do `evaluate` no documento substituído **[nao verificado]**. O próprio POST simulado já grava `inicio` em `sessionStorage`; a página recarregada entrega esse dado no veredito terminal. Confirmar os dois casos com a recarga real e manter fatal o erro de CDP nos controles existentes. [test_smoke_clique_ausencia_efeito.py:35][ausdados] · [test_smoke_clique_ausencia_efeito.py:72][auspost] · [test_smoke_clique_ausencia_efeito.py:83][ausclick] · [app/templates/ponto/ausencias.html:268][reload] · [test_smoke_feriado_chromium.py:396][contextoteste] |
+| Temporário do Chromium, 2 falhas | Criar `perfil` em diretório temporário gravável fora de `/app` e trocar `TMPDIR=str(LANCADOR.parents[2])` por `TMPDIR=perfil`. Isso cobre a chamada direta e o Chromium real aberto pelo filho controlado. [test_smoke_feriado_chromium.py:39][tmp] · [smoke_feriado_chromium_controlado.js:194][spawnreal] |
+| Dublê Node, 1 falha | Fazer `getElementById('calendario-container')` devolver `null` no cenário `drawer-fechado`. Preservar as três chamadas esperadas da ponte para cada ação. [test_smoke_feriado_chromium.py:310][stub] · [test_smoke_feriado_chromium.py:336][ponte] |
+| Saída antecipada, 1 falha | Trocar a última asserção textual pelo evento estruturado `exit` com `codigo=0` e `Page.navigate` pendente. Manter as asserções de `rc=1`, ausência de `pronto` e motivo de falha. Assim a prova independe da ordem entre EOF do pipe e `close` do filho. [test_smoke_feriado_chromium.py:145][saizero] · [smoke_feriado_chromium.js:61][saida] · [smoke_feriado_chromium_sonda.js:118][pipe] |
+
+A validação proposta é rodar os três módulos corrigidos e então a inteira de `pouso` pela VM. A execução de c12 e seu resultado ficam **[nao verificado]**. [bin/suite.sh:273][motivo] · [bin/suite.sh:501][rota] [nao verificado]
+
+[rota]: /home/ronald/wt-codex-pista3-chromium-sai-175520/bin/suite.sh:501 [nao verificado]
+[imagem]: /home/ronald/wt-codex-pista3-chromium-sai-175520/bin/suite.sh:552 [nao verificado]
+[montagem]: /home/ronald/wt-codex-pista3-chromium-sai-175520/bin/suite.sh:564 [nao verificado]
+[motivo]: /home/ronald/wt-codex-pista3-chromium-sai-175520/bin/suite.sh:273 [nao verificado]
+[docker]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/Dockerfile:30
+[relato]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/docs/RELATO.md:15349
+[fim]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium.js:329
+[saida]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium.js:61
+[avalia]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium.js:226
+[isolado]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium.js:299
+[detach]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium_sonda.js:104
+[pipe]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium_sonda.js:118
+[encerra]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium_sonda.js:153
+[acoes]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium_sonda.js:228
+[spawnreal]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium_controlado.js:194
+[filhozero]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/smoke_feriado_chromium_controlado.js:451
+[clique]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:614
+[esperado]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:722
+[semespaco]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:401
+[historico]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:205
+[recortado]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:628
+[sobre]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:655
+[container]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:148
+[terminal]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:516
+[htmx]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/vendor/htmx-1.9.10.min.js:1
+[ausencia]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_clique_ausencia_efeito.py:165
+[filtro]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_clique_ausencia_efeito.py:185
+[ausdados]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_clique_ausencia_efeito.py:35
+[auspost]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_clique_ausencia_efeito.py:72
+[ausclick]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_clique_ausencia_efeito.py:83
+[reload]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/templates/ponto/ausencias.html:268
+[tmp]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_feriado_chromium.py:45
+[binding]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_feriado_chromium.py:142
+[normal]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_feriado_chromium.py:86
+[ponte]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_feriado_chromium.py:335
+[stub]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_feriado_chromium.py:310
+[saizero]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_feriado_chromium.py:156
+[contextoteste]: /home/ronald/wt-codex-pista3-chromium-sai-175520/app/core/tests/test_smoke_feriado_chromium.py:396
 
 ## 03/12 12:05 · sessao 7d591589f3e3 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -1107,28 +1186,4 @@ def main():
 main()
 ```
 
-## 03/12 11:14 · sessao 12f7f1dafc27 · - · - · origem=Ronald (tmux)
-
-No recorte de `app/core`, são **5 sítios de consulta para usuário e 0 internos**, contando uma vez o serviço compartilhado pelo painel e seus lotes. `git grep -n -w --no-index -F 'Posto.objects' -- app/core ':!app/core/tests'` retornou 5 linhas.
-
-| Sítio | Função e saída | Juiz | Acesso |
-|---|---|---|---|
-| `app/core/busca.py:173` | `_posto`. Até 20 nomes e IDs de postos para autocomplete de âncora em Pautas. `app/core/busca.py:175-176`, `app/templates/core/_copiloto.html:507-520` | Não | Login, GET e `is_staff`. `app/core/views.py:87-103` |
-| `app/core/services/painel_op.py:274` | `montar_painel_operacional`. Cartões de cobertura e contagens por posto na primeira página, fragmento e lotes. `app/core/services/painel_op.py:275-301`, `app/core/views.py:611-621,635-640,665,683-685` | Não | Login e `ver_painel_situacional`. `app/core/views.py:592-602,624-627` |
-| `app/core/views.py:652` | `painel_operacional`. Total global de postos ativos, usado para calcular sem escala e percentual coberto. `app/core/views.py:650-656`, `app/templates/core/_painel_stats.html:22-24` | Não | Login e `ver_painel_situacional`. `app/core/views.py:624-627` |
-| `app/core/views.py:846` | `painel_tv`. Lista de postos ativos, filtro opcional de empresa, cobertura, previsto, presente e alertas por posto. `app/core/views.py:846-848,870-899` | Não | Login e `ver_painel_situacional`. `app/core/views.py:752-755` |
-| `app/core/views_config.py:530` | `saude_sistema`. Contador global de postos ativos. `app/templates/core/config/saude.html:13-14` | Não | Login e `ver_saude_sistema`. `app/core/views_config.py:512-515` |
-
-`ver_painel_situacional` é semeada para `supervisao`, `dp` e `ti` no código atual. A migração inicial de grupos existentes dava essa ação a `supervisao` e `ti`. `ver_saude_sistema` é semeada para `ti`. `tem_acao` aceita superusuário ou a permissão efetiva da conta. Permissões cadastradas no banco [nao verificado]. `app/colaboradores/mixins.py:322-331,354-377`, `app/colaboradores/migrations/0035_catalogo_acoes_rbac_2.py:17-20,35-38`
-
-Como referência, `dashboard_supervisor` usa o juiz para o contador de postos sob responsabilidade. Login e `ver_dashboard_gestao`. `app/core/views.py:338-356,430-431`, `app/templates/core/dashboard_supervisor.html:8`
-
-`get_postos_visiveis(user)` resolve o perfil por superusuário (`admin_ti`), competência prioritária de setor ativo, perfil do colaborador, legado staff (`dp_rh`) e padrão `colaborador`. Devolve todos os ativos para `admin_ti`, `dp_rh`, `dp`, `rh`, `financeiro`, `juridico`, `seguranca`, `comercial`, `ti` e `gestor_regional`. `supervisao` recebe ativos das empresas de seus setores ativos. `supervisor_posto` recebe ativos dos vínculos ativos em `PostoSupervisor`, ou vazio em exceção. O ramo restante devolve o próprio posto sem exigir atividade, ou vazio. `app/colaboradores/mixins.py:110-123,154-179,200-235`
-
-`PostoSupervisor` tem FKs de colaborador supervisor e posto, marca de atividade e unicidade do par. Os leitores diretos localizados são o juiz e o eixo supervisor do ranking de furos. Chamador de produção desse eixo [nao verificado]. `app/colaboradores/models.py:646-664`, `app/colaboradores/mixins.py:223-225`, `app/escala/services/furos_diarios.py:123,140-152`
-
-`Posto` tem FK obrigatória `praca`, FK opcional `municipio` e campo de texto `cidade` opcional. Há cadastro de praça com lista, criação e edição, mais registro no Django admin. `app/colaboradores/models.py:177-191,219-237`, `app/colaboradores/views.py:574-612`, `app/colaboradores/urls.py:31-34`, `app/colaboradores/admin.py:22-29`
-
-Casos fora de `core` comunicados para consolidação incluem os contadores de postos por empresa e praça, o filtro de postos de Benefícios e os consumidores do admin. `app/templates/colaboradores/empresas.html:40`, `app/templates/colaboradores/pracas.html:31`, `app/colaboradores/views.py:1816-1820`, `app/templates/colaboradores/beneficios_lista.html:57`, `app/colaboradores/admin.py:32-36,92`
-
-_9895 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9896 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
