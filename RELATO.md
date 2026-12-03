@@ -1,6 +1,6 @@
 ESPERANDO: inteira6 INVENTARIO-PELA-REGRA (48e42ef7a) e em seguida inteira1 RAIOX-DIAS-DERIVA (21ee1e0c9), lancador unico | pid=1708816
 
-PAREI: RAMO2-HERANCA-VAO | espera sombra (OS6) para a sonda pareada dos 13 IDs da comp11 e amostra dos 353 da comp12 (opus REPROVADO 03:18, LEI-AKITA 9 + L-099)
+PAREI: RAMO2-HERANCA-VAO | espera sombra (cron refazer+bloco 04:11; script da sonda por rubrica em voo, logs/RAMO2-HERANCA-VAO/sonda14) para a sonda pareada dos 13 IDs da comp11 e amostra dos 353 da comp12 (opus REPROVADO 03:18, LEI-AKITA 9 + L-099)
 
 SOLTA INVENTARIO-PELA-REGRA por INVENTARIO-SOLTA-0303-0245 (02:55): o freio CONSUMO-PELO-USAGE (2) esta revogado pelo PARALELO-24H-0303-0110 para medida; volta de cura do red_C4 (logs/INVENTARIO-PELA-REGRA/red_C4/falhas.txt) + os 6 BLOQUEIA do ver_C4 na proxima vaga Codex construtor
 SOLTA E4C-F5-INSTANTE por PAUSAS-2711-REVISTAS-0303-0245 (02:55): solta com trilha, volta ao BACKLOG na ordem
@@ -14,7 +14,7 @@ DASHBOARD-V2-ROTULO-A-MAO NO AR (deploy cf4ddbd7 02:45 rc 0); falta: recontar Tr
 RESPONDIDA RAMO2-HERANCA-VAO por VAGAS-JA-0303-0300 (02:58): diff_frota2 rc 0 (02:29) e leitura_diff2 rc 0 (02:33) colhidos; NAO POUSA: leitura_diff2 comp11 14 movidos, so o 922 com nexo (lei DINHEIRO + aval RAMO2: DIFF da comp11 antes do pouso); autopsia13 dos 13 colaterais no Codex (03:05)
 RESPONDIDA INVENTARIO-PELA-REGRA por VAGAS-JA-0303-0300 (02:58): solto (PAUSAS-2711-REVISTAS); volta C5 do red_C4 na vaga Codex
 RESPONDIDA PISTA3-NA-ESTEIRA por VAGAS-JA-0303-0300 (02:58): capacidade, nao controle; entra na vaga pela ORDEM-VIVA-E-SO-O-TOPO
-PAREI: E4C-F5-82-FALTA | espera OS6 (disputa chamados/models.py com a OS6 em voo; VAGAS-JA-0303-0300 item 2)
+RESPONDIDA por pouso OS6 04:11 (dc4b9867d): E4C-F5-82-FALTA | era espera OS6 (disputa chamados/models.py com a OS6 em voo; VAGAS-JA-0303-0300 item 2)
 
 ARQUIVADA FABLE-NA-MAO-UNICA por DECISOES-B3-0303-0055 (00:55): causa -- construida furando o FREIO-SO-CONSTRUCAO-0303-0005 (construcao nova com o freio) e o COMPLEMENTO-0212-2350 (esperar a OS6); sem merge, wt-fable-030017 (d3fded5e5) guardada, fora da ORDEM VIVA. B3 rearmado por ele em PAR-PELO-TURNO, RAMO2-B (ERRO-BOBO) e RAZAO-DA-SOBRA (DESENHO, desenho A em fatia propria sem vez); curas entram pela ORDEM VIVA quando o freio permitir
 
@@ -17828,3 +17828,8 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 03:56 DESPACHO ABONO-COBERTURA-0303-0400: cura da grade (4o leitor de parciais_pagas_por_dia) + RED/skips/mutantes -> Codex construtor volta14 sobre 25e472806 (logs/ABONO-X-SAIDA-ANTECIPADA/volta14, pid 1715367); suite e opus final novo depois; portoes de dinheiro (DIFF, reversao SHA, hash exportadas) antes do merge
 - 04:02 colhido ABONO-X-SAIDA-ANTECIPADA volta14/r.rc (04:02) -- rc=0: grade le parciais_com_ponta_por_dia (4o leitor), RED verde no recorte, skips removidos (0 faltantes, 240 min S01); commit cb411fb4a na wt; suite14 'ponto escala folha' lancada; depois RED-CERTO/mutantes em Django, opus final novo e portoes de dinheiro
 - 04:06 colhido INVENTARIO-PELA-REGRA inteira6/r.rc (04:05) -- rc=1: Ran 18154, errors=15, todos em selos de crons (chamados test_contract_crons, test_cron_longo_sai_da_medida, core test_contract_crons_duracao_horario); suspeita: colisao com a suite14 do ABONO no mesmo banco (lancada 04:03) ou medida de cron do diff; DESPACHO INVENTARIO-PELA-REGRA: causa -> Codex leitura (tri6, pid 1734549)
+- 04:15 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO pouso/r.rc (04:11) -- rc=0 merge dc4b9867d deploy ok; OS6 NO AR; PAREI E4C solto (RESPONDIDA por pouso OS6)
+- 04:15 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO ensaio_0303b/r.rc (04:07) -- rc=0 refazer:0 bloco:0 conferir:0
+- 04:15 colhido INVENTARIO-PELA-REGRA tri6/r.rc (04:07) -- rc=0: os 15 sao CronNaoCabe (sombra.sh 5188 s em crons_duracao.json:78, vizinho 05:25, piso 04:05); diff da obra so docs/testes; o main tem o mesmo 5188 -> provavel bug no caminho do main; DESPACHO INVENTARIO-PELA-REGRA: reproduz no main? escritor do 5188? -> Codex leitura (tri6b)
+- 04:15 colhido ABONO-X-SAIDA-ANTECIPADA suite14/r.rc (04:10) -- rc=1: Ran 8395, failures=6 (5 SeloChokepointEscritaTest, 1 OverlayPeloJuizTest.test_MORDE_a_grade_pergunta_a_cobertura); wt cb411fb4a sem o main dc4b9867d; DESPACHO ABONO-X-SAIDA-ANTECIPADA: triagem por teste (obra x base, caracterizacao que se inverte) -> Codex leitura (tri14)
+- 04:15 DESPACHO RAMO2-HERANCA-VAO: script da sonda por rubrica/dia (14 IDs comp11 + 30 de maior delta comp12, borda de feriado) + comparador -> Codex leitura (sonda14); roda na sombra quando o cron soltar
