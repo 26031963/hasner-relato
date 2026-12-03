@@ -1,9 +1,9 @@
 ESPERANDO: pouso3 INVENTARIO-PELA-REGRA (espera sombra_v9, refazer --dump-agora, bloco, revert do revert 231a21666, deploy) | pid=2568260 | arquivo=logs/INVENTARIO-PELA-REGRA/pouso3/r.rc
 ESPERANDO: Codex leitura contraste1 INVENTARIO-PELA-REGRA (CONTRASTE-COMP11: regras S1-S4 e sonda do gravado comp 11) | pid=2674144 | arquivo=logs/INVENTARIO-PELA-REGRA/contraste1/r.rc
-ESPERANDO: Codex leitura tri_c4 FIO-DUP (inteira pre-opus caiu 13 failures: base ou obra) | pid=2664212 | arquivo=logs/FIO-DUP/tri_c4/r.rc
+ESPERANDO: Codex construtor c5 FIO-DUP (curas de teste da tri_c5 na copia nova sobre a C7) | pid=2701048 | arquivo=logs/FIO-DUP/c5/r.rc
 ESPERANDO: sombra_v10 TURNO-ABERTO-CLASSE (espera o pouso3 soltar a sombra, refazer --dump-agora, bloco, ensaio ta_apply_v11) | pid=2664208 | arquivo=logs/TURNO-ABERTO-CLASSE/sombra_v10/r.rc
 ESPERANDO: inteira23 pouso RAMO2-HERANCA-VAO (77d944dcb = 4b988a940 + troca P1 PROMPTS.md:3391) | pid=2590761 | arquivo=logs/RAMO2-HERANCA-VAO/inteira23/r.rc
-ESPERANDO: Codex leitura tri_c2z RAMO2-B-EM-TURNO-QUE-CRUZA (inteira pre-opus caiu 4F 6E: base ou obra) | pid=2664214 | arquivo=logs/RAMO2-B-EM-TURNO-QUE-CRUZA/tri_c2z/r.rc
+ESPERANDO: Codex leitura tri_c2z2 RAMO2-B (10 falhas da inteira c2z com nome: base, codigo ou teste) | pid=2695841 | arquivo=logs/RAMO2-B-EM-TURNO-QUE-CRUZA/tri_c2z2/r.rc
 ESPERANDO: Codex construtor volta20 ABONO-X-SAIDA-ANTECIPADA (itens 4 e 5 do opus_final20; dia_pago.py intocado) | pid=2608308 | arquivo=logs/ABONO-X-SAIDA-ANTECIPADA/volta20/r.rc
 ESPERANDO: inteira11 pouso PISTA3-CHROMIUM-SAI (c6ba4e466, ver_c11 LIBERA) | pid=2664211 | arquivo=logs/PISTA3-CHROMIUM-SAI/inteira11/r.rc
 ESPERANDO: inteira_c2 pre-opus FIM-DE-SEMANA-JA-OS-6-DO-RETRATO (8fc17dc55, red_c2 RED-CERTO verde) | pid=2666442 | arquivo=logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/inteira_c2/r.rc
@@ -64,6 +64,10 @@ DESPACHO DESTRAVA-0303-0645: RAIOX cura do laudo (raiox_export le furos_por_dia,
 - 08:55 ABONO-X-SAIDA-ANTECIPADA opus_final19 REPROVA (logs/ABONO-X-SAIDA-ANTECIPADA/opus_final19/r.md) -> volta19 Codex construtor
 - 08:55 colhido TURNO-ABERTO-CLASSE sofoto_v11/r.rc (08:11) rc=0: reversao_comp11_v5.json sha256 5c010615b45a, HASH_RECIBO 6 hashes, FORA 4, FOTO 25 -> espera pouso14 da C7 e sombra_v9 com --bloco
 - 08:55 colhido RAIOX-DIAS-DERIVA C4/r.rc (08:14) rc=0: commit 0bafdf4d2 na wt; estacionada atras da OS6 (ORDEM-ACERTO-0303-0850 (1)), recompoe depois do pouso dela
+- 10:39 colhido FIO-DUP tri_c5/r.rc (10:37) rc=0 -- MISTO: 12 CURA-NO-TESTE (signal S143 com pergunta muda, MORDE do BUG 31, 7 coordenadas do selo e4b_c12 que so mudaram de linha), 1 BASE (smoke Chromium intermitente, ja no BACKLOG), 0 no codigo. A wt c4 nasceu antes do re-pouso da C7: merge da main nela RECUSADO pelo B3-MERGE (traz a 0059 sem APROVA-DIFF), abortado; copia nova wt-codex-fio-dup-103832 = HEAD + cherry-pick limpo (06344f3fc); construtor c5 lancado (pid 2701048)
+- 10:37 CONTRASTE-COMP11-0312-1036 registrado (PROMPTS, BACKLOG, literal em logs/AVAIS-0303/contraste_comp11_0312_1036.txt): S1 tolerancia sai; S2 inclui 2,0 h; S3 so confirmar BUG 91 (core/models.py:49-58 conferido). contraste1 em voo segue (cobre S2-S4); a sonda sai no recorte do 1036. Insumo do DP segue fora do disco (find 10:38: nada)
+- 10:37 colhido RAMO2-B-EM-TURNO-QUE-CRUZA tri_c2z/r.rc (10:36) rc=0 -- [nao verificado]: anexo sem nomes (mesmo erro de montagem da tri_c4); relancada tri_c2z2 (pid 2695841) com os 10 blocos FAIL/ERROR de red_c2z/inteira.log
+- 10:36 colhido FIO-DUP tri_c4/r.rc (10:33) rc=0 -- RESUMO CURA-NO-TESTE so para test_reconciliar_resolve_pergunta_orfa_via_signal; o anexo falhas.txt so trazia tracebacks sem nome (erro meu de montagem), o resto [nao verificado]. Relancada tri_c5 (pid 2690414) com os 13 blocos FAIL de red_c4/inteira.log
 - 10:31 CONTRASTE-COMP11-0312-1030 registrado (PROMPTS, BACKLOG CONTRASTE-COMP11, literal em logs/AVAIS-0303/contraste_comp11_0312_1030.txt). Insumo (auditoria do DP das 10:10 e CSV de rubricas) NAO esta no disco (find em /home/ronald e app/media: nada); S1 e S2 andam pelo gravado, S3 e S4 esperam o arquivo
 - 10:31 DESPACHO CONTRASTE-COMP11-0312-1030: regras S1-S4 arquivo:linha + sonda somente leitura (gravado comp 11, entrada por CPF ou nome completo, saida so colab id) -> Codex leitura contraste1 (pid 2674144) | rodar a sonda -> Codex sonda depois | sem construtor
 - 10:30 colhido RESOLVER-PASSA-NA-FRENTE red_c1/r.rc (10:26) rc=0: RED_base 5 caidos, GREEN_red_c1 OK, 12 mutantes C1-C7 todos mortos -- RED-CERTO verde; inteira_c1 pre-opus lancada (pid 2666436)
