@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/12/2026 21:18** · publicado em **02/12/2026 21:23** (UTC-3)
+> Ultima resposta processada: **02/12/2026 21:28** · publicado em **02/12/2026 21:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/12 21:28 · sessao 2c4542bd27bf · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
+
+A e C corrigidos na cópia. O recorte local sem banco passou com 35 testes. **B segue em PERGUNTA DE DESENHO**, com o selo intacto. As alterações ficaram sem commit, conforme a proibição do brief e o rito que atribui a gravação à sessão. `../CLAUDE.md:388–389`
+
+| Falha | Causa | Sítio | Cura | Prova |
+|---|---|---|---|---|
+| A · três `NameError` no feriado | O extrator AST omitia `_travar_dono_da_decisao`, chamado pelas portas de decisão e revogação. | `ponto/portas/he.py:151`, `:214`, `:513` | Carreguei a função real e os dublês de suas dependências nos dois arneses, com as asserções preservadas. `ponto/tests/test_feriado_l097_c11.py:137`, `:375` | Os três erros reproduziram na r6 e os três testes passaram com a cura. `ponto/tests/test_feriado_l097_c11.py:175`, `:192`, `:333` |
+| C · custo de `pergunta_viva` | No diff `2bccfaa91..f733f25c4`, `composta` passou a chamar `leitura` de novo quando os textos divergiam, produzindo `2 != 1`. | `chamados/models.py:4746–4750` na r6 | A leitura do corte e a comparação com a resposta vigente usam a mesma sequência carregada. O texto histórico segue vindo do ato. `chamados/models.py:4640–4657`, `:4750–4757` | **RED-CERTO:** na r6, o teste novo contou duas chamadas a `decisoes.all()` e falhou. Com a cura, contou uma. O mutante que repõe a chamada a `cls.leitura(p)` quando os textos divergem voltou a falhar por duas chamadas. O ensaio do C6 em memória contou uma e cinco leituras para uma e cinco perguntas. `chamados/tests/test_os6_relogio_memoria.py:70–82`, `chamados/tests/test_e4c_f5_volta2_juizes.py:130–153` |
+| C · origem do reapontamento | No mesmo diff, a r6 abriu dois ramos com uma chamada a `salvar_costura` em cada. O selo AST contou duas chamadas. | `chamados/services/fio.py:1150–1153` na r6 | Vinculei o corte ao escritor com `partial`. A chamada única ocorre antes de acordar a origem e conserva a âncora do mutante da catraca. `chamados/services/fio.py:1153–1163`, `chamados/tests/test_e1_v15_escritor_pelo_juiz.py:395–398` | O selo passou. Restaurar os dois ramos em memória reproduziu `2 != 1`. O teste com corte confirmou um único `save` e a lavra no instante injetado. `chamados/tests/test_e4_c20.py:135–142`, `chamados/tests/test_os6_relogio_memoria.py:139–147` |
+| B · validação iniciada pelo ato | O selo exige que cada `VALIDACAO` grave `validada_em` no mesmo instante. O S143 registra a validação do corte e preserva na coluna a validação posterior vigente. | `chamados/tests/test_e4c_f5_volta3_selos.py:20–29`, `chamados/models.py:3522–3546` | Pendente da decisão abaixo. `chamados/models.py:3562–3563` | O selo reproduziu a violação em `carimbar`. Forçar a coluna para o instante do corte fez os dois testes de validação posterior recusarem o carimbo com `par_ato_coluna`. `chamados/tests/test_os6_relogio_memoria.py:192–196`, `:258–274` |
+
+**PERGUNTA DE DESENHO — B.** Quando o S143 fecha no corte e já existe uma validação posterior, qual requisito prevalece? Registrar a `VALIDACAO` histórica no instante do corte e preservar na coluna a posterior, como exigem os testes da OS6, ou exigir o pareamento de toda `VALIDACAO` com a coluna e deixar de registrar esse ato retroativo pelo S143? O primeiro comportamento é exigido em `chamados/tests/test_os6_relogio_memoria.py:261–274`. O segundo decorre do selo em `chamados/tests/test_e4c_f5_volta3_selos.py:20–29`.
+
+**FILA.** Decisão de B, seguida do recorte oficial `chamados ponto core` e da verificação pelo Code e pelo opus. O contrato ORM de `prefetch` e a contagem SQL seguem **[nao verificado]**. A execução local ampliada encontrou falta de `django.utils` no teste vizinho de pauta de cadastro. `chamados/tests/test_e4c_f5_volta2_juizes.py:130–153`, `chamados/services/fabrica_da_celula.py:326`, `../CLAUDE.md:388–389`
+
+Linha para o commit da sessão. `docs/GLOSSARIO.md:20`
+
+```text
+LEI-AKITA: origem=chamados/models.py:4626 + chamados/services/fio.py:1153, testemunha=sequência única de decisões e agora injetado na costura, RED=chamados/tests/test_os6_relogio_memoria.py:70, quem-mais-le=C6 e lavra do reapontamento, juizes novos=0, padrao=Clock Injection
+```
 
 ## 02/12 21:18 · sessao fdeeb56b3e87 · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · leitura · origem=Code
 
@@ -3181,18 +3202,4 @@ def apply11():
 
 [truncado em 20000 de 20385 caracteres]
 
-## 02/12 19:57 · sessao 965323640f56 · PISTA3-CHROMIUM-SAI · verificador · origem=Code
-
-BLOQUEIA 3
-
-1. **Documento servido.** O mutante nomeado morreu. Com o HTML inteiro em `<!-- ... -->`, a c4 e a c5 com a regex restaurada publicaram `pronto: true` e largura `1366`. A c5 devolveu o motivo esperado, sem largura. Resta um falso verde no `normal`: trocar `<script>` por `<script nomodule>` preserva `pronto: true`, `1366` e saída `0` no transporte simulado. O parser aceita o atributo e o filho executa o script no VM. A execução desse HTML no Chromium real ficou [nao verificado]. [Parser:39](/home/ronald/codex_ws/c0cfd6abba07310f31d9cab15e8175cc644fbe69/app/core/tests/test_smoke_feriado_chromium.py:39) · [Filho:161](/home/ronald/codex_ws/c0cfd6abba07310f31d9cab15e8175cc644fbe69/app/core/tests/smoke_feriado_chromium_controlado.js:161) · [RED:95](/home/ronald/codex_ws/c0cfd6abba07310f31d9cab15e8175cc644fbe69/app/core/tests/test_smoke_feriado_chromium.py:95)
-
-2. **Contexto e documento.** Os três cenários novos falharam pelo motivo certo com o lançador c4: publicaram `999`. Na c5 publicaram `1366`. Retirar a comparação dos `backendNodeId` fez o concorrente voltar a publicar `999`. Há uma regressão nas parciais: atrasei a resposta de `Runtime.releaseObject` do documento inicial até depois da parcial da recarga. A c5 sobrescreveu `1366` com os `999` do documento anterior. A c4 preservou `1366`. A guarda de documento atual só vale para `pronto: true`. [REDs:135](/home/ronald/codex_ws/c0cfd6abba07310f31d9cab15e8175cc644fbe69/app/core/tests/test_smoke_feriado_chromium.py:135) · [Lançador:148](/home/ronald/codex_ws/c0cfd6abba07310f31d9cab15e8175cc644fbe69/app/core/tests/smoke_feriado_chromium.js:148) · [Publicação:162](/home/ronald/codex_ws/c0cfd6abba07310f31d9cab15e8175cc644fbe69/app/core/tests/smoke_feriado_chromium.js:162)
-
-3. **Erro CDP engolido.** Entreguei um erro interno de `Runtime.evaluate` logo após a destruição do contexto concorrente. A c5 converteu o erro em `{}`, publicou `pronto: true` e saiu `0`, sem registrar o erro. Com o contexto ainda registrado, o mesmo erro apareceu no veredito. O ramo descarta qualquer erro do comando quando o contexto já saiu do mapa. [Lançador:73](/home/ronald/codex_ws/c0cfd6abba07310f31d9cab15e8175cc644fbe69/app/core/tests/smoke_feriado_chromium.js:73)
-
-**Recarga curada.** Com o filho c5, o lançador c4 publicou `pronto: true` e saiu `0` diante da rejeição injetada após o binding. A c5 devolveu o motivo exato e saiu `1`. Remover só a espera pela confirmação restaurou o falso verde. Na c5, o filho libera a rejeição ao receber `Runtime.releaseObject`. O `setImmediate` serve à comparação com a c4 e enfileira a resposta sem atraso cronometrado. [Filho:218](/home/ronald/codex_ws/c0cfd6abba07310f31d9cab15e8175cc644fbe69/app/core/tests/smoke_feriado_chromium_controlado.js:218) · [Lançador:162](/home/ronald/codex_ws/c0cfd6abba07310f31d9cab15e8175cc644fbe69/app/core/tests/smoke_feriado_chromium.js:162) · [RED:164](/home/ronald/codex_ws/c0cfd6abba07310f31d9cab15e8175cc644fbe69/app/core/tests/test_smoke_feriado_chromium.py:164)
-
-Os contrafactuais rodaram em memória com transporte simulado. Node nativo, as ordens de eventos no Chromium real e o verde na pista3 seguem [nao verificado]. [nao verificado]
-
-_9660 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9661 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
