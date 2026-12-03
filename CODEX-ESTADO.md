@@ -1,7 +1,490 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/12/2026 21:06** · publicado em **02/12/2026 21:06** (UTC-3)
+> Ultima resposta processada: **02/12/2026 21:14** · publicado em **02/12/2026 21:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/12 21:14 · sessao 90de8164b498 · TURNO-ABERTO-CLASSE · leitura · origem=Code
+
+```python
+# apply_v6 | Pontos alterados em relação ao anexo ta_apply_v5.py:
+# - Imports, saída de encerramento e JSONL de atos (ta_apply_v5.py:182,
+#   ta_apply_v5.py:323). O primeiro APPLY cria o JSONL ao lado da foto
+#   existente. SOMBRA_REAL usa o mesmo caminho a partir da sua própria foto.
+# - Recibo e desfecho do ato antes da saída unitária (ta_apply_v5.py:811,
+#   ta_apply_v5.py:848, ta_apply_v5.py:857, ta_apply_v5.py:875). O recibo
+#   da INTENCAO inclui as preimagens, pós-imagens e IDs em recibo["mudancas"]
+#   e os IDs do chamado e seus alvos em recibo["dp"].
+# - Guarda do pós-check e rc de SystemExit (ta_apply_v5.py:899,
+#   ta_apply_v5.py:934, ta_apply_v5.py:944).
+# - Leitura antecipada do histórico e conclusão do lote (ta_apply_v5.py:905,
+#   ta_apply_v5.py:927, ta_apply_v5.py:933, ta_apply_v5.py:948).
+#   Um prefixo confirmado entra em ja_commitados_antes. Uma intenção sem
+#   desfecho entra em commit_indeterminado. A reentrada mantém a validação [nao verificado]
+#   original da foto e veta novo APPLY com atos anteriores. Em SO_FOTO,
+#   pendentes é vazio porque o modo termina na gravação da foto.
+# - Identidade byte a byte do anexo com o SHA-256 informado e execução
+#   integral da v6 em Django, sombra ou PROD [nao verificado].
+"""
+TURNO-ABERTO-CLASSE — apply_v6 para o shell Django do tenant juliani.
+
+1. O snapshot() executa SELECT pg_current_snapshot()::text. O selo vem da
+   transação externa em REPEATABLE READ. A comparação final vem da conexão
+   observadora, depois do rollback do savepoint da compensação e antes do
+   rollback externo. (ta_ensaio5.py:1149, ensaio6.py:280, ensaio6.py:283,
+   ensaio6.py:332, ensaio6.py:350, ensaio6.py:354, ensaio6.py:355)
+
+   O observador recebe metadados de visibilidade MVCC, no formato
+   xmin:xmax:xip_list. O DML do ato ainda pertence à transação externa
+   aberta nessa comparação. A hipótese para a diferença é o próprio
+   rollback de uma subtransação que recebeu XID avançar o horizonte que
+   o observador lê. A saída traz o DML da compensação e a desigualdade,
+   mas os dois selos e o componente que mudou são [nao verificado].
+   (ta_ensaio6c.out:58, ta_ensaio6c.out:60, ta_ensaio6c.out:65,
+   ensaio6.py:350, ensaio6.py:354)
+
+2. O pós-check global roda após cada commit, fora da transação do ato e [nao verificado]
+   antes do próximo chamado. Cada prova compara o prefixo commitado com [nao verificado]
+   a mesma base do lote. Assim, um desvio interrompe o próximo chamado.
+   O K6 da empresa do chamado é conferido sob sua trava de entrega.
+   (CLAUDE.md:293, CLAUDE.md:484, CLAUDE.md:486,
+   app/folha/export.py:599, app/folha/export.py:661, app/folha/views.py:135)
+
+3. A guarda usa transaction_timeout de sessão de 4900 ms para o ato,
+   lock_timeout local de 250 ms e monotonic do pedido de travar_entrega
+   até o retorno do commit. O limite de servidor e o tempo observado [nao verificado]
+   pelo cliente têm fronteiras distintas. Um retorno de commit com [nao verificado]
+   medida >= 5 s entra na lista de commitados e interrompe o lote [nao verificado]
+   após a conferência. Latência real da v5 em sombra e prod
+   [nao verificado]. (ta_ensaio6c.out:56, ta_ensaio6c.out:63,
+   app/folha/export.py:599)
+
+4. Há recibo de reversão por chamado. Reabrir passa por vetos e, quando
+   autorizado, leva a em_analise. Retirar contexto só retira chaves
+   nomeadas. O cartório julga os insumos correntes. No 37274, o ensaio
+   registrou reabriu=false e resíduos no chamado, na pergunta, na célula,
+   na auditoria e no outbox. A alteração de Justificativa nos demais
+   chamados é [nao verificado]. A porta de rejeição pode gravar status
+   e descrição, que o recibo inclui se mudarem.
+   (app/chamados/models.py:1456, app/chamados/models.py:1505,
+   app/chamados/catalogo/motor.py:113, app/chamados/services/contexto.py:108,
+   app/ponto/services/cartorio.py:2078, app/ponto/services/justificativa.py:351,
+   ta_ensaio6c.out:58, ta_ensaio6c.out:61)
+
+Escolhas da v5. Em prod, SO_FOTO cria reversao_comp11_v5.json com
+exclusividade e APPLY lê esse mesmo arquivo. O modo padrão na sombra
+é SOMBRA_REAL, que gera sua foto em /sombra e entra no caminho de APPLY.
+TURNO_ABERTO_MODO=APPLY seleciona a escrita em prod. A sombra usa o banco
+descartável de bin/sombra.sh --refazer. O relógio de negócio Django é
+fixado no agora do lote, inclusive para o motor de folha que lê
+timezone.now internamente. O relatório de reversão inclui valores
+internos de campos alterados. Execução e validação da v5 em banco
+[nao verificado]. (bin/sombra.sh:4, bin/sombra.sh:72, bin/sombra.sh:190,
+bin/sombra.sh:490, app/ponto/services/fechamento.py:717,
+app/chamados/services/foto_e4b.py:187)
+"""
+
+import json
+import os
+import re
+import sys
+from collections import Counter, defaultdict
+from contextlib import contextmanager
+from datetime import date, datetime, timedelta
+from fcntl import LOCK_EX, LOCK_NB, flock
+from hashlib import sha256
+from pathlib import Path
+from time import monotonic
+from unittest.mock import patch
+
+from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.db import DatabaseError, transaction
+from django.db.models import Q
+from django.utils import timezone
+
+from chamados import fcm_utils, push_utils [nao verificado]
+from chamados.catalogo.motor import ENCERRADOS, VIVOS
+from chamados.juizes import dia_do_fato, pergunta_viva
+from chamados.models import (
+    ChamadoColaborador as CH,
+    DecisaoPergunta,
+    DisputaSupervisao,
+    FollowupChamado,
+    PerguntaDisputa as PG,
+    RegularizacaoExterna,
+    RegularizacaoItemBatida,
+)
+from chamados.services.contexto import renovar_contexto
+from chamados.services.disputa_emissao import fecho_do_repasse, push_disputa_silenciado [nao verificado]
+from chamados.services.foto_e4b import capturar_escritas, medir_callbacks
+from chamados.services.trava_do_colaborador import _TravaDoColaborador
+from colaboradores.models import Colaborador
+from core.models import LogAuditoria
+from escala.alimentacao import vinculo_do_dia_carregado
+from escala.models import CelulaDia, EventoCelula
+from escala.utils import cadeia_do_dia
+from folha.export import (
+    _TravaDaEntrega,
+    competencia_entregue,
+    conteudo_do_txt,
+    eventos_do_fechamento_da_competencia,
+    montar_linhas_export,
+    travar_entrega,
+)
+from folha.models import ExportacaoDominio
+from folha.services.vigia_txt import diff_de_linhas
+from pautas.models import ContadorPauta, Pauta
+from ponto.management.commands.detectar_ausencias import Command as Emissor
+from ponto.models import (
+    Ausencia, Batida, DecisaoHE, DiaPago, FechamentoMensal, FotoBatida,
+    Justificativa, TurnoMaterializado,
+)
+from ponto.services.cartorio import chamados_que_falam_de_batida, julgar_celula
+from ponto.services.fechamento import competencia_do_fato, recalcular_fechamento_mes
+from ponto.services.lastro import marcos_acesos
+from ponto.turnos import batidas_apuraveis, turnos_do_colab
+
+
+DB = transaction.get_connection()
+SOMBRA = bool(getattr(settings, "HASNER_SOMBRA", False))
+MODO = os.environ.get("TURNO_ABERTO_MODO", "SOMBRA_REAL" if SOMBRA else "SO_FOTO")
+REVERSAO_PROD = Path("/app/logs/TURNO-ABERTO-CLASSE/reversao_comp11_v5.json")
+COMP11 = (11, 2026)
+COMP12 = (12, 2026)
+EMPRESAS = (2, 3)
+EMPRESAS_PROTEGIDAS = (2, 3, 4)
+LIMITE_S = 5.0
+UM_DIA = timedelta(days=1)
+VINTE_HORAS = timedelta(hours=20)
+POUSO_C20 = date(2026, 11, 5)
+BORDA = date(2026, 11, 20)
+TIPOS = ("turno_aberto", "saida_pendente")
+CLASSE = (
+    Q(modulo_origem__in=TIPOS) | Q(categoria__in=TIPOS)
+    | Q(subcategoria="saida_pendente")
+)
+HORA_VALIDA = re.compile(r"(?:[01]\d|2[0-3]):[0-5]\d")
+
+# Recibo raspado do anexo. ch -> empresa, colaborador, célula, batida S.
+LOTE = {
+    36171: (2, 826, 124826, 142541), 36213: (2, 265, 135811, 142974),
+    36612: (3, 171, 140339, 143937), 36824: (2, 788, 129211, 145274),
+    37274: (3, 165, 128345, 147476), 37387: (2, 941, 130040, 154093),
+    37586: (2, 833, 129545, 148489), 37589: (2, 869, 129483, 148500),
+    38278: (2, 670, 138363, 150949), 38289: (2, 877, 129951, 151471),
+    38343: (2, 296, 137154, 151774), 38536: (2, 340, 132928, 152740),
+    38675: (2, 1003, 142995, 152912), 38693: (2, 428, 134428, 152940),
+    38947: (2, 1038, 144142, 154805), 39041: (2, 833, 129552, 154852),
+    39044: (2, 869, 129490, 154917), 39045: (2, 985, 127393, 154859),
+    39078: (2, 947, 129831, 163479), 39085: (2, 877, 129955, 155369),
+    39679: (2, 934, 130423, 158366), 39755: (2, 55, 136821, 158438),
+    39759: (2, 670, 138371, 158929), 39760: (2, 947, 129835, 159568),
+    40131: (2, 983, 127895, 160838),
+}
+FORA_ESPERADO = {36171, 36213, 36612, 36824}
+FECHAM = set(LOTE) - FORA_ESPERADO
+COLABS = sorted({cid for _, cid, _, _ in LOTE.values()})
+HASH_RECIBO = {
+    (2, 9): "f59f45f0929fcf2ad826c40d5e3cfc62f4fbfd27fd74d3c0f4dbad4b340256d0",
+    (2, 10): "14aaf408f4b01807d841db08e683e61952f864678102ad6ad2697f1df2984579",
+    (3, 9): "49235d96bbea93b2eb6fcf0c4671ba04a3dd5c2d8b15f6bc1f0216be90fd872c",
+    (3, 10): "99407f8af06485f41961713fee8a62fdea608af44679f2d51bca0f9d1316ec79",
+    (4, 9): "e5b9fe7172f6f8c6314e75e4a72776ef155c21f25ffe57156ad815ccf3a66e81",
+    (4, 10): "41cfba0fa5898e7bf4b96a017ec7953b7f552fc6f8cd5a801af7fa478d254fb4",
+}
+
+
+class Fora(RuntimeError):
+    pass
+
+
+def exigir(condicao, motivo):
+    if not condicao:
+        raise Fora(motivo)
+
+
+def serializar(objeto):
+    return json.dumps(objeto, default=str, ensure_ascii=False, sort_keys=True)
+
+
+def emitir(tag, **campos):
+    print(f"{tag} {serializar(campos)}", flush=True)
+
+
+def emitir_encerramento(tag, **campos):
+    try:
+        emitir(tag, **campos)
+    except (OSError, ValueError):
+        print(f"{tag} {serializar(campos)}", file=sys.stderr, flush=True)
+
+
+def digest(texto):
+    return sha256(texto.encode("utf-8")).hexdigest()
+
+
+def tabela(modelo):
+    return modelo._meta.db_table
+
+
+INSERCAO = {tabela(m) for m in (DecisaoPergunta, FollowupChamado, EventoCelula, LogAuditoria)}
+ATUALIZACAO = {tabela(m) for m in (CH, PG, DisputaSupervisao, CelulaDia, Justificativa)}
+VOLATEIS = {tabela(EventoCelula), tabela(LogAuditoria)}
+
+# Campos que o consumidor do outbox escreve após o commit. [nao verificado]
+# app/chamados/reconciliador.py:1549, app/chamados/reconciliador.py:1557
+CAMPOS_CONSUMIDOR = {"processado_em", "tentativas", "erro"}
+
+
+def valores(qs):
+    campos = [campo.attname for campo in qs.model._meta.concrete_fields if not campo.primary_key]
+    return list(qs.order_by("pk").values("pk", *campos))
+
+
+def sql(comando):
+    with DB.cursor() as cursor:
+        cursor.execute(comando)
+        if cursor.description is not None:
+            return cursor.fetchone()
+    return None
+
+
+def estado_sql(erro):
+    return getattr(erro.__cause__, "sqlstate", None) or getattr(erro, "sqlstate", None)
+
+
+def envelope():
+    exigir(MODO in {"SOMBRA_REAL", "SO_FOTO", "APPLY"}, "modo_invalido")
+    exigir(not DB.in_atomic_block and DB.get_autocommit(), "transacao_externa")
+    exigir(DB.vendor == "postgresql" and DB.schema_name == "juliani", "tenant_invalido")
+    usar_sombra = MODO == "SOMBRA_REAL"
+    host, banco = ("sombra_db", "sombra") if usar_sombra else ("saas_db", "saas_hasner")
+    cfg = DB.settings_dict
+    exigir(SOMBRA == usar_sombra and (cfg["HOST"], cfg["NAME"]) == (host, banco),
+           "configuracao_fora_do_envelope")
+    exigir(sql("SELECT current_database(), current_schema()") == (banco, "juliani"),
+           "banco_ou_schema_real")
+    exigir(int(sql("SHOW server_version_num")[0]) >= 170000, "exige_postgresql_17")
+    exigir(len(FECHAM) == 21 and len(COLABS) == 20, "recibo_invalido")
+    return banco
+
+
+@contextmanager
+def transacao_de_leitura():
+    sql("SET SESSION transaction_timeout = '60s'")
+    with transaction.atomic(durable=True):
+        sql("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+        yield
+
+
+def consultas_do_fio(cids):
+    ch = CH.objects.filter(colaborador_id__in=cids)
+    pg = PG.objects.filter(
+        Q(colaborador_id__in=cids) | Q(disputa__colaborador_id__in=cids)
+        | Q(chamado_destino_id__in=ch.values("pk"))
+    )
+    return {
+        CH: ch,
+        PG: pg,
+        DisputaSupervisao: DisputaSupervisao.objects.filter(
+            Q(colaborador_id__in=cids) | Q(chamado_id__in=ch.values("pk"))
+            | Q(pk__in=pg.values("disputa_id"))
+        ),
+        DecisaoPergunta: DecisaoPergunta.objects.filter(pergunta_id__in=pg.values("pk")),
+        FollowupChamado: FollowupChamado.objects.filter(chamado_id__in=ch.values("pk")),
+        Justificativa: Justificativa.objects.filter(
+            Q(colaborador_id__in=cids) | Q(chamado_origem_id__in=ch.values("pk"))
+            | Q(pk__in=ch.values("justificativa_relacionada_id"))
+        ),
+    }
+
+
+def fotografar(consultas):
+    sujeitos = Q(pk__in=[])
+    for modelo, qs in consultas.items():
+        sujeitos |= Q(modelo=modelo.__name__, objeto_id__in=qs.values("pk"))
+    consultas = {**consultas, LogAuditoria: LogAuditoria.objects.filter(sujeitos)}
+    return json.loads(serializar({tabela(m): valores(qs) for m, qs in consultas.items()}))
+
+
+def indexar(tabelas):
+    return {nome: {r["pk"]: r for r in linhas} for nome, linhas in tabelas.items()}
+
+
+def foto_unitaria(cid):
+    qs = consultas_do_fio([cid])
+    qs.update({m: m.objects.filter(colaborador_id=cid) for m in (Batida, CelulaDia, EventoCelula)})
+    return indexar(fotografar(qs))
+
+
+def foto_reversao(banco):
+    qs = consultas_do_fio(COLABS)
+    ancora = (
+        Q(ancora_tipo="colab", ancora_id__in=[str(cid) for cid in COLABS])
+        | Q(ancora_tipo="chamado", ancora_id__in=[
+            str(pk) for pk in qs[CH].values_list("pk", flat=True)
+        ])
+        | Q(ancora_tipo="competencia", ancora_id__in=[f"{emp}:2026-11" for emp in EMPRESAS])
+    )
+    for cid in COLABS:
+        ancora |= Q(ancora_tipo="dia", ancora_id__startswith=f"{cid}:")
+    pautas = Pauta.objects.filter(ancora)
+    destinos = Q(departamento="dp", user__isnull=True)
+    for dep, uid in pautas.values_list("destinatario_departamento", "destinatario_user_id"):
+        destinos |= Q(departamento=dep, user_id=uid)
+
+    qs.update({m: m.objects.filter(colaborador_id__in=COLABS) for m in (
+        Batida, Ausencia, TurnoMaterializado, RegularizacaoExterna, DecisaoHE,
+        DiaPago, FechamentoMensal, CelulaDia, EventoCelula,
+    )})
+    qs.update({
+        FotoBatida: FotoBatida.objects.filter(batida__colaborador_id__in=COLABS),
+        RegularizacaoItemBatida: RegularizacaoItemBatida.objects.filter(
+            regularizacao__colaborador_id__in=COLABS),
+        ExportacaoDominio: ExportacaoDominio.objects.filter(empresa_id__in=EMPRESAS_PROTEGIDAS),
+        Pauta: pautas,
+        ContadorPauta: ContadorPauta.objects.filter(destinos),
+    })
+    return {
+        "banco": banco,
+        "schema": DB.schema_name,
+        "comp": list(COMP11),
+        "lote": [[pk, *LOTE[pk]] for pk in sorted(LOTE)],
+        "usuario_sistema": list(get_user_model().objects.filter(username="sistema")
+                                .order_by("pk").values("pk", "username")),
+        "tabelas": fotografar(qs),
+    }
+
+
+def gravar_foto(caminho, foto):
+    caminho.parent.mkdir(parents=True, mode=0o700, exist_ok=True)
+    fd = os.open(caminho, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as arquivo:
+        arquivo.write(serializar(foto) + "\n")
+        arquivo.flush()
+        os.fsync(arquivo.fileno())
+    for diretorio in (caminho.parent, caminho.parent.parent):
+        fd = os.open(diretorio, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+    emitir("REVERSAO", modo=MODO, arquivo=caminho)
+
+
+@contextmanager
+def abrir_atos(foto):
+    caminho = foto.with_name(f"{foto.name}.atos.jsonl")
+    fd = os.open(caminho, os.O_RDWR | os.O_CREAT | os.O_APPEND, 0o600)
+    with os.fdopen(fd, "a+b") as atos:
+        flock(atos.fileno(), LOCK_EX | LOCK_NB)
+        yield atos
+
+
+def sincronizar_diretorio_dos_atos(foto):
+    fd = os.open(foto.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def gravar_ato(atos, estado, pk, **campos):
+    linha = (serializar(dict(estado=estado, pk=pk, **campos)) + "\n").encode("utf-8")
+    if atos.write(linha) != len(linha):
+        raise OSError(f"escrita_parcial_no_jsonl:{pk}:{estado}")
+    atos.flush()
+    os.fsync(atos.fileno())
+
+
+def ler_atos(atos, ja_commitados_antes, incertos):
+    atos.seek(0)
+    em_aberto = None
+    for numero, linha in enumerate(atos, 1):
+        exigir(linha.endswith(b"\n"), f"linha_incompleta_no_jsonl:{numero}")
+        ato = json.loads(linha)
+        exigir(isinstance(ato, dict), f"ato_invalido:{numero}")
+        pk, estado = ato.get("pk"), ato.get("estado")
+        exigir(type(pk) is int and pk in FECHAM, f"pk_invalido_no_jsonl:{numero}")
+        if estado == "INTENCAO":
+            exigir(em_aberto is None and not incertos and pk not in ja_commitados_antes
+                   and isinstance(ato.get("recibo"), dict), f"intencao_invalida:{numero}")
+            em_aberto = pk
+            incertos.append(pk)
+        else:
+            exigir(estado in ("COMMITADO", "INDETERMINADO") and pk == em_aberto, [nao verificado]
+                   f"desfecho_invalido:{numero}")
+            if estado == "COMMITADO": [nao verificado]
+                ja_commitados_antes.append(pk)
+                incertos.remove(pk)
+            em_aberto = None
+
+
+def conferir_foto_guardada(guardada, atual):
+    exigir(isinstance(guardada, dict) and guardada.keys() == atual.keys(),
+           "estrutura_da_foto")
+    for campo in atual.keys() - {"tabelas"}:
+        exigir(guardada[campo] == atual[campo], f"foto_divergiu:{campo}")
+    a, b = guardada["tabelas"], atual["tabelas"]
+    exigir(isinstance(a, dict) and a.keys() == b.keys(), "tabelas_da_foto")
+    for nome in sorted(b.keys() - VOLATEIS):
+        exigir(a[nome] == b[nome], f"foto_desatualizada:{nome}")
+
+
+def hhmm(instante):
+    return timezone.localtime(instante).strftime("%H:%M")
+
+
+def hora_nomeada(marco):
+    if isinstance(marco, dict) and marco.get("tipo") in ("E", "S"):
+        hora = str(marco.get("hora", ""))[:5]
+        if HORA_VALIDA.fullmatch(hora):
+            return f"{marco['tipo']}@{hora}"
+    return None
+
+
+def provar_chamado(ch, pk, agora):
+    emp, cid, cel_pk, saida_pk = LOTE[pk]
+    exigir(ch is not None and ch.status_local in VIVOS, f"alvo_ausente_ou_nao_vivo:{pk}")
+    exigir((ch.colaborador.empresa_id, ch.colaborador_id) == (emp, cid),
+           f"dono_divergiu:{pk}")
+    dia = dia_do_fato(ch)
+    exigir(dia is not None, f"dia_sem_ancora:{pk}")
+    ctx = ch.contexto_json or {}
+    raw = ctx.get("entrada_timestamp")
+    marcos = ctx.get("marcos_faltantes")
+    nomeados = [h for m in marcos if (h := hora_nomeada(m))] if isinstance(marcos, list) else []
+    turnos = [
+        t for t in turnos_do_colab(ch.colaborador, dia - UM_DIA, dia + UM_DIA)
+        if t.data_turno == dia
+    ]
+
+    leis = []
+    criado = timezone.localtime(ch.criado_em).date()
+    if not nomeados and criado <= POUSO_C20:
+        classe = "legado_pre_C20" if criado < POUSO_C20 else "transicao_C20"
+        leis.append(f"lei1_{classe}_sem_marco")
+    if not raw and len(turnos) >= 2:
+        leis.append("lei2_dois_ou_mais_turnos_sem_entrada_declarada")
+    if leis:
+        if pk == 36213:
+            leis.append("8069_sem_lastro_pela_regra_do_dia")
+        return None, leis
+
+    exigir(pk in FECHAM, f"fora_esperado_passou_nas_leis:{pk}")
+    batidas = batidas_apuraveis(ch.colaborador, fim=agora)
+    if raw:
+        try:
+            instante = datetime.fromisoformat(raw)
+        except (TypeError, ValueError):
+            raise Fora(f"entrada_invalida:{pk}") from None
+        exigir(not timezone.is_naive(instante), f"entrada_sem_fuso:{pk}")
+        entradas = list(batidas.filter(tipo="E", timestamp=instante)[:2])
+    else:
+        ids = {t.entrada.pk for t in turnos if t.entrada}
+        entradas = list(batidas.filter(tipo="E", pk__in=ids)[:2])
+    exigir(len(entr
+
+[truncado em 20000 de 46672 caracteres]
 
 ## 02/12 21:06 · sessao dc26b4e1dbe9 · TURNO-ABERTO-CLASSE · verificador · origem=Code
 
@@ -2656,19 +3139,4 @@ BLOQUEIA 6
 - **CMP-01 a CMP-04 e DSR de CMP-14.** Morreram `corte-trocado`, os cinco modos `movimento-*` de CMP-02 e `dsr-conta-coincidencia-duas-vezes`. CMP-03 exige ausência do registro de dobra após compensação integral. RED ou mutante específico da compensação **[nao verificado]**. `red-dsr-posterior` mordeu na asserção de CMP-14, com `(1, 0)` diante do esperado `(0, 0)`. `app/folha/tests/test_inventario_competencia.py:73–74,188–244,479–489`, `app/folha/tests/_inventario_c3_mutantes.py:124–180,262–285`
 - **Instrumentação.** As novas chamadas de cobrança recebem `agora` explícito, exigem célula julgada e conferem emissão e chamados vivos em valores separados. O controle positivo exige `(1, 1)`. Nenhum `except` novo nos trechos auditados. Execução da suíte Django e anterioridade dos gabaritos à implementação **[nao verificado]**. `app/folha/tests/_celulas.py:32–41`, `app/ponto/tests/test_inventario_escala.py:179–187`, `app/folha/tests/test_inventario_competencia.py:37–47`
 
-## 02/12 19:52 · sessao 2e4336817954 · PISTA3-NA-ESTEIRA · construtor · origem=Code
-
-A c18 ajusta o **BLOQUEIA 2** no selo de rota. As duas recusas incompletas após aceite agora exigem `ERRO-INFRA PISTA` do job aceito, rc `71`, uma chamada a `espera` e zero chamadas a `log` e à trava. O diff da wt contém apenas o selo de rota. [test_suite_rota_pista.sh:277](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_rota_pista.sh:277)
-
-| Item | Sítio | RED | Mutante | rc |
-|---|---|---|---|---|
-| Recusas após aceite | [Casos de rota:380](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_rota_pista.sh:380) | Na c17, `recusa` e `recusa_nua` esperavam uma ida à trava e receberam zero. | Reintroduzir `_rota_vm` no `71` sem cabeçalho ou sem `imagem=` falha por chamar a trava. `recusa_com_imagem` também falha ao desviar um recibo completo para a trava. | Rota c17 `1`, c18 `0` |
-| Divergência e âncoras | [Mutantes de rota:430](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_rota_pista.sh:430) | Na c17, `recusa_qualquer_71` escapava e a âncora de `recusa_com_imagem` estava ausente. | Aceitar SSH `255` com recibo `71` agora falha pela chamada indevida ao log. Ignorar ID ou SHA aceita recibo alheio. Pular a guarda de completude troca o diagnóstico. Encerrar a espera sem cabeçalho ou permitir uma quarta tentativa altera a contagem. Remover ou duplicar a âncora de `recusa_com_imagem` deu `1` na prova isolada. | Rota c18 `0` |
-| Pouso | [OOM:487](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:487) · [Estimativa:609](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:609) · [Recusa:731](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pouso_na_pista.sh:731) | O juiz recebe OOM ausente ou duplicado. Histórico ambíguo sem medida vai à VM antes do aceite. Recusa após aceite encerra em `71`. | Exigir OOM no coletor, converter histórico ambíguo em infra ou repetir a recusa pela trava derruba o caso correspondente. | `test_suite_pouso_na_pista.sh` `0` | [nao verificado]
-| Regressão c16 | [Recusas pre-opus:258](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_pista_c16.sh:258) | As duas recusas param na espera. | `repete_recusa` introduz uma chamada à trava onde o selo exige zero. | `test_suite_pista_c16.sh` `0` |
-
-Rodei os casos e mutantes da rota com Git real em um repositório bare temporário dentro de `bin/`. Adaptei apenas a montagem durante a execução, pois a fixture original cria `.git` e chama `git commit`. Execução com a montagem original [nao verificado]. [Fixture de rota:142](/home/ronald/wt-codex-pista3-na-esteira-211100/bin/tests/test_suite_rota_pista.sh:142) [nao verificado]
-
-**FILA** — O commit ficou pendente pelo veto explícito do brief. Certificação pelo Code e pelo opus verificador [nao verificado]. [nao verificado]
-
-_9658 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9659 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
