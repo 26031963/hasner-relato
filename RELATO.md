@@ -1,4 +1,4 @@
-ESPERANDO: codex RAMO2-HERANCA-VAO autopsia13 | pid=1613221 | arquivo=logs/RAMO2-HERANCA-VAO/autopsia13/r.rc
+PAREI: RAMO2-HERANCA-VAO | espera sombra (OS6) para a sonda pareada dos 13 IDs da comp11 e amostra dos 353 da comp12 (opus REPROVADO 03:18, LEI-AKITA 9 + L-099)
 
 SOLTA INVENTARIO-PELA-REGRA por INVENTARIO-SOLTA-0303-0245 (02:55): o freio CONSUMO-PELO-USAGE (2) esta revogado pelo PARALELO-24H-0303-0110 para medida; volta de cura do red_C4 (logs/INVENTARIO-PELA-REGRA/red_C4/falhas.txt) + os 6 BLOQUEIA do ver_C4 na proxima vaga Codex construtor
 SOLTA E4C-F5-INSTANTE por PAUSAS-2711-REVISTAS-0303-0245 (02:55): solta com trilha, volta ao BACKLOG na ordem
@@ -11374,6 +11374,10 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**03/12 03:20:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0a9e882a43 (316 car., na trilha privada)
+
+**03/12 03:19:13 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:098ab015e5 (140 car., na trilha privada)
+
 **03/12 03:10:37 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:872ae95fe9 (289 car., na trilha privada)
 
 **03/12 03:01:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f12cf8d6f1 (112 car., na trilha privada)
@@ -17781,3 +17785,10 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 03:13 DESPACHO RAIOX-DIAS-DERIVA: dossie -> Codex leitura (logs/RAIOX-DIAS-DERIVA/DOSSIE/r.rc), destacado; construtor so depois do dossie conferido
 - 03:15 colhido RAMO2-HERANCA-VAO autopsia13/r.rc (03:10) rc=0 -- 4 mecanismos, 3 pretendidos; mecanismo 4 (apurar_por_fatia/escalas_do_dia/_turnos_na_virada antes do calcular_mes) = regressao possivel [nao verificado]; so ID 922 com nexo diario (vao 3h40, DSR 0->5,4463h); base a7c5 x cf4ddbd76 -> opus final (VAGAS-JA item 1) com essas duas perguntas explicitas
 - 03:15 colhido INVENTARIO-PELA-REGRA C5/r.rc (03:13) rc=0 -- instrumento 44 modos (controle+censo rc 0, 42 negativos rc 1), 7 arquivos sem commit na wt-codex-inventario-pela-regra-192419; proximo: commit na wt + suite destacada
+- 03:22 opus final RAMO2-HERANCA-VAO REPROVADO (03:18, DESENHO por LEI-AKITA 9 + L-099): comp11 move 14 IDs e so o 922 tem heranca provada; comp12 move 353 IDs (+481,77 h noturnas) sem prova por rubrica; remocao de _batidas_na_borda_do_feriado muda toda borda; commit 236b6a56d sem linha LEI-AKITA -- nao pousa; destrava so com sonda pareada na sombra (tomada pela OS6)
+- 03:22 colhido RAIOX-DIAS-DERIVA DOSSIE/r.rc (03:21) rc=0 -- deriva nas datas da matriz (furos_por_dia/ata, corte de demissao proprio) e no contador do preview (folha/views.py:425 conta motivos como dias); juiz classificar_export (folha/export.py:1300-1319) ja da os dias; 0 perguntas de lei; proximo: construtor Codex
+- 03:22 superado INVENTARIO RETOMA-0303/r.rc (02:22) -- seguido pelo C5 colhido 03:15
+- 03:22 superado APLICACAO-CONVENCAO-SEM-VIGENCIA DOSSIE/r.rc (02:23) -- travada por lei (linha lei: no topo)
+- 03:22 superado PARALELO-24H triagem_backlog/r.rc (02:35) -- triagem consumida nas puxadas 02:5x
+- 03:22 superado DASHBOARD-V2-ROTULO-A-MAO pouso3/deploy.rc (02:45) -- NO AR cf4ddbd7; faltam Tracebacks e smoke
+- 03:22 vaga E4C-F5-82-FALTA: espera OS6 (chamados/models.py em comum); vaga PISTA3-NA-ESTEIRA: moratoria de instrumento
