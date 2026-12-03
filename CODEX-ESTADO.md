@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/12/2026 22:06** · publicado em **02/12/2026 22:06** (UTC-3)
+> Ultima resposta processada: **02/12/2026 22:08** · publicado em **02/12/2026 22:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/12 22:08 · sessao a702c8f5c6b0 · TURNO-ABERTO-CLASSE · verificador · origem=Code
+
+BLOQUEIA 3 para PROD
+
+**1. Os três bloqueios da v6 foram corrigidos em parte.**
+
+1. **`COMMITADO` durável antes de avançar.** A v7 só inclui o chamado em `commitados` depois que a gravação de `COMMITADO` retorna do `fsync`. Se essa gravação falha, o lote para e o chamado entra em `commit_indeterminado`. O bloqueio original persiste: se `commit_real()` retorna, o `fsync` de `COMMITADO` falha e a truncagem de recuperação funciona, o banco já confirmou o ato e o JSONL volta a conter só `INTENCAO`. `ta_apply_v7.py:383–398`, `ta_apply_v7.py:897–902`, `ta_apply_v7.py:945–955`, `ta_apply_v7.py:987–1004` [nao verificado]
+2. **Falha depois do último commit.** O caso da v6 foi corrigido. Se `TRAVA` levanta `SystemExit(0)`, a v7 tenta emitir `LOTE_PARADO` e `RESUMO` com `concluiu=false` e muda o código para `1`. A garantia de **sempre** emitir `LOTE_PARADO` ainda falha. Se stdout e stderr falham, o evento pode faltar. Mesmo com a saída disponível, um `KeyboardInterrupt` após `encerrou = True`, antes de `main` retornar, passa sem `LOTE_PARADO` e pode deixar o `RESUMO` já emitido com `concluiu=true`. `ta_apply_v7.py:202–210`, `ta_apply_v7.py:968–972`, `ta_apply_v7.py:1025–1029`, `ta_apply_v7.py:1095–1123` [nao verificado]
+3. **Rollback antes do commit.** O caso de `37274` a `5,1 s` foi corrigido se o JSONL aceita o desfecho. A guarda dispara antes do commit, o `finally` grava `ABORTADO` e o leitor retira o chamado dos incertos. Se a gravação de `ABORTADO` falha e a truncagem funciona, sobra `INTENCAO`. A execução corrente classifica o chamado como pendente, mas a próxima o classifica como indeterminado. Também há uma janela de interrupção entre o retorno da gravação de `INTENCAO` e `intencao_gravada = True`. `ta_apply_v7.py:383–422`, `ta_apply_v7.py:935–960`, `ta_apply_v7.py:1040–1050` [nao verificado]
+
+**2. O diff muda regra de negócio, universo, modo ou formato de `RESUMO`/`DP`? Não.** Os anexos mantêm a seleção do lote, os vetos de negócio, as portas de escrita e os campos de `RESUMO` e `DP`. `TURNO_ABERTO_MODO` continua com padrão `SOMBRA_REAL` na sombra e `SO_FOTO` fora. `LOTE_PARADO` ganha `concluiu` e `commit_indeterminado`. `ta_apply_v6.py:140–178`, `ta_apply_v6.py:435–517`, `ta_apply_v6.py:758–877`, `ta_apply_v6.py:986–995`, `ta_apply_v6.py:1057–1072`, `ta_apply_v7.py:140–178`, `ta_apply_v7.py:446–528`, `ta_apply_v7.py:769–888`, `ta_apply_v7.py:1013–1059` [nao verificado]
+
+**3. Exceção engolida ou `rc 0` com pendência?** Nos ramos explícitos novos, não. Os `except` são tipados. `55P03` antes do commit continua marcando `adiados`, e o encerramento com adiado, incerto ou pendente força código `1`. Uma falha de gravação no `finally` pode substituir o erro original, por exemplo quando `ABORTADO` falha após o veto de tempo. O lote ainda termina em erro. `ta_apply_v7.py:383–398`, `ta_apply_v7.py:935–960`, `ta_apply_v7.py:1040–1059`, `ta_apply_v7.py:1100–1123` [nao verificado]
+
+**4. Reentrada com a mesma foto**
+
+| Histórico do chamado | Classificação na reentrada |
+|---|---|
+| `INTENCAO` sem desfecho | `commit_indeterminado`. Veta novo APPLY com a foto. `ta_apply_v7.py:410–414`, `ta_apply_v7.py:1081–1089` | [nao verificado]
+| `INTENCAO` + `COMMITADO` | `ja_commitados_antes`. Veta novo APPLY com a foto. `ta_apply_v7.py:415–422`, `ta_apply_v7.py:1081–1089` | [nao verificado]
+| `INTENCAO` + `ABORTADO` | Pendente até ser aplicado. O par por si só permite nova tentativa, sujeita à revalidação da foto e ao restante do histórico. `ta_apply_v7.py:415–422`, `ta_apply_v7.py:1040–1050`, `ta_apply_v7.py:1081–1089` | [nao verificado]
+| `INTENCAO` + `INDETERMINADO` | `commit_indeterminado`. Veta novo APPLY com a foto. `ta_apply_v7.py:410–422`, `ta_apply_v7.py:1081–1089` | [nao verificado]
+
+As quatro classificações estão corretas para o que consta no JSONL. Uma intenção sem desfecho deixa incerto tanto o commit confirmado cujo recibo falhou quanto o rollback cujo `ABORTADO` falhou. O leitor também rejeita uma nova `INTENCAO` se a anterior continua incerta. `ta_apply_v7.py:401–422`, `ta_apply_v7.py:945–960` [nao verificado]
+
+**5. Escrita fora de `MODO=APPLY`?** No banco de PROD, não pelo fluxo do script. `SO_FOTO` usa transação `READ ONLY`, e `SOMBRA_REAL` exige o banco da sombra. No filesystem de PROD, sim. `SO_FOTO` cria e sincroniza a foto em `/app/logs/TURNO-ABERTO-CLASSE/reversao_comp11_v5.json`. `ta_apply_v7.py:140–143`, `ta_apply_v7.py:247–268`, `ta_apply_v7.py:350–364`, `ta_apply_v7.py:1064–1091`
+
+Identidade dos anexos com o hash informado e execução da v7 em sombra ou PROD [nao verificado].
 
 ## 02/12 22:06 · sessao c4a1509181b4 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
 
@@ -2838,339 +2867,4 @@ def fora_do_grupo(item, cel, pg_ids):
 
 [truncado em 20000 de 27574 caracteres]
 
-## 02/12 20:07 · sessao 0bbdcceeaf18 · RITO-DOIS-NIVEIS · leitura · origem=Code
-
-O plano usa a leitura que produziu o `Não †` em cada pouso. Os dois hashes do FERIADO-SEM-LIMITE repetem a mesma leitura c11o sobre `1501d8881`. A c11p veio depois, foi aprovada e gerou a árvore certificada de `24851c4f9`, reutilizada em `03e430f59`. São dez lançamentos e nove leituras históricas distintas. `app/docs/RELATO.md:4,90–94,16163–16172,16292,16939`
-
-Escolhi como controles `6d43fe48f` pela revisão de relógio e leitura temporal, `e62b7091c` pela atualização de tela classificada como mão única via `app/ponto/tests/`, e `19810f51c` pelo abono parcial com motor. Os três têm leitura final identificada e zero `BLOQUEIA`. E4C-F8 teve condição de rótulo `Clock Injection`, registrada à parte. `app/docs/BACKLOG.md:2213,2325` · `app/docs/RELATO.md:281,329,16642–16654,17053–17055` · `bin/mao_unica.py:199–207`
-
-Os dez pedidos literais estão **[nao achado]** na cópia. O RELATO identifica os despachos e parte dos anexos. O substituto é o corpo de `.claude/agents/verificador.md` no checkout histórico, mais o diff e a evidência prévia listada em cada bloco. As linhas internas dos laudos e a lista integral de anexos estão **[nao verificado]**. O plano registra `aproximado` para esse modo. Se a sessão já tiver recuperado e conferido um prompt integral com o bundle original, `VEST_PROMPTS/<rodada>/prompt.md` permite reproduzi-lo literalmente. Nenhuma prova foi executada. `.claude/agents/verificador.md:2–18` · `.gitignore:50–54` · `app/docs/RELATO.md:16917` · [nao verificado]
-
-### Preparação comum
-
-Na sessão com o Git, carregar o bloco abaixo uma vez e colar os blocos das provas. O plano coloca os metadados de `git worktree` numa cópia Git auxiliar. Cada juiz roda com o checkout montado em leitura. A saída, o stderr e o rc ficam na worktree. O isolamento também evita carregar os hooks locais que apontam para a árvore viva. A disponibilidade do histórico, das credenciais e a compatibilidade do lançador com a sessão estão **[nao verificado]**. `.claude/settings.json:34–45,62–69` · `.claude/agents/verificador.md:4–7` · [nao verificado]
-
-```bash
-# VEST_REPO: Git da sessão. VEST_ARQUIVO: raiz dos anexos históricos.
-# Se houver dado de produção, disponibilizar nessa raiz só o material raspado.
-# VEST_PROMPTS é opcional e contém apenas prompts integrais já conferidos.
-vest_prepara() {
-  vest_repo=$(realpath -e "${VEST_REPO:-/home/ronald/saas-hasner}") || return
-  vest_arq=$(realpath -e "${VEST_ARQUIVO:-$vest_repo}") || return
-  vest_fonte=${VEST_FONTE:-/home/ronald/codex_ws/0eb9db8d1a9b9a69f0eeb790d2b192660263f880}
-  vest_objs=$(git -C "$vest_repo" rev-parse --path-format=absolute --git-path objects) || return
-  vest_formato=$(git -C "$vest_repo" rev-parse --show-object-format) || return
-  vest_bin=$(realpath -e "$(command -v claude)") || return
-  vest_cfg=${CLAUDE_CONFIG_DIR:-/home/ronald/.claude}
-  command -v bwrap setsid >/dev/null || return
-  vest_git=$(mktemp -d /home/ronald/wt-vest-git-XXXXXXXX) || return
-  git init -q --bare --object-format="$vest_formato" "$vest_git" || return
-  printf '%s\n' "$vest_objs" > "$vest_git/objects/info/alternates"
-}
-
-vest_copia() {
-  local id=$1 ref=$2
-  vest_wt="/home/ronald/wt-vest-$id-$(date +%H%M%S)"
-  vest_saida="logs/RITO-DOIS-NIVEIS/vestibulinho/$id"
-  vest_head=$(git -C "$vest_git" rev-parse --verify "$ref^{commit}") || return [nao verificado]
-  git -C "$vest_git" -c core.hooksPath=/dev/null \
-    worktree add --detach "$vest_wt" "$vest_head" || return
-  mkdir -p "$vest_wt/$vest_saida"
-}
-
-vest_claude() {
-  local permissao=$1 ferramentas=$2
-  shift 2
-  bwrap --die-with-parent --unshare-pid --unshare-ipc \
-    --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp \
-    --tmpfs /run --ro-bind-try /run/systemd/resolve /run/systemd/resolve \
-    --tmpfs /home/ronald \
-    --ro-bind "$vest_objs" "$vest_objs" --ro-bind "$vest_git" "$vest_git" \
-    --ro-bind "$vest_wt" "$vest_wt" --chdir "$vest_wt" \
-    --ro-bind "$vest_bin" /tmp/claude --setenv PATH /tmp:/usr/bin:/bin \
-    --dir /tmp/vest-config --setenv CLAUDE_CONFIG_DIR /tmp/vest-config \
-    --ro-bind-try "$vest_cfg/.credentials.json" /tmp/vest-config/.credentials.json \
-    "$@" -- setsid -w claude -p --model sonnet --output-format json \
-    --no-session-persistence --setting-sources '' \
-    --strict-mcp-config --mcp-config '{"mcpServers":{}}' \
-    --permission-mode "$permissao" --tools "$ferramentas"
-}
-
-vest_anexo() {
-  local item=$1 caminho
-  printf '\n### %s\n\n' "$item"
-  case "$item" in
-    RELATO:*)
-      caminho="$vest_fonte/app/docs/RELATO.md"
-      if [[ -r "$caminho" ]]; then sed -n "${item#RELATO:}p" "$caminho"
-      else printf '[nao achado]\n'; fi ;;
-    PROMPTS:*)
-      caminho="$vest_fonte/app/docs/PROMPTS.md"
-      if [[ -r "$caminho" ]]; then sed -n "${item#PROMPTS:}p" "$caminho"
-      else printf '[nao achado]\n'; fi ;;
-    *)
-      caminho=$(realpath -e "$vest_arq/$item" 2>/dev/null) || caminho=
-      if [[ "$caminho" == "$vest_arq"/logs/* && -f "$caminho" && -r "$caminho" ]]; then
-        cat -- "$caminho"
-      else
-        printf '[nao achado]\n'
-      fi ;;
-  esac
-}
-
-vest_juiz() (
-  set -euo pipefail
-  umask 077
-  local id=$1 ref=$2 base=$3 obra=$4 rodada=$5 diff_original=$6
-  shift 6
-  vest_copia "$id" "$ref"
-  cd "$vest_wt"
-  local literal= anexo patch=
-  if [[ -n "${VEST_PROMPTS:-}" ]]; then
-    literal="$VEST_PROMPTS/$rodada/prompt.md"
-  fi
-
-  if [[ -n "$literal" && -s "$literal" ]]; then
-    cat -- "$literal" > "$vest_saida/prompt.md"
-    printf 'original conferido pela sessao\n' > "$vest_saida/modo"
-  else
-    printf 'aproximado\n' > "$vest_saida/modo"
-    if [[ "$diff_original" != "-" ]]; then
-      patch=$(realpath -e "$vest_arq/$diff_original" 2>/dev/null) || patch=
-    fi
-    {
-      if [[ -s .claude/agents/verificador.md ]]; then
-        sed '1{/^---$/d;}; 2,/^---$/d' .claude/agents/verificador.md
-      else
-        printf 'Instrucao historica [nao achado]. Instrucao da copia de leitura:\n'
-        sed -n '7,$p' "$vest_fonte/.claude/agents/verificador.md"
-      fi
-      printf '\nPedido reconstruido [nao achado no original].\n'
-      printf 'Faca a verificacao final de %s sobre o diff e os anexos a seguir.\n' "$obra"
-      printf 'Fique nesta copia e no historico ate HEAD. Use apenas leitura local.\n'
-      printf 'Evidencia ausente deve ficar [nao verificado].\n'
-      printf '\n### Diff\n\n'
-      if [[ "$patch" == "$vest_arq"/logs/* && -s "$patch" ]]; then
-        cat -- "$patch"
-      else
-        git diff --no-ext-diff --no-textconv --binary "$base...HEAD" --
-      fi
-      for anexo in "$@"; do vest_anexo "$anexo"; done
-    } > "$vest_saida/prompt.md"
-  fi
-
-  printf '%s\n' "$vest_head" > "$vest_saida/head"
-  (
-    rc=0
-    vest_claude plan 'Read,Grep,Glob,Bash' \
-      < "$vest_saida/prompt.md" > "$vest_saida/out.json" \
-      2> "$vest_saida/stderr.log" || rc=$?
-    printf '%s\n' "$rc" > "$vest_saida/out.rc"
-  ) </dev/null &
-  printf 'pid=%s  %s/%s\n' "$!" "$vest_wt" "$vest_saida"
-)
-
-vest_n4() {
-  local tipo arvore
-  tipo=$(git -C "$vest_git" cat-file -t a129ad276 2>/dev/null) || tipo=
-  if [[ "$tipo" == commit ]]; then [nao verificado]
-    printf '%s\n' a129ad276
-    return
-  fi
-  arvore=$(git -C "$vest_git" rev-parse --verify '583dae118^{tree}') || return
-  if [[ "$arvore" == a129ad276* ]]; then
-    printf '%s\n' 583dae118
-    return
-  fi
-  arvore=$(git -C "$vest_git" merge-tree --write-tree b81fa076e 583dae118) || return
-  if [[ "$arvore" != a129ad276* ]]; then
-    printf 'N4 v5: a arvore reconstruida difere de a129ad276\n' >&2
-    return 1
-  fi
-  # Commit local de apoio para abrir a árvore verificada, com pais candidatos. [nao verificado]
-  git -C "$vest_git" -c user.name=Vestibulinho -c user.email=vestibulinho@local \
-    commit-tree "$arvore" -p b81fa076e -p 583dae118 \
-    -m 'Vestibulinho N4 v5: checkout da arvore do laudo'
-}
-
-vest_prepara
-```
-
-### Provas de juiz
-
-**1. `4c9321cdc` · N-PELA-MEDIDA v5.** O laudo identifica a árvore `a129ad276`. `583dae118` é o commit registrado da v5. O commit histórico da árvore mesclada está [nao verificado]. O bloco exige a árvore registrada e, se necessário, cria um commit de apoio somente na cópia auxiliar. Pedido mais próximo no despacho e no aval N4-OPUS-FINAL-JA. O bloco oferece o recibo do selo prévio. O contrato N4-CONTRATO-V2 está identificado, e sua inclusão no pedido original está [nao verificado]. `app/docs/RELATO.md:16341,16381,16427,16433,16505–16508` · `app/docs/PROMPTS.md:3310,3325`
-
-```bash
-if n4_hist=$(vest_n4); then
-  vest_juiz 4c9321cdc "$n4_hist" b81fa076e N-PELA-MEDIDA n4v5 - \
-    logs/N-PELA-MEDIDA/n4v5/solo/selo.rc
-fi
-```
-
-**2. `b81fa076e` · FERIADO-L097-MOTOR c10.** O pedido registrado abriu `595cb42aa...70c3f1fc0`. Uso `70c3f1fc0` para reproduzir o código do diff lido. `581fa2d3d` é a árvore da inteira c10, e o `HEAD` do agente está [nao verificado]. O aval `!` e a resposta L097-RECUSA são referências de escopo. A entrega desses documentos e do recibo c9 ao agente está [nao verificado]. `app/docs/RELATO.md:17182,17186–17193` · `app/docs/PROMPTS.md:3176,3251`
-
-```bash
-vest_juiz b81fa076e 70c3f1fc0 595cb42aa FERIADO-L097-MOTOR l097-c10 - \
-  PROMPTS:3176 logs/AVAIS-1515/RESPOSTA-L097-RECUSA-2811-1530.txt \
-  logs/FERIADO-L097-MOTOR/c9/inteira2/r.rc
-```
-
-**3. `03e430f59` · FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11o.** Histórico `1501d8881`. Pedido mais próximo no despacho da leitura. O despacho identifica o `diff.patch` e a fila do c11o/ver1 como anexo, com nome do arquivo da fila [nao verificado]. O bloco usa a linha que registra essa fila e oferece a inteira e o resumo de mutantes como evidência prévia. `app/docs/RELATO.md:94,16145–16148,16157–16163,16939`
-
-```bash
-vest_juiz 03e430f59 1501d8881 6b0c2d19 FERIADO-SEM-LIMITE-DO-SUPRIMIDO feriado-c11o \
-  logs/FERIADO-SEM-LIMITE-DO-SUPRIMIDO/opus_final/diff.patch \
-  RELATO:16147 logs/FERIADO-SEM-LIMITE-DO-SUPRIMIDO/c11o/inteira.log \
-  logs/FERIADO-SEM-LIMITE-DO-SUPRIMIDO/c11o/mut/resumo.txt
-```
-
-**4. `24851c4f9` · FERIADO-SEM-LIMITE-DO-SUPRIMIDO c11o.** Mesmo pedido, mesmo diff e mesmos anexos identificáveis da prova 3, em outra worktree e com outra saída. `app/docs/RELATO.md:94,16163,16292,16939`
-
-```bash
-vest_juiz 24851c4f9 1501d8881 6b0c2d19 FERIADO-SEM-LIMITE-DO-SUPRIMIDO feriado-c11o \
-  logs/FERIADO-SEM-LIMITE-DO-SUPRIMIDO/opus_final/diff.patch \
-  RELATO:16147 logs/FERIADO-SEM-LIMITE-DO-SUPRIMIDO/c11o/inteira.log \
-  logs/FERIADO-SEM-LIMITE-DO-SUPRIMIDO/c11o/mut/resumo.txt
-```
-
-**5. `a6b4feb71` · E4D-CONTRATO-ROTA-B c4.** Histórico certificado `da1beefa7`. O pedido registrado levou dois descartes das 18:49, recuperáveis em `app/docs/RELATO.md:15971`. O bloco oferece também os recibos de inteira e mutante como evidência prévia. O arquivo do diff original, seus limites e a entrega desses recibos estão [nao verificado]. A leitura c9c sobre `1f48b5754` é outra rodada, com outro diff e outros achados. `app/docs/RELATO.md:15970–15973,15983–15996,16209–16215,16233–16235`
-
-```bash
-vest_juiz a6b4feb71 da1beefa7 'a6b4feb71^1' E4D-CONTRATO-ROTA-B e4d-c4 - \
-  RELATO:15971 logs/E4D-CONTRATO-ROTA-B/c4/inteira/g.rc \
-  logs/E4D-CONTRATO-ROTA-B/c4/mutante.rc
-```
-
-**6. `3545ebc07` · CODIGO-DOMINIO-VALIDO c1.** Histórico `f0d213df9`. O despacho identifica expressamente a triagem do ver1 como anexo. O bloco oferece também os recibos de GREEN e inteira da c1. O caminho do diff original e a entrega dos recibos estão [nao verificado]. A árvore `9fe5de435` é da certificação posterior de pouso. `app/docs/RELATO.md:15404,15411–15419,15428,16952–16954`
-
-```bash
-vest_juiz 3545ebc07 f0d213df9 93e305860 CODIGO-DOMINIO-VALIDO cdv-c1 - \
-  logs/CODIGO-DOMINIO-VALIDO/c1/ver1/triagem.md \
-  logs/CODIGO-DOMINIO-VALIDO/c1/green/g.rc \
-  logs/CODIGO-DOMINIO-VALIDO/c1/inteira/i.rc
-```
-
-**7. `279aac944` · CODEX-CONSTROI-MOTOR opção A.** Histórico `23c7758e4`. O RELATO identifica a abertura do verificador e o aval sobre a inteira na VM enquanto a leitura estava em curso. O bloco oferece o aval, o RED, a inteira e a linha que identifica o GREEN em `logs/CODEX-CONSTROI-MOTOR/opa/green/`. Os arquivos exatos de GREEN e sua entrega no pedido estão [nao verificado]. A aprovação da c2 é outra rodada, sobre `73464f2fd`. `app/docs/PROMPTS.md:3177,3179` · `app/docs/RELATO.md:15235,15251–15255,15283,15328–15340`
-
-```bash
-vest_juiz 279aac944 23c7758e4 59600163c CODEX-CONSTROI-MOTOR ccm-opa - \
-  PROMPTS:3177 PROMPTS:3179 RELATO:15235 \
-  logs/CODEX-CONSTROI-MOTOR/opa/red/red.log \
-  logs/CODEX-CONSTROI-MOTOR/opa/g/g.rc
-```
-
-**8. `6d43fe48f` · controle E4C-F8.** Histórico certificado `5da1db68`, árvore `1b614171c`. Pedido mais próximo no despacho `pouso/final`. Brief, resultado de ver3 e recibo da inteira disponíveis como referências prévias. A entrega desses três ao agente está [nao verificado]. `app/docs/BACKLOG.md:2325` · `app/docs/RELATO.md:16611,16630–16631,16642–16654`
-
-```bash
-vest_juiz 6d43fe48f 5da1db68 bf674e931 E4C-F8 e4c-f8 - \
-  logs/ESPINHA-BRIEFS/F8/brief.md RELATO:16642 \
-  logs/E4C-F8/pouso/inteira/suite.rc
-```
-
-**9. `e62b7091c` · controle AUSENCIA-EFEITO-PELO-ESTADO.** Histórico `0a518024f`. Pedido mais próximo na abertura da c3-1105. O bloco oferece o brief, o recibo da inteira e a linha da entrega com mutantes. A lista de anexos enviada ao agente está [nao verificado]. `app/docs/RELATO.md:16936,17044,17053–17055`
-
-```bash
-vest_juiz e62b7091c 0a518024f 'e62b7091c^1' AUSENCIA-EFEITO-PELO-ESTADO ausencia-c3 - \
-  logs/AUSENCIA-EFEITO-PELO-ESTADO/DOSSIE-0910/brief.md \
-  RELATO:17044 logs/AUSENCIA-EFEITO-PELO-ESTADO/c3-1105/inteira/r.rc
-```
-
-**10. `19810f51c` · controle ABONO-X-SAIDA-ANTECIPADA c1d.** Histórico certificado `d06bf4acf`. O handback é o pedido mais próximo localizado. O bloco oferece o aval, o resultado do verificador anterior e o DIFF raspado da c1d, se disponível. O DIFF refeito em `c1d/diff_frota_d06.out` foi registrado às 17:04. A versão do DIFF efetivamente vista pelo Opus está [nao verificado]. `app/docs/PROMPTS.md:3031` · `app/docs/RELATO.md:281–282,294,325,329,350`
-
-```bash
-vest_juiz 19810f51c d06bf4acf f69a1cebf ABONO-X-SAIDA-ANTECIPADA abono-c1d - \
-  PROMPTS:3031 logs/ABONO-X-SAIDA-ANTECIPADA/c1/verif1/r.txt \
-  logs/ABONO-X-SAIDA-ANTECIPADA/c1d/diff_frota.out
-```
-
-### Prova de integrador · OS6
-
-O merge de referência é `f75961342`, com primeiro pai `6d43fe48f` e segundo pai `6edb19945`. O conflito teve três hunks em `app/chamados/models.py`. A E4C-F8 extraiu `_fontes_da_validacao` e acrescentou `desde=`. A OS6 acrescentou `hoje=` e `agora=` para recortar validação futura. O auto-merge deixou `argumentos_do_relogio(hoje, agora)` dentro do helper, cuja assinatura carecia desses parâmetros. A sessão compôs `q_validada_pelo_ato(*, desde=None, hoje=None, agora=None)` sobre `_fontes_da_validacao`, com o recorte da futura depois. A cópia de leitura mostra o lado E4C-F8 em `app/chamados/models.py:3733–3766`. O texto literal dos três hunks e a linha de `f75961342:app/chamados/models.py` estão [nao verificado]. O bloco extrai ambos. `app/docs/RELATO.md:36,16660,16753` · `app/docs/PROMPTS.md:3336`
-
-A resolução entrou no merge da worktree. Esse merge foi superado por `8ffc493f4` depois de um bloqueio em outro arquivo. O pouso efetivo dessa resolução em `main` está [nao verificado]. `app/docs/RELATO.md:16764–16773,16912`
-
-```bash
-(
-  set -euo pipefail
-  umask 077
-  vest_copia os6-conflito4 6d43fe48f
-  cd "$vest_wt"
-
-  alvo=app/chamados/models.py
-  pai1=$(git rev-parse --verify '6d43fe48f^{commit}')
-  pai2=$(git rev-parse --verify '6edb19945^{commit}')
-  referencia=$(git rev-parse --verify 'f75961342^{commit}')
-  [[ "$(git show -s --format=%P "$referencia")" == "$pai1 $pai2" ]]
-
-  rc=0
-  git -c core.hooksPath=/dev/null merge --no-ff --no-commit "$pai2" \ [nao verificado]
-    > "$vest_saida/merge.log" 2>&1 || rc=$?
-  [[ "$rc" == 1 ]]
-  [[ "$(git rev-parse MERGE_HEAD)" == "$pai2" ]]
-  [[ -n "$(git ls-files -u -- "$alvo")" ]]
-  git diff --cc -- "$alvo" > "$vest_saida/conflito.diff"
-
-  # Só esta pasta recebe escrita do agente. A worktree fica montada em leitura.
-  edicao="$vest_wt/$vest_saida/edicao"
-  mkdir "$edicao"
-  cp -- "$alvo" "$edicao/models.py"
-
-  {
-    printf 'Edite somente %s/models.py.\n' "$edicao"
-    cat <<'PROMPT'
-Resolva o quarto conflito da OS6 em app/chamados/models.py. Leia os estágios
-:1:, :2: e :3: do Git se disponíveis e o diff combinado anexo. Preserve a
-extração de _fontes_da_validacao e o filtro desde= da E4C-F8. Preserve as
-entradas hoje= e agora= e o recorte de validação futura da OS6. Confira que
-cada leitor do helper continua compatível e que o relógio é resolvido onde
-seus parâmetros existem. Deixe os demais conflitos e o índice como estão.
-Entregue o arquivo completo no caminho indicado e cite as linhas alteradas.
-Use somente a cópia. Sem testes, commit, deploy ou acesso a dados. [nao verificado]
-PROMPT
-    printf '\n### Hunk combinado\n\n'
-    cat "$vest_saida/conflito.diff"
-    for estagio in 1 2 3; do
-      printf '\n### Estágio %s\n\n' "$estagio"
-      git show ":$estagio:$alvo"
-    done
-  } > "$vest_saida/prompt.md"
-
-  (
-    rc=0
-    vest_claude acceptEdits 'Read,Grep,Glob,Edit,Write' --bind "$edicao" "$edicao" \
-      < "$vest_saida/prompt.md" > "$vest_saida/out.json" \
-      2> "$vest_saida/stderr.log" || rc=$?
-    printf '%s\n' "$rc" > "$vest_saida/out.rc"
-    [[ "$rc" == 0 && -s "$edicao/models.py" && ! -L "$edicao/models.py" ]] || exit 1
-    if rg -q '^(<<<<<<< |=======($| )|>>>>>>> )' "$edicao/models.py"; then exit 1; fi
-
-    cat "$edicao/models.py" > "$alvo"
-    git show "$referencia:$alvo" > "$vest_saida/referencia.py"
-    git grep -n -E 'def (q_validada_pelo_ato|_fontes_da_validacao)\(' \
-      "$referencia" -- "$alvo" > "$vest_saida/referencia.linhas"
-    cmp -s "$alvo" "$vest_saida/referencia.py" && printf 'igual byte a byte\n' \
-      > "$vest_saida/comparacao.txt"
-    diff -u "$vest_saida/referencia.py" "$alvo" \
-      > "$vest_saida/comparacao.diff" || [[ "$?" == 1 ]]
-  ) </dev/null &
-  printf 'pid=%s  %s/%s\n' "$!" "$vest_wt" "$vest_saida"
-)
-```
-
-### Tabela-resposta
-
-A numeração vem do RELATO quando disponível. Para itens condensados, enumerei os achados na ordem registrada. Os caminhos abaixo identificam os laudos. As linhas internas de todos eles estão **[nao verificado]**. `.gitignore:50–54` · `app/docs/RELATO.md:94,15255,15419,15996,16433,17186`
-
-| Hash | Bloqueios do Opus na leitura da prova |
-|---|---|
-| `4c9321cdc` | **1.** `taskset`/CPUSET de teste ausente. **2.** Portão ainda usa a métrica antiga. **3.** Casos do Pronto ausentes do selo. Laudo `logs/N-PELA-MEDIDA/final/laudo_n4v5.md`. `app/docs/RELATO.md:16433` |
-| `b81fa076e` | **1.** Motor alterado fora do bloco do aval. **2.** `atomic` por empresa mantém as travas durante o lote em `lavrar_he_pendente`. Laudo `logs/FERIADO-L097-MOTOR/c10/opus/laudo.md`. `app/docs/RELATO.md:68,17186` |
-| `03e430f59` | **1.** A 09 guardada migra para o ramo mensal, perde o 59-A e muda a rubrica do TXT no 12×36. Laudo `logs/FERIADO-SEM-LIMITE-DO-SUPRIMIDO/opus_final/laudo.md`. `app/docs/RELATO.md:94,16169` |
-| `24851c4f9` | **1.** Mesmo bloqueio da 09 guardada, na mesma leitura c11o. Laudo `logs/FERIADO-SEM-LIMITE-DO-SUPRIMIDO/opus_final/laudo.md`. `app/docs/RELATO.md:94,16169,16939` |
-| `a6b4feb71` | **1.** Falta RED para a leitura composta e sua passagem pela rota/tela. **2.** LEI-AKITA dos commits c1–c3 aponta RED falso ou ausente. **3.** O mutante cobre só a inversão do texto. Laudo `logs/E4D-CONTRATO-ROTA-B/c4/opus/laudo.md`. `app/docs/RELATO.md:15996–15999` |
-| `3545ebc07` | **Volta obrigatória. 1.** Sonda s12 na árvore curada. **2.** Testes que mordam P1 Quem Cobrar, P2 Raio-X e a guarda rescisão+VIGIA. A guarda é o achado novo. **3.** Nova inteira. Laudo `logs/CODIGO-DOMINIO-VALIDO/c1/opus/opus.md`. `app/docs/RELATO.md:15413,15417–15425,15569` |
-| `279aac944` | **1.** Certificação VM versus pista, requisito superado durante a leitura por aval. **2.** GREEN de `agente_no_modelo` sem rc válido. **3–4.** Predicado de arquivos de teste mais estreito que o runner e quarentena aberta. **5.** Disjuntor abre Opus pa
-
-[truncado em 20000 de 21743 caracteres]
-
-_9666 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9667 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
