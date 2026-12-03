@@ -1,7 +1,71 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 15:05** · publicado em **03/12/2026 15:09** (UTC-3)
+> Ultima resposta processada: **03/12/2026 15:16** · publicado em **03/12/2026 15:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 15:16 · sessao 4d6aa6cd1a3f · RAZAO-DA-SOBRA · construtor · origem=Code
+
+RESUMO — c18 aplicada. RED #1 e #2 em memória com rc 0, mutantes com rc 1. O teto de 55 queries e a igualdade HTML==PDF renderizada seguem [nao verificado]. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:178`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:195`, `app/core/tests/test_selo_performance.py:257`, `app/ponto/tests/test_razao_sobra_leitores.py:131`.
+
+| Item | Sítio | Causa | Correção | rc |
+|---|---|---|---|---|
+| 1 | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:799` | Dublê sem o contrato de sobras. | Expor as funções que o calendário importa. `app/chamados/tests/e3_lu3_apoio.py:96` | 0 |
+| 2 | `app/core/tests/test_selo_performance.py:409` | O anexo registrou 68 queries para o teto 55. A grade viva relia a janela. | Repassar a carga de vínculos, células e batidas ao pareador existente, preservando os recortes e as duas atas. Reusar células e vínculos nos leitores do calendário. `app/colaboradores/services/calendario.py:254`, `:360`, `:387`, `:452`, `app/escala/utils.py:1422`, `:1702`, `:2029` | 0 nos dois REDs em memória. SQL [nao verificado] |
+| 3 | `app/core/tests/test_contract_esmeril.py:22` | B023 na captura de `lavra`. | Vincular `lavra` no argumento default da lambda. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:543` | Ruff 0. Base 1 |
+| 4 | `app/core/tests/test_contract_juiz_tela.py:34` | Três impressões antigas ainda no registro. | Sessão. Textos e linhas abaixo. `app/core/juizes.py:911`, `:959`, `:963` | 1, três impressões ausentes |
+| 5 | `app/escala/tests/test_selo_grade_pede_o_instante.py:143` | O repasse usava `_agora`. | Passar `agora=agora` ao leitor. `app/colaboradores/services/calendario.py:360` | 0 |
+| 6 | `app/escala/tests/test_selo_grade_pede_o_instante.py:157` | O fallback lia o relógio dentro do chamador examinado pelo selo. | Resolver o instante na borda e usar o mesmo valor na carga. `app/colaboradores/services/calendario.py:188`, `:196` | 0 |
+| 7 | `app/core/tests/test_medida_turno_do_par.py:566` | Endereços B1 deslocados. | Registrar calendário em 278, os três sítios do anexo em 1081, 442 e 292 e as seis linhas deslocadas pelo ajuste da grade. `app/core/tests/test_medida_turno_do_par.py:282`, `:288`, `:329`, `:330`, `:349` | 0 |
+| 8 | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:763` | O import impedia alcançar o caso sem turno aberto. | Dublê com contrato de sobras e períodos vazios. `app/chamados/tests/e3_lu3_apoio.py:72`, `:96` | 0 |
+| 9 | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:763` | O import impedia alcançar o caso com turno aberto. | Dublê com período aberto, batida apurada e vínculo com o dia. `app/chamados/tests/e3_lu3_apoio.py:72`, `:83`, `:120` | 0 |
+| 10 | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:784` | O import falhava antes da autoridade da folha. | O dublê volta a alcançar a falha injetada na autoridade e o aviso `dia em aberto falhou`. `app/chamados/tests/e3_lu3_apoio.py:75`, `:120`, `app/colaboradores/services/calendario.py:617` | 0 |
+| 11 | `app/core/tests/test_selo_mapa_contrato.py:41` | Dois módulos registrados sem inscrição de bolha. | Inscrever os contratos nas docstrings. `app/escala/orfa_classe.py:3`, `app/ponto/juiz_dia_aberto.py:3` | 0 |
+| 12 | `app/core/tests/test_selo_diagrama_do_codigo.py:44` | O anexo aponta divergência entre o diagrama e o registro. | Sessão regenera `ARQUITETURA.mmd` e `MAPA.md`. `app/core/management/commands/gerar_diagrama.py:911` | [nao verificado] |
+| 13 | `app/core/tests/test_selo_diagrama_do_codigo.py:85` | Após restaurar o `.mmd`, o teste volta a encontrar a divergência do item 12. | Sessão roda o teste após regenerar os dois arquivos. `app/core/tests/test_selo_diagrama_do_codigo.py:94`, `:98` | [nao verificado] |
+
+**RED-CERTO**
+
+- **Repasse da carga.** c17 rc 1, c18 rc 0. Mutante rc 1 ao retirar `carga=_carga` da chamada à grade viva. `app/colaboradores/services/calendario.py:360`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:49`.
+- **Recorte e atas.** c17 rc 1 porque a carga ainda não aceita `dias_anteriores`, c18 rc 0. Três mutantes deram rc 1 separadamente. Retirar o dia adicional encurta a leitura de células, retirar o filtro por instante inclui a batida adicional no calendário e descartar a ata montada repete a ata anterior no segundo pareamento. `app/ponto/turnos.py:3069`, `:3120`, `:3153`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:60`.
+- **#1.** c14 e mutante rc 1, c18 rc 0. Tirar da exclusão a hora atual da batida vinculada faz `21:16` reaparecer na grade regular. `app/ponto/services/espelho.py:793`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:178`.
+- **#2.** c14 e mutante rc 1, c18 rc 0. Apagar o veto à entrada vinculada faz a data voltar a `datas_turno_aberto`. `app/ponto/juiz_dia_aberto.py:18`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:195`.
+
+O recorte sem banco passou 51 testes, a catraca passou 35, o selo de relógio passou os oito testes de AST e os selos vizinhos de apuração passaram 11. Os dois testes de render em memória pararam no import de `django.template`. Um recorte adicional de `test_e3_pos_suite_sem_banco` teve cinco erros de import de Django. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:407`, `app/core/tests/test_medida_turno_do_par.py:524`, `app/escala/tests/test_selo_grade_pede_o_instante.py:131`, `app/ponto/tests/test_tripwire_b5j_universo_de_apuracao.py:195`, `app/chamados/tests/test_e3_pos_suite_sem_banco.py:86`, `:176`.
+
+**Para a sessão**
+
+- Reancorar a impressão de períodos em `app/ponto/services/espelho.py:440` com `resultados_por_entrada = {periodo.entrada: periodo for periodo in periodos}`. Registro atual em `app/core/juizes.py:911`.
+- Reancorar a célula do calendário em `app/templates/ponto/espelho.html:151` com `{% for d in sem.dias %}{% if d.tem_card %}`. Registro atual em `app/core/juizes.py:959`.
+- Dar baixa no trecho **Aberto**, que agora lê `{% if dia.realizado_aberto %}` em `app/templates/ponto/espelho.html:199`. Para o trecho **Alerta/OK/Verificar**, a impressão em `app/templates/ponto/espelho.html:207` é `          {% if t.alertas %}`, com dez espaços iniciais para distinguir o outro uso da condição na linha 314. Registro atual em `app/core/juizes.py:963`.
+- Regenerar `ARQUITETURA.mmd` e `MAPA.md` com `PYTHONDONTWRITEBYTECODE=1 python3 manage.py gerar_diagrama` no container da cópia. A checagem local somente leitura parou no import de Django. `app/core/management/commands/gerar_diagrama.py:920`, `:931`, `:953`, `app/ponto/services/cartorio.py:29`.
+
+Recorte `--only` para a sessão, pelo caminho da pista definido em `bin/suite.sh:321`.
+
+```bash
+alvos=(
+  chamados.tests.test_e3_degrau_dono_e_porta
+  colaboradores.tests.test_calendario_le_dia_pago
+  colaboradores.tests.test_relogio_riscado_calendario
+  core.tests.test_selo_performance.SeloPerformanceTest.test_calendario
+  core.tests.test_contract_esmeril.ContratoEsmerilTest.test_ruff_zero
+  core.tests.test_medida_turno_do_par
+  core.tests.test_selo_mapa_contrato
+  escala.tests.test_selo_grade_pede_o_instante
+  escala.tests.test_razao_sobra_fonte
+  ponto.tests.test_e4_carga_paridade
+  ponto.tests.test_razao_sobra_c11_sem_banco
+  ponto.tests.test_razao_sobra_leitores
+)
+PYTHONDONTWRITEBYTECODE=1 bash bin/suite.sh \
+  --dir /home/ronald/wt-codex-razao-da-sobra-121013 --only "${alvos[*]}"
+```
+
+```text
+RAZAO-DA-SOBRA c18: reaproveitar a carga da janela no calendário
+
+OBRA: RAZAO-DA-SOBRA
+LEI-AKITA: origem=ORDEM-ACERTO-0303-0850 (6), app/colaboradores/services/calendario.py:360, testemunha=app/ponto/tests/test_razao_sobra_c11_sem_banco.py:49 e app/ponto/tests/test_razao_sobra_leitores.py:131, RED=inteira_c17 13 falhas A, quem-mais-le=drawer em app/colaboradores/services/drawer.py:123 e folha em app/relatorios/cartao_pela_celula.py:302, juizes novos=0, padrao=fonte unica
+```
 
 ## 03/12 15:05 · sessao e1aff676bf00 · RAMO2-HERANCA-VAO · leitura · origem=Code
 
@@ -2269,44 +2333,4 @@ Atualiza na catraca as duas linhas B1 deslocadas pela c4.
 LEI-AKITA: origem=app/core/tests/test_medida_turno_do_par.py, testemunha=app/core/tests/test_medida_turno_do_par.py:569, RED=red_c4 GREEN 1 falha da catraca, quem-mais-le=app/chamados/tests/e3_r3_c12_verificar.py:78 e app/chamados/tests/e3_pos_suite_sem_banco.py:23, juizes novos=0, padrao=n/a (instrumento).
 ```
 
-## 03/12 13:53 · sessao 32e2afd2c9c4 · RAZAO-DA-SOBRA · construtor · origem=Code
-
-RESUMO: O filtro fica. Sem ele, o fechamento sobrescreve a contagem do juiz. No teste sem banco, o resumo manteve `1` com o filtro e publicou `2` com o mutante. `relatorios/cartao_pela_celula.py:202–212, 351–355` · `ponto/tests/test_razao_sobra_c11_sem_banco.py:156–195`
-
-A tela e o PDF põem a contagem do juiz em `turnos_abertos` antes de chamar `folha_manda`. Na competência, `fechamento_lido` pode devolver a linha gravada quando ela está sob guarda. O mapeamento copia `fe.turnos_abertos`, e `aplicar_nos_totais` grava todo valor diferente de `None`. A lavratura atual retorna seus totais sem essa chave. `ponto/services/espelho.py:595–598, 677–681, 1341–1342` · `relatorios/pdf_espelho.py:550–569` · `ponto/services/fechamento.py:659–672` · `relatorios/cartao_pela_celula.py:69–76, 112, 173–212`
-
-| Item | Sítio | Causa | Correção | rc |
-|---|---|---|---|---|
-| Sem banco | `ponto/tests/test_razao_sobra_c11_sem_banco.py:156–195` | A folha traz `2` e o juiz admite `1` | O resumo mantém `1` e recebe as horas da folha. Passaram 24 testes locais. | `0` |
-| RED | `relatorios/cartao_pela_celula.py:353–355` · `ponto/tests/test_razao_sobra_c11_sem_banco.py:195` | O mutante remove a exclusão de `turnos_abertos` antes da aplicação dos totais | O mesmo recorte teve uma única falha, `2 != 1`, com o mutante aplicado em memória. | `1` |
-| HTML e PDF | `ponto/tests/test_razao_sobra_leitores.py:151–200` · `templates/ponto/espelho.html:90–94` · `relatorios/pdf_espelho.py:624–633, 921` | A folha traz `1` e a entrada vinculada à sobra deixa `0` para publicação | O teste passa a conferir `0` nos dois resumos, a ausência do aviso no HTML e a sinalização por linha no PDF. | `1` no import de `django.template`. Resultado da integração [nao verificado]. |
-
-Comando `--only` para o Code, a partir de `app/`. A execução na Pista e a verificação do opus ficam [nao verificado]. `bin/suite.sh:25–26, 320–329`
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 ../bin/suite.sh \
-  --dir /home/ronald/wt-codex-razao-da-sobra-121013 \
-  --only "ponto.tests.test_razao_sobra_c11_sem_banco ponto.tests.test_razao_sobra_leitores"
-```
-
-```json
-{
-  "mutantes": [
-    {
-      "nome": "MUT_FOLHA_SOBRESCREVE_ABERTOS",
-      "arquivo": "app/relatorios/cartao_pela_celula.py",
-      "antes": "        if _tot:\n            _tot = {chave: valor for chave, valor in _tot.items() if chave != 'turnos_abertos'}\n        aplicar_nos_totais(resumo, _tot)",
-      "depois": "        aplicar_nos_totais(resumo, _tot)"
-    }
-  ]
-}
-```
-
-```text
-Fixa a contagem do juiz quando o resumo recebe os totais da folha
-
-OBRA: RAZAO-DA-SOBRA
-LEI-AKITA: origem=ponto/juiz_dia_aberto.py:4, testemunha=relatorios/cartao_pela_celula.py:352, RED=red_c16 MUT_FOLHA_SOBRESCREVE_ABERTOS sobrevive, quem-mais-le=templates/ponto/espelho.html:90 e relatorios/pdf_espelho.py:556 e api/views.py:1433, juizes novos=0, padrao=fonte unica
-```
-
-_9940 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9941 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
