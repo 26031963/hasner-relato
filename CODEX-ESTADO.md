@@ -1,7 +1,219 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 17:47** · publicado em **03/12/2026 17:50** (UTC-3)
+> Ultima resposta processada: **03/12/2026 17:58** · publicado em **03/12/2026 17:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 17:58 · sessao 2a971f733afa · RAZAO-DA-SOBRA · leitura · origem=Code
+
+As referências `saída anexada:N` contam a partir de `sonda_leitura` como linha 1, incluindo a linha em branco. No resumo, as contagens de `FechamentoMensal` somam as sete empresas, e `FECHADA` e `GUARDA_COMPETENCIA` refletem os valores das sete linhas por empresa.
+
+| Competência | Empresa | EXPORTADA | FECHADA | Linha na GUARDA_COMPETENCIA | Total | Aberto | Aprovado | Exportado | Outros | Fonte |
+|---|---|:---:|:---:|:---:|---:|---:|---:|---:|---:|---|
+| 11/2026 | 1 | N | N | N | 3 | 3 | 0 | 0 | 0 | `saída anexada:3` |
+| 11/2026 | 2 | N | N | N | 479 | 479 | 0 | 0 | 0 | `saída anexada:4` |
+| 11/2026 | 3 | N | N | N | 116 | 116 | 0 | 0 | 0 | `saída anexada:5` |
+| 11/2026 | 4 | N | N | N | 23 | 23 | 0 | 0 | 0 | `saída anexada:6` |
+| 11/2026 | 20 | N | N | N | 0 | 0 | 0 | 0 | 0 | `saída anexada:7` |
+| 11/2026 | 21 | N | N | N | 0 | 0 | 0 | 0 | 0 | `saída anexada:8` |
+| 11/2026 | 29 | N | N | N | 0 | 0 | 0 | 0 | 0 | `saída anexada:9` |
+| **11/2026** | **Resumo** | **N (0/7)** | **N** | **N** | **621** | **621** | **0** | **0** | **0** | `saída anexada:3–10` |
+| 12/2026 | 1 | N | N | N | 1 | 1 | 0 | 0 | 0 | `saída anexada:11` |
+| 12/2026 | 2 | N | N | N | 397 | 397 | 0 | 0 | 0 | `saída anexada:12` |
+| 12/2026 | 3 | N | N | N | 93 | 93 | 0 | 0 | 0 | `saída anexada:13` |
+| 12/2026 | 4 | N | N | N | 17 | 17 | 0 | 0 | 0 | `saída anexada:14` |
+| 12/2026 | 20 | N | N | N | 0 | 0 | 0 | 0 | 0 | `saída anexada:15` |
+| 12/2026 | 21 | N | N | N | 0 | 0 | 0 | 0 | 0 | `saída anexada:16` |
+| 12/2026 | 29 | N | N | N | 0 | 0 | 0 | 0 | 0 | `saída anexada:17` |
+| **12/2026** | **Resumo** | **N (0/7)** | **N** | **N** | **508** | **508** | **0** | **0** | **0** | `saída anexada:11–18` |
+
+VEREDITO: comp11 exportada=N guardada=N; comp12 exportada=N guardada=N
+
+## 03/12 17:53 · sessao d8caafc323eb · RAZAO-DA-SOBRA · leitura · origem=Code
+
+## r.md
+
+| Competência | EXPORTADA em produção |
+|---|---|
+| 11/2026 | [nao verificado] |
+| 12/2026 | [nao verificado] |
+
+O anexo fornecido é o código de uma sonda parametrizada para 10/2026. A execução em produção da sonda abaixo está [nao verificado].
+
+- **EXPORTADA S/N.** Por empresa e competência, `S` se `competencia_entregue(..., registro=True)` devolver um registro e `N` se devolver `None`. O juiz considera o registro mais recente por `(gerado_em, pk)`. Se ele estiver invalidado, o juiz devolve `None`. O resumo mensal dá `S` quando pelo menos uma empresa deu `S`. [app/folha/export.py:661](/home/ronald/codex_ws/743de014ff3ee821f18c097990ced1fc85b9c663/app/folha/export.py:661) · [app/folha/models.py:203](/home/ronald/codex_ws/743de014ff3ee821f18c097990ced1fc85b9c663/app/folha/models.py:203) · `logs/RAZAO-DA-SOBRA/exp_c2/sonda.py:94`
+- **FECHADA S/N.** A sonda chama `competencia_trancada`, que verifica se há `PeriodoFechado` sem reabertura. As contagens de `FechamentoMensal` usam a empresa do cadastro do colaborador e os estados gravados `aberto`, `aprovado` e `exportado`. `outros` conta registros fora dessas opções. [app/ponto/services/fechamento.py:1600](/home/ronald/codex_ws/743de014ff3ee821f18c097990ced1fc85b9c663/app/ponto/services/fechamento.py:1600) · [app/ponto/services/fechamento.py:1663](/home/ronald/codex_ws/743de014ff3ee821f18c097990ced1fc85b9c663/app/ponto/services/fechamento.py:1663) · [app/ponto/models.py:401](/home/ronald/codex_ws/743de014ff3ee821f18c097990ced1fc85b9c663/app/ponto/models.py:401) · `logs/RAZAO-DA-SOBRA/exp_c2/sonda.py:46`
+- **Guarda.** Na cópia, 11/2026 e 12/2026 não têm linha em `GUARDA_COMPETENCIA`. A sonda consulta o dicionário importado no ambiente de execução. [app/ponto/services/fechamento.py:37](/home/ronald/codex_ws/743de014ff3ee821f18c097990ced1fc85b9c663/app/ponto/services/fechamento.py:37) · `logs/RAZAO-DA-SOBRA/exp_c2/sonda.py:61`
+
+**Formato esperado**
+
+- `COMPETENCIA <JSON>` por empresa cadastrada, inclusive inativa, em cada mês. Inclui os três indicadores `S/N`, o ID retornado pelo juiz ou `null`, as contagens de exportações e de fechamentos e as listas de metadados. Cada item das listas contém somente `id`, `gerado_em` em ISO 8601 e `hash_sha256`. A lista `vigentes` inclui o registro aceito pelo juiz quando `substituida_por_id` é nulo. `logs/RAZAO-DA-SOBRA/exp_c2/sonda.py:22` · `logs/RAZAO-DA-SOBRA/exp_c2/sonda.py:30` · `logs/RAZAO-DA-SOBRA/exp_c2/sonda.py:80`
+- `RESUMO <JSON>` por mês, com `exportada`, a contagem de empresas consultadas, a contagem de empresas exportadas e os pares de IDs de empresa e exportação. Se novembro der `S`, sai também `PAREI: ! RAZAO-DA-SOBRA <JSON>` com a contagem e os IDs de novembro. A saída bem-sucedida termina em `FIM-DA-SONDA`. `logs/RAZAO-DA-SOBRA/exp_c2/sonda.py:86`
+- A sonda valida banco, schema e papel dentro da transação `REPEATABLE READ, READ ONLY`. Um erro aborta a sonda e o wrapper devolve `rc=4` se o envelope falhar. O wrapper exige que o caminho passado a `--sonda` já aponte para um arquivo. `logs/RAZAO-DA-SOBRA/exp_c2/sonda.py:70` · [bin/sonda_leitura.sh:235](/home/ronald/codex_ws/743de014ff3ee821f18c097990ced1fc85b9c663/bin/sonda_leitura.sh:235) · [bin/codex_pergunta.sh:793](/home/ronald/codex_ws/743de014ff3ee821f18c097990ced1fc85b9c663/bin/codex_pergunta.sh:793) · [bin/codex_pergunta.sh:147](/home/ronald/codex_ws/743de014ff3ee821f18c097990ced1fc85b9c663/bin/codex_pergunta.sh:147)
+
+ARQUIVO: logs/RAZAO-DA-SOBRA/exp_c2/sonda.py
+
+```python
+import json
+
+from django.db import connection, transaction
+from django.db.models import Count, Q
+
+from colaboradores.models import Empresa
+from folha.export import competencia_entregue
+from folha.models import ExportacaoDominio, anotar_vigencia
+from ponto.models import FechamentoMensal
+from ponto.services.fechamento import GUARDA_COMPETENCIA, competencia_trancada
+
+
+ANO = 2026
+MESES = (11, 12)
+ESTADOS_MENSAL = tuple(valor for valor, _ in FechamentoMensal.STATUS_CHOICES)
+
+
+def emitir(tag, dados):
+    print(tag, json.dumps(dados, separators=(",", ":")), flush=True)
+
+
+def metadados(exportacao):
+    return {
+        "id": exportacao.pk,
+        "gerado_em": exportacao.gerado_em.isoformat(),
+        "hash_sha256": exportacao.hash_sha256,
+    }
+
+
+def competencia(empresa_id, mes):
+    exportacoes = list(
+        ExportacaoDominio.objects.filter(empresa_id=empresa_id, mes=mes, ano=ANO)
+        .only("id", "empresa_id", "mes", "ano", "gerado_em", "hash_sha256",
+              "invalidada_em", "substituida_por_id")
+        .order_by("-gerado_em", "-pk")
+    )
+    # app/folha/export.py:661-699; app/folha/models.py:192-226
+    registro = competencia_entregue(
+        empresa_id, mes, ANO, registro=True, exportacoes=anotar_vigencia(exportacoes),
+    )
+    vigentes = []
+    if registro is not None and registro.substituida_por_id is None:
+        vigentes.append(metadados(registro))
+
+    # app/ponto/services/fechamento.py:1600-1607; app/ponto/models.py:401-413
+    fechada = competencia_trancada(empresa_id, mes, ANO)
+    mensal = FechamentoMensal.objects.filter(
+        colaborador__empresa_id=empresa_id, mes=mes, ano=ANO,
+    )
+    contagens = mensal.aggregate(
+        total=Count("pk"),
+        **{estado: Count("pk", filter=Q(status=estado)) for estado in ESTADOS_MENSAL},
+    )
+    contagens["outros"] = contagens["total"] - sum(contagens[e] for e in ESTADOS_MENSAL)
+    return {
+        "empresa_id": empresa_id,
+        "competencia": f"{mes:02d}/{ANO}",
+        "exportada": "S" if registro is not None else "N",
+        "exportacao_do_juiz_id": registro.pk if registro is not None else None,
+        "fechada": "S" if fechada else "N",
+        "linha_na_guarda": "S" if (mes, ANO) in GUARDA_COMPETENCIA else "N",
+        "exportacoes_total": len(exportacoes),
+        "exportacoes": [metadados(e) for e in exportacoes],
+        "vigentes_total": len(vigentes),
+        "vigentes": vigentes,
+        "fechamentos": contagens,
+    }
+
+
+def sondar():
+    if connection.vendor != "postgresql" or not connection.get_autocommit():
+        raise RuntimeError("A sonda requer PostgreSQL e uma transacao propria.")
+
+    with transaction.atomic(durable=True):
+        with connection.cursor() as cursor:
+            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+            cursor.execute("SELECT current_database(), current_schema(), current_user")
+            if cursor.fetchone() != ("saas_hasner", "juliani", "leitor"):
+                raise RuntimeError("Banco, schema ou papel fora do envelope de producao.")
+        empresa_ids = list(Empresa.objects.order_by("pk").values_list("pk", flat=True))
+        por_mes = {
+            mes: [competencia(empresa_id, mes) for empresa_id in empresa_ids]
+            for mes in MESES
+        }
+
+    exportadas_novembro = []
+    for mes, linhas in por_mes.items():
+        for linha in linhas:
+            emitir("COMPETENCIA", linha)
+        exportadas = [
+            {"empresa_id": linha["empresa_id"], "exportacao_id": linha["exportacao_do_juiz_id"]}
+            for linha in linhas if linha["exportada"] == "S"
+        ]
+        emitir("RESUMO", {
+            "competencia": f"{mes:02d}/{ANO}",
+            "exportada": "S" if exportadas else "N",
+            "empresas_total": len(linhas),
+            "empresas_exportadas": len(exportadas),
+            "exportacoes": exportadas,
+        })
+        if mes == 11:
+            exportadas_novembro = exportadas
+
+    if exportadas_novembro:
+        emitir("PAREI: ! RAZAO-DA-SOBRA", {
+            "competencia": f"11/{ANO}",
+            "empresas_exportadas": len(exportadas_novembro),
+            "exportacoes": exportadas_novembro,
+        })
+    print("FIM-DA-SONDA", flush=True)
+
+
+sondar()
+```
+
+## 03/12 17:52 · sessao 69e0d5232cc0 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
+
+[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
+
+## 03/12 17:51 · sessao 2a178458f1fe · E4C-F5-82-FALTA · construtor · origem=Code
+
+RESUMO — A D1 decide a correção pelas perguntas da disputa eleita para o chamado. A checagem em memória passou com a cura. A suíte Django e o RED-CERTO de integração seguem [nao verificado]. [app/chamados/models.py:2468](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/models.py:2468) · [app/manage.py:11](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/manage.py:11) [nao verificado]
+
+| Sítio | Antes → depois | Prova |
+|---|---|---|
+| Disponibilidade na D1 | Perguntas do cartão inteiro → só as perguntas com `p.disputa_id == self.pk`. | [models.py:2468](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/models.py:2468) |
+| Guarda e reabertura | Uma resposta de outra disputa podia autorizar `_corrig(self)` → a guarda consulta a eleita antes e sob a trava, exige que ela seja `self` e só então reabre. | [models.py:2493](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/models.py:2493) · [models.py:2547](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/models.py:2547) · [models.py:2569](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/models.py:2569) |
+| Destino misto, eleita sem container | O teste esperava botão `True` e simulava a reabertura → exige `False` na Web e na API, recusa real da D1, validação e resposta de B intactas e zero reaberturas gastas. | [test_chamados_v2_destino.py:103](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/tests/test_chamados_v2_destino.py:103) | [nao verificado]
+| Destino misto, eleita com resposta | A pendência de outra disputa bloqueava a correção → o teste exige botão `True`, POST real, uma reabertura só na eleita e preservação da validada da outra disputa. Os testes c20 usam pendência da própria eleita. | [test_e4c_f5_82c3c_cartao_misto.py:409](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:409) · [test_e4c_f5_82c3c_cartao_misto.py:447](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:447) | [nao verificado]
+
+**Censo feito antes da edição.** `permite_correcao_no_cartao` é lida pela guarda da D1 e pelo leitor comum dos botões Web e API. `_correcao_disponivel_no_fio` é lida duas vezes por `reabrir_por_colab`. As outras ocorrências são o teste do botão e a lista de nomes do selo das cascas. As cascas POST chamam `reabrir_por_colab`. [models.py:2495](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/models.py:2495) · [models.py:2547](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/models.py:2547) · [models.py:2569](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/models.py:2569) · [fio.py:256](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/services/fio.py:256) · [fio.py:526](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/services/fio.py:526) · [api/views.py:1164](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/views.py:1164) · [test_e4c_f5_82c3c_cartao_misto.py:513](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:513) · [test_porta_disputa_ciclo.py:218](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_porta_disputa_ciclo.py:218) · [api/views.py:2712](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/views.py:2712) · [chamados/views.py:1343](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/views.py:1343) [nao verificado]
+
+**Execuções.** Todos os grupos Django abaixo retornaram `rc 1` no carregamento, com `ModuleNotFoundError: No module named 'django.core'`. Nenhum teste Django chegou às asserções. [app/manage.py:11](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/manage.py:11) [nao verificado]
+
+| Módulos tentados | rc |
+|---|---:|
+| `api.tests.test_chamados_v2_destino` | 1 |
+| `chamados.tests` — `test_e4c_f5_82c3c_cartao_misto`, `test_e4c_f5_82_render_le_o_juiz`, `test_porta_disputa_ciclo`, `test_e3_leitores_fio_disputa`, `test_meu_atendimento_caracterizacao` | 1 |
+| `chamados.tests` — `test_e1_v13_cadeia`, `test_e4_expand_orm`, `test_e4c_f5_guarda_par_s143`, `test_e4c_f5_guarda_reconciliador`, `test_f5_v4_guarda_sob_trava`, `test_f5_v5_guarda_sob_trava`, `test_f7_validada_conservada` | 1 |
+
+Sintaxe e `git diff --check` retornaram `rc 0`. Na checagem em memória, com carga e pendências simuladas, a base e o mutante retornaram `rc 1` por inverterem os dois casos mistos na guarda e no leitor do botão. A cura retornou `rc 0`. A escrita real e a certificação seguem [nao verificado]. [models.py:2468](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/models.py:2468) · [fio.py:254](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/services/fio.py:254)
+
+**Mutante para o RED-CERTO**
+
+| Nome | Âncora única | Troca | Testes que devem cair | [nao verificado]
+|---|---|---|---|
+| `cartao_inteiro` | `perguntas_da_disputa = [p for p in perguntas if p.disputa_id == self.pk]` em [models.py:2472](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/models.py:2472) | `perguntas_da_disputa = list(perguntas)` | O negativo espera `False` e recusa da D1. O positivo espera `True` e POST `200`. [test_chamados_v2_destino.py:127](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/tests/test_chamados_v2_destino.py:127) · [test_e4c_f5_82c3c_cartao_misto.py:430](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:430) |
+
+**Mensagem de commit** — Entregue em texto conforme a proibição de `git commit` no brief. A segunda linha `LEI-AKITA:` cobre a tradução de ID da c21 `c17149aa5`. [test_chamados_v2_destino.py:140](/home/ronald/wt-codex-e4c-f5-82-falta-042408/app/api/tests/test_chamados_v2_destino.py:140)
+
+```text
+OBRA: E4C-F5-82-FALTA
+
+Restringe a correção às perguntas da disputa eleita para o chamado
+
+A guarda e os botões leem a disponibilidade da mesma disputa que a D1
+reabre. Completa a linha de conduta da c21 c17149aa5, que traduziu o ID
+do cartão nas cascas REST e Web.
+
+LEI-AKITA: origem=app/chamados/models.py:2468, testemunha=DisputaSupervisao.permite_correcao_no_cartao na disputa eleita por carga_dos_cartoes_do_fio, RED=app/api/tests/test_chamados_v2_destino.py:103 + app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:409, quem-mais-le=app/chamados/models.py:2495 + :2547 + :2569 + app/chamados/services/fio.py:256 + :526 + app/api/views.py:1164 + app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:513 + app/chamados/tests/test_porta_disputa_ciclo.py:218, juizes novos=0, padrao=juiz unico
+LEI-AKITA: origem=app/chamados/models.py:2499, testemunha=DisputaSupervisao.reabrir_por_colab com o ID do chamado visto pelo colaborador, RED=app/api/tests/test_chamados_v2_destino.py:140 + :152, quem-mais-le=app/api/views.py:2712 + app/chamados/views.py:1343, juizes novos=0, padrao=juiz unico
+```
 
 ## 03/12 17:47 · sessao a6ed8715248e · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · leitura · origem=Code
 
@@ -263,54 +475,4 @@ As 20 âncoras abaixo foram conferidas como únicas. Os dois mutantes do selo AS
 ]
 ```
 
-## 03/12 16:48 · sessao 17162a5d9021 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
-
-RESUMO: causa=c | onde=app/ponto/services/cartorio.py:1944 | correcao=produto corrigir o APPLY se ele deixar de gravar uma ata divergente [nao verificado]
-
-**O APPLY terminou com zero carimbos.** O roteiro chama `processar_cartorio --empresa ID --abono-parcial MES ANO --apply` e registra cada par `(colaborador, dia)` cujo `carimbar` devolve campos gravados. O Cartório incrementa `carimbadas` pelo mesmo retorno. O produtor só publica o lote se as duas contagens coincidirem. Isso localiza o zero no APPLY. `logs/sombra/abono_dia1_obra.py:64–104` · `app/ponto/management/commands/processar_cartorio.py:27–33,46–59,91–103` · `app/ponto/services/cartorio.py:1359–1365,1942–1946` · `dia_c3/sonda.err:1`
-
-**A árvore selecionada para `obra` é `a558b474`.** O lançador exige esse HEAD e monta seu `app` em `/app`. Conferi que o comando, o serviço do Cartório, a porta da célula e a grade são idênticos nas cópias de `a558b474` e `d50207bfa`. O módulo efetivamente importado na corrida fica [nao verificado]. `lanca_sombra.sh:12–18,70–74,82` · `app/ponto/management/commands/processar_cartorio.py:91–103` · `app/ponto/services/cartorio.py:1208–1223` · `app/ponto/portas/celula.py:1218–1239` · `app/escala/utils.py:2145–2161`
-
-**O zero é comprovado. O defeito de produto fica [nao verificado].** O DRY lista qualquer abono positivo na grade. O APPLY grava quando há mudança na ata ou no carimbo. Em memória, reproduzi `1 candidato, 1 carimbo` na primeira passada e `1 candidato, 0 carimbos` na repetição. O anexo não traz as atas nem os carimbos anteriores dos 28 candidatos, então falta saber se havia mudança a gravar. `app/ponto/services/cartorio.py:1215–1223` · `app/ponto/portas/celula.py:1086–1104,1112–1135,1226–1239` · `app/ponto/tests/test_relavra_abono_parcial.py:144–162,182–187` · `dia_c3/sonda.err:1`
-
-**Correção mínima, se confirmada a divergência:** corrigir o ponto em que a ata nova deixa de chegar à gravação. O contrato existente já prevê que `lavrar_veredito` devolva `ata` entre os campos alterados e que `carimbar` a persista no mesmo save. O trecho que falhou nessa corrida fica [nao verificado]. A guarda deve continuar exigindo as contagens originais e o delta mensal. `app/ponto/services/cartorio.py:1919–1946` · `app/ponto/portas/celula.py:1086–1104,1127–1135,1236–1239` · `compara_dia.py:11–17,52–60,90–92`
-
-## 03/12 16:47 · sessao 4b72daa8b81e · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-## 03/12 16:46 · sessao 40cc9f3cdee3 · FIO-DUP · leitura · origem=Code
-
-RESUMO: outra categoria alcancavel=sim | fecho muda vs base=sim | correcao=app/ponto/services/cartorio.py:1690,1721,1737
-
-**1. Alcance de `x` e `y`.** O cartório seleciona chamados do colaborador por `modulo_origem ∈ FURO_MODULES`, agrupa pela data declarada no contexto e guarda os que têm status em `VIVOS`. `categoria` é um campo de texto independente, sem filtro nesses dois fechos. Assim, os rótulos abaixo são exemplos admitidos, e o conjunto fechado é o de **módulos**. `app/ponto/services/cartorio.py:145-156,1353,1388-1389,1418` · `app/chamados/models.py:55-59`
-
-| Fecho | Filtro de admissão |
-|---|---|
-| `x` — FIO-DUP | Admite `batida_ausente`, `turno_aberto`, `intervalo_pendente` e `entrada_bloqueada_turno_aberto`. Exige pelo menos uma pergunta de destino, todas sem fio vivo, sem resposta do colaborador e com `VIA_DUPLICATA`. `app/chamados/catalogo/furo_modulos.py:15-16` · `app/ponto/services/cartorio.py:1711-1721` |
-| `y` — FIO-DUP-C8 | Entra se o fecho de `x` falha e o juiz C8 escolhe `x` como a cobrança viva do dia. `y` tem de ser outro chamado vivo, sem resposta nas perguntas de destino. A interseção com `CALADOS_POR_ISENCAO` admite `batida_ausente`, `turno_aberto` e `intervalo_pendente`. `app/ponto/services/cartorio.py:1725-1737` · `app/chamados/catalogo/furo_modulos.py:15-16` · `app/chamados/catalogo/modulos.py:235-241` |
-
-Nos dois ramos, os pares documentados incluem `Ausencia` / `batida_ausente`, `turno_aberto` / `turno_aberto` e `intervalo_ausente` / `intervalo_pendente`. Para `x`, `entrada_bloqueada_turno_aberto` também usa a categoria `turno_aberto` e só entra se houver `data_turno` no contexto. `app/ponto/management/commands/detectar_ausencias.py:694-707` · `app/ponto/management/commands/processar_alertas_turno.py:335-350` · `app/chamados/tests/test_fio_intervalo.py:53-60` · `app/ponto/views.py:310-320` · `app/chamados/catalogo/modulos.py:173-183`
-
-**2. Contraexemplo concreto nos dois fechos.** Use um chamado vivo `Ausencia` / `batida_ausente`. Vincule a ele uma disputa de origem com uma pergunta `P` cujo `chamado_destino` é **outro** chamado. Na leitura vigente, `P` tem `respondida_em` preenchido, texto `08:00`, `validada_em=None` e `materializada_em=None`. A isenção do laço lê as perguntas de destino do candidato e deixa passar. A condição da c8 inclui também a origem, recebe `[P.pk]` de `perguntas_que_seguram_csf` e retorna `False` antes de executar `reconciliar`. `app/ponto/tests/test_fechar3_troca_escala_gate.py:285-290,392-404` · `app/ponto/services/cartorio.py:1690-1719,1731-1737` · `app/chamados/models.py:368-376,2071-2079` · `app/ponto/supra_juiz.py:561-575` · `app/chamados/services/fecho_runtime.py:168-178`
-
-- **Para `x`**, deixe como única pergunta de destino uma duplicata materializada e use a célula `justificado/admin` para regularizar a premissa. O teste registra que, com `P` já presente, `x.reconciliar()` retorna `True`, enquanto o cartório da c8 recusa. `app/ponto/tests/test_fechar3_troca_escala_gate.py:296-302,442-471`
-- **Para `y`**, use `x` como sobrevivente com uma duplicata materializada. Deixe `y` sem perguntas de destino e vincule a ele uma justificativa aprovada do dia anterior, que regulariza sua premissa. Com `P` só na origem de `y`, a c8 recusa a tentativa de fechar o irmão. `app/ponto/tests/test_fechar3_troca_escala_gate.py:475-506`
-
-Na **base `c4b20682b`**, os dois sítios executam `reconciliar` sem a condição extra. A guarda de conversa libera `Ausencia`, e a guarda de pergunta viva deixa `P` fora porque ela aponta para outro destino. Com as premissas acima satisfeitas, os dois candidatos fecham. `c4b20682b:app/ponto/services/cartorio.py:1706,1721` · `c4b20682b:app/chamados/models.py:355-373,400-411,678-683,709-720,743-746,812-813`
-
-**3. Correção mínima.** Remover `_liberar_fecho_fio_dup` e o argumento `condicao_do_ato` dos dois sítios, mantendo `transicionar_com_pauta(..., ato=x.reconciliar)` e o equivalente para `y`. Dentro de `reconciliar`, `_gate_conversa_do_pai` já restringe a guarda a `categoria == 'disputa_supervisao'` e consulta `perguntas_que_seguram_csf` sob a trava do gate. A correção reutiliza o predicado existente por remoção de código. `app/ponto/services/cartorio.py:1690-1702,1720-1721,1736-1737` · `app/chamados/models.py:680-685,702-724,734-750`
-
-Execução dos testes [nao verificado]. [nao verificado]
-
-## 03/12 16:46 · sessao e8775b5fef7f · - · - · origem=Ronald (tmux)
-
-RESUMO: outra categoria alcancavel=sim | fecho muda vs base=sim | correcao=app/ponto/services/cartorio.py:1690,1721,1737
-
-1. Ambos vêm dos chamados vivos do colaborador agrupados pela data do contexto. Para `x`, o cartório aceita os módulos `batida_ausente`, `turno_aberto`, `intervalo_pendente` e `entrada_bloqueada_turno_aberto`. Para `y`, a interseção com `CALADOS_POR_ISENCAO` admite os três primeiros. São filtros de módulo, enquanto `categoria` é um campo de texto independente. As categorias usuais nesses módulos são `Ausencia`, `turno_aberto` e `intervalo_ausente` no legado. Os pais de disputa emitidos normalmente usam os módulos `disputa_supervisao` ou `disputa_supervisao_manual`, fora da lista. `app/ponto/services/cartorio.py:141-156,1353,1387-1389,1418,1711-1737`, `app/chamados/catalogo/furo_modulos.py:15-16`, `app/chamados/catalogo/modulos.py:235-241`, `app/chamados/models.py:55-59`, `app/ponto/management/commands/detectar_ausencias.py:694-707`, `app/ponto/management/commands/processar_alertas_turno.py:335-349`, `app/ponto/views.py:310-320`, `fb8acf957^:app/ponto/management/commands/detectar_intervalo_ausente.py:176-181`, `app/chamados/services/disputa_emissao.py:582-585,1117-1122`.
-
-2. Os testes trazem os dois contraexemplos. O `x` de categoria `Ausencia` tem uma duplicata materializada e premissa regularizada. O `y`, de mesma categoria, tem justificativa aprovada, nenhum destino próprio e um `x` mais novo que permanece vivo. Em cada caso, acrescente uma disputa cujo `chamado` é o candidato e cuja pergunta tem como `chamado_destino` outro chamado, com instante de resposta e texto `08:00`, sem validação ou materialização. A pergunta fica fora de `perguntas_que_resolvem`, entra em `_ancoradas(incluir_origem=True)` e o juiz devolve seu PK. Na base, os dois atos passam direto a `reconciliar` e o gate de conversa libera outras categorias. Na c8, o callback registra a recusa e impede o ato. `app/ponto/tests/test_fechar3_troca_escala_gate.py:285-302,392-404,436-473,475-504`, `app/chamados/models.py:368-376,2071-2079`, `app/ponto/supra_juiz.py:572-575`, `c4b20682b:app/ponto/services/cartorio.py:1706,1721`, `c4b20682b:app/chamados/models.py:743-746`, `app/ponto/services/cartorio.py:1694-1702`, `app/chamados/services/fecho_runtime.py:168-178`.
-
-3. Remover o callback local e seus dois argumentos mantém `ato=x.reconciliar` e `ato=y.reconciliar`. `reconciliar` recarrega e trava, julga a premissa e chama `_gate_conversa_do_pai`, que já aplica o filtro de categoria e lê o juiz em um único lugar. Se for requisito manter o callback, a alternativa localizada é delegar seu teste de conversa a `chamado._gate_conversa_do_pai(registrar=True)` após a checagem de status, com a desvantagem de antecipar a guarda e repeti-la para o pai liberado. `app/ponto/services/cartorio.py:1690-1702,1721,1737`, `app/chamados/models.py:681-686,703-724,734-750,766-786`.
-
-_10004 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10008 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
