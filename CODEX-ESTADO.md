@@ -1,7 +1,503 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 07:12** · publicado em **03/12/2026 07:17** (UTC-3)
+> Ultima resposta processada: **03/12/2026 07:21** · publicado em **03/12/2026 07:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 07:21 · sessao a82145400c04 · TURNO-ABERTO-CLASSE · leitura · origem=Code
+
+RESUMO: DELTA compara as seis pré-imagens validadas pelo recibo v8 e bloqueia qualquer alteração fora de `previsto_em`, `derivado_em` e `atualizado_em` (`ta_apply_v8.py:404–420,723–727`, `app/ponto/models.py:456–467,481–482`). SO_FOTO roda o DELTA na mesma leitura, grava e imprime a foto e emite os seis hashes para preenchimento manual. APPLY e SOMBRA_REAL recusam `HASH_RECIBO` vazio (`ta_apply_v8.py:297–311,556–557,733–741`). A pré-imagem histórica e o delta efetivo em PROD estão [nao verificado].
+
+```python
+"""TURNO-ABERTO-CLASSE — apply_v9 para o shell Django do tenant juliani.
+
+DELTA e SO_FOTO leem TURNO_ABERTO_PREIMAGEM_RECIBO. Aponte a variável
+para um JSON histórico com as chaves "2:9", "2:10", "3:9", "3:10",
+"4:9" e "4:10". Cada valor é a lista integral das linhas da respectiva
+empresa e competência à época do recibo v8, no formato de valores() e
+em ordem de PK. Os seis hashes antigos validam essa entrada
+(ta_apply_v8.py:404–420,723–727). Disponibilidade do JSON histórico:
+[nao verificado].
+
+O DELTA compara os estados persistidos. Escritor e toques sem diferença
+entre esses estados: [nao verificado].
+
+Copie a atribuição HASH_RECIBO emitida por SO_FOTO para a constante
+deste script antes de APPLY ou SOMBRA_REAL. O caminho da foto é fixo
+e a criação exige destino livre (ta_apply_v8.py:348–349,385–392).
+"""
+
+import json
+import os
+import re
+import sys
+from collections import Counter, defaultdict
+from contextlib import ExitStack, contextmanager
+from datetime import date, datetime, timedelta
+from fcntl import LOCK_EX, LOCK_NB, flock
+from hashlib import sha256
+from pathlib import Path
+from time import monotonic
+from unittest.mock import patch
+
+from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.db import DatabaseError, transaction
+from django.db.models import Q
+from django.utils import timezone
+
+from chamados import fcm_utils, push_utils [nao verificado]
+from chamados.catalogo.motor import ENCERRADOS, VIVOS
+from chamados.juizes import dia_do_fato, pergunta_viva
+from chamados.models import (
+    ChamadoColaborador as CH,
+    DecisaoPergunta,
+    DisputaSupervisao,
+    FollowupChamado,
+    PerguntaDisputa as PG,
+    RegularizacaoExterna,
+    RegularizacaoItemBatida,
+)
+from chamados.services.contexto import renovar_contexto
+from chamados.services.disputa_emissao import fecho_do_repasse, push_disputa_silenciado [nao verificado]
+from chamados.services.foto_e4b import capturar_escritas, medir_callbacks
+from chamados.services.trava_do_colaborador import _TravaDoColaborador
+from colaboradores.models import Colaborador
+from core.models import LogAuditoria
+from escala.alimentacao import vinculo_do_dia_carregado
+from escala.models import CelulaDia, EventoCelula
+from escala.utils import cadeia_do_dia
+from folha.export import (
+    _TravaDaEntrega,
+    competencia_entregue,
+    conteudo_do_txt,
+    eventos_do_fechamento_da_competencia,
+    montar_linhas_export,
+    travar_entrega,
+)
+from folha.models import ExportacaoDominio
+from folha.services.vigia_txt import diff_de_linhas
+from pautas.models import ContadorPauta, Pauta
+from ponto.management.commands.detectar_ausencias import Command as Emissor
+from ponto.models import (
+    Ausencia, Batida, DecisaoHE, DiaPago, FechamentoMensal, FotoBatida,
+    Justificativa, TurnoMaterializado,
+)
+from ponto.services.cartorio import chamados_que_falam_de_batida, julgar_celula
+from ponto.services.fechamento import competencia_do_fato, recalcular_fechamento_mes
+from ponto.services.lastro import marcos_acesos
+from ponto.turnos import batidas_apuraveis, turnos_do_colab
+
+
+COMMITES_REGISTRADOS = {"COMMITADO", "COMMITADO_RECONCILIADO"} [nao verificado]
+ABORTOS_REGISTRADOS = {"ABORTADO", "ABORTADO_RECONCILIADO"}
+DESFECHOS_LOTE = {"LOTE_OK", "LOTE_PARADO"}
+
+
+@contextmanager
+def preservar_erro(etapa):
+    original = sys.exception()
+    try:
+        yield
+    finally:
+        secundaria = sys.exception()
+        if original is not None and secundaria is not None and secundaria is not original:
+            original.add_note(f"{etapa}: {secundaria!r}")
+            raise original from secundaria
+
+
+@contextmanager
+def abrir_atos(foto):
+    caminho = foto.with_name(f"{foto.name}.atos.jsonl")
+    fd = os.open(caminho, os.O_RDWR | os.O_CREAT | os.O_APPEND, 0o600)
+    atos = os.fdopen(fd, "a+b", buffering=0)
+    try:
+        flock(atos.fileno(), LOCK_EX | LOCK_NB)
+        yield atos
+    finally:
+        with preservar_erro("fechar JSONL"):
+            atos.close()
+
+
+def sincronizar_diretorio_dos_atos(foto):
+    fd = os.open(foto.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        with preservar_erro("fechar diretorio do JSONL"):
+            os.close(fd)
+
+
+def gravar_ato(atos, estado, pk, **campos):
+    linha = (serializar(dict(estado=estado, pk=pk, **campos)) + "\n").encode("utf-8")
+    fd = atos.fileno()
+    inicio = os.fstat(fd).st_size
+    sincronizado = False
+    try:
+        if os.write(fd, linha) != len(linha):
+            raise OSError(f"escrita_parcial_no_jsonl:{pk}:{estado}")
+        os.fsync(fd)
+        sincronizado = True
+    finally:
+        if not sincronizado:
+            with preservar_erro("restaurar JSONL apos falha de gravacao"):
+                os.ftruncate(fd, inicio)
+                os.fsync(fd)
+
+
+def gravar_desfecho_lote(atos, estado, resumo, **campos):
+    contagens = {k: len(v) for k, v in resumo.items() if isinstance(v, list)}
+    gravar_ato(atos, estado, None, **resumo, contagens=contagens, **campos)
+
+
+def ler_atos(atos, ja_commitados_antes, incertos):
+    atos.seek(0)
+    em_aberto = None
+    for numero, linha in enumerate(atos, 1):
+        exigir(linha.endswith(b"\n"), f"linha_incompleta_no_jsonl:{numero}")
+        ato = json.loads(linha)
+        exigir(isinstance(ato, dict), f"ato_invalido:{numero}")
+        pk, estado = ato.get("pk"), ato.get("estado")
+        exigir(isinstance(estado, str), f"estado_invalido_no_jsonl:{numero}")
+        if estado in DESFECHOS_LOTE:
+            exigir("pk" in ato and pk is None and ato.get("concluiu") is (estado == "LOTE_OK"),
+                   f"desfecho_de_lote_invalido:{numero}")
+            continue
+        exigir(type(pk) is int and pk in FECHAM, f"pk_invalido_no_jsonl:{numero}")
+        if estado == "INTENCAO":
+            exigir(em_aberto is None and not incertos and pk not in ja_commitados_antes
+                   and isinstance(ato.get("recibo"), dict), f"intencao_invalida:{numero}")
+            em_aberto = ato
+            incertos.append(pk)
+        else:
+            exigir(em_aberto is not None and pk == em_aberto["pk"]
+                   and estado in COMMITES_REGISTRADOS | ABORTOS_REGISTRADOS | {"INDETERMINADO"}, [nao verificado]
+                   f"desfecho_invalido:{numero}")
+            if estado in COMMITES_REGISTRADOS: [nao verificado]
+                ja_commitados_antes.append(pk)
+            if estado != "INDETERMINADO":
+                incertos.remove(pk)
+            em_aberto = None
+    return em_aberto
+
+
+def reconciliar_intencao(atos, intencao, ja_commitados_antes, incertos):
+    pk = intencao["pk"]
+    mudancas = intencao["recibo"].get("mudancas")
+    imagens = [
+        (m[2], m[3]) for m in mudancas
+        if isinstance(m, list) and len(m) == 4 and m[:2] == [tabela(CH), pk]
+    ] if isinstance(mudancas, list) else []
+    antes, depois = imagens[0] if len(imagens) == 1 else (None, None)
+    chaves = {"pk", *(c.attname for c in CH._meta.concrete_fields if not c.primary_key)}
+    comparaveis = all(
+        isinstance(imagem, dict) and imagem.keys() == chaves and imagem["pk"] == pk
+        for imagem in (antes, depois)
+    )
+    campos = sorted(chaves) if comparaveis else []
+    classe = "INDETERMINADO"
+    try:
+        with transacao_de_leitura():
+            linhas = valores(CH.objects.filter(pk=pk))
+        if comparaveis and linhas:
+            a, b, atual = map(serializar, (antes, depois, linhas[0]))
+            if a != b:
+                if atual == b:
+                    classe = "COMMITADO_RECONCILIADO" [nao verificado]
+                elif atual == a:
+                    classe = "ABORTADO_RECONCILIADO"
+        if classe != "INDETERMINADO":
+            gravar_ato(atos, classe, pk, campos=campos)
+            if classe == "COMMITADO_RECONCILIADO": [nao verificado]
+                ja_commitados_antes.append(pk)
+            incertos.remove(pk)
+    finally:
+        with preservar_erro("emitir RECONCILIA"):
+            emitir_encerramento("RECONCILIA", pk=pk, classe=classe, campos=campos)
+
+
+def main():
+    if MODO == "DELTA":
+        try:
+            envelope()
+            with transacao_de_leitura():
+                conferir_delta_recibo(linhas_do_hash())
+        finally:
+            with preservar_erro("fechar conexao Django"):
+                DB.close()
+        return
+
+    commitados, adiados, incertos = [], [], [] [nao verificado]
+    ja_commitados_antes = []
+    contexto_pos = {}
+    arquivo = atos = None
+    erro_incompleto = None
+    dps_iniciados = encerrou = incompleto = parada_iniciada = False
+
+    def conferir_pos(esperado, inseridos, ch, fase):
+        pos_check_ok = False
+        try:
+            pos_check(banco, agora, base, esperado, inseridos, ch, fase)
+            pos_check_ok = True
+        finally:
+            if not pos_check_ok:
+                contexto_pos.update(ch=ch, fase=fase)
+
+    def resumir(concluiu):
+        feitos = [recibo["dp"]["ch"] for recibo in commitados] [nao verificado]
+        pendentes = [] if MODO == "SO_FOTO" else sorted(
+            FECHAM - set(feitos) - set(ja_commitados_antes) - set(incertos)
+        )
+        incompleto = bool(adiados or incertos or pendentes)
+        return dict(
+            modo=MODO, concluiu=concluiu and not incompleto,
+            commitados=feitos, ja_commitados_antes=ja_commitados_antes, [nao verificado]
+            adiados=adiados, commit_indeterminado=incertos, pendentes=pendentes, [nao verificado]
+        ), incompleto
+
+    def emitir_dps():
+        for recibo in commitados: [nao verificado]
+            emitir_encerramento("DP", **recibo["dp"])
+
+    def emitir_resumo(resumo, incompleto):
+        if incompleto:
+            emitir_encerramento("LOTE_INCOMPLETO", **resumo)
+        emitir_encerramento("RESUMO", **resumo)
+
+    def parar(saida_atos, erro):
+        nonlocal incompleto, parada_iniciada
+        parada_iniciada = True
+        resumo, incompleto = resumir(False)
+        campos = {}
+        if contexto_pos:
+            motivo = f"pos_check:{type(erro).__name__}"
+            campos = contexto_pos
+        elif erro is erro_incompleto and erro is not None:
+            motivo = "lote_incompleto"
+        elif isinstance(erro, Fora):
+            motivo = str(erro)
+        elif isinstance(erro, DatabaseError):
+            motivo = "erro_banco"
+            campos = dict(sqlstate=estado_sql(erro), tipo=type(erro).__name__)
+        else:
+            motivo = type(erro).__name__
+        try:
+            if saida_atos is not None:
+                with preservar_erro("gravar LOTE_PARADO"):
+                    gravar_desfecho_lote(saida_atos, "LOTE_PARADO", resumo, motivo=motivo, **campos)
+        finally:
+            with preservar_erro("emitir encerramento de falha"):
+                try:
+                    if erro is not erro_incompleto or erro is None:
+                        emitir_encerramento(
+                            "LOTE_PARADO", modo=MODO, motivo=motivo, concluiu=False,
+                            commitados=resumo["commitados"], ja_commitados_antes=ja_commitados_antes, [nao verificado]
+                            commit_indeterminado=incertos, **campos, [nao verificado]
+                        )
+                finally:
+                    try:
+                        if not dps_iniciados:
+                            with preservar_erro("emitir DP"):
+                                emitir_dps()
+                    finally:
+                        with preservar_erro("emitir RESUMO"):
+                            emitir_resumo(resumo, incompleto)
+
+    try:
+        try:
+            with ExitStack() as recursos:
+                try:
+                    try:
+                        banco = envelope()
+                        agora = timezone.now()
+                        with patch.object(timezone, "now", new=lambda: agora):
+                            arquivo = REVERSAO_PROD
+                            if MODO == "SOMBRA_REAL":
+                                carimbo = agora.strftime("%Y%m%dT%H%M%S%f")
+                                arquivo = (
+                                    Path("/sombra/TURNO-ABERTO-CLASSE")
+                                    / f"reversao_comp11_v5_{carimbo}.json"
+                                )
+                            if MODO == "SO_FOTO":
+                                base = leitura_global(banco, agora, pre=True)
+                                conferir_base(base)
+                            if MODO in {"SOMBRA_REAL", "SO_FOTO"}:
+                                arquivo.parent.mkdir(parents=True, mode=0o700, exist_ok=True)
+                            else:
+                                guardada = json.loads(arquivo.read_text(encoding="utf-8"))
+
+                            atos = recursos.enter_context(abrir_atos(arquivo))
+                            sincronizar_diretorio_dos_atos(arquivo)
+                            if MODO == "SOMBRA_REAL":
+                                with transacao_de_leitura():
+                                    foto_sombra = foto_reversao(banco)
+                                gravar_foto(arquivo, foto_sombra)
+                                guardada = json.loads(arquivo.read_text(encoding="utf-8"))
+
+                            if MODO == "SO_FOTO":
+                                gravar_foto(arquivo, base["foto"])
+                                emitir("FOTO", **base["foto"])
+                                hashes = {k: v[1] for k, v in base["hashes"].items()}
+                                print(f"HASH_RECIBO = {hashes!r}", flush=True)
+                            else:
+                                orfa = ler_atos(atos, ja_commitados_antes, incertos)
+                                if orfa is not None:
+                                    reconciliar_intencao(atos, orfa, ja_commitados_antes, incertos)
+                                exigir(not ja_commitados_antes and not incertos, "foto_com_atos_anteriores")
+                                base = leitura_global(banco, agora, pre=True)
+                                conferir_base(base)
+                                conferir_foto_guardada(guardada, base["foto"])
+                                emitir("FOTO_REVALIDADA", arquivo=arquivo, modo=MODO)
+                                executar_lote(
+                                    agora, arquivo, atos, base, commitados, adiados, incertos, conferir_pos, [nao verificado]
+                                )
+                    finally:
+                        with preservar_erro("fechar conexao Django"):
+                            DB.close()
+
+                    resumo, incompleto = resumir(True)
+                    dps_iniciados = True
+                    emitir_dps()
+                    if incompleto:
+                        erro_incompleto = SystemExit(1)
+                        raise erro_incompleto
+                    gravar_desfecho_lote(atos, "LOTE_OK", resumo)
+                    emitir_resumo(resumo, incompleto)
+                    encerrou = True
+                finally:
+                    erro = sys.exception()
+                    if not encerrou or erro is not None:
+                        with preservar_erro("encerrar lote"):
+                            parar(atos, erro)
+        finally:
+            erro = sys.exception()
+            if erro is not None and atos is not None and not parada_iniciada:
+                with preservar_erro("registrar parada na saida do JSONL"):
+                    if atos.closed:
+                        with abrir_atos(arquivo) as reabertos:
+                            parar(reabertos, erro)
+                    else:
+                        parar(atos, erro)
+    except SystemExit as erro:
+        if incompleto or erro.code is None or isinstance(erro.code, int) and erro.code % 256 == 0:
+            erro.code = 1
+        raise
+
+
+DB = transaction.get_connection()
+SOMBRA = bool(getattr(settings, "HASNER_SOMBRA", False))
+MODO = os.environ.get("TURNO_ABERTO_MODO", "SOMBRA_REAL" if SOMBRA else "SO_FOTO")
+REVERSAO_PROD = Path("/app/logs/TURNO-ABERTO-CLASSE/reversao_comp11_v5.json")
+COMP11 = (11, 2026)
+COMP12 = (12, 2026)
+EMPRESAS = (2, 3)
+EMPRESAS_PROTEGIDAS = (2, 3, 4)
+LIMITE_S = 5.0
+UM_DIA = timedelta(days=1)
+VINTE_HORAS = timedelta(hours=20)
+POUSO_C20 = date(2026, 11, 5)
+BORDA = date(2026, 11, 20)
+TIPOS = ("turno_aberto", "saida_pendente")
+CLASSE = (
+    Q(modulo_origem__in=TIPOS) | Q(categoria__in=TIPOS)
+    | Q(subcategoria="saida_pendente")
+)
+HORA_VALIDA = re.compile(r"(?:[01]\d|2[0-3]):[0-5]\d")
+
+# Recibo raspado do anexo. ch -> empresa, colaborador, célula, batida S.
+LOTE = {
+    36171: (2, 826, 124826, 142541), 36213: (2, 265, 135811, 142974),
+    36612: (3, 171, 140339, 143937), 36824: (2, 788, 129211, 145274),
+    37274: (3, 165, 128345, 147476), 37387: (2, 941, 130040, 154093),
+    37586: (2, 833, 129545, 148489), 37589: (2, 869, 129483, 148500),
+    38278: (2, 670, 138363, 150949), 38289: (2, 877, 129951, 151471),
+    38343: (2, 296, 137154, 151774), 38536: (2, 340, 132928, 152740),
+    38675: (2, 1003, 142995, 152912), 38693: (2, 428, 134428, 152940),
+    38947: (2, 1038, 144142, 154805), 39041: (2, 833, 129552, 154852),
+    39044: (2, 869, 129490, 154917), 39045: (2, 985, 127393, 154859),
+    39078: (2, 947, 129831, 163479), 39085: (2, 877, 129955, 155369),
+    39679: (2, 934, 130423, 158366), 39755: (2, 55, 136821, 158438),
+    39759: (2, 670, 138371, 158929), 39760: (2, 947, 129835, 159568),
+    40131: (2, 983, 127895, 160838),
+}
+FORA_ESPERADO = {36171, 36213, 36612, 36824}
+FECHAM = set(LOTE) - FORA_ESPERADO
+COLABS = sorted({cid for _, cid, _, _ in LOTE.values()})
+
+HASH_RECIBO_V8 = {
+    (2, 9): "f59f45f0929fcf2ad826c40d5e3cfc62f4fbfd27fd74d3c0f4dbad4b340256d0",
+    (2, 10): "14aaf408f4b01807d841db08e683e61952f864678102ad6ad2697f1df2984579",
+    (3, 9): "49235d96bbea93b2eb6fcf0c4671ba04a3dd5c2d8b15f6bc1f0216be90fd872c",
+    (3, 10): "99407f8af06485f41961713fee8a62fdea608af44679f2d51bca0f9d1316ec79",
+    (4, 9): "e5b9fe7172f6f8c6314e75e4a72776ef155c21f25ffe57156ad815ccf3a66e81",
+    (4, 10): "41cfba0fa5898e7bf4b96a017ec7953b7f552fc6f8cd5a801af7fa478d254fb4",
+}
+HASH_RECIBO = {}
+
+# app/ponto/models.py:456–467,481–482
+CAMPOS_DELTA_RECIBO = {"previsto_em", "derivado_em", "atualizado_em"}
+
+
+class Fora(RuntimeError):
+    pass
+
+
+def exigir(condicao, motivo):
+    if not condicao:
+        raise Fora(motivo)
+
+
+def serializar(objeto):
+    return json.dumps(objeto, default=str, ensure_ascii=False, sort_keys=True)
+
+
+def emitir(tag, **campos):
+    print(f"{tag} {serializar(campos)}", flush=True)
+
+
+def emitir_encerramento(tag, **campos):
+    try:
+        emitir(tag, **campos)
+    except (OSError, ValueError):
+        print(f"{tag} {serializar(campos)}", file=sys.stderr, flush=True)
+
+
+def digest(texto):
+    return sha256(texto.encode("utf-8")).hexdigest()
+
+
+def tabela(modelo):
+    return modelo._meta.db_table
+
+
+INSERCAO = {tabela(m) for m in (DecisaoPergunta, FollowupChamado, EventoCelula, LogAuditoria)}
+ATUALIZACAO = {tabela(m) for m in (CH, PG, DisputaSupervisao, CelulaDia, Justificativa)}
+VOLATEIS = {tabela(EventoCelula), tabela(LogAuditoria)}
+
+# Campos que o consumidor do outbox escreve após o commit. [nao verificado]
+# app/chamados/reconciliador.py:1549, app/chamados/reconciliador.py:1557
+CAMPOS_CONSUMIDOR = {"processado_em", "tentativas", "erro"}
+
+
+def valores(qs):
+    campos = [campo.attname for campo in qs.model._meta.concrete_fields if not campo.primary_key]
+    return list(qs.order_by("pk").values("pk", *campos))
+
+
+def sql(comando):
+    with DB.cursor() as cursor:
+
+[truncado em 20000 de 53456 caracteres]
+
+## 03/12 07:18 · sessao 7c3fc494f771 · FERIADO-POR-POSTO · sonda · origem=Code
+
+RESUMO 20/11 — HE100 / saída antecipada, em minutos, na sonda fornecida: **114: 418,45 / 0,00 · 278: 414,02 / 0,00 · 468: 0,00 / 0,00.** A borda preservou os turnos de 20/11 nos três casos na reprodução local. [fechamento.py:155](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/ponto/services/fechamento.py:155)
+
+- **114** teve 24,74 min de saída antecipada no período de folga trabalhada. O total soma apenas `periodos` e ficou em 0,00 min. [motor_calculo_v2.py:351](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/ponto/motor_calculo_v2.py:351)
+- **468** teve 140 min bloqueados pela L-097 na sonda. O bloqueio zera os minutos trabalhados e a HE100 do período. [motor_calculo_v2.py:1649](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/ponto/motor_calculo_v2.py:1649)
+
+Na comparação em memória, usei os marcos fornecidos dos dias de trabalho como horários do modelo de escala. O filtro retirou apenas batidas de turnos fechados de 21/11. [motor_calculo_v2.py:944](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/ponto/motor_calculo_v2.py:944) [fechamento.py:167](/home/ronald/codex_ws/dc4b9867d3dc83ce1b44637f0c2c1bdef7e7f362/app/ponto/services/fechamento.py:167)
+
+Reexecução da `sonda.py` original e efeito da borda em produção [nao verificado].
 
 ## 03/12 07:12 · sessao 0b4697fe7529 · TURNO-ABERTO-CLASSE · leitura · origem=Code
 
@@ -766,29 +1262,4 @@ FORA_DE_ATIVO_AFASTADO_DESLIGADO 0
 
 Hash Git da cópia [nao verificado]. `git rev-parse HEAD` retornou `fatal: not a git repository (or any of the parent directories): .git`.
 
-## 03/12 06:35 · sessao 47e98eadced2 · ABONO-X-SAIDA-ANTECIPADA · construtor · origem=Code
-
-RESUMO: B08 reforçado, duas regressões corrigidas na grade e dois selos de diagrama conferidos em memória | proximo: Code roda o recorte e certifica os REDs, depois revisão do opus [nao verificado] | onde: `app/escala/utils.py:1270`, `app/ponto/tests/test_dst_l2_cartorio_pergunta_ao_juiz.py:135`, `app/docs/ARQUITETURA.mmd:240`
-
-1. **B08.** A expectativa antiga de `ausencia` ficou superada pela cura da volta 16. A parcial paga conserva a jornada como `trabalho`, conforme o caso da madrugada, e a regra do aval EMIS-ORDEM de 31/10 cobra o restante. O teste agora exige 08:00 e 12:00 dispensadas, 13:00 e 17:00 apagadas, `n_missing=2` e chamado vivo. O teor integral do ver15 fica [nao verificado]. `app/chamados/juizes.py:484`, `app/ponto/tests/test_abono_parcial_madrugada_d1.py:121`, `app/ponto/tests/test_dst_l2_cartorio_pergunta_ao_juiz.py:135`
-2. **Órfã das 23:45, nas duas classes do anexo.** O teste antigo está certo. Pelo aval PARCIAL-BORDA-V2-2511, a S no início da parcial dá `fora`. A volta 16 reinseria na linha D a E das 23:45:40, encaixada pela grade em D+1. Corrigi a origem para o pareador suplementar a linha só a partir da meia-noite seguinte, preservando a leitura da madrugada da jornada. A asserção `fora` foi mantida. `app/docs/CORTES.md:648`, `app/escala/utils.py:1177`, `app/escala/utils.py:1270`, `app/ponto/tests/test_parcial_borda_v2_direcao.py:263`
-3. **C2b.** O teste antigo está certo. Pelo corte de 13/09, a ausência aprovada prevalece sobre a folga. A grade volta a projetar `tipo_dia='ausencia'` com `cobertura_parcial=True`. O teste mantém as exigências de `ausencia_id`, veredito `concorde` e marcador `sem_adesao` até o rejulgamento. `app/docs/TICKETS.md:1225`, `app/escala/utils.py:1294`, `app/ponto/tests/test_x1_folga_sem_adesao.py:121`
-4. **Diagrama e MAPA.** Rodei `PYTHONDONTWRITEBYTECODE=1 python3 -` em `app/`, chamando `core.management.commands.gerar_diagrama.gerar()` pelo stdin. Com o Django indisponível localmente, carreguei `CHAVES_DO_ATO` por AST e alimentei o gerador com os totais de portas já registrados no MAPA. O recenso pelo resolvedor Django fica [nao verificado]. A única aresta nova liga `Ausencia` a `_cartorio_pre_save_ausencia`. O contador passou de 4 para 5, e o MAPA ganhou a entrada do mesmo `pre_save`. `app/core/management/commands/gerar_diagrama.py:841`, `app/core/management/commands/gerar_diagrama.py:911`, `app/ponto/signals.py:156`, `app/docs/ARQUITETURA.mmd:240`, `app/docs/MAPA.md:34`, `app/docs/MAPA.md:237`
-
-**RED-CERTO.** Nas sondas em memória, forçar `ausencia` no B08 derrubou a expectativa de `trabalho`, e suprimir a dispensa dos marcos produziu 4 faltantes em vez de 2. Retirar o filtro da meia-noite fez a órfã dar `dentro`. Retirar o ramo da folga devolveu `folga` no C2b. Os dois selos do diagrama passaram com o mesmo censo de portas em memória, incluindo a rejeição da aresta fictícia. `app/escala/utils.py:1275`, `app/escala/utils.py:1295`, `app/escala/utils.py:1306`, `app/core/tests/test_selo_diagrama_do_codigo.py:44`, `app/core/tests/test_selo_diagrama_do_codigo.py:85`
-
-O recorte em memória passou 11 testes de colisão, incluindo os três invariantes, e 35 testes da catraca. Na catraca, atualizei apenas os endereços deslocados. Os tetos do `SeloChokepointEscritaTest` ficam como na base. A execução ORM dos seis FAILs, dos REDs restantes e do selo de teto fica [nao verificado]. `app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:114`, `app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:123`, `app/ponto/tests/test_abono_parcial_madrugada_com_abono_em_d.py:140`, `app/core/tests/test_medida_turno_do_par.py:289`, `app/ponto/tests/test_selo_chokepoint_escrita.py:322`, `bin/suite.sh:26`
-
-```bash
-bin/suite.sh --dir /home/ronald/wt-codex-abono-x-saida-antecipada-045441 --only "ponto.tests.test_dst_l2_cartorio_pergunta_ao_juiz ponto.tests.test_parcial_borda_v2_direcao ponto.tests.test_x1_folga_sem_adesao core.tests.test_selo_diagrama_do_codigo ponto.tests.test_abono_parcial_abate_a_ponta ponto.tests.test_abono_parcial_madrugada_com_abono_em_d ponto.tests.test_abono_parcial_madrugada_d1 ponto.tests.test_aus_celula_pelo_juiz ponto.tests.test_cobparc_marco_no_periodo ponto.tests.test_cobparc_v4_procedentes escala.tests.test_cobertura_parcial_periodo escala.tests.test_cobparc7_legacy_carrega_parcial core.tests.test_medida_turno_do_par ponto.tests.test_selo_chokepoint_escrita"
-```
-
-## 03/12 06:33 · sessao 53bd37641a81 · - · - · origem=Ronald (tmux)
-
-O teste da órfã está certo. A grade entrega a S das 23:45 na linha D e a E das 23:45:40 na linha D+1. O suplemento da volta 16 reintroduzia a E na linha D pelo pareador. A prova em memória reproduziu `dentro` na volta 16 e `fora` com o suplemento restrito às batidas a partir da meia-noite seguinte. Mutante proposto para o RED existente é retirar o filtro de meia-noite. `escala/utils.py:1177-1188`, `escala/utils.py:1270-1284`, `ponto/tests/test_parcial_borda_v2_direcao.py:215-267`, `docs/CORTES.md:648`.
-
-C2b conserva `ausencia` na projeção da folga, com cobertura parcial, veredito `concorde` e marcador de adesão. A precedência A2 e o teste em memória sustentam essa leitura. `ponto/precedencia.py:45-51`, `escala/utils.py:1291-1299`, `ponto/tests/test_e3_nb_impressao_memoria.py:372-384`.
-
-A catraca executou 35 testes em memória e o módulo de impressão executou 24. Suite Django e integração ORM [nao verificado]. `core/tests/test_medida_turno_do_par.py:28-79`, `ponto/tests/test_e3_nb_impressao_memoria.py:1-5`.
-
-_9771 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9773 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
