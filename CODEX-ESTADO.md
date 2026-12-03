@@ -1,7 +1,63 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 11:22** · publicado em **03/12/2026 11:24** (UTC-3)
+> Ultima resposta processada: **03/12/2026 11:30** · publicado em **03/12/2026 11:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 11:30 · sessao a312d402c22d · RESOLVER-PASSA-NA-FRENTE · construtor · origem=Code
+
+**RESUMO — 17/17 testes classe A verdes na cópia. A matriz do Resolver passou com 8/8 casos, incluindo o novo RED.** `app/core/tests/test_medida_turno_do_par.py:552`, `app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:419`, `app/core/tests/test_contract_esmeril.py:22`, `app/chamados/tests/test_e3_c8c_sem_banco.py:151`, `app/ponto/tests/test_os6_turno_aberto_saida.py:91`, `app/ponto/tests/test_resolver_passa_na_frente.py:368`
+
+A validação do Resolver e o recorte consultam `marcos_da_competencia()['trancada']` pela mesma porta, sob a trava do colaborador. As batidas reais e planejadas usam `_so_a_data`, a conversão civil do fechamento. O contador voltou a **81**. Atualizei a linha deslocada de `competencia_fechada` e publiquei os dois candidatos B2 medidos, o histórico do app e a data do relógio usada para gerar a célula. `app/ponto/services/veredito_celula.py:268`, `app/ponto/janelas.py:37`, `app/ponto/services/fechamento.py:1668`, `app/ponto/services/veredito_celula.py:371`, `app/core/tests/test_medida_turno_do_par.py:111`, `:292`, `:388`, `:467`
+
+| Teste | Classe | Sítio curado | rc | [nao verificado]
+|---|---|---|---:|
+| `test_quem_le_a_tranca_em_producao` | A | `app/ponto/janelas.py:37`, `app/ponto/services/veredito_celula.py:274` | 0 |
+| `test_ruff_zero` | A | `app/ponto/services/veredito_celula.py:220` | 0 |
+| `test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit` | A | `app/core/tests/test_medida_turno_do_par.py:292` | 0 |
+| `test_CATRACA_numeros_exatos_e_registro_no_mesmo_commit` | A | `app/ponto/services/veredito_celula.py:371` | 0 |
+| `test_MORDE_candidato_amplo_novo_e_publicado_sem_travar_a_catraca` | A | `app/ponto/services/veredito_celula.py:371` | 0 |
+| `test_MORDE_chamada_morta_no_juiz_exige_registro_da_composicao` | A | `app/ponto/services/veredito_celula.py:371` | 0 |
+| `test_MORDE_numero_curado_pede_registro_no_mesmo_commit` | A | `app/ponto/services/veredito_celula.py:371` | 0 |
+| `test_a_classificar_publicado_sem_entrar_como_criterio_amplo` | A | `app/core/tests/test_medida_turno_do_par.py:388`, `:467` | 0 |
+| `test_selo_turno_sem_derivacao_nova` | A | `app/ponto/services/veredito_celula.py:371` | 0 |
+| `test_RED_42148_saida_religa_no_corte_carimba_e_fecha_antes_da_baixa` | A | `app/ponto/tests/test_os6_turno_aberto_saida.py:463` | 0 |
+| `test_RED_e2_falha_de_c7_desfaz_carimbo_e_segunda_passada_fecha` | A | `app/ponto/tests/test_os6_turno_aberto_saida.py:463` | 0 |
+| `test_RED_e2_falha_de_carimbo_interrompe_as_etapas_que_dependem_dele` | A | `app/ponto/tests/test_os6_turno_aberto_saida.py:463` | 0 |
+| `test_RED_e2_falha_python_do_c6_impede_baixa_e_permite_repetir` | A | `app/ponto/tests/test_os6_turno_aberto_saida.py:463` | 0 |
+| `test_RED_e2_retem_setembro_entregue_e_processa_novembro` | A | `app/ponto/tests/test_os6_turno_aberto_saida.py:463` | 0 |
+| `test_RED_falha_da_fabrica_mantem_evento_pendente_e_preserva_carimbo_e_fecho` | A | `app/ponto/tests/test_os6_turno_aberto_saida.py:463` | 0 |
+| `test_RED_k6_falha_no_insert_da_retencao_de_setembro_impede_baixa` | A | `app/ponto/tests/test_os6_turno_aberto_saida.py:463` | 0 |
+| `test_RED_outbox_reserva_evento_posterior_ao_inicio_da_rodada` | A | `app/ponto/tests/test_os6_turno_aberto_saida.py:463` | 0 |
+
+**Comandos na cópia**
+
+- `PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v ponto.tests.test_resolver_passa_na_frente ponto.tests.test_os6_turno_aberto_saida` deu **rc 0**, 16 testes. `app/ponto/tests/test_resolver_passa_na_frente.py:114`, `app/ponto/tests/test_os6_turno_aberto_saida.py:90`
+- `PYTHONDONTWRITEBYTECODE=1 python3 -B -`, com `unittest.TextTestRunner` em memória, deu **rc 0** nos oito testes do O44, da catraca e do C8c selecionados na tabela. Usei o rito sem Django da catraca e carreguei a classe estrutural do O44 por AST. `app/core/tests/test_medida_turno_do_par.py:28`, `app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:331`, `app/chamados/tests/test_e3_c8c_sem_banco.py:151`
+- `RUFF_NO_CACHE=true ruff check . --output-format concise`, pelo `test_ruff_zero`, e `ruff check --config ruff.toml --no-cache` nos cinco arquivos tocados deram **rc 0**. Usei Ruff `0.17.4`, disponível em cache. A versão `0.16.4` fixada pela casa, a suíte inteira e a classe B estão **[nao verificado]** nesta volta. `app/core/tests/test_contract_esmeril.py:22`, `app/ruff.toml:1`, `app/requirements.txt:34`
+
+**RED e mutantes**
+
+- **Tranca.** Restaurei em memória a chamada direta a `competencia_trancada` em cada um dos dois sítios da c1, isoladamente. Cada mutante deu **rc 1** e o O44 nomeou o respectivo arquivo na asserção. `app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:433`
+- **Data civil.** O novo teste falhou com **rc 1** ao carregar em memória o serviço de `4b7fbba13`, pois as duas batidas planejadas deixaram de passar pela porta civil. O mutante que trocou `_so_a_data(b.timestamp)` por `timezone.localdate(b.timestamp)` nas duas coleções reproduziu o RED e fez o C8c cair com **82 > 81**, ambos com **rc 1**. `app/ponto/tests/test_resolver_passa_na_frente.py:394`, `app/ponto/services/veredito_celula.py:371`, `app/core/tests/test_medida_turno_do_par.py:517`
+- **Escrita após a meia-noite.** Substituir a guarda das batidas que alcançam outro dia por `if False:` deu **rc 1**. O novo teste recebeu `sucesso` onde exigia recusa. `app/ponto/services/veredito_celula.py:373`, `app/ponto/tests/test_resolver_passa_na_frente.py:390`
+- **B023.** Remover o argumento default `ato_motivo=ato_motivo` da lambda deu **rc 1**, com B023 na captura do motivo do laço. `app/ponto/services/veredito_celula.py:220`
+
+Certificação pelo Code e verificação pelo opus **[nao verificado]**.
+
+```text
+OBRA: RESOLVER-PASSA-NA-FRENTE
+
+Usa o recorte da competência para validar o Resolver sob a trava
+do colaborador e consome a data civil já apurada pelo fechamento.
+Vincula o motivo de cada iteração, atualiza o censo e completa o
+dublê da OS6.
+
+LEI-AKITA (origem=app/ponto/janelas.py:37 e app/ponto/services/fechamento.py:1703, testemunha=app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:419 e app/ponto/tests/test_resolver_passa_na_frente.py:368, RED=chamada direta e derivação civil reintroduzidas morrem, quem-mais-le=app/ponto/nucleo.py:46 e app/ponto/services/cartorio.py:2084 para o recorte e app/ponto/services/par_relampago_na_lista.py:106 para a data civil, juizes novos=0, padrao=Single Source of Truth)
+```
+
+## 03/12 11:30 · sessao 44ca43b18067 · INVENTARIO-PELA-REGRA · sonda · origem=Code
+
+A última linha da saída fornecida é `DETALHE CORTADO na sonda: 775 linhas por colab, impressas ate 200 KB`, fora do formato exigido `FIM S2=.. S3=.. S4=..`. Referência no arquivo original [nao verificado].
 
 ## 03/12 11:22 · sessao 8d9d2f5dea30 · INVENTARIO-PELA-REGRA · sonda · origem=Code
 
@@ -776,252 +832,4 @@ Ajustar os testes de S143, O168 e BUG 31 e alinhar o selo à árvore c5 [nao ver
 LEI-AKITA: origem=app/chamados/models.py (reconciliar, O168), testemunha=app/chamados/tests/test_fio_disputa_resolvido.py:118 e :133 + app/chamados/tests/test_laco_hx_x_bug31.py:133, RED=coordenadas antigas e mutantes botao/update deram rc=1; mutantes de comportamento [nao verificado], quem-mais-le=CSF (app/ponto/supra_juiz.py:578) e retratação (app/chamados/reconciliador.py:440 e :606), juizes novos=0, padrao=juiz unico
 ```
 
-## 03/12 10:44 · sessao 216c73f7026e · RAMO2-B-EM-TURNO-QUE-CRUZA · construtor · origem=Code
-
-**RESUMO — c3 com os 10 casos verdes no recorte local, `rc=0`. A c2z reproduziu os mesmos 10 vermelhos, `rc=1` (4 `FAIL`, 6 `ERROR`). Diff restrito aos dois testes.** [test_feriado_l097_c11.py:102](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/tests/test_feriado_l097_c11.py:102) · [test_ramo2b_motor_reds.py:120](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/tests/test_ramo2b_motor_reds.py:120) [nao verificado]
-
-| Item | Arquivo | Antes | Depois | Regra | rc |
-|---|---|---|---|---|---|
-| L-097, 6 casos | [test_feriado_l097_c11.py:102](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/tests/test_feriado_l097_c11.py:102) | `AttributeError` pela ausência do escritor no dublê | O dublê expõe a função estática real via AST. A nova asserção verifica a limpeza dos dois campos preenchidos. As asserções originais foram preservadas. | [L-097](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/docs/LEIS.md:115) · [motor, bloqueio](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/motor_calculo_v2.py:1682) · [motor, escritor](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/motor_calculo_v2.py:2000) | c2z `1`, c3 `0`, mutante `1` |
-| Dobra de feriado, 4 subcasos | [test_ramo2b_motor_reds.py:123](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/tests/test_ramo2b_motor_reds.py:123) | Esperava `(320, 240)` e falhava na HE100 de feriado | Dos 560 min trabalhados, 20 ficam na intra indenizada do 2º par. Como esse par é todo noturno, o abatimento sai do diurno do 1º. A HE100 e a HE100 de feriado ficam em `(320 − 20, 240) = (300, 240)`. | [L-110](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/docs/LEIS.md:136) · [FERIADO-C1-LEIS-2511](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/docs/PROMPTS.md:2956) · [CLT art. 71 § 4º e aplicação no motor](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/motor_calculo_v2.py:776) | c2z `1`, c3 `0`, mutante `1` |
-
-**Mutantes em memória**
-
-- Troquei o escritor do dublê por um `lambda` vazio. Os seis casos falharam na asserção de limpeza porque os dois campos conservaram os valores iniciais. [test_feriado_l097_c11.py:126](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/tests/test_feriado_l097_c11.py:126)
-- Passei zero como intervalo suprimido somente à função de dobra. Os quatro subcasos falharam na HE100 de feriado com `(320, 240)` em vez de `(300, 240)`. [motor_calculo_v2.py:2035](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/motor_calculo_v2.py:2035) · [test_ramo2b_motor_reds.py:100](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/tests/test_ramo2b_motor_reds.py:100)
-
-O recorte conjunto rodou 13 métodos com `unittest` e substitutos em memória para dependências ausentes do Django. O módulo L-097 também rodou diretamente com `unittest`, 9 métodos e `rc=0`. O recorte com Django completo e a certificação independente ficam [nao verificado]. [test_ramo2b_motor_reds.py:8](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/tests/test_ramo2b_motor_reds.py:8) · [test_feriado_l097_c11.py:101](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/ponto/tests/test_feriado_l097_c11.py:101) [nao verificado]
-
-Mensagem de commit proposta. [GLOSSARIO.md:12](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-084712/app/docs/GLOSSARIO.md:12) [nao verificado]
-
-```text
-OBRA: RAMO2-B-EM-TURNO-QUE-CRUZA
-
-Exercita o escritor da base da HE no bloqueio da L-097
-e corrige a expectativa da dobra de feriado pela regra escrita.
-
-LEI-AKITA (7 e 13, juizes novos=0, padrao=escritor unico)
-```
-
-## 03/12 10:39 · sessao 2e8e55d89e9f · INVENTARIO-PELA-REGRA · leitura · origem=Code
-
-RESUMO — A 8069 soma atraso e saída antecipada, a 0243 soma intervalo indenizado, a 0200 pode reunir três eventos de HE100 e a 8792 conta datas de faltas aprovadas. Os quatro sinais do DP seguem [nao verificado]. A sonda está abaixo, em texto, para respeitar a regra de só leitura. [app/folha/export.py:400–466,831–848; app/folha/export.py:215–220]
-
-| sinal | n casos | traço comum previsto pelo código | regra Hasner arquivo:linha | hipótese DP × nosso | o que falta medir |
-|---|---|---|---|---|---|
-| S1 · 8069 | 59 só Hasner, 0 só Domínio, 0,11–0,23 h [nao verificado] | Uma ou mais pontas de jornada com desconto. O crédito e o teto diário podem deixar um residual pequeno. | `atraso_diurno` soma `DiaPago.horas_atraso` e `DiaPago.horas_saida_antecipada` via mensal. `app/ponto/services/dia_pago.py:197–210,291–298`; `app/ponto/services/fechamento.py:1119–1123`; `app/folha/export.py:400–416,465–466`. | Diferença no marco, na tolerância, na cobertura parcial ou no tratamento de uma batida órfã [nao verificado]. | Quais pontas compõem cada total e quais batidas e marcos o DP usou [nao verificado]. |
-| S2 · 0243 | 64 só Hasner, maioria a 1,00 h [nao verificado] | Um turno acima de 6 h com mínimo de 60 min e pausa reconhecida zero pode gerar os 60 min inteiros. A soma de vários dias também pode chegar a 60 min. | `intrajornada_diurna` lê `horas_intra_indenizada`; soma `minutos_intrajornada_indenizada` dos períodos normais e de folgas trabalhadas. `app/ponto/motor_calculo_v2.py:363–370,2964–2984`; `app/ponto/services/dia_pago.py:209–210,238–240`; `app/ponto/services/fechamento.py:1125`; `app/folha/export.py:462`. | O DP pode ter tratado a pausa como pré-assinalada ou usado outro mapeamento da 243 [nao verificado]. | Um dia de 60 min ou vários dias, marcos de pausa, batidas reconhecidas e unidade no cadastro do DP [nao verificado]. |
-| S3 · 0200 | 13 só Domínio, 6 a 22,00 h [nao verificado] | Plantão 12×36 pode ficar em horas normais. Folga 12×36 com previsto zero pode ter o par bloqueado pela L-097. | Eventos `hora_extra_100_diurna`, `hora_extra_feriado_diurna` e `folga_trabalhada_diurna`, conforme o mapa. Campos do dia `horas_extras_100`, `horas_extras_100_feriado` e `horas_folga_trabalhada`. `app/ponto/services/dia_pago.py:206–208,249–282`; `app/ponto/services/fechamento.py:1073–1098`; `app/folha/export.py:437–460`; `app/ponto/motor_calculo_v2.py:1604–1654`. | 22,00 h é compatível com dois plantões de 11 h líquidas. Os dias 02 e 20 são uma hipótese para uma mesma fase [nao verificado]. | Datas e evento efetivamente pagos pelo DP, CCT aplicável, fase da escala, calendário do turno e decisão HE [nao verificado]. |
-| S4 · 8792 | 5 só Domínio, todos a 25 dias [nao verificado] | O TXT precisa de 25 ocorrências de datas cobertas por ausências aprovadas com efeito `desconta`, dentro do corte, e de um colaborador elegível para o mensal. | `falta_diurna` grava `len(datas)` no registro 10 e as datas nos registros 11. `DiaPago.horas_falta` tem somador próprio em horas. `app/folha/export.py:87–92,146–185,215–220,844–848`; `app/ponto/services/dia_pago.py:305–308`; `app/ponto/services/fechamento.py:1028–1030,1124`. | O DP pode ter usado outro conjunto de datas, classificado um afastamento de outro modo ou lançado pelo fluxo de rescisão [nao verificado]. | Datas que perfazem os 25 dias, status das ausências, vínculo, demissão e motivo gravado de exclusão do TXT [nao verificado]. |
-
-O catálogo efetivo é `RubricaDominio`, com configuração ativa da empresa acima da global. O teste de exportação documenta as quatro correspondências e um override da 243 para 270. O catálogo neutro admite 243 em **horas ou dias**. O TXT guarda o valor cru e a linha não carrega a unidade. O escritor da cópia entregue é `ExportacaoDominio.registrar`, chamado pela view depois de montar o TXT com os fechamentos lidos naquele ato. [app/folha/models.py:46–62,173–188,261–272; app/folha/export.py:34–45,241–252,1102–1109; app/folha/tests/test_sm1_monster_export.py:72–83; app/folha/views.py:215–220,270–276,303–308]
-
-### S1 · De onde saem os minutos
-
-- **Atraso** é a entrada real menos o marco de entrada. **Saída antecipada** é o marco de saída menos a saída real. A régua de pontualidade aceita a diferença inteira quando passa de **10 min por ponta**. Se as duas pontas indicam que o cadastro não descreve o turno, o juiz devolve zero. A constante de 20 min/dia está declarada, mas o ramo de desconto usa as comparações por ponta. [app/ponto/motor_calculo_v2.py:47–61,2170–2210]
-- **O par 5 min por marcação / 10 min por dia do art. 58 §1º não é aplicado à 8069.** Esses defaults existem na CCT, onde ambos estão declarados sem efeito no cálculo. O teto diário de 10 min tem uso no cálculo de HE. A tolerância de pontualidade entra **antes** da soma da 8069. Cobertura parcial, teto do previsto menos o realizado e crédito no próprio dia podem reduzir o que chega ao mensal. [app/core/models.py:59–62; app/core/regua_cct.py:72–79; app/ponto/motor_calculo_v2.py:1275–1336,2206–2210,3044–3048,3602–3608; app/ponto/services/fechamento.py:1119–1123]
-- **Espúria** não tem parcela de desconto própria. A ata registra horários de órfãs e o motor exclui batidas retratadas da apuração. Uma batida órfã pode ajudar a explicar o pareamento, mas os campos gravados da 8069 não atribuem a ela um número de minutos. [app/ponto/services/cartorio.py:749–766; app/ponto/turnos.py:2941–2967; app/ponto/motor_calculo_v2.py:3253–3283; app/folha/export.py:400–416]
-
-### S2 · Quatro caminhos a conferir
-
-- **Intervalo sem batida completa.** No 12×36, o motor recorta as pausas à janela efetiva. Para turno acima de 360 min, calcula `máximo(0, mínimo − pausa reconhecida)`. Até 10 min suprimidos são zerados. Mínimo de 60 e pausa reconhecida zero gravam 60 min. O mínimo vem do maior entre cadastro e piso do dia, com fallback à duração bruta quando falta previsto. O comercial também tem ramo de supressão. [app/ponto/motor_calculo_v2.py:69,2005–2031,2959–2984,3433–3452; app/escala/models.py:6–20]
-- **Pausa entre pares.** A pausa S→E precisa pertencer ao mesmo turno e atender ao piso de reconhecimento de 15 min. O 12×36 recebe as pausas reconhecidas pelo juiz. O cálculo explícito do vão entre períodos está no `MotorTurnoPartido`, inclusive o noturno. Um vão do mesmo turno sem pausa reconhecida pode deixar o gozo em zero nesse ramo. [app/ponto/turnos.py:495–555; app/ponto/motor_calculo_v2.py:716–748,3165–3205,3735–3762]
-- **Pré-assinalado.** O juiz informa o intervalo cadastrado quando faltam batidas da pausa fixa e também identifica pausa prevista por duração. O motor importa janelas com extremos reais reconhecidos. A diferença entre a política de pré-assinalação e o cálculo sem batida está registrada na L-031/L-032 e no backlog. [app/ponto/juiz_batida.py:294–339; app/ponto/motor_calculo_v2.py:716–748; app/docs/LEIS.md:79–80,194; app/docs/BACKLOG.md:2759]
-- **`intervalo_indenizavel` da escala.** O juiz devolve a flag de cadastro. O motor deixa a flag fora da apuração e usa os minutos suprimidos. A flag sozinha não explica uma linha de 1,00 h. [app/escala/models.py:103–110; app/ponto/juiz_batida.py:332–339; app/ponto/motor_calculo_v2.py:899–909,2966–2984]
-
-### S3 · Quando o feriado trabalhado deixa a 0200 sem valor
-
-- **Plantão previsto.** Para o Hasner, a regra padrão do ciclo 12×36 é pagar o feriado como hora normal. O excedente ordinário pode gerar HE100 na parcela que passa de 120 min. Com a régua CCT habilitada e `feriado_12x36_em_dobra` aplicável, um feriado reconhecido no início do turno pode gerar a dobra sobre o trabalhado, deduzido o intervalo suprimido. Um plantão que começou na véspera pertence à véspera. A política aplicável aos casos do DP segue [nao verificado]. [app/core/regua_cct.py:428–458,473–479; app/ponto/motor_calculo_v2.py:991–1028,1942–1963,2996–3056,3888–3889]
-- **Par/ímpar e célula sem indicação de feriado.** A célula gravada responde se é dia de trabalho. Sem célula, a fase vem da foto de folgas ou da âncora. Em alternância contínua, 02 e 20 ficam na mesma fase e 15 na oposta. O motor consulta o calendário carregado para o vínculo do dia. Os três feriados constam do catálogo nacional previsto pelo código. Uma ata sem rótulo de feriado, por si só, não mostra o que o motor recebeu. [app/escala/models.py:1080–1107,1290–1306,1354–1375; app/core/views_config.py:113–122; app/core/feriados.py:135–166; app/ponto/motor_calculo_v2.py:1050–1061]
-- **Folga, recusa e pendência.** Com janela vigente, previsto exatamente zero e sem autorização, a L-097 pode zerar o par e a HE. A exceção automática de folga-feriado exclui o 12×36. Com escala incerta, o par pode seguir como trabalhado simples. Uma folga certa pagável pode chegar à 0200 pelo evento de folga trabalhada. A recusa registra decisão e mantém o bloqueio dos minutos. Sem decisão, pendência acima do limite pode bloquear o TXT inteiro se a trava estiver ligada. O TXT ainda depende do evento mapeado e do valor emitível. [app/ponto/motor_calculo_v2.py:1553–1559,1575–1581,1604–1654; app/ponto/calculador/regras.py:313–321,370–376,426–448; app/folha/porta_export.py:205–242,695–706; app/folha/export.py:831–843,1138–1143]
-
-### S4 · O que pode reduzir ou retirar os 25 dias
-
-- O contador expande cada `Ausencia` aprovada com efeito `desconta`, recorta no período da empresa e concatena as datas. Registros sobrepostos podem repetir uma data. Com corte 21, a competência 11 cobre **21/10 a 20/11**. `DiaPago.furo_apurado` registra um dia previsto com par faltante. A 8792 usa a decisão de falta aprovada. [app/folha/export.py:87–92,146–185,215–220; app/ponto/turnos.py:2871–2887; app/ponto/janelas.py:10–21,36–57; app/ponto/models.py:356–374]
-- Afastamento INSS e suspensão têm efeito padrão `suprime`. Férias, atestado abonado e licenças têm efeito `abona`. Ausências pendentes ou rejeitadas ficam fora do contador. A porta de lançamento veta `falta` se o vínculo vigente responder que é dia sem jornada. O export lê as ausências aprovadas já gravadas. [app/ponto/catalogo/ausencias.py:87–104,267–281,331–333; app/folha/export.py:87–92,159–162; app/ponto/precedencia.py:501–543]
-- `situacao=afastado` por si só mantém a pessoa no universo do fechamento. `desligado` sem data de demissão ou com demissão anterior ao início fica fora desse universo. Demissão até o fim do corte vai para rescisão, inclusive quando o fechamento mensal existe. Código inválido ou ausente, férias com batida, cadastro zero com batida, espelho retido e rubrica sem homologação também podem retirar a pessoa do TXT. [app/ponto/services/fechamento.py:490–507; app/folha/export.py:54–60,974–1000,1077–1097]
-
-### Sonda
-
-**Caminho solicitado** `logs/INVENTARIO-PELA-REGRA/contraste1/sonda.py`. O arquivo não foi criado, e a sonda não foi executada. A sintaxe foi conferida em memória. Execução contra a base e identidade da árvore pelo hash informado seguem [nao verificado].
-
-Com a conexão PostgreSQL de leitura já configurada para o cliente, o comando a partir da raiz é o seguinte. A sonda usa o schema `juliani`, como a porta de leitura do repositório. [app/requirements.txt:21; bin/sonda_leitura.sh:235–241]
-
-```bash
-PYTHONPATH=app python3 -B logs/INVENTARIO-PELA-REGRA/contraste1/sonda.py /caminho/restrito/casos.txt
-```
-
-Para S1/S2, `sinais_por_valor_cru` marca candidatos no TXT vigente. A unidade exibida vem do **cadastro atual**. O vínculo entre a cópia do TXT e o ID usa internamente empresa e código Domínio do cadastro atual, com diagnóstico de ambiguidade. Alteração histórica desse código ou da rubrica exige conferência com o CSV. Para S3/S4, linha ausente fica `null`; a sonda também mostra o mensal, as células e a lavra do dia, com seus carimbos. [app/folha/export.py:241–252,685–699,831–848; app/folha/models.py:46–62,75–86; app/colaboradores/models.py:311–325; app/ponto/models.py:314–340,376–383,457–467]
-
-```python
-import json
-import re
-import sys
-from collections import Counter, defaultdict
-from datetime import date
-from pathlib import Path
-
-from psycopg import connect
-from psycopg.rows import dict_row
-
-from core.identifiers import formatar_cpf
-from folha.export import partes_da_linha
-from ponto.catalogo.ausencias import CATALOGO
-from ponto.janelas import periodo_apuracao
-
-ANO, MES = 2026, 11
-FERIADOS = tuple(date(ANO, MES, d) for d in (2, 15, 20))
-CODIGOS = ("8069", "0243", "0200", "8792")
-
-
-def ler_txt(conteudo):
-    valores, faltas = defaultdict(Counter), defaultdict(list)
-    dono_falta = None
-    for linha in conteudo.splitlines():
-        item = partes_da_linha(linha)
-        if item and item["reg"] == "11" and dono_falta is not None:
-            faltas[dono_falta].append(item["data"])
-            continue
-        dono_falta = None
-        if item and item["reg"] == "10" and item["competencia"] == "202611":
-            codigo, chave = item["rubrica"], item["matricula"]
-            valores[chave][codigo] += item["valor"]
-            if codigo == "8792":
-                dono_falta = chave
-    return valores, faltas
-
-
-def identificar(db, caminho):
-    ids, avisos = set(), Counter()
-    for linha in caminho.read_text(encoding="utf-8-sig").splitlines():
-        caso = linha.strip()
-        if not caso:
-            continue
-        if re.fullmatch(r"[0-9.\s-]+", caso):
-            cpf = re.sub(r"[^0-9]", "", caso)
-            if len(cpf) != 11:
-                avisos["entrada_invalida"] += 1
-                continue
-            achados = db.execute(
-                "SELECT id FROM colaboradores_colaborador WHERE cpf IN (%s,%s)",
-                (cpf, formatar_cpf(cpf)),
-            ).fetchall()
-        else:
-            achados = db.execute(
-                "SELECT id FROM colaboradores_colaborador WHERE lower(nome)=lower(%s)",
-                (caso,),
-            ).fetchall()
-        if len(achados) == 1:
-            ids.add(achados[0]["id"])
-        else:
-            avisos["sem_match" if not achados else "match_ambiguo"] += 1
-    return ids, avisos
-
-
-def dias_gravados(db, colab_id, datas, listar_dias_pagos):
-    return db.execute("""
-        WITH pago AS (
-            SELECT data, lavrado_em, versao_motor, furo_apurado, minutos_previstos,
-                   minutos_realizados, horas_trabalhadas, horas_extras_100,
-                   horas_extras_100_feriado, horas_folga_trabalhada,
-                   horas_atraso * 60 AS atraso_min, horas_saida_antecipada * 60 AS antecipada_min,
-                   horas_intra_indenizada * 60 AS intra_indenizada_min, horas_falta * 60 AS falta_min,
-                   detalhe->'credito_parcial_min' AS credito_parcial_min
-            FROM ponto_diapago
-            WHERE colaborador_id=%s AND ano=%s AND mes=%s AND tipo='dia' AND versao='motor'
-        ), datas AS (
-            SELECT unnest(%s::date[]) AS data UNION SELECT data FROM pago WHERE %s
-        )
-        SELECT datas.data, c.id IS NOT NULL AS tem_celula, c.trabalha, c.julgada_em, c.veredito,
-               c.ata->'tipo_dia' AS tipo_dia, c.ata->'orfas' AS orfas,
-               c.ata->'lampadas' AS lampadas, c.ata->'minutos_previstos' AS previsto_ata_min,
-               c.ata->'minutos_realizados' AS realizado_ata_min,
-               c.dna->'tipo_ciclo' AS ciclo, c.dna->'tipo_escala_id' AS tipo_escala_id,
-               c.dna->'vinculo_id' AS vinculo_id, c.dna->'marcos' AS marcos,
-               c.dna->'intervalo_livre' AS intervalo_livre, c.ausencia_id,
-               p.lavrado_em, p.versao_motor, p.furo_apurado, p.minutos_previstos,
-               p.minutos_realizados, p.horas_trabalhadas, p.horas_extras_100,
-               p.horas_extras_100_feriado, p.horas_folga_trabalhada,
-               p.atraso_min, p.antecipada_min, p.intra_indenizada_min, p.falta_min,
-               p.credito_parcial_min, NULL AS espuria_min
-        FROM datas LEFT JOIN pago p USING (data)
-        LEFT JOIN escala_celuladia c ON c.colaborador_id=%s AND c.data=datas.data
-        ORDER BY datas.data
-    """, (colab_id, ANO, MES, datas, listar_dias_pagos, colab_id)).fetchall()
-
-
-def contexto(db, colab_id, emp, ini, fim):
-    vinculos = db.execute("""
-        SELECT v.id AS vinculo_id, v.data_inicio, v.data_fim, v.ativa,
-               v.data_ancora_colaborador, v.trabalha_em_feriado,
-               e.id AS tipo_escala_id, e.tipo_ciclo, e.tipo_base, e.intervalo_modo,
-               e.intervalo_duracao_min, e.intervalo_indenizavel
-        FROM escala_escalacolaborador v JOIN escala_tipoescala e ON e.id=v.tipo_escala_id
-        WHERE v.colaborador_id=%s AND v.data_inicio<=%s AND (v.data_fim IS NULL OR v.data_fim>=%s)
-        ORDER BY v.data_inicio, v.id
-    """, (colab_id, max(fim, FERIADOS[-1]), min(ini, FERIADOS[0]))).fetchall()
-    ausencias = db.execute("""
-        SELECT tipo, status, data, data_fim, minutos, hora_ini, hora_fim
-        FROM ponto_ausencia WHERE colaborador_id=%s AND data<=%s
-          AND (data_fim>=%s OR data_fim IS NULL) ORDER BY data,id
-    """, (colab_id, fim, ini)).fetchall()
-    catalogo = db.execute("SELECT codigo, efeito, fim FROM ponto_tipoausencia WHERE ativo").fetchall()
-    efeitos = ({t["codigo"]: (t["efeito"], t["fim"]) for t in catalogo}
-               or {k: (v[0], v[5]) for k, v in CATALOGO.items()})
-    for a in ausencias:
-        a["efeito_atual"], a["fim_tipo_atual"] = efeitos.get(a["tipo"], (None, None))
-    ausencias = [a for a in ausencias if a["data_fim"] or a["data"] >= ini
-                 or a["fim_tipo_atual"] == "indeterminado"]
-    afastamentos = db.execute("""
-        SELECT motivo,data_inicio,data_retorno_real FROM ferias_afastamento
-        WHERE colaborador_id=%s AND data_inicio<=%s
-          AND (data_retorno_real IS NULL OR data_retorno_real>=%s) ORDER BY data_inicio,id
-    """, (colab_id, fim, ini)).fetchall()
-    decisoes = db.execute("""
-        SELECT data,estado,origem,minutos_na_decisao,revogada_em FROM ponto_decisaohe
-        WHERE colaborador_id=%s AND data=ANY(%s::date[]) ORDER BY data
-    """, (colab_id, list(FERIADOS))).fetchall()
-    snapshot = db.execute("""
-        SELECT calculado_em, d->>'data' AS data, d->>'estado' AS estado, d->'minutos' AS minutos
-        FROM inteligencia_metricasnapshot s
-        CROSS JOIN LATERAL jsonb_array_elements(s.detalhe->'colabs') AS c
-        CROSS JOIN LATERAL jsonb_array_elements(c->'dias') AS d
-        WHERE chave='he_pendente' AND escopo='empresa' AND escopo_id=%s
-          AND data_ini=%s AND data_ref=%s AND c->'colab'=to_jsonb(%s::bigint)
-          AND d->>'data'=ANY(%s::text[]) ORDER BY d->>'data'
-    """, (emp, ini, fim, colab_id, [str(d) for d in FERIADOS])).fetchall()
-    retrato = db.execute("""
-        SELECT lavrado_em, r->>'status' AS status, r->>'motivo' AS motivo
-        FROM folha_retratofolha f CROSS JOIN LATERAL jsonb_array_elements(f.linhas) AS r
-        WHERE empresa_id=%s AND ano=%s AND mes=%s AND r->'colab'=to_jsonb(%s::bigint)
-    """, (emp, ANO, MES, colab_id)).fetchone()
-    return {"vinculos": vinculos, "ausencias": ausencias, "afastamentos": afastamentos,
-            "decisoes_he": decisoes, "retrato_he": snapshot, "retrato_folha": retrato}
-
-
-def main(db, caminho):
-    casos, avisos = identificar(db, caminho)
-    colabs = db.execute("""
-        SELECT c.id, c.empresa_id, c.codigo_dominio, c.situacao, c.data_admissao,
-               c.data_demissao, e.dia_inicio_competencia, e.janela_he_ativa,
-               e.janela_he_desde, e.limite_decisao_he_min, e.he_pendente_trava_export
-        FROM colaboradores_colaborador c JOIN colaboradores_empresa e ON e.id=c.empresa_id
-        ORDER BY c.id
-    """).fetchall()
-    chaves = {}
-    for c in colabs:
-        codigo = c.pop("codigo_dominio").strip()
-        if re.fullmatch(r"[0-9]{1,10}", codigo):
-            chaves[c["id"]] = (c["empresa_id"], codigo.zfill(10))
-    freq = Counter(chaves.values())
-    exportes = {}
-    for x in db.execute("""
-        SELECT DISTINCT ON (empresa_id) id,empresa_id,gerado_em,invalidada_em,conteudo
-        FROM folha_exportacaodominio WHERE ano=%s AND mes=%s
-        ORDER BY empresa_id,gerado_em DESC,id DESC
-    """, (ANO, MES)):
-        conteudo = x.pop("cont
-
-[truncado em 20000 de 24162 caracteres]
-
-_9884 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9886 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
