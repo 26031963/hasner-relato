@@ -1,3 +1,5 @@
+ESPERANDO: codex construtor CRON-NAO-CABE-SOMBRA-87-MIN c1 | pid=1787008 | arquivo=logs/CRON-NAO-CABE-SOMBRA-87-MIN/c1/r.rc
+
 ESPERANDO: inteira6 INVENTARIO-PELA-REGRA (48e42ef7a) e em seguida inteira1 RAIOX-DIAS-DERIVA (21ee1e0c9), lancador unico | pid=1708816
 
 PAREI: RAMO2-HERANCA-VAO | espera sombra (cron refazer+bloco 04:11; script da sonda por rubrica em voo, logs/RAMO2-HERANCA-VAO/sonda14) para a sonda pareada dos 13 IDs da comp11 e amostra dos 353 da comp12 (opus REPROVADO 03:18, LEI-AKITA 9 + L-099)
@@ -11382,6 +11384,10 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**03/12 04:27:21 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:3861976548 (53 car., na trilha privada)
+
+**03/12 04:25:56 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0d58cad1e3 (127 car., na trilha privada)
+
 **03/12 04:07:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:07f5ee1153 (130 car., na trilha privada)
 
 **03/12 03:54:35 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4814ec5a90 (203 car., na trilha privada)
@@ -17840,3 +17846,8 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 04:21 colhido INVENTARIO-PELA-REGRA inteira7/r.rc (04:19 mtime) -- rc 2: suite.sh recusou o motivo (aceita so 'pre-opus <OBRA>' literal); relancada como inteira8 (job 1203042045_4c0cc32a, sha 4c0cc32a0)
 - 04:21 colhido RAIOX-DIAS-DERIVA inteira1/r.rc (04:19 mtime) -- rc 1: 18651 testes, 1 failure: catraca CLASSIFICAR de core/tests/test_medida_turno_do_par.py:573 (publicacao mudou com o c1); DESPACHO RAIOX-DIAS-DERIVA: c2 -> Codex construtor (logs/RAIOX-DIAS-DERIVA/C2: explicar cada entrada pelo c1 e registrar, ou PARAR); app/r.md orfao da wt movido para C2/wt_app_r.md.orfao
 - 04:22 colhido RAMO2-HERANCA-VAO sonda14/r.rc (04:19 mtime) -- rc 0: scripts diff_ramo2_rubrica.py (logs/sombra/, 196 l, erro por colab contado) e compara_rubrica.py extraidos e compilados; DESPACHO RAMO2-HERANCA-VAO: rubrica15 -> sombra (main + obra 44d25af20, trava 7200 s; a sombra esta no bloco da manha), compara ao fim
+- 04:25 DESPACHO E4C-F5-82-FALTA: rebase c13 (c12 1378ed9a5 sobre main dc4b9867d, 8 conflitos com a OS6) -> Codex construtor, wt-codex-e4c-f5-82-falta-042408, logs/E4C-F5-82-FALTA/c13
+- 04:26 colhido CRON-NAO-CABE-SOMBRA-87-MIN dossie1/r.rc (04:23) -- RESUMO: recomenda (c)(1) custo na origem + medicao recuperavel; medidor barra antes de gravar (CronNaoCabe no import); prazo marca_cron15 04/12
+- 04:26 colhido RAIOX-DIAS-DERIVA C2/r.rc (04:23) -- RESUMO: c2 registrou retidos_pdf em B2_menos_B1; proximo inteira2 + RED-CERTO + opus
+- 04:27 DESPACHO CRON-NAO-CABE-SOMBRA-87-MIN: c1 cura do medidor (amostra valida no horario instalado grava mesmo com JSON anterior acima do teto; RED 1-2 do dossie1) -> Codex construtor (wt-codex-cron-nao-cabe-042647, logs/CRON-NAO-CABE-SOMBRA-87-MIN/c1) | parte em app/config/crons.py, se houver -> opus | corte (c)(1) N1/lavrar_he ja entregues; continuacao 139 s/dia segue na fila
+- 04:29 superado CRON-NAO-CABE-SOMBRA-87-MIN c1/r.rc (04:27) -- rc 2 PRE_CHECK censo sem brief; brief c1/brief_c1.md herdado do dossie1 sec.2-3, `disjuntor.py --censo` rc 0; c1 relancado
