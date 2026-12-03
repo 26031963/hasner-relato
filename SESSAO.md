@@ -6,10 +6,14 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 02/12/2026 23:23:23.** Transcript: `fbdb4dde-e508-4a19-b093-063dc13fb324.jsonl` (6.4 MB). Acoes na janela: **243**.
+**Medido em 02/12/2026 23:31:41.** Transcript: `fbdb4dde-e508-4a19-b093-063dc13fb324.jsonl` (6.5 MB). Acoes na janela: **247**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 23:31:20 | Bash | Espera unica pelo proximo rc | `cd /home/ronald/saas-hasner; M=$(mktemp); timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; date +%H:%M; wc -l < logs/sombra/resultado.tsv` |
+| 23:31:17 | Bash | Colher espera | `cd /home/ronald/saas-hasner; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/fbdb4dde-e508-4a19-b093-063dc13fb324/tasks/b96y5uilq.output; tail -2 logs/sombra/resultado.tsv \| cut -c1-90; tail -1 logs/sombra/cmd/0636_lavrar_he_pendente.log \| cut -c1-150` |
+| 23:26:14 | Bash | Espera unica pelo proximo rc | `cd /home/ronald/saas-hasner; M=$(mktemp); timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; date +%H:%M; wc -l < logs/sombra/resultado.tsv` |
+| 23:26:11 | Bash | Colher espera | `cd /home/ronald/saas-hasner; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/fbdb4dde-e508-4a19-b093-063dc13fb324/tasks/bgvj2uvqh.output; tail -1 logs/sombra/resultado.tsv \| cut -c1-90; tail -2 logs/sombra/cmd/0636_lavrar_he_pendente.log \| cut -c1-200` |
 | 23:21:08 | Bash | Espera unica pelo proximo rc | `cd /home/ronald/saas-hasner; M=$(mktemp); timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null; date +%H:%M; wc -l < logs/sombra/resultado.tsv` |
 | 23:21:03 | Bash | Ler log do lavrar_he_pendente | `cd /home/ronald/saas-hasner; cat logs/sombra/cmd/0636_lavrar_he_pendente.log; grep -h 'lavrar_he_pendente' logs/sombra/*.tsv 2>/dev/null \| head -3` |
 | 23:20:58 | Bash | Ver comando parado do ensaio | `cd /home/ronald/saas-hasner; tail -2 logs/sombra/resultado.tsv \| cut -c1-100; sed -n 25p logs/sombra/bloco.txt; ls -lt --time-style=+%H:%M:%S logs/sombra/cmd \| head -3; docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}' \| grep -v -E '^saas_(core\|ui\|db) ' \| head` |
