@@ -1,7 +1,286 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 19:15** · publicado em **03/12/2026 19:16** (UTC-3)
+> Ultima resposta processada: **03/12/2026 19:26** · publicado em **03/12/2026 19:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 19:26 · sessao eeafc2134b65 · RAZAO-DA-SOBRA · leitura · origem=Code
+
+| Teste | Classe | Causa | [nao verificado]
+|---|---|---|
+| `test_CMP_02_feriado_municipal_trabalhado_sem_compensacao` | OBRA | O novo acumulador soma um `Counter` ao `0` fornecido por `defaultdict(int)`, causando `TypeError`. [app/folha/tests/_celulas.py:26](/home/ronald/wt-codex-razao-da-sobra-181451/app/folha/tests/_celulas.py:26), [app/ponto/services/cartorio.py:1164](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:1164) |
+| `test_ESC_13_comercial_trabalhado_em_feriado_dispensado` | OBRA | O fechamento do feriado chega à nova soma de `int` com `Counter`. [app/ponto/tests/test_inventario_escala.py:470](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_inventario_escala.py:470), [app/ponto/services/cartorio.py:1164](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:1164) |
+| `test_FOL_03_dsr_trabalhado_em_rubrica_propria` | OBRA | O fechamento do DSR chega à nova soma de `int` com `Counter`. [app/folha/tests/test_inventario_folha.py:172](/home/ronald/wt-codex-razao-da-sobra-181451/app/folha/tests/test_inventario_folha.py:172), [app/ponto/services/cartorio.py:1164](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:1164) |
+| `test_FOL_04_feriado_trabalhado_em_rubrica_propria` | OBRA | O fechamento do feriado chega à nova soma de `int` com `Counter`. [app/folha/tests/test_inventario_folha.py:188](/home/ronald/wt-codex-razao-da-sobra-181451/app/folha/tests/test_inventario_folha.py:188), [app/ponto/services/cartorio.py:1164](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:1164) |
+| `test_FOL_10_partes_do_trabalhado_e_desconto` | OBRA | A preparação das rubricas chega à nova soma de `int` com `Counter`. [app/folha/tests/test_inventario_folha.py:284](/home/ronald/wt-codex-razao-da-sobra-181451/app/folha/tests/test_inventario_folha.py:284), [app/ponto/services/cartorio.py:1164](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:1164) |
+| `test_FOL_11_quatro_dias_de_borda_do_corte` | OBRA | O fechamento dos dias de borda chega à nova soma de `int` com `Counter`. [app/folha/tests/test_inventario_folha.py:307](/home/ronald/wt-codex-razao-da-sobra-181451/app/folha/tests/test_inventario_folha.py:307), [app/ponto/services/cartorio.py:1164](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:1164) |
+| `test_RED_42148_saida_religa_no_corte_carimba_e_fecha_antes_da_baixa` | OBRA | A fixture extrai `contadores()` sem o import de `Counter`. O receiver engole o `NameError` e a checagem do contador falha. [app/ponto/tests/test_os6_turno_aberto_saida.py:280](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:280), [app/ponto/services/cartorio.py:2079](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:2079), [app/ponto/signals.py:88](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/signals.py:88), [app/ponto/tests/test_os6_turno_aberto_saida.py:611](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:611) |
+| `test_RED_e2_falha_de_c7_desfaz_carimbo_e_segunda_passada_fecha` | OBRA | O `Counter` ausente na fixture aborta o julgamento. Sem célula absolvente, o lote retorna antes de chegar ao C7 injetado. [app/ponto/tests/test_os6_turno_aberto_saida.py:280](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:280), [app/ponto/services/cartorio.py:2079](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:2079), [app/chamados/reconciliador.py:678](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/reconciliador.py:678), [app/ponto/tests/test_os6_turno_aberto_saida.py:575](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:575) |
+| `test_RED_e2_falha_de_carimbo_interrompe_as_etapas_que_dependem_dele` | OBRA | O `Counter` ausente na fixture aborta o julgamento. Sem célula absolvente, o lote retorna antes do carimbo injetado. [app/ponto/tests/test_os6_turno_aberto_saida.py:280](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:280), [app/ponto/services/cartorio.py:2079](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:2079), [app/chamados/reconciliador.py:678](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/reconciliador.py:678), [app/ponto/tests/test_os6_turno_aberto_saida.py:575](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:575) |
+| `test_RED_e2_falha_python_do_c6_impede_baixa_e_permite_repetir` | OBRA | O `Counter` ausente na fixture impede a nova ata. Sem o marco aceso, a pergunta fica sem vínculo e o C6 injetado exige esse vínculo para falhar. [app/ponto/tests/test_os6_turno_aberto_saida.py:280](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:280), [app/ponto/services/cartorio.py:2079](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:2079), [app/chamados/rejuncao.py:146](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/rejuncao.py:146), [app/ponto/tests/test_os6_turno_aberto_saida.py:549](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:549) |
+| `test_RED_e2_retem_setembro_entregue_e_processa_novembro` | OBRA | O `Counter` ausente na fixture aborta o julgamento. Setembro copia a célula ainda em `furo`, que o seletor exclui. [app/ponto/tests/test_os6_turno_aberto_saida.py:280](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:280), [app/ponto/services/cartorio.py:2079](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:2079), [app/ponto/tests/test_os6_turno_aberto_saida.py:524](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:524), [app/chamados/reconciliador.py:767](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/reconciliador.py:767) |
+| `test_RED_falha_da_fabrica_mantem_evento_pendente_e_preserva_carimbo_e_fecho` | OBRA | O `Counter` ausente na fixture impede o julgamento que habilitaria o carimbo. A fábrica falha como previsto e encontra `materializada_em=None`. [app/ponto/tests/test_os6_turno_aberto_saida.py:280](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:280), [app/ponto/services/cartorio.py:2079](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:2079), [app/chamados/reconciliador.py:678](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/reconciliador.py:678), [app/ponto/tests/test_os6_turno_aberto_saida.py:563](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:563) |
+| `test_RED_k6_falha_no_insert_da_retencao_de_setembro_impede_baixa` | OBRA | O `Counter` ausente na fixture deixa a célula copiada em `furo`. O seletor exclui setembro e a asserção falha antes do INSERT K6. [app/ponto/tests/test_os6_turno_aberto_saida.py:280](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:280), [app/ponto/services/cartorio.py:2079](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:2079), [app/chamados/reconciliador.py:767](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/reconciliador.py:767), [app/ponto/tests/test_os6_turno_aberto_saida.py:534](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:534) |
+| `test_RED_outbox_reserva_evento_posterior_ao_inicio_da_rodada` | OBRA | O receiver engole o `NameError` do `Counter` ausente na fixture. A falha aparece na checagem final de `engolidos()`. [app/ponto/tests/test_os6_turno_aberto_saida.py:280](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:280), [app/ponto/services/cartorio.py:2079](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/cartorio.py:2079), [app/ponto/signals.py:88](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/signals.py:88), [app/ponto/tests/test_os6_turno_aberto_saida.py:611](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_os6_turno_aberto_saida.py:611) |
+| `test_salvar_atestado_como_falta_atualiza_efeito_chips_e_painel` | AMBIENTE | O DevTools do Chromium devolveu `Invalid InterceptionId.` enquanto a sonda aguardava o GET após o clique. [app/core/tests/smoke_feriado_chromium.js:51](/home/ronald/wt-codex-razao-da-sobra-181451/app/core/tests/smoke_feriado_chromium.js:51), [app/core/tests/test_smoke_clique_ausencia_efeito.py:168](/home/ronald/wt-codex-razao-da-sobra-181451/app/core/tests/test_smoke_clique_ausencia_efeito.py:168) |
+
+TRIAGEM: obra=14 ambiente=1 pre=0
+
+## 03/12 19:25 · sessao c55e69ab72de · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
+
+=== SONDA.PY ===
+```python
+# Use a arvore da obra a558b4740. A copia c9599e293 ainda le pelo saldo
+# (app/ponto/services/dia_pago.py:430 da copia c9599e293).
+# SONDA_ARVORE=~/wt-codex-abono-pouso-144436/app bin/sonda_leitura.sh --sombra sonda.py
+# O lancador seleciona a arvore e o schema em bin/sonda_leitura.sh:232 e :239.
+# O lancador provisiona a role e escreve a trilha em bin/sonda_leitura.sh:126,
+# :140 e :248. A execucao com dados da sombra esta [nao verificado].
+
+import datetime
+import json
+import sys
+from contextlib import ExitStack
+from types import SimpleNamespace
+
+from django.db import connection
+from django.db.models import Q
+from django.utils import timezone
+
+from colaboradores.models import Colaborador
+from escala.models import CelulaDia
+from escala.utils import _marcar_ausencias, montar_grade_prevista_periodo_por_turno
+from ponto.models import Ausencia, TipoAusencia
+from ponto.turnos import (
+    _dia_das_batidas_puro, _q_cobertura, batidas_apuraveis, limites_da_parcial_no_dia,
+)
+
+
+# r_dia_c13.md, tabela de 28 dias (comparacao.txt:2 a :45 no anexo).
+# O sufixo NN de colNN e usado como PK conforme o enunciado.
+DIAS = (
+    (42, "2026-10-01"), (42, "2026-10-09"),
+    (258, "2026-10-05"), (258, "2026-10-16"),
+    (259, "2026-09-30"), (274, "2026-10-04"), (885, "2026-09-28"),
+    (204, "2026-11-11"), (222, "2026-10-28"),
+    (258, "2026-10-23"), (258, "2026-10-26"), (258, "2026-10-30"),
+    (258, "2026-11-06"), (258, "2026-11-09"),
+    (288, "2026-10-30"), (298, "2026-10-31"), (307, "2026-11-06"),
+    (622, "2026-11-11"), (622, "2026-11-19"),
+    (827, "2026-10-27"), (885, "2026-10-27"), (991, "2026-11-17"),
+    (294, "2026-11-21"), (306, "2026-11-24"), (306, "2026-11-26"),
+    (354, "2026-12-01"), (371, "2026-11-27"), (504, "2026-12-01"),
+)
+UM_DIA = datetime.timedelta(days=1)
+
+
+def meia_noite(dia):
+    return timezone.make_aware(datetime.datetime.combine(dia, datetime.time.min))
+
+
+def local(instante):
+    return timezone.localtime(instante).isoformat() if instante is not None else None
+
+
+def compacto(valor):
+    return json.dumps(valor, separators=(",", ":"), default=str)
+
+
+def periodo(a):
+    limites = limites_da_parcial_no_dia(SimpleNamespace(**a))
+    fim = a["data_fim"]
+    if limites is not None:
+        fim_das_horas = a["data"] + UM_DIA * (limites[1] // 1440)
+        fim = max(fim, fim_das_horas) if fim is not None else fim_das_horas
+    elif fim is None and a["tipo"] not in Ausencia.TIPOS_EM_ABERTO:
+        fim = a["data"]
+    return {
+        "data_inicio": a["data"], "hora_inicio": a["hora_ini"],
+        "data_fim": fim, "hora_fim": a["hora_fim"], "data_fim_cadastro": a["data_fim"],
+    }
+
+
+def grade_do_dia(colab, dia, batidas, agora):
+    dados = {}
+
+    def inspecionar(frame, evento, retorno):
+        if evento != "return" or retorno is None:
+            return
+        if frame.f_code is _marcar_ausencias.__code__:
+            # Origem civil das parciais atribuidas a jornada
+            # (app/escala/utils.py:1238 e app/ponto/services/credito_parcial.py:90).
+            origens = frame.f_locals["parciais_com_ponta"].get(dia, ())
+            dados["origens"] = [ausencia.pk for ausencia, _ in origens]
+        elif frame.f_code is montar_grade_prevista_periodo_por_turno.__code__:
+            valores = frame.f_locals
+            dados["previstos"] = valores["_trechos_previstos"].get(dia, ())
+            dados["turnos"] = valores["_turnos_juiz"]
+            # A ultima iteracao e D (app/escala/utils.py:2122).
+            # A grade chama _minutos_da_ponta_cobertos (app/ponto/motor_calculo_v2.py:453)
+            # e guarda a soma antes do teto (app/escala/utils.py:2155).
+            if valores["_dk"] == dia and valores["bordas_realizadas"] is not None:
+                dados["coberto"] = valores["coberto"]
+
+    # Janela do cartorio para uma celula, D..D+1 (app/ponto/services/cartorio.py:1208).
+    with ExitStack() as pilha:
+        pilha.callback(sys.setprofile, sys.getprofile())
+        sys.setprofile(inspecionar)
+        grade = montar_grade_prevista_periodo_por_turno(
+            colab, batidas, dias=2, ref=dia + UM_DIA, agora=agora,
+        )
+    # O cartorio indexa a mesma grade por ref - i (app/ponto/services/cartorio.py:1213).
+    dados["dia"] = grade["dias"][1]
+    return dados
+
+
+def sondar(cid, dia, agora):
+    prefixo = f"colab={cid} data={dia}"
+
+    def falta(motivo):
+        return f"FALTA {prefixo} motivo={motivo}"
+
+    colab = next(iter(Colaborador.objects.filter(pk=cid)), None)
+    if colab is None:
+        return falta("colaborador_ausente")
+    celula = next(iter(CelulaDia.objects.filter(colaborador_id=cid, data=dia).values(
+        "pk", "trabalha", "dna", "ata", "julgada_em",
+    )), None)
+    if celula is None:
+        return falta("celula_ausente")
+
+    # Campo lavrado em app/ponto/services/cartorio.py:784, transportado em
+    # app/escala/services/leitor_celula.py:439 e lido em app/ponto/services/dia_pago.py:431.
+    ata = celula["ata"] or {}
+    ata_min = ata.get("minutos_abonados")
+    marcos = CelulaDia.marcos_presentes((celula["dna"] or {}).get("marcos"))
+
+    # Recorte da lavra unitaria (app/ponto/services/cartorio.py:1192 e :1207).
+    batidas = [
+        SimpleNamespace(**b)
+        for b in batidas_apuraveis(colab, meia_noite(dia - UM_DIA))
+        .filter(timestamp__lt=meia_noite(dia + 3 * UM_DIA))
+        .values("pk", "timestamp", "tipo", "is_intervalo")
+    ]
+    vivo = grade_do_dia(colab, dia, batidas, agora)
+    ata_id = ata.get("ausencia_id")
+    ids = set(vivo["origens"])
+    ids.update(pk for pk in (ata_id, vivo["dia"].get("ausencia_id")) if pk is not None)
+    ausencias = list(Ausencia.objects.filter(colaborador_id=cid).filter(
+        _q_cobertura(dia, dia) | Q(pk__in=ids),
+    ).values("pk", "tipo", "status", "data", "data_fim", "hora_ini", "hora_fim",
+             "minutos", "aprovado_por_id", "aprovada_em"))
+    tipos = {t["codigo"]: t for t in TipoAusencia.objects.filter(
+        codigo__in={a["tipo"] for a in ausencias},
+    ).values("codigo", "efeito", "ativo")}
+
+    motivos = []
+    if not ata:
+        motivos.append("ata_ausente")
+    elif not ata.get("cobertura_parcial"):
+        motivos.append("ata_sem_cobertura_parcial")
+    elif ata_min is None:
+        motivos.append("ata_sem_minutos_explicitos")
+    if not {"hi", "hf"}.issubset(chave for _, chave, _ in marcos):
+        motivos.append("marcos_de_borda_ausentes")
+    if not vivo["previstos"]:
+        motivos.append("trechos_previstos_ausentes")
+    if not ausencias:
+        motivos.append("ausencia_ausente")
+    if ids - {a["pk"] for a in ausencias}:
+        motivos.append("ausencia_referenciada_ausente")
+    if any(a["tipo"] not in tipos for a in ausencias):
+        motivos.append("tipo_ausente_no_cadastro")
+    if any(a["status"] == "aprovada" and (
+        a["aprovado_por_id"] is None or a["aprovada_em"] is None
+    ) for a in ausencias):
+        motivos.append("trilha_de_aprovacao_incompleta")
+    if "coberto" not in vivo:
+        motivos.append("grade_sem_calculo_de_pontas")
+    if motivos:
+        return falta(",".join(motivos))
+
+    registros = [{
+        "modelo": Ausencia._meta.label,
+        "id": a["pk"], "tipo": a["tipo"], "efeito": tipos[a["tipo"]]["efeito"],
+        "tipo_ativo": tipos[a["tipo"]]["ativo"],
+        "status": a["status"], "aprovado_por_id": a["aprovado_por_id"],
+        "aprovada_em": local(a["aprovada_em"]), "periodo": periodo(a),
+        "minutos_declarados": a["minutos"],
+    } for a in sorted(ausencias, key=lambda a: (a["data"], a["pk"]))]
+    ausencia = {
+        "registros": registros,
+        "parciais_na_jornada_ids": vivo["origens"],
+        "ata": {"celula_id": celula["pk"], "julgada_em": local(celula["julgada_em"]),
+                "ausencia_id": ata_id, "tipo_dia": ata.get("tipo_dia"),
+                "cobertura_parcial": ata["cobertura_parcial"],
+                "periodo_parcial": ata.get("periodo_parcial")},
+        "abono_grade_min": vivo["dia"].get("minutos_abonados"),
+    }
+    previsto = {
+        "trabalha": celula["trabalha"], "marcos": marcos,
+        "trechos": [[local(ini), local(fim)] for ini, fim in vivo["previstos"]],
+    }
+    alocacao = _dia_das_batidas_puro(vivo["turnos"], batidas)
+    horas = [[b.tipo, local(b.timestamp)] for b in batidas if alocacao[b.pk] == dia]
+    return (
+        f"DIA {prefixo} ausencia={compacto(ausencia)} ata_min={ata_min} "
+        f"previsto={compacto(previsto)} batidas={compacto(horas)} "
+        f"coberto_min={vivo['coberto']:.8f}"
+    )
+
+
+def main():
+    if connection.settings_dict["NAME"] != "sombra" or connection.schema_name != "juliani":
+        raise RuntimeError("A sonda requer o banco sombra e o schema juliani.")
+
+    erros_sql = []
+
+    def registrar_erro(tipo, erro, traceback):
+        if erro is not None:
+            erros_sql.append(erro)
+
+    def somente_select(execute, sql, params, many, context):
+        with ExitStack() as consulta:
+            consulta.push(registrar_erro) [nao verificado]
+            if many or not sql.lstrip().upper().startswith("SELECT "):
+                raise RuntimeError("A sonda aceita somente consultas SELECT.")
+            return execute(sql, params, many, context)
+
+    agora = timezone.now()
+    with connection.execute_wrapper(somente_select):
+        for cid, data_iso in DIAS:
+            linha = sondar(cid, datetime.date.fromisoformat(data_iso), agora)
+            # Relanca falha SQL sob os fallbacks da grade (app/escala/utils.py:1245).
+            if erros_sql:
+                raise erros_sql[0]
+            print(linha, flush=True)
+
+
+main()
+```
+=== FIM ===
+
+| Import | Arquivo:linha na árvore `a558b4740` |
+|---|---|
+| `datetime` | `app/escala/utils.py:15` |
+| `json` | `app/config/esteira.py:13` |
+| `sys` | `app/manage.py:4` |
+| `ExitStack` | `app/ponto/services/vigia_de_hora.py:131` |
+| `SimpleNamespace` | `app/ponto/services/credito_parcial.py:13` |
+| `connection` | `app/escala/management/commands/hub_smoke.py:5` |
+| `Q` | `app/ponto/turnos.py:2866` |
+| `timezone` | `app/escala/utils.py:16` |
+| `Colaborador` | `app/colaboradores/models.py:283` |
+| `CelulaDia` | `app/escala/models.py:1646`, `app/escala/models.py:1683`, `app/escala/models.py:1791` |
+| `_marcar_ausencias` | `app/escala/utils.py:1195` |
+| `montar_grade_prevista_periodo_por_turno` | `app/escala/utils.py:1342` |
+| `Ausencia` | `app/ponto/models.py:663`, `app/ponto/models.py:666`, `app/ponto/models.py:676`, `app/ponto/models.py:771`, `app/ponto/models.py:818` |
+| `TipoAusencia` | `app/ponto/models.py:565`, `app/ponto/models.py:584` |
+| `_dia_das_batidas_puro` | `app/ponto/turnos.py:3056` |
+| `_q_cobertura` | `app/ponto/turnos.py:2864` |
+| `batidas_apuraveis` | `app/ponto/turnos.py:2963` |
+| `limites_da_parcial_no_dia` | `app/ponto/turnos.py:2663` |
+
+SONDA-ADJUDICA: pronta | dias=28 | prova: app/escala/utils.py:2155, app/ponto/motor_calculo_v2.py:453, app/ponto/services/dia_pago.py:431
 
 ## 03/12 19:15 · sessao 04b0856b6bff · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
 
@@ -468,492 +747,4 @@ A entrega ficou no diff local, sem commit, conforme a regra inicial. O relatóri
 
 [resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
 
-## 03/12 18:10 · sessao 706c1cac02f9 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
-
-`PARES_ESPERADOS` vale **34**. É uma constante escrita no anexo `diagnostico.py:19`. O relato de `diff_frota22_tri` registra 34 mudanças em `fm.minutos_abonados`, somando −8.167,66 minutos. O relato que aponta para `DIFF-FROTA/DIFF.md` descreve mudanças em saída antecipada e atraso nas competências 11 e 12. A correspondência entre os quatro JSONs montados e o universo dos 34 pares está [nao verificado]. [app/docs/RELATO.md:198](/home/ronald/codex_ws/a9ad14fcc39f24d713d95c5c2b4917842160f023/app/docs/RELATO.md:198) [app/docs/RELATO.md:1063](/home/ronald/codex_ws/a9ad14fcc39f24d713d95c5c2b4917842160f023/app/docs/RELATO.md:1063)
-
-| Medida pedida | Resultado |
-|---|---|
-| Pares com delta em 11/2026 | [nao verificado] |
-| Pares com delta em 12/2026 | [nao verificado] |
-| Total de pares com delta nos dumps | [nao verificado] |
-| IDs no DIFF fora dos deltas dos dumps | [nao verificado] |
-| IDs nos deltas dos dumps fora do DIFF | [nao verificado] |
-
-Os quatro JSONs e a lista integral dos 34 pares ficaram indisponíveis na cópia. A mensagem fornecida indica que a guarda de contagem disparou, com o número observado [nao verificado]. `sonda.err:1` (anexo), `lanca_sombra.sh:24–31` (anexo).
-
-O texto completo abaixo preserva o JSON de `antes` para `obra` e publica `CONTAGENS` e `DIFERENCAS` antes do veredito. `CHAVES_DIFF` fica em `None` até haver a lista integral de chaves do DIFF. O lançador fornecido aponta para `dia_c6` na linha 11. Para executar o texto no destino pedido, o lançador de `dia_c7` precisa apontar `sonda` para `dia_c7`. Execução na sombra [nao verificado]. `lanca_sombra.sh:11,71–94` (anexo), `diagnostico.py:23,129,380` (texto abaixo).
-
-```python
-import io
-import json
-import logging
-import os
-import sys
-from collections import Counter
-from contextlib import redirect_stderr, redirect_stdout
-from datetime import date, datetime, time, timedelta
-from decimal import Decimal
-from hashlib import sha256
-from zoneinfo import ZoneInfo
-
-INCERTO = "[nao verificado]"
-ZERO = Decimal("0")
-CENTESIMO = Decimal("0.01")
-PARES_ESPERADOS = 34  # Anexo diagnostico.py:19 e app/docs/RELATO.md:198.
-TOTAL_DIFF = Decimal("-8167.66")  # app/docs/RELATO.md:198.
-REFERENCIA = (4, 42, 2026, 11)  # Anexo diagnostico.py:18.
-DELTA_REFERENCIA = Decimal("-307")  # app/docs/RELATO.md:198.
-
-# Preencher somente com a lista integral do diff_frota22_tri.
-# Cada chave tem a forma (empresa_id, colab_id, ano, mes).
-CHAVES_DIFF = None
-
-
-class Falha(RuntimeError):
-    pass
-
-
-def numero(valor):
-    resultado = Decimal(str(valor))
-    if not resultado.is_finite():
-        raise Falha("minutos fora do dominio numerico")
-    return resultado
-
-
-def minutos(valor):
-    return None if valor is None else format(numero(valor), "f")
-
-
-def inteiro_fm(valor):
-    if type(valor) is int:
-        return valor
-    if (
-        isinstance(valor, Decimal)
-        and valor.is_finite()
-        and valor == valor.to_integral_value()
-    ):
-        return int(valor)
-    raise Falha("valor nao inteiro na chave FM ou na competencia do dump")
-
-
-def objeto_fm(pares):
-    objeto = {}
-    for chave, valor in pares:
-        if chave in objeto:
-            raise Falha("chave JSON repetida no dump FM")
-        objeto[chave] = valor
-    return objeto
-
-
-def ler_dump_fm(caminho_11, caminho_12):
-    foto = {}
-    competencias = set()
-    for mes_esperado, caminho in ((11, caminho_11), (12, caminho_12)):
-        with open(caminho, encoding="utf-8") as arquivo:
-            dump = json.load(arquivo, parse_float=Decimal, object_pairs_hook=objeto_fm)
-        if not isinstance(dump, dict) or not isinstance(dump.get("dados"), dict):
-            raise Falha("dump FM fora do formato esperado")
-
-        ano_topo = inteiro_fm(dump["ano"])
-        mes_topo = inteiro_fm(dump["mes"])
-        if mes_topo != mes_esperado:
-            raise Falha("mes do topo do dump FM diverge do mes esperado")
-        date(ano_topo, mes_topo, 1)
-        competencias.add((ano_topo, mes_topo))
-        for colab_id, registro in dump["dados"].items():
-            if not colab_id.isascii() or not colab_id.isdecimal():
-                raise Falha("colab_id invalido no dump FM")
-            if not isinstance(registro, dict):
-                raise Falha("registro fora do formato esperado no dump FM")
-            empresa = inteiro_fm(registro["empresa"])
-            cid = int(colab_id)
-            ano = inteiro_fm(registro["ano"])
-            mes = inteiro_fm(registro["mes"])
-            if (ano, mes) != (ano_topo, mes_topo):
-                raise Falha("competencia do registro FM diverge do topo do dump")
-            chave = empresa, cid, ano, mes
-            if empresa <= 0 or cid <= 0 or chave in foto:
-                raise Falha("chave FM invalida ou repetida")
-            valor = registro["minutos_abonados"]
-            foto[chave] = None if valor is None else numero(valor)
-    return foto, competencias
-
-
-def medir_dumps(contagens, diferencas):
-    antes, comps_antes = ler_dump_fm("/fm-antes-11.json", "/fm-antes-12.json")
-    obra, comps_obra = ler_dump_fm("/fm-obra-11.json", "/fm-obra-12.json")
-
-    deltas = {}
-    com_null = []
-    for par in sorted(antes.keys() & obra.keys()):
-        valor_antes, valor_obra = antes[par], obra[par]
-        if valor_antes == valor_obra:
-            continue
-        if valor_antes is None or valor_obra is None:
-            com_null.append(par)
-            continue
-        deltas[par] = valor_obra - valor_antes
-
-    por_comp = Counter(par[2:] for par in deltas)
-    contagens.update(
-        pares_dumps=len(deltas),
-        pares_dumps_por_competencia={
-            f"{ano:04d}-{mes:02d}": por_comp[ano, mes]
-            for ano, mes in sorted(comps_antes | comps_obra)
-        },
-        soma_delta_fm=minutos(sum(deltas.values(), ZERO)),
-        delta_fm_id_42=minutos(deltas.get(REFERENCIA)),
-    )
-    diferencas.update(
-        chaves_apenas_antes=sorted(antes.keys() - obra.keys()),
-        chaves_apenas_obra=sorted(obra.keys() - antes.keys()),
-        transicoes_com_null=com_null,
-    )
-    return deltas
-
-
-def medir_diferencas(deltas, diferencas):
-    if CHAVES_DIFF is None:
-        return
-
-    chaves = set()
-    for chave in CHAVES_DIFF:
-        empresa, cid, ano, mes = chave
-        if any(type(valor) is not int or valor <= 0 for valor in chave):
-            raise Falha("chave invalida na lista do DIFF")
-        date(ano, mes, 1)
-        chaves.add((empresa, cid, ano, mes))
-    if len(chaves) != len(CHAVES_DIFF) or len(chaves) != PARES_ESPERADOS:
-        raise Falha("lista do DIFF deve conter as 34 chaves distintas")
-
-    diferencas.update(
-        diff_fora_dos_dumps=sorted(chaves - deltas.keys()),
-        dumps_fora_do_diff=sorted(deltas.keys() - chaves),
-    )
-
-
-def divergencia(deltas, diferencas):
-    if diferencas["chaves_apenas_antes"] or diferencas["chaves_apenas_obra"]:
-        return "universos dos dumps FM divergem"
-    if diferencas["transicoes_com_null"]:
-        return "delta FM envolve NULL e a regra do DIFF esta [nao verificado]"
-    if len(deltas) != PARES_ESPERADOS:
-        return "contagem de pares dos dumps diverge da referencia do DIFF"
-    if deltas.get(REFERENCIA) != DELTA_REFERENCIA:
-        return "delta FM do ID 42 em 11/2026 diverge da referencia"
-    if sum(deltas.values(), ZERO).quantize(CENTESIMO) != TOTAL_DIFF:
-        return "soma dos deltas dos dumps diverge da referencia do DIFF"
-    if CHAVES_DIFF is not None and (
-        diferencas["diff_fora_dos_dumps"] or diferencas["dumps_fora_do_diff"]
-    ):
-        return "conjuntos de pares dos dumps e do DIFF divergem"
-    return None
-
-
-def candidatos_relavra(fech, celulas, agora):
-    from django.utils import timezone
-    from escala.utils import montar_grade_prevista_periodo
-    from folha.export import competencia_entregue
-    from ponto.turnos import batidas_apuraveis
-
-    colab = fech.colaborador
-    hoje = timezone.localtime(agora).date()
-    datas = sorted(dia for dia in celulas if dia < hoje)
-    if not datas or competencia_entregue(colab.empresa_id, fech.mes, fech.ano):
-        return set()
-
-    d0, d1 = datas[0], datas[-1]
-    ini = timezone.make_aware(datetime.combine(d0 - timedelta(days=1), time.min))
-    fim = timezone.make_aware(datetime.combine(d1 + timedelta(days=3), time.min))
-    batidas = list(batidas_apuraveis(colab, ini, fim - timedelta(microseconds=1)))
-    ref = d1 + timedelta(days=1)
-    grade = montar_grade_prevista_periodo(
-        colab, batidas, dias=(d1 - d0).days + 2, ref=ref, agora=agora,
-    )
-    por_data = {
-        ref - timedelta(days=i): dia
-        for i, dia in enumerate(grade["dias"])
-    }
-    if not set(datas) <= por_data.keys():
-        raise Falha("grade da jornada incompleta")
-    return {
-        dia for dia in datas
-        if (por_data[dia].get("minutos_abonados") or 0) > 0
-    }
-
-
-def retrato_dia(dia, ata, abono, realizado_fm):
-    tipo = dia["tipo_dia"]
-    cobertura = dia.get("cobertura_parcial")
-    periodo = dia.get("periodo_parcial")
-    if tipo not in {
-        "trabalho", "ausencia", "falta", "folga", "indefinido",
-        "fora_vinculo", "sem_celula",
-    }:
-        raise Falha("tipo de dia fora do dominio esperado")
-    if periodo not in (None, "sem_periodo", "dentro", "fora", "nao_sei"):
-        raise Falha("periodo parcial fora do dominio esperado")
-    return {
-        "tipo_dia": tipo,
-        "cobertura_parcial": None if cobertura is None else bool(cobertura),
-        "periodo_parcial": periodo,
-        "ata.minutos_abonados_presente": "minutos_abonados" in ata,
-        "ata.minutos_abonados": minutos(ata.get("minutos_abonados")),
-        "previsto": minutos(dia["minutos_previstos"]),
-        "realizado": minutos(dia["minutos_realizados"]),
-        "realizado_fm": minutos(realizado_fm),
-        "abono": minutos(abono),
-    }
-
-
-def coletar(lado, deltas, agora):
-    from escala.models import CelulaDia
-    from folha.export import grade_do_fechamento, janela_competencia
-    from ponto.models import FechamentoMensal
-    from ponto.services.dia_pago import por_dia_da_grade
-
-    linhas = []
-    insumos = []
-    for par in sorted(deltas, key=lambda chave: (chave != REFERENCIA, chave)):
-        empresa, cid, ano, mes = par
-        fech = FechamentoMensal.objects.select_related("colaborador__empresa").get(
-            colaborador__empresa_id=empresa, colaborador_id=cid, ano=ano, mes=mes,
-        )
-        ini, fim = janela_competencia(fech.colaborador.empresa, mes, ano)
-        celulas = {
-            dia: (pk, trabalha, ata)
-            for dia, pk, trabalha, ata in CelulaDia.objects.filter(
-                colaborador_id=cid, data__range=(ini, fim),
-            ).values_list("data", "pk", "trabalha", "ata")
-        }
-        insumos.append([
-            par, fech.pk, fech.minutos_abonados,
-            [(dia.isoformat(), *celulas[dia]) for dia in sorted(celulas)],
-        ])
-
-        grade = grade_do_fechamento(fech)
-        abono, _, realizado_fm = por_dia_da_grade(grade)
-        dias = {dia["data"]: dia for dia in grade["dias"]}
-        datas = {ini + timedelta(days=i) for i in range((fim - ini).days + 1)}
-        if dias.keys() != datas or len(dias) != len(grade["dias"]):
-            raise Falha("grade do FM incompleta ou com data repetida")
-        candidatos = candidatos_relavra(fech, celulas, agora) if lado == "obra" else set()
-
-        for dia in sorted(datas):
-            ata = celulas[dia][2] if dia in celulas else None
-            foto = retrato_dia(
-                dias[dia], {} if ata is None else ata,
-                abono.get(dia, ZERO), realizado_fm.get(dia),
-            )
-            if lado == "obra":
-                foto["candidato_relavra"] = "S" if dia in candidatos else "N"
-            linhas.append((par, dia.isoformat(), foto))
-
-    selo = sha256(json.dumps(insumos, sort_keys=True, allow_nan=False).encode()).hexdigest()
-    return {"selo": selo, "linhas": linhas}
-
-
-def indexar(foto):
-    indice = {}
-    for (empresa, cid, ano, mes), dia, retrato in foto["linhas"]:
-        chave = empresa, cid, dia
-        if chave in indice:
-            raise Falha("empresa, colab e data repetidos na coleta")
-        indice[chave] = ((empresa, cid, ano, mes), retrato)
-    return indice
-
-
-def comparar(foto_antes, foto_obra, deltas_fm, publicar):
-    antes = indexar(foto_antes)
-    obra = indexar(foto_obra)
-    if foto_antes["selo"] != foto_obra["selo"] or antes.keys() != obra.keys():
-        raise Falha("FM, atas ou chaves diarias mudaram entre as leituras")
-
-    saidas = []
-    somas = dict.fromkeys(deltas_fm, ZERO)
-    for (empresa, cid, dia), (par, retrato_obra) in obra.items():
-        par_antes, retrato_antes = antes[empresa, cid, dia]
-        if par_antes != par:
-            raise Falha("competencia mudou entre as leituras")
-        _, _, ano, mes = par
-        a = numero(retrato_antes["abono"])
-        o = numero(retrato_obra["abono"])
-        delta = o - a
-        somas[par] += delta
-        saidas.append(("DIA", {
-            "empresa": empresa,
-            "colab_id": cid,
-            "comp": f"{mes:02d}/{ano}",
-            "data": dia,
-            "antes": retrato_antes,
-            "obra": {k: v for k, v in retrato_obra.items() if k != "candidato_relavra"},
-            "abono_antes": minutos(a),
-            "abono_obra": minutos(o),
-            "delta": minutos(delta),
-            "candidato_relavra": retrato_obra["candidato_relavra"],
-            "fonte": (
-                "app/escala/services/leitor_celula.py:375-440, "
-                "app/ponto/services/dia_pago.py:399-437, "
-                "app/ponto/services/cartorio.py:1192-1223, antes [nao verificado]"
-            ),
-        }))
-
-    for (empresa, cid, ano, mes), soma in somas.items():
-        delta_fm = deltas_fm[empresa, cid, ano, mes]
-        saidas.append(("PAR", {
-            "empresa": empresa,
-            "colab_id": cid,
-            "comp": f"{mes:02d}/{ano}",
-            "soma_delta_dias": minutos(soma),
-            "delta_fm": minutos(delta_fm),
-            "residuo": minutos(soma - delta_fm),
-            "fonte": "app/ponto/services/fechamento.py:1181-1183, dumps montados",
-        }))
-
-    total = sum(somas.values(), ZERO)
-    saidas.append(("TOTAL", {
-        "pares": len(somas),
-        "soma_delta_dias": minutos(total),
-        "soma_delta_fm": minutos(sum(deltas_fm.values(), ZERO)),
-        "referencia_fm": minutos(TOTAL_DIFF),
-        "residuo": minutos(total - TOTAL_DIFF),
-        "fonte": "app/docs/RELATO.md:198, app/ponto/services/fechamento.py:1181-1183",
-    }))
-    textos = [f"{tipo} {json.dumps(linha, allow_nan=False)}" for tipo, linha in saidas]
-    publicar("\n".join(textos))
-
-
-def coletar_sombra(lado, deltas):
-    import django
-    from django.conf import settings
-    from freezegun import freeze_time
-
-    instante = datetime.fromisoformat(os.environ["TRI_C7_INSTANTE"])
-    fuso = ZoneInfo("America/Sao_Paulo")
-    if instante.utcoffset() is None or (
-        instante.astimezone(fuso).date().isoformat() != os.environ["TRI_C7_DIA"]
-    ):
-        raise Falha("instante fora do dia da sombra")
-
-    with freeze_time(instante):
-        settings.LOGGING_CONFIG = None
-        logging.disable(logging.CRITICAL)
-        alvo = settings.DATABASES["default"]
-        # app/config/settings/sombra.py:29,47-51.
-        if (alvo["HOST"], alvo["NAME"]) != ("sombra_db", "sombra"):
-            raise Falha("banco fora da sombra")
-        opcoes = alvo.setdefault("OPTIONS", {})
-        opcoes["options"] = (
-            opcoes.get("options", "") + " -c default_transaction_read_only=on"
-        ).strip()
-        django.setup()
-        from django.db import connection, transaction
-        from django.utils import timezone
-        from django_tenants.utils import schema_context
-
-        with schema_context("juliani"), transaction.atomic():
-            with connection.cursor() as cursor:
-                cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-                cursor.execute(
-                    "SELECT current_database(), current_schema(), "
-                    "current_setting('transaction_read_only')"
-                )
-                if cursor.fetchone() != ("sombra", "juliani", "on"):
-                    raise Falha("banco, schema ou modo da transacao invalido")
-            return coletar(lado, deltas, timezone.now())
-
-
-def executar():
-    saida = sys.stdout
-    contagens = {
-        "pares_dumps": INCERTO,
-        "pares_dumps_por_competencia": INCERTO,
-        "pares_esperados": PARES_ESPERADOS,
-        "soma_delta_fm": INCERTO,
-        "soma_referencia_fm": minutos(TOTAL_DIFF),
-        "delta_fm_id_42": INCERTO,
-        "delta_referencia_id_42": minutos(DELTA_REFERENCIA),
-    }
-    diferencas = dict.fromkeys((
-        "diff_fora_dos_dumps", "dumps_fora_do_diff",
-        "chaves_apenas_antes", "chaves_apenas_obra", "transicoes_com_null",
-    ), INCERTO)
-    medicao_publicada = False
-
-    def publicar(texto):
-        print(texto, file=saida, flush=True)
-
-    def publicar_medicao():
-        nonlocal medicao_publicada
-        if medicao_publicada:
-            return
-        publicar(f"CONTAGENS {json.dumps(contagens, allow_nan=False)}")
-        publicar(f"DIFERENCAS {json.dumps(diferencas, allow_nan=False)}")
-        medicao_publicada = True
-
-    def veredito(causa):
-        publicar_medicao()
-        publicar(
-            f"VEREDITO: pares_dumps={contagens['pares_dumps']} "
-            f"pares_esperados={PARES_ESPERADOS} causa={causa}"
-        )
-
-    def erro(tipo, valor, trilha):
-        while trilha.tb_next is not None:
-            trilha = trilha.tb_next
-        codigo = trilha.tb_frame.f_code
-        local = f"{codigo.co_filename}:{trilha.tb_lineno}"
-        causa = str(valor) if tipo is Falha else f"falha {tipo.__name__}"
-        publicar_medicao()
-        publicar(f"FALHA {causa} {local} {INCERTO}")
-        veredito(f"{causa} {local} {INCERTO}")
-
-    sys.excepthook = erro
-    with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
-        if len(sys.argv) != 2 or sys.argv[1] not in ("antes", "obra"):
-            raise Falha("lado invalido")
-        lado = sys.argv[1]
-        deltas = medir_dumps(contagens, diferencas)
-        medir_diferencas(deltas, diferencas)
-        motivo = divergencia(deltas, diferencas)
-        if lado == "antes":
-            # null leva o launcher ao lado obra para publicar a divergencia.
-            foto = None if motivo else coletar_sombra(lado, deltas)
-            publicar(json.dumps(foto, allow_nan=False))
-            return 0
-
-        publicar_medicao()
-        if motivo:
-            veredito(motivo)
-            return 1
-
-        foto_antes = json.load(sys.stdin)
-        if not isinstance(foto_antes, dict):
-            raise Falha("coleta antes ausente ou invalida")
-        foto_obra = coletar_sombra(lado, deltas)
-        comparar(foto_antes, foto_obra, deltas, publicar)
-        causa = "contagem dos dumps coincide com a referencia do DIFF"
-        if CHAVES_DIFF is None:
-            causa += f" com a igualdade dos conjuntos {INCERTO}"
-        veredito(causa)
-        return 0
-
-
-if __name__ == "__main__":
-    sys.exit(executar())
-```
-
-VEREDITO: pares_dumps=[nao verificado] pares_esperados=34 causa=Os quatro JSONs e a lista integral dos pares do DIFF ficaram indisponíveis para conferência [nao verificado].
-
-## 03/12 18:09 · sessao d11f62233fa9 · - · - · origem=Ronald (tmux)
-
-A fonte da medição é `recalcular_fechamento_mes(..., somente_leitura=True, lavrar_dias_pagos=False, retornar_objeto=True, propagar_falha=True)`, com censo por `universo_da_competencia`. A lista `RUBRICAS` do próprio comando de recálculo contém as 24 grandezas mensais. Some os valores retornados e compare cada ID antes de agregar. Preserve os nulos e conte mudanças de disponibilidade à parte. [app/ponto/services/fechamento.py:444](../../app/ponto/services/fechamento.py#L444) [app/ponto/services/fechamento.py:528](../../app/ponto/services/fechamento.py#L528) [app/ponto/services/fechamento.py:1208](../../app/ponto/services/fechamento.py#L1208) [app/ponto/management/commands/recalcular_fechamento.py:54](../../app/ponto/management/commands/recalcular_fechamento.py#L54)
-
-Se o relatório também trouxer rubricas do Domínio, `montar_linhas_export` aceita os fechamentos destacados, chama o juiz de entrada e aplica o cadastro de rubricas. `partes_da_linha` extrai os valores no formato original. Atrele as matrículas emitidas aos IDs somente em memória e interrompa se uma matrícula emitida tiver mais de um ID na empresa. [app/folha/export.py:224](../../app/folha/export.py#L224) [app/folha/export.py:795](../../app/folha/export.py#L795) [app/colaboradores/models.py:311](../../app/colaboradores/models.py#L311)
-
-Use o molde com flock contínuo, verificação dos hashes Git e do carimbo da sombra, código em bind somente leitura, mesmo instante congelado e transação PostgreSQL `REPEATABLE READ, READ ONLY`. A configuração precisa encontrar `/app/logs` no import, portanto o `tmpfs` do lançador existente resolve o caso da worktree sem esse diretório. [logs/ABONO-X-SAIDA-ANTECIPADA/dia_c6/lanca_sombra.sh:33] [app/config/settings/saas.py:118](../../app/config/settings/saas.py#L118) [bin/simular_folha.sh:47](../../bin/simular_folha.sh#L47)
-
-O resultado mede diferença das duas árvores sobre as atas existentes. O dry-run do cartório lê a coluna vigente e descarta as atas temporárias, enquanto a relavratura e a persistência entram por `apply_`. O efeito pós-relavratura fica [nao verificado]. [obra app/ponto/services/cartorio.py:1152] [obra app/ponto/services/cartorio.py:1197] [obra app/ponto/services/cartorio.py:1960]
-
-_10032 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10034 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
