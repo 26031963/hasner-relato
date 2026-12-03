@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 07:45** · publicado em **03/12/2026 07:45** (UTC-3)
+> Ultima resposta processada: **03/12/2026 07:55** · publicado em **03/12/2026 07:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 07:55 · sessao 2aa1414d7f1e · TURNO-ABERTO-CLASSE · leitura · origem=Code
+
+RESUMO: LIBERA `SO_FOTO` quanto a escrita no banco (`ta_apply_v10.py:289`, `:306`, `:484`) | proximo: `docker cp ./ta_apply_v10.py saas_core:/tmp/ta_apply_v10.py` (`bin/relato_nomes.sh:17`) | onde: host de PROD → `saas_core` → `saas_db/saas_hasner`, schema `juliani` (`ta_apply_v10.py:470`)
+
+### 1. Chamadas alcançáveis
+
+| Caminho | Escreve no banco? |
+|---|---|
+| `envelope` → `DB.get_autocommit`, `sql` | **Não.** Confere a conexão e executa `SELECT current_database(), current_schema()` e `SHOW server_version_num`. `ta_apply_v10.py:447`, `:459–480` |
+| `leitura_global` → `transacao_de_leitura`, `competencia_entregue` | **Não.** Define `transaction_timeout` na sessão e abre um `atomic` em `REPEATABLE READ, READ ONLY`. A verificação de entrega consulta a exportação vigente. `ta_apply_v10.py:483–488`, `:736–742`, `app/folha/export.py:693` |
+| `preparar` → `provar_chamado`, `assinatura` | **Não.** `dia_do_fato`, `turnos_do_colab`, `batidas_apuraveis`, a busca de `CelulaDia`, `competencia_do_fato`, `vinculo_do_dia_carregado`, `marcos_do_dia` e `pausas_do_dia` leem dados. `hora_nomeada`, `cadeia_do_dia`, `hhmm` e `assinatura` calculam em memória. `ta_apply_v10.py:596–693`, `app/ponto/turnos.py:1850`, `app/escala/alimentacao.py:350`, `app/escala/utils.py:353` |
+| `foto_reversao` → `consultas_do_fio`, `fotografar`, `valores`, `tabela`, `get_user_model` | **Não.** `LogAuditoria` entra por `objects.filter`. Os `qs.update()` acrescentam consultas a um dicionário Python. `ta_apply_v10.py:442–444`, `:491–518`, `:531–567` |
+| `linhas_do_hash` → `valores`, `serializar`, `digest` | **Não.** Lê `FechamentoMensal` por grupo e calcula os SHA-256 em memória. `ta_apply_v10.py:425`, `:727–749` |
+| `ler_folha` → `recalcular_fechamento_mes`, `eventos_do_fechamento_da_competencia`, `montar_linhas_export` | **Não.** O motor é chamado com `somente_leitura=True` e `lavrar_dias_pagos=False`. Essas flags pulam `get_or_create`, `save`, `update`, a lavra de `DiaPago` e a trilha de bloqueio da escrita. As linhas do TXT são montadas em memória. `ta_apply_v10.py:696–724`, `app/ponto/services/fechamento.py:613`, `:1031`, `:1231`, `:1292`, `:1410`, `app/folha/export.py:795` |
+| `timezone.now`, `patch.object`, `conferir_base`, `emitir_hashes`, `exigir`, `mkdir`, `gravar_foto`, `emitir`, `print`, `DB.close` e os caminhos de resumo ou erro | **Não.** Tratam relógio, validação, arquivo, saída e encerramento da conexão. `atos` fica `None` também na falha. `ta_apply_v10.py:197–270`, `:279–350`, `:570–582`, `:755–768` |
+
+O ramo `SO_FOTO` pula `executar_lote`, o caminho de `renovar_contexto`, `fecho_do_repasse`, `julgar_celula(apply_=True)`, push/FCM e criação de `LogAuditoria`. Não encontrei `save`, `update`, `create`, `delete`, `bulk_*` ou SQL de escrita alcançável nesse modo. A comparação de delta ainda está no anexo, fora do caminho da foto. `ta_apply_v10.py:297–324`, `:771`, `app/chamados/services/contexto.py:82`, `app/chamados/services/disputa_emissao.py:959`
+
+### 2. Disco e saída
+
+- A foto vai para **`/app/logs/TURNO-ABERTO-CLASSE/reversao_comp11_v5.json`**. Cria o diretório se faltar e abre o arquivo com `O_CREAT | O_EXCL`, modo `0600`. **O destino precisa estar livre.** Se já existir, a rodada falha com `FileExistsError`, depois das leituras e antes de `HASH_RECIBO`. Uma falha após a criação pode deixar o arquivo no caminho. `ta_apply_v10.py:289–310`, `:360`, `:570–582`
+- O stdout recebe a foto inteira e `HASH_RECIBO` com seis SHA-256 de `FechamentoMensal`, para as empresas 2, 3 e 4 em setembro e outubro de 2026. Também saem `HASH_FECHAMENTO`, `FORA`, `REVERSAO` e `RESUMO` conforme o fluxo. O modo pula o `.atos.jsonl`. `ta_apply_v10.py:297–310`, `:336`, `:397–398`, `:570–582`, `:755–768`
+- A cópia indica o bind mount de `/app/logs` para `app/logs` no host. A configuração SaaS também abre `/app/logs/errors.log` e `/app/logs/ponto.log` para logging. Montagem, permissão de escrita e destino livre no `saas_core` vivo [nao verificado]. `bin/recusa_estado.py:25`, `app/config/settings/saas.py:118`, `:139`, `:163`
+
+### 3. Comando e custo
+
+No host de PROD, a partir do diretório onde o anexo já está salvo. O comando segue o rito de cópia para `/tmp` e seleção explícita do tenant. `bin/relato_nomes.sh:16–19`, `ta_apply_v10.py:359`, `:470–478`
+
+```bash
+docker cp ./ta_apply_v10.py saas_core:/tmp/ta_apply_v10.py &&
+docker exec -e TURNO_ABERTO_MODO=SO_FOTO saas_core \
+  python manage.py tenant_command shell --schema=juliani \
+  --command "exec(open('/tmp/ta_apply_v10.py').read())"
+```
+
+A rodada prova 25 chamados, fotografa históricos de 20 colaboradores e exportações das empresas 2/3/4, consulta `LogAuditoria` com subconsultas e lê seis grupos inteiros de `FechamentoMensal`. **O motor mensal roda** para novembro nas empresas 2 e 3 e para o colaborador 983 em dezembro na empresa 2. A montagem do TXT de novembro também roda em memória. Isso consome CPU e I/O enquanto a batida atende no mesmo `saas_core`. Tempo total e impacto na latência da batida em PROD [nao verificado]. Os **60 s** são o timeout da transação de leitura. A gravação e a impressão da foto vêm depois. `ta_apply_v10.py:289–310`, `:378–397`, `:484–488`, `:513–518`, `:531–567`, `:683–751`, `app/ponto/services/fechamento.py:344`, `bin/recursos.sh:4–11`
+
+### 4. Guardas de PROD
+
+- **`HASNER_SOMBRA` precisa ser falso ou ausente.** A variável de ambiente escolhe `SO_FOTO`, mas o `envelope` ainda exige essa configuração, autocommit fora de transação externa, host `saas_db`, banco `saas_hasner`, schema real `juliani` e PostgreSQL 17 ou superior. Configuração efetiva de PROD [nao verificado]. `ta_apply_v10.py:357–360`, `:459–480`
+- **Recibo anterior é dispensado.** Com `HASH_RECIBO = {}`, os seis `igual_recibo=False` são esperados e a comparação fica desativada. A rodada ainda pode abortar se novembro já tiver exportação vigente para 2 ou 3, se o lote divergir das provas ou se faltar colaborador no retorno da folha. Estado atual desses dados [nao verificado]. `ta_apply_v10.py:398`, `:461–468`, `:683–693`, `:736–768`
 
 ## 03/12 07:45 · sessao 78763916eebb · SITUACAO-LEITOR-CRU · construtor · origem=Code
 
@@ -1392,202 +1434,4 @@ RESUMO: escritor [nao verificado] 02/12/2026 às 12h e 03/12/2026 às 05h (UTC�
 
 O corte começa à meia-noite de 02/12. A posição do toque das 12:07 em relação à emissão do recibo e o delta contra o recibo estão [nao verificado]. O próximo passo é investigar a origem dos toques e conferir o delta antes de decidir por `SO_FOTO` e recibo novo. Saída `RESUMO` e `RECENTE ids=4397,5053,5136`.
 
-## 03/12 07:06 · sessao ed84b5b04174 · TURNO-ABERTO-CLASSE · leitura · origem=Code
-
-RESUMO — Para a empresa 2, a sonda conta os toques por hora local e mostra até 10 linhas recentes por competência, com autor e valores do ato quando a trilha os registra. `ta_apply_v8.py:723-727` (anexo), `app/ponto/models.py:457-482`, `app/core/models.py:295-307`. O carimbo do recibo deve ser informado em `RECIBO_EM`. A execução em PROD e o delta por linha contra o recibo estão [nao verificado].
-
-```python
-# Em manage.py shell, defina RECIBO_EM no ambiente com a data ISO ou
-# o instante ISO 8601 com offset do recibo. O valor real é [nao verificado].
-import json
-import os
-import re
-from collections import Counter, defaultdict
-from datetime import datetime
-
-from django.db import connection, transaction
-from django.db.models import Q
-from django.utils import timezone
-from django_tenants.utils import schema_context
-
-from core.models import LogAuditoria
-from ponto.models import FechamentoMensal, PeriodoFechado
-
-NV = "[nao verificado]"
-FUSO = timezone.get_default_timezone()  # app/config/settings/base.py:94-96
-FONTE_TOQUE = "app/ponto/models.py:457-482"
-
-
-def emitir(tag, **dados):
-    print(tag, json.dumps(dados, ensure_ascii=False, sort_keys=True), flush=True)
-
-
-def local(instante):
-    return timezone.localtime(instante, FUSO).isoformat() if instante else None
-
-
-def autor(usuario_id, ator=None):
-    # app/core/observ.py:22-32,112-127
-    trilha = {}
-    if usuario_id is not None:
-        trilha["usuario_id"] = usuario_id
-    if ator and re.fullmatch(r"sistema:[a-zA-Z0-9_-]+", ator):
-        trilha["ator"] = ator
-    return trilha or NV
-
-
-def trilhas_da_competencia(emp, mes, corte, por_id, por_colab, registrar):
-    comp = f"{mes:02d}/2026"
-    # app/ponto/views.py:1453-1459,1484-1486; app/ponto/portas/regen_exportada.py:204-214
-    # app/folha/views.py:257-264; app/core/models.py:295-307
-    alvos = (
-        Q(acao="reabrir_fech_colab", objeto_id__in=por_id)
-        | Q(acao="regen_em_exportada", objeto_id__in=por_colab,
-            descricao__startswith=f"REGEN-EM-EXPORTADA competencia {comp},")
-        | Q(acao="reavaliar_vazios", objeto_id=0,
-            descricao__startswith=f"Reavaliacao {comp} empresa {emp}:")
-        | Q(acao="aprovacao_por_geracao", objeto_id=0,
-            descricao__startswith=f"Competencia {comp} empresa {emp}:")
-    )
-    logs = LogAuditoria.objects.filter(
-        alvos, modelo="FechamentoMensal", criado_em__gte=corte,
-    ).order_by("criado_em", "pk").values(
-        "pk", "acao", "objeto_id", "usuario_id", "ator", "criado_em", "descricao", "valor_depois",
-    )
-    for log in logs:
-        acao = log["acao"]
-        dados = dict(ato=acao, quando=local(log["criado_em"]), log_id=log["pk"],
-                     autor_do_ato=autor(log["usuario_id"], log["ator"]))
-        if acao == "regen_em_exportada":
-            # A trilha guarda os campos numéricos do ato, com Decimal em float.
-            # app/ponto/portas/regen_exportada.py:77-84,194-215,228-250
-            # app/ponto/management/commands/aplicar_09_corte_b.py:71-78
-            depois = log["valor_depois"]
-            delta = NV
-            if isinstance(depois, dict):
-                valores = depois.get("campos")
-                mudaram = depois.get("campos_que_mudaram")
-                if isinstance(valores, dict) and isinstance(mudaram, list):
-                    delta = {campo: valores[campo] for campo in mudaram
-                             if isinstance(campo, str) and campo in valores
-                             and (valores[campo] is None or type(valores[campo]) in (int, float))}
-            registrar(por_colab[log["objeto_id"]], fonte="app/ponto/portas/regen_exportada.py:204-214",
-                      delta_do_ato=delta, **dados)
-        elif acao == "reabrir_fech_colab":
-            registrar(por_id[log["objeto_id"]], fonte="app/ponto/views.py:1479-1486",
-                      delta_do_ato={"status": "aberto"}, **dados)
-        elif acao == "reavaliar_vazios":
-            pks = re.search(r"\(pks ([0-9,]+)(\.\.\.)?\)\.$", log["descricao"])
-            fonte = "app/ponto/views.py:1453-1459"
-            ids = [int(pk) for pk in pks[1].split(",")] if pks else []
-            emitir("TRILHA_COMP", comp=comp, fonte=fonte,
-                   lista_pks_truncada=bool(pks[2]) if pks else NV, **dados)
-            for pk in ids:
-                if pk in por_id:
-                    registrar(por_id[pk], fonte=fonte, vinculo="pk_listado_no_lote",
-                              valores_do_ato={"status": "aberto"}, **dados)
-        else:
-            emitir("TRILHA_COMP", comp=comp, fonte="app/folha/views.py:254-264", **dados)
-
-    # Autor da reabertura da competência. PKs afetados individualmente [nao verificado].
-    # app/ponto/models.py:923-952; app/ponto/services/fechamento.py:1559-1579
-    periodos = PeriodoFechado.objects.filter(
-        empresa_id=emp, mes=mes, ano=2026, reaberto_em__gte=corte,
-    ).order_by("pk").values("pk", "reaberto_em", "reaberto_por_id")
-    for periodo in periodos:
-        emitir("TRILHA_COMP", comp=comp, ato="reabrir_periodo", periodo_id=periodo["pk"],
-               quando=local(periodo["reaberto_em"]), autor_do_ato=autor(periodo["reaberto_por_id"]),
-               fonte="app/ponto/services/fechamento.py:1559-1579")
-
-
-def sondar_competencia(emp, mes, corte):
-    comp = f"{mes:02d}/2026"
-    # Queryset literal de ta_apply_v8.py:723-727 (numeração citada no anexo sonda.py).
-    qs = FechamentoMensal.objects.filter(
-        colaborador__empresa_id=emp, mes=mes, ano=2026,
-    )
-    linhas = list(qs.order_by("-atualizado_em", "-pk").values(
-        "pk", "colaborador_id", "atualizado_em", "criado_em", "previsto_em",
-        "derivado_em", "aprovado_em", "aprovado_por_id",
-    ))
-    tocadas = [linha for linha in linhas if linha["atualizado_em"] >= corte]
-    horas = Counter(
-        timezone.localtime(linha["atualizado_em"], FUSO)
-        .replace(minute=0, second=0, microsecond=0).isoformat()
-        for linha in tocadas
-    )
-    emitir("COMP", comp=comp, universo_hash=len(linhas), linhas_com_toque=len(tocadas),
-           fontes=["ta_apply_v8.py:723-727 (anexo)", FONTE_TOQUE])
-    for hora, total in sorted(horas.items()):
-        emitir("HORA", comp=comp, hora_local=hora, linhas=total, fonte=FONTE_TOQUE)
-
-    trilhas = defaultdict(list)
-
-    def registrar(linha, **dados):
-        trilhas[linha["pk"]].append(dados)
-        emitir("TRILHA_LINHA", comp=comp, id=linha["pk"], colaborador_id=linha["colaborador_id"], **dados)
-
-    trilhas_da_competencia(
-        emp, mes, corte, {linha["pk"]: linha for linha in linhas},
-        {linha["colaborador_id"]: linha for linha in linhas}, registrar,
-    )
-    # O carimbo persistido identifica o ato de aprovação.
-    # app/ponto/models.py:474-478; app/ponto/services/fechamento.py:1445-1463
-    for linha in linhas:
-        aprovado_em = linha["aprovado_em"]
-        if aprovado_em is not None and aprovado_em >= corte:
-            registrar(linha, ato="aprovacao_carimbada", quando=local(aprovado_em),
-                      autor_do_ato=autor(linha["aprovado_por_id"]),
-                      valores_do_ato={"status": "aprovado"},
-                      fonte="app/ponto/services/fechamento.py:1445-1463")
-
-    for linha in tocadas[:10]:
-        # O recibo guarda hashes agregados. Delta contra o recibo [nao verificado].
-        # ta_apply_v8.py:385-392,723-727 (anexo).
-        emitir("RECENTE", comp=comp, id=linha["pk"], colaborador_id=linha["colaborador_id"],
-               atualizado_em=local(linha["atualizado_em"]),
-               carimbos_atuais={campo: local(linha[campo])
-                                for campo in ("criado_em", "previsto_em", "derivado_em")},
-               trilhas=sorted(trilhas[linha["pk"]], key=lambda ato: ato["quando"], reverse=True) or NV,
-               autor_do_toque=NV, delta_contra_recibo=NV, fonte=FONTE_TOQUE)
-
-
-def sondar():
-    bruto = os.environ.get("RECIBO_EM")
-    if not bruto:
-        emitir("RESUMO", recibo_em=NV, entrada="Defina RECIBO_EM com a data ou o instante do recibo.")
-        return
-    corte = datetime.fromisoformat(bruto)
-    so_data = re.fullmatch(r"\d{4}-\d{2}-\d{2}", bruto) is not None
-    if so_data:
-        corte = timezone.make_aware(corte, FUSO)
-    elif timezone.is_naive(corte):
-        raise ValueError("Informe RECIBO_EM com offset ou use somente a data ISO.")
-
-    # bin/sonda_leitura.sh:38-46,93-97; app/chamados/tests/cef_c3_sonda.py:17-22
-    if connection.vendor != "postgresql" or connection.settings_dict["HOST"] != "saas_db":
-        raise RuntimeError("A sonda exige PostgreSQL no host saas_db.")
-    if connection.in_atomic_block or not connection.get_autocommit():
-        raise RuntimeError("A sonda exige transação própria de leitura.")
-
-    with schema_context("juliani"), transaction.atomic(durable=True):
-        with connection.cursor() as cursor:
-            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-            cursor.execute("SELECT current_database(), current_schema()")
-            if cursor.fetchone() != ("saas_hasner", "juliani"):
-                raise RuntimeError("A sonda exige o banco saas_hasner e o schema juliani.")
-
-        # Recalcular, restaurar e invalidar podem carimbar a mesma coluna.
-        # app/ponto/services/fechamento.py:1238-1262,1517-1522,1752-1758,1797-1804
-        emitir("RESUMO", empresa_id=2, competencias=["09/2026", "10/2026"],
-               desde=local(corte), precisao_corte="data_local" if so_data else "instante",
-               campo="atualizado_em", escritor_sem_trilha=NV, recalculo_folha_ou_origem=NV,
-               fonte=FONTE_TOQUE)
-        for emp, mes in ((2, 9), (2, 10)):
-            sondar_competencia(emp, mes, corte)
-
-
-sondar()
-```
-
-_9785 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9786 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
