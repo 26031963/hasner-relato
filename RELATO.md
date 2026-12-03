@@ -6,7 +6,7 @@ ESPERANDO: Codex construtor c18 E4C-F5-82-FALTA (guarda unica nas duas cascas, l
 ESPERANDO: inteira20 pre-opus ABONO-X-SAIDA-ANTECIPADA | pid=2498112 | arquivo=logs/ABONO-X-SAIDA-ANTECIPADA/inteira20/r.rc
 ESPERANDO: red_c15 RED-CERTO RAZAO-DA-SOBRA (c15 ea98b6dc9, 10 mutantes) | pid=2444797 | arquivo=logs/RAZAO-DA-SOBRA/red_c15/r.rc
 ESPERANDO: sombra_v9 TURNO-ABERTO-CLASSE (refazer + bloco + ensaio ta_apply_v11) | pid=2407589 | arquivo=logs/TURNO-ABERTO-CLASSE/sombra_v9/r.rc
-ESPERANDO: inteira22 pouso RAMO2-HERANCA-VAO (4b988a940) | pid=2410186 | arquivo=logs/RAMO2-HERANCA-VAO/inteira22/r.rc
+ESPERANDO: inteira23 pouso RAMO2-HERANCA-VAO (77d944dcb = 4b988a940 + troca P1 PROMPTS.md:3391) | pid=2590761 | arquivo=logs/RAMO2-HERANCA-VAO/inteira23/r.rc
 ESPERANDO: Codex leitura mut_c1 RESOLVER-PASSA-NA-FRENTE (ancoras do RED-CERTO de 4b7fbba13) | pid=2525228 | arquivo=logs/RESOLVER-PASSA-NA-FRENTE/mut_c1/r.rc
 ESPERANDO: Codex leitura mut_c6 SITUACAO-LEITOR-CRU (ancoras do RED-CERTO de 6c5cf99ec) | pid=2525240 | arquivo=logs/SITUACAO-LEITOR-CRU/mut_c6/r.rc
 ESPERANDO: red_c2z RED-CERTO RAMO2-B-EM-TURNO-QUE-CRUZA (5555e694a, 1 mutante + inteira pre-opus) | pid=2530263 | arquivo=logs/RAMO2-B-EM-TURNO-QUE-CRUZA/red_c2z/r.rc
@@ -66,6 +66,7 @@ DESPACHO DESTRAVA-0303-0645: RAIOX cura do laudo (raiox_export le furos_por_dia,
 - 08:55 ABONO-X-SAIDA-ANTECIPADA opus_final19 REPROVA (logs/ABONO-X-SAIDA-ANTECIPADA/opus_final19/r.md) -> volta19 Codex construtor
 - 08:55 colhido TURNO-ABERTO-CLASSE sofoto_v11/r.rc (08:11) rc=0: reversao_comp11_v5.json sha256 5c010615b45a, HASH_RECIBO 6 hashes, FORA 4, FOTO 25 -> espera pouso14 da C7 e sombra_v9 com --bloco
 - 08:55 colhido RAIOX-DIAS-DERIVA C4/r.rc (08:14) rc=0: commit 0bafdf4d2 na wt; estacionada atras da OS6 (ORDEM-ACERTO-0303-0850 (1)), recompoe depois do pouso dela
+- 10:11 colhido RAMO2-HERANCA-VAO inteira22/r.rc (10:09) rc=1: unica falha selo P1 test_MORDE_o_produto_tem_UM_nome em PROMPTS.md:3391 (palavra trocada so no 8d172035f da INVENTARIO, fora da base da wt); mesma troca na wt (77d944dcb), inteira23 pouso lancada (pid 2590761)
 - 10:10 colhido E4C-F5-82-FALTA opus_final19/r.rc (10:06) rc=0: REPROVADO DESENHO lei=juiz unico (guarda so na API; lista do app em ancora propria); PERGUNTA DE DESENHO no topo; c18 lancada (pid 2577820) pelo DECIDIDO PELA LEI juiz unico
 - 10:08 TRES-DO-[nome]-0312-1005 recebido. DESPACHO TRES-DO-[nome]: (1) col991 HE100/DSR, (2) intervalo indenizavel, (3) portas da TELA-VOLTA -> Codex leitura (fern1, fern2, medida1); (1) e (2) escrevem a sonda e a sonda vai ao --sonda depois; nada ao sonnet nem opus. TELA-VOLTA-AO-CONTEXTO registrada no BACKLOG (fila 2, construcao apos pouso da ACORDA fatia 2); nome do caso (2) fica fora do repo, resolvido pelo chamado 41733
 - 10:04 colhido INVENTARIO-PELA-REGRA pouso2/r.rc (10:00) rc=1: merge 75d4dcbe2, deploy recusado pelo portao da sombra (carimbo dia=20261203 DIVERGE diverge=2: a sombra_v9 refez com o dump das 04:00, sem chamados/0059 aplicada em prod as 09:09 pela C7); revert 231a21666, prod intocada (obra so de testes). pouso3 lancado (pid 2568260): espera a sombra_v9, refazer --dump-agora, bloco, revert do revert, deploy
