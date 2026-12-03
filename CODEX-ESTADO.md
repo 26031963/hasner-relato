@@ -1,7 +1,11 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 17:00** · publicado em **03/12/2026 17:05** (UTC-3)
+> Ultima resposta processada: **03/12/2026 17:08** · publicado em **03/12/2026 17:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 17:08 · sessao 75d797661263 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
 
 ## 03/12 17:00 · sessao 18c6d8ea428d · PISTA3-NA-ESTEIRA · leitura · origem=Code
 
@@ -456,30 +460,4 @@ Na cópia, o item (c) está em [CORTES.md:654](/home/ronald/codex_ws/848b71c763f
 | 922 | 11/2026 | [nao verificado] | `horas_reflexo_dsr` | 0 h | 5,4463 h | ≈ +5 h 27 min (+5,4463 h) | A | A apuração semanal lê o dia publicado. A sonda mostra o par de 26/10 às 07:00 herdando 25/10 dos dois lados, com vão de cerca de 3 h 40 min. A contribuição exata por semana está [nao verificado]. [r.md:16, anexo] [saida_p2.txt:8, anexo] [app/ponto/motor_calculo_v2.py:2590–2629,2850–2874] | Não no recorte | [nao verificado]
 | 446 | 12/2026 | [nao verificado] | `inconsistencias` | 1 | 2 | +1 ocorrência | B | O diff registra uma anomalia líquida a mais, classificada como pareamento de borda. Dia e motivo em dezembro [nao verificado]. [r.md:17,19, anexo] [saida_p2.txt:6, anexo] | Não no recorte |
 
-## 03/12 16:26 · sessao 5b4ba9f9927e · RAMO2-HERANCA-VAO · leitura · origem=Code
-
-RESUMO: parte 3 | 8 ids 13 linhas com delta | exportada tocada: nao | proximo: juntar as 3 partes
-
-Os valores e as classes vêm de `dono_frota3/r.md:7–17`. A sonda detalha o pareamento dos oito IDs em **12/2026**. Os motivos específicos dos deltas de **10/2026** e **11/2026** que a sonda não mostra estão marcados abaixo. [saida_p3.txt:1–8,15]
-
-O item (c) está em `app/docs/CORTES.md:654` nesta cópia. A remoção do filtro deixa as batidas da borda chegarem ao motor. O motor registra as anomalias no pareamento, antes de aplicar a herança e recortar os períodos pelo dia da jornada. [app/ponto/services/fechamento.py:389–399,1260–1266] [app/ponto/motor_calculo_v2.py:2526–2533,2590–2629,2651–2654]
-
-| ID colab | Competência | Empresa | Rubrica | Antes | Depois | Delta | Classe | Motivo pela regra | Exportada |
-|---:|:---:|:---|---|---:|---:|---|:---:|---|:---:|
-| 297 | 10/2026 | [nao verificado] | `horas_reflexo_dsr` | 0,8367 h | 0,6529 h | −0 h 11,028 min (−0,1838 h) | A | A herança usa o dia publicado da jornada para atribuir as extras à semana e contar os dias trabalhados no divisor. Semana e pares do delta [nao verificado]. [dono_frota3/r.md:7] [app/ponto/motor_calculo_v2.py:2850–2874,3679–3695] | não* | [nao verificado]
-| 82 | 11/2026 | [nao verificado] | `horas_extras` | 8,18 h | 15,29 h | +7 h 6,6 min (+7,11 h) | C | O acréscimo coincide com o das duas rubricas de 100%, como na propagação da dobra de feriado ao total. Par, dia publicado e ramo da dobra [nao verificado]. [dono_frota3/r.md:8] [app/ponto/services/fechamento.py:1109–1128] | não* | [nao verificado]
-| 82 | 11/2026 | [nao verificado] | `horas_extras_100` | 6,96 h | 14,07 h | +7 h 6,6 min (+7,11 h) | C | A dobra de feriado pode entrar nos 100% pelo período normal ou pela promoção da folga trabalhada. Origem do delta e vínculo com a remoção do filtro [nao verificado]. [dono_frota3/r.md:8] [app/ponto/services/fechamento.py:1112–1128] | não* |
-| 82 | 11/2026 | [nao verificado] | `horas_extras_100_feriado` | 6,96 h | 14,07 h | +7 h 6,6 min (+7,11 h) | C | O acréscimo é compatível com a dobra de feriado. Par, dia publicado e caminho da dobra após a remoção do filtro [nao verificado]. [dono_frota3/r.md:8] [app/ponto/services/fechamento.py:1113–1128] | não* | [nao verificado]
-| 82 | 11/2026 | [nao verificado] | `inconsistencias` | 3 | 2 | −1 ocorrência | B | Pareamento da borda, com uma anomalia líquida a menos. Ocorrência e motivo [nao verificado]. [dono_frota3/r.md:9,19] | não* |
-| 114 | 11/2026 | [nao verificado] | `inconsistencias` | 8 | 7 | −1 ocorrência | B | Pareamento da borda, com uma anomalia líquida a menos. Dia e motivo [nao verificado]. [dono_frota3/r.md:10,19] | não* |
-| 215 | 11/2026 | [nao verificado] | `horas_saida_antecipada` | 0 h | 1,05 h | +1 h 03 min (+1,05 h) | C | A rubrica soma antecipadas dos períodos normais. Par, marco de saída e valores antes e depois do teto que explicariam o delta [nao verificado]. [dono_frota3/r.md:11] [app/ponto/motor_calculo_v2.py:352–361,1150–1158] | não* |
-| 215 | 11/2026 | [nao verificado] | `inconsistencias` | 3 | 2 | −1 ocorrência | B | Pareamento da borda, com uma anomalia líquida a menos. Se foi a mesma ocorrência da queda em `turnos_abertos` [nao verificado]. [dono_frota3/r.md:12,19] | não* |
-| 215 | 11/2026 | [nao verificado] | `turnos_abertos` | 3 | 2 | −1 turno | C | O contador soma períodos normais abertos. Se o par ganhou saída, foi recortado ou passou a folga trabalhada [nao verificado]. [dono_frota3/r.md:13] [app/ponto/motor_calculo_v2.py:374–375,2651–2654,2690–2716] | não* | [nao verificado]
-| 278 | 11/2026 | [nao verificado] | `inconsistencias` | 1 | 0 | −1 ocorrência | B | Pareamento da borda, com uma anomalia líquida a menos. Dia e motivo [nao verificado]. [dono_frota3/r.md:14,19] | não* |
-| 468 | 11/2026 | [nao verificado] | `inconsistencias` | 5 | 3 | −2 ocorrências | B | Pareamento da borda, com duas anomalias líquidas a menos. Dias e motivos [nao verificado]. [dono_frota3/r.md:15,19] | não* |
-| 922 | 11/2026 | [nao verificado] | `horas_reflexo_dsr` | 0 h | 5,4463 h | +5 h 26,778 min (+5,4463 h) | A | A herança usa o dia publicado da jornada para atribuir as extras à semana e contar os dias trabalhados no divisor. Semana e par que geraram o valor [nao verificado]. [dono_frota3/r.md:16] [app/ponto/motor_calculo_v2.py:2850–2874,3679–3695] | não* | [nao verificado]
-| 446 | 12/2026 | [nao verificado] | `inconsistencias` | 1 | 2 | +1 ocorrência | B | Sem o filtro, as batidas de 20/11 chegaram ao pareamento. A entrada de 13h ficou sem saída e gerou uma anomalia antes do recorte. A anomalia de 02/12 aparece nos dois lados. [dono_frota3/r.md:17] [saida_p3.txt:6] [app/ponto/adaptador_motor.py:37–43] | não* |
-
-\* **Exportação nas combinações fornecidas.** Para as empresas **2 e 3**, em **10, 11 e 12/2026**, os dois lados têm `ExportacaoDominio = 0`, `competencia_entregue = false` e `exportada_tocada = false`. Nenhuma das seis combinações medidas aciona qualquer dos três critérios. O vínculo de cada ID com a respectiva empresa está [nao verificado]. [saida_p3.txt:1–15]
-
-_9995 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9996 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
