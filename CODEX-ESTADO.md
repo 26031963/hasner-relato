@@ -1,7 +1,21 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 01:26** · publicado em **03/12/2026 01:33** (UTC-3)
+> Ultima resposta processada: **03/12/2026 01:36** · publicado em **03/12/2026 01:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 01:36 · sessao 407a2e72de84 · ORDEM-VIVA-0212-2340 · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code roda o RED, o mutante e a suíte no Django | onde: app/core/tests/test_dashboard_badge.py:79
+
+OBRA: DASHBOARD-V2-ROTULO-A-MAO
+
+A correção está nos três arquivos da cópia, na base `bd55d2d1f64162ba8fe4497e17f015a4f2e7d871`. O dashboard chama `projecao_do_app` uma vez. O cartão renderiza o rótulo, a contagem e a cor projetados, exibe `Chamados` sem selo quando o badge é `None` e usa `?aba=cham` quando há perguntas pendentes. [app/core/tests/test_dashboard_badge.py:79] [app/core/views.py:253] [app/templates/core/dashboard_colaborador_v2.html:78]
+
+**RED e mutante.** No ensaio sem banco, executei a função `dashboard` com dependências simuladas e renderizei o cartão com Jinja. Antes da cura, duas asserções falharam. Com a cura, os quatro casos passaram. O mutante repôs em memória a renderização antiga baseada em `questionarios_pendentes`. Voltaram as mesmas duas falhas: faltou o selo vermelho `1` e o cartão exibiu `Chamados` no lugar do rótulo sentinela, sem a contagem `37` nem a cor `#123456`. [app/core/tests/test_dashboard_badge.py:45] [app/core/tests/test_dashboard_badge.py:116] [nao verificado]
+
+O runner parou no import de `django.core`. O GET autenticado com ORM, a comparação com os dois `/me/` e o painel, e a suíte ficaram [nao verificado]. O commit ficou a cargo do Code, conforme o envelope do construtor. [app/manage.py:11] [bin/codex_pergunta.sh:809] [nao verificado]
+
+LEI-AKITA: origem=app/chamados/services/pergunta_no_app.py:95, testemunha=app/core/views.py:253 e app/templates/core/dashboard_colaborador_v2.html:78, RED=app/core/tests/test_dashboard_badge.py:79 e :116, quem-mais-le=app/api/views.py:315 + app/api/views_core.py:303 + app/colaboradores/views.py:977 + app/chamados/tests/test_e3_app_orm.py:37, juizes novos=0, padrao=projecao reconstruivel
 
 ## 03/12 01:26 · sessao c4ba1392d63c · ORDEM-VIVA-0212-2340 · leitura · origem=Code
 
@@ -396,14 +410,4 @@ Os **sete selos da §3 existem e caem na lista fechada**, pelo texto desta cópi
 | **Vida do produtor, soltura e c12** | A cópia declara **4** vagas e **30 s** de meta. `fechou` precede a soltura. EOF antes do `GO` libera a lease. EOF com executor vivo encerra o executor no caminho do titular. O executor recebe os descritores, portanto a prova de vaga é o flock, com a gêmea legada. `bin/codex_vagas.conf:1–2` · `bin/codex_pergunta.sh:495–532,541–550` · `bin/codex_admissao.py:224–257,272–307` | Chamadores vivos, sobrevivência real e units c12 instaladas/ativas **[nao verificado]**. O ensaio precisa medir `fechou → flock livre → decisão → PUXADA` com produtor externo, EOF, morte sem `fechou`, descendente com FD, gêmea legada e disputa. A necessidade de desativar c12 depende do inventário da instalação **[nao verificado]**. |
 | **Linha de base e provas do piloto** | Há amostras registradas de `PUXADA` e de retomada. O leitor atual usa **600 s** para OCIOSA e **900 s** para SEM PRÓXIMA, contados do fim do minuto da marca neste último caso. A volta imprime `tempo_s`. O Stop tanto libera normalmente quanto pode falhar aberto com saída silenciosa. A trilha distingue os caminhos. `app/docs/RELATO.md:9,62–64` · `bin/rc_sem_colher.py:97–99,198–219,355–375` · `bin/volta_intermediaria.sh:49–53` · `bin/hook_stop_fila1.py:143–153,1878–1889` | Série comparável, tempos, perdas, duplicatas, turnos por `.rc` e resultados dos selos **[nao verificado]**. Ensaiar queda entre reserva, início e recibo, pausa antes do `GO`, laudo sem triagem, resposta incerta da pista, SHA divergente e delta só protegido. Para o Stop, exigir na trilha o caminho limpo esperado. `bin/codex_pergunta.sh:938–984` · `bin/suite.sh:446–507` · `bin/disjuntor.py:1184–1206` · `bin/hook_stop_fila1.py:1878–1889` |
 
-## 02/12 23:52 · sessao 8a101a9e610a · RAMO2-HERANCA-VAO · leitura · origem=Code
-
-| Falha | Causa arq:linha | Dono | Balde | Cura |
-|---|---|---|---|---|
-| `test_MORDE_escala_certa_da_folga_le_o_dia_da_lavra` | O `setUp` exige o import de `_dia_de`. A c19 passou a ler `resultado.dia_da_jornada[id(p)]` e já entrega esse dia à consulta histórica. `app/ponto/tests/test_noturno_v8_ft_no_dia_da_lavra.py:47` · `app/ponto/calculador/regras.py:406` · `app/ponto/calculador/regras.py:412` | **c19 sozinha**. Mesma falha AST em `3b1896fa8:app/ponto/tests/test_noturno_v8_ft_no_dia_da_lavra.py:47`. | **Teste de caracterização invertida**. O import era a implementação antiga. A regra do dia de início segue sendo a L-085. `app/docs/LEIS.md:117` | **Teste**, em `app/ponto/tests/test_noturno_v8_ft_no_dia_da_lavra.py:60`. Usar uma FT histórica com entrada na madrugada e jornada publicada na véspera. Fazer a certeza valer só na véspera e conferir o dia consultado e a classificação como folga certa. |
-| `test_MORDE_feriado_vira_folga_le_o_dia_da_lavra` | Cai no mesmo `setUp`. No ramo histórico, a consulta do vínculo e `feriado_vira_folga` já recebem o dia publicado. `app/ponto/tests/test_noturno_v8_ft_no_dia_da_lavra.py:47` · `app/ponto/calculador/regras.py:413` · `app/ponto/calculador/regras.py:414` | **c19 sozinha**. Mesma falha AST em `3b1896fa8:app/ponto/tests/test_noturno_v8_ft_no_dia_da_lavra.py:47`. | **Teste de caracterização invertida**. A exigência do helper ficou obsoleta. A L-085 continua regendo a data do feriado. `app/docs/LEIS.md:117` | **Teste**. Retirar o selo AST em `app/ponto/tests/test_noturno_v8_ft_no_dia_da_lavra.py:70` e manter o caso histórico existente, que dá respostas opostas nas duas datas e confere a chamada com a véspera. `app/ponto/tests/test_feriado_um_juiz.py:899` |
-| `test_mypy_zero` | `ponto/motor_calculo_v2.py:2938` acusa `attr-defined`. A atribuição agora está em `calcular_mes`, que é tipado, e `ResultadoMes` carece do campo. `app/ponto/motor_calculo_v2.py:2440` · `app/ponto/motor_calculo_v2.py:269` | **c19 sozinha**, pela mesma atribuição e declaração em `3b1896fa8:app/ponto/motor_calculo_v2.py:2938` e `:269`. Execução isolada do mypy [nao verificado]. | **Cura de código**. O teste exige saída zero do mypy. `app/core/tests/test_contract_mypy.py:19` | **Código**. Declarar `dia_da_jornada: dict[int, datetime.date] = field(default_factory=dict)` em `app/ponto/motor_calculo_v2.py:269`. Tirar o nome de `COMPOR_DINAMICOS` e manter a política `COMPOR_MESCLA`. `app/ponto/services/fechamento.py:123` · `app/ponto/services/fechamento.py:131` |
-
-As duas checagens AST passaram em memória no pai com OS6, que ainda importa `_dia_de`. `603d04713:app/ponto/calculador/regras.py:402` · `603d04713:app/ponto/tests/test_noturno_v8_ft_no_dia_da_lavra.py:45`
-
-_9695 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9696 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
