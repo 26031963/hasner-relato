@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 17:03** · publicado em **04/12/2026 17:03** (UTC-3)
+> Ultima resposta processada: **04/12/2026 17:06** · publicado em **04/12/2026 17:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 17:06 · sessao e6481a8cfd79 · E4C-F8-FILA-POS-POUSO · verificador · origem=Code
+
+RESUMO: achado 1 | proximo: selar a virada local/UTC antes da suíte inteira | onde: app/chamados/tests/test_e4_backfill_porta_c3.py:718
+leis lidas: LEI-AKITA 1/2/5 e MÃO ÚNICA (`CLAUDE.md:11–23`, `CLAUDE.md:155–164`), DINHEIRO 2 (`.claude/skills/dinheiro-e-exportacao/SKILL.md:30–36`) e QUATRO-0412-1310 item 2 (`app/docs/PROMPTS.md:3494`).
+
+1. **Cura na origem.** A prévia usa o instante que o materializador calcula para `hora` ou `data_hora`. Ela chega a `turnos.data_local` por `_dias_batida` e entrega o dia civil à mesma `janela_recompute_batida` que o receiver do núcleo chama. O backfill só enumera os dias entre os limites devolvidos. Medi **80** na c8 e **81** ao repor somente a derivação da c7 em memória. Passaram as cinco verificações da catraca do anexo e o selo E3. O registro continua em 80 e a catraca exige igualdade nos dois sentidos. `app/chamados/management/commands/backfill_fio_morto_e4b.py:181–196` `app/ponto/signals.py:19–28` `app/ponto/signals.py:108–117` `app/core/tests/test_medida_turno_do_par.py:111` `app/core/tests/test_medida_turno_do_par.py:509–575` `app/chamados/tests/test_e3_c8c_sem_banco.py:151–162`
+
+2. **Mesmo valor fora do apply.** Para o `timestamp` com fuso de uma `Batida` persistida, a antiga `timezone.localdate(ts)` equivale a `timezone.localtime(ts).date()`, que é o corpo de `data_local`. Assim, o cartório recebe os mesmos `(D−1, D)` no save e no delete. O núcleo já usava `data_local` e recompõe de `D−2` a `D+1`. O par-relâmpago recebe os mesmos dias na checagem da restauração e na reabertura. `app/ponto/models.py:25–26` `app/ponto/turnos.py:45–48` `app/ponto/signals.py:19–28` `app/ponto/signals.py:108–117` `app/ponto/signals.py:136–145` `app/ponto/services/par_relampago_na_lista.py:334–338` `app/ponto/services/par_relampago_na_lista.py:486–502`
+
+3. **Recusa integral do dia atingido.** Se o alvo é `09/2026` e há empresa guardada no escopo, o comando inteiro é recusado antes do censo. Se o alvo é outra competência, a prévia consulta a guarda para cada dia de recomposição pelo corte da empresa. Com corte 21, a batida de 21/09 pertence a outubro, mas a janela de 19 a 22/09 alcança setembro. A recusa vem antes de reabrir, registrar decisão ou plantar, e o comando desfaz o savepoint do dia. Outros dias elegíveis podem persistir, e o arquivo de reversão pode já ter sido gravado. `app/chamados/management/commands/backfill_fio_morto_e4b.py:151–177` `app/chamados/management/commands/backfill_fio_morto_e4b.py:199–232` `app/chamados/management/commands/backfill_fio_morto_e4b.py:386–396` `app/chamados/management/commands/backfill_fio_morto_e4b.py:464–485` `app/chamados/management/commands/backfill_fio_morto_e4b.py:528–535` `app/ponto/janelas.py:24–33` `app/chamados/tests/test_e4_backfill_porta_c3.py:708–716`
+
+4. **Asserção substantiva.** O contador original deu **66** na c8 e **65** sem o teste restaurado. O teste exige a recusa nominal da guarda e confirma que o destino não reabre. Ao retirar a guarda de entrada em memória, ele falhou com `RuntimeError not raised`. Isso cobre o contrato descrito para o `main` no anexo, com a condição atualizada pelo aval. A comparação direta com o arquivo do `main` fica [nao verificado]. Em `test_e4_backfill_porta_c3.py`, o delta acrescenta o espião do juiz e preserva as expectativas dos casos existentes. `app/chamados/tests/test_e4b_c4v7_memoria.py:136–139` `app/chamados/tests/test_e4c_f5_duble_conforme.py:24–36` `app/docs/PROMPTS.md:3494` `app/chamados/tests/test_e4_backfill_porta_c3.py:517–527` `app/chamados/tests/test_e4_backfill_porta_c3.py:663–720`
+
+5. **Mutantes isolados em memória.**
+   - **Janela reduzida a `[D, D]`** foi pega pelos dois REDs de borda. Tanto `hora` quanto `data_hora` chegaram indevidamente a `registrar_batida`. `app/ponto/signals.py:115–117` `app/chamados/tests/test_e4_backfill_porta_c3.py:663–672` `app/chamados/tests/test_e4_backfill_porta_c3.py:708–716`
+   - **UTC no lugar da chamada a `data_local`** foi pego pelo RED do espião, que registrou zero chamadas. **UTC dentro de `data_local`, mantendo a chamada**, passou nos 31 testes do recorte. Em ensaio isolado com corte 21 e batida em **22/09 às 22h30 −03**, a c8 recusou pela janela local de **20 a 23/09**. O mutante deslocou a janela para **21 a 24/09** e a guarda devolveu `None`. Essa é a borda que falta selar. `app/chamados/tests/test_e4_backfill_porta_c3.py:517–527` `app/chamados/tests/test_e4_backfill_porta_c3.py:708–720` `app/ponto/turnos.py:45–48` `app/ponto/signals.py:108–117` `app/chamados/management/commands/backfill_fio_morto_e4b.py:151–178`
+
+Suíte Django integral da c8, efeitos ORM e estado em produção [nao verificado]. [nao verificado]
+
+## 04/12 17:05 · sessao 6c283a7190a2 · OS6-BOTAO-DO-DIA · construtor · origem=Code
+
+**c7 entregue na cópia. Bloqueiam 2 verificações no Django.** A gaveta consulta o C19 vigente para o botão diário. Retirei o mapa que fabricava URLs a partir de ações antigas sem endereço causal. O relatório lista cada asserção invertida, com as linhas antes e depois. Apliquei o aval pelo literal do brief. A entrada correspondente em `PROMPTS.md` está [nao verificado]. [Código](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/folha/portas_retencao.py:393) · [Relatório](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:10) [nao verificado]
+
+- **OS6:** 95 testes executados, 93 aprovados e 2 suspensos. Fio único 24/24, matriz C15 12/12, quatro REDs J.A./SP preservados e E3 com 138 asserts. A Central passou separadamente no V8. [Execução](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:27) [nao verificado]
+- **Mutantes:** restaurar o mapa antigo, esvaziar a consulta ao C19, inferir botão por tipo, fio ou motivo, restaurar `portas_dos_turnos` e apagar a oferta diária de férias produziram falhas por asserção. Os 17 itens c6 foram reensaiados, com a variante HTML da guarda ainda pendente no Django. [RED-CERTO](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:39)
+- **Commit:** a restrição de escrita em `.git` deixou a mensagem pronta em [msg_c7.txt](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/msg_c7.txt:1). [nao verificado]
+
+O motor de templates e a gaveta estão [nao verificado em Django]. O ambiente carece de `django.template` e `django.core`. Comando para o Code, com certificação a cargo do Code e do opus. [Verificações pendentes](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:32)
+
+```sh
+cd /home/ronald/wt-codex-os6-botao-do-dia-145818
+bash bin/suite.sh --dir "$PWD" --only "folha.tests.test_os6_botao_do_dia_c6.PainelAusenciaTest.test_RED_template_so_renderiza_os_dois_formularios_quando_pode_decidir colaboradores.tests.test_retrato_no_drawer"
+```
+
+## 04/12 17:05 · sessao f5ffe408d571 · RESOLVER-F1 · construtor · origem=Code
+
+Implementei `medir_passivo_slot_celula`. O comando percorre todas as perguntas materializadas com célula no schema selecionado, em transação PostgreSQL somente leitura. O TSV inclui os IDs, o veredito do juiz real do S6, a passagem pela guarda de lastro do S143 e o dono do chamado. Os imports de domínio foram conferidos em `0412f05caf`. [Comando](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/management/commands/medir_passivo_slot_celula.py:18) · [Compatibilidade com a base](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:12)
+
+Na fixture em memória, com duas perguntas, só a linha plantada pela troca S139 mudou. As divergências entre juiz e lavra passaram de **0 para 1**, e as passagens pela guarda S143, de **2 para 1**. [Fixture e resultado](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:24)
+
+- **Mutantes do TSV:** substituir o juiz pelo veredito lavrado ou fixar a guarda S143 em `sim` derrubou a asserção das linhas e do total. [Teste TSV](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/tests/test_medir_passivo_slot_celula.py:59) [nao verificado]
+- **Mutantes de leitura pura:** retirar `READ ONLY` fez o dublê devolver `off`. Inserir um `UPDATE ... WHERE FALSE` antes da transação fez a contagem detectar uma query de escrita. [Teste de leitura pura](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/tests/test_medir_passivo_slot_celula.py:74) [nao verificado]
+
+A execução Django/PostgreSQL e o DIFF do acervo na sombra seguem **[nao verificado]**. O Python local parou no import de `django.core`. A entrega ficou sem commit, com o relato e a mensagem LEI-AKITA na cópia. [Bloqueio e próximo passo](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:17) · [Mensagem de commit](/home/ronald/wt-codex-resolver-f1-124621/app/msg_c5.txt:7) [nao verificado]
+
+Observação preexistente do anexo 1, fora da c5. O despacho de corrigir, devolver e validar hora pelo Resolver segue sem `pode_agir_chamado`. [Observação](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:28)
+
+## 04/12 17:04 · sessao fc5110cbbe0c · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
+
+A c22 está aplicada na cópia. O recorte local passou com **79 testes**, **3.685 fontes censadas**, **zero acusações** e **30 comandos indeterminados em produção**, no teto de 30. [r.md](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:43) [nao verificado]
+
+O vigia usa o mesmo `pidfd` do TERM ao KILL e dá 20 segundos próprios a cada titular novo. O kernel impede que a reciclagem de PID redirecione o sinal. Permanece a janela em que o mesmo processo vivo pode soltar o flock entre a leitura e o sinal. Um herdeiro de molde antigo, sem FD 8 e sem prova anterior de origem, ainda pode deixar a trava ocupada. [r.md](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:6)
+
+**91 de 93 mutantes morreram por asserção**, incluindo os **20 novos**. Os dois restantes pararam por falta de Node. O controle com Node, a suíte inteira e a certificação pelo Code e pelo opus ficam [nao verificado]. O relatório descreve cada mutante, e a mensagem LEI-AKITA está pronta para o commit pelo Code. [r.md](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:39) · [msg_c22.txt](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/msg_c22.txt:3) [nao verificado]
 
 ## 04/12 17:03 · sessao bb2a0b56c622 · GRADE-FONTE-EM-DADOS · verificador · origem=Code
 
@@ -325,94 +380,4 @@ Reproduzi links também em `ausencia`, `ausencia_ponteiros` e `rescaldo`. Nos ca
 
 Lista real de nomes, publicação e renderização em produção, suíte inteira e linha de fechamento no RELATO **[nao verificado]**. [nao verificado]
 
-## 04/12 16:19 · sessao d5606190ed3d · SMOKE-CHROMIUM-ENCERRA-0 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: Code corrigir a identidade do grupo no KILL e fechar as brechas do selo, repetir os REDs, rodar a suíte inteira e encaminhar ao opus final | onde: app/core/esteira_vigia.py:1012, app/core/tests/test_selo_smoke_processo.py:947
-leis lidas: LEI-AKITA 1, 5, 8, 9, 10 e PADRAO-NA-CURA (`CLAUDE.md:11,22,29,31,33,57,60`), MÃO ÚNICA (`CLAUDE.md:155`), L-123 e L-126/RED-CERTO (`app/docs/LEIS.md:144,147`), PARADA 5 (`.claude/skills/paradas-e-avais/SKILL.md:29`) e SUITE-ANTES-DO-OPUS (`.claude/skills/cura-e-selos/SKILL.md:44`).
-
-### 0. Bloqueios da c19
-
-**Vigia — cura na origem da acusação, com corrida restante no KILL.** A vinculação de `SIGKILL` no `for` da c19 saiu do vigia. `sinaliza_grupo` concentra a chamada ao kernel. O vigia manda TERM, espera e consulta a trava após o último `sleep`, antes de entrar na fase KILL. Na sonda com sinais simulados, a liberação no segundo 20 impediu o KILL. Quando a trava liberou entre o retorno de `_viva` e o primeiro sinal, ambos os grupos receberam KILL com a trava livre. O teste da volta cobre o primeiro caso. `app/core/processo_grupo.py:7`, `app/core/esteira_vigia.py:1011`, `app/core/tests/test_vigia_encerramento.py:28,37`.
-
-**Bloqueio 1.** O vigia captura os PGIDs antes do TERM e reutiliza o conjunto inteiro no KILL. `_viva` só responde se o `flock` está ocupado. Assim, se um grupo antigo ainda existe e outro grupo mantém ou readquire a trava, o grupo antigo continua no alvo. O mesmo vale para um PGID de fora da suíte que apareça na coleta inicial, pois o código aceita todo PGID resolvido a partir de `fuser` e sinaliza o grupo inteiro. A corrida foi reproduzida com sinais simulados. Identidade real dos grupos e ocorrência em produção [nao verificado]. `app/core/esteira_vigia.py:690,1003,1008,1012,1016`, `app/core/processo_grupo.py:9`.
-
-**Node — curado na execução anexada.** O anexo começa com Node `v20.19.2`. O intacto registra `Ran 62 tests` e `OK`. Conferi os 64 nomes do anexo contra o catálogo. Cada bloco termina em `FAILED (failures=N)` e mostra `AssertionError`. Os dois casos que antes esbarravam no Node chegam às asserções de `errorText` e Fetch. O raspado não imprime o `rc` individual, mas a CLI devolve `2` se houver erros e `1` para essas falhas sem erros. `mut_c20/mut.log:1,2`, `app/core/tests/smoke_feriado_chromium_mutantes.py:466,627,628,660,665`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:291,301`.
-
-### 1. Contraexemplos do selo
-
-**Bloqueio 2.** Passei as fontes abaixo ao censo real, em memória, como arquivo de teste. Ambas deram **zero acusações**. O primeiro caso classifica só `/bin/sh`, deixando o comando de `-c` fora da análise. O segundo chama `Timer` diretamente, sem passar pela guarda de vínculos, e `Timer` não integra a lista de lançadores. O controle `subprocess.run(['node', '--version'])` foi acusado. `app/core/tests/test_selo_smoke_processo.py:25,32,277,313,461,633,947,1132`.
-
-```python
-import subprocess
-subprocess.run(['/bin/sh', '-c', 'node --version'])
-
-from threading import Timer
-Timer(1, lambda: None).start()
-```
-
-### 2. Prazo e saída do `Popen`
-
-Na implementação intacta, depois de `Timer.start()` o alarme permanece armado durante `communicate()` e a saída do contexto, inclusive quando `communicate()` levanta. `cancel()` e o `join()` condicionado vêm no `finally` externo. Se `start()` levanta, o caminho existente sinaliza o grupo, espera e relança a exceção. O relógio começa depois da criação e entrada no `Popen`. A garantia de recolhimento depende da entrega do sinal, pois o callback só suprime `ProcessLookupError`. `app/core/tests/smoke_processo.py:19,25,27,31,38`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:38,64`.
-
-O selo também aprovou, em memória, uma cópia da porta com `env=(alarme.cancel() or env)` no `Popen`. Nesse caso, o alarme é cancelado na avaliação dos argumentos, antes de `start()`. A guarda estrutural verifica a sessão e o corpo do `with`, mas deixa os efeitos dos argumentos do `Popen` fora da conferência. `app/core/tests/smoke_processo.py:25,27,29,32`, `app/core/tests/test_selo_smoke_processo.py:889,907,919,970`.
-
-### 3. Cobertura dos mutantes
-
-| Entradas do catálogo | Contratos exercitados |
-|---|---|
-| `466–539` | Origens, lançadores, reexportação, escopo do censo, catraca e literalidade do argv. `app/core/tests/smoke_feriado_chromium_mutantes.py:466,480,495,505,521,534` |
-| `540–602` | Declaração da porta, sessão própria, origem canônica, PID, `executable`, preparação, partida, recolhimento e parâmetros do prazo. `app/core/tests/smoke_feriado_chromium_mutantes.py:540,550,562,567,579,588,600` |
-| `603–626`, `645–647` | Cancelamento durante a espera, shell, `**kwargs`, lançamento direto e retorno da acusação do vigia. `app/core/tests/smoke_feriado_chromium_mutantes.py:603,618,622,626,645` |
-| `627–644` | Oito mutantes de comportamento do driver, da porta e do vigia. Eles exercitam contratos de execução além das regras do selo. `app/core/tests/smoke_feriado_chromium_mutantes.py:627,629,633,639,642` |
-
-- **Regras sem mutante específico.** A conferência canônica exige o destino igual ao parâmetro do grupo, o seletor `forcar` e a origem de `SIGTERM`. O catálogo retira a conferência de `SIGKILL`, de `os.killpg` e da identidade da definição, mas não retira isoladamente essas três exigências. A corrida de troca de titular também fica sem mutante. O RED do vigia apaga a última consulta inteira. `app/core/tests/test_selo_smoke_processo.py:664,681`, `app/core/tests/smoke_feriado_chromium_mutantes.py:145,205,212,412`.
-- **Sobreposição de cobertura.** `MUT_SELO_CANCEL_ANTES_DA_ESPERA` e `MUT_SELO_CANCEL_ANTES_DE_COMMUNICATE` alteram exatamente a mesma guarda de cancelamento antes da primeira espera. Os casos `wait` e `communicate` são distintos, mas os dois mutantes contam a mesma regra. `app/core/tests/test_selo_smoke_processo.py:789,1640,1646`, `app/core/tests/smoke_feriado_chromium_mutantes.py:313,323`.
-
-### 4. Produto e leitores
-
-- **Delta c20.** `matar_esteira` mudou o escalonamento do sinal. Seu chamador de produção é o ramo `relancar_preso` de `passada`, acionado por `bin/vigia_esteira.sh`. Esse ramo chama `relancar` sem usar o retorno de `matar_esteira`; `relancar` faz sua própria espera pela trava. Os leitores diretos de `sinaliza_grupo` são o vigia e o helper de smoke. O selo lê a definição canônica por AST. `app/core/esteira_vigia.py:964,996,1589,1653`, `bin/vigia_esteira.sh:11`, `app/core/tests/smoke_processo.py:23`, `app/core/tests/test_selo_smoke_processo.py:664`.
-- **Diff integral.** O vigia reconstrói as chamadas de Docker e Pauta. `_rodar_testes` também atende suíte parcial, isolamento e quarentena do integrador. O integrador troca `_rodar` por opções compartilhadas e chamadas diretas, incluindo `/bin/sh -c` explícito no deploy. `disparar_no_ato` recompõe o mesmo argv no `Popen`, a partir de `trancar_periodo`. Nessas migrações, a leitura do diff preserva os argumentos dos chamadores encontrados. Efeito operacional em produção [nao verificado]. `app/core/esteira_vigia.py:746,760,936`, `app/core/integrador_lote.py:244,374,405,643,762,795`, `bin/integrador.sh:52`, `app/chamados/services/competencia_trancada.py:319,326`, `app/ponto/services/fechamento.py:1552`.
-
-### 5. LEI-AKITA e fecho
-
-A linha `LEI-AKITA` está no corpo do commit `0b6c1f7912c77e6ac5f39b48d402c936bd38cf54`, na linha 3 da mensagem, com `padrao=Architecture Conformance Test`. O termo consta do glossário e o diff o realiza ao conferir por AST a definição canônica, a sessão e o PID. Os contraexemplos acima delimitam onde essa conferência deixa de garantir o contrato. `CLAUDE.md:57`, `app/docs/GLOSSARIO.md:15`, `app/core/tests/test_selo_smoke_processo.py:664,689,889`.
-
-Na cópia, o recorte de selo e vigia deu **51 testes verdes**, com **3.685 fontes, zero acusações e 30 indeterminados de produção**. O juiz classificou o diff integral como **MÃO ÚNICA** pelo caminho `app/ponto/tests/feriado_um_juiz_mutantes.py`. A suíte inteira, o efeito em produção e o opus final ficam [nao verificado]. `app/core/tests/test_selo_smoke_processo.py:1837`, `app/core/tests/test_vigia_encerramento.py:11`, `bin/mao_unica.py:23,205,220`, `.claude/skills/cura-e-selos/SKILL.md:44`.
-
-## 04/12 16:19 · sessao 1efd1370d69f · - · - · origem=Ronald (tmux)
-
-- Reproduzi um falso verde em memória. Uma ação `validar` com data explícita desaparece se, no mesmo dia, a foto também traz `dias_sem_porta` ou uma publicação diária com `fio='colab'` e sem verbo. A sonda devolve `contador=0 universo=0 sem_destino=0`. A gaveta oferece vínculo genérico e, no primeiro caso, cobrança genérica. A sonda e a gaveta compartilham a mesma exclusão. Incidência no acervo real [nao verificado]. `app/folha/portas_retencao.py:140-160`, `app/folha/management/commands/sondar_botoes_do_retrato.py:41-56`, `app/folha/retrato_folha.py:1095,1142-1148,1180-1184`.
-- Reproduzi um falso positivo com uma foto nova. Duas batidas de férias em datas civis distintas pertencem a um único turno com `resolver_dia`. A lavra grava duas datas civis e um turno. O extrator subtrai o total civil do conjunto de turnos. A sonda mostrou `contador=2 universo=2`, um botão e uma falta artificial `Dia 1 sem data gravada`. `app/folha/export.py:515-528,997-999`, `app/folha/retrato_folha.py:1361-1374,1390-1391`, `app/chamados/services/tarefa_do_dia.py:971-983`, `app/folha/portas_retencao.py:135-136,162-171`.
-- Em duas linhas do mesmo colaborador e dia, `Validar` na primeira ocultou `Decidir ausência` da segunda, mesmo com o C19 publicando painel 50. Inverter a ordem mostra o botão. O desempate pelo primeiro verbo explícito está no leitor, e o c5 testa a fusão apenas com datas distintas. `app/folha/retrato_folha.py:980-993`, `app/chamados/services/tarefa_do_dia.py:919-924`, `app/folha/tests/test_os6_botao_do_dia_c5.py:173-183`.
-- `Resolver dia` conta botão com simples acesso de leitura ao calendário, cujo formulário da ação exige `regularizar_batida`. A semeadura padrão do DP tem `ver_cadastro` e `ver_folha` sem essa ação. `Plano de Folgas` também conta botão sem perguntar `ver_escalas`, exigido pelo GET. Incidência em usuários reais [nao verificado]. `app/colaboradores/views.py:960-967,2021-2049`, `app/ponto/services/retratar_humano.py:118`, `app/colaboradores/mixins.py:363-370`, `app/templates/colaboradores/partials/_calendario_grade.html:139`, `app/escala/views_plano_folgas.py:25-37`.
-- A asserção existente do texto da gaveta falhou em memória com a foto literal do teste. A view agora devolve “Cobrar no fio ou Vínculo da escala” no lugar da frase do fio esperada pelo teste. O ensaio executou o bloco real da view e o teste Django completo está [nao verificado]. `app/colaboradores/tests/test_retrato_no_drawer.py:36-41,201-210`, `app/colaboradores/views.py:1038-1041`, `app/folha/retrato_folha.py:1219-1229`, `app/folha/tests/test_os6_botao_do_dia_c5.py:24-36`.
-
-## 04/12 16:15 · sessao 6d7a8852b4d6 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
-
-A porta_c7 barra o plantio antes da primeira escrita quando o dia próprio do destino, o dia do pai que o S128 pode reabrir ou uma pergunta alcançada pela relavra pertence a setembro guardado. A prévia usa os seletores dos escritores e projeta o crédito que o S128 lerá após o fecho. [Alcance da guarda](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:6) [nao verificado]
-
-Os dois REDs novos deram **3 falhas por asserção e zero erros** na porta_c6. Omitir o dia próprio do destino deixou o S84b chamar `save` com `resolvido`. Omitir os pais do HX, o dia próprio do pai, a carga de relavra ou a projeção do crédito deixou o S128 alcançar o `save` de S2 nos cenários correspondentes. Os mutantes anteriores também falharam por asserção. [REDs e mutantes](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:21) [nao verificado]
-
-**81 testes em memória passaram.** Novembro preservou `[30, 32]`, destino `resolvido`, um `carimbar` e `rc=0`. As catracas ficaram em **E3 138/138** e **C7 65/66**. A relavra genérica após o retorno do S143 é da **E4C-F1-B2b**. [Novembro](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:19) · [Dono e verificações](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:38) [nao verificado]
-
-O `HEAD` permanece em `7a9ef3601`. O índice e os refs da worktree ficam fora das raízes de escrita. A mensagem com a linha LEI-AKITA está em [msg_porta_c7.txt](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/msg_porta_c7.txt:1). Suíte integral, PostgreSQL e produção [nao verificado]. A certificação cabe a Code e opus. [Entrega](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:42)
-
-## 04/12 16:13 · sessao 9666e53f2d9a · OS6-BOTAO-DO-DIA · construtor · origem=Code
-
-A c5 está na cópia. Para `decidir_ausencia` com motivo `espelho_furo`, a gaveta abre o painel da ausência vigente **50**. O mesmo leitor fornece os botões e os rótulos de **O que destrava**. [Publicação do C19](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/chamados/services/tarefa_do_dia.py:893) · [Gaveta](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/colaboradores/views.py:1038) · [Teste do ID vigente](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/folha/tests/test_os6_botao_do_dia_c5.py:40) [nao verificado]
-
-Na empresa sintética **19**, competência **11/2026**, `sondar_botoes_do_retrato` deu **contador=3 universo=3**, com três botões, `sem_portao=0` e `sem_destino=0`. No controle com pergunta de outra data, deu **contador=1 universo=1**, com `acao_indisponivel=1` e subtotal `sem_destino=1`. [Sonda](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/folha/management/commands/sondar_botoes_do_retrato.py:40) · [Cenários sintéticos](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/folha/tests/test_os6_botao_do_dia_c5.py:84)
-
-Os **10 testes novos** falharam por asserção sobre a c4, com zero erros, e passaram na c5. Passaram também **43/43 OS6**, **24/24 fio único** e os quatro aceites sintéticos pela gaveta: J.A 995 em 03/11, J.A 941 em 10/11, J.A 1039 em 19/11 e SP 876 em 31/10. O E3 manteve **138/138 asserts** e passou **75/75** com dublês de infraestrutura. A execução direta do E3 teve um erro de importação do Django. [Resultados](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md) [nao verificado]
-
-**Mutantes.** Os 17 caíram isoladamente por asserção.
-
-- **M01–M04** vetaram o painel quando havia turno, repuseram o ID 59, liberaram decisão com permissão só de leitura e voltaram a gerar **O que destrava** pela foto. [Testes da gaveta](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/folha/tests/test_os6_botao_do_dia_c5.py:39) [nao verificado]
-- **M05–M07** suprimiram o formulário direto de geofence, dispensaram GPS válido e desligaram o template da guarda compartilhada. [Teste de geofence](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/folha/tests/test_os6_botao_do_dia_c5.py:71) [nao verificado]
-- **M08–M11** aceitaram pergunta de outra data, reutilizaram a disponibilidade entre datas, zeraram o subtotal de `acao_indisponivel` e fizeram o cabeçalho perder a disputa eleita fora da carga. [Testes do cartão](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/folha/tests/test_os6_botao_do_dia_c5.py:84) [nao verificado]
-- **M12–M15** fundiram datas na lavra, contaram o turno do Calendário como dia extra, descartaram a segunda linha do colaborador e esconderam da sonda uma data extra devolvida pelo leitor. [Testes do universo](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/folha/tests/test_os6_botao_do_dia_c5.py:151) [nao verificado]
-- **M16–M17** aceitaram um verbo vigente divergente e liberaram à Supervisão o cartão de DP. [Teste do verbo](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/folha/tests/test_os6_botao_do_dia_c4.py:48) · [Teste de permissão](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/folha/tests/test_os6_botao_do_dia_c3.py:77) [nao verificado]
-
-O caso c4 do Calendário agora exige `sem_portao` quando o painel existe e o perfil só pode ler Ausências. A confirmação da suíte e do RED cabe ao Code, seguida da verificação do opus. A mensagem do commit está em `msg_c5.txt`. Suíte Django completa, cliques, relavratura e placar em produção **[nao verificado]**. [Teste atualizado](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/folha/tests/test_os6_botao_do_dia_c4.py:131) · [r.md](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:1) · [msg_c5.txt](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/msg_c5.txt:7) [nao verificado]
-
-_10366 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10370 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
