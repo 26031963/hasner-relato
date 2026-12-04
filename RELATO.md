@@ -1,6 +1,8 @@
-PAREI: censo-B3-NAO-SEI-TRIAGEM | espera Codex -- logs/B3-NAO-SEI-TRIAGEM/censo1336 (leitura, slot 1, lancado 13:27); o construtor opus (copia /home/ronald/wt-opus-b3-nao-sei-132831) abre com o brief
+PAREI: censo-GRADE-FONTE-EM-DADOS | espera Codex -- RESPONDIDA por PRE-APROVADO (b) (13:38; brief_c1b.md com os rotulos do censo, juiz do censo vazio, construtor c1 passou o CENSO, slot 2)
 
-PAREI: censo-B3-NAO-SEI-TRIAGEM | espera Codex
+PAREI: censo-B3-NAO-SEI-TRIAGEM | espera Codex -- logs/B3-NAO-SEI-TRIAGEM/censo1336 (leitura, slot 1, lancado 13:27); o construtor opus (copia /home/ronald/wt-opus-b3-nao-sei-132831) abre com o brief -- RESPONDIDA por PRE-APROVADO (b) (13:38; censo1336 rc 0 achado colhido, brief_c1.md fechado no juiz do censo, construtor opus lancado na wt-opus-b3-nao-sei-132831)
+
+PAREI: censo-B3-NAO-SEI-TRIAGEM | espera Codex -- RESPONDIDA por PRE-APROVADO (b) (13:38; censo1336 rc 0 achado colhido, brief_c1.md fechado no juiz do censo, construtor opus lancado na wt-opus-b3-nao-sei-132831)
 
 RESPONDIDA por QUATRO-B-0412-1335 item (3) (13:36; ! motor :2603-2608 + juiz vao_da_jornada nasce, obra VAO-DA-JORNADA-JUIZ depois do pouso da RAMO2): PAREI: ! DIA-VAO-6H-NO-MOTOR | espera Ronald -- DIA f12 (13:16 rc 0, logs/DIA-DA-BATIDA-JUIZ-UNICO/f12/r.md) parou no passo 0: o vao de 6 h da MotorBase NAO tem autoridade nomeada; e 1 sitio executavel so, literal inline `0 <= _gap_h <= 6` (borda inclusiva) em app/ponto/motor_calculo_v2.py:2607. A lei do QUATRO item (3) manda o fim de jornada usar o MESMO numero e juiz desse vao e PROIBE segundo numero ou juiz de vao; nomear o vao (extrair o predicado do motor para uma autoridade que o motor e o DIA leiam) exige tocar motor_calculo_v2.py = `!` (CLAUDE.md sec.4, PARADA 2). Pedido: `!` para extrair o predicado do vao de 6 h do motor_calculo_v2.py:2603-2608 para uma autoridade nomeada, sem mudar valor (borda inclusiva fica; borda 6 h exatas segue ticket ACHADO-MOTORBASE-VAO-6H). Ate la a DIA fica PARADA nesse item; as demais obras seguem.
 
@@ -12560,6 +12562,14 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 **PERGUNTA DE LEI -- O DIA DA DEMISSAO E APURAVEL COMO FURO? A LEI ESCRITA NAO RESPONDE (10:0x).** Antes de abrir fatia nova fui atras do bug, que pela LEI-AKITA 6 vem primeiro. **NAO HA bug de universo no codigo de HOJE**, e duas leituras dizem isso: (a) `ponto/services/dia_pago.py:259-263` (O140) da linha a TODO dia de furo ainda que sem uma hora -- `_linha(d)` dentro de `for d in (_furos or ())` --, entao furo SEM linha nao existe no codigo de hoje; (b) o gravado da 09 tem **10.759 das 10.893 linhas com `furo_apurado` NULL**, que no idioma declarado na docstring de `lavrar` e `furos_do_motor=None`, *"nao perguntei"*: a 09 foi lavrada por chamador que ainda nao passava furo. E o CLAMP da borda (defeito 2 do `9632cdbd`) explica no maximo **1 dos 28**, porque 27 dos 28 dias TEM celula (`celula_trabalho_true=28`, `sem_celula=1`). Logo criar a linha que falta e **RELAVRAR a 09**, o PROIBIDO da L-092 -- nao e cura de universo, e por isso nao jumpa a fila como bug provado. O QUE SOBRA E PERGUNTA DE LEI, e eu nao a proponho (L-117): **19 dos 28 dias sao exatamente o dia da demissao, e a celula desse dia diz trabalho=True**. O seu corte de 19/10 `DESLIGADO-FORA-DA-JANELA-APOSENTA-A-LINHA` **nao responde**: ele e literal sobre `data_demissao` **ANTERIOR** a janela (*"sai do universo de derivacao"*), e aqui a demissao cai DENTRO da competencia. Se o dia da demissao e previsto, o furo e real e o dono e CADASTRO/BATIDA; se nao e, o motor chama furo **19 dias que nao existem** -- e ai o furo mente para todo desligado da frota, nao so na 09. A fila SEGUE (PAREI-DE-LEI-NAO-DEVOLVE-TURNO): a linha esta no BACKLOG (`MOTOR-CHAMA-FURO-DIA-QUE-A-LAVRATURA-DA-09-NAO-COBRE`) e **nada se aplica na 09**.
 
 ## ALARMES DA ESTEIRA
+
+**04/12 13:38:04 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:c1dcb05b15 (2822 car., na trilha privada)
+
+**04/12 13:35:18 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:3fd25f201c (46 car., na trilha privada)
+
+**04/12 13:32:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1619942731 (2211 car., na trilha privada)
+
+**04/12 13:32:26 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2f294f3ee5 (294 car., na trilha privada)
 
 **04/12 13:28:55 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:5c2ca68de6 (58 car., na trilha privada)
 
