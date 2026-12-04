@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 08:51** · publicado em **04/12/2026 08:51** (UTC-3)
+> Ultima resposta processada: **04/12/2026 08:59** · publicado em **04/12/2026 08:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 08:59 · sessao cc69d60a44f3 · ORFAS-FOLHA-E-ALARME · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code revalidar o selo e Opus avaliar as duas chamadas | onde: app/chamados/tests/test_selo_universo_reconciliador.py:122
+
+Removi somente a entrada de `chamados/tests/test_selo_universo_reconciliador.py` de `app/core/tests/testes_sem_relogio.txt:184`.
+
+A leitura encontrou duas chamadas soltas a `timezone.now()` em `app/chamados/tests/test_selo_universo_reconciliador.py:122` e `app/chamados/tests/test_selo_universo_reconciliador.py:132`. O selo considera o arquivo inteiro coberto pelo `freeze_time` presente em `app/chamados/tests/test_selo_universo_reconciliador.py:93`, conforme `app/core/tests/test_selo_teste_sem_relogio.py:28` e `app/core/tests/test_selo_teste_sem_relogio.py:34`.
+
+Mutante descrito: recolocar a entrada na linha removida. `test_a_lista_so_encolhe` deve acusá-la em `app/core/tests/test_selo_teste_sem_relogio.py:72`. Execução do selo e do mutante [nao verificado].
+
+LEI-AKITA: origem=app/core/tests/testes_sem_relogio.txt:184, testemunha=app/core/tests/test_selo_teste_sem_relogio.py:72, RED=test_a_lista_so_encolhe, quem-mais-le=app/core/tests/test_selo_teste_sem_relogio.py:67 e bin/placar_code.sh:458, juizes novos=0, padrao=n/a (instrumento)
 
 ## 04/12 08:51 · sessao ffcd3888f1e5 · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · construtor · origem=Code
 
@@ -645,12 +657,4 @@ A lista segue a ordem registrada dentro de cada raia, apresentada em PRODUTO, ES
 
 **Ponteiro ainda velho.** `BACKLOG:8–9` aponta para `0303-0950`, enquanto a ordem sucessora está em `BACKLOG:1963` e a atualização tem dona em `BACKLOG:2777`. O RELATO das 05:10 ainda menciona moratória de instrumento. O aval vincula o fim ao re-pouso da C7, registrado em `57796e460`. Mantive V6 e B3 tardio como **ENTRA** na fila. Vaga efetiva **[nao verificado]**. `app/docs/BACKLOG.md:8–9`, `app/docs/BACKLOG.md:1963`, `app/docs/BACKLOG.md:2777`, `app/docs/PROMPTS.md:3402`, `app/docs/RELATO.md:559`, `app/docs/RELATO.md:1066`.
 
-## 04/12 07:57 · sessao 500e2354221a · - · - · origem=Ronald (tmux)
-
-0 — abre quanto à lei. A VIGIA espera ordem, com dois bloqueios técnicos na c6. A L-105 exige produto primeiro e instrumento em pouso próprio. A PARADA 5 cobre o encaixe da projeção, e `afirmacoes()` exige `PROVA:` até seis linhas após a afirmação. A LEI-AKITA 1/2/7/8 e as L-060/L-061 sustentam carimbo na origem, contador lido da fonte única e ausência de novo juiz. `logs/VIGIA-ORFAS-NO-ESTADO/PROXIMO.md:1-3`, `logs/VIGIA-ORFAS-NO-ESTADO/c6/ver1/r.md:8,21`, `app/docs/LEIS.md:94-95,131`, `CLAUDE.md:11-16,26-30,177-187`, `.claude/skills/paradas-e-avais/SKILL.md:35-41`, `bin/relato_afirma_com_prova.py:33-48`.
-
-A consulta sobre linha própria foi decidida pela PARADA 5. O item 3 pedia registrar as 17 na RAIZ, o que foi feito. A cura estrutural da RAIZ pousou em `7313080f5`. A incidência nominal das cinco históricas pelas portas permanece [nao verificado]. As candidatas lidas para a RAIZ foram L-007, L-020, L-061, L-099 e C6/C7. O FIO-LE-O-JUIZ e FIO-EXPORTADA-X-O44 dão ao admin a validação de viva em disputa fechada sem reabertura ou push. `app/docs/RELATO.md:616,18987`, `logs/AVAIS-1515/ORFAS-FOLHA-E-ALARME-2711-1200.txt:1`, `app/docs/BACKLOG.md:2120`, `logs/ORFAS-VOLTOU/i23/r.md:23-27`, `app/docs/LEIS.md:65,71,95,122`, `app/core/juizes.py:298-299`, `app/docs/CORTES.md:466,477`.
-
-A decisão histórica da porta individual do col476 com K9 foi respondida. O corte posterior FOLGA-ALCANCA-O-DIA supera “lavrada intocada”, mantém o escritor de folga existente e atribui a consequência por competência a K6. A pergunta sobre o balde do Retrato está registrada na OS6. L-099 resolve o dono CADASTRO e o ato do DP, enquanto a classificação de apresentação tem a questão já registrada no RELATO. `app/docs/RELATO.md:1435,1524,18635-18636`, `app/docs/CORTES.md:660`, `app/docs/LEIS.md:122`, `logs/RAIZ-DA-DISPUTA-17-SEM-PORTA/PROXIMO.md:8-11`.
-
-_10176 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10177 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
