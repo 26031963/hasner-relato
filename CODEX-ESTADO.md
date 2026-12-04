@@ -1,7 +1,35 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 12:11** · publicado em **04/12/2026 12:13** (UTC-3)
+> Ultima resposta processada: **04/12/2026 12:18** · publicado em **04/12/2026 12:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 12:18 · sessao fd7b8fcfe89c · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: sessão roda o controle e os mutantes CDP com Node para o Code e o Opus verificarem | onde: app/core/tests/test_smoke_feriado_chromium_encerramento.py:183
+
+O censo leu **3.683 arquivos e apontou zero lançamentos fora do helper**. O selo usa o comando da chamada, incluindo literais, constantes resolvidas no módulo e variáveis de módulo cujo nome indica a classe do smoke. Os testes cobrem `pexpect`, `pty`, `getattr` dinâmico, reexportações e arquivos sem `smoke` no caminho. A antiga isenção por caminho do próprio helper foi retirada. [Predicado](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_selo_smoke_processo.py:164) · [Censo e assert](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_selo_smoke_processo.py:409) [nao verificado]
+
+**RED-CERTO.** Antes da cura, o censo falhou com `78 != 0`. O caso de comandos alheios à classe recebeu acusações onde esperava `[]`, e o caso `CHROMIUM_BIN` recebeu `[1, 4]` onde esperava só a linha da chamada, `[4]`. Depois da cura, passaram os dez testes do selo e o controle de encerramento do neto. [Casos novos](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_selo_smoke_processo.py:327) · [Controle do neto](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:21) [nao verificado]
+
+- `MUT_SELO_SEM_FILTRO_DE_COMANDO` aceita qualquer comando de um lançador reconhecido. Saiu com `rc=1` pelo `78 != 0` do censo e pelo assert do caso sintético. [Executor](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/smoke_feriado_chromium_mutantes.py:52)
+- `MUT_SELO_SEM_VARIAVEL_NOMEADA` apaga a classificação pelo nome da variável de módulo. Saiu com `rc=1` porque o caso `CHROMIUM_BIN` recebeu `[]` em vez de `[4]`. [Executor](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/smoke_feriado_chromium_mutantes.py:56) · [Assert](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_selo_smoke_processo.py:350)
+- `MUT_SEM_ERRORTEXT` retira a leitura de `errorText` e `MUT_LE_FETCH_APOS_FIM` retira a guarda de encerramento. Ambos seguem no executor e deram `rc=2` nesta cópia por falta de `node`, antes dos asserts. A suíte inteira e a certificação pelo Code e pelo Opus ficam [nao verificado]. [Mutantes CDP](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/smoke_feriado_chromium_mutantes.py:78) · [Chamada ao Node](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:183) [nao verificado]
+
+## 04/12 12:15 · sessao a43dc576f831 · INVENTARIO-GERADOR · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code registrar o commit e reproduzir o RED-CERTO | onde: app/docs/INVENTARIO-GERADOR/r.md:29
+
+Na c11, dados na largura declarada de uma auxiliar ficam fora da contagem. Se um cabeçalho canônico vier colado ao corpo da auxiliar, o parser registra as linhas com forma de obra como `obra sem cabeçalho`. [bin/placar_grade.py:142](/home/ronald/wt-codex-inventario-gerador-005059/bin/placar_grade.py:142)
+
+Os três casos novos falharam por asserção na c10 e passaram na c11. Os mutantes isolados também falharam por asserção, com `rc 1`. [app/docs/INVENTARIO-GERADOR/r.md:9](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:9)
+
+- Inspecionar toda linha auxiliar voltou a recusar `R1` indevidamente. [bin/tests/test_inventario_gerador.sh:823](/home/ronald/wt-codex-inventario-gerador-005059/bin/tests/test_inventario_gerador.sh:823)
+- Repor o `continue` imediato para `auxiliar_grade` voltou a ocultar `O2`, com 0 lidas e 0 recusas. [bin/tests/test_inventario_gerador.sh:836](/home/ronald/wt-codex-inventario-gerador-005059/bin/tests/test_inventario_gerador.sh:836)
+- Trocar `and` por `or` na largura declarada voltou a recusar `SO-GRADE` e `SO-ESTADO`. [bin/tests/test_inventario_gerador.sh:849](/home/ronald/wt-codex-inventario-gerador-005059/bin/tests/test_inventario_gerador.sh:849)
+
+A grade real manteve **469 obras lidas, 0 recusas e 67 complementos**. O selo inteiro passou os **52 casos com `rc 0`**, e o selo do PLACAR também saiu com `rc 0`. [app/docs/INVENTARIO-GERADOR/r.md:23](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:23) [nao verificado]
+
+O commit ficou pendente porque os metadados Git da worktree estão fora das raízes graváveis. A mensagem está pronta no relato, com a linha `LEI-AKITA` e o coautor solicitado. Certificação pelo Code e laudo do opus [nao verificado]. [app/docs/INVENTARIO-GERADOR/r.md:29](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:29) [nao verificado]
 
 ## 04/12 12:11 · sessao 285426ec62ef · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -509,48 +537,4 @@ A tabela dos 12 itens, os arquivos tocados e as linhas `LEI-AKITA` e `OBRA` est�
 
 Os mutantes do feriado trocaram os 240 minutos por `1` e suprimiram a leitura das duas pontas. Nos selos AST, retirei um elo por vez. No censo, omiti `resumo_abertos_do_periodo`. As sondas do card rejeitaram a leitura pela geometria, pelo período bruto e o `False` fixo. A sonda do veto falhou quando retirei a exclusão por sobra vinculada. Os mutantes dos testes ORM reescritos e do Ruff ficam [nao verificado]. [RED e contraprovas](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:18) [nao verificado]
 
-## 04/12 11:28 · sessao 7bafc70452c4 · - · - · origem=Ronald (tmux)
-
-Medição por `decidir` com 2.509 candidatos, 20 vínculos de cobertura amostrada e Git simulado. `bin/regua.sh:23`, `bin/suite_impacto.py:194`, `bin/suite_impacto_mapa.py:273`
-
-| Diff | Base `2b030de3a` | Cura |
-|---|---:|---:|
-| `app/templates/base.html:7` | INTEIRA, 0 labels | INTEIRA, 0 labels |
-| `app/core/tests/test_int_ou_invariantes.py:20` | 2.509 | 25 |
-| `bin/acorda.py:104` | INTEIRA, 0 labels | INTEIRA, 0 labels |
-| `app/ponto/services/dias_em_aberto.py:58` | 2.508 | 867 |
-| `app/core/sanitiza.py:15` | 2.509 | 844 |
-
-Os 25 candidatos do teste tocado são o próprio teste e 24 selos globais. Os três recortes também acrescentam `chamados.tests.e4_catracas`, fora dos 2.509. O curinga caiu de 2.508 para 834 candidatos. `bin/suite_impacto.py:218`, `bin/suite_impacto.py:251`, `bin/selos_globais_da_volta.txt:2`, `bin/suite_impacto_mapa.py:377`
-
-Inventário pós-quarentena e cobertura do mapa noturno [nao verificado].
-
-## 04/12 11:27 · sessao ce8b640c8b7e · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: bloqueia 13 | proximo: corrigir a assinatura do dublê e rerodar a inteira | onde: app/chamados/tests/e3_lu3_apoio.py:86
-
-**B nos 13 blocos do anexo, em 11 métodos.** A f6 (`6904a8968`) passou `ate=_agora` para `CargaDaJanela.turnos`. A carga real aceita `*, ate=None`, mas o dublê compartilhado por esses testes só aceita argumentos posicionais. A chamada direta expõe o `TypeError`. Pela porta plural, o `except` existente registra `calendario: oferta de Resolver dia falhou` e devolve `None`. A tarefa publica `nao_sei` quando recebe esse valor. `app/colaboradores/services/calendario.py:194–203,290` · `app/ponto/turnos.py:3179–3182` · `app/chamados/tests/e3_lu3_apoio.py:86` · `app/chamados/services/tarefa_do_dia.py:799–800,833–841`
-
-**Origem no diff.** A comparação `34be83b7b..dd92391cb` localiza a chamada nova na f6. O diff `6904a8968..dd92391cb` altera só a docstring e o gabarito do caso X, o que exclui A para estes blocos. No main do envelope (`c81ffe959`), a chamada ainda é `turnos(colaborador)`, como na base `34be83b7b`. O diff entre a base e esse main não contém um commit de cura para este caminho, então C não se aplica. A reprodução em memória deu os mesmos 12 FAIL e 1 ERROR na f6 e na f7, com o mesmo `TypeError` e instantes fixos, o que exclui D para os blocos do anexo. `app/colaboradores/services/calendario.py:290` · `app/ponto/tests/test_e4_carga_paridade.py:19–22,129–134` · `app/chamados/tests/test_e3_tarefa_admin_sem_banco.py:29` · `app/ponto/tests/test_resolver_passa_na_frente.py:19`
-
-| Classe | Teste ou subteste | Assert e valor observado no anexo | [nao verificado]
-|---|---|---|
-| B | `test_nao_perguntado_intencional_preserva_o_juiz_da_oferta` | `cal.contexto(...)` levanta `TypeError` por `ate`. Os asserts de oferta `True` e `em_aberto_perguntado is False` ficam por alcançar. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:846–851` |
-| B | `test_M8_carga_inteira_nao_engole_relogio`, `turno_aberto=False` | `assertEqual((fio, rota, acao), ...)` recebeu `('nao_sei', None, None)`, esperava `('admin', 'porta_acao', 'resolver_dia')`. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:762–765` |
-| B | `test_M8_carga_inteira_nao_engole_relogio`, `turno_aberto=True` | Mesmo assert e mesmos valores. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:762–765` |
-| B | `test_RED_resolver_dia_recorta_devolucao_antes_de_reduzir` | `warning.assert_not_called()` recebeu 3 avisos da oferta, esperava 0. O assert seguinte, de `[False, True, False]`, fica por alcançar. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:839–841` |
-| B | `test_falha_c6_capturada_nao_publica_oferta_certa` | `cal.pv.assert_called_once()` contou 0 chamadas, esperava 1. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:791–795` |
-| B | `test_falha_capturada_da_folha_nao_vira_negativa_certa` | `assertTrue(any(... 'dia em aberto falhou' ...))` recebeu `False`, esperava `True`. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:783–787` |
-| B | `test_resolver_dia_so_e_bloqueado_por_c6_com_resposta_ate_agora`, `segundos=0` | `assertEqual` recebeu `{2026-11-07: None}`, esperava `{2026-11-07: False}`. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:799–804` |
-| B | `test_resolver_dia_so_e_bloqueado_por_c6_com_resposta_ate_agora`, `segundos=1` | `assertEqual` recebeu `{2026-11-07: None}`, esperava `{2026-11-07: True}`. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:799–804` |
-| B | `test_c3_viva_com_resposta_segue_sem_oferta` | `_oferta` falha em `warning.assert_not_called()`, com 1 aviso da oferta em vez de 0. O `assertFalse` externo fica por alcançar. `app/ponto/tests/test_resolver_passa_na_frente.py:384–392` |
-| B | `test_c6_competencia_corrente_segue_sem_oferta` | Mesmo assert interno, 1 aviso em vez de 0. O `assertFalse` externo fica por alcançar. `app/ponto/tests/test_resolver_passa_na_frente.py:385,472–476` |
-| B | `test_r2_pergunta_aberta_na_competencia_corrente_oferece_e_resolve` | Mesmo assert interno, 1 aviso em vez de 0. O `assertIs(..., True)` fica por alcançar. `app/ponto/tests/test_resolver_passa_na_frente.py:385,503–506` |
-| B | `test_r3_historico_do_dia_passado_ate_o_fim_da_competencia_da_decisao` | Mesmo assert interno, 1 aviso em vez de 0. O `assertIs(..., True)` fica por alcançar. `app/ponto/tests/test_resolver_passa_na_frente.py:385,511–514` |
-| B | `test_r4_competencia_corrente_sem_pergunta_segue_sem_oferta` | Mesmo assert interno, 1 aviso em vez de 0. O `assertIs(..., False)` fica por alcançar. `app/ponto/tests/test_resolver_passa_na_frente.py:385,523–525` |
-
-**Cura mínima.** Em `calendario_inteiro`, trocar `turnos=lambda *a: turnos` por `turnos=lambda _colab, *, ate=None: turnos`. A correção fica no dublê comum, preserva a lista sintética e os asserts e dispensa `try/except` novo. A grade e o D4 continuam lendo a mesma carga e o mesmo instante. Pela L-073, no caso X às 03h a saída das 07h está fora do corte inclusivo e o turno ainda está vivo até as 11h. O gabarito da f7 fica `turno_aberto_relogio` às 03h e `None` às 08h e às 12h. `app/chamados/tests/e3_lu3_apoio.py:80–87` · `app/colaboradores/services/calendario.py:288–290,684–685` · `app/ponto/status_dia.py:270–274` · `app/docs/LEIS.md:100` · `app/ponto/turnos.py:2075–2084,3002–3004` · `app/ponto/tests/test_e4_carga_paridade.py:19–22,129–134`
-
-**Verificação em leitura.** Com a troca só em memória, passaram os 11 métodos e os dois controles de desconhecimento. O R3 isolado precisou do módulo real `chamados.services.fio` pré-carregado em memória para chegar aos asserts de histórico, pois o dublê de `chamados.models` omite `ChamadoColaborador`. Passou assim na f5, no main do envelope e na f7 com o dublê ajustado. Inteira pós-cura e efeito em produção [nao verificado]. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:773–779,853–861` · `app/ponto/tests/test_resolver_passa_na_frente.py:168–169,511–521` · `app/api/views.py:2533` · `app/chamados/services/fio.py:219`
-
-_10252 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10254 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
