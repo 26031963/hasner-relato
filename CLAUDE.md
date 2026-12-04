@@ -111,7 +111,7 @@ regra dela vale menos por estar la. O gatilho e o `description` do frontmatter.
 - 7b DOSSIE-ANTES-DO-CONSTRUTOR, DEPENDENCIA-PUXA, CONTRATO-DE-INSTRUMENTO -> `fila-e-dossie`
 - 7b PLACAR-DA-S3-CONTA-EXERCICIO e DINHEIRO 1-3 -> `dinheiro-e-exportacao`; DINHEIRO 4 -> `validacao-do-calculo`; DINHEIRO 5 -> `raias-e-pouso`
 - 7b PONTUALIDADE -> `ponto-e-escala`; RELATO 1 -> este arquivo (bloco DE TODO PROMPT), 2-5 -> `relato-e-pendentes`; RELATO 6 (prazo) -> `crons-e-tabuleiro`
-- CLAUSULA PETREA (lista de quem o Codex nao constroi) -> este arquivo, fonte unica
+- CLAUSULA PETREA (quem o Codex nao constroi) -> este arquivo; a LISTA mora so no wrapper (JUIZ-FECHADA + tags, aval 0412-0045)
 - secao 8 MANUTENCAO -> este arquivo; Camada 2 e o `holerite` de 04/09 -> `app/docs/LAPIDES.md` (ponteiros do CLAUDE-MD-ENXUTO-2)
 
 ## 4. ZONAS INVIOLAVEIS
@@ -236,23 +236,17 @@ CODEX item 2 (os itens 1, 3-6 em `codex-e-agentes` e `cura-e-selos`; VAGA-NUNCA-
 CONDUTA GIT (da secao 6; PATCH segue em `raias-e-pouso`):
 - GIT: add por PATH, nunca -A; commit na hora; nunca 2 push simultaneos; pull/reset/checkout/restore so com tar e proposito; nao commitar sem ok. O push do fabricante (`[ASSINATURA-EC-P256]`, `TICKETS: ... lote`) e dele: `git fetch` e olhar antes de empurrar.
 
-## CLAUSULA PETREA (aval CODEX-FAZ-TUDO-PETREA-0412-0025, 04/12 00:25; FONTE UNICA da lista; vale ja)
-O Codex constroi TUDO, inclusive `bin/` (substitui o corte 28/11 "bin/ e kernel so opus"), MENOS a lista abaixo: os arquivos
-que decidem pouso, certificacao ou bloqueio. Diff que toca a petrea = opus constroi e opus final completo carimba; fora dela,
-opus final completo so em MAO UNICA (dinheiro/exportada); mao dupla homologa pela evidencia (RED-CERTO + mutantes + inteira +
-verificador Codex). Vale para toda volta lancada desde 04/12 00:25, e para as em curso a partir da proxima volta. O Codex
-NUNCA muda esta lista (ela mesma mora num arquivo petreo).
-PETREA:
-- `bin/disjuntor.py` (B3, juiz do censo `censo_dos_briefs`, recusas do hook)
-- `bin/codex_pergunta.sh` (guarda do construtor), `bin/codex_admissao.py`, `bin/codex_vagas.conf` (admissao e teto das vagas)
-- `bin/pista_certifica.sh` (certificador), `bin/mao_unica.py` (juiz de mao unica)
-- `bin/deploy.sh`
-- hooks: `bin/hooks.sh`, `bin/pre-push.sh`, `bin/commit_msg.sh`, `bin/hook_stop_fila1.py`, `bin/raspar_publico.py`, `.claude/` (settings, hooks e skills, que sao este mesmo texto de lei)
-- `CLAUDE.md`
-- todo selo de `bin/tests/` que nomeia um dos arquivos acima (o predicado `fechada()` do bloco JUIZ-FECHADA do wrapper)
-Forma viva hoje: o bloco JUIZ-FECHADA de `bin/codex_pergunta.sh` recusa o construtor Codex nos 12 de `bin/` acima, e as tags
-`p_claudemd`/`p_claude` recusam `CLAUDE.md` e `.claude/`. O selo que deixa vermelho o diff do Codex que toca esta lista e a
-FATIA DE SELO da obra CODEX-FAZ-TUDO-PETREA (vaga opus INSTRUMENTO, logo depois da ACORDA); ate ela pousar, a guarda e esse bloco.
+## CLAUSULA PETREA (aval CODEX-FAZ-TUDO-PETREA-0412-0045, 04/12 00:45; SUBSTITUI INTEIRO o CODEX-FAZ-TUDO-PETREA-0412-0025; obra CODEX-FAZ-TUDO-PETREA; vale ja)
+O Codex constroi TUDO, inclusive `bin/` (substitui o corte 28/11 "bin/ e kernel so opus"), MENOS a PETREA. A PETREA E a lista
+fechada do CODEX-FAZ-TUDO-WRAPPER-2 (29/11) e mora SO no wrapper -- fonte unica, nao se copia aqui, NAO nasce segunda lista:
+o bloco JUIZ-FECHADA de `bin/codex_pergunta.sh` (`FECHADA` + `fechada()`: os 12 de `bin/` e todo selo de `bin/tests/` que nomeia
+um deles, lido tambem por `bin/disjuntor.py::juiz_fechada`) mais as tags `p_claudemd`, `p_claude` e `p_git` do `_INVENTARIO_PY`
+(`CLAUDE.md`, `.claude/`, `.git*`). O Codex NUNCA muda a lista. Diff que toca a petrea = opus constroi e opus final completo
+carimba; fora dela, opus final completo so em MAO UNICA (dinheiro/exportada); mao dupla homologa pela evidencia (RED-CERTO +
+mutantes + inteira + verificador Codex). Vale para toda volta lancada desde 04/12 00:45.
+O wrapper JA BARRA o diff do Codex que toca a petrea: o inventario roda no pre-check e de novo no fim da volta
+(`codex_pergunta.sh` `#G:py_iso_fim`, rc 3), selo `bin/tests/test_wrapper2_lista_fechada.sh`; por isso a FATIA DE SELO
+condicional do aval nao nasce (DECIDIDO PELA LEI do proprio aval, contestavel).
 No CODEX item 2 (bloco DE TODO PROMPT), o trecho "o OPUS constroi SO a lista fechada de `bin/`..." fica SUBSTITUIDO por esta clausula no que diz quem constroi.
 
 ## 8. MANUTENCAO DESTE ARQUIVO
