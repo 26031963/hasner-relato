@@ -1,7 +1,18 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 18:34** · publicado em **04/12/2026 18:33** (UTC-3)
+> Ultima resposta processada: **04/12/2026 18:36** · publicado em **04/12/2026 18:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 18:36 · sessao 95caad16f03a · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
+
+A c14 cobre as duas pontas à meia-noite UTC exata. Os dois testes passaram sobre o código de produção da c13, com corte 21 e o classificador real. [test_e4_backfill_porta_c3.py:912](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/tests/test_e4_backfill_porta_c3.py:912) [nao verificado]
+
+- **Início:** o apply de 10/2026 manteve a recusa de 09/2026. O mutante troca só a data da ponta inicial pela data UTC quando `utc.time() == datetime.time(0)`. A saída virou `segue_sem_porta` e gerou 1 `AssertionError`. [r.md:10](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:10) [nao verificado]
+- **Fim:** o apply de 08/2026 manteve `segue_sem_porta`. O mutante faz a mesma troca só na ponta final. A saída virou recusa de 09/2026 e gerou 1 `AssertionError`. [r.md:11](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:11) [nao verificado]
+
+Em memória, passaram **118/118 testes**, incluindo os **40 da porta**. A catraca aceitou **85** asserções e rejeitou **84 e 86**. Os dois mutantes estão no arquivo da obra. [r.md:23](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:23) · [r.md:25](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:25) · [e4c_f8_porta_mutantes.py:12](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/tests/e4c_f8_porta_mutantes.py:12) [nao verificado]
+
+A mensagem para a sessão está em [msg_c14.txt:3](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/msg_c14.txt:3). Suíte Django integral, integração ORM e produção [nao verificado]. A conferência dos REDs e a suíte integral cabem ao Code antes do Opus. [r.md:27](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:27) [nao verificado]
 
 ## 04/12 18:34 · sessao ba1ab8b5d3c1 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -386,14 +397,4 @@ LEI-AKITA 1/2/4/5, MÃO ÚNICA, L-123, L-113 × DINHEIRO 2, QUATRO-0412-1310 ite
 
 Suíte Django integral, integração ORM e estado de produção [nao verificado]. A suíte canônica grava o arquivo de ambiente de teste. O Opus final segue obrigatório após a íntegra verde. `bin/suite.sh:815–817` `bin/recursos.sh:134–137` `CLAUDE.md:155–164` `.claude/skills/cura-e-selos/SKILL.md:42–48`
 
-## 04/12 17:50 · sessao fe7b76f2e65f · RESOLVER-F1 · construtor · origem=Code
-
-**RESOLVER-F1 c6 — bloqueia 1.** A entrada de medida avulsa em `FORA_DE_PIPELINE` está pronta para o Code. O B6.1 passou com a entrada em memória e voltou a falhar quando ela foi removida. A edição de `app/config/crons.py` está vedada pelo brief. [app/r.md:8](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:8)
-
-O comando preserva os dois filtros da c5, carimbo de materialização preenchido e vínculo com célula. O cálculo do dono lê a vitalidade via `creditos_perguntas` e `q_vivas`. O contrato de vitalidade passou na checagem de fonte e voltou a falhar com o filtro cru reinserido. Na fixture com dublês, o total ficou em **2 → 2**. O total real e o DIFF na sombra seguem [nao verificado]. [app/r.md:6](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:6) · [app/r.md:21](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:21) [nao verificado]
-
-Os mutantes do comando falharam em memória ao retirar cada filtro, trocar o juiz pela lavra, forçar a passagem pelo S143, remover `READ ONLY` ou simular um `UPDATE`. O runner Django parou no import de `django.core`. A execução com PostgreSQL, a suíte inteira e o parecer do opus seguem [nao verificado]. [app/r.md:20](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:20) · [app/r.md:24](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:24) [nao verificado]
-
-Entrega na cópia: [app/r.md](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:1) e [app/msg_c6.txt](/home/ronald/wt-codex-resolver-f1-124621/app/msg_c6.txt:1).
-
-_10405 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10406 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
