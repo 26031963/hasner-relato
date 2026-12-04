@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 02:39** · publicado em **04/12/2026 02:38** (UTC-3)
+> Ultima resposta processada: **04/12/2026 02:49** · publicado em **04/12/2026 02:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 02:49 · sessao f8356e190397 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code rodar o RED Django e a suite, colher o parecer do opus e registrar o commit na copia | onde: bin/codex_pergunta.sh:809
+
+O checklist e a captura usam `filtro_colaborador_teste`. Em `juliani`, a captura classifica todos os colaboradores antes da máscara, em transação somente leitura, e grava apenas pares `[pk, bool]` em arquivo privado. O carimbo registra `SOMBRA_DUMP_SHA256` sobre o fluxo entregue ao `pg_restore`. Se a captura falha, `refazer()` imprime `CAPTURA-TESTE: ausente <motivo>` e segue para a máscara. `app/ponto/management/commands/checklist_golive.py:14,105` · `bin/sombra.sh:236,255,262,352,374,391,428`
+
+Após gravar `OK`, `bloco()` publica por rename atômico o JSON com o SHA-256 dos bytes finais do carimbo. O caminho no host é `$RAIZ/logs/sombra/teste_pre_mascara.json`, visível no container como `/sombra/teste_pre_mascara.json`. O vínculo com `/diff_frota` e a classificação real do `950` estão [nao verificado]. `bin/sombra.sh:81,190,291,311,530`
+
+**RED-CERTO**
+
+- **Django.** O teste consulta `Colaborador` sem prefixo e `Batida` com `colaborador__`, usando `Cadastro Teste Interno` e um controle negativo. O mutante remove `filtro_colaborador_teste` e restaura o lookup inline, deixando o import do teste sem o símbolo. Confirmei a ausência do símbolo na base e validei o retorno da função isolada nos dois modos. Execução do ORM e RED Django [nao verificado], pois `django.test` está indisponível no Python da cópia. `app/ponto/tests/test_checklist_golive_filtro.py:6,11,23` · `app/ponto/management/commands/checklist_golive.py:14,105`
+- **Host.** O selo passou com a cura e falhou na base. Também falhou ao mover a captura para depois da máscara, acrescentar uma terceira coluna à consulta ou ao JSON, remover a validação de dois campos e apagar a chamada de publicação após `OK`. Uma simulação com comandos substituídos confirmou o SHA do fluxo e a continuidade da máscara quando a captura falha. `bin/tests/test_sombra_captura_teste.sh:30,36,46,69,81` · `bin/sombra.sh:352,374`
+
+O diff ficou na cópia. A regra do construtor proíbe `git commit`. A linha para o commit do Code usa `fonte unica`, termo do Glossário. `bin/codex_pergunta.sh:809` · `app/docs/GLOSSARIO.md:11`
+
+```text
+LEI-AKITA: origem=checklist_golive.py:101, testemunha=filtro_colaborador_teste, RED=test_checklist_golive_filtro.py + test_sombra_captura_teste.sh, quem-mais-le=checklist_golive.py + bin/sombra.sh (predicado) / intervalo_dia_coleta.py (leitor previsto do JSON), juizes novos=0, padrao=fonte unica
+```
+
+## 04/12 02:48 · sessao 1e34ad0d9366 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code rodar o RED-CERTO com Node | onde: app/core/tests/test_smoke_feriado_chromium_encerramento.py:123
+
+- **Prazo.** Aos 30 s, o driver publica um único JSON com motivo de infraestrutura, mesmo com `Page.navigate` pendente e com ou sem `pronto`. `publica()` emite o único `fim`, que aciona `kill()`. `app/core/tests/smoke_feriado_chromium.js:37`, `app/core/tests/smoke_feriado_chromium.js:133`
+- **Pipe.** A cura ficou no driver porque ele arbitrava por leitura. Agora o primeiro quadro que determina o resultado encerra a decisão. Um erro Fetch seguido de `pronto` conserva o diagnóstico do primeiro erro e `pronto: false`, em uma ou duas leituras. O dublê faz duas escritas e o teste força duas entregas ao driver. `app/core/tests/smoke_feriado_chromium.js:56`, `app/core/tests/chromium_cdp_de_teste.py:73`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:75`
+
+**RED e mutantes.**
+
+- **Prazo com navegação pendente.** O teste exige um JSON, um `fim` e a saída por `SIGTERM` dentro de 10 s. Em memória, a base e o mutante que reinsere `if (!navegacaoConcluida) return;` no timer só publicaram após o resgate do dublê, com motivo de saída em vez de prazo. A cura passou com e sem `pronto`. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:68`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:129`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:162`
+- **Divisão das leituras.** O mutante agenda `falha()` em microtarefa e troca o `return` por `continue` no quadro de erro. Em memória, a base e o mutante falharam na leitura única, com um e dois erros. A cura publicou o mesmo diagnóstico nas duas divisões. `app/core/tests/smoke_feriado_chromium.js:66`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:177`
+
+O diff acrescenta zero `try/except` e zero `try/catch`. A suíte parou ao tentar iniciar `node`, ausente na cópia. Pipes e sinais reais, RED-CERTO e certificação pelo Code e pelo Opus [nao verificado]. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:123`
+
+As alterações ficaram na cópia sem commit, conforme a proibição explícita do brief. Assunto preparado `SMOKE-CHROMIUM-ENCERRA-0 c6: publica no prazo e arbitra por quadro CDP`. `app/core/tests/smoke_feriado_chromium.js:39`
+
+LEI-AKITA: origem=app/core/tests/smoke_feriado_chromium.js:39, testemunha=app/core/tests/test_smoke_feriado_chromium_encerramento.py:162 e :177, RED=reproduzido em memória e certificação [nao verificado], quem-mais-le=app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:581 e app/core/tests/test_smoke_clique_ausencia_efeito.py:167, juizes novos=0, padrao=escritor unico.
 
 ## 04/12 02:39 · sessao 0a5cad9f0c5d · SMOKE-CHROMIUM-ENCERRA-0 · verificador · origem=Code
 
@@ -569,76 +606,4 @@ O teste avança por comandos, EOF e sinal, sem `sleep`. Os 10 s são o limite ex
 
 **7. Mão dupla.** Executei `mao_unica` sobre os três caminhos do delta fornecido, com o registro de juízes da cópia. Retornou `False`, mão dupla. O delta não toca dinheiro, célula, export nem fechamento. A classificação da árvore Git completa do commit fica [nao verificado]. (`bin/mao_unica.py:23`, `bin/mao_unica.py:28`, `bin/mao_unica.py:199`, `bin/mao_unica.py:220`)
 
-## 04/12 01:30 · sessao f11a24d5f73e · FIO-DUP-BUG31-PAI · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: provar a recusa em seco e conferir o corpo do commit | onde: app/chamados/tests/test_laco_hx_x_bug31.py:169
-
-A cura está na origem prevista pelo brief. A retratação do pai pula o BUG 31 na retenção prévia e chega ao `reconciliar()`. O vigia usa a mesma retenção e chama `reconciliaria()`. Os dois chegam ao mesmo gate O168, que lê `perguntas_que_seguram_csf`, a lista usada por `pode_executar_csf`. O diff aproveita o predicado de categoria e os escritores existentes. `app/chamados/reconciliador.py:452`, `app/chamados/reconciliador.py:591`, `app/chamados/reconciliador.py:609`, `app/chamados/management/commands/reconciliar_chamados.py:79`, `app/chamados/models.py:679`, `app/chamados/models.py:689`, `app/chamados/models.py:738`, `app/chamados/models.py:748`, `app/ponto/supra_juiz.py:589`
-
-### PRONTO e bloqueios
-
-| Item | Verificação |
-|---|---|
-| 1. RED pela regra | O teste monta o pai persistido e aberto, a disputa vinculada, o turno encerrado e a resposta com instante e texto, sem consumo, em destino terminal. Exige a recusa O168, a nota com o ID e zero trilhas BUG 31. O vermelho na base consta no placar. `app/chamados/tests/test_laco_hx_x_bug31.py:64`, `app/chamados/tests/test_laco_hx_x_bug31.py:81`, `app/chamados/tests/test_laco_hx_x_bug31.py:120`, `app/chamados/tests/test_laco_hx_x_bug31.py:141`, `red_placar.txt:1` |
-| 2. Cura na origem | Feito. `tem_guarda_de_conversa_no_reconciliar()` resolve a aplicabilidade. O168 resolve o veredito. A retenção por justificativa alheia continua aplicável. `app/chamados/reconciliador.py:452`, `app/chamados/reconciliador.py:457`, `app/chamados/models.py:726`, `app/chamados/models.py:738` |
-| 3. Chamado comum | Feito. A guarda O168 é falsa pela categoria, e o teste exige `(False, 'retencao')` e trilha BUG 31 com o ID da pergunta. `app/chamados/tests/test_laco_hx_x_bug31.py:175` |
-| 4. Mutante que devolve o BUG 31 ao pai | O placar registra as duas falhas esperadas. A asserção exata de cada execução fica [nao verificado]. `red_placar.txt:5`, `app/chamados/tests/test_laco_hx_x_bug31.py:148`, `app/chamados/tests/test_laco_hx_x_bug31.py:169` |
-| 5. Módulo, vizinhos e Ruff | O laudo informa Ruff e 15 casos sem ORM. O vínculo da inteira de 18.820 testes com este SHA, a cobertura do módulo e vizinhos com ORM e o uso de `app/ruff.toml` ficam [nao verificado]. `c1_r.md:5`, `app/ruff.toml:1` |
-| 6. Commit e LEI-AKITA | `juiz unico` é termo válido e o diff o realiza para a retratação do pai. A cópia veio sem metadados Git. Corpo do commit, base e coautoria ficam [nao verificado]. O laudo informa `commit=nao-gerado`. `app/docs/GLOSSARIO.md:12`, `app/docs/PLANO-PADROES.md:58`, `CLAUDE.md:57`, `c1_r.md:9` |
-
-**Bloqueio 1 — o teste do vigia aceita erro como recusa.** Executei o laço do comando em memória, sem ORM. Com `reconciliaria()` devolvendo `False`, houve uma chamada, zero mortos, um retido e zero erros. Com `reconciliaria()` levantando `RuntimeError`, houve uma chamada, zero mortos, zero retidos e um erro. As asserções atuais aceitam os dois resultados. Falta exigir `retidos=1` e `erros=0`, e comprovar a execução do módulo e dos vizinhos com ORM. `app/chamados/tests/test_laco_hx_x_bug31.py:164`, `app/chamados/management/commands/reconciliar_chamados.py:75`, `app/chamados/management/commands/reconciliar_chamados.py:107`, `app/chamados/management/commands/reconciliar_chamados.py:116`
-
-**Bloqueio 2 — falta a prova do selo no commit.** Os três blobs da cópia conferem com o lado novo do diff. Isso valida o código avaliado. A linha `LEI-AKITA` no corpo do commit, exigida para pouso, fica [nao verificado]. `delta.diff:1`, `CLAUDE.md:57` [nao verificado]
-
-### Censo dos leitores
-
-Usei `rg` sobre os fontes da cópia porque `git grep` depende dos metadados Git, que ficam [nao verificado].
-
-| Leitor | Autoridade que lê |
-|---|---|
-| Retratação S128, vigia e materialização do pai | O168 nos três. Na materialização, o destino comum continua no BUG 31. `app/chamados/reconciliador.py:591`, `app/chamados/management/commands/reconciliar_chamados.py:79`, `app/chamados/services/materializacao.py:1378` |
-| Executor CSF e contador de pais segurados | Chamam `pode_executar_csf` diretamente. O executor consulta antes de tentar retratar. O contador usa a trilha para selecionar candidatos e o juiz para o veredito atual. `app/ponto/management/commands/supra_juiz.py:257`, `app/ponto/management/commands/supra_juiz.py:279`, `app/chamados/juizes.py:2733` |
-| `encerrar_com_retencao` e portão de rejeição | Continuam lendo `retencao_da_retratacao` pelo caminho padrão, com BUG 31. Após a retratação bem-sucedida, o Fix A reaproveita a decisão anterior. `app/chamados/reconciliador.py:541`, `app/ponto/services/justificativa.py:343`, `app/chamados/reconciliador.py:617` |
-| HX | **Ainda decide sobre o pai.** Lê BUG 31 para tentar reabrir o pai fora de `VIVOS` de uma disputa aberta. Compartilha o predicado de veredito com O168 e usa o universo de crédito do BUG 31. `app/chamados/services/disputa_emissao.py:2148`, `app/chamados/juizes.py:2241`, `app/ponto/supra_juiz.py:573` |
-| I12r | Lê BUG 31 e confere sua trilha. O filtro de módulo exclui o pai do brief. Se a categoria for `disputa_supervisao` e o módulo for de turno, o filtro admite o chamado. Ocorrência dessa combinação em produção [nao verificado]. `app/chamados/management/commands/auditar_invariantes_chamados.py:12`, `app/chamados/management/commands/auditar_invariantes_chamados.py:123`, `app/chamados/management/commands/auditar_invariantes_chamados.py:987`, `app/chamados/models.py:728` |
-
-Os leitores do predicado `respostas_sem_veredito` incluem `pode_fechar` e `fechar`, o reconciliador de disputas, `validar_classe_a`, competência trancada, fila por causa, ficha e desligamento. `lastro` e `detectar_intervalo_ausente` leem `reconciliaria()` em seus recortes. `app/chamados/models.py:2086`, `app/chamados/models.py:2208`, `app/chamados/reconciliador.py:1327`, `app/chamados/management/commands/validar_classe_a.py:70`, `app/chamados/services/competencia_trancada.py:126`, `app/chamados/services/fila_por_causa.py:226`, `app/colaboradores/services/ficha.py:169`, `app/colaboradores/services/desligamento.py:185`, `app/ponto/services/lastro.py:318`, `app/ponto/management/commands/detectar_intervalo_ausente.py:139`
-
-### RED, bordas e escopo
-
-- **RED e mutantes.** A base e `MUT_O168_TRUE` deixam a retenção BUG 31 cortar o fluxo antes da recusa O168 e antes da chamada seca. `MUT_VIGIA_SEM_RECONCILIAR` reproduz esse corte só no vigia. `MUT_CONTRA_TODO_S128` registra quatro falhas compatíveis com a perda da retenção comum e de sua trilha. O placar registra `failures` e um GREEN. Tracebacks e patches dos mutantes ficam [nao verificado], portanto o motivo exato de cada falha executada também fica [nao verificado]. `red_placar.txt:1`, `red_placar.txt:4`, `red_placar.txt:5`, `red_placar.txt:8`, `red_placar.txt:10`, `app/chamados/tests/test_laco_hx_x_bug31.py:148`, `app/chamados/tests/test_laco_hx_x_bug31.py:169`, `app/chamados/tests/test_laco_hx_x_bug31.py:184`, `app/chamados/tests/test_laco_hx_x_bug31.py:250`
-- **Disputa sem pai.** O vínculo é anulável e HX pula a disputa sem chamado-pai. Uma resposta sem veredito ainda entra pelo destino se ele for o alvo consultado. `app/chamados/models.py:1923`, `app/chamados/services/disputa_emissao.py:2152`, `app/ponto/supra_juiz.py:573`
-- **Pai terminal ou respostas consumidas.** O motor barra nova transição de pai terminal. Resposta validada ou materializada sai da lista. Se ainda sobrar uma irmã com instante e texto e sem consumo, ela segura pelo O168, inclusive se o destino dela estiver vivo. A liberação por conversa ainda passa pelas demais guardas de fechamento. Execução dessas bordas com ORM [nao verificado]. `app/chamados/catalogo/motor.py:111`, `app/chamados/models.py:700`, `app/chamados/models.py:713`, `app/chamados/models.py:2072`, `app/chamados/juizes.py:1671`, `app/ponto/supra_juiz.py:573`
-- **Pai de outro tipo.** Fica no BUG 31. Irmã pendente creditada ao chamado retém, e irmã consumida sai pelo mesmo predicado de veredito. `app/chamados/models.py:728`, `app/chamados/reconciliador.py:452`, `app/chamados/juizes.py:2241`, `app/chamados/models.py:2072`
-- **Brief sem except.** Zero `try` e zero `except` novos no diff, conferidos pela AST dos três arquivos antes e depois. O `except Exception` preexistente do vigia absorve a exceção e incrementa `erros`; com `--alarme`, o erro entra no total que pode terminar com código 2. `delta.diff:1`, `app/chamados/management/commands/reconciliar_chamados.py:82`, `app/chamados/management/commands/reconciliar_chamados.py:116`
-- **Mão dupla.** Executei `mao_unica` sobre os três caminhos do diff anexado. Retornou `False`, mão dupla. Zero caminhos protegidos de dinheiro, célula, export ou fechamento. O diff muda o encaminhamento do **fechamento de chamado** ao gate existente. Efeito em produção [nao verificado]. `delta.diff:1`, `bin/mao_unica.py:22`, `bin/mao_unica.py:199`, `bin/mao_unica.py:220`, `app/chamados/reconciliador.py:591`
-
-O rodapé usa o SHA informado, o RED e o mutante do placar e `rc=1` para esta pré-verificação. Metadados do SHA [nao verificado]. `red_placar.txt:1`, `red_placar.txt:5`, `CLAUDE.md:59`
-
-C1-BUG31: commit=f86700dfeeb50e4bca6fa25e2583370ee174999f red=vermelho mutante=morre rc=1
-
-## 04/12 01:23 · sessao 1f72140c35ad · INVENTARIO-GERADOR · verificador · origem=Code
-
-RESUMO: bloqueia 5 | proximo: ligar as duas fontes ao RELATO, corrigir a promoção e reforçar o selo | onde: bin/gerar_inventario.py:468
-
-O PRONTO exige regeneração automática após pouso real, com `donos ESTRUTURA: N` no topo. A cópia confirma o contador e o encaixe no timer. A regeneração após pouso real está [nao verificado]. [app/docs/BACKLOG.md:2311] [bin/gerar_inventario.py:391] [bin/relato.sh:112] [bin/hasner-relato.service:15] [nao verificado]
-
-### Cinco bloqueios
-
-1. **Última suíte.** O RELATO chama o gerador só com `--se-novo-deploy`. A suíte vem de `--suite` ou `INVENTARIO_SUITE`, e a unit da cópia não fornece nenhum dos dois. A autoridade do veredito da rodada é o recibo com SHA e o log do job consumidos por `bin/suite.sh`. O registro da C3 comprova um recorte histórico, com totais e classes vermelhas. O artefato vigente que entrega a última suíte por ID completo ao gerador está [nao verificado]. [bin/relato.sh:117] [bin/gerar_inventario.py:173] [bin/gerar_inventario.py:468] [bin/hasner-relato.service:15] [bin/suite.sh:630] [bin/suite.sh:643] [bin/suite.sh:661] [app/docs/RELATO.md:16371]
-2. **DIFF DP.** A mesma chamada depende de `--diff-dp` ou `INVENTARIO_DIFF_DP`. A cópia cita `diff_dp_comp10.md` no despacho e `causas_diff_comp10.md` no laudo posterior. O agregado raspado vigente, seu esquema e a fonte da competência 11 estão [nao verificado]. Sem o arquivo agregado, o gerador devolve 75. Com agregado válido e uma competência em falta, emite `sem DP`. [bin/relato.sh:117] [bin/gerar_inventario.py:80] [bin/gerar_inventario.py:192] [bin/gerar_inventario.py:469] [app/docs/PROMPTS.md:3174] [app/docs/RELATO.md:16481]
-3. **Promoção parcial.** O gerador troca os arquivos locais um por um. Em memória, uma falha no segundo `os.replace` deixou `nascentes.md` trocado e a lista com o carimbo antigo. No destino, simulei sucesso do gerador e falha no segundo `mv`. A lista já havia sido promovida quando o RELATO saiu com 1, antes do commit e do push. O diretório público de trabalho ficou com uma rodada mista. [bin/gerar_inventario.py:50] [bin/gerar_inventario.py:415] [bin/relato.sh:118] [bin/relato.sh:142] [bin/relato.sh:204] [nao verificado]
-4. **Espera por fonte ilegível.** Ausência e histórico vazio chegam a `sem fonte` com 75. Bytes UTF-8 inválidos no histórico ou na suíte fizeram a rodada sair com 1 antes de gravar. JSON malformado também propaga a exceção do leitor. A retenção funciona nesses casos, mas o estado de espera 75 fica incompleto. [bin/gerar_inventario.py:76] [bin/gerar_inventario.py:80] [bin/gerar_inventario.py:93] [bin/gerar_inventario.py:439] [bin/gerar_inventario.py:480] [nao verificado]
-5. **RED e selo de integração.** O RED anterior ao código relatado no laudo foi por script e chamada ausentes. Ele não demonstra uma rodada executável que viola a regra. O selo atual recorta o RELATO antes da raspagem geral e só procura uma ocorrência de `INVENTARIO_PATHS` depois do `git add` geral. Verifiquei que retirar somente o `git add` do inventário ou somente seus caminhos do `git commit` passa pelos predicados e deixa o bloco executado pelo selo intacto. O selo também não exercita a continuação do RELATO com gerador em 75. A ordem histórica entre aprovação do contrato, escrita do selo e implementação está [nao verificado]. [app/docs/INVENTARIO-GERADOR/r.md:13] [bin/tests/test_inventario_gerador.sh:241] [bin/tests/test_inventario_gerador.sh:277] [bin/relato.sh:195] [bin/relato.sh:205] [app/docs/RELATO.md:17566] [nao verificado]
-
-### Conferências do restante do brief
-
-- **Derivação e formatos.** A leitura local encontrou 64 casos em quatro módulos e sete linhas com dono `ESTRUTURA`. O gerador rejeita etiqueta ausente, incompleta ou duplicada com ID e `arquivo:linha`, cruza a suíte pelo ID completo e mantém `falha`, `erro` e `skip` explícitos. Emite lista, nascentes e `por_frente.md` da mesma rodada, com contador, carimbo e hora no topo. Carimbo igual preservou bytes e mtime na reprodução em memória. `--check` só compara. O encaixe está sob a trava existente, após o PLACAR e antes da raspagem geral. [bin/gerar_inventario.py:128] [bin/gerar_inventario.py:173] [bin/gerar_inventario.py:391] [bin/gerar_inventario.py:429] [bin/tests/test_inventario_gerador.sh:176] [bin/relato.sh:27] [bin/relato.sh:112] [nao verificado]
-- **Acervo e ESPINHA-E.** As fixtures preservaram perguntas, sondas e X1/X2 em duas rodadas. O código copia o acervo que recebe e aceita qualquer acervo não vazio. A integridade do legado real está [nao verificado]. O par da ESPINHA-E mantém a ordem da grade, filtra `NO AR hoje` e usa os mesmos 12 campos em Markdown e JSON. A foto histórica e a aderência integral ao contrato de saída separado estão [nao verificado]. [bin/gerar_inventario.py:53] [bin/gerar_inventario.py:252] [bin/gerar_inventario.py:333] [bin/gerar_inventario.py:408] [bin/tests/test_inventario_gerador.sh:136] [bin/tests/test_inventario_gerador.sh:225] [app/docs/GRADE-MESTRA.md:129] [app/docs/RELATO.md:18313]
-- **Os 19 mutantes do laudo.** Recriei 17 em memória. Cada um compilou e caiu pelo predicado da regra correspondente, incluindo o de escrita parcial antes da grade ilegível. No Bash, trocar a chamada por `true` passou em `bash -n` e caiu na procura da chamada. Inserir uma cópia no ramo de raspagem falha também passou em `bash -n` e alcançou o destino que o selo exige preservar. O selo integral cria fixtures em disco. A execução integral e os patches originais dos 19 mutantes estão [nao verificado]. [bin/tests/test_inventario_gerador.sh:5] [bin/tests/test_inventario_gerador.sh:115] [bin/tests/test_inventario_gerador.sh:157] [bin/tests/test_inventario_gerador.sh:176] [bin/tests/test_inventario_gerador.sh:205] [bin/tests/test_inventario_gerador.sh:225] [bin/tests/test_inventario_gerador.sh:244] [bin/tests/test_inventario_gerador.sh:295] [nao verificado]
-- **RELATO com rc 75.** Na execução simulada do Bash, o ramo registrou 75, deixou os caminhos do inventário vazios, passou `RELATO.md` à raspagem geral e chegou ao push simulado. Nessa volta, o ramo de falha do gerador não copia, apaga nem inclui inventário no commit. O RELATO continua sujeito ao seu verificador de prova e às falhas da publicação geral. [bin/relato.sh:65] [bin/relato.sh:116] [bin/relato.sh:156] [bin/relato.sh:172] [bin/relato.sh:195] [bin/relato.sh:204] [nao verificado]
-- **Testemunha e `except`.** O gerador lê o veredito por caso e usa `any(falha/erro)` para conferir o rc recebido. Lê o delta DP pronto e confere a unidade. O total ESTRUTURA conta as linhas emitidas, com dono lido da FILA. Há totais próprios da projeção ESPINHA-E, calculados da GRADE-MESTRA, que também alimenta o PLACAR. São **zero `try/except` novos** no diff, incluindo os heredocs Python. [bin/gerar_inventario.py:97] [bin/gerar_inventario.py:173] [bin/gerar_inventario.py:192] [bin/gerar_inventario.py:373] [bin/gerar_inventario.py:391] [bin/placar_grade.py:69] [bin/relato.sh:126] [bin/tests/test_inventario_gerador.sh:8]
-- **Quem mais lê `relato.sh`.** Usei `git grep --no-index -w relato.sh` na cópia. O chamador é `hasner-relato.service`. Passaram os predicados que leem o script nos selos de CODEX-ESTADO, PLACAR e CLAUDE.md. As chamadas esperadas por CODEX-ESTADO-EVENTO e AFIRMA-COM-PROVA seguem presentes. O selo de privacidade enumera arquivos rastreados e inclui os novos quando entrarem no Git. Regressão no host vivo [nao verificado]. [bin/hasner-relato.service:15] [bin/tests/test_codex_estado.sh:100] [bin/tests/test_placar_grade.sh:210] [bin/tests/test_relato_publica_claude_md.sh:8] [bin/tests/test_codex_estado_evento.sh:28] [bin/tests/test_relato_afirma_com_prova.sh:43] [bin/tests/test_publicacao_sem_nome.sh:58]
-- **LEI-AKITA.** O corpo do commit `30d1ce8d2` está [nao verificado]. A linha disponível está no laudo, usa `LEI-AKITA (...)` e traz `padrao=n/a (instrumento)`. A regra local admite esse valor para instrumento e exige `LEI-AKITA:` no corpo do commit. Para o critério explícito desta verificação, `escritor unico` consta no GLOSSÁRIO e corresponde ao desenho de um produtor para a lista. Sua presença no commit está [nao verificado]. [app/docs/INVENTARIO-GERADOR/r.md:45] [CLAUDE.md:57] [bin/tests/test_lei_akita.sh:85] [app/docs/GLOSSARIO.md:12]
-
-_10122 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10124 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
