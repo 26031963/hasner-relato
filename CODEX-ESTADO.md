@@ -1,7 +1,103 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 10:00** · publicado em **04/12/2026 10:02** (UTC-3)
+> Ultima resposta processada: **04/12/2026 10:07** · publicado em **04/12/2026 10:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 10:07 · sessao a2b3b194bec1 · E4C-F8-FILA-POS-POUSO · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: medir a comp 11 com a sonda | onde: app/chamados/management/commands/backfill_fio_morto_e4b.py:302
+
+O `--aplicar` da E4b recusa a competência 11/2026 em 04/12, antes do censo e da reversão. O dia 29/10 cai na comp 11 para qualquer corte permitido. Em 04/12, a competência corrente é 12/2026 ou 01/2027, conforme o corte da empresa. `--hoje` só altera LISTA e DRY. (`app/ponto/janelas.py:10–33`, `app/ponto/janelas.py:50–63`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:297–316`)
+
+O BACKLOG registra a fatia e o pouso da F8. O RELATO identifica col407 como `passivo_sem_linha` e registra a #51727 como respondida sem validação ou materialização. A cópia de `PROMPTS.md` termina no aval das 09:55. A linha do aval `F8-PASSIVO-0412-1000`, o laudo de 04/12 com os três bloqueios e o estado atual da #51727 no banco ficam [nao verificado]. (`app/docs/BACKLOG.md:1334`, `app/docs/BACKLOG.md:2385`, `app/docs/RELATO.md:4754`, `app/docs/RELATO.md:6169`, `app/docs/PROMPTS.md:3482`)
+
+### 1. Quem classifica e quem diz se o dia segura a folha
+
+- **Passivo.** `tarefa_do_dia()` publica a razão por instância. `_fatos_das_perguntas()` inclui a pergunta no conjunto `passivo` quando `DecisaoPergunta.linhas_da_projecao_sem_linha()` encontra `respondida_em` ou `validada_em` na projeção sem linha correspondente ao mesmo ato e instante, com `ato_em <= agora`. `_pela_decisao()` retorna `('passivo_sem_linha', None)` para esse conjunto, salvo quando a leitura do fio oferece validação administrativa sem validação vigente. Nessa exceção sai `aguarda_validacao`. A sequência vazia é suficiente para faltar a linha de uma resposta carimbada, mas o juiz também reconhece lacunas em sequências que já têm outros atos. (`app/chamados/services/tarefa_do_dia.py:147–166`, `app/chamados/services/tarefa_do_dia.py:443–486`, `app/chamados/services/tarefa_do_dia.py:934–944`, `app/chamados/models.py:4738–4770`)
+- **C6.** A autoridade é `chamados.juizes.pergunta_viva()`. Na tarefa, `expor_admin()` exige `viva_c6` para expor a pergunta. O ramo do marco normal chama `_pela_decisao()` diretamente para a pergunta escolhida. Assim, `C6=True` descreve o caso informado e participa da exposição administrativa, enquanto a razão `passivo_sem_linha` vem da lacuna apontada pela E1. (`app/chamados/juizes.py:919–951`, `app/chamados/services/tarefa_do_dia.py:283–298`, `app/chamados/services/tarefa_do_dia.py:336–368`, `app/chamados/services/tarefa_do_dia.py:668–685`)
+- **Folha.** `folha.fora_da_folha.dias_que_seguram()` responde pela retenção diária por `furo_espelho`. Ela usa `classificar_export()` para identificar quem ficou fora do TXT por esse motivo e `motivos_retencao_celula(..., com_dias=True)` para identificar os dias. O vigia da E4b consome esse mesmo mapa; o retrato da folha também chega a ele por `fora_da_folha()`. A chamada usada na auditoria de 04/12 fica [nao verificado]. (`app/folha/fora_da_folha.py:115–174`, `app/folha/fora_da_folha.py:200–206`, `app/folha/retrato_folha.py:1270–1275`, `app/chamados/services/vigia_fio.py:569–583`)
+
+### 2. Porta existente, reversão e alcance
+
+- **Porta e modos.** `backfill_fio_morto_e4b` lê `passivo_sem_linha` nas instâncias da tarefa e planeja `registrar_decisao`. Sob a trava, chama `DecisaoPergunta.registrar(linhas_da_projecao_sem_linha(...))`. Sem `--competencia` roda em LISTA. Com `--competencia` e sem `--aplicar`, roda em DRY e desfaz a transação. A flag de escrita é `--aplicar`. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:85–103`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:161–164`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:270–314`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:434–455`)
+- **Reversão e trilha.** Com lote executável, grava e relê a fotografia anterior em `logs/FIO-E0-V4-E4B/reversao_e4b_*.json` por padrão, sob a trava e antes do primeiro ato. A reversão da decisão imutável é por ato compensatório. O stdout traz `DIA` e `DIFF` por colaborador, com ato, resultado, campos alterados e valores da apuração antes/depois. A linha `RESPOSTA` guarda o motivo da cópia e tem `ato_por_id=NULL`. O JSON identifica obra, instante e colaboradores, sem campo de operador. O usuário `sistema` é passado ao ramo de materialização. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:59–68`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:161–169`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:352–375`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:464–492`, `app/chamados/services/foto_e4b.py:187–206`, `app/chamados/models.py:4623–4628`, `app/chamados/models.py:4760–4769`)
+- **Alcance da #51727.** O escritor cobre a forma do passivo. A execução em 04/12 é barrada pela competência corrente. Para entrar no plano ordinário, o dia ainda precisa aparecer como `sem_porta` no `censo_alcance`, a tarefa precisa devolver a razão para aquele PK, e a competência do dia precisa estar aberta, com entrega revalidada sob a trava. O estado atual desses filtros para a #51727 fica [nao verificado]. O `backfill_decisoes_pergunta` só mede as linhas de resposta/validação faltantes, e `estoque_ato_x_coluna` é de leitura. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:79–103`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:302–343`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:382–404`, `app/chamados/management/commands/backfill_decisoes_pergunta.py:1–13`, `app/chamados/management/commands/estoque_ato_x_coluna.py:1–19`)
+
+### 3. Sonda para a competência 11/2026
+
+A sonda conta a razão publicada por `tarefa_do_dia`, uma vez por pergunta, e cruza o par colaborador/dia com o mapa de retenção. `timezone.localtime()` fornece o relógio e o dia civil da consulta. O dia impresso é `data_evento`, que já é um `DateField` com a data do turno. Sintaxe conferida em memória. Execução Django e totais reais [nao verificado]. O Python usa uma transação `READ ONLY` e imprime em stdout. O próprio `bin/sonda_leitura.sh` atualiza arquivos em `logs/`, razão pela qual o wrapper ficou sem execução nesta leitura. (`app/chamados/services/tarefa_do_dia.py:259–262`, `app/chamados/services/tarefa_do_dia.py:934–944`, `app/chamados/models.py:2910–2915`, `app/folha/fora_da_folha.py:125–174`, `bin/sonda_leitura.sh:121–135`, `bin/sonda_leitura.sh:235–250`)
+
+```python
+from django.db import connection, transaction
+from django.utils import timezone
+
+from chamados.models import PerguntaDisputa
+from chamados.services.tarefa_do_dia import carga_da_tarefa, tarefa_do_dia
+from colaboradores.models import Colaborador, Empresa
+from folha.fora_da_folha import dias_que_seguram
+from ponto.janelas import janela_fechamento
+
+EMPRESAS = (2, 3, 4)
+MES, ANO = 11, 2026
+
+
+def imprimir_empresa(empresa, agora):
+    # Janela por empresa: app/ponto/janelas.py:54.
+    ini, fim = janela_fechamento(MES, ANO, empresa)
+    perguntas = {
+        pk: (cid, dia, motivo, tipo)
+        for pk, cid, dia, motivo, tipo in PerguntaDisputa.objects.filter(
+            colaborador__empresa_id=empresa.pk,
+            data_evento__range=(ini, fim),
+        ).values_list('pk', 'colaborador_id', 'data_evento', 'motivo', 'tipo_resposta')
+    }
+    pares = sorted({(cid, dia) for cid, dia, _, _ in perguntas.values()})
+    total = 0
+    if pares:
+        colabs = Colaborador.objects.select_related('empresa').in_bulk(
+            {cid for cid, _ in pares}
+        )
+        carga = carga_da_tarefa(list(colabs.values()), ini, fim, agora)
+        # Retenção diária do TXT: app/folha/fora_da_folha.py:125.
+        retencoes = dias_que_seguram(empresa, MES, ANO, hoje=agora.date())['dias']
+        dias_retidos = {
+            (cid, item['data'])
+            for cid, (_, dias) in retencoes.items()
+            for item in dias
+        }
+        for cid, dia in pares:
+            # Classificação oficial: app/chamados/services/tarefa_do_dia.py:934.
+            tarefa = tarefa_do_dia(colabs[cid], dia, agora, carga=carga)
+            pks = {
+                linha['pergunta_id']
+                for linha in tarefa['instancias']
+                if linha['razao'] == 'passivo_sem_linha'
+            }
+            segura = 'sim' if (cid, dia) in dias_retidos else 'nao'
+            for pk in sorted(pks):
+                _, _, motivo, tipo = perguntas[pk]
+                print(
+                    f'empresa={empresa.pk} colab={cid} dia={dia.isoformat()} '
+                    f'pergunta={pk} tipo_resposta={tipo} motivo={motivo} segura_folha={segura}'
+                )
+                total += 1
+    print(f'TOTAL empresa={empresa.pk} passivo_sem_linha={total}')
+
+
+with transaction.atomic():
+    with connection.cursor() as cursor:
+        cursor.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')
+    agora = timezone.localtime()
+    empresas = Empresa.objects.in_bulk(EMPRESAS)
+    for empresa_id in EMPRESAS:
+        imprimir_empresa(empresas[empresa_id], agora)
+```
+
+### 4. Efeito sobre a #51727
+
+- **Em 04/12, zero alterações pelo comando.** A recusa de `--aplicar` acontece antes de montar o lote. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:297–316`)
+- **Se o ramo `registrar_decisao` fosse alcançado com o estado informado**, acrescentaria uma `DecisaoPergunta` com `pergunta_id=51727`, `ato=RESPOSTA`, `ato_em=respondida_em` original, `ato_texto=resposta_colab` já existente, `ato_por_id=NULL`, `resposta_mantem_validacao=True` e o motivo `projecao sem linha na sequencia (anterior a E1 ou carimbo sem ato)`. Com `validada_em` vazio, o ramo geraria só essa decisão. Neste chamador a linha usa `entrada_origem='ato'` e `entrada_em` do banco. Se encontrar a célula, o escritor também insere um `EventoCelula` de outbox. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:161–164`, `app/chamados/models.py:4623–4628`, `app/chamados/models.py:4668–4671`, `app/chamados/models.py:4734–4769`, `app/chamados/models.py:5098–5136`, `app/chamados/models.py:3824–3843`, `app/ponto/portas/celula.py:998–1008`)
+- **A resposta original fica preservada.** O ramo chama `registrar()` sem gravar a projeção da `PerguntaDisputa`, preservando texto, instante, validação e materialização. Com texto legível, a razão passa a `aguarda_validacao`, com ação do admin se houver porta alcançável. O teste de âncora terminal registra a decisão e ainda retorna `segue_sem_porta`. Para a #51727, liberação efetiva e delta na apuração ficam [nao verificado]. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:161–164`, `app/chamados/models.py:5066–5072`, `app/chamados/models.py:5098–5121`, `app/chamados/services/tarefa_do_dia.py:174–177`, `app/chamados/services/tarefa_do_dia.py:818–823`, `app/chamados/tests/test_e4_passivo.py:57–72`, `app/docs/BACKLOG.md:1334`)
 
 ## 04/12 10:00 · sessao d62f0354459e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -466,16 +562,4 @@ RESUMO: achado 1 | proximo: conferir o delta contra o pai da c3g e validar o alc
 
 A sintaxe do selo passou em `bash -n`. A execução integral do caso 21 está [nao verificado]: o selo cria e remove arquivos temporários. `bin/tests/test_acorda.sh:10–11`, `bin/tests/test_acorda.sh:703–735`.
 
-## 04/12 08:59 · sessao cc69d60a44f3 · ORFAS-FOLHA-E-ALARME · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: Code revalidar o selo e Opus avaliar as duas chamadas | onde: app/chamados/tests/test_selo_universo_reconciliador.py:122
-
-Removi somente a entrada de `chamados/tests/test_selo_universo_reconciliador.py` de `app/core/tests/testes_sem_relogio.txt:184`.
-
-A leitura encontrou duas chamadas soltas a `timezone.now()` em `app/chamados/tests/test_selo_universo_reconciliador.py:122` e `app/chamados/tests/test_selo_universo_reconciliador.py:132`. O selo considera o arquivo inteiro coberto pelo `freeze_time` presente em `app/chamados/tests/test_selo_universo_reconciliador.py:93`, conforme `app/core/tests/test_selo_teste_sem_relogio.py:28` e `app/core/tests/test_selo_teste_sem_relogio.py:34`.
-
-Mutante descrito: recolocar a entrada na linha removida. `test_a_lista_so_encolhe` deve acusá-la em `app/core/tests/test_selo_teste_sem_relogio.py:72`. Execução do selo e do mutante [nao verificado].
-
-LEI-AKITA: origem=app/core/tests/testes_sem_relogio.txt:184, testemunha=app/core/tests/test_selo_teste_sem_relogio.py:72, RED=test_a_lista_so_encolhe, quem-mais-le=app/core/tests/test_selo_teste_sem_relogio.py:67 e bin/placar_code.sh:458, juizes novos=0, padrao=n/a (instrumento)
-
-_10196 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10197 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
