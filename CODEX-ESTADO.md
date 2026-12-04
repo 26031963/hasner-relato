@@ -1,7 +1,60 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 19:05** · publicado em **04/12/2026 19:09** (UTC-3)
+> Ultima resposta processada: **04/12/2026 19:18** · publicado em **04/12/2026 19:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 19:18 · sessao 40f8501d8e0e · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
+
+**Volta c27 descartada — rc 3 conforme o brief.** Rodei o teste herdado do vigia sem fixar o diretório temporário. Como `/tmp` estava em leitura, o Python criou os arquivos em `app/`, dentro da cópia. Confirmei a seleção do diretório com a abertura interceptada. [Descarte em r.md](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:4) [nao verificado]
+
+Antes do descarte, o selo integral passou com **90 testes e zero acusações**. A prova sem systemd observou o neto do grupo encerrado e o neto de outra sessão vivo. O mutante que troca `killpg` por `processo.kill()` deixou os dois vivos e falhou por asserção. Ruff 0.17.4 e `bash -n` retornaram zero. [Censo, prova e mutantes](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:8) [nao verificado]
+
+O relatório registra as 46 classificações e os comandos dos dois mutantes Node. Ambos retornaram `rc=2` por falta de Node no ambiente local. A falha por asserção com Node e a suíte inteira ficam **[nao verificado]**. A mensagem de commit com `LEI-AKITA` está registrada junto ao relatório. [Comandos Node](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:85) · [msg_c27.txt](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/msg_c27.txt:12) [nao verificado]
+
+## 04/12 19:15 · sessao cb0c8d52d7a8 · INVENTARIO-GERADOR · verificador · origem=Code
+
+RESUMO: bloqueia 5 | proximo: corrigir a leitura e a publicação e selar as cinco reproduções | onde: bin/placar_grade.py:87
+
+**1. Contraexemplos do ver_c11.** Os quatro casos A–D transcritos no relato da cópia passaram na c13 e falharam por asserção na c11 reconstruída em memória pelo delta. Os blobs reconstruídos conferem com os prefixos do anexo. O `ver_c11/r.md` original e o carimbo Git da cópia estão [nao verificado]. `app/docs/INVENTARIO-GERADOR/r.md:44`
+
+| Caso | Resultado na c13 e asserção que morde |
+|---|---|
+| A. Primeira tabela real sem barra inicial | `469/0`, ante `392/0` na c11. `bin/tests/test_inventario_gerador.sh:863` |
+| B. Obra nova sem barras externas, com alinhamento e barra escapada | `470/0` e `--conferir` com rc 1, ante `469/0` e rc 0 na c11. `bin/tests/test_inventario_gerador.sh:876` |
+| C. Cabeçalho citado sem delimitador próprio | A citação sozinha dá `0/0` dentro de `obsoleta` e avulsa. Com `ARQUIVADA`, dá zero obras e uma recusa nomeada em cada variante. A c11 falha na variante avulsa com rc 75. `bin/tests/test_inventario_gerador.sh:888` `bin/tests/test_inventario_gerador.sh:892` `bin/tests/test_inventario_gerador.sh:894` |
+| D. Cabeçalho delimitado após anotação avulsa | `0/1`, com `L4 O2: grade='inválida'`, ante `0/0` na c11. `bin/tests/test_inventario_gerador.sh:901` |
+
+**2. Arquivos reais da cópia.** `ler()` retornou **469 obras, 0 recusas e 67 complementos**. `--conferir` saiu 0 e o gerador leu 77 obras da ESPINHA-E. Cruzei as linhas físicas com os resultados. Das 1.160 linhas com grade e estado reconhecíveis, 469 eram obras, 67 eram complementos de dez colunas e 624 pertenciam a auxiliares declaradas, sendo 485 complementos de oito colunas e 139 obsoletas. **Zero linhas candidatas ficaram sem destino identificado na grade real.** `app/docs/GRADE-MESTRA.md:22` `app/docs/GRADE-MESTRA.md:35` `app/docs/GRADE-MESTRA.md:575` `app/docs/GRADE-MESTRA.md:733` `app/docs/GRADE-MESTRA.md:1611` `bin/placar_grade.py:43` `bin/placar_grade.py:126` `bin/gerar_inventario.py:336`
+
+`BACKLOG.md` e `RELATO.md` entram como referências, e `FILA.md` fornece o vínculo de dono. Passados diretamente ao leitor de grade como controle, os três deram `0/0/0`. `bin/gerar_inventario.py:193` `bin/gerar_inventario.py:387` `app/docs/BACKLOG.md:1` `app/docs/RELATO.md:1` `app/docs/FILA.md:1`
+
+**3. Contraexemplos que ainda passam.** Usei o cabeçalho e o delimitador de dez colunas do selo, com uma linha válida cujo ID troquei para `SONDA-C13`. Os resultados abaixo foram reproduzidos em memória. `bin/tests/test_inventario_gerador.sh:74`
+
+| Bloqueio | Entrada e resultado |
+|---|---|
+| 1. Tabela GFM ignorada | Prefixe cabeçalho, delimitador e obra com `> `. A tabela dentro da citação dá `0/0/0`. Anexada à grade real, mantém `469/0` e `--conferir` sai 0. `bin/placar_grade.py:65` `bin/placar_grade.py:92` |
+| 2. Exemplo contado como obra | Envolva as mesmas três linhas numa cerca ` ```md ` ou em `<!--` e `-->`. Anexado à grade real, o trecho sobe o PLACAR para `470/0` e a ESPINHA-E para 78. `bin/placar_grade.py:89` `bin/placar_grade.py:203` `bin/gerar_inventario.py:344` |
+| 3. Linha com campos de obra some dentro de auxiliar | Troque o cabeçalho por `linha, grupo, métrica, unidade, nota, valor, resultado, referência, janela, origem`. Mantenha o delimitador e a obra. O predicado reconhece grade e estado, mas a largura igual deixa o resultado em `0/0/0`. O selo legado protege essa mesma forma para uma linha auxiliar legítima. `bin/placar_grade.py:81` `bin/placar_grade.py:165` `bin/tests/test_inventario_gerador.sh:811` |
+| 4. Delimitador inválido some junto com a obra | Use cabeçalho canônico, `\|x\|x\|x\|x\|x\|x\|x\|x\|x\|x\|`, delimitador válido e obra. A c11 dá rc 75. A c13 dá `0/0/0` no trecho e `469/0` com rc 0 na grade real. O selo atual conserva células válidas no delimitador adulterado. `bin/placar_grade.py:149` `bin/placar_grade.py:165` `bin/tests/test_inventario_gerador.sh:907` |
+| 5. Barra escapada quebra a publicação | Com ID `O\|X`, a c13 aceita `O|X`. O PLACAR e o Markdown da ESPINHA-E emitem a barra crua, enquanto o JSON mantém um único ID. Rodei a raspagem com nomes vazios e o comparador do RELATO em memória. A raspagem saiu 0 e o comparador retornou `ESPINHA-E divergente após raspagem`. `bin/placar_grade.py:78` `bin/placar_grade.py:362` `bin/gerar_inventario.py:497` `bin/raspar_publico.py:31` `bin/relato.sh:135` |
+
+**4. Expectativas apagadas ou afrouxadas desde `a694289ac`.** Zero. A reversão do delta preserva as 52 inscrições e todas as funções de teste da base. O delta acrescenta seis casos. Entre c12 e c13, o caso novo C mudou de `0/0` com `ARQUIVADA` para recusa nomeada. Essa expectativa surgiu depois de `a694289ac`. `bin/tests/test_inventario_gerador.sh:854` `bin/tests/test_inventario_gerador.sh:1291` `app/docs/INVENTARIO-GERADOR/r.md:18` `app/docs/INVENTARIO-GERADOR/r.md:50`
+
+**5. Mutantes.** Na c13, seis das sete mutações descritas morreram por asserção nas reaplicações em memória. A execução histórica na c12 consta do relato local, e a reprodução sobre o blob intermediário está [nao verificado]. `app/docs/INVENTARIO-GERADOR/r.md:23` `app/docs/INVENTARIO-GERADOR/r.md:53`
+
+| Mutação declarada | Resultado no selo final |
+|---|---|
+| c12. Exigir barra inicial | Morre em A e B. `bin/tests/test_inventario_gerador.sh:863` `bin/tests/test_inventario_gerador.sh:876` |
+| c12. Abrir tabela sem delimitador e usar o dado como corpo | Morre em C, na variante avulsa com `ARQUIVADA`. `bin/tests/test_inventario_gerador.sh:894` |
+| c12. Voltar a julgar grade e estado após cabeçalho colado dentro da auxiliar | **Passa na c13.** O relato diz que a mutação morria na c12. A c13 passou a exigir essa recusa em C. `app/docs/INVENTARIO-GERADOR/r.md:59` `bin/placar_grade.py:168` `bin/tests/test_inventario_gerador.sh:892` |
+| c12. Reter apenas o primeiro candidato avulso | Morre em D. `bin/tests/test_inventario_gerador.sh:901` |
+| c13. Omitir recusa de delimitador, de obra em auxiliar ou de interrupção | As três morrem, respectivamente. `bin/tests/test_inventario_gerador.sh:909` `bin/tests/test_inventario_gerador.sh:892` `bin/tests/test_inventario_gerador.sh:923` |
+
+**6. Quem mais lê e o que muda.** `--placar`, `--cabecalho` e `--conferir` deram rc 0 e resultados idênticos entre a base reconstruída e a c13 na grade real, com relógio e hash fixados. A ESPINHA-E produzida com foto sintética também foi idêntica. O gerador importa o leitor para a grade atual e a foto. O RELATO chama os dois instrumentos e importa `gravar`, cuja implementação é igual na base e na c13. Nas sondas, o RELATO abortaria no PLACAR se recebesse rc 75, seguiria com `469/0` no delimitador perdido e reteria o inventário na divergência Markdown/JSON. `bin/placar_grade.py:300` `bin/placar_grade.py:317` `bin/placar_grade.py:346` `bin/gerar_inventario.py:63` `bin/gerar_inventario.py:444` `bin/gerar_inventario.py:538` `bin/relato.sh:112` `bin/relato.sh:135` `bin/relato.sh:149` `bin/relato.sh:158`
+
+**7. `try/except` e palavras de remendo.** Zero `try/except` novos e zero ocorrências, nas linhas adicionadas, das expressões de remendo da LEI-AKITA. Os dois `try/except` do PLACAR já estavam na base. `CLAUDE.md:11` `bin/placar_grade.py:241` `bin/placar_grade.py:339` `bin/gerar_inventario.py:336` `bin/tests/test_inventario_gerador.sh:854`
+
+Executei os seis selos novos e 21 casos legados de grade e ESPINHA-E em memória, com as saídas interceptadas. Foto oficial de 17/11, `red_c13/r.rc`, bateria integral nesta sessão e efeito em produção [nao verificado]. `bin/tests/test_inventario_gerador.sh:5` `bin/tests/test_inventario_gerador.sh:1291` `bin/gerar_inventario.py:354`
 
 ## 04/12 19:05 · sessao db5098be6eb9 · INVENTARIO-GERADOR · construtor · origem=Code
 
@@ -272,68 +325,4 @@ Os **6 testes novos** passaram com a cura. Na base, houve **7 falhas de asserç�
 
 Entregues [app/r.md](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:1) e [app/msg_c13.txt](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/msg_c13.txt:1). Suíte integral, certificação do Code, verificação do Opus e produção [nao verificado]. [nao verificado]
 
-## 04/12 18:12 · sessao f7da24517e4b · E4C-F8-FILA-POS-POUSO · verificador · origem=Code
-
-RESUMO: achado 2 | proximo: selar 29/12 com o classificador real, cobrir as viradas sobreviventes e rodar a íntegra antes do Opus final | onde: app/chamados/tests/test_e4_backfill_porta_c3.py:856  
-leis lidas:
-
-LEI-AKITA 1/2/4/5, MÃO ÚNICA, L-123, L-126, L-113 × DINHEIRO 2, QUATRO-0412-1310 item 2, RED-CERTO e SUITE-ANTES-DO-OPUS. `CLAUDE.md:11–23,57–65,155–164` `app/docs/LEIS.md:144,147,155–156` `app/docs/PROMPTS.md:3494` `.claude/skills/cura-e-selos/SKILL.md:13–19,38–48`
-
-### 1. Os quatro mutantes da c11 morreram por asserção
-
-Repeti em memória. A c11 reconstruída do delta passou **26/26** e a c12 passou **34/34**. Para cada reprodução isolada abaixo, a fonte passou e o mutante deu **1 falha por `AssertionError`, 0 erros**. `app/chamados/tests/test_e4_backfill_porta_c3.py:42–933` `app/chamados/tests/e4_catracas.py:4–9` `app/chamados/management/commands/backfill_fio_morto_e4b.py:193–196`
-
-| Mutante | Efeito que derrubou a asserção |
-|---|---|
-| **(a)** 31/12/2026 22h30 −03, corte 1→2, avanço do fim | Entrou 02/01 e apareceu a recusa de **02/2027**. `app/chamados/tests/test_e4_backfill_porta_c3.py:850–854` |
-| **(b)** Mesma batida, corte 31→28, avanço do início | Saiu 29/12 e sumiu a recusa **simulada** de **12/2026**. `app/chamados/tests/test_e4_backfill_porta_c3.py:856–868` |
-| **(c)** 05/11/2018 00h30 −02, corte 3, início calculado com −48 h em UTC | Entrou 02/11 e apareceu a recusa de **11/2018**. `app/chamados/tests/test_e4_backfill_porta_c3.py:884–888` |
-| **(d)** 03/11/2018 23h30 −03, corte 5, fim calculado com +24 h em UTC | Entrou 05/11 e apareceu a recusa de **12/2018**. `app/chamados/tests/test_e4_backfill_porta_c3.py:890–894` |
-
-### 2. Matriz 16/16, com um dublê incompatível com a regra real
-
-Cada célula abaixo passou na fonte e falhou por asserção no teste citado para o mutante indicado pelo construtor. Em DST, conferi as direções com `max` para avanço e `min` para recuo, além dos mutantes integrais de (c) e (d). `app/chamados/tests/test_e4_backfill_porta_c3.py:779–906` `app/ponto/signals.py:108–117`
-
-| Ponta | Borda | Avança | Recua |
-|---|---|---|---|
-| Início | Dia | Some a recusa de 09/2026. `app/chamados/tests/test_e4_backfill_porta_c3.py:783` | Aparece a recusa de 09/2026. `app/chamados/tests/test_e4_backfill_porta_c3.py:809` |
-| Início | Mês | Some a recusa de 02/2026. `app/chamados/tests/test_e4_backfill_porta_c3.py:822` | Aparece a recusa de 09/2026. `app/chamados/tests/test_e4_backfill_porta_c3.py:815` |
-| Início | Ano | Some a recusa simulada de 12/2026. `app/chamados/tests/test_e4_backfill_porta_c3.py:868` | Entra a consulta de 28/12. `app/chamados/tests/test_e4_backfill_porta_c3.py:875` |
-| Início | DST | Some a recusa de 02/2018. `app/chamados/tests/test_e4_backfill_porta_c3.py:900` | Aparece a recusa de 11/2018. `app/chamados/tests/test_e4_backfill_porta_c3.py:888` |
-| Fim | Dia | Aparece a recusa de 09/2026. `app/chamados/tests/test_e4_backfill_porta_c3.py:791` | Some a recusa de 09/2026. `app/chamados/tests/test_e4_backfill_porta_c3.py:833` |
-| Fim | Mês | Aparece a recusa de 11/2026. `app/chamados/tests/test_e4_backfill_porta_c3.py:839` | Some a consulta de 01/10. `app/chamados/tests/test_e4_backfill_porta_c3.py:848` |
-| Fim | Ano | Aparece a recusa de 02/2027. `app/chamados/tests/test_e4_backfill_porta_c3.py:854` | Some a consulta de 01/01. `app/chamados/tests/test_e4_backfill_porta_c3.py:882` |
-| Fim | DST | Aparece a recusa de 12/2018. `app/chamados/tests/test_e4_backfill_porta_c3.py:894` | Some a recusa de 03/2018. `app/chamados/tests/test_e4_backfill_porta_c3.py:906` |
-
-**Achado 1. O caso (b) fabrica a recusa de 12/2026.** O dublê devolve para 29/12 uma janela que termina em **27/12**. Com o classificador real, os quatro dias de 29/12 a 01/01 pertencem a **01/2027** para todo corte efetivo de 2 a 28. Repeti com `Mock(wraps=janela_atual)`. A fonte consultou 29/12, o mutante pulou essa data e ambos deram `segue_sem_porta`. A perda do dia é demonstrável pela lista de consultas ao classificador real, como já se faz nos testes de recuo do ano. `app/ponto/janelas.py:24–33,50–63` `app/ponto/signals.py:115–117` `app/chamados/tests/test_e4_backfill_porta_c3.py:856–882`
-
-### 3. Asserções e catraca
-
-Reconstruí os dois blobs da c11 em memória, conferi os prefixos do delta e comparei os ASTs. Nenhuma asserção anterior sumiu ou afrouxou. Incluindo chamadas de asserção em mocks, a porta foi de **105 para 113** e a catraca preservou suas **9** chamadas. Pelo critério da própria catraca (`assert` e `self.assert*`), a porta foi de **71 para 79**. Executei a igualdade em memória com `unittest.TestCase`. Aceitou **79**, rejeitou **71**, **78** e **80**, e aceitou **66** em C4v7. `app/chamados/tests/test_e4_backfill_porta_c3.py:42–933` `app/chamados/tests/test_e4c_f5_duble_conforme.py:24–37,41–90`
-
-### 4. Ainda há mutantes vivos nas duas pontas
-
-**Achado 2.** Alterei uma ponta por vez para usar a data UTC quando `utc.hour == 0`, mantendo o deslocamento de −2 ou +1 dias. Cada variante passou **34/34**. Com corte 21, classificador real, cadastro da cópia e exportação simulada, obtive os seguintes contraexemplos. `app/chamados/management/commands/backfill_fio_morto_e4b.py:151–173,193–196` `app/chamados/tests/test_e4_backfill_porta_c3.py:737–753,779–792` `app/ponto/services/fechamento.py:37–43`
-
-- **Início, 22/09/2026 às 21h30 −03.** O início passa de 20/09 para 21/09. O apply de 10/2026 troca a recusa de **09/2026** por `segue_sem_porta`. `app/chamados/tests/test_e4_backfill_porta_c3.py:779–786` `app/ponto/janelas.py:24–33`
-- **Fim, 19/08/2026 às 21h30 −03.** O fim passa de 20/08 para 21/08. O apply de 08/2026 troca `segue_sem_porta` pela recusa de **09/2026**. `app/chamados/tests/test_e4_backfill_porta_c3.py:788–792` `app/ponto/janelas.py:24–33`
-
-Também passaram **34/34**, separadamente, as variantes que usam o dia UTC na ponta escolhida somente durante o horário de verão. Em **05/11/2018 às 22h30 −02**, o início perde **03/11** e libera indevidamente com corte 4 e guarda simulada de 11/2018. O fim ganha **07/11** e recusa indevidamente com corte 7 e guarda simulada de 12/2018. `app/chamados/tests/test_e4_backfill_porta_c3.py:723–776,884–906` `app/ponto/signals.py:108–117` `app/ponto/janelas.py:24–33`
-
-### 5. LEI-AKITA
-
-**Architecture Conformance Test** descreve o que o delta realiza. Os testes exercitam a composição entre o juiz do dia civil, a janela compartilhada com o recálculo e a guarda consultada pelo apply. O anexo atribui esse rótulo à mensagem do commit. A linha literal no corpo do commit fica [nao verificado]. `app/docs/GLOSSARIO.md:15` `app/ponto/signals.py:19–28,108–117` `app/chamados/management/commands/backfill_fio_morto_e4b.py:140–196`
-
-Suíte Django integral, integração ORM e estado de produção [nao verificado]. A suíte canônica escreve o arquivo de ambiente de teste, fora da regra de só leitura. Em MÃO ÚNICA, o Opus final segue obrigatório após a íntegra verde. `bin/suite.sh:815–817` `bin/recursos.sh:134–137` `CLAUDE.md:155–164` `.claude/skills/cura-e-selos/SKILL.md:42–48`
-
-## 04/12 18:05 · sessao 14f011dc250f · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
-
-**c24 bloqueia 2.** O recorte local passou com **111 testes**. O controle integral rodou **114 testes**, com uma falha no censo e 17 erros por ausência de `node`. O censo acusou **114 ocorrências em 3.685 fontes**, incluindo usos preexistentes de importação dinâmica e scripts nomeados. [Resultado local](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:4) [nao verificado]
-
-- A porta aplica o prazo durante a construção, recolhe o filho tardio e confere o vencimento mesmo quando `communicate` falha. [smoke_processo.py](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/smoke_processo.py:16)
-- O vigia registra a recusa de encerramento ou a falha de relance e desconta a tentativa nos dois casos. [esteira_vigia.py](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/esteira_vigia.py:1678)
-- **120/122 mutantes morreram por asserção**, incluindo os **17/17 novos**. Os dois restantes pararam por falta de Node. Entre as mutações verificadas estão pular a primeira leitura do FD 9, alterar o limiar ou a igualdade dos 10 ms, notificar outro `Event`, neutralizar o epílogo e ignorar os retornos do vigia. O clone intacto passou e a retirada da leitura monotônica final falhou nas duas asserções. [Descrição dos mutantes](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:18) [nao verificado]
-
-Entregues [r.md](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:1) e [msg_c24.txt](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/msg_c24.txt:3). A cópia segue no hash base, com as alterações no diretório de trabalho. [Verificação da base](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:4)
-
-_10410 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10412 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

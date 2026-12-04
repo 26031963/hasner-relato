@@ -12577,6 +12577,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**04/12 19:19:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fb8a0e091d (246 car., na trilha privada)
+
 **04/12 18:46:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e8f2badaba (272 car., na trilha privada)
 
 **04/12 18:33:41 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:51bec99bf8 (309 car., na trilha privada)
@@ -19915,4 +19917,8 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 18:58 colhido E4B-SCA-25-COBRANCA-INDEVIDA inteira_c4n/r.rc (18:53): rc 1, Ran 18940, 1 FAIL smoke test_salvar_atestado_como_falta_retira_linha_do_filtro_abona ('Invalid InterceptionId.' do Chromium) -- a mesma mensagem em 7 inteiras de outras obras (ABONO, CLAUDE-MD-ENXUTO-3, FIM-DE-SEMANA, INTERVALO, RAZAO espelho, RESOLVER-PASSA); falha intermitente do smoke, inteira_c4o relancada
 - 19:08 colhido INVENTARIO-GERADOR c13/r.rc (19:05): verde; expectativa legada intacta (unica troca: o caso C da propria c12, de 0/0 para recusa nomeada, como pedia o brief); commit fac838908 na wt; red_c13 (RED-CERTO) + ver_c13 encadeados
 - 19:10 colhido INVENTARIO-GERADOR red_c13/r.rc (19:08): RED-CERTO ok -- red=1 (6 casos novos falham sobre a c11 pelo motivo certo: 392 obras em vez de 469, 0/0 calado onde a regra recusa), verde=0 (58 OK), placar=0; ver_c13 em voo
+- 19:18 colhido INVENTARIO-GERADOR ver_c13/r.rc (19:15): bloqueia 5 no leitor de tabela (bin/placar_grade.py:87 -- tabela em citacao ignorada, exemplo em cerca/comentario contado, obra some em auxiliar de mesma largura, delimitador invalido some, barra escapada quebra a publicacao); expectativa legada apagada = 0; RED-CERTO ok
+- 19:18 colhido OS6-BOTAO-DO-DIA inteira_c8/r.rc (19:15): rc 1, Ran 18995, 1 FAIL real -- catraca ASSERTS_MAIN 87 != 86 (chamados/tests/test_e4c_f5_duble_conforme.py:18) pela chave 'alvo' nova em test_e3_c8b_sem_banco.py; c9 construtor lancada slot 3 (logs/OS6-BOTAO-DO-DIA/c9; 1o pre-check rc 2 por app/config/__pycache__ ignorado na wt, removido com guarda)
+- 19:18 DECIDIDO PELA LEI FIM-DAS-FERRAMENTAS-0412-1830 ("GRADE-FONTE-EM-DADOS-0412-1320 ... volta a valer se o ver do INVENTARIO reprovar de novo no leitor de tabela"): GRADE-FONTE-EM-DADOS descongela; c14b relancada (brief da c14 + item: quais dos 5 contraexemplos morrem com a fonte em dados) | contestavel
+- 19:18 PUXA INVENTARIO-GERADOR -> GRADE-FONTE-EM-DADOS: as duas tocam bin/placar_grade.py e os 5 bloqueios do ver_c13 nascem da grade em markdown; INVENTARIO espera a c14b dizer o que sobra
 - 16:36 nota B3-NAO-SEI-TRIAGEM: trilha apagada na limpeza 04/12 08:06-08:10 (LOGS-APAGADOS-0412-0840); ato --triagem-nasce-vazia executado (aval QUATRO-B-0412-1330 item 1): logs/codex/triagem.log criada vazia, b3_triagem_linhas 40->0, b3 intacto (faf3d2e05828). PRONTO: simulacao --merge-obra -> E4B livre; RAMO2 e SUITE seguem PARADA por DESENHO/REPROVA (nao NAO SEI)
