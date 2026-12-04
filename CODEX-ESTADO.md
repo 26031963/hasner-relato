@@ -1,7 +1,324 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 21:13** · publicado em **03/12/2026 21:14** (UTC-3)
+> Ultima resposta processada: **03/12/2026 21:21** · publicado em **03/12/2026 21:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 21:21 · sessao f4be31492320 · RAMO2-HERANCA-VAO · sonda · origem=Code
+
+Reprodução integral do dado raspado fornecido. A sonda está documentada em [app/docs/RELATO.md:386](/home/ronald/codex_ws/5dcde9b1a28e403b73e39f2b9ea05c5fae38a05c/app/docs/RELATO.md:386). Nova execução em produção [nao verificado].
+
+```text
+446 11/2026 janela=2026-10-21..2026-11-20 contador=5 dias_marcados=['2026-07-21', '2026-07-23', '2026-07-28', '2026-07-31', '2026-08-09', '2026-08-14', '2026-08-15', '2026-08-20', '2026-08-24', '2026-08-30', '2026-09-02', '2026-09-04', '2026-09-09', '2026-09-14', '2026-09-19', '2026-09-20', '2026-09-25', '2026-10-02', '2026-10-04', '2026-10-05', '2026-10-08', '2026-10-19', '2026-10-21', '2026-10-23', '2026-10-25', '2026-10-27', '2026-11-01', '2026-11-02', '2026-11-11', '2026-11-15', '2026-11-17', '2026-11-19', '2026-11-20', '2026-11-27', '2026-12-02', '2026-12-03'] dias_das_anomalias=['2026-10-25', '2026-10-27', '2026-11-01', '2026-11-19', '2026-11-20']
+446 12/2026 janela=2026-11-21..2026-12-20 contador=2 dias_marcados=['2026-07-21', '2026-07-23', '2026-07-28', '2026-07-31', '2026-08-09', '2026-08-14', '2026-08-15', '2026-08-20', '2026-08-24', '2026-08-30', '2026-09-02', '2026-09-04', '2026-09-09', '2026-09-14', '2026-09-19', '2026-09-20', '2026-09-25', '2026-10-02', '2026-10-04', '2026-10-05', '2026-10-08', '2026-10-19', '2026-10-21', '2026-10-23', '2026-10-25', '2026-10-27', '2026-11-01', '2026-11-02', '2026-11-11', '2026-11-15', '2026-11-17', '2026-11-19', '2026-11-20', '2026-11-27', '2026-12-02', '2026-12-03'] dias_das_anomalias=['2026-12-02', '2026-12-03']
+COL446: comp11=5 comp12=2 dias12=['2026-07-21', '2026-07-23', '2026-07-28', '2026-07-31', '2026-08-09', '2026-08-14', '2026-08-15', '2026-08-20', '2026-08-24', '2026-08-30', '2026-09-02', '2026-09-04', '2026-09-09', '2026-09-14', '2026-09-19', '2026-09-20', '2026-09-25', '2026-10-02', '2026-10-04', '2026-10-05', '2026-10-08', '2026-10-19', '2026-10-21', '2026-10-23', '2026-10-25', '2026-10-27', '2026-11-01', '2026-11-02', '2026-11-11', '2026-11-15', '2026-11-17', '2026-11-19', '2026-11-20', '2026-11-27', '2026-12-02', '2026-12-03']
+```
+
+## 03/12 21:19 · sessao a082b47dcb1c · RAMO2-HERANCA-VAO · leitura · origem=Code
+
+Na cópia fornecida, o badge **Inconsistências** exibe `resumo["dias_inconsistentes"]` de `espelho_do_colab`. O ponto que define qual valor chega à tela é a chamada a `folha_manda`. [app/templates/ponto/espelho.html:67](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/templates/ponto/espelho.html:67) · [app/ponto/views.py:162](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/ponto/views.py:162) · [app/ponto/services/espelho.py:1294](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/ponto/services/espelho.py:1294)
+
+- **Quando a folha online responde**, o badge recebe `fechamento_lido(...).inconsistencias`. O registro mensal existente habilita a consulta. A contagem online usa `len(resultado.anomalias)` e acrescenta 1 no caso `sem_movimento`. A apuração por fatia conserva as anomalias pelo `dia_turno` publicado pelo pareador. [app/relatorios/cartao_pela_celula.py:69](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/relatorios/cartao_pela_celula.py:69) · [app/relatorios/cartao_pela_celula.py:111](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/relatorios/cartao_pela_celula.py:111) · [app/ponto/services/fechamento.py:408](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/ponto/services/fechamento.py:408) · [app/ponto/services/fechamento.py:1264](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/ponto/services/fechamento.py:1264)
+- **Quando a folha online não fornece o total**, vale a contagem de `montar_dias`, uma vez por dia inconsistente dentro da competência. Ela usa `AnomaliaDeTurno.dia_turno`, além de considerar turnos abertos e alertas. A mensagem da anomalia já traz o dia e a hora civil da batida formatados por `timezone.localtime`. [app/ponto/services/espelho.py:241](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/ponto/services/espelho.py:241) · [app/ponto/services/espelho.py:628](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/ponto/services/espelho.py:628) · [app/ponto/services/espelho.py:643](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/ponto/services/espelho.py:643) · [app/ponto/adaptador_motor.py:42](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/ponto/adaptador_motor.py:42)
+
+A sonda é parcial. `fechamento_lido` chama `recalcular_fechamento_mes(somente_leitura=True)`. Para respeitar **nenhum recalcular**, a sonda marca `[nao verificado]` quando existe fechamento que habilita esse caminho. Nos demais casos, lê o contador real da tela e imprime as anomalias associadas aos dias marcados. [app/ponto/services/fechamento.py:1939](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/ponto/services/fechamento.py:1939) · [app/relatorios/cartao_pela_celula.py:69](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/relatorios/cartao_pela_celula.py:69) · [app/ponto/services/espelho.py:738](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/ponto/services/espelho.py:738)
+
+A confirmação independente do SHA, os valores de produção de 11/2026 e 12/2026 e a hipótese `1 → 2` atribuída a 20/11 ficam [nao verificado].
+
+```python
+from colaboradores.models import Colaborador
+from django.db import connection, transaction
+from django.utils import timezone
+from ponto.janelas import janela_fechamento
+from ponto.models import FechamentoMensal
+from ponto.services.espelho import datas_anomalia_janela, espelho_do_colab
+from relatorios.cartao_pela_celula import competencia_do_periodo
+
+leitor = espelho_do_colab
+ano = 2026
+agora = timezone.now()
+hoje = timezone.localtime(agora).date()
+contadores = {}
+dias = {}
+nao_verificado = "[nao verificado]"
+
+with transaction.atomic():
+    with connection.cursor() as cursor:
+        cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+
+    colab = Colaborador.objects.select_related("empresa").get(pk=446)
+    for mes in (11, 12):
+        inicio, fim = janela_fechamento(mes, ano, colab.empresa)
+        comp = competencia_do_periodo(colab, inicio, fim)
+        if comp and FechamentoMensal.objects.filter(
+            colaborador_id=colab.pk, mes=comp[0], ano=comp[1]
+        ).exists():
+            contadores[mes] = dias[mes] = nao_verificado
+            print(f"{colab.pk} {mes:02d}/{ano} contador={nao_verificado} "
+                  f"inconsistencias={nao_verificado}")
+            continue
+
+        espelho = leitor(colab, hoje, inicio, fim, ano=ano, agora=agora)
+        contadores[mes] = espelho["resumo"]["dias_inconsistentes"]
+        dias_marcados = {dia["data"] for dia in espelho["dias"] if dia["inconsistente"]}
+        anomalias = espelho["resultado"].anomalias
+        dias_das_anomalias = datas_anomalia_janela(anomalias, inicio, fim)
+        dias_publicados = dias_das_anomalias & dias_marcados
+        linhas = [
+            {"batida_local": str(anomalia), "dia_turno": anomalia.dia_turno.isoformat()}
+            for anomalia in anomalias
+            if anomalia.dia_turno in dias_publicados
+        ]
+        dias[mes] = [linha["dia_turno"] for linha in linhas]
+        print(f"{colab.pk} {mes:02d}/{ano} contador={contadores[mes]} "
+              f"inconsistencias={linhas}")
+
+print(f"COL446: comp11={contadores[11]} comp12={contadores[12]} dias12={dias[12]}")
+```
+
+COL446-SITIO: app/ponto/services/espelho.py:1294 sonda=nao
+
+## 03/12 21:17 · sessao 9d3e55e8f582 · RAMO2-HERANCA-VAO · leitura · origem=Code
+
+Cada `antes` ocorreu exatamente uma vez na cópia local. Cada arquivo com a troca isolada compilou em memória. Alvos conferidos em [app/ponto/motor_calculo_v2.py:2603](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/ponto/motor_calculo_v2.py:2603) (2613, 2624, 2626, 2628, 2630, 2645, 2651, 2701, 2706, 2860, 2939, 3385, 3389, 3641, 3659, 3684), `app/ponto/calculador/regras.py:376`, `app/ponto/calculador/regras.py:406`, `app/api/views.py:1471`, `app/ponto/services/espelho.py:84`, `app/ponto/services/espelho.py:418`, `app/ponto/services/espelho.py:1162`, `app/ponto/janelas.py:16`, `app/ponto/services/fechamento.py:408`, `app/ponto/services/fechamento.py:410`, `app/ponto/adaptador_motor.py:48`, `app/relatorios/pdf_espelho.py:241`, `app/relatorios/pdf_espelho.py:282` e `app/core/medida_turno_do_par.py:324`.
+
+HEAD pelo Git e resultado dos testes em banco real [nao verificado]. [nao verificado]
+
+```json
+{
+  "mutantes": [
+    {
+      "nome": "MUT_H01_distincao_feriado",
+      "arquivo": "app/ponto/motor_calculo_v2.py",
+      "antes": "                        and (self._feriado_dobra_no_dia(data_jornada) or self._feriado_dobra_no_dia(_prev_dj))\n",
+      "depois": "                        and False\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_tela_pdf_e_lavras_leem_o_feriado_do_par_publicado_na_origem" [nao verificado]
+    },
+    {
+      "nome": "MUT_H02_ft_rejulga_dia",
+      "arquivo": "app/ponto/calculador/regras.py",
+      "antes": "        dia_jornada = resultado.dia_da_jornada[id(p)]\n",
+      "depois": "        dia_jornada = motor._dia_do_turno_do_par(p.entrada)[0]\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_ft_sem_resposta_geometrica_consulta_a_jornada_publicada ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_feriado_da_virada_preserva_a_cauda_e_o_dia_da_folga_trabalhada ponto.tests.test_feriado_um_juiz.FeriadoUmJuizParticaoTest.test_RED_particao_le_o_dia_herdado_publicado_pelo_motor ponto.tests.test_feriado_um_juiz.FeriadoUmJuizParticaoTest.test_RED_c4_rubrica_e_total_usam_o_mesmo_dia_publicado" [nao verificado]
+    },
+    {
+      "nome": "MUT_H03_ft_aceita_chave_ausente",
+      "arquivo": "app/ponto/calculador/regras.py",
+      "antes": "        dia_jornada = resultado.dia_da_jornada[id(p)]\n",
+      "depois": "        dia_jornada = resultado.dia_da_jornada.get(id(p), motor._dia_do_turno_do_par(p.entrada)[0])\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_ft_atual_exige_a_chave_da_jornada_publicada" [nao verificado]
+    },
+    {
+      "nome": "MUT_H04_app_dia_civil",
+      "arquivo": "app/api/views.py",
+      "antes": "        _dia_p = resultado.dia_da_jornada[id(p)]\n",
+      "depois": "        _dia_p = timezone.localtime(p.entrada).date()\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_app_soma_os_dois_periodos_no_dia_publicado" [nao verificado]
+    },
+    {
+      "nome": "MUT_H05_sem_heranca",
+      "arquivo": "app/ponto/motor_calculo_v2.py",
+      "antes": "                    elif not (cobertura or turno_distinto_no_feriado):\n",
+      "depois": "                    elif False:\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_A_vinculo_unico_preserva_a_heranca_na_abertura_da_janela ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_B_cada_par_conta_uma_vez_nas_duas_competencias_e_na_janela_conjunta ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_troca_de_noturno_para_diurno_nao_duplica_o_segundo_par ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_troca_de_diurno_para_noturno_nao_perde_o_segundo_par ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_comercial_e_partido_publicam_o_dia_do_corte ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_comercial_e_partido_leem_o_dia_herdado_sem_virada_de_vinculo ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_troca_na_volta_da_pausa_nao_duplica_a_cauda_do_plantao ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_D_pergunta_1_sem_as_duas_pontas_do_juiz_preserva_as_bordas_legadas" [nao verificado]
+    },
+    {
+      "nome": "MUT_H06_volta_dia_civil",
+      "arquivo": "app/ponto/motor_calculo_v2.py",
+      "antes": "            _prev_dj = data_jornada\n",
+      "depois": "            data_jornada = entrada_local.date()\n            _prev_dj = data_jornada\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_C_volta_da_pausa_conta_no_turno_noturno" [nao verificado]
+    },
+    {
+      "nome": "MUT_H07_sem_virada",
+      "arquivo": "app/ponto/motor_calculo_v2.py",
+      "antes": "                    if dia_da_virada is not None:\n",
+      "depois": "                    if False:\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_D_jornadas_distintas_nas_bordas_do_vao_e_da_fatia ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_virada_quando_os_dois_pares_caem_no_mesmo_dia_civil" [nao verificado]
+    },
+    {
+      "nome": "MUT_H08_rotulo_folga_a",
+      "arquivo": "app/ponto/motor_calculo_v2.py",
+      "antes": "                    motivo.append(f\"dia de folga semanal ({dias_sem[_dia_jornada_por_periodo[id(periodo)].weekday()]})\")\n                elif folga_do_vinculo:\n",
+      "depois": "                    motivo.append(f\"dia de folga semanal ({dias_sem[entrada_local.weekday()]})\")\n                elif folga_do_vinculo:\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_alerta_de_folga_semanal_nomeia_o_dia_herdado" [nao verificado]
+    },
+    {
+      "nome": "MUT_H08_rotulo_folga_b",
+      "arquivo": "app/ponto/motor_calculo_v2.py",
+      "antes": "                if folga_pelo_dia:\n                    dias_sem = [\"Segunda\",\"Terca\",\"Quarta\",\"Quinta\",\"Sexta\",\"Sabado\",\"Domingo\"]\n                    motivo.append(f\"dia de folga semanal ({dias_sem[_dia_jornada_por_periodo[id(periodo)].weekday()]})\")\n",
+      "depois": "                if folga_pelo_dia:\n                    dias_sem = [\"Segunda\",\"Terca\",\"Quarta\",\"Quinta\",\"Sexta\",\"Sabado\",\"Domingo\"]\n                    motivo.append(f\"dia de folga semanal ({dias_sem[entrada_local.weekday()]})\")\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_alerta_de_folga_semanal_nomeia_o_dia_herdado" [nao verificado]
+    },
+    {
+      "nome": "MUT_H09_extras_base",
+      "arquivo": "app/ponto/motor_calculo_v2.py",
+      "antes": "                        for p in resultado.periodos\n                        if _dia_jornada_por_periodo[id(p)] in dias_semana\n                    ) / 60\n",
+      "depois": "                        for p in resultado.periodos\n                        if localizar(p.entrada).date() in dias_semana\n                    ) / 60\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_base_reflete_as_extras_e_os_dias_de_trabalho_da_jornada" [nao verificado]
+    },
+    {
+      "nome": "MUT_H10_extras_banco",
+      "arquivo": "app/ponto/motor_calculo_v2.py",
+      "antes": "                (p.minutos_extra_50 + p.minutos_extra_100)\n                for p in resultado.periodos\n                if dia_da_jornada[id(p)] in dias_semana\n            ) + sum(_fora_da_he_na_dobra.get(d, 0.0) for d in dias_semana)\n",
+      "depois": "                (p.minutos_extra_50 + p.minutos_extra_100)\n                for p in resultado.periodos\n                if localizar(p.entrada).date() in dias_semana\n            ) + sum(_fora_da_he_na_dobra.get(d, 0.0) for d in dias_semana)\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_banco_comercial_desconta_extras_na_semana_do_dia_publicado" [nao verificado]
+    },
+    {
+      "nome": "MUT_H11_extras_reflexo",
+      "arquivo": "app/ponto/motor_calculo_v2.py",
+      "antes": "                        for p in resultado.periodos\n                        if dia_da_jornada[id(p)] in dias_semana\n                    ) / 60\n",
+      "depois": "                        for p in resultado.periodos\n                        if localizar(p.entrada).date() in dias_semana\n                    ) / 60\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_reflexo_dsr_comercial_usa_o_corte_nas_extras_e_no_divisor" [nao verificado]
+    },
+    {
+      "nome": "MUT_H12_presenca_dsr",
+      "arquivo": "app/ponto/motor_calculo_v2.py",
+      "antes": "            datas_trabalho = {dia_da_jornada[id(p)] for p in resultado.periodos}\n",
+      "depois": "            datas_trabalho = {localizar(p.entrada).date() for p in resultado.periodos}\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_presenca_dsr_comercial_le_o_dia_publicado" [nao verificado]
+    },
+    {
+      "nome": "MUT_H13_geometria_sem_vespera",
+      "arquivo": "app/ponto/services/espelho.py",
+      "antes": "                                competencia=competencia, celulas_da_geometria=_celulas_da_geometria,\n",
+      "depois": "                                competencia=competencia, celulas_da_geometria=_celulas,\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_espelho_entrega_dna_e_vinculo_da_vespera_no_pad ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_pdf_e_espelho_leem_o_mesmo_corte_quando_o_vinculo_ativo_cobre_a_vespera" [nao verificado]
+    },
+    {
+      "nome": "MUT_H14_janela_sem_vespera",
+      "arquivo": "app/ponto/janelas.py",
+      "antes": "        timezone.make_aware(datetime.datetime.combine(ini - um_dia, datetime.time.min)),\n",
+      "depois": "        timezone.make_aware(datetime.datetime.combine(ini, datetime.time.min)),\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_pdf_comp12_le_a_apuracao_da_tela_com_a_vespera_inteira" [nao verificado]
+    },
+    {
+      "nome": "MUT_H15_resumo_dia_civil",
+      "arquivo": "app/ponto/services/espelho.py",
+      "antes": "            _d = resultado.dia_da_jornada[id(p)]\n",
+      "depois": "            _d = p.entrada.date()\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_resumo_recorta_a_cauda_pelo_dia_publicado ponto.tests.test_espelho_tela_le_o_juiz_do_dia.TelaNaoDerivaDiaTest.test_MORDE_o_recorte_da_soma_le_o_dia_da_jornada" [nao verificado]
+    },
+    {
+      "nome": "MUT_H16_cards_dia_civil",
+      "arquivo": "app/ponto/services/espelho.py",
+      "antes": "        dia_jornada = resultado_v2.dia_da_jornada[id(p)]\n",
+      "depois": "        dia_jornada = p.entrada.date()\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_espelho_le_o_dia_da_jornada_sem_virada_de_vinculo ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_cards_conservam_periodos_com_a_mesma_entrada" [nao verificado]
+    },
+    {
+      "nome": "MUT_H17_virada_juizo_parcial",
+      "arquivo": "app/ponto/motor_calculo_v2.py",
+      "antes": "                        if len(_pares) == 2 and all(_anterior) and all(_atual):\n",
+      "depois": "                        if len(_pares) == 2 and any(_anterior) and any(_atual):\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_virada_exige_a_mesma_saida_nos_dois_juizos" [nao verificado]
+    },
+    {
+      "nome": "MUT_H18_aberto_com_fim",
+      "arquivo": "app/ponto/motor_calculo_v2.py",
+      "antes": "            _prev_fim = localizar(saida) if saida else None\n",
+      "depois": "            _prev_fim = localizar(saida) if saida else entrada_local\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_E_periodo_aberto_nao_fornece_saida_para_a_heranca" [nao verificado]
+    },
+    {
+      "nome": "MUT_H19_sem_limite_inicial",
+      "arquivo": "app/ponto/motor_calculo_v2.py",
+      "antes": "            if data_ini and data_jornada < data_ini:\n",
+      "depois": "            if False:\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_F_plantao_unico_na_borda_conta_so_na_competencia_11" [nao verificado]
+    },
+    {
+      "nome": "MUT_H20_anomalia_sem_recorte",
+      "arquivo": "app/ponto/services/fechamento.py",
+      "antes": "            if _campo == 'anomalias':\n                # O pad dá contexto ao pareamento. Cada fatia conta os dias que ela cobre.\n                _valores = (a for a in _valores if a.dia_turno in _dias_da_fatia)\n",
+      "depois": "",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_contador_de_anomalias_recorta_pelo_dia_julgado" [nao verificado]
+    },
+    {
+      "nome": "MUT_H21_anomalia_janela_inteira",
+      "arquivo": "app/ponto/services/fechamento.py",
+      "antes": "                _valores = (a for a in _valores if a.dia_turno in _dias_da_fatia)\n",
+      "depois": "                _valores = (a for a in _valores if ini <= a.dia_turno <= fim)\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_contador_de_anomalias_recorta_pelo_dia_julgado" [nao verificado]
+    },
+    {
+      "nome": "MUT_H22_anomalia_saida_dia_civil",
+      "arquivo": "app/ponto/adaptador_motor.py",
+      "antes": "                    % _tz.localtime(_b.timestamp).strftime(\"%d/%m %H:%M\"),\n                    t.data_turno,\n",
+      "depois": "                    % _tz.localtime(_b.timestamp).strftime(\"%d/%m %H:%M\"),\n                    _tz.localtime(_b.timestamp).date(),\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_RED_contador_de_anomalias_recorta_pelo_dia_julgado" [nao verificado]
+    },
+    {
+      "nome": "MUT_H23_rubrica_incerta",
+      "arquivo": "app/ponto/calculador/regras.py",
+      "antes": "    return 'horas_extras_100_feriado' if dobra_feriado else 'horas_trabalhadas'\n",
+      "depois": "    return 'horas_trabalhadas'\n",
+      "teste": "ponto.tests.test_ramo2_heranca_vao.HerancaDoVaoTest.test_H_feriado_conserva_240_minutos_com_escala_certa_e_incerta" [nao verificado]
+    },
+    {
+      "nome": "MUT_H24_ft_dia_civil",
+      "arquivo": "app/ponto/calculador/regras.py",
+      "antes": "        dia_jornada = resultado.dia_da_jornada[id(p)]\n",
+      "depois": "        dia_jornada = p.entrada.date()\n",
+      "teste": "ponto.tests.test_noturno_v8_ft_no_dia_da_lavra.FolgaJulgadaNoDiaDaLavraTest.test_MORDE_escala_certa_da_folga_le_o_dia_da_lavra ponto.tests.test_noturno_v8_ft_no_dia_da_lavra.FolgaJulgadaNoDiaDaLavraTest.test_MORDE_feriado_vira_folga_le_o_dia_da_lavra" [nao verificado]
+    },
+    {
+      "nome": "MUT_H25_sem_publicar_mapa",
+      "arquivo": "app/ponto/motor_calculo_v2.py",
+      "antes": "        resultado.dia_da_jornada = _dia_jornada_por_periodo\n",
+      "depois": "",
+      "teste": "ponto.tests.test_dia_da_jornada_e_legivel.DiaDaJornadaLegivelTest.test_MORDE_o_motor_publica_o_mapa_uma_vez" [nao verificado]
+    },
+    {
+      "nome": "MUT_H26_pdf_sem_totais",
+      "arquivo": "app/relatorios/pdf_espelho.py",
+      "antes": "    resumo.update({k: _tela['resumo'][k] for k in resumo.keys() & _tela['resumo'].keys()})\n",
+      "depois": "",
+      "teste": "relatorios.tests.test_ramo2_c15_pdf.ProjecaoDoEspelhoTest.test_RED_pdf_reaproveita_a_soma_do_espelho" [nao verificado]
+    },
+    {
+      "nome": "MUT_H27_pdf_conta_fechado",
+      "arquivo": "app/relatorios/pdf_espelho.py",
+      "antes": "        if (p.turno_aberto and data_ini <= resultado.dia_da_jornada[id(p)] <= data_fim\n",
+      "depois": "        if (data_ini <= resultado.dia_da_jornada[id(p)] <= data_fim\n",
+      "teste": "relatorios.tests.test_ramo2_c15_pdf.ProjecaoDoEspelhoTest.test_RED_pdf_marca_aberto_pela_identidade_do_periodo" [nao verificado]
+    },
+    {
+      "nome": "MUT_H28_ast_sem_posicao_da_tupla",
+      "arquivo": "app/core/medida_turno_do_par.py",
+      "antes": "                    recognized.update((n, target, value) for target, value in assignments[n]\n",
+      "depois": "                    recognized.update((n, target, value) for target, value in [(n.targets[0], n.value)]\n",
+      "teste": "core.tests.test_medida_turno_do_par.HerancaEmTuplaTest.test_RED_gap_reconhece_heranca_direta_na_posicao_do_dia" [nao verificado]
+    },
+    {
+      "nome": "MUT_H29_sem_cobertura_partido",
+      "arquivo": "app/ponto/motor_calculo_v2.py",
+      "antes": "                        and (_prev_fim, _prev_dj) in fechamentos_do_partido\n",
+      "depois": "                        and False\n",
+      "teste": "ponto.tests.test_motor_partido_dia_do_turno.CoberturaDoPartidoTest.test_HE_diaria_da_cobertura_conta_uma_vez ponto.tests.test_motor_partido_dia_do_turno.CoberturaDoPartidoTest.test_cobertura_feriado_paga_HE100_uma_vez_e_sai_da_semanal ponto.tests.test_motor_partido_dia_do_turno.CoberturaDoPartidoTest.test_cobertura_conta_uma_vez_na_semana_do_dia_da_geometria" [nao verificado]
+    },
+    {
+      "nome": "MUT_H30_partido_sem_he_noturna",
+      "arquivo": "app/ponto/motor_calculo_v2.py",
+      "antes": "                    % (extra, seg.strftime('%d/%m')))\n                self._aplicar_he_noturna(ultimo)\n",
+      "depois": "                    % (extra, seg.strftime('%d/%m')))\n",
+      "teste": "ponto.tests.test_motor_partido_dia_do_turno.CoberturaDoPartidoTest.test_parcela_noturna_da_HE_semanal_em_14_de_junho" [nao verificado]
+    },
+    {
+      "nome": "MUT_H31_partido_sem_he50",
+      "arquivo": "app/ponto/motor_calculo_v2.py",
+      "antes": "                ultimo.minutos_extra_50 = extra\n",
+      "depois": "                ultimo.minutos_extra_50 = 0\n",
+      "teste": "ponto.tests.test_motor_partido_dia_do_turno.CoberturaDoPartidoTest.test_semanal_preserva_demais_rubricas_campos_do_motor_e_insumos" [nao verificado]
+    }
+  ]
+}
+```
+
+NAO_MAPEADOS: []
+
+MODULOS: ponto.tests.test_ramo2_heranca_vao ponto.tests.test_feriado_um_juiz ponto.tests.test_espelho_tela_le_o_juiz_do_dia ponto.tests.test_noturno_v8_ft_no_dia_da_lavra ponto.tests.test_dia_da_jornada_e_legivel relatorios.tests.test_ramo2_c15_pdf core.tests.test_medida_turno_do_par ponto.tests.test_motor_partido_dia_do_turno
+
+MATRIZ-HERANCA: mutantes=32 nao_mapeados=0
 
 ## 03/12 21:13 · sessao ca3b373b3bda · RAMO2-HERANCA-VAO · sonda · origem=Code
 
@@ -482,56 +799,4 @@ EVIDENCIA classe=A colab=259 data=2026-10-14 fonte=dias.txt:13 dados={"fonte_reg
 
 [truncado em 20000 de 77973 caracteres]
 
-## 03/12 20:22 · sessao 0a76fb7b3aa4 · FIO-DUP · construtor · origem=Code
-
-**Leitura b.** Restaurei as consultas de `c4b20682b` para o O168 e o C6. O materializador e o gate agora usam o mesmo predicado de entrada, que exige um chamado persistido da categoria `disputa_supervisao`. Restaurei `test_MORDE_destino_vivo_nao_segura_o_pai` ao lado do teste de delegação. [app/chamados/models.py:713] [app/chamados/models.py:726] [app/ponto/supra_juiz.py:573] [app/chamados/services/materializacao.py:1378] [app/chamados/tests/test_laco_hx_x_bug31.py:132]
-
-**Roteiro RED-CERTO.** Sobrepor exatamente estes quatro arquivos de produção de `c4b20682b` e manter os testes da C11. [app/chamados/juizes.py:2729] [app/chamados/models.py:726] [app/chamados/services/materializacao.py:1378] [app/ponto/services/cartorio.py:1707]
-
-- `app/chamados/juizes.py`
-- `app/chamados/models.py`
-- `app/chamados/services/materializacao.py`
-- `app/ponto/services/cartorio.py`
-
-O teste que deve cair é `LacoHxBug31Test.test_RED_materializacao_delega_o_fecho_do_pai_ao_o168`. Em memória, ele passou na cópia e caiu na asserção final com a base e com o mutante. O mutante substitui a atribuição de `pend` por `pend = irmas_respondidas_sem_consumo(alvo)`. Quando o destino fica terminal, essa chamada registra `destino_retido_irma_orfa` e impede que a segunda tentativa chegue ao gate O168. [app/chamados/services/materializacao.py:1378] [app/chamados/tests/test_laco_hx_x_bug31.py:142] [app/chamados/tests/test_laco_hx_x_bug31.py:167] [nao verificado]
-
-Passaram 49 testes sem banco. O teste do corte histórico também passou em memória com a base sobreposta. O resultado dos quatro cenários do cartório contra a base em PostgreSQL e a certificação da C11 pelo Code e pelo opus ficam [nao verificado]. [app/chamados/tests/test_os6_relogio_memoria.py:452] [app/chamados/tests/e4b_c12_selo.py:21] [app/ponto/tests/test_fechar3_troca_escala_gate.py:463] [nao verificado]
-
-`LEI-AKITA: origem=app/chamados/models.py:713, app/chamados/models.py:726, app/ponto/supra_juiz.py:573-575, app/chamados/services/materializacao.py:1378 | testemunha=app/chamados/models.py:738 | RED=app/chamados/tests/test_laco_hx_x_bug31.py:142 | quem-mais-le=app/ponto/supra_juiz.py:589, app/chamados/juizes.py:2731, app/chamados/services/materializacao.py:1378, app/chamados/reconciliador.py:451, app/chamados/services/disputa_emissao.py:2148, app/chamados/management/commands/auditar_invariantes_chamados.py:983 | padrao=juiz unico | juizes novos=0`
-
-As alterações ficaram na cópia de trabalho. O brief proíbe `git commit`, então a C11 ficou sem SHA próprio. [nao verificado]
-
-C11-FIODUP: commit=nao_criado | leitura=b | arquivos=app/chamados/models.py,app/chamados/services/materializacao.py,app/chamados/tests/e4b_c12_ast.py,app/chamados/tests/test_laco_hx_x_bug31.py,app/chamados/tests/test_os6_relogio_memoria.py,app/ponto/supra_juiz.py,app/ponto/tests/test_os6_turno_aberto_saida.py | red_base=app/chamados/juizes.py,app/chamados/models.py,app/chamados/services/materializacao.py,app/ponto/services/cartorio.py [nao verificado]
-
-## 03/12 20:17 · sessao 8c01f548c481 · RAMO2-HERANCA-VAO · construtor · origem=Code
-
-Atualizei somente as duas entradas B1 confirmadas pelo censo. `_so_a_data` ficou com `[1757]` e `recalcular_fechamento_mes` com `[802, 804, 810, 830, 901, 941, 987, 999]`. [Registro:326](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:326) · [Registro:328](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:328)
-
-A execução pelo Django falhou na importação de `django.core`. Com `unittest.TestCase` como classe-base em memória, os 36 testes do módulo passaram. O RED anterior à edição falhou na igualdade do registro. Cada mutante restaurou em memória os números antigos de uma das duas entradas, separadamente, e provocou a mesma falha. [manage.py:11](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/manage.py:11) · [Catraca:569](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:569) [nao verificado]
-
-O commit ficou pendente porque os metadados Git da worktree estão fora das pastas graváveis. [.git:1](/home/ronald/wt-codex-ramo2-heranca-vao-184823/.git:1) [nao verificado]
-
-C3-HERANCA: commit=nenhum | catraca=FALHA | arquivos=app/core/tests/test_medida_turno_do_par.py [nao verificado]
-
-## 03/12 20:12 · sessao c741466f43d6 · RAMO2-HERANCA-VAO · leitura · origem=Code
-
-1. A catraca exige igualdade exata entre `LINHAS_REGISTRADAS` e os números de linha que o censo encontra para as ocorrências A1, B1 e nomeadas. O registro deve acompanhar a alteração no mesmo commit. [app/core/tests/test_medida_turno_do_par.py:25](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:25) · [app/core/tests/test_medida_turno_do_par.py:569](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:569) [nao verificado]
-
-2. A falha é de **REGISTRO**. O commit `03a73709f` (`espelho_c1`) trocou uma linha por cinco em `apurar_por_fatia`. O retorno B1 de `_so_a_data` ficou idêntico e passou de `1753` no pai `6e8c40463` para `1757`. As oito ocorrências B1 de `recalcular_fechamento_mes` também avançaram quatro linhas. O censo isolado encontrou exatamente essas duas divergências e a catraca passou com as duas entradas corrigidas em memória. Isso explica a falha independentemente da ordem da suíte. [app/ponto/services/fechamento.py:407](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/services/fechamento.py:407) · [app/ponto/services/fechamento.py:1757](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/services/fechamento.py:1757) · [app/core/tests/test_medida_turno_do_par.py:328](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:328) · [app/core/tests/test_medida_turno_do_par.py:569](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:569)
-
-3. A cura é substituir as duas entradas existentes no registro. O bloco que deslocou as linhas implementa a regra da obra. O adaptador conserva o `t.data_turno` publicado pelo pareador, e o fechamento só conta a anomalia na fatia que cobre esse dia. Os testes exigem uma única contagem para a saída órfã em vínculos sobrepostos e atribuem a entrada de 21/11 às 03h ao turno de 20/11, na competência de novembro. O efeito colateral é o deslocamento dos endereços B1. [app/ponto/adaptador_motor.py:45](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/adaptador_motor.py:45) · [app/ponto/services/fechamento.py:410](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/services/fechamento.py:410) · [app/ponto/tests/test_ramo2_heranca_vao.py:852](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:852) · [app/ponto/tests/test_ramo2_heranca_vao.py:865](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:865) [nao verificado]
-
-Substituições exatas nas linhas [326](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:326) e [328](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:328) do registro.
-
-```python
-                       ('ponto/services/fechamento.py::_so_a_data', 'B1'): [1757],
-                       ('ponto/services/fechamento.py::recalcular_fechamento_mes', 'B1'): [802, 804, 810, 830, 901, 941, 987, 999],
-```
-
-Nova execução da suíte inteira [nao verificado]. [nao verificado]
-
-**Brief de construtor** — Atualize as duas entradas B1 em `app/core/tests/test_medida_turno_do_par.py` no commit de `espelho_c1` e rode a catraca isolada. [app/core/tests/test_medida_turno_do_par.py:569](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:569)
-
-TRIA-HERANCA: REGISTRO | arquivos: app/core/tests/test_medida_turno_do_par.py | prova: app/core/tests/test_medida_turno_do_par.py:569
-
-_10068 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10071 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
