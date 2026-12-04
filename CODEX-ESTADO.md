@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 00:07** · publicado em **04/12/2026 00:11** (UTC-3)
+> Ultima resposta processada: **04/12/2026 00:27** · publicado em **04/12/2026 00:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 00:27 · sessao 70dc9b794b50 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
+
+Acrescentei `sem-url-recarga`. O teste exige o veredito em `stdout`, rc 0 e uma única emissão de `fim` antes da saída do dublê por `SIGTERM`, com Fetch pendente. [Teste](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:34) [nao verificado]
+
+Confirmei isoladamente que o dublê entrega o veredito, deixa o Fetch pendente e sai por `SIGTERM`. O mutante troca `encerrando = true` por `encerrando = Boolean(urlRecarga)`. A asserção nova deve acusar o `fim` adicional emitido no `exit`. RED, GREEN e morte do mutante ficaram **[nao verificado]** porque o ambiente não tem `node`. [r.md](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/r.md:5)
+
+As alterações ficaram na cópia, sem commit. Os metadados Git da worktree estão fora das raízes autorizadas para escrita. [r.md](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/r.md:11) [nao verificado]
+
+C3-SMOKE: commit=sem-commit cenario=sem-url-recarga mutante_morre=nao verificado [nao verificado]
+
+## 04/12 00:25 · sessao 291a1b8eaa37 · FIO-DUP-BUG31-PAI · construtor · origem=Code
+
+Implementei a cura na cópia. A retratação do pai de `disputa_supervisao` segue ao O168, que registra a recusa e a nota com o ID da pergunta. O vigia lê o mesmo caminho em seco, e o chamado comum continua retido pelo BUG 31. [reconciliador.py](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/chamados/reconciliador.py:452) · [reconciliar_chamados.py](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/chamados/management/commands/reconciliar_chamados.py:79) · [testes](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/chamados/tests/test_laco_hx_x_bug31.py:136) [nao verificado]
+
+Na sonda sem banco, a base deu dois REDs: zero registros de recusa do O168 e zero chamadas a `reconciliaria()`. Com a cura, os três casos passaram. O mutante que torna incondicional a consulta ao BUG 31 devolveu as duas falhas. Retirar `via_reconciliar=True` só do vigia derrubou seu RED, e estender a dispensa ao chamado comum derrubou o contraexemplo. [r.md](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/r.md:18)
+
+O Ruff 0.17.4 e 15 casos vizinhos sem ORM passaram. O módulo e os vizinhos com ORM ficam **[nao verificado]**. A proibição de `git commit` nas REGRAS prevaleceu sobre o item 6, e o corpo solicitado ficou no relatório. [r.md](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/r.md:28) [nao verificado]
+
+HX ainda consulta o BUG 31 para decidir se tenta reabrir o pai. I12r classifica chamados dos módulos de turno, fora do módulo `disputa_supervisao` deste caso. [HX](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/chamados/services/disputa_emissao.py:2149) · [I12r](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/chamados/management/commands/auditar_invariantes_chamados.py:987)
+
+`C1-BUG31: commit=nao-gerado red=vermelho mutante=morre rc=1` [nao verificado]
 
 ## 04/12 00:07 · sessao 8f932ff6e213 · RAMO2-HERANCA-VAO · construtor · origem=Code
 
@@ -356,121 +378,4 @@ Na checagem em memória, trocar a atribuição de `pend` por `pend = irmas_respo
 
 Os 16 testes E4B sem banco passaram. Suíte Django e certificação da volta [nao verificado]. A documentação fora do escopo ainda descreve o filtro retirado. [Testes](/home/ronald/wt-codex-fio-dup-143112/app/r.md:27) · [JUIZES.md](/home/ronald/wt-codex-fio-dup-143112/app/docs/JUIZES.md:113) [nao verificado]
 
-## 03/12 22:09 · sessao b8a93293aac1 · PISTA2-JA-0312-2205 · censo · origem=Code
-
-**03/12/2026 (UTC−3) · N [nao verificado].** O `RELATO` menciona **5 rodadas com `ROTA VM`**. Em todas as cinco, a disponibilidade da pista 2 no minuto da decisão ficou **não sei**. O **total diário de linhas `ROTA VM`** também ficou [nao verificado]. [app/docs/RELATO.md:507](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:507) · [app/docs/RELATO.md:143](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:143) · [app/docs/RELATO.md:163](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:163) · [app/docs/RELATO.md:354](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:354)
-
-| Hora do `ROTA VM` | Obra / etapa | Motivo registrado no `RELATO` | Pista 2 livre naquele minuto? |
-|---|---|---|---|
-| [nao verificado]. `r.rc` da etapa às 13:41. | `INTERVALO-PRE-ASSINALADO-CONTRATO/red_c1/r.rc` · `MUT_SEM_DUAS_BATIDAS` | `pista fora + trava cheia 3600 s` | **Não sei** [nao verificado]. O registro informa o `rc=75` da tentativa e a espera pela trava. [app/docs/RELATO.md:507](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:507) |
-| [nao verificado]. Lançamento anotado às 16:46. | `E4C-F5-82-FALTA/inteira22` | [nao verificado]. A anotação diz `ROTA VM` sem o motivo. | **Não sei** [nao verificado]. O pedido direto à pista 2 tem ID das 16:49:00. [app/docs/RELATO.md:143](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:143) · [app/docs/RELATO.md:145](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:145) |
-| [nao verificado]. `r.rc` às 17:14. | `RESOLVER-PASSA-NA-FRENTE/inteira_c8/r.rc` | `fila da pista 5160 s` | **Não sei** [nao verificado]. Às 16:51, a rodada já estava na VM e a pista 2 tinha as duas vagas cheias. [app/docs/RELATO.md:145](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:145) · [app/docs/RELATO.md:163](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:163) |
-| [nao verificado]. Lançamento anotado às 20:44. | `TELA-VOLTA-AO-CONTEXTO/red_c4/r.rc` | `fila da pista 1843 s > 1800 s` | **Não sei** [nao verificado]. A estimativa da rota na cópia consulta `pista3 estado`. [app/docs/RELATO.md:354](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:354) · [app/docs/RELATO.md:393](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:393) · [bin/suite.sh:484](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/bin/suite.sh:484) |
-| [nao verificado]. Lançamento anotado às 20:44. | `TELA-VOLTA-AO-CONTEXTO/inteira_c4/r.rc` | `fila da pista 1843 s > 1800 s` | **Não sei** [nao verificado]. A colheita das 21:22 confirma a mesma rodada na VM. [app/docs/RELATO.md:354](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:354) · [app/docs/RELATO.md:392](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:392) · [bin/suite.sh:484](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/bin/suite.sh:484) |
-
-**Lacunas da contagem**
-
-- A busca local ficou sem `logs/`, `*.pede`, `*.espera` e histórico de `estado` de `bin/pista3/pista`. O `.gitignore` lista `logs/`, e o certificador descreve `inicio=` e `fim=` no recibo de `espera`. Os horários de emissão, os motivos literais do stdout e as janelas completas de ocupação ficaram [nao verificado]. [.gitignore:53](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/.gitignore:53) · [bin/pista_certifica.sh:15](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/bin/pista_certifica.sh:15)
-- O `RELATO` registra **0/2** na pista 2 na anotação das **15:02** e **2/2** na anotação das **16:51**, após os pedidos `1203164900_8d0a5ede` e `1203164900_c22c45b2`. A coincidência desses estados com algum minuto de emissão da tabela ficou [nao verificado]. [app/docs/RELATO.md:437](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:437) · [app/docs/RELATO.md:145](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:145)
-- Há outras menções a rodadas na VM ou na fila da trava, como `INSTRUMENTO-SO-COM-EFEITO/inteira_pouso2`, `ROTA-PISTA-PRIMEIRO/inteira_pouso_c8` e `ESCALA-NAO-DESCREVE/red_c4`. A emissão de `ROTA VM` para essas rodadas ficou [nao verificado]. [app/docs/RELATO.md:145](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:145) · [app/docs/RELATO.md:377](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:377) · [app/docs/RELATO.md:408](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:408)
-
-## 03/12 22:07 · sessao 77bafdd5b329 · ORDEM-PONTEIRO-0312-2200 · censo · origem=Code
-
-# r.md · ORDEM-PONTEIRO-0312-2200
-
-Conteúdo entregue abaixo, em respeito à regra de somente leitura.
-
-## 1. Censo de leitores
-
-Para `superado`, considerei a mesma forma de retorno do juiz, com o ID apontado ainda em `alvo`. O juiz atual devolve `sem-marcador`, `ausente`, `parado` ou `ok`. `bin/hook_stop_fila1.py:246`, `bin/hook_stop_fila1.py:265`, `bin/hook_stop_fila1.py:281`
-
-| Sítio | Vereditos atuais | Se vier `superado` |
-|---|---|---|
-| `bin/hook_stop_fila1.py:243` — `_item_da_ordem_viva` | Repassa os três primeiros campos para os quatro vereditos. | Repassa o novo valor. |
-| `bin/hook_stop_fila1.py:328` — `_andaveis_fora_do_em_curso` | Ignora o veredito. Com `sem-marcador`, lista todos os andáveis. Com `ausente` ou `parado`, o alvo já está fora dessa lista. Com `ok`, exclui o alvo. | Exclui o alvo pelo ID. |
-| `bin/hook_stop_fila1.py:339` — `_recado_parei_com_andavel` | Ignora o veredito. Formata o alvo (`None` para `sem-marcador`) e a contagem dos demais andáveis. O Stop chega aqui pelo caminho de `ok`. `bin/hook_stop_fila1.py:1828` | Se chamado diretamente, formata o alvo e a contagem. Pelo Stop, o ramo é pulado. |
-| `bin/hook_stop_fila1.py:375` — `_proximo_da_fila` | Compara com `ok` e devolve `ID -- descrição`. Os outros três dão `None`. | Ramo genérico `!= 'ok'`, devolve `None`. |
-| `bin/hook_stop_fila1.py:1731` — `_parei_do_em_curso` | Compara com `ok` e confere se o `PAREI` nomeia o ID inteiro. Os outros três dão `False`. | Ramo genérico `!= 'ok'`, dá `False`. |
-| `bin/hook_stop_fila1.py:1839` — `main` → `_recado_do_marcador` | Com `ok`, usa o item em curso ou o recado de `PAREI`. Sem item e com fila aberta, enumera os três defeitos e gera o aviso correspondente. Com fila vazia, libera antes da consulta. `bin/hook_stop_fila1.py:346`, `bin/hook_stop_fila1.py:364`, `bin/hook_stop_fila1.py:1828`, `bin/hook_stop_fila1.py:1880` | Com fila aberta, libera com o aviso genérico `marcador … em estado nao previsto: <alvo>`. |
-| `bin/hook_stop_fila1.py:1865` — `main`, borda | Usa o alvo ou `-` e a coluna de estado ou vazio. A posição do veredito fica sem leitura. `bin/hook_stop_fila1.py:1885` | Mesmo tratamento dos campos, sem comparação do veredito. |
-| `bin/handoff_sessao.sh:71` — topo declarado | Compara com `ok` e publica o ID. Nos outros três, publica `nenhum -- MARCADOR <veredito> (aponta <alvo ou ->)`. `bin/handoff_sessao.sh:75` | Ramo genérico, exibe `MARCADOR superado` e o alvo. |
-| `bin/interrompidas_estado.py:93` — `ler` | Usa o alvo de `ok`, `ausente` ou `parado` para reconhecer topo ou fusão. Com `sem-marcador`, essas comparações ficam sem alvo. Repassa os quatro valores em `veredito_topo`, no JSON e em `--linhas`, com saída `0`. `bin/interrompidas_estado.py:121`, `bin/interrompidas_estado.py:138`, `bin/interrompidas_estado.py:161` | Usa o alvo normalmente e publica `superado`. |
-| `bin/rc_sem_colher.py:392` e `bin/rc_sem_colher.py:395` — `frescor_raias`, árvore e HEAD | Árvore sem alvo dá “não tem o marcador”. Alvos diferentes dão “difere do HEAD”. Com alvos iguais, exige `ok` dos dois lados. `ausente` e `parado` viram `RAIAS VELHAS`. Dois `ok` seguem para validar o carimbo. `bin/rc_sem_colher.py:400`, `bin/rc_sem_colher.py:420` | Ramo genérico `!= 'ok'`. Com alvos iguais, dá `RAIAS VELHAS` com `superado` e a origem. A CLI omite `OBRA OCIOSA`, imprime as outras listas e sai com `1`. `bin/rc_sem_colher.py:451`, `bin/rc_sem_colher.py:465` |
-
-| Leituras indiretas | Efeito |
-|---|---|
-| `bin/handoff_sessao.sh:80`, `bin/handoff_sessao.sh:140`, `bin/handoff_sessao.sh:311`, `bin/handoff_sessao.sh:333` | Os quatro casos fora de `ok`, incluindo `superado`, entram nos caminhos de ausência de item ou de `PAREI` falso. Pode aparecer `LISTA TRAVADA` se houver travas. |
-| `bin/hook_stop_fila1.py:1472`, `bin/hook_stop_fila1.py:1663` | O `siga` de CLEAR expirado usa o texto genérico `ORDEM VIVA do BACKLOG` quando falta item. A devolução via `PAREI` dá `False` quando o veredito difere de `ok`. |
-| `bin/backlog_estado.py:56`, `bin/backlog_estado.py:62`, `bin/backlog_estado.py:68` | Compara o ID extraído antes e depois. Qualquer retorno fora de `ok`, incluindo `superado`, vira ID vazio nessa comparação. |
-| `bin/gerar_estado.py:236`, `bin/gerar_estado.py:243` | Publica o alvo quando há interrompidas. Lê `topo` e ignora `veredito_topo`. |
-| `bin/disjuntor.py:2768`, `bin/disjuntor.py:2772` | A espera usa o RC de `rc_sem_colher`. O RC `1` de `RAIAS VELHAS` termina a espera com erro. |
-
-Os leitores de teste que comparam com `ok` ou enumeram valores estão na seção 4. `bin/tests/test_hook_nao_cobra_congelado.sh:120`, `bin/tests/test_hook_estado_e_a_coluna.sh:51`, `bin/tests/test_hook_stop_borda.sh:150`, `bin/tests/test_hook_parei_trava_o_item_em_curso.sh:41`, `bin/tests/test_hook_parei_com_andavel.sh:43`
-
-## 2. Censo das ordens
-
-Importei `bin/hook_stop_fila1.py` e usei `_linha_de_item_re()` e `_item_parado()` com o `split('|')` do juiz. São **31 linhas, todas `False`**. A coluna “Células” conta as células da tabela, excluindo os dois campos vazios das bordas. As citações são literais, com o ID inteiro. `app/docs/BACKLOG.md:714`, `app/docs/BACKLOG.md:2795`, `bin/hook_stop_fila1.py:178`, `bin/hook_stop_fila1.py:274`
-
-| Fonte | ID | Parado | Células | Outros IDs e contexto |
-|---|---|---|---:|---|
-| `app/docs/BACKLOG.md:1946` | `ORDEM-VIVA-2811-1200` | `False` | 5 | `SUBSTITUI INTEIRO a` / `marcador movido de` `ORDEM-VIVA-1511-NOITE` · `SUBSTITUIDA INTEIRA pela` `ORDEM-VIVA-2811-1310` |
-| `app/docs/BACKLOG.md:1947` | `ORDEM-VIVA-2811-1310` | `False` | 5 | `SUBSTITUI INTEIRO a` / `marcador movido de` `ORDEM-VIVA-2811-1200` · `SUBSTITUIDA INTEIRA pela` `ORDEM-VIVA-2811-1320` |
-| `app/docs/BACKLOG.md:1948` | `ORDEM-VIVA-2811-1320` | `False` | 5 | `SUBSTITUI INTEIRO a` / `marcador movido de` `ORDEM-VIVA-2811-1310` · `SUBSTITUIDA por` `ORDEM-VIVA-2811-1350` |
-| `app/docs/BACKLOG.md:1949` | `ORDEM-VIVA-2811-1350` | `False` | 5 | `SUBSTITUI INTEIRO a` / `marcador movido de` `ORDEM-VIVA-2811-1320` · `SUBSTITUIDA por` `ORDEM-VIVA-2811-1355` |
-| `app/docs/BACKLOG.md:1950` | `ORDEM-VIVA-2811-1355` | `False` | 5 | `SUBSTITUIDA por` `ORDEM-VIVA-2811-1400` |
-| `app/docs/BACKLOG.md:1951` | `ORDEM-VIVA-2811-1400` | `False` | 5 | `SUBSTITUIDA por` `ORDEM-VIVA-2811-1405` |
-| `app/docs/BACKLOG.md:1952` | `ORDEM-VIVA-2811-1405` | `False` | 5 | `SUBSTITUIDA por` `ORDEM-VIVA-2811-1450` |
-| `app/docs/BACKLOG.md:1953` | `ORDEM-VIVA-2811-1735` | `False` | 4 | `SUPERADA por` `ORDEM-VIVA-2811-1825` |
-| `app/docs/BACKLOG.md:1954` | `ORDEM-VIVA-2811-1825` | `False` | 4 | `SUPERADA por` `ORDEM-VIVA-2811-2120` |
-| `app/docs/BACKLOG.md:1955` | `ORDEM-VIVA-2811-2120` | `False` | 4 | `SUPERADA por` `ORDEM-VIVA-2911-0850` |
-| `app/docs/BACKLOG.md:1956` | `ORDEM-VIVA-2911-1700` | `False` | 4 | `sobe pela META da` `ORDEM-VIVA-2811-1200` · `SUPERADA por` `ORDEM-VIVA-2911-1910` |
-| `app/docs/BACKLOG.md:1957` | `ORDEM-VIVA-2911-1910` | `False` | 4 | `= a` `ORDEM-VIVA-2911-1700` `INTEIRA` · `SUPERADA por` `ORDEM-VIVA-2911-1935` |
-| `app/docs/BACKLOG.md:1958` | `ORDEM-VIVA-2911-1935` | `False` | 4 | `= a` `ORDEM-VIVA-2911-1910` `INTEIRA` · `SUPERADA por` `ORDEM-VIVA-2911-1940` |
-| `app/docs/BACKLOG.md:1959` | `ORDEM-VIVA-2911-1940` | `False` | 4 | `= a` `ORDEM-VIVA-2911-1910` `INTEIRA` · `SUPERADA por` `ORDEM-VIVA-2911-2112` |
-| `app/docs/BACKLOG.md:1960` | `ORDEM-VIVA-2911-2112` | `False` | 4 | `= a` `ORDEM-VIVA-2911-1910` `INTEIRA` · `SUPERADA por` `ORDEM-VIVA-2911-2115` |
-| `app/docs/BACKLOG.md:1961` | `ORDEM-VIVA-2911-2115` | `False` | 4 | `SUPERADA por` `ORDEM-VIVA-3011-0100` |
-| `app/docs/BACKLOG.md:1962` | `ORDEM-VIVA-0303-1150` | `False` | 4 | `reescrita inteira = a` `ORDEM-VIVA-0303-0950` `INTEIRA` · `marcador movido da` `ORDEM-VIVA-0303-0950` |
-| `app/docs/BACKLOG.md:1963` | `ORDEM-VIVA-0303-0950` | `False` | 4 | — |
-| `app/docs/BACKLOG.md:1965` | `ORDEM-VIVA-0303-0840` | `False` | 4 | — |
-| `app/docs/BACKLOG.md:1966` | `ORDEM-VIVA-0212-2340` | `False` | 4 | `substitui` `ORDEM-VIVA-3011-0125` · `SUPERADA 03/12 08:4x por` `ORDEM-VIVA-0303-0840` |
-| `app/docs/BACKLOG.md:1967` | `ORDEM-VIVA-E-SO-O-TOPO-0303-0210` | `False` | 4 | `substitui antes de executar o` `ORDEM-VIVA-0303-0210` |
-| `app/docs/BACKLOG.md:1978` | `ORDEM-VIVA-3011-0125` | `False` | 4 | `SUPERADA 02/12 23:36 por` `ORDEM-VIVA-0212-2340` |
-| `app/docs/BACKLOG.md:1979` | `ORDEM-VIVA-3011-0100` | `False` | 4 | `meta` `ORDEM-VIVA-2811-1200` · `SUPERADA por` `ORDEM-VIVA-3011-0125` |
-| `app/docs/BACKLOG.md:1980` | `ORDEM-VIVA-2911-1030` | `False` | 4 | `sobe pela META da` `ORDEM-VIVA-2811-1200` · `SUBSTITUIDA por` `ORDEM-VIVA-2911-1700` |
-| `app/docs/BACKLOG.md:1981` | `ORDEM-VIVA-2911-0950` | `False` | 4 | `texto na linha` `ORDEM-VIVA-2911-0905` · `SUPERADA por` `ORDEM-VIVA-2911-1030` |
-| `app/docs/BACKLOG.md:1982` | `ORDEM-VIVA-2911-0905` | `False` | 4 | `SUPERADA por` `ORDEM-VIVA-2911-0950` |
-| `app/docs/BACKLOG.md:1983` | `ORDEM-VIVA-2911-0850` | `False` | 4 | `SUPERADA por` `ORDEM-VIVA-2911-0905` |
-| `app/docs/BACKLOG.md:1994` | `ORDEM-VIVA-2811-1450` | `False` | 4 | `SUPERADA por` `ORDEM-VIVA-2811-1735` |
-| `app/docs/BACKLOG.md:1996` | `ORDEM-VIVA-1511-NOITE` | `False` | 5 | `SUBSTITUIDA 28/11 12:0x por` `ORDEM-VIVA-2811-1200` · `ORDEM-VIVA-1511` em dois caminhos de `logs/` |
-| `app/docs/BACKLOG.md:2005` | `ORDEM-VIVA-0811` | `False` | 5 | — |
-| `app/docs/BACKLOG.md:2785` | `ORDEM-VIVA-1811-MANHA` | `False` | 4 | `substitui` `ORDEM-VIVA-1511-NOITE` |
-
-## 3. Critérios
-
-Em **(a)**, o juiz real devolveu `ok` para a 0950. Em **(b)**, recarimbei ponteiro e RAIAS em memória, acrescentei o item ao fim de `PRODUTO` para a sonda e anexei `SUPERADA por ORDEM-VIVA-0303-1150 (03/12 22:0x)` à última célula da 0950. O juiz real devolveu `ok` para a 1150. As contagens usaram `_casa_id_inteiro` para as citações. `app/docs/BACKLOG.md:8`, `app/docs/BACKLOG.md:9`, `app/docs/BACKLOG.md:1962`, `app/docs/BACKLOG.md:1963`, `bin/hook_stop_fila1.py:117`, `bin/hook_stop_fila1.py:265`
-
-| Critério | (a) Hoje | (b) Após o ato | Evidência |
-|---|---|---|---|
-| **C1** · Outra ordem com `_item_parado == False` cita o ID inteiro do ponteiro. | **1**, a 1150. **0 falsos positivos**. | **1**, a 0950. **1 falso positivo**. | A anotação nova cita a 1150 e a 0950 continua `False`. `app/docs/BACKLOG.md:1962`, `app/docs/BACKLOG.md:1963`, `bin/hook_stop_fila1.py:178` |
-| **C2** · Citação de sucessão na outra ordem, sem indicação de que o ponteiro foi substituído ou superado por ela na linha do próprio ponteiro. | **1**, a 1150. **0 falsos positivos**. | **0**. **0 falsos positivos**. | `reescrita inteira = a` e `marcador movido da` indicam sucessão em (a). Em (b), a 0950 só cita a 1150 como `SUPERADA por`. `app/docs/BACKLOG.md:1962`, `app/docs/BACKLOG.md:1963` |
-| **C3** · Na coluna de estado de outra `ORDEM-VIVA`, procurar `marcador movido da` ou `marcador movido de`, seguido do ID inteiro do ponteiro. | **1**, a 1150. **0 falsos positivos**. | **0**. **0 falsos positivos**. | A 1150 declara a movimentação da 0950 no estado. A 0950 declara movimentação da `ORDEM-ACERTO-0303-0850`. O critério usa os IDs como texto. `app/docs/BACKLOG.md:1962`, `app/docs/BACKLOG.md:1963`, `bin/hook_stop_fila1.py:117` |
-
-**Última célula.** Tanto `SUPERADA por` quanto `SUBSTITUIDA por` deram `False` na última célula da 0950. `SUPERADA` no início de `celulas[3]` deu `True`. `SUBSTITUIDA` deu `False` também nessa posição. O predicado lê o estado em `celulas[3]` e considera tachado na descrição ou no estado. `bin/hook_stop_fila1.py:65`, `bin/hook_stop_fila1.py:173`, `bin/hook_stop_fila1.py:185`, `app/docs/BACKLOG.md:1963`
-
-**Sonda em memória.** Ao injetar `superado` pelo C3 e fornecer a mesma versão do BACKLOG como árvore e HEAD simulado, `defeito_raias` devolveu `RAIAS VELHAS … superado … na arvore` em (a) e vazio em (b). HEAD real, commit e produção [nao verificado]. `bin/rc_sem_colher.py:383`, `bin/rc_sem_colher.py:400`, `bin/rc_sem_colher.py:420`
-
-## 4. Selos que fixam vereditos
-
-| Selo | O que fixa e quando quebra |
-|---|---|
-| `bin/tests/test_hook_nao_cobra_congelado.sh:113`, `bin/tests/test_hook_nao_cobra_congelado.sh:120`, `bin/tests/test_hook_nao_cobra_congelado.sh:143`, `bin/tests/test_hook_nao_cobra_congelado.sh:160` | **Enumera** os três defeitos no BACKLOG da cópia e exige os **quatro valores exatos** nas fixtures. Um valor novo quebra se substituir o esperado numa fixture. Se surgir só no BACKLOG da cópia, cai até o `OK`. Confirmei esse caminho com `superado` no trecho Python do selo. |
-| `bin/tests/test_hook_estado_e_a_coluna.sh:51`, `bin/tests/test_hook_estado_e_a_coluna.sh:59` | **Enumera** `ok` e `parado`; marca vermelho se um caso passar a dar `superado`. |
-| `bin/tests/test_hook_stop_borda.sh:150`, `bin/tests/test_hook_stop_borda.sh:155`, `bin/tests/test_hook_stop_borda.sh:364` | **Enumera** `ok` e `parado` em 11 casos. Também compara a presença entre andáveis com o `ok` esperado. O caso do handoff só exige que o ID parado fique fora do topo publicado. |
-| `bin/tests/test_hook_parei_trava_o_item_em_curso.sh:40`, `bin/tests/test_hook_parei_trava_o_item_em_curso.sh:80` · `bin/tests/test_hook_parei_com_andavel.sh:42` | **Comparam com `ok`** na guarda da fixture de O261. Qualquer outro valor faz a guarda falhar. |
-| `bin/tests/test_raias_viva.sh:66`, `bin/tests/test_raias_viva.sh:72`, `bin/tests/test_raias_viva.sh:82` | Lê **indiretamente** via `defeito_raias`. Fixa `ausente` e `parado` em prefixos de mensagens e exige resultado vazio nos casos frescos. No BACKLOG da cópia, qualquer defeito retornado dá vermelho, inclusive `RAIAS VELHAS` por `superado`. |
-| `bin/tests/test_rc_sem_colher.sh:689`, `bin/tests/test_rc_sem_colher.sh:708`, `bin/tests/test_rc_sem_colher.sh:983` | Lê **indiretamente** pela CLI. Fixa `ausente` e `parado` nas mensagens com RC `1`, testa árvore e HEAD e verifica que aceitar apenas `ok` faz diferença. Quebra se mudar o valor esperado nessas fixtures. |
-| `bin/tests/test_hook_le_o_marcador.sh:58`, `bin/tests/test_hook_le_o_marcador.sh:66`, `bin/tests/test_hook_le_o_marcador.sh:90`, `bin/tests/_saida_do_stop.sh:9`, `bin/tests/test_interrompidas_estado.sh:44` | Exercitam leitores **sem fixar o vocabulário**. O primeiro confere mensagens e fila vazia. O segundo confere contadores e campos da lista de interrompidas. |
-
-Os trechos Python de `test_hook_estado_e_a_coluna.sh` e `casos_superado` de `test_hook_stop_borda.sh` passaram em leitura. A execução integral dos selos [nao verificado]. `bin/tests/test_hook_estado_e_a_coluna.sh:31`, `bin/tests/test_hook_stop_borda.sh:127`
-
-_10093 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10095 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
