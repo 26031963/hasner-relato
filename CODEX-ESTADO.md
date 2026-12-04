@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 08:42** · publicado em **04/12/2026 08:43** (UTC-3)
+> Ultima resposta processada: **04/12/2026 08:51** · publicado em **04/12/2026 08:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 08:51 · sessao ffcd3888f1e5 · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · construtor · origem=Code
+
+RESUMO: bloqueia 2 | proximo: rodar os dois selos com temporário fora da wt e registrar o commit | onde: bin/tests/test_acorda.sh:10
+
+**Commit pendente.** A base segue em `52f1a3c19bc7a1814e2fd954c0748b573eb36ebd`. Os metadados Git da wt estão em montagem somente leitura. SHA da entrega [nao verificado].
+
+- `test_acorda.sh` retornou `rc=1` no `mktemp`, antes dos casos. `bin/tests/test_acorda.sh:10`
+- `test_rc_sem_colher.sh` ficou bloqueado pela mesma restrição. RC [nao verificado]. `bin/tests/test_rc_sem_colher.sh:80`
+
+O Git falso encaminha o comando exato de `pousos()` ao Git real do repositório de teste. O caso 6 reutiliza a preparação desse repositório, com as asserções preservadas. `bin/tests/test_acorda.sh:242-244`, `bin/tests/test_acorda.sh:273-277`, `bin/rc_sem_colher.py:314-315`
+
+**RED-CERTO parcial.** Na checagem isolada, o Git falso do HEAD devolveu `98` e a asserção do caso 21 falhou. Com a correção, a asserção passou. O mutante removeu o ramo `log HEAD`, voltou ao `98` e derrubou a asserção. Uma falha real do Git (`128`) também derrubou a asserção. O resultado dos casos completos segue [nao verificado]. `bin/tests/test_acorda.sh:242-244`, `bin/tests/test_acorda.sh:725-728`
 
 ## 04/12 08:42 · sessao f28ca86991cf · RAZAO-DA-SOBRA · construtor · origem=Code
 
@@ -640,12 +653,4 @@ A consulta sobre linha própria foi decidida pela PARADA 5. O item 3 pedia regis
 
 A decisão histórica da porta individual do col476 com K9 foi respondida. O corte posterior FOLGA-ALCANCA-O-DIA supera “lavrada intocada”, mantém o escritor de folga existente e atribui a consequência por competência a K6. A pergunta sobre o balde do Retrato está registrada na OS6. L-099 resolve o dono CADASTRO e o ato do DP, enquanto a classificação de apresentação tem a questão já registrada no RELATO. `app/docs/RELATO.md:1435,1524,18635-18636`, `app/docs/CORTES.md:660`, `app/docs/LEIS.md:122`, `logs/RAIZ-DA-DISPUTA-17-SEM-PORTA/PROXIMO.md:8-11`.
 
-## 04/12 07:57 · sessao c61b8d9dd9db · - · - · origem=Ronald (tmux)
-
-- **Item 1 concluído por sonda de leitura.** A montagem do TXT da competência 11 mediu 1.895 perguntas, 189 colaboradores, 653 células e 12 perguntas sem FK. As células retiveram 337 dias, de 73 colaboradores na empresa 2 e 15 na 3. Efeito direto da pergunta em rubricas e horas foi zero. O contrafactual de fechá-la continua [nao verificado]. O Git atribui o registro no RELATO a `3545ebc07`, pouso da obra separada CODIGO-DOMINIO-VALIDO. A sonda teve `rc=0`. `logs/ORFAS-VOLTOU/retoma/sonda3.out:9-17`, `logs/ORFAS-VOLTOU/retoma/sonda3.rc:1`, `app/docs/RELATO.md:16965-16967`.
-- **Item 2 parado pela ordem.** c2 `764562ff8`, c3 `69566b384`, c4 `6fb9f0426`, c5 `4a1735738` e c6 `4a26e0917` existem, mas `merge-base --is-ancestor` retornou 1 para cada um no HEAD pedido. A c4 ainda aceitava 3735 antigo se o `mtime` fosse renovado e divergia entre ESTADO e RELATO em topo curto ou sem cópia. A c6 corrigiu a perda da medida e deixou dois bloqueios. A L-105 exige produtor com selo Django em pouso anterior ao instrumento. A projeção do RELATO desloca a `PROVA:` e reprova no próprio verificador. c7 está prescrita, e o PROXIMO da obra dona registra espera. `app/docs/RELATO.md:18814`, `app/docs/RELATO.md:18821`, `app/docs/RELATO.md:18836`, `app/docs/RELATO.md:18847`, `app/docs/RELATO.md:18861`, `app/docs/RELATO.md:18864`, `logs/VIGIA-ORFAS-NO-ESTADO/c4/ver2/r.md:9-20`, `logs/VIGIA-ORFAS-NO-ESTADO/c6/ver1/r.md:1-10,21`, `logs/VIGIA-ORFAS-NO-ESTADO/PROXIMO.md:1-3`, `app/docs/LEIS.md:131`.
-- **Item 3 pousou pela RAIZ em `7313080f5`**, com c9 `66008373a` também ancestral do HEAD, suíte inteira, laudo e deploy `rc=0`. Isso comprova a porta de costura e a cura de classe entregue, e o estado atual dos 17 casos em produção está [nao verificado]. O recorte dos cinco com disputa fechada só cabe à DESLIGADO quando a pergunta segura o chamado-alvo. A fila residual DA RAIZ segue registrada. `app/docs/RELATO.md:18954`, `app/docs/RELATO.md:18976-18977`, `app/docs/BACKLOG.md:848`, `app/docs/BACKLOG.md:2120`, `app/docs/BACKLOG.md:2290`, `logs/ORFAS-VOLTOU/i23/r.md:21-25`.
-- **Ordem.** O marcador do HEAD ainda mostra a 0950, a 1150 por aval mais recente a incorpora integralmente, e o acerto do ponteiro está pendente. A decisão mais recente mantém cada item na obra dona, sem linha própria para ORFAS-FOLHA-E-ALARME. ORFAS-VOLTOU foi declarada encerrada como fatia de INVENTARIO-PELA-REGRA, apesar da linha antiga aberta. `app/docs/BACKLOG.md:8-9`, `app/docs/BACKLOG.md:1963-1964`, `app/docs/BACKLOG.md:2188`, `app/docs/BACKLOG.md:2777`, `app/docs/RELATO.md:75`, `app/docs/RELATO.md:470`, `app/docs/RELATO.md:614`.
-- **Perímetro confirmado da c7.** Produtor em `app/chamados/management/commands/reconciliar_chamados.py:115` e selo em `app/chamados/tests/test_selo_universo_reconciliador.py:65-75`. Instrumento em `bin/vigia_orfas_estado.py`, `bin/gerar_estado.py`, `bin/relato.sh`, `bin/disco_estado.py` e `bin/tests/test_vigia_orfas_no_estado.sh`. Rodei o `fechada()` real do HEAD sobre os cinco caminhos, com o conteúdo do selo c6. Todos deram falso. O Codex pode construir esse perímetro e a cláusula pétrea passa a alcançar o selo caso ele nomeie um caminho da lista. `logs/VIGIA-ORFAS-NO-ESTADO/c6/ver1/r.md:8,21,34-39`, `bin/codex_pergunta.sh:278-287`, `CLAUDE.md:239-246`.
-
-_10175 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10176 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
