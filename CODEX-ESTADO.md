@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 22:32** · publicado em **03/12/2026 22:38** (UTC-3)
+> Ultima resposta processada: **03/12/2026 22:47** · publicado em **03/12/2026 22:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 22:47 · sessao 30e0133713c2 · SMOKE-CHROMIUM-ENCERRA-0 · leitura · origem=Code
+
+### 1. De onde vem o `1`?
+
+O `1` é o retorno do **Node**, que o Python lança na linha 566. O código ou sinal do Chromium é recebido separadamente pelo callback da linha 41. O traceback para na checagem do retorno, que anexa apenas o `stderr`, antes de o Python examinar o `stdout`. O evento exato que fez o Node sair com `1` no c4b é [nao verificado]. (`app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:566–577`, `app/core/tests/smoke_feriado_chromium.js:40–42`, `falha_c4b.txt:8024–8054`)
+
+- **D-Bus.** A linha 24 encaminha o `stderr` do navegador sem interpretar seu conteúdo. Para o driver, essas mensagens são saída de diagnóstico. Se o D-Bus contribuiu para a falha é [nao verificado]. (`app/core/tests/smoke_feriado_chromium.js:18–24`, `falha_c4b.txt:8033–8054`)
+- **“Chromium encerrou”, timeout e gatilho.** A linha 41 cria o erro `Chromium encerrou (...)`. O caminho tratado o leva ao JSON, assim como o timeout de 30 s leva ao JSON `Chromium sem medição concluída`. O mutante remove o `summary` e devolve `Gatilho ausente no calendário` como resultado da sonda. Nenhum desses caminhos chama `exit(1)`. (`app/core/tests/smoke_feriado_chromium.js:34–42`, `:113–134`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:305–311`, `:502–506`, `:764–769`)
+
+### 2. O que pode ser intermitente?
+
+Há uma **corrida no fechamento do driver**. O subteste do c4b usa a ficha real, fornece respostas HTMX e ativa a interceptação `Fetch`, sem passar `urlRecarga`. Nesse modo, a promessa de `responde()` fica sem `.catch` na linha 59. Se um `Fetch.fulfillRequest` ou `Fetch.failRequest` ainda estiver pendente quando o próprio driver matar o navegador, o evento `exit` rejeita a promessa e o Node pode sair com `1`, mesmo depois de escrever a medição. Se o CDP responder antes do fechamento, essa rejeição não ocorre. Que essa corrida tenha ocorrido no c4b é [nao verificado]. (`app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:561–573`, `:730–743`, `app/core/tests/smoke_feriado_chromium.js:34–65`, `:70–97`, `:108–113`, `:128–134`)
+
+A espera pelo `htmx:afterSettle` na ficha tem o teto de 30 s do driver. Esse teto começa após os comandos iniciais de CDP e não limita o `await Page.navigate` em si. O subprocesso tem um teto externo de 120 s. O CDP usa pipes e o perfil fica em diretório temporário por chamada, sem porta de depuração compartilhada. `--headless=new`, `--no-sandbox`, `--disable-gpu` e `--disable-dev-shm-usage` já estão presentes. Pressão de CPU, memória ou outros recursos, e a contribuição das flags para as quedas, são [nao verificado]. (`app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:136–139`, `:281–285`, `:561–573`, `app/core/tests/smoke_feriado_chromium.js:18–23`, `:100–125`, `falha_c4b.txt:8033–8054`)
+
+### 3. Os outros smokes têm a guarda?
+
+A busca na cópia encontrou um `smoke_*chromium*.js`, com dois lançadores. O **feriado** chama o driver sem `urlRecarga`. O smoke de **efeito da ausência** passa essa URL e já ativa tanto o `.catch` do `Fetch` quanto `encerrando` antes do `kill`. Os smokes que usam `abre()` e o de formulário do feriado chamam Chromium diretamente com `--dump-dom` e leem o veredito do DOM. Eles não passam pelo fechamento dos pipes CDP do Node. (`app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:34`, `:566–573`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:18`, `:161–168`, `app/core/tests/smoke_feriado_chromium.js:58–65`, `:128–134`, `app/core/tests/test_smoke_chromium.py:114–125`, `app/core/tests/test_smoke_clique_feriado_form.py:69–83`)
+
+### 4. Cura candidata e RED
+
+**Cura:** tornar a guarda de encerramento independente de `urlRecarga`. Tratar a promessa de cada resposta `Fetch` desde sua criação e absorver somente a rejeição causada pelo fechamento que o próprio driver iniciou após o veredito. Erro CDP durante a medição e saída prematura continuam reprovando. Sem retry e sem skip. (`app/core/tests/smoke_feriado_chromium.js:34–42`, `:58–65`, `:128–134`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574–586`)
+
+**RED determinístico, proposto:** um Chromium de teste fala CDP pelos pipes, deixa um `Fetch.fulfillRequest` pendente, entrega `pronto` sem `urlRecarga` e sai ao receber o `kill` do driver. Exigir retorno `0` e exatamente o JSON do veredito, inclusive o motivo esperado no mutante de gatilho ausente. O controle encerra o filho antes de `pronto`, com o mesmo `Fetch` pendente, e exige falha de infraestrutura identificada como `Chromium encerrou (...)`. Esse RED provaria a correção da corrida do driver. O vínculo com as quedas reais permanece [nao verificado]. (`app/core/tests/smoke_feriado_chromium.js:34–65`, `:92–97`, `:128–134`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:606–607`, `:764–769`)
+
+LEITURA-SMOKE: causa=O Node saiu com 1 e o evento que provocou a saída é [nao verificado] cura=app/core/tests/smoke_feriado_chromium.js:58
 
 ## 03/12 22:32 · sessao cc6230423be5 · TELA-VOLTA-AO-CONTEXTO · construtor · origem=Code
 
@@ -663,34 +690,4 @@ Pergunta de lei: qual marca escrita e vinculada à pergunta inteira autoriza tra
 
 TRI-C12: classes=5 obra=5 pre_existente=0 cura=app/chamados/tests/e3_portas_apoio.py:111;app/chamados/tests/test_e3_degrau_dono_e_porta.py:590;app/chamados/tests/e3_v8_apoio.py:74;app/chamados/tests/test_e3_r3_c5_sem_banco.py:307;app/folha/tests/test_os6_fio_unico_sem_banco.py:175
 
-## 03/12 20:49 · sessao b79e3af0ebf4 · ESCALA-NAO-DESCREVE · construtor · origem=Code
-
-Apliquei as sete curas da c4 na cópia. Os sete casos da triagem passaram em memória. Ao todo, passaram **127 testes distintos**: 64 selos e vizinhos, 60 de cadastro futuro e 3 da troca à meia-noite. O Ruff 0.17.4 passou com o `ruff.toml` da cópia. [core/tests/test_medida_turno_do_par.py:568] [ponto/tests/test_cadastro_futuro_c5b.py:148] [colaboradores/tests/test_feriado_matriz_p1.py:195] [ruff.toml:1] [nao verificado]
-
-| Cura | Contraexemplo | Quem mais lê |
-|---|---|---|
-| **Âncora P1** | A âncora agora encontra `hoje=hoje`. O mutante troca o despacho por `timezone.localdate()` e cai na asserção `MORDE` quando o relógio vira entre as duas edições. [colaboradores/tests/test_feriado_matriz_p1.py:67] [colaboradores/tests/test_feriado_matriz_p1.py:176] | O mesmo despacho recebe regeneração e reversão. [colaboradores/tests/test_feriado_matriz_p1.py:60] [ponto/portas/celula.py:405] |
-| **Lista do relógio** | Retirei as duas entradas. Repor qualquer uma faz o selo acusar um teste já congelado. [core/tests/test_selo_teste_sem_relogio.py:72] [escala/tests/test_bug136_plano_em_lote_relavra.py:69] [escala/tests/test_torneira_folgas.py:37] | O placar conta as entradas da mesma lista. [../bin/placar_code.sh:458] | [nao verificado]
-| **Vigência canônica** | O Plano usa `q_vinculo_cobre_a_data` com janela inclusiva e devolve um `QuerySet`. O teste novo dá RED na c3, que rejeita `fim`. Com o mutante que usa o primeiro dia no limite de `data_inicio`, a asserção cai porque o vínculo que começa no último dia deixa de entrar. [escala/alimentacao.py:219] [escala/views_plano_folgas.py:61] [escala/tests/test_contract_juiz_escala.py:355] | O seletor de postos e a grade leem a consulta mensal. A fase na tela e a consulta de colaboradores em operação usam a forma de um dia. [escala/views_plano_folgas.py:54] [escala/views_plano_folgas.py:72] [escala/services/fase_na_tela.py:161] [colaboradores/queries.py:64] | [nao verificado]
-| **Linhas B1** | Registrei `1716` para `_so_a_data` e `762, 764, 770, 790, 861, 900, 946, 958` para `recalcular_fechamento_mes`. Repor os números da c3 derruba a igualdade exata. [core/tests/test_medida_turno_do_par.py:333] [core/tests/test_medida_turno_do_par.py:568] | O painel de estado também lê os sítios medidos. [../bin/turno_do_par_estado.py:54] |
-| **CLASSIFICAR** | Registrei `plano_folgas_aplicar` e `plano_folgas_toggle` em `B2_menos_B1`. Omitir um deles derruba a igualdade com a publicação do censo. [core/tests/test_medida_turno_do_par.py:418] [core/tests/test_medida_turno_do_par.py:574] | O painel de estado publica a classificação do mesmo censo. [../bin/turno_do_par_estado.py:66] |
-| **Prévia sem instanciar modelo** | A prévia passa `escala_geradora_id`, `trabalha` e `dna` ao juiz de minutos. Repor `CelulaDia(...)` faz o selo acusar uma construção fora da porta. Em memória, o dia com duas pausas deu 465 minutos e a folga deu zero. [escala/folgas.py:768] [escala/utils.py:2284] [ponto/tests/test_chokepoint_celula_gate.py:50] | A edição individual e o lote leem a mesma prévia. [escala/views_plano_folgas.py:156] [escala/views_plano_folgas.py:224] |
-| **Registro D2** | A correção de folga declara `substitui_dono=False` para preservar o dono de uma futura sobreposta. O censo exige 14 chamadores e a declaração literal da folga. Remover o argumento matou o mutante pela asserção D2. [escala/folgas.py:447] [ponto/services/cadastro_futuro.py:28] [ponto/tests/test_cadastro_futuro_c5b.py:171] | Alterações de calendário e feriado usam o mesmo suplemento. [escala/folgas.py:719] [ponto/services/cadastro_futuro.py:88] |
-
-O P1 rodou com dublês de relógio e persistência. O teste novo de vigência usou um dublê de `Q`. A suíte inteira e a integração Django com banco, incluindo BUG136, torneira e os casos do Plano de Folgas, ficaram [nao verificado]. A certificação cabe ao Code e ao opus verificador. [docs/LEIS.md:147] [escala/tests/test_bug136_plano_em_lote_relavra.py:70] [escala/tests/test_torneira_folgas.py:38] [escala/tests/test_folga_alcanca_o_dia.py:37] [nao verificado]
-
-O brief também proíbe `git commit`. Mantive o diff na cópia e deixei a mensagem preparada. [docs/LEIS.md:147] [../CLAUDE.md:58] [nao verificado]
-
-```text
-ESCALA-NAO-DESCREVE c4: corrigir as sete falhas da triagem c3
-
-Leis aplicadas: L-128 (docs/LEIS.md:150), vigência Q1 (docs/CORTES.md:435),
-escritor único da folga (docs/CORTES.md:658) e D2 (ponto/services/cadastro_futuro.py:28).
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-LEI-AKITA: origem=escala/alimentacao.py:219 e escala/folgas.py:447 e :768, testemunha=ponto/portas/celula.py:698 e docs/CORTES.md:435 e :658, RED=colaboradores/tests/test_feriado_matriz_p1.py:202 + escala/tests/test_contract_juiz_escala.py:355 + ponto/tests/test_cadastro_futuro_c5b.py:148, quem-mais-le=escala/views_plano_folgas.py:54 e :72 e :156 e :224, juizes novos=0, padrao=escritor unico
-```
-
-C4-ESCALA: commit=nao-gerado curas=7 testes_rodados=127 [nao verificado]
-
-_10077 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10078 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
