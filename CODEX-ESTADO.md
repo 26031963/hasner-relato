@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 14:30** · publicado em **04/12/2026 14:30** (UTC-3)
+> Ultima resposta processada: **04/12/2026 14:38** · publicado em **04/12/2026 14:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 14:38 · sessao 17b2dbad169b · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+A f16 corrige os dois bloqueios na cópia. Nos dois casos, o realizado voltou a **420 min em 24/10**, com as quatro PKs atribuídas ao mesmo dia. `periodos_do_dia` informa quais papéis são bordas externas. A publicação no ponto consulta `vinculo_do_dia` antes de aceitar uma ata com geradora. `app/ponto/juiz_batida.py:266` · `app/ponto/turnos.py:1310` · `app/ponto/turnos.py:1611` · `app/ponto/tests/test_premarcacao_sem_marcos.py:170`
+
+| Mutante isolado | Resultado |
+| --- | --- |
+| Publica só `p['tipo']`, descartando a indicação de borda externa | Falha apenas o RED da pausa da mesma ata. `app/ponto/turnos.py:1628` · `app/ponto/tests/test_premarcacao_sem_marcos.py:178` |
+| Retira a guarda que rejeita a ata quando `vinculo_do_dia` devolve `None` | Falha apenas o RED da geradora vencida. `app/ponto/turnos.py:1611` · `app/ponto/tests/test_premarcacao_sem_marcos.py:186` |
+
+Os dois REDs falharam por asserção na f15. Na f16, passaram **74/74** no recorte em memória, incluindo os seis testes anteriores e os casos de 26h00 e 26h01. A catraca passou **35/35** após atualizar os endereços B1 de `2961→2953` e `3097→3089`. `app/r.md:12` · `app/r.md:17` · `app/core/tests/test_medida_turno_do_par.py:342`
+
+O `git add` e o commit ficaram pendentes porque o diretório Git da worktree está fora das raízes graváveis. A linha `LEI-AKITA` com `padrao=juiz unico` está no relatório. Suíte Django com banco e certificação pelo Code e pelo opus [nao verificado]. [app/r.md:25](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:25) [nao verificado]
+
+## 04/12 14:37 · sessao 366f60a8fd2f · RAZAO-DA-SOBRA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | proximo: opus final | onde: app/core/context_processors.py:126  
+leis lidas: LEI-AKITA 1, 2, 5, 8, 9 e 10 (`CLAUDE.md:11`, `:14`, `:22`, `:29`, `:31`, `:33`), L-073, L-095, L-126 e L-128 (`app/docs/LEIS.md:100`, `:113`, `:147`, `:150`), ESPELHO-ONLINE-0312-1810 (`app/docs/CORTES.md:661`) e RED-CERTO (`.claude/skills/codex-e-agentes/SKILL.md:22`).
+
+1. **Relógio do extrato.** A view captura `agora` uma vez, deriva dele os defaults de mês e ano, corta as batidas por `min(fim, agora)` e passa o mesmo instante ao espelho. O espelho o repassa à grade e a `folha_manda`. Executei a view em memória, com dependências simuladas, uma vez por saída. Às `01:30 UTC` de `01/12/2026` e `01/01/2027`, tela e CSV retornaram, respectivamente, novembro e dezembro de 2026. O mutante `agora.date()` escolheu dezembro de 2026 e janeiro de 2027. [views.py:511](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/views.py:511) · [views.py:538](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/views.py:538) · [views.py:565](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/views.py:565) · [views.py:605](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/views.py:605) · [views.py:645](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/views.py:645) · [espelho.py:1315](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/espelho.py:1315) · [espelho.py:1334](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/espelho.py:1334) [nao verificado]
+
+   **Achado no HTML completo.** A barra global de chamados lê outro `now()` para exibir a idade do placar quando há badge e `lavrado_em`. Essa leitura é alcançável pelo template do extrato e afeta o texto da barra. O CSV retorna antes do `render`. [extrato_parcial.html:1](/home/ronald/wt-codex-razao-da-sobra-181451/app/templates/relatorios/extrato_parcial.html:1) · [base.html:173](/home/ronald/wt-codex-razao-da-sobra-181451/app/templates/base.html:173) · [context_processors.py:122](/home/ronald/wt-codex-razao-da-sobra-181451/app/core/context_processors.py:122) · [views.py:619](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/views.py:619)
+
+2. **SEMSELO5 preservado.** `extrato_parcial` já havia deixado de consultar diretamente `EscalaColaborador` por `ativa=True` na c13. O censo do HEAD retornou `novos=[]`, `velhos=[]`. Repor a chave em memória acusa entrada velha. Simular a volta do sítio acusa entrada nova. O filtro do `diff_extrato_parcial` e a consulta indireta via `espelho.piso_visual` seguem declarados. Pelo escopo literal do aval informado, a c14 mantém o selo verdadeiro. Texto original do aval [nao verificado]. [views.py:549](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/views.py:549) · [test_semselo5:256](/home/ronald/wt-codex-razao-da-sobra-181451/app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:256) · [test_semselo5:356](/home/ronald/wt-codex-razao-da-sobra-181451/app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:356) · [diff_extrato_parcial.py:105](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/management/commands/diff_extrato_parcial.py:105) · [espelho.py:42](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/espelho.py:42) · [CLAUDE.md:31](/home/ronald/wt-codex-razao-da-sobra-181451/CLAUDE.md:31)
+
+3. **B1 confere.** Executei `core.medida_turno_do_par.censo` na árvore do HEAD. O resultado para `extrato_parcial` foi `[554, 645]`, igual ao registro, e a comparação do mapa inteiro passou. [medida_turno_do_par.py:448](/home/ronald/wt-codex-razao-da-sobra-181451/app/core/medida_turno_do_par.py:448) · [test_medida_turno_do_par.py:351](/home/ronald/wt-codex-razao-da-sobra-181451/app/core/tests/test_medida_turno_do_par.py:351) · [test_medida_turno_do_par.py:569](/home/ronald/wt-codex-razao-da-sobra-181451/app/core/tests/test_medida_turno_do_par.py:569) [nao verificado]
+
+4. **Dublê preserva as asserções.** A única mudança acrescenta `localdate(t)`. Os casos com 0 e 3 abertos publicados, uma batida e uma chamada ao espelho com a janela e `agora` esperados passaram. O dublê anterior falhou em `localdate` nos dois casos. O teste fixa mês e ano e usa UTC no dublê. A prova de virada veio da simulação do item 1. [test_razao_sobra_extrato_sem_banco.py:22](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/tests/test_razao_sobra_extrato_sem_banco.py:22) · [test_razao_sobra_extrato_sem_banco.py:41](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/tests/test_razao_sobra_extrato_sem_banco.py:41) [nao verificado]
+
+5. **LEI-AKITA confere.** O corpo de `770c62918221dd6fb587358841eff646afbf2b13` traz `padrao=Clock Injection` na linha 14 do objeto Git. O diff realiza o padrão na borda do extrato. Pela view, o espelho publica `turnos_abertos`, e as rubricas vêm da soma das linhas lavradas de `DiaPago`. [CLAUDE.md:58](/home/ronald/wt-codex-razao-da-sobra-181451/CLAUDE.md:58) · [GLOSSARIO.md:20](/home/ronald/wt-codex-razao-da-sobra-181451/app/docs/GLOSSARIO.md:20) · [views.py:511](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/views.py:511) · [views.py:555](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/views.py:555) · [views.py:566](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/views.py:566)
+
+Reproduzi em memória as quatro falhas da c13 em 50 testes. Os mesmos 50 passaram no HEAD, assim como o teste do extrato sem banco. As duas verificações de assinatura que importam Django, a suíte inteira e produção ficam [nao verificado]. [test_selo_grade_pede_o_instante.py:157](/home/ronald/wt-codex-razao-da-sobra-181451/app/escala/tests/test_selo_grade_pede_o_instante.py:157) · [test_selo_grade_pede_o_instante.py:201](/home/ronald/wt-codex-razao-da-sobra-181451/app/escala/tests/test_selo_grade_pede_o_instante.py:201) · [test_semselo5:363](/home/ronald/wt-codex-razao-da-sobra-181451/app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:363) · [test_semselo5:416](/home/ronald/wt-codex-razao-da-sobra-181451/app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:416) · [test_medida_turno_do_par.py:568](/home/ronald/wt-codex-razao-da-sobra-181451/app/core/tests/test_medida_turno_do_par.py:568) [nao verificado]
+
+## 04/12 14:35 · sessao 4e05160b67c3 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
+
+A c3 corrige os três bloqueios na cópia. O selo recuperou as asserções perdidas, incluindo o estado de `OB-DOIS` em 17/11. `--placar` retorna rc 1 para fonte inválida ou Markdown divergente, e `relato.sh` bloqueia a publicação se faltar uma das duas origens. O leitor JSON recusa `|`, LF e CR em campos de tabela e identifica o registro e o campo. [Selo](/home/ronald/wt-codex-grade-fonte-em-dados-135656/bin/tests/test_grade_fonte_em_dados.py:315) · [Validação](/home/ronald/wt-codex-grade-fonte-em-dados-135656/bin/placar_grade.py:70) · [Publicação](/home/ronald/wt-codex-grade-fonte-em-dados-135656/bin/relato.sh:177)
+
+**18 testes focados passaram.** A conferência da cópia mediu **469 obras, zero recusas e Markdown idêntico byte a byte**. Os casos de publicação e projeção reproduziram o vermelho na c2 e passaram na c3. Os 41 mutantes falharam por asserção, incluindo aceitar `talvez`, aceitar BO numérico sem fonte e usar o estado atual como foto de 17/11. [Resultados](/home/ronald/wt-codex-grade-fonte-em-dados-135656/app/r.md:10) · [Mutante → teste](/home/ronald/wt-codex-grade-fonte-em-dados-135656/app/r.md:26) [nao verificado]
+
+Os dois achados históricos estão registrados no `r.md`. O commit ficou pendente porque os metadados Git estão fora das raízes graváveis da sessão. A mensagem com `LEI-AKITA` e `padrao=` está preparada. Suíte inteira, certificação pelo Code e laudo do opus **[nao verificado]**. [Achados e entrega](/home/ronald/wt-codex-grade-fonte-em-dados-135656/app/r.md:58) [nao verificado]
 
 ## 04/12 14:30 · sessao 6fd6ea956b7e · RAZAO-DA-SOBRA · construtor · origem=Code
 
@@ -526,48 +566,4 @@ Usei uma linha com dia e o juiz real com cadastro e K6 em memória. Com K6 verda
 
 O delta contém **zero `try`/`except` novos**, zero alteração em `ponto/janelas.py` e zero porta nova. A 09 exportada foi barrada no ensaio antes de qualquer ato. O aval registra o alvo de 42 passivos, incluindo col407/pergunta 51727. Apply desses 42, reversão em produção, DIFF entregue à Pauta DP e integridade da 09 em produção **[nao verificado]**. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:124–126`, `:302–317`, `:366–457`, `app/chamados/tests/test_e4_backfill_guarda_competencia.py:164–170`, `app/docs/PROMPTS.md:3494`)
 
-## 04/12 13:59 · sessao af035cc0a2d3 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-A pré-marcação sem marcos usa a entrada efetiva que o pareador mantém aberta para calcular o prazo de 26 h. Nos casos com eco de flush e com entrada gravada como intervalo, a volta a 26h01 ficou em 25/10, sem carimbo de pausa. [app/ponto/turnos.py:1308](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/turnos.py:1308) · [app/ponto/tests/test_premarcacao_sem_marcos.py:72](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/tests/test_premarcacao_sem_marcos.py:72)
-
-- **RED e mutante.** Na base `a217a4fe5`, os dois casos falharam porque a volta caiu em 24/10. O mutante que troca a entrada efetiva pela última E apurável reproduziu as duas falhas. Os controles de 26h00, 26h01 e eco retratado passaram na base e na cura. [app/r.md:4](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:4)
-- **Verificação em memória.** 66/66 testes passaram, incluindo a catraca 35/35 com 9 pareadores e 77 derivações. Só três endereços mudaram na catraca. Os hashes de `app/escala/` e `app/ponto/motor_calculo_v2.py` conferem com a base. [app/r.md:8](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:8)
-
-O commit ficou pendente porque os metadados Git da worktree estão fora das raízes graváveis. A mensagem com o rodapé `LEI-AKITA` está em [app/msg_f14.txt:12](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/msg_f14.txt:12). Suite inteira com Django e banco, produção e certificação independente [nao verificado]. [nao verificado]
-
-## 04/12 13:57 · sessao c24b438ecc8e · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
-
-Corrigi o selo para ler `executable` posicional e nomeado nas cinco APIs de `subprocess`, acusar argumentos posicionais cuja posição não pode ser determinada e exigir que o alarme permaneça ativo até o fim da espera. **Os 29 testes do selo passaram. O censo leu 3.683 fontes e registrou zero acusações.** [Selo](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_selo_smoke_processo.py:417) · [Espera](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_selo_smoke_processo.py:534) · [Censo](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_selo_smoke_processo.py:1125) [nao verificado]
-
-As duas regressões falharam na base. Os cinco testes das guardas que já existiam passaram na base intacta e falharam quando retirei cada guarda isoladamente. Os sete mutantes novos retornaram `rc=1` por assert. [RED antes e depois](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:4) [nao verificado]
-
-| Mutante | Regra retirada |
-|---|---|
-| `MUT_SELO_SEM_ORIGEM_POPEN` | Exigir que o lançador venha de `subprocess.Popen`. |
-| `MUT_SELO_SEM_VINCULO_PROCESSO` | Exigir vínculo único da variável do processo. |
-| `MUT_SELO_SEM_ORIGEM_KILLPG` | Exigir que a chamada venha de `os.killpg`. |
-| `MUT_SELO_SEM_PID_DO_LANCADO` | Exigir o PID do processo lançado. |
-| `MUT_SELO_START_DE_OUTRO` | Exigir a partida do alarme vinculado ao callback. |
-| `MUT_SELO_EXECUTABLE_POSICIONAL` | Ler `executable` quando passado por posição. |
-| `MUT_SELO_CANCEL_ANTES_DA_ESPERA` | Verificar a espera depois da partida do alarme. |
-
-[Definições dos sete mutantes](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/smoke_feriado_chromium_mutantes.py:135)
-
-Rodei o catálogo inteiro. **26 mutantes deram `rc=1`**. O controle intacto, `MUT_SEM_ERRORTEXT` e `MUT_LE_FETCH_APOS_FIM` deram `rc=2` por ausência de `node`. O RED local dos dois mutantes JS, a suíte inteira e o opus final ficam [nao verificado]. [RC por mutante](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:60) [nao verificado]
-
-O diretório Git fica fora das raízes graváveis. A mensagem do commit novo, com a linha `LEI-AKITA`, está em [msg_c16.txt](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/msg_c16.txt:1). [nao verificado]
-
-## 04/12 13:53 · sessao a7a472052e9d · GRADE-FONTE-EM-DADOS · construtor · origem=Code
-
-**GRADE-FONTE-EM-DADOS c1 entregue na cópia.** O JSON é a fonte do placar e do inventário. `--cabecalho` reconstrói o Markdown inteiro, e `--conferir` compara a projeção byte a byte. [GRADE-MESTRA.json](/home/ronald/wt-codex-grade-fonte-em-dados-133346/app/docs/GRADE-MESTRA.json:2) · [placar_grade.py](/home/ronald/wt-codex-grade-fonte-em-dados-133346/bin/placar_grade.py:356) · [gerar_inventario.py](/home/ronald/wt-codex-grade-fonte-em-dados-133346/bin/gerar_inventario.py:405)
-
-A comparação com uma leitura da base confirmou **469 obras, 0 recusas, mesmos IDs, campos e ordem**, 487 complementos sem BO, 67 com BO e 141 obsoletas. Os totais e o ranking de BO coincidiram, e `resolve` ficou em **14/469**. [r.md](/home/ronald/wt-codex-grade-fonte-em-dados-133346/app/r.md:8) · [RELATO.md](/home/ronald/wt-codex-grade-fonte-em-dados-133346/app/docs/RELATO.md:19613)
-
-Os quatro casos falharam pelas asserções esperadas na base, e os dois selos passaram na cópia. O inventário regenerou com histórico sintético e reteve a saída com fonte inválida. Para rodá-lo sobre a bateria da cópia, acrescentei a etiqueta CMP-16 a um teste existente da OS6. [REDs](/home/ronald/wt-codex-grade-fonte-em-dados-133346/app/r.md:25) · [Selo do inventário](/home/ronald/wt-codex-grade-fonte-em-dados-133346/bin/tests/test_inventario_gerador.sh:201) · [Etiqueta CMP-16](/home/ronald/wt-codex-grade-fonte-em-dados-133346/app/folha/tests/test_inventario_competencia.py:460) [nao verificado]
-
-- **Mutante A** fez `ler()` voltar ao Markdown. Ao apagar a segunda obra só no JSON, a asserção que exige `obras lidas: 1` encontrou 2. [test_placar_grade.sh](/home/ronald/wt-codex-grade-fonte-em-dados-133346/bin/tests/test_placar_grade.sh:82)
-- **Mutante B** retirou a segunda obra da geração do Markdown. A asserção falhou com `o gerador perdeu OB-DOIS da fonte`. [test_placar_grade.sh](/home/ronald/wt-codex-grade-fonte-em-dados-133346/bin/tests/test_placar_grade.sh:96)
-
-A mensagem de commit e o relatório estão na cópia. Suíte inteira, certificação RED-CERTO pelo Code, laudo do opus e regeneração após pouso real **[nao verificado]**. [msg_commit.c1](/home/ronald/wt-codex-grade-fonte-em-dados-133346/app/msg_commit.c1:1) · [r.md](/home/ronald/wt-codex-grade-fonte-em-dados-133346/app/r.md:40) [nao verificado]
-
-_10313 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10316 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
