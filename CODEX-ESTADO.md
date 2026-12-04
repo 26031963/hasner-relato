@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 22:47** · publicado em **03/12/2026 22:49** (UTC-3)
+> Ultima resposta processada: **03/12/2026 22:57** · publicado em **03/12/2026 22:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 22:57 · sessao d75581ada86e · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
+
+**RED bloqueado pela falta de `node` no ambiente.** O teste parou com `FileNotFoundError` antes de iniciar o driver. A corrida no driver e seu vínculo com as quedas relatadas seguem [nao verificado]. [Teste RED](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:22) [nao verificado]
+
+Deixei o teste e o dublê CDP na cópia. O ensaio isolado do dublê confirmou que ele mantém o Fetch pendente até `SIGTERM`, preserva `Gatilho ausente no calendário` e, no controle, sai com código `7` antes de `pronto`. O Ruff passou em todo o app com `app/ruff.toml`. Smokes com Chromium real [nao verificado]. [Dublê CDP](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/chromium_cdp_de_teste.py:42) · [Configuração Ruff](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/ruff.toml:4)
+
+Sem a evidência exigida no passo 1, a cura ficou pendente. O mutante previsto recoloca a dependência de `urlRecarga` no tratamento da promessa Fetch e na guarda antes de `kill()`. A execução do mutante segue [nao verificado]. A escrita em `.git` é vedada nesta sessão. [Tratamento Fetch](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/smoke_feriado_chromium.js:58) · [Encerramento](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/smoke_feriado_chromium.js:131)
+
+C1-SMOKE: commit=nao-criado hipotese=[nao verificado] red_cai_hoje=[nao verificado] mutante_morre=[nao verificado] [nao verificado]
+
+## 03/12 22:51 · sessao a66d6ce28dc5 · SMOKE-CHROMIUM-ENCERRA-0 · censo · origem=Code
+
+SMOKE-CHROMIUM-ENCERRA-0 — censo do construtor c1. Primeiro reproduzir a corrida no encerramento com um RED determinístico, depois corrigir a origem se o RED cair. app/docs/BACKLOG.md:842, app/docs/RELATO.md:432, app/core/tests/smoke_feriado_chromium.js:58, app/core/tests/smoke_feriado_chromium.js:128.
+
+## CENSO
+
+leitores:
+- Feriado vira trabalho chama o driver Node sem `urlRecarga`, exige `returncode == 0` e lê o JSON para conferir `motivo`, `pronto` e as medidas. app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:566, app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574, app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:579.
+- Efeito da ausência é o outro chamador encontrado na busca por Chromium, CDP e `Fetch.fulfillRequest` nos testes JS e Python. Reusa o driver, passa `urlRecarga` e confere `returncode`, JSON e `motivo`. app/core/tests/test_smoke_clique_ausencia_efeito.py:18, app/core/tests/test_smoke_clique_ausencia_efeito.py:161.
+- Os smokes que usam `abre()` e o smoke de formulário do feriado chamam Chromium diretamente com `--dump-dom` e extraem o veredito do DOM. app/core/tests/test_smoke_chromium.py:114, app/core/tests/test_smoke_chromium.py:123, app/core/tests/test_smoke_clique_feriado_form.py:75, app/core/tests/test_smoke_clique_feriado_form.py:82.
+
+escritores:
+- `encerrando` começa falso. `falha()` rejeita os comandos pendentes, limpa o mapa e emite `fim` com o motivo enquanto a guarda estiver aberta. As fontes incluem o evento `exit` do Chromium e o erro no pipe. app/core/tests/smoke_feriado_chromium.js:32, app/core/tests/smoke_feriado_chromium.js:34, app/core/tests/smoke_feriado_chromium.js:40.
+- `urlRecarga` vem dos argumentos. O GET de documento correspondente marca `recargaSolicitada`. A sonda atualiza `ultima` e emite `fim` ao receber `pronto`, respeitando a recarga quando solicitada. app/core/tests/smoke_feriado_chromium.js:10, app/core/tests/smoke_feriado_chromium.js:54, app/core/tests/smoke_feriado_chromium.js:84.
+- `Fetch.requestPaused` chama `responde()` e só instala `.catch` quando há `urlRecarga`. `Fetch.failRequest` e `Fetch.fulfillRequest` entram no mapa de comandos pendentes. app/core/tests/smoke_feriado_chromium.js:58, app/core/tests/smoke_feriado_chromium.js:70, app/core/tests/smoke_feriado_chromium.js:81, app/core/tests/smoke_feriado_chromium.js:92.
+- O driver escreve o veredito JSON no `stdout`. No `finally`, define `encerrando = Boolean(urlRecarga)` e chama `navegador.kill()`. app/core/tests/smoke_feriado_chromium.js:128, app/core/tests/smoke_feriado_chromium.js:132, app/core/tests/smoke_feriado_chromium.js:133.
+
+decisoes:
+- Rodar primeiro o RED determinístico com Chromium de teste pelos pipes CDP, um `Fetch.fulfillRequest` pendente e um controle de saída prematura. Se o RED passar no código atual, registrar a hipótese refutada pelo teste e encerrar c1 sem aplicar a cura. app/docs/RELATO.md:432, app/core/tests/smoke_feriado_chromium.js:21, app/core/tests/smoke_feriado_chromium.js:41, app/core/tests/smoke_feriado_chromium.js:92.
+- Se o RED cair, corrigir a origem no `.js`. Tornar a guarda de encerramento independente de `urlRecarga`, tratar cada promessa de `Fetch` desde a criação e absorver apenas a rejeição causada pelo fechamento iniciado pelo driver depois de escrever o veredito. Erro CDP durante a medição e saída prematura continuam reprovando. Sem retry, skip ou aumento de timeout. app/core/tests/smoke_feriado_chromium.js:34, app/core/tests/smoke_feriado_chromium.js:58, app/core/tests/smoke_feriado_chromium.js:128, app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574, app/docs/RELATO.md:432.
+- Restringir as alterações a `app/core/tests/`. Alterar outro smoke nesta volta somente se o mesmo defeito for demonstrado nele. app/core/tests/smoke_feriado_chromium.js:58, app/core/tests/test_smoke_clique_ausencia_efeito.py:162, app/core/tests/test_smoke_chromium.py:114, app/core/tests/test_smoke_clique_feriado_form.py:75.
+
+perguntas de lei: nenhuma
+
+## Hipótese e RED proposto
+
+Na ficha real, o teste fornece respostas HTMX e chama o driver sem `urlRecarga`. Se um `Fetch.fulfillRequest` ou `Fetch.failRequest` estiver pendente quando o driver matar o Chromium, o callback de `exit` rejeita a promessa sem `.catch`. O Node pode então sair com `1` mesmo depois de escrever o veredito. A ocorrência desse encadeamento no c4b é [nao verificado]. app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:566, app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:730, app/core/tests/smoke_feriado_chromium.js:34, app/core/tests/smoke_feriado_chromium.js:58, app/core/tests/smoke_feriado_chromium.js:128.
+
+**RED.** Fazer o Chromium de teste responder pelo pipe CDP, deixar um `Fetch.fulfillRequest` pendente, entregar `pronto` sem `urlRecarga` e sair ao receber o `kill` do driver. Exigir retorno `0` e exatamente um JSON igual ao veredito enviado, inclusive `Gatilho ausente no calendário` no caso mutante. app/core/tests/smoke_feriado_chromium.js:21, app/core/tests/smoke_feriado_chromium.js:54, app/core/tests/smoke_feriado_chromium.js:92, app/core/tests/smoke_feriado_chromium.js:128, app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:606.
+
+**Controle.** Com o mesmo `Fetch` pendente, fazer o filho sair após responder a `Page.navigate` e antes de entregar `pronto`. Exigir veredito de falha de infraestrutura com `Chromium encerrou (...)`. A reprodução da corrida e seu vínculo com a falha observada no c4b são [nao verificado]. app/core/tests/smoke_feriado_chromium.js:34, app/core/tests/smoke_feriado_chromium.js:113, app/core/tests/smoke_feriado_chromium.js:123.
+
+## Conferência
+
+As linhas foram conferidas na cópia disponível. A identidade Git do hash informado é [nao verificado].
+
+Cinco referências de entrada divergiram ou ficaram sem conferência. `BACKLOG.md:842` [nao verificado] corresponde a `app/docs/BACKLOG.md:842`. A checagem de retorno atribuída à linha 566 está na 574. A mensagem de saída que o backlog aponta na linha 39 está na 41. Os dois trechos de `falha_c4b.txt`, iniciados em 8024 e 8033, são [nao verificado]. app/docs/BACKLOG.md:842, app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:566, app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574, app/core/tests/smoke_feriado_chromium.js:39, app/core/tests/smoke_feriado_chromium.js:41.
+
+O formato `perguntas de lei: nenhuma` passou no leitor em memória. A variante com `- nenhuma` foi recusada porque o leitor conta o item como pergunta. Para a descoberta automática de c1, `logs/SMOKE-CHROMIUM-ENCERRA-0/brief-c1.md` é um caminho aceito pelo glob. bin/disjuntor.py:2397, bin/disjuntor.py:2457, bin/disjuntor.py:2494, bin/disjuntor.py:2522.
 
 ## 03/12 22:47 · sessao 30e0133713c2 · SMOKE-CHROMIUM-ENCERRA-0 · leitura · origem=Code
 
@@ -657,37 +707,4 @@ A cópia registra `lei:`, `PAREI: !` e `DECIDIDO PELA LEI`, mas o texto do B3 n�
 
 Pergunta de lei: qual marca escrita e vinculada à pergunta inteira autoriza tratar uma `RESPONDIDA por` como solução por lei existente, quando `PAREI: ! B3` registra só a trava ou quando a mesma pergunta contém itens de lei nova ou `!`? app/docs/RELATO.md:20, app/docs/RELATO.md:27, app/docs/RELATO.md:28, app/docs/RELATO.md:14504, app/docs/RELATO.md:14506.
 
-## 03/12 21:00 · sessao c4f6be224ff9 · - · - · origem=Ronald (tmux)
-
-- O `rc 3` das 19:01 veio de `merge_obra` ao encontrar `B3_PARADA`. O `commit_msg.sh` imprime esse código e retorna `1`. O censo do ocorrido registra reprovação DESENHO na c2, aprovação na c9 sem `ERRO-BOBO` e ausência da linha `DESENHO` na tentativa inicial. O trecho raspado de 19:05:23 mostra o relançamento liberado. O log bruto da recusa está [nao verificado]. `bin/disjuntor.py:1897`, `bin/disjuntor.py:1902`, `bin/commit_msg.sh:39`, `bin/commit_msg.sh:41`, `app/docs/RELATO.md:20`, `app/docs/RELATO.md:254`, `app/docs/RELATO.md:258`.
-- Os selos cobrem disparo e aviso no Stop, aceitação e consumo do `DESENHO` no topo, soltura por aprovação após `ACHADO`, e veto à árvore errada. Os vizinhos cobrem independência do opus, exigência atual de `DESENHO`, árvore do índice, `REARMA`/`RESPONDIDA`, aviso de borda e mão dupla. `bin/tests/test_disjuntor.sh:354`, `bin/tests/test_disjuntor.sh:374`, `bin/tests/test_disjuntor.sh:387`, `bin/tests/test_disjuntor.sh:422`, `bin/tests/test_b3_solta_sozinho.sh:142`, `bin/tests/test_b3_solta_sozinho.sh:162`, `bin/tests/test_b3_solta_sozinho.sh:248`, `bin/tests/test_b3_solta_sozinho.sh:291`, `bin/tests/test_b3_solta_sozinho.sh:395`, `bin/tests/test_hook_stop_borda.sh:244`, `bin/tests/test_mao_unica.sh:153`.
-- As marcas escritas são `lei:` para pergunta de lei e `PAREI: !` para pedido de `!`. `DECIDIDO PELA LEI` identifica a aplicação de regra escrita. O próprio RESOLVER tem uma pergunta de desenho decidida por lei e uma pergunta de lei separada para o achado 3, sob o mesmo aval. A classificação `lei=` cobre situações distintas e o parser atual descarta esse campo. `CLAUDE.md:170`, `CLAUDE.md:176`, `CLAUDE.md:179`, `app/docs/RELATO.md:5`, `app/docs/RELATO.md:27`, `app/docs/RELATO.md:28`, `app/docs/RELATO.md:962`, `app/docs/PROMPTS.md:3421`, `.claude/agents/verificador.md:20`, `bin/disjuntor.py:685`.
-- Reusar o recorte e a fotografia do topo, ampliando a saída para a resposta associada, pois a janela atual de duas linhas úteis fica antes da marca do RESOLVER. Reusar o parser de handback e a transição de `decide_b3`, ampliando a leitura para o OID da aprovação DESENHO. `_aprovacao_que_solta` só figura em comentários. A implementação usa `_candidata_solta`, `_prova_solta` e `_solta_vale`. A prova atual exige árvores de reprovações ACHADO, então o alcance DESENHO precisa de tratamento no mesmo predicado, com a árvore final conferida via `_difere_da_solta`. `bin/hook_stop_fila1.py:500`, `bin/disjuntor.py:833`, `app/docs/RELATO.md:3`, `app/docs/RELATO.md:4`, `app/docs/RELATO.md:27`, `bin/disjuntor.py:690`, `bin/disjuntor.py:1398`, `bin/disjuntor.py:1424`, `bin/disjuntor.py:1481`, `bin/disjuntor.py:1520`, `bin/disjuntor.py:1085`, `bin/disjuntor.py:1912`.
-
-## 03/12 20:55 · sessao 5624916980e3 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · leitura · origem=Code
-
-**Cinco classes da obra.** A c12 introduziu quatro classes, que somam 20 ocorrências. A quinta veio da c6 e reapareceu na árvore recomposta da c11. A comparação estática usa a base `a4ec1e447` e a ref local `main` em `01ce3611a`. Resultado dos mesmos testes na main viva [nao verificado]. `app/folha/retrato_folha.py:1087` · `app/folha/retrato_folha.py:1120` · `app/folha/portas_retencao.py:97` · `app/chamados/services/tarefa_do_dia.py:780` · `app/folha/tests/test_os6_fio_unico_sem_banco.py:175`
-
-### 1. Classes dos 21 registros
-
-| Classe | Testes e ocorrências | Exceção e origem | [nao verificado]
-|---|---|---|
-| A — 2 | `test_M6_ausencia_publica_acao_e_folha_da_link` e `test_RED_drawer_da_folha_nao_publica_validar_para_residual_decidir`. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:597` · `app/chamados/tests/test_e3_r3_c14_sem_banco.py:114` | `NameError: _link_da_tarefa`. `app/folha/retrato_folha.py:1120` |
-| B — 14 | `test_acoes_da_porta_chegam_a_folha_com_link` (`validar`, `decidir_ausencia`, `resolver_dia`), `test_o_que_segura_tambem_transporta_o_dia_ao_link` e `MatrizV8Test`: R1, R4, R5, R9, R12 (3 subtestes), R13 (2 subtestes) e R14. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:882` · `app/chamados/tests/test_e3_r3_c11_sem_banco.py:33` · `app/chamados/tests/test_e3_portas_tarefa.py:519,558,570,617,660,682,714` | `ImportError: cannot import name 'DONO_DO_FIO'`. `app/folha/portas_retencao.py:97` |
-| C — 3 | `test_retrato_grava_as_acoes_da_folha_e_reabre_suas_telas`, `test_link_de_ausencia_da_folha_pede_so_decisao` e `test_dia_do_turno_atravessa_porta_folha_e_href`. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:935` · `app/chamados/tests/test_e3_r3_c11_sem_banco.py:325` · `app/chamados/tests/test_e3_r3_c11_sem_banco.py:56` | `NameError: _com_porta_do_tipo`. `app/folha/retrato_folha.py:1087` |
-| D — 1 | `test_pedido_da_competencia_corrente_le_c6_e_d4_em_um_lote_sem_calendario`. `app/chamados/tests/test_e3_r3_c5_sem_banco.py:326` | `AttributeError: 'types.SimpleNamespace' object has no attribute '_cels'`. `app/chamados/services/tarefa_do_dia.py:780` |
-| E — 1 | `test_ruff_zero`. `app/core/tests/test_contract_esmeril.py:24` | `AssertionError: 1 != 0`, causado pelo Ruff `B023` na captura de `item`. `app/folha/tests/test_os6_fio_unico_sem_banco.py:175` |
-
-### 2. Origem no diff e sítio da cura
-
-- **A — c12.** O diff troca a montagem do link dentro de `portas_da_linha` por `+ link = _link_da_tarefa(nome, chave, dia_do_turno=dia)`. A função existe no módulo real. O carregador por AST compila uma função por vez e deixou a auxiliar fora tanto de `portas_retrato()` quanto da montagem própria do M6. Carregar as auxiliares reais no mesmo namespace e fazer o M6 usar o apoio compartilhado. Preservar `?somente_decisao=1` e o rótulo `Decidir no fio`. `app/folha/retrato_folha.py:1026` · `app/folha/retrato_folha.py:1120` · `app/chamados/tests/e4_apoio.py:15` · `app/chamados/tests/e3_portas_apoio.py:111` · `app/chamados/tests/test_e3_degrau_dono_e_porta.py:590` · `app/chamados/tests/test_e3_r3_c14_sem_banco.py:115`
-- **B — c12.** Em `publicacao_da_retencao`, o diff troca o mapa local `{'admin': 'admin', 'colab': 'colaborador', 'chamado': 'admin'}` por `+ from folha.retrato_folha import DONO_DO_FIO, FIO_GRAVADO_DO_CARTORIO, PORTA_DA_ACAO`. O módulo substituto em `leitores()` só expõe `portas_da_linha`. Usar o módulo real nesse ponto ou expor nele os símbolos reais, incluindo `_link_da_tarefa`, que `_destinos_publicados` também passou a importar. A assinatura de `publicacao_da_retencao` é a mesma. O anexo registra a quebra antes das asserções de fio, rota, data e `nao_sei`. `app/folha/portas_retencao.py:94` · `app/folha/portas_retencao.py:187` · `app/chamados/tests/e3_v8_apoio.py:74` · `app/folha/fora_da_folha.py:283`
-- **C — c12.** No ramo `tarefas_retencao`, o diff troca o retorno direto dos links filtrados por um retorno condicional e acrescenta `+ return _com_porta_do_tipo(linha, botoes, {porta['href'] for _, porta in portas})`. É outro `NameError` do mesmo carregador de A. Carregar `_com_porta_do_tipo` junto de `_link_da_tarefa` em `portas_retrato()`. As três caracterizações continuam cobrando a reabertura das telas, `somente_decisao=1` e as datas do turno. `app/folha/retrato_folha.py:1050` · `app/folha/retrato_folha.py:1087` · `app/chamados/tests/e3_portas_apoio.py:120` · `app/chamados/tests/test_e3_degrau_dono_e_porta.py:936` · `app/chamados/tests/test_e3_r3_c11_sem_banco.py:57` · `app/chamados/tests/test_e3_r3_c11_sem_banco.py:326`
-- **D — c6 (`1dc8144de`), presente no diff da base para a c11.** `a4ec1e447..e59edfec3` troca `- return self._tarefas[cid][dia]` pelo bloco que acrescenta `+ celula = self._cels.get(cid, {}).get(dia)`. A `main` local ainda tem o retorno direto em `01ce3611a:app/chamados/services/tarefa_do_dia.py:774`. A carga real inicializa `_cels` na classe-base. A cura é acrescentar `_cels={}` ao `SimpleNamespace` desse teste, como no teste vizinho. Preservar a expectativa dos três pares fio/ação e as verificações de lote sem calendário. `app/chamados/services/tarefa_do_dia.py:544` · `app/chamados/services/tarefa_do_dia.py:780` · `app/ponto/turnos.py:3071` · `app/chamados/tests/test_e3_r3_c5_sem_banco.py:307` · `app/chamados/tests/test_e3_r3_c5_sem_banco.py:328` · `app/chamados/tests/test_e3_r3_c5_sem_banco.py:356`
-- **E — c12.** O diff acrescenta, dentro do `for`, `+ fonte = modulo('folha.fora_da_folha', fora_da_folha=lambda *a, **kw: {'itens': [item]}, ...)`. O defeito está na função do dublê. Vincular o valor da iteração com `lambda *a, item=item, **kw: {'itens': [item]}`. O contrato do Ruff continua exigindo retorno zero. `app/folha/tests/test_os6_fio_unico_sem_banco.py:171` · `app/folha/tests/test_os6_fio_unico_sem_banco.py:175` · `app/core/tests/test_contract_esmeril.py:22`
-
-**Asserção que mudou com o contrato.** A c12 já atualizou a caracterização do drawer de `por_cid[3] == []` para um botão `Vínculo da escala` com `reverse('colaboradores:painel_vinculo', args=[3])`, para `dono='ninguem'` e `tipo='escala'`. Esse teste está fora dos 21 registros. Entre os 21, as curas indicadas são nos apoios, nos dublês e no código do teste que disparou o Ruff. Falhas adicionais de asserção depois dessas curas [nao verificado]. `app/folha/tests/test_retrato_folha_drawer.py:64` · `app/folha/tests/test_retrato_folha_drawer.py:137` · `app/folha/retrato_folha.py:1089` · `app/chamados/tests/e3_portas_apoio.py:120` · `app/chamados/tests/e3_v8_apoio.py:74` · `app/chamados/tests/test_e3_r3_c5_sem_banco.py:307` · `app/folha/tests/test_os6_fio_unico_sem_banco.py:175`
-
-TRI-C12: classes=5 obra=5 pre_existente=0 cura=app/chamados/tests/e3_portas_apoio.py:111;app/chamados/tests/test_e3_degrau_dono_e_porta.py:590;app/chamados/tests/e3_v8_apoio.py:74;app/chamados/tests/test_e3_r3_c5_sem_banco.py:307;app/folha/tests/test_os6_fio_unico_sem_banco.py:175
-
-_10078 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10080 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
