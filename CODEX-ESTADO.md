@@ -1,7 +1,126 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 16:35** · publicado em **04/12/2026 16:35** (UTC-3)
+> Ultima resposta processada: **04/12/2026 16:46** · publicado em **04/12/2026 16:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 16:46 · sessao 8fe2661ece0b · SMOKE-CHROMIUM-ENCERRA-0 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: corrigir a identidade do alvo no vigia e fechar as brechas do selo, repetir os REDs e rodar a suíte inteira antes do opus final | onde: app/core/esteira_vigia.py:1054, app/core/tests/test_selo_smoke_processo.py:1024
+leis lidas:
+
+LEI-AKITA 1, 5, 8, 9 e 10, SELO DE CONDUTA, PADRAO-NA-CURA, MÃO ÚNICA, L-123, L-126, PARADA 5 e SUITE-ANTES-DO-OPUS. `CLAUDE.md:11,22,29,31,33,57,60,155`, `app/docs/LEIS.md:144,147`, `.claude/skills/paradas-e-avais/SKILL.md:29`, `.claude/skills/cura-e-selos/SKILL.md:38,44`.
+
+### 0. Bloqueios do ver_c20
+
+**1. Vigia — a recoleta e as conferências entraram na origem, mas o alvo ainda pode mudar.** `matar_esteira` recoleta após TERM e a espera. A coleta exige que o FD 255 do líder aponte para o `esteira.sh` da fatia ou que o membro tenha o mesmo PID, PGID e instante de criação já observados. Antes de cada TERM ou KILL, o vigia relê o `fdinfo/9` e procura `FLOCK ADVISORY WRITE` para o dispositivo e inode da trava. Isso barra o grupo externo da coleta simulada, o mero abridor do arquivo e o ex-titular que já perdeu o `flock` quando a releitura ocorre. `app/core/esteira_vigia.py:996,1003,1019,1027,1032,1054,1060`, `app/core/tests/test_vigia_encerramento.py:99,126`, `bin/molde_fatia/esteira.sh:7`, `bin/molde_autocura/esteira.sh:6`.
+
+- **Troca de titular antes da releitura.** Se A recebe TERM, libera a trava e B, uma nova execução da mesma fatia, a toma entre duas consultas de `_viva`, a recoleta pode mandar KILL a B sem que B tenha recebido TERM ou tido os 20 segundos de espera. O teste da própria c21 exige exatamente `TERM 41` e `KILL 73`. Quando `_viva` observa a trava livre no limite, o vigia retorna antes da recoleta. `app/core/esteira_vigia.py:1054,1064`, `app/core/tests/test_vigia_encerramento.py:69,88,97`.
+- **Troca após a última leitura.** Na sonda com `killpg` simulado, a trava passou de 41 para 73 depois de `_detem_trava` retornar verdadeiro. O vigia ainda enviou TERM ou KILL a 41 e depois devolveu sucesso. No pior caso, se o grupo 41 desaparecer e o número for reciclado antes de `killpg`, o KILL pode alcançar todos os membros de um grupo alheio à fatia. A janela é um furo para a garantia pedida: a prova de titularidade e a entrega do sinal são operações distintas, e o sinal usa apenas o PGID numérico. Ocorrência real e frequência em produção [nao verificado]. `app/core/esteira_vigia.py:1032,1060,1065`, `app/core/processo_grupo.py:7,9`.
+- **Outro efeito da prova de origem.** Se o líder sai após TERM e só um membro ainda não observado conserva o descritor herdado, a recoleta descarta esse membro. Na sonda, houve TERM, nenhum KILL e retorno `False` com a trava ocupada. `app/core/esteira_vigia.py:1017,1023,1057,1068`, `app/core/tests/test_vigia_encerramento.py:73`.
+
+**2. Selo — os exemplos do c20 passaram a ser acusados.** O censo real, chamado em memória, acusou o `['/bin/sh', '-c', 'node --version']` e o `Timer` importado diretamente. A porta rejeitou `env=(alarme.cancel() or env)` e tem testemunha para a mesma expressão no argumento posicional. O selo ainda aceita outros caminhos da mesma classe. `app/core/tests/test_selo_smoke_processo.py:476,491,933,976,1007,1288,1527,1747`.
+
+**Log de mutação.** O raspado registra Node `v20.19.2`, controle com **71 testes e `OK`**, e **73/73 mortes por asserção**. Cruzei os 73 cabeçalhos com o catálogo, na mesma ordem. Cada bloco visível termina em `FAILED (failures=N)` e contém `AssertionError`, inclusive os REDs de `errorText` e Fetch. Pelo retorno da CLI, esses blocos correspondem a `rc=1`; `resultado.errors` daria `rc=2`. Os códigos individuais e a configuração do contêiner não estão impressos no raspado [nao verificado]. `mut_c21/mut.log:1,2,110`, `app/core/tests/smoke_feriado_chromium_mutantes.py:508,687,729,738`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:291,301`.
+
+### 1. Contraexemplos do selo
+
+O censo retornou **zero acusações** para cada trecho abaixo, apresentado separadamente como `tests/test_smoke_exemplo.py`. `env` é classificado apenas pelo executável inicial na lista direta. O shell com `-s` recebe o programa pela entrada padrão, fora da classificação de `-c`. O import `*` vincula o nome `*` na tabela do selo, e `Timer` fica sem origem resolvida. A sonda avaliou as fontes pelo AST. A execução desses trechos fica [nao verificado]. `app/core/tests/test_selo_smoke_processo.py:220,251,272,476,491,671,1007,1024,1220`.
+
+```python
+import subprocess
+subprocess.run(['/usr/bin/env', 'node', '--version'])
+```
+
+```python
+import subprocess
+subprocess.run(['/bin/sh', '-s'], input='node --version\n', text=True)
+```
+
+```python
+from threading import *
+Timer(1, lambda: None).start()
+```
+
+### 2. Prazo e saída do `Popen`
+
+**Depois de `Timer.start()` bem-sucedido, sim.** `communicate()` e a saída implícita do `with` ficam dentro do `try` externo. Se `communicate()` levanta, a saída do contexto ocorre antes de `cancel()` e `join()`. A sonda em memória confirmou a ordem; o teste local com `UnicodeEncodeError` passou. Se `start()` falha, o caminho existente sinaliza o grupo, recolhe o filho e relança a exceção, como verificou o teste de falha injetada. `app/core/tests/smoke_processo.py:19,25,27,31,37,38`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:38,64`.
+
+**Desde a entrada da função, não.** A criação e a entrada no `Popen` antecedem `start()`. A sonda de AST também aprovou a porta com `preexec_fn=pausa`, onde `pausa` é uma função que dorme: a regra aceita `ast.Name` como valor de qualquer argumento. Esse callback pode atrasar a criação do processo enquanto o alarme ainda está desligado. Há ainda uma lacuna de limpeza no selo: trocar o `finally` externo por `pass` também devolveu zero acusações. `app/core/tests/smoke_processo.py:25,27,32,38`, `app/core/tests/test_selo_smoke_processo.py:933,959,976`.
+
+### 3. Cobertura dos mutantes
+
+| Catálogo | Regras ou efeitos exercitados |
+|---|---|
+| Selo, `508–581` | Origens e vínculos, lançadores e reexportações, escopo e catraca do censo, literalidade e resolução do argv. `app/core/tests/smoke_feriado_chromium_mutantes.py:508,521,537,550,563,576`. |
+| Selo, `582–665` | Declaração da porta, origens canônicas, sessão e PID, vínculo e partida do alarme, validação do prazo, recolhimento, argumentos da espera, cancelamento e seleção de grupo/sinal. Os três REDs de destino, `forcar` e origem de TERM que faltavam no c20 entraram. `app/core/tests/smoke_feriado_chromium_mutantes.py:582,599,607,621,633,645,651,654,657,660`. |
+| Selo, `666–686` | Parsing de shell, `-c`, Timer direto, efeitos em argumentos do `Popen`, `**kwargs` e integração do censo com lançamento fora da porta. `app/core/tests/smoke_feriado_chromium_mutantes.py:666,670,674,678,682,686`. |
+| Driver e porta, `687–701` | Sete REDs de execução: navegação, Fetch tardio, neto com pipe aberto, prazo inválido, falha de partida, `join` sem partida e cancelamento antes da saída. `app/core/tests/smoke_feriado_chromium_mutantes.py:687,688,689,690,693,696,699`. |
+| Vigia, `702–720` | Guarda após a espera, recoleta, releitura por sinal, rejeição de grupo externo, sobrevivente conhecido e reintrodução da vinculação direta de `SIGKILL`. `app/core/tests/smoke_feriado_chromium_mutantes.py:702,705,708,712,715,718`. |
+
+- **Regras sem mutante específico no vigia.** Retirei isoladamente a comparação de identidade do membro, a comparação de PGID na coleta, a conferência de dispositivo/inode e a de tipo/modo do lock. Também troquei `fdinfo/9` por `fdinfo/8`. Em todos os casos os quatro testes do vigia passaram: o dublê conserva o instante de criação por PID, ignora o número do descritor e substitui `_id_da_trava`. O mutante que desliga `_detem_trava` inteiro cobre a presença da chamada, sem distinguir essas regras. `app/core/esteira_vigia.py:1014,1027,1032,1038`, `app/core/tests/test_vigia_encerramento.py:30,59`, `app/core/tests/smoke_feriado_chromium_mutantes.py:708`.
+- **Regra sem mutante específico no selo.** Remover só a recusa de `**kwargs` na porta fez o selo aceitar `**opcoes`. Os três testes cadastrados para efeitos no `Popen` e `kwargs` continuaram verdes nessa sonda. `MUT_SELO_ACEITA_EFEITO_NO_POPEN` troca a análise do valor e `MUT_SELO_KWARGS_EXECUTABLE` troca o extrator geral. A janela depois de `fdinfo` e as brechas do item 1 também ficam fora dos REDs anexados. `app/core/tests/test_selo_smoke_processo.py:976,1747`, `app/core/tests/smoke_feriado_chromium_mutantes.py:375,678,682,708`.
+- **Redundância confirmada.** `MUT_SELO_TESTE_NAO_ACUSA_NAO_RESOLVIDO` elimina `None` antes de agregar os resultados. `MUT_SELO_SEM_COMANDO_NAO_RESOLVIDO` elimina `None` ao formar a acusação. Em produção `None` já é retirado antes dessa etapa. No censo os dois mutantes suprimem a mesma acusação, e cada um matou os mesmos cinco testes da união de suas seleções, sem erro. A duplicação de cancelamento apontada no c20 saiu do catálogo. `app/core/tests/test_selo_smoke_processo.py:987,1086,1102`, `app/core/tests/smoke_feriado_chromium_mutantes.py:125,526,576,645,651`.
+
+### 4. Produto e leitores
+
+- **Delta c21.** A mudança fora de `tests/` está no vigia. `acoes` emite `relancar_preso`; `passada` chama `matar_esteira` e depois `relancar`, sem consultar os retornos antes de registrar o relance. `relancar` faz sua própria espera pela trava. A entrada é `bin/vigia_esteira.sh`, via serviço systemd. O vigia e `executa_com_prazo` chamam `sinaliza_grupo`; o selo lê a definição por AST. `app/core/esteira_vigia.py:434,941,964,1045,1634,1698`, `bin/hasner-esteira.service:15`, `bin/vigia_esteira.sh:9,11`, `app/core/processo_grupo.py:7`, `app/core/tests/smoke_processo.py:23`, `app/core/tests/test_selo_smoke_processo.py:708`.
+- **Diff integral.** A mudança funcional observável no código é o escalonamento TERM → espera → KILL, com o filtro por origem e trava. O vigia também recompõe o mesmo argv de Docker e Pauta. `_rodar_testes` atende isolamento e autocura do vigia, além de suíte parcial, isolamento e quarentena do integrador. `app/core/esteira_vigia.py:740,746,760,936,1054,1361,1411,1498`, `app/core/integrador_lote.py:374,405,795`.
+- **Demais arquivos de produto.** `integrador_lote` substitui `_rodar` por opções compartilhadas e chamadas diretas, com `/bin/sh -c` explícito no deploy. Os caminhos passam por `rodar`, `_subir`, `commitar_smoke` e `_fechar`, com entrada de lote em `bin/integrador.sh`. `disparar_no_ato` recompõe no `Popen` o argv que recebe de `trancar_periodo`, incluindo schema, competência, empresa e autor quando presente. Efeito operacional em produção [nao verificado]. `app/core/integrador_lote.py:244,273,306,333,368,468,617,643,712,761,830,851,867`, `bin/integrador.sh:52`, `app/chamados/services/competencia_trancada.py:319,326`, `app/ponto/services/fechamento.py:1552`.
+
+### 5. LEI-AKITA e fecho
+
+A linha 3 da mensagem de `ef5b4c583d134625fb7c7374de9dc307580ba64e` declara `padrao=Architecture Conformance Test`. É o padrão do glossário que o diff realiza ao censar fontes por AST, conferir a porta, a sessão e o PID do processo e exigir REDs para desvios. Os contraexemplos mostram onde o selo ainda aceita uma forma que viola o contrato. `CLAUDE.md:57,60`, `app/docs/GLOSSARIO.md:15`, `app/core/tests/test_selo_smoke_processo.py:708,933,947,1220,1994`.
+
+Na cópia, o recorte local passou com **64 testes**, **3.685 fontes**, **zero acusações** e **30 comandos indeterminados de produção**, no teto de 30. `bin/mao_unica.py` classificou o diff integral como **MÃO ÚNICA** pelo caminho `app/ponto/tests/feriado_um_juiz_mutantes.py`. Suíte inteira e opus final [nao verificado]. O opus final é obrigatório após a suíte inteira verde. `app/core/tests/test_selo_smoke_processo.py:18,1994`, `app/core/tests/test_vigia_encerramento.py:12`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:24,38,64,74`, `bin/mao_unica.py:23,205,220`, `CLAUDE.md:155,162`, `.claude/skills/cura-e-selos/SKILL.md:44`.
+
+## 04/12 16:45 · sessao 9a817300b0ef · GRADE-FONTE-EM-DADOS · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: selar a contagem do Placar público na origem e confirmar o parser no host | onde: bin/relato.sh:214  
+leis lidas: LEI-AKITA 1, 2, 5, 8 e 9, selo de conduta e cláusula pétrea (`CLAUDE.md:11`, `CLAUDE.md:14`, `CLAUDE.md:22`, `CLAUDE.md:29`, `CLAUDE.md:31`, `CLAUDE.md:57`, `CLAUDE.md:243`), L-106, L-123 e L-126 (`app/docs/LEIS.md:132`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:147`), RED-CERTO e avais (`app/docs/PROMPTS.md:3225`, `app/docs/PROMPTS.md:3258`, `app/docs/PROMPTS.md:3265`, `app/docs/PROMPTS.md:3495`), projeção reconstruível (`app/docs/PLANO-PADROES.md:57`).
+
+**O bloqueio do ver_c7 foi curado na origem de `GRADE-MESTRA.md`.** A mesma função mascara antes de escapar a prosa, as células e os títulos. A perspectiva também sela os IDs e deixa em texto literal o rótulo que recebe marcador. Nas sondas adicionais, referências completas e de atalho, barra invertida adjacente, entidade, crase e CPF sintético ficaram literais nos campos testados. A releitura recusou referências resolvidas, marcador em atributo HTML e marcador em comentário HTML. Não encontrei marcador formando a sintaxe procurada na projeção da Grade. (`bin/placar_grade.py:147`, `bin/placar_grade.py:166`, `bin/placar_grade.py:363`, `bin/placar_grade.py:397`, `bin/placar_grade.py:403`, `bin/placar_grade.py:414`, `bin/placar_grade.py:419`, `bin/placar_grade.py:428`, `bin/placar_grade.py:437`, `bin/placar_grade.py:478`)
+
+**O mesmo balde ainda forma sintaxe na contagem do `PLACAR.md` público.** Com `balde = "NOMEDEPROVA(destino)"`, a etapa real de raspagem, executada em memória, devolveu **rc 0** e gerou o par. O título da Grade renderizou `[nome](destino) (1)` como texto. No Placar, a contagem renderizou `<a href="destino">nome</a>`. Na mesma rota reproduzi imagem com `[cpf]`, autolink, ênfase e HTML inline. O Placar interpola o balde na linha e o raspador compartilhado mascara o documento já montado. A releitura por nós roda sobre a Grade. (`bin/placar_grade.py:414`, `bin/placar_grade.py:534`, `bin/placar_grade.py:560`, `bin/raspar_publico.py:28`, `bin/relato.sh:213`, `bin/relato.sh:214`)
+
+**Dependência no host.** A cópia executou com `markdown-it-py` 3.0.0. A instalação no Python que o serviço usa em produção está **[nao verificado]**. Simulei a falta do módulo e medi `ModuleNotFoundError` com traceback e **rc 1** no Python. O Bash sai com **rc 1** antes de copiar Grade e Placar. Com o parser presente, marcador estrutural também dá **rc 1**, com a mensagem `marcador fora de texto literal na Grade pública`. (`bin/hasner-relato.service:14`, `bin/relato.sh:200`, `bin/relato.sh:216`, `bin/placar_grade.py:480`, `bin/placar_grade.py:534`)
+
+### REDs em memória
+
+Os seis testes novos deram **26 falhas de asserção e zero erros de execução** contra a c7 reconstruída. Para isolar o escritor da releitura, neutralizei a releitura nas mutações de origem e conferi diretamente os nós. Nas mutações de releitura, mantive os bytes da projeção iguais aos do temporário. (`bin/tests/test_grade_publicada.py:144`, `bin/tests/test_grade_publicada.py:206`, `bin/placar_grade.py:524`)
+
+| Regra desfeita | Motivo observado |
+|---|---|
+| Máscara antes do escape no primeiro trecho de prosa ou após código | Perde o nó literal correspondente. Omitir a máscara no código, no corpo com prefixo ou na citação de portões dá rc 1 por resíduo. (`bin/placar_grade.py:166`, `bin/placar_grade.py:179`, `bin/placar_grade.py:184`, `bin/tests/test_grade_publicada.py:111`, `bin/tests/test_grade_publicada.py:121`) |
+| Selagem das células de obra e dos títulos de balde | Cinco falhas de nós por mutação. Em ausência, ponteiros, rescaldo, contagem, perspectiva, célula e título de complemento e célula de obsoleta, cada remoção isolada derrubou a asserção do campo. (`bin/tests/test_grade_publicada.py:157`, `bin/tests/test_grade_publicada.py:166`, `bin/tests/test_grade_publicada.py:174`, `bin/tests/test_grade_publicada.py:184`, `bin/tests/test_grade_publicada.py:194`) |
+| Releitura por nós e distinção entre escape e entidade | Retirar a releitura deixa os oito temporários estruturais passarem com rc 0. Reativar `text_join` deixa a entidade compensar o marcador consumido e perde a recusa desse caso. (`bin/placar_grade.py:484`, `bin/placar_grade.py:498`, `bin/tests/test_grade_publicada.py:206`) |
+| Conferências de bytes e resíduos, desempates e propagação no Bash | Retirar cada conferência aceita a divergência ou o resíduo correspondente. Retirar cada desempate altera o texto reconstruído. Retirar `exit 1` faz o Bash devolver rc 0 diante da recusa simulada. (`bin/placar_grade.py:511`, `bin/placar_grade.py:517`, `bin/placar_grade.py:527`, `bin/placar_grade.py:531`, `bin/tests/test_grade_publicada.py:223`, `bin/tests/test_grade_publicada.py:232`, `bin/tests/test_grade_publicada.py:239`, `bin/tests/test_grade_publicada.py:253`, `bin/relato.sh:202`) |
+
+### Leitores, regressão e escopo
+
+- **Leitores.** Cabeçalho, conferência, Placar e Inventário consomem o mesmo `ler`. O Inventário também lê as linhas de origem e a foto histórica. O RELATO chama a rota dedicada da Grade e o raspador compartilhado para Placar, Inventário e demais documentos. O selo de privacidade lê os arquivos rastreados do repo público pelo juiz de nomes, também usado por CODEX-ESTADO e pela pergunta do Codex. O hook Stop lê o BACKLOG. (`bin/placar_grade.py:227`, `bin/placar_grade.py:448`, `bin/placar_grade.py:468`, `bin/placar_grade.py:548`, `bin/gerar_inventario.py:325`, `bin/gerar_inventario.py:409`, `bin/relato.sh:140`, `bin/relato.sh:213`, `bin/relato.sh:218`, `bin/tests/test_publicacao_sem_nome.sh:56`, `bin/codex_estado.sh:30`, `bin/codex_pergunta.sh:762`, `bin/codex_pergunta.sh:798`, `bin/hook_stop_fila1.py:31`)
+- **Regressão na cópia.** Confirmei **469 obras, 0 recusas, 487 + 67 complementos e 141 obsoletas**. Entre a c7 reconstruída e a c8, bateram byte a byte o MD privado, o Placar e as cinco saídas do Inventário, com relógio, recibo, quadro e carimbo fixados. O MD privado também bateu com o arquivo da cópia. Passaram **37 testes do selo do Placar, 13 de publicação e 3 do Inventário**, incluindo retenção por fonte inválida. `bash -n bin/relato.sh` passou. (`bin/placar_grade.py:269`, `bin/placar_grade.py:457`, `bin/placar_grade.py:548`, `app/docs/GRADE-MESTRA.md:23`, `bin/gerar_inventario.py:558`, `bin/tests/test_placar_grade.sh:8`, `bin/tests/test_grade_publicada.py:261`, `bin/tests/test_inventario_gerador.sh:4`, `bin/tests/test_grade_fonte_em_dados.py:816`)
+- **Lista fechada.** O delta fornecido mostra dois caminhos, `bin/placar_grade.py` e `bin/tests/test_grade_publicada.py`. Os blobs reconstruídos bateram com os índices do anexo e o juiz da lista fechada deu zero para esses caminhos, considerando os dois lados do delta. `bin/tests/test_placar_grade.sh` está fora desse recorte. A cópia veio sem `.git`. Os dois caminhos adicionais citados pelo construtor, os diffs completos dos commits, a publicação em produção, a lista real de nomes e a linha de fechamento no RELATO ficam **[nao verificado]**. (`bin/placar_grade.py:147`, `bin/tests/test_grade_publicada.py:23`, `bin/tests/test_placar_grade.sh:8`, `bin/codex_pergunta.sh:278`, `bin/codex_pergunta.sh:332`)
+
+## 04/12 16:37 · sessao b41093ff602a · PUSH-0412 · verificador · origem=Code
+
+RESUMO: verde | proximo: citar L-120 no corpo do commit e rodar novamente o selo | onde: bin/tests/test_lei_protege_sitio.sh:200  
+leis lidas: L-120  
+A L-120 exige 20/20 e 15 invariantes medidos pelas funções reais na frota inteira da competência aberta, com zero violações de ESTRUTURA numa sequência longa de rodadas limpas. O commit `34d815f67` acrescentou a seção «Suite por impacto» dentro de `gerar`. **RESPEITA no diff apresentado.** app/docs/LEIS.md:141, commits.txt:1, bin/gerar_estado.py:323
+
+Lei: o ESTADO deve publicar `PORTAO-DE-FATURAMENTO` com «N/15 em zero e a contagem de rodadas limpas seguidas», sem tolerância nem allowlist. A ficha registra o placar como «a construir». app/docs/LEIS.md:141  
+Diff: `+ impacto_txt = _linha_impacto(Path(raiz))` alimenta o novo `+## Suite por impacto` por meio do argumento `+ impacto_txt,`. bin/gerar_estado.py:324, bin/gerar_estado.py:343, bin/gerar_estado.py:402  
+A função chamada calcula a razão de suítes inteiras por pouso em duas janelas de 24 h. A inserção publica essa métrica em seção própria e preserva as chamadas dos placares existentes. bin/suite_impacto_estado.py:14, bin/suite_impacto_estado.py:59, bin/gerar_estado.py:343, bin/gerar_estado.py:419  
+O selo exige citar a lei quando o diff toca a função protegida. A checagem independente do histórico e o cumprimento do portão em produção ficam [nao verificado]. bin/tests/test_lei_protege_sitio.sh:175, bin/tests/test_lei_protege_sitio.sh:200
+
+## 04/12 16:36 · sessao bab2e49cd4e8 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
+
+Implementei a c21 na cópia. O vigia refaz a coleta após o TERM, confirma que o grupo pertence à fatia e relê o titular do `flock` imediatamente antes de cada sinal. A leitura do `flock` e o `killpg` ainda são operações separadas do kernel. [esteira_vigia.py:1045](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/esteira_vigia.py:1045) · [r.md:6](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:6)
+
+O selo passou a classificar o comando de `sh -c`, acusar `Timer` direto fora da porta conferida e rejeitar efeitos nos argumentos do `Popen`. Os mutantes do vigia reutilizam a coleta do TERM, pulam a releitura do `flock`, aceitam um PGID externo ou perdem o membro sobrevivente. Os do selo retiram isoladamente as três guardas novas e as conferências de destino, seletor `forcar` e origem de `SIGTERM`. O mutante sobreposto de cancelamento cedeu lugar ao de destino. [RED-CERTO](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:17) [nao verificado]
+
+**Medição local:** 64 testes passaram. O censo leu 3.685 fontes, com zero acusações e catraca de produção em 30. Dos 73 mutantes, 71 morreram por asserção. Os dois restantes pararam por falta de `node`. O placar no container, a suíte inteira e a certificação ficam [nao verificado]. [r.md:11](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:11) [nao verificado]
+
+Deixei o [comando exato para o Code](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:34) e a [mensagem de commit com LEI-AKITA](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/msg_c21.txt:3). [nao verificado]
 
 ## 04/12 16:35 · sessao 9c797320f2a2 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
 
@@ -358,71 +477,4 @@ Identidade dos commits no Git, suíte inteira, publicação real, renderização
 
 O commit ficou pendente porque o índice da worktree está fora das áreas autorizadas. A mensagem contém `OBRA` e `LEI-AKITA` com `padrao=`. A certificação cabe a Code e opus. [msg_porta_c6.txt:1](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/msg_porta_c6.txt:1) [r.md:36](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:36) [nao verificado]
 
-## 04/12 15:45 · sessao cfec6dbbe9ad · GRADE-FONTE-EM-DADOS · construtor · origem=Code
-
-A c6 fecha a regra na origem. A projeção escapa a pontuação de cada texto livre e delimita o parágrafo dos dois lados. O `markdown-it` confirmou que os **13 textos livres históricos** e os **18 casos de prova nos nove campos** renderizam como parágrafos autônomos, cada um com um único nó de texto igual à entrada. [placar_grade.py:144](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/placar_grade.py:144) · [r.md:10](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:10)
-
-A conferência final da cópia deu **469 lidas, 0 recusas e Markdown idêntico byte a byte à projeção**. Passaram **37 testes de Placar** e **3 de Inventário**, incluindo a publicação simulada do RELATO. Regenerei o Markdown por `--cabecalho`. O diff sobre a c5 contém **40 barras de escape e quatro LF**, com as posições registradas no relatório. [r.md:39](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:39) [nao verificado]
-
-Os seis testes novos falharam na c5 e cada um matou seu mutante em memória. Os mutantes retiraram o escape de `*`, suprimiram a linha vazia entre blocos, retiraram a guarda de espaço final, admitiram crase no texto livre, recusaram o código inline declarado ou omitiram `ausencia_fim` quando os demais campos da seção estavam vazios. Os REDs da c4 e da c5 também foram reexecutados, incluindo a reposição do localizador antigo e a troca da contagem de LF por `splitlines()`. [r.md:22](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:22) [nao verificado]
-
-A mensagem com a linha `LEI-AKITA` está em [msg_c6.txt:1](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/msg_c6.txt:1), conforme a restrição de escrita Git desta volta. Suíte inteira, certificação do Code, verificação do Opus e publicação real [nao verificado]. [nao verificado]
-
-## 04/12 15:42 · sessao 37d2a6f60e69 · OS6-BOTAO-DO-DIA · construtor · origem=Code
-
-**OS6-BOTAO-DO-DIA c4 entregue na cópia.** A gaveta lê a porta vigente do C19 para a data, confere o verbo gravado e só exibe o botão quando a guarda do destino permite. A sonda conta também linhas mistas, dias agregados sem data e colaboradores transferidos. Calendário do dia não conta como botão de Decidir ausência. [Cura e referências](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:4)
-
-**RED-CERTO local.** Passaram 43/43 testes OS6. Sobre a c3, os 14 testes novos deram 21 falhas por asserção, contando subcasos, com zero erros. Os 25 mutantes isolados também falharam por asserção, com zero erros. [Resultados e tabela antes/depois](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:21) [nao verificado]
-
-- **Destino.** Os mutantes reaplicaram o cartão ou o ID de ausência gravado, aceitaram verbo divergente, restauraram links legados na divergência ou fixaram a leitura em 11/11. O último caiu pelo `href` do cartão errado. [M01–M04, M19 e M25](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:37)
-- **Guardas.** Os mutantes exigiram Central para Ausências, ignoraram `ver_ausencias` ou o RBAC do chamado, ou retiraram do modal e da gaveta as condições de resposta, validação prévia, pendência e estado de aplicação. [M05–M10 e M20–M24](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:47)
-- **Universo e lavra.** Os mutantes descartaram o legado da linha mista ou os dias sem data, usaram a chave bruta do `in_bulk`, omitiram a falta do transferido, aceitaram qualquer link da data, zeraram o subtotal, contaram só botões ou retiraram a data do verbo lavrado. [M11–M18](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:53)
-
-O comando de relavratura e o universo afetado estão no [r.md](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:11). A linha LEI-AKITA está no [msg_c4.txt](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/msg_c4.txt:3). Suíte Django completa, cliques reais, relavratura e placar de produção [nao verificado]. A certificação segue com Code e opus. [Registro da entrega](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:1) [nao verificado]
-
-## 04/12 15:42 · sessao a20f52c38882 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
-
-**Volta c18 vermelha no censo amplo.** A regra literal acusou 108 ocorrências em 3.683 arquivos, com 7 em `app/core/tests/` e 101 fora do escopo autorizado. [Relato do censo](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:18)
-
-A porta valida o prazo até `threading.TIMEOUT_MAX` antes de lançar. Se `Timer.start()` falhar, ela encerra o grupo, recolhe o filho e propaga a exceção original. O selo exige argv literal, origem por import e `Event` atribuído antes do `with Popen`. [Porta](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/smoke_processo.py:13) · [Selo](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_selo_smoke_processo.py:332)
-
-**49 testes passaram no recorte local.** Dos 55 mutantes, 53 falharam por asserção, com zero erros. As mutações retiram isoladamente as guardas de argv e de origem, da validação de prazo, da ordem do `Event`, da assinatura do callback e do recolhimento na falha de `start()`. O cruzamento de seis mutantes de espera com seis sondas confirmou que cada mutante liberou apenas sua própria infração. Os dois mutantes do driver dependem de Node e ficam [nao verificado]. [Resultados](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:14) · [Tabela guarda → mutante → teste](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:21) [nao verificado]
-
-O delta de `censo_portas --listar` frente a `995bbfbbe` fica [nao verificado]. A sonda estática observou **delta zero em `smoke=`**, com 81 marcações em 387 rotas candidatas, com e sem as fontes alteradas. A suíte inteira e o opus final ficam [nao verificado]. [Medição](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:19)
-
-Entregues [r.md](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:1) e [msg_c18.txt com LEI-AKITA](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/msg_c18.txt:5).
-
-## 04/12 15:32 · sessao ff3e8f7c469d · GRADE-FONTE-EM-DADOS · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: fechar a regra da prosa livre e selar os contraexemplos | onde: bin/placar_grade.py:54
-leis lidas: LEI-AKITA 1, 2, 5, 8 e 9, selo de conduta e cláusula pétrea (`CLAUDE.md:11`, `CLAUDE.md:14`, `CLAUDE.md:22`, `CLAUDE.md:29`, `CLAUDE.md:31`, `CLAUDE.md:57`, `CLAUDE.md:243`), L-106, L-123 e L-126 (`app/docs/LEIS.md:132`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:147`), RED-CERTO e aval da obra (`app/docs/PROMPTS.md:3258`, `app/docs/PROMPTS.md:3495`), projeção reconstruível (`app/docs/PLANO-PADROES.md:57`).
-
-### 1. Linha física `L<n>` — curado na origem
-
-O decodificador registra o índice inicial de cada item durante o próprio parse. `ler` usa os índices do array `registros` decodificado e conta LF entre eles no texto da mesma leitura. Os índices são a única fonte para localizar registros. A posição serve tanto para a recusa `L<n>` quanto para o campo `linha` dos registros válidos. `bin/placar_grade.py:169`, `bin/placar_grade.py:205`, `bin/placar_grade.py:220`, `bin/placar_grade.py:230`
-
-- **Sondas.** Com U+2028 literal no registro anterior, TAB, CRLF e chave escapada deram `L4`, dois objetos na mesma linha deram `L2` e JSON compacto deu `L1`. Num leiaute adicional com `metadados` primeiro, chave escapada e mistura de LF, CRLF e CR, os três modos apontaram `L4` para o objeto multilinha com grade inválida, `L21` para `[]` e `L22` para `null`. O registro válido ficou com `linha=3`. `bin/tests/test_grade_fonte_em_dados.py:537`, `bin/placar_grade.py:205`, `bin/placar_grade.py:220`
-- **RED em memória.** Repor apenas o localizador da c4 preservou rc 1 e o motivo `grade`, mas devolveu `registro 2` em TAB, linha compartilhada, JSON compacto e chave escapada. CRLF normalizado passou nos dois. Em outro mutante, trocar a contagem de LF por `splitlines()` fez o U+2028 literal deslocar `L4` para `L5`, com a mesma recusa. `03e16443a:bin/placar_grade.py:178`, `bin/placar_grade.py:222`, `bin/tests/test_grade_fonte_em_dados.py:555`
-
-### 2. Prosa livre — ainda bloqueia
-
-A c5 recusou cerca de crases, cabeçalho, listas com `-` e `1.`, citação, HTML, escape com barra invertida, `|` isolado e cerca `~~~` aberta. Nos três modos, a recusa veio do campo de prosa. Em memória, devolver diretamente a string livre em `_linha_de_prosa` fez os dois casos do selo da c5 — a tabela com `|` isolado e a cerca `~~~` — passarem com `0/0/0`, mesmo com o MD correspondente preparado. O RED caiu na aceitação da fonte e na sobrescrita do placar anterior. `bin/placar_grade.py:153`, `bin/placar_grade.py:246`, `bin/tests/test_grade_fonte_em_dados.py:463`
-
-**Contraexemplos na c5 intacta.** Os três casos abaixo deram `0/0/0` em `--cabecalho`, `--conferir` e `--placar` com o MD correspondente. Renderizei a projeção em memória com `markdown-it` no modo CommonMark. `bin/placar_grade.py:54`, `bin/placar_grade.py:153`, `bin/placar_grade.py:397`, `bin/placar_grade.py:411`, `bin/placar_grade.py:431`, `bin/placar_grade.py:449`
-
-| Valor em `rodape` | Efeito medido |
-|---|---|
-| `["Texto -*.forte*."]` | Os asteriscos admitidos pela regra de glob geram `<em>.forte</em>`. `bin/placar_grade.py:58` |
-| `["Texto  ", "Continua"]` | Os dois espaços finais geram uma quebra explícita `<br />`. `bin/placar_grade.py:56`, `bin/placar_grade.py:401` |
-| `[{"citacao":"Citacao"}, "Texto livre"]` | A linha livre entra no `<blockquote>` anterior. Com `{"item":"Item"}`, entra no `<li>`. A validação examina cada item isoladamente e a projeção junta as linhas consecutivas. `bin/placar_grade.py:159`, `bin/placar_grade.py:246`, `bin/placar_grade.py:397` |
-
-### Leitores e regressão
-
-- **Placar, cabeçalho e conferência** passam pelo mesmo `ler`. **Inventário** usa `linha` nas referências dos registros aceitos e converte a primeira recusa em rc 75. Na sonda, a cerca reteve a rodada anterior e a ênfase aceita permitiu gerar a rodada nova. `bin/placar_grade.py:411`, `bin/placar_grade.py:431`, `bin/placar_grade.py:449`, `bin/gerar_inventario.py:325`, `bin/gerar_inventario.py:425`, `bin/gerar_inventario.py:551`
-- **Publicação do RELATO.** O placar confere a cópia privada do par JSON/MD antes do inventário. O raspador recebe o mesmo MD conferido e o placar gerado. No trecho Bash testado com escrita e Git simulados, a cerca saiu com rc 1 antes da raspagem da Grade e do push. A ênfase aceita chegou ao push simulado. `bin/relato.sh:114`, `bin/relato.sh:127`, `bin/relato.sh:132`, `bin/relato.sh:192`, `bin/relato.sh:241`, `bin/raspar_publico.py:23`, `bin/tests/test_grade_fonte_em_dados.py:178`
-- **Verde preservado.** Passaram 31 testes de Placar, 3 de Inventário e `bash -n bin/relato.sh`. `--conferir` deu **469 lidas, 0 recusas e MD idêntico byte a byte à projeção**. Entre as cópias c4 e c5, também conferi igualdade dos bytes do MD, de todos os campos dos registros em ordem e dos metadados resolvidos. São 487 + 67 complementos e 141 obsoletas, com `resolve` em 14/469 e BO medido em 6 das 308 linhas com a coluna. `bin/tests/test_placar_grade.sh:8`, `bin/tests/test_inventario_gerador.sh:4`, `bin/relato.sh:114`, `bin/placar_grade.py:234`, `bin/placar_grade.py:420`, `app/docs/GRADE-MESTRA.md:23`, `app/docs/GRADE-MESTRA.md:27`, `app/docs/GRADE-MESTRA.md:29`
-- **Lista fechada.** Comparei as cópias nomeadas. A c5 altera três caminhos: `app/docs/GRADE-MESTRA.json`, `bin/placar_grade.py` e `bin/tests/test_grade_fonte_em_dados.py`. O juiz marcou zero caminhos fechados, e `bin/tests/test_placar_grade.sh` preservou bytes e modo. No diff acumulado desde `0a1b59ab1`, o juiz marcou esse selo pelo texto da base, que nomeia `raspar_publico.py`. `bin/codex_pergunta.sh:270`, `bin/codex_pergunta.sh:278`, `bin/codex_pergunta.sh:332`, `bin/tests/test_placar_grade.sh:8`, `0a1b59ab1:bin/tests/test_placar_grade.sh:22`
-
-Metadados Git dos commits, carimbo do Opus, suíte inteira, publicação real da linha no RELATO e renderização em produção [nao verificado]. [nao verificado]
-
-_10355 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10359 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

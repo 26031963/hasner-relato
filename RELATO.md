@@ -12573,6 +12573,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**04/12 16:40:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0f1e0a4fab (154 car., na trilha privada)
+
 **04/12 16:23:26 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:15b76ea456 (108 car., na trilha privada)
 
 **04/12 16:12:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:73de4ee102 (557 car., na trilha privada)
@@ -19806,6 +19808,9 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 16:34 colhido RESOLVER-F1 inteira_c4b/r.rc (16:33): FAILED errors=3, os 3 smoke Chromium TimeoutExpired 120 s na pista 2 (test_chip_ausencia_duas_linhas, test_smoke_clique_pauta_lida, test_retrato_folha_smoke_chromium), fora do diff; classe da SMOKE-CHROMIUM-ENCERRA-0; inteira_c4c relancada na mesma arvore
 - 16:34 colhido ACORDA-NA-PORTA pouso/r.rc (16:33): merge e52652852 + deploy ok | colhido SUITE-POR-IMPACTO pouso/r.rc (16:34): merge 08928f59b + deploy ok (importerror_500=0, tres cascas provadas). RAMO2 segue no B3 (espera Ronald)
 - 16:36 colhido push 0412-1635 r.rc (16:35) rc=1: test_lei_protege_sitio RED -- L-120 em bin/gerar_estado.py::gerar (merge SUITE-POR-IMPACTO) sem citacao. DESPACHO PUSH-0412 leis1636: verificador L-120 -> Codex (vaga 4); verde -> commit citando L-120 e push de novo
+- 16:39 colhido GRADE-FONTE-EM-DADOS c8/r.rc (16:35 rc 0, achado = .git do sandbox, inventario do wrapper rc 0) -> commit dc288c427 na wt, ver_c8 lancado; inteira_c8 depois do ver (4 vagas de suite cheias)
+- 16:39 colhido SMOKE-CHROMIUM-ENCERRA-0 c21/r.rc (16:36 rc 0, bloqueia 1 = node so na imagem) -> commit ef5b4c583 na wt, mut_c21 e inteira_c21 lancados, ver_c21 depois do mut
+- 16:39 colhido PUSH-0412 leis1636/r.rc (16:37 rc 0, verde: o merge da SUITE-POR-IMPACTO (34d815f67) toca bin/gerar_estado.py::gerar so com a secao Suite por impacto, respeita a L-120 PORTAO-DE-FATURAMENTO) -> commit citando L-120 e push de novo
 - 16:36 push 0412-1635 lancado (75 commits, fetch ff ok); commit do RELATO depois dele
 - 16:36 PUXADA E4B-SCA-25-COBRANCA-INDEVIDA -> suite: C4 0b0c95292 sobre a main 49354a2c9 (wt-e4b-sobre-main-163536, ensaio 8bf7461b6), inteira_c4m lancada
 - 16:36 nota B3-NAO-SEI-TRIAGEM: trilha apagada na limpeza 04/12 08:06-08:10 (LOGS-APAGADOS-0412-0840); ato --triagem-nasce-vazia executado (aval QUATRO-B-0412-1330 item 1): logs/codex/triagem.log criada vazia, b3_triagem_linhas 40->0, b3 intacto (faf3d2e05828). PRONTO: simulacao --merge-obra -> E4B livre; RAMO2 e SUITE seguem PARADA por DESENHO/REPROVA (nao NAO SEI)
