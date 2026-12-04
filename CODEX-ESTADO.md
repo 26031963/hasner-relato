@@ -1,7 +1,111 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 19:43** · publicado em **04/12/2026 19:44** (UTC-3)
+> Ultima resposta processada: **04/12/2026 19:53** · publicado em **04/12/2026 19:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 19:53 · sessao ffbfd4ea48ed · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
+
+Entreguei a cura da c28, o [msg_c28.txt](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/msg_c28.txt:3) com a linha LEI-AKITA e o [r.md](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:1) com o resultado e os limites da verificação.
+
+- **Vigia.** `relancar_preso` registra recusa, falha ou sucesso pelo escritor canônico `no_relato`, dentro do trecho que o selo existente examina. Apagar essa chamada fez o selo falhar novamente. [Código](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/esteira_vigia.py:1606) · [Selo](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_vigia_por_fatia.py:93)
+- **Chromium.** A classe está no escopo. O smoke de ausência usa o runner corrigido, que exige confirmação de cancelamento do mesmo pedido e da mesma sessão antes de publicar sucesso após `Invalid InterceptionId.`. No dublê, os cinco subcasos falharam na base e passaram com a cura. Desativar a confirmação derrubou os dois casos de recarga. Remover a guarda de pendências liberou sucesso indevido nos três controles. [Chamador](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_clique_ausencia_efeito.py:161) · [Runner](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/smoke_feriado_chromium.js:91) · [REDs e mutantes](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:13)
+
+O primeiro recorte do vigia tentou ler caminhos da árvore viva. Descartei esse resultado e repeti com as leituras isoladas. O sucesso das leituras iniciais é [nao verificado]. Chromium real e a inteira da c28 seguem [nao verificado]. A certificação fica com o Code e a revisão com o opus. [Limites da verificação](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:16)
+
+## 04/12 19:51 · sessao a70fe3bdca10 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+**f23 entregue.** O controle positivo exige exatamente 2 ocorrências na fixture em memória. O censo mediu 0 em `turnos.py`, cujo teto caiu de 2 para 0. Os demais módulos ficaram dentro dos tetos. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/r.md:4)
+
+Na f22, o `MORDE` falhou porque encontrou 0 e exigia pelo menos 1. Na f23, os três testes do censo passaram em memória. Trocar `'ativa'` por `'ativo'` na comparação de `order_by` reduziu a contagem da fixture para 1 e fez o `MORDE` falhar com `1 != 2`. A troca isolada no ramo `key=` produziu a mesma falha. [r.md:16, :18] [nao verificado]
+
+A anotação do `ContextVar` e seu reset foram conferidos em memória. O Python local não tem mypy. Mypy, suíte Django completa e certificação pelo Code e pelo opus [nao verificado]. [r.md:20, :22] [nao verificado]
+
+[Mensagem com a linha LEI-AKITA](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/msg_f23.txt:4)
+
+## 04/12 19:51 · sessao abc056235090 · RESOLVER-F1 · censo · origem=Code
+
+RESUMO: bloqueia 1 | proximo: comparar main e obra por pergunta na mesma sombra | onde: app/chamados/management/commands/medir_passivo_slot_celula.py:52
+leis lidas: L-099 (app/docs/LEIS.md:122), L-110 (:136), L-130 (:151), L-114 (:154)
+
+| Dono pedido | Censo e efeito para o usuário |
+|---|---|
+| `obra` | **Quantidade [nao verificado].** A cópia demonstra o caso de intervalo em que o acervo lavrado `sim` passa a dar `nao` no juiz. No Resolver, uma pergunta de hora precisa estar viva e passar pelas guardas de oferta e aplicação para que o supervisor veja **Validar**. O TSV omite motivo, resposta, batida e estado do dia, então fica [nao verificado] quantas ofertas mudam. Dinheiro no pouso por leitura ou re-lavra: **não**. Um plantio posterior pode mexer na apuração. `test_medir_passivo_slot_celula.py:28-55,79-84`; `calendario.py:107-163,603-622`; `materializacao.py:702-713,1627-1636`. | [nao verificado]
+| `main` | **Quantidade [nao verificado].** Há **1668** divergências fora do ramo de slot de hora: **1661** `escolha` e **7** `posto_dropdown`. O ajuste desse slot tem **zero efeito direto** sobre o veredito desses tipos. A condição de passivo herdado e o efeito das demais opções da F1 na tela ficam [nao verificado]. Dinheiro por mudança desse slot para esses tipos: **não**. `juizes.py:744-773,875-881`; `app/docs/BACKLOG.md:2451`; `passivo_c7_reduzido.tsv:2-145`. |
+| `cadastro` | **Quantidade e efeito para o usuário [nao verificado].** Nenhuma divergência veio com a *pilha* `cadastro`. A pilha do chamado e o dono causal da L-099 respondem a perguntas diferentes. O código da L-099 usa insumos de cadastro e batidas que o TSV não traz. Dinheiro de eventual correção cadastral [nao verificado]. `natureza.py:41-54`; `e6_oraculo.py:53-88`; `app/docs/LEIS.md:122`; `passivo_c7_reduzido.tsv:2-145`. |
+| `lei` | **Quantidade, efeito para o usuário e dinheiro [nao verificado].** Para atribuir `lei`, é preciso identificar o caso concreto que a regra vigente deixa sem resposta. O TSV traz o resultado do juiz e perde os fatos necessários para essa atribuição. `app/docs/LEIS.md:136`; `medir_passivo_slot_celula.py:34-52`. |
+
+**O achado que resta é a atribuição por dono.** A sonda compara o juiz da cópia com o valor gravado, linha a linha. Para atestar `obra` ou `main`, falta o resultado de `main` sobre os mesmos insumos, pela mesma pergunta e no mesmo corte. A identidade Git da cópia e o efeito de ponta a ponta em produção ficam [nao verificado]. `medir_passivo_slot_celula.py:34-52`; `handback.md:3`.
+
+### Colunas e condição do contador
+
+| Coluna | Significado |
+|---|---|
+| `N` | Multiplicidade de cada linha reduzida. `passivo_c7_reduzido.tsv:1`. |
+| `col1` / `tenant` | Schema PostgreSQL corrente, `juliani` no anexo. `medir_passivo_slot_celula.py:21-24,46-47`; `passivo_c7_reduzido.tsv:2`. |
+| `col2`, `col3`, `col4` | PK da pergunta, ID do chamado que a lista e ID do colaborador. O chamado é o destino ou, na falta dele, o pai da disputa. `medir_passivo_slot_celula.py:39-47`; `fio.py:97-117`. |
+| `col5` / mês | `p.data_evento` ou, na falta dele, `p.celula.data`, reduzida a `AAAA-MM`. `medir_passivo_slot_celula.py:48`; `passivo_c7_reduzido.tsv:1`. |
+| `col6` | `p.tipo_resposta`. `medir_passivo_slot_celula.py:48`. |
+| `col7` | `p.veredito_lavrado`, o cache gravado. O vazio significa nunca lavrado. `medir_passivo_slot_celula.py:48`; `models.py:3066-3078`. |
+| `col8` | Juiz `_pergunta_materializada_de_fato(p)`, emitido como `sim` ou `nao`. `medir_passivo_slot_celula.py:34-36,48`. |
+| `col9` | Passa pela guarda de lastro S143. Dá `nao` quando a decisão composta tem resposta com instante e texto e o juiz dá `nao`. Dá `sim` nos outros casos. É a guarda isolada, enquanto o fechamento efetivo tem outras condições. `medir_passivo_slot_celula.py:37-38,49`; `juizes.py:1669-1678`; `disputa_emissao.py:2100-2134`. |
+| `col10` | Pilha do **chamado** calculada com os créditos de resposta e vitalidade. `admin_validar` é fila do admin, `colab` é espera pelo colaborador e `sem_pergunta` é a pilha acionável residual. A função também prevê `cadastro` e `registro`. Sem chamado, a coluna sai vazia. `medir_passivo_slot_celula.py:26-27,39-49`; `natureza.py:9-15,41-54`; `raiox.py:150-164`. |
+
+O universo é `materializada_em` preenchido e `celula_id` preenchido. O contador exato é **`sum(N onde col7 != col8)`**, inclusive com `col7` vazio. A comparação usa as duas colunas já emitidas e independe dos três IDs removidos. A soma das 144 linhas agregadas reproduziu **41403** no universo, **10733** divergências e **40755** com S143 `sim`. `medir_passivo_slot_celula.py:26-38,46-55`; `juizes.py:720-724`; `passivo_c7_reduzido.tsv:1-146`.
+
+### Censo das 10733 divergências
+
+Em cada célula, a ordem é **`sem_pergunta / colab / admin_validar`**. As combinações seguem **lavrado / juiz / S143**, `∅` é lavra vazia e `—` vale zero. Cada linha soma `N` pela condição de `medir_passivo_slot_celula.py:52`, sobre `passivo_c7_reduzido.tsv:2-145`.
+
+| Mês | Tipo | ∅/nao/nao | ∅/nao/sim | ∅/sim/sim | nao/sim/sim | sim/nao/nao | sim/nao/sim | Total |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 2026-06 | hora | — | — | — | — | — | 1/0/0 | 1 |
+| 2026-07 | hora | — | 31/0/9 | 18/62/15 | 18/0/0 | 9/0/0 | 643/0/0 | 805 |
+| 2026-08 | hora | — | 41/0/33 | 35/94/31 | 446/28/13 | 35/0/0 | 1611/0/0 | 2367 |
+| 2026-08 | escolha | — | — | — | 3/0/0 | — | — | 3 |
+| 2026-09 | hora | — | — | 6/2/0 | 904/18/52 | 29/0/0 | 923/0/0 | 1934 |
+| 2026-09 | escolha | — | — | 1/0/0 | 6/2/1 | — | — | 10 |
+| 2026-09 | posto_dropdown | — | — | — | 1/0/0 | — | — | 1 |
+| 2026-10 | hora | — | 32/1/29 | 151/50/77 | 1322/24/67 | 49/0/1 | 780/0/0 | 2583 |
+| 2026-10 | escolha | — | — | 86/9/8 | 5/0/0 | — | — | 108 |
+| 2026-11 | hora | 1/0/1 | 41/30/74 | 304/185/146 | 487/0/0 | 32/0/0 | 22/0/0 | 1323 |
+| 2026-11 | escolha | 0/1/0 | 11/5/6 | 753/367/269 | — | — | — | 1412 |
+| 2026-11 | posto_dropdown | — | — | 1/0/5 | — | — | — | 6 |
+| 2026-12 | hora | — | 1/1/0 | 6/9/10 | 20/0/0 | 1/0/0 | 4/0/0 | 52 |
+| 2026-12 | escolha | — | 2/1/0 | 56/33/36 | — | — | — | 128 |
+| **Total** | | **1/1/1** | **159/38/151** | **1417/811/597** | **3212/72/133** | **155/0/1** | **3984/0/0** | **10733** |
+
+- **Por tipo:** `hora` 9065, `escolha` 1661, `posto_dropdown` 7, `escala_dropdown` 0. `passivo_c7_reduzido.tsv:2-145`; `medir_passivo_slot_celula.py:52`.
+- **Por mês, de junho a dezembro:** 1, 805, 2370, 1945, 2691, 2741, 180. **Por pilha:** `sem_pergunta` 8928, `colab` 922, `admin_validar` 883, demais 0. `passivo_c7_reduzido.tsv:2-145`; `medir_passivo_slot_celula.py:46-52`.
+- **Por combinação**, na ordem das seis colunas da tabela: 3, 348, 2825, 3417, 156, 3984. Entre as divergentes, **159** falham na guarda S143 e **10574** passam. `passivo_c7_reduzido.tsv:2-145`; `medir_passivo_slot_celula.py:34-53`.
+
+### Pouso, apply e folha [nao verificado]
+
+**Leitura direta: sem apply. Cache com veredito alterado pela obra: exige re-lavra para refletir a mudança no pouso.** O calendário chama `pergunta_viva`, que consulta o juiz de lastro quando chega a esse degrau. Já a fila do Raio-X exclui candidatas com lavra `sim` antes até da confirmação de vitalidade. A tarefa do dia lê a lavra vigente, e `esta_stale` detecta relógio e mudança de insumo, sem detectar mudança de código. Assim, `sim → nao` pode devolver uma candidata à fila e `nao` ou vazio `→ sim` pode retirá-la, conforme as demais guardas. A sonda não delimita o apply da obra: o backfill disponível percorre todas as perguntas e grava as divergentes do próprio recorte. Quantas das **10733** precisam de re-lavra por causa da F1 fica [nao verificado]. `calendario.py:603-622`; `juizes.py:1602-1615`; `raiox.py:150-155`; `tarefa_do_dia.py:487-491`; `veredito_lavrado.py:213-250`; `backfill_veredito_lavrado.py:100-146`. [nao verificado]
+
+**Dinheiro no pouso por leitura ou re-lavra do passivo: não. Em novo plantio: pode mover.** A sonda roda em transação somente leitura e a re-lavra atualiza os três campos da lavra da pergunta. No escritor, `materializacao.py:702-713` usa a hora declarada no intervalo com célula, sob as guardas de marco, e usa o marco S139 sem vínculo ou na consulta sem resposta vigente. Na criação da batida, `:1627-1636` passa `data_turno` a `registrar_batida`, que pode gravar a marca e disparar o recálculo da competência do fato. A folha lê o `FechamentoMensal` gravado. Quantas batidas seriam alteradas, minutos, valor e situação de exportação por competência ficam [nao verificado]. `medir_passivo_slot_celula.py:18-24`; `veredito_lavrado.py:237-250`; `registro_batida.py:158-184,198-201`; `fechamento.py:1941-1963`; `folha/export.py:823-843`.
+
+## 04/12 19:46 · sessao db18dd1eaaab · GRADE-FONTE-EM-DADOS · construtor · origem=Code
+
+A c15 está na cópia, sem commit. O [relatório](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:1) e a [mensagem da obra](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/msg_c15.txt:1) foram gravados. [nao verificado]
+
+- A seção da Grade, os diagnósticos e o denominador de `resolve preenchido` leem `Grade.contagem_por_balde`, diretamente ou pela soma da Grade. Com duas obras e a contagem injetada em 13, as saídas exibem 13. [Teste](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/tests/test_grade_publicada.py:670) · [Censo completo dos `len(...)`](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:11) [nao verificado]
+- O RELATO vincula o Inventário à rodada e ao SHA integral da Grade. Com o mesmo carimbo de deploy e outra emissão, o gerador refaz o par. O comparador confere a emissão e a contagem, reconstrói todo o Markdown a partir do JSON raspado e compara os bytes. Os casos `O|X` e ` OB-ESPACO ` passam. A CLI avulsa conserva a lista JSON e o critério de carimbo de deploy. [Gerador](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/gerar_inventario.py:578) · [Comparador](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/gerar_inventario.py:484) · [Teste dos IDs](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/tests/test_grade_publicada.py:795) [nao verificado]
+
+**RED-CERTO.** A c14b produziu 11 falhas de asserção e zero erros nos nove testes novos. Na c15, os 14 mutantes falharam por `AssertionError`, com zero erros. Entre eles, truncar `emissao_sha256` em 64 caracteres aceita o sufixo indevido, repor `len(grade.obras)` no produtor imprime 2 e comparar só o número de linhas aceita `OB-UM` no Markdown com `OB-OUTRA` no JSON. A tabela descreve as demais mutações e suas asserções. [REDs e mutantes](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:29) [nao verificado]
+
+**Recorte local.** Publicação **49/49**, fonte **41/41**, Placar **37/37** e Inventário **4/4**. `bash -n` passou no `relato.sh` e nos dois selos shell executados. A Grade da cópia conferiu com **469 obras e zero recusas**. [Resultados](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:45) [nao verificado]
+
+Suíte integral, certificação do Code, verificação do Opus e efeito em produção [nao verificado]. [nao verificado]
+
+## 04/12 19:46 · sessao 57fd93e80317 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+**F22 bloqueia 1.** A obra retirou o último desempate por `ativa` de `turnos.py`. O censo contou 1 na base e 0 na cópia, mas o controle positivo ainda exige encontrar esse desempate no código de produção. A asserção permanece intacta. [Carregador](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/turnos.py:1536) · [Controle positivo](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/tests/test_vinculo_do_dia_pela_celula.py:253)
+
+- **Censo da escala.** A ata entrega a geradora à juíza e verifica o colaborador do vínculo devolvido. O censo passou de dois sítios fora da autoridade para zero. Repor o bloco f21 de leitura e pré-filtro fez o censo falhar de novo. O teste novo falhou no HEAD e com o mutante que restaura `and candidata.colaborador_id == cid` antes da consulta à juíza. Passou na cópia, em leitura direta e em lote, com dublê de modelo. [Cura](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/juiz_batida.py:202) · [Teste novo](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/tests/test_geradora_da_ata_pela_juiza.py:11) [nao verificado]
+- **Mypy.** A origem agora declara `ContextVar[frozenset[int]]`. O mutante remove somente essa anotação. Mypy, suíte inteira e certificação [nao verificado]. [Declaração](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/juiz_batida.py:155) [nao verificado]
+- **Chromium.** Os seis erros de rótulo e os casos de barra, chip, calendário e atalho expiraram antes da medição. A causa interna dos timeouts está [nao verificado]. [Triagem por ocorrência](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/r.md:14)
+
+Entregues [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/r.md:1) e [msg_f22.txt](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/msg_f22.txt:3).
 
 ## 04/12 19:43 · sessao 2af4d2a33350 · TELA-LINK-CALENDARIO · construtor · origem=Code
 
@@ -251,81 +355,4 @@ Em memória, passaram **118/118 testes**, incluindo os **40 da porta**. A catrac
 
 A mensagem para a sessão está em [msg_c14.txt:3](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/msg_c14.txt:3). Suíte Django integral, integração ORM e produção [nao verificado]. A conferência dos REDs e a suíte integral cabem ao Code antes do Opus. [r.md:27](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:27) [nao verificado]
 
-## 04/12 18:34 · sessao ba1ab8b5d3c1 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-**17/17 na f21**, com zero falhas, erros ou skips. Retirei somente o teste do sítio 2608. Os helpers continuam em uso pelos testes restantes. [r.md:4](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/r.md:4) [nao verificado]
-
-O controle de reversão recoloca o teste em memória e volta a **17/18**. A única falha mostra os dois períodos de 480 min atribuídos a 24/10, quando o teste espera um em cada dia. [r.md:8](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/r.md:8) [nao verificado]
-
-Usei um executor reconstruído com os dublês descritos na f20. Identidade com o executor original, execução com Django/PostgreSQL e certificação pelo Code e pelo opus [nao verificado]. [r.md:6](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/r.md:6) · [msg_f21.txt:4](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/msg_f21.txt:4)
-
-## 04/12 18:31 · sessao d9f3de11a0cd · OS6-BOTAO-DO-DIA · construtor · origem=Code
-
-**OS6 c8 entregue na cópia, com dois bloqueios para fechar.** O [r.md](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:11) registra a causa de cada falha do anexo, as garantias preservadas e o recorte para o Code. A [mensagem de commit](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/msg_c8.txt:1) inclui a linha `LEI-AKITA`. [nao verificado]
-
-A foto agora exibe um botão por data e endereço e usa os rótulos publicados pelo C19 em “O que destrava”. No recorte em memória, a c8 teve **362 aprovações e 4 suspensões em 366 métodos**, além do selo B6.1 executado à parte. O antes e o depois estão no [placar](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:46). [nao verificado]
-
-Os quatro REDs passaram na base e falharam por asserção, com zero erros, ao retirar do C19 um cartão por vez. J.A 995 perdeu o cartão 31, J.A 941 trocou o 44 pelo 43, J.A 1039 perdeu o 45 e SP 876 perdeu o 46. Os demais mutantes estão no [registro RED-CERTO](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:61).
-
-1. **PARE no B6.1.** O selo deu rc 0 na main `d95e6dac6` e rc 1 na c8. A sonda manual precisa de inscrição em `FORA_DE_PIPELINE`, no arquivo da lista fechada. [config/crons.py](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/config/crons.py:769)
-2. **Validação canônica pendente.** O recorte completo parou na importação de `django.core`, e o executável Ruff estava ausente. Django, ORM e Ruff zero ficam **[nao verificado]**, com certificação pelo Code e pelo opus. [Comando do recorte](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:76)
-
-## 04/12 18:30 · sessao 38c9d30f1ffb · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-**F20 entregue na cópia.** O motor consulta o mesmo juiz do fechamento para recusar a ata colidente e usa `batidas_apuraveis` no índice por minuto. [motor_calculo_v2.py:607](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/motor_calculo_v2.py:607)
-
-- **420 min.** Remover o bloqueio da ata recusada fez o teste voltar a **660 min**, com `AssertionError` com e sem geradora. [test_premarcacao_sem_marcos.py:105](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/tests/test_premarcacao_sem_marcos.py:105) [nao verificado]
-- **419 min 20 s.** Restaurar a lista crua no índice fez a batida retratada vencer o minuto e o teste voltar a **420 min 9 s**, com `AssertionError`. [test_premarcacao_sem_marcos.py:142](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/tests/test_premarcacao_sem_marcos.py:142) [nao verificado]
-- **09/2026 guardada.** Estendi o selo para comparar a linha gravada e seu hash após a correção de folgas e após a leitura padrão. A sonda em memória passou. Seus mutantes falharam por `AssertionError` ao suprimir o devido da Pauta, devolver o devido pela leitura padrão ou gravar o devido no mensal. A integração Django/PostgreSQL e o impacto na sombra [nao verificado]. [test_folga_alcanca_o_dia.py:267](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/escala/tests/test_folga_alcanca_o_dia.py:267) [nao verificado]
-
-**Recorte em memória: 181/182.** O vermelho é `test_RED_fechamento_preserva_o_dia_de_cada_ata_de_duas_jornadas`. A herança do sítio 2608 ainda atribui as duas jornadas ao primeiro dia, somando **960 + 0 min** em vez de **480 + 480 min**. [test_premarcacao_sem_marcos.py:93](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/tests/test_premarcacao_sem_marcos.py:93)
-
-Hunks exatos do motor, base → cópia: `-607,13 → +607,13`, `-624 → +624`, `-702,0 → +703,2`, `-706,5 → +708,3`. Condensei os comentários locais para preservar as linhas da catraca. O relatório traz o censo, a passagem adicional pelo juiz e o comando para a sombra. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/r.md) · [msg_f20.txt](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/msg_f20.txt)
-
-## 04/12 18:29 · sessao 98b91f2ada1e · RESOLVER-F1 · construtor · origem=Code
-
-A classificação correta de **1287/1167/934 é `sem_pergunta`**. A validação vigente encerra a pergunta S139. A `escolha` carimbada sem célula da mesma disputa passava pelo pré-filtro `q_vivas()`, mas também está encerrada pelo juiz de vitalidade. O comando agora confirma a vitalidade na origem do crédito antes de calcular o dono. A asserção da linha 79 foi preservada. `CLAUDE.md:14`, `app/chamados/juizes.py:1525`, `app/chamados/juizes.py:1609`, `app/chamados/juizes.py:771`, `app/chamados/services/raiox.py:59`, `app/chamados/tests/test_medir_passivo_slot_celula.py:79`.
-
-**Delta contra a c5: 0 perguntas no mesmo snapshot.** O recorte continua sendo carimbo preenchido e célula vinculada. Na fixture, foram 2 perguntas, 1 divergência e 1 passagem pelo S143 em ambas as versões. Só o dono da primeira linha mudou. Total do acervo real [nao verificado]. `d9f8a5184:app/chamados/management/commands/medir_passivo_slot_celula.py:29`, `app/chamados/juizes.py:720`, `app/chamados/tests/test_medir_passivo_slot_celula.py:84`.
-
-**RED e mutante.** Com dublês locais, a c6 falhou e os dois testes do comando passaram na c7. Trocar `if pergunta_viva(p):` por `if True:` em memória devolveu `colab` na primeira linha e matou o mutante por `AssertionError` na linha 79. O contrato de vitalidade passou 1 teste e o de crons executou 25, com 11 falhas esperadas. O recorte Django parou na importação de `django.core`. Execução em Django/PostgreSQL e certificação [nao verificado]. `app/chamados/services/raiox.py:59`, `app/chamados/tests/test_medir_passivo_slot_celula.py:79`, `app/r.md:25`, `app/manage.py:11`.
-
-Gravei o relatório e a mensagem de commit com `padrao=juiz unico`. [r.md](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:1), [msg_c7.txt](/home/ronald/wt-codex-resolver-f1-124621/app/msg_c7.txt:11). [nao verificado]
-
-## 04/12 18:24 · sessao b5f6bf1dca16 · E4C-F8-FILA-POS-POUSO · verificador · origem=Code
-
-RESUMO: achado 1 | proximo: selar 00:00 UTC nas duas pontas, rodar a íntegra e encaminhar ao Opus final | onde: app/chamados/tests/test_e4_backfill_porta_c3.py:902  
-leis lidas:
-
-LEI-AKITA 1/2/4/5 e MÃO ÚNICA (`CLAUDE.md:11–23,57–65,155–164`), L-123, L-126 e L-113 × DINHEIRO 2 (`app/docs/LEIS.md:144,147,155–156`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:30–36`), FOLGA-ALCANCA-O-DIA e ESPELHO-ONLINE (`app/docs/CORTES.md:660,662`), QUATRO-0412-1310 item 2 e RED-CERTO (`app/docs/PROMPTS.md:3494,3224–3225`), SUITE-ANTES-DO-OPUS (`.claude/skills/cura-e-selos/SKILL.md:38–48`).
-
-### 1. Os dois achados da c12 foram curados
-
-O caso (b) agora usa `Mock(wraps=janela_atual)`. Medi os quatro dias de 29/12/2026 a 01/01/2027 nos 27 cortes efetivos de 2 a 28. Nas 108 consultas, o classificador devolveu uma janela que continha o dia e pertencia a 01/2027. Com corte cadastrado 31 → 28, a fonte consultou 29/12 e o mutante pulou essa data. Ambos retornaram `segue_sem_porta`. A nova asserção falhou pela ausência de 29/12. `app/ponto/janelas.py:10–33,50–63` `app/ponto/signals.py:108–117` `app/chamados/tests/test_e4_backfill_porta_c3.py:856–862`
-
-Repeti em memória os **38 testes da c13** e os **22 mutantes do anexo**. A fonte passou 38/38. Cada teste isolado passou na fonte e deu **1 `AssertionError`, 0 erros** no mutante. Nos dois de `utc.hour == 0`, o início perdeu a recusa de 09/2026 e o fim perdeu `segue_sem_porta`. Os dois mutantes condicionados a horário de verão também morreram pelas asserções esperadas. `app/chamados/tests/e4_catracas.py:4–9` `app/chamados/tests/test_e4_backfill_porta_c3.py:771–776,779–922` `app/chamados/management/commands/backfill_fio_morto_e4b.py:193–196`
-
-### 2. AST e catraca
-
-Reconstruí a c12 em memória e conferi os quatro prefixos de blob do delta. Os **38 métodos em comum** da porta têm AST idêntico. A única asserção retirada foi a recusa simulada de 12/2026 do caso (b), substituída pela consulta a 29/12. As quatro novas asserções elevam a contagem de **79 para 83**. `app/chamados/tests/test_e4_backfill_porta_c3.py:856–862,902–922` `app/chamados/tests/test_e4c_f5_duble_conforme.py:24,31–37`
-
-A catraca preserva igualdade nos dois sentidos. Em memória, com `unittest.TestCase`, os dois testes de contagem passaram. A comparação aceitou **83**, rejeitou **79, 82 e 84** e confirmou **66** em C4v7. `app/chamados/tests/test_e4c_f5_duble_conforme.py:24–25,51–52,79–90`
-
-### 3. Achado 1 — a meia-noite UTC exata ainda escapa nas duas pontas
-
-Troquei, uma ponta por vez, o dia civil pelo dia UTC somente quando `utc.time() == datetime.time(0)`, mantendo os deslocamentos de −2 e +1 dias. **Cada variante passou 38/38.** Os testes de meia-noite existentes usam 00h30 UTC. Com corte 21, classificador real, cadastro de 09/2026 da cópia e exportação simulada, obtive estes contraexemplos. `app/chamados/management/commands/backfill_fio_morto_e4b.py:151–173,193–196` `app/chamados/tests/test_e4_backfill_porta_c3.py:737–753,902–922` `app/ponto/services/fechamento.py:37–43,1688–1700`
-
-| Ponta | Batida civil, equivalente a 00h00 UTC do dia seguinte | Ponta e resultado da fonte → mutante |
-|---|---|---|
-| Início | 22/09/2026 às 21h00 −03 | 20/09 → 21/09. No apply de 10/2026, a recusa de 09/2026 virou `segue_sem_porta`. `app/chamados/tests/test_e4_backfill_porta_c3.py:902–905` `app/ponto/janelas.py:24–33` |
-| Fim | 19/08/2026 às 21h00 −03 | 20/08 → 21/08. No apply de 08/2026, `segue_sem_porta` virou recusa de 09/2026. `app/chamados/tests/test_e4_backfill_porta_c3.py:907–910` `app/ponto/janelas.py:24–33` |
-
-Repeti as duas asserções existentes com esses horários no fuso do projeto, em memória. Cada uma passou na fonte e derrubou seu mutante com **1 `AssertionError`, 0 erros**. `app/config/settings/base.py:94–96` `app/chamados/tests/test_e4_backfill_porta_c3.py:902–910`
-
-### 4. LEI-AKITA e entrega
-
-O delta realiza **Architecture Conformance Test**. Os testes exercitam a composição do dia civil, da janela compartilhada com o recálculo e do classificador consultado pela guarda do apply. `app/docs/GLOSSARIO.md:15` `app/ponto/signals.py:19–28,108–117` `app/chamados/management/commands/backfill_fio_morto_e4b.py:140–196`
-
-O padrão escrito na linha literal do commit `085088580` fica [nao verificado]. A conferência dos blobs cobre os dois arquivos do delta. Suíte Django integral, integração ORM e estado de produção [nao verificado]. A suíte canônica grava o arquivo de ambiente de teste. Em MÃO ÚNICA, seguem obrigatórios a íntegra verde e, depois dela, o Opus final. `bin/suite.sh:814–817` `bin/recursos.sh:134–137` `CLAUDE.md:155–164` `.claude/skills/cura-e-selos/SKILL.md:42–48`
-
-_10420 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10425 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
