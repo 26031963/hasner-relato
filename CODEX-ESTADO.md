@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 06:31** · publicado em **04/12/2026 06:36** (UTC-3)
+> Ultima resposta processada: **04/12/2026 06:48** · publicado em **04/12/2026 06:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 06:48 · sessao 6e747e08007c · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code roda a inteira e opus verifica | onde: app/escala/tests/test_cobranca_orfa_regeneracao.py:237
+
+**C3: 212 testes passaram no recorte em memória.** A cura ficou nos testes e nos registros dos selos. Rodei `unittest` com dublês para as dependências Django e ORM. Os selos da órfã executaram o `handle` e a guarda reais, carregados por AST. [app/escala/tests/test_cobranca_orfa_regeneracao.py:187] [app/escala/tests/test_cobranca_orfa_regeneracao.py:229] [nao verificado]
+
+| Grupo | RED na base → resultado da cura |
+|---|---|
+| Cadastro futuro | 66 `NameError` e 1 erro de importação de `Q` no recorte → **157 passaram**. As duas extrações carregam `_emitir_eventos_das_folgas_reescritas` e a fixture fornece `Q`. [app/ponto/tests/test_cadastro_futuro_sem_banco.py:336] [app/ponto/tests/test_cadastro_futuro_sem_banco.py:397] [app/ponto/tests/test_cadastro_futuro_c5.py:71] |
+| OS6 | 8 falhas pela ausência do helper → **8 passaram**. A extração inclui `_retratar_cobrancas_das_celulas_do_lote` e a fixture atende à consulta de células. [app/ponto/tests/test_os6_turno_aberto_saida.py:262] [app/ponto/tests/test_os6_turno_aberto_saida.py:335] |
+| Cobrança órfã | 2 falhas por literais obsoletos → **9 passaram**. Os selos conferem a ordem das chamadas e o placar de duas órfãs preservadas e uma cobrança retratada. [app/escala/tests/test_cobranca_orfa_regeneracao.py:237] [app/escala/tests/test_cobranca_orfa_regeneracao.py:244] |
+| Censo | 2 falhas de registro → **35 passaram**. A função do próprio selo mediu **`[125, 212]`**. A base já registrava `[135, 222]`. O censo também confirmou a entrada do helper em `B2_menos_B1`, junto de `veredito_orfa`. [app/core/tests/test_medida_turno_do_par.py:302] [app/core/tests/test_medida_turno_do_par.py:379] [app/core/tests/test_medida_turno_do_par.py:511] |
+| Relógio | 1 falha pela entrada restante na lista → **3 passaram**. O congelamento começa antes de `setUpTestData`, e a entrada curada saiu da lista. [app/ponto/tests/test_veredito_celula.py:14] [app/core/tests/testes_sem_relogio.txt:443] |
+
+**Mutantes em memória.** Trocar a chamada a `impedimento_csf(...)` por `None` derrubou os dois selos da órfã e produziu três retratações. Remover o `continue` também derrubou os dois. Trocar `+= 1` por `= 1` derrubou o selo do placar, que encontrou uma órfã onde esperava duas. Retirar o congelamento e seu import fez o selo de relógio apontar novamente `test_veredito_celula.py`. [app/ponto/management/commands/supra_juiz.py:249] [app/escala/tests/test_cobranca_orfa_regeneracao.py:237] [app/core/tests/test_selo_teste_sem_relogio.py:67]
+
+O Ruff **0.17.4** passou em toda a cópia com o `ruff.toml` da raia. A versão **0.16.4** fixada nos requisitos, os casos que exigem banco e a suíte inteira ficam **[nao verificado]**. [app/ruff.toml:3] [app/requirements.txt:34] [nao verificado]
 
 ## 04/12 06:31 · sessao bffd3aaef9df · E4B-SCA-25-COBRANCA-INDEVIDA · leitura · origem=Code
 
@@ -407,14 +425,4 @@ A cópia não contém metadados Git nem `logs/`. O hash, o censo literal por `gi
 - RED D3. Fixture #51467 carimbada e validada com saída apagada → rejuízo pela porta → mesmo PK pendente no app, resposta e validação antigas na trilha, nenhum plantio. Segunda passagem retorna zero e não duplica trilha. Nova resposta e validação são necessárias antes que volte ao plantio. A guarda de disputa aberta no app e a rota sem reabertura em disputa fechada são explícitas. `app/chamados/services/relavra_via.py:181`, `app/chamados/services/disputa_emissao.py:1707–1720`, `app/chamados/services/pergunta_no_app.py:101–113`, `app/chamados/services/materializacao.py:2249–2258`, `app/docs/CORTES.md:476`. Execução e estado atual dos registros reais [nao verificado].
 - D1 e D3 têm decisões posteriores em `app/docs/PROMPTS.md:2178` e `app/docs/RELATO.md:5772`. A cópia atual ainda contém o defeito, embora `app/docs/RELATO.md:5827` registre D2 em uma cópia de trabalho anterior. A fila registrada aguarda o pouso de DIA-DA-BATIDA-JUIZ-UNICO após PAR-PELO-TURNO. `app/docs/RELATO.md:460`. Metadados Git e `git grep -w` [nao verificado]. O censo foi refeito com busca de palavras na cópia, incluindo arquivos ignorados e o template literal citado.
 
-## 04/12 03:55 · sessao d037391cd57b · ROTA-PISTA-PRIMEIRO · construtor · origem=Code
-
-Corrigi os itens 2 e 3 na cópia. O retry de Chromium agora é decidido por teste, pelo AST do SHA executado. O selo confirma que `oom_duplo` e `oom_sumiu` exercitam pouso e exigem `ERRO-INFRA`, rc 71 e zero travas. [suite.sh](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/suite.sh:477) · [test_suite_pista_c16.sh](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/tests/test_suite_pista_c16.sh:243) [nao verificado]
-
-Os casos **(a)** e **(d)** foram vermelhos na base `46b5d3240` e verdes com a cura. O mutante `chromium_por_modulo` volta a procurar chamadas ao helper no módulo inteiro e reproduz o pedido indevido na pista 2. Os mutantes que ignoram o método ou o setup também caíram pelos motivos esperados. [r.md](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/r.md:9)
-
-O c16 inteiro, o selo de pouso e `test_suite_sh.sh` retornaram rc 0. A execução integral do selo da rota ficou bloqueada porque a fixture escreve `.git*` e cria um commit. ShellCheck e Ruff retornaram rc 127. [r.md](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/r.md:23) [nao verificado]
-
-A entrega ficou no diff da cópia, pois o brief proíbe `git commit`. O texto `LEI-AKITA` está no relatório para o Code. [r.md](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/r.md:37) [nao verificado]
-
-_10145 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10146 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
