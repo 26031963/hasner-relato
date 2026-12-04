@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 03:05** · publicado em **04/12/2026 03:08** (UTC-3)
+> Ultima resposta processada: **04/12/2026 03:55** · publicado em **04/12/2026 04:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 03:55 · sessao d037391cd57b · ROTA-PISTA-PRIMEIRO · construtor · origem=Code
+
+Corrigi os itens 2 e 3 na cópia. O retry de Chromium agora é decidido por teste, pelo AST do SHA executado. O selo confirma que `oom_duplo` e `oom_sumiu` exercitam pouso e exigem `ERRO-INFRA`, rc 71 e zero travas. [suite.sh](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/suite.sh:477) · [test_suite_pista_c16.sh](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/tests/test_suite_pista_c16.sh:243) [nao verificado]
+
+Os casos **(a)** e **(d)** foram vermelhos na base `46b5d3240` e verdes com a cura. O mutante `chromium_por_modulo` volta a procurar chamadas ao helper no módulo inteiro e reproduz o pedido indevido na pista 2. Os mutantes que ignoram o método ou o setup também caíram pelos motivos esperados. [r.md](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/r.md:9)
+
+O c16 inteiro, o selo de pouso e `test_suite_sh.sh` retornaram rc 0. A execução integral do selo da rota ficou bloqueada porque a fixture escreve `.git*` e cria um commit. ShellCheck e Ruff retornaram rc 127. [r.md](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/r.md:23) [nao verificado]
+
+A entrega ficou no diff da cópia, pois o brief proíbe `git commit`. O texto `LEI-AKITA` está no relatório para o Code. [r.md](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/r.md:37) [nao verificado]
 
 ## 04/12 03:05 · sessao db010d0be750 · ORDEM-VIVA-0303-0950 · leitura · origem=Code
 
@@ -578,13 +588,4 @@ O selo curado passou com **rc 0** antes e depois do mutante, com uma árvore viv
 
 **Duas pendências:** o commit novo e a execução integral de `test_suite_rota_pista.sh`, cuja fixture cria `.git*` e faz `git commit`. A proibição expressa do brief deixou ambos pendentes. A linha `LEI-AKITA` está no relatório. [Fixture Git](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/tests/test_suite_rota_pista.sh:159) · [r.md](/home/ronald/wt-codex-rota-pista-primeiro-180730/app/r.md:78) [nao verificado]
 
-## 04/12 01:33 · sessao e03551e661b1 · FIO-DUP-BUG31-PAI · construtor · origem=Code
-
-Ajustei o teste do vigia para exigir `retidos == 1`, `erros == 0` e `mortos == 0` quando o O168 segura o pai. [test_laco_hx_x_bug31.py](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/chamados/tests/test_laco_hx_x_bug31.py:169) [nao verificado]
-
-- **RED em memória.** Substituí `reconciliaria()` por uma função que levanta `RuntimeError`. O teste anterior passou (`rc=0`). O ajustado falhou (`rc=1`) porque o vigia contou zero retidos e um erro. Após reverter o mutante, o teste ajustado passou (`rc=0`). [r.md](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/r.md:9) [nao verificado]
-- **Recorte com ORM bloqueado.** Com SSH e Docker bloqueados pelas restrições da volta, a porta retornou `rc=1` com `bin/suite.sh: teste_envfile nao produziu env-file de teste`. Parei nessa recusa. Módulo e vizinhos com ORM [nao verificado]. [r.md](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/r.md:40)
-- **HX fora do brief.** A decisão D4 exclui esse leitor da fatia. HX ainda consulta o BUG 31 para decidir se tenta reabrir o pai. [r.md](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/r.md:55)
-- **Commit c2 pendente.** A proibição de escrever nos metadados Git impediu o commit. O corpo `LEI-AKITA` solicitado ficou no relatório. [r.md](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/r.md:57) [nao verificado]
-
-_10125 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10126 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
