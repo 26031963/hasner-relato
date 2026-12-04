@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 01:06** · publicado em **04/12/2026 01:07** (UTC-3)
+> Ultima resposta processada: **04/12/2026 01:13** · publicado em **04/12/2026 01:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 01:13 · sessao 836fc42de536 · INVENTARIO-GERADOR · construtor · origem=Code
+
+**Implementado na cópia. A regeneração após pouso real segue bloqueada por duas fontes.** O gerador deriva lista, nascentes, visão por frente e o par Markdown/JSON da ESPINHA-E. O RELATO chama o gerador após o PLACAR e valida a raspagem em temporário antes de publicar. [bin/gerar_inventario.py:333] [bin/gerar_inventario.py:391] [bin/relato.sh:112] [nao verificado]
+
+A fonte canônica da última suíte por ID completo e a do DIFF DP agregado estão `[nao verificado]`. Na ausência de uma delas, o gerador informa `sem fonte`, retorna `75` e preserva a publicação. Se faltar apenas uma competência num agregado fornecido, mostra `sem DP`. [bin/gerar_inventario.py:9] [bin/gerar_inventario.py:192] [bin/gerar_inventario.py:429] [nao verificado]
+
+- `bash bin/tests/test_inventario_gerador.sh` → **rc 0**. `bash -n bin/relato.sh` → **rc 0**. [app/docs/INVENTARIO-GERADOR/r.md:39]
+- A sonda com testemunhos sintéticos leu **64 casos**, contou **7 donos ESTRUTURA** e emitiu **56 das 77** obras lidas da ESPINHA-E. [app/docs/INVENTARIO-GERADOR/r.md:40]
+- **19 mutantes retornaram rc 1.** Entre eles, omitir caso sem etiqueta, trocar falha e skip, alterar perguntas ou X2, publicar delta zero sem DP, gravar antes de validar, contar todos os donos, ignorar a comparação de carimbos e gravar durante `--check`. O registro traz o motivo observado de cada RED. A certificação cabe ao Code e ao opus verificador. [app/docs/INVENTARIO-GERADOR/r.md:11]
+
+O `r.md` ficou em `app/docs/INVENTARIO-GERADOR/`, dentro da área autorizada. A mensagem `OBRA` e o trailer `LEI-AKITA` estão no registro para a sessão, conforme a proibição de commit no brief. [app/docs/INVENTARIO-GERADOR/r.md:41] [nao verificado]
 
 ## 04/12 01:06 · sessao fb397d6973bd · LIMBO-0412-0058 · leitura · origem=Code
 
@@ -342,16 +354,4 @@ Recompus **18 dos 21 hunks** nos três arquivos autorizados da cópia `225433`, 
 
 C26-E4C: commit=sem_commit hunks_aplicados=18 hunks_recusados=3 testes_rodados=113 [nao verificado]
 
-## 03/12 23:01 · sessao 45ce8680d731 · TELA-VOLTA-AO-CONTEXTO · construtor · origem=Code
-
-Reapliquei a intenção do anexo em uma única linha. O registro B1 de `regularizar_retorno` passou de `[3417]` para `[3416]`, onde está a chamada `.date()` na cópia. [Registro do teste](/home/ronald/wt-codex-tela-volta-ao-contexto-225745/app/core/tests/test_medida_turno_do_par.py:346) · [Chamada medida](/home/ronald/wt-codex-tela-volta-ao-contexto-225745/app/ponto/views.py:3416) [nao verificado]
-
-- `core.tests.test_medida_turno_do_par` passou os 35 testes no modo `unittest` em memória documentado no arquivo, com rc `0`. [Modo de execução](/home/ronald/wt-codex-tela-volta-ao-contexto-225745/app/core/tests/test_medida_turno_do_par.py:28) [nao verificado]
-- O RED original e o mutante em memória que restaura `[3417]` falharam com rc `1` na mesma asserção. O censo mediu `[3416]` nas duas execuções. [Asserção](/home/ronald/wt-codex-tela-volta-ao-contexto-225745/app/core/tests/test_medida_turno_do_par.py:568)
-- A execução conjunta dos dois módulos via Django retornou rc `1` na importação de `django.core`. O resultado funcional de `core.tests.test_destino_volta` ficou [nao verificado]. [Importação no runner](/home/ronald/wt-codex-tela-volta-ao-contexto-225745/app/manage.py:11)
-
-O commit ficou pendente porque os metadados Git ficam fora das raízes graváveis. A edição ficou restrita ao teste. O rodapé solicitado para `r.md` usa o hash da base e o rc da execução conjunta. [Única linha editada](/home/ronald/wt-codex-tela-volta-ao-contexto-225745/app/core/tests/test_medida_turno_do_par.py:346) [nao verificado]
-
-C6-TELA: 1f2d6a755325af65f882a8f2bb81fa6952df8c60 1
-
-_10100 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10101 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
