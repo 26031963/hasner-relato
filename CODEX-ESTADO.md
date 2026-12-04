@@ -1,7 +1,345 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 20:11** · publicado em **04/12/2026 20:11** (UTC-3)
+> Ultima resposta processada: **04/12/2026 20:16** · publicado em **04/12/2026 20:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 20:16 · sessao 299efece0215 · TELA-LINK-CALENDARIO · construtor · origem=Code
+
+Retirei `modo='lista'` do link do Espelho para a Central. O link preserva `colab_id`, `foco`, a âncora e o envelope de volta. [espelho.html](/home/ronald/wt-codex-tela-link-calendario-103109/app/templates/ponto/espelho.html:237)
+
+Os 14 testes locais que dispensam Django passaram. A reinserção de `modo='lista'` no Espelho, a leitura de `document.referrer` no Copiloto e a inclusão de `colab_id` no link do Copiloto falharam pelas asserções esperadas. [r.md](/home/ronald/wt-codex-tela-link-calendario-103109/app/r.md:12) [nao verificado]
+
+**Bloqueio de verificação.** Os testes de render cobrem as quatro portas de Chamados e o diagnóstico. O ambiente local não tem `django.template`, então os renders e os mutantes que retiram `da_pagina_pai=True` ficam [nao verificado]. Os comandos estão registrados para o Code, antes da verificação pelo opus. [r.md](/home/ronald/wt-codex-tela-link-calendario-103109/app/r.md:81) [nao verificado]
+
+Entreguei a [mensagem de commit com a linha LEI-AKITA](/home/ronald/wt-codex-tela-link-calendario-103109/app/msg_c6.txt:3) e o [relato da c6](/home/ronald/wt-codex-tela-link-calendario-103109/app/r.md:1). [nao verificado]
+
+## 04/12 20:14 · sessao 2c502eb93a86 · RESOLVER-F1 · censo · origem=Code
+
+RESUMO: bloqueia 1 | proximo: sondar os ramos e as testemunhas dos 271 IDs na mesma foto | onde: app/chamados/management/commands/medir_passivo_slot_celula.py:34  
+leis lidas: L-002 `app/docs/LEIS.md:60`, L-020 `app/docs/LEIS.md:71`, L-025 `app/docs/LEIS.md:76`, L-099 `app/docs/LEIS.md:122`, L-110 `app/docs/LEIS.md:136`, L-121 `app/docs/LEIS.md:142`, L-130 `app/docs/LEIS.md:151`, L-114 `app/docs/LEIS.md:154`, juiz único e escritor único `app/docs/PLANO-PADROES.md:55-56`, aval DECLARADO-X-GRAVADO `app/docs/PROMPTS.md:2175`.
+
+### Ramos e fechamento do censo
+
+| Ramo na main | Ramo na obra | Sentido | Linhas | Cura | Regressão | `nao sei` |
+|---|---|---|---:|---:|---:|---:|
+| Indeterminável pelo TSV | Indeterminável pelo TSV | `nao → sim` | 169 | 0 comprovadas | 0 comprovadas | 169 |
+| Indeterminável pelo TSV | Indeterminável pelo TSV | `sim → nao` | 102 | 0 comprovadas | 0 comprovadas | 102 |
+| | | **Total** | **271** | **0 comprovadas** | **0 comprovadas** | **271** |
+
+O cruzamento fecha em **142** `nao → sim` com lavra `nao`, **27** `nao → sim` com lavra `sim` e **102** `sim → nao` com lavra `sim`. A sonda emite o booleano de lastro e a guarda S143, sem o retorno do derivador ou a testemunha decisiva. Por isso, **271** é a contagem exata das inversões e a distribuição entre `SLOT`, `PLANTIO_SEM_TS` e `outro` permanece indeterminável. `muda_juiz.tsv:1-272` · `app/chamados/management/commands/medir_passivo_slot_celula.py:34-52`
+
+Reverti o diff fornecido em memória. Os blobs conferem nos dois sentidos: `juizes.py` `7c7c6f370 → 3ff848875` e `materializacao.py` `2a2745eb1 → 9579af3a8`. A coluna main abaixo usa a premissa fornecida de diff vazio de `0412f05ca` a `719b74cfe` nesses arquivos. A igualdade entre esses commits está **[nao verificado]** de forma independente porque a cópia veio sem os objetos Git. `obra_juiz.diff:1-13` · `obra_juiz.diff:28-32`
+
+| Caminho do juiz | Main, linhas da base reconstruída | Obra, linhas da cópia |
+|---|---|---|
+| `SLOT` | S139 usa a hora do marco fixo de intervalo quando a encontra. O juiz aceita vínculo vivo na janela do slot ou busca a primeira batida do tipo na janela e verifica se está viva. `app/chamados/services/materializacao.py:699-715` · `app/chamados/juizes.py:421-427,814-821,868-871` | Em intervalo com célula e resposta vigente, usa a hora declarada quando o derivador a aceita. A busca de lastro permanece a mesma. Para `hora`, a tolerância é de ±20 min, com a comparação do vínculo em D ou D+1. `app/chamados/services/materializacao.py:702-725` · `app/chamados/juizes.py:240-284,418-427,821-828,875-878` |
+| `PLANTIO_SEM_TS` | Já existia. Com resposta vigente e derivação sem timestamp, aceita vínculo vivo sem comparar o horário. Sem vínculo vivo, pode decidir pelo destino encerrado fora da janela viva ou pela retratação com trilha. `app/chamados/juizes.py:421-426,814-819,842-853` | Conserva os mesmos retornos. O derivador agora também chega aqui quando detecta divergência de tipo ou marco oposto no intervalo com célula e resposta vigente. `app/chamados/services/materializacao.py:702-713` · `app/chamados/juizes.py:421-426,821-826,849-860` |
+| `outro` | Há retorno antecipado por via com carimbo e por veto ou falta de resposta vigente. A retratação com trilha também pode decidir depois do teste de batida. `app/chamados/juizes.py:287-298,737-763,810-812,868-871` | Mesmos retornos. O ramo por via pode sair antes de `_slot_esperado`. `app/chamados/juizes.py:287-298,744-770,817-819,875-878` |
+
+O sentido da inversão permite mais de um caminho. Em `nao → sim`, tanto uma batida viva que passa a casar com o slot declarado quanto um vínculo aceito pelo ramo sem timestamp podem produzir a troca. Em `sim → nao`, a troca pode vir da perda do casamento com o slot antigo ou da ida ao ramo sem timestamp quando a única prova da main era uma batida **sem vínculo** na sua janela e o fallback também falha. A classificação do ramo exige o retorno executado em cada versão. `app/chamados/services/materializacao.py:702-725` · `app/chamados/juizes.py:817-878`
+
+### Testemunha e colunas que faltam
+
+O recorte da sonda comprova **carimbo presente** e **célula vinculada** nas 271. A coluna `data` é `data_evento` ou, na falta dela, `celula.data`. Em cada linha, o lado com S143 `nao` comprova que havia instante e texto na resposta composta e que o juiz recusou lastro. O S143 `sim` do outro lado vem do lastro positivo. Isso deixa em aberto o instante do carimbo, a identidade e o conteúdo da célula e a prova de que o marco correto foi satisfeito. `muda_juiz.tsv:1-272` · `app/chamados/management/commands/medir_passivo_slot_celula.py:28-49` · `app/chamados/juizes.py:1669-1678`
+
+| Sentido em cada linha | Motivo exato de `nao sei` | Decisão quando houver testemunha |
+|---|---|---|
+| `nao → sim` | O TSV não identifica a batida ou outro fato aceito pela obra, nem se ele resolve o marco da célula. Faltam os retornos e as colunas de batida, slot, célula e via descritas abaixo. `muda_juiz.tsv:1` · `app/chamados/juizes.py:744-770,817-878` | **Cura** se o marco tem lastro válido pela regra. **Regressão** se a obra dá lastro a um marco que continua sem prova válida, inclusive quando só existe vínculo com batida do marco errado. `app/docs/LEIS.md:71,136` · `app/docs/PROMPTS.md:2175` · `app/chamados/juizes.py:786-812,821-828` |
+| `sim → nao` | O TSV não identifica a prova que a main aceitou, nem se a batida gravada no marco antigo continua válida para a célula. Faltam os dados abaixo e, para testar o contraexemplo, a prova do ato de plantio ou reúso. `muda_juiz.tsv:1` · `app/chamados/juizes.py:817-878` · `app/chamados/services/materializacao.py:1681-1712` | **Regressão** se a prova antiga continua válida. **Cura** se a main aceitava uma prova que não resolve o marco da célula e nenhuma outra testemunha válida o resolve. `app/docs/LEIS.md:71,136` · `app/docs/PROMPTS.md:2175` · `app/chamados/juizes.py:786-812,861-878` |
+
+A sonda de leitura precisa devolver, por ID e na mesma foto, estas colunas ou campos equivalentes:
+
+| Para decidir | Colunas que faltam |
+|---|---|
+| Qual ramo decidiu em cada versão | `retorno_juiz_main`, `retorno_juiz_obra`, `slot_motivo_main`, `slot_motivo_obra`, `slot_ts_main`, `slot_ts_obra`, `slot_tipo_main`, `slot_tipo_obra`. Para explicar a derivação, `motivo`, `instancia_marco`, `data_evento` sem fallback, `respondida_em` e `resposta_colab` da leitura composta, `marcos_faltantes` do destino e `_tm` e `_div` do derivador. `app/chamados/juizes.py:368-391,418-427,744-770,817-878` · `app/chamados/services/materializacao.py:542-606,629-725` · `app/chamados/models.py:2923` |
+| Qual batida prova o marco | Para as batidas vinculadas e as candidatas de cada janela, `batida_id`, `pergunta_origem_id`, `timestamp` com fuso, `tipo`, `is_intervalo`, `origem` e `retratada_em`. Registrar a primeira batida encontrada em cada janela, inclusive se retratada. Da célula, `celula_id`, `data`, `trabalha`, `dna`, `ata` e `veredito`, com o marco ou a metade de intervalo acusada ou satisfeita. `app/chamados/juizes.py:240-284,821-828,875-878` · `app/ponto/models.py:29-70` · `app/escala/models.py:1696-1708,1783-1791` · `app/docs/LEIS.md:71,76` |
+| Se houve outra testemunha ou um plantio histórico válido | `materializada_em`, `via_resolucao`, `chamado_destino_id`, `status_local` do destino, dia de referência da janela e presença de trilha `retratar_pergunta_obsoleta`. Para a batida antiga, instante e evidência do ato de criação ou reúso, ID da batida e marco usado naquele ato. O escritor pode vincular uma batida reaproveitada. O vínculo atual, sozinho, não prova que a pergunta criou a batida pela S139. `app/chamados/juizes.py:287-298,638-651,744-770,849-860` · `app/chamados/services/materializacao.py:1508-1519,1681-1712` |
+
+### Contraexemplo de c7e e dinheiro
+
+| Pergunta | Resultado |
+|---|---|
+| Quantas das 271 perderam lastro de uma batida válida gravada pelo marco antigo? | **Contagem exata indeterminada.** Há **102 candidatas pelo sentido**, **0 casos comprovados** pelo anexo e limite de **0 a 102**. A fixture documenta a forma com declaração `02:00`, batida vinculada gravada às `03:00` e obra `nao`. Para contar os casos reais, falta provar em quais IDs a batida veio do ato antigo e ainda satisfaz o marco da célula. Quando isso se confirma, é **regressão**. O aval aplica a hora declarada para frente e manda medir/listar o passivo. `muda_juiz.tsv:1-272` · `app/chamados/tests/test_medir_passivo_slot_celula.py:28-55,79-84` · `app/docs/PROMPTS.md:2175` |
+| O pouso move dinheiro pelas 244 sem re-lavra? | **Não, pelo efeito direto dessas 244 inversões.** O juiz lê o lastro. As **244** são diferenças entre o juiz vivo da obra e a lavra persistida. A própria re-lavra desse cache grava três campos da pergunta, e o TXT lê as rubricas do `FechamentoMensal`. Uma criação posterior de batida chama a porta de recálculo por evento e pode mudar a apuração. O efeito financeiro de atos posteriores está **[nao verificado]**. `muda_juiz.tsv:2-272` · `app/chamados/juizes.py:817-878` · `app/chamados/veredito_lavrado.py:213-250` · `app/folha/export.py:823-843` · `app/chamados/services/materializacao.py:1627-1636` · `app/ponto/registro_batida.py:165-184,198-201` |
+
+### Censo por linha
+
+Cada número na primeira coluna referencia `muda_juiz.tsv:<linha>`. `?` significa que o ramo daquela versão não pode ser identificado com as colunas emitidas. O motivo de `nao sei` é o da tabela de testemunhas para o sentido indicado em cada linha. `muda_juiz.tsv:1` · `app/chamados/management/commands/medir_passivo_slot_celula.py:34-49`
+
+```tsv
+linha	id	lavrado	juiz_main	juiz_obra	ramo_main	ramo_obra	classificacao
+2	2667	nao	nao	sim	?	?	nao sei
+3	2750	sim	sim	nao	?	?	nao sei
+4	2900	sim	sim	nao	?	?	nao sei
+5	3499	nao	nao	sim	?	?	nao sei
+6	3828	nao	nao	sim	?	?	nao sei
+7	3964	nao	nao	sim	?	?	nao sei
+8	4064	nao	nao	sim	?	?	nao sei
+9	4618	sim	sim	nao	?	?	nao sei
+10	4634	sim	sim	nao	?	?	nao sei
+11	4635	sim	sim	nao	?	?	nao sei
+12	4637	sim	sim	nao	?	?	nao sei
+13	4755	sim	sim	nao	?	?	nao sei
+14	4898	sim	sim	nao	?	?	nao sei
+15	4939	nao	nao	sim	?	?	nao sei
+16	4995	sim	sim	nao	?	?	nao sei
+17	6034	sim	sim	nao	?	?	nao sei
+18	6258	sim	sim	nao	?	?	nao sei
+19	6369	nao	nao	sim	?	?	nao sei
+20	6373	nao	nao	sim	?	?	nao sei
+21	7009	nao	nao	sim	?	?	nao sei
+22	7747	sim	sim	nao	?	?	nao sei
+23	8746	sim	sim	nao	?	?	nao sei
+24	8973	nao	nao	sim	?	?	nao sei
+25	9310	nao	nao	sim	?	?	nao sei
+26	9716	nao	nao	sim	?	?	nao sei
+27	9886	nao	nao	sim	?	?	nao sei
+28	10208	nao	nao	sim	?	?	nao sei
+29	10995	sim	sim	nao	?	?	nao sei
+30	11067	sim	nao	sim	?	?	nao sei
+31	11263	sim	sim	nao	?	?	nao sei
+32	11732	nao	nao	sim	?	?	nao sei
+33	11770	sim	nao	sim	?	?	nao sei
+34	11983	nao	nao	sim	?	?	nao sei
+35	11988	nao	nao	sim	?	?	nao sei
+36	12007	nao	nao	sim	?	?	nao sei
+37	12013	nao	nao	sim	?	?	nao sei
+38	12037	nao	nao	sim	?	?	nao sei
+39	12043	nao	nao	sim	?	?	nao sei
+40	12051	nao	nao	sim	?	?	nao sei
+41	12054	nao	nao	sim	?	?	nao sei
+42	12067	nao	nao	sim	?	?	nao sei
+43	12081	nao	nao	sim	?	?	nao sei
+44	12088	nao	nao	sim	?	?	nao sei
+45	12092	nao	nao	sim	?	?	nao sei
+46	12300	nao	nao	sim	?	?	nao sei
+47	12426	nao	nao	sim	?	?	nao sei
+48	12465	nao	nao	sim	?	?	nao sei
+49	12608	nao	nao	sim	?	?	nao sei
+50	13029	nao	nao	sim	?	?	nao sei
+51	13036	nao	nao	sim	?	?	nao sei
+52	13040	nao	nao	sim	?	?	nao sei
+53	13044	nao	nao	sim	?	?	nao sei
+54	13048	nao	nao	sim	?	?	nao sei
+55	13295	nao	nao	sim	?	?	nao sei
+56	13319	nao	nao	sim	?	?	nao sei
+57	14548	sim	nao	sim	?	?	nao sei
+58	14756	nao	nao	sim	?	?	nao sei
+59	14897	nao	nao	sim	?	?	nao sei
+60	14901	nao	nao	sim	?	?	nao sei
+61	15233	nao	nao	sim	?	?	nao sei
+62	15450	sim	sim	nao	?	?	nao sei
+63	15542	sim	sim	nao	?	?	nao sei
+64	15557	nao	nao	sim	?	?	nao sei
+65	15675	sim	sim	nao	?	?	nao sei
+66	15711	nao	nao	sim	?	?	nao sei
+67	15722	nao	nao	sim	?	?	nao sei
+68	15857	sim	sim	nao	?	?	nao sei
+69	15890	sim	sim	nao	?	?	nao sei
+70	16037	nao	nao	sim	?	?	nao sei
+71	16190	nao	nao	sim	?	?	nao sei
+72	16411	nao	nao	sim	?	?	nao sei
+73	20805	sim	sim	nao	?	?	nao sei
+74	20841	sim	nao	sim	?	?	nao sei
+75	20843	sim	nao	sim	?	?	nao sei
+76	20846	sim	nao	sim	?	?	nao sei
+77	20849	sim	nao	sim	?	?	nao sei
+78	20850	sim	nao	sim	?	?	nao sei
+79	20860	nao	nao	sim	?	?	nao sei
+80	20866	sim	sim	nao	?	?	nao sei
+81	20872	sim	sim	nao	?	?	nao sei
+82	20875	sim	sim	nao	?	?	nao sei
+83	20878	sim	sim	nao	?	?	nao sei
+84	20883	nao	nao	sim	?	?	nao sei
+85	20934	sim	sim	nao	?	?	nao sei
+86	20991	sim	sim	nao	?	?	nao sei
+87	21041	sim	sim	nao	?	?	nao sei
+88	21093	nao	nao	sim	?	?	nao sei
+89	21122	sim	sim	nao	?	?	nao sei
+90	21274	nao	nao	sim	?	?	nao sei
+91	21300	sim	sim	nao	?	?	nao sei
+92	22026	sim	sim	nao	?	?	nao sei
+93	22269	nao	nao	sim	?	?	nao sei
+94	23194	nao	nao	sim	?	?	nao sei
+95	23356	sim	sim	nao	?	?	nao sei
+96	23359	nao	nao	sim	?	?	nao sei
+97	24950	nao	nao	sim	?	?	nao sei
+98	25140	nao	nao	sim	?	?	nao sei
+99	25441	nao	nao	sim	?	?	nao sei
+100	25844	nao	nao	sim	?	?	nao sei
+101	25863	nao	nao	sim	?	?	nao sei
+102	26103	nao	nao	sim	?	?	nao sei
+103	26574	nao	nao	sim	?	?	nao sei
+104	26738	sim	nao	sim	?	?	nao sei
+105	26842	sim	sim	nao	?	?	nao sei
+106	26882	nao	nao	sim	?	?	nao sei
+107	26883	sim	sim	nao	?	?	nao sei
+108	26885	nao	nao	sim	?	?	nao sei
+109	26931	sim	sim	nao	?	?	nao sei
+110	26932	sim	sim	nao	?	?	nao sei
+111	26940	nao	nao	sim	?	?	nao sei
+112	27080	sim	sim	nao	?	?	nao sei
+113	27105	sim	sim	nao	?	?	nao sei
+114	27212	nao	nao	sim	?	?	nao sei
+115	27249	nao	nao	sim	?	?	nao sei
+116	27250	sim	sim	nao	?	?	nao sei
+117	27252	sim	sim	nao	?	?	nao sei
+118	27329	sim	sim	nao	?	?	nao sei
+119	27348	sim	sim	nao	?	?	nao sei
+120	27381	sim	sim	nao	?	?	nao sei
+121	27390	sim	sim	nao	?	?	nao sei
+122	27393	nao	nao	sim	?	?	nao sei
+123	27394	nao	nao	sim	?	?	nao sei
+124	27395	nao	nao	sim	?	?	nao sei
+125	27396	nao	nao	sim	?	?	nao sei
+126	27397	nao	nao	sim	?	?	nao sei
+127	27398	nao	nao	sim	?	?	nao sei
+128	27399	sim	sim	nao	?	?	nao sei
+129	27460	sim	sim	nao	?	?	nao sei
+130	27471	nao	nao	sim	?	?	nao sei
+131	27567	nao	nao	sim	?	?	nao sei
+132	27569	nao	nao	sim	?	?	nao sei
+133	27739	nao	nao	sim	?	?	nao sei
+134	29373	sim	nao	sim	?	?	nao sei
+135	29928	nao	nao	sim	?	?	nao sei
+136	31177	sim	sim	nao	?	?	nao sei
+137	31178	sim	sim	nao	?	?	nao sei
+138	31353	sim	nao	sim	?	?	nao sei
+139	31464	sim	nao	sim	?	?	nao sei
+140	31833	sim	sim	nao	?	?	nao sei
+141	31938	nao	nao	sim	?	?	nao sei
+142	31942	nao	nao	sim	?	?	nao sei
+143	32340	nao	nao	sim	?	?	nao sei
+144	32652	nao	nao	sim	?	?	nao sei
+145	32684	sim	sim	nao	?	?	nao sei
+146	33509	sim	nao	sim	?	?	nao sei
+147	33585	nao	nao	sim	?	?	nao sei
+148	33586	nao	nao	sim	?	?	nao sei
+149	33654	nao	nao	sim	?	?	nao sei
+150	33727	nao	nao	sim	?	?	nao sei
+151	33772	nao	nao	sim	?	?	nao sei
+152	33818	nao	nao	sim	?	?	nao sei
+153	33819	nao	nao	sim	?	?	nao sei
+154	33930	sim	nao	sim	?	?	nao sei
+155	33931	sim	nao	sim	?	?	nao sei
+156	33956	sim	nao	sim	?	?	nao sei
+157	33978	nao	nao	sim	?	?	nao sei
+158	33979	nao	nao	sim	?	?	nao sei
+159	34040	nao	nao	sim	?	?	nao sei
+160	34191	nao	nao	sim	?	?	nao sei
+161	34460	nao	nao	sim	?	?	nao sei
+162	34578	sim	sim	nao	?	?	nao sei
+163	34672	nao	nao	sim	?	?	nao sei
+164	34807	sim	sim	nao	?	?	nao sei
+165	35281	sim	sim	nao	?	?	nao sei
+166	35300	nao	nao	sim	?	?	nao sei
+167	35529	nao	nao	sim	?	?	nao sei
+168	35844	sim	sim	nao	?	?	nao sei
+169	35960	sim	sim	nao	?	?	nao sei
+170	36073	nao	nao	sim	?	?	nao sei
+171	36075	nao	nao	sim	?	?	nao sei
+172	36147	sim	sim	nao	?	?	nao sei
+173	36389	sim	sim	nao	?	?	nao sei
+174	36412	sim	nao	sim	?	?	nao sei
+175	37232	nao	nao	sim	?	?	nao sei
+176	37233	nao	nao	sim	?	?	nao sei
+177	37383	nao	nao	sim	?	?	nao sei
+178	37384	nao	nao	sim	?	?	nao sei
+179	37621	nao	nao	sim	?	?	nao sei
+180	38129	sim	sim	nao	?	?	nao sei
+181	38151	nao	nao	sim	?	?	nao sei
+182	38161	sim	nao	sim	?	?	nao sei
+183	38291	sim	sim	nao	?	?	nao sei
+184	38430	sim	sim	nao	?	?	nao sei
+185	38829	sim	sim	nao	?	?	nao sei
+186	38875	nao	nao	sim	?	?	nao sei
+187	38967	nao	nao	sim	?	?	nao sei
+188	39009	sim	sim	nao	?	?	nao sei
+189	39571	sim	sim	nao	?	?	nao sei
+190	40000	nao	nao	sim	?	?	nao sei
+191	40151	sim	sim	nao	?	?	nao sei
+192	40199	nao	nao	sim	?	?	nao sei
+193	40200	nao	nao	sim	?	?	nao sei
+194	40233	sim	sim	nao	?	?	nao sei
+195	40362	nao	nao	sim	?	?	nao sei
+196	40435	sim	sim	nao	?	?	nao sei
+197	40726	nao	nao	sim	?	?	nao sei
+198	40757	nao	nao	sim	?	?	nao sei
+199	41013	nao	nao	sim	?	?	nao sei
+200	41275	nao	nao	sim	?	?	nao sei
+201	41355	sim	sim	nao	?	?	nao sei
+202	41656	nao	nao	sim	?	?	nao sei
+203	41978	nao	nao	sim	?	?	nao sei
+204	42486	sim	nao	sim	?	?	nao sei
+205	42487	sim	sim	nao	?	?	nao sei
+206	42502	nao	nao	sim	?	?	nao sei
+207	42634	sim	sim	nao	?	?	nao sei
+208	43443	nao	nao	sim	?	?	nao sei
+209	43581	sim	sim	nao	?	?	nao sei
+210	43630	nao	nao	sim	?	?	nao sei
+211	43672	nao	nao	sim	?	?	nao sei
+212	43843	nao	nao	sim	?	?	nao sei
+213	43879	nao	nao	sim	?	?	nao sei
+214	43880	nao	nao	sim	?	?	nao sei
+215	44046	nao	nao	sim	?	?	nao sei
+216	44366	sim	sim	nao	?	?	nao sei
+217	44430	sim	sim	nao	?	?	nao sei
+218	44524	nao	nao	sim	?	?	nao sei
+219	44662	sim	sim	nao	?	?	nao sei
+220	44757	nao	nao	sim	?	?	nao sei
+221	44758	nao	nao	sim	?	?	nao sei
+222	44819	nao	nao	sim	?	?	nao sei
+223	45046	sim	nao	sim	?	?	nao sei
+224	45200	sim	sim	nao	?	?	nao sei
+225	45221	nao	nao	sim	?	?	nao sei
+226	45222	nao	nao	sim	?	?	nao sei
+227	45225	sim	sim	nao	?	?	nao sei
+228	45601	nao	nao	sim	?	?	nao sei
+229	45819	nao	nao	sim	?	?	nao sei
+230	45884	nao	nao	sim	?	?	nao sei
+231	45885	nao	nao	sim	?	?	nao sei
+232	45991	nao	nao	sim	?	?	nao sei
+233	45999	sim	sim	nao	?	?	nao sei
+234	46025	sim	sim	nao	?	?	nao sei
+235	46434	sim	nao	sim	?	?	nao sei
+236	46435	sim	sim	nao	?	?	nao sei
+237	46753	nao	nao	sim	?	?	nao sei
+238	47144	sim	sim	nao	?	?	nao sei
+239	48752	sim	sim	nao	?	?	nao sei
+240	49126	nao	nao	sim	?	?	nao sei
+241	50079	sim	sim	nao	?	?	nao sei
+242	50080	sim	sim	nao	?	?	nao sei
+243	50663	sim	sim	nao	?	?	nao sei
+244	50756	sim	sim	nao	?	?	nao sei
+245	50801	nao	nao	sim	?	?	nao sei
+246	51086	sim	nao	sim	?	?	nao sei
+247	51892	sim	sim	nao	?	?	nao sei
+248	52239	sim	sim	nao	?	?	nao sei
+249	53174	sim	sim	nao	?	?	nao sei
+250	53446	sim	nao	sim	?	?	nao sei
+251	53898	sim	sim	nao	?	?	nao sei
+252	54223	sim	sim	nao	?	?	nao sei
+253	54583	sim	nao	sim	?	?	nao sei
+254	54584	sim	sim	nao	?	?	nao sei
+255	54789	sim	nao	sim	?	?	nao sei
+256	54797	sim	sim	nao	?	?	nao sei
+257	57990	sim	sim	nao	?	?	nao sei
+258	58113	sim	sim	nao	?	?	nao sei
+259	58122	nao	nao	sim	?	?	nao sei
+260	58552	sim	sim	nao	?	?	nao sei
+261	59061	nao	nao	sim	?	?	nao sei
+262	59063	sim	sim	nao	?	?	nao sei
+263	59092	sim	sim	nao	?	?	nao sei
+264	59123	sim	nao	sim	?	?	nao sei
+265	59680	sim	sim	nao	?	?	nao sei
+266	60524	sim	sim	nao	?	?	nao sei
+267	60593	sim	sim	nao	?	?	nao sei
+268	60596	sim	sim	nao	?	?	nao sei
+269	61136	sim	nao	sim	?	?	nao sei
+270	61184	sim	sim	nao	?	?	nao sei
+271	62031	sim	sim	nao	?	?	nao sei
+272	65287	nao	nao	sim	?	?	nao sei
+```
 
 ## 04/12 20:11 · sessao bb81ccab6084 · - · - · origem=Ronald (tmux)
 
@@ -343,20 +681,4 @@ Certificação do Code, verificação do Opus, suíte integral e efeito em produ
 - A presença em lote mede apenas a classificação dos pings depois de criar as marcas. O selo e seu caminho direto são idênticos a `d95e6dac6` (`ponto/tests/test_selo_presenca_lote.py:105-131`, `ponto/presenca.py:19-26,50-77`). A falha na main está [nao verificado].
 - O selo de projeção chama o escritor diretamente e verifica horas e carimbo (`ponto/tests/test_o48p6_projecao_carimbada.py:78-109`). A causa da falha e seu resultado na main estão [nao verificado].
 
-## 04/12 19:23 · sessao d56f5ad715b4 · - · - · origem=Ronald (tmux)
-
-C5b reproduziu três erros causados pelo c15n. O carregador AST isolou `gerar_celulas_periodo` sem a nova dependência `agendar_mensal_das_celulas`. Main e c14 passaram 17/17. C15n passou 14/17. Com a dependência já existente no dublê injetada em memória, passou 17/17 e os dois mutantes de vigência continuaram falhando pelas asserções originais. A quarta ocorrência da pista está [nao verificado]. (`app/ponto/tests/test_cadastro_futuro_c5b.py:251,275,284,290`, `app/ponto/tests/test_cadastro_futuro_sem_banco.py:401,970`, `app/ponto/portas/celula.py:965`.)
-
-A colisão de montagem explica, por leitura do código, os 30 casos derivados de `_Cenario` e o R5 de feriado por posto. `_celulas` executa callbacks do gerador com `recalculo=False`, que agora aciona o escritor. As duas montagens criam depois um mensal de mesma chave. A adaptação preserva as asserções ao neutralizar somente o callback mensal durante a montagem sintética. O rodízio Django bloqueou no import de `django.core`, `django.test` ou `django.contrib`, então os tracebacks individuais da pista ficam [nao verificado]. (`app/colaboradores/tests/test_feriado_por_posto.py:103,373,378,389`, `app/colaboradores/tests/test_feriado_previa_da_marca.py:68,81`, `app/ponto/portas/celula.py:477`, `app/ponto/services/fechamento.py:2052`, `app/ponto/models.py:488`.)
-
-O caso HX-B7 entrega uma célula com FK preenchida apenas por ID. O novo acesso a `cel.colaborador` consulta a relação antes de agendar. O callback já relê o colaborador por ID e essa é a fronteira para o lookup. (`app/chamados/tests/test_hx_b7_trilha.py:38,44`, `app/ponto/portas/celula.py:1000`, `app/ponto/services/fechamento.py:2031,2039`.)
-
-## 04/12 19:18 · sessao 40f8501d8e0e · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
-
-**Volta c27 descartada — rc 3 conforme o brief.** Rodei o teste herdado do vigia sem fixar o diretório temporário. Como `/tmp` estava em leitura, o Python criou os arquivos em `app/`, dentro da cópia. Confirmei a seleção do diretório com a abertura interceptada. [Descarte em r.md](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:4) [nao verificado]
-
-Antes do descarte, o selo integral passou com **90 testes e zero acusações**. A prova sem systemd observou o neto do grupo encerrado e o neto de outra sessão vivo. O mutante que troca `killpg` por `processo.kill()` deixou os dois vivos e falhou por asserção. Ruff 0.17.4 e `bash -n` retornaram zero. [Censo, prova e mutantes](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:8) [nao verificado]
-
-O relatório registra as 46 classificações e os comandos dos dois mutantes Node. Ambos retornaram `rc=2` por falta de Node no ambiente local. A falha por asserção com Node e a suíte inteira ficam **[nao verificado]**. A mensagem de commit com `LEI-AKITA` está registrada junto ao relatório. [Comandos Node](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:85) · [msg_c27.txt](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/msg_c27.txt:12) [nao verificado]
-
-_10431 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10433 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -12579,6 +12579,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**04/12 20:16:41 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:77ff1bb8b5 (1721 car., na trilha privada)
+
 **04/12 19:57:44 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:29e5e98712 (332 car., na trilha privada)
 
 **04/12 19:55:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1fe49e87fb (206 car., na trilha privada)
@@ -19973,6 +19975,13 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 20:08 PRE-APROVADO (a): cancelada a inteira_c5 da TELA-LINK-CALENDARIO (pista3 job 1204200407_868d54c8, volta superada pela c6), log logs/TELA-LINK-CALENDARIO/inteira_c5
 - 20:08 PUXADA TELA-LINK-CALENDARIO c6 -> Codex construtor (wt 103109 sobre c5 868d54c8e, pid 1786977): retirar modo='lista' do Espelho + matar os 3 mutantes vivos
 - 20:14 superado TELA-LINK-CALENDARIO inteira_c5/r.rc (20:08): rc 71 do cancelamento PRE-APROVADO (a), volta substituida pela c6
+- 20:15 colhido RESOLVER-F1 dono_c7f/r.rc (20:14): rc 0, RESUMO bloqueia 1 -- 271 = 142 nao->sim (lavra nao) + 27 nao->sim (lavra sim) + 102 sim->nao; ramo e testemunha indeterminaveis pelo TSV (271 nao sei, 0 cura/0 regressao comprovadas); contraexemplo de lastro: 0 a 102; 244 sem re-lavra NAO movem dinheiro (efeito de atos posteriores [nao verificado]); falta sonda com ramo e testemunha por id -> c8
+- 20:15 PUXADA RESOLVER-F1 c8 -> Codex construtor (wt 124621 sobre f480b7c91, pid 1805714): comando medir_ramo_slot_celula --ids (leitura pura, ramo pela funcao real, portavel a main) para a sonda dos 271 na sombra
+- 20:17 colhido TELA-LINK-CALENDARIO c6/r.rc (20:16): rc 0, RESUMO bloqueia 1 -- Espelho sem modo='lista' (RED na c5), catraca recusa document.referrer e colab_id no Copiloto (RED em memoria); renders dos 4 partials de Chamados + diagnostico [nao verificado] sem Django; commit a9634b647 na wt 103109 (padrao=juiz unico)
+- 20:17 PUXADA TELA-LINK-CALENDARIO red_c6 (VM, pid 1809236: red na c5 + teste c6, verde na c6, 5 mutantes sem da_pagina_pai) e inteira_c6 (pista3, pid 1809483); depois ver_c6 e opus final (mao unica)
+- 20:18 colhido GRADE-FONTE-EM-DADOS inteira_c15/r.rc (20:17): rc 0, OK (skipped=95, expected failures=46), Ran 18924, AMBIENTE sha=6eb627917 (= c15)
+- 20:18 PRE-APROVADO (b): a linha 20:02 (superado ver_c15 'sem relance: obra CONGELADA') contradiz o DECIDIDO PELA LEI 19:18 (GRADE descongela pelo reprovo do ver do INVENTARIO no leitor de tabela) -- vale a 19:18; ver_c15 rc 124 relancado como ver_c15b (pid 1813387, mesmo q.md e anexos), INVENTARIO-GERADOR segue travada por GRADE ate o ver_c15b
+- 20:14 conferencia de vagas: Codex construtor 2/4 (OS6 c10 vaga 1, TELA c6 vaga 2) + censo RESOLVER dono_c7f; espinha toda em voo (RAMO2 inteira_pouso2, DIA inteira_f23, RAZAO inteira_c16, E4B inteira_c4p, RESOLVER dono_c7f, OS6 c10); INVENTARIO-GERADOR travada por: GRADE c15 (inteira_c15 em voo); vagas 3-4 sem obra pronta na ORDEM VIVA
 - 19:47 AGENTE NEGADO RESOLVER-F1: sonnet censo recusado pelo DISJUNTOR MODELO (censo vai ao Codex); dono_c7 rc 4 era raspagem (anexo gzip binario, 2,7 MB > teto 300 KB) -> anexo reduzido passivo_c7_reduzido.tsv (146 linhas, sem colunas de id, data ao mes, linhas identicas juntas; soma N = 41403 = universo) e dono_c7 relancado no Codex censo
 - 19:45 VAGA 4 Codex livre (TELA c5 colhida, red_c5 na suite): raia PRODUTO conferida ate o 9o -- RAMO2-B e PAR travadas pelo pouso da RAMO2-HERANCA (PROXIMO.md delas), FIM-DE-SEMANA fechada, DESLIGADO-PORTA em B3 do Ronald, C7 NO AR esperando smoke do Fernando; o resto da raia fica para o proximo acordar (DISJUNTOR POLLING recusou a varredura em laco)
 - 19:42 opus final RESOLVER-F1 final_r2: REPROVA 1 ACHADO (logs/RESOLVER-F1/final_r2/handback.md) -- o passivo nunca foi medido: diff_c5 falhou no docker (tmpfs /app/logs) e os rc=0 eram do echo; B3 segue armado. Medida relancada: logs/RESOLVER-F1/diff_c7 (comando medir_passivo_slot_celula na sombra sobre a arvore f480b7c91 por git archive em ~/sombra-obra-resolver-c7, com app/logs; lavrado x juiz no mesmo run, guarda de erro explicita) -> lista por dono L-099 -> opus final r3
