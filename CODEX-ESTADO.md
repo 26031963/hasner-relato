@@ -1,7 +1,71 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 20:55** · publicado em **03/12/2026 20:56** (UTC-3)
+> Ultima resposta processada: **03/12/2026 21:01** · publicado em **03/12/2026 21:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 21:01 · sessao 30a1b19537c4 · CUSTO-DE-COORDENACAO-B3-POR-EFEITO · censo · origem=Code
+
+O pouso c9 do Resolver foi recusado porque o B3 seguia armado por `DESENHO`. Há marcas escritas de lei nova, `!` e lei existente, mas nenhuma classifica de forma inequívoca cada pergunta de um B3 com achados mistos. `app/docs/RELATO.md:20` `app/docs/RELATO.md:27` `app/docs/RELATO.md:28` `bin/disjuntor.py:1491` `bin/disjuntor.py:1902`
+
+## CENSO
+leitores:
+- **Decisão de soltura.** `decide_b3` avalia cada obra armada. `_aprovacao_que_solta` é um nome que ficou nos comentários. O caminho executado é `_candidata_solta` → `_prova_solta` → `_solta_vale`. A candidatura exige reprovações ativas classificadas como `ACHADO` de opus e um verificador final opus independente da mesma obra, aberto depois da última reprovação, com aprovação posterior e `ERRO-BOBO` no handback. `bin/disjuntor.py:1397` `bin/disjuntor.py:1424` `bin/disjuntor.py:1461` `bin/disjuntor.py:1481` `bin/disjuntor.py:1502` `bin/disjuntor.py:1520`
+- **Handback.** `_reprovacoes_finais` lê os transcripts e o papel do agente. `_veredito_e_obra` confirma a abertura de leitura final e lê `APROVADO` ou `REPROVADO` no `SubagentHandback`. `_selo_do_handback` tira modelo e horário do registro e extrai o OID inteiro da árvore aprovada de `ERRO-BOBO <obra>: <motivo> arvore=...`, reconhecido por `linhas_libera_b3`. Na reprovação, só a forma válida de `ACHADO` fornece árvore ao selo. O campo `lei=` de `DESENHO` fica sem interpretação. `bin/disjuntor.py:674` `bin/disjuntor.py:681` `bin/disjuntor.py:702` `bin/disjuntor.py:723` `bin/disjuntor.py:934` `bin/disjuntor.py:1299`
+- **Topo do RELATO e rearme.** `_topo_consistente` usa os bytes da leitura estável e delega o recorte a `_bloco_do_topo` → `_topo`, que devolve duas linhas úteis além da faixa de censo. Na soltura pelo topo, `decide_b3` usa `linhas_libera_b3` e aceita `DESENHO <obra>` com lei da lista, pergunta com texto e referência válida, fora da fotografia do disparo, com mtime suficiente e ainda sem consumo. Para o turno, o Stop lê `PAREI: !` pela primeira linha útil. `RESPONDIDA por REARMA B3` é terminal para o alarme e deixa de iniciar por `PAREI:` para o Stop. A decisão do B3 consulta `rearmado` no estado persistido. `bin/disjuntor.py:797` `bin/disjuntor.py:833` `bin/disjuntor.py:1368` `bin/disjuntor.py:1378` `bin/disjuntor.py:1422` `bin/hook_stop_fila1.py:462` `bin/hook_stop_fila1.py:500` `bin/hook_stop_fila1.py:516` `bin/hook_stop_fila1.py:1680` `bin/alarme_sessao_ociosa.py:138`
+- **Árvore do pouso.** `_difere_da_solta` compara árvores fora de `app/docs/`. `_reprovada_veta` usa a comparação na prova da soltura. `merge_obra` usa a mesma função sobre a árvore do índice, devolve `3` se houver diferença e `4` se a comparação ficar indeterminada. Depois revalida o vínculo e o estado. `bin/disjuntor.py:1010` `bin/disjuntor.py:1079` `bin/disjuntor.py:1909` `bin/disjuntor.py:1930`
+- **Chamadores e recados.** `bin/hooks.sh` instala o `commit-msg` que delega a `bin/commit_msg.sh`. Este passa o `git write-tree` a `--merge-obra` → `merge_obra` → `estado_b3` → `julga_b3` → `decide_b3`. O `PreToolUse` chama `julga_b3` antes de commit, na abertura de verificador final com obra e na de verificador Codex com obra. O Stop chama `julga_b3` e publica o aviso. `_B3_COMO_SOLTA` é o texto usado por `guarda_chave`, pelo aviso de disparo e por `mensagem_b3`, chamada no Stop e nas recusas por obra parada. `bin/hooks.sh:75` `bin/commit_msg.sh:20` `bin/commit_msg.sh:39` `bin/disjuntor.py:3657` `bin/disjuntor.py:1587` `bin/disjuntor.py:1551` `.claude/settings.json:9` `.claude/settings.json:68` `bin/disjuntor.py:3081` `bin/disjuntor.py:3095` `bin/disjuntor.py:3112` `bin/hook_stop_fila1.py:1625` `bin/hook_stop_fila1.py:1857` `bin/disjuntor.py:244` `bin/disjuntor.py:1392` `bin/disjuntor.py:1902` `bin/disjuntor.py:2072`
+- **Selos existentes.** `test_disjuntor.sh` cobre disparo, aviso no Stop, rejeição de linha inválida ou fora da janela, consumo único, aprovação após `ACHADO` e recusa da árvore reprovada. `test_b3_solta_sozinho.sh` cobre `DESENHO` ainda armado, identidade e independência do verificador, recado, comparação pela árvore do índice e rearme que marca `RESPONDIDA`. Os vizinhos cobrem aviso de borda, `lei:` versus `!` no Stop e o recibo `APROVA-DIFF`. Resultado de execução [nao verificado]. `bin/tests/test_disjuntor.sh:357` `bin/tests/test_disjuntor.sh:374` `bin/tests/test_disjuntor.sh:397` `bin/tests/test_disjuntor.sh:422` `bin/tests/test_disjuntor.sh:755` `bin/tests/test_b3_solta_sozinho.sh:143` `bin/tests/test_b3_solta_sozinho.sh:163` `bin/tests/test_b3_solta_sozinho.sh:179` `bin/tests/test_b3_solta_sozinho.sh:249` `bin/tests/test_b3_solta_sozinho.sh:292` `bin/tests/test_b3_solta_sozinho.sh:396` `bin/tests/test_hook_stop_borda.sh:244` `bin/tests/test_hook_parei_so_lei.sh:54` `bin/tests/test_wrapper2_lista_fechada.sh:118`
+escritores:
+- A sessão registra a `PERGUNTA DE DESENHO` com números e, quando chega a resposta, registra `RESPONDIDA por <aval/hora>`. A autoria da linha de liberação `DESENHO <obra>` é regra de conduta. No Resolver, o aval de 19:05 mandou gravar a linha literal, presente no topo da cópia. `.claude/skills/paradas-e-avais/SKILL.md:20` `.claude/skills/paradas-e-avais/SKILL.md:42` `app/docs/RELATO.md:27` `app/docs/PROMPTS.md:3438` `app/docs/RELATO.md:4`
+- O verificador final escreve `APROVADO` ou `REPROVADO` e, nos casos de desenho, `CLASSE-REPROVACAO: DESENHO lei=...`. O opus final independente escreve `ERRO-BOBO ... arvore=...` ao aprovar a volta curada de um `ACHADO`. O recibo de outra guarda, `APROVA-DIFF ... guardado=...`, é gravado pelo opus final em `logs/<OBRA>/final/` para merge de `bin/` ou migrations. `.claude/agents/verificador.md:18` `.claude/agents/verificador.md:20` `.claude/agents/verificador.md:21` `.claude/skills/codex-e-agentes/SKILL.md:29` `bin/disjuntor.py:2029`
+- `decide_b3` grava disparo, fotografia, consumo e soltura em `disjuntor_estado.json` via `_com_estado`. Na soltura automática grava `arvore_solta` e `reps_solta`. A linha manual de `DESENHO` limpa esses campos. O rearme grava `rearmado`, desarma e limpa o vínculo. Depois de persistir, `_responde_parei_b3` grava `RESPONDIDA por REARMA B3` no `PAREI` correspondente e o rearme deixa trilha. `bin/disjuntor.py:129` `bin/disjuntor.py:351` `bin/disjuntor.py:901` `bin/disjuntor.py:1386` `bin/disjuntor.py:1406` `bin/disjuntor.py:1433` `bin/disjuntor.py:1461` `bin/disjuntor.py:1635` `bin/disjuntor.py:1675` `bin/disjuntor.py:1683` `app/core/esteira_vigia.py:915`
+decisoes:
+- **1. Marcas escritas.** `lei:` indica lei faltante, predicado novo ou candidatas em conflito, como o juiz novo de RAZAO-DA-SOBRA. `PAREI: !` registra uma parada excepcional, como o pedido explícito de `!` do FERIADO-L097. `DECIDIDO PELA LEI` registra aplicação de lei escrita, como V2/O44 nos achados do Resolver. `lei=` só referencia a lei ou o conflito. As marcas coexistem em registros mistos. O Resolver tem uma pergunta de desenho e uma pergunta de lei sob o mesmo aval, além de um `PAREI: ! B3` que registra a recusa do pouso. Há também `RESPONDIDA por ver2`, de modo que o prefixo sozinho não prova aval. Nenhuma dessas marcas, por si, classifica a pergunta exata que armou o B3. `CLAUDE.md:170` `CLAUDE.md:176` `CLAUDE.md:182` `.claude/agents/verificador.md:20` `app/docs/RELATO.md:20` `app/docs/RELATO.md:27` `app/docs/RELATO.md:28` `app/docs/RELATO.md:947` `app/docs/RELATO.md:962` `app/docs/RELATO.md:1078` `app/docs/PROMPTS.md:3421`
+- **2. Recusa do pouso c9.** O RELATO registra o despacho às 19:01, a recusa às 19:02 e o arquivamento do `rc 3` da tentativa das 19:01. A guarda foi `B3_PARADA` em `merge_obra`. A c2 reprovou por `DESENHO`, o `final_c9` aprovou sem `ERRO-BOBO` e faltava `DESENHO RESOLVER-PASSA-NA-FRENTE` na janela aceita. O hook imprimiu o `rc 3` do juiz e saiu com `1`. O anexo das 19:05:23 mostra o relançamento com aviso sobre a árvore certificada, `B3-MERGE livre` e merge `a103bd362`. O RELATO registra árvore lida pelo final `8f87ad80c` e árvore certificada `8d8d0571d`. A equivalência fora de `app/docs/` entre a árvore aprovada e a que pousou, e o log bruto da recusa inicial, ficam [nao verificado]. `app/docs/RELATO.md:20` `app/docs/RELATO.md:213` `app/docs/RELATO.md:251` `app/docs/RELATO.md:254` `app/docs/RELATO.md:258` `bin/commit_msg.sh:39` `bin/commit_msg.sh:41` `bin/disjuntor.py:1491` `bin/disjuntor.py:1900` `bin/disjuntor.py:1946`
+- **3. Encaixe proposto.** Na mesma observação de `_topo_consistente`, ampliar o recorte de `_topo` para expor a resposta vinculada à pergunta e ao aval. A resposta do Resolver está na linha 27, fora da janela atual, que pega as linhas 3 e 4. No mesmo `_selo_do_handback`, ler a árvore explicitamente atestada pelo opus final para aprovação após `DESENHO`. Hoje a árvore aprovada só é extraída do `ERRO-BOBO`. Juntar os dois sinais em `decide_b3`/`_candidata_solta`, reutilizar a prova Git e a revalidação no merge com o alcance de `DESENHO` explícito, pois `_solta_vale` hoje exige árvores de `ACHADO` ativo. A linha manual validada por `linhas_libera_b3` entra como requisito adicional para lei nova ou `!`. Os três selos pedidos são resposta com aprovação que solta, falta de aprovação que segura e lei nova que exige a linha. Primeiro efeito real da cura [nao verificado]. `bin/hook_stop_fila1.py:516` `bin/disjuntor.py:833` `bin/disjuntor.py:690` `bin/disjuntor.py:1398` `bin/disjuntor.py:1422` `bin/disjuntor.py:1461` `bin/disjuntor.py:1481` `bin/disjuntor.py:1093` `bin/disjuntor.py:1912` `app/docs/RELATO.md:3` `app/docs/RELATO.md:4` `app/docs/RELATO.md:27` `app/docs/BACKLOG.md:2345`
+perguntas de lei:
+- Qual marca vinculada à pergunta e ao aval deve decidir se a linha `DESENHO` continua obrigatória quando a mesma reprovação reúne achados decididos por lei existente e um achado que pede lei nova ou `!`? `app/docs/RELATO.md:27` `app/docs/RELATO.md:28` `app/docs/RELATO.md:14506`
+
+## 03/12 21:00 · sessao a79b661617a7 · - · - · origem=Ronald (tmux)
+
+O B3 atual lê `DESENHO <obra>` no RELATO ou uma aprovação independente da cura de `ACHADO` no handback. `RESPONDIDA por` ainda não autoriza soltura. O rc 3 de RESOLVER foi registrado como B3 armado por DESENHO. `bin/disjuntor.py:1398`, `bin/disjuntor.py:1422`, `bin/disjuntor.py:1900`, `app/docs/RELATO.md:20`.
+
+## CENSO
+leitores:
+- `_aprovacao_que_solta` é uma referência antiga. Os executáveis são `_candidata_solta` e `_prova_solta`, chamados por `decide_b3`. A candidatura exige todas as reprovações ativas `ACHADO`, mais outro opus final da mesma obra, aberto depois da última reprovação, sem reprovação própria e com `APROVADO` mais `ERRO-BOBO ... arvore=`. A prova roda entre duas transações e compartilha `_solta_vale` com o merge. `bin/disjuntor.py:20`, `bin/disjuntor.py:1424`, `bin/disjuntor.py:1481`, `bin/disjuntor.py:1520`, `bin/disjuntor.py:1461`, `bin/disjuntor.py:1930`.
+- `_reprovacoes_finais` chama `_veredito_e_obra`, que lê o `SubagentHandback` e chama `_selo_do_handback`. O selo usa modelo e relógio do registro. Para `APROVADO`, extrai árvore quando encontra `ERRO-BOBO` válido. `linhas_libera_b3` reconhece também `DESENHO` com lei do catálogo e pergunta com referência válida. No topo, `decide_b3` aceita apenas `DESENHO` posterior ao disparo e ainda não consumido. `bin/disjuntor.py:934`, `bin/disjuntor.py:702`, `bin/disjuntor.py:723`, `bin/disjuntor.py:674`, `bin/disjuntor.py:797`, `bin/disjuntor.py:1422`.
+- `_topo_consistente` usa uma fotografia estável dos bytes do RELATO e delega o recorte de duas linhas úteis a `hook_stop_fila1._bloco_do_topo` e `_topo`. Para o Stop, `_linha_do_topo` fornece a primeira linha a `_parei_do_em_curso`, que exige `PAREI:` com `!`. O alarme usa `_ESTADO_TERMINAL` para ignorar o PAREI citado numa `RESPONDIDA`. A decisão do B3 lê o campo de estado `rearmado`. `bin/disjuntor.py:833`, `bin/hook_stop_fila1.py:500`, `bin/hook_stop_fila1.py:516`, `bin/hook_stop_fila1.py:462`, `bin/hook_stop_fila1.py:1680`, `bin/hook_stop_fila1.py:65`, `bin/alarme_sessao_ociosa.py:141`, `bin/disjuntor.py:1368`.
+- `_difere_da_solta` compara árvores fora de `app/docs/`. Seus chamadores são `_reprovada_veta`, na prova, e `merge_obra`, na comparação com `git write-tree` do commit. `_B3_COMO_SOLTA` compõe recados de guarda, disparo e `mensagem_b3`. `bin/disjuntor.py:1010`, `bin/disjuntor.py:1082`, `bin/disjuntor.py:1912`, `bin/commit_msg.sh:20`, `bin/disjuntor.py:2072`, `bin/disjuntor.py:244`, `bin/disjuntor.py:1392`, `bin/disjuntor.py:2084`.
+- `hooks.sh` instala o wrapper de `commit-msg`, que delega a `commit_msg.sh`. `--merge-obra` encaminha a árvore do índice e consulta `estado_b3` e `estados_b3`, que passam por `julga_b3` e `decide_b3`. `PreToolUse` varre antes de commit, de abertura de Codex verificador e de Agent verificador final. O Stop chama `julga_b3` e coleta o recado como aviso. `bin/hooks.sh:75`, `bin/commit_msg.sh:39`, `bin/disjuntor.py:3657`, `bin/disjuntor.py:1900`, `bin/disjuntor.py:1937`, `bin/disjuntor.py:1551`, `.claude/settings.json:68`, `bin/disjuntor.py:3081`, `bin/disjuntor.py:3095`, `bin/disjuntor.py:3112`, `.claude/settings.json:9`, `bin/hook_stop_fila1.py:1625`, `bin/hook_stop_fila1.py:1857`.
+- Selos conferidos por leitura. `test_disjuntor.sh` cobre a transição, sintaxe e fotografia do topo. `test_b3_solta_sozinho.sh` cobre `ACHADO`, `DESENHO`, independência, árvore do índice e `REARMA`. Os vizinhos cobrem aviso no Stop, distinção entre `lei:` e `!` para o turno e porta do merge de mão única. `bin/tests/test_disjuntor.sh:338`, `bin/tests/test_disjuntor.sh:755`, `bin/tests/test_disjuntor.sh:1031`, `bin/tests/test_b3_solta_sozinho.sh:131`, `bin/tests/test_b3_solta_sozinho.sh:143`, `bin/tests/test_b3_solta_sozinho.sh:179`, `bin/tests/test_b3_solta_sozinho.sh:292`, `bin/tests/test_b3_solta_sozinho.sh:396`, `bin/tests/test_hook_stop_borda.sh:244`, `bin/tests/test_hook_parei_so_lei.sh:54`, `bin/tests/test_mao_unica.sh:153`.
+escritores:
+- A sessão leva a pergunta ao RELATO e registra `RESPONDIDA por <aval/hora>`, baixando a respondida no histórico. A linha `DESENHO <obra>` é reservada ao autor do aval por conduta. `_responde_parei_b3` também grava `RESPONDIDA por REARMA B3`, após `_rearma_sob` persistir o rearme, e registra `REARMA` na trilha. `.claude/skills/paradas-e-avais/SKILL.md:20`, `.claude/skills/paradas-e-avais/SKILL.md:41`, `app/docs/RELATO.md:27`, `bin/disjuntor.py:1635`, `bin/disjuntor.py:1675`, `bin/disjuntor.py:1687`.
+- O verificador final escreve `CLASSE-REPROVACAO: DESENHO lei=` no laudo e entrega seu veredito por handback. O opus final independente escreve `ERRO-BOBO ... arvore=` ao aprovar cura de ACHADO. `APROVA-DIFF` para caminho guardado é um recibo separado escrito pelo opus final em `logs/<OBRA>/final/`. `.claude/agents/verificador.md:18`, `.claude/agents/verificador.md:19`, `bin/disjuntor.py:723`, `bin/disjuntor.py:1955`.
+decisoes:
+- A convenção escrita é `lei:` para falta de lei, predicado novo ou leis candidatas, `PAREI: !` para trava que exige aval, e `DECIDIDO PELA LEI` quando uma lei existente responde. Há exemplos nas linhas de RAZAO, ABONO e RESOLVER. O `lei=` de `CLASSE-REPROVACAO: DESENHO` cobre tanto falta de lei quanto disputa ou mudança de desenho pela lei citada. A presença das marcas explícitas distingue casos, mas `RESPONDIDA` sozinha não faz a classificação. `CLAUDE.md:170`, `CLAUDE.md:176`, `CLAUDE.md:182`, `app/docs/RELATO.md:5`, `app/docs/RELATO.md:1325`, `app/docs/RELATO.md:27`, `app/docs/RELATO.md:1309`, `.claude/agents/verificador.md:20`.
+- Em RESOLVER, o RELATO registra despacho às 19:01, recusa B3 rc 3 com a obra armada por DESENHO e final c9 `APROVADO` sem `ERRO-BOBO`, e novo pouso após o aval. Isso corresponde à guarda `B3_PARADA` de `merge_obra`, cujo rc 3 é reportado por `commit_msg.sh`, que sai 1. O anexo das 19:05 mostra `B3-MERGE livre`, produzido pela saída rc 0. O conteúdo do log arquivado do primeiro pouso é [nao verificado]. `app/docs/RELATO.md:20`, `app/docs/RELATO.md:251`, `app/docs/RELATO.md:254`, `app/docs/RELATO.md:258`, `bin/disjuntor.py:1900`, `bin/disjuntor.py:1946`, `bin/commit_msg.sh:41`.
+- Encaixe proposto no `decide_b3`, entre a fotografia e as candidaturas já existentes. É preciso ler a resposta na mesma fotografia e no mesmo reconhecedor de topo, pois as respostas reais de RESOLVER e OS6 já desceram além das duas linhas úteis. `_selo_do_handback` deve transportar a árvore da aprovação DESENHO pelo mesmo handback, pois hoje `APROVADO` sem `ERRO-BOBO` deixa a árvore vazia. A candidatura e a prova precisam acomodar DESENHO, porque hoje a prova exige árvores de reprovações ativas `ACHADO`. A soltura pode então persistir o vínculo da aprovação no mesmo mecanismo de duas transações e deixar a comparação final com `_difere_da_solta`. `app/docs/RELATO.md:3`, `app/docs/RELATO.md:27`, `app/docs/RELATO.md:29`, `bin/disjuntor.py:857`, `bin/disjuntor.py:690`, `bin/disjuntor.py:1093`, `bin/disjuntor.py:1321`, `bin/disjuntor.py:1398`, `bin/disjuntor.py:1409`, `bin/disjuntor.py:1461`, `bin/disjuntor.py:1912`.
+perguntas de lei:
+- nenhuma
+
+## 03/12 21:00 · sessao c5b8fb2e648f · - · - · origem=Ronald (tmux)
+
+A cópia registra `lei:`, `PAREI: !` e `DECIDIDO PELA LEI`, mas o texto do B3 não vincula essas marcas inequivocamente à pergunta inteira. `CLASSE-REPROVACAO: DESENHO lei=` cobre mudança de padrão, falta de lei e disputa de autoridade. `RESPONDIDA por` também aparece em respostas do verificador e em rearmes administrativos. CLAUDE.md:170, CLAUDE.md:176, CLAUDE.md:179, .claude/agents/verificador.md:20, app/docs/RELATO.md:27, app/docs/RELATO.md:28, app/docs/RELATO.md:962, app/docs/RELATO.md:1078, app/docs/RELATO.md:14504, app/docs/RELATO.md:14506, bin/disjuntor.py:1635.
+
+- A sessão publica a pergunta com números e registra `RESPONDIDA por <aval/hora>`. A linha `DESENHO <obra>` exige autorização pela conduta. O comando de liberação do RESOLVER manda registrar a linha literal que consta no topo. .claude/skills/paradas-e-avais/SKILL.md:20, .claude/skills/paradas-e-avais/SKILL.md:42, app/docs/PROMPTS.md:3438, app/docs/RELATO.md:4.
+- `rearma_b3` e `_rearma_sob` alteram o estado, e `_responde_parei_b3` marca o `PAREI: ! <obra> B3` como `RESPONDIDA por REARMA B3` após a gravação do estado. bin/disjuntor.py:1623, bin/disjuntor.py:1635, bin/disjuntor.py:1655, bin/disjuntor.py:1675, bin/disjuntor.py:1683.
+- O verificador final escreve o veredito e `CLASSE-REPROVACAO: DESENHO lei=`. Só o opus final independente que aprova a cura de ACHADO escreve `ERRO-BOBO <obra>` com `arvore=`. A primeira linha `APROVADO` sozinha não fornece árvore ao leitor. .claude/agents/verificador.md:18, .claude/agents/verificador.md:20, .claude/agents/verificador.md:21, bin/disjuntor.py:690, bin/disjuntor.py:723.
+- O rc 3 das 19:01 consta no RELATO; a recusa do B3 com a obra armada está em `merge_obra`, comunicada por `commit_msg.sh`. O histórico distingue árvore lida pelo opus `8f87ad80c` e árvore certificada `8d8d0571d`. O anexo só mostra o relançamento após a linha `DESENHO`; APROVA na árvore efetiva e equivalência fora de `app/docs/` ficam [nao verificado]. app/docs/RELATO.md:20, app/docs/RELATO.md:213, app/docs/RELATO.md:254, bin/commit_msg.sh:39, bin/commit_msg.sh:41, bin/disjuntor.py:1900.
+- Proposta: usar a mesma observação consistente do RELATO, ampliando nela o recorte tipado para captar a resposta por obra sem alterar a janela de duas linhas do Stop. Na mesma leitura de handback, obter a árvore aprovada do verificador final e alimentar a prova em duas transações. A prova atual exige ocorrência ACHADO ativa e não aceita a classe DESENHO como entrada sem mudança de contrato. bin/disjuntor.py:833, bin/hook_stop_fila1.py:500, bin/disjuntor.py:674, bin/disjuntor.py:1085, bin/disjuntor.py:1398, bin/disjuntor.py:1461, bin/disjuntor.py:1481, bin/disjuntor.py:1912.
+
+Pergunta de lei: qual marca escrita e vinculada à pergunta inteira autoriza tratar uma `RESPONDIDA por` como solução por lei existente, quando `PAREI: ! B3` registra só a trava ou quando a mesma pergunta contém itens de lei nova ou `!`? app/docs/RELATO.md:20, app/docs/RELATO.md:27, app/docs/RELATO.md:28, app/docs/RELATO.md:14504, app/docs/RELATO.md:14506.
+
+## 03/12 21:00 · sessao c4f6be224ff9 · - · - · origem=Ronald (tmux)
+
+- O `rc 3` das 19:01 veio de `merge_obra` ao encontrar `B3_PARADA`. O `commit_msg.sh` imprime esse código e retorna `1`. O censo do ocorrido registra reprovação DESENHO na c2, aprovação na c9 sem `ERRO-BOBO` e ausência da linha `DESENHO` na tentativa inicial. O trecho raspado de 19:05:23 mostra o relançamento liberado. O log bruto da recusa está [nao verificado]. `bin/disjuntor.py:1897`, `bin/disjuntor.py:1902`, `bin/commit_msg.sh:39`, `bin/commit_msg.sh:41`, `app/docs/RELATO.md:20`, `app/docs/RELATO.md:254`, `app/docs/RELATO.md:258`.
+- Os selos cobrem disparo e aviso no Stop, aceitação e consumo do `DESENHO` no topo, soltura por aprovação após `ACHADO`, e veto à árvore errada. Os vizinhos cobrem independência do opus, exigência atual de `DESENHO`, árvore do índice, `REARMA`/`RESPONDIDA`, aviso de borda e mão dupla. `bin/tests/test_disjuntor.sh:354`, `bin/tests/test_disjuntor.sh:374`, `bin/tests/test_disjuntor.sh:387`, `bin/tests/test_disjuntor.sh:422`, `bin/tests/test_b3_solta_sozinho.sh:142`, `bin/tests/test_b3_solta_sozinho.sh:162`, `bin/tests/test_b3_solta_sozinho.sh:248`, `bin/tests/test_b3_solta_sozinho.sh:291`, `bin/tests/test_b3_solta_sozinho.sh:395`, `bin/tests/test_hook_stop_borda.sh:244`, `bin/tests/test_mao_unica.sh:153`.
+- As marcas escritas são `lei:` para pergunta de lei e `PAREI: !` para pedido de `!`. `DECIDIDO PELA LEI` identifica a aplicação de regra escrita. O próprio RESOLVER tem uma pergunta de desenho decidida por lei e uma pergunta de lei separada para o achado 3, sob o mesmo aval. A classificação `lei=` cobre situações distintas e o parser atual descarta esse campo. `CLAUDE.md:170`, `CLAUDE.md:176`, `CLAUDE.md:179`, `app/docs/RELATO.md:5`, `app/docs/RELATO.md:27`, `app/docs/RELATO.md:28`, `app/docs/RELATO.md:962`, `app/docs/PROMPTS.md:3421`, `.claude/agents/verificador.md:20`, `bin/disjuntor.py:685`.
+- Reusar o recorte e a fotografia do topo, ampliando a saída para a resposta associada, pois a janela atual de duas linhas úteis fica antes da marca do RESOLVER. Reusar o parser de handback e a transição de `decide_b3`, ampliando a leitura para o OID da aprovação DESENHO. `_aprovacao_que_solta` só figura em comentários. A implementação usa `_candidata_solta`, `_prova_solta` e `_solta_vale`. A prova atual exige árvores de reprovações ACHADO, então o alcance DESENHO precisa de tratamento no mesmo predicado, com a árvore final conferida via `_difere_da_solta`. `bin/hook_stop_fila1.py:500`, `bin/disjuntor.py:833`, `app/docs/RELATO.md:3`, `app/docs/RELATO.md:4`, `app/docs/RELATO.md:27`, `bin/disjuntor.py:690`, `bin/disjuntor.py:1398`, `bin/disjuntor.py:1424`, `bin/disjuntor.py:1481`, `bin/disjuntor.py:1520`, `bin/disjuntor.py:1085`, `bin/disjuntor.py:1912`.
 
 ## 03/12 20:55 · sessao 5624916980e3 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · leitura · origem=Code
 
@@ -831,337 +895,4 @@ TRIA-E4C: FIXTURE | arquivos: app/chamados/tests/test_e4c_f5_82_falta.py | prova
 
 **Commit pendente.** O brief proíbe `git commit` e a sessão dá acesso somente de leitura a `.git`. A certificação fica com o Code e o opus. [LEIS.md:147](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/docs/LEIS.md:147) [nao verificado]
 
-## 03/12 19:53 · sessao e10997a19eb1 · SITUACAO-LEITOR-CRU · leitura · origem=Code
-
-| Condição | Valor lido | Passa/falha | Prova |
-|---|---|---|---|
-| `_eh_final` no primeiro prompt de `ae66e33648feec936` | O prompt diz `opus final NOVO e independente`. `_FINAL_RE` não encontra `final` na mesma linha que `leitura`, `verificacao`, `review` ou `revisao`. `_DESENHO_RE` também não casa. | **Falha decisiva.** `_eh_final=False` faz `_veredito_e_obra` retornar `(None, None)` no primeiro prompt. O agente fica fora de `selos`. | `agent-ae66e33648feec936.jsonl:1`, `bin/disjuntor.py:193`, `bin/disjuntor.py:613`, `bin/disjuntor.py:714`, `bin/disjuntor.py:963` |
-| `_obra_de` no mesmo prompt | Avaliado isoladamente, retorna `SITUACAO-LEITOR-CRU`, lido de `Obra SITUACAO-LEITOR-CRU`. A varredura retorna antes dessa chamada. O `.meta.json` tem `agentType=verificador`. | Passa isoladamente. | `agent-ae66e33648feec936.jsonl:1`, `agent-ae66e33648feec936.meta.json:1`, `bin/disjuntor.py:185`, `bin/disjuntor.py:618`, `bin/disjuntor.py:714`, `bin/disjuntor.py:950` |
-| `_candidata_solta` — selo de `a8e42cfb377df01af` | `REPROVADO`, `classe=ACHADO`, `opus=True` (`claude-opus-5-5`), `ts=2026-12-03T12:31:52.337Z` (`1796301112.337`), árvore `1d3f7f6f54efd523962c2d9e6ec1a7760e6ff7f5`. O primeiro prompt é final e identifica a obra. | Passa. | `agent-a8e42cfb377df01af.meta.json:1`, `agent-a8e42cfb377df01af.jsonl:1`, `agent-a8e42cfb377df01af.jsonl:125`, `bin/disjuntor.py:681`, `bin/disjuntor.py:1491` |
-| `_candidata_solta` — selo de `a7b77bfc9fedbc29f` | `REPROVADO`, `classe=ACHADO`, `opus=True` (`claude-opus-5-5`), `ts=2026-12-03T19:54:11.557Z` (`1796327651.557`), árvore `e47a7416f72e689099a90239f70811480ff2ec3d`. O primeiro prompt é final e identifica a obra. Este `ts` é `ult`. | Passa. | `agent-a7b77bfc9fedbc29f.meta.json:1`, `agent-a7b77bfc9fedbc29f.jsonl:1`, `agent-a7b77bfc9fedbc29f.jsonl:90`, `bin/disjuntor.py:681`, `bin/disjuntor.py:1491`, `bin/disjuntor.py:1500` |
-| Histórico completo e união das árvores reprovadas | O anexo informa `arvores_completas=True` e os dois prefixos. Os dois selos fornecem os OIDs integrais acima. | Passa com o histórico reconstruído. Os OIDs completos no JSON de estado estão [nao verificado]. | Anexo `fatos.md`, `bin/disjuntor.py:1028`, `bin/disjuntor.py:1047`, `bin/disjuntor.py:1495` |
-| Aprovador fora de `fora_aprov` e sem reprovação própria | `ae66e33648feec936` é distinto dos dois reprovadores ativos e seus dois handbacks são `APROVADO`. Os campos `rearmado` e `liberado` do estado estão [nao verificado]. | Passa quanto às reprovações. A exclusão completa está [nao verificado]. | `agent-ae66e33648feec936.jsonl:72`, `agent-ae66e33648feec936.jsonl:78`, `bin/disjuntor.py:1494`, `bin/disjuntor.py:1503` |
-| `ini > ult` | Primeiro registro `user` às `2026-12-03T22:46:56.908Z` (`1796338016.908`), posterior a `ult=1796327651.557`. O leitor retorna antes de atribuir `ini`. | Passaria se o prompt fosse reconhecido. | `agent-ae66e33648feec936.jsonl:1`, `bin/disjuntor.py:714`, `bin/disjuntor.py:718`, `bin/disjuntor.py:1511` |
-| Primeiro `APROVADO` — `ts`, `opus` e `erro_bobo` | `ts=2026-12-03T22:47:53.287Z` (`1796338073.287`) `> ult`, `opus=True` (`claude-opus-5-5`). A linha `ERRO-BOBO SITUACAO-LEITOR-CRU arvore=6837513086ee14b8a99fc87824dbf9299613b41a` não tem `:`. Seu selo isolado dá `erro_bobo=None`. | Falha no formato desse handback. O leitor, se chegasse aos handbacks, guardaria o segundo `APROVADO`. | `agent-ae66e33648feec936.jsonl:72`, `bin/disjuntor.py:690`, `bin/disjuntor.py:737`, `bin/disjuntor.py:821` |
-| Segundo `APROVADO` — mesma obra, `ts`, `opus` e `erro_bobo` | `ts=2026-12-03T22:48:25.259Z` (`1796338105.259`) `> ult`, `opus=True` (`claude-opus-5-5`). O selo isolado aceita `ERRO-BOBO SITUACAO-LEITOR-CRU: c11 refaz … arvore=6837513086ee14b8a99fc87824dbf9299613b41a`. Seria `apr`, com `k=2`, se o prompt passasse. | Passa isoladamente. A varredura não produz esse `apr`. | `agent-ae66e33648feec936.jsonl:78`, `bin/disjuntor.py:690`, `bin/disjuntor.py:737`, `bin/disjuntor.py:1508` |
-| `_candidata_solta` — `aprs` não vazio | Sem o agente em `selos`, nenhum dos dois handbacks dele entra em `aprs`. Com os selos dos três transcripts citados, `aprs=[]` e a candidata é `None`. | **Falha.** `decide_b3` só encaminha uma candidata existente à prova Git. | `bin/disjuntor.py:963`, `bin/disjuntor.py:1399`, `bin/disjuntor.py:1462`, `bin/disjuntor.py:1502`, `bin/disjuntor.py:1513` |
-| `_prova_solta` → `_solta_vale` — `provas`, `reps` e veto do histórico | Uma candidata com o segundo `APROVADO` teria uma prova e duas árvores ativas em `reps`. Os três OIDs são distintos. O veto exige verificar as árvores reprovadas e comparar seus caminhos com a aprovada fora de `app/docs/`. Os resultados dessas comparações estão [nao verificado]. | `provas` e `reps` estariam preenchidos. O veto está [nao verificado]. | `agent-a8e42cfb377df01af.jsonl:125`, `agent-a7b77bfc9fedbc29f.jsonl:90`, `agent-ae66e33648feec936.jsonl:78`, `bin/disjuntor.py:1018`, `bin/disjuntor.py:1079`, `bin/disjuntor.py:1093`, `bin/disjuntor.py:1527`, `bin/disjuntor.py:1962` |
-| `_tree_da_obra` — aprovada `6837513086ee…` | `git rev-parse` registra a árvore de `5bfb8cb76`, e a worktree c11 aparece com esse HEAD. O registro de pouso tem `OBRA: SITUACAO-LEITOR-CRU`. O corpo completo do commit e a lista de todos os commits alcançáveis com a mesma árvore estão [nao verificado]. | [nao verificado] | `agent-ae66e33648feec936.jsonl:18`, `agent-ae66e33648feec936.jsonl:48`, `agent-ae66e33648feec936.jsonl:58`, `agent-ae66e33648feec936.jsonl:63`, `bin/disjuntor.py:1131`, `bin/disjuntor.py:1138` |
-| `_tree_da_obra` — reprovada `1d3f7f6f54ef…` | O transcript liga a árvore a `90e4e083a` e registra `OBRA: SITUACAO-LEITOR-CRU` na mensagem desse commit. O alcance e a declaração de cada commit que carrega a árvore no momento da decisão estão [nao verificado]. | [nao verificado] | `agent-a8e42cfb377df01af.jsonl:17`, `agent-a8e42cfb377df01af.jsonl:18`, `bin/disjuntor.py:1131`, `bin/disjuntor.py:1138` |
-| `_tree_da_obra` — reprovada `e47a7416f72e…` | `git rev-parse HEAD HEAD^{tree}` liga a árvore a `fdd9e1a78`. A saída de `%B` para esse commit foi filtrada para hashes e `LEI-AKITA`. A declaração `OBRA:` e o alcance no momento da decisão estão [nao verificado]. | [nao verificado] | `agent-a7b77bfc9fedbc29f.jsonl:17`, `agent-a7b77bfc9fedbc29f.jsonl:18`, `agent-a7b77bfc9fedbc29f.jsonl:24`, `agent-a7b77bfc9fedbc29f.jsonl:25`, `bin/disjuntor.py:1131`, `bin/disjuntor.py:1138` |
-| Remédio permitido à sessão | A obra parada pode receber um novo verificador. Abrir um Opus independente com `OBRA: SITUACAO-LEITOR-CRU` e `LEITURA FINAL` no primeiro prompt. Se aprovar a volta curada, o verificador entrega `ERRO-BOBO SITUACAO-LEITOR-CRU: <motivo> arvore=<OID inteiro>`. A solta ainda depende da prova Git. | Via permitida. Resultado Git [nao verificado]. | `bin/disjuntor.py:193`, `bin/disjuntor.py:1093`, `bin/disjuntor.py:2072`, `bin/disjuntor.py:3106`, `.claude/agents/verificador.md:21` |
-
-B3-SOLTA: falha=_eh_final(primeiro prompt de ae66e33648feec936) == False, logo o agente fica fora de selos e aprs fica vazio | remedio=abrir novo verificador Opus independente com OBRA e LEITURA FINAL no primeiro prompt e, se aprovar a volta curada, colher ERRO-BOBO com motivo e arvore inteira para a prova Git
-
-## 03/12 19:49 · sessao 3aaa68e7e2dd · TELA-VOLTA-AO-CONTEXTO · leitura · origem=Code
-
-A base da TELA antecede o pouso do RESOLVER, mas a chamada a `_filtros_de_volta` reproduziu em memória os cinco `FAIL` e o `ERROR` do calendário. Os quatro métodos passaram na cópia e voltaram a passar com um dublê do helper no namespace da fixture. [RELATO.md:248](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/docs/RELATO.md:248) [RELATO.md:257](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/docs/RELATO.md:257) [e4_catracas.py:8](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/chamados/tests/e4_catracas.py:8) [e3_lu3_apoio.py:59](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/chamados/tests/e3_lu3_apoio.py:59)
-
-| Teste | Classe a/b/c | Prova | Cura proposta | [nao verificado]
-|---|---|---|---|
-| `test_nao_perguntado_intencional_preserva_o_juiz_da_oferta` | **a** | A chamada direta expõe o `NameError` em `colaboradores/services/calendario.py:866` do job. A fixture compila `contexto_calendario` isoladamente e o namespace precisa receber o helper. `falhas.txt:7881` e `falhas.txt:7898`. [e3_lu3_apoio.py:59](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/chamados/tests/e3_lu3_apoio.py:59) [e4_apoio.py:8](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/chamados/tests/e4_apoio.py:8) | Carregar `_filtros_de_volta` e suas dependências na fixture LU3. |
-| `test_M8_carga_inteira_nao_engole_relogio` (`turno_aberto=False`) | **a** | A consulta plural captura a exceção e devolve `None`. A tarefa publica `('nao_sei', None, None)`. `falhas.txt:7949`. [calendario.py:194](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/colaboradores/services/calendario.py:194) [tarefa_do_dia.py:787](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/chamados/services/tarefa_do_dia.py:787) [tarefa_do_dia.py:821](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/chamados/services/tarefa_do_dia.py:821) | Corrigir o namespace da fixture LU3. |
-| `test_M8_carga_inteira_nao_engole_relogio` (`turno_aberto=True`) | **a** | O turno aberto percorre a mesma consulta plural e recebe o mesmo `None`. `falhas.txt:7981`. [test_e3_degrau_dono_e_porta.py:769](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/chamados/tests/test_e3_degrau_dono_e_porta.py:769) [calendario.py:200](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/colaboradores/services/calendario.py:200) | Corrigir o namespace da fixture LU3. |
-| `test_RED_resolver_dia_recorta_devolucao_antes_de_reduzir` | **a** | O teste consulta três instantes. Cada chamada cai no `except` que emite o aviso do anexo, totalizando três avisos. `falhas.txt:8008`. [test_e3_degrau_dono_e_porta.py:846](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/chamados/tests/test_e3_degrau_dono_e_porta.py:846) [calendario.py:202](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/colaboradores/services/calendario.py:202) | Corrigir o namespace da fixture LU3. |
-| `test_resolver_dia_so_e_bloqueado_por_c6_com_resposta_ate_agora` (`segundos=0`) | **a** | A consulta devolve `None` pelo caminho de exceção. A asserção espera `False`. `falhas.txt:8014`. [calendario.py:203](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/colaboradores/services/calendario.py:203) [test_e3_degrau_dono_e_porta.py:806](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/chamados/tests/test_e3_degrau_dono_e_porta.py:806) | Corrigir o namespace da fixture LU3. |
-| `test_resolver_dia_so_e_bloqueado_por_c6_com_resposta_ate_agora` (`segundos=1`) | **a** | A mesma exceção devolve `None` no subteste que espera `True`. O resultado consta no traceback da asserção em `chamados/tests/test_e3_degrau_dono_e_porta.py:806` do job. [calendario.py:203](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/colaboradores/services/calendario.py:203) [test_e3_degrau_dono_e_porta.py:810](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/chamados/tests/test_e3_degrau_dono_e_porta.py:810) | Corrigir o namespace da fixture LU3. |
-| `test_ruff_zero` | **a, provável** | **F402** em `app/chamados/tests/test_e3_r3_c14_sem_banco.py:113:22` no job. A variável de laço `alvo` sombreia o import da linha 22. A cópia usa `alvo_` nesse teste de navegação, e a inteira anterior da TELA não lista Ruff entre as falhas. A atribuição ao diff exato da TELA fica [nao verificado]. [test_contract_esmeril.py:23](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/core/tests/test_contract_esmeril.py:23) [test_e3_r3_c14_sem_banco.py:81](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/chamados/tests/test_e3_r3_c14_sem_banco.py:81) [RELATO.md:229](/home/ronald/codex_ws/e07173f150d15554975978e4c8cf6235311f9520/app/docs/RELATO.md:229) | Renomear a variável de laço para `alvo_`, como na cópia. |
-
-TRIAGEM-TELA: obra=7 base=0 ambiente=0 | proximo=curar na obra
-
-## 03/12 19:43 · sessao b179c234d63c · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
-
-O anexo identifica **24 colab-dias, 15 IDs e redução de 5.415,00 min**. As datas, os valores diários de ANTES e OBRA e as linhas de origem de cada par estão **[nao verificado]**. A sonda recebe esses dados em `DIAS` e confere a contagem, os IDs e a redução total antes de consultar a sombra. `r_dia_c16.md:23`; `app/docs/RELATO.md:224,252`; `sonda.py:25,31`.
-
-O `devido_min` vem da grade da obra `a558b4740`, que chama o juiz da ponta coberta e aplica o teto do saldo da jornada. `saida_antecipada_min` mostra os minutos de trabalho previstos após a saída apurada, antes do abono. `min_obra` e `min_antes` somam os minutos devidos dos casos adjudicados a cada lado. `app/docs/PROMPTS.md:3031`; `app/docs/CORTES.md:564`; `app/escala/utils.py:2145,2161`; `sonda.py:164,228`.
-
-`SONDA_ARVORE` seleciona a árvore da obra. A sonda restringe o SQL a `SELECT`. O lançador provisiona a role e grava a própria trilha. A execução na sombra está **[nao verificado]**. `bin/sonda_leitura.sh:126,140,232,239,248`; `sonda.py:211`.
-
-=== SONDA.PY ===
-import datetime
-import json
-import sys
-from contextlib import ExitStack
-from types import SimpleNamespace
-
-from django.db import connection
-from django.db.models import Q
-from django.utils import timezone
-
-from colaboradores.models import Colaborador
-from escala.models import CelulaDia
-from escala.utils import _marcar_ausencias, montar_grade_prevista_periodo_por_turno
-from ponto.models import Ausencia, TipoAusencia
-from ponto.turnos import (
-    _dia_das_batidas_puro, _q_cobertura, batidas_apuraveis, limites_da_parcial_no_dia,
-)
-
-
-# r_dia_c16.md:23; app/docs/RELATO.md:224,252.
-COLABS_A = {42, 205, 258, 259, 266, 327, 349, 354, 368, 369, 655, 707, 892, 905, 936}
-# Cada tupla: (pk, data ISO, antes_cent, obra_cent, linha_comparacao,
-#              linha_antes_wrapper, linha_obra_wrapper).
-# Valores em centésimos de minuto. None em obra_cent indica chave ausente.
-DIAS = (
-    # As linhas individuais dos dumps e do comparativo estão [nao verificado].
-)
-UM_DIA = datetime.timedelta(days=1)
-
-
-def carregar_dias():
-    dias = []
-    for cid, data, antes, obra, l_cmp, l_antes, l_obra in DIAS:
-        dia = datetime.date.fromisoformat(data)
-        obra_min = 0 if obra is None else obra
-        if not 0 <= obra_min < antes or min(l_cmp, l_antes, l_obra) < 1:
-            raise ValueError(f"Linha da classe A invalida: colab={cid} data={dia}")
-        dias.append((cid, dia, antes, obra_min, obra is not None, l_cmp, l_antes, l_obra))
-    if (len(dias) != 24 or len({(d[0], d[1]) for d in dias}) != 24
-            or {d[0] for d in dias} != COLABS_A
-            or sum(d[2] - d[3] for d in dias) != 541500):
-        raise RuntimeError("DIAS precisa dos 24 pares da classe A, com reducao total de 5415.00 min.")
-    return sorted(dias)
-
-
-def meia_noite(dia):
-    return timezone.make_aware(datetime.datetime.combine(dia, datetime.time.min))
-
-
-def local(instante):
-    return timezone.localtime(instante).isoformat() if instante is not None else None
-
-
-def compacto(valor):
-    return json.dumps(valor, separators=(",", ":"), default=str)
-
-
-def minutos(centesimos):
-    return "NA" if centesimos is None else f"{centesimos / 100:.2f}"
-
-
-def periodo(a):
-    limites = limites_da_parcial_no_dia(SimpleNamespace(**a))
-    fim = a["data_fim"]
-    if limites is not None:
-        fim = max(fim or a["data"], a["data"] + UM_DIA * (limites[1] // 1440))
-    elif fim is None and a["tipo"] not in Ausencia.TIPOS_EM_ABERTO:
-        fim = a["data"]
-    return {
-        "data_inicio": a["data"], "hora_inicio": a["hora_ini"], "data_fim": fim,
-        "hora_fim": a["hora_fim"], "data_fim_cadastro": a["data_fim"],
-    }
-
-
-def grade_do_dia(colab, dia, batidas, agora):
-    dados = {}
-
-    def inspecionar(frame, evento, retorno):
-        if evento != "return" or retorno is None:
-            return
-        if frame.f_code is _marcar_ausencias.__code__:
-            origens = frame.f_locals["parciais_com_ponta"].get(dia, ())
-            dados["origens"] = [a.pk for a, _ in origens]
-        elif frame.f_code is montar_grade_prevista_periodo_por_turno.__code__:
-            valores = frame.f_locals
-            dados["previstos"] = valores["_trechos_previstos"].get(dia, ())
-            dados["turnos"] = valores["_turnos_juiz"]
-            dados["realizado_do_dia"] = valores["realizado_do_dia"]
-            dados["bordas"] = valores["bordas_realizadas"]
-            dados["coberto"] = valores["coberto"] if dados["bordas"] is not None else None
-
-    # app/ponto/services/cartorio.py:1192,1207,1208,1213.
-    with ExitStack() as pilha:
-        pilha.callback(sys.setprofile, sys.getprofile())
-        sys.setprofile(inspecionar)
-        grade = montar_grade_prevista_periodo_por_turno(
-            colab, batidas, dias=2, ref=dia + UM_DIA, agora=agora,
-        )
-    dados["dia"] = grade["dias"][1]
-    return dados
-
-
-def sondar(cid, dia, antes, obra, agora):
-    colab = next(iter(Colaborador.objects.filter(pk=cid)), None)
-    if colab is None:
-        return None, "NAO_SEI", "colaborador_ausente", {}
-    celula = next(iter(CelulaDia.objects.filter(colaborador_id=cid, data=dia).values(
-        "pk", "trabalha", "dna", "ata", "julgada_em",
-    )), None)
-    cel = celula or {}
-    ata = cel.get("ata") or {}
-    marcos = CelulaDia.marcos_presentes((cel.get("dna") or {}).get("marcos"))
-    batidas = [
-        SimpleNamespace(**b)
-        for b in batidas_apuraveis(colab, meia_noite(dia - UM_DIA))
-        .filter(timestamp__lt=meia_noite(dia + 3 * UM_DIA))
-        .values("pk", "timestamp", "tipo", "is_intervalo")
-    ]
-    vivo = grade_do_dia(colab, dia, batidas, agora)
-    linha = vivo["dia"]
-    trechos = vivo["previstos"]
-    ids_vivos = (set(vivo["origens"]) | {linha.get("ausencia_id")}) - {None}
-    ids = (ids_vivos | {ata.get("ausencia_id")}) - {None}
-    ausencias = list(Ausencia.objects.filter(colaborador_id=cid).filter(
-        _q_cobertura(dia, dia) | Q(pk__in=ids),
-    ).values("pk", "tipo", "status", "data", "data_fim", "hora_ini", "hora_fim",
-             "minutos", "aprovado_por_id", "aprovada_em"))
-    tipos = {t["codigo"]: t for t in TipoAusencia.objects.filter(
-        codigo__in={a["tipo"] for a in ausencias},
-    ).values("codigo", "efeito", "ativo", "parcial")}
-
-    motivos = []
-    if celula is None:
-        motivos.append("celula_ausente")
-    if linha["tipo_dia"] == "trabalho" and (
-        not trechos or not {"hi", "hf"}.issubset(chave for _, chave, _ in marcos)
-    ):
-        motivos.append("previsto_sem_bordas")
-    if ids - {a["pk"] for a in ausencias}:
-        motivos.append("ausencia_referenciada_ausente")
-    if any(a["tipo"] not in tipos for a in ausencias):
-        motivos.append("efeito_do_tipo_ausente")
-    if any(a["pk"] in ids_vivos and (
-        a["status"] != "aprovada" or a["aprovado_por_id"] is None or a["aprovada_em"] is None
-    ) for a in ausencias):
-        motivos.append("aprovacao_sem_trilha")
-    if linha.get("realizado_turno_aberto"):
-        motivos.append("turno_aberto")
-
-    registros = [{
-        "id": a["pk"], "tipo": a["tipo"], "efeito": tipos.get(a["tipo"], {}).get("efeito"),
-        "tipo_ativo": tipos.get(a["tipo"], {}).get("ativo"),
-        "tipo_aceita_parcial": tipos.get(a["tipo"], {}).get("parcial"),
-        "status": a["status"], "aprovada": a["status"] == "aprovada",
-        "tem_aprovador": a["aprovado_por_id"] is not None, "aprovada_em": local(a["aprovada_em"]),
-        "periodo": periodo(a), "minutos_declarados": a["minutos"],
-    } for a in sorted(ausencias, key=lambda a: (a["data"], a["pk"]))]
-    alocacao = _dia_das_batidas_puro(vivo["turnos"], batidas)
-    bordas = vivo["bordas"]
-    if bordas is None and trechos and linha.get("minutos_realizados"):
-        bordas = []
-        vivo["realizado_do_dia"](colab, dia, turnos=vivo["turnos"], bordas=bordas)
-    saida = max(bordas) if bordas and not linha.get("realizado_turno_aberto") else None
-    saida_antecipada = None
-    if saida is not None and trechos:
-        saida_antecipada = round(sum(
-            max(0, (fim - max(ini, saida)).total_seconds()) for ini, fim in trechos
-        ) / 60, 2)
-    evidencia = {
-        "ausencias": registros, "parciais_atribuidas": vivo["origens"],
-        "ausencia_id_grade": linha.get("ausencia_id"),
-        "ata": {"ausencia_id": ata.get("ausencia_id"), "minutos_abonados": ata.get("minutos_abonados"),
-                "julgada_em": local(cel.get("julgada_em"))},
-        "previsto": {"trabalha": cel.get("trabalha"), "marcos": marcos,
-                     "trechos": [[local(ini), local(fim)] for ini, fim in trechos],
-                     "minutos": linha.get("minutos_previstos")},
-        "batidas": [[b.tipo, local(b.timestamp), b.is_intervalo] for b in batidas if alocacao[b.pk] == dia],
-        "tipo_dia": linha["tipo_dia"], "realizado_min": linha.get("minutos_realizados"),
-        "saida_real": local(saida), "saida_antecipada_min": saida_antecipada,
-        "ponta_coberta_min": vivo["coberto"], "abono_grade_min": linha.get("minutos_abonados"),
-    }
-
-    # A grade aplica o juiz da ponta e o teto (app/escala/utils.py:2155,2161).
-    # A rubrica lê o campo explícito quando presente (app/ponto/services/dia_pago.py:423,431).
-    valor = linha.get("minutos_abonados")
-    if valor is None and linha["tipo_dia"] == "ausencia" and not linha.get("cobertura_parcial"):
-        motivos.append("ausencia_integral_fora_da_regra_da_parcial")
-        devido = None
-    else:
-        devido = round((valor or 0) * 100)
-    if motivos:
-        return devido, "NAO_SEI", ",".join(motivos), evidencia
-    if devido == obra:
-        return devido, "DEVIDO_OBRA", "grade_confere_obra", evidencia
-    if devido == antes:
-        return devido, "DEVIDO_ANTES", "grade_confere_antes", evidencia
-    return devido, "NAO_SEI", "grade_diverge_dos_dois", evidencia
-
-
-def main():
-    dias = carregar_dias()
-    if connection.settings_dict["NAME"] != "sombra" or connection.schema_name != "juliani":
-        raise RuntimeError("A sonda requer o banco sombra e o schema juliani.")
-
-    erros_sql = []
-
-    def registrar_erro(tipo, erro, traceback):
-        if erro is not None:
-            erros_sql.append(erro)
-
-    def somente_select(execute, sql, params, many, context):
-        with ExitStack() as consulta:
-            consulta.push(registrar_erro) [nao verificado]
-            if many or not sql.lstrip().upper().startswith("SELECT "):
-                raise RuntimeError("A sonda aceita somente consultas SELECT.")
-            return execute(sql, params, many, context)
-
-    contagem = dict.fromkeys(("DEVIDO_OBRA", "DEVIDO_ANTES", "NAO_SEI"), 0)
-    somas = dict.fromkeys(("DEVIDO_OBRA", "DEVIDO_ANTES"), 0)
-    agora = timezone.now()
-    with connection.execute_wrapper(somente_select):
-        for cid, dia, antes, obra, chave_obra, l_cmp, l_antes, l_obra in dias:
-            devido, veredito, motivo, evidencia = sondar(cid, dia, antes, obra, agora)
-            if erros_sql:
-                raise erros_sql[0]
-            contagem[veredito] += 1
-            if veredito in somas:
-                somas[veredito] += devido
-            prefixo = f"colab={cid} data={dia}"
-            print(f"EVIDENCIA {prefixo} comparacao.txt:{l_cmp} antes.wrapper:{l_antes} "
-                  f"obra.wrapper:{l_obra} obra_chave={int(chave_obra)} dados={compacto(evidencia)}", flush=True)
-            print(f"DIA {prefixo} antes_min={minutos(antes)} obra_min={minutos(obra)} "
-                  f"devido_min={minutos(devido)} veredito={veredito} motivo={motivo}", flush=True)
-    print(f"ADJUDICA-A: obra_certa={contagem['DEVIDO_OBRA']} antes_certo={contagem['DEVIDO_ANTES']} "
-          f"nao_sei={contagem['NAO_SEI']} min_obra={minutos(somas['DEVIDO_OBRA'])} "
-          f"min_antes={minutos(somas['DEVIDO_ANTES'])}", flush=True)
-
-
-main()
-=== FIM ===
-
-| import | arquivo:linha |
-|---|---|
-| `datetime`, `json`, `sys`, `ExitStack`, `SimpleNamespace` | `sonda_c15.py:8–12` |
-| `connection`, `Q`, `timezone` | `sonda_c15.py:14–16` |
-| `Colaborador` | `app/colaboradores/models.py:283` |
-| `CelulaDia` | `app/escala/models.py:1646` |
-| `_marcar_ausencias`, `montar_grade_prevista_periodo_por_turno` | `app/escala/utils.py:1195,1342` |
-| `Ausencia`, `TipoAusencia` | `app/ponto/models.py:663,565` |
-| `_dia_das_batidas_puro`, `_q_cobertura`, `batidas_apuraveis`, `limites_da_parcial_no_dia` | `app/ponto/turnos.py:3056,2864,2963,2663` |
-
-SONDA-ADJUDICA-A: pronta | dias=24 | prova: r_dia_c16.md:23
-
-## 03/12 19:39 · sessao 55c4462c48d2 · RAZAO-DA-SOBRA · leitura · origem=Code
-
-=== MUT.JSON ===
-{
-  "mutantes": [
-    {
-      "nome": "MUT_FOLHA_ACUMULADOR_DEFAULTDICT",
-      "arquivo": "app/folha/tests/_celulas.py",
-      "antes": "import datetime\nfrom django.utils import timezone\n\n\nclass _EmissorMudo:\n    def _abrir_chamado(self, *a, **k):\n        return None\n\n    def _espelhar_marcos(self, chamado, marcos, *, reaberto):\n        return False\n\n\ndef materializar_e_julgar(colab, empresa, mes, ano, hoje=None):\n    from folha.export import janela_competencia\n    from ponto.management.commands.gerar_celulas import gerar_celulas_periodo\n    from ponto.services.cartorio import contadores, julgar_colab\n    from escala.models import CelulaDia\n    ini, fim = janela_competencia(empresa, mes, ano)\n    hoje = hoje or fim + datetime.timedelta(days=1)\n    gerar_celulas_periodo(ini, fim, hoje=hoje, colaborador_id=colab.id)\n    cels = list(CelulaDia.objects.filter(colaborador=colab, data__range=(ini, fim)).order_by('data'))\n    if not cels:\n        return 0\n    out = contadores()\n",
-      "depois": "import datetime\nfrom collections import defaultdict\nfrom django.utils import timezone\n\n\nclass _EmissorMudo:\n    def _abrir_chamado(self, *a, **k):\n        return None\n\n    def _espelhar_marcos(self, chamado, marcos, *, reaberto):\n        return False\n\n\ndef materializar_e_julgar(colab, empresa, mes, ano, hoje=None):\n    from folha.export import janela_competencia\n    from ponto.management.commands.gerar_celulas import gerar_celulas_periodo\n    from ponto.services.cartorio import julgar_colab\n    from escala.models import CelulaDia\n    ini, fim = janela_competencia(empresa, mes, ano)\n    hoje = hoje or fim + datetime.timedelta(days=1)\n    gerar_celulas_periodo(ini, fim, hoje=hoje, colaborador_id=colab.id)\n    cels = list(CelulaDia.objects.filter(colaborador=colab, data__range=(ini, fim)).order_by('data'))\n    if not cels:\n        return 0\n    out = defaultdict(int)\n"
-    },
-    {
-      "nome": "MUT_OS6_CARTORIO_NAMESPACE_DA_BASE",
-      "arquivo": "app/ponto/tests/test_os6_turno_aberto_saida.py",
-      "antes": "        ambiente = dict(\n            dt=dt, hashlib=hashlib, Counter=Counter, VIVOS=VIVOS, _tl=N(), _tz=tz, _tx_fecho=transacao,\n            carimbar=carimbar, chamados_que_falam_de_batida=lambda c: {dia.isoformat(): chamados},\n            versao_para=lambda *a: None, sem_adesao_no_horizonte=lambda *a: False, com_insumo_dia_sem_trabalho=com_insumo_dia_sem_trabalho,\n            emissao_no_horizonte=lambda *a: False, parcial_so_lista=lambda *a: False,\n            fatos_do_status=lambda *a, **kw: {}, insumos_da_ata=lambda *a: (True, len(batidas) == 2),\n            aplicar_precedencia_na_celula=Mock(), _MOTIVO_REJEICAO_NAO_PROTESTO='nao_protesto',\n        )\n        extrair(CARTORIO, {'ata_do_dia', 'lampadas_do_dia', '_carimbar_isencao', 'dispensar_por_ausencia',\n                          'ata_deste_julgamento', 'veredito_deste_julgamento', 'julgar_celula', 'julgar_colab',\n                          '_julgar_colab_corpo', '_dia_novo_no_ato', 'contadores', 'impressao_insumos',\n                          '_cob_parcial_da_impressao', '_ata_ate_o_teto', 'julgada_antes_deste_julgamento',\n                          'VERSAO_RAZAO_SOBRA', 'medir_razoes_sobras'},\n                ambiente, fonte_real(CARTORIO))\n",
-      "depois": "        ambiente = dict(\n            dt=dt, hashlib=hashlib, VIVOS=VIVOS, _tl=N(), _tz=tz, _tx_fecho=transacao,\n            carimbar=carimbar, chamados_que_falam_de_batida=lambda c: {dia.isoformat(): chamados},\n            versao_para=lambda *a: None, sem_adesao_no_horizonte=lambda *a: False, com_insumo_dia_sem_trabalho=com_insumo_dia_sem_trabalho,\n            emissao_no_horizonte=lambda *a: False, parcial_so_lista=lambda *a: False,\n            fatos_do_status=lambda *a, **kw: {}, insumos_da_ata=lambda *a: (True, len(batidas) == 2),\n            aplicar_precedencia_na_celula=Mock(), _MOTIVO_REJEICAO_NAO_PROTESTO='nao_protesto',\n        )\n        extrair(CARTORIO, {'ata_do_dia', 'lampadas_do_dia', '_carimbar_isencao', 'dispensar_por_ausencia',\n                          'ata_deste_julgamento', 'veredito_deste_julgamento', 'julgar_celula', 'julgar_colab',\n                          '_julgar_colab_corpo', '_dia_novo_no_ato', 'contadores', 'impressao_insumos',\n                          '_cob_parcial_da_impressao', '_ata_ate_o_teto', 'julgada_antes_deste_julgamento'},\n                ambiente, fonte_real(CARTORIO))\n"
-    }
-  ]
-}
-=== FIM ===
-
-- `MUT_FOLHA_ACUMULADOR_DEFAULTDICT` é morto pelo teste novo `test_materializar_e_julgar_acumula_razao_da_sobra`. Com o mutante em memória, `defaultdict(int)` entrega `0` para `sobras_por_razao`, e a soma com `Counter` lança `TypeError`. `app/folha/tests/_celulas.py:25`, `app/folha/tests/test_celulas_acumulador_sem_banco.py:15`, `app/ponto/services/cartorio.py:1164`.
-- `MUT_OS6_CARTORIO_NAMESPACE_DA_BASE` é morto pelos oito testes de OS6 que já existiam na base, incluindo `test_RED_42148_saida_religa_no_corte_carimba_e_fecha_antes_da_baixa`. Esse caso detecta a falha do receiver depois que `contadores()` lança `NameError` por falta de `Counter` no ambiente extraído. O teste novo da folha passou com este mutante. A reversão cobre o bloco `ambiente`/`extrair`, e o import de `Counter` fica fora do trecho. `app/ponto/tests/test_os6_turno_aberto_saida.py:91` (base `027e07fb7`), `app/ponto/tests/test_os6_turno_aberto_saida.py:2`, `app/ponto/tests/test_os6_turno_aberto_saida.py:273`, `app/ponto/tests/test_os6_turno_aberto_saida.py:613`, `app/ponto/services/cartorio.py:2079`, `app/folha/tests/test_celulas_acumulador_sem_banco.py:29`.
-
-Os nove casos do recorte c2 passaram no HEAD. Na rodada adicional, dois casos de renderização ficaram sem validação porque o ambiente não tinha `django.template`. A correspondência com os 14 caídos informados é [nao verificado]. `app/folha/tests/test_celulas_acumulador_sem_banco.py:15`, `app/ponto/tests/test_os6_turno_aberto_saida.py:91`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:408`.
-
-A lista inclui a bateria de fonte, lavra, leitores e PDF, os contratos do horizonte e dos leitores e os inventários que exercitam a fixture na v5. `app/escala/tests/test_razao_sobra_fonte.py:101`, `app/ponto/tests/test_razao_sobra_lavra.py:109`, `app/ponto/tests/test_razao_sobra_leitores.py:131`, `app/ponto/tests/test_razao_sobra_porta_pdf.py:179`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:391`, `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:148`, `app/ponto/tests/test_o219_versao_da_regra.py:79`, `app/ponto/tests/test_e3_isento_na_impressao.py:103`, `app/chamados/tests/test_e1_v6_horizonte.py:36`, `app/escala/tests/test_contract_juiz_escala.py:164`, `app/colaboradores/tests/test_calendario_le_dia_pago.py:276`, `app/colaboradores/tests/test_espuria_tela_retratar_orfa.py:43`, `app/ponto/tests/test_impar_em_aberto.py:94`, `app/folha/tests/test_inventario_competencia.py:237`, `app/ponto/tests/test_inventario_escala.py:160`, `app/ponto/tests/test_inventario_escala.py:242`.
-
-=== MOD ===
-chamados.tests.test_e1_v6_horizonte colaboradores.tests.test_calendario_le_dia_pago colaboradores.tests.test_espuria_tela_retratar_orfa escala.tests.test_contract_juiz_escala escala.tests.test_razao_sobra_fonte folha.tests.test_celulas_acumulador_sem_banco folha.tests.test_inventario_competencia ponto.tests.test_c7_razao_sobra_sem_banco ponto.tests.test_e3_isento_na_impressao ponto.tests.test_impar_em_aberto ponto.tests.test_inventario_escala ponto.tests.test_o219_versao_da_regra ponto.tests.test_os6_turno_aberto_saida ponto.tests.test_razao_sobra_c11_sem_banco ponto.tests.test_razao_sobra_lavra ponto.tests.test_razao_sobra_leitores ponto.tests.test_razao_sobra_porta_pdf
-=== FIM ===
-MUTANTES: n=2
-
-_10059 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10063 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
