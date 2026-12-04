@@ -1,4 +1,8 @@
-VAGAS (10:26, COLHE): Codex 4/4 (1 RAZAO-DA-SOBRA espelho_c8 construtor (espinha); 2 SUITE-POR-IMPACTO c8 construtor; 3 RAMO2-HERANCA-VAO c22_recomp construtor (espinha); TELA-LINK-CALENDARIO mapa1 leitura) | esperam vaga: INVENTARIO-GERADOR c8 (bloqueia 1) | Opus: ACORDA final c3h | Suite: DIA inteira_f5, SMOKE inteira_c9 | paradas: E4B (PAREI ! MAIN-ESCALA), F8-APPLY (PAREI ! porta recusa comp 11)
+RESPONDIDA por PRE-APROVADO (b) (10:35; censo_c1 fechado rc 0, brief promovido a logs/ORDEM-PONTEIRO-0312-2200/brief_c1.md, construtor opus em wt-ordem-ponteiro-103341): PAREI: censo-ORDEM-PONTEIRO-0312-2200 | espera Codex
+
+RESPONDIDA por PRE-APROVADO (b) (10:35; mapa1 rc 0, brief_c1.md, construtor c1 passou o PRE_CHECK pid=2952591): PAREI: censo-TELA-LINK-CALENDARIO | espera Codex
+
+VAGAS (10:35, ACORDA-POUSA): Codex 4/4 (1 TELA-LINK-CALENDARIO c1 construtor pid 2952591; 2 SUITE-POR-IMPACTO c8 construtor pid 2938707; 3 RAMO2-HERANCA-VAO c22_recomp construtor pid 2932595 (espinha); 4 RAZAO-DA-SOBRA espelho_c8 (espinha)) | esperam vaga: INVENTARIO-GERADOR c8 | Opus: ORDEM-PONTEIRO c1 construtor (wt-ordem-ponteiro-103341) e LEIS-NA-VOLTA c3 construtor (wt-leis-c3-103341), raias disjuntas | Verificador: SMOKE-CHROMIUM-ENCERRA-0 ver_c9 pid 2945712 | Suite: DIA inteira_f5 a lancar
 PAREI: ! MAIN-ESCALA-0412-1020 premissa nao fecha: a main esta VERDE (o teste --only sobre 2100e1080 = Ran 1 OK, pista3 job 1204102055_2100e108, logs/MAIN-ESCALA/only1/r.log); o NameError _emitir_eventos_das_folgas_reescritas (celula.py:699) nasce do DIFF DA E4B (helper novo celula.py:1013 + chamada em editar_dia) x o selo sem banco da ESCALA que carrega editar_dia com namespace FECHADO (test_escala_nao_descreve_c5_sem_banco.py:52 base.carregar({editar_dia,_estado_da_edicao})); CLASSIFICACAO: so TESTE (prod nao tem a chamada; com a E4B o helper e de modulo). Cura = volta C4 da E4B acrescentando o helper ao namespace do selo (como a C3 fez em test_cadastro_futuro_*), e o aval PROIBE mexer na E4B; relancar a inteira sem cura repete o ERROR deterministico | espera Ronald (libera C4 da E4B?)
 PAREI: ! F8-PASSIVO-0412-1000 condicao nao fecha: a porta que ja existe (backfill_fio_morto_e4b --aplicar) RECUSA a comp 11 em 04/12 (app/chamados/management/commands/backfill_fio_morto_e4b.py:302; janela app/ponto/janelas.py:10-63; logs/E4C-F8-FILA-POS-POUSO/mapa_f8_apply/r.md); mapa feito: universo passivo_sem_linha comp 11 = 42 (emp2 34, emp3 8, emp4 0), 26 seguram a folha, col407 29/10 pergunta 51727 dentro com segura_folha=sim (logs/E4C-F8-FILA-POS-POUSO/sonda_comp11/r.md); abrir a porta para a comp 11 e mudar a guarda dela, fora do literal do aval (PROIBIDO porta nova) | espera Ronald (libera a porta existente aceitar a comp 11, ou outro caminho?)
 RESPONDIDA por RAMO2-6H-E-PISTA3-0412-0930 (09:30): PAREI: ! motor_calculo_v2.py:2607 (RAMO2-HERANCA-VAO: codigo 0 <= _gap_h <= 6 x RAMO2-LEI-A '< 6 h' CORTES.md:657; 21.600 s exatas herdam; testes test_ramo2_heranca_vao.py:346/:827 esperam a heranca; fora do ! literal do RAMO2-1621; logs/RAMO2-HERANCA-VAO/lei_6h/r.md) | espera Ronald -- nao segura o pouso da :1621
@@ -12533,6 +12537,14 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**04/12 10:36:58 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a968b17a6a (249 car., na trilha privada)
+
+**04/12 10:34:55 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:170d75bf08 (477 car., na trilha privada)
+
+**04/12 10:33:58 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:10e5706967 (41 car., na trilha privada)
+
+**04/12 10:31:10 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:7ef7eed5d5 (46 car., na trilha privada)
+
 **04/12 09:47:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f73ce3cadd (150 car., na trilha privada)
 
 **04/12 09:16:04 disjuntor (NEGOU B3-MERGE)** -- agente principal -- Bash -- alvo sha1:2293432b8f (187 car., na trilha privada)
@@ -18758,6 +18770,14 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 10:26 AVAL OS5-NA-FRENTE-2911-1030 recebido (logs/AVAIS-1515/os5_na_frente_2911_1030.txt, PROMPTS): ORDEM-VIVA-2911-1030 escrita (marcador movido da 0950, RAIAS: PAR > RAIZ-DA-DISPUTA-17-SEM-PORTA > FIM-DE-SEMANA-JA-OS-6-DO-RETRATO > DIA ...). DESPACHO OS5-NA-FRENTE-2911-1030: OS6 col246/col327/col97 (Resolver dia x retentor) -> Codex sonda+leitura logs/FIM-DE-SEMANA-JA-OS-6-DO-RETRATO/os6-1030/ | col265/col476 -> Codex dossie+sonda logs/RAIZ-DA-DISPUTA-17-SEM-PORTA/DOSSIE-1030/ | cura -> Codex construtor da obra dona depois do dossie.
 - 10:27 colhido DESLIGADO-PORTA-DO-CHAMADO c16/inteira/r.rc (10:25) rc=1: Ran 18551 FAILED (failures=5) todas no selo E4B (test_e4b_c12_selo x2, test_e4b_c12_base_sitio_mudou x3): 'sitio S20 ausente' -- a c15 trocou a literal 'fechado' por decidir(...).novo_estado em desligamento.py:296-297 e o mapa e4b_c12_sitios.json S20 ancora o texto antigo (c14 inteira OK). Cura = c17 Codex re-ancora o S20 sem afrouxar (brief logs/DESLIGADO-PORTA-DO-CHAMADO/c17/q.md), lanca no portao (load5 7,2).
 - 10:27 PUXADA DESLIGADO-PORTA-DO-CHAMADO c17 -> vaga 1 (0 vagas vivas, portao nao se aplica): re-ancorar S20 no e4b_c12_sitios.json.
+- 10:35 colhido SMOKE-CHROMIUM-ENCERRA-0 inteira_c9/r.rc (10:27) rc=0: inteira verde; verificador ver_c9 lancado (pid 2945712), pouso mao dupla se verde
+- 10:35 colhido TELA-LINK-CALENDARIO mapa1/r.rc (10:23) rc=0: RESUMO achado lido (12 pontos que abrem chamado, pilula sem envelope _calendario_grade.html:115); brief_c1.md promovido
+- 10:35 DESPACHO TELA-LINK-CALENDARIO: mapa1 -> Codex | c1 construtor -> Codex | verificador final -> Codex (mao dupla)
+- 10:35 PUXADA TELA-LINK-CALENDARIO c1 -> vaga 1 (construtor Codex sobre cef444531, pid 2952591; RED primeiro: calendario 1219 01/11 -> chamado 36424 -> Voltar)
+- 10:35 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA selos_c3h/r.rc (09:38) rc=0 e inteira_c3h/r.rc (09:47) rc=0
+- 10:35 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA pouso_c3h/r.rc (10:30) rc=0: NO AR merge cef444531 deploy ok 10:30:43 (aval ACORDA-POUSA-0412-1030, pouso proprio, sem nova volta)
+- 10:35 DESPACHO LATERAIS-ACORDA (2): ORDEM-PONTEIRO c1 -> opus construtor (wt-ordem-ponteiro-103341, bin/hook_stop_fila1.py + selo + BACKLOG :8/:9) | LEIS-NA-VOLTA c3 -> opus construtor (wt-leis-c3-103341 = cef444531 + c1 7d4d5b308 + c2 5e969d8b2; cura final_c2 pelo CINCO (4): abertura exige so leis lidas, c5t real verde) ; arquivos disjuntos; DISJUNTOR-B3-TARDIO depois da LEIS
+- 10:35 PRE-APROVADO (b): PAREI censo-ORDEM-PONTEIRO (o disjuntor recusou o 1o Agent sem brief) RESPONDIDA pelo brief_c1.md promovido do censo_c1
 - 10:30 colhido DESLIGADO-PORTA-DO-CHAMADO c17/r.rc (10:29) rc=0: S20 re-ancorado (so o campo novo), 17 testes do selo verdes sem banco, mutante S20 vermelho; commit ca84a4590. Inteira c17 lancada em logs/DESLIGADO-PORTA-DO-CHAMADO/c17/inteira/.
 - 10:30 PUXADA FERIADO-L097-MOTOR c5 -> vaga 1 (0 vagas vivas; RAIZ-17 e OS6 em dossie, PAR travada por RAMO2-B/HERANCA, DIA por pre-requisito): brief logs/FERIADO-L097-MOTOR/c5/q.md.
 - 10:32 colhido CODEX-FAZ-TUDO-WRAPPER-2 c7/selo_test_codex_sonda.rc (10:32) rc=0 e c7/selo_test_codex_limite.rc (10:32): selos do agente opus c7 em curso (aed8d3cbed4ff418e), a entrega e dele.

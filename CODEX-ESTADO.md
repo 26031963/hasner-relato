@@ -1,7 +1,102 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 10:23** · publicado em **04/12/2026 10:27** (UTC-3)
+> Ultima resposta processada: **04/12/2026 10:32** · publicado em **04/12/2026 10:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 10:32 · sessao 1298a3a5e570 · SMOKE-CHROMIUM-ENCERRA-0 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: aplicar o prazo aos lançamentos restantes e provar os REDs por regra | onde: app/core/tests/test_smoke_retratar_1366.py:97
+
+Os sete arquivos da cópia batem com os blobs do delta fornecido, e `bin/mao_unica.py` classifica os sete caminhos como **mão dupla**. A identidade do HEAD e da branch é [nao verificado]. O anexo registra GREEN `rc=0` e inteira `OK` com 18.813 testes, 95 skips e 46 falhas esperadas. `delta.diff:1`, `bin/mao_unica.py:220`, `red_placar.txt:1`, `inteira.txt:1`, `inteira.txt:2`.
+
+### 1. Prazo por grupo e censo em `app/`
+
+**Bloqueio 1.** Os quatro lançamentos do delta usam prazo por grupo. São três de 120 s, `abre()`, clique de feriado e clique de ausência, e um de 60 s, o selo Node com dublê CDP. Os caminhos Node passam pelo `spawn` do mesmo driver. O censo por chamadas de processo, executáveis e flags encontrou **28 outros lançamentos diretos de Chromium** com `subprocess.run(timeout=120)` e sem morte por grupo. `app/core/tests/test_smoke_chromium.py:115`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:566`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:571`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:161`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:154`, `app/core/tests/smoke_feriado_chromium.js:18`, `app/core/tests/test_smoke_retratar_1366.py:97`.
+
+Os 28 pontos sem prazo por grupo, com os arquivos relativos à pasta indicada:
+
+- `app/core/tests/` — `test_smoke_retratar_1366.py:97`, `test_selo_popover_acao.py:160`, `test_smoke_clique_console_sininho.py:75`, `test_smoke_clique_comunicado_criar.py:71`, `test_smoke_clique_comunicado_encerrar.py:72`, `test_smoke_clique_comunicado_confirmar.py:72`, `test_smoke_clique_quadro_setores_api.py:79`, `test_smoke_clique_ficha_usuario_acao.py:91`, `test_smoke_clique_ficha_setor_acao.py:91`, `test_smoke_clique_feriado_form.py:75`, `test_smoke_clique_excluir_feriado.py:77`, `test_smoke_clique_grupo_criar.py:78`, `test_smoke_clique_grupo_salvar.py:85`, `test_smoke_clique_ia_perguntar.py:89`, `test_smoke_clique_criar_usuario_ad.py:77`, `test_smoke_clique_criar_setor_ad.py:76`, `test_smoke_clique_sindicato_p5h.py:86`, `test_smoke_clique_vincular_setor_usuario.py:71`.
+- `app/pautas/tests/` — `test_smoke_clique_pauta_lida.py:112`, `test_smoke_clique_pauta_feita.py:95`, `test_smoke_clique_pauta_cancelar.py:91`, `test_smoke_clique_pauta_escrever.py:110`.
+- `app/escala/tests/` — `test_smoke_clique_wizard_preview.py:98`, `test_smoke_clique_folga_calendario.py:197`.
+- `app/chamados/tests/` — `test_smoke_clique_regularizacao_criar.py:71`, `test_smoke_clique_regularizacao_add_item.py:78`, `test_smoke_clique_regularizacao_del_item.py:68`.
+- `app/ponto/tests/` — `test_smoke_clique_tipo_ausencia.py:97`.
+
+Há também dois lançamentos de Node para avaliar JS sem navegador, ambos com `subprocess.run(timeout=60)`. O `spawn` instrumentado do selo delega a chamada do driver ao dublê. `app/core/tests/test_ia_perguntar_rbac.py:210`, `app/core/tests/test_sw_offline_fallback.py:72`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:138`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:156`.
+
+### 2. Morte do grupo e diagnóstico
+
+- O helper cria sessão própria e, no prazo, envia `SIGKILL` ao grupo. O selo do neto exige o `AssertionError` com o cenário `neto com pipe`, a mensagem que o neto deixou no stdout e retorno em menos de 4 s. O neto tem um alarme próprio de 6 s, então apelar para esse alarme derruba o teste. O diagnóstico do neto usa o nome do cenário. O do filho CDP inclui PID e cenário se ele continuar vivo 1 s após `fim`. Descendentes que saiam do grupo no Chromium real são [nao verificado]. `app/core/tests/smoke_processo.py:12`, `app/core/tests/smoke_processo.py:20`, `app/core/tests/smoke_processo.py:30`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:25`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:33`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:123`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:162`.
+- O driver publica uma vez, envia `SIGTERM` ao filho e ignora novos dados CDP após o veredito. Antes de `fim`, o erro CDP vira `motivo`, que os leitores de feriado e ausência verificam. O `abre()` direto lê DOM e erros de console e descarta o código de saída. `app/core/tests/smoke_feriado_chromium.js:37`, `app/core/tests/smoke_feriado_chromium.js:47`, `app/core/tests/smoke_feriado_chromium.js:56`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:577`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:165`, `app/core/tests/test_smoke_chromium.py:123`.
+- **Zero `try/except` novos.** Há um `try/finally` para cancelar e juntar o timer e um `suppress(ProcessLookupError)` para a corrida em que o grupo já acabou. O helper marca a expiração antes do sinal e ainda acusa o prazo nesse caso. As duas chamadas `.catch(...)` acrescentadas no JS encaminham erros a `falha`. `app/core/tests/smoke_processo.py:16`, `app/core/tests/smoke_processo.py:24`, `app/core/tests/smoke_processo.py:30`, `app/core/tests/smoke_feriado_chromium.js:80`, `app/core/tests/smoke_feriado_chromium.js:141`.
+
+### 3. RED e mutantes
+
+**Bloqueio 2.** O placar mostra 13 falhas em `MUT_SEM_KILL` e uma em `MUT_KILL_SO_FILHO`, a do neto com stdout aberto. Entre os 16 casos do selo, os dois `saida-prematura` ficam fora das falhas listadas de `MUT_SEM_KILL`, assim como o caso do neto. Nos dois primeiros, o dublê já saiu com código 7 antes de `fim`, então retirar o sinal do driver não afeta o contrato exercitado. O código exato dos mutantes e as asserções que produziram as 13 falhas são [nao verificado]. `red_placar.txt:2`, `red_placar.txt:16`, `red_placar.txt:17`, `app/core/tests/chromium_cdp_de_teste.py:57`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:39`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:182`.
+
+Há uma lacuna demonstrável por leitura. Se retirar só o tratamento de `Page.navigate.result.errorText`, os casos do selo continuam com as mesmas entradas, pois o dublê só devolve `result: {}` para navegação ou retém essa resposta. Também falta entregar um erro Fetch depois de um **`fim` de sucesso**. O caso `erro-cdp-leitura-posterior` entrega o erro depois de `pronto`, mas antes da confirmação de navegação e, portanto, antes de `fim`. A execução desses mutantes específicos é [nao verificado]. `app/core/tests/smoke_feriado_chromium.js:64`, `app/core/tests/smoke_feriado_chromium.js:82`, `app/core/tests/chromium_cdp_de_teste.py:47`, `app/core/tests/chromium_cdp_de_teste.py:62`, `app/core/tests/chromium_cdp_de_teste.py:90`.
+
+### 4. Relógio e imports
+
+Apliquei o detector do selo aos seis Python do delta e obtive zero ocorrências. O teste novo mede duração com `monotonic()` e usa `sleep` e alarmes para controlar o dublê. A leitura estática encontrou zero imports sem referência nos seis Python. A execução direta do Ruff é [nao verificado]. `app/core/tests/test_selo_teste_sem_relogio.py:24`, `app/core/tests/test_selo_teste_sem_relogio.py:32`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:19`, `app/ruff.toml:5`, `app/core/tests/test_contract_esmeril.py:22`.
+
+### 5. Leitores
+
+- `chromium_cdp_de_teste.py` é executado pelo selo de encerramento e também entra como texto no censo de portas pelo glob `*chromium*.py`. O selo passa o cenário no ambiente e o dublê usa os descritores 3 e 4 do driver. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:154`, `app/core/tests/chromium_cdp_de_teste.py:97`, `app/core/portas_da_tela.py:74`.
+- `smoke_processo.py` tem quatro importadores funcionais, `test_smoke_chromium.py`, clique de ausência, clique de feriado e o selo de encerramento. O retorno preserva `returncode`, `stdout` e `stderr` para esses leitores. `app/core/tests/test_smoke_chromium.py:49`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:16`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:20`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:10`, `app/core/tests/smoke_processo.py:35`.
+- `smoke_feriado_chromium.js` é executado pelos dois smokes de clique via `CHROMIUM_JS` e lido e compilado pelo selo. A leitura encontrou argumentos e formato do veredito compatíveis nesses chamadores. O único chamador encontrado de `_mede` do feriado já passa `cenario=`. O anexo da inteira dá o resultado agregado, e a execução individual de cada leitor é [nao verificado]. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:34`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:763`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:161`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:149`, `app/core/tests/smoke_feriado_chromium.js:10`, `app/core/tests/smoke_feriado_chromium.js:39`, `inteira.txt:2`.
+
+## 04/12 10:32 · sessao f39fa462183a · SUITE-POR-IMPACTO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir a suíte e o RED-CERTO, opus verificar a c8 | onde: bin/suite_impacto_mapa.py:86, bin/suite_impacto.py:218, bin/tests/test_suite_impacto.py:242
+
+- O gerador atribui `F *` a módulos que usam executores externos diretamente ou pelo fecho de imports locais. Os três contratos citados no anexo ganharam `F *` na sonda da cópia. `bin/suite_impacto_mapa.py:86` `bin/suite_impacto_mapa.py:129` `bin/tests/test_suite_impacto.py:264`
+- O seletor consulta `F` exato e `F *` para arquivos do `app/`, inclusive Markdown. Na sonda com diff simulado e vínculos gerados da cópia, `app/docs/MAPA-JUIZES.md` selecionou `ponto.tests.test_guardas_par_relampago`. O mapa passou a `impacto-v4` para que mapas sem esses vínculos peçam `INTEIRA`. `bin/suite_impacto.py:18` `bin/suite_impacto.py:39` `bin/suite_impacto.py:218` `app/ponto/tests/test_guardas_par_relampago.py:37`
+
+**RED local.** Os nove métodos dirigidos deram **15 falhas de asserção e zero erros** na base. Com a cura, passaram os **33 métodos** exercitados do mapa e do seletor. A fixture de ciclo e os controles da dispensa já existente passaram na base e falharam com seus mutantes. `bin/tests/test_suite_impacto.py:242` `bin/tests/test_suite_impacto.py:293` `bin/tests/test_suite_impacto.py:347` `bin/tests/test_suite_impacto.py:441`
+
+| Mutação em memória | Falhas |
+|---|---:|
+| Retirar a detecção de executores externos. `bin/tests/test_suite_impacto.py:242` `bin/tests/test_suite_impacto.py:264` | 7 |
+| Detectar executores só nos módulos de entrada, ignorando helpers. `bin/tests/test_suite_impacto.py:255` | 1 |
+| Restringir a geração de `F` exato a `.py`. `bin/tests/test_suite_impacto.py:303` | 1 |
+| Restringir a leitura de `F` exato a `.py`. `bin/tests/test_suite_impacto.py:347` | 2 |
+| Restringir a seleção por `F` exato a Python. `bin/tests/test_suite_impacto.py:347` | 2 |
+| Restringir a seleção por `F *` a Python. `bin/tests/test_suite_impacto.py:347` | 2 |
+| Retirar a dispensa de `app/docs/` sem leitor. `bin/tests/test_suite_impacto.py:357` | 2 |
+| Dispensar todo arquivo não Python, inclusive fora de `app/docs/` e sem leitor. `bin/tests/test_suite_impacto.py:367` | 1 |
+| Descartar arestas para módulos já visitados. A fixture usa duas entradas e uma fonte distinta em cada lado do ciclo. `bin/tests/test_suite_impacto.py:293` | 1 |
+| Voltar a aceitar `impacto-v3`. `bin/tests/test_suite_impacto.py:441` | 1 |
+
+O commit ficou pendente pela proibição expressa no brief. Certificação integral e publicação do mapa na pista [nao verificado]. [nao verificado]
+
+`LEI-AKITA: origem=bin/suite_impacto_mapa.py:86 e bin/suite_impacto.py:218, testemunha=app/escala/tests/test_tripwire_fase_declarada.py:10 e app/ponto/tests/test_guardas_par_relampago.py:37, RED=bin/tests/test_suite_impacto.py:242, :255, :293, :347, :357, quem-mais-le=bin/vizinhos_da_volta.py:33 e bin/volta_intermediaria.sh:41, juizes novos=0, padrao=n/a (instrumento)`
+
+## 04/12 10:30 · sessao 0f62fda65839 · RAMO2-HERANCA-VAO · construtor · origem=Code
+
+Resolvi os dois conflitos da c22. O fechamento aceita `calcular_devido`, `_empresas_do_lote` e `agora`. A catraca mediu **9 pareadores, 75 derivações de dia, A1=6 e B1=72**. Os 36 testes da catraca passaram em memória, e a busca por marcadores de conflito retornou zero ocorrências. [r.md:5](/home/ronald/wt-codex-ramo2-heranca-vao-101859/app/r.md:5) · [r.md:9](/home/ronald/wt-codex-ramo2-heranca-vao-101859/app/r.md:9) [nao verificado]
+
+**RED-CERTO.** Com dublês de ORM, o cenário do Ramo 2 passou na árvore recomposta e falhou com a guarda de `d117a1ea9`, que deixou pendentes os 300 minutos do par das 03h. O mutante apaga em memória a guarda de feriado e seu `return`. Com ele, o par das 14h também ficou pendente por 480 minutos. Na Porta, o resultado esperado na base é 4 h de HE100-feriado em vez de 8 h. O controle, o RED e o mutante no banco de teste ficam para o Code **[não verificado]**. [r.md:33](/home/ronald/wt-codex-ramo2-heranca-vao-101859/app/r.md:33)
+
+**Arquivos tocados**
+
+- [app/ponto/services/fechamento.py:573](/home/ronald/wt-codex-ramo2-heranca-vao-101859/app/ponto/services/fechamento.py:573)
+- [app/core/tests/test_medida_turno_do_par.py:111](/home/ronald/wt-codex-ramo2-heranca-vao-101859/app/core/tests/test_medida_turno_do_par.py:111)
+- [app/ponto/tests/test_feriado_um_juiz_porta.py:1240](/home/ronald/wt-codex-ramo2-heranca-vao-101859/app/ponto/tests/test_feriado_um_juiz_porta.py:1240)
+- [app/ponto/tests/test_ramo2_heranca_vao.py:101](/home/ronald/wt-codex-ramo2-heranca-vao-101859/app/ponto/tests/test_ramo2_heranca_vao.py:101)
+- [app/ponto/tests/feriado_um_juiz_mutantes.py:463](/home/ronald/wt-codex-ramo2-heranca-vao-101859/app/ponto/tests/feriado_um_juiz_mutantes.py:463)
+- [app/r.md:1](/home/ronald/wt-codex-ramo2-heranca-vao-101859/app/r.md:1)
+
+`LEI-AKITA: origem=app/ponto/motor_calculo_v2.py:2668 e app/ponto/motor_calculo_v2.py:1621, testemunha=dia_da_jornada publicado em app/ponto/motor_calculo_v2.py:2667, RED=app/ponto/tests/test_feriado_um_juiz_porta.py:1240 e app/ponto/tests/test_ramo2_heranca_vao.py:101 com mutante em app/ponto/tests/feriado_um_juiz_mutantes.py:463, quem-mais-le=app/ponto/services/espelho.py:418 e app/ponto/services/dia_pago.py:132, juizes novos=0, padrao=Single Source of Truth`
+
+## 04/12 10:30 · sessao b9bb38e50064 · RAZAO-DA-SOBRA · construtor · origem=Code
+
+A c8 está na cópia. O [r.md](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:1) contém a triagem das 24 linhas, os arquivos tocados e as provas locais.
+
+- O GET de justificativas lê os abertos publicados pelo espelho mensal, inclusive FT. O mutante que repõe `len(E) > len(S)` voltou a oferecer um dia fechado e a omitir a FT aberta. [API](/home/ronald/wt-codex-razao-da-sobra-181451/app/api/views.py:2018) · [RED](/home/ronald/wt-codex-razao-da-sobra-181451/app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:68) [nao verificado]
+- O PDF recorta as datas às linhas impressas. O mutante que copia a lista inteira do espelho voltou a incluir hoje. [PDF](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/pdf_espelho.py:521) · [RED](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_razao_sobra_c11_sem_banco.py:265)
+- Dos 24 registros, 11 são de `test_feriado_um_juiz`. A sonda isolou a consulta introduzida pela c3 que escapava do dublê. A fixture passou a alimentar essa fronteira com as asserções originais. [Ferido e prova](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:33) · [Fixture](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_feriado_um_juiz.py:388) [nao verificado]
+
+Passaram **52 testes em memória e 43 selos com a base de asserções do `unittest`**. A sonda do calendário confirmou a retirada da montagem completa do espelho. O delta SQL, os três tetos, a suíte Django e a certificação por Code e opus ficam [nao verificado]. [Medição e verificação](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:50) [nao verificado]
 
 ## 04/12 10:23 · sessao 266f4a24f60e · TELA-LINK-CALENDARIO · leitura · origem=Code
 
@@ -693,129 +788,4 @@ Os zeros pressupõem que o bloco raspado preserva todas as linhas de contagem. O
 
 Quantidade de vãos de 6 h exatas efetivamente avaliados pelo MotorBase em produção, colaboradores envolvidos e efeito na apuração: [nao verificado].
 
-## 04/12 09:39 · sessao db106e200a31 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: Code roda RED-CERTO e GREEN dos tres modulos | onde: app/core/tests/smoke_processo.py:10
-
-Os quatro pontos de lançamento usam um helper que abre sessão própria, envia `SIGKILL` ao grupo no prazo e falha com o nome do cenário e o limite. O teste novo usa prazo de 2 s e um alarme independente de 6 s no neto para que o RED também termine. [Helper](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/smoke_processo.py:10) · [Teste do neto](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:19) [nao verificado]
-
-- `MUT_SEM_KILL` troca o callback de `fim` por um callback vazio. O RED exige falha do módulo de encerramento em menos de 900 s. [Caso A](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/r.md:16)
-- `MUT_KILL_SO_FILHO` troca `os.killpg(...)` por `processo.kill()`. O RED exige que o teste falhe na asserção de duração, pois o neto mantém o pipe aberto até seu próprio alarme. [Caso B](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/r.md:17) [nao verificado]
-
-A sintaxe dos cinco arquivos Python passou na checagem estática. A causa exata da trava do c8, os dois REDs e o GREEN dos três módulos seguem [nao verificado]. O censo e a LEI-AKITA estão no [r.md](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/r.md:5). [nao verificado]
-
-## 04/12 09:28 · sessao 77b0006eb0c9 · SUITE-POR-IMPACTO · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: cobrir leitores indiretos e provar a execução da INTEIRA pela volta | onde: bin/suite_impacto_mapa.py:73, bin/suite.sh:330
-
-**1. A c6 inclui os três exemplos, mas ainda pode omitir contratos.** Rodei o gerador v2 sobre a cópia e confirmei `F *` para `test_pdf_nao_calcula`, B5-j e `test_s5b_porta_unica`. Cada um passa a entrar no recorte quando seu módulo consta no inventário e o Python tocado chega à consulta de fontes. A cura de todos os itens do parecer final c5 fica **[nao verificado]**, pois o parecer integral não veio no dado fornecido. `app/relatorios/tests/test_pdf_nao_calcula.py:82`, `app/ponto/tests/test_tripwire_b5j_universo_de_apuracao.py:167`, `app/ponto/tests/test_s5b_porta_unica.py:33`, `bin/suite_impacto.py:219`
-
-Reproduzi uma omissão com código da cópia. `test_contract_texto_com_carimbo` varre `.py` por `core.censo_fonte.codigo_de`, que abre o arquivo em outro módulo. O gerador emite **zero `F`** para o contrato. Em memória, uma escrita sem carimbo inserida num ramo inalcançável de `furo_sem_canal.medir` fez o verificador do contrato acusar a linha 106. Com um registro `L` simulado para o teste que chama `medir`, o seletor devolveu o recorte com esse teste e omitiu o contrato. `app/chamados/tests/test_contract_texto_com_carimbo.py:148`, `app/core/censo_fonte.py:110`, `app/chamados/services/furo_sem_canal.py:105`, `app/chamados/tests/test_o66_furo_sem_canal.py:109`, `bin/suite_impacto_mapa.py:66`, `bin/suite_impacto.py:230`
-
-A guarda de memoização reconhece os decoradores importados diretamente e os qualificados por `functools`, inclusive aliases de importação. Em memória, `memo = lru_cache(maxsize=64)` seguido de `@memo` escapou, assim como `f = cache(f)`. A consulta de `F` também vem depois do descarte de `app/docs/`, portanto um `.py` modificado ali passa sem consultar os leitores. `bin/suite_impacto.py:124`, `bin/suite_impacto.py:219`
-
-**2. Censo estático por módulo.** Inventariei **2.583 módulos Python com definições `test*`**, dos quais **2.513** estão sob as `LABELS` da régua. A triagem encontrou **614 módulos com sinais de leitura de fonte**. Ao rodar o gerador v2 sobre esses módulos elegíveis, **585** receberam algum `F`, sendo **544** com `F *` e **41** só com vínculo por caminho. Os outros **29** se dividem em **7 dentro da régua sem `F`** e **22 fora das `LABELS`**. Um vínculo por caminho pode cobrir só parte do que o módulo lê. O total semântico de testes individuais que leem fonte e o total de vínculos do mapa noturno efetivo ficam **[nao verificado]**. O mapa real depende da descoberta do runner após a quarentena. `bin/regua.sh:23`, `bin/suite_impacto_mapa.py:56`, `bin/suite_impacto_mapa.py:145`, `bin/suite_impacto_runner.py:8`, `app/core/runner_quarentena.py:75`
-
-| Sinal estático, com sobreposição | Módulos | Com algum `F` |
-|---|---:|---:|
-| `ast.parse`, descontados os casos identificados de fonte sintética entre os candidatos sem vínculo | 374 | 370 |
-| `getsource`, `getsourcelines` ou `get_source` | 214 | 194 |
-| `glob` ou `rglob` de `.py` | 33 | 33 |
-| `open`, `read_text` ou `read_bytes` com indício de fonte Python | 357 | 355 |
-| Chamadas a `codigo_de` ou `linhas_de_codigo` | 32 | 25 |
-
-O filtro de leitura é uma triagem. Por exemplo, `ast.parse` também recebe strings de teste. Os números da coluna `F` vêm da regra efetiva do gerador. `app/chamados/tests/test_e4c_f5_item1_devolucao_ato_ou_coluna.py:32`, `bin/suite_impacto_mapa.py:56`, `app/core/censo_fonte.py:110`
-
-**Dentro da régua, sem `F`, na triagem:**
-
-- `app/chamados/tests/test_contract_autor_muda.py:40`, `app/chamados/tests/test_contract_pergunta_fato.py:21`, `app/chamados/tests/test_contract_texto_com_carimbo.py:161`
-- `app/chamados/tests/test_contract_via_muda.py:22`, `app/chamados/tests/test_contract_via_sem_declaracao.py:67`
-- `app/core/tests/test_contract_import_local_resolve.py:72`, `app/core/tests/test_contract_reciclagem.py:46`
-
-**Mais seis leitores indiretos confirmados fora dessa triagem, todos sem `F`:**
-
-- `app/chamados/tests/test_e1_v15g.py:141` e `app/chamados/tests/test_e3_item1b.py:224` leem pelo helper de `app/chamados/tests/test_e1_v15e_contrato_de_saida.py:333`.
-- `app/chamados/tests/test_e2_pergunta_so_ao_c6.py:216` chega a `inspect.getsource` por `app/chamados/tests/test_e4c_f5_guarda_reconciliador.py:45` e `app/chamados/tests/cortes_f2_f9_apoio.py:109`.
-- `app/chamados/tests/test_e4b_c12_base_sitio_mudou.py:54` chama a varredura de `app/chamados/tests/e4b_c12_ast.py:32`.
-- `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:29` e `app/chamados/tests/test_e4c_f5_voltaC_sitios.py:25` delegam a leitura a `app/chamados/tests/test_e4c_f5_selo_chamada.py:152`.
-
-**Fora das `LABELS`, os 22 da triagem ficam em `mensageria/nucleo/tests/`:**
-
-- `test_contract_host_do_tenant.py:74`, `test_eixo_dia.py:69`, `test_esmeril_haiku.py:36`, `test_estrategia_da_fila.py:195`, `test_fabrica_ligada.py:79`
-- `test_ferramenta_certificacao.py:41`, `test_ferramenta_chamados_em_competencia_trancada.py:34`, `test_ferramenta_contratos_estruturais.py:45`, `test_ferramenta_devices_por_plataforma.py:34`, `test_ferramenta_dia_da_frota.py:41`, `test_ferramenta_em_turno_agora.py:42`
-- `test_ferramenta_erro.py:7`, `test_ferramenta_ficha.py:39`, `test_ferramenta_legenda.py:27`, `test_ferramenta_pessoa.py:98`, `test_ferramenta_resolver_dia_recusado.py:33`, `test_ferramenta_senhas_provisorias.py:33`, `test_ferramenta_turno_invariante.py:47`
-- `test_haiku_argumenta.py:44`, `test_jornada_de_onde.py:77`, `test_pedido_de_lote.py:47`, `test_procedimentos_no_prompt.py:117`
-
-Os selos shell também ficam fora do mapa e têm execução própria na bateria de host. Dois exemplos que leem Python são `bin/tests/test_mapa_juizes.sh:21` e `bin/tests/test_ia_mapa_ferramentas.sh:12`. O censo semântico dos selos shell fica **[nao verificado]**. `bin/suite_impacto_host.sh:5`, `bin/suite_impacto_mapa.py:145`
-
-**3. Os REDs falham pelo motivo certo.** Executei os dois métodos em memória, com Git e E/S simulados. Os blobs dos instrumentos da c5 reconstruídos do delta conferiram com os do anexo. Na **c5**, os três subcasos AST falharam porque faltou `test_estrutura`, e o de memoização falhou porque saiu um recorte em vez de `INTEIRA`. Foram **4 falhas e 0 erros**. Na **c6**, os dois métodos passaram. Remover toda a inclusão `F` matou os três subcasos AST. Remover **só a inclusão por caminho** deixou todos verdes, pois o caso literal usa `read_text`, ganha `F *` também e ainda entra. Falta um caso em que a seleção dependa exclusivamente de `F <caminho>`. `bin/tests/test_suite_impacto.py:183`, `bin/tests/test_suite_impacto.py:217`, `bin/tests/test_suite_impacto.py:230`, `bin/suite_impacto_mapa.py:68`, `bin/suite_impacto.py:230`
-
-**4. A volta intermediária reconhece `INTEIRA`, mas a porta comum recusa sem `--motivo`.** `vizinhos_da_volta.py` delega ao seletor e o par gerador/leitor concorda em v2. Um v1 devolve `cabeçalho do mapa inválido`, que o seletor converte em `INTEIRA`. O mesmo caminho vale para a nova guarda de cache. A chamada intermediária envia `--volta` sem motivo. Executei a guarda real de `suite.sh` em memória com `_decisao=INTEIRA` e confirmei **rc 2** antes de rodar a suíte. O wrapper registra a volta como vermelha. A guarda já existia e o próprio selo de template espera rc 2, embora o contrato da obra diga que a volta sem mapa cai na inteira. A rota final com motivo tem passagem própria. `bin/vizinhos_da_volta.py:27`, `bin/suite_impacto.py:36`, `bin/suite_impacto.py:227`, `bin/suite_impacto.py:264`, `bin/volta_intermediaria.sh:39`, `bin/volta_intermediaria.sh:59`, `bin/suite.sh:266`, `bin/suite.sh:330`, `bin/tests/test_suite_impacto.py:395`, `app/docs/RELATO.md:652`
-
-O **ESTADO** lê recibos, marcos de janela e merges. A mudança de versão do mapa fica fora dessa interface. A medição real de inteiras por pouso fica **[nao verificado]**. `bin/gerar_estado.py:323`, `bin/suite_impacto_estado.py:9`, `bin/suite_impacto_estado.py:26`
-
-**5. Remendos e JUIZ-FECHADA.** No delta, **0 `try`, 0 `except` e 0 ocorrências** de `remendo`, `paliativo`, `contorno`, `fallback`, `gambiarra`, `workaround`, `hack`, `quebra-galho`, `tapa-buraco`, `hotfix` ou `shim`. **0 de 3 arquivos** tocam a JUIZ-FECHADA. Executei a função do wrapper sobre os três caminhos e conferi o texto do selo na base e na c6. `bin/suite_impacto.py:124`, `bin/suite_impacto_mapa.py:56`, `bin/tests/test_suite_impacto.py:133`, `bin/codex_pergunta.sh:278`, `bin/codex_pergunta.sh:332`
-
-## 04/12 09:28 · sessao 1928706d0b66 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: bloqueia 5 | proximo: corrigir os tres caminhos funcionais e comprovar impacto e p95 na arvore recomposta | onde: app/ponto/turnos.py:3095
-
-O diff está **vermelho**. Dos seis bloqueios do `ver_f4m`, três estão curados no recorte original, um está parcialmente curado e dois seguem sem comprovação. A leitura da cópia revelou mais dois defeitos de comportamento. O relato enumera os seis bloqueios originais em `app/docs/RELATO.md:647`.
-
-## Recomposição
-
-Conferi os 18 blobs de destino do `delta.diff`. Todos coincidem com a cópia, inclusive `ponto/turnos.py` (`fd0ee75d2`). No trecho em conflito, a cópia mantém a célula fornecida como autoridade dentro da janela declarada, inclui a escala geradora entre as candidatas, segmenta pelo vínculo do dia e reaproveita o DNA congelado. A carga histórica, o limite inclusivo `ate` e a reapresentação C13 também estão presentes. A preservação **integral** do que entrou entre a base antiga e `34be83b7b`, e do que estava em `a54efa4bb`, fica **[nao verificado]**. A cópia veio sem os objetos Git necessários à comparação. `app/ponto/turnos.py:1850`, `:1915`, `:1942`, `:3002`, `:3041`, `:3059`.
-
-O `ARQUITETURA.mmd` bateu com a renderização em memória. A comparação integral do `MAPA.md` exige o resolvedor de URLs do Django e fica **[nao verificado]**. `app/core/management/commands/gerar_diagrama.py:911`, `:921`, `:799`; `app/core/portas_da_tela.py:130`.
-
-## Os seis bloqueios do `ver_f4m`
-
-| Item | Veredito na cópia |
-|---|---|
-| 1. Impacto | **Aberto [nao verificado].** O relato registra a colheita de `impacto2`. O DIFF pareado, o resultado por competência e a vinculação ao hash recomposto não vieram no dado. `app/docs/RELATO.md:647`, `:665`, `:18221`. |
-| 2. p95 | **Aberto [nao verificado].** O comando existe e tem guarda de ensaio. O p95 comparativo não veio no dado. O tempo de `registrar_batida` é medido dentro de uma transação revertida, portanto exclui a lavra agendada em `on_commit`. Painel e fechamento da frota têm amostras próprias. `app/ponto/management/commands/medir_p95_juiz_unico.py:30`, `:54`, `:60`, `:89`, `:99`; `app/ponto/services/fechamento.py:1992`. |
-| 3. `anotar` julga o antes obsoleto | **Parcial.** O cenário original usa a linha relida sob trava e o save seguinte captura seu próprio antes. A guarda de `retratar_batida` ainda consulta a instância do chamador antes da trava. Em memória, duas cópias vivas da mesma marca produziram duas trilhas e a segunda trocou o carimbo de 12h por 13h. O RED existente altera o `tipo` da cópia, e o teste de idempotência relê a linha antes de repetir. `app/ponto/registro_batida.py:284`, `:302`, `:315`; `app/ponto/signals.py:36`; `app/ponto/tests/test_juiz_unico_eventos.py:759`, `:769`; `app/ponto/tests/test_porta_batida.py:66`. |
-| 4. Regularização como segundo escritor | **Curado no escopo auditado.** O lote chama `registrar_batida`, `anotar` e `apagar`. A trava dos donos antecede a verificação de disputa aberta. Os mutantes que devolvem o `save` e o `delete` diretos falharam por asserção. `app/chamados/services/regularizacao_ext.py:67`, `:104`, `:139`, `:157`; `app/ponto/tests/juiz_unico_eventos_mutantes.py:114`; `app/ponto/tests/test_juiz_unico_eventos.py:792`, `:805`. |
-| 5. C6 em lote sem corte | **Curado no C6.** O singular e o lote passam `ate=agora`. A carga filtra por `timestamp <= ate`, e o C6 recorta o resultado por `data_turno`. O RED distingue um segundo antes da saída do instante exato. `app/chamados/juizes.py:451`; `app/chamados/services/carga_pergunta_viva.py:161`; `app/ponto/turnos.py:3002`, `:3163`; `app/ponto/tests/test_juiz_unico_eventos.py:815`. |
-| 6. `par_completo` por recorte civil | **Curado no singular e na janela.** O singular encontra os dias pelos turnos que contêm as duas PKs. Ambos respeitam o instante informado. Os mutantes de recorte civil e de remoção do corte falharam por asserção. `app/ponto/turnos.py:2139`, `:2187`; `app/ponto/tests/juiz_unico_eventos_mutantes.py:129`; `app/ponto/tests/test_juiz_unico_eventos.py:831`, `:841`. |
-
-## Dois defeitos de comportamento na árvore recomposta
-
-- **Uma correção pode deixar uma competência sem lavra.** Reusei em memória o caso de dupla reivindicação do teste e movi a saída de 21h para 21h01. A PK continuou nos turnos de 23 e 24/10, que pertenciam a competências distintas. A porta entregou somente 24/10 e chamou somente a lavra de novembro. O mapa por PK sobrescreve o primeiro dia, e a assinatura empregada para detectar mudanças compara PKs e estado aberto. Mudar só o instante preserva essa assinatura. `app/ponto/tests/test_juiz_unico_eventos.py:282`; `app/ponto/turnos.py:2981`, `:3095`, `:3104`; `app/ponto/registro_batida.py:310`; `app/ponto/services/fechamento.py:1968`.
-- **O encerramento direto e em lote leem batida posterior ao corte.** Em memória, com turno previsto 08h–17h, entrada às 08h e saída às 18h, às 17h59 tanto `dia_encerrado` como `dias_encerrados` responderam encerrado. Com a geometria cortada às 17h59, o veredito foi aberto. A variante de `CargaDaJanela` também carrega os turnos sem `ate`, e o painel consome essa resposta. `app/ponto/tests/test_juiz_unico_eventos.py:841`; `app/ponto/turnos.py:2052`, `:2115`, `:3179`; `app/core/services/painel_op.py:327`.
-
-## Escritores, leitores e derivações
-
-| Dado | Escritor → leitores |
-|---|---|
-| `Batida.colaborador`, `timestamp`, `tipo`, `origem`, `canal` e demais campos de criação | `registrar_batida` cria. `anotar` altera os campos autorizados, incluindo `timestamp`, `tipo`, aprovação, retratação, foto, justificativa e pergunta de origem. `apagar` exclui. A carga histórica lê o universo apurável pelo colaborador, instante e `retratada_em`. O censo AST de `app/` encontrou as escritas atribuídas a `Batida` na porta. `app/ponto/registro_batida.py:119`, `:174`, `:238`, `:304`, `:353`, `:415`, `:425`; `app/ponto/turnos.py:2896`, `:3002`; `app/core/censo_escritas.py:701`. |
-| Versão anterior, dias afetados e projeções | `anotar` fornece `_batida_anterior_travada`, e o `pre_save` captura `_batida_anterior` quando necessário. O juiz escreve `_dias_salvamento`; o receiver de exclusão escreve `_dias_exclusao`. Núcleo, cartório e fechamento consomem os dias. O núcleo escreve `TurnoMaterializado`; o fechamento escreve o mensal e delega a lavra a `dia_pago`. `app/ponto/registro_batida.py:284`, `:369`; `app/ponto/signals.py:19`, `:36`, `:120`; `app/ponto/turnos.py:3112`; `app/ponto/nucleo.py:40`, `:61`; `app/ponto/services/fechamento.py:1051`, `:1245`, `:1300`; `app/ponto/services/dia_pago.py:394`. |
-| `data_turno`, mapa por PK e estado da regularização | O pareador produz `data_turno`; a mesma carga produz o mapa para espelho, painel e adesão. A regularização lê ação, alvo e horário, chama a porta da batida e grava `batida_alvo`, `aplicada_em`, referências de entrada/saída e o estado do lote. `app/ponto/turnos.py:1951`, `:2981`, `:3060`; `app/ponto/services/espelho.py:471`; `app/core/services/painel_op.py:330`; `app/colaboradores/services/pos_vinculo.py:37`; `app/chamados/services/regularizacao_ext.py:127`, `:166`, `:192`, `:201`. |
-
-O parecer por turno converge no mesmo pareador nesses caminhos. A dívida de juiz paralelo continua registrada em **102 sítios J, 65 escopos**, incluindo o degrau que deriva o dia civil de uma PK em `chamados/juizes.py`, no singular e no lote. O placar conserva a célula vermelha. Há ainda relógio fora da borda no `flip`, quando falta `TurnoMaterializado`, e no cartório acionado pelo signal, que lê o relógio novamente. `app/chamados/juizes.py:52`, `:202`; `app/ponto/tests/test_contract_no_batida_date.py:169`, `:497`, `:516`; `app/core/contratos_estruturais.py:225`; `app/ponto/services/flip_batida.py:54`; `app/ponto/signals.py:97`; `app/ponto/services/cartorio.py:2082`, `:2108`, `:2117`.
-
-## REDs, exceções e catracas
-
-- **`test_feriado_um_juiz.py:130/:138`.** O primeiro verifica a propagação das duas falhas de lavra e o rollback por meio da transação simulada. O segundo verifica que a marca restaura e que o mensal fica sem escrita fora do universo. Ambos substituem a carga histórica por `{}`, então nenhum detecta a perda de um dia julgado no save. O relógio do fechamento está fixado nos dois. Execução desses dois testes com Django **[nao verificado]**. `app/ponto/tests/test_feriado_um_juiz.py:130`, `:138`, `:163`, `:178`, `:221`, `:230`, `:243`, `:336`.
-- **`test_porta_batida.py:85/:90`.** O primeiro exige a recusa de `canal`. O segundo exige que `timestamp` mude no banco, mas passa sem pedir ou verificar a lavra prometida no comentário. Os dois usam `_batida()`, que lê `timezone.now()` real. O selo estático passou porque o arquivo já consta da dívida de relógio. `app/ponto/tests/test_porta_batida.py:44`, `:85`, `:90`; `app/ponto/registro_batida.py:310`; `app/core/tests/testes_sem_relogio.txt:411`.
-- **`test_contract_crons.py:227`.** O endereço correto é `app/chamados/tests/test_contract_crons.py:227`. Rodei a asserção em memória. Passou com a declaração e falhou citando `medir_p95_juiz_unico` ao retirar só essa chave. O teste cobre a declaração do comando. `app/config/crons.py:770`; `app/chamados/tests/test_contract_crons.py:214`, `:227`.
-- **Exceções e mutantes.** O `except Exception` de registro foi movido para `_proteger_fechamento_por_evento`, que agora também protege o agendamento após exclusão. No fechamento, a captura existente passou a operar por dia. O `IntegrityError` da correção externa já existia no trecho antigo do anexo. Os nove mutantes F4n acessíveis em memória falharam por asserção. Os antigos `m2`, `m4` e `m5` pararam no `git show` antes do teste, portanto a mordida deles nesta cópia fica **[nao verificado]**. `app/ponto/registro_batida.py:200`, `:371`; `app/ponto/services/fechamento.py:1971`, `:1986`; `app/chamados/services/regularizacao_ext.py:156`; `app/ponto/tests/juiz_unico_eventos_mutantes.py:61`, `:83`, `:155`, `:162`, `:165`.
-- **77/74 bate.** Rodei o censo do próprio teste sobre **788 arquivos**, sem ilegíveis. Deu **9 pareadores, 77 derivações, A1=6 e B1=74**. Os **35 testes** da catraca passaram em memória, incluindo identidades, composição e linhas. **ERRO-BOBO na outra catraca:** `test_registro_por_sitio` falhou por uma entrada `E` obsoleta em `_explicar_validada`. O registro espera `_tz.localtime(ts).date()` e o código atual usa limites por instante. O teste apontou zero sítios novos. `app/core/tests/test_medida_turno_do_par.py:31`, `:114`, `:513`, `:553`, `:569`; `app/ponto/tests/test_contract_no_batida_date.py:199`, `:536`; `app/chamados/services/explicador.py:76`.
-
-## 04/12 09:25 · sessao d11c4d88dd6b · INVENTARIO-GERADOR · verificador · origem=Code
-
-RESUMO: vermelho 1 | proximo: distinguir cabeçalho de obra de dado em tabela auxiliar e ampliar o selo para três colunas | onde: bin/placar_grade.py:93
-
-1. **A c6d cura o vermelho original e introduz uma recusa indevida.** Na grade ou na foto da fixture, o delimitador inválido agora dá rc 75, stdout vazio e `sem fonte: <fonte>:6` no stderr. As saídas da rodada ficam intactas e a segunda tabela válida não encobre o erro. Os casos existentes de tabela interrompida e de auxiliar com duas colunas passaram em memória. A regressão aparece numa tabela auxiliar válida de três colunas com a linha de dados `| id | balde | dado |`. O gerador e o PLACAR saíram 0 na base e 75 na c6d, que apontou a linha seguinte como separador inválido. [bin/placar_grade.py:90](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/bin/placar_grade.py:90) [bin/gerar_inventario.py:577](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/bin/gerar_inventario.py:577) [bin/tests/test_inventario_gerador.sh:471](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/bin/tests/test_inventario_gerador.sh:471) [bin/tests/test_inventario_gerador.sh:527](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/bin/tests/test_inventario_gerador.sh:527)
-
-2. **O caso novo falha pela regra certa na base e mata o mutante.** Executei a função do selo em memória, com armazenamento e trava simulados. A base reconstruída pelo delta, com os três hashes de blob conferidos, e o mutante que só remove o bloco de recusa falharam no mesmo `assert`. Grade e foto saíram 0 e alteraram a rodada. O PLACAR saiu 0 e gerou saída com duas obras lidas. A c6d passou nas três verificações. O selo de ponta a ponta em disco ficou [nao verificado]. [bin/placar_grade.py:93](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/bin/placar_grade.py:93) [bin/tests/test_inventario_gerador.sh:494](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/bin/tests/test_inventario_gerador.sh:494) [bin/tests/test_inventario_gerador.sh:524](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/bin/tests/test_inventario_gerador.sh:524)
-
-3. **Leitores.** Na GRADE-MESTRA da cópia, os sete cabeçalhos de obra têm delimitador válido. O `--conferir` saiu 0 com 469 obras e zero linhas não lidas. Em memória, `--placar` gerou a saída, `--cabecalho` reproduziu os mesmos bytes e a leitura atual da ESPINHA-E retornou 77 obras. O BACKLOG da cópia não tem linha com o prefixo `id | balde`. O gerador o indexa por ID fora do parser da grade, e o leitor próprio do BACKLOG-TOPO saiu 0 em memória. [app/docs/GRADE-MESTRA.md:35](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/app/docs/GRADE-MESTRA.md:35) [bin/placar_grade.py:222](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/bin/placar_grade.py:222) [bin/gerar_inventario.py:336](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/bin/gerar_inventario.py:336) [bin/gerar_inventario.py:386](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/bin/gerar_inventario.py:386) [bin/gerar_backlog_topo.py:11](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/bin/gerar_backlog_topo.py:11)
-
-   No `relato.sh`, o rc 75 do PLACAR sobre a grade atual vira rc 1 e interrompe o fluxo antes do gerador e da publicação. Com grade válida e foto inválida, o rc 75 vem do gerador e cai no ramo que registra `inventário retido` e segue. O selo de RELATO simula sucesso do PLACAR e, portanto, não cobre o primeiro caminho. Produção, a foto oficial de 17/11 e a publicação completa ficaram [nao verificado]. [bin/relato.sh:112](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/bin/relato.sh:112) [bin/relato.sh:161](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/bin/relato.sh:161) [bin/gerar_inventario.py:444](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/bin/gerar_inventario.py:444) [bin/tests/test_inventario_gerador.sh:719](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/bin/tests/test_inventario_gerador.sh:719)
-
-4. **Contagem no delta.** Zero `try` novos e zero `except` novos. Zero palavras de remendo nas adições, na busca por `remendo`, `gambiarra`, `paliativo`, `provisório`, `contorno`, `hack`, `workaround`, `fallback`, `bypass`, `shim`, `TODO` e `FIXME`. [bin/placar_grade.py:70](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/bin/placar_grade.py:70) [bin/gerar_inventario.py:337](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/bin/gerar_inventario.py:337) [bin/tests/test_inventario_gerador.sh:494](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/bin/tests/test_inventario_gerador.sh:494)
-
-5. **JUIZ-FECHADA.** A função `fechada()` devolveu `False` para os três caminhos do delta. O selo tem zero correspondências com os 12 nomes protegidos, tanto na base reconstruída quanto na c6d. [bin/codex_pergunta.sh:278](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/bin/codex_pergunta.sh:278) [bin/codex_pergunta.sh:332](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/bin/codex_pergunta.sh:332)
-
-_10205 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10209 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
