@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 00:57** · publicado em **04/12/2026 00:59** (UTC-3)
+> Ultima resposta processada: **04/12/2026 01:06** · publicado em **04/12/2026 01:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 01:06 · sessao fb397d6973bd · LIMBO-0412-0058 · leitura · origem=Code
+
+RESUMO: achado | proximo: registrar a triagem e alinhar o ponteiro à ORDEM-VIVA-0303-1150 | onde: app/docs/BACKLOG.md:2774
+
+| BACKLOG:linha | OBRA | veredito (ENCERRADA/ENTRA/ESPERA) | prova arquivo:linha ou commit | quem libera / raia | [nao verificado]
+|---|---|---|---|---|
+| 1216 | EXPIRACAO-DA-ABERTA-COPIA-ANTIGA | ESPERA | `turnos_em_turno_stored` ainda calcula os dois tetos localmente. O juiz de expiração já existe. `app/ponto/selecao_periodo.py:281–291`, `app/ponto/turnos.py:2029–2043`. | ORFAS já pousou em `ac7216078`. Falta o pouso da `DIA-DA-BATIDA-JUIZ-UNICO`, cuja retomada depende do pouso da `PAR-PELO-TURNO`. `app/docs/BACKLOG.md:811`, `app/docs/BACKLOG.md:1889`, `app/docs/BACKLOG.md:1978`. |
+| 1803 | APLICACAO-CONVENCAO-SEM-VIGENCIA | ENTRA | A linha tem `ativo` sem vigência própria. A desativação troca o booleano e a consulta histórica só filtra as datas do sindicato. `app/core/models.py:143–163`, `app/core/services/aplicacao_convencao.py:146–156`, `app/core/regua_cct.py:253–264`. | **PRODUTO**, complemento da `raia-cct`. A fatia 2 da RÉGUA-DO-PERÍODO pousou em `0752101f3`. `app/docs/BACKLOG.md:9`, `app/docs/BACKLOG.md:1776`, `app/docs/BACKLOG.md:1803`. |
+| 2075 | RAIZ-DA-DISPUTA-REAGE-A-REGEN | ESPERA | A regeneração marca cobranças de módulos de furo com marcos gravados. Esse caminho não reavalia cada pergunta do trecho, inclusive as de batida fora da escala da disputa 7205. `app/ponto/portas/celula.py:320–327`, `app/ponto/management/commands/gerar_celulas.py:252–265`, `app/chamados/catalogo/furo_modulos.py:15–16`, `app/docs/BACKLOG.md:2075`. | A-TELA v18 pousou em `4bac7b0f9`. Para o 7205, faltam a CADEIA-DO-CONTRATO-20, com pouso de `LASTRO-FAIXA-SEM-DEFAULT` no passo 3 e selo verde no passo 4, e a liberação de construção do caso. A segunda linha, de intervalo, já teve o gatilho ACORDA fatia 2 satisfeito por `01987fb8b`. `app/docs/BACKLOG.md:2057`, `app/docs/BACKLOG.md:2075`, `app/docs/BACKLOG.md:2776`. |
+| 2128 | TURNO-ABERTO-CLASSE-3011-1455 | ESPERA | OS6 r9, `dc4b9867d`, curou o fluxo de saída tardia reproduzido pelo 42148. O teste verifica o carimbo e o fecho, e o consumidor executa o fecho antes da baixa. A linha também pede tratar o estoque. `app/ponto/tests/test_os6_turno_aberto_saida.py:90–92`, `app/ponto/tests/test_os6_turno_aberto_saida.py:615–629`, `app/chamados/reconciliador.py:1526–1557`, `app/docs/BACKLOG.md:2128`. | Falta a etapa **SOMBRA_REAL do lote, com SO_FOTO coerente, reversão e prova de frota**. O último ensaio documentado, `logs/TURNO-ABERTO-CLASSE/sombra_v10/r.rc`, retornou zero com `LOTE_PARADO` por hash. A `sonda_v14/r.rc` foi leitura. Próximo RC do ensaio e `com_saida=0` em produção [nao verificado]. `app/docs/RELATO.md:113`, `app/docs/RELATO.md:609`, `app/docs/RELATO.md:18800`. |
+| 2155 | E4C-F5-82-FALTA | ESPERA | O cartão REST decide `pode_solicitar_correcao` na casca. A porta D1 ainda usa seu próprio conjunto de corrigíveis antes e sob a trava. `app/api/views.py:1179–1185`, `app/chamados/models.py:2627–2664`. | **ESPINHA**. OS6 r9 já liberou a recomposição. Falta colher os derivados da c26e pela etapa curta da `ROTA-PISTA-PRIMEIRO` c12, depois inteira de pouso e novo opus final da árvore recomposta. `logs/E4C-F5-82-FALTA/c26e_deriv/r.rc` ficou em 75. `app/docs/RELATO.md:75`, `app/docs/RELATO.md:435`, `app/docs/RELATO.md:443`, `app/docs/RELATO.md:492–493`. |
+| 2273 | FERIADO-L097-HERANCA-D1 | ESPERA | O motor ainda herda D pelo vão de até 6 h e aplica L-097 ao dia herdado. O efeito pedido é pagar as 4 h do feriado elegível em D+1. Os dois casos continuam marcados `expectedFailure`. `app/ponto/motor_calculo_v2.py:2600–2608`, `app/ponto/motor_calculo_v2.py:2645–2661`, `app/ponto/tests/test_feriado_um_juiz_porta.py:1245–1253`, `app/ponto/tests/test_feriado_um_juiz_porta.py:1276–1280`, `app/docs/RELATO.md:16595`. | `FERIADO-L097-MOTOR` já pousou em `b81fa076e`. Falta o **pouso da RAMO2-HERANCA-VAO**, com DIFF de frota e opus final. `app/docs/BACKLOG.md:2272`, `app/docs/BACKLOG.md:1978`, `app/docs/RELATO.md:18745`. |
+| 2290 | RAMO2-HERANCA-VAO | ENTRA | O laço ainda troca o dia dado pelo juiz por `_prev_dj` quando o vão é de até 6 h. A folga, a janela e o dia do período passam a ler esse dia herdado. `app/ponto/motor_calculo_v2.py:2600–2608`, `app/ponto/motor_calculo_v2.py:2645–2661`. | **PRODUTO**, mão única no motor. Já consta em RAIAS. A etapa em curso é `logs/RAMO2-HERANCA-VAO/red_matriz_c5/r.rc`, seguida dos portões de DIFF e opus final do próprio pouso. `app/docs/BACKLOG.md:9`, `app/docs/BACKLOG.md:2290`, `app/docs/RELATO.md:54`, `app/docs/RELATO.md:472–473`. |
+| 2343 | V6-FURO-OUTPUT | ENTRA | `_alvos_de_consulta` admite arquivos por extensão `.rc` ou `.log` e trata `ls` em `logs/`. A saída `.output` pedida fica fora. `bin/disjuntor.py:2986–2998`, `bin/disjuntor.py:3024`. | **INSTRUMENTO**. `CODEX-CONSTROI-MOTOR` c2 pousou em `279aac944`. A F1, que a linha antiga punha depois dessa fatia, também já pousou em `824500282`. `app/docs/BACKLOG.md:2341`, `app/docs/BACKLOG.md:2343`. |
+| 2431 | COMPETENCIA-PAGA-UM-JUIZ | ESPERA | O fechamento ainda decide por `GUARDA_COMPETENCIA[(9, 2026)]`. A guarda continua no caminho de escrita e a consulta K6 tem escopo de entrega por TXT vigente. `app/ponto/services/fechamento.py:37–46`, `app/ponto/services/fechamento.py:638–640`, `app/folha/export.py:661–690`. | **ESPINHA**. FIO-DUP pousou em `be537f593`. Faltam os pousos da `E4C-F5-82-FALTA` e, na sequência, da `PERGUNTA-DUPLICATA-1110`. O dossiê da própria obra já foi colhido. `app/docs/RELATO.md:95`, `app/docs/RELATO.md:486`, `app/docs/RELATO.md:663`. |
+| 2443 | DISJUNTOR-B3-TARDIO | ENTRA | A varredura recolhe reprovações sem distinguir pouso anterior. Ao atingir o limiar, grava `DISJUNTOR` e `obra PARADA`, sem classificar o disparo tardio como alarme nem medir a latência. A gravação pré-commit cobre o transcript consultado naquele ato. `bin/disjuntor.py:934–965`, `bin/disjuntor.py:1383–1393`, `bin/disjuntor.py:3078–3083`. | **INSTRUMENTO**, na fila já registrada. `935c8d961` é o pouso do incidente. Se a próxima volta tocar o mesmo arquivo, serializar com `B3-POR-EFEITO`, cuja c3 estava na inteira de pouso. `app/docs/BACKLOG.md:2443`, `app/docs/RELATO.md:507`. |
+| 2490 | E4B-SCA-25-COBRANCA-INDEVIDA | ENTRA | O predicado do encerrador devolve `None` para `VEREDITOS_ACUSAM`, lista que ainda contém `cobranca_indevida`. É a guarda documentada para o chamado 36424. `app/chamados/reconciliador.py:1136–1149`, `app/chamados/reconciliador.py:1158–1171`, `app/escala/models.py:1780`, `app/docs/RELATO.md:17840`. | **PRODUTO**. E4b pousou em `087fe758a` e o pouso OS6 r9 que liberava o arquivo comum entrou em `dc4b9867d`. A tentativa posterior c17 foi revertida por `a5598ed1d`. `app/docs/RELATO.md:17868`, `app/docs/RELATO.md:18800`, `app/docs/RELATO.md:452`. |
+| 2502 | SAIDA-NOTURNA-NO-DIA-CERTO | ESPERA | O emissor ainda formata a data do turno no texto que pede a saída. O plantio tem ajuste de meia-noite, mas o escritor de recusa ainda encerra por `fato_ocupado` ao receber `COLISAO`, sem consultar a lâmpada nesse ramo. `app/chamados/services/disputa_emissao.py:887–895`, `app/chamados/catalogo/perguntas.py:47–50`, `app/chamados/services/materializacao.py:712–721`, `app/chamados/services/materializacao.py:1807–1819`. Estado atual de #51467 e #56641 [nao verificado]. | E3-LEITORES já pousou na E3 v10 em `90f3fa66b`. A fila posterior exige o **pouso da DIA-DA-BATIDA-JUIZ-UNICO**, após `PAR-PELO-TURNO`. `app/docs/BACKLOG.md:1889`, `app/docs/BACKLOG.md:2502`, `app/docs/RELATO.md:18745`. |
+| 2573 | PERGUNTA-DUPLICATA-1110 | ESPERA | A escolha da canônica prefere resposta e depois menor PK. Mesmo no grupo já identificado, o plano mantém intocada a linha sem episódio. A via de duplicata existe, mas esse ramo não chega a ela. `app/chamados/services/fio.py:1448–1459`, `app/chamados/services/fio.py:1511–1525`, `app/chamados/services/fio.py:1754–1759`. | E4d repousou em `bd8973793` e FIO-DUP pousou em `be537f593`. Falta o **pouso da E4C-F5-82-FALTA recomposta**, pelo arquivo comum da espinha. `app/docs/BACKLOG.md:831`, `app/docs/RELATO.md:50`, `app/docs/RELATO.md:435`, `app/docs/RELATO.md:486`. |
+| 2773 | TELA-VOLTA-AO-CONTEXTO | ENTRA | Ao salvar a edição de ausência, a resposta manda para a lista sem preservar colaborador, período, filtros ou posição. `app/ponto/views.py:2979–3005`. | **PRODUTO, fila 2 de tela**. A ACORDA fatia 2 pousou em `01987fb8b`. A TELA já está na c6d, com derivados e inteira pré-opus como próximos passos. `app/docs/BACKLOG.md:2773`, `app/docs/RELATO.md:483`, `app/docs/RELATO.md:589`. |
+| 2786 | `[nome]-NA-IMPRESSAO` | ESPERA | O pouso `94bb5c8f4` mudou o casador. A impressão do cartório ainda não recebe o resultado da guarda de rajada, e a igualdade do hash continua fazendo o cartório pular a célula. `app/escala/utils.py:502–509`, `app/ponto/services/cartorio.py:491–505`, `app/ponto/services/cartorio.py:1433–1450`. | FIO-DUP c14 já pousou em `be537f593`. O portão restante registrado é a **simulação exigida para o item 1 de CURA-CHEGA-A-FROTA**, antes da vaga de construção. RC conclusivo dessa simulação [nao verificado]. `app/docs/BACKLOG.md:2786`, `app/docs/RELATO.md:3986`, `app/docs/RELATO.md:486`, `app/docs/RELATO.md:18717`. |
+
+**Cobertura.** No HEAD `86026bb53`, a execução de `verordem` reproduziu as 12 penduradas e os 4 donos do anexo. São **15 obras distintas**, pois a E4B aparece nos dois grupos. As duas penduradas adicionais da contagem de 14 do aval ficam **[nao verificado]**. A coluna usa as linhas do BACKLOG da cópia. Não houve encerramento integral. O 42148 tem cura de código no `dc4b9867d`, com o estoque tratado separadamente na mesma linha. `app/docs/BACKLOG.md:2312`, `app/docs/BACKLOG.md:2490`, `app/docs/RELATO.md:442`, `app/docs/RELATO.md:609`, `~/.local/bin/verordem:72–93`.
+
+**Ponteiro.** A indicação de `ORDEM-VIVA-0212-2340` é **falso positivo de ordenação**. O script compara mês, dia e hora extraídos do nome. Assim, `0212` ganha de `0303`, embora `0303-0950` corresponda ao aval de 03/12. Há também **atraso real**: `0303-1150`, incluída por `c0cfa6d88`, reescreve a `0950`, e o aval do ponteiro manda usar a `1150`. As linhas 8 e 9 ainda carregam `0950`. O script busca nomes nas linhas de ordem encadeadas e deixa de consultar o bloco `RAIAS`, que já enumera várias das obras acusadas. `~/.local/bin/verordem:21–34`, `~/.local/bin/verordem:41–51`, `app/docs/BACKLOG.md:8–9`, `app/docs/BACKLOG.md:1962–1966`, `app/docs/BACKLOG.md:2774`.
+
+**ACORDA.** Os pousos já satisfeitos estão nas linhas da tabela, inclusive quando sobra outro portão. O leitor atual só aceita uma dependência expressa como `<etapa>/r.rc` no `PROXIMO.md`. A verificação das dependências textuais do BACKLOG está registrada para a próxima volta, no `LIMBO_item2.md`. `bin/acorda.py:36–46`, `app/docs/BACKLOG.md:2312`, `app/docs/RELATO.md:442`.
+
+## 04/12 01:00 · sessao 7afa1311b35e · - · - · origem=Ronald (tmux)
+
+A foto oficial de 17/11 está disponível na cópia em `fbc5c76ce:app/docs/GRADE-MESTRA.md`. O HEAD da leitura é identificado pela própria [GRADE-MESTRA.md:129](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/GRADE-MESTRA.md:129). Ela traz 75 IDs. A grade atual tem 77, dos quais 21 `NO AR hoje`. O filtro deixa 56 itens, com 42 `REGISTRADA`, 13 `PARADA` e `TIPO-NA-FONTE` como `[nao verificado]`. [GRADE-MESTRA.md:33](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/GRADE-MESTRA.md:33) [GRADE-MESTRA.md:104](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/GRADE-MESTRA.md:104) [RELATO.md:18313](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/RELATO.md:18313)
+
+A comparação encontra 22 mudanças de estado canônico, duas inclusões posteriores e uma perda de prova, totalizando as 25 diferenças registradas no RELATO. Para separar a data de registro da data do fato, as notas da grade trazem referências, e os SHAs podem ser lidos localmente. A amostra do RELATO confirma três fatos anteriores à foto. [GRADE-MESTRA.md:38](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/GRADE-MESTRA.md:38) [GRADE-MESTRA.md:108](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/GRADE-MESTRA.md:108) [RELATO.md:18313](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/RELATO.md:18313)
+
+A primeira casa da grade sustenta `censo` para `+` ou `~`, com a referência da linha. As casas de lei e RED sozinhas deixam `[nao verificado]` nos campos que exigem localização de lei ou matriz. A coluna `depende de` atesta referências como `O127`, enquanto as anotações de certas linhas dizem expressamente que nenhuma dependência foi indicada. A matriz consolidada dos seis campos de rito e as saídas manuais estão `[nao verificado]` na cópia. [GRADE-MESTRA.md:7](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/GRADE-MESTRA.md:7) [GRADE-MESTRA.md:46](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/GRADE-MESTRA.md:46) [GRADE-MESTRA.md:68](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/GRADE-MESTRA.md:68) [RELATO.md:18313](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/RELATO.md:18313)
+
+## 04/12 01:00 · sessao 987a245fab80 · - · - · origem=Ronald (tmux)
+
+- O encaixe cabe após o PLACAR, sob a trava existente. A raspagem deve terminar para o conjunto inteiro num diretório temporário antes da promoção. O raspador pula origens ausentes e escreve cada destino imediatamente. [bin/relato.sh:27,109–112,125–158] [bin/raspar_publico.py:23–40]
+- A FILA classifica sete achados como ESTRUTURA. A associação deve usar a âncora do achado, que pode diferir da classe etiquetada. A contagem deve usar o mesmo campo que emite o dono da linha. [app/docs/FILA.md:11–25] [app/folha/tests/_inventario_c3_mutantes.py:124–144] [app/folha/tests/test_inventario_competencia.py:525–531]
+- Leitores registrados de `lista.md` incluem R1, a sonda de R1 e T2. Leitor automático anterior [nao verificado]. [app/docs/RELATO.md:16456,17251,17254] [app/docs/BACKLOG.md:2304,2314]
+- O `r.md` nominal está fora das raízes autorizadas e sob `logs/`, ignorado pelo Git. O selo pode materializar fixtures num temporário sob `bin/`, usando nomes que escapem dos padrões `logs/` e `*.log`. [.gitignore:10,53]
+
+## 04/12 01:00 · sessao 1615fb93e1a9 · - · - · origem=Ronald (tmux)
+
+- **Suíte** — fonte canônica por caso `[nao verificado]`. A pista oferece recibo e log do job solicitado. O pouso grava provas em temporário e o recorte publica no stdout. A C3 e a inteira10 registram totais históricos. [bin/suite.sh:569] [bin/suite.sh:643–675] [app/docs/RELATO.md:840] [app/docs/RELATO.md:16371] [nao verificado]
+- **DIFF DP** — fonte canônica com formato consumível `[nao verificado]`. O comparador anterior foi superado e o laudo da competência 10 aparece identificado como diagnóstico histórico. [app/docs/PROMPTS.md:3174] [app/docs/RELATO.md:16475] [app/docs/RELATO.md:16481]
+- **Preservação** — `logs/INVENTARIO/lista.md` contém Q1–Q7 e três classes de achados. `logs/INVENTARIO/nascentes.md` contém X1/X2 integrais. Os conteúdos literais na cópia estão `[nao verificado]`. [app/docs/RELATO.md:16456]
+- **Dono** — a bateria liga achados por âncora à tabela canônica da FILA. Sete linhas declaram `ESTRUTURA`; a etiqueta do teste contém quatro campos sem dono. [app/docs/FILA.md:17–25] [app/folha/tests/_inventario_c3_mutantes.py:22–26] [app/folha/tests/_inventario_c3_mutantes.py:124–145] [nao verificado]
+- **Foto de 17/11** — `fbc5c76ced33bf25943f3a5bc78ebff257d68c56:app/docs/GRADE-MESTRA.md` disponibiliza estados canônicos por meio de leitura local com `git show`; três estados anteriores conferem com as anotações da grade atual. [app/docs/GRADE-MESTRA.md:38–40] [app/docs/GRADE-MESTRA.md:127–129] [app/docs/RELATO.md:4394]
 
 ## 04/12 00:57 · sessao bdeb421abd35 · INVENTARIO-GERADOR · censo · origem=Code
 
@@ -303,104 +354,4 @@ O commit ficou pendente porque os metadados Git ficam fora das raízes gravávei
 
 C6-TELA: 1f2d6a755325af65f882a8f2bb81fa6952df8c60 1
 
-## 03/12 22:57 · sessao d75581ada86e · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
-
-**RED bloqueado pela falta de `node` no ambiente.** O teste parou com `FileNotFoundError` antes de iniciar o driver. A corrida no driver e seu vínculo com as quedas relatadas seguem [nao verificado]. [Teste RED](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:22) [nao verificado]
-
-Deixei o teste e o dublê CDP na cópia. O ensaio isolado do dublê confirmou que ele mantém o Fetch pendente até `SIGTERM`, preserva `Gatilho ausente no calendário` e, no controle, sai com código `7` antes de `pronto`. O Ruff passou em todo o app com `app/ruff.toml`. Smokes com Chromium real [nao verificado]. [Dublê CDP](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/chromium_cdp_de_teste.py:42) · [Configuração Ruff](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/ruff.toml:4)
-
-Sem a evidência exigida no passo 1, a cura ficou pendente. O mutante previsto recoloca a dependência de `urlRecarga` no tratamento da promessa Fetch e na guarda antes de `kill()`. A execução do mutante segue [nao verificado]. A escrita em `.git` é vedada nesta sessão. [Tratamento Fetch](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/smoke_feriado_chromium.js:58) · [Encerramento](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/smoke_feriado_chromium.js:131)
-
-C1-SMOKE: commit=nao-criado hipotese=[nao verificado] red_cai_hoje=[nao verificado] mutante_morre=[nao verificado] [nao verificado]
-
-## 03/12 22:51 · sessao a66d6ce28dc5 · SMOKE-CHROMIUM-ENCERRA-0 · censo · origem=Code
-
-SMOKE-CHROMIUM-ENCERRA-0 — censo do construtor c1. Primeiro reproduzir a corrida no encerramento com um RED determinístico, depois corrigir a origem se o RED cair. app/docs/BACKLOG.md:842, app/docs/RELATO.md:432, app/core/tests/smoke_feriado_chromium.js:58, app/core/tests/smoke_feriado_chromium.js:128.
-
-## CENSO
-
-leitores:
-- Feriado vira trabalho chama o driver Node sem `urlRecarga`, exige `returncode == 0` e lê o JSON para conferir `motivo`, `pronto` e as medidas. app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:566, app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574, app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:579.
-- Efeito da ausência é o outro chamador encontrado na busca por Chromium, CDP e `Fetch.fulfillRequest` nos testes JS e Python. Reusa o driver, passa `urlRecarga` e confere `returncode`, JSON e `motivo`. app/core/tests/test_smoke_clique_ausencia_efeito.py:18, app/core/tests/test_smoke_clique_ausencia_efeito.py:161.
-- Os smokes que usam `abre()` e o smoke de formulário do feriado chamam Chromium diretamente com `--dump-dom` e extraem o veredito do DOM. app/core/tests/test_smoke_chromium.py:114, app/core/tests/test_smoke_chromium.py:123, app/core/tests/test_smoke_clique_feriado_form.py:75, app/core/tests/test_smoke_clique_feriado_form.py:82.
-
-escritores:
-- `encerrando` começa falso. `falha()` rejeita os comandos pendentes, limpa o mapa e emite `fim` com o motivo enquanto a guarda estiver aberta. As fontes incluem o evento `exit` do Chromium e o erro no pipe. app/core/tests/smoke_feriado_chromium.js:32, app/core/tests/smoke_feriado_chromium.js:34, app/core/tests/smoke_feriado_chromium.js:40.
-- `urlRecarga` vem dos argumentos. O GET de documento correspondente marca `recargaSolicitada`. A sonda atualiza `ultima` e emite `fim` ao receber `pronto`, respeitando a recarga quando solicitada. app/core/tests/smoke_feriado_chromium.js:10, app/core/tests/smoke_feriado_chromium.js:54, app/core/tests/smoke_feriado_chromium.js:84.
-- `Fetch.requestPaused` chama `responde()` e só instala `.catch` quando há `urlRecarga`. `Fetch.failRequest` e `Fetch.fulfillRequest` entram no mapa de comandos pendentes. app/core/tests/smoke_feriado_chromium.js:58, app/core/tests/smoke_feriado_chromium.js:70, app/core/tests/smoke_feriado_chromium.js:81, app/core/tests/smoke_feriado_chromium.js:92.
-- O driver escreve o veredito JSON no `stdout`. No `finally`, define `encerrando = Boolean(urlRecarga)` e chama `navegador.kill()`. app/core/tests/smoke_feriado_chromium.js:128, app/core/tests/smoke_feriado_chromium.js:132, app/core/tests/smoke_feriado_chromium.js:133.
-
-decisoes:
-- Rodar primeiro o RED determinístico com Chromium de teste pelos pipes CDP, um `Fetch.fulfillRequest` pendente e um controle de saída prematura. Se o RED passar no código atual, registrar a hipótese refutada pelo teste e encerrar c1 sem aplicar a cura. app/docs/RELATO.md:432, app/core/tests/smoke_feriado_chromium.js:21, app/core/tests/smoke_feriado_chromium.js:41, app/core/tests/smoke_feriado_chromium.js:92.
-- Se o RED cair, corrigir a origem no `.js`. Tornar a guarda de encerramento independente de `urlRecarga`, tratar cada promessa de `Fetch` desde a criação e absorver apenas a rejeição causada pelo fechamento iniciado pelo driver depois de escrever o veredito. Erro CDP durante a medição e saída prematura continuam reprovando. Sem retry, skip ou aumento de timeout. app/core/tests/smoke_feriado_chromium.js:34, app/core/tests/smoke_feriado_chromium.js:58, app/core/tests/smoke_feriado_chromium.js:128, app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574, app/docs/RELATO.md:432.
-- Restringir as alterações a `app/core/tests/`. Alterar outro smoke nesta volta somente se o mesmo defeito for demonstrado nele. app/core/tests/smoke_feriado_chromium.js:58, app/core/tests/test_smoke_clique_ausencia_efeito.py:162, app/core/tests/test_smoke_chromium.py:114, app/core/tests/test_smoke_clique_feriado_form.py:75.
-
-perguntas de lei: nenhuma
-
-## Hipótese e RED proposto
-
-Na ficha real, o teste fornece respostas HTMX e chama o driver sem `urlRecarga`. Se um `Fetch.fulfillRequest` ou `Fetch.failRequest` estiver pendente quando o driver matar o Chromium, o callback de `exit` rejeita a promessa sem `.catch`. O Node pode então sair com `1` mesmo depois de escrever o veredito. A ocorrência desse encadeamento no c4b é [nao verificado]. app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:566, app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:730, app/core/tests/smoke_feriado_chromium.js:34, app/core/tests/smoke_feriado_chromium.js:58, app/core/tests/smoke_feriado_chromium.js:128.
-
-**RED.** Fazer o Chromium de teste responder pelo pipe CDP, deixar um `Fetch.fulfillRequest` pendente, entregar `pronto` sem `urlRecarga` e sair ao receber o `kill` do driver. Exigir retorno `0` e exatamente um JSON igual ao veredito enviado, inclusive `Gatilho ausente no calendário` no caso mutante. app/core/tests/smoke_feriado_chromium.js:21, app/core/tests/smoke_feriado_chromium.js:54, app/core/tests/smoke_feriado_chromium.js:92, app/core/tests/smoke_feriado_chromium.js:128, app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:606.
-
-**Controle.** Com o mesmo `Fetch` pendente, fazer o filho sair após responder a `Page.navigate` e antes de entregar `pronto`. Exigir veredito de falha de infraestrutura com `Chromium encerrou (...)`. A reprodução da corrida e seu vínculo com a falha observada no c4b são [nao verificado]. app/core/tests/smoke_feriado_chromium.js:34, app/core/tests/smoke_feriado_chromium.js:113, app/core/tests/smoke_feriado_chromium.js:123.
-
-## Conferência
-
-As linhas foram conferidas na cópia disponível. A identidade Git do hash informado é [nao verificado].
-
-Cinco referências de entrada divergiram ou ficaram sem conferência. `BACKLOG.md:842` [nao verificado] corresponde a `app/docs/BACKLOG.md:842`. A checagem de retorno atribuída à linha 566 está na 574. A mensagem de saída que o backlog aponta na linha 39 está na 41. Os dois trechos de `falha_c4b.txt`, iniciados em 8024 e 8033, são [nao verificado]. app/docs/BACKLOG.md:842, app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:566, app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574, app/core/tests/smoke_feriado_chromium.js:39, app/core/tests/smoke_feriado_chromium.js:41.
-
-O formato `perguntas de lei: nenhuma` passou no leitor em memória. A variante com `- nenhuma` foi recusada porque o leitor conta o item como pergunta. Para a descoberta automática de c1, `logs/SMOKE-CHROMIUM-ENCERRA-0/brief-c1.md` é um caminho aceito pelo glob. bin/disjuntor.py:2397, bin/disjuntor.py:2457, bin/disjuntor.py:2494, bin/disjuntor.py:2522.
-
-## 03/12 22:47 · sessao 30e0133713c2 · SMOKE-CHROMIUM-ENCERRA-0 · leitura · origem=Code
-
-### 1. De onde vem o `1`?
-
-O `1` é o retorno do **Node**, que o Python lança na linha 566. O código ou sinal do Chromium é recebido separadamente pelo callback da linha 41. O traceback para na checagem do retorno, que anexa apenas o `stderr`, antes de o Python examinar o `stdout`. O evento exato que fez o Node sair com `1` no c4b é [nao verificado]. (`app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:566–577`, `app/core/tests/smoke_feriado_chromium.js:40–42`, `falha_c4b.txt:8024–8054`)
-
-- **D-Bus.** A linha 24 encaminha o `stderr` do navegador sem interpretar seu conteúdo. Para o driver, essas mensagens são saída de diagnóstico. Se o D-Bus contribuiu para a falha é [nao verificado]. (`app/core/tests/smoke_feriado_chromium.js:18–24`, `falha_c4b.txt:8033–8054`)
-- **“Chromium encerrou”, timeout e gatilho.** A linha 41 cria o erro `Chromium encerrou (...)`. O caminho tratado o leva ao JSON, assim como o timeout de 30 s leva ao JSON `Chromium sem medição concluída`. O mutante remove o `summary` e devolve `Gatilho ausente no calendário` como resultado da sonda. Nenhum desses caminhos chama `exit(1)`. (`app/core/tests/smoke_feriado_chromium.js:34–42`, `:113–134`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:305–311`, `:502–506`, `:764–769`)
-
-### 2. O que pode ser intermitente?
-
-Há uma **corrida no fechamento do driver**. O subteste do c4b usa a ficha real, fornece respostas HTMX e ativa a interceptação `Fetch`, sem passar `urlRecarga`. Nesse modo, a promessa de `responde()` fica sem `.catch` na linha 59. Se um `Fetch.fulfillRequest` ou `Fetch.failRequest` ainda estiver pendente quando o próprio driver matar o navegador, o evento `exit` rejeita a promessa e o Node pode sair com `1`, mesmo depois de escrever a medição. Se o CDP responder antes do fechamento, essa rejeição não ocorre. Que essa corrida tenha ocorrido no c4b é [nao verificado]. (`app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:561–573`, `:730–743`, `app/core/tests/smoke_feriado_chromium.js:34–65`, `:70–97`, `:108–113`, `:128–134`)
-
-A espera pelo `htmx:afterSettle` na ficha tem o teto de 30 s do driver. Esse teto começa após os comandos iniciais de CDP e não limita o `await Page.navigate` em si. O subprocesso tem um teto externo de 120 s. O CDP usa pipes e o perfil fica em diretório temporário por chamada, sem porta de depuração compartilhada. `--headless=new`, `--no-sandbox`, `--disable-gpu` e `--disable-dev-shm-usage` já estão presentes. Pressão de CPU, memória ou outros recursos, e a contribuição das flags para as quedas, são [nao verificado]. (`app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:136–139`, `:281–285`, `:561–573`, `app/core/tests/smoke_feriado_chromium.js:18–23`, `:100–125`, `falha_c4b.txt:8033–8054`)
-
-### 3. Os outros smokes têm a guarda?
-
-A busca na cópia encontrou um `smoke_*chromium*.js`, com dois lançadores. O **feriado** chama o driver sem `urlRecarga`. O smoke de **efeito da ausência** passa essa URL e já ativa tanto o `.catch` do `Fetch` quanto `encerrando` antes do `kill`. Os smokes que usam `abre()` e o de formulário do feriado chamam Chromium diretamente com `--dump-dom` e leem o veredito do DOM. Eles não passam pelo fechamento dos pipes CDP do Node. (`app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:34`, `:566–573`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:18`, `:161–168`, `app/core/tests/smoke_feriado_chromium.js:58–65`, `:128–134`, `app/core/tests/test_smoke_chromium.py:114–125`, `app/core/tests/test_smoke_clique_feriado_form.py:69–83`)
-
-### 4. Cura candidata e RED
-
-**Cura:** tornar a guarda de encerramento independente de `urlRecarga`. Tratar a promessa de cada resposta `Fetch` desde sua criação e absorver somente a rejeição causada pelo fechamento que o próprio driver iniciou após o veredito. Erro CDP durante a medição e saída prematura continuam reprovando. Sem retry e sem skip. (`app/core/tests/smoke_feriado_chromium.js:34–42`, `:58–65`, `:128–134`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574–586`)
-
-**RED determinístico, proposto:** um Chromium de teste fala CDP pelos pipes, deixa um `Fetch.fulfillRequest` pendente, entrega `pronto` sem `urlRecarga` e sai ao receber o `kill` do driver. Exigir retorno `0` e exatamente o JSON do veredito, inclusive o motivo esperado no mutante de gatilho ausente. O controle encerra o filho antes de `pronto`, com o mesmo `Fetch` pendente, e exige falha de infraestrutura identificada como `Chromium encerrou (...)`. Esse RED provaria a correção da corrida do driver. O vínculo com as quedas reais permanece [nao verificado]. (`app/core/tests/smoke_feriado_chromium.js:34–65`, `:92–97`, `:128–134`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:606–607`, `:764–769`)
-
-LEITURA-SMOKE: causa=O Node saiu com 1 e o evento que provocou a saída é [nao verificado] cura=app/core/tests/smoke_feriado_chromium.js:58
-
-## 03/12 22:32 · sessao cc6230423be5 · TELA-VOLTA-AO-CONTEXTO · construtor · origem=Code
-
-O juiz voltou a aceitar URLs HTTP ou HTTPS do host da requisição e exige HTTPS em requisições seguras. As recusas da c5 continuam no mesmo predicado, usado tanto para o candidato quanto para o padrão. [app/core/respostas.py:39] [app/core/respostas.py:68]
-
-Acrescentei três testes e movi `HTTP://testserver/rota/` da lista de recusas para o teste de aceitação. As asserções existentes foram preservadas. [app/core/tests/test_destino_volta.py:16] [app/core/tests/test_destino_volta.py:47] [nao verificado]
-
-Na execução isolada com dublês, o teste de aceitação falhou contra a base c5 e os cinco testes diretos passaram com a cura. Fixar `require_https=False` derrubou o teste de HTTP em requisição segura. Trocar `{request.get_host()}` pelo host extraído do candidato deixou `https://externo.invalid/x` passar e derrubou o teste da variante maiúscula. [app/core/respostas.py:55] [app/core/tests/test_destino_volta.py:47] [nao verificado]
-
-Ruff 0.17.4 passou com o `ruff.toml` da raiz. Os três módulos Django solicitados pararam na importação de `django.core`. O `0/2` conta os casos antigos verificados pela suíte. [app/ruff.toml:3] [app/manage.py:11] [app/core/tests/test_volta_ao_contexto.py:52] [app/core/tests/test_volta_comunicados.py:19] [nao verificado]
-
-O commit ficou pendente pela restrição de escrita em `.git`. [nao verificado] [nao verificado]
-
-```text
-OBRA: TELA-VOLTA-AO-CONTEXTO
-
-Restaura a volta para URLs absolutas do próprio host.
-
-LEI-AKITA (origem=app/core/respostas.py::_destino_permitido, juizes novos=0, padrao=juiz unico)
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-```
-
-C5B-TELA: commit=nao-criado antigos_verdes=0/2 red_novos=3 mutante_morre=sim [nao verificado]
-
-_10096 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10100 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

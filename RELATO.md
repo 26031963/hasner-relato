@@ -438,6 +438,27 @@ DESPACHO DESTRAVA-0303-0645: RAIOX cura do laudo (raiox_export le furos_por_dia,
 - 21:50 colhido ESCALA-NAO-DESCREVE red_c4/contra.rc (21:50) -- c3_rc=75 (a vez nao chegou em 3600 s na trava da VM; a pista3 estava acima de 1800 s): NAO e vermelho, o contra-exemplo na c3 fica sem veredito; a parte c4 (contract_juiz_escala na wt 144940) roda agora pela VM; r.rc da red_c4 ao fim relanca o contra c3
 - 22:51 colhido FIO-DUP inteira_c13/r.rc (22:50): rc=0, Ran 18727 OK (skipped=42, expected failures=46), pista3 job 1203223018_5e5229e8; opus final NOVO da c13 (verificador, subagente) em voo, laudo vai a logs/FIO-DUP/final_c13/r.md.
 - 22:49 superado SMOKE-CHROMIUM-ENCERRA-0 c1_rc2/r.rc (22:47): construtor recusado pelo nome da wt (wt movida para wt-codex-smoke-chromium-encerra-0-224732).
+- 01:08 colhido LIMBO-0412-0058 triagem/r.rc (01:06): rc 0, RESUMO achado. PRONTO do aval (tabela obra | veredito | prova | quem libera); 0 ENCERRADA (nenhuma provou NAO existe pelo efeito), 15 obras, 2 das 14 do aval [nao verificado]:
+  - EXPIRACAO-DA-ABERTA-COPIA-ANTIGA | ESPERA | BACKLOG:1216 | pouso DIA-DA-BATIDA-JUIZ-UNICO (depois do PAR-PELO-TURNO)
+  - APLICACAO-CONVENCAO-SEM-VIGENCIA | ENTRA (raia PRODUTO, complemento da raia-cct) | BACKLOG:1803, fatia 2 em 0752101f3 | proxima vaga Codex de negocio
+  - RAIZ-DA-DISPUTA-REAGE-A-REGEN | ESPERA | BACKLOG:2075 | CADEIA-DO-CONTRATO-20 (LASTRO-FAIXA-SEM-DEFAULT passo 3, selo passo 4)
+  - TURNO-ABERTO-CLASSE-3011-1455 | ESPERA | BACKLOG:2128 | SOMBRA_REAL do lote com SO_FOTO, reversao e prova de frota
+  - E4C-F5-82-FALTA | ESPERA | BACKLOG:2155 | derivados da c26e pela ROTA c12, inteira de pouso, opus final novo
+  - FERIADO-L097-HERANCA-D1 | ESPERA | BACKLOG:2273 | pouso da RAMO2-HERANCA-VAO
+  - RAMO2-HERANCA-VAO | ENTRA (ja em RAIAS PRODUTO) | BACKLOG:2290 | red_matriz_c5 em curso
+  - V6-FURO-OUTPUT | ENTRA (raia INSTRUMENTO) | BACKLOG:2343, bin/disjuntor.py:2986-2998, pre-req 279aac944 e 824500282 | vaga de instrumento depois da B3-POR-EFEITO (mesmo arquivo)
+  - COMPETENCIA-PAGA-UM-JUIZ | ESPERA | BACKLOG:2431 | pouso da E4C-F5-82-FALTA e depois da PERGUNTA-DUPLICATA-1110
+  - DISJUNTOR-B3-TARDIO | ENTRA (raia INSTRUMENTO) | BACKLOG:2443 | serial: depois do pouso da B3-POR-EFEITO (bin/disjuntor.py em comum)
+  - E4B-SCA-25-COBRANCA-INDEVIDA | ENTRA (ja em RAIAS PRODUTO) | BACKLOG:2490, reconciliador.py:1136-1171, pre-req 087fe758a e dc4b9867d | proxima vaga Codex de negocio
+  - SAIDA-NOTURNA-NO-DIA-CERTO | ESPERA | BACKLOG:2502 | pouso DIA-DA-BATIDA-JUIZ-UNICO (depois do PAR-PELO-TURNO)
+  - PERGUNTA-DUPLICATA-1110 | ESPERA | BACKLOG:2573 | pouso da E4C-F5-82-FALTA recomposta
+  - TELA-VOLTA-AO-CONTEXTO | ENTRA (em voo, c6d) | BACKLOG:2773 | inteira_c6d + opus final novo
+  - [nome]-NA-IMPRESSAO | ESPERA | BACKLOG:2786 | simulacao do item 1 de CURA-CHEGA-A-FROTA
+  ponteiro: 'ORDEM-VIVA-0212-2340 mais nova' do verordem e falso positivo (compara MMDD, 0212 > 0303); o atraso real (marcador e RAIAS em 0950, viva e a 0303-1150) ja e a obra ORDEM-PONTEIRO-0312-2200 (BACKLOG:2775, censo_c1 colhido 22:28, construcao espera a ACORDA) -- nao se duplica aqui. Item 2 (ACORDA): roteado em logs/CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA/LIMBO_item2.md. Nada triado se constroi antes de vaga livre (PROIBIDO do aval).
+- 01:06 colhido TELA-VOLTA-AO-CONTEXTO c6d_deriv_b/r.rc (01:04) rc=0: DIAGRAMA_RC=0, ARQUITETURA.mmd/MAPA.md commitados na wt (56de92565); 6 pastas de montagem root vazias removidas (a 1a rota caiu na VM por elas, cancelada); inteira_c6d pre-opus: ROTA VM (pista 1898 s > 1800), na fila da trava
+- 01:06 colhido CUSTO-DE-COORDENACAO-B3-POR-EFEITO inteira_pouso_c3/r.rc (01:04) rc=1: Ran 18807, FAILED (failures=1) -- so test_MORDE_gatilho_ausente do smoke chromium (classe da SMOKE-CHROMIUM-ENCERRA-0, ja no ocorrencias_inteiras.md, linha nova); diff da obra so bin/disjuntor.py + selo de host + skill, nao alcanca teste Django; suite verde e lei: inteira_pouso_c3b relancada na VM (suite:4141981)
+- 01:05 colhido TELA-VOLTA-AO-CONTEXTO c6d_deriv/r.rc (01:03) rc=75: a vez nao chegou em 3600 s (trava com a inteira_pouso_c3 da CUSTO-DE-COORDENACAO-B3-POR-EFEITO, viva: log andando 01:02, container 100% CPU, 1,93 de 2 GiB); relancado c6d_deriv_b na fila da trava
+- 01:03 colhido SMOKE-CHROMIUM-ENCERRA-0 red_c3/r.rc (01:01) rc=0: RED-CERTO ok -- GREEN OK, MUT_SEM_GUARDA_FETCH cai 5, MUT_ENCERRANDO_SO_RECARGA cai 1 (cenario sem urlRecarga do c3); mao dupla (3 caminhos); inteira pre-opus lancada (job 1204010207_03f40f63, sha 03f40f635), depois verificador Codex + opus final
 - 01:01 PROMPT MADRUGADA-0412-0100 (Ronald, vale ate 09:00): literal logs/AVAIS-0303/madrugada_0412_0100.txt, PROMPTS, BACKLOG MADRUGADA-0412-0100 VIGENTE; lista das respondidas por ele sai de manha no RELATO
 - 01:02 colhido FIO-DUP-BUG31-PAI red_c1/r.rc (00:59) rc=0: RED-CERTO ok -- RED_base FAILED 2 (os 2 RED), GREEN OK, os 3 mutantes caem (O168_TRUE 2, VIGIA_SEM_RECONCILIAR 1, CONTRA_TODO_S128 4); mao_unica: mao dupla (3 caminhos em app/chamados); inteira pre-opus lancada na pista (job 1204010011_f86700df), depois verificador Codex + opus final
 - 01:00 colhido INVENTARIO-GERADOR censo_r1/r.rc (00:57) rc=0 RESUMO achado: brief promovido (brief_c1.md, sem a linha RESUMO); fontes [nao verificado] (veredito por caso, DIFF DP) -> DECIDIDO pela PARADA 5: contrato no topo do gerador, fonte nao fixada = AUSENTE (preserva, rc 75), adendo no c1/q.md; c1 relancado, PRE_CHECK ok slot 2 pid=4123341
