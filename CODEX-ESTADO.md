@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 06:11** · publicado em **04/12/2026 06:11** (UTC-3)
+> Ultima resposta processada: **04/12/2026 06:15** · publicado em **04/12/2026 06:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 06:15 · sessao c4b7db9e8065 · RAMO2-HERANCA-VAO · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: sessão commitar o registro e Code conferir na pista | onde: core/tests/test_medida_turno_do_par.py:568
+
+O `m.censo()` confirmou as mesmas identidades, 9 pareadores e 76 derivações de dia. Atualizei apenas três entradas de `LINHAS_REGISTRADAS`. Em `MotorBase.calcular_mes`, `heranca_por_gap` passou de `[2629]` para `[2614]` nos dois contadores, e `B1` passou de `[2593, 2601, 2602]` para `[2586, 2594, 2595]`. (`core/tests/test_medida_turno_do_par.py:113`, `:259`, `:307`, `:345`, `:512`)
+
+**Verificação local.** `test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit ... ok`. O módulo inteiro passou com **36 testes**. Como Django e `rest_framework` estavam indisponíveis no Python local, executei em memória pelo rito do selo, substituindo `SimpleTestCase` por `unittest.TestCase` e mantendo o `m.censo()` real. O Ruff com `ruff.toml` passou no arquivo alterado. (`core/tests/test_medida_turno_do_par.py:28`, `:568`, `ruff.toml:5`)
+
+**RED-CERTO.** Usei o selo existente. Na base e com o mutante que restaura em memória as três entradas antigas de `LINHAS_REGISTRADAS`, o teste falhou por `AssertionError: linhas mudaram: registrar no MESMO commit`, com uma falha e zero erros. (`core/tests/test_medida_turno_do_par.py:569`)
+
+Suíte nativa e certificação por Code e opus [nao verificado]. [nao verificado]
 
 ## 04/12 06:11 · sessao d63842f94562 · CRON-NAO-CABE-SOMBRA-87-MIN · leitura · origem=Code
 
@@ -395,23 +407,4 @@ ORFAS-FOLHA-E-ALARME | sem linha própria no BACKLOG, citada na ordem e nas linh
 EXPIRACAO-DA-ABERTA-COPIA-ANTIGA | ESPERA, cálculo duplicado ainda presente na cópia | travada por: pré-requisito (pouso de DIA-DA-BATIDA-JUIZ-UNICO após PAR-PELO-TURNO) | Após o pouso, Codex censo dos leitores de `turnos_em_turno_stored` e `expiracao_da_aberta`, a partir do achado da ORFAS #6. `app/docs/BACKLOG.md:1216`, `app/docs/RELATO.md:449`, `app/ponto/selecao_periodo.py:256`, `app/ponto/selecao_periodo.py:281`, `app/ponto/turnos.py:2029`  
 [nome]-NA-IMPRESSAO | ESPERA, pré-desenho registrado e FIO-DUP pousada | travada por: pré-requisito (simulação do item 1 de CURA-CHEGA-A-FROTA, conclusão [nao verificado]) | Após a simulação e com vaga, Codex construtor pelo pré-desenho, pelo horizonte de 2026-11 e pelo RED do dia PULADO. `app/docs/BACKLOG.md:2787`, `app/docs/RELATO.md:463`, `app/docs/RELATO.md:599`, `app/docs/RELATO.md:4075`, `app/docs/RELATO.md:18867`
 
-## 04/12 02:49 · sessao f8356e190397 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code rodar o RED Django e a suite, colher o parecer do opus e registrar o commit na copia | onde: bin/codex_pergunta.sh:809
-
-O checklist e a captura usam `filtro_colaborador_teste`. Em `juliani`, a captura classifica todos os colaboradores antes da máscara, em transação somente leitura, e grava apenas pares `[pk, bool]` em arquivo privado. O carimbo registra `SOMBRA_DUMP_SHA256` sobre o fluxo entregue ao `pg_restore`. Se a captura falha, `refazer()` imprime `CAPTURA-TESTE: ausente <motivo>` e segue para a máscara. `app/ponto/management/commands/checklist_golive.py:14,105` · `bin/sombra.sh:236,255,262,352,374,391,428`
-
-Após gravar `OK`, `bloco()` publica por rename atômico o JSON com o SHA-256 dos bytes finais do carimbo. O caminho no host é `$RAIZ/logs/sombra/teste_pre_mascara.json`, visível no container como `/sombra/teste_pre_mascara.json`. O vínculo com `/diff_frota` e a classificação real do `950` estão [nao verificado]. `bin/sombra.sh:81,190,291,311,530`
-
-**RED-CERTO**
-
-- **Django.** O teste consulta `Colaborador` sem prefixo e `Batida` com `colaborador__`, usando `Cadastro Teste Interno` e um controle negativo. O mutante remove `filtro_colaborador_teste` e restaura o lookup inline, deixando o import do teste sem o símbolo. Confirmei a ausência do símbolo na base e validei o retorno da função isolada nos dois modos. Execução do ORM e RED Django [nao verificado], pois `django.test` está indisponível no Python da cópia. `app/ponto/tests/test_checklist_golive_filtro.py:6,11,23` · `app/ponto/management/commands/checklist_golive.py:14,105`
-- **Host.** O selo passou com a cura e falhou na base. Também falhou ao mover a captura para depois da máscara, acrescentar uma terceira coluna à consulta ou ao JSON, remover a validação de dois campos e apagar a chamada de publicação após `OK`. Uma simulação com comandos substituídos confirmou o SHA do fluxo e a continuidade da máscara quando a captura falha. `bin/tests/test_sombra_captura_teste.sh:30,36,46,69,81` · `bin/sombra.sh:352,374`
-
-O diff ficou na cópia. A regra do construtor proíbe `git commit`. A linha para o commit do Code usa `fonte unica`, termo do Glossário. `bin/codex_pergunta.sh:809` · `app/docs/GLOSSARIO.md:11`
-
-```text
-LEI-AKITA: origem=checklist_golive.py:101, testemunha=filtro_colaborador_teste, RED=test_checklist_golive_filtro.py + test_sombra_captura_teste.sh, quem-mais-le=checklist_golive.py + bin/sombra.sh (predicado) / intervalo_dia_coleta.py (leitor previsto do JSON), juizes novos=0, padrao=fonte unica
-```
-
-_10143 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10144 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
