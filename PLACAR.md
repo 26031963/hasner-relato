@@ -1,6 +1,6 @@
 # PLACAR da GRADE-MESTRA
 
-medido em 04/12/2026 08:03 @06cb80fff
+medido em 04/12/2026 08:13 @aaa2e5409
 
 | balde | obras | no ar hoje | em voo | parada+interrompida | registrada | media % |
 |---|---|---|---|---|---|---|
@@ -48,7 +48,7 @@ medido em 04/12/2026 08:03 @06cb80fff
 
 resolve preenchido 14/469
 
-casos ESTRUTURA sem obra: 2 (logs/GRADE-MESTRA/resolve/quadro.md)
+casos ESTRUTURA sem obra: nao medido (GRADE-RESOLVE)
 
 fecha BO por estado: EM VOO 2; BRIEF PRONTO 1; REGISTRADA 9; INTERROMPIDA 0; PARADA 0; NO AR hoje 0; linhas medidas 6 de 308 com a coluna
 
