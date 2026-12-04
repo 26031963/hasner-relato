@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 10:50** · publicado em **04/12/2026 10:51** (UTC-3)
+> Ultima resposta processada: **04/12/2026 11:00** · publicado em **04/12/2026 10:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 11:00 · sessao eb3d607a028c · SUITE-POR-IMPACTO · construtor · origem=Code
+
+A c9 aplica a regra na origem. O gerador só dispensa `F *` quando resolve as chamadas e consegue provar a ausência de leitura fora dos imports. A dúvida gera `F *`, que se propaga pelos imports locais. [bin/suite_impacto_mapa.py:270](/home/ronald/wt-codex-suite-por-impacto-075316/bin/suite_impacto_mapa.py:270) [nao verificado]
+
+Os quatro REDs falharam no HEAD e passaram com a cura. Restaurar a regex e a tabela de leitores derrubou os quatro. Retirar só a propagação de `F *` derrubou o caso do helper. Os 37 testes locais de mapa e seleção passaram. [bin/r.md:9](/home/ronald/wt-codex-suite-por-impacto-075316/bin/r.md:9) [nao verificado]
+
+Nas 13 LABELS, o curinga passou de **2.445 para 2.508 dos 2.509 módulos**. O recorte passa a selecionar quase todo o universo estático. O inventário pós-quarentena e a suíte inteira estão [nao verificado]. [bin/r.md:23](/home/ronald/wt-codex-suite-por-impacto-075316/bin/r.md:23) [nao verificado]
+
+A rodada local anterior criou e limpou fixtures temporárias com nomes cobertos pelo `.gitignore`. O descarte pelo wrapper está [nao verificado]. A linha `LEI-AKITA` está no relatório, e o patch ficou na cópia pela vedação de `git commit` no brief. [bin/r.md:21](/home/ronald/wt-codex-suite-por-impacto-075316/bin/r.md:21) [nao verificado]
+
+## 04/12 10:55 · sessao c485532b90e2 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code rodar o RED-CERTO com Node e a suíte da cópia | onde: app/core/tests/test_smoke_feriado_chromium_encerramento.py:164
+
+Os 28 lançamentos de Chromium e os dois de Node passaram para `executa_com_prazo`. O helper concentra os prazos de 120 s e 60 s e envia `SIGKILL` ao grupo quando o prazo vence. A comparação por AST confirmou que as 30 migrações preservaram os argumentos dos comandos e as asserções de tela. `app/core/tests/smoke_processo.py:9`, `app/core/tests/smoke_processo.py:15`, `app/core/tests/test_smoke_retratar_1366.py:97`, `app/core/tests/test_ia_perguntar_rbac.py:210`, `app/core/tests/test_sw_offline_fallback.py:73`.
+
+O selo AST encontrou **30 desvios na base e zero na c10**. `MUT_LANCAMENTO_FORA`, que injeta `Popen` por alias para iniciar Node fora do helper, fez o selo falhar com o arquivo e a linha da chamada. `app/core/tests/test_selo_smoke_processo.py:63`, `app/core/tests/test_selo_smoke_processo.py:94`.
+
+- **`MUT_SEM_KILL`** remove a chamada `navegador.kill()` no `fim`. Os dois casos `saida-prematura` passam a falhar por falta do registro da tentativa de `SIGTERM`. O caso do neto falha porque o filho sai com `SIGKILL` pelo watchdog da sonda. A remoção de `killpg` e a troca por `processo.kill()` também fizeram o caso do neto exceder a janela de 4 s na prova local com processos reais e driver substituto. `app/core/tests/smoke_feriado_chromium.js:37`, `app/core/tests/smoke_processo.py:23`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:16`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:39`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:205`.
+- **`MUT_SEM_ERRORTEXT`** ignora `Page.navigate.result.errorText`. Na simulação V8, o caso publicou sucesso em vez de `DevTools: net::ERR_ABORTED`. `app/core/tests/smoke_feriado_chromium.js:64`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:212`.
+- **`MUT_LE_FETCH_APOS_FIM`** remove a guarda do leitor CDP após `fim`. Na simulação V8, o erro Fetch entregue depois do sucesso gerou o evento indevido `fetch-lido`. `app/core/tests/smoke_feriado_chromium.js:56`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:156`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:224`.
+
+A execução direta do selo CDP parou com `FileNotFoundError` para `node`. O placar no Node real, os smokes no Chromium e a suíte inteira ficam **[nao verificado]**. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:164`.
+
+LEI-AKITA | padrao=Architecture Conformance Test | app/docs/GLOSSARIO.md:15
 
 ## 04/12 10:50 · sessao ff37c2260362 · INVENTARIO-GERADOR · construtor · origem=Code
 
@@ -513,61 +539,4 @@ São seis construções inline acima, incluindo o handler genérico do Retrato u
 - O diagnóstico tem ainda o href próprio `app/templates/colaboradores/partials/_drawer_diagnostico.html:8`, abastecido pelo `reverse` cru em `app/colaboradores/services/drawer.py:125–130`. O mesmo chamado 36424 também aparece como destino causal do Retrato em `app/docs/RELATO.md:18752`. A matrícula e o clique de 04/12 permanecem [nao verificado].
 - O selo hoje verifica leituras Django cruas e a AST de 75 funções Python. Para cobrir JS, uma extensão pode inventariar atributos/eventos que navegam ou carregam fragmentos, incluindo URLs indiretas, e executar o clique em navegador, seguir a URL efetiva e verificar o “Voltar”. O mutante remove a origem da URL entregue ao handler e precisa falhar. `app/core/tests/test_selo_volta_ao_contexto.py:11–14,171–212`, `app/core/tests/test_volta_ao_contexto_chromium.py:11–12`, `app/chamados/tests/test_bo_rotulo_encerrado.py:454`.
 
-## 04/12 10:20 · sessao 8d8e7bc89e0a · - · - · origem=Ronald (tmux)
-
-A catraca tem duas partes. `test_templates_leem_a_volta_pela_tag` lê `app/templates/**/*.html`, extrai expressões Django e acusa somente `request.GET` ou `request.POST` seguido por `contexto_volta`, `next_url`, `next`, `volta` ou `voltar`. `test_catraca_por_identidade_e_ramo` segue por AST os retornos Python de 75 portas cadastradas e verifica os ramos marcados como migrados. Um terceiro método coteja essas identidades com 76 entradas do URLconf. Os dois primeiros métodos rodaram em modo somente leitura e passaram. [app/core/tests/test_selo_volta_ao_contexto.py:11](</home/ronald/codex_ws/2100e10809b92aca21ff8984a64529ae3b81ebb5/app/core/tests/test_selo_volta_ao_contexto.py:11>) [app/core/tests/test_selo_volta_ao_contexto.py:172](</home/ronald/codex_ws/2100e10809b92aca21ff8984a64529ae3b81ebb5/app/core/tests/test_selo_volta_ao_contexto.py:172>) [app/core/tests/test_selo_volta_ao_contexto.py:187](</home/ronald/codex_ws/2100e10809b92aca21ff8984a64529ae3b81ebb5/app/core/tests/test_selo_volta_ao_contexto.py:187>) [app/core/tests/test_selo_volta_ao_contexto.py:205](</home/ronald/codex_ws/2100e10809b92aca21ff8984a64529ae3b81ebb5/app/core/tests/test_selo_volta_ao_contexto.py:205>)
-
-Para ampliar o selo, reaproveitar a extração de `.js`, scripts e handlers inline de `app/core/selo_js.py:26,42,59`, preservando offsets. Detectar atribuições a `href` e `location`, `window.open` e carregadores de fragmentos quando estes encaminham ao chamado, rastreando a URL mesmo via variável ou `dataset`. Exigir transporte canônico da origem até o juiz na chegada. Testar um URL nu em cada forma de navegação, concatenação manual de `next` e um controle positivo com origem validada. Medir o clique e o retorno no DOM por separado. A concatenação já existe na Central em `app/templates/chamados/painel_gestao.html:493-496`, e a busca sem origem existe em `app/templates/ponto/turnos_abertos.html:135-137`, com a âncora final em `app/templates/chamados/partials/painel_chamado_turno.html:87`. A proposta é de leitura. [nao verificado]
-
-O calendário gera o `href` nu no próprio markup, `app/templates/colaboradores/partials/_calendario_grade.html:115`. O outro defeito é o “Voltar” de `app/templates/chamados/detalhe_local.html:12`, que usa `url_chamados` e inclui o parcial diretamente. `url_chamados` decide só por `is_staff`, devolvendo `/chamados/painel/` ou `/chamados/meu-atendimento/`. Mesmo com envelope na ida, esse botão ignora a requisição. O detalhe GLPI repete o padrão em `app/templates/chamados/detalhe.html:9`, e a rota curta legada descarta query ao redirecionar para o detalhe local em `app/chamados/views.py:213-216`. A tag de botão que consulta o juiz está em `app/core/templatetags/nav_extras.py:38-42`, e a tag de ida apenas empacota o caminho do request em `:51-70`. `app/core/respostas.py:32-44,76-106` define a precedência e resolve o retorno.
-
-Contraexemplos e leitores:
-
-- Mês trocado por HTMX, competência, quinzena, semana e intervalo customizado. A grade conhece o recorte do fragmento enquanto a janela do navegador pode conter outros filtros. `app/templates/colaboradores/calendario_partial.html:42-68`, `app/colaboradores/services/calendario.py:235-279,906-919`.
-- Ficha inteira versus gaveta. A URL de origem do fragmento é endpoint parcial. A ficha reidrata o período a partir da query e a lista reabre a aba via `_abrir_volta=calendario-<pk>`. `app/colaboradores/views.py:2004-2006,2039`, `app/templates/colaboradores/detalhe.html:213-216`, `app/templates/colaboradores/partials/_lista_tabela.html:16`, `app/templates/core/_drawer_generico.html:93-115,144-166`, `app/templates/core/_posicao_volta.html:140-160`.
-- A grade também aparece no diagnóstico e em Furos, cujo `{% include ... only %}` perde o `request` do chamador. O diagnóstico também tem ligação independente a `falha_url`, sem origem. `app/templates/colaboradores/partials/_drawer_diagnostico.html:8,35`, `app/colaboradores/services/drawer.py:125-130,154`, `app/templates/relatorios/furos.html:42`.
-- O selo existente da pílula fixa a URL sem query em regex e asserção literal. Passaria a verificar o `path` preservando o contrato dos três layouts. `app/colaboradores/tests/test_calendario_mostra_o_carro.py:53,68-85,186-191`.
-- Acesso direto sem origem deve exercitar o fallback atual por perfil. O modo `app` esconde o botão. A validação de destinos já está coberta, incluindo a tag. `app/core/templatetags/url_perfil.py:13-17`, `app/templates/core/_voltar.html:6`, `app/core/tests/test_destino_volta.py:16-71`.
-- Ao mudar a tag compartilhada, considerar que `next_para` já é usado em `app/templates/relatorios/ranking_furos.html:69` e o capturador de contexto é carregado nas duas cascas, com captura de formulário e HTMX. `app/templates/base.html:400`, `app/templates/base_app.html:155`, `app/templates/core/_posicao_volta.html:54-56,94-107`.
-
-## 04/12 10:16 · sessao 9aa1f15d75b1 · SUITE-POR-IMPACTO · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: cobrir leitores por subprocesso e docs lidos pela suite | onde: bin/suite_impacto_mapa.py:20, bin/suite_impacto.py:221
-
-### 1. Bloqueios da c6 e censo
-
-- **Mapa v2, curado pela classe.** O produtor escreve a versão compartilhada e o leitor exige igualdade com `impacto-v3`. Um v2 íntegro é recusado pelo cabeçalho e o seletor pede `INTEIRA`. `bin/suite_impacto_mapa.py:16` `bin/suite_impacto_mapa.py:167` `bin/suite_impacto.py:18` `bin/suite_impacto.py:34` `bin/suite_impacto.py:262`
-- **Leitura indireta, curada para imports locais estáticos e operações reconhecidas.** O gerador segue imports absolutos e relativos, inclusive dentro de funções, inclui os `__init__.py` e propaga `F` até estabilizar em ciclos. O contrato da c6 ganha `F *` pelo `codigo_de`, que abre a fonte no helper importado. Imports montados em execução e leitores externos ao vocabulário do gerador ainda podem escapar. `bin/suite_impacto_mapa.py:19` `bin/suite_impacto_mapa.py:58` `bin/suite_impacto_mapa.py:105` `bin/suite_impacto_mapa.py:117` `app/chamados/tests/test_contract_texto_com_carimbo.py:35` `app/chamados/tests/test_contract_texto_com_carimbo.py:161` `app/core/censo_fonte.py:110`
-- **Censo estático da cópia.** Entre **2.509** módulos `test*.py` dos apps da régua, encontrei **102 candidatos** com chamada resolvível a helper importado de leitura de fonte. O gerador deu `F *` a **102/102**, dos quais **17** não tinham sinal direto no próprio módulo. O censo inclui chamadas condicionais, como helpers que só leem fonte ao ativar um mutante. Na varredura ampla, **2.470/2.509** receberam algum `F`, **2.442** receberam `F *` e **39** ficaram sem `F`. Esses totais contam módulos candidatos na árvore. Inventário executado e proporção real de casos selecionados [nao verificado]. `bin/regua.sh:23` `bin/suite_impacto_mapa.py:79` `bin/suite_impacto_mapa.py:131` `bin/suite_impacto_mapa.py:137` `app/chamados/tests/e4c_f5_voltaB_mutantes.py:65`
-- **Fora do alcance necessário.** `escala.tests.test_tripwire_fase_declarada` varre Python com `grep`, mas recebe `F` só para `escala/utils.py` e `ponto/management/commands/calibrar_ancoras.py`. `core.tests.test_contract_mypy` e `core.tests.test_contract_esmeril` chamam ferramentas que leem a árvore e ficaram sem `F`. A lista exaustiva de dependências resolvidas em execução [nao verificado]. `app/escala/tests/test_tripwire_fase_declarada.py:9` `app/core/tests/test_contract_mypy.py:19` `app/core/tests/test_contract_esmeril.py:18` `bin/suite_impacto_mapa.py:19`
-
-### 2. REDs e mutantes
-
-Executei em memória os cinco métodos Python novos com os mesmos corpos de teste e entradas simuladas. A c7 passou. Nas regras anteriores reconstruídas do delta, houve **12 falhas por asserção e zero erros**. Na sonda Bash da guarda e do despacho, a regra anterior deu a **13ª falha**, pelo `rc 2` onde o teste exige `0`. `bin/tests/test_suite_impacto.py:237` `bin/tests/test_suite_impacto.py:274` `bin/tests/test_suite_impacto.py:287` `bin/tests/test_suite_impacto.py:363` `bin/tests/test_suite_impacto.py:467`
-
-| Regra retirada na sonda | Asserção que falhou |
-|---|---|
-| `F` indireto | Faltou `F *` no contrato real e nos quatro subcasos de import. Faltou o caminho exato no subcaso de citação. Um salto só falhou nos casos transitivo e de inicializador. Retirar inicializador, relativo, import local ou citação derrubou o subcaso correspondente. `bin/tests/test_suite_impacto.py:240` `bin/tests/test_suite_impacto.py:261` |
-| Memoização por atribuição | Os três subcasos devolveram recorte em vez de `INTEIRA`. `bin/tests/test_suite_impacto.py:133` `bin/tests/test_suite_impacto.py:274` |
-| Consulta a `F` depois de dispensar docs | O leitor sumiu tanto com vínculo exato quanto com `*`. `bin/tests/test_suite_impacto.py:287` |
-| Aceitação de v2 | A decisão devolveu recorte em vez de `INTEIRA`. `bin/tests/test_suite_impacto.py:133` `bin/tests/test_suite_impacto.py:363` |
-| Motivo interno ou entrada na rota da pista | Sem o motivo, o Bash deu `rc 2`. Sem a entrada na pista, deu `rc 0` sem `ROTA VM`, que o selo exige. `bin/suite.sh:284` `bin/suite.sh:818` `bin/tests/test_suite_impacto.py:480` |
-
-**O RED de ciclo tem uma lacuna.** O mutante que descarta arestas para módulos já visitados passou os cinco subcasos do selo. A aresta de retorno é dispensável na fixture atual. Com duas entradas no ciclo e uma fonte distinta em cada lado, a c7 vinculou ambas às duas entradas e o mutante perdeu um vínculo. `bin/tests/test_suite_impacto.py:242` `bin/suite_impacto_mapa.py:112`
-
-A cópia não trouxe `.git` nem os dois `r.md`. A lista nominal de mutantes da c7, o HEAD e o pai pelo Git, e a execução integral de `43 OK` e `failures=13` ficam [nao verificado]. As sondas acima rodaram sem criar arquivos. O selo integral usa diretório temporário. `bin/tests/test_suite_impacto.py:60`
-
-### 3. Consumidores
-
-A leitura dos consumidores da cópia indica compatibilidade com v3. `vizinhos_da_volta.py` delega o mapa ao seletor. `suite.sh` consome labels ou `INTEIRA`. `volta_intermediaria.sh` usa o retorno e o `.porque`. O selo Python usa a versão do seletor na fixture e injeta v2 no RED. `estado` lê recibos e janelas, e `replay` importa só o helper de Git. Selos completos e publicação do mapa na pista [nao verificado]. `bin/vizinhos_da_volta.py:27` `bin/suite.sh:272` `bin/volta_intermediaria.sh:39` `bin/volta_intermediaria.sh:55` `bin/tests/test_suite_impacto.py:14` `bin/tests/test_suite_impacto.py:363` `bin/suite_impacto_estado.py:26` `bin/suite_impacto_replay.py:10`
-
-### 4. Dois falsos verdes de seleção
-
-1. **Fonte Python lida por subprocesso.** Acrescentei em memória, ao `return` de `normalizar_e164`, um comentário com o padrão que o tripwire procura. A asserção real do tripwire falhou. Com os `F` da árvore e cobertura de base simulada para `normalizar_e164`, o seletor escolheu o teste de telefone e os selos globais e omitiu o tripwire. `app/colaboradores/telefone.py:38` `app/colaboradores/tests/test_telefone_e164.py:15` `app/escala/tests/test_tripwire_fase_declarada.py:31` `bin/suite_impacto.py:238`
-2. **Markdown lido por teste.** Troquei em memória `lavra C13` por `registra C13` na linha de `MAPA-JUIZES.md`. A asserção real do teste falhou. O seletor dispensa o `.md` mesmo com `F *` para o leitor. O selo de host desse documento cobra referências de juízes e a marca de geração. A asserção sobre `lavra C13` está no teste Django. `app/docs/MAPA-JUIZES.md:27` `app/ponto/tests/test_guardas_par_relampago.py:34` `bin/suite_impacto.py:214` `bin/tests/test_mapa_juizes.sh:42`
-
-### 5. Delta
-
-**Zero `try/except` novos** e zero ocorrências adicionadas de `fallback` ou `por enquanto` nos quatro arquivos do delta. `bin/suite.sh:284` `bin/suite.sh:819` `bin/suite_impacto.py:122` `bin/suite_impacto.py:214` `bin/suite_impacto_mapa.py:58` `bin/tests/test_suite_impacto.py:224`
-
-_10219 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10221 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
