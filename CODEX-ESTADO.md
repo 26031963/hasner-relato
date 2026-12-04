@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 22:09** · publicado em **03/12/2026 22:10** (UTC-3)
+> Ultima resposta processada: **03/12/2026 22:17** · publicado em **03/12/2026 22:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 22:17 · sessao 49a6893b3eb1 · FIO-DUP · construtor · origem=Code
+
+Entreguei a c13 no [r.md](/home/ronald/wt-codex-fio-dup-143112/app/r.md:1), com os arquivos tocados, os cinco renomes e a mensagem de commit com a linha LEI-AKITA conferida. [nao verificado]
+
+Escolhi a **opção (a)**. O contador, o cartório e o manifesto dos sítios voltaram byte a byte a `c4b20682b`. O caso do contador já passava na base, conforme o laudo c12. [Decisão e arquivos](/home/ronald/wt-codex-fio-dup-143112/app/r.md:5)
+
+Na checagem em memória, trocar a atribuição de `pend` por `pend = irmas_respondidas_sem_consumo(alvo)` reproduziu a falha da base: o materializador registrou `destino_retido_irma_orfa` no pai. Trocar por `pend = []` suprimiu a retenção da irmã pendente no destino comum. [RED e mutantes](/home/ronald/wt-codex-fio-dup-143112/app/r.md:22)
+
+Os 16 testes E4B sem banco passaram. Suíte Django e certificação da volta [nao verificado]. A documentação fora do escopo ainda descreve o filtro retirado. [Testes](/home/ronald/wt-codex-fio-dup-143112/app/r.md:27) · [JUIZES.md](/home/ronald/wt-codex-fio-dup-143112/app/docs/JUIZES.md:113) [nao verificado]
 
 ## 03/12 22:09 · sessao b8a93293aac1 · PISTA2-JA-0312-2205 · censo · origem=Code
 
@@ -675,185 +685,4 @@ Resolvi o único conflito em [test_medida_turno_do_par.py:325](/home/ronald/wt-c
 
 C23-ABONO: resolvido=1 conflitos=0 testes_rodados=54
 
-## 03/12 20:45 · sessao cabecf872d59 · RAZAO-DA-SOBRA · leitura · origem=Code
-
-O laudo confirma a divergência do **contador de turnos abertos**. A consequência no export é mais estreita: esse contador pode barrar o **carimbo de aprovação**. A retenção de um colaborador no **TXT** vem do veredito da célula. Trocar apenas `FechamentoMensal.turnos_abertos` pode liberar aprovações, mas, pelo fluxo do código, libera **zero dias e zero colaboradores da retenção do TXT**. O tamanho da mudança nas aprovações está [nao verificado]. `app/ponto/services/fechamento.py:1126`, `app/folha/export.py:941`, `app/folha/export.py:1086`, `app/folha/export.py:1438`, `app/folha/views.py:223`, `app/folha/views.py:252`, `app/folha/views.py:276`.
-
-## (a) e (b) Censo e efeito
-
-A unidade de contagem é o ponto de leitura. Agrupei as referências repetidas dentro de um mesmo template ou ramo e contei à parte o HTML e o CSV quando têm leituras próprias. A soma é **24 pontos no fluxo da aplicação + 15 em ferramentas de diagnóstico**. `dinheiro` significa que **esse campo** fornece valor pago ou conteúdo de linha do TXT. Até quando o objeto também contém rubricas, o contador é usado para trava, aviso, contagem, score, transporte ou auditoria. A cadeia de emissão usa `status == 'entra'` e os eventos de folha. `app/folha/export.py:819`, `app/folha/export.py:831`, `app/folha/export.py:941`, `app/folha/export.py:1086`, `app/folha/export.py:1438`.
-
-| Pontos | Leitor e uso do campo | Competência guardada |
-|---:|---|---|
-| 1 | **Fechamento** lê `resultado.turnos_abertos` para formar o contador. O motor conta `resultado.periodos` com `turno_aberto`. `app/ponto/motor_calculo_v2.py:373`, `app/ponto/services/fechamento.py:1126` | A guarda pula a derivação para a empresa protegida e entrega o gravado na leitura. `app/ponto/services/fechamento.py:659`, `app/ponto/services/fechamento.py:721` |
-| 2 | **Chamadas de compatibilidade** no fechamento e em `classificar_export` passam o contador a `motivos_retencao_espelho`. A função ignora esse argumento e julga pela célula. `app/ponto/services/fechamento.py:1189`, `app/folha/export.py:1086`, `app/folha/export.py:1438` | O export pode ler o gravado de uma guardada e consultar a célula. A chamada do fechamento fica depois da guarda. `app/folha/export.py:889`, `app/folha/export.py:1443`, `app/ponto/services/fechamento.py:659` |
-| 1 | **Persistência do fechamento** copia o contador no `update()` de linha já aprovada. A linha aberta é salva pelo `save()` do mesmo escritor. `app/ponto/services/fechamento.py:1244`, `app/ponto/services/fechamento.py:1276` | A escrita do contador é barrada para a empresa protegida. `app/ponto/services/fechamento.py:640`, `app/ponto/services/fechamento.py:721`, `app/ponto/services/fechamento.py:971` |
-| 2 | **Transporte do fechamento** inclui o campo tanto na cópia destacada quanto na projeção em dicionário. `app/ponto/services/fechamento.py:1880`, `app/ponto/services/fechamento.py:1889`, `app/ponto/management/commands/aplicar_09_corte_b.py:71` | Ambos podem devolver o valor gravado pela saída da guarda. `app/ponto/services/fechamento.py:668` |
-| 4 | **Lista de fechamento** forma `r.turnos`; a view conta colaboradores em `n_turno_aberto`; o template da página mostra a pílula; o template da linha usa o valor para filtro, célula e badge. `app/ponto/services/fechamento_lista.py:114`, `app/ponto/views.py:1242`, `app/templates/ponto/fechamento.html:62`, `app/templates/ponto/fechamento.html:111`, `app/templates/ponto/_fech_linha.html:2`, `app/templates/ponto/_fech_linha.html:47`, `app/templates/ponto/_fech_linha.html:63` | Exibem o gravado do mês selecionado, inclusive quando guardado. `app/ponto/views.py:1166` |
-| 1 | **Painel individual** mostra estado, contagem e aviso e desabilita o botão de aprovar pelo contador. `app/templates/ponto/partials/painel_fechamento.html:10`, `app/templates/ponto/partials/painel_fechamento.html:40`, `app/templates/ponto/partials/painel_fechamento.html:83`, `app/templates/ponto/partials/painel_fechamento.html:102` | Usa `fechamento_lido` e recebe o gravado na guardada. `app/ponto/views.py:1025`, `app/ponto/services/fechamento.py:1896` |
-| 1 | **`classificar_export`** produz `travas_aprovacao += ('turno_aberto',)` quando o contador é positivo. É a decisão de aprovação usada pela lista, pelo lote, pela aprovação individual e pelo carimbo automático ao gerar o TXT. `app/folha/export.py:938`, `app/ponto/services/fechamento_lista.py:106`, `app/ponto/views.py:1202`, `app/ponto/views.py:1340`, `app/ponto/views.py:1540`, `app/folha/views.py:252` | O lote lê o gravado. A aprovação individual e o gerador usam a leitura que devolve o gravado na guardada. `app/ponto/views.py:1322`, `app/ponto/views.py:1512`, `app/folha/views.py:215`, `app/ponto/services/fechamento.py:659` |
-| 1 | **Dashboard do supervisor** mostra o badge do fechamento corrente. `app/core/views.py:426`, `app/templates/core/dashboard_supervisor.html:115` | Lê o gravado da janela corrente de cada empresa. `app/ponto/janelas.py:92` |
-| 3 | **Inteligência** soma o contador no painel, devolve a coluna no detalhamento de inconsistências e filtra, ordena e devolve a coluna no detalhamento de turnos abertos. `app/inteligencia/views.py:117`, `app/inteligencia/views.py:365`, `app/inteligencia/views.py:373` | Lê o gravado da janela corrente de cada empresa. `app/ponto/janelas.py:92` |
-| 1 | **Score de escala** desconta cinco pontos por turno aberto e grava o score. `app/inteligencia/management/commands/calcular_scores.py:30`, `app/inteligencia/management/commands/calcular_scores.py:95`, `app/inteligencia/management/commands/calcular_scores.py:104` | Usa `fechamento_lido` na janela corrente, com leitura do gravado se guardada. A escrita é em `ScoreColaborador`. `app/inteligencia/management/commands/calcular_scores.py:72`, `app/inteligencia/management/commands/calcular_scores.py:88`, `app/ponto/services/fechamento.py:1896` |
-| 4 | **Relatórios** mostram a coluna de turnos abertos em Horas do Mês e em Inconsistências, cada qual em HTML e CSV. `app/relatorios/views.py:99`, `app/templates/relatorios/horas_mes.html:70`, `app/relatorios/views.py:164`, `app/templates/relatorios/inconsistencias.html:43` | Leem o gravado do mês selecionado. `app/relatorios/views.py:72`, `app/relatorios/views.py:143` |
-| 1 | **Cartão pela célula** copia o contador no mapa de totais. `folha_manda` descarta essa chave antes de aplicar os totais. A comparação por rubrica também lê o mapa, mas compara outras chaves. `app/relatorios/cartao_pela_celula.py:112`, `app/relatorios/cartao_pela_celula.py:254`, `app/relatorios/cartao_pela_celula.py:266`, `app/relatorios/cartao_pela_celula.py:354` | Pode ler o gravado da guardada pelo fechamento lido ou diretamente no comparador. `app/relatorios/cartao_pela_celula.py:69`, `app/relatorios/cartao_pela_celula.py:250`, `app/ponto/services/fechamento.py:1896` |
-| 2 | **REGEN-EM-EXPORTADA** inclui o campo no hash e nos valores de antes/depois da trilha. Uma mudança só no contador pode aparecer como campo alterado na auditoria. `app/ponto/portas/regen_exportada.py:56`, `app/ponto/portas/regen_exportada.py:62`, `app/ponto/portas/regen_exportada.py:77`, `app/ponto/portas/regen_exportada.py:194` | Lê o registro protegido. A derivação que poderia alterar o contador passa pela guarda do fechamento. `app/ponto/portas/regen_exportada.py:121`, `app/ponto/portas/regen_exportada.py:194`, `app/ponto/services/fechamento.py:640` |
-
-**15 leituras de diagnóstico.** Todas tratam esse campo como contagem de acompanhamento, comparação ou trilha. Comandos parametrizáveis podem ler o gravado da guardada quando ela está no escopo. Na comparação que usa `somente_leitura`, a guardada devolve o próprio gravado. `app/ponto/services/fechamento.py:659`.
-
-- **6** — `simular_folha` lista o contador dos retidos, `e6_piso_autopsia` o imprime, `aplicar_09_corte_b`, `aplicar_09_he_intra` e `celula_veredito_velho` o fotografam, e `diff_reclassificar_partido` o compara. `app/folha/management/commands/simular_folha.py:58`, `app/folha/management/commands/simular_folha.py:84`, `app/ponto/management/commands/e6_piso_autopsia.py:125`, `app/ponto/management/commands/aplicar_09_corte_b.py:204`, `app/ponto/management/commands/aplicar_09_he_intra.py:125`, `app/ponto/management/commands/celula_veredito_velho.py:91`, `app/ponto/management/commands/celula_veredito_velho.py:104`, `app/ponto/management/commands/diff_reclassificar_partido.py:90`, `app/ponto/management/commands/diff_reclassificar_partido.py:178`.
-- **5** — `recalcular_fechamento` inclui o campo na foto, três DIFFs incluem a chave pelo `CAMPOS` canônico, e a Pauta pago × devido compara essa mesma chave no pacote da exportada. O efeito do contador na Pauta é marcar diferença entre campos. `app/ponto/management/commands/recalcular_fechamento.py:54`, `app/ponto/management/commands/recalcular_fechamento.py:67`, `app/ponto/management/commands/diff_col900.py:45`, `app/ponto/management/commands/diff_janela_he_total.py:101`, `app/ponto/management/commands/diff_passivo_s84.py:50`, `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:130`, `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:139`.
-- **4** — `r5_idempotencia_frota` inclui o campo na impressão digital do fechamento na competência configurada. `diff_o118_col221` e os dois snapshots de relavratura leem **10/2026**, que está fora da tabela da guarda deste HEAD. `bin/r5_idempotencia_frota.py:71`, `bin/diff_o118_col221.py:15`, `bin/diff_o118_col221.py:23`, `bin/snapshot_o263_comp10.py:40`, `bin/snapshot_o263_comp10.py:54`, `bin/snapshot_relavratura_10_2026.py:25`, `bin/snapshot_relavratura_10_2026.py:29`, `app/ponto/services/fechamento.py:37`.
-
-**Quem decide no export.** `classificar_export` retém a pessoa como `furo_espelho` quando `motivos_retencao_celula` retorna motivos. A célula pode continuar retendo um dia cujo turno desapareça do contador, por exemplo por outro protesto ou por falta de célula julgada. Há também uma trava do **arquivo inteiro** na porta de exportação: divergência da contagem entre tela e PDF entra nas falhas da medição. Esse comparador já recebe os dois resumos que chamam o juiz da sobra. `app/folha/export.py:1086`, `app/folha/export.py:1336`, `app/folha/export.py:1403`, `app/folha/export.py:1430`, `app/folha/porta_export.py:483`, `app/folha/porta_export.py:503`, `app/folha/porta_export.py:702`, `app/folha/porta_export.py:826`, `app/ponto/services/espelho.py:602`, `app/relatorios/pdf_espelho.py:551`.
-
-## (c) Sítio-fonte
-
-**Um sítio de decisão, `recalcular_fechamento_mes`, na atribuição de `turnos_abertos`.** Contar os períodos que `dia_aberto_descontada_a_sobra` devolve, com as sobras vinculadas à batida, faz a leitura em memória e a persistência saírem da mesma conta. Para esse desenho, são **dois pontos de integração** se for extraída a alimentação já usada pelo espelho: a preparação reutilizável das sobras e a atribuição do fechamento. A alimentação precisa ser acessível sem chamar `espelho_do_colab` inteiro, pois ele volta ao fechamento por `folha_manda`. O gravado da empresa guardada sai antes da atribuição. `app/ponto/juiz_dia_aberto.py:12`, `app/ponto/services/espelho.py:595`, `app/ponto/services/espelho.py:1346`, `app/relatorios/cartao_pela_celula.py:73`, `app/ponto/services/fechamento.py:659`, `app/ponto/services/fechamento.py:1126`, `app/ponto/services/fechamento.py:1231`.
-
-**Juiz em cada leitor: 14 pontos efetivos**, contando a trava de aprovação e os leitores operacionais que usam o número antigo para lista, badge, filtro, relatório ou score. A conta exclui transporte do gravado, diagnóstico, descarte e argumentos ignorados. Se o objetivo for **só a trava de aprovação**, um ponto basta, `app/folha/export.py:941`; os demais consumidores continuam com o contador antigo. Para alinhar a publicação, o fechamento deve receber as sobras já vinculadas e declarar o universo: hoje o contador mensal conta `periodos`, enquanto o espelho também recebe `periodos_ft`. `app/folha/export.py:941`, `app/folha/export.py:1438`, `app/ponto/motor_calculo_v2.py:373`, `app/ponto/services/espelho.py:445`, `app/ponto/services/espelho.py:683`.
-
-## (d) Comando para a SOMBRA
-
-```bash
-docker run --rm -i --read-only --network saas-hasner_default \
-  --env-file "${SOMBRA_ENV:?informe o arquivo de ambiente usado pela sombra}" \
-  -e DJANGO_SETTINGS_MODULE=config.settings.sombra \
-  -e 'PGOPTIONS=-c default_transaction_read_only=on' \
-  -v /home/ronald/wt-codex-razao-da-sobra-181451/app:/app:ro \
-  -w /app --entrypoint python saas-hasner-core:latest -B - <<'PY'
-from collections import Counter
-from unittest.mock import patch
-
-import django
-from django.conf import settings
-
-settings.LOGGING_CONFIG = None
-django.setup()
-
-from django.db import connection, transaction
-from django.utils import timezone
-from django_tenants.utils import schema_context
-from colaboradores.models import Empresa
-from folha.export import (
-    TRAVAS_FORA_DO_CARIMBO_DO_TXT, classificar_export, motivos_retencao_celula,
-)
-from ponto.janelas import janela_atual
-from ponto.juiz_dia_aberto import dia_aberto_descontada_a_sobra
-from ponto.models import FechamentoMensal
-from ponto.services import fechamento
-from ponto.services.espelho import espelho_do_colab
-from ponto.turnos import dia_das_batidas
-
-if not settings.HASNER_SOMBRA or connection.settings_dict["HOST"] != "sombra_db":
-    raise SystemExit("Conexão fora da sombra")
-
-agora = timezone.now()
-hoje = timezone.localtime(agora).date()
-total = Counter()
-apurar = fechamento.apurar_por_fatia
-
-with transaction.atomic():
-    with connection.cursor() as cursor:
-        cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-        cursor.execute("SELECT current_database(), current_setting('transaction_read_only')")
-        if cursor.fetchone() != ("sombra", "on"):
-            raise SystemExit("Banco ou modo de transação incorreto")
-
-    with schema_context("juliani"):
-        for empresa in Empresa.objects.filter(ativa=True).order_by("pk"):
-            ini, fim = janela_atual(hoje, empresa)
-            mes, ano = fim.month, fim.year
-            # Janela aberta para a sonda inclui aprovação parcial.
-            marcos = fechamento.marcos_da_competencia(empresa.pk, mes, ano)
-            if any(marcos[chave] for chave in ("exportada", "trancada", "paga")):
-                continue
-
-            periodos_abertos = {}
-
-            def observar(colab, *args, **kwargs):
-                apuracao = apurar(colab, *args, **kwargs)
-                periodos_abertos[colab.pk] = [
-                    p for p in apuracao.resultado.periodos if p.turno_aberto
-                ]
-                return apuracao
-
-            with patch.object(fechamento, "apurar_por_fatia", observar):
-                fechs = list(fechamento.recalcular_fechamento_mes(
-                    mes, ano, empresa_id=empresa.pk, somente_leitura=True,
-                    retornar_objeto=True,
-                ).values())
-
-            colabs = {f.colaborador_id: f.colaborador for f in fechs}
-            abertos_gravados = set(FechamentoMensal.objects.filter(
-                colaborador__empresa=empresa, mes=mes, ano=ano, status="aberto",
-            ).values_list("colaborador_id", flat=True))
-
-            def foto():
-                itens = classificar_export(empresa, mes, ano, fechamentos=fechs)
-                trava = {i["colaborador_id"] for i in itens
-                         if "turno_aberto" in i["travas_aprovacao"]}
-                carimbo = {i["colaborador_id"] for i in itens
-                           if i["status"] == "entra"
-                           and i["colaborador_id"] in abertos_gravados
-                           and not (set(i["travas_aprovacao"])
-                                    - set(TRAVAS_FORA_DO_CARIMBO_DO_TXT))}
-                retidos = {i["colaborador_id"] for i in itens
-                           if i["status"] == "fora" and i["motivo"] == "furo_espelho"}
-                dias = {(cid, d["data"]) for cid in retidos
-                        for d in motivos_retencao_celula(
-                            colabs[cid], ini, fim, hoje=hoje, com_dias=True,
-                        )[1]}
-                return trava, carimbo, retidos, dias
-
-            trava_antes, carimbo_antes, txt_antes, dias_txt_antes = foto()
-            dias_sem_aberto = set()
-            periodos_sem_dia = 0
-
-            for f in fechs:
-                brutos = periodos_abertos[f.colaborador_id]
-                if len(brutos) != f.turnos_abertos:
-                    raise SystemExit("Contador bruto divergiu do fechamento lido")
-                if not brutos:
-                    continue
-
-                esp = espelho_do_colab(f.colaborador, hoje, ini, fim, agora=agora)
-                elegiveis = dia_aberto_descontada_a_sobra(
-                    brutos, (s for d in esp["dias"] for s in d["sobras_da_linha"]),
-                )
-                f.turnos_abertos = len(elegiveis)
-
-                dia_por_pk = dia_das_batidas(f.colaborador, esp["data_ini"], esp["data_fim"])
-                dia_por_instante = {}
-                for batida in esp["batidas"]:
-                    dia_por_instante.setdefault(batida.timestamp, dia_por_pk.get(batida.pk))
-                dias_brutos = {dia_por_instante.get(p.entrada) for p in brutos}
-                dias_elegiveis = {dia_por_instante.get(p.entrada) for p in elegiveis}
-                periodos_sem_dia += sum(
-                    dia_por_instante.get(p.entrada) is None for p in brutos
-                )
-                dias_sem_aberto.update(
-                    (f.colaborador_id, d) for d in dias_brutos - dias_elegiveis
-                    if d is not None and ini <= d <= fim
-                )
-
-            trava_depois, carimbo_depois, txt_depois, dias_txt_depois = foto()
-            contagem = Counter(
-                empresas_medidas=1,
-                dia_colab_sem_turno_aberto=len(dias_sem_aberto),
-                colabs_sem_trava_turno=len(trava_antes - trava_depois),
-                colabs_liberados_para_carimbo=len(carimbo_depois - carimbo_antes),
-                dia_colab_liberados_da_retencao_txt=len(dias_txt_antes - dias_txt_depois),
-                colabs_liberados_da_retencao_txt=len(txt_antes - txt_depois),
-                periodos_brutos_sem_dia_mapeado=periodos_sem_dia,
-            )
-            total.update(contagem)
-            print(empresa.pk, f"{mes:02d}/{ano}", dict(contagem))
-
-print("TOTAL", dict(total))
-PY
-```
-
-IMPACTO-RETENCAO: leitores=39 dinheiro=0 so_retencao=39 | fonte: app/ponto/services/fechamento.py:1126
-
-_10075 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10076 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
