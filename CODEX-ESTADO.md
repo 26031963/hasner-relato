@@ -1,7 +1,140 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 11:04** · publicado em **04/12/2026 11:07** (UTC-3)
+> Ultima resposta processada: **04/12/2026 11:13** · publicado em **04/12/2026 11:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 11:13 · sessao f525e9559554 · TELA-LINK-CALENDARIO · construtor · origem=Code
+
+Corrigi os dois bloqueios na cópia. O alias, o Copiloto e a aba Espelho agora usam os empacotadores existentes. A catraca detecta o alias cru no Retrato e as aberturas por `hx-get` e `dataset` com aspas duplas. [Relato da c2](/home/ronald/wt-codex-tela-link-calendario-103109/app/r.md:1)
+
+**RED primeiro.** Os sete testes novos falharam na c1 pelos motivos esperados. Na c2, passaram os dez testes executáveis sem Django. A varredura de 276 templates e 12 arquivos JS retornou zero desvios. [Resultados](/home/ronald/wt-codex-tela-link-calendario-103109/app/r.md:48) [nao verificado]
+
+**Mutantes em memória.** Removi o rastreamento de aliases, fiz o atributo fechar na primeira aspa, voltei a exigir espaço antes do handler e desativei a guarda de prefixo. Também repus, um por vez, os três trechos de montagem da c1. Cada mutante fez falhar os testes correspondentes. [Mutantes](/home/ronald/wt-codex-tela-link-calendario-103109/app/r.md:33) [nao verificado]
+
+A proibição do brief impediu os commits. A importação de `django.conf` bloqueou o censo por URLconf. Suíte integral e produção seguem como [nao verificado]. [Sequência RED/cura](/home/ronald/wt-codex-tela-link-calendario-103109/app/r.md:5) · [Ponto de importação](/home/ronald/wt-codex-tela-link-calendario-103109/app/core/portas_da_tela.py:135) [nao verificado]
+
+## 04/12 11:13 · sessao cebfcd6f5934 · SUITE-POR-IMPACTO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | proximo: corrigir a origem do F *, invalidar o mapa v4 anterior e selar a rota da inteira | onde: bin/suite_impacto_mapa.py:270
+
+### 1. O recorte perdeu a capacidade de reduzir a volta
+
+Chamei `decidir` com cinco diffs `M` em memória. Usei os 2.509 arquivos `test*.py` candidatos das `LABELS`, gerei os vínculos `F` pela função real e tracei um teste existente para cada alteração de produção, com `unittest.TestCase` no lugar da base Django. Os IDs e as respostas Git foram simulados. O inventário pós-quarentena e a cobertura do mapa noturno estão [nao verificado]. `bin/regua.sh:23`, `bin/suite_impacto_mapa.py:231`, `bin/suite_impacto_runner.py:9`, `bin/suite_impacto.py:194`
+
+| Diff isolado | Seleção dentro dos 2.509 candidatos |
+|---|---:|
+| Template `app/templates/base.html:7` | **`INTEIRA`**, 0 labels de recorte. `bin/suite_impacto.py:101`, `bin/suite_impacto.py:209` |
+| Só o teste `app/core/tests/test_int_ou_invariantes.py:20` | **2.509 / 2.509**. O teste tocado soma-se aos leitores `*`. `bin/suite_impacto.py:218`, `bin/suite_impacto.py:232` |
+| `bin/` comum `bin/acorda.py:104` | **`INTEIRA`**, 0 labels de recorte. `bin/suite_impacto.py:99`, `bin/suite_impacto.py:209` |
+| Serviço `app/ponto/services/dias_em_aberto.py:58` | **2.508 / 2.509**. O teste que cobre `classificar` já tem `*`. `app/pautas/tests/test_pauta_dia_em_aberto_classe.py:39`, `bin/suite_impacto.py:239` |
+| Core `app/core/sanitiza.py:15` | **2.509 / 2.509**. A cobertura de `int_ou` traz o único candidato sem `*`. `app/core/tests/test_int_ou_invariantes.py:20`, `bin/suite_impacto.py:239` |
+
+Nos três recortes, `decidir` também devolveu o selo global `chamados.tests.e4_catracas`, um módulo auxiliar fora desse universo. Retirar a cobertura amostrada de cada função de produção fez a decisão devolver `INTEIRA` por falta de cobertura. `bin/selos_globais_da_volta.txt:2`, `app/chamados/tests/e4_catracas.py:8`, `bin/suite_impacto.py:241`, `bin/suite_impacto.py:247`
+
+**A origem do excesso é a aresta arquivo → qualquer fonte.** Reproduzi **2.445 → 2.508** com o classificador anterior reconstituído do delta e o mesmo grafo. Na c9, **2.502** candidatos ganham `*` diretamente e só **6** exclusivamente por herança. O salto vem de `alvos is None` ou chamada sem resolução virar `*`, que `decidir` soma a toda alteração em `app/`. O curinga é justificável para um contrato que roda `ruff check .`. Já o teste de `classificar_cobertura` ganha `*` de todo `ponto/selecao_periodo.py`, embora a função que chama só compare seus argumentos. `bin/suite_impacto_mapa.py:185`, `bin/suite_impacto_mapa.py:270`, `bin/suite_impacto.py:218`, `app/core/tests/test_contract_esmeril.py:19`, `app/ponto/tests/test_cobertura_classif.py:2`, `app/ponto/selecao_periodo.py:237`
+
+### 2. Um recorte completo pode virar recusa
+
+A volta só arma o motivo interno quando recebe o token `INTEIRA`. Se recebe todos os módulos como labels, preenche `ONLY` e a guarda recusa com **rc 2**. Confirmei com a função e a guarda da cópia em subprocesso, usando pipes para a entrada. Todos os candidatos deram rc 2, os 2.508 sem `test_int_ou_invariantes` passaram pela guarda e `INTEIRA` com o motivo interno também passou. `bin/suite.sh:278`, `bin/suite.sh:284`, `bin/suite.sh:318`, `bin/suite.sh:336`
+
+### 3. O fecho é geral para imports estáticos, mas o mapa anterior mantém o escape
+
+Em memória, um import **dentro da função** de `.srv` atravessou `srv/__init__.py`, seguiu `from ...aux import valor` e herdou o vínculo exato para `app/docs/manual.md`. O contraexemplo de precisão também reproduziu: `from .sombra import calcula` usou a função definida no `__init__.py`, e o Python deixou `sombra/calcula.py` sem carregar. O gerador seguiu esse submódulo mesmo assim e herdou seu `*`. A aresta supérflua nasce ao emitir `origem + alias` incondicionalmente. `bin/suite_impacto_mapa.py:68`, `bin/suite_impacto_mapa.py:83`, `bin/suite_impacto_mapa.py:259`, `bin/suite_impacto_mapa.py:278`
+
+**O terceiro bloqueio é a aceitação do v4 anterior.** Com `decidir`, um v4 fresco sem o `F` do leitor `fileinput` aceitou o diff do manual e omitiu esse leitor. O mesmo v4 com o `F` gerado pela c9 o selecionou. A versão continua `impacto-v4` e o parser aceita um mapa sem registros `F`. Os selos de versão exercitam v2 e v3. `bin/suite_impacto.py:18`, `bin/suite_impacto.py:34`, `bin/suite_impacto.py:59`, `bin/suite_impacto.py:218`, `bin/tests/test_suite_impacto.py:383`, `bin/tests/test_suite_impacto.py:501`
+
+### Leitores e demais checagens
+
+- **Quem mais lê.** O leitor do TSV na cópia é `ler_mapa`, pela CLI e por `vizinhos_da_volta.py` no caminho de `suite.sh --volta`. A seleção muda com os novos `F`. O painel de estado lê `suites.log` e `janelas.tsv`. Replay importa o auxiliar Git. Outros leitores fora da cópia [nao verificado]. `bin/suite_impacto.py:194`, `bin/suite_impacto.py:284`, `bin/vizinhos_da_volta.py:27`, `bin/suite.sh:272`, `bin/suite_impacto_estado.py:28`, `bin/suite_impacto_replay.py:10`
+- **Try/except, juiz e relógio.** Zero `try/except` executável novo no delta. `ast.Try` e `ast.ExceptHandler` são tratados pelo classificador. Zero juiz de domínio registrado no delta. A decisão técnica nova é a classificação de chamadas no gerador. Zero leitura nova de relógio no delta. A idade continua sendo calculada com `agora` recebido na borda. `bin/suite_impacto_mapa.py:24`, `bin/suite_impacto_mapa.py:131`, `bin/suite_impacto_mapa.py:182`, `CLAUDE.md:69`, `bin/suite_impacto.py:43`, `bin/vizinhos_da_volta.py:33`
+- **RED.** O anexo registra cura `OK`, base com 4 falhas e mutante com 6. A ordem temporal, os nomes das falhas e a contagem `Ran 56` estão [nao verificado]. `red_placar.txt:1`, `red_placar.txt:2`, `red_placar.txt:3`, `red_placar.txt:4`
+
+## 04/12 11:13 · sessao f0f5fd50ec41 · RAZAO-DA-SOBRA · leitura · origem=Code
+
+RESUMO: bloqueia 12 | proximo: carregar os auxiliares reais no RED de feriado | onde: app/ponto/tests/test_feriado_l097_c11.py:228
+
+**RAZAO-DA-SOBRA · inteira_c8.** Os 12 registros foram triados contra o diff de `0d867ae71` a `3b06880a0`. As classes abaixo indicam a origem do vermelho, inclusive quando a mudança deixou um teste ou cadastro desatualizado. O contraprograma ORM dos dois cards, a inteira da base exata e o estado de produção ficam **[nao verificado]**.
+
+### Feriado L-097 — 3 erros, mesma causa
+
+| Nº | Registro | Classe e ponto da falha |
+|---|---|---|
+| 1 | `test_RED_12x36_mantem_os_240_minutos_e_a_pendencia_com_ou_sem_recusa_revogada`, `False` | **c8.** O subteste passa pelo assert de `(0, 240)` e para no montador. `app/ponto/tests/test_feriado_l097_c11.py:273`, `app/ponto/services/espelho.py:496`. |
+| 2 | Mesmo teste, `True` | **c8.** A recusa revogada chega à mesma chamada e produz o mesmo `NameError`. `app/ponto/tests/test_feriado_l097_c11.py:268`, `app/ponto/services/espelho.py:496`. |
+| 3 | `test_RED_o_espelho_le_cada_ponta_publicada_sem_rejulgar_o_dia` | **c8.** O erro interrompe o teste antes da conferência das duas pontas e da ausência de rejulgamento. `app/ponto/tests/test_feriado_l097_c11.py:298`, `app/ponto/tests/test_feriado_l097_c11.py:301`, `app/ponto/services/espelho.py:496`. |
+
+**Cura na origem:** as asserções estão certas. O carregador AST do teste compila só as funções que recebe por nome. O diff extraiu `_periodos_por_data` e `_publicar_abertos_apurados`, e a lista do carregador ficou sem ambas. Inclua os dois corpos reais na lista. Em memória, os dois métodos passaram na base, produziram os três erros no HEAD e passaram no HEAD com essa única mudança no carregador. `app/ponto/tests/test_feriado_l097_c11.py:19`, `app/ponto/tests/test_feriado_l097_c11.py:228`, `app/ponto/services/espelho.py:366`, `app/ponto/services/espelho.py:381`, `app/ponto/services/espelho.py:647`.
+
+### App e fronteira do espelho
+
+4. **`test_MORDE_o_card_exibe_o_aberto_publicado_no_dia_com_geometria_divergente` — c8, na fixture reescrita.** A base buscava o último período bruto por um mapa de setembro montado no teste. A c8 passou a olhar `linha['turnos'][-1]`, agrupado pelo espelho na janela visual. O traceback prova que esse último elemento deu `False` e que a comparação com o app ficou sem executar. Qual entrada foi escolhida nesse run e o resultado da premissa antiga sob o mesmo relógio ficam **[nao verificado]**. Cura no teste: identifique o período pela entrada e construa a divergência de propósito. No caso de aberto elegível com geometria fechada, substitua o antigo `assertFalse(card['turno_aberto'])` por `assertIs(linha['realizado_aberto'], True)` e `assertIs(card['turno_aberto'], True)`. O caso complementar deve publicar fechado com período bruto aberto e sobra vinculada. Há cobertura em memória dos dois valores no leitor, com geometria oposta. `app/api/tests/test_espelho_app_fonte_e_geometria.py:285` (base), `app/api/tests/test_espelho_app_fonte_e_geometria.py:325` (base), `app/api/tests/test_espelho_app_fonte_e_geometria.py:293` (HEAD), `app/ponto/services/espelho.py:366`, `app/ponto/services/espelho.py:494`, `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:49`.
+
+5. **`test_MORDE_o_outro_valor_a_entrada_sem_saida_APARECE` — c8, pela troca da fonte do card.** A base usava `any(t.aberto)` da geometria. O HEAD lê `entradas_turno_aberto`, publicado a partir dos períodos normais e FT, com veto por sobra vinculada e pelo zero gravado onde se aplica. A entrada de 02/09 cai na folga pela âncora da fixture. O `False` é observado, mas o anexo não mostra se a entrada chegou como período apurado, qual sobra foi vinculada ou qual foi o valor gravado. O veto específico fica **[nao verificado]**. Cura na fixture: mantenha o `assertTrue` de `turno_aberto` e `inconsistente` para uma entrada comprovadamente elegível, por exemplo no próximo dia previsto, 03/09, com o relógio já congelado no teste. Mantenha a véspera fechada como controle. Se 02/09 for usado para caracterizar o veto, confira primeiro a sobra vinculada à entrada e então inverta só o `assertTrue` do aberto de **02/09** para `assertFalse`. Uma entrada elegível que desapareça deve ser corrigida na publicação do espelho. `app/api/views.py:1512` (base), `app/api/views.py:1399` (HEAD), `app/api/views.py:1508` (HEAD), `app/ponto/services/espelho.py:381`, `app/ponto/services/espelho.py:1336`, `app/ponto/juiz_dia_aberto.py:12`, `app/api/tests/test_espelho_app_fonte_e_geometria.py:65`, `app/api/tests/test_espelho_app_fonte_e_geometria.py:276`, `app/api/tests/test_espelho_app_fonte_e_geometria.py:309`, `app/escala/models.py:1300`.
+
+6. **`test_MORDE_o_endpoint_LE_o_espelho` — c8, no selo estrutural.** A chamada direta da base virou `api_espelho_v2 → _espelho_do_mes → espelho_do_colab`. O contrato de leitura está certo. Troque o `assertIn('espelho_do_colab', chamadas(endpoint))` por dois asserts AST, um para cada elo da cadeia, e mantenha o selo contra remontar a palavra do dia. `app/api/views.py:1361` (base), `app/api/views.py:1325` (HEAD), `app/api/views.py:1366` (HEAD), `app/api/tests/test_r4_par6_app_le_a_tela.py:55`, `app/api/tests/test_r4_par6_app_le_a_tela.py:67`.
+
+7. **`test_ruff_zero` — c8, import órfão.** O diff tirou o único uso de `DEPOIS_DE_TUDO` ao reescrever a fixture. O selo está certo. Remova o import na origem e use o relógio congelado da classe. `app/api/tests/test_espelho_app_fonte_e_geometria.py:295` (base), `app/api/tests/test_espelho_app_fonte_e_geometria.py:36` (HEAD), `app/api/tests/test_espelho_app_fonte_e_geometria.py:276` (HEAD), `app/core/tests/test_contract_esmeril.py:22`.
+
+8. **`test_a_FRONTEIRA_do_espelho_carrega_o_estado_e_o_que_falta` — c8, no selo estrutural.** A asserção procura o juiz no corpo de `montar_dias`. O diff moveu a chamada para `_publicar_abertos_apurados`, cujo retorno alimenta o estado da linha. Troque o `assertIn('dia_aberto_descontada_a_sobra(', src)` pela verificação dos dois elos `montar_dias → _publicar_abertos_apurados → dia_aberto_descontada_a_sobra`. Preserve as asserções do estado publicado, do realizado longo e dos marcos faltantes vindos da grade. `app/ponto/tests/test_impar_em_aberto.py:86`, `app/ponto/services/espelho.py:381`, `app/ponto/services/espelho.py:647`, `app/ponto/services/espelho.py:688`, `app/ponto/services/espelho.py:838`, `app/ponto/services/espelho.py:871`.
+
+### Cadastro de pendentes, MAPA e censo
+
+9. **`test_MORDE_pendente_curado_sai_da_lista` — c8, na âncora do registro.** Na base, a impressão batia. O diff substituiu o mapa por `_periodos_por_data`, mas `PENDENTES['tela']` ficou com uma compreensão que não existe no arquivo. O selo está certo. Reancore o pendente dos **totais ainda derivados** no laço `somar_periodos(...)` e ajuste a descrição ao que o laço ainda faz. A nova âncora foi conferida em memória e o gerador a classificou como `sem_chamar`. A condição para baixar o pendente inteiro pela L-118 fica **[nao verificado]**. `app/ponto/services/espelho.py:442` (base), `app/ponto/services/espelho.py:366` (HEAD), `app/ponto/services/espelho.py:483` (HEAD), `app/core/juizes.py:911`, `app/core/tests/test_contract_juiz_tela.py:34`, `app/docs/LEIS.md:139`.
+
+10. **`test_MORDE_o_mmd_commitado_bate_com_o_codigo` — c8, efeito do nº 9 no `MAPA.md`.** A comparação estática em memória bate na base. No HEAD, a âncora ausente move um sítio de `sem chamar` para `não sei` na família `tela`: o gerador dá `66/5/38` e o mapa registra `67/5/37`, com universo 109. O selo está certo. Corrija primeiro o registro e regenere os dois artefatos pelo gerador na cópia de construção. `app/core/management/commands/gerar_diagrama.py:603`, `app/core/management/commands/gerar_diagrama.py:758`, `app/core/management/commands/gerar_diagrama.py:911`, `app/docs/MAPA.md:91`, `app/docs/MAPA.md:217`, `app/core/tests/test_selo_diagrama_do_codigo.py:44`.
+
+11. **`test_MORDE_uma_aresta_a_mais_no_mmd_derruba_o_selo` — c8, mesmo efeito do nº 9.** A falha registrada é o `rc == 0` após restaurar o `.mmd`. A verificação também compara o `MAPA.md`, que continua divergente. A cura é a do nº 10. As duas asserções do teste, rejeitar a aresta extra e aceitar a restauração, estão certas. `app/core/tests/test_selo_diagrama_do_codigo.py:85`, `app/core/tests/test_selo_diagrama_do_codigo.py:98`, `app/core/management/commands/gerar_diagrama.py:921`.
+
+12. **`test_MORDE_a_lista_SO_ENCOLHE` — c8, no detector do censo.** A base chamava `autoridade_do_periodo` diretamente. O HEAD chama `resumo_abertos_do_periodo`, que ainda chama `autoridade_do_periodo` para apurar. A regra do selo está certa e o detector ficou incompleto. Faça `CHAMADAS` reconhecer a nova porta, mantenha o calendário no censo e registre a chamada indireta no comentário. Em memória, a alteração fez passar `SO_ENCOLHE`, o selo contra novos leitores e a contagem publicada de quatro sítios. `app/colaboradores/services/calendario.py:607` (base), `app/colaboradores/services/calendario.py:580` (HEAD), `app/ponto/services/espelho.py:400`, `app/ponto/services/espelho.py:407`, `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:144`, `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:264`, `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:318`.
+
+## 04/12 11:08 · sessao 5dbfff0481e5 · SMOKE-CHROMIUM-ENCERRA-0 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | proximo: fechar o selo, provar os REDs por regra e aplicar o rito de mao unica | onde: app/core/tests/test_selo_smoke_processo.py:78, app/core/tests/test_smoke_feriado_chromium_encerramento.py:212, bin/mao_unica.py:205
+
+### 1. Censo dos lançamentos
+
+O sítio apontado na c9 agora passa por `executa_com_prazo`. Contei **34 chamadas Python** ao helper na cópia, das quais **30 foram migradas no delta**. São 31 chamadas com o prazo de Chromium, duas com o prazo de Node e uma com prazo parametrizado, de 60 s por padrão e 2 s no caso do neto. No censo independente por nome e apelido em `app/`, não encontrei lançamento Python de smoke fora do helper. O `spawn` do driver JS e o `fork` do dublê ficam dentro das cadeias iniciadas pelo helper. `app/core/tests/test_smoke_retratar_1366.py:97`, `app/core/tests/smoke_processo.py:9`, `app/core/tests/test_ia_perguntar_rbac.py:210`, `app/core/tests/test_sw_offline_fallback.py:73`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:164`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:571`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:161`, `app/core/tests/smoke_feriado_chromium.js:18`, `app/core/tests/chromium_cdp_de_teste.py:35`.
+
+### 2. Bloqueio do selo AST
+
+O selo passou na cópia e acusou a linha 97 quando restaurei em memória o lançamento direto da c9. Também acusou apelidos simples de módulo e de símbolo, inclusive para `os.system` e `asyncio.create_subprocess_exec`. Os dois trechos abaixo devolveram `[]` quando testados separadamente. O primeiro fica fora da resolução do lançador. No segundo, o selo encontra `Popen`, mas não liga o parâmetro `cmd` ao argumento passado para `chama`. `app/core/tests/test_smoke_retratar_1366.py:97`, `app/core/tests/test_selo_smoke_processo.py:26`, `app/core/tests/test_selo_smoke_processo.py:40`, `app/core/tests/test_selo_smoke_processo.py:69`, `app/core/tests/test_selo_smoke_processo.py:78`.
+
+```python
+import subprocess as sp
+
+getattr(sp, 'Popen')(['node', '--version'])
+```
+
+```python
+from subprocess import Popen as roda
+
+def chama(cmd):
+    return roda(cmd)
+
+chama(['node', '--version'])
+```
+
+### 3. Prazo e erros
+
+O helper abre uma sessão nova e envia `SIGKILL` a todo o grupo no vencimento. Numa sonda local, o descendente que segurava o stdout morreu por `SIGKILL` em 0,40 s. Com `killpg` removido em memória, o pipe ficou aberto até o `SIGALRM` do dublê, em 2,02 s. O `AssertionError` do helper traz cenário, stdout e stderr. O observador do driver acusa cenário e PID do **filho direto** que fica vivo após `fim`. O teste do neto exige a marca no stdout e o limite de tempo, sem conferir o PID do neto. `app/core/tests/smoke_processo.py:15`, `app/core/tests/smoke_processo.py:33`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:16`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:111`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:172`.
+
+**Zero `try/except` novos no delta fornecido.** O `try/finally` do helper já existia. O callback suprime `ProcessLookupError` quando o grupo já saiu. Se `killpg` levantar outro erro, ele ocorre na thread do `Timer` e o helper não o propaga ao chamador. `delta.diff`, hunk de `smoke_processo.py`, `app/core/tests/smoke_processo.py:19`.
+
+### 4. Bloqueio da evidência por regra
+
+- **Selo de lançamento.** Restaurei `subprocess.run` em memória no sítio da c9 e o selo acusou a linha 97. Os contraexemplos acima ainda passam. `app/core/tests/test_smoke_retratar_1366.py:97`, `app/core/tests/test_selo_smoke_processo.py:78`.
+- **Erro de navegação.** Com o driver e o observador executados em memória e CDP simulado, remover a leitura de `errorText` produziu sucesso onde o teste exige `DevTools: net::ERR_ABORTED`. `app/core/tests/smoke_feriado_chromium.js:64`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:212`.
+- **Fetch após `fim`.** Na mesma simulação, remover a guarda do leitor produziu o evento extra `fetch-lido`, que quebra a sequência exigida pelo teste. `app/core/tests/smoke_feriado_chromium.js:56`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:152`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:224`.
+
+O anexo registra **4 falhas no RED**, **9 testes verdes** e **18 falhas em `mut_kill`**. Faltam nomes e asserts das falhas para atribuir cada RED à sua regra. As duas guardas JS já estão no driver da cópia e o delta fornecido não traz alteração desse driver entre c9 e c10. A composição exata do RED, os resultados individuais em Node e a suite inteira ficam **[nao verificado]**. `red_placar.txt:2`, `red_placar.txt:3`, `red_placar.txt:4`, `app/core/tests/smoke_feriado_chromium.js:56`, `app/core/tests/smoke_feriado_chromium.js:64`.
+
+Os dois testes CDP novos dependem da janela real de **1.000 ms** do observador comum. A medição por `monotonic()` e o teto de 4 s pertencem ao teste do neto, que já existia. A verificação estática encontrou uso para todos os imports novos. Execução do Ruff **[nao verificado]**. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:12`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:16`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:116`, `app/core/tests/test_selo_smoke_processo.py:3`, `app/core/tests/chromium_cdp_de_teste.py:6`, `app/core/tests/test_contract_esmeril.py:22`.
+
+### 5. Leitores e rito
+
+Os **34 leitores diretos** se dividem em 24 de `core`, três de `chamados`, dois de `escala`, quatro de `pautas` e um de `ponto`. Os quatro leitores anteriores eram `test_smoke_chromium`, `test_smoke_clique_ausencia_efeito`, `test_smoke_clique_feriado_vira_trabalho` e `test_smoke_feriado_chromium_encerramento`. Todos os nomes importados resolvem e são usados. O selo também referencia o helper pelo caminho para excluí-lo da varredura. Compatibilidade na suite inteira **[nao verificado]**. `app/core/tests/test_smoke_chromium.py:49`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:16`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:20`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:9`, `app/chamados/tests/test_smoke_clique_regularizacao_add_item.py:32`, `app/escala/tests/test_smoke_clique_wizard_preview.py:38`, `app/pautas/tests/test_smoke_clique_pauta_feita.py:36`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:32`, `app/core/tests/test_selo_smoke_processo.py:105`.
+
+**Terceiro bloqueio.** O delta fornecido toca dez arquivos fora de `app/core/tests`. Rodei o classificador com o caminho alterado de `ponto/tests` e ele retornou **mão única**, com código 1. Isso muda o rito de homologação indicado no enunciado. `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:97`, `bin/mao_unica.py:23`, `bin/mao_unica.py:205`, `.claude/skills/cura-e-selos/SKILL.md:49`.
 
 ## 04/12 11:04 · sessao 268108650cc2 · INVENTARIO-GERADOR · verificador · origem=Code
 
@@ -281,264 +414,4 @@ O commit ficou pendente pela proibição expressa no brief. Certificação integ
 
 `LEI-AKITA: origem=bin/suite_impacto_mapa.py:86 e bin/suite_impacto.py:218, testemunha=app/escala/tests/test_tripwire_fase_declarada.py:10 e app/ponto/tests/test_guardas_par_relampago.py:37, RED=bin/tests/test_suite_impacto.py:242, :255, :293, :347, :357, quem-mais-le=bin/vizinhos_da_volta.py:33 e bin/volta_intermediaria.sh:41, juizes novos=0, padrao=n/a (instrumento)`
 
-## 04/12 10:30 · sessao 0f62fda65839 · RAMO2-HERANCA-VAO · construtor · origem=Code
-
-Resolvi os dois conflitos da c22. O fechamento aceita `calcular_devido`, `_empresas_do_lote` e `agora`. A catraca mediu **9 pareadores, 75 derivações de dia, A1=6 e B1=72**. Os 36 testes da catraca passaram em memória, e a busca por marcadores de conflito retornou zero ocorrências. [r.md:5](/home/ronald/wt-codex-ramo2-heranca-vao-101859/app/r.md:5) · [r.md:9](/home/ronald/wt-codex-ramo2-heranca-vao-101859/app/r.md:9) [nao verificado]
-
-**RED-CERTO.** Com dublês de ORM, o cenário do Ramo 2 passou na árvore recomposta e falhou com a guarda de `d117a1ea9`, que deixou pendentes os 300 minutos do par das 03h. O mutante apaga em memória a guarda de feriado e seu `return`. Com ele, o par das 14h também ficou pendente por 480 minutos. Na Porta, o resultado esperado na base é 4 h de HE100-feriado em vez de 8 h. O controle, o RED e o mutante no banco de teste ficam para o Code **[não verificado]**. [r.md:33](/home/ronald/wt-codex-ramo2-heranca-vao-101859/app/r.md:33)
-
-**Arquivos tocados**
-
-- [app/ponto/services/fechamento.py:573](/home/ronald/wt-codex-ramo2-heranca-vao-101859/app/ponto/services/fechamento.py:573)
-- [app/core/tests/test_medida_turno_do_par.py:111](/home/ronald/wt-codex-ramo2-heranca-vao-101859/app/core/tests/test_medida_turno_do_par.py:111)
-- [app/ponto/tests/test_feriado_um_juiz_porta.py:1240](/home/ronald/wt-codex-ramo2-heranca-vao-101859/app/ponto/tests/test_feriado_um_juiz_porta.py:1240)
-- [app/ponto/tests/test_ramo2_heranca_vao.py:101](/home/ronald/wt-codex-ramo2-heranca-vao-101859/app/ponto/tests/test_ramo2_heranca_vao.py:101)
-- [app/ponto/tests/feriado_um_juiz_mutantes.py:463](/home/ronald/wt-codex-ramo2-heranca-vao-101859/app/ponto/tests/feriado_um_juiz_mutantes.py:463)
-- [app/r.md:1](/home/ronald/wt-codex-ramo2-heranca-vao-101859/app/r.md:1)
-
-`LEI-AKITA: origem=app/ponto/motor_calculo_v2.py:2668 e app/ponto/motor_calculo_v2.py:1621, testemunha=dia_da_jornada publicado em app/ponto/motor_calculo_v2.py:2667, RED=app/ponto/tests/test_feriado_um_juiz_porta.py:1240 e app/ponto/tests/test_ramo2_heranca_vao.py:101 com mutante em app/ponto/tests/feriado_um_juiz_mutantes.py:463, quem-mais-le=app/ponto/services/espelho.py:418 e app/ponto/services/dia_pago.py:132, juizes novos=0, padrao=Single Source of Truth`
-
-## 04/12 10:30 · sessao b9bb38e50064 · RAZAO-DA-SOBRA · construtor · origem=Code
-
-A c8 está na cópia. O [r.md](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:1) contém a triagem das 24 linhas, os arquivos tocados e as provas locais.
-
-- O GET de justificativas lê os abertos publicados pelo espelho mensal, inclusive FT. O mutante que repõe `len(E) > len(S)` voltou a oferecer um dia fechado e a omitir a FT aberta. [API](/home/ronald/wt-codex-razao-da-sobra-181451/app/api/views.py:2018) · [RED](/home/ronald/wt-codex-razao-da-sobra-181451/app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:68) [nao verificado]
-- O PDF recorta as datas às linhas impressas. O mutante que copia a lista inteira do espelho voltou a incluir hoje. [PDF](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/pdf_espelho.py:521) · [RED](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_razao_sobra_c11_sem_banco.py:265)
-- Dos 24 registros, 11 são de `test_feriado_um_juiz`. A sonda isolou a consulta introduzida pela c3 que escapava do dublê. A fixture passou a alimentar essa fronteira com as asserções originais. [Ferido e prova](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:33) · [Fixture](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_feriado_um_juiz.py:388) [nao verificado]
-
-Passaram **52 testes em memória e 43 selos com a base de asserções do `unittest`**. A sonda do calendário confirmou a retirada da montagem completa do espelho. O delta SQL, os três tetos, a suíte Django e a certificação por Code e opus ficam [nao verificado]. [Medição e verificação](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:50) [nao verificado]
-
-## 04/12 10:23 · sessao 266f4a24f60e · TELA-LINK-CALENDARIO · leitura · origem=Code
-
-RESUMO: achado | proximo: reproduzir o RED da ida e do Voltar | onde: app/templates/colaboradores/partials/_calendario_grade.html:115
-
-## 1. Onde a origem se perde
-
-**A ida e a volta falham em pontos independentes.** A ficha carrega o calendário por HTMX, e o parcial inclui `_calendario_grade.html`. A pílula do dia é um `<a>` renderizado pelo Django com `{% url 'chamados:detalhe_local' dia.ticket_falta.pk %}`. Ela emite `/chamados/local/<pk>/` sem query. A rota curta `/chamados/<id>/` é outra entrada. [app/templates/colaboradores/detalhe.html:213](/home/ronald/codex_ws/2100e10809b92aca21ff8984a64529ae3b81ebb5/app/templates/colaboradores/detalhe.html:213) · [app/templates/colaboradores/calendario_partial.html:68](/home/ronald/codex_ws/2100e10809b92aca21ff8984a64529ae3b81ebb5/app/templates/colaboradores/calendario_partial.html:68) · [app/templates/colaboradores/partials/_calendario_grade.html:115](/home/ronald/codex_ws/2100e10809b92aca21ff8984a64529ae3b81ebb5/app/templates/colaboradores/partials/_calendario_grade.html:115) · `app/chamados/urls.py:12,15`.
-
-**O juiz lê `contexto_volta`.** É um envelope com `destino` e, quando presentes, filtros, colaborador, mês, ano, competência, posição e âncora. A leitura vem de `POST` numa requisição POST e de `GET` nas demais. Sem envelope, a precedência legada é `next_url`, `next`, `volta`, `voltar`. A tag `{% voltar %}` chama `destino_volta`. As tags `envelope_volta` e `next_para` empacotam a origem, e `next_para` hoje a deriva de `request.get_full_path()`. `app/core/respostas.py:32–44,76–106` · `app/core/templatetags/nav_extras.py:38–70` · `app/docs/CORTES.md:663`.
-
-**A Central é escolhida antes de qualquer consulta ao juiz.** O detalhe local chama `url_chamados request.user` e entrega o resultado direto ao `href` do parcial `_voltar.html`. A tag escolhe `/chamados/painel/` para `is_staff` e `/chamados/meu-atendimento/` para os demais. Por isso, mesmo com um `contexto_volta` válido na ida, o botão atual continuaria apontando para a Central no caso staff. O detalhe GLPI repete o desenho. [app/templates/chamados/detalhe_local.html:12](/home/ronald/codex_ws/2100e10809b92aca21ff8984a64529ae3b81ebb5/app/templates/chamados/detalhe_local.html:12) · `app/core/templatetags/url_perfil.py:13–17` · `app/templates/core/_voltar.html:6` · `app/templates/chamados/detalhe.html:9`.
-
-O relato registra o chamado 36424 em 01/11 para `col246` e o repouso `aea235ee5`. A matrícula é um campo distinto do PK que a rota recebe. A associação da matrícula 1219 com esse registro, o clique de 04/12 e o hash efetivo da cópia ficaram [nao verificado]. `app/docs/RELATO.md:597,17000` · `app/colaboradores/models.py:302` · `app/colaboradores/views.py:2013–2014`.
-
-## 2. RED proposto
-
-**Arquivo sugerido** `app/colaboradores/tests/test_volta_calendario_chamado.py`, classe `VoltaCalendarioChamadoTest(TestCase)`. A fixture usa um usuário staff/superuser autenticado, uma colaboradora com empresa, praça e posto e um único chamado local vivo, com `ticket_id_glpi` nulo e `contexto_json.data_turno = '2026-11-01'`. O teste existente de ticket fornece o modelo da fixture. A projeção do calendário encontra o chamado pelo dia e pelo estado vivo, independentemente de batidas ou disputa. `app/colaboradores/tests/test_calendario_ticket_falta.py:11–42` · `app/colaboradores/tests/test_calendario_sete_colunas.py:110–122,134–145` · `app/colaboradores/services/calendario.py:497–511,817` · `app/chamados/views.py:353–366`.
-
-1. **`test_pilula_carrega_a_origem_da_competencia`**. Fazer GET real de `colaboradores:calendario_ponto` com `mes=11&ano=2026&modo=competencia`. Extrair o `href` da pílula de 01/11 e separar caminho e query. O caminho deve resolver para `chamados:detalhe_local` da fixture. A query deve conter `contexto_volta`, cujo destino efetivo deve ser a ficha da mesma colaboradora com `mes=11`, `ano=2026` e `modo=competencia`. O perfil lê esses filtros ao carregar o calendário. Falha prevista hoje na presença do envelope. `app/colaboradores/views.py:2005–2019,2039` · `app/templates/colaboradores/partials/_calendario_grade.html:115` · `app/templates/colaboradores/detalhe.html:215` · `app/templates/core/_drawer_generico.html:144–150`.
-2. **`test_detalhe_honra_a_origem_da_competencia`**. Abrir o detalhe com origem conhecida, usando o empacotador existente para preparar a entrada do teste. Extrair o `href` do botão do cabeçalho e comparar rota, PK e filtros com a ficha esperada. O teste independente expõe a falha do botão mesmo quando o teste da ida para no primeiro assert. No percurso integrado, seguir o `href` real da pílula e depois o `href` do “Voltar”. Falha prevista hoje no caminho de retorno, que é a Central para o usuário da fixture. `app/core/templatetags/nav_extras.py:51–56` · `app/chamados/views.py:547–549` · `app/templates/chamados/detalhe_local.html:12` · `app/templates/core/_voltar.html:6`.
-
-RED descrito por leitura, com execução do percurso Django/Chromium [nao verificado].
-
-## 3. Censo dos links e aberturas
-
-Unidade de contagem é o **ponto que emite a URL ou dispara a abertura** nos templates de produção e no JS. Uma linha repetida em cards, um parcial reutilizado e vários botões que chamam o mesmo emissor contam uma vez cada. A coluna “Juiz” indica se `destino_volta` participa do caminho indicado. Parâmetros de seleção como `foco`, `colab_id` e `modo` são mostrados como seleção do destino. `app/templates/chamados/painel_gestao.html:493–498,531–537` · `app/templates/folha/_retrato_o_que_fazer.html:70–79` · `app/core/respostas.py:76–106`.
-
-| Grupo | Pontos | Evidência |
-|---|---:|---|
-| Detalhe, foco num chamado e painel de chamado individual | 12 | `app/templates/colaboradores/partials/_calendario_grade.html:115` · `app/templates/ponto/espelho.html:236` · `app/templates/ponto/turnos_abertos.html:135` · quadro abaixo |
-| Âncoras para seções ou ações GET de `/chamados/` | 35 | `app/templates/base.html:173` · `app/templates/chamados/detalhe_local.html:209` · quadro abaixo |
-| Fio, gavetas e navegação interna via JS ou HTMX | 21 | `app/templates/chamados/painel_gestao.html:416,496,531` · quadro abaixo |
-| Montagem em JS estático | 0 na leitura | `app/static/sw.js:88–108` · `app/static/js/geo-colab-map.js:48` |
-| **Universo de links e aberturas** | **68** | Soma dos três quadros |
-| GET auxiliares de dados | 3 | `app/templates/chamados/painel_gestao.html:14,302` · `app/templates/core/_copiloto.html:16,228` |
-| **Universo ampliado com GET auxiliares** | **71** | **68 + 3** |
-
-### Detalhe, foco e painel individual — 12 pontos
-
-| Ponto | Página que provoca a abertura e destino | Origem transportada / juiz |
-|---|---|---|
-| `app/templates/colaboradores/partials/_calendario_grade.html:115` | Ficha/aba Espelho, diagnóstico e relatório de Furos → detalhe local. Includes em `app/templates/colaboradores/calendario_partial.html:68`, `app/templates/colaboradores/partials/_drawer_diagnostico.html:35`, `app/templates/relatorios/furos.html:42`. | Sem origem. Não. |
-| `app/templates/colaboradores/partials/_drawer_diagnostico.html:8` | Diagnóstico → detalhe local de `falha_url`, produzido em `app/colaboradores/services/drawer.py:125–130`. | Sem origem. Não. |
-| `app/templates/chamados/partials/_busca_arquivados.html:41` | Arquivo da Central → detalhe local. Abertura em `app/templates/chamados/painel_gestao.html:416`. | Sem origem. Não. |
-| `app/templates/chamados/partials/_meus_arquivados.html:27` | Meu Atendimento → Meu Arquivo → detalhe local. Abertura em `app/templates/chamados/meu_atendimento.html:45`. | Sem origem. Não. |
-| `app/templates/chamados/partials/tabela_chamados.html:43` | Lista parcial GLPI → detalhe GLPI. A rota está registrada em `app/chamados/urls.py:14` e renderiza em `app/chamados/views.py:309–337`. O relato registra a ausência de chamador em template/JS. `app/docs/RELATO.md:10620`. | Sem origem. Não. |
-| `app/templates/chamados/fio_colaborador.html:287` | Fio completo → detalhe GLPI. | Sem origem. Não nesse link. |
-| `app/templates/chamados/partials/modal_fio.html:723` | Modal do fio → detalhe GLPI em nova aba. | Sem origem. Não. |
-| `app/templates/chamados/partials/painel_chamado_turno.html:87` | Painel lateral aberto por Turnos Abertos ou pelo Retrato → “Abrir página completa”, detalhe local. `app/templates/ponto/turnos_abertos.html:135` · `app/folha/portas_retencao.py:54–55`. | Sem origem. Não. |
-| `app/templates/ponto/espelho.html:236` | Espelho → Central com colaborador, chamado em foco e âncora. | Só seleção do destino. Não. |
-| `app/templates/core/_copiloto.html:403,565,573` | Pauta ancorada em chamado → Central com `foco` e `pauta`. | Só seleção do destino. Não. |
-| `app/templates/ponto/turnos_abertos.html:78,135–137` | Clicar no turno → GET e injeção do painel lateral do chamado. Render em `app/chamados/views.py:341–350`. | Sem origem. Não. |
-| `app/templates/folha/_retrato_o_que_fazer.html:71–79` | “O que fazer” na gaveta do Retrato → painel do chamado causal ou modal do fio, pelo mesmo handler com `p.href`. Fontes em `app/folha/portas_retencao.py:55,175–181` e `app/folha/retrato_folha.py:999–1002,1021–1050`. | Sem origem. Não. |
-
-### Âncoras para outras rotas do namespace — 35 pontos
-
-As linhas agrupam emissores com o mesmo comportamento. Cada número de linha é um ponto, salvo indicação de ramo na mesma âncora.
-
-| Pontos | Origem da navegação e destino | Juiz |
-|---|---|---|
-| `app/templates/base.html:173` | Menu da casca de gestão → Central. | Não. |
-| `app/templates/chamados/form_abertura.html:7` · `app/templates/chamados/detalhe.html:9` · `app/templates/chamados/detalhe_local.html:12` | Abertura e detalhes → Central ou Meu Atendimento pelo perfil. | Não. |
-| `app/templates/chamados/detalhe_local.html:209` | Detalhe local → `ir_para_ausencia`. O GET registra ciência e encaminha para Ausências, ou volta ao detalhe na recusa de acesso. `app/chamados/views.py:1512–1537`. | Não. |
-| `app/templates/chamados/disputa_admin.html:6` · `app/templates/chamados/fio_colaborador.html:12,18` | Disputas → fio. Fio → Disputas ou Regularização. | Não nessas idas. |
-| `app/templates/chamados/regularizacao_editar.html:74` · `app/templates/chamados/regularizacao_painel.html:38,45` | Lote → painel de regularização. Painel → lote ou fio. | Não. |
-| `app/templates/chamados/meu_atendimento.html:48,122,139` · `app/templates/chamados/painel_gestao.html:14` · `app/templates/chamados/partials/tabela_chamados.html:61` | Meu Atendimento, Central e tabela GLPI vazia → abertura. | Não. |
-| `app/templates/core/_d2_alertas.html:13` · `app/templates/core/_painel_card.html:45,70` | Alerta de emergência e badges de posto/colaborador → Central, com busca nos badges. | Não. |
-| `app/templates/core/dashboard2.html:130,137` · `app/templates/core/dashboard_colaborador.html:81,97,121` · `app/templates/core/dashboard_colaborador_v2.html:66,78,82` | Dashboards → Meu Atendimento, abertura ou regularização. | Não. |
-| `app/templates/ponto/bater_ponto.html:167,197` · `app/templates/ponto/partials/painel_justificativa.html:80,102` | Bater ponto → abertura. Painel da justificativa → Central filtrada ou abertura. | Não. |
-| `app/templates/escala/cadastro_x_realidade.html:31` | Cadastro × Realidade → Central do colaborador nas assinaturas C10/A10. `app/escala/services/cadastro_realidade.py:15,782–784,808–809`. | Não. |
-| `app/templates/chamados/fio_colaborador.html:10` | “Voltar” do fio → origem recebida ou Central. | Sim, na view. `app/chamados/views.py:686–704`. |
-| `app/templates/comunicados/console.html:5` | “Voltar” do console → Central quando veio de Chamados. | Sim, na view, inclusive no apelido `chamados`. `app/comunicados/views.py:94–101,123–128`. |
-| `app/templates/colaboradores/detalhe.html:9` | “Voltar” da ficha → fio quando entrou pelo histórico de espelhos do fio. O histórico põe `next` à mão na ida. `app/templates/chamados/fio_colaborador.html:42–43`. | Sim, via `{% voltar %}` na ficha. `app/core/templatetags/nav_extras.py:38–42`. |
-
-### Fio, gavetas e navegação interna — 21 pontos
-
-| Pontos | Origem da navegação e destino | Origem transportada / juiz |
-|---|---|---|
-| `app/templates/chamados/painel_gestao.html:531` | Central → modal do fio. A lista, o resumo e o Raio-X passam o colaborador e, quando disponível, o chamado em foco. `app/templates/chamados/partials/_lista_chamados.html:42` · `app/templates/chamados/partials/_lista_resumo.html:53,60` · `app/templates/chamados/painel_gestao.html:537,625`. | Sem origem no GET. Não. |
-| `app/templates/colaboradores/fila_solicitacoes_beneficio.html:119,122` | Fila VA/VT → modal do fio em `modo=beneficio`. | Sem origem no GET. Não. |
-| `app/templates/chamados/painel_gestao.html:493–496` | Central → ficha completa do fio. | `next` manual com `pathname+search`. Juiz no destino, em `app/chamados/views.py:689`. |
-| `app/templates/chamados/painel_gestao.html:408` | Central → mesma página, trocando lista/resumo. | Query da tela. Não. |
-| `app/templates/chamados/painel_gestao.html:14,416,633` · `app/templates/chamados/meu_atendimento.html:45` | Central → prévia em lote, arquivo ou Raio-X. Meu Atendimento → Meu Arquivo. | Sem origem. Não. |
-| `app/templates/chamados/partials/_raiox_lente.html:5` · `app/templates/chamados/partials/_busca_arquivados.html:64` · `app/templates/chamados/partials/_meus_arquivados.html:45` | Recarga do Raio-X ou da busca dentro da gaveta. | Filtros da consulta. Não. |
-| `app/templates/chamados/painel_gestao.html:128,157,170,180,448,674` | Central → recarga HTMX da lista por busca, urgência, empresa, praça, verbo ou limpeza do colaborador. | Filtros da consulta. Não. |
-| `app/templates/chamados/partials/_lista_resumo.html:12,17` · `app/templates/chamados/partials/_paginacao_chamados.html:6,11` | Central → anterior/próxima no resumo e na lista. | Filtros e página. Não. |
-
-Os três GET auxiliares são contagem do lote, placar e proposta do Copiloto, todos sem origem de volta. No modal, os `action` de detalhe local são POST. Quatro deles carregam o campo `contexto_volta` para a captura do formulário. Já a resposta rápida do painel de Turnos faz POST sem esse campo. Esses caminhos de ação explicam ocorrências adicionais na busca textual. `app/templates/chamados/painel_gestao.html:14,302` · `app/templates/core/_copiloto.html:16,208,228` · `app/templates/chamados/partials/modal_fio.html:588–589,604–605,613–614,636–637` · `app/templates/chamados/partials/painel_chamado_turno.html:68–82` · `app/templates/core/_posicao_volta.html:54–56,94–107`.
-
-## 4. A catraca da TELA
-
-- **Templates.** `test_templates_leem_a_volta_pela_tag` percorre `app/templates/**/*.html`, extrai expressões Django e acusa leituras cruas de `request.GET` ou `request.POST` para os cinco nomes de volta. Um `{% url %}` sem envelope, um `_voltar.html` alimentado direto pelo padrão e um `fetch` com URL literal passam por essa verificação. JavaScript dentro de `<script>` só entra no teste se tiver uma expressão Django que case com o padrão. `app/core/tests/test_selo_volta_ao_contexto.py:11–14,172–185`.
-- **Portas Python.** `test_catraca_por_identidade_e_ramo` segue por AST os retornos e delegações das 75 identidades cadastradas. Verifica saídas HTTP e a passagem por `resposta_acao` com `volta_padrao` nos ramos migrados. Outro método coteja as 75 identidades com 76 entradas do URLconf de CI. Os dois métodos de leitura estática rodaram e passaram. `app/core/tests/test_selo_volta_ao_contexto.py:86–168,172–212`.
-- **Como fazer morder.** Reaproveitar a extração de `.js`, `<script>` e handlers inline de `core/selo_js.py`, preservando os offsets de origem. Ligar cada abertura que exige retorno ao ponto de navegação ou de carregamento do fragmento. Seguir URLs dadas por variável, `dataset` ou HTML, como `p.href` do Retrato. Para a pílula, para `location` e para um painel injetado, o selo deve rejeitar a variante que perde o envelope ou o monta manualmente. O teste de clique deve seguir a URL efetiva e conferir o `href` do “Voltar”, cobrindo tanto a emissão quanto o consumo. Usar o transporte de contexto existente com `destino_volta` como autoridade. `app/core/selo_js.py:26–29,42–46,59–71` · `app/templates/folha/_retrato_o_que_fazer.html:71–79` · `app/core/tests/test_volta_ao_contexto_chromium.py:11` · `app/docs/CORTES.md:663`.
-
-## 5. Contraexemplos e leitores afetados
-
-| Contraexemplo | O que a correção precisa provar e quem lê |
-|---|---|
-| **A ficha abriu em dezembro e a seta HTMX levou a novembro.** | O retorno usa os filtros da grade efetivamente exibida. As setas trocam o fragmento sem atualizar a URL da janela. O produtor já publica `mes`, `ano`, `modo`, intervalo e `dia`. Exercitar também `competencia`, segunda quinzena, semana e intervalo customizado. `app/templates/colaboradores/calendario_partial.html:42–68` · `app/colaboradores/services/calendario.py:232–279,906–919`. |
-| **Mesma pílula na aba Espelho, no diagnóstico ou em Furos.** | A ficha é uma página e `calendario_ponto` é um parcial. A aba Espelho reabre com `_abrir_volta=calendario-<pk>` no hospedeiro, que reaplica a query. O diagnóstico inclui a grade em fita e tem o link independente `falha_url`. Furos usa `include … only`, que hoje entrega só `dias` e `resumo`. Usar `next_para` sozinho nesses três includes pode apontar para o endpoint do fragmento ou emitir a URL sem origem quando o `request` não chega. `app/colaboradores/views.py:2005–2006,2039` · `app/templates/core/_drawer_generico.html:93–115,144–166` · `app/templates/colaboradores/partials/painel_colaborador.html:182` · `app/templates/colaboradores/partials/_drawer_diagnostico.html:8,35` · `app/templates/relatorios/furos.html:42` · `app/core/templatetags/nav_extras.py:51–70`. |
-| **Acesso direto, `app=1`, GLPI e alias curto de um chamado local.** | Cobrir o padrão por perfil no acesso direto e a condição que esconde o botão com `app=1`. Mesmo com origem na query, o detalhe GLPI hoje ignora a entrada. O alias curto de um chamado local redireciona por PK e perde a query antes do detalhe. A validação de destino já tem prova para entrada externa e URL do próprio host. `app/core/templatetags/url_perfil.py:13–17` · `app/templates/core/_voltar.html:6` · `app/templates/chamados/detalhe.html:9` · `app/chamados/views.py:213–216` · `app/core/tests/test_destino_volta.py:16–71`. |
-| **A pílula passa a ter query e o selo antigo deixa de reconhecê-la.** | O teste atual exige o `href` nu na regex e numa asserção literal. Seu contrato sobre a presença da pílula pode comparar o `path`. O RED novo deve conferir o envelope e o retorno efetivo. `app/colaboradores/tests/test_calendario_mostra_o_carro.py:68–85,186–191`. |
-| **Reuso de `volta_url`, do empacotador ou do juiz.** | `volta_url` da view do calendário e do diagnóstico abastece formulários de feriado, inversão/retrato e Resolver dia. O capturador compartilhado atua em formulários e HTMX nas duas cascas. `next_para` já serve Ranking de Furos. O juiz também atende o POST do detalhe, fio, comunicados, ausências e WebView. A mudança proposta liga o `href` da pílula e o botão do detalhe ao contrato existente. `app/colaboradores/views.py:2029–2038` · `app/colaboradores/services/drawer.py:162` · `app/templates/colaboradores/partials/_calendario_grade.html:98,135,140` · `app/templates/base.html:400` · `app/templates/base_app.html:155` · `app/templates/relatorios/ranking_furos.html:69` · `app/chamados/views.py:413–415,689` · `app/comunicados/views.py:98` · `app/ponto/views.py:728` · `app/core/views.py:1273` · `app/api/views.py:3068`. |
-
-`LEI-AKITA: origem=app/templates/colaboradores/partials/_calendario_grade.html:115, testemunha=app/core/respostas.py:76, RED=VoltaCalendarioChamadoTest proposto [nao verificado], quem-mais-le=ficha/aba Espelho, diagnóstico, Furos e leitores da tabela acima, juizes novos=0, padrao=single source of truth` · `CLAUDE.md:57–64` · `app/docs/PLANO-PADROES.md:53–59`.
-
-## 04/12 10:23 · sessao 7b50de3412e7 · E4C-F8-FILA-POS-POUSO · sonda · origem=Code
-
-RESUMO: vermelho | proximo: apurar as divergências de marco e repetir a sonda em leitura | onde: app/chamados/services/materializacao.py:595
-
-A sonda fica **inconclusiva** pela regra do pedido. O recorte contém 17 registros `ERROR`, todos da operação `tipo_marco_divergente`, e imprime os três `TOTAL`. Nesse ramo, o código cria a `Exception` para registrar a divergência e segue até o `return`. O logger usa `exc_info=True`, o que explica `NoneType: None` nessas linhas. O código de saída, o isolamento `REPEATABLE READ` e a confirmação independente em produção ficam [nao verificado]. [materializacao.py:595](app/chamados/services/materializacao.py#L595) · [observ.py:79](app/core/observ.py#L79) · [sonda_leitura.sh:249](bin/sonda_leitura.sh#L249)
-
-## 1. Saída crua por empresa
-
-Transcrição literal das linhas de dados e dos totais do recorte fornecido. O código da `sonda.py` identificada pelo envelope fica [nao verificado]. [sonda_leitura.sh:219](bin/sonda_leitura.sh#L219)
-
-**Empresa 2**
-
-```text
-empresa=2 colab=265 dia=2026-10-31 pergunta=52184 tipo_resposta=escolha motivo=batida_fora_escala_grave segura_folha=sim
-empresa=2 colab=277 dia=2026-10-28 pergunta=51243 tipo_resposta=hora motivo=intervalo_saida segura_folha=nao
-empresa=2 colab=288 dia=2026-10-22 pergunta=48871 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
-empresa=2 colab=288 dia=2026-10-30 pergunta=51876 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
-empresa=2 colab=300 dia=2026-10-22 pergunta=48877 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=nao
-empresa=2 colab=363 dia=2026-10-22 pergunta=48891 tipo_resposta=hora motivo=orfao_14h segura_folha=sim
-empresa=2 colab=407 dia=2026-10-21 pergunta=47199 tipo_resposta=hora motivo=orfao_14h segura_folha=sim
-empresa=2 colab=407 dia=2026-10-29 pergunta=51727 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
-empresa=2 colab=407 dia=2026-11-02 pergunta=53458 tipo_resposta=hora motivo=orfao_14h segura_folha=sim
-empresa=2 colab=446 dia=2026-10-24 pergunta=49867 tipo_resposta=hora motivo=orfao_14h segura_folha=nao
-empresa=2 colab=451 dia=2026-10-21 pergunta=46703 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
-empresa=2 colab=451 dia=2026-10-23 pergunta=49422 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
-empresa=2 colab=451 dia=2026-10-25 pergunta=50179 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
-empresa=2 colab=451 dia=2026-10-27 pergunta=50883 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
-empresa=2 colab=516 dia=2026-10-22 pergunta=49125 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
-empresa=2 colab=552 dia=2026-11-14 pergunta=58093 tipo_resposta=hora motivo=orfao_14h segura_folha=sim
-empresa=2 colab=583 dia=2026-10-25 pergunta=50223 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
-empresa=2 colab=583 dia=2026-10-25 pergunta=50224 tipo_resposta=hora motivo=intervalo_saida segura_folha=sim
-empresa=2 colab=583 dia=2026-10-25 pergunta=50225 tipo_resposta=hora motivo=intervalo_volta segura_folha=sim
-empresa=2 colab=612 dia=2026-10-28 pergunta=51200 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
-empresa=2 colab=622 dia=2026-10-24 pergunta=49931 tipo_resposta=hora motivo=orfao_14h segura_folha=sim
-empresa=2 colab=723 dia=2026-10-22 pergunta=49020 tipo_resposta=hora motivo=intervalo_volta segura_folha=nao
-empresa=2 colab=723 dia=2026-10-26 pergunta=50389 tipo_resposta=hora motivo=intervalo_volta segura_folha=nao
-empresa=2 colab=787 dia=2026-10-23 pergunta=49527 tipo_resposta=hora motivo=orfao_14h segura_folha=sim
-empresa=2 colab=789 dia=2026-10-25 pergunta=50273 tipo_resposta=hora motivo=orfao_14h segura_folha=nao
-empresa=2 colab=821 dia=2026-10-24 pergunta=49637 tipo_resposta=hora motivo=orfao_14h segura_folha=nao
-empresa=2 colab=924 dia=2026-10-22 pergunta=49060 tipo_resposta=hora motivo=orfao_14h segura_folha=sim
-empresa=2 colab=961 dia=2026-10-24 pergunta=49628 tipo_resposta=hora motivo=orfao_14h segura_folha=sim
-empresa=2 colab=964 dia=2026-10-23 pergunta=49567 tipo_resposta=hora motivo=orfao_14h segura_folha=nao
-empresa=2 colab=967 dia=2026-10-21 pergunta=47154 tipo_resposta=hora motivo=orfao_14h segura_folha=nao
-empresa=2 colab=967 dia=2026-10-22 pergunta=49092 tipo_resposta=hora motivo=orfao_14h segura_folha=nao
-empresa=2 colab=981 dia=2026-10-23 pergunta=49149 tipo_resposta=escolha motivo=batida_fora_escala_grave segura_folha=nao
-empresa=2 colab=1014 dia=2026-11-01 pergunta=53012 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
-empresa=2 colab=1014 dia=2026-11-03 pergunta=53365 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
-TOTAL empresa=2 passivo_sem_linha=34
-```
-
-**Empresa 3**
-
-```text
-empresa=3 colab=129 dia=2026-10-25 pergunta=50169 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
-empresa=3 colab=152 dia=2026-10-25 pergunta=50171 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=nao
-empresa=3 colab=152 dia=2026-10-25 pergunta=50172 tipo_resposta=hora motivo=intervalo_saida segura_folha=nao
-empresa=3 colab=152 dia=2026-10-25 pergunta=50173 tipo_resposta=hora motivo=intervalo_volta segura_folha=nao
-empresa=3 colab=152 dia=2026-10-25 pergunta=50174 tipo_resposta=hora motivo=orfao_14h segura_folha=nao
-empresa=3 colab=502 dia=2026-10-28 pergunta=51185 tipo_resposta=hora motivo=orfao_14h segura_folha=sim
-empresa=3 colab=752 dia=2026-10-21 pergunta=46724 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=nao
-empresa=3 colab=996 dia=2026-10-21 pergunta=46755 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
-TOTAL empresa=3 passivo_sem_linha=8
-```
-
-**Empresa 4**
-
-```text
-TOTAL empresa=4 passivo_sem_linha=0
-```
-
-## 2. Contagem por empresa e `segura_folha`
-
-Contagem por linha do recorte transcrito. O universo impresso é **42**, pela soma `34 + 8 + 0`. A completude desse universo em produção fica [nao verificado].
-
-| Empresa | `sim` | `nao` | `TOTAL` |
-|---|---:|---:|---:|
-| 2 | 23 | 11 | 34 |
-| 3 | 3 | 5 | 8 |
-| 4 | 0 | 0 | 0 |
-| **Universo** | **26** | **16** | **42** |
-
-## 3. col407 em 29/10
-
-**Aparece com `segura_folha=sim`** no recorte da empresa 2, em `2026-10-29`, pergunta `51727`, `tipo_resposta=hora` e `motivo=saida_sem_entrada`. O aval também registra essa pergunta como bloqueio da competência 11. [PROMPTS.md:3483](app/docs/PROMPTS.md#L3483)
-
-## 4. Erros literais
-
-O recorte traz 17 pares `ERROR` / `NoneType: None`, transcritos abaixo. Traceback adicional e erro terminal da sonda ficam [nao verificado]. [materializacao.py:598](app/chamados/services/materializacao.py#L598) · [observ.py:79](app/core/observ.py#L79)
-
-```text
-2026-12-04 10:18:24,304 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_saida pergunta_id=59773 resposta=21:00 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
-NoneType: None
-2026-12-04 10:18:24,305 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_saida pergunta_id=59775 resposta=21:00 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
-NoneType: None
-2026-12-04 10:18:24,306 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=orfao_14h pergunta_id=58591 resposta=18:28 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
-NoneType: None
-2026-12-04 10:18:24,310 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_saida pergunta_id=60580 resposta=02:38 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
-NoneType: None
-2026-12-04 10:18:24,327 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_saida pergunta_id=57984 resposta=15:00 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
-NoneType: None
-2026-12-04 10:18:24,338 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_saida pergunta_id=50176 resposta=17:00 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
-NoneType: None
-2026-12-04 10:18:24,339 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_saida pergunta_id=55541 resposta=17:00 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
-NoneType: None
-2026-12-04 10:18:24,339 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=orfao_14h pergunta_id=55584 resposta=01:01 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
-NoneType: None
-2026-12-04 10:18:24,349 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_saida pergunta_id=58762 resposta=06:00 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
-NoneType: None
-2026-12-04 10:18:24,357 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_volta pergunta_id=58519 resposta=21:00 tipo_pelo_motivo=E causa=Exception('marcos_faltantes=E x ata=S')
-NoneType: None
-2026-12-04 10:18:24,371 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_volta pergunta_id=60538 resposta=18:00 tipo_pelo_motivo=E causa=Exception('marcos_faltantes=E x ata=S')
-NoneType: None
-2026-12-04 10:18:24,411 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_saida pergunta_id=56712 resposta=14:03 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
-NoneType: None
-2026-12-04 10:18:24,412 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_volta pergunta_id=60031 resposta=13:02 tipo_pelo_motivo=E causa=Exception('marcos_faltantes=E x ata=S')
-NoneType: None
-2026-12-04 10:20:57,107 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=orfao_14h pergunta_id=56940 resposta=13:03 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
-NoneType: None
-2026-12-04 10:20:57,115 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_volta pergunta_id=59341 resposta=05:07 tipo_pelo_motivo=E causa=Exception('marcos_faltantes=E x ata=S')
-NoneType: None
-2026-12-04 10:20:57,117 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_saida pergunta_id=54251 resposta=15:00 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
-NoneType: None
-2026-12-04 10:20:57,123 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_saida pergunta_id=58307 resposta=14:30 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
-NoneType: None
-```
-
-_10223 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10227 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
