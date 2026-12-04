@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 18:36** · publicado em **04/12/2026 18:42** (UTC-3)
+> Ultima resposta processada: **04/12/2026 18:52** · publicado em **04/12/2026 18:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 18:52 · sessao f98538e6d40c · INVENTARIO-GERADOR · construtor · origem=Code
+
+**c12 implementada na cópia. A entrega segue bloqueada por 10 casos legados.** O parser agora reconhece tabelas pelo par cabeçalho–delimitador e usa o cabeçalho para classificar o corpo inteiro. Mantive as asserções existentes. Na sondagem, cinco casos exigiram recusa por delimitador inválido, quatro exigiram julgar dados de auxiliares como obras e um exigiu recusar uma retomada após linha em branco. [Parser](/home/ronald/wt-codex-inventario-gerador-005059/bin/placar_grade.py:79) · [Bloqueios](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:32)
+
+Os quatro REDs falharam na c11 pelo motivo esperado e passaram na c12. Na grade real, a c12 manteve **469 obras, 0 recusas e 67 complementos**. Com relógio fixo, `--placar`, `--cabecalho` e `--conferir` devolveram os mesmos bytes e saíram com `rc 0` nas duas versões. [REDs](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:8) · [Comparação](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:30)
+
+- Exigir barra inicial derrubou os casos A e B. [Asserções](/home/ronald/wt-codex-inventario-gerador-005059/bin/tests/test_inventario_gerador.sh:862)
+- Aceitar cabeçalho sem delimitador fez a segunda asserção de C encontrar uma obra indevida. [Asserção](/home/ronald/wt-codex-inventario-gerador-005059/bin/tests/test_inventario_gerador.sh:888)
+- Julgar a auxiliar pelo corpo fez C recusar `ARQUIVADA`. [Asserção](/home/ronald/wt-codex-inventario-gerador-005059/bin/tests/test_inventario_gerador.sh:886)
+- Fixar a primeira linha avulsa como único candidato a cabeçalho fez D perder a recusa de `O2`. [Asserção](/home/ronald/wt-codex-inventario-gerador-005059/bin/tests/test_inventario_gerador.sh:895)
+
+A mensagem de commit está em [msg_c12.txt](/home/ronald/wt-codex-inventario-gerador-005059/app/msg_c12.txt:1). Bateria integral do inventário, certificação pelo Code e opus e efeito em produção [nao verificado]. [nao verificado]
+
+## 04/12 18:45 · sessao 6a884d8708ca · RAZAO-DA-SOBRA · construtor · origem=Code
+
+A c15n está implementada na cópia. Batidas e mudanças de célula acionam o escritor único após o commit. O callback trava Empresa → Colaborador antes de ler os insumos. O K6 exclui as exportadas fora da guarda, e a `GUARDA_COMPETENCIA` continua protegendo a 09. [Fechamento](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/fechamento.py:2025) [nao verificado]
+
+**RED-CERTO local:** 8 falhas esperadas na c14 e 8 aprovações na c15n. Nos ensaios de concorrência em memória, o gravado passou de **0→1** e **3→0** sem o botão do DP. Remover o disparo deixou **0** e **3**. Remover as travas antes da leitura deixou **0** e **1**. O censo, a rota e os demais mutantes estão no [r.md](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:29). [nao verificado]
+
+Na regressão ampliada, **180 de 182** casos passaram. Dois pararam por falta de `django.db.models`. Suíte inteira, concorrência em Postgres, DINHEIRO 1 e certificação por Code e opus [nao verificado]. [Resultado](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:48) [nao verificado]
+
+As alterações ficaram na cópia sem staging ou commit, conforme a restrição do brief e o perfil de escrita. O corpo com `LEI-AKITA` e `padrao=Single Writer Principle` está no [r.md](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:50). [nao verificado]
+
+## 04/12 18:45 · sessao dd3b84dcb88d · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
+
+**A volta c26 deve ser descartada.** Criei arquivos temporários `.log` ignorados pelo Git e depois os removi. O brief determina descarte com rc 3. A execução do wrapper está [nao verificado]. [Relatório](app/r.md) · [Mensagem de commit](app/msg_c26.txt) · [Regra de exclusão](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/.gitignore:10)
+
+- **Encerramento.** O vigia passou a escrever `1` em `cgroup.kill` da unidade da fatia. O fabricante usa o mesmo lançador e o deploy agendado recebe unidade própria. Saíram do vigia o `nohup` e o envio por pidfd. A prova com processos reais ficou [nao verificado]. O helper Chromium/Node da suíte ainda encerra por grupo POSIX. [Vigia](app/core/esteira_vigia.py:965) · [Prova de host](app/core/tests/unidade_esteira_integracao.py:24) · [Helper](app/core/tests/smoke_processo.py:40)
+- **Censo.** As acusações caíram de **74 para 46**, todas as restantes em testes. Os opacos de produção ficaram em **29/30**. O selo integral segue vermelho. [Medição](app/r.md:16)
+- **Ruff.** Zero diagnósticos nos **105 arquivos Python** do diff integral com Ruff 0.17.4. A versão fixada no projeto ficou [nao verificado]. [Comando e recorte](app/r.md:17)
+- **Node.** Os 17 casos JavaScript e os dois mutantes pararam por ausência de `node`. A falha por asserção com Node ficou [nao verificado]. [Resultado](app/r.md:18)
+
+Os mutantes locais deram uma falha de asserção cada. `SEM_CGROUP_KILL` apaga a escrita de `1`. `ACEITA_CGROUP_DO_DEPLOY` remove a conferência da unidade consultada. `REUSA_UNIDADE_NO_DEPLOY` dá ao deploy o prefixo do smoke. `REINTRODUZ_FALLBACK` repõe o lançamento direto por `Popen`. `NAO_RESOLVE_NOMES_FORMATADOS` desativa a resolução das importações com f-strings. [RED-CERTO](app/r.md:21)
 
 ## 04/12 18:36 · sessao 95caad16f03a · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
 
@@ -301,100 +335,4 @@ A catraca passou de **71 para 79 asserts**, aceitou 79 e rejeitou 78 e 80. O rec
 
 A mensagem de commit está em [msg_c12.txt](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/msg_c12.txt:1). Suíte Django integral, integração ORM e estado de produção [nao verificado]. [nao verificado]
 
-## 04/12 18:04 · sessao a4b699f7c5b1 · GRADE-FONTE-EM-DADOS · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: vincular a tomada aos bytes do JSON lido e ao conteúdo emitido pelo produtor | onde: bin/placar_grade.py:613
-leis lidas: LEI-AKITA 1, 2, 5, 6, 8, 9 e 10, selo de conduta e pétrea (`CLAUDE.md:11`, `CLAUDE.md:14`, `CLAUDE.md:22`, `CLAUDE.md:24`, `CLAUDE.md:29`, `CLAUDE.md:31`, `CLAUDE.md:33`, `CLAUDE.md:57`, `CLAUDE.md:243`), L-106, L-123, L-126, RED-CERTO e aval da obra (`app/docs/LEIS.md:132`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:147`, `app/docs/PROMPTS.md:3225`, `app/docs/PROMPTS.md:3495`).
-
-### 1. Vínculo na origem
-
-**Cura parcial.** O RELATO gera um UUID v4 por emissão e o passa ao produtor e à raspagem. A raspagem lê o HEAD completo na origem, preserva os bytes do Markdown conferido, calcula o SHA-256 e exige igualdade entre o trio esperado, o arquivo de identidade e a identidade da tomada. A c12 recusou a troca integral pela emissão anterior, o par JSON + Markdown com projeção diferente, o HEAD de mesmo prefixo, a chave duplicada e a tomada ilegível. O ensaio de ordem registrou `rc 1` e zero operações em `DEST` pelo RELATO. (`bin/relato.sh:96`, `bin/relato.sh:108`, `bin/relato.sh:124`, `bin/placar_grade.py:334`, `bin/placar_grade.py:345`, `bin/placar_grade.py:605`, `bin/placar_grade.py:638`, `bin/tests/test_grade_publicada.py:418`, `bin/tests/test_grade_publicada.py:431`, `bin/tests/test_grade_publicada.py:439`, `bin/tests/test_grade_publicada.py:457`, `bin/tests/test_grade_publicada.py:463`, `bin/tests/test_grade_publicada.py:499`)
-
-**Contraexemplo que mantém o bloqueio.** Depois da tomada, troquei em memória só o JSON, invertendo a ordem de uma obra e de um complemento empatados com `fecha_bo=4`. O Markdown privado continuou idêntico byte a byte. Com UUID, HEAD e tomada intactos, a raspagem deu `rc 0` e inverteu a ordem das duas linhas no Placar. A Grade agrupa obras e complementos em seções distintas, enquanto o Placar usa a ordem do JSON para desempatar. O SHA do Markdown, portanto, aceitou a tomada anterior com outra fonte efetivamente lida. (`bin/placar_grade.py:259`, `bin/placar_grade.py:277`, `bin/placar_grade.py:436`, `bin/placar_grade.py:469`, `bin/placar_grade.py:501`, `bin/placar_grade.py:603`, `bin/placar_grade.py:674`)
-
-Na mesma fronteira, substituí apenas `recibo` e `sem_obra` pelos valores das 10h e preservei a identidade das 11h. A raspagem deu `rc 0` e publicou o recibo das 10h e `007`. Esses campos passam por validação de formato e ficam fora do vínculo conferido. (`bin/placar_grade.py:353`, `bin/placar_grade.py:355`, `bin/placar_grade.py:357`, `bin/placar_grade.py:649`, `bin/placar_grade.py:668`)
-
-### 2. RED-CERTO e censo
-
-- **13 mutantes reexecutados em memória.** Cada um produziu uma falha de asserção e zero erros. Sobre o código da c11, as três trocas de vínculo falharam por `0 != 1`. O quarto RED registrou quatro operações públicas antes da recusa. O censo da c11 e o mutante que volta a derivar a classe pelo nome do método falharam na etiqueta `CMP-16`. (`bin/tests/test_grade_publicada.py:396`, `bin/tests/test_grade_publicada.py:418`, `bin/tests/test_grade_publicada.py:431`, `bin/tests/test_grade_publicada.py:439`, `bin/tests/test_grade_publicada.py:501`, `bin/tests/test_grade_publicada.py:515`, `bin/tests/test_grade_publicada.py:526`, `bin/tests/test_grade_publicada.py:584`, `bin/tests/test_grade_fonte_em_dados.py:736`, `app/folha/tests/test_inventario_competencia.py:463`)
-- **Mutantes vivos.** Os 34 testes de publicação passaram com cada uma destas variantes isoladas: aceitar duplicata apenas na identidade aninhada da tomada, recorrer ao HEAD do próprio arquivo de identidade quando o Git da origem falha e remedir na raspagem apenas quando a medição começa com `8`. O RED da troca de Grade também exige que o Markdown mude, por isso deixa escapar o contraexemplo do JSON trocado com Markdown idêntico. (`bin/placar_grade.py:338`, `bin/placar_grade.py:351`, `bin/placar_grade.py:609`, `bin/placar_grade.py:668`, `bin/tests/test_grade_publicada.py:425`, `bin/tests/test_grade_publicada.py:415`, `bin/tests/test_grade_publicada.py:457`, `bin/tests/test_grade_publicada.py:517`)
-- **`64 → 65` é justificado.** O censo contou 65 classes distintas nos mesmos quatro módulos, 47 sem decorador de skip e 32 IDs sem enunciado e sem método. `CMP-16` já constava na bateria. Repor `== 64` isoladamente fez o RED falhar na contagem. A checagem continua exata, as quatro sondas de etiqueta e skip falharam nas asserções esperadas e o RED de HEAD força o mesmo UUID antes da troca. (`app/folha/tests/_inventario_bateria.py:8`, `app/folha/tests/_inventario_c3_mutantes.py:104`, `app/folha/tests/_inventario_c3_mutantes.py:113`, `app/folha/tests/_inventario_c3_mutantes.py:141`, `app/folha/tests/_inventario_c3_mutantes.py:151`, `app/folha/tests/_inventario_c3_mutantes.py:636`, `app/folha/tests/test_inventario_competencia.py:460`, `bin/tests/test_grade_publicada.py:405`)
-
-### 3. Leitores e LEI-AKITA 2
-
-`sem_obra()` roda no produtor privado. A raspagem lê a medição da tomada e usa o mesmo formatador do Placar. Grade e Placar públicos compartilham a selagem e a conferência. Há uma derivação paralela herdada no próprio módulo: o cabeçalho e o Placar contam **obras por balde** separadamente, com `Counter` e `len(ds)`, respectivamente. (`CLAUDE.md:14`, `bin/placar_grade.py:389`, `bin/placar_grade.py:432`, `bin/placar_grade.py:628`, `bin/placar_grade.py:633`, `bin/placar_grade.py:652`, `bin/placar_grade.py:668`, `bin/placar_grade.py:697`)
-
-O Inventário usa o leitor compartilhado para a Grade atual e a foto opcional. O censo e o gerador usam o mesmo leitor de etiquetas. O chamador operacional versionado do `bin/relato.sh` é `hasner-relato.service`, com timer de cinco minutos. O RELATO chama o produtor de CODEX-ESTADO e o Inventário, e usa `raspar_publico.py` para os demais documentos. O evento de CODEX-ESTADO chama seu produtor diretamente. (`bin/gerar_inventario.py:60`, `bin/gerar_inventario.py:231`, `bin/gerar_inventario.py:318`, `bin/gerar_inventario.py:402`, `app/folha/tests/_inventario_c3_mutantes.py:104`, `bin/hasner-relato.service:15`, `bin/hasner-relato.timer:6`, `bin/relato.sh:164`, `bin/relato.sh:170`, `bin/relato.sh:231`, `bin/hasner-codex-estado.service:9`)
-
-### 4. Ruff
-
-Nenhuma infração visível na revisão estática dos seis `.py` do delta. Os seis compilaram. O contrato roda com `cwd=app/` e cobre os dois arquivos alterados em `app/folha/tests/`. A execução do Ruff nesta cópia fica [nao verificado]. (`app/ruff.toml:3`, `app/ruff.toml:5`, `app/core/tests/test_contract_esmeril.py:19`, `app/folha/tests/_inventario_bateria.py:19`, `app/folha/tests/_inventario_c3_mutantes.py:104`, `bin/gerar_inventario.py:231`, `bin/placar_grade.py:599`, `bin/tests/test_grade_fonte_em_dados.py:731`, `bin/tests/test_grade_publicada.py:571`)
-
-### 5. Projeção reconstruível
-
-O código realiza o padrão na reconstrução. `--cabecalho` gera o Markdown inteiro a partir do JSON, `--conferir` compara os bytes e a raspagem reconstrói o Placar a partir da Grade lida e da tomada. A conferência local deu **469 obras e zero recusas**. Passaram **37 testes do Placar, 34 de publicação, 4 do Inventário e `bash -n`**. O vínculo da tomada com o JSON continua bloqueado pelo contraexemplo acima. (`app/docs/PLANO-PADROES.md:57`, `bin/placar_grade.py:492`, `bin/placar_grade.py:512`, `bin/placar_grade.py:603`, `bin/placar_grade.py:634`, `bin/tests/test_placar_grade.sh:8`, `bin/tests/test_grade_publicada.py:604`, `bin/tests/test_inventario_gerador.sh:4`, `bin/relato.sh:1`)
-
-### 6. JUIZ-FECHADA e pétrea
-
-**Zero incidências nos sete caminhos do delta c11→c12.** Executei o JUIZ-FECHADA sobre os textos da base e da cópia. No acumulado desde `0a1b59ab1`, `test_placar_grade.sh` continua sendo um caminho protegido que mudou, pois o texto da base nomeia `raspar_publico.py`. O selo é idêntico entre c11 e c12. (`bin/codex_pergunta.sh:282`, `bin/codex_pergunta.sh:285`, `bin/codex_pergunta.sh:332`, `CLAUDE.md:243`, `bin/tests/test_placar_grade.sh:8`, `../0a1b59ab11ec2985d9cc5f304ce86474fd818f1f/bin/tests/test_placar_grade.sh:22`)
-
-Os sete blobs conferem com os índices do `delta.diff` fornecido. O HEAD e o corpo do commit, a suíte integral, os avais finais e a execução em produção ficam [nao verificado]. [nao verificado]
-
-## 04/12 17:58 · sessao 69852902a8b0 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
-
-A c12 vincula a tomada a um UUID novo por emissão do RELATO, ao HEAD completo da árvore de origem e ao SHA-256 dos bytes da Grade que a própria raspagem conferiu. A tomada e o arquivo de identidade precisam coincidir com esses valores. `bin/relato.sh:96` · `bin/placar_grade.py:355` · `bin/placar_grade.py:605`
-
-**Havia escrita pública antes da recusa.** Na c11, o ensaio registrou a reescrita do RELATO retido, CODEX-ESTADO, Inventário e a criação do diretório dos mapas antes do `rc 1`. Na c12, a validação da tomada acontece em área temporária antes dessas operações. `bin/tests/test_grade_publicada.py:466` · `bin/relato.sh:113` · `bin/relato.sh:153` · `bin/relato.sh:164` · `bin/relato.sh:196` · `bin/relato.sh:228`
-
-O `censo` e o gerador passaram a ler a mesma etiqueta. O caso `CMP-16` entrou na contagem exata de 65 métodos e o comando terminou com `rc 0`. `app/folha/tests/_inventario_bateria.py:19` · `app/folha/tests/_inventario_c3_mutantes.py:104` · `app/folha/tests/_inventario_c3_mutantes.py:141` · `bin/gerar_inventario.py:231` · `bin/tests/test_grade_fonte_em_dados.py:731`
-
-### REDs e mutantes locais
-
-Na c11, as três trocas de vínculo retornaram `rc 0`, o teste de ordem detectou escrita pública e o censo falhou em `CMP-16`. Na c12, esses testes passaram. Cada um dos 13 mutantes abaixo produziu uma falha de asserção e zero erros de execução no teste indicado. `app/r.md:14` · `app/r.md:16`
-
-| Mutante | O que o teste detectou | [nao verificado]
-| --- | --- |
-| Ignora o SHA-256 dos bytes conferidos | Aceita a troca conjunta do JSON e do Markdown da Grade. `bin/tests/test_grade_publicada.py:418` |
-| Ignora o HEAD da árvore de origem | Aceita outro HEAD com o mesmo prefixo de nove caracteres. `bin/tests/test_grade_publicada.py:431` |
-| Volta a usar o nome do temporário como id | A rodada das 11h aceita os arquivos das 10h com o mesmo temporário, HEAD e Grade. `bin/tests/test_grade_publicada.py:439` |
-| Ignora o id recebido do RELATO e mantém a igualdade entre os JSONs | A tomada e a identidade das 10h passam juntas na rodada das 11h. `bin/tests/test_grade_publicada.py:439` |
-| Ignora o HEAD apenas na comparação entre os JSONs | Uma tomada de outro HEAD passa com o id atual. `bin/tests/test_grade_publicada.py:405` |
-| Ignora o SHA-256 apenas na comparação entre os JSONs | Uma tomada com SHA alterado passa. `bin/tests/test_grade_publicada.py:449` |
-| Aceita duplicatas só no arquivo de identidade | A segunda chave `head` sobrescreve a primeira e a tomada passa. `bin/tests/test_grade_publicada.py:457` |
-| Substitui uma tomada ilegível pela identidade privada com medição nula | A tomada com byte inválido passa. `bin/tests/test_grade_publicada.py:463` |
-| Restaura a raspagem depois das primeiras escritas públicas | O destino recebe operações antes do `rc 1`. `bin/tests/test_grade_publicada.py:466` |
-| Remede só quando a medição começa com zero | Publica `19` em vez de `007`. `bin/tests/test_grade_publicada.py:517` |
-| Colapsa só U+2028 consecutivos | Produz `A B` em vez de `A  B`. `bin/tests/test_grade_publicada.py:513` |
-| Ignora só os blocos `<section>` e seus fechamentos | Aceita o marcador dentro da seção. `bin/tests/test_grade_publicada.py:571` |
-| Volta a derivar a classe do nome do método | O censo retorna `rc 1` em `CMP-16`. `bin/tests/test_grade_fonte_em_dados.py:731` |
-
-Passaram **37 testes do Placar, 34 de publicação, 4 do Inventário e `bash -n`**. A conferência byte a byte contou **469 obras e 0 recusas**. `bin/tests/test_placar_grade.sh:8` · `bin/tests/test_grade_publicada.py:604` · `bin/tests/test_inventario_gerador.sh:4` · `bin/relato.sh:1`
-
-Entregues [app/r.md](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:1) e [app/msg_c12.txt](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/msg_c12.txt:3). Sem commit, com o HEAD da cópia na base `746c81ee4`. `app/r.md:40`
-
-Ruff, suíte integral, certificação pelo Code, verificação do Opus e execução em produção [nao verificado]. [nao verificado]
-
-## 04/12 17:55 · sessao 52a8331a9afd · E4C-F8-FILA-POS-POUSO · verificador · origem=Code
-
-RESUMO: achado 1 | proximo: selar as bordas remanescentes, rodar a suíte integral e encaminhar ao Opus final | onde: app/chamados/management/commands/backfill_fio_morto_e4b.py:195  
-leis lidas:
-
-LEI-AKITA 1/2/4/5, MÃO ÚNICA, L-123, L-113 × DINHEIRO 2, QUATRO-0412-1310 item 2, RED-CERTO e SUITE-ANTES-DO-OPUS. `CLAUDE.md:11–23,57–65,155–164` `app/docs/LEIS.md:144,155–156` `app/docs/PROMPTS.md:3494` `.claude/skills/cura-e-selos/SKILL.md:13–19,38–48`
-
-**1. Os dois mutantes da c10 morreram por asserção.** Repeti em memória. A c10 reconstruída passou 19/19 e a c11 passou 26/26. Cada mutante produziu **2 falhas de asserção e 0 erros**. `app/chamados/tests/e4_catracas.py:4–9` `app/chamados/tests/test_e4_backfill_porta_c3.py:723–828`
-
-- **Recuar o início quando muda o dia UTC.** Em 23/09/2026 às 22h30 −03, corte 21, entrou 20/09. Em 30/09 à mesma hora, corte 31→28, entrou 27/09. Os dois `assertNotIn` falharam pela recusa de 09/2026. Com corte 1→2, reproduzi o mesmo efeito no início em 04/09 às 22h30, quando entrou 01/09. Os REDs gravados para 1→2 exercitam o **fim** da janela. `app/chamados/tests/test_e4_backfill_porta_c3.py:806–816,835–848` `app/ponto/janelas.py:24–33,50–51`
-- **Avançar o início quando muda o mês UTC.** Em 28/02/2026 às 22h30 −03, corte 27, saiu 26/02. Em 29/02/2024 à mesma hora, corte 28, saiu 27/02. Eram os únicos dias guardados nas respectivas janelas. Os dois `assertIn` falharam pela ausência das recusas nominais de fevereiro. `app/chamados/tests/test_e4_backfill_porta_c3.py:818–828` `app/chamados/management/commands/backfill_fio_morto_e4b.py:151–173`
-
-**2. A catraca passou de 61 para 71 pelas dez asserções novas.** Reverti o delta em memória e conferi os blobs contra o anexo. A comparação por AST preservou as nove chamadas de asserção da catraca e todas as anteriores da porta, incluindo as chamadas de mock. A igualdade aceitou 71, recusou 61, 70 e 72, e aceitou C4v7 com 66. `app/chamados/tests/test_e4c_f5_duble_conforme.py:24–37,41–90` `app/chamados/tests/test_e4_backfill_porta_c3.py:723–848`
-
-**3. Ainda há mutantes vivos nas duas pontas.** Os oito deslocamentos de ±1 dia condicionados à divergência de dia ou mês falharam por asserção. Os quatro abaixo passaram individualmente nos 26 testes da porta. Os contraexemplos usam guardas e exportação simuladas. `app/chamados/tests/test_e4_backfill_porta_c3.py:737–753,779–848` `app/chamados/management/commands/backfill_fio_morto_e4b.py:151–173,193–196`
-
-- **Virada de ano.** Avançar só o fim quando diverge o ano UTC fez a janela de 31/12/2026, das 21h às 23h59 −03, ganhar **02/01/2027**. No apply de janeiro, corte 1→2, a fonte emitiu `segue_sem_porta` e o mutante recusou por **02/2027**. A classificação dos 180 minutos confirmou que, nos cortes brutos 28/29/30/31, 02/01 ainda pertence a janeiro. Avançar só o início na mesma virada também sobreviveu. Com corte 31→28, sumiu a consulta de **29/12**, e a saída continuou `segue_sem_porta`. `app/ponto/janelas.py:24–33,50–63` `app/ponto/signals.py:108–117` `app/chamados/management/commands/backfill_fio_morto_e4b.py:151–163,193–196`
-- **Horário de verão.** Subtrair 48 h em UTC antes de converter para a data local levou o início de **03/11 para 02/11** na batida de 05/11/2018 às 00h30 −02, corte 3, e gerou falsa recusa de **11/2018**. Somar 24 h em UTC levou o fim de **04/11 para 05/11** na batida de 03/11/2018 às 23h30 −03, corte 5, e gerou falsa recusa de **12/2018**. `app/ponto/turnos.py:45–48` `app/ponto/signals.py:115–117` `app/chamados/management/commands/backfill_fio_morto_e4b.py:151–173,193–196`
-
-**4. O delta realiza `Architecture Conformance Test`, como informa o anexo do construtor.** Os REDs exercitam a composição entre o juiz do dia civil, a janela compartilhada com o recálculo e a guarda consultada pelo apply. A presença literal da linha LEI-AKITA no corpo do commit fica [nao verificado]. `app/docs/GLOSSARIO.md:15` `app/ponto/signals.py:19–28,108–117` `app/chamados/management/commands/backfill_fio_morto_e4b.py:140–173,181–196`
-
-Suíte Django integral, integração ORM e estado de produção [nao verificado]. A suíte canônica grava o arquivo de ambiente de teste. O Opus final segue obrigatório após a íntegra verde. `bin/suite.sh:815–817` `bin/recursos.sh:134–137` `CLAUDE.md:155–164` `.claude/skills/cura-e-selos/SKILL.md:42–48`
-
-_10406 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10409 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
