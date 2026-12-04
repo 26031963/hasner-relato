@@ -1,7 +1,84 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 18:05** · publicado em **04/12/2026 18:07** (UTC-3)
+> Ultima resposta processada: **04/12/2026 18:16** · publicado em **04/12/2026 18:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 18:16 · sessao 30d6c3115b02 · - · - · origem=Ronald (tmux)
+
+PAREI confirmado. A Pauta DP calcula o devido em memória para empresas da competência guardada 09/2026. Esse cálculo chega aos dois sítios pelo mesmo motor do fechamento. O teste de folga guardada documenta a comparação pago × devido e a preservação do gravado. `escala/folgas.py:834-847` · `ponto/services/fechamento.py:37-43,565-566,676-693,876-877,360-366` · `ponto/motor_calculo_v2.py:558,623,715` · `escala/tests/test_folga_alcanca_o_dia.py:267-279`
+
+A apuração de furos da exportada também atravessa o motor. PDF e espelho chamam a apuração fatiada ou `calcular_mes` diretamente. `ponto/management/commands/apurar_furo_da_exportada.py:109-113` · `ponto/services/fechamento.py:691-693,1022-1030` · `relatorios/pdf_espelho.py:417-438` · `ponto/services/espelho.py:1205-1226`
+
+Incidência dos dois casos na competência 09/2026 e impacto numérico em produção [nao verificado]. Nenhum arquivo alterado por este explorer e nenhum teste de banco executado. [nao verificado]
+
+## 04/12 18:13 · sessao defa835f81b6 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
+
+A c13 vincula a tomada ao UUID da emissão, ao HEAD completo, ao SHA-256 dos bytes do JSON efetivamente lido e ao conteúdo emitido em `recibo` e `sem_obra`. A raspagem confere o vínculo antes de gravar a dupla. O cabeçalho e o Placar leem a mesma contagem de obras por balde. [bin/placar_grade.py:251](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/placar_grade.py:251) [bin/placar_grade.py:341](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/placar_grade.py:341) [bin/placar_grade.py:620](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/placar_grade.py:620) [bin/placar_grade.py:78](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/placar_grade.py:78)
+
+Os **6 testes novos** passaram com a cura. Na base, houve **7 falhas de asserção e zero erros**. Os **10 mutantes** executados em memória falharam por asserção, sem erros. [app/r.md:8](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:8) [nao verificado]
+
+- **JSON:** usar o SHA do Markdown aceita a inversão do empate com Markdown idêntico. Usar o SHA do JSON normalizado aceita a troca de LF por CRLF. [bin/tests/test_grade_publicada.py:433](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/tests/test_grade_publicada.py:433)
+- **Conteúdo:** excluir do SHA `recibo`, `sem_obra` ou ambos aceita a troca correspondente pelos valores das 10h. [bin/tests/test_grade_publicada.py:456](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/tests/test_grade_publicada.py:456)
+- **Três guardas:** aceitar a duplicata aninhada ou usar o HEAD do arquivo quando o Git falha dá `rc 0` onde se espera `rc 1`. Remedir só quando o valor começa por `8` publica `19` em vez de `81`. [bin/tests/test_grade_publicada.py:501](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/tests/test_grade_publicada.py:501) [bin/tests/test_grade_publicada.py:510](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/tests/test_grade_publicada.py:510) [bin/tests/test_grade_publicada.py:583](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/tests/test_grade_publicada.py:583)
+- **Contagem:** o `Counter` local do cabeçalho e o `len(ds)` no Placar, aplicado ao total e à média ou só à média, divergem da contagem fornecida pela Grade. [bin/tests/test_grade_publicada.py:595](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/tests/test_grade_publicada.py:595) [nao verificado]
+
+**Recorte local:** 37 testes do Placar, 40 de publicação, 4 do Inventário e `bash -n` passaram. A conferência byte a byte registrou **469 obras, zero recusas e Markdown idêntico à projeção**. [app/r.md:23](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:23) [nao verificado]
+
+Entregues [app/r.md](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:1) e [app/msg_c13.txt](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/msg_c13.txt:1). Suíte integral, certificação do Code, verificação do Opus e produção [nao verificado]. [nao verificado]
+
+## 04/12 18:12 · sessao f7da24517e4b · E4C-F8-FILA-POS-POUSO · verificador · origem=Code
+
+RESUMO: achado 2 | proximo: selar 29/12 com o classificador real, cobrir as viradas sobreviventes e rodar a íntegra antes do Opus final | onde: app/chamados/tests/test_e4_backfill_porta_c3.py:856  
+leis lidas:
+
+LEI-AKITA 1/2/4/5, MÃO ÚNICA, L-123, L-126, L-113 × DINHEIRO 2, QUATRO-0412-1310 item 2, RED-CERTO e SUITE-ANTES-DO-OPUS. `CLAUDE.md:11–23,57–65,155–164` `app/docs/LEIS.md:144,147,155–156` `app/docs/PROMPTS.md:3494` `.claude/skills/cura-e-selos/SKILL.md:13–19,38–48`
+
+### 1. Os quatro mutantes da c11 morreram por asserção
+
+Repeti em memória. A c11 reconstruída do delta passou **26/26** e a c12 passou **34/34**. Para cada reprodução isolada abaixo, a fonte passou e o mutante deu **1 falha por `AssertionError`, 0 erros**. `app/chamados/tests/test_e4_backfill_porta_c3.py:42–933` `app/chamados/tests/e4_catracas.py:4–9` `app/chamados/management/commands/backfill_fio_morto_e4b.py:193–196`
+
+| Mutante | Efeito que derrubou a asserção |
+|---|---|
+| **(a)** 31/12/2026 22h30 −03, corte 1→2, avanço do fim | Entrou 02/01 e apareceu a recusa de **02/2027**. `app/chamados/tests/test_e4_backfill_porta_c3.py:850–854` |
+| **(b)** Mesma batida, corte 31→28, avanço do início | Saiu 29/12 e sumiu a recusa **simulada** de **12/2026**. `app/chamados/tests/test_e4_backfill_porta_c3.py:856–868` |
+| **(c)** 05/11/2018 00h30 −02, corte 3, início calculado com −48 h em UTC | Entrou 02/11 e apareceu a recusa de **11/2018**. `app/chamados/tests/test_e4_backfill_porta_c3.py:884–888` |
+| **(d)** 03/11/2018 23h30 −03, corte 5, fim calculado com +24 h em UTC | Entrou 05/11 e apareceu a recusa de **12/2018**. `app/chamados/tests/test_e4_backfill_porta_c3.py:890–894` |
+
+### 2. Matriz 16/16, com um dublê incompatível com a regra real
+
+Cada célula abaixo passou na fonte e falhou por asserção no teste citado para o mutante indicado pelo construtor. Em DST, conferi as direções com `max` para avanço e `min` para recuo, além dos mutantes integrais de (c) e (d). `app/chamados/tests/test_e4_backfill_porta_c3.py:779–906` `app/ponto/signals.py:108–117`
+
+| Ponta | Borda | Avança | Recua |
+|---|---|---|---|
+| Início | Dia | Some a recusa de 09/2026. `app/chamados/tests/test_e4_backfill_porta_c3.py:783` | Aparece a recusa de 09/2026. `app/chamados/tests/test_e4_backfill_porta_c3.py:809` |
+| Início | Mês | Some a recusa de 02/2026. `app/chamados/tests/test_e4_backfill_porta_c3.py:822` | Aparece a recusa de 09/2026. `app/chamados/tests/test_e4_backfill_porta_c3.py:815` |
+| Início | Ano | Some a recusa simulada de 12/2026. `app/chamados/tests/test_e4_backfill_porta_c3.py:868` | Entra a consulta de 28/12. `app/chamados/tests/test_e4_backfill_porta_c3.py:875` |
+| Início | DST | Some a recusa de 02/2018. `app/chamados/tests/test_e4_backfill_porta_c3.py:900` | Aparece a recusa de 11/2018. `app/chamados/tests/test_e4_backfill_porta_c3.py:888` |
+| Fim | Dia | Aparece a recusa de 09/2026. `app/chamados/tests/test_e4_backfill_porta_c3.py:791` | Some a recusa de 09/2026. `app/chamados/tests/test_e4_backfill_porta_c3.py:833` |
+| Fim | Mês | Aparece a recusa de 11/2026. `app/chamados/tests/test_e4_backfill_porta_c3.py:839` | Some a consulta de 01/10. `app/chamados/tests/test_e4_backfill_porta_c3.py:848` |
+| Fim | Ano | Aparece a recusa de 02/2027. `app/chamados/tests/test_e4_backfill_porta_c3.py:854` | Some a consulta de 01/01. `app/chamados/tests/test_e4_backfill_porta_c3.py:882` |
+| Fim | DST | Aparece a recusa de 12/2018. `app/chamados/tests/test_e4_backfill_porta_c3.py:894` | Some a recusa de 03/2018. `app/chamados/tests/test_e4_backfill_porta_c3.py:906` |
+
+**Achado 1. O caso (b) fabrica a recusa de 12/2026.** O dublê devolve para 29/12 uma janela que termina em **27/12**. Com o classificador real, os quatro dias de 29/12 a 01/01 pertencem a **01/2027** para todo corte efetivo de 2 a 28. Repeti com `Mock(wraps=janela_atual)`. A fonte consultou 29/12, o mutante pulou essa data e ambos deram `segue_sem_porta`. A perda do dia é demonstrável pela lista de consultas ao classificador real, como já se faz nos testes de recuo do ano. `app/ponto/janelas.py:24–33,50–63` `app/ponto/signals.py:115–117` `app/chamados/tests/test_e4_backfill_porta_c3.py:856–882`
+
+### 3. Asserções e catraca
+
+Reconstruí os dois blobs da c11 em memória, conferi os prefixos do delta e comparei os ASTs. Nenhuma asserção anterior sumiu ou afrouxou. Incluindo chamadas de asserção em mocks, a porta foi de **105 para 113** e a catraca preservou suas **9** chamadas. Pelo critério da própria catraca (`assert` e `self.assert*`), a porta foi de **71 para 79**. Executei a igualdade em memória com `unittest.TestCase`. Aceitou **79**, rejeitou **71**, **78** e **80**, e aceitou **66** em C4v7. `app/chamados/tests/test_e4_backfill_porta_c3.py:42–933` `app/chamados/tests/test_e4c_f5_duble_conforme.py:24–37,41–90`
+
+### 4. Ainda há mutantes vivos nas duas pontas
+
+**Achado 2.** Alterei uma ponta por vez para usar a data UTC quando `utc.hour == 0`, mantendo o deslocamento de −2 ou +1 dias. Cada variante passou **34/34**. Com corte 21, classificador real, cadastro da cópia e exportação simulada, obtive os seguintes contraexemplos. `app/chamados/management/commands/backfill_fio_morto_e4b.py:151–173,193–196` `app/chamados/tests/test_e4_backfill_porta_c3.py:737–753,779–792` `app/ponto/services/fechamento.py:37–43`
+
+- **Início, 22/09/2026 às 21h30 −03.** O início passa de 20/09 para 21/09. O apply de 10/2026 troca a recusa de **09/2026** por `segue_sem_porta`. `app/chamados/tests/test_e4_backfill_porta_c3.py:779–786` `app/ponto/janelas.py:24–33`
+- **Fim, 19/08/2026 às 21h30 −03.** O fim passa de 20/08 para 21/08. O apply de 08/2026 troca `segue_sem_porta` pela recusa de **09/2026**. `app/chamados/tests/test_e4_backfill_porta_c3.py:788–792` `app/ponto/janelas.py:24–33`
+
+Também passaram **34/34**, separadamente, as variantes que usam o dia UTC na ponta escolhida somente durante o horário de verão. Em **05/11/2018 às 22h30 −02**, o início perde **03/11** e libera indevidamente com corte 4 e guarda simulada de 11/2018. O fim ganha **07/11** e recusa indevidamente com corte 7 e guarda simulada de 12/2018. `app/chamados/tests/test_e4_backfill_porta_c3.py:723–776,884–906` `app/ponto/signals.py:108–117` `app/ponto/janelas.py:24–33`
+
+### 5. LEI-AKITA
+
+**Architecture Conformance Test** descreve o que o delta realiza. Os testes exercitam a composição entre o juiz do dia civil, a janela compartilhada com o recálculo e a guarda consultada pelo apply. O anexo atribui esse rótulo à mensagem do commit. A linha literal no corpo do commit fica [nao verificado]. `app/docs/GLOSSARIO.md:15` `app/ponto/signals.py:19–28,108–117` `app/chamados/management/commands/backfill_fio_morto_e4b.py:140–196`
+
+Suíte Django integral, integração ORM e estado de produção [nao verificado]. A suíte canônica escreve o arquivo de ambiente de teste, fora da regra de só leitura. Em MÃO ÚNICA, o Opus final segue obrigatório após a íntegra verde. `bin/suite.sh:815–817` `bin/recursos.sh:134–137` `CLAUDE.md:155–164` `.claude/skills/cura-e-selos/SKILL.md:42–48`
 
 ## 04/12 18:05 · sessao 14f011dc250f · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
 
@@ -394,48 +471,4 @@ Os três testes c10 contra os blobs c9 deram **34 falhas de asserção e zero er
 - **Projeção reconstruível, sim.** A Grade é reconstruída do JSON e conferida byte a byte. O Inventário usa o mesmo `ler`. O Placar público usa a Grade e a tomada estruturada, com a lacuna de vínculo descrita acima. Entre as cópias c9 e c10, o JSON e os registros lidos coincidiram, com **469 obras, 0 recusas, 487 + 67 complementos e 141 obsoletas**. Passaram **37 testes do selo, 20 de publicação, 3 do Inventário e `bash -n`**. O corpo do commit e a ancestralidade ficam [nao verificado]. (`app/docs/PLANO-PADROES.md:57`, `bin/placar_grade.py:231`, `bin/placar_grade.py:469`, `bin/placar_grade.py:478`, `bin/placar_grade.py:585`, `bin/gerar_inventario.py:61`, `bin/gerar_inventario.py:325`, `bin/tests/test_placar_grade.sh:8`, `bin/tests/test_grade_publicada.py:399`, `bin/tests/test_inventario_gerador.sh:4`, `bin/relato.sh:1`)
 - **Delta c9→c10 fora da lista fechada e da pétrea.** Os três pares de blobs conferiram com o anexo. Executei o `JUIZ-FECHADA` sobre os textos da base e da cópia, com zero incidências, zero correspondências nas tags protegidas e zero `try/except` novos. Na comparação integral com a cópia `0a1b59ab1`, o selo do Placar entra na lista fechada porque a versão-base cita `raspar_publico.py`. (`bin/codex_pergunta.sh:268`, `bin/codex_pergunta.sh:282`, `bin/codex_pergunta.sh:285`, `bin/codex_pergunta.sh:332`, `bin/placar_grade.py:313`, `bin/tests/test_placar_grade.sh:8`, `../0a1b59ab11ec2985d9cc5f304ce86474fd818f1f/bin/tests/test_placar_grade.sh:22`)
 
-## 04/12 17:24 · sessao 236534323eb3 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
-
-A c10 está na cópia de trabalho, sem commit. Entreguei o [relatório](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:1) e a [mensagem de commit com LEI-AKITA](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/msg_c10.txt:3). O delta tem cinco arquivos e zero caminhos protegidos. [Escopo conferido](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:24) [nao verificado]
-
-O Placar público usa a medição gravada no JSON da tomada privada. A selagem compartilhada troca os separadores de linha por espaços, e a conferência CommonMark retorna rc 1 para marcadores dentro de HTML ou links. Na Grade pública, `<qual>` e `<obra em voo>` passam a aparecer como texto literal. [Cura na cópia](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:6)
-
-Os três REDs deram **34 falhas de asserção e zero erros** na c9. Todos passaram na c10. Cada mutante isolado derrubou apenas o teste da própria regra. [Evidência dos REDs](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:12) [nao verificado]
-
-- Rebuscar a medição com `splitlines()` no Markdown privado fez **9 casos** publicarem 999 em vez de 7. [Teste do quadro](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/tests/test_grade_publicada.py:329) [nao verificado]
-- Retirar a troca de separadores por espaços causou **19 falhas** na selagem. [Teste dos separadores](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/tests/test_grade_publicada.py:341) [nao verificado]
-- Retirar a condição de estar fora de HTML fez **6 casos** aceitarem o marcador com rc 0 após desfazer o escape da célula. [Teste de HTML inline](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/tests/test_grade_publicada.py:357) [nao verificado]
-
-Passaram **37 testes do selo do Placar, 20 de publicação e 3 do Inventário**. A fonte devolveu **469 obras e zero recusas**. Grade privada, Placar privado e as cinco saídas do Inventário bateram byte a byte com a c9, com as entradas da rodada fixadas. [Regressão na cópia](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:22) [nao verificado]
-
-Suíte inteira, aceite do Code, verificação do Opus e execução em produção [nao verificado]. [nao verificado]
-
-## 04/12 17:23 · sessao 0706be2fcbd0 · E4C-F8-FILA-POS-POUSO · verificador · origem=Code
-
-RESUMO: achado 1 | proximo: selar a ponta final da janela, conferir a mensagem do commit e rodar a suíte antes do Opus final | onde: app/chamados/tests/test_e4_backfill_porta_c3.py:777
-leis lidas:
-LEI-AKITA 1/2/4/5, L-123, MÃO ÚNICA, DINHEIRO 2, QUATRO-0412-1310 item 2 e SUITE-ANTES-DO-OPUS. `CLAUDE.md:11–23,57–65,155–164` `app/docs/LEIS.md:144` `.claude/skills/dinheiro-e-exportacao/SKILL.md:30–36` `app/docs/PROMPTS.md:3494` `.claude/skills/cura-e-selos/SKILL.md:38–48`
-
-1. **O RED mata o mutante do ver_c8 pelo motivo certo.** Na c9 original, os 16 testes da porta passaram. Troquei em memória só o corpo de `data_local` pela conversão para UTC, preservando a chamada ao juiz. O módulo teve **1 falha e 0 erros**. A falha foi em `assertIn('-> bang:plantio_toca_competencia_guardada:09/2026', saida)`. Com corte 21, a janela mudou de **20–23/09** para **21–24/09**, perdeu o único dia guardado e o apply saiu como `segue_sem_porta`. `app/chamados/tests/e4_catracas.py:4–9` `app/ponto/turnos.py:45–48` `app/ponto/signals.py:108–117` `app/chamados/tests/test_e4_backfill_porta_c3.py:722–780`
-
-2. **Achado 1 — falso bloqueio na ponta final.** Com corte 21, apply em **08/2026** e batida em **19/08 às 22h30 −03**, a c9 usou **17–20/08** e deixou o apply seguir. Um mutante que acrescenta um dia só ao limite final quando o dia em UTC difere do civil incluiu **21/08**, primeira data de setembro pelo corte, e recusou com `bang:plantio_toca_competencia_guardada:09/2026`. Esse mutante passou nos **16 testes da porta** e nas **quatro verificações da catraca do turno** que rodei. Reproduzi o mesmo falso bloqueio com **corte 15 e batida em 13/08 às 22h30 −03**. `app/chamados/management/commands/backfill_fio_morto_e4b.py:151–173,181–196` `app/ponto/janelas.py:10–33` `app/core/tests/test_medida_turno_do_par.py:514–527,552–575`
-
-   **Fuso e horário de verão.** Esse caminho usa o fuso do projeto (`America/Sao_Paulo`) para o dia civil e o cadastro da empresa para o corte. O teste usa offset fixo e deixou sobreviver um mutante que fixa `−03` em `data_local`. Na sonda histórica com guarda simulada em **03/2018**, corte 17 e batida em **16/02/2018 às 00h30 −02**, o original incluiu **17/02** e recusou. O mutante leu **15/02 às 23h30 −03**, encerrou a janela em **16/02** e deixou passar. `app/config/settings/base.py:93–96` `app/ponto/turnos.py:45–48` `app/ponto/janelas.py:36–63` `app/chamados/tests/test_e4_backfill_porta_c3.py:745–752`
-
-3. **Asserções e catraca.** A comparação das cópias mostrou que, ao retirar o método novo em memória, a fonte do teste volta byte a byte à c8. O contador real mediu **52 → 56**, com quatro asserções novas. O delta passou a cadastrar esse módulo na catraca de igualdade. Confirmei que **56** passa, **52** e **57** falham, e C4v7 continua em **66**. `app/chamados/tests/test_e4_backfill_porta_c3.py:719–783` `app/chamados/tests/test_e4c_f5_duble_conforme.py:24–37,51–52,79–83`
-
-4. **LEI-AKITA.** A linha literal do commit, o valor declarado em `padrao=` e sua correspondência com o delta ficam [nao verificado]. A cópia disponibilizada traz os arquivos, e o anexo traz o diff. O delta realiza **Architecture Conformance Test**: sela por comportamento a leitura do dia civil e da janela já compartilhados, e registra a contagem de asserções. `CLAUDE.md:57–65` `app/docs/GLOSSARIO.md:14–15` `app/chamados/management/commands/backfill_fio_morto_e4b.py:181–196` `app/chamados/tests/test_e4_backfill_porta_c3.py:775–780` `app/chamados/tests/test_e4c_f5_duble_conforme.py:24`
-
-No recorte suplementar, a primeira execução do E3 encontrou `ImportError` no dublê de Django. Repeti com o módulo real da trava e uma conexão dublê fora de `atomic`, e os **9 testes do E3 C8c passaram**. Suíte Django integral, integração ORM e estado em produção [nao verificado]. O **Opus final é obrigatório após a suíte verde**. `app/chamados/tests/test_e3_c8c_sem_banco.py:123–162` `app/chamados/services/trava_do_colaborador.py:9,49–55` `CLAUDE.md:155–164` `.claude/skills/cura-e-selos/SKILL.md:44–48`
-
-## 04/12 17:16 · sessao ac6b5ab5ab56 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
-
-**C9 verde no recorte do construtor.** Na c8, o apply de outubro com corte 21 recusou nominalmente a competência guardada `09/2026` e manteve o destino fechado. O teste usa o instante de 22/09 às 22h30 −03, equivalente a 23/09 às 01h30 UTC. [Caso de teste](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/tests/test_e4_backfill_porta_c3.py:722) [nao verificado]
-
-**RED-CERTO.** O mutante trocou apenas o fuso dentro de `data_local` para UTC, em memória, preservando a chamada. A janela passou de 20–23/09 para 21–24/09. O destino reabriu e o teste falhou pela ausência da recusa nominal, com **1 falha e 0 erros**. [Evidência e reprodução](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:8) [nao verificado]
-
-**Recorte e catracas.** Passaram **214 testes em memória**, ante 213 na c8. O módulo da porta passou de **15 para 16 testes**, e o registro de asserts passou de **52 para 56**. A catraca rejeitou tanto 52 quanto 57. C4v7 mediu 66 e a catraca do turno conferiu 9 pareadores e 80 derivações de dia. [Resultados](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:33) [nao verificado]
-
-A mensagem de commit está em [msg_c9.txt](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/msg_c9.txt:1). Suíte Django integral, integração ORM e produção [nao verificado]. [nao verificado]
-
-_10391 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10394 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
