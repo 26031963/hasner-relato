@@ -1,9 +1,89 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 14:50** · publicado em **04/12/2026 14:49** (UTC-3)
+> Ultima resposta processada: **04/12/2026 14:58** · publicado em **04/12/2026 14:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
-## 04/12 14:50 · sessao b2f97c915946 · - · - · origem=Ronald (tmux)
+## 04/12 14:58 · sessao 053a8fdd14be · GRADE-FONTE-EM-DADOS · construtor · origem=Code
+
+A c4 passou na cópia com **469 lidas, 0 recusas e Markdown idêntico à projeção**. Passaram os **29 testes de Placar** e os **3 de Inventário**. [r.md:10](/home/ronald/wt-codex-grade-fonte-em-dados-144500/app/r.md:10) [nao verificado]
+
+O relato confere uma cópia privada do par JSON e Markdown e usa esse mesmo Markdown na raspagem, junto com o PLACAR gerado. O JSON fica como entrada privada. Origem ausente na cópia, `git add` com erro ou `git commit` com erro barram o push. [r.md:7](/home/ronald/wt-codex-grade-fonte-em-dados-144500/app/r.md:7) [nao verificado]
+
+A validação do JSON identifica o campo e a posição de tabelas malformadas e de quebras em campos de uma linha. As três opções da CLI recusam a fonte. O diagnóstico de registros conta LF e aponta **L4** mesmo com U+2028 no registro anterior. [Cura e censo](/home/ronald/wt-codex-grade-fonte-em-dados-144500/app/r.md:6)
+
+Os **22 mutantes** deram RED por asserção. Foram exercitados os seguintes cortes:
+
+- Aceitar `talvez` com BO medido, recusar separadamente os dois portões com ID e BO `?`, restaurar `splitlines()`, omitir cada uma das três guardas de metadados, devolver rc 2 para MD divergente e comparar com `rstrip()`. [r.md:27](/home/ronald/wt-codex-grade-fonte-em-dados-144500/app/r.md:27)
+- Apagar a guarda de largura, pular as guardas da perspectiva e das quebras na prosa, contar o marcador de citação como parte da tabela e buscar o Git do recibo no diretório temporário. [r.md:33](/home/ronald/wt-codex-grade-fonte-em-dados-144500/app/r.md:33) · [r.md:42](/home/ronald/wt-codex-grade-fonte-em-dados-144500/app/r.md:42)
+- Ignorar a falha de cada `cp`, voltar a ler o Markdown original na raspagem ou o JSON original no placar, e retirar separadamente as saídas com erro dos três `git add` e do `git commit`. [r.md:37](/home/ronald/wt-codex-grade-fonte-em-dados-144500/app/r.md:37) [nao verificado]
+
+O commit ficou pendente porque o diretório Git da worktree está fora das raízes graváveis. A mensagem com `LEI-AKITA` está em [msg_c4.txt](/home/ronald/wt-codex-grade-fonte-em-dados-144500/app/msg_c4.txt:3). Suíte inteira, certificação pelo Code, carimbo pelo opus e publicação real [nao verificado]. [nao verificado]
+
+## 04/12 14:57 · sessao aa722f310f14 · OS6-BOTAO-DO-DIA · verificador · origem=Code
+
+RESUMO: bloqueia 3 | proximo: PAREI OS6-BOTAO-DO-DIA-0412-1355 até corrigir a publicação do acervo, conferir a porta utilizável e medir o universo completo | onde: app/folha/portas_retencao.py:117,155; app/folha/management/commands/sondar_botoes_do_retrato.py:45  
+leis lidas: LEI-AKITA 1/2/5/8/9 `CLAUDE.md:11,14,22,29,31`, MÃO ÚNICA `CLAUDE.md:156`, L-001/002/003/126 `app/docs/LEIS.md:59,60,61,147`, UI L1/L2/L4 `app/docs/LEIS-UI.md:12,23,39`, FIO-E0-V4, E3-V10-DEGRAU, LU-01/03/07 e TELA-JUIZ-DESTINO `app/docs/CORTES.md:513,541,542,544,548,663`.
+
+### 1. Acervo gravado — bloqueia
+
+Para um registro que já tem **data e verbo**, a gaveta pede ao próprio C19 o alvo e só o aceita se o verbo coincidir. A escolha do chamado e da pergunta continua no C19. A consulta usa o instante de abertura da gaveta e o registro continua sem `alvo`, como o RED novo confirma. A cura desse acervo ficou na leitura. O escritor já serializa o alvo publicado quando faz uma nova lavra. `app/colaboradores/views.py:1022,1027` `app/folha/portas_retencao.py:108,142,150` `app/chamados/services/tarefa_do_dia.py:870,881` `app/folha/tests/test_os6_botao_do_dia_c2.py:89,95` `app/folha/management/commands/lavrar_retrato_folha.py:65,77`
+
+No legado **sem verbo por data**, a gaveta escolhe as datas candidatas e aceita nelas o verbo atual do C19. Reproduzi uma linha com `validar` agregado em duas datas que ganhou dois botões **Decidir**. Aqui a gaveta reconstitui a classificação do Retrato, o que fere a LEI-AKITA 2. Também reproduzi uma linha antiga com fio `admin` e sem publicação diária que emitiu **Validar no fio** para o modal genérico e **Vínculo da escala**, ambos sem data. Com o usuário recusado pela Central, o modal genérico ainda saiu e `_is_gestor` recebeu zero chamadas. `CLAUDE.md:14` `app/folha/portas_retencao.py:125,152` `app/folha/retrato_folha.py:999,1051,1116,1150`
+
+### 2. Porta da Central — bloqueia
+
+**O portão de entrada é a mesma função.** A gaveta, a página da Central e o GET do modal chamam `_is_gestor`. O link usa as rotas existentes e o JavaScript foca o cartão ou a pergunta publicados. Quando o HTML chega sem o alvo, aparece o aviso. `app/colaboradores/views.py:940,944` `app/chamados/views.py:37,722,871` `app/chamados/urls.py:25,42` `app/templates/chamados/painel_gestao.html:455,535,541,543`
+
+A entrada na Central deixa uma segunda condição em aberto. Em memória, um gestor com competência de supervisão recebeu **Validar** e estado `com_botao` para um chamado do DP. O portão do chamado recusou a ação. O modal usa `pode_agir_chamado` para exibir o bloco de validação e o POST usa a mesma função para recusar. Em outro ensaio, o chamado gravado `42` sumiu e o C19 já publicava `41` para a mesma data. A gaveta fez zero consultas ao C19 e devolveu `alvo_inexistente`, embora o alvo substituto estivesse disponível na fixture. `app/folha/portas_retencao.py:142,159,174` `app/chamados/utils.py:52,68` `app/chamados/views.py:932` `app/templates/chamados/partials/modal_fio.html:124` `app/chamados/services/fio.py:759,767`
+
+### 3. Sonda e universo — bloqueia
+
+**A sonda chama o mesmo leitor da gaveta sobre `RetratoFolha.linhas` gravado**, com o mesmo portão dos links. A seleção difere da view, que exige `ver_cadastro`, `ver_folha` e empresa visível. Os quatro estados somam as chaves colaborador/data devolvidas pelo leitor. O denominador, porém, é a própria soma dessas chaves. `app/folha/retrato_folha.py:134,146` `app/colaboradores/views.py:959,1017,1022,1027` `app/folha/management/commands/sondar_botoes_do_retrato.py:28,34,39,45,60`
+
+Reproduzi três formas de o placar perder a falta:
+
+- `validar` agregado, duas datas e C19 atual vazio → **0 sem destino / 0 classificados**, sem botão nem aviso. Os registros vazios são descartados. O número histórico de dias Validar nesse formato é [nao verificado]. `app/folha/portas_retencao.py:131,152` `app/folha/management/commands/sondar_botoes_do_retrato.py:45,60`
+- `decidir_ausencia` legado com data explícita → **1 dia com ação gravada, 0 dias devolvidos à sonda**. O caminho legado gera o link, mas devolve `{}` para os dias. `app/folha/retrato_folha.py:1096,1116,1140`
+- Validar diário sem alvo, com acesso recusado → **1 sem portão, 0 sem destino**. A precedência esconde a falta de publicação. Um alvo publicado que já sumiu também fica fora de `sem_destino`, no estado `alvo_inexistente`. `app/folha/portas_retencao.py:168,179` `app/folha/tests/test_os6_botao_do_dia_c2.py:162`
+
+### 4. C19 — curado na origem pela c1
+
+O C19 guarda o par ação/pergunta de cada instância alcançável e escolhe o primeiro desse conjunto. Reproduzi o resultado `decidir_ausencia` para as três instâncias do achado. Fora dos quatro golden, usei dois Validar de conteúdo igual, sem fila, com primeiro cartão terminal. O código publicou **43/pergunta 92**. O mutante por igualdade publicou **41/pergunta 91**, a âncora terminal. Em outro caso, com dois Decidir residuais `88` e `4`, o código publicou `4` e o mutante que inverteu a seleção publicou `88`. `app/chamados/services/tarefa_do_dia.py:818,864,870,881,885` `app/folha/tests/test_os6_botao_do_dia_c2.py:190,207`
+
+### 5. Catraca e outros leitores
+
+**Catraca verde.** Executei o corpo do teste de contagem em memória. Todos os nove módulos bateram, inclusive **138/138** em `test_e3_degrau_dono_e_porta.py` e **0/0** em `e3_v8_apoio.py`. O recorte de 132 testes teve zero falhas de asserção e um erro de importação de `django.utils` no teste da consulta padrão. Suíte Django completa [nao verificado]. `app/chamados/tests/test_e4c_f5_duble_conforme.py:14,30,78` `app/chamados/tests/test_e3_degrau_dono_e_porta.py:281,865` `app/chamados/juizes.py:8`
+
+Os consumidores anteriores dos montadores de `fio.py` incluem Meu Atendimento, o fio do gestor, o modal, a API e o modelo de disputa. A função acrescentada é chamada pela Folha. Em `colaboradores/views.py`, o drawer da lista sem competência fica fora do novo ramo e Ponto continua lendo `_rotulo_da_escala`. **Há mudança de valor em “O que destrava”**: numa linha com Validar publicado e calendário causal, medi **“Validar no fio ou Calendário do dia” → “Calendário do dia”**. Já `o_que_segura` continua chamando o formatador com a inclusão do cartão habilitada. `app/chamados/views.py:564,674,888` `app/api/views.py:1022` `app/chamados/models.py:2618` `app/folha/portas_retencao.py:163,280` `app/colaboradores/views.py:1015,1045` `app/ponto/views.py:2091` `app/folha/retrato_folha.py:1083,1189` `app/folha/fora_da_folha.py:302`
+
+### 6. RED-CERTO e smoke
+
+Os **quatro RED e o RED novo passaram na c2**. Com o ramo diário da c1 reconstruído do delta, o RED novo caiu na igualdade da lista de botões, com `[]` recebido. Os quatro RED caíram na igualdade do `href` tanto com o modal genérico quanto com o chamado trocado. O parentesco Git `HEAD~1..HEAD` ficou [nao verificado]. `app/folha/tests/test_os6_botao_do_dia.py:93,100,104,110,114` `app/folha/tests/test_os6_botao_do_dia_c2.py:89,93`
+
+Mutantes próprios e isolados em memória, todos derrubados por asserção:
+
+| Regra | Mutante e resultado |
+|---|---|
+| Autoridade e botão da data | Trocar o chamado por `999` e, em ensaio separado, usar o modal da pessoa. **4/4** falhas no `href` em cada ensaio. `app/folha/portas_retencao.py:183` `app/folha/tests/test_os6_botao_do_dia.py:93` |
+| Porta existente | Publicar `nova_porta`. Caiu na verificação de pertencimento à URLconf. `app/chamados/services/tarefa_do_dia.py:890` `app/chamados/urls.py:25,42` |
+| Acervo | Suprimir a consulta ao C19 só para o diário antigo. Caiu na ausência do botão. `app/folha/portas_retencao.py:143` `app/folha/tests/test_os6_botao_do_dia_c2.py:93` |
+| Acesso e existência | Em ensaios separados, liberar o portão indevidamente e aceitar alvo ausente. Caíram ao emitir links que deveriam ser omitidos. `app/colaboradores/views.py:941` `app/folha/portas_retencao.py:174` `app/folha/tests/test_os6_botao_do_dia_c2.py:129,143` |
+| Contador | Descartar `sem_destino` na sonda. O ensaio autorizado caiu de **4 para 3 classificados** e falhou. `app/folha/management/commands/sondar_botoes_do_retrato.py:47` `app/folha/tests/test_os6_botao_do_dia_c2.py:186` |
+| Ordem do C19 | Repor a seleção por igualdade e, em ensaio separado, inverter a seleção do residual. Caíram no alvo terminal e no chamado `88`, respectivamente. `app/chamados/services/tarefa_do_dia.py:819,870,885` `app/folha/tests/test_os6_botao_do_dia_c2.py:207` |
+
+**PAREI com 3 bloqueios.** Na simulação do JavaScript para o smoke, os três Validar focaram a pergunta, o Decidir focou o cartão e os dois alvos ausentes exibiram aviso. Smoke em navegador para Fernando, clique nos quatro casos reais e **zero dias com ação sem destino nas três empresas** [nao verificado]. `app/templates/chamados/painel_gestao.html:452,535,541,543` `app/folha/management/commands/sondar_botoes_do_retrato.py:34,50,60`
+
+## 04/12 14:53 · sessao 06f9e76e685f · RESOLVER-F1 · construtor · origem=Code
+
+Registrei **139 asserts** na catraca E4C-F5, com o motivo no comentário. A catraca detecta desvios na contagem registrada, inclusive a perda de asserts. A c3 manteve a checagem de `AGORA` por identidade e acrescentou a checagem de `com_resolver_f1a` com `True` e `False`. Nenhum assert foi removido ou afrouxado. [Catraca](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/tests/test_e4c_f5_duble_conforme.py:21) · [Diff assert a assert](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:4)
+
+**RED e mutantes.** O registro antigo falhou com `139 != 138`. Com 139, a catraca passou. Retirar o assert novo em memória produziu `138 != 139`. Retirar só o argumento `com_resolver_f1a` da chamada do drawer fez o teste falhar nos dois estados. [Resultados](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:19) [nao verificado]
+
+**Recorte local adaptado: 103 passaram**, sendo 88 de chamados e 15 de ponto. O recorte oficial parou antes da coleta por falta de `django.core`, e os cinco casos da grade pararam por falta de `django.template`. O resultado oficial fica [nao verificado]. [Recorte](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:26)
+
+O patch ficou na cópia de trabalho. A mensagem de commit está pronta com `LEI-AKITA` e `padrao=juiz unico`. [msg_c4.txt](/home/ronald/wt-codex-resolver-f1-124621/app/msg_c4.txt:10) [nao verificado]
+
+## 04/12 14:50 · sessao b2f97c915946 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
 
 Porta_c4 implementada na cópia. Os quatro testes da porta_c3 e os dois novos passaram. Rodei também um recorte de **98/98 verdes**. Na base `c2e078300`, os dois RED novos falharam por asserção, com zero erros. [r.md:13](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/r.md:13) · [Recorte executado](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/r.md:28)
 
@@ -410,113 +490,4 @@ Entregues a [sonda de leitura](/home/ronald/wt-codex-os6-botao-do-dia-140420/app
 
 Suíte Django, clique em navegador real, portas nominais em produção e contagem em sombra [nao verificado]. [nao verificado]
 
-## 04/12 14:15 · sessao 443603df5296 · SMOKE-CHROMIUM-ENCERRA-0 · verificador · origem=Code
-
-RESUMO: bloqueia 3 | proximo: fechar os três achados, conferir diff e mensagem, rodar a inteira e encaminhar ao opus final | onde: app/core/tests/smoke_processo.py:28
-leis lidas:
-LEI-AKITA 1, 5, 8, 9 e 10, PADRAO-NA-CURA (L-123), MÃO ÚNICA e SUITE-ANTES-DO-OPUS. `CLAUDE.md:11`, `CLAUDE.md:22`, `CLAUDE.md:29`, `CLAUDE.md:31`, `CLAUDE.md:33`, `CLAUDE.md:155`, `app/docs/LEIS.md:144`, `.claude/skills/cura-e-selos/SKILL.md:38`
-
-### 0. Retorno aos três bloqueios do c15
-
-- **`executable` posicional.** O exemplo exato do c15 agora é acusado. A cura está na origem do classificador, que associa os posicionais à assinatura de `Popen` antes de ler `executable`. Resta o falso negativo do item 1. `app/core/tests/test_selo_smoke_processo.py:417`, `app/core/tests/test_selo_smoke_processo.py:428`, `app/core/tests/test_selo_smoke_processo.py:444`
-- **Cancelamento antes da espera.** Inserir `alarme.cancel()` imediatamente antes de `communicate()` agora produz `16: comando nao resolvido`. A cura está na validação da sequência após `.start()`. A espera implícita de `Popen` no caminho excepcional ainda escapa, como mostra o item 2. `app/core/tests/test_selo_smoke_processo.py:534`, `app/core/tests/test_selo_smoke_processo.py:579`, `app/core/tests/test_selo_smoke_processo.py:1040`
-- **Quatro guardas sem mutante.** Origem do `Popen`, vínculo único do processo, origem do `killpg` e PID do processo lançado ganharam mutações isoladas. Reexecutei as quatro em memória. Cada uma caiu com **uma falha de asserção e zero erros**. O mutante isolado de `.start()` no alarme errado também caiu com uma falha e zero erros. `app/core/tests/smoke_feriado_chromium_mutantes.py:135`, `app/core/tests/smoke_feriado_chromium_mutantes.py:273`, `app/core/tests/test_selo_smoke_processo.py:1014`, `app/core/tests/test_selo_smoke_processo.py:1034`
-
-### 1. Bloqueio — `executable` ainda pode passar calado
-
-Nas cinco APIs, `Popen`, `run`, `call`, `check_call` e `check_output`, a análise acusou o literal posicional, o literal nomeado, `*opcoes` de aridade desconhecida e `executable` recebido por parâmetro sem valor conhecido. O contraexemplo abaixo devolveu `[]` nas cinco APIs, tanto com o executável posicional quanto com `executable=binario`. O coletor registra a primeira atribuição e ignora o alvo `ast.Tuple` da segunda. O classificador então lê o valor antigo, `/usr/bin/grep`. A sonda entregou o trecho ao AST em memória. `app/core/tests/test_selo_smoke_processo.py:175`, `app/core/tests/test_selo_smoke_processo.py:196`, `app/core/tests/test_selo_smoke_processo.py:417`, `app/core/tests/test_selo_smoke_processo.py:444`, `app/core/tests/test_selo_smoke_processo.py:939`
-
-```python
-import subprocess
-
-binario = '/usr/bin/grep'
-(binario,) = ('/usr/bin/chromium',)
-subprocess.Popen(['grep'], -1, binario)
-```
-
-### 2. Bloqueio — o alarme é cancelado antes da última espera em caso de exceção
-
-Reproduzi no helper intacto com um filho Python que dormia `0,45 s`, prazo de `0,06 s` e `entrada=chr(0xd800)` em UTF-8. `communicate()` lançou `UnicodeEncodeError`. A instrumentação registrou `Timer.cancel()` seguido de `Popen.wait()` sem timeout, com `returncode=None`. A chamada levou `0,548 s`. Com o mesmo filho e `entrada=None`, o prazo disparou em `0,070 s`. O `finally` cancela e junta o alarme ainda dentro do `with Popen`, antes da espera da saída do contexto. `app/core/tests/smoke_processo.py:16`, `app/core/tests/smoke_processo.py:26`, `app/core/tests/smoke_processo.py:28`
-
-O selo também aceita trocar `Timer(limite_s, encerra_grupo)` por `Timer(None, encerra_grupo)`. A fonte alterada devolveu `[]` e, executada em memória com o mesmo filho e prazo, retornou código `0` após `0,552 s`. A guarda aceita qualquer `ast.Constant` como intervalo. `app/core/tests/test_selo_smoke_processo.py:569`, `app/core/tests/test_selo_smoke_processo.py:575`, `app/core/tests/smoke_processo.py:26`
-
-### 3. Bloqueio — há guardas sem mutante isolado
-
-O selo intacto passou **29 testes**, com **3.683 arquivos e zero acusações** no censo. Os **25 mutantes** ligados a `SmokeProcessoTest` falharam por asserção, com zero erros. `MUT_SEM_KILLPG` também caiu localmente por asserção, pois o neto seguia vivo. Os dois mutantes Node têm `rc=1` no anexo raspado. Reexecução local desses dois [nao verificado]. O executor retorna `2` em caso de erro de teste. `app/core/tests/test_selo_smoke_processo.py:1125`, `app/core/tests/smoke_feriado_chromium_mutantes.py:229`, `app/core/tests/smoke_feriado_chromium_mutantes.py:306`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:21`, `logs/SMOKE-CHROMIUM-ENCERRA-0/mut_c16/rc.txt:1`
-
-| Mutante | Regra ou comportamento exercitado |
-|---|---|
-| `MUT_SELO_SEM_REFERENCIAS` | Reconhecimento de APIs, aliases e `getattr` literal. `app/core/tests/smoke_feriado_chromium_mutantes.py:230` |
-| `MUT_SELO_SEM_PEXPECT_PTY` | Reconhecimento de Pexpect e PTY. `app/core/tests/smoke_feriado_chromium_mutantes.py:235` |
-| `MUT_SELO_SEM_GETATTR_DINAMICO` | Atributo dinâmico sobre módulo lançador. `app/core/tests/smoke_feriado_chromium_mutantes.py:236` |
-| `MUT_SELO_SEM_REEXPORTACOES` | Resolução de lançador reexportado. `app/core/tests/smoke_feriado_chromium_mutantes.py:239` |
-| `MUT_SELO_SEM_CENSO_AMPLO` | Inclusão de fontes sem `smoke` no caminho. `app/core/tests/smoke_feriado_chromium_mutantes.py:242` |
-| `MUT_SELO_SEM_FILTRO_DE_COMANDO` | Distinção entre executáveis dentro e fora da classe. `app/core/tests/smoke_feriado_chromium_mutantes.py:243` |
-| `MUT_SELO_SEM_VARIAVEL_NOMEADA` | Resolução de comando por variável. `app/core/tests/smoke_feriado_chromium_mutantes.py:247` |
-| `MUT_SELO_SEM_COMANDO_NAO_RESOLVIDO` | Acusação de comando sem valor conhecido. `app/core/tests/smoke_feriado_chromium_mutantes.py:250` |
-| `MUT_SELO_PORTA_POR_NOME` | Reconhecimento da porta pela docstring. `app/core/tests/smoke_feriado_chromium_mutantes.py:256` |
-| `MUT_SELO_SEM_SIGKILL` | Exigência de `SIGKILL`. `app/core/tests/smoke_feriado_chromium_mutantes.py:257` |
-| `MUT_SELO_SEM_ORIGEM_TIMER` | Origem em `threading.Timer`. `app/core/tests/smoke_feriado_chromium_mutantes.py:258` |
-| `MUT_SELO_SEM_START` | Partida do alarme antes da espera. `app/core/tests/smoke_feriado_chromium_mutantes.py:262` |
-| `MUT_SELO_SEM_SESSAO_PROPRIA` | Exigência de `start_new_session=True`. `app/core/tests/smoke_feriado_chromium_mutantes.py:266` |
-| `MUT_SELO_KILL_INALCANCAVEL` | Caminho até a chamada de `killpg`. `app/core/tests/smoke_feriado_chromium_mutantes.py:269` |
-| `MUT_SELO_SEM_VINCULO_TIMER` | Vínculo entre o timer e o callback de encerramento. `app/core/tests/smoke_feriado_chromium_mutantes.py:270` |
-| `MUT_SELO_SEM_ORIGEM_POPEN` | Origem em `subprocess.Popen`. `app/core/tests/smoke_feriado_chromium_mutantes.py:273` |
-| `MUT_SELO_SEM_VINCULO_PROCESSO` | Vínculo único da variável do processo. `app/core/tests/smoke_feriado_chromium_mutantes.py:274` |
-| `MUT_SELO_SEM_ORIGEM_KILLPG` | Origem em `os.killpg`. `app/core/tests/smoke_feriado_chromium_mutantes.py:277` |
-| `MUT_SELO_SEM_PID_DO_LANCADO` | PID do processo lançado. `app/core/tests/smoke_feriado_chromium_mutantes.py:278` |
-| `MUT_SELO_START_DE_OUTRO` | `.start()` no alarme vinculado ao callback. `app/core/tests/smoke_feriado_chromium_mutantes.py:279` |
-| `MUT_SELO_EXECUTABLE_POSICIONAL` | Leitura de `executable` posicional. `app/core/tests/smoke_feriado_chromium_mutantes.py:166` |
-| `MUT_SELO_CANCEL_ANTES_DA_ESPERA` | Validação da sequência entre `.start()` e a última espera explícita. `app/core/tests/smoke_feriado_chromium_mutantes.py:174` |
-| `MUT_SELO_SHELL_SO_PRIMEIRA_PALAVRA` | Cadeias e sintaxe dinâmica de shell. `app/core/tests/smoke_feriado_chromium_mutantes.py:286` |
-| `MUT_SELO_KWARGS_EXECUTABLE` | Leitura de `**kwargs` e acusação de mapas desconhecidos. `app/core/tests/smoke_feriado_chromium_mutantes.py:290` |
-| `MUT_LANCAMENTO_FORA` | Asserção do censo global com fonte injetada, reutilizando o `getattr` literal. `app/core/tests/smoke_feriado_chromium_mutantes.py:192`, `app/core/tests/test_selo_smoke_processo.py:1125` |
-| `MUT_SEM_ERRORTEXT` | Veredito de erro de navegação e encerramento do filho no driver. `app/core/tests/smoke_feriado_chromium_mutantes.py:295`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:231` |
-| `MUT_LE_FETCH_APOS_FIM` | Descarte de resposta Fetch após o veredito final. `app/core/tests/smoke_feriado_chromium_mutantes.py:296`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:243` |
-| `MUT_SEM_KILLPG` | Encerramento do neto que mantém o pipe aberto. `app/core/tests/smoke_feriado_chromium_mutantes.py:297`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:21` |
-
-**Sobreposição confirmada.** `MUT_SELO_SEM_START` retorna no ponto de criação do timer e, com isso, também pula as guardas de vínculo do `.start()` e de espera protegida. No cruzamento em memória, derrubou o teste de `.start()` em outro alarme e os mesmos sete subcasos derrubados por `MUT_SELO_CANCEL_ANTES_DA_ESPERA`. Também derrubou os quatro subcasos próprios de partida antes da espera. `app/core/tests/smoke_feriado_chromium_mutantes.py:103`, `app/core/tests/smoke_feriado_chromium_mutantes.py:162`, `app/core/tests/smoke_feriado_chromium_mutantes.py:174`, `app/core/tests/test_selo_smoke_processo.py:997`, `app/core/tests/test_selo_smoke_processo.py:1034`
-
-**Lacunas reproduzidas.** Ignorar `*args` de aridade indeterminada ou ignorar `executable=` direto derrubou, separadamente, cinco subcasos do teste das assinaturas. O catálogo atual muta a leitura do executável posicional e a abertura de `**kwargs`, deixando essas duas guardas sem mutante isolado. Também retirei, uma por vez, a exigência de `timeout=None`, a origem de `contextlib.suppress` e a origem de `threading.Event`. Em cada rodada, uma fonte sintética que o selo intacto acusava passou calada, e os 29 testes do selo continuaram verdes. `app/core/tests/test_selo_smoke_processo.py:395`, `app/core/tests/test_selo_smoke_processo.py:417`, `app/core/tests/test_selo_smoke_processo.py:444`, `app/core/tests/test_selo_smoke_processo.py:939`, `app/core/tests/test_selo_smoke_processo.py:462`, `app/core/tests/test_selo_smoke_processo.py:471`, `app/core/tests/test_selo_smoke_processo.py:506`, `app/core/tests/smoke_feriado_chromium_mutantes.py:280`
-
-### 4. Produto
-
-A ausência de mudanças em `app/` fora de `tests/` frente a `995bbfbbe04af822494de34a9676bb626ddb1d2b` fica [nao verificado]. A cópia vem de `git archive` e o Git local informou que ela está fora de um repositório. Há um leitor fora dos testes que importa para essa comparação. `_textos_de_smoke()` lê os fontes de teste e `portas_do_codigo()` usa o texto para preencher `smoke`, exibido por `censo_portas --listar` e consumido na contagem `portas_sem_smoke`. Mudança nessa saída frente à base [nao verificado]. `bin/codex_pergunta.sh:775`, `app/core/portas_da_tela.py:74`, `app/core/portas_da_tela.py:110`, `app/core/portas_da_tela.py:124`, `app/core/portas_da_tela.py:171`, `app/core/management/commands/censo_portas.py:15`
-
-### 5. LEI-AKITA e rito
-
-A linha do corpo do commit `36ba38a5c`, o valor literal de `padrao=` e a correspondência desse rótulo com o diff ficam [nao verificado]. O código da cópia realiza **Architecture Conformance Test**, o **selo** do glossário. O censo usa AST para exigir a porta de lançamento, cuja implementação aplica um prazo ao grupo de processos. Os itens 1 e 2 delimitam onde essa garantia falha. `CLAUDE.md:57`, `app/docs/GLOSSARIO.md:15`, `app/core/tests/test_selo_smoke_processo.py:621`, `app/core/tests/test_selo_smoke_processo.py:1125`, `app/core/tests/smoke_processo.py:13`
-
-O classificador confirmou **MÃO ÚNICA** pelo segmento `ponto/` no caminho informado. O rito prevê escalonamento ao opus após mais de três voltas Codex e exige **opus final depois da inteira verde**. Inteira desta árvore [nao verificado]. `bin/mao_unica.py:23`, `bin/mao_unica.py:199`, `bin/mao_unica.py:230`, `.claude/skills/cura-e-selos/SKILL.md:44`
-
-## 04/12 14:14 · sessao 96833fd9822a · RESOLVER-F1 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code confere os REDs e roda a inteira antes do opus | onde: app/chamados/services/materializacao.py:704  
-leis lidas: LEI-AKITA 1/2/5 (`CLAUDE.md:8`), L-074 (`app/docs/LEIS.md:101`), L-130/C21 (`app/docs/LEIS.md:151`, `app/docs/JUIZES.md:102`), DECLARADO-X-GRAVADO (`app/docs/PROMPTS.md:2175`), SENTINELA volta 5 (`app/chamados/juizes.py:413`) e RED-CERTO (`app/docs/PROMPTS.md:3225`).
-
-A c3 restaura o slot S139 pelo motivo quando falta resposta vigente, inclusive com `celula_id`. O juiz volta a conferir a batida vinculada `13:00/E`. O plantio mantém o crivo de escape e a hora declarada vigente. `app/chamados/services/materializacao.py:655`, `app/chamados/services/materializacao.py:704`, `app/chamados/juizes.py:810`, `app/ponto/tests/test_resolver_f1a.py:355`
-
-A reserva do plantio avulso passou a usar os PKs das demais perguntas da disputa, excluindo só o alvo. O `ContextVar` foi tipado, o import ocioso foi removido, o teste do drawer confere `AGORA` por identidade e a flag nos dois estados, e a catraca registrou `[452, 473]` e `[370]` com igualdade estrita. `app/chamados/services/materializacao.py:1933`, `app/ponto/tests/test_resolver_f1a.py:11`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:670`, `app/core/tests/test_medida_turno_do_par.py:276`, `app/core/tests/test_medida_turno_do_par.py:280`, `app/core/tests/test_medida_turno_do_par.py:569`
-
-| RED | HEAD → cura → mutante em memória |
-|---|---|
-| Vitalidade | Falhou por asserção ao listar `materializada_em__isnull` em `preservar_irmas_no_plantio`. Passou com a cura. Reintroduzir o filtro cru reproduziu a mesma falha, rc 1. `app/chamados/tests/test_contract_leitores_vitalidade.py:364` |
-| Sentinelas | No HEAD, Verif3 recebeu `SEM_RESPOSTA_VIGENTE` em vez de `SLOT`, e R3 recebeu `False` do juiz. Ambas passaram com a cura. Retirar a leitura S139 sem resposta para perguntas com `celula_id` reproduziu as duas falhas por asserção, rc 1. `app/chamados/tests/test_sentinela_volta5_sem_banco.py:85`, `app/chamados/tests/test_sentinela_volta5_sem_banco.py:175` |
-
-O recorte sem banco passou em 36 testes de LU3, F1-a e sentinelas, mais 36 de vitalidade e catraca com `SimpleTestCase` substituído em memória. O Ruff 0.17.4 reproduziu o F401 no HEAD e passou na árvore corrigida. O wrapper retornou rc 0 em `--seco`. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:669`, `app/core/tests/test_medida_turno_do_par.py:34`, `app/core/tests/test_contract_esmeril.py:22`, `bin/suite.sh:330`
-
-G1–G5 seguem idênticos ao HEAD. A execução local parou no import de `django.template`. Suite inteira, mypy e Ruff 0.16.4 [nao verificado]. `app/ponto/tests/test_resolver_f1a_grade.py:23`, `app/requirements.txt:34`, `app/requirements.txt:36`
-
-Mensagem de commit preparada em [app/msg_commit.c3](/home/ronald/wt-codex-resolver-f1-124621/app/msg_commit.c3:10). [nao verificado]
-
-## 04/12 14:12 · sessao 5e16c78cec96 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
-
-A c2 está pronta na cópia para revisão. O placar e o inventário leem o mesmo JSON. `--cabecalho` reconstrói o Markdown inteiro e `--conferir` compara a projeção byte a byte. [Leitor](/home/ronald/wt-codex-grade-fonte-em-dados-135656/bin/placar_grade.py:139) · [Inventário](/home/ronald/wt-codex-grade-fonte-em-dados-135656/bin/gerar_inventario.py:409)
-
-A migração preservou **469 obras, 0 recusas, 487 + 67 complementos e 141 obsoletas**, com os mesmos IDs, campos e ordem. Os totais e o ranking de BO coincidiram, e `resolve` ficou em **14/469**. [Paridade](/home/ronald/wt-codex-grade-fonte-em-dados-135656/app/r.md:8) · [RELATO](/home/ronald/wt-codex-grade-fonte-em-dados-135656/app/docs/RELATO.md:19613)
-
-Os **7 testes focados passaram com a cura**. Os REDs foram observados na base para o placar e na c11 para o inventário. Os mutantes fizeram os respectivos testes falhar ao voltar a ler o Markdown, omitir a segunda obra, conferir só a contagem, aceitar BO numérico sem fonte, pular a regeneração com carimbo novo, ignorar recusas ou reaproveitar o último JSON válido após truncamento. O ensaio do inventário usou histórico e gravação simulados em memória. [REDs e mutantes](/home/ronald/wt-codex-grade-fonte-em-dados-135656/app/r.md:25) [nao verificado]
-
-O selo fechado permanece idêntico à base. O diff exato para o opus está no `r.md`. A restrição de escrita do Git deixou o commit pendente, com a mensagem LEI-AKITA preparada. Inteira, certificação RED-CERTO pelo Code, laudo do opus e regeneração após pouso real **[nao verificado]**. [Selo para o opus](/home/ronald/wt-codex-grade-fonte-em-dados-135656/app/r.md:44) · [Mensagem de commit](/home/ronald/wt-codex-grade-fonte-em-dados-135656/app/msg_commit.c2:1) [nao verificado]
-
-_10320 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10323 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
