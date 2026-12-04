@@ -1,7 +1,24 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 08:11** · publicado em **04/12/2026 08:12** (UTC-3)
+> Ultima resposta processada: **04/12/2026 08:16** · publicado em **04/12/2026 08:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 08:16 · sessao f43e921bfdd8 · ORFAS-FOLHA-E-ALARME · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar RED-CERTO e suite, depois opus verificar | onde: app/chamados/tests/test_selo_universo_reconciliador.py:86
+
+LEI-AKITA: origem=app/chamados/management/commands/reconciliar_chamados.py:117, testemunha=app/chamados/reconciliador.py:1679, RED=test_MORDE_carimbo_utc_do_instante_da_emissao (app/chamados/tests/test_selo_universo_reconciliador.py:86), quem-mais-le=selo Django (app/chamados/tests/test_selo_universo_reconciliador.py:70) e nenhum leitor em bin/ encontrado no censo, juizes novos=0, padrao=Single Writer Principle (app/docs/GLOSSARIO.md:12)
+
+O comando emite, na mesma linha do total, um prefixo UTC ISO-8601 com seis casas decimais e `+00:00`. A contagem segue `perguntas_orfas_reatavies` e fica fora da soma que dispara o `rc=2`. `app/chamados/management/commands/reconciliar_chamados.py:99`, `:117`, `:122`
+
+**RED-CERTO.** Com substitutos em memória, o teste passou com a cura. No HEAD e no mutante que remove `carimbo_utc` e seu prefixo do `stdout.write`, a asserção falhou porque a linha sem carimbo não casou com o formato. O mutante que lê o relógio no início de `handle` também falhou, pela diferença de 7,123456 segundos em relação ao instante esperado. A execução Django e a certificação ficam com o Code e o opus. `app/chamados/tests/test_selo_universo_reconciliador.py:70`, `:86` [nao verificado: suite Django]
+
+**Censo de leitores**
+
+- `app/` — o selo Django é o único leitor da linha encontrado na busca por `orfas reataveis`, `reconciliador.log` e `reconciliar_chamados`. A expressão antiga quebraria com o prefixo e foi atualizada. O encaminhamento para `reconciliador.log` usa redirecionamento de saída. `app/chamados/tests/test_selo_universo_reconciliador.py:70`, `app/config/crons.py:395`, `:1921`
+- `bin/` — a busca não encontrou leitor da linha e não identificou quebra na cópia. O leitor do ESTADO e do RELATO consta como instrumento de pouso próprio. `app/docs/BACKLOG.md:2133`, `bin/gerar_estado.py:320`, `bin/relato.sh:46` [nao verificado: leitores fora da cópia]
+
+O registro para o `r.md` está nesta resposta. A escrita na cópia ficou restrita aos dois arquivos autorizados. `app/chamados/management/commands/reconciliar_chamados.py:117`, `app/chamados/tests/test_selo_universo_reconciliador.py:70`
 
 ## 04/12 08:11 · sessao 6503a2062edb · [nome]-NA-IMPRESSAO · leitura · origem=Code
 
@@ -644,22 +661,4 @@ O mutante em memória repôs `fechos_antes_das_entradas` e `turno_distinto_no_fe
 - **Catraca:** 36/36 em memória, incluindo a igualdade dos endereços registrados do motor. [Teste da catraca](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:568) [nao verificado]
 - **Django e mypy:** o módulo completo de feriado e o mypy ficam [nao verificado]. O primeiro parou no import de `django.core`. O segundo estava ausente. No motor, a única alteração foi mover a supressão `arg-type` existente para a linha do argumento `self`. [Bloqueios](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/r.md:26) · [Motor](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/motor_calculo_v2.py:3716)
 
-## 04/12 06:48 · sessao 6e747e08007c · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code roda a inteira e opus verifica | onde: app/escala/tests/test_cobranca_orfa_regeneracao.py:237
-
-**C3: 212 testes passaram no recorte em memória.** A cura ficou nos testes e nos registros dos selos. Rodei `unittest` com dublês para as dependências Django e ORM. Os selos da órfã executaram o `handle` e a guarda reais, carregados por AST. [app/escala/tests/test_cobranca_orfa_regeneracao.py:187] [app/escala/tests/test_cobranca_orfa_regeneracao.py:229] [nao verificado]
-
-| Grupo | RED na base → resultado da cura |
-|---|---|
-| Cadastro futuro | 66 `NameError` e 1 erro de importação de `Q` no recorte → **157 passaram**. As duas extrações carregam `_emitir_eventos_das_folgas_reescritas` e a fixture fornece `Q`. [app/ponto/tests/test_cadastro_futuro_sem_banco.py:336] [app/ponto/tests/test_cadastro_futuro_sem_banco.py:397] [app/ponto/tests/test_cadastro_futuro_c5.py:71] |
-| OS6 | 8 falhas pela ausência do helper → **8 passaram**. A extração inclui `_retratar_cobrancas_das_celulas_do_lote` e a fixture atende à consulta de células. [app/ponto/tests/test_os6_turno_aberto_saida.py:262] [app/ponto/tests/test_os6_turno_aberto_saida.py:335] |
-| Cobrança órfã | 2 falhas por literais obsoletos → **9 passaram**. Os selos conferem a ordem das chamadas e o placar de duas órfãs preservadas e uma cobrança retratada. [app/escala/tests/test_cobranca_orfa_regeneracao.py:237] [app/escala/tests/test_cobranca_orfa_regeneracao.py:244] |
-| Censo | 2 falhas de registro → **35 passaram**. A função do próprio selo mediu **`[125, 212]`**. A base já registrava `[135, 222]`. O censo também confirmou a entrada do helper em `B2_menos_B1`, junto de `veredito_orfa`. [app/core/tests/test_medida_turno_do_par.py:302] [app/core/tests/test_medida_turno_do_par.py:379] [app/core/tests/test_medida_turno_do_par.py:511] |
-| Relógio | 1 falha pela entrada restante na lista → **3 passaram**. O congelamento começa antes de `setUpTestData`, e a entrada curada saiu da lista. [app/ponto/tests/test_veredito_celula.py:14] [app/core/tests/testes_sem_relogio.txt:443] |
-
-**Mutantes em memória.** Trocar a chamada a `impedimento_csf(...)` por `None` derrubou os dois selos da órfã e produziu três retratações. Remover o `continue` também derrubou os dois. Trocar `+= 1` por `= 1` derrubou o selo do placar, que encontrou uma órfã onde esperava duas. Retirar o congelamento e seu import fez o selo de relógio apontar novamente `test_veredito_celula.py`. [app/ponto/management/commands/supra_juiz.py:249] [app/escala/tests/test_cobranca_orfa_regeneracao.py:237] [app/core/tests/test_selo_teste_sem_relogio.py:67]
-
-O Ruff **0.17.4** passou em toda a cópia com o `ruff.toml` da raia. A versão **0.16.4** fixada nos requisitos, os casos que exigem banco e a suíte inteira ficam **[nao verificado]**. [app/ruff.toml:3] [app/requirements.txt:34] [nao verificado]
-
-_10165 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10166 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
