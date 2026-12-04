@@ -43,7 +43,7 @@ IDIOMA (aval IDIOMA-2611, 26/11 11:4x): painel e respostas ao Ronald em portugue
     realizado, todo leitor le o mesmo numero). O caminho velho se le UMA vez, na troca, so para dizer
     quem muda de valor e quanto (L-094, L-092): medida de IMPACTO, nunca validacao -- certificar o
     novo por DIFF contra o velho e PROIBIDO, e amostra nao e prova. **L-110**.
-    **L-110 LITERAL PARA A TROCA DE MOTOR** (corte dele 21/10 ~19:1x, palavras dele: *"v3: portao =
+    **L-110 LITERAL PARA A TROCA DE MOTOR** (palavras dele: *"v3: portao =
     bateria de casos pela REGRA (CLT/CCT/L-NNN) verde + propriedades fixas; 'sombra no hash de hoje' e
     DIFF v2 x v3 como validacao saem do portao; o v2 e lido UMA vez na troca, para impacto por rubrica,
     e o que divergir vai com dono L-099. Se a bateria de casos nao existe, construir ela e o proximo
@@ -52,6 +52,7 @@ IDIOMA (aval IDIOMA-2611, 26/11 11:4x): painel e respostas ao Ronald em portugue
     UMA vez como IMPACTO por rubrica, com o que divergir aberto por DONO (L-099) --, o que sai e o
     papel deles de **validar**. Lei nenhuma a mais muda: a condicao de dinheiro em competencia aberta
     e a de 18:5x, tres itens, logo abaixo na secao 7b.
+    (historia: LAPIDES.md#lap-75)
    (remissao: as "tres condicoes ... logo abaixo na secao 7b" sao o DINHEIRO item 1, hoje na skill `dinheiro-e-exportacao`.)
 
 **SELO DE CONDUTA.** Ao propor qualquer cura, escrever uma linha:
@@ -124,28 +125,24 @@ regra dela vale menos por estar la. O gatilho e o `description` do frontmatter.
 - A GRADE e fonte unica de previsto (S133). Existindo fonte, e proibido derivar em paralelo.
 - CELULA-DIA (escala/models.py::CelulaDia): dia+marcos como DADO com dna congelado
   (irretroativo, com UMA excecao formal: `regenerar_celulas_vinculo` reescreve o
-  passado ERRADO POR CADASTRO -- corte 16/08. Desde 01/09 a celula DENUNCIA isso
-  em `regenerada_em`/`regeneracoes`/`dna_anterior`: sem esses campos a forense le
-  a versao nova achando que le a original, porque gerada_em e auto_now_add,
-  editada_em fica NULA e origem continua 'gerada'). Escala/template = GERADOR, so alcanca o futuro. Fontes:
+  passado ERRADO POR CADASTRO, e a celula DENUNCIA isso em `regenerada_em`/`regeneracoes`/`dna_anterior`;
+  historia: LAPIDES.md#lap-76). Escala/template = GERADOR, so alcanca o futuro. Fontes:
   EC.eh_dia_trabalho e EC.marcos_do_dia LEEM a celula (fallback aritmetico/template).
   P13: unico escritor automatico = gerar_celulas; edicao humana = origem='editada'.
-  MOTOR_calculo_v2 le DNA via EC.marcos_do_dia (3 sitios, fallback template; e24f0a17).
+  MOTOR_calculo_v2 le DNA via EC.marcos_do_dia (fallback template).
 - Universo de apuracao = ponto/turnos.py::batidas_apuraveis (exclui retratada_em).
-  O TRIPWIRE PASSOU A EXISTIR em 12/10 (O247, achado B5-j). (historia: LAPIDES.md#lap-63) por isso o que ele
-  varre fica DECLARADO aqui, e nao prometido: `ponto/tests/test_tripwire_b5j_universo_de_apuracao.py`
-  pergunta, por AST e COM APELIDO, se toda FUNCAO que chama `parear_turnos` monta o seu universo
-  pela porta, por `retratada_em` explicito ou por lookup de chave -- allowlist ZERO, mais uma
-  catraca de 8 copiadores a mao que nao cresce. (historia: LAPIDES.md#lap-63) O QUE ELE NAO VARRE, e segue documental: universo recebido por PARAMETRO (2 sitios
-  declarados no proprio selo) e caminho de apuracao que nao passa pelo pareador. O vizinho
-  `ponto/tests/test_tripwire_bocais_apuracao.py` responde OUTRA pergunta -- 6 arquivos NOMEADOS,
-  por regex, com allowlist de CONTAGEM -- e nenhum dos 3 sitios curados estava nela.
+  TRIPWIRE (historia: LAPIDES.md#lap-63): `ponto/tests/test_tripwire_b5j_universo_de_apuracao.py` pergunta, por AST
+  e COM APELIDO, se toda FUNCAO que chama `parear_turnos` monta o seu universo pela porta, por `retratada_em`
+  explicito ou por lookup de chave -- allowlist ZERO, catraca de 8 copiadores a mao que nao cresce. NAO VARRE
+  (documental): universo recebido por PARAMETRO (2 sitios declarados no selo) e caminho de apuracao que nao passa pelo pareador.
+  O vizinho `ponto/tests/test_tripwire_bocais_apuracao.py` responde OUTRA pergunta (6 arquivos NOMEADOS, regex,
+  allowlist de CONTAGEM).
   EXIBICAO de marcacao le o cru por lei (Portaria 671).
 
 ## UM RUN POR BANCO (da secao 3; o resto da secao em `suite-e-pistas`)
 UM run por vez no juliani_db_test - push conta como run; colisao gera errors falsos. Quem segura:
 `bin/trava_teste.sh --quem`. E ele responde CHAMADOR, nao pista: `livre` quer dizer "ninguem pediu a
-vez", nunca "nao ha suite rodando" -- foi esse o O182.
+vez", nunca "nao ha suite rodando" (historia: LAPIDES.md#lap-03).
 
 ## CONDUTAS DE TODO TURNO (da secao 6: ler antes de afirmar, escrita em prod, banco sombra; o resto em `cura-e-selos`)
 - LER ANTES DE AFIRMAR: grep/sed/cat ao vivo, resposta com arquivo:linha.
@@ -153,7 +150,7 @@ vez", nunca "nao ha suite rodando" -- foi esse o O182.
 - BANCO SOMBRA (E2): so `bin/sombra.sh --refazer`, nunca scripts/restore_tenant.sh; SOMBRA-INCREMENTAL por `--incremental`, e `--cobre INI FIM` guarda o DIFF de folha; settings `config.settings.sombra`, container sem rede. SOMBRA-MASCARA-2 apaga a GEO: cron de geo se mede em PROD em dry, nunca na sombra. Dado pessoal: nao exportar.
 
 ## 7b. MODO DE TRABALHO (regras de conduta -- vivem AQUI, nao se repetem em prompt)
-PRINCIPIO (corte Ronald SIMPLIFICA-V3-2211-1726, 22/11 17:26, substitui o V2; "menos e mais"). Manda sobre toda regra abaixo.
+PRINCIPIO (SIMPLIFICA-V3-2211-1726; historia: LAPIDES.md#lap-73). Manda sobre toda regra abaixo.
   MAO UNICA bloqueia o pouso: grava dinheiro errado, mexe em competencia exportada, corrompe ou mistura dado em silencio, nao
   tem volta. MAO DUPLA pousa com a lista do que falta; a rede e `bin/deploy.sh` + `git revert`. CLASSIFICACAO PADRAO: todo
   diff que toca `ponto/`, `folha/`, fechamento, celula, export ou holerite e MAO UNICA; mao dupla so fora desses caminhos
@@ -162,11 +159,11 @@ PRINCIPIO (corte Ronald SIMPLIFICA-V3-2211-1726, 22/11 17:26, substitui o V2; "m
   inviolaveis, os `!`, um run por banco, suite verde antes de todo pouso, deploy so pelo `bin/deploy.sh`. PROPORCIONAL:
   revisao do Codex, opus final, mutante e censo obrigatorios em mao unica, concorrencia, schema ou multi-tenant; nos demais,
   a criterio.
-PARADA E AUTONOMIA (31/10; funde PAREI-DE-LEI-NAO-DEVOLVE-TURNO, PAREI-SO-LEI, AUTONOMIA-DE-CODIGO, ACELERAR-PELA-LEI (1)(3),
+PARADA E AUTONOMIA (funde PAREI-DE-LEI-NAO-DEVOLVE-TURNO, PAREI-SO-LEI, AUTONOMIA-DE-CODIGO, ACELERAR-PELA-LEI (1)(3),
   CURA-MAIS-RESTRITIVA e a parada da DINHEIRO-EM-COMPETENCIA-ABERTA; forma viva `bin/hook_stop_fila1.py` e `bin/disjuntor.py`). Apelidos: ESPERA-SEM-TURNO (1), PRE-APROVADOS, REPROVA-E-DESENHO (4; `bin/disjuntor.py` B3,
   `linhas_libera_b3`, selo `bin/tests/test_disjuntor.sh`; AVISO: trilha `logs/hook_stop_fila1.log`, selo
   `bin/tests/test_hook_parei_so_lei.sh`). LAPIDES.md#lap-45 LAPIDES.md#lap-46
-  LAPIDES.md#lap-17 LAPIDES.md#lap-16 LAPIDES.md#lap-11 LAPIDES.md#lap-49. AUTONOMIA-DE-CODIGO (11/10 ~12:0x): a frase do item
+  LAPIDES.md#lap-17 LAPIDES.md#lap-16 LAPIDES.md#lap-11 LAPIDES.md#lap-49. AUTONOMIA-DE-CODIGO (historia: LAPIDES.md#lap-77): a frase do item
   5 vai ao CORTES.md citando este aval; vale fora de S-BATIDA/S-ESCALA (CORTES-DOS-CONTRATOS item 4).
   1. PARADA tem nome no topo do RELATO: `PAREI: ! <trava> | espera <quem>` (prefixo `PAREI:`; so o `!` devolve o turno) ou `ESPERANDO:
      <produtor> | pid=N | arquivo=<c>`, produtor vivo. Trava sem nome nao e trava; fila pendente so AVISA.
@@ -200,9 +197,8 @@ RAIAS E POUSO, item 3 (cabecalho e demais itens em `raias-e-pouso` e `paradas-e-
      UMA so, que acorda pelo VEREDITO do juiz unico `bin/rc_sem_colher.py` (rc 3 = listou RC SEM COLHER, RC SEM PROXIMA, OBRA PARADA ou OBRA OCIOSA), perguntado uma vez
      ao comecar; no laco, pergunta ao juiz a cada 5 s (o sleep, mais o tempo da pergunta) enquanto existir `.rc` de `logs/`
      com ctime depois da marca (recuada 180 s) -- um so rc assim faz TODA volta perguntar de novo, ate 60 em 5 min --; sai
-     quando o juiz responde != 0 ou no teto, o que vier antes (rc 3 acorda; rc 1 = defeito da RAIAS (AUSENTE/ILEGIVEL/VELHAS, com as listas que nao dependem dela) ou erro de leitura/argumento, sai com erro; custo
-     medido 04/12 01:23 na arvore viva, N=15: mediana 252 ms, max 264 ms por pergunta) -- e nao mais no PRIMEIRO rc novo de QUALQUER obra viva, que
-     acordava com o rc que a ACORDA ja consumiu (aval TRES-B-0312-2400 item 3; historia: LAPIDES.md#lap-74). O juiz e o
+     quando o juiz responde != 0 ou no teto, o que vier antes (rc 3 acorda; rc 1 = defeito da RAIAS (AUSENTE/ILEGIVEL/VELHAS, com as listas que nao dependem dela) ou erro de leitura/argumento, sai com erro) -- e nao mais no PRIMEIRO rc novo de QUALQUER obra viva (TRES-B-0312-2400;
+     historia: LAPIDES.md#lap-74). O juiz e o
      criterio do RC SEM COLHER do vercodex: por obra, o rc mais novo NAO colhido -- colhido = arquivo dela escrito depois,
      marca `colhido|superado <OBRA> <rc> (HH:MM` do mtime do rc numa linha `- HH:MM` do RELATO, ou rc consumido ou a
      consumir pela ACORDA (`logs/acorda/disparos.tsv`, teto 180 s); a marca vale por rc, rc de obra encerrada ganha UMA
@@ -216,7 +212,7 @@ RAIAS E POUSO, item 3 (cabecalho e demais itens em `raias-e-pouso` e `paradas-e-
      mesmo alvo em 10 min e recusado com "faca uma espera bloqueante" (`bin/disjuntor.py::polling_nega`; contam
      tail/cat/ls/grep de `.rc`/`.log`, vercodex e `ssh pista estado`).
 
-## DE TODO PROMPT (voltaram ao nucleo pelo opus final do CLAUDE-MD-ENXUTO-2: valem em todo turno, sem assunto)
+## DE TODO PROMPT (valem em todo turno, sem assunto; historia: LAPIDES.md#lap-79)
 RELATO item 1 (L-010 PROMPT-NAO-SE-REPETE; os itens 2-5 em `relato-e-pendentes`):
   1. PROMPT recebido = linha em `app/docs/PROMPTS.md`; titulo repetido = resposta em UMA linha ("ja recebido HH:MM, estado X,
      onde Y"), nada refeito (contador `prompts_repetidos`); prompt que pede obra vira item no bloco OBRAS do BACKLOG no mesmo
@@ -240,17 +236,16 @@ CODEX item 2 (os itens 1, 3-6 em `codex-e-agentes` e `cura-e-selos`; VAGA-NUNCA-
 CONDUTA GIT (da secao 6; PATCH segue em `raias-e-pouso`):
 - GIT: add por PATH, nunca -A; commit na hora; nunca 2 push simultaneos; pull/reset/checkout/restore so com tar e proposito; nao commitar sem ok. O push do fabricante (`[ASSINATURA-EC-P256]`, `TICKETS: ... lote`) e dele: `git fetch` e olhar antes de empurrar.
 
-## CLAUSULA PETREA (aval CODEX-FAZ-TUDO-PETREA-0412-0045, 04/12 00:45; SUBSTITUI INTEIRO o CODEX-FAZ-TUDO-PETREA-0412-0025; obra CODEX-FAZ-TUDO-PETREA; vale ja)
-O Codex constroi TUDO, inclusive `bin/` (substitui o corte 28/11 "bin/ e kernel so opus"), MENOS a PETREA. A PETREA E a lista
-fechada do CODEX-FAZ-TUDO-WRAPPER-2 (29/11) e mora SO no wrapper -- fonte unica, nao se copia aqui, NAO nasce segunda lista:
+## CLAUSULA PETREA (aval CODEX-FAZ-TUDO-PETREA-0412-0045; SUBSTITUI INTEIRO o CODEX-FAZ-TUDO-PETREA-0412-0025; obra CODEX-FAZ-TUDO-PETREA; historia: LAPIDES.md#lap-78)
+O Codex constroi TUDO, inclusive `bin/`, MENOS a PETREA. A PETREA E a lista
+fechada do CODEX-FAZ-TUDO-WRAPPER-2 e mora SO no wrapper -- fonte unica, nao se copia aqui, NAO nasce segunda lista:
 o bloco JUIZ-FECHADA de `bin/codex_pergunta.sh` (`FECHADA` + `fechada()`: os 12 de `bin/` e todo selo de `bin/tests/` que nomeia
 um deles, lido tambem por `bin/disjuntor.py::juiz_fechada`) mais as tags `p_claudemd`, `p_claude` e `p_git` do `_INVENTARIO_PY`
 (`CLAUDE.md`, `.claude/`, `.git*`). O Codex NUNCA muda a lista. Diff que toca a petrea = opus constroi e opus final completo
 carimba; fora dela, opus final completo so em MAO UNICA (dinheiro/exportada); mao dupla homologa pela evidencia (RED-CERTO +
 mutantes + inteira + verificador Codex). Vale para toda volta lancada desde 04/12 00:45.
 O wrapper JA BARRA o diff do Codex que toca a petrea: o inventario roda no pre-check e de novo no fim da volta
-(`codex_pergunta.sh` `#G:py_iso_fim`, rc 3), selo `bin/tests/test_wrapper2_lista_fechada.sh`; por isso a FATIA DE SELO
-condicional do aval nao nasce (DECIDIDO PELA LEI do proprio aval, contestavel).
+(`codex_pergunta.sh` `#G:py_iso_fim`, rc 3), selo `bin/tests/test_wrapper2_lista_fechada.sh`.
 No CODEX item 2 (bloco DE TODO PROMPT), o trecho "o OPUS constroi SO a lista fechada de `bin/`..." fica SUBSTITUIDO por esta clausula no que diz quem constroi.
 
 ## 8. MANUTENCAO DESTE ARQUIVO

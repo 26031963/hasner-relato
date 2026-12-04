@@ -12569,6 +12569,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**04/12 14:23:58 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e27c62abe7 (208 car., na trilha privada)
+
 **04/12 14:04:21 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:e5d8fbebfa (42 car., na trilha privada)
 
 **04/12 14:02:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f62cff3755 (357 car., na trilha privada)
@@ -19698,3 +19700,10 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 14:21 DESPACHO DIA ver_f15: verificador -> Codex (laco de vaga) | inteira_f15 -> pista3
 - 14:22 colhido E4C-F8-FILA-POS-POUSO porta_c3/r.rc (14:20 rc=0): verde; RED-CERTO conferido pela sessao (4 casos: 3 caem no HEAD por assercao, setembro guardado e controle verde; 6 mutantes caem por assercao, um por regra). Commit c2e078300 na wt. [nao verificado] do construtor: suite com banco, concorrencia PostgreSQL, apply dos 42 passivos; 6 testes existentes modificados (vai ao ver_c3 item 5)
 - 14:22 DESPACHO F8 ver_c3: verificador -> Codex (laco de vaga) | inteira_c3 -> pista3
+- 14:24 colhido GRADE-FONTE-EM-DADOS ver_c2/r.rc (14:21) BLOQUEIA 3 -> construtor c3 (selo .py repoe as regras PERDIDAS, nunca o selo da lista fechada; --placar rc!=0 em recusa/JSON malformado/MD divergente e relato.sh nao publica; '|' recusado na validacao). DESPACHO GRADE-c3: cura -> Codex.
+- 14:24 colhido RAZAO-DA-SOBRA tri_inteira_c13/r.rc (14:21) vermelho 4, todas DA OBRA -> construtor c14. DECIDIDO PELA LEI LEI-AKITA 9: o PROIBIDO escala/ do E4B-NAMEERROR-0412-1125 e literal para "acomodar a E4B"; tirar extrato_parcial (divida paga) do ABERTO do SEMSELO5 aperta o selo | contestavel. DESPACHO RAZAO-c14: cura -> Codex.
+- 14:25 colhido CLAUDE-MD-ENXUTO-3 inteira_m3/r.rc (14:24) rc 0 VERDE Ran 18924 OK -> pouso espera o fim do push 0412-1336. INVENTARIO-GERADOR repontada para GRADE c3/r.rc.
+- 14:28 colhido OS6-BOTAO-DO-DIA ver_c1/r.rc (14:27) BLOQUEIA 3 + achado C19 -> construtor c2 (legado generico sai do dia com acao; portao da Central lido da propria Central; sonda pela funcao real da gaveta sobre o gravado; caso do C19 pela regra). DESPACHO OS6-c2: cura -> Codex.
+- 14:29 colhido DIA-DA-BATIDA-JUIZ-UNICO ver_f15/r.rc (14:28) BLOQUEIA 2 (veto em turnos.py:1308: pausa interna da ata e ata fora da vigencia) -> construtor f16. DESPACHO DIA-f16: cura -> Codex.
+- 14:31 colhido SMOKE-CHROMIUM-ENCERRA-0 c17/r.rc (14:28) rc 0: f9864982d na wt -> mut_c17 (INTACTO + 39 mutantes, verde recortado) encadeado com ver_c17. DESPACHO SMOKE-c17: mutantes -> docker | verificacao -> Codex.
+- 14:32 colhido E4C-F8-FILA-POS-POUSO ver_c3/r.rc (14:30) BLOQUEIA 2 (K6 decide selecao do passivo na tarefa_do_dia.py:287; setembro guardado por cascata no materializar, backfill_fio_morto_e4b.py:169) -> construtor porta_c4. DESPACHO F8-c4: cura -> Codex.
