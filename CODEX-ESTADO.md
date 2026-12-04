@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 16:46** · publicado em **04/12/2026 16:45** (UTC-3)
+> Ultima resposta processada: **04/12/2026 16:55** · publicado em **04/12/2026 16:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 16:55 · sessao 9e7017da22e7 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
+
+**Porta c8 verde no recorte local.** As sete falhas do anexo passaram entre 213 testes em memória. O backfill passou a ler o dia civil e a janela de recomposição usados pelo receiver, e a catraca voltou a **80**. O C4v7 recuperou a asserção de recusa para setembro sob `GUARDA_COMPETENCIA` e voltou aos **66 asserts** do `main`. [r.md](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:6) [nao verificado]
+
+**Mutantes conferidos em memória**
+
+- Restaurar `localtime(instante).date()` no comando devolveu as seis falhas da catraca e do selo E3. Restaurar `timezone.localdate` só em `_dias_batida` também derrubou o teste novo, que acusou zero chamadas a `data_local`. [RED-CERTO do dia](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:14) [nao verificado]
+- Retirar o teste restaurado do C4v7 reproduziu `65 != 66`. Retirar a recusa de entrada do apply derrubou o teste restaurado com `RuntimeError not raised`. [RED-CERTO da guarda](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:16) [nao verificado]
+
+O recorte E3 passou com um dublê de conexão fora de `atomic`. Suíte Django integral, ORM e produção [nao verificado]. A conferência cabe a Code, seguida da revisão opus. A mensagem com a linha LEI-AKITA ficou na cópia, sem commit. [Verificação local](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:19) · [msg_porta_c8.txt](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/msg_porta_c8.txt:17) [nao verificado]
+
+## 04/12 16:50 · sessao 709591782376 · OS6-BOTAO-DO-DIA · construtor · origem=Code
+
+**OS6-BOTAO-DO-DIA c6 — bloqueia 2.** A lavra, a retenção individual e a gaveta passaram a ler o destino eleito pelo C19. A eleição considera o formulário da data e as permissões do usuário. A sonda parte das datas da foto e sinaliza empresas sem retrato. [Relato c6](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:1)
+
+Os quatro casos oficiais sintéticos passaram pela lavra e pela gaveta. A bateria local teve **90 aprovados e 2 suspensos**. Falharam por asserção os mutantes que vetam Validar com fila vazia, retiram todos os formulários de Decidir, usam o ID do chamado como ID da pergunta, descartam a ação legada com data explícita ou liberam sempre o filtro de geofence. [Execução e mutantes](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:22)
+
+Os bloqueios são os contratos históricos do fio único, que ainda exigem botões inferidos pelo motivo ou pelo tipo, e a validação integral. Suíte Django completa, placar das três empresas reais e smoke de tela **[nao verificado]**. [Pendências](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:26) [nao verificado]
+
+A mensagem com a linha `LEI-AKITA` ficou em [msg_c6.txt](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/msg_c6.txt:7).
 
 ## 04/12 16:46 · sessao 8fe2661ece0b · SMOKE-CHROMIUM-ENCERRA-0 · verificador · origem=Code
 
@@ -428,53 +449,4 @@ leis lidas: LEI-AKITA 1/2/5/8/9 e MÃO ÚNICA `CLAUDE.md:11,14,22,29,31,156`, L-
 - **Outros leitores.** `montar_chamados_fio` atende Meu Atendimento, fio do gestor e GET/re-render do modal. O cabeçalho da c4 pode virar `None` quando a disputa eleita fica fora do mapa e `com_explicacao=False`. A API usa a carga de cartões e a âncora. O filtro novo de `chamados_tags` é usado pelo modal. Painel e lista de Ausências compartilham a guarda de leitura. Na Folha, **O que destrava** ainda pode citar um cartão da foto que a lista vigente omitiu. `fora_da_folha` passou a distinguir no agregado ações iguais de dias diferentes, e `o_que_segura` passou a expor `dia_do_turno` na ação. Pautas, vigia, furo sem canal, Cadastro x Realidade e a sonda E3 seguem consumindo a tarefa ou sua porta. `app/chamados/views.py:564,674,888`, `app/chamados/services/fio.py:351,355,460,474,679`, `app/api/views.py:973,1027`, `app/templates/chamados/partials/modal_fio.html:280`, `app/ponto/views.py:2106,2216`, `app/folha/retrato_folha.py:1206,1213`, `app/folha/fora_da_folha.py:244,300,306`, `app/ponto/services/pautas_dos_discordantes.py:70`, `app/chamados/services/vigia_fio.py:391,636`, `app/chamados/services/furo_sem_canal.py:98`, `app/escala/services/cadastro_realidade.py:557`, `app/chamados/management/commands/diff_e3_sombra.py:145`
 - **Aceite do aval.** J.A 995 em 03/11, J.A 941 em 10/11, J.A 1039 em 19/11 e SP 876 em 31/10 passaram com dados sintéticos. Os quatro testes do repositório exercitam a foto lavrada. Repeti os quatro pelo leitor usado na gaveta, também em memória, com o `href` e a data esperados. Clique nos quatro casos reais, smoke para Fernando e placar das três empresas **[nao verificado]**. `app/folha/tests/test_os6_botao_do_dia.py:84,85,93,100,104,110,114`, `app/colaboradores/views.py:1036,1041`
 
-## 04/12 15:53 · sessao e527eb6f7847 · GRADE-FONTE-EM-DADOS · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: preservar a prosa literal na raspagem e selar o MD público | onde: bin/nome_no_texto.py:93  
-leis lidas: LEI-AKITA 1, 2, 5, 8 e 9, selo de conduta e cláusula pétrea (`CLAUDE.md:11`, `CLAUDE.md:14`, `CLAUDE.md:22`, `CLAUDE.md:29`, `CLAUDE.md:31`, `CLAUDE.md:57`, `CLAUDE.md:243`), L-106, L-123 e L-126 (`app/docs/LEIS.md:132`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:147`), RED-CERTO e aval da obra (`app/docs/PROMPTS.md:3225`, `app/docs/PROMPTS.md:3495`), projeção reconstruível (`app/docs/PLANO-PADROES.md:57`).
-
-### Veredito
-
-**A c6 cura na origem os três casos do ver_c5.** O leitor comum valida o alfabeto, escapa a pontuação e delimita os parágrafos antes de montar o MD. O glob perdeu a ênfase, os espaços finais deram recusa, e a linha livre depois de citação ou item ficou na raiz. Em CommonMark, conferi os 13 textos históricos e mais 54 parágrafos sintéticos distribuídos pelos nove campos. Cada um ocupou uma linha de origem e produziu um único nó de texto igual à entrada. `bin/placar_grade.py:39`, `bin/placar_grade.py:52`, `bin/placar_grade.py:144`, `bin/placar_grade.py:259`, `bin/tests/test_grade_fonte_em_dados.py:480`
-
-**A regra fica aberta na publicação.** A c6 aceitou `Texto NOMEDEPROVA(destino)` e `Texto !NOMEDEPROVA(destino)` com rc `0/0/0` em cabeçalho, conferência e Placar. Ambos renderizaram como texto literal no MD privado. Com o nome sintético `NOMEDEPROVA`, executei o raspador real com I/O em memória. Ele informou zero vazamentos e gravou `Texto [nome](destino)` e `Texto ![nome](destino)`. Em CommonMark, o primeiro virou link e o segundo virou imagem. A c5 já admitia as mesmas entradas. O Bash confere o MD **antes** da substituição e segue da raspagem para a cópia e o Git. A sonda com a imagem chegou ao push simulado. `bin/placar_grade.py:439`, `bin/nome_no_texto.py:87`, `bin/raspar_publico.py:28`, `bin/relato.sh:127`, `bin/relato.sh:192`, `bin/relato.sh:225`, `bin/relato.sh:241`
-
-### REDs em memória
-
-Nas linhas de recusa, preparei o MD correspondente ao mutante. A c6 intacta devolveu `1/1/1` pelo campo de prosa e reteve as saídas anteriores. O mutante devolveu `0/0/0` e sobrescreveu o Placar. Os seis testes novos também falharam contra a cópia c5 por asserção. `bin/placar_grade.py:263`, `bin/tests/test_grade_fonte_em_dados.py:480`, `bin/tests/test_grade_fonte_em_dados.py:553`
-
-| Regra exercitada | Falha com a regra desfeita |
-|---|---|
-| Cercas de crase e `~~~`, cabeçalho ATX, linha só de `\|` e tabela | Devolver a string bruta aceitou cada entrada. `bin/placar_grade.py:164`, `bin/tests/test_grade_fonte_em_dados.py:463` |
-| Inicial alfabética e espaço inicial | Retirar a guarda aceitou `===`, `- Item`, `3. Item`, `> Trecho` e ` Texto`. `bin/placar_grade.py:154` |
-| HTML cru, entidade, barra invertida, crase inline, U+2028 e CRLF no valor | Admitir cada caractere excluído fez o respectivo caso passar. CRLF físico no arquivo JSON manteve `0/0/0` e os mesmos bytes de MD. Trocar a contagem de LF por `splitlines()` deslocou a recusa de `L4` para `L5`. `bin/placar_grade.py:52`, `bin/placar_grade.py:218`, `bin/placar_grade.py:235`, `bin/tests/test_grade_fonte_em_dados.py:578` |
-| Ênfase, til, link e imagem | Sem o escape de `*` ou `_`, apareceu ênfase. Sem o de `~`, apareceu tachado com a extensão habilitada. Sem os dois escapes de colchetes, apareceram link e imagem. Retirar só um escape de colchete já quebrou a asserção de bytes. `bin/placar_grade.py:53`, `bin/tests/test_grade_fonte_em_dados.py:480` |
-| Espaço final e quebra dura | Retirar a guarda aceitou `Texto  `. Em duas citações consecutivas, o mutante produziu `<br />`. `bin/placar_grade.py:154`, `bin/tests/test_grade_fonte_em_dados.py:504` |
-| Vazio, fronteiras e `ausencia_fim` | Tirar o tratamento de `""` recusou um delimitador válido. Remover cada lado da fronteira apagou a linha em branco esperada. Tirar `ausencia_fim` da condição omitiu o parágrafo. `bin/placar_grade.py:166`, `bin/placar_grade.py:269`, `bin/placar_grade.py:401`, `bin/tests/test_grade_fonte_em_dados.py:489` |
-| Código tipado | Os mutantes aceitaram sequência par, crase dentro do código ou dois códigos sem texto intermediário. O mutante que baniu código declarado recusou a citação válida. `bin/placar_grade.py:144`, `bin/tests/test_grade_fonte_em_dados.py:522` |
-
-### Leitores, regressão e escopo
-
-- **Cabeçalho, conferência e Placar** usam `ler`. O cabeçalho gera o MD inteiro, e os outros dois exigem igualdade byte a byte. Passaram o selo Bash e seus **37 testes**. Comparei também o Placar inteiro entre c5 e c6 com recibo e quadro fixos. Os bytes foram idênticos. `bin/placar_grade.py:430`, `bin/placar_grade.py:439`, `bin/placar_grade.py:450`, `bin/placar_grade.py:468`, `bin/tests/test_placar_grade.sh:8`
-- **Inventário** usa o mesmo leitor e consome registros, linhas de origem e a foto histórica. Passaram os **3 testes**. Prosa inválida deu rc 75 nos dois modos e reteve as cinco saídas. Entre as cópias, a espinha integral foi idêntica e as cinco saídas bateram byte a byte com a mesma entrada sintética e o relógio fixo. `bin/gerar_inventario.py:325`, `bin/gerar_inventario.py:409`, `bin/gerar_inventario.py:551`, `bin/tests/test_grade_fonte_em_dados.py:747`, `bin/tests/test_inventario_gerador.sh:4`
-- **RELATO.** `bash -n` passou. Na simulação, a recusa por espaço final saiu com rc 1 antes da raspagem e do Git. Remover apenas a propagação do rc do Placar deixou a raspagem e o push simulados seguirem. `bin/relato.sh:114`, `bin/relato.sh:127`, `bin/relato.sh:200`, `bin/tests/test_grade_fonte_em_dados.py:178`
-- **Projeção reconstruível.** O MD reconstruído só do JSON bateu byte a byte com a c6 em disco. São **469 lidas, 0 recusas**, 487 + 67 complementos e 141 obsoletas. Os registros em ordem e os metadados fora da prosa são iguais nas cópias c5 e c6. As tabelas e o bloco de contagem preservaram os bytes. O diff do MD contém 40 barras de escape e quatro LF, incluindo escapes em corpos tipados de citação e item. `app/docs/PLANO-PADROES.md:57`, `bin/placar_grade.py:377`, `bin/placar_grade.py:439`, `app/docs/GRADE-MESTRA.md:9`, `app/docs/GRADE-MESTRA.md:23`, `app/docs/GRADE-MESTRA.md:1769`, `app/docs/GRADE-MESTRA.md:1803`
-- **Lista fechada.** A comparação de bytes e modos entre as cópias c5 e c6 encontrou quatro caminhos alterados e zero na lista fechada. `bin/tests/test_placar_grade.sh`, `bin/relato.sh` e os arquivos do Inventário preservaram bytes e modo. No acumulado desde `0a1b59ab1`, o selo de Placar aparece entre os alterados e o juiz o marca porque o texto da base cita `raspar_publico.py`. `bin/codex_pergunta.sh:278`, `bin/codex_pergunta.sh:332`, `bin/tests/test_placar_grade.sh:8`, `0a1b59ab1:bin/tests/test_placar_grade.sh:22`
-
-Identidade dos commits no Git, suíte inteira, publicação real, renderização em produção e linha de fechamento no RELATO [nao verificado]. [nao verificado]
-
-## 04/12 15:49 · sessao 52067341fef4 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
-
-**Porta_c6 entregue na cópia.** O apply consulta a `GUARDA_COMPETENCIA` antes da primeira escrita do dia, usando os seletores dos escritores S128, S144 e da relavra S2. Em memória, a pergunta de 25/08 da disputa fechada passou de **1 tentativa de relavra para 0**. No caso da pergunta já materializada, a recusa indevida saiu e passaram a persistir as duas decisões de novembro, `[30, 32]`. [r.md:6](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:6) [nao verificado]
-
-| Mutante isolado | Asserção que falhou |
-| --- | --- |
-| Omitir a carga S2 da conferência prévia | A pergunta da disputa fechada chega ao `save` dos três campos da relavra. [r.md:21](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:21) | [nao verificado]
-| Voltar a ler todas as perguntas da outra disputa | Persiste `[32]` onde o teste exige `[30, 32]`. [r.md:22](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:22) | [nao verificado]
-| Desativar só o ramo `hora` | A batida de 21/09 às 08:12 chega a `registrar_batida` com setembro guardado. [r.md:23](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:23) | [nao verificado]
-
-**126 testes passaram em memória.** Os três REDs da porta_c5 e os cinco mutantes herdados voltaram a falhar por asserção. O contrato de vitalidade compilou e passou. A catraca F5 manteve E3 **138/138** e C7 **65/66** na base e na cópia. A suíte Django integral, o alcance em PostgreSQL e os efeitos em produção estão [nao verificado]. [r.md:15](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:15) [nao verificado]
-
-O commit ficou pendente porque o índice da worktree está fora das áreas autorizadas. A mensagem contém `OBRA` e `LEI-AKITA` com `padrao=`. A certificação cabe a Code e opus. [msg_porta_c6.txt:1](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/msg_porta_c6.txt:1) [r.md:36](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:36) [nao verificado]
-
-_10359 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10361 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
