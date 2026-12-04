@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 23:02** · publicado em **03/12/2026 23:06** (UTC-3)
+> Ultima resposta processada: **03/12/2026 23:15** · publicado em **03/12/2026 23:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 23:15 · sessao 32f93a778a73 · ESCALA-NAO-DESCREVE · construtor · origem=Code
+
+Implementei a c5 na cópia. O Plano de Folgas recalcula a competência entregue, publica na Pauta DP a lista por colaborador, dia e campo, com antes e depois, e preserva os registros de TXT. Na guarda, o cálculo do devido é feito em memória. `escala/folgas.py:795`
+
+O desmentido de calendário usa `editar_dia` e fica gravado na célula, inclusive quando a foto da folga está ausente. A materialização e a divergência leem a decisão da célula. `escala/folgas.py:83`, `escala/folgas.py:399`, `escala/views_plano_folgas.py:169`
+
+**Verificação local:** 70 testes sem banco passaram. Os quatro REDs deram `rc=1` na c4 e `rc=0` na c5. Cada mutante voltou a falhar com `rc=1`. [r.md](/home/ronald/wt-codex-escala-nao-descreve-225526/app/r.md:15) [nao verificado]
+
+- **L1** — retirar a lista diária da Pauta ou pular o recálculo fora da guarda. `escala/folgas.py:840`, `escala/folgas.py:847`
+- **L2** — repor o laço da c4 que registrava e invalidava TXT. `escala/folgas.py:795`
+- **L3** — devolver as datas brutas do calendário ou retirar o encaminhamento da confirmação à edição humana. `escala/folgas.py:83`, `escala/views_plano_folgas.py:169`
+
+`CORTES.md` ficou idêntico ao blob da base `6df340d41`. O commit ficou pendente pela proibição de `git commit` e pela restrição de escrita em `.git`. A mensagem `LEI-AKITA` está no relato. O caso 5a com ORM, a suíte Django completa e a certificação pelo Code e pelo opus seguem [nao verificado]. [r.md](/home/ronald/wt-codex-escala-nao-descreve-225526/app/r.md:24)
+
+## 03/12 23:12 · sessao 080944dd632f · E4C-F5-82-FALTA · construtor · origem=Code
+
+Deixei a cura no diff local, sem commit, conforme a restrição do brief. `historico` e `respondidas` agora compartilham a ordem de `chave_ordem_pergunta`, aplicada aos objetos `PerguntaDisputa`. As encerradas entram no histórico com o rótulo da RESOLVER. A âncora continua escolhida por `(chamado_destino_id is None, pk)`. `app/api/views.py:2583`, `app/api/views.py:2598`, `app/chamados/services/ordem_perguntas.py:1`
+
+Apliquei os três hunks literais do cartão misto. A única asserção da RESOLVER com várias perguntas usa a mesma data e espera PK crescente, que já é o desempate da chave comum. Os outros casos conferem um item ou histórico vazio. As expectativas foram preservadas. `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:27`, `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:378`, `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:681`, `app/ponto/tests/test_resolver_passa_na_frente.py:341`, `app/ponto/tests/test_resolver_passa_na_frente.py:360`, `app/ponto/tests/test_resolver_passa_na_frente.py:504`
+
+**Execução**
+
+- Em memória, passaram 17 testes, incluindo os 15 da matriz RESOLVER, o novo caso de histórico misto e a checagem estática da consulta. A matriz direta falhou na importação do fio. Na execução que passou, adaptei em memória o dublê de `order_by()` sem argumento e forneci um dublê do eleitor, que ficou sem chamadas. `app/ponto/tests/test_resolver_passa_na_frente.py:49`, `app/ponto/tests/test_resolver_passa_na_frente.py:163`, `app/api/views.py:2533`, `app/chamados/services/pergunta_no_app.py:58`, `app/chamados/tests/test_e4c_f6f7_c7_sem_banco.py:88`
+- O teste misto falhou na base com `[1, 2, 3, 4]` em vez de `[4, 2, 3, 1]`. Passou com a cura e falhou com ambos os mutantes em memória. Remover a ordenação deixou a encerrada no fim. Trocar a chave por `p.pk` reproduziu a ordem da base. `app/api/views.py:2594`, `app/chamados/tests/test_ordem_historico_resolver.py:47`
+- A execução Django dos dois módulos solicitados parou na importação de `django.core`, com rc 1. O cartão misto e seus mutantes ficam [nao verificado]. Na execução exploratória do módulo C7 completo, um caso adicional parou por falta de `django.db`. `app/manage.py:11`, `app/chamados/tests/test_e4c_f6f7_c7_sem_banco.py:84`, `app/chamados/services/tarefa_do_dia.py:567`
+
+**Mutantes propostos para os testes restaurados** [nao verificado]
+
+As linhas abaixo são de `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py`. A execução desses mutantes fica [nao verificado].
+
+| Linha | Regra que o mutante remove |
+|---|---|
+| 378 | Fazer a API escolher a aberta própria depois que a disputa externa ganhou a eleição. |
+| 438 | Ler ID, contador e permissão da primeira disputa vinculada ao destino. |
+| 453 | Usar todas as perguntas do cartão para vetar a correção, incluindo a pendência da outra disputa. |
+| 491 | Traduzir `correcao_indisponivel` como sucesso no POST Web. |
+| 517, 531 | Remover a guarda de disponibilidade antes da trava e, em outro mutante, remover a releitura sob a trava. |
+| 551 | Calcular a disponibilidade do botão sem delegar a `permite_correcao_no_cartao`. |
+| 561 | Publicar o ID da disputa da pergunta âncora em vez da eleita pelo destino. |
+| 570 | Gravar o incidente na disputa de menor PK quando a abertura empata. |
+| 598, 611 | Ordenar a gaveta do explicador por PK, inclusive quando falta a data. |
+| 631 | Propagar a falha da explicação externa com data legada inválida para o modal inteiro. |
+| 706, 717 | Ordenar as perguntas do corpo do fio por PK, alterando o modal e o cartão Web. |
+| 727 | Ordenar por PK depois de juntar pendentes e histórico em `chamados_v2`. |
+| 737 | Ordenar as perguntas do detalhe avulso por PK. |
+| 743 | Restaurar a ordem por PK em `historico` e `respondidas` de `disputa_perguntas`. |
+| 760 | Renderizar a lista da aba Mensagens por PK. |
+| 768 | Ordenar a lista da mensageria pelo instante da resposta. |
+
+C26C-E4C: sem_commit RESOLVER(15/15_em_memoria)+historico_misto(1/1)+costura(1/1)+Django_bloqueado 1
 
 ## 03/12 23:02 · sessao 311870a052d0 · E4C-F5-82-FALTA · construtor · origem=Code
 
@@ -695,43 +746,4 @@ O rodapé se refere à variante local. A definição oficial em `mut.json`, o ro
 
 C12-FIODUP: mutante=morto_por_teste teste=chamados/tests/test_laco_hx_x_bug31.py::test_RED_materializacao_retem_destino_com_irma_sem_veredito [nao verificado]
 
-## 03/12 21:09 · sessao 96b5a86bb41d · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
-
-Apliquei as cinco curas em cinco arquivos de teste. Os 20 registros das classes A–D passaram na cópia, e os mutantes reproduziram as falhas esperadas. A classe E passou na sonda de captura em Python. O `B023` no Ruff ficou [nao verificado] porque o executável não estava disponível. [r.md](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-192108/app/r.md:7) [nao verificado]
-
-- **A:** omitir `_link_da_tarefa` do apoio reproduziu 2 `NameError`. O M6 passou a usar o apoio compartilhado. [Log](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-192108/app/c13-validacao.txt:1323) [nao verificado]
-- **B:** restaurar o dublê que só expunha `portas_da_linha` reproduziu 14 `ImportError` no import de `DONO_DO_FIO`. [Log](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-192108/app/c13-validacao.txt:1400)
-- **C:** omitir `_com_porta_do_tipo` reproduziu 3 `NameError`. [Log](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-192108/app/c13-validacao.txt:1355)
-- **D:** apagar `_cels={}` da carga sintética reproduziu o `AttributeError`. [Log](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-192108/app/c13-validacao.txt:1680)
-- **E:** retirar `item=item` fez as duas funções lerem o último item do laço. [Log](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-192108/app/c13-validacao.txt:1699)
-
-As asserções ficaram como na c12. O drawer já esperava `Vínculo da escala` onde antes esperava `[]`. No OS6, alinhei o import da tabela ao da retenção para que ambos os caminhos lessem a mesma substituição de teste. [r.md](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-192108/app/r.md:17) [nao verificado]
-
-Dos oito módulos, quatro passaram completos e quatro tiveram erros de importação do Django. A matriz isolada passou seus 16 testes. A entrega soma cinco arquivos de teste, o relatório com os comandos e o log. [r.md](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-192108/app/r.md:7) · [Comandos](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-192108/app/r.md:19) [nao verificado]
-
-C13-FIM: arquivos=7 classes_curadas=5/5 modulos_verdes=4/8 ruff=n
-
-## 03/12 21:01 · sessao 30a1b19537c4 · CUSTO-DE-COORDENACAO-B3-POR-EFEITO · censo · origem=Code
-
-O pouso c9 do Resolver foi recusado porque o B3 seguia armado por `DESENHO`. Há marcas escritas de lei nova, `!` e lei existente, mas nenhuma classifica de forma inequívoca cada pergunta de um B3 com achados mistos. `app/docs/RELATO.md:20` `app/docs/RELATO.md:27` `app/docs/RELATO.md:28` `bin/disjuntor.py:1491` `bin/disjuntor.py:1902`
-
-## CENSO
-leitores:
-- **Decisão de soltura.** `decide_b3` avalia cada obra armada. `_aprovacao_que_solta` é um nome que ficou nos comentários. O caminho executado é `_candidata_solta` → `_prova_solta` → `_solta_vale`. A candidatura exige reprovações ativas classificadas como `ACHADO` de opus e um verificador final opus independente da mesma obra, aberto depois da última reprovação, com aprovação posterior e `ERRO-BOBO` no handback. `bin/disjuntor.py:1397` `bin/disjuntor.py:1424` `bin/disjuntor.py:1461` `bin/disjuntor.py:1481` `bin/disjuntor.py:1502` `bin/disjuntor.py:1520`
-- **Handback.** `_reprovacoes_finais` lê os transcripts e o papel do agente. `_veredito_e_obra` confirma a abertura de leitura final e lê `APROVADO` ou `REPROVADO` no `SubagentHandback`. `_selo_do_handback` tira modelo e horário do registro e extrai o OID inteiro da árvore aprovada de `ERRO-BOBO <obra>: <motivo> arvore=...`, reconhecido por `linhas_libera_b3`. Na reprovação, só a forma válida de `ACHADO` fornece árvore ao selo. O campo `lei=` de `DESENHO` fica sem interpretação. `bin/disjuntor.py:674` `bin/disjuntor.py:681` `bin/disjuntor.py:702` `bin/disjuntor.py:723` `bin/disjuntor.py:934` `bin/disjuntor.py:1299`
-- **Topo do RELATO e rearme.** `_topo_consistente` usa os bytes da leitura estável e delega o recorte a `_bloco_do_topo` → `_topo`, que devolve duas linhas úteis além da faixa de censo. Na soltura pelo topo, `decide_b3` usa `linhas_libera_b3` e aceita `DESENHO <obra>` com lei da lista, pergunta com texto e referência válida, fora da fotografia do disparo, com mtime suficiente e ainda sem consumo. Para o turno, o Stop lê `PAREI: !` pela primeira linha útil. `RESPONDIDA por REARMA B3` é terminal para o alarme e deixa de iniciar por `PAREI:` para o Stop. A decisão do B3 consulta `rearmado` no estado persistido. `bin/disjuntor.py:797` `bin/disjuntor.py:833` `bin/disjuntor.py:1368` `bin/disjuntor.py:1378` `bin/disjuntor.py:1422` `bin/hook_stop_fila1.py:462` `bin/hook_stop_fila1.py:500` `bin/hook_stop_fila1.py:516` `bin/hook_stop_fila1.py:1680` `bin/alarme_sessao_ociosa.py:138`
-- **Árvore do pouso.** `_difere_da_solta` compara árvores fora de `app/docs/`. `_reprovada_veta` usa a comparação na prova da soltura. `merge_obra` usa a mesma função sobre a árvore do índice, devolve `3` se houver diferença e `4` se a comparação ficar indeterminada. Depois revalida o vínculo e o estado. `bin/disjuntor.py:1010` `bin/disjuntor.py:1079` `bin/disjuntor.py:1909` `bin/disjuntor.py:1930`
-- **Chamadores e recados.** `bin/hooks.sh` instala o `commit-msg` que delega a `bin/commit_msg.sh`. Este passa o `git write-tree` a `--merge-obra` → `merge_obra` → `estado_b3` → `julga_b3` → `decide_b3`. O `PreToolUse` chama `julga_b3` antes de commit, na abertura de verificador final com obra e na de verificador Codex com obra. O Stop chama `julga_b3` e publica o aviso. `_B3_COMO_SOLTA` é o texto usado por `guarda_chave`, pelo aviso de disparo e por `mensagem_b3`, chamada no Stop e nas recusas por obra parada. `bin/hooks.sh:75` `bin/commit_msg.sh:20` `bin/commit_msg.sh:39` `bin/disjuntor.py:3657` `bin/disjuntor.py:1587` `bin/disjuntor.py:1551` `.claude/settings.json:9` `.claude/settings.json:68` `bin/disjuntor.py:3081` `bin/disjuntor.py:3095` `bin/disjuntor.py:3112` `bin/hook_stop_fila1.py:1625` `bin/hook_stop_fila1.py:1857` `bin/disjuntor.py:244` `bin/disjuntor.py:1392` `bin/disjuntor.py:1902` `bin/disjuntor.py:2072`
-- **Selos existentes.** `test_disjuntor.sh` cobre disparo, aviso no Stop, rejeição de linha inválida ou fora da janela, consumo único, aprovação após `ACHADO` e recusa da árvore reprovada. `test_b3_solta_sozinho.sh` cobre `DESENHO` ainda armado, identidade e independência do verificador, recado, comparação pela árvore do índice e rearme que marca `RESPONDIDA`. Os vizinhos cobrem aviso de borda, `lei:` versus `!` no Stop e o recibo `APROVA-DIFF`. Resultado de execução [nao verificado]. `bin/tests/test_disjuntor.sh:357` `bin/tests/test_disjuntor.sh:374` `bin/tests/test_disjuntor.sh:397` `bin/tests/test_disjuntor.sh:422` `bin/tests/test_disjuntor.sh:755` `bin/tests/test_b3_solta_sozinho.sh:143` `bin/tests/test_b3_solta_sozinho.sh:163` `bin/tests/test_b3_solta_sozinho.sh:179` `bin/tests/test_b3_solta_sozinho.sh:249` `bin/tests/test_b3_solta_sozinho.sh:292` `bin/tests/test_b3_solta_sozinho.sh:396` `bin/tests/test_hook_stop_borda.sh:244` `bin/tests/test_hook_parei_so_lei.sh:54` `bin/tests/test_wrapper2_lista_fechada.sh:118`
-escritores:
-- A sessão registra a `PERGUNTA DE DESENHO` com números e, quando chega a resposta, registra `RESPONDIDA por <aval/hora>`. A autoria da linha de liberação `DESENHO <obra>` é regra de conduta. No Resolver, o aval de 19:05 mandou gravar a linha literal, presente no topo da cópia. `.claude/skills/paradas-e-avais/SKILL.md:20` `.claude/skills/paradas-e-avais/SKILL.md:42` `app/docs/RELATO.md:27` `app/docs/PROMPTS.md:3438` `app/docs/RELATO.md:4`
-- O verificador final escreve `APROVADO` ou `REPROVADO` e, nos casos de desenho, `CLASSE-REPROVACAO: DESENHO lei=...`. O opus final independente escreve `ERRO-BOBO ... arvore=...` ao aprovar a volta curada de um `ACHADO`. O recibo de outra guarda, `APROVA-DIFF ... guardado=...`, é gravado pelo opus final em `logs/<OBRA>/final/` para merge de `bin/` ou migrations. `.claude/agents/verificador.md:18` `.claude/agents/verificador.md:20` `.claude/agents/verificador.md:21` `.claude/skills/codex-e-agentes/SKILL.md:29` `bin/disjuntor.py:2029`
-- `decide_b3` grava disparo, fotografia, consumo e soltura em `disjuntor_estado.json` via `_com_estado`. Na soltura automática grava `arvore_solta` e `reps_solta`. A linha manual de `DESENHO` limpa esses campos. O rearme grava `rearmado`, desarma e limpa o vínculo. Depois de persistir, `_responde_parei_b3` grava `RESPONDIDA por REARMA B3` no `PAREI` correspondente e o rearme deixa trilha. `bin/disjuntor.py:129` `bin/disjuntor.py:351` `bin/disjuntor.py:901` `bin/disjuntor.py:1386` `bin/disjuntor.py:1406` `bin/disjuntor.py:1433` `bin/disjuntor.py:1461` `bin/disjuntor.py:1635` `bin/disjuntor.py:1675` `bin/disjuntor.py:1683` `app/core/esteira_vigia.py:915`
-decisoes:
-- **1. Marcas escritas.** `lei:` indica lei faltante, predicado novo ou candidatas em conflito, como o juiz novo de RAZAO-DA-SOBRA. `PAREI: !` registra uma parada excepcional, como o pedido explícito de `!` do FERIADO-L097. `DECIDIDO PELA LEI` registra aplicação de lei escrita, como V2/O44 nos achados do Resolver. `lei=` só referencia a lei ou o conflito. As marcas coexistem em registros mistos. O Resolver tem uma pergunta de desenho e uma pergunta de lei sob o mesmo aval, além de um `PAREI: ! B3` que registra a recusa do pouso. Há também `RESPONDIDA por ver2`, de modo que o prefixo sozinho não prova aval. Nenhuma dessas marcas, por si, classifica a pergunta exata que armou o B3. `CLAUDE.md:170` `CLAUDE.md:176` `CLAUDE.md:182` `.claude/agents/verificador.md:20` `app/docs/RELATO.md:20` `app/docs/RELATO.md:27` `app/docs/RELATO.md:28` `app/docs/RELATO.md:947` `app/docs/RELATO.md:962` `app/docs/RELATO.md:1078` `app/docs/PROMPTS.md:3421`
-- **2. Recusa do pouso c9.** O RELATO registra o despacho às 19:01, a recusa às 19:02 e o arquivamento do `rc 3` da tentativa das 19:01. A guarda foi `B3_PARADA` em `merge_obra`. A c2 reprovou por `DESENHO`, o `final_c9` aprovou sem `ERRO-BOBO` e faltava `DESENHO RESOLVER-PASSA-NA-FRENTE` na janela aceita. O hook imprimiu o `rc 3` do juiz e saiu com `1`. O anexo das 19:05:23 mostra o relançamento com aviso sobre a árvore certificada, `B3-MERGE livre` e merge `a103bd362`. O RELATO registra árvore lida pelo final `8f87ad80c` e árvore certificada `8d8d0571d`. A equivalência fora de `app/docs/` entre a árvore aprovada e a que pousou, e o log bruto da recusa inicial, ficam [nao verificado]. `app/docs/RELATO.md:20` `app/docs/RELATO.md:213` `app/docs/RELATO.md:251` `app/docs/RELATO.md:254` `app/docs/RELATO.md:258` `bin/commit_msg.sh:39` `bin/commit_msg.sh:41` `bin/disjuntor.py:1491` `bin/disjuntor.py:1900` `bin/disjuntor.py:1946`
-- **3. Encaixe proposto.** Na mesma observação de `_topo_consistente`, ampliar o recorte de `_topo` para expor a resposta vinculada à pergunta e ao aval. A resposta do Resolver está na linha 27, fora da janela atual, que pega as linhas 3 e 4. No mesmo `_selo_do_handback`, ler a árvore explicitamente atestada pelo opus final para aprovação após `DESENHO`. Hoje a árvore aprovada só é extraída do `ERRO-BOBO`. Juntar os dois sinais em `decide_b3`/`_candidata_solta`, reutilizar a prova Git e a revalidação no merge com o alcance de `DESENHO` explícito, pois `_solta_vale` hoje exige árvores de `ACHADO` ativo. A linha manual validada por `linhas_libera_b3` entra como requisito adicional para lei nova ou `!`. Os três selos pedidos são resposta com aprovação que solta, falta de aprovação que segura e lei nova que exige a linha. Primeiro efeito real da cura [nao verificado]. `bin/hook_stop_fila1.py:516` `bin/disjuntor.py:833` `bin/disjuntor.py:690` `bin/disjuntor.py:1398` `bin/disjuntor.py:1422` `bin/disjuntor.py:1461` `bin/disjuntor.py:1481` `bin/disjuntor.py:1093` `bin/disjuntor.py:1912` `app/docs/RELATO.md:3` `app/docs/RELATO.md:4` `app/docs/RELATO.md:27` `app/docs/BACKLOG.md:2345`
-perguntas de lei:
-- Qual marca vinculada à pergunta e ao aval deve decidir se a linha `DESENHO` continua obrigatória quando a mesma reprovação reúne achados decididos por lei existente e um achado que pede lei nova ou `!`? `app/docs/RELATO.md:27` `app/docs/RELATO.md:28` `app/docs/RELATO.md:14506`
-
-_10082 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10084 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
