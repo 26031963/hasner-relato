@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 20:16** · publicado em **04/12/2026 20:20** (UTC-3)
+> Ultima resposta processada: **04/12/2026 20:28** · publicado em **04/12/2026 20:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 20:28 · sessao 653c17bf5790 · RESOLVER-F1 · construtor · origem=Code
+
+Entreguei o [comando `medir_ramo_slot_celula.py`](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/management/commands/medir_ramo_slot_celula.py:103), os [dois testes](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/tests/test_medir_ramo_slot_celula.py:66), o [relato](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:1) e a [mensagem de commit](/home/ronald/wt-codex-resolver-f1-124621/app/msg_c8.txt:3). [nao verificado]
+
+O comando observa o retorno executado pelo juiz real e emite uma linha TSV por ID do schema ativo. A foto usa `REPEATABLE READ, READ ONLY` e passa o instante da transação ao juiz. Conferi as assinaturas locais na main `719b74cfe` e exercitei sete cenários por versão em memória. [Comando](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/management/commands/medir_ramo_slot_celula.py:265) · [Evidência](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:14)
+
+- **M1** troca `SLOT / slot_vinculo` por `OUTRO / retorno_sem_ramo`, preservando o booleano. A checagem em memória rejeitou o ramo emitido. [Teste do ramo](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/tests/test_medir_ramo_slot_celula.py:79) [nao verificado]
+- **M2** retira `READ ONLY` do `SET TRANSACTION`, preservando a saída. A captura em memória detectou a ausência da instrução esperada. [Teste de leitura pura](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/tests/test_medir_ramo_slot_celula.py:94) [nao verificado]
+
+Os testes Django em PostgreSQL, seus REDs e a medição dos 271 IDs em produção ficam **[nao verificado]**. A certificação cabe ao Code e ao opus. [Relato](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:40) [nao verificado]
+
+## 04/12 20:27 · sessao df24fe9695f5 · GRADE-FONTE-EM-DADOS · verificador · origem=Code
+
+RESUMO: bloqueia 5 | proximo: vincular o par ao conteúdo emitido e corrigir as regressões de projeção e publicação | onde: bin/gerar_inventario.py:489  
+leis lidas: LEI-AKITA 1, 2, 5, 6, 8, 9 e 10, selo de conduta e cláusula pétrea (`CLAUDE.md:11`, `CLAUDE.md:57`, `CLAUDE.md:243`), L-106, L-123 e L-126 (`app/docs/LEIS.md:132`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:147`), RED-CERTO e avais (`app/docs/PROMPTS.md:3225`, `app/docs/PROMPTS.md:3258`, `app/docs/PROMPTS.md:3265`, `app/docs/PROMPTS.md:3495`).
+
+### Bloqueios reproduzidos em memória
+
+1. **O comparador aceita um par coerente com a obra errada.** Mantive a emissão válida e troquei `OB-UM` por `OB-OUTRA` nos dois arquivos. O comparador deu `rc 0`. Também aceitou `obras_lidas: true` no JSON e `obras lidas: True` no Markdown diante de uma Grade com uma obra. A guarda confere a identidade e a igualdade numérica, depois reconstrói o Markdown a partir do próprio JSON recebido. (`bin/gerar_inventario.py:469`, `bin/gerar_inventario.py:484`, `bin/tests/test_grade_publicada.py:806`)
+2. **O título repete o total inteiro em seções parciais.** Uma Grade válida na ordem `ESPINHA-E`, `20/20`, `ESPINHA-E` deu `rc 0` em `--cabecalho` e produziu duas seções `## ESPINHA-E (2)`, com uma obra em cada. O agrupamento opera sobre registros consecutivos e o título lê o total global do balde. (`bin/placar_grade.py:273`, `bin/placar_grade.py:476`, `bin/placar_grade.py:513`)
+3. **A raspagem pode tornar divergente um par legítimo.** Com o ID válido `col1<TAB>IVO` e o universo sintético `IVO`, o raspador deu `rc 0`. O Markdown ficou com `col1 [nome]` e o JSON reteve o ID com tabulação. A regra de nome após ID vê a tabulação no Markdown e a sequência serializada `\t` no JSON. O comparador reteve o Inventário. (`bin/placar_grade.py:53`, `bin/placar_grade.py:109`, `bin/gerar_inventario.py:465`, `bin/raspar_publico.py:28`, `bin/nome_no_texto.py:42`, `bin/nome_no_texto.py:100`, `bin/gerar_inventario.py:493`)
+4. **Publicar o UUID quebra a idempotência declarada do RELATO.** Com relógio fixo, mesmo deploy e mesma Grade, dois ciclos válidos mudaram somente `espinha_v0.json` no Inventário. A nova identidade impede o reaproveitamento, e o JSON alterado entra nos caminhos do commit. (`bin/relato.sh:12`, `bin/relato.sh:96`, `bin/gerar_inventario.py:409`, `bin/gerar_inventario.py:580`, `bin/relato.sh:256`, `bin/relato.sh:265`)
+5. **O `--check` avulso acusa divergência logo após uma emissão válida do RELATO.** Na mesma rodada, `--check` deu `rc 1` com apenas `DIVERGE: espinha_v0.json`. Com `--grade-publicada` e os argumentos privados da rodada, deu `rc 0`. Os dois modos usam o mesmo destino padrão, mas geram formatos JSON diferentes. O RELATO remove o temporário ao sair. (`bin/gerar_inventario.py:465`, `bin/gerar_inventario.py:594`, `bin/gerar_inventario.py:613`, `bin/gerar_inventario.py:619`, `bin/relato.sh:28`, `bin/relato.sh:171`)
+
+### Curas da c14b e testemunhas
+
+- **Contagem.** Título, denominador de `resolve`, `--cabecalho`, `--conferir` e diagnóstico de recusas migraram para a Grade. Injetei **13** para duas obras e obtive **13** no cabeçalho, no Placar e no Inventário pelo trecho do RELATO, com **2** obras emitidas. Cada processo lê os mesmos bytes vinculados e usa o mesmo leitor. O `Counter` fica em cache por instância, e `total_obras` soma esse mapa a cada acesso. As contagens por estado seguem em agregações próprias. (`bin/placar_grade.py:78`, `bin/placar_grade.py:318`, `bin/placar_grade.py:419`, `bin/placar_grade.py:480`, `bin/placar_grade.py:507`, `bin/placar_grade.py:518`, `bin/placar_grade.py:539`, `bin/placar_grade.py:665`, `bin/placar_grade.py:671`, `bin/gerar_inventario.py:403`, `bin/gerar_inventario.py:427`, `bin/gerar_inventario.py:463`, `bin/relato.sh:171`)
+- **Reaproveitamento.** No RELATO, o mesmo carimbo exige igualdade byte a byte do par local com a projeção corrente. A tomada vincula rodada, SHA integral da emissão e SHA dos bytes da Grade. Repeti a passagem de uma para duas obras sob o mesmo carimbo e a recusa de um par de outra emissão com a mesma contagem. (`bin/relato.sh:171`, `bin/relato.sh:185`, `bin/placar_grade.py:346`, `bin/placar_grade.py:379`, `bin/gerar_inventario.py:580`, `bin/tests/test_grade_publicada.py:774`, `bin/tests/test_grade_publicada.py:784`)
+- **Barra e espaços.** `O|X` no JSON sintético conferiu com `O\|X` na célula. O ID `' OB-ESPACO '` passou pelo raspador real em memória e conservou os espaços no JSON. A comparação cobre os bytes fora da tabela. (`bin/gerar_inventario.py:472`, `bin/gerar_inventario.py:493`, `bin/raspar_publico.py:28`, `bin/tests/test_grade_publicada.py:795`, `bin/tests/test_grade_publicada.py:815`)
+- **`len()` restantes.** Contam linhas com coluna `fecha BO`, IDs da perspectiva, recusas, obras emitidas após o filtro de estado e mudanças desde a foto. Na cópia, a conferência leu **469 obras e zero recusas**. A ESPINHA-E leu **77** e emitiu **56**. (`bin/placar_grade.py:394`, `bin/placar_grade.py:471`, `bin/placar_grade.py:507`, `bin/placar_grade.py:533`, `bin/gerar_inventario.py:447`, `bin/gerar_inventario.py:478`, `bin/gerar_inventario.py:480`, `app/docs/GRADE-MESTRA.json:1`)
+
+### Selos, mutantes e retenção
+
+- **Controle 90/90.** Os **14 mutantes da tabela** morreram por `AssertionError`, com **18 falhas de asserção e zero erros** nas execuções isoladas dos dois módulos. A comparação por quantidade de linhas e o reaproveitamento só pelo carimbo deram duas falhas cada. `split('|')` com `strip()` deu três. Cada outro mutante deu uma. (`bin/tests/test_grade_publicada.py:670`, `bin/tests/test_grade_publicada.py:693`, `bin/tests/test_grade_publicada.py:702`, `bin/tests/test_grade_publicada.py:774`, `bin/tests/test_grade_publicada.py:784`, `bin/tests/test_grade_publicada.py:795`, `bin/tests/test_grade_publicada.py:806`, `bin/tests/test_grade_publicada.py:815`, `bin/tests/test_grade_publicada.py:824`)
+- **Três mutantes novos passaram 90/90.** Com UUID fixo, dois ciclos com o mesmo recibo e a mesma Grade produziram a mesma rodada e o mesmo SHA. Ignorando só `grade_sha256` no JSON publicado, o mutante aceitou um SHA zerado que o controle recusou. Trocando `&&` por `;` após o raspador, a sonda com falha de raspagem e comparador bem-sucedido promoveu cinco caminhos, ante zero no controle. (`bin/relato.sh:96`, `bin/placar_grade.py:350`, `bin/gerar_inventario.py:489`, `bin/relato.sh:183`, `bin/relato.sh:206`)
+- **Asserções preservadas.** Reverti em memória os dois arquivos de teste e conferi os hashes de blob do delta. Os **81 métodos anteriores** ficaram idênticos por AST. As chamadas de asserção foram **140 → 173** em publicação e **175 → 175** na fonte. O delta acrescentou **zero `try/except`**. (`bin/tests/test_grade_publicada.py:43`, `bin/tests/test_grade_publicada.py:670`, `bin/tests/test_grade_fonte_em_dados.py:87`, `bin/tests/test_grade_fonte_em_dados.py:731`, `bin/placar_grade.py:385`, `bin/gerar_inventario.py:403`, `bin/relato.sh:185`)
+- **Retenção.** Falhas injetadas no gerador, raspador e comparador deixaram zero caminhos do Inventário e o RELATO seguiu. Falhas no `mkdir` da área temporária ou na promoção pública encerraram o script com `rc 1`. (`bin/relato.sh:173`, `bin/relato.sh:181`, `bin/relato.sh:196`, `bin/relato.sh:209`, `bin/relato.sh:213`, `bin/relato.sh:228`)
+- **LEI-AKITA.** O diff realiza **projeção reconstruível** ao derivar o Markdown do JSON e conferir os bytes com a mesma função. A linha literal de `app/msg_c15.txt:1`, o HEAD Git da cópia, a suíte integral e o efeito em produção ficam [nao verificado]. (`CLAUDE.md:57`, `app/docs/PLANO-PADROES.md:57`, `bin/gerar_inventario.py:466`, `bin/gerar_inventario.py:493`)
 
 ## 04/12 20:16 · sessao 299efece0215 · TELA-LINK-CALENDARIO · construtor · origem=Code
 
@@ -652,33 +691,4 @@ A comparação por AST confirmou que os **86 asserts antigos foram preservados**
 
 A mensagem está em [msg_c9.txt](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/msg_c9.txt:1). A certificação fica com Code e opus. [L-126](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/docs/LEIS.md:147)
 
-## 04/12 19:25 · sessao 111bea3bc875 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
-
-A c14b está na cópia. O RELATO guarda o SHA-256 emitido pelo produtor e o repassa à raspagem. A troca conjunta do recibo, de `sem_obra` e do comprovante privado agora retorna `1` antes de gravar as projeções. O rodapé do Placar e o Inventário leem `Grade.contagem_por_balde`. (`bin/relato.sh:107`, `bin/placar_grade.py:375`, `bin/placar_grade.py:690`, `bin/gerar_inventario.py:455`)
-
-**Recorte local:** publicação **40/40**, Placar **37/37**, Inventário **4/4** e `bash -n` **3/3**. A Grade da cópia conferiu com **469 obras, zero recusas e Markdown idêntico à projeção**. Na base, os REDs deram **três falhas de asserção e zero erros**. (`app/r.md:12`, `app/r.md:44`)
-
-Cada mutante abaixo falhou por `AssertionError`, com zero erros de execução:
-
-| Mutante | Asserção que falhou |
-| --- | --- |
-| Retirar a comparação com o SHA emitido pelo produtor | A troca conjunta retornou `0` em vez de `1`. (`bin/tests/test_grade_publicada.py:502`) |
-| Comparar apenas os nove primeiros caracteres do HEAD | A emissão de outro HEAD retornou `0` em vez de `1`, mesmo com tomada e comprovante coerentes. (`bin/tests/test_grade_publicada.py:504`) |
-| Calcular o SHA após `rstrip(b' \t')` | Acrescentar espaço e tabulação ao JSON retornou `0` em vez de `1`. (`bin/tests/test_grade_publicada.py:467`) |
-| Trocar `@cached_property` por `@property` | O `Counter` rodou três vezes em vez de uma. (`bin/tests/test_grade_publicada.py:666`) |
-| Repor `len(lidas)` no rodapé ou `len(atual)` no Inventário, em variantes separadas | Cada leitor exibiu `2` quando a Grade fornecia `13`. (`bin/tests/test_grade_publicada.py:646`, `bin/tests/test_grade_publicada.py:650`) |
-
-O [app/r.md](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:1) registra também os cinco mutantes adicionais e os cinco contraexemplos do Markdown. A entrada pela Grade JSON elimina esses casos do fluxo de obras. O comparador do `espinha_v0.md` ainda divide células pela barra vertical. (`app/r.md:26`, `app/r.md:30`, `bin/relato.sh:191`)
-
-A mensagem com `padrao=projecao reconstruivel` está em [app/msg_c14b.txt](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/msg_c14b.txt:8). O HEAD da cópia segue na base. (`app/r.md:47`)
-
-Certificação do Code, verificação do Opus, suíte integral e efeito em produção [nao verificado]. [nao verificado]
-
-## 04/12 19:23 · sessao 482b8341cbc4 · - · - · origem=Ronald (tmux)
-
-- Reproduzi em memória duas agendas para o mesmo registro de batida e um evento de célula. A lavra síncrona disparada pelo `post_save` agenda em `ponto/portas/celula.py:997-1000`. A porta de batida agenda de novo em `ponto/registro_batida.py:174,180`. Os quatro cenários com furos cobram a contagem exata em `ponto/tests/test_selo_chokepoint_escrita.py:301-310,343-347,480-486,519-522`.
-- A catraca AST apontou três registros deslocados em duas linhas pela constante introduzida em `ponto/services/fechamento.py:18-19`. Enviei ao principal os números do censo. A asserção fica em `core/tests/test_medida_turno_do_par.py:568-572`.
-- A presença em lote mede apenas a classificação dos pings depois de criar as marcas. O selo e seu caminho direto são idênticos a `d95e6dac6` (`ponto/tests/test_selo_presenca_lote.py:105-131`, `ponto/presenca.py:19-26,50-77`). A falha na main está [nao verificado].
-- O selo de projeção chama o escritor diretamente e verifica horas e carimbo (`ponto/tests/test_o48p6_projecao_carimbada.py:78-109`). A causa da falha e seu resultado na main estão [nao verificado].
-
-_10433 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10435 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
