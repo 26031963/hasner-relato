@@ -1,3 +1,5 @@
+TURNO-ABERTO-CLASSE: orfa retomada pelo aval TURNO-ORFA-0412-0735 (07:36) -- passo DINHEIRO comp 10 aberta nos 5 fora do canonico, dry_v15 em voo; entra como fatia da OS6 na raia PRODUTO quando a ORDEM-PONTEIRO-0312-2200 pousar (logs/TURNO-ABERTO-CLASSE/PROXIMO.md)
+
 DESENHO TELA-VOLTA-AO-CONTEXTO: lei=juiz unico pergunta=destino de volta sai so do juiz destino_volta app/core/respostas.py:78
 DESENHO RAMO2-HERANCA-VAO: lei=juiz unico pergunta=vao menor que 6 h no feriado e mesma jornada no dia do inicio app/docs/CORTES.md:643
 PAREI: censo-INVENTARIO-GERADOR | espera Codex -- RESPONDIDA por PRE-APROVADO (b) (01:00; censo_r1 fechado rc 0 achado, brief promovido a logs/INVENTARIO-GERADOR/brief_c1.md, construtor c1 passou o PRE_CHECK pid=4123341)
@@ -653,6 +655,8 @@ DESPACHO DESTRAVA-0303-0645: RAIOX cura do laudo (raiox_export le furos_por_dia,
   4. medida: no ESTADO, suites inteiras por pouso antes x depois e tempo da volta do meio antes x depois.
   5. quem desliga: a sessao, revertendo o merge pelo bin/deploy.sh; a volta cai na inteira sem o mapa.
 - 07:31 PUXADA SUITE-POR-IMPACTO c3 -> vaga Codex (construtor, wt-codex-suite-impacto-c3-073024 do main e4dc3c948; anexos leitura_c3/r.md, brief_c3.md, c2.diff)
+- 07:34 c3 recusada no PRE_CHECK 2x (nome da wt fora do padrao -> git worktree move; CENSO sem DECISOES no brief vivo brief_c3.md -> escritores/leitores herdados do brief_c1 + DECISOES + perguntas de lei 0); PAREI censo-SUITE-POR-IMPACTO RESPONDIDA por esta linha; c3 relancada
+- 07:36 AVAL TURNO-ORFA-0412-0735: registrado PROMPTS. DESPACHO TURNO-ABERTO-CLASSE: dry dos 5 (recalcular_fechamento_mes somente_leitura, DIFF x gravado, lista Pauta DP) -> Codex sonda dry_v15 (slot 1) | reversao/apply/prova de frota -> sessao depois do dry. PROXIMO.md novo.
 - 06:54 espera bxwkr12jo acordou em 5 min sem rc novo (sem_colher_rc=3, o alarme falso do aval).
 - 02:27 colhido SMOKE-CHROMIUM-ENCERRA-0 red_c4/r.rc (02:26) rc=0: RED-CERTO FALHA num mutante -- GREEN OK 16, FIM_POR_FALHA cai 5, MUT_SEM_NAVEGACAO cai 1, MUT_SEM_GUARDA_FETCH cai 8, MUT_ULTIMO_ERRO_VENCE VIVO (regra 'primeiro erro prevalece' da c4, smoke_feriado_chromium.js, sem teste); construtor c5 ao Codex (slot 2, wt-codex-smoke-chromium-encerra-0-224732): cenario com dois erros exige o primeiro no veredito
 - 02:26 colhido FIO-DUP-BUG31-PAI inteira_c2/r.rc (02:24): RECIBO PISTA OK, Ran 18820, sha f857aba7f; ver_c2 verde (01:50) -> opus final NOVO no ar (subagente verificador, arvore=64f0deaf6)
@@ -12490,6 +12494,10 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 **PERGUNTA DE LEI -- O DIA DA DEMISSAO E APURAVEL COMO FURO? A LEI ESCRITA NAO RESPONDE (10:0x).** Antes de abrir fatia nova fui atras do bug, que pela LEI-AKITA 6 vem primeiro. **NAO HA bug de universo no codigo de HOJE**, e duas leituras dizem isso: (a) `ponto/services/dia_pago.py:259-263` (O140) da linha a TODO dia de furo ainda que sem uma hora -- `_linha(d)` dentro de `for d in (_furos or ())` --, entao furo SEM linha nao existe no codigo de hoje; (b) o gravado da 09 tem **10.759 das 10.893 linhas com `furo_apurado` NULL**, que no idioma declarado na docstring de `lavrar` e `furos_do_motor=None`, *"nao perguntei"*: a 09 foi lavrada por chamador que ainda nao passava furo. E o CLAMP da borda (defeito 2 do `9632cdbd`) explica no maximo **1 dos 28**, porque 27 dos 28 dias TEM celula (`celula_trabalho_true=28`, `sem_celula=1`). Logo criar a linha que falta e **RELAVRAR a 09**, o PROIBIDO da L-092 -- nao e cura de universo, e por isso nao jumpa a fila como bug provado. O QUE SOBRA E PERGUNTA DE LEI, e eu nao a proponho (L-117): **19 dos 28 dias sao exatamente o dia da demissao, e a celula desse dia diz trabalho=True**. O seu corte de 19/10 `DESLIGADO-FORA-DA-JANELA-APOSENTA-A-LINHA` **nao responde**: ele e literal sobre `data_demissao` **ANTERIOR** a janela (*"sai do universo de derivacao"*), e aqui a demissao cai DENTRO da competencia. Se o dia da demissao e previsto, o furo e real e o dono e CADASTRO/BATIDA; se nao e, o motor chama furo **19 dias que nao existem** -- e ai o furo mente para todo desligado da frota, nao so na 09. A fila SEGUE (PAREI-DE-LEI-NAO-DEVOLVE-TURNO): a linha esta no BACKLOG (`MOTOR-CHAMA-FURO-DIA-QUE-A-LAVRATURA-DA-09-NAO-COBRE`) e **nada se aplica na 09**.
 
 ## ALARMES DA ESTEIRA
+
+**04/12 07:31:47 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:5b3e666ed4 (43 car., na trilha privada)
+
+**04/12 07:31:17 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:5b3e666ed4 (43 car., na trilha privada)
 
 **04/12 06:20:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fa208f6d00 (122 car., na trilha privada)
 

@@ -1,7 +1,88 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 07:20** · publicado em **04/12/2026 07:20** (UTC-3)
+> Ultima resposta processada: **04/12/2026 07:36** · publicado em **04/12/2026 07:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 07:36 · sessao d1ccf3049262 · TURNO-ABERTO-CLASSE · sonda · origem=Code
+
+RESUMO: achado | diff: 23 campos em 5/5 | proximo: reversao+SO_FOTO+apply 5 | onde: app/ponto/services/fechamento.py:1237
+
+**`TOTAL_DIFF 23`** na saída raspada fornecida. Dos 23 rótulos `DIFF`, 14 mostram mudança de valor em 4/5 colaboradores e 9 mostram o mesmo número na precisão exibida. A saída traz `leitura=sim` para os cinco e termina em `TOTAL_DIFF 23`, sem erro exibido. Usei essa saída para o laudo. Nova execução em PROD e motivo exato dos 9 rótulos com número igual [nao verificado]. [bin/codex_pergunta.sh:21](/home/ronald/codex_ws/72a9da33bf0c596d4ee80d6b8064f538eff18ebc/bin/codex_pergunta.sh:21)
+
+### Gravado × leitura · 10/2026
+
+Os valores vêm do bloco `DADO RASPADO`. O delta é leitura menos gravado. Para `minutos_abonados`, os valores de origem estão em minutos e o delta também está convertido em horas. Para DSR, a unidade é semana. [app/ponto/models.py:443](/home/ronald/codex_ws/72a9da33bf0c596d4ee80d6b8064f538eff18ebc/app/ponto/models.py:443) · [app/ponto/models.py:468](/home/ronald/codex_ws/72a9da33bf0c596d4ee80d6b8064f538eff18ebc/app/ponto/models.py:468)
+
+| Empresa / colab | Campo | Gravado | Leitura | Delta |
+|---|---|---|---|---|
+| 2 / 493 | `horas_trabalhadas` | `Decimal('147.18')` | `147.18` | 0,00 h · 0h00 |
+| 2 / 493 | `horas_intra_indenizada` | `Decimal('0.35')` | `0.35` | 0,00 h · 0h00 |
+| 2 / 493 | `minutos_abonados` | `0` | `530.0` | +530 min · ≈ +8,8333 h · +8h50 |
+| 2 / 493 | `causa_espelho` | `falta_real`, 5/21, `5 de 21 dia(s) previsto(s) sem batida` | `falta_real`, 4/20, `4 de 20 dia(s) previsto(s) sem batida` | −1 dia de furo e −1 previsto |
+| 2 / 493 | `semanas_dsr_ok` | `1` | `2` | +1 semana |
+| 2 / 493 | `semanas_dsr_perdido` | `4` | `3` | −1 semana |
+| 2 / 259 | `horas_trabalhadas` | `Decimal('175.68')` | `175.68` | 0,00 h · 0h00 |
+| 2 / 259 | `horas_extras` | `Decimal('6.95')` | `6.95` | 0,00 h · 0h00 |
+| 2 / 259 | `horas_extras_100` | `Decimal('6.95')` | `6.95` | 0,00 h · 0h00 |
+| 2 / 259 | `horas_extras_100_feriado` | `Decimal('6.95')` | `6.95` | 0,00 h · 0h00 |
+| 2 / 259 | `horas_atraso` | `Decimal('1.75')` | `0.5` | −1,25 h · −1h15 |
+| 2 / 259 | `horas_saida_antecipada` | `Decimal('0.41')` | `0.41` | 0,00 h · 0h00 |
+| 2 / 259 | `minutos_abonados` | `184` | `293.0` | +109 min · ≈ +1,8167 h · +1h49 |
+| 2 / 259 | `causa_espelho` | `falta_real`, 1/24, `1 de 24 dia(s) previsto(s) sem batida` | `falta_real`, 1/23, `1 de 23 dia(s) previsto(s) sem batida` | −1 dia previsto |
+| 2 / 298 | `minutos_abonados` | `11040` | `11520.0` | +480 min · +8,00 h · +8h00 |
+| 2 / 298 | `causa_espelho` | `escala_sem_folga_definida`, 7/7, `LIMBO` | `escala_sem_folga_definida`, 6/6, `LIMBO` | −1 dia de furo e −1 previsto |
+| 2 / 843 | `horas_trabalhadas` | `Decimal('153.99')` | `153.99` | 0,00 h · 0h00 |
+| 2 / 843 | `minutos_abonados` | `0` | `660.0` | +660 min · +11,00 h · +11h00 |
+| 2 / 843 | `motivos_espelho` | `['espelho_cobrado']` | `[]` | Remove `espelho_cobrado` |
+| 2 / 843 | `causa_espelho` | `falta_real`, 1/15, `1 de 15 dia(s) previsto(s) sem batida` | `sem_furo`, 0/14, `nenhuma celula missing` | Causa passa a `sem_furo`, −1 dia de furo e −1 previsto |
+| 2 / 843 | `semanas_dsr_ok` | `4` | `5` | +1 semana |
+| 2 / 843 | `semanas_dsr_perdido` | `1` | `0` | −1 semana |
+| 3 / 137 | `horas_trabalhadas` | `Decimal('166.15')` | `166.15` | 0,00 h · 0h00 |
+
+**Colab 137, emp. 3**, sem mudança de valor no comparativo exibido: “gravado já é o que o canônico escreveria”, na precisão da saída. O único `DIFF` desse colab mostra `166.15` dos dois lados. O ramo de leitura devolve o objeto que o ramo de escrita persistiria. [app/ponto/services/fechamento.py:1231](/home/ronald/codex_ws/72a9da33bf0c596d4ee80d6b8064f538eff18ebc/app/ponto/services/fechamento.py:1231)
+
+### Pauta DP · gravado → leitura
+
+- **Colab 493 · emp. 2** — `semanas_dsr_ok` 1 → 2 e `semanas_dsr_perdido` 4 → 3. [app/ponto/services/fechamento.py:1222](/home/ronald/codex_ws/72a9da33bf0c596d4ee80d6b8064f538eff18ebc/app/ponto/services/fechamento.py:1222)
+- **Colab 259 · emp. 2** — `horas_atraso` 1,75 → 0,50 h. `horas_extras`, `horas_extras_100` e `horas_extras_100_feriado` mostram, cada um, 6,95 → 6,95 h. [app/ponto/services/fechamento.py:1122](/home/ronald/codex_ws/72a9da33bf0c596d4ee80d6b8064f538eff18ebc/app/ponto/services/fechamento.py:1122) · [app/ponto/services/fechamento.py:1070](/home/ronald/codex_ws/72a9da33bf0c596d4ee80d6b8064f538eff18ebc/app/ponto/services/fechamento.py:1070)
+- **Colab 843 · emp. 2** — `semanas_dsr_ok` 4 → 5 e `semanas_dsr_perdido` 1 → 0. [app/ponto/services/fechamento.py:1222](/home/ronald/codex_ws/72a9da33bf0c596d4ee80d6b8064f538eff18ebc/app/ponto/services/fechamento.py:1222)
+- **Colab 298 · emp. 2 e colab 137 · emp. 3** — valores das rubricas solicitadas [nao verificado]. A saída fornecida não imprime pares para essas rubricas nesses dois colabs.
+- **`horas_falta`, `horas_noturnas`, `horas_reflexo_dsr` e demais `horas_extras*`** — valores [nao verificado]. A saída fornecida não imprime esses pares para nenhum dos cinco.
+
+## 04/12 07:32 · sessao 02dce3a5ccb7 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code repetir as duas suítes com Django e Opus verificar a cura | onde: app/ponto/tests/test_juiz_unico_eventos.py:397
+
+- **3 — `anotar`** relê a batida gravada sob a trava. A retratação do caso obsoleto agenda 10/2026 e 11/2026. O `save` seguinte captura seu próprio estado anterior. `app/ponto/registro_batida.py:284` · `app/ponto/signals.py:36` · `app/ponto/turnos.py:3097`
+- **4 — Regularização externa** corrige por `anotar` e remove por `apagar`. Mover a saída de 25/10 para 24/11 agenda as duas competências da fixture. O censo estático encontrou zero `save`, `delete` ou `update` de `Batida` em produção fora da porta. [Censo de escritas e leitores](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/tests/censo_escritas_batida_f4n.txt:9) · `app/chamados/services/regularizacao_ext.py:139` · `app/chamados/services/regularizacao_ext.py:157`
+- **5–6 — Corte temporal** C6 avulso e em lote aplicam `timestamp <= agora` no mesmo carregador. `par_completo` consulta o dia do turno e usa a geometria disponível no instante da consulta, inclusive na prévia de feriado. `app/chamados/juizes.py:451` · `app/ponto/turnos.py:2148` · `app/ponto/turnos.py:2187` · `app/ponto/turnos.py:3003` · `app/colaboradores/services/feriado_do_posto.py:473`
+
+**Impacto2. Sim.** A retratação e a correção mudam quais dias e competências chegam à relavra. C6 e C13 também passam a decidir com as marcas disponíveis no instante consultado. O delta financeiro está [nao verificado]. `app/ponto/turnos.py:3097` · `app/ponto/services/fechamento.py:1966` · `app/chamados/juizes.py:873` · `app/ponto/services/par_relampago_na_lista.py:328`
+
+**Comando de p95**, para executar em `app/`. Mede `post_save` na criação e na anotação, registro, painel e fechamento da frota. Cada amostra sofre rollback e o fechamento é cronometrado separadamente do callback do registro. A execução com dados da sombra está [nao verificado]. [Comando de medição](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/management/commands/medir_p95_juiz_unico.py:23)
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 DJANGO_SETTINGS_MODULE=config.settings.sombra \
+  python3 manage.py tenant_command medir_p95_juiz_unico \
+  --schema=juliani --mes 11 --ano 2026 --amostras 20
+```
+
+**RED-CERTO.** Cópia `rc=0`, `Ran 7 tests` / `OK`. Base F4m `rc=1`, `FAILED (failures=7)` / `FAIL=7 ERROR=0`. Cada um dos nove mutantes isolados saiu `rc=1`, `FAILED (failures=1)` / `FAIL=1 ERROR=0`. [Executor e mutantes](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/tests/juiz_unico_eventos_mutantes.py:61)
+
+| Regra retirada pelo mutante | Motivo do RED |
+|---|---|
+| Usar a versão gravada ou incluir o dia da marca retratada | Com o objeto obsoleto sobra só novembro. Sem o dia da marca sobra só outubro. `app/ponto/tests/test_juiz_unico_eventos.py:759` |
+| Capturar o estado anterior no `save` seguinte | 25/10 some dos dias afetados. `app/ponto/tests/test_juiz_unico_eventos.py:769` |
+| Passar a correção ou a remoção pela porta | O `save` direto e o `delete` direto deixam zero callbacks de fechamento. `app/ponto/tests/test_juiz_unico_eventos.py:792` · `app/ponto/tests/test_juiz_unico_eventos.py:805` |
+| Aplicar `ate` ao lote C6 | A saída futura fecha o turno um segundo antes. `app/ponto/tests/test_juiz_unico_eventos.py:815` |
+| Consultar o dia do turno no par singular | A janela civil devolve `None` para o par de 23/10. `app/ponto/tests/test_juiz_unico_eventos.py:831` |
+| Aplicar `agora` na janela preparada ou na consulta singular | Cada retirada aceita às 17h59 a saída das 18h. `app/ponto/tests/test_juiz_unico_eventos.py:841` |
+
+**Validação local.** Ruff dos Python tocados `rc=0`, `All checks passed!`. `test_juiz_unico_eventos` `rc=1`, `Ran 38 tests` / `FAILED (errors=1)` por falta de `django.db`. `test_e5_evento_mantem_o_gravado` `rc=1`, `FAILED (errors=1)` na importação de `django.test`. `app/ruff.toml:3` · `app/ponto/tests/test_juiz_unico_eventos.py:397` · `app/ponto/tests/test_e5_evento_mantem_o_gravado.py:35`
+
+As asserções existentes agora exigem a releitura sob trava, a ordem das travas até a escrita e as duas competências da retratação. Os registros estruturais acompanham a troca do recorte civil de `par_completo` pelo dia civil da anotação no julgamento do evento. As duas baterias estruturais passaram em memória, com 10 e 35 testes. `app/ponto/tests/test_juiz_unico_eventos.py:312` · `app/ponto/tests/test_juiz_unico_eventos.py:473` · `app/ponto/tests/test_juiz_unico_eventos.py:727` · `app/ponto/tests/test_contract_no_batida_date.py:468` · `app/core/tests/test_medida_turno_do_par.py:345`
+
+LEI-AKITA: origem=app/ponto/registro_batida.py:284 e app/ponto/turnos.py:3003, testemunha=app/ponto/turnos.py:2175 e app/ponto/turnos.py:3082, RED=app/ponto/tests/juiz_unico_eventos_mutantes.py:61, quem-mais-le=app/ponto/tests/censo_escritas_batida_f4n.txt:92, juizes novos=0, padrao=juiz unico
 
 ## 04/12 07:20 · sessao 71a9317dfe3a · SUITE-POR-IMPACTO · leitura · origem=Code
 
@@ -434,24 +515,4 @@ RESUMO: bloqueia 1 | proximo: Code rodar os selos com Django e repetir o isolame
 
 Na sonda sem banco, o observador original sinalizou com `FOR UPDATE` da base e perdeu `FOR NO KEY UPDATE` da cópia. O observador corrigido passou os quatro casos (`rc=0`). Remover só o reconhecimento de `FOR NO KEY UPDATE` reproduziu a perda do sinal (`rc=1`). As seis tentativas pararam antes da corrida, então a classificação como flake permanece [nao verificado]. (`2882df2e0:app/chamados/models.py:3123`, `app/chamados/models.py:3123`, `app/ponto/tests/test_atomicidade_porta_he.py:117–122,140`)
 
-## 04/12 04:09 · sessao bacc2fede8f5 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-Implementei a cura e os selos 1–8 na cópia. O consumidor entrega o CSF lavrado à retratação canônica, com as guardas de conversa, reescrita e competência entregue. O [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/r.md:1) registra os alvos do RED e a linha `LEI-AKITA` para integração. As alterações ficaram no diretório de trabalho, conforme a proibição de commit. [Consumidor](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/chamados/reconciliador.py:1584) · [Unidade de retratação](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/chamados/reconciliador.py:558) [nao verificado]
-
-**Bloqueio da suíte.** As tentativas na base e na cura pararam no import de `django.core`, antes das fixtures. A compilação dos 11 arquivos Python e o `git diff --check` passaram. As falhas ORM do RED, os resultados dos módulos vizinhos e o aceite em produção seguem **[nao verificado]**. [Import de entrada](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/manage.py:11) · [Registro da verificação](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/r.md:17) [nao verificado]
-
-- **CSF.** Em memória, retirar a entrega derrubou a asserção `resolvido`. Aceitar protesto desconhecido, ignorar marco pendente ou ignorar conversa sem veredito derrubou a asserção de chamado vivo. [Selos do 36424](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/ponto/tests/test_o_outbox_celula.py:860)
-- **Reescrita e decisão administrativa.** Omitir a emissão de cada porta ou voltar a oferecer o fecho antes da lavra derrubou as checagens estruturais. Retirar a folga reescrita da consulta derrubou `resolvido` em memória. [Reescrita](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/chamados/tests/test_e2_celula_regenerada_reavalia.py:271) · [Decisão administrativa](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/ponto/tests/test_veredito_celula.py:160)
-- **Lastro e nascimento.** Em memória, restaurar o filtro de `batida_ausente` derrubou o fecho do intervalo. Tratar dispensa como batida, aceitar um único marco, casar só pela hora ou anotar sucesso após recusa derrubou os respectivos controles. Voltar ao receiver da base derrubou a entrega no nascimento. Remover o retorno da deduplicação ou o veto de turno de cada porta derrubou as checagens estruturais. [Lastro](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/ponto/tests/test_lastro_parte2_fecho_no_evento.py:355) · [Nascimento e veto](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/ponto/tests/test_o_outbox_celula.py:402)
-
-## 04/12 04:06 · sessao 9cc147944833 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-Integrei o candidato nos arquivos da cópia e resolvi os três conflitos. O fechamento recebe o dia informado pelo chamador junto dos dias julgados, e a carga histórica respeita o corte inclusivo. O [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:10) registra a resolução por arquivo e as mudanças nos selos.
-
-A proibição de `git merge` e `git commit` manteve o `HEAD` em `2882df2e00b71ef3032bbb9100f0b82110282175`. A árvore integrada, calculada em memória, tem hash `baf7d644df9639079b83dd81f7340f5a4a46569b`. [r.md:7](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:7)
-
-**Validação local** — 202 testes passaram nos recortes sem banco, incluindo E5 e a catraca. A suíte padrão parou na importação de `django.core`. Outbox, PostgreSQL, impacto e p95 ficam **[nao verificado]**. [r.md:24](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:24) [nao verificado]
-
-**RED observado** — retirar o corte da reapresentação fechou o turno um segundo antes da saída. Retirar o dia informado deixou só novembro no recálculo. Retirar os dias julgados deixou só outubro. Os três mutantes falharam por asserção. [r.md:33](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:33)
-
-_10150 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10152 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
