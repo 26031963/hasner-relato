@@ -1,7 +1,85 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 02:16** · publicado em **04/12/2026 02:21** (UTC-3)
+> Ultima resposta processada: **04/12/2026 02:29** · publicado em **04/12/2026 02:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 02:29 · sessao 2e66cd8ce09b · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: rodar o RED-CERTO na sessão | onde: app/core/tests/test_smoke_feriado_chromium_encerramento.py:90
+
+O cenário `dois-erros-cdp` espera pelos dois comandos Fetch e envia as duas rejeições distintas no mesmo lote. O subteste exige o motivo `Fetch rejeitado pelo CDP` no JSON e em um único evento `fim`, seguido do `exit` por `SIGTERM`. [chromium_cdp_de_teste.py:71](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/chromium_cdp_de_teste.py:71), [test_smoke_feriado_chromium_encerramento.py:90](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:90), [assertivas:104](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:104)
+
+**RED esperado.** `MUT_ULTIMO_ERRO_VENCE` troca `if (encerrando || motivoFalha !== undefined) return;` por `if (encerrando) return;`. As duas rejeições agendam suas chamadas a `falha` antes de `publica`. Com a guarda atual, prevalece o primeiro erro. Com o mutante, `Segunda resposta Fetch recusada pelo CDP` sobrescreve o motivo e derruba a igualdade do JSON. A conferência foi por leitura. [guarda:49](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/smoke_feriado_chromium.js:49), [processamento CDP:64](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/smoke_feriado_chromium.js:64), [assertiva:104](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:104)
+
+Conferi em Python a ordem e o lote dos dois erros. O diff tem **0** adições de `try`, `except`, `catch` ou `timezone.now`. GREEN e RED-CERTO estão [nao verificado] nesta cópia, onde `node` estava ausente do `PATH`. [duplo CDP:71](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/chromium_cdp_de_teste.py:71), [subteste:90](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:90)
+
+```text
+SMOKE-CHROMIUM-ENCERRA-0 c5: cobre a precedência do primeiro erro CDP
+
+LEI-AKITA: origem=app/core/tests/smoke_feriado_chromium.js:52, testemunha=JSON e fim único em app/core/tests/test_smoke_feriado_chromium_encerramento.py:104, RED=dois-erros-cdp contra MUT_ULTIMO_ERRO_VENCE [nao verificado], quem-mais-le=app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:582, juizes novos=0, padrao=n/a (instrumento)
+```
+
+## 04/12 02:24 · sessao 2eb3f4d651e9 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: obter a classificacao individual de teste por ID para o mesmo carimbo | onde: bin/sombra_mascara.py:66
+
+### 1. Por que a sonda parou
+
+**O universo foi mal derivado pelo guarda.** `JUIZ_DIFF` consulta todos os PKs de `Empresa` no schema `juliani`, subtrai `config.crons.EMPRESAS = (2, 3, 4)` e só aceita o resto exato `{1}`. O resto observado foi `{1, 20, 21, 29}`. A tupla é o recorte dos crons por empresa. A ocorrência de `compara.py:25` aponta para o `raise` de `C.falha`, chamado pelo coletor ainda na fase `antes`, antes de medir qualquer par. (`app/config/crons.py:10–18,29–33`, `intervalo_dia_coleta.py:23–32,489–503,509–528`, `compara.py:24–34`, `err.txt:1–3`.)
+
+**A autoridade para visibilidade é `empresas_visiveis()`**, usada pela tela de fechamento mensal. Ela consulta as empresas ativas e exclui os CNPJs de diagnóstico. O isolamento do tenant vem do schema `juliani`, conferido na própria sessão. A classificação de visibilidade das quatro empresas no carimbo de 03/12 está **[nao verificado]**. (`app/colaboradores/queries.py:78–87`, `app/ponto/views.py:1127–1134`, `app/config/settings/saas.py:34–38`, `intervalo_dia_coleta.py:489–497`, `err.txt:1–3`.)
+
+**O coletor mede as empresas dos pares do plano.** O comparador lê os dois dumps, exige a mesma empresa para cada colaborador e competência e retém os pares com delta. O coletor confere a empresa atual, monta a amostra e chama o motor em leitura para a empresa e o colaborador de cada par cuja competência não foi entregue. A lista do erro veio da consulta de cadastro, antes dessa seleção. As empresas efetivamente presentes no plano daquela rodada estão **[nao verificado]**. (`compara.py:104–132,137–184`, `intervalo_dia_coleta.py:29–32,261–265,502–528`.)
+
+### 2. Correção do guarda de empresas
+
+O diff usa a autoridade de visibilidade e mantém a validação individual do `checklist_golive`. O comparador continua exigindo, em cada lado, que os pares medidos mais os barrados por entrega correspondam exatamente ao plano. Para cada par medido, a soma diária conciliada tem de ser exatamente igual ao total do motor nos quatro campos. (`app/colaboradores/queries.py:78–87`, `app/ponto/management/commands/checklist_golive.py:98–105`, `compara.py:8–12,212–233,246–261`.)
+
+```diff
+--- a/logs/INTERVALO-PRE-ASSINALADO-CONTRATO/dia3_sombra/intervalo_dia_coleta.py
++++ b/logs/INTERVALO-PRE-ASSINALADO-CONTRATO/dia3_sombra/intervalo_dia_coleta.py
+@@ -21,17 +21,12 @@
+ 
+ 
+ def JUIZ_DIFF(Colaborador, ids):
+-    from colaboradores.models import Empresa
+-    from config.crons import EMPRESAS
++    from colaboradores.queries import empresas_visiveis
+     from ponto.management.commands.checklist_golive import Command
+ 
+-    # app/config/crons.py:17–18; app/docs/BACKLOG.md:1685,2667
+-    empresas = set(Empresa.objects.values_list("pk", flat=True))
+-    sinteticas = empresas - set(EMPRESAS)
+-    if sinteticas != {1}:
+-        C.falha(f"empresas fora do universo do tenant: {sorted(sinteticas)}")
++    visiveis = set(empresas_visiveis().values_list("pk", flat=True))
+ 
+-    # 950 testemunha o filtro individual, antes da uniao com empresa 1.
++    # A testemunha valida o filtro individual, qualquer que seja a empresa.
+     candidatos = Colaborador.objects.filter(pk__in=ids | {950})
+     empresas_por_id = dict(candidatos.values_list("pk", "empresa_id"))
+     faltantes = (ids | {950}) - empresas_por_id.keys()
+@@ -60,10 +55,10 @@
+     ):
+         comando.handle(modo="min", detalhe=False)
+ 
+-    if len(filtrados) != 1 or 950 not in filtrados[0] or empresas_por_id[950] not in sinteticas:
+-        C.falha("testemunha 950 divergiu no filtro individual ou na empresa")
++    if len(filtrados) != 1 or 950 not in filtrados[0]:
++        C.falha("checklist_golive nao confirmou a testemunha de teste 950") [nao verificado]
+     excluidos = filtrados[0] | {
+-        cid for cid, empresa in empresas_por_id.items() if empresa in sinteticas
++        cid for cid, empresa in empresas_por_id.items() if empresa not in visiveis
+     }
+     return empresas_por_id, excluidos
+ 
+```
+
+**A rodada completa segue bloqueada pela evidência individual.** A construção da sombra completa troca os nomes por `COLABORADOR <id>`, e o checklist procura `teste` no nome. Se a testemunha `col950` estiver com o nome produzido pela máscara, o guarda individual falha antes do plano. O anexo registra a falha anterior, portanto o resultado desse segundo guarda em 03/12 está **[nao verificado]**. (`bin/sombra.sh:255–267`, `bin/sombra_mascara.py:51–68`, `app/ponto/management/commands/checklist_golive.py:98–105`, `intervalo_dia_coleta.py:43–68,502–509`, `err.txt:1–3`.)
+
+### 3. Contraexemplo
+
+**Empresa ou colaborador real indevidamente incluído ou excluído em 03/12: [nao verificado].** O caso concreto que impede relaxar o guarda é `col950`, a testemunha de teste. Se a empresa dele for visível, o nome estiver mascarado e ele tiver um delta elegível nos dumps, a visibilidade sozinha deixa esse candidato passar para a seleção. A combinação dessas condições no carimbo da rodada está **[nao verificado]**. (`intervalo_dia_coleta.py:34–39,43–68`, `bin/sombra_mascara.py:63–68`, `compara.py:112–132,169–180`.)
 
 ## 04/12 02:16 · sessao f4b0faf37175 · INVENTARIO-GERADOR · verificador · origem=Code
 
@@ -346,19 +424,4 @@ RESUMO: achado | proximo: registrar a triagem e alinhar o ponteiro à ORDEM-VIVA
 
 **ACORDA.** Os pousos já satisfeitos estão nas linhas da tabela, inclusive quando sobra outro portão. O leitor atual só aceita uma dependência expressa como `<etapa>/r.rc` no `PROXIMO.md`. A verificação das dependências textuais do BACKLOG está registrada para a próxima volta, no `LIMBO_item2.md`. `bin/acorda.py:36–46`, `app/docs/BACKLOG.md:2312`, `app/docs/RELATO.md:442`.
 
-## 04/12 01:00 · sessao 7afa1311b35e · - · - · origem=Ronald (tmux)
-
-A foto oficial de 17/11 está disponível na cópia em `fbc5c76ce:app/docs/GRADE-MESTRA.md`. O HEAD da leitura é identificado pela própria [GRADE-MESTRA.md:129](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/GRADE-MESTRA.md:129). Ela traz 75 IDs. A grade atual tem 77, dos quais 21 `NO AR hoje`. O filtro deixa 56 itens, com 42 `REGISTRADA`, 13 `PARADA` e `TIPO-NA-FONTE` como `[nao verificado]`. [GRADE-MESTRA.md:33](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/GRADE-MESTRA.md:33) [GRADE-MESTRA.md:104](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/GRADE-MESTRA.md:104) [RELATO.md:18313](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/RELATO.md:18313)
-
-A comparação encontra 22 mudanças de estado canônico, duas inclusões posteriores e uma perda de prova, totalizando as 25 diferenças registradas no RELATO. Para separar a data de registro da data do fato, as notas da grade trazem referências, e os SHAs podem ser lidos localmente. A amostra do RELATO confirma três fatos anteriores à foto. [GRADE-MESTRA.md:38](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/GRADE-MESTRA.md:38) [GRADE-MESTRA.md:108](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/GRADE-MESTRA.md:108) [RELATO.md:18313](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/RELATO.md:18313)
-
-A primeira casa da grade sustenta `censo` para `+` ou `~`, com a referência da linha. As casas de lei e RED sozinhas deixam `[nao verificado]` nos campos que exigem localização de lei ou matriz. A coluna `depende de` atesta referências como `O127`, enquanto as anotações de certas linhas dizem expressamente que nenhuma dependência foi indicada. A matriz consolidada dos seis campos de rito e as saídas manuais estão `[nao verificado]` na cópia. [GRADE-MESTRA.md:7](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/GRADE-MESTRA.md:7) [GRADE-MESTRA.md:46](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/GRADE-MESTRA.md:46) [GRADE-MESTRA.md:68](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/GRADE-MESTRA.md:68) [RELATO.md:18313](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/RELATO.md:18313)
-
-## 04/12 01:00 · sessao 987a245fab80 · - · - · origem=Ronald (tmux)
-
-- O encaixe cabe após o PLACAR, sob a trava existente. A raspagem deve terminar para o conjunto inteiro num diretório temporário antes da promoção. O raspador pula origens ausentes e escreve cada destino imediatamente. [bin/relato.sh:27,109–112,125–158] [bin/raspar_publico.py:23–40]
-- A FILA classifica sete achados como ESTRUTURA. A associação deve usar a âncora do achado, que pode diferir da classe etiquetada. A contagem deve usar o mesmo campo que emite o dono da linha. [app/docs/FILA.md:11–25] [app/folha/tests/_inventario_c3_mutantes.py:124–144] [app/folha/tests/test_inventario_competencia.py:525–531]
-- Leitores registrados de `lista.md` incluem R1, a sonda de R1 e T2. Leitor automático anterior [nao verificado]. [app/docs/RELATO.md:16456,17251,17254] [app/docs/BACKLOG.md:2304,2314]
-- O `r.md` nominal está fora das raízes autorizadas e sob `logs/`, ignorado pelo Git. O selo pode materializar fixtures num temporário sob `bin/`, usando nomes que escapem dos padrões `logs/` e `*.log`. [.gitignore:10,53]
-
-_10117 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10119 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
