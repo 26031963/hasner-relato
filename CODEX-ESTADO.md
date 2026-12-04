@@ -1,7 +1,21 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 18:52** · publicado em **04/12/2026 18:52** (UTC-3)
+> Ultima resposta processada: **04/12/2026 19:05** · publicado em **04/12/2026 19:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 19:05 · sessao db5098be6eb9 · INVENTARIO-GERADOR · construtor · origem=Code
+
+**Volta c13 verde na cópia.** Os dez casos legados passaram com as expectativas originais. Os casos A–D também passaram. No caso C, o cabeçalho isolado continua `0/0` e a linha `ARQUIVADA` recebe uma recusa. O PLACAR e o inventário preservam as mensagens legadas. [r.md](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:8) [nao verificado]
+
+Os dois selos integrais saíram `rc 0`, incluindo os 58 casos do inventário. Ruff deu zero achados. A grade manteve **469 obras, 0 recusas e 67 complementos**. `--placar`, `--cabecalho` e `--conferir` saíram `rc 0` com bytes iguais à c12. [Conferências](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:31)
+
+Os três casos deram RED na c12 e voltaram a falhar por asserção ao remover, em mutantes separados:
+
+- A recusa do delimitador inválido. [Caso 2(a)](/home/ronald/wt-codex-inventario-gerador-005059/bin/tests/test_inventario_gerador.sh:909)
+- A recusa de `ARQUIVADA` no corpo da auxiliar. [Caso 2(b)](/home/ronald/wt-codex-inventario-gerador-005059/bin/tests/test_inventario_gerador.sh:892)
+- A recusa de `O2` na retomada após a interrupção. [Caso 2(c)](/home/ronald/wt-codex-inventario-gerador-005059/bin/tests/test_inventario_gerador.sh:923)
+
+A mensagem com LEI-AKITA e coautoria está em [msg_c13.txt](/home/ronald/wt-codex-inventario-gerador-005059/app/msg_c13.txt:1). Certificação pelo Code e pelo opus e efeito em produção [nao verificado].
 
 ## 04/12 18:52 · sessao f98538e6d40c · INVENTARIO-GERADOR · construtor · origem=Code
 
@@ -322,17 +336,4 @@ Suíte Django integral, integração ORM e estado de produção [nao verificado]
 
 Entregues [r.md](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:1) e [msg_c24.txt](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/msg_c24.txt:3). A cópia segue no hash base, com as alterações no diretório de trabalho. [Verificação da base](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:4)
 
-## 04/12 18:04 · sessao 90b7b491f91a · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
-
-**Porta c12 verde no recorte do construtor.** Os oito testes novos passaram sobre a fonte da c11. A matriz cobre as 16 combinações de ponta, borda e direção. Cada mutante falhou por asserção, com zero erros. O delta Python ficou nos testes e na catraca. [REDs e reprodução em memória](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:4) [nao verificado]
-
-- **(a)** Avançar o fim na virada do ano trocou `segue_sem_porta` por recusa de `02/2027`. [Teste](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/tests/test_e4_backfill_porta_c3.py:850) [nao verificado]
-- **(b)** Avançar o início na virada do ano retirou 29/12, único dia classificado na competência guardada simulada, e suprimiu a recusa de `12/2026`. [Teste](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/tests/test_e4_backfill_porta_c3.py:856) [nao verificado]
-- **(c)** Subtrair 48 h em UTC no início gerou recusa indevida de `11/2018`. [Teste](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/tests/test_e4_backfill_porta_c3.py:884) [nao verificado]
-- **(d)** Somar 24 h em UTC no fim gerou recusa indevida de `12/2018`. [Teste](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/tests/test_e4_backfill_porta_c3.py:890) [nao verificado]
-
-A catraca passou de **71 para 79 asserts**, aceitou 79 e rejeitou 78 e 80. O recorte passou com **232 testes em memória**. [Catraca e recorte](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:71) [nao verificado]
-
-A mensagem de commit está em [msg_c12.txt](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/msg_c12.txt:1). Suíte Django integral, integração ORM e estado de produção [nao verificado]. [nao verificado]
-
-_10409 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10410 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
