@@ -12577,6 +12577,10 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**04/12 18:33:41 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:51bec99bf8 (309 car., na trilha privada)
+
+**04/12 18:31:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c73d13bd93 (2803 car., na trilha privada)
+
 **04/12 18:24:28 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ab2611cd17 (174 car., na trilha privada)
 
 **04/12 17:48:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:071108cf7e (245 car., na trilha privada)
@@ -19891,4 +19895,13 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 16:55 opus final RESOLVER-F1: REPROVA 1 ACHADO (logs/RESOLVER-F1/final_r1/handback.md): juiz _slot_esperado com celula_id muda o veredito do acervo plantado pelo S139 sem medida do passivo (S6, S143, pergunta_viva); desenho nao muda; B3 armado ate opus final novo com ERRO-BOBO -> construtor c5 (comando de leitura medir_passivo_slot_celula; depois sombra base x wt, lista com dono L-099)
 - 16:36 push 0412-1635 lancado (75 commits, fetch ff ok); commit do RELATO depois dele
 - 16:36 PUXADA E4B-SCA-25-COBRANCA-INDEVIDA -> suite: C4 0b0c95292 sobre a main 49354a2c9 (wt-e4b-sobre-main-163536, ensaio 8bf7461b6), inteira_c4m lancada
+- 18:28 colhido push 0412-1639 r.rc (17:26) rc=1: pre-push FAILED 1 = core.tests.test_smoke_clique_feriado_vira_trabalho::test_MORDE_gatilho_ausente (Chromium dbus, o flake que a SMOKE-CHROMIUM-ENCERRA-0 cura); 78 commits nao subiram. Nova tentativa pela regua (PRE-APROVADO, causa = flake intermitente conhecido) depois do commit da ORDEM-VIVA-0412-1830
+- 18:28 colhido E4C-F8-FILA-POS-POUSO ver_c13/r.rc (18:24) rc=0, RESUMO achado 1 (r.md lido inteiro): meia-noite UTC exata escapa nas duas pontas (22/09 21h00 -03 e 19/08 21h00 -03; mutantes utc.time()==0 passam 38/38) -> porta_c14 Codex construtor (fila de vaga) com os dois casos e os dois mutantes
+- 18:28 PRE-APROVADO (a): inteira_c13 da E4C-F8-FILA-POS-POUSO superada pela c14 -- job 1204182003_08508858 cancelado no pista3 e lanca.sh (pgid 1425950) encerrado; log logs/E4C-F8-FILA-POS-POUSO/inteira_c13/suite.log
+- 18:30 colhido SMOKE-CHROMIUM-ENCERRA-0 logs/SMOKE-CHROMIUM-ENCERRA-0/c25/r.rc (18:23) -- bloqueia 3 (censo 114->74, Ruff [nao verificado], Node); c25 commitada na wt (b5c9989ca); c26 lancada com o DESENHO opcao (a) do CINCO-RESPOSTAS-0412-1815 item 5 (cgroup.kill da unidade systemd-run) + os 3 bloqueios
+- 18:30 colhido RESOLVER-F1 logs/RESOLVER-F1/c7/r.rc (18:29) -- bloqueia 1 (so falta Django: Codex decidiu pela regra sem_pergunta, cura na origem confirmando vitalidade, linha 79 preservada); c7 commitada na wt (f480b7c91); inteira_c7 lancada (pre-opus) -> mutante + opus final
+- 18:31 colhido E4B-SCA-25-COBRANCA-INDEVIDA logs/E4B-SCA-25-COBRANCA-INDEVIDA/inteira_c4m/r.rc (18:30) -- FAILED 13+108, TODAS de navegador (Chromium sem medicao/timeout de subprocess), rodou na pista 2 (host=pista, 6577 s); na pista3 o Chromium passa (RESOLVER inteira_c6, 1232 s). Nova tentativa, causa = host lento: inteira_c4n sobre a mesma arvore 8bf7461b6
+- 18:31 colhido DIA-DA-BATIDA-JUIZ-UNICO logs/DIA-DA-BATIDA-JUIZ-UNICO/f20/r.rc (18:30) -- vermelho 1: o unico vermelho e o RED do sitio 2608, que o CINCO-RESPOSTAS-0412-1815 (2) tira desta obra; f20 commitada (ffae69383); texto do RED guardado em logs/ACHADO-MOTORBASE-VAO-6H/red_da_dia_f20.py; f21 lancada so para retira-lo -> inteira + medida na sombra (DINHEIRO 1) + opus final
+- 18:32 colhido OS6-BOTAO-DO-DIA logs/OS6-BOTAO-DO-DIA/c8/r.rc (18:31) -- bloqueia 2 (B6.1: sonda manual sem casa em crons.py, lista fechada; e falta de Django); opus inscreveu sondar_botoes_do_retrato em FORA_DE_PIPELINE na wt; c8 commitada (dcb29f68e); inteira_c8 lancada -> opus final
+- 18:35 colhido DIA-DA-BATIDA-JUIZ-UNICO logs/DIA-DA-BATIDA-JUIZ-UNICO/f21/r.rc (18:34) -> RESUMO verde: retirado do módulo só o teste do sítio 2608 (vai para ACHADO-MOTORBASE-VAO-6H), sem skip, motor intacto; commit 9e78c4690 na wt 151354; inteira_f21 lançada; depois, medida na sombra (DINHEIRO 1) e opus final
 - 16:36 nota B3-NAO-SEI-TRIAGEM: trilha apagada na limpeza 04/12 08:06-08:10 (LOGS-APAGADOS-0412-0840); ato --triagem-nasce-vazia executado (aval QUATRO-B-0412-1330 item 1): logs/codex/triagem.log criada vazia, b3_triagem_linhas 40->0, b3 intacto (faf3d2e05828). PRONTO: simulacao --merge-obra -> E4B livre; RAMO2 e SUITE seguem PARADA por DESENHO/REPROVA (nao NAO SEI)
