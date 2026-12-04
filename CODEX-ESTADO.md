@@ -1,7 +1,21 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 19:33** · publicado em **04/12/2026 19:35** (UTC-3)
+> Ultima resposta processada: **04/12/2026 19:43** · publicado em **04/12/2026 19:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 19:43 · sessao 2af4d2a33350 · TELA-LINK-CALENDARIO · construtor · origem=Code
+
+A c5 está implementada. `destino_volta` é o único leitor de `Referer`, e os seis partials obtêm a origem pelas tags de navegação. O Copiloto volta a abrir a Central no resumo, sem filtro implícito por `foco`. O Retrato lê a tela publicada pela porta. [core/respostas.py:79](/home/ronald/wt-codex-tela-link-calendario-103109/app/core/respostas.py:79) [r.md:6](/home/ronald/wt-codex-tela-link-calendario-103109/app/r.md:6) [nao verificado]
+
+**RED-CERTO.** Os três testes falharam na c4 pelo motivo esperado. Na c5 passaram 37 testes locais, e os seis mutantes abaixo falharam por asserção. [r.md:15](/home/ronald/wt-codex-tela-link-calendario-103109/app/r.md:15) [nao verificado]
+
+- **Origem.** Reintroduzir `request.headers.Referer` em um partial ou substituir a leitura no juiz por `''`. [test_selo_volta_ao_contexto.py:317](/home/ronald/wt-codex-tela-link-calendario-103109/app/core/tests/test_selo_volta_ao_contexto.py:317)
+- **Painel.** Restaurar a consulta que transforma `foco` em filtro de colaborador ou repor `modo='lista'` no Copiloto. [test_selo_volta_ao_contexto.py:334](/home/ronald/wt-codex-tela-link-calendario-103109/app/core/tests/test_selo_volta_ao_contexto.py:334)
+- **Retrato.** Restaurar o teste por prefixo de `href` ou prender a catraca a `p.href`, deixando escapar a variável renomeada. [test_selo_volta_ao_contexto.py:362](/home/ronald/wt-codex-tela-link-calendario-103109/app/core/tests/test_selo_volta_ao_contexto.py:362) [nao verificado]
+
+Entregues a [mensagem de commit com `padrao=juiz unico`](/home/ronald/wt-codex-tela-link-calendario-103109/app/msg_c5.txt:4) e o [relatório com o censo de `Referer` por arquivo e linha](/home/ronald/wt-codex-tela-link-calendario-103109/app/r.md:21). [nao verificado]
+
+Renderização Django, suíte completa e produção [nao verificado]. A certificação fica com o Code e o opus verificador. [r.md:33](/home/ronald/wt-codex-tela-link-calendario-103109/app/r.md:33) [nao verificado]
 
 ## 04/12 19:33 · sessao e394beca7a35 · GRADE-FONTE-EM-DADOS · verificador · origem=Code
 
@@ -314,15 +328,4 @@ O delta realiza **Architecture Conformance Test**. Os testes exercitam a composi
 
 O padrão escrito na linha literal do commit `085088580` fica [nao verificado]. A conferência dos blobs cobre os dois arquivos do delta. Suíte Django integral, integração ORM e estado de produção [nao verificado]. A suíte canônica grava o arquivo de ambiente de teste. Em MÃO ÚNICA, seguem obrigatórios a íntegra verde e, depois dela, o Opus final. `bin/suite.sh:814–817` `bin/recursos.sh:134–137` `CLAUDE.md:155–164` `.claude/skills/cura-e-selos/SKILL.md:42–48`
 
-## 04/12 18:23 · sessao 6758f89549d7 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
-
-A c25 segue bloqueada pelo censo, pelo Ruff e pela execução dos dois mutantes com Node. Entreguei o [relatório da volta](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:1) e a [mensagem de commit com LEI-AKITA](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/msg_c25.txt:1). [nao verificado]
-
-- **Censo.** Em 3.685 fontes, as acusações caíram de **114 para 74**, sendo **104 para 73** no universo de testes. Os nove pontos citados saíram da lista de acusações. Os comandos opacos de produção passaram de **24 para 29**, com teto **30**. O selo integral segue vermelho. `app/core/tests/test_selo_smoke_processo.py:18,1295,2832`.
-- **Selos B.** O integrador voltou a conferir o retorno de `_rodar` antes de publicar `FIM` ou `NO_AR`. A catraca registrou o deslocamento real de **1082 para 1176**. Os dois `AttributeError` vieram do diff da obra, nas leituras de `fabrica.__name__` e `signals.__name__`. Os quatro alvos de B2–B4 passaram após a correção. `app/core/integrador_lote.py:766,769`, `app/core/tests/test_medida_turno_do_par.py:284,569`, `70a8e9a94:app/chamados/tests/test_e4a2_nunca_bateu.py:37`, `70a8e9a94:app/chamados/tests/e4b_c6_verificar.py:237`.
-- **Recorte.** **129 testes**, com **110 verdes**, **1 falha no censo**, **17 erros por falta de Node** e **1 por falta de Ruff**. B1–B3 rodaram em memória com `unittest.TestCase` no lugar de `django.test.SimpleTestCase`. Corrigi as capturas de laço apontadas e compilei 78 fontes Python em memória. Ruff retornou **rc 127**. Ruff zero **[nao verificado]**. `app/r.md:12,16`, `app/core/tests/test_contract_esmeril.py:14`.
-- **Node.** Pelo código, `MUT_SEM_ERRORTEXT` muda o veredito de navegação e `MUT_LE_FETCH_APOS_FIM` acrescenta `fetch-lido` à trilha. As igualdades existentes rejeitam essas diferenças. Os dois testes agora também exigem stdout antes de decodificar. Cada mutante retornou **rc 2** por executável ausente. A falha efetiva por asserção com Node **[nao verificado]**. `app/core/tests/smoke_feriado_chromium_mutantes.py:384,388,1062`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:322,380,393`.
-
-**RED-CERTO.** Os cinco mutantes novos falharam por asserção, sem erros. Eles voltam a contar um import auxiliar como reexportação, retiram os scripts do host da catraca de opacos, deixam de resolver a constante de vínculo único, deixam de conferir os destinos da tupla iterada e voltam a acusar a leitura de um membro literal. O catálogo total teve **125 de 127** mortes por asserção. `app/core/tests/smoke_feriado_chromium_mutantes.py:1019,1023,1027,1034,1041`, `app/r.md:24`.
-
-_10419 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10420 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
