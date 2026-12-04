@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 00:27** · publicado em **04/12/2026 00:28** (UTC-3)
+> Ultima resposta processada: **04/12/2026 00:57** · publicado em **04/12/2026 00:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 00:57 · sessao bdeb421abd35 · INVENTARIO-GERADOR · censo · origem=Code
+
+RESUMO: achado | proximo: promover brief_c1.md e fixar as fontes no contrato de instrumento | onde: bin/disjuntor.py:2529
+
+## CENSO
+leitores:
+- `logs/INVENTARIO/lista.md` já serviu à revisão das perguntas da lista e à triagem T2. A seção 5 é citada no BACKLOG. A busca na cópia encontrou essas referências documentais. Leitor automático da lista, de `nascentes.md` ou da visão por frente, e caminho publicado da visão por frente [nao verificado]. [app/docs/RELATO.md:16458] [app/docs/RELATO.md:16460] [app/docs/BACKLOG.md:2314] [bin/relato.sh:125] [bin/relato.sh:147]
+- `bin/orcamento_contexto.py::contar_marcos` abre `logs/deploy/historico.log`. O hook e o gerador do ESTADO consomem essa leitura por meio do orçamento de contexto. O selo de orçamento também lê o histórico numa fixture. [bin/orcamento_contexto.py:61] [bin/orcamento_contexto.py:199] [bin/orcamento_contexto.py:362] [bin/orcamento_contexto.py:402] [bin/hook_stop_fila1.py:1349] [bin/gerar_estado.py:293] [bin/tests/test_orcamento_contexto.sh:305]
+escritores:
+- A sessão agregou `lista.md` e `nascentes.md`, com X1/X2, e o Codex leitura refez a lista na R1. Escritor automático atual das três saídas e escritor atual da visão por frente [nao verificado]. [app/docs/RELATO.md:16342] [app/docs/RELATO.md:16456] [app/docs/RELATO.md:17251]
+- `bin/deploy.sh` apenda o histórico após a prova de deploy, sob a condição da linha 440. `bin/tests/test_orcamento_contexto.sh` escreve históricos de fixture. [bin/deploy.sh:437] [bin/deploy.sh:440] [bin/deploy.sh:442] [bin/tests/test_orcamento_contexto.sh:103] [bin/tests/test_orcamento_contexto.sh:104]
+- Encaixar a chamada logo após a geração do PLACAR, sob a trava do `relato.sh`, antes da raspagem. Incluir as saídas validadas nos pares de publicação e nos caminhos explícitos de `git add` e `git commit`. O raspador lê a origem em 28 e grava no destino em 40. [bin/relato.sh:27] [bin/relato.sh:112] [bin/relato.sh:125] [bin/relato.sh:147] [bin/relato.sh:157] [bin/raspar_publico.py:28] [bin/raspar_publico.py:40] [nao verificado]
+decisoes:
+- Escritor único de `logs/INVENTARIO/lista.md` = `bin/gerar_inventario.py`. Derivar lista, nascentes e visão por frente da mesma rodada. Usar o molde do diagrama para derivação e `--check` somente comparativo. Validar e raspar em temporário antes de promover as saídas. Rodada inválida mantém o conjunto anterior, inclusive o carimbo. [app/docs/BACKLOG.md:2311] [app/docs/RELATO.md:17566] [app/core/management/commands/gerar_diagrama.py:921] [bin/relato.sh:100]
+- `relato.sh` chama `python3 bin/gerar_inventario.py --se-novo-deploy`. Comparar a última linha do histórico com o carimbo da lista. Carimbo igual preserva conteúdo e mtime. Carimbo novo só entra após rodada válida. Histórico ausente, vazio ou ilegível preserva a publicação. Usar o ciclo existente, sem cron, serviço, timer ou daemon novo e sem tocar `deploy.sh` ou a lista fechada do WRAPPER-2. [app/docs/RELATO.md:443] [bin/deploy.sh:442] [bin/codex_pergunta.sh:282] [bin/hasner-relato.timer:6] [bin/hasner-relato.service:15]
+- Etiqueta ausente, incompleta ou duplicada invalida a rodada, com caso, `arquivo:linha` e rc diferente de zero. Suíte ausente, inconclusiva, ilegível ou de SHA/recorte incompatível preserva a publicação. Juntar pelo identificador completo do teste e manter falha e skip explícitos. `rc 75` indica espera. [app/folha/tests/_inventario_c3_mutantes.py:105] [app/folha/tests/_inventario_c3_mutantes.py:114] [bin/suite.sh:35] [bin/suite.sh:664] [app/docs/RELATO.md:16371] [nao verificado]
+- DIFF DP ausente por competência rende `sem DP`, jamais delta zero. Agregado presente e ilegível ou incompatível em unidade invalida a rodada. Consumir somente agregado raspado. Preservar perguntas sem caso e nascentes X1/X2 das seções anteriores. Se a rodada não puder preservá-las, manter a publicação anterior. [app/docs/PROMPTS.md:3174] [app/docs/RELATO.md:16475] [app/docs/RELATO.md:16456]
+- Primeira linha de conteúdo com `donos ESTRUTURA: N`. Contar as próprias linhas emitidas com dono `ESTRUTURA` e registrar o carimbo de deploy e a hora no topo. [app/docs/PROMPTS.md:3459] [CLAUDE.md:30] [nao verificado]
+- Cumprir o contrato anexo da ESPINHA-E no par `espinha_v0.md` e `espinha_v0.json`. Ler os IDs em ordem e os estados canônicos, filtrar `NO AR hoje` e emitir os mesmos 12 campos de texto nos dois formatos. [app/docs/PROMPTS.md:3295] [app/docs/GRADE-MESTRA.md:33] [bin/placar_grade.py:103] [app/docs/RELATO.md:18313]
+- Fechar e verificar o contrato de instrumento antes do código. Escrever primeiro o selo de host `bin/tests/test_inventario_gerador.sh`, sem Django, com fixtures temporárias e mutante por regra. Cobrir etiqueta faltante, falha versus skip, preservação de perguntas e X1/X2, DP ausente, rodada inválida, contador do topo, histórico igual/novo e `--check` sem escrita. Deixar os erros subirem com rc diferente de zero. O selo usa as entradas e saídas públicas do gerador e do `relato.sh` para caber na guarda da lista fechada. [app/docs/PISTA.md:174] [app/docs/PISTA.md:177] [app/docs/RELATO.md:17566] [bin/regua.sh:138] [bin/codex_pergunta.sh:287]
+perguntas de lei:
+## Fontes e conferência
+
+- Zero perguntas do gerador. O rótulo ficou vazio porque `_rotulos` inclui `- nenhuma` como item e `censo_dos_briefs` o recusa. Conferi ambos os formatos em memória. O coletor exige `*brief*.md`, portanto o conteúdo gravado em `r.md` precisa ser promovido a `logs/INVENTARIO-GERADOR/brief_c1.md` para a abertura. [app/docs/RELATO.md:17566] [bin/disjuntor.py:2465] [bin/disjuntor.py:2494] [bin/disjuntor.py:2529]
+- Gatilho em `logs/deploy/historico.log`. Última linha de texto no formato `AAAA-MM-DD HH:MM:SS.ffffff <head> 0`. O escritor admite `sem-head` como fallback. O conteúdo vivo está [nao verificado]. [bin/deploy.sh:442] [bin/tests/test_orcamento_contexto.sh:305]
+- Casos em `app/ponto/tests/test_inventario_*.py` e `app/folha/tests/test_inventario_*.py`. Ler por AST uma linha `ETIQUETA:` na docstring de cada `test_*`, com `classe`, `familia`, `frente` e `nascente=arquivo:linha`. A cópia tem 64 casos e 64 etiquetas distintas, com 0 nascentes apontando para arquivo ausente, linha inexistente ou vazia. [app/folha/tests/_inventario_c3_mutantes.py:17] [app/folha/tests/_inventario_c3_mutantes.py:22] [app/folha/tests/_inventario_c3_mutantes.py:105] [app/folha/tests/_inventario_c3_mutantes.py:120]
+- **15 ESC** em `app/ponto/tests/test_inventario_escala.py`, `ESC-01` a `ESC-13`, `ESC-09-HE50` e `ESC-15`. [app/ponto/tests/test_inventario_escala.py:191] [app/ponto/tests/test_inventario_escala.py:385] [app/ponto/tests/test_inventario_escala.py:475]
+- **12 AUS** em `app/ponto/tests/test_inventario_ausencia.py`, `AUS-01` a `AUS-12`. [app/ponto/tests/test_inventario_ausencia.py:37] [app/ponto/tests/test_inventario_ausencia.py:268]
+- **16 FOL** em `app/folha/tests/test_inventario_folha.py`, `FOL-01` a `FOL-15` e `FOL-14-AVISO`. [app/folha/tests/test_inventario_folha.py:134] [app/folha/tests/test_inventario_folha.py:370] [app/folha/tests/test_inventario_folha.py:453]
+- **21 CMP** em `app/folha/tests/test_inventario_competencia.py`, `CMP-01` a `CMP-15`, `CMP-09/10/11/15-PONTO`, `CMP-13-MOVIMENTO` e `CMP-14-DSR`. [app/folha/tests/test_inventario_competencia.py:175] [app/folha/tests/test_inventario_competencia.py:325] [app/folha/tests/test_inventario_competencia.py:359] [app/folha/tests/test_inventario_competencia.py:397] [app/folha/tests/test_inventario_competencia.py:481] [app/folha/tests/test_inventario_competencia.py:531] [app/folha/tests/test_inventario_competencia.py:568]
+- **Suíte.** Histórico documentado em `logs/INVENTARIO/C3/suite/s.rc` (rc) e `logs/INVENTARIO/C3/suite/vermelhos.txt` (lista textual de vermelhos). A `inteira10/r.rc` tem registro de veredito global já posterior. Fixar no contrato qual arquivo entrega SHA, recorte e resultado por caso. Caminho e formato canônicos dessa fonte [nao verificado]. [app/docs/RELATO.md:16371] [app/docs/RELATO.md:840] [bin/suite.sh:661]
+- **DIFF DP.** `logs/INVENTARIO/causas_diff_comp10.md` é o laudo Markdown registrado após a troca do comparador. `logs/INVENTARIO/diff_dp_comp10.md` era a saída agregada prevista no despacho superado. Esquema consumível, arquivo vigente e agregado da comp. 11 [nao verificado]. [app/docs/PROMPTS.md:3174] [app/docs/RELATO.md:16475] [app/docs/RELATO.md:1245]
+- **Preservação e formato.** `logs/INVENTARIO/lista.md` e `logs/INVENTARIO/nascentes.md` são os Markdown registrados para perguntas sem teste e X1/X2. Para a ESPINHA-E, a fonte atual é `app/docs/GRADE-MESTRA.md`, tabela Markdown, com provas na grade, no BACKLOG e no RELATO conforme o contrato anexo. Arquivo canônico da foto de 17/11 e conteúdo literal das saídas em `logs/` [nao verificado]. [app/docs/RELATO.md:16456] [app/docs/GRADE-MESTRA.md:33] [app/docs/GRADE-MESTRA.md:129] [app/docs/RELATO.md:18313]
+- **Conferência.** Usei `rg` e leitura direta na cópia de `git archive`, sem gravar arquivos. Entre as citações usadas como prova neste brief, 0 linhas divergentes na cópia. No dossiê, 15 referências distintas ao RELATO não sustentam a afirmação na posição citada, contando cada intervalo uma vez [nao verificado]. O literal do aval online também está [nao verificado]. Os registros da decisão estão no PROMPTS e no RELATO. [bin/codex_pergunta.sh:34] [app/docs/PROMPTS.md:3459] [app/docs/RELATO.md:443]
 
 ## 04/12 00:27 · sessao 70dc9b794b50 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
 
@@ -368,14 +403,4 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 
 C5B-TELA: commit=nao-criado antigos_verdes=0/2 red_novos=3 mutante_morre=sim [nao verificado]
 
-## 03/12 22:17 · sessao 49a6893b3eb1 · FIO-DUP · construtor · origem=Code
-
-Entreguei a c13 no [r.md](/home/ronald/wt-codex-fio-dup-143112/app/r.md:1), com os arquivos tocados, os cinco renomes e a mensagem de commit com a linha LEI-AKITA conferida. [nao verificado]
-
-Escolhi a **opção (a)**. O contador, o cartório e o manifesto dos sítios voltaram byte a byte a `c4b20682b`. O caso do contador já passava na base, conforme o laudo c12. [Decisão e arquivos](/home/ronald/wt-codex-fio-dup-143112/app/r.md:5)
-
-Na checagem em memória, trocar a atribuição de `pend` por `pend = irmas_respondidas_sem_consumo(alvo)` reproduziu a falha da base: o materializador registrou `destino_retido_irma_orfa` no pai. Trocar por `pend = []` suprimiu a retenção da irmã pendente no destino comum. [RED e mutantes](/home/ronald/wt-codex-fio-dup-143112/app/r.md:22)
-
-Os 16 testes E4B sem banco passaram. Suíte Django e certificação da volta [nao verificado]. A documentação fora do escopo ainda descreve o filtro retirado. [Testes](/home/ronald/wt-codex-fio-dup-143112/app/r.md:27) · [JUIZES.md](/home/ronald/wt-codex-fio-dup-143112/app/docs/JUIZES.md:113) [nao verificado]
-
-_10095 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10096 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

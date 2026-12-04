@@ -1,3 +1,5 @@
+PAREI: censo-INVENTARIO-GERADOR | espera Codex -- RESPONDIDA por PRE-APROVADO (b) (01:00; censo_r1 fechado rc 0 achado, brief promovido a logs/INVENTARIO-GERADOR/brief_c1.md, construtor c1 passou o PRE_CHECK pid=4123341)
+
 DESENHO FIO-DUP: lei=juiz unico pergunta=o pai de disputa_supervisao vai ao gate O168 e o BUG 31 deixa de responder ao pai app/chamados/models.py:726
 DESENHO ROTA-PISTA-PRIMEIRO: lei=juiz unico pergunta=smoke Chromium e todo teste que sobe o Chromium pelo helper unico bin/suite.sh:473
 DESENHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA: lei=juiz unico pergunta=a sessao acorda pelo veredito do rc_sem_colher e nao pelo primeiro rc bin/disjuntor.py:2772
@@ -436,6 +438,12 @@ DESPACHO DESTRAVA-0303-0645: RAIOX cura do laudo (raiox_export le furos_por_dia,
 - 21:50 colhido ESCALA-NAO-DESCREVE red_c4/contra.rc (21:50) -- c3_rc=75 (a vez nao chegou em 3600 s na trava da VM; a pista3 estava acima de 1800 s): NAO e vermelho, o contra-exemplo na c3 fica sem veredito; a parte c4 (contract_juiz_escala na wt 144940) roda agora pela VM; r.rc da red_c4 ao fim relanca o contra c3
 - 22:51 colhido FIO-DUP inteira_c13/r.rc (22:50): rc=0, Ran 18727 OK (skipped=42, expected failures=46), pista3 job 1203223018_5e5229e8; opus final NOVO da c13 (verificador, subagente) em voo, laudo vai a logs/FIO-DUP/final_c13/r.md.
 - 22:49 superado SMOKE-CHROMIUM-ENCERRA-0 c1_rc2/r.rc (22:47): construtor recusado pelo nome da wt (wt movida para wt-codex-smoke-chromium-encerra-0-224732).
+- 01:01 PROMPT MADRUGADA-0412-0100 (Ronald, vale ate 09:00): literal logs/AVAIS-0303/madrugada_0412_0100.txt, PROMPTS, BACKLOG MADRUGADA-0412-0100 VIGENTE; lista das respondidas por ele sai de manha no RELATO
+- 01:02 colhido FIO-DUP-BUG31-PAI red_c1/r.rc (00:59) rc=0: RED-CERTO ok -- RED_base FAILED 2 (os 2 RED), GREEN OK, os 3 mutantes caem (O168_TRUE 2, VIGIA_SEM_RECONCILIAR 1, CONTRA_TODO_S128 4); mao_unica: mao dupla (3 caminhos em app/chamados); inteira pre-opus lancada na pista (job 1204010011_f86700df), depois verificador Codex + opus final
+- 01:00 colhido INVENTARIO-GERADOR censo_r1/r.rc (00:57) rc=0 RESUMO achado: brief promovido (brief_c1.md, sem a linha RESUMO); fontes [nao verificado] (veredito por caso, DIFF DP) -> DECIDIDO pela PARADA 5: contrato no topo do gerador, fonte nao fixada = AUSENTE (preserva, rc 75), adendo no c1/q.md; c1 relancado, PRE_CHECK ok slot 2 pid=4123341
+- 00:58 PROMPT LIMBO-0412-0058 (Ronald; substitui inteiro o 0055, que nao chegou a ser gravado): literal logs/AVAIS-0303/limbo_0412_0058.txt, PROMPTS, BACKLOG LIMBO-0412-0058 EM VOO
+- 00:59 DESPACHO LIMBO-0412-0058: (1) triagem das 16 do verordem 00:57 (12 penduradas + 4 DONO SEM VEZ; o aval diz 14, o vivo lista 12 -- o Codex diz se faltam) -> Codex leitura (logs/LIMBO-0412-0058/triagem/) | aplicar a tabela no RELATO e reescrever a ORDEM VIVA -> sessao | (2) acusar "depois do pouso de X" com X pousado -> fatia da proxima volta da ACORDA (LIMBO_item2.md, anexo do brief ja_c3), sem instrumento novo | nenhuma obra triada constroi antes de vaga livre; SMOKE/ACORDA mantem as vagas. travada por: Codex leitura
+- 00:56 colhido E4C-F5-82-FALTA c26e_deriv/r.rc (00:55) rc=75 -- a vez nao chegou em 3600 s (trava com a suite da wt-b3efeito, pid 3035353, desde 00:21, viva); NAO e vermelho; o gerar_diagrama curto vai como fatia da ROTA c12 (aval PENDURADAS-0412-0040 (2)), nao relanco atras da fila
 - 22:49 superado SMOKE-CHROMIUM-ENCERRA-0 c1_rc2b/r.rc (22:47): construtor recusado pelo CENSO (nenhum brief da obra); PAREI censo no topo escrito pelo disjuntor.
 - 22:49 DESPACHO SMOKE-CHROMIUM-ENCERRA-0: censo_r1 -> Codex (CODEX_PAPEL=censo, brief_r1.md a partir da leitura_c1, logs/SMOKE-CHROMIUM-ENCERRA-0/censo_r1/); censo fechado -> relancar construtor c1 (q.md ja pronto) e o PAREI censo desce por PRE-APROVADO (b).
 - 00:51 PROMPT INVENTARIO-ONLINE-0412-0050 gravado (PROMPTS, BACKLOG INVENTARIO-GERADOR -> EM VOO, literal logs/AVAIS-0303/inventario_online_0412_0050.txt)
@@ -12222,6 +12230,12 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 **PERGUNTA DE LEI -- O DIA DA DEMISSAO E APURAVEL COMO FURO? A LEI ESCRITA NAO RESPONDE (10:0x).** Antes de abrir fatia nova fui atras do bug, que pela LEI-AKITA 6 vem primeiro. **NAO HA bug de universo no codigo de HOJE**, e duas leituras dizem isso: (a) `ponto/services/dia_pago.py:259-263` (O140) da linha a TODO dia de furo ainda que sem uma hora -- `_linha(d)` dentro de `for d in (_furos or ())` --, entao furo SEM linha nao existe no codigo de hoje; (b) o gravado da 09 tem **10.759 das 10.893 linhas com `furo_apurado` NULL**, que no idioma declarado na docstring de `lavrar` e `furos_do_motor=None`, *"nao perguntei"*: a 09 foi lavrada por chamador que ainda nao passava furo. E o CLAMP da borda (defeito 2 do `9632cdbd`) explica no maximo **1 dos 28**, porque 27 dos 28 dias TEM celula (`celula_trabalho_true=28`, `sem_celula=1`). Logo criar a linha que falta e **RELAVRAR a 09**, o PROIBIDO da L-092 -- nao e cura de universo, e por isso nao jumpa a fila como bug provado. O QUE SOBRA E PERGUNTA DE LEI, e eu nao a proponho (L-117): **19 dos 28 dias sao exatamente o dia da demissao, e a celula desse dia diz trabalho=True**. O seu corte de 19/10 `DESLIGADO-FORA-DA-JANELA-APOSENTA-A-LINHA` **nao responde**: ele e literal sobre `data_demissao` **ANTERIOR** a janela (*"sai do universo de derivacao"*), e aqui a demissao cai DENTRO da competencia. Se o dia da demissao e previsto, o furo e real e o dono e CADASTRO/BATIDA; se nao e, o motor chama furo **19 dias que nao existem** -- e ai o furo mente para todo desligado da frota, nao so na 09. A fila SEGUE (PAREI-DE-LEI-NAO-DEVOLVE-TURNO): a linha esta no BACKLOG (`MOTOR-CHAMA-FURO-DIA-QUE-A-LAVRATURA-DA-09-NAO-COBRE`) e **nada se aplica na 09**.
 
 ## ALARMES DA ESTEIRA
+
+**04/12 00:57:26 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4a25eb87b4 (251 car., na trilha privada)
+
+**04/12 00:51:52 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:9c4023c4d0 (44 car., na trilha privada)
+
+**04/12 00:51:24 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:9c4023c4d0 (44 car., na trilha privada)
 
 **04/12 00:50:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:bfa31d8699 (162 car., na trilha privada)
 
