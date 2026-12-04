@@ -1,7 +1,45 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 01:13** · publicado em **04/12/2026 01:16** (UTC-3)
+> Ultima resposta processada: **04/12/2026 01:23** · publicado em **04/12/2026 01:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 01:23 · sessao 1f72140c35ad · INVENTARIO-GERADOR · verificador · origem=Code
+
+RESUMO: bloqueia 5 | proximo: ligar as duas fontes ao RELATO, corrigir a promoção e reforçar o selo | onde: bin/gerar_inventario.py:468
+
+O PRONTO exige regeneração automática após pouso real, com `donos ESTRUTURA: N` no topo. A cópia confirma o contador e o encaixe no timer. A regeneração após pouso real está [nao verificado]. [app/docs/BACKLOG.md:2311] [bin/gerar_inventario.py:391] [bin/relato.sh:112] [bin/hasner-relato.service:15] [nao verificado]
+
+### Cinco bloqueios
+
+1. **Última suíte.** O RELATO chama o gerador só com `--se-novo-deploy`. A suíte vem de `--suite` ou `INVENTARIO_SUITE`, e a unit da cópia não fornece nenhum dos dois. A autoridade do veredito da rodada é o recibo com SHA e o log do job consumidos por `bin/suite.sh`. O registro da C3 comprova um recorte histórico, com totais e classes vermelhas. O artefato vigente que entrega a última suíte por ID completo ao gerador está [nao verificado]. [bin/relato.sh:117] [bin/gerar_inventario.py:173] [bin/gerar_inventario.py:468] [bin/hasner-relato.service:15] [bin/suite.sh:630] [bin/suite.sh:643] [bin/suite.sh:661] [app/docs/RELATO.md:16371]
+2. **DIFF DP.** A mesma chamada depende de `--diff-dp` ou `INVENTARIO_DIFF_DP`. A cópia cita `diff_dp_comp10.md` no despacho e `causas_diff_comp10.md` no laudo posterior. O agregado raspado vigente, seu esquema e a fonte da competência 11 estão [nao verificado]. Sem o arquivo agregado, o gerador devolve 75. Com agregado válido e uma competência em falta, emite `sem DP`. [bin/relato.sh:117] [bin/gerar_inventario.py:80] [bin/gerar_inventario.py:192] [bin/gerar_inventario.py:469] [app/docs/PROMPTS.md:3174] [app/docs/RELATO.md:16481]
+3. **Promoção parcial.** O gerador troca os arquivos locais um por um. Em memória, uma falha no segundo `os.replace` deixou `nascentes.md` trocado e a lista com o carimbo antigo. No destino, simulei sucesso do gerador e falha no segundo `mv`. A lista já havia sido promovida quando o RELATO saiu com 1, antes do commit e do push. O diretório público de trabalho ficou com uma rodada mista. [bin/gerar_inventario.py:50] [bin/gerar_inventario.py:415] [bin/relato.sh:118] [bin/relato.sh:142] [bin/relato.sh:204] [nao verificado]
+4. **Espera por fonte ilegível.** Ausência e histórico vazio chegam a `sem fonte` com 75. Bytes UTF-8 inválidos no histórico ou na suíte fizeram a rodada sair com 1 antes de gravar. JSON malformado também propaga a exceção do leitor. A retenção funciona nesses casos, mas o estado de espera 75 fica incompleto. [bin/gerar_inventario.py:76] [bin/gerar_inventario.py:80] [bin/gerar_inventario.py:93] [bin/gerar_inventario.py:439] [bin/gerar_inventario.py:480] [nao verificado]
+5. **RED e selo de integração.** O RED anterior ao código relatado no laudo foi por script e chamada ausentes. Ele não demonstra uma rodada executável que viola a regra. O selo atual recorta o RELATO antes da raspagem geral e só procura uma ocorrência de `INVENTARIO_PATHS` depois do `git add` geral. Verifiquei que retirar somente o `git add` do inventário ou somente seus caminhos do `git commit` passa pelos predicados e deixa o bloco executado pelo selo intacto. O selo também não exercita a continuação do RELATO com gerador em 75. A ordem histórica entre aprovação do contrato, escrita do selo e implementação está [nao verificado]. [app/docs/INVENTARIO-GERADOR/r.md:13] [bin/tests/test_inventario_gerador.sh:241] [bin/tests/test_inventario_gerador.sh:277] [bin/relato.sh:195] [bin/relato.sh:205] [app/docs/RELATO.md:17566] [nao verificado]
+
+### Conferências do restante do brief
+
+- **Derivação e formatos.** A leitura local encontrou 64 casos em quatro módulos e sete linhas com dono `ESTRUTURA`. O gerador rejeita etiqueta ausente, incompleta ou duplicada com ID e `arquivo:linha`, cruza a suíte pelo ID completo e mantém `falha`, `erro` e `skip` explícitos. Emite lista, nascentes e `por_frente.md` da mesma rodada, com contador, carimbo e hora no topo. Carimbo igual preservou bytes e mtime na reprodução em memória. `--check` só compara. O encaixe está sob a trava existente, após o PLACAR e antes da raspagem geral. [bin/gerar_inventario.py:128] [bin/gerar_inventario.py:173] [bin/gerar_inventario.py:391] [bin/gerar_inventario.py:429] [bin/tests/test_inventario_gerador.sh:176] [bin/relato.sh:27] [bin/relato.sh:112] [nao verificado]
+- **Acervo e ESPINHA-E.** As fixtures preservaram perguntas, sondas e X1/X2 em duas rodadas. O código copia o acervo que recebe e aceita qualquer acervo não vazio. A integridade do legado real está [nao verificado]. O par da ESPINHA-E mantém a ordem da grade, filtra `NO AR hoje` e usa os mesmos 12 campos em Markdown e JSON. A foto histórica e a aderência integral ao contrato de saída separado estão [nao verificado]. [bin/gerar_inventario.py:53] [bin/gerar_inventario.py:252] [bin/gerar_inventario.py:333] [bin/gerar_inventario.py:408] [bin/tests/test_inventario_gerador.sh:136] [bin/tests/test_inventario_gerador.sh:225] [app/docs/GRADE-MESTRA.md:129] [app/docs/RELATO.md:18313]
+- **Os 19 mutantes do laudo.** Recriei 17 em memória. Cada um compilou e caiu pelo predicado da regra correspondente, incluindo o de escrita parcial antes da grade ilegível. No Bash, trocar a chamada por `true` passou em `bash -n` e caiu na procura da chamada. Inserir uma cópia no ramo de raspagem falha também passou em `bash -n` e alcançou o destino que o selo exige preservar. O selo integral cria fixtures em disco. A execução integral e os patches originais dos 19 mutantes estão [nao verificado]. [bin/tests/test_inventario_gerador.sh:5] [bin/tests/test_inventario_gerador.sh:115] [bin/tests/test_inventario_gerador.sh:157] [bin/tests/test_inventario_gerador.sh:176] [bin/tests/test_inventario_gerador.sh:205] [bin/tests/test_inventario_gerador.sh:225] [bin/tests/test_inventario_gerador.sh:244] [bin/tests/test_inventario_gerador.sh:295] [nao verificado]
+- **RELATO com rc 75.** Na execução simulada do Bash, o ramo registrou 75, deixou os caminhos do inventário vazios, passou `RELATO.md` à raspagem geral e chegou ao push simulado. Nessa volta, o ramo de falha do gerador não copia, apaga nem inclui inventário no commit. O RELATO continua sujeito ao seu verificador de prova e às falhas da publicação geral. [bin/relato.sh:65] [bin/relato.sh:116] [bin/relato.sh:156] [bin/relato.sh:172] [bin/relato.sh:195] [bin/relato.sh:204] [nao verificado]
+- **Testemunha e `except`.** O gerador lê o veredito por caso e usa `any(falha/erro)` para conferir o rc recebido. Lê o delta DP pronto e confere a unidade. O total ESTRUTURA conta as linhas emitidas, com dono lido da FILA. Há totais próprios da projeção ESPINHA-E, calculados da GRADE-MESTRA, que também alimenta o PLACAR. São **zero `try/except` novos** no diff, incluindo os heredocs Python. [bin/gerar_inventario.py:97] [bin/gerar_inventario.py:173] [bin/gerar_inventario.py:192] [bin/gerar_inventario.py:373] [bin/gerar_inventario.py:391] [bin/placar_grade.py:69] [bin/relato.sh:126] [bin/tests/test_inventario_gerador.sh:8]
+- **Quem mais lê `relato.sh`.** Usei `git grep --no-index -w relato.sh` na cópia. O chamador é `hasner-relato.service`. Passaram os predicados que leem o script nos selos de CODEX-ESTADO, PLACAR e CLAUDE.md. As chamadas esperadas por CODEX-ESTADO-EVENTO e AFIRMA-COM-PROVA seguem presentes. O selo de privacidade enumera arquivos rastreados e inclui os novos quando entrarem no Git. Regressão no host vivo [nao verificado]. [bin/hasner-relato.service:15] [bin/tests/test_codex_estado.sh:100] [bin/tests/test_placar_grade.sh:210] [bin/tests/test_relato_publica_claude_md.sh:8] [bin/tests/test_codex_estado_evento.sh:28] [bin/tests/test_relato_afirma_com_prova.sh:43] [bin/tests/test_publicacao_sem_nome.sh:58]
+- **LEI-AKITA.** O corpo do commit `30d1ce8d2` está [nao verificado]. A linha disponível está no laudo, usa `LEI-AKITA (...)` e traz `padrao=n/a (instrumento)`. A regra local admite esse valor para instrumento e exige `LEI-AKITA:` no corpo do commit. Para o critério explícito desta verificação, `escritor unico` consta no GLOSSÁRIO e corresponde ao desenho de um produtor para a lista. Sua presença no commit está [nao verificado]. [app/docs/INVENTARIO-GERADOR/r.md:45] [CLAUDE.md:57] [bin/tests/test_lei_akita.sh:85] [app/docs/GLOSSARIO.md:12]
+
+## 04/12 01:20 · sessao 03ab3a3911c3 · ROTA-PISTA-PRIMEIRO · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: ajustar as chamadas do selo para a rota local | onde: bin/tests/test_rm_com_guarda.sh:151
+
+**(a)** O `rc 3` sai de `bin/suite.sh:891`. O selo executa o `suite.sh` da raiz falsa `$A` com `--dir "$C" --motivo "pouso RMDIR-COM-GUARDA"`. Como a seleção padrão é inteira e `$A` e `$C` são diretórios distintos, a guarda de pouso encerra a chamada antes da trava. Isso explica os `rc 3` e o primeiro run que ficou sem chegar ao Docker. [bin/tests/test_rm_com_guarda.sh:151](/home/ronald/codex_ws/fead8bf6a9ab6c0004e3356911635d3976c59028/bin/tests/test_rm_com_guarda.sh:151) [bin/suite.sh:885](/home/ronald/codex_ws/fead8bf6a9ab6c0004e3356911635d3976c59028/bin/suite.sh:885) [bin/suite.sh:891](/home/ronald/codex_ws/fead8bf6a9ab6c0004e3356911635d3976c59028/bin/suite.sh:891)
+
+**(b)** O defeito está na chamada do **selo**. Os casos de limpeza executam o script copiado. O recorte por `awk` é do caso 7, `_espera_rc`, que passou no anexo. O varredor registrou zero violações e a limpeza já usa a forma exigida, `rmdir "${alvo:?}"`. [bin/tests/test_rm_com_guarda.sh:145](/home/ronald/codex_ws/fead8bf6a9ab6c0004e3356911635d3976c59028/bin/tests/test_rm_com_guarda.sh:145) [bin/tests/test_rm_com_guarda.sh:399](/home/ronald/codex_ws/fead8bf6a9ab6c0004e3356911635d3976c59028/bin/tests/test_rm_com_guarda.sh:399) [bin/suite.sh:75](/home/ronald/codex_ws/fead8bf6a9ab6c0004e3356911635d3976c59028/bin/suite.sh:75) `rm_com_guarda.out:1`
+
+**(c)** O `JUIZ-FECHADA` retornou `False` para o selo no texto desta cópia. A regra também lê o blob da base Git, cujo conteúdo separado está [nao verificado]. [bin/codex_pergunta.sh:282](/home/ronald/codex_ws/fead8bf6a9ab6c0004e3356911635d3976c59028/bin/codex_pergunta.sh:282) [bin/codex_pergunta.sh:287](/home/ronald/codex_ws/fead8bf6a9ab6c0004e3356911635d3976c59028/bin/codex_pergunta.sh:287) [bin/codex_pergunta.sh:335](/home/ronald/codex_ws/fead8bf6a9ab6c0004e3356911635d3976c59028/bin/codex_pergunta.sh:335)
+
+**(d)** Nas 12 chamadas funcionais do selo, trocar `--motivo "pouso RMDIR-COM-GUARDA"` por `--motivo "pre-opus RMDIR-COM-GUARDA" -- --failfast`. Isso conserva a seleção inteira e direciona a execução à trava local. Nas quatro chamadas diretas de sinal, antepor também `PATH="$A/fakebin:$PATH"` ao `bash`, como faz `_suite`, para que a inspeção da imagem use o Docker falso. [bin/tests/test_rm_com_guarda.sh:151](/home/ronald/codex_ws/fead8bf6a9ab6c0004e3356911635d3976c59028/bin/tests/test_rm_com_guarda.sh:151) [bin/tests/test_rm_com_guarda.sh:234](/home/ronald/codex_ws/fead8bf6a9ab6c0004e3356911635d3976c59028/bin/tests/test_rm_com_guarda.sh:234) [bin/tests/test_rm_com_guarda.sh:313](/home/ronald/codex_ws/fead8bf6a9ab6c0004e3356911635d3976c59028/bin/tests/test_rm_com_guarda.sh:313) [bin/suite.sh:614](/home/ronald/codex_ws/fead8bf6a9ab6c0004e3356911635d3976c59028/bin/suite.sh:614)
+
+Confirmei em memória o `rc 3` do pouso e a passagem à rota local com a chamada proposta. O verde do selo completo após a cura e a identidade Git do `HEAD` informado ficam [nao verificado]. [bin/suite.sh:889](/home/ronald/codex_ws/fead8bf6a9ab6c0004e3356911635d3976c59028/bin/suite.sh:889) [bin/suite.sh:898](/home/ronald/codex_ws/fead8bf6a9ab6c0004e3356911635d3976c59028/bin/suite.sh:898)
 
 ## 04/12 01:13 · sessao 836fc42de536 · INVENTARIO-GERADOR · construtor · origem=Code
 
@@ -268,90 +306,4 @@ O desmentido de calendário usa `editar_dia` e fica gravado na célula, inclusiv
 
 `CORTES.md` ficou idêntico ao blob da base `6df340d41`. O commit ficou pendente pela proibição de `git commit` e pela restrição de escrita em `.git`. A mensagem `LEI-AKITA` está no relato. O caso 5a com ORM, a suíte Django completa e a certificação pelo Code e pelo opus seguem [nao verificado]. [r.md](/home/ronald/wt-codex-escala-nao-descreve-225526/app/r.md:24)
 
-## 03/12 23:12 · sessao 080944dd632f · E4C-F5-82-FALTA · construtor · origem=Code
-
-Deixei a cura no diff local, sem commit, conforme a restrição do brief. `historico` e `respondidas` agora compartilham a ordem de `chave_ordem_pergunta`, aplicada aos objetos `PerguntaDisputa`. As encerradas entram no histórico com o rótulo da RESOLVER. A âncora continua escolhida por `(chamado_destino_id is None, pk)`. `app/api/views.py:2583`, `app/api/views.py:2598`, `app/chamados/services/ordem_perguntas.py:1`
-
-Apliquei os três hunks literais do cartão misto. A única asserção da RESOLVER com várias perguntas usa a mesma data e espera PK crescente, que já é o desempate da chave comum. Os outros casos conferem um item ou histórico vazio. As expectativas foram preservadas. `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:27`, `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:378`, `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:681`, `app/ponto/tests/test_resolver_passa_na_frente.py:341`, `app/ponto/tests/test_resolver_passa_na_frente.py:360`, `app/ponto/tests/test_resolver_passa_na_frente.py:504`
-
-**Execução**
-
-- Em memória, passaram 17 testes, incluindo os 15 da matriz RESOLVER, o novo caso de histórico misto e a checagem estática da consulta. A matriz direta falhou na importação do fio. Na execução que passou, adaptei em memória o dublê de `order_by()` sem argumento e forneci um dublê do eleitor, que ficou sem chamadas. `app/ponto/tests/test_resolver_passa_na_frente.py:49`, `app/ponto/tests/test_resolver_passa_na_frente.py:163`, `app/api/views.py:2533`, `app/chamados/services/pergunta_no_app.py:58`, `app/chamados/tests/test_e4c_f6f7_c7_sem_banco.py:88`
-- O teste misto falhou na base com `[1, 2, 3, 4]` em vez de `[4, 2, 3, 1]`. Passou com a cura e falhou com ambos os mutantes em memória. Remover a ordenação deixou a encerrada no fim. Trocar a chave por `p.pk` reproduziu a ordem da base. `app/api/views.py:2594`, `app/chamados/tests/test_ordem_historico_resolver.py:47`
-- A execução Django dos dois módulos solicitados parou na importação de `django.core`, com rc 1. O cartão misto e seus mutantes ficam [nao verificado]. Na execução exploratória do módulo C7 completo, um caso adicional parou por falta de `django.db`. `app/manage.py:11`, `app/chamados/tests/test_e4c_f6f7_c7_sem_banco.py:84`, `app/chamados/services/tarefa_do_dia.py:567`
-
-**Mutantes propostos para os testes restaurados** [nao verificado]
-
-As linhas abaixo são de `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py`. A execução desses mutantes fica [nao verificado].
-
-| Linha | Regra que o mutante remove |
-|---|---|
-| 378 | Fazer a API escolher a aberta própria depois que a disputa externa ganhou a eleição. |
-| 438 | Ler ID, contador e permissão da primeira disputa vinculada ao destino. |
-| 453 | Usar todas as perguntas do cartão para vetar a correção, incluindo a pendência da outra disputa. |
-| 491 | Traduzir `correcao_indisponivel` como sucesso no POST Web. |
-| 517, 531 | Remover a guarda de disponibilidade antes da trava e, em outro mutante, remover a releitura sob a trava. |
-| 551 | Calcular a disponibilidade do botão sem delegar a `permite_correcao_no_cartao`. |
-| 561 | Publicar o ID da disputa da pergunta âncora em vez da eleita pelo destino. |
-| 570 | Gravar o incidente na disputa de menor PK quando a abertura empata. |
-| 598, 611 | Ordenar a gaveta do explicador por PK, inclusive quando falta a data. |
-| 631 | Propagar a falha da explicação externa com data legada inválida para o modal inteiro. |
-| 706, 717 | Ordenar as perguntas do corpo do fio por PK, alterando o modal e o cartão Web. |
-| 727 | Ordenar por PK depois de juntar pendentes e histórico em `chamados_v2`. |
-| 737 | Ordenar as perguntas do detalhe avulso por PK. |
-| 743 | Restaurar a ordem por PK em `historico` e `respondidas` de `disputa_perguntas`. |
-| 760 | Renderizar a lista da aba Mensagens por PK. |
-| 768 | Ordenar a lista da mensageria pelo instante da resposta. |
-
-C26C-E4C: sem_commit RESOLVER(15/15_em_memoria)+historico_misto(1/1)+costura(1/1)+Django_bloqueado 1
-
-## 03/12 23:02 · sessao 311870a052d0 · E4C-F5-82-FALTA · construtor · origem=Code
-
-Recompus **18 dos 21 hunks** nos três arquivos autorizados da cópia `225433`, no HEAD `ee5c7b6c37ceecf53bb2ea6484b9304e09351b90`. A entrega ficou em diff local. O pedido de commit conflita com a proibição expressa de `git commit` e de alterações em `.git*`. [nao verificado]
-
-### Hunks de `api/views.py`
-
-| Hunk do anexo | Resultado |
-|---|---|
-| `-1` | Literal. Importa `re` para validar o ID do cartão. [views.py:1](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/api/views.py:1) |
-| `-963` | Literal. Importa a carga do fio, o seletor de cartão e a regra de correção. [views.py:973](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/api/views.py:973) |
-| `-994` | Literal. Importa a chave de ordenação no GET. [views.py:1004](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/api/views.py:1004) |
-| `-1011` | Literal. Usa a carga em lote, agrupa as perguntas da consulta do app pelo cartão e aplica a ordem da c25. [views.py:1022](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/api/views.py:1022) |
-| `-1110` | Literal. Obtém a disputa eleita e confere a titularidade antes de ler o contador. [views.py:1103](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/api/views.py:1103) |
-| `-1164` | Literal. O JSON usa as perguntas agrupadas, o contador da eleita e a regra de correção do fio. [views.py:1162](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/api/views.py:1162) |
-| `-2542` | Literal. Importa o eleitor em lote no painel de perguntas. [views.py:2533](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/api/views.py:2533) |
-| `-2589` | Encaixado. A eleição da âncora entra depois da inclusão das decisões do Resolver e da ordenação por ID da main. A âncora usa as pendentes, como na c25. [views.py:2590](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/api/views.py:2590) |
-| `-2695` | Literal. Valida o corpo e o `chamado_id`, chama a porta de correção e traduz sua recusa. [views.py:2709](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/api/views.py:2709) |
-
-### Hunks de `test_e4c_f5_82c3c_cartao_misto.py`
-
-| Hunk do anexo | Resultado |
-|---|---|
-| `-24` | Recusado. `ERROR` e `get_messages` ficariam sem uso após a recusa de `-284`. `fb670ec07:app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:27,447` |
-| `-79` | Literal. A fixture aceita `categoria` com o mesmo padrão. [test_e4c_f5_82c3c_cartao_misto.py:84](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:84) |
-| `-95` | Literal. A fixture aceita `dia` com o mesmo padrão. [test_e4c_f5_82c3c_cartao_misto.py:100](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:100) |
-| `-114` | Literal. Adiciona o helper do POST de reabertura. [test_e4c_f5_82c3c_cartao_misto.py:119](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:119) |
-| `-145` | Literal. Usa o helper com o mesmo payload e as mesmas asserções. [test_e4c_f5_82c3c_cartao_misto.py:154](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:154) |
-| `-187` | Encaixado. O teste de travas entra antes do teste de recusa adiantada da main, preservado integralmente. [test_e4c_f5_82c3c_cartao_misto.py:199](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:199) | [nao verificado]
-| `-284` | Recusado por inteiro. Os testes chamam `_login_colab_a8`, definido no hunk `-318`, também recusado. `fb670ec07:app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:366,656` |
-| `-318` | Recusado por inteiro. O teste A8 exige que `historico` siga a data do evento. A main ordena esse campo por ID após incluir o Resolver. A reprodução em memória produziu `3, 2, 1` pela ordem A8 e `1, 2, 3` pela ordem da main. `fb670ec07:app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:699` [views.py:2593](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/api/views.py:2593) |
-
-### Hunks de `test_medida_turno_do_par.py`
-
-| Hunk do anexo | Resultado |
-|---|---|
-| `-108` | Literal. Derivações passam de 81 para 80 e B1 de 78 para 77. [test_medida_turno_do_par.py:111](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/core/tests/test_medida_turno_do_par.py:111) |
-| `-181` | Literal. Retira `_explicar_validada` do registro B1. [test_medida_turno_do_par.py:183](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/core/tests/test_medida_turno_do_par.py:183) |
-| `-260` | Encaixado. O acréscimo de duas linhas da c25 desloca a ocorrência de `724` para `726`. A ocorrência em `views_core.py` segue em `718`. [test_medida_turno_do_par.py:262](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/core/tests/test_medida_turno_do_par.py:262) |
-| `-273` | Literal. Retira o endereço de `_explicar_validada` do registro de linhas. [test_medida_turno_do_par.py:274](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/core/tests/test_medida_turno_do_par.py:274) |
-
-### Testes e RED [nao verificado]
-
-- **113 casos executados, 107 passaram e 6 pararam por falta de `django.db`.** Os 35 casos da catraca passaram pelo rito em memória documentado no arquivo. Dos 78 casos de `chamados`, 72 passaram. A contagem exclui a falha de importação da suíte do cartão e as sondas em memória. [test_medida_turno_do_par.py:28](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/core/tests/test_medida_turno_do_par.py:28) [test_e4c_f6f7_c7_sem_banco.py:76](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/chamados/tests/test_e4c_f6f7_c7_sem_banco.py:76) [test_reabertura_fantasma.py:53](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/chamados/tests/test_reabertura_fantasma.py:53) [test_e1_v5_familia.py:94](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/chamados/tests/test_e1_v5_familia.py:94) [nao verificado]
-- **Mutante do teste novo de travas.** Adicionei em memória uma chamada que trava os dois chamados antes da chamada que inclui a disputa fechada. Com consultas simuladas, o mutante inverteu a ordem e falhou na comparação. O código atual passou nessa sonda. O RED do POST completo com travas reais de PostgreSQL segue **[nao verificado]**. [fio.py:2546](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/chamados/services/fio.py:2546) [test_e4c_f5_82c3c_cartao_misto.py:241](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:241) [nao verificado]
-- **RED da catraca.** Com a versão anterior do explicador injetada em memória, a contagem voltou a 81 e a asserção que exige 80 falhou. [explicador.py:47](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/chamados/services/explicador.py:47) [test_medida_turno_do_par.py:551](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/core/tests/test_medida_turno_do_par.py:551)
-- **Pendências.** A suíte do cartão parou ao importar `django.contrib`, e os demais testes ORM ficaram sem execução. O comando do Ruff com `ruff.toml` parou com `No module named ruff`. Os três arquivos compilaram, o `git diff --check` passou e a comparação da AST preservou as asserções existentes e os blocos `try`. [test_e4c_f5_82c3c_cartao_misto.py:26](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:26) [settings_test.py:4](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/config/settings_test.py:4) [ruff.toml:4](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/ruff.toml:4) [nao verificado] [nao verificado]
-
-C26-E4C: commit=sem_commit hunks_aplicados=18 hunks_recusados=3 testes_rodados=113 [nao verificado]
-
-_10101 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10103 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
