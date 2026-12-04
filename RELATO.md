@@ -12573,6 +12573,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**04/12 17:40:58 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:361c1c7ac0 (128 car., na trilha privada)
+
 **04/12 17:24:39 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e3c3809971 (152 car., na trilha privada)
 
 **04/12 16:57:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b6ca005728 (229 car., na trilha privada)
@@ -19841,6 +19843,12 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 17:25 colhido GRADE-FONTE-EM-DADOS c10/r.rc (17:24) -- achado (construtor): cura dos 2 bloqueios do ver_c9, RED-CERTO 3 testes x 3 mutantes; commit fff5084ad na wt; inteira_c10 e ver_c10 lancados
 - 17:31 colhido GRADE-FONTE-EM-DADOS ver_c10/r.rc (17:31) -- bloqueia 2: tomada do Placar sem vinculo a rodada/arvore (bin/placar_grade.py:328) e F401 AUSENCIA em app/folha/tests/_inventario_c3_mutantes.py:15 (explica o test_ruff_zero da inteira_c9); 3 variantes vivas; c11 lancada
 - 17:32 colhido E4C-F8-FILA-POS-POUSO porta_c10/r.rc (17:31) -- verde: 3 REDs matam por assercao os mutantes ponta-final e -03 fixo; catraca 56->61; commit ae8db2e03 na wt; inteira_c10 e ver_c10 lancados
+- 17:36 colhido SMOKE-CHROMIUM-ENCERRA-0 c23/r.rc (17:34): bloqueia 2 -> commit 2ee3db0ed na wt 224732. DECIDIDO (PARADA 5): residuo do pidfd (preempcao entre a ultima prova de usuario <=10 ms e o pidfd_send_signal) = limite do kernel, aviso e nao bloqueio (o pidfd prende a instancia; pior caso = ex-membro da propria fatia) | contestavel: ver_c23 pergunta se cgroup.kill fecha a titularidade no ato. Bloqueio 2 (controle+mutantes com Node) vai a mut_c23 na imagem. PRE-APROVADO (a): canceladas inteira_c21 (pista 1204163903_ef5b4c58) e inteira_c22 (pista3 1204170605_7186c9e6), superadas. Lancadas mut_c23, inteira_c23 (pista3: 1 rodando + 2 na fila -> ~12 min < 18), ver_c23.
+- 17:38 colhido SMOKE-CHROMIUM-ENCERRA-0 mut_c23/r.rc (17:38): rc 0, node v20.19.2 na imagem, controle verde (check=True), Mortes por assercao 107/107 -> bloqueio 2 do c23 curado. Aguardam inteira_c23 e ver_c23.
+- 17:40 colhido GRADE-FONTE-EM-DADOS c11/r.rc (17:40): achado (cura) -> commit 746c81ee4 na wt 150648 (tomada vinculada a rodada+HEAD+sha da Grade, chave duplicada recusada, F401 AUSENCIA removido, 6 REDs). PRE-APROVADO (a): cancelada inteira_c10 (pista3 1204172519_fff5084a), superada. Lancadas inteira_c11 e ver_c11.
+- 17:40 superado GRADE-FONTE-EM-DADOS inteira_c10/r.rc (17:40): rc 71 = cancelamento da pista pela PRE-APROVADO (a), volta c10 superada pela c11.
+- 17:41 colhido E4C-F8-FILA-POS-POUSO ver_c10/r.rc (17:40): achado 1 -- os 3 REDs da c10 matam por assercao, catraca 61 ok, padrao Architecture Conformance Test confirmado; vivos 2 mutantes no INICIO da janela (recua 1 dia quando o dia UTC difere do civil = falso bloqueio; avanca 1 dia quando o mes UTC difere = falsa liberacao, 28/02/2026 e 29/02/2024). Lancado construtor porta_c11 para fechar a classe inicio/fim x dia/mes. PRE-APROVADO (a): cancelada inteira_c9 (pista3 1204171749_79630772); inteira_c10 sera superada pela c11.
+- 17:41 superado E4C-F8-FILA-POS-POUSO inteira_c9/r.rc (17:41): rc 71 = cancelamento PRE-APROVADO (a), volta superada pela c10/c11.
 - 16:55 opus final RESOLVER-F1: REPROVA 1 ACHADO (logs/RESOLVER-F1/final_r1/handback.md): juiz _slot_esperado com celula_id muda o veredito do acervo plantado pelo S139 sem medida do passivo (S6, S143, pergunta_viva); desenho nao muda; B3 armado ate opus final novo com ERRO-BOBO -> construtor c5 (comando de leitura medir_passivo_slot_celula; depois sombra base x wt, lista com dono L-099)
 - 16:36 push 0412-1635 lancado (75 commits, fetch ff ok); commit do RELATO depois dele
 - 16:36 PUXADA E4B-SCA-25-COBRANCA-INDEVIDA -> suite: C4 0b0c95292 sobre a main 49354a2c9 (wt-e4b-sobre-main-163536, ensaio 8bf7461b6), inteira_c4m lancada
