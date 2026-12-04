@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 17:50** · publicado em **04/12/2026 17:50** (UTC-3)
+> Ultima resposta processada: **04/12/2026 17:58** · publicado em **04/12/2026 17:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 17:58 · sessao 69852902a8b0 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
+
+A c12 vincula a tomada a um UUID novo por emissão do RELATO, ao HEAD completo da árvore de origem e ao SHA-256 dos bytes da Grade que a própria raspagem conferiu. A tomada e o arquivo de identidade precisam coincidir com esses valores. `bin/relato.sh:96` · `bin/placar_grade.py:355` · `bin/placar_grade.py:605`
+
+**Havia escrita pública antes da recusa.** Na c11, o ensaio registrou a reescrita do RELATO retido, CODEX-ESTADO, Inventário e a criação do diretório dos mapas antes do `rc 1`. Na c12, a validação da tomada acontece em área temporária antes dessas operações. `bin/tests/test_grade_publicada.py:466` · `bin/relato.sh:113` · `bin/relato.sh:153` · `bin/relato.sh:164` · `bin/relato.sh:196` · `bin/relato.sh:228`
+
+O `censo` e o gerador passaram a ler a mesma etiqueta. O caso `CMP-16` entrou na contagem exata de 65 métodos e o comando terminou com `rc 0`. `app/folha/tests/_inventario_bateria.py:19` · `app/folha/tests/_inventario_c3_mutantes.py:104` · `app/folha/tests/_inventario_c3_mutantes.py:141` · `bin/gerar_inventario.py:231` · `bin/tests/test_grade_fonte_em_dados.py:731`
+
+### REDs e mutantes locais
+
+Na c11, as três trocas de vínculo retornaram `rc 0`, o teste de ordem detectou escrita pública e o censo falhou em `CMP-16`. Na c12, esses testes passaram. Cada um dos 13 mutantes abaixo produziu uma falha de asserção e zero erros de execução no teste indicado. `app/r.md:14` · `app/r.md:16`
+
+| Mutante | O que o teste detectou | [nao verificado]
+| --- | --- |
+| Ignora o SHA-256 dos bytes conferidos | Aceita a troca conjunta do JSON e do Markdown da Grade. `bin/tests/test_grade_publicada.py:418` |
+| Ignora o HEAD da árvore de origem | Aceita outro HEAD com o mesmo prefixo de nove caracteres. `bin/tests/test_grade_publicada.py:431` |
+| Volta a usar o nome do temporário como id | A rodada das 11h aceita os arquivos das 10h com o mesmo temporário, HEAD e Grade. `bin/tests/test_grade_publicada.py:439` |
+| Ignora o id recebido do RELATO e mantém a igualdade entre os JSONs | A tomada e a identidade das 10h passam juntas na rodada das 11h. `bin/tests/test_grade_publicada.py:439` |
+| Ignora o HEAD apenas na comparação entre os JSONs | Uma tomada de outro HEAD passa com o id atual. `bin/tests/test_grade_publicada.py:405` |
+| Ignora o SHA-256 apenas na comparação entre os JSONs | Uma tomada com SHA alterado passa. `bin/tests/test_grade_publicada.py:449` |
+| Aceita duplicatas só no arquivo de identidade | A segunda chave `head` sobrescreve a primeira e a tomada passa. `bin/tests/test_grade_publicada.py:457` |
+| Substitui uma tomada ilegível pela identidade privada com medição nula | A tomada com byte inválido passa. `bin/tests/test_grade_publicada.py:463` |
+| Restaura a raspagem depois das primeiras escritas públicas | O destino recebe operações antes do `rc 1`. `bin/tests/test_grade_publicada.py:466` |
+| Remede só quando a medição começa com zero | Publica `19` em vez de `007`. `bin/tests/test_grade_publicada.py:517` |
+| Colapsa só U+2028 consecutivos | Produz `A B` em vez de `A  B`. `bin/tests/test_grade_publicada.py:513` |
+| Ignora só os blocos `<section>` e seus fechamentos | Aceita o marcador dentro da seção. `bin/tests/test_grade_publicada.py:571` |
+| Volta a derivar a classe do nome do método | O censo retorna `rc 1` em `CMP-16`. `bin/tests/test_grade_fonte_em_dados.py:731` |
+
+Passaram **37 testes do Placar, 34 de publicação, 4 do Inventário e `bash -n`**. A conferência byte a byte contou **469 obras e 0 recusas**. `bin/tests/test_placar_grade.sh:8` · `bin/tests/test_grade_publicada.py:604` · `bin/tests/test_inventario_gerador.sh:4` · `bin/relato.sh:1`
+
+Entregues [app/r.md](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:1) e [app/msg_c12.txt](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/msg_c12.txt:3). Sem commit, com o HEAD da cópia na base `746c81ee4`. `app/r.md:40`
+
+Ruff, suíte integral, certificação pelo Code, verificação do Opus e execução em produção [nao verificado]. [nao verificado]
+
+## 04/12 17:55 · sessao 52a8331a9afd · E4C-F8-FILA-POS-POUSO · verificador · origem=Code
+
+RESUMO: achado 1 | proximo: selar as bordas remanescentes, rodar a suíte integral e encaminhar ao Opus final | onde: app/chamados/management/commands/backfill_fio_morto_e4b.py:195  
+leis lidas:
+
+LEI-AKITA 1/2/4/5, MÃO ÚNICA, L-123, L-113 × DINHEIRO 2, QUATRO-0412-1310 item 2, RED-CERTO e SUITE-ANTES-DO-OPUS. `CLAUDE.md:11–23,57–65,155–164` `app/docs/LEIS.md:144,155–156` `app/docs/PROMPTS.md:3494` `.claude/skills/cura-e-selos/SKILL.md:13–19,38–48`
+
+**1. Os dois mutantes da c10 morreram por asserção.** Repeti em memória. A c10 reconstruída passou 19/19 e a c11 passou 26/26. Cada mutante produziu **2 falhas de asserção e 0 erros**. `app/chamados/tests/e4_catracas.py:4–9` `app/chamados/tests/test_e4_backfill_porta_c3.py:723–828`
+
+- **Recuar o início quando muda o dia UTC.** Em 23/09/2026 às 22h30 −03, corte 21, entrou 20/09. Em 30/09 à mesma hora, corte 31→28, entrou 27/09. Os dois `assertNotIn` falharam pela recusa de 09/2026. Com corte 1→2, reproduzi o mesmo efeito no início em 04/09 às 22h30, quando entrou 01/09. Os REDs gravados para 1→2 exercitam o **fim** da janela. `app/chamados/tests/test_e4_backfill_porta_c3.py:806–816,835–848` `app/ponto/janelas.py:24–33,50–51`
+- **Avançar o início quando muda o mês UTC.** Em 28/02/2026 às 22h30 −03, corte 27, saiu 26/02. Em 29/02/2024 à mesma hora, corte 28, saiu 27/02. Eram os únicos dias guardados nas respectivas janelas. Os dois `assertIn` falharam pela ausência das recusas nominais de fevereiro. `app/chamados/tests/test_e4_backfill_porta_c3.py:818–828` `app/chamados/management/commands/backfill_fio_morto_e4b.py:151–173`
+
+**2. A catraca passou de 61 para 71 pelas dez asserções novas.** Reverti o delta em memória e conferi os blobs contra o anexo. A comparação por AST preservou as nove chamadas de asserção da catraca e todas as anteriores da porta, incluindo as chamadas de mock. A igualdade aceitou 71, recusou 61, 70 e 72, e aceitou C4v7 com 66. `app/chamados/tests/test_e4c_f5_duble_conforme.py:24–37,41–90` `app/chamados/tests/test_e4_backfill_porta_c3.py:723–848`
+
+**3. Ainda há mutantes vivos nas duas pontas.** Os oito deslocamentos de ±1 dia condicionados à divergência de dia ou mês falharam por asserção. Os quatro abaixo passaram individualmente nos 26 testes da porta. Os contraexemplos usam guardas e exportação simuladas. `app/chamados/tests/test_e4_backfill_porta_c3.py:737–753,779–848` `app/chamados/management/commands/backfill_fio_morto_e4b.py:151–173,193–196`
+
+- **Virada de ano.** Avançar só o fim quando diverge o ano UTC fez a janela de 31/12/2026, das 21h às 23h59 −03, ganhar **02/01/2027**. No apply de janeiro, corte 1→2, a fonte emitiu `segue_sem_porta` e o mutante recusou por **02/2027**. A classificação dos 180 minutos confirmou que, nos cortes brutos 28/29/30/31, 02/01 ainda pertence a janeiro. Avançar só o início na mesma virada também sobreviveu. Com corte 31→28, sumiu a consulta de **29/12**, e a saída continuou `segue_sem_porta`. `app/ponto/janelas.py:24–33,50–63` `app/ponto/signals.py:108–117` `app/chamados/management/commands/backfill_fio_morto_e4b.py:151–163,193–196`
+- **Horário de verão.** Subtrair 48 h em UTC antes de converter para a data local levou o início de **03/11 para 02/11** na batida de 05/11/2018 às 00h30 −02, corte 3, e gerou falsa recusa de **11/2018**. Somar 24 h em UTC levou o fim de **04/11 para 05/11** na batida de 03/11/2018 às 23h30 −03, corte 5, e gerou falsa recusa de **12/2018**. `app/ponto/turnos.py:45–48` `app/ponto/signals.py:115–117` `app/chamados/management/commands/backfill_fio_morto_e4b.py:151–173,193–196`
+
+**4. O delta realiza `Architecture Conformance Test`, como informa o anexo do construtor.** Os REDs exercitam a composição entre o juiz do dia civil, a janela compartilhada com o recálculo e a guarda consultada pelo apply. A presença literal da linha LEI-AKITA no corpo do commit fica [nao verificado]. `app/docs/GLOSSARIO.md:15` `app/ponto/signals.py:19–28,108–117` `app/chamados/management/commands/backfill_fio_morto_e4b.py:140–173,181–196`
+
+Suíte Django integral, integração ORM e estado de produção [nao verificado]. A suíte canônica grava o arquivo de ambiente de teste. O Opus final segue obrigatório após a íntegra verde. `bin/suite.sh:815–817` `bin/recursos.sh:134–137` `CLAUDE.md:155–164` `.claude/skills/cura-e-selos/SKILL.md:42–48`
 
 ## 04/12 17:50 · sessao fe7b76f2e65f · RESOLVER-F1 · construtor · origem=Code
 
@@ -410,25 +467,4 @@ cd /home/ronald/wt-codex-os6-botao-do-dia-145818
 bash bin/suite.sh --dir "$PWD" --only "folha.tests.test_os6_botao_do_dia_c6.PainelAusenciaTest.test_RED_template_so_renderiza_os_dois_formularios_quando_pode_decidir colaboradores.tests.test_retrato_no_drawer"
 ```
 
-## 04/12 17:05 · sessao f5ffe408d571 · RESOLVER-F1 · construtor · origem=Code
-
-Implementei `medir_passivo_slot_celula`. O comando percorre todas as perguntas materializadas com célula no schema selecionado, em transação PostgreSQL somente leitura. O TSV inclui os IDs, o veredito do juiz real do S6, a passagem pela guarda de lastro do S143 e o dono do chamado. Os imports de domínio foram conferidos em `0412f05caf`. [Comando](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/management/commands/medir_passivo_slot_celula.py:18) · [Compatibilidade com a base](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:12)
-
-Na fixture em memória, com duas perguntas, só a linha plantada pela troca S139 mudou. As divergências entre juiz e lavra passaram de **0 para 1**, e as passagens pela guarda S143, de **2 para 1**. [Fixture e resultado](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:24)
-
-- **Mutantes do TSV:** substituir o juiz pelo veredito lavrado ou fixar a guarda S143 em `sim` derrubou a asserção das linhas e do total. [Teste TSV](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/tests/test_medir_passivo_slot_celula.py:59) [nao verificado]
-- **Mutantes de leitura pura:** retirar `READ ONLY` fez o dublê devolver `off`. Inserir um `UPDATE ... WHERE FALSE` antes da transação fez a contagem detectar uma query de escrita. [Teste de leitura pura](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/tests/test_medir_passivo_slot_celula.py:74) [nao verificado]
-
-A execução Django/PostgreSQL e o DIFF do acervo na sombra seguem **[nao verificado]**. O Python local parou no import de `django.core`. A entrega ficou sem commit, com o relato e a mensagem LEI-AKITA na cópia. [Bloqueio e próximo passo](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:17) · [Mensagem de commit](/home/ronald/wt-codex-resolver-f1-124621/app/msg_c5.txt:7) [nao verificado]
-
-Observação preexistente do anexo 1, fora da c5. O despacho de corrigir, devolver e validar hora pelo Resolver segue sem `pode_agir_chamado`. [Observação](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:28)
-
-## 04/12 17:04 · sessao fc5110cbbe0c · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
-
-A c22 está aplicada na cópia. O recorte local passou com **79 testes**, **3.685 fontes censadas**, **zero acusações** e **30 comandos indeterminados em produção**, no teto de 30. [r.md](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:43) [nao verificado]
-
-O vigia usa o mesmo `pidfd` do TERM ao KILL e dá 20 segundos próprios a cada titular novo. O kernel impede que a reciclagem de PID redirecione o sinal. Permanece a janela em que o mesmo processo vivo pode soltar o flock entre a leitura e o sinal. Um herdeiro de molde antigo, sem FD 8 e sem prova anterior de origem, ainda pode deixar a trava ocupada. [r.md](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:6)
-
-**91 de 93 mutantes morreram por asserção**, incluindo os **20 novos**. Os dois restantes pararam por falta de Node. O controle com Node, a suíte inteira e a certificação pelo Code e pelo opus ficam [nao verificado]. O relatório descreve cada mutante, e a mensagem LEI-AKITA está pronta para o commit pelo Code. [r.md](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:39) · [msg_c22.txt](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/msg_c22.txt:3) [nao verificado]
-
-_10386 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10388 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
