@@ -1,7 +1,95 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 12:53** · publicado em **04/12/2026 12:55** (UTC-3)
+> Ultima resposta processada: **04/12/2026 12:59** · publicado em **04/12/2026 13:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 12:59 · sessao 559fec130d7f · RAZAO-DA-SOBRA · verificador · origem=Code
+
+RESUMO: bloqueia 3 | proximo: comprovar os contratos de c8/c9, identificar a falha esperada do GREEN e sanar a derivacao dos abertos por dia | onde: app/ponto/services/espelho.py:385
+
+O bloqueio de `final_espelho_c10` **continua aberto**. A c12 comprovou as 15 quedas do `RED_base` e as 35 quedas dos **17 mutantes**. Restam três pontos: cobertura dos contratos de c8/c9, identificação da falha esperada do `GREEN_c11` e leitura dos abertos por dia a partir da apuração. `laudo.md:7` · `RED_base.log:5` · `mut.json:3–19` · `GREEN_c11.log:20` · `app/docs/PROMPTS.md:3225` · `app/ponto/services/espelho.py:381`
+
+### 1. RED_base — 15 de 15 quedas pela asserção esperada
+
+O recibo executou 12 testes e registrou 15 falhas, contando os subtestes. Cada traceback termina em `AssertionError` na asserção abaixo. São zero quedas por `ImportError`, `AttributeError` ou `TypeError`. A foto `59b24407` parte de `51d0eb9fd` e repõe nos 24 caminhos alterados o conteúdo ou a ausência da base `0d867ae71`, preservando os testes do HEAD. `RED_base.log:2–18` · `placar_red_c11.txt:1–16`
+
+| Teste ou subteste | Quedas | Asserção que caiu | [nao verificado]
+|---|---:|---|
+| `test_RED_carimbo_txt_le_turnos_gravados_em_ambos_os_sentidos` | 1 | Travas de aprovação invertidas em relação ao gravado. `test_razao_sobra_c6_txt_sem_banco.py:59` |
+| `test_RED_card_diario_le_o_espelho_com_zero_gravado_e_com_ft` | 2 | Card marca aberto com `publicado=False` e fechado com `publicado=True`. `test_espelho_app_aberto_publicado_sem_banco.py:64` | [nao verificado]
+| `test_RED_justificativas_le_os_abertos_publicados_em_cada_mes` | 1 | Lista traz a entrada de dezembro no lugar da publicada em novembro. `test_espelho_app_aberto_publicado_sem_banco.py:101` | [nao verificado]
+| `test_grava_so_o_turno_que_a_sobra_nao_cobre` | 1 | Gravou 2, esperado 1. `test_razao_sobra_fechamento.py:98` |
+| `test_v3_cartao_da_celula_le_sobras_pela_porta` | 1 | O cartão acessa a chave crua `orfas`. `test_razao_sobra_porta_pdf.py:177` · `test_razao_sobra_porta_pdf.py:180` |
+| `test_v3_coletor_pdf_le_ocorrencias_em_vez_das_horas_cruas` | 1 | O coletor do PDF acessa a chave crua `orfas` em dois pontos. `test_razao_sobra_porta_pdf.py:177` · `test_razao_sobra_porta_pdf.py:183` |
+| `test_RED_classificador_por_hora_foi_aposentado` | 1 | A inspeção da árvore sintática encontra `classificar_orfas`. `test_razao_sobra_c11_sem_banco.py:671` |
+| `test_RED_espelho_repassa_a_folha_o_mesmo_agora_de_montar_dias` | 1 | A folha recebe `None` no lugar do mesmo `agora`. `test_razao_sobra_c11_sem_banco.py:687` |
+| `test_foto_antes_do_horizonte_com_impressao_vencida_sem_fato_novo` | 1 | Ata e impressão foram alteradas antes do horizonte, sem fato novo. `test_c7_razao_sobra_sem_banco.py:142` |
+| `test_horizonte_invalida_a_impressao_v4_e_lavra_a_razao` | 1 | Lavrou 0 vezes, esperado 1 após o horizonte. `test_c7_razao_sobra_sem_banco.py:150` |
+| `test_coletores_deixam_o_gravado_prevalecer` | 3 | A inspeção encontra derivação antecipada do total em `montar_dias`, `espelho_do_colab` e `_coletar_dados_espelho`, cada qual em seu subteste. `test_selo_turnos_abertos_gravados.py:88` |
+| `test_so_o_escritor_deriva_o_total_mensal` | 1 | O escritor atribui `turnos_abertos` sem passar pelo juiz único. `test_selo_turnos_abertos_gravados.py:128` |
+
+### 2. Mutantes e cobertura das curas
+
+Conferi os 17 commits dos recibos contra o HEAD. Os diffs correspondem às substituições de `mut.json`, inclusive a volta literal do cadastro de c10. O total correto é **17**, com **35 `AssertionError`** nos testes nomeados. Os cinco `REC_*` são rodadas adicionais e somam oito falhas pela asserção esperada. `mut.json:3–19` · `placar_red_c11.txt:17–30` · `MUT_pendente_tela_impressao_antiga.log:2–3` [nao verificado]
+
+| Recibo `MUT_*.log` | Falhas | Alteração conferida e asserção que a matou |
+|---|---:|---|
+| `MUT_export_le_online` | 1 | Export ignora o mapa gravado. O teste do TXT vê as travas invertidas. `app/folha/export.py:934` · `test_razao_sobra_c6_txt_sem_banco.py:59` |
+| `MUT_views_sem_gravados` | 1 | View deixa de passar o mapa ao export. Cai a mesma asserção do TXT. `app/folha/views.py:222` · `test_razao_sobra_c6_txt_sem_banco.py:59` |
+| `MUT_cartao_zero_ignorado` | 1 | Zero deixa de limpar as datas candidatas. O PDF mantém um dia em aberto. `app/relatorios/cartao_pela_celula.py:354` · `test_razao_sobra_c11_sem_banco.py:248` |
+| `MUT_cartao_sem_fe_perde_gravados` | 2 | Sem rubricas online, perde o total gravado. Tela e PDF devolvem 1 nos cenários de 0 e 3. `app/relatorios/cartao_pela_celula.py:65` · `test_razao_sobra_c11_sem_banco.py:244` |
+| `MUT_calendario_sem_abertos` | 1 | Calendário descarta a lista publicada. A FT chega à palavra do dia com `em_aberto=False`. `app/colaboradores/services/calendario.py:586` · `test_razao_sobra_c11_sem_banco.py:310` |
+| `MUT_espelho_zero_nao_limpa` | 3 | Zero deixa de vetar as marcações do dia. Caem tela, PDF e o cenário sem rubricas online. `app/ponto/services/espelho.py:1336` · `test_razao_sobra_c11_sem_banco.py:386` · `test_razao_sobra_c11_sem_banco.py:248` |
+| `MUT_montador_ignora_grade_viva` | 6 | Some a sobra da grade quando falta foto. Caem o veto no escritor e nos leitores, o vínculo por PK, a recuperação após remapeamento, os dois formatos de ata e a marcação de órfã no PDF. `app/escala/services/leitor_celula.py:267` · `test_razao_sobra_c11_sem_banco.py:421` · `:755` · `:651` · `:461` · `:449` |
+| `MUT_cartao_total_do_online` | 6 | O total online `2` substitui o gravado `0` ou `3`. Caem os seis subtestes de cartão, tela e PDF, pela linha aberta ou pelo total. `app/relatorios/cartao_pela_celula.py:67` · `test_razao_sobra_c11_sem_banco.py:386` · `:390` |
+| `MUT_cartao_descarta_total_sem_rubricas_online` | 2 | A falta de rubricas descarta o gravado. Tela e PDF devolvem `(1, 1)` para gravado `0` e `3`. `app/relatorios/cartao_pela_celula.py:348` · `test_razao_sobra_c11_sem_banco.py:244` |
+| `MUT_pdf_total_so_das_linhas` | 3 | PDF reconta as linhas impressas. Devolve 1 onde o resumo publicado pede 2 ou o gravado pede 3. `app/relatorios/pdf_espelho.py:522` · `test_razao_sobra_c11_sem_banco.py:264` · `:390` · `:244` |
+| `MUT_pdf_datas_sem_recorte` | 2 | Datas de turno aberto e de furo entram sem linha impressa. Os dois testes acusam a data extra. `app/relatorios/pdf_espelho.py:526` · `test_razao_sobra_c11_sem_banco.py:265` · `:288` |
+| `MUT_api_card_le_geometria` | 2 | Card volta à geometria. Os dois subtestes acusam a inversão do publicado. `app/api/views.py:1393` · `test_espelho_app_aberto_publicado_sem_banco.py:64` |
+| `MUT_api_kpi_reconta_periodos` | 1 | API reconta `periodos + periodos_ft`. O KPI devolve 1 com publicação zero. `app/api/views.py:1442` · `test_espelho_app_aberto_publicado_sem_banco.py:63` |
+| `MUT_api_justificativas_so_mes_atual` | 1 | A janela começa no mês atual. A entrada publicada no mês anterior some. `app/api/views.py:2023` · `test_espelho_app_aberto_publicado_sem_banco.py:101` |
+| `MUT_calendario_nao_repassa_carga` | 1 | A grade deixa de receber a carga da janela. A chamada registrada mantém o instante e perde `carga`. `app/colaboradores/services/calendario.py:354` · `test_razao_sobra_c11_sem_banco.py:56` |
+| `MUT_carga_sem_vespera` | 1 | A carga perde a véspera. A consulta começa em 08/11, esperado 07/11. `app/ponto/turnos.py:3069` · `test_razao_sobra_c11_sem_banco.py:90` |
+| `MUT_pendente_tela_impressao_antiga` | 1 | O cadastro volta a apontar para uma expressão removida. O teste acusa a referência obsoleta. É a regra estrutural de c10. `app/core/juizes.py:911` · `app/core/tests/test_contract_juiz_tela.py:34–38` |
+
+**BLOQUEIA 1 — contratos de c8/c9 sem mutante comprovado.**
+
+- **c7.** Há mutante morto para card da API, recorte das datas do PDF e preservação do total publicado. O C15 exige o total gravado mesmo quando a sobra veta o aviso da linha. `app/api/views.py:1399` · `app/relatorios/pdf_espelho.py:522–527` · `app/ponto/tests/test_razao_sobra_leitores.py:187–201`
+- **c8.** Há prova para justificativas entre meses, recorte do PDF e consumo da lista pelo calendário. `REC_calendario` também restaura a chamada anterior e cai na asserção da FT. A retirada isolada da chamada ao publicador comum `_publicar_abertos_apurados` e da leitura do zero gravado no ramo `somente_abertos` do calendário segue **[nao verificado]**. O teste da FT força `competencia_do_periodo` a devolver `None`, então a queda dele não prova esse ramo com fechamento. `mut.json:7–18` · `REC_calendario.log:5` · `app/ponto/services/espelho.py:400–412` · `app/ponto/services/espelho.py:647` · `app/relatorios/cartao_pela_celula.py:319–322` · `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:290–311`
+- **c9.** A volta ajustou testes. `MUT_api_card_le_geometria` comprova a regra funcional do card no teste sem banco. A morte dos próprios contratos ajustados em c9 para `api_espelho_v2 → _espelho_do_mes → espelho_do_colab` e `montar_dias → _publicar_abertos_apurados → juiz` segue **[nao verificado]**. `MUT_api_card_le_geometria.log:7` · `app/api/tests/test_r4_par6_app_le_a_tela.py:62–70` · `app/ponto/tests/test_impar_em_aberto.py:87–101`
+- **c10.** Coberta. `REC_cadastro` e `MUT_pendente_tela_impressao_antiga` restauram a âncora antiga e caem no contrato de que a impressão cadastrada deve existir no código. `REC_cadastro.log:5` · `MUT_pendente_tela_impressao_antiga.log:7` · `app/core/juizes.py:911` · `app/core/tests/test_contract_juiz_tela.py:34–38`
+
+### 3. GREEN_c11
+
+**BLOQUEIA 2 — identidade e causa da falha esperada.** O recibo do HEAD registra 470 testes, `rc=0` e um `expected failure` anônimo. O candidato no código é `test_RED_c7_borda_20_21_com_troca_6x1_para_12x36`, um `@expectedFailure` preexistente de `FERIADO-L097-MOTOR`. Ele cobra a atribuição das horas e da dobra do feriado na fronteira entre as competências 11 e 12, quando a escala muda de 6x1 para 12x36. É uma falha esperada documentada. Que seja o `x` desta execução e que tenha caído na asserção de rubricas segue **[nao verificado]**. `GREEN_c11.log:2–3` · `GREEN_c11.log:18–27` · `app/ponto/tests/test_feriado_um_juiz.py:1090–1107` · `app/docs/RELATO.md:16032`
+
+### 4. Leitores no HEAD
+
+**BLOQUEIA 3 — marcações por dia ainda derivadas.** O fechamento conta `periodos + periodos_ft` pelo juiz e persiste o inteiro `FechamentoMensal.turnos_abertos`. Para a competência com registro, o cartão lê esse inteiro, a tela o aplica, o PDF o copia da tela e a API lê o mesmo resumo. Para janela livre ou sem registro, a tela soma os abertos apurados na janela. `app/ponto/services/fechamento.py:1152–1158` · `app/ponto/services/fechamento.py:1308` · `app/ponto/models.py:432` · `app/relatorios/cartao_pela_celula.py:50–67` · `app/relatorios/cartao_pela_celula.py:348–350` · `app/ponto/services/espelho.py:1332–1344` · `app/relatorios/pdf_espelho.py:522` · `app/api/views.py:1442`
+
+As **datas e entradas** vêm de uma nova apuração pelo mesmo juiz. O zero gravado limpa as marcações da competência. Com gravado positivo, a tela mantém as entradas apuradas e o PDF e a API as consomem. O calendário também chama `autoridade_do_periodo` pela porta do espelho e usa o gravado como veto quando é zero. O próprio C15 cobra um cenário com **total gravado 1 e aviso diário ausente**. A ocorrência dessa divergência em produção segue **[nao verificado]**. `app/ponto/services/espelho.py:381–412` · `app/ponto/services/espelho.py:1336–1344` · `app/relatorios/pdf_espelho.py:497–502` · `app/api/views.py:1393–1400` · `app/api/views.py:2026–2035` · `app/colaboradores/services/calendario.py:580–586` · `app/relatorios/cartao_pela_celula.py:319–322` · `app/relatorios/cartao_pela_celula.py:354–355` · `app/ponto/tests/test_razao_sobra_leitores.py:187–201`
+
+Há ainda uma contagem independente na tela **Extrato parcial**. Ela monta pares de batidas e conta os pares sem saída para exibir `turnos_abertos`. Esse caminho já existe na base. `app/relatorios/urls.py:18` · `app/relatorios/views.py:574–580` · `app/relatorios/views.py:598` · `app/templates/relatorios/extrato_parcial.html:79–80`
+
+## 04/12 12:59 · sessao d3bca49a10cf · SUITE-POR-IMPACTO · construtor · origem=Code
+
+A cura c11 está na cópia. `classe_inteira` encaminha à INTEIRA arquivos do app que não são Python quando o mapa aponta um leitor exato ou curinga. O teste reproduz a retirada da entrada da quarentena citada no laudo. O mapa agora registra `F *` para `call_command`, rejeita `impacto-v5` e gera `concurrency = multiprocessing,thread`. [Seleção](/home/ronald/wt-codex-suite-por-impacto-075316/bin/suite_impacto.py:119) · [Quarentena](/home/ronald/wt-codex-suite-por-impacto-075316/bin/tests/test_suite_impacto.py:401) · [Mapa](/home/ronald/wt-codex-suite-por-impacto-075316/bin/suite_impacto_mapa.py:257) · [Coverage](/home/ronald/wt-codex-suite-por-impacto-075316/bin/suite_impacto_mapa.py:465) [nao verificado]
+
+**RED-CERTO local.** Oito casos falharam no HEAD `889706b69c5eca22909ee81953637c1ba7f1c9ee`. Com a cura, os 63 testes do selo passaram pela raiz da cópia. [r.md](/home/ronald/wt-codex-suite-por-impacto-075316/bin/r.md:13)
+
+- Apagar a classificação nova e restaurar a continuação antiga fez seis testes voltarem a receber recorte, incluindo a quarentena. [r.md](/home/ronald/wt-codex-suite-por-impacto-075316/bin/r.md:17) [nao verificado]
+- Retirar `call_command` da emissão de `F *` voltou a dispensar o manual. Remover `,thread` fez o teste do rc falhar. Voltar para `impacto-v5` fez o seletor aceitar o mapa antigo. Os três mutantes deram `rc=1`. [r.md](/home/ronald/wt-codex-suite-por-impacto-075316/bin/r.md:18) [nao verificado]
+- Apagar a linha `LEI-AKITA` da mensagem proposta fez a checagem local de formato falhar. A mensagem completa cita o c5. [r.md](/home/ronald/wt-codex-suite-por-impacto-075316/bin/r.md:9) · [Mensagem do commit](/home/ronald/wt-codex-suite-por-impacto-075316/bin/msg_commit.c11:10) [nao verificado]
+
+**Bloqueia 1.** O commit c11 ficou pendente pela restrição do brief e pelo diretório Git fora das raízes graváveis. A suíte inteira e a certificação ficam com a sessão [nao verificado]. O item `mapa.tsv` sem escritor está registrado na fila. [Pendência](/home/ronald/wt-codex-suite-por-impacto-075316/bin/r.md:24) · [Fila](/home/ronald/wt-codex-suite-por-impacto-075316/bin/r.md:26) [nao verificado]
+
+## 04/12 12:59 · sessao 66e0c800c19b · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+A pré-marcação sem marcos agora expira o estado aberto quando a volta da pausa ultrapassa **26h desde a entrada**. O fechamento usa o mesmo teto, e as guardas de 3h e 14h continuam no pareador. [app/ponto/turnos.py:402](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/turnos.py:402)
+
+O RED falhou na base e passou com a cura em memória. A entrada das 08h ficou no mesmo dia com e sem a entrada remota, e o par de 24h10 ficou no dia da entrada. O mutante removeu a expiração e tornou o carimbo incondicional após as guardas de 3h e 14h. As duas falhas voltaram. [app/r.md:38](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:38) [nao verificado]
+
+A execução dos dois módulos Django parou na importação de `django.core`. A suíte e a certificação seguem [nao verificado]. A entrega ficou no diff da cópia, sem commit, conforme a proibição do brief. [app/r.md:58](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:58) · [app/r.md:9](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:9) [nao verificado]
 
 ## 04/12 12:53 · sessao ff25e19c1207 · TELA-LINK-CALENDARIO · construtor · origem=Code
 
@@ -498,142 +586,4 @@ A grade real manteve **469 obras lidas, 0 recusas e 67 complementos**. O selo in
 
 O commit ficou pendente porque os metadados Git da worktree estão fora das raízes graváveis. A mensagem está pronta no relato, com a linha `LEI-AKITA` e o coautor solicitado. Certificação pelo Code e laudo do opus [nao verificado]. [app/docs/INVENTARIO-GERADOR/r.md:29](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:29) [nao verificado]
 
-## 04/12 12:11 · sessao 285426ec62ef · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: bloqueia 2 | proximo: o Code roda o recorte autorizado e registra o commit | onde: app/chamados/tests/test_e4c_f5_duble_conforme.py:22
-
-Atualizei o pino de **138 para 142** com o comentário pedido. “Igual ao main” é a igualdade com a contagem histórica registrada a partir de `eb1e49c1e`, acrescida das mudanças documentadas. O selo conta por AST os `assert` e as chamadas `self.assert*` de cada módulo listado. Os quatro asserts da f8 conferem o turno aberto e sua visibilidade antes, no instante e depois da entrada. [Pino e contador](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/chamados/tests/test_e4c_f5_duble_conforme.py:14) [Teste da f8](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/chamados/tests/test_e3_degrau_dono_e_porta.py:773)
-
-- **RED e mutantes.** Em `unittest`, os dois testes de contagem extraídos do selo reproduziram `142 != 138` antes da edição e passaram após o ajuste. Remover em memória cada um dos quatro asserts, um por vez, fez o selo falhar com `141 != 142`. O teste da f8 também passou isoladamente e falhou na consulta anterior à entrada quando removi em memória o filtro `ate < entrada_sintetica`. [Selo](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/chamados/tests/test_e4c_f5_duble_conforme.py:79) [Filtro do dublê](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/chamados/tests/e3_lu3_apoio.py:83) [nao verificado]
-- **Suite oficial pendente.** `suite.sh --seco` aceitou os dois módulos. O recorte real usa SSH ou Docker, vedados no brief. A tentativa direta com `unittest` reportou dois erros de importação por falta de `django.test` e `django.utils`. [Seleção](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/bin/suite.sh:330) [Rota SSH](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/bin/suite.sh:482) [Rota Docker](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/bin/suite.sh:870) [Importação do selo](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/chamados/tests/test_e4c_f5_duble_conforme.py:8) [Importação do juiz](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/chamados/juizes.py:8) [nao verificado]
-- **Commit pendente.** A cópia segue em `53f2fa81c`, com a edição no arquivo de teste. O índice da worktree fica fora de `app/` e `bin/`, onde a sessão permite escrita. Segue a mensagem no formato do repositório. [Arquivo alterado](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/chamados/tests/test_e4c_f5_duble_conforme.py:21) [Formato LEI-AKITA](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/CLAUDE.md:57)
-
-```text
-DIA-DA-BATIDA-JUIZ-UNICO f9: atualiza pino do selo para 142 asserts
-
-LEI-AKITA: origem=ASSERTS_MAIN, testemunha=_contar_asserts sobre test_e3_degrau_dono_e_porta.py, RED=test_contagem_dos_asserts_igual_ao_main (142 != 138), quem-mais-le=teste de contagem do selo, juizes novos=0, padrao=n/a (instrumento) [nao verificado]
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-```
-
-## 04/12 12:09 · sessao 3ec22e738be2 · CLAUDE-MD-ENXUTO-3 · censo · origem=Code
-
-RESUMO: achado | proximo: opus construtor do corte de historia | onde: CLAUDE.md:256
-
-**CLAUDE-MD-ENXUTO-3 — brief de censo.** A cópia tem **27.331 B em 262 linhas**. O corte inventariado estima retirar **2.004 B brutos** e repor **560 B** em ponteiros e texto operativo. A economia projetada é de **1.444 B**, para **25.887 B**, ainda **8.887 B acima** do alvo de **17.000 B**. O SHA `c805a2c0a` consta no RELATO. A cópia veio sem metadados Git para confirmá-lo. A meta conjunta de `Memory files <= 12k` depende de nova leitura do `/context`. CLAUDE.md:1-262, app/docs/RELATO.md:18893, app/docs/RELATO.md:18899, app/docs/PROMPTS.md:3490, [nao verificado]
-
-leis lidas:
-
-- **Manutenção deste arquivo.** A regra de todo turno fica na raiz. Rito e lei pontual ficam na skill do gatilho. Atualizar a regra onde ela mora e, em caso de mudança de arquivo, atualizar a tabela no mesmo commit. Regra morta vai a `LAPIDES.md` com ponteiro. Regra viva permanece. CLAUDE.md:256-262 [nao verificado]
-- **DOSSIE-ANTES-DO-CONSTRUTOR.** Brief com censo de leitores e escritores, leis com `arquivo:linha`, decisões e perguntas de lei. .claude/skills/fila-e-dossie/SKILL.md:32-34, bin/disjuntor.py:2588-2593, bin/disjuntor.py:2678-2704
-
-escritores:
-
-- **`CLAUDE.md` da raiz.** O despacho atribui a edição ao **opus construtor**. O nome completo da worktree no RELATO é `wt-claudemd-enxuto3-115801`. A manutenção é feita no arquivo onde a regra mora. O wrapper protege `CLAUDE.md` por `p_claudemd`. Gerador dedicado para o original [nao verificado]. app/docs/RELATO.md:18892-18893, CLAUDE.md:243-262, bin/codex_pergunta.sh:255-272
-- **`CLAUDE.md` da publicação.** `bin/relato.sh` passa `"$RAIZ/CLAUDE.md:CLAUDE.md"` a `bin/raspar_publico.py`, que lê, mascara, confere e regrava no destino `hasner-relato`. `relato.sh` inclui a cópia no `git add` e no pathspec do commit. bin/relato.sh:22-28, bin/relato.sh:125-157, bin/raspar_publico.py:19-40
-- **`bin/tests/claude_md_regras.ref`.** O cabeçalho do selo documenta a geração inicial de `git show <HEAD de antes>:CLAUDE.md` com o mesmo extrator `_regras`. Quem escreve uma regra nova acrescenta seu nome à referência no mesmo commit. Desde ENXUTO-2, a referência é um superconjunto da anterior, dos nomes do `CLAUDE.md` e `PISTA.md` pré-obra e dos dois avais que voltaram ao núcleo. Há precedente de atualização pelo opus em worktree. O selo lê a lista e informa nomes novos. bin/tests/test_claude_md_regras_preservadas.sh:6-12, bin/tests/test_claude_md_regras_preservadas.sh:26-35, bin/tests/test_claude_md_regras_preservadas.sh:44-55, bin/tests/test_claude_md_regras_preservadas.sh:141-150, app/docs/RELATO.md:903
-- **`bin/tests/claude_md_linhas.ref`.** O selo regrava a referência com `bash bin/tests/test_claude_md_regras_preservadas.sh --escrever-linhas`. O comando grava os hashes do composto `CLAUDE.md` + skills. O corte de história afeta essa referência mesmo quando todos os nomes da outra são preservados. bin/tests/test_claude_md_regras_preservadas.sh:116-138
-- **Cópias de teste.** `test_agente_no_modelo.sh` copia e altera o Markdown dos mutantes. `test_codex_n_vagas.sh` e `test_raia_declarada_no_estado.sh` criam arquivos de fixture. `test_codex_pergunta.sh` planta uma tentativa de escrita para verificar a recusa do caminho protegido. bin/tests/test_agente_no_modelo.sh:458-477, bin/tests/test_codex_n_vagas.sh:64, bin/tests/test_raia_declarada_no_estado.sh:50-52, bin/tests/test_codex_pergunta.sh:984
-
-leitores:
-
-- **`test_claude_md_regras_preservadas.sh`.** Cobra os 182 tokens da `.ref`, extraídos como `L-NNN` ou caixa alta com hífen, na união de `CLAUDE.md`, skills e `PISTA.md`. Cada `LAPIDES.md#lap-NN` precisa de `## LAPIDE NN ` em `app/docs/LAPIDES.md`. Para as 17 entradas da referência de PISTA, os nomes e ponteiros têm de aparecer no composto, os nomes também têm de aparecer em PISTA e os blocos de PISTA têm de preservar o SHA. Na raiz, cada skill precisa da sequência literal `- <nome> -> `. A referência de linhas cobra o multiconjunto de linhas não vazias, incluindo repetições e espaços iniciais, com espaços finais descartados. bin/tests/test_claude_md_regras_preservadas.sh:54-110, bin/tests/test_claude_md_regras_preservadas.sh:116-147, bin/tests/claude_md_regras.ref:1-182, bin/tests/pista_blocos.ref:1-17
-- **`test_lei_akita.sh`, também via `pre-push` e `commit-msg`.** Lê o blob por `git show <alvo>:CLAUDE.md`. Exige o prefixo de título `## 0. LEI-AKITA`, 13 linhas com formato `^[0-9]+\. \*\*` no recorte até o próximo `## ` cujo texto começa com caractere diferente de `0`, e `LEI-AKITA: origem=`. CLAUDE.md:8-59, bin/tests/test_lei_akita.sh:21-47, bin/pre-push.sh:33-38, bin/commit_msg.sh:43
-- **`test_agente_no_modelo.sh`, estrutura.** Busca uma ocorrência de `  3. AGENTES` e uma de `  2. DESPACHO.`, cada abertura no início de linha e em um só arquivo do composto. Cada bloco termina antes do próximo `## `, do sentinela correspondente `  4. SUITE UMA VEZ POR ARVORE` ou `  3. PERGUNTA.`, ou no fim do arquivo. CLAUDE.md:190-239, bin/tests/test_agente_no_modelo.sh:330-349
-- **`test_agente_no_modelo.sh`, RAIAS 3.** Cobra `PAPEL: construir`, `PAPEL: verificar`, `use bin/codex_pergunta.sh`, a lista literal de caminhos do construtor opus, `Espera por alvo unico proibida`, `PRIMEIRO rc novo de QUALQUER obra viva`, o comando completo igual a `ESPERA_UNICA` com espaços normalizados, `timeout 300 bash`, teto de 5 min, 3º comando em 10 min e `"faca uma espera bloqueante"`. Cobra ainda 5 s, `.rc de logs/` com `ctime` após a marca recuada 180 s, até 60 em 5 min e saída por `!= 0` ou teto. Os mutantes também exigem trechos únicos na raiz, inclusive a quebra e a indentação entre `perguntado uma vez` e `ao comecar`. CLAUDE.md:191-217, bin/tests/test_agente_no_modelo.sh:350-377, bin/tests/test_agente_no_modelo.sh:397-436, bin/tests/test_agente_no_modelo.sh:458-477, bin/tests/test_agente_no_modelo.sh:500-512
-- **`test_agente_no_modelo.sh`, CODEX 2.** Cobra `Codex construtor e o PADRAO para todo app/ e bin/ que bin/codex_pergunta.sh permite`, a enumeração literal que começa em `codex_pergunta.sh::_INVENTARIO_PY`, `PROIBIDOS`, `model: sonnet`, `rc 75`, `falha do Codex` e `espera em subagente nunca`. Referência ao wrapper por número de linha reprova. A frase `construir cura de negocio` reprova nos dois blocos. CLAUDE.md:224-239, bin/tests/test_agente_no_modelo.sh:367-385, bin/tests/test_agente_no_modelo.sh:510-512
-- **`test_suite_sh.sh`.** Exige o arquivo da raiz presente e `## 3. TESTES - COMANDO CANONICO` em um único arquivo do composto. O comando começa na linha seguinte e inclui a primeira linha sem `\` final. Exige a porta `bin/suite.sh` com um único `--motivo "pre-opus <OBRA>"` ou `--motivo "pouso <OBRA>"`, admitindo um ID real. O bloco está na skill `suite-e-pistas`. bin/tests/test_suite_sh.sh:18-60, .claude/skills/suite-e-pistas/SKILL.md:11-12
-- **`test_segredo_fora_do_argv.sh`.** Varre raiz e skills e reprova ocorrência de `-e DB_PASSWORD=` em linha sem crase. bin/tests/test_segredo_fora_do_argv.sh:19, bin/tests/test_segredo_fora_do_argv.sh:32-40
-- **`test_teto_construtores_fonte_unica.sh`.** Lê o composto com separador NUL. Exige o trecho entre `O wrapper guarda ate` e `. LEASE (M-LEASE)` com `bin/codex_admissao.py::TETO_CONSTRUTORES` e sem dígitos. Exige uma única frase `teto = vagas_codex do wrapper (medido, ver CODEX item 1)` entre `depois instrumento, ` e ` conferido ANTES de abrir;`. Os trechos vivem nas skills. bin/tests/test_teto_construtores_fonte_unica.sh:12-19, bin/tests/test_teto_construtores_fonte_unica.sh:33-49, .claude/skills/codex-e-agentes/SKILL.md:45-46, .claude/skills/paradas-e-avais/SKILL.md:50
-- **Publicação e provas de raiz.** `raspar_publico.py` lê o texto inteiro para produzir a cópia. `test_relato_publica_claude_md.sh` lê `relato.sh` e exige o par de origem e destino, `git add` e pathspec. `raia_agente.sh` e `test_raia_declarada_no_estado.sh` exigem a existência do arquivo como prova da raiz. bin/raspar_publico.py:23-40, bin/tests/test_relato_publica_claude_md.sh:10-20, bin/raia_agente.sh:29, bin/tests/test_raia_declarada_no_estado.sh:17
-- **`bin/disjuntor.py`, `ANEXO`, linhas e hooks.** `ANEXO_CHEIO` classifica pelo basename `CLAUDE.md` e aceita o anexo cheio nas voltas `1`, `contrato` e `final`. `main_censo` lê conteúdo e caminho dos anexos fornecidos para colher citações de briefs. `_sitio_existe` valida o caminho e o número de linha de `arquivo:linha`, inclusive para `DESENHO` no B3. Essas portas usam o nome, o texto ou a posição no arquivo, conforme a operação. O `PreToolUse` usa essas portas e lê `PROIBIDOS` e `JUIZ-FECHADA` do wrapper. O `Stop` cita a lei na docstring e opera sobre BACKLOG e RELATO. bin/disjuntor.py:752-829, bin/disjuntor.py:2445-2451, bin/disjuntor.py:2546-2585, bin/disjuntor.py:2716-2752, bin/disjuntor.py:3046-3076, bin/disjuntor.py:3796-3816, .claude/settings.json:3-9, .claude/settings.json:62-68, bin/hook_stop_fila1.py:4-9, bin/hook_stop_fila1.py:31-32
-- **`bin/codex_pergunta.sh`.** `--anexo` resolve o arquivo e lê seu conteúdo para raspagem. O inventário lê bytes como blob e julga o caminho por `p_claudemd`. O cabeçalho da volta cita a seção 4 em uma mensagem fixa sobre o motor. Essas operações exigem arquivo legível quando anexado e preservam a proteção pelo nome. bin/codex_pergunta.sh:148-151, bin/codex_pergunta.sh:268-272, bin/codex_pergunta.sh:289-325, bin/codex_pergunta.sh:584, bin/codex_pergunta.sh:787-810
-- **`gerar_*` e compactação.** As menções explícitas em `gerar_backlog.py` e `gerar_codex_estado.py` estão em comentário ou docstring. O primeiro usa `PENDENTES` e BACKLOG. O segundo usa JSONL e a trilha de chamadas. `gerar_avais.py` usa a fonte JSON. O `PreCompact` chama o gerador do HANDOFF e o `SessionStart` lê o HANDOFF. As leituras inspecionadas nesses caminhos dispensam âncoras de `CLAUDE.md`. bin/gerar_backlog.py:39-68, bin/gerar_backlog.py:102-111, bin/gerar_codex_estado.py:5, bin/gerar_codex_estado.py:77-86, bin/gerar_codex_estado.py:162-177, bin/gerar_avais.py:30-31, .claude/settings.json:14-57, bin/handoff_sessao.sh:2-12
-
-decisoes:
-
-- **Cortar e arquivar — L-110.** Mover o carimbo da citação e a explicação repetida sobre a mudança do portão para `lap-75`. Manter a citação operativa, bateria e propriedades fixas, impacto por rubrica com dono L-099 e remissão a DINHEIRO 1. CLAUDE.md:39-55, .claude/skills/validacao-do-calculo/SKILL.md:14-16
-- **Cortar e arquivar — Célula-dia e apuração.** Mover datas, justificativa forense, contagem de sítios e hash para `lap-76`. Manter a exceção de cadastro, os três campos que denunciam regeneração, as fontes, o escritor e o fallback. Na apuração, mover data e justificativa da cura, o retrospecto dos três sítios e a repetição do ponteiro para `lap-63`. Manter a cobertura atual de cada selo, a porta de apuração e a exibição crua. CLAUDE.md:125-143, app/docs/LAPIDES.md:697-706
-- **Cortar e arquivar — Um run e princípio.** Levar o caso O182 e a explicação da colisão para `lap-03`, preservando a semântica de `--quem`. Trocar o histórico V2/V3 no cabeçalho do PRINCÍPIO por `lap-73`, preservando classificação, guardas e proporcionalidade. CLAUDE.md:145-164, app/docs/LAPIDES.md:81-99, app/docs/LAPIDES.md:788-798
-- **Cortar e arquivar — Parada e autonomia.** Mover para `lap-77` a genealogia da fusão e os carimbos dos avais. Manter os itens 1–3, apelidos e apontadores operativos, incluindo o token `CURA-MAIS-RESTRITIVA`. CLAUDE.md:165-188, bin/tests/claude_md_regras.ref:44
-- **Cortar e arquivar — Espera.** Mover para `lap-74` a medição N=15, mediana 252 ms e máximo 264 ms, e o relato do despertar por rc já consumido. Manter no bloco a expressão histórica `PRIMEIRO rc novo de QUALQUER obra viva`, exigida literalmente pelo selo. CLAUDE.md:200-217, app/docs/LAPIDES.md:800-821, bin/tests/test_agente_no_modelo.sh:360-365
-- **Cortar e arquivar — De todo prompt e pétrea.** Mover a origem editorial do retorno ao núcleo para `lap-79`. Mover os cortes anteriores, datas redundantes e o desfecho da fatia condicional para `lap-78`. Manter os três identificadores da pétrea, a substituição integral, a vigência operativa, a guarda do wrapper e a precedência sobre CODEX 2. `lap-75` a `lap-79` são números propostos para a edição posterior. CLAUDE.md:219-223, CLAUDE.md:243-254, bin/tests/claude_md_regras.ref:30-32, app/docs/LAPIDES.md:800-834
-- **Preservar por contrato de máquina.** Manter os títulos, itens e literais da LEI-AKITA, RAIAS 3 e CODEX 2, inclusive as quebras de linha usadas pelos mutantes. Preservar também as entradas `- <nome> -> `, os nomes da `.ref` e os ponteiros de PISTA já no composto. bin/tests/test_lei_akita.sh:44-47, bin/tests/test_agente_no_modelo.sh:339-385, bin/tests/test_agente_no_modelo.sh:458-512, bin/tests/test_claude_md_regras_preservadas.sh:66-110
-- **Preservar por contrato de máquina.** Na simulação registrada no anexo, o corte preservou os **182 nomes**, as **17 verificações de PISTA** e os **13 itens AKITA**. A referência atual de linhas perderia **32 correspondências** nessa simulação [nao verificado]. Na edição posterior, regravar `claude_md_linhas.ref` no mesmo commit, depois de conferir cada linha movida, e conservar os nomes existentes em `claude_md_regras.ref`. O censo foi somente leitura. O resultado dos selos completos e o `/context` após a edição ficam por verificar. bin/tests/test_claude_md_regras_preservadas.sh:66-89, bin/tests/test_claude_md_regras_preservadas.sh:116-150, bin/tests/test_lei_akita.sh:44-47, app/docs/PROMPTS.md:3490, [nao verificado]
-
-## Mapa
-
-A coluna **Bytes** conta os bytes em disco, incluindo as quebras de linha. **História bruta** mede no anexo os trechos a substituir, inclusive quando dividem uma linha com regra viva. **Economia** desconta os ponteiros e as palavras necessárias para manter a regra legível. As duas colunas de corte são estimativas do anexo. CLAUDE.md:1-262, CLAUDE.md:35-36, CLAUDE.md:256-262, [nao verificado]
-
-| Bloco e classificação | Bytes | História bruta | Economia |
-|---|---:|---:|---:|
-| Primer e idioma — operativo. CLAUDE.md:1-7 | 346 | 0 | 0 |
-| LEI-AKITA 1–12 e título — operativo. CLAUDE.md:8-38 | 2.393 | 0 | 0 |
-| LEI-AKITA 13, L-110 — regra, citação operativa e explicação repetida. CLAUDE.md:39-56 | 1.668 | 599 | 500 |
-| Selo de conduta, padrão e juiz novo — operativo. CLAUDE.md:57-73 | 1.415 | 0 | 0 |
-| Gatilhos de skills — índice operativo. CLAUDE.md:74-94 | 2.984 | 0 | 0 |
-| Onde mora cada bloco — remissões operativas. CLAUDE.md:95-116 | 2.348 | 0 | 0 |
-| Zonas invioláveis, abertura — operativo. CLAUDE.md:117-124 | 502 | 0 | 0 |
-| Célula-dia — regra e história da regeneração. CLAUDE.md:125-133 | 769 | 247 | 174 |
-| Universo de apuração — regra, cobertura atual e casos da cura. CLAUDE.md:134-144 | 976 | 230 | 187 |
-| Um run por banco — regra e caso O182. CLAUDE.md:145-149 | 326 | 48 | 17 |
-| Condutas de todo turno — operativo. CLAUDE.md:150-154 | 870 | 0 | 0 |
-| Princípio — regra e origem do corte. CLAUDE.md:155-164 | 1.081 | 84 | 54 |
-| Parada e autonomia — regra e genealogia. CLAUDE.md:165-188 | 2.754 | 208 | 156 |
-| Raias 3 e espera — regra, medida datada e comportamento anterior. CLAUDE.md:189-218 | 3.831 | 264 | 176 |
-| De todo prompt e RELATO 1 — regra e origem editorial. CLAUDE.md:219-223 | 487 | 58 | 29 |
-| CODEX 2 — regra e literais do selo. CLAUDE.md:224-239 | 2.164 | 0 | 0 |
-| Conduta Git — operativo. CLAUDE.md:240-242 | 319 | 0 | 0 |
-| Cláusula pétrea — regra, sucessão e desfecho do selo condicional. CLAUDE.md:243-255 | 1.479 | 266 | 151 |
-| Manutenção — operativo. CLAUDE.md:256-262 | 619 | 0 | 0 |
-| **Total. CLAUDE.md:1-262** | **27.331** | **2.004** | **1.444** |
-
-perguntas de lei: 0
-
-## 04/12 12:09 · sessao eb3bcd902b48 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
-
-RESUMO: bloqueia 3 | proximo: tratar os 78 apontamentos do censo e validar os mutantes CDP na sessao | onde: app/core/tests/test_selo_smoke_processo.py:315, app/core/tests/test_smoke_feriado_chromium_encerramento.py:182, [nao verificado]
-
-O selo acusa lançadores `pexpect` e `pty`, resolve apelidos reexportados por imports absolutos e relativos e acusa `getattr` sobre módulo lançador quando o segundo argumento é variável ou concatenação. O executor imprime o nome do mutante, o ID do teste ou subteste e o traceback com o assert que caiu. [Selo AST](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_selo_smoke_processo.py:12) · [Executor](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/smoke_feriado_chromium_mutantes.py:110) [nao verificado]
-
-**Alcance.** O censo inclui os `.py` de `app/` independentemente do nome, inclusive auxiliares e scripts que podem receber o comando por parâmetro. O caso sintético `tests/test_execucao.py` entra. Árvores ocultas, caches, dependências Node, `models/` e links simbólicos ficam fora pela regra de caminhos. O helper participa da resolução de imports e é isento da acusação. `app/core/tests/test_selo_smoke_processo.py:177`, `app/core/tests/test_selo_smoke_processo.py:195`, `app/core/tests/test_selo_smoke_processo.py:205`, `app/core/tests/test_selo_smoke_processo.py:299`
-
-**Evidência local por assert.** Os sete testes sintéticos do selo e o controle de encerramento do neto passaram. Os quatro mutantes novos retornaram `rc=1` por falha de assert. `app/core/tests/test_selo_smoke_processo.py:230`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:21`, `app/core/tests/smoke_feriado_chromium_mutantes.py:95`
-
-| Mutante | Regra retirada e assert que caiu |
-|---|---|
-| `MUT_SELO_SEM_PEXPECT_PTY` | Retira os módulos e APIs de `pexpect` e `pty` do classificador. Cinco subcasos receberam `[]` no lugar das linhas esperadas. `app/core/tests/smoke_feriado_chromium_mutantes.py:28`, `app/core/tests/test_selo_smoke_processo.py:266` |
-| `MUT_SELO_SEM_GETATTR_DINAMICO` | Retorna vazio para atributos dinâmicos. Os três subcasos positivos perderam as acusações. `app/core/tests/smoke_feriado_chromium_mutantes.py:37`, `app/core/tests/test_selo_smoke_processo.py:278` |
-| `MUT_SELO_SEM_REEXPORTACOES` | Esvazia o índice de exportações. O censo deixou de acusar as três referências do módulo consumidor, derrubando o `assertRaises`. `app/core/tests/smoke_feriado_chromium_mutantes.py:41`, `app/core/tests/test_selo_smoke_processo.py:226`, `app/core/tests/test_selo_smoke_processo.py:293` |
-| `MUT_SELO_SEM_CENSO_AMPLO` | Volta a exigir `tests/` e `smoke` no caminho. Somem `tests/test_execucao.py:2` e `core/auxiliar_de_execucao.py:2`. A referência no arquivo com `smoke` continua acusada. `app/core/tests/smoke_feriado_chromium_mutantes.py:45`, `app/core/tests/test_selo_smoke_processo.py:228`, `app/core/tests/test_selo_smoke_processo.py:307` |
-
-Dos mutantes anteriores, desativar o classificador derrubou oito asserts. Injetar o lançamento fora do helper derrubou o assert do censo isolado em `app/core/tests/test_smoke_retratar_1366.py:185`. Trocar `killpg` por `processo.kill()` derrubou o `assertTrue(eventos)` do neto. `app/core/tests/smoke_feriado_chromium_mutantes.py:24`, `app/core/tests/smoke_feriado_chromium_mutantes.py:52`, `app/core/tests/smoke_feriado_chromium_mutantes.py:78`, `app/core/tests/test_selo_smoke_processo.py:315`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:40`
-
-**Bloqueios.**
-
-1. O censo completo leu 3.683 arquivos e o assert global retornou `78 != 0`. A lista abaixo registra os apontamentos preexistentes, inclusive usos legítimos como `grep`, `mypy` e jobs Django. `app/core/tests/test_selo_smoke_processo.py:315`, `app/chamados/tests/test_pushdp_assinatura.py:10`, `app/core/tests/test_contract_mypy.py:20`, `app/relatorios/lote_espelho.py:132`
-2. `MUT_SEM_ERRORTEXT` retira a leitura de `errorText` e `MUT_LE_FETCH_APOS_FIM` retira a guarda de encerramento. Ambos deram `rc=2` nesta cópia por falta de `node`, antes dos asserts de veredito e sequência. A ordem RED antes da cura, a suíte inteira, o rito de mão única e a certificação pelo Code e pelo Opus ficam [nao verificado]. `app/core/tests/smoke_feriado_chromium_mutantes.py:70`, `app/core/tests/smoke_feriado_chromium_mutantes.py:74`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:183`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:238`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:248`
-3. O diff está na cópia. O brief também veda `git commit`, e os metadados Git têm acesso de leitura nesta sessão. Commit [nao verificado]. Título para a sessão `SMOKE-CHROMIUM-ENCERRA-0 app/core/tests/test_selo_smoke_processo.py app/core/tests/smoke_feriado_chromium_mutantes.py`. `app/core/tests/test_selo_smoke_processo.py:181`, `app/core/tests/smoke_feriado_chromium_mutantes.py:115`
-
-**Referências preexistentes acusadas pelo censo**
-
-- `app/chamados/services/competencia_trancada.py:326`
-- `app/chamados/tests/cef_c1_verificar.py:32`, `app/chamados/tests/cef_c3_verificar.py:27`
-- `app/chamados/tests/e3_degrau_mutantes.py:233`, linhas 242 e 245
-- `app/chamados/tests/e3_portas_regra.py:53`, linha 58, e `app/chamados/tests/e3_portas_v6_mutantes.py:118`
-- `app/chamados/tests/e3_pos_suite_sem_banco.py:105`, `app/chamados/tests/e3_r3_c12_mutantes.py:76`, `app/chamados/tests/e3_r3_c12_verificar.py:47`, `app/chamados/tests/e3_r3_c17_mutantes.py:112`, `app/chamados/tests/e3_r3_c4_mutantes.py:55`
-- `app/chamados/tests/e4b_c10_verificar.py:33`, `app/chamados/tests/e4b_c4_base.py:28`
-- `app/chamados/tests/e4b_c4_verificar.py:51`, linhas 53, 60 e 130
-- `app/chamados/tests/e4b_c6_verificar.py:179`, linhas 301 e 315
-- `app/chamados/tests/test_e4b_c4_tranca_memoria.py:180`, `app/chamados/tests/test_e4b_c4v14_memoria.py:161`, `app/chamados/tests/test_e4b_c4v7_memoria.py:514`, `app/chamados/tests/test_e4b_classe_e_memoria.py:1078`, `app/chamados/tests/test_pushdp_assinatura.py:10`
-- `app/core/esteira_vigia.py:296`, linhas 624, 638, 648, 656, 747, 760, 801, 937, 955, 959, 1001, 1171, 1182, 1305, 1306, 1309, 1316, 1317, 1432 e 1496
-- `app/core/integrador_lote.py:247`, `app/core/tests/test_arvore_vermelha.py:61`, `app/core/tests/test_contract_esmeril.py:20`, `app/core/tests/test_contract_mypy.py:20`, `app/core/tests/test_esteira_status_verdade.py:21`
-- `app/escala/tests/test_tripwire_fase_declarada.py:10`
-- `app/folha/porta_export.py:1474`, `app/folha/tests/_inventario_c3_mutantes.py:11`, linha 323, e `app/folha/tests/test_classificar_export.py:224`
-- `app/holerite/views.py:669`, linha 1710
-- `app/ponto/tests/evidencia_cadastro_c3.py:125`, linhas 134 e 146
-- `app/ponto/tests/feriado_um_juiz_mutantes.py:561`, linhas 680, 683, 738, 740, 750, 759, 771, 781 e 788
-- `app/ponto/tests/test_bo0611_05_leitores_geo.py:157`, `app/ponto/tests/test_e3_nb_impressao_memoria.py:71`, `app/ponto/tests/x1_mutantes.py:136`
-- `app/relatorios/lote_espelho.py:132`
-
-_10269 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10272 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
