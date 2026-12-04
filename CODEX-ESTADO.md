@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 13:32** · publicado em **04/12/2026 13:36** (UTC-3)
+> Ultima resposta processada: **04/12/2026 13:44** · publicado em **04/12/2026 13:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 13:44 · sessao 8f06d4069e95 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code incorporar ao mesmo commit da f11 e encaminhar à verificação do opus | onde: app/core/tests/test_medida_turno_do_par.py:570  
+leis lidas: L-073 app/docs/LEIS.md:100, L-126 app/docs/LEIS.md:147
+
+O diff contém só as três trocas em `LINHAS_REGISTRADAS`, após conferir as expressões na cópia.
+
+- `_pares_marcados` (A1), `812 → 817`. O `zip` tem duas fatias de passo 2. `app/core/tests/test_medida_turno_do_par.py:262`, `app/ponto/turnos.py:817`.
+- `dia_do_turno_da_batida` (B1), `2968 → 2972`, para `data_local(batida.timestamp)`. `app/core/tests/test_medida_turno_do_par.py:342`, `app/ponto/turnos.py:2972`.
+- `julgar_evento_da_batida` (B1), `3104 → 3108`, para `data_local(anterior.timestamp)`. `app/core/tests/test_medida_turno_do_par.py:343`, `app/ponto/turnos.py:3108`.
+
+**Runner em memória, 4/4, rc 0.** Passaram linhas, números e identidades (9 pareadores e 77 derivações), composição e classificação. `app/core/tests/test_medida_turno_do_par.py:31`, `:114`, `:527`, `:553`, `:570`, `:575`.
+
+**RED e mutante.** O mutante desfaz as três trocas, restaurando `[812]`, `[2968]` e `[3104]`. Esse era o estado executado antes da edição. Só a igualdade das linhas falhou, com a mensagem `linhas mudaram: registrar no MESMO commit` e rc 1. `app/core/tests/test_medida_turno_do_par.py:262`, `:342`, `:343`, `:570`.
+
+## 04/12 13:43 · sessao 1f6f93bf7b5d · E4C-F8-FILA-POS-POUSO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: devolver porta_c1 para corrigir o veto fora da guarda e testar lote com dias | onde: app/chamados/management/commands/backfill_fio_morto_e4b.py:338
+leis lidas: QUATRO-0412-1310 item (2) `app/docs/PROMPTS.md:3494`, L-113 e DINHEIRO 2 `app/docs/LEIS.md:155-156`, FOLGA-ALCANCA-O-DIA e ESPELHO-VERDADE `app/docs/CORTES.md:660-662`, L-123 e LEI-AKITA `app/docs/LEIS.md:144` e `CLAUDE.md:8-65`.
+
+**1. Bloqueia — a guarda é única na entrada, mas o apply ainda tem um veto autônomo por exportação.** O comando consulta `empresas_com_competencia_guardada` para as empresas visíveis pedidas, antes do censo e sem fallback para a janela corrente. A 09/2026 exportada pela empresa pedida é recusada ali, inclusive com lote vazio. Já uma 11/2026 exportada passa pela entrada, pois não tem linha na guarda, mas um dia elegível que chega ao plano sai em `bang:exportada`, sem ato ou reversão e com `rc=0`. Reproduzi esse caso em memória. O veto por entrega já existia e continua também na revalidação sob trava e na cerca de efeitos. Isso fere a exclusividade pedida para o apply efetivo. `app/ponto/services/fechamento.py:37-51,1688-1700` · `app/chamados/management/commands/backfill_fio_morto_e4b.py:302-346,384-392,510` · `app/chamados/services/foto_e4b.py:145-163`.
+
+**2. Bloqueia — RED certo na entrada, cobertura afrouxada no lote.** Os três testes novos passaram na cópia. Reverti em memória o delta do comando, conferi o blob anterior `8eea22f30` e obtive três falhas pela comparação antiga com `corrente=12/2026`. Nas duas permissões, ela impediu chegar ao censo. Na 09 exportada, ela recusou pelo motivo errado. A bateria selecionada de memória passou **77/77**. A execução no `HEAD~1` Git e a suíte ORM ficam **[nao verificado]**. `app/chamados/tests/test_e4_backfill_guarda_competencia.py:60-77` · `app/chamados/management/commands/backfill_fio_morto_e4b.py:309` no blob anterior.
+
+As nove linhas retiraram o teste de 10/2026, 12/2026 futura e 11/2025, sua asserção de que a porta de escrita não foi chamada e o mutante correspondente. A recusa por janela antiga deixou de ser a regra. O afrouxamento está na cobertura que a substitui: todos os casos novos usam censo vazio. Um mutante que recoloca a recusa por janela **só quando há dia no alvo** passou nos três testes novos e derrubou o apply sintético de novembro com um dia. O selo de `--hoje` para o recorte continua presente. `app/chamados/tests/test_e4b_c4v7_memoria.py:136,441` e remoções do delta nessas regiões · `app/chamados/tests/test_e4_backfill_guarda_competencia.py:42-49` · `app/chamados/tests/test_e4b_c11_memoria.py:41-53`.
+
+**3. Janela e contraexemplos.** A comparação retirada era local a `handle`. A janela ainda alimenta o censo do vigia via `competencias_a_lavrar`, a lavra de HE, a lista do colaborador e a fila de fechamento. Com corte 21 em 04/12, uma futura `01/2027` e a `10/2026` passam na entrada, mas ficam fora do alvo do censo. Em memória, ambas deram `plano=0`, sem ato ou reversão, mesmo com linhas de outras competências. Em 11/11, a 10 não entregue é a anterior e um dia sintético chegou ao executor após a reversão. `app/ponto/services/he_pendente_lavrado.py:328-344` · `app/chamados/services/vigia_fio.py:573-583` · `app/ponto/management/commands/lavrar_he_pendente.py:34-38` · `app/chamados/services/janela_colab.py:40-54` · `app/chamados/services/fila_por_causa.py:375-378` · `app/chamados/management/commands/backfill_fio_morto_e4b.py:319-346,358-407`.
+
+**4. Commit e escopo.** `OBRA:` e `LEI-AKITA:` com `padrao=` no corpo de `d98e352b8` **[nao verificado]**. A cópia não trouxe os metadados Git. O padrão realizado na entrada é *Single Source of Truth / um juiz por pergunta*: o comando delega a decisão ao cadastro existente. Pelo delta anexado, a mudança usa o comando existente, sem porta nova, sem alteração em `ponto/janelas.py` ou no cadastro da 09, e sem `try/except` novo. `CLAUDE.md:57-65` · `app/docs/PLANO-PADROES.md:53-62` · `app/chamados/management/commands/backfill_fio_morto_e4b.py:271-314,427,451` · `app/ponto/services/fechamento.py:37-51`.
+
+Apply dos 42 da comp 11, saída da col407 da retenção, reversão em produção e entrega do DIFF à Pauta DP **[nao verificado]**. O aval registra esses resultados como condição de pronto. `app/docs/PROMPTS.md:3483,3494`.
+
+## 04/12 13:40 · sessao 9544e2cd2482 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: registrar os três endereços no mesmo commit da f11 | onde: app/core/tests/test_medida_turno_do_par.py:570  
+leis lidas: L-073 app/docs/LEIS.md:100
+
+**1. A catraca encontrou três linhas deslocadas.** O censo AST manteve as mesmas identidades e os mesmos totais do pai da f11, 9 pareadores e 77 derivações de dia. A asserção falha na igualdade dos números de linha. `app/core/medida_turno_do_par.py:197`, `app/core/medida_turno_do_par.py:426`, `app/core/tests/test_medida_turno_do_par.py:570`.
+
+| Sítio | Linha registrada | Linha medida na f11 |
+|---|---|---|
+| `_pares_marcados` (A1), `zip` com duas fatias de passo 2 | `812` em `app/core/tests/test_medida_turno_do_par.py:262` | `app/ponto/turnos.py:817` |
+| `dia_do_turno_da_batida` (B1), `data_local(batida.timestamp)` | `2968` em `app/core/tests/test_medida_turno_do_par.py:342` | `app/ponto/turnos.py:2972` |
+| `julgar_evento_da_batida` (B1), `data_local(anterior.timestamp)` | `3104` em `app/core/tests/test_medida_turno_do_par.py:343` | `app/ponto/turnos.py:3108` |
+
+**2. A falha nasceu na f11 (`be9c228c4`).** No diff contra o pai `f1af41984`, a constante de 26 h acrescenta uma linha e a guarda da pré-marcação acrescenta quatro. Isso desloca o A1 em **+5**. Mais abaixo, a troca do envelope local pela constante elimina uma linha e deixa os dois B1 em **+4**. As três expressões mantêm o mesmo texto e a f11 deixou seus registros nos endereços do pai. `app/ponto/turnos.py:383`, `app/ponto/turnos.py:416`, `app/ponto/turnos.py:1438`, `app/core/tests/test_medida_turno_do_par.py:262`, `app/core/tests/test_medida_turno_do_par.py:342`, `app/core/tests/test_medida_turno_do_par.py:343`.
+
+O censo em memória deu **zero divergências** na `main` local `0a1b59ab1`, na base comum `34be83b7b` e no pai da f11. No diff `main..be9c228c4`, o A1 parte de `812`, o B1 de `dia_do_turno_da_batida` já tinha sido registrado de `3021` para `2968` antes da f11, e o B1 de `julgar_evento_da_batida` entrou na obra e chegou ao pai com `3104` conferido. `main:app/ponto/turnos.py:812`, `main:app/ponto/turnos.py:3021`, `f1af41984:app/ponto/turnos.py:2968`, `f1af41984:app/ponto/turnos.py:3104`, `app/core/tests/test_medida_turno_do_par.py:570`.
+
+**3. A cura é registrar `[817]`, `[2972]` e `[3108]` em `LINHAS_REGISTRADAS` no mesmo commit da f11.** O corte congela as ocorrências por igualdade e exige expressamente o registro no mesmo commit. A pré-marcação aplica o teto por instante, conforme a L-073. Pelo runner em memória do próprio arquivo, a cópia reproduziu a única falha em 35 testes. Com só os três endereços corrigidos em memória, passaram as quatro verificações de linhas, números e identidades, composição e classificação. `app/core/tests/test_medida_turno_do_par.py:28`, `app/core/tests/test_medida_turno_do_par.py:31`, `app/core/tests/test_medida_turno_do_par.py:527`, `app/core/tests/test_medida_turno_do_par.py:553`, `app/core/tests/test_medida_turno_do_par.py:570`, `app/core/tests/test_medida_turno_do_par.py:575`, `app/ponto/turnos.py:407`, `app/ponto/turnos.py:417`, `app/docs/LEIS.md:100`.
 
 ## 04/12 13:32 · sessao a6f6f01f2f11 · B3-NAO-SEI-TRIAGEM · leitura · origem=Code
 
@@ -494,74 +545,4 @@ A cura c11 está na cópia. `classe_inteira` encaminha à INTEIRA arquivos do ap
 
 **Bloqueia 1.** O commit c11 ficou pendente pela restrição do brief e pelo diretório Git fora das raízes graváveis. A suíte inteira e a certificação ficam com a sessão [nao verificado]. O item `mapa.tsv` sem escritor está registrado na fila. [Pendência](/home/ronald/wt-codex-suite-por-impacto-075316/bin/r.md:24) · [Fila](/home/ronald/wt-codex-suite-por-impacto-075316/bin/r.md:26) [nao verificado]
 
-## 04/12 12:59 · sessao 66e0c800c19b · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-A pré-marcação sem marcos agora expira o estado aberto quando a volta da pausa ultrapassa **26h desde a entrada**. O fechamento usa o mesmo teto, e as guardas de 3h e 14h continuam no pareador. [app/ponto/turnos.py:402](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/turnos.py:402)
-
-O RED falhou na base e passou com a cura em memória. A entrada das 08h ficou no mesmo dia com e sem a entrada remota, e o par de 24h10 ficou no dia da entrada. O mutante removeu a expiração e tornou o carimbo incondicional após as guardas de 3h e 14h. As duas falhas voltaram. [app/r.md:38](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:38) [nao verificado]
-
-A execução dos dois módulos Django parou na importação de `django.core`. A suíte e a certificação seguem [nao verificado]. A entrega ficou no diff da cópia, sem commit, conforme a proibição do brief. [app/r.md:58](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:58) · [app/r.md:9](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:9) [nao verificado]
-
-## 04/12 12:53 · sessao ff25e19c1207 · TELA-LINK-CALENDARIO · construtor · origem=Code
-
-A cura da c4 está na cópia. A execução dos labels Django e o commit seguem bloqueados. O [r.md](/home/ronald/wt-codex-tela-link-calendario-103109/app/r.md:1) registra os resultados, os mutantes e a mensagem de commit com `LEI-AKITA` e `Co-Authored-By`. [nao verificado]
-
-- A tag trata caminho ausente como origem ausente. O leitor trata método ausente como ausência de envelope, e `destino_volta` continua decidindo o destino padrão. [nav_extras.py:52](/home/ronald/wt-codex-tela-link-calendario-103109/app/core/templatetags/nav_extras.py:52), [respostas.py:37](/home/ronald/wt-codex-tela-link-calendario-103109/app/core/respostas.py:37)
-- O selo do retrato usa o mesmo colaborador e request do include e mantém a comparação byte a byte. Nas duas cascas, o drawer abre o mesmo painel com `window.abrirDrawer(nome, urlPainel, 1100)`. [test_retrato_no_drawer.py:160](/home/ronald/wt-codex-tela-link-calendario-103109/app/colaboradores/tests/test_retrato_no_drawer.py:160), [_drawer_generico.html:95](/home/ronald/wt-codex-tela-link-calendario-103109/app/templates/core/_drawer_generico.html:95)
-- Em Turnos em Aberto, `next_para` publica a URL no painel lateral. O abridor verifica se a URL existe e substitui apenas o ID no caminho. [turnos_abertos.html:115](/home/ronald/wt-codex-tela-link-calendario-103109/app/templates/ponto/turnos_abertos.html:115)
-
-**Verificação local.** Drawer em memória `Ran 7, OK`. Recorte estático de core `Ran 10, OK`. Forma JS do ponto `Ran 2, OK`. Os dois novos testes de core deram `Ran 2, OK` na sonda Python. Retirar a guarda de `get_full_path` ou voltar a ler `request.method` diretamente reproduziu o `AttributeError` correspondente. No JS, retirar `!molde` reproduziu a falha com URL ausente. [r.md:10](/home/ronald/wt-codex-tela-link-calendario-103109/app/r.md:10) [nao verificado]
-
-**Bloqueios.** A execução dos labels parou antes de `Ran` por falta de `django.core`. O render Django, o ORM e o mapa em Chromium seguem [nao verificado]. O commit está pendente porque o diretório Git da wt fica fora das raízes graváveis. [manage.py:11](/home/ronald/wt-codex-tela-link-calendario-103109/app/manage.py:11), [r.md:39](/home/ronald/wt-codex-tela-link-calendario-103109/app/r.md:39) [nao verificado]
-
-## 04/12 12:48 · sessao 4207594db168 · RAZAO-DA-SOBRA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: completar a prova de pista do RED-CERTO | onde: placar_red_c11.txt:30
-
-**O bloqueio do `final_espelho_c10` segue aberto.** O anexo registra 15 falhas e zero erros no `RED_base`, um `expected failure` sem identificação no `GREEN_c11` e **17** recibos `MUT_`, todos com falha e zero erros. O 18º mutante, os diffs aplicados e os tracebacks das asserções estão [nao verificado]. O aceite exige a falha pela asserção esperada e a morte do mutante que retira a regra. `placar_red_c11.txt:1`, `placar_red_c11.txt:30`, `placar_red_c11.txt:31`, `placar_red_c11.txt:83`, `app/docs/PROMPTS.md:3225`
-
-## 1. As 15 quedas do `RED_base`
-
-As 15 entradas são `FAIL`, com `erros=0`. O placar sustenta a classificação como falhas de asserção, sem `ImportError`, `AttributeError` ou `TypeError` reportados como erros. A tabela identifica o que cada teste cobra no código. Qual asserção disparou em cada execução está [nao verificado]. `placar_red_c11.txt:1`, `placar_red_c11.txt:2`, `placar_red_c11.txt:16` [nao verificado]
-
-| Linha do placar | Asserção conferida na cópia |
-|---|---|
-| 2 | TXT: gravado zero libera o carimbo mesmo com aberto online, e gravado positivo mantém a trava mesmo com online zero. `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:17`, `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:59` |
-| 3 | API, `publicado=False`: KPI zero e card fechado mesmo com a geometria indicando aberto. `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:52`, `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:63` |
-| 4 | API, `publicado=True`: KPI um e card aberto por FT publicada mesmo com a geometria indicando fechado. `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:55`, `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:64` |
-| 5 | Justificativas: a janela móvel devolve a FT publicada no mês anterior e exclui as demais entradas da fixture. `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:75`, `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:101` |
-| 6 | Escritor: entre períodos normais e FT, grava apenas o aberto que a sobra vinculada deixa passar. `app/ponto/tests/test_razao_sobra_fechamento.py:94`, `app/ponto/tests/test_razao_sobra_fechamento.py:98` |
-| 7 | Cartão: o selo AST exige ausência de acesso direto às chaves de sobra da ata. `app/ponto/tests/test_razao_sobra_porta_pdf.py:177`, `app/ponto/tests/test_razao_sobra_porta_pdf.py:179` |
-| 8 | PDF: o mesmo selo cobre o coletor e seus auxiliares. `app/ponto/tests/test_razao_sobra_porta_pdf.py:155`, `app/ponto/tests/test_razao_sobra_porta_pdf.py:182` |
-| 9 | Classificador por hora: o selo AST exige a retirada de `classificar_orfas`. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:671` |
-| 10 | Espelho: `montar_dias` e `folha_manda` recebem a mesma instância de `agora`. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:683`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:687` |
-| 11 | Antes do horizonte: preserva foto e impressão vencida sem fato novo e sem gravar outra ata. `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:138`, `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:146` |
-| 12 | No horizonte: troca para a v5, invalida a impressão anterior e grava a razão da sobra. `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:148`, `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:155` |
-| 13 | `montar_dias`: o selo AST barra atribuição própria do total mensal. `app/ponto/tests/test_selo_turnos_abertos_gravados.py:25`, `app/ponto/tests/test_selo_turnos_abertos_gravados.py:88` |
-| 14 | `espelho_do_colab`: o selo permite a soma quando a folha já foi consultada e o total segue ausente. `app/ponto/tests/test_selo_turnos_abertos_gravados.py:76`, `app/ponto/tests/test_selo_turnos_abertos_gravados.py:88` |
-| 15 | `_coletar_dados_espelho`: o selo barra a escrita direta do total apurado no coletor. `app/ponto/tests/test_selo_turnos_abertos_gravados.py:26`, `app/ponto/tests/test_selo_turnos_abertos_gravados.py:88` |
-| 16 | Escritor único: uma atribuição pelo juiz e uso do mesmo valor na retenção e no `update`, com checagem dos leitores enumerados. `app/ponto/tests/test_selo_turnos_abertos_gravados.py:98`, `app/ponto/tests/test_selo_turnos_abertos_gravados.py:113`, `app/ponto/tests/test_selo_turnos_abertos_gravados.py:128` |
-
-## 2. Mutações das curas
-
-| Volta | Cobertura que o placar sustenta |
-|---|---|
-| `espelho_c7` | `MUT_api_card_le_geometria` e `MUT_api_kpi_reconta_periodos` trocam a fonte do card ou do KPI. `MUT_pdf_datas_sem_recorte` e `MUT_pdf_total_so_das_linhas` trocam o universo das datas ou da contagem de turnos. São mudanças de regra observáveis nos asserts. `placar_red_c11.txt:63`, `placar_red_c11.txt:67`, `placar_red_c11.txt:70`, `placar_red_c11.txt:73`, `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:63`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:264` |
-| `espelho_c8` | `MUT_api_justificativas_so_mes_atual` perde a FT da virada do mês. `MUT_calendario_sem_abertos` perde a FT na publicação do calendário. **Ficou sem morte demonstrada o ramo que lê o zero gravado para vetar abertos no calendário em modo competência.** A fixture do teste que matou o mutante fixa `competencia_do_periodo` em `None`, fora desse ramo. `placar_red_c11.txt:40`, `placar_red_c11.txt:75`, `app/relatorios/cartao_pela_celula.py:321`, `app/relatorios/cartao_pela_celula.py:354`, `app/chamados/tests/e3_lu3_apoio.py:57` |
-| `espelho_c9` | A volta ajustou testes e dublês ao contrato publicado. As mortes do card da API aparecem em outro módulo. Nenhum `FAIL` listado é dos testes ajustados na c9. A execução deles no verde está [nao verificado]. `app/api/tests/test_r4_par6_app_le_a_tela.py:67`, `app/ponto/tests/test_feriado_l097_c11.py:229`, `placar_red_c11.txt:70`, `placar_red_c11.txt:82` |
-| `espelho_c10` | `MUT_pendente_tela_impressao_antiga` derruba o contrato de `PENDENTES` ao restaurar a impressão obsoleta. A morte valida o cadastro. A regra de contagem de turnos é exercitada pelos outros mutantes. `placar_red_c11.txt:81`, `app/core/tests/test_contract_juiz_tela.py:34`, `app/core/juizes.py:911`, `placar_red_c11.txt:53` |
-
-O montador comum tem prova de regra além do selo estrutural. `MUT_montador_ignora_grade_viva` derruba o cenário que exige o mesmo veto na gravação, na tela, no PDF e no calendário quando falta foto. `placar_red_c11.txt:17`, `placar_red_c11.txt:46`, `app/escala/services/leitor_celula.py:258`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:421`
-
-## 3. `expected failure` do `GREEN_c11`
-
-O candidato é `FeriadoUmJuizParticaoTest.test_RED_c7_borda_20_21_com_troca_6x1_para_12x36`, o único `@expectedFailure` explícito nos arquivos de teste alterados entre a base e o HEAD. A marcação já existia na base, tem dono em `FERIADO-L097-MOTOR` e cobra a partição das horas na virada 20/21 com troca de escala. A marcação é justificada no código. A identidade e a exceção real do caso contado no `GREEN_c11` estão [nao verificado]. `0d867ae71:app/ponto/tests/test_feriado_um_juiz.py:1087`, `app/ponto/tests/test_feriado_um_juiz.py:1090`, `app/ponto/tests/test_feriado_um_juiz.py:1106`, `app/docs/RELATO.md:16032`, `placar_red_c11.txt:30`
-
-## 4. Leitores que ainda derivam
-
-- **Total mensal do espelho, cartão, PDF e KPI da API.** O escritor grava a contagem do juiz sobre `periodos + periodos_ft`. Com fechamento na janela da competência, o cartão lê esse total, inclusive zero e mesmo sem rubricas online. A tela o aplica, e PDF e KPI o herdam. Sem total gravado aplicável, a tela soma os abertos por dia. `app/ponto/services/fechamento.py:1152`, `app/ponto/services/fechamento.py:1308`, `app/relatorios/cartao_pela_celula.py:50`, `app/relatorios/cartao_pela_celula.py:348`, `app/ponto/services/espelho.py:1332`, `app/ponto/services/espelho.py:1342`, `app/relatorios/pdf_espelho.py:522`, `app/api/views.py:1442`
-- **Datas e entradas por dia.** O espelho reapura pelo juiz comum. Zero gravado limpa as entradas na competência. Com gravado positivo, as datas e entradas continuam vindo da apuração. PDF, cards e justificativas da API herdam essa publicação. A própria fixture C15 aceita total gravado de um com a linha diária sem aviso. `app/ponto/services/espelho.py:381`, `app/ponto/services/espelho.py:1336`, `app/relatorios/pdf_espelho.py:525`, `app/relatorios/pdf_espelho.py:541`, `app/api/views.py:1393`, `app/api/views.py:2026`, `app/ponto/tests/test_razao_sobra_leitores.py:187`, `app/ponto/tests/test_razao_sobra_leitores.py:200`
-- **Calendário.** A palavra do dia vem de `resumo_abertos_do_periodo`, que reapura os períodos pelo mesmo juiz. Na janela exata da competência, o gravado entra como veto quando vale zero. O rodapé **Abertos** conta dias com status D4 `aberto`, que também inclui dia ainda em andamento. `app/colaboradores/services/calendario.py:580`, `app/ponto/services/espelho.py:400`, `app/relatorios/cartao_pela_celula.py:321`, `app/relatorios/cartao_pela_celula.py:354`, `app/colaboradores/services/calendario.py:799`, `app/templates/colaboradores/partials/_calendario_grade.html:191`
-- **Extrato parcial, tela e CSV.** Há um leitor com contagem própria. Ele remonta pares e soma os que ficaram sem saída, inclusive quando se pede um mês passado. Essa linha já existia na base e usa uma fonte diferente do fechamento gravado. `0d867ae71:app/relatorios/views.py:580`, `app/relatorios/views.py:513`, `app/relatorios/views.py:574`, `app/relatorios/views.py:598`, `app/relatorios/views.py:632`
-
-_10287 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10290 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

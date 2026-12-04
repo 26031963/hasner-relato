@@ -12563,6 +12563,14 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**04/12 13:46:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:096c5494c9 (138 car., na trilha privada)
+
+**04/12 13:44:50 disjuntor (NEGOU CHAVE)** -- agente ac6014de27923b5bf -- Bash -- alvo sha1:205f839325 (8779 car., na trilha privada)
+
+**04/12 13:42:08 disjuntor (NEGOU CHAVE)** -- agente ac6014de27923b5bf -- Bash -- alvo sha1:7ceeca5fdf (151 car., na trilha privada)
+
+**04/12 13:39:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5094ea9381 (224 car., na trilha privada)
+
 **04/12 13:38:04 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:c1dcb05b15 (2822 car., na trilha privada)
 
 **04/12 13:35:18 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:3fd25f201c (46 car., na trilha privada)
@@ -19625,3 +19633,17 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 13:28 colhido PUSH-0412 leis1325/r.rc (13:25 rc=0): verde -- L-085, L-112, L-113 e L-129 RESPEITA (logs/PUSH-0412/leis1325/r.md); citadas no corpo deste commit e o push sai de novo (logs/push/0412-1328)
 - 13:28 aviso: logs/codex/triagem.log foi apagado na limpeza 04/12 08:06-08:10 (LOGS-APAGADOS-0412-0840); nasce vazio na fatia B3-NAO-SEI-TRIAGEM, sem linha inventada (aval QUATRO-B-0412-1335 item (1))
 - 13:28 aval QUATRO-C-0412-1340 (PROMPTS): item (1) vale o 1330 -> B3-NAO-SEI-TRIAGEM fura a fila do disjuntor.py, opus construtor abre ja em copia (o censo1336 do Codex vai como anexo do dossie quando colher); item (3) vale o 1335 (VAO-DA-JORNADA-JUIZ depois do pouso da RAMO2). A ARMA-NA-PORTA segue construindo na wt dela; quem pousar depois rebaseia o disjuntor.py
+- 13:40 colhido GRADE-FONTE-EM-DADOS c1/r.rc (13:34 rc 2 PRE_CHECK, recusa DISJUNTOR CENSO: brief_c1 com cabecalhos "## Escritores (hoje)" fora do _ROTULO_RE, bin/disjuntor.py:2596) -- cura: brief_c1b.md com os rotulos leitores:/escritores:/decisoes:/perguntas de lei: 0, juiz do censo vazio; c1 relancado 13:37 (vaga 1), rc antigo em r.rc.recusa_censo. Rotulo do brief_c1 era 13:3x, nao 13:4x.
+- 13:40 colhido B3-NAO-SEI-TRIAGEM censo1336/r.rc (13:32 rc 0, RESUMO achado: alinhar contador da trilha vazia e isolar voltas faltantes por obra, bin/disjuntor.py:1425). DECIDIDO PELA LEI (aval QUATRO-B-0412-1330 "nasce vazio" + escritor unico): nascimento vazio e alinhamento de b3_triagem_linhas 40 -> 0 sao UM ato do disjuntor sob a trava, com trilha, nunca pelo leitor; entradas b3 intactas | contestavel. Simulacao do censo: RAMO2 e SUITE saem do NAO-SEI para PARADA rc 3 (reprovacao final de cada uma segue), E4B rc 0, as 7 antigas rc 4 com causa da obra. Brief logs/B3-NAO-SEI-TRIAGEM/brief_c1.md; construtor opus lancado na wt-opus-b3-nao-sei-132831 (PAPEL construir, model opus, ARQUIVOS bin/disjuntor.py bin/tests/test_disjuntor.sh bin/tests/test_hook_stop_borda.sh).
+- 13:40 colhido SMOKE-CHROMIUM-ENCERRA-0 mut_c15/r.rc (13:39 rc 0): INTACTO rc 0, 21/21 mutantes mortos. PUXADA SMOKE ver_c15 -> vaga Codex (verificador sobre 7c69dfd11, anexos mut_c15 e ver_c14).
+- 13:40 PUXADA E4C-F8-FILA-POS-POUSO ver_c1 -> vaga Codex (verificador RED-CERTO sobre d98e352b8, aval QUATRO-0412-1310 item (2); pergunta explicita sobre as 9 linhas removidas de test_e4b_c4v7_memoria.py).
+- 13:40 DESPACHO 0412-1340: GRADE c1, F8 ver_c1, SMOKE ver_c15, DIA triagem_f11 -> Codex (4/4) | B3-NAO-SEI c1 -> opus construtor | RAZAO c13 (bloqueia 1, expectedFailure no GREEN) -> colher na proxima volta (DISJUNTOR POLLING na pasta).
+- 13:43 colhido DIA-DA-BATIDA-JUIZ-UNICO triagem_f11/r.rc (13:40) rc=0 bloqueia 1 (r.md inteiro lido): a f11 be9c228c4 deslocou 3 enderecos da catraca (A1 812->817, B1 2968->2972, B1 3104->3108); cura = registrar no mesmo commit da f11. PUXADA DIA f13 construtor -> vaga 4 (wt 035615; app/r.md orfao da wt movido para logs/DIA-DA-BATIDA-JUIZ-UNICO/f13/wt_r_md_orfao.md)
+- 13:43 colhido RAZAO-DA-SOBRA c13/r.rc (13:13) rc=0 bloqueia 1 (r.md lido): a183402ad ja na wt; o bloqueia e do Code: nomear o expectedFailure preexistente test_RED_c7_borda_20_21_com_troca_6x1_para_12x36 (FERIADO-L097-MOTOR) no GREEN. inteira_c13 travada por vaga de suite (4/4)
+- 13:43 colhido ACORDA-NA-PORTA F1 ARMA-NA-PORTA (agente opus construtor): 6cef0fd45 na wt-opus-acorda-na-porta-130842, 4 arquivos de bin/ (petrea: codex_pergunta.sh); RED base 32 falhas -> 0; selos codex_pergunta (178 mutantes), acorda 1-24, wrapper2, disjuntor rc 0; 3 limites declarados. Opus final_f1 (verificador independente) lancado; pouso depois da B3-NAO-SEI-TRIAGEM (QUATRO-C)
+- 13:43 DESPACHO 0412-1343: DIA f13 -> Codex | ACORDA final_f1 -> opus | RAZAO inteira_c13 -> suite (espera vaga) | push 0412-1336 em voo, commit do RELATO depois dele
+- 13:44 colhido E4C-F8-FILA-POS-POUSO ver_c1/r.rc (13:43) rc=0 bloqueia 2 (r.md lido): (1) bang:exportada no plano decide fora da GUARDA (11/2026 exportada sem linha sai sem ato, rc 0); (2) testes novos so com censo vazio, mutante de janela-com-dia sobrevive. PUXADA F8 porta_c2 construtor -> vaga 3
+- 13:45 colhido DIA-DA-BATIDA-JUIZ-UNICO f13/r.rc (13:44) rc=0 verde: 3 enderecos (812->817, 2968->2972, 3104->3108), unico arquivo; incorporado por amend ao commit da f11 na wt 035615 (corte: mesmo commit) -> a217a4fe5. PUXADA DIA ver_f11b verificador -> vaga 4
+- 13:45 colhido TELA-LINK-CALENDARIO inteira_c4/r.rc (13:44) rc=0: OK (skipped=95, expected failures=46), Ran 18944, sobre b1c45bba1 arvore 58d6b738. Opus final_c4 (verificador independente) lancado
+- 13:45 RAZAO-DA-SOBRA inteira_c13 lancada na vaga de suite da TELA (pista job 1204134512_a183402a)
+- 13:45 PUSH-0412 ganhou PROXIMO (leis1325 colhido 13:28; push 0412-1336 em voo)
