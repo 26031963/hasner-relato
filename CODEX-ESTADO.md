@@ -1,7 +1,123 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 11:22** · publicado em **04/12/2026 11:25** (UTC-3)
+> Ultima resposta processada: **04/12/2026 11:32** · publicado em **04/12/2026 11:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 11:32 · sessao c9c32bdc9c09 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+O L3 da Escala reproduziu o `NameError` antes da cura e passou depois. O carregador por AST extraía `editar_dia` sem incluir o helper de emissão no mesmo namespace. Corrigi o carregador compartilhado de `ponto` para carregar a cadeia real até `EventoCelula`. A mudança de código ficou restrita ao apoio de testes. [RED e causa](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:5) [Correção](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/ponto/tests/test_cadastro_futuro_sem_banco.py:27) [nao verificado]
+
+- **Mutantes em memória.** Remover a inclusão dos helpers reproduziu o `NameError` nos dois testes. Apagar só a chamada de emissão fez o teste novo falhar porque `EventoCelula.objects.create` recebeu zero chamadas. [Mutantes](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:9) [nao verificado]
+- **169 testes passaram.** A rodada incluiu os oito módulos `test_cadastro_futuro_*` sem banco, `test_os6_turno_aberto_saida` e o módulo inteiro da Escala. O Ruff 0.17.4 passou no app com o `ruff.toml` da raia. A versão fixada, 0.16.4, segue [nao verificado]. [Testes](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:11) [Ruff](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:15) [nao verificado]
+- **Dois módulos pendentes.** A importação de `django.contrib` bloqueou a execução integral de `test_cobranca_orfa_regeneracao` e `test_cadastro_futuro_c5d_banco`. Nove casos de cobrança órfã passaram em memória. [Resultado parcial](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:13)
+
+O [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:1) registra as duas pendências para o Code.
+
+## 04/12 11:31 · sessao c5b3146526a9 · SUITE-POR-IMPACTO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code confere o RED e roda a suite, opus verifica | onde: bin/suite_impacto_mapa.py:251
+
+### Medição pela função `decidir`
+
+A sonda usou os 2.509 candidatos `test*.py` das `LABELS`, cinco diffs isolados em memória, respostas Git simuladas e 20 vínculos de cobertura rastreados em dois testes da cópia. `bin/regua.sh:23`, `bin/suite_impacto.py:194`, `bin/suite_impacto_mapa.py:283`, `app/pautas/tests/test_pauta_dia_em_aberto_classe.py:39`, `app/core/tests/test_int_ou_invariantes.py:20`
+
+| Diff isolado | Base `2b030de3a` | Cura |
+|---|---:|---:|
+| `app/templates/base.html:7` | `INTEIRA`, 0 labels | `INTEIRA`, 0 labels |
+| `app/core/tests/test_int_ou_invariantes.py:20` | 2.509 / 2.509 | **25 / 2.509** |
+| `bin/acorda.py:104` | `INTEIRA`, 0 labels | `INTEIRA`, 0 labels |
+| `app/ponto/services/dias_em_aberto.py:58` | 2.508 / 2.509 | **867 / 2.509** |
+| `app/core/sanitiza.py:15` | 2.509 / 2.509 | **844 / 2.509** |
+
+O teste tocado trouxe ele próprio e 24 globais do inventário. Os três recortes também incluíram `chamados.tests.e4_catracas`, fora dos 2.509. O total de candidatos com `F *` caiu de 2.508 para 834. `bin/suite_impacto.py:218`, `bin/suite_impacto.py:251`, `bin/selos_globais_da_volta.txt:2`, `bin/suite_impacto_mapa.py:401`
+
+### RED-CERTO
+
+Os três testes novos falharam na base antes da cura e passaram juntos na cópia. Os oito mutantes abaixo produziram o RED esperado. `bin/tests/test_suite_impacto.py:312`, `bin/tests/test_suite_impacto.py:557`, `bin/tests/test_suite_impacto.py:662`
+
+| Caso | RED na base | Mutante executado |
+|---|---|---|
+| Precisão do recorte | Chamada comum, submódulo sombreado, função vizinha e anexo ganhavam `F *`. A leitura exata ganhava um curinga adicional e o teste tocado puxava um leitor alheio. `bin/tests/test_suite_impacto.py:312` | Em cópias independentes, voltei a emitir `*` para chamadas comuns, segui o submódulo sombreado, troquei o símbolo importado pelo módulo inteiro, tratei o anexo como fonte, descartei o caminho resolvido e reapliquei o curinga ao teste tocado. Cada mutante fez o caso falhar. `bin/suite_impacto_mapa.py:251`, `bin/suite_impacto_mapa.py:325`, `bin/suite_impacto_mapa.py:342`, `bin/suite_impacto.py:218` |
+| Recorte completo | O seletor devolvia os dois módulos e a guarda saía com `rc 2`. `bin/tests/test_suite_impacto.py:662` | Restringi o motivo interno ao token `INTEIRA`. A lista completa voltou a sair com `rc 2`. `bin/suite.sh:331` |
+| Mapa antigo | O v4 fresco sem registros `F` devolvia um recorte. `bin/tests/test_suite_impacto.py:557` | Restaurei `VERSAO = 'impacto-v4'`. O leitor voltou a aceitar o mapa e emitir o recorte. `bin/suite_impacto.py:18`, `bin/suite_impacto.py:39` |
+
+Os 48 selos locais executados passaram, incluindo os casos c9 de `fileinput`, chamada dinâmica, helper transitivo e alias puro. Os 11 casos com fixtures em caminhos de log ignorados, a suíte integral, o inventário pós-quarentena e o mapa noturno estão [nao verificado]. `bin/tests/test_suite_impacto.py:420`, `bin/tests/test_suite_impacto.py:553`, `bin/tests/test_suite_impacto.py:746`, `.gitignore:10`, `.gitignore:53`
+
+### Arquivos tocados
+
+- `bin/suite_impacto_mapa.py` classifica E/S e processos, resolve caminhos e propaga os vínculos pelo símbolo importado. `bin/suite_impacto_mapa.py:184`, `bin/suite_impacto_mapa.py:251`, `bin/suite_impacto_mapa.py:349`
+- `bin/suite_impacto.py` exige v5 e mantém os leitores exatos de um teste tocado. O gerador usa a mesma constante e `vizinhos_da_volta.py` delega ao leitor. `bin/suite_impacto.py:18`, `bin/suite_impacto.py:218`, `bin/suite_impacto_mapa.py:439`, `bin/vizinhos_da_volta.py:27`
+- `bin/suite.sh` usa a mesma rota para o token `INTEIRA` e para labels que cobrem a descoberta da cópia. `bin/suite.sh:313`, `bin/suite.sh:331`
+- `bin/tests/test_suite_impacto.py` contém os três casos novos. `bin/tests/test_suite_impacto.py:312`, `bin/tests/test_suite_impacto.py:557`, `bin/tests/test_suite_impacto.py:662`
+
+O commit ficou pendente pela proibição expressa do papel construtor e pela permissão de somente leitura em `.git`. `bin/codex_pergunta.sh:809`
+
+```text
+OBRA: SUITE-POR-IMPACTO [nao verificado]
+LEI-AKITA: origem=bin/suite_impacto_mapa.py:251 + bin/suite_impacto.py:18 + bin/suite.sh:331, testemunha=decidir e guarda efetiva de suite.sh, RED=bin/tests/test_suite_impacto.py:312 + :557 + :662, quem-mais-le=CLI suite_impacto e vizinhos_da_volta.py:27 via suite.sh:272, juizes novos=0, padrao=n/a (instrumento)
+```
+
+## 04/12 11:28 · sessao 8f5ea2855cfd · RAZAO-DA-SOBRA · construtor · origem=Code
+
+RESUMO: bloqueia 6 | proximo: resolver o veto ao cadastro de tela e rodar app e Ruff na pista do Code | onde: app/core/juizes.py:911
+
+A tabela dos 12 itens, os arquivos tocados e as linhas `LEI-AKITA` e `OBRA` estão no [r.md](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:1).
+
+- **1–3, 6, 8 e 12 tiveram resultado positivo local.** Os nove testes do módulo de feriado passaram diretamente. Os selos do endpoint, da fronteira e do censo passaram em sondas estáticas. [Vereditos](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:3) [nao verificado]
+- **4, 5 e 7 seguem [nao verificado] na suíte pedida.** A fixture força a divergência na apuração, vincula a sobra pela batida e usa 03/09 para o caso elegível. O ambiente local carece de Django e do executável Ruff. [Fixture](/home/ronald/wt-codex-razao-da-sobra-181451/app/api/tests/test_espelho_app_fonte_e_geometria.py:292) · [Limites da execução](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:27) [nao verificado]
+- **9–11 seguem vermelhos na cópia.** Reancorar o cadastro em `somar_periodos` só em memória fez passar os sete testes do cadastro e os dois selos do diagrama. A gravação do cadastro e dos artefatos, assim como o commit, ficou bloqueada pelas proibições expressas do brief. [Reancoragem](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:24) · [Commit](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:38) [nao verificado]
+
+Os mutantes do feriado trocaram os 240 minutos por `1` e suprimiram a leitura das duas pontas. Nos selos AST, retirei um elo por vez. No censo, omiti `resumo_abertos_do_periodo`. As sondas do card rejeitaram a leitura pela geometria, pelo período bruto e o `False` fixo. A sonda do veto falhou quando retirei a exclusão por sobra vinculada. Os mutantes dos testes ORM reescritos e do Ruff ficam [nao verificado]. [RED e contraprovas](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:18) [nao verificado]
+
+## 04/12 11:28 · sessao 7bafc70452c4 · - · - · origem=Ronald (tmux)
+
+Medição por `decidir` com 2.509 candidatos, 20 vínculos de cobertura amostrada e Git simulado. `bin/regua.sh:23`, `bin/suite_impacto.py:194`, `bin/suite_impacto_mapa.py:273`
+
+| Diff | Base `2b030de3a` | Cura |
+|---|---:|---:|
+| `app/templates/base.html:7` | INTEIRA, 0 labels | INTEIRA, 0 labels |
+| `app/core/tests/test_int_ou_invariantes.py:20` | 2.509 | 25 |
+| `bin/acorda.py:104` | INTEIRA, 0 labels | INTEIRA, 0 labels |
+| `app/ponto/services/dias_em_aberto.py:58` | 2.508 | 867 |
+| `app/core/sanitiza.py:15` | 2.509 | 844 |
+
+Os 25 candidatos do teste tocado são o próprio teste e 24 selos globais. Os três recortes também acrescentam `chamados.tests.e4_catracas`, fora dos 2.509. O curinga caiu de 2.508 para 834 candidatos. `bin/suite_impacto.py:218`, `bin/suite_impacto.py:251`, `bin/selos_globais_da_volta.txt:2`, `bin/suite_impacto_mapa.py:377`
+
+Inventário pós-quarentena e cobertura do mapa noturno [nao verificado].
+
+## 04/12 11:27 · sessao ce8b640c8b7e · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: bloqueia 13 | proximo: corrigir a assinatura do dublê e rerodar a inteira | onde: app/chamados/tests/e3_lu3_apoio.py:86
+
+**B nos 13 blocos do anexo, em 11 métodos.** A f6 (`6904a8968`) passou `ate=_agora` para `CargaDaJanela.turnos`. A carga real aceita `*, ate=None`, mas o dublê compartilhado por esses testes só aceita argumentos posicionais. A chamada direta expõe o `TypeError`. Pela porta plural, o `except` existente registra `calendario: oferta de Resolver dia falhou` e devolve `None`. A tarefa publica `nao_sei` quando recebe esse valor. `app/colaboradores/services/calendario.py:194–203,290` · `app/ponto/turnos.py:3179–3182` · `app/chamados/tests/e3_lu3_apoio.py:86` · `app/chamados/services/tarefa_do_dia.py:799–800,833–841`
+
+**Origem no diff.** A comparação `34be83b7b..dd92391cb` localiza a chamada nova na f6. O diff `6904a8968..dd92391cb` altera só a docstring e o gabarito do caso X, o que exclui A para estes blocos. No main do envelope (`c81ffe959`), a chamada ainda é `turnos(colaborador)`, como na base `34be83b7b`. O diff entre a base e esse main não contém um commit de cura para este caminho, então C não se aplica. A reprodução em memória deu os mesmos 12 FAIL e 1 ERROR na f6 e na f7, com o mesmo `TypeError` e instantes fixos, o que exclui D para os blocos do anexo. `app/colaboradores/services/calendario.py:290` · `app/ponto/tests/test_e4_carga_paridade.py:19–22,129–134` · `app/chamados/tests/test_e3_tarefa_admin_sem_banco.py:29` · `app/ponto/tests/test_resolver_passa_na_frente.py:19`
+
+| Classe | Teste ou subteste | Assert e valor observado no anexo | [nao verificado]
+|---|---|---|
+| B | `test_nao_perguntado_intencional_preserva_o_juiz_da_oferta` | `cal.contexto(...)` levanta `TypeError` por `ate`. Os asserts de oferta `True` e `em_aberto_perguntado is False` ficam por alcançar. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:846–851` |
+| B | `test_M8_carga_inteira_nao_engole_relogio`, `turno_aberto=False` | `assertEqual((fio, rota, acao), ...)` recebeu `('nao_sei', None, None)`, esperava `('admin', 'porta_acao', 'resolver_dia')`. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:762–765` |
+| B | `test_M8_carga_inteira_nao_engole_relogio`, `turno_aberto=True` | Mesmo assert e mesmos valores. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:762–765` |
+| B | `test_RED_resolver_dia_recorta_devolucao_antes_de_reduzir` | `warning.assert_not_called()` recebeu 3 avisos da oferta, esperava 0. O assert seguinte, de `[False, True, False]`, fica por alcançar. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:839–841` |
+| B | `test_falha_c6_capturada_nao_publica_oferta_certa` | `cal.pv.assert_called_once()` contou 0 chamadas, esperava 1. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:791–795` |
+| B | `test_falha_capturada_da_folha_nao_vira_negativa_certa` | `assertTrue(any(... 'dia em aberto falhou' ...))` recebeu `False`, esperava `True`. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:783–787` |
+| B | `test_resolver_dia_so_e_bloqueado_por_c6_com_resposta_ate_agora`, `segundos=0` | `assertEqual` recebeu `{2026-11-07: None}`, esperava `{2026-11-07: False}`. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:799–804` |
+| B | `test_resolver_dia_so_e_bloqueado_por_c6_com_resposta_ate_agora`, `segundos=1` | `assertEqual` recebeu `{2026-11-07: None}`, esperava `{2026-11-07: True}`. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:799–804` |
+| B | `test_c3_viva_com_resposta_segue_sem_oferta` | `_oferta` falha em `warning.assert_not_called()`, com 1 aviso da oferta em vez de 0. O `assertFalse` externo fica por alcançar. `app/ponto/tests/test_resolver_passa_na_frente.py:384–392` |
+| B | `test_c6_competencia_corrente_segue_sem_oferta` | Mesmo assert interno, 1 aviso em vez de 0. O `assertFalse` externo fica por alcançar. `app/ponto/tests/test_resolver_passa_na_frente.py:385,472–476` |
+| B | `test_r2_pergunta_aberta_na_competencia_corrente_oferece_e_resolve` | Mesmo assert interno, 1 aviso em vez de 0. O `assertIs(..., True)` fica por alcançar. `app/ponto/tests/test_resolver_passa_na_frente.py:385,503–506` |
+| B | `test_r3_historico_do_dia_passado_ate_o_fim_da_competencia_da_decisao` | Mesmo assert interno, 1 aviso em vez de 0. O `assertIs(..., True)` fica por alcançar. `app/ponto/tests/test_resolver_passa_na_frente.py:385,511–514` |
+| B | `test_r4_competencia_corrente_sem_pergunta_segue_sem_oferta` | Mesmo assert interno, 1 aviso em vez de 0. O `assertIs(..., False)` fica por alcançar. `app/ponto/tests/test_resolver_passa_na_frente.py:385,523–525` |
+
+**Cura mínima.** Em `calendario_inteiro`, trocar `turnos=lambda *a: turnos` por `turnos=lambda _colab, *, ate=None: turnos`. A correção fica no dublê comum, preserva a lista sintética e os asserts e dispensa `try/except` novo. A grade e o D4 continuam lendo a mesma carga e o mesmo instante. Pela L-073, no caso X às 03h a saída das 07h está fora do corte inclusivo e o turno ainda está vivo até as 11h. O gabarito da f7 fica `turno_aberto_relogio` às 03h e `None` às 08h e às 12h. `app/chamados/tests/e3_lu3_apoio.py:80–87` · `app/colaboradores/services/calendario.py:288–290,684–685` · `app/ponto/status_dia.py:270–274` · `app/docs/LEIS.md:100` · `app/ponto/turnos.py:2075–2084,3002–3004` · `app/ponto/tests/test_e4_carga_paridade.py:19–22,129–134`
+
+**Verificação em leitura.** Com a troca só em memória, passaram os 11 métodos e os dois controles de desconhecimento. O R3 isolado precisou do módulo real `chamados.services.fio` pré-carregado em memória para chegar aos asserts de histórico, pois o dublê de `chamados.models` omite `ChamadoColaborador`. Passou assim na f5, no main do envelope e na f7 com o dublê ajustado. Inteira pós-cura e efeito em produção [nao verificado]. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:773–779,853–861` · `app/ponto/tests/test_resolver_passa_na_frente.py:168–169,511–521` · `app/api/views.py:2533` · `app/chamados/services/fio.py:219`
+
+## 04/12 11:27 · sessao 5c9ddbaca156 · - · - · origem=Ronald (tmux)
+
+A inspeção do grafo real encontrou 833 vínculos `F *` entre os 2.509 candidatos após o recorte por escopo e o reconhecimento de anexos. Antes do ajuste de anexos, a abertura do `FileField` de `Ausencia` alcançava 2.104 candidatos. Na suíte, esse campo usa mídia em diretório temporário. `bin/suite_impacto_mapa.py:205`, `bin/suite_impacto_mapa.py:258`, `app/ponto/models.py:780`, `app/ponto/models.py:864`, `app/config/settings/ci.py:22`
+
+O maior alcance restante na sonda foi de 65 candidatos pelo helper `fonte_real`, que lê o caminho recebido pelo chamador. A seleção final dos cinco diffs cabe à medição por `decidir`. `app/chamados/tests/e4_catracas.py:8`, `bin/suite_impacto.py:194`
 
 ## 04/12 11:22 · sessao ce5010d1a238 · RAMO2-HERANCA-VAO · sonda · origem=Code
 
@@ -316,84 +432,4 @@ A pílula agora leva a origem da grade exibida. Os detalhes local e GLPI consult
 
 A separação do RED ficou em [patch](/home/ronald/wt-codex-tela-link-calendario-103109/app/RED-TELA-LINK-CALENDARIO.patch:1) por causa do veto a `git commit`. A certificação fica com o Code e o Opus verificador. [Registro da entrega](/home/ronald/wt-tela-link-calendario-103109/app/r.md:9) [nao verificado]
 
-## 04/12 10:48 · sessao 84b98e094e92 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar E4C na pista e conferir o RED | onde: ponto/tests/test_e4_carga_paridade.py:129
-
-Corrigi a docstring e o gabarito de X às 03:00 de D+1. Pela L-073, nesse instante só existe a entrada das 19:00 de D. A saída das 07:00 ainda está fora do corte, como no caso das 17:59 com saída às 18:00. O turno segue aberto porque `03:00 < 07:00 + 4 h = 11:00`, e o motivo é `turno_aberto_relogio`. Às 08:00 e às 12:00, a saída já fechou o turno e o fim previsto passou, então o motivo é `None`. `ponto/tests/test_e4_carga_paridade.py:19`, `ponto/tests/test_e4_carga_paridade.py:132`, `docs/LEIS.md:100`, `ponto/tests/test_juiz_unico_eventos.py:1033`.
-
-`aberto[x] == False` e as duas batidas no turno de D são asserções sobre o histórico sem corte. Na casca e no lote, só a consulta de motivos recebe os três instantes. `ponto/tests/test_e4_carga_paridade.py:105`, `ponto/tests/test_e4_carga_paridade.py:113`, `ponto/tests/test_e4_carga_paridade.py:136`.
-
-**Censo de `relogio` em `app/*/tests`.** Nenhum outro teste encontrado exige o **motivo** `relogio` com uma saída registrada depois da consulta. Na matriz D4, os pares das 07:00–11:00 e 08:00–10:00 já fecharam à consulta das 12:00. No vizinho com saída às 12:00 e consulta às 11:59, o painel espera `sem_certidao` com fonte `sem_celula`. O D4 também usa `relogio` como **fonte** para turno aberto. `ponto/tests/test_e4cal_l1_d4_natureza.py:140`, `ponto/tests/test_e4cal_l1_d4_natureza.py:217`, `ponto/tests/test_juiz_unico_eventos.py:1058`, `ponto/status_dia.py:274`.
-
-**RED-CERTO.** Os três testes do E4C passaram na f6 com o gabarito corrigido, usando o ORM em memória do vizinho. O mutante remove `ate=agora` da chamada a `turnos_do_colab` na casca e de `self.turnos` no lote. Aplicadas juntas, as remoções deram duas falhas de asserção, uma por porta, e zero erros. Isoladas, deram uma falha cada. Em todos os REDs, X às 03:00 devolveu `relogio` onde o teste exige `turno_aberto_relogio`. A execução direta parou no import de `django.test`. A rodada Django na pista fica [nao verificado]. `ponto/tests/test_e4_carga_paridade.py:33`, `ponto/tests/test_e4_carga_paridade.py:145`, `ponto/tests/test_juiz_unico_eventos.py:86`, `ponto/turnos.py:2116`, `ponto/turnos.py:3188`.
-
-LEI-AKITA: origem=docs/LEIS.md:100, testemunha=ponto/tests/test_juiz_unico_eventos.py:1033, RED=ponto/tests/test_e4_carga_paridade.py:145, quem-mais-le=ponto/status_dia.py:274 + ponto/tests/test_bug_enc_celulas_forma.py:35, juizes novos=0, padrao=Clock Injection (docs/GLOSSARIO.md:20)
-
-## 04/12 10:45 · sessao 1348d5b08455 · SUITE-POR-IMPACTO · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: fechar os escapes de leitura e selar os dois contraexemplos | onde: bin/suite_impacto.py:222
-
-**1. A c8 corrige os casos da c7 por regra geral, com alcance parcial.** Imports estáticos dos executores, inclusive aliases e helpers locais, agora geram `F *`. O decisor consulta `F` exato e `F *` para qualquer arquivo sob `app/`, antes da dispensa de `app/docs/`. A regra independe do nome do teste e da extensão do documento. O selo do ciclo exige que as duas entradas recebam os dois vínculos. `bin/suite_impacto_mapa.py:23–29,86–99,118–161`, `bin/suite_impacto.py:59–61,214–225`, `bin/tests/test_suite_impacto.py:293–301`.
-
-**2. Dois falsos negativos reproduzidos em memória.** Em cada cenário, o diff contém apenas `M app/docs/manual.md`, que muda de `verde` para `vermelho`. O gerador emite zero `F` para o leitor, e o decisor devolve um recorte com o contrato global independente e sem o teste que exigia `verde`. `bin/suite_impacto_mapa.py:118–130`, `bin/suite_impacto.py:214–225,247–255`, `bin/selos_globais_da_volta.txt:1`.
-
-- **Subprocesso.** `getattr(subprocess, 'check_output')(['cat', 'docs/' + 'manual.md'], text=True)` lê o documento. A chamada por `getattr` escapa do reconhecimento de atributos da AST, e o caminho dividido escapa da busca textual. `bin/suite_impacto_mapa.py:19–29,86–99,122–130`.
-- **Markdown sem subprocesso.** `fileinput.input(files=(str(Path('docs') / 'manual.md'),))` entrega o conteúdo ao teste. A API fica fora da lista de leitores, e os componentes separados do caminho deixam o teste sem vínculo. Esse escape persiste com o reconhecimento de subprocessos intacto. `bin/suite_impacto_mapa.py:19–22,122–130`, `bin/suite_impacto.py:218–223`.
-
-**3. Censo estático da cópia, por módulo.** Examinei os 2.509 arquivos `test*.py` sob as 13 `LABELS` da régua. O mapa efetivo da inteira verde e seu inventário pós-quarentena estão [nao verificado]. `bin/regua.sh:23`, `bin/suite_impacto_runner.py:8–14`, `bin/suite_impacto_mapa.py:164–165,244–258`.
-
-- **Subprocessos.** Os **47/47** módulos com chamada direta identificada ao executor receberam `F *`. Entre eles, confirmei **9/9** em que o processo lê fonte da cópia: os três `grep`, mypy, Ruff/Vulture, o Python que importa o módulo da quarentena e os três leitores Node. Zero dos nove ficou sem vínculo. `app/chamados/tests/test_pushdp_assinatura.py:10`, `app/escala/tests/test_tripwire_fase_declarada.py:10`, `app/folha/tests/test_classificar_export.py:224`, `app/core/tests/test_contract_mypy.py:20`, `app/core/tests/test_contract_esmeril.py:20–28`, `app/core/tests/test_esteira_status_verdade.py:21–24`, `app/core/tests/test_sw_offline_fallback.py:23–27,69–72`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:161–164`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:561–573`.
-- **Markdown.** Os **7/7** módulos da régua confirmados como leitores de Markdown da cópia receberam `F *`: diagrama, cron15, rodapé dos tickets, tripwire de lições, guardas do par relâmpago, gestão de HE e vocabulário de pautas. Zero dos sete ficou sem vínculo. `app/core/tests/test_selo_diagrama_do_codigo.py:51–52`, `app/core/tests/test_marca_cron15.py:90`, `app/core/tests/test_selo_rodape_do_tickets.py:122–131`, `app/core/tests/test_tripwire_sem_excecao.py:17–22`, `app/ponto/tests/test_guardas_par_relampago.py:34–40`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:246–261`, `app/pautas/tests/test_contract_vocabulario.py:20,27–38`.
-- **Fora do mapa da régua.** Três auxiliares manuais leem Markdown: `app/chamados/tests/e4b_c4_verificar.py:209`, `app/folha/tests/_inventario_c3_mutantes.py:94` e `app/ponto/tests/par_relampago_mutantes.py:429–432`. Confirmei também nove leitores em `mensageria/nucleo/tests/`: `test_api_perguntar.py:107`, `test_copiloto.py:27`, `test_ia.py:37`, `test_ia_dura.py:27`, `test_procedimento.py:14`, `test_procedimento_responde_primeiro.py:69`, `test_procedimentos_no_prompt.py:37`, `test_prompt_gerado.py:23` e `test_repertorio.py:13`. Os leitores de host seguem pela bateria própria, como o `grep` do prompt e o `git show` do selo LEI-AKITA. Total de leitores indiretos por todos os wrappers do repositório [nao verificado]. `bin/regua.sh:23`, `bin/suite_impacto_host.sh:5–14`, `bin/tests/test_baixa_diferida_host.sh:34`, `bin/tests/test_lei_akita.sh:96–100`.
-
-**4. Os dois mutantes derrubam o selo.** Em memória, com os métodos reais do selo e entradas simuladas, retirar só `subprocess` da tabela produziu seis falhas de subcasos: duas diretas, uma via helper e três contratos reais. Voltar a consultar `F` só para `.py` derrubou os dois subcasos Markdown, vínculo exato e `*`, além dos dois de JSON. Remover literalmente a dispensa de `app/docs/` também derrubou os dois subcasos de Markdown sem leitor. Os métodos ensaiados passaram com a c8 intacta. A execução integral e os `14 failures / 4 errors` do pai são dados informados na pergunta, com reexecução independente [nao verificado]. `bin/suite_impacto_mapa.py:24,129–130`, `bin/suite_impacto.py:218–225`, `bin/tests/test_suite_impacto.py:242–270,347–365`.
-
-**5. Forma e leitores da mudança.**
-
-- **Delta.** Zero `try/except` novo, zero juiz de domínio novo e nenhuma das expressões de remendo da lei nas linhas adicionadas. `usa_executor_externo` é um predicado do gerador. O corpo do commit, inclusive sua linha `LEI-AKITA`, está [nao verificado]. O juiz da cópia rejeita `padrao=.` literal e aceita `padrao=n/a (instrumento)` para os três caminhos do anexo. `CLAUDE.md:11–16,57–71`, `bin/suite_impacto_mapa.py:86–99,129–130`, `bin/suite_impacto.py:214–225`, `bin/tests/test_suite_impacto.py:224–310,336–370,441–444`, `bin/tests/test_lei_akita.sh:150–153,337–365`.
-- **Rota ativa.** `bin/suite.sh --volta` usa o seletor da raiz do próprio script, fixa `SUITE_IMPACTO_VOLTA=1` e filtra os módulos pela régua. `vizinhos_da_volta.py` abre a rota de impacto com `host=True`. A chamada direta sem a variável segue a rota legada, que exclui `app/docs/`. O seletor roda os selos da candidata antes de publicar a decisão. O wrapper de host chama o selo Python alterado, e a régua também enumera esse wrapper. `bin/suite.sh:37,256–283`, `bin/vizinhos_da_volta.py:27–40`, `bin/suite_impacto.py:258–281`, `bin/suite_impacto_host.sh:5–23,26–58`, `bin/tests/test_suite_impacto.sh:4`, `bin/regua.sh:134–145`.
-- **Formato e outros consumidores.** O gerador importa `VERSAO` e grava o cabeçalho v4. Um mapa v3 leva à inteira, assim como um diff que inclua o próprio delta em `bin/`. Replay e estado importam a função `git` do seletor. A volta final explícita roda o gate de host antes da inteira. `bin/suite_impacto_mapa.py:16,190–198`, `bin/suite_impacto.py:18,34–41,93–100,194–212,263–275`, `bin/suite_impacto_replay.py:10`, `bin/suite_impacto_estado.py:9`, `bin/volta_intermediaria.sh:39–50`.
-
-## 04/12 10:44 · sessao 5a9fd8931ba6 · - · - · origem=Ronald (tmux)
-
-**Falso negativo reproduzido em memória.** Um teste sintético verde que executa `getattr(subprocess, 'check_output')(['cat', 'docs/' + 'privado.md'], text=True)` não recebe `F`. O executor não aparece como atributo AST e o caminho chega fragmentado. Alterar apenas esse `.md` produz recorte com o contrato global independente e omite o leitor. Um segundo caso produz o mesmo resultado ao adicionar um `.md` cuja ausência o teste exige via `Path.is_file()`. Passei pelo gerador, pelo parser e pelo decisor reais, com Git e sistema de arquivos simulados. `bin/suite_impacto_mapa.py:19–29`, `bin/suite_impacto_mapa.py:86–99`, `bin/suite_impacto_mapa.py:118–130`, `bin/suite_impacto.py:215–225`, `bin/suite_impacto.py:247–255`.
-
-**Mutantes derrotados em memória.** Remover só `subprocess` da tabela, preservando os demais executores, produziu seis falhas de subcasos, duas diretas, uma via helper e três nos contratos reais. Restringir a consulta `F` a `.py` produziu quatro falhas, incluindo os dois vínculos do Markdown. Remover a dispensa `app/docs/` em si produziu duas falhas no selo de Markdown sem leitor. O código original passou nos métodos ensaiados. `bin/suite_impacto_mapa.py:24`, `bin/suite_impacto.py:218–222`, `bin/tests/test_suite_impacto.py:242–270`, `bin/tests/test_suite_impacto.py:347–365`.
-
-A rota legada chamada diretamente, sem a variável, tem caso existente: uma mudança apenas em `app/docs/TICKETS.md` omite o selo que lê o rodapé. A porta normal `bin/suite.sh --volta` força a rota de impacto e a c8 gera `F *` para esse módulo. `bin/vizinhos_da_volta.py:27–40`, `bin/vizinhos_da_volta.py:126–141`, `bin/selos_globais_da_volta.txt:1–25`, `app/core/tests/test_selo_rodape_do_tickets.py:122–131`, `bin/suite.sh:271–283`.
-
-O juiz de mensagem da cópia rejeita o valor literal `padrao=.` e aceita `padrao=n/a (instrumento)` para os três arquivos do delta. Corpo efetivo do commit [nao verificado]. `CLAUDE.md:57–65`, `bin/tests/test_lei_akita.sh:101–153`, `bin/tests/test_lei_akita.sh:337–365`.
-
-## 04/12 10:44 · sessao c51ebef54094 · - · - · origem=Ronald (tmux)
-
-No recorte estático de 2.509 módulos `test*.py` dos apps da régua, 47 chamam diretamente um executor externo e os 47 receberam `F *` no gerador c8. Entre eles, identifiquei 9 que leem fonte da cópia pelo próprio processo, incluindo três com `grep`, dois com linters, um com Python e três com Node. A descoberta efetiva da inteira verde está [nao verificado]. `bin/regua.sh:23`, `bin/suite_impacto_mapa.py:86–99`, `bin/suite_impacto_mapa.py:108–161`, `bin/suite_impacto_mapa.py:230–258`.
-
-Os 9 são `app/chamados/tests/test_pushdp_assinatura.py:10`, `app/escala/tests/test_tripwire_fase_declarada.py:10`, `app/folha/tests/test_classificar_export.py:224`, `app/core/tests/test_contract_mypy.py:20`, `app/core/tests/test_contract_esmeril.py:20`, `app/core/tests/test_esteira_status_verdade.py:21`, `app/core/tests/test_sw_offline_fallback.py:23`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:161` e `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:566`.
-
-Os 7 módulos da régua confirmados como leitores de Markdown da cópia também receberam `F *`. São `app/core/tests/test_selo_diagrama_do_codigo.py:51`, `app/core/tests/test_marca_cron15.py:90`, `app/core/tests/test_selo_rodape_do_tickets.py:127`, `app/core/tests/test_tripwire_sem_excecao.py:20`, `app/ponto/tests/test_guardas_par_relampago.py:37`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:255` e `app/pautas/tests/test_contract_vocabulario.py:38`. Três auxiliares manuais adicionais leem Markdown e ficam fora da descoberta padrão por nome, com `F *` quando fornecidos explicitamente. `app/chamados/tests/e4b_c4_verificar.py:209`, `app/folha/tests/_inventario_c3_mutantes.py:94`, `app/ponto/tests/par_relampago_mutantes.py:429–432`, `bin/suite_impacto_mapa.py:108–111`.
-
-Fora do mapa da régua, confirmei nove leitores de Markdown em `mensageria/nucleo/tests`: `test_api_perguntar.py:107`, `test_copiloto.py:27`, `test_ia.py:37`, `test_ia_dura.py:27`, `test_procedimento.py:14`, `test_procedimento_responde_primeiro.py:69`, `test_procedimentos_no_prompt.py:37`, `test_prompt_gerado.py:23` e `test_repertorio.py:13`. O host também tem leitores próprios, como `bin/tests/test_baixa_diferida_host.sh:34` e `bin/tests/test_lei_akita.sh:97`. O total de leitores indiretos por todos os wrappers da cópia está [nao verificado]. `bin/regua.sh:23`, `bin/suite_impacto_host.sh:5–14`.
-
-Há um contraexemplo concreto sintético para as duas classes. Um selo que carrega `subprocess` via `importlib.import_module()` e testa o resultado de `proc.run(['cat', '/app/docs/' + 'manual.md'], ...)` fica sem `F` se o restante do módulo e seus imports locais não introduzirem um vínculo. O import dinâmico escapa do reconhecimento AST e o caminho separado escapa do reconhecimento textual. Com `manual.md` alterado para invalidar a asserção, o seletor pode devolver os demais leitores ou globais e omitir o selo. `bin/suite_impacto_mapa.py:19–21`, `bin/suite_impacto_mapa.py:86–99`, `bin/suite_impacto_mapa.py:122–130`, `bin/suite_impacto.py:214–225`, `bin/suite_impacto.py:247–255`.
-
-## 04/12 10:42 · sessao 162cb9910ec2 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-**Cura do calendário aplicada na cópia. Duas falhas E4C ficam bloqueadas pela lei.** A triagem e a linha `LEI-AKITA` com `padrao=Clock Injection` estão no relatório. [r.md:1](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:1) [nao verificado]
-
-- **Calendário.** O diff introduziu uma segunda leitura de batidas, células e vínculos na mesma requisição. A grade agora usa o mesmo corte inclusivo do D4, e as duas leituras reutilizam um único histórico. O anexo registrou 57 queries para teto 55. Os 284 ms eram informativos. O total SQL após a cura e a variação de tempo estão [nao verificado]. [Triagem no r.md:7](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:7) · [calendario.py:290](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/colaboradores/services/calendario.py:290)
-- **E4C, casca e lote.** O diff mudou o resultado de X às 03h. O `assertEqual` confirma que o teste esperava `relogio` e recebeu `turno_aberto_relogio`. Pela L-073, a saída das 07h ainda está fora do corte às 03h e o turno segue aberto. Registrei `lei:` e preservei o teste. Retirar o corte fez o selo vizinho falhar por encerrar o turno antes da saída. [r.md:3](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:3) · [test_e4_carga_paridade.py:127](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/tests/test_e4_carga_paridade.py:127) [nao verificado]
-
-Na sonda em memória, a cura passou. O mutante que retira apenas `, ate=_agora` da chamada da grade voltou a carregar dois históricos e falhou nos dois instantes testados. Em `test_juiz_unico_eventos`, 45 de 46 testes passaram e um parou no import de `django.db`. O selo SQL e o E4C em Django estão [nao verificado]. [RED e execução no r.md:19](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:19) [nao verificado]
-
-O commit ficou pendente por vedação expressa nas regras do construtor. [Regra do construtor:809](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/bin/codex_pergunta.sh:809) · [LEI-AKITA no r.md:29](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:29) [nao verificado]
-
-## 04/12 10:41 · sessao 46563e6bd6e4 · - · - · origem=Ronald (tmux)
-
-- A integração ativa passa por `bin/suite.sh:256-284`, que fixa `SUITE_IMPACTO_VOLTA=1` e executa o vizinho da raiz do próprio script (`bin/suite.sh:37`). O vizinho lê o mapa e chama `executar(..., host=True)` (`bin/vizinhos_da_volta.py:27-33`). A chamada direta sem a variável segue o seletor legado que exclui `app/docs/` (`bin/vizinhos_da_volta.py:35-40`).
-- O seletor executa os selos da candidata e reconfere sua identidade antes de publicar o recorte ou `INTEIRA` (`bin/suite_impacto.py:258-281`). A bateria enumera `bin/tests/test_*.sh` da candidata (`bin/suite_impacto_host.sh:5-23,26-58`), inclusive o wrapper do selo alterado (`bin/tests/test_suite_impacto.sh:4`). A régua também enumera esses selos (`bin/regua.sh:134-145`). A volta final chama o gate antes de rodar a inteira (`bin/volta_intermediaria.sh:39-50`), assim como `suite.sh --volta` com motivo final (`bin/suite.sh:256-274`).
-- O gerador importa a versão e grava o cabeçalho v4 (`bin/suite_impacto_mapa.py:16,190-198`). O mapa v3 produz `INTEIRA` (`bin/suite_impacto.py:18,34-41,194-197,263-275`), coberto em `bin/tests/test_suite_impacto.py:441-444`. O delta c8 pede inteira pela classe `bin/` quando entra no diff contra o mapa (`bin/suite_impacto.py:93-100,205-212`). Replay e estado importam `git` do seletor (`bin/suite_impacto_replay.py:10`, `bin/suite_impacto_estado.py:9`), e o gerador de estado chama esse leitor (`bin/gerar_estado.py:323-324`).
-- No delta, zero `try/except` novos, nenhuma das expressões de remendo da lei e zero novos juízes de domínio. `usa_executor_externo` é o predicado novo na autoridade de geração do mapa (`CLAUDE.md:11-16,69-71`, `bin/suite_impacto_mapa.py:19-29,86-99,118-138`, `bin/suite_impacto.py:4-5,18,59-61,214-225`, `bin/tests/test_suite_impacto.py:224-310,336-370,441-444`).
-- Linha LEI-AKITA real do commit e valor de `padrao=` [nao verificado]. A cópia fornecida não tem metadados Git [nao verificado no commit]. A linha é exigida no corpo (`CLAUDE.md:57-65`). Pelo juiz da cópia, `padrao=n/a (instrumento)` é admissível para o delta fornecido, inteiramente em `bin/` (`bin/tests/test_lei_akita.sh:150-153,337-355`).
-
-_10231 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10237 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
