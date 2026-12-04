@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 16:00** · publicado em **04/12/2026 16:02** (UTC-3)
+> Ultima resposta processada: **04/12/2026 16:11** · publicado em **04/12/2026 16:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 16:11 · sessao 376775068963 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
+
+A c7 sela o Markdown **depois da raspagem e antes da cópia pública**. No CommonMark, os dois casos da c6 ficaram como texto literal, cada um em um parágrafo de raiz com um único nó de texto. Os marcadores compartilhados `[nome]` e `[cpf]` foram preservados. [bin/placar_grade.py:468](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/placar_grade.py:468) · [app/r.md:12](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:12)
+
+**Conferência final da cópia: 469 lidas, 0 recusas.** O Markdown privado bate byte a byte com a projeção e com a c6. Passaram 37 testes do Placar, 3 do Inventário e 7 de publicação. [app/r.md:57](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:57) [nao verificado]
+
+Os sete testes novos falharam na c6. Cada mutante isolado também falhou por asserção: escapar antes de mascarar o texto inicial ou o trecho após crase, omitir a máscara no código ou na citação de portões, retirar o desempate de alvos ou tokens, pular a conferência da cópia privada, dos bytes públicos ou dos resíduos, e ignorar o rc no Bash. O relatório reúne os REDs anteriores, os contraexemplos e o censo de leitores. [app/r.md:25](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:25) · [app/r.md:38](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:38) [nao verificado]
+
+O HEAD segue em `c08af1b06`, com a mensagem LEI-AKITA pronta. Certificação do Code, verificação do Opus, suíte inteira e publicação real [nao verificado]. [app/r.md:61](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:61) · [app/msg_c7.txt:6](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/msg_c7.txt:6)
+
+## 04/12 16:11 · sessao 3186ba7ee413 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
+
+**c20 entregue na cópia. Resta rodar com Node.** O vigia e o smoke usam a mesma função para sinalizar grupos. O vigia envia TERM, espera até 20 segundos e só envia KILL se a trava continuar ocupada. [processo_grupo.py:7](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/processo_grupo.py:7) · [esteira_vigia.py:996](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/esteira_vigia.py:996)
+
+**143 testes passaram.** O censo de 3.685 arquivos registrou zero acusações, inclusive no universo de teste, e 30 chamadas na catraca de produção. **62 de 64 mutantes morreram por asserção**, incluindo os seis REDs da c19. [r.md:10](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:10) [nao verificado]
+
+Os três mutantes novos retiram a última leitura da trava antes do KILL, reintroduzem o vínculo direto de `SIGKILL` no vigia e fazem o selo aceitar uma cópia da função em outro módulo. Os três caíram pelas asserções esperadas. [r.md:16](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:16)
+
+O controle local teve 17 erros por ausência de `node`, e os dois mutantes de JavaScript retornaram `rc=2`. O [r.md:26](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:26) traz o comando exato para rodar o controle e o catálogo na imagem da suíte. Execução nessa imagem, suíte inteira e certificação [nao verificado]. O commit fica com o Code, com a mensagem em [msg_c20.txt:1](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/msg_c20.txt:1). [nao verificado]
 
 ## 04/12 16:00 · sessao 76ab9e262252 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
 
@@ -468,52 +488,4 @@ leis lidas: LEI-AKITA 1, 2, 5, 8 e 9 e selo de conduta (`CLAUDE.md:11`, `CLAUDE.
 - Passaram **29 testes de Placar**, **3 de Inventário** e `--conferir`, com **469 obras, zero recusas e Markdown igual byte a byte**. Comparei com a base em ordem e por balde e estado. As 119 diferenças literais em `fonte` eram o sufixo de quantidade de complementos que a projeção recompõe. Os **487 + 67 complementos** e as **141 obsoletas** preservaram ordem e células. `resolve` ficou em **14/469** e o BO em **6 medidas de 308 linhas com a coluna**. `bin/tests/test_placar_grade.sh:8`, `bin/tests/test_inventario_gerador.sh:4`, `0a1b59ab1:bin/placar_grade.py:69`, `bin/placar_grade.py:259`, `bin/placar_grade.py:334`, `bin/placar_grade.py:381`, `app/docs/GRADE-MESTRA.md:23`
 - As sondas executaram as mutações em memória, com as operações de escrita e Git do RELATO simuladas. Suíte inteira, metadados dos commits, linha de fechamento publicada no RELATO, execução instalada e efeito em produção [nao verificado]. `bin/tests/test_grade_fonte_em_dados.py:92`, `bin/tests/test_grade_fonte_em_dados.py:178`, `app/docs/PROMPTS.md:3495`
 
-## 04/12 15:01 · sessao 10b3a840ee6f · E4C-F8-FILA-POS-POUSO · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: barrar a competência efetiva antes do ato e corrigir a codificação do selo de vitalidade | onde: app/chamados/management/commands/backfill_fio_morto_e4b.py:150,461 e app/chamados/tests/test_contract_leitores_vitalidade.py:1,156  
-leis lidas: LEI-AKITA (`CLAUDE.md:8–32,57–65`), L-126 e L-113 × DINHEIRO 2 (`app/docs/LEIS.md:147,155–156`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:25–39`), GUARDA_COMPETENCIA (`app/ponto/services/fechamento.py:37–51,1688–1700`), FOLGA-ALCANCA-O-DIA e ESPELHO-VERDADE (`app/docs/CORTES.md:660,662`), QUATRO-0412-1310 item 2 e RED-CERTO (`app/docs/PROMPTS.md:3494`, `.claude/skills/cura-e-selos/SKILL.md:15–19`).
-
-### Origem e guarda de setembro
-
-O bloqueio de K6 foi curado na origem para o apply. `CargaDaTarefa._ler_vida` deixa de consultar K6 quando recebe `pela_guarda=True`. O censo explícito, o planejamento e a releitura do ato usam essa mesma carga. A exposição continua passando por `_pela_decisao`, sem predicado de passivo no vigia. A irmã datada de 25/08, no corte 21, também ficou barrada no despacho, inclusive quando pendente de validação. O despacho consulta a guarda existente sobre o inventário compartilhado com o plantio e o S144. (`app/chamados/services/tarefa_do_dia.py:283–298,665–670`, `app/chamados/services/vigia_fio.py:637–646`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:85–103,140–159,190–195,397,467`, `app/chamados/services/materializacao.py:2249–2262,2374–2386`, `app/chamados/tests/test_e4_backfill_porta_c3.py:256–270,322–339`)
-
-**Bloqueio 1. Setembro guardado ainda chega a portas de escrita.** O pedido direto, o censo explícito e o complemento consultam a guarda antes de selecionar. A reabertura explícita do credor confere a pergunta de origem e as irmãs da carga. As rotas abaixo excedem essa cobertura. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:215–242,345–358`, `app/chamados/services/vigia_fio.py:575–590`, `app/chamados/services/disputa_emissao.py:1958–1998`)
-
-- **Irmã `data_hora`.** Em memória, uma semente de novembro levou uma âncora validada da mesma disputa até `registrar_batida`, interceptada com `25/08/2026 08:00`, competência 09 no corte 21. A âncora nasce como conversa e o despacho a pula porque ela não tem dia de turno. O ramo de plantio tira o instante da resposta. A guarda consultou apenas novembro no ensaio. (`app/chamados/services/disputa_emissao.py:1383–1392`, `app/chamados/juizes.py:339–343`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:148–159,190–195`, `app/chamados/services/materializacao.py:1711–1736,2061–2067`, `app/ponto/janelas.py:24–33,60–63`)
-- **Releitura.** No `handle` real com I/O em memória, 20/09 entrou no plano de outubro com corte 20. Simulei corte 21 na releitura da mesma empresa. O dia passou a setembro guardado e chegou a `DecisaoPergunta.registrar`. A cerca posterior devolveu `bang:fora_da_competencia_alvo` e restaurou o estado simulado. Sob trava, o comando reconfirma o ID da empresa e a guarda do mês pedido. A consulta pré-commit também usa o mês pedido. (`app/colaboradores/views.py:545–549`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:348–361,426–436,454–481,489–507,526–530`, `app/chamados/services/foto_e4b.py:145–164`)
-- **Cascata.** O fecho de destino ou clone no plantio aciona S143/S128. O S128 varre outras disputas abertas do colaborador e pode acionar S144. Em ensaio isolado do S128, uma pergunta de setembro de outra disputa chegou a `carimbar`, e a cerca interna de K6 vetou a escrita. O veto nessa fronteira é posterior ao despacho da cascata. (`app/chamados/services/materializacao.py:1365–1397`, `app/chamados/signals.py:93–121,153–171`, `app/chamados/services/disputa_emissao.py:2025–2038,2191–2257`, `app/chamados/services/fio.py:1565–1575,1631–1687`)
-
-### Leitores e contador
-
-Na mesma janela de novembro, com K6 verdadeiro, a sonda deu `alcance_nao_sei=0` no vigia padrão e `1` no censo explícito. A tarefa padrão omitiu o passivo fora dos marcos, como exige o controle novo. S128 lê o credor pelo K6 padrão, S144 lê o inventário e o lastro, e o contrato de vitalidade fiscaliza carimbos por AST. No censo explícito e no ato, a mudança também pode expor `aguarda_validacao` e `celula_acusa_sem_pergunta_viva`. Folha, Cadastro × Realidade, furo sem canal e sombra seguem com a carga padrão. Os chamadores de materialização fora do apply usam a mesma seleção de prontas, agora pelo inventário extraído. (`app/chamados/tests/test_e4_backfill_porta_c3.py:256–270`, `app/chamados/management/commands/vigiar_fio_morto.py:193`, `app/chamados/services/vigia_fio.py:637–646`, `app/chamados/services/disputa_emissao.py:2105–2111`, `app/chamados/services/materializacao.py:2249–2262,2374–2386`, `app/chamados/services/tarefa_do_dia.py:159–164,374–381,665–670`, `app/folha/fora_da_folha.py:66–72`, `app/escala/services/cadastro_realidade.py:551`, `app/chamados/services/furo_sem_canal.py:94`, `app/chamados/management/commands/diff_e3_sombra.py:134–145`)
-
-Para **dias retidos**, `soma(rota|papel) == alcance_universo == linhas + omitidos`. `alcance_nao_sei` conta dias sinalizados. A cardinalidade dos passivos é outra medida: há passivos com `porta_fila` ou `porta_pergunta`, e o backfill parte da rota `sem_porta`. Seleção dos 42 em produção, reversão, DIFF e integridade de setembro [nao verificado]. (`app/chamados/services/vigia_fio.py:533–539,575–594,629–646,704–713`, `app/chamados/tests/test_o261e_f5_alcance.py:463–472`, `app/chamados/tests/test_e3_portas_tarefa.py:170–195`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:79–82,366–373`, `app/docs/PROMPTS.md:3494`)
-
-### REDs, mutantes e catraca
-
-No pai `c2e078300`, os dois REDs deram **duas falhas por asserção e zero erros**. Com K6 verdadeiro, o primeiro deu `plano=1 tarefa_nada=1`. No segundo, a irmã `#31` apareceu em `[30, 31]` no interceptador de `_materializar_uma`. Na cópia, passaram os seis testes da porta e os 98 do recorte em memória. Cada mutante rodou isolado: reintroduzir K6 na carga, no censo ou no ato, retirar a guarda do plantio, conferir só prontas e ignorar o BANG deram uma falha por asserção cada. Retirar **só o rollback do savepoint** sobreviveu ao RED do plantio. O teste cobre a recusa publicada e a interrupção do plantio, com o fecho em dublê. (`app/chamados/tests/e4_catracas.py:1–9`, `app/chamados/tests/test_e4_backfill_porta_c3.py:256–339`, `app/chamados/tests/test_e4b_classe_e_memoria.py:217`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:481–487`)
-
-**Bloqueio 2. O contrato de vitalidade deixou de importar.** A cópia declara ASCII e o delta pôs acentos nas linhas 156 e 158. A compilação dos bytes dá `SyntaxError` antes da asserção. O corpo passa quando carregado como texto Unicode, como faz o executor de selos. Dois testes F5 também importam esse módulo pela via padrão. (`app/chamados/tests/test_contract_leitores_vitalidade.py:1,156–158,357–361`, `app/chamados/tests/e4b_c4_verificar.py:177–184`, `app/chamados/tests/test_f5_v5_guarda_sob_trava.py:688–701`)
-
-A catraca F5 deu **138/138 no E3** e **65/66 no C7**, tanto no pai quanto na cópia. A execução em memória dos seis métodos deu cinco verdes e essa falha de contagem herdada. Nos oito arquivos de teste alterados, o AST mostrou zero asserções removidas ou enfraquecidas e 17 novas, todas nos dois REDs. No E3, a volta só inicializa `_pela_guarda=False` nos dois dublês, e os dois casos passaram. O delta acrescenta zero `try`/`except`. Suíte Django integral, concorrência PostgreSQL e selo no corpo do commit [nao verificado]. (`app/chamados/tests/test_e4c_f5_duble_conforme.py:21,24,30–37,78–89`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:322–355`, `app/chamados/tests/test_e4_backfill_porta_c3.py:256–339`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:140–159,190–195,481–487`)
-
-## 04/12 15:01 · sessao d8108f353f08 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir REDs, mutantes e suíte integral, depois opus verificar | onde: app/ponto/juiz_batida.py:187  
-leis lidas: LEI-AKITA, L-020, L-021, L-025, L-073, L-084, L-085, L-087, L-123 e L-126. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-145045/app/r.md:2)
-
-Na f17, o motor devolve **420 min em 24/10**, com as quatro PKs nesse dia e a pausa de **01h–02h**, também com template intermitente e as batidas internas invertidas. Com pausa de **181 min**, devolve **299 min em 24/10**. A célula de 25/10 com geradora fora da vigência deixa de acrescentar o período sobreposto de 02h–06h. [Testes do motor](/home/ronald/wt-codex-dia-da-batida-juiz-unico-145045/app/ponto/tests/test_premarcacao_sem_marcos.py:234) [nao verificado]
-
-Os quatro REDs falharam por asserção na f16, com sete subcasos. O recorte f17 passou **80/80 em memória**, incluindo 26h00, 26h01 e 480+480. A catraca passou **35/35**, com 9 pareadores, 77 derivações e 74 funções B1. [REDs e recorte](/home/ronald/wt-codex-dia-da-batida-juiz-unico-145045/app/r.md:13) · [Catraca B1](/home/ronald/wt-codex-dia-da-batida-juiz-unico-145045/app/r.md:17) [nao verificado]
-
-| Mutante isolado | Resultado |
-| --- | --- |
-| Suprimir a publicação `Xi` das pontas posicionais | Três falhas. Volta o período adicional com template ou pausa de 181 min. [turnos.py](/home/ronald/wt-codex-dia-da-batida-juiz-unico-145045/app/ponto/turnos.py:1629) |
-| Apagar `inicio` e `fim` da primeira janela posicional | Cinco falhas. O cálculo volta a 480 min com uma ou mais pausas. [juiz_batida.py](/home/ronald/wt-codex-dia-da-batida-juiz-unico-145045/app/ponto/juiz_batida.py:362) |
-| Aplicar a vigência só com `com_intervalo=False` | Duas falhas. O motor volta a acrescentar 02h–06h com geradora vencida ou futura. [juiz_batida.py](/home/ronald/wt-codex-dia-da-batida-juiz-unico-145045/app/ponto/juiz_batida.py:174) |
-
-Além do pareador e do motor, o C2 lê o juiz e passou de **480 para 420 min** no caso posicional em memória. A folha e seu vigia passaram a recusar a isenção por furo de pausa no caso com geradora futura. [Censo de leitores](/home/ronald/wt-codex-dia-da-batida-juiz-unico-145045/app/r.md:15) [nao verificado]
-
-**Commit pendente.** O diretório Git da worktree fica fora das raízes graváveis. O patch e a linha `LEI-AKITA` com `padrao=juiz unico` estão na cópia. Suíte integral, custo SQL real, impacto em produção e certificação pelo Code e pelo opus [nao verificado]. [Entrega](/home/ronald/wt-codex-dia-da-batida-juiz-unico-145045/app/r.md:19) [nao verificado]
-
-_10344 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10346 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

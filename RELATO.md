@@ -12573,6 +12573,10 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**04/12 16:12:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:73de4ee102 (557 car., na trilha privada)
+
+**04/12 16:11:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8088808e2a (241 car., na trilha privada)
+
 **04/12 15:01:37 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d4a16cdb7b (94 car., na trilha privada)
 
 **04/12 14:57:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a1a8c97022 (182 car., na trilha privada)
@@ -19781,3 +19785,9 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 16:00 superado E4C-F8-FILA-POS-POUSO inteira_c6/r.rc (16:00): PRE-APROVADO (a) -- job pista 1204155038_7a9ef360 cancelado, lanca.sh morto.
 - 16:00 superado E4C-F8-FILA-POS-POUSO inteira_c6/r.rc (15:59): PRE-APROVADO (a) -- volta superada pela porta_c7; job pista cancelado (marca com o mtime real do rc)
 - 16:06 colhido SMOKE-CHROMIUM-ENCERRA-0 c19/r.rc (16:00): bloqueia 2 -- c19 commitada na wt 224732 como 18236baf3 (pai 0137fd499, 34 arquivos, delta.diff); 141 testes, 59/61 mutantes por asserção, 0 acusacoes no universo de teste, catraca producao 30; bloqueios: (1) guarda de origens acusa SIGKILL do vigia (app/core/esteira_vigia.py:1008); (2) 17 erros e 2 mutantes rc=2 por falta de node (host sem node, medido). -> c20 Codex lancada 16:06 (origem do vigia + comando do ambiente com node).
+- 16:07 colhido B3-NAO-SEI-TRIAGEM pouso_c2/r.rc (16:07): rc=0 POUSADA commit db025c456, deploy ok 16:07:43; opus final do merge (a020f52b4) APROVA-DIFF guardado=a0e6be40... em final/laudo_merge.md (test_disjuntor rc 2 so com cwd em wt com MERGE_HEAD aberto -- comportamento da base, observacao). B3 mao dupla: reprovacoes vao a lista.
+- 16:08 ACORDA-NA-PORTA: merge materializado em wt-acorda-merge-160812 sobre db025c456 (T=4805cec29), digest = guardado 582ca180... do opus final F1; inteira_m1 lancada (pista3). Depois: pouso_m1 -> RAMO2.
+- 16:10 colhido SUITE-POR-IMPACTO inteira_p2/r.rc (16:08): rc=0 VERDE, Ran 18924, OK (skipped=95, expected failures=46), pista3 sha 331b36ec9; main andou (B3) -> comboio com ACORDA.
+- 16:10 superado ACORDA-NA-PORTA inteira_m1/r.rc (16:09): PRE-APROVADO (a) -- rodava sha db025c456 (HEAD da wt sem o merge nao commitado; a pista roda o sha, nao o index); job pista3 1204160829_db025c45 cancelado.
+- 16:10 COMBOIO ACORDA-NA-PORTA + SUITE-POR-IMPACTO (RAIAS item 4, sem arquivo em comum): ensaios por commit-tree E1=7ce0934f5 (T1=4805cec29) e E2=1c1c3cd14 (T2=370f0211e); digests = recibos (582ca180 / d55f1c9e); inteira_m2 lancada em logs/ACORDA-NA-PORTA/inteira_m2.
+- 16:12 colhido SMOKE-CHROMIUM-ENCERRA-0 c20/r.rc (16:11): RESUMO bloqueia 1 = so falta rodar com node (vigia curado na origem: sinaliza_grupo em app/core/processo_grupo.py, TERM, reconsulta da trava, KILL so se segue ocupada; 143 testes, 62/64 mutantes, 0 acusacoes, catraca 30); commit 0b6c1f791 na wt 224732; node v20.19.2 na imagem saas-hasner-core; mut_c20 (64 mutantes com node, rede desligada, montagem so leitura) e inteira_c20 (pista3) destacados. Vaga Codex volta a encher com ver_c20 quando mut_c20 chegar.
