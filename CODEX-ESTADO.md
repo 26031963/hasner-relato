@@ -1,7 +1,79 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 09:42** · publicado em **04/12/2026 09:47** (UTC-3)
+> Ultima resposta processada: **04/12/2026 09:55** · publicado em **04/12/2026 09:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 09:55 · sessao f836c2fae861 · RAZAO-DA-SOBRA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: alinhar o aberto diário da API e o recorte do cabeçalho do PDF com a publicação do espelho | onde: app/api/views.py:1512, app/relatorios/pdf_espelho.py:502
+
+**1. Quem deriva o aberto diário?** O espelho julga os períodos normais e de FT juntos e publica as entradas abertas por dia. O calendário lê `datas_em_aberto` para a palavra do dia. O rodapé **Abertos** conta dias com `status='aberto'` do D4, inclusive dias em andamento com todas as saídas registradas. É outra pergunta. `app/ponto/services/espelho.py:426,573,654,808` · `app/colaboradores/services/calendario.py:583,714,796` · `app/ponto/status_dia.py:280` · `app/templates/colaboradores/partials/_calendario_grade.html:191`
+
+**2. Os quatro RED mordem?** Os quatro passaram na cópia atual e falharam por asserção ao executar, em memória, as funções originais do pai com os testes atuais. Os dez mutantes ensaiados para essas regras também falharam por asserção. `app/chamados/tests/e4_catracas.py:4` · `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:202,227,249` · `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:14`
+
+| RED | Falha observada no pai |
+|---|---|
+| FT no espelho e no PDF | A FT já aparecia. O teste acusou duas chamadas ao juiz, com uma esperada. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:219,225` |
+| Zero gravado, online indisponível | Com gravado `0`, a linha do espelho, a observação do PDF e o contador de dias ainda acusavam aberto. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:233,246` |
+| Calendário lê a FT publicada | O dia já saía aberto pelo caminho antigo. A chamada ao espelho ficou em zero. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:259,270,271` |
+| Trava do TXT | A trava seguiu o online nos dois sentidos e também foi atribuída ao colaborador sem registro. `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:17,21,59` |
+
+**3. TXT e zero gravado.** Com gravado `0` × online `1`, a trava de turno aberto sai e o registro pode receber o carimbo. Com gravado `3` × online `0`, a trava barra o carimbo. Sem registro, o online fica fora dessa trava e o ID fica fora da seleção do carimbo. A inclusão no TXT segue o `status` do item. O teste confirma os três vereditos e a seleção do primeiro ID. `app/folha/export.py:934,939,947` · `app/folha/views.py:220,225,250,271` · `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:59`
+
+**4. Quem mais lê?** Na mesma competência, tela, ficha e resumo mensal da API leem `turnos_abertos` do espelho. O zero gravado limpa a lista e os avisos por turno na competência. Furos e saídas órfãs ainda podem compor `datas_em_aberto`. `app/ponto/views.py:162` · `app/templates/ponto/espelho.html:90,199` · `app/colaboradores/services/ficha.py:200,206` · `app/api/views.py:1433,1665` · `app/relatorios/cartao_pela_celula.py:345` · `app/ponto/services/espelho.py:1323` · `app/ponto/services/dia_decidido.py:351`
+
+- **Bloqueio 1 — API diária.** A API calcula `dias[].turno_aberto` pela geometria. A execução isolada das expressões devolveu total mensal `0` e `turno_aberto=True` no dia, enquanto o espelho publica `realizado_aberto=False` para a competência. `app/api/views.py:1443,1512,1561` · `app/ponto/services/espelho.py:1323`
+- **Bloqueio 2 — PDF.** A observação lê as entradas publicadas, mas as linhas terminam ontem e o cabeçalho copia a lista da janela pedida. Reproduzi em memória um turno de hoje já fora de curso. A c6 contou **1 dia em aberto** no cabeçalho com a linha de hoje ausente. O pai contou **0** nesse caso. A pauta do DP também lê essa lista do PDF. `app/relatorios/pdf_espelho.py:255,502,522,697,869` · `app/ponto/services/dias_em_aberto.py:112`
+
+**5. Diff c6.** **0** `try` novos, **0** `except` novos e **0** ocorrências adicionadas de termos de remendo como `remendo`, `gambiarra`, `fallback`, `workaround` ou `por enquanto`. Saiu **1** ocorrência de `por enquanto`. O `try/except` do calendário já estava no pai. `app/colaboradores/services/calendario.py:579,584` · `app/folha/export.py:935` no pai.
+
+Incidência em produção, gravação real do carimbo e renderização no app **[nao verificado]**.
+
+## 04/12 09:51 · sessao b7660d68e021 · SUITE-POR-IMPACTO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar o RED-CERTO e opus verificar a volta | onde: bin/tests/test_suite_impacto.py:237, bin/tests/test_suite_impacto.py:467
+
+LEI-AKITA: origem=bin/suite_impacto_mapa.py:79, bin/suite_impacto.py:122, bin/suite.sh:284 | testemunha=app/chamados/tests/test_contract_texto_com_carimbo.py:35, bin/tests/test_suite_impacto.py:467 | RED=bin/tests/test_suite_impacto.py:237, :242, :274, :287, :363, :467 | quem-mais-le=bin/vizinhos_da_volta.py:27, bin/volta_intermediaria.sh:41 | juizes novos=0, regras nos instrumentos existentes | padrao=n/a (instrumento)
+
+- O mapa `impacto-v3` propaga `F` pelo fecho estático de imports locais, incluindo `__init__.py`, imports relativos, imports dentro de funções e ciclos. Os 13 leitores apontados no anexo receberam `F *` na varredura estática da cópia. Mapas v2 devolvem `INTEIRA`. `bin/suite_impacto_mapa.py:58`, `bin/suite_impacto_mapa.py:79`, `bin/suite_impacto.py:18`, `bin/suite_impacto.py:34`
+- O seletor devolve `INTEIRA` para memoização por atribuição e consulta `F` exato e `F *` para Python em `app/docs/` antes da dispensa. `bin/suite_impacto.py:122`, `bin/suite_impacto.py:215`
+- Escolhi derivar `volta-inteira <base>` no próprio `suite.sh`. Com `--dir`, `--volta` e motivo vazio, o script declara o motivo após o seletor devolver `INTEIRA` e os selos passarem. Assim, a mesma chamada entrega todas as labels ao executor e a guarda segue recusando uma inteira avulsa sem motivo ou com motivo `volta-inteira` fornecido pelo chamador. `bin/suite.sh:256`, `bin/suite.sh:284`, `bin/suite.sh:336`, `bin/tests/test_suite_impacto.py:467`
+
+**RED local.** Na base `6639b41b1`, os seis métodos novos produziram 13 falhas de asserção e zero erros. Na cura, os 33 casos de host executados passaram. Cada mutante abaixo produziu a falha esperada. `bin/tests/test_suite_impacto.py:237`, `bin/tests/test_suite_impacto.py:274`, `bin/tests/test_suite_impacto.py:363`, `bin/tests/test_suite_impacto.py:467`
+
+- **Mapa.** Cortar a propagação perde o `F` do contrato de carimbo e dos helpers. Excluir `__init__.py`, ignorar imports relativos ou olhar só o topo da AST derruba o subcaso correspondente. `bin/tests/test_suite_impacto.py:237`, `bin/tests/test_suite_impacto.py:242`
+- **Seletor.** Voltar a reconhecer cache só em decoradores devolve recorte nos três casos de atribuição. Dispensar `docs/` antes de consultar `F` omite o leitor. Apagar só a consulta pelo caminho derruba o caso sem `F *`. Aceitar o mapa v2 devolve recorte. `bin/tests/test_suite_impacto.py:274`, `bin/tests/test_suite_impacto.py:287`, `bin/tests/test_suite_impacto.py:363`
+- **Volta.** Apagar o motivo interno restaura o rc 2. Apagar a entrada da inteira da volta na rota derruba a asserção de passagem pela rota simulada. `bin/tests/test_suite_impacto.py:467`
+
+Bateria de host completa, execução real da inteira e certificação por Code e opus **[nao verificado]**.
+
+## 04/12 09:50 · sessao 0bfc4248621b · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: vermelho bloqueia 3 | proximo: curar os três caminhos e repetir RED e mutantes antes do Opus final | onde: app/ponto/turnos.py:3090, app/ponto/status_dia.py:273, app/ponto/services/retratar_humano.py:169
+
+### Bloqueios de comportamento
+
+1. **PK múltipla — cura a classe no julgamento antes/depois, mas a exclusão ainda pode perder uma competência.** A união percorre todos os turnos das duas versões e reúne seus dias, inclusive quando a correção muda só a hora e preserva a assinatura dos turnos. Já a leitura da marca viva feita por `apagar` ainda retorna um único dia. Reproduzi com a fixture de dupla reivindicação de 20–21/11 e uma falha injetada só no julgamento pós-exclusão. A marca foi excluída e o callback chamou a lavra de dezembro, omitindo novembro. O caminho normal dessa fixture lava os dois. A leitura viva precisa guardar todos os dias reivindicantes antes do delete. `app/ponto/turnos.py:3088–3112`, `app/ponto/registro_batida.py:367–374`, `app/ponto/signals.py:19–33`, `app/ponto/tests/test_juiz_unico_eventos.py:379–400`
+
+2. **Corte inclusivo — cura a carga das três portas de encerramento, mas o D4 mistura dois históricos.** O filtro `timestamp__lte=ate` roda antes do pareamento. No painel, o mapa por PK vem da carga inteira e o encerramento vem da carga cortada. Reproduzi com escala 19h–07h, E em 24/10 às 05h e S às 12h. Às 11h59, o juiz com corte atribui a E a 23/10, já encerrado naquele instante, mas o painel grava 24/10 e deixa `dia=None`. No D4 direto, com escala 08h–17h e apenas uma E às 18h, a consulta às 16h devolveu `aberto` com rótulo de batidas com saída, embora a carga cortada estivesse vazia. O golden substitui o leitor D4 real por um dublê. As duas decisões precisam consumir o mesmo histórico cortado. `app/ponto/turnos.py:3002–3004`, `app/ponto/turnos.py:3166–3191`, `app/core/services/painel_op.py:327–338`, `app/ponto/status_dia.py:270–284`, `app/ponto/tests/test_juiz_unico_eventos.py:919–924`
+
+3. **Retratação — cura a classe dentro da porta de escrita, mas a ação humana pode sair antes da trava.** `anotar` decide pela linha relida sob trava, preserva o primeiro carimbo e só agenda a relavra quando grava. Pela ação humana, reproduzi a sequência retratar → desfazer → retratar com a cópia obtida antes de desfazer. O terceiro ato respondeu “já estava retratada”, com a linha viva, zero chamadas à trava e zero trilhas. O retorno antecipado também existe nos dois comandos S84. A decisão de idempotência precisa chegar à porta sob trava. `app/ponto/registro_batida.py:285–319`, `app/ponto/registro_batida.py:323–330`, `app/ponto/services/retratar_humano.py:169–182`, `app/ponto/services/retratar_humano.py:193–206`, `app/ponto/management/commands/passivo_disputa_retro.py:158–173`, `app/ponto/management/commands/diff_passivo_s84.py:78–85`
+
+### Quem mais lê
+
+| Ponto tocado | Leitores e efeito |
+|---|---|
+| `turnos.py:2058` | O reconciliador usa o motivo para encerrar ou adiar órfãs. Pelo booleano, o corte afeta a cobrança de entrada, a ponta pequena, o flip automático, as faltas afirmáveis e os dois usos históricos do vigia. O vigia consulta explicitamente o instante deslocado pelo teto e o instante do último evento. `app/chamados/reconciliador.py:1235–1249`, `app/ponto/management/commands/detectar_ausencias.py:461–474`, `app/ponto/services/ponta_pequena.py:58–62`, `app/ponto/services/flip_auto.py:282–283`, `app/ponto/services/fechamento.py:427–441`, `app/ponto/services/vigia_de_hora.py:60–67`, `app/ponto/services/vigia_de_hora.py:119–125` |
+| `turnos.py:2116` | Cartório, emissor retroativo e supra-juiz passam a julgar os turnos até o instante da consulta. Os chamadores que fornecem turnos, feriado do posto e par completo, já os carregam com o corte. `app/ponto/services/cartorio.py:1183–1187`, `app/ponto/management/commands/emitir_furo_retroativo.py:62–63`, `app/ponto/management/commands/supra_juiz.py:120–121`, `app/colaboradores/services/feriado_do_posto.py:473–480`, `app/ponto/turnos.py:2147–2150`, `app/ponto/turnos.py:2186–2193` |
+| `turnos.py:3097` | Núcleo e cartório recebem os dias ampliados pelos sinais. Fechamento por evento e restauração usam esses dias na lavra. A revisão C13 pode ampliar a faixa protegida e oferecer só ratificação. A leitura viva de `apagar` continua no ramo de um dia do bloqueio 1. `app/ponto/signals.py:19–30`, `app/ponto/signals.py:120–129`, `app/ponto/registro_batida.py:211–218`, `app/ponto/registro_batida.py:341–374`, `app/ponto/services/par_relampago_na_lista.py:335–340` |
+| `turnos.py:3186` | Painel e leitor D4 passam a julgar o encerramento com corte. O D4 também alimenta calendário, espelho, relatório de furos e API. Painel e D4 passaram a pedir duas cargas históricas quando consultam a mesma janela com e sem corte. Confirmei as duas cargas no painel em memória. `app/core/services/painel_op.py:327–336`, `app/ponto/status_dia.py:270–274`, `app/ponto/turnos.py:3166–3175`, `app/colaboradores/services/calendario.py:684`, `app/ponto/services/espelho.py:170`, `app/relatorios/furos.py:129`, `app/api/views.py:1484` |
+| `registro_batida.py:290` | A sentinela é exclusiva de `retratar_batida`. Recusa de geofence, ação humana e os dois comandos S84 recebem a guarda quando chegam à porta. Aprovação, foto, justificativa, vínculo de pergunta, flip, correção e restauração seguem a comparação normal de campos. A correção externa também recebe a união ampliada na lavra. `app/ponto/registro_batida.py:290–319`, `app/ponto/registro_batida.py:328–347`, `app/ponto/registro_batida.py:391`, `app/chamados/services/acoes_chamado.py:277`, `app/ponto/views.py:491`, `app/ponto/services/justificativa.py:202`, `app/chamados/services/materializacao.py:1663`, `app/ponto/services/flip_batida.py:47`, `app/chamados/services/regularizacao_ext.py:157–160` |
+
+### RED, catracas e texto
+
+- **RED e mutantes mordem.** Rodei os testes em memória, lendo a fonte da base pela cópia `a7c1b5b46` no lugar de `git show`. A base deu **6 falhas de asserção e 0 erros**. Perde outubro na correção, encerra cedo nas três portas e no painel, e troca o carimbo de 12h por 13h. Os cinco mutantes morreram pelos respectivos motivos, com **1, 1, 1, 2 e 1** falhas e zero erros. Na ponta, passaram **40 testes** desse módulo. O 41º requer `django.db` real, indisponível na cópia. `app/ponto/tests/juiz_unico_eventos_mutantes.py:91–98`, `app/ponto/tests/juiz_unico_eventos_mutantes.py:151–169`, `app/ponto/tests/test_juiz_unico_eventos.py:328`, `app/ponto/tests/test_juiz_unico_eventos.py:424`, `app/ponto/tests/test_juiz_unico_eventos.py:812`, `app/ponto/tests/test_juiz_unico_eventos.py:906–924`
+- **Explicador e catraca corretos.** O explicador é idêntico à base. Repor a entrada E fez o selo acusar exatamente `_tz.localtime(ts).date()` como registro obsoleto. Na catraca, B1 continua no mesmo `data_local(anterior.timestamp)`, agora na linha 3102. Repor 3099 fez falhar o selo de linhas. Passaram **45 testes** das duas catracas em memória, com `SimpleTestCase` substituído por `unittest.TestCase`. Os valores vigentes são **9 pareadores, 77 derivações e 74 B1**. **ERRO-BOBO textual preexistente:** a docstring ainda diz 78 derivações e 75 B1. `app/chamados/services/explicador.py:71–88`, `app/ponto/tests/test_contract_no_batida_date.py:534–540`, `app/ponto/turnos.py:3102`, `app/core/tests/test_medida_turno_do_par.py:18`, `app/core/tests/test_medida_turno_do_par.py:114–115`, `app/core/tests/test_medida_turno_do_par.py:343`, `app/core/tests/test_medida_turno_do_par.py:569–573`
+- **Delta de seis arquivos:** `try` novos **0**, `except` novos **0**, palavras de remendo da LEI-AKITA **0**. A entrega foi só leitura. Os dois `r.md` solicitados estavam ausentes na cópia. Concorrência com banco real, custo em produção e impacto financeiro efetivo ficam [nao verificado]. `CLAUDE.md:11–13`, `app/ponto/turnos.py:2058`, `app/ponto/turnos.py:2116`, `app/ponto/turnos.py:3097`, `app/ponto/turnos.py:3186`, `app/ponto/registro_batida.py:290`
 
 ## 04/12 09:42 · sessao b671f69cb0d2 · INVENTARIO-GERADOR · construtor · origem=Code
 
@@ -372,44 +444,4 @@ O Git falso encaminha o comando exato de `pousos()` ao Git real do repositório 
 
 **RED-CERTO parcial.** Na checagem isolada, o Git falso do HEAD devolveu `98` e a asserção do caso 21 falhou. Com a correção, a asserção passou. O mutante removeu o ramo `log HEAD`, voltou ao `98` e derrubou a asserção. Uma falha real do Git (`128`) também derrubou a asserção. O resultado dos casos completos segue [nao verificado]. `bin/tests/test_acorda.sh:242-244`, `bin/tests/test_acorda.sh:725-728`
 
-## 04/12 08:42 · sessao f28ca86991cf · RAZAO-DA-SOBRA · construtor · origem=Code
-
-Cura entregue na cópia. Fechamento, espelho e calendário usam o mesmo montador de sobras. Tela, PDF e cartão leem `turnos_abertos` do fechamento gravado, inclusive quando o valor é zero. O ponteiro de `CORTES` foi corrigido na fonte JSON. [Montador](/home/ronald/wt-codex-razao-da-sobra-181451/app/escala/services/leitor_celula.py:258) · [Leitura do gravado](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/cartao_pela_celula.py:50) · [CORTES](/home/ronald/wt-codex-razao-da-sobra-181451/app/docs/CORTES.json:2482)
-
-Na seleção local, **103 testes passaram**. Os quatro RED falharam por asserção na base, e os oito mutantes foram detectados. Três testes da rodada ampliada encontraram módulos Django ausentes. A suíte integral e a certificação pelo Code e pelo opus seguem [nao verificado]. O censo e o resultado de cada mutante estão no [r.md](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:1). [nao verificado]
-
-Ronald, o item 3 segue como estava. Turno aberto em folga trabalhada deve continuar compondo o total que pode reter o TXT, ou a contagem deve voltar ao universo histórico de `periodos`? [Contagem](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/fechamento.py:1153) · [Retenção](/home/ronald/wt-codex-razao-da-sobra-181451/app/folha/export.py:941)
-
-## 04/12 08:41 · sessao 93a15b87c3c1 · RAMO2-HERANCA-VAO · construtor · origem=Code
-
-Corrigi a guarda L-097. O feriado é consultado no dia da jornada resolvido por `calcular_mes` após a herança. No HEAD, o veto vinha de `_dia_do_turno_do_par(entrada)[0]`, que lê o mapa geométrico anterior à herança e usa a data civil da entrada quando o mapa não responde. O argumento `dia` já recebia o dia correto. [Origem do mapa](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/motor_calculo_v2.py:1014) · [Guarda](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/motor_calculo_v2.py:1621) · [Chamada](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/motor_calculo_v2.py:2668)
-
-**RED-CERTO em memória.** O HEAD e o mutante falharam nos três casos, e a cura passou. O mutante recoloca `self._dia_do_turno_do_par(entrada)[0] == dia and` antes de `self.eh_feriado(dia)`. [Resultados](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/r.md:17) [nao verificado]
-
-| Caso | HEAD e mutante | Cura |
-|---|---|---|
-| 18h–22h + 03h–07h, feriado em D. [Porta](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_feriado_um_juiz_porta.py:1240) | 4 h de HE100 e 240 min pendentes às 03h | 8 h de HE100, sem pendência |
-| 20/11 14h–22h + 21/11 03h–08h. [Rubricas](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:75) | 7 h de HE100 | 12 h de HE100 |
-| Mesmo caso, com a janela de HE ativa. [Pendências](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:103) | 300 min pendentes às 03h | Sem pendência |
-
-No controle com feriado em D+1, os dois pares ficaram na folga comum de D, com 240 min pendentes por par. Com vão de 7 h, o segundo par ficou em 21/11. **Com 6 h exatas**, o laço usa `<= 6` e ainda herda no mesmo vínculo. Separar também na igualdade exige mudar o laço de herança. [Controle D+1](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_feriado_um_juiz_porta.py:1252) · [Borda de 6 h](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/r.md:8)
-
-Ruff passou. A catraca passou com 36 testes e manteve as linhas registradas do motor. A suíte Django parou na importação e o mypy está ausente. A porta foi exercitada com dublês de ORM. Suíte integrada, tipagem e dados de produção [nao verificado]. O censo completo está no [r.md](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/r.md:10) e os vereditos estão nas [verificações locais](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/r.md:29). [nao verificado]
-
-LEI-AKITA origem=`ponto/motor_calculo_v2.py:1621`, testemunha=`ponto/calculador/regras.py:406`, RED=`r.md:21`, quem-mais-le=`r.md:14`, juizes novos=0, padrao=single source of truth. [Registro](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/r.md:38)
-
-## 04/12 08:40 · sessao 462972c6b88b · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: sessao declara medir_p95_juiz_unico em FORA_DE_PIPELINE e roda suite e RED-CERTO | onde: app/config/crons.py:769
-
-Tratei **5 das 6 ocorrências A**. A sexta é a declaração do comando no arquivo protegido pelo brief. A entrada proposta fez passar, em memória, os dois selos B6.1. Na cópia, o selo ainda acusa `medir_p95_juiz_unico` sem casa. Os casos pela regra e o censo completo estão no [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:3). `app/config/crons.py:769`, `app/chamados/tests/test_contract_crons.py:220`.
-
-- **(a) `RED_c13` motor e oráculo, e `RED_c8`.** Completei os dublês da trava e da releitura, com as asserções originais e as portas reais. Os três cenários passaram no ensaio sem banco. Trocar o lançamento do erro técnico por `return 0` derruba os dois subtestes de `RED_c13`. Fazer zero elegíveis levantar erro derruba `RED_c8`. `app/ponto/tests/test_feriado_um_juiz.py:130`, `app/ponto/tests/test_feriado_um_juiz.py:138`, `app/ponto/services/fechamento.py:1399`, `app/ponto/services/fechamento.py:2020`.
-- **(b) Veto da porta.** O teste exige a recusa de `canal` e o novo teste exige a persistência do `timestamp` corrigido pela porta, conforme a L-113 e a regularização externa. Ambos passaram em memória. Admitir `canal` derruba o veto. Remover `timestamp` derruba o teste novo com `ValueError`, reproduzindo a restrição anterior. `app/ponto/tests/test_porta_batida.py:85`, `app/ponto/tests/test_porta_batida.py:90`, `app/ponto/registro_batida.py:238`, `app/docs/LEIS.md:155`, `app/chamados/services/regularizacao_ext.py:157`.
-- **(a) Canal da amostra.** O comando passa `canal=` com o valor de `canal_da_batida(None)`. O selo AST falhou na F4n, passou com a cura e voltou a falhar ao remover o argumento em memória. `app/ponto/management/commands/medir_p95_juiz_unico.py:88`, `app/api/tests/test_canal_na_batida.py:86`.
-
-Ruff com o `ruff.toml` da raia deu **rc 0** nos arquivos alterados e em toda `app/`. A tentativa dos quatro módulos retornou **rc 1** por imports indisponíveis do Django. Suíte Django, certificação pelo Code e verificação pelo Opus [nao verificado]. `app/ruff.toml:3`, `app/r.md:19`.
-
-LEI-AKITA: origem=app/ponto/registro_batida.py:284 e app/ponto/management/commands/medir_p95_juiz_unico.py:88, testemunha=app/ponto/services/fechamento.py:1997 e app/ponto/registro_batida.py:54, RED=app/r.md:14, quem-mais-le=app/r.md:22, juizes novos=0, padrao=escritor unico.
-
-_10192 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10195 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
