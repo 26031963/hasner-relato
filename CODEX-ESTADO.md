@@ -1,7 +1,63 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 05:11** · publicado em **04/12/2026 05:11** (UTC-3)
+> Ultima resposta processada: **04/12/2026 05:18** · publicado em **04/12/2026 05:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 05:18 · sessao 2f65fc582f62 · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: aguardar o pouso de DIA-DA-BATIDA-JUIZ-UNICO e reconferir o diff | onde: app/docs/RELATO.md:451
+
+**Dossiê EXPIRACAO-DA-ABERTA-COPIA-ANTIGA** · HEAD `282e28a7886b6bd7d4f90c03886a9738d5ac7dd1` · MÃO ÚNICA pelo toque em `ponto/`. A inspeção usou `git grep -w` e AST dos 3.683 Python de `app/`, com resolução de apelidos de importação. Os casos de prazo foram conferidos em memória com as funções do HEAD e dublês de ORM. Impacto na frota [nao verificado]. `app/docs/BACKLOG.md:1216` · `CLAUDE.md:157` · `app/ponto/selecao_periodo.py:256` · `app/ponto/turnos.py:2013`
+
+**(a) Mapa e mudança de valor**
+
+- A cópia existe. Para cada colaborador, `turnos_em_turno_stored` devolve o registro aberto mais recente **entre os que passam** por dois limites: entrada real + jornada + margem e fim previsto gravado + margem, quando existe. O juiz usa um limite único: fim previsto pela escala na `data_turno` + margem. Ambos aceitam o instante exato do limite. `app/ponto/selecao_periodo.py:270` · `app/ponto/selecao_periodo.py:281` · `app/ponto/turnos.py:2019` · `app/ponto/turnos.py:2029`
+- Único caminho de produção: `colabs_em_turno_stored` → `dashboard_dados` → campo JSON `em_turno`. A chamada JavaScript encontrada usa `feed_html`. O dashboard inicial e a lista de turnos abertos do próprio endpoint já consultam `turno_aberto_de`. Os crons de ausência e alertas têm chamadas próprias. `app/ponto/selecao_periodo.py:251` · `app/core/urls.py:19` · `app/core/views.py:206` · `app/core/views.py:1167` · `app/core/views.py:1184` · `app/core/views.py:1212` · `app/templates/core/dashboard2.html:171` · `app/config/crons.py:362` · `app/ponto/management/commands/detectar_ausencias.py:313`
+- Ao delegar a expiração com os mesmos registros candidatos, o contador pode **subir** se o teto pela entrada ou o fim gravado vencer antes do juiz, e **cair** se o fim gravado estiver mais tarde ou nulo e o juiz já tiver vencido. Trocar a fonte para batidas também mudaria casos de entrada ainda sem materialização e saída já batida com registro ainda aberto. `app/ponto/selecao_periodo.py:270` · `app/ponto/selecao_periodo.py:287` · `app/ponto/turnos.py:2023` · `app/core/tests/test_dash_em_turno_pelo_juiz.py:80`
+
+**(b) Censo de regras e leitores**
+
+- **Expiração.** Um corpo de autoridade, `expiracao_da_aberta`, e dois leitores diretos, `turno_aberto_vivo` e `_dia_encerrado_motivo_puro`. `turno_aberto_vivo` também chega ao juiz público pelo pareamento de `_turno_aberto_puro`. Uma cópia de expiração em produção, com dois limites, em `turnos_em_turno_stored`. `app/ponto/turnos.py:2023` · `app/ponto/turnos.py:2043` · `app/ponto/turnos.py:2132` · `app/ponto/turnos.py:2315` · `app/ponto/selecao_periodo.py:288`
+- **Janela, 8 chamadas de produção.** Expiração e núcleo (`app/ponto/turnos.py:2040`, `app/ponto/nucleo.py:37`), TV e painel operacional (`app/core/views.py:827`, `app/core/services/painel_op.py:189`), triagem e ausência (`app/ponto/services/triagem_batida.py:421`, `app/ponto/management/commands/detectar_ausencias.py:313`), lembretes e alertas avançados (`app/ponto/management/commands/processar_alertas_turno.py:109`, `app/ponto/management/commands/processar_alertas_avancados.py:71`).
+- **Escrita do fim previsto.** `recompute_turnos` grava `dt_fim_previsto` pela janela oficial. Leitores executáveis do campo: seleção gravada, cron de lembretes e `verificar_nucleo`. O prazo em si é calculado na leitura. `app/core/portas.py:118` · `app/ponto/nucleo.py:31` · `app/ponto/nucleo.py:55` · `app/ponto/selecao_periodo.py:290` · `app/ponto/management/commands/processar_alertas_turno.py:100` · `app/ponto/management/commands/verificar_nucleo.py:28` · `app/ponto/models.py:1211`
+- **Composição inline da janela.** `janela_turno_de` tem a composição repetida nos ramos com e sem `ec`. Fora dela, `etiquetas_pela_celula` recompõe as duas pontas para o flip. O motor recompõe marcos para pontualidade, com âncora pela batida em `_julgar_pontualidade` e pelo dia da jornada em `_prev`. O calculador também compõe as pontas de pontualidade com `marco_no_dia` e `_cruza`. `app/ponto/selecao_periodo.py:144` · `app/ponto/selecao_periodo.py:164` · `app/ponto/services/flip_auto.py:223` · `app/ponto/motor_calculo_v2.py:2291` · `app/ponto/motor_calculo_v2.py:2387` · `app/ponto/motor_calculo_v2.py:3243` · `app/ponto/calculador/alimentacao.py:290`
+- **Composições vizinhas.** `marcos_turno` encadeia todos os marcos e alimenta `fim_turno`. Lâmpadas, vencimento de marco e HE compõem instantes para seus próprios contratos. `previsto_agora_por_hora` compara horas puras. `turno_previsto_em` consta como removido pela L-111. `app/escala/servico_jornada.py:69` · `app/escala/servico_jornada.py:97` · `app/ponto/management/commands/gerar_celulas.py:55` · `app/ponto/marcos.py:101` · `app/ponto/janela_he.py:41` · `app/ponto/selecao_periodo.py:173` · `app/ponto/selecao_periodo.py:209`
+- **Somas vizinhas.** Jornada prevista + 4 h delimita pareamento, inclusive resgate de saída e pausa sem volta. Previsto + 240 min também marca turno longo. Fim + 30 min muda rótulo na TV e no painel, fim + 2 h procura batida de cobertura, e fim + 2 tetos recorta o vigia. A triagem usa tolerância de bloqueio, o flip usa `teto` em minutos e os dois crons de alerta leem os juízes de lembrete e de escalada. `app/ponto/turnos.py:66` · `app/ponto/turnos.py:230` · `app/ponto/turnos.py:731` · `app/ponto/turnos.py:768` · `app/ponto/turnos.py:1086` · `app/ponto/turnos.py:1177` · `app/ponto/turnos.py:1434` · `app/core/views.py:831` · `app/core/services/painel_op.py:190` · `app/ponto/services/cobertura.py:212` · `app/ponto/services/cobertura.py:301` · `app/ponto/services/vigia_de_hora.py:61` · `app/ponto/services/triagem_batida.py:429` · `app/ponto/services/flip_auto.py:225` · `app/ponto/management/commands/processar_alertas_turno.py:118` · `app/ponto/management/commands/processar_alertas_avancados.py:72`
+
+**(c) Leis herdadas**
+
+- LEI-AKITA 1/2 manda curar na origem e fazer a testemunha ler. L-020 rege DNA da célula, L-073 rege teto por instante ou fato encerrado, L-110 dá o gabarito pela regra e L-011 exige corte para registrar juiz novo. `core/juizes.py` registra `turno_aberto_de`, marcos do dia, cruzamento e dia encerrado. A autoridade do **instante de expiração** está no corpo de ORFAS #6, sem entrada própria na tabela. `CLAUDE.md:11` · `app/docs/LEIS.md:69` · `app/docs/LEIS.md:71` · `app/docs/LEIS.md:100` · `app/docs/LEIS.md:136` · `app/core/juizes.py:215` · `app/core/juizes.py:243` · `app/ponto/turnos.py:2029`
+- CORTES fixa fato encerrado em `CHAMADO-X-JUIZ-CORRIGIDO`, cálculo do motor por **par** em `JUIZ-CALCULAR-PERIODO-NASCE`, vínculo do dia pela juíza e `TurnoMaterializado` para **horas desde a entrada** em QUATRO-PRAZOS. O último corte rege a escada de alertas. `app/docs/CORTES.md:62` · `app/docs/CORTES.md:63` · `app/docs/CORTES.md:433` · `app/docs/CORTES.md:434` · `app/core/juizes.py:250`
+- ORFAS #6 usa o mesmo prazo no turno vivo e no motivo do dia. No consumidor, só a barreira de relógio adia o evento sem consumir tentativa. Aberta sem prazo ou dia sem previsto deixa a pergunta viva. O contrato posterior **ORFAS-FOLHA-E-ALARME** trata de impacto por empresa no TXT 11 em sombra, publicação do vigia e 17 casos sem porta na RAIZ. Para a exportada vale a L-092, Pauta DP para a diferença. `app/chamados/reconciliador.py:1211` · `app/chamados/reconciliador.py:1235` · `app/docs/PROMPTS.md:3141` · `app/docs/PROMPTS.md:3194` · `app/docs/PROMPTS.md:1595` · `app/docs/LEIS.md:125`
+
+**(d) Contrato de entrada**
+
+- Recorte da obra: `TurnoMaterializado` aberto, chave de saída `colaborador_id`, `data_turno` como dia de início, entrada obrigatória no leitor e filtro opcional de IDs. Sem filtro, consulta o estoque aberto todo, sem recorte de data ou situação do colaborador. A jornada legada vem de `ativa=True`; se houver duplicidade, o `setdefault` com ordem crescente conserva o primeiro vínculo, apesar do comentário. Jornada em minutos, margem em horas, instantes com fuso. `app/docs/BACKLOG.md:1216` · `app/ponto/models.py:1216` · `app/ponto/selecao_periodo.py:269` · `app/ponto/selecao_periodo.py:278` · `app/ponto/selecao_periodo.py:284`
+- O núcleo grava geometria vinda de `turnos_do_colab`, com retratadas excluídas. `batidas_apuraveis` também exclui retratadas, inclui pendentes de DP e admite limites inclusivos opcionais. A consulta ao vivo carrega hoje e os dois dias civis anteriores e usa a escala vigente em hoje; no turno gravado, o contrato do fim consulta a escala na `data_turno`. Para identificar o vínculo do dia, a célula pode nomear a geradora; sem célula, vale a vigência. `app/ponto/nucleo.py:31` · `app/ponto/nucleo.py:47` · `app/ponto/turnos.py:1868` · `app/ponto/turnos.py:2252` · `app/ponto/turnos.py:2941` · `app/escala/alimentacao.py:273`
+- `expiracao_da_aberta` recebe o tipo de escala e compõe a janela pelo template vivo, sem `ec`. O fechamento do dia pode exigir também o fim congelado via `ec`. Banco UTC, apresentação UTC−3 (`America/Sao_Paulo`), comparação por instante. `app/ponto/turnos.py:2037` · `app/ponto/turnos.py:2071` · `app/ponto/turnos.py:2135` · `CLAUDE.md:122` · `app/config/settings/base.py:94`
+
+**(e) Matriz de REDs descritos** · Horários locais. Cada linha fixa um colaborador e um registro aberto com entrada. `app/ponto/selecao_periodo.py:270` · `CLAUDE.md:122`
+
+| RED | Gravado hoje → resposta pela autoridade |
+|---|---|
+| Dentro e na borda. Entrada 09:00, fim 17:00 em ambas as fontes, observar 20:00 e 21:00. | Conta → conta nos dois instantes. `app/ponto/selecao_periodo.py:288` · `app/ponto/turnos.py:2024` |
+| Vencida. Mesmo caso, 21:00:01. | Fora → fora. `app/ponto/selecao_periodo.py:290` · `app/ponto/turnos.py:2024` |
+| Vencida só pela entrada. Entrada 08:00, jornada 480 min, fim 17:00, agora 20:30. | Fora desde depois de 20:00 → conta até 21:00. `app/ponto/selecao_periodo.py:287` · `app/ponto/turnos.py:2043` |
+| Vencida só pelo fim gravado. Entrada 09:00, fim gravado 16:00, fim do juiz 17:00, agora 20:30. | Fora → conta. `app/ponto/selecao_periodo.py:290` · `app/ponto/turnos.py:2040` |
+| Vencida só pelo juiz. Entrada 10:00, fim gravado 18:00 ou nulo, fim do juiz 17:00, agora 21:30. | Conta → fora. `app/ponto/selecao_periodo.py:287` · `app/ponto/turnos.py:2024` |
+| Noturno 19:00 D a 07:00 D+1, jornada 720 min. | Às 11:00 D+1 conta → conta. Às 11:00:01 sai em ambos. `app/ponto/selecao_periodo.py:145` · `app/ponto/tests/test_colabs_em_turno_stored.py:24` · `app/chamados/tests/test_orfas_pelo_evento.py:412` |
+| Sem escala ou fim, sem célula e sem vínculo. Entrada D 08:00, fim nulo, agora D+1 13:00. | Fora após 28 h → aberta segue viva enquanto candidata, `expira=None`. Sem célula, **com** vínculo vigente e fim, aplica-se o prazo normal. `app/ponto/selecao_periodo.py:269` · `app/ponto/turnos.py:2023` · `app/ponto/turnos.py:2037` · `app/escala/alimentacao.py:289` |
+| Guarda estrutural. Mutante copia `janela_turno_de` inline com aritmética idêntica, inclusive sob apelidos. | O teste AST deve falhar mesmo com resultado numérico igual. O selo atual morde troca de prazo; os regex atuais cobrem última batida e comparação `hi`/`hf`. `app/docs/BACKLOG.md:1216` · `app/chamados/tests/test_orfas_pelo_evento.py:428` · `app/core/juizes.py:1471` |
+
+**(f) Padrão.** `padrao=fonte unica` (*Single Source of Truth*), `juizes novos=0`. `app/docs/GLOSSARIO.md:11` · `app/docs/LEIS.md:144` · `app/ponto/turnos.py:2032`
+
+**(g) Arquivos × obras em voo**
+
+- Recorte para construção: leitor em `app/ponto/selecao_periodo.py`, RED do leitor em `app/ponto/tests/test_colabs_em_turno_stored.py`, guarda AST de turno/marcos e revisão da exceção de `ativa=True` se o trecho sair. Na conferência de `git worktree list` e dos diffs das quatro obras, esses caminhos estavam livres. `app/docs/BACKLOG.md:1216` · `app/ponto/tests/test_colabs_em_turno_stored.py:46` · `app/ponto/tests/test_contract_juiz_turno.py:37` · `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:244` · `app/docs/RELATO.md:553`
+- **DIA-DA-BATIDA** `…-035615` cruza `app/ponto/turnos.py` e `app/ponto/nucleo.py`, que fornecem a autoridade e o gravado. **E4B** `…-035507`, **SMOKE** `…-224732` e **E4C** `…-225433` ficaram sem interseção nos caminhos conferidos. `app/docs/RELATO.md:451` · `app/docs/RELATO.md:539` · `app/docs/RELATO.md:543` · `app/docs/RELATO.md:550` · `app/docs/RELATO.md:551`
+- O pouso de ORFAS #6 consta no HEAD. A nota das 04:01 também diz “EXPIRACAO por ORFAS”; se ali designa a obra posterior ORFAS-FOLHA-E-ALARME, [nao verificado]. A espera nominal por DIA-DA-BATIDA está explícita. `app/docs/BACKLOG.md:811` · `app/docs/RELATO.md:8459` · `app/docs/RELATO.md:526` · `app/docs/RELATO.md:451`
+
+**(h) Perguntas de lei — 0.** A fila delimita a cura sobre o gravado, ORFAS #6 já responde a expiração inclusive sem fim, e o vínculo do dia tem juíza. A escolha de como alimentar o juiz e escrever a guarda AST é técnica. A abertura do construtor segue a dependência acima. `app/docs/BACKLOG.md:1216` · `app/ponto/turnos.py:2029` · `app/docs/CORTES.md:433` · `CLAUDE.md:183` · `.claude/skills/fila-e-dossie/SKILL.md:35`
 
 ## 04/12 05:11 · sessao 92ade263e4dc · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
 
@@ -590,17 +646,4 @@ Os dois casos exatos do ver_c3 passaram nas sondas em memória. Suíte, DIFF DP,
 
 Vínculo da cópia com os objetos Git, foto oficial de 17/11, produção e reexecução integral do selo do INVENTARIO-GERADOR nesta verificação [nao verificado].
 
-## 04/12 02:11 · sessao ea99fb85cbe7 · INVENTARIO-GERADOR · construtor · origem=Code
-
-Corrigi os dois bloqueios da c4 na origem. Falhas de `stat` ou `lstat` agora retornam **75** com retenção para suíte, DIFF DP e fontes obrigatórias. O leitor canônico sinaliza tabelas interrompidas na grade e na foto de ensaio, e o gerador também retorna **75** com retenção. [gerar_inventario.py](/home/ronald/wt-codex-inventario-gerador-005059/bin/gerar_inventario.py:100) · [placar_grade.py](/home/ronald/wt-codex-inventario-gerador-005059/bin/placar_grade.py:74) [nao verificado]
-
-O selo integral deu **rc 1 antes da cura** e **rc 0 depois**, com 32 casos. Os dois mutantes deram **rc 1** na asserção de retenção. [test_inventario_gerador.sh](/home/ronald/wt-codex-inventario-gerador-005059/bin/tests/test_inventario_gerador.sh:781)
-
-- **Metadados:** devolver ausência quando `modo is None` fez o gerador voltar a retornar 0 e avançar o carimbo sob `EIO`. [Caso RED](/home/ronald/wt-codex-inventario-gerador-005059/bin/tests/test_inventario_gerador.sh:386)
-- **Tabela:** apagar o `nao.append` que registra a interrupção fez o gerador voltar a retornar 0 e avançar o carimbo. [Caso RED](/home/ronald/wt-codex-inventario-gerador-005059/bin/tests/test_inventario_gerador.sh:400)
-
-Na grade intacta, `--placar`, `--cabecalho`, `--conferir` e a chamada da linha 112 do RELATO deram **rc 0** e produziram bytes idênticos antes e depois, com relógio fixo e leitura de SHA simulada. A comparação e a linha **LEI-AKITA** estão em [bin/r.md](/home/ronald/wt-codex-inventario-gerador-005059/bin/r.md:1).
-
-Certificação pelo Code e pelo opus, suíte Django completa e produção [nao verificado]. [nao verificado]
-
-_10135 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10136 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
