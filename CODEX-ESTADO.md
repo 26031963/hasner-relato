@@ -1,7 +1,26 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 16:24** · publicado em **04/12/2026 16:27** (UTC-3)
+> Ultima resposta processada: **04/12/2026 16:35** · publicado em **04/12/2026 16:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 16:35 · sessao 9c797320f2a2 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
+
+RESUMO: achado | proximo: Code confere os diretórios do sandbox e valida os REDs da c8 | onde: bin/codex_pergunta.sh:314  
+leis lidas: LEI-AKITA 1, 2, 5, 8 e 9, selo de conduta e cláusula pétrea (`CLAUDE.md:11`, `:14`, `:22`, `:29`, `:31`, `:57`, `:243`), L-106, L-123 e L-126 (`app/docs/LEIS.md:132`, `:144`, `:147`), RED-CERTO e avais (`app/docs/PROMPTS.md:3225`, `:3258`, `:3265`, `:3495`), projeção reconstruível (`app/docs/PLANO-PADROES.md:57`).
+
+A c8 aplica a máscara antes do escape pela mesma função na prosa, nas células e nos títulos da Grade pública. A releitura examina os nós CommonMark do temporário e devolve rc 1 para marcadores consumidos por sintaxe, mesmo quando os bytes coincidem com a projeção. A prosa com código declarado conserva seus trechos literais. `bin/placar_grade.py:147`, `bin/placar_grade.py:166`, `bin/placar_grade.py:388`, `bin/placar_grade.py:478`, `bin/placar_grade.py:534`
+
+**RED-CERTO.** Os seis testes novos falharam em 26 asserções na c7, sem erros de execução. Na c8 passaram os 13 testes de publicação, incluindo os sete da c7. `bin/tests/test_grade_publicada.py:111`, `bin/tests/test_grade_publicada.py:157`, `bin/tests/test_grade_publicada.py:206`
+
+- **Células e títulos.** Passei só a máscara às células de obra e, em outro mutante, aos títulos de balde. Cada mutante derrubou cinco asserções, uma para link, imagem, autolink, HTML inline e ênfase. Retirar só o escape de `ausencia`, `ausencia_ponteiros` ou `rescaldo` derrubou a asserção do campo correspondente. `bin/tests/test_grade_publicada.py:23`, `bin/tests/test_grade_publicada.py:157`, `bin/tests/test_grade_publicada.py:166`, `bin/tests/test_grade_publicada.py:174`
+- **Demais entradas.** Retirei separadamente o escape da contagem, das células de complemento e obsoleta e do título de complemento. Também reapliquei negrito incondicional à perspectiva. Cada mutante derrubou sua asserção. `bin/tests/test_grade_publicada.py:184`, `bin/tests/test_grade_publicada.py:194`
+- **Releitura só por bytes.** Retirei a chamada a `_marcadores_literais`, mantendo a comparação de bytes e `achados`. Os oito casos voltaram a rc 0 e derrubaram o teste. Voltar a juntar texto e entidades antes de julgar os nós derrubou o caso em que uma entidade compensava o marcador consumido por um link. `bin/placar_grade.py:484`, `bin/placar_grade.py:524`, `bin/tests/test_grade_publicada.py:206`
+
+**Regressão na cópia.** Passaram 37 testes de Placar e 3 de Inventário. A fonte retornou 469 obras, zero recusas, 487 + 67 complementos e 141 obsoletas. O Markdown privado, o Placar e as cinco saídas do Inventário bateram byte a byte com a c7, com entradas sintéticas fixas para relógio, recibo, quadro e carimbo. `bin/tests/test_placar_grade.sh:8`, `bin/tests/test_inventario_gerador.sh:4`, `bin/placar_grade.py:269`, `bin/placar_grade.py:457`, `bin/placar_grade.py:548`, `bin/tests/test_grade_fonte_em_dados.py:793`
+
+**Achado do sandbox.** O juiz do wrapper marcou zero proibidos nos quatro caminhos do delta. A varredura integral devolveu rc 3 pelos diretórios protegidos `app/.git/` e `bin/.git/`, já presentes no ambiente entregue. HEAD segue em `44b9adf6b` e o índice está vazio. A mensagem com `LEI-AKITA` e o relatório estão na cópia. `bin/codex_pergunta.sh:272`, `bin/codex_pergunta.sh:314`, `bin/codex_pergunta.sh:340`, `bin/codex_pergunta.sh:351` [msg_c8.txt](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/msg_c8.txt:8) · [r.md](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:1)
+
+Suíte inteira, certificação pelo Code e pelo Opus, disponibilidade do `markdown-it-py` no host do RELATO, publicação em produção e linha de fechamento [nao verificado]. [nao verificado]
 
 ## 04/12 16:24 · sessao 07105eeae2bb · OS6-BOTAO-DO-DIA · verificador · origem=Code
 
@@ -406,41 +425,4 @@ A c5 recusou cerca de crases, cabeçalho, listas com `-` e `1.`, citação, HTML
 
 Metadados Git dos commits, carimbo do Opus, suíte inteira, publicação real da linha no RELATO e renderização em produção [nao verificado]. [nao verificado]
 
-## 04/12 15:32 · sessao a5aa5045fe95 · E4C-F8-FILA-POS-POUSO · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: proteger a relavra S2 na origem e cobrir o ramo hora com RED | onde: app/chamados/models.py:322, app/chamados/management/commands/backfill_fio_morto_e4b.py:191
-leis lidas: LEI-AKITA 1/2/5 (`CLAUDE.md:11–23`), L-126 e L-113 × DINHEIRO 2 (`app/docs/LEIS.md:147,155–156`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:25–39`), GUARDA_COMPETENCIA (`app/ponto/services/fechamento.py:37–51,1688–1700`), FOLGA-ALCANCA-O-DIA e ESPELHO-VERDADE (`app/docs/CORTES.md:660,662`), QUATRO-0412-1310 item 2 e RED-CERTO (`app/docs/PROMPTS.md:3494`, `.claude/skills/cura-e-selos/SKILL.md:15–19`).
-
-### 1. Correção na origem
-
-**Em parte.** O parser de `data_hora` saiu do materializador e passou a servir tanto à escrita quanto à conferência prévia. O ramo `hora` reutiliza o derivador do plantio e ambos consultam a janela usada pelo receiver. A releitura confere a competência efetiva antes de replanejar o dia. Esses caminhos usam o calendário e a guarda existentes. A seleção da cascata, porém, é uma previsão no despacho que diverge da carga efetiva da escrita. O contrato de vitalidade foi corrigido na própria fonte, preservando a chave da allowlist. (`app/chamados/services/materializacao.py:1480,1693–1724`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:151–199,507–517`, `app/ponto/signals.py:19–28,115–117`, `app/chamados/tests/test_contract_leitores_vitalidade.py:1,152–158`)
-
-### 2. Alcance de setembro e atomicidade
-
-- **Âncora e dia relido.** No apply, a resposta de 25/08 pertence a setembro com corte 21. A de 21/09 pertence a outubro, mas a janela de recomposição inclui 19 e 20/09. Ambas são barradas antes de `registrar_batida`. Já o dia 20/09, planejado para outubro com corte 20 e relido com corte 21, é barrado antes de `DecisaoPergunta.registrar`. (`app/ponto/janelas.py:24–33,60–63`, `app/ponto/signals.py:115–117`, `app/chamados/tests/test_e4_backfill_porta_c3.py:263–273,516–525`)
-- **Bloqueio 1 — o fecho ainda alcança uma escrita de setembro antes da cerca.** Em sonda em memória, plantei em 03/11 com uma pergunta não validada de 25/08, de outra disputa **já fechada**, ligada ao mesmo chamado-destino. A varredura do apply só consulta outras disputas abertas. O S128 fez zero chamadas a `carimbar`, mas `_gravar_estado` chamou `lavrar` para a pergunta de setembro. Essa relavra seleciona pelo destino e pela ausência de validação, inclusive em disputa fechada, e grava os campos do veredito. Com a alteração refletida na foto simulada, o apply publicou `bang:fora_da_competencia_alvo` e desfez o dia. O contraexemplo demonstra chegada à porta de escrita e dependência da cerca posterior. Commit em setembro por esse caso [nao verificado]. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:176–181,539–557`, `app/chamados/models.py:322–332`, `app/chamados/veredito_lavrado.py:254–276`, `app/chamados/services/foto_e4b.py:145–163,255–274`)
-- **Complemento e registros de outra competência.** O complemento só monta o plano, exclui empresas guardadas no mês pedido e exige a janela da empresa. A reabertura explícita confere a carga do credor. Mudanças de outra competência que apareçam na foto são recusadas antes do commit do dia, inclusive quando a outra competência está aberta. A guarda nova do plantio é específica do apply: fora dele, uma batida institucional de 21/09 que passe pela guarda de outubro ainda pode disparar a recomposição de `TurnoMaterializado` em setembro. O recálculo de `FechamentoMensal` consulta a guarda própria. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:240–283,539–557`, `app/chamados/services/disputa_emissao.py:1958–1997`, `app/chamados/services/foto_e4b.py:145–163`, `app/ponto/registro_batida.py:149–184`, `app/ponto/signals.py:19–36,115–117`, `app/ponto/nucleo.py:40–59,70–83`, `app/ponto/services/fechamento.py:977–994`)
-- **Recusa integral do dia.** O BANG da cascata sai antes de chamar qualquer materializador. O savepoint desfaz inclusive a decisão registrada antes da checagem, e o comando remove os pushes previstos e callbacks daquele dia. No lote misto da sonda ficou `[32]`, do dia vizinho. Retirar só o rollback deixou `[30, 32]`. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:223–234,531–537,563–567`, `app/chamados/tests/test_e4_backfill_porta_c3.py:414–429,527–534`)
-
-### 3. Novembro aberto
-
-**Passa com setembro ainda guardado.** Na variante em memória, usei corte 21, semente em 03/11, dia vizinho em 04/11 e pergunta da outra disputa em 05/11. Mantive a guarda de setembro e simulei somente setembro como exportado. O S128 chegou ao dublê de `carimbar` e as decisões `[30, 32]` ficaram. Há também excesso de recusa: com a outra disputa aberta e sua única pergunta de 25/08 já materializada, sem destino e sem fecho no cenário, o despacho barrou novembro. Ao retirar só a varredura, o mesmo cenário passou com zero carimbos nessa pergunta. O despacho lê todas as perguntas da disputa aberta, enquanto S128 e S144 filtram as que podem carimbar. (`app/chamados/tests/test_e4_backfill_porta_c3.py:363–429,527–534`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:173–181`, `app/chamados/services/disputa_emissao.py:2191–2226`, `app/chamados/services/materializacao.py:2246–2248,2371–2384`)
-
-### 4. REDs e mutantes
-
-Reexecutei os três REDs com o código de produção de `9735db62c`. Deram **3 falhas por asserção, zero erros**: `registrar([30])` na releitura, `registrar_batida` na âncora e `carimbar` na outra disputa. Na cópia, os três passaram. Cada mutante isolado caiu ao retirar o instante de `data_hora`, reduzir a janela ao dia civil, omitir a competência efetiva, omitir a varredura da cascata ou omitir o rollback do BANG. (`app/chamados/tests/e4_catracas.py:1–9`, `app/chamados/tests/test_e4_backfill_porta_c3.py:263–273,516–534`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:173–199,507–517,531–537`)
-
-**Bloqueio 2 — o ramo `hora` ficou sem RED.** Desativei só esse ramo na conferência prévia. Os **9 testes da porta passaram**. O teste antigo da irmã agora monta perguntas `escolha`, e o novo teste de batida usa `data_hora`. Falta uma testemunha de `hora` em que o dia da pergunta seja liberado e o instante derivado ou a janela de recomposição alcance setembro. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:185–199`, `app/chamados/tests/test_e4_backfill_porta_c3.py:291–300,516–525`)
-
-### 5. Quem mais lê e muda de valor
-
-- **Materialização.** A validação, a ação de disputa e o fio chamam o mesmo S84. O diff preserva a seleção de prontas e o resultado do parser para esses chamadores. S144 continua com o mesmo inventário de não materializadas. A mudança de comportamento fica no despacho do apply, que agora também lê o instante e pode devolver os BANGs novos. (`app/chamados/services/validacao.py:849–854`, `app/chamados/services/acoes_disputa.py:139–150`, `app/chamados/services/fio.py:860–873`, `app/chamados/services/materializacao.py:1693–1724,2246–2259,2371–2384`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:164–199,229–234`)
-- **Backfill.** Mudam o resultado por dia, os totais do comando e o DIFF quando um dia passa a ser recusado. LISTA e DRY ficam fora das guardas novas de despacho. O censo explícito e o ato continuam usando a política `pela_guarda` da carga da tarefa, e o vigia padrão continua com sua política padrão. Impacto nos 42 passivos em produção [nao verificado]. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:229–234,398–413,507–517,631–649`, `app/chamados/services/vigia_fio.py:637–646`, `app/chamados/services/tarefa_do_dia.py:665–670`)
-
-### 6. Testes existentes e catraca [nao verificado]
-
-A comparação por AST encontrou **zero asserções removidas ou trocadas** nos dois testes editados. Os bytes do contrato de vitalidade falham em ASCII no pai e compilam na cópia. A asserção passou com `SimpleTestCase` substituído por `unittest.TestCase`, pois o ambiente carece de `django.test`. Os 107 testes da porta e do recorte em memória passaram. O delta não introduziu `try` nem `except`. (`app/chamados/tests/test_contract_leitores_vitalidade.py:1,12,156–158,357–361`, `app/chamados/tests/test_e4_backfill_porta_c3.py:256–561`, `app/chamados/tests/e4_apoio.py:1–16`, `app/chamados/services/materializacao.py:1693–1719`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:140–199,507–517`)
-
-A catraca F5 é idêntica no pai e no commit. Reexecutei seu contador: **E3 138/138**, **C7 65/66** em ambos. O esperado continua em 66 e a falha é herdada. Suíte Django integral, concorrência PostgreSQL, reversão real, DIFF de frota e integridade de setembro em produção [nao verificado]. (`app/chamados/tests/test_e4c_f5_duble_conforme.py:21–24,30–37,78–89`)
-
-_10354 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10355 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
