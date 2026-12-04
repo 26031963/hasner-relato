@@ -1,7 +1,93 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 01:23** · publicado em **04/12/2026 01:25** (UTC-3)
+> Ultima resposta processada: **04/12/2026 01:33** · publicado em **04/12/2026 01:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 01:33 · sessao e03551e661b1 · FIO-DUP-BUG31-PAI · construtor · origem=Code
+
+Ajustei o teste do vigia para exigir `retidos == 1`, `erros == 0` e `mortos == 0` quando o O168 segura o pai. [test_laco_hx_x_bug31.py](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/chamados/tests/test_laco_hx_x_bug31.py:169) [nao verificado]
+
+- **RED em memória.** Substituí `reconciliaria()` por uma função que levanta `RuntimeError`. O teste anterior passou (`rc=0`). O ajustado falhou (`rc=1`) porque o vigia contou zero retidos e um erro. Após reverter o mutante, o teste ajustado passou (`rc=0`). [r.md](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/r.md:9) [nao verificado]
+- **Recorte com ORM bloqueado.** Com SSH e Docker bloqueados pelas restrições da volta, a porta retornou `rc=1` com `bin/suite.sh: teste_envfile nao produziu env-file de teste`. Parei nessa recusa. Módulo e vizinhos com ORM [nao verificado]. [r.md](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/r.md:40)
+- **HX fora do brief.** A decisão D4 exclui esse leitor da fatia. HX ainda consulta o BUG 31 para decidir se tenta reabrir o pai. [r.md](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/r.md:55)
+- **Commit c2 pendente.** A proibição de escrever nos metadados Git impediu o commit. O corpo `LEI-AKITA` solicitado ficou no relatório. [r.md](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/r.md:57) [nao verificado]
+
+## 04/12 01:32 · sessao ff0b3e547efd · SMOKE-CHROMIUM-ENCERRA-0 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: arbitrar o fim no driver e selar a ordem dos quadros CDP | onde: app/core/tests/smoke_feriado_chromium.js:67
+
+**1. PRONTO do brief.** A correção da corrida de encerramento está na origem e cobre o caso sem `urlRecarga`. O controle de saída prematura devolve `Chromium encerrou (7)`, e o teste cobra o JSON inteiro, inclusive `Gatilho ausente no calendário`. O diff fornecido tem três caminhos em `app/core/tests/`, sem retry, skip ou aumento do timeout do driver. Falta preservar o erro CDP em todas as ordens em que ele chega antes da publicação do veredito. A execução do RED na base **antes** da cura e a inteira `Ran 18809` estão [nao verificado]. (`app/core/tests/smoke_feriado_chromium.js:59`, `app/core/tests/smoke_feriado_chromium.js:114`, `app/core/tests/smoke_feriado_chromium.js:124`, `app/core/tests/smoke_feriado_chromium.js:129`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:13`)
+
+**2. Origem e censo.** Há um único `.catch` no despacho de `Fetch.requestPaused`, compartilhado por `Fetch.failRequest` e `Fetch.fulfillRequest`. O driver chama `stdout.write`, marca `encerrando = true` e então chama `kill()`. Na busca textual equivalente a `git grep` na cópia, o único outro smoke funcional na mesma classe é **efeito da ausência**. Ele importa o mesmo `CHROMIUM_JS` e sempre passa a URL de recarga, combinação que já ativava as duas guardas antigas. A ocorrência do flake nesse vizinho é [nao verificado]. O teste novo também usa o mesmo JS. `abre()` e o formulário de feriado usam `--dump-dom`, fora desse caminho de promessas CDP. (`app/core/tests/smoke_feriado_chromium.js:59`, `app/core/tests/smoke_feriado_chromium.js:79`, `app/core/tests/smoke_feriado_chromium.js:93`, `app/core/tests/smoke_feriado_chromium.js:129`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:18`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:162`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:72`, `app/core/tests/test_smoke_chromium.py:115`, `app/core/tests/test_smoke_clique_feriado_form.py:75`)
+
+**3. RED e fidelidade do dublê.** O placar registra GREEN 0, `MUT_SEM_GUARDA_FETCH` 5 e `MUT_ENCERRANDO_SO_RECARGA` 1. A leitura explica os dois cortes. Sem o `.catch`, o `exit` ou a resposta de erro CDP rejeita a promessa sob `--unhandled-rejections=strict`. Com a guarda antiga de encerramento, o JSON e o retorno ainda podem estar certos, mas a asserção da sequência acusa o `fim` extra. O motivo exato de cada falha registrada, inclusive a exclusão de falha de sintaxe ou fixture, é [nao verificado] porque o placar traz os nomes dos testes sem as asserções que falharam. (`red_placar.txt:1`, `red_placar.txt:2`, `red_placar.txt:8`, `app/core/tests/smoke_feriado_chromium.js:34`, `app/core/tests/smoke_feriado_chromium.js:49`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:23`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:78`)
+
+Rodei o dublê isolado por pipes. Nos casos de conclusão ele entregou `pronto`, deixou o comando sem resposta e saiu por `SIGTERM`. No controle, saiu com `7` antes de `pronto`. Ele sintetiza os eventos sem navegar nem executar a página. No cenário de erro, põe a resposta CDP e o `pronto` na mesma escrita. A ocorrência dessa sequência no Chromium real e o nexo com o c4b estão [nao verificado]. (`app/core/tests/chromium_cdp_de_teste.py:21`, `app/core/tests/chromium_cdp_de_teste.py:33`, `app/core/tests/chromium_cdp_de_teste.py:42`, `app/docs/RELATO.md:431`)
+
+**4. Contraexemplos.** Executei o JS da cópia em memória com eventos e pipes simulados. A integração em Node e Chromium reais ficou [nao verificado]. (`app/core/tests/smoke_feriado_chromium.js:34`, `app/core/tests/smoke_feriado_chromium.js:43`)
+
+| Caso | Resultado |
+|---|---|
+| Fetch pendente após `pronto`, sem `urlRecarga` | Um JSON correto e um `fim`. O driver chama `kill()` uma vez e o listener de `exit` é `once`, portanto uma segunda notificação de saída não repete o veredito. Dois sinais reais ao filho ficaram [nao verificado]. `app/core/tests/smoke_feriado_chromium.js:40`, `app/core/tests/smoke_feriado_chromium.js:59`, `app/core/tests/smoke_feriado_chromium.js:129` |
+| Filho sai antes de `pronto`, com Fetch pendente | Um JSON de infraestrutura correto, mas dois `fim`. O `exit` chama `falha()` e a rejeição que ele próprio provocou volta ao mesmo `falha()` com a guarda aberta. `app/core/tests/smoke_feriado_chromium.js:34`, `app/core/tests/smoke_feriado_chromium.js:41`, `app/core/tests/smoke_feriado_chromium.js:60` |
+| Erro CDP e `pronto` na mesma leitura | Um JSON com o erro, mas dois `fim`. A microtarefa que publica a medição continua agendada depois do `fim` de infraestrutura. `app/core/tests/smoke_feriado_chromium.js:52`, `app/core/tests/smoke_feriado_chromium.js:60`, `app/core/tests/smoke_feriado_chromium.js:65` |
+| **Bloqueio: erro CDP antes do JSON, em leitura posterior** | Com `Page.navigate` pendente, um `pronto` consome o `once`. Se a leitura seguinte trouxer a rejeição do Fetch e a resposta bem-sucedida de `Page.navigate`, `falha()` emite o erro sem ouvinte. O único JSON sai **verde**, com `motivo: null`. O teste atual só exige uma emissão no cenário de encerramento normal. `app/core/tests/smoke_feriado_chromium.js:34`, `app/core/tests/smoke_feriado_chromium.js:47`, `app/core/tests/smoke_feriado_chromium.js:114`, `app/core/tests/smoke_feriado_chromium.js:124`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:80` |
+
+O teste avança por comandos, EOF e sinal, sem `sleep`. Os 10 s são o limite externo do subprocesso, enquanto o driver conserva o prazo de diagnóstico de 30 s. A janela descoberta é de ordem de eventos, independente de esperar um intervalo específico. (`app/core/tests/chromium_cdp_de_teste.py:8`, `app/core/tests/chromium_cdp_de_teste.py:26`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:26`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:75`, `app/core/tests/smoke_feriado_chromium.js:114`)
+
+**5. Except.** Zero blocos `try/except` novos e zero `try/catch` novos. O diff substitui um `.catch()` condicionado à URL por um `.catch()` comum. Ele encaminha a rejeição a `falha()` enquanto a guarda está aberta e absorve qualquer rejeição entregue após `encerrando`, sem distinguir a causa. (`app/core/tests/smoke_feriado_chromium.js:59`, `app/core/tests/smoke_feriado_chromium.js:129`, `app/core/tests/chromium_cdp_de_teste.py:21`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:20`)
+
+**6. LEI-AKITA.** A cópia permite conferir os blobs do delta, mas veio sem metadados Git. O corpo de `03f40f635` e seu `padrao=` estão [nao verificado]. O diff realiza uma guarda compartilhada no driver, com um único escritor de `encerrando`, compatível com `escritor unico`. A seleção do veredito ainda tem duas origens de emissão. `n/a (instrumento)` é aceito pela regra. (`CLAUDE.md:57`, `app/docs/GLOSSARIO.md:12`, `app/docs/PLANO-PADROES.md:62`, `app/core/tests/smoke_feriado_chromium.js:32`, `app/core/tests/smoke_feriado_chromium.js:37`, `app/core/tests/smoke_feriado_chromium.js:67`, `app/core/tests/smoke_feriado_chromium.js:133`)
+
+**7. Mão dupla.** Executei `mao_unica` sobre os três caminhos do delta fornecido, com o registro de juízes da cópia. Retornou `False`, mão dupla. O delta não toca dinheiro, célula, export nem fechamento. A classificação da árvore Git completa do commit fica [nao verificado]. (`bin/mao_unica.py:23`, `bin/mao_unica.py:28`, `bin/mao_unica.py:199`, `bin/mao_unica.py:220`)
+
+## 04/12 01:30 · sessao f11a24d5f73e · FIO-DUP-BUG31-PAI · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: provar a recusa em seco e conferir o corpo do commit | onde: app/chamados/tests/test_laco_hx_x_bug31.py:169
+
+A cura está na origem prevista pelo brief. A retratação do pai pula o BUG 31 na retenção prévia e chega ao `reconciliar()`. O vigia usa a mesma retenção e chama `reconciliaria()`. Os dois chegam ao mesmo gate O168, que lê `perguntas_que_seguram_csf`, a lista usada por `pode_executar_csf`. O diff aproveita o predicado de categoria e os escritores existentes. `app/chamados/reconciliador.py:452`, `app/chamados/reconciliador.py:591`, `app/chamados/reconciliador.py:609`, `app/chamados/management/commands/reconciliar_chamados.py:79`, `app/chamados/models.py:679`, `app/chamados/models.py:689`, `app/chamados/models.py:738`, `app/chamados/models.py:748`, `app/ponto/supra_juiz.py:589`
+
+### PRONTO e bloqueios
+
+| Item | Verificação |
+|---|---|
+| 1. RED pela regra | O teste monta o pai persistido e aberto, a disputa vinculada, o turno encerrado e a resposta com instante e texto, sem consumo, em destino terminal. Exige a recusa O168, a nota com o ID e zero trilhas BUG 31. O vermelho na base consta no placar. `app/chamados/tests/test_laco_hx_x_bug31.py:64`, `app/chamados/tests/test_laco_hx_x_bug31.py:81`, `app/chamados/tests/test_laco_hx_x_bug31.py:120`, `app/chamados/tests/test_laco_hx_x_bug31.py:141`, `red_placar.txt:1` |
+| 2. Cura na origem | Feito. `tem_guarda_de_conversa_no_reconciliar()` resolve a aplicabilidade. O168 resolve o veredito. A retenção por justificativa alheia continua aplicável. `app/chamados/reconciliador.py:452`, `app/chamados/reconciliador.py:457`, `app/chamados/models.py:726`, `app/chamados/models.py:738` |
+| 3. Chamado comum | Feito. A guarda O168 é falsa pela categoria, e o teste exige `(False, 'retencao')` e trilha BUG 31 com o ID da pergunta. `app/chamados/tests/test_laco_hx_x_bug31.py:175` |
+| 4. Mutante que devolve o BUG 31 ao pai | O placar registra as duas falhas esperadas. A asserção exata de cada execução fica [nao verificado]. `red_placar.txt:5`, `app/chamados/tests/test_laco_hx_x_bug31.py:148`, `app/chamados/tests/test_laco_hx_x_bug31.py:169` |
+| 5. Módulo, vizinhos e Ruff | O laudo informa Ruff e 15 casos sem ORM. O vínculo da inteira de 18.820 testes com este SHA, a cobertura do módulo e vizinhos com ORM e o uso de `app/ruff.toml` ficam [nao verificado]. `c1_r.md:5`, `app/ruff.toml:1` |
+| 6. Commit e LEI-AKITA | `juiz unico` é termo válido e o diff o realiza para a retratação do pai. A cópia veio sem metadados Git. Corpo do commit, base e coautoria ficam [nao verificado]. O laudo informa `commit=nao-gerado`. `app/docs/GLOSSARIO.md:12`, `app/docs/PLANO-PADROES.md:58`, `CLAUDE.md:57`, `c1_r.md:9` |
+
+**Bloqueio 1 — o teste do vigia aceita erro como recusa.** Executei o laço do comando em memória, sem ORM. Com `reconciliaria()` devolvendo `False`, houve uma chamada, zero mortos, um retido e zero erros. Com `reconciliaria()` levantando `RuntimeError`, houve uma chamada, zero mortos, zero retidos e um erro. As asserções atuais aceitam os dois resultados. Falta exigir `retidos=1` e `erros=0`, e comprovar a execução do módulo e dos vizinhos com ORM. `app/chamados/tests/test_laco_hx_x_bug31.py:164`, `app/chamados/management/commands/reconciliar_chamados.py:75`, `app/chamados/management/commands/reconciliar_chamados.py:107`, `app/chamados/management/commands/reconciliar_chamados.py:116`
+
+**Bloqueio 2 — falta a prova do selo no commit.** Os três blobs da cópia conferem com o lado novo do diff. Isso valida o código avaliado. A linha `LEI-AKITA` no corpo do commit, exigida para pouso, fica [nao verificado]. `delta.diff:1`, `CLAUDE.md:57` [nao verificado]
+
+### Censo dos leitores
+
+Usei `rg` sobre os fontes da cópia porque `git grep` depende dos metadados Git, que ficam [nao verificado].
+
+| Leitor | Autoridade que lê |
+|---|---|
+| Retratação S128, vigia e materialização do pai | O168 nos três. Na materialização, o destino comum continua no BUG 31. `app/chamados/reconciliador.py:591`, `app/chamados/management/commands/reconciliar_chamados.py:79`, `app/chamados/services/materializacao.py:1378` |
+| Executor CSF e contador de pais segurados | Chamam `pode_executar_csf` diretamente. O executor consulta antes de tentar retratar. O contador usa a trilha para selecionar candidatos e o juiz para o veredito atual. `app/ponto/management/commands/supra_juiz.py:257`, `app/ponto/management/commands/supra_juiz.py:279`, `app/chamados/juizes.py:2733` |
+| `encerrar_com_retencao` e portão de rejeição | Continuam lendo `retencao_da_retratacao` pelo caminho padrão, com BUG 31. Após a retratação bem-sucedida, o Fix A reaproveita a decisão anterior. `app/chamados/reconciliador.py:541`, `app/ponto/services/justificativa.py:343`, `app/chamados/reconciliador.py:617` |
+| HX | **Ainda decide sobre o pai.** Lê BUG 31 para tentar reabrir o pai fora de `VIVOS` de uma disputa aberta. Compartilha o predicado de veredito com O168 e usa o universo de crédito do BUG 31. `app/chamados/services/disputa_emissao.py:2148`, `app/chamados/juizes.py:2241`, `app/ponto/supra_juiz.py:573` |
+| I12r | Lê BUG 31 e confere sua trilha. O filtro de módulo exclui o pai do brief. Se a categoria for `disputa_supervisao` e o módulo for de turno, o filtro admite o chamado. Ocorrência dessa combinação em produção [nao verificado]. `app/chamados/management/commands/auditar_invariantes_chamados.py:12`, `app/chamados/management/commands/auditar_invariantes_chamados.py:123`, `app/chamados/management/commands/auditar_invariantes_chamados.py:987`, `app/chamados/models.py:728` |
+
+Os leitores do predicado `respostas_sem_veredito` incluem `pode_fechar` e `fechar`, o reconciliador de disputas, `validar_classe_a`, competência trancada, fila por causa, ficha e desligamento. `lastro` e `detectar_intervalo_ausente` leem `reconciliaria()` em seus recortes. `app/chamados/models.py:2086`, `app/chamados/models.py:2208`, `app/chamados/reconciliador.py:1327`, `app/chamados/management/commands/validar_classe_a.py:70`, `app/chamados/services/competencia_trancada.py:126`, `app/chamados/services/fila_por_causa.py:226`, `app/colaboradores/services/ficha.py:169`, `app/colaboradores/services/desligamento.py:185`, `app/ponto/services/lastro.py:318`, `app/ponto/management/commands/detectar_intervalo_ausente.py:139`
+
+### RED, bordas e escopo
+
+- **RED e mutantes.** A base e `MUT_O168_TRUE` deixam a retenção BUG 31 cortar o fluxo antes da recusa O168 e antes da chamada seca. `MUT_VIGIA_SEM_RECONCILIAR` reproduz esse corte só no vigia. `MUT_CONTRA_TODO_S128` registra quatro falhas compatíveis com a perda da retenção comum e de sua trilha. O placar registra `failures` e um GREEN. Tracebacks e patches dos mutantes ficam [nao verificado], portanto o motivo exato de cada falha executada também fica [nao verificado]. `red_placar.txt:1`, `red_placar.txt:4`, `red_placar.txt:5`, `red_placar.txt:8`, `red_placar.txt:10`, `app/chamados/tests/test_laco_hx_x_bug31.py:148`, `app/chamados/tests/test_laco_hx_x_bug31.py:169`, `app/chamados/tests/test_laco_hx_x_bug31.py:184`, `app/chamados/tests/test_laco_hx_x_bug31.py:250`
+- **Disputa sem pai.** O vínculo é anulável e HX pula a disputa sem chamado-pai. Uma resposta sem veredito ainda entra pelo destino se ele for o alvo consultado. `app/chamados/models.py:1923`, `app/chamados/services/disputa_emissao.py:2152`, `app/ponto/supra_juiz.py:573`
+- **Pai terminal ou respostas consumidas.** O motor barra nova transição de pai terminal. Resposta validada ou materializada sai da lista. Se ainda sobrar uma irmã com instante e texto e sem consumo, ela segura pelo O168, inclusive se o destino dela estiver vivo. A liberação por conversa ainda passa pelas demais guardas de fechamento. Execução dessas bordas com ORM [nao verificado]. `app/chamados/catalogo/motor.py:111`, `app/chamados/models.py:700`, `app/chamados/models.py:713`, `app/chamados/models.py:2072`, `app/chamados/juizes.py:1671`, `app/ponto/supra_juiz.py:573`
+- **Pai de outro tipo.** Fica no BUG 31. Irmã pendente creditada ao chamado retém, e irmã consumida sai pelo mesmo predicado de veredito. `app/chamados/models.py:728`, `app/chamados/reconciliador.py:452`, `app/chamados/juizes.py:2241`, `app/chamados/models.py:2072`
+- **Brief sem except.** Zero `try` e zero `except` novos no diff, conferidos pela AST dos três arquivos antes e depois. O `except Exception` preexistente do vigia absorve a exceção e incrementa `erros`; com `--alarme`, o erro entra no total que pode terminar com código 2. `delta.diff:1`, `app/chamados/management/commands/reconciliar_chamados.py:82`, `app/chamados/management/commands/reconciliar_chamados.py:116`
+- **Mão dupla.** Executei `mao_unica` sobre os três caminhos do diff anexado. Retornou `False`, mão dupla. Zero caminhos protegidos de dinheiro, célula, export ou fechamento. O diff muda o encaminhamento do **fechamento de chamado** ao gate existente. Efeito em produção [nao verificado]. `delta.diff:1`, `bin/mao_unica.py:22`, `bin/mao_unica.py:199`, `bin/mao_unica.py:220`, `app/chamados/reconciliador.py:591`
+
+O rodapé usa o SHA informado, o RED e o mutante do placar e `rc=1` para esta pré-verificação. Metadados do SHA [nao verificado]. `red_placar.txt:1`, `red_placar.txt:5`, `CLAUDE.md:59`
+
+C1-BUG31: commit=f86700dfeeb50e4bca6fa25e2583370ee174999f red=vermelho mutante=morre rc=1
 
 ## 04/12 01:23 · sessao 1f72140c35ad · INVENTARIO-GERADOR · verificador · origem=Code
 
@@ -272,38 +358,4 @@ C16-OS6: 34bdaf5674c1d812c42e05632729db697d1f9830 1 1
 - **`test_volta_ao_contexto_chromium` (1 ERROR) — falha na sonda, infra provável.** O Chromium saiu com código 0 e o regex encontrou `<output id="medida">`, mas `json.loads` falhou no primeiro caractere, antes das asserções de scroll e filtros. O traceback não mostra o timeout de 60 s. A sonda depende de `load` e `requestAnimationFrame`, sem confirmação de conclusão antes de ler o DOM. O motivo de faltar JSON válido e um eventual defeito no JS da obra ficam **[nao verificado]**. `app/core/tests/test_volta_ao_contexto_chromium.py:34-54,62-84`
 - **Main `c8edffe49` e base `85adc01df`.** A cópia disponível não traz essas árvores. O mesmo vermelho na main e qualquer contribuição adicional da recomposição ficam **[nao verificado]**.
 
-## 03/12 23:19 · sessao 5c2f2db12883 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
-
-A c15 ficou aplicada na cópia. A tarefa publica uma única porta do dia, sem `para_retencao`. O botão do tipo exige fio com dono em `nao_sei` e `ninguem`, tanto no retrato gravado quanto no legado. O teste do bloqueio percorre o export e a lavra com os turnos publicados pela fonte. [Cura e leitores](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-225526/app/r.md:5) [nao verificado]
-
-**20 casos RED deram `1 → 0` por caso.** A matriz final passou com 24 testes. O caso do backfill foi acrescentado depois da rodada inicial e reexecutado contra os fontes da c14. [Matriz e motivos das falhas](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-225526/app/r.md:11) [nao verificado]
-
-Os nove mutantes de código devolveram `rc=1`. Eles reabrem a exceção de `ninguem`, retiram a publicação cadastral comum, restauram as leituras locais de dono, impõem o fio agregado aos turnos ou reintroduzem o kwarg. O mutante textual da `LEI-AKITA` apontou para uma linha inexistente e foi rejeitado. [Mutantes](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-225526/app/r.md:42)
-
-A proibição de `git commit` do brief deixou a entrega em diff. O `r.md` contém o corpo proposto e fecha com o SHA-256 do diff, 20 casos e `rc=0`. Suíte de pouso, testes com banco e produção [nao verificado]. [Limites e mensagem proposta](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-225526/app/r.md:60) [nao verificado]
-
-## 03/12 23:17 · sessao 0504998bdb48 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
-
-A c2 marca o encerramento depois de escrever o veredito e antes de fechar o Chromium, independentemente de `urlRecarga`. Saída prematura e erro de Fetch durante a medição seguem para `motivo` no JSON, inclusive quando o erro chega junto de `pronto`. [app/core/tests/smoke_feriado_chromium.js:34] [app/core/tests/smoke_feriado_chromium.js:60] [app/core/tests/smoke_feriado_chromium.js:129]
-
-O censo encontrou um único driver `.js` com `once('exit')`. O mutante descrito em `r.md` remove o `.catch(...)` do Fetch, expondo novamente a rejeição sem tratador. As asserções dos quatro cenários foram preservadas. [app/core/tests/smoke_feriado_chromium.js:41] [app/core/tests/r.md:11] [app/core/tests/test_smoke_feriado_chromium_encerramento.py:14]
-
-Node indisponível no ambiente. Execução da c2 e do mutante pela suíte [nao verificado]. [nao verificado]
-
-C2-SMOKE: arquivos=2 guarda=app/core/tests/smoke_feriado_chromium.js:133 mutante=.catch(erro node=nao
-
-## 03/12 23:15 · sessao 32f93a778a73 · ESCALA-NAO-DESCREVE · construtor · origem=Code
-
-Implementei a c5 na cópia. O Plano de Folgas recalcula a competência entregue, publica na Pauta DP a lista por colaborador, dia e campo, com antes e depois, e preserva os registros de TXT. Na guarda, o cálculo do devido é feito em memória. `escala/folgas.py:795`
-
-O desmentido de calendário usa `editar_dia` e fica gravado na célula, inclusive quando a foto da folga está ausente. A materialização e a divergência leem a decisão da célula. `escala/folgas.py:83`, `escala/folgas.py:399`, `escala/views_plano_folgas.py:169`
-
-**Verificação local:** 70 testes sem banco passaram. Os quatro REDs deram `rc=1` na c4 e `rc=0` na c5. Cada mutante voltou a falhar com `rc=1`. [r.md](/home/ronald/wt-codex-escala-nao-descreve-225526/app/r.md:15) [nao verificado]
-
-- **L1** — retirar a lista diária da Pauta ou pular o recálculo fora da guarda. `escala/folgas.py:840`, `escala/folgas.py:847`
-- **L2** — repor o laço da c4 que registrava e invalidava TXT. `escala/folgas.py:795`
-- **L3** — devolver as datas brutas do calendário ou retirar o encaminhamento da confirmação à edição humana. `escala/folgas.py:83`, `escala/views_plano_folgas.py:169`
-
-`CORTES.md` ficou idêntico ao blob da base `6df340d41`. O commit ficou pendente pela proibição de `git commit` e pela restrição de escrita em `.git`. A mensagem `LEI-AKITA` está no relato. O caso 5a com ORM, a suíte Django completa e a certificação pelo Code e pelo opus seguem [nao verificado]. [r.md](/home/ronald/wt-codex-escala-nao-descreve-225526/app/r.md:24)
-
-_10103 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10106 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
