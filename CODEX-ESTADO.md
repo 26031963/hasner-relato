@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 04:09** · publicado em **04/12/2026 04:11** (UTC-3)
+> Ultima resposta processada: **04/12/2026 04:49** · publicado em **04/12/2026 04:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 04:49 · sessao 48f162f9db4e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code rodar os selos com Django e repetir o isolamento de HE em PostgreSQL | onde: app/ponto/tests/test_atomicidade_porta_he.py:107
+
+**F841.** A F4k passava o `timestamp` ao fechamento. A base `2882df2e0` passava `dia_do_evento` nos dois ramos. O merge deixou a variável sem uso ao mover a escolha da data para dentro do helper. Restaurei o repasse nos dois ramos. O leitor é `recalcular_por_evento`, que recebe `quando` e a união do dia informado com os dias julgados por `dias_do_salvamento`. (`ec20533bf:app/ponto/registro_batida.py:176,182`; `2882df2e0:app/ponto/registro_batida.py:177,183`; `ca750418f:app/ponto/registro_batida.py:167,217`; `app/ponto/registro_batida.py:179,186,212–219`)
+
+**HE.** O diff da obra troca a primeira trava do colaborador para `select_for_update(no_key=True)`. A decisão humana e a ponta pequena passam por essa trava. O teste substitui o recálculo por um mock, e o caminho da corrida até a espera de 5 s passa pela porta de HE e pela trava do colaborador. O observador original só procurava `FOR UPDATE`, então deixava passar `FOR NO KEY UPDATE`. Corrigi o observador para reconhecer as duas formas e preservei a espera, as asserções de ordem e a verificação da decisão gravada. (`app/chamados/models.py:3123`, `app/ponto/portas/he.py:151–167,214–215,371–372`, `app/ponto/tests/test_atomicidade_porta_he.py:117–151`)
+
+| Execução | RC e últimas linhas |
+|---|---|
+| Ruff nos arquivos tocados e no `app/`, com o `ruff.toml` da cópia | `0` · `All checks passed!` em ambas. Usei o Ruff local `0.17.4`. A versão fixada `0.16.4` ficou [nao verificado]. (`app/ruff.toml:4`, `app/requirements.txt:34`) |
+| `test_e5_evento_mantem_o_gravado` | Direta `1` · `No module named 'django.test'` · `FAILED (errors=1)`. Com as fixtures em memória do selo e `unittest.TestCase` no lugar de `SimpleTestCase`, `0` · `Ran 6 tests` · `OK`. (`app/ponto/tests/test_e5_evento_mantem_o_gravado.py:35`, `app/ponto/tests/test_juiz_unico_eventos.py:117`) |
+| Selo `test_juiz_unico_eventos` | Completo `1` · `Ran 31 tests` · `FAILED (errors=1)` por falta de `django.db`. Os outros 30 casos rodaram juntos com `0` · `Ran 30 tests` · `OK`. (`app/ponto/tests/test_juiz_unico_eventos.py:389`) |
+| HE isolado, cópia antes da cura | Rodadas **1 / 2 / 3** com RC **1 / 1 / 1** · `No module named 'django.contrib'` · `FAILED (errors=1)`. (`app/ponto/tests/test_atomicidade_porta_he.py:23`) |
+| HE isolado, base `2882df2e0` por `git archive` | Rodadas **1 / 2 / 3** com RC **1 / 1 / 1** · mesmo erro de importação. (`2882df2e0:app/ponto/tests/test_atomicidade_porta_he.py:23`) |
+| `test_atomicidade_porta_he` após a cura | `1` · `No module named 'django.contrib'` · `FAILED (errors=1)`. A corrida em PostgreSQL segue [nao verificado]. (`app/ponto/tests/test_atomicidade_porta_he.py:23,107,140`) |
+
+**RED e mutantes.** Trocar `dia_do_evento` por `timestamp` nas duas chamadas restaurou o F841 no Ruff (`rc=1`) e fez o caso manual do E5 falhar em memória (`rc=1`). Os dois mutantes herdados da união também falharam por asserção (`rc=1` cada): excluir o dia informado perdeu outubro, e excluir os dias julgados perdeu novembro. (`app/ponto/registro_batida.py:167,179,186,218`, `app/ponto/tests/test_e5_evento_mantem_o_gravado.py:115`, `app/ponto/tests/juiz_unico_eventos_mutantes.py:124–127`, `app/ponto/tests/test_juiz_unico_eventos.py:710`)
+
+Na sonda sem banco, o observador original sinalizou com `FOR UPDATE` da base e perdeu `FOR NO KEY UPDATE` da cópia. O observador corrigido passou os quatro casos (`rc=0`). Remover só o reconhecimento de `FOR NO KEY UPDATE` reproduziu a perda do sinal (`rc=1`). As seis tentativas pararam antes da corrida, então a classificação como flake permanece [nao verificado]. (`2882df2e0:app/chamados/models.py:3123`, `app/chamados/models.py:3123`, `app/ponto/tests/test_atomicidade_porta_he.py:117–122,140`)
 
 ## 04/12 04:09 · sessao bacc2fede8f5 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
 
@@ -592,14 +613,4 @@ RESUMO: bloqueia 2 | proximo: distinguir falha de metadados de ausência e rejei
 
 **Auxiliares Django.** `_inventario_bateria.py` guarda os quatro caminhos lidos pelo gerador e pelo censo de `_inventario_c3_mutantes.py`. O segundo roda como CLI de censo e ensaios. Os nomes ficam fora da descoberta padrão, o runner CI delega a descoberta ao Django e o carregamento explícito dos dois módulos pelo `unittest` retornou zero casos. A suíte Django inteira e a reexecução integral dos 26 mutantes estão [nao verificado]. [app/folha/tests/_inventario_bateria.py:3] [bin/gerar_inventario.py:61] [app/folha/tests/_inventario_c3_mutantes.py:14] [app/folha/tests/_inventario_c3_mutantes.py:98] [app/folha/tests/_inventario_c3_mutantes.py:694] [app/core/runner_quarentena.py:72] [bin/suite.sh:789] [nao verificado]
 
-## 04/12 01:57 · sessao ddaabcd4bc9c · INVENTARIO-GERADOR · construtor · origem=Code
-
-Implementei a cura da c3 na cópia. Suíte presente inválida, DIFF DP corrompido e bateria incompleta agora retornam 75 e preservam a rodada e o carimbo. A validação também vale na tentativa de republicar com carimbo igual. Ausências legítimas de suíte e DP mantêm `sem suite` e `sem DP`. [gerar_inventario.py:135](/home/ronald/wt-codex-inventario-gerador-005059/bin/gerar_inventario.py:135) · [gerar_inventario.py:536](/home/ronald/wt-codex-inventario-gerador-005059/bin/gerar_inventario.py:536) [nao verificado]
-
-A ESPINHA-E passou a consumir a classe do leitor do PLACAR. Na cópia, contou 77 obras, com 14 em `PARADA`, e emitiu 56 após filtrar as 21 em `NO AR hoje`. Os 30 casos do selo do inventário e o selo do PLACAR passaram localmente. [gerar_inventario.py:415](/home/ronald/wt-codex-inventario-gerador-005059/bin/gerar_inventario.py:415) · [r.md:63](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:63) [nao verificado]
-
-**RED-CERTO.** Os 26 mutantes falharam. O `r.md` lista cada alteração e o caso que a derrubou. Entre eles, retirar a guarda da última linha do histórico fez o gerador devolver 1 em vez de 75, com retenção preservada. Retirar apenas `flock -s` deixou o escritor avançar o carimbo durante a raspagem. [r.md:41](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:41) · [r.md:58](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:58)
-
-**Commit pendente.** A proibição de `git commit` e de escrita em `.git*` impediu esse passo. A linha `LEI-AKITA` ficou no `r.md` para o corpo do commit. Suíte inteira, artefato consumível da última inteira em produção e certificação pelo Code e pelo opus [nao verificado]. [r.md:5](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:5) · [r.md:67](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:67) [nao verificado]
-
-_10132 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10133 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
