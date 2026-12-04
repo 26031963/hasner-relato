@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 08:27** · publicado em **04/12/2026 08:27** (UTC-3)
+> Ultima resposta processada: **04/12/2026 08:32** · publicado em **04/12/2026 08:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 08:32 · sessao bd1274b25309 · WRAPPER-N-VAGAS · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: obter a linha de comando executada no host às 08:10:01–08:10:07 | onde: app/docs/RELATO.md:687
+
+O comando que reproduz o padrão do anexo seria `find "$LOGS" -type f -mtime +7 -delete`, com `LOGS=/home/ronald/saas-hasner/logs` e sem excluir `vagas/`. Às 08:10 de 04/12, o corte de oito períodos completos de 24 horas cai por volta de **26/11 às 08:10**. Isso explica a remoção dos quatro arquivos provisionados na noite de 25/11 e a sobrevivência de `vaga.4`, com `mtime` de 26/11 às 15:27 segundo o anexo. **Nenhum candidato da cópia reúne horário, raiz e corte.** O comando real, o PID e o agendamento instalado seguem [nao verificado]. `app/config/crons.py:19`, `app/docs/RELATO.md:687`, `app/docs/RELATO.md:1884`.
+
+| Candidato | Horário declarado | Raiz e critério | Tratamento de `logs/vagas/` |
+|---|---|---|---|
+| **`retencao_disco.py --aplicar --carimbo`** | Timer do RELATO a cada 5 min, com no máximo uma passada de retenção por hora. O anexo registra a última às **08:00:41**, com zero compactações. | Percorre `logs/`. Seleciona `.log` de suíte com `mtime` superior a **14 dias**, sujeito a outras guardas. Só remove a fonte após verificar o gzip. | Sem exclusão explícita da subárvore. O filtro `.log` deixa os locks fora. `bin/hasner-relato.timer:5`, `bin/relato.sh:37`, `bin/relato.sh:44`, `bin/retencao_disco.py:397`, `bin/retencao_disco.py:473`, `logs/disco/retencao.tsv:1522` no anexo. |
+| **`vigia_logins.sh --auto`** | `*/10`, inclui **08:10**. | Lê a saída de `docker logs`, por padrão dos últimos 60 min. O limite de 2 h é a idade do commit elegível para reversão. Se dispara deploy, a limpeza ali é de marcadores `logs/crons_em_curso/*` cujo PID já saiu. | Fora do alcance. `app/config/crons.py:303`, `bin/vigia_logins.sh:30`, `bin/vigia_logins.sh:45`, `bin/vigia_logins.sh:83`, `bin/deploy.sh:108`. |
+| **Crons contínuos e `cron_run.sh`** | Cadências de 1, 5 e 10 min incluem **08:10**. | O render chama os comandos Django. O envelope remove o próprio marcador em `logs/crons_em_curso/` ao sair e a flag em `logs/crons_quebrados/` quando registra recuperação. Seleção por nome e estado, sem `mtime`. | Fora do alcance dessas remoções. `app/config/crons.py:362`, `app/config/crons.py:394`, `app/config/crons.py:1918`, `bin/cron_run.sh:9`, `bin/cron_run.sh:30`. |
+| **`vigia_arvore.sh` e `lavrar_abriu_nao_bateu.sh 3h`** | **08:05** e **08:07**, respectivamente. | O primeiro limpa retratos em `/tmp` e usa `rsync --delete` no retrato de `app/`. O segundo lê três horas de `docker logs`. | O `rsync` exclui `logs`. A leitura do Docker não percorre a árvore. `app/config/crons.py:290`, `app/config/crons.py:296`, `bin/vigia_arvore.sh:39`, `bin/vigia_arvore.sh:57`, `bin/lavrar_abriu_nao_bateu.sh:20`. |
+| **Vigia da esteira e integrador** | Timers `*:0/5`, incluem **08:10**. | O vigia remove marcadores nominais da fatia no relance. O integrador remove o marcador `esteira.integrando`. Sem corte por idade nessas remoções. | Fora do alcance. `bin/hasner-esteira.timer:7`, `bin/hasner-integrador.timer:6`, `app/core/esteira_vigia.py:964`, `app/core/integrador_lote.py:32`, `app/core/integrador_lote.py:383`. |
+| **`rotacionar_access_log`** | **00:12** diário. | `/app/logs` no contêiner. Só `access-ui.log`, `access-core.log` e suas rotações. Expurga pela **data no nome** anterior a hoje menos 7 dias. | Fora do alcance. `app/config/crons.py:359`, `app/core/management/commands/rotacionar_access_log.py:27`, `app/core/management/commands/rotacionar_access_log.py:67`. |
+| **`backup_all.sh` → `backup_tenant.sh`** | **04:00** diário. | `backups/<schema>/`. Aplica `find … -mtime +14 -delete` a arquivos `<schema>_*.dump`. | Fora do alcance. `app/config/crons.py:282`, `scripts/backup_all.sh:6`, `scripts/backup_tenant.sh:4`, `scripts/backup_tenant.sh:17`. |
+| **Sombra e deploy agendado do host** | Sombra em horário derivado da madrugada. Deploy em horário informado ao agendar. | Sombra limpa `logs/sombra/cmd` e, no incremental, `logs/sombra/passagem`. O deploy agendado remove arquivos nominais da fatia e da própria agenda. Sem corte por `mtime`. | Fora do alcance. `app/config/crons.py:350`, `bin/sombra.sh:81`, `bin/sombra.sh:476`, `bin/sombra_incremental.sh:22`, `bin/deploy_agendado.sh:51`, `bin/deploy_agendado.sh:72`. |
+| **Hooks de `.claude/`** | Por evento `Stop`, `PreCompact`, `SessionStart` ou `PreToolUse`. | Os caminhos de limpeza encontrados são temporários nominais do hook e do handoff. O `find logs` do disjuntor procura `.rc` mais novo que um marcador, sem apagar. | Sem expurgo de `logs/vagas/` nesses caminhos. `.claude/settings.json:2`, `.claude/settings.json:62`, `bin/hook_stop_fila1.py:786`, `bin/hook_stop_fila1.py:1151`, `bin/handoff_sessao.sh:348`, `bin/disjuntor.py:2978`. |
+
+**Cura na origem.** Excluir **a árvore inteira `logs/vagas/`** da seleção do varredor real, qualquer que seja a idade. Se ele usar `find` com `-delete`, excluir tanto `"$LOGS/vagas"` quanto `"$LOGS/vagas/*"` antes da ação, pois `-delete` implica travessia em profundidade. O critério de aceite é remover um arquivo velho de controle fora de `vagas/`, preservar os mesmos inodes das travas e fechar a chamada com `rc=0`. A proposta dispensa `try/except` novo. O wrapper depende dos inodes provisionados e reabre `meta.lock` no fecho. `bin/codex_pergunta.sh:518`, `bin/codex_pergunta.sh:587`, `bin/tests/test_codex_n_vagas.sh:104`.
+
+**PÉTREA e Opus.** A origem do varredor segue [nao verificado]. Se a correção tocar `app/config/crons.py`, **o Opus constrói** pela proteção explícita `p_crons`. `crons.py` tem essa proteção própria, além da lista de 12 arquivos de `bin/`. `bin/retencao_disco.py` fica fora dessa lista e seu filtro já descarta os locks. `CLAUDE.md:239`, `bin/codex_pergunta.sh:268`, `bin/codex_pergunta.sh:282`, `bin/disjuntor.py:2972`, `bin/retencao_disco.py:405`.
 
 ## 04/12 08:27 · sessao bbe57f20d063 · INVENTARIO-GERADOR · construtor · origem=Code
 
@@ -618,39 +640,4 @@ Os valores vêm do bloco `DADO RASPADO`. O delta é leitura menos gravado. Para 
 - **Colab 298 · emp. 2 e colab 137 · emp. 3** — valores das rubricas solicitadas [nao verificado]. A saída fornecida não imprime pares para essas rubricas nesses dois colabs.
 - **`horas_falta`, `horas_noturnas`, `horas_reflexo_dsr` e demais `horas_extras*`** — valores [nao verificado]. A saída fornecida não imprime esses pares para nenhum dos cinco.
 
-## 04/12 07:32 · sessao 02dce3a5ccb7 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code repetir as duas suítes com Django e Opus verificar a cura | onde: app/ponto/tests/test_juiz_unico_eventos.py:397
-
-- **3 — `anotar`** relê a batida gravada sob a trava. A retratação do caso obsoleto agenda 10/2026 e 11/2026. O `save` seguinte captura seu próprio estado anterior. `app/ponto/registro_batida.py:284` · `app/ponto/signals.py:36` · `app/ponto/turnos.py:3097`
-- **4 — Regularização externa** corrige por `anotar` e remove por `apagar`. Mover a saída de 25/10 para 24/11 agenda as duas competências da fixture. O censo estático encontrou zero `save`, `delete` ou `update` de `Batida` em produção fora da porta. [Censo de escritas e leitores](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/tests/censo_escritas_batida_f4n.txt:9) · `app/chamados/services/regularizacao_ext.py:139` · `app/chamados/services/regularizacao_ext.py:157`
-- **5–6 — Corte temporal** C6 avulso e em lote aplicam `timestamp <= agora` no mesmo carregador. `par_completo` consulta o dia do turno e usa a geometria disponível no instante da consulta, inclusive na prévia de feriado. `app/chamados/juizes.py:451` · `app/ponto/turnos.py:2148` · `app/ponto/turnos.py:2187` · `app/ponto/turnos.py:3003` · `app/colaboradores/services/feriado_do_posto.py:473`
-
-**Impacto2. Sim.** A retratação e a correção mudam quais dias e competências chegam à relavra. C6 e C13 também passam a decidir com as marcas disponíveis no instante consultado. O delta financeiro está [nao verificado]. `app/ponto/turnos.py:3097` · `app/ponto/services/fechamento.py:1966` · `app/chamados/juizes.py:873` · `app/ponto/services/par_relampago_na_lista.py:328`
-
-**Comando de p95**, para executar em `app/`. Mede `post_save` na criação e na anotação, registro, painel e fechamento da frota. Cada amostra sofre rollback e o fechamento é cronometrado separadamente do callback do registro. A execução com dados da sombra está [nao verificado]. [Comando de medição](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/management/commands/medir_p95_juiz_unico.py:23)
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 DJANGO_SETTINGS_MODULE=config.settings.sombra \
-  python3 manage.py tenant_command medir_p95_juiz_unico \
-  --schema=juliani --mes 11 --ano 2026 --amostras 20
-```
-
-**RED-CERTO.** Cópia `rc=0`, `Ran 7 tests` / `OK`. Base F4m `rc=1`, `FAILED (failures=7)` / `FAIL=7 ERROR=0`. Cada um dos nove mutantes isolados saiu `rc=1`, `FAILED (failures=1)` / `FAIL=1 ERROR=0`. [Executor e mutantes](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/tests/juiz_unico_eventos_mutantes.py:61)
-
-| Regra retirada pelo mutante | Motivo do RED |
-|---|---|
-| Usar a versão gravada ou incluir o dia da marca retratada | Com o objeto obsoleto sobra só novembro. Sem o dia da marca sobra só outubro. `app/ponto/tests/test_juiz_unico_eventos.py:759` |
-| Capturar o estado anterior no `save` seguinte | 25/10 some dos dias afetados. `app/ponto/tests/test_juiz_unico_eventos.py:769` |
-| Passar a correção ou a remoção pela porta | O `save` direto e o `delete` direto deixam zero callbacks de fechamento. `app/ponto/tests/test_juiz_unico_eventos.py:792` · `app/ponto/tests/test_juiz_unico_eventos.py:805` |
-| Aplicar `ate` ao lote C6 | A saída futura fecha o turno um segundo antes. `app/ponto/tests/test_juiz_unico_eventos.py:815` |
-| Consultar o dia do turno no par singular | A janela civil devolve `None` para o par de 23/10. `app/ponto/tests/test_juiz_unico_eventos.py:831` |
-| Aplicar `agora` na janela preparada ou na consulta singular | Cada retirada aceita às 17h59 a saída das 18h. `app/ponto/tests/test_juiz_unico_eventos.py:841` |
-
-**Validação local.** Ruff dos Python tocados `rc=0`, `All checks passed!`. `test_juiz_unico_eventos` `rc=1`, `Ran 38 tests` / `FAILED (errors=1)` por falta de `django.db`. `test_e5_evento_mantem_o_gravado` `rc=1`, `FAILED (errors=1)` na importação de `django.test`. `app/ruff.toml:3` · `app/ponto/tests/test_juiz_unico_eventos.py:397` · `app/ponto/tests/test_e5_evento_mantem_o_gravado.py:35`
-
-As asserções existentes agora exigem a releitura sob trava, a ordem das travas até a escrita e as duas competências da retratação. Os registros estruturais acompanham a troca do recorte civil de `par_completo` pelo dia civil da anotação no julgamento do evento. As duas baterias estruturais passaram em memória, com 10 e 35 testes. `app/ponto/tests/test_juiz_unico_eventos.py:312` · `app/ponto/tests/test_juiz_unico_eventos.py:473` · `app/ponto/tests/test_juiz_unico_eventos.py:727` · `app/ponto/tests/test_contract_no_batida_date.py:468` · `app/core/tests/test_medida_turno_do_par.py:345`
-
-LEI-AKITA: origem=app/ponto/registro_batida.py:284 e app/ponto/turnos.py:3003, testemunha=app/ponto/turnos.py:2175 e app/ponto/turnos.py:3082, RED=app/ponto/tests/juiz_unico_eventos_mutantes.py:61, quem-mais-le=app/ponto/tests/censo_escritas_batida_f4n.txt:92, juizes novos=0, padrao=juiz unico
-
-_10170 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10171 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
