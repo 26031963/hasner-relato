@@ -1,7 +1,75 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 23:54** · publicado em **03/12/2026 23:54** (UTC-3)
+> Ultima resposta processada: **04/12/2026 00:07** · publicado em **04/12/2026 00:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 00:07 · sessao 8f932ff6e213 · RAMO2-HERANCA-VAO · construtor · origem=Code
+
+**70 testes passaram no recorte local de `espelho_c5`**. Executei os 34 testes de ponto e os 36 da catraca sem banco, com dublês em memória para as dependências ausentes. A execução oficial com Django e banco real segue [nao verificado]. [Teste de ponto](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:37) · [Catraca](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:507) [nao verificado]
+
+Os nove erros vinham das chamadas de teste. Os dois dublês ainda exigiam o argumento `ano`, e o helper passava `DIA_21.year` na posição de `apur_ini`. Alinhei os três pontos à assinatura real e preservei as asserções. A catraca agora registra `[1025, 1044]`, as linhas medidas na cópia. O diff ficou restrito aos dois arquivos de teste. [Dublê do corte](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:517) · [Dublê da comp. 12](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:585) · [Helper](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:690) · [Registro B1](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:324) [nao verificado]
+
+**RED local**. As chamadas da base reproduziram os nove `TypeError`. Com as chamadas corrigidas, cada mutante abaixo rodou em memória e falhou por asserção. [Testes ajustados](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:504) [nao verificado]
+
+| Caso | Mutante e falha observada |
+|---|---|
+| PDF e espelho com vínculo ativo na véspera | Buscar células só no intervalo pedido excluiu a célula da véspera. O caso de 300 minutos retornou zero. [Asserção](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:574) |
+| PDF da comp. 12 | Começar a coleta ao meio-dia da véspera excluiu a batida das 11h. O PDF retornou 8 h, com 0 h na tela. [Asserção](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:626) |
+| Recorte do resumo | Filtrar pelo dia civil da entrada deslocou 5 h de 20/11 para 21/11. [Asserção](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:649) |
+| Espelho sem virada de vínculo | Agrupar os cards pelo dia civil moveu a entrada das 03h de 20/11 para 21/11 nas duas janelas. [Asserção](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:665) |
+| Cards com a mesma entrada | Deduplicar pela entrada descartou o primeiro período. [Asserção](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:711) |
+| Catraca | Restaurar `[1049, 1068]` no registro quebrou a igualdade com o censo. [Asserção](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:568) |
+
+**Commit pendente.** A sessão tem acesso de leitura aos metadados Git da cópia [nao verificado]. Mensagem preparada: [nao verificado]
+
+```text
+RAMO2-HERANCA-VAO espelho_c5 ajusta chamadas dos REDs e registro B1
+
+OBRA: RAMO2-HERANCA-VAO
+LEI-AKITA: origem=ponto/services/espelho.py:358, testemunha=ponto/tests/test_ramo2_heranca_vao.py:504 e core/tests/test_medida_turno_do_par.py:568, RED=nove erros de assinatura na base e falha da catraca com endereços antigos, quem-mais-le=relatorios/pdf_espelho.py:238, juizes novos=0, padrao=juiz unico
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+```
+
+## 04/12 00:04 · sessao 12d0c18568f3 · FIO-DUP-BUG31-PAI · censo · origem=Code
+
+### 1. Onde o BUG 31 ainda responde pelo pai
+
+`retencao_da_retratacao()` chama `irmas_respondidas_sem_consumo(ch, **corte)` para qualquer chamado, inclusive o pai de categoria `disputa_supervisao`. Se houver IDs pendentes, devolve `('irma_orfa', ids)`. Na unidade S128, isso registra `retratacao_retida_irma_orfa` e retorna `(False, 'retencao')` antes de chegar a `ch.reconciliar()`. É esse veto antecipado que resta. O materializador já usa o predicado do modelo para encaminhar o pai ao O168. `app/chamados/reconciliador.py:440–463`, `:487–491`, `:573–607` · `app/chamados/services/materializacao.py:1375–1387`
+
+### 2. Autoridade existente
+
+- **Quem entra no gate.** `ChamadoColaborador.tem_guarda_de_conversa_no_reconciliar()` exige `bool(self.pk)` e `self.categoria == 'disputa_supervisao'`. `reconciliar()` chama `_gate_conversa_do_pai()` pela decisão de fechamento. `app/chamados/models.py:668–689`, `:699–716`, `:726–746`
+- **Quem julga.** O juiz registrado é `ponto.supra_juiz.pode_executar_csf()`. Ele autoriza se `perguntas_que_seguram_csf()` vier vazia. O gate lê essa mesma lista. O predicado registrado é `DisputaSupervisao.respostas_sem_veredito()`, com corpo em `sem_veredito_entre()`. Conta resposta com instante e texto não vazio, sem validação e sem materialização. O168 e BUG 31 passam `ignorar_tranca=True`. `app/core/juizes.py:315–316` · `app/chamados/models.py:2038–2075` · `app/chamados/juizes.py:1662–1671`, `:2241–2244` · `app/ponto/supra_juiz.py:561–589`
+- **Universo.** O168 reúne as perguntas de **todas** as disputas cujo `chamado` é o pai e as que têm esse pai como `chamado_destino`. Devolve IDs únicos e ordenados. O BUG 31 inclui as que têm o chamado como destino e, pela origem, só as cujo destino está nulo ou fora de `VIVOS`. Assim, o O168 inclui também a pergunta da disputa do pai que tem outro destino vivo. `app/ponto/supra_juiz.py:552–576` · `app/chamados/models.py:4035–4041` · `app/chamados/juizes.py:2238–2244`
+
+### 3. Censo de leitores
+
+O grep das chamadas e dos aliases deu **4 chamadas diretas** ao BUG 31 em produção. **Uma** ainda o usa para vetar a retratação do pai. **Duas** ainda podem consultá-lo sobre o pai, contando também a reabertura HX. `app/chamados/reconciliador.py:451` · `app/chamados/services/disputa_emissao.py:2147–2159` · `app/chamados/services/materializacao.py:1378` · `app/chamados/management/commands/auditar_invariantes_chamados.py:984–1002`
+
+| Sítio | Decisão |
+|---|---|
+| `app/chamados/reconciliador.py:451` | Veta a retratação sem testar se o pai pertence ao O168. |
+| `app/chamados/services/materializacao.py:1378` | Já delega o pai ao O168. Consulta o BUG 31 para os demais alvos. |
+| `app/chamados/services/disputa_emissao.py:2149–2159` | HX consulta o crédito do BUG 31 para decidir se tenta **reabrir** um pai fora de `VIVOS` cuja disputa segue aberta. |
+| `app/chamados/management/commands/auditar_invariantes_chamados.py:984–1002` | I12r consulta o BUG 31 para classificar o piso de chamados dos módulos de turno enumerados em `:12`. I21 mede invisibilidade com ambos os credores fora de `VIVOS`, em `:1602–1612`. |
+
+Há **4 chamadas à retenção compartilhada**, sem outro predicado local de conversa. São a S128, o fecho forçado `encerrar_com_retencao`, o vigia de premissa morta e o portão de rejeição de justificativas. O fecho forçado está expressamente fora do O168 por nome. `app/chamados/reconciliador.py:531–543`, `:586–592` · `app/chamados/management/commands/reconciliar_chamados.py:64–81` · `app/ponto/services/justificativa.py:311–317`, `:342–350` · `app/chamados/tests/test_o168_fechadores_fora_do_gate.py:26–36`
+
+### 4. RED pela regra
+
+- **Cadastro.** Colaborador ativo com vínculo no dia, pai persistido e aberto com categoria e módulo `disputa_supervisao`, subcategoria `orfao_14h`, e turno encerrado. Uma disputa aponta para o pai. A pergunta tem instante e texto de resposta, sem validação nem materialização, e aponta para um destino terminal. A fixture existente tem como plantar esse destino como passivo. `app/chamados/tests/test_laco_hx_x_bug31.py:37–43`, `:45–84`, `:118–129`, `:147–148` · `app/chamados/catalogo/premissa.py:43–50` · `app/chamados/reconciliador.py:287–290`
+- **Pela regra**, ao chamar `retratar_com_motivo(pai)`, o pai deve seguir até `reconciliar()`. O168 mantém o pai vivo, registra `fechamento_recusado` com motivo `conversa_exige_decisao_humana` e põe `retido_pela_conversa` no fio com o ID da pergunta. **Hoje**, o BUG 31 toma a decisão antes do gate e grava `retratacao_retida_irma_orfa`. O RED deve exigir a trilha do O168 e a ausência da trilha do BUG 31 para esse pai. Afirmar só que o pai continua vivo passaria hoje. `app/docs/RELATO.md:1` · `app/chamados/models.py:730–760` · `app/chamados/reconciliador.py:487–491`, `:586–607` · `app/chamados/tests/test_laco_hx_x_bug31.py:118–129`, `:154–167`
+
+### 5. Mão dupla
+
+Rodei `bin/mao_unica.py` com os **três caminhos propostos** e o resultado foi **mão dupla**: `app/chamados/reconciliador.py` para limitar a delegação ao caminho da retratação, `app/chamados/management/commands/reconciliar_chamados.py` para o vigia ler o mesmo caminho em seco e `app/chamados/tests/test_laco_hx_x_bug31.py` para o RED. Esse recorte preserva a retenção compartilhada pelos atos fora de `reconciliar()`. `bin/mao_unica.py:199–237`, `:281–285` · `app/chamados/reconciliador.py:531–543`, `:586–607` · `app/chamados/management/commands/reconciliar_chamados.py:64–81` · `app/chamados/tests/test_laco_hx_x_bug31.py:140–167`
+
+### 6. Perguntas de lei
+
+**Nenhuma.** O desenho escrito manda o pai ao O168 e retira do BUG 31 a decisão sobre ele nessa retratação. O corte O168-JUIZ-DO-VEREDITO e a L-130 já dão o predicado. `app/docs/RELATO.md:1` · `app/docs/BACKLOG.md:2190` · `app/docs/CORTES.md:522` · `app/docs/LEIS.md:151`
+
+O RED foi descrito por leitura. Sua execução, a incidência atual em produção e a confirmação do hash pelo Git nesta cópia ficam **[nao verificado]**.
 
 ## 03/12 23:54 · sessao b0dc00cbd3f8 · E4C-F5-82-FALTA · construtor · origem=Code
 
@@ -405,41 +473,4 @@ Em **(a)**, o juiz real devolveu `ok` para a 0950. Em **(b)**, recarimbei pontei
 
 Os trechos Python de `test_hook_estado_e_a_coluna.sh` e `casos_superado` de `test_hook_stop_borda.sh` passaram em leitura. A execução integral dos selos [nao verificado]. `bin/tests/test_hook_estado_e_a_coluna.sh:31`, `bin/tests/test_hook_stop_borda.sh:127`
 
-## 03/12 22:04 · sessao c0f8468c0145 · TELA-VOLTA-AO-CONTEXTO · construtor · origem=Code
-
-`destino_volta` agora aceita somente caminhos absolutos internos, como `/rota/?mes=11#fila`, e aplica a mesma regra ao destino padrão. As duas pontas da WebView passaram a usar o juiz registrado. `app/core/respostas.py:38`, `app/core/respostas.py:57`, `app/core/juizes.py:761`
-
-| Porta | Antes no HEAD | Depois e contraexemplo |
-|---|---|---|
-| WebView, entrada | `app/core/views.py:1274` validava por conta própria | `app/core/views.py:1273` manda `relativo/sem/barra` ao juiz e recebe `/`. |
-| WebView, emissão do token | `app/api/views.py:3047` validava por conta própria | `app/api/views.py:3046` usa o mesmo juiz. O destino padrão emitido é `/?app=1`. `app/api/views.py:3059` |
-| Console e sininho | `app/comunicados/views.py:97` aparava espaços antes de chamar o juiz | `app/comunicados/views.py:98` entrega o candidato sem aparar. ` /rota/` cai no padrão nas duas portas. `app/comunicados/views.py:123`, `app/comunicados/views.py:221` |
-
-O censo antes e depois também encontrou a tag `voltar`, ciência e confirmação de comunicados, o fio de chamados, a prévia de HE e `resposta_acao`, inclusive a leitura de `HTTP_REFERER`. Essas portas já chamavam o juiz e agora herdam a regra estrita. O template do botão renderiza a URL resolvida. `app/core/templatetags/nav_extras.py:41`, `app/comunicados/views.py:43`, `app/comunicados/views.py:62`, `app/chamados/views.py:687`, `app/ponto/views.py:728`, `app/core/respostas.py:142`, `app/templates/core/_voltar.html:6`
-
-**RED.** No ensaio isolado com dublês de Django e DRF, os sete testes novos falharam contra o HEAD `632108ecc`, com 37 falhas de subteste e zero erros. Os sete passaram com a cura. A URL com esquema no próprio host, o espaço inicial e a segunda barra codificada produziram RED no juiz, na tag e em Comunicados. As duas pontas da WebView também falharam com caminho relativo, barras codificadas sem `/` inicial e tabulação. `app/core/tests/test_destino_volta.py:16`, `app/core/tests/test_destino_volta.py:35`, `app/core/tests/test_destino_volta.py:54`, `app/core/tests/test_destino_volta.py:80`
-
-**Mutantes.** Remover separadamente a exigência da barra inicial, o bloqueio de duas barras, o bloqueio da barra invertida, a verificação de controles ou a decodificação do caminho fez os sete testes voltarem a falhar no ensaio. Restaurar o validador local de cada ponta da WebView fez falhar seu teste específico. Reintroduzir o `.strip()` do console fez falhar o teste do console e do sininho. `app/core/respostas.py:38`, `app/core/tests/test_destino_volta.py:54`, `app/core/tests/test_destino_volta.py:69`, `app/core/tests/test_destino_volta.py:93`
-
-O Ruff 0.17.4 passou com o `ruff.toml` da raiz. O runner Django parou na importação de `django.core`, portanto a suíte pelo framework, os testes com banco e o Chromium seguem [nao verificado]. Dos oito testes antigos executados com dublês, dois falharam porque exigem aceitar URLs com esquema no próprio host. As asserções foram preservadas. A entrega ficou no diff da cópia, sem commit, conforme a proibição do brief e a permissão de somente leitura de `.git`. `app/ruff.toml:3`, `app/manage.py:11`, `app/core/tests/test_volta_ao_contexto.py:52`, `app/core/tests/test_volta_comunicados.py:19`
-
-C5-TELA: commit=sem_commit portas_migradas=2 red_novos=7 red_caem_no_head=7 testes_rodados=15 [nao verificado]
-
-## 03/12 21:51 · sessao a364c2d3d1dc · RAZAO-DA-SOBRA · construtor · origem=Code
-
-## Relato para `r.md`
-
-Atualizei dois valores de `LINHAS_REGISTRADAS` com os números medidos pela própria catraca. Comparei as 90 chaves. Nenhuma entrou ou saiu e a catraca confirmou os mesmos sítios de pareamento. [Medição e comparação](/home/ronald/wt-codex-razao-da-sobra-181451/app/core/tests/test_medida_turno_do_par.py:550)
-
-- `_so_a_data` (B1) mudou de `[1714]` para `[1743]`. [Registro](/home/ronald/wt-codex-razao-da-sobra-181451/app/core/tests/test_medida_turno_do_par.py:333)
-- `recalcular_fechamento_mes` (B1) mudou de `[760, 762, 768, 788, 859, 898, 944, 956]` para `[784, 786, 792, 812, 883, 922, 968, 980]`. [Registro](/home/ronald/wt-codex-razao-da-sobra-181451/app/core/tests/test_medida_turno_do_par.py:335)
-
-**RED e mutantes.** Antes da alteração, a catraca retornou `FAILED (failures=1)`. Restaurei em memória cada lista antiga separadamente. Cada mutante retornou `FAILED (failures=1)` com a mensagem `linhas mudaram: registrar no MESMO commit`. [Asserção](/home/ronald/wt-codex-razao-da-sobra-181451/app/core/tests/test_medida_turno_do_par.py:567) [nao verificado]
-
-**Resultados na cópia.** Pelo executor em memória documentado no módulo, a catraca isolada retornou `Ran 1 test in 10.181s` e `OK`. O módulo inteiro retornou `Ran 35 tests in 46.173s` e `OK`. [Executor](/home/ronald/wt-codex-razao-da-sobra-181451/app/core/tests/test_medida_turno_do_par.py:28)
-
-Gravação deste relato em `r.md` pela sessão [nao verificado].
-
-C4-RAZAO: chaves_atualizadas=2 chaves_novas=0 modulo=OK
-
-_10091 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10093 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
