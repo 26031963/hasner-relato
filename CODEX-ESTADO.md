@@ -1,7 +1,299 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 10:20** · publicado em **04/12/2026 10:19** (UTC-3)
+> Ultima resposta processada: **04/12/2026 10:23** · publicado em **04/12/2026 10:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 10:23 · sessao 266f4a24f60e · TELA-LINK-CALENDARIO · leitura · origem=Code
+
+RESUMO: achado | proximo: reproduzir o RED da ida e do Voltar | onde: app/templates/colaboradores/partials/_calendario_grade.html:115
+
+## 1. Onde a origem se perde
+
+**A ida e a volta falham em pontos independentes.** A ficha carrega o calendário por HTMX, e o parcial inclui `_calendario_grade.html`. A pílula do dia é um `<a>` renderizado pelo Django com `{% url 'chamados:detalhe_local' dia.ticket_falta.pk %}`. Ela emite `/chamados/local/<pk>/` sem query. A rota curta `/chamados/<id>/` é outra entrada. [app/templates/colaboradores/detalhe.html:213](/home/ronald/codex_ws/2100e10809b92aca21ff8984a64529ae3b81ebb5/app/templates/colaboradores/detalhe.html:213) · [app/templates/colaboradores/calendario_partial.html:68](/home/ronald/codex_ws/2100e10809b92aca21ff8984a64529ae3b81ebb5/app/templates/colaboradores/calendario_partial.html:68) · [app/templates/colaboradores/partials/_calendario_grade.html:115](/home/ronald/codex_ws/2100e10809b92aca21ff8984a64529ae3b81ebb5/app/templates/colaboradores/partials/_calendario_grade.html:115) · `app/chamados/urls.py:12,15`.
+
+**O juiz lê `contexto_volta`.** É um envelope com `destino` e, quando presentes, filtros, colaborador, mês, ano, competência, posição e âncora. A leitura vem de `POST` numa requisição POST e de `GET` nas demais. Sem envelope, a precedência legada é `next_url`, `next`, `volta`, `voltar`. A tag `{% voltar %}` chama `destino_volta`. As tags `envelope_volta` e `next_para` empacotam a origem, e `next_para` hoje a deriva de `request.get_full_path()`. `app/core/respostas.py:32–44,76–106` · `app/core/templatetags/nav_extras.py:38–70` · `app/docs/CORTES.md:663`.
+
+**A Central é escolhida antes de qualquer consulta ao juiz.** O detalhe local chama `url_chamados request.user` e entrega o resultado direto ao `href` do parcial `_voltar.html`. A tag escolhe `/chamados/painel/` para `is_staff` e `/chamados/meu-atendimento/` para os demais. Por isso, mesmo com um `contexto_volta` válido na ida, o botão atual continuaria apontando para a Central no caso staff. O detalhe GLPI repete o desenho. [app/templates/chamados/detalhe_local.html:12](/home/ronald/codex_ws/2100e10809b92aca21ff8984a64529ae3b81ebb5/app/templates/chamados/detalhe_local.html:12) · `app/core/templatetags/url_perfil.py:13–17` · `app/templates/core/_voltar.html:6` · `app/templates/chamados/detalhe.html:9`.
+
+O relato registra o chamado 36424 em 01/11 para `col246` e o repouso `aea235ee5`. A matrícula é um campo distinto do PK que a rota recebe. A associação da matrícula 1219 com esse registro, o clique de 04/12 e o hash efetivo da cópia ficaram [nao verificado]. `app/docs/RELATO.md:597,17000` · `app/colaboradores/models.py:302` · `app/colaboradores/views.py:2013–2014`.
+
+## 2. RED proposto
+
+**Arquivo sugerido** `app/colaboradores/tests/test_volta_calendario_chamado.py`, classe `VoltaCalendarioChamadoTest(TestCase)`. A fixture usa um usuário staff/superuser autenticado, uma colaboradora com empresa, praça e posto e um único chamado local vivo, com `ticket_id_glpi` nulo e `contexto_json.data_turno = '2026-11-01'`. O teste existente de ticket fornece o modelo da fixture. A projeção do calendário encontra o chamado pelo dia e pelo estado vivo, independentemente de batidas ou disputa. `app/colaboradores/tests/test_calendario_ticket_falta.py:11–42` · `app/colaboradores/tests/test_calendario_sete_colunas.py:110–122,134–145` · `app/colaboradores/services/calendario.py:497–511,817` · `app/chamados/views.py:353–366`.
+
+1. **`test_pilula_carrega_a_origem_da_competencia`**. Fazer GET real de `colaboradores:calendario_ponto` com `mes=11&ano=2026&modo=competencia`. Extrair o `href` da pílula de 01/11 e separar caminho e query. O caminho deve resolver para `chamados:detalhe_local` da fixture. A query deve conter `contexto_volta`, cujo destino efetivo deve ser a ficha da mesma colaboradora com `mes=11`, `ano=2026` e `modo=competencia`. O perfil lê esses filtros ao carregar o calendário. Falha prevista hoje na presença do envelope. `app/colaboradores/views.py:2005–2019,2039` · `app/templates/colaboradores/partials/_calendario_grade.html:115` · `app/templates/colaboradores/detalhe.html:215` · `app/templates/core/_drawer_generico.html:144–150`.
+2. **`test_detalhe_honra_a_origem_da_competencia`**. Abrir o detalhe com origem conhecida, usando o empacotador existente para preparar a entrada do teste. Extrair o `href` do botão do cabeçalho e comparar rota, PK e filtros com a ficha esperada. O teste independente expõe a falha do botão mesmo quando o teste da ida para no primeiro assert. No percurso integrado, seguir o `href` real da pílula e depois o `href` do “Voltar”. Falha prevista hoje no caminho de retorno, que é a Central para o usuário da fixture. `app/core/templatetags/nav_extras.py:51–56` · `app/chamados/views.py:547–549` · `app/templates/chamados/detalhe_local.html:12` · `app/templates/core/_voltar.html:6`.
+
+RED descrito por leitura, com execução do percurso Django/Chromium [nao verificado].
+
+## 3. Censo dos links e aberturas
+
+Unidade de contagem é o **ponto que emite a URL ou dispara a abertura** nos templates de produção e no JS. Uma linha repetida em cards, um parcial reutilizado e vários botões que chamam o mesmo emissor contam uma vez cada. A coluna “Juiz” indica se `destino_volta` participa do caminho indicado. Parâmetros de seleção como `foco`, `colab_id` e `modo` são mostrados como seleção do destino. `app/templates/chamados/painel_gestao.html:493–498,531–537` · `app/templates/folha/_retrato_o_que_fazer.html:70–79` · `app/core/respostas.py:76–106`.
+
+| Grupo | Pontos | Evidência |
+|---|---:|---|
+| Detalhe, foco num chamado e painel de chamado individual | 12 | `app/templates/colaboradores/partials/_calendario_grade.html:115` · `app/templates/ponto/espelho.html:236` · `app/templates/ponto/turnos_abertos.html:135` · quadro abaixo |
+| Âncoras para seções ou ações GET de `/chamados/` | 35 | `app/templates/base.html:173` · `app/templates/chamados/detalhe_local.html:209` · quadro abaixo |
+| Fio, gavetas e navegação interna via JS ou HTMX | 21 | `app/templates/chamados/painel_gestao.html:416,496,531` · quadro abaixo |
+| Montagem em JS estático | 0 na leitura | `app/static/sw.js:88–108` · `app/static/js/geo-colab-map.js:48` |
+| **Universo de links e aberturas** | **68** | Soma dos três quadros |
+| GET auxiliares de dados | 3 | `app/templates/chamados/painel_gestao.html:14,302` · `app/templates/core/_copiloto.html:16,228` |
+| **Universo ampliado com GET auxiliares** | **71** | **68 + 3** |
+
+### Detalhe, foco e painel individual — 12 pontos
+
+| Ponto | Página que provoca a abertura e destino | Origem transportada / juiz |
+|---|---|---|
+| `app/templates/colaboradores/partials/_calendario_grade.html:115` | Ficha/aba Espelho, diagnóstico e relatório de Furos → detalhe local. Includes em `app/templates/colaboradores/calendario_partial.html:68`, `app/templates/colaboradores/partials/_drawer_diagnostico.html:35`, `app/templates/relatorios/furos.html:42`. | Sem origem. Não. |
+| `app/templates/colaboradores/partials/_drawer_diagnostico.html:8` | Diagnóstico → detalhe local de `falha_url`, produzido em `app/colaboradores/services/drawer.py:125–130`. | Sem origem. Não. |
+| `app/templates/chamados/partials/_busca_arquivados.html:41` | Arquivo da Central → detalhe local. Abertura em `app/templates/chamados/painel_gestao.html:416`. | Sem origem. Não. |
+| `app/templates/chamados/partials/_meus_arquivados.html:27` | Meu Atendimento → Meu Arquivo → detalhe local. Abertura em `app/templates/chamados/meu_atendimento.html:45`. | Sem origem. Não. |
+| `app/templates/chamados/partials/tabela_chamados.html:43` | Lista parcial GLPI → detalhe GLPI. A rota está registrada em `app/chamados/urls.py:14` e renderiza em `app/chamados/views.py:309–337`. O relato registra a ausência de chamador em template/JS. `app/docs/RELATO.md:10620`. | Sem origem. Não. |
+| `app/templates/chamados/fio_colaborador.html:287` | Fio completo → detalhe GLPI. | Sem origem. Não nesse link. |
+| `app/templates/chamados/partials/modal_fio.html:723` | Modal do fio → detalhe GLPI em nova aba. | Sem origem. Não. |
+| `app/templates/chamados/partials/painel_chamado_turno.html:87` | Painel lateral aberto por Turnos Abertos ou pelo Retrato → “Abrir página completa”, detalhe local. `app/templates/ponto/turnos_abertos.html:135` · `app/folha/portas_retencao.py:54–55`. | Sem origem. Não. |
+| `app/templates/ponto/espelho.html:236` | Espelho → Central com colaborador, chamado em foco e âncora. | Só seleção do destino. Não. |
+| `app/templates/core/_copiloto.html:403,565,573` | Pauta ancorada em chamado → Central com `foco` e `pauta`. | Só seleção do destino. Não. |
+| `app/templates/ponto/turnos_abertos.html:78,135–137` | Clicar no turno → GET e injeção do painel lateral do chamado. Render em `app/chamados/views.py:341–350`. | Sem origem. Não. |
+| `app/templates/folha/_retrato_o_que_fazer.html:71–79` | “O que fazer” na gaveta do Retrato → painel do chamado causal ou modal do fio, pelo mesmo handler com `p.href`. Fontes em `app/folha/portas_retencao.py:55,175–181` e `app/folha/retrato_folha.py:999–1002,1021–1050`. | Sem origem. Não. |
+
+### Âncoras para outras rotas do namespace — 35 pontos
+
+As linhas agrupam emissores com o mesmo comportamento. Cada número de linha é um ponto, salvo indicação de ramo na mesma âncora.
+
+| Pontos | Origem da navegação e destino | Juiz |
+|---|---|---|
+| `app/templates/base.html:173` | Menu da casca de gestão → Central. | Não. |
+| `app/templates/chamados/form_abertura.html:7` · `app/templates/chamados/detalhe.html:9` · `app/templates/chamados/detalhe_local.html:12` | Abertura e detalhes → Central ou Meu Atendimento pelo perfil. | Não. |
+| `app/templates/chamados/detalhe_local.html:209` | Detalhe local → `ir_para_ausencia`. O GET registra ciência e encaminha para Ausências, ou volta ao detalhe na recusa de acesso. `app/chamados/views.py:1512–1537`. | Não. |
+| `app/templates/chamados/disputa_admin.html:6` · `app/templates/chamados/fio_colaborador.html:12,18` | Disputas → fio. Fio → Disputas ou Regularização. | Não nessas idas. |
+| `app/templates/chamados/regularizacao_editar.html:74` · `app/templates/chamados/regularizacao_painel.html:38,45` | Lote → painel de regularização. Painel → lote ou fio. | Não. |
+| `app/templates/chamados/meu_atendimento.html:48,122,139` · `app/templates/chamados/painel_gestao.html:14` · `app/templates/chamados/partials/tabela_chamados.html:61` | Meu Atendimento, Central e tabela GLPI vazia → abertura. | Não. |
+| `app/templates/core/_d2_alertas.html:13` · `app/templates/core/_painel_card.html:45,70` | Alerta de emergência e badges de posto/colaborador → Central, com busca nos badges. | Não. |
+| `app/templates/core/dashboard2.html:130,137` · `app/templates/core/dashboard_colaborador.html:81,97,121` · `app/templates/core/dashboard_colaborador_v2.html:66,78,82` | Dashboards → Meu Atendimento, abertura ou regularização. | Não. |
+| `app/templates/ponto/bater_ponto.html:167,197` · `app/templates/ponto/partials/painel_justificativa.html:80,102` | Bater ponto → abertura. Painel da justificativa → Central filtrada ou abertura. | Não. |
+| `app/templates/escala/cadastro_x_realidade.html:31` | Cadastro × Realidade → Central do colaborador nas assinaturas C10/A10. `app/escala/services/cadastro_realidade.py:15,782–784,808–809`. | Não. |
+| `app/templates/chamados/fio_colaborador.html:10` | “Voltar” do fio → origem recebida ou Central. | Sim, na view. `app/chamados/views.py:686–704`. |
+| `app/templates/comunicados/console.html:5` | “Voltar” do console → Central quando veio de Chamados. | Sim, na view, inclusive no apelido `chamados`. `app/comunicados/views.py:94–101,123–128`. |
+| `app/templates/colaboradores/detalhe.html:9` | “Voltar” da ficha → fio quando entrou pelo histórico de espelhos do fio. O histórico põe `next` à mão na ida. `app/templates/chamados/fio_colaborador.html:42–43`. | Sim, via `{% voltar %}` na ficha. `app/core/templatetags/nav_extras.py:38–42`. |
+
+### Fio, gavetas e navegação interna — 21 pontos
+
+| Pontos | Origem da navegação e destino | Origem transportada / juiz |
+|---|---|---|
+| `app/templates/chamados/painel_gestao.html:531` | Central → modal do fio. A lista, o resumo e o Raio-X passam o colaborador e, quando disponível, o chamado em foco. `app/templates/chamados/partials/_lista_chamados.html:42` · `app/templates/chamados/partials/_lista_resumo.html:53,60` · `app/templates/chamados/painel_gestao.html:537,625`. | Sem origem no GET. Não. |
+| `app/templates/colaboradores/fila_solicitacoes_beneficio.html:119,122` | Fila VA/VT → modal do fio em `modo=beneficio`. | Sem origem no GET. Não. |
+| `app/templates/chamados/painel_gestao.html:493–496` | Central → ficha completa do fio. | `next` manual com `pathname+search`. Juiz no destino, em `app/chamados/views.py:689`. |
+| `app/templates/chamados/painel_gestao.html:408` | Central → mesma página, trocando lista/resumo. | Query da tela. Não. |
+| `app/templates/chamados/painel_gestao.html:14,416,633` · `app/templates/chamados/meu_atendimento.html:45` | Central → prévia em lote, arquivo ou Raio-X. Meu Atendimento → Meu Arquivo. | Sem origem. Não. |
+| `app/templates/chamados/partials/_raiox_lente.html:5` · `app/templates/chamados/partials/_busca_arquivados.html:64` · `app/templates/chamados/partials/_meus_arquivados.html:45` | Recarga do Raio-X ou da busca dentro da gaveta. | Filtros da consulta. Não. |
+| `app/templates/chamados/painel_gestao.html:128,157,170,180,448,674` | Central → recarga HTMX da lista por busca, urgência, empresa, praça, verbo ou limpeza do colaborador. | Filtros da consulta. Não. |
+| `app/templates/chamados/partials/_lista_resumo.html:12,17` · `app/templates/chamados/partials/_paginacao_chamados.html:6,11` | Central → anterior/próxima no resumo e na lista. | Filtros e página. Não. |
+
+Os três GET auxiliares são contagem do lote, placar e proposta do Copiloto, todos sem origem de volta. No modal, os `action` de detalhe local são POST. Quatro deles carregam o campo `contexto_volta` para a captura do formulário. Já a resposta rápida do painel de Turnos faz POST sem esse campo. Esses caminhos de ação explicam ocorrências adicionais na busca textual. `app/templates/chamados/painel_gestao.html:14,302` · `app/templates/core/_copiloto.html:16,208,228` · `app/templates/chamados/partials/modal_fio.html:588–589,604–605,613–614,636–637` · `app/templates/chamados/partials/painel_chamado_turno.html:68–82` · `app/templates/core/_posicao_volta.html:54–56,94–107`.
+
+## 4. A catraca da TELA
+
+- **Templates.** `test_templates_leem_a_volta_pela_tag` percorre `app/templates/**/*.html`, extrai expressões Django e acusa leituras cruas de `request.GET` ou `request.POST` para os cinco nomes de volta. Um `{% url %}` sem envelope, um `_voltar.html` alimentado direto pelo padrão e um `fetch` com URL literal passam por essa verificação. JavaScript dentro de `<script>` só entra no teste se tiver uma expressão Django que case com o padrão. `app/core/tests/test_selo_volta_ao_contexto.py:11–14,172–185`.
+- **Portas Python.** `test_catraca_por_identidade_e_ramo` segue por AST os retornos e delegações das 75 identidades cadastradas. Verifica saídas HTTP e a passagem por `resposta_acao` com `volta_padrao` nos ramos migrados. Outro método coteja as 75 identidades com 76 entradas do URLconf de CI. Os dois métodos de leitura estática rodaram e passaram. `app/core/tests/test_selo_volta_ao_contexto.py:86–168,172–212`.
+- **Como fazer morder.** Reaproveitar a extração de `.js`, `<script>` e handlers inline de `core/selo_js.py`, preservando os offsets de origem. Ligar cada abertura que exige retorno ao ponto de navegação ou de carregamento do fragmento. Seguir URLs dadas por variável, `dataset` ou HTML, como `p.href` do Retrato. Para a pílula, para `location` e para um painel injetado, o selo deve rejeitar a variante que perde o envelope ou o monta manualmente. O teste de clique deve seguir a URL efetiva e conferir o `href` do “Voltar”, cobrindo tanto a emissão quanto o consumo. Usar o transporte de contexto existente com `destino_volta` como autoridade. `app/core/selo_js.py:26–29,42–46,59–71` · `app/templates/folha/_retrato_o_que_fazer.html:71–79` · `app/core/tests/test_volta_ao_contexto_chromium.py:11` · `app/docs/CORTES.md:663`.
+
+## 5. Contraexemplos e leitores afetados
+
+| Contraexemplo | O que a correção precisa provar e quem lê |
+|---|---|
+| **A ficha abriu em dezembro e a seta HTMX levou a novembro.** | O retorno usa os filtros da grade efetivamente exibida. As setas trocam o fragmento sem atualizar a URL da janela. O produtor já publica `mes`, `ano`, `modo`, intervalo e `dia`. Exercitar também `competencia`, segunda quinzena, semana e intervalo customizado. `app/templates/colaboradores/calendario_partial.html:42–68` · `app/colaboradores/services/calendario.py:232–279,906–919`. |
+| **Mesma pílula na aba Espelho, no diagnóstico ou em Furos.** | A ficha é uma página e `calendario_ponto` é um parcial. A aba Espelho reabre com `_abrir_volta=calendario-<pk>` no hospedeiro, que reaplica a query. O diagnóstico inclui a grade em fita e tem o link independente `falha_url`. Furos usa `include … only`, que hoje entrega só `dias` e `resumo`. Usar `next_para` sozinho nesses três includes pode apontar para o endpoint do fragmento ou emitir a URL sem origem quando o `request` não chega. `app/colaboradores/views.py:2005–2006,2039` · `app/templates/core/_drawer_generico.html:93–115,144–166` · `app/templates/colaboradores/partials/painel_colaborador.html:182` · `app/templates/colaboradores/partials/_drawer_diagnostico.html:8,35` · `app/templates/relatorios/furos.html:42` · `app/core/templatetags/nav_extras.py:51–70`. |
+| **Acesso direto, `app=1`, GLPI e alias curto de um chamado local.** | Cobrir o padrão por perfil no acesso direto e a condição que esconde o botão com `app=1`. Mesmo com origem na query, o detalhe GLPI hoje ignora a entrada. O alias curto de um chamado local redireciona por PK e perde a query antes do detalhe. A validação de destino já tem prova para entrada externa e URL do próprio host. `app/core/templatetags/url_perfil.py:13–17` · `app/templates/core/_voltar.html:6` · `app/templates/chamados/detalhe.html:9` · `app/chamados/views.py:213–216` · `app/core/tests/test_destino_volta.py:16–71`. |
+| **A pílula passa a ter query e o selo antigo deixa de reconhecê-la.** | O teste atual exige o `href` nu na regex e numa asserção literal. Seu contrato sobre a presença da pílula pode comparar o `path`. O RED novo deve conferir o envelope e o retorno efetivo. `app/colaboradores/tests/test_calendario_mostra_o_carro.py:68–85,186–191`. |
+| **Reuso de `volta_url`, do empacotador ou do juiz.** | `volta_url` da view do calendário e do diagnóstico abastece formulários de feriado, inversão/retrato e Resolver dia. O capturador compartilhado atua em formulários e HTMX nas duas cascas. `next_para` já serve Ranking de Furos. O juiz também atende o POST do detalhe, fio, comunicados, ausências e WebView. A mudança proposta liga o `href` da pílula e o botão do detalhe ao contrato existente. `app/colaboradores/views.py:2029–2038` · `app/colaboradores/services/drawer.py:162` · `app/templates/colaboradores/partials/_calendario_grade.html:98,135,140` · `app/templates/base.html:400` · `app/templates/base_app.html:155` · `app/templates/relatorios/ranking_furos.html:69` · `app/chamados/views.py:413–415,689` · `app/comunicados/views.py:98` · `app/ponto/views.py:728` · `app/core/views.py:1273` · `app/api/views.py:3068`. |
+
+`LEI-AKITA: origem=app/templates/colaboradores/partials/_calendario_grade.html:115, testemunha=app/core/respostas.py:76, RED=VoltaCalendarioChamadoTest proposto [nao verificado], quem-mais-le=ficha/aba Espelho, diagnóstico, Furos e leitores da tabela acima, juizes novos=0, padrao=single source of truth` · `CLAUDE.md:57–64` · `app/docs/PLANO-PADROES.md:53–59`.
+
+## 04/12 10:23 · sessao 7b50de3412e7 · E4C-F8-FILA-POS-POUSO · sonda · origem=Code
+
+RESUMO: vermelho | proximo: apurar as divergências de marco e repetir a sonda em leitura | onde: app/chamados/services/materializacao.py:595
+
+A sonda fica **inconclusiva** pela regra do pedido. O recorte contém 17 registros `ERROR`, todos da operação `tipo_marco_divergente`, e imprime os três `TOTAL`. Nesse ramo, o código cria a `Exception` para registrar a divergência e segue até o `return`. O logger usa `exc_info=True`, o que explica `NoneType: None` nessas linhas. O código de saída, o isolamento `REPEATABLE READ` e a confirmação independente em produção ficam [nao verificado]. [materializacao.py:595](app/chamados/services/materializacao.py#L595) · [observ.py:79](app/core/observ.py#L79) · [sonda_leitura.sh:249](bin/sonda_leitura.sh#L249)
+
+## 1. Saída crua por empresa
+
+Transcrição literal das linhas de dados e dos totais do recorte fornecido. O código da `sonda.py` identificada pelo envelope fica [nao verificado]. [sonda_leitura.sh:219](bin/sonda_leitura.sh#L219)
+
+**Empresa 2**
+
+```text
+empresa=2 colab=265 dia=2026-10-31 pergunta=52184 tipo_resposta=escolha motivo=batida_fora_escala_grave segura_folha=sim
+empresa=2 colab=277 dia=2026-10-28 pergunta=51243 tipo_resposta=hora motivo=intervalo_saida segura_folha=nao
+empresa=2 colab=288 dia=2026-10-22 pergunta=48871 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
+empresa=2 colab=288 dia=2026-10-30 pergunta=51876 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
+empresa=2 colab=300 dia=2026-10-22 pergunta=48877 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=nao
+empresa=2 colab=363 dia=2026-10-22 pergunta=48891 tipo_resposta=hora motivo=orfao_14h segura_folha=sim
+empresa=2 colab=407 dia=2026-10-21 pergunta=47199 tipo_resposta=hora motivo=orfao_14h segura_folha=sim
+empresa=2 colab=407 dia=2026-10-29 pergunta=51727 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
+empresa=2 colab=407 dia=2026-11-02 pergunta=53458 tipo_resposta=hora motivo=orfao_14h segura_folha=sim
+empresa=2 colab=446 dia=2026-10-24 pergunta=49867 tipo_resposta=hora motivo=orfao_14h segura_folha=nao
+empresa=2 colab=451 dia=2026-10-21 pergunta=46703 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
+empresa=2 colab=451 dia=2026-10-23 pergunta=49422 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
+empresa=2 colab=451 dia=2026-10-25 pergunta=50179 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
+empresa=2 colab=451 dia=2026-10-27 pergunta=50883 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
+empresa=2 colab=516 dia=2026-10-22 pergunta=49125 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
+empresa=2 colab=552 dia=2026-11-14 pergunta=58093 tipo_resposta=hora motivo=orfao_14h segura_folha=sim
+empresa=2 colab=583 dia=2026-10-25 pergunta=50223 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
+empresa=2 colab=583 dia=2026-10-25 pergunta=50224 tipo_resposta=hora motivo=intervalo_saida segura_folha=sim
+empresa=2 colab=583 dia=2026-10-25 pergunta=50225 tipo_resposta=hora motivo=intervalo_volta segura_folha=sim
+empresa=2 colab=612 dia=2026-10-28 pergunta=51200 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
+empresa=2 colab=622 dia=2026-10-24 pergunta=49931 tipo_resposta=hora motivo=orfao_14h segura_folha=sim
+empresa=2 colab=723 dia=2026-10-22 pergunta=49020 tipo_resposta=hora motivo=intervalo_volta segura_folha=nao
+empresa=2 colab=723 dia=2026-10-26 pergunta=50389 tipo_resposta=hora motivo=intervalo_volta segura_folha=nao
+empresa=2 colab=787 dia=2026-10-23 pergunta=49527 tipo_resposta=hora motivo=orfao_14h segura_folha=sim
+empresa=2 colab=789 dia=2026-10-25 pergunta=50273 tipo_resposta=hora motivo=orfao_14h segura_folha=nao
+empresa=2 colab=821 dia=2026-10-24 pergunta=49637 tipo_resposta=hora motivo=orfao_14h segura_folha=nao
+empresa=2 colab=924 dia=2026-10-22 pergunta=49060 tipo_resposta=hora motivo=orfao_14h segura_folha=sim
+empresa=2 colab=961 dia=2026-10-24 pergunta=49628 tipo_resposta=hora motivo=orfao_14h segura_folha=sim
+empresa=2 colab=964 dia=2026-10-23 pergunta=49567 tipo_resposta=hora motivo=orfao_14h segura_folha=nao
+empresa=2 colab=967 dia=2026-10-21 pergunta=47154 tipo_resposta=hora motivo=orfao_14h segura_folha=nao
+empresa=2 colab=967 dia=2026-10-22 pergunta=49092 tipo_resposta=hora motivo=orfao_14h segura_folha=nao
+empresa=2 colab=981 dia=2026-10-23 pergunta=49149 tipo_resposta=escolha motivo=batida_fora_escala_grave segura_folha=nao
+empresa=2 colab=1014 dia=2026-11-01 pergunta=53012 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
+empresa=2 colab=1014 dia=2026-11-03 pergunta=53365 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
+TOTAL empresa=2 passivo_sem_linha=34
+```
+
+**Empresa 3**
+
+```text
+empresa=3 colab=129 dia=2026-10-25 pergunta=50169 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
+empresa=3 colab=152 dia=2026-10-25 pergunta=50171 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=nao
+empresa=3 colab=152 dia=2026-10-25 pergunta=50172 tipo_resposta=hora motivo=intervalo_saida segura_folha=nao
+empresa=3 colab=152 dia=2026-10-25 pergunta=50173 tipo_resposta=hora motivo=intervalo_volta segura_folha=nao
+empresa=3 colab=152 dia=2026-10-25 pergunta=50174 tipo_resposta=hora motivo=orfao_14h segura_folha=nao
+empresa=3 colab=502 dia=2026-10-28 pergunta=51185 tipo_resposta=hora motivo=orfao_14h segura_folha=sim
+empresa=3 colab=752 dia=2026-10-21 pergunta=46724 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=nao
+empresa=3 colab=996 dia=2026-10-21 pergunta=46755 tipo_resposta=hora motivo=saida_sem_entrada segura_folha=sim
+TOTAL empresa=3 passivo_sem_linha=8
+```
+
+**Empresa 4**
+
+```text
+TOTAL empresa=4 passivo_sem_linha=0
+```
+
+## 2. Contagem por empresa e `segura_folha`
+
+Contagem por linha do recorte transcrito. O universo impresso é **42**, pela soma `34 + 8 + 0`. A completude desse universo em produção fica [nao verificado].
+
+| Empresa | `sim` | `nao` | `TOTAL` |
+|---|---:|---:|---:|
+| 2 | 23 | 11 | 34 |
+| 3 | 3 | 5 | 8 |
+| 4 | 0 | 0 | 0 |
+| **Universo** | **26** | **16** | **42** |
+
+## 3. col407 em 29/10
+
+**Aparece com `segura_folha=sim`** no recorte da empresa 2, em `2026-10-29`, pergunta `51727`, `tipo_resposta=hora` e `motivo=saida_sem_entrada`. O aval também registra essa pergunta como bloqueio da competência 11. [PROMPTS.md:3483](app/docs/PROMPTS.md#L3483)
+
+## 4. Erros literais
+
+O recorte traz 17 pares `ERROR` / `NoneType: None`, transcritos abaixo. Traceback adicional e erro terminal da sonda ficam [nao verificado]. [materializacao.py:598](app/chamados/services/materializacao.py#L598) · [observ.py:79](app/core/observ.py#L79)
+
+```text
+2026-12-04 10:18:24,304 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_saida pergunta_id=59773 resposta=21:00 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
+NoneType: None
+2026-12-04 10:18:24,305 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_saida pergunta_id=59775 resposta=21:00 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
+NoneType: None
+2026-12-04 10:18:24,306 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=orfao_14h pergunta_id=58591 resposta=18:28 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
+NoneType: None
+2026-12-04 10:18:24,310 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_saida pergunta_id=60580 resposta=02:38 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
+NoneType: None
+2026-12-04 10:18:24,327 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_saida pergunta_id=57984 resposta=15:00 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
+NoneType: None
+2026-12-04 10:18:24,338 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_saida pergunta_id=50176 resposta=17:00 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
+NoneType: None
+2026-12-04 10:18:24,339 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_saida pergunta_id=55541 resposta=17:00 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
+NoneType: None
+2026-12-04 10:18:24,339 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=orfao_14h pergunta_id=55584 resposta=01:01 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
+NoneType: None
+2026-12-04 10:18:24,349 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_saida pergunta_id=58762 resposta=06:00 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
+NoneType: None
+2026-12-04 10:18:24,357 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_volta pergunta_id=58519 resposta=21:00 tipo_pelo_motivo=E causa=Exception('marcos_faltantes=E x ata=S')
+NoneType: None
+2026-12-04 10:18:24,371 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_volta pergunta_id=60538 resposta=18:00 tipo_pelo_motivo=E causa=Exception('marcos_faltantes=E x ata=S')
+NoneType: None
+2026-12-04 10:18:24,411 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_saida pergunta_id=56712 resposta=14:03 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
+NoneType: None
+2026-12-04 10:18:24,412 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_volta pergunta_id=60031 resposta=13:02 tipo_pelo_motivo=E causa=Exception('marcos_faltantes=E x ata=S')
+NoneType: None
+2026-12-04 10:20:57,107 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=orfao_14h pergunta_id=56940 resposta=13:03 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
+NoneType: None
+2026-12-04 10:20:57,115 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_volta pergunta_id=59341 resposta=05:07 tipo_pelo_motivo=E causa=Exception('marcos_faltantes=E x ata=S')
+NoneType: None
+2026-12-04 10:20:57,117 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_saida pergunta_id=54251 resposta=15:00 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
+NoneType: None
+2026-12-04 10:20:57,123 ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente motivo=intervalo_saida pergunta_id=58307 resposta=14:30 tipo_pelo_motivo=S causa=Exception('marcos_faltantes=S x ata=E')
+NoneType: None
+```
+
+## 04/12 10:22 · sessao c86965c13459 · - · - · origem=Ronald (tmux)
+
+- A pílula do calendário usa `{% url 'chamados:detalhe_local' dia.ticket_falta.pk %}` e abre `/chamados/local/<pk>/` sem origem. O próprio “Voltar” de `detalhe_local.html` recebe a rota fixa da tag `url_chamados`, que retorna Central para staff e Meu Atendimento para os demais. O detalhe GLPI usa a mesma tag. O alias `/chamados/<id>/` ainda redireciona chamados locais sem repassar a query. `app/templates/colaboradores/partials/_calendario_grade.html:115`, `app/chamados/urls.py:12`, `app/chamados/urls.py:15`, `app/templates/chamados/detalhe_local.html:12`, `app/templates/chamados/detalhe.html:9`, `app/core/templatetags/url_perfil.py:13`, `app/chamados/views.py:214`.
+- O juiz lê primeiro `contexto_volta`, com `destino` no envelope, e aceita como legado `next_url`, `next`, `volta`, `voltar`. A tag `voltar` consulta o juiz. A tag `next_para` serializa a origem de `request.get_full_path()`, que no calendário HTMX é a rota do fragmento. `app/core/respostas.py:32`, `app/core/respostas.py:37`, `app/core/respostas.py:76`, `app/core/templatetags/nav_extras.py:38`, `app/core/templatetags/nav_extras.py:52`, `app/core/templatetags/nav_extras.py:60`, `app/colaboradores/views.py:2039`.
+- RED sugerido em `app/colaboradores/tests/test_volta_chamado_calendario.py`, classe `VoltaChamadoCalendarioTest` [nao verificado]. Fixture com gestor autenticado, empresa/posto/colaborador e um chamado sem GLPI, vivo, associado a `data_turno=2026-11-01`. GET no calendário da pessoa em `mes=11&ano=2026&modo=mes`, extrair o href real do chamado e conferir o envelope, abrir exatamente esse href e conferir o destino do “Voltar”. A ficha completa, com a mesma competência na query, carrega o calendário no lugar habitual. A segunda asserção também pode ser exercitada diretamente com um envelope válido para isolar a falha do detalhe. `app/colaboradores/tests/test_calendario_sete_colunas.py:112`, `app/colaboradores/tests/test_calendario_sete_colunas.py:138`, `app/colaboradores/services/calendario.py:497`, `app/chamados/views.py:357`, `app/templates/colaboradores/detalhe.html:215`, `app/templates/core/_drawer_generico.html:144`. O selo da pílula existente fixa o href puro e deve comparar o path sem apagar a prova nova da query. `app/colaboradores/tests/test_calendario_mostra_o_carro.py:68`, `app/colaboradores/tests/test_calendario_mostra_o_carro.py:186`.
+
+| Universo principal | Pontos | Origem e juiz |
+|---|---:|---|
+| Detalhe local | 5 | Calendário `app/templates/colaboradores/partials/_calendario_grade.html:115`, diagnóstico `app/templates/colaboradores/partials/_drawer_diagnostico.html:8` com reverse em `app/colaboradores/services/drawer.py:128`, arquivo da Central `app/templates/chamados/partials/_busca_arquivados.html:41`, arquivos pessoais `app/templates/chamados/partials/_meus_arquivados.html:27`, painel de turno `app/templates/chamados/partials/painel_chamado_turno.html:87`. Todos sem origem e sem passagem pelo juiz. |
+| Detalhe GLPI | 3 | Fio completo `app/templates/chamados/fio_colaborador.html:287`, modal do fio `app/templates/chamados/partials/modal_fio.html:723`, tabela legada `app/templates/chamados/partials/tabela_chamados.html:43`. Todos sem origem e sem passagem pelo juiz. A tabela é renderizada em `app/chamados/views.py:309` e `app/chamados/views.py:334`, via rota direta `app/chamados/urls.py:14`, registrada como sem chamador template/JS em `app/docs/RELATO.md:10620`. |
+| Central com chamado em foco | 2 | Espelho `app/templates/ponto/espelho.html:236`; Pauta no copiloto `app/templates/core/_copiloto.html:565` com navegação `app/templates/core/_copiloto.html:573`. Levam ID/foco, sem origem e sem juiz. |
+| Painel de chamado individual | 2 | Turnos Abertos `app/templates/ponto/turnos_abertos.html:135`; Retrato da Folha `app/templates/folha/_retrato_o_que_fazer.html:72`, com URL do painel em `app/folha/portas_retencao.py:55` e `app/folha/portas_retencao.py:175`. O mesmo ponto do Retrato pode abrir modal de fio `app/folha/retrato_folha.py:1000`, `app/folha/retrato_folha.py:1022`. Sem origem e sem juiz. |
+| **Subtotal principal** | **12** | Pontos construtores, por evidências das linhas acima. |
+
+| Demais entradas GET de Chamados | Pontos | Referências |
+|---|---:|---|
+| Âncoras explícitas | 28 | Menu/Central `app/templates/base.html:173`, `app/templates/core/_d2_alertas.html:13`, `app/templates/core/_painel_card.html:45`, `app/templates/core/_painel_card.html:70`; disputa, fio e regularização `app/templates/chamados/disputa_admin.html:6`, `app/templates/chamados/fio_colaborador.html:12`, `app/templates/chamados/fio_colaborador.html:18`, `app/templates/chamados/regularizacao_editar.html:74`, `app/templates/chamados/regularizacao_painel.html:38`, `app/templates/chamados/regularizacao_painel.html:45`; abertura `app/templates/chamados/meu_atendimento.html:48`, `app/templates/chamados/meu_atendimento.html:122`, `app/templates/chamados/meu_atendimento.html:139`, `app/templates/chamados/painel_gestao.html:14`, `app/templates/chamados/partials/tabela_chamados.html:61`; dashboards `app/templates/core/dashboard2.html:130`, `app/templates/core/dashboard2.html:137`, `app/templates/core/dashboard_colaborador.html:81`, `app/templates/core/dashboard_colaborador.html:97`, `app/templates/core/dashboard_colaborador.html:121`, `app/templates/core/dashboard_colaborador_v2.html:66`, `app/templates/core/dashboard_colaborador_v2.html:78`, `app/templates/core/dashboard_colaborador_v2.html:82`; ponto/justificativa `app/templates/ponto/bater_ponto.html:167`, `app/templates/ponto/bater_ponto.html:197`, `app/templates/ponto/partials/painel_justificativa.html:80`, `app/templates/ponto/partials/painel_justificativa.html:102`; ação GET que termina em Ausências `app/templates/chamados/detalhe_local.html:209`, `app/chamados/views.py:1512`. Sem origem e sem juiz. |
+| Âncoras indiretas | 7 | Sem juiz na abertura `app/templates/chamados/form_abertura.html:7`, detalhes `app/templates/chamados/detalhe_local.html:12`, `app/templates/chamados/detalhe.html:9` e Cadastro x Realidade `app/templates/escala/cadastro_x_realidade.html:31` com `app/escala/services/cadastro_realidade.py:15`, `app/escala/services/cadastro_realidade.py:784`, `app/escala/services/cadastro_realidade.py:809`. Com juiz nos retornos do fio `app/templates/chamados/fio_colaborador.html:10`, `app/chamados/views.py:689`; Comunicados `app/templates/comunicados/console.html:5`, `app/comunicados/views.py:94`; ficha do colab quando iniciada no fio `app/templates/colaboradores/detalhe.html:9`, `app/templates/chamados/fio_colaborador.html:43`. |
+| Navegações JS de página | 2 | Modo da própria Central `app/templates/chamados/painel_gestao.html:408`, sem juiz; Central → fio completo `app/templates/chamados/painel_gestao.html:496`, `next` feito no JS e juiz só na chegada `app/chamados/views.py:689`. |
+| Gavetas do fio | 2 | Central `app/templates/chamados/painel_gestao.html:531`, fila de benefícios `app/templates/colaboradores/fila_solicitacoes_beneficio.html:119`. Sem origem e sem juiz. |
+| Seções da Central e Meu Atendimento | 7 | Prévia de lote, busca de arquivo e Raio-X `app/templates/chamados/painel_gestao.html:14`, `app/templates/chamados/painel_gestao.html:416`, `app/templates/chamados/painel_gestao.html:633`; arquivos próprios `app/templates/chamados/meu_atendimento.html:45`; filtros dessas seções `app/templates/chamados/partials/_raiox_lente.html:5`, `app/templates/chamados/partials/_busca_arquivados.html:64`, `app/templates/chamados/partials/_meus_arquivados.html:45`. Sem origem e sem juiz. |
+| Navegação de lista da Central por GET parcial | 10 | Barra de filtros, pilha de verbos e desfazer filtro `app/templates/chamados/painel_gestao.html:128`, `app/templates/chamados/painel_gestao.html:157`, `app/templates/chamados/painel_gestao.html:170`, `app/templates/chamados/painel_gestao.html:180`, `app/templates/chamados/painel_gestao.html:448`, `app/templates/chamados/painel_gestao.html:674`; paginação relativa `app/templates/chamados/partials/_paginacao_chamados.html:6`, `app/templates/chamados/partials/_paginacao_chamados.html:11`, `app/templates/chamados/partials/_lista_resumo.html:12`, `app/templates/chamados/partials/_lista_resumo.html:17`. Sem origem e sem juiz. |
+| **Subtotal complementar** | **56** | Pontos construtores, por evidências das linhas acima. |
+| **Total** | **68** | 12 principais e 56 complementares, por evidências das linhas acima. |
+
+O placar JSON e a contagem de lote são consultas de dados. Os POST de `modal_fio` e `painel_chamado_turno` usam rota do detalhe, mas são ações. O Raio-X da exportação tem link gerado em Python direto no `HttpResponse`, fora do universo de construção em `.html` e JS. `app/templates/chamados/painel_gestao.html:14`, `app/templates/chamados/painel_gestao.html:302`, `app/templates/chamados/partials/modal_fio.html:588`, `app/templates/chamados/partials/modal_fio.html:604`, `app/templates/chamados/partials/modal_fio.html:613`, `app/templates/chamados/partials/modal_fio.html:636`, `app/templates/chamados/partials/painel_chamado_turno.html:68`, `app/folha/views.py:694`.
+
+A catraca procura leitura crua de volta dentro de expressões Django e inspeciona saídas HTTP das 75 identidades Python por AST. A captura de contexto em JS atua sobre formulário via FormData/HTMX e os attrs `data-volta-*`, de modo que um href de navegação continua intacto. Para morder, estender o inventário às construções e aos destinos de navegação em scripts, atributos inline e JS estático, seguindo URLs resolvidas de dados. Exercitar no navegador o clique JS e comparar a origem no pedido e o “Voltar” recebido. Usar a remoção do envelope em uma URL da fixture como controle vermelho. `app/core/tests/test_selo_volta_ao_contexto.py:10`, `app/core/tests/test_selo_volta_ao_contexto.py:171`, `app/core/tests/test_selo_volta_ao_contexto.py:187`, `app/templates/core/_posicao_volta.html:54`, `app/templates/core/_posicao_volta.html:94`.
+
+A grade atende ainda diagnóstico em formato fita e relatório de furos, que inclui com `only`. Os leitores de filtros e reabertura da casca estão no drawer genérico e ficha. Os detalhes GLPI e local compartilham a tag de perfil, e o detalhe local usa o juiz pelo caminho POST. `app/templates/colaboradores/partials/_drawer_diagnostico.html:35`, `app/templates/relatorios/furos.html:42`, `app/relatorios/furos.py:166`, `app/templates/core/_drawer_generico.html:94`, `app/templates/core/_drawer_generico.html:144`, `app/templates/colaboradores/detalhe.html:215`, `app/templates/chamados/detalhe.html:9`, `app/templates/chamados/detalhe_local.html:12`, `app/chamados/views.py:413`, `app/core/respostas.py:159`.
+
+## 04/12 10:21 · sessao a0a37e1dc06b · - · - · origem=Ronald (tmux)
+
+**Censo do JavaScript de abertura de chamados**
+
+| Construção | Origem e destino | `destino_volta` |
+|---|---|---|
+| `app/templates/ponto/turnos_abertos.html:135` | Linha de Turnos Abertos (`:78`) carrega o painel lateral do chamado. O HTML injetado oferece uma segunda navegação em `app/templates/chamados/partials/painel_chamado_turno.html:87`. | Sem origem em ambos. O GET do painel apenas renderiza o fragmento, em `app/chamados/views.py:341–350`. |
+| `app/templates/chamados/painel_gestao.html:531` | Central → modal do fio, com foco opcional no chamado (`:537`). Os cliques chegam de `app/templates/chamados/partials/_lista_chamados.html:42`, `app/templates/chamados/partials/_lista_resumo.html:53,60` e do Raio-X, em `painel_gestao.html:623–625`. | Sem origem no GET. Renderização do modal em `app/chamados/views.py:926–936`. |
+| `app/templates/colaboradores/fila_solicitacoes_beneficio.html:119` | Fila VA/VT → modal do fio em `modo=beneficio`, via linha `:52` e `fetch`/injeção em `:122–125`. | Sem origem no GET. `app/chamados/views.py:926–936`. |
+| `app/templates/folha/_retrato_o_que_fazer.html:72` | Retrato → drawer do colaborador → painel do chamado causal ou modal do fio. O mesmo handler usa `p.href`, e o `href` do elemento fica em `#` nesses casos. | Sem origem. Fontes em `app/folha/portas_retencao.py:5–11,54–55,175–181` e `app/folha/retrato_folha.py:999–1002,1022–1023,1046–1050`. |
+| `app/templates/chamados/painel_gestao.html:496` | Central → Ficha completa do fio (`:257`), com `next` composto na mão a partir de pathname e query (`:495`). | Juiz só na chegada. `app/chamados/views.py:686–704`. |
+| `app/templates/core/_copiloto.html:565` | Pauta ancorada em chamado → Central com `foco` e `pauta`; clique `:403`, navegação `:573`. | Sem origem. Os parâmetros identificam o objeto e a pauta. |
+
+São seis construções inline acima, incluindo o handler genérico do Retrato uma vez. Nenhuma construção de link para chamado foi localizada em JS estático [nao verificado por execução]. O service worker copia o payload do push em `app/static/sw.js:88–99`, mas o clique foca uma janela ou abre `/` em `:102–108`.
+
+**Outras requisições GET de seção, serviço ou troca de conteúdo**
+
+- Central, 12 pontos sem origem/juiz nessa chamada. `app/templates/chamados/painel_gestao.html:14` contém duas construções, prévia e contagem do lote. `:128,157,170,180` atualizam busca, urgência, empresa e praça. `:302` consulta o placar. `:408` recarrega a mesma rota no modo lista/resumo. `:416` abre a busca de arquivados. `:448` atualiza o filtro por verbo. `:633` abre o Raio-X. `:674` limpa o filtro de colaborador.
+- Outros cinco pontos sem origem/juiz nessa chamada. `app/templates/chamados/partials/_raiox_lente.html:5` troca a empresa do Raio-X. `app/templates/chamados/partials/_busca_arquivados.html:64` refaz a busca. `app/templates/chamados/meu_atendimento.html:45` abre Meu Arquivo e `app/templates/chamados/partials/_meus_arquivados.html:45` atualiza o resultado. `app/templates/core/_copiloto.html:16,208,228` busca proposta de validação em lote como JSON.
+- POST via JavaScript. Cobrança em massa em `app/templates/chamados/painel_gestao.html:59,65`; desarquivamento e validação em `app/templates/chamados/partials/_lista_chamados.html:85,120,82,145`; cobrança individual por handler compartilhado em `app/templates/chamados/partials/_js_cobranca.html:51`, alimentado por `_lista_chamados.html:84` e `modal_fio.html:387`; marcar lidos e enviar formulários em `app/templates/chamados/meu_atendimento.html:165,217,404,432`; validar lote em `app/templates/core/_copiloto.html:16,208,248`.
+
+**Achados que fecham o diagnóstico**
+
+- O badge do calendário é HTML de `app/templates/colaboradores/partials/_calendario_grade.html:115`. As três cascas incluem esse mesmo sítio em `app/templates/colaboradores/calendario_partial.html:68`, `app/templates/colaboradores/partials/_drawer_diagnostico.html:35` e `app/templates/relatorios/furos.html:42`. A última passa só `dias` e `resumo` com `only`. A tag `next_para` atual usa `request.get_full_path()` e, sem `request`, fica com o `reverse` simples. Em HTMX, o path da requisição é o do fragmento. `app/core/templatetags/nav_extras.py:52–70`, `app/templates/colaboradores/detalhe.html:213–216`.
+- Também falta consumo na chegada. Os detalhes local e GLPI passam o fallback do perfil direto ao HTML do botão, em `app/templates/chamados/detalhe_local.html:12`, `app/templates/chamados/detalhe.html:9`, `app/core/templatetags/url_perfil.py:13–17` e `app/templates/core/_voltar.html:6`. O GET `/chamados/<id>/` também pode redirecionar um PK local à rota `/chamados/local/<id>/` sem carregar a query. `app/chamados/views.py:213–216`.
+- O diagnóstico tem ainda o href próprio `app/templates/colaboradores/partials/_drawer_diagnostico.html:8`, abastecido pelo `reverse` cru em `app/colaboradores/services/drawer.py:125–130`. O mesmo chamado 36424 também aparece como destino causal do Retrato em `app/docs/RELATO.md:18752`. A matrícula e o clique de 04/12 permanecem [nao verificado].
+- O selo hoje verifica leituras Django cruas e a AST de 75 funções Python. Para cobrir JS, uma extensão pode inventariar atributos/eventos que navegam ou carregam fragmentos, incluindo URLs indiretas, e executar o clique em navegador, seguir a URL efetiva e verificar o “Voltar”. O mutante remove a origem da URL entregue ao handler e precisa falhar. `app/core/tests/test_selo_volta_ao_contexto.py:11–14,171–212`, `app/core/tests/test_volta_ao_contexto_chromium.py:11–12`, `app/chamados/tests/test_bo_rotulo_encerrado.py:454`.
 
 ## 04/12 10:20 · sessao 8d8e7bc89e0a · - · - · origem=Ronald (tmux)
 
@@ -526,73 +818,4 @@ RESUMO: vermelho 1 | proximo: distinguir cabeçalho de obra de dado em tabela au
 
 5. **JUIZ-FECHADA.** A função `fechada()` devolveu `False` para os três caminhos do delta. O selo tem zero correspondências com os 12 nomes protegidos, tanto na base reconstruída quanto na c6d. [bin/codex_pergunta.sh:278](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/bin/codex_pergunta.sh:278) [bin/codex_pergunta.sh:332](/home/ronald/codex_ws/b28c7198611cf7cc1d396b28b1a3fedd6b691bf0/bin/codex_pergunta.sh:332)
 
-## 04/12 09:20 · sessao 2c9dbdc32b66 · RAZAO-DA-SOBRA · construtor · origem=Code
-
-C6 construída na cópia. O PDF e o calendário leem os abertos publicados pelo espelho. O zero gravado retira o aviso de turno aberto das linhas da competência e governa o carimbo automático do TXT, mesmo com um turno aberto na apuração online. O rodapé `Abertos` do calendário agrega o status D4, que também inclui dias em andamento. [r.md](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:4) [nao verificado]
-
-Os **4 REDs** falharam no HEAD por asserção e passaram na cura. Caíram os **7 mutantes locais** que retiravam a FT da tela/PDF ou do calendário, descartavam o gravado quando o online devolvia `None`, restauravam a derivação própria no PDF ou no calendário, ou faziam o carimbo do TXT voltar ao valor online no classificador ou na view. [Resultados por mutante](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:19)
-
-**Passaram 50 de 52 testes locais.** Os dois testes HTML da c5 pararam no import de `django.template`. A suíte integral e a certificação ficam com Code e opus. Produção e custo do calendário na frota **[nao verificado]**. [Pendências](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:29) [nao verificado]
-
-## 04/12 09:18 · sessao 05d55aafdfe2 · SUITE-POR-IMPACTO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code conferir os REDs e registrar a c6 | onde: bin/tests/test_suite_impacto.py:183
-
-A volta agora inclui contratos que citam o caminho do Python tocado. O mesmo gerador da cobertura registra esses vínculos no mapa v2. Leitores cujo alcance o texto não resolve entram conservadoramente para qualquer Python tocado, o que pode ampliar o recorte. Conferi os vínculos do PDF, do B5-j e da S5b. [bin/suite_impacto_mapa.py:56](/home/ronald/wt-codex-suite-por-impacto-075316/bin/suite_impacto_mapa.py:56) · [bin/suite_impacto.py:230](/home/ronald/wt-codex-suite-por-impacto-075316/bin/suite_impacto.py:230) [nao verificado]
-
-- **RED de contratos AST.** Na base `3d8f885e4`, o seletor omitiu o leitor nos três casos, por caminho literal, varredura e `inspect.getsource`. O mutante que remove a inclusão dos vínculos de fonte reproduziu as três omissões. [bin/tests/test_suite_impacto.py:217](/home/ronald/wt-codex-suite-por-impacto-075316/bin/tests/test_suite_impacto.py:217) · [bin/suite_impacto.py:230](/home/ronald/wt-codex-suite-por-impacto-075316/bin/suite_impacto.py:230)
-- **RED de memoização.** Um arquivo com `functools.lru_cache` ou `functools.cache` declarado em qualquer das versões passa a exigir `INTEIRA`. Na base e no mutante que apaga essa guarda, o teste voltou a receber um recorte. [bin/tests/test_suite_impacto.py:221](/home/ronald/wt-codex-suite-por-impacto-075316/bin/tests/test_suite_impacto.py:221) · [bin/suite_impacto.py:228](/home/ronald/wt-codex-suite-por-impacto-075316/bin/suite_impacto.py:228) [nao verificado]
-
-Passaram 25 testes locais do seletor e da porta direta. A suíte inteira e a certificação seguem com Code e opus. [bin/tests/test_suite_impacto.py:183](/home/ronald/wt-codex-suite-por-impacto-075316/bin/tests/test_suite_impacto.py:183) · [bin/tests/test_suite_impacto.py:389](/home/ronald/wt-codex-suite-por-impacto-075316/bin/tests/test_suite_impacto.py:389) [nao verificado]
-
-**Commit pendente.** O diff ficou na cópia de trabalho. A regra da volta veda `git commit` e a sandbox protege os metadados do Git. [nao verificado]
-
-Corpo preparado para o registro da c6:
-
-```text
-A c6 cobre a seleção por impacto introduzida na c4 b0062d69c.
-LEI-AKITA: origem=bin/suite_impacto_mapa.py:56, testemunha=app/relatorios/tests/test_pdf_nao_calcula.py:138, RED=bin/tests/test_suite_impacto.py:183, quem-mais-le=bin/vizinhos_da_volta.py:33 e bin/volta_intermediaria.sh:42, juizes novos=0, padrao=fitness function
-```
-
-## 04/12 09:13 · sessao 9a9969c0cb3e · INVENTARIO-GERADOR · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: registrar o commit com a linha LEI-AKITA | onde: bin/placar_grade.py:93
-
-- **Cura.** O leitor comum do PLACAR e da ESPINHA-E encerra com `rc 75` ao encontrar um separador inválido em tabela de obras. O diagnóstico aponta arquivo e linha, e a rodada fica retida. [bin/placar_grade.py:93](/home/ronald/wt-codex-inventario-gerador-005059/bin/placar_grade.py:93) [bin/gerar_inventario.py:337](/home/ronald/wt-codex-inventario-gerador-005059/bin/gerar_inventario.py:337)
-- **RED e mutante.** Na base `e10fbd962`, o novo selo falhou porque grade, foto e PLACAR aceitaram a segunda tabela com `rc 0`. Com a cura, os três devolveram `rc 75` e preservaram as saídas. O mutante removeu apenas o bloco de recusa em `bin/placar_grade.py:93` e reproduziu a aceitação parcial nas três entradas. [bin/tests/test_inventario_gerador.sh:494](/home/ronald/wt-codex-inventario-gerador-005059/bin/tests/test_inventario_gerador.sh:494)
-- **Execução local.** Os selos do inventário e do PLACAR passaram, incluindo as quatro combinações da tabela auxiliar. A grade da cópia conferiu 469 obras e zero não lidas. Certificação pelo Code e pelo Opus [nao verificado]. [bin/tests/test_inventario_gerador.sh:471](/home/ronald/wt-codex-inventario-gerador-005059/bin/tests/test_inventario_gerador.sh:471) [bin/tests/test_placar_grade.sh:208](/home/ronald/wt-codex-inventario-gerador-005059/bin/tests/test_placar_grade.sh:208)
-
-O commit ficou pendente pela proibição de `git commit` no brief e pela restrição de escrita no diretório Git. A linha usa `fonte unica` do glossário. [app/docs/GLOSSARIO.md:11](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/GLOSSARIO.md:11) [nao verificado]
-
-`LEI-AKITA: origem=bin/placar_grade.py:93, testemunha=bin/tests/test_inventario_gerador.sh:498, RED=bin/tests/test_inventario_gerador.sh:524, quem-mais-le=bin/gerar_inventario.py:337 / bin/relato.sh:112, juizes novos=0, padrao=fonte unica`
-
-## 04/12 09:10 · sessao 484557234736 · RAMO2-HERANCA-VAO · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: levar ao opus a divergência da c21 em 21.600 s | onde: app/docs/CORTES.md:657
-
-**DECIDIDO PELA LEI RAMO2-LEI-A-0303-0755: `< 6 h` para a herança entre pares no feriado.** Com 21.600 s, o vão por si só não transfere o segundo par para o feriado anterior. O aval de 04/12 às 08:30 reafirma o limite exclusivo. Na sonda da c21, a atribuição do dia permaneceu igual à do pai, mas a guarda converteu os 300 min pendentes em 300 min de HE100 feriado. (`app/docs/CORTES.md:657`, `app/docs/PROMPTS.md:3474`, `logs/RAMO2-HERANCA-VAO/prever_c21/r.md:9`)
-
-### 1. Lei, cortes e avais
-
-| Data | Texto literal e alcance |
-|---|---|
-| 25/11, 01:1x | **NOTURNO-A-DUAS-RESPOSTAS (2)** registra “heranca 0-6h e derivador paralelo pre-existente”. Descreve o comportamento encontrado e manda ler o juiz do turno. A expressão deixa a igualdade em aberto. `app/docs/PROMPTS.md:2928` |
-| 27/11, 08:1x e 16:10 | **LEIS-MADRUGADA-2711-0825 (1)** manda corrigir “o motor sobrescrevendo o dia do juiz”. **RAMO2-HERANCA-VAO-2711-1610** libera o motor “para a heranca do vao de 6 h”. Os avais tratam da autoridade do dia e do escopo da obra. A igualdade fica sem operador explícito. `logs/AVAIS-1515/LEIS-MADRUGADA-2711-0825.txt:2`, `logs/AVAIS-1515/RAMO2-HERANCA-VAO-2711-1610.txt:1` |
-| 27/11, 23:45 | **FERIADO-L097-HERANCA-D1 v2** diz “o par do dia D+1 que e FERIADO e que o vao de 6 h herda para o turno de D paga como feriado trabalhado”. Substitui o aval das 23:44 e determina o pagamento de um par já herdado. A expressão “vao de 6 h” é a candidata anterior mais próxima, mas deixa a condição de herança sem comparação explícita. `app/docs/PROMPTS.md:3186`, `app/docs/PROMPTS.md:3187`, `app/docs/RELATO.md:16949` |
-| 03/12, 07:55 | **RAMO2-LEI-A-0303-0755** diz “intervalo menor que 6 h entre pares = mesma jornada”. Substitui expressamente o item (1) de **RESPOSTAS-0303-0640**. O exemplo de 240 + 300 min tem vão de **4 h**, das 02:00 às 06:00. `app/docs/CORTES.md:657` (`:656` na c21), `app/docs/CORTES.json:2475`, `logs/AVAIS-1515/RAMO2-LEI-A-0303-0755.txt:1`, `logs/RAMO2-HERANCA-VAO/portoes22/r.md:5` |
-| 04/12, 05:45 e 08:30 | **CINCO-0412-0545 (1)** reafirma “vao < 6 h no feriado = mesma jornada no dia do inicio”. **RAMO2-1621-0412-0830**, o aval mais novo sobre o ponto, estende o escopo à guarda e repete “vao < 6 h no feriado = mesma jornada”. `logs/AVAIS-0303/cinco_0412_0545.txt:1`, `app/docs/PROMPTS.md:3462`, `app/docs/PROMPTS.md:3474` |
-
-A **L-085** atribui ao dia de início a jornada já reconhecida. A **L-097** emendada manda pagar o feriado trabalhado pelo ciclo. O **PAR-PELO-TURNO-V2** substitui os dois cortes anteriores de 23/11 e trata de ancoragem, teto cadastral e separação com vão de 11 h ou mais. Essas regras deixam a igualdade em 6 h para o corte específico do feriado. A lápide da L-084 trata de pontualidade, e o glossário identifica quem responde pela decisão. (`app/docs/LEIS.md:115`, `app/docs/LEIS.md:117`, `app/docs/CORTES.md:640`, `app/docs/CORTES.md:641`, `app/docs/CORTES.md:644`, `app/docs/LAPIDES.md:183`, `app/docs/GLOSSARIO.md:11`)
-
-### 2. Origem do `<= 6` e juiz de turno
-
-- **MotorBase.** Ronald introduziu `0 <= _gap_h <= 6` em `14295177c`, em 29/07/2026 às 16:28, com a mensagem `regua semanal_44 ponta-a-ponta + fix FT por dia-jornada`. O commit cita a correção da cauda de sábado que caía como folga trabalhada no domingo. Aval específico de julho para a igualdade: **[nao verificado]**. O aval posterior **O93**, de 27/09, exige saída real do par anterior e registra a regra de julho como “periodo que comeca ate 6 h DEPOIS DA SAIDA do anterior herda o dia dele”. (`14295177c:app/ponto/motor_calculo_v2.py:375`, `14295177c:app/ponto/motor_calculo_v2.py:387`, `app/ponto/motor_calculo_v2.py:2610`, `app/docs/RELATO-ARQUIVO.md:6269`)
-- **MotorTurnoPartido.** `git log -S '<= 6'` também encontra `789c2948e`, de 02/06/2026, cuja regra era `0 < gap_min <= 360`. O aval de 13/09, sob condição de DIFF zero, autorizou a troca pelo `data_turno` no commit `1296cfd43`, de 14/09. O comentário em `:3120` descreve a regra própria que saiu desse leitor. (`789c2948e:app/ponto/motor_calculo_v2.py:667`, `app/docs/TICKETS.md:1204`, `app/ponto/motor_calculo_v2.py:3120`)
-- **Juiz de turno.** As buscas `-S '<= 6'` e `-S '_gap_h'` vieram vazias em `turnos.py`. `_data_do_turno` usa a data local e, quando cabe atribuir à véspera, usa os marcos e o envelope dela. O `<=` desse envelope compara a saída com um instante. Para pausa inferida por duração, o teto padrão é de **3 h** inclusivas. O juiz decide sem um limiar de vão de 6 h. (`app/ponto/turnos.py:229`, `app/ponto/turnos.py:285`, `app/ponto/turnos.py:301`, `app/ponto/turnos.py:382`, `app/ponto/turnos.py:413`, `app/ponto/turnos.py:1295`)
-
-### 3. O que os testes afirmam [nao verificado]
-
-- **`:346`** espera que o segundo par fique em **20/11 a 21.600 s** sem troca de vínculo, embora o juiz da fixture dê **21/11**. Com a troca de vínculo da fixture, o teste espera dois dias distintos. (`ce555608b:app/ponto/tests/test_ramo2_heranca_vao.py:343`, `ce555608b:app/ponto/tests/test_ramo2_heranca_vao.py:350`, `ce555608b:app/ponto/tests/test_ramo2_heranca_vao.py:364`)
-- **`:827`** espera **20/11 a 21.600 s** e **21/11 a 21.601 s** quando se remove a saída de um dos pares no juízo. Os dois métodos testam o **dia atribuído** e não citam lei no corpo. O cabeçalho do arquivo cita a **L-085** para a virada de vínculo. O teste de pagamento com janela ativa cita a RAMO2-LEI-A e cobre **5 h e 7 h**. (`ce555608b:app/ponto/tests/test_ramo2_heranca_vao.py:827`, `ce555608b:app/ponto/tests/test_ramo2_heranca_vao.py:1`, `ce555608b:app/ponto/tests/test_ramo2_heranca_vao.py:103`, `logs/RAMO2-HERANCA-VAO/prever_c21/r.md:9`)
-
-_10201 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10205 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

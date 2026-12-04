@@ -197,17 +197,21 @@ RAIAS E POUSO, item 3 (cabecalho e demais itens em `raias-e-pouso` e `paradas-e-
      templates/ (models.py nao abre). Leitura, censo,
      sonda e espera em subagente sao recusadas: use bin/codex_pergunta.sh (excecao: CODEX item 2). Entrega dependente de
      suite = comando + caminho do log. Agente ocioso ou relendo log de obra fechada e encerrado no ato. ESPERA DA SESSAO =
-     UMA so, que acorda no PRIMEIRO rc novo de QUALQUER obra viva (`logs/*/**/*.rc` mais novo que o inicio da espera) ou
-     em 5 min, o que vier antes, e que AO COMECAR conta como novo todo rc de obra viva que ninguem colheu (juiz unico
-     `bin/rc_sem_colher.py`, o criterio do RC SEM COLHER do vercodex: o .rc mais novo da obra sem arquivo dela escrito
-     depois e sem marca `colhido|superado <OBRA> <rc> (HH:MM` do mtime do rc numa linha `- HH:MM` do RELATO; a marca vale
-     por rc, rc de obra encerrada ganha UMA linha `superado`; V6-LISTA-ORFAS-2611-2055); ao acordar, colhe tudo o que chegou e despacha vaga livre (Codex e pista 2) antes de
+     UMA so, que acorda pelo VEREDITO do juiz unico `bin/rc_sem_colher.py` (rc 3 = listou RC SEM COLHER, RC SEM PROXIMA, OBRA PARADA ou OBRA OCIOSA), perguntado uma vez
+     ao comecar; no laco, pergunta ao juiz a cada 5 s (o sleep, mais o tempo da pergunta) enquanto existir `.rc` de `logs/`
+     com ctime depois da marca (recuada 180 s) -- um so rc assim faz TODA volta perguntar de novo, ate 60 em 5 min --; sai
+     quando o juiz responde != 0 ou no teto, o que vier antes (rc 3 acorda; rc 1 = defeito da RAIAS (AUSENTE/ILEGIVEL/VELHAS, com as listas que nao dependem dela) ou erro de leitura/argumento, sai com erro; custo
+     medido 04/12 01:23 na arvore viva, N=15: mediana 252 ms, max 264 ms por pergunta) -- e nao mais no PRIMEIRO rc novo de QUALQUER obra viva, que
+     acordava com o rc que a ACORDA ja consumiu (aval TRES-B-0312-2400 item 3; historia: LAPIDES.md#lap-74). O juiz e o
+     criterio do RC SEM COLHER do vercodex: por obra, o rc mais novo NAO colhido -- colhido = arquivo dela escrito depois,
+     marca `colhido|superado <OBRA> <rc> (HH:MM` do mtime do rc numa linha `- HH:MM` do RELATO, ou rc consumido ou a
+     consumir pela ACORDA (`logs/acorda/disparos.tsv`, teto 180 s); a marca vale por rc, rc de obra encerrada ganha UMA
+     linha `superado`; V6-LISTA-ORFAS-2611-2055. Ao comecar, o juiz ja conta todo rc que ninguem colheu; ao acordar, colhe
+     tudo o que chegou e despacha vaga livre (Codex e pista 2) antes de
      esperar de novo. Espera por alvo unico proibida (laco sobre um resultado de obra -- `.rc`, `.r`, `.log`, vercodex,
      `pista estado` --, `ssh pista espera` sem `> arquivo`; o recibo `ssh pista espera <id> > arquivo` do
      `bin/pista_certifica.sh` e coleta, e o arquivo de sinal de cron das secoes 2 e 6 nao e obra): a forma, num so comando
-     da raiz do repo, e `bin/disjuntor.py::ESPERA_UNICA` (`M=$(mktemp); python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && timeout 300 bash -c "until find logs
-     -mindepth 2 -name '*.rc' -cnewer $M | grep -q .; do /usr/bin/sleep 5; done"; find logs -mindepth 2 -name '*.rc'
-     -cnewer $M; [ $r = 0 -o $r = 3 ]`),
+     da raiz do repo, e `bin/disjuntor.py::ESPERA_UNICA` (`M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M | grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] || r=$t; }; [ $r = 0 -o $r = 3 ]`),
      com teto de 5 min por espera, recusa em `espera_nega`. Nunca polling por turno: o 3o comando de consulta de estado do
      mesmo alvo em 10 min e recusado com "faca uma espera bloqueante" (`bin/disjuntor.py::polling_nega`; contam
      tail/cat/ls/grep de `.rc`/`.log`, vercodex e `ssh pista estado`).
