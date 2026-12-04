@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 22:17** · publicado em **03/12/2026 22:18** (UTC-3)
+> Ultima resposta processada: **03/12/2026 22:32** · publicado em **03/12/2026 22:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 22:32 · sessao cc6230423be5 · TELA-VOLTA-AO-CONTEXTO · construtor · origem=Code
+
+O juiz voltou a aceitar URLs HTTP ou HTTPS do host da requisição e exige HTTPS em requisições seguras. As recusas da c5 continuam no mesmo predicado, usado tanto para o candidato quanto para o padrão. [app/core/respostas.py:39] [app/core/respostas.py:68]
+
+Acrescentei três testes e movi `HTTP://testserver/rota/` da lista de recusas para o teste de aceitação. As asserções existentes foram preservadas. [app/core/tests/test_destino_volta.py:16] [app/core/tests/test_destino_volta.py:47] [nao verificado]
+
+Na execução isolada com dublês, o teste de aceitação falhou contra a base c5 e os cinco testes diretos passaram com a cura. Fixar `require_https=False` derrubou o teste de HTTP em requisição segura. Trocar `{request.get_host()}` pelo host extraído do candidato deixou `https://externo.invalid/x` passar e derrubou o teste da variante maiúscula. [app/core/respostas.py:55] [app/core/tests/test_destino_volta.py:47] [nao verificado]
+
+Ruff 0.17.4 passou com o `ruff.toml` da raiz. Os três módulos Django solicitados pararam na importação de `django.core`. O `0/2` conta os casos antigos verificados pela suíte. [app/ruff.toml:3] [app/manage.py:11] [app/core/tests/test_volta_ao_contexto.py:52] [app/core/tests/test_volta_comunicados.py:19] [nao verificado]
+
+O commit ficou pendente pela restrição de escrita em `.git`. [nao verificado] [nao verificado]
+
+```text
+OBRA: TELA-VOLTA-AO-CONTEXTO
+
+Restaura a volta para URLs absolutas do próprio host.
+
+LEI-AKITA (origem=app/core/respostas.py::_destino_permitido, juizes novos=0, padrao=juiz unico)
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+```
+
+C5B-TELA: commit=nao-criado antigos_verdes=0/2 red_novos=3 mutante_morre=sim [nao verificado]
 
 ## 03/12 22:17 · sessao 49a6893b3eb1 · FIO-DUP · construtor · origem=Code
 
@@ -670,19 +693,4 @@ LEI-AKITA: origem=escala/alimentacao.py:219 e escala/folgas.py:447 e :768, teste
 
 C4-ESCALA: commit=nao-gerado curas=7 testes_rodados=127 [nao verificado]
 
-## 03/12 20:47 · sessao e8d435c2b8eb · ABONO-X-SAIDA-ANTECIPADA · construtor · origem=Code
-
-Resolvi o único conflito em [test_medida_turno_do_par.py:325](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/core/tests/test_medida_turno_do_par.py:325). Os 35 métodos de teste e suas asserções são idênticos aos dos dois pais. O conflito estava nos valores esperados pela comparação exata: a árvore recomposta tem as ocorrências do cartório nas linhas **1250 e 1407** e a do crédito parcial na linha **132**. [Asserção:571](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/core/tests/test_medida_turno_do_par.py:571) · [Cartório:1250](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/ponto/services/cartorio.py:1250) · [Cartório:1407](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/ponto/services/cartorio.py:1407) · [Crédito parcial:132](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/ponto/services/credito_parcial.py:132) [nao verificado]
-
-**RED observado.** Recoloquei em memória os valores de cada pai. Com os da main, `[1236, 1393]` e `[77]`, e com os da obra, `[1249, 1406]` e `[132]`, a asserção falhou com `linhas mudaram: registrar no MESMO commit`. Com os valores recompostos, passou. A resolução preserva os testes existentes. [test_medida_turno_do_par.py:571](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/core/tests/test_medida_turno_do_par.py:571) [nao verificado]
-
-- **`chamados/juizes.py`** preserva a cobertura parcial em dias de `trabalho` e `ausencia`, além da consulta do Resolver ao acervo trancado. A cobertura lê `tipo_dia` e `cobertura_parcial` da grade ou da ata. O Resolver lê a tranca pelo par colaborador e dia. São entradas independentes. [juizes.py:482](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/chamados/juizes.py:482) · [juizes.py:1044](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/chamados/juizes.py:1044) · [juizes.py:1136](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/chamados/juizes.py:1136)
-- **`ponto/services/cartorio.py`** preserva a relavra recortada pelo abono da grade, os campos da parcial na impressão e na ata, e o uso de `esta_desligado(c)` nos dois portões de cobrança. A ata alimenta `dia_sem_trabalho` durante o julgamento. A guarda de desligamento lê `c.situacao`, independentemente da ata. [cartorio.py:475](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/ponto/services/cartorio.py:475) · [cartorio.py:785](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/ponto/services/cartorio.py:785) · [cartorio.py:1216](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/ponto/services/cartorio.py:1216) · [cartorio.py:1511](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/ponto/services/cartorio.py:1511) · [cartorio.py:1817](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/ponto/services/cartorio.py:1817) · [cartorio.py:1883](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/ponto/services/cartorio.py:1883) · [desligamento.py:34](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/colaboradores/services/desligamento.py:34)
-
-**Checagens.** Passaram 54 testes distintos em memória: 35 da catraca, 4 de relavra e 15 casos puros ou estruturais. O Ruff passou em todo `app/` com o `ruff.toml` da raiz, e `git diff --check` passou. A edição ficou no arquivo do conflito. [Catraca:28](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/core/tests/test_medida_turno_do_par.py:28) · [Relavra:149](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/ponto/tests/test_relavra_abono_parcial.py:149) · [Cobertura:94](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/ponto/tests/test_cobparc_marco_no_periodo.py:94) · [Selo do cartório:150](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/ponto/tests/test_dst_l2_cartorio_pergunta_ao_juiz.py:150) · [Selo da grade:42](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/ponto/tests/test_aus_celula_pelo_juiz.py:42) · [ruff.toml:4](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/ruff.toml:4) [nao verificado]
-
-**Pendente.** A suíte Django, incluindo os demais casos de madrugada, grade e integração com ORM, ficou sem execução. O ambiente não importa `django.test` e o escopo veda acesso ao banco. [requirements.txt:13](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/requirements.txt:13) · [config/settings_test.py:4](/home/ronald/wt-codex-abono-x-saida-antecipada-204203/app/config/settings_test.py:4) · [nao verificado] [nao verificado]
-
-C23-ABONO: resolvido=1 conflitos=0 testes_rodados=54
-
-_10076 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10077 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
