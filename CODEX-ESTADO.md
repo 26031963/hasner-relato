@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 23:15** · publicado em **03/12/2026 23:15** (UTC-3)
+> Ultima resposta processada: **03/12/2026 23:19** · publicado em **03/12/2026 23:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 23:19 · sessao 5c2f2db12883 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
+
+A c15 ficou aplicada na cópia. A tarefa publica uma única porta do dia, sem `para_retencao`. O botão do tipo exige fio com dono em `nao_sei` e `ninguem`, tanto no retrato gravado quanto no legado. O teste do bloqueio percorre o export e a lavra com os turnos publicados pela fonte. [Cura e leitores](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-225526/app/r.md:5) [nao verificado]
+
+**20 casos RED deram `1 → 0` por caso.** A matriz final passou com 24 testes. O caso do backfill foi acrescentado depois da rodada inicial e reexecutado contra os fontes da c14. [Matriz e motivos das falhas](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-225526/app/r.md:11) [nao verificado]
+
+Os nove mutantes de código devolveram `rc=1`. Eles reabrem a exceção de `ninguem`, retiram a publicação cadastral comum, restauram as leituras locais de dono, impõem o fio agregado aos turnos ou reintroduzem o kwarg. O mutante textual da `LEI-AKITA` apontou para uma linha inexistente e foi rejeitado. [Mutantes](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-225526/app/r.md:42)
+
+A proibição de `git commit` do brief deixou a entrega em diff. O `r.md` contém o corpo proposto e fecha com o SHA-256 do diff, 20 casos e `rc=0`. Suíte de pouso, testes com banco e produção [nao verificado]. [Limites e mensagem proposta](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-225526/app/r.md:60) [nao verificado]
+
+## 03/12 23:17 · sessao 0504998bdb48 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
+
+A c2 marca o encerramento depois de escrever o veredito e antes de fechar o Chromium, independentemente de `urlRecarga`. Saída prematura e erro de Fetch durante a medição seguem para `motivo` no JSON, inclusive quando o erro chega junto de `pronto`. [app/core/tests/smoke_feriado_chromium.js:34] [app/core/tests/smoke_feriado_chromium.js:60] [app/core/tests/smoke_feriado_chromium.js:129]
+
+O censo encontrou um único driver `.js` com `once('exit')`. O mutante descrito em `r.md` remove o `.catch(...)` do Fetch, expondo novamente a rejeição sem tratador. As asserções dos quatro cenários foram preservadas. [app/core/tests/smoke_feriado_chromium.js:41] [app/core/tests/r.md:11] [app/core/tests/test_smoke_feriado_chromium_encerramento.py:14]
+
+Node indisponível no ambiente. Execução da c2 e do mutante pela suíte [nao verificado]. [nao verificado]
+
+C2-SMOKE: arquivos=2 guarda=app/core/tests/smoke_feriado_chromium.js:133 mutante=.catch(erro node=nao
 
 ## 03/12 23:15 · sessao 32f93a778a73 · ESCALA-NAO-DESCREVE · construtor · origem=Code
 
@@ -721,29 +741,4 @@ Passaram 30 testes locais. Dois testes de HTML pararam no import de `django.temp
 
 `C3-RAZAO: escritor=app/ponto/services/fechamento.py:1151 leitores_migrados=0 selo=app/ponto/tests/test_selo_turnos_abertos_gravados.py red=test_grava_so_o_turno_que_a_sobra_nao_cobre`
 
-## 03/12 21:12 · sessao 90720493edf0 · RAMO2-HERANCA-VAO · construtor · origem=Code
-
-O espelho e o PDF agora leem `AnomaliaDeTurno.dia_turno`. A anomalia “Entrada sem saída em 21/11 03:00” marca 20/11 na tela e entra no PDF da competência 11. [ponto/services/espelho.py:241] [relatorios/pdf_espelho.py:335]
-
-**RED-CERTO** em memória, na base `be50baa2b` e com a cura:
-
-- **Tela.** Na base, marcou 21/11. Com a cura, marcou 20/11. O mutante que esvazia o conjunto de dias fez o teste falhar por falta da marca em 20/11. [relatorios/tests/test_ramo2_c15_pdf.py:151] [nao verificado]
-- **PDF.** Na base, a anomalia também entrou na competência 12. Com a cura, apareceu só na 11. O mutante que devolve a lista inteira da apuração fez o teste falhar na competência 12. [relatorios/tests/test_ramo2_c15_pdf.py:160] [nao verificado]
-
-**Censo.** A busca por `dd/mm`, `strptime`, regex e consumidores da lista encontrou os dois leitores migrados e zero leitores restantes que derivem o dia de `AnomaliaDeTurno` pelo texto ou pela data civil. O fechamento já recortava por `dia_turno`. Os parsers de `pendentes` leem o contexto de chamados. [ponto/services/espelho.py:241] [relatorios/pdf_espelho.py:335] [ponto/services/fechamento.py:408] [chamados/data_evento.py:27] [ponto/management/commands/reconciliar_fantasmas.py:58]
-
-Passaram 21 testes em memória, com dependências simuladas. A execução nativa parou na importação de `django.core`. Suite Django, renderização do PDF e banco real [nao verificado]. [manage.py:9] [relatorios/tests/test_ramo2_c15_pdf.py:120] [ponto/tests/test_ramo2_heranca_vao.py:855] [nao verificado]
-
-C4-HERANCA: leitores_migrados=2 red=AnomaliaNaBordaDaCompetenciaTest censo_restante=0
-
-## 03/12 21:10 · sessao 84ff6f6da21a · FIO-DUP · construtor · origem=Code
-
-Encontrei um caso descoberto no materializador. Para um destino comum, a resposta de uma irmã sem veredito bloqueia a tentativa de fechamento e gera `destino_retido_irma_orfa`. O teste anterior exercitava a passagem pelo pai. [materializacao.py:1378](/home/ronald/wt-codex-fio-dup-143112/app/chamados/services/materializacao.py:1378) · [test_laco_hx_x_bug31.py:142](/home/ronald/wt-codex-fio-dup-143112/app/chamados/tests/test_laco_hx_x_bug31.py:142) [nao verificado]
-
-Acrescentei um teste que exige a trilha com o ID da irmã pendente e verifica que o destino segue vivo. No ensaio isolado sem banco, passou na c11 e falhou na asserção da trilha quando substituí, em memória, `else irmas_respondidas_sem_consumo(alvo)` por `else []`. Essa variante é **não equivalente** porque passa a tentar o fechamento sem registrar a retenção. [test_laco_hx_x_bug31.py:170](/home/ronald/wt-codex-fio-dup-143112/app/chamados/tests/test_laco_hx_x_bug31.py:170) · [materializacao.py:1387](/home/ronald/wt-codex-fio-dup-143112/app/chamados/services/materializacao.py:1387) [nao verificado]
-
-O rodapé se refere à variante local. A definição oficial em `mut.json`, o roteiro `roda.sh` e o resultado na suíte do Code ficam [nao verificado]. Os anexos estavam ausentes da cópia. [nao verificado]
-
-C12-FIODUP: mutante=morto_por_teste teste=chamados/tests/test_laco_hx_x_bug31.py::test_RED_materializacao_retem_destino_com_irma_sem_veredito [nao verificado]
-
-_10084 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10086 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
