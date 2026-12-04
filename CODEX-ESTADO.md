@@ -1,7 +1,73 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 21:01** · publicado em **03/12/2026 21:05** (UTC-3)
+> Ultima resposta processada: **03/12/2026 21:13** · publicado em **03/12/2026 21:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 21:13 · sessao ca3b373b3bda · RAMO2-HERANCA-VAO · sonda · origem=Code
+
+As sete linhas vêm do dado raspado. A contagem considera `d41d8cd98f00` o MD5 truncado da entrada vazia. A execução da sonda e o critério usado por ela ficam [nao verificado].
+
+```text
+1 eb1f07c6f69e
+2 074370a06688
+3 bf7a22509bc7
+4 e396fbee4b26
+20 d41d8cd98f00
+21 d41d8cd98f00
+29 d41d8cd98f00
+PROVA09-ANTES: empresas=7 hashes_vazios=3
+```
+
+## 03/12 21:12 · sessao 9fdb3061ed19 · RAZAO-DA-SOBRA · construtor · origem=Code
+
+O fechamento agora grava `turnos_abertos` pelo juiz `dia_aberto_descontada_a_sobra`, usando as sobras lavradas da competência. Os leitores indicados já consumiam o campo do fechamento. A trava de aprovação usa esse número, e a retenção do TXT consulta o veredito da célula. [fechamento.py:1151](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/fechamento.py:1151) · [export.py:941](/home/ronald/wt-codex-razao-da-sobra-181451/app/folha/export.py:941) · [export.py:1438](/home/ronald/wt-codex-razao-da-sobra-181451/app/folha/export.py:1438)
+
+Na base, o teste de gravação recebeu `2` em vez de `1`, e o selo AST acusou a atribuição sem o juiz. Ambos passaram com a cura e voltaram a falhar ao restaurar o contador bruto. O funcional também falhou com sobras vazias e sem os períodos de folga. O selo também reprovou o leitor com contagem própria ou com chamada ao juiz por apelido de import. [RED e mutantes](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:30) [nao verificado]
+
+Passaram 30 testes locais. Dois testes de HTML pararam no import de `django.template`. A suíte completa, o efeito em produção para dias sem foto e a certificação pelo Code e pelo Opus ficam [nao verificado]. O censo e a linha LEI-AKITA proposta estão no [r.md](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:11). [nao verificado]
+
+`C3-RAZAO: escritor=app/ponto/services/fechamento.py:1151 leitores_migrados=0 selo=app/ponto/tests/test_selo_turnos_abertos_gravados.py red=test_grava_so_o_turno_que_a_sobra_nao_cobre`
+
+## 03/12 21:12 · sessao 90720493edf0 · RAMO2-HERANCA-VAO · construtor · origem=Code
+
+O espelho e o PDF agora leem `AnomaliaDeTurno.dia_turno`. A anomalia “Entrada sem saída em 21/11 03:00” marca 20/11 na tela e entra no PDF da competência 11. [ponto/services/espelho.py:241] [relatorios/pdf_espelho.py:335]
+
+**RED-CERTO** em memória, na base `be50baa2b` e com a cura:
+
+- **Tela.** Na base, marcou 21/11. Com a cura, marcou 20/11. O mutante que esvazia o conjunto de dias fez o teste falhar por falta da marca em 20/11. [relatorios/tests/test_ramo2_c15_pdf.py:151] [nao verificado]
+- **PDF.** Na base, a anomalia também entrou na competência 12. Com a cura, apareceu só na 11. O mutante que devolve a lista inteira da apuração fez o teste falhar na competência 12. [relatorios/tests/test_ramo2_c15_pdf.py:160] [nao verificado]
+
+**Censo.** A busca por `dd/mm`, `strptime`, regex e consumidores da lista encontrou os dois leitores migrados e zero leitores restantes que derivem o dia de `AnomaliaDeTurno` pelo texto ou pela data civil. O fechamento já recortava por `dia_turno`. Os parsers de `pendentes` leem o contexto de chamados. [ponto/services/espelho.py:241] [relatorios/pdf_espelho.py:335] [ponto/services/fechamento.py:408] [chamados/data_evento.py:27] [ponto/management/commands/reconciliar_fantasmas.py:58]
+
+Passaram 21 testes em memória, com dependências simuladas. A execução nativa parou na importação de `django.core`. Suite Django, renderização do PDF e banco real [nao verificado]. [manage.py:9] [relatorios/tests/test_ramo2_c15_pdf.py:120] [ponto/tests/test_ramo2_heranca_vao.py:855] [nao verificado]
+
+C4-HERANCA: leitores_migrados=2 red=AnomaliaNaBordaDaCompetenciaTest censo_restante=0
+
+## 03/12 21:10 · sessao 84ff6f6da21a · FIO-DUP · construtor · origem=Code
+
+Encontrei um caso descoberto no materializador. Para um destino comum, a resposta de uma irmã sem veredito bloqueia a tentativa de fechamento e gera `destino_retido_irma_orfa`. O teste anterior exercitava a passagem pelo pai. [materializacao.py:1378](/home/ronald/wt-codex-fio-dup-143112/app/chamados/services/materializacao.py:1378) · [test_laco_hx_x_bug31.py:142](/home/ronald/wt-codex-fio-dup-143112/app/chamados/tests/test_laco_hx_x_bug31.py:142) [nao verificado]
+
+Acrescentei um teste que exige a trilha com o ID da irmã pendente e verifica que o destino segue vivo. No ensaio isolado sem banco, passou na c11 e falhou na asserção da trilha quando substituí, em memória, `else irmas_respondidas_sem_consumo(alvo)` por `else []`. Essa variante é **não equivalente** porque passa a tentar o fechamento sem registrar a retenção. [test_laco_hx_x_bug31.py:170](/home/ronald/wt-codex-fio-dup-143112/app/chamados/tests/test_laco_hx_x_bug31.py:170) · [materializacao.py:1387](/home/ronald/wt-codex-fio-dup-143112/app/chamados/services/materializacao.py:1387) [nao verificado]
+
+O rodapé se refere à variante local. A definição oficial em `mut.json`, o roteiro `roda.sh` e o resultado na suíte do Code ficam [nao verificado]. Os anexos estavam ausentes da cópia. [nao verificado]
+
+C12-FIODUP: mutante=morto_por_teste teste=chamados/tests/test_laco_hx_x_bug31.py::test_RED_materializacao_retem_destino_com_irma_sem_veredito [nao verificado]
+
+## 03/12 21:09 · sessao 96b5a86bb41d · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
+
+Apliquei as cinco curas em cinco arquivos de teste. Os 20 registros das classes A–D passaram na cópia, e os mutantes reproduziram as falhas esperadas. A classe E passou na sonda de captura em Python. O `B023` no Ruff ficou [nao verificado] porque o executável não estava disponível. [r.md](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-192108/app/r.md:7) [nao verificado]
+
+- **A:** omitir `_link_da_tarefa` do apoio reproduziu 2 `NameError`. O M6 passou a usar o apoio compartilhado. [Log](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-192108/app/c13-validacao.txt:1323) [nao verificado]
+- **B:** restaurar o dublê que só expunha `portas_da_linha` reproduziu 14 `ImportError` no import de `DONO_DO_FIO`. [Log](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-192108/app/c13-validacao.txt:1400)
+- **C:** omitir `_com_porta_do_tipo` reproduziu 3 `NameError`. [Log](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-192108/app/c13-validacao.txt:1355)
+- **D:** apagar `_cels={}` da carga sintética reproduziu o `AttributeError`. [Log](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-192108/app/c13-validacao.txt:1680)
+- **E:** retirar `item=item` fez as duas funções lerem o último item do laço. [Log](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-192108/app/c13-validacao.txt:1699)
+
+As asserções ficaram como na c12. O drawer já esperava `Vínculo da escala` onde antes esperava `[]`. No OS6, alinhei o import da tabela ao da retenção para que ambos os caminhos lessem a mesma substituição de teste. [r.md](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-192108/app/r.md:17) [nao verificado]
+
+Dos oito módulos, quatro passaram completos e quatro tiveram erros de importação do Django. A matriz isolada passou seus 16 testes. A entrega soma cinco arquivos de teste, o relatório com os comandos e o log. [r.md](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-192108/app/r.md:7) · [Comandos](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-192108/app/r.md:19) [nao verificado]
+
+C13-FIM: arquivos=7 classes_curadas=5/5 modulos_verdes=4/8 ruff=n
 
 ## 03/12 21:01 · sessao 30a1b19537c4 · CUSTO-DE-COORDENACAO-B3-POR-EFEITO · censo · origem=Code
 
@@ -468,431 +534,4 @@ Nova execução da suíte inteira [nao verificado]. [nao verificado]
 
 TRIA-HERANCA: REGISTRO | arquivos: app/core/tests/test_medida_turno_do_par.py | prova: app/core/tests/test_medida_turno_do_par.py:569
 
-## 03/12 20:12 · sessao 34a0b5010cb4 · - · - · origem=Ronald (tmux)
-
-**REGISTRO.** A catraca exige igualdade entre `LINHAS_REGISTRADAS` e os números das linhas que o censo AST encontra para cada ocorrência A1/B1 e nomeada. A atualização deve entrar no mesmo commit. O teste lê fontes em `setUpClass` e compara os resultados, sem consultar banco ou histórico Git. [app/core/tests/test_medida_turno_do_par.py:25] [app/core/tests/test_medida_turno_do_par.py:509] [app/core/tests/test_medida_turno_do_par.py:568] [app/core/medida_turno_do_par.py:446] [nao verificado]
-
-`03a73709f` (`espelho_c1`) deslocou em quatro linhas a ocorrência B1 de `_so_a_data`, de `1753` no pai `6e8c40463` para `1757`, e as oito ocorrências de `recalcular_fechamento_mes`. O registro permaneceu com os números anteriores. [app/ponto/services/fechamento.py:405] [app/ponto/services/fechamento.py:1757] [app/core/tests/test_medida_turno_do_par.py:326] [app/core/tests/test_medida_turno_do_par.py:328]
-
-Substituições exatas em `LINHAS_REGISTRADAS`. [app/core/tests/test_medida_turno_do_par.py:326] [app/core/tests/test_medida_turno_do_par.py:328]
-
-```python
-                       ('ponto/services/fechamento.py::_so_a_data', 'B1'): [1757],
-                       ('ponto/services/fechamento.py::recalcular_fechamento_mes', 'B1'): [802, 804, 810, 830, 901, 941, 987, 999],
-```
-
-O censo em memória reproduziu exatamente essas duas divergências. Com as fontes do pai, o registro antigo conferiu. Com as duas substituições em memória, o próprio método da catraca passou. [app/core/tests/test_medida_turno_do_par.py:28] [app/core/tests/test_medida_turno_do_par.py:568] [nao verificado]
-
-A regra funcional usa o `t.data_turno` publicado pelo pareador para contar anomalias nos dias cobertos pelo vínculo da fatia. As testemunhas verificam a exclusão fora da competência, a contagem única em vínculos sobrepostos e a entrada aberta de madrugada atribuída ao turno da véspera. A regra explica o acréscimo no código e o consequente deslocamento das ocorrências B1. [app/ponto/adaptador_motor.py:45] [app/ponto/adaptador_motor.py:54] [app/ponto/services/fechamento.py:326] [app/ponto/services/fechamento.py:405] [app/ponto/tests/test_ramo2_heranca_vao.py:796] [app/ponto/tests/test_ramo2_heranca_vao.py:834] [app/ponto/tests/test_ramo2_heranca_vao.py:855] [nao verificado]
-
-TRIA-HERANCA: REGISTRO | arquivos: app/core/tests/test_medida_turno_do_par.py | prova: app/core/tests/test_medida_turno_do_par.py:569
-
-## 03/12 20:10 · sessao d7da5f5693d4 · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
-
-A c16 contou **24 remoções de chave**, somando **−5.415 min**. São 16 dias da competência 10 (−3.436 min) e 8 da competência 11 (−1.979 min). As datas de setembro nas primeiras linhas pertencem à competência 10 do dump. A competência 12 não tem remoção nesse recorte. `r_dia_c16.md:23`, `dias.txt:3–23`, `dias.txt:34–42`, `dias.txt:44`.
-
-| Competência | Dias de remoção da c16, por colab |
-|---|---|
-| 10/2026 | col42 08/10 e 15/10, col205 21/09, col258 28/09, 02/10 e 19/10, col259 14/10 e 15/10, col266 20/10, col349 07/10, col354 19/10, col368 21/09, col369 28/09, col655 30/09, col892 28/09, col905 16/10. `dias.txt:3–22`. |
-| 11/2026 | col42 22/10, col327 10/11 e 14/11, col354 21/10, col655 21/10, col707 16/11, col892 09/11, col936 04/11. `dias.txt:23`, `dias.txt:34–42`. |
-
-A extração A acrescenta **11 inclusões de chave** dos mesmos colabs, com +646 min na competência 10, +423 na 11 e +164 na 12. Assim, A fecha em **35 dias e −4.182 min**. Os 9 pares do aval somam **10 dias e +1.442 min**, com dois dias de col622 na competência 11. O universo da sonda fecha em **45 dias**. `dias.txt:2–46`, `r_dia_c16.md:7–10`, `app/docs/PROMPTS.md:3442`.
-
-A sintaxe e `carregar_dias()` foram conferidas em memória, inclusive a falha ao retirar uma linha. `dias.txt:2–46`. A execução na árvore da obra, os vereditos e a causa por dia ficam **[nao verificado]**. O envelope monta `SONDA_ARVORE` somente para leitura, e o relato identifica a árvore usada na c15. `bin/sonda_leitura.sh:226–240`, `app/docs/RELATO.md:280`.
-
-`DEVIDO_ANTES` sai com `motivo=bug_efeito_colateral`. Se a ata reproduzir o valor do diff da obra enquanto a grade viva reproduzir o antes, a hipótese é divergência na projeção da ata. Se o abono sumir e a ata da parcial estiver sem o campo de abono, a sonda aponta a hipótese já registrada na obra. A confirmação de cada causa depende da execução. `app/docs/PROMPTS.md:3442`, `app/folha/export.py:329`, `app/escala/services/leitor_celula.py:350`, `app/docs/RELATO.md:36`, `app/docs/PROMPTS.md:3411`.
-
-| Import | Arquivo:linha |
-|---|---|
-| `datetime`, `json`, `sys`, `ExitStack`, `SimpleNamespace` | `sonda_c18.py:1–5` |
-| `django.db.connection`, `django.db.models.Q`, `django.utils.timezone` | `sonda_c18.py:7–9`, `app/ponto/turnos.py:2844`, `app/escala/utils.py:1368` |
-| `Colaborador` | `app/colaboradores/models.py:283` |
-| `CelulaDia` | `app/escala/models.py:1646`, `app/escala/models.py:1683` |
-| `_marcar_ausencias`, `montar_grade_prevista_periodo_por_turno` | `app/escala/utils.py:1195`, `app/escala/utils.py:1322`. Os locais específicos da candidata seguem o anexo `sonda_c18.py` e ficam [nao verificado]. |
-| `Ausencia`, `TipoAusencia` | `app/ponto/models.py:663`, `app/ponto/models.py:565` |
-| `_dia_das_batidas_puro`, `_q_cobertura`, `batidas_apuraveis` | `app/ponto/turnos.py:3034`, `app/ponto/turnos.py:2842`, `app/ponto/turnos.py:2941` |
-| `limites_da_parcial_no_dia` | `app/docs/RELATO.md:280`, `app/docs/RELATO.md:648`. Linha da definição na candidata [nao verificado]. |
-
-=== SONDA.PY ===
-import datetime
-import json
-import sys
-from contextlib import ExitStack
-from types import SimpleNamespace
-
-from django.db import connection
-from django.db.models import Q
-from django.utils import timezone
-
-from colaboradores.models import Colaborador
-from escala.models import CelulaDia
-from escala.utils import _marcar_ausencias, montar_grade_prevista_periodo_por_turno
-from ponto.models import Ausencia, TipoAusencia
-from ponto.turnos import (
-    _dia_das_batidas_puro, _q_cobertura, batidas_apuraveis, limites_da_parcial_no_dia,
-)
-
-# (classe, colab, data ISO, antes_min, obra_min, fonte). None = chave ausente.
-DIAS = (
-    ("A", 42, "2026-10-01", None, 217, "dias.txt:2"),
-    ("A", 42, "2026-10-08", 240, None, "dias.txt:3"),
-    ("A", 42, "2026-10-09", None, 210, "dias.txt:4"),
-    ("A", 42, "2026-10-15", 214, None, "dias.txt:5"),
-    ("A", 205, "2026-09-21", 71, None, "dias.txt:6"),
-    ("A", 258, "2026-09-28", 86, None, "dias.txt:7"),
-    ("A", 258, "2026-10-02", 119, None, "dias.txt:8"),
-    ("A", 258, "2026-10-05", None, 84, "dias.txt:9"),
-    ("A", 258, "2026-10-16", None, 60, "dias.txt:10"),
-    ("A", 258, "2026-10-19", 143, None, "dias.txt:11"),
-    ("A", 259, "2026-09-30", None, 75, "dias.txt:12"),
-    ("A", 259, "2026-10-14", 88, None, "dias.txt:13"),
-    ("A", 259, "2026-10-15", 96, None, "dias.txt:14"),
-    ("A", 266, "2026-10-20", 242, None, "dias.txt:15"),
-    ("A", 349, "2026-10-07", 83, None, "dias.txt:16"),
-    ("A", 354, "2026-10-19", 480, None, "dias.txt:17"),
-    ("A", 368, "2026-09-21", 66, None, "dias.txt:18"),
-    ("A", 369, "2026-09-28", 420, None, "dias.txt:19"),
-    ("A", 655, "2026-09-30", 114, None, "dias.txt:20"),
-    ("A", 892, "2026-09-28", 314, None, "dias.txt:21"),
-    ("A", 905, "2026-10-16", 660, None, "dias.txt:22"),
-    ("A", 42, "2026-10-22", 307, None, "dias.txt:23"),
-    ("PAR", 204, "2026-11-11", None, 80, "dias.txt:24"),
-    ("PAR", 222, "2026-10-28", None, 240, "dias.txt:25"),
-    ("A", 258, "2026-10-23", None, 60, "dias.txt:26"),
-    ("A", 258, "2026-10-26", None, 60, "dias.txt:27"),
-    ("A", 258, "2026-10-30", None, 101, "dias.txt:28"),
-    ("A", 258, "2026-11-06", None, 100, "dias.txt:29"),
-    ("A", 258, "2026-11-09", None, 102, "dias.txt:30"),
-    ("PAR", 288, "2026-10-30", None, 185, "dias.txt:31"),
-    ("PAR", 298, "2026-10-31", None, 146, "dias.txt:32"),
-    ("PAR", 307, "2026-11-06", None, 180, "dias.txt:33"),
-    ("A", 327, "2026-11-10", 109, None, "dias.txt:34"),
-    ("A", 327, "2026-11-14", 95, None, "dias.txt:35"),
-    ("A", 354, "2026-10-21", 116, None, "dias.txt:36"),
-    ("PAR", 622, "2026-11-11", None, 200, "dias.txt:37"),
-    ("PAR", 622, "2026-11-19", None, 200, "dias.txt:38"),
-    ("A", 655, "2026-10-21", 101, None, "dias.txt:39"),
-    ("A", 707, "2026-11-16", 432, None, "dias.txt:40"),
-    ("A", 892, "2026-11-09", 343, None, "dias.txt:41"),
-    ("A", 936, "2026-11-04", 476, None, "dias.txt:42"),
-    ("PAR", 991, "2026-11-17", None, 84, "dias.txt:43"),
-    ("A", 354, "2026-12-01", None, 164, "dias.txt:44"),
-    ("PAR", 371, "2026-11-27", None, 37, "dias.txt:45"),
-    ("PAR", 504, "2026-12-01", None, 90, "dias.txt:46"),
-)
-ESPERADO = {"A": (35, -4182), "PAR": (10, 1442)}  # dias.txt:2–46
-VEREDITOS = ("DEVIDO_OBRA", "DEVIDO_ANTES", "NAO_SEI")
-UM_DIA = datetime.timedelta(days=1)
-
-
-def carregar_dias():
-    dias = []
-    chaves = set()
-    contagens = dict.fromkeys(ESPERADO, 0)
-    deltas = dict.fromkeys(ESPERADO, 0)
-    for numero, (classe, cid, data, antes, obra, fonte) in enumerate(DIAS, start=2):
-        dia = datetime.date.fromisoformat(data)
-        chave = (cid, dia)
-        if (classe not in ESPERADO or chave in chaves or fonte != f"dias.txt:{numero}"
-                or (antes or 0) == (obra or 0)
-                or any(v is not None and (type(v) is not int or v < 0) for v in (antes, obra))):
-            raise ValueError(f"DIAS: registro invalido ou repetido em {fonte}: colab={cid} data={dia}")
-        chaves.add(chave)
-        contagens[classe] += 1
-        deltas[classe] += (obra or 0) - (antes or 0)
-        dias.append((classe, cid, dia, antes, obra, fonte))
-    observado = {c: (contagens[c], deltas[c]) for c in ESPERADO}
-    if len(dias) != 45 or observado != ESPERADO:
-        raise RuntimeError(
-            f"DIAS diverge de dias.txt:2–46: dias={len(dias)} esperado=45; "
-            f"(contagem, delta_min) observado={observado} esperado={ESPERADO}"
-        )
-    return dias
-
-
-def meia_noite(dia):
-    return timezone.make_aware(datetime.datetime.combine(dia, datetime.time.min))
-
-
-def local(instante):
-    return timezone.localtime(instante).isoformat() if instante is not None else None
-
-
-def minutos(centesimos):
-    return "NA" if centesimos is None else f"{centesimos / 100:.2f}"
-
-
-def periodo(a, limites):
-    fim = a["data_fim"]
-    if limites is not None:
-        fim = max(fim or a["data"], a["data"] + UM_DIA * (limites[1] // 1440))
-    elif fim is None and a["tipo"] not in Ausencia.TIPOS_EM_ABERTO:
-        fim = a["data"]
-    return {
-        "data_inicio": a["data"], "hora_inicio": a["hora_ini"], "data_fim": fim,
-        "hora_fim": a["hora_fim"], "data_fim_cadastro": a["data_fim"],
-    }
-
-
-def grade_do_dia(colab, dia, batidas, agora):
-    dados = {"origens": (), "bordas": None}
-    codigo_grade = montar_grade_prevista_periodo_por_turno.__code__
-
-    def inspecionar(frame, evento, retorno):
-        if evento != "return":
-            return
-        valores = frame.f_locals
-        if frame.f_code is _marcar_ausencias.__code__:
-            por_dia = valores.get("parciais_com_ponta") or {}
-            dados["origens"] = tuple(a.pk for a, _ in por_dia.get(dia, ()))
-        elif frame.f_code is codigo_grade and retorno is not None:
-            previstos = valores.get("_trechos_previstos")
-            dados["previstos"] = None if previstos is None else previstos.get(dia, ())
-            dados["turnos"] = valores["_turnos_juiz"]
-            dados["realizado_do_dia"] = valores["realizado_do_dia"]
-        elif frame.f_back is not None and frame.f_back.f_code is codigo_grade:
-            realizado = frame.f_back.f_locals.get("realizado_do_dia")
-            if (frame.f_code is getattr(realizado, "__code__", None)
-                    and valores.get("data") == dia and valores.get("bordas") is not None):
-                dados["bordas"] = tuple(valores["bordas"])
-
-    # Janela de julgamento para um dia com a cabeca D+1. app/ponto/services/cartorio.py:1188–1210
-    with ExitStack() as pilha:
-        pilha.callback(sys.setprofile, sys.getprofile())
-        sys.setprofile(inspecionar)
-        grade = montar_grade_prevista_periodo_por_turno(
-            colab, batidas, dias=2, ref=dia + UM_DIA, agora=agora,
-        )
-    dados["dia"] = grade["dias"][1]
-    return dados
-
-
-def sondar(cid, dia, antes, obra, agora):
-    colab = Colaborador.objects.filter(pk=cid).first()
-    if colab is None:
-        return None, "NAO_SEI", "colaborador_ausente", {}
-    cel = CelulaDia.objects.filter(colaborador_id=cid, data=dia).values(
-        "pk", "trabalha", "dna", "ata", "julgada_em",
-    ).first() or {}
-    ata = cel.get("ata") or {}
-    marcos = CelulaDia.marcos_presentes((cel.get("dna") or {}).get("marcos"))
-    batidas = [
-        SimpleNamespace(**b)
-        for b in batidas_apuraveis(colab, meia_noite(dia - UM_DIA))
-        .filter(timestamp__lt=meia_noite(dia + 3 * UM_DIA))
-        .values("pk", "timestamp", "tipo", "is_intervalo")
-    ]
-    vivo = grade_do_dia(colab, dia, batidas, agora)
-    linha = vivo["dia"]
-    tipo_dia = linha["tipo_dia"]
-    trechos = vivo["previstos"]
-    ids_vivos = (set(vivo["origens"]) | {linha.get("ausencia_id")}) - {None}
-    ids = (ids_vivos | {ata.get("ausencia_id")}) - {None}
-    ausencias = list(Ausencia.objects.filter(colaborador_id=cid).filter(
-        _q_cobertura(dia - UM_DIA, dia + UM_DIA) | Q(pk__in=ids),
-    ).order_by("data", "pk").values(
-        "pk", "tipo", "status", "data", "data_fim", "hora_ini", "hora_fim",
-        "minutos", "aprovado_por_id", "aprovada_em",
-    ))
-    tipos = {t["codigo"]: t for t in TipoAusencia.objects.filter(
-        codigo__in={a["tipo"] for a in ausencias},
-    ).values("codigo", "efeito", "ativo", "parcial")}
-    registros = []
-    for a in ausencias:
-        tipo = tipos.get(a["tipo"], {})
-        limites = limites_da_parcial_no_dia(SimpleNamespace(**a))
-        registros.append({
-            "id": a["pk"], "tipo": a["tipo"], "efeito": tipo.get("efeito"),
-            "tipo_ativo": tipo.get("ativo"), "tipo_aceita_parcial": tipo.get("parcial"),
-            "status": a["status"], "aprovada": a["status"] == "aprovada",
-            "tem_aprovador": a["aprovado_por_id"] is not None, "aprovada_em": local(a["aprovada_em"]),
-            "periodo": periodo(a, limites), "limites_min": limites, "minutos_declarados": a["minutos"],
-        })
-
-    aberto = linha.get("realizado_turno_aberto")
-    realizado = linha.get("minutos_realizados")
-    previsto = linha.get("minutos_previstos")
-    bordas = vivo["bordas"]
-    if bordas is None and realizado and not aberto:
-        bordas = []
-        vivo["realizado_do_dia"](colab, dia, turnos=vivo["turnos"], bordas=bordas)
-    saida = max(bordas) if bordas and not aberto else None
-    saida_antecipada = None
-    if saida is not None and trechos:
-        saida_antecipada = round(sum(
-            max(0, (fim - max(ini, saida)).total_seconds()) for ini, fim in trechos
-        ) / 60, 2)
-    alocacao = _dia_das_batidas_puro(vivo["turnos"], batidas)
-    saldo = None if previsto is None or realizado is None else max(0, previsto - realizado)
-    valor = linha.get("minutos_abonados")
-    evidencia = {
-        "fonte_regra": f"app/escala/utils.py:{montar_grade_prevista_periodo_por_turno.__code__.co_firstlineno}",
-        "ausencias": registros, "parciais_atribuidas": vivo["origens"],
-        "ausencia_id_grade": linha.get("ausencia_id"), "cobertura_parcial": linha.get("cobertura_parcial"),
-        "ata": {"ausencia_id": ata.get("ausencia_id"), "minutos_abonados": ata.get("minutos_abonados"),
-                "chave_abono": "minutos_abonados" in ata, "julgada_em": local(cel.get("julgada_em"))},
-        "previsto": {"trabalha": cel.get("trabalha"), "marcos_dna": marcos, "minutos_grade": previsto,
-                     "minutos_lavrados": ata.get("minutos_previstos"),
-                     "trechos_grade": None if trechos is None else [[local(i), local(f)] for i, f in trechos]},
-        "batidas": [[b.tipo, local(b.timestamp), b.is_intervalo] for b in batidas if alocacao[b.pk] == dia],
-        "tipo_dia": tipo_dia, "realizado_min": realizado, "turno_aberto": aberto,
-        "saida_real": local(saida), "saida_antecipada_min": saida_antecipada,
-        "saldo_jornada_min": saldo, "abono_grade_min": valor,
-        "chave_abono_grade": "minutos_abonados" in linha,
-        "antes_chave": antes is not None, "obra_chave": obra is not None,
-    }
-
-    motivos = []
-    if not cel:
-        motivos.append("celula_ausente")
-    if (tipo_dia == "trabalho" or previsto) and (
-        not trechos or not {"hi", "hf"}.issubset(chave for _, chave, _ in marcos)
-    ):
-        motivos.append("previsto_sem_bordas")
-    if ids_vivos - {a["id"] for a in registros}:
-        motivos.append("ausencia_referenciada_ausente")
-    vigentes = [a for a in registros if a["id"] in ids_vivos]
-    if any(a["efeito"] is None for a in vigentes):
-        motivos.append("efeito_do_tipo_ausente")
-    if any(not a["aprovada"] for a in vigentes):
-        motivos.append("ausencia_sem_aprovacao")
-    if aberto:
-        motivos.append("turno_aberto")
-    elif realizado and saida is None:
-        motivos.append("saida_do_juiz_indisponivel")
-
-    # Fonte do valor: campo da grade viva. Guardas usam PROMPTS.md:3031 e CORTES.md:564.
-    devido = None if valor is None else round(valor * 100)
-    if tipo_dia == "ausencia" and not (linha.get("cobertura_parcial") or vivo["origens"]):
-        motivos.append("ausencia_integral_fora_da_regra_da_parcial")
-        devido = None
-    elif valor is None and not ids_vivos and tipo_dia in ("trabalho", "folga"):
-        devido = 0
-    elif valor is None:
-        motivos.append("abono_da_regra_indisponivel")
-    elif valor > 0 and not any(
-        a["aprovada"] and a["efeito"] == "abona" and a["limites_min"] is not None for a in vigentes
-    ):
-        motivos.append("abono_sem_parcial_paga_com_periodo")
-    if devido is not None and (saldo is None or not 0 <= devido <= round(saldo * 100)):
-        motivos.append("abono_fora_do_saldo_ou_saldo_indisponivel")
-
-    if motivos:
-        return devido, "NAO_SEI", ",".join(motivos), evidencia
-    if devido == (obra or 0) * 100:
-        return devido, "DEVIDO_OBRA", "grade_confere_obra", evidencia
-    if devido == (antes or 0) * 100:
-        evidencia["causa_provavel"] = "[nao verificado]"
-        ata_min = ata.get("minutos_abonados")
-        if ata_min is not None and round(ata_min * 100) == (obra or 0) * 100:
-            evidencia["causa_provavel"] = "projecao_da_ata_diverge_da_grade_viva"
-            evidencia["fonte_causa"] = "app/folha/export.py:329 app/escala/services/leitor_celula.py:350"
-        elif obra is None and linha.get("cobertura_parcial") and ata and "minutos_abonados" not in ata:
-            evidencia["causa_provavel"] = "ata_de_parcial_sem_campo_de_abono"
-            evidencia["fonte_causa"] = "app/docs/RELATO.md:36 app/docs/PROMPTS.md:3411"
-        return devido, "DEVIDO_ANTES", "bug_efeito_colateral", evidencia
-    return devido, "NAO_SEI", "grade_diverge_dos_dois", evidencia
-
-
-def main():
-    dias = carregar_dias()
-    if connection.settings_dict["NAME"] != "sombra" or connection.schema_name != "juliani":
-        raise RuntimeError("A sonda requer o banco sombra e o schema juliani.")
-
-    erros_sql = []
-
-    def registrar_erro(tipo, erro, traceback):
-        if erro is not None:
-            erros_sql.append(erro)
-
-    def somente_select(execute, sql, params, many, context):
-        with ExitStack() as consulta:
-            consulta.push(registrar_erro) [nao verificado]
-            if many or not sql.lstrip().upper().startswith("SELECT "):
-                raise RuntimeError("A sonda aceita somente consultas SELECT.")
-            return execute(sql, params, many, context)
-
-    grupos = ("C19", *ESPERADO)
-    contagens = {g: dict.fromkeys(VEREDITOS, 0) for g in grupos}
-    somas = {g: dict.fromkeys(VEREDITOS[:2], 0) for g in grupos}
-    agora = timezone.now()
-    with connection.execute_wrapper(somente_select):
-        for classe, cid, dia, antes, obra, fonte in dias:
-            devido, veredito, motivo, evidencia = sondar(cid, dia, antes, obra, agora)
-            if erros_sql:
-                raise erros_sql[0]
-            for grupo in ("C19", classe):
-                contagens[grupo][veredito] += 1
-                if veredito in somas[grupo]:
-                    somas[grupo][veredito] += devido
-            prefixo = f"classe={classe} colab={cid} data={dia}"
-            dados = json.dumps(evidencia, separators=(",", ":"), default=str)
-            print(f"EVIDENCIA {prefixo} fonte={fonte} dados={dados}", flush=True)
-            print(
-                f"DIA {prefixo} antes_min={minutos((antes or 0) * 100)} "
-                f"obra_min={minutos((obra or 0) * 100)} devido_min={minutos(devido)} "
-                f"veredito={veredito} motivo={motivo}", flush=True,
-            )
-    for grupo in ("A", "PAR", "C19"):
-        c, s = contagens[grupo], somas[grupo]
-        print(
-            f"ADJUDICA-{grupo}: obra_certa={c['DEVIDO_OBRA']} antes_certo={c['DEVIDO_ANTES']} "
-            f"nao_sei={c['NAO_SEI']} min_obra={minutos(s['DEVIDO_OBRA'])} "
-            f"min_antes={minutos(s['DEVIDO_ANTES'])}", flush=True,
-        )
-
-
-main()
-=== FIM ===
-
-SONDA-C19: pronta | dias=45 | prova: dias.txt:2–46
-
-## 03/12 20:07 · sessao 63bfec0bbb26 · E4C-F5-82-FALTA · construtor · origem=Code
-
-```diff
---- a/app/chamados/tests/test_e4c_f5_82_falta.py
-+++ b/app/chamados/tests/test_e4c_f5_82_falta.py
-@@ -11,5 +11,7 @@
-     def test_RED_c24_disponibilidade_rele_a_eleita_sob_a_trava(self):
-         chamado = self.chamado()
-+        container = self.chamado()
-         pergunta = self.pergunta(destino=chamado, resposta_colab='07:13', respondida_em=RESPOSTA_EM)
-+        DisputaSupervisao.objects.filter(pk=pergunta.disputa_id).update(chamado=container)
-         self.responder_por_ato(pergunta)
-         em_memoria = DisputaSupervisao.objects.get(pk=pergunta.disputa_id)
-```
-
-O segundo chamado pertence ao mesmo colaborador. Vinculá-lo à disputa inclui a pergunta na carga do cartão de destino e permite que o teste chegue ao `assertTrue` antes de gravar o contador. `app/chamados/tests/cortes_f2_f9_apoio.py:65`, `app/chamados/services/fio.py:148`, `app/chamados/services/fio.py:343`, `app/chamados/tests/test_e4c_f5_82_falta.py:18`
-
-**RED esperado com `MUT_C23_SELF_NA_ELEITA`.** Trocar `eleita.permite_correcao_no_cartao(...)` por `self.permite_correcao_no_cartao(...)` faz a regra usar a instância em memória, cujo contador ainda vale `0`. Sob a trava, a eleita relida tem contador `2`. O mutante retorna `True` e falha no `assertFalse`. `app/chamados/models.py:2473`, `app/chamados/models.py:2495`, `app/chamados/tests/test_e4c_f5_82_falta.py:24`, `app/chamados/tests/test_e4c_f5_82_falta.py:30`
-
-Sintaxe conferida. Execução do teste e do mutante [nao verificado]. `app/chamados/tests/test_e4c_f5_82_falta.py:11`
-
-C25: pronta | arquivos: app/chamados/tests/test_e4c_f5_82_falta.py | prova: app/chamados/tests/test_e4c_f5_82_falta.py:15
-
-## 03/12 20:06 · sessao fb44e1bea642 · E4C-F5-82-FALTA · leitura · origem=Code
-
-1. **FIXTURE.** A c24 (`282841f11`) adicionou o teste para matar `MUT_C23_SELF_NA_ELEITA`. A cura já está na c23 (`d82c43376`), que chama `eleita.permite_correcao_no_cartao(...)` na instância relida. A falha registrada ocorre na pré-condição da linha 16, antes de gravar o contador `2` e entrar no bloco sob a trava. `wt_log.txt:1`, `wt_log.txt:2`, `app/chamados/models.py:2495`, `app/chamados/tests/test_e4c_f5_82_falta.py:16`
-
-2. `_correcao_disponivel_no_fio` lê os cartões vinculados do colaborador, a disputa eleita e as perguntas carregadas para o cartão. A fixture preenche `chamado_destino` na pergunta e deixa `disputa.chamado_id` nulo. A eleição ainda encontra a disputa pelo destino, mas a carga de perguntas exclui disputas sem container. A lista da eleita fica vazia, e `bool(perguntas_da_disputa)` devolve `False` mesmo com a resposta gravada. `app/chamados/models.py:2472`, `app/chamados/models.py:2479`, `app/chamados/models.py:2493`, `app/chamados/tests/cortes_f2_f9_apoio.py:77`, `app/chamados/services/fio.py:148`, `app/chamados/services/fio.py:178`, `app/chamados/services/fio.py:329`
-
-3. A fixture contraria o comportamento já coberto pelo teste de disputa sem container, que confirma a eleição com a lista de perguntas vazia. Passagem no `--only` e efeito de ordem ou estado compartilhado seguem [nao verificado]. `app/chamados/tests/test_e4c_f5_82_render_le_o_juiz.py:170`
-
-4. Em `app/chamados/tests/test_e4c_f5_82_falta.py:13`, dê à disputa da fixture um chamado-container distinto do destino, do mesmo colaborador, e confira `True` antes da gravação e `False` sob a trava após o contador chegar a `2`, conforme `app/chamados/tests/test_e4c_f5_82_falta.py:16` e `app/chamados/tests/test_e4c_f5_82_falta.py:22`.
-
-TRIA-E4C: FIXTURE | arquivos: app/chamados/tests/test_e4c_f5_82_falta.py | prova: app/chamados/services/fio.py:148
-
-## 03/12 19:54 · sessao e8f816826415 · TELA-VOLTA-AO-CONTEXTO · construtor · origem=Code
-
-**TELA-VOLTA-AO-CONTEXTO c3.** As seis ocorrências da LU3 passaram após a correção. O Ruff passou nos dois arquivos alterados e na raiz do app, com o `ruff.toml` da cópia. O diff ficou restrito aos dois arquivos de teste, com as asserções existentes preservadas. [e3_lu3_apoio.py:70](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/tests/e3_lu3_apoio.py:70) · [test_e3_r3_c14_sem_banco.py:113](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/tests/test_e3_r3_c14_sem_banco.py:113) · [ruff.toml:4](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/ruff.toml:4) [nao verificado]
-
-| Cura | Contraexemplo e mutante | Quem mais lê |
-|---|---|---|
-| A fixture LU3 carrega o `_filtros_de_volta` real no namespace do calendário. [e3_lu3_apoio.py:70](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/tests/e3_lu3_apoio.py:70) | Removi essa linha em memória e reproduzi o RED dos quatro métodos, com **5 falhas e 1 erro**. M8 publicou `nao_sei` nos dois turnos, o recorte emitiu três avisos, C6 devolveu `None` nos dois instantes e a chamada direta levantou `NameError`. [test_e3_degrau_dono_e_porta.py:763](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/tests/test_e3_degrau_dono_e_porta.py:763) · [test_e3_degrau_dono_e_porta.py:800](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/tests/test_e3_degrau_dono_e_porta.py:800) · [calendario.py:866](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/colaboradores/services/calendario.py:866) | A tarefa do dia lê a oferta pela consulta plural. O parcial do calendário lê `filtros_volta` para os formulários da grade e do lote. [tarefa_do_dia.py:764](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/services/tarefa_do_dia.py:764) · [calendario_partial.html:67](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/templates/colaboradores/calendario_partial.html:67) |
-| Os dois laços do teste de navegação usam `alvo_`. [test_e3_r3_c14_sem_banco.py:113](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/tests/test_e3_r3_c14_sem_banco.py:113) · [test_e3_r3_c14_sem_banco.py:120](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/tests/test_e3_r3_c14_sem_banco.py:120) | Restaurei `alvo` em um laço por vez via stdin. Cada mutante voltou a acusar **F402** na linha do próprio laço. [test_e3_r3_c14_sem_banco.py:22](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/tests/test_e3_r3_c14_sem_banco.py:22) | `C2ResidualDecidirDizDecidir` chama o `alvo` importado. `test_ruff_zero` usa a saída do Ruff para verificar o contrato. [test_e3_r3_c14_sem_banco.py:133](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/tests/test_e3_r3_c14_sem_banco.py:133) · [test_contract_esmeril.py:22](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/core/tests/test_contract_esmeril.py:22) | [nao verificado]
-
-**Resultado local.** A classe LU3 passou com **11 testes**, e o módulo C14 passou com **19**. O `test_ruff_zero` passou isolado com `unittest.TestCase` no lugar de `SimpleTestCase`; a execução pelo Django ficou pendente por falta de `django.test`. Na rodada ampliada de **94 testes**, o único erro foi no teste vizinho `test_consulta_default_preserva_em_lote_e_agora_atual`, por falta de `django.utils`. [test_e3_degrau_dono_e_porta.py:676](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/tests/test_e3_degrau_dono_e_porta.py:676) · [test_e3_r3_c14_sem_banco.py:3](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/tests/test_e3_r3_c14_sem_banco.py:3) · [test_contract_esmeril.py:9](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/core/tests/test_contract_esmeril.py:9) · [juizes.py:8](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/chamados/juizes.py:8) [nao verificado]
-
-**Commit pendente.** O brief proíbe `git commit` e a sessão dá acesso somente de leitura a `.git`. A certificação fica com o Code e o opus. [LEIS.md:147](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/docs/LEIS.md:147) [nao verificado]
-
-_10063 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10068 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
