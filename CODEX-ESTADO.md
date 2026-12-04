@@ -1,7 +1,26 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 07:36** · publicado em **04/12/2026 07:36** (UTC-3)
+> Ultima resposta processada: **04/12/2026 07:41** · publicado em **04/12/2026 07:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 07:41 · sessao f4e93d0a5a38 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
+
+A espera sem prazo estava no Node, depois de publicar `fim`. Nesse ponto, o driver cancela o relógio de medição. `MUT_SEM_KILL` troca `eventos.once('fim', () => navegador.kill());` por `eventos.once('fim', () => {});`, deixando o Node à espera do filho e dos pipes CDP. O Python já tinha timeout de 60 s no recorte e de 120 s nas chamadas com Chromium real. A chamada ativa durante a espera de 1h24 na pista3 segue [nao verificado]. [Driver](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/smoke_feriado_chromium.js:37) · [Diagnóstico](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:5)
+
+O harness agora dá **1 s após `fim`** para o dublê sair. Se ele continuar vivo, a sonda registra o PID, envia `SIGKILL` e recolhe o filho antes de o Python falhar com a mensagem `Chromium filho vivo`. No GREEN, o teste continua exigindo a saída por `SIGTERM`. [Vigia e teardown](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:95) · [Asserções](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:140) [nao verificado]
+
+O `r.md` contém o comando exato do RED-CERTO e a previsão de cerca de 13 s de vigias somadas sob o mutante, além da inicialização. Validei os ramos com simulações locais. GREEN e RED na pista seguem [nao verificado], para certificação pelo Code e pelo opus. [RED-CERTO](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:11)
+
+## 04/12 07:37 · sessao 726619b2331a · INVENTARIO-GERADOR · construtor · origem=Code
+
+Corrigi os dois bloqueios da c6 na cópia. O [r.md](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:1) contém o censo das leituras, os resultados do RED-CERTO e a linha `LEI-AKITA`.
+
+- **Acervo.** As reaberturas de `lista.md` e `nascentes.md` passam por `ler_local`. Na base, o EIO escapava com traceback nas quatro combinações de arquivo e modo. Com a cura, todas retornam 75 e preservam bytes e mtimes. O mutante que reabre `lista.md` diretamente em `--check` voltou a falhar pelo traceback. [Teste de reabertura](/home/ronald/wt-codex-inventario-gerador-005059/bin/tests/test_inventario_gerador.sh:455) [nao verificado]
+- **PLACAR.** O cabeçalho exige uma linha delimitadora. A linha `| id | balde |` da tabela auxiliar passou na grade e na foto, com e sem linha em branco. O mutante que dispensa o delimitador restaurou os quatro rejeitos da base. As interrupções reais continuaram retornando 75. [Testes de tabela](/home/ronald/wt-codex-inventario-gerador-005059/bin/tests/test_inventario_gerador.sh:471) [nao verificado]
+
+Os dois selos passaram. `--placar`, `--cabecalho`, `--conferir` e a chamada de `relato.sh:112` produziram os mesmos bytes da c5. O Ruff passou nos módulos alterados. A execução ampla encontrou 22 ocorrências em 15 arquivos idênticos à base. [Conferências da cópia](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:31) [nao verificado]
+
+O commit ficou pendente pela proibição expressa de `git commit` na abertura. Certificação pelo Code, verificação pelo opus e produção [nao verificado]. [Regra da cópia](/home/ronald/wt-codex-inventario-gerador-005059/bin/codex_pergunta.sh:809) [nao verificado]
 
 ## 04/12 07:36 · sessao d1ccf3049262 · TURNO-ABERTO-CLASSE · sonda · origem=Code
 
@@ -482,37 +501,4 @@ O [ponto/r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/pon
 
 O relatório descreve os mutantes e a asserção esperada para cada caso. Eles incluem restaurar a publicação da aprovação antes do período, remover a entrega do CSF ou suas guardas e retirar `intervalo_pendente` do fechador por evento. A execução dos mutantes permanece [nao verificado]. [Matriz RED-CERTO](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/ponto/r.md:18)
 
-## 04/12 05:10 · sessao 9309e3d82d19 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
-
-RESUMO: bloqueia 2 | proximo: executar GREEN e MUT_SEM_KILL na pista3 e registrar o commit c7 | onde: app/core/tests/test_smoke_feriado_chromium_encerramento.py:23
-
-OBRA: SMOKE-CHROMIUM-ENCERRA-0
-
-- As duas chamadas do driver com o dublê agora passam pelo mesmo `subprocess.run` com limite de **60 s por execução**. O teste sem URL de recarga exige o JSON publicado e, em seguida, a saída real do filho por `SIGTERM`. O diff ficou restrito ao teste e acrescentou zero `try`, `except` ou `catch`. [app/core/tests/test_smoke_feriado_chromium_encerramento.py:15](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:15) [app/core/tests/test_smoke_feriado_chromium_encerramento.py:133](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:133) [nao verificado]
-- **MUT_SEM_KILL** troca `eventos.once('fim', () => navegador.kill());` por `eventos.once('fim', () => {});`. O veredito sai, mas o filho continua aguardando no pipe. O RED esperado no teste focal é `TimeoutExpired` ao atingir **60 s**. Com um subprocesso Python controlado, o teste passou com `SIGTERM` e deu o erro esperado em **60,065 s** com o filho ativo. O ambiente não tem `node`, então o GREEN e o RED com o driver real seguem pendentes. [app/core/tests/smoke_feriado_chromium.js:37](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/smoke_feriado_chromium.js:37) [app/core/tests/chromium_cdp_de_teste.py:91](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/chromium_cdp_de_teste.py:91) [app/core/tests/test_smoke_feriado_chromium_encerramento.py:23](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:23) [nao verificado]
-- O commit c7 ficou pendente porque seus metadados Git ficam fora das raízes graváveis. Primeira linha proposta `SMOKE-CHROMIUM-ENCERRA-0 c7: limita a espera pela saída do dublê`. [nao verificado] [nao verificado]
-
-LEI-AKITA: origem=app/core/tests/smoke_feriado_chromium.js:37, testemunha=app/core/tests/test_smoke_feriado_chromium_encerramento.py:133, RED=TimeoutExpired em 60 s com MUT_SEM_KILL [nao verificado], quem-mais-le=Code e Opus verificador, juizes novos=0, padrao=escritor unico.
-
-## 04/12 04:49 · sessao 48f162f9db4e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code rodar os selos com Django e repetir o isolamento de HE em PostgreSQL | onde: app/ponto/tests/test_atomicidade_porta_he.py:107
-
-**F841.** A F4k passava o `timestamp` ao fechamento. A base `2882df2e0` passava `dia_do_evento` nos dois ramos. O merge deixou a variável sem uso ao mover a escolha da data para dentro do helper. Restaurei o repasse nos dois ramos. O leitor é `recalcular_por_evento`, que recebe `quando` e a união do dia informado com os dias julgados por `dias_do_salvamento`. (`ec20533bf:app/ponto/registro_batida.py:176,182`; `2882df2e0:app/ponto/registro_batida.py:177,183`; `ca750418f:app/ponto/registro_batida.py:167,217`; `app/ponto/registro_batida.py:179,186,212–219`)
-
-**HE.** O diff da obra troca a primeira trava do colaborador para `select_for_update(no_key=True)`. A decisão humana e a ponta pequena passam por essa trava. O teste substitui o recálculo por um mock, e o caminho da corrida até a espera de 5 s passa pela porta de HE e pela trava do colaborador. O observador original só procurava `FOR UPDATE`, então deixava passar `FOR NO KEY UPDATE`. Corrigi o observador para reconhecer as duas formas e preservei a espera, as asserções de ordem e a verificação da decisão gravada. (`app/chamados/models.py:3123`, `app/ponto/portas/he.py:151–167,214–215,371–372`, `app/ponto/tests/test_atomicidade_porta_he.py:117–151`)
-
-| Execução | RC e últimas linhas |
-|---|---|
-| Ruff nos arquivos tocados e no `app/`, com o `ruff.toml` da cópia | `0` · `All checks passed!` em ambas. Usei o Ruff local `0.17.4`. A versão fixada `0.16.4` ficou [nao verificado]. (`app/ruff.toml:4`, `app/requirements.txt:34`) |
-| `test_e5_evento_mantem_o_gravado` | Direta `1` · `No module named 'django.test'` · `FAILED (errors=1)`. Com as fixtures em memória do selo e `unittest.TestCase` no lugar de `SimpleTestCase`, `0` · `Ran 6 tests` · `OK`. (`app/ponto/tests/test_e5_evento_mantem_o_gravado.py:35`, `app/ponto/tests/test_juiz_unico_eventos.py:117`) |
-| Selo `test_juiz_unico_eventos` | Completo `1` · `Ran 31 tests` · `FAILED (errors=1)` por falta de `django.db`. Os outros 30 casos rodaram juntos com `0` · `Ran 30 tests` · `OK`. (`app/ponto/tests/test_juiz_unico_eventos.py:389`) |
-| HE isolado, cópia antes da cura | Rodadas **1 / 2 / 3** com RC **1 / 1 / 1** · `No module named 'django.contrib'` · `FAILED (errors=1)`. (`app/ponto/tests/test_atomicidade_porta_he.py:23`) |
-| HE isolado, base `2882df2e0` por `git archive` | Rodadas **1 / 2 / 3** com RC **1 / 1 / 1** · mesmo erro de importação. (`2882df2e0:app/ponto/tests/test_atomicidade_porta_he.py:23`) |
-| `test_atomicidade_porta_he` após a cura | `1` · `No module named 'django.contrib'` · `FAILED (errors=1)`. A corrida em PostgreSQL segue [nao verificado]. (`app/ponto/tests/test_atomicidade_porta_he.py:23,107,140`) |
-
-**RED e mutantes.** Trocar `dia_do_evento` por `timestamp` nas duas chamadas restaurou o F841 no Ruff (`rc=1`) e fez o caso manual do E5 falhar em memória (`rc=1`). Os dois mutantes herdados da união também falharam por asserção (`rc=1` cada): excluir o dia informado perdeu outubro, e excluir os dias julgados perdeu novembro. (`app/ponto/registro_batida.py:167,179,186,218`, `app/ponto/tests/test_e5_evento_mantem_o_gravado.py:115`, `app/ponto/tests/juiz_unico_eventos_mutantes.py:124–127`, `app/ponto/tests/test_juiz_unico_eventos.py:710`)
-
-Na sonda sem banco, o observador original sinalizou com `FOR UPDATE` da base e perdeu `FOR NO KEY UPDATE` da cópia. O observador corrigido passou os quatro casos (`rc=0`). Remover só o reconhecimento de `FOR NO KEY UPDATE` reproduziu a perda do sinal (`rc=1`). As seis tentativas pararam antes da corrida, então a classificação como flake permanece [nao verificado]. (`2882df2e0:app/chamados/models.py:3123`, `app/chamados/models.py:3123`, `app/ponto/tests/test_atomicidade_porta_he.py:117–122,140`)
-
-_10152 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10154 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
