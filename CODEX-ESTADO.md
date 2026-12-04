@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 23:39** · publicado em **03/12/2026 23:43** (UTC-3)
+> Ultima resposta processada: **03/12/2026 23:54** · publicado em **03/12/2026 23:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 23:54 · sessao b0dc00cbd3f8 · E4C-F5-82-FALTA · construtor · origem=Code
+
+Restaurei `.order_by('id')` em `perguntas_do_app`. A consulta volta a receber o campo obrigatório, e `chave_ordem_pergunta` continua definindo a ordem de exibição. [pergunta_no_app.py:58](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/chamados/services/pergunta_no_app.py:58) · [ordem_perguntas.py:3](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/chamados/services/ordem_perguntas.py:3)
+
+Os 16 testes do recorte em memória passaram com o pré-carregamento isolado de `fio`. Na base e com o mutante `.order_by()` aplicado em memória, os mesmos três testes do Resolver falharam com o `TypeError` esperado. O cartão misto foi conferido por leitura, com execução [nao verificado] porque exige banco. [r.md:19](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/r.md:19) [nao verificado]
+
+O diff, o motivo em três linhas e o censo de leitores estão em [r.md](/home/ronald/wt-codex-e4c-f5-82-falta-225433/app/r.md).
+
+## 03/12 23:44 · sessao 6a6be0693a17 · TELA-VOLTA-AO-CONTEXTO · construtor · origem=Code
+
+A sonda agora grava `#medida` durante o próprio `load`. Ela executa o callback de restauração do scroll depois dos ouvintes do componente e coleta os três envios antes de devolver o controle ao Chromium. As asserções permanecem idênticas às da base. [Sonda](/home/ronald/wt-codex-tela-volta-ao-contexto-225745/app/core/tests/test_volta_ao_contexto_chromium.py:46) · [Asserções](/home/ronald/wt-codex-tela-volta-ao-contexto-225745/app/core/tests/test_volta_ao_contexto_chromium.py:77)
+
+O mutante troca `callback(performance.now())` por `window.requestAnimationFrame(callback)`. Isso adia o restauro para depois da medição. O RED esperado é a falha da asserção que exige scroll de `38` no painel. Execução do mutante [nao verificado]. [Descrição do RED](/home/ronald/wt-codex-tela-volta-ao-contexto-225745/app/r.md:9)
+
+A checagem estática retornou `0`. As execuções no Chromium, isolada e sob carga, ficam para a sessão [nao verificado]. O relato inclui a linha `LEI-AKITA` e termina com `C6D-TELA: load 0`. [r.md](/home/ronald/wt-codex-tela-volta-ao-contexto-225745/app/r.md:11)
 
 ## 03/12 23:39 · sessao c4e41c506251 · TELA-VOLTA-AO-CONTEXTO · construtor · origem=Code
 
@@ -426,78 +442,4 @@ Gravação deste relato em `r.md` pela sessão [nao verificado].
 
 C4-RAZAO: chaves_atualizadas=2 chaves_novas=0 modulo=OK
 
-## 03/12 21:21 · sessao f4be31492320 · RAMO2-HERANCA-VAO · sonda · origem=Code
-
-Reprodução integral do dado raspado fornecido. A sonda está documentada em [app/docs/RELATO.md:386](/home/ronald/codex_ws/5dcde9b1a28e403b73e39f2b9ea05c5fae38a05c/app/docs/RELATO.md:386). Nova execução em produção [nao verificado].
-
-```text
-446 11/2026 janela=2026-10-21..2026-11-20 contador=5 dias_marcados=['2026-07-21', '2026-07-23', '2026-07-28', '2026-07-31', '2026-08-09', '2026-08-14', '2026-08-15', '2026-08-20', '2026-08-24', '2026-08-30', '2026-09-02', '2026-09-04', '2026-09-09', '2026-09-14', '2026-09-19', '2026-09-20', '2026-09-25', '2026-10-02', '2026-10-04', '2026-10-05', '2026-10-08', '2026-10-19', '2026-10-21', '2026-10-23', '2026-10-25', '2026-10-27', '2026-11-01', '2026-11-02', '2026-11-11', '2026-11-15', '2026-11-17', '2026-11-19', '2026-11-20', '2026-11-27', '2026-12-02', '2026-12-03'] dias_das_anomalias=['2026-10-25', '2026-10-27', '2026-11-01', '2026-11-19', '2026-11-20']
-446 12/2026 janela=2026-11-21..2026-12-20 contador=2 dias_marcados=['2026-07-21', '2026-07-23', '2026-07-28', '2026-07-31', '2026-08-09', '2026-08-14', '2026-08-15', '2026-08-20', '2026-08-24', '2026-08-30', '2026-09-02', '2026-09-04', '2026-09-09', '2026-09-14', '2026-09-19', '2026-09-20', '2026-09-25', '2026-10-02', '2026-10-04', '2026-10-05', '2026-10-08', '2026-10-19', '2026-10-21', '2026-10-23', '2026-10-25', '2026-10-27', '2026-11-01', '2026-11-02', '2026-11-11', '2026-11-15', '2026-11-17', '2026-11-19', '2026-11-20', '2026-11-27', '2026-12-02', '2026-12-03'] dias_das_anomalias=['2026-12-02', '2026-12-03']
-COL446: comp11=5 comp12=2 dias12=['2026-07-21', '2026-07-23', '2026-07-28', '2026-07-31', '2026-08-09', '2026-08-14', '2026-08-15', '2026-08-20', '2026-08-24', '2026-08-30', '2026-09-02', '2026-09-04', '2026-09-09', '2026-09-14', '2026-09-19', '2026-09-20', '2026-09-25', '2026-10-02', '2026-10-04', '2026-10-05', '2026-10-08', '2026-10-19', '2026-10-21', '2026-10-23', '2026-10-25', '2026-10-27', '2026-11-01', '2026-11-02', '2026-11-11', '2026-11-15', '2026-11-17', '2026-11-19', '2026-11-20', '2026-11-27', '2026-12-02', '2026-12-03']
-```
-
-## 03/12 21:19 · sessao a082b47dcb1c · RAMO2-HERANCA-VAO · leitura · origem=Code
-
-Na cópia fornecida, o badge **Inconsistências** exibe `resumo["dias_inconsistentes"]` de `espelho_do_colab`. O ponto que define qual valor chega à tela é a chamada a `folha_manda`. [app/templates/ponto/espelho.html:67](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/templates/ponto/espelho.html:67) · [app/ponto/views.py:162](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/ponto/views.py:162) · [app/ponto/services/espelho.py:1294](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/ponto/services/espelho.py:1294)
-
-- **Quando a folha online responde**, o badge recebe `fechamento_lido(...).inconsistencias`. O registro mensal existente habilita a consulta. A contagem online usa `len(resultado.anomalias)` e acrescenta 1 no caso `sem_movimento`. A apuração por fatia conserva as anomalias pelo `dia_turno` publicado pelo pareador. [app/relatorios/cartao_pela_celula.py:69](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/relatorios/cartao_pela_celula.py:69) · [app/relatorios/cartao_pela_celula.py:111](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/relatorios/cartao_pela_celula.py:111) · [app/ponto/services/fechamento.py:408](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/ponto/services/fechamento.py:408) · [app/ponto/services/fechamento.py:1264](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/ponto/services/fechamento.py:1264)
-- **Quando a folha online não fornece o total**, vale a contagem de `montar_dias`, uma vez por dia inconsistente dentro da competência. Ela usa `AnomaliaDeTurno.dia_turno`, além de considerar turnos abertos e alertas. A mensagem da anomalia já traz o dia e a hora civil da batida formatados por `timezone.localtime`. [app/ponto/services/espelho.py:241](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/ponto/services/espelho.py:241) · [app/ponto/services/espelho.py:628](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/ponto/services/espelho.py:628) · [app/ponto/services/espelho.py:643](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/ponto/services/espelho.py:643) · [app/ponto/adaptador_motor.py:42](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/ponto/adaptador_motor.py:42)
-
-A sonda é parcial. `fechamento_lido` chama `recalcular_fechamento_mes(somente_leitura=True)`. Para respeitar **nenhum recalcular**, a sonda marca `[nao verificado]` quando existe fechamento que habilita esse caminho. Nos demais casos, lê o contador real da tela e imprime as anomalias associadas aos dias marcados. [app/ponto/services/fechamento.py:1939](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/ponto/services/fechamento.py:1939) · [app/relatorios/cartao_pela_celula.py:69](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/relatorios/cartao_pela_celula.py:69) · [app/ponto/services/espelho.py:738](/home/ronald/codex_ws/baa545c4f08c95e9c9fb771dbf58960367fc3fdf/app/ponto/services/espelho.py:738)
-
-A confirmação independente do SHA, os valores de produção de 11/2026 e 12/2026 e a hipótese `1 → 2` atribuída a 20/11 ficam [nao verificado].
-
-```python
-from colaboradores.models import Colaborador
-from django.db import connection, transaction
-from django.utils import timezone
-from ponto.janelas import janela_fechamento
-from ponto.models import FechamentoMensal
-from ponto.services.espelho import datas_anomalia_janela, espelho_do_colab
-from relatorios.cartao_pela_celula import competencia_do_periodo
-
-leitor = espelho_do_colab
-ano = 2026
-agora = timezone.now()
-hoje = timezone.localtime(agora).date()
-contadores = {}
-dias = {}
-nao_verificado = "[nao verificado]"
-
-with transaction.atomic():
-    with connection.cursor() as cursor:
-        cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-
-    colab = Colaborador.objects.select_related("empresa").get(pk=446)
-    for mes in (11, 12):
-        inicio, fim = janela_fechamento(mes, ano, colab.empresa)
-        comp = competencia_do_periodo(colab, inicio, fim)
-        if comp and FechamentoMensal.objects.filter(
-            colaborador_id=colab.pk, mes=comp[0], ano=comp[1]
-        ).exists():
-            contadores[mes] = dias[mes] = nao_verificado
-            print(f"{colab.pk} {mes:02d}/{ano} contador={nao_verificado} "
-                  f"inconsistencias={nao_verificado}")
-            continue
-
-        espelho = leitor(colab, hoje, inicio, fim, ano=ano, agora=agora)
-        contadores[mes] = espelho["resumo"]["dias_inconsistentes"]
-        dias_marcados = {dia["data"] for dia in espelho["dias"] if dia["inconsistente"]}
-        anomalias = espelho["resultado"].anomalias
-        dias_das_anomalias = datas_anomalia_janela(anomalias, inicio, fim)
-        dias_publicados = dias_das_anomalias & dias_marcados
-        linhas = [
-            {"batida_local": str(anomalia), "dia_turno": anomalia.dia_turno.isoformat()}
-            for anomalia in anomalias
-            if anomalia.dia_turno in dias_publicados
-        ]
-        dias[mes] = [linha["dia_turno"] for linha in linhas]
-        print(f"{colab.pk} {mes:02d}/{ano} contador={contadores[mes]} "
-              f"inconsistencias={linhas}")
-
-print(f"COL446: comp11={contadores[11]} comp12={contadores[12]} dias12={dias[12]}")
-```
-
-COL446-SITIO: app/ponto/services/espelho.py:1294 sonda=nao
-
-_10089 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10091 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
