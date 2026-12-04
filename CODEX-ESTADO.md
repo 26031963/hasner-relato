@@ -1,7 +1,54 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 09:55** · publicado em **04/12/2026 09:55** (UTC-3)
+> Ultima resposta processada: **04/12/2026 10:00** · publicado em **04/12/2026 10:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 10:00 · sessao d62f0354459e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code rodar a bateria com Django e conferir RED e mutantes antes do Opus final | onde: app/ponto/tests/test_juiz_unico_eventos.py:453
+
+### Casos e cura
+
+- **Exclusão.** Competência vira no dia 21. Escala 08h–17h até 20/11 e 19h–07h com pausa 22h–23h a partir de 21/11. Com E às 22h de 20/11 e S às 21h de 21/11, os dois turnos reivindicam a S. A leitura sob trava usa a mesma união da correção e guarda os dois dias antes do delete. Mesmo com falha injetada apenas no julgamento pós-delete, a exclusão relavra novembro e dezembro. [Caso e asserções](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/tests/test_juiz_unico_eventos.py:416) · `app/ponto/turnos.py:3082`, `app/ponto/registro_batida.py:373`.
+- **Painel e D4.** Na escala 19h–07h, com E às 05h e S às 12h de 24/10, o painel consultado às 11h59 mostra **23/10, encerrado, sem certidão**. Na escala 08h–17h, com única E às 18h, o D4 às 16h mostra **previsto, sem batida**. O painel passa a fornecer a mesma carga ao mapa, ao encerramento e ao D4, com corte inclusivo em `agora`. [Casos e asserções](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/tests/test_juiz_unico_eventos.py:1058) · `app/core/services/painel_op.py:327`, `app/ponto/status_dia.py:273`, `app/ponto/turnos.py:3190`.
+- **Retratação.** Na escala 08h–17h, com E às 08h, S às 11h e motivo ativo cadastrado, retratar às 12h tira a S da apuração, desfazer às 13h recompõe o par e retratar às 14h com a cópia antiga tira a S de novo. Repetir às 15h preserva o carimbo das 14h e a trilha. A ação humana e os dois comandos S84 chegam à linha relida sob trava. A resposta humana e o contador do apply leem o resultado da gravação. Se a linha sumiu antes da releitura, a ação humana informa que a marcação não foi encontrada. [Casos e asserções](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/tests/test_juiz_unico_eventos.py:848) · `app/ponto/registro_batida.py:287`, `app/ponto/services/retratar_humano.py:172`, `app/ponto/management/commands/passivo_disputa_retro.py:161`, `app/ponto/management/commands/diff_passivo_s84.py:79`.
+
+### RED e mutantes
+
+Na base `e28a87753`, os cinco testes novos produziram **6 falhas de asserção e 0 erros**. Na ponta, passaram os cinco. Cada um dos sete mutantes abaixo produziu **1 falha de asserção, 0 erros e rc 1**. [Executor e mutantes](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/tests/juiz_unico_eventos_mutantes.py:166).
+
+| Mutação aplicada em memória | Asserção que falhou | [nao verificado]
+|---|---|
+| Voltar a devolver só o dia do mapa para a marca viva | Novembro ficou fora da relavra. `app/ponto/tests/test_juiz_unico_eventos.py:436` |
+| Tirar `ate=agora` do mapa do painel | A entrada apareceu em 24/10. `app/ponto/tests/test_juiz_unico_eventos.py:1074` |
+| Deixar o painel chamar o D4 sem passar a carga | O histórico foi carregado duas vezes. `app/ponto/tests/test_juiz_unico_eventos.py:1076` |
+| Tirar `ate=agora` da leitura de turnos do D4 | O dia apareceu como `aberto` antes da primeira marca. `app/ponto/tests/test_juiz_unico_eventos.py:1089` |
+| Repor o retorno pela cópia na ação humana | A S continuou viva depois do terceiro ato. `app/ponto/tests/test_juiz_unico_eventos.py:877` |
+| Repor a guarda pela cópia no apply S84 | A marca ficou viva no apply. `app/ponto/tests/test_juiz_unico_eventos.py:928` |
+| Repor a guarda pela cópia no diff S84 | A marca ficou viva no ensaio. `app/ponto/tests/test_juiz_unico_eventos.py:928` |
+
+### Vereditos da bateria
+
+| Bateria | Resultado |
+|---|---|
+| `ponto.tests.test_juiz_unico_eventos` | **45 passaram, 1 erro de ambiente** no teste que importa `django.db` real. O recorte em memória passou **45/45**. `app/ponto/tests/test_juiz_unico_eventos.py:453` |
+| `core.tests.test_medida_turno_do_par` e `ponto.tests.test_contract_no_batida_date` | **35/35 e 10/10** com `SimpleTestCase` substituído por `unittest.TestCase` em memória. O registro B1 aponta para a mesma expressão, agora na linha 3104. `app/core/tests/test_medida_turno_do_par.py:343`, `app/ponto/turnos.py:3104`, `app/ponto/tests/test_contract_no_batida_date.py:533` |
+| `ponto.tests.test_feriado_um_juiz`, `ponto.tests.test_porta_batida`, suítes Django do painel e da retratação | Execuções tentadas e bloqueadas pelos imports do Django. Os casos reais do painel, D4 e retratação com fronteiras em memória passaram acima. `app/requirements.txt:13`, `app/ponto/tests/test_feriado_um_juiz.py:750`, `app/ponto/tests/test_porta_batida.py:14`, `app/core/tests/test_e4_7iii_lote_d4.py:20`, `app/ponto/tests/test_porta_retratar_batida.py:17` |
+| Ruff e diff | **Ruff 0.17.4 verde** em `app/` com o `ruff.toml` da raia. `git diff --check` verde. `app/ruff.toml:1` |
+
+### Quem mais lê
+
+| Função | Chamadores e efeito |
+|---|---|
+| `julgar_evento_da_batida` | `apagar` usa os dias vivos na relavra. Núcleo e cartório leem o antes/depois pelos sinais e pelo save. A revisão C13 lê a união para proteger a faixa. `app/ponto/registro_batida.py:373`, `app/ponto/signals.py:24`, `app/ponto/signals.py:124`, `app/ponto/turnos.py:3119`, `app/ponto/services/par_relampago_na_lista.py:336` |
+| `CargaDaJanela.dia_das_batidas` e `_d4_em_lote` | O painel é o leitor do método com corte. `montar_painel_operacional` usa o resultado nas linhas, consumidas pelas duas views do painel. `app/core/services/painel_op.py:330`, `app/core/services/painel_op.py:236`, `app/core/views.py:611`, `app/core/views.py:636` |
+| `status_dos_dias_lavrados` | Leem o D4 singular, o painel, os dois pontos do calendário, o espelho, o relatório de furos e a API. `app/ponto/status_dia.py:218`, `app/core/services/painel_op.py:336`, `app/colaboradores/services/calendario.py:151`, `app/colaboradores/services/calendario.py:684`, `app/ponto/services/espelho.py:170`, `app/relatorios/furos.py:129`, `app/api/views.py:1484` |
+| `anotar` | Retratação lê o resultado opcional. Restauração, foto, desfazer, flip, aprovação, justificativas, vínculo de pergunta, regularização externa e medição usam a porta com o retorno padrão. `app/ponto/registro_batida.py:331`, `app/ponto/registro_batida.py:350`, `app/ponto/registro_batida.py:395`, `app/ponto/services/retratar_humano.py:204`, `app/ponto/services/flip_batida.py:47`, `app/ponto/views.py:491`, `app/ponto/views.py:1867`, `app/ponto/services/justificativa.py:202`, `app/ponto/services/justificativa.py:497`, `app/chamados/services/acoes_chamado.py:54`, `app/chamados/services/materializacao.py:1663`, `app/chamados/services/regularizacao_ext.py:157`, `app/ponto/management/commands/medir_p95_juiz_unico.py:96` |
+| `retratar_batida`, `retratar` e os dois `Command.handle` S84 | A porta atende ação humana, geofence, apply e diff. A view usa a resposta de `retratar`. No apply, o resumo lê o resultado da porta. No diff, `diff_frota.medir` chama a mutação que usa a mesma porta. `app/ponto/services/retratar_humano.py:172`, `app/chamados/services/acoes_chamado.py:277`, `app/ponto/views.py:3464`, `app/ponto/management/commands/passivo_disputa_retro.py:161`, `app/ponto/management/commands/passivo_disputa_retro.py:175`, `app/ponto/management/commands/diff_passivo_s84.py:82`, `app/ponto/management/commands/diff_passivo_s84.py:87` |
+
+Concorrência com banco real, custo em produção e impacto financeiro efetivo [nao verificado]. A certificação fica com Code e Opus. `../.claude/skills/cura-e-selos/SKILL.md:35`.
+
+LEI-AKITA: origem=`app/ponto/turnos.py:3082`, `app/ponto/status_dia.py:273`, `app/ponto/registro_batida.py:287`, testemunha=`app/ponto/registro_batida.py:373`, `app/core/services/painel_op.py:330`, `app/ponto/services/retratar_humano.py:172`, RED=`app/ponto/tests/juiz_unico_eventos_mutantes.py:166`, quem-mais-le=censo acima, juizes novos=0, padrao=juiz unico / escritor unico (`app/docs/GLOSSARIO.md:12`).
 
 ## 04/12 09:55 · sessao f836c2fae861 · RAZAO-DA-SOBRA · verificador · origem=Code
 
@@ -431,17 +478,4 @@ Mutante descrito: recolocar a entrada na linha removida. `test_a_lista_so_encolh
 
 LEI-AKITA: origem=app/core/tests/testes_sem_relogio.txt:184, testemunha=app/core/tests/test_selo_teste_sem_relogio.py:72, RED=test_a_lista_so_encolhe, quem-mais-le=app/core/tests/test_selo_teste_sem_relogio.py:67 e bin/placar_code.sh:458, juizes novos=0, padrao=n/a (instrumento)
 
-## 04/12 08:51 · sessao ffcd3888f1e5 · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · construtor · origem=Code
-
-RESUMO: bloqueia 2 | proximo: rodar os dois selos com temporário fora da wt e registrar o commit | onde: bin/tests/test_acorda.sh:10
-
-**Commit pendente.** A base segue em `52f1a3c19bc7a1814e2fd954c0748b573eb36ebd`. Os metadados Git da wt estão em montagem somente leitura. SHA da entrega [nao verificado].
-
-- `test_acorda.sh` retornou `rc=1` no `mktemp`, antes dos casos. `bin/tests/test_acorda.sh:10`
-- `test_rc_sem_colher.sh` ficou bloqueado pela mesma restrição. RC [nao verificado]. `bin/tests/test_rc_sem_colher.sh:80`
-
-O Git falso encaminha o comando exato de `pousos()` ao Git real do repositório de teste. O caso 6 reutiliza a preparação desse repositório, com as asserções preservadas. `bin/tests/test_acorda.sh:242-244`, `bin/tests/test_acorda.sh:273-277`, `bin/rc_sem_colher.py:314-315`
-
-**RED-CERTO parcial.** Na checagem isolada, o Git falso do HEAD devolveu `98` e a asserção do caso 21 falhou. Com a correção, a asserção passou. O mutante removeu o ramo `log HEAD`, voltou ao `98` e derrubou a asserção. Uma falha real do Git (`128`) também derrubou a asserção. O resultado dos casos completos segue [nao verificado]. `bin/tests/test_acorda.sh:242-244`, `bin/tests/test_acorda.sh:725-728`
-
-_10195 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10196 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
