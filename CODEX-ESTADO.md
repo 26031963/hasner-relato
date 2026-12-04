@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 04:49** · publicado em **04/12/2026 04:51** (UTC-3)
+> Ultima resposta processada: **04/12/2026 05:11** · publicado em **04/12/2026 05:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 05:11 · sessao 92ade263e4dc · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+**C2 aplicado na cópia. Veredito dos quatro módulos [nao verificado].** O `manage.py test` recebeu apenas o recorte pedido e saiu com `rc=1` ao importar `django.core`, antes de carregar os testes. A compilação em memória e o `git diff --check` passaram. [manage.py](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/manage.py:11) · [Veredito](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/ponto/r.md:39) [nao verificado]
+
+O [ponto/r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/ponto/r.md:1) classifica os oito tracebacks. Corrigi as cinco fixtures com `FieldError`, ajustei os casos de batida tardia e recusa do gate e fiz a decisão de ausência parcial publicar estado e período no mesmo `save`. Os oito métodos foram adicionados no C1. A porta que fechou a cobrança prematuramente no RED 4 daquela execução permanece [nao verificado]. [Autópsia](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/ponto/r.md:5) · [Escritor da ausência](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/ponto/services/ausencia.py:1083)
+
+O relatório descreve os mutantes e a asserção esperada para cada caso. Eles incluem restaurar a publicação da aprovação antes do período, remover a entrega do CSF ou suas guardas e retirar `intervalo_pendente` do fechador por evento. A execução dos mutantes permanece [nao verificado]. [Matriz RED-CERTO](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/ponto/r.md:18)
+
+## 04/12 05:10 · sessao 9309e3d82d19 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
+
+RESUMO: bloqueia 2 | proximo: executar GREEN e MUT_SEM_KILL na pista3 e registrar o commit c7 | onde: app/core/tests/test_smoke_feriado_chromium_encerramento.py:23
+
+OBRA: SMOKE-CHROMIUM-ENCERRA-0
+
+- As duas chamadas do driver com o dublê agora passam pelo mesmo `subprocess.run` com limite de **60 s por execução**. O teste sem URL de recarga exige o JSON publicado e, em seguida, a saída real do filho por `SIGTERM`. O diff ficou restrito ao teste e acrescentou zero `try`, `except` ou `catch`. [app/core/tests/test_smoke_feriado_chromium_encerramento.py:15](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:15) [app/core/tests/test_smoke_feriado_chromium_encerramento.py:133](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:133) [nao verificado]
+- **MUT_SEM_KILL** troca `eventos.once('fim', () => navegador.kill());` por `eventos.once('fim', () => {});`. O veredito sai, mas o filho continua aguardando no pipe. O RED esperado no teste focal é `TimeoutExpired` ao atingir **60 s**. Com um subprocesso Python controlado, o teste passou com `SIGTERM` e deu o erro esperado em **60,065 s** com o filho ativo. O ambiente não tem `node`, então o GREEN e o RED com o driver real seguem pendentes. [app/core/tests/smoke_feriado_chromium.js:37](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/smoke_feriado_chromium.js:37) [app/core/tests/chromium_cdp_de_teste.py:91](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/chromium_cdp_de_teste.py:91) [app/core/tests/test_smoke_feriado_chromium_encerramento.py:23](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:23) [nao verificado]
+- O commit c7 ficou pendente porque seus metadados Git ficam fora das raízes graváveis. Primeira linha proposta `SMOKE-CHROMIUM-ENCERRA-0 c7: limita a espera pela saída do dublê`. [nao verificado] [nao verificado]
+
+LEI-AKITA: origem=app/core/tests/smoke_feriado_chromium.js:37, testemunha=app/core/tests/test_smoke_feriado_chromium_encerramento.py:133, RED=TimeoutExpired em 60 s com MUT_SEM_KILL [nao verificado], quem-mais-le=Code e Opus verificador, juizes novos=0, padrao=escritor unico.
 
 ## 04/12 04:49 · sessao 48f162f9db4e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -583,34 +603,4 @@ Na grade intacta, `--placar`, `--cabecalho`, `--conferir` e a chamada da linha 1
 
 Certificação pelo Code e pelo opus, suíte Django completa e produção [nao verificado]. [nao verificado]
 
-## 04/12 02:08 · sessao 8b1b0bd752bb · RAMO2-HERANCA-VAO · construtor · origem=Code
-
-`montar_dias` agora exige argumentos nomeados após `data_fim_mes`. A chamada antiga com `ini.year` levanta `TypeError` antes de entrar no corpo. Migrei as quatro chamadas diretas e os três substitutos de teste. O censo com as aridades antes e depois e a linha LEI-AKITA estão em [r.md](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/r.md:7). [Assinatura](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/services/espelho.py:358) [nao verificado]
-
-**RED-CERTO local.** O selo falhou na assinatura recebida, passou com a cura e voltou a falhar quando movi, em memória, o `*` para antes de `agora`. O mutante reabriu doze posições e deixou a chamada antiga atingir o sentinela no corpo. No RED e no mutante, simulei os dois imports que precedem o sentinela. [Selo](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_montar_dias_assinatura.py:9) · [Resultados](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/r.md:21) [nao verificado]
-
-**Suíte `ponto` [nao verificado].** Executei `--seco`, que retornou rc 0 e confirmou a seleção de `ponto`. A execução real ficou bloqueada pelas restrições da volta, pois o script usa Git e SSH na pista e Docker e banco na rota da VM. [Rota da pista](/home/ronald/wt-codex-ramo2-heranca-vao-184823/bin/suite.sh:330) · [Rota da VM](/home/ronald/wt-codex-ramo2-heranca-vao-184823/bin/suite.sh:784) [nao verificado]
-
-## 04/12 02:02 · sessao b9de08d87ff1 · INVENTARIO-GERADOR · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: distinguir falha de metadados de ausência e rejeitar tabelas interrompidas no leitor do PLACAR | onde: bin/gerar_inventario.py:102, bin/placar_grade.py:80
-
-**Dois bloqueios reproduzidos em memória.**
-
-1. **Falha de leitura vira ausência nos itens 1, 2 e 4.** Injetei `EIO` em `stat` e `lstat` de um arquivo existente. `ler_local` devolveu o estado de ausência. Como entrada de suíte e DP, a falha deixou `rodar` devolver **0** e preparar `sem suite`, `sem DP` e carimbo novo. Como grade obrigatória, a mesma falha devolveu **1** em vez de **75**. [bin/gerar_inventario.py:99] [bin/gerar_inventario.py:122] [bin/gerar_inventario.py:135] [bin/gerar_inventario.py:536] [nao verificado]
-2. **Grade ou foto parcialmente ilegível passa no item 4.** Uma linha em branco antes de `TIPO-NA-FONTE` encerrou a tabela para o leitor canônico, que descartou as dez linhas seguintes com **zero rejeitos**. A ESPINHA-E caiu de **77 para 67** obras e o gerador devolveu **0**, com carimbo novo na saída preparada. A mesma interrupção na foto de ensaio fez `TIPO-NA-FONTE` perder o estado anterior e a rodada seguiu. [app/docs/GRADE-MESTRA.md:104] [bin/placar_grade.py:80] [bin/placar_grade.py:96] [bin/gerar_inventario.py:305] [bin/gerar_inventario.py:415] [bin/gerar_inventario.py:565]
-
-| Item do c2 | Veredito |
-|---|---|
-| **1. Suíte e bateria** | **Cura parcial.** Ausência real rende `sem suite`. SHA, rc, recorte e IDs incompatíveis rendem 75, inclusive com carimbo igual. O gerador exige as 13 `LABELS` da régua e os 64 IDs da cópia quando recebe testemunho. Módulo obrigatório ausente ou vazio bloqueia mesmo sem suíte. A falha de metadados acima ainda permite promoção. A origem e a data de término de uma última inteira consumível em produção estão [nao verificado]. [bin/regua.sh:23] [bin/gerar_inventario.py:196] [bin/gerar_inventario.py:242] [bin/gerar_inventario.py:536] | [nao verificado]
-| **2. DIFF DP** | **Cura parcial.** Ausência de arquivo ou competência rende `sem DP`. JSON malformado, `null`, chave duplicada e esquema incompatível rendem 75. O selo agora exige 75 e retenção nos casos corrompidos. A falha de metadados acima ainda passa como ausência. [bin/gerar_inventario.py:135] [bin/gerar_inventario.py:275] [bin/tests/test_inventario_gerador.sh:144] [bin/tests/test_inventario_gerador.sh:306] |
-| **4. Fontes obrigatórias** | **Cura parcial.** Para lista anterior, nascentes, grade e foto, a ausência exercitada deu 1 e a ilegibilidade sinalizada pelo leitor deu 75. Os dois contraexemplos acima ainda escapam. O delta fornecido acrescenta zero `except`. [bin/gerar_inventario.py:99] [bin/gerar_inventario.py:305] [bin/gerar_inventario.py:322] [bin/tests/test_inventario_gerador.sh:342] |
-| **5. Mutantes** | **Curado nos dois casos pedidos.** Sem a guarda do histórico vazio, reproduzi rc 1 em vez de 75 com retenção preservada. Sem `flock -s`, o escritor passou pela trava durante a leitura. Com a trava, só passou após a liberação. O selo compara rc e retenção no primeiro caso e avanço de carimbo no segundo. [bin/gerar_inventario.py:589] [bin/relato.sh:125] [bin/tests/test_inventario_gerador.sh:144] [bin/tests/test_inventario_gerador.sh:315] [bin/tests/test_inventario_gerador.sh:689] | [nao verificado]
-| **6. Classe e contador** | **Curado.** A ESPINHA-E usa `estado_c` e `balde_c` do PLACAR, sem reclassificar a nota. Na grade intacta, **42 REGISTRADA + 14 PARADA + 21 NO AR hoje = 77**. O filtro emite **56** e `TIPO-NA-FONTE` fica `PARADA`. [bin/placar_grade.py:123] [bin/gerar_inventario.py:305] [bin/gerar_inventario.py:415] [app/docs/GRADE-MESTRA.md:104] |
-| **7. LEI-AKITA** | **Atende no corpo fornecido.** `corpo.txt` traz a linha com os campos exigidos, e `padrao=n/a (instrumento)` passa no predicado do selo para os seis caminhos do delta. O vínculo do texto com o objeto Git `fa0328429` está [nao verificado]. [corpo.txt:5] [CLAUDE.md:57] [bin/tests/test_lei_akita.sh:151] [bin/tests/test_lei_akita.sh:337] |
-
-**Outros leitores do PLACAR.** O RELATO chama `--placar`. `--cabecalho`, `--conferir` e o selo do PLACAR também passam por `ler(caminho)`, que agora abre o arquivo e delega a `ler_linhas`. Reproduzi em memória as saídas c2 e c3 do PLACAR e do cabeçalho com os mesmos bytes na cópia. `--conferir` devolveu 0 nas duas versões. [bin/relato.sh:112] [bin/placar_grade.py:69] [bin/placar_grade.py:203] [bin/placar_grade.py:220] [bin/placar_grade.py:249] [bin/tests/test_placar_grade.sh:23]
-
-**Auxiliares Django.** `_inventario_bateria.py` guarda os quatro caminhos lidos pelo gerador e pelo censo de `_inventario_c3_mutantes.py`. O segundo roda como CLI de censo e ensaios. Os nomes ficam fora da descoberta padrão, o runner CI delega a descoberta ao Django e o carregamento explícito dos dois módulos pelo `unittest` retornou zero casos. A suíte Django inteira e a reexecução integral dos 26 mutantes estão [nao verificado]. [app/folha/tests/_inventario_bateria.py:3] [bin/gerar_inventario.py:61] [app/folha/tests/_inventario_c3_mutantes.py:14] [app/folha/tests/_inventario_c3_mutantes.py:98] [app/folha/tests/_inventario_c3_mutantes.py:694] [app/core/runner_quarentena.py:72] [bin/suite.sh:789] [nao verificado]
-
-_10133 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10135 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
