@@ -1,7 +1,18 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 09:28** · publicado em **04/12/2026 09:31** (UTC-3)
+> Ultima resposta processada: **04/12/2026 09:39** · publicado em **04/12/2026 09:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 09:39 · sessao db106e200a31 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code roda RED-CERTO e GREEN dos tres modulos | onde: app/core/tests/smoke_processo.py:10
+
+Os quatro pontos de lançamento usam um helper que abre sessão própria, envia `SIGKILL` ao grupo no prazo e falha com o nome do cenário e o limite. O teste novo usa prazo de 2 s e um alarme independente de 6 s no neto para que o RED também termine. [Helper](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/smoke_processo.py:10) · [Teste do neto](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:19) [nao verificado]
+
+- `MUT_SEM_KILL` troca o callback de `fim` por um callback vazio. O RED exige falha do módulo de encerramento em menos de 900 s. [Caso A](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/r.md:16)
+- `MUT_KILL_SO_FILHO` troca `os.killpg(...)` por `processo.kill()`. O RED exige que o teste falhe na asserção de duração, pois o neto mantém o pipe aberto até seu próprio alarme. [Caso B](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/r.md:17) [nao verificado]
+
+A sintaxe dos cinco arquivos Python passou na checagem estática. A causa exata da trava do c8, os dois REDs e o GREEN dos três módulos seguem [nao verificado]. O censo e a LEI-AKITA estão no [r.md](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/r.md:5). [nao verificado]
 
 ## 04/12 09:28 · sessao 77b0006eb0c9 · SUITE-POR-IMPACTO · verificador · origem=Code
 
@@ -427,29 +438,4 @@ Removi `AUSENCIA` dos dois imports do instrumento. O censo e os mutantes recebem
 
 **LEI-AKITA** juizes novos=0 | padrao=n/a (instrumento) [app/folha/tests/_inventario_c3_mutantes.py:14]
 
-## 04/12 08:27 · sessao e8a2c5f1370c · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: bloqueia 6 | proximo: f4o corrige os casos A e a sessão regenera os derivados C | onde: app/ponto/registro_batida.py:284
-
-A triagem conta os dois subtestes de `RED_c13` separadamente. São **6 ocorrências A em 5 métodos** e **2 ocorrências C**. Comparei `5bf795e13` com o pai `107e2f79d`, e a base comum `2882df2e0` com o main de `07c8c1fd5` até `07d28d910`. Nenhum dos oito blocos tem cura B identificada. Nenhum sustenta classificação D. As causas exatas dos trechos truncados estão marcadas abaixo. `app/ponto/tests/test_feriado_um_juiz.py:129`, `app/ponto/registro_batida.py:238`, `app/ponto/tests/test_porta_batida.py:85`, `app/core/tests/test_selo_diagrama_do_codigo.py:44`, `app/docs/RELATO.md:18391` em `07d28d910`.
-
-| Bloco do anexo | Classe | Motivo |
-|---|---|---|
-| `RED_c13`, `motor` | **A** | O teste espera a exceção da lavra motor e verifica o rollback do mensal, das lavras, da batida e da trilha. A F4n passou a travar e reler em `anotar`. A fixture fornece um `atomic` em memória, mas deixa a trava real escapar. O anexo mostra `TransactionManagementError` antes da falha injetada. `app/ponto/tests/test_feriado_um_juiz.py:217`, `:228`, `:305`, `:327`, `app/ponto/registro_batida.py:284`, `app/chamados/models.py:3123`. |
-| `RED_c13`, `oraculo` | **A** | O mesmo cenário deve passar pela lavra motor, propagar a falha injetada na oráculo e desfazer a revisão. A restauração passa pela mesma trava sem dublê antes de alcançar as lavras. O anexo traz o cabeçalho do segundo `ERROR`. A exceção efetiva desse subteste é [nao verificado]. `app/ponto/tests/test_feriado_um_juiz.py:129`, `:217`, `:229`, `:270`, `app/ponto/registro_batida.py:284`. |
-| `RED_c8` | **A** | O contrato é restaurar e auditar a batida, sem gravar mensal ou lavrar para colaborador fora do universo. A fixture simula a batida e o universo, e a releitura nova de `Batida` e a trava do colaborador ficaram sem dublês. Qual asserção falhou na inteira é [nao verificado]. `app/ponto/tests/test_feriado_um_juiz.py:144`, `:156`, `:173`, `app/ponto/registro_batida.py:284`. |
-| `campo_fora_da_porta_e_recusado` | **A** | O teste usa `timestamp` para esperar `ValueError`. A F4n tornou o campo anotável para que a correção de regularização externa passe pela porta. O campo escolhido pelo teste deixou de acionar o veto. A mensagem exata no anexo é [nao verificado]. `app/ponto/tests/test_porta_batida.py:85`, `app/ponto/registro_batida.py:238`, `:281`, `app/chamados/services/regularizacao_ext.py:157`. |
-| `o_mmd_commitado_bate_com_o_codigo` | **C** | Espera `rc == 0`, e o anexo confirma `rc == 1` por divergência de `ARQUITETURA.mmd` e `MAPA.md`. Ambos incorporam os receivers lidos do fonte, e a F4n adicionou um `pre_save` de `Batida`. `app/core/tests/test_selo_diagrama_do_codigo.py:44`, `app/core/management/commands/gerar_diagrama.py:313`, `:870`, `:921`, `app/ponto/signals.py:36`. |
-| `uma_aresta_a_mais_no_mmd_derruba_o_selo` | **C** | Espera `rc == 1` com a aresta extra e `rc == 0` depois de restaurar o original. Com os derivados já divergentes, restaurar o original mantém a divergência. A asserção efetivamente atingida é [nao verificado]. `app/core/tests/test_selo_diagrama_do_codigo.py:85`, `:93`, `:98`, `app/core/management/commands/gerar_diagrama.py:921`. |
-| `toda_porta_de_origem_app_passa_o_canal` | **A** | A lista de chamadas com origem `'app'` sem `canal=` deve ficar vazia. O anexo aponta a chamada do comando introduzido pela F4n. `app/api/tests/test_canal_na_batida.py:77`, `:86`, `app/ponto/management/commands/medir_p95_juiz_unico.py:91`. |
-| `todo_command_tem_casa` | **A** | A diferença entre os comandos descobertos e os declarados deve ficar vazia. O anexo lista `medir_p95_juiz_unico`, que entrou na F4n como medição exclusiva de sombra e ficou sem declaração. `app/chamados/tests/test_contract_crons.py:214`, `:227`, `app/config/crons.py:769`, `app/ponto/management/commands/medir_p95_juiz_unico.py:30`. |
-
-**Brief do construtor f4o — só A**
-
-1. Completar os dublês de `RED_c13` e `RED_c8` na fronteira da trava e da releitura da batida. Manter `restaurar_batida` e `anotar` reais nos testes, com as asserções de propagação, rollback, trilha e ausência de lavra fora do universo. Usar os context managers já existentes, sem `try/except` novo. `app/ponto/tests/test_feriado_um_juiz.py:169`, `:217`, `:279`, `app/ponto/tests/test_juiz_unico_eventos.py:312`.
-2. Trocar o campo usado no teste de veto por um campo real que continue fora da lista, como `canal`. Preservar a correção de `timestamp` pela porta. `app/ponto/tests/test_porta_batida.py:85`, `app/ponto/models.py:58`, `app/ponto/registro_batida.py:238`, `app/chamados/services/regularizacao_ext.py:157`.
-3. Passar `canal=` explícito na amostra de origem `'app'`, usando `canal_da_batida(None)` para a amostra sem dispositivo. Declarar o comando em `FORA_DE_PIPELINE` como medição avulsa de sombra com rollback por amostra. `app/ponto/registro_batida.py:54`, `app/ponto/management/commands/medir_p95_juiz_unico.py:16`, `:91`, `:98`, `app/config/crons.py:769`.
-
-**Sessão — B/C.** Integrar sobre o main disponível, sem backport específico para estes blocos. O main alterou os derivados da frente Tela em `aea235ee5`, no bloco `tela`. Na árvore integrada, regenerar `app/docs/ARQUITETURA.mmd` e `app/docs/MAPA.md`, conferir `--check` com `rc == 0`, rodar os dois selos em cópia gravável e repetir a inteira antes do Opus. O selo da aresta escreve temporariamente no `.mmd`. Esta triagem ficou em leitura estática, e o resultado da próxima execução é [nao verificado]. `app/docs/ARQUITETURA.mmd:358` e `app/docs/MAPA.md:91` no main, `app/core/management/commands/gerar_diagrama.py:921`, `app/core/tests/test_selo_diagrama_do_codigo.py:88`.
-
-_10188 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10189 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
