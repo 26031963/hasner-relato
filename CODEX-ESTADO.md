@@ -1,7 +1,228 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 14:12** · publicado em **04/12/2026 14:12** (UTC-3)
+> Ultima resposta processada: **04/12/2026 14:21** · publicado em **04/12/2026 14:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 14:21 · sessao 73d2e53de89b · RAZAO-DA-SOBRA · leitura · origem=Code
+
+RESUMO: vermelho | bloqueia 4 | proximo: unificar o relógio, registrar B1 no mesmo commit e levar o impasse do SEMSELO5 ao dono do aval | onde: app/relatorios/views.py:565  
+leis lidas: LEI-AKITA 1, 2 e 9 (`CLAUDE.md:11`, `CLAUDE.md:14`, `CLAUDE.md:31`), L-073 (`app/docs/LEIS.md:100`), L-095 (`app/docs/LEIS.md:113`) e ESPELHO-ONLINE-0312-1810 (`app/docs/CORTES.md:661`).
+
+Os censos estáticos reproduziram os quatro resultados do anexo em `a183402ad`. Os quatro passaram em `0d867ae71`. Todos os disparos vêm do diff da c13 em `extrato_parcial`. (`app/relatorios/views.py:529–566`, `app/escala/tests/test_selo_grade_pede_o_instante.py:157–161`, `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:365–370,418–423`, `app/core/tests/test_medida_turno_do_par.py:568–572`)
+
+1. **`test_um_relogio_por_ato_em_quem_chama_o_leitor` — da obra.** A base já lia `datetime.date.today()` e `timezone.now()`, mas usava `montar_periodos_de`, fora dos alvos do selo. A chamada nova a `espelho_do_colab(..., agora=agora)` faz o selo contar as duas leituras, nas linhas 511 e 537. A cura é capturar `agora = timezone.now()` antes dos defaults de mês e ano, derivar `hoje = timezone.localdate(agora)` e usar o mesmo `agora` no corte e no espelho. A variante em memória zerou o achado. (`0d867ae71:app/relatorios/views.py:511,536,574–577`, `app/relatorios/views.py:511–514,537–539,565`, `app/escala/tests/test_selo_grade_pede_o_instante.py:25,112–122`)
+
+2. **`test_MORDE_sitio_novo_e_lista_velha_ficam_vermelhos` — da obra.** Na base, `EscalaColaborador.objects.filter(ativa=True)` mantinha o extrato no censo. Ao simular a retirada de `api_me`, o teste obtinha só `api_me` em `velhos`. A c13 removeu o filtro ao adotar o espelho, e o extrato já entra como segunda chave velha. A primeira asserção do mutante, sobre sítio novo, passou nas duas árvores. (`0d867ae71:app/relatorios/views.py:554–559`, `app/relatorios/views.py:554–566`, `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:266–267,358–361,418–423`)
+
+3. **`test_a_arvore_nao_tem_sitio_novo_nem_lista_velha` — da obra.** O mesmo hunk transforma `(novos=[], velhos=[])` na base em `(novos=[], velhos=['relatorios/views.py::extrato_parcial'])`. Nos itens 2 e 3, o selo exige que a dívida declarada em `ABERTO` corresponda ao censo. A migração acertou a leitura de produção e deixou a entrada obsoleta. Os dois testes seguem bloqueantes sob o aval informado. (`0d867ae71:app/relatorios/views.py:558`, `app/relatorios/views.py:554–566`, `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:266–267,358–370,422–423`, `CLAUDE.md:31`)
+
+4. **`test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit` — da obra.** Na base, as ocorrências B1 estavam em `[552, 659]`, exatamente como no registro. O diff da janela e da troca do pareamento pelo espelho deslocou as duas ocorrências para `[554, 645]`. Essa foi a única divergência no mapa de linhas. A cura é registrar no mesmo commit as linhas medidas após a correção do relógio. Na variante conferida em memória, o valor continua `[554, 645]`. (`0d867ae71:app/relatorios/views.py:552,659`, `0d867ae71:app/core/tests/test_medida_turno_do_par.py:350`, `app/relatorios/views.py:529–539,554,562–566,645`, `app/core/tests/test_medida_turno_do_par.py:351,568–572`)
+
+## 04/12 14:21 · sessao 99d38947331b · GRADE-FONTE-EM-DADOS · verificador · origem=Code
+
+RESUMO: bloqueia 3 | proximo: repor as regras do selo, barrar publicacao divergente e preservar as colunas da projecao | onde: bin/tests/test_grade_fonte_em_dados.py:192, bin/relato.sh:112, bin/placar_grade.py:257  
+leis lidas: LEI-AKITA 2, 5, 8 e 9 (`CLAUDE.md:14`, `CLAUDE.md:22`, `CLAUDE.md:29`, `CLAUDE.md:31`), L-106 e L-123 (`app/docs/LEIS.md:132`, `app/docs/LEIS.md:144`), cláusula pétrea (`CLAUDE.md:243`), aval da obra (`app/docs/PROMPTS.md:3495`).
+
+## Bloqueios
+
+1. **O selo perdeu regras.** O selo da cópia passou com os quatro testes de placar, a conferência da Grade viva e as verificações textuais de publicação. Mesmo assim, em memória, aceitar `portao='talvez'` deixou os sete testes focados e a conferência da Grade viva verdes. A fixture antiga exigia listar esse caso como recusado. O mapa abaixo identifica as demais perdas. `bin/tests/test_placar_grade.sh:8`, `bin/tests/test_grade_fonte_em_dados.py:188`, base `bin/tests/test_placar_grade.sh:118`.
+
+2. **A publicação aceita Grade velha ou placar inválido.** Removi `OB-DOIS` só do JSON em memória. `--placar` voltou 0 com uma obra, o Markdown ainda tinha duas e `--conferir` voltou 1. Com JSON truncado, `--placar` também voltou 0 e escreveu `obras lidas: 0`, `nao lidas: 1`, `JSON malformado`. O `|| exit 1` da publicação deixa passar os dois casos. O inventário recusa a fonte inválida, mas sua retenção deixa o restante da publicação seguir. `bin/tests/test_grade_fonte_em_dados.py:139`, `bin/placar_grade.py:342`, `bin/placar_grade.py:366`, `bin/placar_grade.py:399`, `bin/placar_grade.py:405`, `bin/gerar_inventario.py:325`, `bin/relato.sh:112`, `bin/relato.sh:160`, `bin/relato.sh:189`.
+
+3. **A projeção pode trocar a posição das células após uma edição válida para o leitor.** Com `entrega="primeira | segunda"` em uma obra sem BO, medi `--cabecalho` e `--conferir` com rc 0. A linha renderizada ganhou uma nona célula sob o cabeçalho de oito. A validação aceita o texto e a projeção concatena o `|` literal. A comparação byte a byte aceita o mesmo resultado. `bin/placar_grade.py:65`, `bin/placar_grade.py:257`, `bin/placar_grade.py:273`, `bin/placar_grade.py:351`.
+
+## 1. Paridade medida
+
+Carreguei `ler` e `placar` dos dois `bin/placar_grade.py`, com o Markdown da base e o JSON da c2. Os dois leitores deram **469 obras, 0 recusas e 67 complementos com BO**. Comparei os registros em ordem por ID e campo, recompondo o sufixo de complementos na célula `fonte`. Houve zero diferenças nas obras e nos complementos com BO. Os placares completos coincidiram após normalizar só o carimbo. Isso inclui resolve **14/469**, BO **2 / 1 / 9 / 0 / 0 / 0** na ordem dos estados do placar, **6 medidas de 308 linhas com coluna**, ranking e casas cheias. Base `bin/placar_grade.py:69`, base `bin/placar_grade.py:244`, `bin/placar_grade.py:139`, `bin/placar_grade.py:265`, `bin/placar_grade.py:366`, `app/docs/GRADE-MESTRA.md:25`.
+
+A saída de `projecao` coincidiu byte a byte com o Markdown da c2. Contra a base, comparei as linhas de tabela em ordem, incluindo **487 complementos sem BO**, **67 com BO**, **141 obsoletas**, **18 linhas de Ausência** em dois blocos de **11 + 7**, e **53 entradas de RESCALDO**. As células coincidiram. A única adição entre as linhas delimitadas por `|` foi o separador do cabeçalho do RESCALDO. `bin/placar_grade.py:282`, `app/docs/GRADE-MESTRA.json:472`, `app/docs/GRADE-MESTRA.json:1026`, `app/docs/GRADE-MESTRA.json:1193`, `app/docs/GRADE-MESTRA.json:1206`, `app/docs/GRADE-MESTRA.json:1280`, `app/docs/GRADE-MESTRA.md:1807`.
+
+Dois problemas históricos vieram intactos. O RESCALDO declara **51**, mas medi **47 PARADA + 6 EM VOO = 53**. O ponteiro `BO-ATESTADO-409-MUDO` diz `GRADE:1327`, mas a entrada está na linha 1334 da c2 e já estava na 1335 da base. `app/docs/GRADE-MESTRA.md:1802`, `app/docs/GRADE-MESTRA.json:1280`, `app/docs/GRADE-MESTRA.md:567`, `app/docs/GRADE-MESTRA.md:1334`, base `app/docs/GRADE-MESTRA.md:568`, base `app/docs/GRADE-MESTRA.md:1335`.
+
+## 2. Mapa das regras do selo
+
+Na primeira coluna, `base` é a cópia de `0a1b59ab1`. **PERDIDA** indica uma asserção sem equivalente no selo da c2. A largura inválida do Markdown tem a substituição indicada na tabela, conforme a troca de fonte exigida pelo aval. `app/docs/PROMPTS.md:3495`.
+
+| Regra e linha no selo da base | Onde vive na c2 |
+|---|---|
+| Guardas de existência de `raspar_publico.py` e `placar_grade.py`. Base `bin/tests/test_placar_grade.sh:22`, `bin/tests/test_placar_grade.sh:27` | **PERDIDA** a guarda explícita do raspador. O placar tem execução obrigatória em `bin/tests/test_placar_grade.sh:8` e `bin/tests/test_placar_grade.sh:9`. |
+| `--placar` tem sucesso nas fixtures e conta válidas e recusadas. Base `bin/tests/test_placar_grade.sh:54`, `bin/tests/test_placar_grade.sh:115`, `bin/tests/test_placar_grade.sh:162`, `bin/tests/test_placar_grade.sh:203` | Sucesso e totais da fixture combinada em `bin/tests/test_grade_fonte_em_dados.py:134`, `bin/tests/test_grade_fonte_em_dados.py:192`. **PERDIDA** a contagem isolada da fixture só com linhas sem BO e uma recusa. Base `bin/tests/test_placar_grade.sh:55`. |
+| Resolve todo vazio dá numerador zero. Base `bin/tests/test_placar_grade.sh:57` | **PERDIDA**. A fixture combinada exige `1/7`. `bin/tests/test_grade_fonte_em_dados.py:196`. |
+| Grade inválida é listada com ID, motivo e linha. Base `bin/tests/test_placar_grade.sh:58` | ID e motivo em `bin/tests/test_grade_fonte_em_dados.py:178`, `bin/tests/test_grade_fonte_em_dados.py:195`. **PERDIDA** a exigência do prefixo `L<n>` nas recusas do placar. |
+| Grade espaçada dá 78%, PARADA com `~` dá 83% e EM VOO aparece nos LEDs. Base `bin/tests/test_placar_grade.sh:59`, `bin/tests/test_placar_grade.sh:60`, `bin/tests/test_placar_grade.sh:61` | 78%, presença de PARADA na lista de travas e LEDs em `bin/tests/test_grade_fonte_em_dados.py:198`, `bin/tests/test_grade_fonte_em_dados.py:199`, `bin/tests/test_grade_fonte_em_dados.py:200`. **PERDIDA** a meia casa `~` no caso de 83%. A PARADA nova usa 100%. |
+| Linha do balde no placar e contagem de casas cheias. Base `bin/tests/test_placar_grade.sh:62`, `bin/tests/test_placar_grade.sh:63` | **PERDIDAS**. As asserções de saída passam dos totais gerais para resolve, LEDs, travas e BO. `bin/tests/test_grade_fonte_em_dados.py:192`. |
+| Recusa torna `--conferir` vermelho e, retiradas as inválidas, cabeçalho e conferência ficam verdes. Base `bin/tests/test_placar_grade.sh:64`, `bin/tests/test_placar_grade.sh:69`, `bin/tests/test_placar_grade.sh:184` | `bin/tests/test_grade_fonte_em_dados.py:207`, `bin/tests/test_grade_fonte_em_dados.py:211`. O vermelho de `--conferir` usa Markdown já divergente. `bin/tests/test_grade_fonte_em_dados.py:59`. |
+| Cabeçalho tem total/faltantes corretos, soma de estados e baldes, normaliza balde com nota e substitui o valor manual. Base `bin/tests/test_placar_grade.sh:6`, `bin/tests/test_placar_grade.sh:70`, `bin/tests/test_placar_grade.sh:71`, `bin/tests/test_placar_grade.sh:72` | Substituição de conteúdo manual em `bin/tests/test_grade_fonte_em_dados.py:144`. **PERDIDAS** as asserções dos totais, dos faltantes, das somas e do agrupamento de `B (nota)` como `B`. |
+| Remover uma obra muda o total e torna a conferência vermelha. Base `bin/tests/test_placar_grade.sh:74`, `bin/tests/test_placar_grade.sh:76`, `bin/tests/test_placar_grade.sh:77` | Total menor em `bin/tests/test_grade_fonte_em_dados.py:139`. **PERDIDA** a conferência após remover a obra da fonte e deixar a projeção anterior. A conferência nova altera a descrição no MD. `bin/tests/test_grade_fonte_em_dados.py:156`. |
+| Mistura de registros com e sem BO, complemento fora do total de obras e `?` presente sem medida. Base `bin/tests/test_placar_grade.sh:116`, `bin/tests/test_placar_grade.sh:120` | `bin/tests/test_grade_fonte_em_dados.py:166`, `bin/tests/test_grade_fonte_em_dados.py:192`, `bin/tests/test_grade_fonte_em_dados.py:201`. **PERDIDO** o complemento com `?` no denominador de BO. A fixture tem complemento medido e complemento sem coluna. `bin/tests/test_grade_fonte_em_dados.py:169`, `bin/tests/test_grade_fonte_em_dados.py:176`. |
+| Portão arbitrário `talvez` é recusado e listado. Base `bin/tests/test_placar_grade.sh:118` | **PERDIDA**. Os portões inválidos da fixture são os prefixos nus e `censo`/`livre` seguidos de texto. `bin/tests/test_grade_fonte_em_dados.py:188`. |
+| Soma de BO por estado, incluindo complemento, e exclusão dos rejeitos. Base `bin/tests/test_placar_grade.sh:120`, `bin/tests/test_placar_grade.sh:180` | Soma e exclusão em `bin/tests/test_grade_fonte_em_dados.py:201`. **PERDIDA** a cobertura de BO positivo atribuído a REGISTRADA, INTERROMPIDA e PARADA. |
+| Ranking decrescente sem não medidos, células de BO e portão, `(compl.)`, zero medido. Base `bin/tests/test_placar_grade.sh:121`, `bin/tests/test_placar_grade.sh:122`, `bin/tests/test_placar_grade.sh:124`, `bin/tests/test_placar_grade.sh:125` | `bin/tests/test_grade_fonte_em_dados.py:201`, `bin/tests/test_grade_fonte_em_dados.py:203`. A linha com `colisao com` da fixture antiga ficou sem caso válido equivalente. |
+| Resolve preenchido usa o denominador de lidas e ignora vazio, `?`, `-`, `n/a`, `N/A` e `[nao verificado]`. Base `bin/tests/test_placar_grade.sh:126`, `bin/tests/test_placar_grade.sh:204`, `bin/tests/test_placar_grade.sh:205` | `bin/tests/test_grade_fonte_em_dados.py:52`, `bin/tests/test_grade_fonte_em_dados.py:172`, `bin/tests/test_grade_fonte_em_dados.py:196`. |
+| Quadro dá 7, quadro ausente dá `nao medido`, quadro existente sem `sem obra` também dá `nao medido`. Base `bin/tests/test_placar_grade.sh:127`, `bin/tests/test_placar_grade.sh:130`, `bin/tests/test_placar_grade.sh:133` | 7 e ausência em `bin/tests/test_grade_fonte_em_dados.py:197`, `bin/tests/test_grade_fonte_em_dados.py:217`. **PERDIDOS** o quadro com `sem dono: 3` e a verificação dos sufixos completos do diagnóstico. |
+| BO `abc`, `3` nu, `0` nu e fonte só com espaço são recusados e listados. Base `bin/tests/test_placar_grade.sh:166`, `bin/tests/test_placar_grade.sh:176` | `bin/tests/test_grade_fonte_em_dados.py:180`, `bin/tests/test_grade_fonte_em_dados.py:195`. |
+| `lei`, `arquivo congelado`, `colisao com` nus e `livre`/`censo` com texto são recusados. Base `bin/tests/test_placar_grade.sh:165`, `bin/tests/test_placar_grade.sh:169` | `bin/tests/test_grade_fonte_em_dados.py:188`, `bin/tests/test_grade_fonte_em_dados.py:195`. |
+| `lei` com ID, `arquivo congelado` com ID, `colisao com` com ID, `censo`, `livre` e `?` são aceitos. Base `bin/tests/test_placar_grade.sh:139`, `bin/tests/test_placar_grade.sh:172`, `bin/tests/test_placar_grade.sh:175` | `lei` com ID, `censo`, `livre` e `?` em `bin/tests/test_grade_fonte_em_dados.py:166`, `bin/tests/test_grade_fonte_em_dados.py:201`, `bin/tests/test_grade_fonte_em_dados.py:206`. **PERDIDOS** os casos positivos com identificação para `arquivo congelado` e `colisao com`. |
+| Largura 9, estado `REGISTRADAxyz` e estado inválido de complemento com BO. Base `bin/tests/test_placar_grade.sh:177`, `bin/tests/test_placar_grade.sh:178`, `bin/tests/test_placar_grade.sh:179` | A largura de entrada foi substituída pelo esquema JSON com campo obrigatório ausente. Os dois estados inválidos continuam cobertos. `bin/tests/test_grade_fonte_em_dados.py:179`, `bin/tests/test_grade_fonte_em_dados.py:184`, `bin/tests/test_grade_fonte_em_dados.py:187`, `bin/tests/test_grade_fonte_em_dados.py:195`. |
+| Cabeçalho contém a soma de BO e o resolve calculados. Base `bin/tests/test_placar_grade.sh:185`, `bin/tests/test_placar_grade.sh:186` | **PERDIDAS** as duas asserções sobre o conteúdo do cabeçalho. O teste exige que geração e conferência concordem. `bin/tests/test_grade_fonte_em_dados.py:211`. |
+| Trocar BO medido do complemento por `?` modifica a entrada e torna a conferência vermelha. Base `bin/tests/test_placar_grade.sh:187`, `bin/tests/test_placar_grade.sh:188`, `bin/tests/test_placar_grade.sh:189` | Troca e vermelho em `bin/tests/test_grade_fonte_em_dados.py:214`. **PERDIDA** a checagem independente de que a troca foi aplicada à fixture. |
+| Conferir Grade viva e testar a derivação, raspagem, `git add` e commit do PLACAR. Base `bin/tests/test_placar_grade.sh:208`, `bin/tests/test_placar_grade.sh:214`, `bin/tests/test_placar_grade.sh:217` | Continuam no selo shell, com argumento JSON e uma asserção adicional do par de raspagem da Grade. `bin/tests/test_placar_grade.sh:9`, `bin/tests/test_placar_grade.sh:17`, `bin/tests/test_placar_grade.sh:21`. |
+
+## 3. Mutantes executados em memória
+
+| Mutação | Resultado medido |
+|---|---|
+| **Leitor:** aceitar BO numérico sem fonte. `bin/placar_grade.py:82` | **Vermelho.** O placar passou de 7 para 10 obras na fixture. As duas modalidades do inventário devolveram 1 e 0 em vez de 75. `bin/tests/test_grade_fonte_em_dados.py:192`, `bin/tests/test_grade_fonte_em_dados.py:309`. |
+| **Leitor:** aceitar `talvez` como portão avulso. `bin/placar_grade.py:59` | **Verde.** Sete testes passaram e `--conferir` da Grade viva voltou 0. Na reprodução de `FB-PORTAO-RUIM`, o mutante contou uma obra e zero recusas. Base `bin/tests/test_placar_grade.sh:97`, base `bin/tests/test_placar_grade.sh:118`, `bin/tests/test_grade_fonte_em_dados.py:188`, `bin/tests/test_placar_grade.sh:9`. |
+| **Inventário:** usar os estados de hoje como foto de 17/11. `bin/gerar_inventario.py:416` | **Verde.** Sete testes passaram. Na saída em memória, o histórico de `OB-DOIS` mudou de `REGISTRADA` para `INTERROMPIDA`. A asserção histórica só olha `OB-UM` depois que seu estado de hoje também passa a `PARADA`. `bin/tests/test_grade_fonte_em_dados.py:66`, `bin/tests/test_grade_fonte_em_dados.py:292`, `bin/tests/test_grade_fonte_em_dados.py:299`. |
+
+## 4. Leitores e publicação
+
+- No grep de `bin/`, `app/` e `.claude/`, o único consumidor de produção encontrado para `GRADE-MESTRA.md` foi a raspagem chamada por `relato.sh`. O raspador trata o arquivo como texto e delega a máscara a `nome_no_texto`. O Stop usa BACKLOG e RELATO. O inventário importa o leitor JSON do placar. A leitura de `espinha_v0.md` em `relato.sh` compara os dois produtos raspados do inventário. `bin/relato.sh:135`, `bin/relato.sh:189`, `bin/raspar_publico.py:23`, `bin/raspar_publico.py:28`, `bin/hook_stop_fila1.py:31`, `bin/hook_stop_fila1.py:521`, `bin/gerar_inventario.py:61`, `bin/gerar_inventario.py:409`.
+- **Os dois arquivos ainda vão à raspagem, ao `git add` e ao commit.** Além do bloqueio acima, há duas bordas de falha. Se uma origem estiver ausente na raspagem, o raspador pula o par e pode retornar 0, deixando a versão velha no destino. Se `git commit` falhar e a execução chegar ao `git push`, o script ainda tenta enviar `HEAD`. Com um commit local anterior pendente, isso pode enviar o placar daquele commit. Esse segundo caminho já existia na base. `bin/relato.sh:189`, `bin/relato.sh:198`, `bin/relato.sh:209`, `bin/relato.sh:211`, `bin/raspar_publico.py:25`, `bin/raspar_publico.py:46`, base `bin/relato.sh:156`. Ocorrência desses caminhos em produção [nao verificado].
+
+## 5. Escopo, exceções e mensagem
+
+- Comparei as duas árvores nomeadas por hash com `git diff --no-index` e conferi conteúdo e modo. O diff das árvores tem 11 caminhos. O próprio `JUIZ-FECHADA`, executado contra os textos da base e da c2, marcou só `bin/tests/test_placar_grade.sh`, pela menção antiga a `raspar_publico.py`. Zero alterações nos 12 arquivos fechados, em `.claude/`, `.git*`, `CLAUDE.md`, `app/ponto`, `app/folha` fora de `tests`, motor ou escala. Os três caminhos de Folha são de testes. `bin/codex_pergunta.sh:268`, `bin/codex_pergunta.sh:278`, base `bin/tests/test_placar_grade.sh:22`, `app/folha/tests/_inventario_bateria.py:3`, `app/folha/tests/_inventario_c3_mutantes.py:14`, `app/folha/tests/test_inventario_competencia.py:460`. Identidade Git das árvores e autoria da aplicação do selo [nao verificado].
+- A comparação por AST encontrou zero `try/except` literais novos. As capturas de `sem_obra` e `_commit` vieram da base. Há duas novas capturas equivalentes via `suppress` no placar, para leitura e parse do JSON e para leitura do Markdown na conferência. A primeira é a que converte o JSON truncado em recusa que `--placar` publica com rc 0. Base `bin/placar_grade.py:139`, base `bin/placar_grade.py:237`, `bin/placar_grade.py:151`, `bin/placar_grade.py:349`, `bin/placar_grade.py:399`.
+- `padrao=projecao reconstruivel` consta no PLANO-PADROES, tem correspondente no GLOSSARIO e descreve o gerador da c2. A presença da linha LEI-AKITA no corpo do commit, a comparação dos 75 IDs e estados históricos com o objeto `fbc5c76ce`, a suíte inteira e a publicação real ficam [nao verificado]. `CLAUDE.md:57`, `app/docs/PLANO-PADROES.md:57`, `app/docs/GLOSSARIO.md:25`, `bin/placar_grade.py:282`, `app/docs/GRADE-MESTRA.json:1335`.
+
+## 04/12 14:20 · sessao 44495fadee87 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
+
+Cura entregue na cópia, sem commit. O apply passou a consultar `GUARDA_COMPETENCIA` na seleção, no complemento e no veto do credor. No ensaio de 04/12 com corte 21, os dois casos de novembro exportado sem guarda chegaram ao executor. Setembro exportado e guardado foi recusado antes do censo. [Relato da seleção](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/r.md:7) [nao verificado]
+
+O apply segura a trava de Empresa até o commit. No ensaio de cadastro após a cerca, a releitura final desfez o lote inteiro, sem decisão gravada nem DIFF líquido. Concorrência PostgreSQL e troca de cadastro entre processos [nao verificado]. [Prova da corrida](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/r.md:19) [nao verificado]
+
+Na base, o RED reproduziu `plano=0`, `bang:credor_toca_exportada` e a decisão gravada após a cerca. A recusa de setembro já passava. Na cura, os quatro casos e os 98 testes do recorte em memória passaram. Os cinco erros de importação da bateria ampliada também ocorreram na base. [Resultados](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/r.md:27) [nao verificado]
+
+Os seis mutantes morreram por asserção. Eles recolocavam a janela na seleção, restauravam o K6 no credor ou retiravam o complemento, a guarda de entrada, a releitura final ou a trava de Empresa. [Mutantes](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/r.md:38) [nao verificado]
+
+A mensagem com `OBRA` e `LEI-AKITA` está em [msg_porta_c3.txt](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/msg_porta_c3.txt:3). Suíte integral, certificação pelo Code e opus e aplicação em produção [nao verificado]. [nao verificado]
+
+## 04/12 14:20 · sessao 73d8e4405716 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e suíte inteira, depois opus verificar | onde: app/ponto/turnos.py:1307  
+leis lidas: LEI-AKITA `CLAUDE.md:8` e `CLAUDE.md:57`; L-025 `app/docs/LEIS.md:76`, L-073 `:100`, L-084 `:116`, L-085 `:117`, L-123 `:144` e L-126 `:147`.
+
+A pré-marcação sem marcos agora consulta a ata antes de inferir uma pausa. O caso produz **dois turnos fechados, 480 min em 24/10 e 480 min em 25/10**. Passaram os seis testes do alvo, incluindo os cinco da f14. O limite ancorado na entrada efetiva carimba em 26h00 e recusa em 26h01. [Cura](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/turnos.py:1307) · [Testes](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/tests/test_premarcacao_sem_marcos.py:107) [nao verificado]
+
+- **RED primeiro.** Na f14, o novo teste falhou pela asserção `[480, 480] != [960, None]`. O mesmo teste passou no pai `a217a4fe5` e na cura. [Asserção](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/tests/test_premarcacao_sem_marcos.py:147)
+- **Mutante 1.** Retirei o veto das bordas e voltei a usar apenas os tipos gravados na pré-marcação. Falhou com `[960, None]`. [Evidência](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:15)
+- **Mutante 2.** Troquei o veto por uma regra que aceitava `S` e `E` da ata como pontas de pausa. Falhou com `[960, None]`. [Evidência](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:16)
+- **Catraca.** Passaram 35/35 com igualdade estrita, 9 pareadores e 77 derivações. Linhas medidas: `_pares_marcados` 788→788, `dia_do_turno_da_batida` 2957→2961 e `julgar_evento_da_batida` 3093→3097. [Registro](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:24)
+
+O anexo registra a divergência preexistente quando a troca de horário de verão cai dentro da pausa: o vão de 2h30 corridas e 3h30 civis carimba em UTC e é recusado com timestamps locais. [Comparação da duração](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/turnos.py:1315)
+
+A execução local foi em memória, com a infraestrutura Django dublada. Suíte com banco, incidência em produção, impacto financeiro e certificação [nao verificado]. A linha `LEI-AKITA` consta nos dois arquivos de entrega. [Relato](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:39) · [Mensagem](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/msg_f15.txt:11) [nao verificado]
+
+## 04/12 14:19 · sessao ce7de27d1503 · OS6-BOTAO-DO-DIA · construtor · origem=Code
+
+**OS6-BOTAO-DO-DIA c1 implementada na cópia.** O botão de cada data usa o alvo publicado pelo C19 e abre o cartão correspondente na Central. Validar inclui a pergunta e a âncora mesmo com `fila=()`. Para Decidir residual, o C19 publica o primeiro chamado do verbo na ordem da fila já publicada. [C19](/home/ronald/wt-codex-os6-botao-do-dia-140420/app/chamados/services/tarefa_do_dia.py:870) · [Central](/home/ronald/wt-codex-os6-botao-do-dia-140420/app/templates/chamados/painel_gestao.html:538) [nao verificado]
+
+**61 testes passaram no recorte sem banco.** No HEAD, os quatro casos sintéticos falharam porque o endereço abria o modal genérico, e o col265 falhou porque a publicação omitia o alvo. Os mutantes apagaram a publicação no C19, apagaram sua leitura na Folha, trocaram o alvo pelo de 20/11 e descartaram a âncora fora da fila. Todos foram detectados pelas asserções correspondentes. [Evidência do RED e dos mutantes](/home/ronald/wt-codex-os6-botao-do-dia-140420/app/r.md:20) [nao verificado]
+
+Entregues a [sonda de leitura](/home/ronald/wt-codex-os6-botao-do-dia-140420/app/folha/management/commands/sondar_botoes_do_retrato.py:9), o [r.md](/home/ronald/wt-codex-os6-botao-do-dia-140420/app/r.md) e o [msg_c1.txt](/home/ronald/wt-codex-os6-botao-do-dia-140420/app/msg_c1.txt). Registros diários anteriores à mudança precisam de nova lavra para receber a identidade do alvo. [Leitura do registro](/home/ronald/wt-codex-os6-botao-do-dia-140420/app/folha/portas_retencao.py:204)
+
+Suíte Django, clique em navegador real, portas nominais em produção e contagem em sombra [nao verificado]. [nao verificado]
+
+## 04/12 14:15 · sessao 443603df5296 · SMOKE-CHROMIUM-ENCERRA-0 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | proximo: fechar os três achados, conferir diff e mensagem, rodar a inteira e encaminhar ao opus final | onde: app/core/tests/smoke_processo.py:28
+leis lidas:
+LEI-AKITA 1, 5, 8, 9 e 10, PADRAO-NA-CURA (L-123), MÃO ÚNICA e SUITE-ANTES-DO-OPUS. `CLAUDE.md:11`, `CLAUDE.md:22`, `CLAUDE.md:29`, `CLAUDE.md:31`, `CLAUDE.md:33`, `CLAUDE.md:155`, `app/docs/LEIS.md:144`, `.claude/skills/cura-e-selos/SKILL.md:38`
+
+### 0. Retorno aos três bloqueios do c15
+
+- **`executable` posicional.** O exemplo exato do c15 agora é acusado. A cura está na origem do classificador, que associa os posicionais à assinatura de `Popen` antes de ler `executable`. Resta o falso negativo do item 1. `app/core/tests/test_selo_smoke_processo.py:417`, `app/core/tests/test_selo_smoke_processo.py:428`, `app/core/tests/test_selo_smoke_processo.py:444`
+- **Cancelamento antes da espera.** Inserir `alarme.cancel()` imediatamente antes de `communicate()` agora produz `16: comando nao resolvido`. A cura está na validação da sequência após `.start()`. A espera implícita de `Popen` no caminho excepcional ainda escapa, como mostra o item 2. `app/core/tests/test_selo_smoke_processo.py:534`, `app/core/tests/test_selo_smoke_processo.py:579`, `app/core/tests/test_selo_smoke_processo.py:1040`
+- **Quatro guardas sem mutante.** Origem do `Popen`, vínculo único do processo, origem do `killpg` e PID do processo lançado ganharam mutações isoladas. Reexecutei as quatro em memória. Cada uma caiu com **uma falha de asserção e zero erros**. O mutante isolado de `.start()` no alarme errado também caiu com uma falha e zero erros. `app/core/tests/smoke_feriado_chromium_mutantes.py:135`, `app/core/tests/smoke_feriado_chromium_mutantes.py:273`, `app/core/tests/test_selo_smoke_processo.py:1014`, `app/core/tests/test_selo_smoke_processo.py:1034`
+
+### 1. Bloqueio — `executable` ainda pode passar calado
+
+Nas cinco APIs, `Popen`, `run`, `call`, `check_call` e `check_output`, a análise acusou o literal posicional, o literal nomeado, `*opcoes` de aridade desconhecida e `executable` recebido por parâmetro sem valor conhecido. O contraexemplo abaixo devolveu `[]` nas cinco APIs, tanto com o executável posicional quanto com `executable=binario`. O coletor registra a primeira atribuição e ignora o alvo `ast.Tuple` da segunda. O classificador então lê o valor antigo, `/usr/bin/grep`. A sonda entregou o trecho ao AST em memória. `app/core/tests/test_selo_smoke_processo.py:175`, `app/core/tests/test_selo_smoke_processo.py:196`, `app/core/tests/test_selo_smoke_processo.py:417`, `app/core/tests/test_selo_smoke_processo.py:444`, `app/core/tests/test_selo_smoke_processo.py:939`
+
+```python
+import subprocess
+
+binario = '/usr/bin/grep'
+(binario,) = ('/usr/bin/chromium',)
+subprocess.Popen(['grep'], -1, binario)
+```
+
+### 2. Bloqueio — o alarme é cancelado antes da última espera em caso de exceção
+
+Reproduzi no helper intacto com um filho Python que dormia `0,45 s`, prazo de `0,06 s` e `entrada=chr(0xd800)` em UTF-8. `communicate()` lançou `UnicodeEncodeError`. A instrumentação registrou `Timer.cancel()` seguido de `Popen.wait()` sem timeout, com `returncode=None`. A chamada levou `0,548 s`. Com o mesmo filho e `entrada=None`, o prazo disparou em `0,070 s`. O `finally` cancela e junta o alarme ainda dentro do `with Popen`, antes da espera da saída do contexto. `app/core/tests/smoke_processo.py:16`, `app/core/tests/smoke_processo.py:26`, `app/core/tests/smoke_processo.py:28`
+
+O selo também aceita trocar `Timer(limite_s, encerra_grupo)` por `Timer(None, encerra_grupo)`. A fonte alterada devolveu `[]` e, executada em memória com o mesmo filho e prazo, retornou código `0` após `0,552 s`. A guarda aceita qualquer `ast.Constant` como intervalo. `app/core/tests/test_selo_smoke_processo.py:569`, `app/core/tests/test_selo_smoke_processo.py:575`, `app/core/tests/smoke_processo.py:26`
+
+### 3. Bloqueio — há guardas sem mutante isolado
+
+O selo intacto passou **29 testes**, com **3.683 arquivos e zero acusações** no censo. Os **25 mutantes** ligados a `SmokeProcessoTest` falharam por asserção, com zero erros. `MUT_SEM_KILLPG` também caiu localmente por asserção, pois o neto seguia vivo. Os dois mutantes Node têm `rc=1` no anexo raspado. Reexecução local desses dois [nao verificado]. O executor retorna `2` em caso de erro de teste. `app/core/tests/test_selo_smoke_processo.py:1125`, `app/core/tests/smoke_feriado_chromium_mutantes.py:229`, `app/core/tests/smoke_feriado_chromium_mutantes.py:306`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:21`, `logs/SMOKE-CHROMIUM-ENCERRA-0/mut_c16/rc.txt:1`
+
+| Mutante | Regra ou comportamento exercitado |
+|---|---|
+| `MUT_SELO_SEM_REFERENCIAS` | Reconhecimento de APIs, aliases e `getattr` literal. `app/core/tests/smoke_feriado_chromium_mutantes.py:230` |
+| `MUT_SELO_SEM_PEXPECT_PTY` | Reconhecimento de Pexpect e PTY. `app/core/tests/smoke_feriado_chromium_mutantes.py:235` |
+| `MUT_SELO_SEM_GETATTR_DINAMICO` | Atributo dinâmico sobre módulo lançador. `app/core/tests/smoke_feriado_chromium_mutantes.py:236` |
+| `MUT_SELO_SEM_REEXPORTACOES` | Resolução de lançador reexportado. `app/core/tests/smoke_feriado_chromium_mutantes.py:239` |
+| `MUT_SELO_SEM_CENSO_AMPLO` | Inclusão de fontes sem `smoke` no caminho. `app/core/tests/smoke_feriado_chromium_mutantes.py:242` |
+| `MUT_SELO_SEM_FILTRO_DE_COMANDO` | Distinção entre executáveis dentro e fora da classe. `app/core/tests/smoke_feriado_chromium_mutantes.py:243` |
+| `MUT_SELO_SEM_VARIAVEL_NOMEADA` | Resolução de comando por variável. `app/core/tests/smoke_feriado_chromium_mutantes.py:247` |
+| `MUT_SELO_SEM_COMANDO_NAO_RESOLVIDO` | Acusação de comando sem valor conhecido. `app/core/tests/smoke_feriado_chromium_mutantes.py:250` |
+| `MUT_SELO_PORTA_POR_NOME` | Reconhecimento da porta pela docstring. `app/core/tests/smoke_feriado_chromium_mutantes.py:256` |
+| `MUT_SELO_SEM_SIGKILL` | Exigência de `SIGKILL`. `app/core/tests/smoke_feriado_chromium_mutantes.py:257` |
+| `MUT_SELO_SEM_ORIGEM_TIMER` | Origem em `threading.Timer`. `app/core/tests/smoke_feriado_chromium_mutantes.py:258` |
+| `MUT_SELO_SEM_START` | Partida do alarme antes da espera. `app/core/tests/smoke_feriado_chromium_mutantes.py:262` |
+| `MUT_SELO_SEM_SESSAO_PROPRIA` | Exigência de `start_new_session=True`. `app/core/tests/smoke_feriado_chromium_mutantes.py:266` |
+| `MUT_SELO_KILL_INALCANCAVEL` | Caminho até a chamada de `killpg`. `app/core/tests/smoke_feriado_chromium_mutantes.py:269` |
+| `MUT_SELO_SEM_VINCULO_TIMER` | Vínculo entre o timer e o callback de encerramento. `app/core/tests/smoke_feriado_chromium_mutantes.py:270` |
+| `MUT_SELO_SEM_ORIGEM_POPEN` | Origem em `subprocess.Popen`. `app/core/tests/smoke_feriado_chromium_mutantes.py:273` |
+| `MUT_SELO_SEM_VINCULO_PROCESSO` | Vínculo único da variável do processo. `app/core/tests/smoke_feriado_chromium_mutantes.py:274` |
+| `MUT_SELO_SEM_ORIGEM_KILLPG` | Origem em `os.killpg`. `app/core/tests/smoke_feriado_chromium_mutantes.py:277` |
+| `MUT_SELO_SEM_PID_DO_LANCADO` | PID do processo lançado. `app/core/tests/smoke_feriado_chromium_mutantes.py:278` |
+| `MUT_SELO_START_DE_OUTRO` | `.start()` no alarme vinculado ao callback. `app/core/tests/smoke_feriado_chromium_mutantes.py:279` |
+| `MUT_SELO_EXECUTABLE_POSICIONAL` | Leitura de `executable` posicional. `app/core/tests/smoke_feriado_chromium_mutantes.py:166` |
+| `MUT_SELO_CANCEL_ANTES_DA_ESPERA` | Validação da sequência entre `.start()` e a última espera explícita. `app/core/tests/smoke_feriado_chromium_mutantes.py:174` |
+| `MUT_SELO_SHELL_SO_PRIMEIRA_PALAVRA` | Cadeias e sintaxe dinâmica de shell. `app/core/tests/smoke_feriado_chromium_mutantes.py:286` |
+| `MUT_SELO_KWARGS_EXECUTABLE` | Leitura de `**kwargs` e acusação de mapas desconhecidos. `app/core/tests/smoke_feriado_chromium_mutantes.py:290` |
+| `MUT_LANCAMENTO_FORA` | Asserção do censo global com fonte injetada, reutilizando o `getattr` literal. `app/core/tests/smoke_feriado_chromium_mutantes.py:192`, `app/core/tests/test_selo_smoke_processo.py:1125` |
+| `MUT_SEM_ERRORTEXT` | Veredito de erro de navegação e encerramento do filho no driver. `app/core/tests/smoke_feriado_chromium_mutantes.py:295`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:231` |
+| `MUT_LE_FETCH_APOS_FIM` | Descarte de resposta Fetch após o veredito final. `app/core/tests/smoke_feriado_chromium_mutantes.py:296`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:243` |
+| `MUT_SEM_KILLPG` | Encerramento do neto que mantém o pipe aberto. `app/core/tests/smoke_feriado_chromium_mutantes.py:297`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:21` |
+
+**Sobreposição confirmada.** `MUT_SELO_SEM_START` retorna no ponto de criação do timer e, com isso, também pula as guardas de vínculo do `.start()` e de espera protegida. No cruzamento em memória, derrubou o teste de `.start()` em outro alarme e os mesmos sete subcasos derrubados por `MUT_SELO_CANCEL_ANTES_DA_ESPERA`. Também derrubou os quatro subcasos próprios de partida antes da espera. `app/core/tests/smoke_feriado_chromium_mutantes.py:103`, `app/core/tests/smoke_feriado_chromium_mutantes.py:162`, `app/core/tests/smoke_feriado_chromium_mutantes.py:174`, `app/core/tests/test_selo_smoke_processo.py:997`, `app/core/tests/test_selo_smoke_processo.py:1034`
+
+**Lacunas reproduzidas.** Ignorar `*args` de aridade indeterminada ou ignorar `executable=` direto derrubou, separadamente, cinco subcasos do teste das assinaturas. O catálogo atual muta a leitura do executável posicional e a abertura de `**kwargs`, deixando essas duas guardas sem mutante isolado. Também retirei, uma por vez, a exigência de `timeout=None`, a origem de `contextlib.suppress` e a origem de `threading.Event`. Em cada rodada, uma fonte sintética que o selo intacto acusava passou calada, e os 29 testes do selo continuaram verdes. `app/core/tests/test_selo_smoke_processo.py:395`, `app/core/tests/test_selo_smoke_processo.py:417`, `app/core/tests/test_selo_smoke_processo.py:444`, `app/core/tests/test_selo_smoke_processo.py:939`, `app/core/tests/test_selo_smoke_processo.py:462`, `app/core/tests/test_selo_smoke_processo.py:471`, `app/core/tests/test_selo_smoke_processo.py:506`, `app/core/tests/smoke_feriado_chromium_mutantes.py:280`
+
+### 4. Produto
+
+A ausência de mudanças em `app/` fora de `tests/` frente a `995bbfbbe04af822494de34a9676bb626ddb1d2b` fica [nao verificado]. A cópia vem de `git archive` e o Git local informou que ela está fora de um repositório. Há um leitor fora dos testes que importa para essa comparação. `_textos_de_smoke()` lê os fontes de teste e `portas_do_codigo()` usa o texto para preencher `smoke`, exibido por `censo_portas --listar` e consumido na contagem `portas_sem_smoke`. Mudança nessa saída frente à base [nao verificado]. `bin/codex_pergunta.sh:775`, `app/core/portas_da_tela.py:74`, `app/core/portas_da_tela.py:110`, `app/core/portas_da_tela.py:124`, `app/core/portas_da_tela.py:171`, `app/core/management/commands/censo_portas.py:15`
+
+### 5. LEI-AKITA e rito
+
+A linha do corpo do commit `36ba38a5c`, o valor literal de `padrao=` e a correspondência desse rótulo com o diff ficam [nao verificado]. O código da cópia realiza **Architecture Conformance Test**, o **selo** do glossário. O censo usa AST para exigir a porta de lançamento, cuja implementação aplica um prazo ao grupo de processos. Os itens 1 e 2 delimitam onde essa garantia falha. `CLAUDE.md:57`, `app/docs/GLOSSARIO.md:15`, `app/core/tests/test_selo_smoke_processo.py:621`, `app/core/tests/test_selo_smoke_processo.py:1125`, `app/core/tests/smoke_processo.py:13`
+
+O classificador confirmou **MÃO ÚNICA** pelo segmento `ponto/` no caminho informado. O rito prevê escalonamento ao opus após mais de três voltas Codex e exige **opus final depois da inteira verde**. Inteira desta árvore [nao verificado]. `bin/mao_unica.py:23`, `bin/mao_unica.py:199`, `bin/mao_unica.py:230`, `.claude/skills/cura-e-selos/SKILL.md:44`
+
+## 04/12 14:14 · sessao 96833fd9822a · RESOLVER-F1 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code confere os REDs e roda a inteira antes do opus | onde: app/chamados/services/materializacao.py:704  
+leis lidas: LEI-AKITA 1/2/5 (`CLAUDE.md:8`), L-074 (`app/docs/LEIS.md:101`), L-130/C21 (`app/docs/LEIS.md:151`, `app/docs/JUIZES.md:102`), DECLARADO-X-GRAVADO (`app/docs/PROMPTS.md:2175`), SENTINELA volta 5 (`app/chamados/juizes.py:413`) e RED-CERTO (`app/docs/PROMPTS.md:3225`).
+
+A c3 restaura o slot S139 pelo motivo quando falta resposta vigente, inclusive com `celula_id`. O juiz volta a conferir a batida vinculada `13:00/E`. O plantio mantém o crivo de escape e a hora declarada vigente. `app/chamados/services/materializacao.py:655`, `app/chamados/services/materializacao.py:704`, `app/chamados/juizes.py:810`, `app/ponto/tests/test_resolver_f1a.py:355`
+
+A reserva do plantio avulso passou a usar os PKs das demais perguntas da disputa, excluindo só o alvo. O `ContextVar` foi tipado, o import ocioso foi removido, o teste do drawer confere `AGORA` por identidade e a flag nos dois estados, e a catraca registrou `[452, 473]` e `[370]` com igualdade estrita. `app/chamados/services/materializacao.py:1933`, `app/ponto/tests/test_resolver_f1a.py:11`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:670`, `app/core/tests/test_medida_turno_do_par.py:276`, `app/core/tests/test_medida_turno_do_par.py:280`, `app/core/tests/test_medida_turno_do_par.py:569`
+
+| RED | HEAD → cura → mutante em memória |
+|---|---|
+| Vitalidade | Falhou por asserção ao listar `materializada_em__isnull` em `preservar_irmas_no_plantio`. Passou com a cura. Reintroduzir o filtro cru reproduziu a mesma falha, rc 1. `app/chamados/tests/test_contract_leitores_vitalidade.py:364` |
+| Sentinelas | No HEAD, Verif3 recebeu `SEM_RESPOSTA_VIGENTE` em vez de `SLOT`, e R3 recebeu `False` do juiz. Ambas passaram com a cura. Retirar a leitura S139 sem resposta para perguntas com `celula_id` reproduziu as duas falhas por asserção, rc 1. `app/chamados/tests/test_sentinela_volta5_sem_banco.py:85`, `app/chamados/tests/test_sentinela_volta5_sem_banco.py:175` |
+
+O recorte sem banco passou em 36 testes de LU3, F1-a e sentinelas, mais 36 de vitalidade e catraca com `SimpleTestCase` substituído em memória. O Ruff 0.17.4 reproduziu o F401 no HEAD e passou na árvore corrigida. O wrapper retornou rc 0 em `--seco`. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:669`, `app/core/tests/test_medida_turno_do_par.py:34`, `app/core/tests/test_contract_esmeril.py:22`, `bin/suite.sh:330`
+
+G1–G5 seguem idênticos ao HEAD. A execução local parou no import de `django.template`. Suite inteira, mypy e Ruff 0.16.4 [nao verificado]. `app/ponto/tests/test_resolver_f1a_grade.py:23`, `app/requirements.txt:34`, `app/requirements.txt:36`
+
+Mensagem de commit preparada em [app/msg_commit.c3](/home/ronald/wt-codex-resolver-f1-124621/app/msg_commit.c3:10). [nao verificado]
 
 ## 04/12 14:12 · sessao 5e16c78cec96 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
 
@@ -334,225 +555,4 @@ As nove linhas retiraram o teste de 10/2026, 12/2026 futura e 11/2025, sua asser
 
 Apply dos 42 da comp 11, saída da col407 da retenção, reversão em produção e entrega do DIFF à Pauta DP **[nao verificado]**. O aval registra esses resultados como condição de pronto. `app/docs/PROMPTS.md:3483,3494`.
 
-## 04/12 13:40 · sessao 9544e2cd2482 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: registrar os três endereços no mesmo commit da f11 | onde: app/core/tests/test_medida_turno_do_par.py:570  
-leis lidas: L-073 app/docs/LEIS.md:100
-
-**1. A catraca encontrou três linhas deslocadas.** O censo AST manteve as mesmas identidades e os mesmos totais do pai da f11, 9 pareadores e 77 derivações de dia. A asserção falha na igualdade dos números de linha. `app/core/medida_turno_do_par.py:197`, `app/core/medida_turno_do_par.py:426`, `app/core/tests/test_medida_turno_do_par.py:570`.
-
-| Sítio | Linha registrada | Linha medida na f11 |
-|---|---|---|
-| `_pares_marcados` (A1), `zip` com duas fatias de passo 2 | `812` em `app/core/tests/test_medida_turno_do_par.py:262` | `app/ponto/turnos.py:817` |
-| `dia_do_turno_da_batida` (B1), `data_local(batida.timestamp)` | `2968` em `app/core/tests/test_medida_turno_do_par.py:342` | `app/ponto/turnos.py:2972` |
-| `julgar_evento_da_batida` (B1), `data_local(anterior.timestamp)` | `3104` em `app/core/tests/test_medida_turno_do_par.py:343` | `app/ponto/turnos.py:3108` |
-
-**2. A falha nasceu na f11 (`be9c228c4`).** No diff contra o pai `f1af41984`, a constante de 26 h acrescenta uma linha e a guarda da pré-marcação acrescenta quatro. Isso desloca o A1 em **+5**. Mais abaixo, a troca do envelope local pela constante elimina uma linha e deixa os dois B1 em **+4**. As três expressões mantêm o mesmo texto e a f11 deixou seus registros nos endereços do pai. `app/ponto/turnos.py:383`, `app/ponto/turnos.py:416`, `app/ponto/turnos.py:1438`, `app/core/tests/test_medida_turno_do_par.py:262`, `app/core/tests/test_medida_turno_do_par.py:342`, `app/core/tests/test_medida_turno_do_par.py:343`.
-
-O censo em memória deu **zero divergências** na `main` local `0a1b59ab1`, na base comum `34be83b7b` e no pai da f11. No diff `main..be9c228c4`, o A1 parte de `812`, o B1 de `dia_do_turno_da_batida` já tinha sido registrado de `3021` para `2968` antes da f11, e o B1 de `julgar_evento_da_batida` entrou na obra e chegou ao pai com `3104` conferido. `main:app/ponto/turnos.py:812`, `main:app/ponto/turnos.py:3021`, `f1af41984:app/ponto/turnos.py:2968`, `f1af41984:app/ponto/turnos.py:3104`, `app/core/tests/test_medida_turno_do_par.py:570`.
-
-**3. A cura é registrar `[817]`, `[2972]` e `[3108]` em `LINHAS_REGISTRADAS` no mesmo commit da f11.** O corte congela as ocorrências por igualdade e exige expressamente o registro no mesmo commit. A pré-marcação aplica o teto por instante, conforme a L-073. Pelo runner em memória do próprio arquivo, a cópia reproduziu a única falha em 35 testes. Com só os três endereços corrigidos em memória, passaram as quatro verificações de linhas, números e identidades, composição e classificação. `app/core/tests/test_medida_turno_do_par.py:28`, `app/core/tests/test_medida_turno_do_par.py:31`, `app/core/tests/test_medida_turno_do_par.py:527`, `app/core/tests/test_medida_turno_do_par.py:553`, `app/core/tests/test_medida_turno_do_par.py:570`, `app/core/tests/test_medida_turno_do_par.py:575`, `app/ponto/turnos.py:407`, `app/ponto/turnos.py:417`, `app/docs/LEIS.md:100`.
-
-## 04/12 13:32 · sessao a6f6f01f2f11 · B3-NAO-SEI-TRIAGEM · leitura · origem=Code
-
-RESUMO: achado | proximo: opus alinhar o contador da trilha vazia e isolar as voltas faltantes por obra | onde: bin/disjuntor.py:1425
-leis lidas: P13 e Codex v2 #8/#9 (bin/disjuntor.py:1407), juiz unico (CLAUDE.md:14 e CLAUDE.md:35), escritor unico (CLAUDE.md:26 e app/docs/LEIS.md:65), RED e escopo literal (CLAUDE.md:22 e CLAUDE.md:31), petrea (CLAUDE.md:243), QUATRO-B-0412-1335 e desempate QUATRO-C-0412-1340 (/home/ronald/saas-hasner/app/docs/PROMPTS.md:3497–3498).
-
-1. **Todos os `None` de `_triagens` hoje.**
-   - **Trilha inteira, arquivo ausente:** `FileNotFoundError` devolve `None` se `n0 != 0` ou houver alguma volta gravada em `b3[obra].codex`. Só devolve `{}` se `n0 == 0` e não houver volta gravada. `bin/disjuntor.py:1411–1419`
-   - **Trilha inteira, arquivo ilegível:** outra exceção ao abrir, ler ou decodificar UTF-8. **Escrita cortada:** conteúdo não vazio sem `\n` final. **Encolhimento:** quantidade de linhas completas menor que `n0`. `bin/disjuntor.py:1415–1426`
-   - **Trilha inteira, linha malformada:** quantidade de campos TAB diferente de quatro, obra ou volta vazia, ou veredito fora de `procedente|descartado`. O primeiro campo não é validado como data. Cabeçalho em texto e linha em branco caem nessa guarda. `bin/disjuntor.py:148`, `bin/disjuntor.py:1427–1432`
-   - **Por obra no aval, global hoje:** depois de ler e validar a trilha, basta faltar um par `(obra, volta)` gravado para devolver `None`. A guarda testa presença da volta. Uma linha `descartado` para o mesmo par satisfaz a presença. `bin/disjuntor.py:1414`, `bin/disjuntor.py:1432–1441`
-
-2. **Chamadores e contrato.**
-   - **`_triagem_sob_trava`**, de `--triagem`: `None` devolve rc 4 antes do append e do incremento. Uma trilha legível permite verificar idempotência pelo último veredito. `bin/disjuntor.py:1386–1398`, `bin/disjuntor.py:3855–3858`
-   - **`decide_b3`**, inclusive na segunda transação quando há prova de solta: `None` registra `FALHA` e motivo global, conserva a lista Codex gravada e impede tanto a solta por aprovação como a liberação por `DESENHO`. Continua registrando reprovações finais e avaliando disparos. `bin/disjuntor.py:1524–1529`, `bin/disjuntor.py:1542–1593`, `bin/disjuntor.py:1612–1637`, `bin/disjuntor.py:1655–1673`
-   - **`_rearma_sob`**, de `--rearma-b3`: `None` registra `FALHA` e retorna `False` antes de mexer na entrada. A CLI devolve rc 1. `bin/disjuntor.py:1863–1885`, `bin/disjuntor.py:1901–1905`, `bin/disjuntor.py:3877–3880`
-   - **Leitores indiretos:** `julga_b3` entrega o motivo global a `estado_b3`, à leitura em lote `estados_b3` e ao Stop. Hoje `PARADA` tem prioridade sobre o `NAO_SEI` global. A porta de mão única recusa com rc 3 ou 4, respectivamente. O Stop avisa com `*` no caso global. O PreToolUse varre sem vetar o verificador ou a volta Codex por esse resultado. No commit, exige o recibo da gravação da reprovação. `bin/disjuntor.py:1750–1803`, `bin/disjuntor.py:2102–2109`, `bin/disjuntor.py:2139–2151`, `bin/disjuntor.py:3295–3329`, `bin/hook_stop_fila1.py:1625–1632`
-   - **Contrato sugerido:** manter `None` para as falhas da trilha inteira e devolver `(out, nao_sei_obras)` quando a trilha passar nas guardas globais. Carregar o motivo por obra até o mesmo `estado_b3`, também na leitura em lote, e até o Stop. Para a obra marcada, o juiz dá `NAO_SEI` local, conserva o disparo gravado e bloqueia recálculo da lista Codex, solta, liberação, rearme e triagem. As demais usam `out`. A precedência atual de `PARADA` sobre o erro **global** continua. `bin/disjuntor.py:1387–1397`, `bin/disjuntor.py:1433–1436`, `bin/disjuntor.py:1570–1633`, `bin/disjuntor.py:1750–1803`, `bin/disjuntor.py:1867–1882`
-   - **Selos:** `test_hook_stop_borda.sh` substitui `_triagens` diretamente por um `dict` e precisa acompanhar o contrato. `test_disjuntor.sh` lê o efeito pela porta e tem mutantes textuais nas guardas de ausência, encolhimento, malformação, quebra final, volta faltante e propagação do `NAO_SEI`. O selo do painel lê `disjuntor.log`. `bin/tests/test_hook_stop_borda.sh:244–266`, `bin/tests/test_disjuntor.sh:1552–1596`, `bin/tests/test_disjuntor.sh:1620–1630`, `bin/tests/test_disjuntor.sh:1796–1803`, `bin/tests/test_disjuntor.sh:1954–1969`
-
-3. **Nascimento vazio e contador.** `est['b3_triagem_linhas']` fica na raiz do JSON, ao lado de `est['b3']`. `_triagens` registra o número de linhas lidas e `--triagem` incrementa o mesmo campo no append. Com 0 bytes e `n0=40`, a guarda global cai em `0 < 40`. Com `n0=0` e o leitor atual, ainda cai no `None` das voltas faltantes. `bin/disjuntor.py:1392–1397`, `bin/disjuntor.py:1411–1436`, `/home/ronald/saas-hasner/logs/sessao/disjuntor_estado.json:1`
-   - No reinício autorizado, criar a trilha de 0 bytes quando ausente e, sob a trava do estado, alinhar **só** o contador global a 0 após confirmar a criação e o tamanho. Preservar `est['b3']` integralmente. A guarda `linhas < n0` continua operando depois do alinhamento. A criação vazia e o alinhamento são atos desse reinício, sem rebaixamento automático do contador pelo leitor. A limpeza fica registrada no RELATO, e as linhas da trilha seguem pelo escritor `--triagem`. `bin/disjuntor.py:147`, `bin/disjuntor.py:356–405`, `bin/disjuntor.py:1392–1397`, `bin/disjuntor.py:1424–1436`, `/home/ronald/saas-hasner/app/docs/PROMPTS.md:3496–3498`
-
-4. **Estado vivo e as sete antigas.** O estado lido foi `/home/ronald/saas-hasner/logs/sessao/disjuntor_estado.json`, resolvido pelo caminho `logs/sessao/disjuntor_estado.json` sob a raiz da casa. O JSON tem uma linha e registra `n0=40`. `logs/codex/triagem.log` estava ausente na leitura. Portanto, nenhuma das nove voltas abaixo tem linha disponível na trilha viva. `bin/disjuntor.py:132–147`, `bin/disjuntor.py:204–205`, `/home/ronald/saas-hasner/logs/sessao/disjuntor_estado.json:1`, `app/docs/RELATO.md:5–9`
-   - Uma volta cada em `A-TELA-DO-DIA-LE-UM-JUIZ`, `F1C4-3-EMISSORES`, `FRAC5-TEXTO`, `REVERTER-DIA-SEM-RECALCULO` e `SIMPLIFICA-2211-1040`. Duas cada em `NOTURNO-NAO-APURADO` e `PAUTA-SEM-TURNO-PREFIXO-RESERVADO`. As sete têm `disparado=false` e ficam bloqueadas pelo `NAO_SEI` das voltas faltantes. `/home/ronald/saas-hasner/logs/sessao/disjuntor_estado.json:1`, `bin/disjuntor.py:1575–1589`, `bin/disjuntor.py:1799–1803`
-   - `RAMO2-HERANCA-VAO` tem `codex=[]`. `SUITE-POR-IMPACTO` tem `codex` ausente. As duas têm `disparado=true` e uma reprovação final cada. A falha global atinge a leitura e impede a avaliação de liberação, mas a porta de mão única já responde `PARADA`, rc 3. Com o isolamento, nenhuma das duas tem volta Codex faltante. O disparo continua valendo até uma liberação pelas regras existentes. `/home/ronald/saas-hasner/logs/sessao/disjuntor_estado.json:1`, `/home/ronald/saas-hasner/logs/sessao/disjuntor.log:3027–3028`, `/home/ronald/saas-hasner/logs/sessao/disjuntor.log:3088–3089`, `bin/disjuntor.py:1592–1637`, `bin/disjuntor.py:1799–1803`
-   - `E4B-SCA-25-COBRANCA-INDEVIDA` não tem entrada `b3`. Na simulação, cai no erro global da trilha hoje. Com trilha vazia alinhada e as voltas faltantes restritas às sete, a porta do B3 fica livre para E4B. O RELATO registra a recusa rc 4 da cópia main+E4B. `/home/ronald/saas-hasner/logs/sessao/disjuntor_estado.json:1`, `/home/ronald/saas-hasner/app/docs/RELATO.md:18910`, `/home/ronald/saas-hasner/app/docs/RELATO.md:18914`, `bin/disjuntor.py:1799–1803`
-
-5. **Simulação `--merge-obra`.** Com uma mensagem regular legível por obra, contendo uma linha `OBRA: <id>`, o comando é `HOOK_STOP_RAIZ="$RAIZ_DO_ESTADO" python3 -B bin/disjuntor.py --merge-obra "$MSG"`. Foi conferido em memória com o estado vivo e `merge_obra`, sem gravar arquivos. O depois foi projetado obra a obra com trilha de 0 bytes e contador 0. A CLI usa `merge_obra`, mas sua execução normal pode gravar estado e avisos. `bin/tests/test_disjuntor.sh:42–51`, `bin/disjuntor.py:356–405`, `bin/disjuntor.py:1655–1661`, `bin/disjuntor.py:3865–3876`
-
-   | Obra | Antes, no estado lido | Depois, na projeção |
-   |---|---|---|
-   | `RAMO2-HERANCA-VAO` | rc 3, `DISJUNTOR B3 RAMO2-HERANCA-VAO: … obra PARADA` | rc 3, mesma mensagem. `bin/disjuntor.py:1799–1800`, `bin/disjuntor.py:2105–2107`, `bin/disjuntor.py:2284–2290` |
-   | `SUITE-POR-IMPACTO` | rc 3, `DISJUNTOR B3 SUITE-POR-IMPACTO: … obra PARADA` | rc 3, mesma mensagem. `bin/disjuntor.py:1799–1800`, `bin/disjuntor.py:2105–2107`, `bin/disjuntor.py:2284–2290` |
-   | `E4B-SCA-25-COBRANCA-INDEVIDA` | rc 4, `DISJUNTOR B3-NAO-SEI E4B-SCA-25-COBRANCA-INDEVIDA: …` | rc 0, `B3-MERGE livre: E4B-SCA-25-COBRANCA-INDEVIDA`. `bin/disjuntor.py:1811–1814`, `bin/disjuntor.py:2105–2109`, `bin/disjuntor.py:2151` |
-   | Cada uma das sete do item 4 | rc 4, `DISJUNTOR B3-NAO-SEI <obra>: …`, causa global | rc 4, mesmo prefixo, causa daquela obra. `bin/disjuntor.py:1433–1434`, `bin/disjuntor.py:1811–1814`, `bin/disjuntor.py:2105–2109` |
-
-   O `4 → 0` foi observado na projeção para E4B. RAMO2 e SUITE já saem com rc 3 no estado lido. Exigir `4 → 0` ou mesmo `4 → 3` para elas nessa mesma fotografia conflita com o juiz atual. No merge real, o hook passa `--arvore "$ARVORE"` e o diff pode tomar a saída `B3-MERGE mao dupla` antes do juiz, como registrado para SUITE. O rc 0 dessa saída não serve de prova do isolamento. `bin/disjuntor.py:1799–1803`, `bin/disjuntor.py:2085–2109`, `bin/mao_unica.py:261–277`, `bin/commit_msg.sh:39–41`, `/home/ronald/saas-hasner/app/docs/RELATO.md:18978`
-
-6. **Casos RED para `bin/tests/test_disjuntor.sh`.**
-   - **(a)** Trilha válida e `len >= n0`. A tem volta gravada faltante, B não tem volta gravada e C tem volta gravada presente. Esperar merge A rc 4, B/C rc 0 se livres. Conferir que a lista gravada de A permanece, que A não rearma nem aceita append e que B pode receber triagem legítima pelo sidecar. Usar uma volta de mesmo ID em B para provar que a chave inclui a obra. `bin/disjuntor.py:1376–1397`, `bin/disjuntor.py:1414–1436`, `bin/disjuntor.py:1570–1573`, `bin/disjuntor.py:1866–1882`, `bin/tests/test_disjuntor.sh:1580–1596`
-   - **(b)** Com arquivo de 0 bytes e `n0>0`, esperar `None` global, recusa nas obras livres e contador intacto. Após o alinhamento autorizado a 0, a mesma trilha vazia deixa só as obras com volta faltante em `NAO_SEI`. Comparar `b3` antes e depois do alinhamento. Após a primeira triagem legítima de obra legível, conferir `n0=1` e que nova perda dessa linha volta a fechar a trilha globalmente. `bin/disjuntor.py:1392–1397`, `bin/disjuntor.py:1424–1436`, `bin/tests/test_disjuntor.sh:1503–1514`
-   - **(c)** Com `len >= n0`, incluir uma linha malformada terminada em `\n`, inclusive a variante `# aviso`. Esperar `None` global, recusa também para a obra alheia e nenhum avanço do contador. **(d)** Após um `procedente`, deixar o `descartado` seguinte sem `\n`. Esperar `None` global e recusa de append, sem colar na escrita cortada nem aproveitar o `procedente` anterior. `bin/disjuntor.py:1387–1397`, `bin/disjuntor.py:1422–1436`, `bin/tests/test_disjuntor.sh:1489–1525`
-   - **Contraexemplos:** arquivo realmente ausente com `n0=0` e volta herdada continua global. JSON ilegível continua rc 4. Linha `descartado` legível para o mesmo par satisfaz presença e altera a contagem pela regra do último veredito. Merge com uma obra livre e uma obra em `NAO_SEI` local recusa o conjunto em mão única. `bin/disjuntor.py:1414–1441`, `bin/disjuntor.py:1755–1765`, `bin/disjuntor.py:2102–2109`, `bin/disjuntor.py:2139–2151`, `bin/tests/test_disjuntor.sh:1552–1561`, `bin/tests/test_disjuntor.sh:1580–1596`
-
-7. **Leis e cortes aplicáveis.**
-   - **P13 e Codex v2 #8/#9:** ausência de fonte já conhecida, truncamento, corrupção e encolhimento continuam falhas da trilha inteira. O aval restringe por obra a falta identificável depois de uma leitura válida. `bin/disjuntor.py:1405–1436`, `bin/tests/test_disjuntor.sh:1476–1525`, `/home/ronald/saas-hasner/app/docs/PROMPTS.md:3496–3498`
-   - **Juiz único:** `decide_b3` faz a decisão e `estado_b3` responde por obra, inclusive na leitura em lote do merge. O corte retém o bloqueio na porta do merge e a classificação de mão única ou dupla pelo juiz existente. `CLAUDE.md:14–16`, `CLAUDE.md:35–36`, `app/docs/CORTES.md:637`, `bin/disjuntor.py:1447–1455`, `bin/disjuntor.py:1750–1803`, `bin/disjuntor.py:2064–2109`
-   - **Escritor único e petrea:** `--triagem` é o escritor das linhas, com lastro da resposta e a mesma trava do estado. `bin/disjuntor.py` e os selos que o nomeiam estão na lista fechada do opus. `app/docs/LEIS.md:65`, `bin/disjuntor.py:1353–1356`, `bin/disjuntor.py:1376–1400`, `CLAUDE.md:243–249`, `bin/codex_pergunta.sh:278–285`
-   - **Escopo e ordem:** o 1335 contém o literal solicitado. O desempate 1340 registra que, para o item (1), vale o 1330, com a mesma regra de triagem e execução antes da ARMA-NA-PORTA. O aviso da limpeza de 04/12 08:06–08:10 já consta do RELATO vivo. `CLAUDE.md:31–32`, `app/docs/PROMPTS.md:3476`, `/home/ronald/saas-hasner/app/docs/PROMPTS.md:3496–3498`, `/home/ronald/saas-hasner/app/docs/RELATO.md:19616–19617`
-
-## 04/12 13:30 · sessao fa8d4fc5c8a0 · RESOLVER-F1 · construtor · origem=Code
-
-RESUMO: verde 5 | proximo: Code roda a suite na pista e opus verifica | onde: app/ponto/tests/test_resolver_f1a_grade.py:149
-
-A grade e o drawer exibem a validação de horário por pergunta e instância. A oferta lê TT11, C6, C19 e a testemunha de aplicação. Pergunta muda mostra a espera sem ato avulso. C20 mostra o impedimento e retira o dia do Resolver e da seleção em lote. A resposta isolada segue no fio pelo C3. `app/colaboradores/services/calendario.py:107`, `app/templates/colaboradores/partials/_calendario_grade.html:139`, `app/ponto/tests/test_resolver_f1a_grade.py:228`
-
-O formulário envia `colab`, `data`, `acao_f1a` e `alvo_f1a` à porta da c1. O ensaio confirmou a gravação de E08:12 e o fecho da pergunta selecionada pelo escritor existente. Com o DOM simulado, a volta preservou filtros, drawer, âncora e rolagem. `app/templates/ponto/partials/_veredito_dia.html:15`, `app/ponto/views.py:3559`, `app/ponto/tests/test_resolver_f1a_grade.py:181`, `app/templates/core/_posicao_volta.html:54`
-
-**RED-CERTO.** Na base `93cc1068d`, G1–G5 deram cinco falhas de asserção e zero erros. Com a cura, os cinco passaram no ensaio local com persistência em memória e templates adaptados para Jinja. Outros 39 controles sem banco passaram. `app/ponto/tests/test_resolver_f1a_grade.py:149`, `app/ponto/tests/test_resolver_f1a.py:260`
-
-| Mutante em memória | Asserção que matou |
-|---|---|
-| Retirar a ligação da grade com as autoridades da oferta. `app/colaboradores/services/calendario.py:930` | G1–G5 falharam por ausência da ação, da espera, do aviso C20, do POST e da oferta esperada pelo juiz. Cinco falhas, zero erros. `app/ponto/tests/test_resolver_f1a_grade.py:149` |
-| Renderizar formulário para qualquer pergunta exibida. `app/templates/ponto/partials/_veredito_dia.html:14` | G2 encontrou um formulário na pergunta muda. Uma falha, zero erros. `app/ponto/tests/test_resolver_f1a_grade.py:158` |
-| Remover o campo `alvo_f1a`. `app/templates/ponto/partials/_veredito_dia.html:20` | G4 recebeu alvo vazio no POST. Uma falha, zero erros. `app/ponto/tests/test_resolver_f1a_grade.py:181` |
-
-Mensagem de commit preparada, sem commit. `app/msg_commit.c2:1` O wrapper aceitou o recorte em `--seco`, rc 0. `bin/suite.sh:330` Renderização pelo Django, navegador real, certificação oficial e smokes de col992 e col719 [nao verificado].
-
-## 04/12 13:28 · sessao b78e503f846e · GRADE-FONTE-EM-DADOS · leitura · origem=Code
-
-RESUMO: achado | proximo: migrar a fonte e ligar o inventario ao mesmo leitor pelo gatilho informado | onde: app/docs/PROMPTS.md:3495
-leis lidas: L-001, L-002, L-003, L-004, L-007, L-099, L-105, L-106, L-108, L-116, L-123 (app/docs/LEIS.md:59, :60, :61, :62, :65, :122, :131, :132, :134, :152, :144)
-
-### 1. Quem escreve hoje
-
-| Tabela | Escritor e rito |
-|---|---|
-| ESPINHA-E | Sessão/Code edita as linhas à mão no marco. O retrato v0 documenta 25 atualizações de estado e a reescrita do cabeçalho. `app/docs/GRADE-MESTRA.md:5`, `app/docs/GRADE-MESTRA.md:35`, `app/docs/RELATO.md:19021` |
-| 20/20 | Mesmo rito. O RELATO registra a inclusão de `CADEIA-DO-CONTRATO-20` nessa tabela. `app/docs/GRADE-MESTRA.md:5`, `app/docs/GRADE-MESTRA.md:117`, `app/docs/RELATO.md:4299` |
-| LATERAL-ESTRUTURA | Mesmo rito. O RELATO registra a linha nova de RAIA-INTERVALO, o portão e a regeneração do cabeçalho. `app/docs/GRADE-MESTRA.md:5`, `app/docs/GRADE-MESTRA.md:138`, `app/docs/RELATO.md:4332` |
-| INSTRUMENTO | Mesmo rito. O RELATO registra a inclusão de `ORACULO-E6-43-DEFEITOS`. `app/docs/GRADE-MESTRA.md:5`, `app/docs/GRADE-MESTRA.md:301`, `app/docs/GRADE-MESTRA.md:303`, `app/docs/RELATO.md:4874` |
-| UI | Mesmo rito documental. Autor e comando da última alteração [nao verificado]. `app/docs/GRADE-MESTRA.md:5`, `app/docs/GRADE-MESTRA.md:486` |
-| CEREJA | Mesmo rito documental. Autor e comando da última alteração [nao verificado]. `app/docs/GRADE-MESTRA.md:5`, `app/docs/GRADE-MESTRA.md:533` |
-| `?` | Mesmo rito documental. As cinco linhas mantêm o motivo da classificação pendente. Autor e comando da última alteração [nao verificado]. `app/docs/GRADE-MESTRA.md:5`, `app/docs/GRADE-MESTRA.md:537`, `app/docs/GRADE-MESTRA.md:539`, `app/docs/GRADE-MESTRA.md:541` |
-
-- A carga inicial veio de leitura Codex do BACKLOG, conferida por amostra pelo Code. A segunda passada abasteceu os complementos e as obsoletas. A sessão também registrou a lista do RESCALDO a partir de censo e acrescentou os ponteiros de Ausência. `app/docs/GRADE-MESTRA.md:4`, `app/docs/GRADE-MESTRA.md:6`, `app/docs/BACKLOG.md:2545`, `app/docs/RELATO.md:8067`, `app/docs/RELATO.md:1727`
-- `placar_grade.py --cabecalho` reescreve o bloco de contagem. `relato.sh:112` chama `--placar` para escrever o PLACAR temporário, depois raspa e publica os dois Markdown no `hasner-relato`. `pos_push.sh` regenera e commita o topo de `TICKETS.md`, a exceção nominal da L-106. `bin/placar_grade.py:198`, `bin/relato.sh:112`, `bin/relato.sh:125`, `bin/relato.sh:138`, `bin/relato.sh:156`, `bin/pos_push.sh:18`, `bin/pos_push.sh:29`, `app/docs/LEIS.md:132`
-
-### 2. Quem lê hoje
-
-| Leitor | O que extrai |
-|---|---|
-| `placar_grade.py --placar` | Lê as obras e os complementos de 10 colunas. Produz contagem por balde e estado, LEDs e percentuais da grade, dependências/travas, recusas, cobertura de `resolve` e ranking de `fecha BO` com portão. A métrica ESTRUTURA sem obra vem do quadro de GRADE-RESOLVE. A regra da vaga vazia consulta o ranking pelo portão livre. `bin/placar_grade.py:69`, `bin/placar_grade.py:135`, `bin/placar_grade.py:244`, `bin/placar_grade.py:256`, `bin/placar_grade.py:267`, `app/docs/GRADE-MESTRA.md:8` |
-| `--cabecalho` e `--conferir` | Ambos usam o mesmo leitor. O primeiro deriva obras e faltantes por balde, estados, recusas, `fecha BO` e `resolve` preenchido. O segundo compara o bloco marcado com a derivação e retorna 1 por recusa ou divergência. `bin/placar_grade.py:173`, `bin/placar_grade.py:198`, `bin/placar_grade.py:215` |
-| `relato.sh` e `raspar_publico.py` | O primeiro aciona a leitura do placar. O segundo lê e raspa o texto integral da apresentação para publicação. `bin/relato.sh:112`, `bin/relato.sh:125`, `bin/relato.sh:138`, `bin/raspar_publico.py:23` |
-| Inventário e censos | O v0 extraiu estado, rito, dependências e tamanho da ESPINHA-E para o retrato MD/JSON. O censo X2 leu as nascentes da Grade. Para o gerador em voo, o contrato registrado combina etiquetas, última suíte e DIFF DP, e o anexo demonstra recusas da Grade exercitadas por `--check` e em cenário de deploy novo. A chamada exata e todos os campos consumidos pelo gerador em voo [nao verificado]. `app/docs/RELATO.md:19013`, `app/docs/RELATO.md:19021`, `app/docs/RELATO.md:16799`, `app/docs/BACKLOG.md:2313`, `bin/tests/test_inventario_gerador.sh:807` (anexo c11) |
-| `hook_stop_fila1.py` e handoff | A fila vem do `BACKLOG.md`, pelo marcador da ordem viva e pelo estado das obras. O Stop também consulta o `PAREI` do RELATO. O handoff usa o leitor do hook, o RELATO, PROMPTS e o R6 de `app/core/placar_estrutural.py`. Os hooks de compactação geram e exibem o handoff. `bin/hook_stop_fila1.py:31`, `bin/hook_stop_fila1.py:368`, `bin/hook_stop_fila1.py:521`, `bin/hook_stop_fila1.py:1651`, `bin/handoff_sessao.sh:58`, `bin/handoff_sessao.sh:101`, `bin/handoff_sessao.sh:161`, `bin/handoff_sessao.sh:214`, `.claude/settings.json:14`, `.claude/settings.json:34` |
-| Selos | `test_placar_grade.sh` prova leitura, recusas, mutante de linha apagada, campos de BO, cabeçalho vivo e publicação. O selo `GRADE-RECUSA-LINHA-SEM-DESTRAVA` está registrado para a lista do RESCALDO, com `DESTRAVA` e `MATERIAL` como alvos. O selo do inventário em voo aparece no anexo. `bin/tests/test_placar_grade.sh:2`, `bin/tests/test_placar_grade.sh:207`, `app/docs/BACKLOG.md:3235`, `app/docs/RELATO.md:8077`, `bin/tests/test_inventario_gerador.sh:1224` (anexo c11) |
-
-### 3. Colunas e auxiliares
-
-- **Oito colunas de dado** `id`, `balde`, `entrega`, `resolve`, `depende de`, `grade`, `estado`, `fonte`. **Dez** nas três primeiras tabelas, com `fecha BO` e `portao`. `fecha BO` distingue coluna ausente, `?` e `N (fonte)`, inclusive zero medido. Portão com `lei`, `arquivo congelado` ou `colisao com` exige identificação. A leitura atual de estado é por prefixo nas tabelas de oito e por valor inteiro ou seguido de espaço nas de dez. `app/docs/GRADE-MESTRA.md:8`, `bin/placar_grade.py:38`, `bin/placar_grade.py:54`, `bin/placar_grade.py:96`
-- **Auxiliares de obra** usam a mesma base, com `complemento` ou `obsoleta` no lugar de `id`. A obra-mãe está no título do grupo. Medidas na cópia, há 487 complementos de oito colunas, 67 de dez e 141 obsoletas de oito. Os complementos de dez entram nos totais e no ranking de `fecha BO`. As 469 obras são as linhas das sete tabelas `id`. `app/docs/GRADE-MESTRA.md:579`, `app/docs/GRADE-MESTRA.md:733`, `app/docs/GRADE-MESTRA.md:889`, `app/docs/GRADE-MESTRA.md:1611`, `bin/placar_grade.py:69`, `bin/placar_grade.py:267`
-- **Esquema proposto**, com a ordem das linhas preservada no array: `tipo`, `id`, `obra_mae`, `balde`, `balde_nota`, `entrega`, `resolve`, `depende_de`, `grade`, `estado`, `estado_nota`, `fonte`, `fecha_bo`, `fecha_bo_fonte`, `portao`. `tipo` vale `obra`, `complemento` ou `obsoleta`. Guardar o texto histórico em `estado_nota` quando o estado auxiliar estiver fora dos seis canônicos. Manter `null`, `?` e zero distintos em `fecha_bo`, a fonte da medição em campo próprio e o texto completo do portão. Cabeçalhos, separadores, rótulos de contagem, LEDs, percentuais e `[+N compl.]` são apresentação derivável dos registros. `app/docs/GRADE-MESTRA.md:6`, `app/docs/GRADE-MESTRA.md:12`, `app/docs/GRADE-MESTRA.md:541`, `app/docs/GRADE-MESTRA.md:1613`, `bin/placar_grade.py:54`, `bin/placar_grade.py:118`, `bin/placar_grade.py:161`
-- **Outras seções** cabem em metadados e listas próprias no mesmo JSON. Preservar a perspectiva de 17/11 e o rodapé como registro histórico. Ausência guarda `fatia`, `papel`, `onde esta`, `fonte`. RESCALDO guarda `obra`, `estado`, `destrava`, `dono`, `material`, `proxima acao`, `itens do quadro`. Referenciar IDs onde o vínculo estiver comprovado e conservar o texto dos demais ponteiros. O quadro do RESCALDO contém 53 linhas na cópia, embora seu texto histórico declare 51. `app/docs/GRADE-MESTRA.md:127`, `app/docs/GRADE-MESTRA.md:551`, `app/docs/GRADE-MESTRA.md:565`, `app/docs/GRADE-MESTRA.md:1755`, `app/docs/GRADE-MESTRA.md:1803`, `app/docs/GRADE-MESTRA.md:1807`, `app/docs/GRADE-MESTRA.md:1860`
-
-### 4. Onde fica a fonte e quem escreve
-
-- **Proposta** `app/docs/GRADE-MESTRA.json`, versionado ao lado da apresentação, com um objeto por linha no array de registros e leitura por `json.load`. O precedente é `CORTES.json` → `gerar_cortes.py` → `CORTES.md`. A sessão/Code, que hoje mantém as linhas da Grade, assume como escritora única dos dados no mesmo rito de marco. `placar_grade.py` assume a geração integral do Markdown pela via existente de `--cabecalho` e continua gerando o placar. `relato.sh` usa os dados para pedir o placar e publica as apresentações pela raspagem existente. `--conferir` pode comparar o arquivo gerado com a saída esperada sem interpretar suas tabelas. `app/docs/GRADE-MESTRA.md:5`, `bin/fabricante_alvo.py:207`, `bin/gerar_cortes.py:23`, `bin/gerar_cortes.py:31`, `bin/gerar_cortes.py:97`, `bin/placar_grade.py:198`, `bin/relato.sh:112`, `app/docs/PROMPTS.md:3495`
-
-### 5. Contagem de controle
-
-Matriz recalculada com `placar_grade.ler` na cópia. `--conferir` retornou 0, com 469 lidas, zero recusas e cabeçalho igual ao derivado. A seção 2 do laudo `ver_c11`, o hash Git da cópia e o selo completo nesta leitura [nao verificado]. O selo completo cria arquivos temporários. `bin/placar_grade.py:69`, `bin/placar_grade.py:215`, `app/docs/GRADE-MESTRA.md:13`, `app/docs/GRADE-MESTRA.md:24`, `bin/tests/test_placar_grade.sh:24`, `app/docs/RELATO.md:19002`
-
-| Balde | EM VOO | BRIEF PRONTO | REGISTRADA | INTERROMPIDA | PARADA | NO AR hoje | Total | Fonte |
-|---|---:|---:|---:|---:|---:|---:|---:|---|
-| ESPINHA-E | 0 | 0 | 42 | 0 | 14 | 21 | 77 | `app/docs/GRADE-MESTRA.md:35` |
-| 20/20 | 1 | 0 | 4 | 0 | 0 | 1 | 6 | `app/docs/GRADE-MESTRA.md:117` |
-| LATERAL-ESTRUTURA | 3 | 0 | 133 | 3 | 19 | 0 | 158 | `app/docs/GRADE-MESTRA.md:138` |
-| INSTRUMENTO | 0 | 0 | 162 | 3 | 14 | 1 | 180 | `app/docs/GRADE-MESTRA.md:301` |
-| UI | 0 | 0 | 33 | 0 | 9 | 0 | 42 | `app/docs/GRADE-MESTRA.md:486` |
-| CEREJA | 0 | 0 | 1 | 0 | 0 | 0 | 1 | `app/docs/GRADE-MESTRA.md:533` |
-| `?` | 0 | 0 | 5 | 0 | 0 | 0 | 5 | `app/docs/GRADE-MESTRA.md:539` |
-| **Total** | **4** | **0** | **380** | **6** | **56** | **23** | **469** | `app/docs/GRADE-MESTRA.md:22`, `app/docs/GRADE-MESTRA.md:24` |
-
-Para o antes = depois, conferir também igualdade por ID e campo, contagem de auxiliares e os indicadores atuais de BO e `resolve`. O «depois» [nao verificado]. `app/docs/GRADE-MESTRA.md:26`, `app/docs/GRADE-MESTRA.md:28`, `app/docs/PROMPTS.md:3495`
-
-### 6. Destino da INVENTARIO-GERADOR c11
-
-- Pelo bloqueio de tabela informado no pedido, **incorporar a integração do inventário a esta obra e superar a parte da c11 que reconhece tabelas Markdown**. Preservar a regeneração após pouso, a retenção da saída diante de fonte inválida e as provas correspondentes, exercitando-as sobre o leitor de dados. O anexo c11 altera a heurística de largura e cabeçalho colado e acrescenta três testes. A cópia local tem outra numeração, com a divisão de colunas em `:50` e a leitura de `sem obra` em `:143`. O RELATO registra o commit `a694289ac` e o despacho do verificador, cujo laudo detalhado está [nao verificado]. Se o veredito foi de aprovação, o aval manda pousar o inventário primeiro e registrar a fonte em dados como fatia pós-pouso. `app/docs/BACKLOG.md:2313`, `app/docs/PROMPTS.md:3495`, `app/docs/RELATO.md:18948`, `app/docs/RELATO.md:19002`, `bin/placar_grade.py:50`, `bin/placar_grade.py:143`, `bin/placar_grade.py:140` (anexo c11), `bin/tests/test_inventario_gerador.sh:807` (anexo c11)
-
-### 7. Leis e cortes
-
-- **L-001/L-002/L-003/L-007/L-123** fundamentam a cura na fonte, a autoridade compartilhada, a contagem pelo leitor real, o escritor único e o padrão `projecao reconstruivel`. **L-004** dá força à condição literal do aval. `app/docs/LEIS.md:59`, `app/docs/LEIS.md:60`, `app/docs/LEIS.md:61`, `app/docs/LEIS.md:62`, `app/docs/LEIS.md:65`, `app/docs/LEIS.md:144`, `app/docs/PLANO-PADROES.md:56`, `app/docs/CORTES.md:461`
-- **L-105/L-106/L-108/L-116** regem pouso próprio do instrumento, dados e docs no commit do marco, handoff depois do marco e prova medida no RELATO. O corte **DOCS-NO-MARCO** nomeia a exceção de `pos_push`. A lista fechada da classe B inclui `app/docs/*.md`, e o JSON proposto cai na classe A pela regra atual de caminho. `app/docs/LEIS.md:131`, `app/docs/LEIS.md:132`, `app/docs/LEIS.md:134`, `app/docs/LEIS.md:152`, `app/docs/CORTES.md:388`, `app/docs/CORTES.md:389`, `app/docs/CORTES.json:499`, `app/docs/CORTES.md:518`, `bin/selo_proporcao.py:110`
-- **GRADE-MESTRA**, **PLACAR-DA-GRADE**, **[nome]-ANDAM-JUNTO**, **GRADE-RESOLVE** com **L-099**, e **RESCALDO-CORTE-1511** fixam, respectivamente, unidade obra, projeções, `fecha BO` e portão, dono ESTRUTURA e lista de paradas. **INVENTARIO-ONLINE** e **GRADE-FONTE-EM-DADOS** fixam regeneração após pouso e os critérios da troca: 469 obras, zero recusas, selo verde, aprovação do verificador e prova no RELATO. `app/docs/PROMPTS.md:2252`, `app/docs/PROMPTS.md:2254`, `app/docs/GRADE-MESTRA.md:8`, `app/docs/PROMPTS.md:2273`, `app/docs/LEIS.md:122`, `app/docs/PROMPTS.md:2371`, `app/docs/PROMPTS.md:3459`, `app/docs/PROMPTS.md:3495`
-
-## 04/12 13:26 · sessao 7efc89e47627 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
-
-A porta `--aplicar` passou a consultar o juiz existente da `GUARDA_COMPETENCIA` antes do censo, do plano e da reversão. Nos testes em memória, 11/2026 chegou ao censo, 09/2026 exportada foi recusada mesmo com lote vazio, e 09/2026 sem exportação na empresa selecionada chegou ao censo. [backfill_fio_morto_e4b.py:302](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/chamados/management/commands/backfill_fio_morto_e4b.py:302) · [test_e4_backfill_guarda_competencia.py:60](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/chamados/tests/test_e4_backfill_guarda_competencia.py:60) [nao verificado]
-
-**RED-CERTO.** Os três testes novos falharam na base pela recusa de janela e passaram com a cura. Passaram também 74 testes de regressão em memória. [r.md:11](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/docs/E4C-F8-FILA-POS-POUSO/porta_c1/r.md:11) [nao verificado]
-
-- **Mutante da janela corrente.** Restaurou `janela_atual` como critério de recusa. Os três testes falharam pela mensagem `corrente=12/2026`. [r.md:44](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/docs/E4C-F8-FILA-POS-POUSO/porta_c1/r.md:44) [nao verificado]
-- **Mutante do predicado copiado.** Consultou diretamente o cadastro da guarda e as exportações. Preservou as saídas, mas os três testes falharam ao verificar que o juiz teve zero chamadas. [r.md:45](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/docs/E4C-F8-FILA-POS-POUSO/porta_c1/r.md:45) [nao verificado]
-
-Ajustei a validação de `MM/AAAA` antes da conversão e retirei os testes que exigiam a janela corrente. O módulo ORM parou na importação de `django.contrib`. O commit ficou pendente pela proibição do despacho. A linha `LEI-AKITA` está no relatório. Apply em banco, DIFF da 11 e certificação pelo Code e pelo opus [nao verificado]. [r.md:9](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/docs/E4C-F8-FILA-POS-POUSO/porta_c1/r.md:9) · [r.md:38](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/docs/E4C-F8-FILA-POS-POUSO/porta_c1/r.md:38) · [r.md:49](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/docs/E4C-F8-FILA-POS-POUSO/porta_c1/r.md:49) [nao verificado]
-
-## 04/12 13:25 · sessao 6f43603aee8b · PUSH-0412 · verificador · origem=Code
-
-RESUMO: verde | proximo: citar as quatro leis no corpo de um commit do range e rodar o portão | onde: bin/tests/test_lei_protege_sitio.sh:200
-leis lidas: L-085, L-112, L-113, L-129
-L-085 | A jornada pertence ao dia de início, inclusive para domingo, feriado, semana e DSR (`app/docs/LEIS.md:117`). | `96dc3ea35` acrescenta o corte inclusivo `ate` às batidas de `turnos_do_colab` (`commits.txt:10`). | RESPEITA (`app/ponto/turnos.py:1870`, `app/ponto/turnos.py:1928`).
-L-112 | O admin declara o início e o dia de plantão, inclusive antes da primeira batida. A data derivada é sugestão (`app/docs/LEIS.md:157`). | `5bfb8cb76` troca a comparação de situação por `esta_desligado(colaborador)` dentro de `julgar_vinculo` (`commits.txt:7`). | RESPEITA (`app/colaboradores/services/vinculo.py:92`, `app/colaboradores/services/desligamento.py:35`).
-L-113 | Exportada recalcula pela via comum fora da guarda, com trilha, TXT anterior intacto e DIFF prévio em ato de frota. A Pauta DP acompanha o ato (`app/docs/LEIS.md:155`, `app/docs/LEIS.md:156`). | `97a6e2e66`, incorporado em `315a4a194`, acrescenta `calcular_devido` em `recalcular_fechamento_mes` (`commits.txt:1`, `commits.txt:2`). | RESPEITA (`app/ponto/services/fechamento.py:613`, `app/ponto/services/fechamento.py:659`).
-L-129 | O colab-dia pertence ao colaborador enquanto ele deve resposta, mesmo com validação disponível ao admin. A Folha lê o fio único da tarefa (`app/docs/LEIS.md:149`). | `34bdaf567`, na mudança recomposta em `94acd67ca`, amplia quando `porta_da_tarefa` publica `dia_do_turno` (`commits.txt:3`, `commits.txt:5`). | RESPEITA (`app/chamados/services/tarefa_do_dia.py:886`, `app/folha/fora_da_folha.py:83`).
-
-L-085 — “hora depois da meia-noite herda o dia em que o plantao COMECOU” (`app/docs/LEIS.md:117`). O diff acrescenta `timestamp__lte=ate`, usa o mesmo recorte no `Max('timestamp')` e aplica o teto à reapresentada. O pareador ainda atribui o dia por `_data_do_turno` e a janela seleciona por `t.data_turno` (`app/ponto/turnos.py:1871`, `app/ponto/turnos.py:1907`, `app/ponto/turnos.py:1923`, `app/ponto/turnos.py:318`, `app/ponto/turnos.py:2008`).
-L-112 — “inclusive antes da primeira batida” (`app/docs/LEIS.md:157`). O diff troca `colaborador.situacao == 'desligado'` por `esta_desligado(colaborador)`, que verifica o mesmo estado. `data_inicio` e `data_ancora` continuam vindo do POST (`app/colaboradores/services/vinculo.py:55`, `app/colaboradores/services/vinculo.py:92`, `app/colaboradores/services/desligamento.py:34`).
-L-113 — “A L-113 VENCE FORA DA GUARDA” (`app/docs/LEIS.md:156`). O diff acrescenta `and not calcular_devido` ao `elif not grava`. A opção calcula o devido em memória na guardada. Escrita e lavratura de `DiaPago` seguem pelo predicado `grava`, com a guarda e a trilha nesse caminho (`app/ponto/services/fechamento.py:613`, `app/ponto/services/fechamento.py:625`, `app/ponto/services/fechamento.py:640`, `app/ponto/services/fechamento.py:659`, `app/ponto/services/fechamento.py:1292`).
-L-129 — “dia em que o colab deve resposta a uma pergunta e do colab” (`app/docs/LEIS.md:149`). O novo `or any(... 'resolver_dia' ...)` só acrescenta `dia_do_turno`. A tarefa dá precedência a `colab`, publica `porta_app` e retorna essa porta antes da ação direta do DP. A Folha lê o `fio` publicado (`app/chamados/services/tarefa_do_dia.py:833`, `app/chamados/services/tarefa_do_dia.py:842`, `app/chamados/services/tarefa_do_dia.py:777`, `app/chamados/services/tarefa_do_dia.py:888`, `app/folha/fora_da_folha.py:91`).
-Atribuições baseadas nos anexos. Patch individual dos commits e efeitos em produção [nao verificado]. [nao verificado]
-
-## 04/12 13:22 · sessao 43bd42abb9b3 · INVENTARIO-GERADOR · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: corrigir o reconhecimento de tabelas e selar os contraexemplos de transição | onde: bin/placar_grade.py:52, bin/placar_grade.py:143
-
-**1. Os dois casos do ver_c10 fecharam com selos que mordem.** Reproduzi as três asserções novas em memória, com entrada e saída de arquivos simuladas. Todas falharam na c10 reconstruída pelo delta e passaram na c11. [app/docs/INVENTARIO-GERADOR/r.md:5] [bin/tests/test_inventario_gerador.sh:810] [bin/tests/test_inventario_gerador.sh:827] [bin/tests/test_inventario_gerador.sh:840]
-
-- **Recusa indevida de auxiliar.** A c10 recusou `R1` e o inventário retornou `75`. Na c11, as variantes de 8 e 10 colunas deram 3 obras, 0 recusas e `--check` com `rc 0`, preservando bytes e mtimes nas saídas simuladas. Repor a inspeção de todo dado auxiliar derruba a asserção. [bin/tests/test_inventario_gerador.sh:823] [bin/tests/test_inventario_gerador.sh:824]
-- **Perda na transição.** A c10 devolveu 0 obras e 0 recusas no primeiro caso. A c11, após `obsoleta` de 8 ou 10 colunas ou `complemento` de 8, diagnosticou `L6 O2: obra sem cabeçalho`. O inventário retornou `75` e preservou a rodada simulada. Repor o `continue` para auxiliares de esquema conhecido derruba a asserção. [bin/tests/test_inventario_gerador.sh:831] [bin/tests/test_inventario_gerador.sh:836] [bin/tests/test_inventario_gerador.sh:144]
-
-**2. Grade real da cópia.** Rodei `ler` sobre `app/docs/GRADE-MESTRA.md`, a fonte que esse parser lê em `app/docs`. A c10 reconstruída bateu com o blob-base do relato. As duas versões devolveram os mesmos registros, na mesma ordem, com **469 obras, 0 recusas e 67 complementos**. A c11 também saiu `rc 0` em `--conferir`. [app/docs/INVENTARIO-GERADOR/r.md:5] [bin/placar_grade.py:4] [bin/placar_grade.py:83] [bin/placar_grade.py:284]
-
-| Balde | EM VOO | BRIEF PRONTO | REGISTRADA | INTERROMPIDA | PARADA | NO AR hoje | Obras | Recusas | Fonte |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| ESPINHA-E | 0 | 0 | 42 | 0 | 14 | 21 | 77 | 0 | `app/docs/GRADE-MESTRA.md:35` |
-| 20/20 | 1 | 0 | 4 | 0 | 0 | 1 | 6 | 0 | `app/docs/GRADE-MESTRA.md:117` |
-| LATERAL-ESTRUTURA | 3 | 0 | 133 | 3 | 19 | 0 | 158 | 0 | `app/docs/GRADE-MESTRA.md:138` |
-| INSTRUMENTO | 0 | 0 | 162 | 3 | 14 | 1 | 180 | 0 | `app/docs/GRADE-MESTRA.md:301` |
-| UI | 0 | 0 | 33 | 0 | 9 | 0 | 42 | 0 | `app/docs/GRADE-MESTRA.md:486` |
-| CEREJA | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | `app/docs/GRADE-MESTRA.md:533` |
-| ? | 0 | 0 | 5 | 0 | 0 | 0 | 5 | 0 | `app/docs/GRADE-MESTRA.md:539` |
-| **Total** | **4** | **0** | **380** | **6** | **56** | **23** | **469** | **0** | `app/docs/GRADE-MESTRA.md:22`, `app/docs/GRADE-MESTRA.md:24` |
-
-**3. A classe segue aberta. Dois bloqueios reproduzidos.**
-
-- **Tabela legítima some pela forma.** Retirei em memória apenas o `|` inicial de cada linha da primeira tabela real, da linha 35 à 113. O renderizador Markdown continuou reconhecendo uma tabela. O parser passou de 469 para **392 obras, 0 recusas e 67 complementos**. Em outra sonda, anexei à grade intacta uma tabela de uma obra com ID novo e sem barras iniciais. A obra sumiu e `--conferir` retornou `0`. A regex exclui essas linhas antes de examinar o cabeçalho. [app/docs/GRADE-MESTRA.md:35] [app/docs/GRADE-MESTRA.md:113] [bin/placar_grade.py:52] [bin/placar_grade.py:108] [bin/placar_grade.py:284] [nao verificado]
-- **O corpo da auxiliar pode gerar recusa falsa ou esconder uma obra inválida.** Usei uma `obsoleta` de 8 colunas com separador, pus o cabeçalho canônico como primeira linha de dados, sem separador depois dele, e pus `ARQUIVADA` com grade `+........` e estado `REGISTRADA` na linha 4. O Markdown reconheceu uma única tabela auxiliar. A c10 deu 0 recusas. A c11 recusou `ARQUIVADA` como `obra sem cabeçalho` e, ao anexar o trecho à grade real em memória, o inventário passou de `rc 0` a `75`. Na direção inversa, deixei o cabeçalho canônico colado com seu separador e pus `O2` com grade `inválida` e estado `DESCONHECIDO`. A c11 devolveu **0 obras e 0 recusas** no trecho. A mesma classificação por campos permite os dois erros. [bin/tests/test_inventario_gerador.sh:831] [bin/placar_grade.py:88] [bin/placar_grade.py:143] [bin/gerar_inventario.py:336] [nao verificado]
-
-**4. Os três mutantes declarados morreram por `AssertionError`.**
-
-| Mutante reexecutado | Asserção que falhou |
-|---|---|
-| Inspecionar toda linha auxiliar | Recusas indevidas de `R1` e `ARQUIVADA`. [app/docs/INVENTARIO-GERADOR/r.md:17] [bin/tests/test_inventario_gerador.sh:823] [bin/tests/test_inventario_gerador.sh:836] |
-| Pular auxiliares de esquema conhecido | `O2` sumiu, com 0 obras e 0 recusas. [app/docs/INVENTARIO-GERADOR/r.md:18] [bin/tests/test_inventario_gerador.sh:836] |
-| Trocar `and` por `or` na largura declarada | `SO-GRADE` e `SO-ESTADO` entraram indevidamente nas recusas, junto com `O2`. [app/docs/INVENTARIO-GERADOR/r.md:19] [bin/tests/test_inventario_gerador.sh:849] |
-
-**5. Demais leitores.** Na grade real, `--placar` e `--cabecalho` produziram bytes iguais entre c10 e c11, com relógio fixo e escrita em memória. `--conferir` deu `0` em ambas. O inventário leu os mesmos 77 registros atuais de ESPINHA-E. `relato.sh` chama o PLACAR e o inventário. Diante de uma recusa, o PLACAR lista o diagnóstico e o inventário retorna `75`, acionando a retenção dessa rodada no RELATO. Foto oficial de 17/11, publicação integral, logs externos e efeito em produção [nao verificado]. [bin/placar_grade.py:267] [bin/placar_grade.py:284] [bin/placar_grade.py:343] [bin/gerar_inventario.py:336] [bin/gerar_inventario.py:443] [bin/relato.sh:112] [bin/relato.sh:117] [bin/relato.sh:160]
-
-**6. Delta.** Zero `try/except` novos nos dois arquivos. Nenhuma ocorrência adicionada de `fallback`, `por enquanto`, `acerta o caso comum` ou `trocar arriscaria quebrar`. Os dois `try/except` do parser já estavam na c10. Vínculo dos blobs ao commit HEAD e ao pai informado [nao verificado]. [CLAUDE.md:11] [bin/placar_grade.py:208] [bin/placar_grade.py:306] [bin/tests/test_inventario_gerador.sh:810] [nao verificado]
-
-_10301 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10308 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
