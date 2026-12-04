@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 14:02** · publicado em **04/12/2026 14:03** (UTC-3)
+> Ultima resposta processada: **04/12/2026 14:12** · publicado em **04/12/2026 14:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 14:12 · sessao 5e16c78cec96 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
+
+A c2 está pronta na cópia para revisão. O placar e o inventário leem o mesmo JSON. `--cabecalho` reconstrói o Markdown inteiro e `--conferir` compara a projeção byte a byte. [Leitor](/home/ronald/wt-codex-grade-fonte-em-dados-135656/bin/placar_grade.py:139) · [Inventário](/home/ronald/wt-codex-grade-fonte-em-dados-135656/bin/gerar_inventario.py:409)
+
+A migração preservou **469 obras, 0 recusas, 487 + 67 complementos e 141 obsoletas**, com os mesmos IDs, campos e ordem. Os totais e o ranking de BO coincidiram, e `resolve` ficou em **14/469**. [Paridade](/home/ronald/wt-codex-grade-fonte-em-dados-135656/app/r.md:8) · [RELATO](/home/ronald/wt-codex-grade-fonte-em-dados-135656/app/docs/RELATO.md:19613)
+
+Os **7 testes focados passaram com a cura**. Os REDs foram observados na base para o placar e na c11 para o inventário. Os mutantes fizeram os respectivos testes falhar ao voltar a ler o Markdown, omitir a segunda obra, conferir só a contagem, aceitar BO numérico sem fonte, pular a regeneração com carimbo novo, ignorar recusas ou reaproveitar o último JSON válido após truncamento. O ensaio do inventário usou histórico e gravação simulados em memória. [REDs e mutantes](/home/ronald/wt-codex-grade-fonte-em-dados-135656/app/r.md:25) [nao verificado]
+
+O selo fechado permanece idêntico à base. O diff exato para o opus está no `r.md`. A restrição de escrita do Git deixou o commit pendente, com a mensagem LEI-AKITA preparada. Inteira, certificação RED-CERTO pelo Code, laudo do opus e regeneração após pouso real **[nao verificado]**. [Selo para o opus](/home/ronald/wt-codex-grade-fonte-em-dados-135656/app/r.md:44) · [Mensagem de commit](/home/ronald/wt-codex-grade-fonte-em-dados-135656/app/msg_commit.c2:1) [nao verificado]
+
+## 04/12 14:05 · sessao fe0d969797b3 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: selar a regressão da ata posicional e preservar suas bordas na pré-marcação | onde: app/ponto/turnos.py:1305
+leis lidas: LEI-AKITA `CLAUDE.md:8` e `CLAUDE.md:57`, L-025 `app/docs/LEIS.md:76`, L-073 `app/docs/LEIS.md:100`, L-084 `app/docs/LEIS.md:116`, L-085 `app/docs/LEIS.md:117`, L-123 `app/docs/LEIS.md:144`.
+
+**Bloqueio — a f14 transforma duas jornadas da ata em uma só.** Reproduzi pela consulta pública, com duas células posicionais sintéticas e consultas dubladas. As batidas gravadas são `S 24/10 22h`, `S 25/10 06h`, `E 25/10 08h`, `S 25/10 16h`. A ata devolve `E/S/E/S`, com dois pares completos. No pai, o mapa põe as duas últimas PKs em **25/10**, e o realizado do juiz dá **480 min em cada dia**. Na f14, as batidas das 06h e 08h recebem `_intra_dur`, as quatro PKs ficam em **24/10**, e o realizado dá **960 min em 24/10**, sem turno em 25/10. A entrada que a ata corrigiu para `E` agora abre `cur` a tempo de o bloco novo inferir a pausa pelos tipos gravados. O carimbo consome as bordas antes que o laço aplique os papéis da ata. `app/ponto/juiz_batida.py:195` · `app/ponto/turnos.py:1305` · `app/ponto/turnos.py:1361` · `app/ponto/turnos.py:1372` · `app/ponto/turnos.py:695` · `app/ponto/turnos.py:2970` · `a217a4fe5:app/ponto/turnos.py:402`
+
+1. **Caso do ver_f11b e RED.** Com a `E 12h` como eco de flush ou como intervalo gravado, a f14 deixa a volta das **08h01 em 25/10**, como entrada do próprio turno, com ida e volta sem `_intra_dur`. Às **26h00**, carimba as duas pontas e mantém a volta em **24/10**. Executei os cinco testes do alvo em memória com cada `turnos.py`. Na f14 passaram **5/5**. No pai, falharam exatamente os dois testes do eco, na asserção do dia, com **24/10 em vez de 25/10**. O pai renovava o prazo a cada `E` gravada. `app/ponto/tests/test_premarcacao_sem_marcos.py:64` · `app/ponto/tests/test_premarcacao_sem_marcos.py:72` · `app/ponto/tests/test_premarcacao_sem_marcos.py:86` · `a217a4fe5:app/ponto/turnos.py:406`
+
+2. **Contraexemplos.** O eco retratado ficou fora do mapa por PK. Dois ecos consecutivos, reconhecidos pelo detector, preservaram a borda **26h00 carimba / 26h01 recusa**, inclusive com um turno fechado antes da entrada efetiva. Um eco reconhecido às **26h05** da entrada efetiva também deixou a volta seguinte, às **09h01**, em **25/10**, sem carimbo. Na ida e na volta do horário de verão, o limite de 26 h deu o mesmo carimbo em UTC e em horário local. Quando a troca caiu *dentro da pausa*, encontrei uma divergência preexistente nos dois hashes: o mesmo vão de **2h30 corridas / 3h30 civis** carimbou em UTC e foi recusado com timestamps locais. `app/ponto/tests/test_premarcacao_sem_marcos.py:92` · `app/ponto/turnos.py:355` · `app/ponto/turnos.py:1308` · `app/ponto/turnos.py:1409` · `app/ponto/turnos.py:1522` · `app/ponto/turnos.py:2905` · `a217a4fe5:app/ponto/turnos.py:412`
+
+3. **Leitores e catraca.** O carimbo chega a `_pares_marcados` e ao realizado. A geometria chega às duas portas do motor, ao turno aberto, ao espelho e ao julgamento de eventos usado pelos signals. A catraca passou **35/35 em cada cópia**, com as mesmas identidades, **9 pareadores e 77 derivações**. Só mudaram três ocorrências, todas registradas: `_pares_marcados` **817→788**, `dia_do_turno_da_batida` **2972→2957** e `julgar_evento_da_batida` **3108→3093**. `app/ponto/turnos.py:732` · `app/ponto/turnos.py:799` · `app/ponto/turnos.py:2259` · `app/ponto/motor_calculo_v2.py:530` · `app/ponto/motor_calculo_v2.py:959` · `app/ponto/services/espelho.py:471` · `app/ponto/signals.py:24` · `app/core/tests/test_medida_turno_do_par.py:262` · `app/core/tests/test_medida_turno_do_par.py:342` · `app/core/tests/test_medida_turno_do_par.py:553`
+
+4. **Escopo e teto.** Comparei as duas árvores byte a byte. `motor_calculo_v2.py` e os **331 arquivos** de `app/escala/` são idênticos. O delta está nos três arquivos indicados abaixo. A comparação por AST encontrou os mesmos blocos `try/except`. A f14 reutiliza `ENVELOPE_FECHO_SEGUNDOS`, já compartilhado com o fechamento e a guarda do C9. Permanecem os valores de 26 h anteriores ao delta, inclusive `MAX_TURNO_MIN`, declarado no motor como alinhado ao envelope do núcleo. `app/ponto/turnos.py:383` · `app/ponto/turnos.py:1423` · `app/ponto/turnos.py:1440` · `app/ponto/turnos.py:1621` · `app/ponto/turnos.py:2591` · `app/ponto/tests/test_premarcacao_sem_marcos.py:72` · `app/core/tests/test_medida_turno_do_par.py:262` · `app/core/tests/test_medida_turno_do_par.py:671` · `app/ponto/motor_calculo_v2.py:204` · `app/ponto/motor_calculo_v2.py:3708` · `app/escala/utils.py:493` · `app/ponto/views.py:388` · `app/chamados/services/disputa_emissao.py:727`
+
+5. **LEI-AKITA.** A ancoragem em `cur["entrada"]` realiza `padrao=juiz unico` para o prazo: a pré-marcação lê a entrada que o pareador abriu. O contraexemplo mostra onde a mesma guarda ainda passa por cima da ata. A presença da linha e o valor literal de `padrao=` no corpo do commit ficam **[nao verificado]**. `app/docs/GLOSSARIO.md:12` · `CLAUDE.md:57` · `app/ponto/turnos.py:1308` · `app/ponto/turnos.py:1372`
+
+Suíte Django com banco, incidência em produção e impacto financeiro **[nao verificado]**. [nao verificado]
 
 ## 04/12 14:02 · sessao c6dfe5417f09 · RESOLVER-F1 · leitura · origem=Code
 
@@ -526,35 +555,4 @@ RESUMO: bloqueia 2 | proximo: corrigir o reconhecimento de tabelas e selar os co
 
 **6. Delta.** Zero `try/except` novos nos dois arquivos. Nenhuma ocorrência adicionada de `fallback`, `por enquanto`, `acerta o caso comum` ou `trocar arriscaria quebrar`. Os dois `try/except` do parser já estavam na c10. Vínculo dos blobs ao commit HEAD e ao pai informado [nao verificado]. [CLAUDE.md:11] [bin/placar_grade.py:208] [bin/placar_grade.py:306] [bin/tests/test_inventario_gerador.sh:810] [nao verificado]
 
-## 04/12 13:21 · sessao c48a55c3fe46 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
-
-A cura da volta c15 está na cópia. O selo classifica a cadeia inteira do shell, lê `executable` em `**kwargs` e acusa valores sem resolução. A porta exige sessão própria, `SIGKILL` alcançável no callback vinculado a `threading.Timer` e `.start()` antes da espera. [Classificação do comando](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_selo_smoke_processo.py:195) · [Prova da porta](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_selo_smoke_processo.py:419)
-
-Os **sete testes novos falharam na base** pelos motivos registrados. Na cópia, **23 testes passaram**, incluindo o teste do neto que mantém o pipe aberto. O censo leu **3.683 fontes e registrou zero acusações**. [Comandos e resultados do RED-CERTO](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:4) [nao verificado]
-
-| Mutante | Regra removida |
-|---|---|
-| `MUT_SELO_SEM_SIGKILL` | Exigência de `SIGKILL` em `killpg`. |
-| `MUT_SELO_SEM_ORIGEM_TIMER` | Origem comprovada em `threading.Timer`. |
-| `MUT_SELO_SEM_START` | Partida do Timer vinculado antes da espera. |
-| `MUT_SELO_SEM_SESSAO_PROPRIA` | Exigência de `start_new_session=True`. |
-| `MUT_SELO_KILL_INALCANCAVEL` | Interrupção da busca quando um desvio pode impedir o `killpg`. |
-| `MUT_SELO_SHELL_SO_PRIMEIRA_PALAVRA` | Análise da cadeia do shell depois da primeira palavra. |
-| `MUT_SELO_KWARGS_EXECUTABLE` | Leitura de `**kwargs`, inclusive de mapas sem resolução. |
-| `MUT_SELO_SEM_VINCULO_TIMER` | Vínculo com o callback que executa o encerramento. Acrescentei este mutante para testar o vínculo isoladamente. |
-
-Os oito retornaram **rc=1 por falha de assert**. [Mutantes e acusações que desapareceram](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:50)
-
-O controle completo retornou **rc=2** porque `node` estava ausente. Os dois mutantes de execução Node e a suíte inteira ficam **[nao verificado]**. A certificação cabe ao Code e ao opus verificador. [Limite da execução local](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:65) [nao verificado]
-
-A restrição de escrita em `.git` deixou o HEAD na base. A mensagem de commit está em [msg_c15.txt](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/msg_c15.txt:5), com `LEI-AKITA` na última linha. [nao verificado]
-
-## 04/12 13:16 · sessao 62b4375f2176 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: aval ! para nomear o vao no motor | onde: app/ponto/motor_calculo_v2.py:2607
-
-A f12 parou no passo 0. A MotorBase compara `0 <= _gap_h <= 6` diretamente. O censo encontrou um único sítio executável para esse limite, com borda inclusiva. [motor_calculo_v2.py](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/motor_calculo_v2.py:2607)
-
-O [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:7) é a única alteração e traz o censo dos sítios e de quem os lê. O RED, os mutantes e as suítes ficam [nao verificado].
-
-_10299 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10301 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
