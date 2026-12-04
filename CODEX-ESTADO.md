@@ -1,7 +1,85 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 10:44** · publicado em **04/12/2026 10:43** (UTC-3)
+> Ultima resposta processada: **04/12/2026 10:50** · publicado em **04/12/2026 10:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 10:50 · sessao ff37c2260362 · INVENTARIO-GERADOR · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e selo, depois opus verificador | onde: bin/placar_grade.py:105
+
+O parser compartilhado volta a recusar com **rc 75**, fonte e linha quando um cabeçalho de obras após uma tabela auxiliar tem delimitador inválido. Uma linha com forma de obra sem cabeçalho válido entra na contagem de recusas do PLACAR e retém o inventário com rc 75. [bin/placar_grade.py:97] [bin/placar_grade.py:129] [bin/gerar_inventario.py:336]
+
+**RED → verde.** Na c7, sem obras válidas ao redor, o PLACAR emitia zero obras e zero recusas. Com `O1` e `O3` válidas, o inventário aceitava a rodada sem `O2`. O terceiro teste mostrou uma obra órfã omitida da contagem. Os três passaram na c8, com controles válidos de 8 e 10 colunas na grade e na foto de teste. [bin/tests/test_inventario_gerador.sh:563] [bin/tests/test_inventario_gerador.sh:618] [nao verificado]
+
+**Mutantes executados em memória.** Todos deram rc 1 nos testes indicados. [nao verificado]
+
+- Isentar o corpo auxiliar da recusa de cabeçalho, aceitar delimitador com outra largura ou ignorar a obra logo após um delimitador inteiramente corrompido derrubou os dois testes de delimitador. [bin/placar_grade.py:99] [bin/placar_grade.py:105] [bin/tests/test_inventario_gerador.sh:610] [nao verificado]
+- Suprimir a contagem da obra órfã ou permitir que ela abra tabela quando seguida de hífens derrubou o teste de obra sem cabeçalho. [bin/placar_grade.py:114] [bin/placar_grade.py:129] [bin/tests/test_inventario_gerador.sh:618] [nao verificado]
+
+**Execução local.** `bash bin/tests/test_inventario_gerador.sh` terminou com **40 OK, rc 0**. O selo do PLACAR também passou. A grade da cópia manteve 469 obras, zero recusas e 67 complementos, com `--conferir` em rc 0. [bin/tests/test_inventario_gerador.sh:1018] [bin/tests/test_placar_grade.sh:220] [app/docs/GRADE-MESTRA.md:22] [bin/placar_grade.py:259]
+
+A desambiguação usa a largura da auxiliar e as linhas seguintes. Quando a sequência tem a mesma forma de dados comuns da auxiliar e nenhuma obra reconhecível, o parser a mantém como dado auxiliar. Foto histórica e publicação efetiva [nao verificado]. [bin/placar_grade.py:103] [bin/tests/test_inventario_gerador.sh:494]
+
+LEI-AKITA: origem=bin/placar_grade.py:81, testemunha=app/docs/GRADE-MESTRA.md:35, RED=bin/tests/test_inventario_gerador.sh:610, quem-mais-le=bin/placar_grade.py:288 e bin/gerar_inventario.py:336, juizes novos=0, padrao=n/a (instrumento)
+
+## 04/12 10:48 · sessao 9df5ef0fcc09 · TELA-LINK-CALENDARIO · construtor · origem=Code
+
+A pílula agora leva a origem da grade exibida. Os detalhes local e GLPI consultam `destino_volta`, com Central ou Meu Atendimento como padrão por perfil. O censo dos 12 pontos e a linha LEI-AKITA estão no [r.md](/home/ronald/wt-codex-tela-link-calendario-103109/app/r.md:29).
+
+**RED observado.** A catraca antiga deixou passar sete variantes. As sete passaram com a cura e voltaram a falhar quando suprimi a verificação de aberturas. A rodada sem ORM passou com 22 testes. [Catraca e fixture](/home/ronald/wt-codex-tela-link-calendario-103109/app/core/tests/test_selo_volta_ao_contexto.py:237) [nao verificado]
+
+**Mutantes da tela.** Emitir o href nu da pílula, restaurar o Voltar direto para a Central ou descartar a query no alias. O percurso Django e esses mutantes ficaram [nao verificado] porque o ambiente falhou ao importar `django.contrib`. [Testes e mutantes](/home/ronald/wt-codex-tela-link-calendario-103109/app/r.md:12) [nao verificado]
+
+A separação do RED ficou em [patch](/home/ronald/wt-codex-tela-link-calendario-103109/app/RED-TELA-LINK-CALENDARIO.patch:1) por causa do veto a `git commit`. A certificação fica com o Code e o Opus verificador. [Registro da entrega](/home/ronald/wt-tela-link-calendario-103109/app/r.md:9) [nao verificado]
+
+## 04/12 10:48 · sessao 84b98e094e92 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar E4C na pista e conferir o RED | onde: ponto/tests/test_e4_carga_paridade.py:129
+
+Corrigi a docstring e o gabarito de X às 03:00 de D+1. Pela L-073, nesse instante só existe a entrada das 19:00 de D. A saída das 07:00 ainda está fora do corte, como no caso das 17:59 com saída às 18:00. O turno segue aberto porque `03:00 < 07:00 + 4 h = 11:00`, e o motivo é `turno_aberto_relogio`. Às 08:00 e às 12:00, a saída já fechou o turno e o fim previsto passou, então o motivo é `None`. `ponto/tests/test_e4_carga_paridade.py:19`, `ponto/tests/test_e4_carga_paridade.py:132`, `docs/LEIS.md:100`, `ponto/tests/test_juiz_unico_eventos.py:1033`.
+
+`aberto[x] == False` e as duas batidas no turno de D são asserções sobre o histórico sem corte. Na casca e no lote, só a consulta de motivos recebe os três instantes. `ponto/tests/test_e4_carga_paridade.py:105`, `ponto/tests/test_e4_carga_paridade.py:113`, `ponto/tests/test_e4_carga_paridade.py:136`.
+
+**Censo de `relogio` em `app/*/tests`.** Nenhum outro teste encontrado exige o **motivo** `relogio` com uma saída registrada depois da consulta. Na matriz D4, os pares das 07:00–11:00 e 08:00–10:00 já fecharam à consulta das 12:00. No vizinho com saída às 12:00 e consulta às 11:59, o painel espera `sem_certidao` com fonte `sem_celula`. O D4 também usa `relogio` como **fonte** para turno aberto. `ponto/tests/test_e4cal_l1_d4_natureza.py:140`, `ponto/tests/test_e4cal_l1_d4_natureza.py:217`, `ponto/tests/test_juiz_unico_eventos.py:1058`, `ponto/status_dia.py:274`.
+
+**RED-CERTO.** Os três testes do E4C passaram na f6 com o gabarito corrigido, usando o ORM em memória do vizinho. O mutante remove `ate=agora` da chamada a `turnos_do_colab` na casca e de `self.turnos` no lote. Aplicadas juntas, as remoções deram duas falhas de asserção, uma por porta, e zero erros. Isoladas, deram uma falha cada. Em todos os REDs, X às 03:00 devolveu `relogio` onde o teste exige `turno_aberto_relogio`. A execução direta parou no import de `django.test`. A rodada Django na pista fica [nao verificado]. `ponto/tests/test_e4_carga_paridade.py:33`, `ponto/tests/test_e4_carga_paridade.py:145`, `ponto/tests/test_juiz_unico_eventos.py:86`, `ponto/turnos.py:2116`, `ponto/turnos.py:3188`.
+
+LEI-AKITA: origem=docs/LEIS.md:100, testemunha=ponto/tests/test_juiz_unico_eventos.py:1033, RED=ponto/tests/test_e4_carga_paridade.py:145, quem-mais-le=ponto/status_dia.py:274 + ponto/tests/test_bug_enc_celulas_forma.py:35, juizes novos=0, padrao=Clock Injection (docs/GLOSSARIO.md:20)
+
+## 04/12 10:45 · sessao 1348d5b08455 · SUITE-POR-IMPACTO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: fechar os escapes de leitura e selar os dois contraexemplos | onde: bin/suite_impacto.py:222
+
+**1. A c8 corrige os casos da c7 por regra geral, com alcance parcial.** Imports estáticos dos executores, inclusive aliases e helpers locais, agora geram `F *`. O decisor consulta `F` exato e `F *` para qualquer arquivo sob `app/`, antes da dispensa de `app/docs/`. A regra independe do nome do teste e da extensão do documento. O selo do ciclo exige que as duas entradas recebam os dois vínculos. `bin/suite_impacto_mapa.py:23–29,86–99,118–161`, `bin/suite_impacto.py:59–61,214–225`, `bin/tests/test_suite_impacto.py:293–301`.
+
+**2. Dois falsos negativos reproduzidos em memória.** Em cada cenário, o diff contém apenas `M app/docs/manual.md`, que muda de `verde` para `vermelho`. O gerador emite zero `F` para o leitor, e o decisor devolve um recorte com o contrato global independente e sem o teste que exigia `verde`. `bin/suite_impacto_mapa.py:118–130`, `bin/suite_impacto.py:214–225,247–255`, `bin/selos_globais_da_volta.txt:1`.
+
+- **Subprocesso.** `getattr(subprocess, 'check_output')(['cat', 'docs/' + 'manual.md'], text=True)` lê o documento. A chamada por `getattr` escapa do reconhecimento de atributos da AST, e o caminho dividido escapa da busca textual. `bin/suite_impacto_mapa.py:19–29,86–99,122–130`.
+- **Markdown sem subprocesso.** `fileinput.input(files=(str(Path('docs') / 'manual.md'),))` entrega o conteúdo ao teste. A API fica fora da lista de leitores, e os componentes separados do caminho deixam o teste sem vínculo. Esse escape persiste com o reconhecimento de subprocessos intacto. `bin/suite_impacto_mapa.py:19–22,122–130`, `bin/suite_impacto.py:218–223`.
+
+**3. Censo estático da cópia, por módulo.** Examinei os 2.509 arquivos `test*.py` sob as 13 `LABELS` da régua. O mapa efetivo da inteira verde e seu inventário pós-quarentena estão [nao verificado]. `bin/regua.sh:23`, `bin/suite_impacto_runner.py:8–14`, `bin/suite_impacto_mapa.py:164–165,244–258`.
+
+- **Subprocessos.** Os **47/47** módulos com chamada direta identificada ao executor receberam `F *`. Entre eles, confirmei **9/9** em que o processo lê fonte da cópia: os três `grep`, mypy, Ruff/Vulture, o Python que importa o módulo da quarentena e os três leitores Node. Zero dos nove ficou sem vínculo. `app/chamados/tests/test_pushdp_assinatura.py:10`, `app/escala/tests/test_tripwire_fase_declarada.py:10`, `app/folha/tests/test_classificar_export.py:224`, `app/core/tests/test_contract_mypy.py:20`, `app/core/tests/test_contract_esmeril.py:20–28`, `app/core/tests/test_esteira_status_verdade.py:21–24`, `app/core/tests/test_sw_offline_fallback.py:23–27,69–72`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:161–164`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:561–573`.
+- **Markdown.** Os **7/7** módulos da régua confirmados como leitores de Markdown da cópia receberam `F *`: diagrama, cron15, rodapé dos tickets, tripwire de lições, guardas do par relâmpago, gestão de HE e vocabulário de pautas. Zero dos sete ficou sem vínculo. `app/core/tests/test_selo_diagrama_do_codigo.py:51–52`, `app/core/tests/test_marca_cron15.py:90`, `app/core/tests/test_selo_rodape_do_tickets.py:122–131`, `app/core/tests/test_tripwire_sem_excecao.py:17–22`, `app/ponto/tests/test_guardas_par_relampago.py:34–40`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:246–261`, `app/pautas/tests/test_contract_vocabulario.py:20,27–38`.
+- **Fora do mapa da régua.** Três auxiliares manuais leem Markdown: `app/chamados/tests/e4b_c4_verificar.py:209`, `app/folha/tests/_inventario_c3_mutantes.py:94` e `app/ponto/tests/par_relampago_mutantes.py:429–432`. Confirmei também nove leitores em `mensageria/nucleo/tests/`: `test_api_perguntar.py:107`, `test_copiloto.py:27`, `test_ia.py:37`, `test_ia_dura.py:27`, `test_procedimento.py:14`, `test_procedimento_responde_primeiro.py:69`, `test_procedimentos_no_prompt.py:37`, `test_prompt_gerado.py:23` e `test_repertorio.py:13`. Os leitores de host seguem pela bateria própria, como o `grep` do prompt e o `git show` do selo LEI-AKITA. Total de leitores indiretos por todos os wrappers do repositório [nao verificado]. `bin/regua.sh:23`, `bin/suite_impacto_host.sh:5–14`, `bin/tests/test_baixa_diferida_host.sh:34`, `bin/tests/test_lei_akita.sh:96–100`.
+
+**4. Os dois mutantes derrubam o selo.** Em memória, com os métodos reais do selo e entradas simuladas, retirar só `subprocess` da tabela produziu seis falhas de subcasos: duas diretas, uma via helper e três contratos reais. Voltar a consultar `F` só para `.py` derrubou os dois subcasos Markdown, vínculo exato e `*`, além dos dois de JSON. Remover literalmente a dispensa de `app/docs/` também derrubou os dois subcasos de Markdown sem leitor. Os métodos ensaiados passaram com a c8 intacta. A execução integral e os `14 failures / 4 errors` do pai são dados informados na pergunta, com reexecução independente [nao verificado]. `bin/suite_impacto_mapa.py:24,129–130`, `bin/suite_impacto.py:218–225`, `bin/tests/test_suite_impacto.py:242–270,347–365`.
+
+**5. Forma e leitores da mudança.**
+
+- **Delta.** Zero `try/except` novo, zero juiz de domínio novo e nenhuma das expressões de remendo da lei nas linhas adicionadas. `usa_executor_externo` é um predicado do gerador. O corpo do commit, inclusive sua linha `LEI-AKITA`, está [nao verificado]. O juiz da cópia rejeita `padrao=.` literal e aceita `padrao=n/a (instrumento)` para os três caminhos do anexo. `CLAUDE.md:11–16,57–71`, `bin/suite_impacto_mapa.py:86–99,129–130`, `bin/suite_impacto.py:214–225`, `bin/tests/test_suite_impacto.py:224–310,336–370,441–444`, `bin/tests/test_lei_akita.sh:150–153,337–365`.
+- **Rota ativa.** `bin/suite.sh --volta` usa o seletor da raiz do próprio script, fixa `SUITE_IMPACTO_VOLTA=1` e filtra os módulos pela régua. `vizinhos_da_volta.py` abre a rota de impacto com `host=True`. A chamada direta sem a variável segue a rota legada, que exclui `app/docs/`. O seletor roda os selos da candidata antes de publicar a decisão. O wrapper de host chama o selo Python alterado, e a régua também enumera esse wrapper. `bin/suite.sh:37,256–283`, `bin/vizinhos_da_volta.py:27–40`, `bin/suite_impacto.py:258–281`, `bin/suite_impacto_host.sh:5–23,26–58`, `bin/tests/test_suite_impacto.sh:4`, `bin/regua.sh:134–145`.
+- **Formato e outros consumidores.** O gerador importa `VERSAO` e grava o cabeçalho v4. Um mapa v3 leva à inteira, assim como um diff que inclua o próprio delta em `bin/`. Replay e estado importam a função `git` do seletor. A volta final explícita roda o gate de host antes da inteira. `bin/suite_impacto_mapa.py:16,190–198`, `bin/suite_impacto.py:18,34–41,93–100,194–212,263–275`, `bin/suite_impacto_replay.py:10`, `bin/suite_impacto_estado.py:9`, `bin/volta_intermediaria.sh:39–50`.
+
+## 04/12 10:44 · sessao 5a9fd8931ba6 · - · - · origem=Ronald (tmux)
+
+**Falso negativo reproduzido em memória.** Um teste sintético verde que executa `getattr(subprocess, 'check_output')(['cat', 'docs/' + 'privado.md'], text=True)` não recebe `F`. O executor não aparece como atributo AST e o caminho chega fragmentado. Alterar apenas esse `.md` produz recorte com o contrato global independente e omite o leitor. Um segundo caso produz o mesmo resultado ao adicionar um `.md` cuja ausência o teste exige via `Path.is_file()`. Passei pelo gerador, pelo parser e pelo decisor reais, com Git e sistema de arquivos simulados. `bin/suite_impacto_mapa.py:19–29`, `bin/suite_impacto_mapa.py:86–99`, `bin/suite_impacto_mapa.py:118–130`, `bin/suite_impacto.py:215–225`, `bin/suite_impacto.py:247–255`.
+
+**Mutantes derrotados em memória.** Remover só `subprocess` da tabela, preservando os demais executores, produziu seis falhas de subcasos, duas diretas, uma via helper e três nos contratos reais. Restringir a consulta `F` a `.py` produziu quatro falhas, incluindo os dois vínculos do Markdown. Remover a dispensa `app/docs/` em si produziu duas falhas no selo de Markdown sem leitor. O código original passou nos métodos ensaiados. `bin/suite_impacto_mapa.py:24`, `bin/suite_impacto.py:218–222`, `bin/tests/test_suite_impacto.py:242–270`, `bin/tests/test_suite_impacto.py:347–365`.
+
+A rota legada chamada diretamente, sem a variável, tem caso existente: uma mudança apenas em `app/docs/TICKETS.md` omite o selo que lê o rodapé. A porta normal `bin/suite.sh --volta` força a rota de impacto e a c8 gera `F *` para esse módulo. `bin/vizinhos_da_volta.py:27–40`, `bin/vizinhos_da_volta.py:126–141`, `bin/selos_globais_da_volta.txt:1–25`, `app/core/tests/test_selo_rodape_do_tickets.py:122–131`, `bin/suite.sh:271–283`.
+
+O juiz de mensagem da cópia rejeita o valor literal `padrao=.` e aceita `padrao=n/a (instrumento)` para os três arquivos do delta. Corpo efetivo do commit [nao verificado]. `CLAUDE.md:57–65`, `bin/tests/test_lei_akita.sh:101–153`, `bin/tests/test_lei_akita.sh:337–365`.
 
 ## 04/12 10:44 · sessao c51ebef54094 · - · - · origem=Ronald (tmux)
 
@@ -492,215 +570,4 @@ A leitura dos consumidores da cópia indica compatibilidade com v3. `vizinhos_da
 
 **Zero `try/except` novos** e zero ocorrências adicionadas de `fallback` ou `por enquanto` nos quatro arquivos do delta. `bin/suite.sh:284` `bin/suite.sh:819` `bin/suite_impacto.py:122` `bin/suite_impacto.py:214` `bin/suite_impacto_mapa.py:58` `bin/tests/test_suite_impacto.py:224`
 
-## 04/12 10:14 · sessao 7428088caf32 · RAZAO-DA-SOBRA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar a suíte Django e encaminhar ao opus verificador | onde: app/ponto/tests/test_razao_sobra_leitores.py:131  
-LEI-AKITA: origem=app/ponto/services/espelho.py:654,1323 | testemunhas=app/api/views.py:1394 + app/relatorios/pdf_espelho.py:525 | juizes novos=0 | padrao=fonte unica (app/docs/GLOSSARIO.md:11)
-
-A API diária lê as entradas abertas publicadas pelo espelho, inclusive FT. O cabeçalho do PDF e a pauta do DP contam apenas as datas com linha impressa. [API](/home/ronald/wt-codex-razao-da-sobra-181451/app/api/views.py:1394) · [PDF](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/pdf_espelho.py:525) · [Pauta](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/dias_em_aberto.py:112) [nao verificado]
-
-Os três FAIL do C15 cobravam zero com `1` gravado. As asserções agora exigem `1` no total mensal e preservam o veto ao aviso diário. FALTA-UM-SIGNIFICADO cobra a regra vigente e conserva suas asserções. A correção recorta os furos publicados pelas linhas do PDF. [Quatro FAIL](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:14) [nao verificado]
-
-**RED-CERTO em memória.** Os três testes falharam no HEAD `af751a211`, passaram com a cura e voltaram a falhar por asserção com seus mutantes:
-
-- **API** — restaurar `turnos_do_colab` e `any(t.aberto)` inverteu o resultado do card nos casos de zero gravado e FT aberta. [RED da API](/home/ronald/wt-codex-razao-da-sobra-181451/app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:13)
-- **Cabeçalho** — copiar a lista e a contagem da janela inteira fez o PDF exibir `2 dia(s)` para um único aberto impresso. [RED do cabeçalho](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_razao_sobra_c11_sem_banco.py:250)
-- **Furo** — copiar `datas_furo_apurado` sem recorte recolocou hoje na lista do PDF. [RED do furo](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_razao_sobra_c11_sem_banco.py:279)
-
-Passaram 36 testes do recorte sem Django e 35 da catraca estrutural, após atualizar sete referências de linha herdadas da c5/c6. A suíte Django e a certificação ficam **[nao verificado]**. [Verificação](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:31) [nao verificado]
-
-O censo encontrou outra derivação diária no GET de justificativas, que monta sua lista pela paridade das batidas. [Achado](/home/ronald/wt-codex-razao-da-sobra-181451/app/api/views.py:2045) · [Laudo completo](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:1)
-
-## 04/12 10:11 · sessao 0fa2a3bc508f · INVENTARIO-GERADOR · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: corrigir e testar a perda silenciosa de obras após tabela auxiliar | onde: bin/placar_grade.py:95
-
-**1. Alcance da cura e contagem.** A c7 cura a linha de dados que imita cabeçalho dentro de uma auxiliar, desde que a linha seguinte não pareça um delimitador válido. Em memória, confirmei isso com 2, 3, 4, 7, 8, 9, 10, 11 e 20 colunas. A classe inteira ainda tem um contraexemplo. Uma auxiliar cujo próprio cabeçalho é `| id | balde | dado |`, seguido de delimitador válido, continua classificada como obra e gera `colunas=3`. Uma linha do corpo seguida de células só de hífens também pode abrir uma tabela espúria. Os dois casos reproduzem na base e na c7. [bin/placar_grade.py:90–116]
-
-Rodei os parsers das duas cópias sobre os arquivos reais. As listas completas de obras, recusas e complementos coincidiram. [bin/placar_grade.py:70–79] [bin/placar_grade.py:140–143] [nao verificado]
-
-| Fonte | c7, obras / recusas / complementos | Base, obras / recusas / complementos |
-|---|---:|---:|
-| `app/docs/GRADE-MESTRA.md` | 469 / 0 / 67 | 469 / 0 / 67 [app/docs/GRADE-MESTRA.md:22–26] [bin/placar_grade.py:140–143] |
-| `app/docs/BACKLOG.md` | 0 / 0 / 0 | 0 / 0 / 0 [app/docs/BACKLOG.md:728–729] [bin/placar_grade.py:94–116] |
-| `app/docs/RELATO.md` | 0 / 0 / 0 | 0 / 0 / 0 [app/docs/RELATO.md:78–79] [bin/placar_grade.py:94–116] |
-| `PLACAR.md` derivado em memória e relido | 0 / 0 / 0 | 0 / 0 / 0 [bin/placar_grade.py:266–299] [bin/relato.sh:112] |
-
-**2. Mutantes.** A morte de cada mutante do `r.md` da c7 está [nao verificado]. O relatório disponível na cópia é da c6. O `37 OK` é o resultado informado pela sessão. O selo completo cria e apaga arquivos, então executei em memória as asserções dos três casos de tabela, com o parser e as projeções reais. A c7 passou nos três. A base e a variante sem proteção do corpo auxiliar morreram na asserção da linha 527. A variante sem rejeição do delimitador morreu na linha 560. A variante que aceita delimitador de outra largura passou nos três casos. O teste de delimitador inválido também troca **os dois** delimitadores da fixture, deixando sem prova o cenário de tabela inválida seguida de uma válida. [app/docs/INVENTARIO-GERADOR/r.md:3] [bin/tests/test_inventario_gerador.sh:3–8] [bin/tests/test_inventario_gerador.sh:471–560] [bin/placar_grade.py:92–98] [nao verificado]
-
-**3. Consumidores.** Na grade real, `--conferir` deu rc 0 nos dois lados. O cabeçalho derivado e o corpo do PLACAR coincidiram em memória, com o carimbo excluído e a mesma entrada vazia para o censo. `relato.sh:112` gera o PLACAR e converte falha em rc 1. A linha 161 informa o rc do gerador de inventário, que usa o parser na grade e na foto. BACKLOG e RELATO entram no inventário pela leitura de referências. `gerar_backlog_topo.py` tem leitor próprio e produziu a mesma saída nos dois lados, com 324 obras abertas. Foto histórica e publicação efetiva [nao verificado]. [bin/placar_grade.py:157–168] [bin/placar_grade.py:195–210] [bin/placar_grade.py:237–255] [bin/relato.sh:112] [bin/relato.sh:117–161] [bin/gerar_inventario.py:336–358] [bin/gerar_inventario.py:386–411] [bin/gerar_inventario.py:443–446] [bin/gerar_backlog_topo.py:11–43]
-
-**4. Perda silenciosa que bloqueia.** Cabeçalhos canônicos de 8 e 10 colunas com delimitador válido foram lidos pelos dois parsers, inclusive logo após uma auxiliar. Com delimitador inválido nessa mesma posição, sem linha em branco, a base deu rc 75 e a c7 devolveu **0 obras e 0 recusas**. Repeti com `O1` válida antes da auxiliar e `O2` válida sob o cabeçalho afetado. A base reteve a rodada com rc 75 e `espinha_da_grade` da c7 devolveu só `O1`, sem diagnóstico. A conferência de ESPINHA-E vazia deixa passar essa perda parcial. [bin/placar_grade.py:83–116] [bin/gerar_inventario.py:336–350]
-
-**5. Delta.** Zero `try/except` novos e nenhuma das expressões de remendo listadas na Lei Akita nas linhas adicionadas. A mudança está no parser compartilhado e no selo. [CLAUDE.md:11–13] [bin/placar_grade.py:75–116] [bin/tests/test_inventario_gerador.sh:494–527] [bin/tests/test_inventario_gerador.sh:949]
-
-## 04/12 10:07 · sessao a2b3b194bec1 · E4C-F8-FILA-POS-POUSO · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: medir a comp 11 com a sonda | onde: app/chamados/management/commands/backfill_fio_morto_e4b.py:302
-
-O `--aplicar` da E4b recusa a competência 11/2026 em 04/12, antes do censo e da reversão. O dia 29/10 cai na comp 11 para qualquer corte permitido. Em 04/12, a competência corrente é 12/2026 ou 01/2027, conforme o corte da empresa. `--hoje` só altera LISTA e DRY. (`app/ponto/janelas.py:10–33`, `app/ponto/janelas.py:50–63`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:297–316`)
-
-O BACKLOG registra a fatia e o pouso da F8. O RELATO identifica col407 como `passivo_sem_linha` e registra a #51727 como respondida sem validação ou materialização. A cópia de `PROMPTS.md` termina no aval das 09:55. A linha do aval `F8-PASSIVO-0412-1000`, o laudo de 04/12 com os três bloqueios e o estado atual da #51727 no banco ficam [nao verificado]. (`app/docs/BACKLOG.md:1334`, `app/docs/BACKLOG.md:2385`, `app/docs/RELATO.md:4754`, `app/docs/RELATO.md:6169`, `app/docs/PROMPTS.md:3482`)
-
-### 1. Quem classifica e quem diz se o dia segura a folha
-
-- **Passivo.** `tarefa_do_dia()` publica a razão por instância. `_fatos_das_perguntas()` inclui a pergunta no conjunto `passivo` quando `DecisaoPergunta.linhas_da_projecao_sem_linha()` encontra `respondida_em` ou `validada_em` na projeção sem linha correspondente ao mesmo ato e instante, com `ato_em <= agora`. `_pela_decisao()` retorna `('passivo_sem_linha', None)` para esse conjunto, salvo quando a leitura do fio oferece validação administrativa sem validação vigente. Nessa exceção sai `aguarda_validacao`. A sequência vazia é suficiente para faltar a linha de uma resposta carimbada, mas o juiz também reconhece lacunas em sequências que já têm outros atos. (`app/chamados/services/tarefa_do_dia.py:147–166`, `app/chamados/services/tarefa_do_dia.py:443–486`, `app/chamados/services/tarefa_do_dia.py:934–944`, `app/chamados/models.py:4738–4770`)
-- **C6.** A autoridade é `chamados.juizes.pergunta_viva()`. Na tarefa, `expor_admin()` exige `viva_c6` para expor a pergunta. O ramo do marco normal chama `_pela_decisao()` diretamente para a pergunta escolhida. Assim, `C6=True` descreve o caso informado e participa da exposição administrativa, enquanto a razão `passivo_sem_linha` vem da lacuna apontada pela E1. (`app/chamados/juizes.py:919–951`, `app/chamados/services/tarefa_do_dia.py:283–298`, `app/chamados/services/tarefa_do_dia.py:336–368`, `app/chamados/services/tarefa_do_dia.py:668–685`)
-- **Folha.** `folha.fora_da_folha.dias_que_seguram()` responde pela retenção diária por `furo_espelho`. Ela usa `classificar_export()` para identificar quem ficou fora do TXT por esse motivo e `motivos_retencao_celula(..., com_dias=True)` para identificar os dias. O vigia da E4b consome esse mesmo mapa; o retrato da folha também chega a ele por `fora_da_folha()`. A chamada usada na auditoria de 04/12 fica [nao verificado]. (`app/folha/fora_da_folha.py:115–174`, `app/folha/fora_da_folha.py:200–206`, `app/folha/retrato_folha.py:1270–1275`, `app/chamados/services/vigia_fio.py:569–583`)
-
-### 2. Porta existente, reversão e alcance
-
-- **Porta e modos.** `backfill_fio_morto_e4b` lê `passivo_sem_linha` nas instâncias da tarefa e planeja `registrar_decisao`. Sob a trava, chama `DecisaoPergunta.registrar(linhas_da_projecao_sem_linha(...))`. Sem `--competencia` roda em LISTA. Com `--competencia` e sem `--aplicar`, roda em DRY e desfaz a transação. A flag de escrita é `--aplicar`. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:85–103`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:161–164`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:270–314`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:434–455`)
-- **Reversão e trilha.** Com lote executável, grava e relê a fotografia anterior em `logs/FIO-E0-V4-E4B/reversao_e4b_*.json` por padrão, sob a trava e antes do primeiro ato. A reversão da decisão imutável é por ato compensatório. O stdout traz `DIA` e `DIFF` por colaborador, com ato, resultado, campos alterados e valores da apuração antes/depois. A linha `RESPOSTA` guarda o motivo da cópia e tem `ato_por_id=NULL`. O JSON identifica obra, instante e colaboradores, sem campo de operador. O usuário `sistema` é passado ao ramo de materialização. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:59–68`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:161–169`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:352–375`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:464–492`, `app/chamados/services/foto_e4b.py:187–206`, `app/chamados/models.py:4623–4628`, `app/chamados/models.py:4760–4769`)
-- **Alcance da #51727.** O escritor cobre a forma do passivo. A execução em 04/12 é barrada pela competência corrente. Para entrar no plano ordinário, o dia ainda precisa aparecer como `sem_porta` no `censo_alcance`, a tarefa precisa devolver a razão para aquele PK, e a competência do dia precisa estar aberta, com entrega revalidada sob a trava. O estado atual desses filtros para a #51727 fica [nao verificado]. O `backfill_decisoes_pergunta` só mede as linhas de resposta/validação faltantes, e `estoque_ato_x_coluna` é de leitura. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:79–103`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:302–343`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:382–404`, `app/chamados/management/commands/backfill_decisoes_pergunta.py:1–13`, `app/chamados/management/commands/estoque_ato_x_coluna.py:1–19`)
-
-### 3. Sonda para a competência 11/2026
-
-A sonda conta a razão publicada por `tarefa_do_dia`, uma vez por pergunta, e cruza o par colaborador/dia com o mapa de retenção. `timezone.localtime()` fornece o relógio e o dia civil da consulta. O dia impresso é `data_evento`, que já é um `DateField` com a data do turno. Sintaxe conferida em memória. Execução Django e totais reais [nao verificado]. O Python usa uma transação `READ ONLY` e imprime em stdout. O próprio `bin/sonda_leitura.sh` atualiza arquivos em `logs/`, razão pela qual o wrapper ficou sem execução nesta leitura. (`app/chamados/services/tarefa_do_dia.py:259–262`, `app/chamados/services/tarefa_do_dia.py:934–944`, `app/chamados/models.py:2910–2915`, `app/folha/fora_da_folha.py:125–174`, `bin/sonda_leitura.sh:121–135`, `bin/sonda_leitura.sh:235–250`)
-
-```python
-from django.db import connection, transaction
-from django.utils import timezone
-
-from chamados.models import PerguntaDisputa
-from chamados.services.tarefa_do_dia import carga_da_tarefa, tarefa_do_dia
-from colaboradores.models import Colaborador, Empresa
-from folha.fora_da_folha import dias_que_seguram
-from ponto.janelas import janela_fechamento
-
-EMPRESAS = (2, 3, 4)
-MES, ANO = 11, 2026
-
-
-def imprimir_empresa(empresa, agora):
-    # Janela por empresa: app/ponto/janelas.py:54.
-    ini, fim = janela_fechamento(MES, ANO, empresa)
-    perguntas = {
-        pk: (cid, dia, motivo, tipo)
-        for pk, cid, dia, motivo, tipo in PerguntaDisputa.objects.filter(
-            colaborador__empresa_id=empresa.pk,
-            data_evento__range=(ini, fim),
-        ).values_list('pk', 'colaborador_id', 'data_evento', 'motivo', 'tipo_resposta')
-    }
-    pares = sorted({(cid, dia) for cid, dia, _, _ in perguntas.values()})
-    total = 0
-    if pares:
-        colabs = Colaborador.objects.select_related('empresa').in_bulk(
-            {cid for cid, _ in pares}
-        )
-        carga = carga_da_tarefa(list(colabs.values()), ini, fim, agora)
-        # Retenção diária do TXT: app/folha/fora_da_folha.py:125.
-        retencoes = dias_que_seguram(empresa, MES, ANO, hoje=agora.date())['dias']
-        dias_retidos = {
-            (cid, item['data'])
-            for cid, (_, dias) in retencoes.items()
-            for item in dias
-        }
-        for cid, dia in pares:
-            # Classificação oficial: app/chamados/services/tarefa_do_dia.py:934.
-            tarefa = tarefa_do_dia(colabs[cid], dia, agora, carga=carga)
-            pks = {
-                linha['pergunta_id']
-                for linha in tarefa['instancias']
-                if linha['razao'] == 'passivo_sem_linha'
-            }
-            segura = 'sim' if (cid, dia) in dias_retidos else 'nao'
-            for pk in sorted(pks):
-                _, _, motivo, tipo = perguntas[pk]
-                print(
-                    f'empresa={empresa.pk} colab={cid} dia={dia.isoformat()} '
-                    f'pergunta={pk} tipo_resposta={tipo} motivo={motivo} segura_folha={segura}'
-                )
-                total += 1
-    print(f'TOTAL empresa={empresa.pk} passivo_sem_linha={total}')
-
-
-with transaction.atomic():
-    with connection.cursor() as cursor:
-        cursor.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')
-    agora = timezone.localtime()
-    empresas = Empresa.objects.in_bulk(EMPRESAS)
-    for empresa_id in EMPRESAS:
-        imprimir_empresa(empresas[empresa_id], agora)
-```
-
-### 4. Efeito sobre a #51727
-
-- **Em 04/12, zero alterações pelo comando.** A recusa de `--aplicar` acontece antes de montar o lote. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:297–316`)
-- **Se o ramo `registrar_decisao` fosse alcançado com o estado informado**, acrescentaria uma `DecisaoPergunta` com `pergunta_id=51727`, `ato=RESPOSTA`, `ato_em=respondida_em` original, `ato_texto=resposta_colab` já existente, `ato_por_id=NULL`, `resposta_mantem_validacao=True` e o motivo `projecao sem linha na sequencia (anterior a E1 ou carimbo sem ato)`. Com `validada_em` vazio, o ramo geraria só essa decisão. Neste chamador a linha usa `entrada_origem='ato'` e `entrada_em` do banco. Se encontrar a célula, o escritor também insere um `EventoCelula` de outbox. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:161–164`, `app/chamados/models.py:4623–4628`, `app/chamados/models.py:4668–4671`, `app/chamados/models.py:4734–4769`, `app/chamados/models.py:5098–5136`, `app/chamados/models.py:3824–3843`, `app/ponto/portas/celula.py:998–1008`)
-- **A resposta original fica preservada.** O ramo chama `registrar()` sem gravar a projeção da `PerguntaDisputa`, preservando texto, instante, validação e materialização. Com texto legível, a razão passa a `aguarda_validacao`, com ação do admin se houver porta alcançável. O teste de âncora terminal registra a decisão e ainda retorna `segue_sem_porta`. Para a #51727, liberação efetiva e delta na apuração ficam [nao verificado]. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:161–164`, `app/chamados/models.py:5066–5072`, `app/chamados/models.py:5098–5121`, `app/chamados/services/tarefa_do_dia.py:174–177`, `app/chamados/services/tarefa_do_dia.py:818–823`, `app/chamados/tests/test_e4_passivo.py:57–72`, `app/docs/BACKLOG.md:1334`)
-
-## 04/12 10:00 · sessao d62f0354459e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code rodar a bateria com Django e conferir RED e mutantes antes do Opus final | onde: app/ponto/tests/test_juiz_unico_eventos.py:453
-
-### Casos e cura
-
-- **Exclusão.** Competência vira no dia 21. Escala 08h–17h até 20/11 e 19h–07h com pausa 22h–23h a partir de 21/11. Com E às 22h de 20/11 e S às 21h de 21/11, os dois turnos reivindicam a S. A leitura sob trava usa a mesma união da correção e guarda os dois dias antes do delete. Mesmo com falha injetada apenas no julgamento pós-delete, a exclusão relavra novembro e dezembro. [Caso e asserções](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/tests/test_juiz_unico_eventos.py:416) · `app/ponto/turnos.py:3082`, `app/ponto/registro_batida.py:373`.
-- **Painel e D4.** Na escala 19h–07h, com E às 05h e S às 12h de 24/10, o painel consultado às 11h59 mostra **23/10, encerrado, sem certidão**. Na escala 08h–17h, com única E às 18h, o D4 às 16h mostra **previsto, sem batida**. O painel passa a fornecer a mesma carga ao mapa, ao encerramento e ao D4, com corte inclusivo em `agora`. [Casos e asserções](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/tests/test_juiz_unico_eventos.py:1058) · `app/core/services/painel_op.py:327`, `app/ponto/status_dia.py:273`, `app/ponto/turnos.py:3190`.
-- **Retratação.** Na escala 08h–17h, com E às 08h, S às 11h e motivo ativo cadastrado, retratar às 12h tira a S da apuração, desfazer às 13h recompõe o par e retratar às 14h com a cópia antiga tira a S de novo. Repetir às 15h preserva o carimbo das 14h e a trilha. A ação humana e os dois comandos S84 chegam à linha relida sob trava. A resposta humana e o contador do apply leem o resultado da gravação. Se a linha sumiu antes da releitura, a ação humana informa que a marcação não foi encontrada. [Casos e asserções](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/tests/test_juiz_unico_eventos.py:848) · `app/ponto/registro_batida.py:287`, `app/ponto/services/retratar_humano.py:172`, `app/ponto/management/commands/passivo_disputa_retro.py:161`, `app/ponto/management/commands/diff_passivo_s84.py:79`.
-
-### RED e mutantes
-
-Na base `e28a87753`, os cinco testes novos produziram **6 falhas de asserção e 0 erros**. Na ponta, passaram os cinco. Cada um dos sete mutantes abaixo produziu **1 falha de asserção, 0 erros e rc 1**. [Executor e mutantes](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/ponto/tests/juiz_unico_eventos_mutantes.py:166).
-
-| Mutação aplicada em memória | Asserção que falhou | [nao verificado]
-|---|---|
-| Voltar a devolver só o dia do mapa para a marca viva | Novembro ficou fora da relavra. `app/ponto/tests/test_juiz_unico_eventos.py:436` |
-| Tirar `ate=agora` do mapa do painel | A entrada apareceu em 24/10. `app/ponto/tests/test_juiz_unico_eventos.py:1074` |
-| Deixar o painel chamar o D4 sem passar a carga | O histórico foi carregado duas vezes. `app/ponto/tests/test_juiz_unico_eventos.py:1076` |
-| Tirar `ate=agora` da leitura de turnos do D4 | O dia apareceu como `aberto` antes da primeira marca. `app/ponto/tests/test_juiz_unico_eventos.py:1089` |
-| Repor o retorno pela cópia na ação humana | A S continuou viva depois do terceiro ato. `app/ponto/tests/test_juiz_unico_eventos.py:877` |
-| Repor a guarda pela cópia no apply S84 | A marca ficou viva no apply. `app/ponto/tests/test_juiz_unico_eventos.py:928` |
-| Repor a guarda pela cópia no diff S84 | A marca ficou viva no ensaio. `app/ponto/tests/test_juiz_unico_eventos.py:928` |
-
-### Vereditos da bateria
-
-| Bateria | Resultado |
-|---|---|
-| `ponto.tests.test_juiz_unico_eventos` | **45 passaram, 1 erro de ambiente** no teste que importa `django.db` real. O recorte em memória passou **45/45**. `app/ponto/tests/test_juiz_unico_eventos.py:453` |
-| `core.tests.test_medida_turno_do_par` e `ponto.tests.test_contract_no_batida_date` | **35/35 e 10/10** com `SimpleTestCase` substituído por `unittest.TestCase` em memória. O registro B1 aponta para a mesma expressão, agora na linha 3104. `app/core/tests/test_medida_turno_do_par.py:343`, `app/ponto/turnos.py:3104`, `app/ponto/tests/test_contract_no_batida_date.py:533` |
-| `ponto.tests.test_feriado_um_juiz`, `ponto.tests.test_porta_batida`, suítes Django do painel e da retratação | Execuções tentadas e bloqueadas pelos imports do Django. Os casos reais do painel, D4 e retratação com fronteiras em memória passaram acima. `app/requirements.txt:13`, `app/ponto/tests/test_feriado_um_juiz.py:750`, `app/ponto/tests/test_porta_batida.py:14`, `app/core/tests/test_e4_7iii_lote_d4.py:20`, `app/ponto/tests/test_porta_retratar_batida.py:17` |
-| Ruff e diff | **Ruff 0.17.4 verde** em `app/` com o `ruff.toml` da raia. `git diff --check` verde. `app/ruff.toml:1` |
-
-### Quem mais lê
-
-| Função | Chamadores e efeito |
-|---|---|
-| `julgar_evento_da_batida` | `apagar` usa os dias vivos na relavra. Núcleo e cartório leem o antes/depois pelos sinais e pelo save. A revisão C13 lê a união para proteger a faixa. `app/ponto/registro_batida.py:373`, `app/ponto/signals.py:24`, `app/ponto/signals.py:124`, `app/ponto/turnos.py:3119`, `app/ponto/services/par_relampago_na_lista.py:336` |
-| `CargaDaJanela.dia_das_batidas` e `_d4_em_lote` | O painel é o leitor do método com corte. `montar_painel_operacional` usa o resultado nas linhas, consumidas pelas duas views do painel. `app/core/services/painel_op.py:330`, `app/core/services/painel_op.py:236`, `app/core/views.py:611`, `app/core/views.py:636` |
-| `status_dos_dias_lavrados` | Leem o D4 singular, o painel, os dois pontos do calendário, o espelho, o relatório de furos e a API. `app/ponto/status_dia.py:218`, `app/core/services/painel_op.py:336`, `app/colaboradores/services/calendario.py:151`, `app/colaboradores/services/calendario.py:684`, `app/ponto/services/espelho.py:170`, `app/relatorios/furos.py:129`, `app/api/views.py:1484` |
-| `anotar` | Retratação lê o resultado opcional. Restauração, foto, desfazer, flip, aprovação, justificativas, vínculo de pergunta, regularização externa e medição usam a porta com o retorno padrão. `app/ponto/registro_batida.py:331`, `app/ponto/registro_batida.py:350`, `app/ponto/registro_batida.py:395`, `app/ponto/services/retratar_humano.py:204`, `app/ponto/services/flip_batida.py:47`, `app/ponto/views.py:491`, `app/ponto/views.py:1867`, `app/ponto/services/justificativa.py:202`, `app/ponto/services/justificativa.py:497`, `app/chamados/services/acoes_chamado.py:54`, `app/chamados/services/materializacao.py:1663`, `app/chamados/services/regularizacao_ext.py:157`, `app/ponto/management/commands/medir_p95_juiz_unico.py:96` |
-| `retratar_batida`, `retratar` e os dois `Command.handle` S84 | A porta atende ação humana, geofence, apply e diff. A view usa a resposta de `retratar`. No apply, o resumo lê o resultado da porta. No diff, `diff_frota.medir` chama a mutação que usa a mesma porta. `app/ponto/services/retratar_humano.py:172`, `app/chamados/services/acoes_chamado.py:277`, `app/ponto/views.py:3464`, `app/ponto/management/commands/passivo_disputa_retro.py:161`, `app/ponto/management/commands/passivo_disputa_retro.py:175`, `app/ponto/management/commands/diff_passivo_s84.py:82`, `app/ponto/management/commands/diff_passivo_s84.py:87` |
-
-Concorrência com banco real, custo em produção e impacto financeiro efetivo [nao verificado]. A certificação fica com Code e Opus. `../.claude/skills/cura-e-selos/SKILL.md:35`.
-
-LEI-AKITA: origem=`app/ponto/turnos.py:3082`, `app/ponto/status_dia.py:273`, `app/ponto/registro_batida.py:287`, testemunha=`app/ponto/registro_batida.py:373`, `app/core/services/painel_op.py:330`, `app/ponto/services/retratar_humano.py:172`, RED=`app/ponto/tests/juiz_unico_eventos_mutantes.py:166`, quem-mais-le=censo acima, juizes novos=0, padrao=juiz unico / escritor unico (`app/docs/GLOSSARIO.md:12`).
-
-## 04/12 09:55 · sessao f836c2fae861 · RAZAO-DA-SOBRA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: alinhar o aberto diário da API e o recorte do cabeçalho do PDF com a publicação do espelho | onde: app/api/views.py:1512, app/relatorios/pdf_espelho.py:502
-
-**1. Quem deriva o aberto diário?** O espelho julga os períodos normais e de FT juntos e publica as entradas abertas por dia. O calendário lê `datas_em_aberto` para a palavra do dia. O rodapé **Abertos** conta dias com `status='aberto'` do D4, inclusive dias em andamento com todas as saídas registradas. É outra pergunta. `app/ponto/services/espelho.py:426,573,654,808` · `app/colaboradores/services/calendario.py:583,714,796` · `app/ponto/status_dia.py:280` · `app/templates/colaboradores/partials/_calendario_grade.html:191`
-
-**2. Os quatro RED mordem?** Os quatro passaram na cópia atual e falharam por asserção ao executar, em memória, as funções originais do pai com os testes atuais. Os dez mutantes ensaiados para essas regras também falharam por asserção. `app/chamados/tests/e4_catracas.py:4` · `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:202,227,249` · `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:14`
-
-| RED | Falha observada no pai |
-|---|---|
-| FT no espelho e no PDF | A FT já aparecia. O teste acusou duas chamadas ao juiz, com uma esperada. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:219,225` |
-| Zero gravado, online indisponível | Com gravado `0`, a linha do espelho, a observação do PDF e o contador de dias ainda acusavam aberto. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:233,246` |
-| Calendário lê a FT publicada | O dia já saía aberto pelo caminho antigo. A chamada ao espelho ficou em zero. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:259,270,271` |
-| Trava do TXT | A trava seguiu o online nos dois sentidos e também foi atribuída ao colaborador sem registro. `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:17,21,59` |
-
-**3. TXT e zero gravado.** Com gravado `0` × online `1`, a trava de turno aberto sai e o registro pode receber o carimbo. Com gravado `3` × online `0`, a trava barra o carimbo. Sem registro, o online fica fora dessa trava e o ID fica fora da seleção do carimbo. A inclusão no TXT segue o `status` do item. O teste confirma os três vereditos e a seleção do primeiro ID. `app/folha/export.py:934,939,947` · `app/folha/views.py:220,225,250,271` · `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:59`
-
-**4. Quem mais lê?** Na mesma competência, tela, ficha e resumo mensal da API leem `turnos_abertos` do espelho. O zero gravado limpa a lista e os avisos por turno na competência. Furos e saídas órfãs ainda podem compor `datas_em_aberto`. `app/ponto/views.py:162` · `app/templates/ponto/espelho.html:90,199` · `app/colaboradores/services/ficha.py:200,206` · `app/api/views.py:1433,1665` · `app/relatorios/cartao_pela_celula.py:345` · `app/ponto/services/espelho.py:1323` · `app/ponto/services/dia_decidido.py:351`
-
-- **Bloqueio 1 — API diária.** A API calcula `dias[].turno_aberto` pela geometria. A execução isolada das expressões devolveu total mensal `0` e `turno_aberto=True` no dia, enquanto o espelho publica `realizado_aberto=False` para a competência. `app/api/views.py:1443,1512,1561` · `app/ponto/services/espelho.py:1323`
-- **Bloqueio 2 — PDF.** A observação lê as entradas publicadas, mas as linhas terminam ontem e o cabeçalho copia a lista da janela pedida. Reproduzi em memória um turno de hoje já fora de curso. A c6 contou **1 dia em aberto** no cabeçalho com a linha de hoje ausente. O pai contou **0** nesse caso. A pauta do DP também lê essa lista do PDF. `app/relatorios/pdf_espelho.py:255,502,522,697,869` · `app/ponto/services/dias_em_aberto.py:112`
-
-**5. Diff c6.** **0** `try` novos, **0** `except` novos e **0** ocorrências adicionadas de termos de remendo como `remendo`, `gambiarra`, `fallback`, `workaround` ou `por enquanto`. Saiu **1** ocorrência de `por enquanto`. O `try/except` do calendário já estava no pai. `app/colaboradores/services/calendario.py:579,584` · `app/folha/export.py:935` no pai.
-
-Incidência em produção, gravação real do carimbo e renderização no app **[nao verificado]**.
-
-_10214 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10219 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
