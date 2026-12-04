@@ -1,7 +1,91 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 09:39** · publicado em **04/12/2026 09:39** (UTC-3)
+> Ultima resposta processada: **04/12/2026 09:42** · publicado em **04/12/2026 09:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 09:42 · sessao b671f69cb0d2 · INVENTARIO-GERADOR · construtor · origem=Code
+
+RESUMO: verde | proximo: Code reproduzir o selo e os mutantes e encaminhar ao opus verificador | onde: bin/placar_grade.py:94
+
+O parser compartilhado reconhece o cabeçalho de obra pelas colunas da grade e acompanha o corpo da tabela auxiliar. Um separador inválido após um cabeçalho de obra fora desse corpo encerra a leitura com rc 75. [bin/placar_grade.py:83] [bin/placar_grade.py:94] [bin/gerar_inventario.py:337]
+
+- **RED-CERTO.** Na c6d, `| id | balde | dado |` fez grade, foto e PLACAR saírem 75, apontando a linha seguinte da auxiliar. Na c6c e na c7, os três saíram 0. O teste compara bytes e mtimes da rodada e o conteúdo do PLACAR, exceto o carimbo de medição. Também cobre uma linha auxiliar que repete as dez colunas do cabeçalho de obra. [bin/tests/test_inventario_gerador.sh:494] [nao verificado]
+- **Recusa preservada.** Com delimitador inválido no cabeçalho de obra, grade, foto e PLACAR saíram 75, com stdout vazio e `sem fonte: <fonte>:6` no stderr. A rodada ficou intacta mesmo com uma segunda tabela válida. [bin/tests/test_inventario_gerador.sh:530]
+- **Mutantes mortos.** Restaurar a decisão pelo prefixo `id | balde` fez o caso de três colunas voltar a 75. Remover apenas a guarda do corpo auxiliar fez o caso de dez colunas voltar a 75. Remover o bloco de recusa fez o caso do delimitador inválido sair 0 e falhar no selo. [bin/placar_grade.py:94] [bin/tests/test_inventario_gerador.sh:527] [bin/tests/test_inventario_gerador.sh:560]
+- **Selo inteiro na cópia.** `bash bin/tests/test_inventario_gerador.sh` saiu 0 com **37 casos verdes**. O `--conferir` da GRADE-MESTRA contou 469 obras e zero linhas não lidas. O delta final contém o parser e o selo, com zero `try` ou `except` novos. [bin/tests/test_inventario_gerador.sh:944] [bin/placar_grade.py:239] [bin/placar_grade.py:75]
+
+O RELATO chama o PLACAR e registra a retenção quando o gerador falha. O BACKLOG-TOPO tem leitor próprio. Produção, foto oficial de 17/11 e certificação pelo Code e pelo opus ficam [nao verificado]. [bin/relato.sh:112] [bin/relato.sh:161] [bin/gerar_backlog_topo.py:11]
+
+LEI-AKITA: origem=bin/placar_grade.py:94, testemunha=bin/tests/test_inventario_gerador.sh:494 e bin/tests/test_inventario_gerador.sh:530, RED=linha de dados de tabela auxiliar provoca rc 75 na c6d, quem-mais-le=bin/relato.sh:112 e bin/relato.sh:161, bin/gerar_backlog_topo.py:11 (leitor próprio), juizes novos=0, padrao=Architectural Invariants + Fitness Functions [app/docs/GLOSSARIO.md:14]
+
+## 04/12 09:42 · sessao fbf1fd9724fd · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code rodar a suite com Django e certificar os REDs | onde: app/ponto/tests/test_juiz_unico_eventos.py:424
+
+### Curas e REDs
+
+Os três testes novos passaram na cópia. Na base, produziram seis falhas de asserção e zero erros. Os cinco mutantes F4p também caíram por asserção. A certificação fica com o Code e o opus verificador. `app/ponto/tests/juiz_unico_eventos_mutantes.py:73`, `:151`, `:321`.
+
+| Caso | Cura e mutante |
+|---|---|
+| A saída de 24/10 passa de 21h para 21h01. A PK continua nos turnos de 23 e 24/10. | O evento reúne os dias de todos os turnos que reivindicam a PK, antes e depois. O teste exige a lavra de outubro e novembro. O mutante remove essa união e sobra apenas novembro. `app/ponto/turnos.py:3095`, `app/ponto/tests/test_juiz_unico_eventos.py:305`, `app/ponto/tests/juiz_unico_eventos_mutantes.py:154`. |
+| Previsto 08h–17h, entrada 08h, saída 18h. O dia está aberto às 17h59 e encerra às 18h. | Singular, janela e `CargaDaJanela` passam `ate=agora` à carga histórica, que inclui a marca no instante exato. Três mutantes retiram o corte, um por caminho. O da carga também antecipa a publicação do D4 no painel. `app/ponto/turnos.py:2058`, `:2116`, `:3002`, `:3186`, `app/ponto/tests/test_juiz_unico_eventos.py:901`, `app/ponto/tests/juiz_unico_eventos_mutantes.py:158`. |
+| Duas cópias vivas da saída são usadas às 12h e às 13h. | A guarda usa a linha relida sob a trava de `anotar`. A segunda chamada preserva o carimbo das 12h, a trilha única e um único agendamento de lavra. O mutante volta a consultar a cópia do chamador e grava 13h. `app/ponto/registro_batida.py:285`, `:328`, `app/ponto/tests/test_juiz_unico_eventos.py:796`, `app/ponto/tests/juiz_unico_eventos_mutantes.py:167`. |
+
+A entrada `E` obsoleta do explicador saiu do registro. Restaurá-la em memória faz `test_registro_por_sitio` falhar com zero sítios novos e uma entrada obsoleta. A catraca de medidas atualizou apenas a linha congelada de `julgar_evento_da_batida`. `app/chamados/services/explicador.py:76`, `app/ponto/tests/test_contract_no_batida_date.py:534`, `app/core/tests/test_medida_turno_do_par.py:343`.
+
+### Vereditos locais
+
+- **Ruff** passou na árvore `app/` com o `ruff.toml` da raia. `app/ruff.toml:3`.
+- **`test_juiz_unico_eventos`** teve 40 de 41 casos aprovados. O caso restante parou ao importar `django.db`. `app/ponto/tests/test_juiz_unico_eventos.py:424`.
+- **`test_medida_turno_do_par` e `test_contract_no_batida_date`** passaram, 35 e 10 testes respectivamente, com `SimpleTestCase` substituído por `unittest.TestCase` apenas em memória. A execução com Django fica [nao verificado]. `app/core/tests/test_medida_turno_do_par.py:109`, `app/ponto/tests/test_contract_no_batida_date.py:6`.
+- **`test_feriado_um_juiz`, `test_porta_batida` e os testes Django do painel** foram invocados e ficaram bloqueados por dependências Django ausentes. O D4 real foi exercitado em memória no RED de encerramento. `app/ponto/tests/test_feriado_um_juiz.py:15`, `app/ponto/tests/test_porta_batida.py:14`, `app/core/tests/test_painel_op_turno_aberto_ancora.py:11`, `app/core/tests/test_painel_op_turno_pelo_juiz.py:17`, `app/core/tests/test_e4_7iii_lote_d4.py:20`, `app/core/tests/test_e4_7iii_painel_e_presenca.py:27`, `app/ponto/tests/test_juiz_unico_eventos.py:920`.
+
+### Quem mais lê
+
+| Função tocada | Chamadores diretos de produção |
+|---|---|
+| `julgar_evento_da_batida` | Julgamento do save, signals de exclusão, porta `apagar` e guarda de reapresentação. `app/ponto/turnos.py:3117`, `app/ponto/signals.py:24`, `:124`, `app/ponto/registro_batida.py:369`, `app/ponto/services/par_relampago_na_lista.py:336`. |
+| `dia_encerrado_motivo` | `dia_encerrado` e reconciliador de chamados. `app/ponto/turnos.py:2037`, `app/chamados/reconciliador.py:1235`. |
+| `dias_encerrados` | Par completo, prévia de feriado, cartório, emissão retroativa e supra-juiz. Os dois chamadores que fornecem turnos já os carregam com `ate=agora`. `app/ponto/turnos.py:2148`, `app/colaboradores/services/feriado_do_posto.py:473`, `:479`, `app/ponto/services/cartorio.py:1186`, `app/ponto/management/commands/emitir_furo_retroativo.py:63`, `app/ponto/management/commands/supra_juiz.py:121`. |
+| `CargaDaJanela.dias_encerrados` | D4 do painel e leitor do status lavrado. `app/core/services/painel_op.py:334`, `app/ponto/status_dia.py:274`. |
+| `retratar_batida` | Retratação humana, recusa fora do posto e comandos de passivo. `app/ponto/services/retratar_humano.py:175`, `app/chamados/services/acoes_chamado.py:277`, `app/ponto/management/commands/passivo_disputa_retro.py:164`, `app/ponto/management/commands/diff_passivo_s84.py:82`. |
+| `anotar` | Retratação, restauração, foto, aprovação, justificativas, flip, ações de chamado, vínculo de pergunta, regularização externa e comando de medição. `app/ponto/registro_batida.py:328`, `:346`, `:391`, `app/ponto/views.py:491`, `:1867`, `app/ponto/services/justificativa.py:202`, `:497`, `app/ponto/services/retratar_humano.py:203`, `app/ponto/services/flip_batida.py:47`, `app/chamados/services/acoes_chamado.py:54`, `app/chamados/services/materializacao.py:1663`, `app/chamados/services/regularizacao_ext.py:157`, `app/ponto/management/commands/medir_p95_juiz_unico.py:96`. |
+
+Impacto e p95 ficam para a sessão [nao verificado].
+
+LEI-AKITA origem=app/ponto/turnos.py:2058,:2116,:3097,:3186 e app/ponto/registro_batida.py:290 | testemunha=app/ponto/tests/test_juiz_unico_eventos.py:305,:796,:901 | RED=app/ponto/tests/juiz_unico_eventos_mutantes.py:151 | quem-mais-le=censo acima | juizes novos=0 | padrao=juiz único
+
+## 04/12 09:40 · sessao aa0ee3232147 · RAMO2-HERANCA-VAO · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: sem vez | onde: app/ponto/motor_calculo_v2.py:2607
+
+### Contagem da sonda
+
+As referências a `q.md` contam as linhas do texto enviado a partir do primeiro `OBRA:`.
+
+| Métrica | Resultado | Fonte |
+|---|---:|---|
+| Colaboradores | 640 | `q.md:70` |
+| Pares | 44.935 | `q.md:71` |
+| Vãos não negativos | 44.297 | `q.md:74`, `q.md:50–54` |
+| Vãos de 0 a 6 h, inclusive | 18.081 | `q.md:72` |
+| Vãos em `[21.540, 21.600)` s | 1 | `q.md:73` |
+| Vãos de exatamente 21.600 s | 0, inferido pela ausência da chave | `q.md:55–56`, `q.md:64–75` |
+| Vãos em `[21.600, 21.660)` s | 0, inferido pela ausência da chave | `q.md:58–59`, `q.md:64–75` |
+| `colab_21600s:<pk>` | Nenhuma linha | `q.md:55–57`, `q.md:64–75` |
+
+Os zeros pressupõem que o bloco raspado preserva todas as linhas de contagem. O script só cria essas chaves quando incrementa o contador e imprime todas as chaves criadas. A integralidade da saída original e o hash Git da cópia ficam [nao verificado]. `q.md:55–65`
+
+### Comparação com o MotorBase
+
+**A subtração coincide quando usa os mesmos dois instantes. A sequência de pares pode divergir.** A sonda subtrai a saída do par anterior da entrada do seguinte em segundos. O motor faz a mesma subtração entre seus períodos, divide por 3.600 e inclui 6 h exatas na herança de `data_jornada`. A RAMO2-LEI-A registra o limite estrito de menos de 6 h. `q.md:50–63`, `app/ponto/motor_calculo_v2.py:2600–2623`, `app/docs/CORTES.md:657`
+
+- **Bordas dos períodos.** A sonda ordena as batidas de cada turno fechado e as toma duas a duas, inclusive dentro do turno. O adaptador gera um período pelas bordas `t.entrada` e `t.saida` e entrega as pausas em separado. O motor também filtra tipos e duplicatas, usa parâmetros próprios no pareamento e pode substituir períodos da geometria por um período definido pela ata. Se a entrada desse período estiver ausente do mapa do juiz de turno, o laço ainda a processa e usa a data civil como ponto de partida. `q.md:42–50`, `app/ponto/adaptador_motor.py:29–45`, `app/ponto/motor_calculo_v2.py:494–533`, `app/ponto/motor_calculo_v2.py:712–718`, `app/ponto/motor_calculo_v2.py:974–989`, `app/ponto/motor_calculo_v2.py:2546–2554`, `app/ponto/motor_calculo_v2.py:2600–2608`
+- **Abertos e janela.** A sonda descarta turnos abertos e compara os pares restantes na sequência do colaborador, na janela de 21/08 a 03/12/2026 por `data_turno`. Um período aberto pode receber a herança no motor, mas deixa `_prev_fim = None` para o seguinte. O estado reinicia a cada `calcular_mes`, e a checagem do vão ocorre antes do filtro por competência. `q.md:36–50`, `app/ponto/turnos.py:2005–2009`, `app/ponto/adaptador_motor.py:37–43`, `app/ponto/motor_calculo_v2.py:2581–2582`, `app/ponto/motor_calculo_v2.py:2600–2632`
+- **Segundos e fuso.** A sonda subtrai os `timestamp` diretamente. O motor chama `localizar` nas duas pontas, convertendo valores com fuso e interpretando valores sem fuso como hora local. A configuração da cópia usa `America/Sao_Paulo` com `USE_TZ=True`. A busca da batida correspondente à ata usa uma chave por minuto, mas as bordas aceitas recuperam o timestamp da batida com os segundos e microssegundos. `q.md:45–51`, `app/config/settings/base.py:94–96`, `app/ponto/motor_calculo_v2.py:28`, `app/ponto/motor_calculo_v2.py:73–79`, `app/ponto/motor_calculo_v2.py:620–636`, `app/ponto/motor_calculo_v2.py:663–672`, `app/ponto/motor_calculo_v2.py:2606`, `app/ponto/motor_calculo_v2.py:2623`
+
+Quantidade de vãos de 6 h exatas efetivamente avaliados pelo MotorBase em produção, colaboradores envolvidos e efeito na apuração: [nao verificado].
 
 ## 04/12 09:39 · sessao db106e200a31 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
 
@@ -328,114 +412,4 @@ Ruff com o `ruff.toml` da raia deu **rc 0** nos arquivos alterados e em toda `ap
 
 LEI-AKITA: origem=app/ponto/registro_batida.py:284 e app/ponto/management/commands/medir_p95_juiz_unico.py:88, testemunha=app/ponto/services/fechamento.py:1997 e app/ponto/registro_batida.py:54, RED=app/r.md:14, quem-mais-le=app/r.md:22, juizes novos=0, padrao=escritor unico.
 
-## 04/12 08:39 · sessao a3227730114a · LOGS-APAGADOS · leitura · origem=Code
-
-RESUMO: achado 7 | proximo: recuperar os originais e o material do censo | onde: app/docs/RELATO.md:5489
-
-**Dos sete caminhos, só `quadro.md` é lido diretamente pelos selos e scripts identificados.** Os seis `.txt` são citados como origem dos requisitos. A ausência do quadro produz `casos ESTRUTURA sem obra: nao medido (GRADE-RESOLVE)` no placar. A conferência local da grade passou com 469 obras lidas, zero rejeitadas e `resolve preenchido 14/469`. A próxima inteira e o hash do snapshot ficam [nao verificado]. Nenhum arquivo foi criado, editado ou apagado. `bin/tests/test_placar_grade.sh:2–20,128–133,207–218`, `bin/tests/test_disjuntor.sh:2,30–36`, `bin/tests/test_turno_do_par_estado.sh:2–4,17–28`, `bin/tests/test_leitores_de_chave.sh:2–5,28–44`, `bin/placar_grade.py:131–146,215–233`, `app/docs/GRADE-MESTRA.md:22–29`.
-
-| Caminho | Selo ou leitor e checagem efetiva | Fonte escrita e recuperação |
-|---|---|---|
-| `logs/AVAIS-1313/grade_resolve.txt` | `test_placar_grade.sh` confere as linhas inteiras `resolve preenchido 0/5`, `1/5` e `1/7` no PLACAR e `1/5` no cabeçalho da fixture. O numerador exclui vazio, `?`, `-`, `n/a` e `[nao verificado]`, sem distinguir maiúsculas. O denominador é o total lido. A checagem de `sem obra` usa o quadro. `bin/tests/test_placar_grade.sh:57,126–133,186,191–205`, `bin/placar_grade.py:44,124–146,183–188,266`. | **FALTA-FONTE do aval inteiro.** `app/docs/PROMPTS.md:2273–2273` resume o aval. `app/docs/BACKLOG.md:795–795` registra o passo 0 e as saídas esperadas. `app/docs/RELATO.md:5579–5579` registra o despacho. |
-| `logs/AVAIS-1313/placar_da_grade.txt` | `test_placar_grade.sh` exige `obras lidas: 5` e `nao lidas: 1`, rejeição de `OB-INV`, grade espaçada de `OB-INT` em `78%`, trava `OB-PAR` em `83%`, linha de `OB-VOO`, linha do balde A e contagem literal de casas cheias. A grade normalizada deve casar com `[+~.]{9}`. Sem a inválida, o cabeçalho deve dar `5/4`, normalizar o balde B e remover `999`. Tirar mais uma obra dá `4` e faz `--conferir` falhar. Na grade real, `--conferir` exige zero rejeitadas, soma de estados = soma de baldes = lidas, e igualdade do cabeçalho entre marcadores com o derivado. O selo também verifica a chamada, a raspagem, o `git add` e a lista de arquivos do commit em `relato.sh`. `bin/tests/test_placar_grade.sh:54–77,207–218`, `bin/placar_grade.py:46–47,97–109,191–195,215–233`, `bin/relato.sh:109–112,138–147,156–157`. | **FALTA-FONTE do aval inteiro.** Resumo em `app/docs/PROMPTS.md:2254–2254` e registro da entrega em `app/docs/BACKLOG.md:2538–2538` e `app/docs/RELATO.md:5684–5693`. O relato cita critérios `(a)` e `(e)` de publicação. |
-| `logs/AVAIS-1313/ramos_andam_junto.txt` | `test_placar_grade.sh` cobre o item 1. Reconhece o cabeçalho de 8 ou 10 colunas e, com 10, exige `fecha BO` igual a `?` ou casamento integral com `(\d+) \((.*\S.*)\)`. Aceita `censo`, `livre` e `?` sozinhos, ou `lei`, `arquivo congelado` e `colisao com` seguidos de espaço e identificação. O estado de 10 colunas precisa ser um dos seis, inteiro ou seguido de espaço. A fixture exige 5 obras, 1 rejeitada, 4 de 6 linhas medidas, somas `2, 3, 4, 0, 0, 0` na ordem dos estados e ordenação `4, 3, 2, 0`, com `(compl.)`. Complementos de 10 colunas entram na soma e na tabela de medidos, fora da contagem de obras. A fixture de rejeitos exige 6 lidas e 12 rejeitadas. Trocar `3 (mapa HJ)` por `?` faz `--conferir` falhar. `bin/placar_grade.py:39–43,54–66,75–120,149–158,267–271`, `bin/tests/test_placar_grade.sh:115–125,162–189`. | **FALTA-FONTE do aval inteiro.** `app/docs/GRADE-MESTRA.md:8–8` descreve os itens 1 e 2. `app/docs/RELATO.md:5580–5581` registra despachos dos itens 3a, 3b e 4, sem transcrever o aval. |
-| `logs/disjuntor/contrato.txt` | `test_disjuntor.sh` exercita hooks e trilhas com fixtures. C1 confere `DISPARO contexto 150000 tokens`, handoff + `PAREI: ! CLEAR`, expiração em 10 min e adiamento sob trava. B1 exige `permissionDecision: deny`, trilha de 30 min sem arquivo novo e aviso `TaskStop`. B2 está retirado. B3 verifica a primeira reprovação, `--merge-obra` com rc 3 enquanto parada e liberação com `DESENHO` válido. B4 verifica `ctx 151k 7d 80%`, aviso com 99% e passagem nessa cota, mais a escada e o `PAREI: ! COTA` quando acionada pela fala. Há também casos de anexo, chave, trilha e mutantes. `bin/tests/test_disjuntor.sh:42–51,123–153,211–244,262–308,339–397,496–557,576–625,669–735,1667–1688`. | **FALTA-FONTE do contrato inteiro.** `app/docs/PROMPTS.md:1695–1695` registra o aval inicial e pede um contrato. `app/docs/PROMPTS.md:1697–1700` registra complementos. `app/docs/BACKLOG.md:1177–1178` resume a obra. `bin/disjuntor.py:2–47` descreve o comportamento implementado. |
-| `logs/motor_turno/piloto/contrato.txt` | `test_turno_do_par_estado.sh` procura o import `from turno_do_par_estado import`, a composição `tpar_txt,` e o caminho do mesmo medidor usado pela catraca. Exige os dois números iguais aos comprimentos das listas e zero ilegíveis. `range` com passo 3 e `zip` sem fatia preservam o contador. Um pareador de passo 2 soma `+1`, inclui `novo/par.py::pares` e gera a linha iniciada por `` \| `novo/par.py::pares` \| A1 \| ``. Medidor quebrado gera `_indisponivel:`. A catraca compara com os números **9 e 80**, os critérios, as identidades e as linhas registrados no próprio teste. `bin/tests/test_turno_do_par_estado.sh:21–71`, `app/core/tests/test_medida_turno_do_par.py:111–112,514–527,552–580`. | **FALTA-FONTE do contrato inteiro do piloto.** `bin/turno_do_par_estado.py:4–7` resume os itens 1–2. `app/docs/PROMPTS.md:1964–1964` resume o aval de critério que tem outro caminho. `app/docs/BACKLOG.md:2441–2441` menciona cinco linhas de contrato e `app/docs/RELATO.md:6893–6893` aponta para `logs/motor_turno/contrato.txt`. |
-| `logs/TIPO-NA-FONTE/contrato.txt` | `test_leitores_de_chave.sh` exige, no JSON de produção, ao menos um `LEITOR` de `orfas` em `leitor_celula.py` e um `ESCRITOR` em `cartorio.py`. Para `--contar-crus`, exige número positivo na árvore real e o padrão `reconhecidos >= N; lacunas [0-9]* (por tipo: apelido [0-9]*, chave_dinamica [0-9]*, copia_inteira [0-9]*, RETURNS [0-9]*)`. Chaves ausentes ou removidas dão rc 1 nomeado. Sintaxe ruim e `PARAMS` sem sítio dão rc 2. Também confere produção versus testes, formas e papéis dos acessos, lacunas de apelido/`RETURNS`, zero sintético com rc 0 e o mutante de `dna_versao`. `bin/tests/test_leitores_de_chave.sh:48–72,79–152,186–205,230–265`. | **Contrato de cinco itens por inteiro no documento**, em `app/docs/RELATO.md:5918–5923`. O item 4 remete ao texto vigente no `.txt`. A identidade byte a byte com o arquivo apagado fica [nao verificado]. `bin/leitores_de_chave.py:18–41` contém a especificação técnica da ferramenta. |
-| `logs/GRADE-MESTRA/resolve/quadro.md` | `sem_obra()` lê o quadro em UTF-8, aceita a substituição por `PLACAR_QUADRO_RESOLVE` e captura o primeiro casamento de `^\W*sem obra: (\d+)\s*$` com `re.M`. Só o número capturado entra no placar. O selo usa `- sem obra: 7` e confere com `grep -qx` a saída `casos ESTRUTURA sem obra: 7 (logs/GRADE-MESTRA/resolve/quadro.md)`. Quadro ausente ou sem linha compatível dá `nao medido (GRADE-RESOLVE)`. `bin/placar_grade.py:131–146,266`, `bin/tests/test_placar_grade.sh:115,127–133`. | **FALTA-FONTE do quadro inteiro e do comando de geração.** O escritor registrado é o **Codex censo sobre `a0bf6e78e`**, com saídas `resolve.tsv` e `quadro.md`. O RELATO registra a linha histórica `sem obra: 2` e as contagens, sem preservar a chamada. O `printf` do selo gera a fixture de 7. `placar_grade.py --placar` escreve o PLACAR e `--cabecalho` escreve o cabeçalho da grade. Comando exato de regeneração fora de prod: [nao verificado]. `app/docs/BACKLOG.md:795–795`, `app/docs/RELATO.md:5489–5489,5499–5499`, `bin/tests/test_placar_grade.sh:128–131`, `bin/placar_grade.py:198–212,244–285`. |
-
-**SHA-256 sem checagem aplicável.** Os selos acima comparam saídas, estruturas, contagens e códigos de retorno. Para o quadro, o leitor usa a captura da regex. Nenhum desses caminhos de execução compara um digest dos sete arquivos. `bin/tests/test_placar_grade.sh:54–77,115–133,182–218`, `bin/tests/test_disjuntor.sh:1667–1688`, `bin/tests/test_turno_do_par_estado.sh:21–71`, `bin/tests/test_leitores_de_chave.sh:39–62,79–152`, `bin/placar_grade.py:135–146`.
-
-### Texto disponível para os seis `.txt`
-
-**`grade_resolve.txt` — resumo copiado de `app/docs/PROMPTS.md:2273–2273`.**
-
-```text
-- 14/11 10:4x GRADE-RESOLVE (logs/AVAIS-1313/grade_resolve.txt): instrumento so leitura, Codex censo caso BO/ata x obra; atras do censo feriado/prazo e do lote pelo-efeito; selo placar_grade imprime resolve N/456 e casos ESTRUTURA sem obra; BACKLOG GRADE-RESOLVE
-```
-
-**`placar_da_grade.txt` — resumo copiado de `app/docs/PROMPTS.md:2254–2254`.**
-
-```text
-- 13/11 21:0x PLACAR-DA-GRADE (logs/AVAIS-1313/placar_da_grade.txt): bin/placar_grade.py le GRADE-MESTRA, escreve PLACAR.md publicado pelo bin/relato.sh e o cabecalho da grade; RED + selo; complemento de GRADE-MESTRA
-```
-
-**`ramos_andam_junto.txt` — registro dos itens 1–2 copiado de `app/docs/GRADE-MESTRA.md:8–8`.**
-
-```text
-> [nome]-ANDAM-JUNTO (14/11, logs/AVAIS-1313/ramos_andam_junto.txt item 1): as tabelas ESPINHA-E, 20/20 e LATERAL-ESTRUTURA e os complementos sob FIO-E0-V4-E1-ENTRADAS e O54 ganham `fecha BO` (quantas perguntas/unidades com dono ESTRUTURA dos lotes BO-[nome]-1311 e HJ a obra fecha, com a fonte; `?` = nao medido) e `portao` (lei <qual> | arquivo congelado <qual> | colisao com <obra em voo> | censo | livre; `?` = nao medido). O placar soma `fecha BO` por estado (complemento de 10 colunas entra so nessa soma). REGRA DA VAGA VAZIA (item 2): sem obra elegivel na ordem vigente, a vaga vai ao ramo de `portao` livre com maior `fecha BO`, censo fechado e `git diff --name-only` sem arquivo comum com raia de agente vivo; teto 1 ramo de negocio ao lado da espinha + a raia wt-ui; o ramo pousa pequeno (uma classe por pouso) e cede a vez na trava de teste quando a espinha chega.
-```
-
-**`logs/disjuntor/contrato.txt` — registro histórico do aval inicial copiado de `app/docs/PROMPTS.md:1695–1695`.**
-
-```text
-| 30/10 22:5x | **aval: DISJUNTOR-E-CLEAR-RAPIDO (instrumento; substitui o PREPARA-CLEAR e o disjuntor anteriores): C1 CLEAR-RAPIDO no hook_stop_fila1 (gatilho 150k tokens do contexto principal; no 1o fim de marco depois: SO bin/handoff_sessao.sh + `PAREI: ! CLEAR`; libera 10 min; sem SessionStart clear o proximo Stop da `siga`; nunca no meio de DIFF/apply). C2 disjuntores com linha no ESTADO e logs/sessao/disjuntor.log: B1 agente gastando tokens sem arquivo novo 15 min -> PreToolUse nega e TaskStop; B2 > 3 `siga` em 1 h sem commit/arquivo -> hook libera; B3 3a reprovacao do opus na mesma obra -> pergunta de DESENHO no topo; B4 cota semanal pela status line (>=75% nega agente novo salvo construtor/verificador da obra em curso; >=85% fecha o marco e PARA). Contrato + 1 volta Codex antes; selo com mordida por disjuntor; medidas no ESTADO; pouso proprio no 1o vao. PROIBIDO cerimonia entre gatilho e PAREI, esperar > 10 min, disjuntor no meio de DIFF/apply, mexer em config do Code alem da status line.** | obra DISJUNTOR-E-CLEAR-RAPIDO; construtor ao lado |
-```
-
-**`logs/motor_turno/piloto/contrato.txt` — resumo dos itens 1–2 copiado de `bin/turno_do_par_estado.py:4–7`.**
-
-```text
-Aval CRITERIO-CATRACA-MOTOR-TURNO (logs/motor_turno/aval_criterio_catraca.txt): contador 1 'pareadores fora do juiz
-do par' = criterio A1 + sitios nomeados; contador 2 'derivacoes de dia fora do juiz do turno' = B1 + os mesmos
-nomeados; A2-A1 e B2-B1 publicados 'a classificar pela regra', fora da catraca. O contrato do instrumento [nao verificado]
-(logs/motor_turno/piloto/contrato.txt itens 1-2) manda publicar os dois numeros com a lista arquivo::funcao.
-```
-
-**`logs/TIPO-NA-FONTE/contrato.txt` — contrato escrito copiado de `app/docs/RELATO.md:5918–5923`.**
-
-```text
-CONTRATO-DE-INSTRUMENTO bin/leitores_de_chave.py <modelo.campo> <chave> (aval TIPO-NA-FONTE item 1, 12/11):
-1. QUEM CHAMA: todo brief de obra que toca CelulaDia.ata/dna (CENSO-ANTES-DA-VAGA deixa de ser prosa); a saida vai anexa ao brief do construtor.
-2. QUEM ESPERA: o construtor (e o preverif), que recebe a lista arquivo:linha:funcao LEITOR/ESCRITOR por chave.
-3. FALHA/LIMITE: por AST so em .py de producao (testes em secao separada); subscript, .get, setdefault, pop, desempacotamento, apelido de variavel de ata/dna; template/JS fora do AST declarados como nao cobertos; chave sem resultado = rc 1 com a chave nomeada, nunca lista vazia calada; arquivo que nao parseia = rc 2. [nao verificado]
-4. MEDIDA: censo das 72 chaves da ata e das chaves do dna publicado no RELATO (contagem por chave, escritores, leitores); bin/leitores_de_chave.py e DIMENSAO (cota inferior: reconhecidos >= N; lacunas M por tipo), nunca catraca nem prova de completude; a catraca acessos_crus_ata (so encolhe, meta 0) mora no ACESSOR do item 3, como tripwire de execucao na suite (aval TIPO-ITEM1-E-DIMENSAO 12/11 18:3x; texto vigente em logs/TIPO-NA-FONTE/contrato.txt).
-5. QUEM DESLIGA: Ronald (instrumento so sai por corte dele); selo de host bin/tests/test_leitores_de_chave.sh morde mutante (chave conhecida com 0 resultado -> rc!=0).
-```
-
-## 04/12 08:32 · sessao bd1274b25309 · WRAPPER-N-VAGAS · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: obter a linha de comando executada no host às 08:10:01–08:10:07 | onde: app/docs/RELATO.md:687
-
-O comando que reproduz o padrão do anexo seria `find "$LOGS" -type f -mtime +7 -delete`, com `LOGS=/home/ronald/saas-hasner/logs` e sem excluir `vagas/`. Às 08:10 de 04/12, o corte de oito períodos completos de 24 horas cai por volta de **26/11 às 08:10**. Isso explica a remoção dos quatro arquivos provisionados na noite de 25/11 e a sobrevivência de `vaga.4`, com `mtime` de 26/11 às 15:27 segundo o anexo. **Nenhum candidato da cópia reúne horário, raiz e corte.** O comando real, o PID e o agendamento instalado seguem [nao verificado]. `app/config/crons.py:19`, `app/docs/RELATO.md:687`, `app/docs/RELATO.md:1884`.
-
-| Candidato | Horário declarado | Raiz e critério | Tratamento de `logs/vagas/` |
-|---|---|---|---|
-| **`retencao_disco.py --aplicar --carimbo`** | Timer do RELATO a cada 5 min, com no máximo uma passada de retenção por hora. O anexo registra a última às **08:00:41**, com zero compactações. | Percorre `logs/`. Seleciona `.log` de suíte com `mtime` superior a **14 dias**, sujeito a outras guardas. Só remove a fonte após verificar o gzip. | Sem exclusão explícita da subárvore. O filtro `.log` deixa os locks fora. `bin/hasner-relato.timer:5`, `bin/relato.sh:37`, `bin/relato.sh:44`, `bin/retencao_disco.py:397`, `bin/retencao_disco.py:473`, `logs/disco/retencao.tsv:1522` no anexo. |
-| **`vigia_logins.sh --auto`** | `*/10`, inclui **08:10**. | Lê a saída de `docker logs`, por padrão dos últimos 60 min. O limite de 2 h é a idade do commit elegível para reversão. Se dispara deploy, a limpeza ali é de marcadores `logs/crons_em_curso/*` cujo PID já saiu. | Fora do alcance. `app/config/crons.py:303`, `bin/vigia_logins.sh:30`, `bin/vigia_logins.sh:45`, `bin/vigia_logins.sh:83`, `bin/deploy.sh:108`. |
-| **Crons contínuos e `cron_run.sh`** | Cadências de 1, 5 e 10 min incluem **08:10**. | O render chama os comandos Django. O envelope remove o próprio marcador em `logs/crons_em_curso/` ao sair e a flag em `logs/crons_quebrados/` quando registra recuperação. Seleção por nome e estado, sem `mtime`. | Fora do alcance dessas remoções. `app/config/crons.py:362`, `app/config/crons.py:394`, `app/config/crons.py:1918`, `bin/cron_run.sh:9`, `bin/cron_run.sh:30`. |
-| **`vigia_arvore.sh` e `lavrar_abriu_nao_bateu.sh 3h`** | **08:05** e **08:07**, respectivamente. | O primeiro limpa retratos em `/tmp` e usa `rsync --delete` no retrato de `app/`. O segundo lê três horas de `docker logs`. | O `rsync` exclui `logs`. A leitura do Docker não percorre a árvore. `app/config/crons.py:290`, `app/config/crons.py:296`, `bin/vigia_arvore.sh:39`, `bin/vigia_arvore.sh:57`, `bin/lavrar_abriu_nao_bateu.sh:20`. |
-| **Vigia da esteira e integrador** | Timers `*:0/5`, incluem **08:10**. | O vigia remove marcadores nominais da fatia no relance. O integrador remove o marcador `esteira.integrando`. Sem corte por idade nessas remoções. | Fora do alcance. `bin/hasner-esteira.timer:7`, `bin/hasner-integrador.timer:6`, `app/core/esteira_vigia.py:964`, `app/core/integrador_lote.py:32`, `app/core/integrador_lote.py:383`. |
-| **`rotacionar_access_log`** | **00:12** diário. | `/app/logs` no contêiner. Só `access-ui.log`, `access-core.log` e suas rotações. Expurga pela **data no nome** anterior a hoje menos 7 dias. | Fora do alcance. `app/config/crons.py:359`, `app/core/management/commands/rotacionar_access_log.py:27`, `app/core/management/commands/rotacionar_access_log.py:67`. |
-| **`backup_all.sh` → `backup_tenant.sh`** | **04:00** diário. | `backups/<schema>/`. Aplica `find … -mtime +14 -delete` a arquivos `<schema>_*.dump`. | Fora do alcance. `app/config/crons.py:282`, `scripts/backup_all.sh:6`, `scripts/backup_tenant.sh:4`, `scripts/backup_tenant.sh:17`. |
-| **Sombra e deploy agendado do host** | Sombra em horário derivado da madrugada. Deploy em horário informado ao agendar. | Sombra limpa `logs/sombra/cmd` e, no incremental, `logs/sombra/passagem`. O deploy agendado remove arquivos nominais da fatia e da própria agenda. Sem corte por `mtime`. | Fora do alcance. `app/config/crons.py:350`, `bin/sombra.sh:81`, `bin/sombra.sh:476`, `bin/sombra_incremental.sh:22`, `bin/deploy_agendado.sh:51`, `bin/deploy_agendado.sh:72`. |
-| **Hooks de `.claude/`** | Por evento `Stop`, `PreCompact`, `SessionStart` ou `PreToolUse`. | Os caminhos de limpeza encontrados são temporários nominais do hook e do handoff. O `find logs` do disjuntor procura `.rc` mais novo que um marcador, sem apagar. | Sem expurgo de `logs/vagas/` nesses caminhos. `.claude/settings.json:2`, `.claude/settings.json:62`, `bin/hook_stop_fila1.py:786`, `bin/hook_stop_fila1.py:1151`, `bin/handoff_sessao.sh:348`, `bin/disjuntor.py:2978`. |
-
-**Cura na origem.** Excluir **a árvore inteira `logs/vagas/`** da seleção do varredor real, qualquer que seja a idade. Se ele usar `find` com `-delete`, excluir tanto `"$LOGS/vagas"` quanto `"$LOGS/vagas/*"` antes da ação, pois `-delete` implica travessia em profundidade. O critério de aceite é remover um arquivo velho de controle fora de `vagas/`, preservar os mesmos inodes das travas e fechar a chamada com `rc=0`. A proposta dispensa `try/except` novo. O wrapper depende dos inodes provisionados e reabre `meta.lock` no fecho. `bin/codex_pergunta.sh:518`, `bin/codex_pergunta.sh:587`, `bin/tests/test_codex_n_vagas.sh:104`.
-
-**PÉTREA e Opus.** A origem do varredor segue [nao verificado]. Se a correção tocar `app/config/crons.py`, **o Opus constrói** pela proteção explícita `p_crons`. `crons.py` tem essa proteção própria, além da lista de 12 arquivos de `bin/`. `bin/retencao_disco.py` fica fora dessa lista e seu filtro já descarta os locks. `CLAUDE.md:239`, `bin/codex_pergunta.sh:268`, `bin/codex_pergunta.sh:282`, `bin/disjuntor.py:2972`, `bin/retencao_disco.py:405`.
-
-## 04/12 08:27 · sessao bbe57f20d063 · INVENTARIO-GERADOR · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar o contrato na inteira | onde: app/folha/tests/_inventario_c3_mutantes.py:17
-
-Removi `AUSENCIA` dos dois imports do instrumento. O censo e os mutantes recebem a entrada de ausências por `MODULOS`. Só esse arquivo mudou, com `except` no diff = 0. [app/folha/tests/_inventario_c3_mutantes.py:14] [app/folha/tests/_inventario_c3_mutantes.py:98] [app/folha/tests/_inventario_bateria.py:7]
-
-```diff
- if __package__:
--    from ._inventario_bateria import AUSENCIA, COMPETENCIA, ESCALA, FOLHA, MODULOS
-+    from ._inventario_bateria import COMPETENCIA, ESCALA, FOLHA, MODULOS
- else:
--    from _inventario_bateria import AUSENCIA, COMPETENCIA, ESCALA, FOLHA, MODULOS
-+    from _inventario_bateria import COMPETENCIA, ESCALA, FOLHA, MODULOS
-```
-
-- Na raiz da wt, `ruff check app/ --no-cache` deu **rc=0**, com descoberta de `app/ruff.toml`. Usei o Ruff 0.17.4 do cache local. A versão 0.16.4 fixada no projeto fica [nao verificado]. [app/ruff.toml:3] [app/requirements.txt:34]
-- Em `app/`, `PYTHONDONTWRITEBYTECODE=1 python3 -c 'import sys; from folha.tests._inventario_c3_mutantes import main; sys.argv.append("controle"); main()'` deu **rc=0**. [app/folha/tests/_inventario_c3_mutantes.py:639]
-- Em `app/`, `PYTHONDONTWRITEBYTECODE=1 python3 folha/tests/_inventario_c3_mutantes.py controle` deu **rc=0**. [app/folha/tests/_inventario_c3_mutantes.py:694]
-- Em `app/`, `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest core.tests.test_contract_esmeril.ContratoEsmerilTest.test_ruff_zero` deu **rc=1** por falta de `django.test`. A chamada direta equivalente, `ruff check . --output-format concise --no-cache`, deu **rc=0**. [app/core/tests/test_contract_esmeril.py:9] [app/core/tests/test_contract_esmeril.py:22]
-
-**RED-CERTO.** Reintroduzi `AUSENCIA` apenas no import do ramo de execução direta, via stdin do Ruff. O mutante deu **rc=1** com `F401` na linha 17. [app/folha/tests/_inventario_c3_mutantes.py:17]
-
-**LEI-AKITA** juizes novos=0 | padrao=n/a (instrumento) [app/folha/tests/_inventario_c3_mutantes.py:14]
-
-_10189 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10192 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
