@@ -1,7 +1,85 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 11:58** · publicado em **04/12/2026 11:57** (UTC-3)
+> Ultima resposta processada: **04/12/2026 12:04** · publicado em **04/12/2026 12:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 12:04 · sessao 3577ab07a141 · CLAUDE-MD-ENXUTO-3 · censo · origem=Code
+
+RESUMO: achado | proximo: mover o historico inventariado com o opus construtor | onde: CLAUDE.md:256
+
+**CLAUDE-MD-ENXUTO-3 — brief de censo.** A cópia analisada tem **27.331 B em 262 linhas**. Os cortes abaixo retiram **2.004 B brutos** e repõem **560 B** em ponteiros e texto operativo. Economia líquida de **1.444 B**, com projeção de **25.887 B**, ainda **8.887 B acima** do alvo de 17.000 B. **O alvo não fecha só com a história inventariada.** O SHA `c805a2c0a` é o informado no pedido. A cópia não tem metadados Git para confirmá-lo. A meta conjunta de `Memory files <= 12k` depende de nova leitura do `/context`. CLAUDE.md:1-262, app/docs/PROMPTS.md:3490, [nao verificado]
+
+## Escritores
+
+- **`CLAUDE.md` da raiz.** O despacho atribui a edição ao **opus construtor** em `wt-claudemd-enxuto3-1158`. A manutenção é feita no arquivo onde a regra mora. O wrapper protege `CLAUDE.md` por `p_claudemd`. Não encontrei gerador dedicado para o original. app/docs/RELATO.md:18888, CLAUDE.md:243-262, bin/codex_pergunta.sh:255-272, [nao verificado]
+- **`CLAUDE.md` da publicação.** `bin/relato.sh` passa `"$RAIZ/CLAUDE.md:CLAUDE.md"` a `bin/raspar_publico.py`, que lê, mascara, confere e regrava no destino `hasner-relato`. `relato.sh` inclui a cópia no `git add` e no pathspec do commit. bin/relato.sh:22-28, bin/relato.sh:125-157, bin/raspar_publico.py:19-40
+- **`bin/tests/claude_md_regras.ref`.** O cabeçalho do selo documenta a geração inicial de `git show <HEAD de antes>:CLAUDE.md` com o mesmo extrator `_regras`. O escritor de uma regra nova acrescenta seu nome à referência no mesmo commit. Desde ENXUTO-2, a referência é um superconjunto da anterior, dos nomes do `CLAUDE.md` + `PISTA.md` pré-obra e dos dois avais que voltaram ao núcleo. Há precedente de atualização pelo opus em worktree. O selo lê essa lista e informa nomes novos. bin/tests/test_claude_md_regras_preservadas.sh:6-12, bin/tests/test_claude_md_regras_preservadas.sh:26-35, bin/tests/test_claude_md_regras_preservadas.sh:44-55, bin/tests/test_claude_md_regras_preservadas.sh:141-150, app/docs/RELATO.md:901
+- **`bin/tests/claude_md_linhas.ref`.** Esta é a referência que o selo regrava com `bash bin/tests/test_claude_md_regras_preservadas.sh --escrever-linhas`. O comando grava os hashes do composto `CLAUDE.md` + skills. O corte de história mexe nessa referência mesmo quando preserva todos os nomes da outra. bin/tests/test_claude_md_regras_preservadas.sh:116-138
+- **Cópias de teste.** `test_agente_no_modelo.sh` copia e altera o Markdown dos mutantes. `test_codex_n_vagas.sh` e `test_raia_declarada_no_estado.sh` criam arquivos de fixture. `test_codex_pergunta.sh` planta uma tentativa de escrita para verificar a recusa do caminho protegido. bin/tests/test_agente_no_modelo.sh:458-477, bin/tests/test_codex_n_vagas.sh:64, bin/tests/test_raia_declarada_no_estado.sh:50-52, bin/tests/test_codex_pergunta.sh:984
+
+## Leitores
+
+| Leitor | O que precisa permanecer |
+|---|---|
+| `test_claude_md_regras_preservadas.sh` | Os 182 tokens da `.ref`, extraídos como `L-NNN` ou caixa alta com hífen, na união `CLAUDE.md` + skills + `PISTA.md`. Cada `LAPIDES.md#lap-NN` precisa de `## LAPIDE NN ` em `app/docs/LAPIDES.md`. Os 17 nomes e ponteiros de PISTA têm de aparecer no composto, com os nomes também em PISTA e os blocos de PISTA intactos pelo SHA. Na raiz, cada skill precisa da sequência literal `- <nome> -> `. A referência de linhas cobra o multiconjunto de linhas não vazias, incluindo repetições e espaços iniciais, com espaços finais descartados. bin/tests/test_claude_md_regras_preservadas.sh:54-110, bin/tests/test_claude_md_regras_preservadas.sh:116-147, bin/tests/claude_md_regras.ref:1-182, bin/tests/pista_blocos.ref:1-17 |
+| `test_lei_akita.sh`, também via `pre-push` e `commit-msg` | Lê o blob por `git show <alvo>:CLAUDE.md`. Exige o prefixo de título `## 0. LEI-AKITA`, 13 linhas com formato `^[0-9]+\. \*\*` no recorte até o próximo `## ` que não começa por `0`, e `LEI-AKITA: origem=`. CLAUDE.md:8-59, bin/tests/test_lei_akita.sh:21-47, bin/pre-push.sh:33-38, bin/commit_msg.sh:43 |
+| `test_agente_no_modelo.sh` — estrutura | Busca uma ocorrência de `  3. AGENTES` e de `  2. DESPACHO.`, cada abertura no início de linha e em um só arquivo do composto. Cada bloco termina antes do próximo `## `, do sentinela `  4. SUITE UMA VEZ POR ARVORE` ou `  3. PERGUNTA.` correspondente, ou do fim do arquivo. CLAUDE.md:190-239, bin/tests/test_agente_no_modelo.sh:330-349 |
+| Mesmo selo — RAIAS 3 | Cobra os papéis `PAPEL: construir` e `PAPEL: verificar`, `use bin/codex_pergunta.sh`, a lista literal de caminhos do construtor opus, `Espera por alvo unico proibida`, **`PRIMEIRO rc novo de QUALQUER obra viva`**, o comando completo igual a `ESPERA_UNICA` com espaços normalizados, `timeout 300 bash`, teto de 5 min, 3º comando em 10 min e `"faca uma espera bloqueante"`. Cobra ainda 5 s, `.rc de logs/` com `ctime` após a marca recuada 180 s, até 60 em 5 min e saída por `!= 0` ou teto. Os mutantes também exigem trechos únicos na raiz, inclusive a quebra e a indentação entre `perguntado uma vez` e `ao comecar`. CLAUDE.md:191-217, bin/tests/test_agente_no_modelo.sh:350-377, bin/tests/test_agente_no_modelo.sh:397-436, bin/tests/test_agente_no_modelo.sh:458-477, bin/tests/test_agente_no_modelo.sh:500-512 |
+| Mesmo selo — CODEX 2 | Cobra `Codex construtor e o PADRAO para todo app/ e bin/ que bin/codex_pergunta.sh permite`, a enumeração literal que começa em `codex_pergunta.sh::_INVENTARIO_PY`, `PROIBIDOS`, `model: sonnet`, `rc 75`, `falha do Codex` e `espera em subagente nunca`. Referência ao wrapper por número de linha reprova. A frase `construir cura de negocio` reprova nos dois blocos. CLAUDE.md:224-239, bin/tests/test_agente_no_modelo.sh:367-385, bin/tests/test_agente_no_modelo.sh:510-512 |
+| `test_suite_sh.sh` | Exige o arquivo da raiz presente e `## 3. TESTES - COMANDO CANONICO` em um único arquivo do composto. O comando começa na linha seguinte e vai até a primeira linha sem `\` final. Exige a porta `bin/suite.sh` com um único `--motivo "pre-opus <OBRA>"` ou `"pouso <OBRA>"`, admitindo um ID real. O bloco está na skill `suite-e-pistas`. bin/tests/test_suite_sh.sh:18-60, .claude/skills/suite-e-pistas/SKILL.md:11 |
+| `test_segredo_fora_do_argv.sh` | Varre raiz e skills. Reprova ocorrência `-e DB_PASSWORD=` nas linhas sem crase. É uma restrição ao conteúdo que entra na redação. bin/tests/test_segredo_fora_do_argv.sh:19, bin/tests/test_segredo_fora_do_argv.sh:32-40 |
+| `test_teto_construtores_fonte_unica.sh` | Lê o composto com separador NUL. Exige o trecho entre `O wrapper guarda ate` e `. LEASE (M-LEASE)` com `bin/codex_admissao.py::TETO_CONSTRUTORES` e sem dígitos. Exige uma única frase `teto = vagas_codex do wrapper (medido, ver CODEX item 1)` entre `depois instrumento, ` e ` conferido ANTES de abrir;`. Os trechos já vivem nas skills. bin/tests/test_teto_construtores_fonte_unica.sh:12-19, bin/tests/test_teto_construtores_fonte_unica.sh:33-49, .claude/skills/codex-e-agentes/SKILL.md:45, .claude/skills/paradas-e-avais/SKILL.md:50 |
+| Publicação e provas de raiz | `raspar_publico.py` lê o texto inteiro para produzir a cópia. `test_relato_publica_claude_md.sh` lê `relato.sh` e exige o par de origem/destino, `git add` e pathspec. `raia_agente.sh` e `test_raia_declarada_no_estado.sh` exigem a existência do arquivo como prova da raiz. bin/raspar_publico.py:23-40, bin/tests/test_relato_publica_claude_md.sh:10-20, bin/raia_agente.sh:29, bin/tests/test_raia_declarada_no_estado.sh:17 |
+| `bin/disjuntor.py` — `ANEXO`, linhas e hooks | `ANEXO_CHEIO` classifica pelo basename `CLAUDE.md` e aceita o anexo cheio nas voltas `1`, `contrato` e `final`. `main_censo` lê o conteúdo e o caminho dos anexos quando fornecidos, para colher citações de briefs. `_sitio_existe` abre `arquivo:linha` e valida caminho e número de linha, inclusive para `DESENHO` no B3. Nenhuma dessas portas exige uma seção específica do Markdown. O `PreToolUse` usa essas portas e lê `PROIBIDOS` e `JUIZ-FECHADA` do **wrapper**. O `Stop` cita a lei em docstring e opera sobre BACKLOG e RELATO. bin/disjuntor.py:752-829, bin/disjuntor.py:2445-2451, bin/disjuntor.py:2546-2585, bin/disjuntor.py:2716-2752, bin/disjuntor.py:3046-3076, bin/disjuntor.py:3796-3816, .claude/settings.json:3-9, .claude/settings.json:62-68, bin/hook_stop_fila1.py:4-9, bin/hook_stop_fila1.py:31-32 |
+| `bin/codex_pergunta.sh` | `--anexo` resolve o arquivo e lê seu conteúdo para raspagem. O inventário lê bytes como blob e julga o caminho por `p_claudemd`. O cabeçalho da volta cita a seção 4 em uma mensagem fixa sobre o motor. Essas operações exigem arquivo legível quando anexado e preservam a proteção pelo nome. bin/codex_pergunta.sh:148-151, bin/codex_pergunta.sh:268-272, bin/codex_pergunta.sh:289-325, bin/codex_pergunta.sh:584, bin/codex_pergunta.sh:787-810 |
+| `gerar_*` e compactação | As menções explícitas em `gerar_backlog.py` e `gerar_codex_estado.py` são comentário ou docstring. O primeiro usa `PENDENTES` e BACKLOG. O segundo usa JSONL e a trilha de chamadas. `gerar_avais.py` usa a fonte JSON. O `PreCompact` chama o gerador do HANDOFF e o `SessionStart` lê o HANDOFF. Nenhuma âncora de `CLAUDE.md` foi encontrada nesses caminhos. bin/gerar_backlog.py:39-68, bin/gerar_backlog.py:102-111, bin/gerar_codex_estado.py:5, bin/gerar_codex_estado.py:77-86, bin/gerar_codex_estado.py:162-177, bin/gerar_avais.py:30-31, .claude/settings.json:14-57, bin/handoff_sessao.sh:2-12 |
+
+## Mapa
+
+Bytes do arquivo em disco, incluindo quebras de linha. **História bruta** mede os trechos substituídos, inclusive quando dividem uma linha com regra viva. **Economia** desconta os ponteiros e as palavras necessárias para manter a regra legível. CLAUDE.md:1-262, CLAUDE.md:35-36, CLAUDE.md:256-262
+
+| Bloco e classificação | Bytes | História bruta | Economia |
+|---|---:|---:|---:|
+| Primer e idioma — operativo. CLAUDE.md:1-7 | 346 | 0 | 0 |
+| LEI-AKITA 1–12 e título — operativo. CLAUDE.md:8-38 | 2.393 | 0 | 0 |
+| LEI-AKITA 13, L-110 — regra, citação operativa e explicação repetida. CLAUDE.md:39-56 | 1.668 | 599 | 500 |
+| Selo de conduta, padrão e juiz novo — operativo. CLAUDE.md:57-73 | 1.415 | 0 | 0 |
+| Gatilhos de skills — índice operativo. CLAUDE.md:74-94 | 2.984 | 0 | 0 |
+| Onde mora cada bloco — remissões operativas. CLAUDE.md:95-116 | 2.348 | 0 | 0 |
+| Zonas invioláveis, abertura — operativo. CLAUDE.md:117-124 | 502 | 0 | 0 |
+| Célula-dia — regra e história da regeneração. CLAUDE.md:125-133 | 769 | 247 | 174 |
+| Universo de apuração — regra, cobertura atual e casos da cura. CLAUDE.md:134-144 | 976 | 230 | 187 |
+| Um run por banco — regra e caso O182. CLAUDE.md:145-149 | 326 | 48 | 17 |
+| Condutas de todo turno — operativo. CLAUDE.md:150-154 | 870 | 0 | 0 |
+| Princípio — regra e origem do corte. CLAUDE.md:155-164 | 1.081 | 84 | 54 |
+| Parada e autonomia — regra e genealogia. CLAUDE.md:165-188 | 2.754 | 208 | 156 |
+| Raias 3 e espera — regra, medida datada e comportamento anterior. CLAUDE.md:189-218 | 3.831 | 264 | 176 |
+| De todo prompt e RELATO 1 — regra e origem editorial. CLAUDE.md:219-223 | 487 | 58 | 29 |
+| CODEX 2 — regra e literais do selo. CLAUDE.md:224-239 | 2.164 | 0 | 0 |
+| Conduta Git — operativo. CLAUDE.md:240-242 | 319 | 0 | 0 |
+| Cláusula pétrea — regra, sucessão e desfecho do selo condicional. CLAUDE.md:243-255 | 1.479 | 266 | 151 |
+| Manutenção — operativo. CLAUDE.md:256-262 | 619 | 0 | 0 |
+| **Total. CLAUDE.md:1-262** | **27.331** | **2.004** | **1.444** |
+
+## Decisões
+
+**Cortar e arquivar**
+
+- **L-110:** mover o carimbo da citação e a explicação repetida sobre a mudança do portão para `lap-75`. Manter a citação operativa, bateria e propriedades fixas, impacto por rubrica com dono L-099 e remissão a DINHEIRO 1. CLAUDE.md:39-55, .claude/skills/validacao-do-calculo/SKILL.md:14-16
+- **Célula-dia:** mover datas, justificativa forense, contagem de sítios e hash para `lap-76`. Manter a exceção de cadastro, os três campos que denunciam regeneração, as fontes, o escritor e o fallback. **Apuração:** mover data e justificativa da cura, o retrospecto dos três sítios e a repetição do ponteiro para `lap-63`. Manter o que cada selo cobre hoje, a porta de apuração e a exibição crua. CLAUDE.md:125-143, app/docs/LAPIDES.md:697-706
+- **Um run e princípio:** levar o caso O182 e a explicação da colisão para `lap-03`, preservando a semântica de `--quem`. Trocar o histórico V2/V3 no cabeçalho do PRINCÍPIO por `lap-73`, preservando classificação, guardas e proporcionalidade. CLAUDE.md:145-164, app/docs/LAPIDES.md:81-99, app/docs/LAPIDES.md:788-798
+- **Parada e autonomia:** mover para `lap-77` a genealogia da fusão e os carimbos dos avais. Manter os itens 1–3, apelidos e apontadores operativos, incluindo o token `CURA-MAIS-RESTRITIVA`. CLAUDE.md:165-188, bin/tests/claude_md_regras.ref:44
+- **Espera:** mover para `lap-74` a medição N=15, mediana 252 ms e máximo 264 ms, e o relato do despertar por rc já consumido. Manter no bloco a expressão histórica `PRIMEIRO rc novo de QUALQUER obra viva`, pois o selo a exige literalmente. CLAUDE.md:200-217, app/docs/LAPIDES.md:800-821, bin/tests/test_agente_no_modelo.sh:360-365
+- **De todo prompt e pétrea:** mover a origem editorial do retorno ao núcleo para `lap-79`. Mover os cortes anteriores, datas redundantes e o desfecho da fatia condicional para `lap-78`. Manter os três identificadores da pétrea, a substituição integral, a vigência operativa, a guarda do wrapper e a precedência sobre CODEX 2. `lap-75` a `lap-79` são números propostos para a edição posterior. CLAUDE.md:219-223, CLAUDE.md:243-254, bin/tests/claude_md_regras.ref:30-33, app/docs/LAPIDES.md:800-834
+
+**Preservar por contrato de máquina**
+
+- Manter os títulos, itens e literais da LEI-AKITA, RAIAS 3 e CODEX 2, inclusive as quebras de linha usadas pelos mutantes. Preservar também as entradas `- <nome> -> `, os nomes da `.ref` e os ponteiros de PISTA já no composto. bin/tests/test_lei_akita.sh:44-47, bin/tests/test_agente_no_modelo.sh:339-385, bin/tests/test_agente_no_modelo.sh:458-512, bin/tests/test_claude_md_regras_preservadas.sh:66-110
+- Na simulação em memória, o corte preservou os **182 nomes**, as **17 verificações de PISTA** e os **13 itens AKITA**. A referência atual de linhas perderia **32 correspondências**. Na edição posterior, o escritor deve regravar **`claude_md_linhas.ref`** no mesmo commit, depois de conferir cada linha movida. A lista **`claude_md_regras.ref`** conserva os nomes existentes. O censo foi somente leitura. O resultado dos selos completos e o `/context` após edição ficam por verificar. bin/tests/test_claude_md_regras_preservadas.sh:66-89, bin/tests/test_claude_md_regras_preservadas.sh:116-150, bin/tests/test_lei_akita.sh:44-47, app/docs/PROMPTS.md:3490, [nao verificado]
+
+## perguntas de lei
+
+0
 
 ## 04/12 11:58 · sessao 47e7e14feeb4 · INVENTARIO-GERADOR · construtor · origem=Code
 
@@ -352,32 +430,4 @@ Para preservar o selo anterior, uma cópia literal do cabeçalho canônico no pr
 
 O RED e a cura estão registrados em etapas no `r.md`. A cópia segue sem commits novos, conforme a proibição do brief. Certificação pelo Code e pelo opus [nao verificado]. [Entrega](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:1) [nao verificado]
 
-## 04/12 11:19 · sessao 0cdc1008ef61 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
-
-RESUMO: bloqueia 2 | proximo: rodar os mutantes CDP em Node e resolver o conflito de instruções sobre o commit | onde: app/core/tests/test_smoke_feriado_chromium_encerramento.py:182, app/core/tests/smoke_feriado_chromium_mutantes.py:77
-
-A c11 ficou na cópia sobre `7f33a367c`. O selo AST acusa referências a lançadores por atributo, `getattr` com string constante, import ou apelido, mesmo quando o comando chega por parâmetro. O censo encontrou 35 chamadas ao helper e zero referências proibidas nos arquivos de smoke, portanto não houve uso legítimo a listar. Os asserts de tela ficaram intactos. (`app/core/tests/test_selo_smoke_processo.py:51`, `app/core/tests/test_selo_smoke_processo.py:88`, `app/core/tests/test_selo_smoke_processo.py:136`, `app/core/tests/test_smoke_retratar_1366.py:97`)
-
-### RED por regra
-
-| Regra | Mutante e alteração | Teste e assert que falha | [nao verificado]
-|---|---|---|
-| Referência a lançador | `MUT_SELO_SEM_REFERENCIAS` faz o classificador devolver `False` para toda API. (`app/core/tests/smoke_feriado_chromium_mutantes.py:24`) | `test_acusa_getattr_sobre_apelido_de_subprocess` esperava `[2]` e recebeu `[]`. `test_acusa_lancador_importado_em_funcao_que_recebe_o_comando` esperava `[1, 4]` e recebeu `[]`. Os seis casos positivos de `test_acusa_referencias_sem_chamada_ou_comando` também falharam. O selo original da c10 produziu os mesmos REDs antes da cura. (`app/core/tests/test_selo_smoke_processo.py:97`, `app/core/tests/test_selo_smoke_processo.py:105`, `app/core/tests/test_selo_smoke_processo.py:119`) |
-| Varredura dos smokes | `MUT_LANCAMENTO_FORA` injeta `getattr(sp, 'Popen')` na fonte de `test_smoke_retratar_1366.py` em memória. (`app/core/tests/smoke_feriado_chromium_mutantes.py:28`) | `test_todo_lancamento_de_navegador_ou_node_passa_pelo_helper` recebeu `['core/tests/test_smoke_retratar_1366.py:185']` no lugar de `[]`. (`app/core/tests/test_selo_smoke_processo.py:136`) |
-| `errorText` de `Page.navigate` | `MUT_SEM_ERRORTEXT` substitui a leitura de `errorText` por `undefined`. (`app/core/tests/smoke_feriado_chromium.js:65`, `app/core/tests/smoke_feriado_chromium_mutantes.py:51`) | Na sonda V8 com quadros do dublê, o mutante publicou `pronto: true` e `motivo: null`. `test_erro_da_navegacao_vira_veredito_e_encerra_filho` exige `DevTools: net::ERR_ABORTED` no JSON. RED em Node **[nao verificado]**. (`app/core/tests/chromium_cdp_de_teste.py:68`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:238`) |
-| Descarte de Fetch após `fim` | `MUT_LE_FETCH_APOS_FIM` apaga `if (encerrando) return` do leitor CDP. (`app/core/tests/smoke_feriado_chromium.js:57`, `app/core/tests/smoke_feriado_chromium_mutantes.py:55`) | Na sonda V8, o mutante acrescentou `fetch-lido` depois de `fetch-entregue`. `test_descarta_erro_fetch_entregue_apos_fim_de_sucesso` exige somente `fim`, `fetch-entregue` e `exit`. RED em Node **[nao verificado]**. (`app/core/tests/test_smoke_feriado_chromium_encerramento.py:172`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:248`) |
-| Morte por grupo | `MUT_SEM_KILLPG` troca `os.killpg(...)` por `processo.kill()`. (`app/core/tests/smoke_processo.py:23`, `app/core/tests/smoke_feriado_chromium_mutantes.py:59`) | `test_prazo_mata_neto_que_mantem_stdout_aberto` recolhe o PID emitido pelo dublê e verifica a saída via `pidfd`. O mutante falhou no assert `Neto PID … ainda vivo após o prazo de 2 s`, antes do assert de tempo. (`app/core/tests/chromium_cdp_de_teste.py:41`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:28`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:40`) |
-
-Os cinco testes Python focados passaram com o código intacto. Os dois mutantes CDP tiveram `rc=2` por `FileNotFoundError: 'node'`. Suite inteira, Chromium, Ruff e homologação pelo Code e pelo Opus **[nao verificado]**. (`app/core/tests/test_selo_smoke_processo.py:94`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:21`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:182`, `app/core/tests/smoke_feriado_chromium_mutantes.py:83`)
-
-### Mão única e commit [nao verificado]
-
-O classificador marcou a obra acumulada como **mão única** exclusivamente por `app/ponto/tests/test_smoke_clique_tipo_ausencia.py`. Os quatro arquivos da c11 isolada deram mão dupla. (`app/ponto/tests/test_smoke_clique_tipo_ausencia.py:97`, `bin/mao_unica.py:23`, `bin/mao_unica.py:205`)
-
-O commit ficou pendente. O brief pede o commit na cópia e também proíbe `git commit` e escrita em `.git`. O título preparado lista os quatro arquivos do delta. (`app/core/tests/chromium_cdp_de_teste.py:35`, `app/core/tests/smoke_feriado_chromium_mutantes.py:1`, `app/core/tests/test_selo_smoke_processo.py:51`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:21`)
-
-`SMOKE-CHROMIUM-ENCERRA-0 c11 — app/core/tests/chromium_cdp_de_teste.py, app/core/tests/smoke_feriado_chromium_mutantes.py, app/core/tests/test_selo_smoke_processo.py, app/core/tests/test_smoke_feriado_chromium_encerramento.py`
-
-LEI-AKITA: origem=app/core/tests/smoke_processo.py:13, testemunha=app/core/tests/test_selo_smoke_processo.py:51, RED=app/core/tests/smoke_feriado_chromium_mutantes.py:70, quem-mais-le=35 chamadas ao helper no censo de app/core/tests/test_selo_smoke_processo.py:121, juizes novos=0 no delta de testes, glossario=app/docs/GLOSSARIO.md:15, padrao=Architecture Conformance Test
-
-_10247 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10248 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
