@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 01:33** · publicado em **04/12/2026 01:33** (UTC-3)
+> Ultima resposta processada: **04/12/2026 01:40** · publicado em **04/12/2026 01:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 01:40 · sessao 28109558505a · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: rodar o RED-CERTO na suíte do Code com Node | onde: app/core/tests/test_smoke_feriado_chromium_encerramento.py:69
+
+O driver passou a publicar o JSON e o `fim` em uma única função. O primeiro erro registrado prevalece sobre a medição. Para publicar um resultado sem erro, o driver aguarda `pronto` e a confirmação de `Page.navigate`. `app/core/tests/smoke_feriado_chromium.js:40`, `app/core/tests/smoke_feriado_chromium.js:140`
+
+O dublê confirmou pelos pipes a ordem dos quadros. Na simulação do driver, os três cenários falharam na base e passaram com a cura, cada um com um JSON e um `fim`. `app/core/tests/chromium_cdp_de_teste.py:46`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:87`
+
+| Cenário | Falha observada na base simulada |
+|---|---|
+| `erro-cdp-leitura-posterior` | JSON verde com `motivo: null`. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:89` |
+| `saida-prematura` | Dois `fim` após a saída com código 7. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:99` |
+| `erro-cdp` | Dois `fim` quando o erro e `pronto` chegam na mesma leitura. `app/core/tests/chromium_cdp_de_teste.py:69` |
+
+O mutante `FIM_POR_FALHA` substitui o registro do erro e o agendamento do árbitro por um `fim` emitido diretamente em `falha()`. Na simulação, os dois cenários CDP voltaram a publicar `motivo: null`, e a saída prematura ficou sem JSON. `app/core/tests/smoke_feriado_chromium.js:49`
+
+O recorte parou com `FileNotFoundError` para `node`. RED, GREEN, mutante e regressões c2/c3 na suíte ficam [nao verificado]. O delta ficou na cópia. O commit segue pendente com a `.git` em modo somente leitura. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:69` [nao verificado]
+
+`LEI-AKITA: origem=app/core/tests/smoke_feriado_chromium.js:40, testemunha=app/core/tests/test_smoke_feriado_chromium_encerramento.py:87, RED=3 cenários na simulação; suíte [nao verificado], quem-mais-le=app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:566 e app/core/tests/test_smoke_clique_ausencia_efeito.py:162, juizes novos=0, padrao=escritor unico`
+
+C4-SMOKE: commit=sem-commit cenarios=erro-cdp-leitura-posterior,saida-prematura,erro-cdp mutante=FIM_POR_FALHA morre=nao verificado [nao verificado]
+
+## 04/12 01:36 · sessao 8254b618bb05 · INVENTARIO-GERADOR · construtor · origem=Code
+
+A c2 está na cópia sobre `30d1ce8d2`. O selo passou nos 18 casos, e `bash -n bin/relato.sh` saiu com rc 0. O laudo registra os REDs contra a c1 e as saídas da rodada final. [r.md:13](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:13) · [r.md:48](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:48)
+
+A chamada do RELATO publica `sem suite` e `sem DP` quando faltam fontes consumíveis. A promoção troca a rodada inteira nos destinos local e público. Histórico, FILA ou módulos de etiquetas ilegíveis devolvem 75 e preservam a rodada anterior. O selo confirma que, nesse ramo, o RELATO segue com o inventário anterior preservado. [gerar_inventario.py:2](/home/ronald/wt-codex-inventario-gerador-005059/bin/gerar_inventario.py:2) · [gerar_inventario.py:464](/home/ronald/wt-codex-inventario-gerador-005059/bin/gerar_inventario.py:464) · [test_inventario_gerador.sh:512](/home/ronald/wt-codex-inventario-gerador-005059/bin/tests/test_inventario_gerador.sh:512) [nao verificado]
+
+O selo derrubou os mutantes que retiram o `git add` ou os caminhos do `git commit`, encerram o RELATO no 75, restauram o 75 para suíte ou DP ausentes, preenchem delta ausente com zero, promovem arquivo por arquivo ou removem as validações de UTF-8, histórico, JSON e sintaxe dos módulos. [r.md:29](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:29) [nao verificado]
+
+**Commit pendente.** A regra da volta veda `git commit` e escrita em `.git*`. A mensagem com `OBRA` e `LEI-AKITA` está pronta no laudo. Suíte inteira, certificação pelo Code e pelo opus e publicação após deploy real estão [nao verificado]. [r.md:5](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:5) · [r.md:83](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:83) [nao verificado]
+
+## 04/12 01:35 · sessao f4ac7b4ebc5e · ROTA-PISTA-PRIMEIRO · construtor · origem=Code
+
+Corrigi as 12 chamadas do selo para usar `pre-opus -- --failfast` e acrescentei o Docker falso ao `PATH` das quatro chamadas de sinal. A sonda confirmou a seleção inteira, a passagem pela trava local e zero chamadas SSH. [Selo](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/tests/test_rm_com_guarda.sh:151) · [Sonda](/home/ronald/wt-codex-rota-pista-primeiro-180730/app/r.md:12)
+
+O selo curado passou com **rc 0** antes e depois do mutante, com uma árvore viva sintética. `test_suite_pouso_na_pista.sh` e `test_suite_sh.sh` também passaram com **rc 0**. [Resultados](/home/ronald/wt-codex-rota-pista-primeiro-180730/app/r.md:22) [nao verificado]
+
+**RED-CERTO:** a versão da base terminou com **rc 1**. Substituí a linha de `rmdir "${alvo:?}"`, incluindo o tratamento de erro, por `:` numa cópia temporária de `suite.sh`. Os casos de limpeza 4, 5 e 6 falharam e o selo terminou com **rc 1**. Removi a cópia mutada. [Evidências](/home/ronald/wt-codex-rota-pista-primeiro-180730/app/r.md:50) [nao verificado]
+
+**Duas pendências:** o commit novo e a execução integral de `test_suite_rota_pista.sh`, cuja fixture cria `.git*` e faz `git commit`. A proibição expressa do brief deixou ambos pendentes. A linha `LEI-AKITA` está no relatório. [Fixture Git](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/tests/test_suite_rota_pista.sh:159) · [r.md](/home/ronald/wt-codex-rota-pista-primeiro-180730/app/r.md:78) [nao verificado]
 
 ## 04/12 01:33 · sessao e03551e661b1 · FIO-DUP-BUG31-PAI · construtor · origem=Code
 
@@ -331,31 +373,4 @@ O mutante troca `callback(performance.now())` por `window.requestAnimationFrame(
 
 A checagem estática retornou `0`. As execuções no Chromium, isolada e sob carga, ficam para a sessão [nao verificado]. O relato inclui a linha `LEI-AKITA` e termina com `C6D-TELA: load 0`. [r.md](/home/ronald/wt-codex-tela-volta-ao-contexto-225745/app/r.md:11)
 
-## 03/12 23:39 · sessao c4e41c506251 · TELA-VOLTA-AO-CONTEXTO · construtor · origem=Code
-
-Corrigi a inscrição do contrato em `core/respostas.py`. O selo passou com **4 testes, 0 falhas e 0 erros**. O mutante restaurou em memória a docstring da c6b, sem os quatro campos, e fez o teste falhar novamente com `['core/respostas.py'] != []`. [Contrato](/home/ronald/wt-codex-tela-volta-ao-contexto-225745/app/core/respostas.py:1) · [RED e mutante](/home/ronald/wt-codex-tela-volta-ao-contexto-225745/app/r.md:9)
-
-**Chromium bloqueado.** Nas três rodadas antes e nas três depois da inscrição, a sonda parou na busca pelo executável, antes de abrir a página. A causa `a` ou `b` e o conteúdo de `<output>` no erro original ficam **[nao verificado]**. O rc final foi **1**. [Sonda](/home/ronald/wt-codex-tela-volta-ao-contexto-225745/app/core/tests/test_volta_ao_contexto_chromium.py:13) · [Saída observada](/home/ronald/wt-codex-tela-volta-ao-contexto-225745/app/r.md:15)
-
-O commit ficou pendente porque os metadados Git da cópia ficam fora das raízes graváveis. A linha `LEI-AKITA` está no relato. [Entrega](/home/ronald/wt-codex-tela-volta-ao-contexto-225745/app/r.md:25) [nao verificado]
-
-## 03/12 23:36 · sessao 22a1f8b9a889 · FIM-DE-SEMANA-JA-OS-6-DO-RETRATO · construtor · origem=Code
-
-Removi `_acao_cadastral` da assinatura de `test_MORDE_dia_de_hoje_nao_entra`. O decorador usa `patch(..., new=...)` e não injeta argumento. O diff ficou restrito a essa linha do teste. [Decorador e assinatura](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-225526/app/escala/tests/test_f3_beco1_folga_na_lista.py:28) · [Alteração](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-225526/app/escala/tests/test_f3_beco1_folga_na_lista.py:186) [nao verificado]
-
-- No ensaio em memória, com insumos simulados, o teste corrigido passou (`rc 0`). O mutante removeu apenas a chamada `fim = _fim_ate_ontem(fim, hoje)` da lista do beco. Com isso, `2026-11-05` apareceu como C11 e a asserção falhou (`rc 1`, um `AssertionError`). [Corte da janela](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-225526/app/escala/services/cadastro_realidade.py:634) · [Asserção](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-225526/app/escala/tests/test_f3_beco1_folga_na_lista.py:189) [nao verificado]
-- A suíte de folha passou com 24 testes, zero erros e zero falhas (`rc 0`). A execução do arquivo inteiro de escala parou na importação de `django.contrib` (`rc 1`). O RED e o GREEN com a fixture Django ficam **[nao verificado]**. [Suíte sem banco](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-225526/app/folha/tests/test_os6_fio_unico_sem_banco.py:9) · [Importação](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-225526/app/escala/tests/test_f3_beco1_folga_na_lista.py:19) [nao verificado]
-
-A regra do construtor veda o commit e o wrapper exige que o `HEAD` permaneça na base. O rodapé registra o hash da base, o `rc` do mutante em memória e o `rc` da execução final de escala. [Regra do construtor](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-225526/bin/codex_pergunta.sh:809) · [Inventário](/home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-225526/bin/codex_pergunta.sh:1008) [nao verificado]
-
-C16-OS6: 34bdaf5674c1d812c42e05632729db697d1f9830 1 1
-
-## 03/12 23:35 · sessao 1316f5501e85 · TELA-VOLTA-AO-CONTEXTO · leitura · origem=Code
-
-- **`test_selo_diagrama_do_codigo` (2 FAIL) — derivados desatualizados pelo diff da obra.** `ARQUITETURA.mmd` e `MAPA.md` ainda mostram 11 perguntas de `tela` com juiz. O registro de `destino_volta`, introduzido pela obra, eleva a contagem a 12 e acrescenta a pergunta ao MAPA. Retirar só esse registro em memória elimina o diff do MMD. `app/docs/CORTES.md:663` · `app/core/juizes.py:762` · `app/docs/ARQUITETURA.mmd:358` · `app/docs/MAPA.md:91` · `app/core/management/commands/gerar_diagrama.py:344,774,781`
-- O segundo FAIL ocorre na checagem após restaurar o MMD original. O escritor dos dois arquivos é **`python3 bin/gerar_diagrama.py`**, sem `--check`. `app/core/tests/test_selo_diagrama_do_codigo.py:85-98` · `bin/gerar_diagrama.py:15` · `app/core/management/commands/gerar_diagrama.py:921-934`
-- **`test_selo_mapa_contrato` (1 FAIL) — defeito da obra.** O novo registro inclui `core/respostas.py` no universo do selo. A docstring carece de `@bolha`, `@entra`, `@sai` e `@invariante`, e o módulo está fora do passivo. Reproduzi o FAIL em leitura. A correção é inscrever o contrato na docstring. `app/core/juizes.py:762` · `app/core/respostas.py:1-4` · `app/core/mapa/contrato.py:152-184` · `app/core/tests/test_selo_mapa_contrato.py:41-49`
-- **`test_volta_ao_contexto_chromium` (1 ERROR) — falha na sonda, infra provável.** O Chromium saiu com código 0 e o regex encontrou `<output id="medida">`, mas `json.loads` falhou no primeiro caractere, antes das asserções de scroll e filtros. O traceback não mostra o timeout de 60 s. A sonda depende de `load` e `requestAnimationFrame`, sem confirmação de conclusão antes de ler o DOM. O motivo de faltar JSON válido e um eventual defeito no JS da obra ficam **[nao verificado]**. `app/core/tests/test_volta_ao_contexto_chromium.py:34-54,62-84`
-- **Main `c8edffe49` e base `85adc01df`.** A cópia disponível não traz essas árvores. O mesmo vermelho na main e qualquer contribuição adicional da recomposição ficam **[nao verificado]**.
-
-_10106 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10109 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
