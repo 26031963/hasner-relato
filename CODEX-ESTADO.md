@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 01:50** · publicado em **04/12/2026 01:53** (UTC-3)
+> Ultima resposta processada: **04/12/2026 02:02** · publicado em **04/12/2026 02:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 02:02 · sessao b9de08d87ff1 · INVENTARIO-GERADOR · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: distinguir falha de metadados de ausência e rejeitar tabelas interrompidas no leitor do PLACAR | onde: bin/gerar_inventario.py:102, bin/placar_grade.py:80
+
+**Dois bloqueios reproduzidos em memória.**
+
+1. **Falha de leitura vira ausência nos itens 1, 2 e 4.** Injetei `EIO` em `stat` e `lstat` de um arquivo existente. `ler_local` devolveu o estado de ausência. Como entrada de suíte e DP, a falha deixou `rodar` devolver **0** e preparar `sem suite`, `sem DP` e carimbo novo. Como grade obrigatória, a mesma falha devolveu **1** em vez de **75**. [bin/gerar_inventario.py:99] [bin/gerar_inventario.py:122] [bin/gerar_inventario.py:135] [bin/gerar_inventario.py:536] [nao verificado]
+2. **Grade ou foto parcialmente ilegível passa no item 4.** Uma linha em branco antes de `TIPO-NA-FONTE` encerrou a tabela para o leitor canônico, que descartou as dez linhas seguintes com **zero rejeitos**. A ESPINHA-E caiu de **77 para 67** obras e o gerador devolveu **0**, com carimbo novo na saída preparada. A mesma interrupção na foto de ensaio fez `TIPO-NA-FONTE` perder o estado anterior e a rodada seguiu. [app/docs/GRADE-MESTRA.md:104] [bin/placar_grade.py:80] [bin/placar_grade.py:96] [bin/gerar_inventario.py:305] [bin/gerar_inventario.py:415] [bin/gerar_inventario.py:565]
+
+| Item do c2 | Veredito |
+|---|---|
+| **1. Suíte e bateria** | **Cura parcial.** Ausência real rende `sem suite`. SHA, rc, recorte e IDs incompatíveis rendem 75, inclusive com carimbo igual. O gerador exige as 13 `LABELS` da régua e os 64 IDs da cópia quando recebe testemunho. Módulo obrigatório ausente ou vazio bloqueia mesmo sem suíte. A falha de metadados acima ainda permite promoção. A origem e a data de término de uma última inteira consumível em produção estão [nao verificado]. [bin/regua.sh:23] [bin/gerar_inventario.py:196] [bin/gerar_inventario.py:242] [bin/gerar_inventario.py:536] | [nao verificado]
+| **2. DIFF DP** | **Cura parcial.** Ausência de arquivo ou competência rende `sem DP`. JSON malformado, `null`, chave duplicada e esquema incompatível rendem 75. O selo agora exige 75 e retenção nos casos corrompidos. A falha de metadados acima ainda passa como ausência. [bin/gerar_inventario.py:135] [bin/gerar_inventario.py:275] [bin/tests/test_inventario_gerador.sh:144] [bin/tests/test_inventario_gerador.sh:306] |
+| **4. Fontes obrigatórias** | **Cura parcial.** Para lista anterior, nascentes, grade e foto, a ausência exercitada deu 1 e a ilegibilidade sinalizada pelo leitor deu 75. Os dois contraexemplos acima ainda escapam. O delta fornecido acrescenta zero `except`. [bin/gerar_inventario.py:99] [bin/gerar_inventario.py:305] [bin/gerar_inventario.py:322] [bin/tests/test_inventario_gerador.sh:342] |
+| **5. Mutantes** | **Curado nos dois casos pedidos.** Sem a guarda do histórico vazio, reproduzi rc 1 em vez de 75 com retenção preservada. Sem `flock -s`, o escritor passou pela trava durante a leitura. Com a trava, só passou após a liberação. O selo compara rc e retenção no primeiro caso e avanço de carimbo no segundo. [bin/gerar_inventario.py:589] [bin/relato.sh:125] [bin/tests/test_inventario_gerador.sh:144] [bin/tests/test_inventario_gerador.sh:315] [bin/tests/test_inventario_gerador.sh:689] | [nao verificado]
+| **6. Classe e contador** | **Curado.** A ESPINHA-E usa `estado_c` e `balde_c` do PLACAR, sem reclassificar a nota. Na grade intacta, **42 REGISTRADA + 14 PARADA + 21 NO AR hoje = 77**. O filtro emite **56** e `TIPO-NA-FONTE` fica `PARADA`. [bin/placar_grade.py:123] [bin/gerar_inventario.py:305] [bin/gerar_inventario.py:415] [app/docs/GRADE-MESTRA.md:104] |
+| **7. LEI-AKITA** | **Atende no corpo fornecido.** `corpo.txt` traz a linha com os campos exigidos, e `padrao=n/a (instrumento)` passa no predicado do selo para os seis caminhos do delta. O vínculo do texto com o objeto Git `fa0328429` está [nao verificado]. [corpo.txt:5] [CLAUDE.md:57] [bin/tests/test_lei_akita.sh:151] [bin/tests/test_lei_akita.sh:337] |
+
+**Outros leitores do PLACAR.** O RELATO chama `--placar`. `--cabecalho`, `--conferir` e o selo do PLACAR também passam por `ler(caminho)`, que agora abre o arquivo e delega a `ler_linhas`. Reproduzi em memória as saídas c2 e c3 do PLACAR e do cabeçalho com os mesmos bytes na cópia. `--conferir` devolveu 0 nas duas versões. [bin/relato.sh:112] [bin/placar_grade.py:69] [bin/placar_grade.py:203] [bin/placar_grade.py:220] [bin/placar_grade.py:249] [bin/tests/test_placar_grade.sh:23]
+
+**Auxiliares Django.** `_inventario_bateria.py` guarda os quatro caminhos lidos pelo gerador e pelo censo de `_inventario_c3_mutantes.py`. O segundo roda como CLI de censo e ensaios. Os nomes ficam fora da descoberta padrão, o runner CI delega a descoberta ao Django e o carregamento explícito dos dois módulos pelo `unittest` retornou zero casos. A suíte Django inteira e a reexecução integral dos 26 mutantes estão [nao verificado]. [app/folha/tests/_inventario_bateria.py:3] [bin/gerar_inventario.py:61] [app/folha/tests/_inventario_c3_mutantes.py:14] [app/folha/tests/_inventario_c3_mutantes.py:98] [app/folha/tests/_inventario_c3_mutantes.py:694] [app/core/runner_quarentena.py:72] [bin/suite.sh:789] [nao verificado]
+
+## 04/12 01:57 · sessao ddaabcd4bc9c · INVENTARIO-GERADOR · construtor · origem=Code
+
+Implementei a cura da c3 na cópia. Suíte presente inválida, DIFF DP corrompido e bateria incompleta agora retornam 75 e preservam a rodada e o carimbo. A validação também vale na tentativa de republicar com carimbo igual. Ausências legítimas de suíte e DP mantêm `sem suite` e `sem DP`. [gerar_inventario.py:135](/home/ronald/wt-codex-inventario-gerador-005059/bin/gerar_inventario.py:135) · [gerar_inventario.py:536](/home/ronald/wt-codex-inventario-gerador-005059/bin/gerar_inventario.py:536) [nao verificado]
+
+A ESPINHA-E passou a consumir a classe do leitor do PLACAR. Na cópia, contou 77 obras, com 14 em `PARADA`, e emitiu 56 após filtrar as 21 em `NO AR hoje`. Os 30 casos do selo do inventário e o selo do PLACAR passaram localmente. [gerar_inventario.py:415](/home/ronald/wt-codex-inventario-gerador-005059/bin/gerar_inventario.py:415) · [r.md:63](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:63) [nao verificado]
+
+**RED-CERTO.** Os 26 mutantes falharam. O `r.md` lista cada alteração e o caso que a derrubou. Entre eles, retirar a guarda da última linha do histórico fez o gerador devolver 1 em vez de 75, com retenção preservada. Retirar apenas `flock -s` deixou o escritor avançar o carimbo durante a raspagem. [r.md:41](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:41) · [r.md:58](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:58)
+
+**Commit pendente.** A proibição de `git commit` e de escrita em `.git*` impediu esse passo. A linha `LEI-AKITA` ficou no `r.md` para o corpo do commit. Suíte inteira, artefato consumível da última inteira em produção e certificação pelo Code e pelo opus [nao verificado]. [r.md:5](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:5) · [r.md:67](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:67) [nao verificado]
 
 ## 04/12 01:50 · sessao bf252c07c340 · FIO-DUP-BUG31-PAI · verificador · origem=Code
 
@@ -339,44 +371,4 @@ As alterações ficaram na cópia, sem commit. Os metadados Git da worktree est�
 
 C3-SMOKE: commit=sem-commit cenario=sem-url-recarga mutante_morre=nao verificado [nao verificado]
 
-## 04/12 00:25 · sessao 291a1b8eaa37 · FIO-DUP-BUG31-PAI · construtor · origem=Code
-
-Implementei a cura na cópia. A retratação do pai de `disputa_supervisao` segue ao O168, que registra a recusa e a nota com o ID da pergunta. O vigia lê o mesmo caminho em seco, e o chamado comum continua retido pelo BUG 31. [reconciliador.py](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/chamados/reconciliador.py:452) · [reconciliar_chamados.py](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/chamados/management/commands/reconciliar_chamados.py:79) · [testes](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/chamados/tests/test_laco_hx_x_bug31.py:136) [nao verificado]
-
-Na sonda sem banco, a base deu dois REDs: zero registros de recusa do O168 e zero chamadas a `reconciliaria()`. Com a cura, os três casos passaram. O mutante que torna incondicional a consulta ao BUG 31 devolveu as duas falhas. Retirar `via_reconciliar=True` só do vigia derrubou seu RED, e estender a dispensa ao chamado comum derrubou o contraexemplo. [r.md](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/r.md:18)
-
-O Ruff 0.17.4 e 15 casos vizinhos sem ORM passaram. O módulo e os vizinhos com ORM ficam **[nao verificado]**. A proibição de `git commit` nas REGRAS prevaleceu sobre o item 6, e o corpo solicitado ficou no relatório. [r.md](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/r.md:28) [nao verificado]
-
-HX ainda consulta o BUG 31 para decidir se tenta reabrir o pai. I12r classifica chamados dos módulos de turno, fora do módulo `disputa_supervisao` deste caso. [HX](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/chamados/services/disputa_emissao.py:2149) · [I12r](/home/ronald/wt-codex-fio-dup-bug31-pai-001123/app/chamados/management/commands/auditar_invariantes_chamados.py:987)
-
-`C1-BUG31: commit=nao-gerado red=vermelho mutante=morre rc=1` [nao verificado]
-
-## 04/12 00:07 · sessao 8f932ff6e213 · RAMO2-HERANCA-VAO · construtor · origem=Code
-
-**70 testes passaram no recorte local de `espelho_c5`**. Executei os 34 testes de ponto e os 36 da catraca sem banco, com dublês em memória para as dependências ausentes. A execução oficial com Django e banco real segue [nao verificado]. [Teste de ponto](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:37) · [Catraca](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:507) [nao verificado]
-
-Os nove erros vinham das chamadas de teste. Os dois dublês ainda exigiam o argumento `ano`, e o helper passava `DIA_21.year` na posição de `apur_ini`. Alinhei os três pontos à assinatura real e preservei as asserções. A catraca agora registra `[1025, 1044]`, as linhas medidas na cópia. O diff ficou restrito aos dois arquivos de teste. [Dublê do corte](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:517) · [Dublê da comp. 12](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:585) · [Helper](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:690) · [Registro B1](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:324) [nao verificado]
-
-**RED local**. As chamadas da base reproduziram os nove `TypeError`. Com as chamadas corrigidas, cada mutante abaixo rodou em memória e falhou por asserção. [Testes ajustados](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:504) [nao verificado]
-
-| Caso | Mutante e falha observada |
-|---|---|
-| PDF e espelho com vínculo ativo na véspera | Buscar células só no intervalo pedido excluiu a célula da véspera. O caso de 300 minutos retornou zero. [Asserção](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:574) |
-| PDF da comp. 12 | Começar a coleta ao meio-dia da véspera excluiu a batida das 11h. O PDF retornou 8 h, com 0 h na tela. [Asserção](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:626) |
-| Recorte do resumo | Filtrar pelo dia civil da entrada deslocou 5 h de 20/11 para 21/11. [Asserção](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:649) |
-| Espelho sem virada de vínculo | Agrupar os cards pelo dia civil moveu a entrada das 03h de 20/11 para 21/11 nas duas janelas. [Asserção](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:665) |
-| Cards com a mesma entrada | Deduplicar pela entrada descartou o primeiro período. [Asserção](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/test_ramo2_heranca_vao.py:711) |
-| Catraca | Restaurar `[1049, 1068]` no registro quebrou a igualdade com o censo. [Asserção](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/core/tests/test_medida_turno_do_par.py:568) |
-
-**Commit pendente.** A sessão tem acesso de leitura aos metadados Git da cópia [nao verificado]. Mensagem preparada: [nao verificado]
-
-```text
-RAMO2-HERANCA-VAO espelho_c5 ajusta chamadas dos REDs e registro B1
-
-OBRA: RAMO2-HERANCA-VAO
-LEI-AKITA: origem=ponto/services/espelho.py:358, testemunha=ponto/tests/test_ramo2_heranca_vao.py:504 e core/tests/test_medida_turno_do_par.py:568, RED=nove erros de assinatura na base e falha da catraca com endereços antigos, quem-mais-le=relatorios/pdf_espelho.py:238, juizes novos=0, padrao=juiz unico
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-```
-
-_10112 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10114 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
