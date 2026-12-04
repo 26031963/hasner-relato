@@ -1,3 +1,7 @@
+PAREI: B3 RAMO2-HERANCA-VAO | espera Ronald -- merge de mao unica armado no B3 (solta so com a palavra do Ronald ou ERRO-BOBO de opus final novo) e depois do pouso da B3-NAO-SEI-TRIAGEM (construtor opus em voo); DINHEIRO (b) antes pronto: diff_frota4 657 x 657, reversao11_c22 rc 0, prova09_c22_antes
+
+PERGUNTA DE DESENHO TELA-LINK-CALENDARIO (13:50; opus final c4 REPROVA, laudo logs/TELA-LINK-CALENDARIO/final_c4/laudo.md; mao unica, B3): (1) a origem do partial (Referer) esta copiada em 6 templates (_busca_arquivados:43, _meus_arquivados:29, modal_fio:725, tabela_chamados:46, _drawer_diagnostico:3, _retrato_o_que_fazer:74) e o juiz destino_volta so le o Referer em core/respostas.py:164 -- a fonte da origem mora no empacotador nav_extras ou no juiz? (2) com foco, painel_gestao (chamados/views.py:728-731) abre a Central em lista filtrada pelo colaborador, sem aviso na tela e sem RED -- fica (regra de tela nova) ou sai? Achados 3 e 4 (prefixo de href em _retrato_o_que_fazer:72; padrao=selo no c3) curam na volta c5. Inteira c4 verde (Ran 18944). Pouso espera a resposta.
+
 PAREI: censo-GRADE-FONTE-EM-DADOS | espera Codex -- RESPONDIDA por PRE-APROVADO (b) (13:38; brief_c1b.md com os rotulos do censo, juiz do censo vazio, construtor c1 passou o CENSO, slot 2)
 
 PAREI: censo-B3-NAO-SEI-TRIAGEM | espera Codex -- logs/B3-NAO-SEI-TRIAGEM/censo1336 (leitura, slot 1, lancado 13:27); o construtor opus (copia /home/ronald/wt-opus-b3-nao-sei-132831) abre com o brief -- RESPONDIDA por PRE-APROVADO (b) (13:38; censo1336 rc 0 achado colhido, brief_c1.md fechado no juiz do censo, construtor opus lancado na wt-opus-b3-nao-sei-132831)
@@ -12563,6 +12567,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**04/12 13:48:16 disjuntor (NEGOU CHAVE)** -- agente ac6014de27923b5bf -- Bash -- alvo sha1:0b42b65db6 (953 car., na trilha privada)
+
 **04/12 13:46:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:096c5494c9 (138 car., na trilha privada)
 
 **04/12 13:44:50 disjuntor (NEGOU CHAVE)** -- agente ac6014de27923b5bf -- Bash -- alvo sha1:205f839325 (8779 car., na trilha privada)
@@ -19647,3 +19653,12 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 13:45 colhido TELA-LINK-CALENDARIO inteira_c4/r.rc (13:44) rc=0: OK (skipped=95, expected failures=46), Ran 18944, sobre b1c45bba1 arvore 58d6b738. Opus final_c4 (verificador independente) lancado
 - 13:45 RAZAO-DA-SOBRA inteira_c13 lancada na vaga de suite da TELA (pista job 1204134512_a183402a)
 - 13:45 PUSH-0412 ganhou PROXIMO (leis1325 colhido 13:28; push 0412-1336 em voo)
+- 13:48 colhido SMOKE-CHROMIUM-ENCERRA-0 ver_c15 (13:47 rc=0): bloqueia 3 -- Popen(['grep'], -1, '/usr/bin/chromium') passa calado (executable posicional), alarme.cancel() antes do communicate passa calado, 4 guardas estruturais sem mutante isolado; r.md lido inteiro (bloqueia).
+- 13:48 DESPACHO SMOKE-CHROMIUM-ENCERRA-0 c16 -> Codex construtor (vaga 1, base 7c69dfd11, anexo ver_c15/r.md); PUXADA SMOKE-CHROMIUM-ENCERRA-0 -> vaga 1.
+- 13:50 colhido TELA-LINK-CALENDARIO final_c4 (opus final): REPROVA, classe de desenho lei=TELA-JUIZ-DESTINO-0312-2200 + LEI-AKITA 2; 2 itens de desenho, 2 ACHADO; laudo transcrito em final_c4/laudo.md; pergunta de desenho no topo, B3 segura o merge.
+- 13:50 colhido ACORDA-NA-PORTA final_f1 (opus final): APROVA, APROVA-DIFF guardado=582ca180922fcd9b8ce0f97f2e42273c99d3da3cd927b57c998e55fb9bcce579 em final_f1/aprova.md; RED do scratchpad copiado a logs/ACORDA-NA-PORTA/red_f1/; pouso depois da B3-NAO-SEI-TRIAGEM.
+- 13:50 colhido DIA-DA-BATIDA-JUIZ-UNICO ver_f11b (13:49 rc=0): bloqueia 1 -- eco apuravel (flush ou intervalo) reinicia o prazo de 26 h; E 25/10 08h01 (26h01 da entrada efetiva) vira pausa em 24/10; catraca 35/35, 9 pareadores, 77 derivacoes; motor e escala byte a byte.
+- 13:50 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO f14 -> Codex construtor (slot 4, base a217a4fe5, anexo ver_f11b/r.md); PUXADA DIA-DA-BATIDA-JUIZ-UNICO -> vaga 4.
+- 13:54 colhido E4C-F8-FILA-POS-POUSO porta_c2 (13:53 rc=0): verde -- plano e apply decidem pela GUARDA_COMPETENCIA (releitura sob trava e na cerca), 11/2026 exportada sem guarda chega ao executor, 09/2026 recusada; commit 8984630ee na wt pela sessao (msg do Codex, LEI-AKITA presente).
+- 13:54 DESPACHO E4C-F8-FILA-POS-POUSO ver_c2 -> Codex verificador (delta 390 linhas).
+- 13:56 aval OS6-BOTAO-DO-DIA-0412-1355 registrado (PROMPTS, BACKLOG OBRAS). DESPACHO OS6-BOTAO-DO-DIA: dossie1 (mapa, juiz da porta do dia, censo, 4 RED, contador) -> Codex leitura | construtor -> Codex apos dossie | verificacao final -> opus (mao unica, segmento folha/). Vagas Codex cheias (GRADE c1, F8 ver_c2, SMOKE c16, DIA f14): dossie1 entra na 1a vaga livre (brief pronto em logs/OS6-BOTAO-DO-DIA/dossie1/q.md). B3-NAO-SEI construtor opus parou sem handback -> retomado por mensagem.

@@ -1,7 +1,112 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 13:44** · publicado em **04/12/2026 13:45** (UTC-3)
+> Ultima resposta processada: **04/12/2026 13:53** · publicado em **04/12/2026 13:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 13:53 · sessao a7a472052e9d · GRADE-FONTE-EM-DADOS · construtor · origem=Code
+
+**GRADE-FONTE-EM-DADOS c1 entregue na cópia.** O JSON é a fonte do placar e do inventário. `--cabecalho` reconstrói o Markdown inteiro, e `--conferir` compara a projeção byte a byte. [GRADE-MESTRA.json](/home/ronald/wt-codex-grade-fonte-em-dados-133346/app/docs/GRADE-MESTRA.json:2) · [placar_grade.py](/home/ronald/wt-codex-grade-fonte-em-dados-133346/bin/placar_grade.py:356) · [gerar_inventario.py](/home/ronald/wt-codex-grade-fonte-em-dados-133346/bin/gerar_inventario.py:405)
+
+A comparação com uma leitura da base confirmou **469 obras, 0 recusas, mesmos IDs, campos e ordem**, 487 complementos sem BO, 67 com BO e 141 obsoletas. Os totais e o ranking de BO coincidiram, e `resolve` ficou em **14/469**. [r.md](/home/ronald/wt-codex-grade-fonte-em-dados-133346/app/r.md:8) · [RELATO.md](/home/ronald/wt-codex-grade-fonte-em-dados-133346/app/docs/RELATO.md:19613)
+
+Os quatro casos falharam pelas asserções esperadas na base, e os dois selos passaram na cópia. O inventário regenerou com histórico sintético e reteve a saída com fonte inválida. Para rodá-lo sobre a bateria da cópia, acrescentei a etiqueta CMP-16 a um teste existente da OS6. [REDs](/home/ronald/wt-codex-grade-fonte-em-dados-133346/app/r.md:25) · [Selo do inventário](/home/ronald/wt-codex-grade-fonte-em-dados-133346/bin/tests/test_inventario_gerador.sh:201) · [Etiqueta CMP-16](/home/ronald/wt-codex-grade-fonte-em-dados-133346/app/folha/tests/test_inventario_competencia.py:460) [nao verificado]
+
+- **Mutante A** fez `ler()` voltar ao Markdown. Ao apagar a segunda obra só no JSON, a asserção que exige `obras lidas: 1` encontrou 2. [test_placar_grade.sh](/home/ronald/wt-codex-grade-fonte-em-dados-133346/bin/tests/test_placar_grade.sh:82)
+- **Mutante B** retirou a segunda obra da geração do Markdown. A asserção falhou com `o gerador perdeu OB-DOIS da fonte`. [test_placar_grade.sh](/home/ronald/wt-codex-grade-fonte-em-dados-133346/bin/tests/test_placar_grade.sh:96)
+
+A mensagem de commit e o relatório estão na cópia. Suíte inteira, certificação RED-CERTO pelo Code, laudo do opus e regeneração após pouso real **[nao verificado]**. [msg_commit.c1](/home/ronald/wt-codex-grade-fonte-em-dados-133346/app/msg_commit.c1:1) · [r.md](/home/ronald/wt-codex-grade-fonte-em-dados-133346/app/r.md:40) [nao verificado]
+
+## 04/12 13:53 · sessao a6224295ea3e · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
+
+A porta c2 usa a decisão da `GUARDA_COMPETENCIA` no plano e relê a mesma guarda sob trava e na cerca de efeitos. Em memória, o dia de 11/2026 exportada sem guarda chegou ao executor. A 09/2026 guardada foi recusada antes do censo, com um dia disponível no lote. [Censo das decisões](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/r.md:4) · [Testes com dia](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/chamados/tests/test_e4_backfill_guarda_competencia.py:143) [nao verificado]
+
+No HEAD, quatro casos falharam pelas asserções esperadas, e a recusa de setembro na entrada já passou. Após a cura, a bateria selecionada passou **104/104**. Os testes derrubaram os mutantes que reinstalam a recusa por janela só quando há dia no alvo, devolvem o veto de entrega ao plano ou à revalidação, usam a entrega fotografada na cerca ou pulam a guarda na entrada. [RED e mutantes](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/r.md:15) [nao verificado]
+
+O `plano=0` de 01/2027 e 10/2026 é o resultado esperado do recorte do vigia em 04/12 com corte 21, para o lote apresentado. [Recorte e lei](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/r.md:33) [nao verificado]
+
+A mensagem de commit está em [msg_porta_c2.txt](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/msg_porta_c2.txt:1). A bateria ampliada teve cinco erros reproduzidos no HEAD. Suíte ORM, produção e certificação pelo Code e pelo opus [nao verificado]. [Limites da verificação](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/r.md:29) [nao verificado]
+
+## 04/12 13:49 · sessao 28a0497a9c23 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: ancorar o prazo na entrada efetiva e selar o caso do eco a 26h01 | onde: app/ponto/turnos.py:407
+leis lidas: L-025 app/docs/LEIS.md:76, L-073 app/docs/LEIS.md:100, L-084 app/docs/LEIS.md:116, L-085 app/docs/LEIS.md:117
+
+1. **Bloqueio — um eco apurável reinicia o prazo sem abrir turno.** Reproduzi em memória `E 24/10 06h`, `E 24/10 12h` marcada como eco de flush, `S 25/10 07h30`, `E 25/10 08h01`, `S 25/10 16h`. O pareador mantém a entrada das 06h, mas a pré-marcação conta a partir das 12h. A volta, a **26h01 da entrada efetiva**, é carimbada como pausa e cai em **24/10**. Reproduzi o mesmo desvio com a `E 12h` gravada como intervalo. `app/ponto/turnos.py:370` · `app/ponto/turnos.py:407` · `app/ponto/turnos.py:417` · `app/ponto/turnos.py:1331` · `app/ponto/turnos.py:1403`
+
+   No caso simples, **26h00 carimba e 26h01 recusa**. A pré-marcação deu o mesmo resultado em UTC e em horário local ao atravessar a mudança de horário de verão. O par de 24h10 ficou no dia da entrada. Na carga em memória com dublê de consulta, retratar o eco o retirou do universo apurável e devolveu a volta das 08h01 a **25/10**. `app/ponto/turnos.py:407` · `app/ponto/turnos.py:417` · `app/ponto/tests/test_premarcacao_sem_marcos.py:37` · `app/ponto/turnos.py:2920` · `app/ponto/turnos.py:3006`
+
+2. **Um dono para o envelope de fechamento do pareador.** `ENVELOPE_FECHO_SEGUNDOS` substitui o literal do pai. A pré-marcação, o fallback sem bordas, a devolução ao envelope pela L-084 e a guarda do carimbo C9 usam a mesma constante. A lista C9 lê o carimbo. Já existiam limites numéricos de 26 h em disputa, painel, alinhamento de escala e motor, inclusive `MAX_TURNO_MIN`, sem leitor encontrado na cópia. `f1af41984:app/ponto/turnos.py:1433` · `app/ponto/turnos.py:383` · `app/ponto/turnos.py:407` · `app/ponto/turnos.py:1438` · `app/ponto/turnos.py:1449` · `app/ponto/turnos.py:1455` · `app/ponto/services/teto_na_lista.py:68` · `app/chamados/services/disputa_emissao.py:727` · `app/ponto/views.py:388` · `app/escala/utils.py:493` · `app/ponto/motor_calculo_v2.py:94` · `app/ponto/motor_calculo_v2.py:204` · `app/ponto/motor_calculo_v2.py:3708`
+
+3. **Catraca verde.** Passaram **35/35** testes em cada cópia pelo runner em memória. O censo confirmou as mesmas identidades e os mesmos totais, **9 pareadores e 77 derivações**. Só mudaram os endereços **812→817**, **2968→2972** e **3104→3108**, todos registrados no alvo. `app/core/tests/test_medida_turno_do_par.py:31` · `app/core/tests/test_medida_turno_do_par.py:262` · `app/core/tests/test_medida_turno_do_par.py:342` · `app/core/tests/test_medida_turno_do_par.py:343` · `app/core/tests/test_medida_turno_do_par.py:563` · `app/core/tests/test_medida_turno_do_par.py:570`
+
+4. **RED confirmado.** Executei o teste do alvo com `turnos.py` do pai carregado em memória. `self.assertEqual(com_remota, sem_remota)` falhou nos dois subcasos. Com a remota, a `E 08h` foi atribuída a **25/09** e **24/10**, respectivamente. Sem a remota, ficou em **25/10** nos dois. O teste passou com o código do alvo. `app/ponto/tests/test_premarcacao_sem_marcos.py:25` · `app/ponto/tests/test_premarcacao_sem_marcos.py:35` · `f1af41984:app/ponto/turnos.py:415`
+
+5. **Escopo conferido.** A comparação integral das duas cópias encontrou apenas `turnos.py` e os dois arquivos de teste no delta. `app/ponto/motor_calculo_v2.py` e `app/escala/` conferiram byte a byte. `app/ponto/turnos.py:383` · `app/ponto/tests/test_premarcacao_sem_marcos.py:21` · `app/core/tests/test_medida_turno_do_par.py:262`
+
+Django com banco, produção e metadados dos commits [nao verificado]. [nao verificado]
+
+## 04/12 13:47 · sessao 489603fa4ed4 · SMOKE-CHROMIUM-ENCERRA-0 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | proximo: fechar as brechas do selo, cobrir as regras sem mutante e conferir o diff e a mensagem antes da inteira e do opus final | onde: app/core/tests/test_selo_smoke_processo.py:410
+
+leis lidas: LEI-AKITA 1, 5, 8, 9 e 10, PADRAO-NA-CURA (L-123), MÃO ÚNICA e SUITE-ANTES-DO-OPUS. `CLAUDE.md:11`, `CLAUDE.md:22`, `CLAUDE.md:29`, `CLAUDE.md:31`, `CLAUDE.md:33`, `CLAUDE.md:155`, `app/docs/LEIS.md:144`, `.claude/skills/cura-e-selos/SKILL.md:38`.
+
+### 0–1. Bloqueios do c14 e contraprovas no c15
+
+1. **Comando — os casos do c14 foram curados na origem, mas resta um falso negativo.** Rodei o selo em memória. Ele acusa parâmetro, ambiente, import sem origem e f-string dinâmica como `comando nao resolvido`. Também acusa os três exemplos do c14: `$CHROMIUM_BIN` em shell, `true && chromium --headless` e `executable` em `**kwargs` literal. Em contrapartida, `subprocess.Popen(['grep'], -1, '/usr/bin/chromium')` retorna `[]`. O selo lê `executable` nas opções nomeadas e classifica `['grep']`, ignorando o terceiro argumento posicional. `app/core/tests/test_selo_smoke_processo.py:148`, `app/core/tests/test_selo_smoke_processo.py:410`, `app/core/tests/test_selo_smoke_processo.py:728`, `app/core/tests/test_selo_smoke_processo.py:738`, `app/core/tests/test_selo_smoke_processo.py:754`, `app/core/tests/test_selo_smoke_processo.py:763`, `app/core/tests/test_selo_smoke_processo.py:779`, `app/core/tests/test_selo_smoke_processo.py:792`, `app/core/tests/test_selo_smoke_processo.py:811`.
+2. **Porta — o `return` do c14 foi curado na origem, mas ainda dá para neutralizar o alarme.** Renomeei a função em memória e a isenção permaneceu. Removi a docstring e o selo acusou o `Popen`. Um `return` imediatamente antes de `killpg` também foi acusado. Já inserir `alarme.cancel()` imediatamente antes de `communicate()` passou calado. A verificação termina em `.start()`, embora o processo ainda possa ficar esperando com o alarme cancelado. `app/core/tests/smoke_processo.py:14`, `app/core/tests/smoke_processo.py:24`, `app/core/tests/smoke_processo.py:27`, `app/core/tests/test_selo_smoke_processo.py:452`, `app/core/tests/test_selo_smoke_processo.py:488`, `app/core/tests/test_selo_smoke_processo.py:502`.
+3. **Mutantes — as lacunas nomeadas no c14 ganharam casos, mas ainda há regras estruturais sem mutante.** Sessão própria, `SIGKILL`, origem do `Timer`, vínculo do callback e `.start()` agora têm mutantes registrados. Removi separadamente quatro guardas em memória: origem de `Popen`, vínculo único da variável do processo, origem de `os.killpg` e PID do processo lançado. Em cada rodada, os 22 testes do selo ficaram verdes. Uma quinta remoção, a exigência de que `.start()` seja chamado no alarme vinculado, fez o teste `start_de_outro` falhar. Essa regra tem teste e segue sem mutante isolado no catálogo. `app/core/tests/test_selo_smoke_processo.py:425`, `app/core/tests/test_selo_smoke_processo.py:488`, `app/core/tests/test_selo_smoke_processo.py:511`, `app/core/tests/test_selo_smoke_processo.py:860`, `app/core/tests/smoke_feriado_chromium_mutantes.py:210`.
+
+**Os dois mutantes Node estão no `mut_c15`.** A transcrição registra `MUT_SEM_ERRORTEXT=1` e `MUT_LE_FETCH_APOS_FIM=1`, com `INTACTO=0`. O catálogo liga os dois aos testes do driver com filho dublê. Reexecução local dos dois [nao verificado]. `logs/SMOKE-CHROMIUM-ENCERRA-0/mut_c15/r.rc:1` (transcrição), `app/core/tests/smoke_feriado_chromium_mutantes.py:236`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:182`.
+
+### 2. Quem mais lança
+
+O censo leu **3.683 fontes e acusou zero**. Os seis chamadores com executável explícito usam `[sys.executable, ...]`, que o selo classifica como Python. `app/core/tests/test_selo_smoke_processo.py:283`, `app/core/tests/test_selo_smoke_processo.py:966`.
+
+| Chamador | Executa |
+|---|---|
+| `app/chamados/services/competencia_trancada.py:326` | `manage.py tenant_command encerrar_por_competencia_trancada` |
+| `app/chamados/tests/e4b_c4_verificar.py:129` | `manage.py test` |
+| `app/chamados/tests/e4b_c6_verificar.py:301` | `manage.py test` |
+| `app/chamados/tests/e4b_c6_verificar.py:315` | O verificador via `python -m` |
+| `app/core/integrador_lote.py:472` | `ticket_rows.py` |
+| `app/core/tests/test_esteira_status_verdade.py:21` | A leitura da quarentena via `python -c` |
+
+Na busca independente da cópia por Chromium, Pexpect, PTY e `child_process`, não encontrei outro chamador real de Chromium ou Pexpect sem caminho de encerramento. `abre()` delega ao helper. O driver JS fica fora do AST Python, chama `navegador.kill()` no evento `fim` e roda sob o prazo por grupo nos smokes de feriado e ausência e no teste com dublê. O censo automático cobre os `.py` elegíveis em `app/`. `app/core/tests/test_selo_smoke_processo.py:621`, `app/core/tests/test_selo_smoke_processo.py:909`, `app/core/tests/test_smoke_chromium.py:115`, `app/core/tests/smoke_feriado_chromium.js:18`, `app/core/tests/smoke_feriado_chromium.js:37`, `app/core/tests/smoke_processo.py:24`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:571`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:161`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:182`.
+
+### 3. Correspondência dos 21 mutantes
+
+Em memória, os 22 testes do selo passaram intactos e as 18 entradas ligadas ao selo falharam por assert, sem erro de execução. Também reproduzi o teste Python do neto: passou intacto e falhou com `MUT_SEM_KILLPG` porque o neto seguia vivo. A transcrição registra `rc=1` para os 21 mutantes. `app/core/tests/smoke_feriado_chromium_mutantes.py:183`, `app/core/tests/smoke_feriado_chromium_mutantes.py:251`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:40`, `logs/SMOKE-CHROMIUM-ENCERRA-0/mut_c15/r.rc:1` (transcrição).
+
+| Mutante | Regra ou comportamento exercitado |
+|---|---|
+| `MUT_SELO_SEM_REFERENCIAS` | Reconhecimento de APIs lançadoras, aliases e `getattr` literal. `app/core/tests/smoke_feriado_chromium_mutantes.py:184` |
+| `MUT_SELO_SEM_PEXPECT_PTY` | Inclusão de Pexpect e PTY. `app/core/tests/smoke_feriado_chromium_mutantes.py:189` |
+| `MUT_SELO_SEM_GETATTR_DINAMICO` | Atributo dinâmico em módulo lançador. `app/core/tests/smoke_feriado_chromium_mutantes.py:190` |
+| `MUT_SELO_SEM_REEXPORTACOES` | Resolução de lançador reexportado. `app/core/tests/smoke_feriado_chromium_mutantes.py:193` |
+| `MUT_SELO_SEM_CENSO_AMPLO` | Inclusão de fontes sem `smoke` no caminho. `app/core/tests/smoke_feriado_chromium_mutantes.py:196` |
+| `MUT_SELO_SEM_FILTRO_DE_COMANDO` | Distinção entre executáveis dentro e fora da classe. `app/core/tests/smoke_feriado_chromium_mutantes.py:197` |
+| `MUT_SELO_SEM_VARIAVEL_NOMEADA` | Resolução de comando por variável. `app/core/tests/smoke_feriado_chromium_mutantes.py:201` |
+| `MUT_SELO_SEM_COMANDO_NAO_RESOLVIDO` | Acusação quando o valor do comando é desconhecido. `app/core/tests/smoke_feriado_chromium_mutantes.py:204` |
+| `MUT_SELO_PORTA_POR_NOME` | Identificação da porta pela docstring. `app/core/tests/smoke_feriado_chromium_mutantes.py:210` |
+| `MUT_SELO_SEM_SIGKILL` | Exigência de `SIGKILL`. `app/core/tests/smoke_feriado_chromium_mutantes.py:211` |
+| `MUT_SELO_SEM_ORIGEM_TIMER` | Origem em `threading.Timer`. `app/core/tests/smoke_feriado_chromium_mutantes.py:212` |
+| `MUT_SELO_SEM_START` | Partida do alarme antes da espera. `app/core/tests/smoke_feriado_chromium_mutantes.py:216` |
+| `MUT_SELO_SEM_SESSAO_PROPRIA` | Exigência de `start_new_session=True`. `app/core/tests/smoke_feriado_chromium_mutantes.py:220` |
+| `MUT_SELO_KILL_INALCANCAVEL` | Rejeição de interrupção antes de `killpg`. `app/core/tests/smoke_feriado_chromium_mutantes.py:223` |
+| `MUT_SELO_SEM_VINCULO_TIMER` | Vínculo do `Timer` com o callback de encerramento. `app/core/tests/smoke_feriado_chromium_mutantes.py:224` |
+| `MUT_SELO_SHELL_SO_PRIMEIRA_PALAVRA` | Cadeias de comandos e sintaxe dinâmica de shell. `app/core/tests/smoke_feriado_chromium_mutantes.py:227` |
+| `MUT_SELO_KWARGS_EXECUTABLE` | Leitura de `**kwargs` e acusação de mapas não resolvidos. `app/core/tests/smoke_feriado_chromium_mutantes.py:231` |
+| `MUT_LANCAMENTO_FORA` | Controle do assert global com fonte injetada. Repete o caso de reconhecimento por `getattr` literal de `SEM_REFERENCIAS` e exercita o ponto de entrada do censo. `app/core/tests/smoke_feriado_chromium_mutantes.py:146`, `app/core/tests/smoke_feriado_chromium_mutantes.py:235`, `app/core/tests/test_selo_smoke_processo.py:683` |
+| `MUT_SEM_ERRORTEXT` | Erro de navegação vira veredito e encerra o filho. `app/core/tests/smoke_feriado_chromium_mutantes.py:236`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:231` |
+| `MUT_LE_FETCH_APOS_FIM` | O driver descarta Fetch entregue depois do fim. `app/core/tests/smoke_feriado_chromium_mutantes.py:237`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:243` |
+| `MUT_SEM_KILLPG` | O prazo encerra também o neto que mantém o pipe aberto. `app/core/tests/smoke_feriado_chromium_mutantes.py:238`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:21` |
+
+### 4–5. Produto, LEI-AKITA e rito
+
+- **Produto.** O diff contra `995bbfbbe04af822494de34a9676bb626ddb1d2b`, a contagem de 45 arquivos e a ausência de mudança de comportamento fora de `tests/` ficam [nao verificado]. A cópia veio pelo mecanismo de `git archive`, sem histórico para a comparação. O leitor fora de `tests/` identificado no c14 continua relevante: `portas_do_codigo()` lê o texto dos smokes para calcular a flag `smoke`, que chega à listagem e ao contador de `censo_portas`. Mudança de valor dessa flag frente à base [nao verificado]. `bin/codex_pergunta.sh:775`, `app/core/portas_da_tela.py:74`, `app/core/portas_da_tela.py:124`, `app/core/portas_da_tela.py:171`, `app/core/management/commands/censo_portas.py:15`.
+- **LEI-AKITA.** A linha do corpo de `7c69dfd11` e o valor literal de `padrao=` ficam [nao verificado]. O código da cópia realiza **Architecture Conformance Test**: o censo usa AST para exigir a porta de lançamento, e a porta aplica prazo ao grupo de processos. A correspondência entre o rótulo do commit e o diff segue [nao verificado]. `CLAUDE.md:57`, `app/docs/GLOSSARIO.md:15`, `app/core/tests/test_selo_smoke_processo.py:530`, `app/core/tests/smoke_processo.py:13`.
+- **MÃO ÚNICA.** O caminho informado, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py`, aciona a regra pelo segmento `ponto`. A inteira da árvore fica [nao verificado]. O rito exige a inteira verde antes do **opus final obrigatório**. `bin/mao_unica.py:23`, `bin/mao_unica.py:205`, `.claude/skills/cura-e-selos/SKILL.md:44`.
 
 ## 04/12 13:44 · sessao 8f06d4069e95 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -428,121 +533,4 @@ O anexo transcrito registra intacto `rc=0` e 13 mutantes `rc=1`. Reproduzimos em
 - Dois contraexemplos deram `[]` no selo em memória. `subprocess.run('true && chromium --headless', shell=True)` é classificado pelo primeiro executável. `import_module('pexpect').spawn('chromium')` não chega à classificação porque o selo desconhece a origem do lançador. [app/core/tests/test_selo_smoke_processo.py:231](app/core/tests/test_selo_smoke_processo.py#L231) · [app/core/tests/test_selo_smoke_processo.py:310](app/core/tests/test_selo_smoke_processo.py#L310)
 - Outro leitor dos smokes é o censo de portas, que usa o conteúdo textual para preencher a flag `smoke`. Alteração da flag contra a base fica [nao verificado]. [app/core/portas_da_tela.py:74](app/core/portas_da_tela.py#L74) · [app/core/portas_da_tela.py:123](app/core/portas_da_tela.py#L123)
 
-## 04/12 13:07 · sessao 774f9e9a6828 · - · - · origem=Ronald (tmux)
-
-Os 10 mutantes ligados a `SmokeProcessoTest` produziram falhas de assert sem erros em execução em memória. Os três restantes foram ligados aos testes de comportamento do encerramento pelo executor, com resultado informado pelo anexo raspado. [app/core/tests/smoke_feriado_chromium_mutantes.py:122] [nao verificado] [nao verificado]
-
-| Mutante | Regra ou propriedade |
-|---|---|
-| `SEM_REFERENCIAS` | Reconhecer APIs de lançamento e seus apelidos. `app/core/tests/smoke_feriado_chromium_mutantes.py:25` |
-| `SEM_PEXPECT_PTY` | Reconhecer as APIs de `pexpect` e `pty`. `app/core/tests/smoke_feriado_chromium_mutantes.py:29` |
-| `SEM_GETATTR_DINAMICO` | Conservar a classificação do módulo em `getattr` com atributo dinâmico. `app/core/tests/smoke_feriado_chromium_mutantes.py:38` |
-| `SEM_REEXPORTACOES` | Rastrear o lançador através de reexportações. `app/core/tests/smoke_feriado_chromium_mutantes.py:42` |
-| `SEM_CENSO_AMPLO` | Incluir fontes mesmo sem `smoke` ou `tests` no caminho. `app/core/tests/smoke_feriado_chromium_mutantes.py:46` |
-| `SEM_FILTRO_DE_COMANDO` | Filtrar pela classe do executável. `app/core/tests/smoke_feriado_chromium_mutantes.py:53` |
-| `SEM_VARIAVEL_NOMEADA` | Resolver o comando vinculado a nome. `app/core/tests/smoke_feriado_chromium_mutantes.py:57` |
-| `SEM_COMANDO_NAO_RESOLVIDO` | Acusar resolução estática incompleta. Os quatro testes selecionados falharam. `app/core/tests/smoke_feriado_chromium_mutantes.py:69` `app/core/tests/smoke_feriado_chromium_mutantes.py:143` |
-| `PORTA_POR_NOME` | Exigir declaração no corpo da função. `app/core/tests/smoke_feriado_chromium_mutantes.py:74` |
-| `LANCAMENTO_FORA` | Acusar lançamento injetado pela entrada do selo global. A injeção repete o espécime `getattr(..., 'Popen')` e substitui a fonte por uma lista manual. Verifica a integração sem representar regra independente. `app/core/tests/smoke_feriado_chromium_mutantes.py:85` `app/core/tests/test_selo_smoke_processo.py:448` |
-| `SEM_ERRORTEXT` | Usar o `errorText` de navegação no veredito. `app/core/tests/smoke_feriado_chromium_mutantes.py:103` |
-| `LE_FETCH_APOS_FIM` | Ignorar entrega Fetch posterior ao fim. `app/core/tests/smoke_feriado_chromium_mutantes.py:107` |
-| `SEM_KILLPG` | Matar o grupo quando o neto mantém o stdout aberto. Substitui somente a função do teste de comportamento. `app/core/tests/smoke_feriado_chromium_mutantes.py:111` |
-
-**Achado de cobertura.** Em execução independente, todos os 15 testes do selo continuaram verdes, com zero erros, depois de cada um destes enfraquecimentos isolados em memória. Dispensa da chamada `.start()`, dispensa da origem `threading.Timer` e aceitação de qualquer sinal no lugar de `SIGKILL`. A exigência `start_new_session=True` tem caso negativo, mas o `mut_c14` não inclui um mutante dedicado à sua omissão. [app/core/tests/test_selo_smoke_processo.py:265] [app/core/tests/test_selo_smoke_processo.py:283] [app/core/tests/test_selo_smoke_processo.py:293] [app/core/tests/test_selo_smoke_processo.py:296] [app/core/tests/test_selo_smoke_processo.py:551] [app/core/tests/smoke_feriado_chromium_mutantes.py:122] [nao verificado]
-
-A cópia implementa um `Architecture Conformance Test`, termo do glossário que alerta para a distinção entre forma e significado. O nome declarado pelo commit e o diff contra a base ficam [nao verificado]. A cópia de leitura nasce de `git archive`. [app/docs/GLOSSARIO.md:15] [app/core/tests/test_selo_smoke_processo.py:310] [app/core/tests/test_selo_smoke_processo.py:624] [bin/codex_pergunta.sh:779] [nao verificado]
-
-leis lidas: LEI-AKITA 5 e 8, L-123, verificação de obra e SUITE-ANTES-DO-OPUS. [CLAUDE.md:22] [CLAUDE.md:29] [CLAUDE.md:57] [app/docs/LEIS.md:144] [.claude/skills/cura-e-selos/SKILL.md:35] [.claude/skills/cura-e-selos/SKILL.md:44] [nao verificado]
-
-## 04/12 13:06 · sessao 76bfb202b1d7 · - · - · origem=Ronald (tmux)
-
-O selo acusa parâmetro, variável de ambiente, constante importada sem origem e f-string dinâmica quando reconhece a API lançadora. Confirmei os quatro casos em memória pelo próprio censo. As regressões ficam em `app/core/tests/test_selo_smoke_processo.py:493`, `app/core/tests/test_selo_smoke_processo.py:503`, `app/core/tests/test_selo_smoke_processo.py:519` e `app/core/tests/test_selo_smoke_processo.py:528`.
-
-- `subprocess.run('$CHROMIUM_BIN', shell=True)` e `subprocess.run(['sh', '-c', 'chromium --headless'])` passam sem acusação. O selo classifica a primeira palavra ou o primeiro argumento, deixando a expansão e o comando do shell fora da análise. `app/core/tests/test_selo_smoke_processo.py:231–249`.
-- `subprocess.run(['grep'], **{'executable': '/usr/bin/chromium'})` também passa sem acusação. A extração só reconhece `executable=` como argumento nomeado explícito. `app/core/tests/test_selo_smoke_processo.py:133–142`.
-- A porta exige a docstring exata e busca `Popen` com sessão própria, `SIGKILL` de grupo e início do temporizador. Inserir `return` no callback antes de `killpg` passa sem acusação, pois o selo verifica presença sintática. Inserir `alarme.cancel()` logo após `start()` também passa. `app/core/tests/test_selo_smoke_processo.py:274–299`, `app/core/tests/smoke_processo.py:13–32`.
-- A matriz de mutação não isola a exigência de sessão própria nem a de início do temporizador. `MUT_SEM_KILLPG` exercita o teste de execução do helper, enquanto `MUT_SELO_PORTA_POR_NOME` troca apenas o critério da docstring. `app/core/tests/smoke_feriado_chromium_mutantes.py:74–82`, `app/core/tests/smoke_feriado_chromium_mutantes.py:111–153`.
-
-leis lidas: `CLAUDE.md:8–65`, `app/docs/LEIS.md:144`, `.claude/skills/cura-e-selos/SKILL.md:31–51`, `.claude/agents/verificador.md:7–15`.
-
-## 04/12 12:59 · sessao 559fec130d7f · RAZAO-DA-SOBRA · verificador · origem=Code
-
-RESUMO: bloqueia 3 | proximo: comprovar os contratos de c8/c9, identificar a falha esperada do GREEN e sanar a derivacao dos abertos por dia | onde: app/ponto/services/espelho.py:385
-
-O bloqueio de `final_espelho_c10` **continua aberto**. A c12 comprovou as 15 quedas do `RED_base` e as 35 quedas dos **17 mutantes**. Restam três pontos: cobertura dos contratos de c8/c9, identificação da falha esperada do `GREEN_c11` e leitura dos abertos por dia a partir da apuração. `laudo.md:7` · `RED_base.log:5` · `mut.json:3–19` · `GREEN_c11.log:20` · `app/docs/PROMPTS.md:3225` · `app/ponto/services/espelho.py:381`
-
-### 1. RED_base — 15 de 15 quedas pela asserção esperada
-
-O recibo executou 12 testes e registrou 15 falhas, contando os subtestes. Cada traceback termina em `AssertionError` na asserção abaixo. São zero quedas por `ImportError`, `AttributeError` ou `TypeError`. A foto `59b24407` parte de `51d0eb9fd` e repõe nos 24 caminhos alterados o conteúdo ou a ausência da base `0d867ae71`, preservando os testes do HEAD. `RED_base.log:2–18` · `placar_red_c11.txt:1–16`
-
-| Teste ou subteste | Quedas | Asserção que caiu | [nao verificado]
-|---|---:|---|
-| `test_RED_carimbo_txt_le_turnos_gravados_em_ambos_os_sentidos` | 1 | Travas de aprovação invertidas em relação ao gravado. `test_razao_sobra_c6_txt_sem_banco.py:59` |
-| `test_RED_card_diario_le_o_espelho_com_zero_gravado_e_com_ft` | 2 | Card marca aberto com `publicado=False` e fechado com `publicado=True`. `test_espelho_app_aberto_publicado_sem_banco.py:64` | [nao verificado]
-| `test_RED_justificativas_le_os_abertos_publicados_em_cada_mes` | 1 | Lista traz a entrada de dezembro no lugar da publicada em novembro. `test_espelho_app_aberto_publicado_sem_banco.py:101` | [nao verificado]
-| `test_grava_so_o_turno_que_a_sobra_nao_cobre` | 1 | Gravou 2, esperado 1. `test_razao_sobra_fechamento.py:98` |
-| `test_v3_cartao_da_celula_le_sobras_pela_porta` | 1 | O cartão acessa a chave crua `orfas`. `test_razao_sobra_porta_pdf.py:177` · `test_razao_sobra_porta_pdf.py:180` |
-| `test_v3_coletor_pdf_le_ocorrencias_em_vez_das_horas_cruas` | 1 | O coletor do PDF acessa a chave crua `orfas` em dois pontos. `test_razao_sobra_porta_pdf.py:177` · `test_razao_sobra_porta_pdf.py:183` |
-| `test_RED_classificador_por_hora_foi_aposentado` | 1 | A inspeção da árvore sintática encontra `classificar_orfas`. `test_razao_sobra_c11_sem_banco.py:671` |
-| `test_RED_espelho_repassa_a_folha_o_mesmo_agora_de_montar_dias` | 1 | A folha recebe `None` no lugar do mesmo `agora`. `test_razao_sobra_c11_sem_banco.py:687` |
-| `test_foto_antes_do_horizonte_com_impressao_vencida_sem_fato_novo` | 1 | Ata e impressão foram alteradas antes do horizonte, sem fato novo. `test_c7_razao_sobra_sem_banco.py:142` |
-| `test_horizonte_invalida_a_impressao_v4_e_lavra_a_razao` | 1 | Lavrou 0 vezes, esperado 1 após o horizonte. `test_c7_razao_sobra_sem_banco.py:150` |
-| `test_coletores_deixam_o_gravado_prevalecer` | 3 | A inspeção encontra derivação antecipada do total em `montar_dias`, `espelho_do_colab` e `_coletar_dados_espelho`, cada qual em seu subteste. `test_selo_turnos_abertos_gravados.py:88` |
-| `test_so_o_escritor_deriva_o_total_mensal` | 1 | O escritor atribui `turnos_abertos` sem passar pelo juiz único. `test_selo_turnos_abertos_gravados.py:128` |
-
-### 2. Mutantes e cobertura das curas
-
-Conferi os 17 commits dos recibos contra o HEAD. Os diffs correspondem às substituições de `mut.json`, inclusive a volta literal do cadastro de c10. O total correto é **17**, com **35 `AssertionError`** nos testes nomeados. Os cinco `REC_*` são rodadas adicionais e somam oito falhas pela asserção esperada. `mut.json:3–19` · `placar_red_c11.txt:17–30` · `MUT_pendente_tela_impressao_antiga.log:2–3` [nao verificado]
-
-| Recibo `MUT_*.log` | Falhas | Alteração conferida e asserção que a matou |
-|---|---:|---|
-| `MUT_export_le_online` | 1 | Export ignora o mapa gravado. O teste do TXT vê as travas invertidas. `app/folha/export.py:934` · `test_razao_sobra_c6_txt_sem_banco.py:59` |
-| `MUT_views_sem_gravados` | 1 | View deixa de passar o mapa ao export. Cai a mesma asserção do TXT. `app/folha/views.py:222` · `test_razao_sobra_c6_txt_sem_banco.py:59` |
-| `MUT_cartao_zero_ignorado` | 1 | Zero deixa de limpar as datas candidatas. O PDF mantém um dia em aberto. `app/relatorios/cartao_pela_celula.py:354` · `test_razao_sobra_c11_sem_banco.py:248` |
-| `MUT_cartao_sem_fe_perde_gravados` | 2 | Sem rubricas online, perde o total gravado. Tela e PDF devolvem 1 nos cenários de 0 e 3. `app/relatorios/cartao_pela_celula.py:65` · `test_razao_sobra_c11_sem_banco.py:244` |
-| `MUT_calendario_sem_abertos` | 1 | Calendário descarta a lista publicada. A FT chega à palavra do dia com `em_aberto=False`. `app/colaboradores/services/calendario.py:586` · `test_razao_sobra_c11_sem_banco.py:310` |
-| `MUT_espelho_zero_nao_limpa` | 3 | Zero deixa de vetar as marcações do dia. Caem tela, PDF e o cenário sem rubricas online. `app/ponto/services/espelho.py:1336` · `test_razao_sobra_c11_sem_banco.py:386` · `test_razao_sobra_c11_sem_banco.py:248` |
-| `MUT_montador_ignora_grade_viva` | 6 | Some a sobra da grade quando falta foto. Caem o veto no escritor e nos leitores, o vínculo por PK, a recuperação após remapeamento, os dois formatos de ata e a marcação de órfã no PDF. `app/escala/services/leitor_celula.py:267` · `test_razao_sobra_c11_sem_banco.py:421` · `:755` · `:651` · `:461` · `:449` |
-| `MUT_cartao_total_do_online` | 6 | O total online `2` substitui o gravado `0` ou `3`. Caem os seis subtestes de cartão, tela e PDF, pela linha aberta ou pelo total. `app/relatorios/cartao_pela_celula.py:67` · `test_razao_sobra_c11_sem_banco.py:386` · `:390` |
-| `MUT_cartao_descarta_total_sem_rubricas_online` | 2 | A falta de rubricas descarta o gravado. Tela e PDF devolvem `(1, 1)` para gravado `0` e `3`. `app/relatorios/cartao_pela_celula.py:348` · `test_razao_sobra_c11_sem_banco.py:244` |
-| `MUT_pdf_total_so_das_linhas` | 3 | PDF reconta as linhas impressas. Devolve 1 onde o resumo publicado pede 2 ou o gravado pede 3. `app/relatorios/pdf_espelho.py:522` · `test_razao_sobra_c11_sem_banco.py:264` · `:390` · `:244` |
-| `MUT_pdf_datas_sem_recorte` | 2 | Datas de turno aberto e de furo entram sem linha impressa. Os dois testes acusam a data extra. `app/relatorios/pdf_espelho.py:526` · `test_razao_sobra_c11_sem_banco.py:265` · `:288` |
-| `MUT_api_card_le_geometria` | 2 | Card volta à geometria. Os dois subtestes acusam a inversão do publicado. `app/api/views.py:1393` · `test_espelho_app_aberto_publicado_sem_banco.py:64` |
-| `MUT_api_kpi_reconta_periodos` | 1 | API reconta `periodos + periodos_ft`. O KPI devolve 1 com publicação zero. `app/api/views.py:1442` · `test_espelho_app_aberto_publicado_sem_banco.py:63` |
-| `MUT_api_justificativas_so_mes_atual` | 1 | A janela começa no mês atual. A entrada publicada no mês anterior some. `app/api/views.py:2023` · `test_espelho_app_aberto_publicado_sem_banco.py:101` |
-| `MUT_calendario_nao_repassa_carga` | 1 | A grade deixa de receber a carga da janela. A chamada registrada mantém o instante e perde `carga`. `app/colaboradores/services/calendario.py:354` · `test_razao_sobra_c11_sem_banco.py:56` |
-| `MUT_carga_sem_vespera` | 1 | A carga perde a véspera. A consulta começa em 08/11, esperado 07/11. `app/ponto/turnos.py:3069` · `test_razao_sobra_c11_sem_banco.py:90` |
-| `MUT_pendente_tela_impressao_antiga` | 1 | O cadastro volta a apontar para uma expressão removida. O teste acusa a referência obsoleta. É a regra estrutural de c10. `app/core/juizes.py:911` · `app/core/tests/test_contract_juiz_tela.py:34–38` |
-
-**BLOQUEIA 1 — contratos de c8/c9 sem mutante comprovado.**
-
-- **c7.** Há mutante morto para card da API, recorte das datas do PDF e preservação do total publicado. O C15 exige o total gravado mesmo quando a sobra veta o aviso da linha. `app/api/views.py:1399` · `app/relatorios/pdf_espelho.py:522–527` · `app/ponto/tests/test_razao_sobra_leitores.py:187–201`
-- **c8.** Há prova para justificativas entre meses, recorte do PDF e consumo da lista pelo calendário. `REC_calendario` também restaura a chamada anterior e cai na asserção da FT. A retirada isolada da chamada ao publicador comum `_publicar_abertos_apurados` e da leitura do zero gravado no ramo `somente_abertos` do calendário segue **[nao verificado]**. O teste da FT força `competencia_do_periodo` a devolver `None`, então a queda dele não prova esse ramo com fechamento. `mut.json:7–18` · `REC_calendario.log:5` · `app/ponto/services/espelho.py:400–412` · `app/ponto/services/espelho.py:647` · `app/relatorios/cartao_pela_celula.py:319–322` · `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:290–311`
-- **c9.** A volta ajustou testes. `MUT_api_card_le_geometria` comprova a regra funcional do card no teste sem banco. A morte dos próprios contratos ajustados em c9 para `api_espelho_v2 → _espelho_do_mes → espelho_do_colab` e `montar_dias → _publicar_abertos_apurados → juiz` segue **[nao verificado]**. `MUT_api_card_le_geometria.log:7` · `app/api/tests/test_r4_par6_app_le_a_tela.py:62–70` · `app/ponto/tests/test_impar_em_aberto.py:87–101`
-- **c10.** Coberta. `REC_cadastro` e `MUT_pendente_tela_impressao_antiga` restauram a âncora antiga e caem no contrato de que a impressão cadastrada deve existir no código. `REC_cadastro.log:5` · `MUT_pendente_tela_impressao_antiga.log:7` · `app/core/juizes.py:911` · `app/core/tests/test_contract_juiz_tela.py:34–38`
-
-### 3. GREEN_c11
-
-**BLOQUEIA 2 — identidade e causa da falha esperada.** O recibo do HEAD registra 470 testes, `rc=0` e um `expected failure` anônimo. O candidato no código é `test_RED_c7_borda_20_21_com_troca_6x1_para_12x36`, um `@expectedFailure` preexistente de `FERIADO-L097-MOTOR`. Ele cobra a atribuição das horas e da dobra do feriado na fronteira entre as competências 11 e 12, quando a escala muda de 6x1 para 12x36. É uma falha esperada documentada. Que seja o `x` desta execução e que tenha caído na asserção de rubricas segue **[nao verificado]**. `GREEN_c11.log:2–3` · `GREEN_c11.log:18–27` · `app/ponto/tests/test_feriado_um_juiz.py:1090–1107` · `app/docs/RELATO.md:16032`
-
-### 4. Leitores no HEAD
-
-**BLOQUEIA 3 — marcações por dia ainda derivadas.** O fechamento conta `periodos + periodos_ft` pelo juiz e persiste o inteiro `FechamentoMensal.turnos_abertos`. Para a competência com registro, o cartão lê esse inteiro, a tela o aplica, o PDF o copia da tela e a API lê o mesmo resumo. Para janela livre ou sem registro, a tela soma os abertos apurados na janela. `app/ponto/services/fechamento.py:1152–1158` · `app/ponto/services/fechamento.py:1308` · `app/ponto/models.py:432` · `app/relatorios/cartao_pela_celula.py:50–67` · `app/relatorios/cartao_pela_celula.py:348–350` · `app/ponto/services/espelho.py:1332–1344` · `app/relatorios/pdf_espelho.py:522` · `app/api/views.py:1442`
-
-As **datas e entradas** vêm de uma nova apuração pelo mesmo juiz. O zero gravado limpa as marcações da competência. Com gravado positivo, a tela mantém as entradas apuradas e o PDF e a API as consomem. O calendário também chama `autoridade_do_periodo` pela porta do espelho e usa o gravado como veto quando é zero. O próprio C15 cobra um cenário com **total gravado 1 e aviso diário ausente**. A ocorrência dessa divergência em produção segue **[nao verificado]**. `app/ponto/services/espelho.py:381–412` · `app/ponto/services/espelho.py:1336–1344` · `app/relatorios/pdf_espelho.py:497–502` · `app/api/views.py:1393–1400` · `app/api/views.py:2026–2035` · `app/colaboradores/services/calendario.py:580–586` · `app/relatorios/cartao_pela_celula.py:319–322` · `app/relatorios/cartao_pela_celula.py:354–355` · `app/ponto/tests/test_razao_sobra_leitores.py:187–201`
-
-Há ainda uma contagem independente na tela **Extrato parcial**. Ela monta pares de batidas e conta os pares sem saída para exibir `turnos_abertos`. Esse caminho já existe na base. `app/relatorios/urls.py:18` · `app/relatorios/views.py:574–580` · `app/relatorios/views.py:598` · `app/templates/relatorios/extrato_parcial.html:79–80`
-
-## 04/12 12:59 · sessao d3bca49a10cf · SUITE-POR-IMPACTO · construtor · origem=Code
-
-A cura c11 está na cópia. `classe_inteira` encaminha à INTEIRA arquivos do app que não são Python quando o mapa aponta um leitor exato ou curinga. O teste reproduz a retirada da entrada da quarentena citada no laudo. O mapa agora registra `F *` para `call_command`, rejeita `impacto-v5` e gera `concurrency = multiprocessing,thread`. [Seleção](/home/ronald/wt-codex-suite-por-impacto-075316/bin/suite_impacto.py:119) · [Quarentena](/home/ronald/wt-codex-suite-por-impacto-075316/bin/tests/test_suite_impacto.py:401) · [Mapa](/home/ronald/wt-codex-suite-por-impacto-075316/bin/suite_impacto_mapa.py:257) · [Coverage](/home/ronald/wt-codex-suite-por-impacto-075316/bin/suite_impacto_mapa.py:465) [nao verificado]
-
-**RED-CERTO local.** Oito casos falharam no HEAD `889706b69c5eca22909ee81953637c1ba7f1c9ee`. Com a cura, os 63 testes do selo passaram pela raiz da cópia. [r.md](/home/ronald/wt-codex-suite-por-impacto-075316/bin/r.md:13)
-
-- Apagar a classificação nova e restaurar a continuação antiga fez seis testes voltarem a receber recorte, incluindo a quarentena. [r.md](/home/ronald/wt-codex-suite-por-impacto-075316/bin/r.md:17) [nao verificado]
-- Retirar `call_command` da emissão de `F *` voltou a dispensar o manual. Remover `,thread` fez o teste do rc falhar. Voltar para `impacto-v5` fez o seletor aceitar o mapa antigo. Os três mutantes deram `rc=1`. [r.md](/home/ronald/wt-codex-suite-por-impacto-075316/bin/r.md:18) [nao verificado]
-- Apagar a linha `LEI-AKITA` da mensagem proposta fez a checagem local de formato falhar. A mensagem completa cita o c5. [r.md](/home/ronald/wt-codex-suite-por-impacto-075316/bin/r.md:9) · [Mensagem do commit](/home/ronald/wt-codex-suite-por-impacto-075316/bin/msg_commit.c11:10) [nao verificado]
-
-**Bloqueia 1.** O commit c11 ficou pendente pela restrição do brief e pelo diretório Git fora das raízes graváveis. A suíte inteira e a certificação ficam com a sessão [nao verificado]. O item `mapa.tsv` sem escritor está registrado na fila. [Pendência](/home/ronald/wt-codex-suite-por-impacto-075316/bin/r.md:24) · [Fila](/home/ronald/wt-codex-suite-por-impacto-075316/bin/r.md:26) [nao verificado]
-
-_10290 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10294 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
