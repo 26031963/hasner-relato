@@ -12579,6 +12579,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**04/12 19:57:44 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:29e5e98712 (332 car., na trilha privada)
+
 **04/12 19:55:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1fe49e87fb (206 car., na trilha privada)
 
 **04/12 19:52:38 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:92454f9b91 (287 car., na trilha privada)
@@ -19957,6 +19959,13 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 19:54 colhido SMOKE-CHROMIUM-ENCERRA-0 c28/r.rc (19:53 rc 0, achado): commit 427e6ffba na wt 224732 (vigia relancar_preso dentro dos 700 do selo; runner so aceita rejeicao do Fetch com Network.loadingFailed canceled:true). Lancados red_c28 (wt-red/wt verde/wt-mut linha 98 do JS) e inteira_c28 (pista3); depois opus final.
 - 19:55 superado RESOLVER-F1 dono_c7b/r.rc (19:55 rc 1): lado main falhou no import (q_com_carimbo_de_materializacao so existe na obra, chamados/juizes.py:720 = Q(materializada_em__isnull=False)); obra.out limpo (0 Traceback). Copia da main ganha o mesmo predicado inline so no comando de medida; relancado so o lado main em dono_c7c (obra.out reaproveitado).
 - 19:56 superado RESOLVER-F1 dono_c7c/r.rc (19:55 rc 1): lado main sem o kwarg conferir_vitalidade (so na obra, raiox.py:65); copia da main chama creditos_perguntas(vivos) com a assinatura dela; relancado em dono_c7d.
+- 19:58 colhido OS6-BOTAO-DO-DIA inteira_c9/r.rc (19:57 rc 0): Ran 18995 OK (skipped=95, expected failures=46), pista3 job 1204192716_478e101d oom=0. Diff da obra toca folha/, ponto/views.py e crons.py = mao unica; ver_c9 (Codex verificador, diff inteiro 250 KB) lancado -> opus final -> pouso.
+- 19:59 colhido RESOLVER-F1 dono_c7d/r.rc (19:58 rc 0): main x obra na mesma sombra, universo 41403 = 41403; main difere do lavrado 10516, obra 10733; 10462 comuns (passivo de cache lavrado da main: escolha 1661, hora 8821, posto 7); obra MUDA o juiz em 271 (hora: 244 passa a diferir, 27 deixa). muda_juiz.tsv -> dono_c7e (Codex censo por dono L-099 e dinheiro) -> opus final r3.
+- 20:02 superado GRADE-FONTE-EM-DADOS ver_c15/r.rc (20:01 rc 124, timeout do Codex, r.md vazio) -- sem relance: obra CONGELADA pelo FIM-DAS-FERRAMENTAS-0412-1830 (BACKLOG:2315), volta so se o ver do INVENTARIO reprovar de novo no leitor de tabela
+- 20:03 colhido RAMO2-HERANCA-VAO inteira_pouso/r.rc (20:01): rc 1, Ran 18983, 1 FAIL core.tests.test_smoke_clique_feriado_vira_trabalho::test_MORDE_excecao_na_medicao (Chromium encerrou (0), dbus) -- classe da SMOKE-CHROMIUM-ENCERRA-0, fora do diff; nova tentativa na mesma arvore a2df72fdf, inteira_pouso2
+- 20:03 colhido TELA-LINK-CALENDARIO red_c5/r.rc (20:02): rc 0, red=1 verde=0 mut=1 -- RED-CERTO verde; proximo: inteira + verificador
+- 20:04 PUXADA TELA-LINK-CALENDARIO inteira_c5 (pista3, wt 103109 868d54c8e) + ver_c5 (Codex verificador, anexos delta c4..c5, obra.diff, laudo_c4) -> depois opus final
+- 20:04 superado E4B-SCA-25-COBRANCA-INDEVIDA inteira_c4o/r.rc (20:03 rc 0, Ran 18865 OK) -- NAO certifica: rodou na wt 035507 (99269e9d2, C3), nao na arvore do merge C4 sobre a main (wt-e4b-sobre-main-163536, 8bf7461b6) que a c4m/c4n rodaram; inteira_c4p relancada na arvore certa
 - 19:47 AGENTE NEGADO RESOLVER-F1: sonnet censo recusado pelo DISJUNTOR MODELO (censo vai ao Codex); dono_c7 rc 4 era raspagem (anexo gzip binario, 2,7 MB > teto 300 KB) -> anexo reduzido passivo_c7_reduzido.tsv (146 linhas, sem colunas de id, data ao mes, linhas identicas juntas; soma N = 41403 = universo) e dono_c7 relancado no Codex censo
 - 19:45 VAGA 4 Codex livre (TELA c5 colhida, red_c5 na suite): raia PRODUTO conferida ate o 9o -- RAMO2-B e PAR travadas pelo pouso da RAMO2-HERANCA (PROXIMO.md delas), FIM-DE-SEMANA fechada, DESLIGADO-PORTA em B3 do Ronald, C7 NO AR esperando smoke do Fernando; o resto da raia fica para o proximo acordar (DISJUNTOR POLLING recusou a varredura em laco)
 - 19:42 opus final RESOLVER-F1 final_r2: REPROVA 1 ACHADO (logs/RESOLVER-F1/final_r2/handback.md) -- o passivo nunca foi medido: diff_c5 falhou no docker (tmpfs /app/logs) e os rc=0 eram do echo; B3 segue armado. Medida relancada: logs/RESOLVER-F1/diff_c7 (comando medir_passivo_slot_celula na sombra sobre a arvore f480b7c91 por git archive em ~/sombra-obra-resolver-c7, com app/logs; lavrado x juiz no mesmo run, guarda de erro explicita) -> lista por dono L-099 -> opus final r3
