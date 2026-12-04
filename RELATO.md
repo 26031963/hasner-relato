@@ -12573,6 +12573,8 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**04/12 17:24:39 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e3c3809971 (152 car., na trilha privada)
+
 **04/12 16:57:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b6ca005728 (229 car., na trilha privada)
 
 **04/12 16:50:00 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e5c512ce47 (196 car., na trilha privada)
@@ -19835,6 +19837,10 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 17:22 colhido E4C-F8-FILA-POS-POUSO porta_c9/r.rc (17:16) -- verde, commit 796307725 na wt; RED-CERTO conferido (falha por assercao da recusa nominal); inteira_c9 e ver_c9 lancados
 - 17:20 superado E4C-F8-FILA-POS-POUSO inteira_c8/r.rc (17:20) -- rc 0 sobre 32c1f7226, superada pela porta_c9 (796307725); certifica a inteira_c9
 - 17:21 superado GRADE-FONTE-EM-DADOS inteira_c9/r.rc (17:20) -- rc 1: FAILED (failures=1) em core.tests.test_contract_esmeril test_ruff_zero (Ran 18924); a c10 (em voo) herda: a proxima inteira tem de dar ruff zero, senao volta curta so de ruff
+- 17:24 colhido E4C-F8-FILA-POS-POUSO ver_c9/r.rc (17:23) -- achado 1 (test_e4_backfill_porta_c3.py:777): RED da c9 mata o mutante do ver_c8 por assercao; vivas a ponta final da janela (corte 21/15, falso bloqueio) e o fuso real com -02 de 2018; padrao medido = Architecture Conformance Test; porta_c10 lancada
+- 17:25 colhido GRADE-FONTE-EM-DADOS c10/r.rc (17:24) -- achado (construtor): cura dos 2 bloqueios do ver_c9, RED-CERTO 3 testes x 3 mutantes; commit fff5084ad na wt; inteira_c10 e ver_c10 lancados
+- 17:31 colhido GRADE-FONTE-EM-DADOS ver_c10/r.rc (17:31) -- bloqueia 2: tomada do Placar sem vinculo a rodada/arvore (bin/placar_grade.py:328) e F401 AUSENCIA em app/folha/tests/_inventario_c3_mutantes.py:15 (explica o test_ruff_zero da inteira_c9); 3 variantes vivas; c11 lancada
+- 17:32 colhido E4C-F8-FILA-POS-POUSO porta_c10/r.rc (17:31) -- verde: 3 REDs matam por assercao os mutantes ponta-final e -03 fixo; catraca 56->61; commit ae8db2e03 na wt; inteira_c10 e ver_c10 lancados
 - 16:55 opus final RESOLVER-F1: REPROVA 1 ACHADO (logs/RESOLVER-F1/final_r1/handback.md): juiz _slot_esperado com celula_id muda o veredito do acervo plantado pelo S139 sem medida do passivo (S6, S143, pergunta_viva); desenho nao muda; B3 armado ate opus final novo com ERRO-BOBO -> construtor c5 (comando de leitura medir_passivo_slot_celula; depois sombra base x wt, lista com dono L-099)
 - 16:36 push 0412-1635 lancado (75 commits, fetch ff ok); commit do RELATO depois dele
 - 16:36 PUXADA E4B-SCA-25-COBRANCA-INDEVIDA -> suite: C4 0b0c95292 sobre a main 49354a2c9 (wt-e4b-sobre-main-163536, ensaio 8bf7461b6), inteira_c4m lancada
