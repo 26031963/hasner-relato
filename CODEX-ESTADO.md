@@ -1,7 +1,144 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 05:56** · publicado em **04/12/2026 06:02** (UTC-3)
+> Ultima resposta processada: **04/12/2026 06:11** · publicado em **04/12/2026 06:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 06:11 · sessao d63842f94562 · CRON-NAO-CABE-SOMBRA-87-MIN · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: decidir o PRONTO da virada antes de despachar ao opus | onde: app/config/crons.py:350
+
+**Trocar só o horário não entrega o PRONTO de 05/12.** Antes das 04:00, a linha atual restaura o dump de ontem. O ensaio completo verde com dump fresco medido em 04/12 levou **1h51min56s**. Mesmo se começasse às 00:01, repetindo essa duração, carimbaria por volta de **01:53**. A exigência de verde às **00:xx**, antes do primeiro pouso, segue aberta. `bin/sombra.sh:327–343`, `bin/sombra.sh:424–431`. [Placar da corrida]( /home/ronald/saas-hasner/app/logs/placar.jsonl:356094) · [Log do ensaio verde](/home/ronald/saas-hasner/logs/ENSAIO-SOMBRA-0412/e2/ensaio.log:13) · [PRONTO do aval](/home/ronald/saas-hasner/app/docs/BACKLOG.md:869)
+
+## 1. Quem dispara hoje
+
+- **O cron do usuário, às 04:11.** A entrada `RAW` em `crons.py` gera a linha que chama `cron_run.sh sombra.sh`, com `--refazer && --bloco`. O backup do crontab contém `11 4 * * *` e o placar confirma disparos às **04:11:01** em 03 e 04/12. `bin/crons.sh` renderiza, compara e instala. O timer systemd declarado em `AGENDADOS_FORA_DO_CRON` é o vigia da esteira. A lista de timers ativos e o crontab completo do usuário ficaram **[nao verificado]** por falta de acesso direto. `app/config/crons.py:350–352`, `:760–767`, `:1905–1911`, `bin/crons.sh:23–40`. [Backup do crontab](/home/ronald/saas-hasner/logs/crontab_backup_20261106_073419.txt:11) · [Disparo de 04/12](/home/ronald/saas-hasner/app/logs/placar.jsonl:356304)
+- **A igualdade com o render está vermelha.** O render do hash e o `check --medir` do host param em `CRON QUE NAO CABE` antes do diff. Pela medida gravada, a sombra teria de começar às **03:56**, abaixo do piso **04:05**. O `install` sob a marca pode preservar a linha antiga enquanto ela estiver no prazo e o comando for idêntico. Alterar o comando exige que o render normal passe. `app/config/crons.py:266–278`, `bin/crons.sh:23–33`, `app/core/management/commands/crons.py:71–82`. [Check do host](/home/ronald/saas-hasner/logs/crons_check.log:3017)
+
+## 2. O que conta como ensaio de hoje
+
+- O deploy normal e o reload de cópia chamam `sombra.sh --conferir` antes de migrar. A guarda lê `.sombra_stamp`, exige **`SOMBRA_DIA=$(date +%Y%m%d)`**, **`SOMBRA_STATUS=OK`** e uma contagem positiva de migrations em `sombra_db`. O `date` roda no host, observado em `America/Sao_Paulo` (`-03:00`). O container do ensaio também recebe esse fuso. `bin/deploy.sh:120–126`, `:151–169`, `bin/sombra.sh:81–84`, `:182–190`, `:542–565`, `/etc/timezone:1`. [Carimbos locais no placar](/home/ronald/saas-hasner/app/logs/placar.jsonl:356094)
+- **Terminar às 00:xx só conta se a base tiver sido refeita com a data nova e o bloco sair verde.** `--refazer` captura a data no início da invocação. `--bloco` iniciado depois da virada recusa uma base de ontem. Se o bloco já estava rodando antes da virada, sua hora de término pode marcar 00:xx, mas ele atualiza `SOMBRA_BLOCO` e o status, sem reescrever `SOMBRA_DIA`. O dump de ontem soma divergência mesmo quando o `--refazer` começa depois da meia-noite. O modo existente `--refazer --dump-agora` resolve a origem da data e já deu verde antes das 04:00. `bin/sombra.sh:81–84`, `:330–343`, `:424–431`, `:454–456`, `:526–565`. [Dump velho após a virada](/home/ronald/saas-hasner/logs/ENSAIO-SOMBRA-0412/ensaio.log:9) · [Dump fresco verde](/home/ronald/saas-hasner/logs/ENSAIO-SOMBRA-0412/e2/ensaio.log:9)
+
+## 3. Duração, corredor e selos
+
+| Base | Duração e encaixe |
+|---|---|
+| **JSON vigente, gerado em 31/10** | **5.188 s = 86min28s**, já com p95 de sete dias × 1,5. O derivador arredonda para **87 min**. No corredor atual, **04:05–05:23**, cabem **78 min**. Às 04:11, a corrida de 03/12 foi até **05:52**, cruzando `pre_fechamento` 05:25, `health_crawl` 05:30 e `tickets_rodape` 05:45. `app/config/crons_duracao.json:78`, `:106–109`, `app/config/crons.py:182–183`, `:219`, `:266–278`, `:315`, `:404–406`. [Corrida de 03/12](/home/ronald/saas-hasner/app/logs/placar.jsonl:351785) |
+| **Corredor após a virada com o JSON vigente** | Os crons contínuos rodam desde 00:00, inclusive o consumidor a cada minuto. Entre as entradas diárias fixas, a rotação de acesso roda às **00:12**, e o próximo vizinho é o `noturno.py` às **02:48**. A rotação mede 30 s no JSON, então **00:13** é o primeiro minuto inteiro posterior. Com o piso conservador **00:15** já usado para o `noturno.py` e o limite **02:46** pela folga de 2 min, sobram **151 min**. Com 87 min, o derivador escolheria **01:19**, seu início mais tardio. Depois vêm métricas **03:20**, scores **03:25**, reload **03:30** e backup **04:00**. `app/config/crons.py:245–278`, `:282`, `:326`, `:350–362`, `:394–401`, `:586–595`, `app/config/crons_duracao.json:56`, `:74`. |
+| **Placar recente, calculado em leitura** | Nas sete corridas das **04:11** de 27/11 a 03/12, o p95 foi **6.286 s**, ou **9.429 s com a folga**. São **158 min** arredondados. Para acabar até 02:46, o início teria de ser **00:08** ou antes, cruzando a rotação das 00:12. **Faltam 5 min** mesmo a partir de 00:13. É uma estimativa com as corridas do horário antigo. O p95 do novo horário está **[nao verificado]**. `bin/crons_duracao.py:46–76`, `app/config/crons.py:266–278`, `:359`, `:594`. [Amostra no placar](/home/ronald/saas-hasner/app/logs/placar.jsonl:332790) |
+
+O `check` julga render e instalação. O selo **B6** cruza os horários diários fixos com as durações medidas. Na simulação somente em memória às **01:19**, ele ainda acusou **seis sobreposições preexistentes** com o JSON do hash, inclusive `calcular_scores` às **03:25** com **310 s** contra o reload das **03:30**. A `marca_cron15` cobre 15 testes até **04/12 inclusive**. Em **05/12** os testes voltam a rodar sem `expectedFailure`, e o `install` perde a preservação da linha antiga se o render continuar recusando. `bin/crons.sh:23–40`, `app/chamados/tests/test_contract_crons.py:315–367`, `app/config/crons_duracao.json:14`, `app/config/crons.py:326`, `:401`, `app/core/tests/marca_cron15.py:27–65`, `app/core/management/commands/crons.py:91–118`.
+
+## 4. O que muda e quem lê
+
+- **Origem e instalação.** O opus recebe `app/config/crons.py:182–219` e `:350–352`. Para antecipar o ensaio, o desenho tem de tratar **janela derivada e fonte do dump**. A entrada pode usar o `--dump-agora` que já existe. Um minuto literal derruba o selo de cron longo. Os selos que consultam o piso, `VIZINHO_SOMBRA` e o limite antigo precisam conferir a janela efetiva. Depois do render verde, o ato de instalação continua sendo `bin/crons.sh install`. `bin/codex_pergunta.sh:268`, `CLAUDE.md:225–229`, `bin/sombra.sh:327–343`, `app/chamados/tests/test_cron_longo_sai_da_medida.py:43–70`, `:185–196`, `:236–250`, `bin/crons.sh:35–40`.
+- **Leitores de horário.** `crons render` e `check/install` leem o minuto para publicar e comparar. `pipeline_placar` usa o minuto para calcular as corridas esperadas. `bin/crons_duracao.py` usa o horário para aceitar amostras e, neste hash, cai no mesmo `CronNaoCabe` antes de atualizar o JSON. A cura do medidor que lê o crontab instalado foi registrada em outra cópia. `crons sombra` monta o bloco pulando a própria entrada `RAW`, e deploy e placar do Code leem o carimbo para decidir se o ensaio está verde. `app/config/crons.py:1905–1911`, `:1938–1956`, `:2341–2369`, `app/core/management/commands/pipeline_placar.py:39–50`, `bin/crons_duracao.py:34–40`, `:69–76`, `bin/deploy.sh:163–166`, `bin/placar_code.sh:151–157`. [Falha do medidor no host](/home/ronald/saas-hasner/logs/crons_check.log:2978) · [Cura na cópia](/home/ronald/saas-hasner/logs/CRON-NAO-CABE-SOMBRA-87-MIN/c1/r.md:3)
+- **Documentação.** O gerador de `ARQUITETURA.mmd` pula entradas `RAW` ao desenhar os horários do pipeline. O `CRONS.md` é consulta e sua tabela da madrugada omite a sombra. O texto operacional que precisa acompanhar uma mudança efetiva é `INFRA.md` e a instrução de infraestrutura que ainda descrevem o portão cego até as 04:00. A justificativa da isenção das 03:30 também depende dessa ordem antiga. `app/core/management/commands/gerar_diagrama.py:161–171`, `app/docs/ARQUITETURA.mmd:17–23`, `app/docs/CRONS.md:7–11`, `:19–33`, `app/docs/INFRA.md:50–60`, `.claude/skills/infra-operacional/SKILL.md:17`, `bin/deploy.sh:250–258`.
+
+## 5. Riscos na madrugada
+
+- **Pouso durante o ensaio.** `--refazer` e `--bloco` adquirem a mesma `flock` em processos separados, com até **30 min** de espera por aquisição. Outro usuário da sombra pode entrar entre as fases. O deploy consulta o carimbo sem aguardar a trava e recusa se ainda estiver vermelho. Hoje a trava foi tomada às **04:09:55** por outra obra, e o cron das **04:11** esgotou os **1.800 s**. A OS6 já mostrou o custo de tentar o merge antes do verde, com revert às **00:39** e pouso às **03:42**. `bin/sombra_trava.sh:15–38`, `bin/sombra.sh:568–595`, `bin/deploy.sh:151–169`, `app/docs/LEIS.md:133`. [Disputa da trava](/home/ronald/saas-hasner/logs/sombra_espera.jsonl:3004) · [Revert da OS6](/home/ronald/saas-hasner/app/docs/RELATO.md:643) · [Re-pouso](/home/ronald/saas-hasner/app/docs/RELATO.md:487)
+- **Cron das 00:xx e carga.** A rotação das 00:12 e o vigia das 00:05 têm outros alvos. As aquisições registradas na primeira hora de 04/12 são do ensaio manual da OS6. Outro usuário recorrente da trava nessa faixa ficou **[nao verificado]**. A sombra executa com **1 CPU** no cpuset de teste, e seu Postgres tem teto de **3 GB**. O `pg_dump` fresco lê `saas_db`, e o vigia das 00:05 compete pelo cpuset de teste quando roda a suíte. A carga e a latência da VM sob o novo horário estão **[nao verificado]**. `app/config/crons.py:296`, `:359`, `bin/vigia_arvore.sh:74–88`, `bin/sombra.sh:182–190`, `:330–337`, `bin/recursos.sh:40–41`, `:72–79`. [Aquisições da primeira hora](/home/ronald/saas-hasner/logs/sombra_espera.jsonl:3000)
+- **Reload das 03:30.** O modo agendado é isento do gate da sombra e faz HUP da árvore viva. Em 04/12, ele rodou entre **03:30:01 e 03:30:42**, durante o ensaio que só carimbou verde às **03:39**. O marco para liberar o primeiro merge é o `--conferir` verde **antes** do ato de merge e deploy. `bin/deploy.sh:151–169`, `:250–258`, `app/docs/LEIS.md:105`, `:110`, `:133`. [Reload observado](/home/ronald/saas-hasner/app/logs/placar.jsonl:356072) · [Carimbo verde](/home/ronald/saas-hasner/.sombra_stamp:10)
+
+## 6. Pergunta de lei
+
+**0. ABRE — qual critério manda em 05/12?** Manter o ensaio completo com dump fresco e aceitar o primeiro pouso **depois do carimbo verde**, revendo a exigência de terminar às 00:xx, ou manter **00:xx como prazo de conclusão** e decidir explicitamente a cobertura exigida do portão se a redução de custo já autorizada não provar o prazo? A corrida verde medida levou **1h51min56s**. PARADA 5 resolve a escolha técnica do minuto. L-078 e L-107 resolvem a ordem entre o carimbo e o pouso. L-083 mantém o deploy sujeito aos portões. L-062 e CRON-15 tratam a exceção com prazo. O corte anterior já prevê redução na origem e descreve a opção por comando tocado, enquanto o deploy deste hash ainda exige o bloco. Nenhuma dessas regras decide qual condição do novo PRONTO cede. `.claude/skills/paradas-e-avais/SKILL.md:35–41`, `app/docs/LEIS.md:96`, `:105`, `:110`, `:133`, `app/docs/CORTES.md:493`, `app/core/tests/marca_cron15.py:27–30`, `bin/deploy.sh:243–247`. [Duração observada](/home/ronald/saas-hasner/app/logs/placar.jsonl:356094) · [Aval da virada](/home/ronald/saas-hasner/app/docs/PROMPTS.md:3467)
+
+Conteúdo de `r.md` entregue aqui em modo somente leitura.
+
+## 04/12 06:11 · sessao 2fbf9d713597 · RAMO2-HERANCA-VAO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code conferir a catraca herdada e rodar a suíte nativa na pista | onde: core/tests/test_medida_turno_do_par.py:568
+
+**RAMO2-HERANCA-VAO · c7d.** O laço mensal agora entrega a mesma `data_jornada` à rubrica de feriado e ao mapa publicado. `Motor12x36` e `MotorComercial` usam essa data para classificar o período. Chamadas avulsas continuam lendo pelo juiz geométrico existente. (`ponto/motor_calculo_v2.py:1014`, `ponto/motor_calculo_v2.py:2665`, `ponto/motor_calculo_v2.py:3005`, `ponto/motor_calculo_v2.py:3447`)
+
+**RED-CERTO**
+
+- **Período normal.** Com feriado em 20/11, os pares de 14–22 e 03–08 ficam na jornada de 20/11. O segundo par tem **300 min trabalhados e 300 min de HE100 feriado**. O primeiro tem 420 min de HE100 feriado e 60 min de intrajornada em rubrica própria. Escrevi o RED antes da cura. Na base `7e2b112a9`, a asserção recebeu `(420, 0)` em vez de `(420, 300)`. Com a cura, passou. O mutante `ramo2_periodo_normal_le_dia_geometrico` ignora `dia_jornada` e volta a usar `_dia_do_turno_do_par(entrada)[0]`. O selo voltou a falhar pelo mesmo zero, sem erro de execução. (`ponto/tests/test_ramo2_heranca_vao.py:89`, `ponto/tests/test_ramo2_heranca_vao.py:103`, `ponto/tests/feriado_um_juiz_mutantes.py:359`)
+- **Selos históricos.** O primeiro exige os dois pares de 240 min em novembro, ambos publicados em 20/11. O segundo exige 8 h de HE100 feriado em 20/11 quando só esse dia é feriado. Ambos exigem dezembro vazio. O `MUT_H01` impede a herança se o dia geométrico atual ou o dia anterior dobrar. Os dois selos passaram com a cura e falharam com o mutante pela volta da separação. Os controles de virada 6x1 → 12x36 passaram. (`ponto/tests/test_feriado_um_juiz.py:1004`, `ponto/tests/test_feriado_um_juiz.py:1081`, `ponto/tests/test_feriado_um_juiz.py:1085`, `ponto/tests/feriado_um_juiz_mutantes.py:353`)
+
+**Censo.** O `git grep` achou a mesma leitura geométrica na rubrica por período do comercial, corrigida nesta volta. Os agregadores de turno partido e comercial, a partição de FT e a alimentação da rubrica normal já usam o dia publicado. A janela de HE lê a geometria, e a guarda de liberação da L-097 ainda compara o dia geométrico com o dia publicado. Essa guarda fica fora dos dois bloqueios. (`ponto/motor_calculo_v2.py:3447`, `ponto/motor_calculo_v2.py:3278`, `ponto/motor_calculo_v2.py:3525`, `ponto/calculador/regras.py:407`, `ponto/calculador/alimentacao.py:529`, `ponto/motor_calculo_v2.py:1686`, `ponto/motor_calculo_v2.py:1621`)
+
+**Verificação.** O `controle` passou com 61 testes em memória. Na bateria de herança, 35 de 36 passaram com substitutos de dependências. O teste do app parou na importação de `rest_framework`. A catraca de linhas já falha na c7b e a comparação em memória encontrou as mesmas divergências na base e na cura. Por exemplo, a herança está na linha 2614 nas duas versões, com 2629 no registro. Suíte nativa e certificação por Code e opus [nao verificado]. (`ponto/tests/feriado_um_juiz_mutantes.py:812`, `ponto/tests/test_ramo2_heranca_vao.py:225`, `core/tests/test_medida_turno_do_par.py:568`, `ponto/motor_calculo_v2.py:2614`)
+
+O diff ficou na cópia. O commit `OBRA: RAMO2-HERANCA-VAO` ficou pendente porque os metadados Git da worktree ficam na árvore viva, fora dos caminhos autorizados para escrita. Hash de entrega [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=`ponto/motor_calculo_v2.py:2665`, testemunha=`ponto/calculador/alimentacao.py:529`, RED=`ponto/tests/test_ramo2_heranca_vao.py:103`, quem-mais-le=`ponto/services/espelho.py:418` e `ponto/services/dia_pago.py:198`, juízes novos=0, escritores novos=0 (`ponto/motor_calculo_v2.py:1918`), padrao=juiz unico (`docs/PLANO-PADROES.md:55`).
+
+## 04/12 06:09 · sessao 92082e3f7af4 · INVENTARIO-GERADOR · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: passar as releituras do acervo por ler_local e manter o contexto da tabela auxiliar | onde: bin/gerar_inventario.py:541, bin/placar_grade.py:90
+
+1. **A pré-checagem da ETIQUETA foi curada. A porta única ainda é contornada.** Injetei `EIO` no `stat` de `app/ponto/janelas.py` durante `ler_casos` e obtive rc **75**, com o diagnóstico da fonte e sem traceback. Para `lista.md` e `nascentes.md`, a primeira leitura passou por `ler_local`. Ao injetar `EIO` só na reabertura de cada arquivo, a exceção escapou de `main` tanto em `--check` quanto em `--se-novo-deploy` com carimbo novo. As saídas simuladas ficaram intactas. [bin/gerar_inventario.py:106] [bin/gerar_inventario.py:139] [bin/gerar_inventario.py:250] [bin/gerar_inventario.py:541] [bin/gerar_inventario.py:561] [bin/gerar_inventario.py:569] [bin/gerar_inventario.py:584] [bin/gerar_inventario.py:623]
+2. **O PLACAR ainda rejeita tabela auxiliar legítima.** A tabela do selo passou com e sem linha em branco. Na mesma tabela `métrica | valor`, inseri a linha de dados `| id | balde |` entre o delimitador e `| linhas | 1 |`. O parser reconheceu o cabeçalho auxiliar, perdeu o contexto da tabela e tomou a linha de dados por cabeçalho de obras. Resultado com e sem branco, na grade e na foto: rc **75**, `linhas: colunas=2`. A interrupção real continua acusando: texto avulso ou branco seguido de uma linha de obra sem novo cabeçalho deu rc **75**, `O2: tabela interrompida`. [bin/tests/test_inventario_gerador.sh:415] [bin/tests/test_inventario_gerador.sh:437] [bin/placar_grade.py:81] [bin/placar_grade.py:90] [bin/placar_grade.py:102] [bin/placar_grade.py:112] [bin/gerar_inventario.py:331] [bin/gerar_inventario.py:439] [nao verificado]
+
+### Censo das leituras
+
+| Fonte | Operações e caminho |
+|---|---|
+| Porta `ler_local` | `resolve(strict=True)`, `stat`, `lstat`, `is_dir`/`access`, `iterdir`, `cat` e `git cat-file`. O `suppress(OSError)` leva ao rc 75 quando a operação falha por `EIO`. [bin/gerar_inventario.py:106] [bin/gerar_inventario.py:108] [bin/gerar_inventario.py:110] [bin/gerar_inventario.py:116] [bin/gerar_inventario.py:124] [bin/gerar_inventario.py:125] [bin/gerar_inventario.py:130] [bin/gerar_inventario.py:132] [bin/gerar_inventario.py:139] |
+| Diretório do acervo | `stat` inicial pela porta. Na promoção, `is_symlink`, `exists`, `is_dir` e a travessia de `copytree` passam por fora. [bin/gerar_inventario.py:606] [bin/gerar_inventario.py:533] [bin/gerar_inventario.py:547] [bin/gerar_inventario.py:549] [bin/gerar_inventario.py:553] |
+| `lista.md` e `nascentes.md` | Leitura do acervo por `ler_texto` → `ler_local`. Fora da porta, `is_symlink`/`exists`/`is_file` e `read_bytes` na promoção, `is_file` no reaproveitamento, `is_file` e `read_bytes` em `--check`. [bin/gerar_inventario.py:149] [bin/gerar_inventario.py:537] [bin/gerar_inventario.py:541] [bin/gerar_inventario.py:561] [bin/gerar_inventario.py:569] [bin/gerar_inventario.py:573] [bin/gerar_inventario.py:583] [bin/gerar_inventario.py:584] |
+| Histórico, FILA e rótulos da régua | `ler_texto` → `ler_local`. A régua é lida quando há testemunho de suíte. [bin/gerar_inventario.py:149] [bin/gerar_inventario.py:189] [bin/gerar_inventario.py:270] [bin/gerar_inventario.py:280] [bin/gerar_inventario.py:288] [bin/gerar_inventario.py:613] | [nao verificado]
+| Bateria e nascentes de ETIQUETA | Descoberta por `ler_local`, módulos por `ler_texto` e nascentes por `ler_local`. A lista de módulos obrigatórios é lida pelo importador na inicialização, fora da porta. `EIO` injetado nessa importação também escapou. [app/folha/tests/_inventario_bateria.py:7] [bin/gerar_inventario.py:62] [bin/gerar_inventario.py:225] [bin/gerar_inventario.py:231] [bin/gerar_inventario.py:250] |
+| Grade atual e foto | No gerador, arquivo por `ler_texto` e foto por objeto via `stat` de `.git` e `git cat-file` dentro de `ler_local`. A CLI do PLACAR lê a grade por `open` e iteração, com `open().read()` adicional em `--cabecalho` e `--conferir`. `EIO` no primeiro `open` escapou nas três opções, inclusive na usada por `relato.sh`. [bin/gerar_inventario.py:104] [bin/gerar_inventario.py:116] [bin/gerar_inventario.py:351] [bin/gerar_inventario.py:353] [bin/gerar_inventario.py:439] [bin/placar_grade.py:71] [bin/placar_grade.py:219] [bin/placar_grade.py:243] [bin/relato.sh:112] |
+| Suíte e DIFF DP, quando fornecidos | `ler_json` → `ler_local`. Os `read()` das validações de JSON e AST consomem `stdin` com texto já carregado. [bin/gerar_inventario.py:157] [bin/gerar_inventario.py:162] [bin/gerar_inventario.py:168] [bin/gerar_inventario.py:232] [bin/gerar_inventario.py:280] [bin/gerar_inventario.py:302] | [nao verificado]
+
+O censo também encontrou `resolve` na inicialização, `os.open` do diretório pai para a trava, `exists` de `.git` para a data opcional, `is_file` para BACKLOG e RELATO e `open().read()` do quadro opcional do PLACAR. [bin/gerar_inventario.py:61] [bin/gerar_inventario.py:371] [bin/gerar_inventario.py:386] [bin/gerar_inventario.py:597] [bin/gerar_inventario.py:610] [bin/placar_grade.py:154] [bin/placar_grade.py:159]
+
+**`try/except` novo: zero no delta fornecido. Segunda porta: sim, há caminhos diretos de leitura**, inclusive `read_bytes()` do próprio acervo obrigatório. [bin/gerar_inventario.py:106] [bin/gerar_inventario.py:541] [bin/gerar_inventario.py:584] [bin/placar_grade.py:158] [bin/placar_grade.py:256]
+
+Os três blobs da cópia coincidem com os identificadores finais do delta fornecido. Vínculo com `HEAD~1..HEAD`, foto oficial de 17/11, produção e reexecução integral dos selos [nao verificado].
+
+## 04/12 06:03 · sessao 0a6fcd8bb3fb · COLHE-EM-LOTE-0412-0600 · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: colher c14, encerrar pousos comprovados e subir a pergunta 1 | onde: app/docs/RELATO.md:496
+
+| obra | etapa/rc | o que o rc diz (1 frase, com arquivo:linha ou numero) | proximo passo proposto | lei que decide | mecanico ou decisao |
+|---|---|---|---|---|---|
+| ROTA-PISTA-PRIMEIRO | `c14/r.rc` · 3 · 05:56 | O laudo relata a retirada da exceção Chromium e a queda de 1 para 0 pedidos à pista 2, mas o INVENTÁRIO recusou a entrega pelo selo `bin/tests/test_suite_rota_pista.sh`, e a wt foi descartada conforme a atualização das 05:58. `logs/ROTA-PISTA-PRIMEIRO/c14/r.md:1`, `bin/tests/test_suite_rota_pista.sh:7`, `bin/codex_pergunta.sh:1008` | Colher o rc 3 e abrir **opus construtor** em nova wt para ROTA REDUZ, rodar o selo da rota e o RED, depois inteira e **opus final** com APROVA-DIFF antes do pouso. `CLAUDE.md:239`, `.claude/skills/codex-e-agentes/SKILL.md:29` | CINCO-0412-0545 (5) define o corte. Cláusula Pétrea e JUIZ-FECHADA definem o papel. `app/docs/PROMPTS.md:3462`, `CLAUDE.md:239`, `bin/codex_pergunta.sh:278` | mecânico |
+| INSTRUMENTO-SO-COM-EFEITO | `pouso4/r.rc` · 0 · 18:10 | O merge `0dc008ed3` teve deploy OK e foi colhido como **NO AR SEM EFEITO**. `app/docs/RELATO.md:227` | **ENCERRAR** o pouso com `0dc008ed3` e manter **NO AR SEM EFEITO** no PROXIMO até Codex leitura poder documentar o primeiro efeito real com arquivo e hora. `app/docs/RELATO.md:227`, `.claude/skills/raias-e-pouso/SKILL.md:67` | VARRE-0412-0550 e INSTRUMENTO-SO-COM-EFEITO-0312-1515. `app/docs/PROMPTS.md:3464`, `.claude/skills/raias-e-pouso/SKILL.md:67` | mecânico |
+| SITUACAO-LEITOR-CRU | `pouso_c11/r.rc` · 0 · 19:55 | O merge `c06ed46c7` teve deploy OK, com três cascas recarregadas e três rotas provadas. `app/docs/RELATO.md:337` | **ENCERRAR** com `c06ed46c7`. `app/docs/BACKLOG.md:739` | VARRE-0412-0550. `app/docs/PROMPTS.md:3464` | mecânico |
+| PISTA2-JA-0312-2205 | `conta_c1/r.rc` · 0 · 22:09 | A leitura achou cinco rodadas `ROTA VM` no RELATO e a disponibilidade da pista 2 no minuto de cada uma ficou [nao verificado]. `app/docs/RELATO.md:430` | **ENCERRAR** a contagem, com ESCALA na pista 2 e o resultado registrado às 22:11. `app/docs/BACKLOG.md:2776` | PISTA2-JA-0312-2205. `app/docs/PROMPTS.md:3449` | mecânico |
+| LIMBO-0412-0058 | `triagem/r.rc` · 0 · 01:06 | A triagem registrou 15 obras, 6 ENTRA, 9 ESPERA e 0 ENCERRADA, com 2 das 14 citadas no aval [nao verificado]. `app/docs/BACKLOG.md:2312`, `app/docs/RELATO.md:452` | **Codex leitura**, na vez do VARRE, reconcilia a tabela com `verordem`, confere as travas pelos recibos e registra o motivo de cada pendurada. O ponteiro segue pelo aval próprio. `app/docs/PROMPTS.md:3460`, `app/docs/PROMPTS.md:3464`, `app/docs/RELATO.md:468` | LIMBO-0412-0058, VARRE-0412-0550 e ORDEM-PONTEIRO-0312-2200. `app/docs/PROMPTS.md:3460`, `app/docs/PROMPTS.md:3464`, `app/docs/PROMPTS.md:3448` | mecânico |
+| ESCALA-NAO-DESCREVE | `final_c5r/r.rc` · 0 · 01:43 | O opus final aprovou a árvore `387e8b50` e o recibo posterior registra pouso em `315a4a194` com deploy OK. `logs/ESCALA-NAO-DESCREVE/final_c5r/r.md:1`, `app/docs/RELATO.md:538` | **ENCERRAR** com `315a4a194`. `app/docs/BACKLOG.md:2758` | VARRE-0412-0550. `app/docs/PROMPTS.md:3464` | mecânico |
+| CUSTO-DE-COORDENACAO-B3-POR-EFEITO | `inteira_pouso_c3b/r.rc` · 0 · 01:54 | A inteira passou com 18.807 testes e o recibo posterior registra pouso próprio em `eaa6b984e` com APROVA-DIFF `084a49d9` conferido. `app/docs/RELATO.md:590`, `app/docs/RELATO.md:538` | **ENCERRAR** o pouso com `eaa6b984e`. Primeiro efeito real [nao verificado], a registrar por Codex leitura quando houver prova. `app/docs/BACKLOG.md:2352`, `.claude/skills/raias-e-pouso/SKILL.md:67` | VARRE-0412-0550, B3-POR-EFEITO-0312-1910 e RAIAS §§ 5 e Instrumento só com efeito. `app/docs/PROMPTS.md:3464`, `app/docs/PROMPTS.md:3439`, `.claude/skills/raias-e-pouso/SKILL.md:46` | mecânico |
+| LEIS-NA-VOLTA | `inteira_c2/r.rc` · 1 · 02:50 | A inteira rodou 18.818 testes e teve uma única falha no smoke Chromium. `app/docs/RELATO.md:502` | Abrir c3 com **opus construtor** para a alteração no juiz `bin/disjuntor.py` e **Codex construtor** para a parte permitida, conforme o despacho do CINCO. Cobrar só `leis lidas:` na abertura viva, rodar o selo com os briefs reais e refazer a inteira. `app/docs/RELATO.md:7`, `app/docs/PROMPTS.md:3454`, `CLAUDE.md:239`, `bin/codex_pergunta.sh:282` | LEIS-NA-VOLTA-0412-0005, CINCO-0412-0545 (4) e Cláusula Pétrea. `app/docs/PROMPTS.md:3454`, `app/docs/PROMPTS.md:3462`, `CLAUDE.md:239` | mecânico |
+| ORDEM-VIVA-0303-0950 | `vaga_0310b/r.rc` · 0 · 03:05 | A conferência achou zero obras prontas para avançar e um ID, `ORFAS-FOLHA-E-ALARME`, sem linha própria no bloco OBRAS. `app/docs/RELATO.md:496` | **ENCERRAR** a rodada da 0950, sucedida pela 1150. **Pergunta 1 ao Ronald:** o ID `ORFAS-FOLHA-E-ALARME` ganha linha própria ou os itens seguem pelas duas obras donas? `app/docs/BACKLOG.md:1962`, `app/docs/RELATO.md:496` | ORDEM-PONTEIRO-0312-2200 decide a sucessão. Para a pergunta 1, **nenhuma escrita -> sobe ao Ronald**. `app/docs/PROMPTS.md:3448`, `app/docs/RELATO.md:496` | decisão, só para a pergunta 1 |
+| INTERVALO-PRE-ASSINALADO-CONTRATO | `final/r.rc` · 0 · 03:11 | O opus final aprovou a árvore `da4fe1fac` com APROVA-DIFF e o recibo posterior registra pouso em `3d8438278` com deploy OK. `app/docs/RELATO.md:494`, `app/docs/RELATO.md:538` | **ENCERRAR** com `3d8438278`. `app/docs/BACKLOG.md:2783` | L-031, L-032 e VARRE-0412-0550. `app/docs/LEIS.md:79`, `app/docs/LEIS.md:80`, `app/docs/PROMPTS.md:3464` | mecânico |
+| ENSAIO-SOMBRA-0412 | `e2/r.rc` · 0 · 03:39 | O carimbo de `20261204` saiu `OK`, completo, com zero divergências e zero erros no bloco 82/82. `app/docs/RELATO.md:491` | **ENCERRAR** o e2 com prova do carimbo e da liberação do portão. `app/docs/RELATO.md:491` | Infra-operacional, § Sombra, e conferência do carimbo no deploy. `.claude/skills/infra-operacional/SKILL.md:17`, `bin/deploy.sh:163` | mecânico |
+| FIM-DE-SEMANA-JA-OS-6-DO-RETRATO | `pouso_c19/r.rc` · 0 · 03:42 | O merge `a062568df` teve deploy OK, com três cascas, três rotas e `importerror_500=0` no intervalo registrado. `app/docs/RELATO.md:487` | **ENCERRAR** com `a062568df`. `app/docs/BACKLOG.md:2127` | VARRE-0412-0550 e L-107. `app/docs/PROMPTS.md:3464`, `.claude/skills/raias-e-pouso/SKILL.md:46` | mecânico |
+| SAIDA-NOTURNA-NO-DIA-CERTO | `DOSSIE/r.rc` · 0 · 04:05 | O dossiê fechou os RED D1–D3 e registrou um bloqueio, o pouso de DIA-DA-BATIDA-JUIZ-UNICO. `app/docs/RELATO.md:532` | Aguardar o pouso da DIA depois de PAR-PELO-TURNO e abrir **opus construtor** na vez do VARRE, com os RED D1–D3. `app/docs/RELATO.md:464`, `app/docs/RELATO.md:532`, `app/docs/RELATO.md:5912`, `app/docs/PROMPTS.md:3464` | Aval da saída noturna, TETO-C8-1512 para D1/D3 e DEPENDENCIA-PUXA. `app/docs/BACKLOG.md:2503`, `app/docs/PROMPTS.md:2178`, `.claude/skills/fila-e-dossie/SKILL.md:35` | mecânico |
+| COMBOIO-0412-0350 | `pouso/r.rc` · 0 · 04:34 | O recibo registra quatro pousos em sequência, `eaa6b984e`, `315a4a194`, `212742e70` e `3d8438278`, com deploy OK em cada um. `app/docs/RELATO.md:538` | **ENCERRAR** o comboio das 04:34 pelos quatro merges. Para o plano pós-TELA das 05:58, **Codex verificador** confere os deltas contra a main antes de montar a inteira única. Re-pouso da TELA e execução desse plano [nao verificado]. `app/docs/RELATO.md:538`, `app/docs/RELATO.md:570`, `.claude/skills/raias-e-pouso/SKILL.md:41` | VARRE-0412-0550 e RAIAS itens 4–5, com pouso próprio para instrumento e APROVA-DIFF. `app/docs/PROMPTS.md:3464`, `.claude/skills/raias-e-pouso/SKILL.md:41`, `.claude/skills/codex-e-agentes/SKILL.md:29` | mecânico |
+| EXPIRACAO-DA-ABERTA-COPIA-ANTIGA | `DOSSIE/r.rc` · 0 · 05:18 | O dossiê confirmou os dois tetos locais, descreveu oito REDs e registrou um bloqueio, o pouso de DIA-DA-BATIDA-JUIZ-UNICO. `app/ponto/selecao_periodo.py:281`, `app/docs/RELATO.md:564` | Após o pouso da DIA, **Codex leitura** reconfere o dif﻿f contra o dossiê e **Codex construtor** abre em cópia nova com os oito REDs. `app/docs/RELATO.md:453`, `app/docs/RELATO.md:564` | Juiz único de expiração, RAIAS item 1 e DOSSIE-ANTES-DO-CONSTRUTOR. `app/ponto/turnos.py:2029`, `.claude/skills/raias-e-pouso/SKILL.md:36`, `.claude/skills/fila-e-dossie/SKILL.md:32` | mecânico |
+
+PROXIMO ROTA-PISTA-PRIMEIRO: Colher c14 como rc 3 INVENTÁRIO. Opus construtor refaz ROTA REDUZ em nova wt, roda o selo fechado e o RED, depois inteira e opus final com APROVA-DIFF. `logs/ROTA-PISTA-PRIMEIRO/c14/r.rc:1`, `app/docs/PROMPTS.md:3462`, `CLAUDE.md:239`, `.claude/skills/codex-e-agentes/SKILL.md:29`  
+PROXIMO INSTRUMENTO-SO-COM-EFEITO: ENCERRAR pouso `0dc008ed3`, deploy OK. Estado NO AR SEM EFEITO. Codex leitura registra o primeiro efeito real no RELATO quando houver arquivo e hora. `app/docs/RELATO.md:227`, `.claude/skills/raias-e-pouso/SKILL.md:67`  
+PROXIMO SITUACAO-LEITOR-CRU: ENCERRAR. Pouso `c06ed46c7`, deploy OK às 19:55. `app/docs/RELATO.md:337`  
+PROXIMO PISTA2-JA-0312-2205: ENCERRAR a contagem. ESCALA na pista 2 e cinco rodadas `ROTA VM` registradas, ocupação da pista 2 no minuto da decisão [nao verificado] nas cinco. `app/docs/RELATO.md:430`, `app/docs/BACKLOG.md:2776`  
+PROXIMO LIMBO-0412-0058: Codex leitura reconcilia os 15 vereditos com `verordem` e os recibos na vez do VARRE. ENTRA só com vaga livre, ESPERA com trava exata. Ponteiro pelo ORDEM-PONTEIRO. `app/docs/BACKLOG.md:2312`, `app/docs/RELATO.md:468`, `app/docs/PROMPTS.md:3464`  
+PROXIMO ESCALA-NAO-DESCREVE: ENCERRAR. Pouso `315a4a194`, deploy OK às 04:34. `app/docs/BACKLOG.md:2758`  
+PROXIMO CUSTO-DE-COORDENACAO-B3-POR-EFEITO: ENCERRAR pouso próprio `eaa6b984e`, deploy OK e APROVA-DIFF `084a49d9` conferido. NO AR SEM EFEITO até prova do primeiro efeito real [nao verificado]. `app/docs/RELATO.md:538`, `.claude/skills/raias-e-pouso/SKILL.md:67`  
+PROXIMO LEIS-NA-VOLTA: c3 exige só `leis lidas:` na abertura viva. Opus construtor no juiz fechado, Codex construtor na parte permitida. Rodar o selo com os briefs reais e refazer a inteira após a cura do smoke. `app/docs/RELATO.md:7`, `app/docs/PROMPTS.md:3454`, `app/docs/RELATO.md:502`, `CLAUDE.md:239`  
+PROXIMO ORDEM-VIVA-0303-0950: ENCERRAR esta rodada pela sucessão para a 1150. Pergunta 1 ao Ronald — registrar `ORFAS-FOLHA-E-ALARME` no bloco OBRAS ou seguir pelas duas obras donas? `app/docs/BACKLOG.md:1962`, `app/docs/PROMPTS.md:3448`, `app/docs/RELATO.md:496`  
+PROXIMO INTERVALO-PRE-ASSINALADO-CONTRATO: ENCERRAR. Pouso `3d8438278`, deploy OK e APROVA-DIFF conferido. `app/docs/RELATO.md:538`  
+PROXIMO ENSAIO-SOMBRA-0412: ENCERRAR e2. Carimbo de `20261204` OK, bloco 82/82, zero divergências e zero erros. `app/docs/RELATO.md:491`  
+PROXIMO FIM-DE-SEMANA-JA-OS-6-DO-RETRATO: ENCERRAR. Pouso `a062568df`, deploy OK às 03:42. `app/docs/RELATO.md:487`  
+PROXIMO SAIDA-NOTURNA-NO-DIA-CERTO: Aguardar o pouso de DIA-DA-BATIDA-JUIZ-UNICO depois de PAR-PELO-TURNO. Na vez do VARRE, abrir opus construtor com RED D1–D3. `app/docs/RELATO.md:464`, `app/docs/RELATO.md:532`, `app/docs/RELATO.md:5912`, `app/docs/PROMPTS.md:3464`  
+PROXIMO COMBOIO-0412-0350: ENCERRAR pelos quatro merges das 04:34. Para o plano das 05:58, conferir no main após o re-pouso da TELA `97a6e2e66`, `f344d52b1` e `c51d52df3`. Se houver deltas a pousar, uma inteira e pousos em sequência, com instrumento em pouso próprio e APROVA-DIFF. Execução pós-TELA [nao verificado]. `app/docs/RELATO.md:538`, `app/docs/RELATO.md:570`, `.claude/skills/raias-e-pouso/SKILL.md:41`, `.claude/skills/codex-e-agentes/SKILL.md:29`  
+PROXIMO EXPIRACAO-DA-ABERTA-COPIA-ANTIGA: Aguardar o pouso de DIA-DA-BATIDA-JUIZ-UNICO depois de PAR-PELO-TURNO. Codex leitura reconfere o diff e Codex construtor abre em cópia nova com os oito REDs. `app/docs/RELATO.md:453`, `app/docs/RELATO.md:564`
+
+## 04/12 06:03 · sessao 5638fb34ea6a · INVENTARIO-GERADOR · construtor · origem=Code
+
+Implementei os dois bloqueios da c5 na cópia `4e231c8d1`. O [r.md](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:1) começa com `RESUMO: verde` e registra o [censo das fontes obrigatórias](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:11).
+
+- **Porta única.** A pré-checagem da nascente de ETIQUETA passa por `ler_local`. O EIO em `stat` de `app/ponto/janelas.py` agora dá 75, sem traceback, e preserva bytes e mtimes. Na c4, o caso deu rc 1 com traceback. O mutante recolocou `resolve()/is_file()` fora da porta e reproduziu o rc 1. [bin/gerar_inventario.py:100](/home/ronald/wt-codex-inventario-gerador-005059/bin/gerar_inventario.py:100) · [bin/tests/test_inventario_gerador.sh:401](/home/ronald/wt-codex-inventario-gerador-005059/bin/tests/test_inventario_gerador.sh:401)
+- **PLACAR.** A tabela auxiliar passa após linha em branco e quando seu cabeçalho vem imediatamente depois da tabela de obras. Texto avulso seguido de retomada sem cabeçalho continua dando 75. Na c4, a variante após branco deu 75. O mutante que exigia o branco para reconhecer o cabeçalho auxiliar caiu na variante adjacente. [bin/placar_grade.py:75](/home/ronald/wt-codex-inventario-gerador-005059/bin/placar_grade.py:75) · [bin/tests/test_inventario_gerador.sh:415](/home/ronald/wt-codex-inventario-gerador-005059/bin/tests/test_inventario_gerador.sh:415)
+
+Os 34 casos do selo da obra, `test_placar_grade.sh` e Ruff com `app/ruff.toml` passaram. `--placar`, `--cabecalho`, `--conferir` e a chamada literal de `relato.sh:112` produziram arquivos e stdout idênticos aos da c4, com hora e SHA fixados. [r.md:33](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:33)
+
+O commit ficou pendente pela proibição de `git commit` e de escrita em `.git*`. A mensagem com `OBRA: INVENTARIO-GERADOR` e `LEI-AKITA` está pronta. Certificação pelo Code, verificação pelo opus e produção [nao verificado]. [r.md:45](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:45) [nao verificado]
 
 ## 04/12 05:56 · sessao 2afa7de0c19d · ROTA-PISTA-PRIMEIRO · construtor · origem=Code
 
@@ -277,309 +414,4 @@ O diff ficou na cópia. A regra do construtor proíbe `git commit`. A linha para
 LEI-AKITA: origem=checklist_golive.py:101, testemunha=filtro_colaborador_teste, RED=test_checklist_golive_filtro.py + test_sombra_captura_teste.sh, quem-mais-le=checklist_golive.py + bin/sombra.sh (predicado) / intervalo_dia_coleta.py (leitor previsto do JSON), juizes novos=0, padrao=fonte unica
 ```
 
-## 04/12 02:48 · sessao 1e34ad0d9366 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code rodar o RED-CERTO com Node | onde: app/core/tests/test_smoke_feriado_chromium_encerramento.py:123
-
-- **Prazo.** Aos 30 s, o driver publica um único JSON com motivo de infraestrutura, mesmo com `Page.navigate` pendente e com ou sem `pronto`. `publica()` emite o único `fim`, que aciona `kill()`. `app/core/tests/smoke_feriado_chromium.js:37`, `app/core/tests/smoke_feriado_chromium.js:133`
-- **Pipe.** A cura ficou no driver porque ele arbitrava por leitura. Agora o primeiro quadro que determina o resultado encerra a decisão. Um erro Fetch seguido de `pronto` conserva o diagnóstico do primeiro erro e `pronto: false`, em uma ou duas leituras. O dublê faz duas escritas e o teste força duas entregas ao driver. `app/core/tests/smoke_feriado_chromium.js:56`, `app/core/tests/chromium_cdp_de_teste.py:73`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:75`
-
-**RED e mutantes.**
-
-- **Prazo com navegação pendente.** O teste exige um JSON, um `fim` e a saída por `SIGTERM` dentro de 10 s. Em memória, a base e o mutante que reinsere `if (!navegacaoConcluida) return;` no timer só publicaram após o resgate do dublê, com motivo de saída em vez de prazo. A cura passou com e sem `pronto`. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:68`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:129`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:162`
-- **Divisão das leituras.** O mutante agenda `falha()` em microtarefa e troca o `return` por `continue` no quadro de erro. Em memória, a base e o mutante falharam na leitura única, com um e dois erros. A cura publicou o mesmo diagnóstico nas duas divisões. `app/core/tests/smoke_feriado_chromium.js:66`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:177`
-
-O diff acrescenta zero `try/except` e zero `try/catch`. A suíte parou ao tentar iniciar `node`, ausente na cópia. Pipes e sinais reais, RED-CERTO e certificação pelo Code e pelo Opus [nao verificado]. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:123`
-
-As alterações ficaram na cópia sem commit, conforme a proibição explícita do brief. Assunto preparado `SMOKE-CHROMIUM-ENCERRA-0 c6: publica no prazo e arbitra por quadro CDP`. `app/core/tests/smoke_feriado_chromium.js:39`
-
-LEI-AKITA: origem=app/core/tests/smoke_feriado_chromium.js:39, testemunha=app/core/tests/test_smoke_feriado_chromium_encerramento.py:162 e :177, RED=reproduzido em memória e certificação [nao verificado], quem-mais-le=app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:581 e app/core/tests/test_smoke_clique_ausencia_efeito.py:167, juizes novos=0, padrao=escritor unico.
-
-## 04/12 02:39 · sessao 0a5cad9f0c5d · SMOKE-CHROMIUM-ENCERRA-0 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: fazer o prazo publicar com Page.navigate pendente e tornar os testes independentes da divisão das leituras do pipe | onde: app/core/tests/smoke_feriado_chromium.js:129
-
-### 1. PRONTO do brief
-
-O brief anexado enumera as decisões e o RED proposto. Uma seção literal `PRONTO` está [nao verificado]. Conferi os critérios operacionais do anexo contra o código.
-
-- **Feito no código.** O driver testa a corrida sem `urlRecarga` com um `Fetch.fulfillRequest` pendente. As asserções cobram retorno `0`, um único JSON, preservação de `Gatilho ausente no calendário`, falha em saída prematura e falha por erro CDP. Os dois leitores reais também reprovam quando o JSON traz erro, mesmo com retorno `0`. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:13`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:77`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:582`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:165`.
-- **Bloqueio 1 — prazo sem veredito.** Se o filho continuar vivo e `Page.navigate` ficar pendente, aos 30 s o timer retorna cedo quando já há `pronto`. Sem `pronto`, ele monta o diagnóstico, mas `publica()` o barra por falta da confirmação de navegação. Executei os dois caminhos em memória, com o relógio controlado: zero JSON, zero `fim`, zero `kill`. Nos leitores reais, esse caminho pode chegar ao timeout externo de 120 s. O delta manteve o literal de 30 s e não acrescentou retry nem skip. `app/core/tests/smoke_feriado_chromium.js:38`, `app/core/tests/smoke_feriado_chromium.js:40`, `app/core/tests/smoke_feriado_chromium.js:129`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:571`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:161`.
-- **Evidência pendente.** A execução do RED original sobre `995bbfbbe` antes da cura, o resultado da `inteira_c5` e o nexo entre a corrida reproduzida e a ocorrência real do c4b estão [nao verificado]. O relato registra retorno 1 e stderr de D-Bus, sem mostrar a ordem entre JSON, rejeição de Fetch e saída do filho. `app/docs/RELATO.md:431`.
-
-### 2. Origem e censo Chromium
-
-A cura da rejeição pendente está na origem. `publica()` marca `encerrando`, escreve o JSON e emite o único `fim` que aciona `kill()`. Cada `Fetch.requestPaused` instala o mesmo `.catch(falha)` imediatamente, tanto para `Fetch.failRequest` quanto para `Fetch.fulfillRequest`, qualquer que seja a URL. A supressão usa o estado `encerrando` e abrange também erros tardios de transporte. A guarda não distingue a causa de cada erro tardio. `app/core/tests/smoke_feriado_chromium.js:38`, `app/core/tests/smoke_feriado_chromium.js:49`, `app/core/tests/smoke_feriado_chromium.js:57`, `app/core/tests/smoke_feriado_chromium.js:76`, `app/core/tests/smoke_feriado_chromium.js:94`.
-
-Na busca textual da cópia, **Efeito da ausência** é o único outro smoke com o mesmo caminho CDP. Importa `CHROMIUM_JS` de **Feriado vira trabalho** e passa `urlRecarga`. Feriado pode passar respostas HTMX e omite `urlRecarga`. O teste de encerramento também executa o mesmo JS, usando o dublê. Os caminhos de `abre()`, do formulário de feriado e os demais lançamentos diretos encontrados não passam pelo driver Node com Fetch pendente. `app/core/tests/test_smoke_clique_ausencia_efeito.py:18`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:162`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:34`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:566`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:69`, `app/core/tests/test_smoke_chromium.py:114`, `app/core/tests/test_smoke_clique_feriado_form.py:75`.
-
-### 3. REDs, mutantes e fidelidade do dublê
-
-O recibo fornecido registra GREEN `0` e quedas `6 / 1 / 1 / 9`. Os cenários são coerentes com os mecanismos abaixo. A linha da asserção que caiu em cada execução, o patch efetivamente aplicado a cada mutante e a exclusão de falhas de fixture ou de tempo estão [nao verificado] no placar, que traz nomes e contagens. `red_placar.txt:1`, `red_placar.txt:2`, `red_placar.txt:9`, `red_placar.txt:11`, `red_placar.txt:13`. [nao verificado]
-
-| Mutante | O que o teste cobra | [nao verificado]
-|---|---|
-| `FIM_POR_FALHA` | Emitir `fim` direto em `falha()` contorna o escritor do JSON e pode disparar o kill antes de publicar o motivo. O teste exige retorno, JSON e ordem dos eventos. `c4c5_r.md:13`, `app/core/tests/smoke_feriado_chromium.js:38`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:98` |
-| `MUT_SEM_NAVEGACAO` | O segundo Fetch confirma que o driver leu `pronto` antes do erro e da resposta de navegação. A retirada da espera produziu `motivo: null` na simulação em memória, onde o teste exige o erro CDP. `app/core/tests/chromium_cdp_de_teste.py:62`, `app/core/tests/smoke_feriado_chromium.js:41`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:89` |
-| `MUT_ULTIMO_ERRO_VENCE` | Com os dois erros Fetch no mesmo callback, retirar a guarda fez o segundo motivo sobrescrever o primeiro na simulação em memória. A igualdade do JSON cobra o primeiro. `app/core/tests/smoke_feriado_chromium.js:52`, `app/core/tests/chromium_cdp_de_teste.py:71`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:104` |
-| `MUT_SEM_GUARDA_FETCH` | O dublê deixa uma promessa pendente até o `SIGTERM`. O `exit` rejeita a promessa, e o teste roda com `--unhandled-rejections=strict` e exige retorno `0`. Essa é a mordida esperada também quando o JSON já saiu. `app/core/tests/chromium_cdp_de_teste.py:82`, `app/core/tests/smoke_feriado_chromium.js:49`, `app/core/tests/smoke_feriado_chromium.js:58`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:69`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:80` |
-
-O dublê usa filho e pipes reais com quadros delimitados por NUL. O código `7`, os erros Fetch e a ordem de `pronto` são injetados. Isso exercita o contrato do driver sob as ordens escolhidas. A ocorrência dessas ordens no Chromium real, inclusive a confirmação tardia de `Page.navigate`, está [nao verificado]. `app/core/tests/chromium_cdp_de_teste.py:32`, `app/core/tests/chromium_cdp_de_teste.py:46`, `app/core/tests/chromium_cdp_de_teste.py:57`, `app/core/tests/chromium_cdp_de_teste.py:89`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:57`.
-
-### 4. Contraexemplos e estabilidade
-
-- **Fetch pendente depois de `fim`, sem `urlRecarga`.** O `exit` limpa as promessas e preserva o JSON já escrito. O teste exige `fim` seguido de `exit` por `SIGTERM`. O driver tem um único listener de kill e um único listener de `exit`. Confirmei um JSON e um kill com `exit` duplicado em memória. Dois `SIGTERM` reais estão [nao verificado]. `app/core/tests/smoke_feriado_chromium.js:38`, `app/core/tests/smoke_feriado_chromium.js:43`, `app/core/tests/smoke_feriado_chromium.js:49`, `app/core/tests/smoke_feriado_chromium.js:58`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:77`.
-- **Saída antes do veredito e erro CDP durante a medição.** O controle exige `exit(7)` antes de um único `fim` com motivo de infraestrutura. Um erro Fetch processado antes da publicação reprova. A precedência é pela primeira chamada a `falha()`. Na simulação, um erro de `Page.navigate` apareceu primeiro no lote e um erro Fetch posterior ganhou, porque a rejeição de navegação passa pelo `await` antes de chegar a `falha()`. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:87`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:98`, `app/core/tests/smoke_feriado_chromium.js:49`, `app/core/tests/smoke_feriado_chromium.js:64`, `app/core/tests/smoke_feriado_chromium.js:141`.
-- **Bloqueio 2 — a asserção depende da divisão do pipe.** O dublê escreve erro e `pronto` juntos, mas o driver arbitra por callback `data`. Se a primeira leitura terminar após o erro completo, a publicação ocorre com `pronto: false` e a leitura seguinte é descartada. Reproduzi essa divisão em memória. O teste exige `pronto: true`. A mesma dependência afeta `dois-erros-cdp` e a mordida do mutante quando as rejeições chegam em callbacks diferentes. O teste usa troca de mensagens, sem `sleep`, e um limite externo de 10 s. A ocorrência dessa divisão na pista está [nao verificado]. `app/core/tests/chromium_cdp_de_teste.py:33`, `app/core/tests/chromium_cdp_de_teste.py:69`, `app/core/tests/chromium_cdp_de_teste.py:76`, `app/core/tests/smoke_feriado_chromium.js:49`, `app/core/tests/smoke_feriado_chromium.js:60`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:74`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:87`.
-
-### 5. `try/except` e `try/catch`
-
-**Zero** blocos novos de `try/except` em Python e **zero** de `try/catch` em JS. O delta integral adiciona **dois** handlers de Promise `.catch()` e remove o `.catch()` condicional antigo. Os dois novos encaminham a rejeição a `falha()`, que registra o primeiro erro em aberto e suprime a republicação após o fechamento. `app/core/tests/chromium_cdp_de_teste.py:32`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:13`, `app/core/tests/smoke_feriado_chromium.js:49`, `app/core/tests/smoke_feriado_chromium.js:77`, `app/core/tests/smoke_feriado_chromium.js:147`.
-
-### 6. LEI-AKITA
-
-`escritor unico` existe no vocabulário e descreve o delta. `publica()` é o único escritor do veredito em stdout e o único emissor de `fim`. `n/a (instrumento)` também é aceito para o recorte em `tests/`. A linha no corpo do commit informado está [nao verificado]. A cópia permitiu conferir os três blobs do anexo, mas veio sem metadados Git. `app/docs/GLOSSARIO.md:12`, `app/docs/PLANO-PADROES.md:56`, `app/core/tests/smoke_feriado_chromium.js:40`, `bin/tests/test_lei_akita.sh:151`, `CLAUDE.md:57`.
-
-### 7. Mão dupla
-
-Executei `bin/mao_unica.py::mao_unica` sobre os três caminhos do delta fornecido, com o registro da cópia. Retornou **mão dupla**. O recorte não toca dinheiro, célula, export, fechamento ou arquivos de produção apagados. Ao passar o hash como `arvore`, o juiz retornou `NAO SEI = mao unica` porque a consulta Git não pôde ler a árvore. A classificação do merge pelo hash está [nao verificado]. `bin/mao_unica.py:23`, `bin/mao_unica.py:152`, `bin/mao_unica.py:199`, `bin/mao_unica.py:220`.
-
-## 04/12 02:34 · sessao 37f684c33baf · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: capturar pk e booleano antes da mascara e publicar com o carimbo final | onde: bin/sombra.sh:266
-
-**(a) Existe o ponto de inserção. Nenhum passo ali lê o cadastro hoje.** `refazer()` restaura `public` e depois `juliani`. Em seguida, conta erros nos logs e já chama a máscara. O ponto é entre `:264` e `:266`. A máscara consulta `pk` e `usuario_id` em `juliani` e depois sobrescreve `nome` com `COLABORADOR %05d`, preservando o `pk`. `bin/sombra.sh:236–267`, `bin/sombra_mascara.py:51–73`
-
-**(b) Diff mínimo proposto, em dois arquivos.**
-
-- **`app/ponto/management/commands/checklist_golive.py:14,98–105`** — Extrair o lookup da linha `:101` para uma função de módulo `filtro_colaborador_teste(prefixo="")`, que retorna `{f"{prefixo}nome__icontains": "teste"}`. O checklist passa a chamar `Batida.objects.filter(**filtro_colaborador_teste("colaborador__")).count()`. A extração importa a mesma função com prefixo vazio e consulta `Colaborador`, incluindo candidatos sem batidas. `app/ponto/management/commands/checklist_golive.py:98–105`
-- **`bin/sombra.sh:259–266`** — Na rodada solicitada, calcular o SHA-256 dos mesmos bytes de `$dj` entregues ao restore. Depois de validar o restore e antes da máscara, usar o `container()` existente para consultar `sombra_db/sombra`, schema `juliani`, em transação somente leitura. Usar `Case/When` com o lookup importado e projetar `values_list("pk", "teste")`. Gravar em temporário privado somente `[[pk, bool], …]`, para exatamente os IDs dos deltas mais `950`. Exigir todas as chaves e `950=true`. O nome fica no predicado do banco. Se a captura falhar, deixar a máscara e o selo rodarem e barrar a publicação. `bin/sombra.sh:182–191,257–277`, `intervalo_dia_coleta.py:21–50,487–509` (anexo e diff)
-- **`bin/sombra.sh:302–305,400–406`** — Registrar o digest do dump em `SOMBRA_DUMP_SHA256` no carimbo de `refazer()`. Depois de `bloco()` gravar `OK`, conferir o digest contra o da captura, calcular `carimbo_sha256` sobre os bytes finais do carimbo e publicar por renomeação atômica o JSON com `schema: "juliani"`, `carimbo_sha256` e `classificacao`. Manter a mesma trava da captura à publicação. O `container()` atual monta `$SAIDA` em `/sombra`. O caminho no host que a coleta monta como `/diff_frota` está **[nao verificado]**. `bin/sombra.sh:82,89–98,182–191,302–305,400–406,436–456`, `bin/sombra_trava.sh:21–38`, `intervalo_dia_coleta.py:21–50,455–463` (diff)
-- **JUIZ-FECHADA: não para os dois arquivos.** A lista literal não inclui `bin/sombra.sh` nem `checklist_golive.py`. A extensão da regra vale para selos sob `bin/tests/`. `bin/codex_pergunta.sh:278–287`
-
-**(c) `pg_restore` para stdout, direto em `pk + bool`: não.** A saída SQL/COPY carrega os valores brutos das colunas restauradas. Mesmo um recorte por tabela ainda contém `nome` e `cpf`. O caminho sem tocar `sombra.sh` é restaurar os arquivos exatos em uma instância isolada, aplicar o lookup importado no banco e emitir somente `pk` e booleano. Para reaproveitar um carimbo já existente, é preciso comprovar por outra evidência que o arquivo restaurado foi o mesmo. Hoje `SOMBRA_DUMP` guarda a **data**, e a sonda calcula `hashlib.sha256(texto).hexdigest()` sobre os bytes de `/sombra_stamp` e compara com o argumento `carimbo`. A origem do argumento no lançador e o vínculo com os bytes do dump de 03/12 estão **[nao verificado]**. `scripts/backup_tenant.sh:9–12`, `app/colaboradores/models.py:319–320`, `bin/sombra.sh:239–267,302–305,400–406`, `intervalo_dia_coleta.py:455–463` (anexo)
-
-**(d) Censo dos leitores.**
-
-| Insumo | Leitores encontrados |
-|---|---|
-| `/diff_frota` | A sonda passa o diretório a `C.referencia()` e, no diff proposto, abre `teste_pre_mascara.json` dali. Outros leitores diretos e os arquivos internos que `C.referencia()` abre estão **[nao verificado]**. `intervalo_dia_coleta.py:455–463,501–506` (anexo e diff) |
-| `/sombra_stamp` e `carimbo_sha256` | A sonda lê os bytes, compara o SHA, exige `SOMBRA_STATUS=OK` e aplica a cobertura. O diff de `compara.py` confere o carimbo nos dois resultados e emite o atual e o original. `intervalo_dia_coleta.py:455–458,487–525` (anexo), `compara.py:242–269,276–279` (diff) |
-| `.sombra_stamp` no host | Leituras diretas em `sombra.sh` (`carimbar`, incremental, cobertura, bloco e conferência) e `placar_code.sh` (`SOMBRA_INCOMPLETA`). A cobertura interpreta o texto em `core.sombra_cobertura`. `bin/sombra.sh:89–98,198–230,328–330,400–418`, `bin/placar_code.sh:160`, `app/core/sombra_cobertura.py:15–22,32–49` |
-| Carimbo via `--conferir` ou cobertura | `bin/deploy.sh:163–164`, `bin/trava.sh:52`, `bin/placar_code.sh:155`, `bin/simular_folha.sh:68–70`, `bin/diff_janela_he_total.sh:19–22`, `fatias_agendadas/o135-teto20/esteira.sh:81`, `fatias_agendadas/abono-no-ar/esteira.sh:30` |
-
-A classificação real, inclusive o booleano do `950`, e a execução da proposta estão **[nao verificado]**. Nenhum arquivo foi alterado.
-
-## 04/12 02:31 · sessao c3de7b8f0e1e · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: obter a classificacao por ID do dump exato antes da mascara | onde: bin/sombra.sh:302
-
-### 1. Autoridade do produto
-
-**A única autoridade individual é o nome.** `checklist_golive.Command.handle()` conta batidas pelo filtro `colaborador__nome__icontains='teste'`. Os campos de rollout e os recortes de colaboradores tratam de operação, uso e situação cadastral. Uma autoridade individual equivalente por ID ou flag está **[nao verificado]**. (`app/ponto/management/commands/checklist_golive.py:22–30,98–105`, `app/colaboradores/models.py:302–325,369–371`, `app/colaboradores/queries.py:15–65`.)
-
-`empresas_visiveis()` define o universo de empresas da tela de fechamento mensal. Ela retorna empresas ativas e exclui CNPJs com prefixo `11222333`. A classificação individual de teste continua dependendo do filtro do checklist. (`app/colaboradores/queries.py:78–87`, `app/ponto/views.py:1127–1134`, `app/ponto/management/commands/checklist_golive.py:98–105`.)
-
-A máscara preserva `pk`, `empresa_id` e `usuario_id` e grava `COLABORADOR %05d` no nome. O `pk` permite juntar a classificação calculada antes da máscara ao cadastro mascarado. A fonte anterior à máscara é o dump de `juliani` que `sombra.sh` seleciona e restaura. As escritas do carimbo registram metadados da sombra e contagens operacionais, sem lista de colaboradores de teste. A classificação dos candidatos no carimbo de 03/12 está **[nao verificado]**. (`bin/sombra_mascara.py:51–73`, `bin/sombra.sh:213–215,236–267,302–305,400–406`.)
-
-### 2. Diff unificado
-
-O diff exige um insumo externo em `/diff_frota/teste_pre_mascara.json`, com `schema`, `carimbo_sha256` e `classificacao` no formato `[[pk, booleano], …]`. Cada booleano deve vir do lookup `nome__icontains='teste'` aplicado ao cadastro do **mesmo dump**, antes da máscara. O SHA-256 identifica o carimbo conferido pela coleta. A origem dos booleanos no dump exato precisa ser estabelecida na extração. Esse insumo para 03/12 está **[nao verificado]**. (`app/ponto/management/commands/checklist_golive.py:98–105`, `bin/sombra.sh:236–267,302–305`, `intervalo_dia_coleta.py:21–50,455–463` no diff.)
-
-O universo de classificação é o conjunto de IDs com delta, acrescido do `950`. A igualdade das chaves exige uma classificação por ID, inclusive quando dois conjuntos diferentes têm a mesma contagem. O `950` precisa retornar `true` antes da exclusão por empresa. Para cada lado, o comparador também exige que os pares medidos e os barrados por entrega componham exatamente o plano. (`intervalo_dia_coleta.py:40–69,503–509`, `compara.py:245–269` no diff.)
-
-```diff
---- a/intervalo_dia_coleta.py
-+++ b/intervalo_dia_coleta.py
-@@ -7,10 +7,8 @@
- import sys
- from collections import defaultdict
- from contextlib import redirect_stderr, redirect_stdout
--from io import StringIO
- from pathlib import Path
- from textwrap import dedent
--from types import SimpleNamespace
- from unittest.mock import patch
- 
- import compara as C
-@@ -20,52 +18,54 @@
-     return C.dec(horas) * 60
- 
- 
--def JUIZ_DIFF(Colaborador, ids):
--    from colaboradores.models import Empresa
--    from config.crons import EMPRESAS
--    from ponto.management.commands.checklist_golive import Command
--
--    # app/config/crons.py:17–18; app/docs/BACKLOG.md:1685,2667
--    empresas = set(Empresa.objects.values_list("pk", flat=True))
--    sinteticas = empresas - set(EMPRESAS)
--    if sinteticas != {1}:
--        C.falha(f"empresas fora do universo do tenant: {sorted(sinteticas)}")
--
--    # 950 testemunha o filtro individual, antes da uniao com empresa 1.
--    candidatos = Colaborador.objects.filter(pk__in=ids | {950})
-+def ler_teste_por_id(caminho, carimbo, universo):
-+    if not caminho.is_file():
-+        C.falha("insumo de teste individual pre-mascara ausente") [nao verificado]
-+    prova = C.ler(caminho)
-+    if not isinstance(prova, dict) or (
-+        prova.get("schema"), prova.get("carimbo_sha256")
-+    ) != ("juliani", carimbo):
-+        C.falha("proveniencia da classificacao individual divergiu do carimbo da sombra")
-+
-+    linhas = prova.get("classificacao")
-+    if not isinstance(linhas, list):
-+        C.falha("classificacao individual fora do formato")
-+    for linha in linhas:
-+        if (
-+            not isinstance(linha, list) or len(linha) != 2
-+            or type(linha[0]) is not int or type(linha[1]) is not bool
-+        ):
-+            C.falha("esperado [colaborador_id, teste_booleano]")
-+
-+    por_id = C.indice(linhas, lambda linha: linha[0])
-+    if 950 not in por_id or not por_id[950][1]:
-+        C.falha("testemunha 950 sem classificacao individual positiva de teste") [nao verificado]
-+    if por_id.keys() != universo:
-+        faltantes = sorted(universo - por_id.keys())
-+        extras = sorted(por_id.keys() - universo)
-+        C.falha(
-+            f"classificados={len(por_id)} universo={len(universo)} "
-+            f"faltantes={faltantes} extras={extras}"
-+        )
-+    return {cid for cid, (_, teste) in por_id.items() if teste} [nao verificado]
-+
-+
-+def JUIZ_DIFF(Colaborador, ids, caminho, carimbo):
-+    from colaboradores.queries import empresas_visiveis
-+
-+    visiveis = set(empresas_visiveis().values_list("pk", flat=True))
-+    universo = ids | {950}
-+    candidatos = Colaborador.objects.filter(pk__in=universo)
-     empresas_por_id = dict(candidatos.values_list("pk", "empresa_id"))
--    faltantes = (ids | {950}) - empresas_por_id.keys()
-+    faltantes = universo - empresas_por_id.keys()
-     if faltantes:
-         C.falha(f"IDs de colaborador ausentes na sombra: {sorted(faltantes)}")
- 
--    filtrados = []
--
--    # app/ponto/management/commands/checklist_golive.py:98–105
--    # O comando entrega o lookup. O adaptador troca a raiz Batida pela
--    # relacao Colaborador e conserva o sufixo e o valor recebidos.
--    def filtrar_batidas(*args, **filtros):
--        if args or not filtros or any(not k.startswith("colaborador__") for k in filtros):
--            C.falha("formato do filtro de teste do checklist mudou") [nao verificado]
--        qs = candidatos.filter(**{
--            k.removeprefix("colaborador__"): v for k, v in filtros.items()
--        })
--        filtrados.append(set(qs.values_list("pk", flat=True)))
--        return qs
--
--    batida = SimpleNamespace(objects=SimpleNamespace(count=lambda: 0, filter=filtrar_batidas))
--    comando = Command(stdout=StringIO(), stderr=StringIO())
--    with (
--        patch("ponto.models.Batida", batida),
--        patch.object(comando, "_universo", return_value=(Colaborador.objects.none(), "sonda")),
--    ):
--        comando.handle(modo="min", detalhe=False)
--
--    if len(filtrados) != 1 or 950 not in filtrados[0] or empresas_por_id[950] not in sinteticas:
--        C.falha("testemunha 950 divergiu no filtro individual ou na empresa")
--    excluidos = filtrados[0] | {
--        cid for cid, empresa in empresas_por_id.items() if empresa in sinteticas
-+    teste_ids = ler_teste_por_id(caminho, carimbo, universo)
-+    excluidos = teste_ids | {
-+        cid for cid, empresa in empresas_por_id.items() if empresa not in visiveis
-     }
--    return empresas_por_id, excluidos
-+    return empresas_por_id, teste_ids, excluidos
- 
- 
- class Rastro:
-@@ -459,7 +459,8 @@
-     agora = dt.datetime.fromisoformat(instante)
-     if agora.utcoffset() is None:
-         C.falha("instante sem fuso")
--    ref = C.referencia("/diff_frota", sha_antes, sha_obra)
-+    diretorio_ref = Path("/diff_frota")
-+    ref = C.referencia(diretorio_ref, sha_antes, sha_obra)
-     if (lado, sha) not in (("antes", sha_antes), ("obra", sha_obra)):
-         C.falha("lado e sha divergentes")
- 
-@@ -500,7 +501,9 @@
-             if selo.get("SOMBRA_STATUS") != "OK":
-                 C.falha("carimbo sem OK")
-             ids = {par[1] for par in ref["deltas"]}
--            empresas_por_id, excluidos = JUIZ_DIFF(Colaborador, ids)
-+            empresas_por_id, teste_ids, excluidos = JUIZ_DIFF(
-+                Colaborador, ids, diretorio_ref / "teste_pre_mascara.json", carimbo,
-+            )
-             for par in sorted(ref["deltas"]):
-                 emp, cid, _, _ = par
-                 if empresas_por_id[cid] != emp:
-@@ -530,7 +533,7 @@
- 
-     return {
-         "lado": lado, "sha": sha, "carimbo": carimbo, "instante": instante,
--        "plano": plano, "excluidos": sorted(excluidos),
-+        "plano": plano, "teste_ids": sorted(teste_ids), "excluidos": sorted(excluidos),
-         "entregues": entregues, "medidas": medidas,
-     }
- 
---- a/compara.py
-+++ b/compara.py
-@@ -242,10 +242,18 @@
-             lado, sha, carimbo, instante,
-         ):
-             falha(f"proveniencia da coleta divergiu no lado {lado}")
-+        testes = set(obj["teste_ids"]) [nao verificado]
-+        if 950 not in testes: [nao verificado]
-+            falha(f"testemunha 950 sem classificacao individual de teste no lado {lado}") [nao verificado]
-+        if testes - set(obj["excluidos"]): [nao verificado]
-+            falha(f"colaborador de teste fora das exclusoes no lado {lado}") [nao verificado]
-+
-+    if a["teste_ids"] != o["teste_ids"]:
-+        falha("classificacao individual de teste divergiu entre arvores") [nao verificado]
- 
-     if a["excluidos"] != o["excluidos"]:
-         diferenca = set(a["excluidos"]) ^ set(o["excluidos"])
--        falha(f"classificacao de teste divergiu entre arvores: {sorted(diferenca)}") [nao verificado]
-+        falha(f"exclusoes divergiram entre arvores: {sorted(diferenca)}")
-     plano = preparar(ref["deltas"], set(a["excluidos"]))
-     if a["plano"] != o["plano"] or emitir_plano(plano) != a["plano"]:
-         falha("amostra coletada divergiu da referencia preparada")
-@@ -268,6 +276,7 @@
-         "carimbo_sha256": carimbo, "instante": instante,
-         "carimbo_original_sha256": ref["carimbo"], "instante_original": ref["instante"],
-         "residuo_referencia": 28, "excluidos_ids": a["excluidos"],
-+        "teste_ids": a["teste_ids"],
-         "entregues_barradas": {"antes": sorted(ea), "obra": sorted(eo)},
-     })
- 
-```
-
-### 3. Contraexemplos
-
-- **Testemunha excluída só pela empresa.** Com `[950, false]` e a empresa do `950` fora de `empresas_visiveis()`, a coleta aborta antes de montar o plano. Com `[950, true]` e empresa visível, o `950` entra em `teste_ids` e é excluído pelo filtro individual. Conferi os dois casos em memória. (`intervalo_dia_coleta.py:40–42,56–68` no diff.)
-- **Contagem igual com universo trocado.** Se o universo esperado for `{504, 826, 950, 1023}` e o insumo trocar `826` por `999`, a coleta aborta com `classificados=4 universo=4 faltantes=[826] extras=[999]`. A igualdade é por ID. (`intervalo_dia_coleta.py:43–49` no diff.)
-- **Limite do diff.** Um arquivo extraído de outro dump e rotulado com o hash esperado pode passar se tiver as mesmas chaves e trouxer `950=true`. A validação confere o vínculo declarado com o carimbo. A extração pré-máscara é a evidência da classe de cada ID. Em 03/12, a classificação individual e o resultado da nova rodada estão **[nao verificado]**. (`intervalo_dia_coleta.py:21–50` no diff, `bin/sombra.sh:236–267,302–305`, `app/docs/RELATO.md:484`.)
-
-## 04/12 02:29 · sessao 2e66cd8ce09b · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: rodar o RED-CERTO na sessão | onde: app/core/tests/test_smoke_feriado_chromium_encerramento.py:90
-
-O cenário `dois-erros-cdp` espera pelos dois comandos Fetch e envia as duas rejeições distintas no mesmo lote. O subteste exige o motivo `Fetch rejeitado pelo CDP` no JSON e em um único evento `fim`, seguido do `exit` por `SIGTERM`. [chromium_cdp_de_teste.py:71](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/chromium_cdp_de_teste.py:71), [test_smoke_feriado_chromium_encerramento.py:90](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:90), [assertivas:104](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:104)
-
-**RED esperado.** `MUT_ULTIMO_ERRO_VENCE` troca `if (encerrando || motivoFalha !== undefined) return;` por `if (encerrando) return;`. As duas rejeições agendam suas chamadas a `falha` antes de `publica`. Com a guarda atual, prevalece o primeiro erro. Com o mutante, `Segunda resposta Fetch recusada pelo CDP` sobrescreve o motivo e derruba a igualdade do JSON. A conferência foi por leitura. [guarda:49](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/smoke_feriado_chromium.js:49), [processamento CDP:64](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/smoke_feriado_chromium.js:64), [assertiva:104](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:104)
-
-Conferi em Python a ordem e o lote dos dois erros. O diff tem **0** adições de `try`, `except`, `catch` ou `timezone.now`. GREEN e RED-CERTO estão [nao verificado] nesta cópia, onde `node` estava ausente do `PATH`. [duplo CDP:71](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/chromium_cdp_de_teste.py:71), [subteste:90](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/core/tests/test_smoke_feriado_chromium_encerramento.py:90)
-
-```text
-SMOKE-CHROMIUM-ENCERRA-0 c5: cobre a precedência do primeiro erro CDP
-
-LEI-AKITA: origem=app/core/tests/smoke_feriado_chromium.js:52, testemunha=JSON e fim único em app/core/tests/test_smoke_feriado_chromium_encerramento.py:104, RED=dois-erros-cdp contra MUT_ULTIMO_ERRO_VENCE [nao verificado], quem-mais-le=app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:582, juizes novos=0, padrao=n/a (instrumento)
-```
-
-_10138 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10143 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
