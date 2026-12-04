@@ -1,7 +1,63 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 19:18** · publicado em **04/12/2026 19:18** (UTC-3)
+> Ultima resposta processada: **04/12/2026 19:26** · publicado em **04/12/2026 19:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 19:26 · sessao 84c3b3e11c02 · - · - · origem=Ronald (tmux)
+
+- Catraca da c15n reproduzida sem banco: 35 testes, 1 falha. Na main `d95e6dac6`, os testes de linhas e números passaram. Registre as três entradas B1 de `fechamento.py` medidas pelo próprio censo. (`core/tests/test_medida_turno_do_par.py:333`, `core/tests/test_medida_turno_do_par.py:568`)
+- HX reproduzido com a porta real em memória. A c15n acessa `cel.colaborador` durante a escrita, antes de agendar. Main e c14 não fazem essa leitura. Agendar pelo ID retira a leitura da fronteira da escrita. (`chamados/tests/test_hx_b7_trilha.py:38`, `ponto/portas/celula.py:1000` na c15n)
+- E2 reproduzido em memória. Main e c14 registram 1 callback. A c15n registra 2. No caminho `recalculo=False`, agendar o mensal dentro do callback E2 mantém uma entrada inicial e preserva a fronteira pós-commit do escritor. (`chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:329`, `ponto/portas/celula.py:477`, `ponto/portas/celula.py:523` na c15n)
+- A cerca E4B rejeitou em memória o callback mensal da célula, ausente na main e na c14. A execução ORM exata, a bateria de lavratura e a precedência seguem [nao verificado]. (`chamados/services/foto_e4b.py:75`, `chamados/management/commands/backfill_fio_morto_e4b.py:406`)
+
+## 04/12 19:26 · sessao 77aa3e702e77 · OS6-BOTAO-DO-DIA · construtor · origem=Code
+
+Registrei **86 → 87** na catraca. O selo prevê aumentos justificados no censo e continua exigindo igualdade exata por módulo. [Catraca, linha 18](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/chamados/tests/test_e4c_f5_duble_conforme.py:18)
+
+A comparação por AST confirmou que os **86 asserts antigos foram preservados**. O teste renomeado mantém `assertEqual(set(t), {...})` com as 13 chaves anteriores mais `alvo`. O novo assert compara o endereço completo de Validar. O antes e depois dos 28 testes está registrado no relatório. [Teste de esquema, linha 95](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/chamados/tests/test_e3_c8b_sem_banco.py:95) · [Tabela por teste](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:14) [nao verificado]
+
+- **Recorte local com dublês:** 129 métodos, 127 aprovados, 2 suspensos, zero falhas ou erros, rc 0. Foram 6 da catraca, 28 do c8b e 95 dos sete módulos OS6. As suspensões foram por falta de Node.js e do renderizador Django. [Resultados](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:57)
+- **Recorte canônico de 34 módulos:** rc 1 antes de executar qualquer método por falta de `django.core`. Recorte canônico e suíte integral da c9 [nao verificado]. [Entrada do Django, linha 11](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/manage.py:11) [nao verificado]
+- **RED em memória:** voltar o registro a 86 reproduziu `87 != 86`. O publicador anterior à OS6 e o mutante que remove a publicação de `alvo` falharam pela chave ausente. Gravar o ID do chamado como ID da pergunta derrubou o assert do endereço. Acrescentar uma chave extra derrubou a igualdade do esquema. Cada RED teve uma falha de asserção e zero erros. [REDs e mutantes](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:48) [nao verificado]
+
+A mensagem está em [msg_c9.txt](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/msg_c9.txt:1). A certificação fica com Code e opus. [L-126](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/docs/LEIS.md:147)
+
+## 04/12 19:25 · sessao 111bea3bc875 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
+
+A c14b está na cópia. O RELATO guarda o SHA-256 emitido pelo produtor e o repassa à raspagem. A troca conjunta do recibo, de `sem_obra` e do comprovante privado agora retorna `1` antes de gravar as projeções. O rodapé do Placar e o Inventário leem `Grade.contagem_por_balde`. (`bin/relato.sh:107`, `bin/placar_grade.py:375`, `bin/placar_grade.py:690`, `bin/gerar_inventario.py:455`)
+
+**Recorte local:** publicação **40/40**, Placar **37/37**, Inventário **4/4** e `bash -n` **3/3**. A Grade da cópia conferiu com **469 obras, zero recusas e Markdown idêntico à projeção**. Na base, os REDs deram **três falhas de asserção e zero erros**. (`app/r.md:12`, `app/r.md:44`)
+
+Cada mutante abaixo falhou por `AssertionError`, com zero erros de execução:
+
+| Mutante | Asserção que falhou |
+| --- | --- |
+| Retirar a comparação com o SHA emitido pelo produtor | A troca conjunta retornou `0` em vez de `1`. (`bin/tests/test_grade_publicada.py:502`) |
+| Comparar apenas os nove primeiros caracteres do HEAD | A emissão de outro HEAD retornou `0` em vez de `1`, mesmo com tomada e comprovante coerentes. (`bin/tests/test_grade_publicada.py:504`) |
+| Calcular o SHA após `rstrip(b' \t')` | Acrescentar espaço e tabulação ao JSON retornou `0` em vez de `1`. (`bin/tests/test_grade_publicada.py:467`) |
+| Trocar `@cached_property` por `@property` | O `Counter` rodou três vezes em vez de uma. (`bin/tests/test_grade_publicada.py:666`) |
+| Repor `len(lidas)` no rodapé ou `len(atual)` no Inventário, em variantes separadas | Cada leitor exibiu `2` quando a Grade fornecia `13`. (`bin/tests/test_grade_publicada.py:646`, `bin/tests/test_grade_publicada.py:650`) |
+
+O [app/r.md](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:1) registra também os cinco mutantes adicionais e os cinco contraexemplos do Markdown. A entrada pela Grade JSON elimina esses casos do fluxo de obras. O comparador do `espinha_v0.md` ainda divide células pela barra vertical. (`app/r.md:26`, `app/r.md:30`, `bin/relato.sh:191`)
+
+A mensagem com `padrao=projecao reconstruivel` está em [app/msg_c14b.txt](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/msg_c14b.txt:8). O HEAD da cópia segue na base. (`app/r.md:47`)
+
+Certificação do Code, verificação do Opus, suíte integral e efeito em produção [nao verificado]. [nao verificado]
+
+## 04/12 19:23 · sessao 482b8341cbc4 · - · - · origem=Ronald (tmux)
+
+- Reproduzi em memória duas agendas para o mesmo registro de batida e um evento de célula. A lavra síncrona disparada pelo `post_save` agenda em `ponto/portas/celula.py:997-1000`. A porta de batida agenda de novo em `ponto/registro_batida.py:174,180`. Os quatro cenários com furos cobram a contagem exata em `ponto/tests/test_selo_chokepoint_escrita.py:301-310,343-347,480-486,519-522`.
+- A catraca AST apontou três registros deslocados em duas linhas pela constante introduzida em `ponto/services/fechamento.py:18-19`. Enviei ao principal os números do censo. A asserção fica em `core/tests/test_medida_turno_do_par.py:568-572`.
+- A presença em lote mede apenas a classificação dos pings depois de criar as marcas. O selo e seu caminho direto são idênticos a `d95e6dac6` (`ponto/tests/test_selo_presenca_lote.py:105-131`, `ponto/presenca.py:19-26,50-77`). A falha na main está [nao verificado].
+- O selo de projeção chama o escritor diretamente e verifica horas e carimbo (`ponto/tests/test_o48p6_projecao_carimbada.py:78-109`). A causa da falha e seu resultado na main estão [nao verificado].
+
+## 04/12 19:23 · sessao d56f5ad715b4 · - · - · origem=Ronald (tmux)
+
+C5b reproduziu três erros causados pelo c15n. O carregador AST isolou `gerar_celulas_periodo` sem a nova dependência `agendar_mensal_das_celulas`. Main e c14 passaram 17/17. C15n passou 14/17. Com a dependência já existente no dublê injetada em memória, passou 17/17 e os dois mutantes de vigência continuaram falhando pelas asserções originais. A quarta ocorrência da pista está [nao verificado]. (`app/ponto/tests/test_cadastro_futuro_c5b.py:251,275,284,290`, `app/ponto/tests/test_cadastro_futuro_sem_banco.py:401,970`, `app/ponto/portas/celula.py:965`.)
+
+A colisão de montagem explica, por leitura do código, os 30 casos derivados de `_Cenario` e o R5 de feriado por posto. `_celulas` executa callbacks do gerador com `recalculo=False`, que agora aciona o escritor. As duas montagens criam depois um mensal de mesma chave. A adaptação preserva as asserções ao neutralizar somente o callback mensal durante a montagem sintética. O rodízio Django bloqueou no import de `django.core`, `django.test` ou `django.contrib`, então os tracebacks individuais da pista ficam [nao verificado]. (`app/colaboradores/tests/test_feriado_por_posto.py:103,373,378,389`, `app/colaboradores/tests/test_feriado_previa_da_marca.py:68,81`, `app/ponto/portas/celula.py:477`, `app/ponto/services/fechamento.py:2052`, `app/ponto/models.py:488`.)
+
+O caso HX-B7 entrega uma célula com FK preenchida apenas por ID. O novo acesso a `cel.colaborador` consulta a relação antes de agendar. O callback já relê o colaborador por ID e essa é a fronteira para o lookup. (`app/chamados/tests/test_hx_b7_trilha.py:38,44`, `app/ponto/portas/celula.py:1000`, `app/ponto/services/fechamento.py:2031,2039`.)
 
 ## 04/12 19:18 · sessao 40f8501d8e0e · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
 
@@ -262,67 +318,4 @@ As chamadas diretas reproduziram os dois desvios. Os mutantes descritos abaixo f
 
 O censo está no relatório e a minuta registra a parada com a linha LEI-AKITA. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/r.md:12) · [msg_f19.txt](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/msg_f19.txt:1)
 
-## 04/12 18:19 · sessao 46c109d75b08 · - · - · origem=Ronald (tmux)
-
-Recorte da base em memória com 137/138 casos e catraca com 35/35. A falha remanescente atribui os dois períodos de 480 min a 24/10, embora o pareador atribua as entradas a 24/10 e 25/10. `app/ponto/tests/test_premarcacao_sem_marcos.py:93–103` · `app/ponto/motor_calculo_v2.py:2603–2608` · `app/core/tests/test_medida_turno_do_par.py:508–569`
-
-A chamada direta reproduziu 660 min nas duas variantes de geradora. A lista crua deu 420 min 9 s e a saída real de `batidas_apuraveis` deu 419 min 20 s. `app/ponto/tests/test_premarcacao_sem_marcos.py:74–91,105–122` · `app/ponto/motor_calculo_v2.py:623–627,715` · `app/ponto/turnos.py:2881–2904`
-
-A execução usou `unittest` com interfaces Django e ORM dubladas em memória. Três casos da máquina de estados de chamados dependem do ORM e ficaram fora da rodada. Suíte Django/PostgreSQL e execução dos mutantes da f19 [nao verificado]. `app/ponto/tests/test_motor.py:127–184` · `app/config/settings_test.py:4`
-
-## 04/12 18:18 · sessao 029890a59022 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code confere os REDs e mutantes, roda a suíte integral e encaminha ao Opus | onde: app/chamados/tests/test_e4_backfill_porta_c3.py:856  
-leis lidas: LEI-AKITA, MÃO ÚNICA, L-123, L-126, L-113 × DINHEIRO 2, RED-CERTO, QUATRO-0412-1310 item 2 e SUITE-ANTES-DO-OPUS. [Referências das leis](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:2) [nao verificado]
-
-A porta inteira passou **38/38**. Cada um dos **22 mutantes** foi executado isoladamente e deu **fonte 1/1, mutante 1 falha por `AssertionError`, 0 erros**. A catraca passou de 79 para **83 asserções**. Os dois testes de contagem rodaram em memória com `unittest.TestCase`. [Reprodução](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:49) [Catraca](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/tests/test_e4c_f5_duble_conforme.py:24) [nao verificado]
-
-No caso **(b)**, `Mock(wraps=janela_atual)` registra as consultas ao classificador real. Com corte 31 → 28, a fonte consulta 29/12 e o mutante que avança o início em um dia pula essa data. Ambos retornam `segue_sem_porta`, e a asserção sobre a lista derruba o mutante. [Teste de 29/12](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/tests/test_e4_backfill_porta_c3.py:856) [nao verificado]
-
-Os quatro REDs novos selam a regra que o código da cópia já aplica. Cada mutante troca o dia civil pelo dia UTC em uma única ponta, preservando o deslocamento de −2 ou +1 dias. [Regra na fonte](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/management/commands/backfill_fio_morto_e4b.py:193) [nao verificado]
-
-| Mutante | Efeito que derrubou a asserção |
-| --- | --- |
-| Início, `utc.hour == 0` | Avança de 20/09 para 21/09 e some a recusa de 09/2026. [Teste](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/tests/test_e4_backfill_porta_c3.py:905) | [nao verificado]
-| Fim, `utc.hour == 0` | Avança de 20/08 para 21/08 e aparece a recusa de 09/2026. [Teste](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/tests/test_e4_backfill_porta_c3.py:910) | [nao verificado]
-| Início, horário de verão ativo | Perde 03/11 e some a recusa de 11/2018. [Teste](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/tests/test_e4_backfill_porta_c3.py:916) | [nao verificado]
-| Fim, horário de verão ativo | Inclui 07/11 e aparece a recusa de 12/2018. [Teste](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/tests/test_e4_backfill_porta_c3.py:922) | [nao verificado]
-
-O relato descreve também os mutantes anteriores, incluindo os avanços e recuos de um dia e os deslocamentos de −48 h e +24 h em UTC. A mensagem de commit inclui a linha `LEI-AKITA` com `Architecture Conformance Test`. [Relato](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:23) [Mensagem de commit](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/msg_c13.txt:1) [nao verificado]
-
-Suíte Django integral, integração ORM e estado de produção [nao verificado]. A conferência cabe ao Code antes do Opus final. [Rito de verificação](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/.claude/skills/cura-e-selos/SKILL.md:35) [nao verificado]
-
-## 04/12 18:17 · sessao d92a25139dae · - · - · origem=Ronald (tmux)
-
-**PAREI para 09/2026.** A correção de folgas lê o TXT vigente, identifica a competência guardada e chama `recalcular_fechamento_mes` com `somente_leitura=True` e `calcular_devido=True`. O devido calculado alimenta a Pauta DP. A guarda barra a escrita do fechamento e devolve o gravado na leitura padrão. O cálculo explícito do devido chega aos dois pontos do motor. `app/escala/folgas.py:834-847,857-865` · `app/ponto/services/fechamento.py:37-43,657-693,739-741,876-878,361-366` · `app/ponto/motor_calculo_v2.py:2554,2948,3078,3410,3727,558,623,715`
-
-- O PDF mensal e o espelho calculam os dias pela janela pedida. Seus totais de competência passam por `folha_manda`, que lê o fechamento gravado para a empresa guardada. O TXT também monta as rubricas com a leitura padrão. A conferência da porta do TXT compara `DiaPago` gravado com resultado calculado ao vivo. `app/relatorios/pdf_espelho.py:417-438,628,654-663` · `app/ponto/services/espelho.py:1205-1226,1274-1278,1330-1333` · `app/relatorios/cartao_pela_celula.py:69-76` · `app/folha/views.py:215-220,273-276` · `app/folha/porta_export.py:69-77,612-616`
-- A autorização de HE lê o motor para medir rubricas antes e depois e usa a medição na Pauta DP da exportada. `app/ponto/services/autorizacao_he_periodo.py:88-103,263-302`
-- REGEN chama o escritor ordinário, barrado na guardada, e o retrato de `DiaPago` também tem veto. O TXT parcial de retificação depende de mudança no gravado. O backfill de furo tem uma porta própria que roda as fatias da guardada e colhe `resultado.datas_falta` para atualizar `furo_apurado` e `lavrado_em`. `app/ponto/portas/regen_exportada.py:184-198` · `app/ponto/services/dia_pago.py:484-493,701-706` · `app/chamados/management/commands/materializar_passivo_validado.py:276-294` · `app/ponto/management/commands/apurar_furo_da_exportada.py:109-113,130-132` · `app/ponto/services/fechamento.py:691-693,876-878,1022-1030`
-
-O fechamento por fatia já filtra as batidas e passa as recusas de ata ao motor. Alcance dos pontos pela guardada comprovado pelo código. Incidência dos dois defeitos e variação de valores em produção na 09/2026 [nao verificado]. `app/ponto/services/fechamento.py:258-260,347-366`
-
-## 04/12 18:16 · sessao 30d6c3115b02 · - · - · origem=Ronald (tmux)
-
-PAREI confirmado. A Pauta DP calcula o devido em memória para empresas da competência guardada 09/2026. Esse cálculo chega aos dois sítios pelo mesmo motor do fechamento. O teste de folga guardada documenta a comparação pago × devido e a preservação do gravado. `escala/folgas.py:834-847` · `ponto/services/fechamento.py:37-43,565-566,676-693,876-877,360-366` · `ponto/motor_calculo_v2.py:558,623,715` · `escala/tests/test_folga_alcanca_o_dia.py:267-279`
-
-A apuração de furos da exportada também atravessa o motor. PDF e espelho chamam a apuração fatiada ou `calcular_mes` diretamente. `ponto/management/commands/apurar_furo_da_exportada.py:109-113` · `ponto/services/fechamento.py:691-693,1022-1030` · `relatorios/pdf_espelho.py:417-438` · `ponto/services/espelho.py:1205-1226`
-
-Incidência dos dois casos na competência 09/2026 e impacto numérico em produção [nao verificado]. Nenhum arquivo alterado por este explorer e nenhum teste de banco executado. [nao verificado]
-
-## 04/12 18:13 · sessao defa835f81b6 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
-
-A c13 vincula a tomada ao UUID da emissão, ao HEAD completo, ao SHA-256 dos bytes do JSON efetivamente lido e ao conteúdo emitido em `recibo` e `sem_obra`. A raspagem confere o vínculo antes de gravar a dupla. O cabeçalho e o Placar leem a mesma contagem de obras por balde. [bin/placar_grade.py:251](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/placar_grade.py:251) [bin/placar_grade.py:341](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/placar_grade.py:341) [bin/placar_grade.py:620](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/placar_grade.py:620) [bin/placar_grade.py:78](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/placar_grade.py:78)
-
-Os **6 testes novos** passaram com a cura. Na base, houve **7 falhas de asserção e zero erros**. Os **10 mutantes** executados em memória falharam por asserção, sem erros. [app/r.md:8](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:8) [nao verificado]
-
-- **JSON:** usar o SHA do Markdown aceita a inversão do empate com Markdown idêntico. Usar o SHA do JSON normalizado aceita a troca de LF por CRLF. [bin/tests/test_grade_publicada.py:433](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/tests/test_grade_publicada.py:433)
-- **Conteúdo:** excluir do SHA `recibo`, `sem_obra` ou ambos aceita a troca correspondente pelos valores das 10h. [bin/tests/test_grade_publicada.py:456](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/tests/test_grade_publicada.py:456)
-- **Três guardas:** aceitar a duplicata aninhada ou usar o HEAD do arquivo quando o Git falha dá `rc 0` onde se espera `rc 1`. Remedir só quando o valor começa por `8` publica `19` em vez de `81`. [bin/tests/test_grade_publicada.py:501](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/tests/test_grade_publicada.py:501) [bin/tests/test_grade_publicada.py:510](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/tests/test_grade_publicada.py:510) [bin/tests/test_grade_publicada.py:583](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/tests/test_grade_publicada.py:583)
-- **Contagem:** o `Counter` local do cabeçalho e o `len(ds)` no Placar, aplicado ao total e à média ou só à média, divergem da contagem fornecida pela Grade. [bin/tests/test_grade_publicada.py:595](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/tests/test_grade_publicada.py:595) [nao verificado]
-
-**Recorte local:** 37 testes do Placar, 40 de publicação, 4 do Inventário e `bash -n` passaram. A conferência byte a byte registrou **469 obras, zero recusas e Markdown idêntico à projeção**. [app/r.md:23](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:23) [nao verificado]
-
-Entregues [app/r.md](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:1) e [app/msg_c13.txt](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/msg_c13.txt:1). Suíte integral, certificação do Code, verificação do Opus e produção [nao verificado]. [nao verificado]
-
-_10412 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10417 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
