@@ -1,7 +1,71 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 11:13** · publicado em **04/12/2026 11:15** (UTC-3)
+> Ultima resposta processada: **04/12/2026 11:22** · publicado em **04/12/2026 11:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 11:22 · sessao ce5010d1a238 · RAMO2-HERANCA-VAO · sonda · origem=Code
+
+RESUMO: verde | proximo: comparar com a medição após o pouso | onde: app/docs/RELATO.md:421
+
+O registro da execução original indica `rc=0` e confirma os totais. [app/docs/RELATO.md:421]  
+A sonda não foi localizada na cópia. A saída abaixo reproduz os hashes do dado raspado, sem reexecução. [nao verificado]
+
+```text
+1 eb1f07c6f69e
+2 074370a06688
+3 bf7a22509bc7
+4 e396fbee4b26
+20 d41d8cd98f00
+21 d41d8cd98f00
+29 d41d8cd98f00
+PROVA09-ANTES: empresas=7 hashes_vazios=3
+```
+
+## 04/12 11:20 · sessao 3d5ff6f13451 · - · - · origem=Ronald (tmux)
+
+A rota de `--volta --dir` agora reutiliza `_suite_inteira` e converte token e seleção completa pelos mesmos passos. O selo existente ainda pode mutar a linha original da guarda. O RED distingue a decisão com dois módulos do argv final da suíte inteira. `bin/suite.sh:329`, `bin/tests/test_suite_motivo.sh:283`, `bin/tests/test_suite_impacto.py:640`.
+
+O leitor exige a versão vigente, o gerador importa a mesma constante e `vizinhos_da_volta.py` delega ao leitor. O RED usa um v4 fresco sem `F`. `bin/suite_impacto.py:18`, `bin/suite_impacto.py:39`, `bin/suite_impacto_mapa.py:16`, `bin/vizinhos_da_volta.py:27`, `bin/tests/test_suite_impacto.py:535`.
+
+`bin/r.md` está dentro da área permitida e fora dos padrões de exclusão. Os destinos sob `logs/` casam com `.gitignore:53`. Execução de testes por esta revisão [nao verificado].
+
+## 04/12 11:20 · sessao de5a92115f4e · INVENTARIO-GERADOR · construtor · origem=Code
+
+A c9 está na cópia. O parser compartilhado classifica as tabelas pelo cabeçalho e contabiliza cada linha de dados das tabelas de obras delimitadas. A GRADE-MESTRA manteve **469 obras, 0 recusas e 67 complementos**, com os mesmos registros linha a linha. [Parser](/home/ronald/wt-codex-inventario-gerador-005059/bin/placar_grade.py:92) · [Censo](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:26)
+
+Os **40 casos anteriores e os seis novos** passaram. Os seis novos falharam na c8 antes da cura. O mutante que restaurou a heurística de continuidade da c8 voltou a falhar nos seis, incluindo a primeira obra inválida, a auxiliar `obsoleta` e a auxiliar de três colunas. [Asserção da primeira obra](/home/ronald/wt-codex-inventario-gerador-005059/bin/tests/test_inventario_gerador.sh:692) · [Antes/depois e mutantes](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:11)
+
+Para preservar o selo anterior, uma cópia literal do cabeçalho canônico no primeiro dado de uma auxiliar genérica de mesma largura é tratada como dado quando falta um delimitador válido. Essa posição permanece ambígua após uma auxiliar vazia. [Decisão de compatibilidade](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:9)
+
+O RED e a cura estão registrados em etapas no `r.md`. A cópia segue sem commits novos, conforme a proibição do brief. Certificação pelo Code e pelo opus [nao verificado]. [Entrega](/home/ronald/wt-codex-inventario-gerador-005059/app/docs/INVENTARIO-GERADOR/r.md:1) [nao verificado]
+
+## 04/12 11:19 · sessao 0cdc1008ef61 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
+
+RESUMO: bloqueia 2 | proximo: rodar os mutantes CDP em Node e resolver o conflito de instruções sobre o commit | onde: app/core/tests/test_smoke_feriado_chromium_encerramento.py:182, app/core/tests/smoke_feriado_chromium_mutantes.py:77
+
+A c11 ficou na cópia sobre `7f33a367c`. O selo AST acusa referências a lançadores por atributo, `getattr` com string constante, import ou apelido, mesmo quando o comando chega por parâmetro. O censo encontrou 35 chamadas ao helper e zero referências proibidas nos arquivos de smoke, portanto não houve uso legítimo a listar. Os asserts de tela ficaram intactos. (`app/core/tests/test_selo_smoke_processo.py:51`, `app/core/tests/test_selo_smoke_processo.py:88`, `app/core/tests/test_selo_smoke_processo.py:136`, `app/core/tests/test_smoke_retratar_1366.py:97`)
+
+### RED por regra
+
+| Regra | Mutante e alteração | Teste e assert que falha | [nao verificado]
+|---|---|---|
+| Referência a lançador | `MUT_SELO_SEM_REFERENCIAS` faz o classificador devolver `False` para toda API. (`app/core/tests/smoke_feriado_chromium_mutantes.py:24`) | `test_acusa_getattr_sobre_apelido_de_subprocess` esperava `[2]` e recebeu `[]`. `test_acusa_lancador_importado_em_funcao_que_recebe_o_comando` esperava `[1, 4]` e recebeu `[]`. Os seis casos positivos de `test_acusa_referencias_sem_chamada_ou_comando` também falharam. O selo original da c10 produziu os mesmos REDs antes da cura. (`app/core/tests/test_selo_smoke_processo.py:97`, `app/core/tests/test_selo_smoke_processo.py:105`, `app/core/tests/test_selo_smoke_processo.py:119`) |
+| Varredura dos smokes | `MUT_LANCAMENTO_FORA` injeta `getattr(sp, 'Popen')` na fonte de `test_smoke_retratar_1366.py` em memória. (`app/core/tests/smoke_feriado_chromium_mutantes.py:28`) | `test_todo_lancamento_de_navegador_ou_node_passa_pelo_helper` recebeu `['core/tests/test_smoke_retratar_1366.py:185']` no lugar de `[]`. (`app/core/tests/test_selo_smoke_processo.py:136`) |
+| `errorText` de `Page.navigate` | `MUT_SEM_ERRORTEXT` substitui a leitura de `errorText` por `undefined`. (`app/core/tests/smoke_feriado_chromium.js:65`, `app/core/tests/smoke_feriado_chromium_mutantes.py:51`) | Na sonda V8 com quadros do dublê, o mutante publicou `pronto: true` e `motivo: null`. `test_erro_da_navegacao_vira_veredito_e_encerra_filho` exige `DevTools: net::ERR_ABORTED` no JSON. RED em Node **[nao verificado]**. (`app/core/tests/chromium_cdp_de_teste.py:68`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:238`) |
+| Descarte de Fetch após `fim` | `MUT_LE_FETCH_APOS_FIM` apaga `if (encerrando) return` do leitor CDP. (`app/core/tests/smoke_feriado_chromium.js:57`, `app/core/tests/smoke_feriado_chromium_mutantes.py:55`) | Na sonda V8, o mutante acrescentou `fetch-lido` depois de `fetch-entregue`. `test_descarta_erro_fetch_entregue_apos_fim_de_sucesso` exige somente `fim`, `fetch-entregue` e `exit`. RED em Node **[nao verificado]**. (`app/core/tests/test_smoke_feriado_chromium_encerramento.py:172`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:248`) |
+| Morte por grupo | `MUT_SEM_KILLPG` troca `os.killpg(...)` por `processo.kill()`. (`app/core/tests/smoke_processo.py:23`, `app/core/tests/smoke_feriado_chromium_mutantes.py:59`) | `test_prazo_mata_neto_que_mantem_stdout_aberto` recolhe o PID emitido pelo dublê e verifica a saída via `pidfd`. O mutante falhou no assert `Neto PID … ainda vivo após o prazo de 2 s`, antes do assert de tempo. (`app/core/tests/chromium_cdp_de_teste.py:41`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:28`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:40`) |
+
+Os cinco testes Python focados passaram com o código intacto. Os dois mutantes CDP tiveram `rc=2` por `FileNotFoundError: 'node'`. Suite inteira, Chromium, Ruff e homologação pelo Code e pelo Opus **[nao verificado]**. (`app/core/tests/test_selo_smoke_processo.py:94`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:21`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:182`, `app/core/tests/smoke_feriado_chromium_mutantes.py:83`)
+
+### Mão única e commit [nao verificado]
+
+O classificador marcou a obra acumulada como **mão única** exclusivamente por `app/ponto/tests/test_smoke_clique_tipo_ausencia.py`. Os quatro arquivos da c11 isolada deram mão dupla. (`app/ponto/tests/test_smoke_clique_tipo_ausencia.py:97`, `bin/mao_unica.py:23`, `bin/mao_unica.py:205`)
+
+O commit ficou pendente. O brief pede o commit na cópia e também proíbe `git commit` e escrita em `.git`. O título preparado lista os quatro arquivos do delta. (`app/core/tests/chromium_cdp_de_teste.py:35`, `app/core/tests/smoke_feriado_chromium_mutantes.py:1`, `app/core/tests/test_selo_smoke_processo.py:51`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:21`)
+
+`SMOKE-CHROMIUM-ENCERRA-0 c11 — app/core/tests/chromium_cdp_de_teste.py, app/core/tests/smoke_feriado_chromium_mutantes.py, app/core/tests/test_selo_smoke_processo.py, app/core/tests/test_smoke_feriado_chromium_encerramento.py`
+
+LEI-AKITA: origem=app/core/tests/smoke_processo.py:13, testemunha=app/core/tests/test_selo_smoke_processo.py:51, RED=app/core/tests/smoke_feriado_chromium_mutantes.py:70, quem-mais-le=35 chamadas ao helper no censo de app/core/tests/test_selo_smoke_processo.py:121, juizes novos=0 no delta de testes, glossario=app/docs/GLOSSARIO.md:15, padrao=Architecture Conformance Test
 
 ## 04/12 11:13 · sessao f525e9559554 · TELA-LINK-CALENDARIO · construtor · origem=Code
 
@@ -332,86 +396,4 @@ O commit ficou pendente por vedação expressa nas regras do construtor. [Regra 
 - No delta, zero `try/except` novos, nenhuma das expressões de remendo da lei e zero novos juízes de domínio. `usa_executor_externo` é o predicado novo na autoridade de geração do mapa (`CLAUDE.md:11-16,69-71`, `bin/suite_impacto_mapa.py:19-29,86-99,118-138`, `bin/suite_impacto.py:4-5,18,59-61,214-225`, `bin/tests/test_suite_impacto.py:224-310,336-370,441-444`).
 - Linha LEI-AKITA real do commit e valor de `padrao=` [nao verificado]. A cópia fornecida não tem metadados Git [nao verificado no commit]. A linha é exigida no corpo (`CLAUDE.md:57-65`). Pelo juiz da cópia, `padrao=n/a (instrumento)` é admissível para o delta fornecido, inteiramente em `bin/` (`bin/tests/test_lei_akita.sh:150-153,337-355`).
 
-## 04/12 10:41 · sessao 1e72d389946d · - · - · origem=Ronald (tmux)
-
-- **Calendário.** A regressão vem do diff. A grade pede os turnos sem corte e o D4 pede os turnos com `ate=agora`, abrindo dois históricos na mesma carga. A sonda em memória executou os dois trechos reais e contou duas leituras na f5 e uma com `ate=_agora` também na grade. Retirar essa keyword restaura as duas leituras. O selo mede a contagem no segundo GET, com teto 55. Os 57 do anexo excedem esse teto. Os 284 ms são informativos. O total da base e o total após a cura seguem [nao verificado]. `colaboradores/services/calendario.py:281–291,680–685`, `ponto/status_dia.py:273–274`, `ponto/turnos.py:3002–3007,3039–3053,3168–3188`, `core/tests/test_selo_performance.py:257,340–358,409–418`.
-- **Casca e lote de X.** O teste espera `relogio` e a f5 entrega `turno_aberto_relogio` às 03h nos dois caminhos. O corte introduzido no diff exclui a saída das 07h. A entrada já existe e mantém o turno aberto até a saída ou expiração. Reproduzi ambos os resultados em memória e confirmei que retirar o corte faz o selo de encerramento inclusivo falhar antes da saída, com os mutantes existentes da janela e da carga. Cabe `lei:` para o conflito entre o teste de paridade e o corte inclusivo. `ponto/tests/test_e4_carga_paridade.py:16–22,77,127–143`, `ponto/turnos.py:2075–2084,2115–2117,3002–3004,3184–3188`, `ponto/tests/test_juiz_unico_eventos.py:1033–1056`, `ponto/tests/juiz_unico_eventos_mutantes.py:201–209`.
-- **Execução disponível.** Os três testes focados no corte passaram. O módulo completo executou 46 testes e encontrou um erro ambiental na importação de `django.db`. A execução dos módulos que exigem banco permanece [nao verificado]. `ponto/tests/test_juiz_unico_eventos.py:453,1033–1089`.
-
-## 04/12 10:40 · sessao f129f63b952d · - · - · origem=Ronald (tmux)
-
-As duas falhas E4C foram introduzidas no f4p2. A base julgava casca e lote com todos os turnos disponíveis, inclusive a saída das 07h. A f5 passa `ate=agora` e exclui essa saída da consulta às 03h. O teste compara `relogio` esperado com `turno_aberto_relogio` recebido. `cef444531:app/ponto/turnos.py:2169`, `cef444531:app/ponto/turnos.py:3131`, `ponto/turnos.py:2116`, `ponto/turnos.py:3002`, `ponto/turnos.py:3188`, `ponto/tests/test_e4_carga_paridade.py:127`.
-
-`lei:` Às 03h, a saída das 07h ainda não integra o fato encerrado. A entrada das 19h mantém o turno vivo e a margem de quatro horas dá o motivo `turno_aberto_relogio`. A expectativa de X às 03h conflita com a lei e deve ficar intacta nesta volta. `docs/LEIS.md:100`, `ponto/turnos.py:1959`, `ponto/turnos.py:1992`, `ponto/turnos.py:2067`, `ponto/tests/test_juiz_unico_eventos.py:1033`.
-
-A sonda em memória reproduziu o motivo às 03h nas duas portas. Retirar `ate=agora` de ambas restaurou `relogio`, mas os mutantes existentes produziram uma falha na janela e duas na carga/D4 por encerramento antecipado. O módulo vizinho rodou 46 testes, com 45 sucessos e um erro de importação de `django.db`. E4C com Django [nao verificado]. `ponto/tests/test_juiz_unico_eventos.py:81`, `ponto/tests/test_juiz_unico_eventos.py:453`, `ponto/tests/test_juiz_unico_eventos.py:1050`, `ponto/tests/test_juiz_unico_eventos.py:1056`.
-
-## 04/12 10:32 · sessao 1298a3a5e570 · SMOKE-CHROMIUM-ENCERRA-0 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: aplicar o prazo aos lançamentos restantes e provar os REDs por regra | onde: app/core/tests/test_smoke_retratar_1366.py:97
-
-Os sete arquivos da cópia batem com os blobs do delta fornecido, e `bin/mao_unica.py` classifica os sete caminhos como **mão dupla**. A identidade do HEAD e da branch é [nao verificado]. O anexo registra GREEN `rc=0` e inteira `OK` com 18.813 testes, 95 skips e 46 falhas esperadas. `delta.diff:1`, `bin/mao_unica.py:220`, `red_placar.txt:1`, `inteira.txt:1`, `inteira.txt:2`.
-
-### 1. Prazo por grupo e censo em `app/`
-
-**Bloqueio 1.** Os quatro lançamentos do delta usam prazo por grupo. São três de 120 s, `abre()`, clique de feriado e clique de ausência, e um de 60 s, o selo Node com dublê CDP. Os caminhos Node passam pelo `spawn` do mesmo driver. O censo por chamadas de processo, executáveis e flags encontrou **28 outros lançamentos diretos de Chromium** com `subprocess.run(timeout=120)` e sem morte por grupo. `app/core/tests/test_smoke_chromium.py:115`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:566`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:571`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:161`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:154`, `app/core/tests/smoke_feriado_chromium.js:18`, `app/core/tests/test_smoke_retratar_1366.py:97`.
-
-Os 28 pontos sem prazo por grupo, com os arquivos relativos à pasta indicada:
-
-- `app/core/tests/` — `test_smoke_retratar_1366.py:97`, `test_selo_popover_acao.py:160`, `test_smoke_clique_console_sininho.py:75`, `test_smoke_clique_comunicado_criar.py:71`, `test_smoke_clique_comunicado_encerrar.py:72`, `test_smoke_clique_comunicado_confirmar.py:72`, `test_smoke_clique_quadro_setores_api.py:79`, `test_smoke_clique_ficha_usuario_acao.py:91`, `test_smoke_clique_ficha_setor_acao.py:91`, `test_smoke_clique_feriado_form.py:75`, `test_smoke_clique_excluir_feriado.py:77`, `test_smoke_clique_grupo_criar.py:78`, `test_smoke_clique_grupo_salvar.py:85`, `test_smoke_clique_ia_perguntar.py:89`, `test_smoke_clique_criar_usuario_ad.py:77`, `test_smoke_clique_criar_setor_ad.py:76`, `test_smoke_clique_sindicato_p5h.py:86`, `test_smoke_clique_vincular_setor_usuario.py:71`.
-- `app/pautas/tests/` — `test_smoke_clique_pauta_lida.py:112`, `test_smoke_clique_pauta_feita.py:95`, `test_smoke_clique_pauta_cancelar.py:91`, `test_smoke_clique_pauta_escrever.py:110`.
-- `app/escala/tests/` — `test_smoke_clique_wizard_preview.py:98`, `test_smoke_clique_folga_calendario.py:197`.
-- `app/chamados/tests/` — `test_smoke_clique_regularizacao_criar.py:71`, `test_smoke_clique_regularizacao_add_item.py:78`, `test_smoke_clique_regularizacao_del_item.py:68`.
-- `app/ponto/tests/` — `test_smoke_clique_tipo_ausencia.py:97`.
-
-Há também dois lançamentos de Node para avaliar JS sem navegador, ambos com `subprocess.run(timeout=60)`. O `spawn` instrumentado do selo delega a chamada do driver ao dublê. `app/core/tests/test_ia_perguntar_rbac.py:210`, `app/core/tests/test_sw_offline_fallback.py:72`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:138`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:156`.
-
-### 2. Morte do grupo e diagnóstico
-
-- O helper cria sessão própria e, no prazo, envia `SIGKILL` ao grupo. O selo do neto exige o `AssertionError` com o cenário `neto com pipe`, a mensagem que o neto deixou no stdout e retorno em menos de 4 s. O neto tem um alarme próprio de 6 s, então apelar para esse alarme derruba o teste. O diagnóstico do neto usa o nome do cenário. O do filho CDP inclui PID e cenário se ele continuar vivo 1 s após `fim`. Descendentes que saiam do grupo no Chromium real são [nao verificado]. `app/core/tests/smoke_processo.py:12`, `app/core/tests/smoke_processo.py:20`, `app/core/tests/smoke_processo.py:30`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:25`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:33`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:123`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:162`.
-- O driver publica uma vez, envia `SIGTERM` ao filho e ignora novos dados CDP após o veredito. Antes de `fim`, o erro CDP vira `motivo`, que os leitores de feriado e ausência verificam. O `abre()` direto lê DOM e erros de console e descarta o código de saída. `app/core/tests/smoke_feriado_chromium.js:37`, `app/core/tests/smoke_feriado_chromium.js:47`, `app/core/tests/smoke_feriado_chromium.js:56`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:577`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:165`, `app/core/tests/test_smoke_chromium.py:123`.
-- **Zero `try/except` novos.** Há um `try/finally` para cancelar e juntar o timer e um `suppress(ProcessLookupError)` para a corrida em que o grupo já acabou. O helper marca a expiração antes do sinal e ainda acusa o prazo nesse caso. As duas chamadas `.catch(...)` acrescentadas no JS encaminham erros a `falha`. `app/core/tests/smoke_processo.py:16`, `app/core/tests/smoke_processo.py:24`, `app/core/tests/smoke_processo.py:30`, `app/core/tests/smoke_feriado_chromium.js:80`, `app/core/tests/smoke_feriado_chromium.js:141`.
-
-### 3. RED e mutantes
-
-**Bloqueio 2.** O placar mostra 13 falhas em `MUT_SEM_KILL` e uma em `MUT_KILL_SO_FILHO`, a do neto com stdout aberto. Entre os 16 casos do selo, os dois `saida-prematura` ficam fora das falhas listadas de `MUT_SEM_KILL`, assim como o caso do neto. Nos dois primeiros, o dublê já saiu com código 7 antes de `fim`, então retirar o sinal do driver não afeta o contrato exercitado. O código exato dos mutantes e as asserções que produziram as 13 falhas são [nao verificado]. `red_placar.txt:2`, `red_placar.txt:16`, `red_placar.txt:17`, `app/core/tests/chromium_cdp_de_teste.py:57`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:39`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:182`.
-
-Há uma lacuna demonstrável por leitura. Se retirar só o tratamento de `Page.navigate.result.errorText`, os casos do selo continuam com as mesmas entradas, pois o dublê só devolve `result: {}` para navegação ou retém essa resposta. Também falta entregar um erro Fetch depois de um **`fim` de sucesso**. O caso `erro-cdp-leitura-posterior` entrega o erro depois de `pronto`, mas antes da confirmação de navegação e, portanto, antes de `fim`. A execução desses mutantes específicos é [nao verificado]. `app/core/tests/smoke_feriado_chromium.js:64`, `app/core/tests/smoke_feriado_chromium.js:82`, `app/core/tests/chromium_cdp_de_teste.py:47`, `app/core/tests/chromium_cdp_de_teste.py:62`, `app/core/tests/chromium_cdp_de_teste.py:90`.
-
-### 4. Relógio e imports
-
-Apliquei o detector do selo aos seis Python do delta e obtive zero ocorrências. O teste novo mede duração com `monotonic()` e usa `sleep` e alarmes para controlar o dublê. A leitura estática encontrou zero imports sem referência nos seis Python. A execução direta do Ruff é [nao verificado]. `app/core/tests/test_selo_teste_sem_relogio.py:24`, `app/core/tests/test_selo_teste_sem_relogio.py:32`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:19`, `app/ruff.toml:5`, `app/core/tests/test_contract_esmeril.py:22`.
-
-### 5. Leitores
-
-- `chromium_cdp_de_teste.py` é executado pelo selo de encerramento e também entra como texto no censo de portas pelo glob `*chromium*.py`. O selo passa o cenário no ambiente e o dublê usa os descritores 3 e 4 do driver. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:154`, `app/core/tests/chromium_cdp_de_teste.py:97`, `app/core/portas_da_tela.py:74`.
-- `smoke_processo.py` tem quatro importadores funcionais, `test_smoke_chromium.py`, clique de ausência, clique de feriado e o selo de encerramento. O retorno preserva `returncode`, `stdout` e `stderr` para esses leitores. `app/core/tests/test_smoke_chromium.py:49`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:16`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:20`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:10`, `app/core/tests/smoke_processo.py:35`.
-- `smoke_feriado_chromium.js` é executado pelos dois smokes de clique via `CHROMIUM_JS` e lido e compilado pelo selo. A leitura encontrou argumentos e formato do veredito compatíveis nesses chamadores. O único chamador encontrado de `_mede` do feriado já passa `cenario=`. O anexo da inteira dá o resultado agregado, e a execução individual de cada leitor é [nao verificado]. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:34`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:763`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:161`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:149`, `app/core/tests/smoke_feriado_chromium.js:10`, `app/core/tests/smoke_feriado_chromium.js:39`, `inteira.txt:2`.
-
-## 04/12 10:32 · sessao f39fa462183a · SUITE-POR-IMPACTO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir a suíte e o RED-CERTO, opus verificar a c8 | onde: bin/suite_impacto_mapa.py:86, bin/suite_impacto.py:218, bin/tests/test_suite_impacto.py:242
-
-- O gerador atribui `F *` a módulos que usam executores externos diretamente ou pelo fecho de imports locais. Os três contratos citados no anexo ganharam `F *` na sonda da cópia. `bin/suite_impacto_mapa.py:86` `bin/suite_impacto_mapa.py:129` `bin/tests/test_suite_impacto.py:264`
-- O seletor consulta `F` exato e `F *` para arquivos do `app/`, inclusive Markdown. Na sonda com diff simulado e vínculos gerados da cópia, `app/docs/MAPA-JUIZES.md` selecionou `ponto.tests.test_guardas_par_relampago`. O mapa passou a `impacto-v4` para que mapas sem esses vínculos peçam `INTEIRA`. `bin/suite_impacto.py:18` `bin/suite_impacto.py:39` `bin/suite_impacto.py:218` `app/ponto/tests/test_guardas_par_relampago.py:37`
-
-**RED local.** Os nove métodos dirigidos deram **15 falhas de asserção e zero erros** na base. Com a cura, passaram os **33 métodos** exercitados do mapa e do seletor. A fixture de ciclo e os controles da dispensa já existente passaram na base e falharam com seus mutantes. `bin/tests/test_suite_impacto.py:242` `bin/tests/test_suite_impacto.py:293` `bin/tests/test_suite_impacto.py:347` `bin/tests/test_suite_impacto.py:441`
-
-| Mutação em memória | Falhas |
-|---|---:|
-| Retirar a detecção de executores externos. `bin/tests/test_suite_impacto.py:242` `bin/tests/test_suite_impacto.py:264` | 7 |
-| Detectar executores só nos módulos de entrada, ignorando helpers. `bin/tests/test_suite_impacto.py:255` | 1 |
-| Restringir a geração de `F` exato a `.py`. `bin/tests/test_suite_impacto.py:303` | 1 |
-| Restringir a leitura de `F` exato a `.py`. `bin/tests/test_suite_impacto.py:347` | 2 |
-| Restringir a seleção por `F` exato a Python. `bin/tests/test_suite_impacto.py:347` | 2 |
-| Restringir a seleção por `F *` a Python. `bin/tests/test_suite_impacto.py:347` | 2 |
-| Retirar a dispensa de `app/docs/` sem leitor. `bin/tests/test_suite_impacto.py:357` | 2 |
-| Dispensar todo arquivo não Python, inclusive fora de `app/docs/` e sem leitor. `bin/tests/test_suite_impacto.py:367` | 1 |
-| Descartar arestas para módulos já visitados. A fixture usa duas entradas e uma fonte distinta em cada lado do ciclo. `bin/tests/test_suite_impacto.py:293` | 1 |
-| Voltar a aceitar `impacto-v3`. `bin/tests/test_suite_impacto.py:441` | 1 |
-
-O commit ficou pendente pela proibição expressa no brief. Certificação integral e publicação do mapa na pista [nao verificado]. [nao verificado]
-
-`LEI-AKITA: origem=bin/suite_impacto_mapa.py:86 e bin/suite_impacto.py:218, testemunha=app/escala/tests/test_tripwire_fase_declarada.py:10 e app/ponto/tests/test_guardas_par_relampago.py:37, RED=bin/tests/test_suite_impacto.py:242, :255, :293, :347, :357, quem-mais-le=bin/vizinhos_da_volta.py:33 e bin/volta_intermediaria.sh:41, juizes novos=0, padrao=n/a (instrumento)`
-
-_10227 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10231 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
