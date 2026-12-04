@@ -1,7 +1,88 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 15:45** · publicado em **04/12/2026 15:44** (UTC-3)
+> Ultima resposta processada: **04/12/2026 15:54** · publicado em **04/12/2026 15:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 15:54 · sessao cc9662bc1f17 · OS6-BOTAO-DO-DIA · verificador · origem=Code
+
+RESUMO: bloqueia 4 | proximo: PAREI OS6-BOTAO-DO-DIA-0412-1355. Corrigir a publicação na origem, fechar o universo e repetir o aceite | onde: app/folha/portas_retencao.py:133,184,270, app/chamados/services/fio.py:407, app/folha/management/commands/sondar_botoes_do_retrato.py:41, app/folha/tests/test_os6_botao_do_dia.py:85  
+leis lidas: LEI-AKITA 1/2/5/8/9 e MÃO ÚNICA `CLAUDE.md:11,14,22,29,31,156`, L-001/002/003/004/126 `app/docs/LEIS.md:59,60,61,62,147`, UI L1/L2/L4 `app/docs/LEIS-UI.md:12,23,39`, E3-V10-DEGRAU, LU-01/03/07 e TELA-JUIZ-DESTINO `app/docs/CORTES.md:541,542,544,548,663`, C19 `app/docs/JUIZES.md:81`, Single Source of Truth `app/docs/GLOSSARIO.md:11`, rito `.claude/skills/cura-e-selos/SKILL.md:31`.
+
+### 1. Acervo e juiz do destino
+
+- **A cura na origem é parcial.** A lavra nova grava a data dentro da ação dos furos e preserva o turno quando o C19 o fornece. Os demais registros por turno já saem com data e verbo. A persistência passa por `lavrar_retrato_folha --apply`. O legado sem verbo continua sem botão e recebe aviso. Relavratura do acervo real **[nao verificado]**. `app/folha/portas_retencao.py:115,175,246,251`, `app/folha/fora_da_folha.py:233,244`, `app/chamados/services/tarefa_do_dia.py:939,946`, `app/folha/management/commands/lavrar_retrato_folha.py:65,72,77`, `app/folha/tests/test_os6_botao_do_dia_c3.py:36,53`
+- **Alvo vivo ou sumido.** Em memória, o dia 10/11 abriu `41/81`, escolhido pelo C19, quando o alvo gravado era `43/82` e ainda estava vivo. Com o alvo sumido, a leitura abriu `41/81` e recusou a porta de 11/11. Com verbo divergente, devolveu `sem_destino` e manteve o JSON. A escolha do cartão vem do C19. A condição que veta a publicação vigente quando o verbo diverge mora na leitura da Folha. `app/chamados/services/tarefa_do_dia.py:870,881,890`, `app/folha/portas_retencao.py:175,183,186`, `app/folha/tests/test_os6_botao_do_dia_c3.py:100,117`, `app/folha/tests/test_os6_botao_do_dia_c4.py:21,34`
+- **Ainda há regra de destino na gaveta.** Na leitura, a Folha junta a porta vigente ao motivo gravado, reaplica `PORTAS_POR_MOTIVO`, monta as rotas diretas e decide qual tela satisfaz o verbo. Repeti `decidir_ausencia` com motivo `espelho_furo` e turno publicado. A projeção ainda entrega só Calendário e deixa de emitir o painel de ausência existente. A c4 corrige o falso `com_botao` e mantém a falha na publicação. No caminho positivo sem esse conflito, o ID vigente 50 substituiu o 59 gravado. `app/folha/portas_retencao.py:43,48,178,186,255,272`, `app/folha/retrato_folha.py:1008,1032,1115,1125`, `app/ponto/urls.py:72`, `app/folha/tests/test_os6_botao_do_dia_c4.py:41,131`
+- **Template, templatetag, Central e sonda.** O template da gaveta exibe `href`, rótulo e data recebidos. O filtro do modal delega à guarda do formulário de pergunta. A Central usa a partição de verbos por chamado e abre o cartão ou a pergunta pelos IDs publicados. A sonda chama o leitor real da gaveta para o estado diário e monta seu universo antes dessa chamada. Há rotas existentes para os cartões e o modal. A divergência do destino diário está na projeção e no julgamento de disponibilidade descritos acima e abaixo. `app/templates/folha/_retrato_o_que_fazer.html:70,80`, `app/chamados/templatetags/chamados_tags.py:268`, `app/chamados/services/painel.py:229`, `app/chamados/juizes.py:1728`, `app/templates/chamados/painel_gestao.html:455,465,535,543`, `app/chamados/urls.py:25,42`, `app/folha/management/commands/sondar_botoes_do_retrato.py:41,54`
+
+### 2. Porta utilizável e permissões
+
+- **Validar direto no cartão perdeu botão.** Reproduzi um geofence aberto, com GPS válido e sem pergunta. O catálogo classificou `validar`, o C19 publicou o cartão e a Central tem o formulário de decisão nesse cartão. Com a mesma entrada, a c3 devolveu `1 com_botao` e a c4 devolveu `0 botões`, `acao_indisponivel` e `sem_destino=True`. O leitor novo exige formulário de pergunta até quando a porta já existe por outra ação do cartão. `app/chamados/catalogo/natureza.py:25,46,59`, `app/chamados/services/tarefa_do_dia.py:883,890`, `app/templates/chamados/partials/modal_fio.html:518,537,543`, `app/chamados/services/fio.py:407,415,766`, `app/folha/portas_retencao.py:219,224`
+- **Validar residual também aceita a data errada.** Para um cartão publicado sem `pergunta_id` em 10/11, dei ao leitor uma única pergunta validável de 11/11. Saiu `com_botao` em 10/11. A chave da consulta carrega chamado, pergunta opcional e verbo. Sem pergunta explícita, qualquer pergunta viva e validável do cartão serve. Para uma pergunta explícita, os sete casos de formulário indisponível da c4 foram recusados em memória. `app/chamados/services/fio.py:378,393,407,419`, `app/folha/portas_retencao.py:203,224`, `app/folha/tests/test_os6_botao_do_dia_c4.py:72`
+- **Ausências corrigiu o portão de leitura e deixou aberto o de decisão.** Sem acesso à Central, `ver_ausencias` passou a liberar o botão. Sem `ver_ausencias`, o botão diário some. Reproduzi também `1 com botão da data` e `sem_destino=0` para o perfil com `ver_cadastro`, `ver_folha` e `ver_ausencias`, sem `editar_ausencias`. O GET abre e os dois POSTs de decisão recusam esse perfil. Para cartões, Supervisão continua em `sem_acao` no chamado do DP e o DP passa. Incidência em usuários reais **[nao verificado]**. `app/colaboradores/views.py:944,950,957`, `app/ponto/views.py:2098,2106,2783,2867`, `app/folha/tests/test_os6_botao_do_dia_c3.py:77,96`, `app/folha/tests/test_os6_botao_do_dia_c4.py:57,64`
+
+### 3. Contador e universo
+
+- **Os casos da c3 melhoraram no leitor.** Testei duas datas numa linha mista, dois dias agregados sem datas, ID em texto e transferido. A linha mista contou dois botões, o agregado contou duas faltas com subtotal de dois, o ID em texto foi localizado e o transferido contou `1 fora do leitor` com `sem_destino=1`. São ensaios da empresa sintética 19. `app/folha/tests/test_os6_botao_do_dia_c4.py:102,109,120,127`, `app/folha/management/commands/sondar_botoes_do_retrato.py:44,59`
+- **`contador == universo` fecha sobre a extração, que erra nos dois sentidos.** Usei o caso já documentado no teste existente: 03/11 tem como destino o calendário do turno de 02/11, e 05/11 tem Validar. A sonda contou 02/11 de novo a partir de `acoes`. Saiu `contador=3 universo=3`, dois botões e uma falta artificial. Em outro ensaio, duas linhas do mesmo colaborador com datas distintas deram `contador=1 universo=1` e zero faltas. O índice descartou a segunda linha antes de montar o universo. Ocorrência dessa duplicata no acervo real **[nao verificado]**. `app/folha/tests/test_retrato_porta_pelo_motivo.py:306,323`, `app/folha/fora_da_folha.py:233,245`, `app/folha/portas_retencao.py:133,142`, `app/folha/retrato_folha.py:971,981`, `app/folha/management/commands/sondar_botoes_do_retrato.py:41,43,81`
+- **O estado novo aparece no subtotal de faltas.** No ensaio de geofence, a linha imprimiu `0 sem destino` entre os estados, `1 ação indisponível no destino` e `faltas: sem_destino=1`. O subtotal de faltas é o campo que inclui esse estado. A sonda lê retratos gravados visíveis ao perfil, por empresa e competência. A derivação com zero faltas e os números por estado nas três empresas reais estão **[nao verificado]**. `app/folha/portas_retencao.py:219,224`, `app/folha/management/commands/sondar_botoes_do_retrato.py:34,40,56,64,77,81`
+
+### 4. RED, regressões e aceite
+
+- **Delta e catraca.** Os 11 caminhos diferem como no anexo e conferem com os blobs c3/c4. Parentesco Git `HEAD~1..HEAD` **[nao verificado]**. Rodei **43/43 OS6** e **24/24 de fio único**. As duas asserções da catraca de contagem passaram em memória, com nove módulos conferidos e E3 em **138/138 asserts**. No recorte E3, 74 passaram e um deu erro de importação de `django.db`. Suíte Django completa **[nao verificado]**. `app/folha/tests/test_os6_botao_do_dia_c4.py:20`, `app/folha/tests/test_os6_fio_unico_sem_banco.py:289`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:14,78,84`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:281`
+- **Testes existentes.** Só c2 e c3 mudaram. Na c2, o dublê passou a responder por data e os casos mantiveram recusa, alvo inexistente e quatro classificados. Na c3, a ausência trocou a exigência de consultar a Central pela recusa da guarda própria. O caso de alvo sumido ganhou um cartão diferente para 11/11 e manteve `href`, janela e JSON. O antigo controle de `alvo_inexistente` para verbo divergente agora cobra `sem_destino`. A c4 verifica a chamada do filtro no texto do template e o estado do leitor. Esse teste deixa passar a perda do subtotal e não exercita o formulário direto de geofence. `app/folha/tests/test_os6_botao_do_dia_c2.py:42,211,222,239`, `app/folha/tests/test_os6_botao_do_dia_c3.py:61,77,100,117,121`, `app/folha/tests/test_os6_botao_do_dia_c4.py:72,88,90`
+- **RED pelo motivo certo.** Os 14 c4 sobre a produção c3 deram **21 falhas por asserção, zero erros**, contando subcasos. Em 18 mutantes isolados, 17 caíram por asserção. O modal genérico derrubou os quatro `href`; escolher a segunda pergunta derrubou J.A 941; fixar 11/11 abriu `43/82` e derrubou o teste c3. Também caíram alvo gravado, verbo emprestado ou divergente, pergunta morta, remoção de RBAC, exigência indevida da Central para Ausências, resposta já validada, Calendário como substituto, perda de datas, chave textual, transferido e data omitida na lavra. **Sobreviveu aos 43 testes** o mutante que mantinha `acao_indisponivel` e zerava sua contribuição a `sem_destino`. Uma asserção direta sobre o subtotal derrubou esse mutante. `app/folha/tests/test_os6_botao_do_dia.py:93,104`, `app/folha/tests/test_os6_botao_do_dia_c2.py:211,222`, `app/folha/tests/test_os6_botao_do_dia_c3.py:36,77,100`, `app/folha/tests/test_os6_botao_do_dia_c4.py:21,57,64,72,109,120,127,131,143`, `app/folha/portas_retencao.py:224`
+- **Outros leitores.** `montar_chamados_fio` atende Meu Atendimento, fio do gestor e GET/re-render do modal. O cabeçalho da c4 pode virar `None` quando a disputa eleita fica fora do mapa e `com_explicacao=False`. A API usa a carga de cartões e a âncora. O filtro novo de `chamados_tags` é usado pelo modal. Painel e lista de Ausências compartilham a guarda de leitura. Na Folha, **O que destrava** ainda pode citar um cartão da foto que a lista vigente omitiu. `fora_da_folha` passou a distinguir no agregado ações iguais de dias diferentes, e `o_que_segura` passou a expor `dia_do_turno` na ação. Pautas, vigia, furo sem canal, Cadastro x Realidade e a sonda E3 seguem consumindo a tarefa ou sua porta. `app/chamados/views.py:564,674,888`, `app/chamados/services/fio.py:351,355,460,474,679`, `app/api/views.py:973,1027`, `app/templates/chamados/partials/modal_fio.html:280`, `app/ponto/views.py:2106,2216`, `app/folha/retrato_folha.py:1206,1213`, `app/folha/fora_da_folha.py:244,300,306`, `app/ponto/services/pautas_dos_discordantes.py:70`, `app/chamados/services/vigia_fio.py:391,636`, `app/chamados/services/furo_sem_canal.py:98`, `app/escala/services/cadastro_realidade.py:557`, `app/chamados/management/commands/diff_e3_sombra.py:145`
+- **Aceite do aval.** J.A 995 em 03/11, J.A 941 em 10/11, J.A 1039 em 19/11 e SP 876 em 31/10 passaram com dados sintéticos. Os quatro testes do repositório exercitam a foto lavrada. Repeti os quatro pelo leitor usado na gaveta, também em memória, com o `href` e a data esperados. Clique nos quatro casos reais, smoke para Fernando e placar das três empresas **[nao verificado]**. `app/folha/tests/test_os6_botao_do_dia.py:84,85,93,100,104,110,114`, `app/colaboradores/views.py:1036,1041`
+
+## 04/12 15:53 · sessao e527eb6f7847 · GRADE-FONTE-EM-DADOS · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: preservar a prosa literal na raspagem e selar o MD público | onde: bin/nome_no_texto.py:93  
+leis lidas: LEI-AKITA 1, 2, 5, 8 e 9, selo de conduta e cláusula pétrea (`CLAUDE.md:11`, `CLAUDE.md:14`, `CLAUDE.md:22`, `CLAUDE.md:29`, `CLAUDE.md:31`, `CLAUDE.md:57`, `CLAUDE.md:243`), L-106, L-123 e L-126 (`app/docs/LEIS.md:132`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:147`), RED-CERTO e aval da obra (`app/docs/PROMPTS.md:3225`, `app/docs/PROMPTS.md:3495`), projeção reconstruível (`app/docs/PLANO-PADROES.md:57`).
+
+### Veredito
+
+**A c6 cura na origem os três casos do ver_c5.** O leitor comum valida o alfabeto, escapa a pontuação e delimita os parágrafos antes de montar o MD. O glob perdeu a ênfase, os espaços finais deram recusa, e a linha livre depois de citação ou item ficou na raiz. Em CommonMark, conferi os 13 textos históricos e mais 54 parágrafos sintéticos distribuídos pelos nove campos. Cada um ocupou uma linha de origem e produziu um único nó de texto igual à entrada. `bin/placar_grade.py:39`, `bin/placar_grade.py:52`, `bin/placar_grade.py:144`, `bin/placar_grade.py:259`, `bin/tests/test_grade_fonte_em_dados.py:480`
+
+**A regra fica aberta na publicação.** A c6 aceitou `Texto NOMEDEPROVA(destino)` e `Texto !NOMEDEPROVA(destino)` com rc `0/0/0` em cabeçalho, conferência e Placar. Ambos renderizaram como texto literal no MD privado. Com o nome sintético `NOMEDEPROVA`, executei o raspador real com I/O em memória. Ele informou zero vazamentos e gravou `Texto [nome](destino)` e `Texto ![nome](destino)`. Em CommonMark, o primeiro virou link e o segundo virou imagem. A c5 já admitia as mesmas entradas. O Bash confere o MD **antes** da substituição e segue da raspagem para a cópia e o Git. A sonda com a imagem chegou ao push simulado. `bin/placar_grade.py:439`, `bin/nome_no_texto.py:87`, `bin/raspar_publico.py:28`, `bin/relato.sh:127`, `bin/relato.sh:192`, `bin/relato.sh:225`, `bin/relato.sh:241`
+
+### REDs em memória
+
+Nas linhas de recusa, preparei o MD correspondente ao mutante. A c6 intacta devolveu `1/1/1` pelo campo de prosa e reteve as saídas anteriores. O mutante devolveu `0/0/0` e sobrescreveu o Placar. Os seis testes novos também falharam contra a cópia c5 por asserção. `bin/placar_grade.py:263`, `bin/tests/test_grade_fonte_em_dados.py:480`, `bin/tests/test_grade_fonte_em_dados.py:553`
+
+| Regra exercitada | Falha com a regra desfeita |
+|---|---|
+| Cercas de crase e `~~~`, cabeçalho ATX, linha só de `\|` e tabela | Devolver a string bruta aceitou cada entrada. `bin/placar_grade.py:164`, `bin/tests/test_grade_fonte_em_dados.py:463` |
+| Inicial alfabética e espaço inicial | Retirar a guarda aceitou `===`, `- Item`, `3. Item`, `> Trecho` e ` Texto`. `bin/placar_grade.py:154` |
+| HTML cru, entidade, barra invertida, crase inline, U+2028 e CRLF no valor | Admitir cada caractere excluído fez o respectivo caso passar. CRLF físico no arquivo JSON manteve `0/0/0` e os mesmos bytes de MD. Trocar a contagem de LF por `splitlines()` deslocou a recusa de `L4` para `L5`. `bin/placar_grade.py:52`, `bin/placar_grade.py:218`, `bin/placar_grade.py:235`, `bin/tests/test_grade_fonte_em_dados.py:578` |
+| Ênfase, til, link e imagem | Sem o escape de `*` ou `_`, apareceu ênfase. Sem o de `~`, apareceu tachado com a extensão habilitada. Sem os dois escapes de colchetes, apareceram link e imagem. Retirar só um escape de colchete já quebrou a asserção de bytes. `bin/placar_grade.py:53`, `bin/tests/test_grade_fonte_em_dados.py:480` |
+| Espaço final e quebra dura | Retirar a guarda aceitou `Texto  `. Em duas citações consecutivas, o mutante produziu `<br />`. `bin/placar_grade.py:154`, `bin/tests/test_grade_fonte_em_dados.py:504` |
+| Vazio, fronteiras e `ausencia_fim` | Tirar o tratamento de `""` recusou um delimitador válido. Remover cada lado da fronteira apagou a linha em branco esperada. Tirar `ausencia_fim` da condição omitiu o parágrafo. `bin/placar_grade.py:166`, `bin/placar_grade.py:269`, `bin/placar_grade.py:401`, `bin/tests/test_grade_fonte_em_dados.py:489` |
+| Código tipado | Os mutantes aceitaram sequência par, crase dentro do código ou dois códigos sem texto intermediário. O mutante que baniu código declarado recusou a citação válida. `bin/placar_grade.py:144`, `bin/tests/test_grade_fonte_em_dados.py:522` |
+
+### Leitores, regressão e escopo
+
+- **Cabeçalho, conferência e Placar** usam `ler`. O cabeçalho gera o MD inteiro, e os outros dois exigem igualdade byte a byte. Passaram o selo Bash e seus **37 testes**. Comparei também o Placar inteiro entre c5 e c6 com recibo e quadro fixos. Os bytes foram idênticos. `bin/placar_grade.py:430`, `bin/placar_grade.py:439`, `bin/placar_grade.py:450`, `bin/placar_grade.py:468`, `bin/tests/test_placar_grade.sh:8`
+- **Inventário** usa o mesmo leitor e consome registros, linhas de origem e a foto histórica. Passaram os **3 testes**. Prosa inválida deu rc 75 nos dois modos e reteve as cinco saídas. Entre as cópias, a espinha integral foi idêntica e as cinco saídas bateram byte a byte com a mesma entrada sintética e o relógio fixo. `bin/gerar_inventario.py:325`, `bin/gerar_inventario.py:409`, `bin/gerar_inventario.py:551`, `bin/tests/test_grade_fonte_em_dados.py:747`, `bin/tests/test_inventario_gerador.sh:4`
+- **RELATO.** `bash -n` passou. Na simulação, a recusa por espaço final saiu com rc 1 antes da raspagem e do Git. Remover apenas a propagação do rc do Placar deixou a raspagem e o push simulados seguirem. `bin/relato.sh:114`, `bin/relato.sh:127`, `bin/relato.sh:200`, `bin/tests/test_grade_fonte_em_dados.py:178`
+- **Projeção reconstruível.** O MD reconstruído só do JSON bateu byte a byte com a c6 em disco. São **469 lidas, 0 recusas**, 487 + 67 complementos e 141 obsoletas. Os registros em ordem e os metadados fora da prosa são iguais nas cópias c5 e c6. As tabelas e o bloco de contagem preservaram os bytes. O diff do MD contém 40 barras de escape e quatro LF, incluindo escapes em corpos tipados de citação e item. `app/docs/PLANO-PADROES.md:57`, `bin/placar_grade.py:377`, `bin/placar_grade.py:439`, `app/docs/GRADE-MESTRA.md:9`, `app/docs/GRADE-MESTRA.md:23`, `app/docs/GRADE-MESTRA.md:1769`, `app/docs/GRADE-MESTRA.md:1803`
+- **Lista fechada.** A comparação de bytes e modos entre as cópias c5 e c6 encontrou quatro caminhos alterados e zero na lista fechada. `bin/tests/test_placar_grade.sh`, `bin/relato.sh` e os arquivos do Inventário preservaram bytes e modo. No acumulado desde `0a1b59ab1`, o selo de Placar aparece entre os alterados e o juiz o marca porque o texto da base cita `raspar_publico.py`. `bin/codex_pergunta.sh:278`, `bin/codex_pergunta.sh:332`, `bin/tests/test_placar_grade.sh:8`, `0a1b59ab1:bin/tests/test_placar_grade.sh:22`
+
+Identidade dos commits no Git, suíte inteira, publicação real, renderização em produção e linha de fechamento no RELATO [nao verificado]. [nao verificado]
+
+## 04/12 15:49 · sessao 52067341fef4 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
+
+**Porta_c6 entregue na cópia.** O apply consulta a `GUARDA_COMPETENCIA` antes da primeira escrita do dia, usando os seletores dos escritores S128, S144 e da relavra S2. Em memória, a pergunta de 25/08 da disputa fechada passou de **1 tentativa de relavra para 0**. No caso da pergunta já materializada, a recusa indevida saiu e passaram a persistir as duas decisões de novembro, `[30, 32]`. [r.md:6](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:6) [nao verificado]
+
+| Mutante isolado | Asserção que falhou |
+| --- | --- |
+| Omitir a carga S2 da conferência prévia | A pergunta da disputa fechada chega ao `save` dos três campos da relavra. [r.md:21](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:21) | [nao verificado]
+| Voltar a ler todas as perguntas da outra disputa | Persiste `[32]` onde o teste exige `[30, 32]`. [r.md:22](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:22) | [nao verificado]
+| Desativar só o ramo `hora` | A batida de 21/09 às 08:12 chega a `registrar_batida` com setembro guardado. [r.md:23](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:23) | [nao verificado]
+
+**126 testes passaram em memória.** Os três REDs da porta_c5 e os cinco mutantes herdados voltaram a falhar por asserção. O contrato de vitalidade compilou e passou. A catraca F5 manteve E3 **138/138** e C7 **65/66** na base e na cópia. A suíte Django integral, o alcance em PostgreSQL e os efeitos em produção estão [nao verificado]. [r.md:15](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:15) [nao verificado]
+
+O commit ficou pendente porque o índice da worktree está fora das áreas autorizadas. A mensagem contém `OBRA` e `LEI-AKITA` com `padrao=`. A certificação cabe a Code e opus. [msg_porta_c6.txt:1](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/msg_porta_c6.txt:1) [r.md:36](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:36) [nao verificado]
 
 ## 04/12 15:45 · sessao cfec6dbbe9ad · GRADE-FONTE-EM-DADOS · construtor · origem=Code
 
@@ -406,88 +487,4 @@ Os **22 mutantes** deram RED por asserção. Foram exercitados os seguintes cort
 
 O commit ficou pendente porque o diretório Git da worktree está fora das raízes graváveis. A mensagem com `LEI-AKITA` está em [msg_c4.txt](/home/ronald/wt-codex-grade-fonte-em-dados-144500/app/msg_c4.txt:3). Suíte inteira, certificação pelo Code, carimbo pelo opus e publicação real [nao verificado]. [nao verificado]
 
-## 04/12 14:57 · sessao aa722f310f14 · OS6-BOTAO-DO-DIA · verificador · origem=Code
-
-RESUMO: bloqueia 3 | proximo: PAREI OS6-BOTAO-DO-DIA-0412-1355 até corrigir a publicação do acervo, conferir a porta utilizável e medir o universo completo | onde: app/folha/portas_retencao.py:117,155; app/folha/management/commands/sondar_botoes_do_retrato.py:45  
-leis lidas: LEI-AKITA 1/2/5/8/9 `CLAUDE.md:11,14,22,29,31`, MÃO ÚNICA `CLAUDE.md:156`, L-001/002/003/126 `app/docs/LEIS.md:59,60,61,147`, UI L1/L2/L4 `app/docs/LEIS-UI.md:12,23,39`, FIO-E0-V4, E3-V10-DEGRAU, LU-01/03/07 e TELA-JUIZ-DESTINO `app/docs/CORTES.md:513,541,542,544,548,663`.
-
-### 1. Acervo gravado — bloqueia
-
-Para um registro que já tem **data e verbo**, a gaveta pede ao próprio C19 o alvo e só o aceita se o verbo coincidir. A escolha do chamado e da pergunta continua no C19. A consulta usa o instante de abertura da gaveta e o registro continua sem `alvo`, como o RED novo confirma. A cura desse acervo ficou na leitura. O escritor já serializa o alvo publicado quando faz uma nova lavra. `app/colaboradores/views.py:1022,1027` `app/folha/portas_retencao.py:108,142,150` `app/chamados/services/tarefa_do_dia.py:870,881` `app/folha/tests/test_os6_botao_do_dia_c2.py:89,95` `app/folha/management/commands/lavrar_retrato_folha.py:65,77`
-
-No legado **sem verbo por data**, a gaveta escolhe as datas candidatas e aceita nelas o verbo atual do C19. Reproduzi uma linha com `validar` agregado em duas datas que ganhou dois botões **Decidir**. Aqui a gaveta reconstitui a classificação do Retrato, o que fere a LEI-AKITA 2. Também reproduzi uma linha antiga com fio `admin` e sem publicação diária que emitiu **Validar no fio** para o modal genérico e **Vínculo da escala**, ambos sem data. Com o usuário recusado pela Central, o modal genérico ainda saiu e `_is_gestor` recebeu zero chamadas. `CLAUDE.md:14` `app/folha/portas_retencao.py:125,152` `app/folha/retrato_folha.py:999,1051,1116,1150`
-
-### 2. Porta da Central — bloqueia
-
-**O portão de entrada é a mesma função.** A gaveta, a página da Central e o GET do modal chamam `_is_gestor`. O link usa as rotas existentes e o JavaScript foca o cartão ou a pergunta publicados. Quando o HTML chega sem o alvo, aparece o aviso. `app/colaboradores/views.py:940,944` `app/chamados/views.py:37,722,871` `app/chamados/urls.py:25,42` `app/templates/chamados/painel_gestao.html:455,535,541,543`
-
-A entrada na Central deixa uma segunda condição em aberto. Em memória, um gestor com competência de supervisão recebeu **Validar** e estado `com_botao` para um chamado do DP. O portão do chamado recusou a ação. O modal usa `pode_agir_chamado` para exibir o bloco de validação e o POST usa a mesma função para recusar. Em outro ensaio, o chamado gravado `42` sumiu e o C19 já publicava `41` para a mesma data. A gaveta fez zero consultas ao C19 e devolveu `alvo_inexistente`, embora o alvo substituto estivesse disponível na fixture. `app/folha/portas_retencao.py:142,159,174` `app/chamados/utils.py:52,68` `app/chamados/views.py:932` `app/templates/chamados/partials/modal_fio.html:124` `app/chamados/services/fio.py:759,767`
-
-### 3. Sonda e universo — bloqueia
-
-**A sonda chama o mesmo leitor da gaveta sobre `RetratoFolha.linhas` gravado**, com o mesmo portão dos links. A seleção difere da view, que exige `ver_cadastro`, `ver_folha` e empresa visível. Os quatro estados somam as chaves colaborador/data devolvidas pelo leitor. O denominador, porém, é a própria soma dessas chaves. `app/folha/retrato_folha.py:134,146` `app/colaboradores/views.py:959,1017,1022,1027` `app/folha/management/commands/sondar_botoes_do_retrato.py:28,34,39,45,60`
-
-Reproduzi três formas de o placar perder a falta:
-
-- `validar` agregado, duas datas e C19 atual vazio → **0 sem destino / 0 classificados**, sem botão nem aviso. Os registros vazios são descartados. O número histórico de dias Validar nesse formato é [nao verificado]. `app/folha/portas_retencao.py:131,152` `app/folha/management/commands/sondar_botoes_do_retrato.py:45,60`
-- `decidir_ausencia` legado com data explícita → **1 dia com ação gravada, 0 dias devolvidos à sonda**. O caminho legado gera o link, mas devolve `{}` para os dias. `app/folha/retrato_folha.py:1096,1116,1140`
-- Validar diário sem alvo, com acesso recusado → **1 sem portão, 0 sem destino**. A precedência esconde a falta de publicação. Um alvo publicado que já sumiu também fica fora de `sem_destino`, no estado `alvo_inexistente`. `app/folha/portas_retencao.py:168,179` `app/folha/tests/test_os6_botao_do_dia_c2.py:162`
-
-### 4. C19 — curado na origem pela c1
-
-O C19 guarda o par ação/pergunta de cada instância alcançável e escolhe o primeiro desse conjunto. Reproduzi o resultado `decidir_ausencia` para as três instâncias do achado. Fora dos quatro golden, usei dois Validar de conteúdo igual, sem fila, com primeiro cartão terminal. O código publicou **43/pergunta 92**. O mutante por igualdade publicou **41/pergunta 91**, a âncora terminal. Em outro caso, com dois Decidir residuais `88` e `4`, o código publicou `4` e o mutante que inverteu a seleção publicou `88`. `app/chamados/services/tarefa_do_dia.py:818,864,870,881,885` `app/folha/tests/test_os6_botao_do_dia_c2.py:190,207`
-
-### 5. Catraca e outros leitores
-
-**Catraca verde.** Executei o corpo do teste de contagem em memória. Todos os nove módulos bateram, inclusive **138/138** em `test_e3_degrau_dono_e_porta.py` e **0/0** em `e3_v8_apoio.py`. O recorte de 132 testes teve zero falhas de asserção e um erro de importação de `django.utils` no teste da consulta padrão. Suíte Django completa [nao verificado]. `app/chamados/tests/test_e4c_f5_duble_conforme.py:14,30,78` `app/chamados/tests/test_e3_degrau_dono_e_porta.py:281,865` `app/chamados/juizes.py:8`
-
-Os consumidores anteriores dos montadores de `fio.py` incluem Meu Atendimento, o fio do gestor, o modal, a API e o modelo de disputa. A função acrescentada é chamada pela Folha. Em `colaboradores/views.py`, o drawer da lista sem competência fica fora do novo ramo e Ponto continua lendo `_rotulo_da_escala`. **Há mudança de valor em “O que destrava”**: numa linha com Validar publicado e calendário causal, medi **“Validar no fio ou Calendário do dia” → “Calendário do dia”**. Já `o_que_segura` continua chamando o formatador com a inclusão do cartão habilitada. `app/chamados/views.py:564,674,888` `app/api/views.py:1022` `app/chamados/models.py:2618` `app/folha/portas_retencao.py:163,280` `app/colaboradores/views.py:1015,1045` `app/ponto/views.py:2091` `app/folha/retrato_folha.py:1083,1189` `app/folha/fora_da_folha.py:302`
-
-### 6. RED-CERTO e smoke
-
-Os **quatro RED e o RED novo passaram na c2**. Com o ramo diário da c1 reconstruído do delta, o RED novo caiu na igualdade da lista de botões, com `[]` recebido. Os quatro RED caíram na igualdade do `href` tanto com o modal genérico quanto com o chamado trocado. O parentesco Git `HEAD~1..HEAD` ficou [nao verificado]. `app/folha/tests/test_os6_botao_do_dia.py:93,100,104,110,114` `app/folha/tests/test_os6_botao_do_dia_c2.py:89,93`
-
-Mutantes próprios e isolados em memória, todos derrubados por asserção:
-
-| Regra | Mutante e resultado |
-|---|---|
-| Autoridade e botão da data | Trocar o chamado por `999` e, em ensaio separado, usar o modal da pessoa. **4/4** falhas no `href` em cada ensaio. `app/folha/portas_retencao.py:183` `app/folha/tests/test_os6_botao_do_dia.py:93` |
-| Porta existente | Publicar `nova_porta`. Caiu na verificação de pertencimento à URLconf. `app/chamados/services/tarefa_do_dia.py:890` `app/chamados/urls.py:25,42` |
-| Acervo | Suprimir a consulta ao C19 só para o diário antigo. Caiu na ausência do botão. `app/folha/portas_retencao.py:143` `app/folha/tests/test_os6_botao_do_dia_c2.py:93` |
-| Acesso e existência | Em ensaios separados, liberar o portão indevidamente e aceitar alvo ausente. Caíram ao emitir links que deveriam ser omitidos. `app/colaboradores/views.py:941` `app/folha/portas_retencao.py:174` `app/folha/tests/test_os6_botao_do_dia_c2.py:129,143` |
-| Contador | Descartar `sem_destino` na sonda. O ensaio autorizado caiu de **4 para 3 classificados** e falhou. `app/folha/management/commands/sondar_botoes_do_retrato.py:47` `app/folha/tests/test_os6_botao_do_dia_c2.py:186` |
-| Ordem do C19 | Repor a seleção por igualdade e, em ensaio separado, inverter a seleção do residual. Caíram no alvo terminal e no chamado `88`, respectivamente. `app/chamados/services/tarefa_do_dia.py:819,870,885` `app/folha/tests/test_os6_botao_do_dia_c2.py:207` |
-
-**PAREI com 3 bloqueios.** Na simulação do JavaScript para o smoke, os três Validar focaram a pergunta, o Decidir focou o cartão e os dois alvos ausentes exibiram aviso. Smoke em navegador para Fernando, clique nos quatro casos reais e **zero dias com ação sem destino nas três empresas** [nao verificado]. `app/templates/chamados/painel_gestao.html:452,535,541,543` `app/folha/management/commands/sondar_botoes_do_retrato.py:34,50,60`
-
-## 04/12 14:53 · sessao 06f9e76e685f · RESOLVER-F1 · construtor · origem=Code
-
-Registrei **139 asserts** na catraca E4C-F5, com o motivo no comentário. A catraca detecta desvios na contagem registrada, inclusive a perda de asserts. A c3 manteve a checagem de `AGORA` por identidade e acrescentou a checagem de `com_resolver_f1a` com `True` e `False`. Nenhum assert foi removido ou afrouxado. [Catraca](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/tests/test_e4c_f5_duble_conforme.py:21) · [Diff assert a assert](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:4)
-
-**RED e mutantes.** O registro antigo falhou com `139 != 138`. Com 139, a catraca passou. Retirar o assert novo em memória produziu `138 != 139`. Retirar só o argumento `com_resolver_f1a` da chamada do drawer fez o teste falhar nos dois estados. [Resultados](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:19) [nao verificado]
-
-**Recorte local adaptado: 103 passaram**, sendo 88 de chamados e 15 de ponto. O recorte oficial parou antes da coleta por falta de `django.core`, e os cinco casos da grade pararam por falta de `django.template`. O resultado oficial fica [nao verificado]. [Recorte](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:26)
-
-O patch ficou na cópia de trabalho. A mensagem de commit está pronta com `LEI-AKITA` e `padrao=juiz unico`. [msg_c4.txt](/home/ronald/wt-codex-resolver-f1-124621/app/msg_c4.txt:10) [nao verificado]
-
-## 04/12 14:50 · sessao b2f97c915946 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
-
-Porta_c4 implementada na cópia. Os quatro testes da porta_c3 e os dois novos passaram. Rodei também um recorte de **98/98 verdes**. Na base `c2e078300`, os dois RED novos falharam por asserção, com zero erros. [r.md:13](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/r.md:13) · [Recorte executado](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/r.md:28)
-
-- **K6 no apply.** Com a guarda vazia, o mesmo dia de novembro dá `plano=1 resolvido=1` com K6 falso ou verdadeiro. O censo e o ato usam a política do apply, e a tarefa padrão conserva K6. [Teste pelo handle e censo reais](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/chamados/tests/test_e4_backfill_porta_c3.py:256) [nao verificado]
-- **Setembro na cascata.** A guarda barra a disputa antes de chamar o materializador. Novembro recebe `bang:plantio_toca_competencia_guardada:09/2026` porque a porta processa a disputa inteira e seu fechamento pode carimbar pendentes. Nenhuma das irmãs chega a `_materializar_uma` no ensaio guardado. [Conferência da carga](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/chamados/management/commands/backfill_fio_morto_e4b.py:140) · [RED da cascata](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/chamados/tests/test_e4_backfill_porta_c3.py:272) [nao verificado]
-
-| Mutante isolado | Asserção que falhou |
-| --- | --- |
-| Restaurar K6 na carga | Novembro vira `tarefa_nada`. [r.md:19](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/r.md:19) | [nao verificado]
-| Restaurar K6 só no censo | O censo volta a consultar K6. [r.md:20](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/r.md:20) | [nao verificado]
-| Restaurar K6 só no ato | Novembro vira `tarefa_nada`. [r.md:21](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/r.md:21) | [nao verificado]
-| Remover a guarda do plantio | Setembro chega a `_materializar_uma`. [r.md:22](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/r.md:22) | [nao verificado]
-| Conferir só as prontas | O plantio começa com uma pendente guardada alcançável pelo fecho. [r.md:23](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/r.md:23) | [nao verificado]
-| Suprimir o ramo que publica a recusa | O resultado vira `segue_sem_porta`. [r.md:24](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/r.md:24) | [nao verificado]
-
-A guarda tardia desfez o lote e imprimiu `rc=0`. Exigência de `rc != 0` para esse BANG [nao verificado]. Os erros de importação dos ensaios adicionais também ocorreram na base. [Guarda tardia](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/r.md:9) · [Ensaios adicionais](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/r.md:41) [nao verificado]
-
-**Commit pendente.** O índice da worktree fica fora das raízes graváveis. `OBRA:` e `LEI-AKITA:` com `padrao=` estão no relatório para o Code. Suite inteira, certificação e produção [nao verificado]. [r.md:45](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-131838/app/r.md:45) [nao verificado]
-
-_10339 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10342 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
