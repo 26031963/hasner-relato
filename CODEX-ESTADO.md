@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 07:41** · publicado em **04/12/2026 07:45** (UTC-3)
+> Ultima resposta processada: **04/12/2026 07:49** · publicado em **04/12/2026 07:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 07:49 · sessao 30c3421a20a2 · SUITE-POR-IMPACTO · construtor · origem=Code
+
+RESUMO: vermelho | proximo: descartar a c3 (rc 3) e reabrir em cópia limpa | onde: .gitignore:10
+
+**A volta é descartada pelo rito.** Ao rodar o selo da volta com Git dublado e a sonda do ESTADO, gerei arquivos temporários `.log` abrangidos pela regra de ignorados. Os temporários foram removidos. O diff ficou na cópia para inspeção. `.gitignore:10` · `bin/volta_intermediaria.sh:31` · `bin/suite_impacto_estado.py:54`
+
+### RED-CERTO local
+
+O selo aberto inteiro deu **rc 1 na base**, com 8 casos e 24 falhas de asserção, e **rc 0 na cura**, com 8 casos verdes. Os 24 mutantes deram **rc 1 por asserção**. A matriz deu rc 0. Esses são resultados locais para conferência pelo Code e pelo opus. `bin/tests/test_suite_impacto.sh:4` · `bin/tests/test_suite_impacto.py:193`
+
+| Caso | Base / cura / mutantes | Motivo do RED e regras apagadas pelos mutantes |
+|---|---|---|
+| Chamada indireta e testes tocados | 1 / 0 / 1 | A base omite o teste indireto. Mutantes retiram a cobertura, comparam a candidata consigo mesma, validam o mapa contra a candidata ou omitem testes novos e alterados. `bin/tests/test_suite_impacto.py:193` |
+| Função alheia no mesmo arquivo | 1 / 0 / 1 | A base omite o teste da função alterada. O mutante inclui os testes do arquivo inteiro e traz o teste alheio. `bin/tests/test_suite_impacto.py:202` |
+| Template | 1 / 0 / 1 | A base lança recorte. O mutante elimina a classe `template` do diagnóstico de inteira. `bin/tests/test_suite_impacto.py:209` |
+| Python de produção criado, apagado ou renomeado | 1 / 0 / 1 | A base lança recorte. Os mutantes dispensam criação, deleção ou descartam o rename do diff. `bin/tests/test_suite_impacto.py:213` |
+| Migration, settings, fixture, conftest e `bin/` | 1 / 0 / 1 | A base recorta ou atribui outro motivo. Os mutantes retiram cada classe ou limitam o diff a `app/`. `bin/tests/test_suite_impacto.py:223` |
+| Limite de 24 h | 1 / 0 / 1 | A base ignora a idade. Os mutantes removem o limite ou recusam já em `>= 24 h`. `bin/tests/test_suite_impacto.py:235` |
+| Pouso e pre-opus com `--volta` | 1 / 0 / 1 | A base usa o recorte. Os mutantes deixam o seletor atuar ou deixam passar filtros Django. `bin/tests/test_suite_impacto.py:252` |
+| Selos da candidata | 1 / 0 / 1 | A base lança antes dos selos. Os mutantes pulam a bateria, usam a porta, ignoram o rc, aceitam zero ou ausência, ou retiram a conferência após os selos. `bin/tests/test_suite_impacto.py:263` |
+
+### Arquivos e provas
+
+- **Porta e execução** — `bin/suite.sh:235`, `bin/regua.sh:29`, `bin/vizinhos_da_volta.py:25`, `bin/volta_intermediaria.sh:34` e `bin/trava_teste.sh:42`. O recorte exige candidata Git limpa. A guarda dos motivos finais atua nas chamadas com `--volta`. `bin/suite_impacto.py:257` · `bin/suite.sh:235`
+- **Mapa, replay e ESTADO** — `bin/suite_impacto.py:243`, `bin/suite_impacto_contexto.py:61`, `bin/suite_impacto_runner.py:12`, `bin/suite_impacto_mapa.py:63`, `bin/suite_impacto_replay.py:26`, `bin/suite_impacto_estado.py:44`, `bin/gerar_estado.py:323` e `app/docs/RELATO.md:19200`. O selo novo está em `bin/tests/test_suite_impacto.sh:4` e `bin/tests/test_suite_impacto.py:193`.
+- **Comandos** — `bash bin/tests/test_suite_impacto.sh` na base e na cura, rc **1/0**. `bash bin/tests/test_pista_certifica.sh`, `bash bin/tests/test_labels_fonte_unica.sh` e `bash bin/tests/test_volta_intermediaria_rc.sh` com Git dublado neste último, rc **0**. `suite_impacto_replay.py --patch` e `--ids`, rc **0**. `bash -n`, compilação Python em memória e `git diff --check`, rc **0**. `except` adicionados **0**. `bin/tests/test_suite_impacto.sh:4` · `bin/tests/test_pista_certifica.sh:10` · `bin/tests/test_labels_fonte_unica.sh:14` · `bin/tests/test_volta_intermediaria_rc.sh:54` · `bin/suite_impacto_replay.py:72`
+
+**Pendências.** A noturna na pista3, os cinco FAILs reais da O261(C), o antes × depois real no ESTADO e a execução paralela com o opus seguem [nao verificado]. O `bwrap` recusou a criação do namespace, rc 1. A integração do carimbo para `JÁ VERDE` segue aberta. O certificador emite `CERTIFICA` e o pre-push consulta o carimbo da régua. `app/docs/RELATO.md:19207` · `app/docs/RELATO.md:19208` · `bin/regua.sh:39` · `bin/pista_certifica.sh:114` · `bin/pre-push.sh:65`
+
+LEI-AKITA: origem=bin/suite.sh:235, testemunha=app/docs/PROMPTS.md:1682, RED=bin/tests/test_suite_impacto.py:193, quem-mais-le=bin/volta_intermediaria.sh:34 e bin/pista_certifica.sh:114, juizes novos=0, padrao=fitness function (app/docs/PLANO-PADROES.md:57).
 
 ## 04/12 07:41 · sessao f4e93d0a5a38 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
 
@@ -493,12 +524,4 @@ RESUMO: bloqueia 1 | proximo: aguardar o pouso de DIA-DA-BATIDA-JUIZ-UNICO e rec
 
 **(h) Perguntas de lei — 0.** A fila delimita a cura sobre o gravado, ORFAS #6 já responde a expiração inclusive sem fim, e o vínculo do dia tem juíza. A escolha de como alimentar o juiz e escrever a guarda AST é técnica. A abertura do construtor segue a dependência acima. `app/docs/BACKLOG.md:1216` · `app/ponto/turnos.py:2029` · `app/docs/CORTES.md:433` · `CLAUDE.md:183` · `.claude/skills/fila-e-dossie/SKILL.md:35`
 
-## 04/12 05:11 · sessao 92ade263e4dc · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-**C2 aplicado na cópia. Veredito dos quatro módulos [nao verificado].** O `manage.py test` recebeu apenas o recorte pedido e saiu com `rc=1` ao importar `django.core`, antes de carregar os testes. A compilação em memória e o `git diff --check` passaram. [manage.py](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/manage.py:11) · [Veredito](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/ponto/r.md:39) [nao verificado]
-
-O [ponto/r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/ponto/r.md:1) classifica os oito tracebacks. Corrigi as cinco fixtures com `FieldError`, ajustei os casos de batida tardia e recusa do gate e fiz a decisão de ausência parcial publicar estado e período no mesmo `save`. Os oito métodos foram adicionados no C1. A porta que fechou a cobrança prematuramente no RED 4 daquela execução permanece [nao verificado]. [Autópsia](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/ponto/r.md:5) · [Escritor da ausência](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/ponto/services/ausencia.py:1083)
-
-O relatório descreve os mutantes e a asserção esperada para cada caso. Eles incluem restaurar a publicação da aprovação antes do período, remover a entrega do CSF ou suas guardas e retirar `intervalo_pendente` do fechador por evento. A execução dos mutantes permanece [nao verificado]. [Matriz RED-CERTO](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-035507/app/ponto/r.md:18)
-
-_10154 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10155 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
