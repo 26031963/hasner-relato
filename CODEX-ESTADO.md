@@ -1,7 +1,97 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 15:23** · publicado em **04/12/2026 15:24** (UTC-3)
+> Ultima resposta processada: **04/12/2026 15:32** · publicado em **04/12/2026 15:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 15:32 · sessao ff3e8f7c469d · GRADE-FONTE-EM-DADOS · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: fechar a regra da prosa livre e selar os contraexemplos | onde: bin/placar_grade.py:54
+leis lidas: LEI-AKITA 1, 2, 5, 8 e 9, selo de conduta e cláusula pétrea (`CLAUDE.md:11`, `CLAUDE.md:14`, `CLAUDE.md:22`, `CLAUDE.md:29`, `CLAUDE.md:31`, `CLAUDE.md:57`, `CLAUDE.md:243`), L-106, L-123 e L-126 (`app/docs/LEIS.md:132`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:147`), RED-CERTO e aval da obra (`app/docs/PROMPTS.md:3258`, `app/docs/PROMPTS.md:3495`), projeção reconstruível (`app/docs/PLANO-PADROES.md:57`).
+
+### 1. Linha física `L<n>` — curado na origem
+
+O decodificador registra o índice inicial de cada item durante o próprio parse. `ler` usa os índices do array `registros` decodificado e conta LF entre eles no texto da mesma leitura. Os índices são a única fonte para localizar registros. A posição serve tanto para a recusa `L<n>` quanto para o campo `linha` dos registros válidos. `bin/placar_grade.py:169`, `bin/placar_grade.py:205`, `bin/placar_grade.py:220`, `bin/placar_grade.py:230`
+
+- **Sondas.** Com U+2028 literal no registro anterior, TAB, CRLF e chave escapada deram `L4`, dois objetos na mesma linha deram `L2` e JSON compacto deu `L1`. Num leiaute adicional com `metadados` primeiro, chave escapada e mistura de LF, CRLF e CR, os três modos apontaram `L4` para o objeto multilinha com grade inválida, `L21` para `[]` e `L22` para `null`. O registro válido ficou com `linha=3`. `bin/tests/test_grade_fonte_em_dados.py:537`, `bin/placar_grade.py:205`, `bin/placar_grade.py:220`
+- **RED em memória.** Repor apenas o localizador da c4 preservou rc 1 e o motivo `grade`, mas devolveu `registro 2` em TAB, linha compartilhada, JSON compacto e chave escapada. CRLF normalizado passou nos dois. Em outro mutante, trocar a contagem de LF por `splitlines()` fez o U+2028 literal deslocar `L4` para `L5`, com a mesma recusa. `03e16443a:bin/placar_grade.py:178`, `bin/placar_grade.py:222`, `bin/tests/test_grade_fonte_em_dados.py:555`
+
+### 2. Prosa livre — ainda bloqueia
+
+A c5 recusou cerca de crases, cabeçalho, listas com `-` e `1.`, citação, HTML, escape com barra invertida, `|` isolado e cerca `~~~` aberta. Nos três modos, a recusa veio do campo de prosa. Em memória, devolver diretamente a string livre em `_linha_de_prosa` fez os dois casos do selo da c5 — a tabela com `|` isolado e a cerca `~~~` — passarem com `0/0/0`, mesmo com o MD correspondente preparado. O RED caiu na aceitação da fonte e na sobrescrita do placar anterior. `bin/placar_grade.py:153`, `bin/placar_grade.py:246`, `bin/tests/test_grade_fonte_em_dados.py:463`
+
+**Contraexemplos na c5 intacta.** Os três casos abaixo deram `0/0/0` em `--cabecalho`, `--conferir` e `--placar` com o MD correspondente. Renderizei a projeção em memória com `markdown-it` no modo CommonMark. `bin/placar_grade.py:54`, `bin/placar_grade.py:153`, `bin/placar_grade.py:397`, `bin/placar_grade.py:411`, `bin/placar_grade.py:431`, `bin/placar_grade.py:449`
+
+| Valor em `rodape` | Efeito medido |
+|---|---|
+| `["Texto -*.forte*."]` | Os asteriscos admitidos pela regra de glob geram `<em>.forte</em>`. `bin/placar_grade.py:58` |
+| `["Texto  ", "Continua"]` | Os dois espaços finais geram uma quebra explícita `<br />`. `bin/placar_grade.py:56`, `bin/placar_grade.py:401` |
+| `[{"citacao":"Citacao"}, "Texto livre"]` | A linha livre entra no `<blockquote>` anterior. Com `{"item":"Item"}`, entra no `<li>`. A validação examina cada item isoladamente e a projeção junta as linhas consecutivas. `bin/placar_grade.py:159`, `bin/placar_grade.py:246`, `bin/placar_grade.py:397` |
+
+### Leitores e regressão
+
+- **Placar, cabeçalho e conferência** passam pelo mesmo `ler`. **Inventário** usa `linha` nas referências dos registros aceitos e converte a primeira recusa em rc 75. Na sonda, a cerca reteve a rodada anterior e a ênfase aceita permitiu gerar a rodada nova. `bin/placar_grade.py:411`, `bin/placar_grade.py:431`, `bin/placar_grade.py:449`, `bin/gerar_inventario.py:325`, `bin/gerar_inventario.py:425`, `bin/gerar_inventario.py:551`
+- **Publicação do RELATO.** O placar confere a cópia privada do par JSON/MD antes do inventário. O raspador recebe o mesmo MD conferido e o placar gerado. No trecho Bash testado com escrita e Git simulados, a cerca saiu com rc 1 antes da raspagem da Grade e do push. A ênfase aceita chegou ao push simulado. `bin/relato.sh:114`, `bin/relato.sh:127`, `bin/relato.sh:132`, `bin/relato.sh:192`, `bin/relato.sh:241`, `bin/raspar_publico.py:23`, `bin/tests/test_grade_fonte_em_dados.py:178`
+- **Verde preservado.** Passaram 31 testes de Placar, 3 de Inventário e `bash -n bin/relato.sh`. `--conferir` deu **469 lidas, 0 recusas e MD idêntico byte a byte à projeção**. Entre as cópias c4 e c5, também conferi igualdade dos bytes do MD, de todos os campos dos registros em ordem e dos metadados resolvidos. São 487 + 67 complementos e 141 obsoletas, com `resolve` em 14/469 e BO medido em 6 das 308 linhas com a coluna. `bin/tests/test_placar_grade.sh:8`, `bin/tests/test_inventario_gerador.sh:4`, `bin/relato.sh:114`, `bin/placar_grade.py:234`, `bin/placar_grade.py:420`, `app/docs/GRADE-MESTRA.md:23`, `app/docs/GRADE-MESTRA.md:27`, `app/docs/GRADE-MESTRA.md:29`
+- **Lista fechada.** Comparei as cópias nomeadas. A c5 altera três caminhos: `app/docs/GRADE-MESTRA.json`, `bin/placar_grade.py` e `bin/tests/test_grade_fonte_em_dados.py`. O juiz marcou zero caminhos fechados, e `bin/tests/test_placar_grade.sh` preservou bytes e modo. No diff acumulado desde `0a1b59ab1`, o juiz marcou esse selo pelo texto da base, que nomeia `raspar_publico.py`. `bin/codex_pergunta.sh:270`, `bin/codex_pergunta.sh:278`, `bin/codex_pergunta.sh:332`, `bin/tests/test_placar_grade.sh:8`, `0a1b59ab1:bin/tests/test_placar_grade.sh:22`
+
+Metadados Git dos commits, carimbo do Opus, suíte inteira, publicação real da linha no RELATO e renderização em produção [nao verificado]. [nao verificado]
+
+## 04/12 15:32 · sessao a5aa5045fe95 · E4C-F8-FILA-POS-POUSO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: proteger a relavra S2 na origem e cobrir o ramo hora com RED | onde: app/chamados/models.py:322, app/chamados/management/commands/backfill_fio_morto_e4b.py:191
+leis lidas: LEI-AKITA 1/2/5 (`CLAUDE.md:11–23`), L-126 e L-113 × DINHEIRO 2 (`app/docs/LEIS.md:147,155–156`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:25–39`), GUARDA_COMPETENCIA (`app/ponto/services/fechamento.py:37–51,1688–1700`), FOLGA-ALCANCA-O-DIA e ESPELHO-VERDADE (`app/docs/CORTES.md:660,662`), QUATRO-0412-1310 item 2 e RED-CERTO (`app/docs/PROMPTS.md:3494`, `.claude/skills/cura-e-selos/SKILL.md:15–19`).
+
+### 1. Correção na origem
+
+**Em parte.** O parser de `data_hora` saiu do materializador e passou a servir tanto à escrita quanto à conferência prévia. O ramo `hora` reutiliza o derivador do plantio e ambos consultam a janela usada pelo receiver. A releitura confere a competência efetiva antes de replanejar o dia. Esses caminhos usam o calendário e a guarda existentes. A seleção da cascata, porém, é uma previsão no despacho que diverge da carga efetiva da escrita. O contrato de vitalidade foi corrigido na própria fonte, preservando a chave da allowlist. (`app/chamados/services/materializacao.py:1480,1693–1724`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:151–199,507–517`, `app/ponto/signals.py:19–28,115–117`, `app/chamados/tests/test_contract_leitores_vitalidade.py:1,152–158`)
+
+### 2. Alcance de setembro e atomicidade
+
+- **Âncora e dia relido.** No apply, a resposta de 25/08 pertence a setembro com corte 21. A de 21/09 pertence a outubro, mas a janela de recomposição inclui 19 e 20/09. Ambas são barradas antes de `registrar_batida`. Já o dia 20/09, planejado para outubro com corte 20 e relido com corte 21, é barrado antes de `DecisaoPergunta.registrar`. (`app/ponto/janelas.py:24–33,60–63`, `app/ponto/signals.py:115–117`, `app/chamados/tests/test_e4_backfill_porta_c3.py:263–273,516–525`)
+- **Bloqueio 1 — o fecho ainda alcança uma escrita de setembro antes da cerca.** Em sonda em memória, plantei em 03/11 com uma pergunta não validada de 25/08, de outra disputa **já fechada**, ligada ao mesmo chamado-destino. A varredura do apply só consulta outras disputas abertas. O S128 fez zero chamadas a `carimbar`, mas `_gravar_estado` chamou `lavrar` para a pergunta de setembro. Essa relavra seleciona pelo destino e pela ausência de validação, inclusive em disputa fechada, e grava os campos do veredito. Com a alteração refletida na foto simulada, o apply publicou `bang:fora_da_competencia_alvo` e desfez o dia. O contraexemplo demonstra chegada à porta de escrita e dependência da cerca posterior. Commit em setembro por esse caso [nao verificado]. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:176–181,539–557`, `app/chamados/models.py:322–332`, `app/chamados/veredito_lavrado.py:254–276`, `app/chamados/services/foto_e4b.py:145–163,255–274`)
+- **Complemento e registros de outra competência.** O complemento só monta o plano, exclui empresas guardadas no mês pedido e exige a janela da empresa. A reabertura explícita confere a carga do credor. Mudanças de outra competência que apareçam na foto são recusadas antes do commit do dia, inclusive quando a outra competência está aberta. A guarda nova do plantio é específica do apply: fora dele, uma batida institucional de 21/09 que passe pela guarda de outubro ainda pode disparar a recomposição de `TurnoMaterializado` em setembro. O recálculo de `FechamentoMensal` consulta a guarda própria. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:240–283,539–557`, `app/chamados/services/disputa_emissao.py:1958–1997`, `app/chamados/services/foto_e4b.py:145–163`, `app/ponto/registro_batida.py:149–184`, `app/ponto/signals.py:19–36,115–117`, `app/ponto/nucleo.py:40–59,70–83`, `app/ponto/services/fechamento.py:977–994`)
+- **Recusa integral do dia.** O BANG da cascata sai antes de chamar qualquer materializador. O savepoint desfaz inclusive a decisão registrada antes da checagem, e o comando remove os pushes previstos e callbacks daquele dia. No lote misto da sonda ficou `[32]`, do dia vizinho. Retirar só o rollback deixou `[30, 32]`. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:223–234,531–537,563–567`, `app/chamados/tests/test_e4_backfill_porta_c3.py:414–429,527–534`)
+
+### 3. Novembro aberto
+
+**Passa com setembro ainda guardado.** Na variante em memória, usei corte 21, semente em 03/11, dia vizinho em 04/11 e pergunta da outra disputa em 05/11. Mantive a guarda de setembro e simulei somente setembro como exportado. O S128 chegou ao dublê de `carimbar` e as decisões `[30, 32]` ficaram. Há também excesso de recusa: com a outra disputa aberta e sua única pergunta de 25/08 já materializada, sem destino e sem fecho no cenário, o despacho barrou novembro. Ao retirar só a varredura, o mesmo cenário passou com zero carimbos nessa pergunta. O despacho lê todas as perguntas da disputa aberta, enquanto S128 e S144 filtram as que podem carimbar. (`app/chamados/tests/test_e4_backfill_porta_c3.py:363–429,527–534`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:173–181`, `app/chamados/services/disputa_emissao.py:2191–2226`, `app/chamados/services/materializacao.py:2246–2248,2371–2384`)
+
+### 4. REDs e mutantes
+
+Reexecutei os três REDs com o código de produção de `9735db62c`. Deram **3 falhas por asserção, zero erros**: `registrar([30])` na releitura, `registrar_batida` na âncora e `carimbar` na outra disputa. Na cópia, os três passaram. Cada mutante isolado caiu ao retirar o instante de `data_hora`, reduzir a janela ao dia civil, omitir a competência efetiva, omitir a varredura da cascata ou omitir o rollback do BANG. (`app/chamados/tests/e4_catracas.py:1–9`, `app/chamados/tests/test_e4_backfill_porta_c3.py:263–273,516–534`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:173–199,507–517,531–537`)
+
+**Bloqueio 2 — o ramo `hora` ficou sem RED.** Desativei só esse ramo na conferência prévia. Os **9 testes da porta passaram**. O teste antigo da irmã agora monta perguntas `escolha`, e o novo teste de batida usa `data_hora`. Falta uma testemunha de `hora` em que o dia da pergunta seja liberado e o instante derivado ou a janela de recomposição alcance setembro. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:185–199`, `app/chamados/tests/test_e4_backfill_porta_c3.py:291–300,516–525`)
+
+### 5. Quem mais lê e muda de valor
+
+- **Materialização.** A validação, a ação de disputa e o fio chamam o mesmo S84. O diff preserva a seleção de prontas e o resultado do parser para esses chamadores. S144 continua com o mesmo inventário de não materializadas. A mudança de comportamento fica no despacho do apply, que agora também lê o instante e pode devolver os BANGs novos. (`app/chamados/services/validacao.py:849–854`, `app/chamados/services/acoes_disputa.py:139–150`, `app/chamados/services/fio.py:860–873`, `app/chamados/services/materializacao.py:1693–1724,2246–2259,2371–2384`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:164–199,229–234`)
+- **Backfill.** Mudam o resultado por dia, os totais do comando e o DIFF quando um dia passa a ser recusado. LISTA e DRY ficam fora das guardas novas de despacho. O censo explícito e o ato continuam usando a política `pela_guarda` da carga da tarefa, e o vigia padrão continua com sua política padrão. Impacto nos 42 passivos em produção [nao verificado]. (`app/chamados/management/commands/backfill_fio_morto_e4b.py:229–234,398–413,507–517,631–649`, `app/chamados/services/vigia_fio.py:637–646`, `app/chamados/services/tarefa_do_dia.py:665–670`)
+
+### 6. Testes existentes e catraca [nao verificado]
+
+A comparação por AST encontrou **zero asserções removidas ou trocadas** nos dois testes editados. Os bytes do contrato de vitalidade falham em ASCII no pai e compilam na cópia. A asserção passou com `SimpleTestCase` substituído por `unittest.TestCase`, pois o ambiente carece de `django.test`. Os 107 testes da porta e do recorte em memória passaram. O delta não introduziu `try` nem `except`. (`app/chamados/tests/test_contract_leitores_vitalidade.py:1,12,156–158,357–361`, `app/chamados/tests/test_e4_backfill_porta_c3.py:256–561`, `app/chamados/tests/e4_apoio.py:1–16`, `app/chamados/services/materializacao.py:1693–1719`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:140–199,507–517`)
+
+A catraca F5 é idêntica no pai e no commit. Reexecutei seu contador: **E3 138/138**, **C7 65/66** em ambos. O esperado continua em 66 e a falha é herdada. Suíte Django integral, concorrência PostgreSQL, reversão real, DIFF de frota e integridade de setembro em produção [nao verificado]. (`app/chamados/tests/test_e4c_f5_duble_conforme.py:21–24,30–37,78–89`)
+
+## 04/12 15:27 · sessao 80bde41c9b8c · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: bloqueia 3 | proximo: PAREI ! motor_calculo_v2.py:2608, motor_calculo_v2.py:715, motor_calculo_v2.py:623 | onde: [app/ponto/motor_calculo_v2.py:2608](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/motor_calculo_v2.py:2608)
+
+| Caso | Fechamento f18 | Bloqueio restante |
+| --- | --- | --- |
+| Duas atas reivindicam a madrugada | **420 min em 24/10**, com e sem geradora vigente | Na chamada direta, **660 min** em vez de 420. `motor_calculo_v2.py:715` |
+| Duas jornadas em dias distintos | **960 min em 24/10 e 0 em 25/10** | A herança de seis horas sobrescreve o mapa correto do pareador. A regra exige **480 min em cada dia**. `motor_calculo_v2.py:2608` |
+| Retratada no minuto da volta | **419 min 20 s**, com a volta apurável de `02:00:50` | Na chamada direta com a lista crua, **420 min 9 s**. `motor_calculo_v2.py:623` |
+
+Os REDs deram **6 falhas de asserção na f17**. Na f18, **83 de 84** testes passaram em memória. O RED da atribuição do dia segue aberto. A catraca passou **35/35**, com **74 B1** e os endereços atualizados. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/r.md:19) [nao verificado]
+
+| Mutante isolado | Falha observada |
+| --- | --- |
+| Suprimir o registro da ata recusada e preservar o veto do pareador | Voltaram **660 min** nas duas variantes. `turnos.py:1785` |
+| Retirar o filtro do lote na entrada do fechamento | Voltaram **420 min 9 s**. `fechamento.py:259` |
+| Voltar a aceitar só `acesa` como prova de borda | Folha e vigia voltaram a isentar nos dois casos com instante ausente. `juiz_batida.py:309` |
+
+O relato inclui o censo de C2, folha e vigia, a prova das duas bordas da L-033 e a linha LEI-AKITA. O commit está pendente porque o índice da worktree fica fora das raízes graváveis. Suíte integral Django e certificação pelo Code e pelo opus **[nao verificado]**. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/r.md:21) [nao verificado]
 
 ## 04/12 15:23 · sessao 903d04050a55 · OS6-BOTAO-DO-DIA · verificador · origem=Code
 
@@ -452,44 +542,4 @@ Comparei as cópias nomeadas pelos hashes com `git diff --no-index`, pois o dire
 
 **Verificação na cópia.** Passaram os 15 testes de `Placar`, os 3 de `Inventario` e `--conferir`, com **469 lidas, 0 recusas** e Markdown idêntico à projeção. Comparei os campos em ordem contra a base e medi zero diferenças nas 469 obras e nos 67 complementos com BO. O resolve ficou em **14/469**, com **6 medidas de 308 linhas com coluna BO**. Suíte inteira, corpo do commit, recibo de publicação e estado em produção [nao verificado]. `0a1b59ab1:bin/placar_grade.py:69` · `bin/tests/test_placar_grade.sh:8` · `bin/tests/test_inventario_gerador.sh:4` · `bin/placar_grade.py:151`, `:207`, `:232` · `app/docs/GRADE-MESTRA.md:23`
 
-## 04/12 14:38 · sessao 17b2dbad169b · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-A f16 corrige os dois bloqueios na cópia. Nos dois casos, o realizado voltou a **420 min em 24/10**, com as quatro PKs atribuídas ao mesmo dia. `periodos_do_dia` informa quais papéis são bordas externas. A publicação no ponto consulta `vinculo_do_dia` antes de aceitar uma ata com geradora. `app/ponto/juiz_batida.py:266` · `app/ponto/turnos.py:1310` · `app/ponto/turnos.py:1611` · `app/ponto/tests/test_premarcacao_sem_marcos.py:170`
-
-| Mutante isolado | Resultado |
-| --- | --- |
-| Publica só `p['tipo']`, descartando a indicação de borda externa | Falha apenas o RED da pausa da mesma ata. `app/ponto/turnos.py:1628` · `app/ponto/tests/test_premarcacao_sem_marcos.py:178` |
-| Retira a guarda que rejeita a ata quando `vinculo_do_dia` devolve `None` | Falha apenas o RED da geradora vencida. `app/ponto/turnos.py:1611` · `app/ponto/tests/test_premarcacao_sem_marcos.py:186` |
-
-Os dois REDs falharam por asserção na f15. Na f16, passaram **74/74** no recorte em memória, incluindo os seis testes anteriores e os casos de 26h00 e 26h01. A catraca passou **35/35** após atualizar os endereços B1 de `2961→2953` e `3097→3089`. `app/r.md:12` · `app/r.md:17` · `app/core/tests/test_medida_turno_do_par.py:342`
-
-O `git add` e o commit ficaram pendentes porque o diretório Git da worktree está fora das raízes graváveis. A linha `LEI-AKITA` com `padrao=juiz unico` está no relatório. Suíte Django com banco e certificação pelo Code e pelo opus [nao verificado]. [app/r.md:25](/home/ronald/wt-codex-dia-da-batida-juiz-unico-035615/app/r.md:25) [nao verificado]
-
-## 04/12 14:37 · sessao 366f60a8fd2f · RAZAO-DA-SOBRA · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | proximo: opus final | onde: app/core/context_processors.py:126  
-leis lidas: LEI-AKITA 1, 2, 5, 8, 9 e 10 (`CLAUDE.md:11`, `:14`, `:22`, `:29`, `:31`, `:33`), L-073, L-095, L-126 e L-128 (`app/docs/LEIS.md:100`, `:113`, `:147`, `:150`), ESPELHO-ONLINE-0312-1810 (`app/docs/CORTES.md:661`) e RED-CERTO (`.claude/skills/codex-e-agentes/SKILL.md:22`).
-
-1. **Relógio do extrato.** A view captura `agora` uma vez, deriva dele os defaults de mês e ano, corta as batidas por `min(fim, agora)` e passa o mesmo instante ao espelho. O espelho o repassa à grade e a `folha_manda`. Executei a view em memória, com dependências simuladas, uma vez por saída. Às `01:30 UTC` de `01/12/2026` e `01/01/2027`, tela e CSV retornaram, respectivamente, novembro e dezembro de 2026. O mutante `agora.date()` escolheu dezembro de 2026 e janeiro de 2027. [views.py:511](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/views.py:511) · [views.py:538](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/views.py:538) · [views.py:565](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/views.py:565) · [views.py:605](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/views.py:605) · [views.py:645](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/views.py:645) · [espelho.py:1315](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/espelho.py:1315) · [espelho.py:1334](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/espelho.py:1334) [nao verificado]
-
-   **Achado no HTML completo.** A barra global de chamados lê outro `now()` para exibir a idade do placar quando há badge e `lavrado_em`. Essa leitura é alcançável pelo template do extrato e afeta o texto da barra. O CSV retorna antes do `render`. [extrato_parcial.html:1](/home/ronald/wt-codex-razao-da-sobra-181451/app/templates/relatorios/extrato_parcial.html:1) · [base.html:173](/home/ronald/wt-codex-razao-da-sobra-181451/app/templates/base.html:173) · [context_processors.py:122](/home/ronald/wt-codex-razao-da-sobra-181451/app/core/context_processors.py:122) · [views.py:619](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/views.py:619)
-
-2. **SEMSELO5 preservado.** `extrato_parcial` já havia deixado de consultar diretamente `EscalaColaborador` por `ativa=True` na c13. O censo do HEAD retornou `novos=[]`, `velhos=[]`. Repor a chave em memória acusa entrada velha. Simular a volta do sítio acusa entrada nova. O filtro do `diff_extrato_parcial` e a consulta indireta via `espelho.piso_visual` seguem declarados. Pelo escopo literal do aval informado, a c14 mantém o selo verdadeiro. Texto original do aval [nao verificado]. [views.py:549](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/views.py:549) · [test_semselo5:256](/home/ronald/wt-codex-razao-da-sobra-181451/app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:256) · [test_semselo5:356](/home/ronald/wt-codex-razao-da-sobra-181451/app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:356) · [diff_extrato_parcial.py:105](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/management/commands/diff_extrato_parcial.py:105) · [espelho.py:42](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/espelho.py:42) · [CLAUDE.md:31](/home/ronald/wt-codex-razao-da-sobra-181451/CLAUDE.md:31)
-
-3. **B1 confere.** Executei `core.medida_turno_do_par.censo` na árvore do HEAD. O resultado para `extrato_parcial` foi `[554, 645]`, igual ao registro, e a comparação do mapa inteiro passou. [medida_turno_do_par.py:448](/home/ronald/wt-codex-razao-da-sobra-181451/app/core/medida_turno_do_par.py:448) · [test_medida_turno_do_par.py:351](/home/ronald/wt-codex-razao-da-sobra-181451/app/core/tests/test_medida_turno_do_par.py:351) · [test_medida_turno_do_par.py:569](/home/ronald/wt-codex-razao-da-sobra-181451/app/core/tests/test_medida_turno_do_par.py:569) [nao verificado]
-
-4. **Dublê preserva as asserções.** A única mudança acrescenta `localdate(t)`. Os casos com 0 e 3 abertos publicados, uma batida e uma chamada ao espelho com a janela e `agora` esperados passaram. O dublê anterior falhou em `localdate` nos dois casos. O teste fixa mês e ano e usa UTC no dublê. A prova de virada veio da simulação do item 1. [test_razao_sobra_extrato_sem_banco.py:22](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/tests/test_razao_sobra_extrato_sem_banco.py:22) · [test_razao_sobra_extrato_sem_banco.py:41](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/tests/test_razao_sobra_extrato_sem_banco.py:41) [nao verificado]
-
-5. **LEI-AKITA confere.** O corpo de `770c62918221dd6fb587358841eff646afbf2b13` traz `padrao=Clock Injection` na linha 14 do objeto Git. O diff realiza o padrão na borda do extrato. Pela view, o espelho publica `turnos_abertos`, e as rubricas vêm da soma das linhas lavradas de `DiaPago`. [CLAUDE.md:58](/home/ronald/wt-codex-razao-da-sobra-181451/CLAUDE.md:58) · [GLOSSARIO.md:20](/home/ronald/wt-codex-razao-da-sobra-181451/app/docs/GLOSSARIO.md:20) · [views.py:511](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/views.py:511) · [views.py:555](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/views.py:555) · [views.py:566](/home/ronald/wt-codex-razao-da-sobra-181451/app/relatorios/views.py:566)
-
-Reproduzi em memória as quatro falhas da c13 em 50 testes. Os mesmos 50 passaram no HEAD, assim como o teste do extrato sem banco. As duas verificações de assinatura que importam Django, a suíte inteira e produção ficam [nao verificado]. [test_selo_grade_pede_o_instante.py:157](/home/ronald/wt-codex-razao-da-sobra-181451/app/escala/tests/test_selo_grade_pede_o_instante.py:157) · [test_selo_grade_pede_o_instante.py:201](/home/ronald/wt-codex-razao-da-sobra-181451/app/escala/tests/test_selo_grade_pede_o_instante.py:201) · [test_semselo5:363](/home/ronald/wt-codex-razao-da-sobra-181451/app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:363) · [test_semselo5:416](/home/ronald/wt-codex-razao-da-sobra-181451/app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:416) · [test_medida_turno_do_par.py:568](/home/ronald/wt-codex-razao-da-sobra-181451/app/core/tests/test_medida_turno_do_par.py:568) [nao verificado]
-
-## 04/12 14:35 · sessao 4e05160b67c3 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
-
-A c3 corrige os três bloqueios na cópia. O selo recuperou as asserções perdidas, incluindo o estado de `OB-DOIS` em 17/11. `--placar` retorna rc 1 para fonte inválida ou Markdown divergente, e `relato.sh` bloqueia a publicação se faltar uma das duas origens. O leitor JSON recusa `|`, LF e CR em campos de tabela e identifica o registro e o campo. [Selo](/home/ronald/wt-codex-grade-fonte-em-dados-135656/bin/tests/test_grade_fonte_em_dados.py:315) · [Validação](/home/ronald/wt-codex-grade-fonte-em-dados-135656/bin/placar_grade.py:70) · [Publicação](/home/ronald/wt-codex-grade-fonte-em-dados-135656/bin/relato.sh:177)
-
-**18 testes focados passaram.** A conferência da cópia mediu **469 obras, zero recusas e Markdown idêntico byte a byte**. Os casos de publicação e projeção reproduziram o vermelho na c2 e passaram na c3. Os 41 mutantes falharam por asserção, incluindo aceitar `talvez`, aceitar BO numérico sem fonte e usar o estado atual como foto de 17/11. [Resultados](/home/ronald/wt-codex-grade-fonte-em-dados-135656/app/r.md:10) · [Mutante → teste](/home/ronald/wt-codex-grade-fonte-em-dados-135656/app/r.md:26) [nao verificado]
-
-Os dois achados históricos estão registrados no `r.md`. O commit ficou pendente porque os metadados Git estão fora das raízes graváveis da sessão. A mensagem com `LEI-AKITA` e `padrao=` está preparada. Suíte inteira, certificação pelo Code e laudo do opus **[nao verificado]**. [Achados e entrega](/home/ronald/wt-codex-grade-fonte-em-dados-135656/app/r.md:58) [nao verificado]
-
-_10333 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10336 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
