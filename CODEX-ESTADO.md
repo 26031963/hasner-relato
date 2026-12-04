@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 05:18** · publicado em **04/12/2026 05:19** (UTC-3)
+> Ultima resposta processada: **04/12/2026 05:56** · publicado em **04/12/2026 06:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 05:56 · sessao 2afa7de0c19d · ROTA-PISTA-PRIMEIRO · construtor · origem=Code
+
+A exceção de Chromium saiu da rota. Um vermelho com `FAILED (`, `Ran N > 0` e SHA correto agora encerra com `rc 1` na pista do aceite, sem repetir. [bin/suite.sh](/home/ronald/wt-codex-rota-pista-primeiro-180730/bin/suite.sh:779) [nao verificado]
+
+O caso novo registrou **1 pedido à pista 2 na base e 0 com a cura**. O mutante `repete_vermelho_real` volta a pedir a pista 2 com o mesmo SHA quando a pista3 devolve `rc 1`. O caso reprovou o mutante pelo pedido extra. [RED-CERTO](/home/ronald/wt-codex-rota-pista-primeiro-180730/app/r.md:11)
+
+Os três selos executados e o `bash -n` passaram. O selo da rota ficou sem execução porque sua fixture exige operações de `.git` fora do envelope. O `git grep` encontrou zero referências em `app/` e `bin/` e duas menções na documentação protegida. [Verificações](/home/ronald/wt-codex-rota-pista-primeiro-180730/app/r.md:17)
+
+O [r.md](/home/ronald/wt-codex-rota-pista-primeiro-180730/app/r.md:1) reúne o diff, o RED e a linha LEI-AKITA para conferência do Code e do opus.
+
+## 04/12 05:55 · sessao a2d855ce7285 · RAMO2-HERANCA-VAO · construtor · origem=Code
+
+Entreguei a c7b em [r.md:1](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/r.md:1), com o diff, o RED, a contagem de `except` e o censo de leitores.
+
+Removi a separação por feriado. Nos dois casos de vão de 5 h, o segundo par passou a pertencer a 20/11. Na partição de folga trabalhada, a cura apurou 8 h comuns quando o feriado era dia 21 e 12 h de HE100 feriado quando era dia 20. Os dois casos falharam na base `0440850d6` e passaram com a cura. [Motor:2613](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/motor_calculo_v2.py:2613) · [RED:159](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/r.md:159)
+
+O **MUT_H01** impede a herança quando o dia do segundo par ou o dia da jornada anterior é feriado em dobra. Ele morreu nas duas asserções de rubrica e no teste invertido de tela, PDF e lavras. Retirei também a entrada avulsa C5 que mirava o trecho removido. Seu teste segue na reprodução histórica `base_c4`. [Mutante:353](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/feriado_um_juiz_mutantes.py:353) · [Reprodução:765](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/ponto/tests/feriado_um_juiz_mutantes.py:765) [nao verificado]
+
+**Três bloqueios para certificação.** No caminho de período normal do `Motor12x36`, o segundo par já cai em 20/11, mas ainda recebe zero de HE100 feriado. Dois selos históricos fora do escopo ainda exigem a separação. A suíte nativa parou por falta de `django.conf`. [Bloqueios:185](/home/ronald/wt-codex-ramo2-heranca-vao-184823/app/r.md:185) [nao verificado]
 
 ## 04/12 05:18 · sessao 2f65fc582f62 · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · leitura · origem=Code
 
@@ -562,88 +582,4 @@ SMOKE-CHROMIUM-ENCERRA-0 c5: cobre a precedência do primeiro erro CDP
 LEI-AKITA: origem=app/core/tests/smoke_feriado_chromium.js:52, testemunha=JSON e fim único em app/core/tests/test_smoke_feriado_chromium_encerramento.py:104, RED=dois-erros-cdp contra MUT_ULTIMO_ERRO_VENCE [nao verificado], quem-mais-le=app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:582, juizes novos=0, padrao=n/a (instrumento)
 ```
 
-## 04/12 02:24 · sessao 2eb3f4d651e9 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: obter a classificacao individual de teste por ID para o mesmo carimbo | onde: bin/sombra_mascara.py:66
-
-### 1. Por que a sonda parou
-
-**O universo foi mal derivado pelo guarda.** `JUIZ_DIFF` consulta todos os PKs de `Empresa` no schema `juliani`, subtrai `config.crons.EMPRESAS = (2, 3, 4)` e só aceita o resto exato `{1}`. O resto observado foi `{1, 20, 21, 29}`. A tupla é o recorte dos crons por empresa. A ocorrência de `compara.py:25` aponta para o `raise` de `C.falha`, chamado pelo coletor ainda na fase `antes`, antes de medir qualquer par. (`app/config/crons.py:10–18,29–33`, `intervalo_dia_coleta.py:23–32,489–503,509–528`, `compara.py:24–34`, `err.txt:1–3`.)
-
-**A autoridade para visibilidade é `empresas_visiveis()`**, usada pela tela de fechamento mensal. Ela consulta as empresas ativas e exclui os CNPJs de diagnóstico. O isolamento do tenant vem do schema `juliani`, conferido na própria sessão. A classificação de visibilidade das quatro empresas no carimbo de 03/12 está **[nao verificado]**. (`app/colaboradores/queries.py:78–87`, `app/ponto/views.py:1127–1134`, `app/config/settings/saas.py:34–38`, `intervalo_dia_coleta.py:489–497`, `err.txt:1–3`.)
-
-**O coletor mede as empresas dos pares do plano.** O comparador lê os dois dumps, exige a mesma empresa para cada colaborador e competência e retém os pares com delta. O coletor confere a empresa atual, monta a amostra e chama o motor em leitura para a empresa e o colaborador de cada par cuja competência não foi entregue. A lista do erro veio da consulta de cadastro, antes dessa seleção. As empresas efetivamente presentes no plano daquela rodada estão **[nao verificado]**. (`compara.py:104–132,137–184`, `intervalo_dia_coleta.py:29–32,261–265,502–528`.)
-
-### 2. Correção do guarda de empresas
-
-O diff usa a autoridade de visibilidade e mantém a validação individual do `checklist_golive`. O comparador continua exigindo, em cada lado, que os pares medidos mais os barrados por entrega correspondam exatamente ao plano. Para cada par medido, a soma diária conciliada tem de ser exatamente igual ao total do motor nos quatro campos. (`app/colaboradores/queries.py:78–87`, `app/ponto/management/commands/checklist_golive.py:98–105`, `compara.py:8–12,212–233,246–261`.)
-
-```diff
---- a/logs/INTERVALO-PRE-ASSINALADO-CONTRATO/dia3_sombra/intervalo_dia_coleta.py
-+++ b/logs/INTERVALO-PRE-ASSINALADO-CONTRATO/dia3_sombra/intervalo_dia_coleta.py
-@@ -21,17 +21,12 @@
- 
- 
- def JUIZ_DIFF(Colaborador, ids):
--    from colaboradores.models import Empresa
--    from config.crons import EMPRESAS
-+    from colaboradores.queries import empresas_visiveis
-     from ponto.management.commands.checklist_golive import Command
- 
--    # app/config/crons.py:17–18; app/docs/BACKLOG.md:1685,2667
--    empresas = set(Empresa.objects.values_list("pk", flat=True))
--    sinteticas = empresas - set(EMPRESAS)
--    if sinteticas != {1}:
--        C.falha(f"empresas fora do universo do tenant: {sorted(sinteticas)}")
-+    visiveis = set(empresas_visiveis().values_list("pk", flat=True))
- 
--    # 950 testemunha o filtro individual, antes da uniao com empresa 1.
-+    # A testemunha valida o filtro individual, qualquer que seja a empresa.
-     candidatos = Colaborador.objects.filter(pk__in=ids | {950})
-     empresas_por_id = dict(candidatos.values_list("pk", "empresa_id"))
-     faltantes = (ids | {950}) - empresas_por_id.keys()
-@@ -60,10 +55,10 @@
-     ):
-         comando.handle(modo="min", detalhe=False)
- 
--    if len(filtrados) != 1 or 950 not in filtrados[0] or empresas_por_id[950] not in sinteticas:
--        C.falha("testemunha 950 divergiu no filtro individual ou na empresa")
-+    if len(filtrados) != 1 or 950 not in filtrados[0]:
-+        C.falha("checklist_golive nao confirmou a testemunha de teste 950") [nao verificado]
-     excluidos = filtrados[0] | {
--        cid for cid, empresa in empresas_por_id.items() if empresa in sinteticas
-+        cid for cid, empresa in empresas_por_id.items() if empresa not in visiveis
-     }
-     return empresas_por_id, excluidos
- 
-```
-
-**A rodada completa segue bloqueada pela evidência individual.** A construção da sombra completa troca os nomes por `COLABORADOR <id>`, e o checklist procura `teste` no nome. Se a testemunha `col950` estiver com o nome produzido pela máscara, o guarda individual falha antes do plano. O anexo registra a falha anterior, portanto o resultado desse segundo guarda em 03/12 está **[nao verificado]**. (`bin/sombra.sh:255–267`, `bin/sombra_mascara.py:51–68`, `app/ponto/management/commands/checklist_golive.py:98–105`, `intervalo_dia_coleta.py:43–68,502–509`, `err.txt:1–3`.)
-
-### 3. Contraexemplo
-
-**Empresa ou colaborador real indevidamente incluído ou excluído em 03/12: [nao verificado].** O caso concreto que impede relaxar o guarda é `col950`, a testemunha de teste. Se a empresa dele for visível, o nome estiver mascarado e ele tiver um delta elegível nos dumps, a visibilidade sozinha deixa esse candidato passar para a seleção. A combinação dessas condições no carimbo da rodada está **[nao verificado]**. (`intervalo_dia_coleta.py:34–39,43–68`, `bin/sombra_mascara.py:63–68`, `compara.py:112–132,169–180`.)
-
-## 04/12 02:16 · sessao f4b0faf37175 · INVENTARIO-GERADOR · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: tratar EIO na validação da nascente da ETIQUETA e distinguir tabela auxiliar de retomada da grade | onde: bin/gerar_inventario.py:234, bin/placar_grade.py:103
-
-Os dois casos exatos do ver_c3 passaram nas sondas em memória. Suíte, DIFF DP, lista, `nascentes.md`, grade e foto de ensaio deram **75**, com diagnóstico da fonte e retenção simulada de bytes e mtimes, tanto para `EIO` em `stat` quanto para `ENOENT` em `stat` seguido de `EIO` em `lstat`. Links quebrados simulados também deram 75. Na grade da cópia usada como grade atual e como foto, linha em branco e texto avulso antes de `TIPO-NA-FONTE` deram **75**, com rejeito na linha 104. O gerador usa o mesmo `ler_linhas` do PLACAR para ambas as entradas. [bin/gerar_inventario.py:100] [bin/gerar_inventario.py:131] [bin/gerar_inventario.py:144] [bin/gerar_inventario.py:314] [bin/gerar_inventario.py:424] [bin/placar_grade.py:69] [bin/tests/test_inventario_gerador.sh:386] [app/docs/GRADE-MESTRA.md:104] [nao verificado]
-
-1. **Uma fonte obrigatória ainda escapa do rc 75.** Injetei `EIO` em `stat` de `app/ponto/janelas.py`, referenciado por uma ETIQUETA da cópia. A chamada real de `ler_casos` saiu com **rc 1 e traceback**. A pré-checagem em `resolve()`/`is_file()` antecede `ler_texto`, por onde passaria o tratamento de metadados. A falha ocorre antes da promoção. [app/folha/tests/test_inventario_folha.py:294] [bin/gerar_inventario.py:234] [bin/gerar_inventario.py:552] [bin/gerar_inventario.py:574]
-2. **Tabela auxiliar legítima gera falso rejeito.** Duas seções com cabeçalho de obras repetido e EOF sem linha em branco deram **2 obras e zero rejeitos**. Mantive essas duas seções e acrescentei, após uma linha em branco, a tabela válida `| métrica | valor |`, `|---|---|`, `| linhas | 1 |`, também sem linha em branco no EOF. A c3 leu as duas obras com zero rejeitos. A c4 emitiu `métrica: tabela interrompida`, e o inventário devolveu **75** tanto na grade quanto na foto. O primeiro cabeçalho auxiliar é confundido com uma retomada da tabela de obras. [bin/placar_grade.py:81] [bin/placar_grade.py:91] [bin/placar_grade.py:103] [bin/gerar_inventario.py:314] [bin/gerar_inventario.py:424]
-
-**Compatibilidade em bytes.** Comparei em memória a c4 com a c3 reconstruída pela reversão do delta fornecido, fixando hora e SHA. Todos os pares tiveram rc 0, stderr vazio e igualdade byte a byte. Rodei também as asserções Bash do selo do PLACAR com as fixtures em memória. As 16 chamadas da CLI e os 17 arquivos de ensaio coincidiram entre as versões. [app/docs/GRADE-MESTRA.md:12] [bin/placar_grade.py:251] [bin/placar_grade.py:259] [bin/tests/test_placar_grade.sh:23] [bin/tests/test_placar_grade.sh:207] [nao verificado]
-
-| Chamada | Arquivo comparado | Stdout comparado |
-|---|---|---|
-| `--placar` e `relato.sh:112` | 5.090 B, SHA-256 `290c97de92cf3c754c6343bc33f7b5aa226a417bf89ca0605752c16d31379da2` | 55 B. [bin/placar_grade.py:291] [bin/relato.sh:112] |
-| `--cabecalho` | 285.572 B, idêntico à grade original, SHA-256 `c83037945c60e95dff165d71e97be63dcfda24d9261c7316bf8f106b77306342` | 58 B. [bin/placar_grade.py:213] |
-| `--conferir` | Mesmos 285.572 B da grade original | 103 B. [bin/placar_grade.py:230] |
-| `test_placar_grade.sh` | 17 arquivos de ensaio idênticos | 502 B, SHA-256 `1d60b403a296a0fd6687ad8cefd774ccf413cea49648b4b8a6a1fbbe5cf6b6fa`. [bin/tests/test_placar_grade.sh:220] |
-
-**Mutantes e LEI-AKITA.** Os dois mutantes caíram pelo comportamento, em ensaios isolados. Tratar `modo is None` como ausência e remover o `nao.append` produziram, cada um, **`(0, False)`** diante da asserção **`(75, True)`**. O delta fornecido acrescenta **zero cláusulas `except`** e três usos de `suppress`. A linha do corpo traz os seis campos exigidos, e `padrao=n/a (instrumento)` passou no predicado do selo para os três caminhos do delta. [bin/gerar_inventario.py:104] [bin/placar_grade.py:103] [bin/tests/test_inventario_gerador.sh:144] [bin/tests/test_inventario_gerador.sh:386] [bin/tests/test_inventario_gerador.sh:400] [corpo.txt:5] [CLAUDE.md:57] [bin/tests/test_lei_akita.sh:337] [nao verificado]
-
-Vínculo da cópia com os objetos Git, foto oficial de 17/11, produção e reexecução integral do selo do INVENTARIO-GERADOR nesta verificação [nao verificado].
-
-_10136 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10138 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
