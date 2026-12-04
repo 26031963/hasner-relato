@@ -1,4 +1,6 @@
 
+RESPONDIDA por PRE-APROVADO (b) (12:47; DOSSIE rc 0 promovido a logs/RESOLVER-F1/brief_c1.md, CENSO fechado, construtor c1 passou o PRE_CHECK slot 2): PAREI: censo-RESOLVER-F1 | espera Codex
+
 PAREI: ! CONSUMO-0412-1200 meta nao fecha | espera Ronald -- /context 12:04: Memory files 18,9k (CLAUDE.md 14,3k = 27.331 B; MEMORY.md 4,6k = 9.053 B; 1,925 B/token). O censo_c1 (logs/CLAUDE-MD-ENXUTO-3/censo_c1/brief_c1.md:3) mede a historia cortavel do CLAUDE.md: 1.444 B liquidos -> 25.887 B -> Memory ~18,2k. Mesmo com MEMORY.md vazio daria ~13,4k. A meta <=12k pede CLAUDE.md <= ~14.000 B, o que so fecha tirando regra viva (PROIBIDO) ou mudando-a para skill (PROIBIDO mexer em skills). Opcoes para o Ronald: (a) liberar mover blocos vivos para skills (ONDE MORA 2,3k, RAIAS 3 3,8k, CODEX 2 2,2k), com o selo regras_preservadas verde; (b) aceitar ~18k como PRONTO. Segue enquanto isso: o corte de historia (1.444 B) com o opus construtor, dentro do aval. [censo-CLAUDE-MD-ENXUTO-3 RESPONDIDA por censo_c1 12:05]
 
 RESPONDIDA por PRE-APROVADO (b) (10:35; censo_c1 fechado rc 0, brief promovido a logs/ORDEM-PONTEIRO-0312-2200/brief_c1.md, construtor opus em wt-ordem-ponteiro-103341): PAREI: censo-ORDEM-PONTEIRO-0312-2200 | espera Codex
@@ -12544,6 +12546,18 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**04/12 12:47:16 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:35e3073d4a (37 car., na trilha privada)
+
+**04/12 12:47:11 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:35e3073d4a (37 car., na trilha privada)
+
+**04/12 12:46:50 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:35e3073d4a (37 car., na trilha privada)
+
+**04/12 12:46:45 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:35e3073d4a (37 car., na trilha privada)
+
+**04/12 12:46:38 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:35e3073d4a (37 car., na trilha privada)
+
+**04/12 12:44:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d095a0166d (249 car., na trilha privada)
+
 **04/12 12:32:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:79bcaac914 (301 car., na trilha privada)
 
 **04/12 12:11:56 disjuntor (NEGOU MODELO)** -- agente principal -- Agent general-purpose -- alvo sha1:ecc04d074d (63 car., na trilha privada)
@@ -18933,6 +18947,12 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 12:40 colhido SUITE-POR-IMPACTO inteira_c10b/r.rc (12:37) rc=0 verde (Ran 18923 OK skipped=95 expected failures=46, sha 889706b69) -> opus final lancado (verificador opus, arvore 72d43575, mao dupla instrumento, recibo APROVA-DIFF pedido)
 - 12:39 colhido DIA-DA-BATIDA-JUIZ-UNICO final_f9 (opus final, agente): REPROVADO classe ACHADO, arvore=0323ae7b5df2bb7815a9941e4701919e6795d374, bloqueia 2 -- (1) impacto2 mediu cand=ca750418f (F4l), nao ancestral de f1af41984: f4p2/f5/f6 mudaram producao depois, DIFF de dinheiro se refaz na arvore do pouso; (2) custo: painel_frota 1281->13794 ms (10,8x), batida_sincrona 481->1123 ms (2,3x), causa batidas_apuraveis(None) sem limite em ponto/turnos.py::_carregar_dias_das_batidas (:3002 na wt), lido por core/services/painel_op.py:327-337; cura no proprio juiz (limitar a carga), se exigir abrir mao do historico inteiro vira pergunta de DESENHO. Laudo logs/DIA-DA-BATIDA-JUIZ-UNICO/final_f9/laudo.md. Proximo: f10 construtor Codex na wt 035615 -> impacto3+p95 na sombra com cand=f10 -> inteira -> opus final novo (ERRO-BOBO se APROVA). B3 nao arma: merge ainda nao tentado.
 - 12:39 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO f10: limitar carga no juiz + RED de custo -> Codex construtor (wt 035615, vaga livre) | impacto3/p95 na sombra -> sessao depois | opus final novo -> opus. logs/DIA-DA-BATIDA-JUIZ-UNICO/f10/
+- 12:45 colhido DIA-DA-BATIDA-JUIZ-UNICO f10/r.rc (12:42 rc=0): bloqueia 1, juiz depende de historico ilimitado (turnos.py:1295; saida orfa remota muda o dia em D; E antiga deixa aberto) -> lei_f10 Codex leitura (slot 1) le as leis candidatas antes de qualquer linha de DESENHO
+- 12:45 colhido RAZAO-DA-SOBRA red_c11 (placar: RED_base FAILED 15, GREEN_c11 OK xfail=1, 18 MUT todos FAILED) -> ver_c11 Codex verificador (slot 3) sobre 51d0eb9fd
+- 12:45 colhido TELA-LINK-CALENDARIO inteira_c3 rc=1 (Ran 18942, failures=5 errors=32: request duble sem get_full_path/method, href do painel com contexto_volta, abrirDrawer sumiu das cascas, chamadoUrl undefined) -> c4 construtor Codex na wt 103109
+- 12:45 colhido SUITE-POR-IMPACTO opus final c10: REPROVADO ACHADO bloqueia 3 (nao-.py de app sem INTEIRA, concurrency sem thread, c5 sem LEI-AKITA); laudo em logs/SUITE-POR-IMPACTO/final_c10/laudo.md; AVISO B3 mao dupla SUITE-POR-IMPACTO: reprovacoes vao a lista; proximo c11 construtor
+- 12:47 colhido RESOLVER-F1 DOSSIE/r.rc (12:44 rc=0): achado 4 (validacao unitaria materializa a disputa inteira validacao.py:851; pausa fixa troca hora declarada materializacao.py:702/:946; retratada vista como ja_satisfeita; silencio C7 fora do historico pergunta_no_app.py:82), matriz R1..R10, perguntas de lei 0 -> brief_c1.md (CENSO fechado)
+- 12:47 PUXADA RESOLVER-F1 c1 (F1-a) -> vaga 2: construtor Codex na wt-codex-resolver-f1-124621 (base 0412f05ca), REDs em arquivo novo, fora de calendario.py/_calendario_grade.html (TELA em voo) e turnos.py/test_resolver_passa_na_frente.py (DIA em voo) -- decisao tecnica PARADA 5
 - 10:50 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO sonda-246/r.rc (10:49) rc=0: guarda = _gate_pergunta_viva (52715 viva no C6; cobranca_indevida em VEREDITOS_ACUSAM a exclui do E2; marcos_acesos=None); _decisao_do_fechamento recusa pergunta_viva_na_competencia_aberta; lavra retem 01/11 espelho_cobranca_indevida. PUXADA FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c1-246 -> vaga Codex (wt /home/ronald/wt-codex-os6-col246-105005, sitio cartorio _protesta; models.py proibido por DESLIGADO/C7; cruza E1-PREVISAO parada desde 26/11 em cartorio.py).
 - 10:50 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c1-246/r.rc (10:50) rc=2 PRE_CHECK: nome da wt fora do padrao do wrapper (Codex nao chamado; rc 2 nao e reprovacao); wt refeita /home/ronald/wt-codex-fim-de-semana-ja-os-6-do-retrato-105023 e relancado.
 - 10:52 colhido FERIADO-L097-MOTOR c5/redcerto/r.rc (10:52) rc=1 (esperado): mutante A (sem 'is not None') mata test_RED_l097_c5_falha_em_vigentes_bloqueia; mutante B (sem recalcular_por_evento) mata os 3 da revogacao (O273 MORDE + RED guarda entregue + RED relavra mensal/DiaPago/Gestao). RED-CERTO conferido; wts mutantes removidas. Espera ver1 c5.
