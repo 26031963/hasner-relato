@@ -1,7 +1,144 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **03/12/2026 21:51** · publicado em **03/12/2026 21:53** (UTC-3)
+> Ultima resposta processada: **03/12/2026 22:09** · publicado em **03/12/2026 22:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 03/12 22:09 · sessao b8a93293aac1 · PISTA2-JA-0312-2205 · censo · origem=Code
+
+**03/12/2026 (UTC−3) · N [nao verificado].** O `RELATO` menciona **5 rodadas com `ROTA VM`**. Em todas as cinco, a disponibilidade da pista 2 no minuto da decisão ficou **não sei**. O **total diário de linhas `ROTA VM`** também ficou [nao verificado]. [app/docs/RELATO.md:507](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:507) · [app/docs/RELATO.md:143](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:143) · [app/docs/RELATO.md:163](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:163) · [app/docs/RELATO.md:354](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:354)
+
+| Hora do `ROTA VM` | Obra / etapa | Motivo registrado no `RELATO` | Pista 2 livre naquele minuto? |
+|---|---|---|---|
+| [nao verificado]. `r.rc` da etapa às 13:41. | `INTERVALO-PRE-ASSINALADO-CONTRATO/red_c1/r.rc` · `MUT_SEM_DUAS_BATIDAS` | `pista fora + trava cheia 3600 s` | **Não sei** [nao verificado]. O registro informa o `rc=75` da tentativa e a espera pela trava. [app/docs/RELATO.md:507](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:507) |
+| [nao verificado]. Lançamento anotado às 16:46. | `E4C-F5-82-FALTA/inteira22` | [nao verificado]. A anotação diz `ROTA VM` sem o motivo. | **Não sei** [nao verificado]. O pedido direto à pista 2 tem ID das 16:49:00. [app/docs/RELATO.md:143](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:143) · [app/docs/RELATO.md:145](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:145) |
+| [nao verificado]. `r.rc` às 17:14. | `RESOLVER-PASSA-NA-FRENTE/inteira_c8/r.rc` | `fila da pista 5160 s` | **Não sei** [nao verificado]. Às 16:51, a rodada já estava na VM e a pista 2 tinha as duas vagas cheias. [app/docs/RELATO.md:145](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:145) · [app/docs/RELATO.md:163](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:163) |
+| [nao verificado]. Lançamento anotado às 20:44. | `TELA-VOLTA-AO-CONTEXTO/red_c4/r.rc` | `fila da pista 1843 s > 1800 s` | **Não sei** [nao verificado]. A estimativa da rota na cópia consulta `pista3 estado`. [app/docs/RELATO.md:354](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:354) · [app/docs/RELATO.md:393](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:393) · [bin/suite.sh:484](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/bin/suite.sh:484) |
+| [nao verificado]. Lançamento anotado às 20:44. | `TELA-VOLTA-AO-CONTEXTO/inteira_c4/r.rc` | `fila da pista 1843 s > 1800 s` | **Não sei** [nao verificado]. A colheita das 21:22 confirma a mesma rodada na VM. [app/docs/RELATO.md:354](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:354) · [app/docs/RELATO.md:392](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:392) · [bin/suite.sh:484](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/bin/suite.sh:484) |
+
+**Lacunas da contagem**
+
+- A busca local ficou sem `logs/`, `*.pede`, `*.espera` e histórico de `estado` de `bin/pista3/pista`. O `.gitignore` lista `logs/`, e o certificador descreve `inicio=` e `fim=` no recibo de `espera`. Os horários de emissão, os motivos literais do stdout e as janelas completas de ocupação ficaram [nao verificado]. [.gitignore:53](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/.gitignore:53) · [bin/pista_certifica.sh:15](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/bin/pista_certifica.sh:15)
+- O `RELATO` registra **0/2** na pista 2 na anotação das **15:02** e **2/2** na anotação das **16:51**, após os pedidos `1203164900_8d0a5ede` e `1203164900_c22c45b2`. A coincidência desses estados com algum minuto de emissão da tabela ficou [nao verificado]. [app/docs/RELATO.md:437](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:437) · [app/docs/RELATO.md:145](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:145)
+- Há outras menções a rodadas na VM ou na fila da trava, como `INSTRUMENTO-SO-COM-EFEITO/inteira_pouso2`, `ROTA-PISTA-PRIMEIRO/inteira_pouso_c8` e `ESCALA-NAO-DESCREVE/red_c4`. A emissão de `ROTA VM` para essas rodadas ficou [nao verificado]. [app/docs/RELATO.md:145](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:145) · [app/docs/RELATO.md:377](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:377) · [app/docs/RELATO.md:408](/home/ronald/codex_ws/b4379057e2075efe56046308eaa9b396adfef38a/app/docs/RELATO.md:408)
+
+## 03/12 22:07 · sessao 77bafdd5b329 · ORDEM-PONTEIRO-0312-2200 · censo · origem=Code
+
+# r.md · ORDEM-PONTEIRO-0312-2200
+
+Conteúdo entregue abaixo, em respeito à regra de somente leitura.
+
+## 1. Censo de leitores
+
+Para `superado`, considerei a mesma forma de retorno do juiz, com o ID apontado ainda em `alvo`. O juiz atual devolve `sem-marcador`, `ausente`, `parado` ou `ok`. `bin/hook_stop_fila1.py:246`, `bin/hook_stop_fila1.py:265`, `bin/hook_stop_fila1.py:281`
+
+| Sítio | Vereditos atuais | Se vier `superado` |
+|---|---|---|
+| `bin/hook_stop_fila1.py:243` — `_item_da_ordem_viva` | Repassa os três primeiros campos para os quatro vereditos. | Repassa o novo valor. |
+| `bin/hook_stop_fila1.py:328` — `_andaveis_fora_do_em_curso` | Ignora o veredito. Com `sem-marcador`, lista todos os andáveis. Com `ausente` ou `parado`, o alvo já está fora dessa lista. Com `ok`, exclui o alvo. | Exclui o alvo pelo ID. |
+| `bin/hook_stop_fila1.py:339` — `_recado_parei_com_andavel` | Ignora o veredito. Formata o alvo (`None` para `sem-marcador`) e a contagem dos demais andáveis. O Stop chega aqui pelo caminho de `ok`. `bin/hook_stop_fila1.py:1828` | Se chamado diretamente, formata o alvo e a contagem. Pelo Stop, o ramo é pulado. |
+| `bin/hook_stop_fila1.py:375` — `_proximo_da_fila` | Compara com `ok` e devolve `ID -- descrição`. Os outros três dão `None`. | Ramo genérico `!= 'ok'`, devolve `None`. |
+| `bin/hook_stop_fila1.py:1731` — `_parei_do_em_curso` | Compara com `ok` e confere se o `PAREI` nomeia o ID inteiro. Os outros três dão `False`. | Ramo genérico `!= 'ok'`, dá `False`. |
+| `bin/hook_stop_fila1.py:1839` — `main` → `_recado_do_marcador` | Com `ok`, usa o item em curso ou o recado de `PAREI`. Sem item e com fila aberta, enumera os três defeitos e gera o aviso correspondente. Com fila vazia, libera antes da consulta. `bin/hook_stop_fila1.py:346`, `bin/hook_stop_fila1.py:364`, `bin/hook_stop_fila1.py:1828`, `bin/hook_stop_fila1.py:1880` | Com fila aberta, libera com o aviso genérico `marcador … em estado nao previsto: <alvo>`. |
+| `bin/hook_stop_fila1.py:1865` — `main`, borda | Usa o alvo ou `-` e a coluna de estado ou vazio. A posição do veredito fica sem leitura. `bin/hook_stop_fila1.py:1885` | Mesmo tratamento dos campos, sem comparação do veredito. |
+| `bin/handoff_sessao.sh:71` — topo declarado | Compara com `ok` e publica o ID. Nos outros três, publica `nenhum -- MARCADOR <veredito> (aponta <alvo ou ->)`. `bin/handoff_sessao.sh:75` | Ramo genérico, exibe `MARCADOR superado` e o alvo. |
+| `bin/interrompidas_estado.py:93` — `ler` | Usa o alvo de `ok`, `ausente` ou `parado` para reconhecer topo ou fusão. Com `sem-marcador`, essas comparações ficam sem alvo. Repassa os quatro valores em `veredito_topo`, no JSON e em `--linhas`, com saída `0`. `bin/interrompidas_estado.py:121`, `bin/interrompidas_estado.py:138`, `bin/interrompidas_estado.py:161` | Usa o alvo normalmente e publica `superado`. |
+| `bin/rc_sem_colher.py:392` e `bin/rc_sem_colher.py:395` — `frescor_raias`, árvore e HEAD | Árvore sem alvo dá “não tem o marcador”. Alvos diferentes dão “difere do HEAD”. Com alvos iguais, exige `ok` dos dois lados. `ausente` e `parado` viram `RAIAS VELHAS`. Dois `ok` seguem para validar o carimbo. `bin/rc_sem_colher.py:400`, `bin/rc_sem_colher.py:420` | Ramo genérico `!= 'ok'`. Com alvos iguais, dá `RAIAS VELHAS` com `superado` e a origem. A CLI omite `OBRA OCIOSA`, imprime as outras listas e sai com `1`. `bin/rc_sem_colher.py:451`, `bin/rc_sem_colher.py:465` |
+
+| Leituras indiretas | Efeito |
+|---|---|
+| `bin/handoff_sessao.sh:80`, `bin/handoff_sessao.sh:140`, `bin/handoff_sessao.sh:311`, `bin/handoff_sessao.sh:333` | Os quatro casos fora de `ok`, incluindo `superado`, entram nos caminhos de ausência de item ou de `PAREI` falso. Pode aparecer `LISTA TRAVADA` se houver travas. |
+| `bin/hook_stop_fila1.py:1472`, `bin/hook_stop_fila1.py:1663` | O `siga` de CLEAR expirado usa o texto genérico `ORDEM VIVA do BACKLOG` quando falta item. A devolução via `PAREI` dá `False` quando o veredito difere de `ok`. |
+| `bin/backlog_estado.py:56`, `bin/backlog_estado.py:62`, `bin/backlog_estado.py:68` | Compara o ID extraído antes e depois. Qualquer retorno fora de `ok`, incluindo `superado`, vira ID vazio nessa comparação. |
+| `bin/gerar_estado.py:236`, `bin/gerar_estado.py:243` | Publica o alvo quando há interrompidas. Lê `topo` e ignora `veredito_topo`. |
+| `bin/disjuntor.py:2768`, `bin/disjuntor.py:2772` | A espera usa o RC de `rc_sem_colher`. O RC `1` de `RAIAS VELHAS` termina a espera com erro. |
+
+Os leitores de teste que comparam com `ok` ou enumeram valores estão na seção 4. `bin/tests/test_hook_nao_cobra_congelado.sh:120`, `bin/tests/test_hook_estado_e_a_coluna.sh:51`, `bin/tests/test_hook_stop_borda.sh:150`, `bin/tests/test_hook_parei_trava_o_item_em_curso.sh:41`, `bin/tests/test_hook_parei_com_andavel.sh:43`
+
+## 2. Censo das ordens
+
+Importei `bin/hook_stop_fila1.py` e usei `_linha_de_item_re()` e `_item_parado()` com o `split('|')` do juiz. São **31 linhas, todas `False`**. A coluna “Células” conta as células da tabela, excluindo os dois campos vazios das bordas. As citações são literais, com o ID inteiro. `app/docs/BACKLOG.md:714`, `app/docs/BACKLOG.md:2795`, `bin/hook_stop_fila1.py:178`, `bin/hook_stop_fila1.py:274`
+
+| Fonte | ID | Parado | Células | Outros IDs e contexto |
+|---|---|---|---:|---|
+| `app/docs/BACKLOG.md:1946` | `ORDEM-VIVA-2811-1200` | `False` | 5 | `SUBSTITUI INTEIRO a` / `marcador movido de` `ORDEM-VIVA-1511-NOITE` · `SUBSTITUIDA INTEIRA pela` `ORDEM-VIVA-2811-1310` |
+| `app/docs/BACKLOG.md:1947` | `ORDEM-VIVA-2811-1310` | `False` | 5 | `SUBSTITUI INTEIRO a` / `marcador movido de` `ORDEM-VIVA-2811-1200` · `SUBSTITUIDA INTEIRA pela` `ORDEM-VIVA-2811-1320` |
+| `app/docs/BACKLOG.md:1948` | `ORDEM-VIVA-2811-1320` | `False` | 5 | `SUBSTITUI INTEIRO a` / `marcador movido de` `ORDEM-VIVA-2811-1310` · `SUBSTITUIDA por` `ORDEM-VIVA-2811-1350` |
+| `app/docs/BACKLOG.md:1949` | `ORDEM-VIVA-2811-1350` | `False` | 5 | `SUBSTITUI INTEIRO a` / `marcador movido de` `ORDEM-VIVA-2811-1320` · `SUBSTITUIDA por` `ORDEM-VIVA-2811-1355` |
+| `app/docs/BACKLOG.md:1950` | `ORDEM-VIVA-2811-1355` | `False` | 5 | `SUBSTITUIDA por` `ORDEM-VIVA-2811-1400` |
+| `app/docs/BACKLOG.md:1951` | `ORDEM-VIVA-2811-1400` | `False` | 5 | `SUBSTITUIDA por` `ORDEM-VIVA-2811-1405` |
+| `app/docs/BACKLOG.md:1952` | `ORDEM-VIVA-2811-1405` | `False` | 5 | `SUBSTITUIDA por` `ORDEM-VIVA-2811-1450` |
+| `app/docs/BACKLOG.md:1953` | `ORDEM-VIVA-2811-1735` | `False` | 4 | `SUPERADA por` `ORDEM-VIVA-2811-1825` |
+| `app/docs/BACKLOG.md:1954` | `ORDEM-VIVA-2811-1825` | `False` | 4 | `SUPERADA por` `ORDEM-VIVA-2811-2120` |
+| `app/docs/BACKLOG.md:1955` | `ORDEM-VIVA-2811-2120` | `False` | 4 | `SUPERADA por` `ORDEM-VIVA-2911-0850` |
+| `app/docs/BACKLOG.md:1956` | `ORDEM-VIVA-2911-1700` | `False` | 4 | `sobe pela META da` `ORDEM-VIVA-2811-1200` · `SUPERADA por` `ORDEM-VIVA-2911-1910` |
+| `app/docs/BACKLOG.md:1957` | `ORDEM-VIVA-2911-1910` | `False` | 4 | `= a` `ORDEM-VIVA-2911-1700` `INTEIRA` · `SUPERADA por` `ORDEM-VIVA-2911-1935` |
+| `app/docs/BACKLOG.md:1958` | `ORDEM-VIVA-2911-1935` | `False` | 4 | `= a` `ORDEM-VIVA-2911-1910` `INTEIRA` · `SUPERADA por` `ORDEM-VIVA-2911-1940` |
+| `app/docs/BACKLOG.md:1959` | `ORDEM-VIVA-2911-1940` | `False` | 4 | `= a` `ORDEM-VIVA-2911-1910` `INTEIRA` · `SUPERADA por` `ORDEM-VIVA-2911-2112` |
+| `app/docs/BACKLOG.md:1960` | `ORDEM-VIVA-2911-2112` | `False` | 4 | `= a` `ORDEM-VIVA-2911-1910` `INTEIRA` · `SUPERADA por` `ORDEM-VIVA-2911-2115` |
+| `app/docs/BACKLOG.md:1961` | `ORDEM-VIVA-2911-2115` | `False` | 4 | `SUPERADA por` `ORDEM-VIVA-3011-0100` |
+| `app/docs/BACKLOG.md:1962` | `ORDEM-VIVA-0303-1150` | `False` | 4 | `reescrita inteira = a` `ORDEM-VIVA-0303-0950` `INTEIRA` · `marcador movido da` `ORDEM-VIVA-0303-0950` |
+| `app/docs/BACKLOG.md:1963` | `ORDEM-VIVA-0303-0950` | `False` | 4 | — |
+| `app/docs/BACKLOG.md:1965` | `ORDEM-VIVA-0303-0840` | `False` | 4 | — |
+| `app/docs/BACKLOG.md:1966` | `ORDEM-VIVA-0212-2340` | `False` | 4 | `substitui` `ORDEM-VIVA-3011-0125` · `SUPERADA 03/12 08:4x por` `ORDEM-VIVA-0303-0840` |
+| `app/docs/BACKLOG.md:1967` | `ORDEM-VIVA-E-SO-O-TOPO-0303-0210` | `False` | 4 | `substitui antes de executar o` `ORDEM-VIVA-0303-0210` |
+| `app/docs/BACKLOG.md:1978` | `ORDEM-VIVA-3011-0125` | `False` | 4 | `SUPERADA 02/12 23:36 por` `ORDEM-VIVA-0212-2340` |
+| `app/docs/BACKLOG.md:1979` | `ORDEM-VIVA-3011-0100` | `False` | 4 | `meta` `ORDEM-VIVA-2811-1200` · `SUPERADA por` `ORDEM-VIVA-3011-0125` |
+| `app/docs/BACKLOG.md:1980` | `ORDEM-VIVA-2911-1030` | `False` | 4 | `sobe pela META da` `ORDEM-VIVA-2811-1200` · `SUBSTITUIDA por` `ORDEM-VIVA-2911-1700` |
+| `app/docs/BACKLOG.md:1981` | `ORDEM-VIVA-2911-0950` | `False` | 4 | `texto na linha` `ORDEM-VIVA-2911-0905` · `SUPERADA por` `ORDEM-VIVA-2911-1030` |
+| `app/docs/BACKLOG.md:1982` | `ORDEM-VIVA-2911-0905` | `False` | 4 | `SUPERADA por` `ORDEM-VIVA-2911-0950` |
+| `app/docs/BACKLOG.md:1983` | `ORDEM-VIVA-2911-0850` | `False` | 4 | `SUPERADA por` `ORDEM-VIVA-2911-0905` |
+| `app/docs/BACKLOG.md:1994` | `ORDEM-VIVA-2811-1450` | `False` | 4 | `SUPERADA por` `ORDEM-VIVA-2811-1735` |
+| `app/docs/BACKLOG.md:1996` | `ORDEM-VIVA-1511-NOITE` | `False` | 5 | `SUBSTITUIDA 28/11 12:0x por` `ORDEM-VIVA-2811-1200` · `ORDEM-VIVA-1511` em dois caminhos de `logs/` |
+| `app/docs/BACKLOG.md:2005` | `ORDEM-VIVA-0811` | `False` | 5 | — |
+| `app/docs/BACKLOG.md:2785` | `ORDEM-VIVA-1811-MANHA` | `False` | 4 | `substitui` `ORDEM-VIVA-1511-NOITE` |
+
+## 3. Critérios
+
+Em **(a)**, o juiz real devolveu `ok` para a 0950. Em **(b)**, recarimbei ponteiro e RAIAS em memória, acrescentei o item ao fim de `PRODUTO` para a sonda e anexei `SUPERADA por ORDEM-VIVA-0303-1150 (03/12 22:0x)` à última célula da 0950. O juiz real devolveu `ok` para a 1150. As contagens usaram `_casa_id_inteiro` para as citações. `app/docs/BACKLOG.md:8`, `app/docs/BACKLOG.md:9`, `app/docs/BACKLOG.md:1962`, `app/docs/BACKLOG.md:1963`, `bin/hook_stop_fila1.py:117`, `bin/hook_stop_fila1.py:265`
+
+| Critério | (a) Hoje | (b) Após o ato | Evidência |
+|---|---|---|---|
+| **C1** · Outra ordem com `_item_parado == False` cita o ID inteiro do ponteiro. | **1**, a 1150. **0 falsos positivos**. | **1**, a 0950. **1 falso positivo**. | A anotação nova cita a 1150 e a 0950 continua `False`. `app/docs/BACKLOG.md:1962`, `app/docs/BACKLOG.md:1963`, `bin/hook_stop_fila1.py:178` |
+| **C2** · Citação de sucessão na outra ordem, sem indicação de que o ponteiro foi substituído ou superado por ela na linha do próprio ponteiro. | **1**, a 1150. **0 falsos positivos**. | **0**. **0 falsos positivos**. | `reescrita inteira = a` e `marcador movido da` indicam sucessão em (a). Em (b), a 0950 só cita a 1150 como `SUPERADA por`. `app/docs/BACKLOG.md:1962`, `app/docs/BACKLOG.md:1963` |
+| **C3** · Na coluna de estado de outra `ORDEM-VIVA`, procurar `marcador movido da` ou `marcador movido de`, seguido do ID inteiro do ponteiro. | **1**, a 1150. **0 falsos positivos**. | **0**. **0 falsos positivos**. | A 1150 declara a movimentação da 0950 no estado. A 0950 declara movimentação da `ORDEM-ACERTO-0303-0850`. O critério usa os IDs como texto. `app/docs/BACKLOG.md:1962`, `app/docs/BACKLOG.md:1963`, `bin/hook_stop_fila1.py:117` |
+
+**Última célula.** Tanto `SUPERADA por` quanto `SUBSTITUIDA por` deram `False` na última célula da 0950. `SUPERADA` no início de `celulas[3]` deu `True`. `SUBSTITUIDA` deu `False` também nessa posição. O predicado lê o estado em `celulas[3]` e considera tachado na descrição ou no estado. `bin/hook_stop_fila1.py:65`, `bin/hook_stop_fila1.py:173`, `bin/hook_stop_fila1.py:185`, `app/docs/BACKLOG.md:1963`
+
+**Sonda em memória.** Ao injetar `superado` pelo C3 e fornecer a mesma versão do BACKLOG como árvore e HEAD simulado, `defeito_raias` devolveu `RAIAS VELHAS … superado … na arvore` em (a) e vazio em (b). HEAD real, commit e produção [nao verificado]. `bin/rc_sem_colher.py:383`, `bin/rc_sem_colher.py:400`, `bin/rc_sem_colher.py:420`
+
+## 4. Selos que fixam vereditos
+
+| Selo | O que fixa e quando quebra |
+|---|---|
+| `bin/tests/test_hook_nao_cobra_congelado.sh:113`, `bin/tests/test_hook_nao_cobra_congelado.sh:120`, `bin/tests/test_hook_nao_cobra_congelado.sh:143`, `bin/tests/test_hook_nao_cobra_congelado.sh:160` | **Enumera** os três defeitos no BACKLOG da cópia e exige os **quatro valores exatos** nas fixtures. Um valor novo quebra se substituir o esperado numa fixture. Se surgir só no BACKLOG da cópia, cai até o `OK`. Confirmei esse caminho com `superado` no trecho Python do selo. |
+| `bin/tests/test_hook_estado_e_a_coluna.sh:51`, `bin/tests/test_hook_estado_e_a_coluna.sh:59` | **Enumera** `ok` e `parado`; marca vermelho se um caso passar a dar `superado`. |
+| `bin/tests/test_hook_stop_borda.sh:150`, `bin/tests/test_hook_stop_borda.sh:155`, `bin/tests/test_hook_stop_borda.sh:364` | **Enumera** `ok` e `parado` em 11 casos. Também compara a presença entre andáveis com o `ok` esperado. O caso do handoff só exige que o ID parado fique fora do topo publicado. |
+| `bin/tests/test_hook_parei_trava_o_item_em_curso.sh:40`, `bin/tests/test_hook_parei_trava_o_item_em_curso.sh:80` · `bin/tests/test_hook_parei_com_andavel.sh:42` | **Comparam com `ok`** na guarda da fixture de O261. Qualquer outro valor faz a guarda falhar. |
+| `bin/tests/test_raias_viva.sh:66`, `bin/tests/test_raias_viva.sh:72`, `bin/tests/test_raias_viva.sh:82` | Lê **indiretamente** via `defeito_raias`. Fixa `ausente` e `parado` em prefixos de mensagens e exige resultado vazio nos casos frescos. No BACKLOG da cópia, qualquer defeito retornado dá vermelho, inclusive `RAIAS VELHAS` por `superado`. |
+| `bin/tests/test_rc_sem_colher.sh:689`, `bin/tests/test_rc_sem_colher.sh:708`, `bin/tests/test_rc_sem_colher.sh:983` | Lê **indiretamente** pela CLI. Fixa `ausente` e `parado` nas mensagens com RC `1`, testa árvore e HEAD e verifica que aceitar apenas `ok` faz diferença. Quebra se mudar o valor esperado nessas fixtures. |
+| `bin/tests/test_hook_le_o_marcador.sh:58`, `bin/tests/test_hook_le_o_marcador.sh:66`, `bin/tests/test_hook_le_o_marcador.sh:90`, `bin/tests/_saida_do_stop.sh:9`, `bin/tests/test_interrompidas_estado.sh:44` | Exercitam leitores **sem fixar o vocabulário**. O primeiro confere mensagens e fila vazia. O segundo confere contadores e campos da lista de interrompidas. |
+
+Os trechos Python de `test_hook_estado_e_a_coluna.sh` e `casos_superado` de `test_hook_stop_borda.sh` passaram em leitura. A execução integral dos selos [nao verificado]. `bin/tests/test_hook_estado_e_a_coluna.sh:31`, `bin/tests/test_hook_stop_borda.sh:127`
+
+## 03/12 22:04 · sessao c0f8468c0145 · TELA-VOLTA-AO-CONTEXTO · construtor · origem=Code
+
+`destino_volta` agora aceita somente caminhos absolutos internos, como `/rota/?mes=11#fila`, e aplica a mesma regra ao destino padrão. As duas pontas da WebView passaram a usar o juiz registrado. `app/core/respostas.py:38`, `app/core/respostas.py:57`, `app/core/juizes.py:761`
+
+| Porta | Antes no HEAD | Depois e contraexemplo |
+|---|---|---|
+| WebView, entrada | `app/core/views.py:1274` validava por conta própria | `app/core/views.py:1273` manda `relativo/sem/barra` ao juiz e recebe `/`. |
+| WebView, emissão do token | `app/api/views.py:3047` validava por conta própria | `app/api/views.py:3046` usa o mesmo juiz. O destino padrão emitido é `/?app=1`. `app/api/views.py:3059` |
+| Console e sininho | `app/comunicados/views.py:97` aparava espaços antes de chamar o juiz | `app/comunicados/views.py:98` entrega o candidato sem aparar. ` /rota/` cai no padrão nas duas portas. `app/comunicados/views.py:123`, `app/comunicados/views.py:221` |
+
+O censo antes e depois também encontrou a tag `voltar`, ciência e confirmação de comunicados, o fio de chamados, a prévia de HE e `resposta_acao`, inclusive a leitura de `HTTP_REFERER`. Essas portas já chamavam o juiz e agora herdam a regra estrita. O template do botão renderiza a URL resolvida. `app/core/templatetags/nav_extras.py:41`, `app/comunicados/views.py:43`, `app/comunicados/views.py:62`, `app/chamados/views.py:687`, `app/ponto/views.py:728`, `app/core/respostas.py:142`, `app/templates/core/_voltar.html:6`
+
+**RED.** No ensaio isolado com dublês de Django e DRF, os sete testes novos falharam contra o HEAD `632108ecc`, com 37 falhas de subteste e zero erros. Os sete passaram com a cura. A URL com esquema no próprio host, o espaço inicial e a segunda barra codificada produziram RED no juiz, na tag e em Comunicados. As duas pontas da WebView também falharam com caminho relativo, barras codificadas sem `/` inicial e tabulação. `app/core/tests/test_destino_volta.py:16`, `app/core/tests/test_destino_volta.py:35`, `app/core/tests/test_destino_volta.py:54`, `app/core/tests/test_destino_volta.py:80`
+
+**Mutantes.** Remover separadamente a exigência da barra inicial, o bloqueio de duas barras, o bloqueio da barra invertida, a verificação de controles ou a decodificação do caminho fez os sete testes voltarem a falhar no ensaio. Restaurar o validador local de cada ponta da WebView fez falhar seu teste específico. Reintroduzir o `.strip()` do console fez falhar o teste do console e do sininho. `app/core/respostas.py:38`, `app/core/tests/test_destino_volta.py:54`, `app/core/tests/test_destino_volta.py:69`, `app/core/tests/test_destino_volta.py:93`
+
+O Ruff 0.17.4 passou com o `ruff.toml` da raiz. O runner Django parou na importação de `django.core`, portanto a suíte pelo framework, os testes com banco e o Chromium seguem [nao verificado]. Dos oito testes antigos executados com dublês, dois falharam porque exigem aceitar URLs com esquema no próprio host. As asserções foram preservadas. A entrega ficou no diff da cópia, sem commit, conforme a proibição do brief e a permissão de somente leitura de `.git`. `app/ruff.toml:3`, `app/manage.py:11`, `app/core/tests/test_volta_ao_contexto.py:52`, `app/core/tests/test_volta_comunicados.py:19`
+
+C5-TELA: commit=sem_commit portas_migradas=2 red_novos=7 red_caem_no_head=7 testes_rodados=15 [nao verificado]
 
 ## 03/12 21:51 · sessao a364c2d3d1dc · RAZAO-DA-SOBRA · construtor · origem=Code
 
@@ -719,65 +856,4 @@ PY
 
 IMPACTO-RETENCAO: leitores=39 dinheiro=0 so_retencao=39 | fonte: app/ponto/services/fechamento.py:1126
 
-## 03/12 20:41 · sessao 77c18066ec8b · TELA-VOLTA-AO-CONTEXTO · construtor · origem=Code
-
-A c4 tem três curas na cópia de trabalho. A entrega ficou sem commit porque o brief também proíbe `git commit` e `.git` está em modo somente leitura. [nao verificado]
-
-1. **Templates.** O `rg -n` em `templates/` encontrou seis ocorrências de `request.GET.voltar` ou `request.GET.next` na c3, em quatro arquivos. Fechamento e Folha usavam o valor no `href`, inclusive com `javascript:void(0)`. Ausências e Vínculos liam o valor para decidir se exibiam o botão. Os quatro agora usam `{% voltar %}` para resolver o destino. A Folha continua enviando `voltar=/folha/` ao Fechamento. O selo ficou vermelho na c3, passou na c4 e voltou a falhar ao restaurar, um por vez, os quatro leitores antigos. [Fechamento:6](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/templates/ponto/fechamento.html:6) · [Folha:5](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/templates/folha/index.html:5) · [Folha:35](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/templates/folha/index.html:35) · [Ausências:32](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/templates/ponto/ausencias.html:32) · [Vínculos:22](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/templates/colaboradores/vincular.html:22) · [Selo:172](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/core/tests/test_selo_volta_ao_contexto.py:172) [nao verificado]
-2. **Comunicados.** Ciência, confirmação, console e salvamento do sininho usam `destino_volta`. Os testes cobrem `javascript:void(0)`, `//externo.invalid/rota/`, o marcador legado `chamados` e um destino local com filtros e âncora. Na c3, a regra paralela descartava uma URL absoluta do próprio host e o console repassava os candidatos crus. Os três testes ficaram vermelhos na c3. Na c4, falharam com os mutantes que devolveram `next` cru na ciência ou na confirmação, repassaram `voltar` cru ao formulário ou recolocaram `voltar` cru na query do sininho. Os outros leitores são os formulários de Ciência e do Console. [Views:43](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/comunicados/views.py:43) · [Views:62](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/comunicados/views.py:62) · [Views:94](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/comunicados/views.py:94) · [Views:222](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/comunicados/views.py:222) · [Ciência:10](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/templates/comunicados/ciencia.html:10) · [Console:17](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/templates/comunicados/console.html:17) · [Testes:19](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/core/tests/test_volta_comunicados.py:19) [nao verificado]
-3. **Terminologia.** As duas docstrings agora dizem “padrão” e o teste termina em `_no_padrao`. Os templates que passam o argumento público `fallback=` continuam usando essa assinatura. [respostas.py:58](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/core/respostas.py:58) · [nav_extras.py:11](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/core/templatetags/nav_extras.py:11) · [nav_extras.py:39](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/core/templatetags/nav_extras.py:39) · [Teste renomeado:99](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/core/tests/test_volta_ao_contexto.py:99) [nao verificado]
-
-**Verificação local.** Passaram dois testes do selo no `unittest` e três testes de Comunicados em execução isolada com adaptadores de teste. O Ruff 0.17.4 disponível localmente passou nos seis arquivos Python tocados com o `ruff.toml` da raiz. O ambiente carece de `django.test` e `django.conf`. A execução integral dos testes de volta, o censo de rotas pelo Django e o smoke do sininho ficaram [nao verificado]. A certificação fica com o Code e o Opus. [Selo:172](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/core/tests/test_selo_volta_ao_contexto.py:172) · [Testes de Comunicados:5](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/core/tests/test_volta_comunicados.py:5) · [ruff.toml:4](/home/ronald/wt-codex-tela-volta-ao-contexto-184835/app/ruff.toml:4) [nao verificado]
-
-C4-TELA: commit=sem_commit curas=3 testes_rodados=5 [nao verificado]
-
-## 03/12 20:37 · sessao 1dd5ccc6c0a5 · ESCALA-NAO-DESCREVE · leitura · origem=Code
-
-**Os sete caídos são OBRA.** Rodei os seis testes estáticos isoladamente, com os arquivos de cada revisão em memória. Todos passaram na base `6df340d414d699f4266f81defb8aa9669fff7614` e reproduziram as falhas no HEAD `2834a9100`. Para o mutante, executei a montagem real nas duas revisões. O alvo encaixou na base e a montagem falhou no HEAD. O cenário completo da troca à meia-noite ficou [nao verificado]. [app/colaboradores/tests/test_feriado_matriz_p1.py:80](/home/ronald/wt-codex-escala-nao-descreve-144940/app/colaboradores/tests/test_feriado_matriz_p1.py:80)
-
-1. **`test_MUTANTE_editar_perde_o_dia_morre` — OBRA.** A obra passou a calcular `hoje` em `editar_dia` e a despachá-lo como `hoje=hoje`. O mutante ainda procura o trecho literal com `hoje=timezone.localdate(agora)` e falha na montagem. **Cura:** atualizar a âncora para `hoje=hoje` e manter a substituição por `hoje=timezone.localdate()` no despacho, preservando a exigência de que o cenário mate o mutante. [app/ponto/portas/celula.py:666](/home/ronald/wt-codex-escala-nao-descreve-144940/app/ponto/portas/celula.py:666) [app/ponto/portas/celula.py:698](/home/ronald/wt-codex-escala-nao-descreve-144940/app/ponto/portas/celula.py:698) [app/colaboradores/tests/test_feriado_matriz_p1.py:67](/home/ronald/wt-codex-escala-nao-descreve-144940/app/colaboradores/tests/test_feriado_matriz_p1.py:67) [app/colaboradores/tests/test_feriado_matriz_p1.py:199](/home/ronald/wt-codex-escala-nao-descreve-144940/app/colaboradores/tests/test_feriado_matriz_p1.py:199) [nao verificado]
-
-2. **`test_a_lista_so_encolhe` — OBRA.** A obra congelou o relógio em `test_bug136_plano_em_lote_relavra.py` e `test_torneira_folgas.py`. Os dois arquivos saíram do censo de relógio solto e ficaram na lista. **Cura:** remover as duas entradas de `testes_sem_relogio.txt`. [app/escala/tests/test_bug136_plano_em_lote_relavra.py:69](/home/ronald/wt-codex-escala-nao-descreve-144940/app/escala/tests/test_bug136_plano_em_lote_relavra.py:69) [app/escala/tests/test_torneira_folgas.py:37](/home/ronald/wt-codex-escala-nao-descreve-144940/app/escala/tests/test_torneira_folgas.py:37) [app/core/tests/testes_sem_relogio.txt:267](/home/ronald/wt-codex-escala-nao-descreve-144940/app/core/tests/testes_sem_relogio.txt:267) [app/core/tests/testes_sem_relogio.txt:292](/home/ronald/wt-codex-escala-nao-descreve-144940/app/core/tests/testes_sem_relogio.txt:292) [app/core/tests/test_selo_teste_sem_relogio.py:72](/home/ronald/wt-codex-escala-nao-descreve-144940/app/core/tests/test_selo_teste_sem_relogio.py:72)
-
-3. **`test_o_censo_e_a_lista_congelada_nos_dois_sentidos` — OBRA.** `_vinculos_do_mes` reescreve em SQL os limites da vigência. O selo exige zero cópias. **Cura:** estender `q_vinculo_cobre_a_data` para aceitar o fim da janela e usá-la na view, preservando o `QuerySet` e `COPIAS` vazio. [app/escala/views_plano_folgas.py:61](/home/ronald/wt-codex-escala-nao-descreve-144940/app/escala/views_plano_folgas.py:61) [app/escala/alimentacao.py:219](/home/ronald/wt-codex-escala-nao-descreve-144940/app/escala/alimentacao.py:219) [app/escala/tests/test_contract_juiz_escala.py:354](/home/ronald/wt-codex-escala-nao-descreve-144940/app/escala/tests/test_contract_juiz_escala.py:354)
-
-4. **`test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit` — OBRA.** A documentação de `calcular_devido` deslocou em duas linhas os sítios B1 de `_so_a_data` e `recalcular_fechamento_mes`. **Cura:** registrar no mesmo commit as duas entradas de `LINHAS_REGISTRADAS`: `[1716]` e `[762, 764, 770, 790, 861, 900, 946, 958]`, respectivamente. [app/ponto/services/fechamento.py:550](/home/ronald/wt-codex-escala-nao-descreve-144940/app/ponto/services/fechamento.py:550) [app/ponto/services/fechamento.py:1716](/home/ronald/wt-codex-escala-nao-descreve-144940/app/ponto/services/fechamento.py:1716) [app/core/tests/test_medida_turno_do_par.py:333](/home/ronald/wt-codex-escala-nao-descreve-144940/app/core/tests/test_medida_turno_do_par.py:333) [app/core/tests/test_medida_turno_do_par.py:566](/home/ronald/wt-codex-escala-nao-descreve-144940/app/core/tests/test_medida_turno_do_par.py:566) [nao verificado]
-
-5. **`test_a_classificar_publicado_sem_entrar_como_criterio_amplo` — OBRA.** `localdate(agora)` acrescentou `plano_folgas_aplicar` e `plano_folgas_toggle` ao censo `B2_menos_B1`. **Cura:** registrar os dois nomes em `CLASSIFICAR['B2_menos_B1']` no mesmo commit, mantendo os critérios e os contadores. [app/escala/views_plano_folgas.py:166](/home/ronald/wt-codex-escala-nao-descreve-144940/app/escala/views_plano_folgas.py:166) [app/escala/views_plano_folgas.py:238](/home/ronald/wt-codex-escala-nao-descreve-144940/app/escala/views_plano_folgas.py:238) [app/core/tests/test_medida_turno_do_par.py:364](/home/ronald/wt-codex-escala-nao-descreve-144940/app/core/tests/test_medida_turno_do_par.py:364) [app/core/tests/test_medida_turno_do_par.py:572](/home/ronald/wt-codex-escala-nao-descreve-144940/app/core/tests/test_medida_turno_do_par.py:572) [nao verificado]
-
-6. **`test_MORDE_nenhuma_escrita_de_celula_fora_da_porta` — OBRA.** A prévia instancia `CelulaDia(...)` em memória, e o censo conta o próprio construtor como operação `nova`. **Cura:** passar a `minutos_previstos_do_dia` um `SimpleNamespace` com `escala_geradora_id=ec.pk`, `trabalha` e `dna`. A allowlist fica vazia. [app/escala/folgas.py:766](/home/ronald/wt-codex-escala-nao-descreve-144940/app/escala/folgas.py:766) [app/core/censo_escritas.py:536](/home/ronald/wt-codex-escala-nao-descreve-144940/app/core/censo_escritas.py:536) [app/escala/alimentacao.py:269](/home/ronald/wt-codex-escala-nao-descreve-144940/app/escala/alimentacao.py:269) [app/escala/utils.py:2314](/home/ronald/wt-codex-escala-nao-descreve-144940/app/escala/utils.py:2314) [app/ponto/tests/test_chokepoint_celula_gate.py:22](/home/ronald/wt-codex-escala-nao-descreve-144940/app/ponto/tests/test_chokepoint_celula_gate.py:22)
-
-7. **`test_d2_ato_de_linha_do_tempo_declara_que_substitui` — OBRA.** `_relavrar_folgas_corrigidas` acrescenta o 14º chamador de `regenerar_futuras_do_cadastro`. O teste isolado passou com 13 na base e caiu com `14 != 13` no HEAD. **Cura:** declarar `substitui_dono=False` no novo chamador e registrá-lo nominalmente no D2 como evento de atributo, atualizando a igualdade exata para 14 e preservando a checagem dos atos de linha do tempo. [app/escala/folgas.py:447](/home/ronald/wt-codex-escala-nao-descreve-144940/app/escala/folgas.py:447) [app/ponto/services/cadastro_futuro.py:28](/home/ronald/wt-codex-escala-nao-descreve-144940/app/ponto/services/cadastro_futuro.py:28) [app/ponto/tests/test_cadastro_futuro_c5b.py:148](/home/ronald/wt-codex-escala-nao-descreve-144940/app/ponto/tests/test_cadastro_futuro_c5b.py:148) [app/ponto/tests/test_cadastro_futuro_c5b.py:171](/home/ronald/wt-codex-escala-nao-descreve-144940/app/ponto/tests/test_cadastro_futuro_c5b.py:171) [nao verificado]
-
-TRI-C3: obra=7 base=0 flake=0 | cura: âncora P1, lista do relógio, vigência canônica, linhas B1, CLASSIFICAR, prévia sem ORM, registro D2
-
-## 03/12 20:33 · sessao 94e0baf8195a · ABONO-X-SAIDA-ANTECIPADA · leitura · origem=Code
-
-Os sete pares são **OBRA_PELA_LEI** no campo `minutos_abonados` da grade. São seis reduções a zero e um aumento de 0 para 185 minutos, no colab 288. `dias.txt:16`, `dias.txt:17`, `dias.txt:22`, `dias.txt:23`, `dias.txt:31`, `dias.txt:41`, `dias.txt:42` · [app/escala/utils.py:1299](/home/ronald/wt-codex-abono-pouso-144436/app/escala/utils.py:1299) · [app/escala/utils.py:2161](/home/ronald/wt-codex-abono-pouso-144436/app/escala/utils.py:2161) [nao verificado]
-
-### Lei escrita
-
-- **JUSTIFICATIVA-COMPLETA-ATE-O-PREVISTO** manda pagar, mediante justificativa aprovada, o que falta para o trabalhado chegar ao previsto, contando inclusive os pares fechados anteriores. O teto da parcial na grade é o período cadastrado. O corte está em `d50207bfa:app/docs/CORTES.md:558` e na linha 563 da árvore do DIFF. [app/docs/CORTES.md:563](/home/ronald/wt-codex-abono-pouso-144436/app/docs/CORTES.md:563) · [app/docs/PROMPTS.md:3086](/home/ronald/wt-codex-abono-pouso-144436/app/docs/PROMPTS.md:3086)
-- **ABONO-FECHA-0312-1025 (1)(b)** manda que a saída do recorte seja a de `realizado_dos_turnos`. O mesmo aval aprova o escopo C1–C6. C2 cobre expressamente a parcial paga com uma única entrada em aberto e zero realizado. **ABONO-AMPLIA-0312-2005** exige que cada mudança decorra da regra. [app/docs/PROMPTS.md:3411](/home/ronald/wt-codex-abono-pouso-144436/app/docs/PROMPTS.md:3411) · [app/escala/tests/test_abono_parcial_sem_par_fechado.py:53](/home/ronald/wt-codex-abono-pouso-144436/app/escala/tests/test_abono_parcial_sem_par_fechado.py:53) · [app/docs/PROMPTS.md:3442](/home/ronald/codex_ws/d47924c9c9310f71ab16ab797856f4c8e34012d4/app/docs/PROMPTS.md:3442)
-
-### De onde saem os minutos
-
-Nos sete registros, `saida_real=null`. A entrada solta deixa o turno aberto. `realizado_dos_turnos` ainda pode entregar em `bordas` a saída do último par fechado que contou. Com apenas uma entrada, o realizado é zero e a lista de bordas fica vazia. A grade pede essa lista quando há parcial paga com período e, se houver trabalho contado, recorta pelo primeiro e pelo último timestamp entregues. [app/ponto/turnos.py:609](/home/ronald/wt-codex-abono-pouso-144436/app/ponto/turnos.py:609) · [app/ponto/turnos.py:737](/home/ronald/wt-codex-abono-pouso-144436/app/ponto/turnos.py:737) · [app/ponto/turnos.py:778](/home/ronald/wt-codex-abono-pouso-144436/app/ponto/turnos.py:778) · [app/escala/utils.py:2126](/home/ronald/wt-codex-abono-pouso-144436/app/escala/utils.py:2126) · [app/escala/utils.py:2145](/home/ronald/wt-codex-abono-pouso-144436/app/escala/utils.py:2145) [nao verificado]
-
-O antes rotulava a parcial como `ausencia` e, por esse rótulo, `dia_pago.py` abonava `previsto − min(realizado, previsto)`. Essa conta reproduz os seis valores positivos do anexo e dispensa qualquer saída posicional ou fabricada. Na obra, a parcial sem período gera zero no campo de abono da grade. O crédito por minutos declarados tem caminho próprio. A parcial de efeito `desconta` fica fora do universo pago. `dia_pago.py` lê o valor explícito da grade e reserva a conta do saldo para ausência integral. [app/escala/utils.py antes:1262](/home/ronald/codex_ws/d47924c9c9310f71ab16ab797856f4c8e34012d4/app/escala/utils.py:1262) · [app/ponto/services/dia_pago.py antes:428](/home/ronald/codex_ws/d47924c9c9310f71ab16ab797856f4c8e34012d4/app/ponto/services/dia_pago.py:428) · [app/escala/utils.py:1259](/home/ronald/wt-codex-abono-pouso-144436/app/escala/utils.py:1259) · [app/escala/utils.py:1299](/home/ronald/wt-codex-abono-pouso-144436/app/escala/utils.py:1299) · [app/ponto/services/credito_parcial.py:35](/home/ronald/wt-codex-abono-pouso-144436/app/ponto/services/credito_parcial.py:35) · [app/ponto/services/credito_parcial.py:41](/home/ronald/wt-codex-abono-pouso-144436/app/ponto/services/credito_parcial.py:41) · [app/ponto/services/dia_pago.py:431](/home/ronald/wt-codex-abono-pouso-144436/app/ponto/services/dia_pago.py:431)
-
-### Veredito por dia
-
-| Colab e data | Saída que o realizado conta | Antes → obra, em minutos | Veredito e prova |
-|---|---|---|---|
-| 349 · 2026-10-07 | S **12:59:18.183** do par fechado. E 13:53 fica aberta. | **440 − 357 = 83 → 0**. A parcial tem efeito `desconta`. | **OBRA_PELA_LEI** `app/docs/CORTES.md:350` · `dias.txt:16` |
-| 354 · 2026-10-19 | Nenhuma. Só E 14:16. | **480 − 0 = 480 → 0**. Declaração sem período. | **OBRA_PELA_LEI** `app/docs/PROMPTS.md:3086` · `dias.txt:17` |
-| 905 · 2026-10-16 | Nenhuma. Só E 13:00. | **660 − 0 = 660 → 0**. Atestado do dia sem período. | **OBRA_PELA_LEI** `app/docs/PROMPTS.md:3086` · `dias.txt:22` |
-| 42 · 2026-10-22 | S **11:00:14.660** do par fechado. As batidas de 12:12 e 13:29 são entradas. | **528 − 221 = 307 → 0**. Declaração sem período. | **OBRA_PELA_LEI** `app/docs/PROMPTS.md:3086` · `dias.txt:23` |
-| 288 · 2026-10-30 | Nenhuma. Só E 18:22. | **0 → 185**. Com zero realizado, o atestado **18:56–22:01** cabe inteiro no trecho previsto **17:00–23:00**. São 185 minutos, abaixo do saldo de 660. O anexo mostra `antes_chave=false`. A linha de grade consumida pelo antes está [nao verificado]. | **OBRA_PELA_LEI** `app/docs/PROMPTS.md:3411` · `app/docs/CORTES.md:563` · `app/escala/utils.py:2145` · `dias.txt:31` |
-| 892 · 2026-11-09 | S **12:02:29.876** do par fechado. E 12:59 fica aberta. | **660 − 317 = 343 → 0**. A parcial tem efeito `desconta`. | **OBRA_PELA_LEI** `app/docs/CORTES.md:350` · `dias.txt:41` |
-| 936 · 2026-11-04 | Última S contada **13:19:04.273**. E 19:00 fica aberta. | **720 − 244 = 476 → 0**. Declaração sem período. | **OBRA_PELA_LEI** `app/docs/PROMPTS.md:3086` · `dias.txt:42` |
-
-DIA-C21: obra_pela_lei=7 antes_pela_lei=0 lei_nova=0 | prova: app/docs/PROMPTS.md:3411
-
-_10072 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10075 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
