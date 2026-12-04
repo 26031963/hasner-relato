@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 02:11** · publicado em **04/12/2026 02:12** (UTC-3)
+> Ultima resposta processada: **04/12/2026 02:16** · publicado em **04/12/2026 02:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 02:16 · sessao f4b0faf37175 · INVENTARIO-GERADOR · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: tratar EIO na validação da nascente da ETIQUETA e distinguir tabela auxiliar de retomada da grade | onde: bin/gerar_inventario.py:234, bin/placar_grade.py:103
+
+Os dois casos exatos do ver_c3 passaram nas sondas em memória. Suíte, DIFF DP, lista, `nascentes.md`, grade e foto de ensaio deram **75**, com diagnóstico da fonte e retenção simulada de bytes e mtimes, tanto para `EIO` em `stat` quanto para `ENOENT` em `stat` seguido de `EIO` em `lstat`. Links quebrados simulados também deram 75. Na grade da cópia usada como grade atual e como foto, linha em branco e texto avulso antes de `TIPO-NA-FONTE` deram **75**, com rejeito na linha 104. O gerador usa o mesmo `ler_linhas` do PLACAR para ambas as entradas. [bin/gerar_inventario.py:100] [bin/gerar_inventario.py:131] [bin/gerar_inventario.py:144] [bin/gerar_inventario.py:314] [bin/gerar_inventario.py:424] [bin/placar_grade.py:69] [bin/tests/test_inventario_gerador.sh:386] [app/docs/GRADE-MESTRA.md:104] [nao verificado]
+
+1. **Uma fonte obrigatória ainda escapa do rc 75.** Injetei `EIO` em `stat` de `app/ponto/janelas.py`, referenciado por uma ETIQUETA da cópia. A chamada real de `ler_casos` saiu com **rc 1 e traceback**. A pré-checagem em `resolve()`/`is_file()` antecede `ler_texto`, por onde passaria o tratamento de metadados. A falha ocorre antes da promoção. [app/folha/tests/test_inventario_folha.py:294] [bin/gerar_inventario.py:234] [bin/gerar_inventario.py:552] [bin/gerar_inventario.py:574]
+2. **Tabela auxiliar legítima gera falso rejeito.** Duas seções com cabeçalho de obras repetido e EOF sem linha em branco deram **2 obras e zero rejeitos**. Mantive essas duas seções e acrescentei, após uma linha em branco, a tabela válida `| métrica | valor |`, `|---|---|`, `| linhas | 1 |`, também sem linha em branco no EOF. A c3 leu as duas obras com zero rejeitos. A c4 emitiu `métrica: tabela interrompida`, e o inventário devolveu **75** tanto na grade quanto na foto. O primeiro cabeçalho auxiliar é confundido com uma retomada da tabela de obras. [bin/placar_grade.py:81] [bin/placar_grade.py:91] [bin/placar_grade.py:103] [bin/gerar_inventario.py:314] [bin/gerar_inventario.py:424]
+
+**Compatibilidade em bytes.** Comparei em memória a c4 com a c3 reconstruída pela reversão do delta fornecido, fixando hora e SHA. Todos os pares tiveram rc 0, stderr vazio e igualdade byte a byte. Rodei também as asserções Bash do selo do PLACAR com as fixtures em memória. As 16 chamadas da CLI e os 17 arquivos de ensaio coincidiram entre as versões. [app/docs/GRADE-MESTRA.md:12] [bin/placar_grade.py:251] [bin/placar_grade.py:259] [bin/tests/test_placar_grade.sh:23] [bin/tests/test_placar_grade.sh:207] [nao verificado]
+
+| Chamada | Arquivo comparado | Stdout comparado |
+|---|---|---|
+| `--placar` e `relato.sh:112` | 5.090 B, SHA-256 `290c97de92cf3c754c6343bc33f7b5aa226a417bf89ca0605752c16d31379da2` | 55 B. [bin/placar_grade.py:291] [bin/relato.sh:112] |
+| `--cabecalho` | 285.572 B, idêntico à grade original, SHA-256 `c83037945c60e95dff165d71e97be63dcfda24d9261c7316bf8f106b77306342` | 58 B. [bin/placar_grade.py:213] |
+| `--conferir` | Mesmos 285.572 B da grade original | 103 B. [bin/placar_grade.py:230] |
+| `test_placar_grade.sh` | 17 arquivos de ensaio idênticos | 502 B, SHA-256 `1d60b403a296a0fd6687ad8cefd774ccf413cea49648b4b8a6a1fbbe5cf6b6fa`. [bin/tests/test_placar_grade.sh:220] |
+
+**Mutantes e LEI-AKITA.** Os dois mutantes caíram pelo comportamento, em ensaios isolados. Tratar `modo is None` como ausência e remover o `nao.append` produziram, cada um, **`(0, False)`** diante da asserção **`(75, True)`**. O delta fornecido acrescenta **zero cláusulas `except`** e três usos de `suppress`. A linha do corpo traz os seis campos exigidos, e `padrao=n/a (instrumento)` passou no predicado do selo para os três caminhos do delta. [bin/gerar_inventario.py:104] [bin/placar_grade.py:103] [bin/tests/test_inventario_gerador.sh:144] [bin/tests/test_inventario_gerador.sh:386] [bin/tests/test_inventario_gerador.sh:400] [corpo.txt:5] [CLAUDE.md:57] [bin/tests/test_lei_akita.sh:337] [nao verificado]
+
+Vínculo da cópia com os objetos Git, foto oficial de 17/11, produção e reexecução integral do selo do INVENTARIO-GERADOR nesta verificação [nao verificado].
 
 ## 04/12 02:11 · sessao ea99fb85cbe7 · INVENTARIO-GERADOR · construtor · origem=Code
 
@@ -339,12 +361,4 @@ A primeira casa da grade sustenta `censo` para `+` ou `~`, com a referência da 
 - Leitores registrados de `lista.md` incluem R1, a sonda de R1 e T2. Leitor automático anterior [nao verificado]. [app/docs/RELATO.md:16456,17251,17254] [app/docs/BACKLOG.md:2304,2314]
 - O `r.md` nominal está fora das raízes autorizadas e sob `logs/`, ignorado pelo Git. O selo pode materializar fixtures num temporário sob `bin/`, usando nomes que escapem dos padrões `logs/` e `*.log`. [.gitignore:10,53]
 
-## 04/12 01:00 · sessao 1615fb93e1a9 · - · - · origem=Ronald (tmux)
-
-- **Suíte** — fonte canônica por caso `[nao verificado]`. A pista oferece recibo e log do job solicitado. O pouso grava provas em temporário e o recorte publica no stdout. A C3 e a inteira10 registram totais históricos. [bin/suite.sh:569] [bin/suite.sh:643–675] [app/docs/RELATO.md:840] [app/docs/RELATO.md:16371] [nao verificado]
-- **DIFF DP** — fonte canônica com formato consumível `[nao verificado]`. O comparador anterior foi superado e o laudo da competência 10 aparece identificado como diagnóstico histórico. [app/docs/PROMPTS.md:3174] [app/docs/RELATO.md:16475] [app/docs/RELATO.md:16481]
-- **Preservação** — `logs/INVENTARIO/lista.md` contém Q1–Q7 e três classes de achados. `logs/INVENTARIO/nascentes.md` contém X1/X2 integrais. Os conteúdos literais na cópia estão `[nao verificado]`. [app/docs/RELATO.md:16456]
-- **Dono** — a bateria liga achados por âncora à tabela canônica da FILA. Sete linhas declaram `ESTRUTURA`; a etiqueta do teste contém quatro campos sem dono. [app/docs/FILA.md:17–25] [app/folha/tests/_inventario_c3_mutantes.py:22–26] [app/folha/tests/_inventario_c3_mutantes.py:124–145] [nao verificado]
-- **Foto de 17/11** — `fbc5c76ced33bf25943f3a5bc78ebff257d68c56:app/docs/GRADE-MESTRA.md` disponibiliza estados canônicos por meio de leitura local com `git show`; três estados anteriores conferem com as anotações da grade atual. [app/docs/GRADE-MESTRA.md:38–40] [app/docs/GRADE-MESTRA.md:127–129] [app/docs/RELATO.md:4394]
-
-_10116 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10117 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
