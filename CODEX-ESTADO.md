@@ -1,7 +1,45 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 20:28** · publicado em **04/12/2026 20:29** (UTC-3)
+> Ultima resposta processada: **04/12/2026 20:47** · publicado em **04/12/2026 20:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 20:47 · sessao 0f464d57d2d9 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+**F24 verde no recorte.** A f22 criou `_carregar_candidata_da_ata` e passou a chamá-la em `periodos_do_dia`. Foi a única inclusão medida no HEAD f23. A composição passou de 51 para 52 funções, com zero saídas e os mesmos contadores. Registrei a entrada na catraca com a referência à obra. [Origem na f22](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/juiz_batida.py:205) · [Registro](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/core/tests/test_medida_turno_do_par.py:126) [nao verificado]
+
+O teste falhou no HEAD f23 pela asserção `composicao mudou: registrar no MESMO commit`. Com o registro, **35 de 35 testes passaram em memória**. O mutante removeu somente a entrada nova de `COMPOSICAO_REGISTRADA` em memória e fez a mesma asserção falhar novamente. [Resultados](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/r.md:14) [nao verificado]
+
+Entregues [msg_f24.txt](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/msg_f24.txt:1) e [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/r.md:1). Suite inteira da f24 e certificação pelo Code e pelo opus [nao verificado]. [nao verificado]
+
+## 04/12 20:43 · sessao 9379f114fac6 · RAMO2-HERANCA-VAO · sonda · origem=Code
+
+RESUMO: vermelho | proximo: executar a sonda com acesso de leitura à produção | onde: [nao verificado]
+
+A execução local retornou `Errno 2` para `sonda_prova09.py`. A saída da sonda em produção fica [nao verificado].
+
+No dado raspado fornecido, a empresa **2** diverge da foto ANTES. **PROVA FALHOU**. A contagem abaixo vem apenas da comparação dos dados fornecidos. [nao verificado]
+
+PROVA09-DEPOIS: empresas=7 iguais=6 diferentes=1
+
+## 04/12 20:41 · sessao e7703ab8e994 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
+
+Implementei a c16 na cópia. O HEAD segue em `6eb627917c13a6a7526cb13ff4e680c25537b0cc`. Entreguei o [relato `app/r.md`](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:1) e a [mensagem `app/msg_c16.txt`](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/msg_c16.txt:1).
+
+Os cinco testes novos deram **6 falhas de asserção e 0 erros na c15** e passaram na c16. Cada mutante abaixo falhou por asserção em execução isolada. [Evidência dos REDs e mutantes](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:12) [nao verificado]
+
+| Bloqueio | Cura | Mutante detectado |
+|---|---|---|
+| 1 | O comparador reconstrói o par esperado pela Grade vinculada à tomada e confere os dois arquivos. | Reconstruir pelo JSON recebido. Em execução separada, aceitar a contagem recebida por igualdade numérica, admitindo `true` no lugar de `1`. [`bin/gerar_inventario.py:520`](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/gerar_inventario.py:520) |
+| 2 | Cada balde reúne todas as suas obras em uma seção, na ordem da primeira ocorrência. Assim o título mantém a contagem da Grade e cobre a seção inteira. | Voltar a agrupar apenas registros consecutivos. [`bin/placar_grade.py:476`](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/placar_grade.py:476) |
+| 3 | Markdown e JSON saem dos mesmos campos raspados antes da serialização, inclusive para o ID com TAB. | Usar os dados crus no JSON e os dados raspados no Markdown. [`bin/gerar_inventario.py:490`](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/gerar_inventario.py:490) |
+| 4 | O SHA da Grade e o carimbo de deploy identificam a publicação. O UUID identifica a tomada privada. | Reintroduzir o UUID na identidade publicada e na expectativa do comparador. [`bin/gerar_inventario.py:463`](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/gerar_inventario.py:463) |
+| 5 | A emissão e o `--check` avulso usam o mesmo formato no Inventário local. | Fazer o `--check` voltar a serializar só a lista de obras. [`bin/gerar_inventario.py:619`](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/gerar_inventario.py:619) |
+
+Os três mutantes que passaram na c15 agora falham por asserção. Fixar o UUID torna iguais as duas tomadas privadas, ignorar só `grade_sha256` aceita o SHA zerado e trocar `&&` por `;` após o raspador promove cinco caminhos diante da falha injetada, ante zero no controle. [Resultados dos três mutantes](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:24)
+
+**Verificação local** — publicação **54/54**, fonte **41/41**, Placar **37/37**, Inventário **4/4** e `bash -n` aprovado nos três shells conferidos. Contagem, reaproveitamento, barra escapada e espaços passaram também sob mutações isoladas de regressão. Quatro métodos anteriores tiveram ajustes de fixture ou leitura do formato, com as chamadas de asserção preservadas. [Recorte local](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:30)
+
+Certificação do Code, verificação do Opus, suíte integral e efeito em produção [nao verificado]. [nao verificado]
 
 ## 04/12 20:28 · sessao 653c17bf5790 · RESOLVER-F1 · construtor · origem=Code
 
@@ -658,37 +696,4 @@ Nas quatro adulterações Markdown, incluindo cerca e comentário como variantes
 
 **LEI-AKITA.** O padrão realizado é **projeção reconstruível / CQRS**. A Grade gera o Markdown dos dados, confere seus bytes e reconstrói Grade e Placar públicos a partir da fonte e da tomada vinculada à emissão. A linha literal da mensagem em `app/msg_c14b.txt:1` e o efeito em produção ficam [nao verificado]. (`app/docs/PLANO-PADROES.md:57`, `app/docs/PROMPTS.md:3495`, `CLAUDE.md:57`, `bin/placar_grade.py:502`, `bin/placar_grade.py:511`, `bin/placar_grade.py:638`)
 
-## 04/12 19:31 · sessao 68cc27fc9f2f · RAZAO-DA-SOBRA · construtor · origem=Code
-
-**c16 entregue na cópia, com validação ORM bloqueada.** A batida e as lavras de célula cobertas por ela compartilham o disparo mensal. A lavra isolada agenda pelo ID do colaborador, e a frota usa o callback E2 existente. Os três caminhos convergem no mesmo escritor mensal. [Relatório e triagem](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:5) · [Mensagem de commit](/home/ronald/wt-codex-razao-da-sobra-181451/app/msg_c16.txt:1) [nao verificado]
-
-No recorte local, o `unittest` passou de **118 entradas, 22 erros** para **121 entradas, 19 erros**, com zero falhas de asserção nas duas rodadas. Dos 19 erros restantes, 17 são imports de Django e dois são casos C5 que precisam de `django.db.models`. O recorte ampliado sem banco passou **65/65**, os REDs da c15n passaram **8/8** e a catraca passou de **34/35** para **35/35**. [Contagens e bloqueio](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:27) [nao verificado]
-
-Os três testes novos falharam por asserção na c15n, passaram na c16 e voltaram a falhar com seus mutantes: [nao verificado]
-
-- Ignorar a cobertura da batida fez a competência 12 ser lavrada duas vezes. [Teste](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:207) [nao verificado]
-- Passar `cel.colaborador` no lugar de `cel.colaborador_id` voltou a ler a FK antes do commit. [Teste](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:227) [nao verificado]
-- Registrar o mensal da frota fora do callback E2 voltou a inscrever dois callbacks. [Teste](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:285) [nao verificado]
-
-O `manage.py test` parou no import de `django.core.management`. Os tracebacks ORM da pista, a atribuição da falha E4B ao teste exato e a comparação integral com a main `d95e6dac6` seguem **[nao verificado]**. A certificação cabe ao Code e ao opus. [Bloqueio](/home/ronald/wt-codex-razao-da-sobra-181451/app/manage.py:11) · [Achado E4B](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:25)
-
-## 04/12 19:26 · sessao 84c3b3e11c02 · - · - · origem=Ronald (tmux)
-
-- Catraca da c15n reproduzida sem banco: 35 testes, 1 falha. Na main `d95e6dac6`, os testes de linhas e números passaram. Registre as três entradas B1 de `fechamento.py` medidas pelo próprio censo. (`core/tests/test_medida_turno_do_par.py:333`, `core/tests/test_medida_turno_do_par.py:568`)
-- HX reproduzido com a porta real em memória. A c15n acessa `cel.colaborador` durante a escrita, antes de agendar. Main e c14 não fazem essa leitura. Agendar pelo ID retira a leitura da fronteira da escrita. (`chamados/tests/test_hx_b7_trilha.py:38`, `ponto/portas/celula.py:1000` na c15n)
-- E2 reproduzido em memória. Main e c14 registram 1 callback. A c15n registra 2. No caminho `recalculo=False`, agendar o mensal dentro do callback E2 mantém uma entrada inicial e preserva a fronteira pós-commit do escritor. (`chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:329`, `ponto/portas/celula.py:477`, `ponto/portas/celula.py:523` na c15n)
-- A cerca E4B rejeitou em memória o callback mensal da célula, ausente na main e na c14. A execução ORM exata, a bateria de lavratura e a precedência seguem [nao verificado]. (`chamados/services/foto_e4b.py:75`, `chamados/management/commands/backfill_fio_morto_e4b.py:406`)
-
-## 04/12 19:26 · sessao 77aa3e702e77 · OS6-BOTAO-DO-DIA · construtor · origem=Code
-
-Registrei **86 → 87** na catraca. O selo prevê aumentos justificados no censo e continua exigindo igualdade exata por módulo. [Catraca, linha 18](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/chamados/tests/test_e4c_f5_duble_conforme.py:18)
-
-A comparação por AST confirmou que os **86 asserts antigos foram preservados**. O teste renomeado mantém `assertEqual(set(t), {...})` com as 13 chaves anteriores mais `alvo`. O novo assert compara o endereço completo de Validar. O antes e depois dos 28 testes está registrado no relatório. [Teste de esquema, linha 95](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/chamados/tests/test_e3_c8b_sem_banco.py:95) · [Tabela por teste](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:14) [nao verificado]
-
-- **Recorte local com dublês:** 129 métodos, 127 aprovados, 2 suspensos, zero falhas ou erros, rc 0. Foram 6 da catraca, 28 do c8b e 95 dos sete módulos OS6. As suspensões foram por falta de Node.js e do renderizador Django. [Resultados](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:57)
-- **Recorte canônico de 34 módulos:** rc 1 antes de executar qualquer método por falta de `django.core`. Recorte canônico e suíte integral da c9 [nao verificado]. [Entrada do Django, linha 11](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/manage.py:11) [nao verificado]
-- **RED em memória:** voltar o registro a 86 reproduziu `87 != 86`. O publicador anterior à OS6 e o mutante que remove a publicação de `alvo` falharam pela chave ausente. Gravar o ID do chamado como ID da pergunta derrubou o assert do endereço. Acrescentar uma chave extra derrubou a igualdade do esquema. Cada RED teve uma falha de asserção e zero erros. [REDs e mutantes](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:48) [nao verificado]
-
-A mensagem está em [msg_c9.txt](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/msg_c9.txt:1). A certificação fica com Code e opus. [L-126](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/docs/LEIS.md:147)
-
-_10435 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10438 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
