@@ -1,3 +1,5 @@
+PAREI: censo-OS6-BOTAO-DO-DIA | espera Codex
+
 PAREI: B3 RAMO2-HERANCA-VAO | espera Ronald -- merge de mao unica armado no B3 (solta so com a palavra do Ronald ou ERRO-BOBO de opus final novo) e depois do pouso da B3-NAO-SEI-TRIAGEM (construtor opus em voo); DINHEIRO (b) antes pronto: diff_frota4 657 x 657, reversao11_c22 rc 0, prova09_c22_antes
 
 PERGUNTA DE DESENHO TELA-LINK-CALENDARIO (13:50; opus final c4 REPROVA, laudo logs/TELA-LINK-CALENDARIO/final_c4/laudo.md; mao unica, B3): (1) a origem do partial (Referer) esta copiada em 6 templates (_busca_arquivados:43, _meus_arquivados:29, modal_fio:725, tabela_chamados:46, _drawer_diagnostico:3, _retrato_o_que_fazer:74) e o juiz destino_volta so le o Referer em core/respostas.py:164 -- a fonte da origem mora no empacotador nav_extras ou no juiz? (2) com foco, painel_gestao (chamados/views.py:728-731) abre a Central em lista filtrada pelo colaborador, sem aviso na tela e sem RED -- fica (regra de tela nova) ou sai? Achados 3 e 4 (prefixo de href em _retrato_o_que_fazer:72; padrao=selo no c3) curam na volta c5. Inteira c4 verde (Ran 18944). Pouso espera a resposta.
@@ -12567,6 +12569,12 @@ Tambem **nao** chamo `aguardando_documento` de defeito: ele e PROJETADO para `TI
 
 ## ALARMES DA ESTEIRA
 
+**04/12 14:04:21 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:e5d8fbebfa (42 car., na trilha privada)
+
+**04/12 14:02:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f62cff3755 (357 car., na trilha privada)
+
+**04/12 13:59:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:520af757e4 (477 car., na trilha privada)
+
 **04/12 13:48:16 disjuntor (NEGOU CHAVE)** -- agente ac6014de27923b5bf -- Bash -- alvo sha1:0b42b65db6 (953 car., na trilha privada)
 
 **04/12 13:46:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:096c5494c9 (138 car., na trilha privada)
@@ -19662,3 +19670,11 @@ LEI-AKITA: origem=recalcular_fechamento (porta unica do FM), testemunha=Fechamen
 - 13:54 colhido E4C-F8-FILA-POS-POUSO porta_c2 (13:53 rc=0): verde -- plano e apply decidem pela GUARDA_COMPETENCIA (releitura sob trava e na cerca), 11/2026 exportada sem guarda chega ao executor, 09/2026 recusada; commit 8984630ee na wt pela sessao (msg do Codex, LEI-AKITA presente).
 - 13:54 DESPACHO E4C-F8-FILA-POS-POUSO ver_c2 -> Codex verificador (delta 390 linhas).
 - 13:56 aval OS6-BOTAO-DO-DIA-0412-1355 registrado (PROMPTS, BACKLOG OBRAS). DESPACHO OS6-BOTAO-DO-DIA: dossie1 (mapa, juiz da porta do dia, censo, 4 RED, contador) -> Codex leitura | construtor -> Codex apos dossie | verificacao final -> opus (mao unica, segmento folha/). Vagas Codex cheias (GRADE c1, F8 ver_c2, SMOKE c16, DIA f14): dossie1 entra na 1a vaga livre (brief pronto em logs/OS6-BOTAO-DO-DIA/dossie1/q.md). B3-NAO-SEI construtor opus parou sem handback -> retomado por mensagem.
+- 13:57 colhido GRADE-FONTE-EM-DADOS c1 rc 3 (INVENTARIO: editou bin/tests/test_placar_grade.sh, lista fechada) -> wt 133346 descartada pelo comando da recusa; c2 relancada em wt nova do HEAD 0a1b59ab1 com PROIBIDO do selo fechado (diff do selo vai ao opus na mesma wt). colhido RESOLVER-F1 inteira_c2 rc 1 FAILED (failures=6, errors=1; rodou copia suja com test_resolver_f1a_grade.py nao versionado) -> DESPACHO RESOLVER-F1 tri_c2 -> Codex leitura (triagem por falha: diff x base, cura na origem).
+- 13:57 colhido SMOKE-CHROMIUM-ENCERRA-0 c16 rc 0 (bloqueia 1 = catalogo Node fica com a sessao), r.md da wt -> c16/r_wt.md, commit 36ba38a5c na wt; mut_c16 lancado (catalogo 28 mutantes + INTACTO, depois verde recortado).
+- 13:59 colhido DIA-DA-BATIDA-JUIZ-UNICO f14 rc 0 verde (prazo de 26 h ancorado na entrada efetiva; r.md da wt -> f14/r_wt.md), commit 838d4cf29 arvore 3377aeee na wt 035615, motor e escala sem diff; DESPACHO DIA ver_f14 -> Codex verificador.
+- 13:59 colhido B3-NAO-SEI-TRIAGEM construtor opus c1: commit bbafef51d arvore 0c89c6fa na wt-opus-b3-nao-sei-132831; RED c1/red.log (3 casos pelo motivo certo), test_disjuntor.sh rc 0 com 9 mutantes novos mortos; test_hook_stop_borda.sh relancado destacado (rc 124 em 1o plano) -> c1/verde_borda.rc. Aberto: Stop (hook_stop_fila1.py:1625, lista fechada, fora de ARQUIVOS) segue lendo so o nao-sei global; ato --triagem-nasce-vazia NAO rodado no vivo (precisa aval); aviso da limpeza 04/12 08:06-08:10 no RELATO: logs da triagem apagados 04/12 08:10 (LOGS-APAGADOS-0412-0840), nada reconstruido de memoria.
+- 14:04 colhido E4C-F8-FILA-POS-POUSO ver_c2/r.rc (14:01 rc=0): bloqueia 3 (selecao do passivo ainda por janela/K6 do credor na origem; RED so por double, nao pela rota real; corrida cerca->commit). DESPACHO E4C-F8-c3: cura -> Codex construtor porta_c3 na wt-codex-e4c-f8-fila-pos-pouso-131838.
+- 14:04 colhido OS6-BOTAO-DO-DIA dossie1/r.rc (14:01 rc=0): bloqueia 1 (pergunta 1: Validar com porta_acao e fila=() sem PK publicado). DECIDIDO PELA LEI LU-01 + L-002 + LEI-AKITA 2 + TELA-JUIZ-DESTINO-0312-2200: a publicacao do C19 expoe a pergunta/ancora que ja sustentou a acao e o botao abre o cartao que o C19 escolhe | contestavel. Perguntas subidas 1, lei nova 0. DOSSIE em logs/OS6-BOTAO-DO-DIA/DOSSIE/. PUXADA OS6-BOTAO-DO-DIA -> vaga (construtor c1, wt-codex-os6-botao-do-dia-140420). Arquivo em comum com a TELA-LINK-CALENDARIO (folha/_retrato_o_que_fazer.html, reprovada por DESENHO, parada): conflito acusado no merge (L-107).
+- 14:04 colhido CLAUDE-MD-ENXUTO-3 inteira_m2/r.rc (14:01 rc=1): Ran 18924 FAILED (failures=2), so smoke de clique Chromium test_MORDE_* (pautas, core); diff da obra so CLAUDE.md/.claude/docs; as mesmas MORDE falham em inteiras de outras obras (ABONO c23b, CRON-87 inteira1, PISTA3-CHROMIUM-SAI inteira11). inteira_m3 relancada no mesmo sha a3e0b5c9.
+- 14:04 colhido opus final SUITE-POR-IMPACTO c11: APROVADO com ERRO-BOBO e APROVA-DIFF guardado=c4e23e1e... (logs/SUITE-POR-IMPACTO/final/aprova_c11.md); os 3 bloqueios do final_c10 curados (c5 reescrito 34d815f67 com LEI-AKITA). Pouso proprio de instrumento depois do push 0412-1336.
