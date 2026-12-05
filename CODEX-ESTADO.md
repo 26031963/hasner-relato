@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 19:35** · publicado em **05/12/2026 19:39** (UTC-3)
+> Ultima resposta processada: **05/12/2026 19:42** · publicado em **05/12/2026 19:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 19:42 · sessao f3c0b1219d7a · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: indicar a API pública equivalente ou autorizar a exposição do predicado no dono do mapa | onde: app/ponto/supra_juiz.py:553
+leis lidas: E4B-CONTRATO-UNICO-0512-1930 no brief, LEI-AKITA em `CLAUDE.md:11`, `CLAUDE.md:22` e `CLAUDE.md:58`, L-061 e L-130 em `app/docs/LEIS.md:95` e `app/docs/LEIS.md:151`, P13 em `app/escala/models.py:1832`, O168 em `app/docs/CORTES.md:522` e RED-CERTO em `app/docs/PROMPTS.md:3224`.
+
+**Parada no item 2.** Executei os dois corpos reais extraídos da cópia, sem Django nem banco. Para `['CODIGO_DESCONHECIDO']`, o leitor atual devolveu `None` e a API pública `derivar_veredito` lançou `ValueError`. Para `['FURO_PARCIAL', 'COBRANCA_SEM_FURO']`, o leitor selecionou `COBRANCA_SEM_FURO` e a API pública devolveu `furo`. Consultar código por código ainda lança a exceção para o desconhecido. Esse dado já tem um teste de retenção e hoje produz `CSF_LAVRA_SEM_CODIGO`. A busca na cópia encontrou a seleção equivalente apenas no leitor que importa `_MAPA_VEREDITO`. `app/escala/models.py:1622`, `app/escala/models.py:1635`, `app/ponto/supra_juiz.py:553`, `app/ponto/supra_juiz.py:609`, `app/ponto/tests/test_o_outbox_celula.py:932`.
+
+### Matriz RED pendente
+
+Os nomes abaixo identificam os casos propostos. Execução contra as bases, a cópia curada e os mutantes [nao verificado].
+
+| Caso | Teste e motivo esperado do RED | Mutante | [nao verificado]
+|---|---|---|
+| col246, empresa 2, 01/11/2026, célula 136215, chamado 36424 | Completar `test_red_1_foto_36424_fecha_pela_lavra_csf` com os marcos `09:00/15:00/16:00/21:00` e as batidas `10:04/15:04/16:06/22:08` do anexo. Em `6621b90a6`, a absolvição genérica para no veredito e a premissa viva deixa o chamado na fila. Cobrar uma transição e uma nota após reentrega. `6621b90a6:app/chamados/reconciliador.py:1170`, `6621b90a6:app/chamados/reconciliador.py:1590`, `app/ponto/tests/test_o_outbox_celula.py:809`, `app/ponto/tests/test_o_outbox_celula.py:890`, `app/ponto/tests/test_o_outbox_celula.py:900`. | Apagar a tentativa CSF do lote ou condicioná-la à morte da premissa. `app/chamados/reconciliador.py:1590`. |
+| Pai O168 por origem e destino | `test_pai_o168_le_a_conversa_inteira`. Conferir os IDs na recusa do pai, inclusive com dia trancado, e a retenção nas portas CSF. Controle já previsto na c23. `app/chamados/models.py:731`, `app/ponto/supra_juiz.py:671`, `app/ponto/supra_juiz.py:715`. | Ler só um lado da conversa ou excluir perguntas de dia trancado. `app/ponto/supra_juiz.py:676`. |
+| Cobrança comum com resposta local, sem destino, com destino morto ou fora do catálogo | `test_conversa_da_cobranca_e_inteira_e_o168_so_alcanca_pais`. Cada variante permanece na lista de CSF. Um destino de furo vivo expõe a extensão indevida do gate da c23. `app/chamados/models.py:739`, `app/ponto/supra_juiz.py:715`. | Restaurar o seletor `no_reconciliar` ou ampliar o O168 a `FURO_MODULES`. `app/ponto/supra_juiz.py:721`, `app/chamados/models.py:739`. |
+| Batida tardia, relavra para `concorde` e resposta em outro dia | Estender `test_RED_A_conversa_sobrevive_a_relavra_e_ao_evento` com destino vivo fora do catálogo. Na c23, o retorno `None` do CSF leva ao gate filtrado, que perde essa resposta. `app/ponto/tests/test_e4b_c12_conversa.py:103`, `app/ponto/services/lastro.py:432`, `app/ponto/supra_juiz.py:721`. | Liberar o lastro quando o CSF retorna `None` sem ler a conversa inteira, ou trocar a união pelo crédito do BUG 31. `app/ponto/services/lastro.py:433`, `app/chamados/juizes.py:2293`. |
+| Validação, materialização e meia-resposta | `test_ato_atualiza_a_conversa_no_mesmo_lote`. Validar e materializar em casos distintos, reler no mesmo lote e conferir texto sem instante e instante sem texto. A leitura do ato é controle da c23. A releitura no mesmo lote é [nao verificado]. `app/chamados/models.py:2063`, `app/ponto/supra_juiz.py:737`. | Usar `respondida_em` cru, ignorar o ato ou reutilizar a leitura anterior ao ato. `app/chamados/models.py:2073`, `app/ponto/supra_juiz.py:738`. |
+| Devolução com evento anterior baixado | `test_RED_B_devolucao_reentrega_dia_do_chamado_com_evento_legado_baixado`. Acordar os dois dias e fechar uma vez. Controle da c23. `app/ponto/tests/test_e4b_c12_conversa.py:165`, `app/chamados/models.py:3819`. | Emitir evento só para a célula da pergunta. `app/chamados/models.py:3829`. |
+| Trabalho vira folga por regeneração ou edição | `test_consulta_antecede_relavra_da_folga`. Exercitar com e sem adesão, verificar a ordem da consulta, a lavra pelo escritor único e a baixa depois da persistência. Na c23, `forcar=True` precede a consulta CSF. `app/chamados/reconciliador.py:1627`, `app/chamados/reconciliador.py:1659`, `app/ponto/portas/celula.py:1097`. | Inverter consulta e despacho, gravar `lavra_csf` por fora ou fechar antes de persistir. `app/chamados/reconciliador.py:1627`, `app/ponto/portas/celula.py:1131`. |
+| Folga com decisão admin ou órfã anterior à reescrita | `test_admin_vence_a_lavra_antiga` e `test_lavra_da_folga_inclui_so_a_legada_na_fila`. Controles da c23 para precedência humana, associação por ID e carimbo, orfandade e exclusão de legada fora da fila. `app/chamados/reconciliador.py:1620`, `app/ponto/supra_juiz.py:567`, `app/ponto/supra_juiz.py:629`, `app/ponto/services/cartorio.py:2194`. | Remover o veto admin ou a guarda de orfandade, aceitar carimbo antigo ou ID alheio, ou incluir legada fora da fila. Mesmos sítios. |
+| Lavra ausente, via inválida, código desconhecido, marco pendente, hoje ou turno aberto | `test_portas_leem_o_mesmo_impedimento_csf`. Variar uma guarda por vez, exigir zero baixa e nota, e manter evento pendente sem consumir tentativa na espera temporal. Na c23, a janela booleana e a consulta avulsa podem classificar a mesma espera com motivos diferentes. `app/ponto/supra_juiz.py:600`, `app/ponto/supra_juiz.py:616`, `app/chamados/reconciliador.py:1555`. | Remover cada guarda isoladamente, apagar o motivo temporal ou baixar o evento no teto. Mesmos sítios. |
+
+### Quem mais lê
+
+- A lista da conversa é lida pelo CSF, pelo gate O168 e pelo contador em `chamados/juizes.py`. O gate da c23 usa o seletor e o contador carrega os IDs da trilha sem filtro explícito de categoria. `app/ponto/supra_juiz.py:631`, `app/chamados/models.py:742`, `app/chamados/juizes.py:2792`.
+- A decisão de execução é lida pelo lote do outbox, pela premissa morta, pelo cartório, pelo comando `supra_juiz`, pelo lastro e pela triagem. O dry de premissa morta ainda usa retenção e `reconciliaria`. `app/chamados/reconciliador.py:1659`, `app/chamados/reconciliador.py:1735`, `app/ponto/services/cartorio.py:1193`, `app/ponto/management/commands/supra_juiz.py:217`, `app/ponto/services/lastro.py:335`, `app/ponto/services/lastro.py:432`, `app/ponto/services/triagem_batida.py:607`, `app/chamados/management/commands/reconciliar_chamados.py:81`.
+
+### Diff e trilha
+
+Diff vazio sobre `bb5b365ac`, conferido com `git diff` e `git status`. A parada ocorreu antes de qualquer edição, inclusive da mensagem `app/msg_c24.txt`. A porta exige ao menos um caminho de entrega além da mensagem. `bin/codex_pergunta.sh:621`, `bin/codex_pergunta.sh:631`.
+
+A restauração isolada do teste de escala também expõe uma incompatibilidade verificável por leitura. O teste de `6621b90a6` procura `cobranca_orfa` e `COBRANCA_ORFA_REGENERACAO` no fonte do comando. Na cópia, o comando delega ao CSF e agrega os motivos devolvidos. Execução do teste restaurado [nao verificado]. `6621b90a6:app/escala/tests/test_cobranca_orfa_regeneracao.py:181`, `6621b90a6:app/escala/tests/test_cobranca_orfa_regeneracao.py:190`, `app/ponto/management/commands/supra_juiz.py:217`, `app/ponto/supra_juiz.py:629`.
+
+O corpo de `8d821f513`, inspecionado com `git show`, registra a recomposição e carece de `OBRA:` e `LEI-AKITA` com `padrao=`. A cobertura da trilha fica pendente para o commit da cura, com `padrao=juiz unico / escritor unico`. `CLAUDE.md:58`, `app/docs/GLOSSARIO.md:12`.
 
 ## 05/12 19:35 · sessao 1ad750dca7f6 · E4B-SCA-25-COBRANCA-INDEVIDA · leitura · origem=Code
 
@@ -1279,11 +1315,4 @@ leis lidas: LEI-AKITA 5 (RED evidenciado, CLAUDE.md:22), LEI-AKITA 8 (medição 
 
 A triagem foi estática. Os smokes escrevem arquivos temporários durante a execução (`app/core/tests/test_smoke_clique_ausencia_efeito.py:152`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:562`). O diff exato usado na `tri_c1w` fica [nao verificado].
 
-## 05/12 18:37 · sessao da941c5b824c · - · - · origem=Ronald (tmux)
-
-- O selo do app em memória passou. O mutante `if False` em `api/views.py:1387` falhou na asserção do card aberto, sem erro de fixture. `api/tests/test_espelho_app_aberto_publicado_sem_banco.py:65`
-- Quatro selos de calendário passaram com a importação pendente de `leitor_celula` suprida em memória. Apagar o recorte HE, retirar a carga compartilhada da grade ou zerar os abertos publicados matou o respectivo mutante por asserção. `ponto/tests/test_razao_sobra_c11_sem_banco.py:73`, `:110`, `:370`, `:400`
-- As fixtures antigas do mensal e da carga isolada precisam de atualização fora dos nove caminhos ou de testemunhas equivalentes dentro deles. A primeira devolve lista em vez de queryset. A segunda omite o carregador canônico exigido pela main. `ponto/tests/test_razao_sobra_fechamento.py:87`, `ponto/services/fechamento.py:812`, `ponto/tests/test_razao_sobra_c11_sem_banco.py:130`, `:141`
-- A suíte Django e os testes ORM ficaram [não verificado]. O ambiente local apresentou apenas o namespace Django, sem `django.template`, e o import de `freezegun` falhou. `requirements.txt:43` [nao verificado]
-
-_10737 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10738 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
