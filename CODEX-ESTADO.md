@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 01:26** · publicado em **05/12/2026 01:29** (UTC-3)
+> Ultima resposta processada: **05/12/2026 01:31** · publicado em **05/12/2026 01:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 01:31 · sessao 5b67ae53f467 · UI-RESCISAO · construtor · origem=Code
+
+Apliquei a cura c1e na cópia. As três ausências da fixture agora registram `self.ator`, e a ausência sem decisão usa `aguardando_decisao`. Declarei a tela **Folha → Rescisão → posição do colaborador**, que exibe **“Fonte do resumo:”**, e publiquei `rescisao.py::posicao` em `B2_menos_B1`, no `CLASSIFICAR` do selo do turno. [Fixture](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/tests/test_rescisao.py:99) · [Leitores](/home/ronald/wt-codex-ui-rescisao-001531/app/relatorios/tests/test_fonte_dos_totais_tem_leitor.py:42) · [Turno](/home/ronald/wt-codex-ui-rescisao-001531/app/core/tests/test_medida_turno_do_par.py:420) [nao verificado]
+
+Antes da cura, os dois censos produziram **39 testes, 2 falhas**. Depois, passaram **3 testes de leitores, 36 de turno e 15 casos do selo do diagrama**, com adaptadores em memória. [Execuções](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:11) · [REDs](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:35) [nao verificado]
+
+O `MUT_SEM_INFORMATIVO` substituiu em memória o iterador de `posicao['informativo']` por `()`. A sonda passou com o código original e falhou com o mutante por falta de **“Furo no espelho”**. A execução pelo GET do Django está [nao verificado]. [Prova do mutante](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:38) [nao verificado]
+
+**MAPA a regenerar pela sessao.** A falta de Django bloqueou a regeneração do par e a execução da matriz de rescisão. [Relato](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:1) · [Mensagem de commit](/home/ronald/wt-codex-ui-rescisao-001531/app/msg_c1e.txt:1) [nao verificado]
 
 ## 05/12 01:26 · sessao c2c6bd0cbda4 · RESOLVER-F1 · leitura · origem=Code
 
@@ -962,24 +972,4 @@ A cópia de leitura é um `git archive` e o `git diff 0a1b59ab1..8c2a8e296` reto
 
 Entregues [r.md](/home/ronald/wt-codex-grade-fonte-em-dados-204253/app/r.md:1) e [msg_c18.txt](/home/ronald/wt-codex-grade-fonte-em-dados-204253/app/msg_c18.txt:1). Suíte integral, certificação pelo Code e pelo verificador, e efeito em produção [nao verificado]. [nao verificado]
 
-## 05/12 00:42 · sessao 2cbd2bcb55f1 · SUITE-POR-IMPACTO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code confere os REDs e Opus alinha a bateria Bash | onde: bin/tests/test_suite_rota_pista.sh:257
-leis lidas: CLAUDE.md:11, :14, :17, :22, :26, :29, :31, :33, :58, :243; app/docs/PROMPTS.md:3258, :3265, :3515.
-
-A suíte Python inteira passou na cópia com **rc 0, `Ran 93 tests`, `OK`**. Na base `29e9f5cef`, os seis REDs deram **rc 1, `Ran 6 tests`, `FAILED (failures=22)`**, com as falhas dos subcasos registradas. Os nove mutantes deram rc 1 e `FAILED`. [Saída local](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:22)
-
-| Item | Regra removida pelos mutantes |
-| --- | --- |
-| 1. IFS | Retirar o IFS explícito do split de `LABELS` e voltar a unir as chaves do recibo remoto com o IFS ambiente. `app/r.md:93` |
-| 2. Escritor | Pular a guarda de destinos do wrapper, permitindo sobrescrever o TSV por um alias. `app/r.md:95` |
-| 3. Pre-opus | Aceitar `--only` e extras, ou dispensar `Found − podados = Ran`. `app/r.md:96` |
-| 4. Escopo | Usar o argv pedido quando a prova falta e aceitar a última linha quando a prova se repete. `app/r.md:98` |
-| 5. Legado | Exigir `Ran` para contar a inteira registrada em cinco campos. `app/r.md:99` |
-| 6. Coleta | Remover o NUL depois de SSH retornar 0, ou gravar a hora local no campo `fim` remoto. `app/r.md:100` |
-
-**Bloqueio de integração.** O selo Bash protegido ainda exige que `pre-opus -- --failfast` chegue à trava. A c5 recusa extras antes da rota, conforme pedido. A bateria Bash completa, o primeiro efeito em produção e eventual truncamento silencioso no servidor ficam [nao verificado]. `bin/tests/test_suite_rota_pista.sh:257`, `bin/suite.sh:257`, `app/r.md:20`.
-
-Entrega na cópia, sem commit. [msg_c5.txt](/home/ronald/wt-codex-suite-por-impacto-231722/app/msg_c5.txt:3) contém a linha `LEI-AKITA` com `padrao=n/a (instrumento)`. [r.md](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:1) reúne a cura, as saídas e o bloqueio para conferência. [nao verificado]
-
-_10539 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10540 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
