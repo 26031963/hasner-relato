@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 23:13** · publicado em **04/12/2026 23:15** (UTC-3)
+> Ultima resposta processada: **04/12/2026 23:16** · publicado em **04/12/2026 23:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 23:16 · sessao 335a2157e26d · SUITE-POR-IMPACTO · construtor · origem=Code
+
+Entreguei a cura c2 na cópia. O recibo registra falhas de preparação e de rota, preserva os dois jobs de um pouso e distingue o rc remoto do rc devolvido. O TSV registra o escopo executado e o último `Ran` emitido pela VM. O ESTADO conta suites vermelhas com `Ran` e mostra os pedidos sem execução observada em contador próprio. [suite.sh](/home/ronald/wt-codex-suite-por-impacto-224040/bin/suite.sh:263) · [suite_impacto_estado.py](/home/ronald/wt-codex-suite-por-impacto-224040/bin/suite_impacto_estado.py:15) [nao verificado]
+
+Com o selo reforçado e caminhos de fixture remapeados, o HEAD teve **30 falhas em 79 testes** e a cura passou nos **79 testes**. O caso reforçado da pista com mapa `1/2` e `Ran 7` já passava no HEAD. Ele reprovou tanto o mutante que lê a espera quanto o que usa o numerador do mapa. [r.md](/home/ronald/wt-codex-suite-por-impacto-224040/app/r.md:10) · [test_suite_impacto.py](/home/ronald/wt-codex-suite-por-impacto-224040/bin/tests/test_suite_impacto.py:882) [nao verificado]
+
+Os **17 mutantes** saíram com `rc=1` por asserção. Eles suprimiram recibos ou detalhes, gravaram no seco, descartaram o primeiro job, adulteraram o escopo ou o motivo, trocaram a ordem ou a fonte do `Ran`, ou alteraram a contagem do ESTADO. As alterações exatas e as asserções estão no relatório. [r.md](/home/ronald/wt-codex-suite-por-impacto-224040/app/r.md:49) [nao verificado]
+
+A mensagem de commit está em [msg_c2.txt](/home/ronald/wt-codex-suite-por-impacto-224040/app/msg_c2.txt:1). A certificação cabe ao Code e ao opus verificador. Suite real e efeito em produção [nao verificado]. [r.md](/home/ronald/wt-codex-suite-por-impacto-224040/app/r.md:51) [nao verificado]
 
 ## 04/12 23:13 · sessao 3bcd20e59b68 · CATRACA-SEM-LINHA · construtor · origem=Code
 
@@ -850,32 +860,4 @@ O pré-requisito RAMO2-HERANCA-VAO consta como pousado às 20:25 no `RELATO`. O 
 
 **0 = abre.** O QUATRO-0412-1310 já respondeu a pergunta da guarda sobre evidência de fim. QUATRO-B e QUATRO-C já fixaram autoridade, escopo e inclusão das bordas. A L-085, sozinha, **não responde porque** atribui ao início uma jornada já identificada. A L-073, sozinha, **não responde porque** exige julgamento por instante ou fato encerrado e deixa em aberto o tamanho do vão. A RAMO2-LEI-A, sozinha, **não responde porque** seu `< 6 h` pertence ao recorte de feriado. Célula soberana e lâmpada, sozinhas, **não respondem porque** entregam os marcos e o papel da batida. O corte específico resolve o predicado desta fatia. O `480+480` fica como prova de integração, e a medição de impacto zero fica pendente. `app/docs/RELATO.md:11,25,35` · `app/docs/PROMPTS.md:3494,3497-3498,3500` · `app/docs/LEIS.md:95,100,117,119,138,271` · `app/docs/CORTES.md:657` · `CLAUDE.md:174-184`
 
-## 04/12 22:22 · sessao 2c369e3e725e · RAZAO-DA-SOBRA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar a inteira pre-opus e conferir o RED-CERTO | onde: app/relatorios/pdf_espelho.py:228  
-leis lidas: LEI-AKITA 1, 2, 5 e 8 (CLAUDE.md:11, CLAUDE.md:14, CLAUDE.md:22, CLAUDE.md:29), L-070 (app/docs/LEIS.md:97), L-074 (app/docs/LEIS.md:101), L-124 (app/docs/LEIS.md:145), L-126 (app/docs/LEIS.md:147), RED-CERTO (.claude/skills/codex-e-agentes/SKILL.md:22), esmeril (app/ruff.toml:5).
-
-Resolvi os 15 conflitos. A varredura encontrou zero marcadores em `app/`, e `git diff --check` passou. O HEAD segue em `f4093fb51`. A mensagem de commit está em [app/msg_c22.txt](/home/ronald/wt-codex-razao-da-sobra-220856/app/msg_c22.txt:1).
-
-### União
-
-| Trecho | Como as duas intenções ficaram na árvore |
-|---|---|
-| App | As marcações seguem a geometria e as horas seguem o dia da jornada e a lavratura. Cards com e sem batida leem as entradas abertas publicadas pelo espelho. `app/api/views.py:1433`, `app/api/views.py:1462`, `app/api/views.py:1574` |
-| Calendário, dublê e template | A oferta de pergunta aberta mantém a consulta de vigência com o instante da borda. O calendário recebe os abertos do espelho, o dublê carrega os dois auxiliares e o template mantém `envelope_volta` junto ao rótulo da sobra. `app/colaboradores/services/calendario.py:544`, `app/colaboradores/services/calendario.py:622`, `app/chamados/tests/e3_lu3_apoio.py:74`, `app/templates/colaboradores/partials/_calendario_grade.html:136` |
-| Adaptador e cartório | A anomalia leva o dia do turno e o PK da batida. A ata recebe as razões conforme a versão e preserva os chamados acusadores na cobrança indevida. `app/ponto/adaptador_motor.py:13`, `app/ponto/services/cartorio.py:1961` |
-| Porta e fechamento | `apos_julgar` mantém a condução da lavra pelo Plano de Folgas. As demais reescritas agendam o mensal da competência aberta. A busca e o efeito da batida compartilham a margem da apuração. `app/ponto/portas/celula.py:490`, `app/ponto/portas/celula.py:898`, `app/ponto/services/fechamento.py:805`, `app/ponto/janelas.py:9` |
-| Espelho, folha, PDF e selo | O espelho agrupa pelo dia da jornada e publica os abertos por identidade do período. A folha recebe o instante da borda e publica a contagem gravada. O PDF consome essa publicação e filtra anomalias pelo dia do turno e pelo PK da sobra. O selo prende a chamada única ao espelho e a âncora do registro aponta para a soma efetiva. `app/ponto/services/espelho.py:345`, `app/ponto/services/espelho.py:1311`, `app/relatorios/cartao_pela_celula.py:55`, `app/relatorios/pdf_espelho.py:228`, `app/relatorios/pdf_espelho.py:281`, `app/relatorios/tests/test_falta_um_significado.py:163`, `app/core/juizes.py:914` |
-
-Na sobreposição do PDF, preservei o recorte exato da main até o último dia encerrado para linhas e apuração de período livre. A competência completa continua sendo passada à folha e a contagem gravada prevalece. Na prova com uma entrada aberta ontem e outra hoje, o espelho navegável conta **2** e o PDF de período livre conta **1**. `app/ponto/services/espelho.py:1265`, `app/ponto/services/espelho.py:1311`, `app/relatorios/pdf_espelho.py:228`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:254`
-
-### Triagem e provas
-
-- **Feriado.** O MORDE seleciona `EfeitoMensalDeUmDia` pelo tipo e pelo ID, executa o callback e exige a chamada de dezembro/2026. A prova de zero callbacks após desfazer o savepoint foi preservada. Em memória, o filtro de `f4093fb51` reteve zero callbacks. O filtro da c22 passou e voltou a falhar quando substituí o efeito tipado pela função `_rodar`. Savepoint real [nao verificado]. `app/colaboradores/tests/test_feriado_previa_da_marca.py:190`, `app/colaboradores/tests/test_feriado_previa_da_marca.py:195`, `app/ponto/services/fechamento.py:2063`
-- **E4B e Ruff.** Cada caso chama `verificar` com seus parâmetros e cria `gravar`, `preparar` e `efeito` nesse escopo. Os cinco asserts foram preservados. O mutante que agenda `_rodar` diretamente produziu `bang:efeito_pos_commit` no caso que exige `resolvido`. As 11 ocorrências B023 da base vêm da triagem anexa. Resultado do Ruff na c22 [nao verificado]. `app/chamados/tests/test_e4b_c4v7_memoria.py:188`, `app/chamados/services/foto_e4b.py:75`, `app/core/tests/test_contract_esmeril.py:22`
-- **Selo AST.** Executei `_contar_asserts` sobre os arquivos resolvidos. Mediu **71** no E4B e **138** no degrau. Restaurar a expectativa antiga produziu `71 != 66`. Apagar o assert que verifica a fila após o efeito mensal produziu `70 != 71`. `app/chamados/tests/test_e4c_f5_duble_conforme.py:21`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:30`, `app/chamados/tests/test_e4b_c4v7_memoria.py:230`
-- **Catraca.** Executei `core.medida_turno_do_par.censo(app)` na árvore resolvida e atualizei os endereços de `LINHAS_REGISTRADAS` a partir dos itens retornados. Mediu **9 pareadores**, **75 derivações**, **A1=6, A2=15, B1=72, B2=191**, em **789 arquivos**, com **0 ilegíveis**. Os 36 testes da catraca passaram. `app/core/tests/test_medida_turno_do_par.py:111`, `app/core/tests/test_medida_turno_do_par.py:248`, `app/core/tests/test_medida_turno_do_par.py:535`
-
-O recorte funcional sem banco passou **90 testes**. Na prova adicional do crédito do Art. 62, retirar o ramo que publica os créditos fez o PDF devolver `[]` em vez de `['08:00']`. Suíte inteira, renderização Django e certificação pelo Code e pelo opus [nao verificado]. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:98`, `app/relatorios/tests/test_ramo2_c15_pdf.py:74`, `.claude/skills/suite-e-pistas/SKILL.md:11`
-
-_10487 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10488 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
