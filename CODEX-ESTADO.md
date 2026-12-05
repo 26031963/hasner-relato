@@ -1,7 +1,136 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 22:08** · publicado em **04/12/2026 22:08** (UTC-3)
+> Ultima resposta processada: **04/12/2026 22:10** · publicado em **04/12/2026 22:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 22:10 · sessao 744fc1610414 · REMEDE-FIM-DE-FESTA-0412 · leitura · origem=Code
+
+RESUMO: achado 65 | proximo: encaminhar a lista por obra dona pela L-099 | onde: r1_dono_20261204.txt:10  
+leis lidas: L-032 (`app/docs/LEIS.md:80`), L-085 (`app/docs/LEIS.md:117`), L-099 (`app/docs/LEIS.md:122`), L-114 (`app/docs/LEIS.md:154`).
+
+O `e6_oraculo` calcula `dif = piso − esp`, aplica a tolerância de 10 min e classifica pelos zeros ou pelo limite de 60 min, antes do arredondamento do CSV. O dono `ESTRUTURA` vem do juiz R1 em um campo separado. `CORTE_do_oraculo` marca a paridade, e `/faixa` e `/FORA` indicam a posição do espelho em relação a piso e teto com tolerância de 10 min. `app/ponto/management/commands/e6_oraculo.py:98–110, :182–195, :359–403`
+
+A coluna **Linha do anexo** conta a partir do cabeçalho `R1 REMEDE…` como linha 1. A competência segue a seção do anexo, inclusive para dias do mês anterior. A atribuição é pelo escopo registrado da obra. A causa na rodada de 04/12, quando exige batidas, cadastro ou trilha ausentes do recorte, fica `[nao verificado]`. `r1_dono_20261204.txt:1–2, :38` · `app/docs/BACKLOG.md:714, :835, :2818` · `app/docs/LEIS.md:154`
+
+### ORACULO-E6-43-DEFEITOS, na linha EV-NA-BRECHA-1611 — 8 na comp. 10, 7 na comp. 11
+
+`app/docs/BACKLOG.md:824` aponta para a obra de instrumento que cobre pausa abaixo do piso e corte por vão. Para col252, usei a assinatura de pausa curta registrada para os oito dias da comp. 10 e os cinco dias de novembro identificados no mapa e no relato. Para col909 e col922, usei o carimbo explícito `CORTE_do_oraculo`. Em col922, `/faixa` deixa o mérito do valor indecidível com o recorte. `app/docs/GRADE-MESTRA.md:303` · `app/docs/RELATO.md:1866, :4295, :5001, :9601–9607` · `app/ponto/calculador/nucleo.py:214–222, :235–252` · `app/ponto/management/commands/e6_oraculo.py:395–403`
+
+| Comp. | Linha do anexo | Linha ESTRUTURA |
+|---:|---:|---|
+| 10 | 14 | `ESTRUTURA 2\|252\|2026-09-23\|ESTRUTURA\|548\|594\|608\|46\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 10 | 15 | `ESTRUTURA 2\|252\|2026-09-24\|ESTRUTURA\|552\|598\|611\|46\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 10 | 16 | `ESTRUTURA 2\|252\|2026-09-25\|ESTRUTURA\|556\|604\|616\|48\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 10 | 17 | `ESTRUTURA 2\|252\|2026-09-28\|ESTRUTURA\|535\|581\|595\|46\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 10 | 18 | `ESTRUTURA 2\|252\|2026-10-01\|ESTRUTURA\|545\|590\|605\|45\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 10 | 19 | `ESTRUTURA 2\|252\|2026-10-02\|ESTRUTURA\|545\|593\|606\|48\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 10 | 20 | `ESTRUTURA 2\|252\|2026-10-06\|ESTRUTURA\|551\|597\|611\|46\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 10 | 21 | `ESTRUTURA 2\|252\|2026-10-09\|ESTRUTURA\|544\|592\|604\|48\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 11 | 58 | `ESTRUTURA 2\|252\|2026-11-09\|ESTRUTURA\|551\|597\|610\|46\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 11 | 59 | `ESTRUTURA 2\|252\|2026-11-10\|ESTRUTURA\|551\|598\|611\|47\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 11 | 60 | `ESTRUTURA 2\|252\|2026-11-11\|ESTRUTURA\|550\|598\|611\|48\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 11 | 61 | `ESTRUTURA 2\|252\|2026-11-13\|ESTRUTURA\|551\|597\|611\|46\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 11 | 62 | `ESTRUTURA 2\|252\|2026-11-17\|ESTRUTURA\|553\|598\|612\|45\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 11 | 75 | `ESTRUTURA 3\|909\|2026-11-11\|ESTRUTURA\|831\|245\|374\|-586\|diverge_acima_60/FORA\|IMPAR\|CORTE_do_oraculo\|em_aberto \|n_batidas=4` |
+| 11 | 78 | `ESTRUTURA 2\|922\|2026-11-02\|ESTRUTURA\|419\|282\|479\|-137\|diverge_acima_60/faixa\|IMPAR\|CORTE_do_oraculo\|trabalhou \|n_batidas=4` |
+
+### MOTOR-LE-O-TURNO — 0 na comp. 10, 10 na comp. 11
+
+O complemento da obra enumera as dez chaves abaixo, incluindo col841 em 16/11. Todas vieram como `e6_zero_esp_trabalho`. `app/docs/BACKLOG.md:2447` · `app/ponto/management/commands/e6_oraculo.py:370–372`
+
+| Comp. | Linha do anexo | Linha ESTRUTURA |
+|---:|---:|---|
+| 11 | 46 | `ESTRUTURA 4\|37\|2026-11-14\|ESTRUTURA\|241\|0\|0\|-241\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
+| 11 | 49 | `ESTRUTURA 3\|113\|2026-10-30\|ESTRUTURA\|242\|0\|0\|-242\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
+| 11 | 50 | `ESTRUTURA 3\|113\|2026-11-01\|ESTRUTURA\|241\|0\|0\|-241\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
+| 11 | 54 | `ESTRUTURA 2\|200\|2026-10-29\|ESTRUTURA\|180\|0\|0\|-180\|e6_zero_esp_trabalho\|par\|3\|em_aberto \|n_batidas=0` |
+| 11 | 55 | `ESTRUTURA 2\|200\|2026-11-02\|ESTRUTURA\|180\|0\|0\|-180\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
+| 11 | 65 | `ESTRUTURA 2\|296\|2026-11-02\|ESTRUTURA\|345\|0\|0\|-345\|e6_zero_esp_trabalho\|par\|0\|trabalhou \|n_batidas=0` |
+| 11 | 68 | `ESTRUTURA 2\|382\|2026-11-10\|ESTRUTURA\|418\|0\|0\|-418\|e6_zero_esp_trabalho\|par\|3\|trabalhou \|n_batidas=0` |
+| 11 | 70 | `ESTRUTURA 2\|516\|2026-10-23\|ESTRUTURA\|361\|0\|0\|-361\|e6_zero_esp_trabalho\|par\|2\|folga \|n_batidas=0` |
+| 11 | 71 | `ESTRUTURA 2\|727\|2026-11-10\|ESTRUTURA\|307\|0\|0\|-307\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
+| 11 | 72 | `ESTRUTURA 2\|841\|2026-11-16\|ESTRUTURA\|178\|0\|0\|-178\|e6_zero_esp_trabalho\|par\|2\|folga \|n_batidas=0` |
+
+### R1-A-i-FILTRO-DATA-CIVIL — 1 na comp. 10, 0 na comp. 11
+
+O registro nomeia col218 em 15/10 com parcial de 105 min e estado em aberto. `app/docs/BACKLOG.md:1862`
+
+| Comp. | Linha do anexo | Linha ESTRUTURA |
+|---:|---:|---|
+| 10 | 13 | `ESTRUTURA 2\|218\|2026-10-15\|ESTRUTURA\|105\|0\|0\|-105\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
+
+### O76 — 1 na comp. 10, 0 na comp. 11
+
+O76 nomeia o plantão de col382 deslocado para 21/09. O215 registra os mesmos 389 min na pauta do caso. `app/docs/BACKLOG.md:1524, :1628` · `app/docs/RELATO.md:1886`
+
+| Comp. | Linha do anexo | Linha ESTRUTURA |
+|---:|---:|---|
+| 10 | 24 | `ESTRUTURA 2\|382\|2026-09-21\|ESTRUTURA\|403\|792\|956\|389\|diverge_acima_60\|par\|5\|trabalhou \|n_batidas=8` |
+
+### ATA-X-TURNO-PAUSA — 1 na comp. 10, 0 na comp. 11
+
+O registro nomeia col841 em 20/10, com 681 min e divergência da ata na pausa. `app/docs/BACKLOG.md:1891`
+
+| Comp. | Linha do anexo | Linha ESTRUTURA |
+|---:|---:|---|
+| 10 | 33 | `ESTRUTURA 2\|841\|2026-10-20\|ESTRUTURA\|681\|522\|701\|-159\|diverge_acima_60\|par\|4\|em_aberto \|n_batidas=4` |
+
+### R1-NOTURNO-DOIS-CASOS — 0 na comp. 10, 2 na comp. 11
+
+O registro da remedição associa o aparecimento das duas linhas ao pouso da NOTURNO-A. Usei `R1-NOTURNO-DOIS-CASOS` porque a entrada específica registra as duas chaves e o tratamento do dono no R1. O dono impresso no anexo é `ESTRUTURA` nas duas linhas. `app/docs/BACKLOG.md:833, :2257` · `app/docs/RELATO.md:1775` · `r1_dono_20261204.txt:76, :82`
+
+| Comp. | Linha do anexo | Linha ESTRUTURA |
+|---:|---:|---|
+| 11 | 76 | `ESTRUTURA 2\|922\|2026-10-29\|ESTRUTURA\|577\|402\|478\|-175\|diverge_acima_60\|par\|3\|trabalhou \|n_batidas=4` |
+| 11 | 82 | `ESTRUTURA 2\|1010\|2026-11-05\|ESTRUTURA\|982\|687\|747\|-295\|diverge_acima_60\|par\|3\|trabalhou \|n_batidas=4` |
+
+### SEM DONO — 17 na comp. 10, 18 na comp. 11
+
+Obra dona por linha `[nao verificado]`. `R1-SEM-DONO-2611` é o registro de investigação. As indicações para col112 em 21–22/10, col200 em 03/11, col382 em 11/11, as pausas de col114, col252 e col884, e col922 em 01/11 seguem como candidaturas quando o registro deixa o nexo em aberto. `app/docs/BACKLOG.md:835` · `app/docs/RELATO.md:1848, :1858, :1862, :1866`
+
+| Comp. | Linha do anexo | Linha ESTRUTURA |
+|---:|---:|---|
+| 10 | 10 | `ESTRUTURA 4\|37\|2026-10-05\|ESTRUTURA\|241\|0\|0\|-241\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
+| 10 | 11 | `ESTRUTURA 4\|37\|2026-10-09\|ESTRUTURA\|241\|0\|0\|-241\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
+| 10 | 12 | `ESTRUTURA 3\|129\|2026-10-12\|ESTRUTURA\|0\|779\|779\|779\|esp_zero_e6_trabalho\|par\|2\|em_aberto \|n_batidas=2` |
+| 10 | 22 | `ESTRUTURA 2\|348\|2026-10-11\|ESTRUTURA\|0\|665\|665\|665\|esp_zero_e6_trabalho\|par\|1\|folga \|n_batidas=2` |
+| 10 | 23 | `ESTRUTURA 2\|369\|2026-10-12\|ESTRUTURA\|476\|416\|476\|-60\|diverge_10_60\|par\|4\|feriado \|n_batidas=4` |
+| 10 | 25 | `ESTRUTURA 2\|382\|2026-09-30\|ESTRUTURA\|364\|0\|0\|-364\|e6_zero_esp_trabalho\|par\|2\|trabalhou \|n_batidas=0` |
+| 10 | 26 | `ESTRUTURA 2\|451\|2026-09-23\|ESTRUTURA\|707\|718\|718\|11\|diverge_10_60\|par\|2\|em_aberto \|n_batidas=2` |
+| 10 | 27 | `ESTRUTURA 2\|451\|2026-09-25\|ESTRUTURA\|705\|718\|718\|13\|diverge_10_60\|par\|2\|em_aberto \|n_batidas=2` |
+| 10 | 28 | `ESTRUTURA 2\|478\|2026-09-25\|ESTRUTURA\|719\|8\|8\|-711\|diverge_acima_60\|par\|2\|trabalhou \|n_batidas=2` |
+| 10 | 29 | `ESTRUTURA 3\|515\|2026-10-09\|ESTRUTURA\|244\|0\|0\|-244\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
+| 10 | 30 | `ESTRUTURA 3\|515\|2026-10-11\|ESTRUTURA\|245\|0\|0\|-245\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
+| 10 | 31 | `ESTRUTURA 2\|723\|2026-10-08\|ESTRUTURA\|440\|345\|500\|-95\|diverge_acima_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 10 | 32 | `ESTRUTURA 3\|746\|2026-09-24\|ESTRUTURA\|289\|193\|350\|-96\|diverge_acima_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 10 | 34 | `ESTRUTURA 2\|854\|2026-10-04\|ESTRUTURA\|718\|7\|7\|-711\|diverge_acima_60\|par\|2\|trabalhou \|n_batidas=2` |
+| 10 | 35 | `ESTRUTURA 2\|864\|2026-10-12\|ESTRUTURA\|509\|449\|509\|-60\|diverge_10_60\|par\|4\|feriado \|n_batidas=4` |
+| 10 | 36 | `ESTRUTURA 3\|876\|2026-09-21\|ESTRUTURA\|550\|665\|722\|115\|diverge_acima_60\|par\|1\|em_aberto \|n_batidas=4` |
+| 10 | 37 | `ESTRUTURA 2\|988\|2026-10-10\|ESTRUTURA\|0\|180\|180\|180\|esp_zero_e6_trabalho\|par\|2\|em_aberto \|n_batidas=2` |
+| 11 | 47 | `ESTRUTURA 3\|112\|2026-10-21\|ESTRUTURA\|546\|838\|838\|292\|diverge_acima_60\|par\|2\|trabalhou \|n_batidas=2` |
+| 11 | 48 | `ESTRUTURA 3\|112\|2026-10-22\|ESTRUTURA\|541\|835\|835\|294\|diverge_acima_60\|par\|2\|trabalhou \|n_batidas=2` |
+| 11 | 51 | `ESTRUTURA 3\|114\|2026-11-08\|ESTRUTURA\|439\|429\|499\|-10\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 11 | 52 | `ESTRUTURA 3\|114\|2026-11-15\|ESTRUTURA\|499\|440\|499\|-59\|diverge_10_60\|par\|4\|feriado \|n_batidas=4` |
+| 11 | 53 | `ESTRUTURA 3\|130\|2026-10-29\|ESTRUTURA\|335\|672\|730\|337\|diverge_acima_60\|par\|1\|em_aberto \|n_batidas=4` |
+| 11 | 56 | `ESTRUTURA 2\|200\|2026-11-03\|ESTRUTURA\|420\|598\|720\|178\|diverge_acima_60\|par\|5\|trabalhou \|n_batidas=8` |
+| 11 | 57 | `ESTRUTURA 2\|220\|2026-11-10\|ESTRUTURA\|337\|430\|486\|93\|diverge_acima_60\|par\|1\|em_aberto \|n_batidas=4` |
+| 11 | 63 | `ESTRUTURA 2\|252\|2026-11-18\|ESTRUTURA\|550\|596\|610\|46\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 11 | 64 | `ESTRUTURA 2\|252\|2026-11-19\|ESTRUTURA\|554\|599\|613\|45\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 11 | 66 | `ESTRUTURA 2\|302\|2026-11-20\|ESTRUTURA\|296\|0\|0\|-296\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
+| 11 | 67 | `ESTRUTURA 2\|334\|2026-11-17\|ESTRUTURA\|300\|682\|805\|382\|diverge_acima_60\|par\|4\|em_aberto \|n_batidas=4` |
+| 11 | 69 | `ESTRUTURA 2\|382\|2026-11-11\|ESTRUTURA\|437\|854\|949\|417\|diverge_acima_60\|par\|5\|trabalhou \|n_batidas=8` |
+| 11 | 73 | `ESTRUTURA 2\|874\|2026-10-22\|ESTRUTURA\|667\|383\|383\|-284\|diverge_acima_60\|par\|3\|trabalhou \|n_batidas=2` |
+| 11 | 74 | `ESTRUTURA 2\|884\|2026-11-08\|ESTRUTURA\|679\|699\|739\|20\|diverge_10_60\|par\|4\|rejeitado \|n_batidas=4` |
+| 11 | 77 | `ESTRUTURA 2\|922\|2026-11-01\|ESTRUTURA\|1382\|68\|68\|-1314\|diverge_acima_60\|par\|4\|trabalhou \|n_batidas=2` |
+| 11 | 79 | `ESTRUTURA 2\|935\|2026-11-18\|ESTRUTURA\|720\|160\|160\|-560\|diverge_acima_60\|par\|2\|trabalhou \|n_batidas=2` |
+| 11 | 80 | `ESTRUTURA 3\|996\|2026-10-28\|ESTRUTURA\|0\|580\|580\|580\|esp_zero_e6_trabalho\|par\|1\|folga \|n_batidas=2` |
+| 11 | 81 | `ESTRUTURA 3\|996\|2026-11-10\|ESTRUTURA\|443\|1026\|1116\|583\|diverge_acima_60\|par\|5\|em_aberto \|n_batidas=6` |
+
+**Soma na ordem das tabelas**
+
+- Comp. 10: `8 + 0 + 1 + 1 + 1 + 0 + 17 = 28`. `r1_dono_20261204.txt:4, :10–37`
+- Comp. 11: `7 + 10 + 0 + 0 + 0 + 2 + 18 = 37`. `r1_dono_20261204.txt:40, :46–82`
+- **Total: `28 + 37 = 65`**, com `30` atribuídas a obras e `35` em SEM DONO. `r1_dono_20261204.txt:10–37, :46–82`
 
 ## 04/12 22:08 · sessao 3967011c9f92 · RAZAO-DA-SOBRA · leitura · origem=Code
 
@@ -403,47 +532,4 @@ leis lidas: LEI-AKITA (`CLAUDE.md:11–28,39–45`), L-007/L-110/L-113/L-123 (`a
 
 Conteúdo de `r.md` entregue nesta resposta por causa do sandbox somente leitura.
 
-## 04/12 21:03 · sessao 15b709206657 · OS6-BOTAO-DO-DIA · leitura · origem=Code
-
-RESUMO: bloqueia 15 | proximo: curar os seis pontos da obra e repetir a inteira | onde: app/chamados/services/tarefa_do_dia.py:1190  
-leis lidas: LEI-AKITA (`CLAUDE.md:8`), cura na origem e selos (`.claude/skills/cura-e-selos/SKILL.md:11`), veredito da suíte (`.claude/skills/suite-e-pistas/SKILL.md:38`), padrões da casa (`app/docs/PLANO-PADROES.md:61`) e fonte única na UI (`app/docs/LEIS-UI.md:23`).
-
-Os **15 blocos do anexo, 13 FAIL e 2 ERROR**, têm causa no diff da obra, distribuída pelos seis pontos abaixo. Comparei os arquivos das cópias de `0a1b59ab1`, `a8067cc31` e `54f9b267e`. A base e a main coincidem nos trechos que determinam estas falhas. Nenhum dos 15 foi atribuído a vermelho herdado, correção exclusiva da main ou infra. O resultado de uma execução na base ou na main é [nao verificado]. `app/chamados/services/tarefa_do_dia.py:1190`, `app/templates/chamados/painel_gestao.html:502`, `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:414`, `app/colaboradores/tests/test_retrato_no_drawer.py:49`, `app/folha/tests/test_os6_botao_do_dia_c3.py:153`, `app/chamados/tests/test_e3_r3_c14_sem_banco.py:148`.
-
-O conteúdo de `r.md` está nesta resposta. A cópia está em modo somente leitura. A gravação pelo invólucro da sessão é [nao verificado]. `bin/codex_pergunta.sh:988`, `bin/codex_pergunta.sh:999`.
-
-### Causas e linhas a curar
-
-1. **Oito falhas — `dia_do_turno` entrou na projeção de `validar` e `decidir`.** Na base e na main, `porta_da_tarefa` transporta o campo quando `resolver_dia` está na ação ou nas instâncias (`app/chamados/services/tarefa_do_dia.py:888` nas duas árvores). A obra ampliou a condição em `app/chamados/services/tarefa_do_dia.py:1190`. Nos oito dicionários do anexo, `alvo` já coincide e a única diferença é a data extra. **Cura:** preservar o contrato da projeção em `:1190` e levar o dia do turno já julgado ao C19 como entrada explícita. O C19 usa o turno para localizar a pergunta e a data civil para identificar a oferta. Manter as comparações integrais dos dicionários. **Padrão:** *Parallel Change / Expand-Contract*. `app/chamados/services/tarefa_do_dia.py:1014`, `app/chamados/services/tarefa_do_dia.py:1043`, `app/chamados/services/fio.py:432`, `app/docs/GLOSSARIO.md:19`.
-
-2. **Dois blocos — a sonda da Central chama a assinatura antiga.** A base e a main recebem três argumentos e fazem o `fetch` com o endereço montado no abridor (`app/templates/chamados/painel_gestao.html:498` e `:531` nas duas árvores). Na obra, `abrirFio` retorna sem carregar o fragmento quando falta o quinto argumento. A sonda ainda passa três. O primeiro selo encontra zero seletores e o mutante cai ao ler `[0]` na tela sadia. **Cura:** em `app/chamados/tests/test_bo_rotulo_encerrado.py:380`, passar `null` para a pergunta e o `rota_modal` já obtido por `reverse` como quinto argumento. Preservar o teste do seletor e da mutação no HTML carregado. **Padrão:** fonte única para o endereço e *selo* que exerce o abridor real. `app/templates/chamados/painel_gestao.html:502`, `app/templates/chamados/painel_gestao.html:536`, `app/chamados/tests/test_bo_rotulo_encerrado.py:353`, `app/chamados/tests/test_bo_rotulo_encerrado.py:416`, `app/chamados/tests/test_bo_rotulo_encerrado.py:464`, `app/docs/GLOSSARIO.md:11`, `app/docs/GLOSSARIO.md:15`.
-
-3. **Dois blocos — importações ficaram para trás na migração das portas de vínculo.** `_link_da_retencao` existe na base e na main (`app/folha/portas_retencao.py:145` nas duas árvores). A obra deixou a referência antiga e acrescentou `link_do_destino_da_data` no mesmo import. O `ImportError` para no primeiro nome e o selo global acusa os dois. **Cura:** migrar `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:414`, `:418` e `:423` para `destino_antigo_da_retencao` e `destino_da_data`, com `link_do_endereco` nos dois caminhos. Manter as verificações do endereço exato e da ausência da chave `abrir`, que seleciona o drawer. **Padrão:** *Parallel Change / Expand-Contract*. `app/core/tests/test_contract_import_local_resolve.py:93`, `app/chamados/services/tarefa_do_dia.py:956`, `app/chamados/services/tarefa_do_dia.py:1070`, `app/chamados/services/tarefa_do_dia.py:1157`, `app/templates/folha/_retrato_o_que_fazer.html:72`, `app/docs/GLOSSARIO.md:19`.
-
-4. **Uma falha — a renderização de referência omite `retrato_dias`.** A obra passou a fornecer a chave na view e a iterá-la no partial. `_bloco` ainda recorta o contexto pela lista antiga. O HTML do anexo mostra a diferença de espaços emitidos pelo laço mesmo sem rótulo visível. Na base e na main, o partial vai das portas à legenda sem esse laço (`app/templates/folha/_retrato_o_que_fazer.html:89` nas duas árvores). **Cura:** incluir `retrato_dias` em `app/colaboradores/tests/test_retrato_no_drawer.py:49`, para o render de referência usar o mesmo contexto do `include`. Preservar as duas asserções byte a byte. **Padrão:** *selo* sobre a composição real do painel. `app/colaboradores/views.py:1061`, `app/templates/colaboradores/partials/painel_colaborador.html:26`, `app/templates/folha/_retrato_o_que_fazer.html:85`, `app/colaboradores/tests/test_retrato_no_drawer.py:165`, `app/colaboradores/tests/test_retrato_no_drawer.py:192`, `app/docs/GLOSSARIO.md:15`.
-
-5. **Uma falha — Ruff B023 na fixture nova.** O Ruff executou e apontou a captura de `user`, variável reatribuída no laço. **Cura:** vincular o usuário da iteração em `app/folha/tests/test_os6_botao_do_dia_c3.py:153`, por exemplo com `lambda tela, user=user: pode(user, tela)`. Preservar os três casos de permissão e a regra B023. **Padrão:** contrato estrutural de esmeril. `app/folha/tests/test_os6_botao_do_dia_c3.py:142`, `app/folha/tests/test_os6_botao_do_dia_c3.py:148`, `app/core/tests/test_contract_esmeril.py:24`, `app/ruff.toml:5`, `app/docs/GLOSSARIO.md:14`.
-
-6. **Uma falha — o selo de `Decidir no fio` lê a foto sem usuário.** Na base e na main, o caso esperava o link genérico (`app/chamados/tests/test_e3_r3_c14_sem_banco.py:146` nas duas árvores). A obra passou a exigir dois links datados da Central. A fixture simula disponibilidade do cartão na lavra, mas na leitura chama `portas_retrato()` sem `usuario`. O portão da foto recusa os cartões com `usuario=None`, o que explica `[]`. **Cura:** em `app/chamados/tests/test_e3_r3_c14_sem_banco.py:148`, fornecer um gestor DP e preparar na fixture sem banco o chamado `101` do colaborador `7` e sua permissão de ação. Preservar o portão real e as asserções dos dois rótulos, das duas datas e do endereço. **Padrão:** porta que aplica a decisão de acesso. `app/chamados/tests/test_e3_r3_c14_sem_banco.py:141`, `app/chamados/tests/test_e3_r3_c14_sem_banco.py:151`, `app/folha/retrato_folha.py:1060`, `app/chamados/services/tarefa_do_dia.py:987`, `app/chamados/services/tarefa_do_dia.py:1144`, `app/chamados/services/tarefa_do_dia.py:1152`, `app/folha/tests/test_os6_botao_do_dia_c2.py:115`, `app/docs/GLOSSARIO.md:33`.
-
-### Tabela final — 15 de 15
-
-| Teste | Causa | Arquivo:linha da prova | [nao verificado]
-|---|---|---|
-| `test_MORDE_js_que_reescreve_opcao_derruba_o_selo` (`hospedeira`) | Diff da obra · abridor sem `href`, seletor ausente | `app/chamados/tests/test_bo_rotulo_encerrado.py:464`, `app/templates/chamados/painel_gestao.html:502` |
-| `test_porta_do_vinculo_da_retencao_vai_pelo_drawer` | Diff da obra · importações obsoletas | `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:414` |
-| `test_MORDE_cada_tela_mostra_o_rotulo_do_mapa` (`modal_fio` em `painel_gestao`) | Diff da obra · abridor sem `href`, zero seletores | `app/chamados/tests/test_bo_rotulo_encerrado.py:380`, `app/chamados/tests/test_bo_rotulo_encerrado.py:416`, `app/templates/chamados/painel_gestao.html:502` |
-| `test_v8_R4_encerrada_ancora_externa` | Diff da obra · `dia_do_turno` extra | `app/chamados/tests/test_e3_portas_tarefa.py:261`, `app/chamados/services/tarefa_do_dia.py:1190` |
-| `test_v8_R8_escritor_real_sem_celula_dia_forte` | Diff da obra · `dia_do_turno` extra | `app/chamados/tests/test_e3_portas_tarefa.py:299`, `app/chamados/services/tarefa_do_dia.py:1190` |
-| `test_v8_R9_ancora_com_nao_sei` | Diff da obra · `dia_do_turno` extra | `app/chamados/tests/test_e3_portas_tarefa.py:308`, `app/chamados/services/tarefa_do_dia.py:1190` |
-| `test_so_a_fila_sem_pergunta_e_chamado` | Diff da obra · `dia_do_turno` extra | `app/chamados/tests/test_o261e_f5b_juiz_porta.py:178`, `app/chamados/services/tarefa_do_dia.py:1190` |
-| `test_com_a_competencia_o_painel_SO_cresce_o_BLOCO` | Diff da obra · contexto de referência incompleto | `app/colaboradores/tests/test_retrato_no_drawer.py:49`, `app/colaboradores/tests/test_retrato_no_drawer.py:192`, `app/colaboradores/views.py:1061` |
-| `test_ruff_zero` | Diff da obra · B023, captura de `user` no laço | `app/core/tests/test_contract_esmeril.py:24`, `app/folha/tests/test_os6_botao_do_dia_c3.py:153` |
-| `test_MORDE_todo_nome_importado_existe_no_modulo` | Diff da obra · dois nomes sem exportação | `app/core/tests/test_contract_import_local_resolve.py:93`, `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:414` |
-| `test_RED_projecao_publica_rotulo_nao_sei` | Diff da obra · `dia_do_turno` extra | `app/chamados/tests/test_e3_portas_tarefa.py:446`, `app/chamados/services/tarefa_do_dia.py:1190` |
-| `test_RED_drawer_da_folha_nao_publica_validar_para_residual_decidir` | Diff da obra · fixture sem usuário para o portão da foto | `app/chamados/tests/test_e3_r3_c14_sem_banco.py:148`, `app/chamados/services/tarefa_do_dia.py:1152` |
-| `test_v8_R4_encerrada_externa_e_leitores` | Diff da obra · `dia_do_turno` extra | `app/chamados/tests/test_e3_portas_tarefa.py:563`, `app/chamados/services/tarefa_do_dia.py:1190` |
-| `test_v8_R8_sem_celula_dia_forte` | Diff da obra · `dia_do_turno` extra | `app/chamados/tests/test_e3_portas_tarefa.py:612`, `app/chamados/services/tarefa_do_dia.py:1190` |
-| `test_v8_R9_ancora_com_desconhecimento` | Diff da obra · `dia_do_turno` extra | `app/chamados/tests/test_e3_portas_tarefa.py:624`, `app/chamados/services/tarefa_do_dia.py:1190` |
-
-_10466 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10467 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
