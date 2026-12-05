@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 08:37** · publicado em **05/12/2026 08:41** (UTC-3)
+> Ultima resposta processada: **05/12/2026 08:51** · publicado em **05/12/2026 08:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 08:51 · sessao c3e997233e5f · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code roda RED-CERTO e suíte na sessão com Django, ausente nesta cópia | onde: manage.py:11 [nao verificado]
+
+O gate e o CSF consultam `perguntas_que_seguram_csf`, que julga as respostas por `sem_veredito_entre`. No fecho comum, a resposta sem veredito de uma disputa aberta segura quando foi redirecionada a outro chamado vivo de furo ou de supervisão. A órfã local e o FIO-DUP com destino `outros` passam pelo gate. [Supra-juiz](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/ponto/supra_juiz.py:719) · [Gate](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/chamados/models.py:742) · [CSF](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/ponto/supra_juiz.py:629)
+
+**49 testes em memória passaram.** O teste novo falhou na base c12d e voltou a falhar com o mutante D, que retira a aceitação do destino de supervisão. A suíte Django, os tetos e a correspondência dos rótulos T, E e X com o executor externo estão [nao verificado]. [Execução](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:46) [nao verificado]
+
+Entregues o [relatório com diff, leitores, âncoras e comandos](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:1) e a [mensagem com OBRA e LEI-AKITA](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c12e.txt:3).
 
 ## 05/12 08:37 · sessao 84afbcb8e146 · SUITE-POR-IMPACTO · construtor · origem=Code
 
@@ -505,15 +515,4 @@ Passaram 55 testes sem banco e cinco verificações AST. Os 55 mutantes de síti
 
 Django, Ruff e Chromium estavam indisponíveis na cópia. Os comandos exatos ficaram no relatório para o Code, junto da entrega da linha LEI-AKITA. [Comandos](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:27) · [msg_c11c.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c11c.txt:2)
 
-## 05/12 05:15 · sessao 7cd0dd6a6ab1 · UI-RESCISAO · construtor · origem=Code
-
-Entreguei a cura c1i na cópia, com o [resumo e os comandos executados](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:1) e a [mensagem com LEI-AKITA](/home/ronald/wt-codex-ui-rescisao-001531/app/msg_c1i.txt:7).
-
-- **E1.** O `setUp` autentica em outubro e o teste adianta o relógio para fevereiro. A expiração da sessão explica por que a guarda redirecionaria ao login antes de renderizar o drawer. O HTTP 302 da c1h ficou [nao verificado]. O teste agora autentica em fevereiro e confere o recorte e as 3 h, 7 h e 11 h no drawer e na prévia PDF. [Teste das bordas](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/tests/test_rescisao.py:178) · [Guarda de acesso](/home/ronald/wt-codex-ui-rescisao-001531/app/colaboradores/mixins.py:334) [nao verificado]
-- **E2.** O teste copia `settings.STORAGES` e troca apenas `default` por `InMemoryStorage`, preservando `staticfiles` para o WhiteNoise. [Teste do Card 4](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/tests/test_rescisao.py:238) [nao verificado]
-
-**Execução.** O recorte Django saiu com rc 1 na importação de `django.core`, antes de emitir `Ran N` ou `OK/FAILED`. O `unittest` de lavratura rodou **4 testes, OK**. [Comandos e resultados](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:8) [nao verificado]
-
-**RED-CERTO.** Os mutantes retiram a autenticação sob o relógio de fevereiro, apagam o corte ou a virada, alteram o período ou o total publicado no PDF, removem a cópia de `STORAGES` ou suprimem o registro individual do lote. A execução Django desses mutantes ficou [nao verificado]. [Mutantes e asserções esperadas](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:17) [nao verificado]
-
-_10611 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10612 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
