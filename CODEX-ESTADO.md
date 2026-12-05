@@ -1,7 +1,77 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 20:13** · publicado em **05/12/2026 20:13** (UTC-3)
+> Ultima resposta processada: **05/12/2026 20:22** · publicado em **05/12/2026 20:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 20:22 · sessao eb7a12083e01 · BECO-FIO-FECHADO-CELULA-ABERTA · sonda · origem=Code
+
+RESUMO: achado 2 | proximo: confirmar o cadastro dos vinculos 1444 e 737, encaminhar 65287 ao DP e usar o O66 como RED nas comps 11 e 12 | onde: app/escala/services/leitor_celula.py:389, app/chamados/services/passivo_validado.py:342  
+leis lidas: L-002, L-020, L-021, L-061, L-088, L-092, L-094, L-099, L-113, L-117, L-121, L-130 (app/docs/LEIS.md:60, :71, :72, :95, :120, :125, :112, :122, :155, :138, :142, :151), PARADA itens 2 e 3 (CLAUDE.md:170 e :174), O66 e O317 (app/docs/BACKLOG.md:1521 e :1783).  
+lei: Se o DP confirmar como corretas **as duas datas de desligamento e as duas vigências**, qual fato manda na **exigibilidade** dos 17 dias posteriores ao desligamento? L-002/L-061 mandam os leitores usarem a mesma autoridade, L-020 rege a reescrita da célula, L-021 rege a vigência do vínculo e L-099 separa estrutura de dado. Elas não escolhem qual dos dois cadastros prevalece nesse conflito. O corte E1 resolve a vigência da geradora, e o O50 trata o evento de desligamento. A confirmação cadastral e as demais classes seguem pela fila. [app/docs/LEIS.md:60] [app/docs/LEIS.md:71] [app/docs/LEIS.md:95] [app/docs/LEIS.md:122] [app/escala/alimentacao.py:281] [app/docs/BACKLOG.md:1495] [CLAUDE.md:174]
+
+Os valores abaixo vêm das seções do anexo raspado. A identidade do script com o `c68_ler/r.md` e a reprodução em produção ficam [nao verificado]. A leitura foi feita sem gravação. [nao verificado]
+
+## 1. Classe A — ramo (b) nos dois vínculos
+
+As seções `vinculo_alvo` e `dia_alvo_a` mostram os mesmos valores de cadastro em todas as datas de cada linha. As datas são de 2026. A referência ao dado é o anexo raspado, cuja reprodução fica [nao verificado].
+
+| Empresa / colaborador | Dia → célula | `geradora` | `geradora_cobre` / `vinculo_do_dia` | Admissão / demissão | `tipo_dia_leitor` |
+|---|---|---|---|---|---|
+| 2 / 970 | 21/11 → 147016, 23/11 → 147018, 25/11 → 147020, 27/11 → 147022, 29/11 → 147024, 01/12 → 147026, 03/12 → 147028 | 1444, ativa, início 20/10, fim `null`, vigência declarada | `true` / 1444 | 05/10 / 18/10 | `fora_vinculo` |
+| 4 / 510 | 23/11 → 158198, 24/11 → 158199, 25/11 → 158200, 26/11 → 158201, 27/11 → 158202, 30/11 → 158205, 01/12 → 158206, 02/12 → 158207, 03/12 → 158208, 04/12 → 158209 | 737, ativa, início 22/05, fim `null`, vigência declarada | `true` / 737 | 27/04 / 06/02 | `fora_vinculo` |
+
+Nos 17 dias, `identidade_confere=true`, `vinculo_alvo_cobre=true`, `trabalha=true`, `celula_no_leitor=null`, a ata tem 0 minutos realizados e 4/4 marcos apagados, e a célula está lavrada como `furo` com `FURO_SEM_COBRANCA`. Em todos, **o dia é posterior à demissão registrada**. A condição `_cur > _dem` em `grade_da_celula` toma o ramo `fora_vinculo` antes de publicar a célula ou sua ata. A tarefa lê esse resultado e retorna sem instâncias. Isso confirma **(b)**. O juiz de vínculo, por sua vez, devolve a geradora dentro da vigência dela. [Anexo `dia_alvo_a`, reprodução nao verificada] [app/escala/services/leitor_celula.py:365] [app/escala/services/leitor_celula.py:385] [app/escala/alimentacao.py:281] [app/chamados/services/tarefa_do_dia.py:224]
+
+## 2. Classe B — pergunta 65287
+
+Em `o317_dry`, para 354, empresa 2, célula 148396, dia 01/12/2026, motivo `intervalo_saida`, saiu `elegivel_ao_lote_dry=false`, `classe_vigia=slot_nao_derivavel`, `slot=PLANTIO_SEM_TS`, `tipo_slot=null` e `slot_hora_do_ato={derivavel:false,tipo:"S"}`. A anuência é `true`, a pergunta está validada e carimbada via `declaracao`, e `fato_no_espelho=false`. K6 foi consultado, retornou `[12,2026,false]` e `k6_veto=null`. O marco `int_ida` aparece apagado como `validada_sem_efeito`. [Anexo `o317_dry` e `celula_furo_sem_canal`, reprodução nao verificada] [app/chamados/services/materializacao.py:807] [app/chamados/services/tarefa_do_dia.py:182]
+
+**O O317 não cura esse caso.** O juiz devolve `PLANTIO_SEM_TS` quando há resposta vigente e o derivador não obtém timestamp. O vigia converte esse resultado em `slot_nao_derivavel`. `reparar` encontra a classe em `FORA_DO_ESCOPO`, soma a exclusão e faz `continue` antes de montar o grupo ou chamar o plantio. O dry mostra `alvo=1`, `com_registro=0`, `plantada=0`, `fora_do_escopo={"slot_nao_derivavel":1}` e `competencias=[]`. A recusa específica dentro do derivador para 65287 fica [nao verificado]. [app/chamados/juizes.py:418] [app/chamados/services/vigia_carimbo.py:65] [app/chamados/services/passivo_validado.py:57] [app/chamados/services/passivo_validado.py:336]
+
+## 3. Censo O66
+
+`Universo` é o numerador classificado na sonda. O contador canônico seleciona células com veredito `furo` ou `cobrado` na janela de cada empresa e conta as que não têm rota publicada pela tarefa. As linhas por empresa trazem `universo_cobravel`. `total_canonico` e `universo_canonico` vêm nas linhas por competência. [app/chamados/services/furo_sem_canal.py:41] [app/chamados/services/furo_sem_canal.py:64] [app/chamados/services/furo_sem_canal.py:82] [app/chamados/services/furo_sem_canal.py:90] [nao verificado]
+
+| Comp. | Empresa | Universo | A | B | OUTRA | `fecha` | Universo cobrável / canônico | `total_canonico` |
+|---|---|---:|---:|---:|---:|---|---:|---:|
+| 11 | 2 | 52 | 13 | 0 | 39 | `true` | 1.087 | |
+| 11 | 3 | 5 | 0 | 0 | 5 | `true` | 244 | |
+| 11 | 4 | 21 | 5 | 0 | 16 | `true` | 37 | |
+| **11** | **Total** | **78** | **18** | **0** | **60** | **`true`** | **1.368** | **78** |
+| 12 | 2 | 9 | 7 | 1 | 1 | `true` | 754 | |
+| 12 | 3 | 0 | 0 | 0 | 0 | `true` | 105 | |
+| 12 | 4 | 10 | 10 | 0 | 0 | `true` | 31 | |
+| **12** | **Total** | **19** | **17** | **1** | **1** | **`true`** | **893** | **19** |
+
+Fonte da tabela: anexo `conferencia_empresa`, `conferencia_competencia` e `fim` [nao verificado fora do anexo]. Nos dois meses, `sem_canal_fora_do_recorte=0`. A soma dos denominadores por empresa na 12 dá **890**, ante **893** no canônico. A origem dos três registros de diferença está [nao verificado]. Os numeradores fecham em **97 = 35 A + 1 B + 61 OUTRA**. Na comp. 11, os 18 A incluem, além de 970 e 510, a célula 135376 de 270, no próprio dia da demissão. [Anexo `conferencia_competencia`, `fim` e `celula_furo_sem_canal`, reprodução nao verificada]
+
+**OUTRA por assinatura**, nas linhas `celula_furo_sem_canal` do anexo [nao verificado fora do anexo].
+
+| `tarefa_razao` | `origem` | `veredito` | `protestos` | Comp. 11 emp. 2 / 3 / 4 | Comp. 12 emp. 2 / 3 / 4 |
+|---|---|---|---|---:|---:|
+| `fora_vinculo` | `gerada` | `furo` | `FURO_COM_COBRANCA_MORTA` | 16 / 4 / 10 | 0 / 0 / 0 |
+| `fora_vinculo` | `gerada` | `cobrado` | `[]` | 5 / 1 / 0 | 0 / 0 / 0 |
+| `fora_vinculo` | `gerada` | `furo` | `FURO_PARCIAL` | 0 / 0 / 6 | 0 / 0 / 0 |
+| `fora_vinculo` | `gerada` | `furo` | `FURO_PARCIAL`, `BATIDA_ORFA_FORA_TOLERANCIA` | 1 / 0 / 0 | 0 / 0 / 0 |
+| `fora_vinculo` | `gerada` | `furo` | `FURO_PRE_ADOCAO` | 16 / 0 / 0 | 0 / 0 / 0 |
+| `""` | `gerada` | `furo` | `FURO_PARCIAL` | 1 / 0 / 0 | 0 / 0 / 0 |
+| `""` | `gerada` | `cobrado` | `[]` | 0 / 0 / 0 | 1 / 0 / 0 |
+
+O parcial com razão vazia na 11 é **133670**, com `fio=nao_sei`, pergunta 51727 em `passivo_sem_linha` e `fim` aceso. O parcial com órfã é **140949**. Os seis parciais `fora_vinculo` da empresa 4 são de 510 e têm **282 a 306 minutos realizados** na ata. Todos os grupos da tabela têm `rota=null`. [Anexo `celula_furo_sem_canal`, reprodução nao verificada]
+
+**Controle 154650:** `no_numerador=true`, emp. 2, comp. 12, colaborador 719, `cobrado`, dois marcos acesos, zero apagados, 722 minutos realizados, `protestos=[]`, `rota=null` e residual `43312 → cobrar`. A inclusão é compatível com o código: o contador lê o veredito `cobrado` e a ausência de rota, mesmo com as lâmpadas acesas. O residual `cobrar` por si só não publica rota. A causa da permanência do veredito está [nao verificado]. [Anexo `controle_154650` e `celula_furo_sem_canal`, reprodução nao verificada] [app/chamados/services/furo_sem_canal.py:82] [app/chamados/services/furo_sem_canal.py:96] [app/chamados/services/tarefa_do_dia.py:832]
+
+## 4. Exportação e guarda
+
+**Nenhum dos seis pares** `(2,11)`, `(3,11)`, `(4,11)`, `(2,12)`, `(3,12)`, `(4,12)` tem exportação vigente ou linha na guarda. Em todos, `exportacao_id=null`, `exportacao_vigente=false` e `linha_guarda=false`. O juiz K6 lê exportação vigente por empresa e competência. Na cópia, a única chave do cadastro `GUARDA_COMPETENCIA` é `(9,2026)`. [Anexo `exportacao_guarda`, reprodução nao verificada] [app/folha/export.py:661] [app/ponto/services/fechamento.py:38]
+
+## 5. Portas existentes e risco de dinheiro
+
+- **A — cadastro confirmado pelo DP, depois a porta correspondente.** Se houver erro de vigência ou escala, o ato é pela porta de vínculo, seguido de `regenerar_celulas_vinculo` no trecho corrigido, com **`!`** pela PARADA item 2. Encerrar 1444 e 737 nas demissões atuais produziria `data_fim < data_inicio`, que a guarda de vigência recusa. Se a demissão do colaborador for o dado errado, é esse cadastro que precisa de correção humana. A sonda não estabelece a data correta, a situação contratual ou eventual recontratação [nao verificado]. O sítio de uma eventual cura estrutural é `grade_da_celula:389`, usando a autoridade cuja precedência esteja estabelecida. O teste existente já exige o corte pós-demissão com geradora presente. Mudar esse resultado para os 17 dias mantendo os dois cadastros exige resolver a pergunta de lei acima. **Risco:** a regeneração pode mover `trabalha`, `escala_geradora`, `dna` e sua trilha, relavrar a célula e recalcular `DiaPago` e `FechamentoMensal`, com exposição em `minutos_previstos`, `dias_previstos`, `horas_falta`, `minutos_realizados`, horas trabalhadas, noturno, HE e DSR/banco. Delta por pessoa, campo e competência [nao verificado]. [app/colaboradores/services/vinculo.py:551] [app/colaboradores/services/vinculo.py:858] [app/colaboradores/services/vinculo.py:991] [app/ponto/portas/celula.py:112] [app/ponto/portas/celula.py:297] [app/ponto/portas/celula.py:468] [app/escala/tests/test_grade_alimentada.py:44] [app/ponto/management/commands/aplicar_09_corte_b.py:71] [CLAUDE.md:170] [nao verificado]
+- **B — Pauta DP do dia e do marco, pela porta `pautas.services.escrever`.** O corte do O317 já dá ao DP o caso sem slot derivável. Cabe ao Code montar esse encaminhamento pela porta existente, sem regra nova nem `!` de vínculo. A porta grava a pauta e sua trilha, sem efeito financeiro direto. A eventual regularização do fato, quando houver slot admissível, passa pela materialização oficial e por `registrar_batida`, podendo mover timestamp/tipo da batida, vínculo à pergunta, carimbo de materialização, ata, minutos realizados, horas trabalhadas, noturno, HE, intrajornada, atraso e saída antecipada. Esses deltas estão [nao verificado]. A Pauta DP entrega o caso ao dono. Para sair do O66, ainda é preciso que a porta da tarefa publique rota ou que o veredito saia do universo do contador. [app/docs/BACKLOG.md:1783] [app/pautas/services.py:176] [app/chamados/services/passivo_validado.py:67] [app/chamados/services/materializacao.py:1629] [app/chamados/services/materializacao.py:1688] [app/ponto/registro_batida.py:197] [app/ponto/management/commands/aplicar_09_corte_b.py:71] [app/chamados/services/furo_sem_canal.py:96]
+- **OUTRA — a assinatura aponta a próxima porta, e a cura individual ainda está [nao verificado].** Para 133670, há porta de backfill para `passivo_sem_linha`, que registra a decisão na sequência pela `DecisaoPergunta.registrar`. O resultado desse ato para 51727 está [nao verificado]. Para os casos `fora_vinculo`, o dia da demissão, os dias pré-admissão e os dias pós-demissão precisam de seus fatos conferidos antes de qualquer `!` cadastral. `FURO_PRE_ADOCAO` tem tratamento escrito de triagem humana. Para 154650, a porta existente para conferir e, se couber, relavrar o veredito é `cartorio.julgar_celula`, sujeita ao teto do turno. Essas portas podem mover decisões, ata, veredito e protestos. Se o ato materializar batida ou corrigir cadastro, pode alcançar os campos de fechamento acima. O anexo não demonstra uma cura única nem um delta financeiro para OUTRA [nao verificado]. [app/chamados/management/commands/backfill_fio_morto_e4b.py:101] [app/chamados/management/commands/backfill_fio_morto_e4b.py:227] [app/escala/services/leitor_celula.py:385] [app/ponto/supra_juiz.py:326] [app/ponto/services/cartorio.py:2082] [CLAUDE.md:170]
+
+O RED é o próprio `furo_sem_canal.medir`, com a linha de base **78/1.368 na 11** e **19/893 na 12**, e alvo **zero** nos pares do aval. A sonda mede essa linha de base. A contagem depois da cura e o DIFF financeiro estão [nao verificado]. [app/chamados/services/furo_sem_canal.py:44] [app/chamados/services/furo_sem_canal.py:105] [app/docs/PROMPTS.md:3550]
 
 ## 05/12 20:13 · sessao d9e029115b72 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
 
@@ -1749,16 +1819,4 @@ Cada linha da tabela localiza a fonte em `rota_24h_f.txt` pelo **`mtime` e camin
 | 05 19:00 | CRON-NAO-CABE-SOMBRA-87-MIN/inteira_c7v | pista3 | 0v | — | [nao verificado] |
 | 05 19:00 | E4B-SCA-25-COBRANCA-INDEVIDA/c23_inteira | pista3 | 0v | — | [nao verificado] |
 
-## 05/12 19:10 · sessao 3c8bf2b46711 · - · - · origem=Ronald (tmux)
-
-O histórico do caso literal aponta para chamado vivo sem ação publicada. A célula 136215 de col246 em 01/11 reteve por `espelho_cobranca_indevida`, com o chamado 36424 no verbo `cobrar` e tarefa `ok`. A lavra posteriormente registrou `fora/furo_espelho/dono=ninguem/acoes=[]`. A sonda de então viu o predicado de absolvição barrar o fechamento porque `cobranca_indevida` integra `VEREDITOS_ACUSAM`. O estado atual e o autor de eventual fechamento ainda exigem leitura. `app/docs/RELATO.md:18046`, `app/docs/RELATO.md:19819`, `app/docs/RELATO.md:19247`, `app/chamados/reconciliador.py:1161`, `app/escala/models.py:1780`. [nao verificado]
-
-- **Chamado vivo e sem porta.** O cartório separa o chamado vivo da cobrança com pergunta viva. O primeiro já cala nova emissão. O cartório ignora ressuscitação se faltam perguntas ou se há resposta do colaborador, tenta reconciliar duplicatas e pode pular perguntas por marco aceso ou por C6. A tarefa exclui `cobrar` residual, enquanto `cobrar` do painel pode vir do crédito SQL sem confirmação C6. A tarefa exige `RESPONDER` em pergunta pendente no app, ação administrativa alcançável ou uma rota residual elegível. Sem essas condições, devolve `nada`, gravado como `ninguem`. `app/ponto/services/cartorio.py:1419`, `app/ponto/services/cartorio.py:1698`, `app/ponto/services/cartorio.py:1783`, `app/chamados/models.py:1530`, `app/chamados/services/raiox.py:150`, `app/chamados/services/tarefa_do_dia.py:818`, `app/chamados/services/tarefa_do_dia.py:832`, `app/folha/retrato_folha.py:222`.
-- **Chamado encerrado.** `_gravar_estado` escreve o terminal, o instante e a via. `encerrar` e `cancelar` consultam a guarda da pergunta viva. `reconciliar` também consulta a premissa, a conversa e o reatamento. A premissa pode permitir fechamento por marca satisfeita ou inexistente, pai vivo ou sobrevivente C8. A via indica `admin`, `sistema`, `cascade`, `cancelado`, `superado`, `legado` ou `competencia_trancada`. A reemissão pode encontrar o chamado terminal sem renascimento por colaborador inativo, cascata, tranca, veto, premissa regularizada ou transição proibida. Verificar `silenciado_ate` também, pois `arquivo.silenciar` retira a acessibilidade sem terminal. `app/chamados/models.py:214`, `app/chamados/models.py:669`, `app/chamados/models.py:785`, `app/chamados/models.py:841`, `app/chamados/models.py:1072`, `app/chamados/models.py:1386`, `app/chamados/models.py:1772`, `app/chamados/catalogo/motor.py:88`, `app/ponto/management/commands/detectar_ausencias.py:738`, `app/chamados/services/arquivo.py:141`, `app/chamados/services/verbos.py:48`.
-- **Nenhum canal nasce.** O cartório emite por `FURO_SEM_COBRANCA`, `FURO_COM_COBRANCA_MORTA`, limbo do dia no teto e `FURO_PARCIAL`, com filtros de piso, desligamento, afastamento, vínculo, horário e parcial só lista. Um código isolado de `COBRANCA_SEM_FURO` ou `COBRANCA_EM_DIA_SEM_TRABALHO` pede reconciliação. A fábrica consulta a ata para marcos apagados e vencidos, com guardas de adesão, trabalho, situação, veredito, parcial e deduplicação. A fábrica via chamado tem guardas próprias de `motivo_fora_da_fabrica` e `dia_na_lista_do_admin`. `app/ponto/services/cartorio.py:1619`, `app/ponto/services/cartorio.py:1783`, `app/ponto/services/cartorio.py:1818`, `app/ponto/services/cartorio.py:1869`, `app/chamados/services/fabrica_da_celula.py:52`, `app/chamados/services/fabrica_da_celula.py:92`, `app/chamados/services/disputa_emissao.py:761`, `app/chamados/services/disputa_emissao.py:930`, `app/chamados/services/disputa_emissao.py:1059`.
-
-Para a sonda, são leitores reais `julgar_celula(apply_=False, forcar=True)`, `_absolvido_pela_celula`, `pode_executar_csf`, `premissa_regularizada(para='folha')`, `perguntas_puladas_na_ressuscitacao`, `recusa_da_reabertura`, `motivos_a_perguntar`, `motivo_fora_da_fabrica`, `dia_na_lista_do_admin`, `fio_vivo`, `consulta_do_app` e `porta_da_tarefa`. `reconciliaria()` é leitura fora de `transaction.atomic`, onde o carregador não trava. Em `julgar_celula`, o recorte unitário pode mudar a leitura de pares que atravessam a meia-noite em comparação ao lote. `app/ponto/services/cartorio.py:977`, `app/ponto/services/cartorio.py:2082`, `app/chamados/reconciliador.py:1161`, `app/ponto/supra_juiz.py:579`, `app/chamados/models.py:686`, `app/chamados/models.py:763`, `app/chamados/models.py:1320`, `app/chamados/models.py:1386`, `app/chamados/models.py:1530`, `app/chamados/services/fabrica_da_celula.py:92`, `app/chamados/services/disputa_emissao.py:761`, `app/chamados/services/disputa_emissao.py:930`, `app/chamados/juizes.py:1675`, `app/chamados/services/pergunta_no_app.py:70`, `app/chamados/services/tarefa_do_dia.py:879`.
-
-O66 canônico cobre `furo` e `cobrado` na competência aberta por empresa ativa e considera ausência de rota, inclusive desconhecimento contado à parte. A classe `cobranca_indevida` pertence à retenção diária da Folha, cuja classe agregada `furo_espelho` vem de `classificar_export`. O contador por empresa pode ler as mesmas autoridades com a seleção explícita de empresas 2, 3 e 4 e relatar, separadamente, uma medida mais ampla dos `VEREDITOS_ACUSAM` para abranger o literal. `app/chamados/services/furo_sem_canal.py:22`, `app/chamados/services/furo_sem_canal.py:41`, `app/chamados/services/furo_sem_canal.py:64`, `app/chamados/services/furo_sem_canal.py:82`, `app/chamados/services/furo_sem_canal.py:96`, `app/folha/export.py:1088`, `app/folha/export.py:1366`, `app/folha/export.py:1426`.
-
-_10749 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10750 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
