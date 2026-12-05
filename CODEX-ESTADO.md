@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 01:52** · publicado em **05/12/2026 01:54** (UTC-3)
+> Ultima resposta processada: **05/12/2026 02:00** · publicado em **05/12/2026 02:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 02:00 · sessao ff5fefb7daaa · RESOLVER-F1 · construtor · origem=Code
+
+Atualizei as duas entradas da catraca. A ocorrência B1 passou de 276 para 277, e `CLASSIFICAR` ganhou `Command._medir_ids`. A catraca inteira passou com **35 testes**. [r.md](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:4) [nao verificado]
+
+Reproduzi as duas falhas do `RED_base` com os diffs completos. Em memória, restaurar `[276]` fez falhar só a assert de linhas. Remover `_medir_ids` fez falhar só a assert de publicação. O executor amplo do E3 parou na importação de `django.db`. Os demais resultados estão no relatório. [r.md](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:11)
+
+O commit ficou pendente pela proibição de `git commit` no brief. O HEAD segue em `a88d2e46d`. A mensagem com `LEI-AKITA` está pronta. [msg_c13.txt](/home/ronald/wt-codex-resolver-f1-124621/app/msg_c13.txt:1)
+
+## 05/12 01:56 · sessao fb3b2c0a8df0 · CRON-15-PRAZO-1212 · construtor · origem=Code
+
+A marca CRON-15 agora vale até **12/12/2026, 23:59:59 em Brasília**. `hoje_do_prazo()` lê o relógio a cada consulta em `America/Sao_Paulo`. O decorador usa essa mesma regra quando `TestCase.run()` lê `__unittest_expecting_failure__` antes de executar o teste. [marca_cron15.py:58](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/core/tests/marca_cron15.py:58) · [case.py:620](/usr/lib/python3.12/unittest/case.py:620) [nao verificado]
+
+Na base `997730fb9`, os três casos congelados falharam. Sob `TZ=UTC`, a marca já tinha vencido às 22h de Brasília. À meia-noite, um módulo importado um segundo antes ainda considerava a marca válida, e o `unittest` registrava a falha em `expectedFailures`. Na c2, os três passaram. [test_marca_cron15.py:108](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/core/tests/test_marca_cron15.py:108)
+
+**Mutantes executados em memória**
+
+- Trocar `ZoneInfo` pelo fuso do processo derrubou o caso das 22h. [r.md:15](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:15)
+- Voltar a guardar `_HOJE_REAL = hoje_do_prazo()` no import derrubou a consulta à meia-noite e o teste decorado antes da virada. [r.md:16](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:16) [nao verificado]
+- Guardar o booleano ao decorar derrubou o teste executado depois da virada. [r.md:17](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:17) [nao verificado]
+
+O selo passou a usar `unittest.TestCase` para rodar sem Django. A execução local deu `Ran 8 tests` e `OK`. A CLI de `py_compile` compilou os dois arquivos em memória. A suíte Django e a certificação pelo Code e pelo opus seguem [nao verificado]. [r.md:19](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:19) [nao verificado]
+
+Entregues o censo dos leitores e o relato em [r.md:1](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:1) e a mensagem em [msg_c2.txt:1](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/msg_c2.txt:1).
 
 ## 05/12 01:52 · sessao a304c650589e · RESOLVER-F1 · leitura · origem=Code
 
@@ -1812,40 +1836,4 @@ O juiz booleano agora projeta uma única derivação `(veredito, ramo, testemunh
 
 Entregues [msg_c12.txt](/home/ronald/wt-codex-resolver-f1-124621/app/msg_c12.txt:3) com `juizes novos=0` e `padrao=fonte unica`, e [r.md](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:1) com as evidências para o Code e o opus.
 
-## 05/12 01:01 · sessao 307205bff4f0 · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
-
-**Vermelho no B6.** Retirei a CRON-15 dos 15 casos e removi `render_mantendo_sombra_do_host`, que o COMPLEMENTO-2111-0305 vinculava ao prazo da marca. `check` e `install` passaram a usar o mesmo render. A documentação registra a sombra às **00:13** com `--dump-agora` e o noturno às **04:53**. O selo da virada passou com **10.074 s**. [r.md](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:4) [nao verificado]
-
-As seis colisões aparecem desde `7f275efd2`, de **04/11/2026**, quando mudaram quatro durações do JSON. A marca as escondia. No pai da virada, com os 4.620 s fabricados pelo teste antigo, o render passou e o B6 acusou as mesmas seis. A alegação de causa única era falsa para o conjunto dos 15. [Histórico e reprodução](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:11)
-
-| Colisão apontada pelo B6 | Menor mudança para zerar o par isolado | Origem |
-| --- | --- | --- |
-| `calcular_scores` 03:25–03:31 × reload 03:30 | Reload → **03:31** | `app/config/crons.py:420`, `app/config/crons.py:345` |
-| Auditor 07:18–07:25 × `vigia_b5_ausencia` 07:22 | Vigia → **07:25** | `app/config/crons.py:561`, `app/config/crons.py:685` |
-| Auditor 07:18–07:25 × `negou_fogo_diario.sh` 07:23 | Negou-fogo → **07:25** | `app/config/crons.py:561`, `app/config/crons.py:729` |
-| Auditor 07:18–07:25 × `sentinela_diario.sh` 07:24 | Sentinela → **07:25** | `app/config/crons.py:561`, `app/config/crons.py:712` |
-| `vigia_plantio_overnight` 07:28–07:30 × último supra encerrado 07:29 | Plantio → **07:27** | `app/config/crons.py:670`, `app/config/crons.py:624` |
-| Último supra corrente 07:37–07:39 × `censo_fase_12x36` 07:38 | Censo → **07:39** | `app/config/crons.py:628`, `app/config/crons.py:662` |
-
-Validei os mínimos com a função real do B6, par a par. A sessão ainda precisa decidir a grade completa. Já há um tripwire às 07:25 e um disparo intermediário do supra às 07:27. [Limites da verificação](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:26)
-
-**Veredito local.** A chamada Django com os seis módulos parou por falta de `django.core`. A execução com `unittest` e substitutos locais cobriu os cinco módulos restantes, com **52 passaram, 1 falhou (B6)** e dois casos de registro Django **[nao verificado]**. O Ruff 0.17.4 passou em todo `app/` com o `ruff.toml` da raia. A versão fixada 0.16.4 ficou **[nao verificado]**. [Resultados por módulo](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:30) [nao verificado]
-
-**RED-CERTO.** Os dois selos falharam na base, passaram com a cura e voltaram a falhar com seus mutantes. Um mutante recoloca `--crontab-do-host` no parser. O outro restaura apenas no `install` o pipe do crontab do host para `render --crontab-do-host -`. [Evidência dos mutantes](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:45)
-
-## 05/12 01:01 · sessao 34df99c10464 · E4B-SCA-25-COBRANCA-INDEVIDA · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: relavrar a cobrança da folga no próprio rejulgamento e rodar o RED da porta 2ato | onde: app/ponto/services/cartorio.py:1629  
-leis lidas: LEI-AKITA 1, 5 e 7 (`CLAUDE.md:11`, `:22`, `:26`), L-020, L-061, L-099 e L-123 (`app/docs/LEIS.md:71`, `:95`, `:122`, `:144`), O168-JUIZ-CSF (`app/docs/CORTES.md:522`).
-
-1. **O teste é anterior à c7.** O relato registra o mesmo método pelo nome no recorte `4150b482` de 31/10 e registra a c7 como `21d7012bd`. A cópia veio sem `.git`, então `git log` e `git diff` ficaram indisponíveis. Se a c7 editou um teste que já existia é [nao verificado]. `app/docs/RELATO.md:8006`, `app/docs/RELATO.md:586`.
-
-2. **Quem deve fechar no segundo ato é o cartório, via `_retratar` após `pode_executar_csf`.** O `apply` corrige o vínculo, regenera a célula e passa os dias já julgados ao pós-vínculo. A regeneração grava `trabalha=False` e `regenerada_em`, enfileira o evento e chama `julgar_celula(..., forcar=True)` no ato. O pós-vínculo pula esse segundo julgamento. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:211`, `:231`, `:238`; `app/ponto/portas/celula.py:306`, `:328`, `:481`; `app/colaboradores/services/pos_vinculo.py:67`.
-
-   No cartório, a folga tira o chamado da lista que sustenta o protesto. A guarda da cobrança legada reescrita também o tira do fecho por marco. O bloco CSF só copia `lavra_csf` da ata anterior. Sem essa entrada, o juiz lê o veredito geral da folga, sem `cobranca_indevida`, e retorna `CSF_LAVRA_SEM_COBRANCA_INDEVIDA` antes de chegar ao `_retratar`. Quem chama `relavrar_cobranca_da_folga` antes do juiz é o consumidor do evento. O teste relê o chamado assim que o `apply` retorna. `app/ponto/services/cartorio.py:1503`, `:1581`, `:1629`, `:2154`; `app/ponto/supra_juiz.py:560`, `:595`; `app/chamados/reconciliador.py:1633`; `app/colaboradores/tests/test_contract_porta_2ato.py:154`.
-
-3. **É defeito da obra, de classe.** A lacuna alcança cobranças legadas sem `marcos_faltantes` em folgas reescritas que passam pelo fecho síncrono do cartório. O relógio do teste é solto, mas a segunda-feira fica de 8 a 14 dias no passado por construção, e a recusa por falta da lavra vem antes da guarda temporal. Os 15 `CronNaoCabe` são da marca CRON-15, cujo prazo terminou em 04/12. Alcance em produção e resultado de eventual consumo posterior do evento [nao verificado]. `app/ponto/services/cartorio.py:2154`, `app/ponto/supra_juiz.py:595`, `:609`, `app/colaboradores/tests/test_contract_porta_2ato.py:78`, `app/core/tests/marca_cron15.py:27`, `:60`.
-
-4. **Cura na origem.** No próprio rejulgamento do cartório, chamar `relavrar_cobranca_da_folga` antes de montar a entrada de `pode_executar_csf` e fechar pela porta `_retratar`. O RED já é `test_MORDE_derruba_a_cobranca_viva_do_dia_que_virou_folga`, que encontrou `aberto` após o `apply`. `app/ponto/services/cartorio.py:1629`, `:2163`, `app/colaboradores/tests/test_contract_porta_2ato.py:158`.
-
-_10549 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10551 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
