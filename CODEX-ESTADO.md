@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 14:56** · publicado em **05/12/2026 14:59** (UTC-3)
+> Ultima resposta processada: **05/12/2026 15:05** · publicado em **05/12/2026 15:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 15:05 · sessao 64d50e94cd27 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir suite, RED e mutante, seguido do opus verificador | onde: bin/placar_grade.py:255  
+leis lidas: LEI-AKITA 5, 9, 10 e 11 (`CLAUDE.md:22`, `CLAUDE.md:31`), L-126 (`app/docs/LEIS.md:147`), RED-CERTO (`.claude/skills/codex-e-agentes/SKILL.md:22`).
+
+Adicionei quatro comentários junto às capturas, com a falha, o motivo da recusa e o código recebido pelo leitor. O diff contém apenas comentários e a AST é idêntica à do HEAD. (`bin/placar_grade.py:255`, `bin/placar_grade.py:367`, `bin/placar_grade.py:532`, `bin/placar_grade.py:665`)
+
+A mensagem c22b aponta para os quatro sítios e preserva a linha LEI-AKITA, inclusive o RED. Os três testes locais citados passaram. (`bin/tests/test_grade_publicada.py:429`, `bin/tests/test_grade_publicada.py:922`, `bin/tests/test_grade_fonte_em_dados.py:876`) [app/msg_c22b.txt](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/msg_c22b.txt:9)
+
+A âncora do anexo continua única e literal, então `mut_c22b.json` é dispensável. O mutante remove `medicao` dos dados serializados para o SHA-256 da tomada. O teste de referência exige recusa quando só a média muda. (`bin/placar_grade.py:353`, `bin/tests/test_grade_publicada.py:429`) A execução do mutante, o RED histórico e a suíte de certificação ficam [nao verificado].
+
+## 05/12 15:01 · sessao 148f677424c0 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
+
+Escolhi o **caminho (a)**. O teste da média passou na c20 e na c21, então ficou em **preservação**. O campo `RED` lista os dois testes do Inventário que falharam na c20 e passaram na c21. [r.md](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md:4) · [msg_c22.txt](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/msg_c22.txt:10) [nao verificado]
+
+O mutante retira `medicao` do SHA-256 na emissão e na conferência da tomada, mantendo o campo no JSON privado. Na execução em memória, a média adulterada passou pela raspagem com código 0 e o teste falhou em `0 != 1`. O mesmo JSON está nos dois arquivos. [mut_c22.json](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/mut_c22.json:1) · [r.md](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md:8) [nao verificado]
+
+A mensagem documenta o motivo e o diagnóstico dos três `suppress` e de `_commit`. As quatro proteções barram a emissão ou publicação quando falta a prova exigida. A entrega se limita aos três arquivos solicitados. [msg_c22.txt](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/msg_c22.txt:5)
+
+RED-CERTO oficial, suíte inteira, verificador Codex e opus final [nao verificado]. [r.md](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md:23) [nao verificado]
 
 ## 05/12 14:56 · sessao ef60aac225cb · RAZAO-DA-SOBRA · construtor · origem=Code
 
@@ -384,28 +405,4 @@ O recorte anexado registra **22 testes, 37 FAIL e 0 ERROR**. São **14 classes c
 
 Comando exato da pista e inteiro teor de `dossie_d2.md` §5 [nao verificado].
 
-## 05/12 14:02 · sessao 88d322adca8b · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
-
-**c7o entregue na cópia.** Conferi as 55 linhas de horário de `CRONS.md` com a função usada por `crons render`. `INFRA.md` agora registra o `noturno.py` às 05:03, antes do `pre_fechamento` às 05:35. A conferência também corrigiu os disparos por empresa do cartório e da reavaliação de feriados. O mapa e o dossiê agora apontam para a consulta. [Conferência linha a linha](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/r.md:4)
-
-Renomeei o selo para `test_crons_sh_nao_passa_o_crontab_do_host.sh`. Atualizei os três rótulos internos e preservei as asserções. O selo passou com executáveis falsos. [Selo](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/bin/tests/test_crons_sh_nao_passa_o_crontab_do_host.sh:35) · [Busca de citadores](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/r.md:73) [nao verificado]
-
-**RED-CERTO local.** Os três testes falharam com os documentos da base e passaram após a cura. Cada mutante voltou a provocar a falha esperada: [nao verificado]
-
-- **INFRA** — restaurar 04:53 ou 05:25. [RED](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/r.md:85)
-- **CRONS** — remover o `pre_fechamento`, restaurar os horários antigos do supra corrente ou omitir os dois últimos disparos do geofence. [RED](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/r.md:86)
-- **Mapa e dossiê** — trocar cada link para a consulta por “cron das 06:28”. [RED](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/r.md:87)
-
-Usei `render()` diretamente porque `django.core` está ausente no Python local. Suite inteira, certificação pelo Code e pelo opus e crontab instalado **[nao verificado]**. [Método](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/r.md:6) · [Mensagem da volta](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/msg_c7o.txt:1) [nao verificado]
-
-## 05/12 14:02 · sessao 988301fe12b2 · UI-RESCISAO · construtor · origem=Code
-
-**UI-RESCISAO c1v implementada na cópia.** `RegistroPDFAuditavel` voltou a proteger a autoria com `PROTECT`, aceita autor nulo para o lote e recuperou o docstring de defesa trabalhista. A migration preserva a proteção. [Modelo](/home/ronald/wt-codex-ui-rescisao-123246/app/relatorios/models.py:13) · [Migration](/home/ronald/wt-codex-ui-rescisao-123246/app/relatorios/migrations/0004_registropdfauditavel_gerado_por_nulo.py:9)
-
-Tela e PDF agora usam o mesmo serviço para exibir o saldo gravado do último fechamento, com `Saldo em <fim da competência>` ou `sem fechamento`. [Serviço](/home/ronald/wt-codex-ui-rescisao-123246/app/folha/services/rescisao.py:71) · [Tela](/home/ronald/wt-codex-ui-rescisao-123246/app/templates/folha/_rescisao_posicao.html:38) · [PDF](/home/ronald/wt-codex-ui-rescisao-123246/app/relatorios/pdf_espelho.py:539)
-
-As sondagens locais deram `rc 1` na base, `rc 0` na cura e `rc 1` para cada mutante, ao voltar a FK para `SET_NULL` e ao restaurar o texto próprio do PDF. Os dois testes Django pararam na importação. RED-CERTO com Django, CHECK-DE-TELA 10×200 e smoke seguem [nao verificado]. [Evidência](/home/ronald/wt-codex-ui-rescisao-123246/app/r.md:8) [nao verificado]
-
-O censo e os arquivos que cruzam a CATRACA-SEM-LINHA estão no relato. O cruzamento fica para a recomposição posterior. [Relato](/home/ronald/wt-codex-ui-rescisao-123246/app/r.md:20) · [Mensagem c1v](/home/ronald/wt-codex-ui-rescisao-123246/app/msg_c1v.txt:1)
-
-_10689 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10691 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
