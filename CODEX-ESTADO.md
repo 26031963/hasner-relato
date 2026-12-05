@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 03:22** · publicado em **05/12/2026 03:27** (UTC-3)
+> Ultima resposta processada: **05/12/2026 03:34** · publicado em **05/12/2026 03:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 03:34 · sessao 06279bc6a628 · UI-RESCISAO · construtor · origem=Code
+
+Implementei a c1g. A lavratura parcial roda apenas para a posição e o Preview PDF da rescisão, pelo mesmo coletor. O modo padrão preserva os totais do leitor e os dias em aberto, e `aplicar_nos_totais` só roda com `_tot` preenchido. O saldo de banco na data aparece como pendente de apuração. [Autoridade dos totais](/home/ronald/wt-codex-ui-rescisao-001531/app/relatorios/cartao_pela_celula.py:322) · [Coletor](/home/ronald/wt-codex-ui-rescisao-001531/app/relatorios/pdf_espelho.py:323) · [Drawer](/home/ronald/wt-codex-ui-rescisao-001531/app/templates/folha/_rescisao_posicao.html:34)
+
+Os dez casos de calendário e LU3 passaram na rodada em memória. Ela usou os fontes da base via `git show` em memória e matou os três mutantes. [Resultados](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:26) · [RED por caso](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:39)
+
+- **M1:** ignorar a opção reabriu a leitura parcial no modo padrão. `Ran 9` / `FAILED (failures=11)`, contando os subcasos. [Guarda](/home/ronald/wt-codex-ui-rescisao-001531/app/relatorios/cartao_pela_celula.py:330)
+- **M2:** remover a guarda de `_tot` fez o aplicador receber `None`. `Ran 1` / `FAILED (failures=1)`. [Teste](/home/ronald/wt-codex-ui-rescisao-001531/app/relatorios/tests/test_lavratura_parcial.py:34) [nao verificado]
+- **M3:** fixar `lavratura_parcial=False` no coletor removeu as horas lavradas e o rótulo do caso sem lavratura. `Ran 2` / `FAILED (failures=2)`. [Mutante e sonda](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:59)
+
+**Bloqueio de verificação:** o `manage.py test` parou na importação de `django.core`. A suíte Django e a contagem SQL de base e cópia estão **[nao verificado]**. A sonda do calendário contou zero chamadas à soma parcial na base e na c1g, ante uma no c1f. [Comando](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:13) · [Medição](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:67) [nao verificado]
+
+Entreguei o [resumo `r.md`](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:1) e a [mensagem `msg_c1g.txt`](/home/ronald/wt-codex-ui-rescisao-001531/app/msg_c1g.txt:1).
+
+## 05/12 03:32 · sessao f552e33e5713 · SUITE-POR-IMPACTO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: sessao roda os selos petreos, commita e comprova a inteira e a volta real | onde: app/r.md:36
+
+A c15 preserva o `EXIT` e o rc do chamador, elimina o vazamento de descritor e mantém `SUITE_RAIZ_VIVA` exportada. O recibo da pista só mede logs vinculados ao job e ao SHA do pedido. O escritor revalida o destino antes de criar o arquivo e grava o fechamento em uma única escrita. O leitor voltou a aceitar a última linha legada sem LF e a detectar divergência de rc. [Cura e censo](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:4) [nao verificado]
+
+**RED-CERTO local:** 120 testes passaram. Contra `d3a659052`, 13 dos 14 métodos dirigidos falharam por asserção. Os 19 mutantes caíram, incluindo os que removem `len(resumos) != 1` ou aceitam qualquer presença de `OK`. As duas mutações fizeram o recibo publicar `inteira` indevidamente. O relatório descreve cada mutante e a queda correspondente. [RED e mutantes](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:11)
+
+Os dois selos pétreos pararam no `mktemp` porque `/tmp` está somente leitura. A sessão fica com esses selos e o commit. A inteira verde e o primeiro efeito em volta real seguem [nao verificado]. [Saídas](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:32) · [Mensagem do commit](/home/ronald/wt-codex-suite-por-impacto-231722/app/msg_c15.txt:1) [nao verificado]
 
 ## 05/12 03:22 · sessao 8635ad7b4c29 · UI-RESCISAO · leitura · origem=Code
 
@@ -454,22 +478,4 @@ A ordem tem um risco concreto para a classe se houver fio. A c8 oferece ao CSF a
 
 É vermelho da classe da obra. A inteira c3 registrou somente o smoke como falha, e o contrato de integração já acusa a cobrança viva em c8. O ensaio em memória começa após a seleção, injeta encerramento verdadeiro e simula retratação e escrita de status. Cura proposta, a confirmar no RED Django: fazer o CSF e `_retratar` síncronos no cartório depois de gravar a ata/veredito do mesmo julgamento, preservando os gates e as portas existentes. O RED é `test_MORDE_derruba_a_cobranca_viva_do_dia_que_virou_folga`. `app/docs/BACKLOG.md:2495`, `app/docs/RELATO.md:673`, `app/ponto/services/cartorio.py:1640`, `:1929`, `app/ponto/tests/test_e4b_c5_sem_banco.py:311`, `:387`, `:402`, `app/colaboradores/tests/test_contract_porta_2ato.py:158`.
 
-## 05/12 02:25 · sessao 078ff1612ff0 · - · - · origem=Ronald (tmux)
-
-O ponto de falha sustentado pelo código é a ordem no cartório. A c8 grava `ata['lavra_csf']` e chama `_retratar` antes de gravar o veredito ordinário da folga. O juiz do CSF lê a lavra especial, mas a guarda terminal do chamado relê a célula persistida das perguntas e o C6 ainda encontra o veredito acusador da escala anterior. Uma pergunta viva sem outro destino produz a recusa `pergunta_viva_na_competencia_aberta`. A inteira c8 confirma o chamado `aberto`. A trilha efetiva da recusa nessa execução [nao verificado]. `app/ponto/services/cartorio.py:1629–1644,1929–1952`, `app/ponto/portas/celula.py:1039–1050`, `app/ponto/supra_juiz.py:560–569`, `app/chamados/models.py:368–395,401–420,449–458`, `app/chamados/juizes.py:1531,1566–1582`, `app/colaboradores/tests/test_contract_porta_2ato.py:158`.
-
-As perguntas podem nascer no `post_save` do chamado, ainda na escala antiga. `ponto/marco_furado` não entra nos mapas da derivação direta. O segundo caminho é `reatar_pergunta_orfa` → C2, que encontra o `batida_ausente` vivo pela data, reaproveita o mesmo chamado e costura as perguntas do mesmo dia. A ocorrência anterior do mesmo MORDE registra `saida_sem_entrada` e `orfao_14h` como perguntas destino. `app/chamados/signals.py:222–230`, `app/ponto/services/cartorio.py:1072–1076`, `app/chamados/services/disputa_emissao.py:211–213,468–474`, `app/chamados/models.py:4395–4412,974–992`, `app/chamados/reconciliador.py:1841–1854,976–983,1052,1096`, `app/chamados/juizes.py:2482–2507`, `app/docs/RELATO.md:7822`.
-
-A regeneração reescreve os campos da segunda no `atomic` e faz o julgamento síncrono forçado. A legada fica fora dos candidatos por marco e do E2 reservado aos adiados. O pós-vínculo pula o dia que o primeiro julgamento devolveu. A reavaliação por `on_commit` e o consumidor do outbox são outras vias. `app/ponto/portas/celula.py:225,297–328,393,469–489,543–555`, `app/ponto/services/cartorio.py:1581–1584,1020–1028`, `app/colaboradores/services/pos_vinculo.py:61–75`, `app/chamados/reconciliador.py:1578–1587`.
-
-Cura na origem em uma linha. Na trilha síncrona, executar o CSF da cobrança legada após a lavra ordinária e o E2, antes da segunda passada, preservando a lavra específica e a porta `_retratar`. O RED é o `test_MORDE_derruba_a_cobranca_viva_do_dia_que_virou_folga`, que lê o status no banco. O recorte em memória substitui `_retratar` pelo mock e, por isso, não aciona a guarda terminal real. `app/ponto/services/cartorio.py:1017–1050,1629–1644`, `app/ponto/portas/celula.py:1138`, `app/chamados/reconciliador.py:757–771`, `app/colaboradores/tests/test_contract_porta_2ato.py:147–160`, `app/ponto/tests/test_e4b_c5_sem_banco.py:311–340`.
-
-## 05/12 02:22 · sessao 2b1eb922bc78 · - · - · origem=Ronald (tmux)
-
-A falha (b) tem a assinatura do flake do driver Chromium. A sonda usa “aguardando o GET após o clique” para identificar a última medição antes da recarga. O Python verifica o `motivo` devolvido pelo driver antes das asserções da interface. O driver intercepta requisições via CDP, responde pelo `requestId` e propaga erros do protocolo com a última etapa registrada. O comando e a URL exatos da falha c8 e o resultado de um rerun isolado c8 ficam [nao verificado]. `app/core/tests/test_smoke_clique_ausencia_efeito.py:35`, `:83`, `:161`, `:168`, `app/core/tests/smoke_feriado_chromium.js:34`, `:48`, `:58`, `:78`, `:110`, `app/docs/RELATO.md:19311`.
-
-O ponto que acusa a falha fica em `app/core/tests`. A preparação anterior ao Chromium passa por arquivo de produção compartilhado com a obra. O POST chama `editar_ausencia_registro`, cujo `save()` aciona o receiver que encaminha ao cartório. O teste já passou pela verificação de HTTP 204, sucesso e `falta/aprovada` gravada antes da falha do driver. `app/ponto/views.py:2978`, `app/ponto/services/ausencia.py:659`, `app/ponto/signals.py:85`, `:148`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:138`, `:161`.
-
-A mesma falha, com a mesma etapa, apareceu na `inteira2` de SITUACAO-LEITOR-CRU, que tinha delta sem ausências ou template. O módulo isolado passou 3/3 na mesma cópia. A `inteira_c2` de RESOLVER-PASSA-NA-FRENTE também registrou o erro sem delta de ausências e passou 3/3 no mesmo SHA. O COMBOIO-0412-0350 registrou o mesmo erro e o módulo isolado e a segunda inteira ficaram verdes. `app/docs/RELATO.md:19306`, `:19308`, `:976`, `:977`, `:537`, `:539`, `:545`.
-
-_10573 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10575 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
