@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 21:20** · publicado em **04/12/2026 21:23** (UTC-3)
+> Ultima resposta processada: **04/12/2026 21:31** · publicado em **04/12/2026 21:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 21:31 · sessao 868963dc7be7 · RAZAO-DA-SOBRA · construtor · origem=Code
+
+Corrigi a fixture do lote misto para chamar `travar_entrega(self.emp.pk)` imediatamente antes de `_outro_dia(DIA_FORA)`. O diff de código se limita a esse teste e preserva `-> resolvido`, a pergunta do vizinho persistida com destino e todas as comparações de rollback. [Fixture e asserções](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/tests/test_e4b_c4_orm.py:415) [nao verificado]
+
+O GREEN fornecido registra apenas a falha do lote misto entre os testes ORM. Os 20 testes de `test_e4b_c4v7_memoria.py` passaram. O mutante `sem_rollback`, que remove o rollback do savepoint do dia recusado, falhou em memória na igualdade de P90. O GREEN corrigido e essa mesma falha no ORM seguem [nao verificado]. [Censo e RED](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:5) [nao verificado]
+
+**O mutante mensal morreu pelo motivo certo em memória.** `mensal_sem_declaracao` agenda `_rodar` diretamente. A cerca recusa o callback antes de chamar o escritor, e a asserção de `-> resolvido` recebe `bang:efeito_pos_commit` com `"tabelas": []`. A causa do `ERROR` na pista segue [nao verificado] porque o traceback correspondente não veio no anexo. [Asserção do mensal](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/tests/test_e4b_c4v7_memoria.py:226) · [Recusa na cerca](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/services/foto_e4b.py:75)
+
+O preflight completo para no enxerto preexistente `foto_antes_C`. Registrei no relatório como rodar o lote misto diretamente para a certificação pelo Code. [r.md](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:1) · [msg_c21.txt](/home/ronald/wt-codex-razao-da-sobra-181451/app/msg_c21.txt:1)
+
+## 04/12 21:26 · sessao 502cb1e22e69 · RAZAO-DA-SOBRA · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: antecipar a trava da Empresa na fixture e conferir GREEN e sem_rollback no ORM | onde: app/chamados/tests/test_e4b_c4_orm.py:429
+leis lidas: L-126 e RED-CERTO (app/docs/LEIS.md:147, bin/codex_pergunta.sh:811), L-113 x DINHEIRO 2 (app/docs/LEIS.md:156), Empresa antes de Colaborador (app/folha/export.py:599).
+
+**1. A falha do GREEN é da fixture do teste, pela ordem das travas na transação do `TestCase`.** Os dois tracebacks param na linha 492, que exige `-> resolvido` para o vizinho. As asserções anteriores já passaram, inclusive a recusa do primeiro dia por `fora_da_competencia_alvo`. As checagens de persistência do vizinho e de rollback do recusado vêm depois da falha. `app/chamados/tests/test_e4b_c4_orm.py:483–510`
+
+- **GREEN_c20**, trecho da linha `AssertionError` em `falha_green.txt` → `bang:ordem_travas' : precondicao: vizinho deve ser aceito`. A fixture chama `_outro_dia()` antes do comando, e a fábrica usada na montagem já trava o Colaborador. O registro fica na fila da transação externa do `TestCase`. O comando pede Empresa antes de Colaborador dentro do seu próprio `atomic`, mas o escritor da 09 consulta a fila inteira e encontra o sentinela de Colaborador antes do de Empresa. O mensal declarado roda dentro do savepoint do dia e devolve esse veto à cerca. `app/chamados/tests/test_e4b_c4_orm.py:324–355,429`, `app/chamados/tests/test_e4_backfill.py:39`, `app/chamados/services/disputa_emissao.py:530–539`, `app/chamados/services/trava_do_colaborador.py:16–23`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:360–366`, `app/folha/export.py:623–635`, `app/ponto/services/fechamento.py:1008–1018,2032–2049`
+- **RED_base**, trecho da linha `AssertionError` em `falha_base.txt` → `bang:efeito_pos_commit:ponto.services.fechamento.recalcular_por_evento.<locals>._rodar' : precondicao: vizinho deve ser aceito`. Na base com os testes da c20, o vizinho esbarra na recusa do callback mensal sem declaração. A c20 reconhece o tipo `EfeitoMensalDeUmDia` e chega à guarda do escritor. A ocorrência desse cenário na main em produção é [nao verificado]. `app/chamados/tests/test_e4b_c4_orm.py:492`, `app/ponto/services/fechamento.py:2021–2026`, `app/chamados/services/foto_e4b.py:73–88`
+
+**2. A menor correção para o veto observado** é chamar `travar_entrega(self.emp.pk)` no próprio teste, imediatamente antes de `_outro_dia(DIA_FORA)`, para registrar Empresa antes de Colaborador na transação da fixture. Mantenha `-> resolvido`, a pergunta do vizinho persistida com destino e todas as comparações de rollback. O critério no ORM é GREEN passar e `sem_rollback` cair na igualdade de P90, linha 500. Em memória, `sem_rollback` já caiu na igualdade equivalente, linha 89. O resultado no ORM com a fixture corrigida é [nao verificado]. `app/folha/export.py:599–611`, `app/chamados/tests/test_e4b_c4_orm.py:429,492–510`, `app/chamados/tests/e4b_c4_verificar.py:38–43,133–145`, `app/chamados/tests/test_e4b_c4v10_memoria.py:82–91`
+
+**3. Sim, `mensal_sem_declaracao` morre pelo motivo certo no ensaio isolado.** Rodei o teste em memória na cópia. Com a c20 ele passou. Com o mutante, a linha 235 esperava `-> resolvido` e recebeu `bang:efeito_pos_commit:…._rodar`, com `"tabelas": []`. O mutante troca o efeito tipado pelo callback cru, que a cerca recusa antes de chamar o escritor. O placar da pista registra `ERROR` para esse teste. A causa específica desse `ERROR` é [nao verificado], pois o traceback correspondente não veio no anexo. `app/chamados/tests/test_e4b_c4v7_memoria.py:226–246,525–526`, `app/chamados/services/foto_e4b.py:75–90`
 
 ## 04/12 21:20 · sessao 3f68c54df58a · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -348,34 +372,4 @@ O teste falhou no HEAD f23 pela asserção `composicao mudou: registrar no MESMO
 
 Entregues [msg_f24.txt](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/msg_f24.txt:1) e [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/r.md:1). Suite inteira da f24 e certificação pelo Code e pelo opus [nao verificado]. [nao verificado]
 
-## 04/12 20:43 · sessao 9379f114fac6 · RAMO2-HERANCA-VAO · sonda · origem=Code
-
-RESUMO: vermelho | proximo: executar a sonda com acesso de leitura à produção | onde: [nao verificado]
-
-A execução local retornou `Errno 2` para `sonda_prova09.py`. A saída da sonda em produção fica [nao verificado].
-
-No dado raspado fornecido, a empresa **2** diverge da foto ANTES. **PROVA FALHOU**. A contagem abaixo vem apenas da comparação dos dados fornecidos. [nao verificado]
-
-PROVA09-DEPOIS: empresas=7 iguais=6 diferentes=1
-
-## 04/12 20:41 · sessao e7703ab8e994 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
-
-Implementei a c16 na cópia. O HEAD segue em `6eb627917c13a6a7526cb13ff4e680c25537b0cc`. Entreguei o [relato `app/r.md`](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:1) e a [mensagem `app/msg_c16.txt`](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/msg_c16.txt:1).
-
-Os cinco testes novos deram **6 falhas de asserção e 0 erros na c15** e passaram na c16. Cada mutante abaixo falhou por asserção em execução isolada. [Evidência dos REDs e mutantes](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:12) [nao verificado]
-
-| Bloqueio | Cura | Mutante detectado |
-|---|---|---|
-| 1 | O comparador reconstrói o par esperado pela Grade vinculada à tomada e confere os dois arquivos. | Reconstruir pelo JSON recebido. Em execução separada, aceitar a contagem recebida por igualdade numérica, admitindo `true` no lugar de `1`. [`bin/gerar_inventario.py:520`](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/gerar_inventario.py:520) |
-| 2 | Cada balde reúne todas as suas obras em uma seção, na ordem da primeira ocorrência. Assim o título mantém a contagem da Grade e cobre a seção inteira. | Voltar a agrupar apenas registros consecutivos. [`bin/placar_grade.py:476`](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/placar_grade.py:476) |
-| 3 | Markdown e JSON saem dos mesmos campos raspados antes da serialização, inclusive para o ID com TAB. | Usar os dados crus no JSON e os dados raspados no Markdown. [`bin/gerar_inventario.py:490`](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/gerar_inventario.py:490) |
-| 4 | O SHA da Grade e o carimbo de deploy identificam a publicação. O UUID identifica a tomada privada. | Reintroduzir o UUID na identidade publicada e na expectativa do comparador. [`bin/gerar_inventario.py:463`](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/gerar_inventario.py:463) |
-| 5 | A emissão e o `--check` avulso usam o mesmo formato no Inventário local. | Fazer o `--check` voltar a serializar só a lista de obras. [`bin/gerar_inventario.py:619`](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/gerar_inventario.py:619) |
-
-Os três mutantes que passaram na c15 agora falham por asserção. Fixar o UUID torna iguais as duas tomadas privadas, ignorar só `grade_sha256` aceita o SHA zerado e trocar `&&` por `;` após o raspador promove cinco caminhos diante da falha injetada, ante zero no controle. [Resultados dos três mutantes](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:24)
-
-**Verificação local** — publicação **54/54**, fonte **41/41**, Placar **37/37**, Inventário **4/4** e `bash -n` aprovado nos três shells conferidos. Contagem, reaproveitamento, barra escapada e espaços passaram também sob mutações isoladas de regressão. Quatro métodos anteriores tiveram ajustes de fixture ou leitura do formato, com as chamadas de asserção preservadas. [Recorte local](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:30)
-
-Certificação do Code, verificação do Opus, suíte integral e efeito em produção [nao verificado]. [nao verificado]
-
-_10455 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10457 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
