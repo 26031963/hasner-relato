@@ -1,7 +1,157 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 00:37** · publicado em **05/12/2026 00:39** (UTC-3)
+> Ultima resposta processada: **05/12/2026 00:45** · publicado em **05/12/2026 00:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 00:45 · sessao 8117b5bf3b85 · E4C-F8-FILA-POS-POUSO · leitura · origem=Code
+
+RESUMO: vermelho 5 | proximo: sincronizar o selo com os 87 asserts e comparar os quatro smokes na base e na obra | onde: app/chamados/tests/test_e4c_f5_duble_conforme.py:24  
+leis lidas: LEI-AKITA (origem e RED, `CLAUDE.md:11`, `CLAUDE.md:22`), PADRAO-NA-CURA (L-123, `app/docs/LEIS.md:144`), `suite-e-pistas` (`.claude/skills/suite-e-pistas/SKILL.md:38`) e `cura-e-selos` (`.claude/skills/cura-e-selos/SKILL.md:13`).
+
+Entrego o conteúdo de `r.md` nesta resposta. A cópia é somente leitura. Para o diff, consultei apenas os objetos Git dos hashes informados. `bin/codex_pergunta.sh:860`, `bin/codex_pergunta.sh:864`
+
+### 1. Ausência — salvar atestado como falta
+
+**Ambiente/infra do Chromium na medição.** O traceback mostra `Chromium sem medição concluída na etapa "carregando o documento no Chromium"` e registra `Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory`. O instrumento devolve essa mensagem ao vencer o prazo de 30 s. O POST do cliente Django já havia passado pelas verificações de `204` e de persistência da falta aprovada. A falha veio antes dos asserts de efeito, chips e painel. D-Bus como causa do prazo vencido e reprodução na base [nao verificado]. `app/core/tests/smoke_feriado_chromium.js:113`, `app/core/tests/smoke_feriado_chromium.js:119`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:140`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:143`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:168`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:177`
+
+### 2. Feriado — painel recortado na ficha real
+
+**Ambiente/infra do Chromium na medição.** O subteste de `base.html`, página, feriado, largura 1366 esperava uma falha com `'fichaReal': True,.*'painelNaViewport': True, 'painelSemRecorte': False`. Recebeu a mesma mensagem de prazo vencido durante a carga do documento. O `assertRaisesRegex` falhou porque a sonda parou antes da comparação de geometria. D-Bus como causa deste bloco e reprodução na base [nao verificado]. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:582`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:585`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:600`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:766`, `app/core/tests/smoke_feriado_chromium.js:119`
+
+### 3. Pautas — remetente abre a própria pauta
+
+**Ambiente/infra da sonda é hipótese.** Em `pra_mim`, o traceback traz `SEM-LINHA []`. A sonda chegou à busca no DOM, encontrou zero rótulos com o título esperado e retornou antes do clique. Os asserts sobre POST e `lido_em` ficaram depois desse ponto. A causa de a lista estar sem os rótulos, o papel do temporizador e a reprodução na base estão [nao verificado]. `app/pautas/tests/test_smoke_clique_pauta_lida.py:85`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:90`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:174`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:199`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:205`
+
+### 4. Pautas — clicar no texto
+
+**Ambiente/infra da sonda é hipótese.** Em `supervisao`, com `no_texto=True`, o traceback também traz `SEM-LINHA []`. A sonda retornou antes da linha que escolhe o texto como alvo. O assert de zero POSTs ficou depois desse ponto. A causa de a lista estar sem os rótulos e a reprodução na base estão [nao verificado]. `app/pautas/tests/test_smoke_clique_pauta_lida.py:90`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:91`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:174`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:210`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:211`
+
+O diff `889952d54..91c8a538e` preserva os arquivos dos quatro smokes, o instrumento Chromium compartilhado e o template do copiloto. Essa igualdade é de código. O resultado dos smokes em `889952d54` está [nao verificado]. `app/core/tests/test_smoke_clique_ausencia_efeito.py:168`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:766`, `app/core/tests/smoke_feriado_chromium.js:119`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:174`, `app/templates/core/_copiloto.html:359`
+
+### 5. Chamados — contagem de asserts
+
+**Diff da obra, confirmado.** O traceback mostra `87 != 85`. O teste leu `test_e4_backfill_porta_c3.py` do mesmo diretório, contou **87** pela AST e comparou com **85** da tabela `ASSERTS_MAIN`. A obra adicionou o arquivo contado e a entrada da tabela. Ambos estavam ausentes em `889952d54` e em `c3a691007`. Em `a4e445bf1`, a contagem era 85. `d8c3bcde7` acrescentou os dois `self.assert*` das linhas 660 e 661 e deixou a tabela em 85. A recontagem da cópia deu 87. `app/chamados/tests/test_e4c_f5_duble_conforme.py:24`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:31`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:52`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:83`, `app/chamados/tests/test_e4_backfill_porta_c3.py:660`, `app/chamados/tests/test_e4_backfill_porta_c3.py:661`
+
+**Linha a curar:** atualizar `ASSERTS_MAIN['test_e4_backfill_porta_c3']` de 85 para **87** na linha 24 e registrar no comentário os dois asserts da recusa de destino de empresa sem trava. O padrão é **Architecture Conformance Test**. O selo da obra exige igualdade exata entre a contagem AST e a referência declarada. A cura preserva a igualdade, o contador e os asserts de comportamento. `app/docs/GLOSSARIO.md:15`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:24`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:52`, `app/chamados/tests/test_e4_backfill_porta_c3.py:655`
+
+| Teste | Causa | Arquivo:linha da prova | [nao verificado]
+|---|---|---|
+| `test_salvar_atestado_como_falta_atualiza_efeito_chips_e_painel` | Ambiente/infra — prazo da medição Chromium | `app/core/tests/test_smoke_clique_ausencia_efeito.py:168` |
+| `test_MORDE_painel_recortado_na_ficha_real` | Ambiente/infra — prazo da medição Chromium antes da geometria | `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:582`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:766` |
+| `test_MORDE_a_remetente_abre_a_propria_pauta_e_ela_nao_vira_lida` | `SEM-LINHA []` antes do clique. Ambiente/infra é hipótese [nao verificado] | `app/pautas/tests/test_smoke_clique_pauta_lida.py:90`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:199` |
+| `test_MORDE_clicar_o_texto_e_nao_o_rotulo_nao_posta` | `SEM-LINHA []` antes do clique. Ambiente/infra é hipótese [nao verificado] | `app/pautas/tests/test_smoke_clique_pauta_lida.py:90`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:210` |
+| `test_contagem_dos_asserts_igual_ao_main` | Diff da obra — 87 medidos, 85 declarados | `app/chamados/tests/test_e4c_f5_duble_conforme.py:24`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:52` |
+
+**Contador == 5.**
+
+## 05/12 00:45 · sessao f121f731d0cf · OS6-BOTAO-DO-DIA · leitura · origem=Code
+
+RESUMO: vermelho | proximo: obter o diff da base e conferir o JSON e o DOM de Pra mim | onde: app/pautas/tests/test_smoke_clique_pauta_lida.py:174
+leis lidas: LEI-AKITA 1 e 5 (`CLAUDE.md:11`, `CLAUDE.md:22`), prova por arquivo:linha (`CLAUDE.md:151`), L-123 (`app/docs/PLANO-PADROES.md:61`), `suite-e-pistas` (`.claude/skills/suite-e-pistas/SKILL.md:38`) e `cura-e-selos` (`.claude/skills/cura-e-selos/SKILL.md:16`).
+
+A cópia de leitura é um `git archive` e o `git diff 0a1b59ab1..8c2a8e296` retornou `not a git repository`. Entrego o conteúdo de `r.md` nesta resposta porque a cópia é somente leitura. A atribuição ao diff e a existência de falhas já na base ficam [nao verificado]. `bin/codex_pergunta.sh:775`, `bin/codex_pergunta.sh:987`.
+
+### Prova textual do anexo
+
+- **T — 7 erros de execução do Chromium.** O traceback termina em `subprocess.TimeoutExpired` e `timed out after 120 seconds` enquanto o subprocesso executava `chromium --dump-dom` sobre `file://`. Em Tipo de Ausência, a exceção ocorre antes da leitura do veredito e das verificações de POST e gravação. Em Folha, ocorre após o HTTP 200, antes de o navegador devolver as medidas de geometria. A falha imediata é do instrumento. A origem do travamento no navegador, no host ou no conteúdo carregado fica [nao verificado]. `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:97`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:104`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:145`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:154`, `app/core/tests/test_smoke_chromium.py:115`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:261`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:265`.
+- **M — 4 falhas de medição no smoke de feriado.** Os quatro blocos trazem `Chromium sem medição concluída na etapa "carregando o documento no Chromium"` e `errosConsole: []`. Essa é a etapa inicial do driver, que devolve a mensagem ao expirar a espera de 30 s sem avanço registrado. O assert de `motivo` falha antes da comparação das medidas. Por isso o `assertRaisesRegex` recebe o diagnóstico do instrumento em cada mutante. A causa da falta de medição fica [nao verificado]. `app/core/tests/smoke_feriado_chromium.js:30`, `app/core/tests/smoke_feriado_chromium.js:54`, `app/core/tests/smoke_feriado_chromium.js:113`, `app/core/tests/smoke_feriado_chromium.js:119`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:582`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:766`.
+- **E — 1 falha no processo do smoke de feriado.** O Python acusa `1 != 0` no retorno do Node. O stderr traz `Error: Chromium encerrou (0)`, produzido pelo callback de saída do Chromium, e `Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory`. A falha observada é do processo do instrumento, antes de o Python validar o resultado da medição. O papel causal do D-Bus e o motivo do encerramento ficam [nao verificado]. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:566`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574`, `app/core/tests/smoke_feriado_chromium.js:24`, `app/core/tests/smoke_feriado_chromium.js:41`.
+- **P — 1 falha antes do clique em Pautas, com causa [nao verificado].** A sonda devolveu `SEM-LINHA []`. Ela encontrou a raiz e a subaba, mas, na checagem agendada para 700 ms, coletou zero rótulos com o seletor esperado. O teste parou no assert que exigia um dicionário, antes de reenviar o POST e verificar `lido_em`. O teste verifica HTTP 200 no GET, mas o anexo não traz o corpo da resposta. O primeiro ponto a conferir é se a pauta A veio em `enviadas` e se `desenhar` chegou a inserir seu rótulo. A origem da ausência entre resposta, renderização e temporização fica [nao verificado]. `app/pautas/tests/test_smoke_clique_pauta_lida.py:75`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:84`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:90`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:170`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:174`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:203`, `app/pautas/views.py:66`, `app/templates/core/_copiloto.html:359`, `app/templates/core/_copiloto.html:492`.
+
+**Linha a curar e padrão quebrado pela obra** ficam [nao verificado] para os 13 blocos. O próximo passo é ler o diff da base indicada. Para Pautas, a evidência que falta é o `enviadas` do GET e o estado de `#hx-pautas-lista` na hora da sonda. `CLAUDE.md:22`, `app/docs/PLANO-PADROES.md:62`, `app/pautas/views.py:66`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:86`.
+
+| Teste | Causa observada | Arquivo:linha da prova | [nao verificado]
+|---|---|---|
+| `test_MORDE_o_clique_na_linha_salva_na_porta_de_editar_e_o_codigo_nao_muda` | Ambiente/instrumento (T). Chromium excedeu 120 s na edição. | `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:152`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:97` |
+| `test_MORDE_sem_nome_o_navegador_nao_posta_e_nada_grava` | Ambiente/instrumento (T). Chromium excedeu 120 s antes do veredito `SEM-POST`. | `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:143`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:97` |
+| `test_1366x768_com_o_badge_bloqueado_ACESO_os_tres_eixos_cabem` | Ambiente/instrumento (T). Chromium excedeu 120 s a 1366×768 com o badge aceso. | `app/folha/tests/test_retrato_folha_smoke_chromium.py:286`, `app/core/tests/test_smoke_chromium.py:115` |
+| `test_1366x768_o_atalho_Tela_anterior_NAO_custa_fileira` | Ambiente/instrumento (T). Chromium excedeu 120 s na medição do atalho a 1366×768. | `app/folha/tests/test_retrato_folha_smoke_chromium.py:413`, `app/core/tests/test_smoke_chromium.py:115` |
+| `test_1920_a_barra_nao_transborda_e_o_console_esta_limpo` | Ambiente/instrumento (T). Chromium excedeu 120 s antes de medir barra e console a 1920×768. | `app/folha/tests/test_retrato_folha_smoke_chromium.py:272`, `app/core/tests/test_smoke_chromium.py:115` |
+| `test_1920_com_o_badge_bloqueado_ACESO_os_tres_eixos_cabem` | Ambiente/instrumento (T). Chromium excedeu 120 s a 1920×768 com o badge aceso. | `app/folha/tests/test_retrato_folha_smoke_chromium.py:283`, `app/core/tests/test_smoke_chromium.py:115` |
+| `test_1920_o_atalho_Tela_anterior_NAO_custa_fileira` | Ambiente/instrumento (T). Chromium excedeu 120 s na medição do atalho a 1920×768. | `app/folha/tests/test_retrato_folha_smoke_chromium.py:410`, `app/core/tests/test_smoke_chromium.py:115` |
+| `test_MORDE_gatilho_ausente` | Ambiente/instrumento (M). O prazo expirou na etapa inicial e o mutante esperava `Gatilho ausente no calendário`. | `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:607`, `app/core/tests/smoke_feriado_chromium.js:119` |
+| `test_MORDE_painel_recortado_na_ficha_real` | Ambiente/instrumento (M). O prazo expirou na etapa inicial e o mutante esperava `'painelSemRecorte': False`. | `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:600`, `app/core/tests/smoke_feriado_chromium.js:119` |
+| `test_MORDE_painel_sobre_o_gatilho` | Ambiente/instrumento (M). O prazo expirou na etapa inicial e o mutante esperava `'distancia': 0, 'painelEncostado': False`. | `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:625`, `app/core/tests/smoke_feriado_chromium.js:119` |
+| `test_MORDE_viewport_do_host` | Ambiente/instrumento (M). O prazo expirou na etapa inicial e o mutante esperava `'larguraViewport': 1365`. | `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:604`, `app/core/tests/smoke_feriado_chromium.js:119` |
+| `test_clica_no_feriado_na_pagina_e_no_drawer_das_duas_cascas` | Ambiente/instrumento (E). Node retornou 1 com `Chromium encerrou (0)` no subteste `base.html`, página, 1366. | `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574`, `app/core/tests/smoke_feriado_chromium.js:41` |
+| `test_MORDE_a_remetente_abre_a_propria_pauta_e_ela_nao_vira_lida` | Causa [nao verificado] (P). A sonda retornou `SEM-LINHA []` antes do clique. | `app/pautas/tests/test_smoke_clique_pauta_lida.py:90`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:174` |
+
+**Contador == 13** no anexo e na tabela. São **7 ERROR** (T) e **6 FAIL** (4 M + 1 E + 1 P). `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:97`, `app/core/tests/test_smoke_chromium.py:115`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:766`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:174`.
+
+## 05/12 00:43 · sessao accd71df4cc2 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
+
+**c18 implementada e verde nos testes locais.** O `--check` confere os cinco arquivos pelo manifesto SHA-256 gravado na emissão. O RELATO raspa e valida a cópia privada de A mesmo depois que uma geração avulsa grava B no inventário local. [gerar_inventario.py](/home/ronald/wt-codex-grade-fonte-em-dados-204253/bin/gerar_inventario.py:505) · [relato.sh](/home/ronald/wt-codex-grade-fonte-em-dados-204253/bin/relato.sh:174) [nao verificado]
+
+- **RED 1.** Na base fornecida, adiantar só o histórico fez `--check` divergir em `espinha_v0.json` e `lista.md`. O mutante que volta a ler o deploy e rederivar a ESPINHA-E reproduziu a falha por `AssertionError`. [Teste](/home/ronald/wt-codex-grade-fonte-em-dados-204253/bin/tests/test_grade_publicada.py:1058) [nao verificado]
+- **RED 2.** Na base, gerar B fez a publicação de A falhar por `AssertionError` com `ESPINHA-E divergente da emissão da Grade`. O mutante que volta a comparar A com o par local B reproduziu a recusa. Também morreram os mutantes que ignoram a cópia privada explícita no `--check` e que pulam a conferência dos bytes privados. [Teste](/home/ronald/wt-codex-grade-fonte-em-dados-204253/bin/tests/test_grade_publicada.py:1075) [nao verificado]
+- **Bloqueio 3.** O teste passou na base, que já lia `por_frente.md` da cópia privada. Redirecionar só esse arquivo para o inventário local fez o teste falhar por `AssertionError` na comparação dos bytes, com `Frente de outra rodada` na saída. [Teste](/home/ronald/wt-codex-grade-fonte-em-dados-204253/bin/tests/test_grade_publicada.py:1098) [nao verificado]
+
+**Resultados locais:** publicação **59/59**, Grade em dados **41/41**, Placar **37/37**, Inventário **4/4** e `bash -n bin/relato.sh` com rc **0**. As **16 variantes reconstruídas** do laudo e as **5 da c18** morreram por `AssertionError`, com zero erros nos alvos. Os patches exatos anteriores [nao verificado]. [Resultados e mutantes](/home/ronald/wt-codex-grade-fonte-em-dados-204253/app/r.md:22)
+
+Entregues [r.md](/home/ronald/wt-codex-grade-fonte-em-dados-204253/app/r.md:1) e [msg_c18.txt](/home/ronald/wt-codex-grade-fonte-em-dados-204253/app/msg_c18.txt:1). Suíte integral, certificação pelo Code e pelo verificador, e efeito em produção [nao verificado]. [nao verificado]
+
+## 05/12 00:42 · sessao 2cbd2bcb55f1 · SUITE-POR-IMPACTO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code confere os REDs e Opus alinha a bateria Bash | onde: bin/tests/test_suite_rota_pista.sh:257
+leis lidas: CLAUDE.md:11, :14, :17, :22, :26, :29, :31, :33, :58, :243; app/docs/PROMPTS.md:3258, :3265, :3515.
+
+A suíte Python inteira passou na cópia com **rc 0, `Ran 93 tests`, `OK`**. Na base `29e9f5cef`, os seis REDs deram **rc 1, `Ran 6 tests`, `FAILED (failures=22)`**, com as falhas dos subcasos registradas. Os nove mutantes deram rc 1 e `FAILED`. [Saída local](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:22)
+
+| Item | Regra removida pelos mutantes |
+| --- | --- |
+| 1. IFS | Retirar o IFS explícito do split de `LABELS` e voltar a unir as chaves do recibo remoto com o IFS ambiente. `app/r.md:93` |
+| 2. Escritor | Pular a guarda de destinos do wrapper, permitindo sobrescrever o TSV por um alias. `app/r.md:95` |
+| 3. Pre-opus | Aceitar `--only` e extras, ou dispensar `Found − podados = Ran`. `app/r.md:96` |
+| 4. Escopo | Usar o argv pedido quando a prova falta e aceitar a última linha quando a prova se repete. `app/r.md:98` |
+| 5. Legado | Exigir `Ran` para contar a inteira registrada em cinco campos. `app/r.md:99` |
+| 6. Coleta | Remover o NUL depois de SSH retornar 0, ou gravar a hora local no campo `fim` remoto. `app/r.md:100` |
+
+**Bloqueio de integração.** O selo Bash protegido ainda exige que `pre-opus -- --failfast` chegue à trava. A c5 recusa extras antes da rota, conforme pedido. A bateria Bash completa, o primeiro efeito em produção e eventual truncamento silencioso no servidor ficam [nao verificado]. `bin/tests/test_suite_rota_pista.sh:257`, `bin/suite.sh:257`, `app/r.md:20`.
+
+Entrega na cópia, sem commit. [msg_c5.txt](/home/ronald/wt-codex-suite-por-impacto-231722/app/msg_c5.txt:3) contém a linha `LEI-AKITA` com `padrao=n/a (instrumento)`. [r.md](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:1) reúne a cura, as saídas e o bloqueio para conferência. [nao verificado]
+
+## 05/12 00:42 · sessao f7eae7b03943 · - · - · origem=Ronald (tmux)
+
+RESUMO: bloqueia 13 | proximo: obter os 13 tracebacks completos e o diff 0a1b59ab1..8c2a8e296 | onde: app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:764  
+leis lidas: LEI-AKITA 1 e 5, `CLAUDE.md:11` e `CLAUDE.md:22`; PADRAO-NA-CURA, `CLAUDE.md:60`; LER ANTES DE AFIRMAR, `CLAUDE.md:151`; L-071 e L-072, `app/docs/LEIS.md:98` e `app/docs/LEIS.md:99`.
+
+O anexo reproduzido contém **7 cabeçalhos `ERROR` e 6 `FAIL`**. Faltam os quadros do traceback, a exceção final e o `stderr` de cada caso. A consulta Git retornou `not a git repository`, deixando o diff e o estado dos testes na base sem verificação. A classificação entre obra, base e ambiente fica **[nao verificado] em 13/13**. [nao verificado]
+
+Nos cinco FAILs de feriado, o cabeçalho aponta o cenário `base.html`, página, feriado, 1366. O código registra esse cenário em `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:703` e `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:728`. O lançador registra `Chromium encerrou (...)` quando recebe o evento `exit` em `app/core/tests/smoke_feriado_chromium.js:41`. O teste verifica o retorno do processo e a presença de saída antes de conferir as medições em `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574` e `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:764`. A mensagem relatada para a `inteira_c11` é compatível com esse caminho. Sua ocorrência na `inteira_c11b` e a origem do encerramento ficam [nao verificado].
+
+Nos sete ERRORs, Ponto chama o Chromium diretamente e Folha usa `abre()` depois do GET da tela. O tipo da exceção e o ponto em que ocorreu ficam [nao verificado]. `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:97`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:260` e `app/core/tests/test_smoke_chromium.py:115`.
+
+A linha a curar e o padrão quebrado pela obra ficam [nao verificado] para os 13 casos. A coluna final aponta o caminho no código da cópia. A prova da causa na execução fica [nao verificado].
+
+| Teste | Causa | Arquivo:linha da prova | [nao verificado]
+|---|---|---|
+| `test_MORDE_o_clique_na_linha_salva_na_porta_de_editar_e_o_codigo_nao_muda` | `ERROR` · [nao verificado] | Clique, POST na porta de edição e código preservado. `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:152`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:155`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:158` |
+| `test_MORDE_sem_nome_o_navegador_nao_posta_e_nada_grava` | `ERROR` · [nao verificado] | Espera `SEM-POST` e ausência de gravação. `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:145`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:148` |
+| `test_1366x768_com_o_badge_bloqueado_ACESO_os_tres_eixos_cabem` | `ERROR` · [nao verificado] | Mede a barra acesa a 1366 px, com 12 pílulas e uma fileira esperadas. `app/folha/tests/test_retrato_folha_smoke_chromium.py:285` |
+| `test_1366x768_o_atalho_Tela_anterior_NAO_custa_fileira` | `ERROR` · [nao verificado] | Compara altura e fileiras com e sem o atalho a 1366 px. `app/folha/tests/test_retrato_folha_smoke_chromium.py:401`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:405`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:412` |
+| `test_1920_a_barra_nao_transborda_e_o_console_esta_limpo` | `ERROR` · [nao verificado] | Mede a barra a 1920 px e confere o console. `app/folha/tests/test_retrato_folha_smoke_chromium.py:271`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:443`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:472` |
+| `test_1920_com_o_badge_bloqueado_ACESO_os_tres_eixos_cabem` | `ERROR` · [nao verificado] | Mede a barra acesa a 1920 px, com 12 pílulas e uma fileira esperadas. `app/folha/tests/test_retrato_folha_smoke_chromium.py:282` |
+| `test_1920_o_atalho_Tela_anterior_NAO_custa_fileira` | `ERROR` · [nao verificado] | Compara altura e fileiras com e sem o atalho a 1920 px. `app/folha/tests/test_retrato_folha_smoke_chromium.py:401`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:405`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:409` |
+| `test_MORDE_gatilho_ausente` | `FAIL` · [nao verificado] | O controle espera `Gatilho ausente no calendário` depois da medição. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:606`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:764` |
+| `test_MORDE_painel_recortado_na_ficha_real` | `FAIL` · [nao verificado] | O controle espera detectar recorte do painel na ficha real. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:597` |
+| `test_MORDE_painel_sobre_o_gatilho` | `FAIL` · [nao verificado] | O controle espera distância zero e `painelEncostado` falso. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:622` |
+| `test_MORDE_viewport_do_host` | `FAIL` · [nao verificado] | O controle força 1365 px e espera essa largura na medição. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:565`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:603` |
+| `test_clica_no_feriado_na_pagina_e_no_drawer_das_duas_cascas` | `FAIL` · [nao verificado] | O cenário confere a medição e o console depois de executar o navegador. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:588`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:585`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:769` |
+| `test_MORDE_a_remetente_abre_a_propria_pauta_e_ela_nao_vira_lida` | `FAIL` · [nao verificado] | Confere a sonda do clique, o POST 204 e o estado de leitura. `app/pautas/tests/test_smoke_clique_pauta_lida.py:173`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:198`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:204`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:205` |
+
+**Contador da tabela = 13**. O conteúdo de `r.md` foi entregue nesta resposta em respeito à restrição de leitura pura. [nao verificado]
+
+## 05/12 00:40 · sessao 685dd2ebc1e6 · UI-RESCISAO · construtor · origem=Code
+
+Implementei a c1d na cópia. O atalho **Rescisão** em `/folha/` abre o drawer com busca por CPF ou nome completo, lista de desligamentos, posição individual, prévia PDF pelo Card 4 e histórico paginado. Cada prévia grava o PDF sem hash. O histórico abre o arquivo daquela emissão. [Atalho](/home/ronald/wt-codex-ui-rescisao-001531/app/templates/folha/index.html:14) · [Emissão e histórico](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/views_rescisao.py:56)
+
+**Validação parcial.** Os dois testes do período falharam antes da cura e depois passaram com `Ran 2 tests` e `OK`. Dois mutantes produziram `FAILED`: trocar a data de desligamento pelo fim da competência e ignorar o corte cadastrado da empresa. [RED e mutantes](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:51) [nao verificado]
+
+A execução Django parou no import de `django.core`. Os sete testes de integração, a medição do CHECK-DE-TELA para 10 e 200 desligados e o smoke no navegador seguem **[nao verificado]**. O roteiro de clique para Fernando está no relato. [Bloqueio](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:44) · [Roteiro](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:85) [nao verificado]
+
+A tela lê o aviso home office da ausência aprovada. A fonte estruturada para distinguir trabalhado de indenizado ficou **[nao verificado]**. O TXT segue pendente da decisão sobre a porta. [Aviso](/home/ronald/wt-codex-ui-rescisao-001531/app/templates/folha/_rescisao_posicao.html:86) · [Corte da c2](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:94)
+
+[r.md](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:1) · [msg_c1d.txt](/home/ronald/wt-codex-ui-rescisao-001531/app/msg_c1d.txt:7)
 
 ## 05/12 00:37 · sessao 094500b26e9f · RESOLVER-F1 · construtor · origem=Code
 
@@ -645,99 +795,4 @@ Os seis mutantes falharam nas asserções esperadas, todos com zero `ERROR`. [Re
 
 Suite real, efeito em produção e certificação do Code e do opus [nao verificado]. [nao verificado]
 
-## 04/12 23:51 · sessao 3ce3c01ab3aa · CATRACA-SEM-LINHA · construtor · origem=Code
-
-A c1d conta a herança por nó `Assign`. Duas atribuições reconhecidas na mesma linha publicam `[11, 11]` nos dois contadores, e a catraca rejeita a ocorrência extra. [Medidor](/home/ronald/wt-codex-catraca-sem-linha-230049/app/core/medida_turno_do_par.py:331) · [Teste](/home/ronald/wt-codex-catraca-sem-linha-230049/app/core/tests/test_medida_turno_do_par.py:611) [nao verificado]
-
-**Ran 43 tests / OK** pelo roteiro sem banco em memória. A invocação direta encontrou `django.test` ausente. O censo dos 787 arquivos deu as mesmas contagens na c1c e na c1d, sem ajustes em `CONTAGENS_REGISTRADAS`. A conferência dos leitores está no relatório. [r.md](/home/ronald/wt-codex-catraca-sem-linha-230049/app/r.md:6)
-
-- **Deduplicar `_gap` por `lineno`** reproduziu o RED da c1c. Ambos os contadores publicaram `[11]` e a catraca aceitou a ocorrência extra. Três falhas de asserção, zero erros. [RED do gap](/home/ronald/wt-codex-catraca-sem-linha-230049/app/core/tests/test_medida_turno_do_par.py:620)
-- **Contar cada vínculo de `_gap`** fez uma atribuição encadeada contar duas vezes. Uma falha de asserção, zero erros. [Controle por nó](/home/ronald/wt-codex-catraca-sem-linha-230049/app/core/tests/test_medida_turno_do_par.py:624)
-- **Deduplicar `_scan` por `(linha, coluna)`** fez `entrada.date().date()` publicar `[2]` em vez de `[2, 2]`. Uma falha de asserção, zero erros. [RED de B1](/home/ronald/wt-codex-catraca-sem-linha-230049/app/core/tests/test_medida_turno_do_par.py:597)
-
-O commit ficou pendente pela proibição de `git commit` no brief. Mensagem para o Code `CATRACA-SEM-LINHA c1d: contar heranças pelo nó AST`. Certificação, suite inteira, pouso e produção [nao verificado]. [Entrega](/home/ronald/wt-codex-catraca-sem-linha-230049/app/r.md:23) [nao verificado]
-
-## 04/12 23:44 · sessao efe5b4415809 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-A cura c7 está na cópia. O evento de folga reescrita pede ao cartório que lavre a cobrança na ata, preservando o veredito humano `trabalhou`. Evento, comando e cartório consultam o mesmo juiz. O cartório retrata pela porta que aplica a retenção do BUG 31 e a cerca de competência. [Cura e censo em r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:5)
-
-**Testes sem banco:** `Ran 59 / OK` no recorte principal. Os recortes adicionais deram `Ran 27 / OK`, `Ran 35 / OK` e `Ran 2 / OK`. Os 16 mutantes c7 morreram por asserção, com zero erros. [Resultados em r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:37) [nao verificado]
-
-Os mutantes retiram cada guarda do juiz, restauram o atalho da folga, suprimem a relavratura, pulam a consulta ou a porta canônica, desviam a folga para o fecho por marco, movem `marcos_acesos` para fora do `engolir` e devolvem a lavra do admin ao fim do fecho. [Mutantes e comando de execução](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:21)
-
-O commit ficou pendente pela proibição de commit e de escrita em `.git` no brief. A suíte inteira c7, os casos ORM e a certificação pelo Code e pelo opus final estão [nao verificado]. [Limites da entrega](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:42) [nao verificado]
-
-## 04/12 23:43 · sessao 9627b42f9476 · CATRACA-SEM-LINHA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: contar a herança por gap por nó, provar o RED e certificar a inteira | onde: app/core/medida_turno_do_par.py:331
-leis lidas: aval.txt:1, CLAUDE.md:11–32, CLAUDE.md:153–161, CLAUDE.md:239–246, app/docs/LEIS.md:97, .claude/skills/cura-e-selos/SKILL.md:31–51, .claude/skills/raias-e-pouso/SKILL.md:41–49
-
-**1. B1 foi curado na origem.** `_scan` guarda os próprios nós da AST em conjuntos e só depois extrai `lineno`, preservando repetições. Em memória, duas chamadas na mesma linha deram `[2, 2]`, inclusive `entrada.date().date()`, cujos dois nós começam na mesma coluna. Decorador de função, expressão multilinha e compreensão também preservaram cada chamada reconhecida. A compreensão conta sítios sintáticos, independentemente do número de iterações. Corpos de `lambda` continuam fora da visita, assim como chamadas soltas no módulo e decoradores de classe fora de uma unidade de função. `app/core/medida_turno_do_par.py:79–83,118–128,169–180,197–228`, `app/core/tests/test_medida_turno_do_par.py:597–606`
-
-**Bloqueio remanescente.** `_gap` ainda deduplica por `lineno`. Dupliquei em memória a atribuição reconhecida `data_jornada = _prev_dj` na mesma linha do `_mini()`. A saída ficou `[11]` e a catraca passou. Com a segunda atribuição na linha seguinte, a saída virou `[11, 12]` e a catraca rejeitou. A falha é preexistente e atinge os dois contadores, pois ambos recebem o mesmo sítio nomeado. O contrato da catraca inclui ocorrências nomeadas. A correção deve deduplicar pelo nó `Assign` antes de projetar a linha, pois o detector guarda triplas por vínculo de atribuição. `app/core/medida_turno_do_par.py:311–331,412–437`, `app/core/tests/test_medida_turno_do_par.py:25–26,470–489,562–582`
-
-**2. Os 14 acréscimos são reais no censo AST.** Reconstituí o medidor c1b pelo delta em memória e conferi o prefixo de blob `deff5df19` do anexo. Sobre os mesmos 787 arquivos da cópia, a soma de ocorrências da catraca de `derivacoes_de_dia` foi de **121 para 135**. Em cada linha abaixo há dois `ast.Call` B1 distintos. A base creditava uma ocorrência por linha e a cura credita as duas. As colunas começam em 1. `delta.diff:1–36`, `app/core/medida_turno_do_par.py:197–228,446–452`, `app/core/tests/test_medida_turno_do_par.py:316–332,562–574`
-
-| Função | Contagem | Linhas e colunas dos pares de nós |
-|---|---:|---|
-| `autoridade_do_periodo` | 2 → 4 | `app/ponto/services/espelho.py:1025` (53, 65), `app/ponto/services/espelho.py:1044` (57, 69) |
-| `_so_a_data` | 1 → 2 | `app/ponto/services/fechamento.py:1757` (16, 84) |
-| `recalcular_fechamento_mes` | 8 → 14 | `app/ponto/services/fechamento.py:802` (47, 71), `:804` (53, 68), `:810` (33, 64), `:830` (42, 57), `:901` (39, 54), `:999` (47, 62) |
-| `Command._antes` | 6 → 7 | `app/relatorios/management/commands/diff_extrato_parcial.py:58` (46, 61) |
-| `Command.handle` | 3 → 6 | `app/relatorios/management/commands/diff_extrato_parcial.py:102` (26, 61), `:106` (44, 59), `:140` (62, 77) |
-| `extrato_parcial` | 2 → 3 | `app/relatorios/views.py:553` (22, 57) |
-
-A atribuição dessas fontes à base segue o delta fornecido. A árvore completa de `5703b3d09` é [nao verificado].
-
-**3. Produção e classificação do pouso.** O delta fornecido altera o instrumento AST e seu teste, com zero `try/except` novos. A busca na cópia encontrou o import direto nos testes e o carregamento dinâmico pelo publicador operacional do ESTADO. Nenhum import pelo código de negócio apareceu na busca. A execução do publicador no host real é [nao verificado]. `delta.diff:1`, `app/core/medida_turno_do_par.py:22–23,197–228`, `app/core/tests/test_medida_turno_do_par.py:112,597–606`, `app/chamados/tests/test_e3_c8c_sem_banco.py:151–160`, `bin/turno_do_par_estado.py:24–36`, `bin/gerar_estado.py:312–320`
-
-Com os dois caminhos do delta, o juiz executável devolveu **MÃO DUPLA**, como pede o aval. A revisão pode aplicar o rigor adotado na c1b. O diff efetivo de pouso, o pouso próprio antes das recomposições e a inteira verde são [nao verificado]. A inteira é exigida também em mão dupla. `aval.txt:1`, `bin/mao_unica.py:199–237`, `bin/disjuntor.py:2159–2166`, `CLAUDE.md:153–161,239–246`
-
-**4. O delta não afrouxou a comparação nem criou allowlist.** As seis chaves já registradas receberam as multiplicidades medidas. O teste exige igualdade por `(função, padrão)` e mantém as checagens de identidade e composição. As exclusões estruturais continuam no próprio medidor. A igualdade cobra a correspondência com o registro da cópia, enquanto a auditoria do delta é que prova a procedência de uma alta no registro. `app/core/medida_turno_do_par.py:231–243,379–411`, `app/core/tests/test_medida_turno_do_par.py:316–335,508–518,546–578`
-
-**5. Os REDs matam a deduplicação por linha.** Reproduzi `mesma_base` com o scanner c1b e `mut_set` com o `set` na projeção final. Em ambos, o RED sintético falhou com `[2, 2]` esperado e `[2]` obtido, antes da asserção da catraca. Rodei também o seletor do registro real, que falhou em ambos. Cada execução de dois seletores teve **2 FAIL e 0 ERROR**. A cura passou os **42 testes do módulo** pelo roteiro em memória. O alcance do RED tem um limite concreto: um mutante que deduplica por `(linha, coluna)` passou os 42 testes, mas perdeu um nó de `entrada.date().date()`. A cura atual preserva esse nó. `red_placar.txt:1`, `app/core/tests/test_medida_turno_do_par.py:28–36,49–52,572–606`, `app/core/medida_turno_do_par.py:197–228`
-
-**6. Leitores e números.**
-
-- **ESTADO e selo de host.** Nas duas versões, o medidor publicou `numero=9/75` para pareadores e derivações, `A1/A2/B1/B2=6/15/72/190` e as mesmas listas de classificação. O `121 → 135` pertence à soma da catraca de ocorrências. O JSON e a tabela do ESTADO recebem as linhas repetidas, com até oito posições por item na tabela. O ESTADO também publica a nota desatualizada de `NAO_VE` sobre as linhas e `LINHAS_REGISTRADAS`. `app/core/medida_turno_do_par.py:51–62,424–442`, `app/core/tests/test_medida_turno_do_par.py:562–574`, `bin/turno_do_par_estado.py:30–74,78–84`, `bin/tests/test_turno_do_par_estado.sh:30–43`
-- **Outros testes.** E3 C8C e seu mutante `dia_derivado_do_slot` usam o número de itens e a lista de funções. O seletor global, E3 pós-suite, E3 R3 C12 e E4B C4 também carregam a catraca completa e recebem o registro atualizado. O mutante B2 de E4B atua em `CLASSIFICAR`, cuja lista ficou igual. `app/chamados/tests/test_e3_c8c_sem_banco.py:151–162`, `app/chamados/tests/e3_c8c_mutantes.py:50–51`, `bin/selos_globais_da_volta.txt:1`, `app/chamados/tests/e3_pos_suite_sem_banco.py:20–24,120–125`, `app/chamados/tests/e3_r3_c12_verificar.py:77–84`, `app/chamados/tests/e4b_c4_verificar.py:218–226,242–249`
-- **Mutantes externos de registro.** E3 R3 C12 troca `regularizar_retorno` de 1 para 2. Feriado Um Juiz troca `dias_ferias_com_batida` para 2. As duas chaves estão fora das seis alteradas e o seletor que esses mutantes chamam foi preservado. A execução desses roteiros externos nesta volta é [nao verificado]. `app/chamados/tests/e3_r3_c12_mutantes.py:32–34,49–61`, `app/ponto/tests/feriado_um_juiz_mutantes.py:655–666`, `app/core/tests/test_medida_turno_do_par.py:316–332,576–578`
-
-## 04/12 23:43 · sessao 9bcc7c26d696 · - · - · origem=Ronald (tmux)
-
-**A cura de B1 está na origem.** `_scan` preserva nós AST distintos até publicar a lista de linhas. Em memória, cadeia com mesma coluna, decorador, chamada multilinha e compreensão preservaram duas ocorrências. Lambdas seguem fora do percurso. `app/core/medida_turno_do_par.py:79`, `app/core/medida_turno_do_par.py:197`, `app/core/medida_turno_do_par.py:228`.
-
-**Colapso restante em `heranca_por_gap`.** Dupliquei em memória a atribuição reconhecida da `_mini`. Na mesma linha, o medidor publicou `[11]` e a catraca passou. Na linha seguinte, publicou `[11, 12]` e a catraca falhou. O retorno de `_gap` deduplica o número de linha. O teste de gap existente combina uma atribuição reconhecida e uma desconhecida, deixando duas reconhecidas sem cobertura. `app/core/medida_turno_do_par.py:323`, `app/core/medida_turno_do_par.py:331`, `app/core/medida_turno_do_par.py:419`, `app/core/tests/test_medida_turno_do_par.py:470`, `app/core/tests/test_medida_turno_do_par.py:568`, `app/core/tests/test_medida_turno_do_par.py:580`, `app/core/tests/test_medida_turno_do_par.py:690`.
-
-**Sem allowlist nova ou afrouxamento no delta.** Os seis valores atualizados pertencem a chaves existentes. A catraca compara dicionários de contagens por igualdade. Exclusões estruturais e escopo das portas continuam no instrumento, e a composição continua congelada em teste. `app/core/tests/test_medida_turno_do_par.py:313`, `app/core/tests/test_medida_turno_do_par.py:516`, `app/core/tests/test_medida_turno_do_par.py:562`, `app/core/medida_turno_do_par.py:239`, `app/core/medida_turno_do_par.py:379`, `app/core/medida_turno_do_par.py:403`.
-
-**RED reproduzido.** A c1c passou os 42 testes do módulo pelo roteiro em memória. O scanner c1b reconstruído pelo delta e `mut_set` falharam em `[2, 2] != [2]`, cada um com 1 FAIL e 0 ERROR. Um mutante independente no agregador, usando `len(set(...))`, morreu na segunda asserção. Um colapso apenas de A1 deixou os 42 testes verdes. Deduplicar por linha e coluna deixou o RED novo verde, mas colapsou `entrada.date().date()` em sonda separada. `app/core/tests/test_medida_turno_do_par.py:28`, `app/core/tests/test_medida_turno_do_par.py:51`, `app/core/tests/test_medida_turno_do_par.py:568`, `app/core/tests/test_medida_turno_do_par.py:597`, `app/core/medida_turno_do_par.py:228`.
-
-**Mão dupla.** O juiz canônico consultado com os dois caminhos do delta retornou rc 0, `mao dupla`. Inteira do projeto e pouso [não verificado]. `bin/mao_unica.py:220`, `bin/mao_unica.py:281`, `CLAUDE.md:153`, `.claude/skills/cura-e-selos/SKILL.md:44`.
-
-## 04/12 23:42 · sessao f2417ee0b24e · - · - · origem=Ronald (tmux)
-
-B1 está curado na origem. `_scan` registra a identidade dos nós antes de publicar as linhas, e a catraca conta o comprimento da lista por função e critério. Confirmei duas chamadas na mesma linha e com a mesma coluna inicial, inclusive em expressão multilinha. Decoradores de função e compreensões são percorridos. Lambdas, decoradores de classe e corpo de módulo ficam fora do recorte. `app/core/medida_turno_do_par.py:79–83,118–128,197–228,353–357,397–400`; `app/core/tests/test_medida_turno_do_par.py:562–582`.
-
-A catraca ainda aceita uma segunda atribuição reconhecida de `heranca_por_gap` na mesma linha. Em memória, dupliquei `data_jornada = _prev_dj` no `_mini`. O item publicou `[11]` antes e depois, e `_catraca_fontes` passou. A origem do colapso é o `set` de linhas que `_gap` devolve. `app/core/medida_turno_do_par.py:311–331,412–422`; `app/core/tests/test_medida_turno_do_par.py:470–488,580–582`; `app/ponto/motor_calculo_v2.py:2614`.
-
-Recomputar o censo nos 787 arquivos da cópia com a deduplicação anterior e com a atual deu 121→135 ocorrências de derivação, preservando 75 itens e os 9 itens de pareamento. Os 14 incrementos correspondem a pares físicos de `ast.Call` distintos nos seguintes pontos. `app/core/medida_turno_do_par.py:197–228,424–452`; `app/core/tests/test_medida_turno_do_par.py:115,316–335,562–569`.
-
-- `autoridade_do_periodo` 2→4. `app/ponto/services/espelho.py:1025,1044`.
-- `_so_a_data` 1→2 e `recalcular_fechamento_mes` 8→14. `app/ponto/services/fechamento.py:802,804,810,830,901,999,1757`.
-- `Command._antes` 6→7 e `Command.handle` 3→6. `app/relatorios/management/commands/diff_extrato_parcial.py:58,102,106,140`.
-- `extrato_parcial` 2→3. `app/relatorios/views.py:553`.
-
-O RED rejeita a deduplicação por linha. Um mutante adicional que deduplica pela coordenada inicial passou os 42 testes do módulo e colapsou `entrada.date().date()` em uma ocorrência. A implementação atual contou duas. `app/core/medida_turno_do_par.py:197–228`; `app/core/tests/test_medida_turno_do_par.py:28–36,51–52,597–606`.
-
-O juiz devolveu MAO DUPLA e código 0 para os dois caminhos do delta informado. O diff efetivo do pouso e a suíte inteira seguem [nao verificado]. `CLAUDE.md:152–161,239–246`; `bin/mao_unica.py:220–237,281–285`.
-
-## 04/12 23:42 · sessao 523eebfc12d0 · - · - · origem=Ronald (tmux)
-
-- A cura altera o medidor AST e o teste no delta fornecido. Na cópia, o código de negócio não apresenta import do medidor. O publicador operacional do host importa o medidor por `spec_from_file_location` e renderiza o ESTADO. A execução dessa cadeia no host real é [nao verificado]. `app/core/medida_turno_do_par.py:2`, `app/core/tests/test_medida_turno_do_par.py:112`, `app/chamados/tests/test_e3_c8c_sem_banco.py:152`, `bin/hasner-relato.service:15`, `bin/relato.sh:49`, `bin/gerar_estado.py:317`, `bin/turno_do_par_estado.py:33`.
-- O juiz de pouso, executado em memória sobre os dois caminhos apresentados no delta, devolveu `False` para `mao_unica`. O aval pede mão dupla e a regra de pouso exige inteira verde da árvore certificada. Inteira verde e pouso efetivo [nao verificado]. `bin/mao_unica.py:199`, `bin/mao_unica.py:220`, `CLAUDE.md:153`, `CLAUDE.md:245`, `.claude/skills/cura-e-selos/SKILL.md:44`, `.claude/skills/raias-e-pouso/SKILL.md:41`.
-- O censo comparado em memória mediu 787 arquivos em ambas, `A1/A2/B1/B2=6/15/72/190`, listas `A2−A1/B2−B1=9/118` idênticas e `numero` publicado `9/75`. As somas de ocorrências da catraca foram `9/121` → `9/135`. O ESTADO e seu selo continuam lendo `9/75`. O JSON e a tabela ganham linhas repetidas, com até oito posições por item na tabela. `app/core/medida_turno_do_par.py:397`, `app/core/medida_turno_do_par.py:424`, `app/core/tests/test_medida_turno_do_par.py:115`, `app/core/tests/test_medida_turno_do_par.py:562`, `bin/turno_do_par_estado.py:38`, `bin/turno_do_par_estado.py:46`, `bin/tests/test_turno_do_par_estado.sh:30`.
-- O selo E3 C8C mede o código e chama só a catraca de `numero`, com seu mutante `dia_derivado_do_slot` inalterado. A catraca completa é consumida pelo seletor global, E3 pós-suite, E3 R3 C12 e E4B C4; o mutante B2 de E4B usa `CLASSIFICAR`, inalterado. Os dois mutantes externos de registro alteram `regularizar_retorno` e `dias_ferias_com_batida`, fora das seis chaves que ganharam multiplicidade. `app/chamados/tests/test_e3_c8c_sem_banco.py:151`, `app/chamados/tests/e3_c8c_mutantes.py:50`, `bin/selos_globais_da_volta.txt:1`, `bin/vizinhos_da_volta.py:136`, `bin/suite_impacto.py:256`, `app/chamados/tests/e3_pos_suite_sem_banco.py:23`, `app/chamados/tests/e3_pos_suite_sem_banco.py:120`, `app/chamados/tests/e3_r3_c12_verificar.py:78`, `app/chamados/tests/e4b_c4_verificar.py:218`, `app/chamados/tests/e4b_c4_verificar.py:245`, `app/chamados/tests/e3_r3_c12_mutantes.py:32`, `app/ponto/tests/feriado_um_juiz_mutantes.py:655`.
-- O colapso B1 pela coordenada foi curado. Mesma coluna em chamadas encadeadas, expressão multilinha, decorador de função e compreensão deram duas ocorrências em memória. Lambda continua fora da visita. A catraca ampla ainda passa se o mesmo `data_jornada = _prev_dj` for duplicado com `;` no caso `_mini()`, pois `_gap` reduz dois nós à mesma linha `[11]`. O escopo largo do teste declara ocorrências nomeadas, portanto há reprodução de um colapso remanescente com o seletor da própria catraca. A limitação divulgada em `NAO_VE` sobre as linhas nunca formarem outra catraca também ficou desatualizada. `app/core/medida_turno_do_par.py:51`, `app/core/medida_turno_do_par.py:79`, `app/core/medida_turno_do_par.py:197`, `app/core/medida_turno_do_par.py:321`, `app/core/medida_turno_do_par.py:419`, `app/core/tests/test_medida_turno_do_par.py:25`, `app/core/tests/test_medida_turno_do_par.py:487`, `app/core/tests/test_medida_turno_do_par.py:580`.
-
-_10517 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10523 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
