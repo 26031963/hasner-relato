@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 14:49** · publicado em **05/12/2026 14:51** (UTC-3)
+> Ultima resposta processada: **05/12/2026 14:56** · publicado em **05/12/2026 14:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 14:56 · sessao ef60aac225cb · RAZAO-DA-SOBRA · construtor · origem=Code
+
+**bloqueia 1.** A fixture exporta 11/2026, e a `GUARDA_COMPETENCIA` contém só 09/2026. Para a 11, a L-113 prevê recálculo pelo caminho genérico. DINHEIRO 2 reserva o rito REGEN-EM-EXPORTADA à competência guardada. A decisão para Ronald é se a reversão com flag deve ter uma exceção que preserve o gravado da 11. [Triagem](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:6) · [Decisão](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:17)
+
+Na fixture, o previsto de 07/11 vai de **480 para 240 minutos (−4 h)** pela regra de recálculo. O GREEN c27 registra a mudança do hash mensal de `f59f7f55e76f` para `ae9a6082ef02`. Totais mensais, rubricas e valores em reais estão [nao verificado]. [Evidência](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:12)
+
+O recorte sem banco da c27 passou **11/11**. A execução conjunta teve três erros por falta de `django.db.models` no dublê da reversão. A certificação RED-CERTO está [nao verificado]. [Verificação](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:23) [nao verificado]
+
+A entrega contém [r.md](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:1) e [msg_c28.txt](/home/ronald/wt-codex-razao-da-sobra-124016/app/msg_c28.txt:1), com código, testes e sítios de mutação preservados. [nao verificado]
+
+## 05/12 14:55 · sessao a0e75859f166 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: aval para passar a recusa publicada ao juiz | onde: app/ponto/motor_calculo_v2.py:663
+
+A sonda em memória confirmou que, mesmo com o dia recusado excluído pelo adaptador, a chamada direta volta a consultar a ata e apura **660 minutos, contra 420 esperados**. Suprimir apenas o `append` deixou um intervalo do dia recusado. Passar a recusa ao juiz na linha 663 evitou os dois efeitos. [Motor:663](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/ponto/motor_calculo_v2.py:663) · [Sonda no r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/r.md:6)
+
+A volta ficou nos dois documentos. O `r.md` inclui o diff herdado contra `d0e08cb76`, a falha de **uma chamada a `_escalas_da_ata` contra zero** e a descrição do mutante proposto. Os três testes de f31 passaram e os cinco mutantes falharam por asserção em memória, com dublês na pré-marcação. Suíte Django e certificação RED-CERTO [nao verificado]. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/r.md) · [msg_f32.txt](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/msg_f32.txt)
 
 ## 05/12 14:49 · sessao c81c090e85d5 · OS6-BOTAO-DO-DIA · construtor · origem=Code
 
@@ -390,31 +408,4 @@ As sondagens locais deram `rc 1` na base, `rc 0` na cura e `rc 1` para cada muta
 
 O censo e os arquivos que cruzam a CATRACA-SEM-LINHA estão no relato. O cruzamento fica para a recomposição posterior. [Relato](/home/ronald/wt-codex-ui-rescisao-123246/app/r.md:20) · [Mensagem c1v](/home/ronald/wt-codex-ui-rescisao-123246/app/msg_c1v.txt:1)
 
-## 05/12 14:01 · sessao 1b380a4e2ce5 · CATRACA-SEM-LINHA · construtor · origem=Code
-
-Entreguei a c2f na cópia. A tabela RED-CERTO registra os três achados, os donos dos mutantes e os resultados antes e depois. O diff ficou restrito a testes, roteiros de mutação e textos de entrega. [app/r.md](/home/ronald/wt-codex-catraca-sem-linha-125659/app/r.md:4) [nao verificado]
-
-- **Dia da lavra.** Trocar o dia publicado pela data civil da entrada provocou exatamente duas falhas de asserção e zero erros. O roteiro passou de `rc=1` para `rc=0`. Os controles de 61 e 49 testes ficaram verdes antes e depois. [app/r.md](/home/ronald/wt-codex-catraca-sem-linha-125659/app/r.md:8) [nao verificado]
-- **Selo e lastro.** Os cinco seletores da mensagem resolvem. Restaurei integralmente o teste de 15/01 com o colaborador sem vínculo e uma única célula. Em memória, inverter `com_lastro` derrubou os dois subcasos. [app/msg_c2f.txt](/home/ronald/wt-codex-catraca-sem-linha-125659/app/msg_c2f.txt:1) · [app/r.md](/home/ronald/wt-codex-catraca-sem-linha-125659/app/r.md:10) [nao verificado]
-- **Mutantes.** Usar o split noturno bruto agora falha com 1.200 contra 1.500 minutos. Reduzir a união da E3 às portas das ações remove o verbo do chamado 101 e derruba o oitavo selo. Os dois acessos diretos ao mapa são equivalentes no domínio de `ResultadoMes` verificado. Trocar a classe-base de `RecusaDeProcedencia` para `Exception` já matava o mutante na c2e. [app/r.md](/home/ronald/wt-codex-catraca-sem-linha-125659/app/r.md:18)
-
-A execução ORM parou na importação de `django.core`. A integração ORM, a suíte inteira e a certificação pelo Code e pelo opus seguem **[nao verificado]**. [app/r.md](/home/ronald/wt-codex-catraca-sem-linha-125659/app/r.md:24) [nao verificado]
-
-## 05/12 13:57 · sessao fd5874eea052 · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code roda o recorte c2r2 e confere os mutantes | onde: bin/suite.sh:367  
-leis lidas: V6, LEI1-2611, LEIS-MADRUGADA 1–2, LEI-AKITA, L-126 e demais referências em [r.md](/home/ronald/wt-codex-par-pelo-turno-130937/app/r.md:2).
-
-Corrigi o DNA das fixtures para `HH:MM`, mantive a saída da classe 15 em D+2 com a pausa dentro do previsto e ajustei a classe 12 para que o marco reconheça a ida da pausa. Os dois leitores aceitaram o DNA corrigido e rejeitaram o formato anterior na checagem em memória. [Matriz](/home/ronald/wt-codex-par-pelo-turno-130937/app/ponto/tests/test_par_pelo_turno_matriz.py:457) · [Checagem](/home/ronald/wt-codex-par-pelo-turno-130937/app/recorte_c2r2_estatico.txt:2)
-
-A tabela das **22 classes**, com os motivos observados no anexo, as lacunas e os mutantes propostos, está em [r.md](/home/ronald/wt-codex-par-pelo-turno-130937/app/r.md:14). A mensagem pedida está em [msg_c2r2.txt](/home/ronald/wt-codex-par-pelo-turno-130937/app/msg_c2r2.txt:1).
-
-Comando executado de `app/`:
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 ../bin/suite.sh --dir /home/ronald/wt-codex-par-pelo-turno-130937 --only ponto.tests.test_par_pelo_turno_matriz --parallel 1 --seco > recorte_c2r2_seco.txt 2>&1
-```
-
-O modo seco selecionou o módulo e retornou `rc 0`. A execução real usa SSH e grava uma ref Git ou segue por Docker. O total de erros da c2r2, o verde na main e a morte dos mutantes continuam **[nao verificado]**. [Log do recorte seco](/home/ronald/wt-codex-par-pelo-turno-130937/app/recorte_c2r2_seco.txt:1) · [Rota do wrapper](/home/ronald/wt-codex-par-pelo-turno-130937/bin/suite.sh:367) [nao verificado]
-
-_10687 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10689 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
