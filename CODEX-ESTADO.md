@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 23:16** · publicado em **04/12/2026 23:23** (UTC-3)
+> Ultima resposta processada: **04/12/2026 23:29** · publicado em **04/12/2026 23:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 23:29 · sessao 9bf33a682643 · SUITE-POR-IMPACTO · construtor · origem=Code
+
+Entreguei a cura da **SUITE-POR-IMPACTO c2**. O recibo único registra as interrupções de pedidos aceitos, uma linha por job aberto no pouso e o rc remoto 75 quando o chamador recebe 1. O escopo reflete o argv efetivo, e a VM lê o último `Ran` na ordem de emissão. [bin/suite.sh](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite.sh:261) [nao verificado]
+
+O ESTADO conta inteiras com `Ran`, inclusive as vermelhas, e mostra quantas linhas correspondem a pedidos sem execução comprovada. [bin/suite_impacto_estado.py](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite_impacto_estado.py:64) [nao verificado]
+
+**Selo simulado:** 80 testes, com 27 falhas de asserção na base e zero na cura. Os 16 mutantes retornaram rc 1. Eles suprimem recibos de preparação, ACORDA, pista ou VM, permitem recibo no seco, descartam o primeiro job ou o rc remoto, registram recortes como inteiras, omitem `cobre tudo`, trocam a origem ou a ordem do `Ran`, ou adulteram a contagem do ESTADO. O caso reforçado de pista passou também na base e falhou quando a medida veio da espera ou do mapa. [Saídas](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:17) · [Mutantes](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:381) [nao verificado]
+
+A mensagem de commit está em [msg_c2.txt](/home/ronald/wt-codex-suite-por-impacto-231722/app/msg_c2.txt:1). Efeito em produção, suíte real e certificação pelo Code e pelo opus verificador [nao verificado]. [nao verificado]
+
+## 04/12 23:24 · sessao d5654390587e · CATRACA-SEM-LINHA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: cobrir ocorrencias na mesma linha e resolver a classificacao do pouso | onde: app/core/medida_turno_do_par.py:228
+leis lidas: LEI-AKITA 5, 8 e 9 (CLAUDE.md:22, CLAUDE.md:29, CLAUDE.md:31), mão única e mão dupla (CLAUDE.md:153, CLAUDE.md:239), verificação de obra (.claude/skills/cura-e-selos/SKILL.md:31), aval CATRACA-SEM-LINHA-0412-2300 (aval.txt:1).
+
+1. **Migrou para contagem.** A catraca congela por contador o par `(caminho relativo::nome qualificado, padrão)`. Ela soma `len(item['linhas'])` e compara os dicionários por igualdade. Os valores dos números de linha saíram dessa comparação. Restam leitores de linha nos testes de diagnóstico e na injeção de fonte. Nos dois mutantes migrados, o alvo agora é a quantidade. O `linecache` de `feriado_um_juiz` serve a outros mutantes de fonte. O diff acrescenta zero `try/except`. [app/core/tests/test_medida_turno_do_par.py:535] [app/core/tests/test_medida_turno_do_par.py:559] [app/core/tests/test_medida_turno_do_par.py:649] [app/core/tests/test_medida_turno_do_par.py:947] [app/chamados/tests/e3_r3_c12_mutantes.py:32] [app/ponto/tests/feriado_um_juiz_mutantes.py:663] [app/ponto/tests/feriado_um_juiz_mutantes.py:690] [delta.diff:1] [nao verificado]
+
+2. **Mesmo universo e igualdade exata, com uma brecha herdada.** Pelo delta, nenhum arquivo, função ou padrão saiu da varredura. A1/B1 continuam contando fora da composição e os três sítios nomeados entram nos dois contadores. A2/B2 continuam na classificação. A catraca numérica exige os dois limites e a de ocorrências exige igualdade. Em memória, deslocar `folha/export.py` falhou na comparação antiga e passou na nova. Trocar uma chamada por outra em linha diferente dentro do mesmo par também passou, pois a quantidade ficou igual. [delta.diff:16] [app/core/medida_turno_do_par.py:231] [app/core/medida_turno_do_par.py:390] [app/core/medida_turno_do_par.py:424] [app/core/tests/test_medida_turno_do_par.py:505] [app/core/tests/test_medida_turno_do_par.py:569]
+
+   **Bloqueio 1.** Acrescentei em memória `; batida_e.timestamp.date()` à linha do B1 em `regularizar_retorno`. A AST passou de uma para duas chamadas `.date()`, e os quatro selos sobre o censo passaram. O detector reduz A1/B1 a linhas distintas com `sorted(set(value))`, então as duas chamadas viram `[3416]`. A comparação antiga também aceitava esse caso. A brecha é anterior à migração e contraria a condição literal de barrar uma ocorrência nova. Na mesma sonda, duas chamadas de porta nomeada na mesma linha foram detectadas. [aval.txt:1] [app/ponto/views.py:3416] [app/core/medida_turno_do_par.py:197] [app/core/medida_turno_do_par.py:228] [app/core/medida_turno_do_par.py:402] [app/core/tests/test_medida_turno_do_par.py:565] [nao verificado]
+
+3. **Nenhuma allowlist nova.** `CONTAGENS_REGISTRADAS` é o esperado da asserção. O teste agrega todos os itens publicados, inclusive pares desconhecidos. O recorte de arquivos das portas nomeadas já pertence ao detector e fica fora do delta. [delta.diff:16] [app/core/tests/test_medida_turno_do_par.py:559] [app/core/medida_turno_do_par.py:72] [app/core/medida_turno_do_par.py:402] [nao verificado]
+
+4. **Homônimos comuns ficam distintos.** A sonda produziu quatro chaves B1 para `a.py::marcado`, `b.py::marcado`, `a.py::C.marcado` e `a.py::pai.marcado`. Há colisão no índice interno se `x.py` contém `class Y` com método `marcado` e `x/Y.py` contém a função `marcado`: ambos viram `x.Y.marcado`. O censo levanta `LookupError` antes da agregação. Duas definições no mesmo escopo também levantam esse erro. [app/core/medida_turno_do_par.py:118] [app/core/medida_turno_do_par.py:345] [app/core/medida_turno_do_par.py:397]
+
+5. **O congelado bate com a cópia e com as listas da base no anexo.** O censo de 787 arquivos reproduziu as listas antigas e as contagens novas. São 9 pares e 9 ocorrências publicadas em `pareadores`, e 75 pares e 121 ocorrências publicadas em `derivacoes_de_dia`. Os 41 testes do módulo passaram em memória. O delta fornecido toca três arquivos de teste. A conferência independente da árvore `885d9bce2` e a suíte inteira do repositório ficam [nao verificado]. [delta.diff:1] [app/core/tests/test_medida_turno_do_par.py:249] [app/core/tests/test_medida_turno_do_par.py:500] [app/core/medida_turno_do_par.py:446]
+
+6. **Os dois mutantes migrados ainda matam a igualdade do registro.** `e3_r3_c12` muda `regularizar_retorno/B1` de 1 para 2. Na cópia, deu uma falha de asserção, zero erros e controles verdes antes e depois. O alvo textual antigo procurava `[3273]`, presente no registro histórico do mutante. Na base do anexo o valor já era `[3416]`, o que impediria a injeção antiga. `feriado_um_juiz` muda `dias_ferias_com_batida/B1` de 1 para 2. Reproduzi controle verde, uma falha de asserção, zero erros e retorno 0 do roteiro. Ambos exercitam o registro congelado. [app/chamados/tests/e3_r3_c12_mutantes.py:32] [app/chamados/tests/e3_r3_c12_mutantes.py:84] [app/chamados/tests/e3_r3_c12_mutantes.txt:203] [app/ponto/views.py:3416] [app/ponto/tests/feriado_um_juiz_mutantes.py:655] [app/folha/export.py:518] [nao verificado]
+
+7. **Há mordida fora do golden.** Em memória, os testes sintéticos falharam ao reintroduzir comparação por posição, reduzir a quantidade a um por par, comparar só totais, colapsar chamadas nomeadas e aceitar baixas. Alterar apenas o valor congelado da folha derrubou exclusivamente o golden. O placar anexado registra cinco retornos 1. As substituições e os seletores exatos do `red_c1v2` ficam [nao verificado]. [app/core/tests/test_medida_turno_do_par.py:573] [app/core/tests/test_medida_turno_do_par.py:577] [app/core/tests/test_medida_turno_do_par.py:587] [red_placar.txt:1] [nao verificado]
+
+**Bloqueio 2.** Rodei o classificador com os três caminhos do delta. Ele retornou mão única por `app/ponto/tests/feriado_um_juiz_mutantes.py`. A regra considera o segmento `ponto/`, inclusive nesse caminho de teste. O aval pede pouso próprio de mão dupla. [bin/mao_unica.py:23] [bin/mao_unica.py:199] [bin/mao_unica.py:220] [CLAUDE.md:153] [aval.txt:1]
 
 ## 04/12 23:16 · sessao 335a2157e26d · SUITE-POR-IMPACTO · construtor · origem=Code
 
@@ -733,131 +766,4 @@ Os mutantes foram rejeitados por asserção:
 
 Passaram 90 testes locais de selo e vigia e 2 testes de host. A verificação local usou `unittest.TestCase` no lugar de `SimpleTestCase` apenas no processo de teste, pois `django.test` estava indisponível. Suite inteira, Chromium/Node, systemd real e aprovação do opus final seguem **[nao verificado]**. [Verificação e pendências](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:23) [nao verificado]
 
-## 04/12 22:24 · sessao 6f5c49aad454 · RAMO2-B-EM-TURNO-QUE-CRUZA · construtor · origem=Code
-
-RESUMO: bloqueia 2 | proximo: executar a suite com Django e medir os DIFFs de frota e DiaPago | onde: app/core/tests/test_medida_turno_do_par.py:115  
-leis lidas: LEI-AKITA (CLAUDE.md:11, CLAUDE.md:22, CLAUDE.md:29, CLAUDE.md:59), zonas invioláveis (CLAUDE.md:118), L-097 (app/docs/LEIS.md:115), L-085 (app/docs/LEIS.md:117), L-126 (app/docs/LEIS.md:147), RED-CERTO (app/docs/PROMPTS.md:3258, app/docs/PROMPTS.md:3265), escopo do Partido (app/docs/PROMPTS.md:3087).
-
-### Recomposição
-
-Resolvi os cinco blocos do conflito por união. A varredura de `app/` encontrou zero marcadores. A mensagem de commit está em [app/msg_c4.txt](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/msg_c4.txt:1). Nenhum commit foi feito. [app/core/tests/test_medida_turno_do_par.py:115, app/msg_c4.txt:3]
-
-| Bloco | Resultado da união |
-|---|---|
-| Contadores | A queda de B1 já medida na main foi preservada, e a porta de exportação retirou mais um item. `app/core/tests/test_medida_turno_do_par.py:18` e `:115` |
-| Portas do motor e API | As duas portas e a herança ficaram nas linhas medidas da cópia. As duas ocorrências da API ficaram nas linhas trazidas pela main. `app/core/tests/test_medida_turno_do_par.py:252` |
-| Exportação, oráculo e competência | `folha/porta_export.py::medir` saiu de B1 e entrou em `B2_menos_B1`. O oráculo ficou nas linhas do delta, e `competencia_fechada` ficou na linha da main. `app/core/tests/test_medida_turno_do_par.py:286` e `:423` |
-| Motor | O registro mantém as saídas de B1 trazidas pela HERANCA no Comercial e no Partido, e atualiza as ocorrências da pontualidade e da atribuição mensal. `app/core/tests/test_medida_turno_do_par.py:300` |
-| Relatórios e ocorrências nomeadas | A main prevaleceu nas identidades de relatórios. As três ocorrências nomeadas foram medidas novamente no motor recomposto. `app/core/tests/test_medida_turno_do_par.py:340` |
-
-Executei `core.medida_turno_do_par.censo('.')` a partir de `app/`, a mesma função usada pelo selo. Em 787 arquivos, a c4 mediu **9 pareadores, 74 derivações de dia, A1=6, A2=15, B1=71 e B2=190**, com **3 ocorrências nomeadas**, **47 funções na composição** e zero ilegíveis. O censo da main `aa0fc4cf2`, executado sobre os fontes do hash lidos em memória, deu 75 derivações e B1=72. Os seis registros do selo conferiram com o censo final. [app/core/medida_turno_do_par.py:334, app/core/medida_turno_do_par.py:446, app/core/tests/test_medida_turno_do_par.py:115]
-
-### HERANCA no motor
-
-Comparei os trechos de `bf674e931..aa0fc4cf2` com os da obra aplicada sobre `aa0fc4cf2`, usando hunks sem contexto e remapeando as linhas para a cópia recomposta. As linhas adicionadas ou alteradas nos 36 hunks da main conferem com a cópia. O vão `0 <= _gap_h <= 6` está na linha 2590 da main e na 2667 da c4, com a mesma expressão. O dia resolvido pela HERANCA segue para o cálculo mensal e para o mapa publicado. [app/ponto/motor_calculo_v2.py:2667, app/ponto/motor_calculo_v2.py:2743, app/ponto/motor_calculo_v2.py:3011]
-
-As duas intenções sobreviveram em todos os pares de trechos a até 30 linhas listados abaixo. As linhas são de `app/ponto/motor_calculo_v2.py` na c4.
-
-| HERANCA | Delta da obra | Intenções preservadas |
-|---|---|---|
-| `:313` | `:281–287` | Campo do dia da jornada e leitura da base de HE. |
-| `:1647–1651` | `:1657–1660` | Feriado consulta o dia resolvido. O bloqueio limpa também a base de HE. |
-| `:2872` | `:2841–2843`, `:2849–2854` | DSR lê o dia da jornada. O crédito do turno aberto carrega a base dos pares fechados. |
-| `:3044`, `:3105–3107` | `:3053–3058`, `:3063`, `:3065–3068`, `:3073–3082`, `:3093–3094` | No 12x36, o feriado usa o dia recebido do mensal e o cálculo separa o trecho até o marco do trabalhado integral. |
-| `:3500`, `:3559` | `:3509–3514`, `:3527–3530`, `:3534–3536`, `:3539–3540`, `:3550–3551` | No Comercial, a rubrica usa o dia resolvido e a base separa a pausa até o marco da pausa do par integral. |
-| `:3619` | `:3621–3625` | O Comercial agrupa pelo mapa da jornada e acumula o banco pela base da HE. |
-| `:3784`, `:3788–3789`, `:3831–3834` | `:3807–3809` | O DSR usa o dia da jornada. O Plantão encaminha `dia_jornada` ao 12x36 e mantém a cauda desativada. |
-| `:3845–3846` | `:3875–3877` | O 12x36 com escala encaminha o dia da jornada. O Intermitente mantém a cauda desativada. |
-
-Atualizei o hash do selo de escopo após medir o texto das classes na main `aa0fc4cf2` e na cópia. Os corpos do Partido e do Partido Noturno coincidiram com a main. Também corrigi a referência da docstring da exportação para `MotorBase.calcular_mes`, o ponto que publica o mapa. [app/ponto/tests/test_ramo2b_c2u_escopo.py:72, app/ponto/motor_calculo_v2.py:3011, app/folha/porta_export.py:327]
-
-### Testes e RED [nao verificado]
-
-- **Catraca:** 36 testes passaram pelo procedimento sem Django do próprio selo. Em `942343568`, os marcadores impedem a leitura do módulo. Para obter o RED por asserção, rodei o registro da main contra a árvore recomposta. O teste dos números caiu em **74 contra 75**, e o de linhas caiu nas ocorrências divergentes. O mutante restaurou em memória a porta de exportação da main, recolocou `medir` em B1 e fez falhar os testes de números, linhas e classificação. [app/core/tests/test_medida_turno_do_par.py:32, app/core/tests/test_medida_turno_do_par.py:557, app/core/tests/test_medida_turno_do_par.py:573, app/core/tests/test_medida_turno_do_par.py:579]
-- **Partido:** a execução isolada da asserção de escopo falhou com o hash de `942343568` e passou com o hash medido. O mutante substituiu em memória o corpo do `MotorTurnoPartido` pelo de `bf674e931`, retirando a HERANCA da classe. A asserção caiu novamente na comparação do hash. [app/ponto/tests/test_ramo2b_c2u_escopo.py:72, app/ponto/motor_calculo_v2.py:3171]
-- **Feriado L-097:** os 9 testes de `test_feriado_l097_c11.py` passaram. O mutante retirou a chamada que limpa a base de HE quando a janela bloqueia o período. A asserção recebeu os 180 minutos e a saída anteriores onde esperava `(None, None)`. [app/ponto/tests/test_feriado_l097_c11.py:126, app/ponto/motor_calculo_v2.py:1658]
-- **Suíte restante:** não rodei os 12 módulos `test_ramo2b_*.py` nem `test_porta_do_export.py` como suíte. A carga parou em `django.test` ou `django.db` ausentes. `test_feriado_um_juiz.py` iniciou 60 testes e registrou 61 erros de dependência. A execução isolada do selo de escopo está registrada acima. [app/requirements.txt:13, app/ponto/tests/test_ramo2b_c2h_saida.py:8, app/folha/tests/test_porta_do_export.py:18, app/ponto/tests/test_feriado_um_juiz.py:14]
-
-**DIFFs do laudo c3:** impacto de frota e impacto em `DiaPago` seguem **[nao verificado]**. O dado raspado não contém os registros comparáveis, e o brief veda acesso ao banco. A pendência está registrada na cópia e alcança a lavratura das rubricas do oráculo. A certificação da suíte e dos REDs cabe ao Code e ao Opus verificador. [app/docs/RELATO.md:103, app/docs/PROMPTS.md:3240, app/ponto/services/fechamento.py:1395, CLAUDE.md:224]
-
-## 04/12 22:23 · sessao 7bd7addfcbd7 · VAO-DA-JORNADA-JUIZ · censo · origem=Code
-
-RESUMO: achado | proximo: extrair `vao_da_jornada` com bordas iguais e conferir o RED 480+480 | onde: app/ponto/motor_calculo_v2.py:2589  
-leis lidas: LEI-AKITA e zona do motor `CLAUDE.md:8-38,70-72,118-140,152-184` · L-001 a L-007, L-020, L-025, L-061, L-073, L-084 a L-087, L-097, L-099, L-113, L-114, L-117, L-123 `app/docs/LEIS.md:59-65,76,95,100,115-119,122,138,144,154-156,271` · RAMO2-LEI-A `app/docs/CORTES.md:657` · ACHADO e borda `app/docs/TICKETS.md:1205-1206` · avais `app/docs/PROMPTS.md:3494,3497-3498,3500` · registro `app/core/juizes.py:1-14,215-228`
-
-## 1. Mapa
-
-| Onde | Achado |
-|---|---|
-| `app/ponto/motor_calculo_v2.py:2441,2583-2614` | **1 sítio executável de produção para o predicado exato.** `MotorBase.calcular_mes` mede `(entrada_local - _prev_fim).total_seconds() / 3600`, testa `0 <= _gap_h <= 6` e, quando cabível, atribui `_prev_dj`. A atribuição está na linha 2614. O antigo sítio do Partido é histórico, com borda inferior estrita registrada no ticket. `app/ponto/motor_calculo_v2.py:3126-3139` · `app/docs/TICKETS.md:1205` |
-| `app/ponto/turnos.py` | **0 sítios desse predicado.** As menções às 6 h descrevem a distinção com a O93 e o envelope retirado do PDF. A guarda atual é `_vespera`, dentro de `parear_turnos`. Ela verifica se um turno já atribuído a ontem está aberto ou saiu ontem e, conforme o resultado, oferece os marcos da véspera a `_data_do_turno`. Esse julgador usa os marcos e o envelope da saída. `app/ponto/turnos.py:216-231,248-309,1253-1302,2981` |
-| `app/escala/` e `app/ponto/juiz_batida.py` | **0 sítios desse predicado.** Em escala, `eh_turno_partido` compara o vão circular **previsto** com 120 min, e os 360 min de `meio_periodo` são duração da jornada. `periodos_do_dia` lê ata, DNA e cadastro para devolver períodos e intervalo daquele dia. `app/escala/servico_jornada.py:114,130-156` · `app/escala/services/meio_periodo.py:105-108,180-185` · `app/ponto/juiz_batida.py:1-18,153,311-341` |
-| Testes e censo AST | `21600` e `21601` são expectativas executáveis em dois testes de borda da RAMO2. Há também um trecho sintético com o literal `6` para testar o detector AST. O censo reconhece a escrita sob o `if` com `_gap_h` e congela a ocorrência na linha 2614. A extração exige atualizar essa catraca no mesmo commit. `app/ponto/tests/test_ramo2_heranca_vao.py:366-384,847-857` · `app/core/medida_turno_do_par.py:53-62,314-324,412-425` · `app/core/tests/test_medida_turno_do_par.py:256,491-500,568-573,623-643` |
-
-## 2. Censo fechado de escritores e leitores
-
-| Classe | Escritor ou leitor | Efeito |
-|---|---|---|
-| **Mesmo predicado** | `MotorBase.calcular_mes` | Único cálculo de `_gap_h` e única escrita de `data_jornada = _prev_dj`. A data inicial vem do mapa de `data_turno`, com a data civil local para chave ausente. Dentro da faixa, a virada confirmada por ambos os juízos tem prioridade, seguida da cobertura do Partido confirmada pelas pontas. Nos demais casos dentro da faixa, vale `_prev_dj`. `app/ponto/motor_calculo_v2.py:2552-2565,2583-2617` |
-| **Mesmo resultado, leitura direta** | Competência, folga trabalhada e apuração por dia | O motor atualiza o par anterior antes do `continue` e recorta `data_ini` e `data_fim` pelo dia resolvido. Consulta `EscalaColaborador.eh_dia_trabalho(data_jornada)` ou a folga semanal aplicável, alimenta `_folga_do_par`, passa `dia_jornada` a `calcular_periodo` e separa `periodos_ft`. O mapa também agrupa abertos, datas de trabalho, DSR e pontualidade. `app/ponto/motor_calculo_v2.py:2615-2639,2652-2701,2723,2785,2845-2850,2924-2925` · `app/escala/models.py:1080` |
-| **Mesmo resultado, leitura por classe** | 12x36, Comercial, Partido e derivados | O 12x36 herda o laço e recebe o dia resolvido na apuração de feriado. A decisão de feriado simples do ciclo 12x36 tem regra própria. Comercial e Partido chamam o `super()` e agrupam pelo mapa publicado. No Partido, esse mapa também alimenta o cálculo de HE por dia. `app/ponto/motor_calculo_v2.py:2937,3003-3019,3117-3118,3139-3157,3270-3281,3447-3453,3490-3510,3690-3755,3804,3875` |
-| **Mesmo resultado, leitura a jusante** | Fechamento por fatia, dinheiro e testemunhas | O fechamento fornece os dois juízos da virada e compõe `dia_da_jornada` por identidade do período. Leem o mapa a partição de FT, `DiaPago`, os segmentos, marcos, pontualidade e rubricas do calculador, o espelho, a API, o recorte de abertos do PDF, a conferência de exportação e o DIFF do calculador. `app/ponto/services/fechamento.py:123,345-399,416-421,1128,1360,1417` · `app/ponto/calculador/regras.py:398-406` · `app/ponto/services/dia_pago.py:109-125,151,198,250-276` · `app/ponto/calculador/alimentacao.py:73,193,239,360,529` · `app/ponto/calculador/periodo.py:592` · `app/ponto/services/espelho.py:84,418` · `app/api/views.py:1459` · `app/relatorios/pdf_espelho.py:282` · `app/folha/porta_export.py:106-108` · `app/ponto/management/commands/diff_calculador.py:214-227` |
-| **Parecido, borda diferente** | RAMO2-LEI-A | O corte de feriado usa **`< 6 h`**, com o exemplo `240+300` atribuído a 20/11, e limita a RAMO2 ao item (c). Na cópia, a guarda do feriado em `:1621` recebe o dia já resolvido. A comparação inclusiva continua no laço mensal. `app/docs/CORTES.md:657` · `app/docs/PROMPTS.md:3481` · `app/ponto/motor_calculo_v2.py:1613-1624,2589-2590` |
-| **Outro predicado** | Pareamento, janela de HE e guarda atual da véspera | O teto de pausa decide se um S→E é intervalo, com 3 h na Base, 0 no Partido e 8 h no Plantão. `gap_min` do Partido mede pausa reconhecida para apurar suprimido. A janela de HE lê a folga memorizada e o dia geométrico do turno. A véspera atual lê fechamento, marcos, distância ao início e envelope. `app/ponto/turnos.py:55,216-231,285-309,377-385,1295-1302,1470-1476` · `app/ponto/motor_calculo_v2.py:806,1014-1029,1680-1687,3070,3162-3186,3691` |
-
-O leitor previsto da DIA f12 deve consultar o mesmo predicado com a última S e a próxima E. O `RELATO` registra que a f12 parou pela falta de autoridade nomeada. O conteúdo de `logs/DIA-DA-BATIDA-JUIZ-UNICO/f12/r.md` e o delta atual dessa guarda são [nao verificado]. `app/docs/RELATO.md:25,35` · `app/docs/PROMPTS.md:3494,3497`
-
-## 3. Leis herdadas e selo
-
-- **Valor igual.** O item (3) do QUATRO-B-0412-1335 vale pelo desempate QUATRO-C-0412-1340. Ele autoriza extrair o predicado e ligar os dois leitores. O `0 <=` e o `<= 6` ficam. `ACHADO-MOTORBASE-VAO-6H-EXATAS` está registrada **sem vez** para a questão de borda. `app/docs/PROMPTS.md:3497-3498` · `app/docs/TICKETS.md:1205-1206`
-- **Dia, instante e universo.** L-085 atribui a jornada ao dia de início. L-073 exige instante ou fato encerrado. L-025 e a seção 4 definem `batidas_apuraveis`. L-020 e L-087 preservam o DNA e o papel julgado da batida. L-086 e L-097 governam feriado e HE depois da atribuição do dia. O motor exige o `!` literal e a obra segue em mão única. `app/docs/LEIS.md:76,100,115-119,271` · `CLAUDE.md:118-140,152-157` · `app/docs/PROMPTS.md:3497`
-- **Selo do juiz novo.** Registrar `corte Ronald: juiz vao_da_jornada nasce` no campo `frase` da fonte **`app/docs/CORTES.json`** e regenerar **`app/docs/CORTES.md`**. O shell extrai as autoridades de `core/juizes.py`, compara com `juizes_antes_da_trava.txt` e procura a frase literal **no Markdown**. A entrada em `JUIZES['turno/marcos']` também requer regenerar `MAPA-JUIZES.md` para o selo do mapa. `app/core/juizes.py:7-14,215-228` · `app/docs/CORTES.md:3-6` · `app/docs/CORTES.json:2473-2478` · `bin/gerar_cortes.py:22-25,97-109` · `bin/tests/test_juiz_novo_tem_corte.sh:20,27-45` · `bin/tests/test_mapa_juizes.sh:2-10,42-47`
-- **Portão.** O aval cobra impacto zero em toda competência aberta e rito completo de mão única. A bateria pela regra certifica o cálculo. O ticket registra uma sonda anterior com **0 vãos de 21.600 s em 44.935 pares**, de 640 colaboradores, e **1** entre 21.540 s inclusive e 21.600 s exclusive. A sonda original, a execução dos selos e o impacto desta extração são [nao verificado]. `app/docs/BACKLOG.md:2318` · `app/docs/LEIS.md:154-156` · `app/docs/TICKETS.md:1206`
-
-## 4. Contrato de entrada
-
-**Proposta de interface:** `vao_da_jornada(fim_do_par_anterior, entrada_nova, dia_anterior) -> date | None`. Devolve o `date` anterior como candidato quando os dois instantes existem, o dia anterior está resolvido e o vão é inclusivo. `None` indica ausência de candidato. A escolha final, com cobertura e virada, fica com o chamador. A assinatura é decisão técnica do dossiê. `app/ponto/motor_calculo_v2.py:2583-2617` · `.claude/skills/paradas-e-avais/SKILL.md:35-39`
-
-- **Unidade e fuso.** Usar os dois `datetime` completos no fuso local do projeto, `America/Sao_Paulo`, com a normalização atual de `localizar` no motor. A subtração usa segundos totais, inclusive frações. Hoje a comparação é em horas após dividir por 3.600. Preservar essa semântica sem arredondar para minutos, tomar valor absoluto ou extrair apenas `time()`. No pareador, a data local já vem de `timezone.localtime`. `app/config/settings/base.py:94` · `app/ponto/motor_calculo_v2.py:73-79,2583-2590,2630` · `app/ponto/turnos.py:45-48`
-- **Universo.** O motor pergunta entre períodos consecutivos efetivamente montados na mesma apuração, inclusive o contexto anterior ao recorte final. A porta de apuração fornece batidas ordenadas e exclui retratadas. O motor filtra os tipos e as duplicatas técnicas na entrada. A guarda f12 tem como insumos a última S e a próxima E dessa mesma natureza, por instante. `app/ponto/turnos.py:2941-2968` · `app/ponto/motor_calculo_v2.py:975-990,2526-2532,2615-2639` · `app/docs/PROMPTS.md:3494`
-- **Exclusões.** Primeiro período, anterior sem dia resolvido e anterior aberto ficam sem candidato. Um período novo pode estar aberto e ainda receber o dia, pois a porta só exige sua entrada. Um vão negativo fica fora. Marcação crua de exibição, escolha de turno pelo DNA, cálculo de pausa, HE, folga e rubrica permanecem nas suas autoridades. `app/ponto/motor_calculo_v2.py:2563-2565,2583-2590,2630-2668` · `app/ponto/tests/test_ramo2_heranca_vao.py:877-887` · `CLAUDE.md:125-140`
-
-## 5. Matriz de transições — REDs descritos
-
-Nos REDs de borda, `D` é o dia do par anterior e `D+1` é o dia inicial do novo par pelo juízo. Cobertura e virada entram em casos próprios. Conferi em memória o bloco de produção para `−1`, `0`, `21.540`, `21.600`, `21.601` e `21.660` segundos com as duas exceções desligadas. A prova de integração é distinta dessa execução do bloco. `app/ponto/motor_calculo_v2.py:2583-2614` · `app/ponto/tests/test_ramo2_heranca_vao.py:355-384`
-
-| RED a escrever ou reaproveitar | Resposta de hoje |
-|---|---|
-| **Negativo.** Entrada 1 s antes do fim anterior. | Preserva o dia inicial do novo par. Pega a remoção da borda inferior. `app/ponto/motor_calculo_v2.py:2586-2590` |
-| **Zero.** Entrada exatamente na saída anterior. | Herda `D`. Pega a troca de `0 <=` por `<`. `app/ponto/motor_calculo_v2.py:2590,2613-2614` · `app/ponto/tests/test_ramo2_heranca_vao.py:370-376` |
-| **5h59.** Vão de 21.540 s. | Herda `D`. `app/ponto/motor_calculo_v2.py:2589-2590,2613-2614` |
-| **6h00 exatas.** Vão de 21.600 s. | Herda `D`. Pega a troca de `<= 6` por `< 6`. `app/ponto/tests/test_ramo2_heranca_vao.py:370-384,847-857` · `app/docs/TICKETS.md:1206` |
-| **6h01 e 6h00m01s.** Vãos de 21.660 s e 21.601 s. | Preserva `D+1` nos dois. O caso de 1 s pega truncamento de minuto. `app/ponto/motor_calculo_v2.py:2586-2590` · `app/ponto/tests/test_ramo2_heranca_vao.py:370-376` |
-| **Meia-noite e competência.** Saída 23h30 em `D`, nova entrada 05h00 em `D+1`. | Vão de 5h30. A cauda é de `D` e entra uma vez na competência que contém `D`. `app/ponto/motor_calculo_v2.py:2589-2590,2613-2614,2630-2639` · `app/ponto/tests/test_o280_bateria_da_lei.py:1700` · `app/ponto/tests/test_ramo2_heranca_vao.py:327-337` |
-| **12x36.** Dois blocos entregues ao laço, com saída anterior às 04h30 e volta às 05h30. | Ambos ficam em `D`. Se o pareador entregar o plantão como período único, o bloco já vem com `D`. Conferir o dia e os minutos pelo laço mensal. `app/ponto/motor_calculo_v2.py:2583-2590,2613-2614,2937` · `app/ponto/tests/test_ramo2_heranca_vao.py:340-353` |
-| **Partido.** Cauda admissível, cobertura fechada independente e pausa declarada de 7 h. | A cauda admissível herda `D`. A cobertura com fim anterior em `D` e novo par reconhecido pelas duas pontas conserva `D+1`. A pausa de 7 h pode continuar em `D` pelo `data_turno` já dado pelos marcos. `app/ponto/motor_calculo_v2.py:2552-2561,2586-2598,2611-2614` · `app/ponto/tests/test_ramo2_heranca_vao.py:455-466` · `app/ponto/tests/test_motor_partido_dia_do_turno.py:98-108,140-158` |
-| **Virada de vínculo e anterior aberto.** Repetir com os dois juízos confirmando as pontas, com um juízo divergente e com saída anterior ausente. | Os dois juízos concordando dão o dia novo. Divergência preserva a herança dentro da faixa se não houver cobertura. Anterior aberto deixa o novo par com seu dia inicial. `app/ponto/motor_calculo_v2.py:2601-2614,2630` · `app/ponto/tests/test_ramo2_heranca_vao.py:859-887` |
-
-**RED de integração da DIA.** O `RELATO` registra `S22h/S06h/E08h/S16h`, com `960+0` onde a prova pede `480+480`. O vão descrito entre 06h e 08h é de 2 h, dentro da faixa. Reproduzir pela porta de apuração e comparar os dois períodos, seus donos e minutos antes/depois. A extração mantém o predicado verdadeiro nesse vão. O resultado integrado na cópia e as entradas completas do laudo são [nao verificado]. Em separado, a RAMO2-LEI-A tem a prova de feriado `240+300` no dia 20/11. `app/docs/RELATO.md:11,19786,19840` · `app/docs/PROMPTS.md:3500` · `app/docs/CORTES.md:657` · `app/ponto/motor_calculo_v2.py:2589-2614`
-
-## 6. Padrão nomeado
-
-**`padrao=juiz unico`**, alias de **Single Writer Principle** no glossário. Uma função responde pelo vão. Motor e guarda da véspera consultam essa função, e os leitores de dinheiro e apresentação consomem o dia publicado. `app/docs/GLOSSARIO.md:12` · `app/docs/LEIS.md:60,144` · `app/core/juizes.py:1-14` · `app/docs/PROMPTS.md:3497`
-
-## 7. Arquivos tocados × obras em voo
-
-**Escopo de construção identificado.** `app/core/juizes.py` para a autoridade e sua declaração, `app/ponto/motor_calculo_v2.py` para substituir a comparação inline e `app/ponto/turnos.py` na integração da guarda com a DIA. Acompanha a fatia o registro em `CORTES.json`, a geração de `CORTES.md` e `MAPA-JUIZES.md`, e a atualização do detector e da catraca em `app/core/medida_turno_do_par.py` e `app/core/tests/test_medida_turno_do_par.py`. Os REDs de comportamento têm recortes existentes em `app/ponto/tests/test_ramo2_heranca_vao.py` e `app/ponto/tests/test_motor_partido_dia_do_turno.py`. A extração proposta é uma comparação pura, sem `try/except` novo. `app/docs/PROMPTS.md:3497` · `app/core/juizes.py:215-228` · `app/ponto/motor_calculo_v2.py:2583-2614` · `app/ponto/turnos.py:1253-1302` · `bin/gerar_cortes.py:22-24` · `bin/tests/test_mapa_juizes.sh:42-47` · `app/core/medida_turno_do_par.py:53-62` · `app/core/tests/test_medida_turno_do_par.py:568-573` · `app/ponto/tests/test_ramo2_heranca_vao.py:355-384` · `app/ponto/tests/test_motor_partido_dia_do_turno.py:98-108`
-
-| Obra | Cruzamento e encaixe |
-|---|---|
-| **RAMO2-B-EM-TURNO-QUE-CRUZA** | **Mesmo arquivo, trechos distintos no delta lido.** Comparei a cópia com `/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542`. O bloco da herança é idêntico por AST, `app/ponto/motor_calculo_v2.py:2588-2614` na cópia e `:2665-2691` na wt. A RAMO2-B muda janela de saída, base de HE e crédito de pares fechados do dia aberto. No `calcular_mes`, seu delta aparece depois do laço de atribuição. Dá para recompor os trechos e conferir na árvore integrada. O `RELATO` aponta como pendências de `final_c3` o DIFF de frota, `DiaPago` em sombra e a linha LEI-AKITA. `wt/app/ponto/motor_calculo_v2.py:1900-2013,2833-2854,3053-3094` · `app/docs/RELATO.md:103,1087` |
-| **DIA-DA-BATIDA-JUIZ-UNICO** | **Cruzamento direto na guarda** `app/ponto/turnos.py:1253-1302`, onde o novo leitor se integra. No motor, CINCO-RESPOSTAS deu à DIA os sítios históricos `623/715`, na montagem pela ata, e reservou o sítio histórico `2608` à obra do vão. A prova `480+480` cruza as duas. O encaixe é disponibilizar a autoridade uma vez e coordenar a chamada da guarda com a DIA. O hunk final da DIA é [nao verificado]. `app/ponto/motor_calculo_v2.py:621-637,707-715,2589-2614` · `app/docs/RELATO.md:11,25,35` · `app/docs/PROMPTS.md:3500` |
-| **PAR-PELO-TURNO** | **Cruzamento semântico confirmado.** O teto que a PAR altera em `turnos.py:66-82,1430-1454` também alimenta o envelope da véspera pelo caminho `:216-231`. O `RELATO` registra que ampliar a carga acionou a herança mensal e levou o par de 21/10 de **8 h a 0 h** na volta antiga. Conferir esse RED na recomposição e evitar duas mudanças independentes na guarda. O hunk atual da c7 no motor é [nao verificado]. `app/docs/BACKLOG.md:2109` · `app/docs/RELATO.md:155,16265,16851,1907` · `app/ponto/motor_calculo_v2.py:2588-2639` |
-
-O pré-requisito RAMO2-HERANCA-VAO consta como pousado às 20:25 no `RELATO`. O anexo PUXA-POS-RAMO2-0412-2215 manda puxar esta obra e a RAMO2-B, com PAR c7 depois da RAMO2-B. A ordem está no anexo fornecido. O `deploy.stamp` é [nao verificado]. `app/docs/RELATO.md:20022` · `app/docs/BACKLOG.md:2318` · `.claude/skills/paradas-e-avais/SKILL.md:35-39`
-
-## 8. Perguntas de lei
-
-**0 = abre.** O QUATRO-0412-1310 já respondeu a pergunta da guarda sobre evidência de fim. QUATRO-B e QUATRO-C já fixaram autoridade, escopo e inclusão das bordas. A L-085, sozinha, **não responde porque** atribui ao início uma jornada já identificada. A L-073, sozinha, **não responde porque** exige julgamento por instante ou fato encerrado e deixa em aberto o tamanho do vão. A RAMO2-LEI-A, sozinha, **não responde porque** seu `< 6 h` pertence ao recorte de feriado. Célula soberana e lâmpada, sozinhas, **não respondem porque** entregam os marcos e o papel da batida. O corte específico resolve o predicado desta fatia. O `480+480` fica como prova de integração, e a medição de impacto zero fica pendente. `app/docs/RELATO.md:11,25,35` · `app/docs/PROMPTS.md:3494,3497-3498,3500` · `app/docs/LEIS.md:95,100,117,119,138,271` · `app/docs/CORTES.md:657` · `CLAUDE.md:174-184`
-
-_10488 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10490 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
