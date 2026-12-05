@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 18:23** · publicado em **05/12/2026 18:23** (UTC-3)
+> Ultima resposta processada: **05/12/2026 18:32** · publicado em **05/12/2026 18:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 18:32 · sessao f77ba1482aa3 · CUSTO-DE-COORDENACAO-B3-POR-EFEITO · leitura · origem=Code
+
+RESUMO: achado | proximo: encerrar a medição | onde: bin/disjuntor.py:1278  
+leis lidas: TRES-NUM-0512-1830 item 1 (`app/docs/PROMPTS.md:3545`), REPROVA-E-DESENHO (`bin/disjuntor.py:147`), B3-SOLTA-E-CLEAR (`bin/disjuntor.py:681`) e B3-POR-EFEITO (`bin/disjuntor.py:1739`).
+
+### 1. Qual decisão recusou e o que solta
+
+- A mensagem “reprovada pelo verificador final” é o `rc=3` de `merge_obra` quando `estado_b3` devolve `PARADA`. `_aprovacao_que_solta` aparece em comentários. O caminho executado é `decide_b3` → `_candidata_solta` → `_prova_solta`. Uma divergência entre a árvore já liberada e a do commit emite `DISJUNTOR B3-ARVORE`. (`pouso_c24/pouso.log:1–4`, 18:00:18; `bin/disjuntor.py:1646–1674`, `bin/disjuntor.py:2173–2193`, `bin/disjuntor.py:2353–2359`)
+- Para `ACHADO`, cada reprovação ativa precisa trazer `CLASSE-REPROVACAO: ACHADO arvore=<tree inteiro>`. Um verificador final Opus da mesma obra, independente e sem reprovação própria, precisa abrir e aprovar depois da última reprovação. O `SubagentHandback` deve começar com `APROVADO` e conter `ERRO-BOBO <obra>: <motivo> arvore=<tree inteiro>`, com uma única obra no cabeçalho, motivo com letra ou dígito e um único hash de 40 ou 64 hexadecimais minúsculos. A prova exige árvores vinculadas à obra e veta a aprovação se ela for igual a uma árvore reprovada fora de `app/docs/`. (`bin/disjuntor.py:675–745`, `bin/disjuntor.py:1259–1289`, `bin/disjuntor.py:1322–1334`, `bin/disjuntor.py:1744–1789`)
+- O B3 procura `ERRO-BOBO` no transcript do subagente. O hook do commit julga sem transcript e depende da soltura gravada pela sessão. No topo do `RELATO`, o código aceita `DESENHO <obra>: lei=<lei> pergunta=<texto> <arquivo>:<linha>` ou, para a soltura automática de `DESENHO`, a pergunta `RESPONDIDA por <aval>` válido, sem pergunta aberta da obra e com a aprovação posterior no handback. A leitura de `logs/<OBRA>/final/` é para `APROVA-DIFF <OBRA> guardado=<sha256>` quando o merge toca `bin/` ou `migrations/`. Qualquer recibo com digest correspondente serve. O mtime dos laudos não decide essa leitura. (`bin/disjuntor.py:456–460`, `bin/disjuntor.py:804–831`, `bin/disjuntor.py:964–981`, `bin/disjuntor.py:1139–1157`, `bin/disjuntor.py:1651–1687`, `bin/disjuntor.py:1758–1771`, `bin/disjuntor.py:2286–2332`, `bin/disjuntor.py:3364–3367`)
+
+### 2. O que os horários mostram
+
+- **17:58.** O log arquivado tem mtime **17:58:27.492** e o `r.rc`, **17:58:27.515**. A versão anexada de `laudo_c24c.md` tem mtime **18:00:18.861**. Pela ordem dos atos registrada, essa versão veio depois da primeira tentativa. A existência de uma versão anterior do arquivo e o horário do `SubagentHandback` são [nao verificado]. (`anexo.txt:7`, `anexo.txt:75–78`, `bin/disjuntor.py:688–691`, `bin/disjuntor.py:729–745`)
+- **18:00.** Pela sequência registrada, **sim**, o `c24c` já estava gravado antes do commit. O mtime do laudo é **18:00:18.861**, o primeiro backup é **18:00:19.004** e `fora.txt` é de **18:00:19.209**. O script faz os backups e gera `fora.txt` antes de chamar `git commit`. O próprio laudo diz `~18:01`, mas esse texto é aproximado. O instante em que a sessão leu o handback e o estado que ela gravou são [nao verificado]. (`anexo.txt:7`, `anexo.txt:13–18`, `pouso_c24/lanca.sh:8–13`, `final/laudo_c24c.md:2`, `bin/disjuntor.py:1651–1659`, `bin/disjuntor.py:1720–1727`)
+- **Por que o `c24c` não basta.** A linha anexada tem o formato aceito. O `c24`, com mtime **17:54:00.213**, é anterior e reprova exatamente o mesmo `arvore=5ca94a8118de3f4a80d90d82f27b94697183e4da` que o `c24c` aprova. Se o handback do `c24` entrou no histórico, essa igualdade basta para vetar a soltura, mesmo com aprovação posterior. A mensagem das **18:00** confirma `PARADA`. O predicado específico que falhou na sessão, o conteúdo do `c24b` e qualquer reprovação posterior ao `c24c` são [nao verificado]. (`anexo.txt:6–8`, `final/laudo_c24.md:6–8`, `final/laudo_c24c.md:10–13`, `pouso_c24/pouso.log:3–4`, `bin/disjuntor.py:697–705`, `bin/disjuntor.py:1259–1289`, `bin/disjuntor.py:1753–1759`, `bin/disjuntor.py:2173–2176`)
+
+### 3. O efeito de um pouso de outra obra [nao verificado]
+
+- **A regra é sobre a árvore resultante.** Para uma soltura automática com `arvore_solta`, `_difere_da_solta` compara a árvore aprovada com o `git write-tree` do índice do merge. Qualquer diferença que permaneça fora de `app/docs/` barra o uso daquela aprovação, inclusive em arquivo de outra obra. Se o resultado continuar igual fora de `app/docs/`, a aprovação pode sobreviver. Às **18:00**, o anexo mostra `fora.txt` vazio e o `c24c` relata diferenças apenas em três arquivos de `app/docs/`. A mensagem registrada foi a de `PARADA`. (`bin/commit_msg.sh:20`, `bin/commit_msg.sh:36–41`, `bin/disjuntor.py:1203–1215`, `bin/disjuntor.py:2183–2193`, `anexo.txt:13`, `final/laudo_c24c.md:3`, `pouso_c24/pouso.log:3`)
+- **`APROVA-DIFF` pode sobreviver a uma mudança de código alheia.** Ele mede o diff de `HEAD` até a árvore do merge. Uma alteração já incorporada aos dois lados preserva o recibo se o digest do diff ficar igual. O B3 também tem liberações sem amarra de árvore pelo `DESENHO` do Ronald e pelo rearme. (`bin/disjuntor.py:2243–2255`, `bin/disjuntor.py:2327–2332`, `bin/disjuntor.py:1682–1687`, `bin/disjuntor.py:1947–1954`)
 
 ## 05/12 18:23 · sessao e79a86a7d591 · UI-RESCISAO · leitura · origem=Code
 
@@ -347,20 +369,4 @@ leis lidas: DUAS-PARADAS-0512-1630 item 3 (app/docs/PROMPTS.md:3540, app/docs/BA
 
 perguntas de lei: 0
 
-## 05/12 15:25 · sessao 114b027ca72e · RAZAO-DA-SOBRA · construtor · origem=Code
-
-A c30 liga o escritor do mensal ao publicador existente de Pautas do DP. Cada campo financeiro alterado leva o pago gravado antes e o devido gravado depois. A reversão com flag registra o ID da Pauta no JSON e na auditoria. [fechamento.py:596](/home/ronald/wt-codex-razao-da-sobra-124016/app/ponto/services/fechamento.py:596) · [aplicar_col900.py:114](/home/ronald/wt-codex-razao-da-sobra-124016/app/ponto/management/commands/aplicar_col900.py:114) [nao verificado]
-
-Escolhi o escritor comum porque batidas, células, tela e comandos passam por ele. A restauração de snapshots usa o mesmo publicador. O passivo validado e o Plano de Folgas já publicavam no próprio ato. [Censo no r.md](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:9) [nao verificado]
-
-**42 testes sem banco passaram.** O RED inicial falhou pela falta da Pauta após a mudança do mensal. As cinco trocas em memória caíram por asserção. [r.md:17](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:17) [nao verificado]
-
-- Suprimir a publicação após gravar o mensal derruba a asserção que exige uma Pauta. [mut_c30.json:3](/home/ronald/wt-codex-razao-da-sobra-124016/app/mut_c30.json:3)
-- Usar o devido nos dois lados produz `pago 0 → devido 0` onde o teste exige `pago 1 → devido 0`. [mut_c30.json:9](/home/ronald/wt-codex-razao-da-sobra-124016/app/mut_c30.json:9) [nao verificado]
-- Publicar com o mensal igual derruba a asserção de ausência de aviso. [mut_c30.json:15](/home/ronald/wt-codex-razao-da-sobra-124016/app/mut_c30.json:15)
-- Mover a GUARDA de 09 para 08 deixa a lavra alterar o mensal de setembro e derruba a asserção de preservação. [mut_c30.json:21](/home/ronald/wt-codex-razao-da-sobra-124016/app/mut_c30.json:21)
-- Omitir o ID da cabeça derruba a asserção que liga o JSON à Pauta publicada. [mut_c30.json:27](/home/ronald/wt-codex-razao-da-sobra-124016/app/mut_c30.json:27) [nao verificado]
-
-A execução dos casos Django, a suíte integral, as permissões do autor automático em produção e a concorrência entre exportação inicial e recálculo direto estão [nao verificado]. A certificação cabe ao Code e ao opus verificador. [r.md:24](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:24) · [msg_c30.txt](/home/ronald/wt-codex-razao-da-sobra-124016/app/msg_c30.txt:1) [nao verificado]
-
-_10713 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10714 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
