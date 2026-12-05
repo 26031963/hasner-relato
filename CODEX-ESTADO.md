@@ -1,7 +1,99 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 18:48** · publicado em **05/12/2026 18:49** (UTC-3)
+> Ultima resposta processada: **05/12/2026 18:57** · publicado em **05/12/2026 18:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 18:57 · sessao 8f16269456e3 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code roda a inteira e encaminha ao Opus verificador | onde: app/ponto/services/cartorio.py:1226
+leis lidas: LEI-AKITA (CLAUDE.md:8), L-126 (app/docs/LEIS.md:147), RED-CERTO (app/docs/PROMPTS.md:3224), CODEX-FAZ-TUDO-2811-1735 (app/docs/PROMPTS.md:3258), WRAPPER-JA-2811-1840 (app/docs/PROMPTS.md:3265).
+
+```diff
+--- a/app/ponto/services/cartorio.py
++++ b/app/ponto/services/cartorio.py
+@@ -1225,3 +1225,3 @@
+-    def _classificar_com_cadastro(dia, celula, ata, **insumos):
++    def _classificar_com_cadastro(dia, celula, ata, *, cobrancas_vivas, **insumos):
+         return classificar_dia(com_insumo_dia_sem_trabalho(dia, trabalha=celula.trabalha, ata=ata), marcos,
+-                              **_cadastro(celula.data), **insumos)
++                              cobrancas_vivas=cobrancas_vivas, **_cadastro(celula.data), **insumos)
+```
+
+**Origem.** A chamada da linha 1226 nasceu no diff desta obra, no commit `4b785e612`. A `main` já passava `cobrancas_vivas` explicitamente nas duas chamadas diretas, em `main:app/ponto/services/cartorio.py:1302` e `:1509`. A c23 segue a forma dos dois construtores vizinhos, em `app/ponto/management/commands/supra_juiz.py:198` e `app/ponto/management/commands/emitir_furo_retroativo.py:103`. O auxiliar exige e repassa o valor que cada ramo já fornece, `0` em `app/ponto/services/cartorio.py:1324` e `len(_com_fio)` em `:1537`.
+
+**Tripwire.** O teste procura por AST as chamadas `classificar_dia` nos módulos `.py` que importam o juiz de `ponto.supra_juiz`, excluindo testes e migrações. Exige a palavra-chave explícita porque, se o chamador omitir a contagem, o default `0` faz o juiz tratar o dia como sem cobrança viva. `app/ponto/tests/test_tripwire_o261_gate_le_o_fio.py:21`, `:40`, `:45`; `app/ponto/supra_juiz.py:218`, `:329`, `:469`.
+
+**RED e mutante.** Antes da cura, o selo existente falhou com `{'ponto/services/cartorio.py': [1226]}`. Com a cura, os três testes do módulo passaram. O mutante retirou em memória apenas `cobrancas_vivas=cobrancas_vivas` da chamada ao juiz e reproduziu a mesma falha na mesma asserção. Como `django.test` estava indisponível, executei o módulo com `unittest.TestCase` no lugar de `SimpleTestCase`. A execução com Django e a suíte inteira da c23 ficam para o Code [nao verificado]. `app/ponto/tests/test_tripwire_o261_gate_le_o_fio.py:15`, `:61`, `:65`, `:67`, `:77`.
+
+Mensagem de commit preparada em `app/msg_c23.txt:1`, com `LEI-AKITA` em `app/msg_c23.txt:4`.
+
+## 05/12 18:54 · sessao 3e82cfe5b28e · GRADE-FONTE-EM-DADOS · construtor · origem=Code
+
+RESUMO: achado 2 | proximo: colher c26 e rodar selos de host no Code | onde: app/docs/BACKLOG.md:2097  
+leis lidas: LEI-AKITA (`CLAUDE.md:8`), L-126 (`app/docs/LEIS.md:147`), CODEX-FAZ-TUDO-2811-1735 e WRAPPER-JA-2811-1840 (`app/docs/PROMPTS.md:3258`, `app/docs/PROMPTS.md:3265`), RED primeiro (`.claude/skills/cura-e-selos/SKILL.md:16`).
+
+Conferi as 65 etiquetas dos quatro inventários e corrigi 37 números de linha. A mensagem para a porta está em [msg_c26.txt](/home/ronald/wt-codex-grade-fonte-em-dados-184800/app/msg_c26.txt:1). `app/folha/tests/_inventario_bateria.py:5`, `app/folha/tests/_inventario_c3_mutantes.py:151`.
+
+**Conferência do laudo.** ESC-04 confirmou `turnos.py:2943`. Para ESC-03, a linha sugerida `alimentacao.py:230` explica o parâmetro `prefixo` de `q_vinculo_cobre_a_data`. A função que escolhe o vínculo do dia começa em `:240`. Para CMP-03, a linha sugerida `fechamento.py:1099` comenta a preservação dos campos de aprovação. O ramo que encaminha o feriado trabalhado para a dobra começa em `:1142`. `app/ponto/turnos.py:2943`, `app/escala/alimentacao.py:227`, `app/escala/alimentacao.py:230`, `app/escala/alimentacao.py:240`, `app/ponto/services/fechamento.py:1099`, `app/ponto/services/fechamento.py:1142`, `app/docs/FILA.md:20`.
+
+| Etiqueta | Sitio | Nascente antiga → nova | Conteúdo da linha nova |
+|---|---|---|---|
+| ESC-03 | `app/ponto/tests/test_inventario_escala.py:230` | `app/escala/alimentacao.py:228` → `:240` | `def vinculo_do_dia(colaborador_id, data, escalas, celulas=None):` |
+| ESC-04 | `app/ponto/tests/test_inventario_escala.py:254` | `app/ponto/turnos.py:2971` → `:2943` | `def dia_das_batidas(colab, ini, fim, *, batida_reapresentada=None):` |
+| CMP-03 | `app/folha/tests/test_inventario_competencia.py:223` | `app/ponto/services/fechamento.py:1082` → `:1142` | `if _ft_feriado:` |
+| ESC-05 | `app/ponto/tests/test_inventario_escala.py:274` | `app/ponto/motor_calculo_v2.py:1063` → `:1089` | `def calcular_noturnas(self, entrada: datetime.datetime, saida: datetime.datetime,` |
+| ESC-06 | `app/ponto/tests/test_inventario_escala.py:296` | `app/ponto/motor_calculo_v2.py:961` → `:1037` | `return bool(self.feriado_em_dobra) and self.eh_feriado(dia)` |
+| ESC-08 | `app/ponto/tests/test_inventario_escala.py:330` | `app/ponto/services/dia_pago.py:239` → `:254` | `L['horas_folga_trabalhada'] += (p.minutos_trabalhados or 0) / 60` |
+| ESC-10 | `app/ponto/tests/test_inventario_escala.py:390` | `app/ponto/motor_calculo_v2.py:3537` → `:1837` | `'autorizado': (getattr(self, '_he_decisoes', None) or {}).get(dia) == 'autorizado'}` |
+| ESC-11 | `app/ponto/tests/test_inventario_escala.py:405` | `app/ponto/motor_calculo_v2.py:3538` → `:3713` | `ultimo.minutos_extra_100 = extra_dia - 120.0` |
+| ESC-12 | `app/ponto/tests/test_inventario_escala.py:433` | `app/ponto/services/dia_pago.py:239` → `:254` | `L['horas_folga_trabalhada'] += (p.minutos_trabalhados or 0) / 60` |
+| ESC-13 | `app/ponto/tests/test_inventario_escala.py:457` | `app/ponto/services/dia_pago.py:250` → `:267` | `L['horas_extras_100_feriado'] += he_dobra / 60` |
+| AUS-01 | `app/ponto/tests/test_inventario_ausencia.py:37` | `app/ponto/motor_calculo_v2.py:3596` → `:3773` | `dsr_ok = not faltas` |
+| AUS-02 | `app/ponto/tests/test_inventario_ausencia.py:55` | `app/ponto/services/dia_pago.py:396` → `:431` | `abono[_k] = abono.get(_k, 0.0) + (_pv - _coberto)` |
+| AUS-04 | `app/ponto/tests/test_inventario_ausencia.py:92` | `app/ponto/services/dia_pago.py:193` → `:296` | `L['horas_atraso'] += max((m or 0) - usa, 0) / 60` |
+| AUS-05 | `app/ponto/tests/test_inventario_ausencia.py:111` | `app/ponto/services/dia_pago.py:346` → `:378` | `detalhe=det, furo_apurado=(None if _furos is None else d in _furos),` |
+| AUS-10 | `app/ponto/tests/test_inventario_ausencia.py:231` | `app/ponto/services/dia_pago.py:396` → `:431` | `abono[_k] = abono.get(_k, 0.0) + (_pv - _coberto)` |
+| CMP-01 | `app/folha/tests/test_inventario_competencia.py:176` | `app/ponto/janelas.py:15` → `:26` | `corte = max(2, min(28, int(dia_corte)))` |
+| CMP-02 | `app/folha/tests/test_inventario_competencia.py:195` | `app/folha/export.py:443` → `:457` | `('hora_extra_feriado_diurna', _fer_diurna),` |
+| CMP-04 | `app/folha/tests/test_inventario_competencia.py:255` | `app/ponto/motor_calculo_v2.py:3603` → `:3780` | `resultado.semanas_dsr_ok += 1` |
+| CMP-05 | `app/folha/tests/test_inventario_competencia.py:272` | `app/ponto/motor_calculo_v2.py:3811` → `:3925` | `CICLOS_FERIADO_SIMPLES = frozenset({'12x36'})` |
+| CMP-07 | `app/folha/tests/test_inventario_competencia.py:301` | `app/ponto/motor_calculo_v2.py:961` → `:987` | `def _dia_do_turno(self, batidas, data_ini, data_fim, tipo_escala, escala_colaborador, colaborador_id, turnos=None):` |
+| CMP-08 | `app/folha/tests/test_inventario_competencia.py:309` | `app/ponto/motor_calculo_v2.py:961` → `:987` | `def _dia_do_turno(self, batidas, data_ini, data_fim, tipo_escala, escala_colaborador, colaborador_id, turnos=None):` |
+| CMP-09 | `app/folha/tests/test_inventario_competencia.py:318` | `app/ponto/motor_calculo_v2.py:3593` → `:3787` | `dias_trab = len({` |
+| CMP-10 | `app/folha/tests/test_inventario_competencia.py:352` | `app/ponto/motor_calculo_v2.py:3593` → `:3787` | `dias_trab = len({` |
+| CMP-11 | `app/folha/tests/test_inventario_competencia.py:390` | `app/ponto/motor_calculo_v2.py:3593` → `:3787` | `dias_trab = len({` |
+| CMP-12 | `app/folha/tests/test_inventario_competencia.py:430` | `app/folha/export.py:875` → `:974` | `if sai_pela_rescisao(colab, _fim_cj):` |
+| CMP-13 | `app/folha/tests/test_inventario_competencia.py:495` | `app/folha/export.py:875` → `:974` | `if sai_pela_rescisao(colab, _fim_cj):` |
+| CMP-14 | `app/folha/tests/test_inventario_competencia.py:542` | `app/folha/export.py:875` → `:974` | `if sai_pela_rescisao(colab, _fim_cj):` |
+| CMP-14-DSR | `app/folha/tests/test_inventario_competencia.py:562` | `app/ponto/motor_calculo_v2.py:3603` → `:3773` | `dsr_ok = not faltas` |
+| FOL-01 | `app/folha/tests/test_inventario_folha.py:134` | `app/folha/export.py:439` → `:419` | `def eventos_do_fechamento(fech, tipo_ciclo=None, feriado_12x36_em_dobra=False):` |
+| FOL-02 | `app/folha/tests/test_inventario_folha.py:150` | `app/folha/export.py:441` → `:455` | `('hora_extra_diurna', float(fech.horas_extras_50)),` |
+| FOL-03 | `app/folha/tests/test_inventario_folha.py:163` | `app/folha/export.py:446` → `:460` | `('folga_trabalhada_diurna', float(getattr(fech, 'horas_folga_trabalhada', 0) or 0)),` |
+| FOL-04 | `app/folha/tests/test_inventario_folha.py:179` | `app/folha/export.py:443` → `:457` | `('hora_extra_feriado_diurna', _fer_diurna),` |
+| FOL-06 | `app/folha/tests/test_inventario_folha.py:208` | `app/ponto/motor_calculo_v2.py:3603` → `:3780` | `resultado.semanas_dsr_ok += 1` |
+| FOL-08 | `app/folha/tests/test_inventario_folha.py:242` | `app/folha/export.py:752` → `:215` | `def montar_bloco_falta(matricula, comp, datas, cod_sistema, rub_codigo, rub_tipo):` |
+| FOL-10 | `app/folha/tests/test_inventario_folha.py:271` | `app/folha/export.py:739` → `:419` | `def eventos_do_fechamento(fech, tipo_ciclo=None, feriado_12x36_em_dobra=False):` |
+| FOL-11 | `app/folha/tests/test_inventario_folha.py:294` | `app/ponto/janelas.py:15` → `:26` | `corte = max(2, min(28, int(dia_corte)))` |
+| FOL-13 | `app/folha/tests/test_inventario_folha.py:335` | `app/folha/export.py:525` → `:565` | `return ('\r\n'.join(linhas) + '\r\n') if linhas else ''` |
+
+**Achados no BACKLOG.** ESC-09 (`app/ponto/tests/test_inventario_escala.py:354`) e ESC-09-HE50 (`app/ponto/tests/test_inventario_escala.py:385`) apontam para `A4-FILA-TEXTO` em `app/docs/BACKLOG.md:2097`. A entrada `INTERJORNADA-ALERTA`, nomeada pela FILA, está em `app/docs/BACKLOG.md:2118`. `app/docs/FILA.md:23`, `app/docs/FILA.md:41`.
+
+**RED e mutante.** Na base `050071d4f`, os dois selos de host falharam pela linha em branco de ESC-04. Com o patch, os oito casos da classe `Inventario` passaram. O mutante em memória repôs somente `turnos.py:2971` em ESC-04. O censo voltou a falhar na asserção de linha não vazia e o gerador voltou a rejeitar a nascente como inválida. Os selos verificam a presença de conteúdo. A correspondência de cada trecho com o enunciado foi conferida por leitura, conforme a tabela. `app/ponto/tests/test_inventario_escala.py:254`, `app/folha/tests/_inventario_c3_mutantes.py:122`, `bin/gerar_inventario.py:253`, `bin/tests/test_grade_fonte_em_dados.py:733`, `bin/tests/test_grade_fonte_em_dados.py:835`.
+
+Suite inteira e certificação pelo Code e pelo opus final [nao verificado]. [nao verificado]
+
+## 05/12 18:53 · sessao 040105231d6b · RAZAO-DA-SOBRA · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: tornar o selo independente do estado da esteira | onde: bin/tests/test_alarme_conta_fato.sh:37  
+leis lidas: L-001 `app/docs/LEIS.md:59`, L-003 `app/docs/LEIS.md:61`, L-105 `app/docs/LEIS.md:131`
+
+**1. O que o selo mede e por que deu `?` na c32.** O selo exige que a primeira linha do alarme tenha `minutos_sem_fatia_fabricada=<número>`. Também procura no código a leitura de `cadeia.done`, o uso do vigia e o filtro `rc=0`. O caso temporário de três horas compara `rc=0` com `rc=1` em Python duplicado dentro do selo. Ele roda depois da chamada real e o cenário de reimpressão só confere o texto de um log simulado. `bin/tests/test_alarme_conta_fato.sh:27–40`, `bin/tests/test_alarme_conta_fato.sh:42–74`
+
+O alarme importa o vigia e procura `.esteira/` sob `/home/ronald/saas-hasner`, caminho absoluto fixo. A bateria monta a candidata em modo somente leitura sobre esse caminho e usa um `/tmp` isolado, onde o vigia procura a trava de uma fatia viva. A cópia c32 examinada não tem `.esteira/`, que é estado de execução ignorado pelo Git. Sem fatia viva nem `cadeia.done` válido, o alarme imprime `?` e retorna `0`. A exigência de um número é que deixa o selo vermelho. `bin/suite_impacto_host.sh:26–54`, `app/core/esteira_vigia.py:690–701`, `.gitignore:56–63`, `bin/alarme_sem_fatia.sh:38–76`, `bin/tests/test_alarme_conta_fato.sh:36–40`
+
+**2. Na main, o mesmo selo fica vermelho nas mesmas condições.** Comparei o diff da c32 contra a base e os arquivos das duas cópias. Selo, alarme, vigia e executor dos selos são idênticos, e a cópia da main também está sem `.esteira/`. O resultado da main é deduzido pela leitura. Execução na main e estado da esteira viva [nao verificado]. No anexo, o mapa ausente ou ilegível seleciona `INTEIRA`, e a falha da bateria encerra a volta antes do Django. `bin/tests/test_alarme_conta_fato.sh:23–40`, `bin/alarme_sem_fatia.sh:38–76`, `bin/suite_impacto_host.sh:36–54`, `red_suite.log:1–5`, `bin/suite_impacto.py:267–284`, `bin/suite.sh:271–277`
+
+**3. A cura é de instrumento.** Mudar `bin/tests/test_alarme_conta_fato.sh` para chamar o alarme real com os dados temporários que o selo já prepara, cobrindo `rc=0`, `rc=1` e ausência de carimbo, com valor numérico ou `?` conforme o caso. Para permitir essa chamada, mudar `bin/alarme_sem_fatia.sh` para aceitar uma raiz de estado explícita, com o caminho operacional atual como padrão. A correção fica em `bin/`. `bin/tests/test_alarme_conta_fato.sh:36–65`, `bin/alarme_sem_fatia.sh:38–76`, `app/docs/LEIS.md:61`, `app/docs/LEIS.md:131`
 
 ## 05/12 18:48 · sessao 7abd5cfd8d51 · OS6-BOTAO-DO-DIA · construtor · origem=Code
 
@@ -420,54 +512,4 @@ A saída anexada confirma a omissão nessa chamada. O `rc=3` é explicado pelas 
 
 **Outras obras hoje.** O mesmo critério omite uma obra que passe pelos filtros iniciais, tenha `pouso da <ID>` como trava, encontre ao menos um alvo sem linha reconhecida como fechada no bloco OBRAS e não tenha nenhuma citação de volta comprovadamente superada. Isso se aplica mesmo quando o pouso do alvo consta no RELATO. Quais outras obras cumprem esse critério hoje fica [nao verificado]. `bin/rc_sem_colher.py:458`, `bin/rc_sem_colher.py:462`, `bin/rc_sem_colher.py:477`, `bin/rc_sem_colher.py:485`.
 
-## 05/12 17:40 · sessao 6140e8d56440 · RAZAO-DA-SOBRA · construtor · origem=Code
-
-A triagem atribuiu **10 das 11 falhas à obra**. A c31 corrige oito em fixtures e selos. As outras duas somem com a regeração de `ARQUITETURA.mmd` e `MAPA.md`, como conferido em memória com o resolvedor de rotas substituído. A falha `Chromium encerrou (0)` já estava registrada na base e ficou fora da cura. [Tabela das 11 falhas](/home/ronald/wt-codex-razao-da-sobra-173020/app/r.md:8)
-
-Passaram **87 testes sem banco** e o teste isolado de restauração. Os mutantes em memória omitiram o comparador do gravado, removeram a passagem de `pautas_dp` na VOLTA e forçaram um `UPDATE` para uma linha ausente. Os três produziram os vermelhos esperados. [Evidência dos testes e mutantes](/home/ronald/wt-codex-razao-da-sobra-173020/app/r.md:38) [nao verificado]
-
-Os controles da pista são retirar o vínculo do remetente de TI, suprimir o callback serializado e voltar a contar as pautas antes do recálculo. A execução desses controles, a regeração oficial e a suíte inteira da c31 estão **[nao verificado]**. [Controles da pista](/home/ronald/wt-codex-razao-da-sobra-173020/app/r.md:42) [nao verificado]
-
-A mensagem para o commit está em [msg_c31.txt](/home/ronald/wt-codex-razao-da-sobra-173020/app/msg_c31.txt:1). [nao verificado]
-
-## 05/12 17:35 · sessao 0019ce367cfa · OS6-BOTAO-DO-DIA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code roda o recorte pendente com Django e Node.js e encaminha ao opus verificador | onde: app/core/tests/test_medida_turno_do_par.py:258
-leis lidas: LEI-AKITA (CLAUDE.md:8), zonas invioláveis (CLAUDE.md:118), cláusula pétrea (CLAUDE.md:239), L-126 (app/docs/LEIS.md:147), RED-CERTO (app/docs/PROMPTS.md:3225), CODEX-FAZ-TUDO (app/docs/PROMPTS.md:3258), WRAPPER-JA (app/docs/PROMPTS.md:3265).
-
-Resolvi o conflito e gerei `CONTAGENS_REGISTRADAS` chamando `m.censo(_app())` e `_ocorrencias` do próprio selo. A medição deu **9 pares e 9 ocorrências** de pareadores e **74 pares e 134 ocorrências** de derivações de dia. O selo mediu A1=6, A2=15, B1=71, B2=192 e três sítios nomeados. Nenhum par contado era novo ou superou ambos os lados. A varredura de `app/` e `bin/` encontrou zero marcadores de conflito. `app/core/medida_turno_do_par.py:447`, `app/core/tests/test_medida_turno_do_par.py:21`, `app/core/tests/test_medida_turno_do_par.py:258`, `app/core/tests/test_medida_turno_do_par.py:576`.
-
-As seis diferenças abaixo explicam as 134 ocorrências medidas frente às 120 do lado da obra. Cada valor medido coincide com o da main.
-
-| Sítio B1 | Obra | Main e c18 | Registro |
-|---|---:|---:|---|
-| `autoridade_do_periodo` | 2 | 4 | `app/core/tests/test_medida_turno_do_par.py:325` |
-| `_so_a_data` | 1 | 2 | `app/core/tests/test_medida_turno_do_par.py:326` |
-| `recalcular_fechamento_mes` | 8 | 14 | `app/core/tests/test_medida_turno_do_par.py:328` |
-| `diff_extrato_parcial.Command._antes` | 6 | 7 | `app/core/tests/test_medida_turno_do_par.py:339` |
-| `diff_extrato_parcial.Command.handle` | 3 | 6 | `app/core/tests/test_medida_turno_do_par.py:340` |
-| `extrato_parcial` | 2 | 3 | `app/core/tests/test_medida_turno_do_par.py:341` |
-
-**Testes locais** [nao verificado]
-
-- **Catraca**. Os 43 testes passaram pelo roteiro em memória documentado no selo. Repeti cinco verificações no arquivo final. O mutante que deduplica ocorrências na mesma linha fez falhar a comparação do registro e os dois subcasos de chamadas B1 na mesma linha. `app/core/tests/test_medida_turno_do_par.py:35`, `app/core/tests/test_medida_turno_do_par.py:590`, `app/core/tests/test_medida_turno_do_par.py:611`, `app/core/medida_turno_do_par.py:228`.
-- **Folha**. Os sete módulos `test_os6_*.py` registraram `Ran 108` e `OK (skipped=4)`. Três skips vieram da falta de Node.js e um da falta do renderizador Django. `app/folha/tests/test_os6_botao_do_dia_c6.py:262`, `app/folha/tests/test_os6_botao_do_dia_c6.py:345`.
-- **Cartão c17 e grade F1-a**. `nao rodei` as suítes completas porque `django.template` está indisponível. Rodei isoladamente o RED do Resolver dia, substituindo em memória a inicialização do renderizador que esse teste não usa. Passou na c18 e falhou por publicar `acao='validar_hora'` sob pendência administrativa com cada mutante: retirar a pendência da guarda compartilhada ou retirar a consulta à guarda no Resolver dia. `app/chamados/tests/test_botao_do_dia_c17.py:5`, `app/ponto/tests/test_resolver_f1a_grade.py:23`, `app/ponto/tests/test_resolver_f1a_grade.py:167`, `app/chamados/services/fio.py:381`, `app/colaboradores/services/calendario.py:129`.
-
-**RED-CERTO da c17**. O anexo fornecido registra cinco falhas na base e zero na c17. Restaurar a lista própria do cartão derrubou quatro subcasos. Ignorar a pendência administrativa na guarda derrubou três casos. Liberar `invalida` derrubou os dois subcasos de resposta inválida. Omitir a guarda no Resolver dia derrubou seu RED. A renderização do cartão na c18 fica [nao verificado]. `placar.txt:1`, `placar.txt:7`, `placar.txt:8`, `placar.txt:13`, `placar.txt:17`, `placar.txt:20`.
-
-Mensagem de commit em [app/msg_c18.txt:1](/home/ronald/wt-codex-os6-botao-do-dia-172557/app/msg_c18.txt:1). Este texto é o conteúdo do `r.md` para captura pelo wrapper. `bin/codex_pergunta.sh:1078`, `bin/codex_pergunta.sh:1097`.
-
-## 05/12 17:32 · sessao dbda28816659 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-Entreguei a c22. Na frota sem recálculo, o evento agora leva a folga reescrita ao cartório antes de o reconciliador ler a lavra. Na edição humana, reescrevi o teste para exigir que `trabalhou/admin` prevaleça e o chamado siga em análise. [reconciliador.py:1585](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/chamados/reconciliador.py:1585) · [test_e2_celula_regenerada_reavalia.py:309](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/chamados/tests/test_e2_celula_regenerada_reavalia.py:309) [nao verificado]
-
-Os dois ramos do cartório passam pelo mesmo carregador. O censo AST passou de 2 para 3 chamadas explícitas, com 3 entradas na lista nominal. A contagem legada lê `qs_na_fila`, e a função passada ao recorte captura `vivos` na iteração, corrigindo a origem do B023. [cartorio.py:1225](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/ponto/services/cartorio.py:1225) · [cartorio.py:1607](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/ponto/services/cartorio.py:1607) · [cartorio.py:2202](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/ponto/services/cartorio.py:2202) [nao verificado]
-
-**Verificação local.** Passaram 90 testes sem banco e 22 checagens AST. Os três mutantes falharam por asserção ao retirar, respectivamente, a entrega ao cartório, o carregador de cadastro e a leitura da fila. [mut_c22.json:1](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/mut_c22.json:1) [nao verificado]
-
-A suíte Django e o Ruff ficam **[nao verificado]** neste host. As duas falhas de diagrama ficam com a sessão. A certificação cabe ao Code e ao Opus final. [manage.py:11](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/manage.py:11) · [test_contract_esmeril.py:22](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/core/tests/test_contract_esmeril.py:22) · [test_selo_diagrama_do_codigo.py:46](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/core/tests/test_selo_diagrama_do_codigo.py:46) [nao verificado]
-
-[Relato da volta](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/r.md) · [msg_c22.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/msg_c22.txt:1)
-
-_10722 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10725 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
