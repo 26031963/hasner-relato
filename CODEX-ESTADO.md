@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 22:54** · publicado em **04/12/2026 22:57** (UTC-3)
+> Ultima resposta processada: **04/12/2026 23:03** · publicado em **04/12/2026 23:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 23:03 · sessao be89860249ee · SUITE-POR-IMPACTO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | proximo: cobrir as saídas sem recibo, fechar o recorte final e corrigir a contagem do ESTADO | onde: bin/suite.sh:871, bin/suite.sh:339, bin/suite_impacto_estado.py:78  
+leis lidas: SUITE-IMPACTO-EFEITO-0412-2235 em `app/docs/PROMPTS.md:3515`, SUITE-POR-IMPACTO-JA-0412-0720 em `app/docs/PROMPTS.md:3471`, TRES-B-0312-2400 em `app/docs/PROMPTS.md:3453`, L-074 e L-123 em `app/docs/LEIS.md:101,144`. Literal do aval fornecido no pedido. Arquivo literal na cópia [nao verificado].
+
+### 1. Saídas e cobertura do recibo
+
+Adotei como rodada o pedido de execução aceito pela validação de uso, incluindo falha de preparação, recusa da rota e espera sem vez. `--seco` fica fora desse conjunto porque sua saída documentada é a prévia do comando. Com `--volta`, o seco ainda pode executar os selos de host antes de imprimir a prévia. `app/docs/PROMPTS.md:3515`, `bin/suite.sh:23–35,258–280,357–364`, `bin/suite_impacto.py:267–290`.
+
+| Saída | Grava hoje? | Deveria? |
+|---|---|---|
+| `--help` rc 0, `--limpa-montagens` rc 0/1/2 | Não. `bin/suite.sh:97–104,212` | Não. São modos de ajuda e manutenção. `bin/suite.sh:49,97–104,212` |
+| Uso inválido rc 2, incluindo argumentos, flags extras, combinações inválidas de `--volta`, label inválido e inteira sem motivo | Não. `bin/suite.sh:196–214,254–260,289–290,339–354` | Não. A validação rejeita o pedido antes do encaminhamento. `bin/suite.sh:293–300,357–398` |
+| Falha ao ler `LABELS` rc 1, `mktemp` da decisão rc 3, seletor ou selos falham ou voltam sem label rc 1 | Não. `bin/suite.sh:224–225,261–286` | Sim, como pedido interrompido na preparação. `app/docs/PROMPTS.md:3515`, `bin/suite.sh:224–225,261–286` |
+| `--seco` rc 0 | Não. Sai antes dos dois pontos de gravação. `bin/suite.sh:357–368,864–867,989–995` | Não, pelo critério acima. A saída é uma prévia. `bin/suite.sh:29,357–363` |
+| `--dir` sem `app/` rc 1, cópia recusada rc 2, pouso chamado pelo script de outra raiz rc 3 | Não. `bin/suite.sh:394–398,850–856` | Sim, como recusa de um pedido de execução. `app/docs/PROMPTS.md:3515`, `bin/suite.sh:394–398,850–856` |
+| Pista encerra a chamada com êxito, vermelho, outro rc do job, pouso sujo rc 3 ou `ERRO-INFRA` rc 71, inclusive falha na limpeza das provas | Tenta gravar o rc final. O `75` remoto que chega à normalização de recorte/pre-opus sai e é gravado como `1`. `bin/suite.sh:444–449,612–616,824–867` | Sim. A tradução deve preservar a distinção entre a situação remota e o rc devolvido ao chamador se o recibo for usado para medir execução. `app/docs/PROMPTS.md:3515`, `bin/suite.sh:424,844–867` |
+| Pista encaminha à VM, inclusive pedido sem ID com alternativa esgotada | Sem recibo intermediário. A VM grava se atingir seu final. Em pouso, a recusa de fallback cai no final da pista. `bin/suite.sh:433–443,671–690,861–877,991–995` | Um recibo final por chamada. Se o pouso abriu dois jobs em hosts diferentes, só o último fica representado no TSV, pois a nova tentativa zera job e log. `bin/suite.sh:671–687,693–712,864–867` |
+| ACORDA sem execução comprovada rc 71 | Não. Pode passar pelo ramo que marca `_RP_VM` e sair antes da VM. O rc 71 de cópia suja retornado pela própria rota segue o caminho que grava. `bin/suite.sh:433–443,604–607,863–872` | Sim, nos dois casos. `app/docs/PROMPTS.md:3515`, `bin/suite.sh:604–607,869–872` |
+| Preparação da VM falha no env-file ou na montagem rc 1, ou na imagem, nas camadas ou no `mktemp` do rc rc 3 | Não. `bin/suite.sh:874–889,916–922,947–949` | Sim, sem medida de testes. `app/docs/PROMPTS.md:3515`, `bin/suite.sh:366–385` |
+| VM chega ao final, inclusive rc 0, rc diferente de zero, rc 75 da trava e rc 2/3 de `--na-vez` | Tenta gravar o rc recolhido. `--na-vez` é o filho e sai sem gravar por conta própria. `bin/trava_teste.sh:35–42`, `bin/suite.sh:162–184,926–936,984–995` | Sim, uma vez no chamador. Para `75` da trava, a medida fica ausente. `bin/trava_teste.sh:35–42`, `bin/suite.sh:380–385,989–995` |
+
+Mesmo onde a tabela diz “tenta”, `SUITE_RAIZ_VIVA` vazia pula o append, e falha de abertura, lock ou escrita deixa o rc da chamada seguir. Logo, o rc por si só não comprova a presença do recibo. `bin/suite.sh:368–389,864–867,989–995`.
+
+### 2. Raiz, escritor e compatibilidade
+
+- **Raiz.** Com os recursos desta cópia, `--dir` aponta a árvore sob teste e o escritor usa `/home/ronald/saas-hasner/logs/suites.log`. Na rota pista, o chamador coleta o log por SSH e faz o append no próprio host. A unit versionada chama `relato.sh` na viva, que passa essa raiz ao gerador e ao leitor. Um leitor chamado com a raiz da candidata procura o arquivo na candidata. Se alguém chamar `suite.sh` diretamente em outro host, a configuração é um caminho absoluto local. Montagem compartilhada, permissões e publicação efetiva [nao verificado]. `bin/recursos.sh:105–106`, `bin/suite.sh:37–42,199–200,368–371,792–797,864–867`, `bin/hasner-relato.service:12–15`, `bin/relato.sh:22,49`, `bin/gerar_estado.py:323–324`, `bin/suite_impacto_estado.py:36–39,85–89`.
+- **Escritor.** Na cópia, o append operacional encontrado é `_grava_recibo`; o teste escreve também um fixture isolado. O relato histórico cita `trava_teste.sh` como escritor anterior. O `trava_teste.sh` desta cópia só registra o ocupante da trava e executa o comando. As provas temporárias de pista e as capturas da VM alimentam o mesmo TSV operacional. Outros escritores em implantação [nao verificado]. `bin/suite.sh:368–389,445–449,717–719,952–955,989–993`, `bin/tests/test_suite_impacto.py:898–914`, `app/docs/RELATO.md:7500,7503`, `bin/trava_teste.sh:21–42`.
+- **Compatibilidade.** O leitor novo aceita as cinco colunas do contrato anterior e completa a medida com `-`. O leitor antigo exige cinco campos e rejeita a primeira linha nova de nove. Uma linha antiga e uma nova com a mesma chave `(executor, job)` divergem, ainda que as primeiras cinco colunas coincidam. Reproduzi esse caso em memória. O formato histórico descrito no RELATO tem `início, fim, quem, escopo, rc` e não satisfaz o campo `executor` do leitor atual. O conteúdo de linhas já gravadas em produção [nao verificado]. `bin/suite_impacto_estado.py:55–79`, `delta.diff, bin/suite_impacto_estado.py:48–51 na base`, `app/docs/RELATO.md:7503`.
+
+### 3. Escopo, `Ran` e efeito no ESTADO
+
+- **O caso comum distingue os três.** Um `--only` parcial vira `recorte`. Um `--volta` parcial vira `selecao` com a linha `mapa=…`. Quando o seletor devolve `INTEIRA`, o recibo guarda `inteira` com `INTEIRA <- …`. Há uma exceção de registro: se a lista de impacto cobre todos os módulos, o script troca a execução pela inteira padrão, mas o motivo ainda vem de `mapa=…`. O escopo fica `inteira`; o texto omite a razão da troca. `bin/suite.sh:267–286,316–345,372–376`, `bin/tests/test_suite_impacto.py:738–745,851–885`.
+- **Bloqueio da inteira final.** `--volta --motivo 'pre-opus DEMO'` força inteira, e o certificador de pouso na pista confere labels e filtros. A porta direta tem outro caminho. Em uma sonda em memória com o trecho de parsing e guarda, `--seco --motivo 'pre-opus DEMO' --only core` saiu `0` e mostrou apenas `core`. Com `-- -k alheia`, também saiu `0` e mostrou todas as labels mais o filtro, combinação que `_suite_inteira` classifica como `inteira`. Sem `--dir`, `--motivo 'pouso DEMO' --only core` também passa pela guarda e o caminho sem seco segue para a VM. Com `--dir`, o ramo de pouso fora da inteira certificável chama `_rota_vm`. Isso deixa caminho direto para substituir a inteira por recorte. `bin/suite.sh:238–260,267–275,316–363,433–443,848–872,926–936`, `bin/pista_certifica.sh:82–111`, `app/docs/PROMPTS.md:3453,3515`.
+- **`Ran` vem do texto capturado.** O escritor extrai `N` e duração da última linha que casa com `Ran N test(s) in Ts`. Na pista lê o `log` do job após as checagens. Na VM concatena stdout e stderr nessa ordem, então dois resumos em canais diferentes são resolvidos pela ordem dos arquivos, que pode diferir da ordem de emissão. Se a captura cair em `/dev/null` ou a pista rejeitar a prova antes de atribuir `_RP_LOG`, pode sair `-`. `bin/suite.sh:378–385,792–825,952–955,989–991`.
+- **Bloqueio da métrica.** O leitor valida `rc` e o descarta antes da agregação. Em memória, uma janela com um pouso e só um recibo `inteira`, rc `75`, sem `Ran`, publicou `1.00 (1 inteiras / 1 pousos), testes: nao sei`. O fixture atual de rc 75 é `recorte`, categoria que a métrica já ignora. Ao completar a cobertura dos recibos, o ESTADO precisa distinguir pedido sem execução de suite observada e continuar contando as vermelhas que efetivamente rodaram. `bin/suite_impacto_estado.py:15–33,65–81`, `bin/tests/test_suite_impacto.py:922–935`, `bin/trava_teste.sh:35–42`.
+
+### 4. Concorrência e RED
+
+- **Concorrência.** Pista e VM que abrem o mesmo arquivo pelo escritor atual não intercalam suas linhas. O `printf` roda sob `flock -x` no descritor de append, e o leitor novo usa `LOCK_SH` durante a leitura. Isso depende de ambos abrirem o mesmo inode e seguirem o lock. O comportamento no filesystem da implantação [nao verificado]. `bin/suite.sh:368–389,864–867,989–995`, `bin/suite_impacto_estado.py:55–58`.
+- **RED.** O placar fornecido mostra cura `0`, base `1` e os três mutantes `1`. As edições exatas dos mutantes [nao verificado]. Os asserts cobrem VM vermelha com `Ran`, inteira por template e pista3 verde com seleção. Um mutante que só grave pista em `rc=0` e VM em `rc=0/1` preservaria esses três casos, mas perderia `71` e `75`. Outro poderia usar o numerador do mapa como `Ran` só na pista e passar no golden, pois lá ambos são `1`. Para distingui-los, o caso de pista deve apresentar, por exemplo, mapa `1/2`, `espera` com cabeçalho, imagem e `oom=0` sem linha `Ran`, e `log` com `Ran 7 tests in 0.123s`, exigindo `7` no TSV. Isso testa a origem da medida além do valor coincidente. `red_placar.txt:1–2` (anexo), `bin/tests/test_suite_impacto.py:840–885,922–935`, `bin/suite.sh:785–789,815–825`.
+
+## 04/12 23:01 · sessao e4eb05d1cc2e · RESOLVER-F1 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar os testes e o mutante para verificacao do opus | onde: app/core/tests/test_medida_turno_do_par.py:375  
+leis lidas: LEI-AKITA (`CLAUDE.md:8`), L-117 (`app/docs/LEIS.md:138`), L-123 (`app/docs/LEIS.md:144`), L-126 (`app/docs/LEIS.md:147`), RED-CERTO (`app/docs/PROMPTS.md:3225`).
+
+Registrei `medir_ramo_slot_celula.py::Command.handle` em `B2_menos_B1`. O `localdate(agora)` extrai o dia civil da foto avulsa, em transação somente leitura. `medir_passivo_slot_celula` lê a data gravada e fica fora desse critério. `app/core/tests/test_medida_turno_do_par.py:375`, `app/core/medida_turno_do_par.py:217`, `app/chamados/management/commands/medir_ramo_slot_celula.py:265`, `app/chamados/management/commands/medir_passivo_slot_celula.py:48`.
+
+Conferi a catraca e o contrato de crons por leitura. A entrada corresponde ao sítio publicado, e o comando tem casa em `FORA_DE_PIPELINE`. Execução e certificação [nao verificado]. `app/core/tests/test_medida_turno_do_par.py:575`, `app/chamados/tests/test_contract_crons.py:220`, `app/config/crons.py:775`.
+
+**RED e mutante.** O anexo registra a falha na igualdade de `CLASSIFICAR`. Apagar somente a entrada nova deve reproduzir a falha, pois o censo continua publicando o sítio. `falha_c9c.txt:7994`, `app/core/tests/test_medida_turno_do_par.py:375`, `app/core/medida_turno_do_par.py:432`.
+
+Entreguei o [r.md](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:1) e a [mensagem de commit com LEI-AKITA](/home/ronald/wt-codex-resolver-f1-124621/app/msg_c9d.txt:9). [nao verificado]
 
 ## 04/12 22:54 · sessao ad4b5861d2c5 · REMEDE-FIM-DE-FESTA-0412 · leitura · origem=Code
 
@@ -955,80 +1010,4 @@ leis lidas: LEI-AKITA 1 e 5 (CLAUDE.md:11, CLAUDE.md:22), L-070 e L-074 (app/doc
 
 Com a c22 recomposta sobre `54f9b267e`, o próximo run é a inteira pre-opus. Resultado pós-c22 [nao verificado]. `.claude/skills/suite-e-pistas/SKILL.md:11`.
 
-## 04/12 22:00 · sessao 8eb097aa7ea4 · TELA-LINK-CALENDARIO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code validar o RED de renderização e rodar a suíte | onde: app/core/tests/test_selo_volta_ao_contexto.py:684  
-leis lidas: LEI-AKITA 2 e 11 (`CLAUDE.md:14`, `CLAUDE.md:35`), L-126 (`app/docs/LEIS.md:147`), juiz único e aval TELA-LINK-CALENDARIO (`app/docs/CORTES.md:663`, `app/docs/PROMPTS.md:3484`), RED-CERTO (`app/docs/PROMPTS.md:3258`, `app/docs/PROMPTS.md:3265`). CINCO-RESPOSTAS item 4 conforme o brief, íntegra [nao verificado].
-
-O partial publica `CHAVES_PERIODO_VOLTA` em `data-chaves-periodo`, e o JavaScript lê o atributo ao montar o envelope. O censo encontrou um único literal restante, na declaração canônica. A entrega está em `app/msg_c8.txt:3`. `app/core/templatetags/nav_extras.py:56`, `app/templates/core/_posicao_volta.html:81`, `app/r.md:5`.
-
-- **Mutante do selo.** Repor o array literal no JavaScript derrubou o selo pela mesma asserção que falhou na base `4289e7ef3`. Com a cura, passaram os 14 testes locais selecionados. `app/templates/core/_posicao_volta.html:81`, `app/core/tests/test_selo_volta_ao_contexto.py:699`, `app/r.md:18`.
-- **Mutante da tag.** Devolver JSON de uma lista fixa fez a sonda isolada perder `trimestre` quando a constante foi estendida. A falta de `django.template` impediu a execução do teste de renderização. RED, mutante pelo renderizador, Chromium e suíte inteira [nao verificado]. `app/core/tests/test_selo_volta_ao_contexto.py:684`, `app/r.md:19`, `app/r.md:20`.
-
-## 04/12 21:59 · sessao 278e5a38e7fc · REMEDE-FIM-DE-FESTA-0412 · sonda · origem=Code
-
-RESUMO: achado | proximo: encaminhar os achados de ESTRUTURA à fila 1 | onde: app/ponto/management/commands/e6_oraculo.py:430  
-leis lidas: L-002 (app/docs/LEIS.md:60), L-099 (app/docs/LEIS.md:122), L-114 (app/docs/LEIS.md:154), CODEX-SONDA-LEITURA (bin/codex_pergunta.sh:21), CODEX-FECHA-A-VOLTA-VIVA (.claude/skills/codex-e-agentes/SKILL.md:59)
-
-No dado fornecido, o único retorno exibido é `rc_sombra=0`. A conferência com o registro original fica [nao verificado].
-
-```text
-sonda_leitura: script.py [2d718b8e62681024] no cpuset 4-7, lendo sombra como leitor (LEITURA)
-
-AUTORIDADE {'dia_sem_lavratura_no_espelho': 9279, 'dias_comparados': 7811, 'bate_ate_10min': 7456, 'dia_batida_impar': 400, 'diverge_acima_60': 270, 'dono_BATIDA': 245, 'impar_que_DIVERGE': 254, 'impar_no_conjunto_do_dia': 249, 'impar_dentro_da_faixa': 216, 'dia_isento_ou_ausencia': 1734, 'e6_zero_esp_trabalho': 23, 'dono_CADASTRO': 73, 'esp_zero_e6_trabalho': 41, 'impar_FORA_da_faixa': 38, 'dia_sem_trabalho_ambos': 147, 'impar_que_BATE': 146, 'dono_ESTRUTURA': 37, 'esp_desconta_janela_declarada': 280, 'diverge_10_60': 21, 'impar_SO_POR_CORTE_do_oraculo': 5}
-AUTORIDADE erros no espelho: 0
-AUTORIDADE BATE (ate 10 min): 95.5% de 7811 dias comparados
-AUTORIDADE dos que divergem: 216 dentro da faixa piso..teto (indecidivel sem DNA), 38 FORA da faixa (contraditorio)
-AUTORIDADE paridade de quem: 249 com contagem impar no conjunto do dia (falta OU sobra batida), 5 partidos SO pelo corte do proprio oraculo
-AUTORIDADE ESTRUTURA    37 dia-colab     165.1 h   22 colabs   o sistema se contradiz ou calcula errado DADO o cadastro -- fila 1
-AUTORIDADE CADASTRO     73 dia-colab     284.3 h   33 colabs   o DNA nao descreve as batidas -- lista do admin, nao codigo
-AUTORIDADE BATIDA      245 dia-colab    1339.7 h  124 colabs   falta ou sobra batida -- lista do admin, nao codigo
-AUTORIDADE SOMA        355   <- tem de ser igual a soma das classes (355)
-AUTORIDADE colabs com divergencia: 157
-CSV_POR_DONO {'BATIDA': 245, 'CADASTRO': 73, 'ESTRUTURA': 37} TOTAL 355
-CSV_PARIDADE {('IMPAR', 'BATIDA'): 200, ('par', 'CADASTRO'): 21, ('IMPAR', 'CADASTRO'): 52, ('par', 'ESTRUTURA'): 35, ('par', 'BATIDA'): 45, ('IMPAR', 'ESTRUTURA'): 2}
-CAB emp|colab|dia|dono_da_divergencia|esp_min|piso_min|teto_min|dif|classe|paridade|dono_da_paridade|veredito
-ESTRUTURA 4|37|2026-11-14|ESTRUTURA|241|0|0|-241|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
-ESTRUTURA 3|112|2026-10-21|ESTRUTURA|546|838|838|292|diverge_acima_60|par|2|trabalhou |n_batidas=2
-ESTRUTURA 3|112|2026-10-22|ESTRUTURA|541|835|835|294|diverge_acima_60|par|2|trabalhou |n_batidas=2
-ESTRUTURA 3|113|2026-10-30|ESTRUTURA|242|0|0|-242|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
-ESTRUTURA 3|113|2026-11-01|ESTRUTURA|241|0|0|-241|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
-ESTRUTURA 3|114|2026-11-08|ESTRUTURA|439|429|499|-10|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 3|114|2026-11-15|ESTRUTURA|499|440|499|-59|diverge_10_60|par|4|feriado |n_batidas=4
-ESTRUTURA 3|130|2026-10-29|ESTRUTURA|335|672|730|337|diverge_acima_60|par|1|em_aberto |n_batidas=4
-ESTRUTURA 2|200|2026-10-29|ESTRUTURA|180|0|0|-180|e6_zero_esp_trabalho|par|3|em_aberto |n_batidas=0
-ESTRUTURA 2|200|2026-11-02|ESTRUTURA|180|0|0|-180|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
-ESTRUTURA 2|200|2026-11-03|ESTRUTURA|420|598|720|178|diverge_acima_60|par|5|trabalhou |n_batidas=8
-ESTRUTURA 2|220|2026-11-10|ESTRUTURA|337|430|486|93|diverge_acima_60|par|1|em_aberto |n_batidas=4
-ESTRUTURA 2|252|2026-11-09|ESTRUTURA|551|597|610|46|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|252|2026-11-10|ESTRUTURA|551|598|611|47|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|252|2026-11-11|ESTRUTURA|550|598|611|48|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|252|2026-11-13|ESTRUTURA|551|597|611|46|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|252|2026-11-17|ESTRUTURA|553|598|612|45|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|252|2026-11-18|ESTRUTURA|550|596|610|46|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|252|2026-11-19|ESTRUTURA|554|599|613|45|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|296|2026-11-02|ESTRUTURA|345|0|0|-345|e6_zero_esp_trabalho|par|0|trabalhou |n_batidas=0
-ESTRUTURA 2|302|2026-11-20|ESTRUTURA|296|0|0|-296|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
-ESTRUTURA 2|334|2026-11-17|ESTRUTURA|300|682|805|382|diverge_acima_60|par|4|em_aberto |n_batidas=4
-ESTRUTURA 2|382|2026-11-10|ESTRUTURA|418|0|0|-418|e6_zero_esp_trabalho|par|3|trabalhou |n_batidas=0
-ESTRUTURA 2|382|2026-11-11|ESTRUTURA|437|854|949|417|diverge_acima_60|par|5|trabalhou |n_batidas=8
-ESTRUTURA 2|516|2026-10-23|ESTRUTURA|361|0|0|-361|e6_zero_esp_trabalho|par|2|folga |n_batidas=0
-ESTRUTURA 2|727|2026-11-10|ESTRUTURA|307|0|0|-307|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
-ESTRUTURA 2|841|2026-11-16|ESTRUTURA|178|0|0|-178|e6_zero_esp_trabalho|par|2|folga |n_batidas=0
-ESTRUTURA 2|874|2026-10-22|ESTRUTURA|667|383|383|-284|diverge_acima_60|par|3|trabalhou |n_batidas=2
-ESTRUTURA 2|884|2026-11-08|ESTRUTURA|679|699|739|20|diverge_10_60|par|4|rejeitado |n_batidas=4
-ESTRUTURA 3|909|2026-11-11|ESTRUTURA|831|245|374|-586|diverge_acima_60/FORA|IMPAR|CORTE_do_oraculo|em_aberto |n_batidas=4
-ESTRUTURA 2|922|2026-10-29|ESTRUTURA|577|402|478|-175|diverge_acima_60|par|3|trabalhou |n_batidas=4
-ESTRUTURA 2|922|2026-11-01|ESTRUTURA|1382|68|68|-1314|diverge_acima_60|par|4|trabalhou |n_batidas=2
-ESTRUTURA 2|922|2026-11-02|ESTRUTURA|419|282|479|-137|diverge_acima_60/faixa|IMPAR|CORTE_do_oraculo|trabalhou |n_batidas=4
-ESTRUTURA 2|935|2026-11-18|ESTRUTURA|720|160|160|-560|diverge_acima_60|par|2|trabalhou |n_batidas=2
-ESTRUTURA 3|996|2026-10-28|ESTRUTURA|0|580|580|580|esp_zero_e6_trabalho|par|1|folga |n_batidas=2
-ESTRUTURA 3|996|2026-11-10|ESTRUTURA|443|1026|1116|583|diverge_acima_60|par|5|em_aberto |n_batidas=6
-ESTRUTURA 2|1010|2026-11-05|ESTRUTURA|982|687|747|-295|diverge_acima_60|par|3|trabalhou |n_batidas=4
-FIM_LISTA
-E6_COLABS_DIVERGENTES 157
-FIM_SONDA
-rc_sombra=0
-```
-
-_10483 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10485 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
