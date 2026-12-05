@@ -1,7 +1,22 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 23:03** · publicado em **04/12/2026 23:07** (UTC-3)
+> Ultima resposta processada: **04/12/2026 23:13** · publicado em **04/12/2026 23:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 23:13 · sessao 3bcd20e59b68 · CATRACA-SEM-LINHA · construtor · origem=Code
+
+- **C5:** rc **1** antes, com `AttributeError`; rc **0** depois, com o controle verde e o mutante morto por exatamente **1 falha e 0 erros**. O mutante `contagem-c1` troca de **1 para 2** a contagem B1 de `folha/export.py::dias_ferias_com_batida`. [feriado_um_juiz_mutantes.py:663](/home/ronald/wt-codex-catraca-sem-linha-230049/app/ponto/tests/feriado_um_juiz_mutantes.py:663) [r.md:8](/home/ronald/wt-codex-catraca-sem-linha-230049/app/r.md:8)
+- **E3:** o seletor `registro_linha_antiga` agora troca de **1 para 2** a contagem B1 de `ponto/views.py::regularizar_retorno`. Passou de rc **1** por âncora ausente para rc **0**, com **1 falha e 0 erros**. A busca pelos dois roteiros ficou sem referências ao registro antigo. [e3_r3_c12_mutantes.py:32](/home/ronald/wt-codex-catraca-sem-linha-230049/app/chamados/tests/e3_r3_c12_mutantes.py:32) [r.md:9](/home/ronald/wt-codex-catraca-sem-linha-230049/app/r.md:9)
+
+A mensagem de commit está em [msg_c1b.txt:1](/home/ronald/wt-codex-catraca-sem-linha-230049/app/msg_c1b.txt:1). As duas menções em produção seguem pendentes. Suíte inteira e certificação pelo Code e pelo opus verificador [nao verificado]. [r.md:13](/home/ronald/wt-codex-catraca-sem-linha-230049/app/r.md:13) [nao verificado]
+
+## 04/12 23:08 · sessao 1cc957a8ea39 · CATRACA-SEM-LINHA · construtor · origem=Code
+
+A catraca agora congela a contagem AST por `(função, padrão)`. Deslocar ocorrências passa. Uma alta, um par novo ou uma baixa sem registro falham. O censo real confirmou 9 ocorrências em `pareadores` e 121 em `derivacoes_de_dia`. [Catraca](/home/ronald/wt-codex-catraca-sem-linha-230049/app/core/tests/test_medida_turno_do_par.py:559) · [Medição](/home/ronald/wt-codex-catraca-sem-linha-230049/app/r.md:7)
+
+O teste de deslocamento foi o único vermelho na base. Na cura, os **41 testes do módulo passaram**. Os quatro mutantes novos falharam por asserção ao somar posições, fixar a contagem em 1, ignorar a identidade do par ou sobrescrever chamadas repetidas. [RED e recorte](/home/ronald/wt-codex-catraca-sem-linha-230049/app/r.md:11) · [Âncoras dos mutantes](/home/ronald/wt-codex-catraca-sem-linha-230049/app/r.md:20) [nao verificado]
+
+O roteiro avulso `c5_endereco_folha_antigo`, fora do arquivo autorizado, ainda acessa `LINHAS_REGISTRADAS` e retorna `AttributeError`. A suíte inteira fica para a sessão [nao verificado]. [Roteiro C5](/home/ronald/wt-codex-catraca-sem-linha-230049/app/ponto/tests/feriado_um_juiz_mutantes.py:663) · [Mensagem de commit com LEI-AKITA](/home/ronald/wt-codex-catraca-sem-linha-230049/app/msg_c1.txt:4) [nao verificado]
 
 ## 04/12 23:03 · sessao be89860249ee · SUITE-POR-IMPACTO · verificador · origem=Code
 
@@ -863,151 +878,4 @@ Na sobreposição do PDF, preservei o recorte exato da main até o último dia e
 
 O recorte funcional sem banco passou **90 testes**. Na prova adicional do crédito do Art. 62, retirar o ramo que publica os créditos fez o PDF devolver `[]` em vez de `['08:00']`. Suíte inteira, renderização Django e certificação pelo Code e pelo opus [nao verificado]. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:98`, `app/relatorios/tests/test_ramo2_c15_pdf.py:74`, `.claude/skills/suite-e-pistas/SKILL.md:11`
 
-## 04/12 22:10 · sessao 744fc1610414 · REMEDE-FIM-DE-FESTA-0412 · leitura · origem=Code
-
-RESUMO: achado 65 | proximo: encaminhar a lista por obra dona pela L-099 | onde: r1_dono_20261204.txt:10  
-leis lidas: L-032 (`app/docs/LEIS.md:80`), L-085 (`app/docs/LEIS.md:117`), L-099 (`app/docs/LEIS.md:122`), L-114 (`app/docs/LEIS.md:154`).
-
-O `e6_oraculo` calcula `dif = piso − esp`, aplica a tolerância de 10 min e classifica pelos zeros ou pelo limite de 60 min, antes do arredondamento do CSV. O dono `ESTRUTURA` vem do juiz R1 em um campo separado. `CORTE_do_oraculo` marca a paridade, e `/faixa` e `/FORA` indicam a posição do espelho em relação a piso e teto com tolerância de 10 min. `app/ponto/management/commands/e6_oraculo.py:98–110, :182–195, :359–403`
-
-A coluna **Linha do anexo** conta a partir do cabeçalho `R1 REMEDE…` como linha 1. A competência segue a seção do anexo, inclusive para dias do mês anterior. A atribuição é pelo escopo registrado da obra. A causa na rodada de 04/12, quando exige batidas, cadastro ou trilha ausentes do recorte, fica `[nao verificado]`. `r1_dono_20261204.txt:1–2, :38` · `app/docs/BACKLOG.md:714, :835, :2818` · `app/docs/LEIS.md:154`
-
-### ORACULO-E6-43-DEFEITOS, na linha EV-NA-BRECHA-1611 — 8 na comp. 10, 7 na comp. 11
-
-`app/docs/BACKLOG.md:824` aponta para a obra de instrumento que cobre pausa abaixo do piso e corte por vão. Para col252, usei a assinatura de pausa curta registrada para os oito dias da comp. 10 e os cinco dias de novembro identificados no mapa e no relato. Para col909 e col922, usei o carimbo explícito `CORTE_do_oraculo`. Em col922, `/faixa` deixa o mérito do valor indecidível com o recorte. `app/docs/GRADE-MESTRA.md:303` · `app/docs/RELATO.md:1866, :4295, :5001, :9601–9607` · `app/ponto/calculador/nucleo.py:214–222, :235–252` · `app/ponto/management/commands/e6_oraculo.py:395–403`
-
-| Comp. | Linha do anexo | Linha ESTRUTURA |
-|---:|---:|---|
-| 10 | 14 | `ESTRUTURA 2\|252\|2026-09-23\|ESTRUTURA\|548\|594\|608\|46\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
-| 10 | 15 | `ESTRUTURA 2\|252\|2026-09-24\|ESTRUTURA\|552\|598\|611\|46\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
-| 10 | 16 | `ESTRUTURA 2\|252\|2026-09-25\|ESTRUTURA\|556\|604\|616\|48\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
-| 10 | 17 | `ESTRUTURA 2\|252\|2026-09-28\|ESTRUTURA\|535\|581\|595\|46\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
-| 10 | 18 | `ESTRUTURA 2\|252\|2026-10-01\|ESTRUTURA\|545\|590\|605\|45\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
-| 10 | 19 | `ESTRUTURA 2\|252\|2026-10-02\|ESTRUTURA\|545\|593\|606\|48\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
-| 10 | 20 | `ESTRUTURA 2\|252\|2026-10-06\|ESTRUTURA\|551\|597\|611\|46\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
-| 10 | 21 | `ESTRUTURA 2\|252\|2026-10-09\|ESTRUTURA\|544\|592\|604\|48\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
-| 11 | 58 | `ESTRUTURA 2\|252\|2026-11-09\|ESTRUTURA\|551\|597\|610\|46\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
-| 11 | 59 | `ESTRUTURA 2\|252\|2026-11-10\|ESTRUTURA\|551\|598\|611\|47\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
-| 11 | 60 | `ESTRUTURA 2\|252\|2026-11-11\|ESTRUTURA\|550\|598\|611\|48\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
-| 11 | 61 | `ESTRUTURA 2\|252\|2026-11-13\|ESTRUTURA\|551\|597\|611\|46\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
-| 11 | 62 | `ESTRUTURA 2\|252\|2026-11-17\|ESTRUTURA\|553\|598\|612\|45\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
-| 11 | 75 | `ESTRUTURA 3\|909\|2026-11-11\|ESTRUTURA\|831\|245\|374\|-586\|diverge_acima_60/FORA\|IMPAR\|CORTE_do_oraculo\|em_aberto \|n_batidas=4` |
-| 11 | 78 | `ESTRUTURA 2\|922\|2026-11-02\|ESTRUTURA\|419\|282\|479\|-137\|diverge_acima_60/faixa\|IMPAR\|CORTE_do_oraculo\|trabalhou \|n_batidas=4` |
-
-### MOTOR-LE-O-TURNO — 0 na comp. 10, 10 na comp. 11
-
-O complemento da obra enumera as dez chaves abaixo, incluindo col841 em 16/11. Todas vieram como `e6_zero_esp_trabalho`. `app/docs/BACKLOG.md:2447` · `app/ponto/management/commands/e6_oraculo.py:370–372`
-
-| Comp. | Linha do anexo | Linha ESTRUTURA |
-|---:|---:|---|
-| 11 | 46 | `ESTRUTURA 4\|37\|2026-11-14\|ESTRUTURA\|241\|0\|0\|-241\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
-| 11 | 49 | `ESTRUTURA 3\|113\|2026-10-30\|ESTRUTURA\|242\|0\|0\|-242\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
-| 11 | 50 | `ESTRUTURA 3\|113\|2026-11-01\|ESTRUTURA\|241\|0\|0\|-241\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
-| 11 | 54 | `ESTRUTURA 2\|200\|2026-10-29\|ESTRUTURA\|180\|0\|0\|-180\|e6_zero_esp_trabalho\|par\|3\|em_aberto \|n_batidas=0` |
-| 11 | 55 | `ESTRUTURA 2\|200\|2026-11-02\|ESTRUTURA\|180\|0\|0\|-180\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
-| 11 | 65 | `ESTRUTURA 2\|296\|2026-11-02\|ESTRUTURA\|345\|0\|0\|-345\|e6_zero_esp_trabalho\|par\|0\|trabalhou \|n_batidas=0` |
-| 11 | 68 | `ESTRUTURA 2\|382\|2026-11-10\|ESTRUTURA\|418\|0\|0\|-418\|e6_zero_esp_trabalho\|par\|3\|trabalhou \|n_batidas=0` |
-| 11 | 70 | `ESTRUTURA 2\|516\|2026-10-23\|ESTRUTURA\|361\|0\|0\|-361\|e6_zero_esp_trabalho\|par\|2\|folga \|n_batidas=0` |
-| 11 | 71 | `ESTRUTURA 2\|727\|2026-11-10\|ESTRUTURA\|307\|0\|0\|-307\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
-| 11 | 72 | `ESTRUTURA 2\|841\|2026-11-16\|ESTRUTURA\|178\|0\|0\|-178\|e6_zero_esp_trabalho\|par\|2\|folga \|n_batidas=0` |
-
-### R1-A-i-FILTRO-DATA-CIVIL — 1 na comp. 10, 0 na comp. 11
-
-O registro nomeia col218 em 15/10 com parcial de 105 min e estado em aberto. `app/docs/BACKLOG.md:1862`
-
-| Comp. | Linha do anexo | Linha ESTRUTURA |
-|---:|---:|---|
-| 10 | 13 | `ESTRUTURA 2\|218\|2026-10-15\|ESTRUTURA\|105\|0\|0\|-105\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
-
-### O76 — 1 na comp. 10, 0 na comp. 11
-
-O76 nomeia o plantão de col382 deslocado para 21/09. O215 registra os mesmos 389 min na pauta do caso. `app/docs/BACKLOG.md:1524, :1628` · `app/docs/RELATO.md:1886`
-
-| Comp. | Linha do anexo | Linha ESTRUTURA |
-|---:|---:|---|
-| 10 | 24 | `ESTRUTURA 2\|382\|2026-09-21\|ESTRUTURA\|403\|792\|956\|389\|diverge_acima_60\|par\|5\|trabalhou \|n_batidas=8` |
-
-### ATA-X-TURNO-PAUSA — 1 na comp. 10, 0 na comp. 11
-
-O registro nomeia col841 em 20/10, com 681 min e divergência da ata na pausa. `app/docs/BACKLOG.md:1891`
-
-| Comp. | Linha do anexo | Linha ESTRUTURA |
-|---:|---:|---|
-| 10 | 33 | `ESTRUTURA 2\|841\|2026-10-20\|ESTRUTURA\|681\|522\|701\|-159\|diverge_acima_60\|par\|4\|em_aberto \|n_batidas=4` |
-
-### R1-NOTURNO-DOIS-CASOS — 0 na comp. 10, 2 na comp. 11
-
-O registro da remedição associa o aparecimento das duas linhas ao pouso da NOTURNO-A. Usei `R1-NOTURNO-DOIS-CASOS` porque a entrada específica registra as duas chaves e o tratamento do dono no R1. O dono impresso no anexo é `ESTRUTURA` nas duas linhas. `app/docs/BACKLOG.md:833, :2257` · `app/docs/RELATO.md:1775` · `r1_dono_20261204.txt:76, :82`
-
-| Comp. | Linha do anexo | Linha ESTRUTURA |
-|---:|---:|---|
-| 11 | 76 | `ESTRUTURA 2\|922\|2026-10-29\|ESTRUTURA\|577\|402\|478\|-175\|diverge_acima_60\|par\|3\|trabalhou \|n_batidas=4` |
-| 11 | 82 | `ESTRUTURA 2\|1010\|2026-11-05\|ESTRUTURA\|982\|687\|747\|-295\|diverge_acima_60\|par\|3\|trabalhou \|n_batidas=4` |
-
-### SEM DONO — 17 na comp. 10, 18 na comp. 11
-
-Obra dona por linha `[nao verificado]`. `R1-SEM-DONO-2611` é o registro de investigação. As indicações para col112 em 21–22/10, col200 em 03/11, col382 em 11/11, as pausas de col114, col252 e col884, e col922 em 01/11 seguem como candidaturas quando o registro deixa o nexo em aberto. `app/docs/BACKLOG.md:835` · `app/docs/RELATO.md:1848, :1858, :1862, :1866`
-
-| Comp. | Linha do anexo | Linha ESTRUTURA |
-|---:|---:|---|
-| 10 | 10 | `ESTRUTURA 4\|37\|2026-10-05\|ESTRUTURA\|241\|0\|0\|-241\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
-| 10 | 11 | `ESTRUTURA 4\|37\|2026-10-09\|ESTRUTURA\|241\|0\|0\|-241\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
-| 10 | 12 | `ESTRUTURA 3\|129\|2026-10-12\|ESTRUTURA\|0\|779\|779\|779\|esp_zero_e6_trabalho\|par\|2\|em_aberto \|n_batidas=2` |
-| 10 | 22 | `ESTRUTURA 2\|348\|2026-10-11\|ESTRUTURA\|0\|665\|665\|665\|esp_zero_e6_trabalho\|par\|1\|folga \|n_batidas=2` |
-| 10 | 23 | `ESTRUTURA 2\|369\|2026-10-12\|ESTRUTURA\|476\|416\|476\|-60\|diverge_10_60\|par\|4\|feriado \|n_batidas=4` |
-| 10 | 25 | `ESTRUTURA 2\|382\|2026-09-30\|ESTRUTURA\|364\|0\|0\|-364\|e6_zero_esp_trabalho\|par\|2\|trabalhou \|n_batidas=0` |
-| 10 | 26 | `ESTRUTURA 2\|451\|2026-09-23\|ESTRUTURA\|707\|718\|718\|11\|diverge_10_60\|par\|2\|em_aberto \|n_batidas=2` |
-| 10 | 27 | `ESTRUTURA 2\|451\|2026-09-25\|ESTRUTURA\|705\|718\|718\|13\|diverge_10_60\|par\|2\|em_aberto \|n_batidas=2` |
-| 10 | 28 | `ESTRUTURA 2\|478\|2026-09-25\|ESTRUTURA\|719\|8\|8\|-711\|diverge_acima_60\|par\|2\|trabalhou \|n_batidas=2` |
-| 10 | 29 | `ESTRUTURA 3\|515\|2026-10-09\|ESTRUTURA\|244\|0\|0\|-244\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
-| 10 | 30 | `ESTRUTURA 3\|515\|2026-10-11\|ESTRUTURA\|245\|0\|0\|-245\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
-| 10 | 31 | `ESTRUTURA 2\|723\|2026-10-08\|ESTRUTURA\|440\|345\|500\|-95\|diverge_acima_60\|par\|4\|trabalhou \|n_batidas=4` |
-| 10 | 32 | `ESTRUTURA 3\|746\|2026-09-24\|ESTRUTURA\|289\|193\|350\|-96\|diverge_acima_60\|par\|4\|trabalhou \|n_batidas=4` |
-| 10 | 34 | `ESTRUTURA 2\|854\|2026-10-04\|ESTRUTURA\|718\|7\|7\|-711\|diverge_acima_60\|par\|2\|trabalhou \|n_batidas=2` |
-| 10 | 35 | `ESTRUTURA 2\|864\|2026-10-12\|ESTRUTURA\|509\|449\|509\|-60\|diverge_10_60\|par\|4\|feriado \|n_batidas=4` |
-| 10 | 36 | `ESTRUTURA 3\|876\|2026-09-21\|ESTRUTURA\|550\|665\|722\|115\|diverge_acima_60\|par\|1\|em_aberto \|n_batidas=4` |
-| 10 | 37 | `ESTRUTURA 2\|988\|2026-10-10\|ESTRUTURA\|0\|180\|180\|180\|esp_zero_e6_trabalho\|par\|2\|em_aberto \|n_batidas=2` |
-| 11 | 47 | `ESTRUTURA 3\|112\|2026-10-21\|ESTRUTURA\|546\|838\|838\|292\|diverge_acima_60\|par\|2\|trabalhou \|n_batidas=2` |
-| 11 | 48 | `ESTRUTURA 3\|112\|2026-10-22\|ESTRUTURA\|541\|835\|835\|294\|diverge_acima_60\|par\|2\|trabalhou \|n_batidas=2` |
-| 11 | 51 | `ESTRUTURA 3\|114\|2026-11-08\|ESTRUTURA\|439\|429\|499\|-10\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
-| 11 | 52 | `ESTRUTURA 3\|114\|2026-11-15\|ESTRUTURA\|499\|440\|499\|-59\|diverge_10_60\|par\|4\|feriado \|n_batidas=4` |
-| 11 | 53 | `ESTRUTURA 3\|130\|2026-10-29\|ESTRUTURA\|335\|672\|730\|337\|diverge_acima_60\|par\|1\|em_aberto \|n_batidas=4` |
-| 11 | 56 | `ESTRUTURA 2\|200\|2026-11-03\|ESTRUTURA\|420\|598\|720\|178\|diverge_acima_60\|par\|5\|trabalhou \|n_batidas=8` |
-| 11 | 57 | `ESTRUTURA 2\|220\|2026-11-10\|ESTRUTURA\|337\|430\|486\|93\|diverge_acima_60\|par\|1\|em_aberto \|n_batidas=4` |
-| 11 | 63 | `ESTRUTURA 2\|252\|2026-11-18\|ESTRUTURA\|550\|596\|610\|46\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
-| 11 | 64 | `ESTRUTURA 2\|252\|2026-11-19\|ESTRUTURA\|554\|599\|613\|45\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
-| 11 | 66 | `ESTRUTURA 2\|302\|2026-11-20\|ESTRUTURA\|296\|0\|0\|-296\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
-| 11 | 67 | `ESTRUTURA 2\|334\|2026-11-17\|ESTRUTURA\|300\|682\|805\|382\|diverge_acima_60\|par\|4\|em_aberto \|n_batidas=4` |
-| 11 | 69 | `ESTRUTURA 2\|382\|2026-11-11\|ESTRUTURA\|437\|854\|949\|417\|diverge_acima_60\|par\|5\|trabalhou \|n_batidas=8` |
-| 11 | 73 | `ESTRUTURA 2\|874\|2026-10-22\|ESTRUTURA\|667\|383\|383\|-284\|diverge_acima_60\|par\|3\|trabalhou \|n_batidas=2` |
-| 11 | 74 | `ESTRUTURA 2\|884\|2026-11-08\|ESTRUTURA\|679\|699\|739\|20\|diverge_10_60\|par\|4\|rejeitado \|n_batidas=4` |
-| 11 | 77 | `ESTRUTURA 2\|922\|2026-11-01\|ESTRUTURA\|1382\|68\|68\|-1314\|diverge_acima_60\|par\|4\|trabalhou \|n_batidas=2` |
-| 11 | 79 | `ESTRUTURA 2\|935\|2026-11-18\|ESTRUTURA\|720\|160\|160\|-560\|diverge_acima_60\|par\|2\|trabalhou \|n_batidas=2` |
-| 11 | 80 | `ESTRUTURA 3\|996\|2026-10-28\|ESTRUTURA\|0\|580\|580\|580\|esp_zero_e6_trabalho\|par\|1\|folga \|n_batidas=2` |
-| 11 | 81 | `ESTRUTURA 3\|996\|2026-11-10\|ESTRUTURA\|443\|1026\|1116\|583\|diverge_acima_60\|par\|5\|em_aberto \|n_batidas=6` |
-
-**Soma na ordem das tabelas**
-
-- Comp. 10: `8 + 0 + 1 + 1 + 1 + 0 + 17 = 28`. `r1_dono_20261204.txt:4, :10–37`
-- Comp. 11: `7 + 10 + 0 + 0 + 0 + 2 + 18 = 37`. `r1_dono_20261204.txt:40, :46–82`
-- **Total: `28 + 37 = 65`**, com `30` atribuídas a obras e `35` em SEM DONO. `r1_dono_20261204.txt:10–37, :46–82`
-
-## 04/12 22:08 · sessao 3967011c9f92 · RAZAO-DA-SOBRA · leitura · origem=Code
-
-RESUMO: bloqueia 3 | proximo: volta c22 (A=3 B=0 C=0) | onde: app/colaboradores/tests/test_feriado_previa_da_marca.py:202  
-leis lidas: LEI-AKITA 1 e 5 (CLAUDE.md:11, CLAUDE.md:22), L-070 e L-074 (app/docs/LEIS.md:97, app/docs/LEIS.md:101), esmeril (app/ruff.toml:5).
-
-1. **A — `test_PROVA_a_MORDE_a_porta_sem_savepoint_agenda_on_commit`.** O traceback mostra `recalculos == []` no assert da linha 202. O diff da obra passa `somente_aberta=True` ao agendar o mensal e registra um `EfeitoMensalDeUmDia`. O filtro do teste ainda procura a função `_rodar` pelo módulo e pelo `__qualname__`. Em memória, com o agendamento simulado, o filtro reteve 1 callback na base `0d867ae71`, 0 na wt e 1 na main `54f9b267e`. O callback da wt executou quando chamado diretamente. Reaplicar o diff mantém a incompatibilidade. `app/ponto/portas/celula.py:889`, `app/ponto/services/fechamento.py:2024`, `app/ponto/services/efeito_mensal.py:11`, `app/colaboradores/tests/test_feriado_previa_da_marca.py:200`, `54f9b267e:app/ponto/services/fechamento.py:2028`.
-
-2. **A — `test_contagem_dos_asserts_igual_ao_main`.** O traceback acusa `71 != 66` nas linhas 83 e 52. O diff `7d64701b2` acrescentou cinco asserts contados pelo selo, nas linhas **231, 235, 237, 238 e 245**. Conferi com o contador AST do próprio selo: base e main têm **66/66** (contados/esperados), e a wt tem **71/66**. Reaplicar o diff sobre `54f9b267e` mantém o desvio. `app/chamados/tests/test_e4b_c4v7_memoria.py:188`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:25`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:31`, `54f9b267e:app/chamados/tests/test_e4c_f5_duble_conforme.py:24`.
-
-3. **A — `test_ruff_zero`.** O traceback na linha 24 registra retorno `1` e 11 ocorrências de **B023**: funções definidas no laço capturam variáveis da iteração. Todas foram introduzidas pelo teste novo de `7d64701b2`, em `app/chamados/tests/test_e4b_c4v7_memoria.py` nas posições **203:24, 209:21, 210:21, 211:21, 214:83, 216:66, 218:61, 222:21, 227:21, 227:53 e 228:21**. A main tem o mesmo arquivo da base. Reaplicar o diff traz as 11 ocorrências. `app/core/tests/test_contract_esmeril.py:24`, `app/chamados/tests/test_e4b_c4v7_memoria.py:188`, `app/ruff.toml:5`.
-
-**Volta c22 antes da nova inteira.** A lista de mudanças é toda em testes. [nao verificado]
-
-- Fazer o MORDE reconhecer `EfeitoMensalDeUmDia` pelo tipo e pelo ID do colaborador, executar o callback capturado e manter a prova da chamada de dezembro/2026. Manter também a prova de zero callbacks após desfazer o savepoint. `app/ponto/services/efeito_mensal.py:6`, `app/colaboradores/tests/test_feriado_previa_da_marca.py:190`, `app/colaboradores/tests/test_feriado_previa_da_marca.py:206`.
-- Dar a cada caso do teste E4B um escopo próprio para `gravar`, `preparar` e `efeito`, preservando os cinco asserts. Registrar **71** no selo de `test_e4b_c4v7_memoria` e preservar o **138** que a main já registra para `test_e3_degrau_dono_e_porta`. Zero `try/except` novo. `app/chamados/tests/test_e4b_c4v7_memoria.py:188`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:25`, `54f9b267e:app/chamados/tests/test_e4c_f5_duble_conforme.py:21`.
-
-Com a c22 recomposta sobre `54f9b267e`, o próximo run é a inteira pre-opus. Resultado pós-c22 [nao verificado]. `.claude/skills/suite-e-pistas/SKILL.md:11`.
-
-_10485 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10487 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
