@@ -1,7 +1,211 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 19:06** · publicado em **05/12/2026 19:06** (UTC-3)
+> Ultima resposta processada: **05/12/2026 19:13** · publicado em **05/12/2026 19:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 19:13 · sessao a74c5ed55ab1 · ROTA-PISTA-PRIMEIRO · censo · origem=Code
+
+RESUMO: achado 1 | proximo: obter carimbos de aceite e inicio por job e historico de ocupacao para medir a fila | onde: bin/suite.sh:542  
+leis lidas: LEI-AKITA 8 e 9 (`CLAUDE.md:29`, `CLAUDE.md:31`), ROTA-PISTA-PRIMEIRO (`app/docs/PROMPTS.md:3425`), DESENHO-SEIS item 2 (`app/docs/PROMPTS.md:3435`) e suite-e-pistas (`.claude/skills/suite-e-pistas/SKILL.md:15`).
+
+**E4B `inteira_c22` e SMOKE `inteira_c30s` foram aceitas na `pista`, com estimativas de 335,5 s e 289,5 s.** Nas consultas de rota das duas, a outra pista (`pista3`) registrou `rodando=2`, `fila=0`, `vagas=2`. A espera de aproximadamente 35 min e a ociosidade da `pista3` durante essa espera ficam **[nao verificado]**. Fonte: `rota_24h_f.txt`, linhas `ROTA ESTIMATIVA` e `ROTA PISTA: host=` de `inteira_c22` às 18:52 e `inteira_c30s` às 18:55 de 05/12.
+
+### Como a rota estima
+
+- `bin/suite.sh` chama `_rota_pista`, que consulta `_rp_estima` na ordem `pista3`, `pista`. Por SSH, `ping` fornece o relógio do host e `estado` fornece os jobs `fim`, `rodando desde` e `na fila`. Se `rodando + fila < 2`, a rota registra vaga imediata e encerra a busca. Nos demais casos, escolhe a menor estimativa elegível. O teto é 1.800 s e pode ser reduzido por `--espera`. `bin/suite.sh:501`, `bin/suite.sh:506`, `bin/suite.sh:514`, `bin/suite.sh:553`, `bin/suite.sh:589`, `bin/suite.sh:595`, `bin/suite.sh:825`.
+- `D` é o maior `fim − inicio` válido entre os últimos até cinco IDs `fim` retornados por `estado` **daquele host**. `_rp_estima` chama `espera <id>` para ler os recibos desses IDs e descarta amostras inválidas ou ambíguas. Sem duração positiva, o host fica sem estimativa elegível. `bin/suite.sh:518`, `bin/suite.sh:522`, `bin/suite.sh:529`, `bin/suite.sh:534`, `bin/suite.sh:539`.
+- A conta é **`(Σ max(0, D − idade do job rodando) + jobs na fila × D) / 2`**. O job longo entra na contagem de ocupação e contribui pela sua idade. A duração esperada dele vem do mesmo `D` histórico usado para todos. Se o job já rodou por `D` ou mais, contribui **0 s** ao restante mesmo ocupando uma vaga. Na `pista`, o anexo registra `D=286 s` nas duas chamadas da queixa, com restante agregado de `385 s` para E4B e `7 s` para SMOKE. Qual job longo estava em voo e quanto lhe faltava ficam [nao verificado]. `bin/suite.sh:508`, `bin/suite.sh:540`, `bin/suite.sh:546`. `rota_24h_f.txt`, linhas `ROTA ESTIMATIVA: host=pista rodando=` dessas duas inteiras.
+
+### Totais e cobertura
+
+| Medida | Resultado | Fonte |
+|---|---:|---|
+| Tentativas identificadas como `inteira` pelo caminho do log | **137** | `rota_24h_f.txt`, linhas identificadas na tabela abaixo |
+| Destino registrado | **90 `pista3`, 40 `pista`, 5 VM** | `rota_24h_f.txt`, linhas `ROTA PISTA: host=` e `ROTA VM` da tabela |
+| Tentativas com destino [nao verificado] | **2** | `rota_24h_f.txt`, `inteira_c7q_abortada` e `inteira_c30r`, só com `ROTA ESTIMATIVA` |
+| Aceites em pista com espera real mensurável | **0 de 130** | `rota_24h_f.txt`, linhas `ROTA PISTA: host=` da tabela e ausência de carimbos de aceite e início do mesmo job |
+| Soma de minutos reais em fila de pista | **[nao verificado]** | Faltam os horários de aceite e início por job |
+| Soma de minutos em que uma inteira aguardava enquanto a outra pista tinha vaga | **[nao verificado]** | Faltam os intervalos de fila e o histórico de ocupação da outra pista durante esses intervalos |
+| Inteiras com sobreposição comprovada entre espera real e vaga na outra pista | **[nao verificado]** | As linhas de estimativa registram consultas pontuais anteriores ao aceite. `bin/suite.sh:595`, `bin/suite.sh:637`, `bin/suite.sh:678` |
+
+Nas consultas da própria rota, **27** aceites têm a outra pista em `2/2` e os dois carimbos de `ping` no mesmo minuto. Em **29**, a outra pista estava `2/2` na consulta pareada e a linha `há vaga` do host escolhido veio sem carimbo. Em **5**, os carimbos caem em minutos diferentes. Nos **69** aceites restantes, o estado da outra pista fica [nao verificado]: **64** sem linha própria da outra pista e **5** com `pista fora (estado rc=124)`. Nenhuma consulta pareada de um aceite mostra `há vaga` **na pista que ficou de fora**. Fonte: `rota_24h_f.txt`, linhas `ROTA ESTIMATIVA` dos 130 aceites da tabela. `bin/suite.sh:501`, `bin/suite.sh:514`, `bin/suite.sh:546`, `bin/suite.sh:595`.
+
+**Espera real, por linha da tabela:** [nao verificado] para todo aceite e para as duas tentativas sem destino registrado. Nas linhas `VM`, a espera em fila de pista fica sem aplicação. Para medir `início − aceite`, faltam o **horário de aceite ou entrada em fila** e o **`inicio=` do recibo do mesmo `job=`**. A linha de aceite traz host, ID e SHA. A semântica do prefixo numérico do ID como horário de aceite fica [nao verificado]. `ROTA PISTA: fim` traz status, `Ran … in …` traz duração dos testes e o prefixo do anexo é o `mtime` do arquivo. O código imprime o recibo com `inicio=` em outra linha, fora do recorte fornecido. `bin/suite.sh:375`, `bin/suite.sh:669`, `bin/suite.sh:678`, `bin/suite.sh:788`, `bin/suite.sh:793`, `bin/suite.sh:808`. `rota_24h_f.txt`, linhas `ROTA PISTA` e `Ran`.
+
+### Censo por inteira
+
+Cada linha da tabela localiza a fonte em `rota_24h_f.txt` pelo **`mtime` e caminho** do prefixo do anexo, seguido de `ROTA ESTIMATIVA: host=` e `ROTA PISTA: host=` ou `ROTA VM:`. Os caminhos começam em `logs/` e terminam em `/suite.log`, exceto quando a extensão já aparece. O recorte `recorte_inteira_c8.log` repete o job da inteira de OS6 e fica fora da contagem. `logs/push/0412-1828/push.log` tem `Ran 18924` e `Ran 22`, sem linha de rota. O pre-push da cópia tem caminho próprio pela trava, portanto esse log fica fora do censo de inteiras da rota. `rota_24h_f.txt`, linhas de `recorte_inteira_c8.log` às 19:17 e `push.log` às 20:06 de 04/12. `bin/pre-push.sh:142`, `bin/pre-push.sh:184`, `bin/pre-push.sh:198`.
+
+`0v` = estimativa zero por vaga explícita. `0c` = estimativa calculada em zero com ocupação `2/2`. `Sem vaga` = a outra pista registrou `2/2` e os carimbos de `ping` caem no mesmo minuto. `*` = `2/2` na consulta pareada, coincidência de minuto [nao verificado] porque a linha do host escolhido veio sem carimbo. `†` = `2/2` no minuto indicado, estado no minuto do host escolhido [nao verificado]. `—` = estimativa ausente ou, na coluna da outra pista, sem aplicação para `VM`. `bin/suite.sh:501`, `bin/suite.sh:514`, `bin/suite.sh:540`, `bin/suite.sh:546`, `bin/suite.sh:606`.
+
+| `mtime` dez/2026 | Caminho no anexo | Destino registrado | `pista3` (s) | `pista` (s) | Vaga na outra pista |
+|---|---|---|---:|---:|---|
+| 04 19:15 | OS6-BOTAO-DO-DIA/inteira_c8 | pista3 | 1165,5 | fora | [nao verificado] |
+| 04 19:16 | RAZAO-DA-SOBRA/inteira_c15n | pista3 | 909 | 6106,5 | Sem vaga |
+| 04 19:34 | RESOLVER-F1/inteira_c7b | pista3 | 1210,5 | 5615,5 | Sem vaga |
+| 04 19:35 | GRADE-FONTE-EM-DADOS/inteira_c14b | pista3 | 909 | fora | [nao verificado] |
+| 04 19:37 | DIA-DA-BATIDA-JUIZ-UNICO/inteira_f21 | pista | 1665 | 0v | Sem vaga* |
+| 04 19:38 | E4C-F8-FILA-POS-POUSO/inteira_c14 | pista | 1502 | 0v | Sem vaga* | [nao verificado]
+| 04 19:41 | SMOKE-CHROMIUM-ENCERRA-0/inteira_c27 | pista3 | 0v | — | [nao verificado] |
+| 04 19:57 | OS6-BOTAO-DO-DIA/inteira_c9 | pista3 | 873 | fora | [nao verificado] |
+| 04 20:01 | RAMO2-HERANCA-VAO/inteira_pouso | pista3 | 1638,5 | 3238,5 | Sem vaga às 19:35 † |
+| 04 20:03 | E4B-SCA-25-COBRANCA-INDEVIDA/inteira_c4o | VM | 1856,5 | 5590,5 | — |
+| 04 20:08 | TELA-LINK-CALENDARIO/inteira_c5 | pista3 | 1086,5 | 2692 | Sem vaga às 20:04 † |
+| 04 20:17 | GRADE-FONTE-EM-DADOS/inteira_c15 | pista3 | 678,5 | 3386,5 | Sem vaga |
+| 04 20:23 | RAMO2-HERANCA-VAO/inteira_pouso2 | pista3 | 0v | — | [nao verificado] |
+| 04 20:30 | E4C-F8-FILA-POS-POUSO/inteira_c14b | pista | 1401 | 0v | Sem vaga* | [nao verificado]
+| 04 20:38 | E4B-SCA-25-COBRANCA-INDEVIDA/inteira_c4p | pista3 | 1688,5 | 2647 | Sem vaga |
+| 04 20:42 | DIA-DA-BATIDA-JUIZ-UNICO/inteira_f23 | pista | 1217,5 | 0v | Sem vaga* |
+| 04 20:44 | TELA-LINK-CALENDARIO/inteira_c6 | pista3 | 948,5 | 1908 | Sem vaga às 20:17 † |
+| 04 20:53 | SMOKE-CHROMIUM-ENCERRA-0/inteira_c28 | VM | 1856,5 | 3302 | — |
+| 04 20:56 | E4B-SCA-25-COBRANCA-INDEVIDA/inteira_c4q | pista | 2047,5 | 1624,5 | Sem vaga |
+| 04 20:56 | OS6-BOTAO-DO-DIA/inteira_c10 | pista3 | 1465 | 1519,5 | Sem vaga |
+| 04 20:58 | RAZAO-DA-SOBRA/inteira_c16 | VM | 1846 | 3331,5 | — |
+| 04 21:03 | DIA-DA-BATIDA-JUIZ-UNICO/inteira_f24 | pista3 | 0v | — | [nao verificado] |
+| 04 21:18 | E4B-SCA-25-COBRANCA-INDEVIDA/inteira_c5 | pista | 11,5 | 0v | Sem vaga* |
+| 04 21:34 | SMOKE-CHROMIUM-ENCERRA-0/inteira_c28b | pista3 | 840,5 | fora | [nao verificado] |
+| 04 21:44 | GRADE-FONTE-EM-DADOS/inteira_c16b | pista | 11,5 | 0v | Sem vaga* |
+| 04 21:44 | OS6-BOTAO-DO-DIA/inteira_c11 | pista3 | 97,5 | 525,5 | Sem vaga |
+| 04 21:50 | E4C-F8-FILA-POS-POUSO/inteira_c14q | VM | 1945 | 3007,5 | — | [nao verificado]
+| 04 21:53 | TELA-LINK-CALENDARIO/inteira_c7 | pista3 | 51 | 637,5 | Sem vaga |
+| 04 22:04 | RAZAO-DA-SOBRA/inteira_c21 | pista3 | 0v | — | [nao verificado] |
+| 04 22:50 | OS6-BOTAO-DO-DIA/inteira_c11b | pista | 877 | 459 | Sem vaga |
+| 04 22:54 | SMOKE-CHROMIUM-ENCERRA-0/inteira_c29 | pista3 | 0v | — | [nao verificado] |
+| 04 22:57 | RESOLVER-F1/inteira_c9c | pista3 | 0v | — | [nao verificado] |
+| 04 23:28 | RAZAO-DA-SOBRA/inteira_c22 | pista | 21 | 0c | Sem vaga |
+| 04 23:33 | SMOKE-CHROMIUM-ENCERRA-0/inteira_c29r | pista3 | 1201,5 | 1255 | Sem vaga |
+| 04 23:40 | RAMO2-B-EM-TURNO-QUE-CRUZA/inteira_c4 | pista | 644 | 168 | Sem vaga |
+| 04 23:58 | TELA-LINK-CALENDARIO/inteira_c8 | pista3 | 1429,5 | 1992 | Sem vaga às 23:34 † |
+| 05 00:11 | RESOLVER-F1/inteira_c9d | pista | 1456 | 1071,5 | Sem vaga |
+| 05 00:22 | TELA-LINK-CALENDARIO/inteira_c9 | pista3 | 0v | — | [nao verificado] |
+| 05 00:37 | E4C-F8-FILA-POS-POUSO/inteira_c16 | pista | 1594 | 0v | Sem vaga* | [nao verificado]
+| 05 00:56 | GRADE-FONTE-EM-DADOS/inteira_c16c | pista | 78 | 0c | Sem vaga |
+| 05 01:07 | RAMO2-B-EM-TURNO-QUE-CRUZA/red_c5/inteira.log | pista3 | 0c | 1766 | Sem vaga |
+| 05 01:13 | SUITE-POR-IMPACTO/inteira_c7 | pista | 774 | 0v | Sem vaga* | [nao verificado]
+| 05 01:17 | UI-RESCISAO/red_c1d/inteira.log | pista3 | 0v | — | [nao verificado] |
+| 05 01:27 | RESOLVER-F1/inteira_c12 | pista3 | 0v | — | [nao verificado] |
+| 05 01:36 | RAMO2-B-EM-TURNO-QUE-CRUZA/red_c6/inteira.log | pista3 | 0v | — | [nao verificado] |
+| 05 02:07 | SUITE-POR-IMPACTO/inteira_c7b | pista3 | 0v | — | [nao verificado] | [nao verificado]
+| 05 02:07 | UI-RESCISAO/red_c1e/inteira.log | pista3 | 0v | — | [nao verificado] |
+| 05 02:18 | E4B-SCA-25-COBRANCA-INDEVIDA/inteira_c8 | pista | 774 | 0v | Sem vaga* |
+| 05 02:21 | CRON-NAO-CABE-SOMBRA-87-MIN/inteira_c3 | pista | 774 | 0v | Sem vaga* |
+| 05 02:29 | CRON-15-PRAZO-1212/inteira_c2 | pista3 | 0c | 1748,5 | Sem vaga |
+| 05 02:30 | RESOLVER-F1/inteira_c13 | pista3 | 156,5 | 1621,5 | Sem vaga |
+| 05 02:56 | E4B-SCA-25-COBRANCA-INDEVIDA/inteira_c9 | pista3 | 0v | — | [nao verificado] |
+| 05 03:11 | CRON-15-PRAZO-1212/inteira_c3 | pista | 0c | 0v | Sem vaga* |
+| 05 03:11 | UI-RESCISAO/red_c1f/inteira.log | pista3 | 0v | — | [nao verificado] |
+| 05 03:32 | SUITE-POR-IMPACTO/inteira_c14 | pista3 | 0v | — | [nao verificado] | [nao verificado]
+| 05 03:33 | E4B-SCA-25-COBRANCA-INDEVIDA/inteira_c10 | pista3 | 0v | — | [nao verificado] |
+| 05 03:43 | CRON-15-PRAZO-1212/inteira_c3b | pista | 915,5 | 0v | Sem vaga* |
+| 05 03:55 | UI-RESCISAO/inteira_c1g | pista3 | 0v | — | [nao verificado] |
+| 05 04:12 | SUITE-POR-IMPACTO/inteira_c15b | pista3 | 0v | — | [nao verificado] | [nao verificado]
+| 05 04:18 | CRON-15-PRAZO-1212/inteira_c4 | pista3 | 0v | — | [nao verificado] |
+| 05 04:44 | CRON-15-PRAZO-1212/inteira_c5 | pista3 | 0v | — | [nao verificado] |
+| 05 04:54 | SUITE-POR-IMPACTO/inteira_c16 | pista3 | 0v | — | [nao verificado] | [nao verificado]
+| 05 05:02 | UI-RESCISAO/inteira_c1h | pista3 | 0v | — | [nao verificado] |
+| 05 05:21 | E4B-SCA-25-COBRANCA-INDEVIDA/inteira_c11b | pista | 732 | 0v | Sem vaga* |
+| 05 05:52 | UI-RESCISAO/inteira_c1i | pista3 | 0v | — | [nao verificado] |
+| 05 05:54 | E4B-SCA-25-COBRANCA-INDEVIDA/inteira_c11c | pista3 | 0v | — | [nao verificado] |
+| 05 06:06 | SUITE-POR-IMPACTO/inteira_c17 | pista | 681 | 0v | Sem vaga* | [nao verificado]
+| 05 06:11 | UI-RESCISAO/inteira_c1j | pista3 | 0v | — | [nao verificado] |
+| 05 06:57 | UI-RESCISAO/inteira_c1k | pista3 | 0v | — | [nao verificado] |
+| 05 07:21 | UI-RESCISAO/inteira_c1l | pista3 | 0v | — | [nao verificado] |
+| 05 08:06 | UI-RESCISAO/inteira_c1m | pista3 | 0v | — | [nao verificado] |
+| 05 08:11 | SUITE-POR-IMPACTO/inteira_c18 | pista3 | 0v | — | [nao verificado] | [nao verificado]
+| 05 08:24 | E4B-SCA-25-COBRANCA-INDEVIDA/inteira_c12c | pista3 | 0v | — | [nao verificado] |
+| 05 08:51 | UI-RESCISAO/inteira_c1n | pista3 | 0v | — | [nao verificado] |
+| 05 08:56 | SUITE-POR-IMPACTO/inteira_c19 | pista3 | 0v | — | [nao verificado] | [nao verificado]
+| 05 09:15 | E4B-SCA-25-COBRANCA-INDEVIDA/inteira_c12e | pista3 | 0v | — | [nao verificado] |
+| 05 09:45 | UI-RESCISAO/inteira_c1p | pista3 | 0v | — | [nao verificado] |
+| 05 09:59 | SUITE-POR-IMPACTO/inteira_c21 | pista3 | 0v | — | [nao verificado] | [nao verificado]
+| 05 10:17 | E4B-SCA-25-COBRANCA-INDEVIDA/inteira_c15 | pista3 | 0v | — | [nao verificado] |
+| 05 10:36 | E4B-SCA-25-COBRANCA-INDEVIDA/inteira_c16 | pista3 | 0v | — | [nao verificado] |
+| 05 10:52 | SUITE-POR-IMPACTO/inteira_c22 | pista3 | 0v | — | [nao verificado] | [nao verificado]
+| 05 11:09 | RAMO2-B-EM-TURNO-QUE-CRUZA/inteira_pouso | pista3 | 0v | — | [nao verificado] |
+| 05 11:15 | RESOLVER-F1/inteira_pouso | pista3 | 0v | — | [nao verificado] |
+| 05 11:30 | TELA-LINK-CALENDARIO/inteira_pouso | pista3 | 0v | — | [nao verificado] |
+| 05 11:33 | E4C-F8-FILA-POS-POUSO/inteira_pouso | pista3 | 0v | — | [nao verificado] | [nao verificado]
+| 05 11:36 | CATRACA-SEM-LINHA/inteira_c2b | pista | 800,5 | 0v | Sem vaga* |
+| 05 11:50 | UI-RESCISAO/inteira_c1t | pista3 | 0v | — | [nao verificado] |
+| 05 11:59 | CRON-NAO-CABE-SOMBRA-87-MIN/inteira_c6 | pista3 | 0v | — | [nao verificado] |
+| 05 12:16 | E4C-F8-FILA-POS-POUSO/inteira_c17 | pista | 807 | 0v | Sem vaga* | [nao verificado]
+| 05 12:20 | CRON-NAO-CABE-SOMBRA-87-MIN/inteira_c7 | pista3 | 0v | — | [nao verificado] |
+| 05 12:52 | CATRACA-SEM-LINHA/inteira_c2c | pista3 | 0v | — | [nao verificado] |
+| 05 12:52 | CRON-NAO-CABE-SOMBRA-87-MIN/inteira_c7m | pista3 | 0v | — | [nao verificado] |
+| 05 13:08 | GRADE-FONTE-EM-DADOS/inteira_c19r | pista | 996 | 0v | Sem vaga* |
+| 05 13:11 | E4B-SCA-25-COBRANCA-INDEVIDA/inteira_c18 | pista | 748 | 0v | Sem vaga* |
+| 05 13:14 | DIA-DA-BATIDA-JUIZ-UNICO/inteira_f29 | pista3 | 622,5 | 1716 | Sem vaga |
+| 05 13:14 | OS6-BOTAO-DO-DIA/inteira_c12 | pista3 | 365 | 2119 | Sem vaga |
+| 05 13:31 | RAZAO-DA-SOBRA/inteira_c25 | pista3 | 1245 | 1642 | Sem vaga |
+| 05 13:42 | CATRACA-SEM-LINHA/inteira_c2e | pista3 | 0v | — | [nao verificado] |
+| 05 13:42 | UI-RESCISAO/inteira_c1u | pista | 748 | 0v | Sem vaga* |
+| 05 13:45 | CRON-NAO-CABE-SOMBRA-87-MIN/inteira_c7n | pista | 1937,5 | 1490 | Sem vaga |
+| 05 13:52 | GRADE-FONTE-EM-DADOS/inteira_c19 | pista3 | 1096 | 1350 | Sem vaga |
+| 05 14:03 | OS6-BOTAO-DO-DIA/inteira_c13 | pista3 | 1440,5 | 3120 | Sem vaga |
+| 05 14:13 | RAZAO-DA-SOBRA/inteira_c26 | pista3 | 1440 | 2593 | Sem vaga às 13:37 † |
+| 05 14:16 | E4B-SCA-25-COBRANCA-INDEVIDA/inteira_c19 | pista | 1464,5 | 1030 | Sem vaga |
+| 05 14:24 | CRON-NAO-CABE-SOMBRA-87-MIN/inteira_c7o | pista3 | 0v | — | [nao verificado] |
+| 05 14:29 | DIA-DA-BATIDA-JUIZ-UNICO/inteira_f30 | VM | 1953,5 | 2420 | — |
+| 05 14:30 | CATRACA-SEM-LINHA/inteira_c2f | pista | 483,5 | 0v | Sem vaga* |
+| 05 14:35 | OS6-BOTAO-DO-DIA/inteira_c14 | pista3 | 0v | — | [nao verificado] |
+| 05 14:44 | GRADE-FONTE-EM-DADOS/inteira_c21 | pista3 | 0v | — | [nao verificado] |
+| 05 14:49 | DIA-DA-BATIDA-JUIZ-UNICO/inteira_f31 | pista | 696,5 | 0v | Sem vaga* |
+| 05 14:52 | CRON-NAO-CABE-SOMBRA-87-MIN/inteira_c7p | pista3 | 0v | — | [nao verificado] |
+| 05 14:59 | E4B-SCA-25-COBRANCA-INDEVIDA/inteira_c20 | pista | 601 | 0v | Sem vaga* |
+| 05 15:13 | CRON-NAO-CABE-SOMBRA-87-MIN/inteira_c7q_abortada | [nao verificado] | 0c | — | [nao verificado] |
+| 05 15:25 | OS6-BOTAO-DO-DIA/inteira_c15 | pista3 | 0v | — | [nao verificado] |
+| 05 15:28 | GRADE-FONTE-EM-DADOS/inteira_c22b | pista3 | 0v | — | [nao verificado] |
+| 05 15:43 | CRON-NAO-CABE-SOMBRA-87-MIN/inteira_c7q | pista | 0c | 0v | Sem vaga* |
+| 05 16:54 | CRON-NAO-CABE-SOMBRA-87-MIN/inteira_c7r | pista3 | 0v | — | [nao verificado] |
+| 05 16:54 | GRADE-FONTE-EM-DADOS/inteira_c22c | pista3 | 0v | — | [nao verificado] |
+| 05 17:08 | OS6-BOTAO-DO-DIA/inteira_c16 | pista | 1223 | 0v | Sem vaga* |
+| 05 17:17 | DIA-DA-BATIDA-JUIZ-UNICO/inteira_f33 | pista3 | 0v | — | [nao verificado] |
+| 05 17:19 | E4B-SCA-25-COBRANCA-INDEVIDA/inteira_c21 | pista | 1379 | 0v | Sem vaga* |
+| 05 17:28 | RAZAO-DA-SOBRA/inteira_c30 | pista3 | 0v | — | [nao verificado] |
+| 05 17:34 | GRADE-FONTE-EM-DADOS/inteira_c23 | pista3 | 0c | fora | [nao verificado] |
+| 05 17:46 | SMOKE-CHROMIUM-ENCERRA-0/inteira_c30r | [nao verificado] | 556 | 302,5 | [nao verificado] |
+| 05 17:55 | DIA-DA-BATIDA-JUIZ-UNICO/inteira_f35 | pista3 | 0v | — | [nao verificado] |
+| 05 17:56 | CRON-NAO-CABE-SOMBRA-87-MIN/inteira_c7t | pista3 | 0v | — | [nao verificado] |
+| 05 18:16 | OS6-BOTAO-DO-DIA/inteira_c18 | pista | 1056 | 108 | Sem vaga |
+| 05 18:17 | UI-RESCISAO/inteira_c1w | pista | 814 | 0v | Sem vaga* |
+| 05 18:42 | GRADE-FONTE-EM-DADOS/inteira_comboio | pista3 | 0v | — | [nao verificado] |
+| 05 18:50 | UI-RESCISAO/inteira_c1x | pista3 | 0v | — | [nao verificado] |
+| **05 18:52** | **E4B-SCA-25-COBRANCA-INDEVIDA/inteira_c22** | **pista** | 774 | **335,5** | Sem vaga |
+| **05 18:55** | **SMOKE-CHROMIUM-ENCERRA-0/inteira_c30s** | **pista** | 530 | **289,5** | Sem vaga |
+| 05 18:57 | GRADE-FONTE-EM-DADOS/inteira_comboio2 | pista | 160 | 0v | Sem vaga* |
+| 05 18:57 | RAZAO-DA-SOBRA/inteira_c32 | pista | 160 | 0v | Sem vaga* |
+| 05 18:57 | SMOKE-CHROMIUM-ENCERRA-0/inteira_c30t | pista | 160 | 0v | Sem vaga* |
+| 05 19:00 | CRON-NAO-CABE-SOMBRA-87-MIN/inteira_c7v | pista3 | 0v | — | [nao verificado] |
+| 05 19:00 | E4B-SCA-25-COBRANCA-INDEVIDA/c23_inteira | pista3 | 0v | — | [nao verificado] |
+
+## 05/12 19:10 · sessao 3c8bf2b46711 · - · - · origem=Ronald (tmux)
+
+O histórico do caso literal aponta para chamado vivo sem ação publicada. A célula 136215 de col246 em 01/11 reteve por `espelho_cobranca_indevida`, com o chamado 36424 no verbo `cobrar` e tarefa `ok`. A lavra posteriormente registrou `fora/furo_espelho/dono=ninguem/acoes=[]`. A sonda de então viu o predicado de absolvição barrar o fechamento porque `cobranca_indevida` integra `VEREDITOS_ACUSAM`. O estado atual e o autor de eventual fechamento ainda exigem leitura. `app/docs/RELATO.md:18046`, `app/docs/RELATO.md:19819`, `app/docs/RELATO.md:19247`, `app/chamados/reconciliador.py:1161`, `app/escala/models.py:1780`. [nao verificado]
+
+- **Chamado vivo e sem porta.** O cartório separa o chamado vivo da cobrança com pergunta viva. O primeiro já cala nova emissão. O cartório ignora ressuscitação se faltam perguntas ou se há resposta do colaborador, tenta reconciliar duplicatas e pode pular perguntas por marco aceso ou por C6. A tarefa exclui `cobrar` residual, enquanto `cobrar` do painel pode vir do crédito SQL sem confirmação C6. A tarefa exige `RESPONDER` em pergunta pendente no app, ação administrativa alcançável ou uma rota residual elegível. Sem essas condições, devolve `nada`, gravado como `ninguem`. `app/ponto/services/cartorio.py:1419`, `app/ponto/services/cartorio.py:1698`, `app/ponto/services/cartorio.py:1783`, `app/chamados/models.py:1530`, `app/chamados/services/raiox.py:150`, `app/chamados/services/tarefa_do_dia.py:818`, `app/chamados/services/tarefa_do_dia.py:832`, `app/folha/retrato_folha.py:222`.
+- **Chamado encerrado.** `_gravar_estado` escreve o terminal, o instante e a via. `encerrar` e `cancelar` consultam a guarda da pergunta viva. `reconciliar` também consulta a premissa, a conversa e o reatamento. A premissa pode permitir fechamento por marca satisfeita ou inexistente, pai vivo ou sobrevivente C8. A via indica `admin`, `sistema`, `cascade`, `cancelado`, `superado`, `legado` ou `competencia_trancada`. A reemissão pode encontrar o chamado terminal sem renascimento por colaborador inativo, cascata, tranca, veto, premissa regularizada ou transição proibida. Verificar `silenciado_ate` também, pois `arquivo.silenciar` retira a acessibilidade sem terminal. `app/chamados/models.py:214`, `app/chamados/models.py:669`, `app/chamados/models.py:785`, `app/chamados/models.py:841`, `app/chamados/models.py:1072`, `app/chamados/models.py:1386`, `app/chamados/models.py:1772`, `app/chamados/catalogo/motor.py:88`, `app/ponto/management/commands/detectar_ausencias.py:738`, `app/chamados/services/arquivo.py:141`, `app/chamados/services/verbos.py:48`.
+- **Nenhum canal nasce.** O cartório emite por `FURO_SEM_COBRANCA`, `FURO_COM_COBRANCA_MORTA`, limbo do dia no teto e `FURO_PARCIAL`, com filtros de piso, desligamento, afastamento, vínculo, horário e parcial só lista. Um código isolado de `COBRANCA_SEM_FURO` ou `COBRANCA_EM_DIA_SEM_TRABALHO` pede reconciliação. A fábrica consulta a ata para marcos apagados e vencidos, com guardas de adesão, trabalho, situação, veredito, parcial e deduplicação. A fábrica via chamado tem guardas próprias de `motivo_fora_da_fabrica` e `dia_na_lista_do_admin`. `app/ponto/services/cartorio.py:1619`, `app/ponto/services/cartorio.py:1783`, `app/ponto/services/cartorio.py:1818`, `app/ponto/services/cartorio.py:1869`, `app/chamados/services/fabrica_da_celula.py:52`, `app/chamados/services/fabrica_da_celula.py:92`, `app/chamados/services/disputa_emissao.py:761`, `app/chamados/services/disputa_emissao.py:930`, `app/chamados/services/disputa_emissao.py:1059`.
+
+Para a sonda, são leitores reais `julgar_celula(apply_=False, forcar=True)`, `_absolvido_pela_celula`, `pode_executar_csf`, `premissa_regularizada(para='folha')`, `perguntas_puladas_na_ressuscitacao`, `recusa_da_reabertura`, `motivos_a_perguntar`, `motivo_fora_da_fabrica`, `dia_na_lista_do_admin`, `fio_vivo`, `consulta_do_app` e `porta_da_tarefa`. `reconciliaria()` é leitura fora de `transaction.atomic`, onde o carregador não trava. Em `julgar_celula`, o recorte unitário pode mudar a leitura de pares que atravessam a meia-noite em comparação ao lote. `app/ponto/services/cartorio.py:977`, `app/ponto/services/cartorio.py:2082`, `app/chamados/reconciliador.py:1161`, `app/ponto/supra_juiz.py:579`, `app/chamados/models.py:686`, `app/chamados/models.py:763`, `app/chamados/models.py:1320`, `app/chamados/models.py:1386`, `app/chamados/models.py:1530`, `app/chamados/services/fabrica_da_celula.py:92`, `app/chamados/services/disputa_emissao.py:761`, `app/chamados/services/disputa_emissao.py:930`, `app/chamados/juizes.py:1675`, `app/chamados/services/pergunta_no_app.py:70`, `app/chamados/services/tarefa_do_dia.py:879`.
+
+O66 canônico cobre `furo` e `cobrado` na competência aberta por empresa ativa e considera ausência de rota, inclusive desconhecimento contado à parte. A classe `cobranca_indevida` pertence à retenção diária da Folha, cuja classe agregada `furo_espelho` vem de `classificar_export`. O contador por empresa pode ler as mesmas autoridades com a seleção explícita de empresas 2, 3 e 4 e relatar, separadamente, uma medida mais ampla dos `VEREDITOS_ACUSAM` para abranger o literal. `app/chamados/services/furo_sem_canal.py:22`, `app/chamados/services/furo_sem_canal.py:41`, `app/chamados/services/furo_sem_canal.py:64`, `app/chamados/services/furo_sem_canal.py:82`, `app/chamados/services/furo_sem_canal.py:96`, `app/folha/export.py:1088`, `app/folha/export.py:1366`, `app/folha/export.py:1426`.
+
+## 05/12 19:10 · sessao 62796f9c5316 · - · - · origem=Ronald (tmux)
+
+O caso histórico está registrado como célula `136215`, veredito `cobranca_indevida`, motivo diário `espelho_cobranca_indevida` e chamado `36424` com verbo residual `cobrar`. A oferta de Resolver dia foi negada com status `ok`. Outra sonda registrou a pergunta `52715` viva pelo C6 e a recusa do fechamento pela guarda de pergunta viva. O retrato da época gravou `furo_espelho`, fio `ninguem` e `acoes=[]`. O estado atual depende da nova sonda. [app/docs/RELATO.md:18046](/home/ronald/codex_ws/ca866df3d025932613eecd0ad814fed28605852d/app/docs/RELATO.md:18046), [app/docs/RELATO.md:19819](/home/ronald/codex_ws/ca866df3d025932613eecd0ad814fed28605852d/app/docs/RELATO.md:19819), [app/docs/RELATO.md:19989](/home/ronald/codex_ws/ca866df3d025932613eecd0ad814fed28605852d/app/docs/RELATO.md:19989)
+
+O contador canônico O66 tem universo `furo`/`cobrado` na janela corrente de empresas ativas. A ausência de rota define seu numerador, que pode incluir `nao_sei`. Para medir por classe com cobertura do literal, a fonte é `dias_que_seguram`, agrupada por `motivo` diário, com a interpretação do fio por `_fio_da_porta`. `nada` é a falta conhecida de porta e `nao_sei` é uma resposta distinta. O relato deve explicitar o universo de cada medida. [app/chamados/services/furo_sem_canal.py:41](/home/ronald/codex_ws/ca866df3d025932613eecd0ad814fed28605852d/app/chamados/services/furo_sem_canal.py:41), [app/chamados/services/furo_sem_canal.py:90](/home/ronald/codex_ws/ca866df3d025932613eecd0ad814fed28605852d/app/chamados/services/furo_sem_canal.py:90), [app/folha/fora_da_folha.py:86](/home/ronald/codex_ws/ca866df3d025932613eecd0ad814fed28605852d/app/folha/fora_da_folha.py:86), [app/folha/fora_da_folha.py:125](/home/ronald/codex_ws/ca866df3d025932613eecd0ad814fed28605852d/app/folha/fora_da_folha.py:125)
+
+O envelope roda `tenant_command shell --schema=juliani`, monta a árvore somente para leitura e usa a credencial `leitor`. As etapas administrativas do envelope escrevem credencial e trilha fora da árvore de aplicação. A sonda em si pode restringir-se às funções de leitura e aos caminhos explicitamente secos. [bin/sonda_leitura.sh:126](/home/ronald/codex_ws/ca866df3d025932613eecd0ad814fed28605852d/bin/sonda_leitura.sh:126), [bin/sonda_leitura.sh:235](/home/ronald/codex_ws/ca866df3d025932613eecd0ad814fed28605852d/bin/sonda_leitura.sh:235), [bin/sonda_leitura.sh:248](/home/ronald/codex_ws/ca866df3d025932613eecd0ad814fed28605852d/bin/sonda_leitura.sh:248), [app/chamados/models.py:686](/home/ronald/codex_ws/ca866df3d025932613eecd0ad814fed28605852d/app/chamados/models.py:686), [app/ponto/services/cartorio.py:2082](/home/ronald/codex_ws/ca866df3d025932613eecd0ad814fed28605852d/app/ponto/services/cartorio.py:2082)
+
+## 05/12 19:10 · sessao a93a05be83c6 · - · - · origem=Ronald (tmux)
+
+O histórico do literal registra célula 136215 em `cobranca_indevida`, chamado 36424 vivo com verbo `cobrar`, dia `ok` e Resolver dia indisponível. A lavra de 29/11 registrou `fora/furo_espelho/dono=ninguem`. A sonda anterior também registrou a pergunta 52715 viva e a recusa do encerramento do chamado. O estado atual depende da nova sonda. [app/docs/RELATO.md:18046] [app/docs/RELATO.md:19819] [app/docs/RELATO.md:19989] [nao verificado]
+
+- A célula continua acusando quando o cartório inclui na lista de protestos um chamado cujo `marcos_acesos` é `None`, e o supra-juiz vê trabalho com todas as células casadas, realizado ≥ previsto e chamado vivo. O cartório grava o ID acusador. A guarda de absolvição recusa um veredito acusador e a guarda de pergunta viva recusa o fechamento terminal sem reancoragem. [app/ponto/services/cartorio.py:1499] [app/ponto/supra_juiz.py:476] [app/escala/models.py:1624] [app/ponto/services/cartorio.py:1909] [app/chamados/reconciliador.py:1161] [app/chamados/models.py:437]
+- O emissor de chamados pode calar por vivo no mesmo dia, piso, desligamento, afastamento e falta de marco, entre outras guardas. A fábrica de perguntas responde separadamente por ata, teto, cobertura parcial e deduplicação de identidade. [app/ponto/services/cartorio.py:1783] [app/ponto/services/cartorio.py:1803] [app/ponto/services/cartorio.py:1818] [app/ponto/services/cartorio.py:1869] [app/chamados/services/fabrica_da_celula.py:52] [app/chamados/services/fabrica_da_celula.py:92]
+- A tarefa exclui `cobrar` residual. A rota COLAB exige ação de responder vinculada a pergunta pendente no app. A porta ADMIN exige ação alcançável, inclusive Resolver dia quando o calendário oferece. A tarefa sem rota conhecida vira `nada`, o grupo D vira `ninguem`, e o retrato leva esse fio ao balde `sem_acao_disponivel` para dias passados. O teste do caso demonstra ausência de destino causal para a cobrança indevida quando o próprio acusador só tem `cobrar`. [app/chamados/services/tarefa_do_dia.py:818] [app/colaboradores/services/calendario.py:94] [app/chamados/services/tarefa_do_dia.py:879] [app/folha/fora_da_folha.py:86] [app/folha/fora_da_folha.py:94] [app/folha/retrato_folha.py:214] [app/folha/retrato_folha.py:526] [app/folha/tests/test_e4c_f5_instante_destinos_da_retencao.py:14] [nao verificado]
+- O contador O66 instalado usa `furo` e `cobrado`, competência corrente de cada empresa ativa e falta de rota inclusive com `nao_sei`. O universo que abrange o literal deve explicitar o recorte mais amplo dos vereditos acusadores e ler `nada` separadamente de `nao_sei`. [app/chamados/services/furo_sem_canal.py:41] [app/chamados/services/furo_sem_canal.py:64] [app/chamados/services/furo_sem_canal.py:90] [app/escala/models.py:1780] [app/folha/fora_da_folha.py:86]
 
 ## 05/12 19:06 · sessao 034b2d8664b5 · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
 
@@ -443,66 +647,4 @@ O diff exato fica **[nao verificado]** para os dois testes. A cópia contém o s
 - **Feriado — INSTRUMENTO no fail observado, com defeito PRE-EXISTENTE no driver como hipótese.** A ficha real usa o calendário como resposta interceptada e o chamador passa o JSON de respostas sem `urlRecarga`. O driver tem `catch` condicionado a essa URL e só sinaliza encerramento quando ela existe. A triagem da OS6 registrou o driver idêntico na main e os REDs da cura. O Node retornou 1 e a asserção abortou antes de verificar stdout ou interpretar JSON. Não se sabe se o Node chegou a emitir JSON, qual erro provocou o retorno ou se essa execução reproduziu o defeito já conhecido [nao verificado]. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:561-582`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:731-743`, `app/core/tests/smoke_feriado_chromium.js:58-65`, `app/core/tests/smoke_feriado_chromium.js:128-134`, `app/docs/RELATO.md:1124`, `app/docs/RELATO.md:1128`, `falhas.txt:8140-8152`. O mesmo mutante tem precedente com `Chromium encerrou (0)` explícito em `app/docs/RELATO.md:33`.
 - Leis e protocolo lidos em `CLAUDE.md:11-34`, `app/docs/LEIS.md:99`, `app/docs/LEIS.md:122`, `.claude/skills/codex-e-agentes/SKILL.md:16-20`, `.claude/skills/codex-e-agentes/SKILL.md:59`. O wrapper recebe a resposta em arquivo próprio. `bin/codex_pergunta.sh:1014-1017`.
 
-## 05/12 18:23 · sessao b42045dc2913 · - · - · origem=Ronald (tmux)
-
-**Ausência — INSTRUMENTO.** O erro desta execução é `Invalid InterceptionId.` na etapa de espera pelo GET (`falhas.txt:8099`). O POST Django já respondeu 204, confirmou a mudança para `falta/aprovada`, e o Node retornou 0 com JSON legível. A asserção do filtro só viria depois (`app/core/tests/test_smoke_clique_ausencia_efeito.py:138-143,161-168,184-192`). O argumento `urlRecarga` está presente e habilita o tratamento de rejeições de Fetch (`app/core/tests/test_smoke_clique_ausencia_efeito.py:162`, `app/core/tests/smoke_feriado_chromium.js:51-64`). O prazo do driver produz outra mensagem (`app/core/tests/smoke_feriado_chromium.js:113-119`). O histórico local registra a mesma assinatura em outras inteiras (`app/docs/RELATO.md:1256,20714`). A requisição CDP concreta e a causa exata da invalidação ficam [nao verificado].
-
-**Feriado — INSTRUMENTO na execução observada.** Node retornou 1 antes de a sonda validar o JSON e o resultado esperado do mutante (`falhas.txt:8140-8152`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574-582,764-767`). A ficha real deste cenário fornece `respostas_htmx`; o comando omite `urlRecarga`, de modo que o driver ativa Fetch e deixa a promessa sem tratamento (`app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:566-572,730-741`, `app/core/tests/smoke_feriado_chromium.js:58-65,108-110,128-134`). O defeito do driver foi registrado como preexistente na main em uma triagem de outro teste (`app/docs/RELATO.md:1109,1128`), e a correção da OS6 consta em `app/docs/RELATO.md:1124,1132`. A rejeição como causa específica, timeout, intermitência deste cenário e stdout vazio ficam [nao verificado].
-
-**Diff para ambos.** A cópia é gerada por `git archive` (`bin/codex_pergunta.sh:864`). O cruzamento do diff com a merge-base fica [nao verificado]. Há uma dependência indireta demonstrável mesmo com o recorte funcional concentrado na Folha. Os dois templates herdam `base.html` (`app/templates/ponto/ausencias.html:1`, `app/templates/colaboradores/detalhe.html:1`), cujo menu resolve dois nomes da Folha (`app/templates/base.html:153,255`). O URLconf monta o namespace (`app/config/urls.py:34`) e carrega no mesmo módulo as rotas do menu e as da Rescisão (`app/folha/urls.py:2,7-14,31`). O acionador da Rescisão fica na página da Folha (`app/templates/folha/index.html:14-16`).
-
-## 05/12 18:22 · sessao 36fa6ac0606f · - · - · origem=Ronald (tmux)
-
-**Feriado — INSTRUMENTO.** O anexo registra Node com `rc=1` em `_mede`, antes de o teste ler o JSON ou conferir o resultado esperado do mutante. O trecho capturado não registra a exceção final, se houve JSON no stdout ou se a execução atingiu o prazo interno. O prazo do `subprocess.run` não é a falha exibida. `falhas.txt:8140–8152`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:571–586`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:764–769`, `app/core/tests/smoke_feriado_chromium.js:113–130`.
-
-**(a)** Há sobreposição indireta documentada. O smoke pede o calendário, cuja view chama `contexto_calendario`, que usa `folha_manda` no modo padrão. A obra alterou `folha_manda` para reservar a lavratura parcial à rescisão. O predicado de oferta do feriado lê feriado e célula. Antes de chamar Chromium, o smoke já tinha conferido a oferta e as marcações. Lista de arquivos e hunks do diff exato contra a main [nao verificado]. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:633–639`, `app/colaboradores/views.py:2015–2020`, `app/colaboradores/services/calendario.py:698–722`, `app/colaboradores/services/calendario.py:900–908`, `app/relatorios/cartao_pela_celula.py:292`, `app/docs/RELATO.md:838–841`, `falhas.txt:8140–8144`.
-
-**(b)** O caso passa um arquivo de respostas ao driver, habilitando `Fetch`, e deixa `urlRecarga` vazio. Nesse modo, a promessa não recebe `.catch()` e o `finally` encerra Chromium com a guarda `encerrando` falsa. O RELATO registra esse defeito na main, a cura pela OS6 c15 e uma falha anterior do mesmo teste seguida de execução isolada verde no mesmo SHA. Isso documenta a preexistência do defeito e a intermitência anterior, enquanto a exceção específica da c1w segue [nao verificado]. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:565–573`, `app/core/tests/smoke_feriado_chromium.js:10`, `app/core/tests/smoke_feriado_chromium.js:58–65`, `app/core/tests/smoke_feriado_chromium.js:108–110`, `app/core/tests/smoke_feriado_chromium.js:128–134`, `app/docs/RELATO.md:894–895`, `app/docs/RELATO.md:1128–1132`.
-
-## 05/12 18:21 · sessao af5fbb8325e7 · COLHEITA-NUM-BASH · censo · origem=Code
-
-RESUMO: achado 1 | proximo: incorporar o rito no item 6 de relato-e-pendentes | onde: .claude/skills/relato-e-pendentes/SKILL.md:28  
-leis lidas: `CLAUDE.md:187`, `.claude/skills/relato-e-pendentes/SKILL.md:28`, `.claude/skills/codex-e-agentes/SKILL.md:59`, `.claude/skills/raias-e-pouso/SKILL.md:57`, `.claude/skills/fila-e-dossie/SKILL.md:22`.
-
-leitores:
-
-- O selo `test_claude_md_regras_preservadas.sh` lê o composto `CLAUDE.md` + skills e confere nomes e hashes de linhas. A lista de nomes cita `CODEX-FECHA-A-VOLTA-VIVA`, `COLHEITA-UM-COMANDO` e `SESSAO-NAO-BLOQUEIA-0303-0250`. `bin/tests/test_claude_md_regras_preservadas.sh:66`, `bin/tests/test_claude_md_regras_preservadas.sh:93`, `bin/tests/test_claude_md_regras_preservadas.sh:116`, `bin/tests/claude_md_regras.ref:35`, `bin/tests/claude_md_regras.ref:41`, `bin/tests/claude_md_regras.ref:168`.
-- O selo `test_agente_no_modelo.sh` lê RAIAS 3 e compara a espera escrita com `ESPERA_UNICA`. O disjuntor aplica as travas de espera e polling ao comando Bash recebido. `bin/tests/test_agente_no_modelo.sh:337`, `bin/tests/test_agente_no_modelo.sh:360`, `bin/disjuntor.py:3285`, `bin/disjuntor.py:3354`.
-- Os demais resultados de `COLHEITA` e `segundo plano` tratam da marca de rc, da coleta de outro log, de esperadores de deploy e do selo do placar. `bin/rc_sem_colher.py:424`, `bin/lavrar_abriu_nao_bateu.sh:6`, `bin/deploy_agendado.sh:6`, `bin/reverter_o122.sh:7`, `bin/tests/test_placar_conta_o_retido_do_lastro.sh:438`. A busca por `run_in_background` em `bin/` retornou zero linhas [nao verificado].
-
-escritores:
-
-- **COLHEITA-UM-COMANDO** manda reunir rc, trecho decisivo do `r.md`, log e `date` no mesmo Bash, com cabeçalhos entre as leituras. `.claude/skills/relato-e-pendentes/SKILL.md:28`.
-- **CODEX-FECHA-A-VOLTA-VIVA** exige `RESUMO` na primeira linha, remete ao Bash único e reserva a leitura integral para achado, bloqueio, vermelho, decisão de lei, `!` ou pouso, além do pré-verificador e do opus final. `.claude/skills/codex-e-agentes/SKILL.md:59`.
-- **SESSAO-NAO-BLOQUEIA** manda destacar deploy, ensaio da sombra, suite e push, gravar o rc em arquivo e deixar a colheita a cargo da espera única. `.claude/skills/raias-e-pouso/SKILL.md:58`.
-- **RAIAS item 3** define quem acorda a espera e manda colher tudo o que chegou e preencher as vagas livres antes de esperar de novo. `CLAUDE.md:196`, `CLAUDE.md:205`. `CODEX-ASSUME` também cita a acordada para o preenchimento das vagas. `.claude/skills/fila-e-dossie/SKILL.md:22`.
-
-DECISOES:
-
-- **Fonte única: `COLHEITA-UM-COMANDO`, item 6 de `relato-e-pendentes`.** Incorporar ali o rito de cada acordada: um Bash com rc, `RESUMO`, `PROXIMO.md`, cauda do log e `date`, com o comando curto em primeiro plano. Usar a remissão ao item 6 em RAIAS 3 e fazer o “só” de CODEX-FECHA-A-VOLTA-VIVA qualificar a leitura do `r.md` na colheita comum. `.claude/skills/relato-e-pendentes/SKILL.md:28`, `CLAUDE.md:205`, `.claude/skills/codex-e-agentes/SKILL.md:59`, `.claude/skills/raias-e-pouso/SKILL.md:59`.
-- **O selo prende as cinco linhas do item 6.** Os hashes das linhas 28 a 32 aparecem na referência, na ordem 283, 457, 658, 606 e 255. Uma reescrita avalizada exige atualizar a referência no mesmo commit. A checagem acusa hashes antigos ausentes. `bin/tests/claude_md_linhas.ref:283`, `bin/tests/claude_md_linhas.ref:457`, `bin/tests/claude_md_linhas.ref:658`, `bin/tests/claude_md_linhas.ref:606`, `bin/tests/claude_md_linhas.ref:255`, `bin/tests/test_claude_md_regras_preservadas.sh:116`, `bin/tests/test_claude_md_regras_preservadas.sh:125`.
-
-perguntas de lei:
-
-nenhuma. `CLAUDE.md:180`.
-
-## 05/12 18:17 · sessao 1ec52f1c85bc · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
-
-RESUMO: vermelho | proximo: opus ajustar os minutos dos três pares da cópia e Code repetir os selos | onde: app/chamados/tests/test_contract_crons.py:309  
-leis lidas: LEI-AKITA 1, 5 e 6 (`CLAUDE.md:11`, `:22`, `:24`), L-126 e WRAPPER-JA-2811-1840 (`app/docs/LEIS.md:147`), RED-CERTO (`.claude/skills/codex-e-agentes/SKILL.md:21`).
-
-O B6 agora compara disparos de horário fixo nos dias em que ambos rodam, preservando o critério `início do próximo < fim do atual`. O selo da agenda fica **vermelho como esperado**, pelos três pares abaixo. `app/config/orcamento_cron.py:59`, `app/chamados/tests/test_contract_crons.py:291`.
-
-| Dia | Primeiro cron | Segundo cron | Origem |
-| --- | --- | --- | --- |
-| Segunda 06:52 | `reconciliar_vinculo` (`app/config/crons.py:518`) | `detectar_vinculo_divergente` (`app/config/crons.py:631`) | Criada pelo diff |
-| Segunda 07:53 | `escalonar_documentos_ausencia` (`app/config/crons.py:762`) | `vigiar_familia_ausencia` (`app/config/crons.py:786`) | Criada pelo diff |
-| Domingo 07:18 | `auditar_invariantes_chamados` (`app/config/crons.py:571`) | `vigiar_motor_autoridade` (`app/config/crons.py:630`) | Já existia na `main` |
-
-O [censo em r.md](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-173339/app/r.md:10) lista também os **16 pares renderizáveis na `main`**. A `sombra.sh` da `main` levanta `CronNaoCabe` antes de produzir um horário. Isolei essa entrada em memória para medir as demais. `main:app/config/crons.py:266`, `:350`.
-
-A regressão falhou antes da cura e passou depois. O mutante que restaura `dow == '*'` deixou o B6 da agenda verde por engano e derrubou a regressão. O [log do RED pré-cura](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-173339/app/r.md:66) está em `r.md` porque o destino pedido fica fora das raízes graváveis e `logs/` é ignorado (`.gitignore:53`). Os [três mutantes](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-173339/app/r.md:49) estão descritos no relatório. [nao verificado]
-
-No recorte local, **27 testes Python passaram**, e só o B6 da agenda falhou pelas colisões do censo. Os **6 testes de host passaram**. Nove métodos que dependem de Django ficaram [nao verificado], pois `django.core` e `django.test` estão indisponíveis no ambiente. A lista dos selos e os resultados por arquivo estão em [r.md](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-173339/app/r.md:55). [nao verificado]
-
-_10727 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10731 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
