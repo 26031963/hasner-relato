@@ -1,7 +1,18 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 02:59** · publicado em **05/12/2026 03:02** (UTC-3)
+> Ultima resposta processada: **05/12/2026 03:05** · publicado em **05/12/2026 03:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 03:05 · sessao 42ba9df5cae3 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+A c10 está aplicada na cópia, com o [relato e o censo de leitores](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:1) e a [mensagem LEI-AKITA](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c10.txt:1). Os quatro vermelhos da triagem foram reproduzidos antes da edição e passaram depois da cura. [Resultados locais](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:8) [nao verificado]
+
+- **OS6.** O teste encontra o bloco por `cel.lavrar_veredito` e fornece `_legadas=[]`. Remover esse valor reproduziu o `NameError`. Acrescentar um bloco depois da lavra derrubou o seletor antigo por índice, enquanto o seletor corrigido passou. [Teste OS6](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/ponto/tests/test_os6_lastro_sem_banco.py:23) [nao verificado]
+- **B1.** O censo real mediu `[1252, 1411]`. Essa foi a única entrada atualizada. O mutante `[1252, 1410]` derrubou a catraca. [Registro B1](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/core/tests/test_medida_turno_do_par.py:322)
+- **D2.** O mutante insere uma terceira rejeição direta no ramo de sucesso de `_retratar` em `_fechar_csf`, e `_veredito` a rejeita. Remover ou duplicar o ramo derrubou a asserção de contagem. [Teste D2](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/ponto/tests/test_dst_l2_jz1_rejeita_justificativa.py:483) [nao verificado]
+- **S36.** O manifesto guarda `x.reconciliar()` em `original` e `ch.reconciliar()` em `original_atual`, usado pelos dois enxertos. Sobrescrever `original` com `ch.reconciliar()` voltou a derrubar o selo congelado. A CLI `--mutante S36` acusou apenas S36. [Manifesto S36](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/chamados/tests/e4b_c12_sitios.json:286) · [Provas S36](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:13)
+
+Os recortes rodaram sem banco. Inteira c10, ORM e identidade Git do hash informado [nao verificado]. A inteira fica com o Code após a cura da CRON-15, e o B3 depende do APROVA do opus final. [Limites da verificação](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:20)
 
 ## 05/12 02:59 · sessao 2c47018cedab · SUITE-POR-IMPACTO · construtor · origem=Code
 
@@ -444,12 +455,4 @@ Os cinco caminhos do diff ficam em `bin/` e deram falso no `JUIZ-FECHADA` aplica
 - **Inteira verde — bloqueia.** O placar informa os dois selos de host em rc 0 e a inteira `1205014525_a835fa5c` em rc 1, com 18.983 testes, 15 `CronNaoCabe` e zero `FAIL`. A atribuição a outra obra consta do placar. O critério de inteira verde segue pendente. `placar.txt:2`, `placar.txt:4`, `placar.txt:7` [nao verificado]
 - **Primeiro efeito real — bloqueia.** O dado traz a inteira de pre-opus, sem uma volta intermediária real que ligue seleção efetiva, `Ran` e linha em `logs/suites.log`. Primeiro efeito [nao verificado]. `placar.txt:4`, `app/docs/PROMPTS.md:3515`
 
-## 05/12 02:00 · sessao ff5fefb7daaa · RESOLVER-F1 · construtor · origem=Code
-
-Atualizei as duas entradas da catraca. A ocorrência B1 passou de 276 para 277, e `CLASSIFICAR` ganhou `Command._medir_ids`. A catraca inteira passou com **35 testes**. [r.md](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:4) [nao verificado]
-
-Reproduzi as duas falhas do `RED_base` com os diffs completos. Em memória, restaurar `[276]` fez falhar só a assert de linhas. Remover `_medir_ids` fez falhar só a assert de publicação. O executor amplo do E3 parou na importação de `django.db`. Os demais resultados estão no relatório. [r.md](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:11)
-
-O commit ficou pendente pela proibição de `git commit` no brief. O HEAD segue em `a88d2e46d`. A mensagem com `LEI-AKITA` está pronta. [msg_c13.txt](/home/ronald/wt-codex-resolver-f1-124621/app/msg_c13.txt:1)
-
-_10570 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10571 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
