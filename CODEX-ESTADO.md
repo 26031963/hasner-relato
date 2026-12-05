@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 10:23** · publicado em **05/12/2026 10:22** (UTC-3)
+> Ultima resposta processada: **05/12/2026 10:25** · publicado em **05/12/2026 10:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 10:25 · sessao b1681ffd4f5c · SUITE-POR-IMPACTO · construtor · origem=Code
+
+A c22 restaura a paridade da coleta com NUL e fd 0 fechado, grava um recibo por desfecho e invalida por `pwrite` apenas a faixa conferida no inode deslocado. [suite.sh](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite.sh:475) · [Escritor](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite_impacto_recibo.py:190) [nao verificado]
+
+Os seis selos pedidos passaram. Contra a c21, os 14 testes dirigidos deram RED. Os 24 mutantes isolados falharam pelas asserções descritas no relato. As medianas pareadas de 25 chamadas foram **90,819 → 90,925 ms** na pista e **76,592 → 73,049 ms** na VM. [Relato e tabela de mutantes](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:19) · [Mensagem de commit](/home/ronald/wt-codex-suite-por-impacto-231722/app/msg_c22.txt) [nao verificado]
+
+Na sonda com o primeiro `pede` retido por 1 s, a c22 registrou uma linha e preservou o status de TERM, com saída após 1,066 s. O relato também documenta os limites de `KILL` e do alias `VOLTA_PORQUE`. Os quatro selos com fixture Git e a certificação da sessão seguem [nao verificado]. [Limites](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:11) [nao verificado]
 
 ## 05/12 10:23 · sessao d58a7fc8e6cc · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
 
@@ -488,14 +496,4 @@ Faltam casos que cobrem a propagação do dia civil até a grade, a exclusão pe
 - **Exceções e selo.** Zero `try/except` novo no diff fornecido. O `except` informacional já existente passa a capturar também falha do `INSERT`. O comentário «Fallback informacional» saiu, e o caminho mensal que tenta o auditável e depois o informacional continua. Os testes novos de integração fixam o relógio ou controlam os ticks. O diff fornecido não toca `JUIZ-FECHADA`, `crons.py`, pacote `models/` ou `.claude/`. Ele altera `relatorios/models.py` e inclui duas migrations, que exigem `APROVA-DIFF` do opus final. `app/relatorios/services.py:263`, `app/relatorios/services.py:277`, `app/folha/tests/test_rescisao.py:31`, `app/folha/tests/test_rescisao.py:239`, `bin/codex_pergunta.sh:273`, `bin/codex_pergunta.sh:293`, `bin/disjuntor.py:2223`, `app/relatorios/models.py:36`, `app/relatorios/migrations/0003_registro_pdf_livre.py:7`, `app/relatorios/migrations/0004_registropdfauditavel_gerado_por_nulo.py:8`.
 - **Placar.** Rodei 44 testes puros com adaptador de `SimpleTestCase`, todos verdes. A integração local parou no import de `django.core`. O material fornecido relata c1m base com 3 falhas, verde com 68 testes e Ma–Md mortos conforme o quadro. A inteira informada tem 19.015 testes e 15 erros atribuídos a `CronNaoCabe`, sem outra falha ou erro informado. Reprodução independente da pista, identidade Git da cópia, opus final novo e smoke da UI **[nao verificado]**. `app/core/tests/test_medida_turno_do_par.py:106`, `app/folha/tests/test_rescisao_periodo.py:10`, `app/relatorios/tests/test_lavratura_parcial.py:11`, `app/manage.py:11`, `app/config/crons.py:227`, `app/docs/LEIS.md:147`.
 
-## 05/12 08:05 · sessao 77f1eb281fe2 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: rodar RED-CERTO e medir os tetos na imagem de teste, copia sem Django | onde: manage.py:11 [nao verificado]
-
-Corrigi o predicado de conversa no juiz. A consulta correlacionada usa `exact` com `OuterRef('pk')`, e a consulta em lote usa `in` com IDs concretos. Ambas consultam origem ou destino pelo mesmo predicado. [ponto/supra_juiz.py:634](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/ponto/supra_juiz.py:634)
-
-Passaram 56 testes sem banco. O RED novo falhou por asserção na base e com o mutante que restaura `in` com `(OuterRef('pk'),)`. A rodada ORM parou no import de Django. O GREEN ORM e as contagens de queries dos tetos seguem [nao verificado]. [r.md:19](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:19) · [r.md:32](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:32) [nao verificado]
-
-Entreguei o [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:1) com as âncoras, os mutantes e os comandos para o Code, e o [msg_c12c.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c12c.txt:1) com a linha LEI-AKITA.
-
-_10625 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10626 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
