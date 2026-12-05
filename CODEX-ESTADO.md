@@ -1,7 +1,117 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 22:40** · publicado em **04/12/2026 22:40** (UTC-3)
+> Ultima resposta processada: **04/12/2026 22:48** · publicado em **04/12/2026 22:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 22:48 · sessao 7fa6eb4a2fcf · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+Entreguei a cura c6 na cópia. O `_rec` voltou a fechar antes da ressuscitação, com autorização do mesmo juiz CSF e com contador e rejulgamento preservados. O consumidor voltou a entregar a folga reescrita à porta canônica, inclusive com lavra humana `trabalhou` para cobrança sem marcos nomeados. O C12 usa a identidade de S37 na BASE, o D2 passou com seis fechos e o `MAPA.md` foi regenerado pelo gerador. `app/ponto/services/cartorio.py:1623`, `app/chamados/reconciliador.py:1618`, `app/ponto/supra_juiz.py:584`, `app/chamados/tests/e4b_c12_verificar.py:144`, `app/ponto/tests/test_dst_l2_jz1_rejeita_justificativa.py:457`, `app/docs/MAPA.md:184`
+
+- **Mutante da ordem** — move o `_rec` para depois da ressuscitação. O teste falha porque o fio é religado. `app/mut_c6.json:3`, `app/ponto/tests/test_e4b_c5_sem_banco.py:302`
+- **Mutante da folga** — retira a folga reescrita da consulta de células do evento. O teste falha porque a retratação esperada não ocorre. `app/mut_c6.json:10`, `app/ponto/tests/test_e4b_c5_sem_banco.py:171`
+
+Passaram 50 testes dirigidos. Os 21 mutantes do manifesto reconstituído falharam por asserção em memória. O gerador usou os totais de portas versionados. A contagem pelo resolvedor Django, os quatro casos ORM da triagem e a suíte inteira ficam **[nao verificado]**. O comando local parou no import de `django.core`. `app/r.md:7`, `:11`, `:12`, `app/manage.py:11`
+
+Entregáveis: [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:1), [msg_c6.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c6.txt:1) e [mut_c6.json](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/mut_c6.json:1).
+
+## 04/12 22:45 · sessao ef7c502b2ef5 · R1-SEM-DONO-2611 · leitura · origem=Code
+
+RESUMO: achado 65 | proximo: encaminhar os 28 complementos às obras indicadas | onde: app/docs/BACKLOG.md:836  
+leis lidas: L-032 (`app/docs/LEIS.md:80`), L-084 (`app/docs/LEIS.md:116`), L-085 (`app/docs/LEIS.md:117`), L-099 (`app/docs/LEIS.md:122`), L-114 (`app/docs/LEIS.md:154`), L-115 (`app/docs/LEIS.md:153`).
+
+**65 de 65 dias com obra responsável pelo encaminhamento.** São 30 atribuições do anexo, 7 enquadramentos adicionais em escopo existente e 28 complementos. As 65 linhas ficam no placar `ESTRUTURA`. A entrega é o conteúdo de `r.md` nesta resposta. A publicação em `logs/r1remede/` fica `[nao verificado]`. `app/docs/RELATO.md:523,1894,9018,9601` · `app/docs/BACKLOG.md:824,836` · `r1_sem_dono_ja_0412_2240.txt:1`
+
+### O que sustenta cada classe dos 35
+
+- **`e6_zero_esp_trabalho` — 6 dias.** O E6 atribui cada bloco à data civil da primeira batida e lê zero quando o dia não tem chave de minutos. O espelho pode ter um parcial fechado na chave do turno. Para col037 em 05/10, há registro do par pós-pausa que explica os 241 min do espelho. Para col382 em 30/09, há registro nominal da cauda e dos 364 min numa divergência entre grade e ata. A proveniência do valor lido em 04/12 e o deslocamento exato dos pares nos demais dias ficam `[nao verificado]`. `app/ponto/calculador/nucleo.py:235–246` · `app/ponto/management/commands/e6_oraculo.py:263–269,342–372` · `app/ponto/turnos.py:609–622,719–741` · `app/ponto/turnos.py:267–277` · `app/docs/RELATO.md:2291,9008` · `app/docs/RELATO-ARQUIVO.md:36283–36307`
+- **`esp_zero_e6_trabalho` — 4 dias.** O E6 forma um par e encontra minutos. Do outro lado, o realizado soma os turnos daquele `data_turno` com fecho. Sem turnos, retorna `None`, e o comando tenta `pago_h`. Sem valor nas duas fontes, o dia é pulado. Portanto há um zero lido nos quatro dias, e a origem exata desse zero fica `[nao verificado]`. Col348 tem uma obra nominal de intermitente sem convocação, com nexo para 11/10 `[nao verificado]`. `app/ponto/calculador/nucleo.py:235–246` · `app/ponto/turnos.py:609–622,719–741,756–771` · `app/ponto/management/commands/e6_oraculo.py:263–269,342–372` · `app/docs/BACKLOG.md:1499,2490` · `r1_dono_20261204.txt:12,22,37,80`
+- **`diverge_10_60` — 9 dias.** O E6 soma pares adjacentes. O realizado usa o fecho do turno e a pausa reconhecida pelo juiz ou a janela declarada na célula. Isso explica as assinaturas de pausa da tabela. Col369 tem registro do vão interno pago no espelho. Col864 tem a mesma assinatura em feriado, com a causa por chave `[nao verificado]`. O `−10` impresso de col114 em 08/11 preserva a classe porque o teste de tolerância precede o arredondamento. `app/ponto/calculador/nucleo.py:235–252` · `app/ponto/turnos.py:734–771,798–865` · `app/ponto/services/espelho.py:265–273` · `app/ponto/management/commands/e6_oraculo.py:362–372,400–404` · `app/docs/RELATO.md:9020,9646` · `r1_dono_20261204.txt:23,35,51`
+- **`diverge_acima_60` — 16 dias.** O limite junta mecanismos diferentes. Há pareamento posicional documentado, indícios de atribuição da madrugada e um caso candidato de soma versus exibição. A tabela aponta o ramo por chave. Onde o recorte só mostra os totais, a causa de origem fica `[nao verificado]`. `app/ponto/management/commands/e6_oraculo.py:362–378` · `app/ponto/calculador/nucleo.py:214–246` · `app/ponto/services/espelho.py:624–647,734–757` · `app/docs/RELATO.md:1894,1908,5048` · `r1_dono_20261204.txt:28–36,47–81`
+
+### Erros do `e6_oraculo`
+
+- **Os 15 do anexo têm fundamento para a fila `ORACULO-E6-43-DEFEITOS`, pela linha `EV-NA-BRECHA-1611`.** São 13 de col252 pela assinatura de pausa pré-assinalada, nas linhas R14–21 e R58–62, e dois pelo carimbo de corte, col909 em 11/11 e col922 em 02/11. Nos 13, o E6 soma só os pares e prescinde da janela cadastrada. Nos dois cortes, o defeito verificável é que o próprio E6 deixou um bloco ímpar. O valor correto do dia fica `[nao verificado]` nos dois. Em col909, `831` fica fora de `245–374`. Em col922, `419` cabe em `282–479`. `app/docs/BACKLOG.md:824` · `app/docs/GRADE-MESTRA.md:303` · `app/docs/RELATO.md:523,4341,5047` · `app/ponto/calculador/nucleo.py:214–252` · `app/ponto/management/commands/e6_oraculo.py:393–403` · `r1_dono_20261204.txt:14–21,58–62,75,78`
+- **Dos 35, mais 7 têm atribuição sustentada ao instrumento.** A sonda anterior atribuiu a divergência ao E6 em col114 15/11, col130 29/10, col220 10/11, col874 22/10 e col996 10/11. As cinco chaves permanecem no recorte de 04/12. O ramo exato por chave na rodada de 04/12 fica `[nao verificado]`. Para col478 25/09 e col854 04/10, o histórico registra pares `E/E` de 465 e 395 segundos. O pareamento posicional do E6 soma esses pares como trabalho e reproduz os pisos impressos de 8 e 7 min. `app/docs/RELATO.md:1894,9018,9601` · `app/ponto/calculador/nucleo.py:235–246` · `app/ponto/management/commands/e6_oraculo.py:401–404` · `r1_dono_20261204.txt:28,34,52–53,57,73,81`
+- **O instrumento também é candidato** para col252 18–19/11 pela mesma assinatura dos 13, para col112 21–22/10 pelo dossiê de pareamento e para col746 24/09 pela sequência `E/E/S/S` registrada na fixture. O replay exato dessas cinco chaves fica `[nao verificado]`. Para col922 em 01/11, o diagnóstico anterior aponta soma versus exibição do sistema, com nexo para `1382 × 68` em 04/12 `[nao verificado]`. `app/docs/RELATO.md:1908,4877,5048,8788` · `app/escala/tests/test_juiz_do_par_ata_casa_pelo_turno.py:319–326` · `app/ponto/calculador/nucleo.py:235–252` · `r1_dono_20261204.txt:32,47–48,63–64,77`
+
+### Texto dos complementos
+
+| Obra existente | Linhas ESTRUTURA do anexo de 04/12 | Complemento |
+|---|---|---|
+| MOTOR-LE-O-TURNO — `app/docs/BACKLOG.md:2448` | R10–11, R29–30, R66 | Incluir os cinco pares dia–colaborador em que a chave do E6 fica sem minutos e o espelho tem realizado positivo, para conferir a origem e o dia do parcial. |
+| O195 — `app/docs/BACKLOG.md:1612` | R25 | Incluir o confronto dos 364 min de col382 em 30/09 entre a cauda atribuída pelo juiz, o realizado lido e a chave civil do E6. |
+| O54 / E1-sem-previsão — `app/docs/BACKLOG.md:1499` · `app/core/espelho_verdade.py:60–61` | R12, R37, R80 | Incluir os três espelhos zerados com par positivo no E6, identificando a célula, o turno fechado e a fonte do zero em cada chave. |
+| INTERMITENTE-SEM-CONVOCACAO — `app/docs/BACKLOG.md:2490` | R22 | Incluir col348 em 11/10 para verificar se a célula do intermitente explica o espelho zero diante do par de 665 min do E6. |
+| R1-ESTRUTURA-91 — `app/docs/BACKLOG.md:1929` | R23, R26–27, R35 | Incluir as duas assinaturas de `−60` em feriado e os dois pares de `+11/+13`, com o papel das batidas e a pausa declarada por chave. |
+| ORACULO-E6-43-DEFEITOS, via EV-NA-BRECHA-1611 — `app/docs/BACKLOG.md:824` | R32, R47–48, R63–64 | Incluir as cinco chaves candidatas, conferindo o pareamento posicional de col746 e col112 e a pausa pré-assinalada de col252. |
+| EV-NA-BRECHA-1611 — `app/docs/BACKLOG.md:824` | R51, R74 | Incluir col114 em 08/11 e col884 em 08/11 para identificar os papéis das batidas internas e a origem dos descontos de pausa. |
+| MOTOR-LE-O-TURNO-DIA-DO-PAR — `app/docs/BACKLOG.md:2077` | R56, R69 | Incluir os dois dias de oito batidas na conferência de pertencimento dos pares de madrugada entre dia civil, dia do turno e chave do E6. |
+| O54 / E3-geometria — `app/docs/BACKLOG.md:1499` · `app/docs/RELATO.md:5048` | R31, R36, R67, R77, R79 | Incluir os cinco dias no confronto entre turnos somados no realizado, turnos exibidos e pares do E6, preservando a hipótese nominal de soma versus exibição de col922. |
+
+### Tabela final dos 65 dias
+
+`R` é a linha `ESTRUTURA` de `r1_dono_20261204.txt`, também usada como referência na coluna **Linha do anexo** de `estrutura_por_obra_20261204.md`. As datas são de 2026 e a competência é a seção da sonda. `B` = `app/docs/BACKLOG.md`, `REL` = `app/docs/RELATO.md`, `E6` = `app/ponto/management/commands/e6_oraculo.py`, `N` = `app/ponto/calculador/nucleo.py`, `T` = `app/ponto/turnos.py`, `ESP` = `app/ponto/services/espelho.py`, `M` = `app/ponto/motor_calculo_v2.py` e `JHE` = `app/ponto/janela_he.py`. `s` indica complemento nesta leitura. `r1_dono_20261204.txt:2,10–38,46–82` · `app/docs/LEIS.md:77,122,154`
+
+| Comp | Colab | Data | Classe | Causa e linha ESTRUTURA | Obra dona | Compl. |
+|---:|---|---|---|---|---|:---:|
+| 10 | col037 | 10-05 | `e6_zero_esp_trabalho` | R:10 · Parcial pós-pausa de 241 no espelho, piso 0 na chave E6. Posição do par no E6 `[nao verificado]`. REL:2291,9008 · N:235–246 · T:719–741 | MOTOR-LE-O-TURNO · B:2448 | s |
+| 10 | col037 | 10-09 | `e6_zero_esp_trabalho` | R:11 · Espelho 241, E6 sem minutos na chave. Par e dia de origem `[nao verificado]`. E6:350–372 · N:235–246 · T:719–741 | MOTOR-LE-O-TURNO · B:2448 | s |
+| 10 | col129 | 10-12 | `esp_zero_e6_trabalho` | R:12 · Par de 779 no E6, realizado lido 0 em aberto. Fecho e fonte do zero `[nao verificado]`. N:235–246 · T:719–741 · E6:263–269 | O54 / E1-sem-previsão · B:1499 | s |
+| 10 | col218 | 10-15 | `e6_zero_esp_trabalho` | R:13 · Parcial de 105 em aberto. O caso nominal é a cauda da madrugada que o filtro da ata retirava pela data civil. M:707–716,2517–2532 · E6:350–372 | R1-A-i-FILTRO-DATA-CIVIL · B:1863 | n |
+| 10 | col252 | 09-23 | `diverge_10_60` | R:14 · Pausa pré-assinalada, `+46`. N:245–252 · T:756–764 · REL:523,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
+| 10 | col252 | 09-24 | `diverge_10_60` | R:15 · Pausa pré-assinalada, `+46`. N:245–252 · T:756–764 · REL:523,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
+| 10 | col252 | 09-25 | `diverge_10_60` | R:16 · Pausa pré-assinalada, `+48`. N:245–252 · T:756–764 · REL:523,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
+| 10 | col252 | 09-28 | `diverge_10_60` | R:17 · Pausa pré-assinalada, `+46`. N:245–252 · T:756–764 · REL:523,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
+| 10 | col252 | 10-01 | `diverge_10_60` | R:18 · Pausa pré-assinalada, `+45`. N:245–252 · T:756–764 · REL:523,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
+| 10 | col252 | 10-02 | `diverge_10_60` | R:19 · Pausa pré-assinalada, `+48`. N:245–252 · T:756–764 · REL:523,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
+| 10 | col252 | 10-06 | `diverge_10_60` | R:20 · Pausa pré-assinalada, `+46`. N:245–252 · T:756–764 · REL:523,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
+| 10 | col252 | 10-09 | `diverge_10_60` | R:21 · Pausa pré-assinalada, `+48`. N:245–252 · T:756–764 · REL:523,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
+| 10 | col348 | 10-11 | `esp_zero_e6_trabalho` | R:22 · Par E6 de 665, espelho 0 em folga. Convocação e fecho do turno `[nao verificado]`. N:235–246 · T:719–741 · E6:263–269 · B:2490 | INTERMITENTE-SEM-CONVOCACAO · B:2490 | s |
+| 10 | col369 | 10-12 | `diverge_10_60` | R:23 · Feriado, espelho igual ao vão de 476 e E6 soma 416. Histórico registra pausa interna agregada ao trabalho e diverge sobre os tipos gravados. T:734–771,798–865 · N:245–252 · REL:9020,9646 | R1-ESTRUTURA-91 · B:1929 | s |
+| 10 | col382 | 09-21 | `diverge_acima_60` | R:24 · Plantão cujo marco de início é da véspera, embora a entrada seja após meia-noite. Delta de 389 registrado. T:248–265 · M:2582–2586 · B:1525,1629 | O76 · B:1525 | n |
+| 10 | col382 | 09-30 | `e6_zero_esp_trabalho` | R:25 · Cauda historicamente atribuída em chaves diferentes, com os mesmos 364 min no gravado. Fonte dos 364 no espelho de 04/12 `[nao verificado]`. T:267–277 · N:235–246 · `app/docs/RELATO-ARQUIVO.md:36290–36307` | O195 · B:1612 | s |
+| 10 | col451 | 09-23 | `diverge_10_60` | R:26 · Par E6 inteiro de 718, parcial do espelho 707. Origem dos 11 min `[nao verificado]`. N:235–246 · T:734–771 | R1-ESTRUTURA-91 · B:1929 | s |
+| 10 | col451 | 09-25 | `diverge_10_60` | R:27 · Par E6 inteiro de 718, parcial do espelho 705. Origem dos 13 min `[nao verificado]`. N:235–246 · T:734–771 | R1-ESTRUTURA-91 · B:1929 | s |
+| 10 | col478 | 09-25 | `diverge_acima_60` | R:28 · E6 soma `E/E` de 465 s, que imprime 8 min. A borda posicional mantém a segunda `E` no vão do dia. N:235–246 · T:638–732 · REL:9018,9601 | ORACULO-E6-43-DEFEITOS · B:824 | n |
+| 10 | col515 | 10-09 | `e6_zero_esp_trabalho` | R:29 · Espelho 244 com piso 0, em aberto. Par e dia de origem `[nao verificado]`. E6:350–372 · N:235–246 · T:719–741 | MOTOR-LE-O-TURNO · B:2448 | s |
+| 10 | col515 | 10-11 | `e6_zero_esp_trabalho` | R:30 · Espelho 245 com piso 0, em aberto. Par e dia de origem `[nao verificado]`. E6:350–372 · N:235–246 · T:719–741 | MOTOR-LE-O-TURNO · B:2448 | s |
+| 10 | col723 | 10-08 | `diverge_acima_60` | R:31 · Espelho 440 dentro do intervalo numérico 345–500. Diferença entre pares do E6 e soma dos turnos, origem dos 95 min `[nao verificado]`. N:235–252 · T:719–771 | O54 / E3-geometria · B:1499 | s |
+| 10 | col746 | 09-24 | `diverge_acima_60` | R:32 · Fixture nominal `E/E/S/S`, com papéis internos definidos pela ata. O E6 soma os pares adjacentes. Replay do piso 193 `[nao verificado]`. N:245–246 · `app/escala/tests/test_juiz_do_par_ata_casa_pelo_turno.py:319–326` | ORACULO-E6-43-DEFEITOS · B:824 | s |
+| 10 | col841 | 10-20 | `diverge_acima_60` | R:33 · Caso nominal de pausa deslocada, órfã na ata, com 681 min no juiz. ESP:265–273 · T:734–771,798–865 · B:1892 | ATA-X-TURNO-PAUSA · B:1892 | n |
+| 10 | col854 | 10-04 | `diverge_acima_60` | R:34 · E6 soma `E/E` de 395 s, que imprime 7 min. A borda posicional mantém a segunda `E` no vão do dia. N:235–246 · T:638–732 · REL:9018,9601 | ORACULO-E6-43-DEFEITOS · B:824 | n |
+| 10 | col864 | 10-12 | `diverge_10_60` | R:35 · Feriado, espelho e teto 509, piso 449. Vão interno de 60 excluído pelo E6. Reconhecimento desse vão como pausa pela célula `[nao verificado]`. N:235–252 · T:734–771 | R1-ESTRUTURA-91 · B:1929 | s |
+| 10 | col876 | 09-21 | `diverge_acima_60` | R:36 · Quatro batidas no recorte e piso 665 contra parcial 550. Pareamento e fecho que geraram a diferença `[nao verificado]`. N:235–252 · T:609–622,734–771 | O54 / E3-geometria · B:1499 | s |
+| 10 | col988 | 10-10 | `esp_zero_e6_trabalho` | R:37 · Par de 180 no E6, espelho 0 em aberto. Fecho e fonte do zero `[nao verificado]`. N:235–246 · T:719–741 · E6:263–269 | O54 / E1-sem-previsão · B:1499 | s |
+| 11 | col037 | 11-14 | `e6_zero_esp_trabalho` | R:46 · Espelho 241, chave E6 sem minutos. Caso nominal do complemento já registrado. E6:350–372 · N:235–246 · B:2448 | MOTOR-LE-O-TURNO · B:2448 | n |
+| 11 | col112 | 10-21 | `diverge_acima_60` | R:47 · Par posicional E6 de 838 contra 546 do espelho. Pareamento é a hipótese nominal, nexo `[nao verificado]`. N:235–246 · T:719–771 · REL:1908 | ORACULO-E6-43-DEFEITOS · B:824 | s |
+| 11 | col112 | 10-22 | `diverge_acima_60` | R:48 · Par posicional E6 de 835 contra 541 do espelho. Pareamento é a hipótese nominal, nexo `[nao verificado]`. N:235–246 · T:719–771 · REL:1908 | ORACULO-E6-43-DEFEITOS · B:824 | s |
+| 11 | col113 | 10-30 | `e6_zero_esp_trabalho` | R:49 · Espelho 242, chave E6 sem minutos. Caso nominal registrado. E6:350–372 · N:235–246 · B:2448 | MOTOR-LE-O-TURNO · B:2448 | n |
+| 11 | col113 | 11-01 | `e6_zero_esp_trabalho` | R:50 · Espelho 241, chave E6 sem minutos. Caso nominal registrado. E6:350–372 · N:235–246 · B:2448 | MOTOR-LE-O-TURNO · B:2448 | n |
+| 11 | col114 | 11-08 | `diverge_10_60` | R:51 · Em relação ao teto 499, o espelho está 60 abaixo e o piso E6 está 70 abaixo. Pausa aposta pela célula e ramo exato `[nao verificado]`. O delta impresso `−10` é arredondado. N:245–252 · T:756–764 · E6:362–372,401 · REL:1908 | EV-NA-BRECHA-1611 · B:824 | s |
+| 11 | col114 | 11-15 | `diverge_10_60` | R:52 · Feriado, espelho e teto 499, piso 440. Sonda anterior atribui ao pareamento E6 frente ao realizado. Ramo de 04/12 `[nao verificado]`. N:214–246 · T:719–771 · REL:1894 | ORACULO-E6-43-DEFEITOS · B:824 | n |
+| 11 | col130 | 10-29 | `diverge_acima_60` | R:53 · Parcial 335 contra o piso 672. Sonda anterior atribui ao pareamento E6 frente ao realizado. Ramo de 04/12 `[nao verificado]`. N:214–246 · T:719–771 · REL:1894 | ORACULO-E6-43-DEFEITOS · B:824 | n |
+| 11 | col200 | 10-29 | `e6_zero_esp_trabalho` | R:54 · Espelho 180, chave E6 sem minutos. Caso nominal registrado. E6:350–372 · N:235–246 · B:2448 | MOTOR-LE-O-TURNO · B:2448 | n |
+| 11 | col200 | 11-02 | `e6_zero_esp_trabalho` | R:55 · Espelho 180, chave E6 sem minutos. Caso nominal registrado. E6:350–372 · N:235–246 · B:2448 | MOTOR-LE-O-TURNO · B:2448 | n |
+| 11 | col200 | 11-03 | `diverge_acima_60` | R:56 · `420 × 598`, oito batidas. Há par civil de 03/11 atribuído pelo juiz a 02/11. Vínculo desse par com os `+178` `[nao verificado]`. N:235–246 · T:1253–1274 · M:2582–2586 · REL:1908,2139 | MOTOR-LE-O-TURNO-DIA-DO-PAR · B:2077 | s |
+| 11 | col220 | 11-10 | `diverge_acima_60` | R:57 · Parcial 337 contra o piso 430. Sonda anterior atribui ao pareamento E6 frente ao realizado. Ramo de 04/12 `[nao verificado]`. N:214–246 · T:719–771 · REL:1894 | ORACULO-E6-43-DEFEITOS · B:824 | n |
+| 11 | col252 | 11-09 | `diverge_10_60` | R:58 · Pausa curta documentada e janela pré-assinalada, `+46`. N:245–252 · T:756–764 · REL:4341,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
+| 11 | col252 | 11-10 | `diverge_10_60` | R:59 · Pausa curta documentada e janela pré-assinalada, `+47`. N:245–252 · T:756–764 · REL:4341,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
+| 11 | col252 | 11-11 | `diverge_10_60` | R:60 · Pausa curta documentada e janela pré-assinalada, `+48`. N:245–252 · T:756–764 · REL:4341,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
+| 11 | col252 | 11-13 | `diverge_10_60` | R:61 · Pausa curta documentada e janela pré-assinalada, `+46`. N:245–252 · T:756–764 · REL:4341,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
+| 11 | col252 | 11-17 | `diverge_10_60` | R:62 · Pausa curta documentada e janela pré-assinalada, `+45`. N:245–252 · T:756–764 · REL:4341,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
+| 11 | col252 | 11-18 | `diverge_10_60` | R:63 · `550 × 596–610`: vão menos piso 14, vão menos espelho 60. Mesma assinatura de pausa, marcações e célula `[nao verificado]`. N:245–252 · T:756–764 · REL:1908 | ORACULO-E6-43-DEFEITOS · B:824 | s |
+| 11 | col252 | 11-19 | `diverge_10_60` | R:64 · `554 × 599–613`: diferenças impressas de 14 e 59 frente ao teto. Mesma assinatura de pausa, marcações e célula `[nao verificado]`. N:245–252 · T:756–764 · REL:1908 | ORACULO-E6-43-DEFEITOS · B:824 | s |
+| 11 | col296 | 11-02 | `e6_zero_esp_trabalho` | R:65 · Espelho 345, chave E6 sem minutos. Caso nominal registrado. E6:350–372 · N:235–246 · B:2448 | MOTOR-LE-O-TURNO · B:2448 | n |
+| 11 | col302 | 11-20 | `e6_zero_esp_trabalho` | R:66 · Espelho 296, piso 0 em aberto. Par e dia de origem `[nao verificado]`. E6:350–372 · N:235–246 · T:719–741 · REL:1908 | MOTOR-LE-O-TURNO · B:2448 | s |
+| 11 | col334 | 11-17 | `diverge_acima_60` | R:67 · Parcial 300 contra piso 682. Posicionamento dos pares, fecho e papel da célula `[nao verificado]`. N:235–252 · T:609–622,719–771 | O54 / E3-geometria · B:1499 | s |
+| 11 | col382 | 11-10 | `e6_zero_esp_trabalho` | R:68 · Espelho 418, chave E6 sem minutos. Parcial de madrugada nominal no registro anterior. E6:350–372 · N:235–246 · REL:2291 | MOTOR-LE-O-TURNO · B:2448 | n |
+| 11 | col382 | 11-11 | `diverge_acima_60` | R:69 · `437 × 854`, oito batidas. Dossiê aponta madrugada. O efeito da relavra nessa chave e o par que explica `+417` ficam `[nao verificado]`. N:235–246 · T:1253–1274 · M:2582–2586 · REL:1908,1932 | MOTOR-LE-O-TURNO-DIA-DO-PAR · B:2077 | s |
+| 11 | col516 | 10-23 | `e6_zero_esp_trabalho` | R:70 · Espelho 361, chave E6 sem minutos. Caso nominal registrado. E6:350–372 · N:235–246 · B:2448 | MOTOR-LE-O-TURNO · B:2448 | n |
+| 11 | col727 | 11-10 | `e6_zero_esp_trabalho` | R:71 · Espelho 307, chave E6 sem minutos. Caso nominal registrado. E6:350–372 · N:235–246 · B:2448 | MOTOR-LE-O-TURNO · B:2448 | n |
+| 11 | col841 | 11-16 | `e6_zero_esp_trabalho` | R:72 · Espelho 178, piso 0. Caso nominal de mudança de chave pelo dia da jornada. N:235–246 · T:248–298 · B:2448 | MOTOR-LE-O-TURNO · B:2448 | n |
+| 11 | col874 | 10-22 | `diverge_acima_60` | R:73 · Espelho 667 contra par E6 de 383. Sonda anteri
+
+[truncado em 20000 de 22765 caracteres]
 
 ## 04/12 22:40 · sessao 4514c0adb6e4 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -987,27 +1097,4 @@ leis lidas: LEI-AKITA (CLAUDE.md:8), RED adversarial (CLAUDE.md:22), trava juiz 
 
 A execução local de `test_juiz_unico_eventos` rodou 46 testes e terminou com um erro de importação de `django.db`. Os testes alterados que dependem do banco e a suíte inteira ficam [nao verificado]. app/ponto/tests/test_juiz_unico_eventos.py:453.
 
-## 04/12 21:35 · sessao 014f2a3faaf3 · RESOLVER-F1 · verificador · origem=Code
-
-RESUMO: bloqueia 3 | proximo: corrigir a prova de lastro sem slot e reforçar os testes | onde: app/chamados/juizes.py:817
-leis lidas: LEI-AKITA 1, 2, 5 e 8 e trava de juiz novo (CLAUDE.md:11, :14, :22, :29, :69), L-070 (app/docs/LEIS.md:97), L-073 (app/docs/LEIS.md:100), L-121 e L-123 (app/docs/LEIS.md:142, :144).
-
-1. **Batida de outro dia dá lastro.** Em memória, uma pergunta de 10/11/2026 sobre a volta do intervalo, com resposta vigente `20:01`, `PLANTIO_SEM_TS` e lâmpada `E` acesa às `21:00`, recebeu `True` com uma única vinculada `E` de **12/11 às `21:00`**. Também recebeu `True` no corte de **10/11 às `20:30`** com a vinculada daquele dia às **`21:00`**. Nos dois casos o esperado é `False`. O ramo compara só tipo e `HH:MM`. O leitor de papéis da ata já resolve a data da luz em relação ao marco. O ramo anterior também aceitava essas entradas. `app/chamados/juizes.py:810`, `app/chamados/juizes.py:815`, `app/ponto/juiz_batida.py:86`, `app/ponto/juiz_batida.py:241`, `app/docs/LEIS.md:100`.
-2. **Duas pausas completas perdem lastro.** Acrescentei à fixture de `25844` uma segunda pausa `22:00–22:30`, com ambas as pausas completas e batidas `E` vinculadas às duas voltas, `21:00` e `22:30`. Com `PLANTIO_SEM_TS`, o ramo anterior retornou `True` e o novo retornou `False`. A leitura booleana confirma as duas voltas, mas `ler_lampada=True` devolve `None` assim que há duas linhas, mesmo com ambas provadas. `app/chamados/tests/test_sentinela_volta5_sem_banco.py:85`, `app/chamados/juizes.py:1015`, `app/chamados/juizes.py:1034`, `app/escala/tests/test_leitores_segundo_intervalo.py:90`.
-3. **Os testes deixam passar as duas remoções de guardas de tipo.** Os três testes alterados passaram em memória ao remover somente `.filter(tipo=tipo_marco)` e passaram de novo ao remover somente a comparação com `tipo_real`. No caso `25844`, a fixture troca o tipo da batida e `tipo_real` juntos. Um negativo com lâmpada `E` acesa, `tipo_real='E'` e vinculada `S` no mesmo minuto separa as duas guardas. Os três testes falharam com o ramo anterior do anexo reposto em memória. O RED registrado no commit está [nao verificado]. `app/chamados/tests/test_sentinela_volta5_sem_banco.py:60`, `app/chamados/tests/test_sentinela_volta5_sem_banco.py:98`, `app/chamados/tests/test_sentinela_volta5_sem_banco.py:106`, `app/chamados/juizes.py:820`.
-
-**Quem mais lê.** Quando a entrada passa de `True` para `False`, o vigia troca `com_registro` por `slot_nao_derivavel`, classe que o reparo trata como fora de escopo e cuja descrição no vigia ainda pressupõe ausência de vínculo. O explicador pode deixar de dar `resolvida`, a próxima lavra grava `nao`, e o Raio-X usa o `sim` persistido enquanto ele estiver gravado. O retorno também controla a guarda do S143 e a do carimbo de pendentes no fechamento da disputa. Inclusão desses leitores no censo do commit e impacto em produção [nao verificado]. `app/chamados/services/vigia_carimbo.py:44`, `app/chamados/services/vigia_carimbo.py:65`, `app/chamados/services/passivo_validado.py:57`, `app/chamados/services/explicador.py:120`, `app/chamados/veredito_lavrado.py:263`, `app/chamados/services/raiox.py:150`, `app/chamados/services/disputa_emissao.py:2125`, `app/chamados/services/materializacao.py:2417`.
-
-**Derivação e LEI-AKITA.** O diff reaproveita a leitura da lâmpada e acrescenta, dentro do juiz existente, um critério próprio para atribuir a luz à batida. Essa atribuição por minuto perde o instante que o leitor de papéis já resolve. O `try/except` e a saída pelo destino ou retratação são preexistentes. A consulta da lâmpada e a comparação novas ficam sob esse mesmo `except`. A leitura da linha da ata corresponde à **lâmpada** do glossário, mas a identidade da batida que a acendeu fica sem prova no primeiro contraexemplo. A cópia respondeu `not a git repository` ao `git log -1`. O campo `padrao=` e a correspondência da linha LEI-AKITA do commit com o diff ficam [nao verificado]. `app/chamados/juizes.py:814`, `app/chamados/juizes.py:829`, `app/chamados/juizes.py:849`, `app/ponto/juiz_batida.py:245`, `app/docs/GLOSSARIO.md:13`, `CLAUDE.md:57`.
-
-## 04/12 21:31 · sessao 868963dc7be7 · RAZAO-DA-SOBRA · construtor · origem=Code
-
-Corrigi a fixture do lote misto para chamar `travar_entrega(self.emp.pk)` imediatamente antes de `_outro_dia(DIA_FORA)`. O diff de código se limita a esse teste e preserva `-> resolvido`, a pergunta do vizinho persistida com destino e todas as comparações de rollback. [Fixture e asserções](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/tests/test_e4b_c4_orm.py:415) [nao verificado]
-
-O GREEN fornecido registra apenas a falha do lote misto entre os testes ORM. Os 20 testes de `test_e4b_c4v7_memoria.py` passaram. O mutante `sem_rollback`, que remove o rollback do savepoint do dia recusado, falhou em memória na igualdade de P90. O GREEN corrigido e essa mesma falha no ORM seguem [nao verificado]. [Censo e RED](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:5) [nao verificado]
-
-**O mutante mensal morreu pelo motivo certo em memória.** `mensal_sem_declaracao` agenda `_rodar` diretamente. A cerca recusa o callback antes de chamar o escritor, e a asserção de `-> resolvido` recebe `bang:efeito_pos_commit` com `"tabelas": []`. A causa do `ERROR` na pista segue [nao verificado] porque o traceback correspondente não veio no anexo. [Asserção do mensal](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/tests/test_e4b_c4v7_memoria.py:226) · [Recusa na cerca](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/services/foto_e4b.py:75)
-
-O preflight completo para no enxerto preexistente `foto_antes_C`. Registrei no relatório como rodar o lote misto diretamente para a certificação pelo Code. [r.md](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:1) · [msg_c21.txt](/home/ronald/wt-codex-razao-da-sobra-181451/app/msg_c21.txt:1)
-
-_10476 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10478 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
