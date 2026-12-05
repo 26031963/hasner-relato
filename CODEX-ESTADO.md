@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 17:23** · publicado em **05/12/2026 17:25** (UTC-3)
+> Ultima resposta processada: **05/12/2026 17:32** · publicado em **05/12/2026 17:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 17:32 · sessao dbda28816659 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+Entreguei a c22. Na frota sem recálculo, o evento agora leva a folga reescrita ao cartório antes de o reconciliador ler a lavra. Na edição humana, reescrevi o teste para exigir que `trabalhou/admin` prevaleça e o chamado siga em análise. [reconciliador.py:1585](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/chamados/reconciliador.py:1585) · [test_e2_celula_regenerada_reavalia.py:309](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/chamados/tests/test_e2_celula_regenerada_reavalia.py:309) [nao verificado]
+
+Os dois ramos do cartório passam pelo mesmo carregador. O censo AST passou de 2 para 3 chamadas explícitas, com 3 entradas na lista nominal. A contagem legada lê `qs_na_fila`, e a função passada ao recorte captura `vivos` na iteração, corrigindo a origem do B023. [cartorio.py:1225](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/ponto/services/cartorio.py:1225) · [cartorio.py:1607](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/ponto/services/cartorio.py:1607) · [cartorio.py:2202](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/ponto/services/cartorio.py:2202) [nao verificado]
+
+**Verificação local.** Passaram 90 testes sem banco e 22 checagens AST. Os três mutantes falharam por asserção ao retirar, respectivamente, a entrega ao cartório, o carregador de cadastro e a leitura da fila. [mut_c22.json:1](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/mut_c22.json:1) [nao verificado]
+
+A suíte Django e o Ruff ficam **[nao verificado]** neste host. As duas falhas de diagrama ficam com a sessão. A certificação cabe ao Code e ao Opus final. [manage.py:11](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/manage.py:11) · [test_contract_esmeril.py:22](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/core/tests/test_contract_esmeril.py:22) · [test_selo_diagrama_do_codigo.py:46](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/core/tests/test_selo_diagrama_do_codigo.py:46) [nao verificado]
+
+[Relato da volta](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/r.md) · [msg_c22.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/msg_c22.txt:1)
+
+## 05/12 17:28 · sessao e6cb00a059f9 · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
+
+**c7s verde nos testes locais.** A mensagem da quarentena e a docstring da raia vazia descrevem a janela do backup. A condição do teste da quarentena foi preservada. A lição de 17/09 mantém a exigência do ensaio do dia e aponta para a consulta de horários. [test_quarentena.py:83](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/core/tests/test_quarentena.py:83), [test_raia_vazia.py:5](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/core/tests/test_raia_vazia.py:5), [LICOES.md:13](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/docs/LICOES.md:13) [nao verificado]
+
+O selo passou a varrer os textos de `app/` e conferir os horários atribuídos ao disparo da sombra contra o render. Com os textos de `eb092239f`, falhou por asserção nos três pontos do laudo e na nota de refazimento das pendências. Com a cura, passaram os cinco testes Python e o selo de host. A redação de dois registros históricos também foi ajustada para vincular as horas às datas dos incidentes. [Selo Python:87](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/core/tests/test_crons_na_documentacao.py:87), [evidência local:15](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/r.md:15)
+
+Os **12 mutantes** restauram, um por vez, a atribuição da janela à sombra nos dois testes, o horário antigo na lição e em duas notas de pendências, a dependência do dump do backup em três textos e os horários antigos do cartório, geofence, censo de fase e alerta de justificativas. Todos voltaram a falhar por asserção. [mut_c7s.json:4](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/mut_c7s.json:4) [nao verificado]
+
+Entregues o censo de 841 linhas candidatas e a mensagem com LEI-AKITA. Suíte inteira, certificação do Code, opus final e produção **[nao verificado]**. [r.md:34](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/r.md:34), [msg_c7s.txt:16](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/msg_c7s.txt:16) [nao verificado]
 
 ## 05/12 17:23 · sessao f29ef0548070 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -390,28 +412,4 @@ O recorte local passou **123 testes**. Dois casos preexistentes do cadastro futu
 
 Mensagem da fatia em [msg_c27.txt](/home/ronald/wt-codex-razao-da-sobra-124016/app/msg_c27.txt:1).
 
-## 05/12 14:36 · sessao ba343bef7f4f · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code rodar a suite e conferir o RED e os mutantes antes do opus | onde: app/ponto/tests/test_flip_auto_relogio.py:56  
-leis lidas: L-001 (app/docs/LEIS.md:59), L-002 (app/docs/LEIS.md:60), L-084 (app/docs/LEIS.md:116), L-087 (app/docs/LEIS.md:119), L-126 (app/docs/LEIS.md:147), LEI-AKITA 5 (CLAUDE.md:22) e RED-CERTO (.claude/skills/codex-e-agentes/SKILL.md:22).
-
-**Cura.** Reproduzi o `ImportError` na base. O dublê do teste não expunha `_atas_do_ato`. A correção usa o módulo real com `patch.object(..., wraps=...)` em `intervalo_cadastrado` e carrega `_PapeisDaAta` junto das funções do pareador. A entrega altera apenas o teste e acrescenta a mensagem de commit. (base `app/ponto/tests/test_flip_auto_relogio.py:42`, `app/ponto/turnos.py:1578`, `app/ponto/tests/test_flip_auto_relogio.py:35`, `app/ponto/tests/test_flip_auto_relogio.py:51`, [msg_f31.txt](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/msg_f31.txt:1))
-
-**RED e mutantes.** A linha 55 exige o mapa E/S da ata e a linha 56 exige zero chamadas ao cadastro. Troquei `com_intervalo=False` por `True` em memória. O mapa continuou correto e o teste falhou na linha 56 com uma chamada, `call(None)`. Num segundo mutante, troquei `for p in _acesos` por `for p in ()` na construção de `_reiv`. O mapa veio vazio e o teste falhou na linha 55. (`app/ponto/turnos.py:1634`, `app/ponto/turnos.py:1646`, `app/ponto/tests/test_flip_auto_relogio.py:55`, `app/ponto/tests/test_flip_auto_relogio.py:56`)
-
-**Censo.** A única substituição de módulo encontrada após a correção está em `test_resolver_f1a`. Ela carrega o fonte completo e instala seu namespace, que inclui `_atas_do_ato`. `test_premarcacao_sem_marcos` aplica um espião apenas a `periodos_do_dia`. (`app/ponto/tests/test_resolver_f1a.py:173`, `app/ponto/tests/test_resolver_f1a.py:405`, `app/ponto/tests/test_resolver_f1a.py:407`, `app/ponto/tests/test_resolver_passa_na_frente.py:110`, `app/ponto/juiz_batida.py:162`, `app/ponto/tests/test_premarcacao_sem_marcos.py:149`)
-
-**Validação local.** Passaram 32 testes nos três módulos exercitados. Suite inteira e certificação pelo Code e pelo opus [nao verificado]. (`app/ponto/tests/test_flip_auto_relogio.py:17`, `app/ponto/tests/test_resolver_f1a.py:383`, `app/ponto/tests/test_resolver_passa_na_frente.py:116`, `app/docs/LEIS.md:147`)
-
-## 05/12 14:34 · sessao 5d2dfd0d227b · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code confere o RED e roda a suite para o opus verificador | onde: app/ponto/services/cartorio.py:13  
-leis lidas: LEI-AKITA 1/2/5/9/10, L-123, L-126, RED-CERTO e ADR 0001. [app/r.md:2](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/r.md:2)
-
-Corrigi o `@invariante` na docstring para apontar ao cron do cartório sem horário literal. Regenerei o MAPA inteiro. O texto da antiga linha 28 saiu idêntico na **linha 29**, deslocado por uma inscrição preexistente da porta da célula. Mantive a saída integral do gerador, com 9 páginas atualizadas e 3 adicionais. [cartorio.py:13](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/ponto/services/cartorio.py:13) · [celula-precedencia.md:29](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/docs/MAPA/celula-precedencia.md:29) · [app/r.md:6](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/r.md:6)
-
-`test_crons_na_documentacao` passou os **3 testes**, rc 0. O RED da origem e o mutante que recoloca `sem esperar o cron das 06:28` na docstring e regenera o MAPA falharam pela ausência de `](../CRONS.md)`, com 1 falha e rc 1 em cada rodada. A cura restaurada passou novamente. [test_crons_na_documentacao.py:77](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/core/tests/test_crons_na_documentacao.py:77) · [app/r.md:7](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/r.md:7)
-
-Mensagem preparada em [app/msg_c7p.txt](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/msg_c7p.txt:1). Suíte inteira e certificação da volta c7p [nao verificado]. [nao verificado]
-
-_10701 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10703 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
