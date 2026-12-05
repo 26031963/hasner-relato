@@ -1,7 +1,638 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 01:31** · publicado em **05/12/2026 01:38** (UTC-3)
+> Ultima resposta processada: **05/12/2026 01:46** · publicado em **05/12/2026 01:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 01:46 · sessao 52922514af47 · CRON-15-PRAZO-1212 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: corrigir o relógio da marca e provar a virada no mesmo processo | onde: app/core/tests/marca_cron15.py:52  
+leis lidas: LEI-AKITA 2, 5 e 9 (`CLAUDE.md:14`, `CLAUDE.md:22`, `CLAUDE.md:31`), L-062 (`app/docs/LEIS.md:96`), esmeril de fuso (`.claude/skills/cura-e-selos/SKILL.md:25`), certificação de pista (`.claude/skills/suite-e-pistas/SKILL.md:45`).
+
+1. **Prazo duro — bloqueia.** Em memória, com `America/Sao_Paulo` e um import novo em cada horário, a marca valeu às **22:00** e às **23:59:59** de 12/12/2026 e venceu às **00:00** de 13/12. Às 22:00 locais já eram 01:00 UTC de 13/12. Repetindo o mesmo instante com o processo em UTC, a marca saiu cedo. `date.fromtimestamp(time.time())` usa o fuso do processo. O Django da cópia configura `America/Sao_Paulo`, e o fuso efetivo do processo em produção é [nao verificado]. [`marca_cron15.py:27`](/home/ronald/codex_ws/997730fb979b67c22195f214f1be150154a8c2b8/app/core/tests/marca_cron15.py:27) [`marca_cron15.py:52`](/home/ronald/codex_ws/997730fb979b67c22195f214f1be150154a8c2b8/app/core/tests/marca_cron15.py:52) [`marca_cron15.py:57`](/home/ronald/codex_ws/997730fb979b67c22195f214f1be150154a8c2b8/app/core/tests/marca_cron15.py:57) [`base.py:94`](/home/ronald/codex_ws/997730fb979b67c22195f214f1be150154a8c2b8/app/config/settings/base.py:94)
+
+   **Contraexemplo no mesmo processo.** Importei às 23:59:59 e avancei o relógio para 00:00. `no_prazo()` continuou verdadeiro, o decorador continuou aplicando `expectedFailure` e o render do install ainda aceitou a linha da sombra do host de teste. Com um novo import às 00:00, o render recusou com `CronNaoCabe`. A leitura única no import já existia na base e está registrada no backlog. Ela impede a garantia literal de expiração à meia-noite. [`marca_cron15.py:20`](/home/ronald/codex_ws/997730fb979b67c22195f214f1be150154a8c2b8/app/core/tests/marca_cron15.py:20) [`marca_cron15.py:52`](/home/ronald/codex_ws/997730fb979b67c22195f214f1be150154a8c2b8/app/core/tests/marca_cron15.py:52) [`marca_cron15.py:60`](/home/ronald/codex_ws/997730fb979b67c22195f214f1be150154a8c2b8/app/core/tests/marca_cron15.py:60) [`crons.py:97`](/home/ronald/codex_ws/997730fb979b67c22195f214f1be150154a8c2b8/app/core/management/commands/crons.py:97) [`BACKLOG.md:2703`](/home/ronald/codex_ws/997730fb979b67c22195f214f1be150154a8c2b8/app/docs/BACKLOG.md:2703)
+
+2. **Escopo literal — confere no diff fornecido.** Os dois blobs conferem com o `index` do anexo. Só mudam a docstring e a constante `PRAZO`, de 04/12 para 12/12. O texto vincula a prorrogação a `CRON-15-SOMBRA-CABE` e `SOMBRA-DA-VIRADA` e exige novo aval para outra prorrogação. O tripwire, o corredor de 4680 s, os leitores e os 15 nomes ficam intactos. A varredura AST encontrou os mesmos 15 decoradores na cópia. O diff acrescenta zero `try/except`. `delta.diff:1`, `delta.diff:9`, `delta.diff:24`, `app/core/tests/marca_cron15.py:8`, `app/core/tests/marca_cron15.py:12`, `app/core/tests/marca_cron15.py:29`, `app/core/tests/marca_cron15.py:32`, `app/core/tests/test_marca_cron15.py:48`.
+
+3. **Leitores — coerentes com a constante.** O comando passa `hoje=None` no caminho normal e imprime `2026-12-12` a partir de `PRAZO.isoformat()`. `bin/crons.sh` delega ao comando e só passa o crontab do host no `install`. Os dois selos usam `PRAZO` e `PRAZO + 1 dia`, com data injetada ou `_HOJE_REAL` substituído. Assim, cobrem a comparação e deixam a virada do processo fora do teste. A docstring de `test_marca_cron15.py` ainda cita 14/11. `app/core/management/commands/crons.py:57`, `app/core/management/commands/crons.py:71`, `app/core/management/commands/crons.py:119`, `bin/crons.sh:23`, `app/core/tests/test_marca_cron15.py:7`, `app/core/tests/test_marca_cron15.py:73`, `app/core/tests/test_crons_marca_cobre_install.py:99`, `app/core/tests/test_crons_marca_cobre_install.py:122`.
+
+4. **Inteira — verde no anexo.** O recibo da pista registra o SHA `997730fb979b67c22195f214f1be150154a8c2b8`, `Ran 18983 tests in 2391.930s`, `OK (skipped=95, expected failures=43)`, `rc=0` e `oom=0`. A certificação formal de pouso fica [nao verificado]. A linha anexada termina em `rc=0 -> 0`, e a rota de pouso registra `certifica_rc` em campo próprio. `inteira_resumo.txt:4`, `inteira_resumo.txt:6`, `inteira_resumo.txt:10`, `bin/suite.sh:790`, `bin/suite.sh:808`.
+
+## 05/12 01:45 · sessao 1200e87c7871 · RESOLVER-F1 · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: obter os TSVs completos, a regra Atribuicao por ID e as fotos de 01:17 | onde: obra_parte01.tsv:8  
+leis lidas: L-061 e L-099 (`app/docs/LEIS.md:95`, `app/docs/LEIS.md:122`); LEI-DO-MIOLO-CEDE-A-LAMPADA (`app/docs/CORTES.md:423`); F5 Contrato V2, item 5 (`app/chamados/juizes.py:836`).
+
+O trecho recebido tem **165 IDs distintos com trio da obra legível**, dos quais 164 têm linha completa. O ID 34807 termina no meio de `vinculadas`. As partes da base, as tabelas de `prova_c12_r.md` e as fotos de 01:17 ficaram [nao verificado]. A conferência de 271 IDs em cada lado foi informada no pedido. Nesta leitura, o pareamento material foi **0 de 271**. O conteúdo parcial segue abaixo, em texto. A gravação de `r.md` está vedada pela regra de somente leitura do pedido. `obra_parte00.tsv:2–158`, `obra_parte01.tsv:1–8`, `app/docs/RELATO.md:683`, `app/docs/RELATO.md:705`.
+
+### Contagem por resultado e classe de troca
+
+| Resultado | IDs | Evidência |
+|---|---:|---|
+| `obra` | 0 confirmados | [nao verificado] |
+| `base` | 0 confirmados | [nao verificado] |
+| `insumo` | 0 confirmados | [nao verificado] |
+| `[nao verificado]` | 271 pendentes no universo declarado | 165 com trio da obra visível e 106 com identidade [nao verificado]. `obra_parte00.tsv:2–158`, `obra_parte01.tsv:1–8`, `app/docs/RELATO.md:705` |
+
+A classe `ramo base → ramo obra` está [nao verificado] para os 271. No trecho visível, o ramo **da obra** soma `95 destino_encerrado + 50 slot_sem_lastro + 9 sem_lastro + 9 lampada_espelho + 1 slot + 1 slot_vinculada = 165`. A cobertura fecha em `165 + 106 = 271` sobre o universo declarado. A contagem por classe de troca permanece [nao verificado]. `obra_parte00.tsv:2–158`, `obra_parte01.tsv:1–8`, `app/docs/RELATO.md:705`.
+
+### Conferência material, cortes e regressões
+
+| ID | Campo material observado na obra | Fonte |
+|---|---|---|
+| 2667 | `pergunta.slot_motivo=PLANTIO_SEM_TS`; `destino.id=5131`, `encerrado=true` e `janela_viva.dentro=false`. A cópia documenta a validade do destino encerrado fora da janela viva. | `obra_parte00.tsv:2`, `app/chamados/juizes.py:836`, `app/chamados/juizes.py:851` |
+| 15450 | `pergunta.janelas` registra `primeira_do_juiz=null` no slot; `vinculadas` registra a batida 100122 às 13:20, após o fim da janela do slot às 12:20. | `obra_parte00.tsv:63` |
+| 21274 | `pergunta.janelas` aponta `primeira_do_juiz.id=88815`; `batidas_ramo` contém a mesma batida, do tipo `E`, com `retratada_em=null`. | `obra_parte00.tsv:91` |
+| 25844 | `pergunta.marcos_espelho` registra `hfi` acesa, `tipo_cobrado=E`, `tipo_real=E` e a vinculada 112688 no minuto da luz. O corte documenta saída e retorno de intervalo como lâmpadas do DNA da célula. | `obra_parte00.tsv:100`, `app/docs/CORTES.md:423` |
+| 27080 | `pergunta.slot_tipo=S`; a janela contém a batida 90635 do tipo `E` e registra `primeira_do_juiz=null`. A busca por janela na cópia filtra pelo tipo. | `obra_parte00.tsv:111`, `app/chamados/juizes.py:248` |
+| 33772 | `vinculadas` e `batidas_ramo` registram a batida 106170, com `pergunta_origem_id=33772`, `retratada_em=null` e horário dentro da janela informada. | `obra_parte00.tsv:153` |
+
+A classificação por ID como mudança intencional ou regressão está [nao verificado]. Os campos acima são observações de um lado. Os cortes citados dão a regra aplicável aos exemplos, e atribuir uma troca à obra ainda exige o par e a tabela de resultado da `prova_c12_r.md` [nao verificado]. `app/docs/LEIS.md:122`, `app/docs/RELATO.md:695`.
+
+### Direção histórica da c10
+
+O relato registra **118 `sim→nao` e 153 `nao→sim`** na c10. Para as fotos de 01:17, registra **154 `nao→sim` e 116 `sim→nao`** na contagem de 270, e destaca o ID **38431**, `sim→sim` na c10 e `sim→nao` nas fotos. Para 38431, a direção nesta sonda é **[nao verificado]** porque o ID não aparece no trecho recebido. A concordância por ID entre fotos e sonda também é **[nao verificado]** pela ausência dos pares. `app/docs/RELATO.md:651`, `app/docs/RELATO.md:694`, `obra_parte00.tsv:2–158`, `obra_parte01.tsv:1–8`.
+
+### Tabela parcial por ID
+
+Para cada ID abaixo, **trio base**, **direção base→obra**, **igualdade dos três digests** (`apuraveis`, `dna`, `insumos`), **resultado** e **linha decisiva da conferência material** ficam `[nao verificado]`. A coluna de fonte cita os campos `veredito`, `ramo` e `testemunha` da obra. `—` representa testemunha vazia. `obra_parte00.tsv:1`, `obra_parte01.tsv:8`, `app/docs/RELATO.md:695`.
+
+| ID | Trio obra | Fonte |
+|---:|---|---|
+| 2667 | sim, destino_encerrado, 5131 | `obra_parte00.tsv:2` |
+| 2750 | nao, slot_sem_lastro, — | `obra_parte00.tsv:3` |
+| 2900 | nao, slot_sem_lastro, — | `obra_parte00.tsv:4` |
+| 3499 | sim, destino_encerrado, 7690 | `obra_parte00.tsv:5` |
+| 3828 | sim, destino_encerrado, 8615 | `obra_parte00.tsv:6` |
+| 3964 | sim, destino_encerrado, 8882 | `obra_parte00.tsv:7` |
+| 4064 | sim, destino_encerrado, 9003 | `obra_parte00.tsv:8` |
+| 4518 | nao, sem_lastro, — | `obra_parte00.tsv:9` |
+| 4618 | nao, slot_sem_lastro, — | `obra_parte00.tsv:10` |
+| 4634 | nao, slot_sem_lastro, — | `obra_parte00.tsv:11` |
+| 4635 | nao, slot_sem_lastro, — | `obra_parte00.tsv:12` |
+| 4637 | nao, slot_sem_lastro, — | `obra_parte00.tsv:13` |
+| 4755 | nao, slot_sem_lastro, — | `obra_parte00.tsv:14` |
+| 4898 | nao, slot_sem_lastro, — | `obra_parte00.tsv:15` |
+| 4939 | sim, destino_encerrado, 7103 | `obra_parte00.tsv:16` |
+| 4995 | nao, slot_sem_lastro, — | `obra_parte00.tsv:17` |
+| 6034 | nao, slot_sem_lastro, — | `obra_parte00.tsv:18` |
+| 6258 | nao, slot_sem_lastro, — | `obra_parte00.tsv:19` |
+| 6369 | sim, destino_encerrado, 10891 | `obra_parte00.tsv:20` |
+| 6373 | sim, destino_encerrado, 11548 | `obra_parte00.tsv:21` |
+| 7009 | sim, destino_encerrado, 11740 | `obra_parte00.tsv:22` |
+| 7747 | nao, slot_sem_lastro, — | `obra_parte00.tsv:23` |
+| 8746 | nao, slot_sem_lastro, — | `obra_parte00.tsv:24` |
+| 8973 | sim, destino_encerrado, 14039 | `obra_parte00.tsv:25` |
+| 9310 | sim, destino_encerrado, 14039 | `obra_parte00.tsv:26` |
+| 9716 | sim, destino_encerrado, 9957 | `obra_parte00.tsv:27` |
+| 9886 | sim, destino_encerrado, 14039 | `obra_parte00.tsv:28` |
+| 10208 | sim, destino_encerrado, 15234 | `obra_parte00.tsv:29` |
+| 10995 | nao, slot_sem_lastro, — | `obra_parte00.tsv:30` |
+| 11067 | sim, destino_encerrado, 14821 | `obra_parte00.tsv:31` |
+| 11263 | nao, slot_sem_lastro, — | `obra_parte00.tsv:32` |
+| 11732 | sim, destino_encerrado, 15349 | `obra_parte00.tsv:33` |
+| 11770 | sim, destino_encerrado, 15265 | `obra_parte00.tsv:34` |
+| 11983 | sim, destino_encerrado, 12171 | `obra_parte00.tsv:35` |
+| 11988 | sim, destino_encerrado, 11547 | `obra_parte00.tsv:36` |
+| 12007 | sim, destino_encerrado, 10862 | `obra_parte00.tsv:37` |
+| 12013 | sim, destino_encerrado, 10094 | `obra_parte00.tsv:38` |
+| 12037 | sim, destino_encerrado, 9223 | `obra_parte00.tsv:39` |
+| 12043 | sim, destino_encerrado, 8664 | `obra_parte00.tsv:40` |
+| 12051 | sim, destino_encerrado, 8393 | `obra_parte00.tsv:41` |
+| 12054 | sim, destino_encerrado, 7837 | `obra_parte00.tsv:42` |
+| 12067 | sim, destino_encerrado, 7480 | `obra_parte00.tsv:43` |
+| 12081 | sim, destino_encerrado, 6219 | `obra_parte00.tsv:44` |
+| 12088 | sim, destino_encerrado, 5445 | `obra_parte00.tsv:45` |
+| 12092 | sim, destino_encerrado, 5036 | `obra_parte00.tsv:46` |
+| 12300 | sim, destino_encerrado, 14238 | `obra_parte00.tsv:47` |
+| 12426 | sim, destino_encerrado, 18332 | `obra_parte00.tsv:48` |
+| 12465 | sim, destino_encerrado, 14630 | `obra_parte00.tsv:49` |
+| 12608 | sim, destino_encerrado, 15234 | `obra_parte00.tsv:50` |
+| 13029 | sim, destino_encerrado, 7064 | `obra_parte00.tsv:51` |
+| 13036 | sim, destino_encerrado, 9512 | `obra_parte00.tsv:52` |
+| 13040 | sim, destino_encerrado, 10061 | `obra_parte00.tsv:53` |
+| 13044 | sim, destino_encerrado, 11421 | `obra_parte00.tsv:54` |
+| 13048 | sim, destino_encerrado, 13584 | `obra_parte00.tsv:55` |
+| 13295 | sim, destino_encerrado, 14039 | `obra_parte00.tsv:56` |
+| 13319 | sim, destino_encerrado, 15469 | `obra_parte00.tsv:57` |
+| 14548 | sim, destino_encerrado, 15739 | `obra_parte00.tsv:58` |
+| 14756 | sim, destino_encerrado, 15774 | `obra_parte00.tsv:59` |
+| 14897 | sim, destino_encerrado, 15374 | `obra_parte00.tsv:60` |
+| 14901 | sim, destino_encerrado, 15909 | `obra_parte00.tsv:61` |
+| 15233 | sim, destino_encerrado, 16106 | `obra_parte00.tsv:62` |
+| 15450 | nao, slot_sem_lastro, — | `obra_parte00.tsv:63` |
+| 15542 | nao, sem_lastro, — | `obra_parte00.tsv:64` |
+| 15557 | sim, destino_encerrado, 16377 | `obra_parte00.tsv:65` |
+| 15675 | nao, slot_sem_lastro, — | `obra_parte00.tsv:66` |
+| 15711 | sim, destino_encerrado, 16509 | `obra_parte00.tsv:67` |
+| 15722 | sim, destino_encerrado, 16560 | `obra_parte00.tsv:68` |
+| 15857 | nao, slot_sem_lastro, — | `obra_parte00.tsv:69` |
+| 15890 | nao, slot_sem_lastro, — | `obra_parte00.tsv:70` |
+| 16037 | sim, destino_encerrado, 16794 | `obra_parte00.tsv:71` |
+| 16190 | sim, destino_encerrado, 16981 | `obra_parte00.tsv:72` |
+| 16411 | sim, destino_encerrado, 17179 | `obra_parte00.tsv:73` |
+| 20805 | nao, slot_sem_lastro, — | `obra_parte00.tsv:74` |
+| 20841 | sim, destino_encerrado, 17702 | `obra_parte00.tsv:75` |
+| 20843 | sim, destino_encerrado, 17700 | `obra_parte00.tsv:76` |
+| 20846 | sim, destino_encerrado, 17699 | `obra_parte00.tsv:77` |
+| 20849 | sim, destino_encerrado, 17698 | `obra_parte00.tsv:78` |
+| 20850 | sim, destino_encerrado, 17698 | `obra_parte00.tsv:79` |
+| 20860 | sim, destino_encerrado, 17722 | `obra_parte00.tsv:80` |
+| 20866 | nao, slot_sem_lastro, — | `obra_parte00.tsv:81` |
+| 20872 | nao, slot_sem_lastro, — | `obra_parte00.tsv:82` |
+| 20875 | nao, slot_sem_lastro, — | `obra_parte00.tsv:83` |
+| 20878 | nao, slot_sem_lastro, — | `obra_parte00.tsv:84` |
+| 20883 | sim, destino_encerrado, 17232 | `obra_parte00.tsv:85` |
+| 20934 | nao, slot_sem_lastro, — | `obra_parte00.tsv:86` |
+| 20991 | nao, slot_sem_lastro, — | `obra_parte00.tsv:87` |
+| 21041 | nao, slot_sem_lastro, — | `obra_parte00.tsv:88` |
+| 21093 | sim, destino_encerrado, 18125 | `obra_parte00.tsv:89` |
+| 21122 | nao, slot_sem_lastro, — | `obra_parte00.tsv:90` |
+| 21274 | sim, slot, 88815 | `obra_parte00.tsv:91` |
+| 21300 | nao, sem_lastro, — | `obra_parte00.tsv:92` |
+| 22026 | nao, slot_sem_lastro, — | `obra_parte00.tsv:93` |
+| 22269 | sim, destino_encerrado, 19018 | `obra_parte00.tsv:94` |
+| 23356 | nao, slot_sem_lastro, — | `obra_parte00.tsv:95` |
+| 23359 | sim, destino_encerrado, 19142 | `obra_parte00.tsv:96` |
+| 24950 | sim, destino_encerrado, 20151 | `obra_parte00.tsv:97` |
+| 25140 | sim, destino_encerrado, 20798 | `obra_parte00.tsv:98` |
+| 25441 | sim, destino_encerrado, 21001 | `obra_parte00.tsv:99` |
+| 25844 | sim, lampada_espelho, 112688 | `obra_parte00.tsv:100` |
+| 25863 | sim, destino_encerrado, 21207 | `obra_parte00.tsv:101` |
+| 26103 | sim, destino_encerrado, 21788 | `obra_parte00.tsv:102` |
+| 26574 | sim, destino_encerrado, 22224 | `obra_parte00.tsv:103` |
+| 26738 | sim, destino_encerrado, 22228 | `obra_parte00.tsv:104` |
+| 26842 | nao, slot_sem_lastro, — | `obra_parte00.tsv:105` |
+| 26882 | sim, lampada_espelho, 104155 | `obra_parte00.tsv:106` |
+| 26883 | nao, slot_sem_lastro, — | `obra_parte00.tsv:107` |
+| 26931 | nao, slot_sem_lastro, — | `obra_parte00.tsv:108` |
+| 26932 | nao, slot_sem_lastro, — | `obra_parte00.tsv:109` |
+| 26940 | sim, destino_encerrado, 21871 | `obra_parte00.tsv:110` |
+| 27080 | nao, slot_sem_lastro, — | `obra_parte00.tsv:111` |
+| 27105 | nao, slot_sem_lastro, — | `obra_parte00.tsv:112` |
+| 27222 | nao, sem_lastro, — | `obra_parte00.tsv:113` |
+| 27224 | nao, sem_lastro, — | `obra_parte00.tsv:114` |
+| 27249 | sim, destino_encerrado, 22561 | `obra_parte00.tsv:115` |
+| 27250 | nao, slot_sem_lastro, — | `obra_parte00.tsv:116` |
+| 27252 | nao, slot_sem_lastro, — | `obra_parte00.tsv:117` |
+| 27329 | nao, slot_sem_lastro, — | `obra_parte00.tsv:118` |
+| 27348 | nao, slot_sem_lastro, — | `obra_parte00.tsv:119` |
+| 27381 | nao, slot_sem_lastro, — | `obra_parte00.tsv:120` |
+| 27390 | nao, slot_sem_lastro, — | `obra_parte00.tsv:121` |
+| 27393 | sim, destino_encerrado, 22627 | `obra_parte00.tsv:122` |
+| 27394 | sim, destino_encerrado, 22626 | `obra_parte00.tsv:123` |
+| 27395 | sim, destino_encerrado, 22625 | `obra_parte00.tsv:124` |
+| 27396 | sim, destino_encerrado, 22624 | `obra_parte00.tsv:125` |
+| 27397 | sim, destino_encerrado, 22623 | `obra_parte00.tsv:126` |
+| 27398 | sim, destino_encerrado, 22622 | `obra_parte00.tsv:127` |
+| 27399 | nao, slot_sem_lastro, — | `obra_parte00.tsv:128` |
+| 27460 | nao, slot_sem_lastro, — | `obra_parte00.tsv:129` |
+| 27471 | sim, destino_encerrado, 19141 | `obra_parte00.tsv:130` |
+| 27567 | sim, destino_encerrado, 22686 | `obra_parte00.tsv:131` |
+| 27569 | sim, destino_encerrado, 22685 | `obra_parte00.tsv:132` |
+| 27675 | nao, sem_lastro, — | `obra_parte00.tsv:133` |
+| 29252 | nao, sem_lastro, — | `obra_parte00.tsv:134` |
+| 29373 | sim, destino_encerrado, 22472 | `obra_parte00.tsv:135` |
+| 29928 | sim, destino_encerrado, 22315 | `obra_parte00.tsv:136` |
+| 31177 | nao, slot_sem_lastro, — | `obra_parte00.tsv:137` |
+| 31178 | nao, slot_sem_lastro, — | `obra_parte00.tsv:138` |
+| 31353 | sim, destino_encerrado, 22360 | `obra_parte00.tsv:139` |
+| 31418 | nao, sem_lastro, — | `obra_parte00.tsv:140` |
+| 31464 | sim, destino_encerrado, 21864 | `obra_parte00.tsv:141` |
+| 31833 | nao, slot_sem_lastro, — | `obra_parte00.tsv:142` |
+| 31938 | sim, destino_encerrado, 33631 | `obra_parte00.tsv:143` |
+| 31942 | sim, destino_encerrado, 33633 | `obra_parte00.tsv:144` |
+| 32340 | sim, destino_encerrado, 20841 | `obra_parte00.tsv:145` |
+| 32652 | sim, destino_encerrado, 23311 | `obra_parte00.tsv:146` |
+| 32684 | nao, slot_sem_lastro, — | `obra_parte00.tsv:147` |
+| 33509 | sim, lampada_espelho, 156711 | `obra_parte00.tsv:148` |
+| 33585 | sim, destino_encerrado, 23728 | `obra_parte00.tsv:149` |
+| 33586 | sim, destino_encerrado, 23728 | `obra_parte00.tsv:150` |
+| 33654 | sim, destino_encerrado, 24048 | `obra_parte00.tsv:151` |
+| 33727 | sim, lampada_espelho, 106261 | `obra_parte00.tsv:152` |
+| 33772 | sim, slot_vinculada, 106170 | `obra_parte00.tsv:153` |
+| 33818 | sim, lampada_espelho, 126669 | `obra_parte00.tsv:154` |
+| 33819 | sim, lampada_espelho, 126670 | `obra_parte00.tsv:155` |
+| 33930 | sim, destino_encerrado, 24010 | `obra_parte00.tsv:156` |
+| 33931 | sim, destino_encerrado, 24010 | `obra_parte00.tsv:157` |
+| 33956 | sim, lampada_espelho, 138709 | `obra_parte00.tsv:158` |
+| 33978 | sim, destino_encerrado, 24146 | `obra_parte01.tsv:1` |
+| 33979 | sim, destino_encerrado, 24146 | `obra_parte01.tsv:2` |
+| 34040 | sim, destino_encerrado, 23958 | `obra_parte01.tsv:3` |
+| 34191 | sim, lampada_espelho, 109299 | `obra_parte01.tsv:4` |
+| 34504 | nao, sem_lastro, — | `obra_parte01.tsv:5` |
+| 34578 | nao, slot_sem_lastro, — | `obra_parte01.tsv:6` |
+| 34672 | sim, lampada_espelho, 137910 | `obra_parte01.tsv:7` |
+| 34807 | nao, slot_sem_lastro, — | `obra_parte01.tsv:8` (linha truncada) |
+
+## 05/12 01:44 · sessao e315595bbd29 · SUITE-POR-IMPACTO · construtor · origem=Code
+
+Corrigi `--volta` na origem. Na c7, `tenants.tests` fazia a suite sair com rc 1 antes de preencher `ONLY`. A cura restaura a filtragem da base `82cd87218`: o rótulo fora das `LABELS` é descartado e `appA.tests.test_x` chega sozinho à trava. O recibo observa o resultado da execução. [Causa e cura](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:6) · [Filtro restaurado](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite.sh:459)
+
+**Verificação:** os 91 testes Python passaram. O trecho do selo pétreo que reproduz a regressão passou na base e na cura, e falhou na c7 com as duas mensagens do anexo. Os mutantes desse trecho também foram rejeitados na cura. [Saídas registradas](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:14) [nao verificado]
+
+Os cinco mutantes dirigidos produziram o RED esperado:
+
+- Recusar toda a seleção ao encontrar um rótulo externo trocou o rc 7 da trava por rc 1. [Teste](/home/ronald/wt-codex-suite-por-impacto-231722/bin/tests/test_suite_impacto.py:1105) [nao verificado]
+- Antecipar a recusa de um rótulo malformado trocou o rc 2 da guarda por rc 1. [Teste](/home/ronald/wt-codex-suite-por-impacto-231722/bin/tests/test_suite_impacto.py:1122) [nao verificado]
+- Remover a guarda do gravador deixou o recibo acrescentar TSV ao arquivo de `VOLTA_PORQUE`. [Teste](/home/ronald/wt-codex-suite-por-impacto-231722/bin/tests/test_suite_impacto.py:1132) [nao verificado]
+- Tornar a captura obrigatória trocou o rc 99 da trava por rc 3. [Teste](/home/ronald/wt-codex-suite-por-impacto-231722/bin/tests/test_suite_impacto.py:1259) [nao verificado]
+- Adiar a leitura de `LABELS` para depois da validação das flags trocou o rc 1 por rc 2. [Teste](/home/ronald/wt-codex-suite-por-impacto-231722/bin/tests/test_suite_impacto.py:1305) [nao verificado]
+
+**Pendências:** os dois selos Bash completos ficaram [nao verificado] porque criam `.git` e fazem commits nas fixtures. O commit da entrega ficou pendente pela proibição do brief. A mensagem LEI-AKITA está pronta. A equivalência para todo `argv` e sinais também fica [nao verificado]. [Relatório](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:12) · [Mensagem de commit](/home/ronald/wt-codex-suite-por-impacto-231722/app/msg_c7b.txt:6) [nao verificado]
+
+## 05/12 01:39 · sessao c67b5436f1c1 · RESOLVER-F1 · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: colher e parear as duas sondas materiais no corte das fotos | onde: plano_c12_r.md:179
+leis lidas: LEI-AKITA 2, 5, 8 e 9 (`CLAUDE.md:14`, `CLAUDE.md:22`, `CLAUDE.md:29`, `CLAUDE.md:31`), L-099, L-092, L-126, L-130 e L-113 (`app/docs/LEIS.md:122`, `app/docs/LEIS.md:125`, `app/docs/LEIS.md:147`, `app/docs/LEIS.md:151`, `app/docs/LEIS.md:155`) e L-123 (`app/docs/PLANO-PADROES.md:61`).
+
+### `resolver_f1_prova_c12.py`
+
+Conteúdo integral para o `r.md`, entregue aqui sob a regra de leitura. A sonda traz os 271 IDs das fotos, incluindo `38431`, e usa o timestamp com fuso do arquivo original em ambas as chamadas. A sonda foi compilada em memória e o mapeamento de três retornos do juiz da base foi conferido com consultas simuladas. A execução na Sombra e a prova material dos IDs seguem **[nao verificado]**. `CLAUDE.md:31`, `obra.tsv:2–272`, `base.tsv:2–272`, `plano_c12_r.md:68–176`, `app/chamados/juizes.py:810–821`.
+
+O lado obra roda o juiz que retorna veredito, ramo e testemunha. O lado base observa o juiz booleano e usa o menor PK do queryset que respondeu `exists()` quando esse foi o teste decisivo. As consultas suplementares recebem a marca `sonda` em `fonte` ou `slot_fonte`. Os limites do slot e do vínculo vêm das consultas observadas. As horas e os minutos civis são apresentados no fuso local. `app/chamados/juizes.py:240–298`, `app/chamados/juizes.py:810–871`, `CLAUDE.md:123–124`. [Juiz c12 e retornos](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/juizes.py:746) · [Observação das janelas no medidor c12](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/management/commands/medir_ramo_slot_celula.py:103)
+
+O TSV expõe códigos, IDs e instantes. Respostas, contextos, ata e DNA bruto entram apenas no cálculo dos digests. `apuraveis_sha256` cobre os pares `(pk, timestamp)` de todas as batidas que a porta retorna para o colaborador, ordenados por PK. Esse universo cobre também as leituras do juiz que usam a foto atual e dispensam um limite por timestamp. `dna_sha256` cobre o DNA da célula ligada à pergunta. `insumos_sha256` amplia a comparação aos campos de batida listados no script, às vinculadas, às células lidas, à pergunta, às decisões, à trilha e ao destino. Compare também as batidas brutas das janelas relevantes, pois a primeira do slot pode ser uma retratada. `app/ponto/turnos.py:2941–2968`, `app/escala/models.py:1692–1712`, `app/chamados/models.py:2895–2938`, `app/chamados/models.py:4623–4636`, `app/chamados/juizes.py:240–252`, `app/chamados/juizes.py:868–871`. [Leitura da lâmpada com teto temporal](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/juizes.py:846)
+
+```python
+import hashlib
+import json
+import logging
+import re
+import sys
+from contextlib import ExitStack
+from datetime import date, datetime, time, timedelta
+from pathlib import Path
+
+from django.core.management.base import CommandError
+from django.db import connection, transaction
+from django.db.models.query import QuerySet
+from django.utils import timezone
+
+from chamados import juizes as j
+from chamados.catalogo.modulos import MOTIVOS as TIPOS_DESTINO
+from chamados.catalogo.motivos import MOTIVOS
+from chamados.catalogo.motor import ENCERRADOS, VIAS_ENCERRAMENTO
+from chamados.models import (
+    ChamadoColaborador, DecisaoPergunta, PerguntaDisputa,
+    MAPA_CATEGORIA_PARA_MOTIVO_DISPUTA, MAPA_SUBCATEGORIA_PARA_MOTIVO_DISPUTA,
+)
+from chamados.services.materializacao import _ts_tipo_do_plantio
+from core.models import LogAuditoria
+from core.observ import engolidos
+from escala.models import CelulaDia
+from ponto.juiz_batida import periodos_do_dia
+from ponto.models import Batida
+from ponto.turnos import batidas_apuraveis
+
+IDS = tuple(map(int, """
+2667 2750 2900 3499 3828 3964 4064 4518 4618 4634 4635 4637
+4755 4898 4939 4995 6034 6258 6369 6373 7009 7747 8746 8973
+9310 9716 9886 10208 10995 11067 11263 11732 11770 11983 11988 12007
+12013 12037 12043 12051 12054 12067 12081 12088 12092 12300 12426 12465
+12608 13029 13036 13040 13044 13048 13295 13319 14548 14756 14897 14901
+15233 15450 15542 15557 15675 15711 15722 15857 15890 16037 16190 16411
+20805 20841 20843 20846 20849 20850 20860 20866 20872 20875 20878 20883
+20934 20991 21041 21093 21122 21274 21300 22026 22269 23356 23359 24950
+25140 25441 25844 25863 26103 26574 26738 26842 26882 26883 26931 26932
+26940 27080 27105 27222 27224 27249 27250 27252 27329 27348 27381 27390
+27393 27394 27395 27396 27397 27398 27399 27460 27471 27567 27569 27675
+29252 29373 29928 31177 31178 31353 31418 31464 31833 31938 31942 32340
+32652 32684 33509 33585 33586 33654 33727 33772 33818 33819 33930 33931
+33956 33978 33979 34040 34191 34504 34578 34672 34807 35281 35300 35529
+35844 35960 36073 36075 36147 36389 36412 37232 37233 37383 37384 38129
+38151 38161 38291 38430 38431 38829 38875 38967 39009 39571 39772 40000
+40151 40199 40200 40233 40435 40726 41013 41355 42486 42487 42502 42634
+42772 43443 43581 43630 43843 43879 43880 44046 44366 44430 44662 44757
+44758 45046 45200 45221 45222 45225 45601 45738 45819 45884 45885 45991
+45999 46025 46434 46435 46753 47144 48752 49126 50079 50080 50663 50756
+50801 51086 51892 52239 53174 53446 53898 54223 54583 54584 54789 54797
+57517 57990 58113 58122 58552 58762 59061 59063 59092 59123 59680 60524
+60593 60596 60872 61136 61184 62031 63358
+""".split()))
+
+NAO_VERIFICADO = '[nao verificado]'
+C12 = hasattr(j, '_decisao_materializacao_de_fato')
+JUIZ = j._decisao_materializacao_de_fato if C12 else j._pergunta_materializada_de_fato
+COD_JUIZ = JUIZ.__code__
+COD_VINCULO = j._plantio_na_hora_do_slot.__code__
+COD_TRILHA = j._retratada_com_trilha.__code__
+COD_SLOT = j._slot_esperado.__code__
+COD_PLANTIO = _ts_tipo_do_plantio.__code__
+COD_PRIMEIRA = j._batida_existente_na_janela.__code__
+COD_ESPELHO = j.fato_do_marco_no_espelho.__code__
+COD_JANELA = j._dentro_da_janela_viva.__code__
+COD_FILTER, COD_EXISTS = QuerySet.filter.__code__, QuerySet.exists.__code__
+
+RAMOS_VIA = {
+    750: 'via_identidade_ou_sem_dia', 752: 'via_fora_da_janela',
+    759: 'via_lei_acusa', 763: 'via_lei_sem_acusacao_ou_indisponivel',
+}
+RAMOS_NEGATIVOS = {
+    812: 'veto_sem_lastro', 853: 'sem_lastro',
+    870: 'slot_sem_lastro', 871: 'slot_sem_lastro',
+}
+RAMOS_BATIDA = {'slot', 'slot_vinculada', 'lampada_espelho', 'plantio_sem_slot_existencia'}
+MOTIVOS_PUBLICOS = {m.id for m in MOTIVOS} | set(j.MARCO_DA_PERGUNTA)
+TIPOS_PUBLICOS = (set(TIPOS_DESTINO) | MOTIVOS_PUBLICOS |
+                 set(MAPA_CATEGORIA_PARA_MOTIVO_DISPUTA) |
+                 set(MAPA_SUBCATEGORIA_PARA_MOTIVO_DISPUTA) | {'disputa_supervisao'})
+STATUS_PUBLICOS = {status for status, _ in ChamadoColaborador.STATUS_CHOICES}
+COLUNAS = (
+    'id', 'veredito', 'ramo', 'testemunha', 'corte', 'juiz_linha', 'colaborador_id',
+    'pergunta', 'batidas_ramo', 'vinculadas', 'destino', 'trilha',
+    'apuraveis_n', 'apuraveis_sha256', 'dna_sha256', 'insumos_sha256',
+)
+
+
+def local(instante):
+    if instante is None:
+        return None
+    if timezone.is_naive(instante):
+        instante = timezone.make_aware(instante)
+    return timezone.localtime(instante).isoformat()
+
+
+def minuto_civil(instante):
+    if instante is None:
+        return None
+    if timezone.is_aware(instante):
+        instante = timezone.localtime(instante).replace(tzinfo=None)
+    return instante.replace(second=0, microsecond=0).isoformat(timespec='minutes')
+
+
+def json_padrao(valor):
+    if isinstance(valor, datetime):
+        return local(valor)
+    if isinstance(valor, date):
+        return valor.isoformat()
+    raise TypeError('Tipo sem representação canônica')
+
+
+def json_canonico(valor):
+    return json.dumps(valor, default=json_padrao, sort_keys=True, separators=(',', ':'),
+                      ensure_ascii=True, allow_nan=False)
+
+
+def sha(valor):
+    return hashlib.sha256(json_canonico(valor).encode('ascii')).hexdigest()
+
+
+def codigo(valor, permitidos):
+    return valor if not valor or valor in permitidos else NAO_VERIFICADO
+
+
+def hhmm(valor):
+    return valor if isinstance(valor, str) and re.fullmatch(
+        r'(?:[01]?[0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9])?', valor) else None
+
+
+def menor_pk(qs, pid):
+    pk = qs.order_by('pk').values_list('pk', flat=True).first()
+    if pk is None:
+        raise CommandError(f'ID {pid}: exists positivo sem testemunha')
+    return pk
+
+
+def retorno_base(p, aceito, dados, consultas):
+    linha, prova, dest_ok = dados['juiz']
+    if linha in RAMOS_VIA:
+        return aceito, RAMOS_VIA[linha], p.via_resolucao if aceito else None
+    if aceito and linha in (819, 821):
+        if linha == 819:
+            return True, 'plantio_sem_slot_existencia', menor_pk(consultas[COD_JUIZ], p.pk)
+        return True, 'slot_vinculada', menor_pk(consultas[COD_VINCULO], p.pk)
+    if linha in RAMOS_NEGATIVOS:
+        if not aceito:
+            return False, RAMOS_NEGATIVOS[linha], None
+        if linha == 853 and dest_ok:
+            return True, 'destino_encerrado', p.chamado_destino_id
+        if COD_TRILHA in consultas:
+            return True, 'retratacao_com_trilha', menor_pk(consultas[COD_TRILHA], p.pk)
+        if linha in (870, 871) and prova is not None:
+            return True, 'slot', prova.pk
+    raise CommandError(f'ID {p.pk}: retorno da base sem mapa na linha {linha}')
+
+
+def observar(p, dia, hoje, agora):
+    dados, consultas = {}, {}
+
+    def colher(frame, evento, retorno):
+        if evento != 'return':
+            return
+        code = frame.f_code
+        pai = frame.f_back.f_code if frame.f_back else None
+        vars_frame = frame.f_locals
+        if code is COD_JUIZ and vars_frame.get('p') is p:
+            dados['juiz'] = (frame.f_lineno, vars_frame.get('_prova'), vars_frame.get('_dest_ok'))
+        elif code is COD_EXISTS and retorno is True and pai in (COD_JUIZ, COD_VINCULO, COD_TRILHA):
+            consultas[pai] = vars_frame['self']
+        elif code is COD_PLANTIO and pai is COD_SLOT:
+            dados['plantio'] = (frame.f_lineno, vars_frame.get('_hora_fonte'),
+                                vars_frame.get('_tm'), vars_frame.get('_div'))
+        elif code is COD_FILTER and pai is COD_VINCULO:
+            dados['vinculo'] = (vars_frame['args'], vars_frame['kwargs'])
+        elif pai in (COD_JUIZ, observar.__code__):
+            if code is COD_SLOT:
+                dados['slot'] = retorno
+            elif code is COD_PRIMEIRA:
+                dados['primeira'] = (vars_frame['ini'], vars_frame['fim'], retorno)
+            elif code is COD_ESPELHO:
+                dados['espelho'] = (vars_frame.get('_chaves', ()), retorno)
+            elif code is COD_JANELA:
+                dados['janela_viva'] = (vars_frame.get('ini_ant'), vars_frame.get('fim'), retorno)
+
+    with ExitStack() as restaurar:
+        restaurar.callback(sys.setprofile, sys.getprofile())
+        sys.setprofile(colher)
+        bruto = JUIZ(p, hoje=hoje, agora=agora)
+        decisao = bruto if C12 else retorno_base(p, bruto, dados, consultas)
+        fontes = {
+            campo: 'juiz' if campo in dados else 'sonda'
+            for campo in ('slot', 'primeira', 'vinculo', 'espelho', 'janela_viva')
+        }
+        if 'slot' not in dados:
+            j._slot_esperado(p, agora=agora)
+        slot = dados['slot']
+        if slot.motivo == 'SLOT':
+            if 'primeira' not in dados:
+                j._batida_existente_na_janela(p.disputa.colaborador, slot.ts, slot.tipo)
+            if 'vinculo' not in dados:
+                j._plantio_na_hora_do_slot(p, slot.ts, p.batidas_plantadas.filter(retratada_em__isnull=True))
+        if 'espelho' not in dados:
+            j.fato_do_marco_no_espelho(p, **({'ler_lampada': True} if C12 else {}))
+        if 'janela_viva' not in dados:
+            j._dentro_da_janela_viva(dia or hoje, hoje=hoje)
+    return decisao, dados, fontes
+
+
+def batida(b):
+    return {
+        'id': b.pk, 'colaborador_id': b.colaborador_id, 'pergunta_origem_id': b.pergunta_origem_id,
+        'tipo': codigo(b.tipo, ('E', 'S')), 'timestamp_local': local(b.timestamp),
+        'minuto_civil': minuto_civil(b.timestamp), 'retratada_em': local(b.retratada_em),
+    }
+
+
+def janelas_do_slot(dados, fontes, colab_id):
+    if 'primeira' not in dados:
+        return []
+    ini, fim, primeira = dados['primeira']
+    candidatas = Batida.objects.filter(colaborador_id=colab_id, timestamp__range=(ini, fim))
+    saida = [{
+        'janela': 'slot', 'fonte': fontes['primeira'], 'inicio': local(ini), 'fim': local(fim),
+        'primeira_do_juiz': batida(primeira) if primeira is not None else None,
+        'batidas_na_janela': [batida(b) for b in candidatas.order_by('timestamp', 'pk')],
+    }]
+    args, kwargs = dados['vinculo']
+    filtros = [dict(q.children) for q in args[0].children] if args else [kwargs]
+    nomes = ('vinculo_D', 'vinculo_D+1') if args else ('vinculo_data_hora',)
+    for nome, filtro in zip(nomes, filtros, strict=True):
+        saida.append({
+            'janela': nome, 'fonte': fontes['vinculo'],
+            'inicio': local(filtro['timestamp__gte']), 'fim': local(filtro['timestamp__lte']),
+        })
+    return saida
+
+
+def marcos_do_espelho(p, dados, vinculadas):
+    chaves, resultado = dados['espelho']
+    if not chaves:
+        return []
+    cel = p.celula
+    papeis = ()
+    if resultado is not None:
+        papeis = resultado if C12 else periodos_do_dia(cel, None, com_intervalo=False)['papeis']
+    por_chave = {papel['chave']: papel for papel in papeis}
+    marcos_dna = (cel.dna or {}).get('marcos') or {}
+    tipo, _ = j.MARCO_DA_PERGUNTA[p.motivo]
+    marcos = []
+    for chave in chaves:
+        papel = por_chave.get(chave, {})
+        minuto = minuto_civil(papel.get('instante_luz'))
+        marcos.append({
+            'chave': chave, 'tipo_cobrado': tipo, 'hora_dna': hhmm(marcos_dna.get(chave)),
+            'previsto_local': local(papel.get('instante_marco')), 'acesa': papel.get('acesa'),
+            'tipo_real': codigo(papel.get('tipo_real'), ('E', 'S')), 'minuto_luz': minuto,
+            'vinculadas_no_minuto': [
+                b for b in vinculadas if minuto is not None and b['minuto_civil'] == minuto
+            ],
+        })
+    return marcos
+
+
+def fato_destino(p, dia, dados, fontes):
+    ini_ant, fim, dentro = dados['janela_viva']
+    ini = ini_ant - timedelta(days=1) if ini_ant is not None else None
+    janela = {
+        'dia_testado': dia, 'dentro': dentro if dia and ini is not None else None,
+        'fonte': fontes['janela_viva'],
+        'inicio_local': local(datetime.combine(ini, time.min)) if ini is not None else None,
+        'fim_dia_inclusivo': fim,
+        'fim_local_exclusivo': local(datetime.combine(fim + timedelta(days=1), time.min))
+        if fim is not None and ini is not None else None,
+    }
+    d = p.chamado_destino
+    if d is None:
+        return {'id': None, 'janela_viva': janela}
+    return {
+        'id': d.pk, 'colaborador_id': d.colaborador_id, 'dia_do_fato': j.dia_do_fato(d, fortes=True),
+        'tipo': codigo(d.modulo_origem, TIPOS_PUBLICOS),
+        'categoria': codigo(d.categoria, TIPOS_PUBLICOS),
+        'subcategoria': codigo(d.subcategoria, TIPOS_PUBLICOS),
+        'status': codigo(d.status_local, STATUS_PUBLICOS), 'encerrado': d.status_local in ENCERRADOS,
+        'encerrado_em': local(d.resolvido_em), 'via': codigo(d.via_encerramento, VIAS_ENCERRAMENTO),
+        'motivos_atendidos': j.motivos_atendidos(d.categoria, d.subcategoria),
+        'janela_viva': janela,
+    }
+
+
+def foto_celula(cel):
+    if cel is None:
+        return None
+    return (cel.pk, cel.colaborador_id, cel.data, cel.trabalha, cel.dna, cel.ata, cel.veredito)
+
+
+def hash_batidas_apuraveis(colab, cache):
+    if colab.pk not in cache:
+        batidas = batidas_apuraveis(colab).order_by('pk').values_list(
+            'pk', 'timestamp', 'tipo', 'pergunta_origem_id', 'is_intervalo', 'escala_id',
+        )
+        registros = list(batidas.iterator(chunk_size=2000))
+        pares = [(pk, ts) for pk, ts, *_ in registros]
+        cache[colab.pk] = (len(pares), sha(pares), sha(registros))
+    return cache[colab.pk]
+
+
+def linha(p, corte, hoje, agora, cache):
+    antes = engolidos()['total']
+    dia = j._dia_de_turno_da_pergunta(p)
+    (aceito, ramo, testemunha), dados, fontes = observar(p, dia, hoje, agora)
+    slot = dados['slot']
+    colab = p.disputa.colaborador
+    vinculadas_db = list(p.batidas_plantadas.order_by('pk'))
+    vinculadas = [batida(b) for b in vinculadas_db]
+    janelas = janelas_do_slot(dados, fontes, colab.pk)
+    destino = fato_destino(p, dia, dados, fontes)
+    d = p.chamado_destino
+    tipo_marco, _ = j.MARCO_DA_PERGUNTA.get(p.motivo, (None, None))
+    marco = j.entrada_de_marco(d, p.motivo, slot.tipo or tipo_marco)
+    plantio_linha, hora_fonte, tipo_plantio_marco, divergiu = dados.get('plantio', (None,) * 4)
+    atos = LogAuditoria.objects.filter(
+        acao='retratar_pergunta_obsoleta', modelo='PerguntaDisputa', objeto_id=p.pk,
+    ).order_by('pk').values_list('pk', 'acao', 'modelo', 'objeto_id', 'criado_em')
+    trilha = [
+        dict(id=pk, acao=acao, modelo=modelo, objeto_id=objeto, criado_em=local(ts))
+        for pk, acao, modelo, objeto, ts in atos
+    ]
+    batidas_ramo = []
+    if ramo in RAMOS_BATIDA:
+        pks = [int(pk) for pk in str(testemunha).split(',')]
+        por_pk = Batida.objects.in_bulk(pks)
+        if set(pks) != set(por_pk):
+            raise CommandError(f'ID {p.pk}: testemunha de batida ausente')
+        batidas_ramo = [batida(por_pk[pk]) for pk in pks]
+    lida = DecisaoPergunta.composta(p, agora=agora)
+    pergunta = {
+        'tipo_resposta': p.tipo_resposta, 'motivo': codigo(p.motivo, MOTIVOS_PUBLICOS),
+        'instancia_marco': codigo(p.instancia_marco, ('inicio', 'fim', 'int_ida', 'int_volta', 'int_ida:2', 'int_volta:2')),
+        'data_evento': p.data_evento, 'dia_do_turno': dia, 'celula_id': p.celula_id,
+        'celula_dia': p.celula.data if p.celula else None,
+        'celula_colaborador_id': p.celula.colaborador_id if p.celula else None,
+        'respondida_em_no_corte': local(lida.respondida_em), 'materializada_em': local(p.materializada_em),
+        'slot_motivo': slot.motivo, 'slot_tipo': slot.tipo, 'slot_ts_local': local(slot.ts),
+        'slot_fonte': fontes['slot'], 'janelas': janelas,
+        'plantio_linha': plantio_linha, 'hora_fonte': hhmm(hora_fonte),
+        'tipo_pelo_marco': tipo_plantio_marco, 'tipo_divergiu': divergiu,
+        'marco_destino': {'tipo': codigo(marco.get('tipo'), ('E', 'S')), 'hora': hhmm(marco.get('hora'))}
+        if marco else None,
+        'espelho_reconhece_marcos': dados['espelho'][1] is not None,
+        'marcos_espelho': marcos_do_espelho(p, dados, vinculadas),
+    }
+    n, apuraveis_sha, apuraveis_estendidos_sha = hash_batidas_apuraveis(colab, cache)
+    cel_dia = CelulaDia.objects.filter(colaborador_id=colab.pk, data=dia).first() if dia else None
+    dna_sha = sha(p.celula.dna if p.celula else None)
+    atos_pergunta = sorted(
+        (a.pk, a.ato, a.ato_em, a.ato_texto, a.respondida_original_em,
+         a.validada_original_em, a.resposta_mantem_validacao)
+        for a in p.decisoes.all()
+    )
+    insumos_sha = sha({
+        'apuraveis_estendidos': apuraveis_estendidos_sha, 'celulas': [foto_celula(c) for c in (p.celula, cel_dia)],
+        'pergunta': (p.pk, p.colaborador_id, colab.pk, p.disputa_id, p.celula_id, p.motivo,
+                     p.instancia_marco, p.data_evento, p.conversa, p.tipo_resposta,
+                     p.resposta_colab, p.respondida_em, p.validada_em, p.materializada_em,
+                     p.via_resolucao, p.disputa.contexto),
+        'decisoes': atos_pergunta, 'trilha': trilha,
+        'vinculadas': [(b.pk, b.colaborador_id, b.pergunta_origem_id, b.tipo, b.timestamp,
+                       b.retratada_em) for b in vinculadas_db],
+        'destino': (d.pk, d.colaborador_id, d.celula_id, d.modulo_origem, d.categoria,
+                    d.subcategoria, d.status_local, d.via_encerramento, d.resolvido_em,
+                    d.contexto_json, foto_celula(d.celula)) if d else None,
+    })
+    pergunta['engolidos'
+
+[truncado em 20000 de 33786 caracteres]
 
 ## 05/12 01:31 · sessao 5b67ae53f467 · UI-RESCISAO · construtor · origem=Code
 
@@ -822,154 +1453,4 @@ A comparação por AST preservou os **97 métodos anteriores e as 400 expressõe
 
 Suíte integral do repositório, troca em disco nesta verificação, pouso, banco, logs e efeito em produção [nao verificado]. [nao verificado]
 
-## 05/12 00:50 · sessao f150b673004c · RESOLVER-F1 · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: colher o retorno e a testemunha do juiz por ID nos dois lados | onde: app/chamados/management/commands/medir_ramo_slot_celula.py:103  
-leis lidas: LEI-AKITA 2 e 8 (CLAUDE.md:14, CLAUDE.md:29), L-099 (app/docs/LEIS.md:122), L-092 (app/docs/LEIS.md:125), L-113 (app/docs/LEIS.md:155), L-130 (app/docs/LEIS.md:151).
-
-## 1. Passivo
-
-| Veredito base → obra | Com célula | Sem célula |
-|---|---:|---:|
-| `sim → nao` | **118** | 0 |
-| `nao → sim` | **153** | 0 |
-| **Total** | **271** | **0** |
-
-A contagem por direção bate com as **271 linhas de pergunta alteradas** no diff. Contei cada ID uma vez, inclusive `27394`, dividido entre dois blocos do diff. Excluí o marcador `LADO_TEM_RECORTE` e as linhas `NoneType: None`. A sonda chama o juiz real no universo carimbado `hora/data_hora`, com ou sem célula. O total de **41.853 por lado** foi informado no enunciado. A conferência dos TSVs integrais fica [nao verificado]. `diff_passivo_limpo.txt:1–1050` · [medir_passivo_slot_celula.py:62](/home/ronald/codex_ws/264d63693f0ce6dd54c828e0251c5808de08a9f8/app/chamados/management/commands/medir_passivo_slot_celula.py:62)
-
-## 2. Ramo do juiz e dono L-099
-
-- **118 `sim → nao`, com célula.** A perda é a **cura pedida**, de dono **ESTRUTURA**, se o `sim` anterior vinha de uma vinculada que deixou o marco cobrado sem prova. No ramo sem `SLOT` da obra, a vinculada precisa estar viva e coincidir em tipo e minuto civil com a luz de cada marco cobrado. Sem essa prova, o juiz ainda verifica destino encerrado fora da janela viva ou retratação com trilha. Há outro caminho possível. Para intervalo com célula, uma resposta vigente pode mudar o `SLOT` do marco fixo para o declarado ou cair em `PLANTIO_SEM_TS` por divergência de tipo. Se a mudança descarta uma testemunha que efetivamente provava o marco, é regressão de **ESTRUTURA**. A distribuição das 118 entre esses caminhos fica [nao verificado]. `app/chamados/juizes.py:417–427, 809–865` · `app/chamados/services/materializacao.py:702–725` · `app/docs/LEIS.md:122`
-- **153 `nao → sim`, com célula.** O ganho é cura de **ESTRUTURA** se o novo `SLOT` encontra a batida do fato declarado ou se o ramo sem `SLOT` reconhece a vinculada que acendeu o marco devido. O juiz pode aprovar pelo vínculo na janela, por uma batida viva na janela do `SLOT` ou pela prova da luz no ramo sem `SLOT`. Aprovar um fato diferente do cobrado seria regressão. A direção do diff não distingue essas situações nem demonstra defeito de **CADASTRO** ou **BATIDA**. O ramo e o dono por ID ficam [nao verificado]. `app/chamados/juizes.py:255–284, 809–883, 999–1049` · `app/docs/LEIS.md:122`
-
-| Grupo | ID | O que o dado e o código sustentam |
-|---|---:|---|
-| `nao → sim` | **25844** | A fixture nominal demonstra `PLANTIO_SEM_TS` com `True` quando a vinculada coincide com a luz da volta em **21:00/E**, e `False` com minuto ou tipo diferente. A execução desse ramo na Sombra fica [nao verificado]. `diff_passivo_limpo.txt:394–396` · `app/chamados/tests/test_sentinela_volta5_sem_banco.py:60–81, 171–181` |
-| `nao → sim` | **26882** | Destino **22718**, o mesmo da `26883`, que mudou no sentido oposto. O ID do destino sozinho não identifica a prova. O ramo fica [nao verificado]. `diff_passivo_limpo.txt:418–422` · `app/chamados/juizes.py:809–883` |
-| `nao → sim` | **27394** | O pareamento por ID confirma a troca apesar do `a` seguido de `c` no diff. A testemunha aceita pela obra fica [nao verificado]. `diff_passivo_limpo.txt:482–488` · `app/chamados/juizes.py:809–883` |
-| `sim → nao` | **27212** | A fixture nominal demonstra `PLANTIO_SEM_TS` com `False` quando a vinculada das **12:00** acende a entrada e a saída do intervalo das **16:00** segue apagada. É o mecanismo da cura pedida. A execução desse ramo na Sombra fica [nao verificado]. `diff_passivo_limpo.txt:445–447` · `app/chamados/tests/test_sentinela_volta5_sem_banco.py:183–207` |
-| `sim → nao` | **4518** | O destino é vazio dos dois lados, o que exclui a aprovação por destino encerrado na árvore lida. Um selo cita historicamente a pergunta como hora declarada sem batida no `SLOT`. O que sustentava o `sim` da base fica [nao verificado]. `diff_passivo_limpo.txt:34–36` · `app/chamados/juizes.py:854–865` · `app/chamados/tests/test_selo_escape_nao_e_declaracao.py:22–25` |
-| `sim → nao` | **26883** | Destino **22718**, compartilhado com a `26882`. A troca oposta está provada. A via, o `SLOT` e as batidas da pergunta ficam [nao verificado]. `diff_passivo_limpo.txt:418–422` · `app/chamados/juizes.py:809–883` |
-
-Os grupos sem célula têm zero trocas e zero IDs para amostrar. `diff_passivo_limpo.txt:5–1050`
-
-## 3. Leitores das 118 perdas de lastro
-
-| Leitor | Efeito sustentado pelo código |
-|---|---|
-| `vigia_carimbo` | Das 118, cada uma que tiver `validada_em` preenchido passa de `com_registro` para uma das três classes sem gravação. O acréscimo atribuível ao grupo é de **0 a 118**. Total efetivo e abertura por classe [nao verificado]. `app/chamados/services/vigia_carimbo.py:65–79, 111–141` |
-| `passivo_validado` | Cada integrante que entrar no vigia como sem gravação soma no `alvo`. `slot_nao_derivavel` e `plantio_fora_do_slot` entram em `fora_do_escopo`. `sem_plantio_nenhum` segue para os filtros do reparo e a releitura antes do ato. Quantos entram ou seriam plantados [nao verificado]. `app/chamados/services/passivo_validado.py:58–65, 336–372, 457–468` |
-| **C6** | No degrau 6, `sim → nao` no lastro vira `morta → viva`. Validação, tranca, resposta, via, luz, veredito da célula e lei do dia podem decidir antes. Quantas das 118 chegam ao degrau e voltam a ficar vivas [nao verificado]. `app/chamados/juizes.py:1535–1625` |
-| **S143** | **0 das 118** entram no laço direto de carimbo na foto medida, pois ele exige `materializada_em IS NULL`. Nas pendentes elegíveis, a guarda pula as respondidas sem lastro. Entre as já carimbadas, pode haver efeito indireto pelo C6 na reabertura do credor ou no fecho da disputa. Quantas [nao verificado]. `app/chamados/services/disputa_emissao.py:1941–1955, 2050–2054, 2084–2135, 2227–2238` |
-| **S144** | **0 das 118** entram no laço direto de carimbo na foto medida, pelo mesmo filtro de carimbo nulo. Nas pendentes elegíveis, o juiz `False` faz o S144 pular a pergunta antes da porta de carimbo. Efeito em futuros fechamentos [nao verificado]. `app/chamados/services/materializacao.py:2407–2422` |
-| **Auditor I6** | A linha pode entrar se a disputa estiver fechada, sem recusa, e a pergunta não tiver simultaneamente vitalidade e porta visível. A via e, em certos casos, a data do carimbo determinam piso ou violação. Até **118** candidatas vindas deste grupo. Contagem efetiva [nao verificado]. `app/chamados/management/commands/auditar_invariantes_chamados.py:455–488, 525–548` |
-| **Auditor S6** | Entre as 300 carimbadas sorteadas, uma integrante com lavra fresca `sim` passa a acusar deriva se o juiz der `nao`. Com lavra fresca `nao`, a troca pode retirar uma deriva. Amostra, lavras e saldo [nao verificado]. `app/chamados/management/commands/auditar_invariantes_chamados.py:1179–1205` |
-| **`veredito_lavrado` / backfill** | Uma nova lavra que reproduza o `False` resulta em `nao`. A troca de código, por si, não é gatilho de `esta_stale`. O backfill compara o juiz com o campo gravado e só persiste divergências com `--apply`. Quantas das 118 têm lavra `sim` ou entrariam no backfill [nao verificado]. `app/chamados/veredito_lavrado.py:213–234, 254–277` · `app/chamados/management/commands/backfill_veredito_lavrado.py:100–146` |
-
-## 4. Dinheiro
-
-O delta é **minutos da hora declarada menos minutos do marco S139**, com ajuste de virada do turno. A sonda conta perguntas de intervalo `hora`, com célula, resposta vigente e pergunta viva, ainda sem validação pelo ato. As linhas citadas a seguir são as do bloco tabular de `dinheiro_obra.tsv`, com o cabeçalho na linha 1. `app/chamados/management/commands/medir_passivo_slot_celula.py:26–46, 95–129`
-
-| Competência aberta | Empresa 2, divergentes / min | Empresa 3, divergentes / min | Empresa 4, divergentes / min | Total, divergentes / min | Sem comparação | Fonte |
-|---|---:|---:|---:|---:|---:|---|
-| 2026-10 | 37 / −4.669 | 11 / −226 | 1 / −12 | **49 / −4.907** | 58 | `dinheiro_obra.tsv:9–11` |
-| 2026-11 | 106 / −9.214 | 37 / +588 | 3 / +253 | **146 / −8.373** | 162 | `dinheiro_obra.tsv:12–14` |
-| 2026-12 | 39 / +144 | 9 / −33 | 7 / +245 | **55 / +356** | 88 | `dinheiro_obra.tsv:15–17` |
-| **Total** | | | | **250 / −12.924** | **308** | `dinheiro_obra.tsv:9–17` |
-
-**Exportadas intactas por hash: sim, nos 7 TXT vigentes da medida**, exportações `16`, `17`, `14`, `19`, `27`, `24` e `25`, pela igualdade base × obra informada. O comando calcula SHA-256 sobre o conteúdo de cada TXT vigente. A comparação independente com a saída da base e o efeito de eventual reprocessamento ficam [nao verificado]. `dinheiro_obra.tsv:2–8` · `app/chamados/management/commands/medir_passivo_slot_celula.py:82–93` · `app/folha/export.py:568–579, 685–699`
-
-## 5. Veredito
-
-**O passivo tem dono para tudo? Não.** Falta atribuição comprovada por ID para as **118 perdas** e os **153 ganhos**. O bloqueio é de evidência: o TSV traz o booleano e omite o ramo executado, o `SLOT`, a via, a ata, a batida e a trilha. As fixtures demonstram os mecanismos, mas a atribuição desses mecanismos às linhas da Sombra fica [nao verificado]. O próximo passo é colher os retornos e testemunhas dos 271 IDs em ambos os lados e conferir que reproduzem o diff. A sonda detalhada passa `agora` explicitamente, enquanto o c10 chama o juiz sem esse argumento. O corte precisa ser conferido na comparação. `app/docs/LEIS.md:122` · `app/chamados/management/commands/medir_passivo_slot_celula.py:62–73` · `app/chamados/management/commands/medir_ramo_slot_celula.py:103–110, 193–226`
-
-Entreguei o conteúdo do `r.md` nesta resposta, em leitura pura. O teor independente do handback citado fica [nao verificado].
-
-## 05/12 00:45 · sessao 8117b5bf3b85 · E4C-F8-FILA-POS-POUSO · leitura · origem=Code
-
-RESUMO: vermelho 5 | proximo: sincronizar o selo com os 87 asserts e comparar os quatro smokes na base e na obra | onde: app/chamados/tests/test_e4c_f5_duble_conforme.py:24  
-leis lidas: LEI-AKITA (origem e RED, `CLAUDE.md:11`, `CLAUDE.md:22`), PADRAO-NA-CURA (L-123, `app/docs/LEIS.md:144`), `suite-e-pistas` (`.claude/skills/suite-e-pistas/SKILL.md:38`) e `cura-e-selos` (`.claude/skills/cura-e-selos/SKILL.md:13`).
-
-Entrego o conteúdo de `r.md` nesta resposta. A cópia é somente leitura. Para o diff, consultei apenas os objetos Git dos hashes informados. `bin/codex_pergunta.sh:860`, `bin/codex_pergunta.sh:864`
-
-### 1. Ausência — salvar atestado como falta
-
-**Ambiente/infra do Chromium na medição.** O traceback mostra `Chromium sem medição concluída na etapa "carregando o documento no Chromium"` e registra `Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory`. O instrumento devolve essa mensagem ao vencer o prazo de 30 s. O POST do cliente Django já havia passado pelas verificações de `204` e de persistência da falta aprovada. A falha veio antes dos asserts de efeito, chips e painel. D-Bus como causa do prazo vencido e reprodução na base [nao verificado]. `app/core/tests/smoke_feriado_chromium.js:113`, `app/core/tests/smoke_feriado_chromium.js:119`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:140`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:143`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:168`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:177`
-
-### 2. Feriado — painel recortado na ficha real
-
-**Ambiente/infra do Chromium na medição.** O subteste de `base.html`, página, feriado, largura 1366 esperava uma falha com `'fichaReal': True,.*'painelNaViewport': True, 'painelSemRecorte': False`. Recebeu a mesma mensagem de prazo vencido durante a carga do documento. O `assertRaisesRegex` falhou porque a sonda parou antes da comparação de geometria. D-Bus como causa deste bloco e reprodução na base [nao verificado]. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:582`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:585`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:600`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:766`, `app/core/tests/smoke_feriado_chromium.js:119`
-
-### 3. Pautas — remetente abre a própria pauta
-
-**Ambiente/infra da sonda é hipótese.** Em `pra_mim`, o traceback traz `SEM-LINHA []`. A sonda chegou à busca no DOM, encontrou zero rótulos com o título esperado e retornou antes do clique. Os asserts sobre POST e `lido_em` ficaram depois desse ponto. A causa de a lista estar sem os rótulos, o papel do temporizador e a reprodução na base estão [nao verificado]. `app/pautas/tests/test_smoke_clique_pauta_lida.py:85`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:90`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:174`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:199`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:205`
-
-### 4. Pautas — clicar no texto
-
-**Ambiente/infra da sonda é hipótese.** Em `supervisao`, com `no_texto=True`, o traceback também traz `SEM-LINHA []`. A sonda retornou antes da linha que escolhe o texto como alvo. O assert de zero POSTs ficou depois desse ponto. A causa de a lista estar sem os rótulos e a reprodução na base estão [nao verificado]. `app/pautas/tests/test_smoke_clique_pauta_lida.py:90`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:91`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:174`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:210`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:211`
-
-O diff `889952d54..91c8a538e` preserva os arquivos dos quatro smokes, o instrumento Chromium compartilhado e o template do copiloto. Essa igualdade é de código. O resultado dos smokes em `889952d54` está [nao verificado]. `app/core/tests/test_smoke_clique_ausencia_efeito.py:168`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:766`, `app/core/tests/smoke_feriado_chromium.js:119`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:174`, `app/templates/core/_copiloto.html:359`
-
-### 5. Chamados — contagem de asserts
-
-**Diff da obra, confirmado.** O traceback mostra `87 != 85`. O teste leu `test_e4_backfill_porta_c3.py` do mesmo diretório, contou **87** pela AST e comparou com **85** da tabela `ASSERTS_MAIN`. A obra adicionou o arquivo contado e a entrada da tabela. Ambos estavam ausentes em `889952d54` e em `c3a691007`. Em `a4e445bf1`, a contagem era 85. `d8c3bcde7` acrescentou os dois `self.assert*` das linhas 660 e 661 e deixou a tabela em 85. A recontagem da cópia deu 87. `app/chamados/tests/test_e4c_f5_duble_conforme.py:24`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:31`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:52`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:83`, `app/chamados/tests/test_e4_backfill_porta_c3.py:660`, `app/chamados/tests/test_e4_backfill_porta_c3.py:661`
-
-**Linha a curar:** atualizar `ASSERTS_MAIN['test_e4_backfill_porta_c3']` de 85 para **87** na linha 24 e registrar no comentário os dois asserts da recusa de destino de empresa sem trava. O padrão é **Architecture Conformance Test**. O selo da obra exige igualdade exata entre a contagem AST e a referência declarada. A cura preserva a igualdade, o contador e os asserts de comportamento. `app/docs/GLOSSARIO.md:15`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:24`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:52`, `app/chamados/tests/test_e4_backfill_porta_c3.py:655`
-
-| Teste | Causa | Arquivo:linha da prova | [nao verificado]
-|---|---|---|
-| `test_salvar_atestado_como_falta_atualiza_efeito_chips_e_painel` | Ambiente/infra — prazo da medição Chromium | `app/core/tests/test_smoke_clique_ausencia_efeito.py:168` |
-| `test_MORDE_painel_recortado_na_ficha_real` | Ambiente/infra — prazo da medição Chromium antes da geometria | `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:582`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:766` |
-| `test_MORDE_a_remetente_abre_a_propria_pauta_e_ela_nao_vira_lida` | `SEM-LINHA []` antes do clique. Ambiente/infra é hipótese [nao verificado] | `app/pautas/tests/test_smoke_clique_pauta_lida.py:90`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:199` |
-| `test_MORDE_clicar_o_texto_e_nao_o_rotulo_nao_posta` | `SEM-LINHA []` antes do clique. Ambiente/infra é hipótese [nao verificado] | `app/pautas/tests/test_smoke_clique_pauta_lida.py:90`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:210` |
-| `test_contagem_dos_asserts_igual_ao_main` | Diff da obra — 87 medidos, 85 declarados | `app/chamados/tests/test_e4c_f5_duble_conforme.py:24`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:52` |
-
-**Contador == 5.**
-
-## 05/12 00:45 · sessao f121f731d0cf · OS6-BOTAO-DO-DIA · leitura · origem=Code
-
-RESUMO: vermelho | proximo: obter o diff da base e conferir o JSON e o DOM de Pra mim | onde: app/pautas/tests/test_smoke_clique_pauta_lida.py:174
-leis lidas: LEI-AKITA 1 e 5 (`CLAUDE.md:11`, `CLAUDE.md:22`), prova por arquivo:linha (`CLAUDE.md:151`), L-123 (`app/docs/PLANO-PADROES.md:61`), `suite-e-pistas` (`.claude/skills/suite-e-pistas/SKILL.md:38`) e `cura-e-selos` (`.claude/skills/cura-e-selos/SKILL.md:16`).
-
-A cópia de leitura é um `git archive` e o `git diff 0a1b59ab1..8c2a8e296` retornou `not a git repository`. Entrego o conteúdo de `r.md` nesta resposta porque a cópia é somente leitura. A atribuição ao diff e a existência de falhas já na base ficam [nao verificado]. `bin/codex_pergunta.sh:775`, `bin/codex_pergunta.sh:987`.
-
-### Prova textual do anexo
-
-- **T — 7 erros de execução do Chromium.** O traceback termina em `subprocess.TimeoutExpired` e `timed out after 120 seconds` enquanto o subprocesso executava `chromium --dump-dom` sobre `file://`. Em Tipo de Ausência, a exceção ocorre antes da leitura do veredito e das verificações de POST e gravação. Em Folha, ocorre após o HTTP 200, antes de o navegador devolver as medidas de geometria. A falha imediata é do instrumento. A origem do travamento no navegador, no host ou no conteúdo carregado fica [nao verificado]. `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:97`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:104`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:145`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:154`, `app/core/tests/test_smoke_chromium.py:115`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:261`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:265`.
-- **M — 4 falhas de medição no smoke de feriado.** Os quatro blocos trazem `Chromium sem medição concluída na etapa "carregando o documento no Chromium"` e `errosConsole: []`. Essa é a etapa inicial do driver, que devolve a mensagem ao expirar a espera de 30 s sem avanço registrado. O assert de `motivo` falha antes da comparação das medidas. Por isso o `assertRaisesRegex` recebe o diagnóstico do instrumento em cada mutante. A causa da falta de medição fica [nao verificado]. `app/core/tests/smoke_feriado_chromium.js:30`, `app/core/tests/smoke_feriado_chromium.js:54`, `app/core/tests/smoke_feriado_chromium.js:113`, `app/core/tests/smoke_feriado_chromium.js:119`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:582`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:766`.
-- **E — 1 falha no processo do smoke de feriado.** O Python acusa `1 != 0` no retorno do Node. O stderr traz `Error: Chromium encerrou (0)`, produzido pelo callback de saída do Chromium, e `Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory`. A falha observada é do processo do instrumento, antes de o Python validar o resultado da medição. O papel causal do D-Bus e o motivo do encerramento ficam [nao verificado]. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:566`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574`, `app/core/tests/smoke_feriado_chromium.js:24`, `app/core/tests/smoke_feriado_chromium.js:41`.
-- **P — 1 falha antes do clique em Pautas, com causa [nao verificado].** A sonda devolveu `SEM-LINHA []`. Ela encontrou a raiz e a subaba, mas, na checagem agendada para 700 ms, coletou zero rótulos com o seletor esperado. O teste parou no assert que exigia um dicionário, antes de reenviar o POST e verificar `lido_em`. O teste verifica HTTP 200 no GET, mas o anexo não traz o corpo da resposta. O primeiro ponto a conferir é se a pauta A veio em `enviadas` e se `desenhar` chegou a inserir seu rótulo. A origem da ausência entre resposta, renderização e temporização fica [nao verificado]. `app/pautas/tests/test_smoke_clique_pauta_lida.py:75`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:84`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:90`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:170`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:174`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:203`, `app/pautas/views.py:66`, `app/templates/core/_copiloto.html:359`, `app/templates/core/_copiloto.html:492`.
-
-**Linha a curar e padrão quebrado pela obra** ficam [nao verificado] para os 13 blocos. O próximo passo é ler o diff da base indicada. Para Pautas, a evidência que falta é o `enviadas` do GET e o estado de `#hx-pautas-lista` na hora da sonda. `CLAUDE.md:22`, `app/docs/PLANO-PADROES.md:62`, `app/pautas/views.py:66`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:86`.
-
-| Teste | Causa observada | Arquivo:linha da prova | [nao verificado]
-|---|---|---|
-| `test_MORDE_o_clique_na_linha_salva_na_porta_de_editar_e_o_codigo_nao_muda` | Ambiente/instrumento (T). Chromium excedeu 120 s na edição. | `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:152`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:97` |
-| `test_MORDE_sem_nome_o_navegador_nao_posta_e_nada_grava` | Ambiente/instrumento (T). Chromium excedeu 120 s antes do veredito `SEM-POST`. | `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:143`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:97` |
-| `test_1366x768_com_o_badge_bloqueado_ACESO_os_tres_eixos_cabem` | Ambiente/instrumento (T). Chromium excedeu 120 s a 1366×768 com o badge aceso. | `app/folha/tests/test_retrato_folha_smoke_chromium.py:286`, `app/core/tests/test_smoke_chromium.py:115` |
-| `test_1366x768_o_atalho_Tela_anterior_NAO_custa_fileira` | Ambiente/instrumento (T). Chromium excedeu 120 s na medição do atalho a 1366×768. | `app/folha/tests/test_retrato_folha_smoke_chromium.py:413`, `app/core/tests/test_smoke_chromium.py:115` |
-| `test_1920_a_barra_nao_transborda_e_o_console_esta_limpo` | Ambiente/instrumento (T). Chromium excedeu 120 s antes de medir barra e console a 1920×768. | `app/folha/tests/test_retrato_folha_smoke_chromium.py:272`, `app/core/tests/test_smoke_chromium.py:115` |
-| `test_1920_com_o_badge_bloqueado_ACESO_os_tres_eixos_cabem` | Ambiente/instrumento (T). Chromium excedeu 120 s a 1920×768 com o badge aceso. | `app/folha/tests/test_retrato_folha_smoke_chromium.py:283`, `app/core/tests/test_smoke_chromium.py:115` |
-| `test_1920_o_atalho_Tela_anterior_NAO_custa_fileira` | Ambiente/instrumento (T). Chromium excedeu 120 s na medição do atalho a 1920×768. | `app/folha/tests/test_retrato_folha_smoke_chromium.py:410`, `app/core/tests/test_smoke_chromium.py:115` |
-| `test_MORDE_gatilho_ausente` | Ambiente/instrumento (M). O prazo expirou na etapa inicial e o mutante esperava `Gatilho ausente no calendário`. | `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:607`, `app/core/tests/smoke_feriado_chromium.js:119` |
-| `test_MORDE_painel_recortado_na_ficha_real` | Ambiente/instrumento (M). O prazo expirou na etapa inicial e o mutante esperava `'painelSemRecorte': False`. | `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:600`, `app/core/tests/smoke_feriado_chromium.js:119` |
-| `test_MORDE_painel_sobre_o_gatilho` | Ambiente/instrumento (M). O prazo expirou na etapa inicial e o mutante esperava `'distancia': 0, 'painelEncostado': False`. | `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:625`, `app/core/tests/smoke_feriado_chromium.js:119` |
-| `test_MORDE_viewport_do_host` | Ambiente/instrumento (M). O prazo expirou na etapa inicial e o mutante esperava `'larguraViewport': 1365`. | `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:604`, `app/core/tests/smoke_feriado_chromium.js:119` |
-| `test_clica_no_feriado_na_pagina_e_no_drawer_das_duas_cascas` | Ambiente/instrumento (E). Node retornou 1 com `Chromium encerrou (0)` no subteste `base.html`, página, 1366. | `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574`, `app/core/tests/smoke_feriado_chromium.js:41` |
-| `test_MORDE_a_remetente_abre_a_propria_pauta_e_ela_nao_vira_lida` | Causa [nao verificado] (P). A sonda retornou `SEM-LINHA []` antes do clique. | `app/pautas/tests/test_smoke_clique_pauta_lida.py:90`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:174` |
-
-**Contador == 13** no anexo e na tabela. São **7 ERROR** (T) e **6 FAIL** (4 M + 1 E + 1 P). `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:97`, `app/core/tests/test_smoke_chromium.py:115`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:766`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:174`.
-
-## 05/12 00:43 · sessao accd71df4cc2 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
-
-**c18 implementada e verde nos testes locais.** O `--check` confere os cinco arquivos pelo manifesto SHA-256 gravado na emissão. O RELATO raspa e valida a cópia privada de A mesmo depois que uma geração avulsa grava B no inventário local. [gerar_inventario.py](/home/ronald/wt-codex-grade-fonte-em-dados-204253/bin/gerar_inventario.py:505) · [relato.sh](/home/ronald/wt-codex-grade-fonte-em-dados-204253/bin/relato.sh:174) [nao verificado]
-
-- **RED 1.** Na base fornecida, adiantar só o histórico fez `--check` divergir em `espinha_v0.json` e `lista.md`. O mutante que volta a ler o deploy e rederivar a ESPINHA-E reproduziu a falha por `AssertionError`. [Teste](/home/ronald/wt-codex-grade-fonte-em-dados-204253/bin/tests/test_grade_publicada.py:1058) [nao verificado]
-- **RED 2.** Na base, gerar B fez a publicação de A falhar por `AssertionError` com `ESPINHA-E divergente da emissão da Grade`. O mutante que volta a comparar A com o par local B reproduziu a recusa. Também morreram os mutantes que ignoram a cópia privada explícita no `--check` e que pulam a conferência dos bytes privados. [Teste](/home/ronald/wt-codex-grade-fonte-em-dados-204253/bin/tests/test_grade_publicada.py:1075) [nao verificado]
-- **Bloqueio 3.** O teste passou na base, que já lia `por_frente.md` da cópia privada. Redirecionar só esse arquivo para o inventário local fez o teste falhar por `AssertionError` na comparação dos bytes, com `Frente de outra rodada` na saída. [Teste](/home/ronald/wt-codex-grade-fonte-em-dados-204253/bin/tests/test_grade_publicada.py:1098) [nao verificado]
-
-**Resultados locais:** publicação **59/59**, Grade em dados **41/41**, Placar **37/37**, Inventário **4/4** e `bash -n bin/relato.sh` com rc **0**. As **16 variantes reconstruídas** do laudo e as **5 da c18** morreram por `AssertionError`, com zero erros nos alvos. Os patches exatos anteriores [nao verificado]. [Resultados e mutantes](/home/ronald/wt-codex-grade-fonte-em-dados-204253/app/r.md:22)
-
-Entregues [r.md](/home/ronald/wt-codex-grade-fonte-em-dados-204253/app/r.md:1) e [msg_c18.txt](/home/ronald/wt-codex-grade-fonte-em-dados-204253/app/msg_c18.txt:1). Suíte integral, certificação pelo Code e pelo verificador, e efeito em produção [nao verificado]. [nao verificado]
-
-_10540 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10544 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
