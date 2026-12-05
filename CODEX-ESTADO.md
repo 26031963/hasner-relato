@@ -1,7 +1,282 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 01:10** · publicado em **05/12/2026 01:12** (UTC-3)
+> Ultima resposta processada: **05/12/2026 01:18** · publicado em **05/12/2026 01:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 01:18 · sessao 0d9d0fd656cb · RAMO2-B-EM-TURNO-QUE-CRUZA · construtor · origem=Code
+
+RESUMO: vermelho 1 | proximo: Code rodar a inteira com as dependências instaladas e conferir o RED | onde: app/chamados/tests/test_e3_degrau_dono_e_porta.py:285  
+leis lidas: LEI-AKITA 1, 2 e 5 (`CLAUDE.md:11`, `CLAUDE.md:14`, `CLAUDE.md:22`), zonas invioláveis (`CLAUDE.md:118`), L-097, L-123, L-126, L-128 e L-130 (`app/docs/LEIS.md:115`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:147`, `app/docs/LEIS.md:150`, `app/docs/LEIS.md:151`), L2 da UI (`app/docs/LEIS-UI.md:23`) e RED-CERTO (`app/docs/PROMPTS.md:3225`).
+
+Os **15 blocos da triagem passaram**. A execução conjunta dos três módulos teve **98 de 99 testes aprovados**, com um `ERROR` de ambiente que já ocorria antes das alterações. `test_consulta_default_preserva_em_lote_e_agora_atual` importa `chamados.juizes`, que requer `django.utils`, indisponível no Python da cópia. O recorte LU3 e os módulos completos de Resolver e Feriado passaram em uma rodada separada de **35 testes**. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:285`, `app/chamados/juizes.py:8`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:760`, `app/ponto/tests/test_resolver_passa_na_frente.py:115`, `app/ponto/tests/test_feriado_l097_c11.py:103`.
+
+### Curas
+
+1. **Calendário.** No ponto indicado pela triagem em `app/chamados/tests/e3_lu3_apoio.py:93`, o dublê passou a expor `recortes_da_janela_por_dia` e `ponta_recortada` do módulo real. O ajuste segue Parallel Change / Expand-Contract. `app/chamados/tests/e3_lu3_apoio.py:12`, `app/chamados/tests/e3_lu3_apoio.py:94`, `app/docs/GLOSSARIO.md:19`.
+2. **Aviso da folha.** Com `_medir_abertos` ativo, a captura registra `dia em aberto falhou` e a oferta sai como `None`. Na confirmação visual, a captura registra o aviso de geometria. O ensaio em memória confirmou que uma falha visual mantém a oferta `True` tanto após uma consulta bem-sucedida à folha quanto com os dias já fornecidos. A asserção original ficou intacta. `app/colaboradores/services/calendario.py:653`, `app/colaboradores/services/calendario.py:663`, `app/colaboradores/services/calendario.py:859`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:787`, `app/docs/GLOSSARIO.md:34`.
+3. **Espelho.** No ponto indicado pela triagem em `app/ponto/tests/test_feriado_l097_c11.py:249`, o dublê passou a expor `recortes_da_janela_por_dia` real. A montagem em memória fornece o símbolo `timezone` para o import da função. As listas de períodos vazias dispensam conversão de horário. Passaram as asserções originais dos 240 minutos e das pontas publicadas. `app/ponto/tests/test_feriado_l097_c11.py:228`, `app/ponto/tests/test_feriado_l097_c11.py:246`, `app/ponto/tests/test_feriado_l097_c11.py:253`, `app/ponto/tests/test_feriado_l097_c11.py:283`, `app/ponto/tests/test_feriado_l097_c11.py:311`, `app/ponto/janela_he.py:209`.
+4. **R3.** A cura coube no dublê indicado em `app/ponto/tests/test_resolver_passa_na_frente.py:168`. Ele fornece `ChamadoColaborador` e expõe `ENCERRADOS` do catálogo real, permitindo que a API importe a função real do fio. Os dias 18, 20 e 21 passaram no R3. A mesma correção também fez passar os dois testes C7 de histórico. `app/ponto/tests/test_resolver_passa_na_frente.py:168`, `app/ponto/tests/test_resolver_passa_na_frente.py:343`, `app/ponto/tests/test_resolver_passa_na_frente.py:362`, `app/ponto/tests/test_resolver_passa_na_frente.py:511`, `app/api/views.py:2521`, `app/chamados/services/fio.py:219`.
+
+### Antes e depois por teste [nao verificado]
+
+A coluna c5 registra a execução da cópia recebida, identificada no brief como `c296d1878`. A identidade Git do hash fica [nao verificado].
+
+| Teste ou subteste | c5 | c6 | Asserção ou chamada | [nao verificado]
+|---|---|---|---|
+| `test_M8_carga_inteira_nao_engole_relogio` (`turno_aberto=False`) | FAIL | PASS | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:765` |
+| `test_M8_carga_inteira_nao_engole_relogio` (`turno_aberto=True`) | FAIL | PASS | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:765` |
+| `test_RED_resolver_dia_recorta_devolucao_antes_de_reduzir` | FAIL | PASS | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:840` |
+| `test_falha_capturada_da_folha_nao_vira_negativa_certa` | FAIL | PASS | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:787` |
+| `test_nao_perguntado_intencional_preserva_o_juiz_da_oferta` | ERROR | PASS | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:846` |
+| `test_resolver_dia_so_e_bloqueado_por_c6_com_resposta_ate_agora` (`segundos=0`) | FAIL | PASS | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:803` |
+| `test_resolver_dia_so_e_bloqueado_por_c6_com_resposta_ate_agora` (`segundos=1`) | FAIL | PASS | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:803` |
+| `test_c3_viva_com_resposta_segue_sem_oferta` | FAIL | PASS | `app/ponto/tests/test_resolver_passa_na_frente.py:394` |
+| `test_c6_competencia_corrente_segue_sem_oferta` | FAIL | PASS | `app/ponto/tests/test_resolver_passa_na_frente.py:471` |
+| `test_r2_pergunta_aberta_na_competencia_corrente_oferece_e_resolve` | FAIL | PASS | `app/ponto/tests/test_resolver_passa_na_frente.py:501` |
+| `test_r3_historico_do_dia_passado_ate_o_fim_da_competencia_da_decisao` | FAIL na oferta | PASS na oferta e no histórico dos três dias | `app/ponto/tests/test_resolver_passa_na_frente.py:509`, `app/ponto/tests/test_resolver_passa_na_frente.py:514` |
+| `test_r4_competencia_corrente_sem_pergunta_segue_sem_oferta` | FAIL | PASS | `app/ponto/tests/test_resolver_passa_na_frente.py:520` |
+| `test_RED_12x36_mantem_os_240_minutos_e_a_pendencia_com_ou_sem_recusa_revogada` (`False`) | ERROR | PASS | `app/ponto/tests/test_feriado_l097_c11.py:279`, `app/ponto/tests/test_feriado_l097_c11.py:289` |
+| `test_RED_12x36_mantem_os_240_minutos_e_a_pendencia_com_ou_sem_recusa_revogada` (`True`) | ERROR | PASS | `app/ponto/tests/test_feriado_l097_c11.py:279`, `app/ponto/tests/test_feriado_l097_c11.py:289` |
+| `test_RED_o_espelho_le_cada_ponta_publicada_sem_rejulgar_o_dia` | ERROR | PASS | `app/ponto/tests/test_feriado_l097_c11.py:311` |
+
+Com os recortes reais já expostos e o dublê do Resolver ainda na c5, os três subtestes de histórico do R3 chegaram ao `ImportError` de `ChamadoColaborador`. Na c5 inicial, `test_c7_historico_ate_o_fim_da_competencia_com_celula_admin` e `test_c7_historico_publica_o_estado_da_pergunta` também deram `ERROR` por esse import. Ambos passaram na c6. `app/ponto/tests/test_resolver_passa_na_frente.py:350`, `app/ponto/tests/test_resolver_passa_na_frente.py:368`, `app/ponto/tests/test_resolver_passa_na_frente.py:514`, `app/chamados/services/fio.py:219`.
+
+### RED-CERTO e execução
+
+- **Mutante `aviso_de_geometria_no_ramo_da_folha`.** Em memória, troquei somente `dia em aberto falhou` por `leitura da geometria do motor falhou` no ramo `_medir_abertos`. `test_falha_capturada_da_folha_nao_vira_negativa_certa` matou o mutante com `FAIL` na asserção do aviso, depois de confirmar `None` e `nao_sei`. A mesma asserção falhou antes da cura com o dublê de janela já corrigido e passou com a cura. `app/colaboradores/services/calendario.py:664`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:783`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:787`.
+- Rodei `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest chamados.tests.test_e3_degrau_dono_e_porta ponto.tests.test_resolver_passa_na_frente ponto.tests.test_feriado_l097_c11`. O único erro restante foi o de `django.utils`, presente antes e depois. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:285`, `app/chamados/juizes.py:8`.
+- **nao rodei** os 12 módulos `app/ponto/tests/test_ramo2b_*.py`. A checagem do interpretador mostrou `django.test` e `freezegun` indisponíveis. O resultado desses módulos fica [nao verificado]. `app/ponto/tests/test_ramo2b_turno_que_cruza.py:23`, `app/ponto/tests/test_ramo2b_turno_que_cruza.py:25`, `app/requirements.txt:13`, `app/requirements.txt:43`.
+
+A mensagem de commit está em [app/msg_c6.txt](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/msg_c6.txt:1). O aceite da inteira, do RED e do mutante cabe ao Code e ao opus verificador. `CLAUDE.md:159`, `CLAUDE.md:224`, `app/docs/PROMPTS.md:3225`.
+
+## 05/12 01:16 · sessao 8c3ce2281e03 · RESOLVER-F1 · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code colher as duas fotos dos 271 IDs sob o mesmo corte | onde: app/chamados/management/commands/medir_passivo_slot_celula.py:193  
+leis lidas: LEI-AKITA 2, 5, 8 e 9 (`CLAUDE.md:14`, `:22`, `:29`, `:31`), L-099, L-092, L-126, L-130 e L-113 (`app/docs/LEIS.md:122`, `:125`, `:147`, `:151`, `:155`) e L-123 (`app/docs/PLANO-PADROES.md:61`).
+
+## 1. Os 271 IDs
+
+O Code grava `perguntas.txt` em `logs/sombra/` da raiz do `bin/sombra.sh` que executar a medida. Usando o runner de `/home/ronald/saas-hasner`, fica `/home/ronald/saas-hasner/logs/sombra/perguntas.txt` no host e `/sombra/perguntas.txt` nos dois contêineres. O comando abaixo parte do diretório que contém o `diff_passivo_limpo.txt`. `bin/sombra.sh:64`, `:81`, `:189`, `:190`; `app/chamados/management/commands/medir_passivo_slot_celula.py:52`
+
+```sh
+awk -F '\t' '/^[<>] / && $2 ~ /^[0-9]+$/ && $6 ~ /^(sim|nao)$/ { id=$2; if (substr($0,1,1)=="<") base[id]=$6; else obra[id]=$6 } END { for (id in base) if ((id in obra) && base[id] != obra[id]) print id }' diff_passivo_limpo.txt | sort -n > /home/ronald/saas-hasner/logs/sombra/perguntas.txt
+```
+
+A contagem esperada é **271 linhas, com 271 IDs únicos**, sendo **118 `sim → nao`** e **153 `nao → sim`** de base para obra. O pareamento é pelo ID, inclusive `27394`, que aparece em blocos diferentes. `27212` consta no relato e na fixture, mas está ausente do diff fornecido. O conjunto abaixo segue o diff. `diff_passivo_limpo.txt:1–1050`, `:482–488`; `app/chamados/tests/test_sentinela_volta5_sem_banco.py:183`
+
+```text
+2667 2750 2900 3499 3828 3964 4064 4518 4618 4634 4635 4637
+4755 4898 4939 4995 6034 6258 6369 6373 7009 7747 8746 8973
+9310 9716 9886 10208 10995 11067 11263 11732 11770 11983 11988 12007
+12013 12037 12043 12051 12054 12067 12081 12088 12092 12300 12426 12465
+12608 13029 13036 13040 13044 13048 13295 13319 14548 14756 14897 14901
+15233 15450 15542 15557 15675 15711 15722 15857 15890 16037 16190 16411
+20805 20841 20843 20846 20849 20850 20860 20866 20872 20875 20878 20883
+20934 20991 21041 21093 21122 21274 21300 22026 22269 23356 23359 24950
+25140 25441 25844 25863 26103 26574 26738 26842 26882 26883 26931 26932
+26940 27080 27105 27222 27224 27249 27250 27252 27329 27348 27381 27390
+27393 27394 27395 27396 27397 27398 27399 27460 27471 27567 27569 27675
+29252 29373 29928 31177 31178 31353 31418 31464 31833 31938 31942 32340
+32652 32684 33509 33585 33586 33654 33727 33772 33818 33819 33930 33931
+33956 33978 33979 34040 34191 34504 34578 34672 34807 35281 35300 35529
+35844 35960 36073 36075 36147 36389 36412 37232 37233 37383 37384 38129
+38151 38161 38291 38430 38431 38829 38875 38967 39009 39571 39772 40000
+40151 40199 40200 40233 40435 40726 41013 41355 42486 42487 42502 42634
+42772 43443 43581 43630 43843 43879 43880 44046 44366 44430 44662 44757
+44758 45046 45200 45221 45222 45225 45601 45738 45819 45884 45885 45991
+45999 46025 46434 46435 46753 47144 48752 49126 50079 50080 50663 50756
+50801 51086 51892 52239 53174 53446 53898 54223 54583 54584 54789 54797
+57517 57990 58113 58122 58552 58762 59061 59063 59092 59123 59680 60524
+60593 60596 60872 61136 61184 62031 63358
+```
+
+## 2. As duas sondas
+
+**Obra primeiro.** Sem `--agora`, o comando lê `CURRENT_TIMESTAMP` do PostgreSQL e escreve `CURRENT_TIMESTAMP=<ISO 8601 com fuso>` no seu stderr. O runner junta stderr e stdout em `logs/resolver_f1_c12_obra.out`. A base recebe o valor após `=` como argumento textual de `--agora`. Nas duas fotos o comando calcula `hoje=timezone.localdate(agora)`, emite o corte usado e roda em `REPEATABLE READ, READ ONLY`. `app/chamados/management/commands/medir_passivo_slot_celula.py:68`, `:83`, `:93–105`, `:176–196`; `app/chamados/tests/test_medir_passivo_slot_celula.py:130–153`; `bin/sombra.sh:622–625`
+
+**`logs/sombra/resolver_f1_c12_obra.py`**, com `SOMBRA_ARVORE=<árvore a88d2e46d>/app`. `app/chamados/management/commands/medir_passivo_slot_celula.py:83–105`, `:182–196`; `bin/sombra.sh:179–190`
+
+```python
+from django.core.management import call_command
+
+call_command("medir_passivo_slot_celula", "--ids", "/sombra/perguntas.txt")
+```
+
+**`logs/sombra/resolver_f1_c12_base.py`**, com `SOMBRA_ARVORE=/home/ronald/sombra-base-resolver-c10/app`. O Code disponibiliza uma cópia literal do arquivo `app/chamados/management/commands/medir_passivo_slot_celula.py` **da c12** em `logs/sombra/resolver_f1_c12_medidor.py` no host. A base só tem `--c10` e seu juiz aceita `hoje` e `agora`, mas devolve apenas o booleano. A injeção em memória reaproveita o comando da c12 e observa o juiz real da base. Nos ramos em que ele só perguntou `.exists()`, o menor PK do queryset que respondeu `True` identifica uma testemunha da existência. `plantio_sem_slot_existencia` preserva o significado do ramo legado. [Comando da base](/home/ronald/sombra-base-resolver-c10/app/chamados/management/commands/medir_passivo_slot_celula.py:56), [juiz da base](/home/ronald/sombra-base-resolver-c10/app/chamados/juizes.py:720), [vínculo](/home/ronald/sombra-base-resolver-c10/app/chamados/juizes.py:255), [trilha](/home/ronald/sombra-base-resolver-c10/app/chamados/juizes.py:287), [retornos](/home/ronald/sombra-base-resolver-c10/app/chamados/juizes.py:810); `resolver_c10_passivo.py:7–10`; `app/chamados/management/commands/medir_ramo_slot_celula.py:52–93`
+
+```python
+import sys
+from contextlib import ExitStack
+from pathlib import Path
+from unittest.mock import patch
+
+import chamados.juizes as juizes
+from django.core.management import call_command
+from django.core.management.base import CommandError
+from django.db.models import Q
+from django.db.models.query import QuerySet
+
+juiz_base = juizes._pergunta_materializada_de_fato
+codigo_juiz = juiz_base.__code__
+codigo_vinculo = juizes._plantio_na_hora_do_slot.__code__
+codigo_trilha = juizes._retratada_com_trilha.__code__
+codigo_exists = QuerySet.exists.__code__
+origens_exists = {codigo_juiz, codigo_vinculo, codigo_trilha}
+
+ramos_via = {
+    750: "via_identidade_ou_sem_dia",
+    752: "via_fora_da_janela",
+    759: "via_lei_acusa",
+    763: "via_lei_sem_acusacao_ou_indisponivel",
+}
+ramos_sem_lastro = {
+    812: "veto_sem_lastro",
+    853: "sem_lastro",
+    870: "slot_sem_lastro",
+    871: "slot_sem_lastro",
+}
+
+
+def menor_pk(queryset):
+    pk = queryset.order_by("pk").values_list("pk", flat=True).first()
+    if pk is None:
+        raise CommandError("O exists() positivo ficou sem testemunha na foto da base.")
+    return pk
+
+
+def decisao_base(p, hoje=None, *, carga=None, agora=None):
+    if carga is not None or p.materializada_em is None or p.tipo_resposta not in ("hora", "data_hora"):
+        raise CommandError(f"ID {p.pk} fora do recorte da medida c10.")
+
+    volta = {}
+    consultas = {}
+
+    def observar(frame, evento, retorno):
+        if evento != "return":
+            return
+        if frame.f_code is codigo_juiz and frame.f_locals.get("p") is p:
+            volta.update(
+                linha=frame.f_lineno,
+                destino=frame.f_locals.get("_dest"),
+                destino_ok=frame.f_locals.get("_dest_ok"),
+                prova=frame.f_locals.get("_prova"),
+            )
+        if frame.f_code is codigo_exists and retorno is True:
+            pai = frame.f_back
+            if pai.f_code in origens_exists and pai.f_locals.get("p") is p:
+                consultas[pai.f_code] = frame.f_locals["self"]
+
+    with ExitStack() as restaurar:
+        restaurar.callback(sys.setprofile, sys.getprofile())
+        sys.setprofile(observar)
+        aceito = juiz_base(p, hoje=hoje, agora=agora)
+
+    linha = volta["linha"]
+    if linha in ramos_via:
+        return aceito, ramos_via[linha], p.via_resolucao if aceito else None
+    if linha == 819 and aceito:
+        return True, "plantio_sem_slot_existencia", menor_pk(consultas[codigo_juiz])
+    if linha == 821 and aceito:
+        return True, "slot_vinculada", menor_pk(consultas[codigo_vinculo])
+    if linha == 853 and aceito and volta["destino_ok"]:
+        return True, "destino_encerrado", volta["destino"].pk
+    if linha in ramos_sem_lastro:
+        if not aceito:
+            return False, ramos_sem_lastro[linha], None
+        if codigo_trilha in consultas:
+            return True, "retratacao_com_trilha", menor_pk(consultas[codigo_trilha])
+        if linha in (870, 871) and volta["prova"] is not None:
+            return True, "slot", volta["prova"].pk
+    raise CommandError(f"Retorno da base não identificado para o ID {p.pk}, linha {linha}.")
+
+
+if codigo_juiz.co_firstlineno != 720:
+    raise CommandError("O mapa de retornos exige juizes.py da base da medida c10.")
+
+fonte = Path("/sombra/resolver_f1_c12_medidor.py")
+cortes = Path("/sombra/resolver_f1_c12_agora.txt").read_text(encoding="utf-8").splitlines()
+if len(cortes) != 1 or not cortes[0]:
+    raise CommandError("Esperado um único corte no stderr da foto da obra.")
+
+injecoes = {"_decisao_materializacao_de_fato": decisao_base}
+if not hasattr(juizes, "q_com_carimbo_de_materializacao"):
+    injecoes["q_com_carimbo_de_materializacao"] = lambda: Q(materializada_em__isnull=False)
+
+modulo = {"__name__": "resolver_f1_c12_medidor", "__file__": str(fonte)}
+with patch.multiple(juizes, create=True, **injecoes):
+    exec(compile(fonte.read_bytes(), str(fonte), "exec"), modulo)
+
+call_command(
+    modulo["Command"](),
+    "--ids", "/sombra/perguntas.txt",
+    "--agora", cortes[0],
+)
+```
+
+O Code roda a sequência abaixo na raiz do runner, com os dois scripts e o medidor já em `logs/sombra/`. `ARVORE_C12` aponta para a árvore executável da obra, com `app/logs` e `app/media` disponíveis para os `tmpfs`. A trava externa cobre as duas chamadas e impede que um `--refazer` passe entre elas. O runner atual repõe a lavra da Sombra em cada `--rodar`, então a igualdade dos insumos relevantes precisa ser conferida. O timestamp comum fixa o relógio do juiz em duas transações distintas. `bin/sombra.sh:136–167`, `:179–190`, `:570`, `:615–625`; `bin/sombra_trava.sh:21–39`; `app/chamados/management/commands/medir_passivo_slot_celula.py:182–196`
+
+```sh
+(
+  . bin/sombra_trava.sh
+  trancar_sombra "RESOLVER-F1 c12 par de fotos" || exit 1
+  SOMBRA_ARVORE="$ARVORE_C12/app" bin/sombra.sh --rodar resolver_f1_c12_obra.py resolver_f1_c12_obra || exit 1
+  sed -n 's/^CURRENT_TIMESTAMP=//p' logs/resolver_f1_c12_obra.out > logs/sombra/resolver_f1_c12_agora.txt || exit 1
+  SOMBRA_ARVORE=/home/ronald/sombra-base-resolver-c10/app bin/sombra.sh --rodar resolver_f1_c12_base.py resolver_f1_c12_base
+)
+```
+
+De cada `logs/resolver_f1_c12_{obra,base}.out`, extrair o cabeçalho `id	veredito	ramo	testemunha` e as linhas TSV com ID numérico. Exigir **272 linhas por TSV com o cabeçalho**, o conjunto exato de `perguntas.txt` em cada lado e um único `CURRENT_TIMESTAMP=` idêntico em cada `.out`. A conferência das saídas é necessária porque o runner termina com um `echo` depois do pipeline. `app/chamados/management/commands/medir_passivo_slot_celula.py:90–105`, `:193–196`; `bin/sombra.sh:622–625`
+
+## 3. Regra de atribuição L-099
+
+Juntar os TSVs por `id` e conferir a **direção de cada linha** contra o diff c10. A sonda c10 chamava o juiz sem `agora` explícito. Se um par divergir do histórico, registrar os dois resultados e deixar a atribuição histórica daquele ID como **[nao verificado]** até explicar a diferença de corte, insumo ou código. `diff_passivo_limpo.txt:1–1050`; `app/chamados/management/commands/medir_passivo_slot_celula.py:100–118`; `app/docs/LEIS.md:122`
+
+Para cada par reproduzido, conferir o ramo e a testemunha contra o fato cobrado. Em `slot` e `slot_vinculada`, conferir a batida, o tipo, a janela e o marco correspondente. Em `lampada_espelho`, conferir a vinculada viva pelo tipo e minuto civil de **cada** marco exigido. Em `destino_encerrado`, conferir destino e janela viva. Em `retratacao_com_trilha`, conferir o ato da própria pergunta e o carimbo exigido pela trilha. Quando o TSV só localizar a prova, a leitura complementar é da ata, do DNA, da batida ou do ato apontado. `app/chamados/juizes.py:240–286`, `:293–304`, `:831–863`, `:880–912`, `:1029–1078`; `app/chamados/management/commands/medir_ramo_slot_celula.py:190–224`
+
+| Dono | Regra por ID |
+|---|---|
+| `obra` | **ESTRUTURA.** O ramo da obra introduz o comportamento decisivo. É regressão se a obra descarta uma prova válida aceita pela base ou aceita uma prova que não cobre o fato cobrado. Se a troca implementa um corte de regra documentado, registrar esse corte como mudança intencional da obra. `app/docs/LEIS.md:122`; `app/chamados/juizes.py:831–863`, `:880–912` |
+| `base` | **ESTRUTURA.** O ramo legado já julgava incorretamente o mesmo fato, e a obra o corrige. Numa perda, isso inclui o `sim` legado por mera existência de vinculada quando ela não prova o marco cobrado. Num ganho, exige mostrar a prova válida reconhecida pela obra e o retorno legado que a deixou sem lastro. [Ramo legado da base](/home/ronald/sombra-base-resolver-c10/app/chamados/juizes.py:810); `app/chamados/juizes.py:839–863`, `:908–912`; `app/docs/LEIS.md:122` |
+| `dado` | **CADASTRO** ou **BATIDA**. Exige evidência positiva de que o cadastro ou a batida é o insumo defeituoso e de que a regra está coerente com o insumo recebido. Um campo vazio no TSV indica falta de testemunha naquele retorno. Se a troca se reproduz com insumos idênticos, a diferença entre versões é estrutural, mesmo que haja também uma pendência de dado. `app/docs/LEIS.md:122`; `app/chamados/management/commands/medir_passivo_slot_celula.py:90–105`; `app/ponto/management/commands/e6_oraculo.py:53–75`, `:98–110` |
+
+O valor da comparação para a L-099 é manter IDs, corte e insumos fixos enquanto cada árvore executa seu próprio juiz. O ramo explica a passagem que decidiu e a testemunha dá o registro para conferência. Quando a prova material ou a causa continuar indeterminada, o ID fica **[nao verificado]**. As fotos reais, a igualdade dos insumos da Sombra e a atribuição dos 271 IDs permanecem **[nao verificado]**. `CLAUDE.md:14`, `:29`; `app/docs/LEIS.md:122`; `app/chamados/management/commands/medir_passivo_slot_celula.py:93–105`; `logs/RESOLVER-F1/c12/r_wt.md:31`
+
+## 05/12 01:13 · sessao 676f18dff7cd · RAMO2-B-EM-TURNO-QUE-CRUZA · leitura · origem=Code
+
+RESUMO: vermelho 15 | proximo: alinhar os dublês de janela HE, restaurar o aviso de dia em aberto e retestar o R3 | onde: app/chamados/tests/e3_lu3_apoio.py:93  
+leis lidas: LEI-AKITA 1–2 (`CLAUDE.md:11`, `CLAUDE.md:14`), L-097, L-123, L-128 e L-130 (`app/docs/LEIS.md:115`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:150`, `app/docs/LEIS.md:151`) e L2 da UI (`app/docs/LEIS-UI.md:23`).
+
+**Os 15 blocos do anexo são atribuíveis ao diff da obra frente à base.** A reprodução local em Python 3.12.3 deu os mesmos 11 FAIL e 4 ERROR em 12 métodos. Na cópia de `aa0fc4cf2`, passaram as asserções correspondentes aos 15 blocos. O R3 avançou além da asserção do anexo e deu outro erro no histórico. A comparação foi feita diretamente entre os arquivos das duas cópias, pois a cópia não tem metadados Git. O diff exato `4d9fbd6e1..c296d1878` e o commit que introduziu cada linha ficam **[nao verificado]**. O relatório segue na resposta em formato de `r.md`, sem gravação. `app/colaboradores/services/calendario.py:636`, `app/colaboradores/services/calendario.py:663`, `app/colaboradores/services/calendario.py:678`, `app/ponto/services/espelho.py:377`, `app/ponto/tests/test_resolver_passa_na_frente.py:507`, `app/ponto/tests/test_resolver_passa_na_frente.py:512`.
+
+**Relógio.** Nenhum dos 15 blocos tem data de início de falha por relógio solto. LU3 usa o instante fixo de 10/11/2026 e o dublê faz `now()` e `localdate()` levantarem se forem chamados. A matriz usa `self.agora` inicializado em 18/11/2026, inclusive no `now()` da API. O feriado usa 20/11/2026 e passa `agora=fim` explicitamente. O `timezone.now()` real do calendário só é alcançado quando `agora` vem ausente. `app/chamados/tests/test_e3_tarefa_admin_sem_banco.py:29`, `app/chamados/tests/e3_lu3_apoio.py:41`, `app/ponto/tests/test_resolver_passa_na_frente.py:19`, `app/ponto/tests/test_resolver_passa_na_frente.py:117`, `app/ponto/tests/test_resolver_passa_na_frente.py:133`, `app/ponto/tests/test_resolver_passa_na_frente.py:384`, `app/ponto/tests/test_feriado_l097_c11.py:15`, `app/ponto/tests/test_feriado_l097_c11.py:267`, `app/colaboradores/services/calendario.py:230`.
+
+### Causas e linhas de cura
+
+- **Calendário.** O dublê compartilhado só publica `marcar_pontas_fora`. No caminho normal, a c5 tenta importar `recortes_da_janela_por_dia` antes de chamar `autoridade_do_periodo`. A captura existente emite o aviso de geometria. Depois, o import de `ponta_recortada` falha e a porta plural emite o aviso de oferta e devolve `None`. No caminho `NAO_PERGUNTADO`, o primeiro bloco é pulado e o segundo import aparece diretamente no traceback. A cura é em `app/chamados/tests/e3_lu3_apoio.py:93`, expondo as duas funções reais no dublê compartilhado. O padrão quebrado é **Parallel Change / Expand-Contract** na migração dos consumidores do módulo. `app/docs/GLOSSARIO.md:19`, `app/ponto/janela_he.py:203`, `app/ponto/janela_he.py:228`, `app/colaboradores/services/calendario.py:629`, `app/colaboradores/services/calendario.py:636`, `app/colaboradores/services/calendario.py:663`, `app/colaboradores/services/calendario.py:678`, `app/colaboradores/services/calendario.py:195`, `app/colaboradores/services/calendario.py:203`.
+- **Aviso da folha.** Há dois efeitos no mesmo bloco. O import em `:636` impede que a exceção de folha injetada na autoridade seja alcançada. Mesmo com o dublê atualizado, permanece o FAIL, pois o diff trocou `dia em aberto falhou` por `leitura da geometria do motor falhou`. A cura é em `app/colaboradores/services/calendario.py:663`, emitindo `dia em aberto falhou` quando `_medir_abertos` estiver ativo e usando o aviso de geometria para a confirmação visual. Essa mudança passou em memória com a asserção original e a captura existente. O padrão é **TIPO-SOMA** na oferta: a falha da autoridade deve continuar representada por `None`, com o diagnóstico da consulta que falhou. `../aa0fc4cf200260e7084f2388e68a6d941b6b569a/app/colaboradores/services/calendario.py:667`, `app/chamados/tests/e3_lu3_apoio.py:73`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:783`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:787`, `app/colaboradores/services/calendario.py:665`, `app/docs/GLOSSARIO.md:34`.
+- **Espelho.** O dublê oferece `marcar_pontas_fora` e `pontas_do_relato`. O novo import de `recortes_da_janela_por_dia` interrompe a montagem antes de o espelho ler as pontas publicadas. A cura é em `app/ponto/tests/test_feriado_l097_c11.py:249`, expondo a função real para o resultado em memória, que já traz as duas listas de períodos vazias. Os três blocos passaram em memória com esse ajuste, incluindo as asserções dos 240 minutos e das duas pontas publicadas. O padrão é **Parallel Change / Expand-Contract** no dublê, preservando a projeção do espelho pela autoridade. `app/docs/GLOSSARIO.md:19`, `app/docs/GLOSSARIO.md:25`, `app/ponto/services/espelho.py:377`, `app/ponto/services/espelho.py:385`, `app/ponto/services/espelho.py:717`, `app/ponto/tests/test_feriado_l097_c11.py:225`, `app/ponto/tests/test_feriado_l097_c11.py:285`, `app/ponto/tests/test_feriado_l097_c11.py:307`.
+
+**R3 após a cura.** A base e a c5 com os ajustes em memória passam pela oferta em `:507` e chegam ao histórico em `:512`. Nos três dias simulados, 18, 20 e 21/11/2026, a API importa `fio`, que exige `ChamadoColaborador`, ausente no dublê de `chamados.models`. O ponto de cura desse erro preexistente é o dublê da matriz em `:168`. Isso explica por que o método inteiro ainda fica vermelho e não acrescenta um bloco ao anexo. `app/ponto/tests/test_resolver_passa_na_frente.py:168`, `app/ponto/tests/test_resolver_passa_na_frente.py:507`, `app/ponto/tests/test_resolver_passa_na_frente.py:512`, `app/api/views.py:2521`, `app/chamados/services/fio.py:219`.
+
+**Contador do anexo = 15** — 7 de Chamados, 5 da matriz Resolver e 3 de Feriado, com os subtestes contados como blocos.
+
+| Teste | Causa | Arquivo:linha da prova | [nao verificado]
+|---|---|---|
+| `test_nao_perguntado_intencional_preserva_o_juiz_da_oferta` | Diff da obra, calendário. O `ImportError` de `ponta_recortada` escapa no caminho `NAO_PERGUNTADO`. | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:846`, `app/colaboradores/services/calendario.py:678`, `app/chamados/tests/e3_lu3_apoio.py:93` |
+| `test_RED_12x36_mantem_os_240_minutos_e_a_pendencia_com_ou_sem_recusa_revogada` (`False`) | Diff da obra, espelho. A asserção dos 240 minutos no motor passa e a montagem para no import. | `app/ponto/tests/test_feriado_l097_c11.py:279`, `app/ponto/tests/test_feriado_l097_c11.py:280`, `app/ponto/tests/test_feriado_l097_c11.py:249`, `app/ponto/services/espelho.py:377` |
+| `test_RED_12x36_mantem_os_240_minutos_e_a_pendencia_com_ou_sem_recusa_revogada` (`True`) | Diff da obra, espelho. Com recusa revogada, a montagem para no mesmo import antes da asserção do retrato. | `app/ponto/tests/test_feriado_l097_c11.py:275`, `app/ponto/tests/test_feriado_l097_c11.py:280`, `app/ponto/tests/test_feriado_l097_c11.py:285`, `app/ponto/services/espelho.py:377` |
+| `test_RED_o_espelho_le_cada_ponta_publicada_sem_rejulgar_o_dia` | Diff da obra, espelho. O import falha antes da leitura das duas pontas publicadas. | `app/ponto/tests/test_feriado_l097_c11.py:249`, `app/ponto/tests/test_feriado_l097_c11.py:304`, `app/ponto/tests/test_feriado_l097_c11.py:307`, `app/ponto/services/espelho.py:377` |
+| `test_M8_carga_inteira_nao_engole_relogio` (`turno_aberto=False`) | Diff da obra, calendário. A porta entrega oferta `None` e a tarefa publica `('nao_sei', None, None)`. | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:765`, `app/colaboradores/services/calendario.py:678`, `app/colaboradores/services/calendario.py:203`, `app/chamados/services/tarefa_do_dia.py:799`, `app/chamados/services/tarefa_do_dia.py:840` |
+| `test_M8_carga_inteira_nao_engole_relogio` (`turno_aberto=True`) | Diff da obra, calendário. Com turno aberto, a mesma falha de import deixa a oferta em `None` e a tarefa sem rota. | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:763`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:765`, `app/colaboradores/services/calendario.py:678`, `app/colaboradores/services/calendario.py:203`, `app/chamados/services/tarefa_do_dia.py:840` |
+| `test_RED_resolver_dia_recorta_devolucao_antes_de_reduzir` | Diff da obra, calendário. Três consultas produzem dois avisos cada e a asserção de zero avisos falha antes da comparação temporal. | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:839`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:840`, `app/colaboradores/services/calendario.py:663`, `app/colaboradores/services/calendario.py:202` |
+| `test_falha_capturada_da_folha_nao_vira_negativa_certa` | Diff da obra, aviso da folha. As asserções de `None` e `nao_sei` passam. Falha a asserção que procura `dia em aberto falhou`. | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:783`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:787`, `app/colaboradores/services/calendario.py:636`, `app/colaboradores/services/calendario.py:663` |
+| `test_resolver_dia_so_e_bloqueado_por_c6_com_resposta_ate_agora` (`segundos=0`) | Diff da obra, calendário. A captura devolve `None` onde a resposta no instante exige `False`. | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:799`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:803`, `app/colaboradores/services/calendario.py:678`, `app/colaboradores/services/calendario.py:203` |
+| `test_resolver_dia_so_e_bloqueado_por_c6_com_resposta_ate_agora` (`segundos=1`) | Diff da obra, calendário. A captura devolve `None` onde a resposta futura exige `True`. | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:799`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:803`, `app/colaboradores/services/calendario.py:678`, `app/colaboradores/services/calendario.py:203` |
+| `test_c3_viva_com_resposta_segue_sem_oferta` | Diff da obra, calendário. Os dois avisos derrubam `_oferta` antes de o teste receber `False`. | `app/ponto/tests/test_resolver_passa_na_frente.py:385`, `app/ponto/tests/test_resolver_passa_na_frente.py:392`, `app/colaboradores/services/calendario.py:663`, `app/colaboradores/services/calendario.py:202` |
+| `test_c6_competencia_corrente_segue_sem_oferta` | Diff da obra, calendário. O rastreio local confirma os dois `ImportError` antes da asserção de oferta. | `app/ponto/tests/test_resolver_passa_na_frente.py:385`, `app/ponto/tests/test_resolver_passa_na_frente.py:469`, `app/colaboradores/services/calendario.py:636`, `app/colaboradores/services/calendario.py:678` |
+| `test_r2_pergunta_aberta_na_competencia_corrente_oferece_e_resolve` | Diff da obra, calendário. Os dois avisos impedem a asserção de oferta `True` e o teste para antes do POST. | `app/ponto/tests/test_resolver_passa_na_frente.py:385`, `app/ponto/tests/test_resolver_passa_na_frente.py:499`, `app/ponto/tests/test_resolver_passa_na_frente.py:500`, `app/colaboradores/services/calendario.py:663`, `app/colaboradores/services/calendario.py:202` |
+| `test_r3_historico_do_dia_passado_ate_o_fim_da_competencia_da_decisao` | Diff da obra, calendário, no bloco do anexo. Os dois avisos derrubam a asserção de oferta antes da chamada de histórico. | `app/ponto/tests/test_resolver_passa_na_frente.py:385`, `app/ponto/tests/test_resolver_passa_na_frente.py:507`, `app/ponto/tests/test_resolver_passa_na_frente.py:512`, `app/colaboradores/services/calendario.py:663`, `app/colaboradores/services/calendario.py:202` |
+| `test_r4_competencia_corrente_sem_pergunta_segue_sem_oferta` | Diff da obra, calendário. Os dois avisos derrubam `_oferta` antes de o teste receber `False` ou conferir a lista de escritas. | `app/ponto/tests/test_resolver_passa_na_frente.py:385`, `app/ponto/tests/test_resolver_passa_na_frente.py:518`, `app/ponto/tests/test_resolver_passa_na_frente.py:519`, `app/colaboradores/services/calendario.py:663`, `app/colaboradores/services/calendario.py:202` |
 
 ## 05/12 01:10 · sessao 7e6b90e4de16 · SUITE-POR-IMPACTO · construtor · origem=Code
 
@@ -374,65 +649,4 @@ A tela lê o aviso home office da ausência aprovada. A fonte estruturada para d
 
 [r.md](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:1) · [msg_c1d.txt](/home/ronald/wt-codex-ui-rescisao-001531/app/msg_c1d.txt:7)
 
-## 05/12 00:37 · sessao 094500b26e9f · RESOLVER-F1 · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code rodar a integração e a sessão medir base × obra na SOMBRA | onde: app/r.md:16  
-leis lidas: L-099 e L-126 (`app/docs/LEIS.md:122`, `app/docs/LEIS.md:147`), LEI-AKITA (`CLAUDE.md:8`), DINHEIRO item 1 (`.claude/skills/dinheiro-e-exportacao/SKILL.md:20`) e RED-CERTO (`.claude/skills/codex-e-agentes/SKILL.md:22`).
-
-O instrumento está na cópia. `--c10 passivo` emite o TSV das carimbadas `hora` e `data_hora`, com e sem célula, ordenado por ID e com o veredito do juiz real. `--c10 dinheiro` mede o delta assinado **hora declarada − marco S139** por empresa e competência e calcula o SHA-256 do conteúdo dos TXT vigentes. `app/chamados/management/commands/medir_passivo_slot_celula.py:62`, `app/chamados/management/commands/medir_passivo_slot_celula.py:75`.
-
-A sonda local com dublês deu `Ran 2 tests` e `OK`. Cada mutante deu `FAILED (failures=1)`. Recolocar `celula_id__isnull=False` no passivo removeu a pergunta sem célula. Trocar o SHA-256 calculado por `registro.hash_sha256` fez falhar a comparação com o conteúdo vigente. `app/r.md:11`, `app/chamados/tests/test_medir_passivo_slot_celula.py:154`, `app/chamados/tests/test_medir_passivo_slot_celula.py:208`.
-
-A integração parou antes da coleta por falta de `django.core`. A captura efetiva de SQL, os totais e a igualdade dos hashes na SOMBRA ficam [nao verificado]. `app/manage.py:11`, `app/chamados/tests/test_medir_passivo_slot_celula.py:107`, `app/r.md:31`.
-
-Entregues [msg_c10.txt](/home/ronald/wt-codex-resolver-f1-124621/app/msg_c10.txt:3) com `padrao=n/a (medida)` e [r.md](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:16) com os comandos para a régua e a SOMBRA.
-
-## 05/12 00:32 · sessao b4656545b51c · GRADE-FONTE-EM-DADOS · verificador · origem=Code
-
-RESUMO: bloqueia 3 | proximo: vincular o --check à emissão fixada, conferir a publicação pela cópia privada e matar o mutante de por_frente.md | onde: bin/gerar_inventario.py:506
-leis lidas: LEI-AKITA 1–10, selo de conduta e cláusula pétrea (`CLAUDE.md:11`, `CLAUDE.md:57`, `CLAUDE.md:243`), L-106, L-123 e L-126 (`app/docs/LEIS.md:132`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:147`), RED-CERTO e aval da obra (`app/docs/PROMPTS.md:3225`, `app/docs/PROMPTS.md:3495`). Íntegra do aval GRADE-DESCONGELA-0412-2359 [nao verificado].
-
-### Bloqueios
-
-1. **O `--check` avulso recalcula com as fontes correntes.** Em memória, gerei a emissão A com deploy `.000000` e alterei só o histórico para `.000001`. A publicação retornou `0` e entregou os cinco arquivos de A, byte a byte. O `--check` retornou `1` com `DIVERGE: espinha_v0.json` e `DIVERGE: lista.md`. Instrumentei uma chamada a `ler_deploy` e uma a `dados_da_espinha` no `--check`, e zero de ambas na publicação. (`bin/gerar_inventario.py:502`, `bin/gerar_inventario.py:599`, `bin/gerar_inventario.py:617`, `bin/gerar_inventario.py:663`)
-2. **A publicação ainda depende do par local depois de fixar a emissão.** Na mesma sonda, rodei o gerador avulso com `.000001`. Ele gravou B no inventário local e a cópia privada de A ficou intacta. Publicar A passou a devolver `ESPINHA-E divergente da emissão da Grade`. O gerador libera a trava ao sair. A etapa seguinte adquire a trava compartilhada e compara o JSON privado de A com o par local, que já pode ser B. (`bin/gerar_inventario.py:491`, `bin/gerar_inventario.py:503`, `bin/gerar_inventario.py:623`, `bin/gerar_inventario.py:659`, `bin/relato.sh:175`, `bin/relato.sh:185`)
-3. **Mutante novo vivo, 97/97.** Fiz só `por_frente.md` voltar a ser lido do inventário local. Após emitir A, acrescentei `Frente de outra rodada` apenas àquele arquivo local. O controle publicou os cinco arquivos de A. O mutante também retornou `0` e publicou a frente alterada junto dos outros quatro arquivos de A. O RED existente altera apenas `lista.md`, e o conferidor testa presença para `por_frente.md`. (`bin/relato.sh:179`, `bin/gerar_inventario.py:487`, `bin/tests/test_grade_publicada.py:1033`, `bin/tests/test_grade_publicada.py:1044`)
-
-### Curas do c16b e provas
-
-- **Delta isolado, curado na origem.** Com deploy e Grade iguais, a rodada do RELATO sai do reaproveitamento antecipado, renderiza o delta `1 → 2`, preserva a `hora` registrada e usa os mesmos bytes para o inventário local e a cópia privada. O teste confirma a lista atualizada e o par ESPINHA-E idêntico entre as rodadas. (`bin/gerar_inventario.py:601`, `bin/gerar_inventario.py:605`, `bin/gerar_inventario.py:610`, `bin/gerar_inventario.py:623`, `bin/tests/test_grade_publicada.py:1011`)
-- **Segunda leitura do deploy e segunda derivação da ESPINHA-E, removidas da publicação.** O gerador fixa carimbo, SHA e contagem. A publicação lê o JSON privado, raspa seus valores e projeta os dois formatos. A troca isolada no histórico passou. A troca do par local ainda aciona o bloqueio 2. (`bin/gerar_inventario.py:463`, `bin/gerar_inventario.py:502`, `bin/gerar_inventario.py:512`, `bin/tests/test_grade_publicada.py:1033`)
-- **Os três mutantes do c16b morreram.** Retirar o tipo inteiro de `estados` aceitou `true` e `1.0`. Ignorar só `emissao.deploy` aceitou o carimbo adulterado. Recontar na CLI escreveu **2** sob injeção de **13**. Cada variante falhou por asserção, com zero erros nos alvos. (`bin/gerar_inventario.py:491`, `bin/gerar_inventario.py:497`, `bin/tests/test_grade_publicada.py:656`, `bin/tests/test_grade_publicada.py:924`)
-
-Os quatro blobs da cópia e os quatro reconstruídos em memória conferiram com os prefixos do `delta.diff`. Com o código-base reconstruído e os testes da c17, os dois REDs produziram **2 `AssertionError`, 0 erros**. O primeiro acusou `DIVERGE: lista.md`. O segundo recebeu `ESPINHA-E divergente da emissão da Grade` em vez de `0`. O controle c17 passou **56 de publicação, 37 de Placar e 4 de Inventário**, com Git simulado e datas de prova fixadas em `[nao verificado]`. (`bin/tests/test_grade_publicada.py:91`, `bin/tests/test_grade_publicada.py:817`, `bin/tests/test_grade_publicada.py:1026`, `bin/tests/test_grade_publicada.py:1046`, `bin/tests/test_grade_fonte_em_dados.py:801`)
-
-**16/16 variantes reproduzidas em memória morreram por `AssertionError`, com zero erros nos alvos.** Além dos três acima, os nove anteriores foram confiar no JSON recebido, aceitar booleano em `obras_lidas`, restaurar `groupby` contíguo, mascarar após serializar, fixar o UUID, substituir `&&` por `;`, publicar a rodada privada, ignorar o SHA e restaurar a lista JSON avulsa. Os quatro da c17 foram reaproveitar pelo par, reler o deploy, rederivar a ESPINHA-E e raspar a lista local posterior. Usei variantes reconstruídas das descrições. Os patches exatos do construtor [nao verificado]. (`bin/tests/test_grade_publicada.py:841`, `bin/tests/test_grade_publicada.py:900`, `bin/tests/test_grade_publicada.py:936`, `bin/tests/test_grade_publicada.py:949`, `bin/tests/test_grade_publicada.py:961`, `bin/tests/test_grade_publicada.py:996`, `bin/tests/test_grade_publicada.py:1011`, `bin/tests/test_grade_publicada.py:1033`, `bin/tests/test_grade_fonte_em_dados.py:826`)
-
-**Asserções anteriores preservadas.** A comparação por AST manteve os 95 métodos anteriores e todas as expressões de asserção. A testemunha do JSON ganhou a guarda de tipo `dict` antes de `['obras']` e manteve as quatro verificações de estado. Os novos mocks retiram a datação real da cobertura dessas sondas. O delta acrescenta zero `try/except`, e `bash -n` passou. (`bin/tests/test_grade_fonte_em_dados.py:799`, `bin/tests/test_grade_fonte_em_dados.py:824`, `bin/tests/test_grade_publicada.py:815`, `bin/gerar_inventario.py:502`, `bin/relato.sh:184`)
-
-### Testemunhas, padrão e escopo
-
-- **A emissão é compartilhada em parte.** O RELATO encaminha a tomada privada da Grade ao Inventário e raspa `lista.md`, `nascentes.md` e `por_frente.md` da cópia emitida. A ESPINHA-E pública usa o JSON dessa cópia, sujeito à comparação com o par local. O Placar usa a Grade privada e vincula rodada, HEAD e SHA, mas sua raspagem relê a Grade e refaz a projeção. O `--check` avulso deriva das fontes correntes. Portanto, a exigência de todos lerem uma emissão fixada sem recalcular fica pendente. (`bin/relato.sh:95`, `bin/relato.sh:171`, `bin/relato.sh:179`, `bin/gerar_inventario.py:502`, `bin/gerar_inventario.py:603`, `bin/placar_grade.py:346`, `bin/placar_grade.py:627`, `bin/placar_grade.py:648`)
-- **A linha LEI-AKITA nomeia um padrão realizado.** `projecao reconstruivel` consta no plano e aparece no diff: o Markdown público da ESPINHA-E sai dos mesmos dados raspados que geram o JSON. A Grade da cópia conferiu com **469 obras e zero recusas**. A ESPINHA-E leu **77** e emitiu **56** na sonda. (`app/docs/PLANO-PADROES.md:57`, `bin/gerar_inventario.py:463`, `bin/gerar_inventario.py:483`, `bin/gerar_inventario.py:512`, `bin/placar_grade.py:535`)
-- **Mão dupla quanto ao escopo, pouso bloqueado pela evidência.** O delta c17 anexado tem **quatro** caminhos, todos em `bin/` ou `bin/tests/`. O classificador deu mão dupla e o juiz da lista fechada liberou os quatro, considerando também as versões anteriores dos dois selos. O delta tem zero alterações em `ponto/`, `folha/` de produção, célula, export ou holerite. O DIFF DP é lido como agregado para a tabela do Inventário. (`bin/mao_unica.py:220`, `bin/codex_pergunta.sh:278`, `bin/gerar_inventario.py:293`, `bin/gerar_inventario.py:534`, `CLAUDE.md:249`)
-
-HEAD Git, suíte integral, banco, logs e efeito em produção [nao verificado]. [nao verificado]
-
-## 05/12 00:32 · sessao 8479bf617325 · TELA-LINK-CALENDARIO · leitura · origem=Code
-
-RESUMO: vermelho | proximo: encurtar e remedir a sombra pela fonte | onde: app/core/tests/marca_cron15.py:63
-leis lidas: cura na origem e escritor único (`CLAUDE.md:11`, `CLAUDE.md:26`), prazo, tripwire e item de fila (`.claude/skills/cura-e-selos/SKILL.md:20`).
-
-1. **O gatilho.** O `import config.crons` funciona. `RAW` guarda a lambda da sombra, e `_SchedDerivado.__getitem__` só a chama quando alguém lê `e['sched']`. No traceback, `_pares()` faz essa leitura antes de excluir o estágio `infra`. A lambda chama `inicio_derivado`, que levanta `CronNaoCabe` se o início calculado cair antes do piso. (`app/config/crons.py:94`, `app/config/crons.py:109`, `app/config/crons.py:350`, `app/config/crons.py:271`, `app/chamados/tests/test_contract_crons.py:94`)
-
-2. **As entradas e o vizinho.** `DUR_MAX_S['sombra.sh']` recebe **5.188 s** do `dur_s` no JSON ao lado do módulo. O vizinho é **`pre_fechamento --apply`**, declarado como `25 5 * * *`, diariamente às **05:25**, com `depende=()`. O piso é **04:05** e a tolerância é **120 s**. O cálculo usa esses valores sem consultar relógio, dia da semana, variáveis de ambiente, `logs/`, `placar.jsonl` ou `logs/fim/`. O placar vivo é entrada do gerador do JSON, em outra etapa. (`app/config/crons.py:150`, `app/config/crons.py:154`, `app/config/crons.py:160`, `app/config/crons_duracao.json:78`, `app/config/crons.py:182`, `app/config/crons.py:183`, `app/config/crons.py:219`, `app/config/crons.py:266`, `app/config/crons.py:406`, `bin/crons_duracao.py:61`)
-
-3. **A conta e o resultado no main.** `ceil(5.188 / 60) = 87 min`. `05:25 − 2 min = 05:23`. `05:23 − 87 min = 03:56`, **9 min antes do piso**. Na árvore fornecida para `9b7c10805`, confirmei em memória que o import passa e a leitura do `sched` levanta a mesma exceção do anexo. **O agendamento é vermelho determinístico com esse JSON. O resultado dos 15 testes depende da data local em que a marca foi importada.** (`app/config/crons_duracao.json:78`, `app/config/crons.py:94`, `app/config/crons.py:266`, `app/config/crons.py:271`, `app/core/tests/marca_cron15.py:52`, `app/core/tests/marca_cron15.py:60`)
-
-4. **Por que apareceu neste run.** O relógio está na **marca de teste CRON-15**. Ela captura a data local do processo uma vez, com `datetime.date.fromtimestamp(time.time())`, e aplica `unittest.expectedFailure` aos 15 testes até **04/12/2026 inclusive**. A partir de **05/12**, devolve os testes sem essa marca e a mesma exceção aparece como `ERROR`. Confirmei a transição em memória com as duas datas. O horário exato do import, o fuso efetivo do runner e as datas das outras suítes são [nao verificado]. (`app/core/tests/marca_cron15.py:27`, `app/core/tests/marca_cron15.py:32`, `app/core/tests/marca_cron15.py:52`, `app/core/tests/marca_cron15.py:57`, `app/core/tests/marca_cron15.py:63`)
-
-A correção na origem, com a janela atual, é encurtar o ensaio e obter uma medição real de **até 4.680 s já com a folga de 1,5**, pelo gerador do JSON. Para remedir enquanto o derivado ainda recusa, a referência para validar a amostra é o horário efetivamente instalado. O filtro atual volta a ler `e['sched']` e pode levantar a mesma exceção antes de gravar a nova medida. O horário instalado e uma nova medição são [nao verificado]. (`app/core/tests/marca_cron15.py:29`, `bin/crons_duracao.py:73`, `bin/crons_duracao.py:76`, `bin/crons_duracao.py:97`, `app/config/crons.py:2354`)
-
-A sonda usou a árvore fornecida em modo somente leitura. A identidade dos commits e o delta de 36 arquivos ficam [nao verificado] de forma independente. [nao verificado]
-
-_10534 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10537 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
