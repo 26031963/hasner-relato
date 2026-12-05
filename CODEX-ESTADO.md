@@ -1,7 +1,61 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 08:14** · publicado em **05/12/2026 08:16** (UTC-3)
+> Ultima resposta processada: **05/12/2026 08:18** · publicado em **05/12/2026 08:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 08:18 · sessao 3519c1796324 · SUITE-POR-IMPACTO · verificador · origem=Code
+
+RESUMO: bloqueia 5 | proximo: preservar o lançamento da VM, comprovar o escopo, corrigir o append, fechar o RED e colher a inteira verde e a volta real | onde: bin/suite_impacto_recibo.py:213
+leis lidas: SUITE-IMPACTO-ESCOPO-0512-0105 (aval literal do enunciado), SUITE-IMPACTO-EFEITO-0412-2235 (app/docs/PROMPTS.md:3515), LEI-AKITA (CLAUDE.md:8), L-126 (.claude/skills/codex-e-agentes/SKILL.md:41), RED-CERTO e WRAPPER-JA-2811-1840 (bin/codex_pergunta.sh:897), JUIZ-FECHADA (bin/codex_pergunta.sh:293), CONTRATO-DE-INSTRUMENTO (app/docs/RELATO.md:756).
+
+A cópia segue o modo `git archive` do verificador. Os cinco blobs locais conferem com os hashes do delta anexado. A comparação com `main` usa o delta fornecido e a igualdade entre `main:bin/suite.sh` e a base relatada em `c18_r.md`. O `git show main:bin/suite.sh` independente ficou [nao verificado]. (`bin/codex_pergunta.sh:34`)
+
+### 1. Comportamento — bloqueio 1
+
+O delta preserva o parse, as guardas e suas mensagens, inclusive a aceitação de `pre-opus` com `--only` e extras permitidos. Preserva a escolha pista/VM, o `pede`, o certificador, o comando da trava, o `docker run`, o argv do Django e os descritores de stdout/stderr do filho. O rc explícito continua vindo de `_rp` na pista e do rc recolhido do processo na VM. (`bin/suite.sh:195`, `bin/suite.sh:223`, `bin/suite.sh:237`, `bin/suite.sh:255`, `bin/suite.sh:331`, `bin/suite.sh:602`, `bin/suite.sh:721`, `bin/suite.sh:849`, `bin/suite.sh:886`, `bin/suite.sh:949`, `bin/suite.sh:998`)
+
+- **`LABELS`, `EXIT` e ambiente.** A c18 usa `exit 1` direto com a mensagem `bin/regua.sh sem LABELS= -- a fonte unica das labels nao respondeu`. Em memória, a guarda devolveu 1 e um `EXIT` herdado recebeu 1 e pôde devolver seu próprio 23. O `EXIT` de limpeza das provas do pouso já constava do caminho anterior. A c18 conserva `SUITE_RAIZ_VIVA` exportada para o filho, inclusive vazia. Um `unset` no topo faria o filho enxergar a variável como ausente. (`bin/suite.sh:36`, `bin/suite.sh:223`, `bin/suite.sh:459`, `bin/suite.sh:740`, `bin/suite.sh:1020`, `bin/recursos.sh:106`, `bin/tests/test_suite_impacto.py:1393`, `bin/tests/test_suite_impacto.py:1483`)
+- **Diferenças observáveis.** A pista retém job, SHA, status, log e a primeira tentativa, relê a régua pelo SHA e espera pelo escritor antes de devolver o rc, inclusive quando a limpeza falha após um aceite. O escritor pode acrescentar diagnóstico ao stderr da porta. Na VM, a expansão do comando passou para o shell pai e um `grep` síncrono, sem prazo, passou a anteceder o nascimento do filho. A fila e o repasse de `TERM`/`INT`/`HUP` ao filho existente conservam a lógica anterior. Em sonda com pipe anônimo, um `TERM` chegou durante a leitura e o lançamento ficou esperando a régua liberar. Esse atraso novo ocorre **antes** da trava. (`bin/suite.sh:410`, `bin/suite.sh:418`, `bin/suite.sh:451`, `bin/suite.sh:693`, `bin/suite.sh:720`, `bin/suite.sh:949`, `bin/suite.sh:965`, `bin/suite.sh:973`, `bin/suite.sh:1012`, `bin/tests/test_suite_impacto.py:1529`)
+
+### 2. Honestidade — bloqueio 2
+
+**Pista.** O escopo vem de `AMBIENTE argv=` único e representável, com job e SHA vinculados ao pedido e `LABELS` do SHA executado. `inteira` exige ainda `Ran` único e positivo, `Found − podados = Ran`, veredito compatível depois do resumo e rc local/remoto coerentes. Recorte e seleção só recebem contagem quando há `Ran` válido e conclusão compatível. Rc remoto 3 ou 75 descarta a medida. Uma volta cujo recorte omita `test_ambiente_do_run` pode terminar corretamente e ficar sem escopo e contagem comprovados. Esse teste é o emissor da testemunha e está fora da lista de selos globais. (`bin/suite.sh:437`, `bin/suite_impacto_recibo.py:101`, `bin/suite_impacto_recibo.py:124`, `bin/suite_impacto_recibo.py:145`, `app/core/tests/test_ambiente_do_run.py:43`, `app/core/tests/test_ambiente_do_run.py:52`, `bin/selos_globais_da_volta.txt:1`, `bin/suite_impacto.py:256`)
+
+**VM.** Quantidade e duração ficam `-`. Com rc 0, o TSV ainda pode afirmar `inteira` pelo argv entregue à trava e pela régua lida antes do lançamento. Em memória, `demo --noinput`, régua `demo`, rc 0 e log vazio produziram `inteira`, com `Ran nao medido`. Há também um caminho de divergência durante a fila: se a régua da candidata passar de `demo` a `demo novo` e a árvore continuar `copia-suja`, a conferência sob a trava pode aceitar a mesma marca `|copia-suja`. O Django recebe `demo` e o recibo julga pela régua antiga. O ESTADO exclui essa linha da contagem. Ocorrência em rodada real [nao verificado]. (`bin/suite.sh:144`, `bin/suite.sh:167`, `bin/suite.sh:962`, `bin/suite_impacto_recibo.py:91`, `bin/suite_impacto_recibo.py:222`)
+
+### 3. Um arquivo e prazo — bloqueio 3
+
+O escritor só pede o `logs/suites.log` existente na raiz viva, sem `O_CREAT` e sem arquivo alternativo na falha. O `.porque` continua sendo a saída do seletor. A janela **entre a última conferência e `os.write`** sobreviveu. Simulei em memória a troca de `logs/` dentro da chamada de escrita. A linha foi para o inode deslocado, o arquivo no caminho canônico ficou intacto e o escritor terminou sem diagnóstico. O selo atual troca a pasta durante o `open`, antes da última conferência. A existência prévia do log na viva está [nao verificado]. (`bin/recursos.sh:106`, `bin/suite.sh:260`, `bin/suite_impacto_recibo.py:190`, `bin/suite_impacto_recibo.py:213`, `bin/tests/test_suite_impacto.py:1718`)
+
+O alarme de 1 s começa depois das aberturas e cobre `flock` e `os.write`. Uma escrita parcial pode deixar bytes no fim do arquivo. O próprio selo exige que o prefixo de uma escrita curta permaneça. Em memória, disparar o handler após gravar o prefixo preservou os bytes e emitiu `prazo vencido`. O leitor rejeita essa cauda marcada. Um `SIGALRM` real durante a syscall está [nao verificado]. O delta acrescenta zero `try/except`. (`bin/suite_impacto_recibo.py:68`, `bin/suite_impacto_recibo.py:202`, `bin/suite_impacto_recibo.py:218`, `bin/tests/test_suite_impacto.py:1512`, `bin/tests/test_suite_impacto.py:1791`)
+
+### 4. RED-CERTO — bloqueio 4
+
+O anexo relata 139 testes verdes na c18 e 125 falhas de asserção na base. A reexecução integral está [nao verificado]. Pelo código, o teste do `EXIT` herdado e o da régua de lançamento chegam à asserção do recibo que falta na base, segundo o anexo. Em memória, confirmei que retirar a recusa de `LABELS` ausentes no SHA muda `sem prova` para `recorte` com contagem. O selo novo exige exatamente `sem prova` e `n=-`. (`bin/codex_pergunta.sh:897`, `bin/tests/test_suite_impacto.py:915`, `bin/tests/test_suite_impacto.py:1037`, `bin/tests/test_suite_impacto.py:1483`, `bin/suite_impacto_recibo.py:142`)
+
+**Mutante que passa.** Retirar `info.st_nlink == 1` conserva as asserções de `test_recibo_append_relativo_unico_sem_reverter_escrita_curta` e de `test_recibo_troca_de_logs_antes_do_open_relativo_recusa_sem_write`. Reproduzi essas condições em memória. Com dois nomes para o mesmo inode, o original recusou e o mutante escreveu. O único caso de hardlink do selo força rc 7 no seletor e sai antes de chamar o escritor. A troca após a última conferência também fica fora do teste atual. (`bin/suite_impacto_recibo.py:213`, `bin/tests/test_suite_impacto.py:1343`, `bin/tests/test_suite_impacto.py:1718`, `bin/tests/test_suite_impacto.py:1791`)
+
+### 5. Pétrea
+
+**Passa nos deltas fornecidos.** Apliquei `fechada()` aos cinco caminhos e aos textos da cópia. Todos livres. O delta do teste também fica livre pela regra que examina os nomes nos dois lados. `test_suite_rota_pista.sh` está fora dos dois deltas. O selo é pétreo porque nomeia `pista_certifica.sh`. A leitura independente dos blobs anteriores está [nao verificado]. (`bin/codex_pergunta.sh:293`, `bin/codex_pergunta.sh:347`, `bin/tests/test_suite_impacto.py:1`, `bin/tests/test_suite_rota_pista.sh:15`)
+
+### 6. Quem mais lê
+
+O ESTADO lê por LF e delega a `Recibo.ler`. O legado `fim/executor/job/escopo/rc` conserva o escopo e deixa a contagem desconhecida, inclusive sem LF final. Os históricos de 9 ou 11 campos completos e o novo `v1:` passam pelo leitor, que exige prova para contabilizar a medida. O outro formato de cinco campos documentado na OTIMIZA-1, `inicio/fim/quem/escopo/rc`, é rejeitado pela c18 e já era rejeitado pelo leitor da base no delta fornecido. Sua presença no log real está [nao verificado]. (`bin/suite_impacto_estado.py:42`, `bin/suite_impacto_estado.py:53`, `bin/suite_impacto_recibo.py:68`, `app/docs/RELATO.md:7503`)
+
+`gerar_estado.py` publica `linha()` diretamente. `volta_intermediaria.sh` consome o rc da porta e o próprio `.porque`. `test_ambiente_do_run.py` produz job, SHA e argv no log do run. Esses três consumidores conservam suas interfaces. (`bin/gerar_estado.py:323`, `bin/gerar_estado.py:402`, `bin/volta_intermediaria.sh:39`, `bin/volta_intermediaria.sh:53`, `app/core/tests/test_ambiente_do_run.py:30`, `app/core/tests/test_ambiente_do_run.py:52`)
+
+### 7. Cura do ver_c17
+
+Dos seis pontos, **quatro curas específicas** chegaram à origem. `_VM_ETAPA` ficou local, a releitura da régua da VM depois do run saiu, o mutante de `LABELS` ausentes passou a ter um selo dirigido e `v1:` elimina a ambiguidade do prefixo de cinco campos para linhas novas. **Sobrevivem dois pontos do laudo anterior:** a janela entre conferência e escrita e o aceite pendente. A fotografia anterior à fila ainda deixa o problema de escopo descrito no item 2. (`bin/suite.sh:963`, `bin/suite.sh:1004`, `bin/suite_impacto_recibo.py:65`, `bin/suite_impacto_recibo.py:213`, `bin/tests/test_suite_impacto.py:915`, `bin/tests/test_suite_impacto.py:994`, `app/docs/PROMPTS.md:3515`)
+
+Se `INT`, `TERM` ou `KILL` encerrarem a porta antes do fechamento, fica **sem linha**, sem escopo ou `Ran` inventados. Depois da instalação dos traps, `INT` e `TERM` podem ficar na fila e a porta ainda lançar o filho. Matar a porta depois de um aceite remoto pode deixar a rodada sem recibo. O selo cobre `TERM` na preparação da VM e durante `pede`. Interrupções reais [nao verificado]. (`bin/suite.sh:447`, `bin/suite.sh:725`, `bin/suite.sh:969`, `bin/suite.sh:1004`, `bin/suite.sh:1012`, `bin/tests/test_suite_impacto.py:1220`, `bin/tests/test_suite_impacto.py:1233`)
+
+### 8. Inteira c18 — bloqueio 5, aceite
+
+Pelo dado fornecido, `1205075344_ce1f1176` rodou pela porta de `main` e terminou com `Ran 18983`, `FAILED (errors=15)` e zero falhas de asserção. **Nenhum dos 15 erros é atribuível ao delta pelo caminho verificado.** O delta tem zero arquivos em `app/` e o escritor da pista entra após a coleta. Reproduzi na cópia o `CronNaoCabe` da sombra. Os 5.188 s exigem início às 03:56, antes do piso de 04:05, e a marca venceu em 04/12. Os tracebacks individuais estão [nao verificado]. (`app/config/crons_duracao.json:78`, `app/config/crons.py:182`, `app/config/crons.py:266`, `app/core/tests/marca_cron15.py:27`, `app/core/tests/marca_cron15.py:55`, `bin/suite.sh:849`, `bin/suite.sh:889`)
+
+Com a porta c18, o job **poderia** gerar `inteira`, rc `1`, `n=18983`, como no caso sintético conferido. Isso exige job e SHA vinculados, argv cobrindo a régua, `Found − podados = 18983`, `FAILED` depois do `Ran` e append concluído. O resumo raspado não traz a prova bruta nem a linha efetiva. Esses itens e o primeiro efeito em volta real estão [nao verificado]. A inteira verde exigida pelo aval segue pendente. (`bin/suite_impacto_recibo.py:124`, `bin/suite_impacto_recibo.py:145`, `bin/suite_impacto_recibo.py:218`, `bin/tests/test_suite_impacto.py:944`, `app/docs/PROMPTS.md:3515`)
 
 ## 05/12 08:14 · sessao 26de2a6edc0d · UI-RESCISAO · verificador · origem=Code
 
@@ -510,21 +564,4 @@ leis lidas: LEI-AKITA 1–13 (`CLAUDE.md:8`), RED-CERTO (`.claude/skills/codex-e
 
 5. **Inteira informada.** `pista3`, job `1205042911_d237a304`, SHA `d237a304609678ef40cfca4d75185bc48d11e5fb` na rota e no ambiente. `Ran 18988 tests in 866.075s`, `OK (skipped=95, expected failures=43)`, `rc=0` e `CronNaoCabe: 0`. A certificação formal e o resultado individual dos 15 ficam [nao verificado]. `inteira_resumo.txt:1`, `inteira_resumo.txt:2`, `inteira_resumo.txt:3`, `inteira_resumo.txt:4`, `inteira_resumo.txt:5`, `inteira_resumo.txt:6`, `inteira_resumo.txt:7`, `bin/pista_certifica.sh:105`, `bin/pista_certifica.sh:114`.
 
-## 05/12 04:37 · sessao decf92a8bcb4 · SUITE-POR-IMPACTO · construtor · origem=Code
-
-C16 entregue na cópia. A correção preserva o rc 23 da sonda de `EXIT`, captura o motivo no instante da decisão e exige prova de conclusão para medir `Ran`. O teste de escrita curta confirmou o reparo após o corte externo. [Relatório](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:4) · [Mensagem de commit](/home/ronald/wt-codex-suite-por-impacto-231722/app/msg_c16.txt:1) [nao verificado]
-
-| Comando | rc | Contagem |
-|---|---:|---|
-| `python3 -m unittest bin/tests/test_suite_impacto.py` | 0 | 126 testes |
-| `bash bin/tests/test_suite_motivo.sh` | 0 | 40 mutantes mortos |
-| `bash bin/tests/test_suite_rota_pista.sh` | 0 | 47 mutantes acusados em 58 verificações |
-| `bash bin/tests/test_suite_sh.sh` | 0 | 16 verificações de fixture |
-
-Os comandos e as contagens estão registrados no [relatório de execução](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:54). [nao verificado]
-
-O RED-CERTO registra as quedas na base `82cd87218` e os 12 mutantes dirigidos. Retirar `len(resumos) != 1` fez `Found 7` com dois `Ran 7` voltar a ser aceito como inteira. [Tabela de REDs](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:19) · [Tabela de mutantes](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:37)
-
-A abertura usa `openat2`, cuja disponibilidade no host real está [nao verificado]. A inteira verde e o primeiro efeito em volta real seguem [nao verificado], para o aceite da sessão com Code e opus. [Abertura do recibo](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite_impacto_recibo.py:164) · [Aceite](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:65) [nao verificado]
-
-_10607 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10608 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
