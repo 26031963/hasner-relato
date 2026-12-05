@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 17:07** · publicado em **05/12/2026 17:09** (UTC-3)
+> Ultima resposta processada: **05/12/2026 17:23** · publicado em **05/12/2026 17:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 17:23 · sessao f29ef0548070 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado 2 | proximo: Code verifica RED, mutantes e suite e encaminha ao opus | onde: app/ponto/services/fechamento.py:768  
+leis lidas: LEI-AKITA, L-126 e RED-CERTO. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/r.md:2)
+
+Os quatro dublês do fechamento agora devolvem `CelulaDia.objects.none()`, preservando a consulta em lote que alimenta o motor. Os callbacks de premarcação capturam os valores da própria iteração para corrigir o B023. [Justificativa e censo](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/r.md:4)
+
+Nos recortes em memória, trocar o `QuerySet` por `[]` reproduziu o `AttributeError`. Retirar os argumentos padrão de cada callback produziu `AssertionError` na checagem com execução adiada. A execução dos testes afetados ficou bloqueada pela falta do Django, e o Ruff estava indisponível. Suíte e lint da f34 [nao verificado]. [Verificação local](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/r.md:16) [nao verificado]
+
+A mensagem de entrega inclui o selo LEI-AKITA e os 20 erros da inteira_f33. [msg_f34.txt](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/msg_f34.txt:1)
+
+## 05/12 17:20 · sessao d7ba84675cd6 · OS6-BOTAO-DO-DIA · construtor · origem=Code
+
+O cartão agora passa o `ap` já calculado à guarda única. O censo encontrou também o formulário individual do **Resolver dia**, que passou a ler a mesma guarda e conserva os requisitos de C19 e de aplicação do horário. Juízes novos = 0. [Cartão](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/templates/chamados/partials/_pergunta_card.html:54) · [Guarda](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/chamados/services/fio.py:379) · [Resolver dia](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/colaboradores/services/calendario.py:129) [nao verificado]
+
+| Sítio | Leitura da guarda |
+|---|---|
+| Cartão normal e com confirmação, no detalhe e no HTMX | Passou a ler pela [tag de três argumentos](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/chamados/templatetags/chamados_tags.py:287). | [nao verificado]
+| Modal normal e com confirmação | Já lia pelo [filtro do modal](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/chamados/templatetags/chamados_tags.py:280). |
+| Botão da data na gaveta da Folha | Já lia pelo [serviço de disponibilidade](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/chamados/services/fio.py:439). |
+| Resolver dia no calendário e na gaveta do colaborador | Passou a ler pelo [produtor da opção](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/colaboradores/services/calendario.py:129). | [nao verificado]
+
+O teste do cartão cobre `invalida`, `pendencia_admin` e uma resposta aplicável sem pendência, nas duas variantes. Os quatro mutantes restauram a lista própria do cartão, removem a checagem de `pendencia_admin`, retiram `invalida` da guarda e desligam a guarda no Resolver dia. [Testes do cartão](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/chamados/tests/test_botao_do_dia_c17.py:43) · [mut_c17.json](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/mut_c17.json:1) [nao verificado]
+
+No ensaio local, o produtor do Resolver dia ofereceu `validar_hora` indevidamente na base, passou com a cura e voltou a falhar com os dois mutantes que o afetam. A renderização do cartão parou no import de `django.core`. O RED-CERTO do cartão, a suíte inteira e a certificação pelo Code e pelo opus seguem **[nao verificado]**. [Evidência e censo completo](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/r.md:27) · [Mensagem de commit](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/msg_c17.txt:1) [nao verificado]
 
 ## 05/12 17:07 · sessao bb81e82b69be · GRADE-FONTE-EM-DADOS · construtor · origem=Code
 
@@ -388,44 +414,4 @@ Corrigi o `@invariante` na docstring para apontar ao cron do cartório sem horá
 
 Mensagem preparada em [app/msg_c7p.txt](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/msg_c7p.txt:1). Suíte inteira e certificação da volta c7p [nao verificado]. [nao verificado]
 
-## 05/12 14:33 · sessao 9defe2640ec5 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: vermelho 1 | proximo: ajustar o ambiente do teste e validar o caso isolado | onde: app/ponto/tests/test_flip_auto_relogio.py:42  
-leis lidas: L-001 (app/docs/LEIS.md:59), L-002 (app/docs/LEIS.md:60), L-084 (app/docs/LEIS.md:116), L-087 (app/docs/LEIS.md:119), LEI-AKITA 5 (CLAUDE.md:22).
-
-**1. O símbolo existe.** `ponto.juiz_batida` é o módulo `app/ponto/juiz_batida.py`. Nele, `_atas_do_ato` é uma `ContextVar` com padrão `None`, e `periodos_do_dia` está definido com esse nome. Commit de introdução e eventual renomeação ou remoção na f30 [nao verificado]. (`app/ponto/juiz_batida.py:162`, `app/ponto/juiz_batida.py:190`)
-
-**2. O próprio teste causa o erro.** Ele troca `sys.modules['ponto.juiz_batida']` dentro de `with patch.dict` e chama o pareador ainda dentro desse bloco. O dublê é um `ModuleType` sem localização, preenchido só com `periodos_do_dia`. O import encontra esse objeto e falha ao buscar `_atas_do_ato`, o que explica `(unknown location)`. Pela leitura, o caso falha também isolado ao chegar nessa chamada. Execução isolada [nao verificado]. (`app/ponto/tests/test_flip_auto_relogio.py:39`, `app/ponto/tests/test_flip_auto_relogio.py:42`, `app/ponto/tests/test_flip_auto_relogio.py:48`, `app/chamados/tests/test_e3_tarefa_admin_sem_banco.py:49`, `app/ponto/turnos.py:1578`)
-
-As duas substituições localizadas têm restauração. A do teste que falha termina ao sair do `with`. A outra, em `test_resolver_f1a`, usa `enterContext(patch.dict(...))` e copia o namespace do juiz carregado do fonte, incluindo `_atas_do_ato`. Injeção sem restauração [nao verificado]. (`app/ponto/tests/test_flip_auto_relogio.py:39`, `app/ponto/tests/test_resolver_f1a.py:173`, `app/ponto/tests/test_resolver_f1a.py:405`, `app/ponto/tests/test_resolver_passa_na_frente.py:110`, `app/ponto/juiz_batida.py:162`)
-
-**3. Cura na origem.** No teste, usar o módulo real de `juiz_batida` e aplicar `patch.object` apenas a `intervalo_cadastrado`, com `wraps`, para preservar a asserção de que o cadastro ficou sem consulta. O recorte de `turnos.py` também precisa carregar a classe real `_PapeisDaAta`. O extrator carrega só a função, e o ambiente atual omite a classe que o pareador instancia depois do import. Corrigir apenas o dublê do juiz expõe esse segundo `NameError` pela leitura. Validação da cura [nao verificado]. (`app/ponto/tests/test_flip_auto_relogio.py:33`, `app/ponto/tests/test_flip_auto_relogio.py:51`, `app/chamados/tests/e4_apoio.py:14`, `app/ponto/turnos.py:1553`, `app/ponto/turnos.py:1732`)
-
-**Censo de imports na cópia**
-
-- `_atas_do_ato` tem um único import estático, junto com `periodos_do_dia`, em `app/ponto/turnos.py:1578`. O próprio juiz lê a variável em `app/ponto/juiz_batida.py:318`.
-- Outros imports diretos de `periodos_do_dia` no código da aplicação — `app/chamados/juizes.py:1074`, `app/escala/services/cadastro_realidade.py:285`, `app/folha/export.py:1273`, `app/ponto/motor_calculo_v2.py:625`.
-- Imports diretos de `periodos_do_dia` nos testes: [nao verificado]
-  - `app/folha/tests/test_furo_so_intervalo_nao_retem.py:39`
-  - `app/ponto/tests/test_e3_completa_o_marco_manda.py:83` e `:197`
-  - `app/ponto/tests/test_geradora_da_ata_pela_juiza.py:7`
-  - `app/ponto/tests/test_juiz_batida.py:78`, `:110`, `:121`, `:142`, `:152`, `:167`, `:181` e `:195`
-  - `app/ponto/tests/test_o119_intra_de_todas_as_pausas.py:102` e `:125`
-  - `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:60`, `:125` e `:163`
-  - `app/ponto/tests/test_o68b_papel_da_ata_no_motor.py:368`, `:378`, `:388`, `:399` e `:407`
-  - `app/ponto/tests/test_premarcacao_sem_marcos.py:136`
-- Outros acessos de teste a `periodos_do_dia` — `test_flip_auto_relogio` extrai a função do fonte em `app/ponto/tests/test_flip_auto_relogio.py:34`, e `test_resolver_f1a` chama a função pelo módulo carregado em `app/ponto/tests/test_resolver_f1a.py:409`.
-
-## 05/12 14:29 · sessao fadf67766287 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-RESUMO: bloqueia 2 | proximo: Code rodar os dois módulos e os mutantes na pista | onde: app/ponto/tests/test_dst_l2_jz1_c3_lote_portao.py:20 e app/ponto/tests/test_o_outbox_celula.py:10  
-leis lidas: LEI-AKITA (`CLAUDE.md:11–64`), L-061 e L-126 (`app/docs/LEIS.md:95,147`), O-OUTBOX e E4B (`app/docs/CORTES.md:501,522`), LASTRO-PARTE-2 e RED-CERTO (`app/docs/PROMPTS.md:1859,3224–3225,3258,3265`), D5 (`app/ponto/services/cartorio.py:49–57`).
-
-- **D5.** A mesma batida de entrada encerra o chamado. O teste captura os PKs anteriores e exige zero ocorrências D5 e exatamente uma nota nova `BUG 114`, com `07:00` e o dia da jornada. As asserções passaram em memória. Suprimir a chamada de `anexar_nota_de_lastro` fez a contagem falhar com `0 != 1`. Emitir D5 com a lista de rejeições vazia fez a asserção de zero falhar com `1 != 0`. (`app/ponto/tests/test_dst_l2_jz1_c3_lote_portao.py:311–324`, `app/ponto/services/cartorio.py:1026–1034`)
-- **RED 7.** O fixture usa uma célula sem batidas, carimba a impressão e lavra `justificado` pela porta admin, com `E 07:00` acesa por dispensa e sem `S 07:00`. O ramo sem adesão mantém a impressão estável quando o chamado nasce. A drenagem e todas as asserções originais ficaram idênticas byte a byte e seguem cobrindo `abrir` e `criar`, nascimento vivo, emissão `1/0` e fecho no consumo. A asserção de emissão passou em memória na linha 443. Suprimir `emitir_evento_celula` no receiver fez essa linha falhar com `0 != 1`. (`app/ponto/tests/test_o_outbox_celula.py:410–452`, `app/ponto/services/cartorio.py:1250–1259,1304–1313`, `app/chamados/signals.py:205–230`)
-
-Os dois módulos foram chamados separadamente por `unittest` e pararam nos imports de `django.contrib` e `django.test`. O resultado integrado das asserções e dos mutantes fica **[nao verificado]**. O módulo auxiliar `test_e4b_c5_sem_banco` passou com 41 testes. (`app/ponto/tests/test_dst_l2_jz1_c3_lote_portao.py:20`, `app/ponto/tests/test_o_outbox_celula.py:10`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1,996,1107`)
-
-O diff contém os dois testes e a mensagem da volta. [msg_c20.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-123246/app/msg_c20.txt:1) [nao verificado]
-
-_10699 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10701 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
