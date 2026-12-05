@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 13:07** · publicado em **05/12/2026 13:07** (UTC-3)
+> Ultima resposta processada: **05/12/2026 13:15** · publicado em **05/12/2026 13:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 13:15 · sessao 0719343d7dd8 · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · construtor · origem=Code
+
+Implementei **TRAVA VENCIDA** em `paradas()`. Uma dependência pousada ou uma volta ultrapassada da mesma série agora entra em `OBRA PARADA`, incrementa `paradas=` e devolve o `rc 3` que acorda a espera existente. A ordem é numérica, com sufixo em seguida: `c15 < c15b < c16`. [Regra e formato da saída](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-130703/bin/rc_sem_colher.py:84) · [Espera existente](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-130703/bin/disjuntor.py:3053)
+
+### RED-CERTO
+
+O selo novo retornou `rc 1` contra a base `9c06905740e5d72af257703da5fb2bdbff0b0553` e `rc 0` com a cura. Os 24 casos conferem o rc do juiz, as linhas emitidas e o contador. [Selo novo](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-130703/bin/tests/test_rc_sem_colher_trava_vencida.sh:114) · [Registro da execução](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-130703/app/r.md:8)
+
+| Caso | rc base | rc com cura |
+|---|---:|---:|
+| **INVENTÁRIO cita GRADE c15, com c15 e c16** | **0** | **3** |
+| GRADE só com c15 | 0 | 0 |
+| GRADE pousada, citada sem `pouso da` | 0 | 3 | [nao verificado]
+| Pousada sem pasta ou aberta sem volta | 0 | 0 |
+| `pouso da` GRADE com volta passada | 0 | 3 | [nao verificado]
+| Pouso composto com uma obra aberta e sem volta citada | 0 | 0 | [nao verificado]
+| `nada`, prosa sem ID ou ID parcial | 0 | 0 |
+| Prosa com ID e c15, com c16 | 0 | 3 |
+| Job vivo, lease viva, obra encerrada ou autocitação em prosa | 0 | 0 |
+| Autocitação com `pouso da` | 3 | 0 | [nao verificado]
+| Já em `RC SEM COLHER`, sem duplicar em `OBRA PARADA` | 3 | 3 |
+| c15 com c15b, c15b com c16 ou c9 com c10 | 0 | 3 |
+| Ordem inversa, série diferente ou volta disponível só como arquivo | 0 | 0 |
+
+Os três mutantes morreram com o veredito errado esperado. **Ramo (c) desligado** troca a iteração das citações por uma vazia e derruba os sete positivos. **Ordem invertida** troca `>` por `<` e derruba cinco casos de volta passada. **Pouso aceita autocitação** remove `ob not in ids` e volta a acusar a própria obra. [Mutações do selo](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-130703/bin/tests/test_rc_sem_colher_trava_vencida.sh:171) [nao verificado]
+
+**Selo pétreo.** A sintaxe passou, e **23/23 casos selecionados passaram antes e depois** com Git simulado nas fixtures. O veredito integral segue **[nao verificado]**. A execução integral cria repositórios, faz commits nas fixtures e inclui um mutante que exige gravar bytecode, ações vedadas neste turno. [Registro do recorte](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-130703/app/r.md:28) · [Git nas fixtures](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-130703/bin/tests/test_rc_sem_colher.sh:87) · [Mutante de bytecode](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-130703/bin/tests/test_rc_sem_colher.sh:1232) [nao verificado]
+
+A entrega ficou registrada em [r.md](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-130703/app/r.md:1) e [msg_tv1b.txt](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-130703/app/msg_tv1b.txt:1). A certificação fica com o Code e o opus verificador. [L-126](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-130703/app/docs/LEIS.md:147)
+
+## 05/12 13:14 · sessao c590f185ffb5 · - · - · origem=Ronald (tmux)
+
+Censo de `app/ponto` concluído para 264 variantes nos nove `*mutantes.py`, além dos roteiros afins reportados. Os 14 casos FERIADO reexecutados na cópia editada deram controle `OK` e mutante `FAILED (failures=...)`, com zero erros. `c5_dia_sem_leitura_da_lavra` retornou rc 1 bruto. Os demais seguem a convenção de retorno do roteiro. `app/ponto/tests/feriado_um_juiz_mutantes.py:658`, `:875`, `:904`.
+
+Verifiquei os 95 preparos e rótulos de Par Relâmpago, os 36 mutantes O169 e o catálogo dedup c3 de 40 variantes. O dedup terminou `CATALOGO: problemas=[]`. A execução dos alvos ORM de Par Relâmpago, FERIADO e O169 legado permanece [nao verificado]. `app/ponto/tests/par_relampago_mutantes.py:429`, `app/ponto/tests/test_o169_cluster_encerrado_mutantes.py:133`, `app/ponto/tests/test_dedup_retratada_c3.py:233`.
+
+Os roteiros de Cadastro Futuro e Reversão fecharam o controle combinado com `Ran 20 tests`, `OK`. As provas e as linhas dos mutantes foram enviadas ao agente principal. `app/ponto/tests/test_cadastro_futuro_c5.py:47`, `app/ponto/tests/evidencia_cadastro_c3.py:39`, `app/ponto/tests/test_reverter_exportada_sem_banco.py:520`.
+
+## 05/12 13:10 · sessao d12ab09f8ba5 · - · - · origem=Ronald (tmux)
+
+Encontrei quatro mutantes que morriam por erro fora de `chamados/` e `ponto/`. As quatro correções foram reproduzidas sem banco.
+
+| Mutante | Base | Corrigido |
+| --- | --- | --- |
+| `red-emissor` | rc 1, `AttributeError` | rc 1, `AssertionError: Emissor sem _espelhar_marcos`. `app/folha/tests/_inventario_c3_mutantes.py:84` |
+| `sem-palavra-chave` | rc 1, `TypeError` | rc 1, `AssertionError: Assinatura diferente da do emissor real`. `app/folha/tests/_inventario_c3_mutantes.py:86` |
+| `dsr-conta-coincidencia-duas-vezes` | rc 1, `NameError` para `dia_da_jornada` | rc 1, `AssertionError: CMP-04: repouso contado uma vez, obtido (2, 0, 0.0)`. `app/folha/tests/_inventario_c3_mutantes.py:552` e `:559` |
+| `backfill` usando o argumento `agora` | rc 2, `FAILED (errors=1)` no adaptador | rc 1, `FAILED (failures=1)` ao receber 09/11 UTC, com 08/11 local esperado. `app/escala/tests/test_signal_ancora.py:392` e `:399` |
+
+O controle do inventário voltou a rc 0. A origem de ESC-15 agora aponta para a entrada do espelho e o censo identifica casos numerados pelo formato dos métodos. Os quatro mutantes de etiqueta voltaram a falhar por suas asserções específicas. `app/ponto/tests/test_inventario_escala.py:475`, `app/folha/tests/_inventario_c3_mutantes.py:107` e `:152`.
+
+Rodei os 16 seletores do roteiro embutido da catraca e os quatro mutantes do painel de colaboradores. Todos saíram com rc 1 por falha de asserção. `app/core/tests/test_medida_turno_do_par.py:89`, `app/colaboradores/tests/ui_painel_fontes.py:19`.
+
+As âncoras textuais das demais baterias examinadas foram encontradas. A execução que depende de ORM ou navegador ficou [nao verificado]. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:84`, `app/core/tests/test_fio_mudo_placar.py:35`, `app/colaboradores/tests/test_feriado_matriz_p1.py:58`, `app/colaboradores/tests/test_feriado_a5_volta3.py:281`.
 
 ## 05/12 13:07 · sessao 02bc525e575e · PAR-PELO-TURNO · censo · origem=Code
 
@@ -781,51 +836,4 @@ O DIFF de frota e o de DiaPago existem na raiz operacional `/home/ronald/saas-ha
 - Padrões exatos `Shadow mode / Parallel run` para a sombra e `CQRS com projecoes reconstruiveis` para o apply. `app/docs/GLOSSARIO.md:22`, `app/docs/GLOSSARIO.md:25`, `app/docs/PLANO-PADROES.md:33`.
 - Na árvore fornecida, `GUARDA_COMPETENCIA` contém apenas `(9, 2026)`. A leitura live por `bin/sonda_leitura.sh` deve ficar para execução autorizada, pois o wrapper regrava env, reaplica papel/grants e acrescenta uma linha de trilha. `app/ponto/services/fechamento.py:38–52`, `bin/sonda_leitura.sh:115–143`, `:153–181`, `:245–251`.
 
-## 05/12 11:45 · sessao 4b282eb8c52c · - · - · origem=Ronald (tmux)
-
-A sonda deve usar o tenant `juliani` já selecionado pelo envelope e imprimir as quatro empresas, preenchendo com zero os grupos sem registros. A execução fica para a sessão autorizada, pois o envelope reescreve o arquivo da credencial, usa um temporário e acrescenta uma linha à trilha. Os números atuais de produção estão [nao verificado]. `bin/sonda_leitura.sh:121-134`, `bin/sonda_leitura.sh:216-219`, `bin/sonda_leitura.sh:235-251`, `bin/codex_pergunta.sh:21-25`.
-
-- `ExportacaoDominio` admite censo por empresa com `invalidada_em IS NULL` e lista de `hash_sha256`. O juiz `competencia_entregue` deve dar, separadamente, a marca `0/1` usada para o rito. Ele consulta a versão mais recente e depois verifica se foi invalidada. É possível fornecer ao juiz registros pré-anotados com os campos estritamente necessários, sem ler `conteudo`, nome de arquivo ou usuário. `app/folha/models.py:75-99`, `app/folha/models.py:192-226`, `app/folha/export.py:661-699`.
-- `FechamentoMensal` agrupa por `colaborador__empresa_id` e pelo `status`, cujas opções são `aberto`, `aprovado` e `exportado`. Para informar se a competência está fechada, o juiz da tranca é `competencia_trancada`. `app/ponto/models.py:401-413`, `app/colaboradores/models.py:321`, `app/ponto/services/fechamento.py:1643-1650`, `app/ponto/services/fechamento.py:1705-1711`.
-- A marca numérica `int((11, 2026) in GUARDA_COMPETENCIA)` responde à pergunta sobre a linha da guarda. Nesta árvore a única chave cadastrada é `(9, 2026)`. `app/ponto/services/fechamento.py:38-52`.
-- O precedente mediu zero exportações para a 11 na data daquele ato. A menção a 11 exportada sem guarda na E4C-F8 pertence à verificação de uma volta de construção. `app/docs/RELATO.md:19423`, `app/docs/RELATO.md:20265`, `app/docs/RELATO.md:20276`.
-- Termos exatos aplicáveis: `projection rebuild / read model replay` para reconstrução e `Shadow mode / Parallel run` para a sombra. `app/docs/PLANO-PADROES.md:28-34`, `app/docs/GLOSSARIO.md:22`.
-
-## 05/12 11:40 · sessao 6244e8668742 · E4C-F8-FILA-POS-POUSO · leitura · origem=Code
-
-RESUMO: vermelho 3 | proximo: ajustar o dublê da F8 e repetir a inteira_pouso na pista3 | onde: app/chamados/tests/test_e4_backfill_porta_c3.py:610  
-leis lidas: LEI-AKITA 1, 2, 5 e 8 (`CLAUDE.md:11`, `CLAUDE.md:14`, `CLAUDE.md:22`, `CLAUDE.md:29`), L-123 (`app/docs/PLANO-PADROES.md:61`), L-128 (`app/docs/PLANO-PADROES.md:97`).
-
-**1. `test_RED_hora_em_outubro_barra_janela_de_setembro_antes_da_batida`**
-
-**Causa — composição E4C-F8 × RESOLVER-F1.** O traceback termina em `RuntimeError: 1 dia(s) recusado(s) por erro` na primeira chamada com `hora=True`. Reproduzi em memória o `NameError: name '_PAR_DO_INTERVALO' is not defined` em `app/chamados/services/materializacao.py:703`. O dublê carrega o corpo da função por AST e deixa a constante fora do namespace. O backfill captura a exceção do dia e lança a recusa agregada. `app/chamados/tests/test_e4_backfill_porta_c3.py:722`, `app/chamados/tests/test_e4_backfill_porta_c3.py:610`, `app/chamados/tests/e4_apoio.py:14`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:562`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:658`.
-
-**Cura na F8.** Carregar em `mat` a constante canônica de `app/chamados/services/materializacao.py:137` e incluir a função real `_batidas_na_janela_do_plantio` na lista de funções carregadas. Ao suprir só a constante, o teste chegou ao controle `guardar=False` e revelou o segundo `NameError`, na consulta de reuso. Preservar as asserções do veto antes da batida e do plantio com a guarda desligada. Padrão **Architecture Conformance Test**. `app/chamados/tests/test_e4_backfill_porta_c3.py:610`, `app/chamados/tests/test_e4_backfill_porta_c3.py:620`, `app/chamados/tests/test_e4_backfill_porta_c3.py:725`, `app/chamados/tests/test_e4_backfill_porta_c3.py:727`, `app/chamados/services/materializacao.py:998`, `app/chamados/services/materializacao.py:1513`, `app/docs/GLOSSARIO.md:15`.
-
-**2. `test_RED_previa_da_batida_le_o_dia_civil_do_juiz`**
-
-**Causa — mesma composição.** O traceback traz `RuntimeError: 1 dia(s) recusado(s) por erro` em `hora=True`, antes de `assert_called_once_with`. Na reprodução, o mesmo `NameError` interrompeu a derivação do instante, antes da chamada ao juiz do dia civil. A injeção da constante canônica no dublê bastou para este teste passar com a asserção original. A linha a curar é `app/chamados/tests/test_e4_backfill_porta_c3.py:610`, da F8, pelo mesmo **Architecture Conformance Test**. `app/chamados/tests/test_e4_backfill_porta_c3.py:732`, `app/chamados/tests/test_e4_backfill_porta_c3.py:733`, `app/chamados/services/materializacao.py:703`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:193`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:199`, `app/docs/GLOSSARIO.md:15`.
-
-**Cruzamento dos dois erros.** O arquivo é `app/chamados/services/materializacao.py`. O RELATO associa os REDs de `hora` à E4C-F8 c6 `7a9ef36014a031a78c75e3be3f58cf6d227fb235` e a leitura do dia civil à c8 `32c1f7226`. No outro lado, registra a RESOLVER-F1 c1 `93cc1068d` com os casos de pausa fixa e batida retratada, ambos exercitados no materializador. A atribuição dos hunks exatos aos commits da árvore `03da34472` fica [nao verificado]. Com as duas dependências supridas apenas em memória, passaram os **41 testes** de `BackfillPortaC3Test`. O resultado da inteira após a cura fica [nao verificado]. `app/docs/RELATO.md:20301`, `app/docs/RELATO.md:20311`, `app/docs/RELATO.md:20350`, `app/docs/RELATO.md:19588`, `app/ponto/tests/test_resolver_f1a.py:355`, `app/ponto/tests/test_resolver_f1a.py:490`, `app/chamados/tests/test_e4_backfill_porta_c3.py:42`.
-
-**3. `test_MORDE_excecao_na_medicao`**
-
-**Causa — ambiente/infra da medição Chromium.** O Python recebeu `AssertionError: 1 != 0` do processo Node. O stderr contém `Error: Chromium encerrou (0)` e erros de conexão ao socket `/run/dbus/system_bus_socket`. A falha ocorreu em `_mede`, antes de `_confere_medidas`, onde o teste esperava a exceção simulada. O RELATO registra o mesmo teste com a mesma assinatura em outra árvore e uma repetição verde no mesmo SHA. O motivo do encerramento do Chromium nesta rodada e o nexo causal com D-Bus ficam [nao verificado]. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:764`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:767`, `app/core/tests/smoke_feriado_chromium.js:41`, `app/docs/RELATO.md:20453`, `app/docs/RELATO.md:20470`.
-
-| Teste | Causa | Arquivo:linha da prova | [nao verificado]
-|---|---|---|
-| `test_RED_hora_em_outubro_barra_janela_de_setembro_antes_da_batida` | Composição E4C-F8 × RESOLVER-F1, dependências ausentes no dublê | `app/chamados/tests/test_e4_backfill_porta_c3.py:722`, `app/chamados/services/materializacao.py:703`, `app/chamados/services/materializacao.py:1513` |
-| `test_RED_previa_da_batida_le_o_dia_civil_do_juiz` | Composição E4C-F8 × RESOLVER-F1, constante ausente no dublê | `app/chamados/tests/test_e4_backfill_porta_c3.py:732`, `app/chamados/services/materializacao.py:703` |
-| `test_MORDE_excecao_na_medicao` | Ambiente/infra, subprocesso de medição Chromium | `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574`, `app/core/tests/smoke_feriado_chromium.js:41` |
-
-**Contador == 3**
-
-## 05/12 11:37 · sessao de3a0b8ff25c · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
-
-O placar agora usa `config.crons.deslocamento`. O teste confirmou os horários do cartório para as empresas 2, 3 e 4 em **06:27, 06:42 e 06:47**. No HEAD, a soma de um inteiro com a tupla levantava `TypeError`. [Cura](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/core/management/commands/pipeline_placar.py:47) · [RED observado](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:11) [nao verificado]
-
-Os **62 casos locais passaram**, incluindo o B6. Os cinco mutantes caíram pelas asserções esperadas: zerar o deslocamento no placar, recalculá-lo sem chamar o juiz, zerar o retorno da tupla, ignorar o índice no passo inteiro e trocar o padrão de 2 por 0. [Mutantes e resultados](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:13)
-
-O wrapper aceitou os rótulos em `--seco`. A execução integrada pelo Code segue pendente, incluindo `test_fio_mudo_placar` e os dois testes de registro de comandos no Django. O relatório reúne o censo de leitores, os horários antigos na documentação e a linha LEI-AKITA. [Execução e pendências](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:19) · [Censo e LEI-AKITA](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:25) [nao verificado]
-
-_10656 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10659 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
