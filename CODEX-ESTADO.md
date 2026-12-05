@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 14:34** · publicado em **05/12/2026 14:35** (UTC-3)
+> Ultima resposta processada: **05/12/2026 14:40** · publicado em **05/12/2026 14:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 14:40 · sessao 84fb9027b895 · OS6-BOTAO-DO-DIA · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: obter o diff do merge-base com main até o hash da cópia | onde: app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574  
+leis lidas: L-001 origem, L-002 fonte única, L-071 duas cascas, L-074 veredito pelo rc, L2 UI tela e ação (`app/docs/LEIS.md:59–60,98,101`, `app/docs/LEIS-UI.md:23–25`).
+
+### 1. Atribuição
+
+**O traceback mostra uma falha do processo de medição. A hipótese mais sustentada é instabilidade preexistente do instrumento.** O `rc=1` é do comando `node … smoke_feriado_chromium.js`, que lança o Chromium e encaminha seu `stderr`. A asserção de rc falhou antes da leitura do JSON e antes da asserção esperada do mutante. A cópia registra o mesmo subteste com rc 1 e D-Bus em outra obra e registra uma ocorrência em que o subteste também passou no mesmo SHA. A causa do rc 1 desta rodada, inclusive eventual participação de D-Bus, fica [nao verificado]. `falha.txt:8–18`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:561–586,764–767`, `app/core/tests/smoke_feriado_chromium.js:18–24`, `app/docs/RELATO.md:500,936,1315`.
+
+**O que o subteste mede.** `test_MORDE_excecao_na_medicao` seleciona a ficha real em `base.html`, na página a 1366 px. A sonda espera o calendário HTMX, localiza o formulário do feriado e lança `falha simulada ao medir o gatilho` antes do clique. O controle exige que a exceção chegue no JSON como `Exceção na sonda: …` e faça a conferência falhar com essa mensagem. No cenário normal, a sonda clica no gatilho e confere geometria, foco, visibilidade e o `action` do formulário POST. A view de escrita do feriado fica fora desse percurso. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:281–328,348–364,404–435,502–506,619–620,664–673,720–741,764–767`, `app/ponto/urls.py:59`, `app/ponto/views.py:3631–3648`.
+
+**Dependências e encontro com a obra.**
+
+- **View, template e JS do calendário.** O teste faz GET da ficha e de `calendario_ponto`. A ficha carrega `calendario_partial.html` via HTMX, o partial inclui `_calendario_grade.html`, e a grade inclui `_feriado_vira_trabalho.html` quando o calendário oferece a ação e a view concede edição. A casca inclui `popover-acao.js`, e o smoke serve o JS da própria cópia. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:545–559,633–639,735–741`, `app/colaboradores/views.py:483–493,2040–2065`, `app/colaboradores/services/calendario.py:901–908`, `app/templates/colaboradores/detalhe.html:207–215`, `app/templates/colaboradores/calendario_partial.html:72`, `app/templates/colaboradores/partials/_calendario_grade.html:97–100`, `app/templates/ponto/partials/_feriado_vira_trabalho.html:6–13`, `app/templates/base.html:409`.
+- **Gaveta do Retrato.** O registro da obra identifica `_retrato_o_que_fazer.html` e a publicação de destinos pelo C19. O smoke faz GET de `painel_colaborador` sem `mes` e `ano`, então a condição que chama `portas_e_dias_da_linha` fica fechada e o template do painel omite o bloco do Retrato. No cenário que falhou, `urlPainel` também vai vazio para a sonda, que mede o calendário na ficha. `app/docs/RELATO.md:20314,20414`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:641–644,756–762,281–289`, `app/colaboradores/views.py:1031–1053`, `app/templates/colaboradores/partials/painel_colaborador.html:26`, `app/folha/retrato_folha.py:1022–1039`.
+- **C19 pelo calendário.** Há uma dependência condicional de `app/chamados/services/tarefa_do_dia.py`, módulo associado à obra no registro local. A view pode habilitar o Resolver F1a, e o calendário chama `tarefa_do_dia` quando há dia ofertado, destrancado e com pergunta elegível. A fixture não cria essas perguntas explicitamente. A passagem por essa chamada na rodada fica [nao verificado]. `app/docs/RELATO.md:20414,20587`, `app/colaboradores/views.py:2044–2045`, `app/colaboradores/services/calendario.py:140–163,593–612,925–931`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:517–543`.
+
+A cópia é uma exportação por `git archive`, e a leitura de `merge-base main HEAD` retornou que o diretório não é um repositório. A lista exata de arquivos tocados pelo hash e a atribuição causal ao diff ficam [nao verificado]. As referências históricas acima identificam partes de rodadas da obra. `bin/codex_pergunta.sh:853,860–869`, `app/docs/RELATO.md:20314,20414,20587`.
+
+### 2. Cura na origem
+
+Cura de produto para esta falha [nao verificado]. O primeiro ponto de investigação é `app/core/tests/smoke_feriado_chromium.js`. Na cópia, o tratamento da promessa de `Fetch` e a marcação de encerramento dependem de `urlRecarga`, argumento que o cenário de feriado não passa. O relato local já registra um mutante que detecta a marcação de encerramento restrita à recarga. Se a reprodução confirmar essa corrida, a origem da correção é o ciclo de encerramento do driver em ambos os modos, preservando o rc obrigatório e a asserção do mutante, sem novo `try/except`. O vínculo dessa corrida com a `inteira_c14` fica [nao verificado]. `app/core/tests/smoke_feriado_chromium.js:58–65,128–134`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:565–575,764–767`, `app/docs/RELATO.md:1030`.
+
+### 3. Censo
+
+- **Mesmo calendário e popover:** no próprio módulo, o smoke positivo da página e do drawer nas duas cascas e o de histórico HTMX de feriado e de inverter/retratar. Em outro módulo, `test_smoke_retratar_1366.py` usa o mesmo `calendario_ponto` e `popover-acao.js`, abre o `details` programaticamente e mede a geometria do painel de retratar. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:588–595`, `app/core/tests/test_smoke_retratar_1366.py:45–58,90–92,144–151,167–182`.
+- **Mesmo driver de clique:** `test_smoke_clique_ausencia_efeito.py` usa `CHROMIUM_JS` no fluxo de salvar e recarregar a lista de ausências, com a variante `urlRecarga`. `app/core/tests/test_smoke_clique_ausencia_efeito.py:115–137,148–168`.
+- **Leitores próximos:** `test_selo_popover_acao.py` mede o mesmo componente com o partial de Resolver dia. `test_retrato_no_drawer.py` lê o painel com competência, confere o bloco “O que fazer” e verifica pelo HTML que ele fica fora das abas. `app/core/tests/test_selo_popover_acao.py:124–149,173–185`, `app/colaboradores/tests/test_retrato_no_drawer.py:153–166,204–221,293–309`.
+
+## 05/12 14:39 · sessao f8ef6e250a10 · RAZAO-DA-SOBRA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code mede na sombra e certifica o RED-CERTO, depois Opus verifica | onde: ponto/services/fechamento.py:2126  
+leis lidas: L-113, L-124, L-126, DINHEIRO 1–3, O48 passo 6 e LEI-AKITA. [r.md](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:2)
+
+- Batida e célula voltaram a recalcular a competência do fato, inclusive exportada sem guarda e trancada. O escritor mensal preserva o gravado de 09/2026 sob a `GUARDA_COMPETENCIA`. [fechamento.py](/home/ronald/wt-codex-razao-da-sobra-124016/app/ponto/services/fechamento.py:2126)
+- O POST do wizard volta a invalidar o carimbo das competências tocadas e deixa de agendar a lavra mensal em série. A sonda chama a porta real em modo de leitura, com rollback, e imprime N, ms total e ms por colaborador. O tempo na sombra e o custo da escrita estão [nao verificado]. [cadastro_tipo.py](/home/ronald/wt-codex-razao-da-sobra-124016/app/escala/services/cadastro_tipo.py:347) [medir_custo_frota_razao.py](/home/ronald/wt-codex-razao-da-sobra-124016/app/scripts/medir_custo_frota_razao.py:42)
+- Na base `b58c73cdd`, as duas asserções de `turnos_abertos` dão `0 != 1` porque o salto impede a gravação mensal após a batida. O terceiro RED mantém os carimbos frescos. Os mutantes restauram os saltos, apagam a guarda de setembro, retiram a invalidação ou restauram a lavra pós-commit. Cada um derrubou a asserção correspondente. [test_razao_sobra_c15n_sem_banco.py](/home/ronald/wt-codex-razao-da-sobra-124016/app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:190) [r.md](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:9)
+
+O recorte local passou **123 testes**. Dois casos preexistentes do cadastro futuro deram o mesmo erro de importação de Django na base e na c27. A suíte integral e a certificação estão [nao verificado]. [r.md](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:17) [nao verificado]
+
+Mensagem da fatia em [msg_c27.txt](/home/ronald/wt-codex-razao-da-sobra-124016/app/msg_c27.txt:1).
+
+## 05/12 14:36 · sessao ba343bef7f4f · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code rodar a suite e conferir o RED e os mutantes antes do opus | onde: app/ponto/tests/test_flip_auto_relogio.py:56  
+leis lidas: L-001 (app/docs/LEIS.md:59), L-002 (app/docs/LEIS.md:60), L-084 (app/docs/LEIS.md:116), L-087 (app/docs/LEIS.md:119), L-126 (app/docs/LEIS.md:147), LEI-AKITA 5 (CLAUDE.md:22) e RED-CERTO (.claude/skills/codex-e-agentes/SKILL.md:22).
+
+**Cura.** Reproduzi o `ImportError` na base. O dublê do teste não expunha `_atas_do_ato`. A correção usa o módulo real com `patch.object(..., wraps=...)` em `intervalo_cadastrado` e carrega `_PapeisDaAta` junto das funções do pareador. A entrega altera apenas o teste e acrescenta a mensagem de commit. (base `app/ponto/tests/test_flip_auto_relogio.py:42`, `app/ponto/turnos.py:1578`, `app/ponto/tests/test_flip_auto_relogio.py:35`, `app/ponto/tests/test_flip_auto_relogio.py:51`, [msg_f31.txt](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/msg_f31.txt:1))
+
+**RED e mutantes.** A linha 55 exige o mapa E/S da ata e a linha 56 exige zero chamadas ao cadastro. Troquei `com_intervalo=False` por `True` em memória. O mapa continuou correto e o teste falhou na linha 56 com uma chamada, `call(None)`. Num segundo mutante, troquei `for p in _acesos` por `for p in ()` na construção de `_reiv`. O mapa veio vazio e o teste falhou na linha 55. (`app/ponto/turnos.py:1634`, `app/ponto/turnos.py:1646`, `app/ponto/tests/test_flip_auto_relogio.py:55`, `app/ponto/tests/test_flip_auto_relogio.py:56`)
+
+**Censo.** A única substituição de módulo encontrada após a correção está em `test_resolver_f1a`. Ela carrega o fonte completo e instala seu namespace, que inclui `_atas_do_ato`. `test_premarcacao_sem_marcos` aplica um espião apenas a `periodos_do_dia`. (`app/ponto/tests/test_resolver_f1a.py:173`, `app/ponto/tests/test_resolver_f1a.py:405`, `app/ponto/tests/test_resolver_f1a.py:407`, `app/ponto/tests/test_resolver_passa_na_frente.py:110`, `app/ponto/juiz_batida.py:162`, `app/ponto/tests/test_premarcacao_sem_marcos.py:149`)
+
+**Validação local.** Passaram 32 testes nos três módulos exercitados. Suite inteira e certificação pelo Code e pelo opus [nao verificado]. (`app/ponto/tests/test_flip_auto_relogio.py:17`, `app/ponto/tests/test_resolver_f1a.py:383`, `app/ponto/tests/test_resolver_passa_na_frente.py:116`, `app/docs/LEIS.md:147`)
 
 ## 05/12 14:34 · sessao 5d2dfd0d227b · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
 
@@ -297,65 +352,4 @@ Os dois motores de teste agora leem `engines['django'].engine.libraries` do back
 
 O censo registrou um `Engine` com `libraries={}` e `builtins` explícitos para templates congelados em O122. O arquivo ficou intacto. [Achado](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:10). A mensagem de commit está em [msg_c26.txt](/home/ronald/wt-codex-razao-da-sobra-124016/app/msg_c26.txt:1). [nao verificado]
 
-## 05/12 13:27 · sessao 6c64da49aa01 · OS6-BOTAO-DO-DIA · construtor · origem=Code
-
-O modal e o botão do dia agora usam `estado_aplicacao_no_fio`. Mover o guarda existente para essa origem preserva a regra de retirar **Validar** quando a testemunha falha. O modal mostra “sem validar” e a gaveta continua disponível com `acao_indisponivel` para a data. [fio.py:361](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/chamados/services/fio.py:361) · [materializacao.py:732](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/chamados/services/materializacao.py:732) · [tarefa_do_dia.py:1055](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/chamados/services/tarefa_do_dia.py:1055)
-
-O RED na base `35284c08f` reproduziu o `RuntimeError` na gaveta. Com a cura, os dois subcasos passaram. Cada mutante trocou, em um dos leitores, `estado_aplicacao_no_fio` pela chamada direta a `estado_aplicacao_pergunta`. A exceção voltou a escapar no subcaso correspondente. [Teste de paridade](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/folha/tests/test_os6_botao_do_dia_c2.py:297) · [Evidência dos mutantes](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/r.md:8)
-
-A rodada local sem banco teve **150 testes aprovados e 4 pulados**. A checagem estrutural rodou com `unittest.TestCase` porque o Python local não tem `django.test`. A suíte inteira da c13 e o comportamento em produção ficam [nao verificado]. A certificação cabe ao Code e ao opus verificador. [Resultado local](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/r.md:10) · [Próximo passo](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/r.md:1) [nao verificado]
-
-O ajuste opcional de `_is_gestor` ficou fora da cura por pertencer ao controle de acesso da Central. Entregues [msg_c13.txt](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/msg_c13.txt), [r.md](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/r.md) e o [registro do item opcional](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/r.md:19).
-
-## 05/12 13:25 · sessao 65d1f1f61325 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-**c19 entregue. O recorte local ficou bloqueado no Django.** [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-123246/app/r.md:1) · [msg_c19.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-123246/app/msg_c19.txt:15)
-
-- **Backfill, 4 erros corrigidos.** O dublê do destino rejeitava `ler_conversa=True` e o comando devolvia a recusa genérica do dia. Corrigi a assinatura do dublê e mantive as asserções de competência e cascata. Os 41 testes do arquivo passaram. `chamados/models.py:701`, `chamados/tests/test_e4_backfill_porta_c3.py:588`
-- **Outbox, 4 subcasos decididos pela lei.** Pela regra B5.2b, a cobrança que o cartório agora encontra pela FK entra na impressão e provoca julgamento síncrono. O marco aceso fecha pela ata, e o marco inexistente fecha pela regra TROCA-DE-ESCALA-REJULGA. A fixture tem veredito de admin, enquanto o aval E4B-DESENHO-0412-2120 exige lavra do cartório para executar CSF. Mantive o teste histórico intacto. `ponto/services/cartorio.py:150`, `ponto/services/cartorio.py:498`, `ponto/services/cartorio.py:1609`, `ponto/services/cartorio.py:1631`, `ponto/tests/test_o_outbox_celula.py:432`, `docs/CORTES.json:1407`
-- **Lastro noturno, cura na origem.** O cartório fechava a cobrança no dia do turno sem gravar a nota. Agora anexa a mesma nota do consumidor, no mesmo ato do fecho. O RED recebeu zero notas nos dois subcasos. Apagar a chamada no fecho imediato derrubou `fio=False`, e apagá-la no fecho após E2 derrubou `fio=True`. `ponto/services/cartorio.py:1030`, `ponto/services/cartorio.py:1615`, `ponto/services/lastro.py:382`, `ponto/tests/test_e4b_c5_sem_banco.py:996`
-
-O recorte com os três arquivos e os 23 módulos `test_e4b_*` reportou **256 testes, 13 erros, zero falhas de asserção**. Doze erros foram por falta de Django. O erro de importação `NAO_FECHADOS` também ocorreu com a fonte c18. O módulo E4B sem banco passou seus 41 testes. Integração ORM e certificação pelo Code e pelo opus [nao verificado]. [Resultado detalhado](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-123246/app/r.md:14) [nao verificado]
-
-## 05/12 13:24 · sessao 686944013257 · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code rodar o recorte Django autorizado e conferir os mutantes na recomposicao | onde: app/prova_c2red.txt:12  
-leis lidas: V6, LEI1-2611, LEIS-MADRUGADA 1–2, LEI-SO-QUANDO-NOVA-2611, L-025, L-073, L-084, L-085, L-087, L-088, L-092, L-095, L-097, L-099, L-110, L-114, L-115, L-117, LEI-AKITA. [Referências](/home/ronald/wt-codex-par-pelo-turno-130937/app/r.md:2)
-
-Escrevi os **22 métodos** e a mensagem de commit. O `manage.py` parou no import de `django.core`. O wrapper confirmou o recorte em modo seco. A execução auxiliar sem Django registrou **10 classes vermelhas por asserção, 5 guardas verdes e 5 mutantes das guardas mortos por asserção**. As sete classes de integração e a certificação Django seguem [nao verificado]. [Testes](/home/ronald/wt-codex-par-pelo-turno-130937/app/ponto/tests/test_par_pelo_turno_matriz.py) · [Mensagem de commit](/home/ronald/wt-codex-par-pelo-turno-130937/app/msg_c2red.txt) · [Resultado auxiliar](/home/ronald/wt-codex-par-pelo-turno-130937/app/prova_c2red.txt:575) [nao verificado]
-
-| Classe | Resultado | Mutante |
-|---:|---|---|
-| 01 | Vermelho auxiliar. A extensão deve fechar com as duas PKs no dia da E. | Repor o corte em 732 min. |
-| 02 | Vermelho auxiliar. O excesso curto deve preservar as duas pontas. | Fazer o teto diário voltar a cortar o par. |
-| 03 | Verde auxiliar. A ata conserva as duas marcas como pausa. | Ignorar o papel da ata. Morreu. | [nao verificado]
-| 04 | Vermelho auxiliar. A S de 07:56 fecha a noite e a E de 09:06 abre o dia. | Devolver 07:56 ao bloco diurno. |
-| 05 | Vermelho auxiliar. A S real e a nova E devem separar as jornadas. | Absorver as pontas como miolo. |
-| 06 | Verde auxiliar. A PK noturna abre a noite e o furo diurno permanece. | Usar o tipo gravado no lugar do papel da ata. Morreu. | [nao verificado]
-| 07 | Verde auxiliar. Os separadores por classe e a pausa Xi preservam os papéis. | Zerar o limite de pausa inferida da Base. Morreu. | [nao verificado]
-| 08 | Verde auxiliar. O vão de 6 h conserva os dois pares. | Alargar o separador Base para 8 h. Morreu. | [nao verificado]
-| 09 | Vermelho auxiliar. A volta fora de 26 h deve abrir outro turno. | Medir o envelope a partir da volta. |
-| 10 | Vermelho auxiliar. Falha em teto diário +1 s, 26 h exatas e 27 h com 23h50 previstas. | Usar previsto +4 h como limite de fecho. |
-| 11 | Vermelho auxiliar. A O68b recusa a candidata pelo teto diário e aceita 27 h quando o chamador permite. | Repor a recusa diária ou remover o limite absoluto. |
-| 12 | Vermelho auxiliar. A O95 mantém a S interna após fato posterior e aceita 27 h quando o chamador permite. | Repor a recusa diária ou remover o limite absoluto. |
-| 13 | Verde auxiliar. O piso de 60 s preserva o furo e a sobra. | Apagar o piso nas três rotas. Morreu. | [nao verificado]
-| 14 | Vermelho auxiliar. A S órfã deve conservar a PK no dia da véspera. | Devolver sua data civil. |
-| 15 | Escrito [nao verificado]. D+2, consulta por PK e vínculo de início. | Limitar a carga a D+1. |
-| 16 | Escrito [nao verificado]. O par de 21/10 mantém 8,00 h na competência e em DiaPago. | Transferir o par pagável para a véspera. |
-| 17 | Escrito [nao verificado]. O contexto preserva 0,00 h e `sem_movimento`. | Desligar `sem_movimento` pela presença de contexto. |
-| 18 | Escrito [nao verificado]. O C9 bruto permanece e a lista arbitra com C12. | Suprimir C9 antes da arbitragem ou por causa ou data divergente. |
-| 19 | Escrito [nao verificado]. Os 300 min ficam pendentes e a decisão anterior é preservada. | Autorizar automaticamente os 300 min. |
-| 20 | Vermelho auxiliar. A ata deve distinguir a S de 09:05 da E de 09:15. | Absorver as duas marcas como pausa. |
-| 21 | Escrito [nao verificado]. API, tela e PDF concordam antes e no segundo da S. | Remover o corte inclusivo ou identificar a órfã apenas pelo horário. |
-| 22 | Escrito [nao verificado]. O par usa a S pendente e a diferença vai à Pauta DP com hash intacto. | Apurar a retratada, excluir a pendente ou aplicar a diferença ao gravado. |
-
-As mensagens literais, os pontos de código e a evidência de cada classe estão no [r.md](/home/ronald/wt-codex-par-pelo-turno-130937/app/r.md:4).
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 bash ../bin/suite.sh --dir /home/ronald/wt-codex-par-pelo-turno-130937 --only ponto.tests.test_par_pelo_turno_matriz --parallel 1 --seco
-PYTHONDONTWRITEBYTECODE=1 python3 manage.py test ponto.tests.test_par_pelo_turno_matriz --settings=config.settings.ci --noinput --parallel 1 --verbosity 2
-```
-
-O [log](/home/ronald/wt-codex-par-pelo-turno-130937/app/prova_c2red.txt:2) inclui os dois comandos e o [comando literal da execução auxiliar](/home/ronald/wt-codex-par-pelo-turno-130937/app/prova_c2red.txt:24).
-
-_10682 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10685 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
