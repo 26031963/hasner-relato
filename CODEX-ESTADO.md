@@ -1,7 +1,68 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 00:23** · publicado em **05/12/2026 00:22** (UTC-3)
+> Ultima resposta processada: **05/12/2026 00:37** · publicado em **05/12/2026 00:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 00:37 · sessao 094500b26e9f · RESOLVER-F1 · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code rodar a integração e a sessão medir base × obra na SOMBRA | onde: app/r.md:16  
+leis lidas: L-099 e L-126 (`app/docs/LEIS.md:122`, `app/docs/LEIS.md:147`), LEI-AKITA (`CLAUDE.md:8`), DINHEIRO item 1 (`.claude/skills/dinheiro-e-exportacao/SKILL.md:20`) e RED-CERTO (`.claude/skills/codex-e-agentes/SKILL.md:22`).
+
+O instrumento está na cópia. `--c10 passivo` emite o TSV das carimbadas `hora` e `data_hora`, com e sem célula, ordenado por ID e com o veredito do juiz real. `--c10 dinheiro` mede o delta assinado **hora declarada − marco S139** por empresa e competência e calcula o SHA-256 do conteúdo dos TXT vigentes. `app/chamados/management/commands/medir_passivo_slot_celula.py:62`, `app/chamados/management/commands/medir_passivo_slot_celula.py:75`.
+
+A sonda local com dublês deu `Ran 2 tests` e `OK`. Cada mutante deu `FAILED (failures=1)`. Recolocar `celula_id__isnull=False` no passivo removeu a pergunta sem célula. Trocar o SHA-256 calculado por `registro.hash_sha256` fez falhar a comparação com o conteúdo vigente. `app/r.md:11`, `app/chamados/tests/test_medir_passivo_slot_celula.py:154`, `app/chamados/tests/test_medir_passivo_slot_celula.py:208`.
+
+A integração parou antes da coleta por falta de `django.core`. A captura efetiva de SQL, os totais e a igualdade dos hashes na SOMBRA ficam [nao verificado]. `app/manage.py:11`, `app/chamados/tests/test_medir_passivo_slot_celula.py:107`, `app/r.md:31`.
+
+Entregues [msg_c10.txt](/home/ronald/wt-codex-resolver-f1-124621/app/msg_c10.txt:3) com `padrao=n/a (medida)` e [r.md](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:16) com os comandos para a régua e a SOMBRA.
+
+## 05/12 00:32 · sessao b4656545b51c · GRADE-FONTE-EM-DADOS · verificador · origem=Code
+
+RESUMO: bloqueia 3 | proximo: vincular o --check à emissão fixada, conferir a publicação pela cópia privada e matar o mutante de por_frente.md | onde: bin/gerar_inventario.py:506
+leis lidas: LEI-AKITA 1–10, selo de conduta e cláusula pétrea (`CLAUDE.md:11`, `CLAUDE.md:57`, `CLAUDE.md:243`), L-106, L-123 e L-126 (`app/docs/LEIS.md:132`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:147`), RED-CERTO e aval da obra (`app/docs/PROMPTS.md:3225`, `app/docs/PROMPTS.md:3495`). Íntegra do aval GRADE-DESCONGELA-0412-2359 [nao verificado].
+
+### Bloqueios
+
+1. **O `--check` avulso recalcula com as fontes correntes.** Em memória, gerei a emissão A com deploy `.000000` e alterei só o histórico para `.000001`. A publicação retornou `0` e entregou os cinco arquivos de A, byte a byte. O `--check` retornou `1` com `DIVERGE: espinha_v0.json` e `DIVERGE: lista.md`. Instrumentei uma chamada a `ler_deploy` e uma a `dados_da_espinha` no `--check`, e zero de ambas na publicação. (`bin/gerar_inventario.py:502`, `bin/gerar_inventario.py:599`, `bin/gerar_inventario.py:617`, `bin/gerar_inventario.py:663`)
+2. **A publicação ainda depende do par local depois de fixar a emissão.** Na mesma sonda, rodei o gerador avulso com `.000001`. Ele gravou B no inventário local e a cópia privada de A ficou intacta. Publicar A passou a devolver `ESPINHA-E divergente da emissão da Grade`. O gerador libera a trava ao sair. A etapa seguinte adquire a trava compartilhada e compara o JSON privado de A com o par local, que já pode ser B. (`bin/gerar_inventario.py:491`, `bin/gerar_inventario.py:503`, `bin/gerar_inventario.py:623`, `bin/gerar_inventario.py:659`, `bin/relato.sh:175`, `bin/relato.sh:185`)
+3. **Mutante novo vivo, 97/97.** Fiz só `por_frente.md` voltar a ser lido do inventário local. Após emitir A, acrescentei `Frente de outra rodada` apenas àquele arquivo local. O controle publicou os cinco arquivos de A. O mutante também retornou `0` e publicou a frente alterada junto dos outros quatro arquivos de A. O RED existente altera apenas `lista.md`, e o conferidor testa presença para `por_frente.md`. (`bin/relato.sh:179`, `bin/gerar_inventario.py:487`, `bin/tests/test_grade_publicada.py:1033`, `bin/tests/test_grade_publicada.py:1044`)
+
+### Curas do c16b e provas
+
+- **Delta isolado, curado na origem.** Com deploy e Grade iguais, a rodada do RELATO sai do reaproveitamento antecipado, renderiza o delta `1 → 2`, preserva a `hora` registrada e usa os mesmos bytes para o inventário local e a cópia privada. O teste confirma a lista atualizada e o par ESPINHA-E idêntico entre as rodadas. (`bin/gerar_inventario.py:601`, `bin/gerar_inventario.py:605`, `bin/gerar_inventario.py:610`, `bin/gerar_inventario.py:623`, `bin/tests/test_grade_publicada.py:1011`)
+- **Segunda leitura do deploy e segunda derivação da ESPINHA-E, removidas da publicação.** O gerador fixa carimbo, SHA e contagem. A publicação lê o JSON privado, raspa seus valores e projeta os dois formatos. A troca isolada no histórico passou. A troca do par local ainda aciona o bloqueio 2. (`bin/gerar_inventario.py:463`, `bin/gerar_inventario.py:502`, `bin/gerar_inventario.py:512`, `bin/tests/test_grade_publicada.py:1033`)
+- **Os três mutantes do c16b morreram.** Retirar o tipo inteiro de `estados` aceitou `true` e `1.0`. Ignorar só `emissao.deploy` aceitou o carimbo adulterado. Recontar na CLI escreveu **2** sob injeção de **13**. Cada variante falhou por asserção, com zero erros nos alvos. (`bin/gerar_inventario.py:491`, `bin/gerar_inventario.py:497`, `bin/tests/test_grade_publicada.py:656`, `bin/tests/test_grade_publicada.py:924`)
+
+Os quatro blobs da cópia e os quatro reconstruídos em memória conferiram com os prefixos do `delta.diff`. Com o código-base reconstruído e os testes da c17, os dois REDs produziram **2 `AssertionError`, 0 erros**. O primeiro acusou `DIVERGE: lista.md`. O segundo recebeu `ESPINHA-E divergente da emissão da Grade` em vez de `0`. O controle c17 passou **56 de publicação, 37 de Placar e 4 de Inventário**, com Git simulado e datas de prova fixadas em `[nao verificado]`. (`bin/tests/test_grade_publicada.py:91`, `bin/tests/test_grade_publicada.py:817`, `bin/tests/test_grade_publicada.py:1026`, `bin/tests/test_grade_publicada.py:1046`, `bin/tests/test_grade_fonte_em_dados.py:801`)
+
+**16/16 variantes reproduzidas em memória morreram por `AssertionError`, com zero erros nos alvos.** Além dos três acima, os nove anteriores foram confiar no JSON recebido, aceitar booleano em `obras_lidas`, restaurar `groupby` contíguo, mascarar após serializar, fixar o UUID, substituir `&&` por `;`, publicar a rodada privada, ignorar o SHA e restaurar a lista JSON avulsa. Os quatro da c17 foram reaproveitar pelo par, reler o deploy, rederivar a ESPINHA-E e raspar a lista local posterior. Usei variantes reconstruídas das descrições. Os patches exatos do construtor [nao verificado]. (`bin/tests/test_grade_publicada.py:841`, `bin/tests/test_grade_publicada.py:900`, `bin/tests/test_grade_publicada.py:936`, `bin/tests/test_grade_publicada.py:949`, `bin/tests/test_grade_publicada.py:961`, `bin/tests/test_grade_publicada.py:996`, `bin/tests/test_grade_publicada.py:1011`, `bin/tests/test_grade_publicada.py:1033`, `bin/tests/test_grade_fonte_em_dados.py:826`)
+
+**Asserções anteriores preservadas.** A comparação por AST manteve os 95 métodos anteriores e todas as expressões de asserção. A testemunha do JSON ganhou a guarda de tipo `dict` antes de `['obras']` e manteve as quatro verificações de estado. Os novos mocks retiram a datação real da cobertura dessas sondas. O delta acrescenta zero `try/except`, e `bash -n` passou. (`bin/tests/test_grade_fonte_em_dados.py:799`, `bin/tests/test_grade_fonte_em_dados.py:824`, `bin/tests/test_grade_publicada.py:815`, `bin/gerar_inventario.py:502`, `bin/relato.sh:184`)
+
+### Testemunhas, padrão e escopo
+
+- **A emissão é compartilhada em parte.** O RELATO encaminha a tomada privada da Grade ao Inventário e raspa `lista.md`, `nascentes.md` e `por_frente.md` da cópia emitida. A ESPINHA-E pública usa o JSON dessa cópia, sujeito à comparação com o par local. O Placar usa a Grade privada e vincula rodada, HEAD e SHA, mas sua raspagem relê a Grade e refaz a projeção. O `--check` avulso deriva das fontes correntes. Portanto, a exigência de todos lerem uma emissão fixada sem recalcular fica pendente. (`bin/relato.sh:95`, `bin/relato.sh:171`, `bin/relato.sh:179`, `bin/gerar_inventario.py:502`, `bin/gerar_inventario.py:603`, `bin/placar_grade.py:346`, `bin/placar_grade.py:627`, `bin/placar_grade.py:648`)
+- **A linha LEI-AKITA nomeia um padrão realizado.** `projecao reconstruivel` consta no plano e aparece no diff: o Markdown público da ESPINHA-E sai dos mesmos dados raspados que geram o JSON. A Grade da cópia conferiu com **469 obras e zero recusas**. A ESPINHA-E leu **77** e emitiu **56** na sonda. (`app/docs/PLANO-PADROES.md:57`, `bin/gerar_inventario.py:463`, `bin/gerar_inventario.py:483`, `bin/gerar_inventario.py:512`, `bin/placar_grade.py:535`)
+- **Mão dupla quanto ao escopo, pouso bloqueado pela evidência.** O delta c17 anexado tem **quatro** caminhos, todos em `bin/` ou `bin/tests/`. O classificador deu mão dupla e o juiz da lista fechada liberou os quatro, considerando também as versões anteriores dos dois selos. O delta tem zero alterações em `ponto/`, `folha/` de produção, célula, export ou holerite. O DIFF DP é lido como agregado para a tabela do Inventário. (`bin/mao_unica.py:220`, `bin/codex_pergunta.sh:278`, `bin/gerar_inventario.py:293`, `bin/gerar_inventario.py:534`, `CLAUDE.md:249`)
+
+HEAD Git, suíte integral, banco, logs e efeito em produção [nao verificado]. [nao verificado]
+
+## 05/12 00:32 · sessao 8479bf617325 · TELA-LINK-CALENDARIO · leitura · origem=Code
+
+RESUMO: vermelho | proximo: encurtar e remedir a sombra pela fonte | onde: app/core/tests/marca_cron15.py:63
+leis lidas: cura na origem e escritor único (`CLAUDE.md:11`, `CLAUDE.md:26`), prazo, tripwire e item de fila (`.claude/skills/cura-e-selos/SKILL.md:20`).
+
+1. **O gatilho.** O `import config.crons` funciona. `RAW` guarda a lambda da sombra, e `_SchedDerivado.__getitem__` só a chama quando alguém lê `e['sched']`. No traceback, `_pares()` faz essa leitura antes de excluir o estágio `infra`. A lambda chama `inicio_derivado`, que levanta `CronNaoCabe` se o início calculado cair antes do piso. (`app/config/crons.py:94`, `app/config/crons.py:109`, `app/config/crons.py:350`, `app/config/crons.py:271`, `app/chamados/tests/test_contract_crons.py:94`)
+
+2. **As entradas e o vizinho.** `DUR_MAX_S['sombra.sh']` recebe **5.188 s** do `dur_s` no JSON ao lado do módulo. O vizinho é **`pre_fechamento --apply`**, declarado como `25 5 * * *`, diariamente às **05:25**, com `depende=()`. O piso é **04:05** e a tolerância é **120 s**. O cálculo usa esses valores sem consultar relógio, dia da semana, variáveis de ambiente, `logs/`, `placar.jsonl` ou `logs/fim/`. O placar vivo é entrada do gerador do JSON, em outra etapa. (`app/config/crons.py:150`, `app/config/crons.py:154`, `app/config/crons.py:160`, `app/config/crons_duracao.json:78`, `app/config/crons.py:182`, `app/config/crons.py:183`, `app/config/crons.py:219`, `app/config/crons.py:266`, `app/config/crons.py:406`, `bin/crons_duracao.py:61`)
+
+3. **A conta e o resultado no main.** `ceil(5.188 / 60) = 87 min`. `05:25 − 2 min = 05:23`. `05:23 − 87 min = 03:56`, **9 min antes do piso**. Na árvore fornecida para `9b7c10805`, confirmei em memória que o import passa e a leitura do `sched` levanta a mesma exceção do anexo. **O agendamento é vermelho determinístico com esse JSON. O resultado dos 15 testes depende da data local em que a marca foi importada.** (`app/config/crons_duracao.json:78`, `app/config/crons.py:94`, `app/config/crons.py:266`, `app/config/crons.py:271`, `app/core/tests/marca_cron15.py:52`, `app/core/tests/marca_cron15.py:60`)
+
+4. **Por que apareceu neste run.** O relógio está na **marca de teste CRON-15**. Ela captura a data local do processo uma vez, com `datetime.date.fromtimestamp(time.time())`, e aplica `unittest.expectedFailure` aos 15 testes até **04/12/2026 inclusive**. A partir de **05/12**, devolve os testes sem essa marca e a mesma exceção aparece como `ERROR`. Confirmei a transição em memória com as duas datas. O horário exato do import, o fuso efetivo do runner e as datas das outras suítes são [nao verificado]. (`app/core/tests/marca_cron15.py:27`, `app/core/tests/marca_cron15.py:32`, `app/core/tests/marca_cron15.py:52`, `app/core/tests/marca_cron15.py:57`, `app/core/tests/marca_cron15.py:63`)
+
+A correção na origem, com a janela atual, é encurtar o ensaio e obter uma medição real de **até 4.680 s já com a folga de 1,5**, pelo gerador do JSON. Para remedir enquanto o derivado ainda recusa, a referência para validar a amostra é o horário efetivamente instalado. O filtro atual volta a ler `e['sched']` e pode levantar a mesma exceção antes de gravar a nova medida. O horário instalado e uma nova medição são [nao verificado]. (`app/core/tests/marca_cron15.py:29`, `bin/crons_duracao.py:73`, `bin/crons_duracao.py:76`, `bin/crons_duracao.py:97`, `app/config/crons.py:2354`)
+
+A sonda usou a árvore fornecida em modo somente leitura. A identidade dos commits e o delta de 36 arquivos ficam [nao verificado] de forma independente. [nao verificado]
 
 ## 05/12 00:23 · sessao 6aedc316aab3 · UI-RESCISAO · construtor · origem=Code
 
@@ -679,120 +740,4 @@ O juiz devolveu MAO DUPLA e código 0 para os dois caminhos do delta informado. 
 - O selo E3 C8C mede o código e chama só a catraca de `numero`, com seu mutante `dia_derivado_do_slot` inalterado. A catraca completa é consumida pelo seletor global, E3 pós-suite, E3 R3 C12 e E4B C4; o mutante B2 de E4B usa `CLASSIFICAR`, inalterado. Os dois mutantes externos de registro alteram `regularizar_retorno` e `dias_ferias_com_batida`, fora das seis chaves que ganharam multiplicidade. `app/chamados/tests/test_e3_c8c_sem_banco.py:151`, `app/chamados/tests/e3_c8c_mutantes.py:50`, `bin/selos_globais_da_volta.txt:1`, `bin/vizinhos_da_volta.py:136`, `bin/suite_impacto.py:256`, `app/chamados/tests/e3_pos_suite_sem_banco.py:23`, `app/chamados/tests/e3_pos_suite_sem_banco.py:120`, `app/chamados/tests/e3_r3_c12_verificar.py:78`, `app/chamados/tests/e4b_c4_verificar.py:218`, `app/chamados/tests/e4b_c4_verificar.py:245`, `app/chamados/tests/e3_r3_c12_mutantes.py:32`, `app/ponto/tests/feriado_um_juiz_mutantes.py:655`.
 - O colapso B1 pela coordenada foi curado. Mesma coluna em chamadas encadeadas, expressão multilinha, decorador de função e compreensão deram duas ocorrências em memória. Lambda continua fora da visita. A catraca ampla ainda passa se o mesmo `data_jornada = _prev_dj` for duplicado com `;` no caso `_mini()`, pois `_gap` reduz dois nós à mesma linha `[11]`. O escopo largo do teste declara ocorrências nomeadas, portanto há reprodução de um colapso remanescente com o seletor da própria catraca. A limitação divulgada em `NAO_VE` sobre as linhas nunca formarem outra catraca também ficou desatualizada. `app/core/medida_turno_do_par.py:51`, `app/core/medida_turno_do_par.py:79`, `app/core/medida_turno_do_par.py:197`, `app/core/medida_turno_do_par.py:321`, `app/core/medida_turno_do_par.py:419`, `app/core/tests/test_medida_turno_do_par.py:25`, `app/core/tests/test_medida_turno_do_par.py:487`, `app/core/tests/test_medida_turno_do_par.py:580`.
 
-## 04/12 23:40 · sessao 81b8ff5fb334 · SUITE-POR-IMPACTO · verificador · origem=Code
-
-RESUMO: bloqueia 3 | proximo: fechar as saídas sem recibo, barrar o recorte final antes da rota e medir o escopo comprovado | onde: bin/suite.sh:755,380,868  
-leis lidas: SUITE-IMPACTO-EFEITO-0412-2235, SUITE-POR-IMPACTO-JA-0412-0720, TRES-B-0312-2400 e RED-CERTO em `app/docs/PROMPTS.md:3515,3471,3453,3224–3225`. L-074, L-123 e L-126 em `app/docs/LEIS.md:101,144,147`. Literal do aval conforme fornecido no pedido. Arquivo literal na cópia [nao verificado].
-
-### 1. Os três bloqueios da c1
-
-| Bloqueio | Cura na origem e contraexemplo |
-|---|---|
-| **Saídas sem recibo — parcial** | A c2 colocou o append antes das saídas explícitas de preparação, recusa de cópia e ACORDA sem pista. Também grava o primeiro job do pouso antes de tentar outro host. Na sonda em memória, mandei `TERM` ao lançador após um aceite simulado. Pre-opus encerrou sem chamar o escritor. Pouso executou a limpeza das provas e também encerrou sem chamar o escritor. O tratamento de `TERM`, `INT` e `HUP` só é instalado na VM, depois da preparação. `bin/suite.sh:291–332,420–425,718–724,747–769,910–939,966–998` |
-| **Recorte no lugar da inteira final — aberto** | A classificação do TSV agora reconhece labels parciais e filtros. A guarda só verifica se uma chamada que ela considera inteira tem motivo válido. Rodei `--seco --motivo 'pre-opus DEMO' --only core` e a variante `-- -k alheia`. Ambas saíram `0` e exibiram argv recortado. Em memória, com a execução substituída por dublês, `--dir . --motivo 'pre-opus DEMO' --only core` chegou à pista com `core`, e `--dir . --motivo 'pouso DEMO' --only core` chegou à VM com `core`. Sem `--dir`, ambos chegam à VM. `bin/suite.sh:235–252,362–415,623–627,743–747,898–920,978–988` |
-| **Contagem do ESTADO — o caso da c1 foi curado, mas a origem do escopo segue aberta** | Em memória, `inteira`, rc `75`, sem `Ran`, passou a contribuir zero inteiras. Acrescentar uma vermelha com `Ran 7` produziu uma inteira e sete testes. O contraexemplo restante é um pouso cujo log mostra `AMBIENTE argv=core` e `Ran 7`. O certificador reprova esse argv. Na sonda com essa recusa simulada, o escritor produziu `inteira`, rc `71`, sete testes. `_RP_LOG` é aceito para medição antes do veredito do certificador, e o escritor usa o escopo **pedido**. O leitor soma essa linha como inteira observada. `bin/suite.sh:265–285,408–415,480–482,868–877`, `bin/pista_certifica.sh:89–111`, `bin/suite_impacto_estado.py:16–32,53–70,83–88` |
-
-### 2. Saídas de `bin/suite.sh`
-
-“Sim” na tabela significa que a rota chama o escritor. Com `SUITE_RAIZ_VIVA` vazia ele retorna em silêncio. Falha de abertura, lock ou escrita gera aviso e preserva o rc da chamada. Reproduzi o ramo de falha com `mkdir` substituído por um dublê que retorna `1`. `bin/suite.sh:261–293,914,1045–1048`, `bin/recursos.sh:105–106`.
-
-| Saída | Grava? | Deveria? |
-|---|---|---|
-| `--help` rc `0`; manutenção `--limpa-montagens` rc `0/1/2` | Não. | Não. São ajuda e manutenção avulsa. `bin/suite.sh:44–49,97–104,212` |
-| Argumento desconhecido ou inválido, extra fora da lista, `--volta` com `--only` ou extras, label inválida do chamador, inteira sem motivo válido — rc `2` | Não. | Não. São recusas de uso. Se a label inválida veio do seletor após aceitar `--volta`, deveria registrar falha de preparação. Com o dublê devolvendo `core.*`, a guarda saiu `2` sem recibo. `bin/suite.sh:196–214,225–256,318–336,380–395` |
-| Preparação local — `LABELS` ausente rc `1`, `mktemp` da decisão rc `3`, seletor/selos falham ou a volta fica sem labels rc `1` | Sim, `local`, com etapa e sem medida. | Sim, para pedido de execução. `bin/suite.sh:274–293,299–332` |
-| `--seco` rc `0`, ou falha de uso/preparação durante a prévia | Não. Com `--volta`, os selos podem rodar antes da prévia. | Não. O modo documentado exibe o comando. `bin/suite.sh:27–29,291–332,399–405` |
-| `--dir` sem `app/` rc `1`, cópia recusada rc `2`, pouso certificável chamado de outra raiz rc `3` | Sim, `local`, sem medida. | Sim. São recusas de pedidos de execução. `bin/suite.sh:420–425,898–903` |
-| Pista chega ao final — verde, vermelho, outro rc do job, pouso com árvore suja rc `3`, `ERRO-INFRA` rc `71` inclusive na limpeza | Sim. `71` pode carregar `Ran` quando `_RP_LOG` já foi preenchido. | Sim, com a medida que a prova sustenta. `bin/suite.sh:474–487,642–654,820–894,910–914` |
-| Pista, rc remoto `75` ou `3`, no caminho de normalização de recorte/pre-opus | Sim. O rc devolvido e gravado é `1`, com `rc remoto=75` ou `3` no motivo. No pouso, a falta de prova de vermelho cai em `71` e pode levar a outra tentativa. | Sim, preservando os dois códigos quando divergem. `bin/suite.sh:280–285,710–730,820–824,880–894` |
-| Pista encaminha à VM, inclusive tentativas `pede` sem ID | O final fica a cargo da VM. Em ACORDA, o encerramento sem pista grava `71`. A recusa por cópia suja grava `71` no final da própria rota. | Sim, pelo desfecho do pedido. `bin/suite.sh:462–472,642–644,726–733,747–755,910–926,1045–1048` |
-| Pouso tenta dois hosts | Com dois IDs, grava os dois. Se o primeiro teve ID e o segundo recusou `pede` sem ID, só fica a linha do primeiro. A causa que encerrou o pedido fica fora do TSV. | Sim para os jobs aceitos e para o desfecho sem execução comprovada. `bin/suite.sh:710–730,741–755,910–914` |
-| VM falha na preparação — env-file ou montagem rc `1`; imagem, camadas, `mktemp` do rc ou da saída rc `3` | Sim, `vm`, com etapa e sem medida. | Sim. `bin/suite.sh:924–939,966–974,1001–1006` |
-| VM chega ao final — rc `0`, vermelho, outros rc, `75` da trava ou `2/3` do filho `--na-vez` | Sim. O lançador grava o rc recolhido. `--na-vez` é o filho interno e não gera outra linha. | Sim, uma vez no lançador. `bin/trava_teste.sh:35–42`, `bin/suite.sh:162–183,978–988,1037–1048` |
-| Interrupção por sinal | Se a VM já instalou as traps e chega à colheita, grava. Na pista e antes das traps da VM, `TERM` pode encerrar sem recibo. | Sim, quando o lançador pode tratar a interrupção. `bin/suite.sh:755–769,990–1048` |
-
-### 3. Inteira final e arquivo de recibo
-
-- **A porta `--volta` com motivo final força `INTEIRA` e roda os selos.** O wrapper `volta_intermediaria.sh` também restringe os argumentos finais e usa a porta da própria cópia no pouso. A brecha está na chamada direta descrita acima. A certificação da pista rejeita recorte, mas o atalho `0:pouso*` manda labels parciais à VM antes de qualquer certificação. Os selos vizinhos chegam a exigir esse caminho para recorte de pouso. `bin/suite.sh:254–256,312–332,898–909`, `bin/volta_intermediaria.sh:13–16,39–51`, `bin/pista_certifica.sh:80–111`, `bin/tests/test_suite_rota_pista.sh:354–359`, `bin/tests/test_suite_pouso_na_pista.sh:809–815,848–854`.
-- **O censo encontrou um único arquivo operacional de recibos.** `_grava_recibo` faz append ao TSV da raiz viva sob `flock`. `espera.job` e `log` são provas temporárias da pista, a captura da VM é temporária, e a `.porque` do wrapper guarda a decisão da volta. O caminho de `VOLTA_PORQUE` é aceito diretamente para redirecionamento com truncamento. Se apontar para o TSV canônico, pode sobrescrevê-lo antes mesmo de `--seco` sair. Os chamadores encontrados usam uma `.porque` ou um dublê. Uso desse alias em produção [nao verificado]. `bin/recursos.sh:105–106`, `bin/suite.sh:261–289,303–323,399–405,483–487,759–793,1003–1008,1045–1046`, `bin/volta_intermediaria.sh:39–45`, `bin/tests/test_suite_impacto.py:76`.
-
-### 4. RED-CERTO e mutantes
-
-O placar fornecido registra cura `0` com 80 testes, base `1` com 27 `FAIL` e zero `ERROR`, e os cinco mutantes com `FAIL` e zero `ERROR`. O placar agregado não contém os nomes das falhas nem as edições. A tabela liga cada grupo às testemunhas sustentadas pelo código e pelo relato dos mutantes individuais. A correspondência exata com os cinco logs agregados [nao verificado]. `red_placar.txt:1–8` (anexo), `app/docs/PROMPTS.md:3224–3225`.
-
-| Mutante do placar | Testemunha da regra |
-|---|---|
-| `mut_interrompe` | As 14 falhas são compatíveis com `test_recibo_preparacao_e_recusas_antes_da_rota` (7), `test_recibo_preparacao_vm` (5), `test_recibo_acorda_rc71_pelos_dois_caminhos` na cópia limpa (1) e o caso final de `LABELS` em `test_recibo_exclui_ajuda_manutencao_uso_invalido_e_seco` (1). `bin/tests/test_suite_impacto.py:936–950,1007–1084` |
-| `mut_rcremoto` | `test_recibo_pista_rc75_remoto_preservado` exige rc `1` e `rc remoto=75` na mesma linha. É a testemunha do mutante individual `pista-75`. `bin/tests/test_suite_impacto.py:913–922` |
-| `mut_jobpouso` | `test_recibo_pouso_preserva_os_dois_jobs` exige os dois pares host/ID. É a testemunha de `primeiro-job`. `bin/tests/test_suite_impacto.py:952–965` |
-| `mut_selecao` | `test_recibo_pre_opus_com_only_e_recorte` exige `recorte` para `--only` direto, e `test_recibo_volta_pista3_preserva_decisao_sem_porque` exige `selecao` para `--volta` e `Ran 7` do log com mapa `1/2`. O anexo identifica a primeira testemunha para `only-inteira`, mas uma falha agregada sozinha não identifica qual alteração foi aplicada. `bin/tests/test_suite_impacto.py:891–900,967–988`, `red_placar.txt:8` (anexo) |
-| `mut_estado` | `test_estado_inteira_sem_ran_nao_entra_no_numerador` exige excluir pedidos sem `Ran`, incluir a vermelha com sete testes e contar as linhas físicas. É a testemunha tanto de `estado-sem-ran` quanto de `estado-total-unico` no relato individual. `bin/tests/test_suite_impacto.py:1138–1158` |
-
-O RED de origem do `Ran` morde: a espera simulada não traz `Ran`, o mapa aponta `1/2` e só o log traz `7`. O teste da VM também distingue a ordem de emissão da concatenação antiga. Já os testes de `--only` e filtros finais exigem **rc `0` e recibo `recorte`**, portanto prendem a classificação e deixam passar a violação do aval. O teste de dois jobs usa dois logs vazios, e os de interrupção exercitam retornos explícitos. Ficam sem testemunha nesses casos o `TERM` após aceite, o segundo host sem ID, a falha do `mktemp` da captura e o `Ran` de um pouso cujo argv o certificador rejeitou. `bin/tests/test_suite_impacto.py:872–900,936–1005,1007–1084,1138–1158`, `bin/suite.sh:718–724,762,868–877,1003–1006`.
-
-### 5. Censo de leitores e compatibilidade
-
-| Leitor ou consumidor | Resultado |
-|---|---|
-| `bin/suite_impacto_estado.py` | Único leitor operacional direto do TSV encontrado na cópia. Aceita nove campos e os cinco campos do esquema `fim, executor, job, escopo, rc`, estes como pedidos sem medida. Na sonda em memória, o esquema histórico documentado `início, fim, quem, escopo, rc` resultou em `recibo inválido`. Uma linha de cinco e outra de nove com a mesma chave e campos expandidos diferentes resultaram em `recibos divergentes`. Duas coletas com a mesma chave e horários diferentes também derrubam a seção. `bin/suite_impacto_estado.py:35–72`, `app/docs/RELATO.md:7500,7503` |
-| `bin/gerar_estado.py` → `bin/relato.sh` → unit do relato | O gerador importa `linha()` e insere o texto devolvido na seção. O formato de retorno continua compatível e o selo verifica sua publicação. Um registro inválido vira `nao sei` na seção. Erro de I/O ou de decodificação em `readlines()` se propaga pela chamada direta e pode abortar a geração. A unit aponta para a raiz viva. `bin/suite_impacto_estado.py:37–62`, `bin/gerar_estado.py:323–345,400–402`, `bin/relato.sh:22,49`, `bin/hasner-relato.service:12–15`, `bin/tests/test_suite_impacto.py:1183–1201` |
-| CLI, selos e histórico | A CLI imprime `linha()` e o selo lê o TSV de fixture e invoca o leitor. O leitor histórico `pista_estado.py` aparece no RELATO. O laudo c1 registra que o leitor antigo de cinco campos rejeita nove. Outros leitores operacionais e eventual convivência de versões em produção [nao verificado]. `bin/suite_impacto_estado.py:91–100`, `bin/tests/test_suite_impacto.py:829–843,1086–1114,1160–1191`, `app/docs/RELATO.md:7500,7503`, `laudo_ver_c1.md:27` (anexo) |
-
-Na sonda com uma janela contendo apenas rc `75` sem `Ran`, a taxa saiu `0.00` e o total registrou um pedido sem execução comprovada. Esse zero descreve a contagem observada. O conteúdo real do TSV, a existência do marco em produção, a escolha desde 16:33, o primeiro efeito numa volta real e a publicação efetiva [nao verificado]. `bin/suite_impacto_estado.py:16–32,67–88`, `app/docs/PROMPTS.md:3515`.
-
-Laudo entregue no chat. A verificação local usou leitura, prévias `--seco` e sondas em memória. O placar é o dos anexos. A execução operacional da suíte [nao verificado]. `bin/suite.sh:399–405`, `red_placar.txt:1–8` (anexo).
-
-## 04/12 23:40 · sessao b7e407ed0875 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
-
-A c30 migra o lançamento para `executa_com_prazo` e preserva o `argv`, o `--dump-dom`, o prazo de 60 s e as asserções. [app/core/tests/test_volta_ao_contexto_chromium.py:72](/home/ronald/wt-codex-smoke-chromium-encerra-0-225610/app/core/tests/test_volta_ao_contexto_chromium.py:72)
-
-- **Selo** — `Ran 74 tests`, `OK`, `rc=0`. [app/r.md:14](/home/ronald/wt-codex-smoke-chromium-encerra-0-225610/app/r.md:14)
-- **RED-CERTO** — Na forma antiga e com o mutante que restaura `subprocess.run(..., capture_output=True, text=True, timeout=60)`, `test_todo_lancamento_de_chromium_passa_pelo_helper` acusou `comando nao resolvido` na linha 71 e saiu com `rc=1`. [app/r.md:13](/home/ronald/wt-codex-smoke-chromium-encerra-0-225610/app/r.md:13) · [app/r.md:16](/home/ronald/wt-codex-smoke-chromium-encerra-0-225610/app/r.md:16)
-- **Smoke bloqueado** — `Ran 1 test`, `FAILED`, `rc=1`. O executável Chromium não estava no `PATH` da cópia. Envio real, DOM e rolagem [nao verificado]. [app/r.md:15](/home/ronald/wt-codex-smoke-chromium-encerra-0-225610/app/r.md:15)
-
-Entregues o censo e a mensagem com `padrao=juiz unico`. [app/r.md:22](/home/ronald/wt-codex-smoke-chromium-encerra-0-225610/app/r.md:22) · [app/msg_c30.txt:15](/home/ronald/wt-codex-smoke-chromium-encerra-0-225610/app/msg_c30.txt:15)
-
-## 04/12 23:40 · sessao 413520979f7f · RAZAO-DA-SOBRA · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: sessão rodar os sete módulos Django, conferir os REDs e colher o parecer do opus | onde: app/manage.py:11  
-leis lidas: LEI-AKITA `CLAUDE.md:10–39`; L-037 `app/docs/LEIS.md:85`; L-039 e L-088 `app/docs/LEIS.md:87,120`; RAZAO-NA-FONTE `app/docs/PROMPTS.md:3445`; DESENHO-RAZAO e CINCO-RESPOSTAS item 3 `app/docs/PROMPTS.md:3479,3500`.
-
-A c23 restaura o `timezone` que o delta `0d867ae71..439fa5bd1` usava para publicar sobras e recortar a apuração no dia local. A união com `fe94a5384` conserva `resultado.dia_da_jornada` nos cards e nos totais. O PDF continua lendo as linhas do espelho e recupera o registro da retirada das chaves sem consumidor. `439fa5bd1:app/ponto/services/espelho.py:8`, `fe94a5384:app/ponto/services/espelho.py:84`, `app/ponto/services/espelho.py:10,84,379,768`, `app/relatorios/pdf_espelho.py:228,249`. Mensagem de commit em [msg_c23.txt](/home/ronald/wt-codex-razao-da-sobra-220856/app/msg_c23.txt:1).
-
-### Classificação dos 115 blocos da c22
-
-| Classe | Blocos | Causa e encaminhamento |
-|---|---:|---|
-| A | 48 | Import perdido. São 46 erros diretos no espelho, um aviso do calendário e o Ruff. Atinge API (2), bateria férias/desligado (12), CxR (1), DSTL1 (10), tela/juiz (2), HE100 (2), O145 (4), leitores da sobra (5), período PDF (1), cartão espúria (3), cartão sem perda (2), PDF sem regra própria (1) e feriado (1). Cura no import. `app/ponto/services/espelho.py:10,379,768,775`, `app/colaboradores/services/calendario.py:622–635`, `app/core/tests/test_contract_esmeril.py:22`. |
-| A, provável | 48 | Efeitos do mesmo erro. O CxR contabiliza a exceção e sai com código 2 (4). O calendário publica oferta desconhecida, alcançando Chamados e vigia (6), calendário e Resolver (10), Kauã (2), Veredito (2), Palavra do Dia (1), O197 (8) e pauta exportada F3 (6). O retrato HE contabiliza erro em oito casos de feriado e um de identity-map. A origem foi corrigida. O resultado individual desses 48 blocos está [nao verificado]. `app/ponto/services/cxr_na_lista.py:78,111–112`, `app/ponto/management/commands/lavrar_cxr_do_motor.py:42–43`, `app/colaboradores/services/calendario.py:627–635,819–821`, `app/escala/services/cadastro_realidade.py:557`, `app/ponto/services/he_pendente_lavrado.py:83–85,145–152`. |
-| A | 1 | A c22 perdeu a lápide sobre `trab_feriado` e `trab_normal`. Comentário restaurado e quatro casos do selo O12 executados em memória. `fe94a5384:app/relatorios/pdf_espelho.py:290`, `app/relatorios/pdf_espelho.py:249`, `app/relatorios/tests/test_chave_sem_leitor_nao_volta.py:96`. |
-| B | 2 | Os subcasos app e manual do E5 esperavam a chamada antiga. A asserção exata agora exige `somente_aberta=True` e `margem_batida=True`, preservando a data do fato e a gravação quando o recálculo falha. `app/docs/PROMPTS.md:3500`, `app/ponto/registro_batida.py:190,205–226`, `app/ponto/tests/test_e5_evento_mantem_o_gravado.py:115`. |
-| B | 1 | O recorte AST do OS6 precisava receber `incluir_razoes`, que o cartório calcula antes da lavra. A fixture fornece o valor e continua exigindo os dois IDs ordenados e o carimbo. `app/docs/BACKLOG.md:2187`, `app/ponto/services/cartorio.py:1497,1962–1967`, `app/ponto/tests/test_os6_lastro_sem_banco.py:25,39–40`. |
-| C | 4 | O setup de Escala C5 atribuía a `Celula.colaborador`, propriedade que já lê o vínculo configurado pela fixture. Retirei a atribuição redundante. Os quatro casos passaram em memória. `0473b86e3:app/escala/tests/test_escala_nao_descreve_c5_sem_banco.py:30`, `app/escala/tests/test_escala_nao_descreve_c5_sem_banco.py:27`, `app/ponto/tests/test_cadastro_futuro_sem_banco.py:296–298`. |
-| C | 5 | O dublê sem foto do RAMO2 acionava a grade viva e entregava `SimpleNamespace` ao filtro de FK. A fixture passou a fornecer a resposta da grade e conserva as asserções sobre dia, quantidade e totais. Reexecução Django [nao verificado]. `app/escala/services/leitor_celula.py:258–270`, `app/escala/utils.py:1419`, `app/ponto/tests/test_ramo2_heranca_vao.py:739–761,783–791`. |
-| C | 1 | O selo do PDF encontrava `dia_das_batidas` em um comentário da main. O selo migrado verifica pelo AST que o PDF usa as linhas do espelho e que o montador consulta o juiz, conforme L-037. `fe94a5384:app/relatorios/pdf_espelho.py:292–296`, `app/docs/LEIS.md:85`, `app/relatorios/tests/test_pdf_le_o_juiz_do_dia.py:74–106`, `app/ponto/services/espelho.py:460–466`. |
-| C | 5 | Os smokes de Chromium pararam antes da evidência do clique. São três blocos de feriado e dois de pauta lida. As assinaturas têm precedentes no relato. A causa operacional desta execução está [nao verificado]. `app/core/tests/smoke_feriado_chromium.js:30–41`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:90,174`, `app/docs/RELATO.md:612,17584`. |
-
-O **AUS-05** é um achado anterior registrado no inventário. O caso acusa a perda do furo lavrado com pergunta aberta. A confirmação na c23 está [nao verificado]. `app/docs/FILA.md:25`, `app/ponto/tests/test_inventario_ausencia.py:105–111,141–143`.
-
-### RED, mutantes e medidas
-
-- O RED novo `test_RED_resumo_usa_a_data_local_do_instante_do_calendario` falhou com a fonte de `0473b86e3` por `NameError` e passou na c23. O mutante que apaga o import reproduziu o erro. O mutante que troca a data local por `agora.date()` caiu na asserção por consultar 11/11 em vez de 10/11. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:49–74`, `app/ponto/services/espelho.py:10,379`.
-- Nos selos migrados, o OS6 caiu ao apagar a atribuição de `chamados_acusadores`. O E5 caiu ao retirar cada argumento novo, um por vez. O PDF caiu tanto ao trocar a consulta do montador por `{}` quanto ao trocar `_tela['dias']` por `()`. Os três ensaios passaram com as fontes da c23 em memória. `app/ponto/tests/test_os6_lastro_sem_banco.py:39`, `app/ponto/tests/test_e5_evento_mantem_o_gravado.py:115`, `app/relatorios/tests/test_pdf_le_o_juiz_do_dia.py:82–96`.
-- A função real do selo mediu **9 pareadores e 75 derivações de dia**. A1=6, A2=15, B1=72, B2=191. O censo mediu os endereços B1 do espelho em `1058,1077`, e os quatro testes da catraca passaram. As medidas SQL ficam [nao verificado]. `app/core/medida_turno_do_par.py:446`, `app/core/tests/test_medida_turno_do_par.py:320,511–513,553–577`, `app/core/tests/test_selo_performance.py:409–422`.
-
-### Execução pendente
-
-A rodada focada passou **31/31** em memória. A rodada mais ampla executou 55 casos e encontrou dois erros de ambiente nos testes de renderização que importam `django.template`. O runner Django dos sete módulos parou em `No module named 'django.core'`, antes de carregar a suíte. A execução e a certificação desses módulos ficam com a sessão e o verificador. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:649–683`, `app/manage.py:11`.
-
-```text
-ponto.tests.test_bateria_bo0611_05_ferias_desligado
-ponto.tests.test_dstl1_espelho_le_a_decisao_de_he
-relatorios.tests.test_o197_futuro_nao_e_em_aberto
-ponto.tests.test_feriado_um_juiz_porta
-ponto.tests.test_razao_sobra_leitores
-ponto.tests.test_ramo2_heranca_vao
-ponto.tests.test_cxr_tela_le_o_motor
-```
-
-_10514 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10517 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
