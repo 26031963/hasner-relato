@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 04:37** · publicado em **05/12/2026 04:37** (UTC-3)
+> Ultima resposta processada: **05/12/2026 04:51** · publicado em **05/12/2026 04:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 04:51 · sessao 99b8bcb385ec · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+Terminei a c11 na cópia. O mesmo supra-juiz decide os fechos por cobrança indevida, o cartório consulta a lavra gravada e o evento da folga permanece pendente para fechar o chamado após a virada. [Relatório](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:6)
+
+**47 testes locais passaram.** Os 7 REDs falharam por asserção na base `08f0648e`, e os 31 mutantes falharam por asserção. Os mutantes centrais retiram a consulta do lastro ao CSF, permitem baixar o evento no teto ou removem o savepoint interno do receiver. [RED-CERTO](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:16) · [Matriz](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:67)
+
+A rodada E4A encontrou um erro de importação de `django.db` no H2. A suíte ORM e os efeitos em produção ficam [nao verificado]. A certificação segue com o Code e o opus verificador. [Testes e pendências](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:111) · [Linha LEI-AKITA](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c11.txt:1) [nao verificado]
+
+## 05/12 04:48 · sessao 21487b9c7886 · CRON-15-PRAZO-1212 · verificador · origem=Code
+
+RESUMO: verde | proximo: Code confere o laudo para o pouso | onde: app/core/tests/test_marca_cron15.py:138  
+leis lidas: LEI-AKITA 1–13 (`CLAUDE.md:8`), RED-CERTO (`.claude/skills/codex-e-agentes/SKILL.md:22`), L-074, L-123 e L-126 (`app/docs/LEIS.md:101`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:147`), cura-e-selos (`.claude/skills/cura-e-selos/SKILL.md:31`), suite-e-pistas (`.claude/skills/suite-e-pistas/SKILL.md:38`).
+
+1. **Bloqueio do ver_c4 curado.** Em memória, `no_prazo()` devolveu `True` a 1 ns, 1 µs, 0,238 µs e 0,477 µs antes da virada de Brasília, e `False` na virada exata e 1 ns depois. A varredura de 2.001 instantes consecutivos em ns também passou. O piso inteiro leva os instantes imediatamente anteriores ao segundo `1797130799` e a virada ao segundo `1797130800`. `fromtimestamp()` recebe esse inteiro. Com `−1 ns`, o piso dá `−1 s`, e a sonda também acertou os dois lados de uma meia-noite de Brasília anterior ao epoch. A variante `int(ns / 1_000_000_000)` reprovou a 1 ns da virada. `app/core/tests/marca_cron15.py:55`, `app/core/tests/marca_cron15.py:59`, `app/core/tests/marca_cron15.py:65`, `app/core/tests/test_marca_cron15.py:125`, `app/core/tests/test_marca_cron15.py:138`.
+
+2. **RED e bloqueios anteriores.** Reexecutei os cinco selos com `unittest.TestCase` no lugar de `SimpleTestCase`. A c5 passou. A conversão da c4 reproduziu três falhas de borda, a 1 ns, 0,238 µs e 0,477 µs. O mutante **11/12** deu 8 falhas, incluindo a igualdade literal e a recusa dos quatro instantes válidos. O **13/12** deu 4, incluindo a igualdade literal e a aceitação indevida da meia-noite. O **`round`** deu 4, todas por recusar instantes ainda válidos. Todos tiveram zero erros. O fuso do ver_c1 segue coberto pelos casos em UTC, Brasília e Tóquio. Retirar o fuso explícito causou 5 falhas. O import fez zero consultas ao relógio, e a mesma instância decorada passou de falha esperada a falha comum na virada. `app/core/tests/test_marca_cron15.py:102`, `app/core/tests/test_marca_cron15.py:104`, `app/core/tests/test_marca_cron15.py:115`, `app/core/tests/test_marca_cron15.py:119`, `app/core/tests/test_marca_cron15.py:138`, `app/core/tests/test_marca_cron15.py:140`.
+
+3. **Escopo e identidade.** Os dois blobs da cópia e os dois da base reconstruída em memória batem com os quatro índices do diff. A única prorrogação é de **04/12 para 12/12/2026 às 23:59**, vinculada a `CRON-15-SOMBRA-CABE` e `SOMBRA-DA-VIRADA`, com novo aval exigido para outra. As mudanças de código tratam da leitura do dia e da avaliação da marca na execução, com seus testes e textos. O censo encontrou exatamente os 15 nomes, e o diff preserva lista, tripwire, corredor, item de fila e os demais leitores. A sonda confirmou que um teste marcado que passa antes do vencimento ainda gera `unexpected success`. Zero `try/except` novos. O SHA da execução coincide com o solicitado no anexo. A identidade Git local do commit e seu parentesco ficam [nao verificado]. `delta.diff:2`, `delta.diff:35`, `delta.diff:40`, `delta.diff:87`, `app/core/tests/marca_cron15.py:8`, `app/core/tests/marca_cron15.py:12`, `app/core/tests/marca_cron15.py:30`, `app/core/tests/marca_cron15.py:79`, `app/core/tests/test_marca_cron15.py:51`, `inteira_resumo.txt:2`, `inteira_resumo.txt:3`.
+
+4. **Leitores coerentes.** `no_prazo()` é o único leitor direto de `hoje_do_prazo()` e aceita data injetada sem consultar o relógio. O descritor e o `install` usam essa mesma decisão. Com crontab fabricado, o `install` preservou a linha a 1 ns da virada, mostrou `2026-12-12` no aviso e propagou `CronNaoCabe` de `sombra.sh` na meia-noite. Os nove testes do render do `install` passaram em memória. O `check` segue pelo render comum, que levantou `CronNaoCabe` com os 5.188 s da cópia. O BACKLOG e os comentários de importação ainda citam 13/11, em texto fora do caminho executável. `app/core/tests/marca_cron15.py:63`, `app/core/tests/marca_cron15.py:82`, `app/core/management/commands/crons.py:49`, `app/core/management/commands/crons.py:97`, `app/core/management/commands/crons.py:119`, `app/core/tests/test_crons_marca_cobre_install.py:94`, `bin/crons.sh:23`, `bin/crons.sh:27`, `app/config/crons_duracao.json:78`, `app/config/crons.py:271`, `app/docs/BACKLOG.md:869`, `app/chamados/tests/test_contract_crons.py:16`, `app/chamados/tests/test_cron_longo_sai_da_medida.py:27`, `app/core/tests/test_contract_crons_duracao_horario.py:11`.
+
+5. **Inteira informada.** `pista3`, job `1205042911_d237a304`, SHA `d237a304609678ef40cfca4d75185bc48d11e5fb` na rota e no ambiente. `Ran 18988 tests in 866.075s`, `OK (skipped=95, expected failures=43)`, `rc=0` e `CronNaoCabe: 0`. A certificação formal e o resultado individual dos 15 ficam [nao verificado]. `inteira_resumo.txt:1`, `inteira_resumo.txt:2`, `inteira_resumo.txt:3`, `inteira_resumo.txt:4`, `inteira_resumo.txt:5`, `inteira_resumo.txt:6`, `inteira_resumo.txt:7`, `bin/pista_certifica.sh:105`, `bin/pista_certifica.sh:114`.
 
 ## 05/12 04:37 · sessao decf92a8bcb4 · SUITE-POR-IMPACTO · construtor · origem=Code
 
@@ -414,37 +437,4 @@ A c10 está aplicada na cópia, com o [relato e o censo de leitores](/home/ronal
 
 Os recortes rodaram sem banco. Inteira c10, ORM e identidade Git do hash informado [nao verificado]. A inteira fica com o Code após a cura da CRON-15, e o B3 depende do APROVA do opus final. [Limites da verificação](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:20)
 
-## 05/12 02:59 · sessao 2c47018cedab · SUITE-POR-IMPACTO · construtor · origem=Code
-
-RESUMO: bloqueia 2 | proximo: sessão rodar os selos pétreos e efetuar o commit | onde: bin/tests/test_suite_rota_pista.sh:158
-
-Implementei a c14 na cópia. **Os 106 testes de impacto passaram.** O relato registra a saída final, os REDs contra `a835fa5c1` e `83ffd597b` e a queda dos 14 mutantes. [r.md](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:12)
-
-A suíte voltou a abrir o destino original de `VOLTA_PORQUE`, repassar o diagnóstico do seletor e preservar o valor exportado pelo chamador. O fechamento usa um prazo único. O escritor registra `inteira` somente com `Found` e `Ran` únicos, contagens compatíveis, `OK` e rc 0. O ESTADO preserva o escopo legado e informa as linhas inválidas sem perder as duas janelas. [suite.sh](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite.sh:206) · [Escritor](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite_impacto_recibo.py:112) · [ESTADO](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite_impacto_estado.py:42) [nao verificado]
-
-Caíram os mutantes que desviavam o seletor para `/dev/null`, liam o motivo antes da rota, sobrescreviam o valor exportado, expandiam `EPOCHREALTIME` e abriam um escritor por tentativa. Também caíram os que trocavam o argv observado pelo pedido, removiam `Found/Ran/OK`, aceitavam aliases, deixavam linha parcial, escreviam após o prazo ou aguardavam o lock sem alarme. No leitor, caíram os que contavam o aviso como prova, descartavam as duas janelas por uma linha inválida ou ignoravam o escopo legado. [Matriz dos REDs e mutantes](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:16) [nao verificado]
-
-Os dois selos pétreos passaram no `bash -n`. A execução integral ficou bloqueada porque as fixtures criam `.git` e commits. O commit da c14 ficou pendente pela mesma restrição, com a mensagem LEI-AKITA preparada. A suíte inteira e o efeito em volta real seguem [nao verificado]. [Pendências](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:32) · [msg_c14.txt](/home/ronald/wt-codex-suite-por-impacto-231722/app/msg_c14.txt:7) [nao verificado]
-
-## 05/12 02:59 · sessao 3636b2589377 · E4B-SCA-25-COBRANCA-INDEVIDA · leitura · origem=Code
-
-RESUMO: bloqueia 4 | proximo: corrigir os quatro testes e registros na c10 e rodar a inteira após a cura da CRON-15 | onde: app/ponto/services/cartorio.py:1956  
-leis lidas: L-003 (medir na fonte), L-007 (escritor único), L-062 (prazo e tripwire), L-070 (selo anti-vacuidade), L-074 (veredito da suíte) e cláusula pétrea. `app/docs/LEIS.md:61,65,96,97,101`, `CLAUDE.md:239`
-
-Os quatro vermelhos da obra vêm de mudanças da c9. A comparação foi direta entre os arquivos das cópias locais `86e8c274b` e `7d6ac398e`, pois a cópia não traz metadados Git. `git log` e identidade com `main` [nao verificado]. As curas abaixo atingem testes e registros em `app/`, todos fora da lista fechada/pétrea. `CLAUDE.md:240–244`, `bin/codex_pergunta.sh:278–287`
-
-**(a) OS6 — defeito do recorte AST do teste.** O teste exige que a lavra grave `chamados_acusadores=[41, 42]` na ata e entregue o retorno da lavra a `carimbar`. Ele executa isoladamente `laco.body[-1]`. Na c9 esse bloco passou a ler `_legadas` depois do carimbo. O corpo real inicializa a variável, mas o ambiente isolado não a fornece, então o `NameError` ocorre antes das asserções. `app/ponto/tests/test_os6_lastro_sem_banco.py:19–41`, `app/ponto/services/cartorio.py:1573,1925–1931,1953–1959`  
-**Cura na origem.** Em `app/ponto/tests/test_os6_lastro_sem_banco.py:23`, localizar o bloco pela chamada a `cel.lavrar_veredito` e fornecer `_legadas=[]` para o cenário sem cobrança legada.
-
-**(b) Catraca do turno do par — registro B1 desatualizado.** A catraca exige igualdade entre as linhas congeladas e o censo da árvore atual. Em `_julgar_colab_corpo`, as mesmas expressões de adesão e recorte de batidas passaram de `[1240, 1397]` para `[1252, 1411]`. A extração de `_fechar_csf` e a inclusão de `_csf_apos_lavra` explicam o deslocamento. `app/core/tests/test_medida_turno_do_par.py:317–322,569–573`, `app/ponto/services/cartorio.py:1022,1187–1202,1252,1405,1411`  
-**Cura na origem.** Registrar `[1252, 1411]` na entrada B1 de `_julgar_colab_corpo` em `app/core/tests/test_medida_turno_do_par.py:322`, no mesmo commit da mudança que desloca as linhas.
-
-**(c) D2 — mutante perdeu o alvo.** O selo exige cinco fechos nomeados e limita a rejeição direta a `_fech` e `_porm`. O mutante procurava `if _rec:` na c8 para inserir uma terceira chamada. Na c9 o CSF foi extraído para `_fechar_csf`, com sucesso em `if _retratar(...)` e agregação em `if fechados:`. A busca por `_rec` faz zero inserções e `_veredito` aceita a árvore, daí o `AssertionError not raised`. A rejeição do CSF continua na porta canônica. `app/ponto/tests/test_dst_l2_jz1_rejeita_justificativa.py:414–422,458–465,483–490`, `app/ponto/services/cartorio.py:1187–1202`, `app/chamados/reconciliador.py:555–557,605–618`  
-**Cura na origem.** Em `app/ponto/tests/test_dst_l2_jz1_rejeita_justificativa.py:483`, exigir um único ramo de sucesso de `_retratar` dentro de `_fechar_csf`, inserir nele a rejeição direta e conservar a exigência de que `_veredito` derrube o mutante.
-
-**(d) E4B C12 — identidade congelada de S36 sobrescrita.** O selo confere função, linha e texto da chamada na base c11. A linha congelada `1545` de `_julgar_colab_corpo` contém `x.reconciliar()`. A c9 preservou `linha_base` e declarou `funcao_base`, mas mudou `original` para `ch.reconciliar()` ao mover o sítio atual para `_fechar_csf`. A divergência é de texto, com a linha congelada ainda correta. `app/chamados/tests/test_e4b_c12_base_sitio_mudou.py:25–34`, `app/chamados/tests/e4b_c12_base.json:24`, `app/chamados/tests/e4b_c12_sitios.json:286–292`, `app/ponto/services/cartorio.py:1196`  
-**Cura na origem.** Restaurar `original: "x.reconciliar()"` no manifesto `app/chamados/tests/e4b_c12_sitios.json:290` e declarar `ch.reconciliar()` em campo próprio para a reversão na fonte atual, usado pelos dois enxertos em `app/chamados/tests/e4b_c12_verificar.py:129,135`.
-
-**CRON-15 — 15 de 15 confirmados, todos independentes da c9.** Os 15 nomes do anexo coincidem exatamente com `MARCADOS` e com os 15 decoradores. O prazo inclusivo era **04/12/2026**. No dia 05/12 o decorador entrega o teste cru. Todos os tracebacks chegam ao mesmo `raise`: `sombra.sh` tem 5.188 s medidos, arredondados para 87 min. Com vizinho às 05:25 e tolerância de 2 min, teria de começar às 03:56, antes do piso de 04:05. A configuração, a medição, a marca e os testes marcados são idênticos nas cópias c8 e c9. A cópia c9 ainda contém o prazo de 04/12. O estado de `CRON-15-PRAZO-1212` fora da cópia é [nao verificado]. `app/core/tests/marca_cron15.py:27,32–65`, `app/core/tests/test_marca_cron15.py:48–50,73–87`, `app/config/crons_duracao.json:78`, `app/config/crons.py:94,182–183,219,259–277,350`
-
-_10588 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10590 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
