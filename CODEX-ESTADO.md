@@ -1,7 +1,324 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 19:42** · publicado em **05/12/2026 19:47** (UTC-3)
+> Ultima resposta processada: **05/12/2026 19:51** · publicado em **05/12/2026 19:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 19:51 · sessao 73822177505f · BECO-FIO-FECHADO-CELULA-ABERTA · leitura · origem=Code
+
+RESUMO: achado | proximo: rodar a sonda c67 e provar a causa das 18 celulas | onde: app/docs/RELATO.md:123
+leis lidas: contrato O66 (`app/docs/PROMPTS.md:158`), LEI-AKITA 1–5 e 7–9 (`CLAUDE.md:11–23`, `CLAUDE.md:26–32`), L-002 e L-003 (`app/docs/LEIS.md:60–61`), mão única (`CLAUDE.md:152–160`).
+
+## Leitura
+
+Na comp 12, a c66 encontrou **18 células `furo` sem rota**. Emp 2 teve **8/744**, sete do col970 e uma do col354. Emp 3 teve **0/105**. Emp 4 teve **10/31**, todas do col510. O caso do col246 que provou o caminho `cobrar` tinha veredito `cobranca_indevida`, fora do universo estrito `furo`/`cobrado`. As causas dos 18 casos e o resultado da comp 11 ficam **[nao verificado]**. (`app/docs/RELATO.md:123`, `app/chamados/services/furo_sem_canal.py:39–41`)
+
+| Colab | Hipótese a testar | Evidência que decide |
+|---|---|---|
+| **970** | **Canal ausente ou suprimido na emissão.** Testar se os sete dias compartilham um veto ou a regra de parcial que encaminha o dia à lista do admin. **[nao verificado]** | Cruzar `parcial_so_lista`, `veto_regua`, `motivos_ata`, `motivos_a_perguntar`, chamados ligados e porta publicada. O cartório aplica a guarda de parcial à emissão e a fábrica usa a mesma guarda. (`app/ponto/services/cartorio.py:417–448`, `app/ponto/services/cartorio.py:1803–1817`, `app/chamados/services/fabrica_da_celula.py:119–125`) |
+| **354** | **Chamado encerrado ou veredito lavrado desatualizado.** Testar os dois caminhos na célula `148396`. **[nao verificado]** | Confrontar os códigos do cartório em seco com veredito, protestos, lâmpadas, `resolvido_em` e a recusa de reabertura. O supra-juiz distingue `FURO_COM_COBRANCA_MORTA` de `FURO_SEM_COBRANCA`, e o modelo mapeia ambos para `furo`. (`app/ponto/supra_juiz.py:373–383`, `app/escala/models.py:1623`, `app/chamados/models.py:1403–1428`) |
+| **510** | **Pergunta carimbada ou disputa fechada.** Testar se as dez células compartilham uma disputa fechada ou uma via de materialização que deixou pergunta viva sem publicação. **[nao verificado]** | Cruzar `viva_c6`, `materializada_em`, `validada_em`, disputa, credor e partição do app. Uma pergunta viva pode ir ao histórico quando sua disputa está fechada. (`app/chamados/services/pergunta_no_app.py:106–118`, `app/chamados/services/relavra_via.py:187–207`, `app/chamados/services/disputa_emissao.py:1930–1958`) |
+
+A sonda deixa a atribuição por célula para a leitura da saída. `cobrar` no mapa de verbos, chamado vivo na fila, instâncias sem ação e rota vazia reproduzem os sinais do col246. `nao_sei` com rota vazia entra no numerador O66 mesmo quando o fio diverge de `nada`. Uma rota presente na tarefa e ausente no retrato gravado aponta para a projeção do retrato. Se a tarefa também estiver sem rota, atualizar o retrato sozinho não fecha o RED. `OUTRO` tem sinais próprios, como `ata_sem_lampadas`, `competencia_trancada`, `fora_vinculo` ou marco ainda pendente. Ocultação efetiva na interface e necessidade de regra nova **[nao verificado]**. (`app/docs/RELATO.md:121–123`, `app/chamados/services/tarefa_do_dia.py:226–256`, `app/chamados/services/tarefa_do_dia.py:299–325`, `app/chamados/services/tarefa_do_dia.py:832–889`, `app/chamados/services/furo_sem_canal.py:96–110`, `app/folha/retrato_folha.py:1270–1288`)
+
+## Portas existentes e dinheiro
+
+- **Chamado encerrado com pergunta viva sem resposta.** A porta é `reabrir_credor_de_pergunta_viva`. A sonda consulta `executar=False` e imprime o plano ou a recusa. O ato muda o estado do chamado, limpa os carimbos de encerramento e pode ressuscitar perguntas. O signal da transição pode rejulgar a célula, por isso o efeito indireto entra no DIFF. (`app/chamados/services/disputa_emissao.py:1930–1996`, `app/chamados/models.py:1505–1520`, `app/chamados/signals.py:196–224`)
+- **Carimbo sem lastro ou disputa fechada.** `desfazer_carimbo_sem_lastro` é a porta quando a pergunta é elegível e o C6 a dá viva. Escreve `via_resolucao`, `materializada_em` e `materializada_por`, e pode reabrir a disputa pela porta existente. A fábrica do julgamento usa a variante restrita a disputa aberta. Se a leitura mostrar validação legítima aguardando efeito, a porta é `materializar_perguntas_validadas_da_disputa`, que pode criar `Batida` ou `Ausencia`. (`app/chamados/services/relavra_via.py:171–207`, `app/chamados/services/relavra_via.py:233–262`, `app/chamados/models.py:3797–3807`, `app/chamados/models.py:2572–2591`, `app/chamados/services/fabrica_da_celula.py:191–219`, `app/chamados/services/materializacao.py:2345–2363`)
+- **Canal que faltou na origem.** Para motivo devido ainda sem pergunta, a porta é `perguntar_pela_celula`. Para `FURO_SEM_COBRANCA`, `FURO_COM_COBRANCA_MORTA` ou `FURO_PARCIAL` elegível, o cartório usa o emissor existente e suas guardas. Se o problema for só o retrato gravado, com a rota atual já presente, a porta de projeção é `lavrar_retrato_folha` na competência autorizada. O cartório pode alterar `veredito`, `protestos` e `ata`, dos quais depende a retenção. A relavratura do retrato escreve `linhas` e `lavrado_em`. (`app/chamados/services/fabrica_da_celula.py:178–220`, `app/ponto/services/cartorio.py:1793–1835`, `app/ponto/services/cartorio.py:1867–1887`, `app/ponto/services/cartorio.py:971–980`, `app/folha/export.py:1366–1373`, `app/folha/management/commands/lavrar_retrato_folha.py:72–79`)
+
+**Dinheiro nos três colabs [nao verificado].** O DIFF da porta confirmada precisa comparar, por colaborador, entrada ou retenção no TXT e os campos de `DiaPago` e `FechamentoMensal` que podem reagir ao efeito: `minutos_abonados`, `minutos_previstos`, `minutos_realizados`, `horas_trabalhadas`, `horas_falta`, `horas_atraso`, `horas_saida_antecipada`, `horas_intra_indenizada`, `horas_extras_*`, `horas_folga_trabalhada`, `horas_noturnas`, DSR e `saldo_banco_horas`. A rubrica 8069 usa atraso mais saída antecipada. O RED é `celula_furo_sem_canal = 0` nas duas competências, com reversão antes, DIFF por colab de dinheiro e opus final. (`app/ponto/models.py:328–354`, `app/ponto/models.py:415–471`, `app/folha/export.py:453–466`, `app/folha/export.py:1084–1091`, `app/ponto/services/diff_frota.py:1–22`, `app/chamados/services/furo_sem_canal.py:105–112`, `CLAUDE.md:152–160`)
+
+## Sonda c67
+
+`o66_canonico` chama `medir(mes, ano, agora=...)` para 11 e 12. A função mede todas as empresas ativas e limita a amostra a 20. O recorte por empresa mantém `o66_competencia_corrente` e `acusadoras_competencia_aberta` da c66, com os pares completos também em `ids_sem_rota`. O rótulo `o66_competencia_corrente` é preservado na comp 11 para comparação com a c66, e o campo `competencia` identifica o mês consultado. `fora_contrato_o66` expõe `nunca_bateu` e `discordante` inclusive se estiverem fora do recorte aberto. As duas janelas são consultadas no mesmo instante de execução, sobre o estado disponível nesse instante. (`app/chamados/services/furo_sem_canal.py:44–89`, `app/chamados/services/furo_sem_canal.py:90–123`, `app/ponto/janelas.py:65–74`, `app/docs/RELATO.md:123`, `app/chamados/services/tarefa_do_dia.py:556–565`)
+
+A sonda está abaixo como conteúdo do `r.md`, entregue em texto para respeitar a volta só leitura. Execução ORM, resultado novo e identidade do hash da cópia **[nao verificado]**. Os modos de consulta usados pelo cartório e pela reabertura constam das portas existentes. (`app/ponto/management/commands/processar_cartorio.py:23–29`, `app/ponto/services/cartorio.py:1121–1127`, `app/chamados/services/disputa_emissao.py:1930–1941`)
+
+```python
+from collections import Counter
+from datetime import date
+import json
+import logging
+
+from django.db import connection
+from django.db.models import Q
+from django.utils import timezone
+
+from chamados.catalogo.motor import VIVOS
+from chamados.juizes import (
+    FIO_SEM_PORTA, alimentar_fila, dia_do_fato, dia_em_competencia_trancada,
+    dia_sem_trabalho, dias_trancados, fato_do_marco_no_espelho, fio_vivo,
+    pergunta_respondida, pergunta_viva,
+)
+from chamados.models import ChamadoColaborador, DecisaoPergunta, PerguntaDisputa
+from chamados.reconciliador import _absolvido_pela_celula, qs_perguntas_absolviveis
+from chamados.services.disputa_emissao import (
+    motivo_fora_da_fabrica, reabrir_credor_de_pergunta_viva,
+)
+from chamados.services.fabrica_da_celula import (
+    motivos_a_perguntar, motivos_pela_ata, vencidos_no_instante,
+)
+from chamados.services.fio import chamado_que_lista
+from chamados.services.furo_sem_canal import CHAVE, VEREDITOS_QUE_COBRAM, medir
+from chamados.services.pergunta_no_app import consulta_do_app
+from chamados.services.relavra_via import q_carimbo_desfazivel
+from chamados.services.tarefa_do_dia import (
+    carga_da_tarefa, porta_da_tarefa, tarefa_do_dia,
+)
+from colaboradores.models import Colaborador, Empresa
+from colaboradores.services.calendario import resolver_dia_oferecido_nas_datas
+from escala.models import CelulaDia
+from folha.export import competencia_fechada_para_celula, motivos_retencao_celula
+from folha.fora_da_folha import _fio_da_porta
+from folha.models import RetratoFolha
+from folha.retrato_folha import (
+    dono_da_linha, fio_da_linha, linha_do_colab, montar_linhas, portas_da_linha,
+)
+from ponto.janelas import janela_fechamento
+from ponto.management.commands.detectar_ausencias import Command as Emissor
+from ponto.marcos import celula_veta_cobranca
+from ponto.services import cartorio, lastro
+from ponto.services.furos_vetados import motivo_do_veto, vinculo_do_emissor
+from ponto.status_dia import status_do_dia_lavrado
+
+
+ANO = 2026
+EMPRESAS = (2, 3, 4)
+FORA_CONTRATO = ("nunca_bateu", "discordante")
+JANELAS_ANEXO = {
+    11: (date(2026, 10, 21), date(2026, 11, 20)),
+    12: (date(2026, 11, 21), date(2026, 12, 20)),
+}
+ALVOS = {
+    (2, 970): (147016, 147018, 147020, 147022, 147024, 147026, 147028),
+    (2, 354): (148396,),
+    (4, 510): (
+        158198, 158199, 158200, 158201, 158202,
+        158205, 158206, 158207, 158208, 158209,
+    ),
+}
+IDS_ALVO = {pk for ids in ALVOS.values() for pk in ids}
+
+
+def emitir(secao, **dados):
+    print(json.dumps(dict(secao=secao, **dados), default=str, sort_keys=True))
+
+
+def instante(valor):
+    return timezone.localtime(valor).isoformat() if valor is not None else None
+
+
+def resumo_censo(secao, emp, mes, janela, registros, classes, *, com_total=True):
+    rotulos = (*classes, "total") if com_total else classes
+    for classe in rotulos:
+        linhas = [r for r in registros if classe == "total" or r[2] == classe]
+        ninguem = [(pk, cid) for pk, cid, _, fio, _ in linhas if fio == FIO_SEM_PORTA]
+        sem_rota = [(pk, cid) for pk, cid, _, _, rota in linhas if not rota]
+        emitir(
+            secao, ano=ANO, competencia=mes, empresa=emp.pk, ativa=emp.ativa,
+            janela=janela, classe=classe, universo=len(linhas),
+            esperado=None if secao == "fora_contrato_o66" else 0,
+            por_fio=dict(Counter(r[3] for r in linhas)),
+            ninguem=len(ninguem), ids_ninguem=ninguem,
+            sem_rota=len(sem_rota), ids_sem_rota=sem_rota,
+        )
+
+
+def censo(mes, empresas, agora):
+    oficial = medir(mes, ANO, agora=agora)
+    emitir("o66_canonico", ano=ANO, competencia=mes, contador=CHAVE, **oficial)
+    tarefas_alvo, sem_rota, universo = {}, set(), 0
+    for eid in EMPRESAS:
+        emp = empresas.get(eid)
+        if emp is None:
+            emitir("empresa_ausente", ano=ANO, competencia=mes, empresa=eid)
+            continue
+
+        ini, fim = janela = janela_fechamento(mes, ANO, emp)
+        trancada = dia_em_competencia_trancada(emp, fim)
+        emitir(
+            "janela", ano=ANO, competencia=mes, empresa=eid, janela=janela,
+            janela_anexo=JANELAS_ANEXO[mes], trancada=trancada,
+        )
+        alvos = list(CelulaDia.objects.filter(
+            colaborador__empresa_id=eid, data__range=janela,
+            veredito__in=CelulaDia.VEREDITOS_ACUSAM,
+        ).order_by("pk").values_list("pk", "colaborador_id", "data", "veredito"))
+        colabs = Colaborador.objects.select_related("empresa").in_bulk({r[1] for r in alvos})
+        abertos = {
+            cid for cid in colabs
+            if not trancada and not competencia_fechada_para_celula(eid, mes, ANO, cid)
+        }
+        carga = carga_da_tarefa(list(colabs.values()), ini, fim, agora) if alvos else None
+        o66, acusadoras_abertas, fora = [], [], []
+        for pk, cid, dia, classe in alvos:
+            tarefa = carga.tarefa(colabs[cid], dia)
+            porta = porta_da_tarefa(tarefa)
+            rota = (porta or {}).get("rota")
+            linha = (pk, cid, classe, _fio_da_porta(porta), rota)
+            if emp.ativa and classe in VEREDITOS_QUE_COBRAM:
+                o66.append(linha)
+                if not rota:
+                    sem_rota.add((pk, cid))
+            if cid in abertos:
+                acusadoras_abertas.append(linha)
+            if classe in FORA_CONTRATO:
+                fora.append(linha)
+            if mes == 12 and pk in IDS_ALVO:
+                tarefas_alvo[pk] = (tarefa, porta, carga)
+
+        universo += len(o66)
+        resumo_censo("o66_competencia_corrente", emp, mes, janela, o66, VEREDITOS_QUE_COBRAM)
+        resumo_censo(
+            "acusadoras_competencia_aberta", emp, mes, janela,
+            acusadoras_abertas, CelulaDia.VEREDITOS_ACUSAM,
+        )
+        resumo_censo("fora_contrato_o66", emp, mes, janela, fora, FORA_CONTRATO, com_total=False)
+
+    outras_ativas = list(Empresa.objects.filter(ativa=True).exclude(
+        pk__in=EMPRESAS,
+    ).order_by("pk").values_list("pk", flat=True))
+    amostra_recorte = {
+        (r["celula"], r["colaborador"])
+        for r in oficial["amostra"]
+        if Colaborador.objects.filter(pk=r["colaborador"], empresa_id__in=EMPRESAS).exists()
+    }
+    emitir(
+        "conferencia_o66", ano=ANO, competencia=mes, outras_empresas_ativas=outras_ativas,
+        universo_recorte=universo, sem_rota_recorte=len(sem_rota),
+        ids_amostra_canonica_ausentes_no_recorte=sorted(amostra_recorte - sem_rota),
+        totais_conferem=None if outras_ativas else (
+            universo == oficial.get("universo", 0) and len(sem_rota) == oficial["total"]
+        ),
+    )
+    return tarefas_alvo, sem_rota
+
+
+def retrato_resumo(linha, hoje):
+    if linha is None:
+        return None
+    return dict(
+        status=linha["status"], motivo=linha.get("motivo"),
+        classes=linha.get("motivos_por_dia"), datas=linha.get("datas"),
+        fio_gravado=linha.get("dono"), fio=fio_da_linha(linha),
+        dono=dono_da_linha(linha, hoje=hoje),
+        acoes=[a["acao"] for a in (linha.get("acoes") or ())],
+        n_portas=len(portas_da_linha(linha, somente_com_destino=True)),
+        dias_sem_porta=linha.get("dias_sem_porta"),
+        dias_sem_leitura=linha.get("dias_sem_leitura"),
+    )
+
+
+def ler_fios(col, cel, tarefa, porta, chamados, no_cartorio, fila, app, agora, hoje, chave):
+    dia = cel.data
+    acusadores = (cel.ata or {}).get("chamados_acusadores") or ()
+    ids_ch = set(no_cartorio) | set(acusadores) | set(tarefa["verbos"])
+    ids_ch.update((porta or {}).get("fila") or ())
+    ids_ch.update(ch.pk for ch, forte in chamados if ch.celula_id == cel.pk or forte == dia)
+    ids_inst = {i["pergunta_id"] for i in tarefa["instancias"] if i["pergunta_id"] is not None}
+
+    alvo = Q(data_evento=dia) | Q(celula_id=cel.pk) | Q(pk__in=ids_inst)
+    alvo |= Q(chamado_destino_id__in=ids_ch)
+    alvo |= Q(
+        disputa__chamado_id__in=ids_ch, data_evento__isnull=True,
+        celula__isnull=True, conversa=False,
+    )
+    qs = PerguntaDisputa.objects.filter(alvo, disputa__colaborador_id=col.pk)
+    perguntas = list(qs.select_related(
+        "disputa__colaborador__empresa", "celula", "chamado_destino",
+    ).prefetch_related("decisoes").order_by("pk"))
+    ids_p = {p.pk for p in perguntas}
+    desfaziveis = set(qs.filter(q_carimbo_desfazivel()).values_list("pk", flat=True))
+    candidatas_e2 = qs_perguntas_absolviveis(col, agora=agora).filter(pk__in=ids_p)
+    emitir(
+        "perguntas", **chave,
+        app={k: sorted(ids_p & ids) for k, ids in app.items()},
+        e2_candidatas=sorted(candidatas_e2.values_list("pk", flat=True)),
+    )
+
+    disputas = {}
+    for p in perguntas:
+        d = p.disputa
+        disputas[d.pk] = d
+        ancora = chamado_que_lista(p)
+        ids_ch.update(pk for pk in (ancora, p.chamado_destino_id, d.chamado_id) if pk is not None)
+        ato = DecisaoPergunta.composta(p, agora=agora)
+        emitir(
+            "pergunta", **chave, id=p.pk, disputa=d.pk, celula_da_pergunta=p.celula_id,
+            ancora=ancora, destino=p.chamado_destino_id, pai=d.chamado_id,
+            data_evento=p.data_evento, conversa=p.conversa, motivo=p.motivo,
+            viva_c6=pergunta_viva(p, hoje=hoje, agora=agora),
+            fato_no_espelho=fato_do_marco_no_espelho(p),
+            respondida=pergunta_respondida(ato), via=ato.via_resolucao,
+            validada_em=instante(ato.validada_em),
+            validada_em_coluna=instante(p.validada_em),
+            materializada_em=instante(ato.materializada_em),
+            elegivel_descarimbo=p.pk in desfaziveis,
+            plano_reabrir_credor=reabrir_credor_de_pergunta_viva(
+                p, hoje=hoje, agora=agora, executar=False,
+            ),
+        )
+
+    for d in disputas.values():
+        ps = list(d.perguntas.all().prefetch_related("decisoes"))
+        emitir(
+            "disputa", **chave, id=d.pk, chamado=d.chamado_id,
+            fechada_em=instante(d.fechada_em), motivo_fechamento=d.motivo_fechamento,
+            fio_vivo=fio_vivo(ps, hoje=hoje, agora=agora),
+            pode_fechar_c7=d.pode_fechar(perguntas=ps, agora=agora),
+        )
+
+    ligados = [(ch, forte) for ch, forte in chamados if ch.pk in ids_ch]
+    emitir(
+        "vinculos", **chave, chamados=[ch.pk for ch, _ in ligados],
+        ids_referidos_fora_dos_chamados_do_colab=sorted(ids_ch - {ch.pk for ch, _ in ligados}),
+        perguntas=sorted(ids_p), disputas=sorted(disputas),
+    )
+    for ch, forte in ligados:
+        emitir(
+            "chamado", **chave, id=ch.pk, celula_do_chamado=ch.celula_id,
+            dia_forte=forte, no_cartorio=ch.pk in no_cartorio, modulo=ch.modulo_origem,
+            status=ch.status_local, vivo=ch.status_local in VIVOS, via=ch.via_encerramento,
+            resolvido_em=instante(ch.resolvido_em), silenciado_ate=instante(ch.silenciado_ate),
+            na_fila=ch.pk in fila["fila_ids"], verbo=fila["verbo"].get(ch.pk),
+            fio_vivo=fio_vivo(ch.perguntas_que_resolvem.all(), hoje=hoje, agora=agora),
+            marcos_acesos=lastro.marcos_acesos(ch, cel),
+            marcos_inexistentes=lastro.marcos_inexistentes(ch, cel),
+            e2_absolvido=_absolvido_pela_celula(ch) is not None,
+            fora_da_fabrica=motivo_fora_da_fabrica(ch),
+            premissa_regularizada=ch.premissa_regularizada(para="folha"),
+            gate_premissa=ch._gate_premissa_do_fechamento(registrar=False),
+            recusa_reabrir=ch.recusa_da_reabertura()[0],
+        )
+
+
+def casos_comp12(empresas, tarefas_alvo, agora, hoje):
+    cels = CelulaDia.objects.select_related("colaborador__empresa").in_bulk(IDS_ALVO)
+    fotos = {}
+    for (eid, cid), ids in ALVOS.items():
+        emp = empresas.get(eid)
+        janela = janela_fechamento(12, ANO, emp) if emp is not None else None
+        alvos = []
+        for pk in ids:
+            cel = cels.get(pk)
+            confere = cel is not None and cel.colaborador_id == cid and cel.colaborador.empresa_id == eid
+            na_janela = bool(confere and janela and janela[0] <= cel.data <= janela[1])
+            emitir(
+                "caso", ano=ANO, competencia=12, empresa=eid, colaborador=cid, celula=pk,
+                encontrada=cel is not None, vinculo_confere=confere, na_janela=na_janela,
+                data=cel.data if cel is not None else None, janela=janela,
+            )
+            if na_janela:
+                alvos.append(cel)
+        if not alvos:
+            continue
+
+        ini, fim = janela
+        col = alvos[0].colaborador
+        if eid not in fotos:
+    
+
+[truncado em 20000 de 25500 caracteres]
 
 ## 05/12 19:42 · sessao f3c0b1219d7a · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
 
@@ -1296,23 +1613,4 @@ Há três leituras paralelas de **outros** estados do BACKLOG. `gerar_backlog_to
 
 Os selos de host exercitam a marca em fixtures para o Stop, `OBRA PARADA`, cabeça de raia e frescor da ORDEM VIVA. Foram lidos em código. `bin/tests/test_hook_stop_borda.sh:133–155` · `bin/tests/test_rc_sem_colher_trava_vencida.sh:117–131` · `bin/tests/test_rc_sem_colher.sh:405–419`, `:1175`, `:1262` · `bin/tests/test_raias_viva.sh:55–84`
 
-## 05/12 18:38 · sessao d76d8b87379a · UI-RESCISAO · leitura · origem=Code
-
-RESUMO: achado | proximo: repetir os dois smokes com stdout e stderr completos | onde: app/core/tests/smoke_feriado_chromium.js:58  
-leis lidas: LEI-AKITA 5 (RED evidenciado, CLAUDE.md:22), LEI-AKITA 8 (medição na fonte, CLAUDE.md:29) e LEI-SO-QUANDO-NOVA (CLAUDE.md:180).
-
-### `test_salvar_atestado_como_falta_retira_linha_do_filtro_abona`
-
-**(a) nao toca.** Conferi as rotas de lista, painel e edição (`app/ponto/urls.py:53`, `:72`, `:78`), as views de filtro, painel e gravação (`app/ponto/views.py:2324`, `:2111`, `:2978`) e os templates de lista, formulário e casca (`app/templates/ponto/ausencias.html:1`, `:246`, `app/templates/ponto/partials/painel_ausencia.html:148`, `app/templates/base.html:399`). O GET do smoke renderiza a lista de ausências. A chamada de `calendario.py` a `folha_manda` pertence ao GET do calendário (`app/core/tests/test_smoke_clique_ausencia_efeito.py:115`, `:144`, `app/colaboradores/views.py:2020`, `app/colaboradores/services/calendario.py:722`).
-
-**(b) INSTRUMENTO.** O POST Django já havia passado pelas checagens de HTTP 204 e de gravação como `falta` aprovada. O driver reportou `Invalid InterceptionId.` com `pronto=False`, ainda aguardando o GET. A falha ocorreu na checagem de `motivo`, antes da asserção de retirada da linha do filtro (`app/core/tests/test_smoke_clique_ausencia_efeito.py:138`, `:168`, `:186`, `app/core/tests/smoke_feriado_chromium.js:51`, `:58`, `falhas.txt:8099`). Qual requisição recebeu o ID inválido e o estado da tela após a recarga ficam [nao verificado].
-
-### `test_MORDE_gatilho_ausente`
-
-**(a) Toca.** O GET de calendário do teste chama `contexto_calendario`, que no caminho padrão consulta `folha_manda`. O `anexo.diff` muda a assinatura, a leitura do dia civil e o cálculo do fim do recorte nesse caminho (`app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:633`, `app/colaboradores/views.py:2020`, `app/colaboradores/services/calendario.py:698`, `:722`, hunks `app/relatorios/cartao_pela_celula.py:289`, `:313`, `:380`). O anexo não tem hunks nas URLs e views da ficha, do calendário e do painel, nem nos templates da ficha, da grade, do gatilho e de `base.html` (`app/colaboradores/urls.py:23`, `:48`, `app/colaboradores/views.py:492`, `:1029`, `:2040`, `app/templates/colaboradores/detalhe.html:1`, `app/templates/colaboradores/partials/_calendario_grade.html:97`, `app/templates/ponto/partials/_feriado_vira_trabalho.html:7`, `app/templates/base.html:409`).
-
-**(b) INSTRUMENTO.** A falha registrada é a saída `1` do Node na checagem de `_mede`. A asserção que deveria reconhecer `Gatilho ausente no calendário` só roda depois que `_mede` retorna (`falhas.txt:8140`, `:8152`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:305`, `:574`, `:764`). A causa exata da saída e o resultado da sonda do mutante ficam [nao verificado].
-
-A triagem foi estática. Os smokes escrevem arquivos temporários durante a execução (`app/core/tests/test_smoke_clique_ausencia_efeito.py:152`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:562`). O diff exato usado na `tri_c1w` fica [nao verificado].
-
-_10738 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10739 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
