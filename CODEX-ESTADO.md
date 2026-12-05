@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 22:24** · publicado em **04/12/2026 22:24** (UTC-3)
+> Ultima resposta processada: **04/12/2026 22:30** · publicado em **04/12/2026 22:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 22:30 · sessao ed86803193e4 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
+
+A c29 está na cópia. O selo voltou ao perímetro Chromium/vigia, o `intake` e os 83 caminhos fora do perímetro voltaram à base, e o prompt passou a usar a mesma unidade que o vigia encerra. O inventário tem 46 arquivos de perímetro. [Relato e inventário](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:5) · [Mensagem da c29](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/msg_c29.txt:1) [nao verificado]
+
+Os mutantes foram rejeitados por asserção:
+
+- **Selo.** Ampliar a seleção para toda fonte ou voltar a acusar imports ordinários gerou acusações indevidas. Suprimir reexportações fez o selo perder um lançamento indireto. [RED do selo](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:16)
+- **Restaurações.** Repor a lista de módulos da c28 fez o `intake` rejeitar um destino novo declarado em `INTENCOES`. Repor cada arquivo c28 restaurado, inclusive o `exec` do OS6, quebrou a comparação com a base. [RED das restaurações](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:17)
+- **Prompt e moldes.** Repor `setsid nohup` quebrou a prova da unidade compartilhada. Reintroduzir `exec 8<` em cada molde fez o respectivo teste detectar o descritor aberto. [REDs de host](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:18) [nao verificado]
+- **Vigia.** Apagar o relato da falha em `cgroup.kill` fez o teste detectar o silêncio na abertura e na escrita. Apagar o relato de cada ramo da passada, um por vez, fez falhar o caso correspondente. [REDs do vigia](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:20) [nao verificado]
+
+Passaram 90 testes locais de selo e vigia e 2 testes de host. A verificação local usou `unittest.TestCase` no lugar de `SimpleTestCase` apenas no processo de teste, pois `django.test` estava indisponível. Suite inteira, Chromium/Node, systemd real e aprovação do opus final seguem **[nao verificado]**. [Verificação e pendências](/home/ronald/wt-codex-smoke-chromium-encerra-0-224732/app/r.md:23) [nao verificado]
 
 ## 04/12 22:24 · sessao 6f5c49aad454 · RAMO2-B-EM-TURNO-QUE-CRUZA · construtor · origem=Code
 
@@ -613,14 +626,4 @@ Apliquei as seis curas da c11 na cópia. O C19 recebe o turno julgado como entra
 
 O teste novo passou com a pergunta do turno de 09/11 e o botão na data civil de 10/11. Em memória, reintroduzir `dia_do_turno` na projeção de `validar` e `decidir` derrubou a asserção da chave. Usar a data civil para localizar a pergunta derrubou a asserção do botão. Retirar `usuario=dp` da leitura da foto derrubou a comparação dos dois rótulos. [RED e mutantes](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:20) [nao verificado]
 
-## 04/12 21:12 · sessao 6635ea5583a5 · RAZAO-DA-SOBRA · construtor · origem=Code
-
-Implementei a cura na cópia. A porta mensal declara o efeito por colaborador e dia. A cerca E4B confere o alvo e K6 e chama o mesmo `recalcular_fechamento_mes` dentro do savepoint. Empresa é travada antes de C, e o pós-commit comum segue pelo callback existente. [fechamento.py](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/fechamento.py:2021) · [backfill E4B](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/management/commands/backfill_fio_morto_e4b.py:360) [nao verificado]
-
-Os dois mutantes ficaram vermelhos em memória. Liberar qualquer callback deixou passar o desconhecido que o selo esperava recusar. Enfileirar `_rodar` sem a declaração restaurou o BANG onde o selo esperava `resolvido`. [Selos e mutantes](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/tests/test_e4b_c4v7_memoria.py:523)
-
-O RED ORM foi preservado. A tentativa isolada, a execução com o mutante mensal e as suítes Django pararam na importação de `django.core`. O veredito ORM e os valores monetários seguem **[nao verificado]**. Em memória, a rodada final focada da cerca passou 26 testes. O `unittest` passou 42 casos da RAZAO e 76 dos módulos que tocam `recalcular_por_evento`, com os erros de importação registrados no relatório. [RED ORM](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/tests/test_e4b_c4_orm.py:492) · [Vereditos](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:20) [nao verificado]
-
-Entreguei [msg_c20.txt](/home/ronald/wt-codex-razao-da-sobra-181451/app/msg_c20.txt:1) e [r.md](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:1), com o impacto por leitor e a pendência de certificação pelo Code e pelo opus verificador.
-
-_10470 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10471 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
