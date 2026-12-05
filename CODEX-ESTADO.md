@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 07:52** · publicado em **05/12/2026 07:52** (UTC-3)
+> Ultima resposta processada: **05/12/2026 08:05** · publicado em **05/12/2026 08:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 08:05 · sessao 77f1eb281fe2 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: rodar RED-CERTO e medir os tetos na imagem de teste, copia sem Django | onde: manage.py:11 [nao verificado]
+
+Corrigi o predicado de conversa no juiz. A consulta correlacionada usa `exact` com `OuterRef('pk')`, e a consulta em lote usa `in` com IDs concretos. Ambas consultam origem ou destino pelo mesmo predicado. [ponto/supra_juiz.py:634](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/ponto/supra_juiz.py:634)
+
+Passaram 56 testes sem banco. O RED novo falhou por asserção na base e com o mutante que restaura `in` com `(OuterRef('pk'),)`. A rodada ORM parou no import de Django. O GREEN ORM e as contagens de queries dos tetos seguem [nao verificado]. [r.md:19](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:19) · [r.md:32](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:32) [nao verificado]
+
+Entreguei o [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:1) com as âncoras, os mutantes e os comandos para o Code, e o [msg_c12c.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c12c.txt:1) com a linha LEI-AKITA.
 
 ## 05/12 07:52 · sessao 21d5dec5cece · SUITE-POR-IMPACTO · construtor · origem=Code
 
@@ -471,16 +481,4 @@ As verificações locais deram `Ran 6 — OK` nos testes puros e `Ran 16 — OK`
 
 A suíte Django parou antes da coleta por falta de `django.core`. A integração do PDF e do lote, a contagem SQL do histórico e a igualdade binária do avulso com a base ficam **[nao verificado]**. A sonda em memória confirmou a ordem e os valores das 17 chaves da projeção mensal contra `bdb99948b`. [Resultados](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:30) · [Projeção mensal](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:10)
 
-## 05/12 04:28 · sessao 342c59da741c · CRON-15-PRAZO-1212 · construtor · origem=Code
-
-A c5 usa `time.time_ns()` e aplica o piso em segundos inteiros antes de obter a data em `America/Sao_Paulo`. Os quatro instantes testados antes da virada de 13/12 ficam dentro do prazo. A meia-noite exata fica fora. [Cura](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/core/tests/marca_cron15.py:58) · [Selo](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/core/tests/test_marca_cron15.py:125)
-
-A base falhou por asserção em 1 ns, 0,238 µs e 0,477 µs antes da virada. A c5 passou os cinco testes de prazo. Os três mutantes em memória também falharam por asserção, todos com zero erros. [Saídas e comando reproduzível](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:12) [nao verificado]
-
-- `PRAZO = 11/12/2026` recusou os quatro instantes anteriores à virada. Foram 8 falhas. [Resultado](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:16)
-- `PRAZO = 13/12/2026` aceitou a meia-noite exata. Foram 4 falhas. [Resultado](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:17)
-- `round(time.time_ns() / 1_000_000_000)` no lugar da divisão inteira antecipou o vencimento nos quatro instantes anteriores. Foram 4 falhas. [Resultado](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:18)
-
-Entreguei o diff e o censo de leitores em [r.md](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:88) e a mensagem de commit com `LEI-AKITA` em [msg_c5.txt](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/msg_c5.txt:10). A execução local usou `unittest.TestCase` no lugar de `SimpleTestCase`. Django real, suite inteira da c5 e certificação ficam [nao verificado]. [Escopo da execução](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:22) [nao verificado]
-
-_10605 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10606 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
