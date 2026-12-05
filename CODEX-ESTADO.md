@@ -1,7 +1,24 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 13:38** · publicado em **05/12/2026 13:41** (UTC-3)
+> Ultima resposta processada: **05/12/2026 13:57** · publicado em **05/12/2026 13:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 13:57 · sessao fd5874eea052 · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code roda o recorte c2r2 e confere os mutantes | onde: bin/suite.sh:367  
+leis lidas: V6, LEI1-2611, LEIS-MADRUGADA 1–2, LEI-AKITA, L-126 e demais referências em [r.md](/home/ronald/wt-codex-par-pelo-turno-130937/app/r.md:2).
+
+Corrigi o DNA das fixtures para `HH:MM`, mantive a saída da classe 15 em D+2 com a pausa dentro do previsto e ajustei a classe 12 para que o marco reconheça a ida da pausa. Os dois leitores aceitaram o DNA corrigido e rejeitaram o formato anterior na checagem em memória. [Matriz](/home/ronald/wt-codex-par-pelo-turno-130937/app/ponto/tests/test_par_pelo_turno_matriz.py:457) · [Checagem](/home/ronald/wt-codex-par-pelo-turno-130937/app/recorte_c2r2_estatico.txt:2)
+
+A tabela das **22 classes**, com os motivos observados no anexo, as lacunas e os mutantes propostos, está em [r.md](/home/ronald/wt-codex-par-pelo-turno-130937/app/r.md:14). A mensagem pedida está em [msg_c2r2.txt](/home/ronald/wt-codex-par-pelo-turno-130937/app/msg_c2r2.txt:1).
+
+Comando executado de `app/`:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 ../bin/suite.sh --dir /home/ronald/wt-codex-par-pelo-turno-130937 --only ponto.tests.test_par_pelo_turno_matriz --parallel 1 --seco > recorte_c2r2_seco.txt 2>&1
+```
+
+O modo seco selecionou o módulo e retornou `rc 0`. A execução real usa SSH e grava uma ref Git ou segue por Docker. O total de erros da c2r2, o verde na main e a morte dos mutantes continuam **[nao verificado]**. [Log do recorte seco](/home/ronald/wt-codex-par-pelo-turno-130937/app/recorte_c2r2_seco.txt:1) · [Rota do wrapper](/home/ronald/wt-codex-par-pelo-turno-130937/bin/suite.sh:367) [nao verificado]
 
 ## 05/12 13:38 · sessao 3cdf27a7982b · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -463,80 +480,4 @@ leis lidas: CLAUDE.md:8 (LEI-AKITA), CLAUDE.md:118 (zonas invioláveis), CLAUDE.
 
 Mensagem de commit em [app/msg_c1u.txt](/home/ronald/wt-codex-ui-rescisao-123246/app/msg_c1u.txt:1). [nao verificado]
 
-## 05/12 12:19 · sessao 3f599fea653c · RAMO2-B-EM-TURNO-QUE-CRUZA · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: conferir insumos e código do colab 935 entre a foto e o apply | onde: fatia.out:156  
-leis lidas: L-099 — o estrutural se separa do dado (app/docs/LEIS.md:122)
-
-Usei tolerância absoluta de `0.005`. As referências a `fatia.out` contam o primeiro cabeçalho de colab como linha 1 do anexo colado. `fatia.out:1`
-
-Nos 158 campos numéricos, as duas árvores da sombra coincidem. Em 157 campos, o POS também coincide com a sombra e difere do PRE, o que fecha **A — FM-DEFASADO**. O único **B — POS-FOTO** está listado abaixo. A origem dessa diferença entre a foto e o apply fica [nao verificado]. `fatia.out:1–259`
-
-### Contagem por empresa
-
-Cada célula de classe mostra **campos / colabs com pelo menos um campo da classe**. Um colab pode aparecer em mais de uma classe. `fatia.out:1–259`
-
-| Empresa | Colabs no anexo | A — FM-DEFASADO | B — POS-FOTO | C — EFEITO-C4 escondido | D — AUSENTE | Fonte |
-|---|---:|---:|---:|---:|---:|---|
-| 1 | 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | `fatia.out:1–259` |
-| 2 | 39 | 130 / 38 | 1 / 1 | 0 / 0 | 44 / 23 | `fatia.out:1–214` |
-| 3 | 8 | 26 / 8 | 0 / 0 | 0 / 0 | 9 / 5 | `fatia.out:215–257` |
-| 4 | 1 | 1 / 1 | 0 / 0 | 0 / 0 | 0 / 0 | `fatia.out:258–259` |
-| **Total** | **48** | **157 / 47** | **1 / 1** | **0 / 0** | **53 / 28** | `fatia.out:1–259` |
-
-Os 53 campos D são 27 ocorrências de `causa_espelho` (objeto) e 26 de `motivos_espelho` (lista). Ambos têm `main=AUSENTE` e `obra=AUSENTE` em todas as ocorrências. A comparação com a sombra nesses campos fica [nao verificado]. `fatia.out:1–259`
-
-### Classificação por colab e campo
-
-| Empresa | Colab | A — FM-DEFASADO | B — POS-FOTO e POS − obra | D — AUSENTE | Fonte |
-|---|---:|---|---|---|---|
-| 2 | 207 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:1–4` |
-| 2 | 212 | `minutos_abonados`, `semanas_dsr_ok`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:5–10` |
-| 2 | 215 | `horas_saida_antecipada`, `inconsistencias`, `turnos_abertos` | — | — | `fatia.out:11–14` |
-| 2 | 236 | `dias_previstos`, `minutos_previstos`, `saldo_banco_horas`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:15–21` |
-| 2 | 243 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:22–25` |
-| 2 | 263 | `inconsistencias`, `minutos_abonados`, `semanas_dsr_ok`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:26–32` |
-| 2 | 346 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:33–36` |
-| 2 | 384 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:37–40` |
-| 2 | 389 | `dias_previstos`, `minutos_previstos` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:41–45` |
-| 2 | 398 | `minutos_abonados`, `semanas_dsr_ok`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:46–51` |
-| 2 | 399 | `dias_previstos` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:52–55` |
-| 2 | 473 | `dias_previstos`, `horas_intra_indenizada`, `horas_trabalhadas`, `minutos_previstos`, `minutos_realizados`, `semanas_dsr_ok`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:56–65` |
-| 2 | 493 | `minutos_abonados` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:66–69` |
-| 2 | 583 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:70–73` |
-| 2 | 610 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:74–77` |
-| 2 | 617 | `dias_previstos` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:78–81` |
-| 2 | 618 | `dias_previstos`, `horas_extras`, `horas_extras_100`, `horas_extras_50`, `horas_intra_indenizada`, `horas_reflexo_dsr`, `horas_trabalhadas`, `minutos_previstos`, `minutos_realizados`, `saldo_banco_horas`, `semanas_dsr_ok`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:82–96` |
-| 2 | 622 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado`, `inconsistencias` | — | — | `fatia.out:97–101` |
-| 2 | 696 | `dias_previstos`, `minutos_previstos` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:102–106` |
-| 2 | 822 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:107–110` |
-| 2 | 826 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado`, `inconsistencias` | — | — | `fatia.out:111–115` |
-| 2 | 884 | `dias_previstos`, `minutos_previstos`, `semanas_dsr_ok`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:116–122` |
-| 2 | 889 | `dias_previstos`, `inconsistencias`, `minutos_previstos`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:123–129` |
-| 2 | 918 | `dias_previstos`, `horas_intra_indenizada`, `horas_trabalhadas`, `minutos_previstos`, `minutos_realizados`, `semanas_dsr_ok` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:130–138` |
-| 2 | 921 | `dias_previstos`, `minutos_previstos` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:139–143` |
-| 2 | 928 | `dias_previstos`, `minutos_previstos`, `saldo_banco_horas`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:144–150` |
-| 2 | 933 | `minutos_abonados` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:151–154` |
-| 2 | 935 | — | `horas_trabalhadas` **+0,17 h** (POS 163,73 e main = obra = 163,56) | — | `fatia.out:156` |
-| 2 | 961 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:157–160` |
-| 2 | 962 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:161–164` |
-| 2 | 975 | `semanas_dsr_ok` | — | — | `fatia.out:165–166` |
-| 2 | 978 | `dias_previstos`, `horas_falta`, `minutos_previstos` | — | `causa_espelho` | `fatia.out:167–171` |
-| 2 | 991 | `minutos_abonados` | — | `causa_espelho` | `fatia.out:172–174` |
-| 2 | 993 | `dias_previstos`, `horas_intra_indenizada`, `horas_trabalhadas`, `inconsistencias`, `minutos_previstos`, `minutos_realizados`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:175–184` |
-| 2 | 994 | `minutos_abonados` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:185–188` |
-| 2 | 1015 | `dias_previstos`, `minutos_previstos`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:189–194` |
-| 2 | 1023 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:195–198` |
-| 2 | 1046 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:199–202` |
-| 2 | 1050 | `dias_previstos`, `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado`, `horas_trabalhadas`, `minutos_previstos`, `minutos_realizados`, `saldo_banco_horas`, `semanas_dsr_ok` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:203–214` |
-| 3 | 82 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado`, `inconsistencias` | — | — | `fatia.out:215–219` |
-| 3 | 89 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:220–223` |
-| 3 | 114 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado`, `inconsencias` | — | `motivos_espelho` | `fatia.out:224–229` |
-| 3 | 145 | `dias_previstos`, `minutos_previstos` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:230–234` |
-| 3 | 638 | `dias_previstos`, `minutos_previstos`, `saldo_banco_horas`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:235–241` |
-| 3 | 909 | `dias_previstos`, `minutos_previstos`, `semanas_dsr_ok`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:242–248` |
-| 3 | 1022 | `dias_previstos`, `minutos_previstos` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:249–253` |
-| 3 | 1024 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:254–257` |
-| 4 | 38 | `dias_previstos` | — | — | `fatia.out:258–259` |
-
-_10667 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10668 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
