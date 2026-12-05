@@ -1,7 +1,95 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 18:05** · publicado em **05/12/2026 18:07** (UTC-3)
+> Ultima resposta processada: **05/12/2026 18:23** · publicado em **05/12/2026 18:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 18:23 · sessao e79a86a7d591 · UI-RESCISAO · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: anexar o diff da merge-base e o fim do stderr do Node no feriado | onde: bin/codex_pergunta.sh:864  
+leis lidas: LEI-AKITA 6 (`CLAUDE.md:24`), ler antes de afirmar (`CLAUDE.md:147-148`), verificação de escopo (`.claude/skills/cura-e-selos/SKILL.md:38-47`), certificação pela inteira (`.claude/skills/suite-e-pistas/SKILL.md:45`).
+
+O diff exato fica **[nao verificado]** para os dois testes. A cópia contém o snapshot de `git archive`, sem o histórico necessário para resolver a merge-base. Os dois smokes passam por `base.html`, que resolve links no mesmo módulo de URLs que registra a Rescisão. Essa dependência compartilhada é visível na cópia. (`bin/codex_pergunta.sh:860-865`, `app/templates/ponto/ausencias.html:1`, `app/templates/colaboradores/detalhe.html:1`, `app/templates/base.html:153`, `app/templates/base.html:255`, `app/folha/urls.py:7-14`.)
+
+### 1. `test_salvar_atestado_como_falta_retira_linha_do_filtro_abona`
+
+- **(a) Diff.** O smoke usa a lista de ausências, o painel e o POST de edição. Além da dependência de URLs compartilhada acima, alterações do diff nesse fluxo ficam **[nao verificado]**. (`app/core/tests/test_smoke_clique_ausencia_efeito.py:115-159`.)
+- **(b) Intermitência do instrumento.** O Django já havia confirmado o POST `204` e gravado `falta/aprovada`. O Node retornou `0` com JSON contendo `Invalid InterceptionId.` durante a espera pelo GET. O teste parou antes de conferir o filtro. Esse erro chega pelo tratamento de rejeição do CDP e tem mensagem distinta da saída por timeout. O mesmo teste já apresentou a mesma assinatura em outras obras. A requisição que perdeu o ID fica **[nao verificado]**. (`falhas.txt:8087-8099`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:138-143`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:161-192`, `app/core/tests/smoke_feriado_chromium.js:49-64`, `app/core/tests/smoke_feriado_chromium.js:113-119`, `app/docs/RELATO.md:19879`.)
+- **(c) INSTRUMENTO.** A asserção que caiu verifica o erro reportado pelo driver. (`app/core/tests/test_smoke_clique_ausencia_efeito.py:168`, `falhas.txt:8099`.)
+
+### 2. `test_MORDE_gatilho_ausente` — `base.html`, feriado, 1366
+
+- **(a) Diff.** Há sobreposição indireta documentada. O smoke abre o calendário real, que chama `folha_manda` no modo padrão. O histórico da obra registra a alteração nessa função para ativar a lavratura parcial por opção da Rescisão. Os trechos do diff exato ficam **[nao verificado]**. (`app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:633-639`, `app/colaboradores/views.py:2015-2020`, `app/colaboradores/services/calendario.py:698-722`, `app/relatorios/cartao_pela_celula.py:292`, `app/docs/RELATO.md:838-841`.)
+- **(b) Defeito do driver preexistente na `main`, conforme a triagem registrada.** O cenário fornece respostas HTMX e deixa `urlRecarga` vazio. Nesse modo, a promessa de `Fetch` fica sem `.catch()` e `encerrando` permanece falso no fechamento. O RELATO registra a cura na OS6 c15 e uma ocorrência anterior do mesmo teste que passou ao ser repetido no mesmo SHA. Nesta c1w, o anexo prova `rc=1` do Node antes de o Python ler o JSON ou conferir o mutante. Emissão de JSON, timeout interno e exceção que causou esse `rc=1` ficam **[nao verificado]**. (`app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:561-586`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:730-769`, `app/core/tests/smoke_feriado_chromium.js:58-65`, `app/core/tests/smoke_feriado_chromium.js:108-134`, `app/docs/RELATO.md:894-895`, `app/docs/RELATO.md:1124-1132`, `falhas.txt:8140-8173`.)
+- **(c) INSTRUMENTO.** O FAIL observado é no código de saída do subprocesso. O resultado esperado, `Gatilho ausente no calendário`, ainda não tinha sido conferido. (`app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:606-607`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:764-767`.)
+
+## 05/12 18:23 · sessao e3b41badaf41 · - · - · origem=Ronald (tmux)
+
+- **Diff dos dois smokes [nao verificado].** A cópia é um `git archive` de um único commit e o comando Git retornou que o diretório não é um repositório. O escopo documentado da UI-RESCISAO está na gaveta da folha, no PDF e no saldo. O escopo não substitui a comparação de árvores, pois ambos os smokes usam `base.html`. `bin/codex_pergunta.sh:860-865`, `app/docs/PROMPTS.md:3523-3524`, `app/docs/PROMPTS.md:3527`, `app/templates/ponto/ausencias.html:1`, `app/templates/colaboradores/detalhe.html:1`.
+- **Ausência — INSTRUMENTO.** O Node retornou zero e o Python leu o JSON com `Invalid InterceptionId.` ao aguardar o GET. O POST de teste, seu 204 e a gravação de `falta` já haviam sido verificados pelo cliente Django. A confirmação da retirada da linha vem depois e ficou [nao verificado]. Há precedente da assinatura e da etapa em outras árvores, incluindo diff restrito à documentação. `falhas.txt:8087-8099`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:136-168`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:184-192`, `app/docs/RELATO.md:1289`, `app/docs/RELATO.md:19879`.
+- **Feriado — INSTRUMENTO no fail observado, com defeito PRE-EXISTENTE no driver como hipótese.** A ficha real usa o calendário como resposta interceptada e o chamador passa o JSON de respostas sem `urlRecarga`. O driver tem `catch` condicionado a essa URL e só sinaliza encerramento quando ela existe. A triagem da OS6 registrou o driver idêntico na main e os REDs da cura. O Node retornou 1 e a asserção abortou antes de verificar stdout ou interpretar JSON. Não se sabe se o Node chegou a emitir JSON, qual erro provocou o retorno ou se essa execução reproduziu o defeito já conhecido [nao verificado]. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:561-582`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:731-743`, `app/core/tests/smoke_feriado_chromium.js:58-65`, `app/core/tests/smoke_feriado_chromium.js:128-134`, `app/docs/RELATO.md:1124`, `app/docs/RELATO.md:1128`, `falhas.txt:8140-8152`. O mesmo mutante tem precedente com `Chromium encerrou (0)` explícito em `app/docs/RELATO.md:33`.
+- Leis e protocolo lidos em `CLAUDE.md:11-34`, `app/docs/LEIS.md:99`, `app/docs/LEIS.md:122`, `.claude/skills/codex-e-agentes/SKILL.md:16-20`, `.claude/skills/codex-e-agentes/SKILL.md:59`. O wrapper recebe a resposta em arquivo próprio. `bin/codex_pergunta.sh:1014-1017`.
+
+## 05/12 18:23 · sessao b42045dc2913 · - · - · origem=Ronald (tmux)
+
+**Ausência — INSTRUMENTO.** O erro desta execução é `Invalid InterceptionId.` na etapa de espera pelo GET (`falhas.txt:8099`). O POST Django já respondeu 204, confirmou a mudança para `falta/aprovada`, e o Node retornou 0 com JSON legível. A asserção do filtro só viria depois (`app/core/tests/test_smoke_clique_ausencia_efeito.py:138-143,161-168,184-192`). O argumento `urlRecarga` está presente e habilita o tratamento de rejeições de Fetch (`app/core/tests/test_smoke_clique_ausencia_efeito.py:162`, `app/core/tests/smoke_feriado_chromium.js:51-64`). O prazo do driver produz outra mensagem (`app/core/tests/smoke_feriado_chromium.js:113-119`). O histórico local registra a mesma assinatura em outras inteiras (`app/docs/RELATO.md:1256,20714`). A requisição CDP concreta e a causa exata da invalidação ficam [nao verificado].
+
+**Feriado — INSTRUMENTO na execução observada.** Node retornou 1 antes de a sonda validar o JSON e o resultado esperado do mutante (`falhas.txt:8140-8152`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574-582,764-767`). A ficha real deste cenário fornece `respostas_htmx`; o comando omite `urlRecarga`, de modo que o driver ativa Fetch e deixa a promessa sem tratamento (`app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:566-572,730-741`, `app/core/tests/smoke_feriado_chromium.js:58-65,108-110,128-134`). O defeito do driver foi registrado como preexistente na main em uma triagem de outro teste (`app/docs/RELATO.md:1109,1128`), e a correção da OS6 consta em `app/docs/RELATO.md:1124,1132`. A rejeição como causa específica, timeout, intermitência deste cenário e stdout vazio ficam [nao verificado].
+
+**Diff para ambos.** A cópia é gerada por `git archive` (`bin/codex_pergunta.sh:864`). O cruzamento do diff com a merge-base fica [nao verificado]. Há uma dependência indireta demonstrável mesmo com o recorte funcional concentrado na Folha. Os dois templates herdam `base.html` (`app/templates/ponto/ausencias.html:1`, `app/templates/colaboradores/detalhe.html:1`), cujo menu resolve dois nomes da Folha (`app/templates/base.html:153,255`). O URLconf monta o namespace (`app/config/urls.py:34`) e carrega no mesmo módulo as rotas do menu e as da Rescisão (`app/folha/urls.py:2,7-14,31`). O acionador da Rescisão fica na página da Folha (`app/templates/folha/index.html:14-16`).
+
+## 05/12 18:22 · sessao 36fa6ac0606f · - · - · origem=Ronald (tmux)
+
+**Feriado — INSTRUMENTO.** O anexo registra Node com `rc=1` em `_mede`, antes de o teste ler o JSON ou conferir o resultado esperado do mutante. O trecho capturado não registra a exceção final, se houve JSON no stdout ou se a execução atingiu o prazo interno. O prazo do `subprocess.run` não é a falha exibida. `falhas.txt:8140–8152`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:571–586`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:764–769`, `app/core/tests/smoke_feriado_chromium.js:113–130`.
+
+**(a)** Há sobreposição indireta documentada. O smoke pede o calendário, cuja view chama `contexto_calendario`, que usa `folha_manda` no modo padrão. A obra alterou `folha_manda` para reservar a lavratura parcial à rescisão. O predicado de oferta do feriado lê feriado e célula. Antes de chamar Chromium, o smoke já tinha conferido a oferta e as marcações. Lista de arquivos e hunks do diff exato contra a main [nao verificado]. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:633–639`, `app/colaboradores/views.py:2015–2020`, `app/colaboradores/services/calendario.py:698–722`, `app/colaboradores/services/calendario.py:900–908`, `app/relatorios/cartao_pela_celula.py:292`, `app/docs/RELATO.md:838–841`, `falhas.txt:8140–8144`.
+
+**(b)** O caso passa um arquivo de respostas ao driver, habilitando `Fetch`, e deixa `urlRecarga` vazio. Nesse modo, a promessa não recebe `.catch()` e o `finally` encerra Chromium com a guarda `encerrando` falsa. O RELATO registra esse defeito na main, a cura pela OS6 c15 e uma falha anterior do mesmo teste seguida de execução isolada verde no mesmo SHA. Isso documenta a preexistência do defeito e a intermitência anterior, enquanto a exceção específica da c1w segue [nao verificado]. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:565–573`, `app/core/tests/smoke_feriado_chromium.js:10`, `app/core/tests/smoke_feriado_chromium.js:58–65`, `app/core/tests/smoke_feriado_chromium.js:108–110`, `app/core/tests/smoke_feriado_chromium.js:128–134`, `app/docs/RELATO.md:894–895`, `app/docs/RELATO.md:1128–1132`.
+
+## 05/12 18:21 · sessao af5fbb8325e7 · COLHEITA-NUM-BASH · censo · origem=Code
+
+RESUMO: achado 1 | proximo: incorporar o rito no item 6 de relato-e-pendentes | onde: .claude/skills/relato-e-pendentes/SKILL.md:28  
+leis lidas: `CLAUDE.md:187`, `.claude/skills/relato-e-pendentes/SKILL.md:28`, `.claude/skills/codex-e-agentes/SKILL.md:59`, `.claude/skills/raias-e-pouso/SKILL.md:57`, `.claude/skills/fila-e-dossie/SKILL.md:22`.
+
+leitores:
+
+- O selo `test_claude_md_regras_preservadas.sh` lê o composto `CLAUDE.md` + skills e confere nomes e hashes de linhas. A lista de nomes cita `CODEX-FECHA-A-VOLTA-VIVA`, `COLHEITA-UM-COMANDO` e `SESSAO-NAO-BLOQUEIA-0303-0250`. `bin/tests/test_claude_md_regras_preservadas.sh:66`, `bin/tests/test_claude_md_regras_preservadas.sh:93`, `bin/tests/test_claude_md_regras_preservadas.sh:116`, `bin/tests/claude_md_regras.ref:35`, `bin/tests/claude_md_regras.ref:41`, `bin/tests/claude_md_regras.ref:168`.
+- O selo `test_agente_no_modelo.sh` lê RAIAS 3 e compara a espera escrita com `ESPERA_UNICA`. O disjuntor aplica as travas de espera e polling ao comando Bash recebido. `bin/tests/test_agente_no_modelo.sh:337`, `bin/tests/test_agente_no_modelo.sh:360`, `bin/disjuntor.py:3285`, `bin/disjuntor.py:3354`.
+- Os demais resultados de `COLHEITA` e `segundo plano` tratam da marca de rc, da coleta de outro log, de esperadores de deploy e do selo do placar. `bin/rc_sem_colher.py:424`, `bin/lavrar_abriu_nao_bateu.sh:6`, `bin/deploy_agendado.sh:6`, `bin/reverter_o122.sh:7`, `bin/tests/test_placar_conta_o_retido_do_lastro.sh:438`. A busca por `run_in_background` em `bin/` retornou zero linhas [nao verificado].
+
+escritores:
+
+- **COLHEITA-UM-COMANDO** manda reunir rc, trecho decisivo do `r.md`, log e `date` no mesmo Bash, com cabeçalhos entre as leituras. `.claude/skills/relato-e-pendentes/SKILL.md:28`.
+- **CODEX-FECHA-A-VOLTA-VIVA** exige `RESUMO` na primeira linha, remete ao Bash único e reserva a leitura integral para achado, bloqueio, vermelho, decisão de lei, `!` ou pouso, além do pré-verificador e do opus final. `.claude/skills/codex-e-agentes/SKILL.md:59`.
+- **SESSAO-NAO-BLOQUEIA** manda destacar deploy, ensaio da sombra, suite e push, gravar o rc em arquivo e deixar a colheita a cargo da espera única. `.claude/skills/raias-e-pouso/SKILL.md:58`.
+- **RAIAS item 3** define quem acorda a espera e manda colher tudo o que chegou e preencher as vagas livres antes de esperar de novo. `CLAUDE.md:196`, `CLAUDE.md:205`. `CODEX-ASSUME` também cita a acordada para o preenchimento das vagas. `.claude/skills/fila-e-dossie/SKILL.md:22`.
+
+DECISOES:
+
+- **Fonte única: `COLHEITA-UM-COMANDO`, item 6 de `relato-e-pendentes`.** Incorporar ali o rito de cada acordada: um Bash com rc, `RESUMO`, `PROXIMO.md`, cauda do log e `date`, com o comando curto em primeiro plano. Usar a remissão ao item 6 em RAIAS 3 e fazer o “só” de CODEX-FECHA-A-VOLTA-VIVA qualificar a leitura do `r.md` na colheita comum. `.claude/skills/relato-e-pendentes/SKILL.md:28`, `CLAUDE.md:205`, `.claude/skills/codex-e-agentes/SKILL.md:59`, `.claude/skills/raias-e-pouso/SKILL.md:59`.
+- **O selo prende as cinco linhas do item 6.** Os hashes das linhas 28 a 32 aparecem na referência, na ordem 283, 457, 658, 606 e 255. Uma reescrita avalizada exige atualizar a referência no mesmo commit. A checagem acusa hashes antigos ausentes. `bin/tests/claude_md_linhas.ref:283`, `bin/tests/claude_md_linhas.ref:457`, `bin/tests/claude_md_linhas.ref:658`, `bin/tests/claude_md_linhas.ref:606`, `bin/tests/claude_md_linhas.ref:255`, `bin/tests/test_claude_md_regras_preservadas.sh:116`, `bin/tests/test_claude_md_regras_preservadas.sh:125`.
+
+perguntas de lei:
+
+nenhuma. `CLAUDE.md:180`.
+
+## 05/12 18:17 · sessao 1ec52f1c85bc · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
+
+RESUMO: vermelho | proximo: opus ajustar os minutos dos três pares da cópia e Code repetir os selos | onde: app/chamados/tests/test_contract_crons.py:309  
+leis lidas: LEI-AKITA 1, 5 e 6 (`CLAUDE.md:11`, `:22`, `:24`), L-126 e WRAPPER-JA-2811-1840 (`app/docs/LEIS.md:147`), RED-CERTO (`.claude/skills/codex-e-agentes/SKILL.md:21`).
+
+O B6 agora compara disparos de horário fixo nos dias em que ambos rodam, preservando o critério `início do próximo < fim do atual`. O selo da agenda fica **vermelho como esperado**, pelos três pares abaixo. `app/config/orcamento_cron.py:59`, `app/chamados/tests/test_contract_crons.py:291`.
+
+| Dia | Primeiro cron | Segundo cron | Origem |
+| --- | --- | --- | --- |
+| Segunda 06:52 | `reconciliar_vinculo` (`app/config/crons.py:518`) | `detectar_vinculo_divergente` (`app/config/crons.py:631`) | Criada pelo diff |
+| Segunda 07:53 | `escalonar_documentos_ausencia` (`app/config/crons.py:762`) | `vigiar_familia_ausencia` (`app/config/crons.py:786`) | Criada pelo diff |
+| Domingo 07:18 | `auditar_invariantes_chamados` (`app/config/crons.py:571`) | `vigiar_motor_autoridade` (`app/config/crons.py:630`) | Já existia na `main` |
+
+O [censo em r.md](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-173339/app/r.md:10) lista também os **16 pares renderizáveis na `main`**. A `sombra.sh` da `main` levanta `CronNaoCabe` antes de produzir um horário. Isolei essa entrada em memória para medir as demais. `main:app/config/crons.py:266`, `:350`.
+
+A regressão falhou antes da cura e passou depois. O mutante que restaura `dow == '*'` deixou o B6 da agenda verde por engano e derrubou a regressão. O [log do RED pré-cura](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-173339/app/r.md:66) está em `r.md` porque o destino pedido fica fora das raízes graváveis e `logs/` é ignorado (`.gitignore:53`). Os [três mutantes](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-173339/app/r.md:49) estão descritos no relatório. [nao verificado]
+
+No recorte local, **27 testes Python passaram**, e só o B6 da agenda falhou pelas colisões do censo. Os **6 testes de host passaram**. Nove métodos que dependem de Django ficaram [nao verificado], pois `django.core` e `django.test` estão indisponíveis no ambiente. A lista dos selos e os resultados por arquivo estão em [r.md](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-173339/app/r.md:55). [nao verificado]
 
 ## 05/12 18:05 · sessao 18b230b7fc22 · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · construtor · origem=Code
 
@@ -275,73 +363,4 @@ Escolhi o escritor comum porque batidas, células, tela e comandos passam por el
 
 A execução dos casos Django, a suíte integral, as permissões do autor automático em produção e a concorrência entre exportação inicial e recálculo direto estão [nao verificado]. A certificação cabe ao Code e ao opus verificador. [r.md:24](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:24) · [msg_c30.txt](/home/ronald/wt-codex-razao-da-sobra-124016/app/msg_c30.txt:1) [nao verificado]
 
-## 05/12 15:11 · sessao be6311aafba1 · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
-
-A c7q corrigiu **18 referências de agenda** na origem, incluindo os três achados do laudo. Os textos apontam para `app/docs/CRONS.md`. A janela de backup em `bin/trava.sh` teve apenas os comentários alterados. O censo registra cada ocorrência e por que foi corrigida ou preservada. [Censo em r.md](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/r.md:4)
-
-**RED-CERTO.** Na base `291b849ed`, o selo do app teve 14 falhas e o do host apontou 5 ocorrências. Na cura, os 4 testes do app e o selo do host passaram. Cada mutante restaurou um dos 18 trechos antigos isoladamente. O 19º removeu a linha de `lavrar_previsto_cego` da consulta. Todos retornaram `rc 1`. [Evidências em r.md](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/r.md:54)
-
-A mensagem da volta inclui a linha `LEI-AKITA` e a referência corrigida ao laudo c7p. [msg_c7q.txt](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/msg_c7q.txt:9)
-
-O recorte adicional de testes Django ficou bloqueado pela ausência de `django.conf`. Suite inteira e verificação do opus [nao verificado]. [r.md](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/r.md:60) [nao verificado]
-
-## 05/12 15:09 · sessao 237e73ac26ca · RAZAO-DA-SOBRA · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: Code rodar suite e RED-CERTO e encaminhar ao opus verificador | onde: app/ponto/services/fechamento.py:697  
-leis lidas: LEI-AKITA 13 (CLAUDE.md:39), L-092 (app/docs/LEIS.md:125), L-126 (app/docs/LEIS.md:147), L-113 (app/docs/LEIS.md:155), L-113 x DINHEIRO 2 (app/docs/LEIS.md:156), DINHEIRO 2 (.claude/skills/dinheiro-e-exportacao/SKILL.md:30), DUAS-RESPOSTAS (app/docs/PROMPTS.md:2036), CODEX-FAZ-TUDO (app/docs/PROMPTS.md:3258), WRAPPER-JA (app/docs/PROMPTS.md:3265), CINCO-RESPOSTAS (app/docs/PROMPTS.md:3500).
-
-**Achado 1.** A reversão com flag grava JSON e auditoria. O escritor mensal emite um `WARNING` com escopo e motivo, sem publicar ao DP os valores pago e devido. A publicação dos dois números existe no fluxo do passivo validado. [app/ponto/management/commands/aplicar_col900.py:186] [app/ponto/services/fechamento.py:697] [app/chamados/services/passivo_validado.py:201] [app/chamados/services/passivo_validado.py:505]
-
-Os testes da 11 agora exigem a restauração do DNA de 07/11, `DiaPago` de 480 para 240 min e mudança no hash mensal. O teste do comando confere JSON e auditoria antes da porta e os dois hashes após os callbacks. O teste existente da 09 já exige a restauração da célula e a preservação do gravado. [app/ponto/tests/test_reverter_regen_recalcula_dinheiro.py:132] [app/ponto/tests/test_reverter_regen_recalcula_dinheiro.py:176] [app/ponto/tests/test_reverter_regen_recalcula_dinheiro.py:211] [app/ponto/tests/test_reverter_regen_recalcula_dinheiro.py:229] [nao verificado]
-
-**37 testes sem banco passaram.** O dublê fornece `django.db.models.Q` à porta real. Remover o dublê em memória reproduziu os três erros de importação. Os casos Django e a certificação RED-CERTO estão [nao verificado]. [app/ponto/tests/test_reverter_exportada_sem_banco.py:482] [app/r.md:13] [app/r.md:18] [nao verificado]
-
-Os quatro mutantes falharam por asserção nos ensaios sem banco:
-
-- **Pular a exportada sem GUARDA.** Reintroduz o salto no callback compartilhado. O ensaio observou zero turno aberto em vez de um. [app/mut_c29.json:3] [app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:197]
-- **Recalcular a 09 guardada.** Apaga a entrada da GUARDA. O ensaio observou um turno aberto em vez de zero. [app/mut_c29.json:9] [app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:206]
-- **Pular a trilha anterior à porta.** Suprime o preparo do JSON e da auditoria. A asserção falhou pela falta do JSON na entrada da porta. [app/mut_c29.json:15] [app/ponto/tests/test_reverter_exportada_sem_banco.py:180]
-- **Fotografar antes dos callbacks.** Conclui a trilha imediatamente. A asserção encontrou o JSON concluído quando ainda deveria estar preparado. [app/mut_c29.json:21] [app/ponto/tests/test_reverter_exportada_sem_banco.py:295]
-
-Arquivos da entrega: [r.md](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:1), [msg_c29.txt](/home/ronald/wt-codex-razao-da-sobra-124016/app/msg_c29.txt:1) e [mut_c29.json](/home/ronald/wt-codex-razao-da-sobra-124016/app/mut_c29.json:1).
-
-## 05/12 15:05 · sessao 64d50e94cd27 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir suite, RED e mutante, seguido do opus verificador | onde: bin/placar_grade.py:255  
-leis lidas: LEI-AKITA 5, 9, 10 e 11 (`CLAUDE.md:22`, `CLAUDE.md:31`), L-126 (`app/docs/LEIS.md:147`), RED-CERTO (`.claude/skills/codex-e-agentes/SKILL.md:22`).
-
-Adicionei quatro comentários junto às capturas, com a falha, o motivo da recusa e o código recebido pelo leitor. O diff contém apenas comentários e a AST é idêntica à do HEAD. (`bin/placar_grade.py:255`, `bin/placar_grade.py:367`, `bin/placar_grade.py:532`, `bin/placar_grade.py:665`)
-
-A mensagem c22b aponta para os quatro sítios e preserva a linha LEI-AKITA, inclusive o RED. Os três testes locais citados passaram. (`bin/tests/test_grade_publicada.py:429`, `bin/tests/test_grade_publicada.py:922`, `bin/tests/test_grade_fonte_em_dados.py:876`) [app/msg_c22b.txt](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/msg_c22b.txt:9)
-
-A âncora do anexo continua única e literal, então `mut_c22b.json` é dispensável. O mutante remove `medicao` dos dados serializados para o SHA-256 da tomada. O teste de referência exige recusa quando só a média muda. (`bin/placar_grade.py:353`, `bin/tests/test_grade_publicada.py:429`) A execução do mutante, o RED histórico e a suíte de certificação ficam [nao verificado].
-
-## 05/12 15:01 · sessao 148f677424c0 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
-
-Escolhi o **caminho (a)**. O teste da média passou na c20 e na c21, então ficou em **preservação**. O campo `RED` lista os dois testes do Inventário que falharam na c20 e passaram na c21. [r.md](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md:4) · [msg_c22.txt](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/msg_c22.txt:10) [nao verificado]
-
-O mutante retira `medicao` do SHA-256 na emissão e na conferência da tomada, mantendo o campo no JSON privado. Na execução em memória, a média adulterada passou pela raspagem com código 0 e o teste falhou em `0 != 1`. O mesmo JSON está nos dois arquivos. [mut_c22.json](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/mut_c22.json:1) · [r.md](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md:8) [nao verificado]
-
-A mensagem documenta o motivo e o diagnóstico dos três `suppress` e de `_commit`. As quatro proteções barram a emissão ou publicação quando falta a prova exigida. A entrega se limita aos três arquivos solicitados. [msg_c22.txt](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/msg_c22.txt:5)
-
-RED-CERTO oficial, suíte inteira, verificador Codex e opus final [nao verificado]. [r.md](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md:23) [nao verificado]
-
-## 05/12 14:56 · sessao ef60aac225cb · RAZAO-DA-SOBRA · construtor · origem=Code
-
-**bloqueia 1.** A fixture exporta 11/2026, e a `GUARDA_COMPETENCIA` contém só 09/2026. Para a 11, a L-113 prevê recálculo pelo caminho genérico. DINHEIRO 2 reserva o rito REGEN-EM-EXPORTADA à competência guardada. A decisão para Ronald é se a reversão com flag deve ter uma exceção que preserve o gravado da 11. [Triagem](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:6) · [Decisão](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:17)
-
-Na fixture, o previsto de 07/11 vai de **480 para 240 minutos (−4 h)** pela regra de recálculo. O GREEN c27 registra a mudança do hash mensal de `f59f7f55e76f` para `ae9a6082ef02`. Totais mensais, rubricas e valores em reais estão [nao verificado]. [Evidência](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:12)
-
-O recorte sem banco da c27 passou **11/11**. A execução conjunta teve três erros por falta de `django.db.models` no dublê da reversão. A certificação RED-CERTO está [nao verificado]. [Verificação](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:23) [nao verificado]
-
-A entrega contém [r.md](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:1) e [msg_c28.txt](/home/ronald/wt-codex-razao-da-sobra-124016/app/msg_c28.txt:1), com código, testes e sítios de mutação preservados. [nao verificado]
-
-## 05/12 14:55 · sessao a0e75859f166 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: aval para passar a recusa publicada ao juiz | onde: app/ponto/motor_calculo_v2.py:663
-
-A sonda em memória confirmou que, mesmo com o dia recusado excluído pelo adaptador, a chamada direta volta a consultar a ata e apura **660 minutos, contra 420 esperados**. Suprimir apenas o `append` deixou um intervalo do dia recusado. Passar a recusa ao juiz na linha 663 evitou os dois efeitos. [Motor:663](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/ponto/motor_calculo_v2.py:663) · [Sonda no r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/r.md:6)
-
-A volta ficou nos dois documentos. O `r.md` inclui o diff herdado contra `d0e08cb76`, a falha de **uma chamada a `_escalas_da_ata` contra zero** e a descrição do mutante proposto. Os três testes de f31 passaram e os cinco mutantes falharam por asserção em memória, com dublês na pré-marcação. Suíte Django e certificação RED-CERTO [nao verificado]. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/r.md) · [msg_f32.txt](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/msg_f32.txt)
-
-_10707 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10713 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

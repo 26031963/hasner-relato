@@ -171,13 +171,13 @@ flowchart TD
     x_ponto_services_checar_ausencia_py["ponto/services/checar_ausencia.py"] --> p_criar_ausencia
     x_ponto_services_veredito_celula_py["ponto/services/veredito_celula.py"] --> p_criar_ausencia
     x_ponto_views_py["ponto/views.py"] --> p_criar_ausencia
-    p_registrar_batida(["registrar_batida()<br/>batida<br/>9 chamador(es)"])
+    p_registrar_batida(["registrar_batida()<br/>batida<br/>10 chamador(es)"])
     x_api_views_py["api/views.py"] --> p_registrar_batida
     x_api_views_core_py["api/views_core.py"] --> p_registrar_batida
     x_chamados_services_acoes_chamado_py["chamados/services/acoes_chamado.py"] --> p_registrar_batida
     x_chamados_services_materializacao_py["chamados/services/materializacao.py"] --> p_registrar_batida
     x_chamados_services_regularizacao_ext_py["chamados/services/regularizacao_ext.py"] --> p_registrar_batida
-    mais_registrar_batida["... +4 chamadores"] --> p_registrar_batida
+    mais_registrar_batida["... +5 chamadores"] --> p_registrar_batida
     p_relavrar(["relavrar()<br/>via da pergunta<br/>1 chamador(es)"])
     x_chamados_management_commands_relavrar_via_i6_py["chamados/management/commands/relavrar_via_i6.py"] --> p_relavrar
     p_desfazer_carimbo_sem_lastro(["desfazer_carimbo_sem_lastro()<br/>carimbo desfeito<br/>1 chamador(es)"])
@@ -248,7 +248,9 @@ flowchart TD
     evs_Ausencia --> evr_consumidor_post_delete_ausencia
     evr_consumidor_post_save_ausencia["_consumidor_post_save_ausencia<br/>post_save"]
     evs_Ausencia --> evr_consumidor_post_save_ausencia
-    evs_Batida[/"Batida<br/>6 receiver(s)"/]
+    evs_Batida[/"Batida<br/>7 receiver(s)"/]
+    evr_capturar_antes_da_batida["_capturar_antes_da_batida<br/>pre_save"]
+    evs_Batida --> evr_capturar_antes_da_batida
     evr_cartorio_post_delete_batida["_cartorio_post_delete_batida<br/>post_delete"]
     evs_Batida --> evr_cartorio_post_delete_batida
     evr_cartorio_post_delete_batida ==>|julga| ev_juiz
