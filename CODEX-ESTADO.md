@@ -1,7 +1,206 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 18:38** · publicado em **05/12/2026 18:40** (UTC-3)
+> Ultima resposta processada: **05/12/2026 18:48** · publicado em **05/12/2026 18:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 18:48 · sessao 7abd5cfd8d51 · OS6-BOTAO-DO-DIA · construtor · origem=Code
+
+Apaguei somente as duas linhas do docstring que registravam os números da c18. O registro da f29 e `CONTAGENS_REGISTRADAS` foram preservados. [Diff aplicado em r.md](/home/ronald/wt-codex-os6-botao-do-dia-184800/app/r.md:6) [nao verificado]
+
+RED e mutante são n/a. A conferência local confirmou que a árvore sintática fora do docstring permaneceu idêntica. A certificação segue para o Code e o opus verificador. [r.md](/home/ronald/wt-codex-os6-botao-do-dia-184800/app/r.md:1) · [LEI-AKITA](/home/ronald/wt-codex-os6-botao-do-dia-184800/app/msg_c19.txt:4)
+
+A mensagem para a porta está em [msg_c19.txt](/home/ronald/wt-codex-os6-botao-do-dia-184800/app/msg_c19.txt:1).
+
+## 05/12 18:47 · sessao e5eaa52b493c · RAZAO-DA-SOBRA · construtor · origem=Code
+
+Reapliquei a intenção da obra nos nove arquivos. Onde houve incompatibilidade, preservei o lado da main e registrei o motivo, incluindo os dias julgados da batida e o histórico completo antes do recorte. [r.md](/home/ronald/wt-codex-razao-da-sobra-183024/app/r.md:4) · [msg_c32.txt](/home/ronald/wt-codex-razao-da-sobra-183024/app/msg_c32.txt:1)
+
+**Bloqueia 1.** O recorte de 25 testes sem banco passou. As rodadas mais amplas encontraram falhas em selos fora dos nove arquivos, incluindo dublês que não montam as travas nem aceitam o motivo do escritor. A suíte Django e os testes integrados do app ficam [nao verificado]. A certificação segue com o Code e o Opus. [r.md](/home/ronald/wt-codex-razao-da-sobra-183024/app/r.md:23) [nao verificado]
+
+Mutantes executados em memória, com falha por asserção:
+
+- **Grade** — retirar a ata da montagem, o corte inclusivo ou o lote de batidas da chamada ao juiz. [r.md](/home/ronald/wt-codex-razao-da-sobra-183024/app/r.md:26)
+- **Mensal** — retirar as travas, trocar os dias julgados pelo dia civil, restaurar a contagem bruta ou suprimir a Pauta DP. [r.md](/home/ronald/wt-codex-razao-da-sobra-183024/app/r.md:27)
+- **App e calendário** — forçar o card a fechado, desligar os recortes de HE, retirar a carga da grade viva ou zerar os abertos publicados pelo espelho. [r.md](/home/ronald/wt-codex-razao-da-sobra-183024/app/r.md:29) [nao verificado]
+
+## 05/12 18:40 · sessao fdc592fd93a8 · TRAVA-VENCIDA-JUIZ-CEGO-UI-RESCISAO · censo · origem=Code
+
+RESUMO: achado | bloqueia 0 | proximo: entregar o censo à TRAVA-VENCIDA-FONTE | onde: app/docs/BACKLOG.md:1511  
+leis lidas: L-002, L-003, L-105, L-111 e L-119 (`app/docs/LEIS.md:60`, `:61`, `:131`, `:137`, `:140`)
+
+## 1. Censo
+
+**34 pousadas + 65 com linha e `fechado=False` + 31 sem linha própria = 130 obras distintas.** O censo usa as 166 entradas do anexo, numeradas a partir do primeiro hash, e o bloco OBRAS da cópia. O campo `bloqueia 0` é o veredito deste laudo de medida. A quantidade de travas efetivamente afetadas em produção é [nao verificado]. `anexo_pousos.txt:1–166` · `app/docs/BACKLOG.md:714`, `:1510–1511`, `:2828` · `bin/rc_sem_colher.py:523–536`
+
+Executei em memória `rc_sem_colher._linhas_obras()` e, para cada linha encontrada, `rc_sem_colher.H._item_fechado()`. `paradas()` usa esse predicado no ramo `pouso da ...` e na citação de obra sem essa expressão. O predicado procura estado terminal no começo da célula `[3]` ou `~~` nas células `[2]` ou `[3]`. O histórico de commits entra por `pousos()` em `encerradas()`. `bin/rc_sem_colher.py:136`, `:320–343`, `:453–485`, `:523–536` · `bin/hook_stop_fila1.py:65–66`, `:156`, `:173–175`
+
+Agrupei os hashes por obra, contei as obras nomeadas nos comboios e usei os nomes completos quando a cópia permitiu ligar uma abreviação à sua linha. `FLUXO 2` reúne M1–M4. As três entradas sem obra de pouso identificada no assunto são `7c6644b26` (docs do marco), `6af6081d0` (selo do anexo órfão) e `aa4fa82e1` (instrumento de paralelismo e inventário). `anexo_pousos.txt:36`, `:58–59`, `:73`, `:110–113`, `:121–127`, `:156`, `:158`, `:159–166` · `app/docs/RELATO.md:11123`, `:11139`, `:11153`, `:11519`
+
+**Conferência da trava.** CATRACA-SEM-LINHA (`619378aa5`) e RAMO2-B-EM-TURNO-QUE-CRUZA (`60b7c7c0a`) deram `False`. Em RAMO2-B, `POUSADA` aparece no meio da célula de estado. Para uma trava escrita como `pouso da CATRACA-SEM-LINHA`, esse `False` impede que o ramo explícito acrescente `OBRA PARADA`. O registro da UI-RESCISAO na cópia relata esse mesmo resultado. `anexo_pousos.txt:2`, `:6` · `app/docs/BACKLOG.md:1510`, `:2275`, `:2458` · `bin/hook_stop_fila1.py:65`, `:175` · `bin/rc_sem_colher.py:462–469`, `:479–486` · `app/docs/RELATO.md:72`
+
+### (a) Pousada no BACKLOG — 34 com `fechado=True`
+
+| Obra | Linha lida |
+|---|---|
+| E4C-F8-FILA-POS-POUSO | `app/docs/BACKLOG.md:2400` |
+| INTERVALO-PRE-ASSINALADO-CONTRATO | `app/docs/BACKLOG.md:2808` |
+| FIO-DUP-BUG31-PAI | `app/docs/BACKLOG.md:2200` |
+| ESCALA-NAO-DESCREVE, também C8 no comboio | `app/docs/BACKLOG.md:2781`, `:2779` |
+| CUSTO-DE-COORDENACAO-B3-POR-EFEITO | `app/docs/BACKLOG.md:2370` |
+| RESOLVER-PASSA-NA-FRENTE | `app/docs/BACKLOG.md:2119` |
+| CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA | `app/docs/BACKLOG.md:2368` |
+| INVENTARIO-PELA-REGRA | `app/docs/BACKLOG.md:2314` |
+| E4C-F8 | `app/docs/BACKLOG.md:2399` |
+| AUSENCIA-EFEITO-PELO-ESTADO | `app/docs/BACKLOG.md:847` |
+| CODEX-CONSTROI-MOTOR | `app/docs/BACKLOG.md:2359` |
+| O30-LOTE-MINIMA | `app/docs/BACKLOG.md:2358` |
+| V6-LISTA-ORFAS | `app/docs/BACKLOG.md:2357` |
+| SUITE-ROTEIA-F2 | `app/docs/BACKLOG.md:2356` |
+| SUITE-ROTEIA-PARA-PISTA | `app/docs/BACKLOG.md:2355` |
+| A-TELA-DO-DIA-LE-UM-JUIZ, também A-TELA v18 | `app/docs/BACKLOG.md:2079` · `app/docs/RELATO.md:2720` |
+| GUARDA-10-B | `app/docs/BACKLOG.md:2110` |
+| A4-ESPELHO-AUSENCIA-ABERTA | `app/docs/BACKLOG.md:2095` |
+| SIMPLIFICA-V3-2211-1726 | `app/docs/BACKLOG.md:2157` |
+| [nome]-FERIADO-PELA-TELA-2211-1612 | `app/docs/BACKLOG.md:2125` · `anexo_pousos.txt:75` |
+| CRON15-PRAZO-E-FOLGA-RELOGIO | `app/docs/BACKLOG.md:2383` |
+| LEI-DESLIGADO-NAO-TRAVA | `app/docs/BACKLOG.md:732` |
+| ISENTO-H10 | `app/docs/BACKLOG.md:1087` |
+| COBPARC-FILA-ROTULO | `app/docs/BACKLOG.md:986` |
+| COBERTURA-PARCIAL-UM-JUIZ, também COBERTURA-AUSENCIA de 28/10 | `app/docs/BACKLOG.md:912` · `app/docs/RELATO.md:9582` · `anexo_pousos.txt:103`, `:115–116` |
+| E4-7-SAIDA-III | `app/docs/BACKLOG.md:974` |
+| E4-7-LOTE-D4 | `app/docs/BACKLOG.md:960` |
+| F1C4-3-EMISSORES | `app/docs/BACKLOG.md:1084` |
+| O261 | `app/docs/BACKLOG.md:1663` |
+| ATA-NAO-DISPENSA-JUSTIFICADA | `app/docs/BACKLOG.md:1685` |
+| BO-ATESTADO-409-MUDO | `app/docs/BACKLOG.md:1670` |
+| O320 | `app/docs/BACKLOG.md:1793` |
+| O322 | `app/docs/BACKLOG.md:1794` |
+| O200 | `app/docs/BACKLOG.md:1624` |
+
+### (b) Commit de pouso no anexo e linha com `fechado=False` — 65 [nao verificado]
+
+| Obra | Hash(es) do anexo | Linha lida |
+|---|---|---|
+| DIA-DA-BATIDA-JUIZ-UNICO | `0747ffc92` | `app/docs/BACKLOG.md:1898` |
+| **CATRACA-SEM-LINHA** | `619378aa5` | `app/docs/BACKLOG.md:2458` |
+| TELA-LINK-CALENDARIO | `d316db234` | `app/docs/BACKLOG.md:2798` |
+| RESOLVER-F1 | `880cabf6b` | `app/docs/BACKLOG.md:2467` |
+| **RAMO2-B-EM-TURNO-QUE-CRUZA** | `60b7c7c0a` | `app/docs/BACKLOG.md:2275` |
+| CRON-15-PRAZO-1212 | `9fff11652` | `app/docs/BACKLOG.md:2361` |
+| ROTA-PISTA-PRIMEIRO | `e4dc3c948` | `app/docs/BACKLOG.md:2286` |
+| E4C-F5-82-FALTA | `c28aaafc6` | `app/docs/BACKLOG.md:2165` |
+| TELA-VOLTA-AO-CONTEXTO | `aea235ee5`, `7869d27e3` | `app/docs/BACKLOG.md:2797` |
+| FIM-DE-SEMANA-JA-OS-6-DO-RETRATO | `a062568df`, `a3627cfe1`, `dc4b9867d`, `f75961342` | `app/docs/BACKLOG.md:2137` |
+| FIO-DUP | `be537f593` | `app/docs/BACKLOG.md:2199` |
+| SITUACAO-LEITOR-CRU | `c06ed46c7` | `app/docs/BACKLOG.md:739` |
+| INSTRUMENTO-SO-COM-EFEITO | `0dc008ed3` | `app/docs/BACKLOG.md:2293` |
+| PISTA3-NA-ESTEIRA | `d7c36fda1` | `app/docs/BACKLOG.md:2285` |
+| C7-TELA-ADMIN-ENCERRA | `b2643bfd2` | `app/docs/BACKLOG.md:1669` |
+| DASHBOARD-V2-ROTULO-A-MAO | `cd4f90648` | `app/docs/BACKLOG.md:1296` |
+| FERIADO-L097-MOTOR | `b81fa076e` | `app/docs/BACKLOG.md:2282` |
+| RAIZ-DA-DISPUTA-17-SEM-PORTA | `7313080f5` | `app/docs/BACKLOG.md:2129` |
+| CODEX-FAZ-TUDO-WRAPPER-2 | `c8fe9d364` | `app/docs/BACKLOG.md:1997` |
+| FERIADO-UM-JUIZ | `a497c0cce` | `app/docs/BACKLOG.md:2281` |
+| RETRATO-PDF-CORTA-POR-QUE | `b82a5ef08` | `app/docs/BACKLOG.md:2130` |
+| CODIGO-DOMINIO-VALIDO | `3545ebc07` | `app/docs/BACKLOG.md:2131` |
+| FERIADO-BOTAO-CORTADO | `627303c71` | `app/docs/BACKLOG.md:2126` |
+| VIGIA-DISCO | `c335fc504` | `app/docs/BACKLOG.md:2266` |
+| CLEAR-NAO-PARA-A-NOITE | `b4798cbf4` | `app/docs/BACKLOG.md:2354` |
+| PORTA-CONFERE-TRAVA | `eb76e7be7`, `c982a99f7` | `app/docs/BACKLOG.md:2077` |
+| ABONO-X-SAIDA-ANTECIPADA | `19810f51c` | `app/docs/BACKLOG.md:2261` |
+| PAR-RELAMPAGO-A-LISTA-DO-ADMIN | `e216b756a` | `app/docs/BACKLOG.md:2564` |
+| PARCIAL-BORDA-SEMIABERTA, também PARCIAL-BORDA v2 | `c314c099f` | `app/docs/BACKLOG.md:2099` · `anexo_pousos.txt:56` |
+| WRAPPER-N-VAGAS, pela linha sucessora CODEX-N-VAGAS-SIMPLES-2211-1724 | `a8623781e` | `app/docs/BACKLOG.md:2009` · substituição em `:2008` |
+| REGUA-TICKETS-SO-PADRAO-DE-FATIA | `0f9029406` | `app/docs/BACKLOG.md:2083` |
+| NOTURNO-A-JANELA-NO-DIA-DO-TURNO | `0d1e5ddf5` | `app/docs/BACKLOG.md:2082` |
+| ESPURIA-TELA-RETRATAR-ORFA-ABRE | `08dc9f14a` | `app/docs/BACKLOG.md:2220` |
+| CLASSE-D-NA-FRENTE-DA-E4D | `16630e80c` | `app/docs/BACKLOG.md:2428` |
+| E4C-F1-B2b-F0 | `7a4e79eef` | `app/docs/BACKLOG.md:2398` |
+| PISTA-CAMADAS | `051e1b5b4` | `app/docs/BACKLOG.md:2586` |
+| UI-EDITAR-RAIZ | `be0bf6863` | `app/docs/BACKLOG.md:2115` |
+| ESPURIAS-VAGA-2 | `335650292` | `app/docs/BACKLOG.md:2779` |
+| O62 | `335650292` | `app/docs/BACKLOG.md:1516`, `:2779` |
+| DIA-SEM-TRABALHO-PORTA-L1-PELA-HE, também DSTL1 no comboio | `335650292` | `app/docs/BACKLOG.md:2213` · `app/docs/RELATO.md:2627` |
+| DST-L2-JZ1 | `1c4e50fce`, `c5ea4e5d7` | `app/docs/BACKLOG.md:2348` |
+| E3-RESTO-R3, R3 c17 no anexo de 15/11 | `d401e7010`, `73b5207ef` | `app/docs/BACKLOG.md:772`, `:2006`, `:2421` |
+| JANELA-NAO-SEGURA-POUSO | `ac431c506` | `app/docs/BACKLOG.md:758` |
+| O168, O168-JUIZ-DO-VEREDITO no anexo | `d33c0a899` | `app/docs/BACKLOG.md:1591`, `:2565` · `app/docs/RELATO.md:15592` |
+| HJ-090 | `31fd9faf9`, `149d43e86` | `app/docs/BACKLOG.md:2250` |
+| TIPO-NA-FONTE | `4533b5ae6` | `app/docs/BACKLOG.md:2066` |
+| E4-CALENDARIO-L1 | `c960973b1`, `cc0dd4df8` | `app/docs/BACKLOG.md:984` |
+| NOREVERSE-UI-NO-CORE | `499b250b5` | `app/docs/BACKLOG.md:1096` |
+| CODS-DO-ATO | `97b43098e` | `app/docs/BACKLOG.md:1086` |
+| GRADE-FOLGA-JUIZ | `6f583cbc2` | `app/docs/BACKLOG.md:972` |
+| V3-DOBRA-SEM-NOTURNA | `424632fd1` | `app/docs/BACKLOG.md:1019` |
+| V3-P5-PRORROGACAO-POR-INTERVALO | `16c27de8c` | `app/docs/BACKLOG.md:1110` |
+| O261-E-F1C4-LEN-VIVOS | `f9b89feaa` | `app/docs/BACKLOG.md:1034` |
+| REPROVA-E-DESENHO | `e1ed614dc` | `app/docs/BACKLOG.md:957` |
+| REPROVA-E-DESENHO-CODEX | `e1ed614dc` | `app/docs/BACKLOG.md:958` |
+| LEI-AKITA-UNIVERSO-DO-PUSH, abreviada no comboio | `5693e4622` | `app/docs/BACKLOG.md:1122` · `app/docs/RELATO.md:8397`, `:8440` |
+| CLAUDE-MD-RACIONAL | `5693e4622` | `app/docs/BACKLOG.md:1105` |
+| PENDENCIA-SEM-JUIZ-3 | `511b6cada` | `app/docs/BACKLOG.md:908` |
+| VIVA-DELEGA-AO-JUIZ | `051c3370d` | `app/docs/BACKLOG.md:1688` |
+| BO-B-DIAPAGO-SE-CONTRADIZ | `02bcfd971` | `app/docs/BACKLOG.md:1671` · `app/docs/RELATO.md:11224` |
+| O137 | `aa6d4ba7c`, `8fddf8874` | `app/docs/BACKLOG.md:1559` |
+| ESCRITOR-UNICO-DE-CHAMADO | `4fdca7bfc`, `f7c6a62a0`, `9ffa5e681` | `app/docs/BACKLOG.md:837` |
+| BUG-DIA-SEM-SAIDA, também DIA-SEM-SAIDA | `fd58a37db`, `3c6dab5dc`, `d9e386849` | `app/docs/BACKLOG.md:1666` |
+| C7-DISPUTA-FECHA-POR-UM-JUIZ, C7 nos assuntos de 22/10 | `68a66c0be`, `10ecf54b5`, `c5b8c7ac2` | `app/docs/BACKLOG.md:1665` · `app/docs/RELATO.md:11510`, `:11530` |
+| O40, correspondente a K8 | `8c3035bc9` | `app/docs/BACKLOG.md:1484` · `anexo_pousos.txt:166` |
+
+### (c) Obra do commit sem linha própria no bloco OBRAS — 31 [nao verificado]
+
+A ausência é no mapa produzido por `_linhas_obras()` para o bloco inteiro. A referência por item identifica a entrada do anexo. `bin/rc_sem_colher.py:523–536` · `app/docs/BACKLOG.md:714`, `:2828`
+
+| Obra | Hash(es) e fonte |
+|---|---|
+| N-PELA-MEDIDA | `4c9321cdc` · `anexo_pousos.txt:32` |
+| CRON-15-PRAZO-0412 | `93e305860` · `anexo_pousos.txt:42` |
+| AGENTE-NO-MODELO-NA-FONTE | `78cb8aee4` · `anexo_pousos.txt:47` |
+| BATERIA-4O-PARAMETRO | `558de6bd4` · `anexo_pousos.txt:55` |
+| PONTA-PEQUENA-NA-BORDA | `71efa33d7`, `b8f12a692` · `anexo_pousos.txt:64–65` · `app/docs/RELATO.md:2869` |
+| E4C-F5 | `ce4a9887e` · `anexo_pousos.txt:70` · `app/docs/BACKLOG.md:2119` |
+| B1-30-CONSTRUTOR | `f82d53543` · `anexo_pousos.txt:72` |
+| FERIADO-P4-MINIMO-V2-2211-1105 | `df7cd9d29` · `anexo_pousos.txt:76` |
+| HJ-091 | `8376da7aa`, `0389cf649` · `anexo_pousos.txt:82`, `:87` |
+| RMDIR-COM-GUARDA | `8dbe7db20` · `anexo_pousos.txt:83` |
+| [nome]-ANDAM-JUNTO | `2b0f888d5` · `anexo_pousos.txt:85` · correspondência em `app/docs/BACKLOG.md:785` e `app/docs/RELATO.md:6343` |
+| CAL09 | `9990a5d2f` · `anexo_pousos.txt:86` · fila do opus em `app/docs/BACKLOG.md:787` |
+| BUG-CADASTRO-C5E | `691269ce2` · `anexo_pousos.txt:92` |
+| TRANCA-VIVAS-08 | `78994522d` · `anexo_pousos.txt:93` |
+| AUDITORIA | `0a747193e` · `anexo_pousos.txt:95` |
+| CRON-15-NOMEADOS | `ab85e7367` · `anexo_pousos.txt:96` |
+| O261-E-F2 | `a8709a532` · `anexo_pousos.txt:104` |
+| CLAUDE-MD-NO-RELATO | `e0bdbc8e9` · `anexo_pousos.txt:108` |
+| K6 parcial | `5dee1afda` · `anexo_pousos.txt:117` · registrado na linha conjunta `app/docs/BACKLOG.md:1676` |
+| FLUXO 2, M1–M4 | `8730e310d`, `abc33bca4`, `7a1b0c346`, `ea035793c` · `anexo_pousos.txt:121–122`, `:124`, `:127` |
+| CALENDARIO-MOSTRA-O-CARRO | `4bd622f74` · `anexo_pousos.txt:123` |
+| BUG-CONCORDE-SEM-ENTRADA | `c97dc2051`, `6b3ef750c` · `anexo_pousos.txt:128–129` |
+| VARREDURA balde 2 | `b8dab2a77` · `anexo_pousos.txt:130` |
+| ORDEM-REGEN | `6033ff192` · `anexo_pousos.txt:132` |
+| VARREDURA classe B | `f3459f8f8`, `8341d5391`, `50fdebbb5`, `88c074487`, `aa36219d7`, `6f189ffce` · `anexo_pousos.txt:134`, `:138`, `:140–141`, `:147–148` |
+| BO-RESOLVER-DIA-MUDO, produto e instrumento da mesma raia | `c40813656`, `9fe8d7e98` · `anexo_pousos.txt:136–137` · `app/docs/RELATO.md:11262`, `:11270–11271` |
+| VARREDURA balde 1 | `af5051f46`, `2c75650be` · `anexo_pousos.txt:145–146` |
+| VARREDURA classe A | `3c101c231`, `da8654924` · `anexo_pousos.txt:149–150` |
+| Retrato (b) | `68a66c0be` · `anexo_pousos.txt:159` · `app/docs/RELATO.md:11508` |
+| Escala E2 | `c5b8c7ac2` · `anexo_pousos.txt:161` · registrado na linha conjunta `app/docs/BACKLOG.md:1676` |
+| K5 | `8c3035bc9` · `anexo_pousos.txt:166` · `app/docs/RELATO.md:15260` |
+
+## 2. Quem lê a marca no BACKLOG
+
+| Leitor | O que faz com a marca |
+|---|---|
+| `bin/rc_sem_colher.py:466`, `:485`, `:545`, `:643`, `:674–685` | Em `paradas`, usa o fechamento para julgar a trava. Em `cabecas`, pula fechadas para escolher a primeira obra de cada raia que pode entrar em `OBRA OCIOSA`. Em `frescor_raias`, recebe do hook o veredito do ponteiro em duas leituras, árvore e HEAD, para validar o carimbo de RAIAS. |
+| `bin/hook_stop_fila1.py:175`, `:187`, `:281`, `:306`, `:397`, `:428`, `:1723–1738`, `:1841–1849` | Aplica o predicado ao ponteiro da ORDEM VIVA e à fila andável. Usa o resultado para desconsiderar `PAREI` de item parado, tirar fechadas da lista de travas e compor o aviso de fila 1 no Stop. |
+| `bin/handoff_sessao.sh:71–87`, `:139–142`, `:190–193`, `:235–238`, `:311–319`, `:333–339` | Usa o hook para publicar topo, item em curso, efeito do `PAREI`, lista travada e próximo passo. Chama `_item_fechado` também para filtrar os avais abertos do dia e as linhas abertas da raia do Contrato 20. |
+| `bin/disjuntor.py:2824–2835`, `:2868–2869`, `:2935–2943`, `:3876–3885` | Lê os andáveis pelo hook. Usa essa fila para identificar a obra pelo caminho da cópia e decidir se exige censo antes da vaga, nas vias Agent e `--censo`. |
+| `bin/backlog_estado.py:56–69` | Consulta o hook antes e depois da troca de estado. Imprime `FECHADO`, `PARADO` e a mudança do veredito da fila. |
+| `bin/interrompidas_estado.py:89–106`, `:121–137` · `bin/gerar_estado.py:237–245` | Marca uma interrompida elegível como `VOLTOU: a obra FECHOU` e a retira das contagens de abertas e atrasadas. `gerar_estado.py` publica as linhas e as contagens devolvidas pelo medidor. |
+
+A busca estática encontrou esses leitores operacionais em `bin/`. Em `app/`, os acessos executáveis ao BACKLOG encontrados foram os selos de existência da linha do CRON-15 e do padrão da FIO-E0-V4-E4B. Ambos verificam conteúdo específico da linha. `app/core/tests/test_marca_cron15.py:93–95` · `app/chamados/tests/e4b_c4_verificar.py:208–215`
+
+Há três leituras paralelas de **outros** estados do BACKLOG. `gerar_backlog_topo.py` filtra obras `O<n>` por `FEITO` e `NO AR`. `fabricante_alvo.py` filtra candidatos por `livre` e, no escalonamento, exclui estados com `no ar`, `feito` ou `fechad`. `alarme_sessao_ociosa.py` conta sua fila por `☑`, `FEITO` e `FECHAD`; o uso de `_ESTADO_TERMINAL` ali ocorre sobre o topo do RELATO. `bin/gerar_backlog_topo.py:6`, `:19–31` · `bin/fabricante_alvo.py:255–280` · `bin/alarme_sessao_ociosa.py:89–116`, `:119–145`
+
+Os selos de host exercitam a marca em fixtures para o Stop, `OBRA PARADA`, cabeça de raia e frescor da ORDEM VIVA. Foram lidos em código. `bin/tests/test_hook_stop_borda.sh:133–155` · `bin/tests/test_rc_sem_colher_trava_vencida.sh:117–131` · `bin/tests/test_rc_sem_colher.sh:405–419`, `:1175`, `:1262` · `bin/tests/test_raias_viva.sh:55–84`
 
 ## 05/12 18:38 · sessao d76d8b87379a · UI-RESCISAO · leitura · origem=Code
 
@@ -271,40 +470,4 @@ A suíte Django e o Ruff ficam **[nao verificado]** neste host. As duas falhas d
 
 [Relato da volta](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/r.md) · [msg_c22.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-172100/app/msg_c22.txt:1)
 
-## 05/12 17:28 · sessao e6cb00a059f9 · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
-
-**c7s verde nos testes locais.** A mensagem da quarentena e a docstring da raia vazia descrevem a janela do backup. A condição do teste da quarentena foi preservada. A lição de 17/09 mantém a exigência do ensaio do dia e aponta para a consulta de horários. [test_quarentena.py:83](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/core/tests/test_quarentena.py:83), [test_raia_vazia.py:5](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/core/tests/test_raia_vazia.py:5), [LICOES.md:13](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/docs/LICOES.md:13) [nao verificado]
-
-O selo passou a varrer os textos de `app/` e conferir os horários atribuídos ao disparo da sombra contra o render. Com os textos de `eb092239f`, falhou por asserção nos três pontos do laudo e na nota de refazimento das pendências. Com a cura, passaram os cinco testes Python e o selo de host. A redação de dois registros históricos também foi ajustada para vincular as horas às datas dos incidentes. [Selo Python:87](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/core/tests/test_crons_na_documentacao.py:87), [evidência local:15](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/r.md:15)
-
-Os **12 mutantes** restauram, um por vez, a atribuição da janela à sombra nos dois testes, o horário antigo na lição e em duas notas de pendências, a dependência do dump do backup em três textos e os horários antigos do cartório, geofence, censo de fase e alerta de justificativas. Todos voltaram a falhar por asserção. [mut_c7s.json:4](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/mut_c7s.json:4) [nao verificado]
-
-Entregues o censo de 841 linhas candidatas e a mensagem com LEI-AKITA. Suíte inteira, certificação do Code, opus final e produção **[nao verificado]**. [r.md:34](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/r.md:34), [msg_c7s.txt:16](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/msg_c7s.txt:16) [nao verificado]
-
-## 05/12 17:23 · sessao f29ef0548070 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: achado 2 | proximo: Code verifica RED, mutantes e suite e encaminha ao opus | onde: app/ponto/services/fechamento.py:768  
-leis lidas: LEI-AKITA, L-126 e RED-CERTO. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/r.md:2)
-
-Os quatro dublês do fechamento agora devolvem `CelulaDia.objects.none()`, preservando a consulta em lote que alimenta o motor. Os callbacks de premarcação capturam os valores da própria iteração para corrigir o B023. [Justificativa e censo](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/r.md:4)
-
-Nos recortes em memória, trocar o `QuerySet` por `[]` reproduziu o `AttributeError`. Retirar os argumentos padrão de cada callback produziu `AssertionError` na checagem com execução adiada. A execução dos testes afetados ficou bloqueada pela falta do Django, e o Ruff estava indisponível. Suíte e lint da f34 [nao verificado]. [Verificação local](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/r.md:16) [nao verificado]
-
-A mensagem de entrega inclui o selo LEI-AKITA e os 20 erros da inteira_f33. [msg_f34.txt](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/msg_f34.txt:1)
-
-## 05/12 17:20 · sessao d7ba84675cd6 · OS6-BOTAO-DO-DIA · construtor · origem=Code
-
-O cartão agora passa o `ap` já calculado à guarda única. O censo encontrou também o formulário individual do **Resolver dia**, que passou a ler a mesma guarda e conserva os requisitos de C19 e de aplicação do horário. Juízes novos = 0. [Cartão](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/templates/chamados/partials/_pergunta_card.html:54) · [Guarda](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/chamados/services/fio.py:379) · [Resolver dia](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/colaboradores/services/calendario.py:129) [nao verificado]
-
-| Sítio | Leitura da guarda |
-|---|---|
-| Cartão normal e com confirmação, no detalhe e no HTMX | Passou a ler pela [tag de três argumentos](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/chamados/templatetags/chamados_tags.py:287). | [nao verificado]
-| Modal normal e com confirmação | Já lia pelo [filtro do modal](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/chamados/templatetags/chamados_tags.py:280). |
-| Botão da data na gaveta da Folha | Já lia pelo [serviço de disponibilidade](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/chamados/services/fio.py:439). |
-| Resolver dia no calendário e na gaveta do colaborador | Passou a ler pelo [produtor da opção](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/colaboradores/services/calendario.py:129). | [nao verificado]
-
-O teste do cartão cobre `invalida`, `pendencia_admin` e uma resposta aplicável sem pendência, nas duas variantes. Os quatro mutantes restauram a lista própria do cartão, removem a checagem de `pendencia_admin`, retiram `invalida` da guarda e desligam a guarda no Resolver dia. [Testes do cartão](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/chamados/tests/test_botao_do_dia_c17.py:43) · [mut_c17.json](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/mut_c17.json:1) [nao verificado]
-
-No ensaio local, o produtor do Resolver dia ofereceu `validar_hora` indevidamente na base, passou com a cura e voltou a falhar com os dois mutantes que o afetam. A renderização do cartão parou no import de `django.core`. O RED-CERTO do cartão, a suíte inteira e a certificação pelo Code e pelo opus seguem **[nao verificado]**. [Evidência e censo completo](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/r.md:27) · [Mensagem de commit](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/msg_c17.txt:1) [nao verificado]
-
-_10719 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10722 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
