@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 11:06** · publicado em **05/12/2026 11:13** (UTC-3)
+> Ultima resposta processada: **05/12/2026 11:23** · publicado em **05/12/2026 11:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 11:23 · sessao b47818c3aaae · UI-RESCISAO · construtor · origem=Code
+
+Corrigi o dublê da c1t. A cadeia `fechamentos.filter(...).order_by(...).values(...).first()` agora retorna `None`, e o teste da borda verifica que `dados['saldo_banco']` é `None`, o campo que o template lê para exibir “sem fechamento”. O censo encontrou um único dublê a corrigir. [Teste](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/tests/test_rescisao_periodo.py:42) · [Template](/home/ronald/wt-codex-ui-rescisao-001531/app/templates/folha/_rescisao_posicao.html:38) · [Censo](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:5) [nao verificado]
+
+- `folha.tests.test_rescisao_periodo` passou **3 de 3**. Em memória, retirar `fechamentos=fechamentos` reproduziu o `AttributeError` da base. Trocar o saldo retornado por `0` fez a nova asserção falhar com `0 is not None`. [Resultados e mutantes](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:6) [nao verificado]
+- `folha.tests.test_rescisao` parou na importação de `django.conf`. O resultado dos testes desse módulo fica [nao verificado]. [Importação](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/tests/test_rescisao.py:6) [nao verificado]
+- O commit ficou pendente porque o brief também veda `git commit` e alterações em `.git`. A mensagem pedida está no relatório. [r.md](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:13) [nao verificado]
 
 ## 05/12 11:06 · sessao 88da1db5a879 · CATRACA-SEM-LINHA · construtor · origem=Code
 
@@ -435,14 +443,4 @@ Os **19 testes focados sem Django passaram**. Em memória, apagar ou duplicar a 
 
 O recorte Django, a inteira e a execução dos mutantes externos de `red_c1n` seguem [nao verificado]. [Âncoras comparadas](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:24) · [Comandos da sessão](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:38)
 
-## 05/12 08:51 · sessao c3e997233e5f · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code roda RED-CERTO e suíte na sessão com Django, ausente nesta cópia | onde: manage.py:11 [nao verificado]
-
-O gate e o CSF consultam `perguntas_que_seguram_csf`, que julga as respostas por `sem_veredito_entre`. No fecho comum, a resposta sem veredito de uma disputa aberta segura quando foi redirecionada a outro chamado vivo de furo ou de supervisão. A órfã local e o FIO-DUP com destino `outros` passam pelo gate. [Supra-juiz](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/ponto/supra_juiz.py:719) · [Gate](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/chamados/models.py:742) · [CSF](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/ponto/supra_juiz.py:629)
-
-**49 testes em memória passaram.** O teste novo falhou na base c12d e voltou a falhar com o mutante D, que retira a aceitação do destino de supervisão. A suíte Django, os tetos e a correspondência dos rótulos T, E e X com o executor externo estão [nao verificado]. [Execução](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:46) [nao verificado]
-
-Entregues o [relatório com diff, leitores, âncoras e comandos](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:1) e a [mensagem com OBRA e LEI-AKITA](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c12e.txt:3).
-
-_10631 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10632 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
