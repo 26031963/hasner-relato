@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 16:34** · publicado em **05/12/2026 16:37** (UTC-3)
+> Ultima resposta processada: **05/12/2026 16:39** · publicado em **05/12/2026 16:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 16:39 · sessao 2455ad998aac · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: certificação pelo Code e revisão pelo opus final NOVO | onde: app/ponto/tests/test_e4b_c5_sem_banco.py:415  
+leis lidas: LEI-AKITA 1, 2, 5, 7, 9 e 11 (CLAUDE.md:8), HX-ADMIN-DECIDE-O-DIA (app/ponto/portas/celula.py:1035), corte CSF (app/docs/CORTES.md:522), escritor único (app/docs/GLOSSARIO.md:12).
+
+A folga editada com `trabalhou` via admin conserva a decisão e o chamado fica aberto, sem nova cobrança. Na folga editada sem decisão humana, a cobrança indevida é lavrada por `lavrar_veredito` e o CSF baixa o chamado. O consumidor consulta a lavra gravada. (app/ponto/tests/test_e4b_c5_sem_banco.py:1003 e :1019, app/chamados/reconciliador.py:1639)
+
+**RED-CERTO.** Os quatro testes falharam na base por asserção e voltaram a falhar com os respectivos mutantes. A rodada focada passou 81 testes. (app/ponto/tests/test_e4b_c5_sem_banco.py:415, app/mut_c21.json:1)
+
+| Item | Mutante e motivo do RED |
+|---|---|
+| 1 | Retira o encaminhamento da cobrança legada a `lavrar_veredito`. O teste deixa de encontrar a lavra na saída do escritor. (app/ponto/services/cartorio.py:1934, app/ponto/tests/test_e4b_c5_sem_banco.py:1003) |
+| 2 | Aceita as cobranças legadas sem consultar `classificar_dia`. O cartório passa a retratar com cobertura pendente, previsto positivo ou fora de vínculo. (app/ponto/services/cartorio.py:2190, app/ponto/tests/test_e4b_c5_sem_banco.py:1010) |
+| 3 | Remove a precedência do admin na leitura. A ata legada volta a autorizar o consumidor a retratar. (app/ponto/supra_juiz.py:567, app/ponto/tests/test_e4b_c5_sem_banco.py:415) |
+| 4 | Remove a guarda do admin no escritor. Surge `lavra_csf` no cenário da folga editada com `trabalhou`. (app/ponto/portas/celula.py:1127, app/ponto/tests/test_e4b_c5_sem_banco.py:1019) |
+
+**Censo de chamadas**
+
+| Função | Chamadores na base e destino |
+|---|---|
+| `lavrar_cobranca_da_folga` | A chamada em `app/ponto/services/cartorio.py:2188` foi retirada. A lavra entra junto com a ata por `lavrar_veredito`. (app/ponto/services/cartorio.py:1933, app/ponto/portas/celula.py:1097) |
+| `relavrar_cobranca_da_folga` | As chamadas em `app/ponto/services/cartorio.py:1952` e `app/chamados/reconciliador.py:1640` foram retiradas. O cartório grava pelo escritor único e o consumidor pergunta ao CSF. (app/ponto/services/cartorio.py:1933, app/chamados/reconciliador.py:1639) |
+| `_reescrita_da_folga_cobrada` | A chamada em `app/ponto/services/cartorio.py:1597` migrou para a consulta ao classificador com os insumos correntes. A chamada do relavrador em `app/ponto/services/cartorio.py:2186` saiu com ele. Os ramos normal e `nunca_bateu` consultam a mesma função. (app/ponto/services/cartorio.py:1324 e :1604) |
+| `_lavra_da_cobranca` | Permanecem o reconciliador, o texto da retratação e `impedimento_csf`. Os três recebem primeiro a lavra humana. (app/chamados/reconciliador.py:1173, app/ponto/supra_juiz.py:567, :581 e :602) |
+
+Os testes que carregavam os escritores antigos passaram a exercitar a porta canônica ou a preparar uma lavra já gravada. O consumidor conserva um espião para detectar a volta da relavra. As referências antigas dos mutantes c7 estão em literais. (app/ponto/tests/test_e4b_c5_sem_banco.py:310, :343, :795, :972, app/ponto/tests/test_e3_nb_impressao_memoria.py:175, app/ponto/tests/test_os6_turno_aberto_saida.py:298, app/chamados/tests/e4b_c7_mutantes.py:37, :45, :99 e :194)
+
+A rodada ampliada teve 147 de 152 testes aprovados. Os cinco erros de importação também ocorreram na base. (app/chamados/tests/test_e4b_c4_tranca_memoria.py:145, app/chamados/tests/test_e4b_c4v14_memoria.py:51) Suite certificada, aprovação do opus final, produção, dinheiro e hash da exportada [nao verificado].
+
+Entregues [msg_c21.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-123246/app/msg_c21.txt:1) e [mut_c21.json](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-123246/app/mut_c21.json:1).
 
 ## 05/12 16:34 · sessao 3f730831af84 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -376,38 +407,4 @@ leis lidas: LEI-AKITA 1, 2, 5, 7 e 9 (`CLAUDE.md:11–32`), L-061 (`app/docs/LEI
 
 A análise foi estática, em somente leitura. O resultado dos consertos propostos e da reexecução do smoke está **[nao verificado]**.
 
-## 05/12 14:19 · sessao 9cc08e281cc0 · PAR-PELO-TURNO · verificador · origem=Code
-
-RESUMO: verde 22 | proximo: aceitar a matriz RED da c2r3 | onde: app/ponto/tests/test_par_pelo_turno_matriz.py:657  
-leis lidas: V6 e Lei 1 da órfã (`app/docs/PROMPTS.md:2852,3025`), L-025, L-073, L-084, L-085, L-087, L-088, L-092, L-095, L-097 e L-115 (`app/docs/LEIS.md:76,100,113,115–117,119–120,125,153`), Madrugada 4b/4c e arbitragem C9/C12 (`app/docs/RELATO.md:17002–17003,19745`), B13/B14, O68b e O95 (`app/ponto/turnos.py:85–103,1029–1036,1106–1128`).
-
-| Classe | Estado | Motivo certo? | Evidência | Conserto |
-|---|---|---|---|---|
-| 01 | FALHA | Sim | V6 G1. Nos três casos de extensão noturna, o juiz devolve E aberta e S órfã. A asserção exige um par fechado com as duas PKs no dia da E. `test_par_pelo_turno_matriz.py:89–99` · `AssertionError` em `suite_c2r3.log:29,54,79`. | — |
-| 02 | FALHA | Sim | V6 G3. O juiz separa as duas pontas nos três excessos curtos. A asserção exige preservar o par legítimo. `test_par_pelo_turno_matriz.py:110–121` · `AssertionError` em `suite_c2r3.log:104,129,154`. | — |
-| 03 | PASSA | Legítimo | A ata marca as PKs 102 e 103 como `Xi`. O juiz mantém um só turno, identifica o miolo como pausa e desconta seus 60 min, deixando 660 min realizados. `test_par_pelo_turno_matriz.py:123–132`. | — |
-| 04 | FALHA | Sim | V6 G2/G3. A PK 102, julgada S às 07:56 pela ata, fica órfã em vez de fechar a noite. A asserção exige que a E das 09:06 continue em seu próprio turno, com ou sem S diurna. `test_par_pelo_turno_matriz.py:138–147` · `AssertionError` em `suite_c2r3.log:179,204`. | — |
-| 05 | FALHA | Sim | L-087 G3. O juiz junta as quatro PKs em `101→104`. A S e a nova E declaradas na ata exigem dois pares, `101→102` e `103→104`. `test_par_pelo_turno_matriz.py:153–159` · `AssertionError` em `suite_c2r3.log:233`. | — |
-| 06 | PASSA | Legítimo | A marca das 19h que a ata julga E abre a jornada noturna própria. O teste confere as PKs e o realizado com o diurno fechado e com o diurno ainda aberto. `test_par_pelo_turno_matriz.py:168–181`. | — | [nao verificado]
-| 07 | PASSA | Legítimo | Para pausa inferida, Base junta a 180 min e separa a 181, Plantão junta a 480 e separa a 481, e Partido separa até com vão zero. Duas marcas `Xi` mantêm a pausa declarada nos casos exercitados. O teste confere pontas, miolo e realizado. `test_par_pelo_turno_matriz.py:183–215`. | — | [nao verificado]
-| 08 | PASSA | Legítimo para a regra exercitada | O vão de 6 h preserva dois pares, com 540 e 840 min nos respectivos dias. Um mutante que só omitisse o alerta de interjornada passaria por este teste, que verifica pareamento e minutos. `test_par_pelo_turno_matriz.py:217–227` · `app/docs/PROMPTS.md:2852`. | — |
-| 09 | FALHA | Sim | V6/O68b. Na volta a `26 h + 1 s`, o juiz absorve a nova E no turno aberto e deixa a S final órfã. A regra exige dois pares fechados. `test_par_pelo_turno_matriz.py:229–248` · `AssertionError` em `suite_c2r3.log:258`. | — |
-| 10 | FALHA | Sim | V6. O juiz separa `12 h + 1 s` e `26 h` exatas, que deveriam fechar. Também fecha `27 h`, que deveria separar. A asserção distingue o teto diário, que sinaliza C9, do limite absoluto inclusivo de 26 h. `test_par_pelo_turno_matriz.py:250–266` · `AssertionError` em `suite_c2r3.log:284,309,334`. | — |
-| 11 | FALHA | Sim | V6/O68b. Com DNA, a candidata posicional PK 104 fica como E de outro turno aberto, quando deveria fechar o primeiro acima do teto diário. Sem DNA, o juiz fecha a 27 h com limite do chamador de 30 h, violando o máximo de 26 h. `test_par_pelo_turno_matriz.py:268–302` · `AssertionError` em `suite_c2r3.log:359,387`. | — |
-| 12 | FALHA | Sim | V6/O95. Com fato posterior, a PK 102 fica interna e o turno segue aberto, embora a S seja elegível para fechar. Sem DNA, a rota inversa fecha indevidamente a 27 h com limite do chamador de 30 h. `test_par_pelo_turno_matriz.py:304–337` · `AssertionError` em `suite_c2r3.log:412,436`. | — |
-| 13 | PASSA | Legítimo | B13/B14. E sozinha preserva o furo, S sozinha conserva a condição de órfã, e pares de 0 e 60 s ficam sem fecho. Os casos O68b e O95 verificam que essas rotas também rejeitam o fecho degenerado. `test_par_pelo_turno_matriz.py:339–362`. | — |
-| 14 | FALHA | Sim | Lei 1. Sem par na véspera, a S órfã PK 103 fica no dia civil 21/10. A asserção exige a mesma PK, ainda órfã, em 20/10. `test_par_pelo_turno_matriz.py:364–374` · `AssertionError` em `suite_c2r3.log:460`. | — |
-| 15 | FALHA | Sim | L-085. A consulta por PK atribui a S a 23/10 em vez de 21/10. Avulso, competência e lote deixam o turno de 21/10 aberto, sem a quarta PK. A jornada de 25 h 40 min deveria fechar toda no dia da E. `test_par_pelo_turno_matriz.py:497–525` · `AssertionError` em `suite_c2r3.log:534,565,589,614`. | — |
-| 16 | PASSA | Legítimo | Madrugada 4b. A E de contexto fica aberta na véspera, o par `02:00→10:00` conserva as duas PKs em 21/10 e as 8 h aparecem tanto no fechamento quanto em `DiaPago`. `test_par_pelo_turno_matriz.py:531–558`. | — |
-| 17 | FALHA | Sim | Madrugada 4c. O fechamento devolve `(0.0, 0, 0)` onde a referência sem contexto é `(0, 0, 1)`. As horas e o saldo seguem zerados, mas a batida de contexto apaga o sinal de sem movimento. O fechamento lê `batidas` da janela ampliada para decidir esse sinal. `test_par_pelo_turno_matriz.py:568–596` · `app/ponto/services/fechamento.py:778–787,1264–1270` · `AssertionError` em `suite_c2r3.log:642,674,706`. | — |
-| 18 | FALHA | Sim, nas duas asserções | No fato bruto, `:619` recebe E 12 aberta e S 13 órfã onde deveria receber o par fechado. Na lista, `:657` recebe um `C9` extra quando o `C12/l084_do_dia` está publicado para o mesmo colaborador em 09/11. `test_par_pelo_turno_matriz.py:619,639–658` · `AssertionError` em `suite_c2r3.log:735,757`. | — | [nao verificado]
-| 19 | FALHA | Sim | V6/L-097. O juiz devolve a E das 07h aberta em vez do par fechado com a S da 01h. A Gestão devolve `[]` tanto onde deveria publicar `('sem_decisao', 300)` quanto onde deveria publicar `('nao', 300)` com a recusa vigente. `test_par_pelo_turno_matriz.py:674–709` · `AssertionError` em `suite_c2r3.log:780,807,839`. | — |
-| 20 | FALHA | Sim | L-087. O juiz absorve a S das 09:05 e a E das 09:15 num único turno. A ata exige fechar o primeiro bloco e abrir o segundo, que só fecha quando tem sua própria S. `test_par_pelo_turno_matriz.py:401–410` · `AssertionError` em `suite_c2r3.log:484,509`. | — |
-| 21 | FALHA | Sim | L-073. Às `06:59:59`, com relógio fixado no mesmo fuso, a API publica `[False]` para o estado aberto. API, tela e PDF já incluem a PK 21 da S que só bate às `07:00:00`. A asserção do juiz para o mesmo instante passa. `test_par_pelo_turno_matriz.py:720–749` · `AssertionError` em `suite_c2r3.log:871,903,937,971`. | — |
-| 22 | PASSA | Legítimo | L-025/L-092. A retratada segue visível no bruto, a S pendente fecha o par apurável, e a Pauta DP registra pago 7 → devido 8 com o hash do gravado preservado. `test_par_pelo_turno_matriz.py:774–806`. | — |
-
-Na **classe 18**, o subteste “fábrica real” passa. Em 11/11, a primeira S às 16h fica exatamente a 3 h do marco das 19h. Isso permite que o primeiro par chegue ao julgamento pelas pontas do dia, `03:59:59` e `22:01`, ambas a mais de 3 h dos respectivos marcos. A asserção conta uma ocorrência de `l084_do_dia`. A falha na linha 657 é outro cenário, em 09/11. O teste grava o C12 desse dia, a lista publica o C12 esperado e a única diferença do `assertCountEqual` é o `C9` que sobrou. A lista da cópia acrescenta as duas lavras ao mesmo conjunto de assinaturas. `app/ponto/tests/test_par_pelo_turno_matriz.py:603–630,631–658` · `app/ponto/motor_calculo_v2.py:1746–1758,1769–1812,2199–2202` · `app/escala/services/cadastro_realidade.py:1006–1009,1027–1030` · `suite_c2r3.log:735,757`.
-
-O recorte tem **15 classes com falhas pelo motivo certo e 7 que passam legitimamente**, somando 36 falhas de asserção em 22 testes. Frente aos **21/22** da triagem anterior relatada no brief, só a **18** muda de classificação RED-CERTO. Continua em **FALHA**, agora pela regra de pareamento e pela arbitragem. O diff anexo altera somente essa classe. A comparação nominal com o `r_tri.md` anterior é [nao verificado]. `suite_c2r3.log:983,985` · `q_c2r3.md:1,3` · `wt_c2r3.diff:5`. [nao verificado]
-
-_10696 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10697 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
