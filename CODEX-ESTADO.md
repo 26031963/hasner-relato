@@ -1,7 +1,67 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 15:25** · publicado em **05/12/2026 15:32** (UTC-3)
+> Ultima resposta processada: **05/12/2026 16:34** · publicado em **05/12/2026 16:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 16:34 · sessao 3f730831af84 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certifica RED-CERTO e suite e encaminha ao opus | onde: app/ponto/tests/test_premarcacao_sem_marcos.py:93  
+leis lidas: L-085, L-087 e L-126 em `app/docs/LEIS.md:117,119,147`, perímetro em `CLAUDE.md:118–119` e aval DUAS-PARADAS-0512-1630 item 1 pelo brief.
+
+A chamada direta apurou **420 min** com e sem geradora. No caso de seis marcas, houve uma substituição e nenhuma chave de intervalo em 25/10 às 02:00. A carga em lote manteve o período da véspera com **zero chamadas** a `_escalas_da_ata`. `app/ponto/tests/test_premarcacao_sem_marcos.py:93–183`
+
+Os **39 testes** da sonda em memória passaram, com as asserções de f31 preservadas. Os **oito mutantes** falharam por asserção. A suíte Django real, o DIFF de dinheiro, a reversão e o hash da exportada ficam [nao verificado]. `app/ponto/tests/test_flip_auto_relogio.py:24–56`, `app/ponto/tests/test_premarcacao_sem_marcos.py:185–232`, `app/mut_f33.json:2`
+
+Os mutantes novos retiram a recusa da chamada do motor, elevando o resultado a **660 min**. Ignoram a recusa no juiz, recriando a chave de **02:00**. Ou trocam a carga em lote por `_escalas_da_ata`, produzindo **uma chamada**. `app/ponto/motor_calculo_v2.py:664`, `app/ponto/juiz_batida.py:320`, `app/ponto/turnos.py:1600`
+
+[Relatório com o diff integral do motor](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/r.md) · [Mutantes](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/mut_f33.json) · [Mensagem](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/msg_f33.txt)
+
+## 05/12 16:33 · sessao 5eafc44f623e · PAREI-ESTACIONA-SO-A-OBRA · censo · origem=Code
+
+RESUMO: achado | proximo: ampliar o RED para cobrir a troca do topo e as travas simultaneas | onde: bin/hook_stop_fila1.py:1655
+leis lidas: DUAS-PARADAS-0512-1630 item 3 (app/docs/PROMPTS.md:3540, app/docs/BACKLOG.md:1354), LEI-AKITA (CLAUDE.md:11), PARADA 1–3 (CLAUDE.md:168), PARADA 4–6 (.claude/skills/paradas-e-avais/SKILL.md:19), despacho (.claude/skills/fila-e-dossie/SKILL.md:25), Stop por aviso (app/docs/CORTES.md:634), RAIAS 3 (CLAUDE.md:196).
+
+## LEITORES
+
+- **Stop, `PAREI !` comum.** O ponto exato que devolve o turno pelo `!` é `main`, em `bin/hook_stop_fila1.py:1822–1823`. `_relato_parou` exige que a primeira linha útil do painel trave a obra apontada por `ORDEM-VIVA-TOPO` e que nenhum outro item ande segundo o BACKLOG. `_parei_do_em_curso` procura `!` em qualquer ponto da linha `PAREI:`, compara IDs inteiros e exclui CLEAR, COTA e SONDA. Com outra obra andável, o Stop registra o aviso para seguir a fila e encerra em silêncio. A fila pendente, por si, permite encerrar. `bin/hook_stop_fila1.py:462`, `bin/hook_stop_fila1.py:1655–1738`, `bin/hook_stop_fila1.py:1832–1851`, `bin/hook_stop_fila1.py:1882–1891`.
+- **`lei:` só estaciona a obra por conduta.** O sítio exato é **PARADA item 3**, que manda publicar a pergunta e seguir o próximo item que independe dela. A regra de despacho manda pular a obra travada por lei. O Stop rejeita `lei:` na porta do `PAREI` e sua lista de andáveis lê a coluna de estado do BACKLOG. Uma linha `lei:` sozinha no RELATO não retira a obra da lista do hook. `CLAUDE.md:174–179`, `.claude/skills/fila-e-dossie/SKILL.md:25–29`, `bin/hook_stop_fila1.py:102`, `bin/hook_stop_fila1.py:178–187`, `bin/hook_stop_fila1.py:287–309`, `bin/hook_stop_fila1.py:1684–1700`.
+- **Stop, outras formas.** `_topo` separa a faixa `censo-` da janela de duas linhas. `_esperando_com_prova` pode liberar o turno por censo literal com wrapper vivo da obra ou por `ESPERANDO:` com as provas declaradas válidas. Sem prova, deixa `NOPROVA` e segue a decisão de fila. `RESPONDIDA por … antes: PAREI:` fica fora da porta genérica pelo prefixo. `PAREI: ! CLEAR` tem porta própria no orçamento, com disparo, handoff e guardas. `_adia_clear` consulta o veredito do `PAREI` comum e, no PreToolUse, a declaração de espera para adiar o gatilho. `bin/hook_stop_fila1.py:516–553`, `bin/hook_stop_fila1.py:856–868`, `bin/hook_stop_fila1.py:914–943`, `bin/hook_stop_fila1.py:1360–1362`, `bin/hook_stop_fila1.py:1425–1478`, `bin/hook_stop_fila1.py:1546–1554`, `bin/hook_stop_fila1.py:1584–1595`, `bin/hook_stop_fila1.py:1687`, `bin/hook_stop_fila1.py:1827–1831`.
+- **`disjuntor.py`.** No B3, `_pergunta_b3` lê `PAREI: ! <obra> | …` como trava ou pergunta de desenho, e `lei: <obra>` como pergunta de lei. Ambas abertas para a mesma obra impedem a soltura por desenho respondido. Uma `RESPONDIDA por` de desenho pode instruir essa soltura com aval válido e novo APROVA. O B3 retém o **merge da obra**. `_responde_parei_b3` também lê a forma `PAREI: ! <obra> B3` para reescrevê-la. No B4, `PAREI: ! COTA` com escada ativa e handoff novo libera o Stop. O escritor do censo relê a faixa para conferir a publicação, e o PreToolUse chama o orçamento do hook. `bin/disjuntor.py:840–852`, `bin/disjuntor.py:869`, `bin/disjuntor.py:910–928`, `bin/disjuntor.py:964–981`, `bin/disjuntor.py:997–1037`, `bin/disjuntor.py:1746–1774`, `bin/disjuntor.py:1882–1909`, `bin/disjuntor.py:2353–2359`, `bin/disjuntor.py:2491–2510`, `bin/disjuntor.py:347–351`, `bin/disjuntor.py:3431–3444`.
+- **`rc_sem_colher.py`.** Lê a faixa do censo e só a primeira linha da janela. Um `PAREI:` comum, com ou sem `!`, cala `OBRA OCIOSA` apenas para o ID inteiro na trava antes do primeiro `|`, salvo `RESPONDIDA por`. Censo exige prova. `ESPERANDO:` provado cala a obra só quando as identidades medidas apontam uma única obra. `lei:` cru fica fora desse filtro. A lista `OBRA PARADA` vem de `PROXIMO.md` com trava já satisfeita, por outro caminho. `bin/rc_sem_colher.py:453–498`, `bin/rc_sem_colher.py:551–567`, `bin/rc_sem_colher.py:601–656`, `bin/rc_sem_colher.py:733–757`.
+- **`handoff_sessao.sh`.** Lista até quatro linhas `PAREI`, `lei:` ou `!:` do bloco antes do primeiro `## `, reconhece citação e negrito e exibe DISCO à parte. Uma linha começada por `RESPONDIDA` fica fora desse recorte. Imprime separadamente se o `PAREI` trava o item em curso e se devolve o turno, pelos dois vereditos do hook. Exibe a prova de censo pela mesma função do Stop e a lista de travas pelo juiz do BACKLOG. `bin/handoff_sessao.sh:94–155`, `bin/handoff_sessao.sh:309–320`.
+- **`alarme_sessao_ociosa.py`.** Nas primeiras 40 linhas, `PAREI:` comum com ou sem `!` silencia o alarme **da sessão inteira**, inclusive se outra obra estiver livre. Exclui DISCO e `RESPONDIDA` terminal e exige prova para `censo-`. `lei:` e `ESPERANDO:` puros ficam fora. O alarme não controla o Stop. `bin/alarme_sessao_ociosa.py:33–45`, `bin/alarme_sessao_ociosa.py:119–158`.
+- **`disco_estado.py`.** Reconhece a própria linha de máquina `PAREI: ! DISCO-VIGIA` ou `AVISO:` para substituí-la ou removê-la. A inserção fica depois da segunda linha útil da janela do Stop/B3. `lei:` entra apenas na contagem de linhas úteis. `bin/disco_estado.py:378`, `bin/disco_estado.py:389–451`.
+- **`.claude/` e consumidores indiretos.** `settings.json` liga Stop, PreToolUse e PreCompact aos leitores acima. SessionStart imprime o handoff gravado. As skills registram a conduta de despachar, baixar `RESPONDIDA` e preparar o handoff. `keepalive.sh` reconhece texto do tmux, e `backlog_estado.py` consulta o juiz do BACKLOG. `.claude/settings.json:3–68`, `.claude/skills/fila-e-dossie/SKILL.md:25–29`, `.claude/skills/paradas-e-avais/SKILL.md:47–49`, `.claude/skills/raias-e-pouso/SKILL.md:33–35`, `bin/keepalive.sh:5–8`, `bin/backlog_estado.py:56–67`.
+
+**Selos de `bin/tests/`**
+
+| Selo | Caso que fixa |
+|---|---|
+| `test_hook_parei_com_andavel.sh:40–61` | O261 em `!` com VARREDURA livre dá veredito de não devolver pelo PAREI. O recado manda seguir e conta uma andável. VARREDURA marcada em `!` no BACKLOG devolve. |
+| `test_hook_parei_trava_o_item_em_curso.sh:52–76` | Export em `!` com O261 em curso fica fora da porta. `!` do próprio O261 com o restante travado libera. SONDA não vale como trava. |
+| `test_hook_parei_casa_id_inteiro.sh:56–75` | O142 casa inteiro apesar de O1/O14, O1 congelado fica fora e `PAREI: … lei:` sem `!` não libera pela porta. |
+| `test_hook_parei_so_lei.sh:42–76`, `test_hook_nao_cobra_congelado.sh:174–191` | Decisão técnica e lei caem no aviso. `!` da obra viva libera. Só registro fica fora da fila. A trava da congelada não cala a obra viva. |
+| `test_hook_stop_saida_valida.sh:40–48`, `test_hook_stop_borda.sh:187–212`, `_saida_do_stop.sh:4–18` | Saída silenciosa por PAREI, motivo `o RELATO declara PAREI` e uma leitura do BACKLOG por Stop. O auxiliar expõe o aviso que também sai em silêncio. |
+| `test_hook_le_o_marcador.sh:50`, `test_hook_nao_para_por_processo.sh:47–78`, `test_hook_nao_escreve_parei.sh:15–22` | Marcador com RELATO neutro, processo sozinho não serve de PAREI e o hook não sintetiza `PAREI: hook…`. |
+| `test_hook_esperando_com_prova.sh:66–191`, `test_hook_esperando_com_prova.sh:192–251`, `test_censo_antes_da_vaga.sh:375–479`, `test_codex_pergunta.sh:420–422` | PID/arquivo provado versus prova ruim, censo com wrapper vivo versus morto ou de outra obra, efeito no alarme e handoff, escrita idempotente na faixa sem deslocar a janela e emissão de `ESPERANDO:` pelo wrapper. |
+| `test_rc_sem_colher.sh:519–600`, `test_rc_sem_colher.sh:675–741` | Espera vinculada à obra, censo com e sem prova, ID inteiro antes do `\|`, outra obra, linha histórica ou respondida. |
+| `test_handoff_sessao.sh:140–166`, `test_alarme_vigia_a_sessao.sh:23–24`, `test_disco_estado.sh:531–574` | Lei citada após 14 respondidas aparece no handoff. PAREI nomeado cala o alarme. DISCO aparece inteiro no handoff, preserva a janela e sozinho não cala o alarme. |
+| `test_b3_solta_sozinho.sh:162–187`, `test_b3_solta_sozinho.sh:507–575`, `test_b3_solta_sozinho.sh:637–648` | Desenho respondido precisa de APROVA posterior. Lei aberta impede essa soltura. Rearme marca só a obra, é idempotente e deixa de calar o alarme. PreToolUse respeita a declaração de espera. |
+| `test_disjuntor.sh:123–137`, `test_disjuntor.sh:376–389`, `test_disjuntor.sh:529–534`, `test_disjuntor.sh:1287–1316`, `test_orcamento_contexto.sh:187–245`, `test_orcamento_contexto.sh:346–359` | Pares de CLEAR e COTA com handoff, janela de B3, recusa de merge armado, expiração de CLEAR, exclusão do CLEAR genérico e adiamento do gatilho por espera provada ou PAREI comum que libera. |
+
+## ESCRITORES
+
+- **Sessão.** Publica `PAREI: ! <trava> | espera <quem>` ou `lei:` com a pergunta, marca a linha `RESPONDIDA por <aval/hora>` quando chega a resposta e retoma a obra. O topo mostra a baixa do `!` da DIA e o despacho da f33. A sessão também escreve as linhas de CLEAR/COTA pedidas pelos respectivos recados. `CLAUDE.md:168–179`, `.claude/skills/paradas-e-avais/SKILL.md:47–49`, `app/docs/RELATO.md:2–8`, `bin/hook_stop_fila1.py:1423–1424`, `bin/disjuntor.py:2508–2510`.
+- **Scripts.** `disjuntor._parei_censo_no_relato` insere `PAREI: censo-<obra>` por `esteira_vigia.no_topo`, sob trava e sem duplicar. `rearma_b3` reescreve a linha B3 como `RESPONDIDA` após gravar o estado. `disco_estado.no_topo_disco` grava ou remove a linha de DISCO. `codex_pergunta.sh` emite `ESPERANDO:` no stderr, e o handoff grava `HANDOFF-SESSAO.md`. `bin/disjuntor.py:321–351`, `app/core/esteira_vigia.py:865–892`, `bin/disjuntor.py:1882–1909`, `bin/disjuntor.py:1957–1963`, `bin/disco_estado.py:407–451`, `bin/codex_pergunta.sh:1009`, `bin/handoff_sessao.sh:341–352`.
+
+## DECISOES
+
+- **Encaixe mínimo.** Mudar `_relato_parou` para consultar se sobrou obra despachável depois de aplicar as travas `!` e `lei:` **por ID de obra** à lista existente. Fazer `_parei_do_em_curso` e o recado consultarem a mesma identificação de travas. O marcador dá a prioridade, e mudar o marcador deixa a trava ligada ao ID original. Reusar `_casa_id_inteiro` e o classificador do topo, ler as declarações vigentes uma vez e excluir as respondidas. Aplicar o filtro ao despacho e ao veredito do Stop, preservando a lista de pertença que o disjuntor usa para exigir censo. Alterar PARADA item 1 no mesmo commit do hook, com o item 2 regendo o que exige `!`. `bin/hook_stop_fila1.py:117–124`, `bin/hook_stop_fila1.py:246–329`, `bin/hook_stop_fila1.py:544–553`, `bin/hook_stop_fila1.py:1655–1738`, `bin/disjuntor.py:2824–2835`, `bin/disjuntor.py:2935–2939`, `CLAUDE.md:168–175`, `app/docs/BACKLOG.md:1354`.
+- **RED.** Estender `test_hook_parei_com_andavel.sh`. Com A no topo da fila e `PAREI: ! A`, B livre e C com `lei: C`, o resultado deve ter só B despachável. Mover `ORDEM-VIVA-TOPO` para B e conferir que A continua estacionada. O contra-exemplo põe B também em `!`, mantendo C em `lei:`. Deve devolver pelo caminho da fila toda estacionada, com o motivo na trilha. Ao marcar o `!` de A `RESPONDIDA`, só A volta a ficar despachável. Usar o veredito e a trilha como oráculos, pois o aviso também tem stdout vazio. Na sonda em memória, o código atual manteve A andável após mover o marcador e devolveu `False` para `_relato_parou` quando as demais travas estavam só no RELATO. `bin/tests/test_hook_parei_com_andavel.sh:25–61`, `bin/tests/_saida_do_stop.sh:4–18`, `bin/hook_stop_fila1.py:287–309`, `bin/hook_stop_fila1.py:1655–1669`, `bin/hook_stop_fila1.py:1882–1891`.
+- **Alarme de sessão.** O leitor atual pode calar a cobrança global com uma só obra em `!`. Se o alarme tiver de cobrar as demais, o encaixe é consumir o mesmo veredito de andáveis, sem outro predicado. `bin/alarme_sessao_ociosa.py:33–45`, `bin/alarme_sessao_ociosa.py:138–158`, `CLAUDE.md:14–16`.
+- **Verificação.** Censo por leitura e sonda em memória. Execução dos selos e correspondência da árvore ao hash informado [nao verificado].
+
+perguntas de lei: 0
 
 ## 05/12 15:25 · sessao 114b027ca72e · RAZAO-DA-SOBRA · construtor · origem=Code
 
@@ -350,30 +410,4 @@ Na **classe 18**, o subteste “fábrica real” passa. Em 11/11, a primeira S �
 
 O recorte tem **15 classes com falhas pelo motivo certo e 7 que passam legitimamente**, somando 36 falhas de asserção em 22 testes. Frente aos **21/22** da triagem anterior relatada no brief, só a **18** muda de classificação RED-CERTO. Continua em **FALHA**, agora pela regra de pareamento e pela arbitragem. O diff anexo altera somente essa classe. A comparação nominal com o `r_tri.md` anterior é [nao verificado]. `suite_c2r3.log:983,985` · `q_c2r3.md:1,3` · `wt_c2r3.diff:5`. [nao verificado]
 
-## 05/12 14:12 · sessao 0b259185568d · OS6-BOTAO-DO-DIA · construtor · origem=Code
-
-A cura c14 está na cópia. O filtro do cartão agora delega a `estado_aplicacao_no_fio`. Se a testemunha lança uma exceção, o guarda devolve `indisponivel` e o cartão retira **Validar**, inclusive em pergunta de escolha. A docstring registra o motivo da BUG-PAR-163 volta b. [chamados_tags.py:153](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/chamados/templatetags/chamados_tags.py:153) · [fio.py:362](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/chamados/services/fio.py:362) · [_pergunta_card.html:49](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/templates/chamados/partials/_pergunta_card.html:49)
-
-**RED-CERTO.** Na base `0fc1e3031`, o teste falhou com `None != 'indisponivel'`. Com a cura, passou. O mutante repôs em memória a regra própria do filtro, que convertia a exceção em `None` e só retornava `indisponivel` para resposta `hora` com texto. A mesma asserção matou o mutante. Ao todo, 11 testes sem banco passaram. [test_bug_par_sem_banco.py:23](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/chamados/tests/test_bug_par_sem_banco.py:23) · [r.md:6](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/r.md:6)
-
-Sem exceção, os dois desenhos leem a mesma testemunha e preservam os retornos, inclusive `None` fora de escopo e `indisponivel` para hora com texto quando a testemunha retorna `None`. Seis combinações confirmaram a paridade em memória. [models.py:5357](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/chamados/models.py:5357) · [fio.py:366](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/chamados/services/fio.py:366) · [r.md:5](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/r.md:5)
-
-O RED cobre o filtro que alimenta o cartão. Renderização Django, suíte inteira e certificação: [nao verificado]. O censo e a linha LEI-AKITA estão em [msg_c14.txt](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/msg_c14.txt:4). [nao verificado]
-
-## 05/12 14:11 · sessao 5a239c15fb6a · GRADE-FONTE-EM-DADOS · construtor · origem=Code
-
-RESUMO: verde | proximo: Code confere RED, mutantes e suíte, depois opus verifica | onde: bin/tests/test_grade_publicada.py:1115  
-leis lidas: LEI-AKITA 1, 2, 5 e 10 (CLAUDE.md:11,14,22,33) · MÃO ÚNICA (CLAUDE.md:153) · L-126 e RED-CERTO (app/docs/LEIS.md:147) · JUIZ-FECHADA (CLAUDE.md:239) · projeção reconstruível (app/docs/PLANO-PADROES.md:57) · BRIEF-SEM-EXCEPT (laudo_c19.md:15, anexo raspado).
-
-| Item | Origem | RED e mutantes | Comando e log |
-|---|---|---|---|
-| 1. Manifesto antes da raspagem | `bin/tests/test_grade_publicada.py:738` | Em `cbc509eb5`, o teste que vai pousar registrou a chamada real do bloco Bash a `raspar_publico.py` sobre a emissão privada antes da conferência. A asserção do argv deu **1 falha, 0 erros**. | [Comando RED](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md:19), [log RED n.3](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md:65) |
-| 2. Raspagem antecipada | `bin/relato.sh:177`, `bin/gerar_inventario.py:526` | Reinserir a raspagem de `$INVENTARIO_EMITIDO/lista.md` antes da conferência deu **1 falha, 0 erros**. Apagar a recusa por hash divergente fez a raspagem começar nos cinco casos adulterados, com **5 falhas, 0 erros**. | [Comando dos mutantes](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md:93), [logs](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md:143) |
-| 3. Classe da etiqueta | `app/folha/tests/_inventario_c3_mutantes.py:103` | O censo usa o mesmo leitor do gerador e recusa `ESC-16` em `test_ESC_15`. A base e o mutante sem a guarda aceitaram a etiqueta e produziram **1 falha, 0 erros** cada. | [Teste](/home/ronald/wt-codex-grade-fonte-em-dados-131136/bin/tests/test_grade_fonte_em_dados.py:742), [logs](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md:74) |
-| 4. Seis `suppress` | `bin/placar_grade.py:255,365,527`, `bin/gerar_inventario.py:105,106,119` | A mensagem traz uma linha por sítio com a exceção interceptada, o motivo da recusa e o código de saída. | [msg_c20.txt](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/msg_c20.txt:6) |
-
-**Selos de host com rc 0** · 61 em `test_grade_publicada.py`, 43 em `test_grade_fonte_em_dados.py` e 6 no recorte `test_inventario_gerador.sh`. [Comandos e logs](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md:159)
-
-Suíte integral, certificação pelo Code, verificação do opus e produção [nao verificado]. [nao verificado]
-
-_10694 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10696 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
