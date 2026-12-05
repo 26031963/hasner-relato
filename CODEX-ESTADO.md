@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 01:01** · publicado em **05/12/2026 01:03** (UTC-3)
+> Ultima resposta processada: **05/12/2026 01:10** · publicado em **05/12/2026 01:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 01:10 · sessao 7e6b90e4de16 · SUITE-POR-IMPACTO · construtor · origem=Code
+
+A c7 está na cópia, sem commit. O fluxo de `suite.sh` volta ao de `29e9f5cef`. O recibo registra os rótulos e as flags efetivas na pista e na VM, e classifica o rc 75 e o rc 2 de uso como pedidos sem execução. [bin/suite.sh:193](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite.sh:193) · [app/msg_c7.txt:1](/home/ronald/wt-codex-suite-por-impacto-231722/app/msg_c7.txt:1)
+
+Os **89 testes de impacto passaram** com dublês locais e nomes de artefatos adaptados. Na base, o caso `pre-opus --only core` gravou `inteira` nas duas rotas. O mutante que fixa `escopo=inteira` reproduziu o erro. Também falharam os mutantes que suprimem o recibo de uso, aceitam `Ran` com rc 75 e descartam o escopo legado sem medição. [app/r.md:12](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:12) [nao verificado]
+
+Os dois selos são idênticos aos da base. A execução intacta exige criar `.git` e fazer commits nas fixtures, operações vedadas nesta volta. **Selos verdes, inteira verde e primeiro efeito em volta real [nao verificado].** [app/r.md:16](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:16) [nao verificado]
+
+## 05/12 01:10 · sessao 443e63b9a5cc · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+Implementei a cura c8 na cópia. O cartório chama `relavrar_cobranca_da_folga` antes de montar a entrada de `pode_executar_csf`. Quando o juiz autoriza, `_retratar` fecha a cobrança com o motivo da lavra. [cartorio.py:1629](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/ponto/services/cartorio.py:1629)
+
+- **Escritores antes e depois.** `lavrar_cobranca_da_folga` escreve `ata['lavra_csf']`. `_gravar_estado` escreve `status_local` pela cadeia `_retratar` → `reconciliar`. O novo chamador é o rejulgamento síncrono. O censo inclui o consumidor do evento, o comando `supra_juiz` e a preservação da chave na ata. [Censo em r.md:8](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:8)
+- **Idempotência.** Se o cartório fechou a cobrança, o consumidor a exclui pelo filtro de vivos. Se ela segue viva, ele pode chamar a relavra de novo. Para o mesmo chamado e carimbo, a porta retorna antes de gravar, emitir evento ou auditar. O ensaio observou duas chamadas à relavra, uma à gravação e uma à auditoria. Concorrência entre transações [nao verificado]. [reconciliador.py:1626](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/chamados/reconciliador.py:1626), [celula.py:1042](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/ponto/portas/celula.py:1042), [teste:429](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/ponto/tests/test_e4b_c5_sem_banco.py:429) [nao verificado]
+- **RED e mutante em memória.** Com o cartório do HEAD, o teste falhou por `'aberto' != 'resolvido'`. Com a cura, passou. Substituir somente a chamada nova por `pass` reproduziu a mesma falha, com zero erros. A folga sem cobrança preservou a ata e o contador de fecho. A cobrança com `marcos_faltantes` continuou pelo caminho de marco. [r.md:18](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:18) [nao verificado]
+
+O recorte em memória passou **86 testes**. As tentativas Django de `ponto` e `colaboradores` pararam na importação de `django.core.management`. A triagem fornecida registra o `aberto` no teste existente da porta 2ato. Sua execução no HEAD, na cura e no mutante, a suíte inteira e o `APROVA` do opus para o B3 ficam [nao verificado]. [Comandos e resultados em r.md:20](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:20), [manage.py:11](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/manage.py:11) [nao verificado]
+
+Diff na cópia, sem commit. [msg_c8.txt:1](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c8.txt:1), [r.md:1](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:1) [nao verificado]
+
+## 05/12 01:09 · sessao 1e066e8b88fc · RESOLVER-F1 · construtor · origem=Code
+
+RESUMO: bloqueia 2 | proximo: Code executar a suíte PostgreSQL e colher as duas fotos por ID | onde: app/chamados/tests/test_medir_passivo_slot_celula.py:108  
+leis lidas: LEI-AKITA 2, 5, 8 e 9 (CLAUDE.md:14, :22, :29, :31), L-099, L-092, L-126, L-130 e L-113 (app/docs/LEIS.md:122, :125, :147, :151, :155), L-123 (app/docs/PLANO-PADROES.md:61).
+
+O juiz booleano agora projeta uma única derivação `(veredito, ramo, testemunha)`. `destino_encerrado` devolve o PK do chamado e `retratacao_com_trilha` devolve o PK do ato. A opção `--ids perguntas.txt` lê um ID por linha e emite o TSV por ID crescente. A primeira foto registra o `CURRENT_TIMESTAMP` em stderr para reaproveitamento com `--agora`. [Juiz](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/juizes.py:733) · [Comando](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/management/commands/medir_passivo_slot_celula.py:93)
+
+- **RED-CERTO.** Na base, `Ran 1 test` / `FAILED (failures=1)` porque os dois casos devolveram `True` onde o selo exige ramo e PK distintos. Na cópia, `Ran 1 test` / `OK`. [Selo](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/tests/test_resolver_f1_c12_sem_banco.py:35)
+- **Mutante.** Troquei em memória `retratacao_com_trilha` por `destino_encerrado`, preservando `True` e `ato.pk`. O selo falhou na segunda tupla. `Ran 1 test` / `FAILED (failures=1)`. [Retorno mutado](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/juizes.py:742)
+- **Testes preexistentes.** O comando `unittest` registrado no relato deu `Ran 70 tests` / `OK`. A rodada adicional de E3 reproduziu, na base e na cópia, dois erros de importação de `django.utils`. [Comando da bateria](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:17) · [Erros reproduzidos](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:26) [nao verificado]
+
+**Pendências.** A captura real de SQL e a suíte Django ficam [nao verificado]. A execução local parou no import de `django.core`. A atribuição L-099 dos 271 IDs fica [nao verificado], à espera das duas fotos com o mesmo corte. [Teste de captura](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/tests/test_medir_passivo_slot_celula.py:108) · [Pendências](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:28) [nao verificado]
+
+Entregues [msg_c12.txt](/home/ronald/wt-codex-resolver-f1-124621/app/msg_c12.txt:3) com `juizes novos=0` e `padrao=fonte unica`, e [r.md](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:1) com as evidências para o Code e o opus.
 
 ## 05/12 01:01 · sessao 307205bff4f0 · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
 
@@ -400,49 +435,4 @@ A correção na origem, com a janela atual, é encurtar o ensaio e obter uma med
 
 A sonda usou a árvore fornecida em modo somente leitura. A identidade dos commits e o delta de 36 arquivos ficam [nao verificado] de forma independente. [nao verificado]
 
-## 05/12 00:23 · sessao 6aedc316aab3 · UI-RESCISAO · construtor · origem=Code
-
-**UI-RESCISÃO c1c bloqueada no item 3.** A porta existente recebe empresa, mês e ano. O H12 classifica o desligamento na janela como `fora / rescisao_modulo_proprio`, e o montador do TXT mensal só inclui itens `entra`. Uma porta existente para emitir o TXT individual até a data da demissão ficou [nao verificado]. [folha/views.py:105](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/views.py:105) · [folha/export.py:819](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/export.py:819) · [folha/export.py:974](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/export.py:974)
-
-O ensaio H12 existente rodou em memória com `Ran 4 tests` e `OK`. O mutante removeu o ramo `if sai_pela_rescisao(...)` e fez três casos retornarem `entra` no lugar de `fora`, com `FAILED (failures=3)`. A implementação parou antes do drawer e do registro O58. REDs novos, CHECK-DE-TELA de 10 × 200 e smoke [nao verificado]. [r.md:16](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:16) [nao verificado]
-
-Entreguei o [relatório da parada e do corte da c2](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:1) e a [mensagem de commit com a linha LEI-AKITA](/home/ronald/wt-codex-ui-rescisao-001531/app/msg_c1c.txt:1). [nao verificado]
-
-## 05/12 00:18 · sessao 88d1b9dc544e · SUITE-POR-IMPACTO · verificador · origem=Code
-
-RESUMO: bloqueia 6 | proximo: refazer o RED para IFS, escrita, prova da inteira, métrica e coleta | onde: bin/suite.sh:315
-leis lidas: CLAUDE.md:11 (origem), CLAUDE.md:17 (risco), CLAUDE.md:22 (RED primeiro), CLAUDE.md:26 (escritor único), CLAUDE.md:30 (contador igual ao universo), CLAUDE.md:31 (escopo do aval).
-
-1. **A c4 fecha o `read` do relógio. A classe de IFS ainda está aberta.** Os três `read` de campos do escritor fixam seus separadores para tempo, medição e argv. A coleta remota usa `IFS=` para preservar o texto, e o leitor Python separa por tab explícito. No entanto, `_escopo_do_argv` divide `$LABELS` e `$ONLY` pelo IFS ambiente. Em memória, com `LABELS='core demo'` e argv `core demo`, o resultado mudou de `inteira` para `recorte`. Uma seleção de dois módulos também virou `recorte`. No leitor do recibo remoto, o `read` fixa o separador, mas `${campos[*]}` usa o IFS ambiente na checagem seguinte. O mesmo bloco `rc=0 rc=1 sha=abc oom=0` retornou 71 com IFS normal e 0 com IFS vazio. (bin/suite.sh:289–294,315–329,597,649–679; bin/suite_impacto_estado.py:44–53)
-
-2. **Há um formatador canônico. A proteção do arquivo falha no chamador.** `_grava_recibo` é o ponto encontrado que escreve o TSV de nove campos, sob `flock`, no caminho da viva. O `rg` encontrou um leitor direto de produção, `suite_impacto_estado.py`, que aceita nove campos e normaliza o legado de cinco. `gerar_estado.py` delega a leitura. O selo também lê o TSV diretamente e escreve fixtures. As referências a `trava_teste.sh` e `pista_estado.py` no RELATO são históricas. A guarda de alias de `VOLTA_PORQUE` está dentro de `suite.sh`, mas `volta_intermediaria.sh` já truncou `"$OUT.porque"` antes de chamá-lo. Se esse caminho for um alias de `suites.log`, a recusa chega depois do truncamento. (bin/recursos.sh:106; bin/suite.sh:257–265,335–338,572–574,1177; bin/suite_impacto_estado.py:37–53; bin/gerar_estado.py:323–324; bin/tests/test_suite_impacto.py:830–836,1057,1270,1309–1311; app/docs/RELATO.md:7500; bin/volta_intermediaria.sh:39–45)
-
-3. **O aval tem guarda na escolha. Falta prova da inteira no retorno do pre-opus.** O wrapper com motivo final roda os selos e chama a inteira sem `--volta`. Na chamada direta com `--volta` e motivo final válido, a decisão é `INTEIRA` antes de consultar o mapa, e a porta recusa `--only` ou extras junto de `--volta`. No pouso certificável, exige-se a porta da própria cópia e `cert_rc=0`. Já na pista de pre-opus, reproduzi em memória um pedido com `LABELS='core demo'` cujo log devolve `AMBIENTE argv=core --noinput`, `Ran 7` e `OK`. A rota retorna 0 e o recibo classifica `recorte`. A entrada direta também aceita um recorte explícito com motivo pre-opus, como o próprio selo confirma. Uso de um desses verdes como aprovação de pre-opus real [nao verificado]. (app/docs/PROMPTS.md:3515; bin/volta_intermediaria.sh:13–16,39–50; bin/suite.sh:250–255,402–409,985–1019,1024–1042; bin/pista_certifica.sh:86–115; bin/tests/test_suite_impacto.py:1109–1130)
-
-4. **O recibo ganhou um juiz paralelo de escopo.** `_escopo_do_argv` relê opções e labels por conta própria. Na ausência de `AMBIENTE argv=`, `_grava_recibo` usa o argv pedido. Se houver duas linhas `AMBIENTE argv=`, usa a última. Assim, um log com `Ran` e sem prova de argv pode virar `inteira` no TSV pelo pedido original. O certificador exige uma linha única e confere `Found − podados = Ran`. O ESTADO soma pelo escopo e pelo `Ran` gravados, inclusive quando a certificação recusou a rodada. (CLAUDE.md:14–16,29–30; bin/suite.sh:269–297,317–329,865–866,994–1003; bin/pista_certifica.sh:41–45,86–111; bin/suite_impacto_estado.py:25–32,63–70,83–88)
-
-5. **O antes/depois perde inteiras do legado, e o fixture principal encobre a mudança.** A base contava o escopo dos recibos de cinco campos. Na c4, uma linha válida `200000<TAB>vm<TAB>1<TAB>inteira<TAB>0`, com um pouso na janela, rendeu `0 inteiras / 1 pousos` no ensaio em memória. O leitor preenche a medição com `-` e retira a rodada do numerador. O fixture que preserva as asserções antigas acrescenta `16` testes e `2.0` segundos a todas as linhas que chama de legado. O caso de legado de cinco campos passa a afirmar expressamente sua exclusão. O total do TSV conta linhas físicas e a janela deduplica por `(executor, job)`. (delta.diff, hunk de `bin/suite_impacto_estado.py:13`; bin/suite_impacto_estado.py:16–32,48–70,83–88; bin/tests/test_suite_impacto.py:1255–1278,1296–1308)
-
-6. **A coleta nova pode truncar o log com rc 0 ou travar antes do recibo.** `_rp_coleta_texto` usa NUL como delimitador, espera o produtor e só então fecha o descritor. Com `antes<NUL>depois`, o ensaio devolveu `antes` e rc 0. Com uma cauda de 1 MiB, o produtor ficou bloqueado no pipe e o ensaio atingiu o timeout externo. A função está no caminho de `espera` e `log` da pista fora do pouso certificável. Ocorrência em produção [nao verificado]. (bin/suite.sh:590–602,920–926,962–969)
-
-**Relógio, exceções e selo.** O `fim` novo é o `date` local na gravação, após a coleta remota. O código já lê o `fim=` remoto para estimar a fila. Um job terminado antes do marco e coletado depois pode cair na janela posterior. `linha()` conserva o relógio injetável, mas o selo novo do escritor depende da hora real e o golden de IFS confere o ID com um único app, sem conferir escopo ou medição. O delta fornecido não acrescenta `try/except` nem registro em `core/juizes.py`. Falhas de abertura, lock e decodificação podem propagar ao publicador. (bin/suite.sh:315–323,721–724,994,1040; bin/suite_impacto_estado.py:35–46; bin/gerar_estado.py:323–324; bin/tests/test_suite_impacto.py:95,830–840,857–867,1066–1069; CLAUDE.md:70–72)
-
-O placar fornecido registra cura 0, base 1 e sete mutantes com rc 1. A conferência usou o delta anexado, a cópia e ensaios em memória. A identidade Git da cópia, a ordem temporal do RED, o primeiro efeito numa volta real e os recibos de produção ficam [nao verificado]. (red_placar.txt:1–3; app/docs/PROMPTS.md:3515)
-
-## 05/12 00:17 · sessao 22e1532fa42b · GRADE-FONTE-EM-DADOS · construtor · origem=Code
-
-A c17 está implementada na cópia. O RELATO e o `--check` usam a mesma renderização para `lista.md` e o par da ESPINHA-E. A publicação lê a emissão privada da rodada, com o carimbo fixado na geração. Com o mesmo deploy, a lista preserva a `hora` registrada. [gerar_inventario.py:502](/home/ronald/wt-codex-grade-fonte-em-dados-204253/bin/gerar_inventario.py:502) · [gerar_inventario.py:610](/home/ronald/wt-codex-grade-fonte-em-dados-204253/bin/gerar_inventario.py:610) [nao verificado]
-
-Os dois REDs falharam na base fornecida por `AssertionError`, com zero erros de execução. Um acusou `DIVERGE: lista.md` após a mudança isolada do delta. O outro reteve a publicação após a troca do carimbo. Ambos passaram na c17. [test_grade_publicada.py:1011](/home/ronald/wt-codex-grade-fonte-em-dados-204253/bin/tests/test_grade_publicada.py:1011) · [test_grade_publicada.py:1033](/home/ronald/wt-codex-grade-fonte-em-dados-204253/bin/tests/test_grade_publicada.py:1033)
-
-**16 mutantes mortos por `AssertionError` nos testes-alvo.** [nao verificado]
-
-- Os três do laudo retiram o tipo inteiro de `estados`, ignoram apenas `emissao.deploy` ou recontam `obras_lidas` pelo tamanho do balde, produzindo 2 sob injeção de 13. [r.md:23](/home/ronald/wt-codex-grade-fonte-em-dados-204253/app/r.md:23) [nao verificado]
-- Os nove do controle anterior confiam no JSON recebido, retiram o tipo de `obras_lidas`, restauram o `groupby` por balde contíguo, mascaram após serializar, fixam o UUID privado, trocam `&&` por `;` após a raspagem, publicam a rodada privada, ignoram `grade_sha256` ou restauram a lista JSON avulsa. [r.md:14](/home/ronald/wt-codex-grade-fonte-em-dados-204253/app/r.md:14)
-- Os quatro da c17 reaproveitam a lista olhando só o par, releem o deploy, recalculam a ESPINHA-E na publicação ou raspam a lista local posterior à emissão. [r.md:26](/home/ronald/wt-codex-grade-fonte-em-dados-204253/app/r.md:26) [nao verificado]
-
-**Verificação local** — publicação **56/56**, fonte em dados **41/41**, Placar **37/37**, Inventário **4/4** e `bash -n bin/relato.sh` com **rc 0**. A Grade conferiu com **469 obras e zero recusas**. [r.md:33](/home/ronald/wt-codex-grade-fonte-em-dados-204253/app/r.md:33)
-
-Entregues [r.md](/home/ronald/wt-codex-grade-fonte-em-dados-204253/app/r.md:1) e [msg_c17.txt](/home/ronald/wt-codex-grade-fonte-em-dados-204253/app/msg_c17.txt:1). Os seis caminhos foram classificados como mão dupla na cópia. Suíte inteira, verificador, HEAD Git e produção [nao verificado]. [r.md:45](/home/ronald/wt-codex-grade-fonte-em-dados-204253/app/r.md:45) [nao verificado]
-
-_10531 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10534 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
