@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 00:04** · publicado em **05/12/2026 00:04** (UTC-3)
+> Ultima resposta processada: **05/12/2026 00:07** · publicado em **05/12/2026 00:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 00:07 · sessao 9327f8b44720 · GRADE-FONTE-EM-DADOS · verificador · origem=Code
+
+RESUMO: bloqueia 3 | proximo: alinhar reaproveitamento e --check, fixar o carimbo da rodada e fechar os REDs | onde: bin/gerar_inventario.py:604
+leis lidas: LEI-AKITA 1–10, selo de conduta e cláusula pétrea (`CLAUDE.md:11`, `CLAUDE.md:57`, `CLAUDE.md:243`), L-106, L-123 e L-126 (`app/docs/LEIS.md:132`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:147`), RED-CERTO e aval da obra (`app/docs/PROMPTS.md:3225`, `app/docs/PROMPTS.md:3495`). Íntegra do aval GRADE-DESCONGELA-0412-2359 [nao verificado].
+
+### Bloqueios
+
+1. **O `--check` avulso ainda diverge após um ciclo aceito pelo RELATO.** Mantive deploy e Grade e mudei só o delta válido da rubrica sintética `0001`, de `1` para `2`. O gerador e a etapa de publicação deram `rc 0`, a lista pública conservou `1` e o `--check` deu `rc 1` com `DIVERGE: lista.md`. O reaproveitamento compara apenas o par da ESPINHA-E e retorna antes de renderizar a lista com o delta já lido. A divergência original de esquema do JSON foi curada. (`bin/gerar_inventario.py:292`, `bin/gerar_inventario.py:600`, `bin/gerar_inventario.py:604`, `bin/gerar_inventario.py:618`, `bin/relato.sh:174`, `bin/relato.sh:208`)
+2. **A publicação relê o deploy e reconstrói a ESPINHA-E da rodada.** Instrumentei o trecho do RELATO com duas obras e contagem injetada de **13**. O JSON local e o público trouxeram **13 lidas, 2 emitidas** e a mesma emissão, com duas chamadas a `dados_da_espinha` sobre instâncias distintas da Grade. Ao interpor um segundo carimbo válido entre as etapas, com a mesma Grade, a publicação reteve o par com `ESPINHA-E divergente da emissão da Grade`. Cabeçalho e Placar usam `Grade.contagem_por_balde` e `Grade.total_obras`. O Placar vincula rodada, HEAD e SHA da Grade à tomada privada. O par da ESPINHA-E usa deploy e SHA da Grade, e o RELATO encaminha os argumentos da tomada. O SHA vincula a Grade, enquanto o carimbo vem de duas leituras do histórico. (`bin/placar_grade.py:79`, `bin/placar_grade.py:346`, `bin/placar_grade.py:419`, `bin/placar_grade.py:663`, `bin/gerar_inventario.py:462`, `bin/gerar_inventario.py:501`, `bin/gerar_inventario.py:602`, `bin/gerar_inventario.py:661`, `bin/relato.sh:171`)
+3. **Três mutantes novos passaram 95/95.** Retirar o teste de tipo em `estados` aceitou `"REGISTRADA": true` e `1.0` no JSON com o Markdown original. Ignorar só `emissao.deploy` aceitou mudar `.000000` para `.000001` com o SHA e o Markdown intactos. Recalcular `obras_lidas` em `rodar` pela quantidade de registros do balde escreveu **2** sob a injeção de **13** e fez a publicação reter o par. O controle recusou as duas adulterações e, na terceira sonda, publicou **13**. (`bin/gerar_inventario.py:490`, `bin/gerar_inventario.py:496`, `bin/gerar_inventario.py:603`, `bin/tests/test_grade_publicada.py:639`, `bin/tests/test_grade_publicada.py:888`)
+
+### Conferência das cinco curas do c15b
+
+| Bloqueio | Resultado na origem |
+|---|---|
+| Comparador | Reconstrói o esperado da Grade vinculada e recusa a troca coerente de obra e o booleano em `obras_lidas`. (`bin/gerar_inventario.py:406`, `bin/gerar_inventario.py:486`, `bin/gerar_inventario.py:501`, `bin/tests/test_grade_publicada.py:888`) |
+| Balde intercalado | A primeira ocorrência fixa a ordem das seções e cada grupo acumula as obras em ordem de leitura. `ESPINHA-E`, `20/20`, `ESPINHA-E` gerou uma seção `ESPINHA-E (2)`. (`bin/placar_grade.py:459`, `bin/placar_grade.py:478`, `bin/tests/test_grade_publicada.py:913`) |
+| Raspagem | A máscara opera nos valores antes de gerar os dois formatos. `col1<TAB>IVO` deu `col1 [nome]` em ambos. (`bin/gerar_inventario.py:506`, `bin/gerar_inventario.py:511`, `bin/tests/test_grade_publicada.py:926`) |
+| Idempotência | Com relógio fixo, mesmo deploy e Grade, os cinco arquivos locais e os cinco públicos ficaram iguais entre tomadas privadas distintas. O par público anterior conferiu, e a tomada privada anterior foi recusada com os argumentos da segunda. (`bin/placar_grade.py:362`, `bin/gerar_inventario.py:406`, `bin/gerar_inventario.py:464`, `bin/tests/test_grade_publicada.py:938`) |
+| `--check` avulso | O caso original deu `rc 0` após emissão local e `rc 1` ao adulterar só `espinha_v0.json`. O reaproveitamento ainda deixa o caso de `lista.md` acima. (`bin/gerar_inventario.py:603`, `bin/gerar_inventario.py:618`, `bin/tests/test_grade_publicada.py:973`) |
+
+### REDs e testemunhas anteriores
+
+- **Controle 95/95 em memória.** Repeti os nove mutantes declarados. Confiar no JSON recebido, retirar o tipo de `obras_lidas`, restaurar o `groupby`, mascarar após serializar, fixar o UUID privado e trocar `&&` por `;` deram **1 falha de asserção cada**. Publicar a rodada privada e ignorar só `grade_sha256` deram **2 cada**. Esses oito tiveram zero erros. Restaurar a lista JSON avulsa deu **1 falha e zero erros** nos 54 testes de publicação, e também **1 `TypeError`** no recorte de 95, na testemunha antiga que agora acessa `['obras']`. A sonda simulou Git e usou `[nao verificado]` nas datas de prova. (`bin/tests/test_grade_publicada.py:829`, `bin/tests/test_grade_publicada.py:888`, `bin/tests/test_grade_publicada.py:913`, `bin/tests/test_grade_publicada.py:926`, `bin/tests/test_grade_publicada.py:938`, `bin/tests/test_grade_publicada.py:973`, `bin/tests/test_grade_fonte_em_dados.py:824`, `bin/gerar_inventario.py:338`)
+- **Os 90 métodos antigos continuam presentes.** Reconstruí em memória os dois blobs-pai do anexo e conferi por AST. Omitir o símbolo novo reproduziu os dois `AttributeError` antes das asserções. A adaptação da barra e dos espaços preserva a prova de aceitação e verifica os dois formatos. A contagem adaptada preserva os três resultados esperados, mas chama `dados_da_espinha` diretamente e deixa escapar o recálculo na CLI. O teste de outra emissão passou a variar o SHA da Grade. O teste avulso preserva as quatro asserções de estado ao ler `['obras']`. (`bin/tests/test_grade_publicada.py:630`, `bin/tests/test_grade_publicada.py:829`, `bin/tests/test_grade_publicada.py:840`, `bin/tests/test_grade_fonte_em_dados.py:811`)
+
+### Padrão e escopo
+
+- A linha LEI-AKITA do anexo nomeia **projeção reconstruível**, realizada pelo cabeçalho derivado da Grade e pelo Markdown da ESPINHA-E renderizado dos mesmos dados do JSON. A Grade da cópia conferiu com **469 obras e zero recusas**, e a ESPINHA-E leu **77** e emitiu **56** na sonda. (`app/docs/PLANO-PADROES.md:57`, `app/docs/GRADE-MESTRA.json:1`, `bin/placar_grade.py:524`, `bin/gerar_inventario.py:462`, `bin/gerar_inventario.py:482`)
+- Os seis blobs da cópia coincidem com o delta fornecido. A classificação dos seis caminhos foi **mão dupla**. O juiz do wrapper classificou todos fora da lista fechada, incluindo o conteúdo anterior e atual dos dois selos. O delta fornecido acrescenta **zero `try/except`**. HEAD Git, execução integral do inventário do wrapper, suíte integral e efeito em produção [nao verificado]. (`bin/mao_unica.py:220`, `bin/codex_pergunta.sh:278`, `bin/codex_pergunta.sh:332`, `bin/gerar_inventario.py:486`, `bin/placar_grade.py:459`, `bin/nome_no_texto.py:79`, `bin/relato.sh:183`, `bin/tests/test_grade_publicada.py:709`, `bin/tests/test_grade_fonte_em_dados.py:824`)
+
+## 05/12 00:06 · sessao 059223e22838 · SUITE-POR-IMPACTO · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code conferir o RED e o mutante, opus verificar o diff | onde: bin/suite.sh:315  
+leis lidas: LEI-AKITA e rito RED-CERTO (`CLAUDE.md:8`, `.claude/skills/codex-e-agentes/SKILL.md:22`), L-001, L-002, L-005, L-007, L-074, L-123 e L-126 (`app/docs/LEIS.md:59`, `:60`, `:63`, `:65`, `:101`, `:144`, `:147`).
+
+**O selo completo na cópia passou com `rc=0`, `Ran 87 tests in 26.219s`, `OK`.** Os casos TERM, INT e HUP passaram com as asserções originais. [app/r.md:8](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:8) [nao verificado]
+
+**Origem e cura.** O sinal e a conclusão normal usam o mesmo escritor. Se o sinal chega durante a leitura da pista com `IFS` vazio, o escritor pode herdar esse valor e gravar segundos e nanossegundos juntos no primeiro campo. `_grava_recibo` agora usa `IFS=' '` na leitura de `date`. O selo verifica o primeiro campo do TSV. `bin/suite.sh:315`, `:369`, `:573`, `:597`, `:1040`, `bin/tests/test_suite_impacto.py:834`
+
+**Por que uma corrida pode passar.** Com a mesma entrada de relógio, a reprodução em Bash separou os números quando o sinal chegou antes ou depois da leitura, e juntou os dois quando chegou durante a leitura. Na base, o caso de sinal passou isolado e HUP falhou no selo completo. O ambiente, o relógio e a ordem exata da corrida anterior são [nao verificado]. [app/r.md:5](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:5) [nao verificado]
+
+**RED e mutante.** O novo teste força `IFS` vazio no caminho da VM. Na base e no mutante que remove apenas `IFS=' '` de `read -r fim ns`, ele falhou em `.isdigit()` porque o primeiro campo continha dois números separados por espaço. `bin/tests/test_suite_impacto.py:837`, `:857`, `app/r.md:6`, `:7`
+
+Entreguei a mensagem com `padrao=n/a (instrumento)` e o resumo. Commit e certificação ficam pendentes. [app/msg_c4.txt:4](/home/ronald/wt-codex-suite-por-impacto-231722/app/msg_c4.txt:4) · [app/r.md:9](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:9) [nao verificado]
 
 ## 05/12 00:04 · sessao ec0a1baa7ae0 · RAMO2-B-EM-TURNO-QUE-CRUZA · construtor · origem=Code
 
@@ -728,37 +774,4 @@ O selo do turno de `test_e3_c8c_sem_banco` passou isolado. O módulo completo ap
 
 A entrega ficou na cópia, sem commit pela proibição explícita do brief. O Bloqueio 2 fica com o Code, e a certificação segue pendente. [r.md:28](/home/ronald/wt-codex-catraca-sem-linha-230049/app/r.md:28) [nao verificado]
 
-## 04/12 23:29 · sessao 9bf33a682643 · SUITE-POR-IMPACTO · construtor · origem=Code
-
-Entreguei a cura da **SUITE-POR-IMPACTO c2**. O recibo único registra as interrupções de pedidos aceitos, uma linha por job aberto no pouso e o rc remoto 75 quando o chamador recebe 1. O escopo reflete o argv efetivo, e a VM lê o último `Ran` na ordem de emissão. [bin/suite.sh](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite.sh:261) [nao verificado]
-
-O ESTADO conta inteiras com `Ran`, inclusive as vermelhas, e mostra quantas linhas correspondem a pedidos sem execução comprovada. [bin/suite_impacto_estado.py](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite_impacto_estado.py:64) [nao verificado]
-
-**Selo simulado:** 80 testes, com 27 falhas de asserção na base e zero na cura. Os 16 mutantes retornaram rc 1. Eles suprimem recibos de preparação, ACORDA, pista ou VM, permitem recibo no seco, descartam o primeiro job ou o rc remoto, registram recortes como inteiras, omitem `cobre tudo`, trocam a origem ou a ordem do `Ran`, ou adulteram a contagem do ESTADO. O caso reforçado de pista passou também na base e falhou quando a medida veio da espera ou do mapa. [Saídas](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:17) · [Mutantes](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:381) [nao verificado]
-
-A mensagem de commit está em [msg_c2.txt](/home/ronald/wt-codex-suite-por-impacto-231722/app/msg_c2.txt:1). Efeito em produção, suíte real e certificação pelo Code e pelo opus verificador [nao verificado]. [nao verificado]
-
-## 04/12 23:24 · sessao d5654390587e · CATRACA-SEM-LINHA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: cobrir ocorrencias na mesma linha e resolver a classificacao do pouso | onde: app/core/medida_turno_do_par.py:228
-leis lidas: LEI-AKITA 5, 8 e 9 (CLAUDE.md:22, CLAUDE.md:29, CLAUDE.md:31), mão única e mão dupla (CLAUDE.md:153, CLAUDE.md:239), verificação de obra (.claude/skills/cura-e-selos/SKILL.md:31), aval CATRACA-SEM-LINHA-0412-2300 (aval.txt:1).
-
-1. **Migrou para contagem.** A catraca congela por contador o par `(caminho relativo::nome qualificado, padrão)`. Ela soma `len(item['linhas'])` e compara os dicionários por igualdade. Os valores dos números de linha saíram dessa comparação. Restam leitores de linha nos testes de diagnóstico e na injeção de fonte. Nos dois mutantes migrados, o alvo agora é a quantidade. O `linecache` de `feriado_um_juiz` serve a outros mutantes de fonte. O diff acrescenta zero `try/except`. [app/core/tests/test_medida_turno_do_par.py:535] [app/core/tests/test_medida_turno_do_par.py:559] [app/core/tests/test_medida_turno_do_par.py:649] [app/core/tests/test_medida_turno_do_par.py:947] [app/chamados/tests/e3_r3_c12_mutantes.py:32] [app/ponto/tests/feriado_um_juiz_mutantes.py:663] [app/ponto/tests/feriado_um_juiz_mutantes.py:690] [delta.diff:1] [nao verificado]
-
-2. **Mesmo universo e igualdade exata, com uma brecha herdada.** Pelo delta, nenhum arquivo, função ou padrão saiu da varredura. A1/B1 continuam contando fora da composição e os três sítios nomeados entram nos dois contadores. A2/B2 continuam na classificação. A catraca numérica exige os dois limites e a de ocorrências exige igualdade. Em memória, deslocar `folha/export.py` falhou na comparação antiga e passou na nova. Trocar uma chamada por outra em linha diferente dentro do mesmo par também passou, pois a quantidade ficou igual. [delta.diff:16] [app/core/medida_turno_do_par.py:231] [app/core/medida_turno_do_par.py:390] [app/core/medida_turno_do_par.py:424] [app/core/tests/test_medida_turno_do_par.py:505] [app/core/tests/test_medida_turno_do_par.py:569]
-
-   **Bloqueio 1.** Acrescentei em memória `; batida_e.timestamp.date()` à linha do B1 em `regularizar_retorno`. A AST passou de uma para duas chamadas `.date()`, e os quatro selos sobre o censo passaram. O detector reduz A1/B1 a linhas distintas com `sorted(set(value))`, então as duas chamadas viram `[3416]`. A comparação antiga também aceitava esse caso. A brecha é anterior à migração e contraria a condição literal de barrar uma ocorrência nova. Na mesma sonda, duas chamadas de porta nomeada na mesma linha foram detectadas. [aval.txt:1] [app/ponto/views.py:3416] [app/core/medida_turno_do_par.py:197] [app/core/medida_turno_do_par.py:228] [app/core/medida_turno_do_par.py:402] [app/core/tests/test_medida_turno_do_par.py:565] [nao verificado]
-
-3. **Nenhuma allowlist nova.** `CONTAGENS_REGISTRADAS` é o esperado da asserção. O teste agrega todos os itens publicados, inclusive pares desconhecidos. O recorte de arquivos das portas nomeadas já pertence ao detector e fica fora do delta. [delta.diff:16] [app/core/tests/test_medida_turno_do_par.py:559] [app/core/medida_turno_do_par.py:72] [app/core/medida_turno_do_par.py:402] [nao verificado]
-
-4. **Homônimos comuns ficam distintos.** A sonda produziu quatro chaves B1 para `a.py::marcado`, `b.py::marcado`, `a.py::C.marcado` e `a.py::pai.marcado`. Há colisão no índice interno se `x.py` contém `class Y` com método `marcado` e `x/Y.py` contém a função `marcado`: ambos viram `x.Y.marcado`. O censo levanta `LookupError` antes da agregação. Duas definições no mesmo escopo também levantam esse erro. [app/core/medida_turno_do_par.py:118] [app/core/medida_turno_do_par.py:345] [app/core/medida_turno_do_par.py:397]
-
-5. **O congelado bate com a cópia e com as listas da base no anexo.** O censo de 787 arquivos reproduziu as listas antigas e as contagens novas. São 9 pares e 9 ocorrências publicadas em `pareadores`, e 75 pares e 121 ocorrências publicadas em `derivacoes_de_dia`. Os 41 testes do módulo passaram em memória. O delta fornecido toca três arquivos de teste. A conferência independente da árvore `885d9bce2` e a suíte inteira do repositório ficam [nao verificado]. [delta.diff:1] [app/core/tests/test_medida_turno_do_par.py:249] [app/core/tests/test_medida_turno_do_par.py:500] [app/core/medida_turno_do_par.py:446]
-
-6. **Os dois mutantes migrados ainda matam a igualdade do registro.** `e3_r3_c12` muda `regularizar_retorno/B1` de 1 para 2. Na cópia, deu uma falha de asserção, zero erros e controles verdes antes e depois. O alvo textual antigo procurava `[3273]`, presente no registro histórico do mutante. Na base do anexo o valor já era `[3416]`, o que impediria a injeção antiga. `feriado_um_juiz` muda `dias_ferias_com_batida/B1` de 1 para 2. Reproduzi controle verde, uma falha de asserção, zero erros e retorno 0 do roteiro. Ambos exercitam o registro congelado. [app/chamados/tests/e3_r3_c12_mutantes.py:32] [app/chamados/tests/e3_r3_c12_mutantes.py:84] [app/chamados/tests/e3_r3_c12_mutantes.txt:203] [app/ponto/views.py:3416] [app/ponto/tests/feriado_um_juiz_mutantes.py:655] [app/folha/export.py:518] [nao verificado]
-
-7. **Há mordida fora do golden.** Em memória, os testes sintéticos falharam ao reintroduzir comparação por posição, reduzir a quantidade a um por par, comparar só totais, colapsar chamadas nomeadas e aceitar baixas. Alterar apenas o valor congelado da folha derrubou exclusivamente o golden. O placar anexado registra cinco retornos 1. As substituições e os seletores exatos do `red_c1v2` ficam [nao verificado]. [app/core/tests/test_medida_turno_do_par.py:573] [app/core/tests/test_medida_turno_do_par.py:577] [app/core/tests/test_medida_turno_do_par.py:587] [red_placar.txt:1] [nao verificado]
-
-**Bloqueio 2.** Rodei o classificador com os três caminhos do delta. Ele retornou mão única por `app/ponto/tests/feriado_um_juiz_mutantes.py`. A regra considera o segmento `ponto/`, inclusive nesse caminho de teste. O aval pede pouso próprio de mão dupla. [bin/mao_unica.py:23] [bin/mao_unica.py:199] [bin/mao_unica.py:220] [CLAUDE.md:153] [aval.txt:1]
-
-_10508 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10510 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
