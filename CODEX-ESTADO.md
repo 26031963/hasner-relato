@@ -1,7 +1,175 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 21:43** · publicado em **04/12/2026 21:50** (UTC-3)
+> Ultima resposta processada: **04/12/2026 22:00** · publicado em **04/12/2026 21:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 22:00 · sessao 8eb097aa7ea4 · TELA-LINK-CALENDARIO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code validar o RED de renderização e rodar a suíte | onde: app/core/tests/test_selo_volta_ao_contexto.py:684  
+leis lidas: LEI-AKITA 2 e 11 (`CLAUDE.md:14`, `CLAUDE.md:35`), L-126 (`app/docs/LEIS.md:147`), juiz único e aval TELA-LINK-CALENDARIO (`app/docs/CORTES.md:663`, `app/docs/PROMPTS.md:3484`), RED-CERTO (`app/docs/PROMPTS.md:3258`, `app/docs/PROMPTS.md:3265`). CINCO-RESPOSTAS item 4 conforme o brief, íntegra [nao verificado].
+
+O partial publica `CHAVES_PERIODO_VOLTA` em `data-chaves-periodo`, e o JavaScript lê o atributo ao montar o envelope. O censo encontrou um único literal restante, na declaração canônica. A entrega está em `app/msg_c8.txt:3`. `app/core/templatetags/nav_extras.py:56`, `app/templates/core/_posicao_volta.html:81`, `app/r.md:5`.
+
+- **Mutante do selo.** Repor o array literal no JavaScript derrubou o selo pela mesma asserção que falhou na base `4289e7ef3`. Com a cura, passaram os 14 testes locais selecionados. `app/templates/core/_posicao_volta.html:81`, `app/core/tests/test_selo_volta_ao_contexto.py:699`, `app/r.md:18`.
+- **Mutante da tag.** Devolver JSON de uma lista fixa fez a sonda isolada perder `trimestre` quando a constante foi estendida. A falta de `django.template` impediu a execução do teste de renderização. RED, mutante pelo renderizador, Chromium e suíte inteira [nao verificado]. `app/core/tests/test_selo_volta_ao_contexto.py:684`, `app/r.md:19`, `app/r.md:20`.
+
+## 04/12 21:59 · sessao 278e5a38e7fc · REMEDE-FIM-DE-FESTA-0412 · sonda · origem=Code
+
+RESUMO: achado | proximo: encaminhar os achados de ESTRUTURA à fila 1 | onde: app/ponto/management/commands/e6_oraculo.py:430  
+leis lidas: L-002 (app/docs/LEIS.md:60), L-099 (app/docs/LEIS.md:122), L-114 (app/docs/LEIS.md:154), CODEX-SONDA-LEITURA (bin/codex_pergunta.sh:21), CODEX-FECHA-A-VOLTA-VIVA (.claude/skills/codex-e-agentes/SKILL.md:59)
+
+No dado fornecido, o único retorno exibido é `rc_sombra=0`. A conferência com o registro original fica [nao verificado].
+
+```text
+sonda_leitura: script.py [2d718b8e62681024] no cpuset 4-7, lendo sombra como leitor (LEITURA)
+
+AUTORIDADE {'dia_sem_lavratura_no_espelho': 9279, 'dias_comparados': 7811, 'bate_ate_10min': 7456, 'dia_batida_impar': 400, 'diverge_acima_60': 270, 'dono_BATIDA': 245, 'impar_que_DIVERGE': 254, 'impar_no_conjunto_do_dia': 249, 'impar_dentro_da_faixa': 216, 'dia_isento_ou_ausencia': 1734, 'e6_zero_esp_trabalho': 23, 'dono_CADASTRO': 73, 'esp_zero_e6_trabalho': 41, 'impar_FORA_da_faixa': 38, 'dia_sem_trabalho_ambos': 147, 'impar_que_BATE': 146, 'dono_ESTRUTURA': 37, 'esp_desconta_janela_declarada': 280, 'diverge_10_60': 21, 'impar_SO_POR_CORTE_do_oraculo': 5}
+AUTORIDADE erros no espelho: 0
+AUTORIDADE BATE (ate 10 min): 95.5% de 7811 dias comparados
+AUTORIDADE dos que divergem: 216 dentro da faixa piso..teto (indecidivel sem DNA), 38 FORA da faixa (contraditorio)
+AUTORIDADE paridade de quem: 249 com contagem impar no conjunto do dia (falta OU sobra batida), 5 partidos SO pelo corte do proprio oraculo
+AUTORIDADE ESTRUTURA    37 dia-colab     165.1 h   22 colabs   o sistema se contradiz ou calcula errado DADO o cadastro -- fila 1
+AUTORIDADE CADASTRO     73 dia-colab     284.3 h   33 colabs   o DNA nao descreve as batidas -- lista do admin, nao codigo
+AUTORIDADE BATIDA      245 dia-colab    1339.7 h  124 colabs   falta ou sobra batida -- lista do admin, nao codigo
+AUTORIDADE SOMA        355   <- tem de ser igual a soma das classes (355)
+AUTORIDADE colabs com divergencia: 157
+CSV_POR_DONO {'BATIDA': 245, 'CADASTRO': 73, 'ESTRUTURA': 37} TOTAL 355
+CSV_PARIDADE {('IMPAR', 'BATIDA'): 200, ('par', 'CADASTRO'): 21, ('IMPAR', 'CADASTRO'): 52, ('par', 'ESTRUTURA'): 35, ('par', 'BATIDA'): 45, ('IMPAR', 'ESTRUTURA'): 2}
+CAB emp|colab|dia|dono_da_divergencia|esp_min|piso_min|teto_min|dif|classe|paridade|dono_da_paridade|veredito
+ESTRUTURA 4|37|2026-11-14|ESTRUTURA|241|0|0|-241|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
+ESTRUTURA 3|112|2026-10-21|ESTRUTURA|546|838|838|292|diverge_acima_60|par|2|trabalhou |n_batidas=2
+ESTRUTURA 3|112|2026-10-22|ESTRUTURA|541|835|835|294|diverge_acima_60|par|2|trabalhou |n_batidas=2
+ESTRUTURA 3|113|2026-10-30|ESTRUTURA|242|0|0|-242|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
+ESTRUTURA 3|113|2026-11-01|ESTRUTURA|241|0|0|-241|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
+ESTRUTURA 3|114|2026-11-08|ESTRUTURA|439|429|499|-10|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 3|114|2026-11-15|ESTRUTURA|499|440|499|-59|diverge_10_60|par|4|feriado |n_batidas=4
+ESTRUTURA 3|130|2026-10-29|ESTRUTURA|335|672|730|337|diverge_acima_60|par|1|em_aberto |n_batidas=4
+ESTRUTURA 2|200|2026-10-29|ESTRUTURA|180|0|0|-180|e6_zero_esp_trabalho|par|3|em_aberto |n_batidas=0
+ESTRUTURA 2|200|2026-11-02|ESTRUTURA|180|0|0|-180|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
+ESTRUTURA 2|200|2026-11-03|ESTRUTURA|420|598|720|178|diverge_acima_60|par|5|trabalhou |n_batidas=8
+ESTRUTURA 2|220|2026-11-10|ESTRUTURA|337|430|486|93|diverge_acima_60|par|1|em_aberto |n_batidas=4
+ESTRUTURA 2|252|2026-11-09|ESTRUTURA|551|597|610|46|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-11-10|ESTRUTURA|551|598|611|47|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-11-11|ESTRUTURA|550|598|611|48|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-11-13|ESTRUTURA|551|597|611|46|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-11-17|ESTRUTURA|553|598|612|45|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-11-18|ESTRUTURA|550|596|610|46|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-11-19|ESTRUTURA|554|599|613|45|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|296|2026-11-02|ESTRUTURA|345|0|0|-345|e6_zero_esp_trabalho|par|0|trabalhou |n_batidas=0
+ESTRUTURA 2|302|2026-11-20|ESTRUTURA|296|0|0|-296|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
+ESTRUTURA 2|334|2026-11-17|ESTRUTURA|300|682|805|382|diverge_acima_60|par|4|em_aberto |n_batidas=4
+ESTRUTURA 2|382|2026-11-10|ESTRUTURA|418|0|0|-418|e6_zero_esp_trabalho|par|3|trabalhou |n_batidas=0
+ESTRUTURA 2|382|2026-11-11|ESTRUTURA|437|854|949|417|diverge_acima_60|par|5|trabalhou |n_batidas=8
+ESTRUTURA 2|516|2026-10-23|ESTRUTURA|361|0|0|-361|e6_zero_esp_trabalho|par|2|folga |n_batidas=0
+ESTRUTURA 2|727|2026-11-10|ESTRUTURA|307|0|0|-307|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
+ESTRUTURA 2|841|2026-11-16|ESTRUTURA|178|0|0|-178|e6_zero_esp_trabalho|par|2|folga |n_batidas=0
+ESTRUTURA 2|874|2026-10-22|ESTRUTURA|667|383|383|-284|diverge_acima_60|par|3|trabalhou |n_batidas=2
+ESTRUTURA 2|884|2026-11-08|ESTRUTURA|679|699|739|20|diverge_10_60|par|4|rejeitado |n_batidas=4
+ESTRUTURA 3|909|2026-11-11|ESTRUTURA|831|245|374|-586|diverge_acima_60/FORA|IMPAR|CORTE_do_oraculo|em_aberto |n_batidas=4
+ESTRUTURA 2|922|2026-10-29|ESTRUTURA|577|402|478|-175|diverge_acima_60|par|3|trabalhou |n_batidas=4
+ESTRUTURA 2|922|2026-11-01|ESTRUTURA|1382|68|68|-1314|diverge_acima_60|par|4|trabalhou |n_batidas=2
+ESTRUTURA 2|922|2026-11-02|ESTRUTURA|419|282|479|-137|diverge_acima_60/faixa|IMPAR|CORTE_do_oraculo|trabalhou |n_batidas=4
+ESTRUTURA 2|935|2026-11-18|ESTRUTURA|720|160|160|-560|diverge_acima_60|par|2|trabalhou |n_batidas=2
+ESTRUTURA 3|996|2026-10-28|ESTRUTURA|0|580|580|580|esp_zero_e6_trabalho|par|1|folga |n_batidas=2
+ESTRUTURA 3|996|2026-11-10|ESTRUTURA|443|1026|1116|583|diverge_acima_60|par|5|em_aberto |n_batidas=6
+ESTRUTURA 2|1010|2026-11-05|ESTRUTURA|982|687|747|-295|diverge_acima_60|par|3|trabalhou |n_batidas=4
+FIM_LISTA
+E6_COLABS_DIVERGENTES 157
+FIM_SONDA
+rc_sombra=0
+```
+
+## 04/12 21:58 · sessao e52304cbb68a · RESOLVER-F1 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code confere o RED e os mutantes, roda a suíte e encaminha ao opus | onde: app/chamados/juizes.py:823  
+leis lidas: 4a Tabuleiro e Lâmpadas (`.claude/skills/crons-e-tabuleiro/SKILL.md:11`), LEI-AKITA (`CLAUDE.md:11`, `:14`, `:22`, `:29`, `:57`, `:69`), L-070/L-073/L-099/L-110/L-121/L-123/L-126 (`app/docs/LEIS.md:97`, `:100`, `:122`, `:136`, `:142`, `:144`, `:147`), O306 cura 2 (`app/chamados/tests/test_selo_batida_com_origem.py:87`) e RED-CERTO (`app/docs/PROMPTS.md:3225`, `:3258`, `:3265`).
+
+Sem `SLOT`, o juiz lê o instante local de cada luz cobrada em `periodos_do_dia`. A vinculada viva precisa coincidir em data civil, minuto e tipo. Quando há corte, ele é aplicado ao timestamp completo. Com duas pausas, a pergunta de volta exige prova das duas voltas. A leitura está fora do `except` preexistente e usa o alinhamento entre ata e DNA exigido pelo leitor de papéis. `app/chamados/juizes.py:813`, `:823`, `:1034`, `app/ponto/juiz_batida.py:200`, `:241`.
+
+**RED-CERTO.** Os cinco testes novos produziram sete falhas de asserção na fonte inicial da cópia. Na cura, passaram 56 testes sem banco. Nos dois testes de tipo, o controle com ambas as voltas corretas dá o RED na base e cada negativo derruba sua própria mutação. A correspondência do hash Git informado, a suíte integral e a certificação ficam [nao verificado]. `app/chamados/tests/test_sentinela_volta5_sem_banco.py:78`, `app/chamados/tests/test_os6_relogio_memoria.py:358`, `ponto/tests/test_resolver_f1a.py:355`.
+
+| Caso | Mutante derrubado |
+|---|---|
+| Outro dia e virada | Comparar só `HH:MM` aceita a vinculada de outro dia. Ancorar a luz na data da pergunta recusa a vinculada correta de D+1. `app/chamados/tests/test_sentinela_volta5_sem_banco.py:83` |
+| Depois do corte | Remover `timestamp__lte=agora` aceita a batida futura, inclusive um segundo após o corte no mesmo minuto. `app/chamados/tests/test_sentinela_volta5_sem_banco.py:106` |
+| Duas pausas | Restringir a leitura a uma lâmpada recusa as duas voltas provadas. Trocar `all` por `any` aceita uma volta sozinha. `app/chamados/tests/test_sentinela_volta5_sem_banco.py:117` |
+| Tipo da vinculada | Remover `.filter(tipo=tipo_marco)` aceita vinculada `S` para a luz `E` com `tipo_real='E'`. `app/chamados/tests/test_sentinela_volta5_sem_banco.py:125` |
+| Tipo real da luz | Remover a comparação com `tipo_real` aceita vinculada `E` para a luz com `tipo_real='S'`. `app/chamados/tests/test_sentinela_volta5_sem_banco.py:133` |
+
+**Efeito esperado nos 55.** O anexo `c9b_r.md`, na seção “Efeito esperado nos 55”, relata 26 coincidências, 24 lâmpadas apagadas e 5 com outra luz. As 26 coincidências ainda precisam passar pelas guardas de instante e corte. As outras 29 ficam sem prova por vínculo segundo o recorte do anexo. A projeção de 40 ou 41 `True` e 14 ou 15 `False` depende de as 26 coincidências passarem e das saídas por destino ou retratação. O total da c9c nos 55 fica [nao verificado]. `app/chamados/juizes.py:823`, `:854`, `:865`.
+
+**Quem mais lê o `True→False`.** Nos sete caminhos abaixo, a decisão de lastro vem do mesmo juiz ou do veredito lavrado por ele. `app/chamados/juizes.py:727`, `app/chamados/veredito_lavrado.py:263`.
+
+| Leitor | Efeito |
+|---|---|
+| `vigia_carimbo` | `com_registro` vira `slot_nao_derivavel` e entra em `resposta_enviada_sem_gravacao`. O vigia usa o slot da mesma autoridade. A descrição da classe ainda pressupõe ausência de vínculo. `app/chamados/services/vigia_carimbo.py:44`, `:65`, `:134` |
+| `passivo_validado` | Conta a classe como `fora_do_escopo` e pula o plantio. Sob a trava, relê a classificação do vigia. `app/chamados/services/passivo_validado.py:57`, `:336`, `:457` |
+| `explicador` | Quando chega à guarda, sai de `resolvida` para o diagnóstico de `validada_sem_gravar`. Para `PLANTIO_SEM_TS`, o diagnóstico usa o motivo do slot e termina antes da busca própria de vizinhas que existe no ramo `SLOT`. `app/chamados/services/explicador.py:47`, `:120` |
+| `veredito_lavrado` | A próxima lavra produz `nao`. O backfill lê o mesmo juiz. `app/chamados/veredito_lavrado.py:263`, `app/chamados/management/commands/backfill_veredito_lavrado.py:105` |
+| `raiox` | O `sim` gravado continua excluindo a pergunta do crédito até a relavra. Sem valor lavrado, a checagem individual de pergunta carimbada consulta o juiz. `app/chamados/services/raiox.py:150`, `:199`, `:208` |
+| `disputa_emissao` | O S143 pula o carimbo da respondida quando a guarda recebe `False`. `app/chamados/services/disputa_emissao.py:2125` |
+| `materializacao` | O S144 pula a pendente. A guarda pós-plantio usa o mesmo retorno e reverte a operação se ele reprovar. `app/chamados/services/materializacao.py:2112`, `:2417` |
+
+O C6 inverte o retorno quando chega ao último degrau. O vigia de fio morto conta a classe do vigia de carimbo, e o auditor usa o retorno em I6 e S6. Ajustei e conferi os 11 deslocamentos da sonda que identifica o ramo executado. `app/chamados/juizes.py:1618`, `app/chamados/services/vigia_fio.py:452`, `app/chamados/management/commands/auditar_invariantes_chamados.py:543`, `:1198`, `app/chamados/management/commands/medir_ramo_slot_celula.py:23`.
+
+Mensagem de commit pronta para o Code. [app/msg_c9c.txt](/home/ronald/wt-codex-resolver-f1-124621/app/msg_c9c.txt:1) [nao verificado]
+
+## 04/12 21:51 · sessao c56ad6169804 · REMEDE-FIM-DE-FESTA-0412 · sonda · origem=Code
+
+RESUMO: achado | proximo: triagem de ESTRUTURA na fila 1 | onde: app/ponto/management/commands/e6_oraculo.py:430  
+leis lidas: LEI-AKITA 8 (CLAUDE.md:29), L-077 (app/docs/LEIS.md:104), L-099 (app/docs/LEIS.md:122), L-114 (app/docs/LEIS.md:154)
+
+O dado raspado da competência 10/2026 traz um único `rc_sombra`, igual a `0`. A execução original, o hash do `script.py` e a completude da saída fora do trecho fornecido ficam [nao verificado].
+
+```text
+sonda_leitura: script.py [39f8efa516ee497a] no cpuset 4-7, lendo sombra como leitor (LEITURA)
+
+AUTORIDADE {'dia_sem_lavratura_no_espelho': 10703, 'dias_comparados': 7544, 'bate_ate_10min': 7236, 'dia_isento_ou_ausencia': 1866, 'dia_batida_impar': 349, 'impar_que_BATE': 147, 'esp_zero_e6_trabalho': 36, 'dono_BATIDA': 209, 'diverge_acima_60': 223, 'impar_que_DIVERGE': 202, 'impar_no_conjunto_do_dia': 201, 'impar_FORA_da_faixa': 35, 'impar_dentro_da_faixa': 167, 'dono_CADASTRO': 71, 'e6_zero_esp_trabalho': 19, 'dia_sem_trabalho_ambos': 151, 'esp_desconta_janela_declarada': 256, 'dono_ESTRUTURA': 28, 'diverge_10_60': 30, 'impar_SO_POR_CORTE_do_oraculo': 1}
+AUTORIDADE erros no espelho: 0
+AUTORIDADE BATE (ate 10 min): 95.9% de 7544 dias comparados
+AUTORIDADE dos que divergem: 167 dentro da faixa piso..teto (indecidivel sem DNA), 35 FORA da faixa (contraditorio)
+AUTORIDADE paridade de quem: 201 com contagem impar no conjunto do dia (falta OU sobra batida), 1 partidos SO pelo corte do proprio oraculo
+AUTORIDADE ESTRUTURA    28 dia-colab      97.6 h   17 colabs   o sistema se contradiz ou calcula errado DADO o cadastro -- fila 1
+AUTORIDADE CADASTRO     71 dia-colab     283.3 h   31 colabs   o DNA nao descreve as batidas -- lista do admin, nao codigo
+AUTORIDADE BATIDA      209 dia-colab    1013.3 h  119 colabs   falta ou sobra batida -- lista do admin, nao codigo
+AUTORIDADE SOMA        308   <- tem de ser igual a soma das classes (308)
+AUTORIDADE colabs com divergencia: 148
+CSV_POR_DONO {'BATIDA': 209, 'CADASTRO': 71, 'ESTRUTURA': 28} TOTAL 308
+CSV_PARIDADE {('par', 'BATIDA'): 44, ('IMPAR', 'BATIDA'): 165, ('IMPAR', 'CADASTRO'): 37, ('par', 'CADASTRO'): 34, ('par', 'ESTRUTURA'): 28}
+CAB emp|colab|dia|dono_da_divergencia|esp_min|piso_min|teto_min|dif|classe|paridade|dono_da_paridade|veredito
+ESTRUTURA 4|37|2026-10-05|ESTRUTURA|241|0|0|-241|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
+ESTRUTURA 4|37|2026-10-09|ESTRUTURA|241|0|0|-241|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
+ESTRUTURA 3|129|2026-10-12|ESTRUTURA|0|779|779|779|esp_zero_e6_trabalho|par|2|em_aberto |n_batidas=2
+ESTRUTURA 2|218|2026-10-15|ESTRUTURA|105|0|0|-105|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
+ESTRUTURA 2|252|2026-09-23|ESTRUTURA|548|594|608|46|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-09-24|ESTRUTURA|552|598|611|46|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-09-25|ESTRUTURA|556|604|616|48|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-09-28|ESTRUTURA|535|581|595|46|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-10-01|ESTRUTURA|545|590|605|45|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-10-02|ESTRUTURA|545|593|606|48|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-10-06|ESTRUTURA|551|597|611|46|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-10-09|ESTRUTURA|544|592|604|48|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|348|2026-10-11|ESTRUTURA|0|665|665|665|esp_zero_e6_trabalho|par|1|folga |n_batidas=2
+ESTRUTURA 2|369|2026-10-12|ESTRUTURA|476|416|476|-60|diverge_10_60|par|4|feriado |n_batidas=4
+ESTRUTURA 2|382|2026-09-21|ESTRUTURA|403|792|956|389|diverge_acima_60|par|5|trabalhou |n_batidas=8
+ESTRUTURA 2|382|2026-09-30|ESTRUTURA|364|0|0|-364|e6_zero_esp_trabalho|par|2|trabalhou |n_batidas=0
+ESTRUTURA 2|451|2026-09-23|ESTRUTURA|707|718|718|11|diverge_10_60|par|2|em_aberto |n_batidas=2
+ESTRUTURA 2|451|2026-09-25|ESTRUTURA|705|718|718|13|diverge_10_60|par|2|em_aberto |n_batidas=2
+ESTRUTURA 2|478|2026-09-25|ESTRUTURA|719|8|8|-711|diverge_acima_60|par|2|trabalhou |n_batidas=2
+ESTRUTURA 3|515|2026-10-09|ESTRUTURA|244|0|0|-244|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
+ESTRUTURA 3|515|2026-10-11|ESTRUTURA|245|0|0|-245|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
+ESTRUTURA 2|723|2026-10-08|ESTRUTURA|440|345|500|-95|diverge_acima_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 3|746|2026-09-24|ESTRUTURA|289|193|350|-96|diverge_acima_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|841|2026-10-20|ESTRUTURA|681|522|701|-159|diverge_acima_60|par|4|em_aberto |n_batidas=4
+ESTRUTURA 2|854|2026-10-04|ESTRUTURA|718|7|7|-711|diverge_acima_60|par|2|trabalhou |n_batidas=2
+ESTRUTURA 2|864|2026-10-12|ESTRUTURA|509|449|509|-60|diverge_10_60|par|4|feriado |n_batidas=4
+ESTRUTURA 3|876|2026-09-21|ESTRUTURA|550|665|722|115|diverge_acima_60|par|1|em_aberto |n_batidas=4
+ESTRUTURA 2|988|2026-10-10|ESTRUTURA|0|180|180|180|esp_zero_e6_trabalho|par|2|em_aberto |n_batidas=2
+FIM_LISTA
+E6_COLABS_DIVERGENTES 148
+FIM_SONDA
+rc_sombra=0
+```
 
 ## 04/12 21:43 · sessao 6ef2e112f562 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -272,77 +440,4 @@ O endereço `fechamento.py:1152` nesta cópia atribui `horas_falta`. O juiz da s
 
 O teste deve continuar exigindo que o vizinho legítimo pouse e que a cascata para a competência seguinte seja revertida isoladamente. O mensal pós-commit é consequência de um dia aceito. Sem um vizinho aceito, `_Desfaz` reverte o lote inteiro e encobre a falta do rollback diário que o teste procura. [test_e4b_c4_orm.py](/home/ronald/codex_ws/beb61243f219d31ccd7bc84c458e881a96f4aa21/app/chamados/tests/test_e4b_c4_orm.py:480) · [backfill_fio_morto_e4b.py](/home/ronald/codex_ws/beb61243f219d31ccd7bc84c458e881a96f4aa21/app/chamados/management/commands/backfill_fio_morto_e4b.py:434)
 
-## 04/12 21:02 · sessao 6038e594f6cb · - · - · origem=Ronald (tmux)
-
-A exceção observada foi `AssertionError` na exigência `-> resolvido`. A cerca viu `_rodar` na fila, classificou sua identidade como efeito pós-commit desconhecido e pulou sua execução. O comando imprimiu `bang`, reverteu o savepoint e retirou a tentativa da fila. Uma exceção lançada pelo ato teria produzido `recusa:<tipo>`. `app/chamados/tests/test_e4b_c4_orm.py:492`, `app/chamados/services/foto_e4b.py:51–80`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:403–433`.
-
-Durante o vizinho, a fábrica pode emitir pergunta, o c2 abre o chamado devido ao protesto cobrável, o `post_save` rejulga a célula e a lavra da ata ou veredito agenda o mensal. A precedência também passa pela mesma porta de gravação. A inscrição do preparo ocorreu antes do corte da fila por dia. Qual save exato e quantos callbacks foram inscritos ficam [nao verificado]. `app/chamados/tests/test_e4b_c4_orm.py:429–455`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:165–166,375–378`, `app/chamados/services/disputa_emissao.py:453–474`, `app/chamados/reconciliador.py:1004–1009,1049–1061`, `app/chamados/models.py:1045`, `app/chamados/signals.py:195–224`, `app/ponto/services/cartorio.py:2169–2183`, `app/ponto/portas/celula.py:994–1009,1249–1260`, `app/ponto/services/fechamento.py:2009–2022`.
-
-A incompatibilidade no código coincide com o comportamento selado pela c15n. Diff entre os hashes, execução na base e causa ambiental [nao verificado]. O registro histórico aponta ORM verde em `d2d753c20`, onde a falha anterior de fixture fora corrigida com `FURO_PARCIAL`. `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:227–240`, `app/docs/RELATO.md:5617,5642,5650`.
-
-Preservar a regra do mensal significa declarar a origem e o alcance real do efeito do ramo `somente_aberta`, manter o escritor existente e conferir sujeito, competência e K6. A foto já deriva o mensal online, mas o escritor também persiste `DiaPago`, e a antiguidade da foto ou uma entrega concorrente podem importar. Executar `_rodar` cru dentro da cerca inverteria a ordem Empresa → Colaborador, pois o lote adquire Colaborador primeiro. A linha 1152 da cópia atribui `horas_falta`. `app/ponto/services/fechamento.py:1152,1265–1279,1326–1351,1965–1966,2028–2056`, `app/chamados/services/foto_e4b.py:324–333`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:239–257`, `app/folha/export.py:599–611`.
-
-O vizinho aceito continua necessário para a prova. Com os dois dias recusados, `_Desfaz` reverte o lote e mascara a falta do rollback exclusivo do dia. A mudança do mensal deve preservar a pergunta válida do vizinho e o veto da cascata de outubro. `app/chamados/management/commands/backfill_fio_morto_e4b.py:412–459`, `app/chamados/tests/test_e4b_c4_orm.py:483–510`.
-
-## 04/12 21:02 · sessao 5eb00fa12d9d · - · - · origem=Ronald (tmux)
-
-A pré-condição `-> resolvido` continua correta. O vizinho está na competência aberta do lote, tem `FURO_PARCIAL` com protesto cobravel e entrada de 07:00 apagada, e começa sem pergunta viva. A cascata para 10/2026 foi injetada apenas no dia anterior. `app/chamados/tests/test_e4_backfill.py:27`, `app/chamados/tests/test_e4b_c4_orm.py:429`, `app/chamados/tests/test_e4b_c4_orm.py:444`, `app/chamados/tests/test_e4b_c4_orm.py:463`.
-
-O teste exige que a pergunta do vizinho persista com chamado de destino justamente para impedir que `_Desfaz` mascare a ausência do rollback por dia. O comando chama a fábrica, admite somente mudanças de alcance determinado na competência aberta e marca `resolvido` quando o dia sai do `sem_porta`. O mensal pós-commit é consequência da lavra da célula, pelo escritor único, e não altera essa regra de decisão. `app/chamados/tests/test_e4b_c4_orm.py:492`, `app/chamados/tests/test_e4b_c4_orm.py:495`, `app/chamados/tests/test_e4b_c4_orm.py:500`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:165`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:438`, `app/chamados/services/foto_e4b.py:145`, `app/ponto/services/fechamento.py:1956`, `app/ponto/portas/celula.py:994`.
-
-A cerca identifica `_rodar` na fila por identidade de código, registra a recusa e desfaz o dia, removendo seus callbacks. `_rodar` não executa nesse caminho. A `AssertionError` do anexo é a da expectativa do teste. `app/chamados/services/foto_e4b.py:67`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:417`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:429`, `app/chamados/tests/test_e4b_c4_orm.py:492`.
-
-Acrescentar `_rodar` à lista de callbacks executados pela cerca inverteria a ordem de travas Empresa → Colaborador, pois o comando já segura Colaborador quando faz a medição. A foto já lê o efeito monetário online pela autoridade canônica. Uma integração pós-commit precisa identificar e conferir explicitamente o alcance do evento, preservar a recusa de callbacks desconhecidos e a retirada do evento de qualquer savepoint desfeito. `app/chamados/management/commands/backfill_fio_morto_e4b.py:239`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:360`, `app/ponto/services/fechamento.py:2036`, `app/chamados/services/foto_e4b.py:324`, `app/chamados/services/foto_e4b.py:72`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:429`.
-
-Leis lidas para o relatório: L-007, L-092, L-110, L-113, L-123, L-127, cortes RAZAO-1/2, ESPELHO-ONLINE e CINCO-RESPOSTAS-0412-1815 item 3, registrado no escritor. `app/docs/LEIS.md:65`, `app/docs/LEIS.md:125`, `app/docs/LEIS.md:136`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:148`, `app/docs/LEIS.md:155`, `app/docs/CORTES.md:657`, `app/docs/CORTES.md:658`, `app/docs/CORTES.md:661`, `app/ponto/services/fechamento.py:1965`. O `:1152` desta árvore atribui `horas_falta`, enquanto a opção (a) de CINCO-RESPOSTAS é mencionada no agendamento da batida. O texto autônomo do aval e o resultado na base seguem [nao verificado]. `app/ponto/services/fechamento.py:1152`, `app/ponto/registro_batida.py:217`.
-
-## 04/12 20:59 · sessao 50b49cbc33a4 · RESOLVER-F1 · censo · origem=Code
-
-RESUMO: achado 1 | proximo: corrigir a prova por vinculo e conferir o diff da base | onde: app/chamados/juizes.py:825  
-leis lidas: L-007, L-020, L-025, L-032, L-099, L-110 e L-130 (`app/docs/LEIS.md:65,71,76,80,122,136,151`), cortes Resolver (`app/docs/CORTES.md:638,652,661`), DECLARADO-X-GRAVADO e F5 CONTRATO-V2 item 5 (`app/docs/PROMPTS.md:2175,2789`), PERGUNTA-RESPONDIDA-E-MARCO-ACESO (`app/docs/PROMPTS.md:1442,1445`), registros do CONTRATO-RESOLVER-REDUZIDO-V2 e do MAPA (`app/docs/BACKLOG.md:2110,2451`), mapa de materialização da cópia (`app/docs/MAPA/chamado.md:64–78`).
-
-### 1. Por que o SLOT sumiu
-
-**Na obra, a condição efetiva para produzir `SLOT` é o derivador entregar um `ts`.** A foto passada ao plantio inclui `celula_id` e a resposta vigente. Em `app/chamados/juizes.py:423`, `if ts is None:` leva a `PLANTIO_SEM_TS` na linha 426 quando há resposta elegível. A linha 427 retorna `SLOT` com `ts` e tipo. Só depois o juiz consulta as testemunhas, em `app/chamados/juizes.py:817–827,849–878`.
-
-Para as 168 linhas, o anexo mostra `slot_fonte=juiz`, `plantio_ts` e `slot_ts` vazios. São **136** mensagens de marco oposto e **32** de hora inválida. Para intervalo com célula e texto elegível, `app/chamados/services/materializacao.py:704–712` recusa quando `_div or (_tm is not None and _tm != _tipo)`. O outro retorno sem instante vem do parse, nas linhas 714–719. A lista `candidatas_janelas=[]` fica vazia por construção quando o slot inexiste. `obra_168.tsv:2–169`, `app/chamados/management/commands/medir_ramo_slot_celula.py:119–126,157–159`.
-
-**Antes:** o trecho completo da base tem 99 linhas, todas com `SLOT` e `slot_ts` preenchido, sendo 97 `slot_sem_lastro` e 2 `slot_janela`. A linha 101 começa com `slot_sem_lastro` e termina no meio do timestamp. A linha `870` registrada no TSV é a do **retorno**, conforme o coletor. A cópia está sem metadados Git, então a **condição textual anterior, sua linha exata e eventual mudança de ordem no diff** ficam [nao verificado]. O dado demonstra que a entrada do ramo mudou de resultado, de `SLOT` para `PLANTIO_SEM_TS`, nas linhas comparáveis. Uma guarda nova de lastro na célula como condição para produzir `SLOT` fica [nao verificado]. `base_168_curto.tsv:2–101`, `app/chamados/management/commands/medir_ramo_slot_celula.py:20–45,103–110`, `app/chamados/juizes.py:421–427`.
-
-### 2–3. Casos pela regra, contagem e dono
-
-| Grupo | Caso pela regra | Contagem e classificação |
-|---|---|---|
-| **`destino` — 110 `sim`** | **#12426**, célula de 17/08, escala 6×1, volta **E 17:00** apagada na ata. Resposta **20:00**, hora do marco de saída **S**, onde a ata mostra luz às 20:00. O plantio da resposta oposta é recusado. Na foto de 04/12, o destino está `fechado` e o dia está fora da janela viva de **20/10 a 20/12**. O item 5 do F5 autoriza `sim` por destino encerrado nessa situação. `obra_168.tsv:32`, `app/docs/PROMPTS.md:2175,2789`, `app/ponto/janelas.py:10–33,60–72`, `app/chamados/juizes.py:638–676,849–860`. | **110/110** sem slot, sem batida vinculada, sem trilha de retratação e com destino `resolvido` ou `fechado` fora da janela. **EFEITO COLATERAL CORRETO** para o retorno histórico por destino. A prova física do marco segue a ata. `obra_168.tsv:2–169`, `app/chamados/catalogo/motor.py:30`, `app/chamados/juizes.py:986–1035`, `app/docs/LEIS.md:71`. |
-| **`vinculo` — 55 `sim`** | **#23194**, célula de 04/09, escala 5×2, volta **E 13:10** apagada. Resposta **12:00**. A batida vinculada **#91628**, **S 12:00:42**, acende a **saída** do intervalo, e o destino está `em_analise`. O vínculo é real, mas a regra exige prova do marco que a pergunta cobra. O retorno pelo vínculo deveria ser **`nao`** nesse caso. `obra_168.tsv:64`, `app/chamados/juizes.py:786–812,822–828,986–1035`, `app/chamados/tests/test_selo_batida_com_origem.py:87–94`. | **55/55** sem slot e com batida vinculada não retratada. Comparando o tipo e o minuto da vinculada com a luz da lâmpada cobrada, **26** coincidem, **24** têm a lâmpada apagada e **5** têm outra luz na lâmpada. **26 + 24 + 5 = 55. EFEITO COLATERAL ERRADO** no critério do grupo. `exists()` aceita os 55, inclusive os 24 em que a própria ata mostra o marco apagado. Dono **ESTRUTURA**. A linha a curar é `app/chamados/juizes.py:825`, para exigir prova da vinculada no marco da própria pergunta. O desfecho completo das 5 com outra luz fica [nao verificado]. `obra_168.tsv:2–169`, `app/chamados/juizes.py:822–828,986–1035`, `app/docs/LEIS.md:122`. |
-| **`sem_lastro` — 3 `nao`** | **#50080**, célula de 25/10, escala 12×36, volta **E 15:00**. A resposta **14:00** coincide com a saída **S**, que a ata mostra às 14:00. A volta tem luz **E 14:55**. Sem slot, vínculo ou trilha, o destino `resolvido` dentro da janela viva é insuficiente para esse retorno. A regra dá **`nao`** nessa avaliação. `obra_168.tsv:159`, `app/docs/PROMPTS.md:2175,2789`, `app/chamados/juizes.py:822–860`. | **3/3** sem slot, vínculo, trilha ou destino elegível. #15542 está `em_analise`, #21300 está `superado` e #50080 está `resolvido` dentro da janela. **EFEITO COLATERAL CORRETO** na recusa pelo ramo medido. Em #21300, a ata também mostra **E 12:00** na própria lâmpada da volta, igual à resposta, com veredito `concorde`. Isso dá concordância pela regra de vitalidade quando a pergunta chega a essa avaliação. O TSV mediu `_pergunta_materializada_de_fato`, e o retorno de `pergunta_viva` fica [nao verificado]. `obra_168.tsv:47,62,159`, `app/chamados/catalogo/motor.py:30`, `app/docs/PROMPTS.md:1442,1445`, `app/chamados/juizes.py:1450–1495,1521–1555`. |
-
-**Total conferido na obra: 110 + 55 + 3 = 168 IDs distintos.** As 165 recusas e os 3 aceites da base são os totais informados no enunciado. Do trecho completo da base, o cruzamento cobre **79 destino + 18 vínculo + 2 sem_lastro = 99**. O impacto completo por ID na base fica [nao verificado]. `obra_168.tsv:2–169`, `base_168_curto.tsv:2–101`, `app/docs/LEIS.md:136`.
-
-O aval da F1 declara a oferta compatível na tela e o fechamento pelo escritor existente. O veto ao plantio de resposta em marco oposto está registrado em DECLARADO-X-GRAVADO. A intenção de mudar o retorno desses três grupos na F1 fica [nao verificado]. O relatório do dono, o contrato integral e o MAPA externo ficaram [nao verificado]. `app/docs/PROMPTS.md:2175,2896,3491`, `app/docs/BACKLOG.md:2110,2451`, `app/docs/CORTES.md:638,652,661`.
-
-### 4. Censo de leitores
-
-- **Seis sítios diretos de `_slot_esperado` na cópia.** Juiz de lastro (`app/chamados/juizes.py:817`), carga em lote (`app/chamados/services/carga_pergunta_viva.py:119,127`), explicador (`app/chamados/services/explicador.py:51–60`), classificação da validação em lote (`app/chamados/services/validacao.py:1330–1335`), vigia de carimbo (`app/chamados/services/vigia_carimbo.py:70–79`) e sonda (`app/chamados/management/commands/medir_ramo_slot_celula.py:116–125`). A exportação de compatibilidade está em `app/chamados/models.py:5352`.
-- **A guarda que produz o instante** está no derivador `_ts_tipo_do_plantio`. Além do juiz, leem esse derivador a projeção do par, o estado de aplicação consultado antes do plantio e a própria porta de plantio. `app/chamados/juizes.py:421`, `app/chamados/services/materializacao.py:230,238,947,1498`.
-- **O `sim` por vínculo** também chega à lavra e ao backfill do veredito, ao raio-X, ao encerramento por chamado, à checagem pós-plantio, à reconciliação de aprovadas e ao último degrau de vitalidade. `app/chamados/veredito_lavrado.py:264`, `app/chamados/management/commands/backfill_veredito_lavrado.py:105`, `app/chamados/services/raiox.py:211`, `app/chamados/services/disputa_emissao.py:2126`, `app/chamados/services/materializacao.py:2112,2417`, `app/chamados/juizes.py:1609`. Pelo vigia, chega ainda à seleção do passivo e ao censo de fio morto. `app/chamados/services/passivo_validado.py:460`, `app/chamados/services/vigia_fio.py:309`.
-
-Relatório entregue nesta resposta. A cópia está somente leitura, com `r.md` em disco [nao verificado].
-
-## 04/12 20:57 · sessao 1079f67c73d5 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
-
-Entregues [msg_c15.txt](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/msg_c15.txt:1) e [r.md](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:1). [nao verificado]
-
-Os quatro sítios passaram a ler `competencia_guardada_do_dia`. O plano LISTA/DRY usa só o rótulo da competência. O censo em `app/` encontrou apenas os quatro sítios do laudo. [Fechamento](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/ponto/services/fechamento.py:1752) · [Censo](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:8) [nao verificado]
-
-**Item 3.** Bug reproduzido em memória com destino legado de outra empresa. O apply agora recusa o plantio antes da escrita se faltar a trava de entrega dessa empresa. Incidência em produção [nao verificado]. [Cura](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/management/commands/backfill_fio_morto_e4b.py:170) · [RED](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/tests/test_e4_backfill_porta_c3.py:655) [nao verificado]
-
-**RED-CERTO.** Os três testes falharam sobre c14. Os seis mutantes falharam nas asserções esperadas. [Registro](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:12) [nao verificado]
-
-- Trocar `[1]` por `[0]` classificou 18/08 como agosto livre em vez de setembro guardado. [Teste](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/tests/test_e4c_f8_competencia_guardada_do_dia.py:18) [nao verificado]
-- Restaurar a composição manual no plantio, no atomic ou no credor, ou restaurar a derivação local do rótulo no plano, derrubou o selo em cada sítio. [Selo](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/tests/test_e4c_f8_competencia_guardada_do_dia.py:38) [nao verificado]
-- Desativar a recusa por falta de trava fez o plantio voltar a chamar o save do destino da outra empresa. [Teste](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/tests/test_e4_backfill_porta_c3.py:655) [nao verificado]
-
-**178 testes sem banco passaram.** Integração ORM, suíte inteira e certificação final [nao verificado]. [Execução local](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:18) [nao verificado]
-
-_10461 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10465 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
