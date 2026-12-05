@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 04:02** · publicado em **05/12/2026 04:01** (UTC-3)
+> Ultima resposta processada: **05/12/2026 04:10** · publicado em **05/12/2026 04:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 04:10 · sessao 400b21032331 · - · - · origem=Ronald (tmux)
+
+**Bloqueio no saldo.** O drawer imprime sempre “Pendente de apuração”, e o teste exige isso inclusive com saldo positivo ou negativo no coletor. A soma do recorte exclui o ajuste mensal e não fornece saldo diário. O Preview pode exibir o valor mensal com o rótulo “Banco de horas (mensal)”. O diff preserva a lacuna da autoridade do saldo na data e deixa esse item do aval por entregar. `app/templates/folha/_rescisao_posicao.html:34`, `app/folha/tests/test_rescisao.py:116`, `app/ponto/services/dia_pago.py:785`, `app/ponto/services/dia_pago.py:817`, `app/relatorios/pdf_espelho.py:289`, `app/relatorios/pdf_espelho.py:509`.
+
+**Testemunha.** A posição chama a janela da empresa, o espelho comum, as portas de faltas e ausências, os juízes de férias e H12. O resumo parcial projeta as rubricas da soma de DiaPago pela mesma função que projeta as rubricas da competência. O drawer exibe `realizado_h` do juiz de pares na coluna “Realizado”, enquanto o PDF exibe `pago_h` sob “Trabalhado”. A classificação nova do estado mostra situação efetivada ou a presença do marcador registrado pelo executor. `app/folha/services/rescisao.py:12`, `app/folha/services/rescisao.py:81`, `app/folha/services/rescisao.py:99`, `app/relatorios/cartao_pela_celula.py:155`, `app/relatorios/cartao_pela_celula.py:333`, `app/templates/folha/_rescisao_posicao.html:42`, `app/ponto/services/espelho.py:769`, `app/relatorios/pdf_espelho.py:595`, `app/colaboradores/services/desligamento.py:103`, `app/colaboradores/services/desligamento.py:151`.
+
+**Contraexemplos.** A chamada direta ao serviço conferiu cinco janelas sem ORM. Com corte 21, 05/10 abre em 21/09, 20/10 fecha a competência exata, 21/10 abre uma janela de um dia e 31/12 e 05/01 compartilham a competência 21/12–20/01. Os dois testes rescisórios de período passaram sem escrita. Antes, no corte e na virada há testes no juiz de janela, mas falta esses recortes atravessarem drawer e Preview. O teste parcial com e sem lavratura usa 05/10. Com fechamento existente e nenhuma linha da competência, a autoridade devolve `sem_lavratura`, que a rescisão colapsa em `sem apuracao ainda`. Se hoje é o primeiro dia, o coletor retorna antes de publicar a fonte e a tela mostra “Nenhum dia encerrado no período”. `app/folha/services/rescisao.py:12`, `app/ponto/janelas.py:21`, `app/ponto/tests/test_periodo_apuracao.py:7`, `app/folha/tests/test_rescisao_periodo.py:11`, `app/folha/tests/test_rescisao.py:137`, `app/ponto/services/dia_pago.py:794`, `app/ponto/services/dia_pago.py:838`, `app/relatorios/cartao_pela_celula.py:330`, `app/relatorios/pdf_espelho.py:232`, `app/templates/folha/_rescisao_posicao.html:58`.
+
+**Universo.** O pareador usa `batidas_apuraveis`, que exclui retratadas e aplica `timestamp__lte` quando recebe `ate`. A reapresentação histórica exige argumento explícito. A exibição nova herda a lista filtrada do espelho, e por isso uma retratada some também da coluna “Batidas”, embora L-025 determine universo cru na apresentação. O PDF herdado imprime a mesma lista. O dia do turno usa data local, o PDF formata as batidas com `timezone.localtime` e o teste da posição verifica 11h/19h UTC como 8h/16h em São Paulo. `app/ponto/turnos.py:45`, `app/ponto/turnos.py:286`, `app/ponto/turnos.py:1868`, `app/ponto/turnos.py:1917`, `app/ponto/turnos.py:2957`, `app/ponto/services/espelho.py:545`, `app/ponto/services/espelho.py:1017`, `app/ponto/services/espelho.py:1271`, `app/docs/LEIS.md:76`, `app/templates/folha/_rescisao_posicao.html:47`, `app/relatorios/pdf_espelho.py:567`, `app/folha/tests/test_rescisao.py:186`.
 
 ## 05/12 04:02 · sessao 25b0b2808694 · CRON-15-PRAZO-1212 · construtor · origem=Code
 
@@ -482,23 +492,4 @@ leis lidas: LEI-AKITA 1–13 (CLAUDE.md:8), L-123 (app/docs/LEIS.md:144), L-126 
 
 5. **Bloqueio de evidência da inteira.** O anexo registra `Ran 18986`, `OK (skipped=95, expected failures=43)` e `rc=0` para `1205015827_74d97ec2`. O código usa os oito primeiros caracteres do SHA no ID e imprime host e SHA completo em outra linha. O anexo traz o encerramento da rota comum. Pista3, SHA completo executado e cobertura da inteira ficam **[nao verificado]**. (inteira_resumo.txt:2, inteira_resumo.txt:3, inteira_resumo.txt:4, bin/suite.sh:670, bin/suite.sh:678, bin/suite.sh:793, bin/suite.sh:808, bin/pista_certifica.sh:105)
 
-## 05/12 02:32 · sessao 1ed6d5f1d6cf · SUITE-POR-IMPACTO · construtor · origem=Code
-
-RESUMO: verde | proximo: revisão Code/opus, inteira e primeira volta real pela sessão | onde: app/r.md:44
-
-A VM conserva os descritores e o rc do filho e registra `Ran` sem medição. A pista grava o escopo pelo argv observado no log já coletado. O append tem prazo e ocorre após o rc, inclusive quando o pouso tenta dois hosts. `VOLTA_PORQUE` preserva `logs/suites.log` quando aponta para ele. [bin/suite.sh:984](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite.sh:984) · [app/r.md:12](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:12)
-
-O ESTADO exclui do numerador linhas sem testemunha ou sem `Ran` e inteiras com `Ran 0`. Uma janela só com pedidos fica sem medição. Variantes equivalentes contam uma vez e medidas conflitantes excluem apenas o job afetado. [bin/suite_impacto_recibo.py:55](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite_impacto_recibo.py:55) · [bin/suite_impacto_estado.py:81](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite_impacto_estado.py:81) [nao verificado]
-
-**Provas locais:** 96 testes de impacto verdes, selo de motivo verde com 40 mutantes mortos e selo de rota verde. Os 14 REDs caíram na `a835fa5c1` pelos motivos registrados. A primeira execução do teste de publicação consultou a sessão local. A execução verde usou a fixture isolada. [app/r.md:20](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:20) · [app/r.md:42](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:42)
-
-**17 mutantes mortos:**
-
-- Misturar stderr com stdout, recolocar o pipe com leitor fechado e fabricar escopo e `Ran` na VM. [app/r.md:24](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:24) [nao verificado]
-- Reinstalar os traps de sinal, adiar TERM durante `pede`, remover o prazo do append e escrever antes do segundo `pede`. [app/r.md:27](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:27) [nao verificado]
-- Usar o pedido como testemunha, omitir a ausência de prova no 71, aceitar `Ran` nos remotos 75/3 e permitir que o seletor trunque o recibo. Nos dois remotos, o mutante gravou `7` e `0.123` a partir do log não vazio e caiu na asserção da medida. [app/r.md:31](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:31) [nao verificado]
-- Ignorar a prova, converter `Ran` ausente em zero, contar inteira com `Ran 0`, publicar zero em janela sem medição, invalidar o relatório por variante e escolher uma medida conflitante. [app/r.md:35](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:35) [nao verificado]
-
-A mensagem LEI-AKITA está em [app/msg_c13.txt:7](/home/ronald/wt-codex-suite-por-impacto-231722/app/msg_c13.txt:7). O commit da wt ficou pendente pelo veto explícito de `git commit` e de escrita em `.git`. Inteira verde, efeito real e certificação Code/opus [nao verificado]. [app/r.md:49](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:49) [nao verificado]
-
-_10579 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10580 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
