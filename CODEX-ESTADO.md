@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 21:38** · publicado em **04/12/2026 21:41** (UTC-3)
+> Ultima resposta processada: **04/12/2026 21:43** · publicado em **04/12/2026 21:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 21:43 · sessao 6ef2e112f562 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+Entreguei a mensagem da f26 com a linha LEI-AKITA e os oito leitores do anexo, além do relatório do RED. [msg_f26.txt](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/msg_f26.txt:11) · [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/r.md:1)
+
+No ensaio em memória, o teste fechou um turno em 14/09 com entrada PK 101 e saída PK 102, atribuiu ambas a 14/09 e registrou dois SELECTs simulados. Substituir `escalas_ata = candidatos` por `escalas_ata = {}` fez a asserção falhar com dois turnos abertos e `102 → 15/09`. Substituir a atribuição por `pass` fez o teste falhar pelo terceiro SELECT simulado. [Teste](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/tests/test_vinculo_do_dia_pela_celula.py:165) · [Atribuição mutada](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/turnos.py:3043) [nao verificado]
+
+Atualizei o comentário no teste do reconciliador para indicar que o C3 confere a ordem relativa dos três receivers. A descrição antiga está em `signals.py` e ficou fora do diff pelo limite desta volta a arquivos de teste e entrega. [Comentário do teste](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/chamados/tests/test_reconciliador_gatilhos.py:71) · [Comentário em produção](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/signals.py:222) [nao verificado]
+
+A execução com Django parou na importação de `django.db`. A suíte e a certificação pelo Code e pelo opus ficam [nao verificado]. [Registro da execução](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/r.md:16) [nao verificado]
 
 ## 04/12 21:38 · sessao 56f9652a3690 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
 
@@ -335,24 +345,4 @@ Os quatro sítios passaram a ler `competencia_guardada_do_dia`. O plano LISTA/DR
 
 **178 testes sem banco passaram.** Integração ORM, suíte inteira e certificação final [nao verificado]. [Execução local](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:18) [nao verificado]
 
-## 04/12 20:54 · sessao 6fef7e910a56 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
-
-**c16b implementada na cópia.** Entregas em [app/r.md](/home/ronald/wt-codex-grade-fonte-em-dados-204253/app/r.md:1) e [app/msg_c16.txt](/home/ronald/wt-codex-grade-fonte-em-dados-204253/app/msg_c16.txt:1), com `padrao=projecao reconstruivel`.
-
-Os cinco REDs iniciais deram **6 falhas de asserção e 0 erros**. Os mutantes abaixo também morreram por asserção, com zero erros. `app/r.md:14`
-
-| Bloqueio | Cura e mutante executado |
-|---|---|
-| 1. Par adulterado | O comparador confere o par contra a Grade da tomada privada. Usar o JSON recebido como referência aceitou a obra trocada. Retirar a checagem de tipo aceitou `true` como contagem. `bin/gerar_inventario.py:486` `bin/tests/test_grade_publicada.py:888` |
-| 2. Balde intercalado | Agrupei por balde em ordem de primeira ocorrência, de modo que uma única seção contenha todas as obras que a Grade contou no título. Restaurar o agrupamento consecutivo duplicou `ESPINHA-E (2)`. `bin/placar_grade.py:459` `bin/tests/test_grade_publicada.py:913` |
-| 3. TAB na raspagem | Markdown e JSON saem dos mesmos valores raspados. Raspar os dois textos já serializados voltou a divergir para `col1<TAB>IVO`. `bin/gerar_inventario.py:501` `bin/tests/test_grade_publicada.py:926` |
-| 4. Idempotência | A identidade publicada usa o carimbo de deploy e o SHA da Grade. Reincluir o UUID privado mudou o JSON entre ciclos idênticos. `bin/gerar_inventario.py:462` `bin/tests/test_grade_publicada.py:938` |
-| 5. `--check` | A emissão do RELATO e o `--check` avulso usam o mesmo formato em `logs/INVENTARIO`. Restaurar a lista JSON no modo avulso voltou a dar rc 1. `bin/gerar_inventario.py:602` `bin/tests/test_grade_publicada.py:973` |
-
-Os **três mutantes vivos do ver_c15b** morreram. UUID fixo repetiu a tomada, ignorar só `grade_sha256` aceitou o SHA zerado e trocar `&&` por `;` após o raspador permitiu promoção com rc 1 da raspagem. `app/r.md:24`
-
-**Testes locais:** publicação **54/54**, fonte **41/41**, Placar **37/37**, Inventário **4/4** e `bash -n` aprovado. A Grade da cópia conferiu **469 obras e zero recusas**. A ESPINHA-E leu **77** e emitiu **56**. `app/r.md:32`
-
-`app/.git` e `bin/.git` já apareciam na primeira inspeção do sandbox como montagens `tmpfs` somente leitura. Estado fora do sandbox, inventário do wrapper, certificação pelo Code, verificação pelo Opus, suíte integral e produção [nao verificado]. `app/r.md:36`
-
-_10460 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10461 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
