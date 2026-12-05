@@ -1,7 +1,168 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 12:06** · publicado em **05/12/2026 12:09** (UTC-3)
+> Ultima resposta processada: **05/12/2026 12:19** · publicado em **05/12/2026 12:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 12:19 · sessao 3f599fea653c · RAMO2-B-EM-TURNO-QUE-CRUZA · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: conferir insumos e código do colab 935 entre a foto e o apply | onde: fatia.out:156  
+leis lidas: L-099 — o estrutural se separa do dado (app/docs/LEIS.md:122)
+
+Usei tolerância absoluta de `0.005`. As referências a `fatia.out` contam o primeiro cabeçalho de colab como linha 1 do anexo colado. `fatia.out:1`
+
+Nos 158 campos numéricos, as duas árvores da sombra coincidem. Em 157 campos, o POS também coincide com a sombra e difere do PRE, o que fecha **A — FM-DEFASADO**. O único **B — POS-FOTO** está listado abaixo. A origem dessa diferença entre a foto e o apply fica [nao verificado]. `fatia.out:1–259`
+
+### Contagem por empresa
+
+Cada célula de classe mostra **campos / colabs com pelo menos um campo da classe**. Um colab pode aparecer em mais de uma classe. `fatia.out:1–259`
+
+| Empresa | Colabs no anexo | A — FM-DEFASADO | B — POS-FOTO | C — EFEITO-C4 escondido | D — AUSENTE | Fonte |
+|---|---:|---:|---:|---:|---:|---|
+| 1 | 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | `fatia.out:1–259` |
+| 2 | 39 | 130 / 38 | 1 / 1 | 0 / 0 | 44 / 23 | `fatia.out:1–214` |
+| 3 | 8 | 26 / 8 | 0 / 0 | 0 / 0 | 9 / 5 | `fatia.out:215–257` |
+| 4 | 1 | 1 / 1 | 0 / 0 | 0 / 0 | 0 / 0 | `fatia.out:258–259` |
+| **Total** | **48** | **157 / 47** | **1 / 1** | **0 / 0** | **53 / 28** | `fatia.out:1–259` |
+
+Os 53 campos D são 27 ocorrências de `causa_espelho` (objeto) e 26 de `motivos_espelho` (lista). Ambos têm `main=AUSENTE` e `obra=AUSENTE` em todas as ocorrências. A comparação com a sombra nesses campos fica [nao verificado]. `fatia.out:1–259`
+
+### Classificação por colab e campo
+
+| Empresa | Colab | A — FM-DEFASADO | B — POS-FOTO e POS − obra | D — AUSENTE | Fonte |
+|---|---:|---|---|---|---|
+| 2 | 207 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:1–4` |
+| 2 | 212 | `minutos_abonados`, `semanas_dsr_ok`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:5–10` |
+| 2 | 215 | `horas_saida_antecipada`, `inconsistencias`, `turnos_abertos` | — | — | `fatia.out:11–14` |
+| 2 | 236 | `dias_previstos`, `minutos_previstos`, `saldo_banco_horas`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:15–21` |
+| 2 | 243 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:22–25` |
+| 2 | 263 | `inconsistencias`, `minutos_abonados`, `semanas_dsr_ok`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:26–32` |
+| 2 | 346 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:33–36` |
+| 2 | 384 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:37–40` |
+| 2 | 389 | `dias_previstos`, `minutos_previstos` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:41–45` |
+| 2 | 398 | `minutos_abonados`, `semanas_dsr_ok`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:46–51` |
+| 2 | 399 | `dias_previstos` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:52–55` |
+| 2 | 473 | `dias_previstos`, `horas_intra_indenizada`, `horas_trabalhadas`, `minutos_previstos`, `minutos_realizados`, `semanas_dsr_ok`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:56–65` |
+| 2 | 493 | `minutos_abonados` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:66–69` |
+| 2 | 583 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:70–73` |
+| 2 | 610 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:74–77` |
+| 2 | 617 | `dias_previstos` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:78–81` |
+| 2 | 618 | `dias_previstos`, `horas_extras`, `horas_extras_100`, `horas_extras_50`, `horas_intra_indenizada`, `horas_reflexo_dsr`, `horas_trabalhadas`, `minutos_previstos`, `minutos_realizados`, `saldo_banco_horas`, `semanas_dsr_ok`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:82–96` |
+| 2 | 622 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado`, `inconsistencias` | — | — | `fatia.out:97–101` |
+| 2 | 696 | `dias_previstos`, `minutos_previstos` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:102–106` |
+| 2 | 822 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:107–110` |
+| 2 | 826 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado`, `inconsistencias` | — | — | `fatia.out:111–115` |
+| 2 | 884 | `dias_previstos`, `minutos_previstos`, `semanas_dsr_ok`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:116–122` |
+| 2 | 889 | `dias_previstos`, `inconsistencias`, `minutos_previstos`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:123–129` |
+| 2 | 918 | `dias_previstos`, `horas_intra_indenizada`, `horas_trabalhadas`, `minutos_previstos`, `minutos_realizados`, `semanas_dsr_ok` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:130–138` |
+| 2 | 921 | `dias_previstos`, `minutos_previstos` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:139–143` |
+| 2 | 928 | `dias_previstos`, `minutos_previstos`, `saldo_banco_horas`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:144–150` |
+| 2 | 933 | `minutos_abonados` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:151–154` |
+| 2 | 935 | — | `horas_trabalhadas` **+0,17 h** (POS 163,73 e main = obra = 163,56) | — | `fatia.out:156` |
+| 2 | 961 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:157–160` |
+| 2 | 962 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:161–164` |
+| 2 | 975 | `semanas_dsr_ok` | — | — | `fatia.out:165–166` |
+| 2 | 978 | `dias_previstos`, `horas_falta`, `minutos_previstos` | — | `causa_espelho` | `fatia.out:167–171` |
+| 2 | 991 | `minutos_abonados` | — | `causa_espelho` | `fatia.out:172–174` |
+| 2 | 993 | `dias_previstos`, `horas_intra_indenizada`, `horas_trabalhadas`, `inconsistencias`, `minutos_previstos`, `minutos_realizados`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:175–184` |
+| 2 | 994 | `minutos_abonados` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:185–188` |
+| 2 | 1015 | `dias_previstos`, `minutos_previstos`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:189–194` |
+| 2 | 1023 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:195–198` |
+| 2 | 1046 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:199–202` |
+| 2 | 1050 | `dias_previstos`, `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado`, `horas_trabalhadas`, `minutos_previstos`, `minutos_realizados`, `saldo_banco_horas`, `semanas_dsr_ok` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:203–214` |
+| 3 | 82 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado`, `inconsistencias` | — | — | `fatia.out:215–219` |
+| 3 | 89 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:220–223` |
+| 3 | 114 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado`, `inconsencias` | — | `motivos_espelho` | `fatia.out:224–229` |
+| 3 | 145 | `dias_previstos`, `minutos_previstos` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:230–234` |
+| 3 | 638 | `dias_previstos`, `minutos_previstos`, `saldo_banco_horas`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:235–241` |
+| 3 | 909 | `dias_previstos`, `minutos_previstos`, `semanas_dsr_ok`, `semanas_dsr_perdido` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:242–248` |
+| 3 | 1022 | `dias_previstos`, `minutos_previstos` | — | `causa_espelho`, `motivos_espelho` | `fatia.out:249–253` |
+| 3 | 1024 | `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado` | — | — | `fatia.out:254–257` |
+| 4 | 38 | `dias_previstos` | — | — | `fatia.out:258–259` |
+
+## 05/12 12:15 · sessao 935d52de2b17 · RAMO2-B-EM-TURNO-QUE-CRUZA · sonda · origem=Code
+
+RESUMO: bloqueia 48 | proximo: comparar PRE, base c4 e árvore do pouso sobre a mesma foto de insumos | onde: app/ponto/services/diff_frota.py:7  
+leis lidas: L-097 (`app/docs/LEIS.md:115`), L-099 (`app/docs/LEIS.md:122`), L-110 (`app/docs/LEIS.md:136`), L-121 (`app/docs/LEIS.md:142`), LEI-AKITA (`CLAUDE.md:8`).
+
+Conferi em memória as **48 linhas da sonda**, com correspondência de ID e de ordem nas 48 linhas `numero` do anexo. Usei a execução já registrada no envelope. Uma nova execução e a conferência do cabeçalho das colunas ficaram [nao verificado], pois `sonda_dono11.py` e o `r.md` da dono11 estão ausentes da cópia. Entrego o relatório no chat, conforme a restrição de somente leitura. `sonda:1–49` `fora_c4_delta.out:1–118` `bin/codex_pergunta.sh:876` `bin/codex_pergunta.sh:899`
+
+**Contagem final por dono confirmado:** CADASTRO **0** · BATIDA **0** · ESTRUTURA **0** · FM-DEFASADO **0** · **[nao verificado] 48**. A L-099 julga por dia, com o cadastro vigente, a paridade, o turno e a lista Cadastro × Realidade. O envelope traz carimbos e deltas mensais. **47** têm a mesma sequência de sentinelas e zeros da 7ª à 18ª coluna. **935** é a única exceção. `app/ponto/management/commands/e6_oraculo.py:98` `app/ponto/management/commands/e6_oraculo.py:182` `sonda:2–49`
+
+### O que aponta para FM defasado ou para código
+
+- **FM-DEFASADO é a hipótese mais sustentada para 243 e 1046.** Os deltas de HE100 feriado de −0,27 h e −1,00 h reproduzem, no arredondamento do FM, os 16,3 e 60 minutos documentados para esses mesmos IDs na FERIADO-SEM-LIMITE-DO-SUPRIMIDO, merge `03e430f59`, de 29/11. A regra retira o intervalo suprimido da dobra. O FM anterior e o efeito isolado dessa cura no apply11 seguem [nao verificado]. `sonda:6` `sonda:39` `fora_c4_delta.out:11` `fora_c4_delta.out:88` `app/docs/RELATO.md:2469` `app/docs/RELATO.md:19404` `app/ponto/motor_calculo_v2.py:774`
+- **Nas linhas de previsto e abono, a pista é a grade usada na relavradura.** O mensal conta os dias e minutos previstos da grade e calcula o abono pelo previsto do dia de ausência que as batidas deixaram descoberto. Isso é compatível com FM defasado. O delta mensal sozinho deixa [nao verificado] se houve alteração anterior de insumo, diferença na leitura da grade ou outra causa. O caminho da cauda do RAMO2-B atua no trabalhado, no noturno e na base da HE. `app/ponto/services/fechamento.py:1210` `app/ponto/services/fechamento.py:1224` `app/ponto/services/dia_pago.py:421` `app/folha/export.py:329` `app/ponto/motor_calculo_v2.py:1900`
+- **O carimbo antigo é irrecuperável pelo envelope pós-apply.** As colunas 2 e 4 dos 48 caem entre 05/12 11:53:56 e 11:57:32, horário −03:00. O escritor substitui `derivado_em` nos dois caminhos de gravação, e o PRE fornecido foi descrito como uma foto de rubricas. O valor anterior de `derivado_em` por ID fica [nao verificado]. A comparação que separaria as causas é `HOJE − GRAVADO` para a deriva e `NOVO − HOJE` para o efeito de código, usando a mesma foto de insumos. `sonda:2–49` `app/ponto/services/fechamento.py:1287` `app/ponto/services/fechamento.py:1333` `app/ponto/services/diff_frota.py:7`
+- **935 é a única pista de insumo na janela.** A 5ª e a 7ª colunas repetem `1796394639445893`, **04/12 11:30:39,445893 −03:00**, e o anexo mostra `horas_trabalhadas +0,84 h`. O registro histórico cita uma ação pendente no dia 18/11 para esse ID. A natureza do carimbo, a execução da ação e o nexo com o delta ficam [nao verificado]. Mesmo se o carimbo for de uma batida, a atribuição a BATIDA pela L-099 precisa do dia apurável e do respectivo turno ou paridade. `sonda:29` `fora_c4_delta.out:69` `app/docs/RELATO.md:2046` `app/ponto/models.py:25` `app/ponto/models.py:82` `app/ponto/management/commands/e6_oraculo.py:98` `app/ponto/turnos.py:2960`
+
+### Pousos que a cópia documenta
+
+O `git log c9e7cf39c..57d443d259be2c8842fd334dc481ce61b37a4812` retornou `not a git repository`. O wrapper monta a cópia por `git archive`. A ancestralidade, a lista completa de commits da faixa e o efeito de cada commit por ID ficam [nao verificado]. `bin/codex_pergunta.sh:860`
+
+| Registro | O que a cópia sustenta |
+|---|---|
+| `c9e7cf39c` → `4d9fbd6e1` | Par do DIFF c4 na sombra. `app/docs/RELATO.md:550` |
+| `c296d1878` e `0b6327c4d` | Voltas posteriores à c4. O RELATO descreve a exibição da ponta recortada na c5 e ajustes de testes e do aviso de geometria na c6. O efeito nos 48 FM fica [nao verificado]. `app/docs/RELATO.md:612` `app/docs/RELATO.md:692` `app/colaboradores/services/calendario.py:634` |
+| `9fff11652` | CRON-15, deploy 05/12 10:46. O RELATO aponta dois arquivos de teste como diferença na composição da árvore de pouso. `app/docs/RELATO.md:897` `app/docs/RELATO.md:900` |
+| `60b7c7c0a` | Pouso da RAMO2-B, deploy 05/12 11:40:41. A saída que cruza pode conservar a cauda no trabalhado enquanto a base da HE termina no marco. O efeito nos 48 fica [nao verificado]. `app/docs/RELATO.md:938` `app/ponto/motor_calculo_v2.py:1944` |
+| `54f9b267e` | RAMO2-HERANCA-VAO, pouso em 04/12 20:25, anterior ao lançamento do DIFF c4. Uma versão intermediária reproduziu no **215** `saída antecipada +1,05 h`, com um turno aberto e uma inconsistência a menos. No **82**, a medida intermediária foi **+7,1091 h** de HE100 feriado, ante **+6,51 h** no anexo. O laudo atribuiu aqueles movimentos intermediários à retirada do filtro de borda e o BACKLOG registra a devolução dessa mudança à FERIADO-POR-POSTO. Atribuir os deltas do apply11 a esse merge fica [nao verificado]. `app/docs/RELATO.md:20543` `app/docs/RELATO.md:20240` `app/docs/RELATO.md:20241` `app/docs/BACKLOG.md:2296` `fora_c4_delta.out:6` `fora_c4_delta.out:95` |
+
+### Leitura por ID
+
+`sonda:N` referencia a saída **no envelope**, com `sonda_leitura` na linha 1 e a primeira linha de dados na 2. `fora_c4_delta.out:N` começa em `CLASSES` na linha 1. **Sem sinal** significa que a linha traz a sequência comum de sentinelas e zeros. Nesses 47 casos, **FM defasado é compatível com a leitura**. As notas marcam onde há evidência adicional. Atribuir o restante a um pouso ou a um insumo específico fica [nao verificado]. `sonda:1–49` `fora_c4_delta.out:1–118` `app/ponto/services/diff_frota.py:7`
+
+| ID | Dono | Evidência da janela e rubrica | Linhas |
+|---:|---|---|---|
+| 207 | [nao verificado] | Sem sinal. HE100 feriado −2 h. | `sonda:2` `fora_c4_delta.out:3` |
+| 212 | [nao verificado] | Sem sinal. Abono +420 min, DSR mudou. | `sonda:3` `fora_c4_delta.out:5` |
+| 215 | [nao verificado] | Sem sinal. Saída antecipada +1,05 h, turno aberto e inconsistência −1. Coincide com a medição intermediária citada acima. | `sonda:4` `fora_c4_delta.out:6` `app/docs/RELATO.md:20240` |
+| 236 | [nao verificado] | Sem sinal. Previsto −13 dias e −6.240 min. | `sonda:5` `fora_c4_delta.out:9` |
+| 243 | [nao verificado] | Sem sinal. HE100 feriado −0,27 h. Indício de FM-DEFASADO pela cura anterior. | `sonda:6` `fora_c4_delta.out:11` `app/docs/RELATO.md:2469` |
+| 263 | [nao verificado] | Sem sinal. Abono +420 min, DSR mudou. | `sonda:7` `fora_c4_delta.out:14` |
+| 346 | [nao verificado] | Sem sinal. HE100 feriado −3 h. | `sonda:8` `fora_c4_delta.out:18` |
+| 384 | [nao verificado] | Sem sinal. HE100 feriado −0,20 h. | `sonda:9` `fora_c4_delta.out:22` |
+| 389 | [nao verificado] | Sem sinal. Previsto −1 dia e −720 min. | `sonda:10` `fora_c4_delta.out:23` |
+| 398 | [nao verificado] | Sem sinal. Abono +720 min, DSR mudou. | `sonda:11` `fora_c4_delta.out:24` |
+| 399 | [nao verificado] | Sem sinal. Previsto +1 dia. | `sonda:12` `fora_c4_delta.out:25` |
+| 473 | [nao verificado] | Sem sinal. Mudaram previsto, realizado, intrajornada e DSR. | `sonda:13` `fora_c4_delta.out:31` |
+| 493 | [nao verificado] | Sem sinal. Abono +241 min. | `sonda:14` `fora_c4_delta.out:34` |
+| 583 | [nao verificado] | Sem sinal. HE100 feriado −1 h. | `sonda:15` `fora_c4_delta.out:37` |
+| 610 | [nao verificado] | Sem sinal. HE100 feriado −3 h. | `sonda:16` `fora_c4_delta.out:40` |
+| 617 | [nao verificado] | Sem sinal. Previsto +1 dia. | `sonda:17` `fora_c4_delta.out:42` |
+| 618 | [nao verificado] | Sem sinal. Mudaram previsto, realizado, HE, banco e DSR. | `sonda:18` `fora_c4_delta.out:43` |
+| 622 | [nao verificado] | Sem sinal. HE100 feriado −1 h. | `sonda:19` `fora_c4_delta.out:44` |
+| 696 | [nao verificado] | Sem sinal. Previsto −1 dia e −660 min. | `sonda:20` `fora_c4_delta.out:45` |
+| 822 | [nao verificado] | Sem sinal. HE100 feriado −1,20 h. | `sonda:21` `fora_c4_delta.out:54` |
+| 826 | [nao verificado] | Sem sinal. HE100 feriado −0,33 h. | `sonda:22` `fora_c4_delta.out:55` |
+| 884 | [nao verificado] | Sem sinal. Previsto −1 dia e −660 min, DSR mudou. | `sonda:23` `fora_c4_delta.out:60` |
+| 889 | [nao verificado] | Sem sinal. Previsto −8 dias e −5.280 min. | `sonda:24` `fora_c4_delta.out:61` |
+| 918 | [nao verificado] | Sem sinal. Mudaram previsto, realizado, intrajornada e DSR. | `sonda:25` `fora_c4_delta.out:63` |
+| 921 | [nao verificado] | Sem sinal. Previsto −5 dias e −2.400 min. | `sonda:26` `fora_c4_delta.out:65` |
+| 928 | [nao verificado] | Sem sinal. Previsto −4 dias, banco +44 h. | `sonda:27` `fora_c4_delta.out:67` |
+| 933 | [nao verificado] | Sem sinal. Abono +293 min. | `sonda:28` `fora_c4_delta.out:68` |
+| 935 | [nao verificado] | Carimbo adicional em 04/12 às 11:30:39. Trabalhadas +0,84 h. | `sonda:29` `fora_c4_delta.out:69` |
+| 961 | [nao verificado] | Sem sinal. HE100 feriado −0,29 h. | `sonda:30` `fora_c4_delta.out:71` |
+| 962 | [nao verificado] | Sem sinal. HE100 feriado −1 h. | `sonda:31` `fora_c4_delta.out:72` |
+| 975 | [nao verificado] | Sem sinal. DSR OK −2 semanas. | `sonda:32` `fora_c4_delta.out:73` |
+| 978 | [nao verificado] | Sem sinal. Previsto −3 dias, faltas +36 h. | `sonda:33` `fora_c4_delta.out:74` |
+| 991 | [nao verificado] | Sem sinal. Abono +440 min. | `sonda:34` `fora_c4_delta.out:75` |
+| 993 | [nao verificado] | Sem sinal. Mudaram previsto, realizado, intrajornada e DSR. | `sonda:35` `fora_c4_delta.out:76` |
+| 994 | [nao verificado] | Sem sinal. Abono −240 min. | `sonda:36` `fora_c4_delta.out:77` |
+| 1015 | [nao verificado] | Sem sinal. Previsto −5 dias e −3.600 min. | `sonda:37` `fora_c4_delta.out:82` |
+| 1023 | [nao verificado] | Sem sinal. HE100 feriado −1 h. | `sonda:38` `fora_c4_delta.out:83` |
+| 1046 | [nao verificado] | Sem sinal. HE100 feriado −1 h. Indício de FM-DEFASADO pela cura anterior. | `sonda:39` `fora_c4_delta.out:88` `app/docs/RELATO.md:2469` |
+| 1050 | [nao verificado] | Sem sinal. HE100 feriado e trabalhadas −5,63 h, previsto −1 dia. | `sonda:40` `fora_c4_delta.out:90` |
+| 82 | [nao verificado] | Sem sinal. HE100 feriado +6,51 h. Difere da medição intermediária citada acima. | `sonda:41` `fora_c4_delta.out:95` `app/docs/RELATO.md:20240` |
+| 89 | [nao verificado] | Sem sinal. HE100 feriado −0,46 h. | `sonda:42` `fora_c4_delta.out:97` |
+| 114 | [nao verificado] | Sem sinal. HE100 feriado −3 h, inconsistências −1 e motivos mudaram. | `sonda:43` `fora_c4_delta.out:100` |
+| 145 | [nao verificado] | Sem sinal. Previsto −1 dia e −660 min. | `sonda:44` `fora_c4_delta.out:103` |
+| 638 | [nao verificado] | Sem sinal. Previsto −5 dias, banco +38,13 h. | `sonda:45` `fora_c4_delta.out:107` |
+| 909 | [nao verificado] | Sem sinal. Previsto −1 dia e −660 min, DSR mudou. | `sonda:46` `fora_c4_delta.out:112` |
+| 1022 | [nao verificado] | Sem sinal. Previsto −1 dia e −440 min. | `sonda:47` `fora_c4_delta.out:114` |
+| 1024 | [nao verificado] | Sem sinal. HE100 feriado −0,18 h. | `sonda:48` `fora_c4_delta.out:115` |
+| 38 | [nao verificado] | Sem sinal. Previsto −1 dia. | `sonda:49` `fora_c4_delta.out:118` |
+
+**70 só rótulo** — `inconsistencias` **62** (pareamento e recorte por fatia), `causa_espelho` **7** (grade e régua) e `motivos_espelho` **4** (retenção pela célula), com três IDs em dois campos. A regravação desses campos é esperada no apply. São fontes distintas da regra da cauda, e a causa do movimento em cada ID fica [nao verificado]. `fora_c4_delta.out:1–119` `app/ponto/services/fechamento.py:408` `app/ponto/services/fechamento.py:1264` `app/folha/causas.py:28` `app/folha/export.py:1437`
 
 ## 05/12 12:06 · sessao b276a462ca4f · RAMO2-B-EM-TURNO-QUE-CRUZA · leitura · origem=Code
 
@@ -549,74 +710,4 @@ Na grade da cópia, o **B6 acusou 10 colisões** para o opus reencaixar. O B6.2 
 
 O teste novo falhou na c4 porque o agrupamento por nome misturava as empresas e passou na c5. O mesmo teste derrubou os dois mutantes em memória: agrupar o placar só por nome e consultar o orçamento só por nome. A evidência segue para certificação pelo Code e pelo opus. [RED-CERTO](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:50) · [msg_c5.txt](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/msg_c5.txt:1) [nao verificado]
 
-## 05/12 10:56 · sessao 8c334e91ceae · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-Implementei as duas correções da c17 na cópia.
-
-- O detector consulta a lavra pelo mesmo dia canônico que o gate de fechamento. No RED, a entrada de hoje deixa aberta a cobrança com `CSF_MARCO_PENDENTE` na FK de ontem. [Detector](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/ponto/management/commands/detectar_ausencias.py:407)
-- O cartório inclui na passada síncrona a cobrança cujo dia vem só da FK. No RED, com os quatro marcos casados após o teto, a lavra precede a baixa por `transicionar_com_pauta`. [Cartório](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/ponto/services/cartorio.py:150) · [Teste](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/ponto/tests/test_e4b_c5_sem_banco.py:985) [nao verificado]
-
-Os dois REDs falharam em c16 pelo motivo esperado e passaram na cópia. O mutante do detector volta a passar a data do JSON ao lastro. O do cartório volta a excluir o chamado cujo dia existe só na FK. Cada mutante morreu pela mesma asserção do RED correspondente. [Tabela RED-CERTO](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:8)
-
-Verificação local em memória com **99 testes verdes, 44/44 mutantes mortos e 35 testes da catraca verdes**. A catraca mediu 9 pareadores e 80 derivações, com os mesmos endereços registrados. Suite inteira, ORM real e produção **[nao verificado]**. A certificação fica com o Code e o opus verificador. [Verificação local](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:22) [nao verificado]
-
-Entregues [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:1), com o censo de leitores, e [msg_c17.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c17.txt:1), com a linha `LEI-AKITA`.
-
-## 05/12 10:42 · sessao d2f6fa451461 · E4B-SCA-25-COBRANCA-INDEVIDA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: usar o dia canônico no detector e garantir a lavra para chamado com dia só na FK | onde: app/ponto/management/commands/detectar_ausencias.py:341, app/ponto/services/cartorio.py:151
-leis lidas: LEI-AKITA 2, 5, 7, 8, 9 e 11 (`CLAUDE.md:14`, `CLAUDE.md:22`, `CLAUDE.md:26`, `CLAUDE.md:29`, `CLAUDE.md:31`, `CLAUDE.md:35`), L-061, L-128 e L-130 (`app/docs/LEIS.md:95`, `app/docs/LEIS.md:150`, `app/docs/LEIS.md:151`), E4B-DESENHO-0412-2120 e O168 (`app/docs/CORTES.md:522`, `app/docs/CORTES.md:523`).
-
-### 1. Bloqueio anterior e autoridade do fechamento
-
-**O bloqueio específico da c12e foi curado.** `dia_do_fato` prioriza a FK. Cartório e `supra_juiz` agrupam pelo dia forte e entregam a célula desse dia a `pode_executar_csf`. O cartório exige também uma data declarada para incluir o chamado na passada síncrona. No comando, `classificar_dia` alimenta o placar, e a decisão de retratar vem da lavra consultada pelo juiz. `app/chamados/juizes.py:101`, `app/ponto/services/cartorio.py:148`, `app/ponto/services/cartorio.py:1188`, `app/ponto/management/commands/supra_juiz.py:173`, `app/ponto/management/commands/supra_juiz.py:196`, `app/ponto/management/commands/supra_juiz.py:217`.
-
-**Ainda há uma saída que contorna a decisão do CSF.** O detector seleciona pelo `contexto_json__data_turno` e passa a mesma data a `marcos_acesos_do_dia`. Esse leitor consulta a lavra da data recebida, enquanto o gate final consulta a premissa do dia forte. Um único escritor pode, assim, fechar com base em duas células diferentes. A absolvição genérica de turno também tem seu predicado próprio, mas exclui expressamente a lavra de CSF antes de autorizar a retratação. `app/ponto/management/commands/detectar_ausencias.py:341`, `app/ponto/management/commands/detectar_ausencias.py:406`, `app/ponto/services/lastro.py:193`, `app/chamados/models.py:799`, `app/chamados/models.py:1337`, `app/chamados/reconciliador.py:1161`, `app/chamados/reconciliador.py:1173`.
-
-### 2. LEI-AKITA 7
-
-**Sim, nos sítios produtivos do diff fornecido.** `reconciliar` chama `_gravar_estado`, que atribui `status_local`, `resolvido_em` e `via_encerramento`, registra `estado_chamado` e salva. A catraca de escritor cobre `status_local`. `app/chamados/models.py:679`, `app/chamados/models.py:242`, `app/chamados/models.py:258`, `app/chamados/models.py:306`, `app/chamados/models.py:313`, `app/chamados/tests/test_contract_status_nucleo.py:18`.
-
-| Sítio produtivo | Porta usada |
-|---|---|
-| CSF do cartório, consumidor, comando, lastro e premissa morta | `retratar` ou `_retratar` → `retratar_com_motivo` → `transicionar_com_pauta(ato=ch.reconciliar)`. A absolvição genérica e a premissa morta fora do CSF usam a mesma porta. `app/ponto/services/cartorio.py:1191`, `app/chamados/reconciliador.py:1648`, `app/ponto/management/commands/supra_juiz.py:223`, `app/ponto/services/lastro.py:428`, `app/chamados/reconciliador.py:1719`, `app/chamados/reconciliador.py:1147`, `app/chamados/reconciliador.py:1725`, `app/chamados/reconciliador.py:555`, `app/chamados/reconciliador.py:609`. |
-| Cartório por marco adiado, marco aceso, marco inexistente e os dois fechos de deduplicação do fio | `transicionar_com_pauta(ato=…reconciliar)` nos cinco. `app/ponto/services/cartorio.py:1024`, `app/ponto/services/cartorio.py:1606`, `app/ponto/services/cartorio.py:1626`, `app/ponto/services/cartorio.py:1712`, `app/ponto/services/cartorio.py:1728`. |
-| Lastro ordinário, detector, entrada sincronizada, espelho e ato do admin | Mesma porta. A entrada também pode fechar a disputa pelo C7, e o signal pede o fechamento do pai pelo mesmo gate. `app/ponto/services/lastro.py:435`, `app/ponto/management/commands/detectar_ausencias.py:849`, `app/ponto/services/entrada_sincronizada.py:32`, `app/ponto/services/entrada_sincronizada.py:59`, `app/chamados/signals.py:45`, `app/ponto/services/triagem_batida.py:611`, `app/ponto/services/veredito_celula.py:242`. |
-| `celula_absolveu` | Cartório e consumidor chamam o E2. O E2 lê C6 e grava via `PerguntaDisputa.carimbar` → `_escrever_carimbo`. `app/ponto/services/cartorio.py:1951`, `app/chamados/reconciliador.py:1586`, `app/chamados/reconciliador.py:801`, `app/chamados/reconciliador.py:705`, `app/chamados/models.py:3616`, `app/chamados/models.py:3670`. |
-
-A relavra da folga grava a ata da célula e emite evento. A aprovação parcial grava estado e período da ausência no mesmo `save`. O `try` acrescentado no lote de conversas usa `finally` para restaurar o contexto. `app/ponto/portas/celula.py:1048`, `app/ponto/services/ausencia.py:989`, `app/ponto/services/ausencia.py:1102`, `app/ponto/supra_juiz.py:684`.
-
-### 3. Dois contraexemplos além do golden
-
-**1. O detector pode fechar uma cobrança cuja lavra canônica ainda está retida.** Caso sintético. Em jornada 07h–12h/13h–19h, um `batida_ausente` cobra E 07h, tem FK em **ontem** e `data_turno` de **hoje**. Na célula de ontem, uma ausência parcial dispensa E 07h e a lavra gravada de CSF ainda tem S 19h `pendente`. Hoje há E 07h registrada, lâmpada acesa e lavra sem CSF. Às 08h, o detector pode entrar no ramo de fecho de hoje, enquanto a lavra de ontem continua retida por `CSF_MARCO_PENDENTE`, mesmo após a virada do dia. `app/ponto/services/cartorio.py:796`, `app/ponto/services/cartorio.py:922`, `app/ponto/management/commands/detectar_ausencias.py:321`, `app/ponto/management/commands/detectar_ausencias.py:461`, `app/ponto/supra_juiz.py:611`.
-
-Uma resposta sem veredito da disputa de origem, redirecionada a outra disputa viva, segura o gate comum enquanto estiver vigente. Depois que o admin devolve a resposta, e sem outra pergunta ancorada no chamado original, o detector lê o lastro de **hoje** e chega ao gate. O gate aceita E 07h dispensada em **ontem** como premissa regularizada, sem reaplicar a guarda de marco pendente do CSF. O fechamento pode gravar `fechado_por_batida` apontando para a batida do outro dia. Execução ORM e ocorrência em produção [nao verificado]. `app/ponto/supra_juiz.py:719`, `app/chamados/services/disputa_emissao.py:1717`, `app/chamados/models.py:368`, `app/chamados/models.py:714`, `app/chamados/models.py:1356`, `app/ponto/management/commands/detectar_ausencias.py:406`, `app/ponto/management/commands/detectar_ausencias.py:852`.
-
-**2. O evento pode baixar e deixar aberta uma cobrança cujo dia só existe na FK.** Caso sintético. Na mesma jornada, em dia de trabalho posterior ao feriado, há batidas E 07h, S 12h, E 13h e S 19h, todos os marcos casados, sem conversa pendente. A cobrança legada `batida_ausente` está viva, com FK nesse dia e sem data declarada nem `marcos_faltantes`. Após o teto, o cartório exclui o chamado da lista usada para lavrar. Com a célula `concorde` e sem reescrita para folga, mesmo um evento entregue para o dia fica fora da busca de CSF. O lastro devolve `None` sem marcos nomeados, a absolvição genérica varre módulos de turno e a premissa morta conserva `batida_ausente` quando o fato não foi coletado. O comando `supra_juiz` encontra o chamado pela FK, mas lê `concorde` e também o preserva. `app/ponto/services/cartorio.py:150`, `app/ponto/services/cartorio.py:1515`, `app/ponto/services/cartorio.py:1519`, `app/escala/models.py:1635`, `app/chamados/reconciliador.py:1623`, `app/ponto/services/lastro.py:170`, `app/ponto/services/lastro.py:424`, `app/chamados/reconciliador.py:1139`, `app/chamados/reconciliador.py:302`, `app/chamados/catalogo/premissa.py:58`, `app/chamados/catalogo/premissa.py:128`, `app/ponto/management/commands/supra_juiz.py:217`, `app/ponto/supra_juiz.py:603`.
-
-Na variante de **folga reescrita**, há caminho de recuperação. A porta emite evento e o consumidor relavra a cobrança sem marcos antes de consultar o juiz. O defeito acima é a delegação ao evento para um dia comum em que o próprio filtro síncrono suprimiu o insumo da lavra. Execução ORM e ocorrência em produção [nao verificado]. `app/ponto/portas/celula.py:1013`, `app/chamados/reconciliador.py:1623`, `app/chamados/reconciliador.py:1640`, `app/ponto/services/cartorio.py:2165`.
-
-### 4. REDs, relógio, custo e CATRACA
-
-| Volta | O que o RED distingue |
-|---|---|
-| c13, dia do cartório e do comando | `cartorio_le_dia_do_contexto` e `comando_le_dia_do_contexto` trocam o dia entregue ao juiz. Os REDs conferem dia lido, estado e nota com retratador simulado. `cartorio_ignora_contexto_sem_fk` quebra o controle positivo do cartório no teste que também percorre o comando. `app/chamados/tests/e4b_c7_mutantes.py:211`, `app/chamados/tests/e4b_c7_mutantes.py:216`, `app/chamados/tests/e4b_c7_mutantes.py:223`, `app/ponto/tests/test_e4b_c5_sem_banco.py:570`, `app/ponto/tests/test_e4b_c5_sem_banco.py:612`. |
-| c13, relógio do vigia e do detector | `vigia_lastro_perde_instante`, `consulta_do_gate_perde_instante`, `detector_perde_instante_na_chamada` e `detector_perde_instante_no_gate` mudam a classificação ou impedem o fecho simulado. Mordem a propagação do instante, com o gate simulado. O RED do detector também depende de três âncoras literais para extrair o trecho. `app/chamados/tests/e4b_c7_mutantes.py:232`, `app/chamados/tests/e4b_c7_mutantes.py:239`, `app/ponto/tests/test_e4b_c5_sem_banco.py:662`, `app/ponto/tests/test_e4b_c5_sem_banco.py:680`. |
-| c14, carga da FK | `cartorio_prefetch_da_fk_em_select_separado` derruba a asserção de `select_related`. O agrupamento tem asserção de resultado. A escolha de JOIN é verificada por forma, com `Mock`, sem medir SQL. `app/chamados/tests/e4b_c7_mutantes.py:226`, `app/ponto/tests/test_e4b_c5_sem_banco.py:626`. |
-| c15, dia só na FK | `cartorio_inclui_dia_so_na_fk` derruba a igualdade da lista síncrona. O teste prova a exclusão, e termina antes da lavra, da entrega do evento e do estado final. `app/chamados/tests/e4b_c7_mutantes.py:249`, `app/ponto/tests/test_e4b_c5_sem_banco.py:644`. |
-| c16, CATRACA | O anexo muda cinco endereços B1, `171→172`, `276→277`, `205→206`, `202→195` e `1252/1411→1247/1406`, isto é, cinco **registros** com seis posições movidas. A medição estática na cópia conferiu endereços, identidades, critérios e totais de 9 pareadores e 80 derivações. A igualdade da catraca continua estrita. `app/core/medida_turno_do_par.py:448`, `app/core/tests/test_medida_turno_do_par.py:265`, `app/core/tests/test_medida_turno_do_par.py:300`, `app/core/tests/test_medida_turno_do_par.py:322`, `app/core/tests/test_medida_turno_do_par.py:555`, `app/core/tests/test_medida_turno_do_par.py:569`. |
-
-Os REDs c13–c15 usam instante fixo. O golden congela o relógio duas vezes. A asserção textual do feriado cobre uma nota que o histórico exibe. Os fechos ordinários do cartório, do espelho e da entrada sincronizada ainda chamam o gate sem repassar o instante do leitor. `app/ponto/tests/test_e4b_c5_sem_banco.py:33`, `app/ponto/tests/test_e4b_c5_sem_banco.py:43`, `app/ponto/tests/test_e4b_c5_sem_banco.py:624`, `app/ponto/tests/test_o_outbox_celula.py:802`, `app/chamados/services/historico.py:84`, `app/ponto/services/cartorio.py:1606`, `app/ponto/services/triagem_batida.py:611`, `app/ponto/services/entrada_sincronizada.py:32`.
-
-**Há N+1.** A FK vem em JOIN no cartório e em prefetch no comando. A conversa é carregada em lote no consumidor e no lote CSF do cartório, mas comando e vigia ainda consultam conversa por chamado elegível. O encerramento de dia no consumidor também pode recarregar turno e escala por candidato. Lastro e premissa morta consultam célula dentro dos laços, e a reentrega deduplica os pares antes de buscar cada célula separadamente. Contagem SQL dos caminhos completos [nao verificado]. `app/ponto/services/cartorio.py:148`, `app/ponto/management/commands/supra_juiz.py:172`, `app/chamados/reconciliador.py:1634`, `app/ponto/services/cartorio.py:1957`, `app/ponto/supra_juiz.py:622`, `app/ponto/supra_juiz.py:712`, `app/ponto/turnos.py:2112`, `app/ponto/services/lastro.py:335`, `app/ponto/services/lastro.py:423`, `app/chamados/reconciliador.py:1716`, `app/chamados/models.py:3852`.
-
-### 5. Leitores fora do diff
-
-- **Fechadores e vigias com migração pendente.** `detectar_intervalo_ausente` chama o gate comum sem consultar CSF, inclusive na simulação do `--alarme` agendado. `reconciliar_grade` preserva a retratação por `--apply`, com premissa e texto próprios, e roda sem essa flag na configuração. O vigia `reconciliar_chamados` simula a premissa morta sem o novo ramo CSF. O vigia de absolvição e a semeadura ainda partem do universo de turnos. `app/ponto/management/commands/detectar_intervalo_ausente.py:133`, `app/config/crons.py:491`, `app/ponto/management/commands/reconciliar_grade.py:298`, `app/config/crons.py:462`, `app/chamados/management/commands/reconciliar_chamados.py:76`, `app/chamados/reconciliador.py:1368`, `app/chamados/reconciliador.py:1442`, `app/chamados/reconciliador.py:1462`.
-- **Fio e reentrega.** O receiver de save, a devolução, a validação e o registrador de decisões usam a captura ampliada. A costura comum já usa o helper. No ramo `religar_celula`, a foto anterior ainda guarda somente o par da pergunta, o que pode omitir a célula do antigo destino quando ele muda no mesmo ato. `app/chamados/signals.py:275`, `app/chamados/services/disputa_emissao.py:1686`, `app/chamados/services/validacao.py:484`, `app/chamados/models.py:5118`, `app/chamados/services/fio.py:1123`, `app/chamados/services/fio.py:1173`.
-- **APIs, ato humano e ausência.** As duas APIs chegam pela entrada sincronizada, cujo C8 já seleciona o dia forte. `declarar_dia` e o aceite de folga continuam usando a porta com o parâmetro opcional. Os receivers de ausência recebem o `save` conjunto. `app/api/views.py:801`, `app/api/views_core.py:793`, `app/ponto/services/entrada_sincronizada.py:29`, `app/chamados/juizes.py:2394`, `app/ponto/services/declarar_dia.py:206`, `app/chamados/services/validacao.py:577`, `app/ponto/signals.py:149`, `app/ponto/signals.py:281`.
-- **Folha, placar e documentação.** A folha lê veredito principal e `chamados_acusadores`. O placar continua extraindo `(a2)` com a frase preservada pelo comando. `JUIZES.md` ainda descreve a guarda como exclusiva dos pais. O contador `pais_segurados_pela_conversa` também ficou sem filtro de categoria após a ampliação de quem pode gravar a mesma recusa. Leitor de produção desse contador [nao verificado]. `app/folha/export.py:1366`, `app/folha/export.py:1410`, `bin/placar_code.sh:115`, `app/ponto/management/commands/fechar_cobranca_com_lastro.py:62`, `app/docs/JUIZES.md:113`, `app/chamados/juizes.py:2738`, `app/chamados/models.py:739`.
-
-O dado fornecido relata **43/43 mutantes mortos** e **18.984 testes, 15 erros `CronNaoCabe` e zero falhas**. O código confirma a expiração da marca em 04/12. Logs brutos, resultados individuais dos mutantes, identidade Git do HEAD, merge-base e incidência em produção [nao verificado]. `app/core/tests/marca_cron15.py:27`, `app/core/tests/marca_cron15.py:60`.
-
-_10646 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10648 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
