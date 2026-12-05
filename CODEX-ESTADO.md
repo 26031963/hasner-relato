@@ -1,7 +1,51 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 21:31** · publicado em **04/12/2026 21:32** (UTC-3)
+> Ultima resposta processada: **04/12/2026 21:38** · publicado em **04/12/2026 21:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 21:38 · sessao 56f9652a3690 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+C5b entregue na cópia. Os três executores consultam `pode_executar_csf` e tiram o texto da retratação da lavra. O receiver usa o mesmo savepoint e registro de falha no nascimento e na reabertura. [Censo e entrega](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c5b.txt:3) · [Relato](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:5)
+
+Passaram 87 testes locais sem banco. Os dois testes da órfã passaram em memória e os 17 mutantes falharam por asserção. [Execução local](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:36) [nao verificado]
+
+- Os mutantes do juiz retiram o teto de hoje, o encerramento do dia, o veto de marco pendente, `veredito_via`, a orfandade ou a guarda de conversa. [Manifesto](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/mut_c5b.json:10)
+- Os de C, D e E restringem o vigia a `batida_ausente`, retiram os campos da primeira gravação da ausência, dispensam o carimbo da folga, restauram o atalho sem lavra ou a frase “após a reescrita”, leem a grade, pulam o juiz no cartório ou retiram o savepoint ou o registro da falha. [REDs](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:17)
+- Os dois da órfã pulam a consulta antes de retratar ou ocultam a órfã do placar. [Guardas da órfã](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:33)
+
+**Bloqueia 1.** O selo do chokepoint parou no import de `django.contrib`, antes de medir SQL. Delta de consultas, suíte inteira e parecer do opus [nao verificado]. [Registro do bloqueio](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:41) [nao verificado]
+
+## 04/12 21:36 · sessao 79b74d96a86c · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: fazer o teste falhar sem a geradora da ata e conferir a mensagem do commit | onde: app/ponto/tests/test_vinculo_do_dia_pela_celula.py:139
+leis lidas: LEI-AKITA (CLAUDE.md:8), RED adversarial (CLAUDE.md:22), trava juiz novo (CLAUDE.md:69), L-020 (app/docs/LEIS.md:71), L-060 (app/docs/LEIS.md:94), L-087 (app/docs/LEIS.md:119), L-123 (app/docs/LEIS.md:144).
+
+1. **O teste de reuso deixa passar a perda da ata.** O mutante `escalas_ata = {}` mantém as duas consultas de candidatos e descarta a geradora só na leitura da ata. No ensaio em memória, com dublê de carga, tanto a cópia quanto o mutante fecharam o par diurno `08:00 E → 17:00 S`. O teste conta consultas e compara apenas `(dia, aberto)`, então aceita os dois caminhos. app/ponto/turnos.py:3039, app/ponto/juiz_batida.py:202, app/ponto/tests/test_vinculo_do_dia_pela_celula.py:139.
+
+   **Contraexemplo além do golden.** Em 14/09, a célula de B declara entrada às 19:00 e saída às 07:00. A PK 101 chega como `E` às 19:00 e a PK 102 também chega como `E` às 07:00 de 15/09. No mesmo ensaio, a cópia usou a ata e fechou um turno em 14/09, com `102 → 14/09`. O mutante abriu dois turnos e publicou `102 → 15/09`. Esse caso permite cobrar o par por PK e o dia atribuído à saída, além do teto de consultas. app/ponto/juiz_batida.py:284, app/ponto/turnos.py:1291, app/ponto/turnos.py:2971.
+
+2. **O selo da mensagem do commit ficou pendente.** `git log -1` retornou `not a git repository`. O `padrao=` nomeado, o censo declarado em `quem-mais-le=` e a evidência de RED ficam [nao verificado]. O diff reaproveita as instâncias da carga, comportamento compatível com *Identity Map*, e a ata continua consultando `vinculo_do_dia`. O trecho alterado não acrescenta juiz, derivação própria, fallback nem `try/except`. CLAUDE.md:57, app/docs/GLOSSARIO.md:31, app/ponto/turnos.py:3039, app/ponto/juiz_batida.py:168, app/ponto/juiz_batida.py:202.
+
+**Quem mais lê.** A mudança alcança o mapa por PK do app, do espelho e do PDF via espelho, o dia de origem da pergunta no fio, os dias do recálculo na exclusão e os turnos que o núcleo materializa. `CargaDaJanela` passa `self._ata` explicitamente e segue pelo ramo anterior. A presença desses leitores no censo do commit e qualquer mudança observada em produção ficam [nao verificado]. app/api/views.py:1449, app/ponto/services/espelho.py:471, app/relatorios/pdf_espelho.py:598, app/chamados/services/fio.py:1922, app/ponto/registro_batida.py:373, app/ponto/signals.py:27, app/ponto/nucleo.py:49, app/ponto/turnos.py:3158.
+
+**Diferença possível na própria f25.** Se B for encerrado em 13/09 entre a carga de candidatos e o ponto onde a base relia a ata, a releitura pode rejeitar B para 14/09, enquanto a f25 usa o vínculo que carregou antes do encerramento. Com as duas versões de B injetadas em memória no caso noturno, a leitura tardia abriu dois turnos e a carga reaproveitada fechou um. A ocorrência dessa sequência com banco real e a garantia de leitura esperada nesse intervalo ficam [nao verificado]. app/colaboradores/services/vinculo.py:643, app/ponto/turnos.py:1536, app/ponto/turnos.py:3039, app/escala/alimentacao.py:283.
+
+**C3.** O selo agora compara a ordem relativa dos três receivers no dispatch vivo. O comentário junto ao reconciliador ainda descreve a desconexão seguida de reconexão e diz que o selo verifica só presença. app/ponto/tests/test_c3_ordem_dos_receivers_da_batida.py:102, app/chamados/tests/test_reconciliador_gatilhos.py:70, app/ponto/signals.py:222.
+
+A execução local de `test_juiz_unico_eventos` rodou 46 testes e terminou com um erro de importação de `django.db`. Os testes alterados que dependem do banco e a suíte inteira ficam [nao verificado]. app/ponto/tests/test_juiz_unico_eventos.py:453.
+
+## 04/12 21:35 · sessao 014f2a3faaf3 · RESOLVER-F1 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | proximo: corrigir a prova de lastro sem slot e reforçar os testes | onde: app/chamados/juizes.py:817
+leis lidas: LEI-AKITA 1, 2, 5 e 8 e trava de juiz novo (CLAUDE.md:11, :14, :22, :29, :69), L-070 (app/docs/LEIS.md:97), L-073 (app/docs/LEIS.md:100), L-121 e L-123 (app/docs/LEIS.md:142, :144).
+
+1. **Batida de outro dia dá lastro.** Em memória, uma pergunta de 10/11/2026 sobre a volta do intervalo, com resposta vigente `20:01`, `PLANTIO_SEM_TS` e lâmpada `E` acesa às `21:00`, recebeu `True` com uma única vinculada `E` de **12/11 às `21:00`**. Também recebeu `True` no corte de **10/11 às `20:30`** com a vinculada daquele dia às **`21:00`**. Nos dois casos o esperado é `False`. O ramo compara só tipo e `HH:MM`. O leitor de papéis da ata já resolve a data da luz em relação ao marco. O ramo anterior também aceitava essas entradas. `app/chamados/juizes.py:810`, `app/chamados/juizes.py:815`, `app/ponto/juiz_batida.py:86`, `app/ponto/juiz_batida.py:241`, `app/docs/LEIS.md:100`.
+2. **Duas pausas completas perdem lastro.** Acrescentei à fixture de `25844` uma segunda pausa `22:00–22:30`, com ambas as pausas completas e batidas `E` vinculadas às duas voltas, `21:00` e `22:30`. Com `PLANTIO_SEM_TS`, o ramo anterior retornou `True` e o novo retornou `False`. A leitura booleana confirma as duas voltas, mas `ler_lampada=True` devolve `None` assim que há duas linhas, mesmo com ambas provadas. `app/chamados/tests/test_sentinela_volta5_sem_banco.py:85`, `app/chamados/juizes.py:1015`, `app/chamados/juizes.py:1034`, `app/escala/tests/test_leitores_segundo_intervalo.py:90`.
+3. **Os testes deixam passar as duas remoções de guardas de tipo.** Os três testes alterados passaram em memória ao remover somente `.filter(tipo=tipo_marco)` e passaram de novo ao remover somente a comparação com `tipo_real`. No caso `25844`, a fixture troca o tipo da batida e `tipo_real` juntos. Um negativo com lâmpada `E` acesa, `tipo_real='E'` e vinculada `S` no mesmo minuto separa as duas guardas. Os três testes falharam com o ramo anterior do anexo reposto em memória. O RED registrado no commit está [nao verificado]. `app/chamados/tests/test_sentinela_volta5_sem_banco.py:60`, `app/chamados/tests/test_sentinela_volta5_sem_banco.py:98`, `app/chamados/tests/test_sentinela_volta5_sem_banco.py:106`, `app/chamados/juizes.py:820`.
+
+**Quem mais lê.** Quando a entrada passa de `True` para `False`, o vigia troca `com_registro` por `slot_nao_derivavel`, classe que o reparo trata como fora de escopo e cuja descrição no vigia ainda pressupõe ausência de vínculo. O explicador pode deixar de dar `resolvida`, a próxima lavra grava `nao`, e o Raio-X usa o `sim` persistido enquanto ele estiver gravado. O retorno também controla a guarda do S143 e a do carimbo de pendentes no fechamento da disputa. Inclusão desses leitores no censo do commit e impacto em produção [nao verificado]. `app/chamados/services/vigia_carimbo.py:44`, `app/chamados/services/vigia_carimbo.py:65`, `app/chamados/services/passivo_validado.py:57`, `app/chamados/services/explicador.py:120`, `app/chamados/veredito_lavrado.py:263`, `app/chamados/services/raiox.py:150`, `app/chamados/services/disputa_emissao.py:2125`, `app/chamados/services/materializacao.py:2417`.
+
+**Derivação e LEI-AKITA.** O diff reaproveita a leitura da lâmpada e acrescenta, dentro do juiz existente, um critério próprio para atribuir a luz à batida. Essa atribuição por minuto perde o instante que o leitor de papéis já resolve. O `try/except` e a saída pelo destino ou retratação são preexistentes. A consulta da lâmpada e a comparação novas ficam sob esse mesmo `except`. A leitura da linha da ata corresponde à **lâmpada** do glossário, mas a identidade da batida que a acendeu fica sem prova no primeiro contraexemplo. A cópia respondeu `not a git repository` ao `git log -1`. O campo `padrao=` e a correspondência da linha LEI-AKITA do commit com o diff ficam [nao verificado]. `app/chamados/juizes.py:814`, `app/chamados/juizes.py:829`, `app/chamados/juizes.py:849`, `app/ponto/juiz_batida.py:245`, `app/docs/GLOSSARIO.md:13`, `CLAUDE.md:57`.
 
 ## 04/12 21:31 · sessao 868963dc7be7 · RAZAO-DA-SOBRA · construtor · origem=Code
 
@@ -311,65 +355,4 @@ Os **três mutantes vivos do ver_c15b** morreram. UUID fixo repetiu a tomada, ig
 
 `app/.git` e `bin/.git` já apareciam na primeira inspeção do sandbox como montagens `tmpfs` somente leitura. Estado fora do sandbox, inventário do wrapper, certificação pelo Code, verificação pelo Opus, suíte integral e produção [nao verificado]. `app/r.md:36`
 
-## 04/12 20:54 · sessao 9c8bf0937ec6 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-C5 entregue em [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:1) e [msg_c5.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c5.txt:1).
-
-**C.** O vigia e o fechador agora leem o mesmo `FURO_MODULES`. O RED mostrou quatro cobranças fecháveis, incluindo `intervalo_pendente`, das quais o filtro antigo via uma. Restaurar o filtro exclusivo de `batida_ausente` reproduziu a falha. `app/ponto/services/lastro.py:241,392`, `app/ponto/tests/test_e4b_c5_sem_banco.py:64`.
-
-**D.** Quatro guardas ganharam prova. Cada alteração abaixo fez falhar o teste correspondente. [nao verificado]
-
-- Remover `dia_encerrado(...)` liberou a retratação com turno vivo. `app/chamados/reconciliador.py:1630`, `app/ponto/tests/test_e4b_c5_sem_banco.py:120`.
-- Remover o ramo `cobranca_orfa(...)` ou a chamada a `impedimento_csf` liberou a retratação da cobrança órfã. `app/ponto/supra_juiz.py:568`, `app/chamados/reconciliador.py:1644`, `app/ponto/tests/test_e4b_c5_sem_banco.py:125`.
-- Remover a exigência de carimbo de regeneração ou edição liberou a retratação em folga sem reescrita. `app/chamados/reconciliador.py:1619`, `app/ponto/tests/test_e4b_c5_sem_banco.py:132`.
-- Omitir `_campos_do_ato` no chamador ou na união de `update_fields` gravou a aprovação sem o período e o decisor. `app/ponto/services/ausencia.py:989,1102`, `app/ponto/tests/test_e4b_c5_sem_banco.py:145`.
-
-**achado — `veredito_via`.** Remover o `continue` para vias diferentes de `cartorio` sobreviveu aos testes e a 112 combinações sintéticas. A porta reserva `cobranca_indevida` ao cartório. Registros fora desse contrato [nao verificado]. `app/chamados/reconciliador.py:1627`, `app/ponto/portas/celula.py:1043-1052`.
-
-**E.**
-
-- **Folga com `marcos_faltantes`.** O ramo `cobranca_indevida` reteve a órfã e o ramo de folga chamou o retratador diretamente. A diferença é de desenho. `app/chamados/reconciliador.py:1641-1651`.
-- **«Retratada após a reescrita».** A frase pode ser cronologicamente verdadeira para um chamado criado depois. A nota sai igual para ambos os casos, e o carimbo pode vir de uma mudança de DNA numa folga preexistente. `app/chamados/reconciliador.py:1648-1651`, `app/ponto/portas/celula.py:289-310`.
-- **Evento sem savepoint.** Bug [nao verificado]. `abrir` e `criar` mantêm nascimento e evento na mesma transação. O savepoint vizinho atende à volta a vivos. `app/chamados/signals.py:202-223`, `app/chamados/models.py:1039-1048,1155-1167`.
-
-O recorte local sem banco passou com **49 testes**. Suíte inteira e produção [nao verificado]. A certificação cabe ao Code e ao opus verificador. `app/r.md:29`, `CLAUDE.md:224-227`.
-
-## 04/12 20:53 · sessao c52607c72883 · RESOLVER-F1 · censo · origem=Code
-
-RESUMO: achado 168 | proximo: conferir a perda do slot e o lastro dos 168 IDs na saída detalhada da sonda | onde: app/chamados/juizes.py:832  
-leis lidas: L-099 `app/docs/LEIS.md:122` e L-110 `app/docs/LEIS.md:136`
-
-**Censo.** `sim → nao`: **102**. `nao → sim`: **169**. Mudou só de ramo ou `ramo_id`: **0**. Ficou igual: **0**. A soma fecha em **271 chaves `tenant/id` distintas**, igual ao universo informado. A correspondência dos IDs com `muda_juiz.tsv` e os hashes das árvores [nao verificado]. `ramo_base_x_obra.tsv:2–272`
-
-### Dono por ramo
-
-| Ramo base → obra | Perguntas | Dono na obra e classificação pela regra |
-|---|---:|---|
-| `SLOT → SLOT` | **103** | **99 `sim → nao`** saem de `slot_janela` (26) ou `slot_vinculo` (73) e chegam a `slot_sem_lastro`, decidido na prova de janela ou retratação. **4 `nao → sim`** saem de `slot_sem_lastro` e passam pela batida viva na janela (`slot_janela`, 1) ou pelo plantio vinculado na hora do slot (`slot_vinculo`, 3). O grupo permanece no caminho da cura declarada. A origem do lastro na célula do colaborador, por ID, está [nao verificado]. `ramo_base_x_obra.tsv:2–272` · `app/chamados/juizes.py:828` · `app/chamados/juizes.py:877` |
-| `SLOT → PLANTIO_SEM_TS` | **168** | **165 `nao → sim`** são decididas pelo destino encerrado que a guarda da janela viva aceita (`plantio_sem_ts_destino`, 110) ou pela existência de batida viva vinculada à pergunta (`plantio_sem_ts_vinculo`, 55). **3 `sim → nao`** chegam ao retorno sem lastro (`plantio_sem_ts_sem_lastro`). **Achado** nas 168: o juiz decide pelo caminho sem slot derivado, fora da cura declarada de lastro pelo slot da célula. A causa da perda do slot por ID está [nao verificado]. `ramo_base_x_obra.tsv:2–272` · `app/chamados/juizes.py:426` · `app/chamados/juizes.py:826` · `app/chamados/juizes.py:860` |
-
-A contagem mede impacto pela L-110. Para conferir a cura pela regra em cada caso, a saída completa da sonda tem `slot_ts`, `slot_tipo`, `batidas_vinculadas`, `candidatas_janelas`, `celula_id` e `ata`. O recorte fornecido traz os retornos e os ramos. `app/docs/LEIS.md:136` · `app/chamados/management/commands/medir_ramo_slot_celula.py:193` · `ramo_base_x_obra.tsv:1`
-
-### IDs dos achados
-
-**`slot_sem_lastro → plantio_sem_ts_destino` (110).** `ramo_base_x_obra.tsv:2–272` · `app/chamados/management/commands/medir_ramo_slot_celula.py:43` · `app/chamados/juizes.py:860`
-
-juliani/10208, juliani/11067, juliani/11732, juliani/11770, juliani/11983, juliani/11988, juliani/12007, juliani/12013, juliani/12037, juliani/12043, juliani/12051, juliani/12054, juliani/12067, juliani/12081, juliani/12088, juliani/12092, juliani/12300, juliani/12426, juliani/12465, juliani/12608, juliani/13029, juliani/13036, juliani/13040, juliani/13044, juliani/13048, juliani/13295, juliani/13319, juliani/14548, juliani/14756, juliani/14897, juliani/14901, juliani/15233, juliani/15557, juliani/15711, juliani/15722, juliani/16037, juliani/16190, juliani/16411, juliani/20841, juliani/20843, juliani/20846, juliani/20849, juliani/20850, juliani/20860, juliani/21093, juliani/22269, juliani/23359, juliani/26103, juliani/26574, juliani/2667, juliani/26738, juliani/26940, juliani/27249, juliani/27393, juliani/27394, juliani/27395, juliani/27396, juliani/27397, juliani/27398, juliani/27471, juliani/27567, juliani/27569, juliani/29373, juliani/29928, juliani/31353, juliani/31464, juliani/32652, juliani/33930, juliani/33931, juliani/33978, juliani/33979, juliani/34040, juliani/3499, juliani/35529, juliani/36073, juliani/36412, juliani/37383, juliani/37384, juliani/38151, juliani/38161, juliani/3828, juliani/38875, juliani/3964, juliani/40199, juliani/4064, juliani/40726, juliani/41013, juliani/42502, juliani/43443, juliani/43630, juliani/43879, juliani/43880, juliani/44046, juliani/44757, juliani/44758, juliani/45221, juliani/45222, juliani/45601, juliani/45819, juliani/45884, juliani/45885, juliani/45991, juliani/4939, juliani/6369, juliani/6373, juliani/7009, juliani/8973, juliani/9310, juliani/9716, juliani/9886.
-
-**`slot_sem_lastro → plantio_sem_ts_vinculo` (55).** `ramo_base_x_obra.tsv:58–265` · `app/chamados/management/commands/medir_ramo_slot_celula.py:30` · `app/chamados/juizes.py:826`
-
-juliani/20883, juliani/23194, juliani/24950, juliani/25140, juliani/25441, juliani/25844, juliani/25863, juliani/26882, juliani/26885, juliani/27212, juliani/27739, juliani/31938, juliani/31942, juliani/32340, juliani/33509, juliani/33585, juliani/33586, juliani/33654, juliani/33727, juliani/33818, juliani/33819, juliani/33956, juliani/34191, juliani/34460, juliani/34672, juliani/35300, juliani/36075, juliani/37232, juliani/37233, juliani/37621, juliani/38967, juliani/40200, juliani/40362, juliani/40757, juliani/41275, juliani/41656, juliani/41978, juliani/42486, juliani/43672, juliani/43843, juliani/44524, juliani/44819, juliani/45046, juliani/46434, juliani/49126, juliani/50801, juliani/51086, juliani/53446, juliani/54583, juliani/54789, juliani/58122, juliani/59061, juliani/59123, juliani/61136, juliani/65287.
-
-**`slot_janela → plantio_sem_ts_sem_lastro` (3).** juliani/15542, juliani/21300, juliani/50080. `ramo_base_x_obra.tsv:37` · `ramo_base_x_obra.tsv:65` · `ramo_base_x_obra.tsv:231` · `app/chamados/juizes.py:860`
-
-**ERROR.** As 15 linhas únicas raspadas são iguais nos dois lados e já existiam na base. O best-effort `tipo_marco_divergente` registra a divergência entre o tipo em `marcos_faltantes` e o tipo na ata. `erros_base.txt:1–15` · `erros_obra.txt:1–15` · `app/chamados/services/materializacao.py:598` · `app/core/observ.py:79`
-
-## 04/12 20:47 · sessao 0f464d57d2d9 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-**F24 verde no recorte.** A f22 criou `_carregar_candidata_da_ata` e passou a chamá-la em `periodos_do_dia`. Foi a única inclusão medida no HEAD f23. A composição passou de 51 para 52 funções, com zero saídas e os mesmos contadores. Registrei a entrada na catraca com a referência à obra. [Origem na f22](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/juiz_batida.py:205) · [Registro](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/core/tests/test_medida_turno_do_par.py:126) [nao verificado]
-
-O teste falhou no HEAD f23 pela asserção `composicao mudou: registrar no MESMO commit`. Com o registro, **35 de 35 testes passaram em memória**. O mutante removeu somente a entrada nova de `COMPOSICAO_REGISTRADA` em memória e fez a mesma asserção falhar novamente. [Resultados](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/r.md:14) [nao verificado]
-
-Entregues [msg_f24.txt](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/msg_f24.txt:1) e [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/r.md:1). Suite inteira da f24 e certificação pelo Code e pelo opus [nao verificado]. [nao verificado]
-
-_10457 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10460 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
