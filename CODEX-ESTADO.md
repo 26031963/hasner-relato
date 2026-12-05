@@ -1,7 +1,97 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 13:15** · publicado em **05/12/2026 13:15** (UTC-3)
+> Ultima resposta processada: **05/12/2026 13:25** · publicado em **05/12/2026 13:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 13:25 · sessao 65d1f1f61325 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+**c19 entregue. O recorte local ficou bloqueado no Django.** [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-123246/app/r.md:1) · [msg_c19.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-123246/app/msg_c19.txt:15)
+
+- **Backfill, 4 erros corrigidos.** O dublê do destino rejeitava `ler_conversa=True` e o comando devolvia a recusa genérica do dia. Corrigi a assinatura do dublê e mantive as asserções de competência e cascata. Os 41 testes do arquivo passaram. `chamados/models.py:701`, `chamados/tests/test_e4_backfill_porta_c3.py:588`
+- **Outbox, 4 subcasos decididos pela lei.** Pela regra B5.2b, a cobrança que o cartório agora encontra pela FK entra na impressão e provoca julgamento síncrono. O marco aceso fecha pela ata, e o marco inexistente fecha pela regra TROCA-DE-ESCALA-REJULGA. A fixture tem veredito de admin, enquanto o aval E4B-DESENHO-0412-2120 exige lavra do cartório para executar CSF. Mantive o teste histórico intacto. `ponto/services/cartorio.py:150`, `ponto/services/cartorio.py:498`, `ponto/services/cartorio.py:1609`, `ponto/services/cartorio.py:1631`, `ponto/tests/test_o_outbox_celula.py:432`, `docs/CORTES.json:1407`
+- **Lastro noturno, cura na origem.** O cartório fechava a cobrança no dia do turno sem gravar a nota. Agora anexa a mesma nota do consumidor, no mesmo ato do fecho. O RED recebeu zero notas nos dois subcasos. Apagar a chamada no fecho imediato derrubou `fio=False`, e apagá-la no fecho após E2 derrubou `fio=True`. `ponto/services/cartorio.py:1030`, `ponto/services/cartorio.py:1615`, `ponto/services/lastro.py:382`, `ponto/tests/test_e4b_c5_sem_banco.py:996`
+
+O recorte com os três arquivos e os 23 módulos `test_e4b_*` reportou **256 testes, 13 erros, zero falhas de asserção**. Doze erros foram por falta de Django. O erro de importação `NAO_FECHADOS` também ocorreu com a fonte c18. O módulo E4B sem banco passou seus 41 testes. Integração ORM e certificação pelo Code e pelo opus [nao verificado]. [Resultado detalhado](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-123246/app/r.md:14) [nao verificado]
+
+## 05/12 13:24 · sessao 686944013257 · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code rodar o recorte Django autorizado e conferir os mutantes na recomposicao | onde: app/prova_c2red.txt:12  
+leis lidas: V6, LEI1-2611, LEIS-MADRUGADA 1–2, LEI-SO-QUANDO-NOVA-2611, L-025, L-073, L-084, L-085, L-087, L-088, L-092, L-095, L-097, L-099, L-110, L-114, L-115, L-117, LEI-AKITA. [Referências](/home/ronald/wt-codex-par-pelo-turno-130937/app/r.md:2)
+
+Escrevi os **22 métodos** e a mensagem de commit. O `manage.py` parou no import de `django.core`. O wrapper confirmou o recorte em modo seco. A execução auxiliar sem Django registrou **10 classes vermelhas por asserção, 5 guardas verdes e 5 mutantes das guardas mortos por asserção**. As sete classes de integração e a certificação Django seguem [nao verificado]. [Testes](/home/ronald/wt-codex-par-pelo-turno-130937/app/ponto/tests/test_par_pelo_turno_matriz.py) · [Mensagem de commit](/home/ronald/wt-codex-par-pelo-turno-130937/app/msg_c2red.txt) · [Resultado auxiliar](/home/ronald/wt-codex-par-pelo-turno-130937/app/prova_c2red.txt:575) [nao verificado]
+
+| Classe | Resultado | Mutante |
+|---:|---|---|
+| 01 | Vermelho auxiliar. A extensão deve fechar com as duas PKs no dia da E. | Repor o corte em 732 min. |
+| 02 | Vermelho auxiliar. O excesso curto deve preservar as duas pontas. | Fazer o teto diário voltar a cortar o par. |
+| 03 | Verde auxiliar. A ata conserva as duas marcas como pausa. | Ignorar o papel da ata. Morreu. | [nao verificado]
+| 04 | Vermelho auxiliar. A S de 07:56 fecha a noite e a E de 09:06 abre o dia. | Devolver 07:56 ao bloco diurno. |
+| 05 | Vermelho auxiliar. A S real e a nova E devem separar as jornadas. | Absorver as pontas como miolo. |
+| 06 | Verde auxiliar. A PK noturna abre a noite e o furo diurno permanece. | Usar o tipo gravado no lugar do papel da ata. Morreu. | [nao verificado]
+| 07 | Verde auxiliar. Os separadores por classe e a pausa Xi preservam os papéis. | Zerar o limite de pausa inferida da Base. Morreu. | [nao verificado]
+| 08 | Verde auxiliar. O vão de 6 h conserva os dois pares. | Alargar o separador Base para 8 h. Morreu. | [nao verificado]
+| 09 | Vermelho auxiliar. A volta fora de 26 h deve abrir outro turno. | Medir o envelope a partir da volta. |
+| 10 | Vermelho auxiliar. Falha em teto diário +1 s, 26 h exatas e 27 h com 23h50 previstas. | Usar previsto +4 h como limite de fecho. |
+| 11 | Vermelho auxiliar. A O68b recusa a candidata pelo teto diário e aceita 27 h quando o chamador permite. | Repor a recusa diária ou remover o limite absoluto. |
+| 12 | Vermelho auxiliar. A O95 mantém a S interna após fato posterior e aceita 27 h quando o chamador permite. | Repor a recusa diária ou remover o limite absoluto. |
+| 13 | Verde auxiliar. O piso de 60 s preserva o furo e a sobra. | Apagar o piso nas três rotas. Morreu. | [nao verificado]
+| 14 | Vermelho auxiliar. A S órfã deve conservar a PK no dia da véspera. | Devolver sua data civil. |
+| 15 | Escrito [nao verificado]. D+2, consulta por PK e vínculo de início. | Limitar a carga a D+1. |
+| 16 | Escrito [nao verificado]. O par de 21/10 mantém 8,00 h na competência e em DiaPago. | Transferir o par pagável para a véspera. |
+| 17 | Escrito [nao verificado]. O contexto preserva 0,00 h e `sem_movimento`. | Desligar `sem_movimento` pela presença de contexto. |
+| 18 | Escrito [nao verificado]. O C9 bruto permanece e a lista arbitra com C12. | Suprimir C9 antes da arbitragem ou por causa ou data divergente. |
+| 19 | Escrito [nao verificado]. Os 300 min ficam pendentes e a decisão anterior é preservada. | Autorizar automaticamente os 300 min. |
+| 20 | Vermelho auxiliar. A ata deve distinguir a S de 09:05 da E de 09:15. | Absorver as duas marcas como pausa. |
+| 21 | Escrito [nao verificado]. API, tela e PDF concordam antes e no segundo da S. | Remover o corte inclusivo ou identificar a órfã apenas pelo horário. |
+| 22 | Escrito [nao verificado]. O par usa a S pendente e a diferença vai à Pauta DP com hash intacto. | Apurar a retratada, excluir a pendente ou aplicar a diferença ao gravado. |
+
+As mensagens literais, os pontos de código e a evidência de cada classe estão no [r.md](/home/ronald/wt-codex-par-pelo-turno-130937/app/r.md:4).
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 bash ../bin/suite.sh --dir /home/ronald/wt-codex-par-pelo-turno-130937 --only ponto.tests.test_par_pelo_turno_matriz --parallel 1 --seco
+PYTHONDONTWRITEBYTECODE=1 python3 manage.py test ponto.tests.test_par_pelo_turno_matriz --settings=config.settings.ci --noinput --parallel 1 --verbosity 2
+```
+
+O [log](/home/ronald/wt-codex-par-pelo-turno-130937/app/prova_c2red.txt:2) inclui os dois comandos e o [comando literal da execução auxiliar](/home/ronald/wt-codex-par-pelo-turno-130937/app/prova_c2red.txt:24).
+
+## 05/12 13:22 · sessao 90cad483485f · GRADE-FONTE-EM-DADOS · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir os selos, o RED e os mutantes, e opus verificar | onde: bin/placar_grade.py:648  
+leis lidas: LEI-AKITA, selo de conduta, cláusula pétrea, L-106, L-123, L-126, RED-CERTO e GRADE-DESCONGELA-0412-2359. [Referências no relatório](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md:2)
+
+| Bloqueio | Cura na origem | RED em `cbc509eb5` e mutantes mortos |
+| --- | --- | --- |
+| 1. Placar | As duas projeções leem a medição gravada na tomada. `bin/placar_grade.py:648`, `bin/placar_grade.py:725` | `pct=7` só na raspagem produziu `7.0` no público e `100.0` no privado. Reintroduzir o recálculo reproduziu a falha. `bin/tests/test_grade_publicada.py:413` |
+| 2. `por_frente.md` | A publicação raspa os bytes conferidos da emissão privada e relê a projeção antes de promovê-la. `bin/gerar_inventario.py:507`, `bin/gerar_inventario.py:541` | A base já lia a frente privada, mas aceitava adulteração na gravação temporária. Morreram os mutantes que pulam a comparação da frente ou voltam a ler a frente local. `bin/tests/test_grade_publicada.py:1084` |
+| 3. Cinco SHA-256 | A publicação confere o manifesto antes da raspagem e usa os bytes conferidos. `bin/gerar_inventario.py:512`, `bin/gerar_inventario.py:524` | A base dava `DIVERGE` e retinha a promoção, mas já havia iniciado a raspagem. Atrasar a guarda voltou a falhar. Omitir o SHA-256 de qualquer um dos cinco arquivos falhou no `--check` e na publicação. `bin/tests/test_grade_publicada.py:1100` |
+| 4. Reaproveitamento | `--se-novo-deploy` e `--check` usam o mesmo validador. `bin/gerar_inventario.py:644`, `bin/gerar_inventario.py:700` | A base reaproveitava `{}` e manifesto com SHA divergente. Morreram os mutantes que voltam à guarda por existência ou ignoram as divergências. `bin/tests/test_grade_fonte_em_dados.py:834` |
+
+**RED local:** 4 testes, 9 falhas de asserção, zero erros. **Mutantes:** 11 mortos por asserção, zero erros. [Comandos e logs](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md:11) [nao verificado]
+
+**Selos de host, todos com rc 0:** `test_grade_publicada.py` **61**, `test_grade_fonte_em_dados.py` **42**, `test_placar_grade.sh` **37**, `test_inventario_gerador.sh` **5**. O selo do Placar conferiu **469 obras e zero recusas**. [Log dos selos](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md:39)
+
+Corrigi também a etiqueta ESC-15, que apontava para uma linha vazia e impedia o Inventário de chegar às asserções. Ela passou a apontar para a função exercitada pelo caso. `app/ponto/tests/test_inventario_escala.py:475`, `app/ponto/services/espelho.py:968`
+
+Entregues [r.md](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md) e [msg_c19.txt](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/msg_c19.txt). Certificação pelo Code e pelo opus, suíte integral após a cura e produção [nao verificado]. [nao verificado]
+
+## 05/12 13:20 · sessao 4ee6674d0e41 · CATRACA-SEM-LINHA · construtor · origem=Code
+
+Na c2e, os dois mutantes do brief agora terminam com **rc 1, `FAILED (failures=2)`**, e os controles passam. [Provas antes e depois](/home/ronald/wt-codex-catraca-sem-linha-125659/app/r.md:11)
+
+| Mutante | Base `e3de6134e` | Cópia c2e |
+| --- | --- | --- |
+| `omite_dia_da_jornada` | rc 2, `TypeError`, 3 erros | rc 1, 2 falhas. Ao ignorar o mapa, a batida cai fora da competência e some do diagnóstico. [Teste](/home/ronald/wt-codex-catraca-sem-linha-125659/app/ponto/tests/test_ramo2b_c2_base_da_he.py:783) | [nao verificado]
+| `c5_dia_sem_leitura_da_lavra` | rc 1 no preparo, 0 ocorrências da âncora | rc 1, 2 falhas. A troca do dia da lavra pelo dia civil altera as duas partições esperadas. [Teste](/home/ronald/wt-codex-catraca-sem-linha-125659/app/ponto/tests/test_noturno_v8_ft_no_dia_da_lavra.py:37) | [nao verificado]
+
+O censo registrou **82 defeitos de preparo ou veredito na base**. Na cópia, **81 variantes chegaram à asserção em provas locais**. A última teve a âncora corrigida e o veredito Ruff B023 ficou [nao verificado]. As execuções ORM, a suite inteira e as certificações do Code e do opus estão marcadas no relatório. [Censo e limites das provas](/home/ronald/wt-codex-catraca-sem-linha-125659/app/r.md:83) [nao verificado]
+
+A conferência final reuniu 31 arquivos de teste e os dois entregáveis. O HEAD segue em `e3de6134e`. [r.md](/home/ronald/wt-codex-catraca-sem-linha-125659/app/r.md:91) · [msg_c2e.txt](/home/ronald/wt-codex-catraca-sem-linha-125659/app/msg_c2e.txt:1)
+
+## 05/12 13:20 · sessao 1048b4bcca7d · - · - · origem=Ronald (tmux)
+
+Levantei 50 variantes defeituosas em Chamados e enviei ao construtor as correções e os vereditos por variante. O relatório distingue as execuções diretas, as provas em memória e os roteiros ORM [nao verificado]. `app/r.md:47`
+
+Reexecutei os quatro casos CEF na cópia editada. Cada mutante retornou rc 1 com `FAILED (failures=1)`. O controle retornou rc 0 com 14 testes. `app/chamados/tests/test_cef_c3_sem_banco.py:155`, `:178`, `:233` e `:243`
 
 ## 05/12 13:15 · sessao 0719343d7dd8 · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · construtor · origem=Code
 
@@ -644,196 +734,4 @@ A c7 descarta `option_string` em `_` na origem e preserva a assinatura de `argpa
 
 Pela leitura, o diff da obra fica fora do caminho do smoke de clique que falhou no subprocesso do Chromium. O `r.md` registra essa análise, os dois vermelhos do diagrama e a linha LEI-AKITA. [Relatório da c7](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-120158/app/r.md:1)
 
-## 05/12 11:52 · sessao 863968018ecf · RAMO2-B-EM-TURNO-QUE-CRUZA · sonda · origem=Code
-
-RESUMO: verde | proximo: conferir critérios do apply de 11/2026 | onde: app/ponto/services/fechamento.py:38  
-leis lidas: L-097 (app/docs/LEIS.md:115), L-092 (app/docs/LEIS.md:125), L-113 × DINHEIRO 2 (app/docs/LEIS.md:156), DINHEIRO itens 1 e 2 (.claude/skills/dinheiro-e-exportacao/SKILL.md:20 e :30).
-
-O conteúdo de `r.md` segue nesta resposta, conforme a restrição de somente leitura. A execução em PROD, o schema efetivo `juliani` e a transação `READ ONLY` ficam [nao verificado].
-
-### JSON fornecido, na íntegra
-
-```json
-{"empresas": {"1": {"competencia_fechada": 0, "exportacao_dominio": {"entregue_k6": 0, "nao_invalidadas": 0, "sha256_dos_hashes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"}, "fechamento_mensal": {"por_status": {"aberto": 3, "aprovado": 0, "exportado": 0, "outros": 0}, "total": 3}}, "2": {"competencia_fechada": 0, "exportacao_dominio": {"entregue_k6": 0, "nao_invalidadas": 0, "sha256_dos_hashes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"}, "fechamento_mensal": {"por_status": {"aberto": 479, "aprovado": 0, "exportado": 0, "outros": 0}, "total": 479}}, "3": {"competencia_fechada": 0, "exportacao_dominio": {"entregue_k6": 0, "nao_invalidadas": 0, "sha256_dos_hashes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"}, "fechamento_mensal": {"por_status": {"aberto": 116, "aprovado": 0, "exportado": 0, "outros": 0}, "total": 116}}, "4": {"competencia_fechada": 0, "exportacao_dominio": {"entregue_k6": 0, "nao_invalidadas": 0, "sha256_dos_hashes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"}, "fechamento_mensal": {"por_status": {"aberto": 23, "aprovado": 0, "exportado": 0, "outros": 0}, "total": 23}}}, "guarda_competencia": 0}
-```
-
-### Competência 11/2026 por empresa
-
-Valores transcritos do JSON fornecido. Conferência independente em PROD [nao verificado].
-
-| Empresa | `entregue_k6` | `ExportacaoDominio` não invalidadas | `FechamentoMensal` aberto | aprovado | exportado | outros | total | `competencia_fechada` |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 0 | 0 | 3 | 0 | 0 | 0 | 3 | 0 |
-| 2 | 0 | 0 | 479 | 0 | 0 | 0 | 479 | 0 |
-| 3 | 0 | 0 | 116 | 0 | 0 | 0 | 116 | 0 |
-| 4 | 0 | 0 | 23 | 0 | 0 | 0 | 23 | 0 |
-
-O K6 verifica se há uma exportação vigente e válida. O JSON traz `entregue_k6 = 0` nas quatro empresas. Na cópia, `GUARDA_COMPETENCIA` contém somente a entrada de 09/2026. `app/folha/export.py:693`, `app/ponto/services/fechamento.py:38`
-
-nenhuma entregue
-
-## 05/12 11:48 · sessao 44ca9eee54d0 · RAMO2-B-EM-TURNO-QUE-CRUZA · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: medir 11/2026 em PROD nas empresas 1–4 | onde: app/docs/BACKLOG.md:2271  
-leis lidas: DINHEIRO 1–2 (`.claude/skills/dinheiro-e-exportacao/SKILL.md:15–39`), L-092 (`app/docs/LEIS.md:125`), L-110 (`app/docs/LEIS.md:136`), L-113 (`app/docs/LEIS.md:155–156`), ESPELHO-ONLINE (`app/docs/CORTES.md:662`).
-
-O pouso de `60b7c7c0a` em 05/12 está comprovado, com deploy às 11:40:41 e smoke HTTP 200. O BACKLOG mantém **apply 11 + reversão + prova de frota** pendentes para o PRONTO. [pouso/r.rc:1](/home/ronald/saas-hasner/logs/RAMO2-B-EM-TURNO-QUE-CRUZA/pouso/r.rc:1) · `app/docs/RELATO.md:939` · `app/docs/BACKLOG.md:2271`
-
-## 1. Sonda `sonda_comp11.py`
-
-Na cópia fornecida, `GUARDA_COMPETENCIA` tem apenas a chave `(9, 2026)`. A sonda confere a chave `(11, 2026)` na árvore carregada pelo executor. As contagens atuais de PROD estão [nao verificado]. `app/ponto/services/fechamento.py:38–52` · `bin/sonda_leitura.sh:226–240`
-
-A saída da sonda traz um JSON com as quatro empresas, inclusive grupos vazios. `nao_invalidadas` conta linhas com `invalidada_em` nulo. `entregue_k6` informa se há TXT vigente segundo o juiz da entrega. O SHA-256 resume a lista ordenada dos hashes armazenados. O mensal sai pelo campo `status`, com `competencia_fechada` pela regra da tranca. `app/folha/models.py:75–99,192–226` · `app/folha/export.py:661–699` · `app/ponto/models.py:401–413` · `app/colaboradores/models.py:321` · `app/ponto/services/fechamento.py:1643–1650`
-
-Invocação na raiz operacional, com o arquivo pertencente ao chamador: `bash bin/sonda_leitura.sh logs/RAMO2-B-EM-TURNO-QUE-CRUZA/apply11_dossie/sonda_comp11.py`. O envelope seleciona `juliani`; ele próprio regrava a credencial e registra a execução. Nesta leitura, validei a sintaxe em memória e entrego o script em texto. Execução no Django e em PROD [nao verificado]. `bin/sonda_leitura.sh:54–59,84–90,115–143,235–251`
-
-```python
-import json
-from hashlib import sha256
-
-from django.db import connection, transaction
-from django.db.models import Count, Q
-
-from folha.export import competencia_entregue
-from folha.models import ExportacaoDominio, anotar_vigencia
-from ponto.models import FechamentoMensal
-from ponto.services.fechamento import GUARDA_COMPETENCIA, competencia_trancada
-
-
-MES, ANO = 11, 2026
-EMPRESAS = (1, 2, 3, 4)
-ESTADOS = ("aberto", "aprovado", "exportado")
-
-if connection.schema_name != "juliani" or connection.in_atomic_block:
-    raise SystemExit("Sonda exige schema juliani e transacao propria.")
-
-resultado = {
-    "guarda_competencia": int((MES, ANO) in GUARDA_COMPETENCIA),
-    "empresas": {},
-}
-
-with transaction.atomic():
-    with connection.cursor() as cursor:
-        cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-
-    exportacoes_por_empresa = {empresa_id: [] for empresa_id in EMPRESAS}
-    exportacoes = list(
-        ExportacaoDominio.objects
-        .filter(mes=MES, ano=ANO, empresa_id__in=EMPRESAS)
-        .only("empresa", "mes", "ano", "invalidada_em", "hash_sha256")
-        .order_by()
-    )
-    for registro in anotar_vigencia(exportacoes):
-        exportacoes_por_empresa[registro.empresa_id].append(registro)
-
-    linhas_fm = (
-        FechamentoMensal.objects
-        .filter(mes=MES, ano=ANO, colaborador__empresa_id__in=EMPRESAS)
-        .order_by()
-        .values("colaborador__empresa_id")
-        .annotate(
-            total=Count("pk"),
-            **{estado: Count("pk", filter=Q(status=estado)) for estado in ESTADOS},
-        )
-    )
-    fm_por_empresa = {linha["colaborador__empresa_id"]: linha for linha in linhas_fm}
-
-    for empresa_id in EMPRESAS:
-        registros = exportacoes_por_empresa[empresa_id]
-        hashes = sorted(
-            registro.hash_sha256 for registro in registros
-            if registro.invalidada_em is None
-        )
-        hashes_serializados = json.dumps(hashes, separators=(",", ":")).encode("utf-8")
-
-        fm = fm_por_empresa.get(empresa_id, {})
-        total_fm = fm.get("total", 0)
-        por_status = {estado: fm.get(estado, 0) for estado in ESTADOS}
-        por_status["outros"] = total_fm - sum(por_status.values())
-
-        resultado["empresas"][empresa_id] = {
-            "exportacao_dominio": {
-                "nao_invalidadas": len(hashes),
-                "sha256_dos_hashes": sha256(hashes_serializados).hexdigest(),
-                "entregue_k6": int(
-                    competencia_entregue(empresa_id, MES, ANO, exportacoes=registros)
-                ),
-            },
-            "fechamento_mensal": {"total": total_fm, "por_status": por_status},
-            "competencia_fechada": int(competencia_trancada(empresa_id, MES, ANO)),
-        }
-
-print(json.dumps(resultado, sort_keys=True))
-```
-
-## 2. Rito do apply 11
-
-**Se nenhuma das quatro empresas tiver a 11 entregue**, o ato é pré-aprovado pelo DINHEIRO 1. Gere antes, em `logs/`, o snapshot de reversão por colaborador e campo para a 11 e os hashes das competências exportadas do escopo. Use a porta `recalcular_fechamento --mes 11 --ano 2026 --empresa <id> --apply` por empresa. Colha a foto posterior, prove a igualdade dos hashes das exportadas e publique a prova de frota inteira no RELATO no mesmo marco. Registre `aplicado, revise` em PENDENTES. Se o DIFF surpreender antes do ato, registre `PAROU: <motivo>`. A porta de reversão dos campos do mensal é `restaurar_fechamento`, com motivo. `.claude/skills/dinheiro-e-exportacao/SKILL.md:20–24` · `app/ponto/management/commands/recalcular_fechamento.py:74–88,127–133` · `app/ponto/services/fechamento.py:1523–1567` · `app/docs/RELATO.md:19419–19426`
-
-**Se alguma empresa tiver a 11 entregue e a competência estiver fora da guarda**, a L-113 dá a via de recálculo genérica. Para o ato de frota desta obra, publique antes no RELATO o DIFF da 11 contra o gravado, com o efeito da RAMO2 e o delta esperado do apply. Aguarde o **`!` próprio** para o escopo exportado. Após o ato autorizado, registre a trilha e leve ao DP os dois números, pago e devido. O fluxo ESPELHO-ONLINE manda a lista em Pauta DP, sem TXT de reposição, e prevê `git revert` como volta do código. Se houver reemissão de TXT, a L-113 preserva a versão anterior. `app/docs/LEIS.md:155–156` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:25–33` · `app/docs/PROMPTS.md:3532` · [apply11_dossie/q.md:2](/home/ronald/saas-hasner/logs/RAMO2-B-EM-TURNO-QUE-CRUZA/apply11_dossie/q.md:2) · `app/docs/CORTES.md:662`
-
-**Se a sonda encontrar entrega e linha na guarda**, vale a via da L-092. O gravado fica protegido do recálculo genérico e eventual mudança exige `!`, DIFF anterior, reversão, prova posterior e a porta `REGEN-EM-EXPORTADA`. `app/docs/LEIS.md:125,156` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:33–39`
-
-### Precedente FERIADO-UM-JUIZ
-
-O recibo do precedente marcou **4/4 empresas com rc 0 e hashes iguais**. Naquele ato, a 11 tinha zero `ExportacaoDominio`. [apply11/apply11.rc:1](/home/ronald/saas-hasner/logs/FERIADO-UM-JUIZ/apply11/apply11.rc:1) · `app/docs/RELATO.md:19421–19424`
-
-| Arquivo em `logs/FERIADO-UM-JUIZ/` | Reuso para a RAMO2-B |
-| --- | --- |
-| `apply11/apply11.sh` | Reusar a sequência hash PRE → porta por empresa → hash POS → foto da frota. Trocar obra, pasta, motivo e aval. Fazer qualquer falha por empresa ou divergência de hash sair com rc diferente de zero. O molde grava `rc=0` fixo na última linha. [apply11.sh:4](/home/ronald/saas-hasner/logs/FERIADO-UM-JUIZ/apply11/apply11.sh:4) · [apply11.sh:15](/home/ronald/saas-hasner/logs/FERIADO-UM-JUIZ/apply11/apply11.sh:15) |
-| `apply11/hash.py`, `hash.PRE.out`, `hash.POS.out` | Reusar o cálculo e o formato da prova. Descobrir as exportadas no momento do ato, pois o molde fixa 06–10, e emitir apenas contagens e hashes. Gerar PRE e POS novos. [hash.py:8](/home/ronald/saas-hasner/logs/FERIADO-UM-JUIZ/apply11/hash.py:8) · [hash.py:13](/home/ronald/saas-hasner/logs/FERIADO-UM-JUIZ/apply11/hash.py:13) |
-| `pouso/rev/snap.py`, `pouso/rev/reversao_antes_deploy_1135.out`, `apply11/snap.POS.out` | Reusar o formato da foto por colaborador e campo, tomando PRE imediatamente antes do apply e POS depois. Na RAMO2-B, a foto da 11 cobre as empresas 1–4. O molde cobre só 2–4 e também fotografa a 12. [snap.py:5](/home/ronald/saas-hasner/logs/FERIADO-UM-JUIZ/pouso/rev/snap.py:5) · [apply11.sh:11](/home/ronald/saas-hasner/logs/FERIADO-UM-JUIZ/apply11/apply11.sh:11) |
-| `apply11/prova_frota11.py`, `apply11/prova_frota11.out`, `d3/diff/compara.tsv` | Reusar o comparador e o formato de prova, com rubricas e critérios da RAMO2-B. Confrontar efetivamente o observado com o delta esperado. O script do precedente carrega `d3` e depois calcula a saída só a partir das fotos. A tabela do d3 distingue efeito do código de delta contra o gravado. [prova_frota11.py:7](/home/ronald/saas-hasner/logs/FERIADO-UM-JUIZ/apply11/prova_frota11.py:7) · [prova_frota11.py:14](/home/ronald/saas-hasner/logs/FERIADO-UM-JUIZ/apply11/prova_frota11.py:14) · `app/docs/RELATO.md:19409–19416,19424` |
-
-`padrao=CQRS com projecoes reconstruiveis` no apply e `padrao=Shadow mode / Parallel run` na medição. `app/docs/GLOSSARIO.md:22,25` · `app/docs/PLANO-PADROES.md:28–34`
-
-## 3. DIFF de frota e DiaPago
-
-**Sim.** Os dois arquivos do achado 1 do `final_c3` existem e foram colhidos na sombra com `rc=par:0 compara:0`, comparando `c9e7cf39c` com `4d9fbd6e1` no c4. [final_c3/laudo.md:2](/home/ronald/saas-hasner/logs/RAMO2-B-EM-TURNO-QUE-CRUZA/final_c3/laudo.md:2) · [diff_frota_c4/r.rc:1](/home/ronald/saas-hasner/logs/RAMO2-B-EM-TURNO-QUE-CRUZA/diff_frota_c4/r.rc:1) · [diapago_frota_c4/r.rc:1](/home/ronald/saas-hasner/logs/RAMO2-B-EM-TURNO-QUE-CRUZA/diapago_frota_c4/r.rc:1) · `app/docs/RELATO.md:957`
-
-- **Frota** — [`logs/RAMO2-B-EM-TURNO-QUE-CRUZA/diff_frota_c4/comparacao.txt:142`](/home/ronald/saas-hasner/logs/RAMO2-B-EM-TURNO-QUE-CRUZA/diff_frota_c4/comparacao.txt:142) é a entrada da 11. As entradas da 10 e da 12 estão nas linhas `1` e `299`.
-- **DiaPago** — [`logs/RAMO2-B-EM-TURNO-QUE-CRUZA/diapago_frota_c4/comparacao.txt:2`](/home/ronald/saas-hasner/logs/RAMO2-B-EM-TURNO-QUE-CRUZA/diapago_frota_c4/comparacao.txt:2) é a entrada da 11. As entradas da 10 e da 12 estão nas linhas `1` e `3`.
-
-O `APROVA-DIFF` do c7 identifica a árvore de pouso `0bf220e16`. A publicação do DIFF contra o gravado atual para um eventual **apply 11 exportado** segue [nao verificado]. [final_c7/laudo.md:3](/home/ronald/saas-hasner/logs/RAMO2-B-EM-TURNO-QUE-CRUZA/final_c7/laudo.md:3) · [final_c7/laudo.md:9](/home/ronald/saas-hasner/logs/RAMO2-B-EM-TURNO-QUE-CRUZA/final_c7/laudo.md:9) · `app/docs/LEIS.md:156`
-
-## 05/12 11:47 · sessao e1992366be2b · - · - · origem=Ronald (tmux)
-
-- A obra pousou em `60b7c7c0a`, com deploy às 11:40:41. O BACKLOG ainda registra APPLY 11, reversão e frota como pendentes do PRONTO, embora o `PROXIMO.md` diga “obra fechada”. `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/pouso/r.rc:1`, `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/PROXIMO.md:2-3`, `app/docs/BACKLOG.md:2271`.
-- **11 não exportada** — DINHEIRO 1 pré-aprova a relavratura pela porta. Gerar reversão por colaborador e campo antes, conferir hashes antes e depois das exportadas e publicar a prova da frota inteira no RELATO no mesmo marco. Registrar `aplicado, revise` em PENDENTES, com a frase de reversão. Se a medida surpreender, registrar `PAROU: <motivo>`. `.claude/skills/dinheiro-e-exportacao/SKILL.md:18-24`, `.claude/skills/paradas-e-avais/SKILL.md:42-46`.
-- **11 exportada sem guarda** — L-113 permite o caminho genérico com trilha, DIFF de impacto publicado antes do ato de frota e aviso ao DP com os dois números. O aval do pouso proíbe o apply exportado neste ato, portanto precisa de `!` próprio. Guardar o TXT anterior intacto. A skill também registra ESPELHO-ONLINE, com lista do ato em Pauta DP sem TXT de reposição automático. Se houver reemissão autorizada, o novo TXT substitui mantendo o anterior. `app/docs/PROMPTS.md:3532`, `app/docs/LEIS.md:155-156`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:25-36`.
-- **11 exportada com guarda, se o cadastro mudar** — L-092 e DINHEIRO 2 exigem `!` e REGEN-EM-EXPORTADA, com DIFF antes, reversão, trilha, hashes e prova depois. Nesta cópia a guarda só tem 09/2026. `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-39`, `app/ponto/services/fechamento.py:38-52`.
-
-**Precedente físico**, em `/home/ronald/saas-hasner/logs/FERIADO-UM-JUIZ/`:
-
-- `apply11/apply11.sh:4-15` dá o molde da porta por empresa 1–4, hash antes e depois e foto posterior. Trocar aval, commit, escopo e saída. A linha 15 imprime `rc=0` mesmo que os hashes difiram ou alguma empresa falhe, condições que precisam ser efetivamente conferidas no ato.
-- `apply11/hash.py:8-17` dá o molde do hash dos fechamentos e do histórico de exportações. Atualizar o universo das exportadas e emitir só contagens e hashes. `pouso/rev/snap.py:5-15` dá o molde da reversão, que precisa ser refeita para as empresas e o escopo da RAMO2.
-- `apply11/prova_frota11.py:5-32` e `apply11/prova_frota11.out:1` dão o molde da comparação das duas fotos por empresa e rubrica. O script carrega `d3/diff/compara.tsv:1`, mas não usa o conteúdo carregado para aferir o delta observado. Na RAMO2, conferir explicitamente contra o DIFF e registrar entradas e saídas do universo. `app/docs/RELATO.md:19407-19426` registra a execução, os três comprovantes e a reversão do precedente.
-
-**DIFF existente.** O achado de `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/final_c3/laudo.md:2` foi medido na sombra em `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/diff_frota_c4/comparacao.txt:1`, `:142`, `:299` e `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/diapago_frota_c4/comparacao.txt:1-3`. Os dois `r.rc:1` dão sucesso na comparação `c9e7cf39c` × `4d9fbd6e1`. Houve drill e classificação por motor na revisão posterior, e o final c7 conferiu que a recomposição manteve os 40 arquivos da c6. Um DIFF integral refeito contra a árvore pousada está [nao verificado]. `app/docs/RELATO.md:709`, `:725`, `:732`, `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/final_c7/laudo.md:3-9`.
-
-`padrao=Backfill / Reprocessing` para o apply. `app/docs/GLOSSARIO.md:24`. O wrapper configura a credencial e grava trilha, enquanto executa o Python como `leitor` no schema `juliani`. Por isso, a sonda pode ser entregue como código somente leitura sem invocar o wrapper na cópia. `bin/sonda_leitura.sh:115-143`, `:235-250`.
-
-## 05/12 11:47 · sessao 9a0cf0073c07 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code registrar o commit e verificar as provas | onde: app/r.md:14  
-leis lidas: L-005, L-070, L-123, L-126 e RED-CERTO, com referências em [r.md](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-114210/app/r.md:2). [nao verificado]
-
-O dublê da F8 agora resolve funções e constantes literais sob demanda pela fonte AST. Assim, usa `_PAR_DO_INTERVALO` e `_batidas_na_janela_do_plantio` reais e preserva os dublês explícitos. O padrão é **Architecture Conformance Test**. [Carregador](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-114210/app/chamados/tests/e4_apoio.py:23) · [Glossário](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-114210/app/docs/GLOSSARIO.md:15) [nao verificado]
-
-- **Prova local.** `BackfillPortaC3Test` deu `Ran 41 tests` e `OK`. As 87 asserções são idênticas às da base. Os dois módulos adjacentes deram `Ran 59 tests` e `OK`. [r.md](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-114210/app/r.md:8) [nao verificado]
-- **Mutante.** Omiti em memória somente a injeção de `_PAR_DO_INTERVALO`. Voltaram a `ERROR` `test_RED_hora_em_outubro_barra_janela_de_setembro_antes_da_batida` e `test_RED_previa_da_batida_le_o_dia_civil_do_juiz`, ambos por `NameError` em `materializacao.py:703`. A classe rodou os 41 testes com exatamente esses dois erros. [r.md](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-114210/app/r.md:9) [nao verificado]
-
-**Commit e SHA40 pendentes.** O diretório Git da cópia fica na árvore viva, fora de `app/` e `bin/`. O diff está na cópia, com a mensagem solicitada registrada para o Code. [r.md](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-114210/app/r.md:14) [nao verificado]
-
-## 05/12 11:46 · sessao 9db59693478b · - · - · origem=Ronald (tmux)
-
-O DIFF de frota e o de DiaPago existem na raiz operacional `/home/ronald/saas-hasner`. Os dois passaram na sombra, com `rc=par:0 compara:0`, comparando `c9e7cf39c` com `4d9fbd6e1`. `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/diff_frota_c4/r.rc:1`, `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/diapago_frota_c4/r.rc:1`.
-
-- Frota 10/11/12 em `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/diff_frota_c4/comparacao.txt:1`, `:142`, `:299`.
-- DiaPago 10/11/12 em `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/diapago_frota_c4/comparacao.txt:1`, `:2`, `:3`.
-- O achado original está em `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/final_c3/laudo.md:2`. O `APROVA-DIFF` do c7 tem por escopo a árvore de pouso `0bf220e16`, conforme `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/final_c7/laudo.md:3` e `:9`. Publicação do DIFF de impacto para o apply 11 sobre o gravado atual [nao verificado].
-- Merge `60b7c7c0a`, rc 0 e deploy às 11:40:41 em `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/pouso/r.rc:1`, com smoke 200 em `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/PROXIMO.md:2`. O aval veda o apply em competência exportada e o dossiê reproduz a exigência do `!` próprio. `app/docs/PROMPTS.md:3532`, `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/apply11_dossie/q.md:2`.
-- Padrões exatos `Shadow mode / Parallel run` para a sombra e `CQRS com projecoes reconstruiveis` para o apply. `app/docs/GLOSSARIO.md:22`, `app/docs/GLOSSARIO.md:25`, `app/docs/PLANO-PADROES.md:33`.
-- Na árvore fornecida, `GUARDA_COMPETENCIA` contém apenas `(9, 2026)`. A leitura live por `bin/sonda_leitura.sh` deve ficar para execução autorizada, pois o wrapper regrava env, reaplica papel/grants e acrescenta uma linha de trilha. `app/ponto/services/fechamento.py:38–52`, `bin/sonda_leitura.sh:115–143`, `:153–181`, `:245–251`.
-
-_10659 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10664 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
