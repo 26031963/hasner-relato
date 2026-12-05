@@ -1,7 +1,103 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 00:45** · publicado em **05/12/2026 00:47** (UTC-3)
+> Ultima resposta processada: **05/12/2026 00:53** · publicado em **05/12/2026 00:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 00:53 · sessao 0de559353de3 · GRADE-FONTE-EM-DADOS · verificador · origem=Code
+
+RESUMO: bloqueia 4 | proximo: fixar os valores do Placar, resolver o RED de por_frente e fechar a validação do manifesto | onde: bin/placar_grade.py:648
+leis lidas: LEI-AKITA 1–10, selo de conduta e cláusula pétrea (`CLAUDE.md:11`, `CLAUDE.md:57`, `CLAUDE.md:243`), L-106, L-123 e L-126 (`app/docs/LEIS.md:132`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:147`), RED-CERTO e aval da obra (`app/docs/PROMPTS.md:3225`, `app/docs/PROMPTS.md:3495`). Íntegra do GRADE-DESCONGELA-0412-2359 [nao verificado].
+
+### Bloqueios
+
+1. **O Placar recalcula na raspagem.** A tomada fixa rodada, HEAD, SHA da Grade, recibo e medição `sem_obra`. Na publicação, o Placar relê a Grade privada e refaz contagens e médias. Na mesma tomada, injetei `pct = 7` só na raspagem. A média da ESPINHA-E saiu `100.0` no Placar privado e `7.0` no público, com rc 0. A testemunha comum ainda falta. (`bin/placar_grade.py:346`, `bin/placar_grade.py:627`, `bin/placar_grade.py:648`, `bin/placar_grade.py:667`, `bin/placar_grade.py:711`)
+2. **O teste de `por_frente.md` passa na base.** Ele mata o mutante também na base, porque a leitura privada já existia. A lacuna de cobertura da c17 foi fechada. O requisito literal de RED na base continua pendente para esse teste novo. (`bin/relato.sh:179`, `bin/tests/test_grade_publicada.py:1098`, `app/docs/PROMPTS.md:3225`)
+3. **Mutante novo vivo, 100/100.** Excluí apenas `nascentes.md` da comparação dos SHA-256. Acrescentei `Nascentes de outra rodada` ao arquivo local e ao privado, preservando os manifestos. O controle deu `DIVERGE: nascentes.md` e reteve a publicação. O mutante deu rc 0 no `--check` e publicou a nascente adulterada junto dos outros quatro arquivos idênticos aos da emissão A. Os testes atuais adulteram `espinha_v0.md` na cópia privada. (`bin/gerar_inventario.py:511`, `bin/gerar_inventario.py:517`, `bin/relato.sh:179`, `bin/tests/test_grade_publicada.py:1093`)
+4. **O reaproveitamento aceita manifesto inválido.** Depois de emitir A, troquei só `emissao.sha256.json` por `{}`. `--check` deu rc 75. Com o mesmo deploy, `--se-novo-deploy` deu rc 0, deixou `{}` e o `--check` continuou em rc 75. Ao remover o manifesto na fixture, a mesma geração o refez. A guarda verifica a existência do arquivo. (`bin/gerar_inventario.py:505`, `bin/gerar_inventario.py:621`, `bin/gerar_inventario.py:634`, `bin/gerar_inventario.py:677`)
+
+### Curas da c17 e provas
+
+| Bloqueio da c17 | Resultado na origem | Repetição na base reconstruída |
+|---|---|---|
+| `--check` recalculava | Confere os bytes gravados antes de ler o deploy ou derivar a ESPINHA-E. (`bin/gerar_inventario.py:505`, `bin/gerar_inventario.py:677`) | `AssertionError`, rc 1 contra 0, com divergência em `espinha_v0.json` e `lista.md`. (`bin/tests/test_grade_publicada.py:1069`) |
+| Publicação dependia do par local | Confere a cópia privada. Depois de o gerador avulso gravar B, a publicação ainda entrega A. (`bin/gerar_inventario.py:516`, `bin/relato.sh:174`) | `AssertionError`, `ESPINHA-E divergente da emissão da Grade` contra rc 0. (`bin/tests/test_grade_publicada.py:1085`) |
+| Mutante de `por_frente.md` vivo | Agora cai na igualdade de bytes quando a frente local é alterada. (`bin/tests/test_grade_publicada.py:1103`, `bin/tests/test_grade_publicada.py:1106`) | Passou na base intacta. Caiu por `AssertionError` com a leitura local restaurada. (`bin/relato.sh:179`, `bin/tests/test_grade_publicada.py:1106`) |
+
+Os quatro blobs atuais e os quatro reconstruídos em memória bateram com os prefixos do delta. A base deu **2 falhas de asserção, 1 passou, 0 erros**. Na c18, as **21 variantes reconstruídas** do relato morreram por asserção, com zero erros nos alvos. Os patches exatos do construtor e o vínculo dos blobs aos hashes de commit [nao verificado]. (`bin/gerar_inventario.py:505`, `bin/tests/test_grade_publicada.py:905`, `bin/tests/test_grade_publicada.py:1016`, `bin/tests/test_grade_publicada.py:1058`)
+
+A comparação por AST preservou os **97 métodos anteriores e as 400 expressões de asserção**. O caso da Grade inválida mantém a recusa nas duas formas de gerar. A expectativa para `--check` mudou deliberadamente para aceitar a emissão anterior válida. O delta acrescenta zero `try/except`, e `bash -n` passou. (`bin/tests/test_grade_fonte_em_dados.py:834`, `bin/tests/test_grade_publicada.py:816`, `bin/gerar_inventario.py:505`, `bin/relato.sh:184`)
+
+### Testemunhas, padrão e escopo
+
+- **Inventário, RELATO e `--check`.** O Inventário grava os mesmos cinco arquivos e o mesmo manifesto na rodada local e na privada. A etapa do RELATO raspa `lista.md`, `nascentes.md` e `por_frente.md` dessa cópia. A ESPINHA-E pública usa o JSON privado e renderiza novamente o par após raspar. Depois de B, o `--check` avulso aceitou B e só a chamada com `--copia-da-rodada A` comparou contra A. O texto `RELATO.md` segue uma entrada separada. (`bin/gerar_inventario.py:520`, `bin/gerar_inventario.py:634`, `bin/gerar_inventario.py:677`, `bin/relato.sh:174`, `bin/relato.sh:238`)
+- **LEI-AKITA.** `projecao reconstruivel` existe no plano e é realizado no par ESPINHA-E. O Markdown sai do mesmo objeto raspado que é serializado no JSON. (`app/docs/PLANO-PADROES.md:57`, `bin/gerar_inventario.py:486`, `bin/gerar_inventario.py:528`)
+- **Mão dupla pelo escopo, pouso bloqueado pela evidência.** O classificador retornou mão dupla para os quatro caminhos, todos em `bin/` ou `bin/tests/`. Zero alterações em `ponto/`, `folha/` de produção, célula, export ou holerite. O DIFF DP entra como agregado na tabela. O juiz do wrapper liberou os quatro caminhos, incluindo o conteúdo atual e anterior dos dois selos. (`bin/mao_unica.py:220`, `bin/codex_pergunta.sh:278`, `bin/gerar_inventario.py:296`, `bin/gerar_inventario.py:543`, `CLAUDE.md:249`)
+- **Bateria local.** Passaram 59 testes de publicação, 37 de Placar e 4 de Inventário, com Git simulado e datas de prova fixadas em `[nao verificado]`. A Grade da cópia deu 469 obras, zero recusas e Markdown igual à projeção. A ESPINHA-E leu 77 e emitiu 56. (`bin/tests/test_grade_publicada.py:43`, `bin/tests/test_grade_publicada.py:91`, `bin/tests/test_grade_fonte_em_dados.py:801`, `bin/tests/test_placar_grade.sh:8`, `bin/gerar_inventario.py:466`)
+
+Suíte integral do repositório, troca em disco nesta verificação, pouso, banco, logs e efeito em produção [nao verificado]. [nao verificado]
+
+## 05/12 00:50 · sessao f150b673004c · RESOLVER-F1 · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: colher o retorno e a testemunha do juiz por ID nos dois lados | onde: app/chamados/management/commands/medir_ramo_slot_celula.py:103  
+leis lidas: LEI-AKITA 2 e 8 (CLAUDE.md:14, CLAUDE.md:29), L-099 (app/docs/LEIS.md:122), L-092 (app/docs/LEIS.md:125), L-113 (app/docs/LEIS.md:155), L-130 (app/docs/LEIS.md:151).
+
+## 1. Passivo
+
+| Veredito base → obra | Com célula | Sem célula |
+|---|---:|---:|
+| `sim → nao` | **118** | 0 |
+| `nao → sim` | **153** | 0 |
+| **Total** | **271** | **0** |
+
+A contagem por direção bate com as **271 linhas de pergunta alteradas** no diff. Contei cada ID uma vez, inclusive `27394`, dividido entre dois blocos do diff. Excluí o marcador `LADO_TEM_RECORTE` e as linhas `NoneType: None`. A sonda chama o juiz real no universo carimbado `hora/data_hora`, com ou sem célula. O total de **41.853 por lado** foi informado no enunciado. A conferência dos TSVs integrais fica [nao verificado]. `diff_passivo_limpo.txt:1–1050` · [medir_passivo_slot_celula.py:62](/home/ronald/codex_ws/264d63693f0ce6dd54c828e0251c5808de08a9f8/app/chamados/management/commands/medir_passivo_slot_celula.py:62)
+
+## 2. Ramo do juiz e dono L-099
+
+- **118 `sim → nao`, com célula.** A perda é a **cura pedida**, de dono **ESTRUTURA**, se o `sim` anterior vinha de uma vinculada que deixou o marco cobrado sem prova. No ramo sem `SLOT` da obra, a vinculada precisa estar viva e coincidir em tipo e minuto civil com a luz de cada marco cobrado. Sem essa prova, o juiz ainda verifica destino encerrado fora da janela viva ou retratação com trilha. Há outro caminho possível. Para intervalo com célula, uma resposta vigente pode mudar o `SLOT` do marco fixo para o declarado ou cair em `PLANTIO_SEM_TS` por divergência de tipo. Se a mudança descarta uma testemunha que efetivamente provava o marco, é regressão de **ESTRUTURA**. A distribuição das 118 entre esses caminhos fica [nao verificado]. `app/chamados/juizes.py:417–427, 809–865` · `app/chamados/services/materializacao.py:702–725` · `app/docs/LEIS.md:122`
+- **153 `nao → sim`, com célula.** O ganho é cura de **ESTRUTURA** se o novo `SLOT` encontra a batida do fato declarado ou se o ramo sem `SLOT` reconhece a vinculada que acendeu o marco devido. O juiz pode aprovar pelo vínculo na janela, por uma batida viva na janela do `SLOT` ou pela prova da luz no ramo sem `SLOT`. Aprovar um fato diferente do cobrado seria regressão. A direção do diff não distingue essas situações nem demonstra defeito de **CADASTRO** ou **BATIDA**. O ramo e o dono por ID ficam [nao verificado]. `app/chamados/juizes.py:255–284, 809–883, 999–1049` · `app/docs/LEIS.md:122`
+
+| Grupo | ID | O que o dado e o código sustentam |
+|---|---:|---|
+| `nao → sim` | **25844** | A fixture nominal demonstra `PLANTIO_SEM_TS` com `True` quando a vinculada coincide com a luz da volta em **21:00/E**, e `False` com minuto ou tipo diferente. A execução desse ramo na Sombra fica [nao verificado]. `diff_passivo_limpo.txt:394–396` · `app/chamados/tests/test_sentinela_volta5_sem_banco.py:60–81, 171–181` |
+| `nao → sim` | **26882** | Destino **22718**, o mesmo da `26883`, que mudou no sentido oposto. O ID do destino sozinho não identifica a prova. O ramo fica [nao verificado]. `diff_passivo_limpo.txt:418–422` · `app/chamados/juizes.py:809–883` |
+| `nao → sim` | **27394** | O pareamento por ID confirma a troca apesar do `a` seguido de `c` no diff. A testemunha aceita pela obra fica [nao verificado]. `diff_passivo_limpo.txt:482–488` · `app/chamados/juizes.py:809–883` |
+| `sim → nao` | **27212** | A fixture nominal demonstra `PLANTIO_SEM_TS` com `False` quando a vinculada das **12:00** acende a entrada e a saída do intervalo das **16:00** segue apagada. É o mecanismo da cura pedida. A execução desse ramo na Sombra fica [nao verificado]. `diff_passivo_limpo.txt:445–447` · `app/chamados/tests/test_sentinela_volta5_sem_banco.py:183–207` |
+| `sim → nao` | **4518** | O destino é vazio dos dois lados, o que exclui a aprovação por destino encerrado na árvore lida. Um selo cita historicamente a pergunta como hora declarada sem batida no `SLOT`. O que sustentava o `sim` da base fica [nao verificado]. `diff_passivo_limpo.txt:34–36` · `app/chamados/juizes.py:854–865` · `app/chamados/tests/test_selo_escape_nao_e_declaracao.py:22–25` |
+| `sim → nao` | **26883** | Destino **22718**, compartilhado com a `26882`. A troca oposta está provada. A via, o `SLOT` e as batidas da pergunta ficam [nao verificado]. `diff_passivo_limpo.txt:418–422` · `app/chamados/juizes.py:809–883` |
+
+Os grupos sem célula têm zero trocas e zero IDs para amostrar. `diff_passivo_limpo.txt:5–1050`
+
+## 3. Leitores das 118 perdas de lastro
+
+| Leitor | Efeito sustentado pelo código |
+|---|---|
+| `vigia_carimbo` | Das 118, cada uma que tiver `validada_em` preenchido passa de `com_registro` para uma das três classes sem gravação. O acréscimo atribuível ao grupo é de **0 a 118**. Total efetivo e abertura por classe [nao verificado]. `app/chamados/services/vigia_carimbo.py:65–79, 111–141` |
+| `passivo_validado` | Cada integrante que entrar no vigia como sem gravação soma no `alvo`. `slot_nao_derivavel` e `plantio_fora_do_slot` entram em `fora_do_escopo`. `sem_plantio_nenhum` segue para os filtros do reparo e a releitura antes do ato. Quantos entram ou seriam plantados [nao verificado]. `app/chamados/services/passivo_validado.py:58–65, 336–372, 457–468` |
+| **C6** | No degrau 6, `sim → nao` no lastro vira `morta → viva`. Validação, tranca, resposta, via, luz, veredito da célula e lei do dia podem decidir antes. Quantas das 118 chegam ao degrau e voltam a ficar vivas [nao verificado]. `app/chamados/juizes.py:1535–1625` |
+| **S143** | **0 das 118** entram no laço direto de carimbo na foto medida, pois ele exige `materializada_em IS NULL`. Nas pendentes elegíveis, a guarda pula as respondidas sem lastro. Entre as já carimbadas, pode haver efeito indireto pelo C6 na reabertura do credor ou no fecho da disputa. Quantas [nao verificado]. `app/chamados/services/disputa_emissao.py:1941–1955, 2050–2054, 2084–2135, 2227–2238` |
+| **S144** | **0 das 118** entram no laço direto de carimbo na foto medida, pelo mesmo filtro de carimbo nulo. Nas pendentes elegíveis, o juiz `False` faz o S144 pular a pergunta antes da porta de carimbo. Efeito em futuros fechamentos [nao verificado]. `app/chamados/services/materializacao.py:2407–2422` |
+| **Auditor I6** | A linha pode entrar se a disputa estiver fechada, sem recusa, e a pergunta não tiver simultaneamente vitalidade e porta visível. A via e, em certos casos, a data do carimbo determinam piso ou violação. Até **118** candidatas vindas deste grupo. Contagem efetiva [nao verificado]. `app/chamados/management/commands/auditar_invariantes_chamados.py:455–488, 525–548` |
+| **Auditor S6** | Entre as 300 carimbadas sorteadas, uma integrante com lavra fresca `sim` passa a acusar deriva se o juiz der `nao`. Com lavra fresca `nao`, a troca pode retirar uma deriva. Amostra, lavras e saldo [nao verificado]. `app/chamados/management/commands/auditar_invariantes_chamados.py:1179–1205` |
+| **`veredito_lavrado` / backfill** | Uma nova lavra que reproduza o `False` resulta em `nao`. A troca de código, por si, não é gatilho de `esta_stale`. O backfill compara o juiz com o campo gravado e só persiste divergências com `--apply`. Quantas das 118 têm lavra `sim` ou entrariam no backfill [nao verificado]. `app/chamados/veredito_lavrado.py:213–234, 254–277` · `app/chamados/management/commands/backfill_veredito_lavrado.py:100–146` |
+
+## 4. Dinheiro
+
+O delta é **minutos da hora declarada menos minutos do marco S139**, com ajuste de virada do turno. A sonda conta perguntas de intervalo `hora`, com célula, resposta vigente e pergunta viva, ainda sem validação pelo ato. As linhas citadas a seguir são as do bloco tabular de `dinheiro_obra.tsv`, com o cabeçalho na linha 1. `app/chamados/management/commands/medir_passivo_slot_celula.py:26–46, 95–129`
+
+| Competência aberta | Empresa 2, divergentes / min | Empresa 3, divergentes / min | Empresa 4, divergentes / min | Total, divergentes / min | Sem comparação | Fonte |
+|---|---:|---:|---:|---:|---:|---|
+| 2026-10 | 37 / −4.669 | 11 / −226 | 1 / −12 | **49 / −4.907** | 58 | `dinheiro_obra.tsv:9–11` |
+| 2026-11 | 106 / −9.214 | 37 / +588 | 3 / +253 | **146 / −8.373** | 162 | `dinheiro_obra.tsv:12–14` |
+| 2026-12 | 39 / +144 | 9 / −33 | 7 / +245 | **55 / +356** | 88 | `dinheiro_obra.tsv:15–17` |
+| **Total** | | | | **250 / −12.924** | **308** | `dinheiro_obra.tsv:9–17` |
+
+**Exportadas intactas por hash: sim, nos 7 TXT vigentes da medida**, exportações `16`, `17`, `14`, `19`, `27`, `24` e `25`, pela igualdade base × obra informada. O comando calcula SHA-256 sobre o conteúdo de cada TXT vigente. A comparação independente com a saída da base e o efeito de eventual reprocessamento ficam [nao verificado]. `dinheiro_obra.tsv:2–8` · `app/chamados/management/commands/medir_passivo_slot_celula.py:82–93` · `app/folha/export.py:568–579, 685–699`
+
+## 5. Veredito
+
+**O passivo tem dono para tudo? Não.** Falta atribuição comprovada por ID para as **118 perdas** e os **153 ganhos**. O bloqueio é de evidência: o TSV traz o booleano e omite o ramo executado, o `SLOT`, a via, a ata, a batida e a trilha. As fixtures demonstram os mecanismos, mas a atribuição desses mecanismos às linhas da Sombra fica [nao verificado]. O próximo passo é colher os retornos e testemunhas dos 271 IDs em ambos os lados e conferir que reproduzem o diff. A sonda detalhada passa `agora` explicitamente, enquanto o c10 chama o juiz sem esse argumento. O corte precisa ser conferido na comparação. `app/docs/LEIS.md:122` · `app/chamados/management/commands/medir_passivo_slot_celula.py:62–73` · `app/chamados/management/commands/medir_ramo_slot_celula.py:103–110, 193–226`
+
+Entreguei o conteúdo do `r.md` nesta resposta, em leitura pura. O teor independente do handback citado fica [nao verificado].
 
 ## 05/12 00:45 · sessao 8117b5bf3b85 · E4C-F8-FILA-POS-POUSO · leitura · origem=Code
 
@@ -733,66 +829,4 @@ printf "rc=par:%s antes=c9e7cf39c obra=4d9fbd6e1 %s\n" "$rc" "$(date +%H:%M:%S)"
 exit "$rc"
 ```
 
-## 05/12 00:00 · sessao 8493a7657bb6 · RAZAO-DA-SOBRA · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: sessao roda os 13 modulos do recorte | onde: app/manage.py:11
-leis lidas: LEI-AKITA (CLAUDE.md:8), RED-CERTO (bin/codex_pergunta.sh:897), L-037 (app/docs/LEIS.md:85), L-126 (app/docs/LEIS.md:147), Single Source of Truth (app/docs/GLOSSARIO.md:11)
-
-A c24 substitui `lê` por `le` e `marcação` por `marcacao` na docstring do selo do PDF. A comparação byte a byte com `f5e55aa06` confirmou que só essa linha mudou. A declaração `coding: ascii`, as asserções, os nomes dos testes e a lógica foram preservados. A mensagem de commit está em `app/msg_c24.txt`. [Declaração](/home/ronald/wt-codex-razao-da-sobra-220856/app/relatorios/tests/test_pdf_le_o_juiz_do_dia.py:1) · [Correção](/home/ronald/wt-codex-razao-da-sobra-220856/app/relatorios/tests/test_pdf_le_o_juiz_do_dia.py:75) · [Mensagem](/home/ronald/wt-codex-razao-da-sobra-220856/app/msg_c24.txt:1)
-
-**RED e mutante.** Antes da correção, `PYTHONDONTWRITEBYTECODE=1 python3 -c 'import relatorios.tests.test_pdf_le_o_juiz_do_dia'` saiu com rc 1. Na c24, `SourceFileLoader.source_to_code` compilou o arquivo com rc 0. O mutante reintroduziu apenas o `ê` de `lê` em memória, com `coding: ascii` preservado. O carregador saiu com rc 1 e repetiu o mesmo erro da c23, `SyntaxError: 'ascii' codec can't decode byte 0xc3 in position 4386: ordinal not in range(128)`. Essa prova de carregamento é o teste de regressão desta volta. [Linha do mutante](/home/ronald/wt-codex-razao-da-sobra-220856/app/relatorios/tests/test_pdf_le_o_juiz_do_dia.py:75) [nao verificado]
-
-**Comando executado em `app/`**
-
-```bash
-set -euo pipefail
-export PYTHONDONTWRITEBYTECODE=1
-files=$(git diff --name-only --relative 0473b86e3..HEAD)
-while IFS= read -r p; do
-  if [[ $p == *.py ]]; then
-    python3 -c 'import ast,sys; ast.parse(open(sys.argv[1],"rb").read(), filename=sys.argv[1])' "$p"
-    printf 'ast.parse %s rc=0\n' "$p"
-  fi
-  if head -n 2 "$p" | LC_ALL=C grep -aqEi '^[[:blank:]]*#.*coding[:=][[:blank:]]*ascii\b'; then
-    count=$({ LC_ALL=C grep -aoP '[\x80-\xFF]' "$p" || [[ $? -eq 1 ]]; } | wc -l)
-    printf 'grep %s: bytes nao-ASCII=%s\n' "$p" "$count"
-    [[ $count == 0 ]]
-  fi
-done <<< "$files"
-```
-
-**Saída**
-
-```text
-ast.parse core/tests/test_medida_turno_do_par.py rc=0
-ast.parse escala/tests/test_escala_nao_descreve_c5_sem_banco.py rc=0
-ast.parse ponto/services/espelho.py rc=0
-ast.parse ponto/tests/test_e5_evento_mantem_o_gravado.py rc=0
-ast.parse ponto/tests/test_os6_lastro_sem_banco.py rc=0
-ast.parse ponto/tests/test_ramo2_heranca_vao.py rc=0
-ast.parse ponto/tests/test_razao_sobra_c11_sem_banco.py rc=0
-ast.parse relatorios/pdf_espelho.py rc=0
-ast.parse relatorios/tests/test_pdf_le_o_juiz_do_dia.py rc=0
-grep relatorios/tests/test_pdf_le_o_juiz_do_dia.py: bytes nao-ASCII=0
-```
-
-**Recorte Django.** A checagem de entrada do runner saiu com rc 1 e `ModuleNotFoundError: No module named 'django.core'`. A execução dos 13 módulos fica com a sessão, com o resultado [nao verificado]. A certificação segue com o Code e o verificador. [Entrada do runner](/home/ronald/wt-codex-razao-da-sobra-220856/app/manage.py:11) · [Rito de certificação](/home/ronald/wt-codex-razao-da-sobra-220856/bin/codex_pergunta.sh:897)
-
-## 04/12 23:55 · sessao 62f9595612cf · SUITE-POR-IMPACTO · construtor · origem=Code
-
-Entreguei a c3 com o [relatório RED-CERTO](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:13) e a [mensagem de commit](/home/ronald/wt-codex-suite-por-impacto-231722/app/msg_c3.txt:1). [nao verificado]
-
-O selo local rodou 86 testes em cada versão. O HEAD c2 deu **11 FAIL e 0 ERROR**. A c3 deu **0 FAIL e 0 ERROR**. O pouso simulado com `argv=core` e `Ran 7` gravou `recorte` e contribuiu zero ao numerador de inteiras do ESTADO. [Placar](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:15) · [Teste do ESTADO](/home/ronald/wt-codex-suite-por-impacto-231722/bin/tests/test_suite_impacto.py:1022) [nao verificado]
-
-Os seis mutantes falharam nas asserções esperadas, todos com zero `ERROR`. [Resultados por mutante](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:25) [nao verificado]
-
-- **Sinal:** suprimiu o recibo do tratador precoce. [Código](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite.sh:355) [nao verificado]
-- **Segundo host:** restaurou a condição que omitia o desfecho sem ID. [Código](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite.sh:1037) [nao verificado]
-- **Captura da VM:** trocou o encerramento com recibo por `exit 3`. O c2 já gravava a linha na falha simples de `mktemp`. Nesse caso, o RED no HEAD cobrou a identificação explícita da etapa de captura. [Relatório](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:29) [nao verificado]
-- **Escopo:** ignorou `AMBIENTE argv=` e classificou pelos argumentos enviados. [Código](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite.sh:323) [nao verificado]
-- **Label inválida:** trocou o encerramento com recibo por `exit 1`. [Código](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite.sh:422) [nao verificado]
-- **`VOLTA_PORQUE`:** desativou a guarda que preserva o TSV antes da escrita. [Código](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite.sh:257) [nao verificado]
-
-Suite real, efeito em produção e certificação do Code e do opus [nao verificado]. [nao verificado]
-
-_10523 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10525 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
