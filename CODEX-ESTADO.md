@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 12:19** · publicado em **05/12/2026 12:19** (UTC-3)
+> Ultima resposta processada: **05/12/2026 12:43** · publicado em **05/12/2026 12:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 12:43 · sessao 3af943f70207 · OS6-BOTAO-DO-DIA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar o recorte com Django e encaminhar os REDs ao opus | onde: app/chamados/tests/test_e3_degrau_dono_e_porta.py:281  
+leis lidas: LEI-AKITA e zonas invioláveis (`CLAUDE.md:8`, `CLAUDE.md:118`), RED-CERTO (`CLAUDE.md:225`), L-126 (`app/docs/LEIS.md:147`), leis de UI (`app/docs/LEIS-UI.md:24`, `app/docs/LEIS-UI.md:41`) e Parallel Change / Expand-Contract (`app/docs/GLOSSARIO.md:19`).
+
+**União c12**
+
+- `portas_retencao.py` usa a publicação de endereços do C19 e conserva o campo `tela` introduzido pela main. O Retrato usa esse campo para preservar a origem tanto no chamado individual quanto no cartão da data. `app/folha/portas_retencao.py:332`, `app/chamados/services/tarefa_do_dia.py:1160`, `app/templates/folha/_retrato_o_que_fazer.html:72`.
+- `retrato_folha.py` mantém a leitura dos destinos lavrados e dos estados por data no caminho compartilhado pela gaveta e pela sonda. `app/folha/retrato_folha.py:1015`, `app/colaboradores/views.py:1047`, `app/folha/management/commands/sondar_botoes_do_retrato.py:69`.
+- `painel_gestao.html` combina `_abrir_volta`, `f_colab` e `foco` da main com `chamado_id`, `pergunta_id` e o endereço publicado pela obra. O GET do modal leva o envelope de `next_para`. `app/templates/chamados/painel_gestao.html:21`, `app/templates/chamados/painel_gestao.html:459`, `app/templates/chamados/painel_gestao.html:541`.
+- `modal_fio.html` mantém o detalhe de `invalida` do RESOLVER-F1. A guarda compartilhada aplica a mesma recusa ao formulário e ao botão do dia. `app/templates/chamados/partials/modal_fio.html:242`, `app/templates/chamados/partials/modal_fio.html:285`, `app/chamados/services/fio.py:383`, `app/chamados/services/fio.py:444`.
+
+A varredura de `app/` e `bin/` encontrou **zero marcadores de conflito**. A [mensagem de commit](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/msg_c12.txt:1) está pronta. O relatório segue no corpo da resposta para promoção pelo wrapper. `bin/codex_pergunta.sh:1078`, `bin/codex_pergunta.sh:1097`.
+
+**Catraca e testes** [nao verificado]
+
+- Medi a árvore resolvida com `core.medida_turno_do_par.censo('.')`, a mesma função do selo. Em **790 arquivos**, ela retornou **9 pareadores, 74 derivações de dia, A1=6 e B1=71**. As 47 entradas da composição, as identidades e as linhas coincidiram com o registro. Os três selos da catraca passaram. `app/core/medida_turno_do_par.py:446`, `app/core/tests/test_medida_turno_do_par.py:115`, `app/core/tests/test_medida_turno_do_par.py:519`, `app/core/tests/test_medida_turno_do_par.py:559`.
+- Folha OS6 teve **104 aprovações e 4 pulos**. O recorte Ponto OS6, relógio OS6 e RESOLVER-F1 teve **30 aprovações**. Passaram também cinco selos de navegação e os 51 testes de E4B em memória. `app/folha/tests/test_os6_botao_do_dia_c6.py:258`, `app/ponto/tests/test_os6_ordem_trava_he_memoria.py:15`, `app/chamados/tests/test_os6_relogio_memoria.py:193`, `app/chamados/tests/test_resolver_f1_c12_sem_banco.py:13`, `app/core/tests/test_selo_volta_ao_contexto.py:382`, `app/chamados/tests/test_e4b_classe_e_memoria.py:1`.
+- No recorte amplo de Chamados, **279 dos 282 testes carregados passaram**. Os três erros foram de importação de `django.utils` ou `django.db`. **Nao rodei** os casos dependentes de Django, ORM ou `freezegun` que ficaram fora do recorte, nem a renderização integrada do Retrato. O teste JavaScript pulado por falta de Node foi exercitado em V8 com DOM simulado. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:281`, `app/chamados/tests/test_e3_r3_c7_sem_banco.py:175`, `app/chamados/tests/test_e3_tarefa_admin_sem_banco.py:158`, `app/core/tests/test_selo_volta_ao_contexto.py:457`, `app/folha/tests/test_os6_botao_do_dia_c6.py:201`, `app/requirements.txt:13`.
+
+**RED e mutantes em memória**
+
+- Retirar `invalida` da guarda voltou a oferecer **Validar no fio** para a pergunta inválida. `app/chamados/services/fio.py:383`, `app/folha/tests/test_os6_botao_do_dia_c4.py:72`.
+- Retirar `tela` do formatador fez o link perder a identificação de chamado. Retirar `central_chamados` da condição do template fez o selo rejeitar a perda da volta do cartão. `app/chamados/services/tarefa_do_dia.py:1160`, `app/templates/folha/_retrato_o_que_fazer.html:72`, `app/core/tests/test_selo_volta_ao_contexto.py:382`.
+- Retirar `f_colab` da tag suprimiu o endereço do modal na entrada legada. No JavaScript, retirar o filtro impediu a abertura, retirar `foco` perdeu o destaque e retirar a consulta de volta fez o GET perder o envelope. `app/chamados/templatetags/chamados_tags.py:25`, `app/templates/chamados/painel_gestao.html:459`, `app/templates/chamados/painel_gestao.html:541`, `app/folha/tests/test_os6_botao_do_dia_c2.py:319`, `app/folha/tests/test_os6_botao_do_dia_c6.py:270`.
+
+## 05/12 12:36 · sessao da94305d7907 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code rodar os testes ORM e certificar o RED-CERTO, depois opus verificador | onde: app/ponto/tests/test_e4b_c12_conversa.py:6  
+leis lidas: CLAUDE.md:8, CLAUDE.md:22, CLAUDE.md:29, CLAUDE.md:118, CLAUDE.md:224, CLAUDE.md:239, app/docs/LEIS.md:147, app/docs/GLOSSARIO.md:11
+
+- **União.** Mantive a catraca da main por quantidade de ocorrências para cada par `(função, critério)` e a classificação da obra de `impedimento_csf` em `B2_menos_B1`. Os deslocamentos de linha do anexo foram conferidos na árvore recomposta. `_plantio_na_hora_do_slot` agora mede na linha 278. A varredura de `app/` e `bin/` encontrou zero marcadores de conflito. `app/core/tests/test_medida_turno_do_par.py:251`, `app/core/tests/test_medida_turno_do_par.py:455`, `app/core/tests/test_medida_turno_do_par.py:578`, `app/chamados/juizes.py:278`
+- **Medição.** Rodei `censo(app/)`, a mesma função que o selo chama, em 789 arquivos. O resultado foi **9 pareadores e 74 derivações de dia**, com A1=6, A2=15, B1=71, B2=193 e 3 sítios nomeados. Totais, composição, identidades, contagens por par e classificação conferiram com o registro. `app/core/medida_turno_do_par.py:425`, `app/core/medida_turno_do_par.py:447`, `app/core/tests/test_medida_turno_do_par.py:115`, `app/core/tests/test_medida_turno_do_par.py:508`, `app/core/tests/test_medida_turno_do_par.py:564`
+- **Testes.** Passaram 41 testes E4B sem banco e 43 testes da catraca pelo procedimento em memória descrito no selo. **nao rodei** os casos ORM de `test_e4b_c12_conversa.py`: a importação parou em `ModuleNotFoundError: No module named 'django.contrib'`, antes de acessar o banco. `app/ponto/tests/test_e4b_c5_sem_banco.py:98`, `app/ponto/tests/test_e4b_c12e_conversa_sem_banco.py:12`, `app/core/tests/test_medida_turno_do_par.py:28`, `app/ponto/tests/test_e4b_c12_conversa.py:6`
+
+**RED observado em memória**
+
+- No detector, trocar `dia_do_fato(..., fortes=True)` por `data_ref` fez a cobrança com marco pendente passar de `('em_analise', 0)` para `('resolvido', 1)`. `app/ponto/management/commands/detectar_ausencias.py:407`, `app/ponto/tests/test_e4b_c5_sem_banco.py:741`
+- No cartório, trocar o dia forte pela leitura exclusiva de `contexto_json['data_turno']` deixou `aberto` o chamado cujo dia vinha só da FK. O teste esperava `resolvido`. `app/ponto/services/cartorio.py:150`, `app/ponto/tests/test_e4b_c5_sem_banco.py:971`, `app/ponto/tests/test_e4b_c5_sem_banco.py:985`
+- Na catraca, retirar `impedimento_csf` de `CLASSIFICAR` fez a publicação divergir do censo real. `app/core/tests/test_medida_turno_do_par.py:455`, `app/core/tests/test_medida_turno_do_par.py:647`
+
+Mensagem de commit em [app/msg_c18.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-123246/app/msg_c18.txt:1). [nao verificado]
+
+## 05/12 12:36 · sessao ccec6d8ce330 · UI-RESCISAO · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code roda a inteira c1u e certifica o RED-CERTO | onde: app/core/tests/test_medida_turno_do_par.py:252  
+leis lidas: CLAUDE.md:8 (LEI-AKITA), CLAUDE.md:118 (zonas invioláveis), CLAUDE.md:239 (cláusula pétrea), app/docs/LEIS.md:77 (L-026), app/docs/LEIS.md:144 (L-123), app/docs/LEIS.md:147 (L-126).
+
+- **União.** Mantive a contagem por `(função, padrão)` da CATRACA-SEM-LINHA e incorporei a composição com `batidas_apuraveis` e a classificação da UI-RESCISAO. A varredura de `app/` e `bin/` encontrou zero marcadores de conflito. `app/core/tests/test_medida_turno_do_par.py:155`, `:252`, `:336`.
+- **Medição.** Rodei `core.medida_turno_do_par.censo('.')` em `app/`. Em 791 arquivos, a função retornou **9 pareadores, 74 derivações de dia, A1=6, A2=15, B1=71, B2=186**, 3 sítios nomeados e 48 funções na composição. Agrupando as ocorrências da AST por `(função, padrão)`, foram 9 no contador de pareadores e 134 no de derivações. `extrato_parcial` tem três ocorrências B1, nas linhas 554, 554 e 662. `app/core/medida_turno_do_par.py:447`, `app/core/tests/test_medida_turno_do_par.py:115`, `:331`, `:558`, `app/relatorios/views.py:554`, `:662`.
+- **Testes.** Passaram os 43 testes da catraca com o roteiro em memória do próprio selo e os 3 de `test_rescisao_periodo.py`. Não rodei `test_rescisao_modulo_proprio.py`: a tentativa parou na importação porque o ambiente não fornece `django.test`. Inteira c1u e RED sobre a base histórica [nao verificado]. `app/core/tests/test_medida_turno_do_par.py:28`, `app/folha/tests/test_rescisao_periodo.py:10`, `app/folha/tests/test_rescisao_modulo_proprio.py:7`.
+- **RED local.** Todos os mutantes foram executados em memória e falharam por asserção. Deduplicar as linhas com `set` reduziu `[2, 2]` a `[2]`. Remover `batidas_apuraveis` da composição registrada e repor os seis candidatos antigos em `CLASSIFICAR` derrubaram os dois selos correspondentes. Na rescisão, usar o fim da competência como fim do recorte, omitir a empresa em `janela_atual` e usar `agora.date()` no lugar do conversor civil derrubaram, respectivamente, os testes do fim do período, do corte 16 e da chamada ao conversor. `app/core/medida_turno_do_par.py:228`, `app/core/tests/test_medida_turno_do_par.py:516`, `:593`, `:640`, `app/folha/tests/test_rescisao_periodo.py:21`, `:33`, `:69`.
+
+Mensagem de commit em [app/msg_c1u.txt](/home/ronald/wt-codex-ui-rescisao-123246/app/msg_c1u.txt:1). [nao verificado]
 
 ## 05/12 12:19 · sessao 3f599fea653c · RAMO2-B-EM-TURNO-QUE-CRUZA · leitura · origem=Code
 
@@ -682,32 +737,4 @@ Corrigi o dublê da c1t. A cadeia `fechamentos.filter(...).order_by(...).values(
 - `folha.tests.test_rescisao` parou na importação de `django.conf`. O resultado dos testes desse módulo fica [nao verificado]. [Importação](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/tests/test_rescisao.py:6) [nao verificado]
 - O commit ficou pendente porque o brief também veda `git commit` e alterações em `.git`. A mensagem pedida está no relatório. [r.md](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:13) [nao verificado]
 
-## 05/12 11:06 · sessao 88da1db5a879 · CATRACA-SEM-LINHA · construtor · origem=Code
-
-**Verde para a recomposição da catraca.** O censo real mediu 789 arquivos, 9 itens de pareamento e 74 de derivação de dia. A única baixa foi o B1 de `folha/porta_export.py::medir`. O censo coincidiu com o da RAMO2-B nos pares e nas linhas medidas, com zero ocorrências novas ausentes dos dois pais. O relatório lista cada deslocamento e sua origem. [Registros atualizados](/home/ronald/wt-codex-catraca-sem-linha-105812/app/core/tests/test_medida_turno_do_par.py:115) · [Relatório](/home/ronald/wt-codex-catraca-sem-linha-105812/app/r.md:6)
-
-- **Módulo:** 6 falhas antes do ajuste e 43 testes `OK` depois. Em memória, voltar a comparar listas de linhas rejeitou o deslocamento. Apagar a igualdade deixou passar a terceira chamada e derrubou o teste. Reusei os testes existentes. [RED e mutantes](/home/ronald/wt-codex-catraca-sem-linha-105812/app/r.md:41) [nao verificado]
-- **C12:** `9/9 mortos`, rc 0. A execução direta parou ao importar `django.db`. A repetição usou uma fixture em memória que falharia se chamada. [Saída do C12](/home/ronald/wt-codex-catraca-sem-linha-105812/app/r.md:43)
-- **Feriado:** 49 testes estruturais e 61 de controle `OK`. O mutante que aumenta de 1 para 2 o registro de `dias_ferias_com_batida` derrubou o selo. Na rodada ampliada, 69 de 93 casos retornaram rc 0. Os outros 24 repetiram o mesmo código com a leitura do arquivo alterado bloqueada, incluindo três que requerem `ruff`. Os 17 casos da via com banco ficaram fora da rodada. [Saída do feriado](/home/ronald/wt-codex-catraca-sem-linha-105812/app/r.md:44) [nao verificado]
-
-Inteira da árvore do pouso, certificação pelo Code e pelo opus e produção: [nao verificado]. [nao verificado]
-
-## 05/12 10:57 · sessao 6255978f8f3e · UI-RESCISAO · construtor · origem=Code
-
-**c1r.** O `patch.dict(sys.modules)` ficava preso ao cleanup do teste e provocava o erro de serialização. Com a asserção comum, a unidade falhou em c1p com `7.25 is not None : rubrica=total_trabalhadas` e passou em c1q. Os subtestes agora aparecem como `[drawer]` e `[PDF]`. O drawer exige `—` em trabalhadas e extras. O PDF exige `—` em trabalhadas e a ausência dos indicadores de extras. [Teste unitário](/home/ronald/wt-codex-ui-rescisao-001531/app/relatorios/tests/test_lavratura_parcial.py:96) · [Testes de apresentação](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/tests/test_rescisao.py:236) [nao verificado]
-
-**c1s.** O drawer lê o saldo gravado do fechamento aprovado ou exportado mais recente do colaborador. Exibe `Saldo em DD/MM/AAAA` com o fim da competência pelo corte da empresa, preserva o zero gravado e mostra `sem fechamento` quando falta um fechamento elegível. As horas da janela continuam vindo do espelho. [Leitura](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/services/rescisao.py:87) · [Template](/home/ronald/wt-codex-ui-rescisao-001531/app/templates/folha/_rescisao_posicao.html:38)
-
-**RED-CERTO.** Seis testes unitários passaram. MQ remove o `resumo.update` e morreu na unidade. MP troca o travessão do PDF por `0h`, e MV troca o saldo gravado pelo saldo do resumo. Ambos foram detectados nas sondas locais. MT troca cada travessão do drawer por `0,00 h`, ML omite o rótulo com a data, MA troca `sem fechamento` por zero e MZ trata zero gravado como ausência. A suíte Django em paralelo e os mutantes de template ficaram **[nao verificado]** para certificação pelo Code e pelo opus. [Tabela RED-CERTO](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:10) [nao verificado]
-
-Entregues [msg_c1r.txt](/home/ronald/wt-codex-ui-rescisao-001531/app/msg_c1r.txt), [msg_c1s.txt](/home/ronald/wt-codex-ui-rescisao-001531/app/msg_c1s.txt) e [r.md](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md).
-
-## 05/12 10:56 · sessao a79d39ca3676 · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
-
-A c5 grava e lê o orçamento por `nome:empresa`. A reconstrução em segundos inteiros dos carimbos do anexo gerou **880 s, 254 s e 50 s** para as empresas 2, 3 e 4. [crons_duracao.json](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/config/crons_duracao.json:63) · [Conta e censo](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:8)
-
-Na grade da cópia, o **B6 acusou 10 colisões** para o opus reencaixar. O B6.2 passou, e o selo 0627 passou com **590 s** entre os fins modelados para o teto de **900 s**. Os métodos rodaram com `unittest`. Suíte Django completa [nao verificado]. [Colisões](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:31) · [Execução](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:56) [nao verificado]
-
-O teste novo falhou na c4 porque o agrupamento por nome misturava as empresas e passou na c5. O mesmo teste derrubou os dois mutantes em memória: agrupar o placar só por nome e consultar o orçamento só por nome. A evidência segue para certificação pelo Code e pelo opus. [RED-CERTO](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:50) · [msg_c5.txt](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/msg_c5.txt:1) [nao verificado]
-
-_10648 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10651 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
