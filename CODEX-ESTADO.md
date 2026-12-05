@@ -1,7 +1,22 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 07:29** · publicado em **05/12/2026 07:34** (UTC-3)
+> Ultima resposta processada: **05/12/2026 07:39** · publicado em **05/12/2026 07:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 07:39 · sessao 5efcab517799 · UI-RESCISAO · construtor · origem=Code
+
+A posição, o coletor do PDF e `folha_manda` agora usam o mesmo `_hoje(agora)` da prévia, com o instante lido na borda. A catraca encolheu de 119 para 116 entradas em `CLASSIFICAR.B2_menos_B1`. Os quatro registros exigidos ficaram idênticos à base. [Cura](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:4) · [Catraca](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:21)
+
+**REDs e mutantes**
+
+- **PDF parcial:** retirar a publicação de `dias_falta` fez o escritor retornar zero faltas decididas e um furo em aberto no ensaio em memória. O teste do PDF exige uma falta decidida e um furo em datas distintas. [Teste](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/tests/test_rescisao.py:212) [nao verificado]
+- **Exclusão do autor:** trocar apenas `SET_NULL` por `CASCADE`, mantendo `null=True`, deve derrubar a releitura do registro. O teste cobra a recuperação dos dois PDFs e a verificação por hash. Mutante Django **[nao verificado]**. [Teste](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/tests/test_rescisao.py:409) [nao verificado]
+- **Virada local:** trocar `_hoje(agora)` por `agora.date()` liberou a prévia antes da meia-noite no ensaio da guarda. O teste HTTP exige 400 antes e 200 depois. HTTP **[nao verificado]**. [Teste](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/tests/test_rescisao.py:259) [nao verificado]
+- **Posição:** restaurar `timezone.localtime(agora).date()` deu RED tanto na base quanto no mutante em memória. A derivação local chegou à mesma data, mas chamou o conversor zero vezes. [Asserção](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/tests/test_rescisao_periodo.py:64)
+
+O recorte puro deu **`Ran 44 tests` · `OK`**. O comando dos quatro módulos parou no import de `django.core`. As três integrações Django e seus REDs completos seguem **[nao verificado]**. O saldo permanece **«Pendente de apuração.»**. [Execução](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:36) · [Saldo](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/services/rescisao.py:9)
+
+Entregues [r.md](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:1) e [msg_c1m.txt](/home/ronald/wt-codex-ui-rescisao-001531/app/msg_c1m.txt:1).
 
 ## 05/12 07:29 · sessao b96e10450d7f · UI-RESCISAO · verificador · origem=Code
 
@@ -504,68 +519,4 @@ Os cinco blobs da cópia conferem com o `delta.diff`. Reverti em memória `suite
 
 Para esse job, **se** foi fechado pela `suite.sh`, a coleta passou e o argv observado continha todas as `LABELS`, `FAILED` força o recibo a `escopo=sem prova`, `n=-`, `duracao=-`, mesmo com `Ran 18983` no log. O código evita certificar uma inteira vermelha e descarta a contagem já observada nesse ramo. Se o argv comprovasse recorte ou seleção e o `Ran` fosse único e válido, registraria a contagem. A linha efetivamente escrita, o argv observado e os demais campos brutos desse job estão [nao verificado]. (bin/suite.sh:897, bin/suite.sh:945, bin/suite_impacto_recibo.py:117, bin/suite_impacto_recibo.py:135, bin/suite_impacto_recibo.py:144)
 
-## 05/12 04:12 · sessao 4c31f9839c83 · UI-RESCISAO · verificador · origem=Code
-
-RESUMO: bloqueia 4 | proximo: resolver saldo na data, completar O58 no Card 4, corrigir o teto do resumo e a exibição de batidas, e recertificar | onde: app/templates/folha/_rescisao_posicao.html:34, app/relatorios/services.py:271, app/relatorios/cartao_pela_celula.py:322, app/templates/folha/_rescisao_posicao.html:47
-leis lidas: LEI-AKITA 1, 2, 5, 8–10 (`CLAUDE.md:11`, `CLAUDE.md:14`, `CLAUDE.md:22`, `CLAUDE.md:29`), §4 (`CLAUDE.md:118`), L-025, L-026, L-095, L-126 e L-128 (`app/docs/LEIS.md:76`, `app/docs/LEIS.md:77`, `app/docs/LEIS.md:113`, `app/docs/LEIS.md:147`, `app/docs/LEIS.md:150`), H12 e `rescisao_modulo_proprio` (`app/folha/export.py:54`, `app/folha/export.py:964`), O58/O59 (`app/docs/BACKLOG.md:1503`, `app/docs/BACKLOG.md:1504`).
-
-### 1. Escopo
-
-- O diff entrega o drawer na barra da Folha e as rotas novas ficam em `/folha/rescisao/`. Zero cálculo de verba, registro de juiz em `core/juizes.py`, TXT rescisório ou porta nova de exportação ao Domínio. A posição aplica H12 e informa que o Domínio calcula. «Gerar TXT» continua na Folha mensal e aponta para o export mensal preexistente. O TXT rescisório está registrado como obra própria. `app/templates/folha/index.html:14`, `app/config/urls.py:34`, `app/folha/urls.py:8`, `app/folha/urls.py:21`, `app/templates/folha/index.html:67`, `app/templates/folha/index.html:113`, `app/folha/services/rescisao.py:110`, `app/templates/folha/_rescisao_posicao.html:79`, `app/docs/BACKLOG.md:1507`.
-- **Bloqueio O58/Card 4.** A rescisão e o **avulso** compartilham `gerar_pdf_espelho_livre`, que grava autor, período e PDF sem hash. O **Card 4 do índice** abre o lote. Em período livre, o lote chama o renderizador de bytes e guarda o caderno, sem registrar cada espelho individual em `RegistroPDFAuditavel`, como pede O58. O histórico do drawer filtra `origem='rescisao'`, então também exclui as emissões do avulso, mesmo com o mesmo colaborador e período. `app/docs/RELATORIOS-PLANO.md:186`, `app/docs/BACKLOG.md:1503`, `app/templates/relatorios/index.html:134`, `app/relatorios/services.py:101`, `app/relatorios/services.py:256`, `app/relatorios/lote_espelho.py:249`, `app/relatorios/views.py:1165`, `app/folha/services/rescisao.py:54`.
-
-### 2. Quem mais lê
-
-| Caminho | Chamadores de produção |
-|---|---|
-| `folha_manda` | Espelho navegável (`app/ponto/services/espelho.py:1295`), calendário (`app/colaboradores/services/calendario.py:660`) e coletor PDF (`app/relatorios/pdf_espelho.py:323`). |
-| Espelho navegável | Tela (`app/ponto/views.py:162`), app (`app/api/views.py:1349`), ficha (`app/colaboradores/services/ficha.py:201`), HE pendente (`app/ponto/services/he_pendente_lavrado.py:84`), CXR (`app/ponto/services/cxr_na_lista.py:78`) e conferência da Folha (`app/folha/porta_export.py:483`). |
-| Coletor PDF | Mensal e informacional (`app/relatorios/pdf_espelho.py:354`, `app/relatorios/pdf_espelho.py:748`, `app/relatorios/pdf_espelho.py:795`), lote (`app/relatorios/services.py:258`, `app/relatorios/services.py:271`), avulso (`app/relatorios/views.py:1165`, `app/relatorios/views.py:1194`), conferência da Folha (`app/folha/porta_export.py:503`) e dias em aberto (`app/ponto/services/dias_em_aberto.py:112`). Posição e Preview passam a origem rescisória (`app/folha/services/rescisao.py:84`, `app/folha/views_rescisao.py:85`). |
-| Resolver, LU3 e TXT | Resolver lê a oferta do calendário e LU3 consulta a mesma porta, inclusive para distinguir oferta desconhecida (`app/colaboradores/views.py:2019`, `app/colaboradores/services/calendario.py:195`, `app/colaboradores/services/calendario.py:857`, `app/chamados/services/tarefa_do_dia.py:767`, `app/chamados/services/tarefa_do_dia.py:799`). O TXT monta os eventos a partir do fechamento lido e de `classificar_export` (`app/folha/views.py:215`, `app/folha/views.py:220`, `app/folha/views.py:276`, `app/folha/views.py:289`). |
-| Diagnósticos | `app/relatorios/management/commands/diff_pdf_x_espelho.py:75`, `app/relatorios/management/commands/pdf_x_espelho_divergentes.py:73`, `app/relatorios/management/commands/cartao_x_txt_divergentes.py:63`, `app/relatorios/management/commands/vinculo_do_dia_divergentes.py:68`, `app/ponto/management/commands/e6_oraculo.py:169`, `app/ponto/management/commands/e6_oraculo.py:316`, `app/ponto/management/commands/e6_piso_autopsia.py:65`. |
-
-**Números:** o modo padrão preserva os totais do chamador em recorte parcial e conserva a prioridade folha → lavratura na competência inteira. A c1g corta a regressão c1f no caminho do calendário. Nenhuma mudança numérica fora da rescisão foi demonstrada. Igualdade em toda a frota, bytes do TXT e contagem SQL exata base × c1g ficam **[nao verificado]**. `app/relatorios/cartao_pela_celula.py:321`, `app/relatorios/cartao_pela_celula.py:339`, `app/relatorios/tests/test_lavratura_parcial.py:25`, `app/folha/tests/test_rescisao.py:166`, `app/core/tests/test_selo_performance.py:409`.
-
-**Bytes:** o avulso livre já refuta a identidade. Antes o chamador omitia o autor. Agora o serviço passa `request.user`, o rodapé imprime o nome de usuário e o POST grava a emissão. A refatoração também muda a ordem de inserção de chaves na projeção mensal de lavratura. Leitor público que dependa dessa ordem **[nao verificado]**. `bdb99948b:app/relatorios/views.py:1165`, `app/relatorios/views.py:1165`, `app/relatorios/services.py:107`, `app/relatorios/pdf_espelho.py:769`, `app/relatorios/pdf_base.py:73`, `app/relatorios/cartao_pela_celula.py:146`, `app/relatorios/cartao_pela_celula.py:198`.
-
-### 3. Testemunha e saldo de banco
-
-A posição lê a janela da empresa, o espelho comum, as autoridades de faltas, ausências e férias e o H12. A soma parcial vem de `DiaPago`, agrupado por colaborador e filtrado por data. O cartão reaproveita a projeção de rubricas da lavratura. A classificação da lista projeta o estado efetivado ou o marcador que o executor já grava. `app/folha/services/rescisao.py:12`, `app/folha/services/rescisao.py:81`, `app/folha/services/rescisao.py:103`, `app/ponto/services/dia_pago.py:817`, `app/relatorios/cartao_pela_celula.py:155`, `app/colaboradores/services/desligamento.py:103`, `app/colaboradores/services/desligamento.py:151`.
-
-**Bloqueio do saldo na data.** O drawer sempre imprime «Pendente de apuração», inclusive no teste com saldo positivo e negativo injetado. A soma parcial exclui o ajuste mensal de banco. O Preview ainda pode imprimir «Banco de horas (mensal)» quando esse valor for diferente de zero. O diff deixa a autoridade na data em aberto, sem inventá-la, e o campo exigido pelo aval segue sem valor. Valor real e registro da abertura da questão às 02:30 **[nao verificado]**. `app/templates/folha/_rescisao_posicao.html:34`, `app/folha/tests/test_rescisao.py:112`, `app/ponto/services/dia_pago.py:785`, `app/relatorios/pdf_espelho.py:289`, `app/relatorios/pdf_espelho.py:509`.
-
-### 4. Contraexemplos de janela e fonte
-
-| D, corte 21 | Recorte confirmado em memória | Fim da competência |
-|---|---|---|
-| 19/10/2026 | 21/09 a 19/10 | 20/10. `app/ponto/janelas.py:35`, `app/folha/services/rescisao.py:12`. |
-| 20/10/2026 | 21/09 a 20/10 | 20/10, competência exata. `app/ponto/janelas.py:21`, `app/relatorios/cartao_pela_celula.py:27`. |
-| 21/10/2026 | Só 21/10 | 20/11. `app/ponto/janelas.py:35`, `app/folha/services/rescisao.py:12`. |
-| 05/01/2027 | 21/12/2026 a 05/01/2027 | 20/01/2027. `app/ponto/janelas.py:21`, `app/folha/services/rescisao.py:12`. |
-
-- **Bloqueio do teto.** Com hoje em 06/10 e desligamento agendado para 20/10, o drawer anuncia espelho até 05/10. O escritor decide que a janela é competência exata pelo fim **pedido** e pode somar a lavratura mensal inteira. Em memória, com as portas de dados dubladas, o escritor devolveu `lavratura` e 73 h embora o teto fosse 05/10. A consulta mensal admite uma linha de 07/10 porque filtra mês, ano e versão. O POST corretamente recusa o PDF futuro. Ocorrência em produção **[nao verificado]**. `app/templates/folha/_rescisao_posicao.html:23`, `app/relatorios/pdf_espelho.py:195`, `app/relatorios/cartao_pela_celula.py:321`, `app/ponto/services/dia_pago.py:583`, `app/folha/views_rescisao.py:81`.
-- No recorte parcial com dias encerrados, DiaPago no intervalo dá `lavratura`. Sem fechamento e sem DiaPago, o drawer dá `sem apuracao ainda`. Fechamento existente sem DiaPago também recebe esse rótulo, embora a autoridade distinga `sem_lavratura` de `sem_apuracao`. No primeiro dia do recorte, se D é hoje, aparece «Nenhum dia encerrado no período». A fonte é exibida no drawer. O teste de paridade intercepta `_build_story` e compara o resumo antes da renderização, e o PDF segue sem o rótulo. `app/relatorios/cartao_pela_celula.py:330`, `app/ponto/services/dia_pago.py:794`, `app/folha/tests/test_rescisao.py:137`, `app/folha/tests/test_rescisao.py:162`, `app/relatorios/pdf_espelho.py:232`, `app/templates/folha/_rescisao_posicao.html:25`, `app/templates/folha/_rescisao_posicao.html:58`, `app/relatorios/tests/test_fonte_dos_totais_tem_leitor.py:132`.
-
-### 5. Busca e escala
-
-CPF com 11 dígitos consulta `cpf__in` nas duas formas. Nome consulta `nome__iexact`. Zero busca por matrícula ou substring. Busca e lista carregam empresa em conjunto. A lista compõe `CASE WHEN` com `EXISTS` correlacionado por colaborador, motivo, data e marcador, e busca no máximo 21 linhas por página. O histórico usa `colaborador_id__in` como subconsulta, carrega o autor junto e adia o binário. Uma instrução SQL por página de dados, sem N+1 de ORM nessa listagem. O CHECK-DE-TELA cobra `(1, 1)` a 10 e 200 para serviço mais template. SQL do request inteiro, plano e latência a 5.000 **[nao verificado]**. `app/folha/services/rescisao.py:19`, `app/folha/services/rescisao.py:35`, `app/folha/services/rescisao.py:47`, `app/folha/services/rescisao.py:54`, `app/colaboradores/services/desligamento.py:109`, `app/folha/tests/test_rescisao.py:49`, `app/folha/tests/test_rescisao.py:286`, `app/folha/tests/test_rescisao.py:321`.
-
-### 6. Batidas e fuso
-
-O pareador individual e o lote leem `batidas_apuraveis`, que exclui retratadas e aplica `timestamp__lte` quando recebe teto. O PDF usa `timezone.localtime`. O drawer renderiza `H:i` no fuso configurado, e o teste cobra 11h/19h UTC como 08h/16h. `app/ponto/turnos.py:1868`, `app/ponto/turnos.py:2957`, `app/ponto/turnos.py:3103`, `app/relatorios/pdf_espelho.py:575`, `app/templates/folha/_rescisao_posicao.html:47`, `app/config/settings/base.py:94`, `app/folha/tests/test_rescisao.py:186`.
-
-**Bloqueio de exibição.** A coluna «Batidas» do drawer recebe a lista já filtrada para apuração, e o Preview desenha as mesmas marcas. Uma retratada desaparece da exibição. L-025 manda excluí-la do pareamento e preservá-la na apresentação da marcação. O teste novo usa a porta dublada e verifica a entrada do pareador. Falta o caso com uma retratada real visível no drawer e ausente da apuração. `app/docs/LEIS.md:76`, `app/ponto/services/espelho.py:1017`, `app/ponto/services/espelho.py:1271`, `app/ponto/services/espelho.py:736`, `app/templates/folha/_rescisao_posicao.html:47`, `app/relatorios/pdf_espelho.py:567`, `app/folha/tests/test_rescisao.py:219`.
-
-### 7. RED e prontidão
-
-- **M1** morde o isolamento do modo padrão. O recorte idêntico do avulso passa a receber a lavratura e o teste unitário detecta a consulta indevida. **M2 do anexo** morde a publicação do rótulo em recorte parcial, com e sem lavratura. O **M2 do laudo do construtor** é outra mutação, de chamada incondicional do aplicador, e o teste com spy cobre essa chamada. **M3** morde a ligação entre origem e comportamento, com falhas nas duas integrações e também no selo textual. As mortes 2/2/3 são as reportadas no anexo. Reprodução independente **[nao verificado]**. `app/relatorios/cartao_pela_celula.py:330`, `app/relatorios/cartao_pela_celula.py:337`, `app/relatorios/cartao_pela_celula.py:339`, `app/relatorios/tests/test_lavratura_parcial.py:25`, `app/relatorios/tests/test_lavratura_parcial.py:34`, `app/relatorios/pdf_espelho.py:324`, `app/relatorios/tests/test_falta_um_significado.py:177`, `app/folha/tests/test_rescisao.py:137`.
-- Faltam casos integrados nas bordas de 20/21 e ano novo, no teto quando `D > ontem` com o coletor real, no fechamento sem lavratura, no saldo na data, na retratada exibida e na trilha O58 do lote. A borda testada no serviço usa corte 16. O teste de hoje/futuro dubla o coletor e o de histórico cobre apenas emissões rescisórias. `app/folha/tests/test_rescisao_periodo.py:23`, `app/folha/tests/test_rescisao.py:137`, `app/folha/tests/test_rescisao.py:219`, `app/folha/tests/test_rescisao.py:233`, `app/folha/tests/test_rescisao.py:249`, `app/relatorios/services.py:271`.
-- Rodei quatro testes puros de período e guarda, todos verdes. A inteira fornecida reporta 19.000 testes, zero `FAIL`, 15 `ERROR` atribuídos a `CronNaoCabe` e selo de performance verde. Isso documenta a rodada fornecida. Inteira verde, matriz RED completa contra a base, novo opus final, recibo da migration e smoke **[nao verificado]**. `app/folha/tests/test_rescisao_periodo.py:11`, `app/relatorios/tests/test_lavratura_parcial.py:25`, `app/core/tests/test_selo_performance.py:409`, `.claude/skills/cura-e-selos/SKILL.md:44`, `app/docs/LEIS.md:147`.
-
-### 8. Efeitos, relógio e arquivos protegidos
-
-- Os GETs novos consultam drawer, lista, posição, histórico ou PDF já salvo. O fechamento usado pela posição entra com `somente_leitura=True`. Emitir a prévia é POST e insere um registro. GET no endpoint de emissão recebe 405 no teste, e reabrir o arquivo recupera os bytes persistidos. Captura SQL provando zero escrita em todas as tabelas **[nao verificado]**. `app/folha/views_rescisao.py:19`, `app/folha/views_rescisao.py:43`, `app/folha/views_rescisao.py:74`, `app/folha/views_rescisao.py:89`, `app/ponto/services/fechamento.py:1939`, `app/relatorios/pdf_base.py:92`, `app/folha/tests/test_rescisao.py:249`.
-- Zero `try/except` novo no diff fornecido. Os testes novos usam instante fixo. A emissão usa `localdate()` na guarda e lê `now()` de novo no renderizador. O `date.today()` do avulso e seu tratamento de exceções já existiam. A lacuna do saldo é explícita no drawer, sem substituição pelo valor mensal. `app/folha/views_rescisao.py:74`, `app/relatorios/pdf_espelho.py:747`, `bdb99948b:app/relatorios/views.py:1129`, `app/folha/tests/test_rescisao.py:27`, `app/relatorios/tests/test_lavratura_parcial.py:15`, `app/templates/folha/_rescisao_posicao.html:34`.
-- O diff fornecido tem `app/relatorios/models.py` e a migration O58. Zero caminho de `models/`, `crons.py`, `.claude/` ou da lista `JUIZ-FECHADA`. A alteração no selo de composição do pareador está em `app/core/tests/`, fora da lista fechada. `app/relatorios/models.py:18`, `app/relatorios/migrations/0003_registro_pdf_livre.py:7`, `app/core/tests/test_medida_turno_do_par.py:151`, `bin/codex_pergunta.sh:283`, `bin/codex_pergunta.sh:293`.
-
-_10602 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10603 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
