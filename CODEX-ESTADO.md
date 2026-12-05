@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 08:18** · publicado em **05/12/2026 08:24** (UTC-3)
+> Ultima resposta processada: **05/12/2026 08:26** · publicado em **05/12/2026 08:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 08:26 · sessao 1ef2f3735200 · UI-RESCISAO · construtor · origem=Code
+
+Apliquei as três correções do c1n na cópia do hash `566e62302` e entreguei o [resumo com o censo de leitores](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:1) e a [mensagem LEI-AKITA](/home/ronald/wt-codex-ui-rescisao-001531/app/msg_c1n.txt:4). O dia civil chega à grade e ao turno vivo. O Card 4 leva o instante validado até a geração do PDF livre, inclusive no lote. O turno vivo consulta `batidas_apuraveis`, e o fechamento com apenas ajuste mensal publica `sem_lavratura` no drawer e no PDF. [Resumo das correções](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:4)
+
+**Mutantes para `red_c1n`**
+
+1. **M1** — tornar a conversão do dia incondicional no coletor. Os testes de relógio devem acusar a segunda conversão. [Mutante e testes](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:17) [nao verificado]
+2. **M2** — restaurar a consulta manual no carregador do turno vivo. O teste deve encontrar no pareador a marca recusada pela porta por PK. [Mutante e teste](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:18) [nao verificado]
+3. **M3** — voltar a detectar lavratura a partir de qualquer linha mensal. O ajuste isolado deve fazer o teste receber `sem apuracao ainda` onde espera `sem_lavratura`. [Mutante e teste](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:19) [nao verificado]
+
+A execução sem Django registrou **`Ran 51 tests` · `OK`**. A suíte solicitada parou no import de `django.core`, antes de iniciar os testes. A execução integrada dos REDs e a certificação pelo Code e pelo opus ficam **[nao verificado]**. [Comandos e resultados](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:36) [nao verificado]
 
 ## 05/12 08:18 · sessao 3519c1796324 · SUITE-POR-IMPACTO · verificador · origem=Code
 
@@ -549,19 +561,4 @@ Terminei a c11 na cópia. O mesmo supra-juiz decide os fechos por cobrança inde
 
 A rodada E4A encontrou um erro de importação de `django.db` no H2. A suíte ORM e os efeitos em produção ficam [nao verificado]. A certificação segue com o Code e o opus verificador. [Testes e pendências](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:111) · [Linha LEI-AKITA](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c11.txt:1) [nao verificado]
 
-## 05/12 04:48 · sessao 21487b9c7886 · CRON-15-PRAZO-1212 · verificador · origem=Code
-
-RESUMO: verde | proximo: Code confere o laudo para o pouso | onde: app/core/tests/test_marca_cron15.py:138  
-leis lidas: LEI-AKITA 1–13 (`CLAUDE.md:8`), RED-CERTO (`.claude/skills/codex-e-agentes/SKILL.md:22`), L-074, L-123 e L-126 (`app/docs/LEIS.md:101`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:147`), cura-e-selos (`.claude/skills/cura-e-selos/SKILL.md:31`), suite-e-pistas (`.claude/skills/suite-e-pistas/SKILL.md:38`).
-
-1. **Bloqueio do ver_c4 curado.** Em memória, `no_prazo()` devolveu `True` a 1 ns, 1 µs, 0,238 µs e 0,477 µs antes da virada de Brasília, e `False` na virada exata e 1 ns depois. A varredura de 2.001 instantes consecutivos em ns também passou. O piso inteiro leva os instantes imediatamente anteriores ao segundo `1797130799` e a virada ao segundo `1797130800`. `fromtimestamp()` recebe esse inteiro. Com `−1 ns`, o piso dá `−1 s`, e a sonda também acertou os dois lados de uma meia-noite de Brasília anterior ao epoch. A variante `int(ns / 1_000_000_000)` reprovou a 1 ns da virada. `app/core/tests/marca_cron15.py:55`, `app/core/tests/marca_cron15.py:59`, `app/core/tests/marca_cron15.py:65`, `app/core/tests/test_marca_cron15.py:125`, `app/core/tests/test_marca_cron15.py:138`.
-
-2. **RED e bloqueios anteriores.** Reexecutei os cinco selos com `unittest.TestCase` no lugar de `SimpleTestCase`. A c5 passou. A conversão da c4 reproduziu três falhas de borda, a 1 ns, 0,238 µs e 0,477 µs. O mutante **11/12** deu 8 falhas, incluindo a igualdade literal e a recusa dos quatro instantes válidos. O **13/12** deu 4, incluindo a igualdade literal e a aceitação indevida da meia-noite. O **`round`** deu 4, todas por recusar instantes ainda válidos. Todos tiveram zero erros. O fuso do ver_c1 segue coberto pelos casos em UTC, Brasília e Tóquio. Retirar o fuso explícito causou 5 falhas. O import fez zero consultas ao relógio, e a mesma instância decorada passou de falha esperada a falha comum na virada. `app/core/tests/test_marca_cron15.py:102`, `app/core/tests/test_marca_cron15.py:104`, `app/core/tests/test_marca_cron15.py:115`, `app/core/tests/test_marca_cron15.py:119`, `app/core/tests/test_marca_cron15.py:138`, `app/core/tests/test_marca_cron15.py:140`.
-
-3. **Escopo e identidade.** Os dois blobs da cópia e os dois da base reconstruída em memória batem com os quatro índices do diff. A única prorrogação é de **04/12 para 12/12/2026 às 23:59**, vinculada a `CRON-15-SOMBRA-CABE` e `SOMBRA-DA-VIRADA`, com novo aval exigido para outra. As mudanças de código tratam da leitura do dia e da avaliação da marca na execução, com seus testes e textos. O censo encontrou exatamente os 15 nomes, e o diff preserva lista, tripwire, corredor, item de fila e os demais leitores. A sonda confirmou que um teste marcado que passa antes do vencimento ainda gera `unexpected success`. Zero `try/except` novos. O SHA da execução coincide com o solicitado no anexo. A identidade Git local do commit e seu parentesco ficam [nao verificado]. `delta.diff:2`, `delta.diff:35`, `delta.diff:40`, `delta.diff:87`, `app/core/tests/marca_cron15.py:8`, `app/core/tests/marca_cron15.py:12`, `app/core/tests/marca_cron15.py:30`, `app/core/tests/marca_cron15.py:79`, `app/core/tests/test_marca_cron15.py:51`, `inteira_resumo.txt:2`, `inteira_resumo.txt:3`.
-
-4. **Leitores coerentes.** `no_prazo()` é o único leitor direto de `hoje_do_prazo()` e aceita data injetada sem consultar o relógio. O descritor e o `install` usam essa mesma decisão. Com crontab fabricado, o `install` preservou a linha a 1 ns da virada, mostrou `2026-12-12` no aviso e propagou `CronNaoCabe` de `sombra.sh` na meia-noite. Os nove testes do render do `install` passaram em memória. O `check` segue pelo render comum, que levantou `CronNaoCabe` com os 5.188 s da cópia. O BACKLOG e os comentários de importação ainda citam 13/11, em texto fora do caminho executável. `app/core/tests/marca_cron15.py:63`, `app/core/tests/marca_cron15.py:82`, `app/core/management/commands/crons.py:49`, `app/core/management/commands/crons.py:97`, `app/core/management/commands/crons.py:119`, `app/core/tests/test_crons_marca_cobre_install.py:94`, `bin/crons.sh:23`, `bin/crons.sh:27`, `app/config/crons_duracao.json:78`, `app/config/crons.py:271`, `app/docs/BACKLOG.md:869`, `app/chamados/tests/test_contract_crons.py:16`, `app/chamados/tests/test_cron_longo_sai_da_medida.py:27`, `app/core/tests/test_contract_crons_duracao_horario.py:11`.
-
-5. **Inteira informada.** `pista3`, job `1205042911_d237a304`, SHA `d237a304609678ef40cfca4d75185bc48d11e5fb` na rota e no ambiente. `Ran 18988 tests in 866.075s`, `OK (skipped=95, expected failures=43)`, `rc=0` e `CronNaoCabe: 0`. A certificação formal e o resultado individual dos 15 ficam [nao verificado]. `inteira_resumo.txt:1`, `inteira_resumo.txt:2`, `inteira_resumo.txt:3`, `inteira_resumo.txt:4`, `inteira_resumo.txt:5`, `inteira_resumo.txt:6`, `inteira_resumo.txt:7`, `bin/pista_certifica.sh:105`, `bin/pista_certifica.sh:114`.
-
-_10608 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10609 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
