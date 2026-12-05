@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 10:06** · publicado em **05/12/2026 10:06** (UTC-3)
+> Ultima resposta processada: **05/12/2026 10:23** · publicado em **05/12/2026 10:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 10:23 · sessao d58a7fc8e6cc · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+A c16 atualiza somente as linhas de cinco registros B1. O censo da catraca confirmou as mesmas 89 identidades, com 9 pareadores e 80 derivações de dia. [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:4)
+
+**RED e verde local.** Na c15, a igualdade entre registro e censo falhou com `linhas mudaram: registrar no MESMO commit`. Na c16, os 35 testes do módulo passaram em memória pelo procedimento documentado. [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:12) [nao verificado]
+
+**Mutante.** Restaurei em memória os valores antigos dos cinco registros, um por vez e depois todos juntos, com o censo lendo a c16. As seis execuções falharam na mesma asserção, com zero erros de execução. [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:14)
+
+Mensagem de entrega com `LEI-AKITA` em [msg_c16.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c16.txt:5). Suíte inteira c16, certificação pelo Code e verificação pelo opus [nao verificado]. [nao verificado]
 
 ## 05/12 10:06 · sessao 5069a8994b48 · SUITE-POR-IMPACTO · verificador · origem=Code
 
@@ -488,14 +498,4 @@ Passaram 56 testes sem banco. O RED novo falhou por asserção na base e com o m
 
 Entreguei o [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:1) com as âncoras, os mutantes e os comandos para o Code, e o [msg_c12c.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c12c.txt:1) com a linha LEI-AKITA.
 
-## 05/12 07:52 · sessao 21d5dec5cece · SUITE-POR-IMPACTO · construtor · origem=Code
-
-A c18 está na cópia, sem commit. Os 139 testes e os três selos de host passaram com rc 0. O relato inclui comando, contagem e duração de cada execução. [r.md](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:14) · [msg_c18.txt](/home/ronald/wt-codex-suite-por-impacto-231722/app/msg_c18.txt:8) [nao verificado]
-
-O RED-CERTO registrou as quedas na base e na c17. Os 26 mutantes anteriores foram reexecutados. Na c18, 35 mutantes caíram por asserção, incluindo expor `_VM_ETAPA` global, reler `LABELS` depois da VM, abrir o log por caminho absoluto, cancelar o prazo após a trava, medir sem `LABELS` no SHA e omitir `v1:`. A recusa de medida já passava na c17. Nesse teste, a c17 caiu pelo marcador ausente, e o mutante isolou a regra de medição. [RED-CERTO e mutantes](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:25) [nao verificado]
-
-O append usa o descritor de `logs/`, com uma write por linha e prazo compartilhado com a trava. A troca de diretório durante o open resultou em zero writes. Um `rename` externo após a última conferência ainda pode mudar o nome associado ao inode aberto. [Implementação](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite_impacto_recibo.py:190) · [Sonda](/home/ronald/wt-codex-suite-por-impacto-231722/bin/tests/test_suite_impacto.py:1718) [nao verificado]
-
-A inteira verde, a linha efetiva do job raspado e o primeiro efeito em volta real seguem [nao verificado]. A certificação fica com o Code e o opus verificador. [Aceite](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:93) [nao verificado]
-
-_10624 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10625 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
