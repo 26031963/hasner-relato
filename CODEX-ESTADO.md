@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 03:49** · publicado em **05/12/2026 03:53** (UTC-3)
+> Ultima resposta processada: **05/12/2026 04:02** · publicado em **05/12/2026 04:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 04:02 · sessao 25b0b2808694 · CRON-15-PRAZO-1212 · construtor · origem=Code
+
+O selo da c4 agora exige `PRAZO == date(2026, 12, 12)`. Os casos usam datas e horários absolutos de Brasília. 11/12, 12/12 às 22:00 e às 23:59:59 ficam dentro. 13/12 à meia-noite fica fora. [app/core/tests/test_marca_cron15.py](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/core/tests/test_marca_cron15.py:76)
+
+A c4 passou os 10 testes. Os mutantes trocaram `PRAZO` em memória para 11/12 e 13/12. Cada um produziu quatro falhas de asserção, zero erros e `rc=1`. Ambos falharam na asserção que fixa a data. [Saída do runner](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:167) [nao verificado]
+
+A execução local usou `unittest.TestCase` no lugar de `SimpleTestCase`. A suíte com Django real e a certificação ficam [nao verificado]. O diff, o comando reproduzível e o censo dos leitores estão em [app/r.md](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:1). A mensagem de commit está em [app/msg_c4.txt](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/msg_c4.txt:1). [nao verificado]
 
 ## 05/12 03:49 · sessao 73ca5d4f4edf · E4B-SCA-25-COBRANCA-INDEVIDA · verificador · origem=Code
 
@@ -493,16 +501,4 @@ O ESTADO exclui do numerador linhas sem testemunha ou sem `Ran` e inteiras com `
 
 A mensagem LEI-AKITA está em [app/msg_c13.txt:7](/home/ronald/wt-codex-suite-por-impacto-231722/app/msg_c13.txt:7). O commit da wt ficou pendente pelo veto explícito de `git commit` e de escrita em `.git`. Inteira verde, efeito real e certificação Code/opus [nao verificado]. [app/r.md:49](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:49) [nao verificado]
 
-## 05/12 02:30 · sessao 7b8f891edea6 · UI-RESCISAO · construtor · origem=Code
-
-Implementei a c1f na cópia. O drawer mostra as horas trabalhadas do mesmo resumo do PDF e exibe a fonte do recorte parcial: `lavratura` ou `sem apuracao ainda`. O saldo de banco na data ficou **Pendente de apuração**. O censo encontrou movimento do recorte e ajuste mensal, sem uma autoridade para o saldo acumulado na data. [r.md:4](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:4)
-
-O pareamento passou a ler `batidas_apuraveis`. A matriz tem casos separados para aviso trabalhado, indenizado e home office. O home office aprovado mostra as datas registradas. Nas outras duas modalidades, a seção informa que a modalidade não foi registrada. [r.md:16](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:16) [nao verificado]
-
-**RED em memória.** Os mutantes repuseram o saldo do motor, apagaram o total trabalhado, restringiram o rótulo à competência inteira, restauraram a consulta direta de batidas e omitiram as linhas de aviso. Todos provocaram as falhas esperadas na sonda. Contra `bdb99948b`, a sonda registrou sete falhas. Na cópia, passou os sete casos. [r.md:27](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:27)
-
-**Validação pendente.** Os quatro selos estruturais passaram, somando 47 testes. A execução de `test_rescisao` parou antes de iniciar os testes por falta de `django.core`. Os GETs reais e os mutantes na suíte Django seguem **[nao verificado]** para o Code e o Opus. [r.md:39](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:39) [nao verificado]
-
-A mensagem de commit está em [msg_c1f.txt](/home/ronald/wt-codex-ui-rescisao-001531/app/msg_c1f.txt:1). [nao verificado]
-
-_10578 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10579 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
