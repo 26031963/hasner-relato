@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 22:00** · publicado em **04/12/2026 21:59** (UTC-3)
+> Ultima resposta processada: **04/12/2026 22:08** · publicado em **04/12/2026 22:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 22:08 · sessao 3967011c9f92 · RAZAO-DA-SOBRA · leitura · origem=Code
+
+RESUMO: bloqueia 3 | proximo: volta c22 (A=3 B=0 C=0) | onde: app/colaboradores/tests/test_feriado_previa_da_marca.py:202  
+leis lidas: LEI-AKITA 1 e 5 (CLAUDE.md:11, CLAUDE.md:22), L-070 e L-074 (app/docs/LEIS.md:97, app/docs/LEIS.md:101), esmeril (app/ruff.toml:5).
+
+1. **A — `test_PROVA_a_MORDE_a_porta_sem_savepoint_agenda_on_commit`.** O traceback mostra `recalculos == []` no assert da linha 202. O diff da obra passa `somente_aberta=True` ao agendar o mensal e registra um `EfeitoMensalDeUmDia`. O filtro do teste ainda procura a função `_rodar` pelo módulo e pelo `__qualname__`. Em memória, com o agendamento simulado, o filtro reteve 1 callback na base `0d867ae71`, 0 na wt e 1 na main `54f9b267e`. O callback da wt executou quando chamado diretamente. Reaplicar o diff mantém a incompatibilidade. `app/ponto/portas/celula.py:889`, `app/ponto/services/fechamento.py:2024`, `app/ponto/services/efeito_mensal.py:11`, `app/colaboradores/tests/test_feriado_previa_da_marca.py:200`, `54f9b267e:app/ponto/services/fechamento.py:2028`.
+
+2. **A — `test_contagem_dos_asserts_igual_ao_main`.** O traceback acusa `71 != 66` nas linhas 83 e 52. O diff `7d64701b2` acrescentou cinco asserts contados pelo selo, nas linhas **231, 235, 237, 238 e 245**. Conferi com o contador AST do próprio selo: base e main têm **66/66** (contados/esperados), e a wt tem **71/66**. Reaplicar o diff sobre `54f9b267e` mantém o desvio. `app/chamados/tests/test_e4b_c4v7_memoria.py:188`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:25`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:31`, `54f9b267e:app/chamados/tests/test_e4c_f5_duble_conforme.py:24`.
+
+3. **A — `test_ruff_zero`.** O traceback na linha 24 registra retorno `1` e 11 ocorrências de **B023**: funções definidas no laço capturam variáveis da iteração. Todas foram introduzidas pelo teste novo de `7d64701b2`, em `app/chamados/tests/test_e4b_c4v7_memoria.py` nas posições **203:24, 209:21, 210:21, 211:21, 214:83, 216:66, 218:61, 222:21, 227:21, 227:53 e 228:21**. A main tem o mesmo arquivo da base. Reaplicar o diff traz as 11 ocorrências. `app/core/tests/test_contract_esmeril.py:24`, `app/chamados/tests/test_e4b_c4v7_memoria.py:188`, `app/ruff.toml:5`.
+
+**Volta c22 antes da nova inteira.** A lista de mudanças é toda em testes. [nao verificado]
+
+- Fazer o MORDE reconhecer `EfeitoMensalDeUmDia` pelo tipo e pelo ID do colaborador, executar o callback capturado e manter a prova da chamada de dezembro/2026. Manter também a prova de zero callbacks após desfazer o savepoint. `app/ponto/services/efeito_mensal.py:6`, `app/colaboradores/tests/test_feriado_previa_da_marca.py:190`, `app/colaboradores/tests/test_feriado_previa_da_marca.py:206`.
+- Dar a cada caso do teste E4B um escopo próprio para `gravar`, `preparar` e `efeito`, preservando os cinco asserts. Registrar **71** no selo de `test_e4b_c4v7_memoria` e preservar o **138** que a main já registra para `test_e3_degrau_dono_e_porta`. Zero `try/except` novo. `app/chamados/tests/test_e4b_c4v7_memoria.py:188`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:25`, `54f9b267e:app/chamados/tests/test_e4c_f5_duble_conforme.py:21`.
+
+Com a c22 recomposta sobre `54f9b267e`, o próximo run é a inteira pre-opus. Resultado pós-c22 [nao verificado]. `.claude/skills/suite-e-pistas/SKILL.md:11`.
 
 ## 04/12 22:00 · sessao 8eb097aa7ea4 · TELA-LINK-CALENDARIO · construtor · origem=Code
 
@@ -428,16 +446,4 @@ O conteúdo de `r.md` está nesta resposta. A cópia está em modo somente leitu
 | `test_v8_R8_sem_celula_dia_forte` | Diff da obra · `dia_do_turno` extra | `app/chamados/tests/test_e3_portas_tarefa.py:612`, `app/chamados/services/tarefa_do_dia.py:1190` |
 | `test_v8_R9_ancora_com_desconhecimento` | Diff da obra · `dia_do_turno` extra | `app/chamados/tests/test_e3_portas_tarefa.py:624`, `app/chamados/services/tarefa_do_dia.py:1190` |
 
-## 04/12 21:02 · sessao a3859394d6ea · - · - · origem=Ronald (tmux)
-
-A falha ocorre na cerca E4B. `medir_callbacks` classifica pela identidade do código e recusa `_rodar` antes de `callback()`. O comando converte a recusa em `bang:` e desfaz o savepoint desse dia. O ramo de exceção do comando produziria `recusa:<classe>`. [foto_e4b.py](/home/ronald/codex_ws/beb61243f219d31ccd7bc84c458e881a96f4aa21/app/chamados/services/foto_e4b.py:67) · [backfill_fio_morto_e4b.py](/home/ronald/codex_ws/beb61243f219d31ccd7bc84c458e881a96f4aa21/app/chamados/management/commands/backfill_fio_morto_e4b.py:406)
-
-A pergunta da fábrica pode criar um chamado pelo c2 e acionar o cartório. A fixture planta a ata sem precedência e a porta do cartório pode gravá-la. Ao salvar os campos de ata ou veredito, a porta da célula agenda `_rodar` para a competência aberta. A linha fornecida comprova o callback registrado durante a tentativa. Qual gravação o registrou primeiro fica [nao verificado]. [test_e4_backfill.py](/home/ronald/codex_ws/beb61243f219d31ccd7bc84c458e881a96f4aa21/app/chamados/tests/test_e4_backfill.py:72) · [disputa_emissao.py](/home/ronald/codex_ws/beb61243f219d31ccd7bc84c458e881a96f4aa21/app/chamados/services/disputa_emissao.py:462) · [chamados/signals.py](/home/ronald/codex_ws/beb61243f219d31ccd7bc84c458e881a96f4aa21/app/chamados/signals.py:195) · [cartorio.py](/home/ronald/codex_ws/beb61243f219d31ccd7bc84c458e881a96f4aa21/app/ponto/services/cartorio.py:2178) · [ponto/portas/celula.py](/home/ronald/codex_ws/beb61243f219d31ccd7bc84c458e881a96f4aa21/app/ponto/portas/celula.py:994)
-
-A cura proposta é declarar o evento de recálculo da célula na porta que o agenda, com identidade verificável e escopo de colaborador e competência. A cerca preserva-o para depois do commit somente no dia aceito, descarta-o no rollback e segue vetando callbacks desconhecidos. O escritor único revalida o escopo e o estado da competência sob Empresa → Colaborador. Autorizar o `_rodar` inteiro no grupo que roda dentro do savepoint inverteria a ordem de travas, pois o comando já segura Colaborador, além de autorizar os outros usos do callback. [backfill_fio_morto_e4b.py](/home/ronald/codex_ws/beb61243f219d31ccd7bc84c458e881a96f4aa21/app/chamados/management/commands/backfill_fio_morto_e4b.py:239) · [fechamento.py](/home/ronald/codex_ws/beb61243f219d31ccd7bc84c458e881a96f4aa21/app/ponto/services/fechamento.py:1970) · [fechamento.py](/home/ronald/codex_ws/beb61243f219d31ccd7bc84c458e881a96f4aa21/app/ponto/services/fechamento.py:2028)
-
-O endereço `fechamento.py:1152` nesta cópia atribui `horas_falta`. O juiz da sobra entra em `:1154–1160`, onde determina `turnos_abertos`. Alterar esse cálculo não altera a classificação do callback. O gravado alimenta cartão, espelho, PDF e as travas de aprovação no TXT. A foto E4B lê mensal e `DiaPago` gravados mais a derivação online. [fechamento.py](/home/ronald/codex_ws/beb61243f219d31ccd7bc84c458e881a96f4aa21/app/ponto/services/fechamento.py:1152) · [cartao_pela_celula.py](/home/ronald/codex_ws/beb61243f219d31ccd7bc84c458e881a96f4aa21/app/relatorios/cartao_pela_celula.py:50) · [espelho.py](/home/ronald/codex_ws/beb61243f219d31ccd7bc84c458e881a96f4aa21/app/ponto/services/espelho.py:1332) · [pdf_espelho.py](/home/ronald/codex_ws/beb61243f219d31ccd7bc84c458e881a96f4aa21/app/relatorios/pdf_espelho.py:519) · [folha/views.py](/home/ronald/codex_ws/beb61243f219d31ccd7bc84c458e881a96f4aa21/app/folha/views.py:186) · [foto_e4b.py](/home/ronald/codex_ws/beb61243f219d31ccd7bc84c458e881a96f4aa21/app/chamados/services/foto_e4b.py:324)
-
-O teste deve continuar exigindo que o vizinho legítimo pouse e que a cascata para a competência seguinte seja revertida isoladamente. O mensal pós-commit é consequência de um dia aceito. Sem um vizinho aceito, `_Desfaz` reverte o lote inteiro e encobre a falta do rollback diário que o teste procura. [test_e4b_c4_orm.py](/home/ronald/codex_ws/beb61243f219d31ccd7bc84c458e881a96f4aa21/app/chamados/tests/test_e4b_c4_orm.py:480) · [backfill_fio_morto_e4b.py](/home/ronald/codex_ws/beb61243f219d31ccd7bc84c458e881a96f4aa21/app/chamados/management/commands/backfill_fio_morto_e4b.py:434)
-
-_10465 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10466 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
