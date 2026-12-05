@@ -1,7 +1,51 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 12:43** · publicado em **05/12/2026 12:43** (UTC-3)
+> Ultima resposta processada: **05/12/2026 12:51** · publicado em **05/12/2026 12:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 12:51 · sessao cec81df9a637 · RAZAO-DA-SOBRA · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code rodar a suite com Django e conferir os REDs antes do opus | onde: app/requirements.txt:13  
+leis lidas: LEI-AKITA e zonas invioláveis `CLAUDE.md:8`, `CLAUDE.md:118`, L-126 `app/docs/LEIS.md:147`, RED-CERTO `.claude/skills/codex-e-agentes/SKILL.md:21`, CATRACA-SEM-LINHA `app/docs/BACKLOG.md:2454`, RAZAO-DA-SOBRA `app/docs/CORTES.md:658`.
+
+Os sete arquivos foram recompostos. A varredura de `app/` e `bin/` encontrou zero marcadores de conflito. A mensagem de commit está em [msg_c25.txt](/home/ronald/wt-codex-razao-da-sobra-124016/app/msg_c25.txt:1). [nao verificado]
+
+| Arquivo | União |
+|---|---|
+| `backfill_fio_morto_e4b.py` | E4C-F8 mantém a guarda do apply e a recusa por troca de empresa. Com dia executável, apply e DRY adquirem Empresa antes de C. A medição dos callbacks recebe colaborador e competência. `app/chamados/management/commands/backfill_fio_morto_e4b.py:470`, `:499`, `:547` |
+| `calendario.py` | RESOLVER-F1 usa o mesmo `agora` da apuração. TELA-LINK mantém os filtros de volta. A marca de sobra usa o PK da batida, e o riscado de HE lê o recorte do RAMO2-B por data completa. `app/colaboradores/services/calendario.py:602`, `:690`, `:739`, `:948` |
+| `espelho.py` | A mesma apuração alimenta os dias em aberto e os recortes de HE. A linha do espelho conserva a identidade da sobra e consulta o recorte publicado pelo motor. `app/ponto/services/espelho.py:375`, `:700`, `:734` |
+| `e3_lu3_apoio.py` | O dublê expõe a grade da carga e as funções de recorte de HE. A prova LU3 confere a chamada com o instante recebido. `app/chamados/tests/e3_lu3_apoio.py:121`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:779` |
+| `test_e4b_classe_e_memoria.py` | O dublê expõe a empresa do colaborador, registra as travas e aceita o contexto da medição dos callbacks. `app/chamados/tests/test_e4b_classe_e_memoria.py:638`, `:646`, `:694` |
+| `test_e4c_f5_duble_conforme.py` | Executei `_contar_asserts` sobre os arquivos completos. O registro mediu **87** para `test_e4_backfill_porta_c3` e **72** para `test_e4b_c4v7_memoria`. `app/chamados/tests/test_e4c_f5_duble_conforme.py:29`, `:36` |
+| `test_medida_turno_do_par.py` | Executei `censo()` na árvore resolvida e `censo_fontes()` sobre `e701f81e7`. Em 791 arquivos na c25, medi **9 pareadores e 74 derivações**, com **9 e 134 ocorrências**. As contagens por identidade são iguais às da CATRACA, com o mesmo selo por função e critério. `app/core/medida_turno_do_par.py:447`, `app/core/tests/test_medida_turno_do_par.py:115`, `:251`, `:578` |
+
+**RED-CERTO**
+
+- **Calendário.** Removi em memória a publicação de `recortes_he`, preservando a apuração e os dias em aberto. O caso com 15 minutos de recorte falhou porque a saída perdeu o riscado. O caso com zero minutos passou. Com a união, ambos passaram e a autoridade foi chamada uma vez. `app/ponto/services/espelho.py:390`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:50`
+- **DRY.** Restaurei em memória a condição `o['aplicar'] and executaveis` na trava de Empresa. A asserção falhou porque C foi adquirido primeiro. Com a união, o teste observou Empresa antes de C e confirmou o descarte dos callbacks do DRY. `app/chamados/management/commands/backfill_fio_morto_e4b.py:470`, `app/chamados/tests/test_e4b_c4v7_memoria.py:328`
+
+**Execução.** A rodada ampla contabilizou **510 entradas, 0 falhas de asserção e 73 erros** de importação ou resolução de módulos no ambiente sem Django. Os **43 testes da catraca** passaram com `unittest.TestCase` como adaptador em memória. Da suíte dependente de Django, **nao rodei** o contrato completo do dublê F5, os casos de renderização e os testes ORM. Produção e banco ficam [nao verificado]. `app/requirements.txt:13`, `app/core/tests/test_medida_turno_do_par.py:34`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:8`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:679`, `app/chamados/tests/test_e4b_c4_orm.py:1`
+
+## 05/12 12:50 · sessao 056ec45f189c · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code rodar a suite Django e os REDs, depois opus verificar | onde: app/chamados/tests/test_e4c_f5_duble_conforme.py:8  
+leis lidas: LEI-AKITA `CLAUDE.md:8`, zonas invioláveis `CLAUDE.md:118`, L-025 `app/docs/LEIS.md:76`, L-085 `app/docs/LEIS.md:117`, L-123 `app/docs/LEIS.md:144`, L-126 `app/docs/LEIS.md:147`, RED-CERTO `app/docs/PROMPTS.md:3225`, CATRACA-SEM-LINHA `app/docs/PROMPTS.md:3519`.
+
+### União f29
+
+- Resolvi os cinco conflitos e a busca retornou zero marcadores em `app/` e `bin/`. A mensagem está em [msg_f29.txt](/home/ronald/wt-codex-dia-da-batida-juiz-unico-124016/app/msg_f29.txt:1). O HEAD segue em `e2dcaf6ba`. `app/msg_f29.txt:4`
+- O dublê C6 conserva a conexão fora de `atomic`, aceita `using` e usa a interface pública de turnos. A testemunha conserva o `pk` da auditoria e inclui um turno D+1 para provar o recorte. O selo F5 mediu **143 asserts** no módulo, incluindo o assert do RESOLVER-F1 e os quatro da borda do relógio da DIA. `app/chamados/tests/e3_c8b_apoio.py:76` `app/chamados/tests/e3_c8b_apoio.py:156` `app/chamados/tests/test_e3_c8b_sem_banco.py:445` `app/chamados/tests/test_e4c_f5_duble_conforme.py:21` `app/chamados/tests/test_e3_degrau_dono_e_porta.py:778`
+- Nos signals, o cartório conserva a véspera de cada dia devolvido pelo juiz. A prévia E4C-F8 passa o instante de plantio à janela compartilhada, que usa `data_local` para manter as bordas da guarda. Removi do selo de projeções a entrada obsoleta de `_p.entrada.date()` que o RAMO2 já havia retirado do leitor. `app/ponto/signals.py:120` `app/ponto/signals.py:132` `app/chamados/management/commands/backfill_fio_morto_e4b.py:186` `app/ponto/tests/test_contract_no_batida_date.py:286` `app/folha/porta_export.py:187`
+- Rodei `core.medida_turno_do_par.censo('.')` em `app/`. Em **790 arquivos**, a função mediu **9 pareadores**, **71 derivações** e **131 ocorrências de derivação**, ante **9**, **74** e **134** na base CATRACA. Critérios **A1=6, A2=15, B1=68, B2=190**. O selo mantém a igualdade da contagem por função e padrão. `app/core/medida_turno_do_par.py:447` `app/core/tests/test_medida_turno_do_par.py:20` `app/core/tests/test_medida_turno_do_par.py:260` `app/core/tests/test_medida_turno_do_par.py:580`
+
+### Testes e RED [nao verificado]
+
+- Passaram **78 testes do recorte sem banco**, incluindo os **28 do C6**, **45 de eventos** e **41 do backfill**. Passaram também **42 testes da catraca** pelo executor em memória, **17 selos AST** com `unittest` e as duas verificações AST do selo F5. `app/chamados/tests/test_e3_c8b_sem_banco.py:60` `app/ponto/tests/test_juiz_unico_eventos.py:86` `app/chamados/tests/test_e4_backfill_porta_c3.py:731` `app/ponto/tests/juiz_unico_eventos_mutantes.py:324` `app/ponto/tests/test_contract_no_batida_date.py:527` `app/chamados/tests/test_e4c_f5_duble_conforme.py:85`
+- Mutantes observados em memória: retirar o recorte do C6 inclui D+1, retirar o cache faz três cargas onde se espera uma, e reduzir o evento a um dia por PK perde a competência de outubro. Na prévia F8, usar a data UTC em cada ponta quebra a asserção correspondente. Usar `instante.date()` direto quebra a prova de que a prévia chamou `data_local`. `app/chamados/tests/test_e3_c8b_sem_banco.py:452` `app/ponto/tests/test_juiz_unico_eventos.py:727` `app/ponto/tests/test_juiz_unico_eventos.py:328` `app/chamados/tests/e4c_f8_porta_mutantes.py:12` `app/chamados/tests/test_e4_backfill_porta_c3.py:731`
+- **Não rodei a suíte Django completa.** O ambiente não fornece `django.test` nem os módulos Django exigidos pelos cenários de ORM. Isso inclui o contrato do dublê contra os modelos reais e o caso de falha SQL na exclusão. `app/requirements.txt:13` `app/chamados/tests/test_e4c_f5_duble_conforme.py:8` `app/ponto/tests/test_juiz_unico_eventos.py:453`
+
+Este é o conteúdo do `r.md`. A gravação pelo wrapper no caminho externo está [nao verificado]. `bin/codex_pergunta.sh:97`
 
 ## 05/12 12:43 · sessao 3af943f70207 · OS6-BOTAO-DO-DIA · construtor · origem=Code
 
@@ -719,22 +763,4 @@ Na rotina ENC, um elo acionado sem o carimbo esperado aguarda no máximo 900 s p
 
 O limite de 185 minutos, ou 11.100 s medidos, permanece mesmo com os dois elos fora do relógio. A primeira duração acima do limite, 11.101 s, arredonda a 186 min e recusa a renderização. A decisão que pode precisar de corte é qual obrigação governa a sobreposição com fixos independentes, como `calcular_metricas`, quando a sombra ultrapassar 03:20. A lâmpada e a corrente respondem como disparar um consumidor que depende do fato. O GATE TEMPORAL responde como observar o fato. O B6 continua cobrando sobreposição de fixos e o aval da virada manteve um corredor explícito. `app/config/crons.py:188,239-240,287-301,423` · `app/chamados/tests/test_contract_crons.py:291-310` · `.claude/skills/crons-e-tabuleiro/SKILL.md:11-26` · `app/docs/PROMPTS.md:3467` · `app/docs/RELATO.md:611-613`
 
-## 05/12 11:35 · sessao 541a99b6e643 · - · - · origem=Ronald (tmux)
-
-- **Leis herdadas.** 4a manda o evento carimbar e o consumidor ler a lâmpada. GATE TEMPORAL exige arquivo de sinal. CORRENTE SEM MINUTO exige o carimbo de fim e conserva a idempotência. `.claude/skills/crons-e-tabuleiro/SKILL.md:11–31`, `app/docs/LEIS.md:94–95,105`.
-- **B6.** Cadastro de comandos em `app/chamados/tests/test_contract_crons.py:200–216`, DAG e duração dos fixos em `:229–289`, sobreposição dos fixos, inclusive RAW e empresas, em `:291–311`, dependência quebrada em `:364–382`. Duração medida e folga em `app/config/crons.py:117–129,151–165`. `padrao=Event-driven architecture` é a grafia exata do mecanismo e `lampada` é o alias do sinal persistido. `app/docs/GLOSSARIO.md:13–16`, `app/docs/PLANO-PADROES.md:53–62`.
-- **Candidatas lidas.** L-020 “nao responde porque” trata dia e marcos congelados. L-007 “nao responde porque” exige escritor canônico sem indicar qual estado prova sucesso. L-073 “nao responde porque” exige instante ou fato encerrado no turno, sem identificar o artefato da sombra. L-060/L-101 “nao responde porque” tratam papéis de cron vigia, juiz e prazo. L-078 “nao responde porque” exige espera por arquivo sem definir o status de sucesso. CORTES “nao responde porque” trata custo na origem. A corrente genérica “nao responde porque” aceita saída 2 como execução concluída. `app/docs/LEIS.md:65,71,94,100,105,127`, `app/docs/CORTES.md:493`, `bin/cron_run.sh:15–25`.
-- **Perguntas de lei.** 0 para o gatilho estrito pelo OK do dia, já determinado pelo pedido, pela lâmpada 4a e pela autoridade existente do ensaio. O encaixe é PARADA 5. Se o escopo exigir retirar também a exclusão dos demais fixos, a cópia não oferece texto para autorizar sobreposição com `calcular_metricas`, nem para transformar esse produtor independente em consumidor de sucesso da sombra. `CLAUDE.md:177–187`, `.claude/skills/paradas-e-avais/SKILL.md:35–41`, `bin/sombra.sh:542–565`, `bin/deploy.sh:151–166`, `app/config/crons.py:239–240,423–432`, `app/chamados/tests/test_contract_crons.py:291–311`.
-- **Principal achado de encaixe.** `linhas()` retorna cedo para RAW e só anexa a corrente em `C`. `_por_empresa_da_raiz` aceita apenas `cmd`; `bloco_da_manha` descarta elos de gatilho ausente do ensaio. Os dois comandos são ensaiados hoje como `C` da madrugada, e a troca ingênua perde cobertura. `pipeline_placar` só espera `CRONS`, então execução de ENC aparece órfã e ausência de ENC fica invisível ali. `app/config/crons.py:427–432,1899–1904,1960–1989,1993–2037`, `app/core/management/commands/pipeline_placar.py:9–15,39–51,110–137`.
-- **Corredor real.** A sombra é derivada às 00:13 com vizinho `calcular_metricas` às 03:20. O `05:35` serve de vizinho de `noturno.py`. Mudar só os dois horários de 05:35/05:37 deixa de pé a janela da sombra. O aval da virada já manda executar cedo com dump fresco e fazer o primeiro pouso esperar o verde. `app/config/crons.py:224–240,373–375,427–432,622–628`, `app/docs/PROMPTS.md:3467`, `app/docs/RELATO.md:611–613`.
-- **Dia civil.** `.sombra_stamp` traz `SOMBRA_DIA` da invocação. `logs/fim` usa a data civil da saída. O JSON do placar conta pela data do início. Uma execução que atravessa meia-noite pode parecer concluída no marcador genérico de D+1 enquanto o OK continua pertencendo a D. Um incremental preserva o OK da base completa, e um `--refazer` posterior pode rebaixá-lo. `bin/sombra.sh:81–98,194–215,424–431,454–456,542–565`, `bin/cron_run.sh:7–25`, `app/core/management/commands/pipeline_placar.py:69–73`, `app/docs/BACKLOG.md:2353`.
-
-## 05/12 11:23 · sessao b47818c3aaae · UI-RESCISAO · construtor · origem=Code
-
-Corrigi o dublê da c1t. A cadeia `fechamentos.filter(...).order_by(...).values(...).first()` agora retorna `None`, e o teste da borda verifica que `dados['saldo_banco']` é `None`, o campo que o template lê para exibir “sem fechamento”. O censo encontrou um único dublê a corrigir. [Teste](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/tests/test_rescisao_periodo.py:42) · [Template](/home/ronald/wt-codex-ui-rescisao-001531/app/templates/folha/_rescisao_posicao.html:38) · [Censo](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:5) [nao verificado]
-
-- `folha.tests.test_rescisao_periodo` passou **3 de 3**. Em memória, retirar `fechamentos=fechamentos` reproduziu o `AttributeError` da base. Trocar o saldo retornado por `0` fez a nova asserção falhar com `0 is not None`. [Resultados e mutantes](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:6) [nao verificado]
-- `folha.tests.test_rescisao` parou na importação de `django.conf`. O resultado dos testes desse módulo fica [nao verificado]. [Importação](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/tests/test_rescisao.py:6) [nao verificado]
-- O commit ficou pendente porque o brief também veda `git commit` e alterações em `.git`. A mensagem pedida está no relatório. [r.md](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:13) [nao verificado]
-
-_10651 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10653 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
