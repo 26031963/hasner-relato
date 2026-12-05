@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 17:01** · publicado em **05/12/2026 17:01** (UTC-3)
+> Ultima resposta processada: **05/12/2026 17:07** · publicado em **05/12/2026 17:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 17:07 · sessao bb81e82b69be · GRADE-FONTE-EM-DADOS · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir os REDs e rodar a suite inteira, seguido do opus verificador | onde: bin/gerar_inventario.py:660  
+leis lidas: LEI-AKITA e cláusula pétrea (`CLAUDE.md:8`, `:22`, `:58`, `:153`, `:239`), L-123 (`app/docs/PLANO-PADROES.md:61`), L-126 (`app/docs/LEIS.md:147`), BRIEF-SEM-EXCEPT e RED-CERTO (`app/docs/PROMPTS.md:2754`, `:3224`), cura-e-selos (`.claude/skills/cura-e-selos/SKILL.md:31`) e raias-e-pouso (`.claude/skills/raias-e-pouso/SKILL.md:28`).
+
+O reuso avulso com emissão válida e mesmo deploy agora **recusa o pedido de cópia com código 75** e informa que a cópia exige nova emissão. Escolhi a opção mais restritiva. Na c22b, o teste reproduziu código 0 com zero arquivos na cópia, seguido de `--check --copia-da-rodada` com código 75 por falta do manifesto. `bin/gerar_inventario.py:655`, `bin/gerar_inventario.py:660`, `bin/tests/test_grade_fonte_em_dados.py:884`
+
+O teste de `lista.md` força a escrita de `donos ESTRUTURA: 999` após a raspagem e exige código diferente de zero com `inventário divergente após raspagem: lista.md`. Passou na c22b intacta, que já fazia a releitura. O RED aparece ao retirar essa comparação. `bin/tests/test_grade_publicada.py:1159`, `bin/tests/test_grade_publicada.py:1180`, `bin/gerar_inventario.py:524`
+
+Os **109 testes focados passaram**. As cinco âncoras são únicas, e cada mutante fez falhar seu teste em memória: [nao verificado]
+
+| Mutante | Regra retirada e falha observada |
+|---|---|
+| Média serializada | Exclui `medicao` do SHA-256. A média adulterada passa com código 0 onde o teste exige 1. `app/mut_c23.json:3`, `bin/tests/test_grade_publicada.py:429` |
+| Contagem forçada | Usa a medição da projeção pública como referência. A contagem adulterada passa e o teste falha em `SystemExit not raised`. `app/mut_c23.json:9`, `bin/tests/test_grade_publicada.py:943` |
+| Reuso sem derivação | Remove o retorno após conferir o manifesto. `dados_da_espinha` é chamado uma vez e `derivar.assert_not_called()` falha. `app/mut_c23.json:15`, `bin/tests/test_grade_fonte_em_dados.py:881` |
+| Releitura de `lista.md` | Exclui `lista.md` da comparação dos bytes gravados. O teste falha em `SystemExit not raised`. `app/mut_c23.json:21`, `bin/tests/test_grade_publicada.py:1172` |
+| Reuso avulso com cópia | Remove a recusa. A geração volta a retornar 0 com a cópia vazia, e o `--check` retorna 75. `app/mut_c23.json:27`, `bin/tests/test_grade_fonte_em_dados.py:895` |
+
+A reprodução independente dos dois REDs históricos, a suíte inteira e a certificação pelo Code e pelo opus ficam [nao verificado]. [r.md](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md:16) · [msg_c23.txt](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/msg_c23.txt) · [mut_c23.json](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/mut_c23.json) [nao verificado]
 
 ## 05/12 17:01 · sessao 950c794093a4 · GRADE-FONTE-EM-DADOS · verificador · origem=Code
 
@@ -407,14 +428,4 @@ Os dois módulos foram chamados separadamente por `unittest` e pararam nos impor
 
 O diff contém os dois testes e a mensagem da volta. [msg_c20.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-123246/app/msg_c20.txt:1) [nao verificado]
 
-## 05/12 14:22 · sessao 674b81c9d6ef · GRADE-FONTE-EM-DADOS · construtor · origem=Code
-
-A c21 está na cópia. Entreguei o [relato da volta](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md:1) e a [mensagem com LEI-AKITA](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/msg_c21.txt:1).
-
-1. **ESPINHA-E.** Na c20, forçar `campos sem prova: id 7` só na raspagem retornava 0, e o reuso derivava a ESPINHA-E antes de conferir a emissão. A c21 lê a medição privada gravada, retém a divergência com código 1 e confere o manifesto antes de derivar no mesmo deploy. Os testes reprovaram os mutantes que removem a comparação, recalculam na projeção pública ou antecipam a derivação no reuso. [Conferência](/home/ronald/wt-codex-grade-fonte-em-dados-131136/bin/gerar_inventario.py:517) · [RED da raspagem](/home/ronald/wt-codex-grade-fonte-em-dados-131136/bin/tests/test_grade_publicada.py:922) · [RED do reuso](/home/ronald/wt-codex-grade-fonte-em-dados-131136/bin/tests/test_grade_fonte_em_dados.py:876) [nao verificado]
-2. **Placar.** A c20 já incluía `medicao` no SHA. O novo teste troca só `100.0` por `7.0` no JSON, preservando a identidade e o SHA entregue. O mutante que exclui `medicao` do SHA publicou `7.0` com `100.0` no privado e falhou na asserção do código de saída. [SHA da tomada](/home/ronald/wt-codex-grade-fonte-em-dados-131136/bin/placar_grade.py:350) · [RED da medição](/home/ronald/wt-codex-grade-fonte-em-dados-131136/bin/tests/test_grade_publicada.py:429) [nao verificado]
-3. **Asserções restauradas.** O teste exige o separador após os cinco argumentos, `assertRaises(SystemExit)` e código 0 no caso nominal. Remover o separador, retirar `sys.exit` ou retornar 1 fez falhar a asserção correspondente. [Separador](/home/ronald/wt-codex-grade-fonte-em-dados-131136/bin/tests/test_grade_publicada.py:801) · [Saída do publicador](/home/ronald/wt-codex-grade-fonte-em-dados-131136/bin/tests/test_grade_publicada.py:843) [nao verificado]
-
-Os **107 testes** dos dois módulos e o selo do Placar passaram com Git simulado nas provas Python. Suíte inteira, certificação pelo Code, verificação opus e efeito em produção [nao verificado]. [Execução local](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md:19) [nao verificado]
-
-_10698 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10699 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
