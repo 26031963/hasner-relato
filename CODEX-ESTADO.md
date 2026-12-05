@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 18:57** · publicado em **05/12/2026 18:58** (UTC-3)
+> Ultima resposta processada: **05/12/2026 19:06** · publicado em **05/12/2026 19:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 19:06 · sessao 034b2d8664b5 · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
+
+RESUMO: verde 5 | proximo: commit pela porta e verificacao pelo Code | onde: app/core/tests/test_crons_na_documentacao.py:64
+leis lidas: L-001 a L-005 (app/docs/LEIS.md:59), L-123 (app/docs/LEIS.md:144), L-126 (app/docs/LEIS.md:147) e RED-CERTO (app/docs/PROMPTS.md:3225)
+
+Corrigi os cinco horários divergentes, incluí os dois disparos semanais e atualizei o fim da segunda faixa para 08:02. Conferi as 58 linhas de horário da consulta contra 72 linhas do render. A conferência incluiu a entrada de domingo, cujo dia vem antes da hora para se adequar ao formato aceito pelo teste existente. [app/docs/CRONS.md:65] [app/docs/CRONS.md:73] [app/docs/CRONS.md:88] [app/config/crons.py:2065] [app/core/tests/test_crons_na_documentacao.py:66] [nao verificado]
+
+O recorte `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest core.tests.test_crons_na_documentacao` reproduziu as cinco falhas antes da edição. Depois, os cinco testes passaram, com `rc=0`. [app/core/tests/test_crons_na_documentacao.py:38] [nao verificado]
+
+Cada mutante restaurou em memória um horário antigo e provocou uma falha no subteste correspondente. Usei 07:48 para `alertar_justificativas_sla`, 07:49 para `alertar_retornos`, 07:50 para `alertar_ferias_vencendo`, 07:51 para `pautas_de_ferias` e 07:53 para `vigiar_familia_ausencia`. [app/core/tests/test_crons_na_documentacao.py:75] [app/docs/CRONS.md:91]
+
+A mensagem com a linha `LEI-AKITA` está pronta para o commit pela porta. [msg_c7w.txt](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-173339/app/msg_c7w.txt:1) [bin/codex_pergunta.sh:618] [nao verificado]
+
+## 05/12 19:03 · sessao aabe808c752c · RAZAO-DA-SOBRA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code resolver o caminho da mensagem e certificar a c33 | onde: bin/tests/test_alarme_conta_fato.sh:60  
+leis lidas: LEI-AKITA 1, 2, 5, 6, 8, 9 e 10 (`CLAUDE.md:11`), L-105 e L-126 (`app/docs/LEIS.md:131`, `app/docs/LEIS.md:147`).
+
+O selo monta seu próprio estado com `mktemp` e chama o alarme real com `--estado DIRETORIO`. A comparação duplicada em Python saiu do selo. Sem argumento, o alarme continua lendo `/home/ronald/saas-hasner/.esteira` e importando o vigia de `/home/ronald/saas-hasner/app`. Conferi os dois caminhos passados ao Python e redirecionei a leitura para a cópia durante o ensaio local. [Selo](/home/ronald/wt-codex-razao-da-sobra-185748/bin/tests/test_alarme_conta_fato.sh:34) · [Alarme](/home/ronald/wt-codex-razao-da-sobra-185748/bin/alarme_sem_fatia.sh:38)
+
+- **RED na base, código de saída `1`.** Na cópia sem `.esteira/`, o alarme retornou `?` e o selo acusou `o alarme nao devolveu numero`. No ensaio local, redirecionei o caminho absoluto da base em memória. A execução original da c32 registrou a mesma falha. [Registro da c32](/home/ronald/saas-hasner/logs/RAZAO-DA-SOBRA/c32_red/suite.log:2)
+- **Verde com o patch, código de saída `0`.** O carimbo `rc=0` de três horas retornou `180`. O carimbo `rc=1` e a reimpressão sem carimbo retornaram `?`. [Asserções](/home/ronald/wt-codex-razao-da-sobra-185748/bin/tests/test_alarme_conta_fato.sh:60) [nao verificado]
+- **Mutantes, código de saída `1` em cada ensaio.** Forcei o alarme a devolver `?` sempre, e o selo rejeitou o caso `rc=0`. Em ensaios separados, deixei `rc=1` contar como sucesso e fiz um pacote sem carimbo contar como fatia. Cada alteração derrubou a asserção correspondente. [Filtro do alarme](/home/ronald/wt-codex-razao-da-sobra-185748/bin/alarme_sem_fatia.sh:64) · [Asserções](/home/ronald/wt-codex-razao-da-sobra-185748/bin/tests/test_alarme_conta_fato.sh:60)
+
+A mensagem ficou em `bin/msg_c33.txt`, fora do índice, conforme o brief. A porta encadeada exige `app/msg_c33.txt`, mas o brief da c33 proíbe escrever em `app/`. Esse conflito impede o commit automático nesta configuração. Suíte inteira e certificação pelo Code e pelo Opus [nao verificado]. [Mensagem](/home/ronald/wt-codex-razao-da-sobra-185748/bin/msg_c33.txt:1) · [Brief](/home/ronald/saas-hasner/logs/RAZAO-DA-SOBRA/c33/q.md:8) · [Porta](/home/ronald/wt-codex-razao-da-sobra-185748/bin/codex_pergunta.sh:620)
 
 ## 05/12 18:57 · sessao 8f16269456e3 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
 
@@ -479,37 +505,4 @@ A regressão falhou antes da cura e passou depois. O mutante que restaura `dow =
 
 No recorte local, **27 testes Python passaram**, e só o B6 da agenda falhou pelas colisões do censo. Os **6 testes de host passaram**. Nove métodos que dependem de Django ficaram [nao verificado], pois `django.core` e `django.test` estão indisponíveis no ambiente. A lista dos selos e os resultados por arquivo estão em [r.md](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-173339/app/r.md:55). [nao verificado]
 
-## 05/12 18:05 · sessao 18b230b7fc22 · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · construtor · origem=Code
-
-**Volta bloqueada.** Toquei temporariamente o selo geral antes de confirmar que ele é protegido pelo conteúdo. Restaurei o arquivo byte a byte ao HEAD. A regra do brief determina o descarte da volta nesse caso. [Registro em r.md](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-175035/app/r.md:40)
-
-OBRA PARADA e FIM DA OBRA passaram a compartilhar uma única leitura de `pousos()`. O leitor reconhece a grafia `Pouso` dos dois commits citados. `cabecas()` segue consultando o BACKLOG para escolher o primeiro item aberto de cada raia. [Fonte compartilhada](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-175035/bin/rc_sem_colher.py:731) · [Cabeças das raias](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-175035/bin/rc_sem_colher.py:539) [nao verificado]
-
-Na reprodução com o HEAD real da cópia, `SMOKE-CHROMIUM-ENCERRA-0` e `VAO-DA-JORNADA-JUIZ` saíram em **OBRA PARADA**, com `rc 3`. A retomada em produção fica [nao verificado]. O censo listou **46 obras** com pouso vigente e linha aberta no BACKLOG. [Reprodução](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-175035/app/r.md:12) · [Censo](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-175035/app/r.md:42) [nao verificado]
-
-- `PYTHONDONTWRITEBYTECODE=1 bash bin/tests/test_rc_sem_colher_trava_vencida.sh` deu **rc 0** após a cura. Na base, `--sem-mutantes` deu **rc 1** com cinco vereditos errados. Restaurar a leitura de `_item_fechado()` em cada ramo reproduziu os erros. Restringir a caixa no filtro Git ou no leitor fez `Pouso` sumir, e tratar o revert como pouso ativo fez a parada indevida reaparecer. [RED e mutantes](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-175035/app/r.md:21)
-- `PYTHONDONTWRITEBYTECODE=1 bash tests/test_rc_sem_colher.sh`, a partir de `bin/`, deu **rc 2, quatro falhas** no selo restaurado, com Git de fixture simulado e escrita de bytecode interceptada. As falhas vêm das expectativas e dos mutantes ligados à leitura antiga do BACKLOG. [Comando e diagnóstico](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-175035/app/r.md:34)
-
-A mensagem de commit proposta está no fim do relatório. [Mensagem](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-175035/app/r.md:117) [nao verificado]
-
-## 05/12 17:45 · sessao e4e6faae37d7 · UI-RESCISAO · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: registrar a medicao na fatia TRAVA VENCIDA | onde: bin/rc_sem_colher.py:466  
-leis lidas: LEI-AKITA 8 e 9 (`CLAUDE.md:29`, `CLAUDE.md:31`), RAIAS E POUSO 3 (`CLAUDE.md:197`), ACORDA-SEM-LACO-0412-0700 (`app/docs/PROMPTS.md:3469`), TRAVA-VENCIDA-0512-1306 (`app/docs/PROMPTS.md:3537`).
-
-**A condição suficiente foi `_item_fechado(CATRACA-SEM-LINHA) == False`.** O pouso foi registrado às 16:24, mas a coluna de estado da primeira linha da CATRACA no bloco OBRAS começa com `app/core/tests/test_medida_turno_do_par.py` e as colunas `[2]` e `[3]` não contêm `~~`. Isso derruba o ramo (a). O ramo (c) também falha, pois a trava contém `pouso da` e não cita uma volta. Na medição em memória com as funções reais, `paradas` devolveu `[]` com a UI admitida como viva, sem job, lease ou fim próprio, tanto com a pasta da CATRACA simulada como presente quanto como ausente. `app/docs/RELATO.md:45`, `app/docs/BACKLOG.md:2455`, `bin/hook_stop_fila1.py:65`, `bin/hook_stop_fila1.py:175`, `bin/rc_sem_colher.py:466`, `bin/rc_sem_colher.py:482`, `bin/rc_sem_colher.py:485`.
-
-| Predicado | Valor para o caso |
-|---|---|
-| **Obra viva** | O nome `UI-RESCISAO` passa na regex e não tem prefixo excluído. A pasta `logs/UI-RESCISAO` precisa existir como diretório com mtime `>= agora − 86400 s`. O anexo traz o mtime do **arquivo**, `14:32:13`, então a admissão da pasta na foto fica [nao verificado]. `bin/rc_sem_colher.py:139`, `bin/rc_sem_colher.py:143`, `bin/rc_sem_colher.py:164`, `bin/rc_sem_colher.py:206`, `PROXIMO_ui_rescisao.md:4`. |
-| **`ja` e trava** | `UI-RESCISAO in ja = False` na saída anexada, que lista duas outras obras em `RC SEM COLHER`. Se a UI entrou na foto, `_travada_por` devolve `pouso da CATRACA-SEM-LINHA`. `juiz_agora.txt:1`, `juiz_agora.txt:2`, `PROXIMO_ui_rescisao.md:2`, `bin/rc_sem_colher.py:438`, `bin/rc_sem_colher.py:459`, `bin/rc_sem_colher.py:735`. |
-| **Job ou lease viva** | Job vivo exige um `argv` do `ps` que cite a pasta da obra sob a raiz, ou um caminho relativo com `cwd` nessa raiz. Lease viva exige obter `meta.lock`, ler um JSON de vaga com `obra == UI-RESCISAO` e encontrar o flock da vaga ocupado. Qualquer um corta antes de (a). Os dois valores em produção ficam [nao verificado]. `bin/rc_sem_colher.py:354`, `bin/rc_sem_colher.py:460`, `bin/rc_sem_colher.py:570`, `bin/rc_sem_colher.py:582`, `bin/codex_admissao.py:186`. |
-| **(a) Pouso e (b) caminho** | `_POUSO_RE` casa, `ids = ['CATRACA-SEM-LINHA']`, `ob not in ids = True` e a linha existe. `_item_fechado = False`, então o `all(...)` falha antes de comparar o mtime. O ramo (b) percorre zero caminhos porque houve match de pouso. `bin/rc_sem_colher.py:462`, `bin/rc_sem_colher.py:466`, `bin/rc_sem_colher.py:470`, `bin/rc_sem_colher.py:523`, `app/docs/BACKLOG.md:2455`. |
-| **FIM DA OBRA** | `_fim_no_proximo(UI-RESCISAO) = None`, pois o estado começa com `RED-CERTO`. O outro candidato a fim próprio vem do evento mais novo de `POUSO` ou `RE-POUSO` no `HEAD`, descartado se o evento mais novo for um revert. Esse evento da UI fica [nao verificado]. O corte em (c) exige `mtime(PROXIMO da UI) <= fim[UI-RESCISAO]`. O fim da CATRACA pertence a outro ID, mesmo com o `PROXIMO` dela declarado `POUSADA` às 16:52. `PROXIMO_ui_rescisao.md:1`, `bin/rc_sem_colher.py:306`, `bin/rc_sem_colher.py:320`, `bin/rc_sem_colher.py:337`, `bin/rc_sem_colher.py:349`, `bin/rc_sem_colher.py:477`, `app/docs/RELATO.md:39`. |
-| **(c) Trava vencida** | Se passar pelo corte de fim próprio, a única citação é `(CATRACA-SEM-LINHA, None)`. Pasta ausente pula a citação. Pasta presente dá `vencida = False` porque `not pouso = False`. Com `volta = None`, a busca de volta posterior também fica desativada. Nenhuma linha é acrescentada. `PROXIMO_ui_rescisao.md:2`, `bin/rc_sem_colher.py:479`, `bin/rc_sem_colher.py:482`, `bin/rc_sem_colher.py:485`, `bin/rc_sem_colher.py:495`. |
-
-A saída anexada confirma a omissão nessa chamada. O `rc=3` é explicado pelas duas linhas `RC SEM COLHER`. A presença de filtros adicionais em produção e o estado de cada chamada entre 16:24 e 17:42 ficam [nao verificado]. `juiz_agora.txt:1`, `juiz_agora.txt:2`, `juiz_agora.txt:3`, `bin/rc_sem_colher.py:739`, `bin/rc_sem_colher.py:749`, `bin/rc_sem_colher.py:757`.
-
-**Outras obras hoje.** O mesmo critério omite uma obra que passe pelos filtros iniciais, tenha `pouso da <ID>` como trava, encontre ao menos um alvo sem linha reconhecida como fechada no bloco OBRAS e não tenha nenhuma citação de volta comprovadamente superada. Isso se aplica mesmo quando o pouso do alvo consta no RELATO. Quais outras obras cumprem esse critério hoje fica [nao verificado]. `bin/rc_sem_colher.py:458`, `bin/rc_sem_colher.py:462`, `bin/rc_sem_colher.py:477`, `bin/rc_sem_colher.py:485`.
-
-_10725 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10727 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
