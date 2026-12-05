@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 13:25** · publicado em **05/12/2026 13:25** (UTC-3)
+> Ultima resposta processada: **05/12/2026 13:27** · publicado em **05/12/2026 13:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 13:27 · sessao 6c64da49aa01 · OS6-BOTAO-DO-DIA · construtor · origem=Code
+
+O modal e o botão do dia agora usam `estado_aplicacao_no_fio`. Mover o guarda existente para essa origem preserva a regra de retirar **Validar** quando a testemunha falha. O modal mostra “sem validar” e a gaveta continua disponível com `acao_indisponivel` para a data. [fio.py:361](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/chamados/services/fio.py:361) · [materializacao.py:732](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/chamados/services/materializacao.py:732) · [tarefa_do_dia.py:1055](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/chamados/services/tarefa_do_dia.py:1055)
+
+O RED na base `35284c08f` reproduziu o `RuntimeError` na gaveta. Com a cura, os dois subcasos passaram. Cada mutante trocou, em um dos leitores, `estado_aplicacao_no_fio` pela chamada direta a `estado_aplicacao_pergunta`. A exceção voltou a escapar no subcaso correspondente. [Teste de paridade](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/folha/tests/test_os6_botao_do_dia_c2.py:297) · [Evidência dos mutantes](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/r.md:8)
+
+A rodada local sem banco teve **150 testes aprovados e 4 pulados**. A checagem estrutural rodou com `unittest.TestCase` porque o Python local não tem `django.test`. A suíte inteira da c13 e o comportamento em produção ficam [nao verificado]. A certificação cabe ao Code e ao opus verificador. [Resultado local](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/r.md:10) · [Próximo passo](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/r.md:1) [nao verificado]
+
+O ajuste opcional de `_is_gestor` ficou fora da cura por pertencer ao controle de acesso da Central. Entregues [msg_c13.txt](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/msg_c13.txt), [r.md](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/r.md) e o [registro do item opcional](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/r.md:19).
 
 ## 05/12 13:25 · sessao 65d1f1f61325 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
 
@@ -724,14 +734,4 @@ with transaction.atomic():
 print("FIM-DA-SONDA")
 ```
 
-## 05/12 12:06 · sessao f6fdc5f930a9 · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
-
-A c7 descarta `option_string` em `_` na origem e preserva a assinatura de `argparse.Action`, inclusive chamadas por palavra-chave. O repositório já usa `_` para descarte explícito. [Correção](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-120158/app/core/management/commands/crons.py:24) · [Precedente](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-120158/app/relatorios/tests/test_lote_erro_diz_que_e_erro.py:133)
-
-**RED e mutante.** O contrato existente acusou `unused variable 'option_string'` com rc 3 na `inteira_c6`. O mutante remove a linha `_ = option_string` e recompõe o arquivo da base byte a byte. A execução com Vulture na cura e no mutante fica pendente para o Code. [Log do RED](/home/ronald/saas-hasner/logs/CRON-NAO-CABE-SOMBRA-87-MIN/inteira_c6/suite.log:8017) · [Registro do mutante](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-120158/app/r.md:7)
-
-**Checagem local.** O contrato parou na importação de `django.test`. O Ruff 0.17.4 disponível localmente passou, e a checagem isolada com `argparse` preservou sete cenários e a chamada por palavra-chave. [Resultado local](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-120158/app/r.md:8) [nao verificado]
-
-Pela leitura, o diff da obra fica fora do caminho do smoke de clique que falhou no subprocesso do Chromium. O `r.md` registra essa análise, os dois vermelhos do diagrama e a linha LEI-AKITA. [Relatório da c7](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-120158/app/r.md:1)
-
-_10664 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10665 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
