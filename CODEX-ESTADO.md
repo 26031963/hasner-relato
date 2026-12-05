@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 17:40** · publicado em **05/12/2026 17:43** (UTC-3)
+> Ultima resposta processada: **05/12/2026 17:45** · publicado em **05/12/2026 17:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 17:45 · sessao e4e6faae37d7 · UI-RESCISAO · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: registrar a medicao na fatia TRAVA VENCIDA | onde: bin/rc_sem_colher.py:466  
+leis lidas: LEI-AKITA 8 e 9 (`CLAUDE.md:29`, `CLAUDE.md:31`), RAIAS E POUSO 3 (`CLAUDE.md:197`), ACORDA-SEM-LACO-0412-0700 (`app/docs/PROMPTS.md:3469`), TRAVA-VENCIDA-0512-1306 (`app/docs/PROMPTS.md:3537`).
+
+**A condição suficiente foi `_item_fechado(CATRACA-SEM-LINHA) == False`.** O pouso foi registrado às 16:24, mas a coluna de estado da primeira linha da CATRACA no bloco OBRAS começa com `app/core/tests/test_medida_turno_do_par.py` e as colunas `[2]` e `[3]` não contêm `~~`. Isso derruba o ramo (a). O ramo (c) também falha, pois a trava contém `pouso da` e não cita uma volta. Na medição em memória com as funções reais, `paradas` devolveu `[]` com a UI admitida como viva, sem job, lease ou fim próprio, tanto com a pasta da CATRACA simulada como presente quanto como ausente. `app/docs/RELATO.md:45`, `app/docs/BACKLOG.md:2455`, `bin/hook_stop_fila1.py:65`, `bin/hook_stop_fila1.py:175`, `bin/rc_sem_colher.py:466`, `bin/rc_sem_colher.py:482`, `bin/rc_sem_colher.py:485`.
+
+| Predicado | Valor para o caso |
+|---|---|
+| **Obra viva** | O nome `UI-RESCISAO` passa na regex e não tem prefixo excluído. A pasta `logs/UI-RESCISAO` precisa existir como diretório com mtime `>= agora − 86400 s`. O anexo traz o mtime do **arquivo**, `14:32:13`, então a admissão da pasta na foto fica [nao verificado]. `bin/rc_sem_colher.py:139`, `bin/rc_sem_colher.py:143`, `bin/rc_sem_colher.py:164`, `bin/rc_sem_colher.py:206`, `PROXIMO_ui_rescisao.md:4`. |
+| **`ja` e trava** | `UI-RESCISAO in ja = False` na saída anexada, que lista duas outras obras em `RC SEM COLHER`. Se a UI entrou na foto, `_travada_por` devolve `pouso da CATRACA-SEM-LINHA`. `juiz_agora.txt:1`, `juiz_agora.txt:2`, `PROXIMO_ui_rescisao.md:2`, `bin/rc_sem_colher.py:438`, `bin/rc_sem_colher.py:459`, `bin/rc_sem_colher.py:735`. |
+| **Job ou lease viva** | Job vivo exige um `argv` do `ps` que cite a pasta da obra sob a raiz, ou um caminho relativo com `cwd` nessa raiz. Lease viva exige obter `meta.lock`, ler um JSON de vaga com `obra == UI-RESCISAO` e encontrar o flock da vaga ocupado. Qualquer um corta antes de (a). Os dois valores em produção ficam [nao verificado]. `bin/rc_sem_colher.py:354`, `bin/rc_sem_colher.py:460`, `bin/rc_sem_colher.py:570`, `bin/rc_sem_colher.py:582`, `bin/codex_admissao.py:186`. |
+| **(a) Pouso e (b) caminho** | `_POUSO_RE` casa, `ids = ['CATRACA-SEM-LINHA']`, `ob not in ids = True` e a linha existe. `_item_fechado = False`, então o `all(...)` falha antes de comparar o mtime. O ramo (b) percorre zero caminhos porque houve match de pouso. `bin/rc_sem_colher.py:462`, `bin/rc_sem_colher.py:466`, `bin/rc_sem_colher.py:470`, `bin/rc_sem_colher.py:523`, `app/docs/BACKLOG.md:2455`. |
+| **FIM DA OBRA** | `_fim_no_proximo(UI-RESCISAO) = None`, pois o estado começa com `RED-CERTO`. O outro candidato a fim próprio vem do evento mais novo de `POUSO` ou `RE-POUSO` no `HEAD`, descartado se o evento mais novo for um revert. Esse evento da UI fica [nao verificado]. O corte em (c) exige `mtime(PROXIMO da UI) <= fim[UI-RESCISAO]`. O fim da CATRACA pertence a outro ID, mesmo com o `PROXIMO` dela declarado `POUSADA` às 16:52. `PROXIMO_ui_rescisao.md:1`, `bin/rc_sem_colher.py:306`, `bin/rc_sem_colher.py:320`, `bin/rc_sem_colher.py:337`, `bin/rc_sem_colher.py:349`, `bin/rc_sem_colher.py:477`, `app/docs/RELATO.md:39`. |
+| **(c) Trava vencida** | Se passar pelo corte de fim próprio, a única citação é `(CATRACA-SEM-LINHA, None)`. Pasta ausente pula a citação. Pasta presente dá `vencida = False` porque `not pouso = False`. Com `volta = None`, a busca de volta posterior também fica desativada. Nenhuma linha é acrescentada. `PROXIMO_ui_rescisao.md:2`, `bin/rc_sem_colher.py:479`, `bin/rc_sem_colher.py:482`, `bin/rc_sem_colher.py:485`, `bin/rc_sem_colher.py:495`. |
+
+A saída anexada confirma a omissão nessa chamada. O `rc=3` é explicado pelas duas linhas `RC SEM COLHER`. A presença de filtros adicionais em produção e o estado de cada chamada entre 16:24 e 17:42 ficam [nao verificado]. `juiz_agora.txt:1`, `juiz_agora.txt:2`, `juiz_agora.txt:3`, `bin/rc_sem_colher.py:739`, `bin/rc_sem_colher.py:749`, `bin/rc_sem_colher.py:757`.
+
+**Outras obras hoje.** O mesmo critério omite uma obra que passe pelos filtros iniciais, tenha `pouso da <ID>` como trava, encontre ao menos um alvo sem linha reconhecida como fechada no bloco OBRAS e não tenha nenhuma citação de volta comprovadamente superada. Isso se aplica mesmo quando o pouso do alvo consta no RELATO. Quais outras obras cumprem esse critério hoje fica [nao verificado]. `bin/rc_sem_colher.py:458`, `bin/rc_sem_colher.py:462`, `bin/rc_sem_colher.py:477`, `bin/rc_sem_colher.py:485`.
 
 ## 05/12 17:40 · sessao 6140e8d56440 · RAZAO-DA-SOBRA · construtor · origem=Code
 
@@ -324,88 +344,4 @@ O driver agora trata as rejeições de `Fetch` com e sem recarga e marca o encer
 
 O `unittest` local parou na exigência do binário `node`. O RED-CERTO em subprocesso, a suíte com Chromium e a atribuição da queda da c14 a essa corrida ficam [nao verificado]. O relatório e a mensagem de commit estão na cópia. [Bloqueio local](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/core/tests/test_smoke_feriado_encerramento.py:81) · [r.md](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/r.md:1) · [msg_c15.txt](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/msg_c15.txt:1) [nao verificado]
 
-## 05/12 14:46 · sessao c04acadabf78 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: bloqueia 2 | proximo: corrigir o perimetro do motor e alimentar escalas na chamada direta | onde: app/ponto/motor_calculo_v2.py:628
-leis lidas: DIA-F29-LEI-0512-1325 pelo excerto do pedido, íntegra [nao verificado]. L-085 e L-087 em `app/docs/LEIS.md:117` e `app/docs/LEIS.md:119`. Corte do `!` em `app/docs/BACKLOG.md:1968`.
-
-### 1. Testes do diff [nao verificado]
-
-| Teste completo | Regra provada | [nao verificado]
-|---|---|
-| `ponto.tests.test_flip_auto_relogio.FlipAutoRelogioTest.test_RED_pareador_le_papeis_da_ata_sem_consultar_intervalo_de_hoje` | Publica `08:00 → E` e `17:00 → S` a partir da ata, com zero chamadas a `intervalo_cadastrado`. `app/ponto/tests/test_flip_auto_relogio.py:55–56` |
-| `ponto.tests.test_premarcacao_sem_marcos.PremarcacaoSemMarcosTest.test_RED_ata_recusada_nao_devolve_periodo_ao_tipo_gravado` | A ata que perde a reivindicação fica recusada e seu dia fica sem o período e a entrada de intervalo gerados pelo tipo gravado. `app/ponto/tests/test_premarcacao_sem_marcos.py:124–133` |
-| `ponto.tests.test_premarcacao_sem_marcos.PremarcacaoSemMarcosTest.test_RED_fechamento_julga_a_recusa_uma_vez_com_a_carga_do_lote` | Na fatia do teste, o fechamento julga cada uma das duas atas uma vez com os vínculos do lote, faz zero chamadas a `_escalas_da_ata` e apura 420 minutos. `app/ponto/tests/test_premarcacao_sem_marcos.py:149–158` |
-
-### 2. RED_base
-
-Para reproduzir `7f556d284` com os testes de `6866c2167`, voltar os cinco arquivos de produção. Reconstruí a base em memória pelo inverso do anexo e conferi os hashes abreviados dos cinco arquivos antes e depois. O módulo do relógio rodou diretamente. Os dois REDs de pré-marcação rodaram em memória com dublês de Django e do ORM, pois a importação direta parou em `django.conf`. A execução na suíte Django e o efeito em produção ficam [nao verificado]. `app/ponto/adaptador_motor.py:47`, `app/ponto/juiz_batida.py:162`, `app/ponto/motor_calculo_v2.py:14,628`, `app/ponto/services/fechamento.py:403`, `app/ponto/turnos.py:1578`.
-
-| Teste | Resultado observado na base reconstruída | [nao verificado]
-|---|---|
-| Ata recusada | Cai no `assertEqual` da linha 131. Espera só `24/10 22:00 → 25/10 06:00` e recebe também `25/10 10:00 → 11:00`. A recusa de `25/10` já passa na linha 124. A chave `25/10 10:00` também fica no mapa de intervalos, embora a primeira falha interrompa o teste antes da linha 133. `app/ponto/tests/test_premarcacao_sem_marcos.py:124–133` |
-| Julgamento com a carga do lote | Cai no `assertEqual` da linha 155. Espera `[24/10, 25/10]` e recebe essa sequência três vezes, com seis chamadas `com_intervalo=False`. Foram duas chamadas a `_escalas_da_ata([1])`, contra zero esperado na linha 157. O resultado continuou em 420 minutos. `app/ponto/tests/test_premarcacao_sem_marcos.py:153–158` |
-| Leitura de papéis do relógio | **Passa na base.** O mapa E/S já era publicado sem consultar o intervalo cadastrado. A mudança no teste inclui `_PapeisDaAta` na extração por AST e espiona o juiz real. `app/ponto/tests/test_flip_auto_relogio.py:35–56`, `app/ponto/turnos.py:1634` |
-
-Na base, o fechamento calculava a recusa com as batidas do lote e `_periodos_pelo_marco` voltava a calculá-la com as batidas apuráveis recebidas pelo motor. Havia ainda a chamada que publica os papéis para o pareador. O teste conta as três passagens na sua fatia. Uma divergência de resultado entre universos em múltiplas vigências fica [nao verificado]. `app/ponto/services/fechamento.py:383–405`, `app/ponto/motor_calculo_v2.py:548–550,625–637,2601–2604`.
-
-### 3. Mutantes da regra
-
-Cada `antes` ocorre uma vez na cópia. Os cinco arquivos mutados compilaram e as falhas abaixo foram observadas em memória. `app/ponto/turnos.py:1634,1803`, `app/ponto/adaptador_motor.py:62`, `app/ponto/services/fechamento.py:405,407`.
-
-```json
-{
-  "mutantes": [
-    {
-      "nome": "le_pausa_para_publicar_papeis",
-      "arquivo": "app/ponto/turnos.py",
-      "antes": "r = periodos_do_dia(cel, None, com_intervalo=False, vinculos_por_id=vinculos_por_id)",
-      "depois": "r = periodos_do_dia(cel, None, com_intervalo=True, vinculos_por_id=vinculos_por_id)"
-    },
-    {
-      "nome": "omite_recusa_no_mapa",
-      "arquivo": "app/ponto/turnos.py",
-      "antes": "            out.atas_recusadas.add(_d)\n",
-      "depois": ""
-    },
-    {
-      "nome": "omite_entrada_no_indice_de_recusadas",
-      "arquivo": "app/ponto/adaptador_motor.py",
-      "antes": "periodos.entradas_recusadas.add(e_ts)",
-      "depois": "periodos.entradas_recusadas.discard(e_ts)"
-    },
-    {
-      "nome": "omite_ata_do_ato",
-      "arquivo": "app/ponto/services/fechamento.py",
-      "antes": "ata_do_ato = atas_no_ato(colab.id, papeis, celulas_da_ata)",
-      "depois": "ata_do_ato = nullcontext()"
-    },
-    {
-      "nome": "recarrega_escalas_da_ata",
-      "arquivo": "app/ponto/services/fechamento.py",
-      "antes": "intra_max_s=motor.AUT_INTRA_MAX_S, escalas={colab.id: escalas},",
-      "depois": "intra_max_s=motor.AUT_INTRA_MAX_S, escalas=None,"
-    }
-  ]
-}
-```
-
-| Mutante | Teste que cai | [nao verificado]
-|---|---|
-| `le_pausa_para_publicar_papeis` | `test_RED_pareador_le_papeis_da_ata_sem_consultar_intervalo_de_hoje` recebe uma chamada a `intervalo_cadastrado`, contra zero. `app/ponto/tests/test_flip_auto_relogio.py:56` |
-| `omite_recusa_no_mapa` | `test_RED_ata_recusada_nao_devolve_periodo_ao_tipo_gravado` recebe o período extra `10:00 → 11:00`. Também cai `test_RED_fechamento_julga_a_recusa_uma_vez_com_a_carga_do_lote`, com 660 minutos contra 420. `app/ponto/tests/test_premarcacao_sem_marcos.py:131,158` |
-| `omite_entrada_no_indice_de_recusadas` | `test_RED_ata_recusada_nao_devolve_periodo_ao_tipo_gravado` recebe o período extra `10:00 → 11:00`. `app/ponto/tests/test_premarcacao_sem_marcos.py:131` |
-| `omite_ata_do_ato` | `test_RED_fechamento_julga_a_recusa_uma_vez_com_a_carga_do_lote` registra quatro julgamentos, contra dois. `app/ponto/tests/test_premarcacao_sem_marcos.py:155` |
-| `recarrega_escalas_da_ata` | `test_RED_fechamento_julga_a_recusa_uma_vez_com_a_carga_do_lote` conserva os dois julgamentos e cai pela chamada extra a `_escalas_da_ata([1])`. `app/ponto/tests/test_premarcacao_sem_marcos.py:155–157` |
-
-### 4. MOD
-
-`--only "ponto.tests.test_flip_auto_relogio ponto.tests.test_premarcacao_sem_marcos"`  
-`bin/suite.sh:226`, `app/ponto/tests/test_flip_auto_relogio.py:24`, `app/ponto/tests/test_premarcacao_sem_marcos.py:111,135`.
-
-### 5. Perímetro e `escalas=`
-
-1. **O diff toca o motor fora de 715 e 623.** Na numeração de `6866c2167`, altera o import em `app/ponto/motor_calculo_v2.py:628`, troca o bloco de recusa e filtragem em `app/ponto/motor_calculo_v2.py:631–637` e altera o comentário em `app/ponto/motor_calculo_v2.py:639`. O pulo antigo das linhas 724–725 da base foi removido entre `app/ponto/motor_calculo_v2.py:722` e `app/ponto/motor_calculo_v2.py:723`. As linhas atuais `app/ponto/motor_calculo_v2.py:623,715` ficaram intactas.
-2. **A chamada direta do motor segue sem `escalas=`.** O fechamento fornece a carga e publica o contexto, que o motor reaproveita. Fora desse contexto, se houver ata com geradora, a chamada direta ainda alcança `_escalas_da_ata`. Observei uma chamada no subcaso com geradora do teste direto. A incidência de N+1 em produção fica [nao verificado]. `app/ponto/services/fechamento.py:403–409`, `app/ponto/motor_calculo_v2.py:548–550`, `app/ponto/turnos.py:1544–1549,1578–1596`, `app/ponto/tests/test_premarcacao_sem_marcos.py:93–105`.
-
-_10705 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10706 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
