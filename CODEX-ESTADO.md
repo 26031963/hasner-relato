@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 15:05** · publicado em **05/12/2026 15:07** (UTC-3)
+> Ultima resposta processada: **05/12/2026 15:11** · publicado em **05/12/2026 15:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 15:11 · sessao be6311aafba1 · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
+
+A c7q corrigiu **18 referências de agenda** na origem, incluindo os três achados do laudo. Os textos apontam para `app/docs/CRONS.md`. A janela de backup em `bin/trava.sh` teve apenas os comentários alterados. O censo registra cada ocorrência e por que foi corrigida ou preservada. [Censo em r.md](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/r.md:4)
+
+**RED-CERTO.** Na base `291b849ed`, o selo do app teve 14 falhas e o do host apontou 5 ocorrências. Na cura, os 4 testes do app e o selo do host passaram. Cada mutante restaurou um dos 18 trechos antigos isoladamente. O 19º removeu a linha de `lavrar_previsto_cego` da consulta. Todos retornaram `rc 1`. [Evidências em r.md](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/r.md:54)
+
+A mensagem da volta inclui a linha `LEI-AKITA` e a referência corrigida ao laudo c7p. [msg_c7q.txt](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/msg_c7q.txt:9)
+
+O recorte adicional de testes Django ficou bloqueado pela ausência de `django.conf`. Suite inteira e verificação do opus [nao verificado]. [r.md](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/r.md:60) [nao verificado]
+
+## 05/12 15:09 · sessao 237e73ac26ca · RAZAO-DA-SOBRA · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code rodar suite e RED-CERTO e encaminhar ao opus verificador | onde: app/ponto/services/fechamento.py:697  
+leis lidas: LEI-AKITA 13 (CLAUDE.md:39), L-092 (app/docs/LEIS.md:125), L-126 (app/docs/LEIS.md:147), L-113 (app/docs/LEIS.md:155), L-113 x DINHEIRO 2 (app/docs/LEIS.md:156), DINHEIRO 2 (.claude/skills/dinheiro-e-exportacao/SKILL.md:30), DUAS-RESPOSTAS (app/docs/PROMPTS.md:2036), CODEX-FAZ-TUDO (app/docs/PROMPTS.md:3258), WRAPPER-JA (app/docs/PROMPTS.md:3265), CINCO-RESPOSTAS (app/docs/PROMPTS.md:3500).
+
+**Achado 1.** A reversão com flag grava JSON e auditoria. O escritor mensal emite um `WARNING` com escopo e motivo, sem publicar ao DP os valores pago e devido. A publicação dos dois números existe no fluxo do passivo validado. [app/ponto/management/commands/aplicar_col900.py:186] [app/ponto/services/fechamento.py:697] [app/chamados/services/passivo_validado.py:201] [app/chamados/services/passivo_validado.py:505]
+
+Os testes da 11 agora exigem a restauração do DNA de 07/11, `DiaPago` de 480 para 240 min e mudança no hash mensal. O teste do comando confere JSON e auditoria antes da porta e os dois hashes após os callbacks. O teste existente da 09 já exige a restauração da célula e a preservação do gravado. [app/ponto/tests/test_reverter_regen_recalcula_dinheiro.py:132] [app/ponto/tests/test_reverter_regen_recalcula_dinheiro.py:176] [app/ponto/tests/test_reverter_regen_recalcula_dinheiro.py:211] [app/ponto/tests/test_reverter_regen_recalcula_dinheiro.py:229] [nao verificado]
+
+**37 testes sem banco passaram.** O dublê fornece `django.db.models.Q` à porta real. Remover o dublê em memória reproduziu os três erros de importação. Os casos Django e a certificação RED-CERTO estão [nao verificado]. [app/ponto/tests/test_reverter_exportada_sem_banco.py:482] [app/r.md:13] [app/r.md:18] [nao verificado]
+
+Os quatro mutantes falharam por asserção nos ensaios sem banco:
+
+- **Pular a exportada sem GUARDA.** Reintroduz o salto no callback compartilhado. O ensaio observou zero turno aberto em vez de um. [app/mut_c29.json:3] [app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:197]
+- **Recalcular a 09 guardada.** Apaga a entrada da GUARDA. O ensaio observou um turno aberto em vez de zero. [app/mut_c29.json:9] [app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:206]
+- **Pular a trilha anterior à porta.** Suprime o preparo do JSON e da auditoria. A asserção falhou pela falta do JSON na entrada da porta. [app/mut_c29.json:15] [app/ponto/tests/test_reverter_exportada_sem_banco.py:180]
+- **Fotografar antes dos callbacks.** Conclui a trilha imediatamente. A asserção encontrou o JSON concluído quando ainda deveria estar preparado. [app/mut_c29.json:21] [app/ponto/tests/test_reverter_exportada_sem_banco.py:295]
+
+Arquivos da entrega: [r.md](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:1), [msg_c29.txt](/home/ronald/wt-codex-razao-da-sobra-124016/app/msg_c29.txt:1) e [mut_c29.json](/home/ronald/wt-codex-razao-da-sobra-124016/app/mut_c29.json:1).
 
 ## 05/12 15:05 · sessao 64d50e94cd27 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
 
@@ -341,68 +371,4 @@ O RED de arbitragem cai em `assertCountEqual(codigos_do_dia(), publicado)` para 
 
 Execução integrada e certificação RED-CERTO [nao verificado]. [r.md](/home/ronald/wt-codex-par-pelo-turno-130937/app/r.md:1) · [msg_c2r3.txt](/home/ronald/wt-codex-par-pelo-turno-130937/app/msg_c2r3.txt:1)
 
-## 05/12 14:05 · sessao 9d8fcc8f4b61 · GRADE-FONTE-EM-DADOS · verificador · origem=Code
-
-RESUMO: bloqueia 3 | proximo: fixar a emissão comum na origem e fechar os selos | onde: bin/gerar_inventario.py:479
-leis lidas: LEI-AKITA 1–13, selo de conduta e cláusula pétrea (`CLAUDE.md:8`, `CLAUDE.md:58`, `CLAUDE.md:239`), L-106, L-123, L-126 (`app/docs/LEIS.md:132`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:147`), RED-CERTO e os avais da obra (`app/docs/PROMPTS.md:3225`, `app/docs/PROMPTS.md:3495`, `app/docs/PROMPTS.md:3520`).
-
-### Bloqueios
-
-1. **A testemunha comum ainda falha.** Na c19 intacta, forcei a contagem de `campos sem prova` somente na raspagem. O Markdown privado tinha `id 0`, o público saiu com `id 7`, o JSON ficou idêntico e a publicação retornou `0`. A conferência usa a mesma projeção que recalculou o número. O reaproveitamento no mesmo deploy também deriva a ESPINHA-E antes de conferir a emissão. (`bin/gerar_inventario.py:475`, `bin/gerar_inventario.py:505`, `bin/gerar_inventario.py:552`, `bin/gerar_inventario.py:636`)
-
-   No caminho nominal, o Inventário grava os mesmos cinco arquivos e o manifesto no destino local e na cópia privada. O publicador do RELATO usa essa cópia para `lista.md`, `nascentes.md` e `por_frente.md`, e os dois Placares projetam a medição da tomada. O `--check` avulso confere a emissão local corrente. Depois de uma geração B, a referência privada A só é usada com `--copia-da-rodada`. `RELATO.md` tem entrada própria, e a retenção do Inventário ainda permite publicar o novo Placar com o Inventário anterior. (`bin/gerar_inventario.py:541`, `bin/gerar_inventario.py:656`, `bin/gerar_inventario.py:700`, `bin/placar_grade.py:648`, `bin/placar_grade.py:725`, `bin/tests/test_grade_publicada.py:1061`, `bin/relato.sh:205`, `bin/relato.sh:224`, `bin/relato.sh:231`, `bin/relato.sh:252`)
-2. **Mutante novo vivo, 103/103.** Excluí apenas `medicao` do SHA-256 da tomada. Troquei a média da ESPINHA-E no `PLACAR.dados.json` de `100.0` para `7.0`, preservando o arquivo de identidade e o SHA entregue ao publicador. A c19 intacta retornou `1` e reteve o Placar. O mutante retornou `0` e publicou `7.0` com `100.0` no privado. O RED atual altera `pct` durante a raspagem. Falta um RED que altere só a medição serializada. (`bin/placar_grade.py:350`, `bin/placar_grade.py:379`, `bin/placar_grade.py:632`, `bin/placar_grade.py:648`, `bin/tests/test_grade_publicada.py:413`)
-3. **Três asserções anteriores saíram.** Preservei na comparação por AST os 115 métodos anteriores dos três arquivos de teste do delta. Duas asserções do Placar mantêm o valor esperado com a nova assinatura. Saíram a checagem do separador da etapa anterior, o `assertRaises(SystemExit)` do raspador avulso e a igualdade do seu código de saída a `0`. As três rotinas de teste acompanhavam a etapa que foi incorporada ao publicador. A mudança descumpre a preservação literal pedida. A alteração de ESC-15 é só na etiqueta e aponta para a função chamada pelo teste. (`bin/tests/test_grade_publicada.py:654`, `bin/tests/test_grade_publicada.py:773`, `bin/tests/test_grade_publicada.py:788`, `bin/relato.sh:179`, `app/ponto/tests/test_inventario_escala.py:475`, `app/ponto/tests/test_inventario_escala.py:489`, `app/ponto/services/espelho.py:968`)
-
-### Quatro bloqueios da c18
-
-| Bloqueio | Cura na origem e RED reproduzido na base |
-|---|---|
-| Placar recalculava | A tomada grava a medição antes da raspagem. Na base, `pct=7` só na raspagem deu `7.0` no público e `100.0` no privado. (`bin/placar_grade.py:648`, `bin/placar_grade.py:725`, `bin/tests/test_grade_publicada.py:413`) |
-| `por_frente.md` passava na base | O caso anterior de alteração local continua passando na base. O caso acrescentado adulterou a gravação temporária. A base aceitou com `0` e a c19 reteve após reler os bytes. (`bin/gerar_inventario.py:507`, `bin/gerar_inventario.py:541`, `bin/tests/test_grade_publicada.py:1084`) |
-| Omissão do SHA de `nascentes.md` | A guarda verifica os cinco SHA antes de raspar. Na base, cada adulteração foi retida, mas houve três chamadas de raspagem por caso. Omitir qualquer um dos cinco SHA fez falhar o selo do `--check` e o da publicação. (`bin/gerar_inventario.py:512`, `bin/gerar_inventario.py:524`, `bin/tests/test_grade_publicada.py:1100`) |
-| Reuso de manifesto inválido | O reuso e o `--check` chamam o mesmo validador. A base devolveu `0` tanto para `{}` quanto para um SHA divergente. A c19 recusou ambos e a geração explícita restaurou a emissão. (`bin/gerar_inventario.py:642`, `bin/gerar_inventario.py:700`, `bin/tests/test_grade_fonte_em_dados.py:834`) |
-
-Os seis pares de blobs bateram com os prefixos do delta. Repeti em memória os quatro REDs na base reconstruída, com **9 `AssertionError` e 0 erros**, e as **11 variantes declaradas**, todas mortas por asserção, com **0 erros**. Na c19 intacta, os **103 testes** dos dois módulos passaram com Git simulado. Ajustei o ensaio para devolver `128` no `rev-parse` do caminho sintético depois que a primeira execução registrou sete falhas da própria interceptação. O delta acrescenta **zero `try/except`**, e `bash -n` passou. (`bin/tests/test_grade_publicada.py:91`, `bin/tests/test_grade_publicada.py:413`, `bin/tests/test_grade_publicada.py:1084`, `bin/tests/test_grade_publicada.py:1100`, `bin/tests/test_grade_fonte_em_dados.py:834`, `bin/placar_grade.py:652`, `bin/relato.sh:179`)
-
-### Padrão, mão e pétrea
-
-- A linha `LEI-AKITA` do anexo nomeia **`projecao reconstruivel`**. O diff realiza o padrão nos Placares, que renderizam a partir da tomada, e no par da ESPINHA-E, que sai do mesmo objeto raspado. A recontagem demonstrada acima impede certificar a emissão fixada. (`app/docs/PLANO-PADROES.md:57`, `bin/placar_grade.py:648`, `bin/placar_grade.py:695`, `bin/gerar_inventario.py:490`, `bin/gerar_inventario.py:537`)
-- **Mão dupla no recorte de produção do delta.** Os três caminhos de produção são instrumentação em `bin/`, fora de `ponto/`, `folha/`, célula, export e holerite. Com os seis caminhos, o classificador cru devolve mão única pela etiqueta em `app/ponto/tests/`. Com testes excluídos, devolve mão dupla. O juiz da pétrea liberou **6/6**, incluindo o conteúdo anterior e atual dos dois selos de `bin/tests/`. (`app/ponto/tests/test_inventario_escala.py:475`, `bin/mao_unica.py:199`, `bin/mao_unica.py:220`, `bin/codex_pergunta.sh:285`, `bin/codex_pergunta.sh:293`)
-- A Grade da cópia leu **469 obras**, com **0 recusas** e Markdown idêntico à projeção. O conjunto completo de caminhos desde `3c9f90351`, a vinculação dos blobs aos commits, a íntegra informada de 19.192 testes e o efeito em produção ficam [nao verificado]. O aval mantém a obra descongelada. (`bin/placar_grade.py:455`, `bin/placar_grade.py:524`, `app/docs/PROMPTS.md:3520`)
-
-## 05/12 14:04 · sessao 661ef81cd1cc · PAR-PELO-TURNO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: corrigir a fixture da fabrica real de C12 na classe 18 | onde: app/ponto/tests/test_par_pelo_turno_matriz.py:624  
-leis lidas: PAR V6 (`app/docs/PROMPTS.md:2852`), LEI1-2611 (`app/docs/PROMPTS.md:3025`), Madrugada 4b/4c (`app/docs/RELATO.md:17002–17003`), L-025/L-073/L-084/L-085/L-087/L-088/L-092/L-095/L-097/L-115 (`app/docs/LEIS.md:76,100,113,115–120,125,153`), arbitragem C9/C12 (`app/docs/RELATO.md:19745`), O68b/O95 e B13/B14 (`app/ponto/turnos.py:1029,1106,85–103`).
-
-| classe | estado | motivo certo? | evidencia | conserto |
-|---|---|---|---|---|
-| 01 | FALHA ×3 | Sim | G1/V6. Nos três plantões, o juiz deixa a E aberta e a S órfã em D+1. O esperado é um turno fechado em D com as PKs 101 e 102. `suite_c2r2.log:29,54,79`, `test_par_pelo_turno_matriz.py:99`. | — |
-| 02 | FALHA ×3 | Sim | G3/V6. Os vãos de 734 min, 722 min e 721 min 56 s separam as pontas quando o excesso deveria sinalizar C9 e preservar o par. A asserção que cai é a de geometria. Os segundos estão no timestamp da batida. `suite_c2r2.log:104,129,154`, `test_par_pelo_turno_matriz.py:111–121`. | — |
-| 03 | PASSA | Legítimo | A ata marca as duas PKs do miolo como pausa apesar dos tipos gravados. O teste exige o par externo 101–104, a pausa 102–103 e 660 min de realizado. Capturar o miolo como par de trabalho derrubaria a geometria. `test_par_pelo_turno_matriz.py:123–132`. | — | [nao verificado]
-| 04 | FALHA ×2 | Sim | G2/G3. A ata dá papel S à PK 102 das 07:56, gravada como E. A PK 102 fica órfã em D+1 em vez de fechar a noite, tanto com a saída diurna presente quanto com ela ausente. `suite_c2r2.log:179,204`, `test_par_pelo_turno_matriz.py:140–147`. | — |
-| 05 | FALHA ×1 | Sim | L-087. O juiz devolve um turno 101–104 e absorve as PKs 102 e 103. A ata declara S e nova E, portanto as duas jornadas têm pontas 101–102 e 103–104. `suite_c2r2.log:233`, `test_par_pelo_turno_matriz.py:154–159`. | — |
-| 06 | PASSA | Legítimo | A PK 103, gravada como S, abre a noite pelo papel E da ata. O teste exige que o diurno feche com a própria PK 102 quando presente e permaneça aberto quando ela falta. Também confere o realizado dos pares fechados. `test_par_pelo_turno_matriz.py:168–181`. | — | [nao verificado]
-| 07 | PASSA | Legítimo | Exercita ambos os lados dos limites da Base e do Plantão, o Partido com vão zero e com vão positivo, e a prevalência da pausa declarada pela ata. Confere pontas, PKs internas e realizado. Um limite exclusivo na Base ou no Plantão derrubaria o caso de borda. `test_par_pelo_turno_matriz.py:183–215`. | — |
-| 08 | PASSA | Legítimo | O vão de 6 h separa as jornadas. Cada par conserva o dia da sua E e o seu realizado, 540 e 840 min. Um separador de 11 h nesse cenário juntaria as PKs e cairia na asserção de geometria. `test_par_pelo_turno_matriz.py:217–227`. | — |
-| 09 | FALHA ×1 | Sim | V6/O68b. Com a volta em 26 h + 1 s, o juiz ainda incorpora a PK 103 ao primeiro turno aberto e deixa a PK 104 órfã. A volta deve abrir outro turno, com 101–102 e 103–104 fechados. `suite_c2r2.log:258`, `test_par_pelo_turno_matriz.py:234–248`. | — |
-| 10 | FALHA ×3 | Sim | V6. O juiz separa 12 h + 1 s e 26 h exatas, que deveriam fechar e sinalizar C9. Também fecha 27 h sob um previsto longo, quando deveria preservar E aberta e S órfã. As três falhas são de geometria. `suite_c2r2.log:284,309,334`, `test_par_pelo_turno_matriz.py:251–266`. | — |
-| 11 | FALHA ×2 | Sim | O68b. Com DNA, a PK 104 fica como E solta em vez de fechar posicionalmente 101–104 acima do teto diário. Sem DNA, a passagem fecha 27 h com limite do chamador de 30 h, ultrapassando o máximo absoluto. `suite_c2r2.log:359,387`, `test_par_pelo_turno_matriz.py:280,300`. | — |
-| 12 | FALHA ×2 | Sim | O95. Com fato posterior, a PK 102 já está dentro do turno, mas ele segue aberto com vão de 1.050 min e teto diário de 1.020. Na chamada isolada sem DNA, a passagem fecha 27 h com limite de 30 h. `suite_c2r2.log:412,436`, `test_par_pelo_turno_matriz.py:315,334`, `app/ponto/turnos.py:1170–1188`. | — |
-| 13 | PASSA | Legítimo | Preserva a E sem saída, a S órfã e o piso inclusivo de 60 s. Os subcasos também verificam que O68b e O95 deixam de fechar pares degenerados, inclusive com fato posterior. Trocar `<= 60` por `< 60` derrubaria o caso de 60 s. `test_par_pelo_turno_matriz.py:339–362`, `app/ponto/turnos.py:117–131`. | — |
-| 14 | FALHA ×1 | Sim | LEI1-2611. Sem par na véspera, a S das 06:01 fica órfã em 21/10. A regra pede que a mesma PK 103 permaneça órfã em 20/10. Ela está um minuto além do antigo teto diário da véspera. `suite_c2r2.log:460`, `test_par_pelo_turno_matriz.py:369–374`, `app/ponto/turnos.py:216–231,293–298`. | — |
-| 15 | FALHA ×4 | Sim | L-085. A pausa cabe no vínculo antigo e a saída real em D+2 fica a 25 h 40 min da E. A consulta por PK data a S em D+2, o avulso perde essa S e competência e lote a devolvem órfã. As quatro portas deveriam conservar o turno fechado em D com todas as marcas. `suite_c2r2.log:534,565,589,614`, `test_par_pelo_turno_matriz.py:499–525`. | — |
-| 16 | PASSA | Legítimo | Madrugada 4b. A E aberta de 20/10 fica com sua PK e o par 02:00–10:00 de 21/10 conserva as próprias PKs e 8 h tanto no fechamento quanto em `DiaPago`. Atribuir esse par à véspera ou zerá-lo derrubaria as asserções. `test_par_pelo_turno_matriz.py:540–558`, `app/docs/RELATO.md:17002`. | — |
-| 17 | FALHA ×3 | Sim | Madrugada 4c. Horas e saldo ficam em zero. A divergência é `inconsistencias`, que cai de 1 para 0 na presença de batidas de contexto, tanto com o par normal quanto com e sem fato posterior da O95. O fechamento calcula `sem_movimento` sobre a busca ampliada e usa esse sinal para somar a inconsistência. `suite_c2r2.log:642,674,706`, `test_par_pelo_turno_matriz.py:576,594`, `app/ponto/services/fechamento.py:778–787,1264–1270`, `app/docs/RELATO.md:17003`. | — |
-| 18 | FALHA ×3 | **Parcial. Duas certas e uma errada.** | **Fato bruto:** o juiz separa 07:00–23:01 pelo teto diário, embora deva fechar o par. **Arbitragem:** sobra `C9` quando já há `C12/l084_do_dia` publicado no mesmo colab-dia. **Fábrica real:** `[None] != ['l084_do_dia']` é consequência da fixture com um par só em 11/11. As duas pontas desse par já excedem 3 h. A guarda do par retorna antes do ramo que grava a causa do dia, e `aplicar_tolerancia` pode publicar a L-084 sem `causa`. `suite_c2r2.log:735,763,789`, `test_par_pelo_turno_matriz.py:616,624,652`, `app/ponto/motor_calculo_v2.py:1746–1758,1769–1813,2241–2258`. | Em `test_par_pelo_turno_matriz.py:612–624`, conservar `03:59:59 E` e `22:01 S` em 11/11 e inserir `16:00 S` e `20:01 E`. Em `:616`, esperar os dois pares desse dia pelas respectivas PKs, além do par de C9 em 09/11. Em `:624`, exigir exatamente uma ocorrência de `l084_do_dia` em 11/11 com `causas.count('l084_do_dia') == 1`. O vão de 4 h 01 separa os pares. A primeira S está a 3 h exatas do marco de 19:00, então o primeiro par alcança o julgamento pelas pontas do dia, ambas além de 3 h. Execução da fixture proposta [nao verificado]. |
-| 19 | FALHA ×3 | Sim | V6/L-097. O juiz devolve a E das 07:00 aberta em vez de fechá-la com a S de 01:00. A Gestão devolve lista vazia para a faixa de 300 min nos dois cenários, pendente e recusada. As duas chamadas chegam às asserções de publicação com `erros == 0`, e a consulta da recusa vigente passa antes da última falha. `suite_c2r2.log:812,839,871`, `test_par_pelo_turno_matriz.py:676,684,699–705`. | — |
-| 20 | FALHA ×2 | Sim | L-087. Com a última S, o juiz funde as quatro marcas. Sem ela, mantém um só turno aberto com 101, 102 e 103. A ata exige que a S das 09:05 feche 101–102 e que a E das 09:15 inicie a segunda jornada nos dois casos. `suite_c2r2.log:484,509`, `test_par_pelo_turno_matriz.py:403–409`. | — |
-| 21 | FALHA ×4 | Sim | L-073. Às 06:59:59, a API já publica `turno_aberto=False` e API, tela e PDF já incluem a PK 19 das 07:00. O juiz consultado com `ate=agora` passa nesse mesmo instante. A API usa o relógio congelado na requisição e chama o juiz de geometria sem `ate`. `suite_c2r2.log:903,935,969,1003`, `test_par_pelo_turno_matriz.py:726–743`, `app/api/views.py:1330,1425–1430`, `app/ponto/turnos.py:1868–1872`. | — |
-| 22 | PASSA | Legítimo | A retratada aparece no bruto, a pendente fecha a jornada, a Pauta DP registra pago 7 → devido 8 e o hash do gravado permanece igual. Incluir a retratada na apuração ou excluir a pendente derrubaria a lista de PKs. `test_par_pelo_turno_matriz.py:775–781,797–801`. | — |
-
-O recorte anexado registra **22 testes, 37 FAIL e 0 ERROR**. São **14 classes com falhas pelo motivo certo, 7 passes legítimos e 1 classe mista**, com um subteste que precisa de ajuste. As linhas da matriz na tabela são as da versão com o diff aplicado. `suite_c2r2.log:10–1017`, `wt_c2r2.diff:1`. [nao verificado]
-
-Comando exato da pista e inteiro teor de `dossie_d2.md` §5 [nao verificado].
-
-_10691 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10693 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
