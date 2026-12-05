@@ -1,7 +1,104 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 14:40** · publicado em **05/12/2026 14:43** (UTC-3)
+> Ultima resposta processada: **05/12/2026 14:49** · publicado em **05/12/2026 14:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 14:49 · sessao c81c090e85d5 · OS6-BOTAO-DO-DIA · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code executar o RED, a cura e os mutantes com Node | onde: app/core/tests/test_smoke_feriado_encerramento.py:83  
+leis lidas: L-001, L-002, L-071, L-074, L-123, L-126 e L2 UI. [LEIS.md](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/docs/LEIS.md:59) · [LEIS-UI.md](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/docs/LEIS-UI.md:23)
+
+O driver agora trata as rejeições de `Fetch` com e sem recarga e marca o encerramento antes do `kill()`. Erros de CDP anteriores ao fechamento continuam em `motivo`, inclusive quando chegam na mesma leitura que `pronto`. [Tratamento do pipe](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/core/tests/smoke_feriado_chromium.js:35) · [Veredito e fechamento](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/core/tests/smoke_feriado_chromium.js:129)
+
+**Censo.** O smoke de feriado chama o driver sem `urlRecarga`, inclusive no cenário de exceção. O smoke de ausência usa o mesmo driver com `urlRecarga` nos dois testes de salvar pelo painel. O novo teste usa um pipe simulado. [Feriado](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:561) · [Ausência](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/core/tests/test_smoke_clique_ausencia_efeito.py:152) · [Teste novo](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/core/tests/test_smoke_feriado_encerramento.py:79) [nao verificado]
+
+**RED e mutantes.** Na simulação em V8, a base falhou em 6 de 8 cenários e a cura passou os 8. Restaurar `if (urlRecarga)` em torno do `catch` deixou a rejeição do `SIGTERM` sem tratamento. Restaurar `encerrando = Boolean(urlRecarga)` permitiu escrita após o início do fechamento. Remover o listener de erro do pipe de leitura derrubou os casos de fechamento com erro no pipe. Descartar `vereditoDeFalha` na saída ou esvaziar o `catch` fez o erro de CDP voltar a `motivo: null`. [Teste de fechamento](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/core/tests/test_smoke_feriado_encerramento.py:91) · [Teste de erro CDP](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/core/tests/test_smoke_feriado_encerramento.py:97) · [Resultados por mutante](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/r.md:10) [nao verificado]
+
+O `unittest` local parou na exigência do binário `node`. O RED-CERTO em subprocesso, a suíte com Chromium e a atribuição da queda da c14 a essa corrida ficam [nao verificado]. O relatório e a mensagem de commit estão na cópia. [Bloqueio local](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/core/tests/test_smoke_feriado_encerramento.py:81) · [r.md](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/r.md:1) · [msg_c15.txt](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/msg_c15.txt:1) [nao verificado]
+
+## 05/12 14:46 · sessao c04acadabf78 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: corrigir o perimetro do motor e alimentar escalas na chamada direta | onde: app/ponto/motor_calculo_v2.py:628
+leis lidas: DIA-F29-LEI-0512-1325 pelo excerto do pedido, íntegra [nao verificado]. L-085 e L-087 em `app/docs/LEIS.md:117` e `app/docs/LEIS.md:119`. Corte do `!` em `app/docs/BACKLOG.md:1968`.
+
+### 1. Testes do diff [nao verificado]
+
+| Teste completo | Regra provada | [nao verificado]
+|---|---|
+| `ponto.tests.test_flip_auto_relogio.FlipAutoRelogioTest.test_RED_pareador_le_papeis_da_ata_sem_consultar_intervalo_de_hoje` | Publica `08:00 → E` e `17:00 → S` a partir da ata, com zero chamadas a `intervalo_cadastrado`. `app/ponto/tests/test_flip_auto_relogio.py:55–56` |
+| `ponto.tests.test_premarcacao_sem_marcos.PremarcacaoSemMarcosTest.test_RED_ata_recusada_nao_devolve_periodo_ao_tipo_gravado` | A ata que perde a reivindicação fica recusada e seu dia fica sem o período e a entrada de intervalo gerados pelo tipo gravado. `app/ponto/tests/test_premarcacao_sem_marcos.py:124–133` |
+| `ponto.tests.test_premarcacao_sem_marcos.PremarcacaoSemMarcosTest.test_RED_fechamento_julga_a_recusa_uma_vez_com_a_carga_do_lote` | Na fatia do teste, o fechamento julga cada uma das duas atas uma vez com os vínculos do lote, faz zero chamadas a `_escalas_da_ata` e apura 420 minutos. `app/ponto/tests/test_premarcacao_sem_marcos.py:149–158` |
+
+### 2. RED_base
+
+Para reproduzir `7f556d284` com os testes de `6866c2167`, voltar os cinco arquivos de produção. Reconstruí a base em memória pelo inverso do anexo e conferi os hashes abreviados dos cinco arquivos antes e depois. O módulo do relógio rodou diretamente. Os dois REDs de pré-marcação rodaram em memória com dublês de Django e do ORM, pois a importação direta parou em `django.conf`. A execução na suíte Django e o efeito em produção ficam [nao verificado]. `app/ponto/adaptador_motor.py:47`, `app/ponto/juiz_batida.py:162`, `app/ponto/motor_calculo_v2.py:14,628`, `app/ponto/services/fechamento.py:403`, `app/ponto/turnos.py:1578`.
+
+| Teste | Resultado observado na base reconstruída | [nao verificado]
+|---|---|
+| Ata recusada | Cai no `assertEqual` da linha 131. Espera só `24/10 22:00 → 25/10 06:00` e recebe também `25/10 10:00 → 11:00`. A recusa de `25/10` já passa na linha 124. A chave `25/10 10:00` também fica no mapa de intervalos, embora a primeira falha interrompa o teste antes da linha 133. `app/ponto/tests/test_premarcacao_sem_marcos.py:124–133` |
+| Julgamento com a carga do lote | Cai no `assertEqual` da linha 155. Espera `[24/10, 25/10]` e recebe essa sequência três vezes, com seis chamadas `com_intervalo=False`. Foram duas chamadas a `_escalas_da_ata([1])`, contra zero esperado na linha 157. O resultado continuou em 420 minutos. `app/ponto/tests/test_premarcacao_sem_marcos.py:153–158` |
+| Leitura de papéis do relógio | **Passa na base.** O mapa E/S já era publicado sem consultar o intervalo cadastrado. A mudança no teste inclui `_PapeisDaAta` na extração por AST e espiona o juiz real. `app/ponto/tests/test_flip_auto_relogio.py:35–56`, `app/ponto/turnos.py:1634` |
+
+Na base, o fechamento calculava a recusa com as batidas do lote e `_periodos_pelo_marco` voltava a calculá-la com as batidas apuráveis recebidas pelo motor. Havia ainda a chamada que publica os papéis para o pareador. O teste conta as três passagens na sua fatia. Uma divergência de resultado entre universos em múltiplas vigências fica [nao verificado]. `app/ponto/services/fechamento.py:383–405`, `app/ponto/motor_calculo_v2.py:548–550,625–637,2601–2604`.
+
+### 3. Mutantes da regra
+
+Cada `antes` ocorre uma vez na cópia. Os cinco arquivos mutados compilaram e as falhas abaixo foram observadas em memória. `app/ponto/turnos.py:1634,1803`, `app/ponto/adaptador_motor.py:62`, `app/ponto/services/fechamento.py:405,407`.
+
+```json
+{
+  "mutantes": [
+    {
+      "nome": "le_pausa_para_publicar_papeis",
+      "arquivo": "app/ponto/turnos.py",
+      "antes": "r = periodos_do_dia(cel, None, com_intervalo=False, vinculos_por_id=vinculos_por_id)",
+      "depois": "r = periodos_do_dia(cel, None, com_intervalo=True, vinculos_por_id=vinculos_por_id)"
+    },
+    {
+      "nome": "omite_recusa_no_mapa",
+      "arquivo": "app/ponto/turnos.py",
+      "antes": "            out.atas_recusadas.add(_d)\n",
+      "depois": ""
+    },
+    {
+      "nome": "omite_entrada_no_indice_de_recusadas",
+      "arquivo": "app/ponto/adaptador_motor.py",
+      "antes": "periodos.entradas_recusadas.add(e_ts)",
+      "depois": "periodos.entradas_recusadas.discard(e_ts)"
+    },
+    {
+      "nome": "omite_ata_do_ato",
+      "arquivo": "app/ponto/services/fechamento.py",
+      "antes": "ata_do_ato = atas_no_ato(colab.id, papeis, celulas_da_ata)",
+      "depois": "ata_do_ato = nullcontext()"
+    },
+    {
+      "nome": "recarrega_escalas_da_ata",
+      "arquivo": "app/ponto/services/fechamento.py",
+      "antes": "intra_max_s=motor.AUT_INTRA_MAX_S, escalas={colab.id: escalas},",
+      "depois": "intra_max_s=motor.AUT_INTRA_MAX_S, escalas=None,"
+    }
+  ]
+}
+```
+
+| Mutante | Teste que cai | [nao verificado]
+|---|---|
+| `le_pausa_para_publicar_papeis` | `test_RED_pareador_le_papeis_da_ata_sem_consultar_intervalo_de_hoje` recebe uma chamada a `intervalo_cadastrado`, contra zero. `app/ponto/tests/test_flip_auto_relogio.py:56` |
+| `omite_recusa_no_mapa` | `test_RED_ata_recusada_nao_devolve_periodo_ao_tipo_gravado` recebe o período extra `10:00 → 11:00`. Também cai `test_RED_fechamento_julga_a_recusa_uma_vez_com_a_carga_do_lote`, com 660 minutos contra 420. `app/ponto/tests/test_premarcacao_sem_marcos.py:131,158` |
+| `omite_entrada_no_indice_de_recusadas` | `test_RED_ata_recusada_nao_devolve_periodo_ao_tipo_gravado` recebe o período extra `10:00 → 11:00`. `app/ponto/tests/test_premarcacao_sem_marcos.py:131` |
+| `omite_ata_do_ato` | `test_RED_fechamento_julga_a_recusa_uma_vez_com_a_carga_do_lote` registra quatro julgamentos, contra dois. `app/ponto/tests/test_premarcacao_sem_marcos.py:155` |
+| `recarrega_escalas_da_ata` | `test_RED_fechamento_julga_a_recusa_uma_vez_com_a_carga_do_lote` conserva os dois julgamentos e cai pela chamada extra a `_escalas_da_ata([1])`. `app/ponto/tests/test_premarcacao_sem_marcos.py:155–157` |
+
+### 4. MOD
+
+`--only "ponto.tests.test_flip_auto_relogio ponto.tests.test_premarcacao_sem_marcos"`  
+`bin/suite.sh:226`, `app/ponto/tests/test_flip_auto_relogio.py:24`, `app/ponto/tests/test_premarcacao_sem_marcos.py:111,135`.
+
+### 5. Perímetro e `escalas=`
+
+1. **O diff toca o motor fora de 715 e 623.** Na numeração de `6866c2167`, altera o import em `app/ponto/motor_calculo_v2.py:628`, troca o bloco de recusa e filtragem em `app/ponto/motor_calculo_v2.py:631–637` e altera o comentário em `app/ponto/motor_calculo_v2.py:639`. O pulo antigo das linhas 724–725 da base foi removido entre `app/ponto/motor_calculo_v2.py:722` e `app/ponto/motor_calculo_v2.py:723`. As linhas atuais `app/ponto/motor_calculo_v2.py:623,715` ficaram intactas.
+2. **A chamada direta do motor segue sem `escalas=`.** O fechamento fornece a carga e publica o contexto, que o motor reaproveita. Fora desse contexto, se houver ata com geradora, a chamada direta ainda alcança `_escalas_da_ata`. Observei uma chamada no subcaso com geradora do teste direto. A incidência de N+1 em produção fica [nao verificado]. `app/ponto/services/fechamento.py:403–409`, `app/ponto/motor_calculo_v2.py:548–550`, `app/ponto/turnos.py:1544–1549,1578–1596`, `app/ponto/tests/test_premarcacao_sem_marcos.py:93–105`.
 
 ## 05/12 14:40 · sessao 84fb9027b895 · OS6-BOTAO-DO-DIA · leitura · origem=Code
 
@@ -320,36 +417,4 @@ PYTHONDONTWRITEBYTECODE=1 ../bin/suite.sh --dir /home/ronald/wt-codex-par-pelo-t
 
 O modo seco selecionou o módulo e retornou `rc 0`. A execução real usa SSH e grava uma ref Git ou segue por Docker. O total de erros da c2r2, o verde na main e a morte dos mutantes continuam **[nao verificado]**. [Log do recorte seco](/home/ronald/wt-codex-par-pelo-turno-130937/app/recorte_c2r2_seco.txt:1) · [Rota do wrapper](/home/ronald/wt-codex-par-pelo-turno-130937/bin/suite.sh:367) [nao verificado]
 
-## 05/12 13:38 · sessao 3cdf27a7982b · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code roda a suíte e mede DINHEIRO 1, depois opus final | onde: app/ponto/motor_calculo_v2.py:631  
-leis lidas: L-002 app/docs/LEIS.md:60, L-003 app/docs/LEIS.md:61, L-004 app/docs/LEIS.md:62, L-025 app/docs/LEIS.md:76, L-085 app/docs/LEIS.md:117, L-087 app/docs/LEIS.md:119 e :179, L-126 app/docs/LEIS.md:147, CLAUDE.md:14 e :118
-
-A recusa publicada pela ata exclui do cálculo os períodos e intervalos que o pareamento atribuiu ao dia recusado. A ata vencedora conserva o período da véspera. No fechamento, o lote julga com `escalas=` e publica os papéis e as recusas para o motor da fatia. O teste registrou **6 → 2 leituras de ata**, uma por ata na f30, e **zero** chamadas a `_escalas_da_ata` na f30. `app/ponto/turnos.py:1802`, `app/ponto/adaptador_motor.py:60`, `app/ponto/motor_calculo_v2.py:631`, `app/ponto/services/fechamento.py:403`, `app/ponto/tests/test_premarcacao_sem_marcos.py:155`.
-
-No motor, o diff toca somente as linhas **628, 631–640 e 724–725 do HEAD f29**. O comentário “DUAS PERGUNTAS, DOIS JUIZES” voltou. O nit de `_dentro` exigiria editar o filtro nas linhas 717–720 da f29. `app/ponto/motor_calculo_v2.py:639` e `:716`.
-
-O selo `test_selo_motor_nao_pareia_pelo_tipo_gravado.py` mediu `_dias_partido_fora_do_juiz` em **1 → 1**. Chamando `_periodos_pelo_marco` nos casos declarados pela L-087, a contagem ficou em **3 → 3**: partido, sem célula e ata desalinhada ou aberta. `app/ponto/tests/test_selo_motor_nao_pareia_pelo_tipo_gravado.py:117` e `:124`, `app/ponto/motor_calculo_v2.py:606` e `:679`, `app/docs/LEIS.md:179`.
-
-| Sonda em memória | Resultado |
-|---|---|
-| `F30_MODO=base PYTHONDONTWRITEBYTECODE=1 python3 -B -` | `FAILED (failures=2)`. A f29 conservou o período de 10h a 11h do dia recusado e leu as duas atas três vezes. `app/ponto/tests/test_premarcacao_sem_marcos.py:131` e `:155`. |
-| `F30_MODO=trabalho PYTHONDONTWRITEBYTECODE=1 python3 -B -` | `Ran 75 tests` / `OK`. A catraca de composição, contagem e ocorrências também passou. `app/ponto/tests/test_premarcacao_sem_marcos.py:111`, `app/core/tests/test_medida_turno_do_par.py:528`, `:554` e `:584`. |
-| `F30_MODO=m1 PYTHONDONTWRITEBYTECODE=1 python3 -B -` | `FAILED (failures=1)`. Remover o filtro de períodos faz o par das 10h às 11h reaparecer. `app/ponto/motor_calculo_v2.py:636`, `app/ponto/tests/test_premarcacao_sem_marcos.py:131`. |
-| `F30_MODO=m2 PYTHONDONTWRITEBYTECODE=1 python3 -B -` | `FAILED (failures=1)`. Desativar a leitura do resultado do lote faz o motor julgar as duas atas de novo. `app/ponto/turnos.py:1581`, `app/ponto/tests/test_premarcacao_sem_marcos.py:155`. |
-
-A sonda carregou os fontes da f29 com `git show 7f556d284:app/<arquivo>`, executou os mesmos testes nas duas versões e aplicou os mutantes em memória. Usou dublês para Django e ORM porque `django.core` está indisponível na cópia. Suíte Django, DINHEIRO 1 e certificação do Code e do opus final **[nao verificado]**. `app/manage.py:11`.
-
-Mensagem de commit em [app/msg_f30.txt](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/msg_f30.txt:1). [nao verificado]
-
-## 05/12 13:36 · sessao b46f4f287539 · RAZAO-DA-SOBRA · construtor · origem=Code
-
-Os dois motores de teste agora leem `engines['django'].engine.libraries` do backend do projeto. A base HTML em memória, os contextos e todas as asserções foram preservados. [Teste de leitores](/home/ronald/wt-codex-razao-da-sobra-124016/app/ponto/tests/test_razao_sobra_leitores.py:168), [teste c11](/home/ronald/wt-codex-razao-da-sobra-124016/app/ponto/tests/test_razao_sobra_c11_sem_banco.py:693). [nao verificado]
-
-**Validação local bloqueada.** O runner Django parou na importação de `django.core`. No `unittest`, 31 casos de c11 passaram, dois casos HTML pararam na importação de `django.template` e o módulo de leitores falhou ao importar pela mesma dependência. O verde dos três casos de c25 segue [nao verificado]. [Resultado dos comandos](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:18). [nao verificado]
-
-**Mutante RED-CERTO.** Repor nos dois motores o mapa fixo `{'hasner_filters': 'core.templatetags.hasner_filters'}`. O anexo c25 registra o erro esperado nos três casos, `TemplateSyntaxError` por `nav_extras` ausente. A execução do mutante nesta volta segue [nao verificado]. [RED e mutante](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:12).
-
-O censo registrou um `Engine` com `libraries={}` e `builtins` explícitos para templates congelados em O122. O arquivo ficou intacto. [Achado](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:10). A mensagem de commit está em [msg_c26.txt](/home/ronald/wt-codex-razao-da-sobra-124016/app/msg_c26.txt:1). [nao verificado]
-
-_10685 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10687 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
