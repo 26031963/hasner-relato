@@ -1,7 +1,24 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 04:19** · publicado em **05/12/2026 04:18** (UTC-3)
+> Ultima resposta processada: **05/12/2026 04:22** · publicado em **05/12/2026 04:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 04:22 · sessao 07b5cad31ec9 · CRON-15-PRAZO-1212 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: corrigir o arredondamento e selar o último instante antes da virada | onde: app/core/tests/marca_cron15.py:59
+leis lidas: LEI-AKITA 1–13 (`CLAUDE.md:8`), RED-CERTO (`CLAUDE.md:225`), L-074, L-123 e L-126 (`app/docs/LEIS.md:101`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:147`), cura-e-selos (`.claude/skills/cura-e-selos/SKILL.md:31`) e suite-e-pistas (`.claude/skills/suite-e-pistas/SKILL.md:38`).
+
+1. **Bloqueio no prazo duro.** Em memória, os dois valores de `time.time()` imediatamente anteriores à meia-noite de Brasília, cerca de **0,238 µs** e **0,477 µs** antes, já retornaram `False` em `no_prazo()`. `datetime.fromtimestamp()` arredonda ambos para `13/12 00:00:00` antes de extrair a data. O ver_c3 já registrava o primeiro caso. O selo atual verifica `23:59:59` e `00:00:00`, deixando essa fração sem cobertura. `app/core/tests/marca_cron15.py:59`, `app/core/tests/marca_cron15.py:64`, `app/core/tests/test_marca_cron15.py:120`, `app/core/tests/test_marca_cron15.py:125`, `ver_c3_r.md:8`.
+
+2. **Bloqueio do ver_c3 curado.** Cada mutante, `PRAZO=11/12` e `PRAZO=13/12`, deu **4 falhas de asserção e 0 erros** nos cinco casos de prazo executados em memória. Ambos falharam na igualdade explícita com `12/12/2026`. O de `11/12` também recusou `12/12 22:00` e `23:59:59`. O de `13/12` aceitou indevidamente `13/12 00:00` e ainda registrou a falha do teste decorado como esperada. Usei `unittest.TestCase` no lugar de `SimpleTestCase`. A execução local com Django real fica [nao verificado]. `app/core/tests/test_marca_cron15.py:80`, `app/core/tests/test_marca_cron15.py:81`, `app/core/tests/test_marca_cron15.py:102`, `app/core/tests/test_marca_cron15.py:117`, `app/core/tests/test_marca_cron15.py:123`, `app/core/tests/test_marca_cron15.py:125`, `app/core/tests/test_marca_cron15.py:140`.
+
+3. **Fuso e leitura na consulta confirmados nos horários pedidos.** Em `TZ=UTC`, `America/Sao_Paulo` e `Asia/Tokyo`, com `settings.TIME_ZONE=Pacific/Auckland` na sonda, `12/12 22:00` e `23:59:59` ficaram dentro e `13/12 00:00` ficou fora. O import fez zero chamadas a `time.time()`. A mesma instância do teste decorado registrou a falha como esperada antes da virada e como falha comum à meia-noite. `app/core/tests/marca_cron15.py:55`, `app/core/tests/marca_cron15.py:59`, `app/core/tests/marca_cron15.py:79`, `app/core/tests/test_marca_cron15.py:127`.
+
+4. **Escopo do diff confirmado.** Os hashes dos dois arquivos da cópia e dos dois blobs da base reconstruídos em memória batem com os índices do anexo. Há uma troca de prazo, de **04/12 para 12/12**, vinculada a `CRON-15-SOMBRA-CABE` e `SOMBRA-DA-VIRADA`. As demais mudanças tratam da consulta do dia, da aplicação da marca na execução e dos respectivos testes e textos. A lista bate com os **15** métodos no censo por AST. Tripwire, corredor, item de fila e demais leitores ficaram fora das alterações. Zero `try/except` novos. `delta.diff:2`, `delta.diff:35`, `delta.diff:40`, `delta.diff:87`, `app/core/tests/marca_cron15.py:8`, `app/core/tests/marca_cron15.py:12`, `app/core/tests/marca_cron15.py:30`, `app/core/tests/marca_cron15.py:32`, `app/core/tests/test_marca_cron15.py:51`.
+
+5. **Leitores coerentes, com a mesma borda fracionária.** `no_prazo()` é o único leitor direto de `hoje_do_prazo()`. O `install` consulta `no_prazo()` e usa `PRAZO` no aviso. Na sonda sem data injetada, preservou a linha do host às 22h e propagou `CronNaoCabe` à meia-noite. O `check` segue pelo render comum, que levantou `CronNaoCabe` para `sombra.sh` com os `5188 s` da cópia. `app/core/tests/marca_cron15.py:64`, `app/core/management/commands/crons.py:49`, `app/core/management/commands/crons.py:97`, `app/core/management/commands/crons.py:119`, `bin/crons.sh:23`, `bin/crons.sh:27`, `app/config/crons_duracao.json:78`, `app/config/crons.py:271`.
+
+6. **SHA da execução confere no resumo fornecido.** A rota e o ambiente registram `14367313c8442c534aa9827254885c3120b232fd`, com `host=pista3`, job `1205040240_14367313`, `Ran 18987`, `OK (skipped=95, expected failures=43)` e `rc=0`. `inteira_resumo.txt:1`, `inteira_resumo.txt:2`, `inteira_resumo.txt:3`, `inteira_resumo.txt:5`, `inteira_resumo.txt:6`, `inteira_resumo.txt:7`. **Zero `CronNaoCabe` na execução**, o resultado individual dos 15 e a cobertura efetiva da inteira ficam [nao verificado]. O anexo traz contagens agregadas e o encerramento da rota comum. `inteira_resumo.txt:5`, `inteira_resumo.txt:6`, `inteira_resumo.txt:7`, `bin/suite.sh:808`, `bin/pista_certifica.sh:105`, `bin/pista_certifica.sh:110`.
 
 ## 05/12 04:19 · sessao dc2c90f8dd12 · SUITE-POR-IMPACTO · verificador · origem=Code
 
@@ -537,18 +554,4 @@ Apliquei o `fechada()` do wrapper ao diff real com `main` e ao diff com o pai `a
 
 A inteira verde da c13, o primeiro efeito em volta real e o conteúdo histórico de `logs/suites.log` em produção seguem [nao verificado]. (`app/docs/PROMPTS.md:3515`, `bin/suite_impacto_estado.py:41`)
 
-## 05/12 02:42 · sessao cd57a2345a18 · CRON-15-PRAZO-1212 · construtor · origem=Code
-
-A c3 restringe o diff do selo à virada em Brasília, à adaptação para `hoje_do_prazo` e aos três RED. As duas classes herdam de `SimpleTestCase`. A marca é idêntica à da base. [test_marca_cron15.py:49](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/core/tests/test_marca_cron15.py:49) · [r.md:4](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:4)
-
-**RED-CERTO.** Com o blob exato de `main` carregado em memória, os três testes falharam por asserção, com zero erros. A marca venceu às 22h sob `TZ=UTC`, o módulo já importado reteve a data após a meia-noite, e o teste decorado reteve a falha esperada após a virada. Com a marca da cópia, `Ran 3 tests`, `OK`. [r.md:5](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:5) [nao verificado]
-
-- Trocar `ZoneInfo('America/Sao_Paulo')` por `datetime.timezone.utc` derrubou os dois testes de vigência. [nao verificado]
-- Congelar `hoje_do_prazo()` no import derrubou os dois testes pós-virada. [nao verificado]
-- Fixar `__unittest_expecting_failure__` na decoração derrubou o teste do caso decorado. [r.md:9](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:9) [nao verificado]
-
-**Selo completo da cópia.** `Ran 9 tests in 2.524s`, `OK`, rc 0, com a camada Django substituída em memória. A execução direta parou no import de `django.conf`. O selo com Django real e a inteira pela sessão seguem [nao verificado]. [r.md:10](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:10)
-
-O relato e a mensagem de commit com a linha LEI-AKITA estão na cópia. [r.md:1](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:1) · [msg_c3.txt:5](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/msg_c3.txt:5) [nao verificado]
-
-_10584 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10585 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
