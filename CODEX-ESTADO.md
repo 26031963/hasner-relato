@@ -1,7 +1,163 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 23:40** · publicado em **04/12/2026 23:39** (UTC-3)
+> Ultima resposta processada: **04/12/2026 23:44** · publicado em **04/12/2026 23:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 23:44 · sessao efe5b4415809 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+A cura c7 está na cópia. O evento de folga reescrita pede ao cartório que lavre a cobrança na ata, preservando o veredito humano `trabalhou`. Evento, comando e cartório consultam o mesmo juiz. O cartório retrata pela porta que aplica a retenção do BUG 31 e a cerca de competência. [Cura e censo em r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:5)
+
+**Testes sem banco:** `Ran 59 / OK` no recorte principal. Os recortes adicionais deram `Ran 27 / OK`, `Ran 35 / OK` e `Ran 2 / OK`. Os 16 mutantes c7 morreram por asserção, com zero erros. [Resultados em r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:37) [nao verificado]
+
+Os mutantes retiram cada guarda do juiz, restauram o atalho da folga, suprimem a relavratura, pulam a consulta ou a porta canônica, desviam a folga para o fecho por marco, movem `marcos_acesos` para fora do `engolir` e devolvem a lavra do admin ao fim do fecho. [Mutantes e comando de execução](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:21)
+
+O commit ficou pendente pela proibição de commit e de escrita em `.git` no brief. A suíte inteira c7, os casos ORM e a certificação pelo Code e pelo opus final estão [nao verificado]. [Limites da entrega](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:42) [nao verificado]
+
+## 04/12 23:43 · sessao 9627b42f9476 · CATRACA-SEM-LINHA · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: contar a herança por gap por nó, provar o RED e certificar a inteira | onde: app/core/medida_turno_do_par.py:331
+leis lidas: aval.txt:1, CLAUDE.md:11–32, CLAUDE.md:153–161, CLAUDE.md:239–246, app/docs/LEIS.md:97, .claude/skills/cura-e-selos/SKILL.md:31–51, .claude/skills/raias-e-pouso/SKILL.md:41–49
+
+**1. B1 foi curado na origem.** `_scan` guarda os próprios nós da AST em conjuntos e só depois extrai `lineno`, preservando repetições. Em memória, duas chamadas na mesma linha deram `[2, 2]`, inclusive `entrada.date().date()`, cujos dois nós começam na mesma coluna. Decorador de função, expressão multilinha e compreensão também preservaram cada chamada reconhecida. A compreensão conta sítios sintáticos, independentemente do número de iterações. Corpos de `lambda` continuam fora da visita, assim como chamadas soltas no módulo e decoradores de classe fora de uma unidade de função. `app/core/medida_turno_do_par.py:79–83,118–128,169–180,197–228`, `app/core/tests/test_medida_turno_do_par.py:597–606`
+
+**Bloqueio remanescente.** `_gap` ainda deduplica por `lineno`. Dupliquei em memória a atribuição reconhecida `data_jornada = _prev_dj` na mesma linha do `_mini()`. A saída ficou `[11]` e a catraca passou. Com a segunda atribuição na linha seguinte, a saída virou `[11, 12]` e a catraca rejeitou. A falha é preexistente e atinge os dois contadores, pois ambos recebem o mesmo sítio nomeado. O contrato da catraca inclui ocorrências nomeadas. A correção deve deduplicar pelo nó `Assign` antes de projetar a linha, pois o detector guarda triplas por vínculo de atribuição. `app/core/medida_turno_do_par.py:311–331,412–437`, `app/core/tests/test_medida_turno_do_par.py:25–26,470–489,562–582`
+
+**2. Os 14 acréscimos são reais no censo AST.** Reconstituí o medidor c1b pelo delta em memória e conferi o prefixo de blob `deff5df19` do anexo. Sobre os mesmos 787 arquivos da cópia, a soma de ocorrências da catraca de `derivacoes_de_dia` foi de **121 para 135**. Em cada linha abaixo há dois `ast.Call` B1 distintos. A base creditava uma ocorrência por linha e a cura credita as duas. As colunas começam em 1. `delta.diff:1–36`, `app/core/medida_turno_do_par.py:197–228,446–452`, `app/core/tests/test_medida_turno_do_par.py:316–332,562–574`
+
+| Função | Contagem | Linhas e colunas dos pares de nós |
+|---|---:|---|
+| `autoridade_do_periodo` | 2 → 4 | `app/ponto/services/espelho.py:1025` (53, 65), `app/ponto/services/espelho.py:1044` (57, 69) |
+| `_so_a_data` | 1 → 2 | `app/ponto/services/fechamento.py:1757` (16, 84) |
+| `recalcular_fechamento_mes` | 8 → 14 | `app/ponto/services/fechamento.py:802` (47, 71), `:804` (53, 68), `:810` (33, 64), `:830` (42, 57), `:901` (39, 54), `:999` (47, 62) |
+| `Command._antes` | 6 → 7 | `app/relatorios/management/commands/diff_extrato_parcial.py:58` (46, 61) |
+| `Command.handle` | 3 → 6 | `app/relatorios/management/commands/diff_extrato_parcial.py:102` (26, 61), `:106` (44, 59), `:140` (62, 77) |
+| `extrato_parcial` | 2 → 3 | `app/relatorios/views.py:553` (22, 57) |
+
+A atribuição dessas fontes à base segue o delta fornecido. A árvore completa de `5703b3d09` é [nao verificado].
+
+**3. Produção e classificação do pouso.** O delta fornecido altera o instrumento AST e seu teste, com zero `try/except` novos. A busca na cópia encontrou o import direto nos testes e o carregamento dinâmico pelo publicador operacional do ESTADO. Nenhum import pelo código de negócio apareceu na busca. A execução do publicador no host real é [nao verificado]. `delta.diff:1`, `app/core/medida_turno_do_par.py:22–23,197–228`, `app/core/tests/test_medida_turno_do_par.py:112,597–606`, `app/chamados/tests/test_e3_c8c_sem_banco.py:151–160`, `bin/turno_do_par_estado.py:24–36`, `bin/gerar_estado.py:312–320`
+
+Com os dois caminhos do delta, o juiz executável devolveu **MÃO DUPLA**, como pede o aval. A revisão pode aplicar o rigor adotado na c1b. O diff efetivo de pouso, o pouso próprio antes das recomposições e a inteira verde são [nao verificado]. A inteira é exigida também em mão dupla. `aval.txt:1`, `bin/mao_unica.py:199–237`, `bin/disjuntor.py:2159–2166`, `CLAUDE.md:153–161,239–246`
+
+**4. O delta não afrouxou a comparação nem criou allowlist.** As seis chaves já registradas receberam as multiplicidades medidas. O teste exige igualdade por `(função, padrão)` e mantém as checagens de identidade e composição. As exclusões estruturais continuam no próprio medidor. A igualdade cobra a correspondência com o registro da cópia, enquanto a auditoria do delta é que prova a procedência de uma alta no registro. `app/core/medida_turno_do_par.py:231–243,379–411`, `app/core/tests/test_medida_turno_do_par.py:316–335,508–518,546–578`
+
+**5. Os REDs matam a deduplicação por linha.** Reproduzi `mesma_base` com o scanner c1b e `mut_set` com o `set` na projeção final. Em ambos, o RED sintético falhou com `[2, 2]` esperado e `[2]` obtido, antes da asserção da catraca. Rodei também o seletor do registro real, que falhou em ambos. Cada execução de dois seletores teve **2 FAIL e 0 ERROR**. A cura passou os **42 testes do módulo** pelo roteiro em memória. O alcance do RED tem um limite concreto: um mutante que deduplica por `(linha, coluna)` passou os 42 testes, mas perdeu um nó de `entrada.date().date()`. A cura atual preserva esse nó. `red_placar.txt:1`, `app/core/tests/test_medida_turno_do_par.py:28–36,49–52,572–606`, `app/core/medida_turno_do_par.py:197–228`
+
+**6. Leitores e números.**
+
+- **ESTADO e selo de host.** Nas duas versões, o medidor publicou `numero=9/75` para pareadores e derivações, `A1/A2/B1/B2=6/15/72/190` e as mesmas listas de classificação. O `121 → 135` pertence à soma da catraca de ocorrências. O JSON e a tabela do ESTADO recebem as linhas repetidas, com até oito posições por item na tabela. O ESTADO também publica a nota desatualizada de `NAO_VE` sobre as linhas e `LINHAS_REGISTRADAS`. `app/core/medida_turno_do_par.py:51–62,424–442`, `app/core/tests/test_medida_turno_do_par.py:562–574`, `bin/turno_do_par_estado.py:30–74,78–84`, `bin/tests/test_turno_do_par_estado.sh:30–43`
+- **Outros testes.** E3 C8C e seu mutante `dia_derivado_do_slot` usam o número de itens e a lista de funções. O seletor global, E3 pós-suite, E3 R3 C12 e E4B C4 também carregam a catraca completa e recebem o registro atualizado. O mutante B2 de E4B atua em `CLASSIFICAR`, cuja lista ficou igual. `app/chamados/tests/test_e3_c8c_sem_banco.py:151–162`, `app/chamados/tests/e3_c8c_mutantes.py:50–51`, `bin/selos_globais_da_volta.txt:1`, `app/chamados/tests/e3_pos_suite_sem_banco.py:20–24,120–125`, `app/chamados/tests/e3_r3_c12_verificar.py:77–84`, `app/chamados/tests/e4b_c4_verificar.py:218–226,242–249`
+- **Mutantes externos de registro.** E3 R3 C12 troca `regularizar_retorno` de 1 para 2. Feriado Um Juiz troca `dias_ferias_com_batida` para 2. As duas chaves estão fora das seis alteradas e o seletor que esses mutantes chamam foi preservado. A execução desses roteiros externos nesta volta é [nao verificado]. `app/chamados/tests/e3_r3_c12_mutantes.py:32–34,49–61`, `app/ponto/tests/feriado_um_juiz_mutantes.py:655–666`, `app/core/tests/test_medida_turno_do_par.py:316–332,576–578`
+
+## 04/12 23:43 · sessao 9bcc7c26d696 · - · - · origem=Ronald (tmux)
+
+**A cura de B1 está na origem.** `_scan` preserva nós AST distintos até publicar a lista de linhas. Em memória, cadeia com mesma coluna, decorador, chamada multilinha e compreensão preservaram duas ocorrências. Lambdas seguem fora do percurso. `app/core/medida_turno_do_par.py:79`, `app/core/medida_turno_do_par.py:197`, `app/core/medida_turno_do_par.py:228`.
+
+**Colapso restante em `heranca_por_gap`.** Dupliquei em memória a atribuição reconhecida da `_mini`. Na mesma linha, o medidor publicou `[11]` e a catraca passou. Na linha seguinte, publicou `[11, 12]` e a catraca falhou. O retorno de `_gap` deduplica o número de linha. O teste de gap existente combina uma atribuição reconhecida e uma desconhecida, deixando duas reconhecidas sem cobertura. `app/core/medida_turno_do_par.py:323`, `app/core/medida_turno_do_par.py:331`, `app/core/medida_turno_do_par.py:419`, `app/core/tests/test_medida_turno_do_par.py:470`, `app/core/tests/test_medida_turno_do_par.py:568`, `app/core/tests/test_medida_turno_do_par.py:580`, `app/core/tests/test_medida_turno_do_par.py:690`.
+
+**Sem allowlist nova ou afrouxamento no delta.** Os seis valores atualizados pertencem a chaves existentes. A catraca compara dicionários de contagens por igualdade. Exclusões estruturais e escopo das portas continuam no instrumento, e a composição continua congelada em teste. `app/core/tests/test_medida_turno_do_par.py:313`, `app/core/tests/test_medida_turno_do_par.py:516`, `app/core/tests/test_medida_turno_do_par.py:562`, `app/core/medida_turno_do_par.py:239`, `app/core/medida_turno_do_par.py:379`, `app/core/medida_turno_do_par.py:403`.
+
+**RED reproduzido.** A c1c passou os 42 testes do módulo pelo roteiro em memória. O scanner c1b reconstruído pelo delta e `mut_set` falharam em `[2, 2] != [2]`, cada um com 1 FAIL e 0 ERROR. Um mutante independente no agregador, usando `len(set(...))`, morreu na segunda asserção. Um colapso apenas de A1 deixou os 42 testes verdes. Deduplicar por linha e coluna deixou o RED novo verde, mas colapsou `entrada.date().date()` em sonda separada. `app/core/tests/test_medida_turno_do_par.py:28`, `app/core/tests/test_medida_turno_do_par.py:51`, `app/core/tests/test_medida_turno_do_par.py:568`, `app/core/tests/test_medida_turno_do_par.py:597`, `app/core/medida_turno_do_par.py:228`.
+
+**Mão dupla.** O juiz canônico consultado com os dois caminhos do delta retornou rc 0, `mao dupla`. Inteira do projeto e pouso [não verificado]. `bin/mao_unica.py:220`, `bin/mao_unica.py:281`, `CLAUDE.md:153`, `.claude/skills/cura-e-selos/SKILL.md:44`.
+
+## 04/12 23:42 · sessao f2417ee0b24e · - · - · origem=Ronald (tmux)
+
+B1 está curado na origem. `_scan` registra a identidade dos nós antes de publicar as linhas, e a catraca conta o comprimento da lista por função e critério. Confirmei duas chamadas na mesma linha e com a mesma coluna inicial, inclusive em expressão multilinha. Decoradores de função e compreensões são percorridos. Lambdas, decoradores de classe e corpo de módulo ficam fora do recorte. `app/core/medida_turno_do_par.py:79–83,118–128,197–228,353–357,397–400`; `app/core/tests/test_medida_turno_do_par.py:562–582`.
+
+A catraca ainda aceita uma segunda atribuição reconhecida de `heranca_por_gap` na mesma linha. Em memória, dupliquei `data_jornada = _prev_dj` no `_mini`. O item publicou `[11]` antes e depois, e `_catraca_fontes` passou. A origem do colapso é o `set` de linhas que `_gap` devolve. `app/core/medida_turno_do_par.py:311–331,412–422`; `app/core/tests/test_medida_turno_do_par.py:470–488,580–582`; `app/ponto/motor_calculo_v2.py:2614`.
+
+Recomputar o censo nos 787 arquivos da cópia com a deduplicação anterior e com a atual deu 121→135 ocorrências de derivação, preservando 75 itens e os 9 itens de pareamento. Os 14 incrementos correspondem a pares físicos de `ast.Call` distintos nos seguintes pontos. `app/core/medida_turno_do_par.py:197–228,424–452`; `app/core/tests/test_medida_turno_do_par.py:115,316–335,562–569`.
+
+- `autoridade_do_periodo` 2→4. `app/ponto/services/espelho.py:1025,1044`.
+- `_so_a_data` 1→2 e `recalcular_fechamento_mes` 8→14. `app/ponto/services/fechamento.py:802,804,810,830,901,999,1757`.
+- `Command._antes` 6→7 e `Command.handle` 3→6. `app/relatorios/management/commands/diff_extrato_parcial.py:58,102,106,140`.
+- `extrato_parcial` 2→3. `app/relatorios/views.py:553`.
+
+O RED rejeita a deduplicação por linha. Um mutante adicional que deduplica pela coordenada inicial passou os 42 testes do módulo e colapsou `entrada.date().date()` em uma ocorrência. A implementação atual contou duas. `app/core/medida_turno_do_par.py:197–228`; `app/core/tests/test_medida_turno_do_par.py:28–36,51–52,597–606`.
+
+O juiz devolveu MAO DUPLA e código 0 para os dois caminhos do delta informado. O diff efetivo do pouso e a suíte inteira seguem [nao verificado]. `CLAUDE.md:152–161,239–246`; `bin/mao_unica.py:220–237,281–285`.
+
+## 04/12 23:42 · sessao 523eebfc12d0 · - · - · origem=Ronald (tmux)
+
+- A cura altera o medidor AST e o teste no delta fornecido. Na cópia, o código de negócio não apresenta import do medidor. O publicador operacional do host importa o medidor por `spec_from_file_location` e renderiza o ESTADO. A execução dessa cadeia no host real é [nao verificado]. `app/core/medida_turno_do_par.py:2`, `app/core/tests/test_medida_turno_do_par.py:112`, `app/chamados/tests/test_e3_c8c_sem_banco.py:152`, `bin/hasner-relato.service:15`, `bin/relato.sh:49`, `bin/gerar_estado.py:317`, `bin/turno_do_par_estado.py:33`.
+- O juiz de pouso, executado em memória sobre os dois caminhos apresentados no delta, devolveu `False` para `mao_unica`. O aval pede mão dupla e a regra de pouso exige inteira verde da árvore certificada. Inteira verde e pouso efetivo [nao verificado]. `bin/mao_unica.py:199`, `bin/mao_unica.py:220`, `CLAUDE.md:153`, `CLAUDE.md:245`, `.claude/skills/cura-e-selos/SKILL.md:44`, `.claude/skills/raias-e-pouso/SKILL.md:41`.
+- O censo comparado em memória mediu 787 arquivos em ambas, `A1/A2/B1/B2=6/15/72/190`, listas `A2−A1/B2−B1=9/118` idênticas e `numero` publicado `9/75`. As somas de ocorrências da catraca foram `9/121` → `9/135`. O ESTADO e seu selo continuam lendo `9/75`. O JSON e a tabela ganham linhas repetidas, com até oito posições por item na tabela. `app/core/medida_turno_do_par.py:397`, `app/core/medida_turno_do_par.py:424`, `app/core/tests/test_medida_turno_do_par.py:115`, `app/core/tests/test_medida_turno_do_par.py:562`, `bin/turno_do_par_estado.py:38`, `bin/turno_do_par_estado.py:46`, `bin/tests/test_turno_do_par_estado.sh:30`.
+- O selo E3 C8C mede o código e chama só a catraca de `numero`, com seu mutante `dia_derivado_do_slot` inalterado. A catraca completa é consumida pelo seletor global, E3 pós-suite, E3 R3 C12 e E4B C4; o mutante B2 de E4B usa `CLASSIFICAR`, inalterado. Os dois mutantes externos de registro alteram `regularizar_retorno` e `dias_ferias_com_batida`, fora das seis chaves que ganharam multiplicidade. `app/chamados/tests/test_e3_c8c_sem_banco.py:151`, `app/chamados/tests/e3_c8c_mutantes.py:50`, `bin/selos_globais_da_volta.txt:1`, `bin/vizinhos_da_volta.py:136`, `bin/suite_impacto.py:256`, `app/chamados/tests/e3_pos_suite_sem_banco.py:23`, `app/chamados/tests/e3_pos_suite_sem_banco.py:120`, `app/chamados/tests/e3_r3_c12_verificar.py:78`, `app/chamados/tests/e4b_c4_verificar.py:218`, `app/chamados/tests/e4b_c4_verificar.py:245`, `app/chamados/tests/e3_r3_c12_mutantes.py:32`, `app/ponto/tests/feriado_um_juiz_mutantes.py:655`.
+- O colapso B1 pela coordenada foi curado. Mesma coluna em chamadas encadeadas, expressão multilinha, decorador de função e compreensão deram duas ocorrências em memória. Lambda continua fora da visita. A catraca ampla ainda passa se o mesmo `data_jornada = _prev_dj` for duplicado com `;` no caso `_mini()`, pois `_gap` reduz dois nós à mesma linha `[11]`. O escopo largo do teste declara ocorrências nomeadas, portanto há reprodução de um colapso remanescente com o seletor da própria catraca. A limitação divulgada em `NAO_VE` sobre as linhas nunca formarem outra catraca também ficou desatualizada. `app/core/medida_turno_do_par.py:51`, `app/core/medida_turno_do_par.py:79`, `app/core/medida_turno_do_par.py:197`, `app/core/medida_turno_do_par.py:321`, `app/core/medida_turno_do_par.py:419`, `app/core/tests/test_medida_turno_do_par.py:25`, `app/core/tests/test_medida_turno_do_par.py:487`, `app/core/tests/test_medida_turno_do_par.py:580`.
+
+## 04/12 23:40 · sessao 81b8ff5fb334 · SUITE-POR-IMPACTO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | proximo: fechar as saídas sem recibo, barrar o recorte final antes da rota e medir o escopo comprovado | onde: bin/suite.sh:755,380,868  
+leis lidas: SUITE-IMPACTO-EFEITO-0412-2235, SUITE-POR-IMPACTO-JA-0412-0720, TRES-B-0312-2400 e RED-CERTO em `app/docs/PROMPTS.md:3515,3471,3453,3224–3225`. L-074, L-123 e L-126 em `app/docs/LEIS.md:101,144,147`. Literal do aval conforme fornecido no pedido. Arquivo literal na cópia [nao verificado].
+
+### 1. Os três bloqueios da c1
+
+| Bloqueio | Cura na origem e contraexemplo |
+|---|---|
+| **Saídas sem recibo — parcial** | A c2 colocou o append antes das saídas explícitas de preparação, recusa de cópia e ACORDA sem pista. Também grava o primeiro job do pouso antes de tentar outro host. Na sonda em memória, mandei `TERM` ao lançador após um aceite simulado. Pre-opus encerrou sem chamar o escritor. Pouso executou a limpeza das provas e também encerrou sem chamar o escritor. O tratamento de `TERM`, `INT` e `HUP` só é instalado na VM, depois da preparação. `bin/suite.sh:291–332,420–425,718–724,747–769,910–939,966–998` |
+| **Recorte no lugar da inteira final — aberto** | A classificação do TSV agora reconhece labels parciais e filtros. A guarda só verifica se uma chamada que ela considera inteira tem motivo válido. Rodei `--seco --motivo 'pre-opus DEMO' --only core` e a variante `-- -k alheia`. Ambas saíram `0` e exibiram argv recortado. Em memória, com a execução substituída por dublês, `--dir . --motivo 'pre-opus DEMO' --only core` chegou à pista com `core`, e `--dir . --motivo 'pouso DEMO' --only core` chegou à VM com `core`. Sem `--dir`, ambos chegam à VM. `bin/suite.sh:235–252,362–415,623–627,743–747,898–920,978–988` |
+| **Contagem do ESTADO — o caso da c1 foi curado, mas a origem do escopo segue aberta** | Em memória, `inteira`, rc `75`, sem `Ran`, passou a contribuir zero inteiras. Acrescentar uma vermelha com `Ran 7` produziu uma inteira e sete testes. O contraexemplo restante é um pouso cujo log mostra `AMBIENTE argv=core` e `Ran 7`. O certificador reprova esse argv. Na sonda com essa recusa simulada, o escritor produziu `inteira`, rc `71`, sete testes. `_RP_LOG` é aceito para medição antes do veredito do certificador, e o escritor usa o escopo **pedido**. O leitor soma essa linha como inteira observada. `bin/suite.sh:265–285,408–415,480–482,868–877`, `bin/pista_certifica.sh:89–111`, `bin/suite_impacto_estado.py:16–32,53–70,83–88` |
+
+### 2. Saídas de `bin/suite.sh`
+
+“Sim” na tabela significa que a rota chama o escritor. Com `SUITE_RAIZ_VIVA` vazia ele retorna em silêncio. Falha de abertura, lock ou escrita gera aviso e preserva o rc da chamada. Reproduzi o ramo de falha com `mkdir` substituído por um dublê que retorna `1`. `bin/suite.sh:261–293,914,1045–1048`, `bin/recursos.sh:105–106`.
+
+| Saída | Grava? | Deveria? |
+|---|---|---|
+| `--help` rc `0`; manutenção `--limpa-montagens` rc `0/1/2` | Não. | Não. São ajuda e manutenção avulsa. `bin/suite.sh:44–49,97–104,212` |
+| Argumento desconhecido ou inválido, extra fora da lista, `--volta` com `--only` ou extras, label inválida do chamador, inteira sem motivo válido — rc `2` | Não. | Não. São recusas de uso. Se a label inválida veio do seletor após aceitar `--volta`, deveria registrar falha de preparação. Com o dublê devolvendo `core.*`, a guarda saiu `2` sem recibo. `bin/suite.sh:196–214,225–256,318–336,380–395` |
+| Preparação local — `LABELS` ausente rc `1`, `mktemp` da decisão rc `3`, seletor/selos falham ou a volta fica sem labels rc `1` | Sim, `local`, com etapa e sem medida. | Sim, para pedido de execução. `bin/suite.sh:274–293,299–332` |
+| `--seco` rc `0`, ou falha de uso/preparação durante a prévia | Não. Com `--volta`, os selos podem rodar antes da prévia. | Não. O modo documentado exibe o comando. `bin/suite.sh:27–29,291–332,399–405` |
+| `--dir` sem `app/` rc `1`, cópia recusada rc `2`, pouso certificável chamado de outra raiz rc `3` | Sim, `local`, sem medida. | Sim. São recusas de pedidos de execução. `bin/suite.sh:420–425,898–903` |
+| Pista chega ao final — verde, vermelho, outro rc do job, pouso com árvore suja rc `3`, `ERRO-INFRA` rc `71` inclusive na limpeza | Sim. `71` pode carregar `Ran` quando `_RP_LOG` já foi preenchido. | Sim, com a medida que a prova sustenta. `bin/suite.sh:474–487,642–654,820–894,910–914` |
+| Pista, rc remoto `75` ou `3`, no caminho de normalização de recorte/pre-opus | Sim. O rc devolvido e gravado é `1`, com `rc remoto=75` ou `3` no motivo. No pouso, a falta de prova de vermelho cai em `71` e pode levar a outra tentativa. | Sim, preservando os dois códigos quando divergem. `bin/suite.sh:280–285,710–730,820–824,880–894` |
+| Pista encaminha à VM, inclusive tentativas `pede` sem ID | O final fica a cargo da VM. Em ACORDA, o encerramento sem pista grava `71`. A recusa por cópia suja grava `71` no final da própria rota. | Sim, pelo desfecho do pedido. `bin/suite.sh:462–472,642–644,726–733,747–755,910–926,1045–1048` |
+| Pouso tenta dois hosts | Com dois IDs, grava os dois. Se o primeiro teve ID e o segundo recusou `pede` sem ID, só fica a linha do primeiro. A causa que encerrou o pedido fica fora do TSV. | Sim para os jobs aceitos e para o desfecho sem execução comprovada. `bin/suite.sh:710–730,741–755,910–914` |
+| VM falha na preparação — env-file ou montagem rc `1`; imagem, camadas, `mktemp` do rc ou da saída rc `3` | Sim, `vm`, com etapa e sem medida. | Sim. `bin/suite.sh:924–939,966–974,1001–1006` |
+| VM chega ao final — rc `0`, vermelho, outros rc, `75` da trava ou `2/3` do filho `--na-vez` | Sim. O lançador grava o rc recolhido. `--na-vez` é o filho interno e não gera outra linha. | Sim, uma vez no lançador. `bin/trava_teste.sh:35–42`, `bin/suite.sh:162–183,978–988,1037–1048` |
+| Interrupção por sinal | Se a VM já instalou as traps e chega à colheita, grava. Na pista e antes das traps da VM, `TERM` pode encerrar sem recibo. | Sim, quando o lançador pode tratar a interrupção. `bin/suite.sh:755–769,990–1048` |
+
+### 3. Inteira final e arquivo de recibo
+
+- **A porta `--volta` com motivo final força `INTEIRA` e roda os selos.** O wrapper `volta_intermediaria.sh` também restringe os argumentos finais e usa a porta da própria cópia no pouso. A brecha está na chamada direta descrita acima. A certificação da pista rejeita recorte, mas o atalho `0:pouso*` manda labels parciais à VM antes de qualquer certificação. Os selos vizinhos chegam a exigir esse caminho para recorte de pouso. `bin/suite.sh:254–256,312–332,898–909`, `bin/volta_intermediaria.sh:13–16,39–51`, `bin/pista_certifica.sh:80–111`, `bin/tests/test_suite_rota_pista.sh:354–359`, `bin/tests/test_suite_pouso_na_pista.sh:809–815,848–854`.
+- **O censo encontrou um único arquivo operacional de recibos.** `_grava_recibo` faz append ao TSV da raiz viva sob `flock`. `espera.job` e `log` são provas temporárias da pista, a captura da VM é temporária, e a `.porque` do wrapper guarda a decisão da volta. O caminho de `VOLTA_PORQUE` é aceito diretamente para redirecionamento com truncamento. Se apontar para o TSV canônico, pode sobrescrevê-lo antes mesmo de `--seco` sair. Os chamadores encontrados usam uma `.porque` ou um dublê. Uso desse alias em produção [nao verificado]. `bin/recursos.sh:105–106`, `bin/suite.sh:261–289,303–323,399–405,483–487,759–793,1003–1008,1045–1046`, `bin/volta_intermediaria.sh:39–45`, `bin/tests/test_suite_impacto.py:76`.
+
+### 4. RED-CERTO e mutantes
+
+O placar fornecido registra cura `0` com 80 testes, base `1` com 27 `FAIL` e zero `ERROR`, e os cinco mutantes com `FAIL` e zero `ERROR`. O placar agregado não contém os nomes das falhas nem as edições. A tabela liga cada grupo às testemunhas sustentadas pelo código e pelo relato dos mutantes individuais. A correspondência exata com os cinco logs agregados [nao verificado]. `red_placar.txt:1–8` (anexo), `app/docs/PROMPTS.md:3224–3225`.
+
+| Mutante do placar | Testemunha da regra |
+|---|---|
+| `mut_interrompe` | As 14 falhas são compatíveis com `test_recibo_preparacao_e_recusas_antes_da_rota` (7), `test_recibo_preparacao_vm` (5), `test_recibo_acorda_rc71_pelos_dois_caminhos` na cópia limpa (1) e o caso final de `LABELS` em `test_recibo_exclui_ajuda_manutencao_uso_invalido_e_seco` (1). `bin/tests/test_suite_impacto.py:936–950,1007–1084` |
+| `mut_rcremoto` | `test_recibo_pista_rc75_remoto_preservado` exige rc `1` e `rc remoto=75` na mesma linha. É a testemunha do mutante individual `pista-75`. `bin/tests/test_suite_impacto.py:913–922` |
+| `mut_jobpouso` | `test_recibo_pouso_preserva_os_dois_jobs` exige os dois pares host/ID. É a testemunha de `primeiro-job`. `bin/tests/test_suite_impacto.py:952–965` |
+| `mut_selecao` | `test_recibo_pre_opus_com_only_e_recorte` exige `recorte` para `--only` direto, e `test_recibo_volta_pista3_preserva_decisao_sem_porque` exige `selecao` para `--volta` e `Ran 7` do log com mapa `1/2`. O anexo identifica a primeira testemunha para `only-inteira`, mas uma falha agregada sozinha não identifica qual alteração foi aplicada. `bin/tests/test_suite_impacto.py:891–900,967–988`, `red_placar.txt:8` (anexo) |
+| `mut_estado` | `test_estado_inteira_sem_ran_nao_entra_no_numerador` exige excluir pedidos sem `Ran`, incluir a vermelha com sete testes e contar as linhas físicas. É a testemunha tanto de `estado-sem-ran` quanto de `estado-total-unico` no relato individual. `bin/tests/test_suite_impacto.py:1138–1158` |
+
+O RED de origem do `Ran` morde: a espera simulada não traz `Ran`, o mapa aponta `1/2` e só o log traz `7`. O teste da VM também distingue a ordem de emissão da concatenação antiga. Já os testes de `--only` e filtros finais exigem **rc `0` e recibo `recorte`**, portanto prendem a classificação e deixam passar a violação do aval. O teste de dois jobs usa dois logs vazios, e os de interrupção exercitam retornos explícitos. Ficam sem testemunha nesses casos o `TERM` após aceite, o segundo host sem ID, a falha do `mktemp` da captura e o `Ran` de um pouso cujo argv o certificador rejeitou. `bin/tests/test_suite_impacto.py:872–900,936–1005,1007–1084,1138–1158`, `bin/suite.sh:718–724,762,868–877,1003–1006`.
+
+### 5. Censo de leitores e compatibilidade
+
+| Leitor ou consumidor | Resultado |
+|---|---|
+| `bin/suite_impacto_estado.py` | Único leitor operacional direto do TSV encontrado na cópia. Aceita nove campos e os cinco campos do esquema `fim, executor, job, escopo, rc`, estes como pedidos sem medida. Na sonda em memória, o esquema histórico documentado `início, fim, quem, escopo, rc` resultou em `recibo inválido`. Uma linha de cinco e outra de nove com a mesma chave e campos expandidos diferentes resultaram em `recibos divergentes`. Duas coletas com a mesma chave e horários diferentes também derrubam a seção. `bin/suite_impacto_estado.py:35–72`, `app/docs/RELATO.md:7500,7503` |
+| `bin/gerar_estado.py` → `bin/relato.sh` → unit do relato | O gerador importa `linha()` e insere o texto devolvido na seção. O formato de retorno continua compatível e o selo verifica sua publicação. Um registro inválido vira `nao sei` na seção. Erro de I/O ou de decodificação em `readlines()` se propaga pela chamada direta e pode abortar a geração. A unit aponta para a raiz viva. `bin/suite_impacto_estado.py:37–62`, `bin/gerar_estado.py:323–345,400–402`, `bin/relato.sh:22,49`, `bin/hasner-relato.service:12–15`, `bin/tests/test_suite_impacto.py:1183–1201` |
+| CLI, selos e histórico | A CLI imprime `linha()` e o selo lê o TSV de fixture e invoca o leitor. O leitor histórico `pista_estado.py` aparece no RELATO. O laudo c1 registra que o leitor antigo de cinco campos rejeita nove. Outros leitores operacionais e eventual convivência de versões em produção [nao verificado]. `bin/suite_impacto_estado.py:91–100`, `bin/tests/test_suite_impacto.py:829–843,1086–1114,1160–1191`, `app/docs/RELATO.md:7500,7503`, `laudo_ver_c1.md:27` (anexo) |
+
+Na sonda com uma janela contendo apenas rc `75` sem `Ran`, a taxa saiu `0.00` e o total registrou um pedido sem execução comprovada. Esse zero descreve a contagem observada. O conteúdo real do TSV, a existência do marco em produção, a escolha desde 16:33, o primeiro efeito numa volta real e a publicação efetiva [nao verificado]. `bin/suite_impacto_estado.py:16–32,67–88`, `app/docs/PROMPTS.md:3515`.
+
+Laudo entregue no chat. A verificação local usou leitura, prévias `--seco` e sondas em memória. O placar é o dos anexos. A execução operacional da suíte [nao verificado]. `bin/suite.sh:399–405`, `red_placar.txt:1–8` (anexo).
+
+## 04/12 23:40 · sessao b7e407ed0875 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
+
+A c30 migra o lançamento para `executa_com_prazo` e preserva o `argv`, o `--dump-dom`, o prazo de 60 s e as asserções. [app/core/tests/test_volta_ao_contexto_chromium.py:72](/home/ronald/wt-codex-smoke-chromium-encerra-0-225610/app/core/tests/test_volta_ao_contexto_chromium.py:72)
+
+- **Selo** — `Ran 74 tests`, `OK`, `rc=0`. [app/r.md:14](/home/ronald/wt-codex-smoke-chromium-encerra-0-225610/app/r.md:14)
+- **RED-CERTO** — Na forma antiga e com o mutante que restaura `subprocess.run(..., capture_output=True, text=True, timeout=60)`, `test_todo_lancamento_de_chromium_passa_pelo_helper` acusou `comando nao resolvido` na linha 71 e saiu com `rc=1`. [app/r.md:13](/home/ronald/wt-codex-smoke-chromium-encerra-0-225610/app/r.md:13) · [app/r.md:16](/home/ronald/wt-codex-smoke-chromium-encerra-0-225610/app/r.md:16)
+- **Smoke bloqueado** — `Ran 1 test`, `FAILED`, `rc=1`. O executável Chromium não estava no `PATH` da cópia. Envio real, DOM e rolagem [nao verificado]. [app/r.md:15](/home/ronald/wt-codex-smoke-chromium-encerra-0-225610/app/r.md:15)
+
+Entregues o censo e a mensagem com `padrao=juiz unico`. [app/r.md:22](/home/ronald/wt-codex-smoke-chromium-encerra-0-225610/app/r.md:22) · [app/msg_c30.txt:15](/home/ronald/wt-codex-smoke-chromium-encerra-0-225610/app/msg_c30.txt:15)
 
 ## 04/12 23:40 · sessao 413520979f7f · RAZAO-DA-SOBRA · construtor · origem=Code
 
@@ -222,181 +378,4 @@ VAO-DA-JORNADA-JUIZ | REGRA-ALVO: — | nenhum: a obra centraliza a decisão do 
 | E4C-F5-FALTA | **Nenhum.** E4C-F5-82-FALTA corrige o destino do cartão e a guarda de reabertura. AUS-05 mede a lavra do furo, e a amostra 8792 registra decisão pendente e cadastro (`app/docs/BACKLOG.md:2158`, `app/docs/RELATO.md:755`, `app/chamados/models.py:2624`, `app/ponto/tests/test_inventario_ausencia.py:105–143`, `causas_diff_comp10.md:22`). | Sem alvo. AUS-05 segue em `skip` (`app/ponto/tests/test_inventario_ausencia.py:105`). |
 | RAMO2-HERANCA | **Nenhum comprovado.** A cura corrige a herança entre pares na virada. FOL-12 usa um plantão e tem skip por normais. O −0,18 h de reflexo de DSR de col297 aparece no DIFF de frota da obra; as linhas de reflexo do DIFF TXT × DP ficam sem quantidade comparável nessa unidade (`app/docs/BACKLOG.md:2293`, `app/ponto/motor_calculo_v2.py:2583–2614`, `app/folha/tests/test_inventario_folha.py:315–329`, `app/docs/RELATO.md:18901,19098`, `diff_dp_comp10.md:142–153`). | Sem alvo. Efeito na conciliação TXT × DP [nao verificado]. |
 
-## 04/12 22:53 · sessao fe6725ac9cbd · - · - · origem=Ronald (tmux)
-
-Nenhum alvo confirmado pelo critério estrito nas sete pousadas. Efeito pós-pouso no DIFF TXT × DP [nao verificado]. `causas_diff_comp10.md:17–25` [nao verificado]
-
-| Obra | Casos ou linhas atribuíveis | Estado na HEAD |
-|---|---|---|
-| FERIADO-UM-JUIZ | Nenhum. A obra unifica a dobra em feriado de folga, fora do 12×36. A falha de compensação é outra regra e a amostra da 0200 é 12×36. `app/docs/BACKLOG.md:2274`, `app/ponto/calculador/regras.py:403–432`, `app/docs/FILA.md:20`, `causas_diff_comp10.md:18` | Sem caso atribuível. |
-| FERIADO-SEM-LIMITE | Nenhum. O motor retira da dobra o suprimido já indenizado, enquanto a amostra da 0243 aponta método fixo do DP e os dois dias nomeados são da competência 11. `app/docs/BACKLOG.md:2087`, `app/ponto/motor_calculo_v2.py:3531–3538`, `causas_diff_comp10.md:20` | Sem caso atribuível. |
-| FERIADO-L097-MOTOR | Nenhum confirmado. O motor libera feriado em folga com escala certa nos ciclos elegíveis. A amostra da 0200 é 12×36 e a 0150 não identifica dias de feriado elegíveis. O recálculo da obra moveu nove vínculos na competência 10, +62,40 h em HE100 feriado, sem identificação da interseção com o DIFF DP. `app/docs/BACKLOG.md:2275`, `app/ponto/motor_calculo_v2.py:1613–1624`, `app/docs/RELATO.md:18214`, `causas_diff_comp10.md:18–19` | [nao verificado] para o DIFF DP pós-pouso. |
-| ESCALA-NAO-DESCREVE | Nenhum. A obra propõe correção de cadastro a partir de órfãs recorrentes. Os achados da bateria sobre folga são pausa do template consumindo a saída e atestado sobrescrevendo a folga declarada. `app/docs/BACKLOG.md:2772`, `app/escala/services/cadastro_realidade.py:794–804,1053–1058`, `app/docs/FILA.md:19,24` | Sem caso atribuível. |
-| INTERVALO-PRE-ASSINALADO | Nenhum confirmado. A 0243 não identifica a combinação de intervalo cadastrado, sem batidas, e flag de não indenizar. O BACKLOG restringe a aplicação à competência 11 em diante e o RELATO registra que o merge listado não alterou o motor. `app/docs/BACKLOG.md:2799`, `app/docs/RELATO.md:19137`, `app/ponto/motor_calculo_v2.py:900–905,2973–2982`, `causas_diff_comp10.md:20` | [nao verificado] para o DIFF DP pós-pouso. |
-| E4C-F5-FALTA | Nenhum. A E4C-F5-82-FALTA cura eleição da disputa, guarda da reabertura e ordenação de perguntas. O furo com pergunta aberta da bateria falha na lavra do dia. `app/docs/BACKLOG.md:2158`, `app/docs/RELATO.md:755`, `app/chamados/models.py:2593–2601`, `app/docs/FILA.md:25` | Sem caso atribuível. |
-| RAMO2-HERANCA | Nenhum. A obra corrige a atribuição de dois pares pelo vão de até seis horas. O teste da virada do corte usa um par e pula por falta de normais no TXT. O reflexo DSR medido na competência 10 tem vínculo conhecido na sonda da obra, mas o DIFF DP traz reflexos sem comparável FM/TXT. `app/docs/BACKLOG.md:2293`, `app/ponto/motor_calculo_v2.py:2583–2614`, `app/folha/tests/test_inventario_folha.py:315–329`, `app/docs/RELATO.md:18901,19098`, `diff_dp_comp10.md:142–153` | [nao verificado] para o DIFF DP pós-pouso. |
-
-## 04/12 22:53 · sessao f60882508f81 · - · - · origem=Ronald (tmux)
-
-RAMO2-B-EM-TURNO-QUE-CRUZA | REGRA-ALVO:  | nenhum: a obra preserva o trabalhado e o noturno da cauda após o marco quando o turno cruza a meia-noite; a amostra de 0025 registra escala fixa e batidas, e a de 0150 deixa a autorização de HE a confirmar. app/docs/PROMPTS.md:3052; app/ponto/motor_calculo_v2.py:1867–1916,2957–2999; causas_diff_comp10.md:17,19,25.
-
-PAR-PELO-TURNO | REGRA-ALVO:  | nenhum: a obra unifica o dia do par e retira o corte de previsto + 4 h; o skip da bateria é a saída absorvida pela pausa do template, e o efeito sobre a rubrica 0150 de col155 na captura está [nao verificado]. app/docs/BACKLOG.md:746,2109,2299; app/ponto/turnos.py:1219–1236,1356–1376,1430–1457,3034–3045; app/ponto/tests/test_inventario_escala.py:424–448; causas_diff_comp10.md:19,25.
-
-VAO-DA-JORNADA-JUIZ | REGRA-ALVO:  | nenhum: a obra centraliza a regra do vão inclusivo de 6 h com impacto zero declarado. app/docs/BACKLOG.md:2318; app/docs/TICKETS.md:1205–1206; app/ponto/motor_calculo_v2.py:2583–2614.
-
-## 04/12 22:53 · sessao 12311729d943 · - · - · origem=Ronald (tmux)
-
-DIA-DA-BATIDA-JUIZ-UNICO | REGRA-ALVO: — | nenhum: a obra unifica o dia e o universo das batidas apuráveis; o cenário de virada pula pela rubrica de normais e o ensaio que retrata uma batida falha no aviso ao DP (`app/docs/RELATO.md:11`; `app/ponto/turnos.py:2971`; `app/folha/tests/test_inventario_folha.py:315`, `:324`, `:364`, `:373`, `:420`; `app/docs/FILA.md:22`).
-
-RAZAO-DA-SOBRA | REGRA-ALVO: — | nenhum: a obra registra a razão e o instante da sobra e publica os turnos abertos pelo escritor único; a falha de lavratura registrada é a perda do furo de um dia previsto com pergunta aberta, e a amostra do DIFF deixa a causa estrutural [nao verificado] (`app/docs/BACKLOG.md:2187`, `:2188`; `app/docs/RELATO.md:13`; `app/ponto/services/cartorio.py:750`; `app/ponto/services/fechamento.py:1169`; `app/ponto/tests/test_inventario_ausencia.py:105`, `:143`; `app/docs/FILA.md:25`; `causas_diff_comp10.md:24–25`).
-
-E4B-SCA-25-COBRANCA-INDEVIDA | REGRA-ALVO: — | nenhum: a obra encerra chamado ainda vivo após absolvição pela célula; os ensaios próximos verificam o furo de um chamado válido, zero emissão em ausência ou retenção de célula acusadora sem chamado (`app/docs/BACKLOG.md:2505`; `app/chamados/reconciliador.py:1103`, `:1161`; `app/ponto/tests/test_inventario_ausencia.py:117–143`, `:214–221`, `:279–292`; `app/folha/tests/test_inventario_competencia.py:460–472`).
-
-OS6-BOTAO-DO-DIA | REGRA-ALVO: — | nenhum: a obra publica o destino de Validar ou Decidir por data na gaveta do Retrato; o teste de retenção verifica os dias incluídos e a conciliação mede retenções e rubricas, sem evidência de botão sem destino (`app/docs/BACKLOG.md:2319`; `app/chamados/services/tarefa_do_dia.py:791`, `:818–873`; `app/folha/retrato_folha.py:1067`; `app/folha/tests/test_inventario_competencia.py:460–472`; `causas_diff_comp10.md:14–25`).
-
-## 04/12 22:52 · sessao 1d2a08999cbb · SUITE-POR-IMPACTO · construtor · origem=Code
-
-Implementei o recibo único de nove campos em `logs/suites.log` na raiz viva. A VM e a pista usam o mesmo escritor. O motivo da volta fica na própria linha, e as inteiras de pré-opus e pouso seguem pelas rotas existentes. [bin/recursos.sh:106](/home/ronald/wt-codex-suite-por-impacto-224040/bin/recursos.sh:106) [bin/suite.sh:368](/home/ronald/wt-codex-suite-por-impacto-224040/bin/suite.sh:368) [bin/suite.sh:850](/home/ronald/wt-codex-suite-por-impacto-224040/bin/suite.sh:850)
-
-O ESTADO lê recibos de cinco e nove campos e compara rodadas e testes de inteiras e seleções por pouso nas duas janelas de 24 horas. [bin/suite_impacto_estado.py:15](/home/ronald/wt-codex-suite-por-impacto-224040/bin/suite_impacto_estado.py:15) [nao verificado]
-
-**Verificação local.** Os quatro casos novos falharam na base pelas asserções esperadas. Com a cura, `Ran 67 tests in 22.322s`, `OK`, rc 0. O selo adjacente `test_suite_sh.sh` também saiu com rc 0. A execução local usou dublês e remapeou os caminhos ignorados das fixtures para temporários em `bin/`. [r.md:19](/home/ronald/wt-codex-suite-por-impacto-224040/app/r.md:19) [nao verificado]
-
-Os testes falharam com cada mutante aplicado: retirar a chamada do escritor na VM, retirar a chamada na pista, esvaziar o motivo capturado da volta e contar recortes como seleções no leitor. [r.md:12](/home/ronald/wt-codex-suite-por-impacto-224040/app/r.md:12) [nao verificado]
-
-Entreguei o relato em [r.md](/home/ronald/wt-codex-suite-por-impacto-224040/app/r.md:1) e a mensagem de commit em [msg_c1.txt](/home/ronald/wt-codex-suite-por-impacto-224040/app/msg_c1.txt:1). O primeiro efeito numa volta operacional segue [nao verificado]. A certificação cabe ao Code e ao opus verificador. [r.md:23](/home/ronald/wt-codex-suite-por-impacto-224040/app/r.md:23) [nao verificado]
-
-## 04/12 22:48 · sessao 7fa6eb4a2fcf · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-Entreguei a cura c6 na cópia. O `_rec` voltou a fechar antes da ressuscitação, com autorização do mesmo juiz CSF e com contador e rejulgamento preservados. O consumidor voltou a entregar a folga reescrita à porta canônica, inclusive com lavra humana `trabalhou` para cobrança sem marcos nomeados. O C12 usa a identidade de S37 na BASE, o D2 passou com seis fechos e o `MAPA.md` foi regenerado pelo gerador. `app/ponto/services/cartorio.py:1623`, `app/chamados/reconciliador.py:1618`, `app/ponto/supra_juiz.py:584`, `app/chamados/tests/e4b_c12_verificar.py:144`, `app/ponto/tests/test_dst_l2_jz1_rejeita_justificativa.py:457`, `app/docs/MAPA.md:184`
-
-- **Mutante da ordem** — move o `_rec` para depois da ressuscitação. O teste falha porque o fio é religado. `app/mut_c6.json:3`, `app/ponto/tests/test_e4b_c5_sem_banco.py:302`
-- **Mutante da folga** — retira a folga reescrita da consulta de células do evento. O teste falha porque a retratação esperada não ocorre. `app/mut_c6.json:10`, `app/ponto/tests/test_e4b_c5_sem_banco.py:171`
-
-Passaram 50 testes dirigidos. Os 21 mutantes do manifesto reconstituído falharam por asserção em memória. O gerador usou os totais de portas versionados. A contagem pelo resolvedor Django, os quatro casos ORM da triagem e a suíte inteira ficam **[nao verificado]**. O comando local parou no import de `django.core`. `app/r.md:7`, `:11`, `:12`, `app/manage.py:11`
-
-Entregáveis: [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:1), [msg_c6.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c6.txt:1) e [mut_c6.json](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/mut_c6.json:1).
-
-## 04/12 22:45 · sessao ef7c502b2ef5 · R1-SEM-DONO-2611 · leitura · origem=Code
-
-RESUMO: achado 65 | proximo: encaminhar os 28 complementos às obras indicadas | onde: app/docs/BACKLOG.md:836  
-leis lidas: L-032 (`app/docs/LEIS.md:80`), L-084 (`app/docs/LEIS.md:116`), L-085 (`app/docs/LEIS.md:117`), L-099 (`app/docs/LEIS.md:122`), L-114 (`app/docs/LEIS.md:154`), L-115 (`app/docs/LEIS.md:153`).
-
-**65 de 65 dias com obra responsável pelo encaminhamento.** São 30 atribuições do anexo, 7 enquadramentos adicionais em escopo existente e 28 complementos. As 65 linhas ficam no placar `ESTRUTURA`. A entrega é o conteúdo de `r.md` nesta resposta. A publicação em `logs/r1remede/` fica `[nao verificado]`. `app/docs/RELATO.md:523,1894,9018,9601` · `app/docs/BACKLOG.md:824,836` · `r1_sem_dono_ja_0412_2240.txt:1`
-
-### O que sustenta cada classe dos 35
-
-- **`e6_zero_esp_trabalho` — 6 dias.** O E6 atribui cada bloco à data civil da primeira batida e lê zero quando o dia não tem chave de minutos. O espelho pode ter um parcial fechado na chave do turno. Para col037 em 05/10, há registro do par pós-pausa que explica os 241 min do espelho. Para col382 em 30/09, há registro nominal da cauda e dos 364 min numa divergência entre grade e ata. A proveniência do valor lido em 04/12 e o deslocamento exato dos pares nos demais dias ficam `[nao verificado]`. `app/ponto/calculador/nucleo.py:235–246` · `app/ponto/management/commands/e6_oraculo.py:263–269,342–372` · `app/ponto/turnos.py:609–622,719–741` · `app/ponto/turnos.py:267–277` · `app/docs/RELATO.md:2291,9008` · `app/docs/RELATO-ARQUIVO.md:36283–36307`
-- **`esp_zero_e6_trabalho` — 4 dias.** O E6 forma um par e encontra minutos. Do outro lado, o realizado soma os turnos daquele `data_turno` com fecho. Sem turnos, retorna `None`, e o comando tenta `pago_h`. Sem valor nas duas fontes, o dia é pulado. Portanto há um zero lido nos quatro dias, e a origem exata desse zero fica `[nao verificado]`. Col348 tem uma obra nominal de intermitente sem convocação, com nexo para 11/10 `[nao verificado]`. `app/ponto/calculador/nucleo.py:235–246` · `app/ponto/turnos.py:609–622,719–741,756–771` · `app/ponto/management/commands/e6_oraculo.py:263–269,342–372` · `app/docs/BACKLOG.md:1499,2490` · `r1_dono_20261204.txt:12,22,37,80`
-- **`diverge_10_60` — 9 dias.** O E6 soma pares adjacentes. O realizado usa o fecho do turno e a pausa reconhecida pelo juiz ou a janela declarada na célula. Isso explica as assinaturas de pausa da tabela. Col369 tem registro do vão interno pago no espelho. Col864 tem a mesma assinatura em feriado, com a causa por chave `[nao verificado]`. O `−10` impresso de col114 em 08/11 preserva a classe porque o teste de tolerância precede o arredondamento. `app/ponto/calculador/nucleo.py:235–252` · `app/ponto/turnos.py:734–771,798–865` · `app/ponto/services/espelho.py:265–273` · `app/ponto/management/commands/e6_oraculo.py:362–372,400–404` · `app/docs/RELATO.md:9020,9646` · `r1_dono_20261204.txt:23,35,51`
-- **`diverge_acima_60` — 16 dias.** O limite junta mecanismos diferentes. Há pareamento posicional documentado, indícios de atribuição da madrugada e um caso candidato de soma versus exibição. A tabela aponta o ramo por chave. Onde o recorte só mostra os totais, a causa de origem fica `[nao verificado]`. `app/ponto/management/commands/e6_oraculo.py:362–378` · `app/ponto/calculador/nucleo.py:214–246` · `app/ponto/services/espelho.py:624–647,734–757` · `app/docs/RELATO.md:1894,1908,5048` · `r1_dono_20261204.txt:28–36,47–81`
-
-### Erros do `e6_oraculo`
-
-- **Os 15 do anexo têm fundamento para a fila `ORACULO-E6-43-DEFEITOS`, pela linha `EV-NA-BRECHA-1611`.** São 13 de col252 pela assinatura de pausa pré-assinalada, nas linhas R14–21 e R58–62, e dois pelo carimbo de corte, col909 em 11/11 e col922 em 02/11. Nos 13, o E6 soma só os pares e prescinde da janela cadastrada. Nos dois cortes, o defeito verificável é que o próprio E6 deixou um bloco ímpar. O valor correto do dia fica `[nao verificado]` nos dois. Em col909, `831` fica fora de `245–374`. Em col922, `419` cabe em `282–479`. `app/docs/BACKLOG.md:824` · `app/docs/GRADE-MESTRA.md:303` · `app/docs/RELATO.md:523,4341,5047` · `app/ponto/calculador/nucleo.py:214–252` · `app/ponto/management/commands/e6_oraculo.py:393–403` · `r1_dono_20261204.txt:14–21,58–62,75,78`
-- **Dos 35, mais 7 têm atribuição sustentada ao instrumento.** A sonda anterior atribuiu a divergência ao E6 em col114 15/11, col130 29/10, col220 10/11, col874 22/10 e col996 10/11. As cinco chaves permanecem no recorte de 04/12. O ramo exato por chave na rodada de 04/12 fica `[nao verificado]`. Para col478 25/09 e col854 04/10, o histórico registra pares `E/E` de 465 e 395 segundos. O pareamento posicional do E6 soma esses pares como trabalho e reproduz os pisos impressos de 8 e 7 min. `app/docs/RELATO.md:1894,9018,9601` · `app/ponto/calculador/nucleo.py:235–246` · `app/ponto/management/commands/e6_oraculo.py:401–404` · `r1_dono_20261204.txt:28,34,52–53,57,73,81`
-- **O instrumento também é candidato** para col252 18–19/11 pela mesma assinatura dos 13, para col112 21–22/10 pelo dossiê de pareamento e para col746 24/09 pela sequência `E/E/S/S` registrada na fixture. O replay exato dessas cinco chaves fica `[nao verificado]`. Para col922 em 01/11, o diagnóstico anterior aponta soma versus exibição do sistema, com nexo para `1382 × 68` em 04/12 `[nao verificado]`. `app/docs/RELATO.md:1908,4877,5048,8788` · `app/escala/tests/test_juiz_do_par_ata_casa_pelo_turno.py:319–326` · `app/ponto/calculador/nucleo.py:235–252` · `r1_dono_20261204.txt:32,47–48,63–64,77`
-
-### Texto dos complementos
-
-| Obra existente | Linhas ESTRUTURA do anexo de 04/12 | Complemento |
-|---|---|---|
-| MOTOR-LE-O-TURNO — `app/docs/BACKLOG.md:2448` | R10–11, R29–30, R66 | Incluir os cinco pares dia–colaborador em que a chave do E6 fica sem minutos e o espelho tem realizado positivo, para conferir a origem e o dia do parcial. |
-| O195 — `app/docs/BACKLOG.md:1612` | R25 | Incluir o confronto dos 364 min de col382 em 30/09 entre a cauda atribuída pelo juiz, o realizado lido e a chave civil do E6. |
-| O54 / E1-sem-previsão — `app/docs/BACKLOG.md:1499` · `app/core/espelho_verdade.py:60–61` | R12, R37, R80 | Incluir os três espelhos zerados com par positivo no E6, identificando a célula, o turno fechado e a fonte do zero em cada chave. |
-| INTERMITENTE-SEM-CONVOCACAO — `app/docs/BACKLOG.md:2490` | R22 | Incluir col348 em 11/10 para verificar se a célula do intermitente explica o espelho zero diante do par de 665 min do E6. |
-| R1-ESTRUTURA-91 — `app/docs/BACKLOG.md:1929` | R23, R26–27, R35 | Incluir as duas assinaturas de `−60` em feriado e os dois pares de `+11/+13`, com o papel das batidas e a pausa declarada por chave. |
-| ORACULO-E6-43-DEFEITOS, via EV-NA-BRECHA-1611 — `app/docs/BACKLOG.md:824` | R32, R47–48, R63–64 | Incluir as cinco chaves candidatas, conferindo o pareamento posicional de col746 e col112 e a pausa pré-assinalada de col252. |
-| EV-NA-BRECHA-1611 — `app/docs/BACKLOG.md:824` | R51, R74 | Incluir col114 em 08/11 e col884 em 08/11 para identificar os papéis das batidas internas e a origem dos descontos de pausa. |
-| MOTOR-LE-O-TURNO-DIA-DO-PAR — `app/docs/BACKLOG.md:2077` | R56, R69 | Incluir os dois dias de oito batidas na conferência de pertencimento dos pares de madrugada entre dia civil, dia do turno e chave do E6. |
-| O54 / E3-geometria — `app/docs/BACKLOG.md:1499` · `app/docs/RELATO.md:5048` | R31, R36, R67, R77, R79 | Incluir os cinco dias no confronto entre turnos somados no realizado, turnos exibidos e pares do E6, preservando a hipótese nominal de soma versus exibição de col922. |
-
-### Tabela final dos 65 dias
-
-`R` é a linha `ESTRUTURA` de `r1_dono_20261204.txt`, também usada como referência na coluna **Linha do anexo** de `estrutura_por_obra_20261204.md`. As datas são de 2026 e a competência é a seção da sonda. `B` = `app/docs/BACKLOG.md`, `REL` = `app/docs/RELATO.md`, `E6` = `app/ponto/management/commands/e6_oraculo.py`, `N` = `app/ponto/calculador/nucleo.py`, `T` = `app/ponto/turnos.py`, `ESP` = `app/ponto/services/espelho.py`, `M` = `app/ponto/motor_calculo_v2.py` e `JHE` = `app/ponto/janela_he.py`. `s` indica complemento nesta leitura. `r1_dono_20261204.txt:2,10–38,46–82` · `app/docs/LEIS.md:77,122,154`
-
-| Comp | Colab | Data | Classe | Causa e linha ESTRUTURA | Obra dona | Compl. |
-|---:|---|---|---|---|---|:---:|
-| 10 | col037 | 10-05 | `e6_zero_esp_trabalho` | R:10 · Parcial pós-pausa de 241 no espelho, piso 0 na chave E6. Posição do par no E6 `[nao verificado]`. REL:2291,9008 · N:235–246 · T:719–741 | MOTOR-LE-O-TURNO · B:2448 | s |
-| 10 | col037 | 10-09 | `e6_zero_esp_trabalho` | R:11 · Espelho 241, E6 sem minutos na chave. Par e dia de origem `[nao verificado]`. E6:350–372 · N:235–246 · T:719–741 | MOTOR-LE-O-TURNO · B:2448 | s |
-| 10 | col129 | 10-12 | `esp_zero_e6_trabalho` | R:12 · Par de 779 no E6, realizado lido 0 em aberto. Fecho e fonte do zero `[nao verificado]`. N:235–246 · T:719–741 · E6:263–269 | O54 / E1-sem-previsão · B:1499 | s |
-| 10 | col218 | 10-15 | `e6_zero_esp_trabalho` | R:13 · Parcial de 105 em aberto. O caso nominal é a cauda da madrugada que o filtro da ata retirava pela data civil. M:707–716,2517–2532 · E6:350–372 | R1-A-i-FILTRO-DATA-CIVIL · B:1863 | n |
-| 10 | col252 | 09-23 | `diverge_10_60` | R:14 · Pausa pré-assinalada, `+46`. N:245–252 · T:756–764 · REL:523,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
-| 10 | col252 | 09-24 | `diverge_10_60` | R:15 · Pausa pré-assinalada, `+46`. N:245–252 · T:756–764 · REL:523,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
-| 10 | col252 | 09-25 | `diverge_10_60` | R:16 · Pausa pré-assinalada, `+48`. N:245–252 · T:756–764 · REL:523,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
-| 10 | col252 | 09-28 | `diverge_10_60` | R:17 · Pausa pré-assinalada, `+46`. N:245–252 · T:756–764 · REL:523,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
-| 10 | col252 | 10-01 | `diverge_10_60` | R:18 · Pausa pré-assinalada, `+45`. N:245–252 · T:756–764 · REL:523,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
-| 10 | col252 | 10-02 | `diverge_10_60` | R:19 · Pausa pré-assinalada, `+48`. N:245–252 · T:756–764 · REL:523,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
-| 10 | col252 | 10-06 | `diverge_10_60` | R:20 · Pausa pré-assinalada, `+46`. N:245–252 · T:756–764 · REL:523,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
-| 10 | col252 | 10-09 | `diverge_10_60` | R:21 · Pausa pré-assinalada, `+48`. N:245–252 · T:756–764 · REL:523,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
-| 10 | col348 | 10-11 | `esp_zero_e6_trabalho` | R:22 · Par E6 de 665, espelho 0 em folga. Convocação e fecho do turno `[nao verificado]`. N:235–246 · T:719–741 · E6:263–269 · B:2490 | INTERMITENTE-SEM-CONVOCACAO · B:2490 | s |
-| 10 | col369 | 10-12 | `diverge_10_60` | R:23 · Feriado, espelho igual ao vão de 476 e E6 soma 416. Histórico registra pausa interna agregada ao trabalho e diverge sobre os tipos gravados. T:734–771,798–865 · N:245–252 · REL:9020,9646 | R1-ESTRUTURA-91 · B:1929 | s |
-| 10 | col382 | 09-21 | `diverge_acima_60` | R:24 · Plantão cujo marco de início é da véspera, embora a entrada seja após meia-noite. Delta de 389 registrado. T:248–265 · M:2582–2586 · B:1525,1629 | O76 · B:1525 | n |
-| 10 | col382 | 09-30 | `e6_zero_esp_trabalho` | R:25 · Cauda historicamente atribuída em chaves diferentes, com os mesmos 364 min no gravado. Fonte dos 364 no espelho de 04/12 `[nao verificado]`. T:267–277 · N:235–246 · `app/docs/RELATO-ARQUIVO.md:36290–36307` | O195 · B:1612 | s |
-| 10 | col451 | 09-23 | `diverge_10_60` | R:26 · Par E6 inteiro de 718, parcial do espelho 707. Origem dos 11 min `[nao verificado]`. N:235–246 · T:734–771 | R1-ESTRUTURA-91 · B:1929 | s |
-| 10 | col451 | 09-25 | `diverge_10_60` | R:27 · Par E6 inteiro de 718, parcial do espelho 705. Origem dos 13 min `[nao verificado]`. N:235–246 · T:734–771 | R1-ESTRUTURA-91 · B:1929 | s |
-| 10 | col478 | 09-25 | `diverge_acima_60` | R:28 · E6 soma `E/E` de 465 s, que imprime 8 min. A borda posicional mantém a segunda `E` no vão do dia. N:235–246 · T:638–732 · REL:9018,9601 | ORACULO-E6-43-DEFEITOS · B:824 | n |
-| 10 | col515 | 10-09 | `e6_zero_esp_trabalho` | R:29 · Espelho 244 com piso 0, em aberto. Par e dia de origem `[nao verificado]`. E6:350–372 · N:235–246 · T:719–741 | MOTOR-LE-O-TURNO · B:2448 | s |
-| 10 | col515 | 10-11 | `e6_zero_esp_trabalho` | R:30 · Espelho 245 com piso 0, em aberto. Par e dia de origem `[nao verificado]`. E6:350–372 · N:235–246 · T:719–741 | MOTOR-LE-O-TURNO · B:2448 | s |
-| 10 | col723 | 10-08 | `diverge_acima_60` | R:31 · Espelho 440 dentro do intervalo numérico 345–500. Diferença entre pares do E6 e soma dos turnos, origem dos 95 min `[nao verificado]`. N:235–252 · T:719–771 | O54 / E3-geometria · B:1499 | s |
-| 10 | col746 | 09-24 | `diverge_acima_60` | R:32 · Fixture nominal `E/E/S/S`, com papéis internos definidos pela ata. O E6 soma os pares adjacentes. Replay do piso 193 `[nao verificado]`. N:245–246 · `app/escala/tests/test_juiz_do_par_ata_casa_pelo_turno.py:319–326` | ORACULO-E6-43-DEFEITOS · B:824 | s |
-| 10 | col841 | 10-20 | `diverge_acima_60` | R:33 · Caso nominal de pausa deslocada, órfã na ata, com 681 min no juiz. ESP:265–273 · T:734–771,798–865 · B:1892 | ATA-X-TURNO-PAUSA · B:1892 | n |
-| 10 | col854 | 10-04 | `diverge_acima_60` | R:34 · E6 soma `E/E` de 395 s, que imprime 7 min. A borda posicional mantém a segunda `E` no vão do dia. N:235–246 · T:638–732 · REL:9018,9601 | ORACULO-E6-43-DEFEITOS · B:824 | n |
-| 10 | col864 | 10-12 | `diverge_10_60` | R:35 · Feriado, espelho e teto 509, piso 449. Vão interno de 60 excluído pelo E6. Reconhecimento desse vão como pausa pela célula `[nao verificado]`. N:235–252 · T:734–771 | R1-ESTRUTURA-91 · B:1929 | s |
-| 10 | col876 | 09-21 | `diverge_acima_60` | R:36 · Quatro batidas no recorte e piso 665 contra parcial 550. Pareamento e fecho que geraram a diferença `[nao verificado]`. N:235–252 · T:609–622,734–771 | O54 / E3-geometria · B:1499 | s |
-| 10 | col988 | 10-10 | `esp_zero_e6_trabalho` | R:37 · Par de 180 no E6, espelho 0 em aberto. Fecho e fonte do zero `[nao verificado]`. N:235–246 · T:719–741 · E6:263–269 | O54 / E1-sem-previsão · B:1499 | s |
-| 11 | col037 | 11-14 | `e6_zero_esp_trabalho` | R:46 · Espelho 241, chave E6 sem minutos. Caso nominal do complemento já registrado. E6:350–372 · N:235–246 · B:2448 | MOTOR-LE-O-TURNO · B:2448 | n |
-| 11 | col112 | 10-21 | `diverge_acima_60` | R:47 · Par posicional E6 de 838 contra 546 do espelho. Pareamento é a hipótese nominal, nexo `[nao verificado]`. N:235–246 · T:719–771 · REL:1908 | ORACULO-E6-43-DEFEITOS · B:824 | s |
-| 11 | col112 | 10-22 | `diverge_acima_60` | R:48 · Par posicional E6 de 835 contra 541 do espelho. Pareamento é a hipótese nominal, nexo `[nao verificado]`. N:235–246 · T:719–771 · REL:1908 | ORACULO-E6-43-DEFEITOS · B:824 | s |
-| 11 | col113 | 10-30 | `e6_zero_esp_trabalho` | R:49 · Espelho 242, chave E6 sem minutos. Caso nominal registrado. E6:350–372 · N:235–246 · B:2448 | MOTOR-LE-O-TURNO · B:2448 | n |
-| 11 | col113 | 11-01 | `e6_zero_esp_trabalho` | R:50 · Espelho 241, chave E6 sem minutos. Caso nominal registrado. E6:350–372 · N:235–246 · B:2448 | MOTOR-LE-O-TURNO · B:2448 | n |
-| 11 | col114 | 11-08 | `diverge_10_60` | R:51 · Em relação ao teto 499, o espelho está 60 abaixo e o piso E6 está 70 abaixo. Pausa aposta pela célula e ramo exato `[nao verificado]`. O delta impresso `−10` é arredondado. N:245–252 · T:756–764 · E6:362–372,401 · REL:1908 | EV-NA-BRECHA-1611 · B:824 | s |
-| 11 | col114 | 11-15 | `diverge_10_60` | R:52 · Feriado, espelho e teto 499, piso 440. Sonda anterior atribui ao pareamento E6 frente ao realizado. Ramo de 04/12 `[nao verificado]`. N:214–246 · T:719–771 · REL:1894 | ORACULO-E6-43-DEFEITOS · B:824 | n |
-| 11 | col130 | 10-29 | `diverge_acima_60` | R:53 · Parcial 335 contra o piso 672. Sonda anterior atribui ao pareamento E6 frente ao realizado. Ramo de 04/12 `[nao verificado]`. N:214–246 · T:719–771 · REL:1894 | ORACULO-E6-43-DEFEITOS · B:824 | n |
-| 11 | col200 | 10-29 | `e6_zero_esp_trabalho` | R:54 · Espelho 180, chave E6 sem minutos. Caso nominal registrado. E6:350–372 · N:235–246 · B:2448 | MOTOR-LE-O-TURNO · B:2448 | n |
-| 11 | col200 | 11-02 | `e6_zero_esp_trabalho` | R:55 · Espelho 180, chave E6 sem minutos. Caso nominal registrado. E6:350–372 · N:235–246 · B:2448 | MOTOR-LE-O-TURNO · B:2448 | n |
-| 11 | col200 | 11-03 | `diverge_acima_60` | R:56 · `420 × 598`, oito batidas. Há par civil de 03/11 atribuído pelo juiz a 02/11. Vínculo desse par com os `+178` `[nao verificado]`. N:235–246 · T:1253–1274 · M:2582–2586 · REL:1908,2139 | MOTOR-LE-O-TURNO-DIA-DO-PAR · B:2077 | s |
-| 11 | col220 | 11-10 | `diverge_acima_60` | R:57 · Parcial 337 contra o piso 430. Sonda anterior atribui ao pareamento E6 frente ao realizado. Ramo de 04/12 `[nao verificado]`. N:214–246 · T:719–771 · REL:1894 | ORACULO-E6-43-DEFEITOS · B:824 | n |
-| 11 | col252 | 11-09 | `diverge_10_60` | R:58 · Pausa curta documentada e janela pré-assinalada, `+46`. N:245–252 · T:756–764 · REL:4341,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
-| 11 | col252 | 11-10 | `diverge_10_60` | R:59 · Pausa curta documentada e janela pré-assinalada, `+47`. N:245–252 · T:756–764 · REL:4341,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
-| 11 | col252 | 11-11 | `diverge_10_60` | R:60 · Pausa curta documentada e janela pré-assinalada, `+48`. N:245–252 · T:756–764 · REL:4341,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
-| 11 | col252 | 11-13 | `diverge_10_60` | R:61 · Pausa curta documentada e janela pré-assinalada, `+46`. N:245–252 · T:756–764 · REL:4341,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
-| 11 | col252 | 11-17 | `diverge_10_60` | R:62 · Pausa curta documentada e janela pré-assinalada, `+45`. N:245–252 · T:756–764 · REL:4341,5047 | ORACULO-E6-43-DEFEITOS · B:824 | n |
-| 11 | col252 | 11-18 | `diverge_10_60` | R:63 · `550 × 596–610`: vão menos piso 14, vão menos espelho 60. Mesma assinatura de pausa, marcações e célula `[nao verificado]`. N:245–252 · T:756–764 · REL:1908 | ORACULO-E6-43-DEFEITOS · B:824 | s |
-| 11 | col252 | 11-19 | `diverge_10_60` | R:64 · `554 × 599–613`: diferenças impressas de 14 e 59 frente ao teto. Mesma assinatura de pausa, marcações e célula `[nao verificado]`. N:245–252 · T:756–764 · REL:1908 | ORACULO-E6-43-DEFEITOS · B:824 | s |
-| 11 | col296 | 11-02 | `e6_zero_esp_trabalho` | R:65 · Espelho 345, chave E6 sem minutos. Caso nominal registrado. E6:350–372 · N:235–246 · B:2448 | MOTOR-LE-O-TURNO · B:2448 | n |
-| 11 | col302 | 11-20 | `e6_zero_esp_trabalho` | R:66 · Espelho 296, piso 0 em aberto. Par e dia de origem `[nao verificado]`. E6:350–372 · N:235–246 · T:719–741 · REL:1908 | MOTOR-LE-O-TURNO · B:2448 | s |
-| 11 | col334 | 11-17 | `diverge_acima_60` | R:67 · Parcial 300 contra piso 682. Posicionamento dos pares, fecho e papel da célula `[nao verificado]`. N:235–252 · T:609–622,719–771 | O54 / E3-geometria · B:1499 | s |
-| 11 | col382 | 11-10 | `e6_zero_esp_trabalho` | R:68 · Espelho 418, chave E6 sem minutos. Parcial de madrugada nominal no registro anterior. E6:350–372 · N:235–246 · REL:2291 | MOTOR-LE-O-TURNO · B:2448 | n |
-| 11 | col382 | 11-11 | `diverge_acima_60` | R:69 · `437 × 854`, oito batidas. Dossiê aponta madrugada. O efeito da relavra nessa chave e o par que explica `+417` ficam `[nao verificado]`. N:235–246 · T:1253–1274 · M:2582–2586 · REL:1908,1932 | MOTOR-LE-O-TURNO-DIA-DO-PAR · B:2077 | s |
-| 11 | col516 | 10-23 | `e6_zero_esp_trabalho` | R:70 · Espelho 361, chave E6 sem minutos. Caso nominal registrado. E6:350–372 · N:235–246 · B:2448 | MOTOR-LE-O-TURNO · B:2448 | n |
-| 11 | col727 | 11-10 | `e6_zero_esp_trabalho` | R:71 · Espelho 307, chave E6 sem minutos. Caso nominal registrado. E6:350–372 · N:235–246 · B:2448 | MOTOR-LE-O-TURNO · B:2448 | n |
-| 11 | col841 | 11-16 | `e6_zero_esp_trabalho` | R:72 · Espelho 178, piso 0. Caso nominal de mudança de chave pelo dia da jornada. N:235–246 · T:248–298 · B:2448 | MOTOR-LE-O-TURNO · B:2448 | n |
-| 11 | col874 | 10-22 | `diverge_acima_60` | R:73 · Espelho 667 contra par E6 de 383. Sonda anteri
-
-[truncado em 20000 de 22765 caracteres]
-
-## 04/12 22:40 · sessao 4514c0adb6e4 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code rodar a suíte e o selo do diagrama com Django | onde: app/manage.py:11  
-leis lidas: LEI-AKITA e selo de conduta (CLAUDE.md:8 e :58), zonas invioláveis (CLAUDE.md:118), RED-CERTO (CLAUDE.md:224), L-085 (app/docs/LEIS.md:117), L-113 (app/docs/LEIS.md:155), L-126 (app/docs/LEIS.md:147).
-
-### Recomposição f27
-
-- Resolvi os dois conflitos, com **zero marcadores** na varredura de `app/` e `bin/`. O fechamento conserva os dois juízos de vínculo da virada e as células de borda da main. A obra filtra os dois lotes por `batidas_apuraveis` e entrega ao motor as recusas da ata junto com o corte da virada. A disputa usa o lote efetivo antes do recorte por fatia, incluindo a geometria quando ela completa a borda. `app/ponto/services/fechamento.py:251`, `app/ponto/services/fechamento.py:370`, `app/ponto/services/fechamento.py:383`, `app/ponto/services/fechamento.py:404`.
-- Conferi na main recomposta a composição de `dia_da_jornada`, os limites da carga e o `agora` da passada. O evento continua deduplicando competências pelos dias já julgados, com a revogação de HE no atomic do ato. `app/ponto/services/fechamento.py:436`, `app/ponto/services/fechamento.py:778`, `app/ponto/services/fechamento.py:796`, `app/ponto/services/fechamento.py:2014`, `app/ponto/services/fechamento.py:2029`.
-- No motor, comparei os hunks dos dois deltas desde `34be83b7b` por linha. **Nenhum fica a até 30 linhas**. A menor distância na árvore resolvida é **306 linhas**, entre a linha 711 da obra e a 1017 da main. Sobreviveram o uso dos segundos da batida apurável e a recusa de atas concorrentes, assim como a atribuição da jornada na virada e a herança pelo vão. `app/ponto/motor_calculo_v2.py:610`, `app/ponto/motor_calculo_v2.py:704`, `app/ponto/motor_calculo_v2.py:711`, `app/ponto/motor_calculo_v2.py:1017`, `app/ponto/motor_calculo_v2.py:2611`.
-
-### Medida e RED
-
-- Rodei `core.medida_turno_do_par.censo(os.getcwd())` a partir de `app/`. A função real mediu **9 pareadores, 72 derivações, A1=6, A2=15, B1=69 e B2=187**, com 52 funções na composição e 788 arquivos lidos. Conferi com a saída os cinco registros da catraca. O selo civil acusou ocorrências herdadas da main e entradas obsoletas. Atualizei os endereços exatos e a reexecução passou. `app/core/medida_turno_do_par.py:446`, `app/core/tests/test_medida_turno_do_par.py:115`, `app/core/tests/test_medida_turno_do_par.py:255`, `app/core/tests/test_medida_turno_do_par.py:347`, `app/ponto/tests/test_contract_no_batida_date.py:530`.
-- **RED novo.** O teste da virada passou na árvore resolvida e falhou na main e no mutante em memória. O mutante troca `batidas_apuraveis(None, batidas=batidas_da_geometria)` por `batidas_da_geometria`. A asserção falha porque a marca retratada das 00h chega aos juízos de vínculo. `app/ponto/services/fechamento.py:255`, `app/ponto/tests/test_premarcacao_sem_marcos.py:130`, `app/ponto/tests/test_premarcacao_sem_marcos.py:153`.
-- **RED preservado da main.** O teste de herança em tupla passou na árvore resolvida. Na base e no mutante que troca `yield from bindings(left, right)` por `yield left, value`, o detector levantou `LookupError` por deixar de reconhecer a herança na linha 11 da fixture. `app/core/tests/test_medida_turno_do_par.py:504`, `app/core/medida_turno_do_par.py:278`, `app/core/medida_turno_do_par.py:327`.
-
-### Execução e entrega
-
-- A catraca completa e os selos estruturais selecionados passaram em modo host, incluindo a reexecução do registro civil. A matriz do Resolver passou nos 15 casos após alimentar, no dublê, a dependência de eleição trazida pela main. **Não rodei a suíte Django dos 47 módulos**. O `manage.py` parou ao importar `django.core`. Nos testes de eventos, 45 casos passaram e o caso que exige o `atomic` do Django ficou pendente. `app/core/tests/test_medida_turno_do_par.py:32`, `app/ponto/tests/test_contract_no_batida_date.py:530`, `app/ponto/tests/test_resolver_passa_na_frente.py:174`, `app/manage.py:11`, `app/ponto/tests/test_juiz_unico_eventos.py:453`.
-- O gerador em memória reproduziu `ARQUITETURA.mmd` e o conteúdo de `MAPA.md` fora da linha 238, que depende do resolvedor Django e fica **[nao verificado]**. No ambiente da suíte, a partir de `app/`, confira com `PYTHONDONTWRITEBYTECODE=1 python3 -B manage.py gerar_diagrama --check`. Se houver divergência, o mesmo comando sem `--check` regenera os dois arquivos. `app/core/tests/test_selo_diagrama_do_codigo.py:44`, `app/core/management/commands/gerar_diagrama.py:911`, `app/docs/MAPA.md:238`.
-- Mensagem de commit entregue com o censo de leitores e o padrão **Identity Map** da f26. [app/msg_f27.txt](/home/ronald/wt-codex-dia-da-batida-juiz-unico-223003/app/msg_f27.txt:12) [nao verificado]
-
-_10495 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10502 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
