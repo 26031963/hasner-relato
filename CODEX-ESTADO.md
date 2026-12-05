@@ -1,7 +1,489 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 01:46** · publicado em **05/12/2026 01:46** (UTC-3)
+> Ultima resposta processada: **05/12/2026 01:52** · publicado em **05/12/2026 01:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 01:52 · sessao a304c650589e · RESOLVER-F1 · leitura · origem=Code
+
+RESUMO: verde 58 | proximo: consolidar o lote 2 com os demais lotes | onde: lote2_pares.tsv:2–117   [nao verificado]
+leis lidas: `app/docs/LEIS.md:122` (L-099), `app/docs/CORTES.md:654` e `app/docs/PROMPTS.md:2175` (DECLARADO-X-GRAVADO), `app/chamados/juizes.py:874–892` (F5 CONTRATO-V2, item 5).
+
+### Atribuição por ID
+
+Os trios seguem a ordem **veredito / ramo / testemunha**. `—` indica testemunha vazia. Em **Fotos**, o número indica a linha em ambos os anexos, `base.tsv` e `obra.tsv`. Os digests estão na ordem `apuraveis_sha256 / dna_sha256 / insumos_sha256`. Os 58 pares têm o mesmo `corte` de `2026-12-05T04:17:07.035516+00:00`. `base.tsv:64–121`, `obra.tsv:64–121`, `lote2_pares.tsv:1–117`.
+
+| ID | Trio base | Trio obra | Base → obra | Fotos | Digests | Resultado | Campo decisivo e linhas do par |
+|---:|---|---|---|---|---|---|---|
+| 15557 | nao / slot_sem_lastro / — | sim / destino_encerrado / 16377 | nao → sim | s · 64 | s/s/s | obra | B+D. `slot_tipo` S para volta E. `destino` fechado e fora da janela viva. `lote2_pares.tsv:2–3` |
+| 15675 | sim / slot / 87591 | nao / slot_sem_lastro / — | sim → nao | s · 65 | s/s/s | obra | A. `primeira_do_juiz` E às 13:00. `janelas.slot` da obra vazia, 14:10–14:50. `lote2_pares.tsv:4–5` |
+| 15711 | nao / slot_sem_lastro / — | sim / destino_encerrado / 16509 | nao → sim | s · 66 | s/s/s | obra | B+D. `slot_tipo` E para saída S. `destino` resolvido e fora da janela viva. `lote2_pares.tsv:6–7` |
+| 15722 | nao / slot_sem_lastro / — | sim / destino_encerrado / 16560 | nao → sim | s · 67 | s/s/s | obra | B+D. `slot_tipo` E deixou de fora 86100, de tipo S. `destino` fechado e fora da janela viva. `lote2_pares.tsv:8–9` |
+| 15857 | sim / slot / 87507 | nao / slot_sem_lastro / — | sim → nao | s · 68 | s/s/s | obra | A. `primeira_do_juiz` E às 12:00. `janelas.slot` da obra vazia, 12:40–13:20. `lote2_pares.tsv:10–11` |
+| 15890 | sim / slot / 86101 | nao / slot_sem_lastro / — | sim → nao | s · 69 | s/s/s | obra | A. `primeira_do_juiz` S às 13:20. `janelas.slot` da obra vazia, 11:40–12:20. `lote2_pares.tsv:12–13` |
+| 16037 | nao / slot_sem_lastro / — | sim / destino_encerrado / 16794 | nao → sim | s · 70 | s/s/s | obra | B+D. `slot_tipo` E deixou de fora 85702, de tipo S. `destino` fechado e fora da janela viva. `lote2_pares.tsv:14–15` |
+| 16190 | nao / slot_sem_lastro / — | sim / destino_encerrado / 16981 | nao → sim | s · 71 | s/s/s | obra | B+D. `tipo_divergiu=true`, `plantio_linha=712`. `destino` fechado e fora da janela viva. `lote2_pares.tsv:16–17` |
+| 16411 | nao / slot_sem_lastro / — | sim / destino_encerrado / 17179 | nao → sim | s · 72 | s/s/s | obra | B+D. `slot_tipo` E deixou de fora 82355, de tipo S. `destino` resolvido e fora da janela viva. `lote2_pares.tsv:18–19` |
+| 20805 | sim / slot / 87654 | nao / slot_sem_lastro / — | sim → nao | s · 73 | s/s/s | obra | A. `primeira_do_juiz` E às 21:00. `janelas.slot` da obra vazia, 07:40–08:20. `lote2_pares.tsv:20–21` |
+| 20841 | nao / slot_sem_lastro / — | sim / destino_encerrado / 17702 | nao → sim | s · 74 | s/s/s | obra | C+D. `plantio_linha=719`; a janela base de 21:00 estava vazia. `destino` fechado e fora da janela viva. `lote2_pares.tsv:22–23` |
+| 20843 | nao / slot_sem_lastro / — | sim / destino_encerrado / 17700 | nao → sim | s · 75 | s/s/s | obra | C+D. `plantio_linha=719`; a janela base de 20:00 estava vazia. `destino` fechado e fora da janela viva. `lote2_pares.tsv:24–25` |
+| 20846 | nao / slot_sem_lastro / — | sim / destino_encerrado / 17699 | nao → sim | s · 76 | s/s/s | obra | C+D. `plantio_linha=719`; a janela base de 20:00 estava vazia. `destino` fechado e fora da janela viva. `lote2_pares.tsv:26–27` |
+| 20849 | nao / slot_sem_lastro / — | sim / destino_encerrado / 17698 | nao → sim | s · 77 | s/s/s | obra | C+D. `plantio_linha=719`; a janela base de 20:00 estava vazia. `destino` fechado e fora da janela viva. `lote2_pares.tsv:28–29` |
+| 20850 | nao / slot_sem_lastro / — | sim / destino_encerrado / 17698 | nao → sim | s · 78 | s/s/s | obra | C+D. `plantio_linha=719`; a janela base de 21:00 estava vazia. O mesmo `destino` atende a volta do intervalo do dia. `lote2_pares.tsv:30–31` |
+| 20860 | nao / slot_sem_lastro / — | sim / destino_encerrado / 17722 | nao → sim | s · 79 | s/s/s | obra | B+D. `slot_tipo` S deixou de fora 85706, de tipo E. `destino` resolvido e fora da janela viva. `lote2_pares.tsv:32–33` |
+| 20866 | sim / slot / 85708 | nao / slot_sem_lastro / — | sim → nao | s · 80 | s/s/s | obra | A. `primeira_do_juiz` S às 20:00. `janelas.slot` da obra vazia, 18:40–19:20. `lote2_pares.tsv:34–35` |
+| 20872 | sim / slot_vinculada / 96591 | nao / slot_sem_lastro / — | sim → nao | s · 81 | s/s/s | obra | A. `vinculadas` S às 20:00, na luz de `hii`, fora das novas janelas centradas às 19:00. `lote2_pares.tsv:36–37` |
+| 20875 | sim / slot_vinculada / 94642 | nao / slot_sem_lastro / — | sim → nao | s · 82 | s/s/s | obra | A. `vinculadas` S às 20:00, na luz de `hii`, fora das novas janelas centradas às 19:00. `lote2_pares.tsv:38–39` |
+| 20878 | sim / slot_vinculada / 94563 | nao / slot_sem_lastro / — | sim → nao | s · 83 | s/s/s | obra | A. `vinculadas` S às 20:00 de 01/08 entrava em `vinculo_D+1` na base. A obra termina a janela de D+1 às 19:20. `lote2_pares.tsv:40–41` |
+| 20883 | nao / slot_sem_lastro / — | sim / destino_encerrado / 17232 | nao → sim | s · 84 | s/s/s | obra | B+D. `tipo_divergiu=true`; a vinculada 94561 é S e o fato cobra volta E. `destino` fechado e fora da janela viva. `lote2_pares.tsv:42–43` |
+| 20934 | sim / slot / 83306 | nao / slot_sem_lastro / — | sim → nao | s · 85 | s/s/s | obra | A. `primeira_do_juiz` E às 14:12. `janelas.slot` da obra vazia, 14:20–15:00. `lote2_pares.tsv:44–45` |
+| 20991 | sim / slot / 87009 | nao / slot_sem_lastro / — | sim → nao | s · 86 | s/s/s | obra | A. `primeira_do_juiz` S às 14:00. `janelas.slot` da obra vazia, 12:40–13:20. `lote2_pares.tsv:46–47` |
+| 21041 | sim / slot / 85711 | nao / slot_sem_lastro / — | sim → nao | s · 87 | s/s/s | obra | A. `primeira_do_juiz` E às 20:00. A janela da obra começa às 20:01. `lote2_pares.tsv:48–49` |
+| 21093 | nao / slot_sem_lastro / — | sim / destino_encerrado / 18125 | nao → sim | s · 88 | s/s/s | obra | B+D. `slot_tipo` S para volta E. `destino` fechado e fora da janela viva. `lote2_pares.tsv:50–51` |
+| 21122 | sim / slot / 86115 | nao / slot_sem_lastro / — | sim → nao | s · 89 | s/s/s | obra | A. `primeira_do_juiz` E às 18:00. `janelas.slot` da obra vazia, 18:40–19:20. `lote2_pares.tsv:52–53` |
+| 21274 | nao / slot_sem_lastro / — | sim / slot / 88815 | nao → sim | s · 90 | s/s/s | obra | A. `janelas.slot` da base vazia, 22:40–23:20. Na obra, `primeira_do_juiz` 88815, E viva às 19:00, dentro de 18:40–19:20. `lote2_pares.tsv:54–55` |
+| 21300 | sim / slot / 86136 | nao / sem_lastro / — | sim → nao | s · 91 | s/s/s | base | `primeira_do_juiz` 86136 é S para volta E. A 87014 é E no minuto de `hfi`, sem vínculo. Obra sem slot ou trilha, com `destino.status=superado`. `lote2_pares.tsv:56–57` |
+| 22026 | sim / slot / 87598 | nao / slot_sem_lastro / — | sim → nao | s · 92 | s/s/s | obra | A. `primeira_do_juiz` E às 11:00. `janelas.slot` da obra vazia, 11:40–12:20. `lote2_pares.tsv:58–59` |
+| 22269 | nao / slot_sem_lastro / — | sim / destino_encerrado / 19018 | nao → sim | s · 93 | s/s/s | obra | B+D. `slot_tipo` S para volta E. `destino` `turno_aberto`, resolvido e fora da janela viva. `lote2_pares.tsv:60–61` |
+| 23356 | sim / slot_vinculada / 106093 | nao / slot_sem_lastro / — | sim → nao | s · 94 | s/s/s | obra | A. `vinculadas` E às 13:00, na luz de `hfi`, fora das novas janelas de 13:10–13:50. `lote2_pares.tsv:62–63` |
+| 23359 | nao / slot_sem_lastro / — | sim / destino_encerrado / 19142 | nao → sim | s · 95 | s/s/s | obra | B+D. `tipo_divergiu=true`, `plantio_linha=712`. `destino` fechado e fora da janela viva. `lote2_pares.tsv:64–65` |
+| 24950 | nao / slot_sem_lastro / — | sim / destino_encerrado / 20151 | nao → sim | s · 96 | s/s/s | obra | B+D. `tipo_divergiu=true`; 90734 é E e o fato cobra saída S. `destino` fechado e fora da janela viva. `lote2_pares.tsv:66–67` |
+| 25140 | nao / slot_sem_lastro / — | sim / destino_encerrado / 20798 | nao → sim | s · 97 | s/s/s | obra | B+D. `tipo_divergiu=true`; 96572 é E e o fato cobra saída S. `destino` fechado e fora da janela viva. `lote2_pares.tsv:68–69` |
+| 25441 | nao / slot_sem_lastro / — | sim / destino_encerrado / 21001 | nao → sim | s · 98 | s/s/s | obra | B+D. `tipo_divergiu=true`; 96574 é E e o fato cobra saída S. `destino` fechado e fora da janela viva. `lote2_pares.tsv:70–71` |
+| 25844 | nao / slot_sem_lastro / — | sim / lampada_espelho / 112688 | nao → sim | s · 99 | s/s/s | base | `marcos_espelho.hfi` casa com a vinculada 112688, E viva em 09/09 às 21:00. Base procurava S no slot de 20:01 e a vinculada ficava fora de D e D+1. `lote2_pares.tsv:72–73` |
+| 25863 | nao / slot_sem_lastro / — | sim / destino_encerrado / 21207 | nao → sim | s · 100 | s/s/s | obra | B+D. `slot_tipo` S para volta E; `hfi.tipo_real=S`; a vinculada S estava fora da janela base. `destino` resolvido e fora da janela viva. `lote2_pares.tsv:74–75` |
+| 26103 | nao / slot_sem_lastro / — | sim / destino_encerrado / 21788 | nao → sim | s · 101 | s/s/s | obra | B+D. `slot_tipo` E para saída S. `destino` `turno_aberto`, resolvido e fora da janela viva. `lote2_pares.tsv:76–77` |
+| 26574 | nao / slot_sem_lastro / — | sim / destino_encerrado / 22224 | nao → sim | s · 102 | s/s/s | obra | B+D. `tipo_divergiu=true`, `plantio_linha=712`. `destino` fechado e fora da janela viva. `lote2_pares.tsv:78–79` |
+| 26738 | nao / slot_sem_lastro / — | sim / destino_encerrado / 22228 | nao → sim | s · 103 | s/s/s | obra | C+D. `plantio_linha=719`; a janela base de 12:00 estava vazia. `destino` fechado e fora da janela viva. `lote2_pares.tsv:80–81` |
+| 26842 | sim / slot_vinculada / 102940 | nao / slot_sem_lastro / — | sim → nao | s · 104 | s/s/s | obra | A. `vinculadas` E às 14:12, na luz de `hfi`. A nova janela D termina às 14:09. `lote2_pares.tsv:82–83` |
+| 26882 | nao / slot_sem_lastro / — | sim / lampada_espelho / 104155 | nao → sim | s · 105 | s/s/s | base | `marcos_espelho.hii` casa com a vinculada 104155, S viva em 09/09 às 11:00. Base procurava E no slot de 14:00 e a vinculada ficava fora de D e D+1. `lote2_pares.tsv:84–85` |
+| 26883 | sim / slot_vinculada / 104156 | nao / slot_sem_lastro / — | sim → nao | s · 106 | s/s/s | obra | A. `vinculadas` E às 12:00, na luz de `hfi`, fora das novas janelas de 14:40–15:20. `lote2_pares.tsv:86–87` |
+| 26931 | sim / slot_vinculada / 130964 | nao / slot_sem_lastro / — | sim → nao | s · 107 | s/s/s | obra | A. `vinculadas` S às 11:00, na luz de `hii`. A nova janela D começa às 11:09. `lote2_pares.tsv:88–89` |
+| 26932 | sim / slot_vinculada / 130965 | nao / slot_sem_lastro / — | sim → nao | s · 108 | s/s/s | obra | A. `vinculadas` E às 12:00, na luz de `hfi`. A nova janela D começa às 12:09. `lote2_pares.tsv:90–91` |
+| 26940 | nao / slot_sem_lastro / — | sim / destino_encerrado / 21871 | nao → sim | s · 109 | s/s/s | obra | B+D. `slot_tipo` E para saída S. `destino` resolvido e fora da janela viva. `lote2_pares.tsv:92–93` |
+| 27080 | sim / slot_vinculada / 130956 | nao / slot_sem_lastro / — | sim → nao | s · 110 | s/s/s | obra | A. `vinculadas` S às 11:00, fora das novas janelas de 11:10–11:50. A janela bruta da obra contém 90635, E, e `primeira_do_juiz` é vazia. `lote2_pares.tsv:94–95` |
+| 27105 | sim / slot_vinculada / 106123 | nao / slot_sem_lastro / — | sim → nao | s · 111 | s/s/s | obra | A. `vinculadas` E às 23:00, na luz de `hfi`. A nova janela D começa às 23:03. `lote2_pares.tsv:96–97` |
+| 27222 | sim / slot_vinculada / 110381 | nao / sem_lastro / — | sim → nao | s · 112 | s/s/s | obra | B+E. `vinculadas` S viva às 22:00 na janela base. Obra com `tipo_divergiu=true`, sem slot, `hii` apagada, destino em análise e trilha vazia. `lote2_pares.tsv:98–99` |
+| 27224 | sim / slot_vinculada / 112676 | nao / sem_lastro / — | sim → nao | s · 113 | s/s/s | obra | B+E. `vinculadas` S viva às 22:00 na janela base. Obra com `tipo_divergiu=true`, sem slot, `hii` apagada, destino em análise e trilha vazia. `lote2_pares.tsv:100–101` |
+| 27249 | nao / slot_sem_lastro / — | sim / destino_encerrado / 22561 | nao → sim | s · 114 | s/s/s | obra | B+D. `tipo_divergiu=true`, `plantio_linha=712`. `destino` fechado e fora da janela viva. `lote2_pares.tsv:102–103` |
+| 27250 | sim / slot_vinculada / 104804 | nao / slot_sem_lastro / — | sim → nao | s · 115 | s/s/s | obra | A. `vinculadas` S às 17:00, na luz de `hii`. A nova janela D começa às 17:02. `lote2_pares.tsv:104–105` |
+| 27252 | sim / slot_vinculada / 110226 | nao / slot_sem_lastro / — | sim → nao | s · 116 | s/s/s | obra | A. `vinculadas` E às 12:00, fora das novas janelas de 12:40–13:20. `espelho_reconhece_marcos=false`. `lote2_pares.tsv:106–107` |
+| 27329 | sim / slot_vinculada / 102794 | nao / slot_sem_lastro / — | sim → nao | s · 117 | s/s/s | obra | A. `vinculadas` E às 12:05, fora das novas janelas de 12:40–13:20. A janela bruta contém 95666, S, e `primeira_do_juiz` é vazia. `lote2_pares.tsv:108–109` |
+| 27348 | sim / slot_vinculada / 103784 | nao / slot_sem_lastro / — | sim → nao | s · 118 | s/s/s | obra | A. `vinculadas` S às 02:00 de 01/09, em D+1 na base. A nova janela D+1 termina às 01:22. `lote2_pares.tsv:110–111` |
+| 27381 | sim / slot_vinculada / 106356 | nao / slot_sem_lastro / — | sim → nao | s · 119 | s/s/s | obra | A. `vinculadas` E às 03:00 de 13/09, em D+1 na base. A nova janela D+1 começa às 03:06. `lote2_pares.tsv:112–113` |
+| 27390 | sim / slot_vinculada / 102944 | nao / slot_sem_lastro / — | sim → nao | s · 120 | s/s/s | obra | A. `vinculadas` E às 14:12, na luz de `hfi`. A nova janela D termina às 14:10. `lote2_pares.tsv:114–115` |
+| 27393 | nao / slot_sem_lastro / — | sim / destino_encerrado / 22627 | nao → sim | s · 121 | s/s/s | obra | B+D. `tipo_divergiu=true`, `plantio_linha=712`. `destino` fechado e fora da janela viva. `lote2_pares.tsv:116–117` |
+
+### Contagens
+
+| Ramo base → ramo obra | `obra` | `base` | `dado` | `[nao verificado]` | Total |
+|---|---:|---:|---:|---:|---:|
+| `slot_sem_lastro` → `destino_encerrado` | 26 | 0 | 0 | 0 | 26 |
+| `slot` → `slot_sem_lastro` | 10 | 0 | 0 | 0 | 10 |
+| `slot_vinculada` → `slot_sem_lastro` | 16 | 0 | 0 | 0 | 16 |
+| `slot_sem_lastro` → `slot` | 1 | 0 | 0 | 0 | 1 |
+| `slot` → `sem_lastro` | 0 | 1 | 0 | 0 | 1 |
+| `slot_sem_lastro` → `lampada_espelho` | 0 | 2 | 0 | 0 | 2 |
+| `slot_vinculada` → `sem_lastro` | 2 | 0 | 0 | 0 | 2 |
+| **Total** | **55** | **3** | **0** | **0** | **58** |
+
+Contagem por par, inclusive os 58 trios conferidos nas duas fotos e as 58 igualdades em cada digest. As diferenças decisivas aparecem nos campos do juiz e nas janelas conferidas na tabela. `lote2_pares.tsv:2–117`, `base.tsv:64–121`, `obra.tsv:64–121`, `app/docs/LEIS.md:122`.
+
+### Cortes aplicáveis aos resultados `obra`
+
+- **A · Hora declarada e janela do slot.** Com célula vinculada e resposta vigente, o derivador usa a hora declarada quando o tipo é compatível. Nas perdas, a prova da base era viva, do colaborador e do tipo cobrado, cabia na janela antiga e ficou fora da nova. Nas vinculadas, a conferência inclui `pergunta_origem_id` e as datas D e D+1. As janelas brutas da obra ficaram sem batida admissível, inclusive nos dois casos com batida de tipo oposto. Com `SLOT`, o juiz procura a vinculada na janela, depois a primeira batida do tipo no slot e, por fim, trilha. A lâmpada e o destino entram na rota sem slot. Em 21274, o mesmo corte põe a E viva 88815 dentro da janela da volta declarada. `app/docs/PROMPTS.md:2175`, `app/chamados/services/materializacao.py:702–725`, `app/chamados/juizes.py:240–286`, `app/chamados/juizes.py:831–847`, `app/chamados/juizes.py:908–912`, `lote2_pares.tsv:4–115`.
+- **B · Marco oposto.** O retorno em `plantio_linha=712` deriva da divergência entre as fontes do tipo (`tipo_divergiu=true`) ou do tipo eleito incompatível com a metade de intervalo cobrada. O registro `tipo_marco_divergente` incrementa `engolidos` nesse caminho. As linhas com `engolidos=1` trazem também a divergência e o retorno efetivo do plantio, que permitem fechar a atribuição. `app/docs/PROMPTS.md:2175`, `app/chamados/services/materializacao.py:598–606`, `app/chamados/services/materializacao.py:702–712`, `app/core/observ.py:73–81`, `lote2_pares.tsv:2–117`.
+- **C · Resposta vigente sem instante derivável.** Nos seis pares marcados C, a base obteve `SLOT` na hora do marco do destino, com janela vazia. A obra registrou `hora_fonte=null`, chegou ao retorno de conversão da linha 719 e produziu `PLANTIO_SEM_TS`. O texto bruto da resposta fica `[nao verificado]`. A condição que abriu o caminho do destino está registrada. `app/chamados/services/materializacao.py:702–719`, `app/chamados/juizes.py:419–433`, `lote2_pares.tsv:22–31`, `lote2_pares.tsv:80–81`.
+- **D · Destino encerrado fora da janela viva.** Nos 26 pares marcados D, o PK aceito corresponde ao `destino` dos dois lados. Conferem o colaborador, o dia do fato, o motivo em `motivos_atendidos`, o tipo de destino, o status `resolvido` ou `fechado`, o `encerrado_em` anterior ao corte e `janela_viva.dentro=false`. A base terminou no ramo de slot sem lastro. Na obra, B ou C tirou o slot e abriu o caminho previsto pelo F5 CONTRATO-V2, item 5. O tipo `turno_aberto` cobre as perguntas de intervalo do mesmo dia. `app/chamados/juizes.py:874–892`, `app/chamados/juizes.py:2407–2418`, `app/chamados/models.py:4416–4433`, `app/chamados/catalogo/motor.py:29–31`, `lote2_pares.tsv:2–117`.
+- **E · Prova por lâmpada e trilha quando o slot deixa de existir.** Em 27222 e 27224, a vinculada comprovava a saída na janela da base. Depois do corte B, `hii` está apagada, os destinos estão em análise e `trilha` está vazia. Isso fecha o `sem_lastro` da obra no corte da sonda. `app/chamados/juizes.py:293–304`, `app/chamados/juizes.py:739–743`, `app/chamados/juizes.py:846–893`, `lote2_pares.tsv:98–101`.
+
+### Regressões e histórico
+
+- **Regressões apuradas: 0.** Os 55 resultados `obra` têm os cortes indicados na tabela. Os três resultados `base` têm falha material no legado. Em 21300, a prova aceita era uma saída para uma pergunta de volta. Em 25844 e 26882, a vinculada viva da própria pergunta, antes do corte, coincide com o tipo e o minuto civil completo do único marco exigido na célula do fato. `app/chamados/juizes.py:846–863`, `app/chamados/juizes.py:1021–1026`, `app/chamados/juizes.py:1029–1078`, `lote2_pares.tsv:56–57`, `lote2_pares.tsv:72–73`, `lote2_pares.tsv:84–85`.
+- **Direção diferente das fotos: 0 IDs.** Os dois trios, inclusive as testemunhas, conferem em todos os pares. A direção da execução histórica c10, por ID, fica `[nao verificado]`: os anexos fornecidos trazem os trios das fotos e da nova sonda. A chamada do modo c10 omite `agora`. `base.tsv:64–121`, `obra.tsv:64–121`, `lote2_pares.tsv:2–117`, `app/chamados/management/commands/medir_passivo_slot_celula.py:107–118`.
+
+## 05/12 01:52 · sessao 03726a25ef90 · RESOLVER-F1 · leitura · origem=Code
+
+RESUMO: verde 59 | proximo: consolidar as atribuições do lote 3 | onde: lote3_pares.tsv:2–119   [nao verificado]
+leis lidas: L-020 (`app/docs/LEIS.md:71`), L-061 (`app/docs/LEIS.md:95`), L-073 (`app/docs/LEIS.md:100`), L-099 (`app/docs/LEIS.md:122`), L-124 (`app/docs/LEIS.md:145`), L-130 (`app/docs/LEIS.md:151`).
+
+**59 IDs conferidos.** Os dois trios de cada ID coincidem com as fotos e os três digests são iguais em cada par. Na tabela, `s/s/s` segue a ordem `apuraveis_sha256`, `dna_sha256`, `insumos_sha256`. `—` indica testemunha vazia. As linhas 123–181 das duas fotos correspondem, na mesma ordem, aos 59 pares da tabela. `base.tsv:123–181`, `obra.tsv:123–181`, `lote3_pares.tsv:1–119`.
+
+### Atribuição por ID
+
+| ID | Trio base | Trio obra | Direção base → obra | Fotos | Digests | Resultado | Campos decisivos |
+|---:|---|---|---|:---:|:---:|---|---|
+| 27394 | nao / slot_sem_lastro / — | sim / destino_encerrado / 22626 | nao → sim | s | s/s/s | base | `plantio_linha=712`, `destino` (`lote3_pares.tsv:2–3`) |
+| 27395 | nao / slot_sem_lastro / — | sim / destino_encerrado / 22625 | nao → sim | s | s/s/s | base | `plantio_linha=712`, `destino` (`lote3_pares.tsv:4–5`) |
+| 27396 | nao / slot_sem_lastro / — | sim / destino_encerrado / 22624 | nao → sim | s | s/s/s | base | `plantio_linha=712`, `destino` (`lote3_pares.tsv:6–7`) |
+| 27397 | nao / slot_sem_lastro / — | sim / destino_encerrado / 22623 | nao → sim | s | s/s/s | base | `plantio_linha=712`, `destino` (`lote3_pares.tsv:8–9`) |
+| 27398 | nao / slot_sem_lastro / — | sim / destino_encerrado / 22622 | nao → sim | s | s/s/s | base | `plantio_linha=712`, `destino` (`lote3_pares.tsv:10–11`) |
+| 27399 | sim / slot_vinculada / 102842 | nao / slot_sem_lastro / — | sim → nao | s | s/s/s | obra | `hora_fonte` 13:20 → 12:00, `janelas`, `vinculadas.tipo=S` (`lote3_pares.tsv:12–13`) |
+| 27460 | sim / slot_vinculada / 110382 | nao / slot_sem_lastro / — | sim → nao | s | s/s/s | obra | `hora_fonte` 13:00 → 14:00, `janelas`, `vinculadas.tipo=E` (`lote3_pares.tsv:14–15`) |
+| 27471 | nao / slot_sem_lastro / — | sim / destino_encerrado / 19141 | nao → sim | s | s/s/s | base | `plantio_linha=712`, `destino` (`lote3_pares.tsv:16–17`) |
+| 27567 | nao / slot_sem_lastro / — | sim / destino_encerrado / 22686 | nao → sim | s | s/s/s | base | `plantio_linha=712`, `destino` (`lote3_pares.tsv:18–19`) |
+| 27569 | nao / slot_sem_lastro / — | sim / destino_encerrado / 22685 | nao → sim | s | s/s/s | base | `plantio_linha=712`, `destino` (`lote3_pares.tsv:20–21`) |
+| 27675 | sim / slot_vinculada / 106429 | nao / sem_lastro / — | sim → nao | s | s/s/s | obra | `tipo_divergiu`, `plantio_linha=712`, `marcos_espelho`, `destino`, `trilha` (`lote3_pares.tsv:22–23`) |
+| 29252 | sim / slot_vinculada / 106103 | nao / sem_lastro / — | sim → nao | s | s/s/s | base | `vinculadas.tipo=S`, `marcos_espelho.tipo_cobrado=E` (`lote3_pares.tsv:24–25`) |
+| 29373 | nao / slot_sem_lastro / — | sim / destino_encerrado / 22472 | nao → sim | s | s/s/s | base | `plantio_linha=719`, `destino` (`lote3_pares.tsv:26–27`) |
+| 29928 | nao / slot_sem_lastro / — | sim / destino_encerrado / 22315 | nao → sim | s | s/s/s | base | `plantio_linha=712`, `destino` (`lote3_pares.tsv:28–29`) |
+| 31177 | sim / slot_vinculada / 106079 | nao / slot_sem_lastro / — | sim → nao | s | s/s/s | obra | `hora_fonte` 01:00 → 01:24, `vinculo_D+1`, `vinculadas.tipo=E` (`lote3_pares.tsv:30–31`) |
+| 31178 | sim / slot_vinculada / 106095 | nao / slot_sem_lastro / — | sim → nao | s | s/s/s | obra | `hora_fonte` 13:00 → 13:28, `janelas`, `vinculadas.tipo=E` (`lote3_pares.tsv:32–33`) |
+| 31353 | nao / slot_sem_lastro / — | sim / destino_encerrado / 22360 | nao → sim | s | s/s/s | base | `plantio_linha=719`, `destino` (`lote3_pares.tsv:34–35`) |
+| 31418 | sim / slot_vinculada / 146565 | nao / sem_lastro / — | sim → nao | s | s/s/s | base | `vinculadas.tipo=S`, `marcos_espelho.tipo_cobrado=E` (`lote3_pares.tsv:36–37`) |
+| 31464 | nao / slot_sem_lastro / — | sim / destino_encerrado / 21864 | nao → sim | s | s/s/s | base | `plantio_linha=719`, `destino` (`lote3_pares.tsv:38–39`) |
+| 31833 | sim / slot_vinculada / 103833 | nao / slot_sem_lastro / — | sim → nao | s | s/s/s | obra | `hora_fonte` 02:00 → 03:00, `vinculo_D+1`, `vinculadas.tipo=E` (`lote3_pares.tsv:40–41`) |
+| 31938 | nao / slot_sem_lastro / — | sim / destino_encerrado / 33631 | nao → sim | s | s/s/s | base | `plantio_linha=712`, `destino` (`lote3_pares.tsv:42–43`) |
+| 31942 | nao / slot_sem_lastro / — | sim / destino_encerrado / 33633 | nao → sim | s | s/s/s | base | `plantio_linha=712`, `destino` (`lote3_pares.tsv:44–45`) |
+| 32340 | nao / slot_sem_lastro / — | sim / destino_encerrado / 20841 | nao → sim | s | s/s/s | base | `plantio_linha=712`, `destino` (`lote3_pares.tsv:46–47`) |
+| 32652 | nao / slot_sem_lastro / — | sim / destino_encerrado / 23311 | nao → sim | s | s/s/s | base | `plantio_linha=719`, `destino` (`lote3_pares.tsv:48–49`) |
+| 32684 | sim / slot_vinculada / 104158 | nao / slot_sem_lastro / — | sim → nao | s | s/s/s | obra | `hora_fonte` 12:05 → 13:00, `janelas`, `vinculadas.tipo=E` (`lote3_pares.tsv:50–51`) |
+| 33509 | nao / slot_sem_lastro / — | sim / lampada_espelho / 156711 | nao → sim | s | s/s/s | base | `marcos_espelho`, `vinculadas` S 14:00, `hora_fonte` base 16:00 (`lote3_pares.tsv:52–53`) |
+| 33585 | nao / slot_sem_lastro / — | sim / destino_encerrado / 23728 | nao → sim | s | s/s/s | base | `plantio_linha=712`, `destino` (`lote3_pares.tsv:54–55`) |
+| 33586 | nao / slot_sem_lastro / — | sim / destino_encerrado / 23728 | nao → sim | s | s/s/s | base | `plantio_linha=712`, `destino` (`lote3_pares.tsv:56–57`) |
+| 33654 | nao / slot_sem_lastro / — | sim / destino_encerrado / 24048 | nao → sim | s | s/s/s | base | `plantio_linha=712`, `destino` (`lote3_pares.tsv:58–59`) |
+| 33727 | nao / slot_sem_lastro / — | sim / lampada_espelho / 106261 | nao → sim | s | s/s/s | base | `marcos_espelho`, `vinculadas` E 15:00, `hora_fonte` base 14:00 (`lote3_pares.tsv:60–61`) |
+| 33772 | nao / slot_sem_lastro / — | sim / slot_vinculada / 106170 | nao → sim | s | s/s/s | obra | `hora_fonte` 12:00 → 12:30, `janelas`, `vinculadas` S 12:30 (`lote3_pares.tsv:62–63`) |
+| 33818 | nao / slot_sem_lastro / — | sim / lampada_espelho / 126669 | nao → sim | s | s/s/s | base | `marcos_espelho`, `vinculadas` S 16:00, `hora_fonte` base 13:00 (`lote3_pares.tsv:64–65`) |
+| 33819 | nao / slot_sem_lastro / — | sim / lampada_espelho / 126670 | nao → sim | s | s/s/s | base | `marcos_espelho`, `vinculadas` E 17:00, `hora_fonte` base 14:00 (`lote3_pares.tsv:66–67`) |
+| 33930 | nao / slot_sem_lastro / — | sim / destino_encerrado / 24010 | nao → sim | s | s/s/s | base | `plantio_linha=719`, `destino` (`lote3_pares.tsv:68–69`) |
+| 33931 | nao / slot_sem_lastro / — | sim / destino_encerrado / 24010 | nao → sim | s | s/s/s | base | `plantio_linha=719`, `destino` (`lote3_pares.tsv:70–71`) |
+| 33956 | nao / slot_sem_lastro / — | sim / lampada_espelho / 138709 | nao → sim | s | s/s/s | base | `marcos_espelho`, `vinculadas` S 16:00, `hora_fonte` base 18:00 (`lote3_pares.tsv:72–73`) |
+| 33978 | nao / slot_sem_lastro / — | sim / destino_encerrado / 24146 | nao → sim | s | s/s/s | base | `plantio_linha=719`, `destino` (`lote3_pares.tsv:74–75`) |
+| 33979 | nao / slot_sem_lastro / — | sim / destino_encerrado / 24146 | nao → sim | s | s/s/s | base | `plantio_linha=719`, `destino` (`lote3_pares.tsv:76–77`) |
+| 34040 | nao / slot_sem_lastro / — | sim / destino_encerrado / 23958 | nao → sim | s | s/s/s | base | `plantio_linha=712`, `destino` (`lote3_pares.tsv:78–79`) |
+| 34191 | nao / slot_sem_lastro / — | sim / lampada_espelho / 109299 | nao → sim | s | s/s/s | base | `marcos_espelho`, `vinculadas` E 14:00, `hora_fonte` base 13:00 (`lote3_pares.tsv:80–81`) |
+| 34504 | sim / slot_vinculada / 109363 | nao / sem_lastro / — | sim → nao | s | s/s/s | base | `vinculadas.tipo=S`, `marcos_espelho.tipo_cobrado=E` (`lote3_pares.tsv:82–83`) |
+| 34578 | sim / slot_vinculada / 112660 | nao / slot_sem_lastro / — | sim → nao | s | s/s/s | obra | `hora_fonte` 13:00 → 10:55, `janelas`, `vinculadas.tipo=E` (`lote3_pares.tsv:84–85`) |
+| 34672 | nao / slot_sem_lastro / — | sim / lampada_espelho / 137910 | nao → sim | s | s/s/s | base | `marcos_espelho`, `vinculadas` S 12:00, `hora_fonte` base 08:00 (`lote3_pares.tsv:86–87`) |
+| 34807 | sim / slot_vinculada / 109978 | nao / slot_sem_lastro / — | sim → nao | s | s/s/s | obra | `hora_fonte` 15:40 → 14:40, `janelas`, `vinculadas.tipo=E` (`lote3_pares.tsv:88–89`) |
+| 35281 | sim / slot_vinculada / 110056 | nao / slot_sem_lastro / — | sim → nao | s | s/s/s | obra | `hora_fonte` 12:00 → 01:00, `janelas`, `vinculadas.tipo=S` (`lote3_pares.tsv:90–91`) |
+| 35300 | nao / slot_sem_lastro / — | sim / destino_encerrado / 26926 | nao → sim | s | s/s/s | base | `plantio_linha=712`, `destino` (`lote3_pares.tsv:92–93`) |
+| 35529 | nao / slot_sem_lastro / — | sim / destino_encerrado / 25023 | nao → sim | s | s/s/s | base | `plantio_linha=719`, `destino` (`lote3_pares.tsv:94–95`) |
+| 35844 | sim / slot_vinculada / 132247 | nao / slot_sem_lastro / — | sim → nao | s | s/s/s | obra | `hora_fonte` 12:00 → 15:09, `janelas`, `vinculadas.tipo=S` (`lote3_pares.tsv:96–97`) |
+| 35960 | sim / slot_vinculada / 120591 | nao / slot_sem_lastro / — | sim → nao | s | s/s/s | obra | `hora_fonte` 11:00 → 11:30, `janelas`, `vinculadas.tipo=S` (`lote3_pares.tsv:98–99`) |
+| 36073 | nao / slot_sem_lastro / — | sim / destino_encerrado / 25297 | nao → sim | s | s/s/s | base | `plantio_linha=712`, `destino` (`lote3_pares.tsv:100–101`) |
+| 36075 | nao / slot_sem_lastro / — | sim / destino_encerrado / 25647 | nao → sim | s | s/s/s | base | `slot_tipo=S` na base, batida bruta E, `plantio_linha=712`, `destino` (`lote3_pares.tsv:102–103`) |
+| 36147 | sim / slot_vinculada / 113376 | nao / slot_sem_lastro / — | sim → nao | s | s/s/s | obra | `hora_fonte` 12:00 → 12:30, `janelas` com batida bruta E, vinculada S fora (`lote3_pares.tsv:104–105`) |
+| 36389 | sim / slot_vinculada / 130963 | nao / slot_sem_lastro / — | sim → nao | s | s/s/s | obra | `hora_fonte` 12:00 → 12:28, `janelas`, `vinculadas.tipo=E` (`lote3_pares.tsv:106–107`) |
+| 36412 | nao / slot_sem_lastro / — | sim / destino_encerrado / 25646 | nao → sim | s | s/s/s | base | `plantio_linha=719`, `destino` (`lote3_pares.tsv:108–109`) |
+| 37232 | nao / slot_sem_lastro / — | sim / lampada_espelho / 126698 | nao → sim | s | s/s/s | base | `marcos_espelho`, `vinculadas` S 16:00, `hora_fonte` base 13:00 (`lote3_pares.tsv:110–111`) |
+| 37233 | nao / slot_sem_lastro / — | sim / lampada_espelho / 126699 | nao → sim | s | s/s/s | base | `marcos_espelho`, `vinculadas` E 17:00, `hora_fonte` base 14:00 (`lote3_pares.tsv:112–113`) |
+| 37383 | nao / slot_sem_lastro / — | sim / destino_encerrado / 26355 | nao → sim | s | s/s/s | base | `plantio_linha=719`, `destino` (`lote3_pares.tsv:114–115`) |
+| 37384 | nao / slot_sem_lastro / — | sim / destino_encerrado / 26355 | nao → sim | s | s/s/s | base | `plantio_linha=719`, `destino` (`lote3_pares.tsv:116–117`) |
+| 38129 | sim / slot_vinculada / 130962 | nao / slot_sem_lastro / — | sim → nao | s | s/s/s | obra | `hora_fonte` 11:00 → 11:30, `janelas`, `vinculadas.tipo=S` (`lote3_pares.tsv:118–119`) |
+
+### Contagem por resultado e classe
+
+| Ramo base → ramo obra | obra | base | dado | [nao verificado] | Total | Fonte |
+|---|---:|---:|---:|---:|---:|---|
+| `slot_sem_lastro` → `destino_encerrado` | 0 | 31 | 0 | 0 | 31 | `lote3_pares.tsv:2–119`, `ramo` e `destino` |
+| `slot_vinculada` → `slot_sem_lastro` | 14 | 0 | 0 | 0 | 14 | `lote3_pares.tsv:12–119`, `ramo` e `pergunta.janelas` |
+| `slot_sem_lastro` → `lampada_espelho` | 0 | 9 | 0 | 0 | 9 | `lote3_pares.tsv:52–113`, `ramo` e `pergunta.marcos_espelho` |
+| `slot_vinculada` → `sem_lastro` | 1 | 3 | 0 | 0 | 4 | `lote3_pares.tsv:22–25`, `lote3_pares.tsv:36–37`, `lote3_pares.tsv:82–83` |
+| `slot_sem_lastro` → `slot_vinculada` | 1 | 0 | 0 | 0 | 1 | `lote3_pares.tsv:62–63` |
+| **Total** | **16** | **43** | **0** | **0** | **59** | `lote3_pares.tsv:2–119` |
+
+### Mudanças intencionais atribuídas à obra
+
+- **27399, 27460, 31177, 31178, 31833, 32684, 34578, 34807, 35281, 35844, 35960, 36147, 36389 e 38129.** Para intervalo com célula e resposta vigente, o código usa a hora declarada. O marco fixo fica reservado aos casos previstos na guarda. Em cada par, a mesma batida vinculada, viva e do tipo cobrado entra na janela da base e fica fora das duas janelas de vínculo da obra. A primeira batida elegível na janela da obra fica vazia. Em 36147, a batida bruta 110125 é `E` e o slot exige `S`. Com `SLOT` derivado, o juiz consulta as provas do slot e a trilha. A lâmpada e o destino encerrado são consultados quando falta slot. O corte explica os 14 retornos `slot_sem_lastro` na leitura da sonda. `app/chamados/services/materializacao.py:702–725`, `app/chamados/juizes.py:272–286`, `app/chamados/juizes.py:419–433`, `app/chamados/juizes.py:831–847`, `app/chamados/juizes.py:908–912`, `lote3_pares.tsv:12–119`, nos pares indicados na tabela.
+- **33772.** O mesmo corte desloca a janela de `11:40–12:20` para `12:10–12:50` em `D` e `D+1`. A batida 106170 é `S`, está viva, pertence ao colaborador da pergunta, tem `pergunta_origem_id=33772` e cai às 12:30 de `D`. A base a deixou fora, e a obra a aceita pela janela da hora declarada. `lote3_pares.tsv:62–63`, `app/chamados/services/materializacao.py:702–725`, `app/chamados/juizes.py:272–286`, `app/chamados/juizes.py:837–842`.
+- **27675.** A base aceitou a vinculada viva 106429, `S` às 16:00, dentro da janela de `D` e do tipo da saída cobrada. A obra lê `hora_fonte=12:00`, registra `tipo_divergiu=true` e sai pela guarda de marco oposto na linha 712. Fica sem slot, com lâmpada apagada, destino `em_analise` e trilha vazia. O contador `engolidos=1` é compatível com o registro de divergência de tipo. A operação individual que incrementou o contador fica **[nao verificado]**. `lote3_pares.tsv:22–23`, `app/chamados/services/materializacao.py:598–606`, `app/chamados/services/materializacao.py:702–712`, `app/chamados/juizes.py:429–432`, `app/chamados/juizes.py:846–893`, `app/core/observ.py:57–82`.
+
+### Lastro das atribuições à base
+
+- **31 destinos encerrados.** Em cada par, o PK da testemunha corresponde ao destino do mesmo colaborador e dia, de tipo `batida_ausente`, com o motivo da pergunta em `motivos_atendidos`, status `resolvido` ou `fechado`, carimbo anterior ao corte e dia fora da janela viva. Na base, o `SLOT` termina em `slot_sem_lastro`, sem primeira batida elegível. Em 36075 a lista bruta tem uma `E`, enquanto o slot da base exige `S`. Na obra, 19 retornos do plantio saem pela guarda de tipo da linha 712 e 12 pela falha de leitura da hora da linha 719. Os 31 chegam ao destino já presente, admissível pelo F5-CONTRATO-V2 item 5. O conteúdo textual que levou à linha 719 e os valores de categoria e subcategoria raspados ficam **[nao verificado]**. `lote3_pares.tsv:2–119`, nos 31 pares marcados `destino_encerrado`, `app/chamados/services/materializacao.py:702–719`, `app/chamados/juizes.py:874–893`, `app/chamados/juizes.py:2407–2418`, `app/chamados/catalogo/motor.py:30`, `app/chamados/models.py:73`, `app/chamados/models.py:256–259`, `app/chamados/models.py:4075–4082`.
+- **9 lâmpadas.** Cada par mostra a célula do colaborador e dia da pergunta, um marco exigido, luz acesa e uma vinculada viva do tipo cobrado, no mesmo minuto civil completo da luz e anterior ao corte. A base procura outro horário e o tipo oposto ao marco cobrado. Em 33818 e 37232 há uma `S` na lista bruta da janela legada, mas a consulta legada pede `E` e `primeira_do_juiz` está vazia. A obra chega à prova da lâmpada após `PLANTIO_SEM_TS`. `lote3_pares.tsv:52–53`, `lote3_pares.tsv:60–61`, `lote3_pares.tsv:64–67`, `lote3_pares.tsv:72–73`, `lote3_pares.tsv:80–81`, `lote3_pares.tsv:86–87`, `lote3_pares.tsv:110–113`, `app/chamados/juizes.py:240–252`, `app/chamados/juizes.py:846–863`, `app/chamados/juizes.py:1021–1078`, `app/ponto/juiz_batida.py:231–257`.
+- **29252, 31418 e 34504.** A testemunha legada é `S` e está na janela do vínculo, mas o fato cobrado é a volta do intervalo, `hfi/E`. Em 29252 e 34504 a luz está acesa com tipo real `S`. Em 31418 está apagada. Nos três, a obra fica sem slot, sem destino encerrado e sem trilha de retratação. `lote3_pares.tsv:24–25`, `lote3_pares.tsv:36–37`, `lote3_pares.tsv:82–83`, `app/chamados/juizes.py:272–286`, `app/chamados/juizes.py:846–893`, `app/chamados/juizes.py:1021–1026`.
+
+### Regressões
+
+**0 regressões confirmadas na sonda.** Os 16 resultados `obra` têm incidência documentada da mudança de hora ou da guarda de marco oposto. A classificação se refere ao julgamento no corte da sonda. Aplicação retroativa ao passivo fica **[nao verificado]**. `lote3_pares.tsv:2–119`, `app/chamados/services/materializacao.py:702–725`, `app/chamados/juizes.py:831–912`, `app/docs/LEIS.md:145`, `app/docs/PROMPTS.md:2175`.
+
+### Direções divergentes das fotos
+
+**Nenhum ID do lote.** A concordância independente com a rodada histórica c10 fica **[nao verificado]**, pois a saída dela por ID não consta nos anexos entregues. O ID 38431 aparece nas fotos e fica fora dos 59 pares deste lote. `base.tsv:123–181`, `obra.tsv:123–181`, `base.tsv:186`, `obra.tsv:186`, `lote3_pares.tsv:2–119`, `app/chamados/management/commands/medir_passivo_slot_celula.py:107–118`.
+
+## 05/12 01:51 · sessao 604b5b8a29d2 · RESOLVER-F1 · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: reconciliar o c10 do ID 38431 | onde: lote4_pares.tsv:10  
+leis lidas: L-061 (`app/docs/LEIS.md:95`), L-073 (`app/docs/LEIS.md:100`), L-099 (`app/docs/LEIS.md:122`), L-090 (`app/docs/LEIS.md:123`).
+
+**Lote 4: 56 IDs.** Atribuição: **24 `obra`** por mudança intencional, **31 `base`**, **0 `dado`** e **1 `[nao verificado]`**. Os 56 pares reproduzem os trios das fotos e têm os três digests iguais entre base e obra. O `38431` tem divergência com o c10 citado no anexo. `lote4_pares.tsv:2–113` · `base.tsv:182–237` · `obra.tsv:182–237` · `diff_passivo_limpo.txt:723–726` (citado no anexo).
+
+### Atribuição por ID
+
+O trio é `(veredito, ramo, testemunha)`, com `—` para testemunha vazia. Em **Fotos**, o número é a linha nos dois anexos, `base.tsv` e `obra.tsv`. Em **Digests**, a ordem é `apuraveis_sha256 / dna_sha256 / insumos_sha256`. `lote4_pares.tsv:1` · `base.tsv:1` · `obra.tsv:1`.
+
+| ID | Trio base | Trio obra | Base → obra | Fotos | Digests | Resultado | Campo decisivo |
+|---|---|---|---|---|---|---|---|
+| 38151 | nao, slot_sem_lastro, — | sim, destino_encerrado, 27106 | nao → sim | s (182) | s/s/s | base | `destino` e `pergunta.slot_motivo`, `lote4_pares.tsv:2–3` |
+| 38161 | nao, slot_sem_lastro, — | sim, destino_encerrado, 26987 | nao → sim | s (183) | s/s/s | base | `destino` e `pergunta.slot_motivo`, `lote4_pares.tsv:4–5` |
+| 38291 | sim, slot_vinculada, 118656 | nao, slot_sem_lastro, — | sim → nao | s (184) | s/s/s | obra | `pergunta.janelas` e `vinculadas`: 13:20 fora da janela centrada em 12:00, `lote4_pares.tsv:6–7` |
+| 38430 | sim, slot_vinculada, 120562 | nao, slot_sem_lastro, — | sim → nao | s (185) | s/s/s | obra | `pergunta.janelas` e `vinculadas`: 17:00 fora da janela centrada em 13:00, `lote4_pares.tsv:8–9` |
+| 38431 | sim, slot_vinculada, 119701 | nao, sem_lastro, — | sim → nao | s (186) | s/s/s | [nao verificado] | `pergunta.slot_motivo` e `pergunta.engolidos`, `lote4_pares.tsv:10–11`. c10 `sim → sim`, `diff_passivo_limpo.txt:723–726` (citado no anexo) |
+| 38829 | sim, slot_vinculada, 119678 | nao, slot_sem_lastro, — | sim → nao | s (187) | s/s/s | obra | `pergunta.janelas` e `vinculadas`: 13:00 fora da janela centrada em 13:30, `lote4_pares.tsv:12–13` |
+| 38875 | nao, slot_sem_lastro, — | sim, destino_encerrado, 27620 | nao → sim | s (188) | s/s/s | base | `destino` e `pergunta.slot_motivo`, `lote4_pares.tsv:14–15` |
+| 38967 | nao, slot_sem_lastro, — | sim, lampada_espelho, 122698 | nao → sim | s (189) | s/s/s | base | `pergunta.marcos_espelho` e `vinculadas`: S em `2026-10-01T16:00`, `lote4_pares.tsv:16–17` |
+| 39009 | sim, slot_vinculada, 131020 | nao, slot_sem_lastro, — | sim → nao | s (190) | s/s/s | obra | `pergunta.janelas` e `vinculadas`: 13:00 antes do início às 13:02, `lote4_pares.tsv:18–19` |
+| 39571 | sim, slot_vinculada, 118659 | nao, slot_sem_lastro, — | sim → nao | s (191) | s/s/s | obra | `pergunta.janelas` e `vinculadas`: 10:00 antes do início às 10:08, `lote4_pares.tsv:20–21` |
+| 39772 | sim, slot_vinculada, 120612 | nao, sem_lastro, — | sim → nao | s (192) | s/s/s | obra | `pergunta.plantio_linha=712`, `tipo_divergiu=true`, hora 02:00, `lote4_pares.tsv:22–23` |
+| 40000 | nao, slot_sem_lastro, — | sim, slot_vinculada, 119741 | nao → sim | s (193) | s/s/s | base | `vinculadas` e `pergunta.janelas`: E às 07:00 entra na janela da obra, `lote4_pares.tsv:24–25` |
+| 40151 | sim, slot_vinculada, 119983 | nao, slot_sem_lastro, — | sim → nao | s (194) | s/s/s | obra | `pergunta.janelas`: S das 11:05 fora, E das 11:37 dentro, `primeira_do_juiz=null`, `lote4_pares.tsv:26–27` |
+| 40199 | nao, slot_sem_lastro, — | sim, destino_encerrado, 28753 | nao → sim | s (195) | s/s/s | base | `destino` e `pergunta.slot_motivo`, `lote4_pares.tsv:28–29` |
+| 40200 | nao, slot_sem_lastro, — | sim, lampada_espelho, 133011 | nao → sim | s (196) | s/s/s | base | `pergunta.marcos_espelho` e `vinculadas`: E em `2026-10-05T14:20`, `lote4_pares.tsv:30–31` |
+| 40233 | sim, slot_vinculada, 130960 | nao, slot_sem_lastro, — | sim → nao | s (197) | s/s/s | obra | `pergunta.janelas` e `vinculadas`: 12:00 fora da janela centrada em 12:30, `lote4_pares.tsv:32–33` |
+| 40435 | sim, slot_vinculada, 125669 | nao, slot_sem_lastro, — | sim → nao | s (198) | s/s/s | obra | `pergunta.janelas` e `vinculadas`: 12:12 antes do início às 12:20, `lote4_pares.tsv:34–35` |
+| 40726 | nao, slot_sem_lastro, — | sim, destino_encerrado, 29032 | nao → sim | s (199) | s/s/s | base | `destino` e `pergunta.slot_motivo`, `lote4_pares.tsv:36–37` |
+| 41013 | nao, slot_sem_lastro, — | sim, destino_encerrado, 29255 | nao → sim | s (200) | s/s/s | base | `destino` e `pergunta.slot_motivo`, `lote4_pares.tsv:38–39` |
+| 41355 | sim, slot, 125643 | nao, slot_sem_lastro, — | sim → nao | s (201) | s/s/s | obra | `batidas_ramo` e `pergunta.janelas`: S às 13:20 fora da janela centrada em 12:00, `lote4_pares.tsv:40–41` |
+| 42486 | nao, slot_sem_lastro, — | sim, lampada_espelho, 131230 | nao → sim | s (202) | s/s/s | base | `pergunta.marcos_espelho` e `vinculadas`: S em `2026-10-11T16:00`, `lote4_pares.tsv:42–43` |
+| 42487 | sim, slot_vinculada, 131231 | nao, slot_sem_lastro, — | sim → nao | s (203) | s/s/s | obra | `pergunta.janelas` e `vinculadas`: 17:00 fora da janela centrada em 13:00, `lote4_pares.tsv:44–45` |
+| 42502 | nao, slot_sem_lastro, — | sim, destino_encerrado, 30483 | nao → sim | s (204) | s/s/s | base | `destino` e `pergunta.slot_motivo`, `lote4_pares.tsv:46–47` |
+| 42634 | sim, slot_vinculada, 130959 | nao, slot_sem_lastro, — | sim → nao | s (205) | s/s/s | obra | `pergunta.janelas` e `vinculadas`: 12:00 antes do início às 12:09, `lote4_pares.tsv:48–49` |
+| 42772 | sim, slot_vinculada, 125649 | nao, sem_lastro, — | sim → nao | s (206) | s/s/s | obra | `pergunta.plantio_linha=712`, `tipo_divergiu=true`, hora 12:40, `lote4_pares.tsv:50–51` |
+| 43443 | nao, slot_sem_lastro, — | sim, destino_encerrado, 31057 | nao → sim | s (207) | s/s/s | base | `destino` e `pergunta.slot_motivo`, `lote4_pares.tsv:52–53` |
+| 43581 | sim, slot_vinculada, 127905 | nao, slot_sem_lastro, — | sim → nao | s (208) | s/s/s | obra | `pergunta.janelas` e `vinculadas`: 12:00 fora da janela centrada em 11:00, `lote4_pares.tsv:54–55` |
+| 43630 | nao, slot_sem_lastro, — | sim, destino_encerrado, 30888 | nao → sim | s (209) | s/s/s | base | `destino` e `pergunta.slot_motivo`, `lote4_pares.tsv:56–57` |
+| 43843 | nao, slot_sem_lastro, — | sim, destino_encerrado, 31361 | nao → sim | s (210) | s/s/s | base | `destino` e `pergunta.slot_motivo`, `lote4_pares.tsv:58–59` |
+| 43879 | nao, slot_sem_lastro, — | sim, destino_encerrado, 31119 | nao → sim | s (211) | s/s/s | base | `destino` e `pergunta.slot_motivo`, `lote4_pares.tsv:60–61` |
+| 43880 | nao, slot_sem_lastro, — | sim, destino_encerrado, 31119 | nao → sim | s (212) | s/s/s | base | `destino` e `pergunta.slot_motivo`, `lote4_pares.tsv:62–63` |
+| 44046 | nao, slot_sem_lastro, — | sim, destino_encerrado, 31165 | nao → sim | s (213) | s/s/s | base | `destino` e `pergunta.slot_motivo`, `lote4_pares.tsv:64–65` |
+| 44366 | sim, slot_vinculada, 130957 | nao, slot_sem_lastro, — | sim → nao | s (214) | s/s/s | obra | `pergunta.janelas` e `vinculadas`: 12:00 fora da janela centrada em 12:30, `lote4_pares.tsv:66–67` |
+| 44430 | sim, slot_vinculada, 131240 | nao, slot_sem_lastro, — | sim → nao | s (215) | s/s/s | obra | `pergunta.janelas` e `vinculadas`: 13:20 fora da janela centrada em 12:00, `lote4_pares.tsv:68–69` |
+| 44662 | sim, slot_vinculada, 131944 | nao, slot_sem_lastro, — | sim → nao | s (216) | s/s/s | obra | `pergunta.janelas` e `vinculadas`: 10:00 fora da janela centrada em 10:30, `lote4_pares.tsv:70–71` |
+| 44757 | nao, slot_sem_lastro, — | sim, destino_encerrado, 31872 | nao → sim | s (217) | s/s/s | base | `destino` e `pergunta.slot_motivo`, `lote4_pares.tsv:72–73` |
+| 44758 | nao, slot_sem_lastro, — | sim, destino_encerrado, 31872 | nao → sim | s (218) | s/s/s | base | `destino` e `pergunta.slot_motivo`, `lote4_pares.tsv:74–75` |
+| 45046 | nao, slot_sem_lastro, — | sim, lampada_espelho, 131895 | nao → sim | s (219) | s/s/s | base | `pergunta.marcos_espelho` e `vinculadas`: E em `2026-10-17T15:00`, `lote4_pares.tsv:76–77` |
+| 45200 | sim, slot_vinculada, 138844 | nao, slot_sem_lastro, — | sim → nao | s (220) | s/s/s | obra | `pergunta.janelas` e `vinculadas`: 13:20 fora da janela centrada em 12:00, `lote4_pares.tsv:78–79` |
+| 45221 | nao, slot_sem_lastro, — | sim, destino_encerrado, 31986 | nao → sim | s (221) | s/s/s | base | `destino` e `pergunta.slot_motivo`, `lote4_pares.tsv:80–81` |
+| 45222 | nao, slot_sem_lastro, — | sim, destino_encerrado, 31986 | nao → sim | s (222) | s/s/s | base | `destino` e `pergunta.slot_motivo`, `lote4_pares.tsv:82–83` |
+| 45225 | sim, slot_vinculada, 135114 | nao, slot_sem_lastro, — | sim → nao | s (223) | s/s/s | obra | `pergunta.janelas` e `vinculadas`: 12:00 fora da janela centrada em 11:00, `lote4_pares.tsv:84–85` |
+| 45601 | nao, slot_sem_lastro, — | sim, destino_encerrado, 32279 | nao → sim | s (224) | s/s/s | base | `destino` e `pergunta.slot_motivo`, `lote4_pares.tsv:86–87` |
+| 45738 | sim, slot_vinculada, 138772 | nao, sem_lastro, — | sim → nao | s (225) | s/s/s | base | `vinculadas.tipo=S`, `pergunta.marcos_espelho[].tipo_cobrado=E`, `lote4_pares.tsv:88–89` |
+| 45819 | nao, slot_sem_lastro, — | sim, destino_encerrado, 32780 | nao → sim | s (226) | s/s/s | base | `destino` e `pergunta.slot_motivo`, `lote4_pares.tsv:90–91` |
+| 45884 | nao, slot_sem_lastro, — | sim, destino_encerrado, 32521 | nao → sim | s (227) | s/s/s | base | `destino` e `pergunta.slot_motivo`, `lote4_pares.tsv:92–93` |
+| 45885 | nao, slot_sem_lastro, — | sim, destino_encerrado, 32521 | nao → sim | s (228) | s/s/s | base | `destino` e `pergunta.slot_motivo`, `lote4_pares.tsv:94–95` |
+| 45991 | nao, slot_sem_lastro, — | sim, destino_encerrado, 32535 | nao → sim | s (229) | s/s/s | base | `destino` e `pergunta.slot_motivo`, `lote4_pares.tsv:96–97` |
+| 45999 | sim, slot_vinculada, 133012 | nao, slot_sem_lastro, — | sim → nao | s (230) | s/s/s | obra | `pergunta.janelas` e `vinculadas`: 13:20 fora da janela centrada em 12:00, `lote4_pares.tsv:98–99` |
+| 46025 | sim, slot_vinculada, 135110 | nao, slot_sem_lastro, — | sim → nao | s (231) | s/s/s | obra | `pergunta.janelas` e `vinculadas`: 12:00 fora da janela centrada em 11:00, `lote4_pares.tsv:100–101` |
+| 46434 | nao, slot_sem_lastro, — | sim, lampada_espelho, 153122 | nao → sim | s (232) | s/s/s | base | `pergunta.marcos_espelho` e `vinculadas`: S em `2026-10-20T16:00`, `lote4_pares.tsv:102–103` |
+| 46435 | sim, slot_vinculada, 153124 | nao, slot_sem_lastro, — | sim → nao | s (233) | s/s/s | obra | `pergunta.janelas` e `vinculadas`: 17:00 fora da janela centrada em 13:00, `lote4_pares.tsv:104–105` |
+| 46753 | nao, slot_sem_lastro, — | sim, slot_vinculada, 153225 | nao → sim | s (234) | s/s/s | base | `vinculadas` e `pergunta.janelas`: E às 07:00 entra na janela da obra, `lote4_pares.tsv:106–107` |
+| 47144 | sim, slot_vinculada, 139813 | nao, slot_sem_lastro, — | sim → nao | s (235) | s/s/s | obra | `pergunta.janelas` e `vinculadas`: 13:00 fora da janela centrada em 13:30, `lote4_pares.tsv:108–109` |
+| 48752 | sim, slot_vinculada, 141676 | nao, slot_sem_lastro, — | sim → nao | s (236) | s/s/s | obra | `pergunta.janelas` e `vinculadas`: 14:00 depois do fim às 13:50, `lote4_pares.tsv:110–111` |
+| 49126 | nao, slot_sem_lastro, — | sim, lampada_espelho, 144710 | nao → sim | s (237) | s/s/s | base | `pergunta.marcos_espelho` e `vinculadas`: E em `2026-10-23T01:00` (D+1), `lote4_pares.tsv:112–113` |
+
+### Contagem por classe e resultado
+
+| Ramo base → ramo obra | obra | base | dado | [nao verificado] | Total |
+|---|---:|---:|---:|---:|---:|
+| `slot_sem_lastro → destino_encerrado` | 0 | 22 | 0 | 0 | 22 |
+| `slot_sem_lastro → lampada_espelho` | 0 | 6 | 0 | 0 | 6 |
+| `slot_sem_lastro → slot_vinculada` | 0 | 2 | 0 | 0 | 2 |
+| `slot_vinculada → slot_sem_lastro` | 21 | 0 | 0 | 0 | 21 |
+| `slot_vinculada → sem_lastro` | 2 | 1 | 0 | 1 | 4 |
+| `slot → slot_sem_lastro` | 1 | 0 | 0 | 0 | 1 |
+| **Total** | **24** | **31** | **0** | **1** | **56** |
+
+São **30 `nao → sim`** e **26 `sim → nao`**. A comparação usa os registros materiais das janelas além dos digests. `lote4_pares.tsv:2–113` · `app/chamados/juizes.py:240–286`.
+
+### Conferência material das atribuições `base`
+
+- **22 destinos encerrados.** O PK aceito coincide com o destino da pergunta nos dois lados. O colaborador, o dia do fato e o motivo atendido conferem. Os destinos são `batida_ausente`, têm status `resolvido` ou `fechado`, carimbo anterior ao corte e dia anterior a `2026-10-20`, início da janela viva da sonda. A base ficou no ramo de slot sem lastro e a obra chegou ao destino por `PLANTIO_SEM_TS`. Nas janelas brutas de `42502`, `43443` e `43843` havia batida de tipo diferente do slot legado, com `primeira_do_juiz=null`. Em `43843`, a vinculada das 07:00 também estava fora da janela legada. `lote4_pares.tsv:2–113` (22 linhas de atribuição na tabela, com as exceções em `46–47`, `52–53` e `58–59`) · `app/chamados/models.py:4074–4082` · `app/chamados/catalogo/motor.py:30` · `app/chamados/juizes.py:864–892`.
+- **Seis lâmpadas.** Em cada caso, a célula corresponde ao colaborador e ao dia do turno, e o marco cobrado tem luz acesa, tipo real igual ao cobrado e vinculada viva da própria pergunta no mesmo minuto civil, anterior ao corte. A vinculada estava fora das janelas legadas D e D+1. Em `49126`, a luz e a vinculada são de 01:00 em D+1, após o fim da janela legada às 00:20. `lote4_pares.tsv:16–17,30–31,42–43,76–77,102–103,112–113` · `app/ponto/juiz_batida.py:231–252` · `app/chamados/juizes.py:846–863,1029–1078`.
+- **Dois vínculos recuperados.** Em `40000` e `46753`, a batida E das 07:00 tem o colaborador correto, vínculo com o próprio ID e `retratada_em=null`. A obra passou pelo derivador até `plantio_linha=725` e encontrou a batida na janela D de 06:40 a 07:20. As janelas legadas, centradas em 12:00 e 14:30, respectivamente, deixavam a mesma batida de fora. `lote4_pares.tsv:24–25,106–107` · `app/chamados/services/materializacao.py:660–677,702–725` · `app/chamados/juizes.py:255–286,831–842`.
+- **45738.** A base aceitou a vinculada viva `138772` pela janela de 12:00, mas ela é S e o fato cobrado é a volta do intervalo, E. A obra registrou `PLANTIO_SEM_TS`, lâmpada apagada, destino ausente e trilha vazia. `lote4_pares.tsv:88–89` · `app/chamados/juizes.py:255–286,846–893,1021–1026`.
+
+### Cortes aplicáveis aos 24 resultados `obra`
+
+| IDs | Corte documentado e incidência |
+|---|---|
+| `38291`, `38430`, `38829`, `39009`, `39571`, `40151`, `40233`, `40435`, `42487`, `42634`, `43581`, `44366`, `44430`, `44662`, `45200`, `45225`, `45999`, `46025`, `46435`, `47144`, `48752` | **Mudança intencional.** Com célula e resposta vigente, o derivador usa a hora declarada. O juiz testa a vinculada em D e D+1 e reserva a lâmpada e o destino ao caminho sem slot derivável. Em cada par, a vinculada viva do tipo cobrado era a primeira exibida na janela da base e fica fora das duas janelas da obra. A lâmpada continua mostrando o minuto antigo. A janela bruta da obra está vazia, salvo em `40151`, cuja batida bruta é E e o slot cobra S. A incidência individual está em `pergunta.janelas` e `vinculadas` nas linhas da tabela. `app/chamados/services/materializacao.py:702–725` · `app/chamados/juizes.py:419–433,255–286,839–847,908–912` · `lote4_pares.tsv:26–27`. |
+| `41355` | **Mudança intencional pelo mesmo corte da hora vigente.** A batida `125643` é S, viva, do mesmo colaborador e primeira da janela base. O vínculo dela é com outra pergunta, admissível no ramo `slot`. Na obra, fica fora da janela de 11:40 a 12:20 e a lista bruta está vazia. `lote4_pares.tsv:40–41` · `app/chamados/services/materializacao.py:702–725` · `app/chamados/juizes.py:240–252,908–912`. |
+| `39772`, `42772` | **Mudança intencional pelo veto de marco oposto.** `tipo_divergiu=true` e `plantio_linha=712` identificam a saída explícita do derivador. A base tinha vinculada S viva no marco fixo, às 22:00 e às 17:00, respectivamente. A obra recebeu 02:00 e 12:40 e ficou com `PLANTIO_SEM_TS`, lâmpada apagada, destino aberto e trilha vazia. O contador `engolidos=1` é compatível com o registro da própria divergência de tipo, e a linha 712 identifica o retorno do derivador. `lote4_pares.tsv:22–23,50–51` · `app/chamados/services/materializacao.py:598–606,702–712` · `app/chamados/juizes.py:429–432,846–893`. |
+
+**Regressões comprovadas: 0.** A classificação de mudança intencional refere-se à regra de **leitura do juiz** documentada nos trechos acima. O aval `DECLARADO-X-GRAVADO` registra a regra para frente e trata o passivo em separado. A aplicação de eventual correção gravada a esses IDs fica `[nao verificado]`. `lote4_pares.tsv:2–113` · `app/chamados/juizes.py:419–433,746–752` · `app/docs/PROMPTS.md:2175` · `app/docs/CORTES.md:654`.
+
+### Direção das fotos e histórico c10
+
+**Nenhum ID diverge entre sonda e fotos.** O `38431` é a divergência histórica identificada: **sonda e fotos `sim → nao`**, **c10 `sim → sim`** conforme o anexo. Na sonda, `119701` é S, viva, vinculada à própria pergunta e está em D às 16:00, dentro dos 15:40–16:20 da base. A obra mostra hora-fonte 12:00, `tipo_divergiu=true`, `plantio_linha=712`, `PLANTIO_SEM_TS`, janelas vazias, lâmpada apagada, destino `em_analise` e trilha vazia. O caminho histórico c10 chama o juiz sem `agora` explícito. A causa da divergência histórica e a atribuição do ID ficam **`[nao verificado]`**. `lote4_pares.tsv:10–11` · `base.tsv:186` · `obra.tsv:186` · `diff_passivo_limpo.txt:723–726` (citado no anexo) · `app/chamados/management/commands/medir_passivo_slot_celula.py:107–118`.
+
+## 05/12 01:51 · sessao b9a1de0741ea · RESOLVER-F1 · leitura · origem=Code
+
+RESUMO: achado 2 | proximo: aplicar a regra ao lote 2 | onde: lote1_pares.tsv:16–17,126–127  
+leis lidas: L-099 (`app/docs/LEIS.md:122`), DECLARADO-X-GRAVADO (`app/chamados/services/materializacao.py:702–725`), F5 CONTRATO-V2 item 5 e HX-FALLBACK-TETO-JANELA (`app/chamados/juizes.py:874–893`).
+
+## Atribuição por ID
+
+Os trios estão na ordem **veredito, ramo, testemunha**. `—` indica testemunha vazia. A coluna **Fotos** compara os dois trios completos e indica a linha comum dos anexos `base.tsv` e `obra.tsv`. Os três `s` da coluna **Digests** correspondem, na ordem, a `apuraveis_sha256`, `dna_sha256` e `insumos_sha256`. A conferência usa o corte comum `2026-12-05T04:17:07.035516+00:00`. `base.tsv:2–64`, `obra.tsv:2–64`, `lote1_pares.tsv:1–127`.
+
+| ID | Trio base | Trio obra | Base → obra | Fotos | Digests | Resultado | Campo decisivo |
+|---:|---|---|---|---|---|---|---|
+| 2667 | nao, slot_sem_lastro, — | sim, destino_encerrado, 5131 | nao → sim | s (2) | s/s/s | obra | `pergunta.slot_motivo` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:2–3` |
+| 2750 | sim, slot, 60688 | nao, slot_sem_lastro, — | sim → nao | s (3) | s/s/s | obra | `pergunta.janelas`: 15:30 fora de 14:40–15:20. `lote1_pares.tsv:4–5` |
+| 2900 | sim, slot, 60670 | nao, slot_sem_lastro, — | sim → nao | s (4) | s/s/s | obra | `pergunta.janelas`: 14:00 fora de 12:00–12:40. `lote1_pares.tsv:6–7` |
+| 3499 | nao, slot_sem_lastro, — | sim, destino_encerrado, 7690 | nao → sim | s (5) | s/s/s | obra | `pergunta.slot_motivo` e `destino` resolvido, fora da janela viva. `lote1_pares.tsv:8–9` |
+| 3828 | nao, slot_sem_lastro, — | sim, destino_encerrado, 8615 | nao → sim | s (6) | s/s/s | obra | `pergunta.slot_motivo` e `destino` resolvido, fora da janela viva. `lote1_pares.tsv:10–11` |
+| 3964 | nao, slot_sem_lastro, — | sim, destino_encerrado, 8882 | nao → sim | s (7) | s/s/s | obra | `pergunta.slot_motivo` e `destino` resolvido, fora da janela viva. `lote1_pares.tsv:12–13` |
+| 4064 | nao, slot_sem_lastro, — | sim, destino_encerrado, 9003 | nao → sim | s (8) | s/s/s | obra | `pergunta.slot_motivo` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:14–15` |
+| 4518 | sim, plantio_sem_slot_existencia, 61980 | nao, sem_lastro, — | sim → nao | s (9) | s/s/s | base | `vinculadas` e `pergunta.marcos_espelho`: 07:00 e luz às 05:01 no mesmo dia civil. Destino e trilha vazios. `lote1_pares.tsv:16–17` |
+| 4618 | sim, slot, 69909 | nao, slot_sem_lastro, — | sim → nao | s (10) | s/s/s | obra | `pergunta.janelas`: 23:00 fora de 23:30–00:10. `lote1_pares.tsv:18–19` |
+| 4634 | sim, slot, 66685 | nao, slot_sem_lastro, — | sim → nao | s (11) | s/s/s | obra | `pergunta.janelas`: 22:00 fora de 09:03–09:43. `lote1_pares.tsv:20–21` |
+| 4635 | sim, slot, 64862 | nao, slot_sem_lastro, — | sim → nao | s (12) | s/s/s | obra | `pergunta.janelas`: 22:00 fora de 08:50–09:30. `lote1_pares.tsv:22–23` |
+| 4637 | sim, slot, 69002 | nao, slot_sem_lastro, — | sim → nao | s (13) | s/s/s | obra | `pergunta.janelas`: 14:00 fora de 12:40–13:20. `lote1_pares.tsv:24–25` |
+| 4755 | sim, slot, 69021 | nao, slot_sem_lastro, — | sim → nao | s (14) | s/s/s | obra | `pergunta.janelas`: em D+1, 02:00 fora de 00:38–01:18. `lote1_pares.tsv:26–27` |
+| 4898 | sim, slot, 69047 | nao, slot_sem_lastro, — | sim → nao | s (15) | s/s/s | obra | `pergunta.janelas`: 13:00 fora de 11:05–11:45. `lote1_pares.tsv:28–29` |
+| 4939 | nao, slot_sem_lastro, — | sim, destino_encerrado, 7103 | nao → sim | s (16) | s/s/s | obra | `pergunta.slot_motivo` e `destino` resolvido, fora da janela viva. `lote1_pares.tsv:30–31` |
+| 4995 | sim, slot, 85650 | nao, slot_sem_lastro, — | sim → nao | s (17) | s/s/s | obra | `pergunta.janelas`: 13:00 fora de 13:40–14:20. `lote1_pares.tsv:32–33` |
+| 6034 | sim, slot, 65103 | nao, slot_sem_lastro, — | sim → nao | s (18) | s/s/s | obra | `pergunta.janelas`: 14:00 fora de 01:40–02:20. `lote1_pares.tsv:34–35` |
+| 6258 | sim, slot, 74990 | nao, slot_sem_lastro, — | sim → nao | s (19) | s/s/s | obra | `pergunta.janelas`: 17:00 fora de 14:49–15:29. `lote1_pares.tsv:36–37` |
+| 6369 | nao, slot_sem_lastro, — | sim, destino_encerrado, 10891 | nao → sim | s (20) | s/s/s | obra | `pergunta.slot_motivo` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:38–39` |
+| 6373 | nao, slot_sem_lastro, — | sim, destino_encerrado, 11548 | nao → sim | s (21) | s/s/s | obra | `pergunta.slot_motivo` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:40–41` |
+| 7009 | nao, slot_sem_lastro, — | sim, destino_encerrado, 11740 | nao → sim | s (22) | s/s/s | obra | `pergunta.slot_motivo` e `destino` resolvido, fora da janela viva. `lote1_pares.tsv:42–43` |
+| 7747 | sim, slot, 86077 | nao, slot_sem_lastro, — | sim → nao | s (23) | s/s/s | obra | `pergunta.janelas`: 13:20 fora de 11:40–12:20. `lote1_pares.tsv:44–45` |
+| 8746 | sim, slot, 69910 | nao, slot_sem_lastro, — | sim → nao | s (24) | s/s/s | obra | `pergunta.janelas`: 23:00 fora de 23:21–00:01. `lote1_pares.tsv:46–47` |
+| 8973 | nao, slot_sem_lastro, — | sim, destino_encerrado, 14039 | nao → sim | s (25) | s/s/s | obra | `pergunta.slot_motivo` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:48–49` |
+| 9310 | nao, slot_sem_lastro, — | sim, destino_encerrado, 14039 | nao → sim | s (26) | s/s/s | obra | `pergunta.slot_motivo` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:50–51` |
+| 9716 | nao, slot_sem_lastro, — | sim, destino_encerrado, 9957 | nao → sim | s (27) | s/s/s | obra | `pergunta.slot_motivo` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:52–53` |
+| 9886 | nao, slot_sem_lastro, — | sim, destino_encerrado, 14039 | nao → sim | s (28) | s/s/s | obra | `pergunta.slot_motivo` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:54–55` |
+| 10208 | nao, slot_sem_lastro, — | sim, destino_encerrado, 15234 | nao → sim | s (29) | s/s/s | obra | `pergunta.tipo_divergiu=true`, `plantio_linha=712` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:56–57` |
+| 10995 | sim, slot, 78739 | nao, slot_sem_lastro, — | sim → nao | s (30) | s/s/s | obra | `pergunta.janelas`: 13:00 fora de 13:44–14:24. `lote1_pares.tsv:58–59` |
+| 11067 | nao, slot_sem_lastro, — | sim, destino_encerrado, 14821 | nao → sim | s (31) | s/s/s | obra | `pergunta.slot_motivo` e `destino` resolvido, fora da janela viva. `lote1_pares.tsv:60–61` |
+| 11263 | sim, slot, 88723 | nao, slot_sem_lastro, — | sim → nao | s (32) | s/s/s | obra | `pergunta.janelas`: 15:00 fora de 00:40–01:20. `lote1_pares.tsv:62–63` |
+| 11732 | nao, slot_sem_lastro, — | sim, destino_encerrado, 15349 | nao → sim | s (33) | s/s/s | obra | `pergunta.slot_motivo` e `destino` resolvido, fora da janela viva. `lote1_pares.tsv:64–65` |
+| 11770 | nao, slot_sem_lastro, — | sim, destino_encerrado, 15265 | nao → sim | s (34) | s/s/s | obra | `pergunta.slot_motivo` e `destino` resolvido, fora da janela viva. `lote1_pares.tsv:66–67` |
+| 11983 | nao, slot_sem_lastro, — | sim, destino_encerrado, 12171 | nao → sim | s (35) | s/s/s | obra | `pergunta.slot_motivo` e `destino` resolvido, fora da janela viva. `lote1_pares.tsv:68–69` |
+| 11988 | nao, slot_sem_lastro, — | sim, destino_encerrado, 11547 | nao → sim | s (36) | s/s/s | obra | `pergunta.slot_motivo` e `destino` resolvido, fora da janela viva. `lote1_pares.tsv:70–71` |
+| 12007 | nao, slot_sem_lastro, — | sim, destino_encerrado, 10862 | nao → sim | s (37) | s/s/s | obra | `pergunta.slot_motivo` e `destino` resolvido, fora da janela viva. `lote1_pares.tsv:72–73` |
+| 12013 | nao, slot_sem_lastro, — | sim, destino_encerrado, 10094 | nao → sim | s (38) | s/s/s | obra | `pergunta.slot_motivo` e `destino` resolvido, fora da janela viva. `lote1_pares.tsv:74–75` |
+| 12037 | nao, slot_sem_lastro, — | sim, destino_encerrado, 9223 | nao → sim | s (39) | s/s/s | obra | `pergunta.slot_motivo` e `destino` resolvido, fora da janela viva. `lote1_pares.tsv:76–77` |
+| 12043 | nao, slot_sem_lastro, — | sim, destino_encerrado, 8664 | nao → sim | s (40) | s/s/s | obra | `pergunta.slot_motivo` e `destino` resolvido, fora da janela viva. `lote1_pares.tsv:78–79` |
+| 12051 | nao, slot_sem_lastro, — | sim, destino_encerrado, 8393 | nao → sim | s (41) | s/s/s | obra | `pergunta.slot_motivo` e `destino` resolvido, fora da janela viva. `lote1_pares.tsv:80–81` |
+| 12054 | nao, slot_sem_lastro, — | sim, destino_encerrado, 7837 | nao → sim | s (42) | s/s/s | obra | `pergunta.slot_motivo` e `destino` resolvido, fora da janela viva. `lote1_pares.tsv:82–83` |
+| 12067 | nao, slot_sem_lastro, — | sim, destino_encerrado, 7480 | nao → sim | s (43) | s/s/s | obra | `pergunta.slot_motivo` e `destino` resolvido, fora da janela viva. `lote1_pares.tsv:84–85` |
+| 12081 | nao, slot_sem_lastro, — | sim, destino_encerrado, 6219 | nao → sim | s (44) | s/s/s | obra | `pergunta.slot_motivo` e `destino` resolvido, fora da janela viva. `lote1_pares.tsv:86–87` |
+| 12088 | nao, slot_sem_lastro, — | sim, destino_encerrado, 5445 | nao → sim | s (45) | s/s/s | obra | `pergunta.slot_motivo` e `destino` resolvido, fora da janela viva. `lote1_pares.tsv:88–89` |
+| 12092 | nao, slot_sem_lastro, — | sim, destino_encerrado, 5036 | nao → sim | s (46) | s/s/s | obra | `pergunta.slot_motivo` e `destino` resolvido, fora da janela viva. `lote1_pares.tsv:90–91` |
+| 12300 | nao, slot_sem_lastro, — | sim, destino_encerrado, 14238 | nao → sim | s (47) | s/s/s | obra | `pergunta.slot_motivo` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:92–93` |
+| 12426 | nao, slot_sem_lastro, — | sim, destino_encerrado, 18332 | nao → sim | s (48) | s/s/s | obra | `pergunta.tipo_divergiu=true`, `plantio_linha=712` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:94–95` |
+| 12465 | nao, slot_sem_lastro, — | sim, destino_encerrado, 14630 | nao → sim | s (49) | s/s/s | obra | `pergunta.slot_motivo` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:96–97` |
+| 12608 | nao, slot_sem_lastro, — | sim, destino_encerrado, 15234 | nao → sim | s (50) | s/s/s | obra | `pergunta.tipo_divergiu=true`, `plantio_linha=712` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:98–99` |
+| 13029 | nao, slot_sem_lastro, — | sim, destino_encerrado, 7064 | nao → sim | s (51) | s/s/s | obra | `pergunta.slot_motivo` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:100–101` |
+| 13036 | nao, slot_sem_lastro, — | sim, destino_encerrado, 9512 | nao → sim | s (52) | s/s/s | obra | `pergunta.slot_motivo` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:102–103` |
+| 13040 | nao, slot_sem_lastro, — | sim, destino_encerrado, 10061 | nao → sim | s (53) | s/s/s | obra | `pergunta.slot_motivo` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:104–105` |
+| 13044 | nao, slot_sem_lastro, — | sim, destino_encerrado, 11421 | nao → sim | s (54) | s/s/s | obra | `pergunta.slot_motivo` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:106–107` |
+| 13048 | nao, slot_sem_lastro, — | sim, destino_encerrado, 13584 | nao → sim | s (55) | s/s/s | obra | `pergunta.slot_motivo` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:108–109` |
+| 13295 | nao, slot_sem_lastro, — | sim, destino_encerrado, 14039 | nao → sim | s (56) | s/s/s | obra | `pergunta.slot_motivo` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:110–111` |
+| 13319 | nao, slot_sem_lastro, — | sim, destino_encerrado, 15469 | nao → sim | s (57) | s/s/s | obra | `pergunta.slot_motivo` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:112–113` |
+| 14548 | nao, slot_sem_lastro, — | sim, destino_encerrado, 15739 | nao → sim | s (58) | s/s/s | obra | `pergunta.tipo_divergiu=true`, `plantio_linha=712` e `destino` resolvido, fora da janela viva. `lote1_pares.tsv:114–115` |
+| 14756 | nao, slot_sem_lastro, — | sim, destino_encerrado, 15774 | nao → sim | s (59) | s/s/s | obra | `pergunta.slot_motivo` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:116–117` |
+| 14897 | nao, slot_sem_lastro, — | sim, destino_encerrado, 15374 | nao → sim | s (60) | s/s/s | obra | `pergunta.slot_motivo` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:118–119` |
+| 14901 | nao, slot_sem_lastro, — | sim, destino_encerrado, 15909 | nao → sim | s (61) | s/s/s | obra | `pergunta.slot_motivo` e `destino` fechado, fora da janela viva. `lote1_pares.tsv:120–121` |
+| 15233 | nao, slot_sem_lastro, — | sim, destino_encerrado, 16106 | nao → sim | s (62) | s/s/s | obra | `pergunta.slot_motivo` e `destino` resolvido, tipo `turno_aberto`, fora da janela viva. `lote1_pares.tsv:122–123` |
+| 15450 | sim, slot_vinculada, 100122 | nao, slot_sem_lastro, — | sim → nao | s (63) | s/s/s | obra | `vinculadas` e `pergunta.janelas`: 13:20 em D na base, fora de D e D+1 na obra. `lote1_pares.tsv:124–125` |
+| 15542 | sim, slot, 78873 | nao, sem_lastro, — | sim → nao | s (64) | s/s/s | base | `batidas_ramo.tipo=E`, `marcos_espelho.tipo_cobrado=S`, `destino.status=em_analise` e `trilha=[]`. `lote1_pares.tsv:126–127` |
+
+## Contagem
+
+| Ramo base → ramo obra | obra | base | dado | [nao verificado] | Total |
+|---|---:|---:|---:|---:|---:|
+| `slot_sem_lastro` → `destino_encerrado` | 45 | 0 | 0 | 0 | 45 |
+| `slot` → `slot_sem_lastro` | 15 | 0 | 0 | 0 | 15 |
+| `slot_vinculada` → `slot_sem_lastro` | 1 | 0 | 0 | 0 | 1 |
+| `plantio_sem_slot_existencia` → `sem_lastro` | 0 | 1 | 0 | 0 | 1 |
+| `slot` → `sem_lastro` | 0 | 1 | 0 | 0 | 1 |
+| **Total** | **61** | **2** | **0** | **0** | **63** |
+
+O contador fecha em **63 IDs distintos**, com 45 `nao → sim` e 18 `sim → nao`. `lote1_pares.tsv:2–127`.
+
+## Cortes aplicáveis aos 61 casos `obra`
+
+- **15 casos `slot → slot_sem_lastro`.** O corte DECLARADO-X-GRAVADO usa a hora da resposta vigente para pergunta de intervalo vinculada à célula. Em cada par, a primeira batida lida na base era do colaborador, do tipo cobrado, viva e dentro da janela antiga. Na obra, a hora da resposta desloca a janela, a batida cai fora e a lista bruta da nova janela e a trilha vêm vazias. Em **4755**, o vínculo com outra pergunta é compatível com a consulta de `slot`, que filtra colaborador, tipo e instante. `app/docs/PROMPTS.md:2175`, `app/chamados/services/materializacao.py:702–725`, `app/chamados/juizes.py:240–252,419–433,908–912`, `lote1_pares.tsv:4–7,18–29,32–37,44–47,58–59,62–63`.
+- **15450, `slot_vinculada → slot_sem_lastro`.** A batida `100122` é viva, vinculada à própria pergunta e do tipo `S`. Entra na janela D da base, centrada em 13:20. Na obra, o slot centrado em 12:00 exclui a batida nas janelas D e D+1. A lâmpada coincide com a vinculada às 13:20, mas o juiz consulta essa prova quando falta slot. A janela bruta da obra e a trilha vêm vazias. `lote1_pares.tsv:124–125`, `app/chamados/services/materializacao.py:702–725`, `app/chamados/juizes.py:255–286,837–863,908–912`.
+- **45 casos `slot_sem_lastro → destino_encerrado`.** A guarda de tipo ou divergência do DECLARADO-X-GRAVADO retorna em `plantio_linha=712`, e o juiz passa de `SLOT` na base a `PLANTIO_SEM_TS` na obra. A primeira batida admissível no slot da base é vazia. Na obra, o F5 CONTRATO-V2 item 5 admite o destino do mesmo colaborador e dia, que atende ao motivo, tem status `resolvido` ou `fechado`, carimbo anterior ao corte e `janela_viva.dentro=false`. O destino `turno_aberto` de **15233** atende aos motivos de intervalo do mesmo dia pelo mapa do juiz. `app/chamados/services/materializacao.py:686–712`, `app/chamados/juizes.py:427–433,874–893,2407–2418`, `app/chamados/models.py:4396–4433`, `lote1_pares.tsv:2–3,8–15,30–31,38–43,48–57,60–61,64–123`.
+- **10208, 12426, 12608 e 14548** têm `engolidos=1` e `tipo_divergiu=true` em ambos os lados. O código registra a própria divergência de tipo nesse contador, e a linha 712 confirma a recusa na obra. A prova pelo destino fecha com os campos do TSV. A chave da operação contada na base fica **[nao verificado]**, pois o anexo traz apenas o total. `app/chamados/services/materializacao.py:598–606,707–712`, `app/core/observ.py:73–77`, `lote1_pares.tsv:56–57,94–95,98–99,114–115`.
+
+## Erros da base
+
+- **4518.** A base aceitou a existência de `61980`. É a única vinculada listada, viva, do mesmo colaborador e do tipo `S`, mas em `2026-08-04T07:00`. Para o marco `hf` do turno de 03/08, a luz é `2026-08-04T05:01`. Falta a testemunha no mesmo minuto civil. Na obra, o slot está ausente, o destino é nulo e a trilha está vazia. `lote1_pares.tsv:16–17`, `app/chamados/juizes.py:846–863,880–893`.
+- **15542.** A base aceitou `78873`, viva e dentro da janela que ela calculou, com tipo `E`. O fato é `intervalo_saida`, cujo marco `hii` cobra `S`. A obra fica sem slot, a lâmpada tem `tipo_real=E`, as vinculadas e a trilha estão vazias e o destino está `em_analise`. `lote1_pares.tsv:126–127`, `app/chamados/juizes.py:846–893,1021–1026`.
+
+## Regressões e divergências das fotos
+
+- **Regressões demonstradas: 0.** Os 61 casos `obra` têm corte aplicável ao par, conforme os campos citados na tabela. `lote1_pares.tsv:2–127`, `app/chamados/services/materializacao.py:702–725`, `app/chamados/juizes.py:837–893,908–912`.
+- **Divergências das fotos: 0.** Os 63 pares repetem os dois trios das fotos. A direção individual no c10 fica **[nao verificado]** para este lote: o único caso com direção c10 explicitada no anexo é **38431**, fora destes 63 IDs. A contagem de atribuição vale para as trocas reproduzidas no corte comum da sonda. `base.tsv:2–64,186`, `obra.tsv:2–64,186`, `lote1_pares.tsv:2–127`, `regra_atribuicao.md:26`.
+
+## 05/12 01:50 · sessao b2d86b474072 · RESOLVER-F1 · leitura · origem=Code
+
+RESUMO: achado 23 | proximo: consolidar os cinco lotes | onde: lote5_pares.tsv:2–71  
+leis lidas: L-061 e L-099 (app/docs/LEIS.md:95,122), LEI-DO-MIOLO-CEDE-A-LAMPADA (app/docs/CORTES.md:423)
+
+**35 IDs conferidos.** Resultado da sonda pareada: **23 `obra`**, todos com corte documentado, **12 `base`**, **0 `dado`**, **0 `[nao verificado]`**. Os dois trios coincidem com as fotos em todos os pares. (lote5_pares.tsv:2–71, base.tsv:238–272, obra.tsv:238–272)
+
+### Atribuição por ID
+
+Cada trio está na ordem `veredito / ramo / testemunha`. `∅` indica testemunha vazia. A coluna **Fotos** indica se ambos os trios conferem e dá a linha comum em `base.tsv` e `obra.tsv`. Os digests estão na ordem `apuraveis_sha256 / dna_sha256 / insumos_sha256`. (lote5_pares.tsv:1–71, base.tsv:238–272, obra.tsv:238–272)
+
+| ID | Trio base | Trio obra | Direção | Fotos | Digests iguais? | Resultado | Campo decisivo |
+|---:|---|---|---|---|---|---|---|
+| 50079 | sim / slot_vinculada / 137515 | nao / slot_sem_lastro / ∅ | sim → nao | s · 238 | s/s/s | obra A | `pergunta.janelas` e `vinculadas`: S 14:00, centro 14:00 → 13:00. `lote5_pares.tsv:2–3` |
+| 50080 | sim / slot / 137515 | nao / sem_lastro / ∅ | sim → nao | s · 239 | s/s/s | base | `batidas_ramo.tipo`: S na primeira batida da janela; `marcos_espelho` cobra volta E, sem vinculada no minuto. `lote5_pares.tsv:4–5` |
+| 50663 | sim / slot_vinculada / 163710 | nao / slot_sem_lastro / ∅ | sim → nao | s · 240 | s/s/s | obra A | `pergunta.janelas` e `vinculadas`: E 01:00 em D+1, centro 01:00 → 02:06. `lote5_pares.tsv:6–7` |
+| 50756 | sim / slot_vinculada / 139815 | nao / slot_sem_lastro / ∅ | sim → nao | s · 241 | s/s/s | obra A | `pergunta.janelas` e `vinculadas`: E 13:00, centro 13:00 → 13:30. `lote5_pares.tsv:8–9` |
+| 50801 | nao / slot_sem_lastro / ∅ | sim / lampada_espelho / 164708 | nao → sim | s · 242 | s/s/s | base | `pergunta.marcos_espelho`: `hfi` E em 27/10 15:00; janela base terminava às 12:47. `lote5_pares.tsv:10–11` |
+| 51086 | nao / slot_sem_lastro / ∅ | sim / lampada_espelho / 140609 | nao → sim | s · 243 | s/s/s | base | `pergunta.marcos_espelho`: `hii` S em 28/10 13:00; janela base começava às 14:40. `lote5_pares.tsv:12–13` |
+| 51892 | sim / slot_vinculada / 144692 | nao / slot_sem_lastro / ∅ | sim → nao | s · 244 | s/s/s | obra A | `pergunta.janelas` e `vinculadas`: S 12:00, centro 12:00 → 11:00. `lote5_pares.tsv:14–15` |
+| 52239 | sim / slot_vinculada / 151777 | nao / slot_sem_lastro / ∅ | sim → nao | s · 245 | s/s/s | obra A | `pergunta.janelas` e `vinculadas`: E 13:00, centro 13:00 → 13:30; `hfi` apagada. `lote5_pares.tsv:16–17` |
+| 53174 | sim / slot_vinculada / 151776 | nao / slot_sem_lastro / ∅ | sim → nao | s · 246 | s/s/s | obra A | `pergunta.janelas` e `vinculadas`: E 13:00, centro 13:00 → 13:30. `lote5_pares.tsv:18–19` |
+| 53446 | nao / slot_sem_lastro / ∅ | sim / lampada_espelho / 144947 | nao → sim | s · 247 | s/s/s | base | `pergunta.marcos_espelho`: `hfi` E em 28/10 13:00; janela base terminava às 12:20. `lote5_pares.tsv:20–21` |
+| 53898 | sim / slot_vinculada / 151779 | nao / slot_sem_lastro / ∅ | sim → nao | s · 248 | s/s/s | obra A | `pergunta.janelas` e `vinculadas`: E 13:00, centro 13:00 → 13:30. `lote5_pares.tsv:22–23` |
+| 54223 | sim / slot_vinculada / 164824 | nao / slot_sem_lastro / ∅ | sim → nao | s · 249 | s/s/s | obra A | `pergunta.janelas` e `vinculadas`: S 12:00, centro 12:00 → 11:00. `lote5_pares.tsv:24–25` |
+| 54583 | nao / slot_sem_lastro / ∅ | sim / lampada_espelho / 147753 | nao → sim | s · 250 | s/s/s | base | `pergunta.marcos_espelho`: `hii` S em 03/11 12:00; janela base começava às 14:40. `lote5_pares.tsv:26–27` |
+| 54584 | sim / slot_vinculada / 147755 | nao / slot_sem_lastro / ∅ | sim → nao | s · 251 | s/s/s | obra A | `pergunta.janelas` e `vinculadas`: E 13:00, centro 13:00 → 16:00. `lote5_pares.tsv:28–29` |
+| 54789 | nao / slot_sem_lastro / ∅ | sim / lampada_espelho / 162585 | nao → sim | s · 252 | s/s/s | base | `pergunta.marcos_espelho`: `hii` S em 07/11 02:00, cauda do turno de 06/11; fora das janelas base de 20:40 a 21:20 em D e D+1. `lote5_pares.tsv:30–31` |
+| 54797 | sim / slot_vinculada / 162586 | nao / slot_sem_lastro / ∅ | sim → nao | s · 253 | s/s/s | obra A | `pergunta.janelas` e `vinculadas`: E 07/11 03:00, centro 07/11 03:00 → 06/11 22:00, também fora da janela vinculada de D+1 na obra. `lote5_pares.tsv:32–33` |
+| 57517 | sim / slot_vinculada / 162571 | nao / sem_lastro / ∅ | sim → nao | s · 254 | s/s/s | obra B | `pergunta.plantio_linha=712`, `tipo_divergiu=true`; a S de 07/11 21:00 difere da luz de 08/11 03:00. `lote5_pares.tsv:34–35` |
+| 57990 | sim / slot_vinculada / 163850 | nao / slot_sem_lastro / ∅ | sim → nao | s · 255 | s/s/s | obra A | `pergunta.janelas` e `vinculadas`: E 15:00, centro 15:00 → 12:10. `lote5_pares.tsv:36–37` |
+| 58113 | sim / slot_vinculada / 158540 | nao / slot_sem_lastro / ∅ | sim → nao | s · 256 | s/s/s | obra A | `pergunta.janelas` e `vinculadas`: S 20:00, centro 20:00 → 18:00. `lote5_pares.tsv:38–39` |
+| 58122 | nao / slot_sem_lastro / ∅ | sim / lampada_espelho / 158538 | nao → sim | s · 257 | s/s/s | base | `pergunta.marcos_espelho`: `hfi` E em 14/11 21:00; janela base terminava às 19:20. `lote5_pares.tsv:40–41` |
+| 58552 | sim / slot_vinculada / 162544 | nao / slot_sem_lastro / ∅ | sim → nao | s · 258 | s/s/s | obra A | `pergunta.janelas` e `vinculadas`: E 01:00 em D+1, centro 01:00 → 02:03. `lote5_pares.tsv:42–43` |
+| 58762 | sim / slot_vinculada / 148460 | nao / sem_lastro / ∅ | sim → nao | s · 259 | s/s/s | obra B | `pergunta.plantio_linha=712`, `tipo_divergiu=true`; `hii` acesa com `minuto_luz=null` e `tipo_real=null`. `lote5_pares.tsv:44–45` |
+| 59061 | nao / slot_sem_lastro / ∅ | sim / lampada_espelho / 158520 | nao → sim | s · 260 | s/s/s | base | `pergunta.marcos_espelho`: `hfi` E em 13/11 13:00; janela base terminava às 12:50. `lote5_pares.tsv:46–47` |
+| 59063 | sim / slot_vinculada / 158523 | nao / slot_sem_lastro / ∅ | sim → nao | s · 261 | s/s/s | obra A | `pergunta.janelas` e `vinculadas`: S 12:00, centro 12:00 → 11:30. `lote5_pares.tsv:48–49` |
+| 59092 | sim / slot_vinculada / 158525 | nao / slot_sem_lastro / ∅ | sim → nao | s · 262 | s/s/s | obra A | `pergunta.janelas` e `vinculadas`: S 12:00, centro 12:00 → 11:30. `lote5_pares.tsv:50–51` |
+| 59123 | nao / slot_sem_lastro / ∅ | sim / lampada_espelho / 158524 | nao → sim | s · 263 | s/s/s | base | `pergunta.marcos_espelho`: `hfi` E em 17/11 13:00; janela base terminava às 12:50. `lote5_pares.tsv:52–53` |
+| 59680 | sim / slot_vinculada / 162566 | nao / slot_sem_lastro / ∅ | sim → nao | s · 264 | s/s/s | obra A | `pergunta.janelas` e `vinculadas`: E 01:00 em D+1, centro 01:00 → 02:00. `lote5_pares.tsv:54–55` |
+| 60524 | sim / slot_vinculada / 166760 | nao / slot_sem_lastro / ∅ | sim → nao | s · 265 | s/s/s | obra A | `pergunta.janelas` e `vinculadas`: E 20:00, centro 20:00 → 21:00. `lote5_pares.tsv:56–57` |
+| 60593 | sim / slot_vinculada / 169824 | nao / slot_sem_lastro / ∅ | sim → nao | s · 266 | s/s/s | obra A | `pergunta.janelas` e `vinculadas`: S 01:00 em D+1, centro 01:00 → 01:30. `lote5_pares.tsv:58–59` |
+| 60596 | sim / slot_vinculada / 169826 | nao / slot_sem_lastro / ∅ | sim → nao | s · 267 | s/s/s | obra A | `pergunta.janelas` e `vinculadas`: E 02:00 em D+1, centro 02:00 → 02:30. `lote5_pares.tsv:60–61` |
+| 60872 | sim / slot / 161322 | nao / sem_lastro / ∅ | sim → nao | s · 268 | s/s/s | base | `batidas_ramo.tipo`: S para volta E; a vinculada E de 18:00 difere da luz de 17:15. `lote5_pares.tsv:62–63` |
+| 61136 | nao / slot_sem_lastro / ∅ | sim / lampada_espelho / 165139 | nao → sim | s · 269 | s/s/s | base | `pergunta.marcos_espelho`: `hii` S em 22/11 12:00; janela base começava às 13:17. `lote5_pares.tsv:64–65` |
+| 61184 | sim / slot_vinculada / 165140 | nao / slot_sem_lastro / ∅ | sim → nao | s · 270 | s/s/s | obra A | `pergunta.janelas` e `vinculadas`: E 13:00, centro 13:00 → 14:38. `lote5_pares.tsv:66–67` |
+| 62031 | sim / slot_vinculada / 170203 | nao / slot_sem_lastro / ∅ | sim → nao | s · 271 | s/s/s | obra A | `pergunta.janelas` e `vinculadas`: E 14:20, centro 14:20 → 15:15. `lote5_pares.tsv:68–69` |
+| 63358 | sim / slot_vinculada / 166753 | nao / sem_lastro / ∅ | sim → nao | s · 272 | s/s/s | base | `vinculadas.tipo`: E para saída S; `hii` sem vinculada no minuto, destino aberto e `trilha=[]`. `lote5_pares.tsv:70–71` |
+
+Nos nove `lampada_espelho`, a célula corresponde ao colaborador e ao dia do turno, e o marco listado está aceso com `tipo_real = tipo_cobrado`. Cada vinculada aponta para a própria pergunta, está viva, tem o mesmo tipo e coincide com o minuto civil completo da luz antes do corte. A base tinha janela de slot vazia e a mesma vinculada fora das janelas D e D+1. (lote5_pares.tsv:10–13,20–21,26–27,30–31,40–41,46–47,52–53,64–65, app/chamados/juizes.py:846–863,1029–1078)
+
+Em 50080 e 60872, a única batida da janela base era a `primeira_do_juiz` e tinha tipo S. Em 63358, a única vinculada era E e o filtro de vínculo aceitava pelo timestamp. O fato cobrado era, respectivamente, volta E, volta E e saída S. Na obra, os três pares têm `PLANTIO_SEM_TS`, sem vinculada que case com a luz, sem destino admissível e com `trilha=[]`. (lote5_pares.tsv:4–5,62–63,70–71, app/chamados/juizes.py:255–286,846–893,1021–1026)
+
+### Contagem por classe de troca
+
+| Ramo base → ramo obra | obra | base | dado | [nao verificado] | Total | Referência |
+|---|---:|---:|---:|---:|---:|---|
+| `slot_vinculada → slot_sem_lastro` | 21 | 0 | 0 | 0 | 21 | `lote5_pares.tsv:2–3,6–9,14–19,22–25,28–29,32–33,36–39,42–43,48–51,54–61,66–69` |
+| `slot_vinculada → sem_lastro` | 2 | 1 | 0 | 0 | 3 | `lote5_pares.tsv:34–35,44–45,70–71` |
+| `slot → sem_lastro` | 0 | 2 | 0 | 0 | 2 | `lote5_pares.tsv:4–5,62–63` |
+| `slot_sem_lastro → lampada_espelho` | 0 | 9 | 0 | 0 | 9 | `lote5_pares.tsv:10–13,20–21,26–27,30–31,40–41,46–47,52–53,64–65` |
+| **Total** | **23** | **12** | **0** | **0** | **35** | `lote5_pares.tsv:2–71` |
+
+### Cortes que sustentam os resultados `obra`
+
+- **A — Hora da resposta vigente para o slot de intervalo.** Nos 21 IDs marcados `obra A`, a base ancorou a janela na hora de `marco_destino` e aceitou a vinculada viva, do tipo cobrado e da própria pergunta. A obra chegou a `plantio_linha=725` com outra `hora_fonte`. A vinculada ficou fora de D e D+1, a lista bruta do slot veio vazia, `primeira_do_juiz=null` e `trilha=[]`. O código usa a hora da resposta vigente para a pergunta vinculada à célula, aplica ±20 minutos à janela e reserva a prova por lâmpada ao caminho sem `SLOT`. (app/chamados/services/materializacao.py:702–725, app/chamados/juizes.py:240–252,272–286,419–433,839–847,908–912, lote5_pares.tsv:2–3,6–9,14–19,22–25,28–29,32–33,36–39,42–43,48–51,54–61,66–69)
+- **B — Recusa da hora que cai no marco oposto.** Em **57517** e **58762**, a base aceitou a S viva da própria pergunta na sua janela D. Na obra, `tipo_divergiu=true` e `plantio_linha=712` demonstram a recusa documentada. O código registra a divergência de tipo em `engolidos` e ela é suficiente para esse retorno de plantio. Sem slot, **57517** falha pelo minuto civil diferente e **58762** falha pelos campos nulos de minuto e tipo real da luz. Os dois destinos estão dentro da janela viva e as duas trilhas estão vazias. A origem dos campos nulos em 58762 fica `[nao verificado]`. (app/chamados/services/materializacao.py:598–606,702–712, app/chamados/juizes.py:429–433,846–893, lote5_pares.tsv:34–35,44–45)
+
+**Regressões:** nenhuma identificada nos 23 resultados `obra` da sonda. (app/chamados/services/materializacao.py:702–725, app/chamados/juizes.py:839–863,908–912, lote5_pares.tsv:2–71)
+
+**Direção diferente das fotos:** nenhum ID. A direção por ID no diff original do c10 fica `[nao verificado]`. As fotos e a sonda fornecidas coincidem, e a rotina c10 chamava o juiz com o relógio implícito. (base.tsv:238–272, obra.tsv:238–272, lote5_pares.tsv:2–71, app/chamados/management/commands/medir_passivo_slot_celula.py:100–116)
 
 ## 05/12 01:46 · sessao 52922514af47 · CRON-15-PRAZO-1212 · verificador · origem=Code
 
@@ -1366,91 +1848,4 @@ leis lidas: LEI-AKITA 1, 5 e 7 (`CLAUDE.md:11`, `:22`, `:26`), L-020, L-061, L-0
 
 4. **Cura na origem.** No próprio rejulgamento do cartório, chamar `relavrar_cobranca_da_folga` antes de montar a entrada de `pode_executar_csf` e fechar pela porta `_retratar`. O RED já é `test_MORDE_derruba_a_cobranca_viva_do_dia_que_virou_folga`, que encontrou `aberto` após o `apply`. `app/ponto/services/cartorio.py:1629`, `:2163`, `app/colaboradores/tests/test_contract_porta_2ato.py:158`.
 
-## 05/12 00:59 · sessao 0436aff4cc48 · CRON-15-PRAZO-1212 · construtor · origem=Code
-
-A marca CRON-15 agora vale até **12/12/2026 às 23:59** e vence em **13/12/2026 às 00:00**. Atualizei o `PRAZO`, o comentário e o trecho correspondente da docstring. A comparação existente usa a data local e `hoje <= PRAZO`, o que inclui o dia 12 inteiro. [marca_cron15.py:8](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/core/tests/marca_cron15.py:8) [constante:27](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/core/tests/marca_cron15.py:27) [comparação:57](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/core/tests/marca_cron15.py:57)
-
-- **RED e mutantes.** Com o relógio congelado, a base falhou às 23:59 de 12/12. A alteração passou nos dois horários. Repor `date(2026, 12, 4)` repetiu o RED. O selo existente já cobre a fronteira a partir de `M.PRAZO` e foi reaproveitado: trocar `<=` por `<` falhou na linha 76, e trocar o retorno por `True` falhou na linha 77. [r.md:6](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:6) [selo:73](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/core/tests/test_marca_cron15.py:73) [nao verificado]
-- **Censo.** O comando `crons` consulta `no_prazo` e formata `PRAZO` para o aviso. Os dois selos leem a mesma constante. `bin/crons.sh` usa `<PRAZO>` no comentário. Fora de `app/docs`, o único `04/12` referente à marca aparece no comentário histórico da própria constante. O relatório também lista as referências textuais antigas a 13/11 e 14/11. [r.md:12](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:12)
-- **Entrega.** Os dois módulos compilaram com `py_compile`, com a gravação de bytecode interceptada em memória. A suíte Django e a certificação pelo Code e pelo opus ficam pendentes [nao verificado]. A mensagem de commit e o relatório estão na cópia. [r.md:8](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:8) [msg_c1.txt:1](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/msg_c1.txt:1) [nao verificado]
-
-## 05/12 00:57 · sessao 586a91390c0b · OS6-BOTAO-DO-DIA · leitura · origem=Code
-
-RESUMO: achado | proximo: isolar carga e recarga no Chromium e conferir JSON e DOM de Pautas | onde: app/core/tests/smoke_feriado_chromium.js:113
-leis lidas: LEI-AKITA 1 e 5 (`CLAUDE.md:11`, `CLAUDE.md:22`), prova por arquivo:linha (`CLAUDE.md:148`), L-123 (`app/docs/LEIS.md:144`), TESTE-SEM-RELOGIO (`app/core/tests/test_selo_teste_sem_relogio.py:1`), `suite-e-pistas` (`.claude/skills/suite-e-pistas/SKILL.md:18`) e `cura-e-selos` (`.claude/skills/cura-e-selos/SKILL.md:16`).
-
-| Smoke | Classe e prova | Cura na origem |
-|---|---|---|
-| `test_smoke_clique_pauta_lida` | **(c) Sonda sem rótulos no DOM, causa raiz [nao verificado].** `SEM-LINHA []` em `pra_mim` e `supervisao` significa que, aos 700 ms, a sonda encontrou zero `strong` com o título esperado. Ela retornou antes do clique. O teste já havia exigido HTTP 200, mas o dado fornecido não mostra o JSON nem o conteúdo da lista naquele instante. `app/pautas/tests/test_smoke_clique_pauta_lida.py:75`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:84`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:170`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:199`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:210`. | Na sonda, esperar a renderização da **aba solicitada** e registrar os IDs do JSON e o estado da lista para localizar onde a pauta A some. `app/pautas/tests/test_smoke_clique_pauta_lida.py:84`, `app/templates/core/_copiloto.html:344`, `app/templates/core/_copiloto.html:475`. |
-| `ausencia_efeito` | **(b) Driver Chromium/CDP.** No E4C-F8, o prazo interno de 30 s venceu na carga, depois de o Django confirmar `204` e a falta aprovada. Na Catraca, o traceback fornecido mostra outro ponto de falha: o clique já havia registrado tipo `falta` e data fixa `2026-03-04`, e o driver devolveu `Invalid InterceptionId.` enquanto a sonda aguardava o GET pós-clique. O ID e a requisição que dispararam a rejeição ficam [nao verificado]. `app/core/tests/test_smoke_clique_ausencia_efeito.py:72`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:138`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:168`, `app/core/tests/smoke_feriado_chromium.js:51`, `app/core/tests/smoke_feriado_chromium.js:58`, `app/core/tests/smoke_feriado_chromium.js:113`. | No driver CDP, rastrear a carga inicial e corrigir o ciclo das interceptações na recarga, vinculando cada resposta à requisição e à sessão que ainda a detêm. `app/core/tests/smoke_feriado_chromium.js:58`, `app/core/tests/smoke_feriado_chromium.js:78`. |
-| `feriado_vira_trabalho` | **(b) Driver Chromium/CDP.** Os mutantes receberam o diagnóstico de 30 s na etapa inicial antes da comparação de geometria. Em outro caso da OS6, o Chromium saiu com código `0` e o Node retornou `1`. A data do feriado é `20/11/2026` e a classe congela o relógio Python em `27/11/2026 13:00 UTC`. `app/core/tests/smoke_feriado_chromium.js:30`, `app/core/tests/smoke_feriado_chromium.js:41`, `app/core/tests/smoke_feriado_chromium.js:113`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:26`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:513`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:582`. | No driver compartilhado, medir separadamente conexão CDP, navegação e primeiro registro da sonda para corrigir a etapa que perde a medição ou encerra o processo. `app/core/tests/smoke_feriado_chromium.js:54`, `app/core/tests/smoke_feriado_chromium.js:100`, `app/core/tests/smoke_feriado_chromium.js:123`. |
-| `tipo_ausencia` | **(b) Processo Chromium.** Nos dois casos da OS6, `--dump-dom` excedeu 120 s antes de o Python ler `SEM-POST` ou o POST de edição. A fixture cadastra um tipo por código, nome e efeito, e as views da lista e do painel o selecionam por cadastro, sem recorte temporal. `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:97`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:104`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:114`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:143`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:152`, `app/ponto/views_tipos_ausencia.py:28`, `app/ponto/views_tipos_ausencia.py:44`. | Centralizar o lançamento `--dump-dom` no helper Chromium e diagnosticar ali onde o subprocesso para antes de devolver o DOM. `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:97`, `app/core/tests/test_smoke_chromium.py:104`. |
-| `retrato_folha_smoke_chromium` | **(b) Processo Chromium.** Os cinco casos da OS6 passaram pelo HTTP 200 e excederam 120 s em `abre`, antes do veredito de geometria. Fixture, carimbo e GET fixam `09/2026`. A view ainda lê `timezone.now()` para frescor e recorte, mas o `mes` e o `ano` explícitos selecionam o retrato medido. `app/folha/tests/test_retrato_folha_smoke_chromium.py:125`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:246`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:258`, `app/core/tests/test_smoke_chromium.py:115`, `app/folha/views_retrato.py:179`, `app/folha/views_retrato.py:194`, `app/folha/views_retrato.py:212`, `app/folha/views_retrato.py:232`. | Corrigir o travamento no lançador `abre` ou no ambiente que ele usa, reproduzindo primeiro o mesmo HTML sob carga isolada e concorrente. `app/core/tests/test_smoke_chromium.py:104`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:262`. |
-
-**Quem monta a lista de Pautas.** A fixture cria A e B com a competência fixa `2026-09`, ambas enviadas pela usuária de DP à Supervisão. O GET real de `pautas:aba` chama `listar_por_aba`. Em `pra_mim`, `recebidas` usa `destinatario_user` e `enviadas` usa `autor_user`, incluindo feitas e excluindo canceladas. Em `supervisao`, `recebidas` usa `destinatario_departamento`; por padrão entram as vivas, definidas por `feito_em` e `cancelado_em` nulos. A view serializa até 50 linhas por bloco, na ordem padrão de criação mais recente. `app/pautas/tests/test_smoke_clique_pauta_lida.py:144`, `app/pautas/views.py:29`, `app/pautas/views.py:61`, `app/pautas/services.py:327`, `app/pautas/services.py:345`, `app/pautas/models.py:57`, `app/pautas/models.py:134`.
-
-A sonda injeta esse JSON no `fetch` da página. O copiloto faz o GET da aba, chama `desenhar` e insere `pautas` e `enviadas` em `#hx-pautas-lista`. **Esse caminho não filtra por data, prazo ou competência corrente.** `ancora_id` e `prazo` viajam como campos da linha. O `date.today()` da casca de holerite escolhe a competência da matriz de holerites, e o `timezone.localdate()` de `lavrar` calcula o contador de atrasadas. A consulta de Pautas é independente dessas duas leituras. `app/pautas/tests/test_smoke_clique_pauta_lida.py:57`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:153`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:167`, `app/templates/core/_copiloto.html:359`, `app/templates/core/_copiloto.html:475`, `app/pautas/views.py:39`, `app/pautas/services.py:345`, `app/pautas/services.py:378`, `app/holerite/views.py:56`.
-
-**Virada de data no main.** Nenhuma falha observada sustenta a classe **(a)**. Em Pautas, 04→05/12 não exclui A da consulta lida. Em Ausência, março vem explícito na URL e no POST. Em Feriado, o relógio está congelado. Em Tipo de Ausência, o cadastro é lido sem data. Em Retrato, setembro vem explícito no GET. A reprodução dos erros neste hash, o valor efetivo de `--parallel` nas três rodadas e o papel causal de D-Bus ou da concorrência ficam [nao verificado]. `app/pautas/services.py:345`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:115`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:138`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:513`, `app/ponto/views_tipos_ausencia.py:28`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:258`, `bin/suite.sh:665`, `app/core/tests/smoke_feriado_chromium.js:24`.
-
-## 05/12 00:56 · sessao 9d703859f446 · RESOLVER-F1 · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: obter do juiz o ramo e a testemunha por ID | onde: app/chamados/juizes.py:865  
-leis lidas: LEI-AKITA 2, 5, 8 e 9 (CLAUDE.md:14, :22, :29, :31), L-099, L-092, L-126, L-130 e L-113 (app/docs/LEIS.md:122, :125, :147, :151, :155).
-
-O juiz devolve o mesmo `True` para destino encerrado e retratação com trilha. A sonda detalhada infere o ramo pelo ponto de retorno e busca candidatas em consultas suplementares. A opção nova ficou bloqueada na condição expressa do brief. [juizes.py:865](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/juizes.py:865), [medir_ramo_slot_celula.py:23](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/management/commands/medir_ramo_slot_celula.py:23), [medir_ramo_slot_celula.py:169](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/management/commands/medir_ramo_slot_celula.py:169)
-
-O corte proposto para as duas chamadas é o `CURRENT_TIMESTAMP` da primeira foto, salvo com fuso e reaproveitado com `hoje=timezone.localdate(agora)`. O instante efetivo, a captura SQL de c11, o `Ran N` / `OK` e a atribuição dos 271 IDs na Sombra ficam [nao verificado]. [app/r.md:6](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:6)
-
-O mutante proposto mantém o `sim` da retratação e troca seu ramo e sua testemunha pelos de destino encerrado. A asserção da linha de retratação deve falhar. Execução do mutante [nao verificado]. [app/r.md:10](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:10)
-
-Entregues o resumo e a mensagem com `padrao=n/a (medida)`. [app/r.md](/home/ronald/wt-codex-resolver-f1-124621/app/r.md), [app/msg_c11.txt](/home/ronald/wt-codex-resolver-f1-124621/app/msg_c11.txt)
-
-## 05/12 00:56 · sessao 54927f91dc45 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
-
-RESUMO: verde 1 | proximo: Code conferir o RED e rodar a suite, depois opus verificar | onde: app/chamados/tests/test_e4c_f5_duble_conforme.py:28
-leis lidas: LEI-AKITA (CLAUDE.md:11, CLAUDE.md:22, CLAUDE.md:58), L-123 (app/docs/LEIS.md:144), L-126 (app/docs/LEIS.md:147), Architecture Conformance Test (app/docs/GLOSSARIO.md:15), cura-e-selos (.claude/skills/cura-e-selos/SKILL.md:16), suite-e-pistas (.claude/skills/suite-e-pistas/SKILL.md:38).
-
-Atualizei a referência de 85 para 87. O comentário identifica os dois asserts da recusa de destino de empresa sem trava. `app/chamados/tests/test_e4c_f5_duble_conforme.py:25`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:28`, `app/chamados/tests/test_e4_backfill_porta_c3.py:660`, `app/chamados/tests/test_e4_backfill_porta_c3.py:661`
-
-- **RED inicial e mutante:** voltar apenas a referência para 85 reproduziu `87 != 85 : contagem de asserts`, com `Ran 1 test in 0.087s`, `FAILED (failures=1)` e saída 1. `app/r.md:35`, `app/r.md:37`
-- **Com 87 restaurado:** `sed -n '13,30p' r.md | bash`, executado em `app/`, deu `Ran 1 test in 0.091s`, `OK` e saída 0. `app/r.md:13`, `app/r.md:38`
-
-O `manage.py` parou no import de `django.core`. A prova executou o método de contagem do próprio selo com `unittest`. A execução pelo Django e a suíte inteira ficam [nao verificado]. `app/manage.py:11`, `app/r.md:8`, `app/r.md:10`
-
-Entregues [msg_c17.txt](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-005500/app/msg_c17.txt:5) com a linha LEI-AKITA e [r.md](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-005500/app/r.md:1) com o resumo e a prova. [nao verificado]
-
-## 05/12 00:53 · sessao 0de559353de3 · GRADE-FONTE-EM-DADOS · verificador · origem=Code
-
-RESUMO: bloqueia 4 | proximo: fixar os valores do Placar, resolver o RED de por_frente e fechar a validação do manifesto | onde: bin/placar_grade.py:648
-leis lidas: LEI-AKITA 1–10, selo de conduta e cláusula pétrea (`CLAUDE.md:11`, `CLAUDE.md:57`, `CLAUDE.md:243`), L-106, L-123 e L-126 (`app/docs/LEIS.md:132`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:147`), RED-CERTO e aval da obra (`app/docs/PROMPTS.md:3225`, `app/docs/PROMPTS.md:3495`). Íntegra do GRADE-DESCONGELA-0412-2359 [nao verificado].
-
-### Bloqueios
-
-1. **O Placar recalcula na raspagem.** A tomada fixa rodada, HEAD, SHA da Grade, recibo e medição `sem_obra`. Na publicação, o Placar relê a Grade privada e refaz contagens e médias. Na mesma tomada, injetei `pct = 7` só na raspagem. A média da ESPINHA-E saiu `100.0` no Placar privado e `7.0` no público, com rc 0. A testemunha comum ainda falta. (`bin/placar_grade.py:346`, `bin/placar_grade.py:627`, `bin/placar_grade.py:648`, `bin/placar_grade.py:667`, `bin/placar_grade.py:711`)
-2. **O teste de `por_frente.md` passa na base.** Ele mata o mutante também na base, porque a leitura privada já existia. A lacuna de cobertura da c17 foi fechada. O requisito literal de RED na base continua pendente para esse teste novo. (`bin/relato.sh:179`, `bin/tests/test_grade_publicada.py:1098`, `app/docs/PROMPTS.md:3225`)
-3. **Mutante novo vivo, 100/100.** Excluí apenas `nascentes.md` da comparação dos SHA-256. Acrescentei `Nascentes de outra rodada` ao arquivo local e ao privado, preservando os manifestos. O controle deu `DIVERGE: nascentes.md` e reteve a publicação. O mutante deu rc 0 no `--check` e publicou a nascente adulterada junto dos outros quatro arquivos idênticos aos da emissão A. Os testes atuais adulteram `espinha_v0.md` na cópia privada. (`bin/gerar_inventario.py:511`, `bin/gerar_inventario.py:517`, `bin/relato.sh:179`, `bin/tests/test_grade_publicada.py:1093`)
-4. **O reaproveitamento aceita manifesto inválido.** Depois de emitir A, troquei só `emissao.sha256.json` por `{}`. `--check` deu rc 75. Com o mesmo deploy, `--se-novo-deploy` deu rc 0, deixou `{}` e o `--check` continuou em rc 75. Ao remover o manifesto na fixture, a mesma geração o refez. A guarda verifica a existência do arquivo. (`bin/gerar_inventario.py:505`, `bin/gerar_inventario.py:621`, `bin/gerar_inventario.py:634`, `bin/gerar_inventario.py:677`)
-
-### Curas da c17 e provas
-
-| Bloqueio da c17 | Resultado na origem | Repetição na base reconstruída |
-|---|---|---|
-| `--check` recalculava | Confere os bytes gravados antes de ler o deploy ou derivar a ESPINHA-E. (`bin/gerar_inventario.py:505`, `bin/gerar_inventario.py:677`) | `AssertionError`, rc 1 contra 0, com divergência em `espinha_v0.json` e `lista.md`. (`bin/tests/test_grade_publicada.py:1069`) |
-| Publicação dependia do par local | Confere a cópia privada. Depois de o gerador avulso gravar B, a publicação ainda entrega A. (`bin/gerar_inventario.py:516`, `bin/relato.sh:174`) | `AssertionError`, `ESPINHA-E divergente da emissão da Grade` contra rc 0. (`bin/tests/test_grade_publicada.py:1085`) |
-| Mutante de `por_frente.md` vivo | Agora cai na igualdade de bytes quando a frente local é alterada. (`bin/tests/test_grade_publicada.py:1103`, `bin/tests/test_grade_publicada.py:1106`) | Passou na base intacta. Caiu por `AssertionError` com a leitura local restaurada. (`bin/relato.sh:179`, `bin/tests/test_grade_publicada.py:1106`) |
-
-Os quatro blobs atuais e os quatro reconstruídos em memória bateram com os prefixos do delta. A base deu **2 falhas de asserção, 1 passou, 0 erros**. Na c18, as **21 variantes reconstruídas** do relato morreram por asserção, com zero erros nos alvos. Os patches exatos do construtor e o vínculo dos blobs aos hashes de commit [nao verificado]. (`bin/gerar_inventario.py:505`, `bin/tests/test_grade_publicada.py:905`, `bin/tests/test_grade_publicada.py:1016`, `bin/tests/test_grade_publicada.py:1058`)
-
-A comparação por AST preservou os **97 métodos anteriores e as 400 expressões de asserção**. O caso da Grade inválida mantém a recusa nas duas formas de gerar. A expectativa para `--check` mudou deliberadamente para aceitar a emissão anterior válida. O delta acrescenta zero `try/except`, e `bash -n` passou. (`bin/tests/test_grade_fonte_em_dados.py:834`, `bin/tests/test_grade_publicada.py:816`, `bin/gerar_inventario.py:505`, `bin/relato.sh:184`)
-
-### Testemunhas, padrão e escopo
-
-- **Inventário, RELATO e `--check`.** O Inventário grava os mesmos cinco arquivos e o mesmo manifesto na rodada local e na privada. A etapa do RELATO raspa `lista.md`, `nascentes.md` e `por_frente.md` dessa cópia. A ESPINHA-E pública usa o JSON privado e renderiza novamente o par após raspar. Depois de B, o `--check` avulso aceitou B e só a chamada com `--copia-da-rodada A` comparou contra A. O texto `RELATO.md` segue uma entrada separada. (`bin/gerar_inventario.py:520`, `bin/gerar_inventario.py:634`, `bin/gerar_inventario.py:677`, `bin/relato.sh:174`, `bin/relato.sh:238`)
-- **LEI-AKITA.** `projecao reconstruivel` existe no plano e é realizado no par ESPINHA-E. O Markdown sai do mesmo objeto raspado que é serializado no JSON. (`app/docs/PLANO-PADROES.md:57`, `bin/gerar_inventario.py:486`, `bin/gerar_inventario.py:528`)
-- **Mão dupla pelo escopo, pouso bloqueado pela evidência.** O classificador retornou mão dupla para os quatro caminhos, todos em `bin/` ou `bin/tests/`. Zero alterações em `ponto/`, `folha/` de produção, célula, export ou holerite. O DIFF DP entra como agregado na tabela. O juiz do wrapper liberou os quatro caminhos, incluindo o conteúdo atual e anterior dos dois selos. (`bin/mao_unica.py:220`, `bin/codex_pergunta.sh:278`, `bin/gerar_inventario.py:296`, `bin/gerar_inventario.py:543`, `CLAUDE.md:249`)
-- **Bateria local.** Passaram 59 testes de publicação, 37 de Placar e 4 de Inventário, com Git simulado e datas de prova fixadas em `[nao verificado]`. A Grade da cópia deu 469 obras, zero recusas e Markdown igual à projeção. A ESPINHA-E leu 77 e emitiu 56. (`bin/tests/test_grade_publicada.py:43`, `bin/tests/test_grade_publicada.py:91`, `bin/tests/test_grade_fonte_em_dados.py:801`, `bin/tests/test_placar_grade.sh:8`, `bin/gerar_inventario.py:466`)
-
-Suíte integral do repositório, troca em disco nesta verificação, pouso, banco, logs e efeito em produção [nao verificado]. [nao verificado]
-
-_10544 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10549 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
