@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 21:03** · publicado em **04/12/2026 21:05** (UTC-3)
+> Ultima resposta processada: **04/12/2026 21:13** · publicado em **04/12/2026 21:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 21:13 · sessao 1e8fd26606a3 · OS6-BOTAO-DO-DIA · construtor · origem=Code
+
+Apliquei as seis curas da c11 na cópia. O C19 recebe o turno julgado como entrada explícita, e as oito comparações integrais da projeção foram preservadas. [r.md](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:6) · [msg_c11.txt](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/msg_c11.txt:3) [nao verificado]
+
+**A rodada final dos oito módulos ficou bloqueada.** O `manage.py test` saiu com rc 1 antes da descoberta, pois `django.core` está ausente. Quatro das oito comparações passaram em memória. As quatro com ORM ficaram [nao verificado]. A rodada auxiliar executou 98 testes, com `OK (skipped=2)`. O Ruff 0.17.4 passou com B023 ativo. A versão fixada pelo projeto ficou [nao verificado]. [Veredito e comando](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:23) [nao verificado]
+
+O teste novo passou com a pergunta do turno de 09/11 e o botão na data civil de 10/11. Em memória, reintroduzir `dia_do_turno` na projeção de `validar` e `decidir` derrubou a asserção da chave. Usar a data civil para localizar a pergunta derrubou a asserção do botão. Retirar `usuario=dp` da leitura da foto derrubou a comparação dos dois rótulos. [RED e mutantes](/home/ronald/wt-codex-os6-botao-do-dia-145818/app/r.md:20) [nao verificado]
+
+## 04/12 21:12 · sessao 6635ea5583a5 · RAZAO-DA-SOBRA · construtor · origem=Code
+
+Implementei a cura na cópia. A porta mensal declara o efeito por colaborador e dia. A cerca E4B confere o alvo e K6 e chama o mesmo `recalcular_fechamento_mes` dentro do savepoint. Empresa é travada antes de C, e o pós-commit comum segue pelo callback existente. [fechamento.py](/home/ronald/wt-codex-razao-da-sobra-181451/app/ponto/services/fechamento.py:2021) · [backfill E4B](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/management/commands/backfill_fio_morto_e4b.py:360) [nao verificado]
+
+Os dois mutantes ficaram vermelhos em memória. Liberar qualquer callback deixou passar o desconhecido que o selo esperava recusar. Enfileirar `_rodar` sem a declaração restaurou o BANG onde o selo esperava `resolvido`. [Selos e mutantes](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/tests/test_e4b_c4v7_memoria.py:523)
+
+O RED ORM foi preservado. A tentativa isolada, a execução com o mutante mensal e as suítes Django pararam na importação de `django.core`. O veredito ORM e os valores monetários seguem **[nao verificado]**. Em memória, a rodada final focada da cerca passou 26 testes. O `unittest` passou 42 casos da RAZAO e 76 dos módulos que tocam `recalcular_por_evento`, com os erros de importação registrados no relatório. [RED ORM](/home/ronald/wt-codex-razao-da-sobra-181451/app/chamados/tests/test_e4b_c4_orm.py:492) · [Vereditos](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:20) [nao verificado]
+
+Entreguei [msg_c20.txt](/home/ronald/wt-codex-razao-da-sobra-181451/app/msg_c20.txt:1) e [r.md](/home/ronald/wt-codex-razao-da-sobra-181451/app/r.md:1), com o impacto por leitor e a pendência de certificação pelo Code e pelo opus verificador.
+
+## 04/12 21:10 · sessao 2cc8958c6b97 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: vermelho | proximo: casar o SHA do recibo com a árvore e comparar o SQL por ponto de chamada | onde: app/ponto/tests/test_selo_chokepoint_escrita.py:349
+leis lidas: C8 (`PLANO_PISCADA.md:10–15`), L-002, L-020 e L-030 (`app/docs/LEIS.md:60,71,78`), chokepoint da batida (`CLAUDE.md:117–125`).
+
+### 1. O que o anexo prova
+
+Os três excessos sobre o teto são **29/26** sem pergunta, **35/32** com órfã de intervalo e **150/148** com furo vivo. O selo entrega a contagem à asserção, e o anexo traz os totais, sem o SQL capturado. Os `+3/+3/+2` são excessos sobre os tetos. O delta contra f23 é [nao verificado]. `falhas.txt:22,46,70` (anexo, contado a partir do primeiro `FAIL:`), `app/ponto/tests/test_selo_chokepoint_escrita.py:343–354,380–387,404–414,518–529`.
+
+O recibo identifica `d7c83b508b0dc5742cd7779c71c6838a21133808`. A equivalência da árvore desse job com `d8aad94a4` é [nao verificado]. A cópia disponível só permite ler o estado final. O conteúdo de `4b89c360f..d8aad94a4` e do diff integral contra a base da obra fica [nao verificado]. O verificador da pista usa `AMBIENTE sha=` para conferir a árvore do run. `falhas.txt:84` (anexo), `bin/pista_certifica.sh:54–56`.
+
+### 2. Onde o SQL pode entrar
+
+Na cópia, `registrar_batida` insere a marca e dispara os receivers síncronos de núcleo, cartório e reconciliador. O núcleo chega ao carregador do histórico pelo julgamento do save. O cartório também pode chegar a `turnos_do_colab` pela grade por turno. O fechamento reaproveita os dias do save e agenda o cálculo via `on_commit`, cujo corpo fica fora da captura deste `TestCase`. `app/ponto/registro_batida.py:181–186,211–218`, `app/ponto/signals.py:19–48,153–157,228–237`, `app/ponto/turnos.py:3072–3084,3107–3118`, `app/ponto/services/cartorio.py:1203–1206`, `app/escala/utils.py:1952,2138–2144`, `app/ponto/services/fechamento.py:1985–2010`, `app/ponto/tests/test_selo_chokepoint_escrita.py:301–309`.
+
+A chamada por célula é `periodos_do_dia(...)`. `_carregar_candidata_da_ata` pode disparar um `SELECT` de `EscalaColaborador` por PK quando recebe `None` e a FK está fria. O caminho de `turnos_do_colab` entrega um mapa, inclusive vazio, e usa `vinculos_por_id.get(...)`. A catraca da cópia registra a candidata como f22. Sua composição, contagens `9/77` e linhas registradas conferiram no censo AST local. A entrada de SQL por item em f24 é [nao verificado]. `app/ponto/turnos.py:1569–1575,1611–1613,1846–1849,1883`, `app/ponto/juiz_batida.py:168–179,202–212`, `app/escala/models.py:1703–1707`, `app/core/tests/test_medida_turno_do_par.py:114–126,525–530,555–575`.
+
+Há um `SELECT` em lote que dá para apontar diretamente. `_carregar_dias_das_batidas` já carrega vínculos com `mais=` para todos os IDs de geradoras das células. Em seguida, sem `escalas_ata` fornecido, `_escalas_da_ata(cids)` consulta novamente `EscalaColaborador` por `colaborador_id__in`, inclusive com janela sem geradora. **Cura na origem:** alimentar o mapa das atas com os candidatos já carregados, mantendo os IDs nomeados pelo `mais=` e a validação de vigência no mesmo juiz. O efeito nos três tetos é [nao verificado]. `app/ponto/turnos.py:1536–1542,1569–1575,3039–3051`, `app/escala/alimentacao.py:148–159,273–288`.
+
+### 3. Qual estado pode variar
+
+**A ordem dos receivers no processo é uma fonte concreta de variação.** `test_03_INVERTIDO_cron_vigia_conta_e_nao_retrata` desconecta núcleo e reconciliador e os reconecta no fim da lista. Se o selo rodar depois no mesmo worker, o cartório pode chegar primeiro: `dias_do_salvamento` encontra a instância sem `_dias_salvamento` e faz o julgamento. Depois o núcleo chama `julgamento_do_salvamento` diretamente e repete a carga. Na ordem original, o núcleo preenche o memo e o cartório o reutiliza. `app/chamados/tests/test_reconciliador_gatilhos.py:62–75`, `app/ponto/tests/test_c3_ordem_dos_receivers_da_batida.py:34–47`, `app/ponto/signals.py:19–30,97–105,120–129,153–157`, `app/ponto/turnos.py:3107–3118`.
+
+Na cópia, essa passagem repetida tem quatro pontos de `SELECT` para um histórico não vazio: batidas apuráveis, células da janela, vínculos candidatos e vínculos das atas. Isso identifica o trabalho duplicado pelo código. A ordem efetiva, a distribuição dos workers, outro cache por processo e o saldo líquido no job são [nao verificado]. A cura desse vazamento fica no teste que reordena os receivers: isolar temporariamente seus efeitos, preservando a ordem do `post_save`. `app/ponto/turnos.py:2992–2997,3016–3032,3039–3043,1536–1542`, `app/escala/alimentacao.py:73–77,148–159`, `app/core/runner_quarentena.py:41–45,89–93`, `app/chamados/tests/test_reconciliador_gatilhos.py:62–75`.
+
+**O relógio também entra na fixture.** `setUpTestData` planta o dia e a âncora em `localdate() - 2`; a entrada é às 07h e a órfã fica dois dias antes dela. O caso FICA planta a célula e o chamado fora da captura e confirma depois que o chamado ficou vivo. A data absoluta pode mudar entre runs; a fase relativa à âncora é fixa. O runner aceita `CONGELAR_EM`. O relógio efetivo e seu efeito na contagem desses jobs são [nao verificado]. `app/ponto/tests/test_selo_chokepoint_escrita.py:325–341,380–387,404–414,501–529`, `app/core/runner_quarentena.py:98–105`.
+
+**C8.** Os comentários ao lado de `26/32/148` justificam custos anteriores. Para estes excessos, a causa e o custo necessário continuam [nao verificado]. C8 exige a justificativa escrita ao lado do número e manda retirar o custo em caso de dúvida. **Manter os tetos.** `app/ponto/tests/test_selo_chokepoint_escrita.py:110,277,296`, `PLANO_PISCADA.md:10–15`.
+
+## 04/12 21:07 · sessao 1f458df8492b · RESOLVER-F1 · construtor · origem=Code
+
+**RESOLVER-F1 c9 bloqueada por uma decisão de regra.** No #25844, a vinculada `E 21:00` acendeu a volta, mas a resposta foi `20:01`. A tolerância de ±20 minutos reprova esse caso, que está entre os vínculos a preservar. No #27212, o mesmo critério aprova `S 12:00` embora a saída de intervalo siga apagada. Reproduzi os dois resultados em memória e deixei a cura pendente. [Relatório e censo de leitores](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:4)
+
+O **RED na base** confirmou `PLANTIO_SEM_TS` e falhou pelo motivo esperado: a vinculada `S` devolveu `True` para uma pergunta de volta `E`. O controle `E` e os dois controles existentes de `SLOT` passaram. No experimento em memória, retirar apenas o filtro de tipo e manter a janela de hora fez o caso `S` falhar de novo. Suíte completa e certificação [nao verificado]. [Teste](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/tests/test_sentinela_volta5_sem_banco.py:59) [nao verificado]
+
+Entreguei o [relatório](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:1) e a [mensagem de commit](/home/ronald/wt-codex-resolver-f1-124621/app/msg_c9.txt:1). [nao verificado]
 
 ## 04/12 21:03 · sessao 4a6f51cf191c · RAZAO-DA-SOBRA · leitura · origem=Code
 
@@ -318,351 +373,4 @@ Os 14 testes locais que dispensam Django passaram. A reinserção de `modo='list
 
 Entreguei a [mensagem de commit com a linha LEI-AKITA](/home/ronald/wt-codex-tela-link-calendario-103109/app/msg_c6.txt:3) e o [relato da c6](/home/ronald/wt-codex-tela-link-calendario-103109/app/r.md:1). [nao verificado]
 
-## 04/12 20:14 · sessao 2c502eb93a86 · RESOLVER-F1 · censo · origem=Code
-
-RESUMO: bloqueia 1 | proximo: sondar os ramos e as testemunhas dos 271 IDs na mesma foto | onde: app/chamados/management/commands/medir_passivo_slot_celula.py:34  
-leis lidas: L-002 `app/docs/LEIS.md:60`, L-020 `app/docs/LEIS.md:71`, L-025 `app/docs/LEIS.md:76`, L-099 `app/docs/LEIS.md:122`, L-110 `app/docs/LEIS.md:136`, L-121 `app/docs/LEIS.md:142`, L-130 `app/docs/LEIS.md:151`, L-114 `app/docs/LEIS.md:154`, juiz único e escritor único `app/docs/PLANO-PADROES.md:55-56`, aval DECLARADO-X-GRAVADO `app/docs/PROMPTS.md:2175`.
-
-### Ramos e fechamento do censo
-
-| Ramo na main | Ramo na obra | Sentido | Linhas | Cura | Regressão | `nao sei` |
-|---|---|---|---:|---:|---:|---:|
-| Indeterminável pelo TSV | Indeterminável pelo TSV | `nao → sim` | 169 | 0 comprovadas | 0 comprovadas | 169 |
-| Indeterminável pelo TSV | Indeterminável pelo TSV | `sim → nao` | 102 | 0 comprovadas | 0 comprovadas | 102 |
-| | | **Total** | **271** | **0 comprovadas** | **0 comprovadas** | **271** |
-
-O cruzamento fecha em **142** `nao → sim` com lavra `nao`, **27** `nao → sim` com lavra `sim` e **102** `sim → nao` com lavra `sim`. A sonda emite o booleano de lastro e a guarda S143, sem o retorno do derivador ou a testemunha decisiva. Por isso, **271** é a contagem exata das inversões e a distribuição entre `SLOT`, `PLANTIO_SEM_TS` e `outro` permanece indeterminável. `muda_juiz.tsv:1-272` · `app/chamados/management/commands/medir_passivo_slot_celula.py:34-52`
-
-Reverti o diff fornecido em memória. Os blobs conferem nos dois sentidos: `juizes.py` `7c7c6f370 → 3ff848875` e `materializacao.py` `2a2745eb1 → 9579af3a8`. A coluna main abaixo usa a premissa fornecida de diff vazio de `0412f05ca` a `719b74cfe` nesses arquivos. A igualdade entre esses commits está **[nao verificado]** de forma independente porque a cópia veio sem os objetos Git. `obra_juiz.diff:1-13` · `obra_juiz.diff:28-32`
-
-| Caminho do juiz | Main, linhas da base reconstruída | Obra, linhas da cópia |
-|---|---|---|
-| `SLOT` | S139 usa a hora do marco fixo de intervalo quando a encontra. O juiz aceita vínculo vivo na janela do slot ou busca a primeira batida do tipo na janela e verifica se está viva. `app/chamados/services/materializacao.py:699-715` · `app/chamados/juizes.py:421-427,814-821,868-871` | Em intervalo com célula e resposta vigente, usa a hora declarada quando o derivador a aceita. A busca de lastro permanece a mesma. Para `hora`, a tolerância é de ±20 min, com a comparação do vínculo em D ou D+1. `app/chamados/services/materializacao.py:702-725` · `app/chamados/juizes.py:240-284,418-427,821-828,875-878` |
-| `PLANTIO_SEM_TS` | Já existia. Com resposta vigente e derivação sem timestamp, aceita vínculo vivo sem comparar o horário. Sem vínculo vivo, pode decidir pelo destino encerrado fora da janela viva ou pela retratação com trilha. `app/chamados/juizes.py:421-426,814-819,842-853` | Conserva os mesmos retornos. O derivador agora também chega aqui quando detecta divergência de tipo ou marco oposto no intervalo com célula e resposta vigente. `app/chamados/services/materializacao.py:702-713` · `app/chamados/juizes.py:421-426,821-826,849-860` |
-| `outro` | Há retorno antecipado por via com carimbo e por veto ou falta de resposta vigente. A retratação com trilha também pode decidir depois do teste de batida. `app/chamados/juizes.py:287-298,737-763,810-812,868-871` | Mesmos retornos. O ramo por via pode sair antes de `_slot_esperado`. `app/chamados/juizes.py:287-298,744-770,817-819,875-878` |
-
-O sentido da inversão permite mais de um caminho. Em `nao → sim`, tanto uma batida viva que passa a casar com o slot declarado quanto um vínculo aceito pelo ramo sem timestamp podem produzir a troca. Em `sim → nao`, a troca pode vir da perda do casamento com o slot antigo ou da ida ao ramo sem timestamp quando a única prova da main era uma batida **sem vínculo** na sua janela e o fallback também falha. A classificação do ramo exige o retorno executado em cada versão. `app/chamados/services/materializacao.py:702-725` · `app/chamados/juizes.py:817-878`
-
-### Testemunha e colunas que faltam
-
-O recorte da sonda comprova **carimbo presente** e **célula vinculada** nas 271. A coluna `data` é `data_evento` ou, na falta dela, `celula.data`. Em cada linha, o lado com S143 `nao` comprova que havia instante e texto na resposta composta e que o juiz recusou lastro. O S143 `sim` do outro lado vem do lastro positivo. Isso deixa em aberto o instante do carimbo, a identidade e o conteúdo da célula e a prova de que o marco correto foi satisfeito. `muda_juiz.tsv:1-272` · `app/chamados/management/commands/medir_passivo_slot_celula.py:28-49` · `app/chamados/juizes.py:1669-1678`
-
-| Sentido em cada linha | Motivo exato de `nao sei` | Decisão quando houver testemunha |
-|---|---|---|
-| `nao → sim` | O TSV não identifica a batida ou outro fato aceito pela obra, nem se ele resolve o marco da célula. Faltam os retornos e as colunas de batida, slot, célula e via descritas abaixo. `muda_juiz.tsv:1` · `app/chamados/juizes.py:744-770,817-878` | **Cura** se o marco tem lastro válido pela regra. **Regressão** se a obra dá lastro a um marco que continua sem prova válida, inclusive quando só existe vínculo com batida do marco errado. `app/docs/LEIS.md:71,136` · `app/docs/PROMPTS.md:2175` · `app/chamados/juizes.py:786-812,821-828` |
-| `sim → nao` | O TSV não identifica a prova que a main aceitou, nem se a batida gravada no marco antigo continua válida para a célula. Faltam os dados abaixo e, para testar o contraexemplo, a prova do ato de plantio ou reúso. `muda_juiz.tsv:1` · `app/chamados/juizes.py:817-878` · `app/chamados/services/materializacao.py:1681-1712` | **Regressão** se a prova antiga continua válida. **Cura** se a main aceitava uma prova que não resolve o marco da célula e nenhuma outra testemunha válida o resolve. `app/docs/LEIS.md:71,136` · `app/docs/PROMPTS.md:2175` · `app/chamados/juizes.py:786-812,861-878` |
-
-A sonda de leitura precisa devolver, por ID e na mesma foto, estas colunas ou campos equivalentes:
-
-| Para decidir | Colunas que faltam |
-|---|---|
-| Qual ramo decidiu em cada versão | `retorno_juiz_main`, `retorno_juiz_obra`, `slot_motivo_main`, `slot_motivo_obra`, `slot_ts_main`, `slot_ts_obra`, `slot_tipo_main`, `slot_tipo_obra`. Para explicar a derivação, `motivo`, `instancia_marco`, `data_evento` sem fallback, `respondida_em` e `resposta_colab` da leitura composta, `marcos_faltantes` do destino e `_tm` e `_div` do derivador. `app/chamados/juizes.py:368-391,418-427,744-770,817-878` · `app/chamados/services/materializacao.py:542-606,629-725` · `app/chamados/models.py:2923` |
-| Qual batida prova o marco | Para as batidas vinculadas e as candidatas de cada janela, `batida_id`, `pergunta_origem_id`, `timestamp` com fuso, `tipo`, `is_intervalo`, `origem` e `retratada_em`. Registrar a primeira batida encontrada em cada janela, inclusive se retratada. Da célula, `celula_id`, `data`, `trabalha`, `dna`, `ata` e `veredito`, com o marco ou a metade de intervalo acusada ou satisfeita. `app/chamados/juizes.py:240-284,821-828,875-878` · `app/ponto/models.py:29-70` · `app/escala/models.py:1696-1708,1783-1791` · `app/docs/LEIS.md:71,76` |
-| Se houve outra testemunha ou um plantio histórico válido | `materializada_em`, `via_resolucao`, `chamado_destino_id`, `status_local` do destino, dia de referência da janela e presença de trilha `retratar_pergunta_obsoleta`. Para a batida antiga, instante e evidência do ato de criação ou reúso, ID da batida e marco usado naquele ato. O escritor pode vincular uma batida reaproveitada. O vínculo atual, sozinho, não prova que a pergunta criou a batida pela S139. `app/chamados/juizes.py:287-298,638-651,744-770,849-860` · `app/chamados/services/materializacao.py:1508-1519,1681-1712` |
-
-### Contraexemplo de c7e e dinheiro
-
-| Pergunta | Resultado |
-|---|---|
-| Quantas das 271 perderam lastro de uma batida válida gravada pelo marco antigo? | **Contagem exata indeterminada.** Há **102 candidatas pelo sentido**, **0 casos comprovados** pelo anexo e limite de **0 a 102**. A fixture documenta a forma com declaração `02:00`, batida vinculada gravada às `03:00` e obra `nao`. Para contar os casos reais, falta provar em quais IDs a batida veio do ato antigo e ainda satisfaz o marco da célula. Quando isso se confirma, é **regressão**. O aval aplica a hora declarada para frente e manda medir/listar o passivo. `muda_juiz.tsv:1-272` · `app/chamados/tests/test_medir_passivo_slot_celula.py:28-55,79-84` · `app/docs/PROMPTS.md:2175` |
-| O pouso move dinheiro pelas 244 sem re-lavra? | **Não, pelo efeito direto dessas 244 inversões.** O juiz lê o lastro. As **244** são diferenças entre o juiz vivo da obra e a lavra persistida. A própria re-lavra desse cache grava três campos da pergunta, e o TXT lê as rubricas do `FechamentoMensal`. Uma criação posterior de batida chama a porta de recálculo por evento e pode mudar a apuração. O efeito financeiro de atos posteriores está **[nao verificado]**. `muda_juiz.tsv:2-272` · `app/chamados/juizes.py:817-878` · `app/chamados/veredito_lavrado.py:213-250` · `app/folha/export.py:823-843` · `app/chamados/services/materializacao.py:1627-1636` · `app/ponto/registro_batida.py:165-184,198-201` |
-
-### Censo por linha
-
-Cada número na primeira coluna referencia `muda_juiz.tsv:<linha>`. `?` significa que o ramo daquela versão não pode ser identificado com as colunas emitidas. O motivo de `nao sei` é o da tabela de testemunhas para o sentido indicado em cada linha. `muda_juiz.tsv:1` · `app/chamados/management/commands/medir_passivo_slot_celula.py:34-49`
-
-```tsv
-linha	id	lavrado	juiz_main	juiz_obra	ramo_main	ramo_obra	classificacao
-2	2667	nao	nao	sim	?	?	nao sei
-3	2750	sim	sim	nao	?	?	nao sei
-4	2900	sim	sim	nao	?	?	nao sei
-5	3499	nao	nao	sim	?	?	nao sei
-6	3828	nao	nao	sim	?	?	nao sei
-7	3964	nao	nao	sim	?	?	nao sei
-8	4064	nao	nao	sim	?	?	nao sei
-9	4618	sim	sim	nao	?	?	nao sei
-10	4634	sim	sim	nao	?	?	nao sei
-11	4635	sim	sim	nao	?	?	nao sei
-12	4637	sim	sim	nao	?	?	nao sei
-13	4755	sim	sim	nao	?	?	nao sei
-14	4898	sim	sim	nao	?	?	nao sei
-15	4939	nao	nao	sim	?	?	nao sei
-16	4995	sim	sim	nao	?	?	nao sei
-17	6034	sim	sim	nao	?	?	nao sei
-18	6258	sim	sim	nao	?	?	nao sei
-19	6369	nao	nao	sim	?	?	nao sei
-20	6373	nao	nao	sim	?	?	nao sei
-21	7009	nao	nao	sim	?	?	nao sei
-22	7747	sim	sim	nao	?	?	nao sei
-23	8746	sim	sim	nao	?	?	nao sei
-24	8973	nao	nao	sim	?	?	nao sei
-25	9310	nao	nao	sim	?	?	nao sei
-26	9716	nao	nao	sim	?	?	nao sei
-27	9886	nao	nao	sim	?	?	nao sei
-28	10208	nao	nao	sim	?	?	nao sei
-29	10995	sim	sim	nao	?	?	nao sei
-30	11067	sim	nao	sim	?	?	nao sei
-31	11263	sim	sim	nao	?	?	nao sei
-32	11732	nao	nao	sim	?	?	nao sei
-33	11770	sim	nao	sim	?	?	nao sei
-34	11983	nao	nao	sim	?	?	nao sei
-35	11988	nao	nao	sim	?	?	nao sei
-36	12007	nao	nao	sim	?	?	nao sei
-37	12013	nao	nao	sim	?	?	nao sei
-38	12037	nao	nao	sim	?	?	nao sei
-39	12043	nao	nao	sim	?	?	nao sei
-40	12051	nao	nao	sim	?	?	nao sei
-41	12054	nao	nao	sim	?	?	nao sei
-42	12067	nao	nao	sim	?	?	nao sei
-43	12081	nao	nao	sim	?	?	nao sei
-44	12088	nao	nao	sim	?	?	nao sei
-45	12092	nao	nao	sim	?	?	nao sei
-46	12300	nao	nao	sim	?	?	nao sei
-47	12426	nao	nao	sim	?	?	nao sei
-48	12465	nao	nao	sim	?	?	nao sei
-49	12608	nao	nao	sim	?	?	nao sei
-50	13029	nao	nao	sim	?	?	nao sei
-51	13036	nao	nao	sim	?	?	nao sei
-52	13040	nao	nao	sim	?	?	nao sei
-53	13044	nao	nao	sim	?	?	nao sei
-54	13048	nao	nao	sim	?	?	nao sei
-55	13295	nao	nao	sim	?	?	nao sei
-56	13319	nao	nao	sim	?	?	nao sei
-57	14548	sim	nao	sim	?	?	nao sei
-58	14756	nao	nao	sim	?	?	nao sei
-59	14897	nao	nao	sim	?	?	nao sei
-60	14901	nao	nao	sim	?	?	nao sei
-61	15233	nao	nao	sim	?	?	nao sei
-62	15450	sim	sim	nao	?	?	nao sei
-63	15542	sim	sim	nao	?	?	nao sei
-64	15557	nao	nao	sim	?	?	nao sei
-65	15675	sim	sim	nao	?	?	nao sei
-66	15711	nao	nao	sim	?	?	nao sei
-67	15722	nao	nao	sim	?	?	nao sei
-68	15857	sim	sim	nao	?	?	nao sei
-69	15890	sim	sim	nao	?	?	nao sei
-70	16037	nao	nao	sim	?	?	nao sei
-71	16190	nao	nao	sim	?	?	nao sei
-72	16411	nao	nao	sim	?	?	nao sei
-73	20805	sim	sim	nao	?	?	nao sei
-74	20841	sim	nao	sim	?	?	nao sei
-75	20843	sim	nao	sim	?	?	nao sei
-76	20846	sim	nao	sim	?	?	nao sei
-77	20849	sim	nao	sim	?	?	nao sei
-78	20850	sim	nao	sim	?	?	nao sei
-79	20860	nao	nao	sim	?	?	nao sei
-80	20866	sim	sim	nao	?	?	nao sei
-81	20872	sim	sim	nao	?	?	nao sei
-82	20875	sim	sim	nao	?	?	nao sei
-83	20878	sim	sim	nao	?	?	nao sei
-84	20883	nao	nao	sim	?	?	nao sei
-85	20934	sim	sim	nao	?	?	nao sei
-86	20991	sim	sim	nao	?	?	nao sei
-87	21041	sim	sim	nao	?	?	nao sei
-88	21093	nao	nao	sim	?	?	nao sei
-89	21122	sim	sim	nao	?	?	nao sei
-90	21274	nao	nao	sim	?	?	nao sei
-91	21300	sim	sim	nao	?	?	nao sei
-92	22026	sim	sim	nao	?	?	nao sei
-93	22269	nao	nao	sim	?	?	nao sei
-94	23194	nao	nao	sim	?	?	nao sei
-95	23356	sim	sim	nao	?	?	nao sei
-96	23359	nao	nao	sim	?	?	nao sei
-97	24950	nao	nao	sim	?	?	nao sei
-98	25140	nao	nao	sim	?	?	nao sei
-99	25441	nao	nao	sim	?	?	nao sei
-100	25844	nao	nao	sim	?	?	nao sei
-101	25863	nao	nao	sim	?	?	nao sei
-102	26103	nao	nao	sim	?	?	nao sei
-103	26574	nao	nao	sim	?	?	nao sei
-104	26738	sim	nao	sim	?	?	nao sei
-105	26842	sim	sim	nao	?	?	nao sei
-106	26882	nao	nao	sim	?	?	nao sei
-107	26883	sim	sim	nao	?	?	nao sei
-108	26885	nao	nao	sim	?	?	nao sei
-109	26931	sim	sim	nao	?	?	nao sei
-110	26932	sim	sim	nao	?	?	nao sei
-111	26940	nao	nao	sim	?	?	nao sei
-112	27080	sim	sim	nao	?	?	nao sei
-113	27105	sim	sim	nao	?	?	nao sei
-114	27212	nao	nao	sim	?	?	nao sei
-115	27249	nao	nao	sim	?	?	nao sei
-116	27250	sim	sim	nao	?	?	nao sei
-117	27252	sim	sim	nao	?	?	nao sei
-118	27329	sim	sim	nao	?	?	nao sei
-119	27348	sim	sim	nao	?	?	nao sei
-120	27381	sim	sim	nao	?	?	nao sei
-121	27390	sim	sim	nao	?	?	nao sei
-122	27393	nao	nao	sim	?	?	nao sei
-123	27394	nao	nao	sim	?	?	nao sei
-124	27395	nao	nao	sim	?	?	nao sei
-125	27396	nao	nao	sim	?	?	nao sei
-126	27397	nao	nao	sim	?	?	nao sei
-127	27398	nao	nao	sim	?	?	nao sei
-128	27399	sim	sim	nao	?	?	nao sei
-129	27460	sim	sim	nao	?	?	nao sei
-130	27471	nao	nao	sim	?	?	nao sei
-131	27567	nao	nao	sim	?	?	nao sei
-132	27569	nao	nao	sim	?	?	nao sei
-133	27739	nao	nao	sim	?	?	nao sei
-134	29373	sim	nao	sim	?	?	nao sei
-135	29928	nao	nao	sim	?	?	nao sei
-136	31177	sim	sim	nao	?	?	nao sei
-137	31178	sim	sim	nao	?	?	nao sei
-138	31353	sim	nao	sim	?	?	nao sei
-139	31464	sim	nao	sim	?	?	nao sei
-140	31833	sim	sim	nao	?	?	nao sei
-141	31938	nao	nao	sim	?	?	nao sei
-142	31942	nao	nao	sim	?	?	nao sei
-143	32340	nao	nao	sim	?	?	nao sei
-144	32652	nao	nao	sim	?	?	nao sei
-145	32684	sim	sim	nao	?	?	nao sei
-146	33509	sim	nao	sim	?	?	nao sei
-147	33585	nao	nao	sim	?	?	nao sei
-148	33586	nao	nao	sim	?	?	nao sei
-149	33654	nao	nao	sim	?	?	nao sei
-150	33727	nao	nao	sim	?	?	nao sei
-151	33772	nao	nao	sim	?	?	nao sei
-152	33818	nao	nao	sim	?	?	nao sei
-153	33819	nao	nao	sim	?	?	nao sei
-154	33930	sim	nao	sim	?	?	nao sei
-155	33931	sim	nao	sim	?	?	nao sei
-156	33956	sim	nao	sim	?	?	nao sei
-157	33978	nao	nao	sim	?	?	nao sei
-158	33979	nao	nao	sim	?	?	nao sei
-159	34040	nao	nao	sim	?	?	nao sei
-160	34191	nao	nao	sim	?	?	nao sei
-161	34460	nao	nao	sim	?	?	nao sei
-162	34578	sim	sim	nao	?	?	nao sei
-163	34672	nao	nao	sim	?	?	nao sei
-164	34807	sim	sim	nao	?	?	nao sei
-165	35281	sim	sim	nao	?	?	nao sei
-166	35300	nao	nao	sim	?	?	nao sei
-167	35529	nao	nao	sim	?	?	nao sei
-168	35844	sim	sim	nao	?	?	nao sei
-169	35960	sim	sim	nao	?	?	nao sei
-170	36073	nao	nao	sim	?	?	nao sei
-171	36075	nao	nao	sim	?	?	nao sei
-172	36147	sim	sim	nao	?	?	nao sei
-173	36389	sim	sim	nao	?	?	nao sei
-174	36412	sim	nao	sim	?	?	nao sei
-175	37232	nao	nao	sim	?	?	nao sei
-176	37233	nao	nao	sim	?	?	nao sei
-177	37383	nao	nao	sim	?	?	nao sei
-178	37384	nao	nao	sim	?	?	nao sei
-179	37621	nao	nao	sim	?	?	nao sei
-180	38129	sim	sim	nao	?	?	nao sei
-181	38151	nao	nao	sim	?	?	nao sei
-182	38161	sim	nao	sim	?	?	nao sei
-183	38291	sim	sim	nao	?	?	nao sei
-184	38430	sim	sim	nao	?	?	nao sei
-185	38829	sim	sim	nao	?	?	nao sei
-186	38875	nao	nao	sim	?	?	nao sei
-187	38967	nao	nao	sim	?	?	nao sei
-188	39009	sim	sim	nao	?	?	nao sei
-189	39571	sim	sim	nao	?	?	nao sei
-190	40000	nao	nao	sim	?	?	nao sei
-191	40151	sim	sim	nao	?	?	nao sei
-192	40199	nao	nao	sim	?	?	nao sei
-193	40200	nao	nao	sim	?	?	nao sei
-194	40233	sim	sim	nao	?	?	nao sei
-195	40362	nao	nao	sim	?	?	nao sei
-196	40435	sim	sim	nao	?	?	nao sei
-197	40726	nao	nao	sim	?	?	nao sei
-198	40757	nao	nao	sim	?	?	nao sei
-199	41013	nao	nao	sim	?	?	nao sei
-200	41275	nao	nao	sim	?	?	nao sei
-201	41355	sim	sim	nao	?	?	nao sei
-202	41656	nao	nao	sim	?	?	nao sei
-203	41978	nao	nao	sim	?	?	nao sei
-204	42486	sim	nao	sim	?	?	nao sei
-205	42487	sim	sim	nao	?	?	nao sei
-206	42502	nao	nao	sim	?	?	nao sei
-207	42634	sim	sim	nao	?	?	nao sei
-208	43443	nao	nao	sim	?	?	nao sei
-209	43581	sim	sim	nao	?	?	nao sei
-210	43630	nao	nao	sim	?	?	nao sei
-211	43672	nao	nao	sim	?	?	nao sei
-212	43843	nao	nao	sim	?	?	nao sei
-213	43879	nao	nao	sim	?	?	nao sei
-214	43880	nao	nao	sim	?	?	nao sei
-215	44046	nao	nao	sim	?	?	nao sei
-216	44366	sim	sim	nao	?	?	nao sei
-217	44430	sim	sim	nao	?	?	nao sei
-218	44524	nao	nao	sim	?	?	nao sei
-219	44662	sim	sim	nao	?	?	nao sei
-220	44757	nao	nao	sim	?	?	nao sei
-221	44758	nao	nao	sim	?	?	nao sei
-222	44819	nao	nao	sim	?	?	nao sei
-223	45046	sim	nao	sim	?	?	nao sei
-224	45200	sim	sim	nao	?	?	nao sei
-225	45221	nao	nao	sim	?	?	nao sei
-226	45222	nao	nao	sim	?	?	nao sei
-227	45225	sim	sim	nao	?	?	nao sei
-228	45601	nao	nao	sim	?	?	nao sei
-229	45819	nao	nao	sim	?	?	nao sei
-230	45884	nao	nao	sim	?	?	nao sei
-231	45885	nao	nao	sim	?	?	nao sei
-232	45991	nao	nao	sim	?	?	nao sei
-233	45999	sim	sim	nao	?	?	nao sei
-234	46025	sim	sim	nao	?	?	nao sei
-235	46434	sim	nao	sim	?	?	nao sei
-236	46435	sim	sim	nao	?	?	nao sei
-237	46753	nao	nao	sim	?	?	nao sei
-238	47144	sim	sim	nao	?	?	nao sei
-239	48752	sim	sim	nao	?	?	nao sei
-240	49126	nao	nao	sim	?	?	nao sei
-241	50079	sim	sim	nao	?	?	nao sei
-242	50080	sim	sim	nao	?	?	nao sei
-243	50663	sim	sim	nao	?	?	nao sei
-244	50756	sim	sim	nao	?	?	nao sei
-245	50801	nao	nao	sim	?	?	nao sei
-246	51086	sim	nao	sim	?	?	nao sei
-247	51892	sim	sim	nao	?	?	nao sei
-248	52239	sim	sim	nao	?	?	nao sei
-249	53174	sim	sim	nao	?	?	nao sei
-250	53446	sim	nao	sim	?	?	nao sei
-251	53898	sim	sim	nao	?	?	nao sei
-252	54223	sim	sim	nao	?	?	nao sei
-253	54583	sim	nao	sim	?	?	nao sei
-254	54584	sim	sim	nao	?	?	nao sei
-255	54789	sim	nao	sim	?	?	nao sei
-256	54797	sim	sim	nao	?	?	nao sei
-257	57990	sim	sim	nao	?	?	nao sei
-258	58113	sim	sim	nao	?	?	nao sei
-259	58122	nao	nao	sim	?	?	nao sei
-260	58552	sim	sim	nao	?	?	nao sei
-261	59061	nao	nao	sim	?	?	nao sei
-262	59063	sim	sim	nao	?	?	nao sei
-263	59092	sim	sim	nao	?	?	nao sei
-264	59123	sim	nao	sim	?	?	nao sei
-265	59680	sim	sim	nao	?	?	nao sei
-266	60524	sim	sim	nao	?	?	nao sei
-267	60593	sim	sim	nao	?	?	nao sei
-268	60596	sim	sim	nao	?	?	nao sei
-269	61136	sim	nao	sim	?	?	nao sei
-270	61184	sim	sim	nao	?	?	nao sei
-271	62031	sim	sim	nao	?	?	nao sei
-272	65287	nao	nao	sim	?	?	nao sei
-```
-
-## 04/12 20:11 · sessao bb81ccab6084 · - · - · origem=Ronald (tmux)
-
-- O RED de captura falhou na c9 com `RuntimeError not raised`. A gaveta executa a testemunha sem captura genérica e o modal conserva a captura que converte a falha em estado indisponível. `folha/tests/test_os6_botao_do_dia_c2.py:251` `chamados/services/fio.py:361,434,592`
-- O caso da pergunta 81 viva em 11/11 para o botão de 10/11 passou na base. O mutante que dispensa a igualdade de turno quando há `pergunta_id` explícito falhou com `com_botao` onde o teste exigia `alvo_inexistente`. Cada execução teve `Ran 1`. `folha/tests/test_os6_botao_do_dia_c2.py:244` `chamados/services/fio.py:422`
-- C8b em memória teve `Ran 28`, `OK`, com o módulo real de trava e um dublê que representa a conexão fora de transação. A execução sem esse dublê encontrou a ausência de `django.db.transaction`. `chamados/services/trava_do_colaborador.py:9,49` `chamados/tests/test_e3_c8b_sem_banco.py:75`
-
-## 04/12 20:10 · sessao e00158be1a93 · - · - · origem=Ronald (tmux)
-
-- Cobrança indevida tem porta existente para **Conferir chamado**. O selo anterior à obra exige somente o chamado acusador 41, nenhum link quando apenas 42 é decidível e nenhum link com `chamados_acusadores=()`. O C19 já publica a fila, e o export fornece os acusadores. `app/chamados/urls.py:16` `app/chamados/services/tarefa_do_dia.py:863` `app/folha/export.py:1404` `d157bc6ba^:app/folha/tests/test_e4c_f5_instante_destinos_da_retencao.py:29`
-- O selo anterior ao c8 exige Calendário e Ausências juntos, com o Calendário recortado no turno de 09/11 e a lista de Ausências no dia civil de 10/11. O C19 preserva o turno da oferta de Calendário ao promover a ação de Ausências. As duas rotas já existem. `app/chamados/services/tarefa_do_dia.py:776` `app/chamados/services/tarefa_do_dia.py:910` `app/chamados/services/tarefa_do_dia.py:1012` `dcb29f68e^:app/folha/tests/test_retrato_porta_pelo_motivo.py:499`
-- O recorte puro OS6 na c9 deu `Ran 95`, `OK (skipped=2)`. A bancada com dublês de Django executou as duas asserções históricas sobre a c9 e deu `Ran 2`, `FAILED (failures=2)`. A nova borda de férias obteve quatro botões quando esperava três. A catraca de contagem dos nove módulos passou. `app/folha/tests/test_os6_botao_do_dia_c6.py:247` `app/folha/tests/test_os6_botao_do_dia_c6.py:323` `app/folha/tests/test_retrato_portas_ferias_com_batida.py:86` `app/chamados/tests/test_e4c_f5_duble_conforme.py:78`
-- Os selos canônicos dependentes de Django estão bloqueados neste ambiente. `django.core.management` não importa e não há Django no cache offline consultado. `app/manage.py:11` `app/requirements.txt:13`
-
-## 04/12 20:08 · sessao 3ccdeef6a312 · - · - · origem=Ronald (tmux)
-
-Reproduzi em memória os três casos do laudo. O legado `cadastro_zero` com fio `colab` e Validar em 10/11 ofereceu **Vínculo da escala** mesmo com `sem_destino`. A foto legada com apenas a data contou `1 fora do leitor` e `sem_destino=1`. Com a mesma pendência na pergunta 81, DP contou `sem_destino=1` e Supervisão contou `sem_destino=0`. `folha/portas_retencao.py:66,173,425` `folha/retrato_folha.py:1037` `folha/management/commands/sondar_botoes_do_retrato.py:68` `chamados/services/tarefa_do_dia.py:973`
-
-Também reproduzi dois links de Calendário para datas civis distintas, ambos com o mesmo URL do turno. A deduplicação atual inclui a data civil na chave. A origem do export já publica turnos únicos. `folha/portas_retencao.py:419` `folha/export.py:528`
-
-_10448 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10452 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
