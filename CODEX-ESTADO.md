@@ -1,7 +1,159 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 11:52** · publicado em **05/12/2026 11:53** (UTC-3)
+> Ultima resposta processada: **05/12/2026 12:06** · publicado em **05/12/2026 12:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 12:06 · sessao b276a462ca4f · RAMO2-B-EM-TURNO-QUE-CRUZA · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: cruzar a sonda com os carimbos pre-apply | onde: app/docs/RELATO.md:950  
+leis lidas: L-085 app/docs/LEIS.md:117, L-097 app/docs/LEIS.md:115, L-099 app/docs/LEIS.md:122, L-113 app/docs/LEIS.md:155
+
+O código permite que o `FechamentoMensal` aberto fique defasado. O cron diário de pré-fechamento grava pauta do DP, e o recálculo dos valores roda por ato do DP ou por evento do colaborador. Isso explica **como** os 48 casos puderam chegar ao apply com valores diferentes. O melhor indício de **qual mudança** entrou no apply é o trio de HE de feriado, compatível com um pouso anterior à RAMO2-B. O dono por colaborador segue [nao verificado]. `app/config/crons.py:405–406`, `app/config/crons.py:1158–1165`, `app/folha/management/commands/pre_fechamento.py:53–61`, `app/ponto/services/fechamento.py:1984–2006`, `app/docs/RELATO.md:18430`, `app/docs/RELATO.md:950`
+
+## Classificação por classe
+
+| Classe | Leitura dos 48 |
+|---|---|
+| **1. FM defasado** | Mecanismo plausível para as três famílias de números. Projetar de novo depende de um ato ou evento que alcance aquele colaborador e aquela competência. Algumas alterações de insumo só invalidam o carimbo. A idade do FM de cada ID imediatamente antes do apply está [nao verificado]. `app/ponto/services/fechamento.py:1804–1820`, `app/ponto/services/fechamento.py:1836–1844`, `app/ponto/services/fechamento.py:1984–2006` |
+| **2. Cadastro ou célula posterior** | **21** mudaram `dias_previstos` ou `minutos_previstos` e **7** mudaram `minutos_abonados`. A primeira hipótese é comparar célula, vínculo e cobertura de ausência para os 21, e criação, aprovação, edição ou retirada de cobertura para os 7. Nos IDs **215, 935 e 975**, a pista é turno, trabalhado ou DSR. O dono **CADASTRO**, **BATIDA** ou **ESTRUTURA** depende do fato por dia. [nao verificado] `fora_c4_delta.out:1`, `app/ponto/services/fechamento.py:778–830`, `app/ponto/services/fechamento.py:1207–1228`, `app/ponto/management/commands/e6_oraculo.py:53–70` |
+| **3. Regra de código anterior incorporada no apply** | **18** têm delta igual em `horas_extras`, `horas_extras_100` e `horas_extras_100_feriado`. São **17 quedas** e **uma alta**, no **82 (+6,51 h)**. O **1050** também está entre os 21 de previsto. Para as quedas, o candidato mais forte é **FERIADO-SEM-LIMITE-DO-SUPRIMIDO**. O código soma a mesma dobra nas três rubricas e o DIFF anterior registra quedas desse mesmo trio na 11. A alta do 82 precisa de explicação própria. O nexo por ID e o dono **ESTRUTURA** para cada caso estão [nao verificado]. `fora_c4_delta.out:1`, `app/ponto/services/fechamento.py:1113–1132`, `app/ponto/services/dia_pago.py:139–157`, `app/docs/RELATO.md:18430`, `app/docs/RELATO.md:18602` |
+
+### Quem grava o FM aberto
+
+- **Ato do DP.** O botão **Recalcular** e o comando com `--apply` chamam `recalcular_fechamento_mes`. O escritor cria o FM faltante com `status='aberto'` e, no ramo aberto, grava os valores com `derivado_em`. Aprovação e reabertura têm operações próprias para o status. `app/ponto/views.py:1258–1284`, `app/ponto/management/commands/recalcular_fechamento.py:117–133`, `app/ponto/services/fechamento.py:1094–1097`, `app/ponto/services/fechamento.py:1274–1288`, `app/ponto/services/fechamento.py:1488–1519`
+- **Evento.** A porta da batida, a edição ou regeneração de célula com recálculo, a decisão de HE e a validação de folga ou disputa podem chamar o escritor para **um colaborador na competência do fato**, normalmente no `on_commit`. Os signals de batida e ausência têm caminhos de recomputação de turno e julgamento do dia. A porta de ausência, quando muda um insumo da folha, invalida a projeção, zerando `derivado_em` e atualizando `atualizado_em`. A regeneração de frota também tem caminho com `recalculo=False`. `app/ponto/registro_batida.py:175–201`, `app/ponto/portas/celula.py:495–510`, `app/ponto/portas/celula.py:675–701`, `app/ponto/portas/he.py:249–250`, `app/chamados/services/validacao.py:641–642`, `app/chamados/services/validacao.py:812–814`, `app/ponto/services/fechamento.py:1984–2028`, `app/ponto/signals.py:19–36`, `app/ponto/signals.py:136–157`, `app/ponto/services/ausencia.py:154–195`, `app/ponto/services/fechamento.py:1840–1844`, `app/escala/services/cadastro_tipo.py:344–356`
+- **Cron.** A agenda da cópia registra `pre_fechamento --apply` às **05:25**, que grava pauta. `lavrar_retrato_folha` grava `RetratoFolha`, e `projecoes_vencidas` conta projeções vencidas. `recalcular_fechamento` está explicitamente fora da agenda. Os comentários da porta de evento mencionam um cron de recuperação, mas a agenda da cópia não dá base para esperar um recálculo diário de frota. Crontab efetivamente instalado e execuções em produção [nao verificado]. `app/config/crons.py:405–406`, `app/folha/management/commands/pre_fechamento.py:53–61`, `app/folha/management/commands/lavrar_retrato_folha.py:62–79`, `app/config/crons.py:1158–1165`, `app/config/crons.py:1174–1184`, `app/ponto/services/fechamento.py:2022–2028`
+
+### O que fecharia o dono por colaborador
+
+- **Célula e vínculo.** Na janela de apuração da empresa, cruzar `CelulaDia.data`, `origem`, `editada_em`, `gerada_em` e `regenerada_em` com `trabalha`, `dna_anterior`, `dna` e `escala_geradora_id`. Conferir a vigência e a âncora do vínculo no dia que moveu. Um carimbo posterior localiza a alteração. A comparação do dia e da rubrica é que demonstra seu efeito. `app/ponto/janelas.py:21–32`, `app/ponto/janelas.py:65–68`, `app/escala/models.py:871–876`, `app/escala/models.py:985–988`, `app/escala/models.py:1692–1743`, `app/ponto/services/fechamento.py:797–805`
+- **Abono e afastamento.** Em `ponto.Ausencia`, cruzar `data`/`data_fim`, `tipo`, `status`, `minutos`, `hora_ini`/`hora_fim` e `criado_em`, `aprovada_em`, `atualizado_em`. A folha considera as aprovadas, e o catálogo identifica os tipos abonáveis. O afastamento usado pelo ponto vem de `Ausencia`, inclusive `afastamento_inss`. `ferias.Afastamento` tem `data_inicio`, `data_retorno_real`, `criado_em` e `atualizado_em` próprios. Para DSR ou turno, conferir também `Justificativa.data_turno` e `aprovada_em`, e `Batida.criado_em` e `retratada_em`. `app/ponto/models.py:683–686`, `app/ponto/models.py:746–774`, `app/ponto/models.py:812–827`, `app/ponto/turnos.py:2548–2572`, `app/ponto/turnos.py:2781–2802`, `app/ferias/models.py:510–525`, `app/ponto/models.py:139–147`, `app/ponto/models.py:163–183`, `app/ponto/models.py:68–82`
+- **Feriado.** A data do `core.Feriado` é a do feriado. O instante da mudança vem de `LogAuditoria.criado_em`, com `modelo='Feriado'`, `objeto_id`, `acao`, `valor_antes` e `valor_depois` nos atos da tela. Cruzar data e abrangência com o local do vínculo **naquele dia**. O signal regenera células futuras com `recalculo=False`. `app/core/models.py:5–28`, `app/core/models.py:285–307`, `app/core/views_config.py:59–94`, `app/core/views_config.py:184–200`, `app/core/feriados.py:135–166`, `app/core/signals.py:28–43`, `app/ponto/services/cadastro_futuro.py:63–89`
+
+### Pousos anteriores ao apply
+
+O `git log --first-parent --since=2026-11-26 HEAD -- app/ponto app/folha` falhou porque a cópia está sem metadados Git. O histórico completo por caminho e a posição de cada pouso em relação à última derivação individual estão [nao verificado]. [nao verificado]
+
+- **`03e430f59` — FERIADO-SEM-LIMITE-DO-SUPRIMIDO.** É o candidato principal para as quedas nas três rubricas. O RELATO registra o deploy e um DIFF da 11 com **17 casos da empresa 2 (-17,89 h)** e **4 da empresa 3 (-4,24 h)**. O padrão bate, e os totais e sinais do anexo diferem. A ligação exige cruzar ID e dia, usando os mesmos insumos antes e depois do pouso. `app/docs/RELATO.md:19401`, `app/docs/RELATO.md:18430`, `app/docs/RELATO.md:18602–18603`, `fora_c4_delta.out:1`
+- **`b81fa076e` — FERIADO-L097-MOTOR.** Mudou o tratamento de HE de feriado e é relevante para a investigação. A L-097 registra impacto medido na **10** e **zero na 11 e na 12** naquele DIFF. `app/docs/RELATO.md:18708`, `app/docs/LEIS.md:115`
+- **`54f9b267e` — RAMO2-HERANCA-VAO.** Pouso anterior à RAMO2-B que mexe na atribuição do par ao dia da jornada. Pode entrar na comparação de feriado ou DSR. O efeito sobre estes 48 está [nao verificado]. A versão recente **c23** de ABONO aparece aprovada e aguardando a inteira de pouso, com falhas registradas depois. O deploy dela até o apply está [nao verificado]. `app/docs/RELATO.md:20540`, `app/ponto/motor_calculo_v2.py:2629–2638`, `app/docs/RELATO.md:460–461`, `app/docs/RELATO.md:1295–1296`
+
+## Sonda Python para `bin/sonda_leitura.sh`
+
+O apply sobrescreve `derivado_em` e toca `atualizado_em` nos FMs que recalcula. `criado_em` é a criação da linha. Em banco pós-apply, os carimbos vivos respondem sobre o que aconteceu **depois** deles. Para investigar o intervalo anterior ao apply, use uma foto pré-apply que preserve os carimbos ou preencha `PRE` com a derivação anterior por ID e o limite temporal verificado. O RELATO registra `snap.PRE.out`, mas seu conteúdo está [nao verificado]. A foto JSON padrão do comando contém rubricas e omite os carimbos. `app/ponto/models.py:456–482`, `app/ponto/services/fechamento.py:1281–1288`, `app/ponto/services/fechamento.py:1304–1333`, `app/docs/RELATO.md:948–949`, `app/ponto/management/commands/recalcular_fechamento.py:54–70`, `app/ponto/management/commands/aplicar_09_corte_b.py:71–78`
+
+A sonda imprime uma linha TSV por ID. As seis colunas iniciais são **ID**, **FM atualizado**, **FM criado**, **FM derivado**, **maior regeneração na janela** e **base usada**. Depois vêm dois blocos de seis colunas, o primeiro após a base usada e o segundo após `atualizado_em`. Cada bloco traz **maior regeneração**, **células editadas**, **abonos criados**, **abonos com aprovação posterior**, **afastamentos criados em `ponto.Ausencia`** e **afastamentos criados em `ferias.Afastamento`**. As datas saem em microssegundos Unix. `-1` significa carimbo ausente ou comparação indisponível. Os registros atuais preservam a última regeneração da célula, e o recorte `PRE` sobre dados atuais não recupera versões sobrescritas ou linhas removidas. `app/escala/models.py:1713–1743`, `app/ponto/models.py:481–482`, `app/ponto/models.py:823–827`, `app/ferias/models.py:510–525`
+
+O Python está inline. A sintaxe e o conjunto de 48 IDs únicos foram conferidos em memória. Execução com ORM e banco [nao verificado]. O wrapper tem preparação e trilha próprias, por isso fica para o ambiente de sonda. `bin/sonda_leitura.sh:115–164`, `bin/sonda_leitura.sh:191–193`, `bin/sonda_leitura.sh:235–251`
+
+```python
+from datetime import datetime
+
+from django.db import connection, transaction
+from django.db.models import Max, Q
+
+from escala.models import CelulaDia
+from ferias.models import Afastamento
+from ponto.janelas import janela_fechamento
+from ponto.models import Ausencia, FechamentoMensal
+from ponto.turnos import TIPOS_AFASTADO, _q_cobertura
+
+ALVOS = {
+    2: (
+        207, 212, 215, 236, 243, 263, 346, 384, 389, 398, 399, 473, 493,
+        583, 610, 617, 618, 622, 696, 822, 826, 884, 889, 918, 921, 928,
+        933, 935, 961, 962, 975, 978, 991, 993, 994, 1015, 1023, 1046, 1050,
+    ),
+    3: (82, 89, 114, 145, 638, 909, 1022, 1024),
+    4: (38,),
+}
+
+# Opcional, somente com carimbos recuperados da foto anterior ao apply.
+# colab_id -> (derivado_em ISO com fuso, limite PRE ISO com fuso).
+PRE = {}
+
+
+def unix_us(instante):
+    return -1 if instante is None else round(instante.timestamp() * 1_000_000)
+
+
+def depois(campo, base, limite):
+    filtro = {f"{campo}__gt": base}
+    if limite is not None:
+        filtro[f"{campo}__lte"] = limite
+    return filtro
+
+
+def medir(celulas, abonos, afast_ponto, afast_ferias, base, limite=None):
+    if base is None:
+        return (-1,) * 6
+    criadas = depois("criado_em", base, limite)
+    max_reg = celulas.filter(
+        **depois("regenerada_em", base, limite)
+    ).aggregate(maximo=Max("regenerada_em"))["maximo"]
+    return (
+        unix_us(max_reg),
+        celulas.filter(origem="editada", **depois("editada_em", base, limite)).count(),
+        abonos.filter(**criadas).count(),
+        abonos.filter(status="aprovada", **depois("aprovada_em", base, limite)).count(),
+        afast_ponto.filter(**criadas).count(),
+        afast_ferias.filter(**criadas).count(),
+    )
+
+
+with transaction.atomic():
+    with connection.cursor() as cursor:
+        cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+
+    ids = [cid for grupo in ALVOS.values() for cid in grupo]
+    fechamentos = {
+        cid: (criado, atualizado, derivado)
+        for cid, criado, atualizado, derivado in FechamentoMensal.objects.filter(
+            mes=11, ano=2026, colaborador_id__in=ids
+        ).order_by().values_list(
+            "colaborador_id", "criado_em", "atualizado_em", "derivado_em"
+        )
+    }
+    tipos_abono = tuple(Ausencia.TIPOS_PAGOS)
+
+    for empresa, grupo in ALVOS.items():
+        inicio, fim = janela_fechamento(11, 2026, empresa)
+        cobertura = _q_cobertura(inicio, fim)
+        for cid in grupo:
+            criado, atualizado, derivado = fechamentos.get(cid, (None, None, None))
+            celulas = CelulaDia.objects.filter(colaborador_id=cid, data__range=(inicio, fim))
+            ausencias = Ausencia.objects.filter(cobertura, colaborador_id=cid)
+            abonos = ausencias.filter(tipo__in=tipos_abono)
+            afast_ponto = ausencias.filter(tipo__in=TIPOS_AFASTADO)
+            afast_ferias = Afastamento.objects.filter(
+                Q(data_retorno_real__isnull=True) | Q(data_retorno_real__gt=inicio),
+                colaborador_id=cid, data_inicio__lte=fim,
+            )
+            max_reg = celulas.aggregate(maximo=Max("regenerada_em"))["maximo"]
+            insumos = (celulas, abonos, afast_ponto, afast_ferias)
+            base, limite = derivado, None
+            if cid in PRE:
+                base, limite = map(datetime.fromisoformat, PRE[cid])
+            print(
+                cid, unix_us(atualizado), unix_us(criado), unix_us(derivado),
+                unix_us(max_reg), unix_us(base),
+                *medir(*insumos, base, limite),
+                *medir(*insumos, atualizado),
+                sep="\t",
+            )
+
+print("FIM-DA-SONDA")
+```
+
+## 05/12 12:06 · sessao f6fdc5f930a9 · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
+
+A c7 descarta `option_string` em `_` na origem e preserva a assinatura de `argparse.Action`, inclusive chamadas por palavra-chave. O repositório já usa `_` para descarte explícito. [Correção](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-120158/app/core/management/commands/crons.py:24) · [Precedente](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-120158/app/relatorios/tests/test_lote_erro_diz_que_e_erro.py:133)
+
+**RED e mutante.** O contrato existente acusou `unused variable 'option_string'` com rc 3 na `inteira_c6`. O mutante remove a linha `_ = option_string` e recompõe o arquivo da base byte a byte. A execução com Vulture na cura e no mutante fica pendente para o Code. [Log do RED](/home/ronald/saas-hasner/logs/CRON-NAO-CABE-SOMBRA-87-MIN/inteira_c6/suite.log:8017) · [Registro do mutante](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-120158/app/r.md:7)
+
+**Checagem local.** O contrato parou na importação de `django.test`. O Ruff 0.17.4 disponível localmente passou, e a checagem isolada com `argparse` preservou sete cenários e a chamada por palavra-chave. [Resultado local](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-120158/app/r.md:8) [nao verificado]
+
+Pela leitura, o diff da obra fica fora do caminho do smoke de clique que falhou no subprocesso do Chromium. O `r.md` registra essa análise, os dois vermelhos do diagrama e a linha LEI-AKITA. [Relatório da c7](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-120158/app/r.md:1)
 
 ## 05/12 11:52 · sessao 863968018ecf · RAMO2-B-EM-TURNO-QUE-CRUZA · sonda · origem=Code
 
@@ -467,22 +619,4 @@ Os REDs c13–c15 usam instante fixo. O golden congela o relógio duas vezes. A 
 
 O dado fornecido relata **43/43 mutantes mortos** e **18.984 testes, 15 erros `CronNaoCabe` e zero falhas**. O código confirma a expiração da marca em 04/12. Logs brutos, resultados individuais dos mutantes, identidade Git do HEAD, merge-base e incidência em produção [nao verificado]. `app/core/tests/marca_cron15.py:27`, `app/core/tests/marca_cron15.py:60`.
 
-## 05/12 10:25 · sessao b1681ffd4f5c · SUITE-POR-IMPACTO · construtor · origem=Code
-
-A c22 restaura a paridade da coleta com NUL e fd 0 fechado, grava um recibo por desfecho e invalida por `pwrite` apenas a faixa conferida no inode deslocado. [suite.sh](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite.sh:475) · [Escritor](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite_impacto_recibo.py:190) [nao verificado]
-
-Os seis selos pedidos passaram. Contra a c21, os 14 testes dirigidos deram RED. Os 24 mutantes isolados falharam pelas asserções descritas no relato. As medianas pareadas de 25 chamadas foram **90,819 → 90,925 ms** na pista e **76,592 → 73,049 ms** na VM. [Relato e tabela de mutantes](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:19) · [Mensagem de commit](/home/ronald/wt-codex-suite-por-impacto-231722/app/msg_c22.txt) [nao verificado]
-
-Na sonda com o primeiro `pede` retido por 1 s, a c22 registrou uma linha e preservou o status de TERM, com saída após 1,066 s. O relato também documenta os limites de `KILL` e do alias `VOLTA_PORQUE`. Os quatro selos com fixture Git e a certificação da sessão seguem [nao verificado]. [Limites](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:11) [nao verificado]
-
-## 05/12 10:23 · sessao d58a7fc8e6cc · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-A c16 atualiza somente as linhas de cinco registros B1. O censo da catraca confirmou as mesmas 89 identidades, com 9 pareadores e 80 derivações de dia. [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:4)
-
-**RED e verde local.** Na c15, a igualdade entre registro e censo falhou com `linhas mudaram: registrar no MESMO commit`. Na c16, os 35 testes do módulo passaram em memória pelo procedimento documentado. [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:12) [nao verificado]
-
-**Mutante.** Restaurei em memória os valores antigos dos cinco registros, um por vez e depois todos juntos, com o censo lendo a c16. As seis execuções falharam na mesma asserção, com zero erros de execução. [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:14)
-
-Mensagem de entrega com `LEI-AKITA` em [msg_c16.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c16.txt:5). Suíte inteira c16, certificação pelo Code e verificação pelo opus [nao verificado]. [nao verificado]
-
-_10644 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10646 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
