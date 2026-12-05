@@ -1,7 +1,96 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 20:47** · publicado em **04/12/2026 20:47** (UTC-3)
+> Ultima resposta processada: **04/12/2026 20:57** · publicado em **04/12/2026 20:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 20:57 · sessao 1079f67c73d5 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
+
+Entregues [msg_c15.txt](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/msg_c15.txt:1) e [r.md](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:1). [nao verificado]
+
+Os quatro sítios passaram a ler `competencia_guardada_do_dia`. O plano LISTA/DRY usa só o rótulo da competência. O censo em `app/` encontrou apenas os quatro sítios do laudo. [Fechamento](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/ponto/services/fechamento.py:1752) · [Censo](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:8) [nao verificado]
+
+**Item 3.** Bug reproduzido em memória com destino legado de outra empresa. O apply agora recusa o plantio antes da escrita se faltar a trava de entrega dessa empresa. Incidência em produção [nao verificado]. [Cura](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/management/commands/backfill_fio_morto_e4b.py:170) · [RED](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/tests/test_e4_backfill_porta_c3.py:655) [nao verificado]
+
+**RED-CERTO.** Os três testes falharam sobre c14. Os seis mutantes falharam nas asserções esperadas. [Registro](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:12) [nao verificado]
+
+- Trocar `[1]` por `[0]` classificou 18/08 como agosto livre em vez de setembro guardado. [Teste](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/tests/test_e4c_f8_competencia_guardada_do_dia.py:18) [nao verificado]
+- Restaurar a composição manual no plantio, no atomic ou no credor, ou restaurar a derivação local do rótulo no plano, derrubou o selo em cada sítio. [Selo](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/tests/test_e4c_f8_competencia_guardada_do_dia.py:38) [nao verificado]
+- Desativar a recusa por falta de trava fez o plantio voltar a chamar o save do destino da outra empresa. [Teste](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/chamados/tests/test_e4_backfill_porta_c3.py:655) [nao verificado]
+
+**178 testes sem banco passaram.** Integração ORM, suíte inteira e certificação final [nao verificado]. [Execução local](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-150316/app/r.md:18) [nao verificado]
+
+## 04/12 20:54 · sessao 6fef7e910a56 · GRADE-FONTE-EM-DADOS · construtor · origem=Code
+
+**c16b implementada na cópia.** Entregas em [app/r.md](/home/ronald/wt-codex-grade-fonte-em-dados-204253/app/r.md:1) e [app/msg_c16.txt](/home/ronald/wt-codex-grade-fonte-em-dados-204253/app/msg_c16.txt:1), com `padrao=projecao reconstruivel`.
+
+Os cinco REDs iniciais deram **6 falhas de asserção e 0 erros**. Os mutantes abaixo também morreram por asserção, com zero erros. `app/r.md:14`
+
+| Bloqueio | Cura e mutante executado |
+|---|---|
+| 1. Par adulterado | O comparador confere o par contra a Grade da tomada privada. Usar o JSON recebido como referência aceitou a obra trocada. Retirar a checagem de tipo aceitou `true` como contagem. `bin/gerar_inventario.py:486` `bin/tests/test_grade_publicada.py:888` |
+| 2. Balde intercalado | Agrupei por balde em ordem de primeira ocorrência, de modo que uma única seção contenha todas as obras que a Grade contou no título. Restaurar o agrupamento consecutivo duplicou `ESPINHA-E (2)`. `bin/placar_grade.py:459` `bin/tests/test_grade_publicada.py:913` |
+| 3. TAB na raspagem | Markdown e JSON saem dos mesmos valores raspados. Raspar os dois textos já serializados voltou a divergir para `col1<TAB>IVO`. `bin/gerar_inventario.py:501` `bin/tests/test_grade_publicada.py:926` |
+| 4. Idempotência | A identidade publicada usa o carimbo de deploy e o SHA da Grade. Reincluir o UUID privado mudou o JSON entre ciclos idênticos. `bin/gerar_inventario.py:462` `bin/tests/test_grade_publicada.py:938` |
+| 5. `--check` | A emissão do RELATO e o `--check` avulso usam o mesmo formato em `logs/INVENTARIO`. Restaurar a lista JSON no modo avulso voltou a dar rc 1. `bin/gerar_inventario.py:602` `bin/tests/test_grade_publicada.py:973` |
+
+Os **três mutantes vivos do ver_c15b** morreram. UUID fixo repetiu a tomada, ignorar só `grade_sha256` aceitou o SHA zerado e trocar `&&` por `;` após o raspador permitiu promoção com rc 1 da raspagem. `app/r.md:24`
+
+**Testes locais:** publicação **54/54**, fonte **41/41**, Placar **37/37**, Inventário **4/4** e `bash -n` aprovado. A Grade da cópia conferiu **469 obras e zero recusas**. A ESPINHA-E leu **77** e emitiu **56**. `app/r.md:32`
+
+`app/.git` e `bin/.git` já apareciam na primeira inspeção do sandbox como montagens `tmpfs` somente leitura. Estado fora do sandbox, inventário do wrapper, certificação pelo Code, verificação pelo Opus, suíte integral e produção [nao verificado]. `app/r.md:36`
+
+## 04/12 20:54 · sessao 9c8bf0937ec6 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+C5 entregue em [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:1) e [msg_c5.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c5.txt:1).
+
+**C.** O vigia e o fechador agora leem o mesmo `FURO_MODULES`. O RED mostrou quatro cobranças fecháveis, incluindo `intervalo_pendente`, das quais o filtro antigo via uma. Restaurar o filtro exclusivo de `batida_ausente` reproduziu a falha. `app/ponto/services/lastro.py:241,392`, `app/ponto/tests/test_e4b_c5_sem_banco.py:64`.
+
+**D.** Quatro guardas ganharam prova. Cada alteração abaixo fez falhar o teste correspondente. [nao verificado]
+
+- Remover `dia_encerrado(...)` liberou a retratação com turno vivo. `app/chamados/reconciliador.py:1630`, `app/ponto/tests/test_e4b_c5_sem_banco.py:120`.
+- Remover o ramo `cobranca_orfa(...)` ou a chamada a `impedimento_csf` liberou a retratação da cobrança órfã. `app/ponto/supra_juiz.py:568`, `app/chamados/reconciliador.py:1644`, `app/ponto/tests/test_e4b_c5_sem_banco.py:125`.
+- Remover a exigência de carimbo de regeneração ou edição liberou a retratação em folga sem reescrita. `app/chamados/reconciliador.py:1619`, `app/ponto/tests/test_e4b_c5_sem_banco.py:132`.
+- Omitir `_campos_do_ato` no chamador ou na união de `update_fields` gravou a aprovação sem o período e o decisor. `app/ponto/services/ausencia.py:989,1102`, `app/ponto/tests/test_e4b_c5_sem_banco.py:145`.
+
+**achado — `veredito_via`.** Remover o `continue` para vias diferentes de `cartorio` sobreviveu aos testes e a 112 combinações sintéticas. A porta reserva `cobranca_indevida` ao cartório. Registros fora desse contrato [nao verificado]. `app/chamados/reconciliador.py:1627`, `app/ponto/portas/celula.py:1043-1052`.
+
+**E.**
+
+- **Folga com `marcos_faltantes`.** O ramo `cobranca_indevida` reteve a órfã e o ramo de folga chamou o retratador diretamente. A diferença é de desenho. `app/chamados/reconciliador.py:1641-1651`.
+- **«Retratada após a reescrita».** A frase pode ser cronologicamente verdadeira para um chamado criado depois. A nota sai igual para ambos os casos, e o carimbo pode vir de uma mudança de DNA numa folga preexistente. `app/chamados/reconciliador.py:1648-1651`, `app/ponto/portas/celula.py:289-310`.
+- **Evento sem savepoint.** Bug [nao verificado]. `abrir` e `criar` mantêm nascimento e evento na mesma transação. O savepoint vizinho atende à volta a vivos. `app/chamados/signals.py:202-223`, `app/chamados/models.py:1039-1048,1155-1167`.
+
+O recorte local sem banco passou com **49 testes**. Suíte inteira e produção [nao verificado]. A certificação cabe ao Code e ao opus verificador. `app/r.md:29`, `CLAUDE.md:224-227`.
+
+## 04/12 20:53 · sessao c52607c72883 · RESOLVER-F1 · censo · origem=Code
+
+RESUMO: achado 168 | proximo: conferir a perda do slot e o lastro dos 168 IDs na saída detalhada da sonda | onde: app/chamados/juizes.py:832  
+leis lidas: L-099 `app/docs/LEIS.md:122` e L-110 `app/docs/LEIS.md:136`
+
+**Censo.** `sim → nao`: **102**. `nao → sim`: **169**. Mudou só de ramo ou `ramo_id`: **0**. Ficou igual: **0**. A soma fecha em **271 chaves `tenant/id` distintas**, igual ao universo informado. A correspondência dos IDs com `muda_juiz.tsv` e os hashes das árvores [nao verificado]. `ramo_base_x_obra.tsv:2–272`
+
+### Dono por ramo
+
+| Ramo base → obra | Perguntas | Dono na obra e classificação pela regra |
+|---|---:|---|
+| `SLOT → SLOT` | **103** | **99 `sim → nao`** saem de `slot_janela` (26) ou `slot_vinculo` (73) e chegam a `slot_sem_lastro`, decidido na prova de janela ou retratação. **4 `nao → sim`** saem de `slot_sem_lastro` e passam pela batida viva na janela (`slot_janela`, 1) ou pelo plantio vinculado na hora do slot (`slot_vinculo`, 3). O grupo permanece no caminho da cura declarada. A origem do lastro na célula do colaborador, por ID, está [nao verificado]. `ramo_base_x_obra.tsv:2–272` · `app/chamados/juizes.py:828` · `app/chamados/juizes.py:877` |
+| `SLOT → PLANTIO_SEM_TS` | **168** | **165 `nao → sim`** são decididas pelo destino encerrado que a guarda da janela viva aceita (`plantio_sem_ts_destino`, 110) ou pela existência de batida viva vinculada à pergunta (`plantio_sem_ts_vinculo`, 55). **3 `sim → nao`** chegam ao retorno sem lastro (`plantio_sem_ts_sem_lastro`). **Achado** nas 168: o juiz decide pelo caminho sem slot derivado, fora da cura declarada de lastro pelo slot da célula. A causa da perda do slot por ID está [nao verificado]. `ramo_base_x_obra.tsv:2–272` · `app/chamados/juizes.py:426` · `app/chamados/juizes.py:826` · `app/chamados/juizes.py:860` |
+
+A contagem mede impacto pela L-110. Para conferir a cura pela regra em cada caso, a saída completa da sonda tem `slot_ts`, `slot_tipo`, `batidas_vinculadas`, `candidatas_janelas`, `celula_id` e `ata`. O recorte fornecido traz os retornos e os ramos. `app/docs/LEIS.md:136` · `app/chamados/management/commands/medir_ramo_slot_celula.py:193` · `ramo_base_x_obra.tsv:1`
+
+### IDs dos achados
+
+**`slot_sem_lastro → plantio_sem_ts_destino` (110).** `ramo_base_x_obra.tsv:2–272` · `app/chamados/management/commands/medir_ramo_slot_celula.py:43` · `app/chamados/juizes.py:860`
+
+juliani/10208, juliani/11067, juliani/11732, juliani/11770, juliani/11983, juliani/11988, juliani/12007, juliani/12013, juliani/12037, juliani/12043, juliani/12051, juliani/12054, juliani/12067, juliani/12081, juliani/12088, juliani/12092, juliani/12300, juliani/12426, juliani/12465, juliani/12608, juliani/13029, juliani/13036, juliani/13040, juliani/13044, juliani/13048, juliani/13295, juliani/13319, juliani/14548, juliani/14756, juliani/14897, juliani/14901, juliani/15233, juliani/15557, juliani/15711, juliani/15722, juliani/16037, juliani/16190, juliani/16411, juliani/20841, juliani/20843, juliani/20846, juliani/20849, juliani/20850, juliani/20860, juliani/21093, juliani/22269, juliani/23359, juliani/26103, juliani/26574, juliani/2667, juliani/26738, juliani/26940, juliani/27249, juliani/27393, juliani/27394, juliani/27395, juliani/27396, juliani/27397, juliani/27398, juliani/27471, juliani/27567, juliani/27569, juliani/29373, juliani/29928, juliani/31353, juliani/31464, juliani/32652, juliani/33930, juliani/33931, juliani/33978, juliani/33979, juliani/34040, juliani/3499, juliani/35529, juliani/36073, juliani/36412, juliani/37383, juliani/37384, juliani/38151, juliani/38161, juliani/3828, juliani/38875, juliani/3964, juliani/40199, juliani/4064, juliani/40726, juliani/41013, juliani/42502, juliani/43443, juliani/43630, juliani/43879, juliani/43880, juliani/44046, juliani/44757, juliani/44758, juliani/45221, juliani/45222, juliani/45601, juliani/45819, juliani/45884, juliani/45885, juliani/45991, juliani/4939, juliani/6369, juliani/6373, juliani/7009, juliani/8973, juliani/9310, juliani/9716, juliani/9886.
+
+**`slot_sem_lastro → plantio_sem_ts_vinculo` (55).** `ramo_base_x_obra.tsv:58–265` · `app/chamados/management/commands/medir_ramo_slot_celula.py:30` · `app/chamados/juizes.py:826`
+
+juliani/20883, juliani/23194, juliani/24950, juliani/25140, juliani/25441, juliani/25844, juliani/25863, juliani/26882, juliani/26885, juliani/27212, juliani/27739, juliani/31938, juliani/31942, juliani/32340, juliani/33509, juliani/33585, juliani/33586, juliani/33654, juliani/33727, juliani/33818, juliani/33819, juliani/33956, juliani/34191, juliani/34460, juliani/34672, juliani/35300, juliani/36075, juliani/37232, juliani/37233, juliani/37621, juliani/38967, juliani/40200, juliani/40362, juliani/40757, juliani/41275, juliani/41656, juliani/41978, juliani/42486, juliani/43672, juliani/43843, juliani/44524, juliani/44819, juliani/45046, juliani/46434, juliani/49126, juliani/50801, juliani/51086, juliani/53446, juliani/54583, juliani/54789, juliani/58122, juliani/59061, juliani/59123, juliani/61136, juliani/65287.
+
+**`slot_janela → plantio_sem_ts_sem_lastro` (3).** juliani/15542, juliani/21300, juliani/50080. `ramo_base_x_obra.tsv:37` · `ramo_base_x_obra.tsv:65` · `ramo_base_x_obra.tsv:231` · `app/chamados/juizes.py:860`
+
+**ERROR.** As 15 linhas únicas raspadas são iguais nos dois lados e já existiam na base. O best-effort `tipo_marco_divergente` registra a divergência entre o tipo em `marcos_faltantes` e o tipo na ata. `erros_base.txt:1–15` · `erros_obra.txt:1–15` · `app/chamados/services/materializacao.py:598` · `app/core/observ.py:79`
 
 ## 04/12 20:47 · sessao 0f464d57d2d9 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -607,93 +696,4 @@ Em cada célula, a ordem é **`sem_pergunta / colab / admin_validar`**. As combi
 
 **Dinheiro no pouso por leitura ou re-lavra do passivo: não. Em novo plantio: pode mover.** A sonda roda em transação somente leitura e a re-lavra atualiza os três campos da lavra da pergunta. No escritor, `materializacao.py:702-713` usa a hora declarada no intervalo com célula, sob as guardas de marco, e usa o marco S139 sem vínculo ou na consulta sem resposta vigente. Na criação da batida, `:1627-1636` passa `data_turno` a `registrar_batida`, que pode gravar a marca e disparar o recálculo da competência do fato. A folha lê o `FechamentoMensal` gravado. Quantas batidas seriam alteradas, minutos, valor e situação de exportação por competência ficam [nao verificado]. `medir_passivo_slot_celula.py:18-24`; `veredito_lavrado.py:237-250`; `registro_batida.py:158-184,198-201`; `fechamento.py:1941-1963`; `folha/export.py:823-843`.
 
-## 04/12 19:46 · sessao db18dd1eaaab · GRADE-FONTE-EM-DADOS · construtor · origem=Code
-
-A c15 está na cópia, sem commit. O [relatório](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:1) e a [mensagem da obra](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/msg_c15.txt:1) foram gravados. [nao verificado]
-
-- A seção da Grade, os diagnósticos e o denominador de `resolve preenchido` leem `Grade.contagem_por_balde`, diretamente ou pela soma da Grade. Com duas obras e a contagem injetada em 13, as saídas exibem 13. [Teste](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/tests/test_grade_publicada.py:670) · [Censo completo dos `len(...)`](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:11) [nao verificado]
-- O RELATO vincula o Inventário à rodada e ao SHA integral da Grade. Com o mesmo carimbo de deploy e outra emissão, o gerador refaz o par. O comparador confere a emissão e a contagem, reconstrói todo o Markdown a partir do JSON raspado e compara os bytes. Os casos `O|X` e ` OB-ESPACO ` passam. A CLI avulsa conserva a lista JSON e o critério de carimbo de deploy. [Gerador](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/gerar_inventario.py:578) · [Comparador](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/gerar_inventario.py:484) · [Teste dos IDs](/home/ronald/wt-codex-grade-fonte-em-dados-150648/bin/tests/test_grade_publicada.py:795) [nao verificado]
-
-**RED-CERTO.** A c14b produziu 11 falhas de asserção e zero erros nos nove testes novos. Na c15, os 14 mutantes falharam por `AssertionError`, com zero erros. Entre eles, truncar `emissao_sha256` em 64 caracteres aceita o sufixo indevido, repor `len(grade.obras)` no produtor imprime 2 e comparar só o número de linhas aceita `OB-UM` no Markdown com `OB-OUTRA` no JSON. A tabela descreve as demais mutações e suas asserções. [REDs e mutantes](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:29) [nao verificado]
-
-**Recorte local.** Publicação **49/49**, fonte **41/41**, Placar **37/37** e Inventário **4/4**. `bash -n` passou no `relato.sh` e nos dois selos shell executados. A Grade da cópia conferiu com **469 obras e zero recusas**. [Resultados](/home/ronald/wt-codex-grade-fonte-em-dados-150648/app/r.md:45) [nao verificado]
-
-Suíte integral, certificação do Code, verificação do Opus e efeito em produção [nao verificado]. [nao verificado]
-
-## 04/12 19:46 · sessao 57fd93e80317 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-**F22 bloqueia 1.** A obra retirou o último desempate por `ativa` de `turnos.py`. O censo contou 1 na base e 0 na cópia, mas o controle positivo ainda exige encontrar esse desempate no código de produção. A asserção permanece intacta. [Carregador](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/turnos.py:1536) · [Controle positivo](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/tests/test_vinculo_do_dia_pela_celula.py:253)
-
-- **Censo da escala.** A ata entrega a geradora à juíza e verifica o colaborador do vínculo devolvido. O censo passou de dois sítios fora da autoridade para zero. Repor o bloco f21 de leitura e pré-filtro fez o censo falhar de novo. O teste novo falhou no HEAD e com o mutante que restaura `and candidata.colaborador_id == cid` antes da consulta à juíza. Passou na cópia, em leitura direta e em lote, com dublê de modelo. [Cura](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/juiz_batida.py:202) · [Teste novo](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/tests/test_geradora_da_ata_pela_juiza.py:11) [nao verificado]
-- **Mypy.** A origem agora declara `ContextVar[frozenset[int]]`. O mutante remove somente essa anotação. Mypy, suíte inteira e certificação [nao verificado]. [Declaração](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/juiz_batida.py:155) [nao verificado]
-- **Chromium.** Os seis erros de rótulo e os casos de barra, chip, calendário e atalho expiraram antes da medição. A causa interna dos timeouts está [nao verificado]. [Triagem por ocorrência](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/r.md:14)
-
-Entregues [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/r.md:1) e [msg_f22.txt](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/msg_f22.txt:3).
-
-## 04/12 19:43 · sessao 2af4d2a33350 · TELA-LINK-CALENDARIO · construtor · origem=Code
-
-A c5 está implementada. `destino_volta` é o único leitor de `Referer`, e os seis partials obtêm a origem pelas tags de navegação. O Copiloto volta a abrir a Central no resumo, sem filtro implícito por `foco`. O Retrato lê a tela publicada pela porta. [core/respostas.py:79](/home/ronald/wt-codex-tela-link-calendario-103109/app/core/respostas.py:79) [r.md:6](/home/ronald/wt-codex-tela-link-calendario-103109/app/r.md:6) [nao verificado]
-
-**RED-CERTO.** Os três testes falharam na c4 pelo motivo esperado. Na c5 passaram 37 testes locais, e os seis mutantes abaixo falharam por asserção. [r.md:15](/home/ronald/wt-codex-tela-link-calendario-103109/app/r.md:15) [nao verificado]
-
-- **Origem.** Reintroduzir `request.headers.Referer` em um partial ou substituir a leitura no juiz por `''`. [test_selo_volta_ao_contexto.py:317](/home/ronald/wt-codex-tela-link-calendario-103109/app/core/tests/test_selo_volta_ao_contexto.py:317)
-- **Painel.** Restaurar a consulta que transforma `foco` em filtro de colaborador ou repor `modo='lista'` no Copiloto. [test_selo_volta_ao_contexto.py:334](/home/ronald/wt-codex-tela-link-calendario-103109/app/core/tests/test_selo_volta_ao_contexto.py:334)
-- **Retrato.** Restaurar o teste por prefixo de `href` ou prender a catraca a `p.href`, deixando escapar a variável renomeada. [test_selo_volta_ao_contexto.py:362](/home/ronald/wt-codex-tela-link-calendario-103109/app/core/tests/test_selo_volta_ao_contexto.py:362) [nao verificado]
-
-Entregues a [mensagem de commit com `padrao=juiz unico`](/home/ronald/wt-codex-tela-link-calendario-103109/app/msg_c5.txt:4) e o [relatório com o censo de `Referer` por arquivo e linha](/home/ronald/wt-codex-tela-link-calendario-103109/app/r.md:21). [nao verificado]
-
-Renderização Django, suíte completa e produção [nao verificado]. A certificação fica com o Code e o opus verificador. [r.md:33](/home/ronald/wt-codex-tela-link-calendario-103109/app/r.md:33) [nao verificado]
-
-## 04/12 19:33 · sessao e394beca7a35 · GRADE-FONTE-EM-DADOS · verificador · origem=Code
-
-RESUMO: bloqueia 3 | proximo: vincular o Inventário à rodada da Grade, eliminar as recontagens e corrigir o comparador da ESPINHA-E | onde: bin/gerar_inventario.py:546  
-leis lidas: LEI-AKITA 1, 2, 5, 6, 8, 9 e 10, selo de conduta e cláusula pétrea (`CLAUDE.md:11`, `CLAUDE.md:14`, `CLAUDE.md:22`, `CLAUDE.md:24`, `CLAUDE.md:29`, `CLAUDE.md:31`, `CLAUDE.md:33`, `CLAUDE.md:57`, `CLAUDE.md:243`), L-106, L-123, L-126, RED-CERTO e aval da obra (`app/docs/LEIS.md:132`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:147`, `app/docs/PROMPTS.md:3225`, `app/docs/PROMPTS.md:3495`).
-
-### Bloqueios do ver_c13
-
-1. **Troca conjunta curada na emissão.** O produtor sela rodada, HEAD completo, SHA dos bytes brutos da Grade, recibo e `sem_obra`. O RELATO captura o SHA pelo stdout e o entrega à raspagem. Repeti a troca para o recibo das 10h e `007`, com comprovante privado coerente e a emissão das 11h preservada. A c14b deu `rc 1` e zero projeções. Ao retirar só a comparação com o SHA emitido, deu `rc 0` e gravou as duas projeções com os valores trocados. A recusa também interrompe o RELATO antes das escritas em `DEST`. (`bin/placar_grade.py:265`, `bin/placar_grade.py:342`, `bin/placar_grade.py:375`, `bin/placar_grade.py:619`, `bin/placar_grade.py:714`, `bin/relato.sh:107`, `bin/relato.sh:127`, `bin/tests/test_grade_publicada.py:490`, `bin/tests/test_grade_publicada.py:553`)
-2. **As duas recontagens apontadas foram curadas.** Injetei `ESPINHA-E = 13` na mesma `Grade` de duas obras. O cabeçalho, a tabela e o rodapé do Placar e `obras lidas` do Inventário exibiram 13. O Inventário emitiu os dois IDs. As quatro exibições leem `Grade.contagem_por_balde`. (`bin/placar_grade.py:78`, `bin/placar_grade.py:400`, `bin/placar_grade.py:659`, `bin/placar_grade.py:690`, `bin/gerar_inventario.py:455`, `bin/tests/test_grade_publicada.py:628`)
-
-### Três bloqueios da c14b
-
-1. **A Grade ainda reconta as obras em outras saídas.** Na mesma sonda, o cabeçalho mostrou total 13, mas o título da seção saiu `## ESPINHA-E (2)` e as mensagens de `--cabecalho` e `--conferir` registraram 2. O título usa `len(registros)` e as duas mensagens usam `len(grade.obras)`. (`bin/placar_grade.py:406`, `bin/placar_grade.py:463`, `bin/placar_grade.py:507`, `bin/placar_grade.py:528`)
-2. **O RELATO pode publicar duas contagens para a mesma ESPINHA-E.** Gere uma rodada com uma obra, acrescente a segunda à Grade e mantenha o carimbo de deploy. Na sonda, a Grade e o Placar mostraram **2**, o gerador retornou `0` deixando o Inventário anterior com **1**, e o comparador aceitou esse par antigo. Com carimbo novo, o Inventário passou a **2**. O gerador calcula a nova ESPINHA-E antes de decidir reaproveitar os arquivos, e o RELATO compara apenas o Markdown e o JSON dessa rodada reaproveitada. (`bin/gerar_inventario.py:544`, `bin/gerar_inventario.py:546`, `bin/tests/test_grade_fonte_em_dados.py:809`, `bin/relato.sh:173`, `bin/relato.sh:193`, `bin/relato.sh:208`, `bin/relato.sh:232`)
-3. **Uma barra escapada que chega por outro caminho retém o Inventário.** Passei uma rodada anterior sintética com `O\|X` no Markdown e `O|X` no JSON pelo reaproveitamento com o mesmo carimbo. O gerador deu `rc 0` e preservou o par. A raspagem com nomes vazios deu `rc 0`. O Markdown renderizou `O|X` em uma célula, mas o `split('|')` do RELATO separou o ID em duas e deu `rc 1`, com `ESPINHA-E divergente após raspagem`. O ramo deixou zero caminhos do Inventário para publicar e seguiu para o restante do RELATO. Também reproduzi a retenção pela fonte atual com o ID válido `' OB-ESPACO '`. O comparador tira os espaços da célula e o JSON os preserva. (`bin/gerar_inventario.py:455`, `bin/gerar_inventario.py:463`, `bin/gerar_inventario.py:546`, `bin/raspar_publico.py:31`, `bin/relato.sh:191`, `bin/relato.sh:213`, `bin/relato.sh:232`, `bin/placar_grade.py:109`)
-
-### Mutantes executados em memória
-
-O controle passou nos **81 testes** dos dois módulos. Cada uma das **11 variantes** declaradas na c14b rodou isoladamente nos 40 testes de publicação e morreu por `AssertionError`, com **zero erros** em todas as execuções. (`bin/tests/test_grade_publicada.py:42`, `bin/tests/test_grade_fonte_em_dados.py:87`, `bin/tests/test_grade_fonte_em_dados.py:731`)
-
-| Mutação | Falhas de asserção |
-|---|---|
-| Retirar o SHA da emissão da comparação | **1**, troca conjunta aceita. (`bin/placar_grade.py:375`, `bin/tests/test_grade_publicada.py:502`) |
-| Comparar só nove caracteres do HEAD | **1**, aceitou outro HEAD com o mesmo prefixo. (`bin/placar_grade.py:368`, `bin/tests/test_grade_publicada.py:508`) |
-| Tirar espaço e tabulação finais antes do SHA | **1**, aceitou JSON alterado. (`bin/placar_grade.py:265`, `bin/tests/test_grade_publicada.py:475`) |
-| Retirar o cache da contagem | **1**, contou três vezes na raspagem. (`bin/placar_grade.py:78`, `bin/tests/test_grade_publicada.py:666`) |
-| Repor `len(lidas)` no rodapé ou `len(atual)` no Inventário | **1 por variante**, saiu 2 em vez de 13. (`bin/tests/test_grade_publicada.py:646`, `bin/tests/test_grade_publicada.py:650`) |
-| Selar o Markdown ou o texto JSON com quebras normalizadas | **3** e **1**, respectivamente. (`bin/tests/test_grade_publicada.py:448`, `bin/tests/test_grade_publicada.py:475`) |
-| Omitir `recibo`, `sem_obra` ou ambos | **1**, **1** e **3**, respectivamente. (`bin/placar_grade.py:346`, `bin/tests/test_grade_publicada.py:477`) |
-
-**Três mutantes novos passaram nos 81 testes, com zero falhas e zero erros.** (`bin/tests/test_grade_publicada.py:42`, `bin/tests/test_grade_fonte_em_dados.py:87`, `bin/tests/test_grade_fonte_em_dados.py:731`)
-
-- Comparar só `emissao_sha256[:64]` aceita o SHA correto seguido de ` linha adicional`. O controle deu `rc 1` e zero projeções. O mutante deu `rc 0` e duas projeções. (`bin/relato.sh:127`, `bin/placar_grade.py:375`, `bin/placar_grade.py:638`)
-- Repor `len(grade.obras)` no diagnóstico do produtor imprime `lidas 2` com a contagem injetada em 13. O controle imprime `lidas 13`. (`bin/placar_grade.py:719`, `bin/tests/test_grade_publicada.py:637`)
-- Comparar só o número de linhas no RELATO aceita `OB-UM` no Markdown e `OB-OUTRA` no JSON. O controle recusa o par. (`bin/relato.sh:193`, `bin/relato.sh:195`)
-
-**Asserções anteriores.** Reverti em memória os dois arquivos de teste e conferi os blobs com os índices do delta. Os 81 métodos de teste foram preservados. A comparação por AST encontrou **175 → 175** chamadas de asserção no selo da fonte e **139 → 153** no de publicação. Dois `assertTrue` da extração do produtor foram substituídos pela checagem dos marcos e pela execução do trecho. A expectativa de recusa do HEAD foi reforçada com uma emissão coerente e um controle positivo. A fixture da troca do Markdown mudou o momento da simulação para a entrada da raspagem. Ela cobre qual caminho é entregue ao raspador, e uma segunda cópia entre o produtor e a raspagem fica [nao verificado] por esse selo. (`bin/tests/test_grade_publicada.py:43`, `bin/tests/test_grade_publicada.py:63`, `bin/tests/test_grade_publicada.py:504`, `bin/tests/test_grade_fonte_em_dados.py:197`, `bin/tests/test_grade_fonte_em_dados.py:219`, `bin/tests/test_grade_fonte_em_dados.py:371`)
-
-### Cinco contraexemplos do Inventário
-
-Nas quatro adulterações Markdown, incluindo cerca e comentário como variantes separadas, a cópia manteve **469 obras, zero recusas e 77 da ESPINHA-E**. O `--conferir` deu `rc 1` em cada variante. O controle com o Markdown original deu `rc 0`. (`app/docs/GRADE-MESTRA.json:1`, `bin/placar_grade.py:239`, `bin/placar_grade.py:511`, `bin/placar_grade.py:522`, `bin/gerar_inventario.py:402`)
-
-| Caso | Veredito |
-|---|---|
-| 1. Tabela em citação ignorada | **Morre.** A citação adulterou a projeção e foi recusada. A obra registrada no JSON entrou na leitura. (`bin/placar_grade.py:269`, `bin/placar_grade.py:516`) |
-| 2. Exemplo em cerca ou comentário contado como obra | **Morre nas duas variantes.** Nenhuma acrescentou obra à Grade ou ao Inventário. (`bin/placar_grade.py:75`, `bin/placar_grade.py:516`, `bin/gerar_inventario.py:455`) |
-| 3. Obra oculta em auxiliar de mesma largura | **Morre.** A auxiliar anexada foi recusada na conferência. `SONDA-C13` como registro `tipo=obra` entrou na Grade e no Inventário. (`bin/placar_grade.py:100`, `bin/placar_grade.py:269`, `bin/placar_grade.py:516`, `bin/gerar_inventario.py:327`) |
-| 4. Delimitador inválido esconde a obra | **Morre.** O delimitador adulterado gerou divergência de bytes. O reconhecimento da obra depende do registro JSON. (`bin/placar_grade.py:100`, `bin/placar_grade.py:269`, `bin/placar_grade.py:516`) |
-| 5. Barra escapada quebra a publicação | **Morre pela Grade e sobrevive pelo par reaproveitado.** `O\|X` e `O|X` na Grade deram zero obras, uma recusa e `rc 75` no Inventário. A entrada pelo par reaproveitado reteve o Inventário no RELATO. (`bin/placar_grade.py:53`, `bin/placar_grade.py:93`, `bin/gerar_inventario.py:318`, `bin/gerar_inventario.py:546`, `bin/relato.sh:193`) |
-
-**LEI-AKITA.** O padrão realizado é **projeção reconstruível / CQRS**. A Grade gera o Markdown dos dados, confere seus bytes e reconstrói Grade e Placar públicos a partir da fonte e da tomada vinculada à emissão. A linha literal da mensagem em `app/msg_c14b.txt:1` e o efeito em produção ficam [nao verificado]. (`app/docs/PLANO-PADROES.md:57`, `app/docs/PROMPTS.md:3495`, `CLAUDE.md:57`, `bin/placar_grade.py:502`, `bin/placar_grade.py:511`, `bin/placar_grade.py:638`)
-
-_10438 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10442 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
