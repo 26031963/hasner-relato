@@ -1,7 +1,464 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 23:55** · publicado em **04/12/2026 23:56** (UTC-3)
+> Ultima resposta processada: **05/12/2026 00:04** · publicado em **05/12/2026 00:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 00:04 · sessao ec0a1baa7ae0 · RAMO2-B-EM-TURNO-QUE-CRUZA · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code rodar o RED, o mutante e as suítes Django | onde: app/manage.py:11  
+leis lidas: L-001 app/docs/LEIS.md:59, L-002 app/docs/LEIS.md:60, L-097(b) app/docs/LEIS.md:115, L-085 app/docs/LEIS.md:117, L-110 app/docs/LEIS.md:136, L-126 app/docs/LEIS.md:147
+
+**Origem e cura.** No espelho, `montar_dias` chama `marcar_pontas_fora`, que preenche `fora_da_janela`, `minutos_fora` e `sentido_fora`. O template lê o marco de `hora_marco`. No calendário, `contexto_calendario` usa a mesma função para listar as pontas e preenche os quatro atributos da batida, incluindo `marco_fora`. Os dois escritores agora exigem que os minutos coincidam com o recorte publicado pelo motor para aquela ponta e dia da jornada. [app/ponto/services/espelho.py:697, app/ponto/janela_he.py:305, app/colaboradores/services/calendario.py:453, app/colaboradores/services/calendario.py:709, app/templates/ponto/espelho.html:239]
+
+`MotorBase._saida_efetiva` mantém a batida quando a opção e a flag do RAMO2-B estão ativas e `turno_cruza_meia_noite` confirma a virada. A decisão chega às telas pela `efetivo_saida` publicada em `_carimbar_segmento`. A cauda trabalhada segue como pendência de HE. O aviso do espelho e a observação do PDF informam o estado dessa decisão. O relatório de furos continua dispensando a consulta ao motor e só recebe marcações que o calendário consegue confirmar. [app/ponto/motor_calculo_v2.py:1945, app/ponto/motor_calculo_v2.py:2087, app/ponto/janela_he.py:203, app/ponto/services/espelho.py:746, app/templates/ponto/espelho.html:189, app/relatorios/pdf_espelho.py:636, app/relatorios/furos.py:170, app/colaboradores/services/calendario.py:634]
+
+**RED e mutante.** A sonda local executou os trechos dos dois escritores. Na base `4d9fbd6e1`, ambos exibiram “6 min depois do marco 04:00 · nao conta”, embora a saída efetiva fosse `04:06` e o motor retornasse zero minutos fora na saída. Com a cura, ambos omitiram o riscado nessa saída. No controle diurno, os seis minutos depois das `19:00` continuaram riscados. O mutante `risca_sem_recorte` fez `ponta_recortada` devolver sempre `True` e reproduziu a falha por asserção. O teste destinado a matá-lo é `test_RED_cauda_que_o_motor_conta_nao_fica_riscada_nas_telas`. [app/ponto/motor_calculo_v2.py:1945, app/ponto/janela_he.py:228, app/templates/core/_relogio_riscado.html:15, app/colaboradores/tests/test_relogio_riscado_calendario.py:127]
+
+**Execução.** Dezesseis testes isolados de marcação e markup passaram em `unittest`, com substitutos para os imports do Django. Não rodei as suítes Django de tela nem os 12 módulos `test_ramo2b_*.py`. O comando parou no import de `django.core`, antes de carregar os testes. O RED-CERTO do teste completo e a certificação ficam com o Code e o opus verificador. [app/ponto/tests/test_janela_he_saida.py:295, app/ponto/tests/test_b1_relogio_riscado_e_aviso.py:75, app/manage.py:11, app/docs/LEIS.md:147]
+
+A mensagem de commit está em [app/msg_c5.txt](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/msg_c5.txt:1), com o censo dos leitores. Esta resposta entrega o corpo de `r.md`. O caminho externo de destino ficou [nao verificado]. [nao verificado]
+
+## 05/12 00:02 · sessao 7c561519b68f · CATRACA-SEM-LINHA · verificador · origem=Code
+
+RESUMO: verde | proximo: conferir a inteira da árvore do pouso antes das recomposições | onde: app/core/medida_turno_do_par.py:331
+leis lidas: aval CATRACA-SEM-LINHA-0412-2300 (aval.txt:1), LEI-AKITA 1, 2, 5, 8 e 9 (CLAUDE.md:11, :14, :22, :29, :31), rito de mão dupla (CLAUDE.md:153, :245).
+
+**0 bloqueios no delta c1d.** A correção passou nos 43 testes do módulo pelo roteiro em memória e no selo consumidor de `chamados`. Inteira da árvore do pouso e execução em produção: [nao verificado]. `app/core/tests/test_medida_turno_do_par.py:28` · `app/chamados/tests/test_e3_c8c_sem_banco.py:151` · `CLAUDE.md:159`
+
+1. **Origem.** `_gap` deduplica por nó `Assign` antes de projetar `lineno`. Duas atribuições na mesma linha contam duas. Uma atribuição encadeada ou visitada por duas guardas conta uma. A1/A2/B1/B2 guardam nós, e as portas nomeadas emitem um item por chamada. A deduplicação restante por `lineno` está na mensagem de `LookupError`, depois que o detector já decidiu rejeitar. `app/core/medida_turno_do_par.py:197` · `app/core/medida_turno_do_par.py:227` · `app/core/medida_turno_do_par.py:311` · `app/core/medida_turno_do_par.py:327` · `app/core/medida_turno_do_par.py:403`
+
+   **Achado preexistente por texto.** `_aliases` guarda um destino por apelido. Em memória, plantei uma chamada a `parear_turnos` via `porta` antes de um segundo import que reutiliza `porta`. O último import encobriu o primeiro, o censo ficou idêntico e a catraca passou. É uma falha de resolução anterior à contagem, fora da cura c1d. `app/core/medida_turno_do_par.py:100` · `app/core/medida_turno_do_par.py:363` · `app/core/medida_turno_do_par.py:410` · `app/core/tests/test_medida_turno_do_par.py:580` · `delta.diff:5`
+
+2. **Número na fonte.** O selo chama `m.censo(_app())` e soma `len(item['linhas'])` por `(arquivo::função, padrão)`. Medi **787 arquivos**, **9 e 75 itens** nos dois contadores publicados e **9 e 135 ocorrências** somando os respectivos mapas por par. Os dois mapas bateram com `CONTAGENS_REGISTRADAS`. Uma segunda atribuição de gap aumenta a ocorrência em ambos os mapas e mantém um item de gap em cada contador publicado. `app/core/tests/test_medida_turno_do_par.py:503` · `app/core/tests/test_medida_turno_do_par.py:562` · `app/core/medida_turno_do_par.py:420` · `app/core/medida_turno_do_par.py:447`
+
+3. **Produção.** O delta fornecido altera o instrumento AST e seus testes, com zero `try/except` novos. Na cópia, a busca por referências encontrou imports explícitos nos testes e carregamento por caminho no leitor de host. A âncora que o medidor lê segue em `MotorBase.calcular_mes`. `delta.diff:1` · `delta.diff:15` · `app/core/medida_turno_do_par.py:22` · `app/core/tests/test_medida_turno_do_par.py:112` · `app/chamados/tests/test_e3_c8c_sem_banco.py:152` · `bin/turno_do_par_estado.py:33` · `app/ponto/motor_calculo_v2.py:2614`
+
+4. **Catraca e allowlist.** O delta preserva o universo, a composição, o escopo das portas e os registros. A igualdade do mapa exige revisão para baixa, alta ou troca de par, inclusive quando o total coincide. O registro é a expectativa positiva do selo. `delta.diff:5` · `delta.diff:19` · `app/core/medida_turno_do_par.py:231` · `app/core/medida_turno_do_par.py:380` · `app/core/tests/test_medida_turno_do_par.py:17` · `app/core/tests/test_medida_turno_do_par.py:572` · `app/core/tests/test_medida_turno_do_par.py:628`
+
+5. **Mutantes.** O placar informa saída `1` para `mut_gap_lineno` e `mut_gap_vinculo`. Reproduzi em memória as duas alterações correspondentes. Deduplicar por linha perde a segunda atribuição. Contar por vínculo infla uma atribuição encadeada. Também medi três atribuições iguais após deslocar o trecho e obtive `[51, 51, 51]`. O RED de gap admite um mutante por `(lineno, col_offset)` e um que só preserva `[11, 11]`. Os dois mutantes informados cobrem regressões distintas, com esse limite de cobertura. Código exato dos mutantes do anexo: [nao verificado]. `red_placar.txt:1` · `delta.diff:9` · `app/core/tests/test_medida_turno_do_par.py:611`
+
+6. **Quem mais lê.** `bin/turno_do_par_estado.py` carrega o medidor, `bin/gerar_estado.py` publica a seção no ESTADO, e o selo de `chamados` consome o censo real. Reaplicando em memória a linha da c1c fornecida no delta, obtive o mesmo censo integral e a mesma seção renderizada na cópia. O único gap medido em ambas foi `[2614]`. `delta.diff:9` · `bin/turno_do_par_estado.py:28` · `bin/gerar_estado.py:317` · `bin/gerar_estado.py:412` · `app/chamados/tests/test_e3_c8c_sem_banco.py:151` · `app/ponto/motor_calculo_v2.py:2614`
+
+## 05/12 00:01 · sessao 95a00dc4249a · RAMO2-B-EM-TURNO-QUE-CRUZA · leitura · origem=Code
+
+## `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/sonda_c5/r.md`
+
+```text
+RESUMO: achado 1 | proximo: medir o par do 634 nas duas arvores e cruzar as classes por fatia | onde: app/ponto/motor_calculo_v2.py:3068
+leis lidas: L-031 app/docs/LEIS.md:79, L-032 app/docs/LEIS.md:80, L-093 app/docs/LEIS.md:111, L-097 app/docs/LEIS.md:115, L-085 app/docs/LEIS.md:117, L-091 app/docs/LEIS.md:124
+```
+
+**634, competência 10, jornada de 10/10.** O anexo relata trabalhado de 5,983 → 5,074 h, atraso de 4,963 → 5,926 h e noturnas de 4,935 → 4,989 h. São rubricas do dia. A atribuição da diferença a um par específico, os horários das batidas, o DNA e a classe de motor desse dia ficam [nao verificado]. `laudo_final_c4.md` fornecido, item 1, e `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/diff_frota_c4/comparacao.txt:101` para o movimento mensal citado no laudo.
+
+**Mudança que pode produzir a perda.** No main, o 12x36 mede até a saída recortada pela janela de HE e desconta a pausa julgada se essa duração passar de **360 min**. Na obra, a janela pode devolver a saída batida para o trabalhado e reservar o marco para a base da HE. O gatilho do desconto passa então a ler a duração **integral**, com a cauda. Se o trecho até o marco ficava em até 360 min e a cauda faz passar de 360, a obra desconta uma pausa que o main deixava no trabalhado. Quando a pausa descontada é maior que a cauda adicionada, o par perde trabalhado. O Comercial tem o mesmo mecanismo com **240 min**. [Main 12x36](/home/ronald/wt-ramo2b-antes-222647/app/ponto/motor_calculo_v2.py:2966) · [Main Comercial](/home/ronald/wt-ramo2b-antes-222647/app/ponto/motor_calculo_v2.py:3407) · [Obra, saída efetiva](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/ponto/motor_calculo_v2.py:1934) · [Obra 12x36](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/ponto/motor_calculo_v2.py:3068) · [Obra Comercial](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/ponto/motor_calculo_v2.py:3530)
+
+**Como o atraso pode subir.** O teto da L-093 usa o previsto menos a soma de `minutos_trabalhados + minutos_fora_janela`. No main, a cauda recortada ia para `minutos_fora_janela`. Na obra, quando a saída batida é aceita, essa cauda entra no trecho integral e sai de `minutos_fora_janela`. Se a pausa recém-descontada reduz a soma que o teto lê, o teto sobe e pode deixar passar mais atraso já apurado. O noturno segue a saída efetiva e os intervalos entregues à função de noturnas, portanto pode subir junto. [Main, cauda recortada](/home/ronald/wt-ramo2b-antes-222647/app/ponto/motor_calculo_v2.py:1894) · [Obra, saída batida](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/ponto/motor_calculo_v2.py:1943) · [Obra, teto](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/ponto/motor_calculo_v2.py:1318) · [Obra, noturnas](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/ponto/motor_calculo_v2.py:1114)
+
+**Resposta da L-097 emendada.** A emenda diz que “nenhum par perde trabalhado”. A cauda após o marco entra no trabalhado e no noturno, e a janela classifica a HE desse trecho. A L-032 continua mandando descontar a pausa cadastrada. Se o mesmo par e a mesma pausa passarem a perder trabalhado só porque a cauda acionou o gatilho, a emenda não sustenta a perda. Para o 634, falta conferir as pontas efetivas, `intra_descontada_min`, `fora_janela_min` e o atraso antes e depois do teto [nao verificado]. [L-097](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/docs/LEIS.md:115) · [L-032](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/docs/LEIS.md:80) · [Teto no fechamento do motor](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/ponto/motor_calculo_v2.py:3010)
+
+**Escopo por motor.** O fechamento monta o motor por fatia via `get_motor_cct`, que delega a escolha da classe a `get_motor`. A sonda registra as classes efetivamente instanciadas, inclusive quando há troca de vínculo, e emite `sem_motor_observado` quando a leitura não passa pela fábrica para aquele ID. A afirmação “move só 12x36 e Comercial” segue [nao verificado]. [Fatia](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/ponto/services/fechamento.py:871) · [Fábrica CCT](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/core/regua_cct.py:428) · [Seletor](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/ponto/motor_calculo_v2.py:3928)
+
+Os blocos abaixo são o conteúdo dos três arquivos, entregue em texto pela restrição de só leitura. Validei em memória a sintaxe Python e Bash e exercitei o parser com entrada sintética. O layout integral de `comparacao.txt`, a cobertura real do parser e a execução na sombra ficam [nao verificado]. O lançador usa a árvore da obra indicada no pedido. Em execução futura, o próprio wrapper repõe a lavra na sombra e lê o snapshot de produção. [bin/sombra.sh:136](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/bin/sombra.sh:136) · [bin/sombra.sh:615](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/bin/sombra.sh:615)
+
+## `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/sonda_c5/drill_634.py`
+
+```python
+import json
+import sys
+from datetime import date, timedelta
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from django.db import connection, transaction
+
+from core.feriados import feriados_do_colab
+from ponto.models import DiaPago, FechamentoMensal
+from ponto.services import dia_pago, fechamento
+
+from django.utils import timezone
+
+from core import regua_cct
+from escala.alimentacao import vinculo_do_dia
+from ponto import turnos
+
+
+CID = 634
+ANO, MES = 2026, 10
+ALVO = date(ANO, MES, 10)
+UM_DIA = timedelta(days=1)
+DIAS = (ALVO - UM_DIA, ALVO, ALVO + UM_DIA)
+
+
+class ErroSonda(RuntimeError):
+    pass
+
+
+def emitir(**registro):
+    print("JSONDUMP " + json.dumps(registro, allow_nan=False, sort_keys=True), flush=True)
+
+
+def iso(valor):
+    return valor.isoformat() if valor is not None else None
+
+
+def local(instante):
+    return timezone.localtime(instante) if instante is not None else None
+
+
+def interessa(jornada, *instantes):
+    return jornada in DIAS or any(t is not None and local(t).date() in DIAS for t in instantes)
+
+
+def batida(b):
+    return None if b is None else {
+        "id": b.pk, "local": iso(local(b.timestamp)),
+        "tipo_gravado": b.tipo, "is_intervalo": b.is_intervalo,
+    }
+
+
+def intervalos_json(intervalos):
+    return [[iso(local(a)), iso(local(z))] for a, z in intervalos]
+
+
+def periodo_json(p):
+    return dict(
+        entrada=iso(local(p.entrada)), saida=iso(local(p.saida)),
+        entrada_efetiva=iso(local(p.efetivo_entrada)),
+        saida_efetiva=iso(local(p.efetivo_saida)),
+        intervalos_do_motor=intervalos_json(p.intervalos_do_motor),
+        trabalhado_min=p.minutos_trabalhados, atraso_min=p.minutos_atraso,
+        antecipada_min=p.minutos_saida_antecipada,
+        noturno_relogio_min=p.minutos_noturnos_relogio,
+        noturno_legal_min=p.minutos_noturnos_legais,
+        intra_descontada_min=p.intra_descontada, fora_janela_min=p.minutos_fora_janela,
+        base_he_min=getattr(p, "minutos_base_da_he", None),
+        fim_base_he=iso(local(getattr(p, "saida_da_base_da_he", None))),
+    )
+
+
+def medir():
+    recalcular = fechamento.recalcular_fechamento_mes
+    forma_original = fechamento._forma_da_leitura
+    parear_original = turnos.parear_turnos
+    fabrica_original = regua_cct.get_motor_cct
+    captura = {}
+
+    def colher(objeto, retornar_objeto):
+        # app/ponto/services/fechamento.py:778-780, 1280
+        chamador = sys._getframe(1)
+        dados = chamador.f_locals
+        if chamador.f_code is recalcular.__code__ and dados.get("fechamento") is objeto:
+            captura.update(
+                colab=dados["colab"], batidas=dados["batidas"],
+                celulas=dados["_cels_lote"], escalas=dados["escalas_periodo"],
+                resultado=dados["resultado"], r_orfa=dados.get("_r_orfa"),
+                dias_orfaos=dados["_dias_orfaos"],
+            )
+        return forma_original(objeto, retornar_objeto)
+
+    def observar_pareamento(*args, **kwargs):
+        # app/ponto/motor_calculo_v2.py:551; app/ponto/turnos.py:1192
+        chamador = sys._getframe(1)
+        resposta = parear_original(*args, **kwargs)
+        for t in resposta:
+            if interessa(t.data_turno, *(b.timestamp for b in t.batidas)):
+                emitir(
+                    tipo="parear_turnos", dia_turno=iso(t.data_turno),
+                    chamada=f"{chamador.f_code.co_filename}:{chamador.f_lineno}",
+                    entrada=batida(t.entrada), saida=batida(t.saida),
+                    batidas=[batida(b) for b in t.batidas],
+                    intervalos=intervalos_json(turnos.intervalos_do_turno(t)),
+                    aberto=t.aberto, cruza_meia_noite=t.cross_meianoite,
+                )
+        return resposta
+
+    def observar_motor(*args, **kwargs):
+        motor = fabrica_original(*args, **kwargs)
+        calcular = motor.calcular_periodo
+
+        def observar_periodo(entrada, saida, intervalos=(), *, dia_jornada=None):
+            # app/ponto/motor_calculo_v2.py:2742-2745
+            p = calcular(entrada, saida, intervalos, dia_jornada=dia_jornada)
+            if interessa(dia_jornada, p.entrada, p.saida):
+                emitir(
+                    tipo="calcular_periodo", motor=type(motor).__name__,
+                    fonte=f"{calcular.__code__.co_filename}:{calcular.__code__.co_firstlineno}",
+                    dia_jornada=iso(dia_jornada), intervalos_recebidos=intervalos_json(intervalos),
+                    **periodo_json(p),
+                )
+            return p
+
+        motor.calcular_periodo = observar_periodo
+        return motor
+
+    with patch.object(fechamento, "_forma_da_leitura", new=colher), \
+         patch.object(turnos, "parear_turnos", new=observar_pareamento), \
+         patch.object(regua_cct, "get_motor_cct", new=observar_motor):
+        leitura = recalcular(
+            MES, ANO, colaborador_ids=[CID], somente_leitura=True,
+            lavrar_dias_pagos=False, retornar_objeto=True, propagar_falha=True,
+        )
+
+    if not isinstance(leitura.get(CID), FechamentoMensal) or not captura or captura["colab"].pk != CID:
+        raise ErroSonda("fechamento sem captura da apuracao corrente")
+
+    # app/escala/alimentacao.py:238; app/escala/models.py:1109, 1708
+    celulas = captura["celulas"]
+    for dia in DIAS:
+        cel = celulas.get((CID, dia))
+        ec = vinculo_do_dia(CID, dia, captura["escalas"], celulas=celulas)
+        marcos = ec.marcos_do_dia(dia, celulas=celulas) if ec is not None else None
+        emitir(
+            tipo="dia", dia=iso(dia), vinculo=ec.pk if ec is not None else None,
+            celula=cel.pk if cel is not None else None,
+            dna=cel.dna if cel is not None else None,
+            marcos=dict(zip(("hi", "hf", "hii", "hfi"), map(iso, marcos))) if marcos else None,
+            batidas_apuraveis=[
+                batida(b) for b in captura["batidas"] if local(b.timestamp).date() == dia
+            ],
+        )
+
+    # app/ponto/services/fechamento.py:395-422, 975-990
+    for origem, r in (("fatia", captura["resultado"]), ("orfao", captura["r_orfa"])):
+        if r is None:
+            continue
+        for grupo, periodos in (("normal", r.periodos), ("folga_trabalhada", r.periodos_ft)):
+            for p in periodos:
+                dia = r.dia_da_jornada.get(id(p))
+                if origem == "orfao" and local(p.entrada).date() not in captura["dias_orfaos"]:
+                    continue
+                if interessa(dia, p.entrada, p.saida):
+                    emitir(tipo="periodo_final", origem=origem, grupo=grupo, dia_jornada=iso(dia),
+                           **periodo_json(p))
+
+
+def main():
+    if connection.settings_dict["HOST"] != "sombra_db" or not connection.get_autocommit():
+        raise ErroSonda("use uma sessao autocommit configurada para sombra_db")
+    with transaction.atomic(durable=True):
+        with connection.cursor() as cursor:
+            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+            cursor.execute("SELECT current_database(), current_schema()")
+            banco, schema = cursor.fetchone()
+        if (banco, schema) != ("sombra", "juliani"):
+            raise ErroSonda("banco ou schema fora do alvo sombra/juliani")
+        emitir(tipo="inicio", versao=1, banco=banco, schema=schema, ano=ANO, mes=MES, colab=CID)
+        medir()
+        transaction.set_rollback(True)
+    emitir(tipo="resumo", colab=CID, dias=list(map(iso, DIAS)))
+
+
+main()
+```
+
+## `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/sonda_c5/classe_por_motor.py`
+
+```python
+import json
+import re
+import sys
+from pathlib import Path
+from unittest.mock import patch
+
+from django.db import connection, transaction
+
+from core import regua_cct
+from ponto.motor_calculo_v2 import get_motor
+from ponto.services import fechamento
+
+
+ANO = 2026
+MESES = (10, 11, 12)
+CABECALHO = re.compile(
+    r"^\W*(?:(?:comp(?:et[eê]ncia)?\.?|m[eê]s)\s*[:=]?\s*(10|11|12)\b"
+    r"|(10|11|12)/2026\b|2026-(10|11|12)\b)", re.I
+)
+COLAB = re.compile(r"\b(?:col(?:ab(?:orador)?)?|cid)[\s_:#=-]*(\d+)\b", re.I)
+COLUNA_ID = re.compile(r"^\s*\|?\s*(\d+)\s*(?=\||:|,|\s)", re.I)
+CAMINHO = Path(globals().get("CAMINHO_COMPARACAO", "/sombra/comparacao.txt"))
+
+
+def emitir(**registro):
+    print("JSONDUMP " + json.dumps(registro, allow_nan=False, sort_keys=True), flush=True)
+
+
+def alvos():
+    ids = {mes: {} for mes in MESES}
+    cabecalhos = set()
+    mes = None
+    with CAMINHO.open(encoding="utf-8") as arquivo:
+        for numero, linha in enumerate(arquivo, 1):
+            cabecalho = CABECALHO.match(linha)
+            if cabecalho:
+                mes = int(next(grupo for grupo in cabecalho.groups() if grupo))
+                cabecalhos.add(mes)
+            if mes is None:
+                continue
+            encontrados = COLAB.findall(linha)
+            if not encontrados and ("->" in linha or "→" in linha):
+                coluna = COLUNA_ID.match(linha)
+                encontrados = [coluna[1]] if coluna else []
+            for cid in encontrados:
+                ids[mes].setdefault(int(cid), []).append(numero)
+    if cabecalhos != set(MESES) or 634 not in ids[10]:
+        raise RuntimeError("formato de comparacao.txt sem as tres competencias ou sem 634 na 10")
+    return ids
+
+
+def medir(mes, ids):
+    fabrica = regua_cct.get_motor_cct
+    recalcular = fechamento.recalcular_fechamento_mes
+    motores = {cid: [] for cid in ids}
+
+    def colher(colaborador, competencia, **kwargs):
+        chamador = sys._getframe(1)
+        motor = fabrica(colaborador, competencia, **kwargs)
+        if chamador.f_code.co_filename != recalcular.__code__.co_filename:
+            return motor
+        dados = chamador.f_locals
+        if chamador.f_code.co_name == "_montar_motor":
+            esc = dados["esc"]
+            contexto = dict(vinculo=esc.pk, inicio=competencia.isoformat(),
+                            fim=dados["fatia_fim"].isoformat())
+        elif chamador.f_code is recalcular.__code__ and "_dias_orfaos" in dados:
+            contexto = dict(vinculo=None, dias_orfaos=[d.isoformat() for d in dados["_dias_orfaos"]])
+        else:
+            return motor
+        motores[colaborador.pk].append(dict(
+            classe=type(motor).__name__,
+            chamada=f"app/ponto/services/fechamento.py:{chamador.f_lineno}",
+            fabrica=f"app/core/regua_cct.py:{fabrica.__code__.co_firstlineno}",
+            seletor=f"app/ponto/motor_calculo_v2.py:{get_motor.__code__.co_firstlineno}",
+            **contexto,
+        ))
+        return motor
+
+    with patch.object(regua_cct, "get_motor_cct", new=colher):
+        leitura = recalcular(
+            mes, ANO, colaborador_ids=sorted(ids), somente_leitura=True,
+            lavrar_dias_pagos=False, retornar_objeto=True, propagar_falha=True,
+        )
+    for cid in sorted(ids):
+        emitir(tipo="classe", mes=mes, colab=cid, linhas_comparacao=ids[cid],
+               motores=motores[cid], situacao="apurado" if motores[cid] else "sem_motor_observado",
+               mensal_retornado=cid in leitura)
+
+
+def main():
+    if connection.settings_dict["HOST"] != "sombra_db" or not connection.get_autocommit():
+        raise RuntimeError("use uma sessao autocommit configurada para sombra_db")
+    ids = alvos()
+    contagens = {mes: len(alvos_mes) for mes, alvos_mes in ids.items()}
+    with transaction.atomic(durable=True):
+        with connection.cursor() as cursor:
+            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+            cursor.execute("SELECT current_database(), current_schema()")
+            banco, schema = cursor.fetchone()
+        if (banco, schema) != ("sombra", "juliani"):
+            raise RuntimeError("banco ou schema fora do alvo sombra/juliani")
+        emitir(tipo="inicio", versao=1, banco=banco, schema=schema, ano=ANO, por_mes=contagens)
+        for mes in MESES:
+            if ids[mes]:
+                medir(mes, ids[mes])
+        transaction.set_rollback(True)
+    emitir(tipo="resumo", por_mes=contagens, total=sum(contagens.values()))
+
+
+main()
+```
+
+## `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/sonda_c5/lanca_drill.sh`
+
+```bash
+#!/bin/bash
+set -uo pipefail
+cd /home/ronald/saas-hasner || exit 1
+D="$PWD/logs/RAMO2-B-EM-TURNO-QUE-CRUZA/sonda_c5"
+antes=/home/ronald/wt-ramo2b-antes-222647
+obra=/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542
+
+SOMBRA_ARVORE="$antes/app" SOMBRA_TRAVA_TIMEOUT=7200 \
+  bash bin/sombra.sh --com-a-sombra RAMO2-B-EM-TURNO-QUE-CRUZA-drill-c5 -- \
+  bash -euo pipefail -c '
+    carimbo=$(sha256sum .sombra_stamp)
+    dia=$(TZ=America/Sao_Paulo date +%F)
+    drill=$(mktemp "$PWD/logs/sombra/ramo2b_c5.XXXXXXXX.py")
+    classe=${drill%.py}.classe.py
+    comparacao=${drill%.py}.comparacao.txt
+    limpar() { rm -f -- "$drill" "$classe" "$comparacao"; }
+    trap limpar EXIT
+
+    cp -- "$3/drill_634.py" "$drill"
+    cp -- "$3/../diff_frota_c4/comparacao.txt" "$comparacao"
+    {
+      printf "CAMINHO_COMPARACAO = \"/sombra/%s\"\n" "${comparacao##*/}"
+      cat -- "$3/classe_por_motor.py"
+    } >"$classe"
+
+    rodar() {
+      SOMBRA_ARVORE="$1/app" bash bin/sombra.sh --rodar "$2" "ramo2b_c5_$3" >"$4" 2>&1
+      /bin/grep -q "^JSONDUMP .*\"tipo\": \"resumo\"" "$4"
+    }
+    rodar "$1" "${drill##*/}" main "$3/main.wrapper"
+    rodar "$2" "${drill##*/}" obra "$3/obra.wrapper"
+    rodar "$2" "${classe##*/}" classe "$3/classe.wrapper"
+
+    test "$carimbo" = "$(sha256sum .sombra_stamp)"
+    test "$dia" = "$(TZ=America/Sao_Paulo date +%F)"
+    for lado in obra classe; do
+      /bin/grep "^lavra_de_prod=OK " "$3/main.wrapper" |
+        cmp - <(/bin/grep "^lavra_de_prod=OK " "$3/$lado.wrapper")
+    done
+  ' bash "$antes" "$obra" "$D" >"$D/par.out" 2>&1 </dev/null
+rc=$?
+printf "rc=par:%s antes=c9e7cf39c obra=4d9fbd6e1 %s\n" "$rc" "$(date +%H:%M:%S)" >"$D/drill.rc"
+exit "$rc"
+```
+
+## 05/12 00:00 · sessao 8493a7657bb6 · RAZAO-DA-SOBRA · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: sessao roda os 13 modulos do recorte | onde: app/manage.py:11
+leis lidas: LEI-AKITA (CLAUDE.md:8), RED-CERTO (bin/codex_pergunta.sh:897), L-037 (app/docs/LEIS.md:85), L-126 (app/docs/LEIS.md:147), Single Source of Truth (app/docs/GLOSSARIO.md:11)
+
+A c24 substitui `lê` por `le` e `marcação` por `marcacao` na docstring do selo do PDF. A comparação byte a byte com `f5e55aa06` confirmou que só essa linha mudou. A declaração `coding: ascii`, as asserções, os nomes dos testes e a lógica foram preservados. A mensagem de commit está em `app/msg_c24.txt`. [Declaração](/home/ronald/wt-codex-razao-da-sobra-220856/app/relatorios/tests/test_pdf_le_o_juiz_do_dia.py:1) · [Correção](/home/ronald/wt-codex-razao-da-sobra-220856/app/relatorios/tests/test_pdf_le_o_juiz_do_dia.py:75) · [Mensagem](/home/ronald/wt-codex-razao-da-sobra-220856/app/msg_c24.txt:1)
+
+**RED e mutante.** Antes da correção, `PYTHONDONTWRITEBYTECODE=1 python3 -c 'import relatorios.tests.test_pdf_le_o_juiz_do_dia'` saiu com rc 1. Na c24, `SourceFileLoader.source_to_code` compilou o arquivo com rc 0. O mutante reintroduziu apenas o `ê` de `lê` em memória, com `coding: ascii` preservado. O carregador saiu com rc 1 e repetiu o mesmo erro da c23, `SyntaxError: 'ascii' codec can't decode byte 0xc3 in position 4386: ordinal not in range(128)`. Essa prova de carregamento é o teste de regressão desta volta. [Linha do mutante](/home/ronald/wt-codex-razao-da-sobra-220856/app/relatorios/tests/test_pdf_le_o_juiz_do_dia.py:75) [nao verificado]
+
+**Comando executado em `app/`**
+
+```bash
+set -euo pipefail
+export PYTHONDONTWRITEBYTECODE=1
+files=$(git diff --name-only --relative 0473b86e3..HEAD)
+while IFS= read -r p; do
+  if [[ $p == *.py ]]; then
+    python3 -c 'import ast,sys; ast.parse(open(sys.argv[1],"rb").read(), filename=sys.argv[1])' "$p"
+    printf 'ast.parse %s rc=0\n' "$p"
+  fi
+  if head -n 2 "$p" | LC_ALL=C grep -aqEi '^[[:blank:]]*#.*coding[:=][[:blank:]]*ascii\b'; then
+    count=$({ LC_ALL=C grep -aoP '[\x80-\xFF]' "$p" || [[ $? -eq 1 ]]; } | wc -l)
+    printf 'grep %s: bytes nao-ASCII=%s\n' "$p" "$count"
+    [[ $count == 0 ]]
+  fi
+done <<< "$files"
+```
+
+**Saída**
+
+```text
+ast.parse core/tests/test_medida_turno_do_par.py rc=0
+ast.parse escala/tests/test_escala_nao_descreve_c5_sem_banco.py rc=0
+ast.parse ponto/services/espelho.py rc=0
+ast.parse ponto/tests/test_e5_evento_mantem_o_gravado.py rc=0
+ast.parse ponto/tests/test_os6_lastro_sem_banco.py rc=0
+ast.parse ponto/tests/test_ramo2_heranca_vao.py rc=0
+ast.parse ponto/tests/test_razao_sobra_c11_sem_banco.py rc=0
+ast.parse relatorios/pdf_espelho.py rc=0
+ast.parse relatorios/tests/test_pdf_le_o_juiz_do_dia.py rc=0
+grep relatorios/tests/test_pdf_le_o_juiz_do_dia.py: bytes nao-ASCII=0
+```
+
+**Recorte Django.** A checagem de entrada do runner saiu com rc 1 e `ModuleNotFoundError: No module named 'django.core'`. A execução dos 13 módulos fica com a sessão, com o resultado [nao verificado]. A certificação segue com o Code e o verificador. [Entrada do runner](/home/ronald/wt-codex-razao-da-sobra-220856/app/manage.py:11) · [Rito de certificação](/home/ronald/wt-codex-razao-da-sobra-220856/bin/codex_pergunta.sh:897)
 
 ## 04/12 23:55 · sessao 62f9595612cf · SUITE-POR-IMPACTO · construtor · origem=Code
 
@@ -304,71 +761,4 @@ leis lidas: LEI-AKITA 5, 8 e 9 (CLAUDE.md:22, CLAUDE.md:29, CLAUDE.md:31), mão 
 
 **Bloqueio 2.** Rodei o classificador com os três caminhos do delta. Ele retornou mão única por `app/ponto/tests/feriado_um_juiz_mutantes.py`. A regra considera o segmento `ponto/`, inclusive nesse caminho de teste. O aval pede pouso próprio de mão dupla. [bin/mao_unica.py:23] [bin/mao_unica.py:199] [bin/mao_unica.py:220] [CLAUDE.md:153] [aval.txt:1]
 
-## 04/12 23:16 · sessao 335a2157e26d · SUITE-POR-IMPACTO · construtor · origem=Code
-
-Entreguei a cura c2 na cópia. O recibo registra falhas de preparação e de rota, preserva os dois jobs de um pouso e distingue o rc remoto do rc devolvido. O TSV registra o escopo executado e o último `Ran` emitido pela VM. O ESTADO conta suites vermelhas com `Ran` e mostra os pedidos sem execução observada em contador próprio. [suite.sh](/home/ronald/wt-codex-suite-por-impacto-224040/bin/suite.sh:263) · [suite_impacto_estado.py](/home/ronald/wt-codex-suite-por-impacto-224040/bin/suite_impacto_estado.py:15) [nao verificado]
-
-Com o selo reforçado e caminhos de fixture remapeados, o HEAD teve **30 falhas em 79 testes** e a cura passou nos **79 testes**. O caso reforçado da pista com mapa `1/2` e `Ran 7` já passava no HEAD. Ele reprovou tanto o mutante que lê a espera quanto o que usa o numerador do mapa. [r.md](/home/ronald/wt-codex-suite-por-impacto-224040/app/r.md:10) · [test_suite_impacto.py](/home/ronald/wt-codex-suite-por-impacto-224040/bin/tests/test_suite_impacto.py:882) [nao verificado]
-
-Os **17 mutantes** saíram com `rc=1` por asserção. Eles suprimiram recibos ou detalhes, gravaram no seco, descartaram o primeiro job, adulteraram o escopo ou o motivo, trocaram a ordem ou a fonte do `Ran`, ou alteraram a contagem do ESTADO. As alterações exatas e as asserções estão no relatório. [r.md](/home/ronald/wt-codex-suite-por-impacto-224040/app/r.md:49) [nao verificado]
-
-A mensagem de commit está em [msg_c2.txt](/home/ronald/wt-codex-suite-por-impacto-224040/app/msg_c2.txt:1). A certificação cabe ao Code e ao opus verificador. Suite real e efeito em produção [nao verificado]. [r.md](/home/ronald/wt-codex-suite-por-impacto-224040/app/r.md:51) [nao verificado]
-
-## 04/12 23:13 · sessao 3bcd20e59b68 · CATRACA-SEM-LINHA · construtor · origem=Code
-
-- **C5:** rc **1** antes, com `AttributeError`; rc **0** depois, com o controle verde e o mutante morto por exatamente **1 falha e 0 erros**. O mutante `contagem-c1` troca de **1 para 2** a contagem B1 de `folha/export.py::dias_ferias_com_batida`. [feriado_um_juiz_mutantes.py:663](/home/ronald/wt-codex-catraca-sem-linha-230049/app/ponto/tests/feriado_um_juiz_mutantes.py:663) [r.md:8](/home/ronald/wt-codex-catraca-sem-linha-230049/app/r.md:8)
-- **E3:** o seletor `registro_linha_antiga` agora troca de **1 para 2** a contagem B1 de `ponto/views.py::regularizar_retorno`. Passou de rc **1** por âncora ausente para rc **0**, com **1 falha e 0 erros**. A busca pelos dois roteiros ficou sem referências ao registro antigo. [e3_r3_c12_mutantes.py:32](/home/ronald/wt-codex-catraca-sem-linha-230049/app/chamados/tests/e3_r3_c12_mutantes.py:32) [r.md:9](/home/ronald/wt-codex-catraca-sem-linha-230049/app/r.md:9)
-
-A mensagem de commit está em [msg_c1b.txt:1](/home/ronald/wt-codex-catraca-sem-linha-230049/app/msg_c1b.txt:1). As duas menções em produção seguem pendentes. Suíte inteira e certificação pelo Code e pelo opus verificador [nao verificado]. [r.md:13](/home/ronald/wt-codex-catraca-sem-linha-230049/app/r.md:13) [nao verificado]
-
-## 04/12 23:08 · sessao 1cc957a8ea39 · CATRACA-SEM-LINHA · construtor · origem=Code
-
-A catraca agora congela a contagem AST por `(função, padrão)`. Deslocar ocorrências passa. Uma alta, um par novo ou uma baixa sem registro falham. O censo real confirmou 9 ocorrências em `pareadores` e 121 em `derivacoes_de_dia`. [Catraca](/home/ronald/wt-codex-catraca-sem-linha-230049/app/core/tests/test_medida_turno_do_par.py:559) · [Medição](/home/ronald/wt-codex-catraca-sem-linha-230049/app/r.md:7)
-
-O teste de deslocamento foi o único vermelho na base. Na cura, os **41 testes do módulo passaram**. Os quatro mutantes novos falharam por asserção ao somar posições, fixar a contagem em 1, ignorar a identidade do par ou sobrescrever chamadas repetidas. [RED e recorte](/home/ronald/wt-codex-catraca-sem-linha-230049/app/r.md:11) · [Âncoras dos mutantes](/home/ronald/wt-codex-catraca-sem-linha-230049/app/r.md:20) [nao verificado]
-
-O roteiro avulso `c5_endereco_folha_antigo`, fora do arquivo autorizado, ainda acessa `LINHAS_REGISTRADAS` e retorna `AttributeError`. A suíte inteira fica para a sessão [nao verificado]. [Roteiro C5](/home/ronald/wt-codex-catraca-sem-linha-230049/app/ponto/tests/feriado_um_juiz_mutantes.py:663) · [Mensagem de commit com LEI-AKITA](/home/ronald/wt-codex-catraca-sem-linha-230049/app/msg_c1.txt:4) [nao verificado]
-
-## 04/12 23:03 · sessao be89860249ee · SUITE-POR-IMPACTO · verificador · origem=Code
-
-RESUMO: bloqueia 3 | proximo: cobrir as saídas sem recibo, fechar o recorte final e corrigir a contagem do ESTADO | onde: bin/suite.sh:871, bin/suite.sh:339, bin/suite_impacto_estado.py:78  
-leis lidas: SUITE-IMPACTO-EFEITO-0412-2235 em `app/docs/PROMPTS.md:3515`, SUITE-POR-IMPACTO-JA-0412-0720 em `app/docs/PROMPTS.md:3471`, TRES-B-0312-2400 em `app/docs/PROMPTS.md:3453`, L-074 e L-123 em `app/docs/LEIS.md:101,144`. Literal do aval fornecido no pedido. Arquivo literal na cópia [nao verificado].
-
-### 1. Saídas e cobertura do recibo
-
-Adotei como rodada o pedido de execução aceito pela validação de uso, incluindo falha de preparação, recusa da rota e espera sem vez. `--seco` fica fora desse conjunto porque sua saída documentada é a prévia do comando. Com `--volta`, o seco ainda pode executar os selos de host antes de imprimir a prévia. `app/docs/PROMPTS.md:3515`, `bin/suite.sh:23–35,258–280,357–364`, `bin/suite_impacto.py:267–290`.
-
-| Saída | Grava hoje? | Deveria? |
-|---|---|---|
-| `--help` rc 0, `--limpa-montagens` rc 0/1/2 | Não. `bin/suite.sh:97–104,212` | Não. São modos de ajuda e manutenção. `bin/suite.sh:49,97–104,212` |
-| Uso inválido rc 2, incluindo argumentos, flags extras, combinações inválidas de `--volta`, label inválido e inteira sem motivo | Não. `bin/suite.sh:196–214,254–260,289–290,339–354` | Não. A validação rejeita o pedido antes do encaminhamento. `bin/suite.sh:293–300,357–398` |
-| Falha ao ler `LABELS` rc 1, `mktemp` da decisão rc 3, seletor ou selos falham ou voltam sem label rc 1 | Não. `bin/suite.sh:224–225,261–286` | Sim, como pedido interrompido na preparação. `app/docs/PROMPTS.md:3515`, `bin/suite.sh:224–225,261–286` |
-| `--seco` rc 0 | Não. Sai antes dos dois pontos de gravação. `bin/suite.sh:357–368,864–867,989–995` | Não, pelo critério acima. A saída é uma prévia. `bin/suite.sh:29,357–363` |
-| `--dir` sem `app/` rc 1, cópia recusada rc 2, pouso chamado pelo script de outra raiz rc 3 | Não. `bin/suite.sh:394–398,850–856` | Sim, como recusa de um pedido de execução. `app/docs/PROMPTS.md:3515`, `bin/suite.sh:394–398,850–856` |
-| Pista encerra a chamada com êxito, vermelho, outro rc do job, pouso sujo rc 3 ou `ERRO-INFRA` rc 71, inclusive falha na limpeza das provas | Tenta gravar o rc final. O `75` remoto que chega à normalização de recorte/pre-opus sai e é gravado como `1`. `bin/suite.sh:444–449,612–616,824–867` | Sim. A tradução deve preservar a distinção entre a situação remota e o rc devolvido ao chamador se o recibo for usado para medir execução. `app/docs/PROMPTS.md:3515`, `bin/suite.sh:424,844–867` |
-| Pista encaminha à VM, inclusive pedido sem ID com alternativa esgotada | Sem recibo intermediário. A VM grava se atingir seu final. Em pouso, a recusa de fallback cai no final da pista. `bin/suite.sh:433–443,671–690,861–877,991–995` | Um recibo final por chamada. Se o pouso abriu dois jobs em hosts diferentes, só o último fica representado no TSV, pois a nova tentativa zera job e log. `bin/suite.sh:671–687,693–712,864–867` |
-| ACORDA sem execução comprovada rc 71 | Não. Pode passar pelo ramo que marca `_RP_VM` e sair antes da VM. O rc 71 de cópia suja retornado pela própria rota segue o caminho que grava. `bin/suite.sh:433–443,604–607,863–872` | Sim, nos dois casos. `app/docs/PROMPTS.md:3515`, `bin/suite.sh:604–607,869–872` |
-| Preparação da VM falha no env-file ou na montagem rc 1, ou na imagem, nas camadas ou no `mktemp` do rc rc 3 | Não. `bin/suite.sh:874–889,916–922,947–949` | Sim, sem medida de testes. `app/docs/PROMPTS.md:3515`, `bin/suite.sh:366–385` |
-| VM chega ao final, inclusive rc 0, rc diferente de zero, rc 75 da trava e rc 2/3 de `--na-vez` | Tenta gravar o rc recolhido. `--na-vez` é o filho e sai sem gravar por conta própria. `bin/trava_teste.sh:35–42`, `bin/suite.sh:162–184,926–936,984–995` | Sim, uma vez no chamador. Para `75` da trava, a medida fica ausente. `bin/trava_teste.sh:35–42`, `bin/suite.sh:380–385,989–995` |
-
-Mesmo onde a tabela diz “tenta”, `SUITE_RAIZ_VIVA` vazia pula o append, e falha de abertura, lock ou escrita deixa o rc da chamada seguir. Logo, o rc por si só não comprova a presença do recibo. `bin/suite.sh:368–389,864–867,989–995`.
-
-### 2. Raiz, escritor e compatibilidade
-
-- **Raiz.** Com os recursos desta cópia, `--dir` aponta a árvore sob teste e o escritor usa `/home/ronald/saas-hasner/logs/suites.log`. Na rota pista, o chamador coleta o log por SSH e faz o append no próprio host. A unit versionada chama `relato.sh` na viva, que passa essa raiz ao gerador e ao leitor. Um leitor chamado com a raiz da candidata procura o arquivo na candidata. Se alguém chamar `suite.sh` diretamente em outro host, a configuração é um caminho absoluto local. Montagem compartilhada, permissões e publicação efetiva [nao verificado]. `bin/recursos.sh:105–106`, `bin/suite.sh:37–42,199–200,368–371,792–797,864–867`, `bin/hasner-relato.service:12–15`, `bin/relato.sh:22,49`, `bin/gerar_estado.py:323–324`, `bin/suite_impacto_estado.py:36–39,85–89`.
-- **Escritor.** Na cópia, o append operacional encontrado é `_grava_recibo`; o teste escreve também um fixture isolado. O relato histórico cita `trava_teste.sh` como escritor anterior. O `trava_teste.sh` desta cópia só registra o ocupante da trava e executa o comando. As provas temporárias de pista e as capturas da VM alimentam o mesmo TSV operacional. Outros escritores em implantação [nao verificado]. `bin/suite.sh:368–389,445–449,717–719,952–955,989–993`, `bin/tests/test_suite_impacto.py:898–914`, `app/docs/RELATO.md:7500,7503`, `bin/trava_teste.sh:21–42`.
-- **Compatibilidade.** O leitor novo aceita as cinco colunas do contrato anterior e completa a medida com `-`. O leitor antigo exige cinco campos e rejeita a primeira linha nova de nove. Uma linha antiga e uma nova com a mesma chave `(executor, job)` divergem, ainda que as primeiras cinco colunas coincidam. Reproduzi esse caso em memória. O formato histórico descrito no RELATO tem `início, fim, quem, escopo, rc` e não satisfaz o campo `executor` do leitor atual. O conteúdo de linhas já gravadas em produção [nao verificado]. `bin/suite_impacto_estado.py:55–79`, `delta.diff, bin/suite_impacto_estado.py:48–51 na base`, `app/docs/RELATO.md:7503`.
-
-### 3. Escopo, `Ran` e efeito no ESTADO
-
-- **O caso comum distingue os três.** Um `--only` parcial vira `recorte`. Um `--volta` parcial vira `selecao` com a linha `mapa=…`. Quando o seletor devolve `INTEIRA`, o recibo guarda `inteira` com `INTEIRA <- …`. Há uma exceção de registro: se a lista de impacto cobre todos os módulos, o script troca a execução pela inteira padrão, mas o motivo ainda vem de `mapa=…`. O escopo fica `inteira`; o texto omite a razão da troca. `bin/suite.sh:267–286,316–345,372–376`, `bin/tests/test_suite_impacto.py:738–745,851–885`.
-- **Bloqueio da inteira final.** `--volta --motivo 'pre-opus DEMO'` força inteira, e o certificador de pouso na pista confere labels e filtros. A porta direta tem outro caminho. Em uma sonda em memória com o trecho de parsing e guarda, `--seco --motivo 'pre-opus DEMO' --only core` saiu `0` e mostrou apenas `core`. Com `-- -k alheia`, também saiu `0` e mostrou todas as labels mais o filtro, combinação que `_suite_inteira` classifica como `inteira`. Sem `--dir`, `--motivo 'pouso DEMO' --only core` também passa pela guarda e o caminho sem seco segue para a VM. Com `--dir`, o ramo de pouso fora da inteira certificável chama `_rota_vm`. Isso deixa caminho direto para substituir a inteira por recorte. `bin/suite.sh:238–260,267–275,316–363,433–443,848–872,926–936`, `bin/pista_certifica.sh:82–111`, `app/docs/PROMPTS.md:3453,3515`.
-- **`Ran` vem do texto capturado.** O escritor extrai `N` e duração da última linha que casa com `Ran N test(s) in Ts`. Na pista lê o `log` do job após as checagens. Na VM concatena stdout e stderr nessa ordem, então dois resumos em canais diferentes são resolvidos pela ordem dos arquivos, que pode diferir da ordem de emissão. Se a captura cair em `/dev/null` ou a pista rejeitar a prova antes de atribuir `_RP_LOG`, pode sair `-`. `bin/suite.sh:378–385,792–825,952–955,989–991`.
-- **Bloqueio da métrica.** O leitor valida `rc` e o descarta antes da agregação. Em memória, uma janela com um pouso e só um recibo `inteira`, rc `75`, sem `Ran`, publicou `1.00 (1 inteiras / 1 pousos), testes: nao sei`. O fixture atual de rc 75 é `recorte`, categoria que a métrica já ignora. Ao completar a cobertura dos recibos, o ESTADO precisa distinguir pedido sem execução de suite observada e continuar contando as vermelhas que efetivamente rodaram. `bin/suite_impacto_estado.py:15–33,65–81`, `bin/tests/test_suite_impacto.py:922–935`, `bin/trava_teste.sh:35–42`.
-
-### 4. Concorrência e RED
-
-- **Concorrência.** Pista e VM que abrem o mesmo arquivo pelo escritor atual não intercalam suas linhas. O `printf` roda sob `flock -x` no descritor de append, e o leitor novo usa `LOCK_SH` durante a leitura. Isso depende de ambos abrirem o mesmo inode e seguirem o lock. O comportamento no filesystem da implantação [nao verificado]. `bin/suite.sh:368–389,864–867,989–995`, `bin/suite_impacto_estado.py:55–58`.
-- **RED.** O placar fornecido mostra cura `0`, base `1` e os três mutantes `1`. As edições exatas dos mutantes [nao verificado]. Os asserts cobrem VM vermelha com `Ran`, inteira por template e pista3 verde com seleção. Um mutante que só grave pista em `rc=0` e VM em `rc=0/1` preservaria esses três casos, mas perderia `71` e `75`. Outro poderia usar o numerador do mapa como `Ran` só na pista e passar no golden, pois lá ambos são `1`. Para distingui-los, o caso de pista deve apresentar, por exemplo, mapa `1/2`, `espera` com cabeçalho, imagem e `oom=0` sem linha `Ran`, e `log` com `Ran 7 tests in 0.123s`, exigindo `7` no TSV. Isso testa a origem da medida além do valor coincidente. `red_placar.txt:1–2` (anexo), `bin/tests/test_suite_impacto.py:840–885,922–935`, `bin/suite.sh:785–789,815–825`.
-
-_10504 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10508 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
