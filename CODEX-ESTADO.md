@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 10:42** · publicado em **05/12/2026 10:47** (UTC-3)
+> Ultima resposta processada: **05/12/2026 10:57** · publicado em **05/12/2026 11:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 10:57 · sessao 6255978f8f3e · UI-RESCISAO · construtor · origem=Code
+
+**c1r.** O `patch.dict(sys.modules)` ficava preso ao cleanup do teste e provocava o erro de serialização. Com a asserção comum, a unidade falhou em c1p com `7.25 is not None : rubrica=total_trabalhadas` e passou em c1q. Os subtestes agora aparecem como `[drawer]` e `[PDF]`. O drawer exige `—` em trabalhadas e extras. O PDF exige `—` em trabalhadas e a ausência dos indicadores de extras. [Teste unitário](/home/ronald/wt-codex-ui-rescisao-001531/app/relatorios/tests/test_lavratura_parcial.py:96) · [Testes de apresentação](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/tests/test_rescisao.py:236) [nao verificado]
+
+**c1s.** O drawer lê o saldo gravado do fechamento aprovado ou exportado mais recente do colaborador. Exibe `Saldo em DD/MM/AAAA` com o fim da competência pelo corte da empresa, preserva o zero gravado e mostra `sem fechamento` quando falta um fechamento elegível. As horas da janela continuam vindo do espelho. [Leitura](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/services/rescisao.py:87) · [Template](/home/ronald/wt-codex-ui-rescisao-001531/app/templates/folha/_rescisao_posicao.html:38)
+
+**RED-CERTO.** Seis testes unitários passaram. MQ remove o `resumo.update` e morreu na unidade. MP troca o travessão do PDF por `0h`, e MV troca o saldo gravado pelo saldo do resumo. Ambos foram detectados nas sondas locais. MT troca cada travessão do drawer por `0,00 h`, ML omite o rótulo com a data, MA troca `sem fechamento` por zero e MZ trata zero gravado como ausência. A suíte Django em paralelo e os mutantes de template ficaram **[nao verificado]** para certificação pelo Code e pelo opus. [Tabela RED-CERTO](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:10) [nao verificado]
+
+Entregues [msg_c1r.txt](/home/ronald/wt-codex-ui-rescisao-001531/app/msg_c1r.txt), [msg_c1s.txt](/home/ronald/wt-codex-ui-rescisao-001531/app/msg_c1s.txt) e [r.md](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md).
+
+## 05/12 10:56 · sessao a79d39ca3676 · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
+
+A c5 grava e lê o orçamento por `nome:empresa`. A reconstrução em segundos inteiros dos carimbos do anexo gerou **880 s, 254 s e 50 s** para as empresas 2, 3 e 4. [crons_duracao.json](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/config/crons_duracao.json:63) · [Conta e censo](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:8)
+
+Na grade da cópia, o **B6 acusou 10 colisões** para o opus reencaixar. O B6.2 passou, e o selo 0627 passou com **590 s** entre os fins modelados para o teto de **900 s**. Os métodos rodaram com `unittest`. Suíte Django completa [nao verificado]. [Colisões](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:31) · [Execução](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:56) [nao verificado]
+
+O teste novo falhou na c4 porque o agrupamento por nome misturava as empresas e passou na c5. O mesmo teste derrubou os dois mutantes em memória: agrupar o placar só por nome e consultar o orçamento só por nome. A evidência segue para certificação pelo Code e pelo opus. [RED-CERTO](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:50) · [msg_c5.txt](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/msg_c5.txt:1) [nao verificado]
+
+## 05/12 10:56 · sessao 8c334e91ceae · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+Implementei as duas correções da c17 na cópia.
+
+- O detector consulta a lavra pelo mesmo dia canônico que o gate de fechamento. No RED, a entrada de hoje deixa aberta a cobrança com `CSF_MARCO_PENDENTE` na FK de ontem. [Detector](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/ponto/management/commands/detectar_ausencias.py:407)
+- O cartório inclui na passada síncrona a cobrança cujo dia vem só da FK. No RED, com os quatro marcos casados após o teto, a lavra precede a baixa por `transicionar_com_pauta`. [Cartório](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/ponto/services/cartorio.py:150) · [Teste](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/ponto/tests/test_e4b_c5_sem_banco.py:985) [nao verificado]
+
+Os dois REDs falharam em c16 pelo motivo esperado e passaram na cópia. O mutante do detector volta a passar a data do JSON ao lastro. O do cartório volta a excluir o chamado cujo dia existe só na FK. Cada mutante morreu pela mesma asserção do RED correspondente. [Tabela RED-CERTO](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:8)
+
+Verificação local em memória com **99 testes verdes, 44/44 mutantes mortos e 35 testes da catraca verdes**. A catraca mediu 9 pareadores e 80 derivações, com os mesmos endereços registrados. Suite inteira, ORM real e produção **[nao verificado]**. A certificação fica com o Code e o opus verificador. [Verificação local](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:22) [nao verificado]
+
+Entregues [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:1), com o censo de leitores, e [msg_c17.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c17.txt:1), com a linha `LEI-AKITA`.
 
 ## 05/12 10:42 · sessao d2f6fa451461 · E4B-SCA-25-COBRANCA-INDEVIDA · verificador · origem=Code
 
@@ -420,80 +451,4 @@ A VM grava `sem prova` quando falta testemunha, inclusive se a régua mudar na f
 
 **Aceite pendente.** Inteira verde e primeiro recibo em volta real [nao verificado]. A sessão colhe o aceite, e a certificação cabe ao Code e ao opus verificador. [r.md](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:56) · [msg_c19.txt](/home/ronald/wt-codex-suite-por-impacto-231722/app/msg_c19.txt:1) [nao verificado]
 
-## 05/12 08:35 · sessao 25243e2cbe78 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: rodar RED-CERTO e inteira com Django | onde: [manage.py:11](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/manage.py:11)
-
-Os itens 2 e 3 tinham a mesma causa. A guarda de conversa vetava o fecho comum da órfã e dos chamados FIO-DUP. A correção ficou no juiz existente. Para o chamado comum, a guarda exige uma disputa aberta e uma resposta redirecionada para outra cobrança viva. O lote passou a usar o memo de `chamados/juizes.py` para selecionar o cache pela estampa. [ponto/supra_juiz.py:706](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/ponto/supra_juiz.py:706)
-
-**48 testes sem Django passaram.** O selo AST falhou na c12c pelo chamador extra da estampa e passou na c12d, em memória. Os mutantes desta volta repõem a chamada direta à estampa ou restauram a lista ampla no fecho comum. A execução ORM e os tetos estão [nao verificado]. [r.md:37](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:37) [nao verificado]
-
-Entregues os sete REDs de base, os mutantes e os comandos da sessão em [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md) e a linha LEI-AKITA em [msg_c12d.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c12d.txt:2).
-
-## 05/12 08:26 · sessao 1ef2f3735200 · UI-RESCISAO · construtor · origem=Code
-
-Apliquei as três correções do c1n na cópia do hash `566e62302` e entreguei o [resumo com o censo de leitores](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:1) e a [mensagem LEI-AKITA](/home/ronald/wt-codex-ui-rescisao-001531/app/msg_c1n.txt:4). O dia civil chega à grade e ao turno vivo. O Card 4 leva o instante validado até a geração do PDF livre, inclusive no lote. O turno vivo consulta `batidas_apuraveis`, e o fechamento com apenas ajuste mensal publica `sem_lavratura` no drawer e no PDF. [Resumo das correções](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:4)
-
-**Mutantes para `red_c1n`**
-
-1. **M1** — tornar a conversão do dia incondicional no coletor. Os testes de relógio devem acusar a segunda conversão. [Mutante e testes](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:17) [nao verificado]
-2. **M2** — restaurar a consulta manual no carregador do turno vivo. O teste deve encontrar no pareador a marca recusada pela porta por PK. [Mutante e teste](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:18) [nao verificado]
-3. **M3** — voltar a detectar lavratura a partir de qualquer linha mensal. O ajuste isolado deve fazer o teste receber `sem apuracao ainda` onde espera `sem_lavratura`. [Mutante e teste](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:19) [nao verificado]
-
-A execução sem Django registrou **`Ran 51 tests` · `OK`**. A suíte solicitada parou no import de `django.core`, antes de iniciar os testes. A execução integrada dos REDs e a certificação pelo Code e pelo opus ficam **[nao verificado]**. [Comandos e resultados](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:36) [nao verificado]
-
-## 05/12 08:18 · sessao 3519c1796324 · SUITE-POR-IMPACTO · verificador · origem=Code
-
-RESUMO: bloqueia 5 | proximo: preservar o lançamento da VM, comprovar o escopo, corrigir o append, fechar o RED e colher a inteira verde e a volta real | onde: bin/suite_impacto_recibo.py:213
-leis lidas: SUITE-IMPACTO-ESCOPO-0512-0105 (aval literal do enunciado), SUITE-IMPACTO-EFEITO-0412-2235 (app/docs/PROMPTS.md:3515), LEI-AKITA (CLAUDE.md:8), L-126 (.claude/skills/codex-e-agentes/SKILL.md:41), RED-CERTO e WRAPPER-JA-2811-1840 (bin/codex_pergunta.sh:897), JUIZ-FECHADA (bin/codex_pergunta.sh:293), CONTRATO-DE-INSTRUMENTO (app/docs/RELATO.md:756).
-
-A cópia segue o modo `git archive` do verificador. Os cinco blobs locais conferem com os hashes do delta anexado. A comparação com `main` usa o delta fornecido e a igualdade entre `main:bin/suite.sh` e a base relatada em `c18_r.md`. O `git show main:bin/suite.sh` independente ficou [nao verificado]. (`bin/codex_pergunta.sh:34`)
-
-### 1. Comportamento — bloqueio 1
-
-O delta preserva o parse, as guardas e suas mensagens, inclusive a aceitação de `pre-opus` com `--only` e extras permitidos. Preserva a escolha pista/VM, o `pede`, o certificador, o comando da trava, o `docker run`, o argv do Django e os descritores de stdout/stderr do filho. O rc explícito continua vindo de `_rp` na pista e do rc recolhido do processo na VM. (`bin/suite.sh:195`, `bin/suite.sh:223`, `bin/suite.sh:237`, `bin/suite.sh:255`, `bin/suite.sh:331`, `bin/suite.sh:602`, `bin/suite.sh:721`, `bin/suite.sh:849`, `bin/suite.sh:886`, `bin/suite.sh:949`, `bin/suite.sh:998`)
-
-- **`LABELS`, `EXIT` e ambiente.** A c18 usa `exit 1` direto com a mensagem `bin/regua.sh sem LABELS= -- a fonte unica das labels nao respondeu`. Em memória, a guarda devolveu 1 e um `EXIT` herdado recebeu 1 e pôde devolver seu próprio 23. O `EXIT` de limpeza das provas do pouso já constava do caminho anterior. A c18 conserva `SUITE_RAIZ_VIVA` exportada para o filho, inclusive vazia. Um `unset` no topo faria o filho enxergar a variável como ausente. (`bin/suite.sh:36`, `bin/suite.sh:223`, `bin/suite.sh:459`, `bin/suite.sh:740`, `bin/suite.sh:1020`, `bin/recursos.sh:106`, `bin/tests/test_suite_impacto.py:1393`, `bin/tests/test_suite_impacto.py:1483`)
-- **Diferenças observáveis.** A pista retém job, SHA, status, log e a primeira tentativa, relê a régua pelo SHA e espera pelo escritor antes de devolver o rc, inclusive quando a limpeza falha após um aceite. O escritor pode acrescentar diagnóstico ao stderr da porta. Na VM, a expansão do comando passou para o shell pai e um `grep` síncrono, sem prazo, passou a anteceder o nascimento do filho. A fila e o repasse de `TERM`/`INT`/`HUP` ao filho existente conservam a lógica anterior. Em sonda com pipe anônimo, um `TERM` chegou durante a leitura e o lançamento ficou esperando a régua liberar. Esse atraso novo ocorre **antes** da trava. (`bin/suite.sh:410`, `bin/suite.sh:418`, `bin/suite.sh:451`, `bin/suite.sh:693`, `bin/suite.sh:720`, `bin/suite.sh:949`, `bin/suite.sh:965`, `bin/suite.sh:973`, `bin/suite.sh:1012`, `bin/tests/test_suite_impacto.py:1529`)
-
-### 2. Honestidade — bloqueio 2
-
-**Pista.** O escopo vem de `AMBIENTE argv=` único e representável, com job e SHA vinculados ao pedido e `LABELS` do SHA executado. `inteira` exige ainda `Ran` único e positivo, `Found − podados = Ran`, veredito compatível depois do resumo e rc local/remoto coerentes. Recorte e seleção só recebem contagem quando há `Ran` válido e conclusão compatível. Rc remoto 3 ou 75 descarta a medida. Uma volta cujo recorte omita `test_ambiente_do_run` pode terminar corretamente e ficar sem escopo e contagem comprovados. Esse teste é o emissor da testemunha e está fora da lista de selos globais. (`bin/suite.sh:437`, `bin/suite_impacto_recibo.py:101`, `bin/suite_impacto_recibo.py:124`, `bin/suite_impacto_recibo.py:145`, `app/core/tests/test_ambiente_do_run.py:43`, `app/core/tests/test_ambiente_do_run.py:52`, `bin/selos_globais_da_volta.txt:1`, `bin/suite_impacto.py:256`)
-
-**VM.** Quantidade e duração ficam `-`. Com rc 0, o TSV ainda pode afirmar `inteira` pelo argv entregue à trava e pela régua lida antes do lançamento. Em memória, `demo --noinput`, régua `demo`, rc 0 e log vazio produziram `inteira`, com `Ran nao medido`. Há também um caminho de divergência durante a fila: se a régua da candidata passar de `demo` a `demo novo` e a árvore continuar `copia-suja`, a conferência sob a trava pode aceitar a mesma marca `|copia-suja`. O Django recebe `demo` e o recibo julga pela régua antiga. O ESTADO exclui essa linha da contagem. Ocorrência em rodada real [nao verificado]. (`bin/suite.sh:144`, `bin/suite.sh:167`, `bin/suite.sh:962`, `bin/suite_impacto_recibo.py:91`, `bin/suite_impacto_recibo.py:222`)
-
-### 3. Um arquivo e prazo — bloqueio 3
-
-O escritor só pede o `logs/suites.log` existente na raiz viva, sem `O_CREAT` e sem arquivo alternativo na falha. O `.porque` continua sendo a saída do seletor. A janela **entre a última conferência e `os.write`** sobreviveu. Simulei em memória a troca de `logs/` dentro da chamada de escrita. A linha foi para o inode deslocado, o arquivo no caminho canônico ficou intacto e o escritor terminou sem diagnóstico. O selo atual troca a pasta durante o `open`, antes da última conferência. A existência prévia do log na viva está [nao verificado]. (`bin/recursos.sh:106`, `bin/suite.sh:260`, `bin/suite_impacto_recibo.py:190`, `bin/suite_impacto_recibo.py:213`, `bin/tests/test_suite_impacto.py:1718`)
-
-O alarme de 1 s começa depois das aberturas e cobre `flock` e `os.write`. Uma escrita parcial pode deixar bytes no fim do arquivo. O próprio selo exige que o prefixo de uma escrita curta permaneça. Em memória, disparar o handler após gravar o prefixo preservou os bytes e emitiu `prazo vencido`. O leitor rejeita essa cauda marcada. Um `SIGALRM` real durante a syscall está [nao verificado]. O delta acrescenta zero `try/except`. (`bin/suite_impacto_recibo.py:68`, `bin/suite_impacto_recibo.py:202`, `bin/suite_impacto_recibo.py:218`, `bin/tests/test_suite_impacto.py:1512`, `bin/tests/test_suite_impacto.py:1791`)
-
-### 4. RED-CERTO — bloqueio 4
-
-O anexo relata 139 testes verdes na c18 e 125 falhas de asserção na base. A reexecução integral está [nao verificado]. Pelo código, o teste do `EXIT` herdado e o da régua de lançamento chegam à asserção do recibo que falta na base, segundo o anexo. Em memória, confirmei que retirar a recusa de `LABELS` ausentes no SHA muda `sem prova` para `recorte` com contagem. O selo novo exige exatamente `sem prova` e `n=-`. (`bin/codex_pergunta.sh:897`, `bin/tests/test_suite_impacto.py:915`, `bin/tests/test_suite_impacto.py:1037`, `bin/tests/test_suite_impacto.py:1483`, `bin/suite_impacto_recibo.py:142`)
-
-**Mutante que passa.** Retirar `info.st_nlink == 1` conserva as asserções de `test_recibo_append_relativo_unico_sem_reverter_escrita_curta` e de `test_recibo_troca_de_logs_antes_do_open_relativo_recusa_sem_write`. Reproduzi essas condições em memória. Com dois nomes para o mesmo inode, o original recusou e o mutante escreveu. O único caso de hardlink do selo força rc 7 no seletor e sai antes de chamar o escritor. A troca após a última conferência também fica fora do teste atual. (`bin/suite_impacto_recibo.py:213`, `bin/tests/test_suite_impacto.py:1343`, `bin/tests/test_suite_impacto.py:1718`, `bin/tests/test_suite_impacto.py:1791`)
-
-### 5. Pétrea
-
-**Passa nos deltas fornecidos.** Apliquei `fechada()` aos cinco caminhos e aos textos da cópia. Todos livres. O delta do teste também fica livre pela regra que examina os nomes nos dois lados. `test_suite_rota_pista.sh` está fora dos dois deltas. O selo é pétreo porque nomeia `pista_certifica.sh`. A leitura independente dos blobs anteriores está [nao verificado]. (`bin/codex_pergunta.sh:293`, `bin/codex_pergunta.sh:347`, `bin/tests/test_suite_impacto.py:1`, `bin/tests/test_suite_rota_pista.sh:15`)
-
-### 6. Quem mais lê
-
-O ESTADO lê por LF e delega a `Recibo.ler`. O legado `fim/executor/job/escopo/rc` conserva o escopo e deixa a contagem desconhecida, inclusive sem LF final. Os históricos de 9 ou 11 campos completos e o novo `v1:` passam pelo leitor, que exige prova para contabilizar a medida. O outro formato de cinco campos documentado na OTIMIZA-1, `inicio/fim/quem/escopo/rc`, é rejeitado pela c18 e já era rejeitado pelo leitor da base no delta fornecido. Sua presença no log real está [nao verificado]. (`bin/suite_impacto_estado.py:42`, `bin/suite_impacto_estado.py:53`, `bin/suite_impacto_recibo.py:68`, `app/docs/RELATO.md:7503`)
-
-`gerar_estado.py` publica `linha()` diretamente. `volta_intermediaria.sh` consome o rc da porta e o próprio `.porque`. `test_ambiente_do_run.py` produz job, SHA e argv no log do run. Esses três consumidores conservam suas interfaces. (`bin/gerar_estado.py:323`, `bin/gerar_estado.py:402`, `bin/volta_intermediaria.sh:39`, `bin/volta_intermediaria.sh:53`, `app/core/tests/test_ambiente_do_run.py:30`, `app/core/tests/test_ambiente_do_run.py:52`)
-
-### 7. Cura do ver_c17
-
-Dos seis pontos, **quatro curas específicas** chegaram à origem. `_VM_ETAPA` ficou local, a releitura da régua da VM depois do run saiu, o mutante de `LABELS` ausentes passou a ter um selo dirigido e `v1:` elimina a ambiguidade do prefixo de cinco campos para linhas novas. **Sobrevivem dois pontos do laudo anterior:** a janela entre conferência e escrita e o aceite pendente. A fotografia anterior à fila ainda deixa o problema de escopo descrito no item 2. (`bin/suite.sh:963`, `bin/suite.sh:1004`, `bin/suite_impacto_recibo.py:65`, `bin/suite_impacto_recibo.py:213`, `bin/tests/test_suite_impacto.py:915`, `bin/tests/test_suite_impacto.py:994`, `app/docs/PROMPTS.md:3515`)
-
-Se `INT`, `TERM` ou `KILL` encerrarem a porta antes do fechamento, fica **sem linha**, sem escopo ou `Ran` inventados. Depois da instalação dos traps, `INT` e `TERM` podem ficar na fila e a porta ainda lançar o filho. Matar a porta depois de um aceite remoto pode deixar a rodada sem recibo. O selo cobre `TERM` na preparação da VM e durante `pede`. Interrupções reais [nao verificado]. (`bin/suite.sh:447`, `bin/suite.sh:725`, `bin/suite.sh:969`, `bin/suite.sh:1004`, `bin/suite.sh:1012`, `bin/tests/test_suite_impacto.py:1220`, `bin/tests/test_suite_impacto.py:1233`)
-
-### 8. Inteira c18 — bloqueio 5, aceite
-
-Pelo dado fornecido, `1205075344_ce1f1176` rodou pela porta de `main` e terminou com `Ran 18983`, `FAILED (errors=15)` e zero falhas de asserção. **Nenhum dos 15 erros é atribuível ao delta pelo caminho verificado.** O delta tem zero arquivos em `app/` e o escritor da pista entra após a coleta. Reproduzi na cópia o `CronNaoCabe` da sombra. Os 5.188 s exigem início às 03:56, antes do piso de 04:05, e a marca venceu em 04/12. Os tracebacks individuais estão [nao verificado]. (`app/config/crons_duracao.json:78`, `app/config/crons.py:182`, `app/config/crons.py:266`, `app/core/tests/marca_cron15.py:27`, `app/core/tests/marca_cron15.py:55`, `bin/suite.sh:849`, `bin/suite.sh:889`)
-
-Com a porta c18, o job **poderia** gerar `inteira`, rc `1`, `n=18983`, como no caso sintético conferido. Isso exige job e SHA vinculados, argv cobrindo a régua, `Found − podados = 18983`, `FAILED` depois do `Ran` e append concluído. O resumo raspado não traz a prova bruta nem a linha efetiva. Esses itens e o primeiro efeito em volta real estão [nao verificado]. A inteira verde exigida pelo aval segue pendente. (`bin/suite_impacto_recibo.py:124`, `bin/suite_impacto_recibo.py:145`, `bin/suite_impacto_recibo.py:218`, `bin/tests/test_suite_impacto.py:944`, `app/docs/PROMPTS.md:3515`)
-
-_10627 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10630 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
