@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 19:20** · publicado em **05/12/2026 19:22** (UTC-3)
+> Ultima resposta processada: **05/12/2026 19:24** · publicado em **05/12/2026 19:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 19:24 · sessao faa25249e72f · UI-RESCISAO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code executar RED, mutantes, smoke, CHECK-DE-TELA e inteira, depois opus final novo | onde: app/core/tests/test_smoke_clique_rescisao.py:108  
+leis lidas: LEI-AKITA 1, 2, 5 e 9 (`CLAUDE.md:11`, `CLAUDE.md:14`, `CLAUDE.md:22`, `CLAUDE.md:31`), L-095, L-123 e L-126 (`app/docs/LEIS.md:113`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:147`).
+
+**Arquivos tocados**
+
+- `app/relatorios/cartao_pela_celula.py:337` publica **sem lavratura** na origem. A expressão já existe no vocabulário da casa e preserva a distinção de **sem apuracao ainda**. A posição e o PDF exibem o valor publicado. `app/relatorios/management/commands/diff_extrato_parcial.py:122`, `app/templates/folha/_rescisao_posicao.html:25`, `app/relatorios/pdf_espelho.py:541`.
+- `app/core/tests/test_smoke_clique_rescisao.py:87` congela o relógio e cobre o clique em Rescisão, a seleção da fixture pelo nome na lista, o saldo gravado de `-6,75 h` e a abertura do histórico com a emissão da fixture. A seleção pela lista mantém o percurso em GET. O formulário de busca existente usa POST. `app/core/tests/test_smoke_clique_rescisao.py:43`, `app/core/tests/test_smoke_clique_rescisao.py:119`, `app/core/tests/test_smoke_clique_rescisao.py:141`, `app/templates/folha/_rescisao_drawer.html:5`.
+- `app/folha/tests/test_rescisao.py:233` confere o rótulo visível no drawer e no texto extraído do PDF. `app/relatorios/tests/test_lavratura_parcial.py:75` confere o valor publicado pela autoridade. A mensagem está em `app/msg_c1y.txt:1`, com `LEI-AKITA` na linha 13.
+
+**RED e mutantes**
+
+- `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v relatorios.tests.test_lavratura_parcial` teve duas falhas na base pelo motivo esperado: `sem_lavratura` em vez de `sem lavratura`. Com a cura, os seis testes passaram. Restaurar `_fonte = 'sem_lavratura'` em memória reproduziu as duas falhas. `app/relatorios/tests/test_lavratura_parcial.py:80`, `app/relatorios/tests/test_lavratura_parcial.py:96`, `app/relatorios/cartao_pela_celula.py:337`.
+- Para o smoke, remover o filtro de status em `saldo_banco_da_rescisao` deve fazer aparecer `32,25 h` do fechamento aberto em vez de `-6,75 h` do aprovado. Remover o link **Emissões deste colaborador** deve fazer o smoke falhar ao iniciar a abertura do histórico. Restaurar o rótulo cru deve falhar nas verificações da posição e do PDF. `app/folha/services/rescisao.py:74`, `app/core/tests/test_smoke_clique_rescisao.py:99`, `app/core/tests/test_smoke_clique_rescisao.py:70`, `app/core/tests/test_smoke_clique_rescisao.py:141`, `app/templates/folha/_rescisao_posicao.html:3`, `app/folha/tests/test_rescisao.py:239`.
+- A tentativa local do teste integrado e do smoke parou na importação do Django. RED e mutantes integrados, smoke Chromium, CHECK-DE-TELA 10×200, inteira e opus final desta volta seguem `[nao verificado]`. `app/folha/tests/test_rescisao.py:7`, `app/core/tests/test_smoke_clique_rescisao.py:8`, `app/folha/tests/test_rescisao.py:795`.
+
+**Quem mais lê**
+
+- Além da posição e do PDF, o censo confirmou a ficha, a API e a porta de medição do export. A leitura do saldo gravado também chega ao PDF pela mesma função usada na posição. `app/colaboradores/services/ficha.py:211`, `app/api/views.py:1655`, `app/folha/porta_export.py:269`, `app/folha/services/rescisao.py:125`, `app/relatorios/pdf_espelho.py:795`.
 
 ## 05/12 19:20 · sessao 7cac7fdcd166 · BECO-FIO-FECHADO-CELULA-ABERTA · sonda · origem=Code
 
@@ -1243,12 +1264,4 @@ A margem civil da obra conflita com o recálculo pelos dias julgados na main. Um
 
 Quatro testes do mensal passaram sem banco com o dublê ajustado em memória para aceitar `select_related`. O mutante da contagem bruta falhou com `2 != 1`, e o mutante sem publicação da Pauta DP falhou com `0 != 1`. A execução direta continua bloqueada pelo dublê fora dos nove arquivos. [ponto/services/fechamento.py:812] [ponto/tests/test_razao_sobra_fechamento.py:79] [ponto/tests/test_razao_sobra_fechamento.py:124] [ponto/tests/test_razao_sobra_fechamento.py:155] [nao verificado]
 
-## 05/12 18:35 · sessao 9f5ed4588a98 · - · - · origem=Ronald (tmux)
-
-O calendário pode reaplicar a leitura das sobras e do resumo do espelho preservando o corte inclusivo `ate=agora` da main. O mesmo corte alimenta o D4. `colaboradores/services/calendario.py:345`, `ponto/status_dia.py:273`, `ponto/services/espelho.py:375`.
-
-A grade pode reutilizar os vínculos e as células da carga e consultar o juiz histórico com as atas fornecidas. O recorte das batidas antes do pareamento, exigido pelo selo antigo, é incompatível com o histórico completo e o recorte posterior da main. `escala/utils.py:1418`, `escala/utils.py:1696`, `ponto/turnos.py:3010`, `ponto/tests/test_razao_sobra_c11_sem_banco.py:114`.
-
-O teste de carga histórica da main passou sem banco. Os dois testes C11 selecionados pararam na base por assinaturas ausentes, antes de avaliar a regra. `chamados/tests/test_e3_c8b_sem_banco.py:528`, `ponto/tests/test_razao_sobra_c11_sem_banco.py:108`, `ponto/tests/test_razao_sobra_c11_sem_banco.py:140`.
-
-_10734 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10735 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
