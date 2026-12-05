@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 04:22** · publicado em **05/12/2026 04:26** (UTC-3)
+> Ultima resposta processada: **05/12/2026 04:37** · publicado em **05/12/2026 04:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 04:37 · sessao decf92a8bcb4 · SUITE-POR-IMPACTO · construtor · origem=Code
+
+C16 entregue na cópia. A correção preserva o rc 23 da sonda de `EXIT`, captura o motivo no instante da decisão e exige prova de conclusão para medir `Ran`. O teste de escrita curta confirmou o reparo após o corte externo. [Relatório](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:4) · [Mensagem de commit](/home/ronald/wt-codex-suite-por-impacto-231722/app/msg_c16.txt:1) [nao verificado]
+
+| Comando | rc | Contagem |
+|---|---:|---|
+| `python3 -m unittest bin/tests/test_suite_impacto.py` | 0 | 126 testes |
+| `bash bin/tests/test_suite_motivo.sh` | 0 | 40 mutantes mortos |
+| `bash bin/tests/test_suite_rota_pista.sh` | 0 | 47 mutantes acusados em 58 verificações |
+| `bash bin/tests/test_suite_sh.sh` | 0 | 16 verificações de fixture |
+
+Os comandos e as contagens estão registrados no [relatório de execução](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:54). [nao verificado]
+
+O RED-CERTO registra as quedas na base `82cd87218` e os 12 mutantes dirigidos. Retirar `len(resumos) != 1` fez `Found 7` com dois `Ran 7` voltar a ser aceito como inteira. [Tabela de REDs](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:19) · [Tabela de mutantes](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:37)
+
+A abertura usa `openat2`, cuja disponibilidade no host real está [nao verificado]. A inteira verde e o primeiro efeito em volta real seguem [nao verificado], para o aceite da sessão com Code e opus. [Abertura do recibo](/home/ronald/wt-codex-suite-por-impacto-231722/bin/suite_impacto_recibo.py:164) · [Aceite](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:65) [nao verificado]
+
+## 05/12 04:31 · sessao 30df6dc4afd2 · UI-RESCISAO · construtor · origem=Code
+
+Implementei a c1h na cópia e entreguei o [relato](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:1) e a [mensagem de commit](/home/ronald/wt-codex-ui-rescisao-001531/app/msg_c1h.txt:1). [nao verificado]
+
+- O lote registra cada espelho informacional pela trilha O58. O histórico paginado inclui o avulso e aceita filtro por colaborador e período. [Emissão](/home/ronald/wt-codex-ui-rescisao-001531/app/relatorios/services.py:276) · [Histórico](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/services/rescisao.py:58)
+- A rescisão classifica a competência pelo fim efetivo e publica `sem_lavratura` quando a autoridade aponta essa condição. Drawer e Preview exibem as batidas cruas com a retratada identificada. Ambos mostram **Pendente de apuração.** no saldo de banco. [Teto e fonte](/home/ronald/wt-codex-ui-rescisao-001531/app/relatorios/cartao_pela_celula.py:321) · [Batidas](/home/ronald/wt-codex-ui-rescisao-001531/app/relatorios/pdf_espelho.py:585) · [Saldo](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/services/rescisao.py:9)
+
+As verificações locais deram `Ran 6 — OK` nos testes puros e `Ran 16 — OK` nos selos executados com `unittest`. Os mutantes falharam pelos motivos esperados: **M1** renderizou o lote sem gravar a emissão individual, **M2** voltou ao fim pedido e devolveu 73 h em vez de 7,25 h, e **M3** publicou só as batidas apuráveis e ocultou a retratada. M1 e M3 foram exercitados em sondas isoladas. [REDs, mutantes e comandos](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:12) [nao verificado]
+
+A suíte Django parou antes da coleta por falta de `django.core`. A integração do PDF e do lote, a contagem SQL do histórico e a igualdade binária do avulso com a base ficam **[nao verificado]**. A sonda em memória confirmou a ordem e os valores das 17 chaves da projeção mensal contra `bdb99948b`. [Resultados](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:30) · [Projeção mensal](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:10)
+
+## 05/12 04:28 · sessao 342c59da741c · CRON-15-PRAZO-1212 · construtor · origem=Code
+
+A c5 usa `time.time_ns()` e aplica o piso em segundos inteiros antes de obter a data em `America/Sao_Paulo`. Os quatro instantes testados antes da virada de 13/12 ficam dentro do prazo. A meia-noite exata fica fora. [Cura](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/core/tests/marca_cron15.py:58) · [Selo](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/core/tests/test_marca_cron15.py:125)
+
+A base falhou por asserção em 1 ns, 0,238 µs e 0,477 µs antes da virada. A c5 passou os cinco testes de prazo. Os três mutantes em memória também falharam por asserção, todos com zero erros. [Saídas e comando reproduzível](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:12) [nao verificado]
+
+- `PRAZO = 11/12/2026` recusou os quatro instantes anteriores à virada. Foram 8 falhas. [Resultado](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:16)
+- `PRAZO = 13/12/2026` aceitou a meia-noite exata. Foram 4 falhas. [Resultado](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:17)
+- `round(time.time_ns() / 1_000_000_000)` no lugar da divisão inteira antecipou o vencimento nos quatro instantes anteriores. Foram 4 falhas. [Resultado](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:18)
+
+Entreguei o diff e o censo de leitores em [r.md](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:88) e a mensagem de commit com `LEI-AKITA` em [msg_c5.txt](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/msg_c5.txt:10). A execução local usou `unittest.TestCase` no lugar de `SimpleTestCase`. Django real, suite inteira da c5 e certificação ficam [nao verificado]. [Escopo da execução](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:22) [nao verificado]
 
 ## 05/12 04:22 · sessao 07b5cad31ec9 · CRON-15-PRAZO-1212 · verificador · origem=Code
 
@@ -407,151 +447,4 @@ Os quatro vermelhos da obra vêm de mudanças da c9. A comparação foi direta e
 
 **CRON-15 — 15 de 15 confirmados, todos independentes da c9.** Os 15 nomes do anexo coincidem exatamente com `MARCADOS` e com os 15 decoradores. O prazo inclusivo era **04/12/2026**. No dia 05/12 o decorador entrega o teste cru. Todos os tracebacks chegam ao mesmo `raise`: `sombra.sh` tem 5.188 s medidos, arredondados para 87 min. Com vizinho às 05:25 e tolerância de 2 min, teria de começar às 03:56, antes do piso de 04:05. A configuração, a medição, a marca e os testes marcados são idênticos nas cópias c8 e c9. A cópia c9 ainda contém o prazo de 04/12. O estado de `CRON-15-PRAZO-1212` fora da cópia é [nao verificado]. `app/core/tests/marca_cron15.py:27,32–65`, `app/core/tests/test_marca_cron15.py:48–50,73–87`, `app/config/crons_duracao.json:78`, `app/config/crons.py:94,182–183,219,259–277,350`
 
-## 05/12 02:51 · sessao 59e422c83ebf · CRON-NAO-CABE-SOMBRA-87-MIN · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: aferir ini e dur no placar e reavaliar o encaixe serial | onde: app/config/crons.py:1577  
-leis lidas: CLAUDE.md:177–187, .claude/skills/paradas-e-avais/SKILL.md:35–41, .claude/skills/crons-e-tabuleiro/SKILL.md:21–31, app/docs/LEIS.md:65, app/docs/CRONS.md:7–16,37–50, app/docs/CORTES.md:493, app/docs/PROMPTS.md:256,3193,3467
-
-O **p95 inferido é 585,529 s** e o medidor gravaria **878 s** se recebesse a série reconstruída. Isso excede os **300 s** da grade 06:27/06:32/06:37. Com o B6 estrito e a duração única por nome da c4, o menor passo serial é **15 min**, que dá **1.800 s entre o primeiro e o último fim modelados**, acima do teto de **900 s**. O início efetivo e a duração registrada em produção de cada disparo ficam [nao verificado]. (`carimbos.txt:1–24`, `bin/crons_duracao.py:61–91`, `app/chamados/tests/test_contract_crons.py:303–329`, `app/config/crons.py:1577–1578`, `bin/encadeado.sh:78–96`)
-
-## 1. De onde saem os 760 s
-
-- O medidor lê `app/logs/placar.jsonl`. `bin/cron_run.sh` grava um registro por corrida, com `emp`, início, fim, `exit` e `dur` em segundos inteiros, calculada por `T1 − T0`. O check das 04:05 chama o medidor com `--medir`. (`bin/cron_run.sh:2–13`, `bin/crons.sh:8–16`, `bin/crons_duracao.py:26–32`)
-- A janela aceita `ini[:10] >= hoje − 7 dias`, sem limite superior explícito. A c4 exige `dur` inteira e consulta os horários instalados via `crontab -l`. Para o cartório, aceita o minuto agendado e os dois minutos seguintes, comparando pelo nome do cron. Agrupa as durações pelo `nome` e usa `sorted(vs)[round(0,95 × (n − 1))]`. O valor gravado é `max(30, round(p95 × 1,5))`. Sem amostra nova para o nome, conserva o valor anterior. (`bin/crons_duracao.py:29–31,35–58,61–111`, `app/config/crons.py:2377–2405`)
-- **760 s é o orçamento versionado com fator 1,5**, acima do piso de 30 s. O commit `7f275efd2` passou a chave de 412 para 760 s, em um JSON datado de 31/10. Pela fórmula já usada naquele commit, 760 s implica p95 inteiro de **507 s** se houve cálculo novo: `round(507 × 1,5) = round(760,5) = 760`, pelo arredondamento ao par. As amostras que originaram esse valor e a data da última amostra efetiva da chave ficam [nao verificado]. (`7f275efd2:bin/crons_duracao.py:46–76`, `app/config/crons_duracao.json:63,106–110`, `bin/crons_duracao.py:98–111`)
-
-## 2. Disparos de 27/11 a 04/12
-
-Renderizei as três linhas do cartório a partir do último commit da primeira linha de `main`, `origin/main` e da linhagem da c4 antes das 06:27 de cada dia. As três referências deram **06:27:00 / 06:29:00 / 06:31:00** para as empresas **2 / 3 / 4** nos oito dias. Os commits foram `59600163cc` em 27/11, `3545ebc079` em 28/11, `b4d598f242` em 29/11, `43d0f921ce` de 30/11 a 02/12, `dc4b9867d3` em 03/12 e `aea235ee5c` em 04/12. Em todos, a entrada está em `app/config/crons.py:616`. O crontab instalado em cada dia fica [nao verificado]. (`59600163cc:app/config/crons.py:17,29–33,616,1900–1917`, `aea235ee5c:app/config/crons.py:17,29–33,616,1905–1922`, `bin/crons.sh:18–30`)
-
-Na cópia, **`bin/cron_run.sh` grava o carimbo do cartório** após o comando retornar 0 ou 2. O render chama `bin/encadeado.sh` em seguida, e o encadeado espera os carimbos. A tabela usa **mtime − início agendado**, em UTC−03:00, com duração arredondada a milissegundos. Há **24 carimbos para 24 pares empresa/dia** no anexo. Como o arquivo tem uma chave por nome, empresa e dia, o total efetivo de execuções ou reexecuções fica [nao verificado]. A linha 1 do anexo é a primeira linha `-rw`. (`bin/cron_run.sh:7–25`, `app/config/crons.py:1957–1970`, `bin/encadeado.sh:84–96`, `carimbos.txt:1–24`)
-
-| Dia | Empresa | Início agendado | Fim pelo mtime | Duração inferida (s) | Fonte |
-|---|---:|---|---|---:|---|
-| 27/11 | 2 | 06:27:00 | 06:36:05.549449054 | 545,549 | `carimbos.txt:1` |
-| 28/11 | 2 | 06:27:00 | 06:36:24.786358629 | 564,786 | `carimbos.txt:2` |
-| 29/11 | 2 | 06:27:00 | 06:36:42.944245969 | 582,944 | `carimbos.txt:3` |
-| 30/11 | 2 | 06:27:00 | 06:36:26.509570368 | 566,510 | `carimbos.txt:4` |
-| 01/12 | 2 | 06:27:00 | 06:36:22.150196430 | 562,150 | `carimbos.txt:5` |
-| 02/12 | 2 | 06:27:00 | 06:36:47.854787565 | 587,855 | `carimbos.txt:6` |
-| 03/12 | 2 | 06:27:00 | 06:36:29.383272746 | 569,383 | `carimbos.txt:7` |
-| 04/12 | 2 | 06:27:00 | 06:36:45.528633036 | 585,529 | `carimbos.txt:8` |
-| 27/11 | 3 | 06:29:00 | 06:31:15.316035170 | 135,316 | `carimbos.txt:9` |
-| 28/11 | 3 | 06:29:00 | 06:31:17.214817745 | 137,215 | `carimbos.txt:10` |
-| 29/11 | 3 | 06:29:00 | 06:31:32.288698038 | 152,289 | `carimbos.txt:11` |
-| 30/11 | 3 | 06:29:00 | 06:31:24.342068671 | 144,342 | `carimbos.txt:12` |
-| 01/12 | 3 | 06:29:00 | 06:31:49.499918002 | 169,500 | `carimbos.txt:13` |
-| 02/12 | 3 | 06:29:00 | 06:31:37.162158081 | 157,162 | `carimbos.txt:14` |
-| 03/12 | 3 | 06:29:00 | 06:31:18.964732356 | 138,965 | `carimbos.txt:15` |
-| 04/12 | 3 | 06:29:00 | 06:31:26.058005605 | 146,058 | `carimbos.txt:16` |
-| 27/11 | 4 | 06:31:00 | 06:31:24.842114368 | 24,842 | `carimbos.txt:17` |
-| 28/11 | 4 | 06:31:00 | 06:31:27.783905171 | 27,784 | `carimbos.txt:18` |
-| 29/11 | 4 | 06:31:00 | 06:31:33.512708104 | 33,513 | `carimbos.txt:19` |
-| 30/11 | 4 | 06:31:00 | 06:31:28.565103636 | 28,565 | `carimbos.txt:20` |
-| 01/12 | 4 | 06:31:00 | 06:31:27.515733662 | 27,516 | `carimbos.txt:21` |
-| 02/12 | 4 | 06:31:00 | 06:31:25.566059793 | 25,566 | `carimbos.txt:22` |
-| 03/12 | 4 | 06:31:00 | 06:31:28.320808996 | 28,321 | `carimbos.txt:23` |
-| 04/12 | 4 | 06:31:00 | 06:31:31.694051997 | 31,694 | `carimbos.txt:24` |
-
-| Série | n | Máximo (s) | p95 (s) | Fonte |
-|---|---:|---:|---:|---|
-| Empresa 2 | 8 | 587,855 | 587,855 | `carimbos.txt:1–8`, `bin/crons_duracao.py:61–66` |
-| Empresa 3 | 8 | 169,500 | 169,500 | `carimbos.txt:9–16`, `bin/crons_duracao.py:61–66` |
-| Empresa 4 | 8 | 33,513 | 33,513 | `carimbos.txt:17–24`, `bin/crons_duracao.py:61–66` |
-| Conjunto | 24 | 587,855 | 585,529 | `carimbos.txt:1–24`, `bin/crons_duracao.py:61–66` |
-
-O índice do p95 é **7 de 0 a 7** por empresa e **22 de 0 a 23** no conjunto. O p95 conjunto é o segundo maior valor, da empresa 2 em 04/12. (`bin/crons_duracao.py:61–66`, `carimbos.txt:6,8`)
-
-## 3. Quanto o medidor gravaria
-
-Em 05/12, o corte é **28/11**, deixando **21 amostras** do anexo. O índice 19 de 0 a 20 ainda seleciona **585,528633036 s**. Com os mtime fracionários, `max(30, round(585,528633036 × 1,5)) = 878`. A execução em memória do medidor, com os slots históricos e as durações inferidas truncadas para simular o campo inteiro `dur`, também gravou **`{"dur_s":{"processar_cartorio":878}}`**. Nesse caso, `round(585 × 1,5) = round(877,5) = 878`. O valor do JSON efetivamente gerado em produção fica [nao verificado]. (`carimbos.txt:1–24`, `bin/cron_run.sh:7–13`, `bin/crons_duracao.py:35–58,61–91,108–114`)
-
-Com orçamento de **878 s** e passo de **300 s**, o B6 acusa **578 s** de sobreposição entre disparos adjacentes. O teste aceita o próximo início a partir do fim modelado e usa o mesmo valor do JSON para as três empresas. (`app/config/crons.py:146–160`, `app/chamados/tests/test_contract_crons.py:303–329`)
-
-## 4. Menor passo serial e colisões na c4
-
-O B6 exige ao menos `ceil(878 ÷ 60) = 15 min` de passo. Com o primeiro disparo preso às **06:27**, isso dá **06:27 / 06:42 / 06:57**, com fins modelados às **06:41:38 / 06:56:38 / 07:11:38**. Modelando a espera a partir do primeiro carimbo, o intervalo até o terceiro é `2 × passo`. O teto de 900 s permite passo de até 450 s, ou **7 min** na grade de minutos inteiros, enquanto o B6 exige **15 min**. **Nenhum passo uniforme satisfaz os dois.** A corrente verifica os carimbos a cada 10 s depois de adquirir o `flock`. O instante efetivo de aquisição e a execução com essa grade ficam [nao verificado]. (`app/core/tests/test_cartorio_0627.py:12–15`, `app/config/crons.py:29–33,645,1577–1578,1957–1970`, `app/chamados/tests/test_contract_crons.py:303–329`, `bin/encadeado.sh:78–96`)
-
-Com passo de **15 min** e **878 s**, os métodos dos selos executados em memória apontaram **16 pares B6 envolvendo o cartório** e **6 violações B6.2**. (`app/chamados/tests/test_contract_crons.py:229–288,303–329`, `app/config/crons.py:507–512,565,625,637–645,675,696`)
-
-| Disparo | Colisões B6 na c4 | Fonte |
-|---|---|---|
-| Empresa 3, 06:42–06:56:38 | `reconciliar_geofence` às 06:42, 06:44 e 06:46, `reconciliar_vinculo` às 06:47, `detectar_intervalo_ausente` às 06:48, `verificar_nucleo` às 06:50 e `supra_juiz --executar` às 06:54 e 06:56. | `app/config/crons.py:507–512,565,625,645`, `app/chamados/tests/test_contract_crons.py:303–329` |
-| Empresa 4, 06:57–07:11:38 | `supra_juiz --executar` das 06:56 ainda ativo e o das 06:58, `reavaliar_ausencias_feriado` às 07:02, 07:03 e 07:04, `silenciar_chamados_isentos` às 07:05, `mapa_divergencia` às 07:07 e `fechar_becos_disputa` às 07:10. | `app/config/crons.py:625,637–645,675,696`, `app/config/crons_duracao.json:80`, `app/chamados/tests/test_contract_crons.py:303–329` |
-
-O B6.2 também reprova `detectar_intervalo_ausente`, `supra_juiz --executar`, `reavaliar_ausencias_feriado` e `silenciar_chamados_isentos` por iniciarem antes do fim modelado do cartório, além de `mapa_divergencia` e `fechar_becos_disputa` por iniciarem antes dos respectivos elos. A execução em memória encontrou ainda **sete pares B6 preexistentes entre 07:30 e 07:36**, mesmo no cenário hipotético de 300 s com passo de 5 min. Isso corrige o verde do B6 global relatado em `lei_c4_r.md`. A suíte Django completa fica [nao verificado]. (`app/config/crons.py:512,535,552,561,625–638,675,696,1577–1595`, `app/chamados/tests/test_contract_crons.py:229–288,303–329`, `app/config/crons_duracao.json:80`)
-
-## 05/12 02:45 · sessao 2be3274c5343 · CRON-NAO-CABE-SOMBRA-87-MIN · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: provar o encaixe serial do cartorio com duracao medida | onde: app/config/crons.py:1577  
-leis lidas: CLAUDE.md:177–187; .claude/skills/paradas-e-avais/SKILL.md:35–41; .claude/skills/crons-e-tabuleiro/SKILL.md:21–31; app/docs/LEIS.md:65; app/docs/CORTES.md:493; app/docs/CRONS.md:7–16,34–50,62; app/docs/PROMPTS.md:256,1843,3191–3193,3467; app/docs/BACKLOG.md:868–869,1403,1926,2345; bin/recursos.sh:29–44,58–81
-
-## (a) Nenhuma decide
-
-Nenhuma das leis escritas localizadas decide se empresas diferentes da **mesma entrada** podem rodar em paralelo. O B6 implementado na c4 **reprova** esses pares. O encaixe da grade é decisão técnica da PARADA 5. Uma exceção ao selo mudaria o critério de aceite da c4 e precisa ficar explícita no desenho. (`app/chamados/tests/test_contract_crons.py:303–350`, `CLAUDE.md:177–187`, `.claude/skills/paradas-e-avais/SKILL.md:35–41`)
-
-1. **B6 original, `CORTES` e `PROMPTS` — nao responde porque** o material original localizável exige `depende` explícito, duração medida e proteção contra colisões no bloco. Os exemplos documentados tratam de entradas distintas, como sombra e avaliação noturna ou auditor e vigia. O texto anterior do teste e o contrato integral da obra em `logs/` ficam [nao verificado]. **B6 da c4 — responde: reprova sobreposição até entre empresas da mesma entrada.** A docstring inclui disparos por empresa, e a fixture aceita 120 s com passo de 2 min e reprova 121 s entre as empresas 2 e 3. (`app/chamados/tests/test_contract_crons.py:229–301,303–350`, `bin/crons_duracao.py:2–16`, `app/docs/CRONS.md:62`, `app/docs/BACKLOG.md:1403,1926`, `app/docs/CORTES.md:493`, `app/docs/PROMPTS.md:256`)
-2. **CORRENTE SEM MINUTO / ENCADEADOS — responde: o furo espera os três carimbos do dia, roda depois de todos e alarma se faltarem.** O `flock` protege o elo que espera. Cada empresa já executou seu cartório quando chama a corrente. **Sobre o paralelo entre empresas, nao responde porque** a barreira aceita qualquer ordem de chegada que caiba no teto. O selo da corrente usa carimbos simulados e verifica a ordem do furo. A L-007 também **nao responde porque** define o escritor canônico do estado e o cartório já usa esse mesmo comando com fila filtrada por empresa. (`.claude/skills/crons-e-tabuleiro/SKILL.md:25–31`, `app/docs/CRONS.md:37–50`, `app/config/crons.py:1573–1578,1923–1930,1957–1970`, `bin/encadeado.sh:71–96`, `bin/tests/test_furo_encadeado_ao_cartorio.sh:45–73`, `app/docs/LEIS.md:65`, `app/ponto/management/commands/processar_cartorio.py:9–13,45–65`)
-3. **Aval CRON-NAO-CABE — nao responde porque** o aceite escrito pede que a sombra caiba com a medida real e que os 15 selos fiquem verdes sem marca. O aval de 28/11 também resguarda os horários de produção na cura da sombra. O de 04/12 manda antecipar o ensaio da sombra para logo após 00:00. Essas linhas não especificam uma exceção do B6 para cartório. (`app/docs/PROMPTS.md:1843,3191–3193,3467`, `app/docs/BACKLOG.md:868–869,2345`)
-4. **Recursos — nao responde porque** o cpuset de produção `0–3` dá quatro vCPUs em dois núcleos físicos aos serviços de produção. O script configura afinidade e limites de containers de teste, sem fixar um máximo de cartórios simultâneos. O episódio de p95 de `/api/me/` de 18 para 106 ms envolveu 6 a 28 `tenant_command` simultâneos na configuração antiga. O impacto específico de dois ou três cartórios [nao verificado]. (`bin/recursos.sh:29–44,58–81,178–197`, `app/config/crons.py:21,645`)
-5. **Histórico — nao responde porque** render é grade planejada. Renderizei a cópia em memória e obtive **06:27, 06:29 e 06:31** para 2/3/4. Com 760 s por disparo, os fins modelados são **06:39:40, 06:41:40 e 06:43:40**, com três pares sobrepostos. A anotação de 18/09 registra uma corrida da empresa 2 e modela o fim da última. O HEAD independente de `main`, o crontab instalado e a sobreposição real dos três ao longo do histórico ficam [nao verificado]. (`app/config/crons.py:17,29–33,643–645,1941–1971,2021–2022`, `app/config/crons_duracao.json:63`, `app/core/tests/test_cartorio_0627.py:1–5`, `bin/crons.sh:18–23`)
-
-## (b) Opções técnicas
-
-| Opção | Conta e efeito | Quem mais lê |
-|---|---|---|
-| **Exceção explícita só para `processar_cartorio --apply`, empresas 2/3/4 da mesma entrada** | Mantém **06:27/06:29/06:31** e **900 s**. Com 760 s iguais, são **240 s** entre o primeiro e o último fim. Na grade c4, a exceção cobriria exatamente os três pares restantes. O B6 continuaria comparando cada disparo com as demais entradas, inclusive variantes do mesmo comando. A espera real sob carga [nao verificado]. (`app/config/crons.py:645,1577–1578`, `app/config/crons_duracao.json:63`, `app/chamados/tests/test_contract_crons.py:303–350`) | B6 e sua fixture, B6.2 para os dependentes e o selo dos três carimbos. (`app/chamados/tests/test_contract_crons.py:266–288,331–350`, `bin/tests/test_furo_encadeado_ao_cartorio.sh:45–73`) |
-| **Serializar com 760 s, novo teto e nova grade** | **06:27/06:40/06:53**, fins **06:39:40/06:52:40/07:05:40**, espera modelada de **1.560 s**. A primeira tentativa alarma por volta de **06:54:40** com o teto atual. A última empresa ainda chama a corrente e pode iniciá-la depois de carimbar. **2.400 s** é um teto de exemplo: do primeiro início ao último fim modelado são **2.320 s**, antes da sondagem de 10 s. Alterar só o passo na grade c4 produziu **13 colisões e cinco violações de dependência** em memória, incluindo o geofence das 06:44 e o dependente das 06:48. (`app/config/crons.py:507,512,625,637–645,696,1577–1578,1957–1970`, `app/config/crons_duracao.json:63`, `bin/encadeado.sh:78–96`, `app/chamados/tests/test_contract_crons.py:266–329`) | Render e instalação, `corrente` para o teto, B6/B6.2, sombra, placar e diagrama. (`bin/crons.sh:18–30`, `app/core/management/commands/crons.py:37–50`, `app/core/management/commands/pipeline_placar.py:39–51`, `app/core/management/commands/gerar_diagrama.py:161–205`) |
-| **Reduzir a duração medida e serializar com o teto atual** | Com **até 300 s por disparo no modelo**, usar **06:27/06:32/06:37**. Os fins a 300 s são **06:32/06:37/06:42**, com **600 s** entre o primeiro e o último e **120 s** até o geofence proposto. Em memória, a grade c4 com esse valor hipotético passou no B6, no B6.2 e no selo de estágios. Conseguir essa duração e confirmar folga entre os carimbos [nao verificado]. (`app/config/crons.py:29–33,146–160,507,645,1577–1578`, `app/chamados/tests/test_contract_crons.py:98–100,266–329`, `bin/encadeado.sh:84–96`) | Medidor e JSON, render, B6/B6.2, selo das 06:27, sombra e placar. (`bin/crons_duracao.py:85–113`, `app/core/tests/test_cartorio_0627.py:10–45`, `app/core/management/commands/crons.py:44–50`, `app/core/management/commands/pipeline_placar.py:39–51`) |
-
-## (c) Recomendação
-
-**Manter o B6 estrito e buscar a série 06:27/06:32/06:37 com duração medida de até 300 s e folga comprovada entre os carimbos.** É a opção que serializa os três disparos, preserva o primeiro às 06:27 e cabe no modelo com o teto atual. Com os **760 s** versionados e a janela proposta, manter o aceite bloqueado. Se for preciso fechar com esses números e com os **900 s**, a exceção mínima é a da entrada `processar_cartorio --apply` para 2/3/4 sob a barreira dos três carimbos. (`.claude/skills/paradas-e-avais/SKILL.md:35–41`, `app/core/tests/test_cartorio_0627.py:12–15`, `app/config/crons_duracao.json:63`, `app/config/crons.py:1573–1578`, `bin/encadeado.sh:78–96`)
-
-O recorte usou a grade do anexo e um substituto para `django.test.SimpleTestCase`, só em memória. Suíte Django completa, execução da corrente com as grades propostas e resultado em produção [nao verificado]. (`app/chamados/tests/test_contract_crons.py:11–14,98–100,266–329`, `bin/encadeado.sh:78–104`)
-
-## 05/12 02:43 · sessao 2aa61bfb3700 · SUITE-POR-IMPACTO · verificador · origem=Code
-
-RESUMO: bloqueia 4 | proximo: preservar o comportamento de main, corrigir a prova do recibo, proteger o append e fechar o RED-CERTO | onde: bin/suite.sh:318
-leis lidas: SUITE-IMPACTO-ESCOPO-0512-0105 (literal do pedido), SUITE-IMPACTO-EFEITO-0412-2235 (`app/docs/PROMPTS.md:3515`), LEI-AKITA (`CLAUDE.md:8`), JUIZ-FECHADA (`bin/codex_pergunta.sh:293`), RED-CERTO (`bin/codex_pergunta.sh:897`), fitness function (`app/docs/PLANO-PADROES.md:55`).
-
-### 1. Comportamento — bloqueio 1
-
-O caminho normal preserva o parse, as guardas de uso, a escolha pista/VM, a trava, o `docker run`, o argv de `manage.py test`, os descritores do run e o repasse de TERM/INT/HUP ao filho. `pre-opus` com `--only` continua aceito. Extras permitidos depois de `--` continuam seguindo para a VM quando o pedido passa pela decisão de rota. A comparação direta com `main` encontrou estas diferenças observáveis:
-
-- **`VOLTA_PORQUE` mudou.** Se o caminho coincidir com o recibo por nome resolvido ou inode, `main` abre o destino indicado e c13 abre `/dev/null`. Se o destino original não puder ser aberto, `main` pode sair 1 enquanto c13 segue com a decisão do seletor. Se o seletor falhar, o `cat` de c13 também deixa de repassar o diagnóstico descartado. Fora da colisão, c13 acrescenta um `grep` síncrono no arquivo, antes da rota, com stderr aberto e fora do prazo do escritor. A remoção do temporário passou de `rm -f` para `rm -f --`. (`main:bin/suite.sh:259`, `bin/suite.sh:303`, `bin/suite.sh:324`, `bin/suite.sh:333`)
-- **O ambiente dos filhos mudou.** Se o chamador exporta `SUITE_RAIZ_VIVA`, `main` preserva a variável no ambiente dos filhos. C13 a remove e `recursos.sh` atribui o caminho fixo sem exportá-lo de novo. Em execução como processo, o ambiente do chamador permanece intacto. Confirmei a diferença no filho em memória. (`bin/suite.sh:36`, `bin/suite.sh:41`, `bin/recursos.sh:106`)
-- **`LABELS` conserva a mensagem e o rc 1 em Bash com `EPOCHREALTIME` disponível.** Confirmei a mesma mensagem em stderr e o mesmo rc nos trechos de `main` e c13. As outras saídas convertidas mantêm as mensagens e os códigos explícitos, inclusive imagem/camadas com rc 3 e o fechamento da rota com o rc já colhido. O trap `EXIT` preservou rc 2 mesmo com o escritor simulado retornando 124 e é retirado antes da rota. Com `EPOCHREALTIME` ausente e `set -u`, o trap acrescentou erro em stderr mas preservou rc 2. Já a expansão dentro de `_execucao_interrompida` e no fechamento da VM abortou antes do `exit` previsto. Ocorrência dessa condição nos chamadores reais [nao verificado]. (`main:bin/suite.sh:223`, `bin/suite.sh:217`, `bin/suite.sh:223`, `bin/suite.sh:261`, `bin/suite.sh:415`, `bin/suite.sh:920`, `bin/suite.sh:975`, `bin/suite.sh:1043`)
-- **O fechamento acrescenta espera depois do resultado.** São até 1 s mais 0,25 s de carência por invocação do escritor. Um pouso com duas tentativas pode invocá-lo duas vezes. O filho da VM continua com os descritores originais e a fila de sinais existente. (`bin/suite.sh:207`, `bin/suite.sh:211`, `bin/suite.sh:725`, `bin/suite.sh:984`, `bin/suite.sh:998`, `bin/suite.sh:1011`)
-
-O parse e as guardas estão em `bin/suite.sh:233`, `bin/suite.sh:276` e `bin/suite.sh:396`. A rota e o argv estão em `bin/suite.sh:629`, `bin/suite.sh:750`, `bin/suite.sh:915` e `bin/suite.sh:984`.
-
-### 2. Honestidade — bloqueio 2
-
-- **Pista.** O escopo vem de uma única linha `AMBIENTE argv=` representável no log recolhido. Testemunha ausente, repetida ou ilegível deixa escopo e medida em `-`. RC remoto 3 ou 75 também descarta a medida. **VM.** O encerramento normal registra `VM: Ran nao medido`, com escopo, quantidade e duração em `-`. RC 75 registra `trava da VM: sem vez`. O argv com prefixo `pedido` preserva o que foi solicitado. (`app/core/tests/test_ambiente_do_run.py:56`, `bin/suite.sh:877`, `bin/suite.sh:1041`, `bin/suite_impacto_recibo.py:95`, `bin/suite_impacto_recibo.py:128`)
-- **Há `inteira` sem prova de execução inteira.** A classificação compara os rótulos do argv às `LABELS` antes de verificar se existe `Ran`. Com todos os rótulos e sem resumo, o TSV pode gravar `inteira` com `n=-`. O ESTADO descarta esse caso. Já com `pre-opus`, rc 0 e um `Ran` presente, inconsistência em `Found - podados = Ran`, resumos repetidos ou falta de `OK` só acrescentam um aviso. O leitor descarta o sufixo e conta a medida. Confirmei em memória uma linha com `Found 99`, dois `Ran` e todos os rótulos que entrou como `inteira`, com os 7 testes do último resumo. O número veio do log, mas a execução inteira ficou sem prova. (`bin/suite_impacto_recibo.py:65`, `bin/suite_impacto_recibo.py:88`, `bin/suite_impacto_recibo.py:106`, `bin/suite_impacto_recibo.py:138`, `bin/suite_impacto_estado.py:60`)
-
-### 3. Um arquivo só — bloqueio 3
-
-O escritor tem um único destino nominal, `logs/suites.log`, sem arquivo alternativo em caso de falha. O `open` segue link simbólico, caso o caminho esteja configurado assim. `.porque` é a saída auxiliar do seletor. (`bin/suite.sh:193`, `bin/suite.sh:207`, `bin/suite.sh:324`, `bin/suite_impacto_recibo.py:112`)
-
-**O prazo pode deixar uma linha parcial.** O `flock` serializa os escritores cooperantes. O prazo continua valendo durante a escrita e a descarga do buffer, e o código não tem recuperação para um append parcial. O selo trava o arquivo *antes* da escrita. Ele verifica que a espera pelo lock termina com o conteúdo anterior intacto, sem exercitar interrupção durante a escrita. Uma linha inválida derruba o relatório das duas janelas. O mesmo fechamento pode perder a rodada inteira se o lock vencer o prazo, pois a falha do escritor é descartada. Ocorrência real [nao verificado]. (`bin/suite.sh:207`, `bin/suite_impacto_recibo.py:114`, `bin/tests/test_suite_impacto.py:1223`, `bin/suite_impacto_estado.py:49`)
-
-### 4. RED-CERTO — bloqueio 4
-
-- **Há uma asserção que já passa em `a835fa5c1`.** `test_recibo_pre_opus_com_only_na_pista_mede_recorte` usa `core` tanto no pedido quanto no argv observado e fornece `Found 7`, `Ran 7`, `OK`. Reproduzi em memória a saída do escritor da base para essa fixture, com o append substituído por saída de processo. A asserção de escopo, rc, motivo, obra, quantidade e duração já fica verde. (`bin/tests/test_suite_impacto.py:1162`, `bin/tests/test_suite_impacto.py:1172`, `a835fa5c1:bin/suite.sh:226`, `a835fa5c1:bin/suite.sh:242`)
-- **Mutante sobrevivente nesse teste.** Removi em memória a checagem de `Found`, quantidade de resumos `Ran`, podados e `OK`. A mesma asserção continuou verde. O caso com prova contraditória perdeu o aviso no mutante, mas entrou no ESTADO tanto com c13 quanto com o mutante. (`bin/tests/test_suite_impacto.py:1169`, `bin/tests/test_suite_impacto.py:1172`, `bin/suite_impacto_recibo.py:65`, `bin/suite_impacto_recibo.py:138`)
-- O relato anexo descreve REDs coerentes com o código para stderr da VM, testemunha ausente ou inválida e espera pelo lock. Para rc remoto 3/75, a base já descartava a contagem. Nesse caso, o RED da base está na explicação da prova. A execução integral dos testes e dos mutantes relatados [nao verificado]. Os selos criam arquivos temporários e a verificação ficou em leitura e sondas em memória. (`a835fa5c1:bin/suite.sh:239`, `a835fa5c1:bin/suite.sh:1142`, `bin/tests/test_suite_impacto.py:63`, `bin/tests/test_suite_impacto.py:931`, `bin/tests/test_suite_impacto.py:962`, `bin/tests/test_suite_impacto.py:1202`, `bin/tests/test_suite_impacto.py:1229`)
-
-### 5. Pétrea — passou [nao verificado]
-
-Apliquei o `fechada()` do wrapper ao diff real com `main` e ao diff com o pai `a835fa5c1`, lendo os selos nos dois lados. Nenhum caminho bateu nos 12 arquivos ou na regra de selo que os nomeia. `bin/tests/test_suite_rota_pista.sh` ficou fora de ambos os deltas. O diff real com `main` tem oito caminhos, incluindo três documentos que o anexo não lista. (`bin/codex_pergunta.sh:293`, `bin/tests/test_suite_impacto.py:1`, `bin/tests/test_suite_rota_pista.sh:1`, `app/docs/BACKLOG.md:824`, `app/docs/PROMPTS.md:3516`, `app/docs/RELATO.md:1`)
-
-### 6. Leitores — formatos aceitos, contagem histórica alterada
-
-- **`suite_impacto_estado.py` e `gerar_estado.py`.** O parser aceita 5, 9 e 11 campos. Confirmei que as linhas de 5 e 9 entram como sem medida e que uma linha de 11 com prova válida entra na janela. `main` contava o escopo das linhas de 5 campos. Assim, uma janela histórica só com recibos legados agora dá `nao sei`. `gerar_estado.py` publica a linha devolvida pelo leitor. (`main:bin/suite_impacto_estado.py:14`, `main:bin/suite_impacto_estado.py:45`, `bin/suite_impacto_recibo.py:55`, `bin/suite_impacto_estado.py:17`, `bin/gerar_estado.py:323`, `bin/gerar_estado.py:402`)
-- **`volta_intermediaria.sh` e `test_ambiente_do_run.py`.** O primeiro lê `$OUT.porque` e o rc da suíte. O segundo produz `AMBIENTE argv=`. Ambos continuam com a mesma interface. Se `$OUT.porque` for um alias do recibo, o wrapper já o abre com truncamento antes de `suite.sh` poder aplicar a proteção. (`bin/volta_intermediaria.sh:39`, `bin/volta_intermediaria.sh:53`, `bin/suite.sh:318`, `app/core/tests/test_ambiente_do_run.py:30`, `app/core/tests/test_ambiente_do_run.py:56`)
-
-A inteira verde da c13, o primeiro efeito em volta real e o conteúdo histórico de `logs/suites.log` em produção seguem [nao verificado]. (`app/docs/PROMPTS.md:3515`, `bin/suite_impacto_estado.py:41`)
-
-_10585 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10588 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
