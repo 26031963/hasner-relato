@@ -1,7 +1,74 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **04/12/2026 22:48** · publicado em **04/12/2026 22:49** (UTC-3)
+> Ultima resposta processada: **04/12/2026 22:54** · publicado em **04/12/2026 22:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 04/12 22:54 · sessao ad4b5861d2c5 · REMEDE-FIM-DE-FESTA-0412 · leitura · origem=Code
+
+RESUMO: achado | proximo: gravar REGRA-ALVO nos 7 PROXIMO.md | onde: app/docs/BACKLOG.md:2307
+leis lidas: ALVO-0412-2250 (`alvo_0412_2250.txt:1`), REMEDE-FIM-DE-FESTA-0412-2150 (`app/docs/PROMPTS.md:3508`), L-031/L-032 (`app/docs/LEIS.md:79–80`), L-097/L-084/L-085/L-086 (`app/docs/LEIS.md:115–118`), L-088/L-089/L-099 (`app/docs/LEIS.md:120–122`), L-110 (`app/docs/LEIS.md:136`), L-114/L-113 (`app/docs/LEIS.md:154–156`).
+
+DIA-DA-BATIDA-JUIZ-UNICO | REGRA-ALVO: — | nenhum: a obra unifica o dia e o conjunto das batidas apuráveis (`app/docs/RELATO.md:11`, `app/ponto/turnos.py:2971`); na bateria, a virada de FOL-12 tem skip pela rubrica de normais (`app/folha/tests/test_inventario_folha.py:315–329`) e a retratação de FOL-14-AVISO falha na publicação do aviso ao DP (`app/folha/tests/test_inventario_folha.py:364–370`, `app/docs/FILA.md:22`).  
+RAZAO-DA-SOBRA | REGRA-ALVO: — | nenhum: a obra publica instante e razão da sobra e atualiza a contagem gravada de turnos abertos (`app/docs/BACKLOG.md:2187–2188`, `app/docs/RELATO.md:13`, `app/escala/services/leitor_celula.py:180`, `app/ponto/services/fechamento.py:1169`); o vermelho de AUS-05 é a perda do furo lavrado com pergunta aberta (`app/ponto/tests/test_inventario_ausencia.py:105–111,141–143`, `app/docs/FILA.md:25`).  
+E4B-SCA-25-COBRANCA-INDEVIDA | REGRA-ALVO: — | nenhum: a obra encerra chamado que ficou vivo após absolvição pela célula (`app/docs/BACKLOG.md:2505`, `app/chamados/reconciliador.py:1103,1161`); os testes de cobrança em ausência medem zero emissão e o teste de retenção monta uma célula sem chamado (`app/ponto/tests/test_inventario_ausencia.py:202–221,263–294`, `app/folha/tests/test_inventario_competencia.py:460–472`).  
+OS6-BOTAO-DO-DIA | REGRA-ALVO: — | nenhum: a obra publica na gaveta o destino por data de Validar ou Decidir (`app/docs/BACKLOG.md:2319`, `app/chamados/services/tarefa_do_dia.py:835–873`, `app/folha/retrato_folha.py:1067`); o teste de retenção mede os dias incluídos e a captura agrega os retidos, deixando o destino dos botões [nao verificado] (`app/folha/tests/test_inventario_competencia.py:460–472`, `diff_dp_comp10.md:17–78`).  
+RAMO2-B-EM-TURNO-QUE-CRUZA | REGRA-ALVO: — | nenhum: a obra preserva o trabalhado e o noturno da cauda após o marco (`app/docs/PROMPTS.md:3052`, `app/ponto/motor_calculo_v2.py:1867–1916,2966–2972`); a causa registrada da 0025 é escala fixa e batida, e a da 0150 fica a confirmar, com a cauda específica [nao verificado] (`causas_diff_comp10.md:17,19,25`).  
+PAR-PELO-TURNO | REGRA-ALVO: — | nenhum: a obra unifica o dia do par e retira o corte de previsto mais 4 h (`app/docs/BACKLOG.md:2109`, `app/ponto/turnos.py:1430–1457,2971–3045`); ESC-12 falha pela pausa do template na folga, e a participação do corte no delta 0150 de col155 fica [nao verificado] (`app/ponto/tests/test_inventario_escala.py:424–448`, `app/ponto/turnos.py:1229–1236,1356–1376`, `app/docs/BACKLOG.md:746,2299`, `causas_diff_comp10.md:19`).  
+VAO-DA-JORNADA-JUIZ | REGRA-ALVO: — | nenhum: a obra centraliza a decisão do vão inclusivo de 6 h com impacto zero declarado (`app/docs/BACKLOG.md:2318`, `app/docs/TICKETS.md:1205–1206`, `app/ponto/motor_calculo_v2.py:2583–2614`).
+
+| Obra pousada | Casos ou linhas que deveria ter movido | Estado na HEAD |
+|---|---|---|
+| FERIADO-UM-JUIZ | **Nenhum.** A cura unifica a classificação da dobra pelo ciclo, com emissão nova desde a comp. 11. CMP-03 registra outro defeito, a dobra apesar da compensação integral (`app/docs/BACKLOG.md:2274`, `app/ponto/calculador/regras.py:398–432`, `app/folha/export.py:383–397`, `app/docs/FILA.md:20`). | Sem alvo. CMP-03 segue em `skip` (`app/folha/tests/test_inventario_competencia.py:216–248`). |
+| FERIADO-SEM-LIMITE | **Nenhum.** A cura retira da dobra o minuto já indenizado como intervalo suprimido. A amostra atribui 0200 à dobra do 12×36 e ao lançamento fixo, e 0243 ao método do DP (`app/docs/BACKLOG.md:2087`, `app/ponto/motor_calculo_v2.py:3531–3538`, `causas_diff_comp10.md:18,20`). | Sem alvo. Efeito no DIFF pós-pouso [nao verificado]. |
+| FERIADO-L097-MOTOR | **Nenhum comprovado.** A obra libera o par em feriado elegível com escala certa. O DIFF de frota da obra registra +62,40 h de HE100 feriado em nove vínculos da emp. 2 na comp. 10. A amostra 0200 é de 12×36, ciclo excluído da liberação (`app/docs/BACKLOG.md:2275`, `app/ponto/motor_calculo_v2.py:1607–1624`, `app/docs/RELATO.md:18214`, `causas_diff_comp10.md:18`). | Conciliação TXT × DP e prova de frota após o primeiro recálculo [nao verificado] (`app/docs/RELATO.md:18227`). |
+| ESCALA-NAO-DESCREVE | **Nenhum.** A obra publica propostas de correção do cadastro. O achado de pausa na folga é do pareador, e o de atestado na folga é da sobreposição de ausência (`app/docs/BACKLOG.md:2772`, `app/escala/services/cadastro_realidade.py:794–804,1053–1069`, `app/docs/FILA.md:19,24`). | Sem alvo. Os dois achados seguem em `skip` (`app/ponto/tests/test_inventario_escala.py:424`, `app/ponto/tests/test_inventario_ausencia.py:68`). |
+| INTERVALO-PRE-ASSINALADO | **Nenhum comprovado.** A obra trata intervalo cadastrado sem batida, com aplicação da comp. 11 em diante. A amostra 0243 registra o método do DP; a configuração de `intervalo_indenizavel` nos dias da amostra fica [nao verificado] (`app/docs/BACKLOG.md:2799`, `causas_diff_comp10.md:20`). | Sem alvo. O BACKLOG registra o pouso e o RELATO registra que o merge não tocou o motor. Na cópia, o ramo do 12×36 calcula o suprimido pelo intervalo real (`app/docs/BACKLOG.md:2799`, `app/docs/RELATO.md:19137`, `app/ponto/motor_calculo_v2.py:2973–2985`). |
+| E4C-F5-FALTA | **Nenhum.** E4C-F5-82-FALTA corrige o destino do cartão e a guarda de reabertura. AUS-05 mede a lavra do furo, e a amostra 8792 registra decisão pendente e cadastro (`app/docs/BACKLOG.md:2158`, `app/docs/RELATO.md:755`, `app/chamados/models.py:2624`, `app/ponto/tests/test_inventario_ausencia.py:105–143`, `causas_diff_comp10.md:22`). | Sem alvo. AUS-05 segue em `skip` (`app/ponto/tests/test_inventario_ausencia.py:105`). |
+| RAMO2-HERANCA | **Nenhum comprovado.** A cura corrige a herança entre pares na virada. FOL-12 usa um plantão e tem skip por normais. O −0,18 h de reflexo de DSR de col297 aparece no DIFF de frota da obra; as linhas de reflexo do DIFF TXT × DP ficam sem quantidade comparável nessa unidade (`app/docs/BACKLOG.md:2293`, `app/ponto/motor_calculo_v2.py:2583–2614`, `app/folha/tests/test_inventario_folha.py:315–329`, `app/docs/RELATO.md:18901,19098`, `diff_dp_comp10.md:142–153`). | Sem alvo. Efeito na conciliação TXT × DP [nao verificado]. |
+
+## 04/12 22:53 · sessao fe6725ac9cbd · - · - · origem=Ronald (tmux)
+
+Nenhum alvo confirmado pelo critério estrito nas sete pousadas. Efeito pós-pouso no DIFF TXT × DP [nao verificado]. `causas_diff_comp10.md:17–25` [nao verificado]
+
+| Obra | Casos ou linhas atribuíveis | Estado na HEAD |
+|---|---|---|
+| FERIADO-UM-JUIZ | Nenhum. A obra unifica a dobra em feriado de folga, fora do 12×36. A falha de compensação é outra regra e a amostra da 0200 é 12×36. `app/docs/BACKLOG.md:2274`, `app/ponto/calculador/regras.py:403–432`, `app/docs/FILA.md:20`, `causas_diff_comp10.md:18` | Sem caso atribuível. |
+| FERIADO-SEM-LIMITE | Nenhum. O motor retira da dobra o suprimido já indenizado, enquanto a amostra da 0243 aponta método fixo do DP e os dois dias nomeados são da competência 11. `app/docs/BACKLOG.md:2087`, `app/ponto/motor_calculo_v2.py:3531–3538`, `causas_diff_comp10.md:20` | Sem caso atribuível. |
+| FERIADO-L097-MOTOR | Nenhum confirmado. O motor libera feriado em folga com escala certa nos ciclos elegíveis. A amostra da 0200 é 12×36 e a 0150 não identifica dias de feriado elegíveis. O recálculo da obra moveu nove vínculos na competência 10, +62,40 h em HE100 feriado, sem identificação da interseção com o DIFF DP. `app/docs/BACKLOG.md:2275`, `app/ponto/motor_calculo_v2.py:1613–1624`, `app/docs/RELATO.md:18214`, `causas_diff_comp10.md:18–19` | [nao verificado] para o DIFF DP pós-pouso. |
+| ESCALA-NAO-DESCREVE | Nenhum. A obra propõe correção de cadastro a partir de órfãs recorrentes. Os achados da bateria sobre folga são pausa do template consumindo a saída e atestado sobrescrevendo a folga declarada. `app/docs/BACKLOG.md:2772`, `app/escala/services/cadastro_realidade.py:794–804,1053–1058`, `app/docs/FILA.md:19,24` | Sem caso atribuível. |
+| INTERVALO-PRE-ASSINALADO | Nenhum confirmado. A 0243 não identifica a combinação de intervalo cadastrado, sem batidas, e flag de não indenizar. O BACKLOG restringe a aplicação à competência 11 em diante e o RELATO registra que o merge listado não alterou o motor. `app/docs/BACKLOG.md:2799`, `app/docs/RELATO.md:19137`, `app/ponto/motor_calculo_v2.py:900–905,2973–2982`, `causas_diff_comp10.md:20` | [nao verificado] para o DIFF DP pós-pouso. |
+| E4C-F5-FALTA | Nenhum. A E4C-F5-82-FALTA cura eleição da disputa, guarda da reabertura e ordenação de perguntas. O furo com pergunta aberta da bateria falha na lavra do dia. `app/docs/BACKLOG.md:2158`, `app/docs/RELATO.md:755`, `app/chamados/models.py:2593–2601`, `app/docs/FILA.md:25` | Sem caso atribuível. |
+| RAMO2-HERANCA | Nenhum. A obra corrige a atribuição de dois pares pelo vão de até seis horas. O teste da virada do corte usa um par e pula por falta de normais no TXT. O reflexo DSR medido na competência 10 tem vínculo conhecido na sonda da obra, mas o DIFF DP traz reflexos sem comparável FM/TXT. `app/docs/BACKLOG.md:2293`, `app/ponto/motor_calculo_v2.py:2583–2614`, `app/folha/tests/test_inventario_folha.py:315–329`, `app/docs/RELATO.md:18901,19098`, `diff_dp_comp10.md:142–153` | [nao verificado] para o DIFF DP pós-pouso. |
+
+## 04/12 22:53 · sessao f60882508f81 · - · - · origem=Ronald (tmux)
+
+RAMO2-B-EM-TURNO-QUE-CRUZA | REGRA-ALVO:  | nenhum: a obra preserva o trabalhado e o noturno da cauda após o marco quando o turno cruza a meia-noite; a amostra de 0025 registra escala fixa e batidas, e a de 0150 deixa a autorização de HE a confirmar. app/docs/PROMPTS.md:3052; app/ponto/motor_calculo_v2.py:1867–1916,2957–2999; causas_diff_comp10.md:17,19,25.
+
+PAR-PELO-TURNO | REGRA-ALVO:  | nenhum: a obra unifica o dia do par e retira o corte de previsto + 4 h; o skip da bateria é a saída absorvida pela pausa do template, e o efeito sobre a rubrica 0150 de col155 na captura está [nao verificado]. app/docs/BACKLOG.md:746,2109,2299; app/ponto/turnos.py:1219–1236,1356–1376,1430–1457,3034–3045; app/ponto/tests/test_inventario_escala.py:424–448; causas_diff_comp10.md:19,25.
+
+VAO-DA-JORNADA-JUIZ | REGRA-ALVO:  | nenhum: a obra centraliza a regra do vão inclusivo de 6 h com impacto zero declarado. app/docs/BACKLOG.md:2318; app/docs/TICKETS.md:1205–1206; app/ponto/motor_calculo_v2.py:2583–2614.
+
+## 04/12 22:53 · sessao 12311729d943 · - · - · origem=Ronald (tmux)
+
+DIA-DA-BATIDA-JUIZ-UNICO | REGRA-ALVO: — | nenhum: a obra unifica o dia e o universo das batidas apuráveis; o cenário de virada pula pela rubrica de normais e o ensaio que retrata uma batida falha no aviso ao DP (`app/docs/RELATO.md:11`; `app/ponto/turnos.py:2971`; `app/folha/tests/test_inventario_folha.py:315`, `:324`, `:364`, `:373`, `:420`; `app/docs/FILA.md:22`).
+
+RAZAO-DA-SOBRA | REGRA-ALVO: — | nenhum: a obra registra a razão e o instante da sobra e publica os turnos abertos pelo escritor único; a falha de lavratura registrada é a perda do furo de um dia previsto com pergunta aberta, e a amostra do DIFF deixa a causa estrutural [nao verificado] (`app/docs/BACKLOG.md:2187`, `:2188`; `app/docs/RELATO.md:13`; `app/ponto/services/cartorio.py:750`; `app/ponto/services/fechamento.py:1169`; `app/ponto/tests/test_inventario_ausencia.py:105`, `:143`; `app/docs/FILA.md:25`; `causas_diff_comp10.md:24–25`).
+
+E4B-SCA-25-COBRANCA-INDEVIDA | REGRA-ALVO: — | nenhum: a obra encerra chamado ainda vivo após absolvição pela célula; os ensaios próximos verificam o furo de um chamado válido, zero emissão em ausência ou retenção de célula acusadora sem chamado (`app/docs/BACKLOG.md:2505`; `app/chamados/reconciliador.py:1103`, `:1161`; `app/ponto/tests/test_inventario_ausencia.py:117–143`, `:214–221`, `:279–292`; `app/folha/tests/test_inventario_competencia.py:460–472`).
+
+OS6-BOTAO-DO-DIA | REGRA-ALVO: — | nenhum: a obra publica o destino de Validar ou Decidir por data na gaveta do Retrato; o teste de retenção verifica os dias incluídos e a conciliação mede retenções e rubricas, sem evidência de botão sem destino (`app/docs/BACKLOG.md:2319`; `app/chamados/services/tarefa_do_dia.py:791`, `:818–873`; `app/folha/retrato_folha.py:1067`; `app/folha/tests/test_inventario_competencia.py:460–472`; `causas_diff_comp10.md:14–25`).
+
+## 04/12 22:52 · sessao 1d2a08999cbb · SUITE-POR-IMPACTO · construtor · origem=Code
+
+Implementei o recibo único de nove campos em `logs/suites.log` na raiz viva. A VM e a pista usam o mesmo escritor. O motivo da volta fica na própria linha, e as inteiras de pré-opus e pouso seguem pelas rotas existentes. [bin/recursos.sh:106](/home/ronald/wt-codex-suite-por-impacto-224040/bin/recursos.sh:106) [bin/suite.sh:368](/home/ronald/wt-codex-suite-por-impacto-224040/bin/suite.sh:368) [bin/suite.sh:850](/home/ronald/wt-codex-suite-por-impacto-224040/bin/suite.sh:850)
+
+O ESTADO lê recibos de cinco e nove campos e compara rodadas e testes de inteiras e seleções por pouso nas duas janelas de 24 horas. [bin/suite_impacto_estado.py:15](/home/ronald/wt-codex-suite-por-impacto-224040/bin/suite_impacto_estado.py:15) [nao verificado]
+
+**Verificação local.** Os quatro casos novos falharam na base pelas asserções esperadas. Com a cura, `Ran 67 tests in 22.322s`, `OK`, rc 0. O selo adjacente `test_suite_sh.sh` também saiu com rc 0. A execução local usou dublês e remapeou os caminhos ignorados das fixtures para temporários em `bin/`. [r.md:19](/home/ronald/wt-codex-suite-por-impacto-224040/app/r.md:19) [nao verificado]
+
+Os testes falharam com cada mutante aplicado: retirar a chamada do escritor na VM, retirar a chamada na pista, esvaziar o motivo capturado da volta e contar recortes como seleções no leitor. [r.md:12](/home/ronald/wt-codex-suite-por-impacto-224040/app/r.md:12) [nao verificado]
+
+Entreguei o relato em [r.md](/home/ronald/wt-codex-suite-por-impacto-224040/app/r.md:1) e a mensagem de commit em [msg_c1.txt](/home/ronald/wt-codex-suite-por-impacto-224040/app/msg_c1.txt:1). O primeiro efeito numa volta operacional segue [nao verificado]. A certificação cabe ao Code e ao opus verificador. [r.md:23](/home/ronald/wt-codex-suite-por-impacto-224040/app/r.md:23) [nao verificado]
 
 ## 04/12 22:48 · sessao 7fa6eb4a2fcf · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
 
@@ -964,137 +1031,4 @@ FIM_SONDA
 rc_sombra=0
 ```
 
-## 04/12 21:58 · sessao e52304cbb68a · RESOLVER-F1 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code confere o RED e os mutantes, roda a suíte e encaminha ao opus | onde: app/chamados/juizes.py:823  
-leis lidas: 4a Tabuleiro e Lâmpadas (`.claude/skills/crons-e-tabuleiro/SKILL.md:11`), LEI-AKITA (`CLAUDE.md:11`, `:14`, `:22`, `:29`, `:57`, `:69`), L-070/L-073/L-099/L-110/L-121/L-123/L-126 (`app/docs/LEIS.md:97`, `:100`, `:122`, `:136`, `:142`, `:144`, `:147`), O306 cura 2 (`app/chamados/tests/test_selo_batida_com_origem.py:87`) e RED-CERTO (`app/docs/PROMPTS.md:3225`, `:3258`, `:3265`).
-
-Sem `SLOT`, o juiz lê o instante local de cada luz cobrada em `periodos_do_dia`. A vinculada viva precisa coincidir em data civil, minuto e tipo. Quando há corte, ele é aplicado ao timestamp completo. Com duas pausas, a pergunta de volta exige prova das duas voltas. A leitura está fora do `except` preexistente e usa o alinhamento entre ata e DNA exigido pelo leitor de papéis. `app/chamados/juizes.py:813`, `:823`, `:1034`, `app/ponto/juiz_batida.py:200`, `:241`.
-
-**RED-CERTO.** Os cinco testes novos produziram sete falhas de asserção na fonte inicial da cópia. Na cura, passaram 56 testes sem banco. Nos dois testes de tipo, o controle com ambas as voltas corretas dá o RED na base e cada negativo derruba sua própria mutação. A correspondência do hash Git informado, a suíte integral e a certificação ficam [nao verificado]. `app/chamados/tests/test_sentinela_volta5_sem_banco.py:78`, `app/chamados/tests/test_os6_relogio_memoria.py:358`, `ponto/tests/test_resolver_f1a.py:355`.
-
-| Caso | Mutante derrubado |
-|---|---|
-| Outro dia e virada | Comparar só `HH:MM` aceita a vinculada de outro dia. Ancorar a luz na data da pergunta recusa a vinculada correta de D+1. `app/chamados/tests/test_sentinela_volta5_sem_banco.py:83` |
-| Depois do corte | Remover `timestamp__lte=agora` aceita a batida futura, inclusive um segundo após o corte no mesmo minuto. `app/chamados/tests/test_sentinela_volta5_sem_banco.py:106` |
-| Duas pausas | Restringir a leitura a uma lâmpada recusa as duas voltas provadas. Trocar `all` por `any` aceita uma volta sozinha. `app/chamados/tests/test_sentinela_volta5_sem_banco.py:117` |
-| Tipo da vinculada | Remover `.filter(tipo=tipo_marco)` aceita vinculada `S` para a luz `E` com `tipo_real='E'`. `app/chamados/tests/test_sentinela_volta5_sem_banco.py:125` |
-| Tipo real da luz | Remover a comparação com `tipo_real` aceita vinculada `E` para a luz com `tipo_real='S'`. `app/chamados/tests/test_sentinela_volta5_sem_banco.py:133` |
-
-**Efeito esperado nos 55.** O anexo `c9b_r.md`, na seção “Efeito esperado nos 55”, relata 26 coincidências, 24 lâmpadas apagadas e 5 com outra luz. As 26 coincidências ainda precisam passar pelas guardas de instante e corte. As outras 29 ficam sem prova por vínculo segundo o recorte do anexo. A projeção de 40 ou 41 `True` e 14 ou 15 `False` depende de as 26 coincidências passarem e das saídas por destino ou retratação. O total da c9c nos 55 fica [nao verificado]. `app/chamados/juizes.py:823`, `:854`, `:865`.
-
-**Quem mais lê o `True→False`.** Nos sete caminhos abaixo, a decisão de lastro vem do mesmo juiz ou do veredito lavrado por ele. `app/chamados/juizes.py:727`, `app/chamados/veredito_lavrado.py:263`.
-
-| Leitor | Efeito |
-|---|---|
-| `vigia_carimbo` | `com_registro` vira `slot_nao_derivavel` e entra em `resposta_enviada_sem_gravacao`. O vigia usa o slot da mesma autoridade. A descrição da classe ainda pressupõe ausência de vínculo. `app/chamados/services/vigia_carimbo.py:44`, `:65`, `:134` |
-| `passivo_validado` | Conta a classe como `fora_do_escopo` e pula o plantio. Sob a trava, relê a classificação do vigia. `app/chamados/services/passivo_validado.py:57`, `:336`, `:457` |
-| `explicador` | Quando chega à guarda, sai de `resolvida` para o diagnóstico de `validada_sem_gravar`. Para `PLANTIO_SEM_TS`, o diagnóstico usa o motivo do slot e termina antes da busca própria de vizinhas que existe no ramo `SLOT`. `app/chamados/services/explicador.py:47`, `:120` |
-| `veredito_lavrado` | A próxima lavra produz `nao`. O backfill lê o mesmo juiz. `app/chamados/veredito_lavrado.py:263`, `app/chamados/management/commands/backfill_veredito_lavrado.py:105` |
-| `raiox` | O `sim` gravado continua excluindo a pergunta do crédito até a relavra. Sem valor lavrado, a checagem individual de pergunta carimbada consulta o juiz. `app/chamados/services/raiox.py:150`, `:199`, `:208` |
-| `disputa_emissao` | O S143 pula o carimbo da respondida quando a guarda recebe `False`. `app/chamados/services/disputa_emissao.py:2125` |
-| `materializacao` | O S144 pula a pendente. A guarda pós-plantio usa o mesmo retorno e reverte a operação se ele reprovar. `app/chamados/services/materializacao.py:2112`, `:2417` |
-
-O C6 inverte o retorno quando chega ao último degrau. O vigia de fio morto conta a classe do vigia de carimbo, e o auditor usa o retorno em I6 e S6. Ajustei e conferi os 11 deslocamentos da sonda que identifica o ramo executado. `app/chamados/juizes.py:1618`, `app/chamados/services/vigia_fio.py:452`, `app/chamados/management/commands/auditar_invariantes_chamados.py:543`, `:1198`, `app/chamados/management/commands/medir_ramo_slot_celula.py:23`.
-
-Mensagem de commit pronta para o Code. [app/msg_c9c.txt](/home/ronald/wt-codex-resolver-f1-124621/app/msg_c9c.txt:1) [nao verificado]
-
-## 04/12 21:51 · sessao c56ad6169804 · REMEDE-FIM-DE-FESTA-0412 · sonda · origem=Code
-
-RESUMO: achado | proximo: triagem de ESTRUTURA na fila 1 | onde: app/ponto/management/commands/e6_oraculo.py:430  
-leis lidas: LEI-AKITA 8 (CLAUDE.md:29), L-077 (app/docs/LEIS.md:104), L-099 (app/docs/LEIS.md:122), L-114 (app/docs/LEIS.md:154)
-
-O dado raspado da competência 10/2026 traz um único `rc_sombra`, igual a `0`. A execução original, o hash do `script.py` e a completude da saída fora do trecho fornecido ficam [nao verificado].
-
-```text
-sonda_leitura: script.py [39f8efa516ee497a] no cpuset 4-7, lendo sombra como leitor (LEITURA)
-
-AUTORIDADE {'dia_sem_lavratura_no_espelho': 10703, 'dias_comparados': 7544, 'bate_ate_10min': 7236, 'dia_isento_ou_ausencia': 1866, 'dia_batida_impar': 349, 'impar_que_BATE': 147, 'esp_zero_e6_trabalho': 36, 'dono_BATIDA': 209, 'diverge_acima_60': 223, 'impar_que_DIVERGE': 202, 'impar_no_conjunto_do_dia': 201, 'impar_FORA_da_faixa': 35, 'impar_dentro_da_faixa': 167, 'dono_CADASTRO': 71, 'e6_zero_esp_trabalho': 19, 'dia_sem_trabalho_ambos': 151, 'esp_desconta_janela_declarada': 256, 'dono_ESTRUTURA': 28, 'diverge_10_60': 30, 'impar_SO_POR_CORTE_do_oraculo': 1}
-AUTORIDADE erros no espelho: 0
-AUTORIDADE BATE (ate 10 min): 95.9% de 7544 dias comparados
-AUTORIDADE dos que divergem: 167 dentro da faixa piso..teto (indecidivel sem DNA), 35 FORA da faixa (contraditorio)
-AUTORIDADE paridade de quem: 201 com contagem impar no conjunto do dia (falta OU sobra batida), 1 partidos SO pelo corte do proprio oraculo
-AUTORIDADE ESTRUTURA    28 dia-colab      97.6 h   17 colabs   o sistema se contradiz ou calcula errado DADO o cadastro -- fila 1
-AUTORIDADE CADASTRO     71 dia-colab     283.3 h   31 colabs   o DNA nao descreve as batidas -- lista do admin, nao codigo
-AUTORIDADE BATIDA      209 dia-colab    1013.3 h  119 colabs   falta ou sobra batida -- lista do admin, nao codigo
-AUTORIDADE SOMA        308   <- tem de ser igual a soma das classes (308)
-AUTORIDADE colabs com divergencia: 148
-CSV_POR_DONO {'BATIDA': 209, 'CADASTRO': 71, 'ESTRUTURA': 28} TOTAL 308
-CSV_PARIDADE {('par', 'BATIDA'): 44, ('IMPAR', 'BATIDA'): 165, ('IMPAR', 'CADASTRO'): 37, ('par', 'CADASTRO'): 34, ('par', 'ESTRUTURA'): 28}
-CAB emp|colab|dia|dono_da_divergencia|esp_min|piso_min|teto_min|dif|classe|paridade|dono_da_paridade|veredito
-ESTRUTURA 4|37|2026-10-05|ESTRUTURA|241|0|0|-241|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
-ESTRUTURA 4|37|2026-10-09|ESTRUTURA|241|0|0|-241|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
-ESTRUTURA 3|129|2026-10-12|ESTRUTURA|0|779|779|779|esp_zero_e6_trabalho|par|2|em_aberto |n_batidas=2
-ESTRUTURA 2|218|2026-10-15|ESTRUTURA|105|0|0|-105|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
-ESTRUTURA 2|252|2026-09-23|ESTRUTURA|548|594|608|46|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|252|2026-09-24|ESTRUTURA|552|598|611|46|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|252|2026-09-25|ESTRUTURA|556|604|616|48|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|252|2026-09-28|ESTRUTURA|535|581|595|46|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|252|2026-10-01|ESTRUTURA|545|590|605|45|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|252|2026-10-02|ESTRUTURA|545|593|606|48|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|252|2026-10-06|ESTRUTURA|551|597|611|46|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|252|2026-10-09|ESTRUTURA|544|592|604|48|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|348|2026-10-11|ESTRUTURA|0|665|665|665|esp_zero_e6_trabalho|par|1|folga |n_batidas=2
-ESTRUTURA 2|369|2026-10-12|ESTRUTURA|476|416|476|-60|diverge_10_60|par|4|feriado |n_batidas=4
-ESTRUTURA 2|382|2026-09-21|ESTRUTURA|403|792|956|389|diverge_acima_60|par|5|trabalhou |n_batidas=8
-ESTRUTURA 2|382|2026-09-30|ESTRUTURA|364|0|0|-364|e6_zero_esp_trabalho|par|2|trabalhou |n_batidas=0
-ESTRUTURA 2|451|2026-09-23|ESTRUTURA|707|718|718|11|diverge_10_60|par|2|em_aberto |n_batidas=2
-ESTRUTURA 2|451|2026-09-25|ESTRUTURA|705|718|718|13|diverge_10_60|par|2|em_aberto |n_batidas=2
-ESTRUTURA 2|478|2026-09-25|ESTRUTURA|719|8|8|-711|diverge_acima_60|par|2|trabalhou |n_batidas=2
-ESTRUTURA 3|515|2026-10-09|ESTRUTURA|244|0|0|-244|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
-ESTRUTURA 3|515|2026-10-11|ESTRUTURA|245|0|0|-245|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
-ESTRUTURA 2|723|2026-10-08|ESTRUTURA|440|345|500|-95|diverge_acima_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 3|746|2026-09-24|ESTRUTURA|289|193|350|-96|diverge_acima_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|841|2026-10-20|ESTRUTURA|681|522|701|-159|diverge_acima_60|par|4|em_aberto |n_batidas=4
-ESTRUTURA 2|854|2026-10-04|ESTRUTURA|718|7|7|-711|diverge_acima_60|par|2|trabalhou |n_batidas=2
-ESTRUTURA 2|864|2026-10-12|ESTRUTURA|509|449|509|-60|diverge_10_60|par|4|feriado |n_batidas=4
-ESTRUTURA 3|876|2026-09-21|ESTRUTURA|550|665|722|115|diverge_acima_60|par|1|em_aberto |n_batidas=4
-ESTRUTURA 2|988|2026-10-10|ESTRUTURA|0|180|180|180|esp_zero_e6_trabalho|par|2|em_aberto |n_batidas=2
-FIM_LISTA
-E6_COLABS_DIVERGENTES 148
-FIM_SONDA
-rc_sombra=0
-```
-
-## 04/12 21:43 · sessao 6ef2e112f562 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-Entreguei a mensagem da f26 com a linha LEI-AKITA e os oito leitores do anexo, além do relatório do RED. [msg_f26.txt](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/msg_f26.txt:11) · [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/r.md:1)
-
-No ensaio em memória, o teste fechou um turno em 14/09 com entrada PK 101 e saída PK 102, atribuiu ambas a 14/09 e registrou dois SELECTs simulados. Substituir `escalas_ata = candidatos` por `escalas_ata = {}` fez a asserção falhar com dois turnos abertos e `102 → 15/09`. Substituir a atribuição por `pass` fez o teste falhar pelo terceiro SELECT simulado. [Teste](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/tests/test_vinculo_do_dia_pela_celula.py:165) · [Atribuição mutada](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/turnos.py:3043) [nao verificado]
-
-Atualizei o comentário no teste do reconciliador para indicar que o C3 confere a ordem relativa dos três receivers. A descrição antiga está em `signals.py` e ficou fora do diff pelo limite desta volta a arquivos de teste e entrega. [Comentário do teste](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/chamados/tests/test_reconciliador_gatilhos.py:71) · [Comentário em produção](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/ponto/signals.py:222) [nao verificado]
-
-A execução com Django parou na importação de `django.db`. A suíte e a certificação pelo Code e pelo opus ficam [nao verificado]. [Registro da execução](/home/ronald/wt-codex-dia-da-batida-juiz-unico-151354/app/r.md:16) [nao verificado]
-
-## 04/12 21:38 · sessao 56f9652a3690 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-C5b entregue na cópia. Os três executores consultam `pode_executar_csf` e tiram o texto da retratação da lavra. O receiver usa o mesmo savepoint e registro de falha no nascimento e na reabertura. [Censo e entrega](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c5b.txt:3) · [Relato](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:5)
-
-Passaram 87 testes locais sem banco. Os dois testes da órfã passaram em memória e os 17 mutantes falharam por asserção. [Execução local](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:36) [nao verificado]
-
-- Os mutantes do juiz retiram o teto de hoje, o encerramento do dia, o veto de marco pendente, `veredito_via`, a orfandade ou a guarda de conversa. [Manifesto](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/mut_c5b.json:10)
-- Os de C, D e E restringem o vigia a `batida_ausente`, retiram os campos da primeira gravação da ausência, dispensam o carimbo da folga, restauram o atalho sem lavra ou a frase “após a reescrita”, leem a grade, pulam o juiz no cartório ou retiram o savepoint ou o registro da falha. [REDs](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:17)
-- Os dois da órfã pulam a consulta antes de retratar ou ocultam a órfã do placar. [Guardas da órfã](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:33)
-
-**Bloqueia 1.** O selo do chokepoint parou no import de `django.contrib`, antes de medir SQL. Delta de consultas, suíte inteira e parecer do opus [nao verificado]. [Registro do bloqueio](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:41) [nao verificado]
-
-## 04/12 21:36 · sessao 79b74d96a86c · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: fazer o teste falhar sem a geradora da ata e conferir a mensagem do commit | onde: app/ponto/tests/test_vinculo_do_dia_pela_celula.py:139
-leis lidas: LEI-AKITA (CLAUDE.md:8), RED adversarial (CLAUDE.md:22), trava juiz novo (CLAUDE.md:69), L-020 (app/docs/LEIS.md:71), L-060 (app/docs/LEIS.md:94), L-087 (app/docs/LEIS.md:119), L-123 (app/docs/LEIS.md:144).
-
-1. **O teste de reuso deixa passar a perda da ata.** O mutante `escalas_ata = {}` mantém as duas consultas de candidatos e descarta a geradora só na leitura da ata. No ensaio em memória, com dublê de carga, tanto a cópia quanto o mutante fecharam o par diurno `08:00 E → 17:00 S`. O teste conta consultas e compara apenas `(dia, aberto)`, então aceita os dois caminhos. app/ponto/turnos.py:3039, app/ponto/juiz_batida.py:202, app/ponto/tests/test_vinculo_do_dia_pela_celula.py:139.
-
-   **Contraexemplo além do golden.** Em 14/09, a célula de B declara entrada às 19:00 e saída às 07:00. A PK 101 chega como `E` às 19:00 e a PK 102 também chega como `E` às 07:00 de 15/09. No mesmo ensaio, a cópia usou a ata e fechou um turno em 14/09, com `102 → 14/09`. O mutante abriu dois turnos e publicou `102 → 15/09`. Esse caso permite cobrar o par por PK e o dia atribuído à saída, além do teto de consultas. app/ponto/juiz_batida.py:284, app/ponto/turnos.py:1291, app/ponto/turnos.py:2971.
-
-2. **O selo da mensagem do commit ficou pendente.** `git log -1` retornou `not a git repository`. O `padrao=` nomeado, o censo declarado em `quem-mais-le=` e a evidência de RED ficam [nao verificado]. O diff reaproveita as instâncias da carga, comportamento compatível com *Identity Map*, e a ata continua consultando `vinculo_do_dia`. O trecho alterado não acrescenta juiz, derivação própria, fallback nem `try/except`. CLAUDE.md:57, app/docs/GLOSSARIO.md:31, app/ponto/turnos.py:3039, app/ponto/juiz_batida.py:168, app/ponto/juiz_batida.py:202.
-
-**Quem mais lê.** A mudança alcança o mapa por PK do app, do espelho e do PDF via espelho, o dia de origem da pergunta no fio, os dias do recálculo na exclusão e os turnos que o núcleo materializa. `CargaDaJanela` passa `self._ata` explicitamente e segue pelo ramo anterior. A presença desses leitores no censo do commit e qualquer mudança observada em produção ficam [nao verificado]. app/api/views.py:1449, app/ponto/services/espelho.py:471, app/relatorios/pdf_espelho.py:598, app/chamados/services/fio.py:1922, app/ponto/registro_batida.py:373, app/ponto/signals.py:27, app/ponto/nucleo.py:49, app/ponto/turnos.py:3158.
-
-**Diferença possível na própria f25.** Se B for encerrado em 13/09 entre a carga de candidatos e o ponto onde a base relia a ata, a releitura pode rejeitar B para 14/09, enquanto a f25 usa o vínculo que carregou antes do encerramento. Com as duas versões de B injetadas em memória no caso noturno, a leitura tardia abriu dois turnos e a carga reaproveitada fechou um. A ocorrência dessa sequência com banco real e a garantia de leitura esperada nesse intervalo ficam [nao verificado]. app/colaboradores/services/vinculo.py:643, app/ponto/turnos.py:1536, app/ponto/turnos.py:3039, app/escala/alimentacao.py:283.
-
-**C3.** O selo agora compara a ordem relativa dos três receivers no dispatch vivo. O comentário junto ao reconciliador ainda descreve a desconexão seguida de reconexão e diz que o selo verifica só presença. app/ponto/tests/test_c3_ordem_dos_receivers_da_batida.py:102, app/chamados/tests/test_reconciliador_gatilhos.py:70, app/ponto/signals.py:222.
-
-A execução local de `test_juiz_unico_eventos` rodou 46 testes e terminou com um erro de importação de `django.db`. Os testes alterados que dependem do banco e a suíte inteira ficam [nao verificado]. app/ponto/tests/test_juiz_unico_eventos.py:453.
-
-_10478 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10483 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
