@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 14:22** · publicado em **05/12/2026 14:27** (UTC-3)
+> Ultima resposta processada: **05/12/2026 14:34** · publicado em **05/12/2026 14:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 14:34 · sessao 5d2dfd0d227b · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code confere o RED e roda a suite para o opus verificador | onde: app/ponto/services/cartorio.py:13  
+leis lidas: LEI-AKITA 1/2/5/9/10, L-123, L-126, RED-CERTO e ADR 0001. [app/r.md:2](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/r.md:2)
+
+Corrigi o `@invariante` na docstring para apontar ao cron do cartório sem horário literal. Regenerei o MAPA inteiro. O texto da antiga linha 28 saiu idêntico na **linha 29**, deslocado por uma inscrição preexistente da porta da célula. Mantive a saída integral do gerador, com 9 páginas atualizadas e 3 adicionais. [cartorio.py:13](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/ponto/services/cartorio.py:13) · [celula-precedencia.md:29](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/docs/MAPA/celula-precedencia.md:29) · [app/r.md:6](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/r.md:6)
+
+`test_crons_na_documentacao` passou os **3 testes**, rc 0. O RED da origem e o mutante que recoloca `sem esperar o cron das 06:28` na docstring e regenera o MAPA falharam pela ausência de `](../CRONS.md)`, com 1 falha e rc 1 em cada rodada. A cura restaurada passou novamente. [test_crons_na_documentacao.py:77](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/core/tests/test_crons_na_documentacao.py:77) · [app/r.md:7](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/r.md:7)
+
+Mensagem preparada em [app/msg_c7p.txt](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-135343/app/msg_c7p.txt:1). Suíte inteira e certificação da volta c7p [nao verificado]. [nao verificado]
+
+## 05/12 14:33 · sessao 9defe2640ec5 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: vermelho 1 | proximo: ajustar o ambiente do teste e validar o caso isolado | onde: app/ponto/tests/test_flip_auto_relogio.py:42  
+leis lidas: L-001 (app/docs/LEIS.md:59), L-002 (app/docs/LEIS.md:60), L-084 (app/docs/LEIS.md:116), L-087 (app/docs/LEIS.md:119), LEI-AKITA 5 (CLAUDE.md:22).
+
+**1. O símbolo existe.** `ponto.juiz_batida` é o módulo `app/ponto/juiz_batida.py`. Nele, `_atas_do_ato` é uma `ContextVar` com padrão `None`, e `periodos_do_dia` está definido com esse nome. Commit de introdução e eventual renomeação ou remoção na f30 [nao verificado]. (`app/ponto/juiz_batida.py:162`, `app/ponto/juiz_batida.py:190`)
+
+**2. O próprio teste causa o erro.** Ele troca `sys.modules['ponto.juiz_batida']` dentro de `with patch.dict` e chama o pareador ainda dentro desse bloco. O dublê é um `ModuleType` sem localização, preenchido só com `periodos_do_dia`. O import encontra esse objeto e falha ao buscar `_atas_do_ato`, o que explica `(unknown location)`. Pela leitura, o caso falha também isolado ao chegar nessa chamada. Execução isolada [nao verificado]. (`app/ponto/tests/test_flip_auto_relogio.py:39`, `app/ponto/tests/test_flip_auto_relogio.py:42`, `app/ponto/tests/test_flip_auto_relogio.py:48`, `app/chamados/tests/test_e3_tarefa_admin_sem_banco.py:49`, `app/ponto/turnos.py:1578`)
+
+As duas substituições localizadas têm restauração. A do teste que falha termina ao sair do `with`. A outra, em `test_resolver_f1a`, usa `enterContext(patch.dict(...))` e copia o namespace do juiz carregado do fonte, incluindo `_atas_do_ato`. Injeção sem restauração [nao verificado]. (`app/ponto/tests/test_flip_auto_relogio.py:39`, `app/ponto/tests/test_resolver_f1a.py:173`, `app/ponto/tests/test_resolver_f1a.py:405`, `app/ponto/tests/test_resolver_passa_na_frente.py:110`, `app/ponto/juiz_batida.py:162`)
+
+**3. Cura na origem.** No teste, usar o módulo real de `juiz_batida` e aplicar `patch.object` apenas a `intervalo_cadastrado`, com `wraps`, para preservar a asserção de que o cadastro ficou sem consulta. O recorte de `turnos.py` também precisa carregar a classe real `_PapeisDaAta`. O extrator carrega só a função, e o ambiente atual omite a classe que o pareador instancia depois do import. Corrigir apenas o dublê do juiz expõe esse segundo `NameError` pela leitura. Validação da cura [nao verificado]. (`app/ponto/tests/test_flip_auto_relogio.py:33`, `app/ponto/tests/test_flip_auto_relogio.py:51`, `app/chamados/tests/e4_apoio.py:14`, `app/ponto/turnos.py:1553`, `app/ponto/turnos.py:1732`)
+
+**Censo de imports na cópia**
+
+- `_atas_do_ato` tem um único import estático, junto com `periodos_do_dia`, em `app/ponto/turnos.py:1578`. O próprio juiz lê a variável em `app/ponto/juiz_batida.py:318`.
+- Outros imports diretos de `periodos_do_dia` no código da aplicação — `app/chamados/juizes.py:1074`, `app/escala/services/cadastro_realidade.py:285`, `app/folha/export.py:1273`, `app/ponto/motor_calculo_v2.py:625`.
+- Imports diretos de `periodos_do_dia` nos testes: [nao verificado]
+  - `app/folha/tests/test_furo_so_intervalo_nao_retem.py:39`
+  - `app/ponto/tests/test_e3_completa_o_marco_manda.py:83` e `:197`
+  - `app/ponto/tests/test_geradora_da_ata_pela_juiza.py:7`
+  - `app/ponto/tests/test_juiz_batida.py:78`, `:110`, `:121`, `:142`, `:152`, `:167`, `:181` e `:195`
+  - `app/ponto/tests/test_o119_intra_de_todas_as_pausas.py:102` e `:125`
+  - `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:60`, `:125` e `:163`
+  - `app/ponto/tests/test_o68b_papel_da_ata_no_motor.py:368`, `:378`, `:388`, `:399` e `:407`
+  - `app/ponto/tests/test_premarcacao_sem_marcos.py:136`
+- Outros acessos de teste a `periodos_do_dia` — `test_flip_auto_relogio` extrai a função do fonte em `app/ponto/tests/test_flip_auto_relogio.py:34`, e `test_resolver_f1a` chama a função pelo módulo carregado em `app/ponto/tests/test_resolver_f1a.py:409`.
+
+## 05/12 14:29 · sessao fadf67766287 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+RESUMO: bloqueia 2 | proximo: Code rodar os dois módulos e os mutantes na pista | onde: app/ponto/tests/test_dst_l2_jz1_c3_lote_portao.py:20 e app/ponto/tests/test_o_outbox_celula.py:10  
+leis lidas: LEI-AKITA (`CLAUDE.md:11–64`), L-061 e L-126 (`app/docs/LEIS.md:95,147`), O-OUTBOX e E4B (`app/docs/CORTES.md:501,522`), LASTRO-PARTE-2 e RED-CERTO (`app/docs/PROMPTS.md:1859,3224–3225,3258,3265`), D5 (`app/ponto/services/cartorio.py:49–57`).
+
+- **D5.** A mesma batida de entrada encerra o chamado. O teste captura os PKs anteriores e exige zero ocorrências D5 e exatamente uma nota nova `BUG 114`, com `07:00` e o dia da jornada. As asserções passaram em memória. Suprimir a chamada de `anexar_nota_de_lastro` fez a contagem falhar com `0 != 1`. Emitir D5 com a lista de rejeições vazia fez a asserção de zero falhar com `1 != 0`. (`app/ponto/tests/test_dst_l2_jz1_c3_lote_portao.py:311–324`, `app/ponto/services/cartorio.py:1026–1034`)
+- **RED 7.** O fixture usa uma célula sem batidas, carimba a impressão e lavra `justificado` pela porta admin, com `E 07:00` acesa por dispensa e sem `S 07:00`. O ramo sem adesão mantém a impressão estável quando o chamado nasce. A drenagem e todas as asserções originais ficaram idênticas byte a byte e seguem cobrindo `abrir` e `criar`, nascimento vivo, emissão `1/0` e fecho no consumo. A asserção de emissão passou em memória na linha 443. Suprimir `emitir_evento_celula` no receiver fez essa linha falhar com `0 != 1`. (`app/ponto/tests/test_o_outbox_celula.py:410–452`, `app/ponto/services/cartorio.py:1250–1259,1304–1313`, `app/chamados/signals.py:205–230`)
+
+Os dois módulos foram chamados separadamente por `unittest` e pararam nos imports de `django.contrib` e `django.test`. O resultado integrado das asserções e dos mutantes fica **[nao verificado]**. O módulo auxiliar `test_e4b_c5_sem_banco` passou com 41 testes. (`app/ponto/tests/test_dst_l2_jz1_c3_lote_portao.py:20`, `app/ponto/tests/test_o_outbox_celula.py:10`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1,996,1107`)
+
+O diff contém os dois testes e a mensagem da volta. [msg_c20.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-123246/app/msg_c20.txt:1) [nao verificado]
 
 ## 05/12 14:22 · sessao 674b81c9d6ef · GRADE-FONTE-EM-DADOS · construtor · origem=Code
 
@@ -307,43 +358,4 @@ PYTHONDONTWRITEBYTECODE=1 python3 manage.py test ponto.tests.test_par_pelo_turno
 
 O [log](/home/ronald/wt-codex-par-pelo-turno-130937/app/prova_c2red.txt:2) inclui os dois comandos e o [comando literal da execução auxiliar](/home/ronald/wt-codex-par-pelo-turno-130937/app/prova_c2red.txt:24).
 
-## 05/12 13:22 · sessao 90cad483485f · GRADE-FONTE-EM-DADOS · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir os selos, o RED e os mutantes, e opus verificar | onde: bin/placar_grade.py:648  
-leis lidas: LEI-AKITA, selo de conduta, cláusula pétrea, L-106, L-123, L-126, RED-CERTO e GRADE-DESCONGELA-0412-2359. [Referências no relatório](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md:2)
-
-| Bloqueio | Cura na origem | RED em `cbc509eb5` e mutantes mortos |
-| --- | --- | --- |
-| 1. Placar | As duas projeções leem a medição gravada na tomada. `bin/placar_grade.py:648`, `bin/placar_grade.py:725` | `pct=7` só na raspagem produziu `7.0` no público e `100.0` no privado. Reintroduzir o recálculo reproduziu a falha. `bin/tests/test_grade_publicada.py:413` |
-| 2. `por_frente.md` | A publicação raspa os bytes conferidos da emissão privada e relê a projeção antes de promovê-la. `bin/gerar_inventario.py:507`, `bin/gerar_inventario.py:541` | A base já lia a frente privada, mas aceitava adulteração na gravação temporária. Morreram os mutantes que pulam a comparação da frente ou voltam a ler a frente local. `bin/tests/test_grade_publicada.py:1084` |
-| 3. Cinco SHA-256 | A publicação confere o manifesto antes da raspagem e usa os bytes conferidos. `bin/gerar_inventario.py:512`, `bin/gerar_inventario.py:524` | A base dava `DIVERGE` e retinha a promoção, mas já havia iniciado a raspagem. Atrasar a guarda voltou a falhar. Omitir o SHA-256 de qualquer um dos cinco arquivos falhou no `--check` e na publicação. `bin/tests/test_grade_publicada.py:1100` |
-| 4. Reaproveitamento | `--se-novo-deploy` e `--check` usam o mesmo validador. `bin/gerar_inventario.py:644`, `bin/gerar_inventario.py:700` | A base reaproveitava `{}` e manifesto com SHA divergente. Morreram os mutantes que voltam à guarda por existência ou ignoram as divergências. `bin/tests/test_grade_fonte_em_dados.py:834` |
-
-**RED local:** 4 testes, 9 falhas de asserção, zero erros. **Mutantes:** 11 mortos por asserção, zero erros. [Comandos e logs](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md:11) [nao verificado]
-
-**Selos de host, todos com rc 0:** `test_grade_publicada.py` **61**, `test_grade_fonte_em_dados.py` **42**, `test_placar_grade.sh` **37**, `test_inventario_gerador.sh` **5**. O selo do Placar conferiu **469 obras e zero recusas**. [Log dos selos](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md:39)
-
-Corrigi também a etiqueta ESC-15, que apontava para uma linha vazia e impedia o Inventário de chegar às asserções. Ela passou a apontar para a função exercitada pelo caso. `app/ponto/tests/test_inventario_escala.py:475`, `app/ponto/services/espelho.py:968`
-
-Entregues [r.md](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/r.md) e [msg_c19.txt](/home/ronald/wt-codex-grade-fonte-em-dados-131136/app/msg_c19.txt). Certificação pelo Code e pelo opus, suíte integral após a cura e produção [nao verificado]. [nao verificado]
-
-## 05/12 13:20 · sessao 4ee6674d0e41 · CATRACA-SEM-LINHA · construtor · origem=Code
-
-Na c2e, os dois mutantes do brief agora terminam com **rc 1, `FAILED (failures=2)`**, e os controles passam. [Provas antes e depois](/home/ronald/wt-codex-catraca-sem-linha-125659/app/r.md:11)
-
-| Mutante | Base `e3de6134e` | Cópia c2e |
-| --- | --- | --- |
-| `omite_dia_da_jornada` | rc 2, `TypeError`, 3 erros | rc 1, 2 falhas. Ao ignorar o mapa, a batida cai fora da competência e some do diagnóstico. [Teste](/home/ronald/wt-codex-catraca-sem-linha-125659/app/ponto/tests/test_ramo2b_c2_base_da_he.py:783) | [nao verificado]
-| `c5_dia_sem_leitura_da_lavra` | rc 1 no preparo, 0 ocorrências da âncora | rc 1, 2 falhas. A troca do dia da lavra pelo dia civil altera as duas partições esperadas. [Teste](/home/ronald/wt-codex-catraca-sem-linha-125659/app/ponto/tests/test_noturno_v8_ft_no_dia_da_lavra.py:37) | [nao verificado]
-
-O censo registrou **82 defeitos de preparo ou veredito na base**. Na cópia, **81 variantes chegaram à asserção em provas locais**. A última teve a âncora corrigida e o veredito Ruff B023 ficou [nao verificado]. As execuções ORM, a suite inteira e as certificações do Code e do opus estão marcadas no relatório. [Censo e limites das provas](/home/ronald/wt-codex-catraca-sem-linha-125659/app/r.md:83) [nao verificado]
-
-A conferência final reuniu 31 arquivos de teste e os dois entregáveis. O HEAD segue em `e3de6134e`. [r.md](/home/ronald/wt-codex-catraca-sem-linha-125659/app/r.md:91) · [msg_c2e.txt](/home/ronald/wt-codex-catraca-sem-linha-125659/app/msg_c2e.txt:1)
-
-## 05/12 13:20 · sessao 1048b4bcca7d · - · - · origem=Ronald (tmux)
-
-Levantei 50 variantes defeituosas em Chamados e enviei ao construtor as correções e os vereditos por variante. O relatório distingue as execuções diretas, as provas em memória e os roteiros ORM [nao verificado]. `app/r.md:47`
-
-Reexecutei os quatro casos CEF na cópia editada. Cada mutante retornou rc 1 com `FAILED (failures=1)`. O controle retornou rc 0 com 14 testes. `app/chamados/tests/test_cef_c3_sem_banco.py:155`, `:178`, `:233` e `:243`
-
-_10679 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10682 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
