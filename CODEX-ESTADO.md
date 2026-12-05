@@ -1,7 +1,383 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 01:18** · publicado em **05/12/2026 01:21** (UTC-3)
+> Ultima resposta processada: **05/12/2026 01:26** · publicado em **05/12/2026 01:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 01:26 · sessao c2c6bd0cbda4 · RESOLVER-F1 · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: conferir as provas materiais por ID e reconciliar o histórico de 38431 | onde: plano_c12_r.md:179  
+leis lidas: LEI-AKITA 2, 5, 8 e 9 (`CLAUDE.md:14`, `CLAUDE.md:22`, `CLAUDE.md:29`, `CLAUDE.md:31`), L-099, L-092, L-126, L-130 e L-113 (`app/docs/LEIS.md:122`, `app/docs/LEIS.md:125`, `app/docs/LEIS.md:147`, `app/docs/LEIS.md:151`, `app/docs/LEIS.md:155`) e L-123 (`app/docs/PLANO-PADROES.md:61`).
+
+**Veredito para o opus final: não.** O cruzamento fecha em **271 de 271 IDs**. O diff c10 fornecido contém **270 trocas de veredito**, todas reproduzidas nas fotos. **0 de 270** têm dono comprovado. No universo das fotos, a contagem por dono fecha em `obra=0`, `base=0`, `dado=0`, `[nao verificado]=271`. `obra.tsv:2–272`, `base.tsv:2–272`, `diff_passivo_limpo.txt:5–1050`, `plano_c12_r.md:179–189`
+
+| Base → obra nas fotos | `igual` | `inverte` | `ausente` | Total |
+|---|---:|---:|---:|---:|
+| `nao → sim` | 154 | 0 | 0 | 154 |
+| `sim → nao` | 116 | 0 | 1 | 117 |
+| **Total** | **270** | **0** | **1** | **271** |
+
+Contagem pelos vereditos dos anexos, pareados por ID. A previsão do plano era de 153 ganhos e 118 perdas no c10. O trecho fornecido registra **154 ganhos, 116 perdas e 1 par `sim → sim`**. O ID **27394** é um dos ganhos e tem os dois lados em hunks diferentes. `obra.tsv:2–272`, `base.tsv:2–272`, `diff_passivo_limpo.txt:5–1050`, `diff_passivo_limpo.txt:482–488`, `plano_c12_r.md:12`
+
+- **38431** fica `ausente` na coluna de direção porque o c10 registra `sim → sim`. As fotos registram `sim → nao`, de `slot_vinculada` com testemunha `119701` na base para `sem_lastro` na obra. A causa da diferença histórica fica **[nao verificado]**. `diff_passivo_limpo.txt:723–726`, `base.tsv:186`, `obra.tsv:186`, `plano_c12_r.md:179`
+- **Prova de dono.** Nos 154 ganhos reproduzidos, os ramos da obra apontam 124 destinos encerrados, 26 lâmpadas do espelho, 3 slots com vinculada e 1 slot. Nas 116 perdas reproduzidas, a base aponta 85 slots com vinculada, 30 slots e 1 `plantio_sem_slot_existencia` (4518). Os TSVs localizam as testemunhas por PK. A confirmação material da janela e do destino, do tipo, minuto e marco das batidas, e da igualdade dos insumos fica **[nao verificado]**. `obra.tsv:2–272`, `base.tsv:2–272`, `base.tsv:9`, `plano_c12_r.md:181–189`
+- **Pouso pela L-099.** Há **0 IDs com `dono=obra` comprovado e 0 contradições confirmadas**. O bloqueio é o fechamento da atribuição por ID. A cópia traz o juiz booleano, incluindo a aceitação por existência no ramo legado. O `arquivo:linha` executado na obra `a88d2e46d` por ID fica **[nao verificado]**. `app/docs/LEIS.md:122`, `plano_c12_r.md:181–189`, `app/chamados/juizes.py:720`, `app/chamados/juizes.py:810–821`
+
+A tabela segue a ordem dos TSVs. Contando o cabeçalho como linha 1, cada linha da tabela tem o mesmo número nos dois anexos. A direção usa `<` como base e `>` como obra no diff c10. `obra.tsv:1–272`, `base.tsv:1–272`, `diff_passivo_limpo.txt:5–1050`, `plano_c12_r.md:9`
+
+```text
+id	valor_obra	valor_base	direcao_c10	dono
+2667	sim	nao	igual	[nao verificado]
+2750	nao	sim	igual	[nao verificado]
+2900	nao	sim	igual	[nao verificado]
+3499	sim	nao	igual	[nao verificado]
+3828	sim	nao	igual	[nao verificado]
+3964	sim	nao	igual	[nao verificado]
+4064	sim	nao	igual	[nao verificado]
+4518	nao	sim	igual	[nao verificado]
+4618	nao	sim	igual	[nao verificado]
+4634	nao	sim	igual	[nao verificado]
+4635	nao	sim	igual	[nao verificado]
+4637	nao	sim	igual	[nao verificado]
+4755	nao	sim	igual	[nao verificado]
+4898	nao	sim	igual	[nao verificado]
+4939	sim	nao	igual	[nao verificado]
+4995	nao	sim	igual	[nao verificado]
+6034	nao	sim	igual	[nao verificado]
+6258	nao	sim	igual	[nao verificado]
+6369	sim	nao	igual	[nao verificado]
+6373	sim	nao	igual	[nao verificado]
+7009	sim	nao	igual	[nao verificado]
+7747	nao	sim	igual	[nao verificado]
+8746	nao	sim	igual	[nao verificado]
+8973	sim	nao	igual	[nao verificado]
+9310	sim	nao	igual	[nao verificado]
+9716	sim	nao	igual	[nao verificado]
+9886	sim	nao	igual	[nao verificado]
+10208	sim	nao	igual	[nao verificado]
+10995	nao	sim	igual	[nao verificado]
+11067	sim	nao	igual	[nao verificado]
+11263	nao	sim	igual	[nao verificado]
+11732	sim	nao	igual	[nao verificado]
+11770	sim	nao	igual	[nao verificado]
+11983	sim	nao	igual	[nao verificado]
+11988	sim	nao	igual	[nao verificado]
+12007	sim	nao	igual	[nao verificado]
+12013	sim	nao	igual	[nao verificado]
+12037	sim	nao	igual	[nao verificado]
+12043	sim	nao	igual	[nao verificado]
+12051	sim	nao	igual	[nao verificado]
+12054	sim	nao	igual	[nao verificado]
+12067	sim	nao	igual	[nao verificado]
+12081	sim	nao	igual	[nao verificado]
+12088	sim	nao	igual	[nao verificado]
+12092	sim	nao	igual	[nao verificado]
+12300	sim	nao	igual	[nao verificado]
+12426	sim	nao	igual	[nao verificado]
+12465	sim	nao	igual	[nao verificado]
+12608	sim	nao	igual	[nao verificado]
+13029	sim	nao	igual	[nao verificado]
+13036	sim	nao	igual	[nao verificado]
+13040	sim	nao	igual	[nao verificado]
+13044	sim	nao	igual	[nao verificado]
+13048	sim	nao	igual	[nao verificado]
+13295	sim	nao	igual	[nao verificado]
+13319	sim	nao	igual	[nao verificado]
+14548	sim	nao	igual	[nao verificado]
+14756	sim	nao	igual	[nao verificado]
+14897	sim	nao	igual	[nao verificado]
+14901	sim	nao	igual	[nao verificado]
+15233	sim	nao	igual	[nao verificado]
+15450	nao	sim	igual	[nao verificado]
+15542	nao	sim	igual	[nao verificado]
+15557	sim	nao	igual	[nao verificado]
+15675	nao	sim	igual	[nao verificado]
+15711	sim	nao	igual	[nao verificado]
+15722	sim	nao	igual	[nao verificado]
+15857	nao	sim	igual	[nao verificado]
+15890	nao	sim	igual	[nao verificado]
+16037	sim	nao	igual	[nao verificado]
+16190	sim	nao	igual	[nao verificado]
+16411	sim	nao	igual	[nao verificado]
+20805	nao	sim	igual	[nao verificado]
+20841	sim	nao	igual	[nao verificado]
+20843	sim	nao	igual	[nao verificado]
+20846	sim	nao	igual	[nao verificado]
+20849	sim	nao	igual	[nao verificado]
+20850	sim	nao	igual	[nao verificado]
+20860	sim	nao	igual	[nao verificado]
+20866	nao	sim	igual	[nao verificado]
+20872	nao	sim	igual	[nao verificado]
+20875	nao	sim	igual	[nao verificado]
+20878	nao	sim	igual	[nao verificado]
+20883	sim	nao	igual	[nao verificado]
+20934	nao	sim	igual	[nao verificado]
+20991	nao	sim	igual	[nao verificado]
+21041	nao	sim	igual	[nao verificado]
+21093	sim	nao	igual	[nao verificado]
+21122	nao	sim	igual	[nao verificado]
+21274	sim	nao	igual	[nao verificado]
+21300	nao	sim	igual	[nao verificado]
+22026	nao	sim	igual	[nao verificado]
+22269	sim	nao	igual	[nao verificado]
+23356	nao	sim	igual	[nao verificado]
+23359	sim	nao	igual	[nao verificado]
+24950	sim	nao	igual	[nao verificado]
+25140	sim	nao	igual	[nao verificado]
+25441	sim	nao	igual	[nao verificado]
+25844	sim	nao	igual	[nao verificado]
+25863	sim	nao	igual	[nao verificado]
+26103	sim	nao	igual	[nao verificado]
+26574	sim	nao	igual	[nao verificado]
+26738	sim	nao	igual	[nao verificado]
+26842	nao	sim	igual	[nao verificado]
+26882	sim	nao	igual	[nao verificado]
+26883	nao	sim	igual	[nao verificado]
+26931	nao	sim	igual	[nao verificado]
+26932	nao	sim	igual	[nao verificado]
+26940	sim	nao	igual	[nao verificado]
+27080	nao	sim	igual	[nao verificado]
+27105	nao	sim	igual	[nao verificado]
+27222	nao	sim	igual	[nao verificado]
+27224	nao	sim	igual	[nao verificado]
+27249	sim	nao	igual	[nao verificado]
+27250	nao	sim	igual	[nao verificado]
+27252	nao	sim	igual	[nao verificado]
+27329	nao	sim	igual	[nao verificado]
+27348	nao	sim	igual	[nao verificado]
+27381	nao	sim	igual	[nao verificado]
+27390	nao	sim	igual	[nao verificado]
+27393	sim	nao	igual	[nao verificado]
+27394	sim	nao	igual	[nao verificado]
+27395	sim	nao	igual	[nao verificado]
+27396	sim	nao	igual	[nao verificado]
+27397	sim	nao	igual	[nao verificado]
+27398	sim	nao	igual	[nao verificado]
+27399	nao	sim	igual	[nao verificado]
+27460	nao	sim	igual	[nao verificado]
+27471	sim	nao	igual	[nao verificado]
+27567	sim	nao	igual	[nao verificado]
+27569	sim	nao	igual	[nao verificado]
+27675	nao	sim	igual	[nao verificado]
+29252	nao	sim	igual	[nao verificado]
+29373	sim	nao	igual	[nao verificado]
+29928	sim	nao	igual	[nao verificado]
+31177	nao	sim	igual	[nao verificado]
+31178	nao	sim	igual	[nao verificado]
+31353	sim	nao	igual	[nao verificado]
+31418	nao	sim	igual	[nao verificado]
+31464	sim	nao	igual	[nao verificado]
+31833	nao	sim	igual	[nao verificado]
+31938	sim	nao	igual	[nao verificado]
+31942	sim	nao	igual	[nao verificado]
+32340	sim	nao	igual	[nao verificado]
+32652	sim	nao	igual	[nao verificado]
+32684	nao	sim	igual	[nao verificado]
+33509	sim	nao	igual	[nao verificado]
+33585	sim	nao	igual	[nao verificado]
+33586	sim	nao	igual	[nao verificado]
+33654	sim	nao	igual	[nao verificado]
+33727	sim	nao	igual	[nao verificado]
+33772	sim	nao	igual	[nao verificado]
+33818	sim	nao	igual	[nao verificado]
+33819	sim	nao	igual	[nao verificado]
+33930	sim	nao	igual	[nao verificado]
+33931	sim	nao	igual	[nao verificado]
+33956	sim	nao	igual	[nao verificado]
+33978	sim	nao	igual	[nao verificado]
+33979	sim	nao	igual	[nao verificado]
+34040	sim	nao	igual	[nao verificado]
+34191	sim	nao	igual	[nao verificado]
+34504	nao	sim	igual	[nao verificado]
+34578	nao	sim	igual	[nao verificado]
+34672	sim	nao	igual	[nao verificado]
+34807	nao	sim	igual	[nao verificado]
+35281	nao	sim	igual	[nao verificado]
+35300	sim	nao	igual	[nao verificado]
+35529	sim	nao	igual	[nao verificado]
+35844	nao	sim	igual	[nao verificado]
+35960	nao	sim	igual	[nao verificado]
+36073	sim	nao	igual	[nao verificado]
+36075	sim	nao	igual	[nao verificado]
+36147	nao	sim	igual	[nao verificado]
+36389	nao	sim	igual	[nao verificado]
+36412	sim	nao	igual	[nao verificado]
+37232	sim	nao	igual	[nao verificado]
+37233	sim	nao	igual	[nao verificado]
+37383	sim	nao	igual	[nao verificado]
+37384	sim	nao	igual	[nao verificado]
+38129	nao	sim	igual	[nao verificado]
+38151	sim	nao	igual	[nao verificado]
+38161	sim	nao	igual	[nao verificado]
+38291	nao	sim	igual	[nao verificado]
+38430	nao	sim	igual	[nao verificado]
+38431	nao	sim	ausente	[nao verificado]
+38829	nao	sim	igual	[nao verificado]
+38875	sim	nao	igual	[nao verificado]
+38967	sim	nao	igual	[nao verificado]
+39009	nao	sim	igual	[nao verificado]
+39571	nao	sim	igual	[nao verificado]
+39772	nao	sim	igual	[nao verificado]
+40000	sim	nao	igual	[nao verificado]
+40151	nao	sim	igual	[nao verificado]
+40199	sim	nao	igual	[nao verificado]
+40200	sim	nao	igual	[nao verificado]
+40233	nao	sim	igual	[nao verificado]
+40435	nao	sim	igual	[nao verificado]
+40726	sim	nao	igual	[nao verificado]
+41013	sim	nao	igual	[nao verificado]
+41355	nao	sim	igual	[nao verificado]
+42486	sim	nao	igual	[nao verificado]
+42487	nao	sim	igual	[nao verificado]
+42502	sim	nao	igual	[nao verificado]
+42634	nao	sim	igual	[nao verificado]
+42772	nao	sim	igual	[nao verificado]
+43443	sim	nao	igual	[nao verificado]
+43581	nao	sim	igual	[nao verificado]
+43630	sim	nao	igual	[nao verificado]
+43843	sim	nao	igual	[nao verificado]
+43879	sim	nao	igual	[nao verificado]
+43880	sim	nao	igual	[nao verificado]
+44046	sim	nao	igual	[nao verificado]
+44366	nao	sim	igual	[nao verificado]
+44430	nao	sim	igual	[nao verificado]
+44662	nao	sim	igual	[nao verificado]
+44757	sim	nao	igual	[nao verificado]
+44758	sim	nao	igual	[nao verificado]
+45046	sim	nao	igual	[nao verificado]
+45200	nao	sim	igual	[nao verificado]
+45221	sim	nao	igual	[nao verificado]
+45222	sim	nao	igual	[nao verificado]
+45225	nao	sim	igual	[nao verificado]
+45601	sim	nao	igual	[nao verificado]
+45738	nao	sim	igual	[nao verificado]
+45819	sim	nao	igual	[nao verificado]
+45884	sim	nao	igual	[nao verificado]
+45885	sim	nao	igual	[nao verificado]
+45991	sim	nao	igual	[nao verificado]
+45999	nao	sim	igual	[nao verificado]
+46025	nao	sim	igual	[nao verificado]
+46434	sim	nao	igual	[nao verificado]
+46435	nao	sim	igual	[nao verificado]
+46753	sim	nao	igual	[nao verificado]
+47144	nao	sim	igual	[nao verificado]
+48752	nao	sim	igual	[nao verificado]
+49126	sim	nao	igual	[nao verificado]
+50079	nao	sim	igual	[nao verificado]
+50080	nao	sim	igual	[nao verificado]
+50663	nao	sim	igual	[nao verificado]
+50756	nao	sim	igual	[nao verificado]
+50801	sim	nao	igual	[nao verificado]
+51086	sim	nao	igual	[nao verificado]
+51892	nao	sim	igual	[nao verificado]
+52239	nao	sim	igual	[nao verificado]
+53174	nao	sim	igual	[nao verificado]
+53446	sim	nao	igual	[nao verificado]
+53898	nao	sim	igual	[nao verificado]
+54223	nao	sim	igual	[nao verificado]
+54583	sim	nao	igual	[nao verificado]
+54584	nao	sim	igual	[nao verificado]
+54789	sim	nao	igual	[nao verificado]
+54797	nao	sim	igual	[nao verificado]
+57517	nao	sim	igual	[nao verificado]
+57990	nao	sim	igual	[nao verificado]
+58113	nao	sim	igual	[nao verificado]
+58122	sim	nao	igual	[nao verificado]
+58552	nao	sim	igual	[nao verificado]
+58762	nao	sim	igual	[nao verificado]
+59061	sim	nao	igual	[nao verificado]
+59063	nao	sim	igual	[nao verificado]
+59092	nao	sim	igual	[nao verificado]
+59123	sim	nao	igual	[nao verificado]
+59680	nao	sim	igual	[nao verificado]
+60524	nao	sim	igual	[nao verificado]
+60593	nao	sim	igual	[nao verificado]
+60596	nao	sim	igual	[nao verificado]
+60872	nao	sim	igual	[nao verificado]
+61136	sim	nao	igual	[nao verificado]
+61184	nao	sim	igual	[nao verificado]
+62031	nao	sim	igual	[nao verificado]
+63358	nao	sim	igual	[nao verificado]
+```
+
+## 05/12 01:24 · sessao 9a6d93d38908 · UI-RESCISAO · leitura · origem=Code
+
+RESUMO: bloqueia 5 | proximo: corrigir a fixture, declarar o leitor e o candidato de turno, regenerar o MAPA | onde: app/folha/tests/test_rescisao.py:99
+leis lidas: L-099 (`app/docs/ESTRUTURAL.md:29`), L-110 (`app/docs/LEIS.md:136`), LEI-AKITA 1, 2, 5, 9, 10 e 13 (`CLAUDE.md:11`, `:14`, `:22`, `:31`, `:33`, `:39`), L9 (`app/docs/LEIS-UI.md:95`), AUSENCIA-COBRE (`app/ponto/turnos.py:2548`), LEI-DESLIGADO-NAO-TRAVA (`app/folha/export.py:1320`), O58 e O59 (`app/docs/BACKLOG.md:1503`, `:1504`)
+
+## 1. Dono de cada queda
+
+**Inteira: 5 da UI-RESCISAO, 15 do CRON-15 e 1 do instrumento de smoke Chromium.** O ERROR do GREEN repete o mesmo defeito de fixture da inteira. A classificação usa os tracebacks, o código da cópia e os censos estáticos reproduzidos em leitura. O diff integral `bdb99948b..695e933bb` ficou [nao verificado], pois a cópia está sem metadados Git e a base indicada não está disponível nela. `app/folha/tests/test_rescisao.py:99`, `app/core/tests/marca_cron15.py:32`, `app/relatorios/tests/test_fonte_dos_totais_tem_leitor.py:112`, `app/core/tests/test_medida_turno_do_par.py:575`, `app/core/tests/test_selo_diagrama_do_codigo.py:46`, `:98`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:168`.
+
+| Ocorrência | Dono e prova |
+|---|---|
+| Inteira ERROR — `test_posicao_le_os_fatos_atuais_sem_emitir` | **(a) UI-RESCISAO.** O `create()` da fixture c1d chega ao `INSERT` com `registrado_por_id=NULL`. `app/folha/tests/test_rescisao.py:1`, `:99`, `app/ponto/models.py:814`, `:921`. |
+| GREEN ERROR — `test_posicao_le_os_fatos_atuais_sem_emitir` | **(a) UI-RESCISAO.** Mesmo `NotNullViolation`, no mesmo `create()`, antes do GET da posição. `GREEN_c1d.log:15`, `app/folha/tests/test_rescisao.py:99`, `:112`, `app/ponto/models.py:814`. |
+| Inteira FAIL — `test_salvar_atestado_como_falta_atualiza_efeito_chips_e_painel` | **(c) Instrumento de smoke Chromium/CDP da edição de ausência.** `Invalid InterceptionId.` chega em `medidas['motivo']` enquanto a sonda aguarda o GET. `app/core/tests/test_smoke_clique_ausencia_efeito.py:35`, `:161`, `:168`, `:176`, `app/core/tests/smoke_feriado_chromium.js:48`, `:58`. |
+| Inteira FAIL — `test_a_classificar_publicado_sem_entrar_como_criterio_amplo` | **(a) UI-RESCISAO.** O censo inclui `folha/services/rescisao.py::posicao` em `B2_menos_B1` e a publicação `CLASSIFICAR` ficou sem a entrada. `app/folha/services/rescisao.py:68`, `:82`, `app/core/medida_turno_do_par.py:430`, `app/core/tests/test_medida_turno_do_par.py:420`, `:575`. |
+| Inteira FAIL — `test_MORDE_o_censo_de_LEITORES_esta_declarado_e_nao_cresceu_calado` | **(a) UI-RESCISAO.** A diferença de conjuntos é o template da posição, ausente de `LEITORES`. `app/templates/folha/_rescisao_posicao.html:34`, `app/relatorios/tests/test_fonte_dos_totais_tem_leitor.py:42`, `:112`. |
+| Inteira FAIL — `test_MORDE_o_mmd_commitado_bate_com_o_codigo` | **(a) UI-RESCISAO.** O diagnóstico é `DIVERGE: docs/MAPA.md`. Os POSTs de busca e PDF entram no censo que alimenta o mapa. `app/core/tests/test_selo_diagrama_do_codigo.py:29`, `:46`, `app/folha/views_rescisao.py:37`, `:76`, `app/core/management/commands/gerar_diagrama.py:802`, `:842`, `:923`. |
+| Inteira FAIL — `test_MORDE_uma_aresta_a_mais_no_mmd_derruba_o_selo` | **(a) UI-RESCISAO.** A queda é na checagem **depois** da restauração do `.mmd`. O mesmo `MAPA.md` mantém o retorno em `1`. `app/core/tests/test_selo_diagrama_do_codigo.py:88`, `:93`, `:95`, `:98`, `app/core/management/commands/gerar_diagrama.py:923`. |
+
+Os **15 ERRORs restantes** são **(b) CRON-15 vencida / `CronNaoCabe`**, um por linha abaixo. Todos constam de `MARCADOS`. A cópia traz `PRAZO=04/12/2026`. No dia 05/12 o decorador devolve o teste sem `expectedFailure`. Reproduzi em leitura a mesma recusa do traceback: `sombra.sh` tem `5188 s`, arredondados a 87 min. Com o vizinho às 05:25 e 2 min de tolerância, o início exigido é 03:56, antes do piso 04:05. A prorrogação até 12/12 e a obra `CRON-15-PRAZO-1212` são informadas no pedido. A aplicação do aval nesta cópia está [nao verificado]. `app/core/tests/marca_cron15.py:27`, `:32`, `:52`, `:57`, `:60`, `app/config/crons_duracao.json:78`, `app/config/crons.py:219`, `:266`, `:271`.
+
+| ERROR da inteira | Entrada do traceback até a causa comum |
+|---|---|
+| `test_por_empresa_expande_universo` | `app/chamados/tests/test_contract_crons.py:59` → `linhas()` em `app/config/crons.py:1911` |
+| `test_sem_duplicata` | `app/chamados/tests/test_contract_crons.py:51` → `linhas()` em `app/config/crons.py:1911` |
+| `test_allowlist_nao_esta_podre` | `app/chamados/tests/test_contract_crons.py:109` → `_pares()` lê `sched` em `:94` |
+| `test_ordem_dos_estagios_diarios` | `app/chamados/tests/test_contract_crons.py:104` → `_pares()` lê `sched` em `:94` |
+| `test_placar_acusa_dependencia_quebrada` | `app/chamados/tests/test_contract_crons.py:405` → `esperados()` em `app/core/management/commands/pipeline_placar.py:45` |
+| `test_sem_sobreposicao_no_bloco_diario` | `app/chamados/tests/test_contract_crons.py:349` lê `sched` diretamente |
+| `test_MORDE_a_corrente_nao_viaja_INLINE_na_linha` | `app/chamados/tests/test_contract_crons.py:155` → `linhas()` em `app/config/crons.py:1911` |
+| `test_MORDE_nenhuma_linha_renderizada_passa_do_TETO_do_cron` | `app/chamados/tests/test_contract_crons.py:140` → `linhas()` em `app/config/crons.py:1911` |
+| `test_exit2_e_alarme_nao_erro` | `app/chamados/tests/test_contract_crons.py:201` → `placar()` → `esperados()` em `app/core/management/commands/pipeline_placar.py:112`, `:45` |
+| `test_placar_acusa_nao_rodou_e_erro` | `app/chamados/tests/test_contract_crons.py:181` → `placar()` → `esperados()` em `app/core/management/commands/pipeline_placar.py:112`, `:45` |
+| `test_toda_linha_renderizada_passa_pelo_envelope` | `app/chamados/tests/test_contract_crons.py:121` → `linhas()` em `app/config/crons.py:1911` |
+| `test_o_derivado_respeita_o_PISO_do_dump` | Chamada direta em `app/chamados/tests/test_cron_longo_sai_da_medida.py:68` → `app/config/crons.py:271` |
+| `test_o_derivado_termina_ANTES_do_vizinho_com_a_tolerancia` | Chamada direta em `app/chamados/tests/test_cron_longo_sai_da_medida.py:57` → `app/config/crons.py:271` |
+| `test_MORDE_com_medida_ele_deriva_como_sempre` | Chamada direta em `app/chamados/tests/test_cron_longo_sai_da_medida.py:136` → `app/config/crons.py:271` |
+| `test_horario_livre_e_nome_desconhecido_contam_sempre` | `app/core/tests/test_contract_crons_duracao_horario.py:54` lê `sched` diretamente |
+
+Toda leitura indireta de `sched` acima passa pelo `__getitem__`, que executa a função da sombra e chega ao mesmo `raise`. `app/config/crons.py:94`, `:350`, `:271`.
+
+## 2. Causa e cura mínima da posição
+
+**Cura no teste.** Adicionar `registrado_por=self.ator` às **três** criações de `Ausencia`. A primeira aborta em `:99` e as duas seguintes também omitem a FK obrigatória. O ator já existe na fixture. Para representar a ausência ainda sem decisão, usar `status='aguardando_decisao'` na segunda criação. O literal `pendente` saiu das escolhas do modelo e é um problema da fixture distinto do `NOT NULL` observado. `app/folha/tests/test_rescisao.py:36`, `:99`, `:101`, `:103`, `app/ponto/models.py:693`, `:814`, `:921`.
+
+**O teste diz a regra, sim.** Ele fixa o recorte até o desligamento, exige o saldo com o sinal do espelho, distingue ausência aprovada de ausência ainda sem decisão, mostra falta decidida e furo informativo, delega proporcionais ao Domínio e exige zero emissões na consulta. A queda ocorre na montagem dos fatos, antes de qualquer uma dessas verificações. A correção da fixture preserva as asserções e a obrigatoriedade da autoria em produção. `app/folha/tests/test_rescisao.py:80`, `:99`, `:107`, `:113`, `:126`, `app/ponto/turnos.py:2548`, `app/folha/export.py:169`, `:1339`, `app/ponto/models.py:814`.
+
+## 3. Censo de leitores
+
+Há **um** leitor adicional no censo reproduzido, `templates/folha/_rescisao_posicao.html`. É a posição no drawer **Folha → Rescisão**, que imprime **“Fonte do resumo:”** seguido do valor publicado, quando presente. O escritor fornece `folha`, `lavratura` ou `sem apuracao ainda` no ramo da competência completa. `app/templates/folha/index.html:14`, `app/folha/views_rescisao.py:46`, `app/templates/folha/_rescisao_posicao.html:34`, `app/relatorios/cartao_pela_celula.py:328`, `:347`, `:352`.
+
+Acrescentar o caminho relativo a `app/` em `LEITORES`, manter a igualdade exata entre conjuntos e registrar no RELATO a tela e a palavra exibida. A lista passa de três para quatro arquivos. `app/relatorios/tests/test_fonte_dos_totais_tem_leitor.py:42`, `:71`, `:87`, `:112`.
+
+## 4. Os dois MORDE do diagrama
+
+**Regenerar o par na wt. O arquivo que o traceback demonstrou divergente é `app/docs/MAPA.md`.** O gerador compara ambos separadamente. O primeiro MORDE usa uma mensagem fixa que nomeia o `.mmd`. No segundo, a aresta temporária já foi removida quando a checagem final acusa o mapa. A busca e a emissão são reconhecidas pelo censo estático por aceitarem POST, e o mapa publica essa contagem. `app/core/tests/test_selo_diagrama_do_codigo.py:44`, `:85`, `:95`, `app/core/management/commands/gerar_diagrama.py:842`, `:923`, `app/core/portas_da_tela.py:55`, `:139`, `app/folha/views_rescisao.py:37`, `:76`.
+
+No ambiente Django apontado para **`<wt>/app`**, executar `python manage.py gerar_diagrama` e depois `python manage.py gerar_diagrama --check`. O primeiro grava `app/docs/ARQUITETURA.mmd` e `app/docs/MAPA.md` na wt. Entra no diff o que mudar. O atalho `python3 bin/gerar_diagrama.py` usa `docker exec saas_core`, portanto seu alvo depende de qual árvore o contêiner está servindo. `app/core/management/commands/gerar_diagrama.py:36`, `:858`, `:923`, `:931`, `:949`, `bin/gerar_diagrama.py:15`, `CLAUDE.md:33`.
+
+## 5. Turno do par e smoke de ausência
+
+- **Turno do par é da UI-RESCISAO.** A medição em memória confirmou uma única adição a `CLASSIFICAR['B2_menos_B1']`, `folha/services/rescisao.py::posicao`, imediatamente antes de `folha/views_retrato.py::_recorte_da_barra`. A expressão é `timezone.localtime(agora).date()`, usada para o teto civil da leitura. O próprio instrumento mantém candidatos B2 fora dos contadores estritos. `app/folha/services/rescisao.py:82`, `app/core/medida_turno_do_par.py:197`, `:224`, `:424`, `:430`, `app/core/tests/test_medida_turno_do_par.py:420`, `:575`.
+- **Smoke é do instrumento Chromium/CDP da edição de ausência.** O POST de teste, o toast e a persistência passaram antes da chamada ao navegador. O erro de interceptação interrompeu a medição antes das asserções sobre efeito, chips e painel. O pedido CDP específico que perdeu o ID, a causa da perda e a intermitência estão [nao verificado]. `app/core/tests/test_smoke_clique_ausencia_efeito.py:130`, `:138`, `:143`, `:161`, `:168`, `:177`, `app/core/tests/smoke_feriado_chromium.js:48`, `:58`, `:78`.
+
+## 6. Conformidade com o item (2)
+
+**No caminho de Rescisão da cópia, a v1 está sem TXT e sem porta nova de export de folha.** As rotas da Rescisão entregam drawer, busca, lista, posição, histórico e PDF. O TXT tem seu caminho próprio em `exportar/gerar/`. A posição lê a resposta de `sai_pela_rescisao` para indicar o módulo próprio do Domínio. A ausência de alterações fora desse caminho no diff integral está [nao verificado]. `app/folha/urls.py:8`, `:21`, `app/folha/services/rescisao.py:110`, `app/folha/export.py:54`.
+
+**O drawer entrega a prévia e o saldo do recorte.** O botão padrão `PDF` abre o espelho informacional inline, com registro da emissão, e o histórico devolve os bytes já guardados. O resumo mostra HE e saldo de banco com sinal e rótulo de crédito ou débito. A consulta usa o início da janela da empresa e a data de desligamento. Se a data for hoje ou futura, a leitura indica o limite de ontem e a emissão é recusada. O valor demonstrável pelo código é o saldo do **período do espelho** até esse corte. Saldo histórico acumulado anterior à janela e valores de produção estão [nao verificado]. `app/templates/folha/_rescisao_posicao.html:12`, `:19`, `:23`, `:28`, `app/folha/views_rescisao.py:68`, `:80`, `:94`, `app/folha/services/rescisao.py:12`, `:81`, `app/relatorios/pdf_espelho.py:194`, `:238`, `:288`, `app/relatorios/cartao_pela_celula.py:37`.
+
+**A migration e o modelo dão suporte à trilha do PDF da O58.** `0003` altera a tabela existente, permite `NULL` em `hash_sha256` preservando a unicidade dos hashes presentes, inclui o tipo `espelho_livre` e acrescenta `data_inicio`, `data_fim` e `arquivo_pdf`. Autor e instante já têm campos no registro. A migration é necessária para a implementação atual de emissão recuperável, pois tanto o avulso quanto a Rescisão gravam período e bytes com `hash_sha256=None`, e o histórico serve esses bytes. `app/relatorios/migrations/0001_initial.py:17`, `:21`, `app/relatorios/migrations/0003_registro_pdf_livre.py:7`, `:16`, `:27`, `app/relatorios/models.py:35`, `:41`, `:49`, `app/relatorios/services.py:101`, `app/relatorios/views.py:1165`, `app/folha/views_rescisao.py:85`, `:94`, `app/docs/BACKLOG.md:1503`.
+
+## 7. Cura da c1e
+
+1. **Completar a autoria das três ausências da fixture** e usar o estado vigente para a ausência ainda sem decisão. Preservar as asserções da posição. **RED:** `test_posicao_le_os_fatos_atuais_sem_emitir` no GREEN, VIZINHOS e inteira. O mesmo erro mascara a prova de `MUT_SEM_INFORMATIVO`, que deve voltar a acusar a falta de “Furo no espelho”. `app/folha/tests/test_rescisao.py:99`, `:121`, `app/ponto/models.py:705`, `:814`.
+2. **Declarar `templates/folha/_rescisao_posicao.html` em `LEITORES`** e registrar “Fonte do resumo:” no RELATO. Preservar `assertEqual`. **RED:** `test_MORDE_o_censo_de_LEITORES_esta_declarado_e_nao_cresceu_calado`. `app/templates/folha/_rescisao_posicao.html:34`, `app/relatorios/tests/test_fonte_dos_totais_tem_leitor.py:42`, `:112`.
+3. **Publicar `folha/services/rescisao.py::posicao` em `CLASSIFICAR['B2_menos_B1']`**, na ordem do censo. Preservar os critérios e os contadores estritos. **RED:** `test_a_classificar_publicado_sem_entrar_como_criterio_amplo`. `app/core/tests/test_medida_turno_do_par.py:352`, `:420`, `:575`, `app/core/medida_turno_do_par.py:424`, `:430`.
+4. **Regenerar na wt com `python manage.py gerar_diagrama`**, conferir os dois artefatos com `--check` e rodar os dois MORDE na pista. **REDs:** `test_MORDE_o_mmd_commitado_bate_com_o_codigo` e `test_MORDE_uma_aresta_a_mais_no_mmd_derruba_o_selo`. `app/core/management/commands/gerar_diagrama.py:923`, `:931`, `app/core/tests/test_selo_diagrama_do_codigo.py:44`, `:85`.
+5. **Revalidar o GREEN, os quatro mutantes, VIZINHOS e a inteira no hash da c1e.** Cobrar dos mutantes as provas de busca exata, precedência do estado, recusa do Card 4 e presença do informativo. A prorrogação da marca segue com o dono de CRON-15 e a interceptação com o dono do smoke. O resultado da c1e está [nao verificado]. `app/folha/tests/test_rescisao.py:47`, `:60`, `:121`, `:130`, `app/core/tests/marca_cron15.py:27`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:168`, `CLAUDE.md:159`.
 
 ## 05/12 01:18 · sessao 0d9d0fd656cb · RAMO2-B-EM-TURNO-QUE-CRUZA · construtor · origem=Code
 
@@ -606,47 +982,4 @@ A suíte Python inteira passou na cópia com **rc 0, `Ran 93 tests`, `OK`**. Na 
 
 Entrega na cópia, sem commit. [msg_c5.txt](/home/ronald/wt-codex-suite-por-impacto-231722/app/msg_c5.txt:3) contém a linha `LEI-AKITA` com `padrao=n/a (instrumento)`. [r.md](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:1) reúne a cura, as saídas e o bloqueio para conferência. [nao verificado]
 
-## 05/12 00:42 · sessao f7eae7b03943 · - · - · origem=Ronald (tmux)
-
-RESUMO: bloqueia 13 | proximo: obter os 13 tracebacks completos e o diff 0a1b59ab1..8c2a8e296 | onde: app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:764  
-leis lidas: LEI-AKITA 1 e 5, `CLAUDE.md:11` e `CLAUDE.md:22`; PADRAO-NA-CURA, `CLAUDE.md:60`; LER ANTES DE AFIRMAR, `CLAUDE.md:151`; L-071 e L-072, `app/docs/LEIS.md:98` e `app/docs/LEIS.md:99`.
-
-O anexo reproduzido contém **7 cabeçalhos `ERROR` e 6 `FAIL`**. Faltam os quadros do traceback, a exceção final e o `stderr` de cada caso. A consulta Git retornou `not a git repository`, deixando o diff e o estado dos testes na base sem verificação. A classificação entre obra, base e ambiente fica **[nao verificado] em 13/13**. [nao verificado]
-
-Nos cinco FAILs de feriado, o cabeçalho aponta o cenário `base.html`, página, feriado, 1366. O código registra esse cenário em `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:703` e `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:728`. O lançador registra `Chromium encerrou (...)` quando recebe o evento `exit` em `app/core/tests/smoke_feriado_chromium.js:41`. O teste verifica o retorno do processo e a presença de saída antes de conferir as medições em `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574` e `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:764`. A mensagem relatada para a `inteira_c11` é compatível com esse caminho. Sua ocorrência na `inteira_c11b` e a origem do encerramento ficam [nao verificado].
-
-Nos sete ERRORs, Ponto chama o Chromium diretamente e Folha usa `abre()` depois do GET da tela. O tipo da exceção e o ponto em que ocorreu ficam [nao verificado]. `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:97`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:260` e `app/core/tests/test_smoke_chromium.py:115`.
-
-A linha a curar e o padrão quebrado pela obra ficam [nao verificado] para os 13 casos. A coluna final aponta o caminho no código da cópia. A prova da causa na execução fica [nao verificado].
-
-| Teste | Causa | Arquivo:linha da prova | [nao verificado]
-|---|---|---|
-| `test_MORDE_o_clique_na_linha_salva_na_porta_de_editar_e_o_codigo_nao_muda` | `ERROR` · [nao verificado] | Clique, POST na porta de edição e código preservado. `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:152`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:155`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:158` |
-| `test_MORDE_sem_nome_o_navegador_nao_posta_e_nada_grava` | `ERROR` · [nao verificado] | Espera `SEM-POST` e ausência de gravação. `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:145`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:148` |
-| `test_1366x768_com_o_badge_bloqueado_ACESO_os_tres_eixos_cabem` | `ERROR` · [nao verificado] | Mede a barra acesa a 1366 px, com 12 pílulas e uma fileira esperadas. `app/folha/tests/test_retrato_folha_smoke_chromium.py:285` |
-| `test_1366x768_o_atalho_Tela_anterior_NAO_custa_fileira` | `ERROR` · [nao verificado] | Compara altura e fileiras com e sem o atalho a 1366 px. `app/folha/tests/test_retrato_folha_smoke_chromium.py:401`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:405`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:412` |
-| `test_1920_a_barra_nao_transborda_e_o_console_esta_limpo` | `ERROR` · [nao verificado] | Mede a barra a 1920 px e confere o console. `app/folha/tests/test_retrato_folha_smoke_chromium.py:271`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:443`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:472` |
-| `test_1920_com_o_badge_bloqueado_ACESO_os_tres_eixos_cabem` | `ERROR` · [nao verificado] | Mede a barra acesa a 1920 px, com 12 pílulas e uma fileira esperadas. `app/folha/tests/test_retrato_folha_smoke_chromium.py:282` |
-| `test_1920_o_atalho_Tela_anterior_NAO_custa_fileira` | `ERROR` · [nao verificado] | Compara altura e fileiras com e sem o atalho a 1920 px. `app/folha/tests/test_retrato_folha_smoke_chromium.py:401`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:405`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:409` |
-| `test_MORDE_gatilho_ausente` | `FAIL` · [nao verificado] | O controle espera `Gatilho ausente no calendário` depois da medição. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:606`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:764` |
-| `test_MORDE_painel_recortado_na_ficha_real` | `FAIL` · [nao verificado] | O controle espera detectar recorte do painel na ficha real. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:597` |
-| `test_MORDE_painel_sobre_o_gatilho` | `FAIL` · [nao verificado] | O controle espera distância zero e `painelEncostado` falso. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:622` |
-| `test_MORDE_viewport_do_host` | `FAIL` · [nao verificado] | O controle força 1365 px e espera essa largura na medição. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:565`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:603` |
-| `test_clica_no_feriado_na_pagina_e_no_drawer_das_duas_cascas` | `FAIL` · [nao verificado] | O cenário confere a medição e o console depois de executar o navegador. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:588`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:585`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:769` |
-| `test_MORDE_a_remetente_abre_a_propria_pauta_e_ela_nao_vira_lida` | `FAIL` · [nao verificado] | Confere a sonda do clique, o POST 204 e o estado de leitura. `app/pautas/tests/test_smoke_clique_pauta_lida.py:173`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:198`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:204`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:205` |
-
-**Contador da tabela = 13**. O conteúdo de `r.md` foi entregue nesta resposta em respeito à restrição de leitura pura. [nao verificado]
-
-## 05/12 00:40 · sessao 685dd2ebc1e6 · UI-RESCISAO · construtor · origem=Code
-
-Implementei a c1d na cópia. O atalho **Rescisão** em `/folha/` abre o drawer com busca por CPF ou nome completo, lista de desligamentos, posição individual, prévia PDF pelo Card 4 e histórico paginado. Cada prévia grava o PDF sem hash. O histórico abre o arquivo daquela emissão. [Atalho](/home/ronald/wt-codex-ui-rescisao-001531/app/templates/folha/index.html:14) · [Emissão e histórico](/home/ronald/wt-codex-ui-rescisao-001531/app/folha/views_rescisao.py:56)
-
-**Validação parcial.** Os dois testes do período falharam antes da cura e depois passaram com `Ran 2 tests` e `OK`. Dois mutantes produziram `FAILED`: trocar a data de desligamento pelo fim da competência e ignorar o corte cadastrado da empresa. [RED e mutantes](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:51) [nao verificado]
-
-A execução Django parou no import de `django.core`. Os sete testes de integração, a medição do CHECK-DE-TELA para 10 e 200 desligados e o smoke no navegador seguem **[nao verificado]**. O roteiro de clique para Fernando está no relato. [Bloqueio](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:44) · [Roteiro](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:85) [nao verificado]
-
-A tela lê o aviso home office da ausência aprovada. A fonte estruturada para distinguir trabalhado de indenizado ficou **[nao verificado]**. O TXT segue pendente da decisão sobre a porta. [Aviso](/home/ronald/wt-codex-ui-rescisao-001531/app/templates/folha/_rescisao_posicao.html:86) · [Corte da c2](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:94)
-
-[r.md](/home/ronald/wt-codex-ui-rescisao-001531/app/r.md:1) · [msg_c1d.txt](/home/ronald/wt-codex-ui-rescisao-001531/app/msg_c1d.txt:7)
-
-_10537 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10539 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
