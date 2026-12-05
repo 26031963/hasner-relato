@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 11:37** · publicado em **05/12/2026 11:37** (UTC-3)
+> Ultima resposta processada: **05/12/2026 11:46** · publicado em **05/12/2026 11:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 11:46 · sessao 9db59693478b · - · - · origem=Ronald (tmux)
+
+O DIFF de frota e o de DiaPago existem na raiz operacional `/home/ronald/saas-hasner`. Os dois passaram na sombra, com `rc=par:0 compara:0`, comparando `c9e7cf39c` com `4d9fbd6e1`. `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/diff_frota_c4/r.rc:1`, `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/diapago_frota_c4/r.rc:1`.
+
+- Frota 10/11/12 em `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/diff_frota_c4/comparacao.txt:1`, `:142`, `:299`.
+- DiaPago 10/11/12 em `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/diapago_frota_c4/comparacao.txt:1`, `:2`, `:3`.
+- O achado original está em `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/final_c3/laudo.md:2`. O `APROVA-DIFF` do c7 tem por escopo a árvore de pouso `0bf220e16`, conforme `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/final_c7/laudo.md:3` e `:9`. Publicação do DIFF de impacto para o apply 11 sobre o gravado atual [nao verificado].
+- Merge `60b7c7c0a`, rc 0 e deploy às 11:40:41 em `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/pouso/r.rc:1`, com smoke 200 em `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/PROXIMO.md:2`. O aval veda o apply em competência exportada e o dossiê reproduz a exigência do `!` próprio. `app/docs/PROMPTS.md:3532`, `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/apply11_dossie/q.md:2`.
+- Padrões exatos `Shadow mode / Parallel run` para a sombra e `CQRS com projecoes reconstruiveis` para o apply. `app/docs/GLOSSARIO.md:22`, `app/docs/GLOSSARIO.md:25`, `app/docs/PLANO-PADROES.md:33`.
+- Na árvore fornecida, `GUARDA_COMPETENCIA` contém apenas `(9, 2026)`. A leitura live por `bin/sonda_leitura.sh` deve ficar para execução autorizada, pois o wrapper regrava env, reaplica papel/grants e acrescenta uma linha de trilha. `app/ponto/services/fechamento.py:38–52`, `bin/sonda_leitura.sh:115–143`, `:153–181`, `:245–251`.
+
+## 05/12 11:45 · sessao 4b282eb8c52c · - · - · origem=Ronald (tmux)
+
+A sonda deve usar o tenant `juliani` já selecionado pelo envelope e imprimir as quatro empresas, preenchendo com zero os grupos sem registros. A execução fica para a sessão autorizada, pois o envelope reescreve o arquivo da credencial, usa um temporário e acrescenta uma linha à trilha. Os números atuais de produção estão [nao verificado]. `bin/sonda_leitura.sh:121-134`, `bin/sonda_leitura.sh:216-219`, `bin/sonda_leitura.sh:235-251`, `bin/codex_pergunta.sh:21-25`.
+
+- `ExportacaoDominio` admite censo por empresa com `invalidada_em IS NULL` e lista de `hash_sha256`. O juiz `competencia_entregue` deve dar, separadamente, a marca `0/1` usada para o rito. Ele consulta a versão mais recente e depois verifica se foi invalidada. É possível fornecer ao juiz registros pré-anotados com os campos estritamente necessários, sem ler `conteudo`, nome de arquivo ou usuário. `app/folha/models.py:75-99`, `app/folha/models.py:192-226`, `app/folha/export.py:661-699`.
+- `FechamentoMensal` agrupa por `colaborador__empresa_id` e pelo `status`, cujas opções são `aberto`, `aprovado` e `exportado`. Para informar se a competência está fechada, o juiz da tranca é `competencia_trancada`. `app/ponto/models.py:401-413`, `app/colaboradores/models.py:321`, `app/ponto/services/fechamento.py:1643-1650`, `app/ponto/services/fechamento.py:1705-1711`.
+- A marca numérica `int((11, 2026) in GUARDA_COMPETENCIA)` responde à pergunta sobre a linha da guarda. Nesta árvore a única chave cadastrada é `(9, 2026)`. `app/ponto/services/fechamento.py:38-52`.
+- O precedente mediu zero exportações para a 11 na data daquele ato. A menção a 11 exportada sem guarda na E4C-F8 pertence à verificação de uma volta de construção. `app/docs/RELATO.md:19423`, `app/docs/RELATO.md:20265`, `app/docs/RELATO.md:20276`.
+- Termos exatos aplicáveis: `projection rebuild / read model replay` para reconstrução e `Shadow mode / Parallel run` para a sombra. `app/docs/PLANO-PADROES.md:28-34`, `app/docs/GLOSSARIO.md:22`.
+
+## 05/12 11:40 · sessao 6244e8668742 · E4C-F8-FILA-POS-POUSO · leitura · origem=Code
+
+RESUMO: vermelho 3 | proximo: ajustar o dublê da F8 e repetir a inteira_pouso na pista3 | onde: app/chamados/tests/test_e4_backfill_porta_c3.py:610  
+leis lidas: LEI-AKITA 1, 2, 5 e 8 (`CLAUDE.md:11`, `CLAUDE.md:14`, `CLAUDE.md:22`, `CLAUDE.md:29`), L-123 (`app/docs/PLANO-PADROES.md:61`), L-128 (`app/docs/PLANO-PADROES.md:97`).
+
+**1. `test_RED_hora_em_outubro_barra_janela_de_setembro_antes_da_batida`**
+
+**Causa — composição E4C-F8 × RESOLVER-F1.** O traceback termina em `RuntimeError: 1 dia(s) recusado(s) por erro` na primeira chamada com `hora=True`. Reproduzi em memória o `NameError: name '_PAR_DO_INTERVALO' is not defined` em `app/chamados/services/materializacao.py:703`. O dublê carrega o corpo da função por AST e deixa a constante fora do namespace. O backfill captura a exceção do dia e lança a recusa agregada. `app/chamados/tests/test_e4_backfill_porta_c3.py:722`, `app/chamados/tests/test_e4_backfill_porta_c3.py:610`, `app/chamados/tests/e4_apoio.py:14`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:562`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:658`.
+
+**Cura na F8.** Carregar em `mat` a constante canônica de `app/chamados/services/materializacao.py:137` e incluir a função real `_batidas_na_janela_do_plantio` na lista de funções carregadas. Ao suprir só a constante, o teste chegou ao controle `guardar=False` e revelou o segundo `NameError`, na consulta de reuso. Preservar as asserções do veto antes da batida e do plantio com a guarda desligada. Padrão **Architecture Conformance Test**. `app/chamados/tests/test_e4_backfill_porta_c3.py:610`, `app/chamados/tests/test_e4_backfill_porta_c3.py:620`, `app/chamados/tests/test_e4_backfill_porta_c3.py:725`, `app/chamados/tests/test_e4_backfill_porta_c3.py:727`, `app/chamados/services/materializacao.py:998`, `app/chamados/services/materializacao.py:1513`, `app/docs/GLOSSARIO.md:15`.
+
+**2. `test_RED_previa_da_batida_le_o_dia_civil_do_juiz`**
+
+**Causa — mesma composição.** O traceback traz `RuntimeError: 1 dia(s) recusado(s) por erro` em `hora=True`, antes de `assert_called_once_with`. Na reprodução, o mesmo `NameError` interrompeu a derivação do instante, antes da chamada ao juiz do dia civil. A injeção da constante canônica no dublê bastou para este teste passar com a asserção original. A linha a curar é `app/chamados/tests/test_e4_backfill_porta_c3.py:610`, da F8, pelo mesmo **Architecture Conformance Test**. `app/chamados/tests/test_e4_backfill_porta_c3.py:732`, `app/chamados/tests/test_e4_backfill_porta_c3.py:733`, `app/chamados/services/materializacao.py:703`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:193`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:199`, `app/docs/GLOSSARIO.md:15`.
+
+**Cruzamento dos dois erros.** O arquivo é `app/chamados/services/materializacao.py`. O RELATO associa os REDs de `hora` à E4C-F8 c6 `7a9ef36014a031a78c75e3be3f58cf6d227fb235` e a leitura do dia civil à c8 `32c1f7226`. No outro lado, registra a RESOLVER-F1 c1 `93cc1068d` com os casos de pausa fixa e batida retratada, ambos exercitados no materializador. A atribuição dos hunks exatos aos commits da árvore `03da34472` fica [nao verificado]. Com as duas dependências supridas apenas em memória, passaram os **41 testes** de `BackfillPortaC3Test`. O resultado da inteira após a cura fica [nao verificado]. `app/docs/RELATO.md:20301`, `app/docs/RELATO.md:20311`, `app/docs/RELATO.md:20350`, `app/docs/RELATO.md:19588`, `app/ponto/tests/test_resolver_f1a.py:355`, `app/ponto/tests/test_resolver_f1a.py:490`, `app/chamados/tests/test_e4_backfill_porta_c3.py:42`.
+
+**3. `test_MORDE_excecao_na_medicao`**
+
+**Causa — ambiente/infra da medição Chromium.** O Python recebeu `AssertionError: 1 != 0` do processo Node. O stderr contém `Error: Chromium encerrou (0)` e erros de conexão ao socket `/run/dbus/system_bus_socket`. A falha ocorreu em `_mede`, antes de `_confere_medidas`, onde o teste esperava a exceção simulada. O RELATO registra o mesmo teste com a mesma assinatura em outra árvore e uma repetição verde no mesmo SHA. O motivo do encerramento do Chromium nesta rodada e o nexo causal com D-Bus ficam [nao verificado]. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:764`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:767`, `app/core/tests/smoke_feriado_chromium.js:41`, `app/docs/RELATO.md:20453`, `app/docs/RELATO.md:20470`.
+
+| Teste | Causa | Arquivo:linha da prova | [nao verificado]
+|---|---|---|
+| `test_RED_hora_em_outubro_barra_janela_de_setembro_antes_da_batida` | Composição E4C-F8 × RESOLVER-F1, dependências ausentes no dublê | `app/chamados/tests/test_e4_backfill_porta_c3.py:722`, `app/chamados/services/materializacao.py:703`, `app/chamados/services/materializacao.py:1513` |
+| `test_RED_previa_da_batida_le_o_dia_civil_do_juiz` | Composição E4C-F8 × RESOLVER-F1, constante ausente no dublê | `app/chamados/tests/test_e4_backfill_porta_c3.py:732`, `app/chamados/services/materializacao.py:703` |
+| `test_MORDE_excecao_na_medicao` | Ambiente/infra, subprocesso de medição Chromium | `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574`, `app/core/tests/smoke_feriado_chromium.js:41` |
+
+**Contador == 3**
 
 ## 05/12 11:37 · sessao de3a0b8ff25c · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
 
@@ -389,32 +439,4 @@ A busca usa `cpf__in` com os 11 dígitos nas duas grafias ou `nome__iexact` sobr
 - **GET e zonas protegidas.** Drawer, lista, posição e histórico têm caminho de leitura. O GET do arquivo devolve os bytes gravados. O fechamento consultado pela posição usa `somente_leitura=True`. A geração é POST e grava após a guarda. O diff fornecido tem zero `try/except` novo. O `except` informacional existente passa a abranger o `INSERT`. O caminho mensal preexistente de auditável para informacional permanece. Os testes novos de rescisão congelam ou injetam o relógio. O diff não toca `JUIZ-FECHADA`, `crons.py`, pacote `models/` ou `.claude/`. Altera `relatorios/models.py` e duas migrations, que acionam a exigência de `APROVA-DIFF`. Captura de todas as escritas por request **[nao verificado]**. `app/folha/views_rescisao.py:29`, `app/folha/views_rescisao.py:53`, `app/folha/views_rescisao.py:89`, `app/folha/views_rescisao.py:108`, `app/ponto/services/fechamento.py:1939`, `app/relatorios/pdf_base.py:95`, `app/relatorios/services.py:265`, `app/relatorios/services.py:279`, `app/folha/tests/test_rescisao.py:31`, `app/folha/tests/test_rescisao.py:250`, `bin/codex_pergunta.sh:273`, `bin/codex_pergunta.sh:293`, `bin/disjuntor.py:2223`, `app/relatorios/migrations/0003_registro_pdf_livre.py:7`, `app/relatorios/migrations/0004_registropdfauditavel_gerado_por_nulo.py:8`.
 - **Placar.** Rodei 51 testes puros em memória, com adaptador de `SimpleTestCase`, todos OK. Nenhum arquivo foi criado, editado ou apagado. O anexo informa 252 testes verdes na c1p e os seis mutantes mortos por asserção. A execução marcada BASE informa sete falhas, concentradas em extrato, literal do selo e LU3. A composição exata daquela árvore e o RED de cada cura contra o commit c1m **[nao verificado]**. A inteira fornecida registra 19.020 testes, uma falha Chromium com relançamento isolado OK e 15 `CronNaoCabe`. Isso não certifica smoke da rescisão. Opus final novo, `APROVA-DIFF`, smoke da obra e identidade Git da cópia **[nao verificado]**. O prazo registrado da marca CRON-15 é 04/12, sem prorrogação neste diff. `app/core/tests/test_medida_turno_do_par.py:547`, `app/ponto/tests/test_tripwire_b5j_universo_de_apuracao.py:194`, `app/folha/tests/test_rescisao_periodo.py:10`, `app/relatorios/tests/test_lavratura_parcial.py:11`, `app/core/tests/smoke_feriado_chromium.js:41`, `app/config/crons.py:227`, `app/core/tests/marca_cron15.py:27`, `bin/disjuntor.py:2223`.
 
-## 05/12 09:50 · sessao 499dae3e6c89 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-**Bloqueia 1. Django indisponível nesta cópia.** A FK e a batida apontam para o turno da véspera. Falta decidir quem fecha a cobrança ordinária com dia apenas na FK. O cartório pode fechá-la de forma síncrona, enquanto os testes exigem a entrega pelo outbox, com nota no noturno e impressão estável no nascimento. As duas leituras estão no [relatório](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:10). [nao verificado]
-
-A carga da FK passou para `select_related('celula')`, na consulta dos chamados, preservando `dia_do_fato` e os tetos. O RED falhou na c13 e voltou a falhar com o mutante que repõe o prefetch em consulta separada. [Cura](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/ponto/services/cartorio.py:147) · [Mutante](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/chamados/tests/e4b_c7_mutantes.py:226) [nao verificado]
-
-Passaram 39 testes focados e 20 do verificador sem banco. Os 42 mutantes morreram, S36 morreu isoladamente e as âncoras herdadas conservaram suas linhas. GREEN com Django e contagens SQL da c14 [nao verificado]. O módulo correto é o script `chamados.tests.e4b_c12_verificar`. [Execução e comandos](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:30) · [Mensagem LEI-AKITA](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c14.txt:1) [nao verificado]
-
-## 05/12 09:37 · sessao b7c57e04d4b6 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: rodar a suíte com Django, indisponível na cópia | onde: app/manage.py:11
-
-Cartório e `supra_juiz --executar` passaram a usar o mesmo `dia_do_fato(ch, fortes=True)` do consumidor. Com FK divergente, o CSF recebe a lavra da célula vinculada e a cobrança fica viva enquanto o dia está sob o teto. Sem FK, vale o dia do contexto. O vigia do lastro e o detector agora repassam ao gate o mesmo instante usado na consulta. [Causa e cura](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:4)
-
-Passaram 63 testes sem banco. Os 41 mutantes do executor falharam por asserção. Os dois mutantes de dia voltam a ler o contexto no cartório ou no comando, uma ocorrência por arquivo, e reintroduzem o fecho indevido pelo feriado. [RED-CERTO](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:29) [nao verificado]
-
-A suíte Django e o S36 em ORM ficam [nao verificado]. Os comandos estão no [relatório](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:54), e a linha LEI-AKITA está em [msg_c13.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c13.txt:2). [nao verificado]
-
-## 05/12 09:34 · sessao d480437029af · SUITE-POR-IMPACTO · construtor · origem=Code
-
-**c21 entregue na cópia. Bloqueia 1.** O escritor exige que `logs/suites.log` já exista. O `r.md` propõe que o Code o crie uma única vez no pouso e registre a saída do comando no laudo. Testei a criação exclusiva em fixture. Provisionamento na main e aceite real [nao verificado]. [r.md](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:24)
-
-A pista grava o recibo antes de devolver o rc. A latência mediana acrescentada foi **153,017 ms** na medição local. Após o aceite, TERM, INT e HUP durante a coleta gravam uma linha `sem prova` com sinal e job e devolvem rc 143, 130 e 129, respectivamente. O escritor reconfere a cauda sob `flock` imediatamente antes de truncar. O laudo registra os limites de KILL, dos sinais durante a gravação final e de appends externos ao `flock`. [r.md](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:4) [nao verificado]
-
-Os seis selos solicitados passaram, incluindo **146 testes** no selo de impacto após a guarda final do rc. Os testes falharam na base e detectaram quatro mutações isoladas: recolocar `&`, retirar as traps, retirar o último `fstat` e retirar a classificação `sem prova`. Os quatro selos com `.git` de fixture ficam para `red_c21` [nao verificado]. [Mutantes e selos](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:51) [nao verificado]
-
-A mensagem de commit declara `padrao=Single Writer Principle`. [msg_c21.txt](/home/ronald/wt-codex-suite-por-impacto-231722/app/msg_c21.txt:1) [nao verificado]
-
-_10637 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10640 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
