@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 10:57** · publicado em **05/12/2026 11:03** (UTC-3)
+> Ultima resposta processada: **05/12/2026 11:06** · publicado em **05/12/2026 11:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 11:06 · sessao 88da1db5a879 · CATRACA-SEM-LINHA · construtor · origem=Code
+
+**Verde para a recomposição da catraca.** O censo real mediu 789 arquivos, 9 itens de pareamento e 74 de derivação de dia. A única baixa foi o B1 de `folha/porta_export.py::medir`. O censo coincidiu com o da RAMO2-B nos pares e nas linhas medidas, com zero ocorrências novas ausentes dos dois pais. O relatório lista cada deslocamento e sua origem. [Registros atualizados](/home/ronald/wt-codex-catraca-sem-linha-105812/app/core/tests/test_medida_turno_do_par.py:115) · [Relatório](/home/ronald/wt-codex-catraca-sem-linha-105812/app/r.md:6)
+
+- **Módulo:** 6 falhas antes do ajuste e 43 testes `OK` depois. Em memória, voltar a comparar listas de linhas rejeitou o deslocamento. Apagar a igualdade deixou passar a terceira chamada e derrubou o teste. Reusei os testes existentes. [RED e mutantes](/home/ronald/wt-codex-catraca-sem-linha-105812/app/r.md:41) [nao verificado]
+- **C12:** `9/9 mortos`, rc 0. A execução direta parou ao importar `django.db`. A repetição usou uma fixture em memória que falharia se chamada. [Saída do C12](/home/ronald/wt-codex-catraca-sem-linha-105812/app/r.md:43)
+- **Feriado:** 49 testes estruturais e 61 de controle `OK`. O mutante que aumenta de 1 para 2 o registro de `dias_ferias_com_batida` derrubou o selo. Na rodada ampliada, 69 de 93 casos retornaram rc 0. Os outros 24 repetiram o mesmo código com a leitura do arquivo alterado bloqueada, incluindo três que requerem `ruff`. Os 17 casos da via com banco ficaram fora da rodada. [Saída do feriado](/home/ronald/wt-codex-catraca-sem-linha-105812/app/r.md:44) [nao verificado]
+
+Inteira da árvore do pouso, certificação pelo Code e pelo opus e produção: [nao verificado]. [nao verificado]
 
 ## 05/12 10:57 · sessao 6255978f8f3e · UI-RESCISAO · construtor · origem=Code
 
@@ -435,20 +445,4 @@ O gate e o CSF consultam `perguntas_que_seguram_csf`, que julga as respostas por
 
 Entregues o [relatório com diff, leitores, âncoras e comandos](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/r.md:1) e a [mensagem com OBRA e LEI-AKITA](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-112632/app/msg_c12e.txt:3).
 
-## 05/12 08:37 · sessao 84afbcb8e146 · SUITE-POR-IMPACTO · construtor · origem=Code
-
-**c19 entregue na cópia, sem commit.** O lançamento da VM voltou a coincidir byte a byte com `main`. Os ensaios com dublês confirmaram o mesmo rc, stdout e stderr em cinco cenários, com os mesmos descritores e a ordem trava → filho na VM. Na pista, o escritor roda em segundo plano, com diagnóstico silenciado. [Relato da comparação](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:4) [nao verificado]
-
-A VM grava `sem prova` quando falta testemunha, inclusive se a régua mudar na fila com `|copia-suja`. A volta na pista sem `AMBIENTE argv=` também fica `sem prova`. O append usa o mesmo descritor travado e conferido. Se detectar troca de `logs/` durante a escrita, emite diagnóstico e desfaz a linha completa quando ela ainda ocupa a cauda conferida. A linha pode ficar momentaneamente visível no inode deslocado. [Escopo e escrita](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:8) [nao verificado]
-
-**RED-CERTO.** Os 13 mutantes falharam por asserção. [Matriz de mutantes e testes](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:15) [nao verificado]
-
-- A sonda de TERM mata a leitura síncrona da régua antes do filho. A sonda da pista mata o escritor síncrono, o filho direto recolhido pelo `EXIT` e a herança de stderr ou de outros descritores. [TERM](/home/ronald/wt-codex-suite-por-impacto-231722/bin/tests/test_suite_impacto.py:1271) · [Pista](/home/ronald/wt-codex-suite-por-impacto-231722/bin/tests/test_suite_impacto.py:1611) [nao verificado]
-- Os testes de escopo matam `inteira` inferida pelo rc 0 da VM e `-` no lugar de `sem prova` na volta sem testemunha. [VM](/home/ronald/wt-codex-suite-por-impacto-231722/bin/tests/test_suite_impacto.py:1035) · [Volta](/home/ronald/wt-codex-suite-por-impacto-231722/bin/tests/test_suite_impacto.py:1140) [nao verificado]
-- A troca dentro de `os.write` mata a reabertura em outro fd, a retirada da conferência posterior e as três alterações no desfazimento da escrita. O hardlink chega ao flock do escritor e mata a retirada de `st_nlink == 1`. [Escrita](/home/ronald/wt-codex-suite-por-impacto-231722/bin/tests/test_suite_impacto.py:1883) · [Hardlink](/home/ronald/wt-codex-suite-por-impacto-231722/bin/tests/test_suite_impacto.py:1858) [nao verificado]
-
-`bash bin/tests/test_suite_impacto.sh` passou **144 testes**, e cinco selos de host passaram. O ambiente não tinha `pytest`. Três selos que inicializam e commitam Git em fixtures ficaram [nao verificado]. [Comandos e contagens](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:33)
-
-**Aceite pendente.** Inteira verde e primeiro recibo em volta real [nao verificado]. A sessão colhe o aceite, e a certificação cabe ao Code e ao opus verificador. [r.md](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:56) · [msg_c19.txt](/home/ronald/wt-codex-suite-por-impacto-231722/app/msg_c19.txt:1) [nao verificado]
-
-_10630 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10631 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
