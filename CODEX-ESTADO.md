@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 15:11** · publicado em **05/12/2026 15:15** (UTC-3)
+> Ultima resposta processada: **05/12/2026 15:25** · publicado em **05/12/2026 15:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 15:25 · sessao 114b027ca72e · RAZAO-DA-SOBRA · construtor · origem=Code
+
+A c30 liga o escritor do mensal ao publicador existente de Pautas do DP. Cada campo financeiro alterado leva o pago gravado antes e o devido gravado depois. A reversão com flag registra o ID da Pauta no JSON e na auditoria. [fechamento.py:596](/home/ronald/wt-codex-razao-da-sobra-124016/app/ponto/services/fechamento.py:596) · [aplicar_col900.py:114](/home/ronald/wt-codex-razao-da-sobra-124016/app/ponto/management/commands/aplicar_col900.py:114) [nao verificado]
+
+Escolhi o escritor comum porque batidas, células, tela e comandos passam por ele. A restauração de snapshots usa o mesmo publicador. O passivo validado e o Plano de Folgas já publicavam no próprio ato. [Censo no r.md](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:9) [nao verificado]
+
+**42 testes sem banco passaram.** O RED inicial falhou pela falta da Pauta após a mudança do mensal. As cinco trocas em memória caíram por asserção. [r.md:17](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:17) [nao verificado]
+
+- Suprimir a publicação após gravar o mensal derruba a asserção que exige uma Pauta. [mut_c30.json:3](/home/ronald/wt-codex-razao-da-sobra-124016/app/mut_c30.json:3)
+- Usar o devido nos dois lados produz `pago 0 → devido 0` onde o teste exige `pago 1 → devido 0`. [mut_c30.json:9](/home/ronald/wt-codex-razao-da-sobra-124016/app/mut_c30.json:9) [nao verificado]
+- Publicar com o mensal igual derruba a asserção de ausência de aviso. [mut_c30.json:15](/home/ronald/wt-codex-razao-da-sobra-124016/app/mut_c30.json:15)
+- Mover a GUARDA de 09 para 08 deixa a lavra alterar o mensal de setembro e derruba a asserção de preservação. [mut_c30.json:21](/home/ronald/wt-codex-razao-da-sobra-124016/app/mut_c30.json:21)
+- Omitir o ID da cabeça derruba a asserção que liga o JSON à Pauta publicada. [mut_c30.json:27](/home/ronald/wt-codex-razao-da-sobra-124016/app/mut_c30.json:27) [nao verificado]
+
+A execução dos casos Django, a suíte integral, as permissões do autor automático em produção e a concorrência entre exportação inicial e recálculo direto estão [nao verificado]. A certificação cabe ao Code e ao opus verificador. [r.md:24](/home/ronald/wt-codex-razao-da-sobra-124016/app/r.md:24) · [msg_c30.txt](/home/ronald/wt-codex-razao-da-sobra-124016/app/msg_c30.txt:1) [nao verificado]
 
 ## 05/12 15:11 · sessao be6311aafba1 · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
 
@@ -360,15 +376,4 @@ leis lidas: LEI-AKITA 1, 2, 5 e 10 (CLAUDE.md:11,14,22,33) · MÃO ÚNICA (CLAUD
 
 Suíte integral, certificação pelo Code, verificação do opus e produção [nao verificado]. [nao verificado]
 
-## 05/12 14:10 · sessao 4618bd01aa86 · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: vermelho 2 | proximo: Code roda a classe 18 e o RED-CERTO, depois Opus verifica | onde: app/ponto/tests/test_par_pelo_turno_matriz.py:657  
-leis lidas: PAR V6 (`app/docs/PROMPTS.md:2852`), L-084 e L-126 (`app/docs/LEIS.md:116,147`), arbitragem C9/C12 (`app/docs/RELATO.md:19737,19745`), rito RED-CERTO (`app/docs/PROMPTS.md:3258,3265`).
-
-A fixture de 11/11 agora tem dois pares, 03:59:59–16:00 e 20:01–22:01. A primeira saída fica a 3 h exatas do marco, o que permite ao motor julgar as pontas do dia. A sonda em memória produziu uma ocorrência de `l084_do_dia`, como exige a asserção da fábrica. O mutante que omite o `append` da acusação fez a contagem cair para zero. `app/ponto/tests/test_par_pelo_turno_matriz.py:612,629` · `app/ponto/motor_calculo_v2.py:1746,1806`.
-
-O RED de arbitragem cai em `assertCountEqual(codigos_do_dia(), publicado)` para 09/11. A lista isolada devolveu `['C9', 'C12']` e a expectativa é `['C12']`. A regra manda suprimir C9 quando há C12 `l084_do_dia` publicado para o mesmo colaborador-dia. O mutante da arbitragem retira essa supressão e faz o C9 reaparecer. O RED de fato bruto também foi reproduzido em memória. `app/ponto/tests/test_par_pelo_turno_matriz.py:619,647,657` · `app/docs/RELATO.md:19745`.
-
-Execução integrada e certificação RED-CERTO [nao verificado]. [r.md](/home/ronald/wt-codex-par-pelo-turno-130937/app/r.md:1) · [msg_c2r3.txt](/home/ronald/wt-codex-par-pelo-turno-130937/app/msg_c2r3.txt:1)
-
-_10693 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10694 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
