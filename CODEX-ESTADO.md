@@ -1,7 +1,97 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 00:53** · publicado em **05/12/2026 00:55** (UTC-3)
+> Ultima resposta processada: **05/12/2026 01:01** · publicado em **05/12/2026 01:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 01:01 · sessao 307205bff4f0 · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
+
+**Vermelho no B6.** Retirei a CRON-15 dos 15 casos e removi `render_mantendo_sombra_do_host`, que o COMPLEMENTO-2111-0305 vinculava ao prazo da marca. `check` e `install` passaram a usar o mesmo render. A documentação registra a sombra às **00:13** com `--dump-agora` e o noturno às **04:53**. O selo da virada passou com **10.074 s**. [r.md](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:4) [nao verificado]
+
+As seis colisões aparecem desde `7f275efd2`, de **04/11/2026**, quando mudaram quatro durações do JSON. A marca as escondia. No pai da virada, com os 4.620 s fabricados pelo teste antigo, o render passou e o B6 acusou as mesmas seis. A alegação de causa única era falsa para o conjunto dos 15. [Histórico e reprodução](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:11)
+
+| Colisão apontada pelo B6 | Menor mudança para zerar o par isolado | Origem |
+| --- | --- | --- |
+| `calcular_scores` 03:25–03:31 × reload 03:30 | Reload → **03:31** | `app/config/crons.py:420`, `app/config/crons.py:345` |
+| Auditor 07:18–07:25 × `vigia_b5_ausencia` 07:22 | Vigia → **07:25** | `app/config/crons.py:561`, `app/config/crons.py:685` |
+| Auditor 07:18–07:25 × `negou_fogo_diario.sh` 07:23 | Negou-fogo → **07:25** | `app/config/crons.py:561`, `app/config/crons.py:729` |
+| Auditor 07:18–07:25 × `sentinela_diario.sh` 07:24 | Sentinela → **07:25** | `app/config/crons.py:561`, `app/config/crons.py:712` |
+| `vigia_plantio_overnight` 07:28–07:30 × último supra encerrado 07:29 | Plantio → **07:27** | `app/config/crons.py:670`, `app/config/crons.py:624` |
+| Último supra corrente 07:37–07:39 × `censo_fase_12x36` 07:38 | Censo → **07:39** | `app/config/crons.py:628`, `app/config/crons.py:662` |
+
+Validei os mínimos com a função real do B6, par a par. A sessão ainda precisa decidir a grade completa. Já há um tripwire às 07:25 e um disparo intermediário do supra às 07:27. [Limites da verificação](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:26)
+
+**Veredito local.** A chamada Django com os seis módulos parou por falta de `django.core`. A execução com `unittest` e substitutos locais cobriu os cinco módulos restantes, com **52 passaram, 1 falhou (B6)** e dois casos de registro Django **[nao verificado]**. O Ruff 0.17.4 passou em todo `app/` com o `ruff.toml` da raia. A versão fixada 0.16.4 ficou **[nao verificado]**. [Resultados por módulo](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:30) [nao verificado]
+
+**RED-CERTO.** Os dois selos falharam na base, passaram com a cura e voltaram a falhar com seus mutantes. Um mutante recoloca `--crontab-do-host` no parser. O outro restaura apenas no `install` o pipe do crontab do host para `render --crontab-do-host -`. [Evidência dos mutantes](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-064142/app/r.md:45)
+
+## 05/12 01:01 · sessao 34df99c10464 · E4B-SCA-25-COBRANCA-INDEVIDA · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: relavrar a cobrança da folga no próprio rejulgamento e rodar o RED da porta 2ato | onde: app/ponto/services/cartorio.py:1629  
+leis lidas: LEI-AKITA 1, 5 e 7 (`CLAUDE.md:11`, `:22`, `:26`), L-020, L-061, L-099 e L-123 (`app/docs/LEIS.md:71`, `:95`, `:122`, `:144`), O168-JUIZ-CSF (`app/docs/CORTES.md:522`).
+
+1. **O teste é anterior à c7.** O relato registra o mesmo método pelo nome no recorte `4150b482` de 31/10 e registra a c7 como `21d7012bd`. A cópia veio sem `.git`, então `git log` e `git diff` ficaram indisponíveis. Se a c7 editou um teste que já existia é [nao verificado]. `app/docs/RELATO.md:8006`, `app/docs/RELATO.md:586`.
+
+2. **Quem deve fechar no segundo ato é o cartório, via `_retratar` após `pode_executar_csf`.** O `apply` corrige o vínculo, regenera a célula e passa os dias já julgados ao pós-vínculo. A regeneração grava `trabalha=False` e `regenerada_em`, enfileira o evento e chama `julgar_celula(..., forcar=True)` no ato. O pós-vínculo pula esse segundo julgamento. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:211`, `:231`, `:238`; `app/ponto/portas/celula.py:306`, `:328`, `:481`; `app/colaboradores/services/pos_vinculo.py:67`.
+
+   No cartório, a folga tira o chamado da lista que sustenta o protesto. A guarda da cobrança legada reescrita também o tira do fecho por marco. O bloco CSF só copia `lavra_csf` da ata anterior. Sem essa entrada, o juiz lê o veredito geral da folga, sem `cobranca_indevida`, e retorna `CSF_LAVRA_SEM_COBRANCA_INDEVIDA` antes de chegar ao `_retratar`. Quem chama `relavrar_cobranca_da_folga` antes do juiz é o consumidor do evento. O teste relê o chamado assim que o `apply` retorna. `app/ponto/services/cartorio.py:1503`, `:1581`, `:1629`, `:2154`; `app/ponto/supra_juiz.py:560`, `:595`; `app/chamados/reconciliador.py:1633`; `app/colaboradores/tests/test_contract_porta_2ato.py:154`.
+
+3. **É defeito da obra, de classe.** A lacuna alcança cobranças legadas sem `marcos_faltantes` em folgas reescritas que passam pelo fecho síncrono do cartório. O relógio do teste é solto, mas a segunda-feira fica de 8 a 14 dias no passado por construção, e a recusa por falta da lavra vem antes da guarda temporal. Os 15 `CronNaoCabe` são da marca CRON-15, cujo prazo terminou em 04/12. Alcance em produção e resultado de eventual consumo posterior do evento [nao verificado]. `app/ponto/services/cartorio.py:2154`, `app/ponto/supra_juiz.py:595`, `:609`, `app/colaboradores/tests/test_contract_porta_2ato.py:78`, `app/core/tests/marca_cron15.py:27`, `:60`.
+
+4. **Cura na origem.** No próprio rejulgamento do cartório, chamar `relavrar_cobranca_da_folga` antes de montar a entrada de `pode_executar_csf` e fechar pela porta `_retratar`. O RED já é `test_MORDE_derruba_a_cobranca_viva_do_dia_que_virou_folga`, que encontrou `aberto` após o `apply`. `app/ponto/services/cartorio.py:1629`, `:2163`, `app/colaboradores/tests/test_contract_porta_2ato.py:158`.
+
+## 05/12 00:59 · sessao 0436aff4cc48 · CRON-15-PRAZO-1212 · construtor · origem=Code
+
+A marca CRON-15 agora vale até **12/12/2026 às 23:59** e vence em **13/12/2026 às 00:00**. Atualizei o `PRAZO`, o comentário e o trecho correspondente da docstring. A comparação existente usa a data local e `hoje <= PRAZO`, o que inclui o dia 12 inteiro. [marca_cron15.py:8](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/core/tests/marca_cron15.py:8) [constante:27](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/core/tests/marca_cron15.py:27) [comparação:57](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/core/tests/marca_cron15.py:57)
+
+- **RED e mutantes.** Com o relógio congelado, a base falhou às 23:59 de 12/12. A alteração passou nos dois horários. Repor `date(2026, 12, 4)` repetiu o RED. O selo existente já cobre a fronteira a partir de `M.PRAZO` e foi reaproveitado: trocar `<=` por `<` falhou na linha 76, e trocar o retorno por `True` falhou na linha 77. [r.md:6](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:6) [selo:73](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/core/tests/test_marca_cron15.py:73) [nao verificado]
+- **Censo.** O comando `crons` consulta `no_prazo` e formata `PRAZO` para o aviso. Os dois selos leem a mesma constante. `bin/crons.sh` usa `<PRAZO>` no comentário. Fora de `app/docs`, o único `04/12` referente à marca aparece no comentário histórico da própria constante. O relatório também lista as referências textuais antigas a 13/11 e 14/11. [r.md:12](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:12)
+- **Entrega.** Os dois módulos compilaram com `py_compile`, com a gravação de bytecode interceptada em memória. A suíte Django e a certificação pelo Code e pelo opus ficam pendentes [nao verificado]. A mensagem de commit e o relatório estão na cópia. [r.md:8](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/r.md:8) [msg_c1.txt:1](/home/ronald/wt-codex-cron-15-prazo-1212-004853/app/msg_c1.txt:1) [nao verificado]
+
+## 05/12 00:57 · sessao 586a91390c0b · OS6-BOTAO-DO-DIA · leitura · origem=Code
+
+RESUMO: achado | proximo: isolar carga e recarga no Chromium e conferir JSON e DOM de Pautas | onde: app/core/tests/smoke_feriado_chromium.js:113
+leis lidas: LEI-AKITA 1 e 5 (`CLAUDE.md:11`, `CLAUDE.md:22`), prova por arquivo:linha (`CLAUDE.md:148`), L-123 (`app/docs/LEIS.md:144`), TESTE-SEM-RELOGIO (`app/core/tests/test_selo_teste_sem_relogio.py:1`), `suite-e-pistas` (`.claude/skills/suite-e-pistas/SKILL.md:18`) e `cura-e-selos` (`.claude/skills/cura-e-selos/SKILL.md:16`).
+
+| Smoke | Classe e prova | Cura na origem |
+|---|---|---|
+| `test_smoke_clique_pauta_lida` | **(c) Sonda sem rótulos no DOM, causa raiz [nao verificado].** `SEM-LINHA []` em `pra_mim` e `supervisao` significa que, aos 700 ms, a sonda encontrou zero `strong` com o título esperado. Ela retornou antes do clique. O teste já havia exigido HTTP 200, mas o dado fornecido não mostra o JSON nem o conteúdo da lista naquele instante. `app/pautas/tests/test_smoke_clique_pauta_lida.py:75`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:84`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:170`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:199`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:210`. | Na sonda, esperar a renderização da **aba solicitada** e registrar os IDs do JSON e o estado da lista para localizar onde a pauta A some. `app/pautas/tests/test_smoke_clique_pauta_lida.py:84`, `app/templates/core/_copiloto.html:344`, `app/templates/core/_copiloto.html:475`. |
+| `ausencia_efeito` | **(b) Driver Chromium/CDP.** No E4C-F8, o prazo interno de 30 s venceu na carga, depois de o Django confirmar `204` e a falta aprovada. Na Catraca, o traceback fornecido mostra outro ponto de falha: o clique já havia registrado tipo `falta` e data fixa `2026-03-04`, e o driver devolveu `Invalid InterceptionId.` enquanto a sonda aguardava o GET pós-clique. O ID e a requisição que dispararam a rejeição ficam [nao verificado]. `app/core/tests/test_smoke_clique_ausencia_efeito.py:72`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:138`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:168`, `app/core/tests/smoke_feriado_chromium.js:51`, `app/core/tests/smoke_feriado_chromium.js:58`, `app/core/tests/smoke_feriado_chromium.js:113`. | No driver CDP, rastrear a carga inicial e corrigir o ciclo das interceptações na recarga, vinculando cada resposta à requisição e à sessão que ainda a detêm. `app/core/tests/smoke_feriado_chromium.js:58`, `app/core/tests/smoke_feriado_chromium.js:78`. |
+| `feriado_vira_trabalho` | **(b) Driver Chromium/CDP.** Os mutantes receberam o diagnóstico de 30 s na etapa inicial antes da comparação de geometria. Em outro caso da OS6, o Chromium saiu com código `0` e o Node retornou `1`. A data do feriado é `20/11/2026` e a classe congela o relógio Python em `27/11/2026 13:00 UTC`. `app/core/tests/smoke_feriado_chromium.js:30`, `app/core/tests/smoke_feriado_chromium.js:41`, `app/core/tests/smoke_feriado_chromium.js:113`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:26`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:513`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:574`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:582`. | No driver compartilhado, medir separadamente conexão CDP, navegação e primeiro registro da sonda para corrigir a etapa que perde a medição ou encerra o processo. `app/core/tests/smoke_feriado_chromium.js:54`, `app/core/tests/smoke_feriado_chromium.js:100`, `app/core/tests/smoke_feriado_chromium.js:123`. |
+| `tipo_ausencia` | **(b) Processo Chromium.** Nos dois casos da OS6, `--dump-dom` excedeu 120 s antes de o Python ler `SEM-POST` ou o POST de edição. A fixture cadastra um tipo por código, nome e efeito, e as views da lista e do painel o selecionam por cadastro, sem recorte temporal. `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:97`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:104`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:114`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:143`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:152`, `app/ponto/views_tipos_ausencia.py:28`, `app/ponto/views_tipos_ausencia.py:44`. | Centralizar o lançamento `--dump-dom` no helper Chromium e diagnosticar ali onde o subprocesso para antes de devolver o DOM. `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:97`, `app/core/tests/test_smoke_chromium.py:104`. |
+| `retrato_folha_smoke_chromium` | **(b) Processo Chromium.** Os cinco casos da OS6 passaram pelo HTTP 200 e excederam 120 s em `abre`, antes do veredito de geometria. Fixture, carimbo e GET fixam `09/2026`. A view ainda lê `timezone.now()` para frescor e recorte, mas o `mes` e o `ano` explícitos selecionam o retrato medido. `app/folha/tests/test_retrato_folha_smoke_chromium.py:125`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:246`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:258`, `app/core/tests/test_smoke_chromium.py:115`, `app/folha/views_retrato.py:179`, `app/folha/views_retrato.py:194`, `app/folha/views_retrato.py:212`, `app/folha/views_retrato.py:232`. | Corrigir o travamento no lançador `abre` ou no ambiente que ele usa, reproduzindo primeiro o mesmo HTML sob carga isolada e concorrente. `app/core/tests/test_smoke_chromium.py:104`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:262`. |
+
+**Quem monta a lista de Pautas.** A fixture cria A e B com a competência fixa `2026-09`, ambas enviadas pela usuária de DP à Supervisão. O GET real de `pautas:aba` chama `listar_por_aba`. Em `pra_mim`, `recebidas` usa `destinatario_user` e `enviadas` usa `autor_user`, incluindo feitas e excluindo canceladas. Em `supervisao`, `recebidas` usa `destinatario_departamento`; por padrão entram as vivas, definidas por `feito_em` e `cancelado_em` nulos. A view serializa até 50 linhas por bloco, na ordem padrão de criação mais recente. `app/pautas/tests/test_smoke_clique_pauta_lida.py:144`, `app/pautas/views.py:29`, `app/pautas/views.py:61`, `app/pautas/services.py:327`, `app/pautas/services.py:345`, `app/pautas/models.py:57`, `app/pautas/models.py:134`.
+
+A sonda injeta esse JSON no `fetch` da página. O copiloto faz o GET da aba, chama `desenhar` e insere `pautas` e `enviadas` em `#hx-pautas-lista`. **Esse caminho não filtra por data, prazo ou competência corrente.** `ancora_id` e `prazo` viajam como campos da linha. O `date.today()` da casca de holerite escolhe a competência da matriz de holerites, e o `timezone.localdate()` de `lavrar` calcula o contador de atrasadas. A consulta de Pautas é independente dessas duas leituras. `app/pautas/tests/test_smoke_clique_pauta_lida.py:57`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:153`, `app/pautas/tests/test_smoke_clique_pauta_lida.py:167`, `app/templates/core/_copiloto.html:359`, `app/templates/core/_copiloto.html:475`, `app/pautas/views.py:39`, `app/pautas/services.py:345`, `app/pautas/services.py:378`, `app/holerite/views.py:56`.
+
+**Virada de data no main.** Nenhuma falha observada sustenta a classe **(a)**. Em Pautas, 04→05/12 não exclui A da consulta lida. Em Ausência, março vem explícito na URL e no POST. Em Feriado, o relógio está congelado. Em Tipo de Ausência, o cadastro é lido sem data. Em Retrato, setembro vem explícito no GET. A reprodução dos erros neste hash, o valor efetivo de `--parallel` nas três rodadas e o papel causal de D-Bus ou da concorrência ficam [nao verificado]. `app/pautas/services.py:345`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:115`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:138`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:513`, `app/ponto/views_tipos_ausencia.py:28`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:258`, `bin/suite.sh:665`, `app/core/tests/smoke_feriado_chromium.js:24`.
+
+## 05/12 00:56 · sessao 9d703859f446 · RESOLVER-F1 · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: obter do juiz o ramo e a testemunha por ID | onde: app/chamados/juizes.py:865  
+leis lidas: LEI-AKITA 2, 5, 8 e 9 (CLAUDE.md:14, :22, :29, :31), L-099, L-092, L-126, L-130 e L-113 (app/docs/LEIS.md:122, :125, :147, :151, :155).
+
+O juiz devolve o mesmo `True` para destino encerrado e retratação com trilha. A sonda detalhada infere o ramo pelo ponto de retorno e busca candidatas em consultas suplementares. A opção nova ficou bloqueada na condição expressa do brief. [juizes.py:865](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/juizes.py:865), [medir_ramo_slot_celula.py:23](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/management/commands/medir_ramo_slot_celula.py:23), [medir_ramo_slot_celula.py:169](/home/ronald/wt-codex-resolver-f1-124621/app/chamados/management/commands/medir_ramo_slot_celula.py:169)
+
+O corte proposto para as duas chamadas é o `CURRENT_TIMESTAMP` da primeira foto, salvo com fuso e reaproveitado com `hoje=timezone.localdate(agora)`. O instante efetivo, a captura SQL de c11, o `Ran N` / `OK` e a atribuição dos 271 IDs na Sombra ficam [nao verificado]. [app/r.md:6](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:6)
+
+O mutante proposto mantém o `sim` da retratação e troca seu ramo e sua testemunha pelos de destino encerrado. A asserção da linha de retratação deve falhar. Execução do mutante [nao verificado]. [app/r.md:10](/home/ronald/wt-codex-resolver-f1-124621/app/r.md:10)
+
+Entregues o resumo e a mensagem com `padrao=n/a (medida)`. [app/r.md](/home/ronald/wt-codex-resolver-f1-124621/app/r.md), [app/msg_c11.txt](/home/ronald/wt-codex-resolver-f1-124621/app/msg_c11.txt)
+
+## 05/12 00:56 · sessao 54927f91dc45 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
+
+RESUMO: verde 1 | proximo: Code conferir o RED e rodar a suite, depois opus verificar | onde: app/chamados/tests/test_e4c_f5_duble_conforme.py:28
+leis lidas: LEI-AKITA (CLAUDE.md:11, CLAUDE.md:22, CLAUDE.md:58), L-123 (app/docs/LEIS.md:144), L-126 (app/docs/LEIS.md:147), Architecture Conformance Test (app/docs/GLOSSARIO.md:15), cura-e-selos (.claude/skills/cura-e-selos/SKILL.md:16), suite-e-pistas (.claude/skills/suite-e-pistas/SKILL.md:38).
+
+Atualizei a referência de 85 para 87. O comentário identifica os dois asserts da recusa de destino de empresa sem trava. `app/chamados/tests/test_e4c_f5_duble_conforme.py:25`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:28`, `app/chamados/tests/test_e4_backfill_porta_c3.py:660`, `app/chamados/tests/test_e4_backfill_porta_c3.py:661`
+
+- **RED inicial e mutante:** voltar apenas a referência para 85 reproduziu `87 != 85 : contagem de asserts`, com `Ran 1 test in 0.087s`, `FAILED (failures=1)` e saída 1. `app/r.md:35`, `app/r.md:37`
+- **Com 87 restaurado:** `sed -n '13,30p' r.md | bash`, executado em `app/`, deu `Ran 1 test in 0.091s`, `OK` e saída 0. `app/r.md:13`, `app/r.md:38`
+
+O `manage.py` parou no import de `django.core`. A prova executou o método de contagem do próprio selo com `unittest`. A execução pelo Django e a suíte inteira ficam [nao verificado]. `app/manage.py:11`, `app/r.md:8`, `app/r.md:10`
+
+Entregues [msg_c17.txt](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-005500/app/msg_c17.txt:5) com a linha LEI-AKITA e [r.md](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-005500/app/r.md:1) com o resumo e a prova. [nao verificado]
 
 ## 05/12 00:53 · sessao 0de559353de3 · GRADE-FONTE-EM-DADOS · verificador · origem=Code
 
@@ -355,478 +445,4 @@ Os dois REDs falharam na base fornecida por `AssertionError`, com zero erros de 
 
 Entregues [r.md](/home/ronald/wt-codex-grade-fonte-em-dados-204253/app/r.md:1) e [msg_c17.txt](/home/ronald/wt-codex-grade-fonte-em-dados-204253/app/msg_c17.txt:1). Os seis caminhos foram classificados como mão dupla na cópia. Suíte inteira, verificador, HEAD Git e produção [nao verificado]. [r.md:45](/home/ronald/wt-codex-grade-fonte-em-dados-204253/app/r.md:45) [nao verificado]
 
-## 05/12 00:15 · sessao 66b852d09604 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code rodar os dois módulos no ambiente Django | onde: app/ponto/tests/test_ramo2_heranca_vao.py:8
-leis lidas: LEI-AKITA `CLAUDE.md:11`, `CLAUDE.md:58`; L-025 `CLAUDE.md:133`, `app/docs/LEIS.md:76`; L-085 `app/docs/LEIS.md:117`; L-126 `app/docs/LEIS.md:147`
-
-A chamada do fechamento está correta pela L-025. A porta única declara `batidas_apuraveis(colab, ini=None, fim=None, *, batidas=None)` e usa `batidas=` para excluir retratadas de um lote já carregado, preservando a ordem. A cura ficou nos dublês, com as asserções originais preservadas. `app/ponto/turnos.py:2881`, `app/ponto/turnos.py:2903`, `app/ponto/services/fechamento.py:251`
-
-- `test_RED_pdf_e_espelho_leem_o_mesmo_corte_quando_o_vinculo_ativo_cobre_a_vespera`: a função local deu lugar ao dublê com a assinatura da porta. Os três subcasos seguem afirmando **0, 0 e 5 horas** na tela e no PDF. `app/ponto/tests/test_ramo2_heranca_vao.py:631`, `app/ponto/tests/test_ramo2_heranca_vao.py:649`, `app/ponto/tests/test_ramo2_heranca_vao.py:679`
-- `test_RED_pdf_comp12_le_a_apuracao_da_tela_com_a_vespera_inteira`: o lambda deu lugar ao mesmo dublê. O teste segue afirmando os períodos de **660 e 480 minutos** atribuídos à véspera, **0 horas** na competência e igualdade entre tela e PDF. `app/ponto/tests/test_ramo2_heranca_vao.py:697`, `app/ponto/tests/test_ramo2_heranca_vao.py:727`
-
-**RED e mutante.** Reproduzi em memória os quatro `TypeError` do anexo. Com a cura, as quatro chamadas isoladas passaram. Remover `*, batidas=None` da assinatura do dublê fez as quatro voltarem a falhar por argumento inesperado. `app/ponto/tests/test_ramo2_heranca_vao.py:31`, `app/ponto/services/fechamento.py:251`
-
-**Execução.** Não rodei os módulos pelo Django porque o ambiente não tem `django.test`. As sete verificações AST do tripwire passaram em memória com `unittest.TestCase`. O resultado integral dos dois módulos fica [nao verificado]. `app/ponto/tests/test_ramo2_heranca_vao.py:8`, `app/ponto/tests/test_tripwire_b5j_universo_de_apuracao.py:41`
-
-Mensagem de commit em [app/msg_f28a.txt](/home/ronald/wt-codex-dia-da-batida-juiz-unico-223003/app/msg_f28a.txt:1), com `padrao=Identity Map` e `juizes novos=0`. Esta resposta contém o `r.md`. O caminho externo de gravação fica [nao verificado]. [nao verificado]
-
-## 05/12 00:07 · sessao 9327f8b44720 · GRADE-FONTE-EM-DADOS · verificador · origem=Code
-
-RESUMO: bloqueia 3 | proximo: alinhar reaproveitamento e --check, fixar o carimbo da rodada e fechar os REDs | onde: bin/gerar_inventario.py:604
-leis lidas: LEI-AKITA 1–10, selo de conduta e cláusula pétrea (`CLAUDE.md:11`, `CLAUDE.md:57`, `CLAUDE.md:243`), L-106, L-123 e L-126 (`app/docs/LEIS.md:132`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:147`), RED-CERTO e aval da obra (`app/docs/PROMPTS.md:3225`, `app/docs/PROMPTS.md:3495`). Íntegra do aval GRADE-DESCONGELA-0412-2359 [nao verificado].
-
-### Bloqueios
-
-1. **O `--check` avulso ainda diverge após um ciclo aceito pelo RELATO.** Mantive deploy e Grade e mudei só o delta válido da rubrica sintética `0001`, de `1` para `2`. O gerador e a etapa de publicação deram `rc 0`, a lista pública conservou `1` e o `--check` deu `rc 1` com `DIVERGE: lista.md`. O reaproveitamento compara apenas o par da ESPINHA-E e retorna antes de renderizar a lista com o delta já lido. A divergência original de esquema do JSON foi curada. (`bin/gerar_inventario.py:292`, `bin/gerar_inventario.py:600`, `bin/gerar_inventario.py:604`, `bin/gerar_inventario.py:618`, `bin/relato.sh:174`, `bin/relato.sh:208`)
-2. **A publicação relê o deploy e reconstrói a ESPINHA-E da rodada.** Instrumentei o trecho do RELATO com duas obras e contagem injetada de **13**. O JSON local e o público trouxeram **13 lidas, 2 emitidas** e a mesma emissão, com duas chamadas a `dados_da_espinha` sobre instâncias distintas da Grade. Ao interpor um segundo carimbo válido entre as etapas, com a mesma Grade, a publicação reteve o par com `ESPINHA-E divergente da emissão da Grade`. Cabeçalho e Placar usam `Grade.contagem_por_balde` e `Grade.total_obras`. O Placar vincula rodada, HEAD e SHA da Grade à tomada privada. O par da ESPINHA-E usa deploy e SHA da Grade, e o RELATO encaminha os argumentos da tomada. O SHA vincula a Grade, enquanto o carimbo vem de duas leituras do histórico. (`bin/placar_grade.py:79`, `bin/placar_grade.py:346`, `bin/placar_grade.py:419`, `bin/placar_grade.py:663`, `bin/gerar_inventario.py:462`, `bin/gerar_inventario.py:501`, `bin/gerar_inventario.py:602`, `bin/gerar_inventario.py:661`, `bin/relato.sh:171`)
-3. **Três mutantes novos passaram 95/95.** Retirar o teste de tipo em `estados` aceitou `"REGISTRADA": true` e `1.0` no JSON com o Markdown original. Ignorar só `emissao.deploy` aceitou mudar `.000000` para `.000001` com o SHA e o Markdown intactos. Recalcular `obras_lidas` em `rodar` pela quantidade de registros do balde escreveu **2** sob a injeção de **13** e fez a publicação reter o par. O controle recusou as duas adulterações e, na terceira sonda, publicou **13**. (`bin/gerar_inventario.py:490`, `bin/gerar_inventario.py:496`, `bin/gerar_inventario.py:603`, `bin/tests/test_grade_publicada.py:639`, `bin/tests/test_grade_publicada.py:888`)
-
-### Conferência das cinco curas do c15b
-
-| Bloqueio | Resultado na origem |
-|---|---|
-| Comparador | Reconstrói o esperado da Grade vinculada e recusa a troca coerente de obra e o booleano em `obras_lidas`. (`bin/gerar_inventario.py:406`, `bin/gerar_inventario.py:486`, `bin/gerar_inventario.py:501`, `bin/tests/test_grade_publicada.py:888`) |
-| Balde intercalado | A primeira ocorrência fixa a ordem das seções e cada grupo acumula as obras em ordem de leitura. `ESPINHA-E`, `20/20`, `ESPINHA-E` gerou uma seção `ESPINHA-E (2)`. (`bin/placar_grade.py:459`, `bin/placar_grade.py:478`, `bin/tests/test_grade_publicada.py:913`) |
-| Raspagem | A máscara opera nos valores antes de gerar os dois formatos. `col1<TAB>IVO` deu `col1 [nome]` em ambos. (`bin/gerar_inventario.py:506`, `bin/gerar_inventario.py:511`, `bin/tests/test_grade_publicada.py:926`) |
-| Idempotência | Com relógio fixo, mesmo deploy e Grade, os cinco arquivos locais e os cinco públicos ficaram iguais entre tomadas privadas distintas. O par público anterior conferiu, e a tomada privada anterior foi recusada com os argumentos da segunda. (`bin/placar_grade.py:362`, `bin/gerar_inventario.py:406`, `bin/gerar_inventario.py:464`, `bin/tests/test_grade_publicada.py:938`) |
-| `--check` avulso | O caso original deu `rc 0` após emissão local e `rc 1` ao adulterar só `espinha_v0.json`. O reaproveitamento ainda deixa o caso de `lista.md` acima. (`bin/gerar_inventario.py:603`, `bin/gerar_inventario.py:618`, `bin/tests/test_grade_publicada.py:973`) |
-
-### REDs e testemunhas anteriores
-
-- **Controle 95/95 em memória.** Repeti os nove mutantes declarados. Confiar no JSON recebido, retirar o tipo de `obras_lidas`, restaurar o `groupby`, mascarar após serializar, fixar o UUID privado e trocar `&&` por `;` deram **1 falha de asserção cada**. Publicar a rodada privada e ignorar só `grade_sha256` deram **2 cada**. Esses oito tiveram zero erros. Restaurar a lista JSON avulsa deu **1 falha e zero erros** nos 54 testes de publicação, e também **1 `TypeError`** no recorte de 95, na testemunha antiga que agora acessa `['obras']`. A sonda simulou Git e usou `[nao verificado]` nas datas de prova. (`bin/tests/test_grade_publicada.py:829`, `bin/tests/test_grade_publicada.py:888`, `bin/tests/test_grade_publicada.py:913`, `bin/tests/test_grade_publicada.py:926`, `bin/tests/test_grade_publicada.py:938`, `bin/tests/test_grade_publicada.py:973`, `bin/tests/test_grade_fonte_em_dados.py:824`, `bin/gerar_inventario.py:338`)
-- **Os 90 métodos antigos continuam presentes.** Reconstruí em memória os dois blobs-pai do anexo e conferi por AST. Omitir o símbolo novo reproduziu os dois `AttributeError` antes das asserções. A adaptação da barra e dos espaços preserva a prova de aceitação e verifica os dois formatos. A contagem adaptada preserva os três resultados esperados, mas chama `dados_da_espinha` diretamente e deixa escapar o recálculo na CLI. O teste de outra emissão passou a variar o SHA da Grade. O teste avulso preserva as quatro asserções de estado ao ler `['obras']`. (`bin/tests/test_grade_publicada.py:630`, `bin/tests/test_grade_publicada.py:829`, `bin/tests/test_grade_publicada.py:840`, `bin/tests/test_grade_fonte_em_dados.py:811`)
-
-### Padrão e escopo
-
-- A linha LEI-AKITA do anexo nomeia **projeção reconstruível**, realizada pelo cabeçalho derivado da Grade e pelo Markdown da ESPINHA-E renderizado dos mesmos dados do JSON. A Grade da cópia conferiu com **469 obras e zero recusas**, e a ESPINHA-E leu **77** e emitiu **56** na sonda. (`app/docs/PLANO-PADROES.md:57`, `app/docs/GRADE-MESTRA.json:1`, `bin/placar_grade.py:524`, `bin/gerar_inventario.py:462`, `bin/gerar_inventario.py:482`)
-- Os seis blobs da cópia coincidem com o delta fornecido. A classificação dos seis caminhos foi **mão dupla**. O juiz do wrapper classificou todos fora da lista fechada, incluindo o conteúdo anterior e atual dos dois selos. O delta fornecido acrescenta **zero `try/except`**. HEAD Git, execução integral do inventário do wrapper, suíte integral e efeito em produção [nao verificado]. (`bin/mao_unica.py:220`, `bin/codex_pergunta.sh:278`, `bin/codex_pergunta.sh:332`, `bin/gerar_inventario.py:486`, `bin/placar_grade.py:459`, `bin/nome_no_texto.py:79`, `bin/relato.sh:183`, `bin/tests/test_grade_publicada.py:709`, `bin/tests/test_grade_fonte_em_dados.py:824`)
-
-## 05/12 00:06 · sessao 059223e22838 · SUITE-POR-IMPACTO · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code conferir o RED e o mutante, opus verificar o diff | onde: bin/suite.sh:315  
-leis lidas: LEI-AKITA e rito RED-CERTO (`CLAUDE.md:8`, `.claude/skills/codex-e-agentes/SKILL.md:22`), L-001, L-002, L-005, L-007, L-074, L-123 e L-126 (`app/docs/LEIS.md:59`, `:60`, `:63`, `:65`, `:101`, `:144`, `:147`).
-
-**O selo completo na cópia passou com `rc=0`, `Ran 87 tests in 26.219s`, `OK`.** Os casos TERM, INT e HUP passaram com as asserções originais. [app/r.md:8](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:8) [nao verificado]
-
-**Origem e cura.** O sinal e a conclusão normal usam o mesmo escritor. Se o sinal chega durante a leitura da pista com `IFS` vazio, o escritor pode herdar esse valor e gravar segundos e nanossegundos juntos no primeiro campo. `_grava_recibo` agora usa `IFS=' '` na leitura de `date`. O selo verifica o primeiro campo do TSV. `bin/suite.sh:315`, `:369`, `:573`, `:597`, `:1040`, `bin/tests/test_suite_impacto.py:834`
-
-**Por que uma corrida pode passar.** Com a mesma entrada de relógio, a reprodução em Bash separou os números quando o sinal chegou antes ou depois da leitura, e juntou os dois quando chegou durante a leitura. Na base, o caso de sinal passou isolado e HUP falhou no selo completo. O ambiente, o relógio e a ordem exata da corrida anterior são [nao verificado]. [app/r.md:5](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:5) [nao verificado]
-
-**RED e mutante.** O novo teste força `IFS` vazio no caminho da VM. Na base e no mutante que remove apenas `IFS=' '` de `read -r fim ns`, ele falhou em `.isdigit()` porque o primeiro campo continha dois números separados por espaço. `bin/tests/test_suite_impacto.py:837`, `:857`, `app/r.md:6`, `:7`
-
-Entreguei a mensagem com `padrao=n/a (instrumento)` e o resumo. Commit e certificação ficam pendentes. [app/msg_c4.txt:4](/home/ronald/wt-codex-suite-por-impacto-231722/app/msg_c4.txt:4) · [app/r.md:9](/home/ronald/wt-codex-suite-por-impacto-231722/app/r.md:9) [nao verificado]
-
-## 05/12 00:04 · sessao ec0a1baa7ae0 · RAMO2-B-EM-TURNO-QUE-CRUZA · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code rodar o RED, o mutante e as suítes Django | onde: app/manage.py:11  
-leis lidas: L-001 app/docs/LEIS.md:59, L-002 app/docs/LEIS.md:60, L-097(b) app/docs/LEIS.md:115, L-085 app/docs/LEIS.md:117, L-110 app/docs/LEIS.md:136, L-126 app/docs/LEIS.md:147
-
-**Origem e cura.** No espelho, `montar_dias` chama `marcar_pontas_fora`, que preenche `fora_da_janela`, `minutos_fora` e `sentido_fora`. O template lê o marco de `hora_marco`. No calendário, `contexto_calendario` usa a mesma função para listar as pontas e preenche os quatro atributos da batida, incluindo `marco_fora`. Os dois escritores agora exigem que os minutos coincidam com o recorte publicado pelo motor para aquela ponta e dia da jornada. [app/ponto/services/espelho.py:697, app/ponto/janela_he.py:305, app/colaboradores/services/calendario.py:453, app/colaboradores/services/calendario.py:709, app/templates/ponto/espelho.html:239]
-
-`MotorBase._saida_efetiva` mantém a batida quando a opção e a flag do RAMO2-B estão ativas e `turno_cruza_meia_noite` confirma a virada. A decisão chega às telas pela `efetivo_saida` publicada em `_carimbar_segmento`. A cauda trabalhada segue como pendência de HE. O aviso do espelho e a observação do PDF informam o estado dessa decisão. O relatório de furos continua dispensando a consulta ao motor e só recebe marcações que o calendário consegue confirmar. [app/ponto/motor_calculo_v2.py:1945, app/ponto/motor_calculo_v2.py:2087, app/ponto/janela_he.py:203, app/ponto/services/espelho.py:746, app/templates/ponto/espelho.html:189, app/relatorios/pdf_espelho.py:636, app/relatorios/furos.py:170, app/colaboradores/services/calendario.py:634]
-
-**RED e mutante.** A sonda local executou os trechos dos dois escritores. Na base `4d9fbd6e1`, ambos exibiram “6 min depois do marco 04:00 · nao conta”, embora a saída efetiva fosse `04:06` e o motor retornasse zero minutos fora na saída. Com a cura, ambos omitiram o riscado nessa saída. No controle diurno, os seis minutos depois das `19:00` continuaram riscados. O mutante `risca_sem_recorte` fez `ponta_recortada` devolver sempre `True` e reproduziu a falha por asserção. O teste destinado a matá-lo é `test_RED_cauda_que_o_motor_conta_nao_fica_riscada_nas_telas`. [app/ponto/motor_calculo_v2.py:1945, app/ponto/janela_he.py:228, app/templates/core/_relogio_riscado.html:15, app/colaboradores/tests/test_relogio_riscado_calendario.py:127]
-
-**Execução.** Dezesseis testes isolados de marcação e markup passaram em `unittest`, com substitutos para os imports do Django. Não rodei as suítes Django de tela nem os 12 módulos `test_ramo2b_*.py`. O comando parou no import de `django.core`, antes de carregar os testes. O RED-CERTO do teste completo e a certificação ficam com o Code e o opus verificador. [app/ponto/tests/test_janela_he_saida.py:295, app/ponto/tests/test_b1_relogio_riscado_e_aviso.py:75, app/manage.py:11, app/docs/LEIS.md:147]
-
-A mensagem de commit está em [app/msg_c5.txt](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/msg_c5.txt:1), com o censo dos leitores. Esta resposta entrega o corpo de `r.md`. O caminho externo de destino ficou [nao verificado]. [nao verificado]
-
-## 05/12 00:02 · sessao 7c561519b68f · CATRACA-SEM-LINHA · verificador · origem=Code
-
-RESUMO: verde | proximo: conferir a inteira da árvore do pouso antes das recomposições | onde: app/core/medida_turno_do_par.py:331
-leis lidas: aval CATRACA-SEM-LINHA-0412-2300 (aval.txt:1), LEI-AKITA 1, 2, 5, 8 e 9 (CLAUDE.md:11, :14, :22, :29, :31), rito de mão dupla (CLAUDE.md:153, :245).
-
-**0 bloqueios no delta c1d.** A correção passou nos 43 testes do módulo pelo roteiro em memória e no selo consumidor de `chamados`. Inteira da árvore do pouso e execução em produção: [nao verificado]. `app/core/tests/test_medida_turno_do_par.py:28` · `app/chamados/tests/test_e3_c8c_sem_banco.py:151` · `CLAUDE.md:159`
-
-1. **Origem.** `_gap` deduplica por nó `Assign` antes de projetar `lineno`. Duas atribuições na mesma linha contam duas. Uma atribuição encadeada ou visitada por duas guardas conta uma. A1/A2/B1/B2 guardam nós, e as portas nomeadas emitem um item por chamada. A deduplicação restante por `lineno` está na mensagem de `LookupError`, depois que o detector já decidiu rejeitar. `app/core/medida_turno_do_par.py:197` · `app/core/medida_turno_do_par.py:227` · `app/core/medida_turno_do_par.py:311` · `app/core/medida_turno_do_par.py:327` · `app/core/medida_turno_do_par.py:403`
-
-   **Achado preexistente por texto.** `_aliases` guarda um destino por apelido. Em memória, plantei uma chamada a `parear_turnos` via `porta` antes de um segundo import que reutiliza `porta`. O último import encobriu o primeiro, o censo ficou idêntico e a catraca passou. É uma falha de resolução anterior à contagem, fora da cura c1d. `app/core/medida_turno_do_par.py:100` · `app/core/medida_turno_do_par.py:363` · `app/core/medida_turno_do_par.py:410` · `app/core/tests/test_medida_turno_do_par.py:580` · `delta.diff:5`
-
-2. **Número na fonte.** O selo chama `m.censo(_app())` e soma `len(item['linhas'])` por `(arquivo::função, padrão)`. Medi **787 arquivos**, **9 e 75 itens** nos dois contadores publicados e **9 e 135 ocorrências** somando os respectivos mapas por par. Os dois mapas bateram com `CONTAGENS_REGISTRADAS`. Uma segunda atribuição de gap aumenta a ocorrência em ambos os mapas e mantém um item de gap em cada contador publicado. `app/core/tests/test_medida_turno_do_par.py:503` · `app/core/tests/test_medida_turno_do_par.py:562` · `app/core/medida_turno_do_par.py:420` · `app/core/medida_turno_do_par.py:447`
-
-3. **Produção.** O delta fornecido altera o instrumento AST e seus testes, com zero `try/except` novos. Na cópia, a busca por referências encontrou imports explícitos nos testes e carregamento por caminho no leitor de host. A âncora que o medidor lê segue em `MotorBase.calcular_mes`. `delta.diff:1` · `delta.diff:15` · `app/core/medida_turno_do_par.py:22` · `app/core/tests/test_medida_turno_do_par.py:112` · `app/chamados/tests/test_e3_c8c_sem_banco.py:152` · `bin/turno_do_par_estado.py:33` · `app/ponto/motor_calculo_v2.py:2614`
-
-4. **Catraca e allowlist.** O delta preserva o universo, a composição, o escopo das portas e os registros. A igualdade do mapa exige revisão para baixa, alta ou troca de par, inclusive quando o total coincide. O registro é a expectativa positiva do selo. `delta.diff:5` · `delta.diff:19` · `app/core/medida_turno_do_par.py:231` · `app/core/medida_turno_do_par.py:380` · `app/core/tests/test_medida_turno_do_par.py:17` · `app/core/tests/test_medida_turno_do_par.py:572` · `app/core/tests/test_medida_turno_do_par.py:628`
-
-5. **Mutantes.** O placar informa saída `1` para `mut_gap_lineno` e `mut_gap_vinculo`. Reproduzi em memória as duas alterações correspondentes. Deduplicar por linha perde a segunda atribuição. Contar por vínculo infla uma atribuição encadeada. Também medi três atribuições iguais após deslocar o trecho e obtive `[51, 51, 51]`. O RED de gap admite um mutante por `(lineno, col_offset)` e um que só preserva `[11, 11]`. Os dois mutantes informados cobrem regressões distintas, com esse limite de cobertura. Código exato dos mutantes do anexo: [nao verificado]. `red_placar.txt:1` · `delta.diff:9` · `app/core/tests/test_medida_turno_do_par.py:611`
-
-6. **Quem mais lê.** `bin/turno_do_par_estado.py` carrega o medidor, `bin/gerar_estado.py` publica a seção no ESTADO, e o selo de `chamados` consome o censo real. Reaplicando em memória a linha da c1c fornecida no delta, obtive o mesmo censo integral e a mesma seção renderizada na cópia. O único gap medido em ambas foi `[2614]`. `delta.diff:9` · `bin/turno_do_par_estado.py:28` · `bin/gerar_estado.py:317` · `bin/gerar_estado.py:412` · `app/chamados/tests/test_e3_c8c_sem_banco.py:151` · `app/ponto/motor_calculo_v2.py:2614`
-
-## 05/12 00:01 · sessao 95a00dc4249a · RAMO2-B-EM-TURNO-QUE-CRUZA · leitura · origem=Code
-
-## `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/sonda_c5/r.md`
-
-```text
-RESUMO: achado 1 | proximo: medir o par do 634 nas duas arvores e cruzar as classes por fatia | onde: app/ponto/motor_calculo_v2.py:3068
-leis lidas: L-031 app/docs/LEIS.md:79, L-032 app/docs/LEIS.md:80, L-093 app/docs/LEIS.md:111, L-097 app/docs/LEIS.md:115, L-085 app/docs/LEIS.md:117, L-091 app/docs/LEIS.md:124
-```
-
-**634, competência 10, jornada de 10/10.** O anexo relata trabalhado de 5,983 → 5,074 h, atraso de 4,963 → 5,926 h e noturnas de 4,935 → 4,989 h. São rubricas do dia. A atribuição da diferença a um par específico, os horários das batidas, o DNA e a classe de motor desse dia ficam [nao verificado]. `laudo_final_c4.md` fornecido, item 1, e `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/diff_frota_c4/comparacao.txt:101` para o movimento mensal citado no laudo.
-
-**Mudança que pode produzir a perda.** No main, o 12x36 mede até a saída recortada pela janela de HE e desconta a pausa julgada se essa duração passar de **360 min**. Na obra, a janela pode devolver a saída batida para o trabalhado e reservar o marco para a base da HE. O gatilho do desconto passa então a ler a duração **integral**, com a cauda. Se o trecho até o marco ficava em até 360 min e a cauda faz passar de 360, a obra desconta uma pausa que o main deixava no trabalhado. Quando a pausa descontada é maior que a cauda adicionada, o par perde trabalhado. O Comercial tem o mesmo mecanismo com **240 min**. [Main 12x36](/home/ronald/wt-ramo2b-antes-222647/app/ponto/motor_calculo_v2.py:2966) · [Main Comercial](/home/ronald/wt-ramo2b-antes-222647/app/ponto/motor_calculo_v2.py:3407) · [Obra, saída efetiva](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/ponto/motor_calculo_v2.py:1934) · [Obra 12x36](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/ponto/motor_calculo_v2.py:3068) · [Obra Comercial](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/ponto/motor_calculo_v2.py:3530)
-
-**Como o atraso pode subir.** O teto da L-093 usa o previsto menos a soma de `minutos_trabalhados + minutos_fora_janela`. No main, a cauda recortada ia para `minutos_fora_janela`. Na obra, quando a saída batida é aceita, essa cauda entra no trecho integral e sai de `minutos_fora_janela`. Se a pausa recém-descontada reduz a soma que o teto lê, o teto sobe e pode deixar passar mais atraso já apurado. O noturno segue a saída efetiva e os intervalos entregues à função de noturnas, portanto pode subir junto. [Main, cauda recortada](/home/ronald/wt-ramo2b-antes-222647/app/ponto/motor_calculo_v2.py:1894) · [Obra, saída batida](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/ponto/motor_calculo_v2.py:1943) · [Obra, teto](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/ponto/motor_calculo_v2.py:1318) · [Obra, noturnas](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/ponto/motor_calculo_v2.py:1114)
-
-**Resposta da L-097 emendada.** A emenda diz que “nenhum par perde trabalhado”. A cauda após o marco entra no trabalhado e no noturno, e a janela classifica a HE desse trecho. A L-032 continua mandando descontar a pausa cadastrada. Se o mesmo par e a mesma pausa passarem a perder trabalhado só porque a cauda acionou o gatilho, a emenda não sustenta a perda. Para o 634, falta conferir as pontas efetivas, `intra_descontada_min`, `fora_janela_min` e o atraso antes e depois do teto [nao verificado]. [L-097](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/docs/LEIS.md:115) · [L-032](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/docs/LEIS.md:80) · [Teto no fechamento do motor](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/ponto/motor_calculo_v2.py:3010)
-
-**Escopo por motor.** O fechamento monta o motor por fatia via `get_motor_cct`, que delega a escolha da classe a `get_motor`. A sonda registra as classes efetivamente instanciadas, inclusive quando há troca de vínculo, e emite `sem_motor_observado` quando a leitura não passa pela fábrica para aquele ID. A afirmação “move só 12x36 e Comercial” segue [nao verificado]. [Fatia](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/ponto/services/fechamento.py:871) · [Fábrica CCT](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/core/regua_cct.py:428) · [Seletor](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/app/ponto/motor_calculo_v2.py:3928)
-
-Os blocos abaixo são o conteúdo dos três arquivos, entregue em texto pela restrição de só leitura. Validei em memória a sintaxe Python e Bash e exercitei o parser com entrada sintética. O layout integral de `comparacao.txt`, a cobertura real do parser e a execução na sombra ficam [nao verificado]. O lançador usa a árvore da obra indicada no pedido. Em execução futura, o próprio wrapper repõe a lavra na sombra e lê o snapshot de produção. [bin/sombra.sh:136](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/bin/sombra.sh:136) · [bin/sombra.sh:615](/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542/bin/sombra.sh:615)
-
-## `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/sonda_c5/drill_634.py`
-
-```python
-import json
-import sys
-from datetime import date, timedelta
-from types import SimpleNamespace
-from unittest.mock import patch
-
-from django.db import connection, transaction
-
-from core.feriados import feriados_do_colab
-from ponto.models import DiaPago, FechamentoMensal
-from ponto.services import dia_pago, fechamento
-
-from django.utils import timezone
-
-from core import regua_cct
-from escala.alimentacao import vinculo_do_dia
-from ponto import turnos
-
-
-CID = 634
-ANO, MES = 2026, 10
-ALVO = date(ANO, MES, 10)
-UM_DIA = timedelta(days=1)
-DIAS = (ALVO - UM_DIA, ALVO, ALVO + UM_DIA)
-
-
-class ErroSonda(RuntimeError):
-    pass
-
-
-def emitir(**registro):
-    print("JSONDUMP " + json.dumps(registro, allow_nan=False, sort_keys=True), flush=True)
-
-
-def iso(valor):
-    return valor.isoformat() if valor is not None else None
-
-
-def local(instante):
-    return timezone.localtime(instante) if instante is not None else None
-
-
-def interessa(jornada, *instantes):
-    return jornada in DIAS or any(t is not None and local(t).date() in DIAS for t in instantes)
-
-
-def batida(b):
-    return None if b is None else {
-        "id": b.pk, "local": iso(local(b.timestamp)),
-        "tipo_gravado": b.tipo, "is_intervalo": b.is_intervalo,
-    }
-
-
-def intervalos_json(intervalos):
-    return [[iso(local(a)), iso(local(z))] for a, z in intervalos]
-
-
-def periodo_json(p):
-    return dict(
-        entrada=iso(local(p.entrada)), saida=iso(local(p.saida)),
-        entrada_efetiva=iso(local(p.efetivo_entrada)),
-        saida_efetiva=iso(local(p.efetivo_saida)),
-        intervalos_do_motor=intervalos_json(p.intervalos_do_motor),
-        trabalhado_min=p.minutos_trabalhados, atraso_min=p.minutos_atraso,
-        antecipada_min=p.minutos_saida_antecipada,
-        noturno_relogio_min=p.minutos_noturnos_relogio,
-        noturno_legal_min=p.minutos_noturnos_legais,
-        intra_descontada_min=p.intra_descontada, fora_janela_min=p.minutos_fora_janela,
-        base_he_min=getattr(p, "minutos_base_da_he", None),
-        fim_base_he=iso(local(getattr(p, "saida_da_base_da_he", None))),
-    )
-
-
-def medir():
-    recalcular = fechamento.recalcular_fechamento_mes
-    forma_original = fechamento._forma_da_leitura
-    parear_original = turnos.parear_turnos
-    fabrica_original = regua_cct.get_motor_cct
-    captura = {}
-
-    def colher(objeto, retornar_objeto):
-        # app/ponto/services/fechamento.py:778-780, 1280
-        chamador = sys._getframe(1)
-        dados = chamador.f_locals
-        if chamador.f_code is recalcular.__code__ and dados.get("fechamento") is objeto:
-            captura.update(
-                colab=dados["colab"], batidas=dados["batidas"],
-                celulas=dados["_cels_lote"], escalas=dados["escalas_periodo"],
-                resultado=dados["resultado"], r_orfa=dados.get("_r_orfa"),
-                dias_orfaos=dados["_dias_orfaos"],
-            )
-        return forma_original(objeto, retornar_objeto)
-
-    def observar_pareamento(*args, **kwargs):
-        # app/ponto/motor_calculo_v2.py:551; app/ponto/turnos.py:1192
-        chamador = sys._getframe(1)
-        resposta = parear_original(*args, **kwargs)
-        for t in resposta:
-            if interessa(t.data_turno, *(b.timestamp for b in t.batidas)):
-                emitir(
-                    tipo="parear_turnos", dia_turno=iso(t.data_turno),
-                    chamada=f"{chamador.f_code.co_filename}:{chamador.f_lineno}",
-                    entrada=batida(t.entrada), saida=batida(t.saida),
-                    batidas=[batida(b) for b in t.batidas],
-                    intervalos=intervalos_json(turnos.intervalos_do_turno(t)),
-                    aberto=t.aberto, cruza_meia_noite=t.cross_meianoite,
-                )
-        return resposta
-
-    def observar_motor(*args, **kwargs):
-        motor = fabrica_original(*args, **kwargs)
-        calcular = motor.calcular_periodo
-
-        def observar_periodo(entrada, saida, intervalos=(), *, dia_jornada=None):
-            # app/ponto/motor_calculo_v2.py:2742-2745
-            p = calcular(entrada, saida, intervalos, dia_jornada=dia_jornada)
-            if interessa(dia_jornada, p.entrada, p.saida):
-                emitir(
-                    tipo="calcular_periodo", motor=type(motor).__name__,
-                    fonte=f"{calcular.__code__.co_filename}:{calcular.__code__.co_firstlineno}",
-                    dia_jornada=iso(dia_jornada), intervalos_recebidos=intervalos_json(intervalos),
-                    **periodo_json(p),
-                )
-            return p
-
-        motor.calcular_periodo = observar_periodo
-        return motor
-
-    with patch.object(fechamento, "_forma_da_leitura", new=colher), \
-         patch.object(turnos, "parear_turnos", new=observar_pareamento), \
-         patch.object(regua_cct, "get_motor_cct", new=observar_motor):
-        leitura = recalcular(
-            MES, ANO, colaborador_ids=[CID], somente_leitura=True,
-            lavrar_dias_pagos=False, retornar_objeto=True, propagar_falha=True,
-        )
-
-    if not isinstance(leitura.get(CID), FechamentoMensal) or not captura or captura["colab"].pk != CID:
-        raise ErroSonda("fechamento sem captura da apuracao corrente")
-
-    # app/escala/alimentacao.py:238; app/escala/models.py:1109, 1708
-    celulas = captura["celulas"]
-    for dia in DIAS:
-        cel = celulas.get((CID, dia))
-        ec = vinculo_do_dia(CID, dia, captura["escalas"], celulas=celulas)
-        marcos = ec.marcos_do_dia(dia, celulas=celulas) if ec is not None else None
-        emitir(
-            tipo="dia", dia=iso(dia), vinculo=ec.pk if ec is not None else None,
-            celula=cel.pk if cel is not None else None,
-            dna=cel.dna if cel is not None else None,
-            marcos=dict(zip(("hi", "hf", "hii", "hfi"), map(iso, marcos))) if marcos else None,
-            batidas_apuraveis=[
-                batida(b) for b in captura["batidas"] if local(b.timestamp).date() == dia
-            ],
-        )
-
-    # app/ponto/services/fechamento.py:395-422, 975-990
-    for origem, r in (("fatia", captura["resultado"]), ("orfao", captura["r_orfa"])):
-        if r is None:
-            continue
-        for grupo, periodos in (("normal", r.periodos), ("folga_trabalhada", r.periodos_ft)):
-            for p in periodos:
-                dia = r.dia_da_jornada.get(id(p))
-                if origem == "orfao" and local(p.entrada).date() not in captura["dias_orfaos"]:
-                    continue
-                if interessa(dia, p.entrada, p.saida):
-                    emitir(tipo="periodo_final", origem=origem, grupo=grupo, dia_jornada=iso(dia),
-                           **periodo_json(p))
-
-
-def main():
-    if connection.settings_dict["HOST"] != "sombra_db" or not connection.get_autocommit():
-        raise ErroSonda("use uma sessao autocommit configurada para sombra_db")
-    with transaction.atomic(durable=True):
-        with connection.cursor() as cursor:
-            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-            cursor.execute("SELECT current_database(), current_schema()")
-            banco, schema = cursor.fetchone()
-        if (banco, schema) != ("sombra", "juliani"):
-            raise ErroSonda("banco ou schema fora do alvo sombra/juliani")
-        emitir(tipo="inicio", versao=1, banco=banco, schema=schema, ano=ANO, mes=MES, colab=CID)
-        medir()
-        transaction.set_rollback(True)
-    emitir(tipo="resumo", colab=CID, dias=list(map(iso, DIAS)))
-
-
-main()
-```
-
-## `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/sonda_c5/classe_por_motor.py`
-
-```python
-import json
-import re
-import sys
-from pathlib import Path
-from unittest.mock import patch
-
-from django.db import connection, transaction
-
-from core import regua_cct
-from ponto.motor_calculo_v2 import get_motor
-from ponto.services import fechamento
-
-
-ANO = 2026
-MESES = (10, 11, 12)
-CABECALHO = re.compile(
-    r"^\W*(?:(?:comp(?:et[eê]ncia)?\.?|m[eê]s)\s*[:=]?\s*(10|11|12)\b"
-    r"|(10|11|12)/2026\b|2026-(10|11|12)\b)", re.I
-)
-COLAB = re.compile(r"\b(?:col(?:ab(?:orador)?)?|cid)[\s_:#=-]*(\d+)\b", re.I)
-COLUNA_ID = re.compile(r"^\s*\|?\s*(\d+)\s*(?=\||:|,|\s)", re.I)
-CAMINHO = Path(globals().get("CAMINHO_COMPARACAO", "/sombra/comparacao.txt"))
-
-
-def emitir(**registro):
-    print("JSONDUMP " + json.dumps(registro, allow_nan=False, sort_keys=True), flush=True)
-
-
-def alvos():
-    ids = {mes: {} for mes in MESES}
-    cabecalhos = set()
-    mes = None
-    with CAMINHO.open(encoding="utf-8") as arquivo:
-        for numero, linha in enumerate(arquivo, 1):
-            cabecalho = CABECALHO.match(linha)
-            if cabecalho:
-                mes = int(next(grupo for grupo in cabecalho.groups() if grupo))
-                cabecalhos.add(mes)
-            if mes is None:
-                continue
-            encontrados = COLAB.findall(linha)
-            if not encontrados and ("->" in linha or "→" in linha):
-                coluna = COLUNA_ID.match(linha)
-                encontrados = [coluna[1]] if coluna else []
-            for cid in encontrados:
-                ids[mes].setdefault(int(cid), []).append(numero)
-    if cabecalhos != set(MESES) or 634 not in ids[10]:
-        raise RuntimeError("formato de comparacao.txt sem as tres competencias ou sem 634 na 10")
-    return ids
-
-
-def medir(mes, ids):
-    fabrica = regua_cct.get_motor_cct
-    recalcular = fechamento.recalcular_fechamento_mes
-    motores = {cid: [] for cid in ids}
-
-    def colher(colaborador, competencia, **kwargs):
-        chamador = sys._getframe(1)
-        motor = fabrica(colaborador, competencia, **kwargs)
-        if chamador.f_code.co_filename != recalcular.__code__.co_filename:
-            return motor
-        dados = chamador.f_locals
-        if chamador.f_code.co_name == "_montar_motor":
-            esc = dados["esc"]
-            contexto = dict(vinculo=esc.pk, inicio=competencia.isoformat(),
-                            fim=dados["fatia_fim"].isoformat())
-        elif chamador.f_code is recalcular.__code__ and "_dias_orfaos" in dados:
-            contexto = dict(vinculo=None, dias_orfaos=[d.isoformat() for d in dados["_dias_orfaos"]])
-        else:
-            return motor
-        motores[colaborador.pk].append(dict(
-            classe=type(motor).__name__,
-            chamada=f"app/ponto/services/fechamento.py:{chamador.f_lineno}",
-            fabrica=f"app/core/regua_cct.py:{fabrica.__code__.co_firstlineno}",
-            seletor=f"app/ponto/motor_calculo_v2.py:{get_motor.__code__.co_firstlineno}",
-            **contexto,
-        ))
-        return motor
-
-    with patch.object(regua_cct, "get_motor_cct", new=colher):
-        leitura = recalcular(
-            mes, ANO, colaborador_ids=sorted(ids), somente_leitura=True,
-            lavrar_dias_pagos=False, retornar_objeto=True, propagar_falha=True,
-        )
-    for cid in sorted(ids):
-        emitir(tipo="classe", mes=mes, colab=cid, linhas_comparacao=ids[cid],
-               motores=motores[cid], situacao="apurado" if motores[cid] else "sem_motor_observado",
-               mensal_retornado=cid in leitura)
-
-
-def main():
-    if connection.settings_dict["HOST"] != "sombra_db" or not connection.get_autocommit():
-        raise RuntimeError("use uma sessao autocommit configurada para sombra_db")
-    ids = alvos()
-    contagens = {mes: len(alvos_mes) for mes, alvos_mes in ids.items()}
-    with transaction.atomic(durable=True):
-        with connection.cursor() as cursor:
-            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-            cursor.execute("SELECT current_database(), current_schema()")
-            banco, schema = cursor.fetchone()
-        if (banco, schema) != ("sombra", "juliani"):
-            raise RuntimeError("banco ou schema fora do alvo sombra/juliani")
-        emitir(tipo="inicio", versao=1, banco=banco, schema=schema, ano=ANO, por_mes=contagens)
-        for mes in MESES:
-            if ids[mes]:
-                medir(mes, ids[mes])
-        transaction.set_rollback(True)
-    emitir(tipo="resumo", por_mes=contagens, total=sum(contagens.values()))
-
-
-main()
-```
-
-## `logs/RAMO2-B-EM-TURNO-QUE-CRUZA/sonda_c5/lanca_drill.sh`
-
-```bash
-#!/bin/bash
-set -uo pipefail
-cd /home/ronald/saas-hasner || exit 1
-D="$PWD/logs/RAMO2-B-EM-TURNO-QUE-CRUZA/sonda_c5"
-antes=/home/ronald/wt-ramo2b-antes-222647
-obra=/home/ronald/wt-codex-ramo2-b-em-turno-que-cruza-221542
-
-SOMBRA_ARVORE="$antes/app" SOMBRA_TRAVA_TIMEOUT=7200 \
-  bash bin/sombra.sh --com-a-sombra RAMO2-B-EM-TURNO-QUE-CRUZA-drill-c5 -- \
-  bash -euo pipefail -c '
-    carimbo=$(sha256sum .sombra_stamp)
-    dia=$(TZ=America/Sao_Paulo date +%F)
-    drill=$(mktemp "$PWD/logs/sombra/ramo2b_c5.XXXXXXXX.py")
-    classe=${drill%.py}.classe.py
-    comparacao=${drill%.py}.comparacao.txt
-    limpar() { rm -f -- "$drill" "$classe" "$comparacao"; }
-    trap limpar EXIT
-
-    cp -- "$3/drill_634.py" "$drill"
-    cp -- "$3/../diff_frota_c4/comparacao.txt" "$comparacao"
-    {
-      printf "CAMINHO_COMPARACAO = \"/sombra/%s\"\n" "${comparacao##*/}"
-      cat -- "$3/classe_por_motor.py"
-    } >"$classe"
-
-    rodar() {
-      SOMBRA_ARVORE="$1/app" bash bin/sombra.sh --rodar "$2" "ramo2b_c5_$3" >"$4" 2>&1
-      /bin/grep -q "^JSONDUMP .*\"tipo\": \"resumo\"" "$4"
-    }
-    rodar "$1" "${drill##*/}" main "$3/main.wrapper"
-    rodar "$2" "${drill##*/}" obra "$3/obra.wrapper"
-    rodar "$2" "${classe##*/}" classe "$3/classe.wrapper"
-
-    test "$carimbo" = "$(sha256sum .sombra_stamp)"
-    test "$dia" = "$(TZ=America/Sao_Paulo date +%F)"
-    for lado in obra classe; do
-      /bin/grep "^lavra_de_prod=OK " "$3/main.wrapper" |
-        cmp - <(/bin/grep "^lavra_de_prod=OK " "$3/$lado.wrapper")
-    done
-  ' bash "$antes" "$obra" "$D" >"$D/par.out" 2>&1 </dev/null
-rc=$?
-printf "rc=par:%s antes=c9e7cf39c obra=4d9fbd6e1 %s\n" "$rc" "$(date +%H:%M:%S)" >"$D/drill.rc"
-exit "$rc"
-```
-
-_10525 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10531 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
