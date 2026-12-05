@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 17:45** · publicado em **05/12/2026 17:51** (UTC-3)
+> Ultima resposta processada: **05/12/2026 18:05** · publicado em **05/12/2026 18:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 18:05 · sessao 18b230b7fc22 · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · construtor · origem=Code
+
+**Volta bloqueada.** Toquei temporariamente o selo geral antes de confirmar que ele é protegido pelo conteúdo. Restaurei o arquivo byte a byte ao HEAD. A regra do brief determina o descarte da volta nesse caso. [Registro em r.md](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-175035/app/r.md:40)
+
+OBRA PARADA e FIM DA OBRA passaram a compartilhar uma única leitura de `pousos()`. O leitor reconhece a grafia `Pouso` dos dois commits citados. `cabecas()` segue consultando o BACKLOG para escolher o primeiro item aberto de cada raia. [Fonte compartilhada](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-175035/bin/rc_sem_colher.py:731) · [Cabeças das raias](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-175035/bin/rc_sem_colher.py:539) [nao verificado]
+
+Na reprodução com o HEAD real da cópia, `SMOKE-CHROMIUM-ENCERRA-0` e `VAO-DA-JORNADA-JUIZ` saíram em **OBRA PARADA**, com `rc 3`. A retomada em produção fica [nao verificado]. O censo listou **46 obras** com pouso vigente e linha aberta no BACKLOG. [Reprodução](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-175035/app/r.md:12) · [Censo](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-175035/app/r.md:42) [nao verificado]
+
+- `PYTHONDONTWRITEBYTECODE=1 bash bin/tests/test_rc_sem_colher_trava_vencida.sh` deu **rc 0** após a cura. Na base, `--sem-mutantes` deu **rc 1** com cinco vereditos errados. Restaurar a leitura de `_item_fechado()` em cada ramo reproduziu os erros. Restringir a caixa no filtro Git ou no leitor fez `Pouso` sumir, e tratar o revert como pouso ativo fez a parada indevida reaparecer. [RED e mutantes](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-175035/app/r.md:21)
+- `PYTHONDONTWRITEBYTECODE=1 bash tests/test_rc_sem_colher.sh`, a partir de `bin/`, deu **rc 2, quatro falhas** no selo restaurado, com Git de fixture simulado e escrita de bytecode interceptada. As falhas vêm das expectativas e dos mutantes ligados à leitura antiga do BACKLOG. [Comando e diagnóstico](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-175035/app/r.md:34)
+
+A mensagem de commit proposta está no fim do relatório. [Mensagem](/home/ronald/wt-codex-custo-de-coordenacao-obra-pronta-acorda-175035/app/r.md:117) [nao verificado]
 
 ## 05/12 17:45 · sessao e4e6faae37d7 · UI-RESCISAO · leitura · origem=Code
 
@@ -331,17 +344,4 @@ A sonda em memória confirmou que, mesmo com o dia recusado excluído pelo adapt
 
 A volta ficou nos dois documentos. O `r.md` inclui o diff herdado contra `d0e08cb76`, a falha de **uma chamada a `_escalas_da_ata` contra zero** e a descrição do mutante proposto. Os três testes de f31 passaram e os cinco mutantes falharam por asserção em memória, com dublês na pré-marcação. Suíte Django e certificação RED-CERTO [nao verificado]. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/r.md) · [msg_f32.txt](/home/ronald/wt-codex-dia-da-batida-juiz-unico-132508/app/msg_f32.txt)
 
-## 05/12 14:49 · sessao c81c090e85d5 · OS6-BOTAO-DO-DIA · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code executar o RED, a cura e os mutantes com Node | onde: app/core/tests/test_smoke_feriado_encerramento.py:83  
-leis lidas: L-001, L-002, L-071, L-074, L-123, L-126 e L2 UI. [LEIS.md](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/docs/LEIS.md:59) · [LEIS-UI.md](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/docs/LEIS-UI.md:23)
-
-O driver agora trata as rejeições de `Fetch` com e sem recarga e marca o encerramento antes do `kill()`. Erros de CDP anteriores ao fechamento continuam em `motivo`, inclusive quando chegam na mesma leitura que `pronto`. [Tratamento do pipe](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/core/tests/smoke_feriado_chromium.js:35) · [Veredito e fechamento](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/core/tests/smoke_feriado_chromium.js:129)
-
-**Censo.** O smoke de feriado chama o driver sem `urlRecarga`, inclusive no cenário de exceção. O smoke de ausência usa o mesmo driver com `urlRecarga` nos dois testes de salvar pelo painel. O novo teste usa um pipe simulado. [Feriado](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:561) · [Ausência](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/core/tests/test_smoke_clique_ausencia_efeito.py:152) · [Teste novo](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/core/tests/test_smoke_feriado_encerramento.py:79) [nao verificado]
-
-**RED e mutantes.** Na simulação em V8, a base falhou em 6 de 8 cenários e a cura passou os 8. Restaurar `if (urlRecarga)` em torno do `catch` deixou a rejeição do `SIGTERM` sem tratamento. Restaurar `encerrando = Boolean(urlRecarga)` permitiu escrita após o início do fechamento. Remover o listener de erro do pipe de leitura derrubou os casos de fechamento com erro no pipe. Descartar `vereditoDeFalha` na saída ou esvaziar o `catch` fez o erro de CDP voltar a `motivo: null`. [Teste de fechamento](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/core/tests/test_smoke_feriado_encerramento.py:91) · [Teste de erro CDP](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/core/tests/test_smoke_feriado_encerramento.py:97) · [Resultados por mutante](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/r.md:10) [nao verificado]
-
-O `unittest` local parou na exigência do binário `node`. O RED-CERTO em subprocesso, a suíte com Chromium e a atribuição da queda da c14 a essa corrida ficam [nao verificado]. O relatório e a mensagem de commit estão na cópia. [Bloqueio local](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/core/tests/test_smoke_feriado_encerramento.py:81) · [r.md](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/r.md:1) · [msg_c15.txt](/home/ronald/wt-codex-os6-botao-do-dia-123246/app/msg_c15.txt:1) [nao verificado]
-
-_10706 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10707 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
