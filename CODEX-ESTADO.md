@@ -1,7 +1,45 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 17:06** · publicado em **06/12/2026 17:09** (UTC-3)
+> Ultima resposta processada: **06/12/2026 17:16** · publicado em **06/12/2026 17:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 17:16 · sessao 70131a123680 · BECO-FIO-FECHADO-CELULA-ABERTA · construtor · origem=Code
+
+**c85 verde no recorte local.** Os mesmos 121 testes sem banco passaram de 47 erros e 2 falhas para zero. São 84 testes dos três módulos autorizados e 37 dos cinco arquivos tratados na c84. O diff dos três dublês fica na cópia para o Code. [r.md:1](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-170200/app/r.md:1) [nao verificado]
+
+No pai main `18eb4d592`, O66 ainda não existia, E4B passou nos 60 casos e dispensa passou nos oito casos do pai com a fronteira Django substituída em memória. A comparação AST confirmou que os 84 métodos de teste da cópia foram preservados. [r.md:7](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-170200/app/r.md:7) · [r.md:16](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-170200/app/r.md:16) · [r.md:22](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-170200/app/r.md:22)
+
+Cada mutante testado em memória provocou falha de asserção e zero erros:
+
+- **O66.** Fixar `dispensa_falta_de_batida=False` fez o caso pós-demissão voltar a acusar furo. [r.md:30](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-170200/app/r.md:30)
+- **Dispensa.** Retirar `dispensar_por_ausencia` da montagem da ata sem adesão deixou a lâmpada apagada. [r.md:31](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-170200/app/r.md:31)
+- **E4B.** Esvaziar a lista de cobranças legadas elegíveis eliminou a nota exigida pelo teste. [r.md:32](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-170200/app/r.md:32) [nao verificado]
+- **c84.** Desativar a guarda de competência sobrescreveu a foto anterior. Substituir T4.2 pelo corte cru de demissão derrubou o insumo de cadastro. Consultar as células de novo rompeu a identidade da instância, e retirar o cache duplicou a carga de regeneração. [r.md:33](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-170200/app/r.md:33)
+
+Suíte integral, produção e certificação pelo Code e pelo opus [nao verificado]. [nao verificado]
+
+## 06/12 17:12 · sessao 0f730e78d44f · ATELA-PERGUNTA-PROPRIA-SEM-PAR · leitura · origem=Code
+
+RESUMO: achado | proximo: ajustar a guarda D3 ao alcance da lei antes de repetir a medida | onde: medida_d3.py:139
+
+**1. Qual escrita e qual competência?** O veto ocorreu no `UPDATE` de uma `DisputaSupervisao` já aberta, selecionada pelo colaborador. O `save` atualiza `contexto` e, se a lista mudou, `motivos`. A disputa agrega ocorrências de vários dias. A célula que disparou a emissão veio da fila de competências **não entregues**, e `cel.data` foi passada como a data da nova ocorrência. A D3 vetou pelo `chamado_id` da disputa, pois esse ID estava no conjunto protegido por uma pergunta ou célula de janela exportada, ou pelo dia do próprio chamado apurado com `dia_do_fato(..., fortes=True)`. `c4.out:9–10`, `c4.out:17–34`, `app/chamados/services/disputa_emissao.py:539–580`, `app/chamados/services/fabrica_da_celula.py:172`, `medida_d3.py:53–70`, `medida_d3.py:133–139`, `medida_d3.py:191–220`.
+
+A competência exata do vínculo, a empresa, o dia e qual critério incluiu o chamado na guarda estão **[nao verificado]**. A única linha ativa da `GUARDA_COMPETENCIA` é `(9, 2026)`, em `app/ponto/services/fechamento.py:39`. Ela cobre o recálculo do fechamento das empresas que exportaram **09/2026**. A D3 monta suas janelas a partir de todas as entregas reconhecidas por `competencia_entregue`, então o veto sozinho não identifica a linha de setembro. `app/ponto/services/fechamento.py:746–748`, `app/ponto/services/fechamento.py:828–830`, `app/ponto/services/fechamento.py:1845–1857`, `medida_d3.py:160–166`, `medida_d3.py:202–220`.
+
+**2. Qual lei responde?** **L-113 e L-050/O44**, com o corte de emissão **F1C4-3**. A L-113 responde expressamente que um chamado pode nascer mesmo em competência já paga. A L-050/O44 mantém a emissão em dia de trabalho exportado. Para o limbo (`trabalha=None`) em competência entregue, a fábrica manda o dia e o motivo à Pauta DP. Quando a emissão é devida e há disputa aberta, a porta agrega nela pelo colaborador. `app/docs/LEIS.md:91`, `app/docs/LEIS.md:155`, `app/docs/CORTES.md:369`, `app/docs/RELATO.md:9156`, `app/chamados/services/fabrica_da_celula.py:210–231`, `app/chamados/services/disputa_emissao.py:539–580`.
+
+A disputa pertence ao fluxo de **chamados**, com vínculo a `ChamadoColaborador`. **Pauta DP** é o encaminhamento da diferença entre pago e devido na L-092 e também o destino específico do limbo entregue. Em DINHEIRO 2, o **gravado** protegido no caminho genérico é `FechamentoMensal` da competência guardada. DINHEIRO 3 disciplina o TXT e seu histórico. É esse o alcance de “exportada = Pauta DP sem tocar o gravado” sobre dinheiro. A **L-088 + ATELA-L088** manda a pergunta própria do sem par nascer da lavra de `FURO_PARCIAL` e limita essa mudança da ATELA à competência não exportada. `app/chamados/models.py:1910–1931`, `app/docs/LEIS.md:120`, `app/docs/LEIS.md:125`, `app/docs/LEIS.md:155–156`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:30–44`, `CLAUDE.md:174–179`, `app/docs/CORTES.md:649`, `app/docs/PROMPTS.md:3578`.
+
+**3. O que a D3 veta?** Instala `BEFORE INSERT OR UPDATE OR DELETE` em 11 tabelas, pelos modelos abaixo. `medida_d3.py:128–149`.
+
+- **Por instrução SQL, sem recorte de competência:** `ExportacaoDominio`, `FechamentoMensal`, `DiaPago` e `Batida`. `medida_d3.py:96–98`, `medida_d3.py:128–132`.
+- **Por linha, olhando `OLD` e/ou `NEW`:** `CelulaDia`, `EventoCelula`, `PerguntaDisputa`, `DecisaoPergunta`, `ChamadoColaborador`, `FollowupChamado` e `DisputaSupervisao`. O gatilho casa a data com a janela ou usa IDs protegidos, conforme os argumentos de cada tabela. Para a disputa, o critério é exclusivamente o `chamado_id` protegido. A sonda ainda instala um `pre_save` em `ChamadoColaborador` pelo dia forte do fato. `medida_d3.py:99–120`, `medida_d3.py:133–139`, `medida_d3.py:231–244`.
+
+**Sim, a D3 é mais larga que a lei.** Ela barra inclusive um acerto em `Batida` de competência aberta e a agregação de uma ocorrência de dia aberto a uma disputa cujo chamado já está no conjunto protegido. O segundo caso é o que explica o veto em `:579`. `medida_d3.py:96–118`, `medida_d3.py:128–139`, `app/docs/LEIS.md:155`, `app/chamados/services/disputa_emissao.py:539–580`, `c4.out:9–10`, `c4.out:33–34`.
+
+**4. O que muda na c4 e como classificar?** Comparei `f7d4baa31` com seu pai `8df352159`. A c4 muda a classificação do sem par e a ordem em que a ata alimenta o julgamento dos chamados, preserva o filtro de competência entregue para o novo protesto e trata a recusa de repasse por colaborador no comando do cron. A chamada geral da fábrica continua no mesmo ramo de `julgar_colab`, e `fabrica_da_celula.py` e `disputa_emissao.py` são idênticos aos do pai. `app/docs/RELATO.md:504`, `8df352159:app/ponto/services/cartorio.py:1104`, `8df352159:app/ponto/services/cartorio.py:1592`, `f7d4baa31:app/ponto/services/cartorio.py:1103`, `f7d4baa31:app/ponto/services/cartorio.py:1566–1596`, `f7d4baa31:app/ponto/management/commands/processar_cartorio.py:65–76`, `app/chamados/services/fabrica_da_celula.py:219`, `app/chamados/services/disputa_emissao.py:579`.
+
+**A agregação é preexistente e permitida pela lei de exportação.** O main `dde277bd4` da sonda e a cópia `18eb4d592` têm o mesmo caminho de emissão, e o anexo confirma que a c4 também chega ao `save`. O achado para a LEI-AKITA 6 está na guarda da medida, que trata essa escrita de chamados como violação da exportada. D1, D2, estoque e igualdade dos hashes ao fim da comparação ficam **[nao verificado]**. `app/docs/RELATO.md:522`, `app/docs/RELATO.md:527`, `app/ponto/services/cartorio.py:1105`, `app/chamados/services/disputa_emissao.py:579`, `app/docs/LEIS.md:155`, `CLAUDE.md:24–25`, `c4.out:9–10`, `c4.out:33–34`.
 
 ## 06/12 17:06 · sessao 335719e47cde · BECO-FIO-FECHADO-CELULA-ABERTA · construtor · origem=Code
 
@@ -1542,179 +1580,4 @@ def medir_c(emp, janela, agora, ho
 
 [truncado em 20000 de 32548 caracteres]
 
-## 06/12 14:44 · sessao 9c35e0904256 · CERCA-DO-DEV-0612 · leitura · origem=Code
-
-RESUMO: verde | proximo: medir as duas janelas a partir de 07/12 14:33 | onde: app/docs/BACKLOG.md:2341  
-leis lidas: LEI-AKITA 2, 4, 8 e 9 (CLAUDE.md:14, CLAUDE.md:19, CLAUDE.md:29, CLAUDE.md:31), L-003 (app/docs/LEIS.md:61), CERCA-DO-DEV-0612-1435 (app/docs/PROMPTS.md:3584).
-
-`padrao=n/a (medida)`. O medidor passou pela comparação dos três trechos extraídos com o fonte e por casos sintéticos de borda, p95 e recusa. Os agregados reais estão pendentes. O lado depois fecha em 07/12 às 14:33. A promoção deste texto para `r.md` pelo wrapper está [nao verificado]. `bin/codex_pergunta.sh:727`, `bin/codex_pergunta.sh:728`, `bin/codex_pergunta.sh:732`, `bin/codex_pergunta.sh:1087`, `bin/codex_pergunta.sh:1098`, `app/docs/BACKLOG.md:2341`.
-
-- **Série.** O comentário `#V:health_serie` aparece também na recusa por falta de série. Para conferir, abra `hser=` e compare os dois textos entre aspas simples com as capturas de `re_serie`. São o valor integral de `u` e o programa `awk`, repassados como `awk -v u="$ua_portao" "$awk_serie"`. O filtro de janela entrega a linha inteira ao programa original. Em `hlim=`, confira o mesmo `sort -g` e o `awk` extraído que seleciona o posto `ceil(0,95 × n)`. O p95 é em segundos e sai como `NA` se a série filtrada estiver vazia. `bin/codex_pergunta.sh:724`, `bin/codex_pergunta.sh:727`, `bin/codex_pergunta.sh:728`, `bin/codex_pergunta.sh:730`.
-- **Recusas.** Conta cada `wrapper.out` uma vez quando o diagnóstico é `health_lento` e o resultado final é `rc=2 motivo=PORTAO`. A hora vem do **mtime do próprio `wrapper.out`**, como aproximação do fim da chamada. A leitura histórica depende de os arquivos disponíveis preservarem esse mtime. `bin/codex_pergunta.sh:189`, `bin/codex_pergunta.sh:475`, `bin/codex_pergunta.sh:547`, `bin/codex_pergunta.sh:711`, `bin/codex_pergunta.sh:732`, `app/docs/MODO-CHAT-CODEX.md:27`, `app/docs/MODO-CHAT-CODEX.md:31`.
-- **Janela.** `INI` entra e `FIM` fica de fora, com corte em `14:33:00` no fuso `America/Sao_Paulo`. O carimbo do access log vem sem offset. O script assume o mesmo fuso para o carimbo e aceita `TZ_ACCESS_CORE` se o logger usar outro. O fuso efetivo do logger está [nao verificado]. `app/gunicorn.core.conf.py:75`, `app/gunicorn.core.conf.py:76`, `app/docs/INFRA.md:14`.
-
-`mede_cerca.sh INI FIM`
-
-```bash
-#!/usr/bin/env bash
-set -uo pipefail
-
-falha() { printf '%s\n' "$1" >&2; exit 1; }
-
-extrai_awk() {
-  # bin/codex_pergunta.sh:712,727,728
-  local linha dentro=0 series=0 postos=0 literal="'([^']+)'"
-  local re_serie='^[[:space:]]*hser="\$\(awk -v u='"$literal $literal"
-  re_serie+=' "\$VIVO"/app/logs/access-core\.log\* 2>/dev/null\)"[[:space:]]+#V:health_serie[[:space:]]*$'
-  local re_p95='^[[:space:]]*hlim="\$\(printf '"$literal"' "\$hser" \| sort -g \| awk '"$literal"'\)"[[:space:]]*$'
-  while IFS= read -r linha; do
-    [[ $linha == '  _portao() {' ]] && dentro=1
-    (( dentro )) || continue
-    [[ $linha == '  }' ]] && break
-    if [[ $linha =~ $re_serie ]]; then
-      ua_portao=${BASH_REMATCH[1]}
-      awk_serie=${BASH_REMATCH[2]}
-      ((series+=1))
-    elif [[ $linha =~ $re_p95 ]]; then
-      [[ ${BASH_REMATCH[1]} == '%s\n' ]] || return 1
-      awk_p95=${BASH_REMATCH[2]}
-      ((postos+=1))
-    fi
-  done
-  (( series == 1 && postos == 1 ))
-}
-
-serie_na_janela() {
-  # app/gunicorn.core.conf.py:75,76; bin/codex_pergunta.sh:727
-  LC_ALL=C awk -v ini="$ini_log" -v fim="$fim_log" '
-    {
-      t = substr($0, 1, 19)
-      if (substr($0, 20, 1) == " " && t >= ini && t < fim) print $0
-    }
-  ' "$@" | awk -v u="$ua_portao" "$awk_serie"
-}
-
-classifica_recusa() {
-  # bin/codex_pergunta.sh:189,475,547,711,732
-  awk '
-    /^construtor: vaga [0-9]+ fechada pelo portao \([0-9]+ outra\(s\) viva\(s\)\): \/health\/ do saas_core lento: [0-9]+[.][0-9]+ s > p95 [0-9]+([.][0-9]+)? s da serie do proprio \/health\/ \(rc 2; Codex nao chamado\)$/ {
-      lento = 1
-    }
-    /^CODEX_RESULTADO rc=[0-9]+ motivo=[A-Z_]+$/ {
-      conta = (lento && $0 == "CODEX_RESULTADO rc=2 motivo=PORTAO")
-      lento = 0
-      next
-    }
-    NF { conta = 0 }
-    END { print conta+0 }
-  ' "$@"
-}
-
-conta_recusas() {
-  # app/docs/MODO-CHAT-CODEX.md:27,31
-  find -P "$vivo/logs" -type f -name wrapper.out -print0 |
-    {
-      total=0
-      while IFS= read -r -d '' arquivo; do
-        hora=$(stat -c %Y -- "$arquivo") || exit 1
-        (( hora >= ini_s && hora < fim_s )) || continue
-        conta=$(classifica_recusa "$arquivo") || exit 1
-        ((total+=conta))
-      done
-      printf '%s\n' "$total"
-    }
-}
-
-minuto='^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}$'
-[[ $# == 2 && $1 =~ $minuto && $2 =~ $minuto ]] ||
-  falha "uso: mede_cerca.sh 'AAAA-MM-DD HH:MM' 'AAAA-MM-DD HH:MM'"
-
-fuso=America/Sao_Paulo
-ini_s=$(TZ="$fuso" date -d "$1" +%s 2>/dev/null) || falha 'INI invalido'
-fim_s=$(TZ="$fuso" date -d "$2" +%s 2>/dev/null) || falha 'FIM invalido'
-agora_s=$(date +%s) || falha 'relogio indisponivel'
-(( ini_s < fim_s && fim_s <= agora_s )) || falha 'janela invalida ou ainda aberta'
-
-fuso_log=${TZ_ACCESS_CORE:-$fuso}
-ini_log=$(TZ="$fuso_log" date -d "@$ini_s" '+%F %T') || falha 'INI do log invalido'
-fim_log=$(TZ="$fuso_log" date -d "@$fim_s" '+%F %T') || falha 'FIM do log invalido'
-
-extrai_awk 2>/dev/null < bin/codex_pergunta.sh ||
-  falha 'forma de hser ou hlim inesperada em _portao'
-vivo=$(cd -- "${CODEX_VIVO:-.}" 2>/dev/null && pwd -P) ||
-  falha 'raiz dos logs inacessivel'
-shopt -s nullglob
-acessos=("$vivo"/app/logs/access-core.log*)
-(( ${#acessos[@]} )) || falha 'serie de acesso indisponivel'
-
-serie=$(serie_na_janela "${acessos[@]}" 2>/dev/null) ||
-  falha 'falha ao ler a serie'
-n=$(printf '%s\n' "$serie" | awk 'NF {n++} END {print n+0}') ||
-  falha 'falha ao contar amostras'
-# bin/codex_pergunta.sh:728. -T /dev/null impede temporarios do sort.
-p95=$({ printf '%s\n' "$serie" | sort -g -T /dev/null | awk "$awk_p95"; } 2>/dev/null) ||
-  falha 'falha ao calcular p95'
-recusas=$(conta_recusas 2>/dev/null) || falha 'falha ao ler wrapper.out'
-
-printf 'n=%s p95_s=%s recusas_health_lento=%s\n' "$n" "${p95:-NA}" "$recusas"
-```
-
-A partir da raiz que contém o wrapper, execute o bloco direto do `r.md`. A primeira saída é **antes** e a segunda é **depois**. Use `CODEX_VIVO` se os dois diretórios de logs estiverem em outra raiz. `bin/codex_pergunta.sh:110`, `bin/codex_pergunta.sh:727`, `app/docs/MODO-CHAT-CODEX.md:27`, `app/docs/BACKLOG.md:2341`.
-
-```sh
-relatorio=/caminho/para/r.md
-mede_cerca() {
-  sed -n '/^```bash$/,/^```$/{ /^```/d; p; }' "$relatorio" |
-    bash -s -- "$@"
-}
-mede_cerca '2026-12-05 14:33' '2026-12-06 14:33'
-mede_cerca '2026-12-06 14:33' '2026-12-07 14:33'
-```
-
-## 06/12 14:44 · sessao 4eed4eab8e20 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · leitura · origem=Code
-
-RESUMO: vermelho 16 | proximo: isolar a leitura do marco sem par no juiz existente | onde: app/chamados/juizes.py:1051  
-leis lidas: LEI-AKITA origem e testemunha (`CLAUDE.md:11`, `CLAUDE.md:14`), L-061 (`app/docs/LEIS.md:95`), L-085/L-088/L-089 (`app/docs/LEIS.md:117`, `app/docs/LEIS.md:120`, `app/docs/LEIS.md:121`), L-092/L-113/L-117/L-124/L-130 (`app/docs/LEIS.md:125`, `app/docs/LEIS.md:155`, `app/docs/LEIS.md:138`, `app/docs/LEIS.md:145`, `app/docs/LEIS.md:151`), RESPOSTA-LEI-A-TELA-2411-0050 (`app/docs/CORTES.md:649`), ATELA-L088-0612-1310 (`app/docs/PROMPTS.md:3578`).
-
-Conteúdo de `r.md` entregue aqui, em modo só leitura. O RELATO identifica `659cd8703` como base e `e5754a513` como commit da ATELA. Os pais e os diffs de `5bcc9c666` estão [nao verificado]. O anexo traz os nomes dos vermelhos. As exceções abaixo foram reproduzidas em memória na cópia. `app/docs/RELATO.md:412`, `app/docs/RELATO.md:415`.
-
-### 1. Dez ERROR — (a), import da ATELA no caminho comum do C6
-
-`fato_do_marco_no_espelho` importa `marco_sem_par_do_chamado` antes de saber se a pergunta cobra sem par. O dublê compartilhado do C6 só expõe `marcos_pendentes`. Os dez métodos reproduziram o mesmo `ImportError`. Alimentação chega pela vitalidade da pergunta. Sentinela chega pela materialização sem slot. O lado anterior é SENTINELA-DO-SLOT volta 5, cura `e6cb7d127` e separação do harness em `f1d73910b`. O lado novo é a leitura especial da ATELA, `e5754a513`. `app/chamados/juizes.py:1051`, `app/chamados/juizes.py:1622`, `app/chamados/juizes.py:849`, `app/chamados/tests/e3_c8b_apoio.py:170`, `app/docs/RELATO.md:3824`, `app/docs/RELATO.md:3827`, `app/docs/RELATO.md:415`.
-
-| Vermelho | Prova no teste | [nao verificado]
-|---|---|
-| `test_slot_hora_noturno_alimenta_grade_vinculo_e_plantio_reais` | `app/chamados/tests/test_e3_c8b_sem_banco.py:437` |
-| `test_RED_sentinela_volta5_plantio_sem_ts_de_resposta_vigente` | `app/chamados/tests/test_sentinela_volta5_sem_banco.py:270` |
-| `test_sem_slot_25844_batida_depois_do_corte_nao_prova_a_luz` | `app/chamados/tests/test_sentinela_volta5_sem_banco.py:106` |
-| `test_sem_slot_25844_duas_pausas_exigem_as_duas_voltas` | `app/chamados/tests/test_sentinela_volta5_sem_banco.py:117` |
-| `test_sem_slot_25844_luz_do_dia_nao_prova_vinculada_de_outro_dia` | `app/chamados/tests/test_sentinela_volta5_sem_banco.py:83` |
-| `test_sem_slot_25844_tipo_da_vinculada_diverge_do_marco` | `app/chamados/tests/test_sentinela_volta5_sem_banco.py:125` |
-| `test_sem_slot_25844_tipo_real_da_luz_diverge_do_marco` | `app/chamados/tests/test_sentinela_volta5_sem_banco.py:133` |
-| `test_sem_slot_25844_vinculo_prova_a_luz_com_resposta_divergente` | `app/chamados/tests/test_sentinela_volta5_sem_banco.py:171` |
-| `test_sem_slot_27212_vinculo_em_outro_marco_deixa_saida_sem_lastro` | `app/chamados/tests/test_sentinela_volta5_sem_banco.py:183` |
-| `test_sem_slot_vinculo_precisa_do_tipo_do_marco_cobrado` | `app/chamados/tests/test_sentinela_volta5_sem_banco.py:143` |
-
-**Cura mínima na origem.** Mover o leitor puro `marco_sem_par_do_chamado` para `ponto/marcos.py` e importar `marcos_acesos` dentro do ramo que reconheceu o marco especial. O ensaio dessa mudança em memória passou os dez métodos acima. `app/ponto/services/lastro.py:62`, `app/ponto/marcos.py:1`, `app/chamados/juizes.py:1051`.
-
-### 2. Dois FAIL — a ata em curso é publicada depois do primeiro consumidor [nao verificado]
-
-O ramo normal monta a ata, chama o supra e só depois publica o mesmo objeto em `_tl.atas`. Na primeira chamada, o supra recebe a ata pelo argumento, enquanto `ata_deste_julgamento` ainda lê a entrada anterior ou `None`. A inversão é visível na cópia. A asserção registrada no traceback da inteira está [nao verificado]. `app/ponto/services/cartorio.py:78`, `app/ponto/services/cartorio.py:1530`, `app/ponto/services/cartorio.py:1568`, `app/ponto/services/cartorio.py:1603`.
-
-- **(a) — `test_MORDE_ramo_normal_entrega_a_ata_deste_julgamento`.** F1C4-3-EMISSORES, pouso `836c57b7`, exige identidade entre a ata entregue ao supra e a ata em curso. A etapa de sem par da ATELA ficou entre a consulta e a publicação. `app/ponto/tests/test_f1c4_3_supra_pergunta_ao_juiz.py:134`, `app/docs/RELATO.md:16524`, `app/ponto/services/cartorio.py:1582`, `app/ponto/services/cartorio.py:1603`.
-- **(b) no contrato — `test_v2_primeira_ata_antes_do_consumidor_e_duas_relavras`.** RAZAO-DA-SOBRA, pouso `c45e9d33a`, exige que o primeiro supra já veja a ata em curso com as razões e que duas relavras preservem o resultado. A mesma inversão quebra a primeira comparação. Se a regressão entrou no commit da ATELA ou na composição do merge está [nao verificado]. `app/ponto/tests/test_razao_sobra_lavra.py:45`, `app/ponto/tests/test_razao_sobra_lavra.py:58`, `app/ponto/tests/test_razao_sobra_lavra.py:63`, `app/docs/RELATO.md:575`, `app/ponto/services/cartorio.py:1568`, `app/ponto/services/cartorio.py:1603`.
-
-**Cura mínima na origem.** Publicar `_ata_agora.ata` imediatamente após montá-la, antes de `classificar_dia`. Acrescentar `batida_sem_par` ao mesmo objeto após o protesto e conservar a ordem de carimbar antes de emitir ou repassar. `app/ponto/services/cartorio.py:1530`, `app/ponto/services/cartorio.py:1590`, `app/ponto/services/cartorio.py:2035`, `app/ponto/services/cartorio.py:2040`.
-
-### 3. Um ERROR e dois FAIL — (b) no contrato da lavra final
-
-- **`test_cartorio_lavra_ids_dos_chamados_que_protestaram`.** O teste do OS6 executa isoladamente o último bloco AST do laço e exige os PKs ordenados na ata enviada ao carimbo. O bloco agora começa lendo `_ata_agora`, montada antes do recorte. Reproduzi `NameError` nessa linha. O contrato dos acusadores é do OS6, com alteração registrada em `73a60ef96` e pouso `dc4b9867d`. A ordenação continua presente no caminho completo. `app/ponto/tests/test_os6_lastro_sem_banco.py:23`, `app/ponto/tests/test_os6_lastro_sem_banco.py:37`, `app/ponto/services/cartorio.py:2003`, `app/ponto/services/cartorio.py:2006`, `app/docs/RELATO.md:1053`, `app/docs/RELATO.md:21190`.
-- **`test_MORDE_o_cartorio_dispensa_nos_tres_lugares_em_que_monta_a_ata`** e **`test_MORDE_os_tres_lugares_passam_o_dia`.** Ambos reproduziram `2 != 3`. As duas chamadas atuais passam `dia`. O terceiro ponto do contrato de AUSENCIA-ATA-DISPENSA / ATA-NAO-DISPENSA-JUSTIFICADA, `44e268a8`, era a montagem na lavra final. A cópia congelada da E4B mostra essa montagem. A cópia atual reaproveita a ata já dispensada no ramo normal. `app/ponto/tests/test_ausencia_ata_dispensa.py:47`, `app/ponto/tests/test_ausencia_ata_dispensa.py:79`, `app/ponto/services/cartorio.py:1327`, `app/ponto/services/cartorio.py:1531`, `app/ponto/services/cartorio.py:2003`, `app/chamados/tests/e4b_c12_base.json:24`, `app/docs/RELATO.md:11815`.
-
-**Cura na origem.** Recompor o trecho final de `_julgar_colab_corpo` a partir do bloco de lavra do pai do main, preservando a dispensa com o `dia` da grade, os acusadores e a sequência `carimbar → emitir/repassar`. A ATELA depende dessa sequência para o C6 ler a célula gravada. O commit que suprimiu a terceira chamada e o encaixe mínimo que satisfaz os três selos com uma só ata estão [nao verificado]. O RELATO registra os mesmos dois selos de contagem vermelhos na raia BECO `c6d75ede8`, o que impede atribuir a supressão exclusivamente à ATELA pela lista do anexo. `app/ponto/services/cartorio.py:2002`, `app/ponto/services/cartorio.py:2029`, `app/ponto/services/cartorio.py:2039`, `app/docs/RELATO.md:677`, `app/docs/RELATO.md:681`.
-
-### 4. Um FAIL — (c) provável, smoke Chromium
-
-**`test_salvar_atestado_como_falta_atualiza_efeito_chips_e_painel`.** O teste verifica primeiro a gravação pelo Django e depois mede a recarga, os chips e o painel no Chromium. O helper usa interceptação assíncrona CDP. O RELATO registra falha intermitente nesse smoke com `Invalid InterceptionId.` e aponta a obra SMOKE-CHROMIUM-ENCERRA-0. A asserção que caiu nesta inteira e a repetição da mesma assinatura estão [nao verificado]. `app/core/tests/test_smoke_clique_ausencia_efeito.py:138`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:165`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:175`, `app/core/tests/smoke_feriado_chromium.js:62`, `app/core/tests/smoke_feriado_chromium.js:93`, `app/docs/RELATO.md:683`, `app/docs/RELATO.md:686`.
-
-_10963 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10965 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
