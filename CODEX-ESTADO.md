@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 14:14** · publicado em **06/12/2026 14:20** (UTC-3)
+> Ultima resposta processada: **06/12/2026 14:24** · publicado em **06/12/2026 14:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 14:24 · sessao ae77fc1468f2 · FILA-QUE-ANDA-0612-1420 · leitura · origem=Code
+
+RESUMO: bloqueia 4 | proximo: acertar RAIAS e conferir os diffs das arvores de pouso | onde: app/docs/BACKLOG.md:9, app/docs/RELATO.md:1, app/docs/RELATO.md:430
+
+leis lidas: L-001, L-007, L-105, L-110, L-111, L-113, L-120 e L-123 (app/docs/LEIS.md:59, :65, :131, :136, :137, :155, :141, :144), escopo literal e zona `!` (CLAUDE.md:31, :119, :170), PACOTE e aval literal (app/docs/PROMPTS.md:3574, :3582).
+
+item 1: nao executa -- O DESENHO transcreve literalmente a opção (b), inclusive “a falha nunca fica muda”. A fatia 1 fica na porta de vínculo e exige opus final NOVO após o aval. O RELATO registra `b13b9d188`, árvore de merge-teste `8ffed6bc` e escopo OK. Se o diff tocar `app/escala/signals.py`, excede a fatia 1. O diff da última volta e o APROVA posterior ao aval estão [nao verificado] (app/docs/PROMPTS.md:3582, app/docs/RELATO.md:10, :429, :430).
+
+item 2: nao executa -- O RELATO registra APROVA com ERRO-BOBO para HOLERITE c2 `6d59b6481` e E4C-F8 c24 `a65339cab2ba`. Registra HOLERITE sem `bin/` nem migrations e E4C-F8 sem `bin/`. Migrations na c24, arquivo em comum, toque em `app/folha/export.py` e efeito em competência exportada estão [nao verificado]. O BECO veda mexer em export nesta volta. O comboio prevê uma inteira e pousos em sequência, com opus final NOVO por obra nas árvores recompostas. O HOLERITE já aparece recomposto em `2e8a9921` (app/docs/RELATO.md:1, :431, :628, :639, bin/disjuntor.py:2235, :2240, app/docs/PROMPTS.md:3574).
+
+item 3: nao executa -- Item vazio segundo o RELATO, que registra o pouso do INVENTARIO-GERADOR c20 às 14:03, merge `9a7f3eb14`, com o LIBERA das 13:05. O laudo original e a confirmação por `git log` no hash estão [nao verificado] (app/docs/PROMPTS.md:3577, app/docs/RELATO.md:2, :14, :424).
+
+item 4: nao executa -- O RELATO atribui ao c8 APROVA com `ERRO-BOBO` para `1c33ed9c` e registra recusa B3 com a pergunta ainda aberta. Laudo original [nao verificado]. O aval diz “REGEN depois do opus” e omite “libera B3”. No código, a via manual lê `DESENHO <obra>` no topo, com lei válida, pergunta, `arquivo:linha` existente e registro posterior ao disparo. A via automática exige opus final independente e posterior, `ERRO-BOBO` com motivo e árvore comprovada. Se houver reprovação tratada como DESENHO, exige também `RESPONDIDA por <aval>` posterior, sem pergunta aberta, e opus aberto e aprovado depois do aval. `_aprovacao_que_solta` aparece em comentário. A lógica está em `_selo_do_handback` e `_candidata_solta` (app/docs/PROMPTS.md:3582, app/docs/RELATO.md:9, :41, :466, bin/disjuntor.py:681, :804, :964, :1671, :1731, :1780, :2183).
+
+item 5: nao executa -- O marcador aponta para 1420 e a tabela dá a 1210 como substituída. Das oito obras, faltam dois IDs literais no bloco OBRAS. A etapa 20/20 consta como `CADEIA-DO-CONTRATO-20` no BACKLOG e na GRADE. `ORACULO-E6-43-DEFEITOS` tem linha na GRADE. As outras seis têm linha em OBRAS. A linha do MOTOR define a fatia 1 PAR e diz “aval motor so ESTE escopo”, aplicável à zona `!` de `ponto/motor_calculo_v2.py`. A leitura da linha 9 pelo código produz uma única raia `PRODUTO`: `INSTRUMENTO=` e `PAREI=` ficam colados ao ID de CURA, e `O243` cai em `PRODUTO` (app/docs/BACKLOG.md:8, :9, :718, :1654, :1912, :1983, :1984, :2082, :2467, :2473, :2532, :2552, :2847, app/docs/GRADE-MESTRA.md:125, :303, CLAUDE.md:119, :170, bin/rc_sem_colher.py:501).
+
+item 6: nao executa -- O aval traz 14:20, mas o RELATO anota recebimento às 14:15 e o BACKLOG registra a troca do marcador às 14:15. O BACKLOG também marca a adoção da 1210 às 12:06, ante 12:10 no literal. A CURA ainda remete ao aval substituído de 14:15 no BACKLOG e nas marcas `RESPONDIDA`. Se a espera do HOLERITE conta do APROVA, o `02:3x` do topo diverge do c2 registrado às 04:28. No recorte R1 citado, o ORÁCULO tem 18 de 54, enquanto o MOTOR tem 11, mais 2 da fatia DIA, de modo que “maior dona” para o MOTOR diverge desse recorte. O histórico do hash, a mudança no mesmo commit e a validação direta dos laudos e árvores estão [nao verificado] (app/docs/PROMPTS.md:3575, :3581, :3582, app/docs/BACKLOG.md:1983, :1984, :2842, app/docs/RELATO.md:1, :11, :12, :428, :440, :441, :639).
 
 ## 06/12 14:14 · sessao fe0fff5f9c52 · CURA-DE-FASE-NO-OP-APOS-FALHA · leitura · origem=Code
 
@@ -874,102 +892,4 @@ As referências `sonda/anexos` apontam para o bloco fornecido, com o cabeçalho 
 
 Outros contadores, o código de saída e a correspondência entre o script executado e o texto do dossiê ficam [nao verificado].
 
-## 06/12 13:01 · sessao 03d848beef42 · CURA-DE-FASE-NO-OP-APOS-FALHA · leitura · origem=Code
-
-RESUMO: achado | proximo: abrir RED da falha de regeneracao retroativa no executor de vinculo | onde: app/colaboradores/services/vinculo.py:334  
-leis lidas: L-002, L-007, L-020, L-021, L-092, L-099, L-112, L-113, L-117, L-123, L-128 (`app/docs/LEIS.md:60`, `:65`, `:71`, `:72`, `:125`, `:122`, `:157`, `:155`, `:138`, `:144`, `:150`), P13 e LEI-AKITA 7 (`CLAUDE.md:126`, `:131`, `:26`), FAMILIA-FASE-12x36, VINCULO-LINHA-DO-TEMPO, E1 opção A e recusa sem vigência (`app/docs/PROMPTS.md:265`, `:272`, `:1409`, `:1450`), K9 e CURA-DE-FASE-1800 (`app/docs/CORTES.md:426`, `:607`).
-
-# CURA-DE-FASE-NO-OP-APOS-FALHA · dossie_c1 · MÃO ÚNICA
-
-A obra está registrada e a ordem viva manda serializar arquivos em comum. O RELATO confirma o lançamento de `vagas_c2`. A colheita nominal desta puxada e o hash `50ee59a6c44a941dc9e0d4912aa0c66721ae4539` ficaram [nao verificado]. Entrega em texto, em somente leitura. `app/docs/BACKLOG.md:2838`, `app/docs/BACKLOG.md:1982`, `app/docs/PROMPTS.md:3575`, `app/docs/RELATO.md:406`.
-
-## 1. Mapa curto
-
-- **Já faz no caminho íntegro.** `_curar` converte a virada ISO para `date`, pergunta `escala_vigente` e imprime `NO_OP` quando o vínculo devolvido começa na virada e tem a âncora proposta. O R2 usa a mesma lista duas vezes e confere a geradora da célula e os vínculos campo a campo. Na célula existente que ainda nomeia a geradora encerrada em D−1, a juíza devolve `None`. Dia sem célula ou sem geradora segue o caminho de vigência previsto pela própria juíza. `app/ponto/management/commands/censo_fase_12x36.py:400`, `app/escala/services_jornada.py:63` [nao verificado], `app/escala/servico_jornada.py:63`, `app/escala/alimentacao.py:281`, `app/escala/tests/test_cura_de_fase_virada_data.py:121`.
-- **Atravessa** `_curar` → `julgar_vinculo` → `executar_vinculo` → fechamento e absorção de vigências → regeneração retroativa pela porta da célula → suplemento futuro → reconciliação e trilha. O executor tem um `atomic` externo. Uma exceção capturada na chamada retroativa que deixe a transação utilizável permite seguir com o vínculo gravado e a célula velha. Na repetição, o juiz do cadastro pode dizer `no_op` para a linha já existente, mas `_curar` ainda chama o executor. Ele volta a fechar, absorver e salvar. `app/ponto/management/commands/censo_fase_12x36.py:423`, `app/colaboradores/services/vinculo.py:101`, `app/colaboradores/services/vinculo.py:119`, `app/colaboradores/services/vinculo.py:170`, `app/colaboradores/services/vinculo.py:215`, `app/colaboradores/services/vinculo.py:254`, `app/colaboradores/services/vinculo.py:284`, `app/colaboradores/services/vinculo.py:318`.
-- **Quanto se usa pela função real.** `_curar` tem uma entrada produtiva estática, sob `--curar`, com teto padrão de **5 colaboradores**. O cron das 07:38 usa `--lavrar`. O RELATO registra duas corridas de setembro antes da quebra, uma queda em 17/11 com zero escrita e a corrida real de 18/11 com **4 colaboradores, 76 células regeneradas e 32 chamados encerrados**. Frequência atual da falha retroativa e estoque atual de células afetadas [nao verificado]. `app/ponto/management/commands/censo_fase_12x36.py:34`, `app/ponto/management/commands/censo_fase_12x36.py:267`, `app/ponto/management/commands/censo_fase_12x36.py:371`, `app/config/crons.py:638`, `app/docs/RELATO.md:5901`, `app/docs/RELATO.md:5818`.
-
-## 2. Censo fechado do ato
-
-**Escritores.** Para esta cura, `executar_vinculo` grava o vínculo da virada, delega os fins a `fechar_vigencia` e a absorção a `absorver_vigencias_posteriores`. A âncora explícita faz a recalibração voltar sem escrita. A casa da proveniência da célula é `ponto/portas/celula.py`: nascimento em `gerar_celulas_periodo`, correção em `regenerar_celulas_vinculo`, edição humana em `editar_dia` e reversão por `dna_anterior` em `reverter_regeneracao_dia`. O FK também pode ficar nulo por `SET_NULL` na exclusão do vínculo. `app/colaboradores/services/vinculo.py:215`, `app/colaboradores/services/vinculo.py:242`, `app/colaboradores/services/vinculo.py:254`, `app/colaboradores/services/vinculo.py:281`, `app/colaboradores/services/vinculo.py:288`, `app/colaboradores/services/vinculo.py:644`, `app/colaboradores/services/vinculo.py:802`, `app/escala/utils.py:2244`, `app/ponto/portas/celula.py:285`, `app/ponto/portas/celula.py:318`, `app/ponto/portas/celula.py:331`, `app/ponto/portas/celula.py:683`, `app/ponto/portas/celula.py:897`, `app/ponto/portas/celula.py:998`, `app/escala/models.py:1703`.
-
-**Entradas do executor.** Quatro chamadas diretas. Tela, chat e régua de defesa respeitam o `no_op` do juiz do cadastro antes de invocar o executor. No comando de fase, a juíza do dia decide o `NO_OP` e, se ela calar, o comando chama o executor mesmo com `v['acao'] == 'no_op'`. `app/colaboradores/views.py:442`, `app/colaboradores/services/troca_pelo_chat.py:72`, `app/escala/regua_defesa.py:319`, `app/ponto/management/commands/censo_fase_12x36.py:417`, `app/ponto/management/commands/censo_fase_12x36.py:425`.
-
-**Chamadas à regeneração.** São **16 sítios diretos em 10 arquivos**, por varredura estática de código Python fora de testes e migrações, incluindo o reexport do comando. A implementação é `app/ponto/portas/celula.py:137` e o reexport está em `app/ponto/management/commands/gerar_celulas.py:13`.
-
-| Chamador | Sítio |
-|---|---|
-| Executor de vínculo, alteração de feriado no vínculo, alteração de município do posto | `app/colaboradores/services/vinculo.py:331`, `:918`, `:967` |
-| Correção retroativa por comando | `app/colaboradores/management/commands/corrigir_escala_retroativa.py:231` |
-| Sinais de vigência e âncora | `app/escala/signals.py:73`, `:125` |
-| Relavra da foto de folgas e correção de folgas | `app/escala/folgas.py:308`, `:408`, `:414` |
-| Propagação de template | `app/escala/services/cadastro_tipo.py:352` |
-| Escala automática e desfazimento | `app/escala/services/escala_auto_executor.py:107`, `:147` |
-| Suplemento futuro do cadastro | `app/ponto/services/cadastro_futuro.py:58` |
-| Regeneração autorizada em exportada | `app/ponto/portas/regen_exportada.py:185` |
-| Gerador, manutenção de hoje | `app/ponto/management/commands/gerar_celulas.py:323` |
-| Casca de regeneração de um dia, usada pelo apply e pelo diff COL900 | `app/ponto/portas/celula.py:829`, `app/ponto/management/commands/aplicar_col900.py:236`, `app/ponto/management/commands/diff_col900.py:72` |
-
-**Quem lê o `None` deste estado.**
-
-| Leitor | Consequência no caminho |
-|---|---|
-| Censo da fase | Exclui o dia do agrupamento 12x36. Se nenhum dia responder, pula a linha. `app/ponto/management/commands/censo_fase_12x36.py:157` |
-| Repetição da mesma lista em `_curar` | `escala_vigente` entrega à juíza a geradora nomeada. `None` impede o `NO_OP` e a linha cai na porta de vínculo. `app/escala/servico_jornada.py:46`, `app/escala/servico_jornada.py:61`, `app/escala/alimentacao.py:291`, `app/ponto/management/commands/censo_fase_12x36.py:417` |
-| Suplemento futuro e gerador de hoje | O suplemento de atributo admite o dia com `None` no universo estritamente futuro. A manutenção de hoje pula `None`. O gerador de período cria a célula ausente e pode completar DNA histórico nulo. A célula antiga com DNA e geradora já gravados fica para a porta de correção. `app/ponto/services/cadastro_futuro.py:22`, `app/ponto/services/cadastro_futuro.py:49`, `app/ponto/management/commands/gerar_celulas.py:321`, `app/ponto/portas/celula.py:997` |
-| Diagnóstico do dia, espelho, fechamento e cartório | O supra-juiz aproveita `None` para alimentar o diagnóstico de cadastro com a célula e a demissão. O espelho consulta a mesma juíza. O fechamento deixa de atribuir esse dia à geradora na primeira passagem por dono. O cartório recebe lista vazia de marcos nessa leitura. `app/ponto/supra_juiz.py:174`, `app/ponto/supra_juiz.py:185`, `app/ponto/supra_juiz.py:194`, `app/ponto/services/espelho.py:272`, `app/ponto/services/fechamento.py:235`, `app/ponto/services/cartorio.py:925`, `app/ponto/services/cartorio.py:940` |
-| Auditoria e lavra da fase | O auditor consulta a juíza para identificar geradora fora da vigência. A reabertura da lavra de fase lê os carimbos da célula, inclusive `regenerada_em`. `app/chamados/management/commands/auditar_invariantes_chamados.py:390`, `app/escala/services/fase_12x36.py:151`, `app/escala/services/fase_12x36.py:188` |
-
-O censo fecha as chamadas de regeneração e as **duas decisões de leitura dentro da cura de fase**. O resultado também circula pelas cascas gerais da juíza, incluindo o carregador de pares e a carga de turnos. O inventário transitivo de todas as telas, relatórios e consumidores a jusante ficou [nao verificado]. Em vínculo novo, os sinais de vigência e âncora pulam `created`. Ao salvar vínculo existente, eles podem regenerar se o respectivo campo mudar e também capturam falhas do passado. Isso exige fixture separada para atribuir a falha ao sítio certo. `app/escala/alimentacao.py:329`, `app/escala/alimentacao.py:342`, `app/escala/alimentacao.py:370`, `app/ponto/turnos.py:3276`, `app/escala/signals.py:54`, `app/escala/signals.py:76`, `app/escala/signals.py:111`, `app/escala/signals.py:128`.
-
-## 3. Leis herdadas
-
-| Lei | Obrigação para a volta |
-|---|---|
-| **L-020, célula soberana, e P13** | Dia e marcos são dados com DNA congelado. A escrita automática passa pela porta da célula. A mão humana fica identificada por `origem='editada'`. `CLAUDE.md:126`, `CLAUDE.md:131`, `app/docs/LEIS.md:71` |
-| **Exceção formal de 16/08** | Passado errado por cadastro pode ser corrigido por `regenerar_celulas_vinculo`. A célula registra `dna_anterior`, `regenerada_em` e `regeneracoes` na reescrita em jogo. `app/ponto/portas/celula.py:137`, `app/ponto/portas/celula.py:322`, `app/escala/models.py:1715` |
-| **L-007 e LEI-AKITA 7** | Um escritor canônico por estado, tripwire, ato crítico com usuário, antes/depois e motivo. Log de erro identifica falha. A trilha do ato identifica a mudança efetivada. `CLAUDE.md:26`, `app/docs/LEIS.md:65`, `app/ponto/portas/celula.py:395` |
-| **L-002, L-021, E1 opção A e L-099** | A juíza decide pela geradora nomeada dentro da vigência. Fora dela, `None` preserva o diagnóstico de cadastro. A falha técnica de concluir o ato é o defeito estrutural desta obra. `app/escala/alimentacao.py:240`, `app/escala/alimentacao.py:281`, `app/docs/PROMPTS.md:1409`, `app/docs/LEIS.md:72`, `app/docs/LEIS.md:122` |
-| **Família de fase e linha do tempo** | O ato aceito fecha a vigência anterior em D−1, regenera e re-julga com trilha. A repetição de cura concluída deve dar `NO_OP`. Uma reaplicação indevida pode absorver as vigências posteriores. `app/docs/PROMPTS.md:265`, `app/docs/PROMPTS.md:272`, `app/docs/RELATO.md:5900` |
-| **K9, L-092 e L-113 × DINHEIRO 2** | Preservar a guarda de célula vigente, que distingue TXT entregue e holerite publicado da pessoa, e o regime próprio do fechamento guardado. O corte de REGEN-09 tem universo e exceção nominais. `app/docs/CORTES.md:426`, `app/folha/export.py:702`, `app/docs/LEIS.md:125`, `app/docs/LEIS.md:155`, `app/docs/LEIS.md:156`, `app/docs/PROMPTS.md:3562` |
-
-## 4. Contrato de entrada
-
-- **Fonte e unidade.** Uma lista `_auto` produzida pelo censo, com uma linha por colaborador × competência e um segmento a aplicar por virada. O previsto vem de `eh_dia_trabalho` sobre as células, o realizado de `turnos_do_colab`, a hipótese de `_previsto_do_template`. Campos usados por `_curar`: `colab`, `competencia`, `virada` e `proposta_ancora`. Virada e âncora saem em ISO. A consulta da juíza recebe `date`, o POST mantém o formato da porta. `app/ponto/management/commands/censo_fase_12x36.py:98`, `:174`, `:203`, `:213`, `:224`, `:371`, `:402`, `:417`, `:423`.
-- **Universo, escala e exclusões.** Seleção com no mínimo seis plantões, paridade do cadastro abaixo de 90% e proposta de pelo menos 90%. Janelas reabertas ficam fora da cura. Linha sem virada fica fora da execução. O teto conta colaboradores, os segmentos entram por virada crescente e a execução exige autor ativo capaz de assinar. `app/ponto/management/commands/censo_fase_12x36.py:254`, `:339`, `:367`, `:371`, `:402`.
-- **Entrada do escritor.** Vínculo alvo, intervalo inclusivo `[virada, hoje]`, autor, motivo, `barrados`, `julgados` e `hoje` da borda, com `estender_horizonte=False`. A porta conta células alteradas. Zero pode significar igualdade, falta de vigência declarada ou dias excluídos pelas guardas. O suplemento futuro tem recorte próprio. `app/colaboradores/services/vinculo.py:190`, `:321`, `:331`, `:341`, `app/ponto/portas/celula.py:137`, `:163`, `:178`, `:309`, `:322`, `:421`, `app/ponto/services/cadastro_futuro.py:22`.
-- **Prova do estado.** Comparar vigências e células campo a campo, inclusive geradora, DNA e carimbos. Confirmar a virada pela função real `escala_vigente`. O JSON de reversão é gravado antes da execução e do `NO_OP`, fora do `atomic` do executor. A colisão de nome por minuto já tem item próprio. `app/escala/tests/test_cura_de_fase_virada_data.py:134`, `:145`, `app/ponto/management/commands/censo_fase_12x36.py:380`, `:397`, `app/colaboradores/services/vinculo.py:170`, `app/docs/BACKLOG.md:2839`.
-
-## 5. Matriz de transições e REDs
-
-A decisão técnica proposta para a falha nova é usar o `atomic` externo existente para desfazer o segmento quando a regeneração necessária falhar. O comando deve tornar a falha observável. Se o ato foi desfeito, a próxima tentativa é uma aplicação efetiva. O `NO_OP` é devido na primeira repetição **depois que a cura se completou**. O suplemento futuro já tem um teste de contrato de propagação e rollback com dublê. `app/colaboradores/services/vinculo.py:170`, `:318`, `:336`, `app/ponto/management/commands/censo_fase_12x36.py:418`, `app/ponto/tests/test_cadastro_futuro_c3.py:118`, `.claude/skills/paradas-e-avais/SKILL.md:35`.
-
-| Caso | RED e asserção de aceite |
-|---|---|
-| **R1. Falha antes de reescrever o passado** | Começar com célula `gerada` do vínculo velho e injetar exceção na regeneração retroativa do executor, depois de ele gravar a nova vigência. Exigir falha observável, sem recibo de cura, e igualdade do estado de negócio anterior para vínculos, células e trilhas de sucesso. O retorno normal após só registrar o erro deve derrubar o RED. `app/colaboradores/services/vinculo.py:170`, `:288`, `:331`, `:334`, `app/ponto/management/commands/censo_fase_12x36.py:425` |
-| **R2. Falha depois de começar a regeneração** | Injetar falha após uma escrita real de célula e antes de concluir o ato. Conferir rollback do vínculo, da célula, dos três carimbos e dos efeitos transacionais do segmento. Usar banco no RED para provar a fronteira entre o `atomic` interno da reescrita e o externo do vínculo. `app/ponto/portas/celula.py:250`, `:330`, `:395`, `:417`, `app/colaboradores/services/vinculo.py:170` |
-| **R3. Mesma lista depois de rollback** | Retirar a injeção. A tentativa seguinte deve aplicar pela porta, a célula deve nomear o vínculo certo e a juíza deve devolver início e âncora esperados. Repetir a lista mais uma vez e exigir `NO_OP`, zero nova entrada no executor e snapshots iguais. O R2 existente já cobre a parte íntegra. `app/ponto/management/commands/censo_fase_12x36.py:417`, `app/escala/tests/test_cura_de_fase_virada_data.py:121`, `:134`, `:145` |
-| **R4. Estado parcial legado** | Montar vínculo da proposta já gravado, célula ainda apontando para o vencido e uma vigência posterior válida. Pré-condição pela função real: juíza retorna `None`. Exigir que a repetição preserve cada vigência e explicite a pendência se a célula continuar divergente. Onde houver correção demonstrada e admissível, ela passa pela porta canônica da célula, com seu próprio registro de ato. Um `NO_OP` com `None` ou uma nova absorção derruba o RED. `app/escala/alimentacao.py:291`, `app/ponto/management/commands/censo_fase_12x36.py:417`, `app/colaboradores/services/vinculo.py:119`, `:254`, `:791`, `app/ponto/portas/celula.py:137` |
-| **R5. Duas viradas e falha na primeira** | Fixar D1 e D2 do mesmo colaborador, mais uma linha independente. Fazer D1 falhar e repetir a lista. Exigir que a retomada de D1 preserve qualquer D2 já confirmada, com a saída indicando o que ficou pendente. Verificar separadamente a linha independente. A ordem atual é crescente e o laço segue depois de imprimir `RECUSADO`. `app/ponto/management/commands/censo_fase_12x36.py:339`, `:400`, `:425`, `app/colaboradores/services/vinculo.py:254`, `app/docs/PROMPTS.md:272` |
-| **R6. Lavra barra a virada** | Cobrir TXT entregue e holerite publicado por pessoa. Exigir célula e gravado protegido intactos, com dia e autoridade do barrado visíveis na saída. A CLI recorta a mensagem atual em 120 caracteres. Peça a guarda real na fixture e confira a razão completa para o dia alvo. `app/folha/export.py:702`, `app/ponto/portas/celula.py:309`, `:421`, `app/colaboradores/services/vinculo.py:344`, `app/ponto/management/commands/censo_fase_12x36.py:428` |
-| **R7. Edição humana, recusa de vigência e zero legítimo** | Três fixtures. Célula `editada` conserva seus campos. Vínculo sem vigência declarada devolve recusa motivada. Célula gerada já igual pode produzir zero alterações com leitura coerente da juíza. Um teste que trate todos os zeros como cura ou todos como exceção deve falhar. `app/ponto/portas/celula.py:140`, `:178`, `:317`, `:322`, `:427`, `app/escala/alimentacao.py:281` |
-| **R8. Controles da juíza e da trilha** | Preservar R3/R4/R5 existentes para início, âncora e inativo que a juíza aceita. Em correção efetiva, verificar autor, motivo, antes/depois e carimbos no ato. A captura de falha de trilha e as capturas de re-julgamento e agendamento são sítios distintos da exceção em `executar_vinculo`. `app/escala/tests/test_cura_de_fase_virada_data.py:155`, `:175`, `:196`, `CLAUDE.md:26`, `app/ponto/portas/celula.py:330`, `:395`, `:413`, `:500`, `:516`, `app/colaboradores/services/vinculo.py:334` |
-
-O RED principal deve falhar pela asserção esperada na base e voltar a falhar com o mutante que restaura a captura e a continuação. Em R1, usar criação de vínculo para que os dois sinais de `post_save` não façam uma segunda regeneração do passado. A matriz é de aceite para construção. Execução dos REDs com banco [nao verificado]. `app/docs/PROMPTS.md:3224`, `app/docs/PROMPTS.md:3225`, `app/escala/signals.py:54`, `app/escala/signals.py:111`.
-
-## 6. Padrão nomeado
-
-`padrao=celula soberana` é o alias registrado de **Single Source of Truth / Aggregate Root**. O vínculo explica qual cadastro deveria reger o dia. A porta efetiva a correção na célula e a juíza confirma o que o leitor pode afirmar. O P13 e a L-007 mantêm essa escrita na mesma casa. `app/docs/GLOSSARIO.md:11`, `app/docs/GLOSSARIO.md:12`, `app/docs/LEIS.md:144`, `CLAUDE.md:126`, `app/escala/alimentacao.py:240`.
-
-## 7. Arquivos candidatos × obras em voo
-
-O recorte de construção indicado é `app/colaboradores/services/vinculo.py` para a falha, `app/ponto/management/commands/censo_fase_12x36.py` para a saída e a reentrada, e `app/escala/tests/test_cura_de_fase_virada_data.py` para a prova. `app/escala/signals.py` entra na revisão do caso de vínculo existente. A alteração desses arquivos é uma indicação de sítio, sujeita ao RED e à conferência dos diffs em voo. `app/colaboradores/services/vinculo.py:318`, `app/ponto/management/commands/censo_fase_12x36.py:417`, `app/escala/tests/test_cura_de_fase_virada_data.py:121`, `app/escala/signals.py:54`, `app/escala/signals.py:111`, `app/docs/PROMPTS.md:3575`.
-
-| Voo | Arquivos reservados e cruzamento |
-|---|---|
-| **E4B** | `app/chamados/models.py`, `app/ponto/portas/celula.py`, `app/escala/services/cadastro_tipo.py`, `app/ponto/services/fechamento.py`. A cura chama a porta de célula. Se o RED exigir editar o escritor compartilhado, entra em série. O recálculo da regeneração já tem encaminhamento próprio na E4B. `app/docs/RELATO.md:5`, `:414`, `:415`, `:417`, `app/docs/PROMPTS.md:3575` |
-| **REG** | `app/ponto/portas/regen_exportada.py` e `app/ponto/services/fechamento.py` no previsto da 09. O recorte da cura usa a regeneração 
-
-[truncado em 20000 de 23408 caracteres]
-
-_10936 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10937 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
