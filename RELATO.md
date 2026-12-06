@@ -1,3 +1,5 @@
+PAREI: censo-SELO-LE-O-RELATO-ROTACIONADO | espera Codex
+
 DESENHO SMOKE-CHROMIUM-ENCERRA-0: lei=juiz unico pergunta=o encerramento e cgroup.kill da unidade systemd-run que _lancar cria (pertinencia a unidade); fallback, bin/fabricante.sh:187 e bin/deploy_agendado.sh:73 lancam pela unidade. -- texto literal do Ronald, CINCO-RESPOSTAS-0412-1815 (5); liberado por LIBERA-SMOKE-0612-1830 ("libera B3 SMOKE-CHROMIUM-ENCERRA-0") arvore=80d72f5309aecfa3f11148792537d64fe187b639
 PAREI: ! motor-2691-MOTOR-LE-O-TURNO | espera Ronald -- encaixe_14 (18:44 rc=0): dos 14 sitios do motor que o agrupa_87 deu DECIDIDO PELA LEI, 13 cabem no aval de motor (BACKLOG:2490) e vao a fatia 1 PAR; 1 NAO cabe: app/ponto/motor_calculo_v2.py:2691 MotorBase.calcular_mes (sobrescrita do dia do par por _prev_dj depois do crivo do vao/cobertura/virada; predicado :2667) -- o aval destina so a extracao do predicado com valor igual ao ACHADO-MOTORBASE-VAO-6H (PROMPTS:3497-3498); mudar o efeito em :2691 pede aval explicito. Frase pronta: `libera :2691 na MOTOR-LE-O-TURNO fatia 1` ou `:2691 fica no ACHADO-MOTORBASE-VAO-6H`. A fatia 1 anda sem ele.
 PAREI: censo-JULGA-B3-INCREMENTAL | espera Codex
@@ -664,6 +666,11 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 19:33 colhido SELO-LE-O-RELATO-ROTACIONADO construtor_c1/r.rc (19:32 rc=0): verde no recorte -- Fatia2RegistroTest e bin/tests/test_relato_guarda_pedido_de_patch.sh leem RELATO.md + RELATO-ARQUIVO.md pelo helper app/core/tests/registro_relato.py; RED na base, 3 mutantes rc 1; commit 64f3b4544 na wt -192420 -> verif_c1 (Codex) + inteira_c1 (pista3) em paralelo; prova logs/SELO-LE-O-RELATO-ROTACIONADO/construtor_c1/r.md
 - 19:36 colhido PAR-PELO-TURNO recomp_c2/r.rc (19:33 rc=0): bloqueia 2 = sessao lavra; c2a c4cc899df (matriz blob e2aac69) + c2b/c2c d14e0c467 na wt -191435 (separar por hunk inviavel); motor_calculo_v2 fora do diff (0); sobras em recomp_c2/wt_sobras -> suite_c2 --only ponto relatorios core api escala
 - 19:38 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR verif_c7/r.rc (19:34 rc=0): bloqueia 3 (lastro.py:174 ausencia=aceso; rejuncao.py:146 projecao x chamado; cartorio.py:1620 ata de entregue regravada sem a chave) -> construtor_c8 wt -193658 HEAD e0455b932 com diff_c7.patch
+- 19:42 colhido SELO-LE-O-RELATO-ROTACIONADO verif_c1/r.rc (19:39 rc=0): bloqueia 1 -- guardas aceitam os 4 nomes em qualquer ponto (nota RELATO-ARQUIVO.md:36) -> construtor_c2 (wt -194048, brief com CENSO; 1a tentativa PRE_CHECK censo em precheck_1941/)
+- 19:42 superado SELO-LE-O-RELATO-ROTACIONADO inteira_c1/r.rc: a arvore c1 sera refeita pela c2
+- 19:42 JULGA-B3-INCREMENTAL construtor_o1 entregue (opus, petrea): RED c_inc_le_so_o_novo vermelho no HEAD, 4 selos verdes, 3/3 mutantes, pretool 2,80->1,22 s -> opus final (laudo em logs/JULGA-B3-INCREMENTAL/final/)
+- 19:43 ACORDA-FATIA2-0612 reancora_o1 (opus) verde: 3 selos rc 0 (reancora_o1/depois2.txt); c4 commitada na wt b737260d5 -> opus final c4
+- 19:45 colhido ORACULO-E6-43-DEFEITOS construtor_c2/r.rc (19:41 rc=0): achado -- 2-7 curados (9 RED, 14 mutantes); item 1 L-032 (pausas 510/240 min) = DONO ESTRUTURA, enfileirado fora da obra -> verif_c2 (Codex verificador, base d3debab50) em voo
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -5612,6 +5619,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**06/12 19:43:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:48c9c27031 (209 car., na trilha privada)
+
+**06/12 19:41:03 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:0606a76369 (54 car., na trilha privada)
 
 **06/12 19:29:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:df44d5e2d1 (288 car., na trilha privada)
 

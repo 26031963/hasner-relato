@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 19:39** · publicado em **06/12/2026 19:38** (UTC-3)
+> Ultima resposta processada: **06/12/2026 19:41** · publicado em **06/12/2026 19:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 19:41 · sessao be83cfd73d8a · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
+
+RESUMO: achado | proximo: Code reproduzir o RED-CERTO e a suíte, opus verificar, e enfileirar os dois casos L‑032 | onde: app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:163
+
+**ORACULO-E6-43-DEFEITOS** — [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:1) · [git diff d3debab50](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/e6_oraculo.diff:1)
+
+| Item | Resultado |
+|---|---|
+| 1 — L‑032 | **DONO ESTRUTURA.** Pela L‑032, as duas pausas fixas dão **510 min** e a entrada às 12:30, durante a pausa, dá **240 min**. Os dois casos seguem para a fila nas autoridades existentes. `app/escala/models.py:1146` · `app/ponto/turnos.py:609` · `app/docs/LEIS.md:80,122` |
+| 2 — L‑084 | **CURADO.** Sem célula, o teto lê o vínculo vigente. O teste exige **1.020 min** com ambas as pontas distantes e **0** quando uma ponta está no marco e o vão excede o teto. Retirar a carga do vínculo devolve **900/780 min**. Desligar a exceção derruba **1.020 para 0**. `app/ponto/turnos.py:1469,1482,1977` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:163` |
+| 3 — L‑099 | **CURADO.** A marca órfã das 18:00 aparece na evidência e o dia permanece **BATIDA** no alvo da pauta. Filtrar pelas PKs dos turnos apaga a marca. Retirar o ramo ímpar muda o dono para **ESTRUTURA**. `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:171` · `app/ponto/services/pautas_dos_discordantes.py:197,211` |
+| 4 — L‑002 | **CURADO.** O piso lê o realizado da casa. E 07:00:59/S 17:00 vale **600 min**. O mutante que usa segundos no realizado devolve **599**. `app/ponto/calculador/nucleo.py:110` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:186` |
+| 5 — Corte comum | **CURADO.** Evidência, turnos e cadastro da pausa vêm da mesma carga. Os testes falham ao refazer a consulta de marcas, reler células ou retirar `ate=self.agora`. `app/ponto/management/commands/e6_oraculo.py:134` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:190,199` |
+| 6 — L‑110 | **CURADO.** Omitir o DNA desloca **409 min** para 01/10. Esvaziar a carga da ata derruba **502 para 0**. Desligar `_borda_posicional` derruba **421 para 192**. Na base, esses três casos falham pelo cálculo com segundos. Cada mutante isola a regra correspondente. `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:205,214,223` |
+| 7 — L‑114 | **CURADO no instrumento.** O comando identifica a mudança de universo. **540/540** entra no numerador e no denominador. **540/480** permanece divergência. Remover o contador ou o aviso, ou repor o `continue` antigo, derruba o teste do comando. A comparabilidade histórica segue em aberto. `app/ponto/management/commands/e6_oraculo.py:12,345,384` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:233` |
+
+Na execução local com adaptadores, os **9 testes novos** falharam por asserção na base e passaram na cópia. Os **14 mutantes** falharam por asserção. A suíte Django, a certificação do Code e do opus e o impacto nos 43 dias estão [nao verificado]. [Evidência e limites da execução](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:23) [nao verificado]
+
+Mantive a proibição inicial de commit. O diff está na worktree e o relatório registra `OBRA:` e `LEI-AKITA` com `padrao=Single Writer Principle`. [Entrega](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:3) [nao verificado]
 
 ## 06/12 19:39 · sessao 2f370ea92f6c · - · - · origem=Ronald (tmux)
 
@@ -370,20 +390,4 @@ O CSV conserva as 13 colunas na mesma ordem, a tabela por dono e a fórmula da `
 
 O recorte local usou adaptadores em memória porque o import nativo do Django falhou. O caso de col600 usa papéis sintéticos para as duas primeiras marcas, cujos papéis originais estão [nao verificado]. A certificação fica com o Code e o opus. [Montagem do caso](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:7) · [Limite da verificação](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:15)
 
-## 06/12 19:16 · sessao 8e3846311345 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-Apliquei as sete regras nos 14 sítios da C.1, usando os juízes existentes. O diff ficou na cópia, sem commit. Os 14 casos falharam por asserção no HEAD (`rc=1`) e passaram com a cura (`rc=0`). As duas catracas de fonte também passaram. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:5) [nao verificado]
-
-**Mutantes executados em memória** — cada um retornou `rc=1`, sem erro de execução. [Vereditos](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:24)
-
-1. **M1** devolveu o dia civil para a tentativa inédita. Falharam sete casos.
-2. **M2** voltou a escolher a competência pelo instante quando faltava âncora. Falhou um caso.
-3. **M3** voltou a agrupar a jornada observada pelos marcos da régua em teste. Falhou um caso. [nao verificado]
-4. **M4** restaurou as batidas cruas e os limites civis da competência. Falharam os dois casos de borda.
-5. **M5** voltou a alimentar a abertura intermitente com a lista que inclui retratadas. Falhou um caso.
-6. **M6** voltou a aceitar o texto de `pendentes` como âncora para retratação. Falhou um caso.
-7. **M7** voltou a calcular o prazo de “parou no meio” pela data física da última marca. Falhou um caso.
-
-Os predicados de contagem dos itens 2 e 6 estão no relatório. Volume em produção e suíte Django/ORM ficam **[nao verificado]**. A certificação cabe ao Code e ao opus verificador. [Predicados](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:57) · [Verificações da cópia](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:64) [nao verificado]
-
-_11021 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11022 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
