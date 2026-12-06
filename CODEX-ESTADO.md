@@ -1,7 +1,63 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 12:05** · publicado em **06/12/2026 12:11** (UTC-3)
+> Ultima resposta processada: **06/12/2026 12:27** · publicado em **06/12/2026 12:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 12:27 · sessao a256dd7e780e · ORDEM-VIVA-0612-1210 · leitura · origem=Code
+
+RESUMO: achado | proximo: ATELA-PERGUNTA-PROPRIA-SEM-PAR, FERIADO-L097-HERANCA-D1 | onde: app/docs/BACKLOG.md:2237  
+leis lidas: LEI-AKITA (`CLAUDE.md:8–59`), PARADA E AUTONOMIA (`CLAUDE.md:162–184`), VAGA-NUNCA-OCIOSA e DOSSIE-ANTES-DO-CONSTRUTOR (`.claude/skills/fila-e-dossie/SKILL.md:15–35`), arquivo em comum (`.claude/skills/raias-e-pouso/SKILL.md:36–38`), L-097 e L-117 (`app/docs/LEIS.md:115`, `app/docs/LEIS.md:138`).
+
+A GRADE agrupa obras por balde e não dá uma ordem global de despacho. Usei a ordem do bloco OBRAS, incluindo as obras que o registro anterior da ordem já identificava como penduradas. O diretório `logs/GRADE-MESTRA/` consultado continha subdiretórios vazios. `app/docs/GRADE-MESTRA.md:8–9` `bin/placar_grade.py:464–489` `app/docs/BACKLOG.md:717` `app/docs/BACKLOG.md:1982–1983` [nao verificado]
+
+| Obra | Passo Codex e trava | Sítios e cruzamento |
+|---|---|---|
+| **ATELA-PERGUNTA-PROPRIA-SEM-PAR** · `app/docs/BACKLOG.md:2237` | **Censo** da emissão de pergunta para dia sem par. `travada por: nada`. Os dois pousos de produto exigidos pelo corte já ocorreram. `app/docs/RELATO.md:131` `app/docs/RELATO.md:483` `app/docs/RELATO.md:3402` | `app/chamados/services/disputa_emissao.py:736` e `app/chamados/services/disputa_emissao.py:1194`. **Cruza: não**, para o sítio indicado. `app/docs/BACKLOG.md:2237` |
+| **FERIADO-L097-HERANCA-D1** · `app/docs/BACKLOG.md:2296` | **Dossiê** de mão única. `travada por: nada` para o dossiê. O `!` da v2 já existe e a FERIADO-L097-MOTOR está no ar. A construção cabe ao Opus. `app/docs/PROMPTS.md:3186–3187` `app/docs/BACKLOG.md:2295–2296` `.claude/skills/fila-e-dossie/SKILL.md:31–35` | `app/ponto/motor_calculo_v2.py:2666` e `app/ponto/calculador/regras.py:410–432`. **Cruza: não**. `app/docs/BACKLOG.md:2296` |
+| **SAIDA-NOTURNA-NO-DIA-CERTO** · `app/docs/BACKLOG.md:2540` | **Construtor** para D1–D3, com dossiê pronto e DIA já pousada. `travada por: pre-requisito` se o despacho considerar a árvore inteira da E4B. `logs/SAIDA-NOTURNA-NO-DIA-CERTO/DOSSIE/r.md:1` `app/docs/RELATO.md:131` `app/docs/RELATO.md:404` | `app/chamados/juizes.py:1029`, `app/chamados/services/materializacao.py:1826` e os demais sítios do dossiê. **Cruza: sim** com a árvore `fb2114e3a` da E4B em `app/chamados/juizes.py` e `app/chamados/models.py`. **Série.** `logs/SAIDA-NOTURNA-NO-DIA-CERTO/DOSSIE/r.md:50` `logs/E4B-SCA-25-COBRANCA-INDEVIDA/c42/q.md:1` |
+| **PERGUNTA-DUPLICATA-1110** · `app/docs/BACKLOG.md:2611` | **Construtor** para D8 e os seis REDs, com dossiê pronto. FIO-DUP e E4C-F5-82 pousaram e a lei de mérito foi respondida. `travada por: pre-requisito` pela árvore inteira da E4B. `logs/PERGUNTA-DUPLICATA-1110/PROXIMO.md:2–5` `app/docs/RELATO.md:804` `app/docs/RELATO.md:2013` | `app/chamados/services/fio.py:1554`, `app/chamados/services/fio.py:1592` e `app/chamados/models.py:2882`. **Cruza: sim** com a árvore `fb2114e3a` da E4B em `app/chamados/models.py`. **Série.** `logs/PERGUNTA-DUPLICATA-1110/DOSSIE/r.md:104` `logs/E4B-SCA-25-COBRANCA-INDEVIDA/c42/q.md:1` |
+
+**Confirmei duas aberturas.** A SAIDA e a DUPLICATA passam pelo recorte declarado da *volta* c42, mas ficam em série quando se confere a árvore da obra em voo. Também pulei `FOLGA-TRAB-COMERCIAL-PREVISTO-0`, cuja bateria de escala cruza `b1578ee5d` em `app/ponto/tests/test_inventario_escala.py:327`, `COMPETENCIA-PAGA-UM-JUIZ`, que cruza E4B e REGEN em `fechamento.py`, e `[nome]-NA-IMPRESSAO`, que cruza BECO em `cartorio.py`. Uma terceira e uma quarta abertura sem sobreposição ficam [nao verificado]. `logs/E4B-SCA-25-COBRANCA-INDEVIDA/c42/q.md:1–7` `app/docs/BACKLOG.md:2317` `app/docs/BACKLOG.md:2463` `app/docs/BACKLOG.md:2826` `app/docs/RELATO.md:402` `app/docs/RELATO.md:430`
+
+O diff direto `30ed57d31 22ebe5c66` retornou 169 arquivos. Para atribuir arquivos à EXPIRACAO, usei o delta desde o ancestral comum, que retornou 16 arquivos fora de `app/docs/`, coerente com os 14 limpos e os dois em fusão registrados no RELATO. `app/docs/RELATO.md:401–403`
+
+## 06/12 12:22 · sessao 273396f5ad9f · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code roda a suite e confere o RED e os mutantes | onde: app/ponto/turnos.py:2263
+leis lidas: LEI-AKITA 1, 2, 5, 9, 10 e 11 (`CLAUDE.md:11`), L-111, L-126 e L-128 (`app/docs/LEIS.md:137,147,150`), RED-CERTO (`app/docs/PROMPTS.md:3224–3225,3258,3265`), RAZAO-1 e RAZAO-2 (`app/docs/CORTES.md:658–659`).
+
+Recompus os **16 arquivos**. Apliquei os 14 limpos pelos trechos do anexo e fundi os dois conflitantes. Usei a cópia anterior como fonte dos conteúdos cujos hashes batem com os do anexo, inclusive para recuperar as fixtures raspadas. Em `core/juizes.py` e no censo de vínculos, apliquei os trechos do anexo sobre o conteúdo de `main`, incluindo os registros da RAZAO-DA-SOBRA já presentes. A checagem de escrita encontrou só os 16 arquivos e zero marcadores nos editados. `app/core/juizes.py:221,787,1343`, `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:241,354,407`.
+
+### Resolução por bloco
+
+| Bloco | Lado e motivo |
+|---|---|
+| 1. Janela e carga da presença | **Fusão.** Entraram a janela de três dias, as meias-noites locais e a carga do painel da EXPIRACAO. A janela aceita o dia civil fornecido por `main`. `app/ponto/turnos.py:2209–2242` |
+| 2. `_turno_aberto_calc` | **Fusão.** Ficou o `hoje` obrigatório de `main`. Entraram os limites por instante e o encaminhamento de `presenca`. `app/ponto/turnos.py:2245–2260` |
+| 3. `_turno_aberto_puro`, janela e corte | **Fusão.** O miolo recebe o `hoje` calculado na entrada, usa a janela da EXPIRACAO e conserva o corte estrito `timestamp < ate` da sequência. `app/ponto/turnos.py:2263–2283,2461–2463` |
+| 4. `_turno_aberto_puro`, veredito | **EXPIRACAO sobre o pareamento de `main`.** A ata alimenta um pareamento, que chega a `turno_aberto_vivo`. A saída solta no HF noturno exato encerra apenas a presença. A atribuição histórica conserva `t < hf`. `app/ponto/turnos.py:308,1971–2001,2309–2329` |
+| 5. `turno_aberto_de` | **Fusão.** Ficou o argumento `hoje=` de `main`, usado por `folha_manda`. Entraram a consulta de desligamento e o modo presença. `app/ponto/turnos.py:2332–2351`, `app/relatorios/cartao_pela_celula.py:447–452` |
+| 6. `turnos_abertos_de`, candidatos e células | **EXPIRACAO.** O lote aceita células e batidas fornecidas, conserva a resposta `None` para desligados e agrupa as células por colaborador. `app/ponto/turnos.py:2354,2378–2416` |
+| 7. `turnos_abertos_de`, veredito em lote | **Fusão.** Entraram os limites civis da EXPIRACAO para cargas próprias e fornecidas. Ficaram a porta do vínculo e o repasse de `hoje` ao mesmo miolo usado pela consulta singular. `app/ponto/turnos.py:2424–2451` |
+| Censo de dia em `test_medida_turno_do_par` | **Fusão.** Entrou `janela_do_turno_aberto`, onde ficou a derivação civil. Saiu a entrada do painel, que passou a consultar essa janela. Ficaram as classificações de `main`. `app/core/tests/test_medida_turno_do_par.py:355,397–404,454,466`, `app/core/services/painel_op.py:51–54` |
+
+A pergunta por dia descontada a sobra conserva o juiz de `main`, chamado pela publicação do espelho e pelo fechamento mensal. A pergunta por presença agora passa pelas portas singular e plural da mesma autoridade. `app/ponto/juiz_dia_aberto.py:12–23`, `app/ponto/services/espelho.py:356–360`, `app/ponto/services/fechamento.py:1240–1241`, `app/ponto/turnos.py:2351,2449–2450`.
+
+### Quem mais lê
+
+| Teste | Leitura | [nao verificado]
+|---|---|
+| `test_contract_juiz_expiracao` | Varre a fonte por AST e protege `expiracao_da_aberta` contra cópias da regra de prazo. `app/ponto/tests/test_contract_juiz_expiracao.py:9,164–182` |
+| `test_expiracao_aberta_leitores` | Exercita as portas singular e plural, incluindo lote próprio e fornecido. Cobre o dashboard, o supervisor, a TV, o painel operacional, o situacional e a tela de abertos. Também confere a borda histórica no HF. `app/core/tests/test_expiracao_aberta_leitores.py:45,68,135–169,171–177,194–257,259–280` |
+| `test_medida_turno_do_par` | Lê a árvore por AST e confere a classificação da janela civil e a saída do painel da lista. `app/core/tests/test_medida_turno_do_par.py:466,510–515,652–654` |
+| `test_tempo_aberto_pelo_juiz` | Usa a entrada retornada pela porta singular como referência para o tempo exibido no dashboard. `app/core/tests/test_tempo_aberto_pelo_juiz.py:103–141`, `app/core/views.py:117–133,1147–1148` |
+| RAZAO-DA-SOBRA | O C11 dobra `turno_aberto_de` nos casos de calendário/PDF e exercita, com código real, a carga histórica preservada. O selo do gravado vigia `turnos_abertos_de` como fonte de reapuração nos leitores mensais. A regressão da rescisão observa `hoje` chegando a `_turno_aberto_calc` e `_turno_aberto_puro` e verifica a virada da meia-noite. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:119–166,275,402,429,543`, `app/ponto/tests/test_selo_turnos_abertos_gravados.py:37,48–53,68`, `app/folha/tests/test_rescisao.py:407–444` |
+
+### Verificação e RED-CERTO
+
+- O compilador de `py_compile` passou nos dois arquivos. Executei a lógica do módulo com a escrita interceptada para cumprir a proibição de `.pyc`. Os 62 testes estruturais passaram com `SimpleTestCase` substituído por `unittest.TestCase`. No recorte da RAZAO executado em memória, 57 passaram e dois pararam por falta de `django.template`. A suíte Django e a certificação seguem **[nao verificado]**. `app/ponto/turnos.py:2209`, `app/core/tests/test_medida_turno_do_par.py:652`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:739,749`.
+- **Mutantes observados em memória.** Desligar a guarda de presença deixa a saída solta viva no HF exato. Trocar `< hf` por `<= hf` move para a véspera a entrada histórica no HF. Ignorar o `hoje` injetado inclui a batida após a meia-noite. Reintroduzir uma cópia de `dt_fim_previsto + 4h` derruba o selo AST. Omitir `janela_do_turno_aberto` de `CLASSIFICAR` derruba a catraca. `app/ponto/turnos.py:308,2254,2318–2328`, `app/folha/tests/test_rescisao.py:433–444`, `app/ponto/tests/test_contract_juiz_expiracao.py:164–166`, `app/core/tests/test_medida_turno_do_par.py:466,652–654`.
+- **Mutantes de integração para o Code conferir.** Voltar os leitores ao estoque ou ao pré-filtro de 24/26 h perde a jornada de 27/30 h. Retirar a guarda de desligamento inclui o desligado. Retirar os insumos fornecidos provoca uma segunda carga. Incluir a meia-noite final no lote admite a batida do dia seguinte. Usar a última `E` para exibir o tempo troca a entrada do turno pela marca do intervalo. Remover a entrada futura da carga de exibição ou contá-la como atividade civil derruba o caso do painel. A execução desses mutantes na suíte Django está **[nao verificado]**. `app/core/tests/test_expiracao_aberta_leitores.py:30–80,157–185,239–280`, `app/core/tests/test_tempo_aberto_pelo_juiz.py:103–129`.
 
 ## 06/12 12:05 · sessao dca05ff25894 · PACOTE-0612-1205 · leitura · origem=Code
 
@@ -775,21 +831,4 @@ Hash Git da cópia e resultados de execução dos selos [nao verificado].
 - Casos do novo fluxo: (a) após reprovação e aprovação independente em X, `main` muda outro caminho e o merge volta rc 0 com árvore diferente, (b) edição da `main` em outro trecho do mesmo arquivo produz merge textual limpo, mas B3 barra, (c) o arranjo de (a) em `app/ponto/` preserva rc 3, (d) o PreToolUse grava reprovação mais nova e o merge barra sem novo APROVA. O bypass atual faria (a) passar sem exercer a soltura, por isso parear com (b)/(d). Acrescentar o caso GRADE de reprovação e aprovação independente na mesma árvore. [app/docs/PROMPTS.md:3557](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/app/docs/PROMPTS.md:3557) [app/docs/PROMPTS.md:3569](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/app/docs/PROMPTS.md:3569) [bin/disjuntor.py:2163](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/bin/disjuntor.py:2163) [bin/tests/test_disjuntor.sh:454](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/bin/tests/test_disjuntor.sh:454)
 - Os selos do APROVA-DIFF cobrem digest certo e errado, ausência, obra distinta, recibo por obra, exclusão de `app/docs/`, bytes dos nomes, identidade com cauda e `final/` resolvido. São controles da porta anterior ao B3. [bin/tests/test_wrapper2_lista_fechada.sh:101](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/bin/tests/test_wrapper2_lista_fechada.sh:101) [bin/tests/test_wrapper2_lista_fechada.sh:135](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/bin/tests/test_wrapper2_lista_fechada.sh:135) [bin/tests/test_wrapper2_lista_fechada.sh:176](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/bin/tests/test_wrapper2_lista_fechada.sh:176) [bin/disjuntor.py:2154](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/bin/disjuntor.py:2154)
 
-## 06/12 09:11 · sessao 56bf8594ed03 · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · construtor · origem=Code
-
-C7 entregue na worktree, sem commit. `_data_do_turno` voltou ao `<` e está idêntica à função do `main` local. A saída solta no `hf` noturno exato fecha a presença no singular e no lote, com precisão de microssegundos e sem tolerância. A borda usa os marcos já carregados da escala vigente. [Data do turno](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/ponto/turnos.py:308) · [Presença](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/ponto/turnos.py:2317) [nao verificado]
-
-- **M1–M3** apagam a guarda ou truncam o instante ao minuto ou ao segundo. **M5–M6** desligam a guarda em uma das duas entradas públicas. O teste com batidas persistidas distingue esses casos. [Teste de presença](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/core/tests/test_expiracao_aberta_leitores.py:194) [nao verificado]
-- **M4** restaura `<=` e desloca a entrada exata para a véspera. **M7** fixa `hf=07:00` e deixa aberta a saída do noturno que termina às 05:30. [Teste do histórico](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/core/tests/test_expiracao_aberta_leitores.py:221) · [Teste das 05:30](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/ponto/tests/test_colabs_em_turno_stored.py:192) [nao verificado]
-
-As sondas sem banco distinguiram a c6, a c7 e os mutantes. A suíte Django e o efeito em produção seguem [nao verificado]. O `r.md` reúne os rótulos `--only`, o `MSG` com o censo dos leitores e os achados sobre 07:00:17, 07:03, férias, afastamentos, níveis 8h/13h e polling. [r.md](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:15) [nao verificado]
-
-## 06/12 09:11 · sessao fa10681f6dee · - · - · origem=Ronald (tmux)
-
-Rótulos diretos para `--only` são `relatorios.tests.test_falta_um_significado relatorios.tests.test_fonte_dos_totais_tem_leitor relatorios.tests.test_ramo2_c15_pdf`. Os dependentes diretos abrangem `api chamados colaboradores core escala folha inteligencia ponto relatorios`. A sintaxe e a origem dos rótulos estão em `bin/suite.sh:223-231` e `bin/regua.sh:23`.
-
-A incompatibilidade principal está em `ponto/services/espelho.py:1237,1319-1320`. O PDF da main reaproveita os totais que o espelho publica. O espelho não recebe a indicação de lavratura parcial nem encaminha `hoje` a `folha_manda`. A chamada direta exigida pelo lado UI contradiz `relatorios/tests/test_falta_um_significado.py:163-165` e `core/tests/test_espelho_tela_le_a_folha.py:115-117`. Os testes de posição e relógio já aplicados em `folha/tests/test_rescisao.py:384-410,528-565` precisam ser considerados no bloqueio.
-
-Preliminares em memória passaram 3 testes de porta do PDF e extrato, 14 de C15N e contagem gravada e 3 de catraca sem Django. O c11 terminou com 37 erros na sandbox, com imports ausentes de Django e um dublê de `folha` sem subpacotes. A lavratura parcial teve 4 casos verdes e 2 erros de import ao entrar em consultas preservadas da main. Os testes que exigem banco e a certificação seguem [nao verificado]. [nao verificado]
-
-_10895 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10897 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
