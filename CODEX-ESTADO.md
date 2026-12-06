@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 16:18** · publicado em **06/12/2026 16:21** (UTC-3)
+> Ultima resposta processada: **06/12/2026 16:24** · publicado em **06/12/2026 16:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 16:24 · sessao 1beb5500a590 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: recuperar o critério de inclusão no estoque da competência não exportada na sonda original | onde: app/docs/RELATO.md:3510, app/docs/RELATO.md:3511  
+leis lidas: RESPOSTA-LEI-A-TELA-2411-0050 (`app/docs/CORTES.md:649`), RESPOSTAS-2511-0815 (`app/docs/PROMPTS.md:2940`), A-TELA-V13-DESENHO-2511 (`app/docs/PROMPTS.md:2955`), L-061 e L-088 (`app/docs/LEIS.md:95`, `app/docs/LEIS.md:120`), O217 (`bin/sombra.sh:609`), E2 (`CLAUDE.md:150`).
+
+- **D1** — dia por colaborador cujo texto mostra “Em aberto” e cujo status dispensa decisão. A medição histórica da competência 11 registrou 394. `app/docs/RELATO.md:3681`
+- **D2** — dia por colaborador cujo status pede decisão e cujo texto deixa de mostrar “Em aberto”. A mesma medição registrou 788. O uso de `D2` em `adiar_pela_lampada` trata da releitura do cartório no ensaio v13. Q1 e Q2 tratam, respectivamente, da janela de pareamento e da retenção na folha. `app/docs/RELATO.md:3681`, `app/docs/RELATO.md:3475`, `app/docs/RELATO.md:3674`
+- **Estoque** — não definido em `app/docs/CORTES.md:649`, `app/docs/PROMPTS.md:2940`, `app/docs/RELATO.md:3508` a `app/docs/RELATO.md:3521`, `app/docs/BACKLOG.md:2094` e `app/docs/BACKLOG.md:2239`. O relato da v10 registra `acusadas_antes`, `rejulgadas` e totais por empresa e competência, mas deixa em aberto o critério de entrada dos dias sem par na contagem da competência não exportada. O total 71 pertence ao PAR-RELÂMPAGO. `app/docs/RELATO.md:3510`, `app/docs/RELATO.md:3511`, `app/docs/PROMPTS.md:2940`
+
+Os dossiês de `logs/A-TELA-DO-DIA-LE-UM-JUIZ/` e `logs/A-TELA-DO-DIA/` estavam ausentes da cópia. O critério usado pela sonda original e a régua citada em `final_c3/r.md:8` ficam [nao verificado]. A entrega do bloco Python depende da recuperação desse critério de estoque. `app/docs/RELATO.md:3511`, `app/docs/RELATO.md:3681`, `app/docs/RELATO.md:504`
+
+O bloqueio anterior do lançador está resolvido. `--rodar` é a porta da sonda, `lavra_de_prod` lê o snapshot em produção e o importa no banco lateral, e o despacho prevê a medida em `atomic` com `raise`. O método real `_hash_dos_fechamentos` começa na linha 54 da cópia. D1, D2, estoque e igualdade dos hashes entre main e c4 [nao verificado]. `bin/sombra.sh:136`, `bin/sombra.sh:157`, `bin/sombra.sh:609`, `app/config/settings/sombra.py:47`, `app/docs/RELATO.md:507`, `app/ponto/management/commands/lavrar_dias_pagos.py:54`
 
 ## 06/12 16:18 · sessao 0d6938a0c18f · ATELA-PERGUNTA-PROPRIA-SEM-PAR · leitura · origem=Code
 
@@ -1424,202 +1437,4 @@ Refiz o cruzamento com o perímetro resultante do censo deste hash, usando os de
 - **Instante e chave paralela.** L-085 não responde porque atribui a jornada ao dia de início, sem definir a chave da ata. L-061 não responde porque define de onde o consumidor lê. INSTANTE-NA-FONTE, o corte A e a ordem da CADEIA respondem pelo escopo. `app/docs/LEIS.md:95,117` · `app/docs/PROMPTS.md:2184,2227` · `app/docs/BACKLOG.md:2082,2768`
 - **Nome dos métodos, instrumentação e encaixe da cópia sintética.** L-123 não responde porque exige um padrão conhecido para a cura. CORTE-TIPO-SOMA e o desenho já fixam esse padrão e a obrigação de passar pelo escritor. As assinaturas e a integração são definição técnica de PARADA 5. O DIFF desta árvore e os dois selos da implementação futura estão **[nao verificado]**. `app/docs/LEIS.md:144` · `app/docs/PROMPTS.md:2577,2929,3028` · `app/docs/RELATO.md:3442`
 
-## 06/12 14:38 · sessao 276a7bc21dbe · REMEDE-BECOS-0612 · leitura · origem=Code
-
-RESUMO: bloqueia 2 | proximo: ajustar os marcadores do BECOS e repetir 11 e 12 na mesma sombra carimbada | onde: logs/REMEDE-BECOS-0612/c11/sombra.out:3, logs/REMEDE-BECOS-0612/c12/sombra.out:3  
-leis lidas: LEI-AKITA 2, 8 e 9 (`CLAUDE.md:14`, `CLAUDE.md:29`, `CLAUDE.md:31`), L-033 e L-077 (`app/docs/LEIS.md:81`, `app/docs/LEIS.md:104`).
-
-As duas competências abortaram com `rc=1` antes das linhas nominais. Na árvore do hash pedido, a guarda de `template_marcado()` espera uma ocorrência de cada trecho. A resposta do modal agora usa `resposta.resposta_colab`, o formulário de conferência começa com `method="post" action=`, e a resposta do cartão local agora usa `resposta.resposta_display`. Conferi por leitura que cada um dos três trechos atuais ocorre uma vez. A repetição após esse ajuste e a comparação caso a caso seguem [nao verificado]. `logs/REMEDE-BECOS-0612/c11/r.rc:1`, `logs/REMEDE-BECOS-0612/c12/r.rc:1`, `logs/INVENTARIO/BECOS/becos.py:235`, `logs/INVENTARIO/BECOS/becos.py:248`, `app/templates/chamados/partials/modal_fio.html:176`, `app/templates/chamados/partials/modal_fio.html:222`, `app/templates/chamados/partials/_pergunta_card.html:36`.
-
-| Competência e empresa | a | b | c | d | e | e retido pelo fechamento | e retido na retratação | f | Fonte |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 11, emp2, 28/11 | 93 | 339 | 2 | 494 | 0 | 40 | 14 | 6 | `logs/INVENTARIO/BECOS/sombra2.out:3`, `:97`, `:437`, `:440`, `:935`, `:936`, `:977`, `:992` |
-| 11, emp3, 28/11 | 10 | 69 | 1 | 82 | 0 | 8 | 4 | 0 | `logs/INVENTARIO/BECOS/sombra2.out:999`, `:1010`, `:1080`, `:1082`, `:1165`, `:1166`, `:1175`, `:1180` |
-| 11, emp4, 28/11 | 0 | 1 | 0 | 3 | 0 | 0 | 0 | 0 | `logs/INVENTARIO/BECOS/sombra2.out:1181`, `:1182`, `:1184`, `:1185`, `:1189`, `:1190`, `:1191`, `:1192` |
-| 11 e 12 parcial, emp2/3/4, 06/12 | — | — | — | — | — | — | — | — | [nao verificado]. As duas execuções abortaram. `logs/REMEDE-BECOS-0612/c11/sombra.out:3`, `logs/REMEDE-BECOS-0612/c12/sombra.out:3` |
-
-## 1. Tela e autoridade
-
-- **`/ponto/fechamento/?empresa=<pk>&mes=<mes>&ano=2026`** chama `ponto.views.fechamento_mensal`. A view lê `universo_da_competencia`, carrega os `FechamentoMensal` e chama `montar_resumos`. Renderiza `ponto/fechamento.html`, que inclui `_fech_linha.html` na coluna **Prontidao**. `/ponto/fechamento/linhas/` usa o mesmo construtor e a mesma parcial de linha. `app/config/urls.py:29`, `app/ponto/urls.py:28`, `app/ponto/urls.py:29`, `app/ponto/views.py:1125`, `app/ponto/views.py:1145`, `app/ponto/views.py:1167`, `app/ponto/views.py:1183`, `app/ponto/views.py:1211`, `app/ponto/views.py:1115`, `app/templates/ponto/fechamento.html:255`, `app/templates/ponto/fechamento.html:268`, `app/templates/ponto/_fech_lote.html:8`.
-- **Percentual e tique.** `montar_resumos` chama `folha.export.prontidao` para o percentual mensal. Essa função lê o previsto gravado ou a grade de `grade_do_fechamento`, que lê `CelulaDia` e sua ata. O tique vem de `classificar_export`, via `_folha_do_juiz`. Se `pront.cego`, a coluna exibe `sem vigencia` e o ramo do tique e da pílula fica oculto. `app/core/juizes.py:338`, `app/ponto/services/fechamento_lista.py:77`, `app/ponto/services/fechamento_lista.py:89`, `app/ponto/services/fechamento_lista.py:104`, `app/folha/export.py:1147`, `app/folha/export.py:1167`, `app/folha/export.py:1217`, `app/folha/export.py:329`, `app/templates/ponto/_fech_linha.html:5`.
-- **Pendência por dia.** A coluna mostra um resultado por colaborador e competência. Para atribuir `furo_espelho` ao dia, a cadeia é `classificar_export` → `motivos_retencao_espelho` → **`motivos_retencao_celula`** → `_dias_sem_decisao`. A própria função devolve data e motivo com `com_dias=True`. Ela lê o veredito lavrado da `CelulaDia`, as condições de dia sem decisão e as isenções, incluindo a L-033. O escritor de veredito, protestos e ata é `lavrar_veredito`. `app/folha/export.py:1084`, `app/folha/export.py:1435`, `app/folha/export.py:1298`, `app/folha/export.py:1326`, `app/folha/export.py:1364`, `app/folha/export.py:1415`, `app/ponto/portas/celula.py:1132`.
-- **Bloqueio de aprovação.** O botão e o contador `Sem ancora` leem `travas_aprovacao` via `trava_do_grupo`. O badge `Pendente` da coluna **Status** vem do estado do fechamento mensal. O painel lateral `/ponto/fechamento/painel/` lê `fechamento_lido`, justificativas e ausências. `app/folha/export.py:934`, `app/ponto/views.py:44`, `app/ponto/views.py:1200`, `app/templates/ponto/_fech_linha.html:52`, `app/ponto/urls.py:30`, `app/ponto/views.py:1020`, `app/ponto/views.py:1036`.
-
-## 2. O que cada família implica na tela
-
-| Família | O que o BECOS mede | O que o fechamento conta no mesmo colab/dia |
-|---|---|---|
-| **a** | Dia que retém por `furo_espelho`, sem chamado vivo de alcance e sem pergunta viva visível nas superfícies consultadas. `logs/INVENTARIO/BECOS/becos.py:385`, `:398`, `:413` | **Sim, no retentor diário.** O BECOS parte do mesmo `classificar_export` e do mesmo `motivos_retencao_celula`. Na coluna, a retenção aparece agregada em `espelho` quando o ramo da folha é visível. `app/folha/fora_da_folha.py:124`, `:150`, `:163`, `app/templates/ponto/_fech_linha.html:5`. |
-| **b** | Pergunta viva sem chamado vivo no destino nem no contêiner. `logs/INVENTARIO/BECOS/becos.py:568`, `:573`, `:580` | **Só conta se o retentor devolver aquele dia.** A ausência de chamado vivo não é entrada do retentor. `app/folha/export.py:1390`, `:1415`. |
-| **c** | Pergunta respondida e viva que segura o fecho do chamado, com par visível para o gestor e sem ação disponível no recorte da sonda. `logs/INVENTARIO/BECOS/becos.py:433`, `:449`, `:461` | **Só conta se o retentor devolver aquele dia.** A guarda do fecho do chamado e as ações do gestor são independentes da retenção de folha. `app/folha/export.py:1084`, `:1415`. |
-| **d** | Pergunta viva com âncora terminal. Pode coincidir com **b**. `logs/INVENTARIO/BECOS/becos.py:568`, `:579` | **Só conta se o retentor devolver aquele dia.** A âncora terminal, por si, não decide o veredito lavrado da célula. `app/folha/export.py:1424`. |
-| **e**, incluindo os dois subgrupos | Chamado vivo de premissa morta, sem evento pendente para o colaborador. A sonda passa por `retencao_da_retratacao` e `reconciliaria()` para classificar o caso. `logs/INVENTARIO/BECOS/becos.py:487`, `:496` | **Só conta se houver retenção própria daquele dia.** `e_retido_pelo_fechamento` é o nome dado pela sonda a `reconciliaria=False`. A trava da tela vem de `classificar_export`. `logs/INVENTARIO/BECOS/becos.py:499`, `app/folha/export.py:934`, `:1415`. |
-| **f** | Linha do último `RetratoFolha` gravado com dono `sem_acao_disponivel` ou `sem_leitura_sistema`. O `dd/mm` impresso é a menor data de `datas`. `logs/INVENTARIO/BECOS/becos.py:521`, `:533` | **Depende da leitura atual de cada data.** O retrato guarda datas de `furo_espelho` ou de `ferias_com_batida`. A coluna lê a classificação atual, e o dono gravado no retrato não decide sua pílula. `app/folha/retrato_folha.py:1231`, `:1240`, `app/ponto/services/fechamento_lista.py:77`, `:104`. |
-
-## 3. Bloco `tela.py` para o `r.md`
-
-A sonda imprime uma projeção por data da coluna mensal. `pronto` registra o tique do TXT. `pendencia` registra um motivo atribuído ao dia pela autoridade. `bloqueado` registra um motivo mensal, e `trava_lote=` registra a primeira trava do lote para fechamento aberto. Em `sem_vigencia`, `retentor=` indica retenção diária presente por trás da pílula oculta. Os totais contam linhas nominais de toda a janela da empresa, inclusive na competência 12 parcial, como no recorte do BECOS. `app/templates/ponto/_fech_linha.html:5`, `app/folha/export.py:995`, `app/folha/export.py:1308`, `app/ponto/views.py:1200`, `logs/INVENTARIO/BECOS/becos.py:549`.
-
-O bloco destina-se a `bash bin/sonda_leitura.sh --sombra tela.py`. Nesta sessão consultei os recibos existentes. O envelope regrava o env-file, aplica comandos de catálogo, cria um temporário e acrescenta a trilha, ações vedadas para esta sessão. Execução Django do bloco [nao verificado]. `bin/sonda_leitura.sh:94`, `:126`, `:140`, `:157`, `:216`, `:239`, `:248`.
-
-```python
-import logging
-import sys
-from datetime import timedelta
-
-sys.dont_write_bytecode = True
-
-
-def parar(arquivo, linha, motivo):
-    _, separador, relativo = arquivo.rpartition("/app/")
-    fonte = "app/" + relativo if separador else arquivo.rsplit("/", 1)[-1]
-    print(f"TELA|ABORTOU|{fonte}:{linha}|{motivo}", flush=True)
-    raise SystemExit(1) from None
-
-
-class FalhasSemDados:
-    def __enter__(self):
-        self.anterior = logging.getLogRecordFactory()
-
-        def fabrica(*args, **kwargs):
-            registro = self.anterior(*args, **kwargs)
-            arg = registro.args if isinstance(registro.args, tuple) else ()
-            sinal = (registro.name, arg[0] if arg else None)
-            if sinal != ("chamados.materializacao", "tipo_marco_divergente") and (
-                registro.levelno >= logging.ERROR
-                or (registro.exc_info and registro.exc_info[0])
-            ):
-                parar(registro.pathname, registro.lineno, "erro_do_leitor")
-            registro.msg, registro.args = "", ()
-            registro.levelno = logging.NOTSET - 1
-            return registro
-
-        logging.setLogRecordFactory(fabrica)
-
-    def __exit__(self, tipo, erro, quadro):
-        logging.setLogRecordFactory(self.anterior)
-        if tipo is None or (tipo is SystemExit and erro.code == 1):
-            return False
-        while quadro.tb_next is not None:
-            quadro = quadro.tb_next
-        parar(quadro.tb_frame.f_code.co_filename, quadro.tb_lineno, tipo.__name__)
-
-
-def estado_da_coluna(pront, folha, motivo_dia):
-    # Projecao dos retornos em ponto/_fech_linha.html:5-26.
-    if pront is None:
-        return "sem_calculo", "sem_fechamento"
-    if pront["cego"]:
-        motivo = pront["motivo"]
-        if motivo_dia:
-            motivo += ",retentor=" + motivo_dia
-        return "sem_vigencia", motivo
-    if folha["entra"] is True:
-        return "pronto", "entra_txt"
-    if folha["entra"] is None:
-        return "nao_medido", folha["motivo"]
-    if motivo_dia:
-        return "pendencia", motivo_dia
-    if folha["motivo_juiz"] == "furo_espelho":
-        return "sem_pendencia_diaria", "mensal=furo_espelho"
-    return "bloqueado", "mensal=" + folha["motivo_juiz"]
-
-
-with FalhasSemDados():
-    from django.conf import settings
-    from django.db import connection
-    from django_tenants.utils import schema_context
-
-    from colaboradores.models import Empresa
-    from folha.export import dias_ferias_com_batida, janela_competencia, motivos_retencao_celula
-    from ponto.models import FechamentoMensal
-    from ponto.services.fechamento import universo_da_competencia
-    from ponto.services.fechamento_lista import montar_resumos
-    from ponto.views import trava_do_grupo
-
-    if getattr(settings, "HASNER_SOMBRA", False) is not True:
-        parar("/app/config/settings/sombra.py", 60, "HASNER_SOMBRA_ausente")
-    db = connection.settings_dict
-    if (db["NAME"], db["HOST"], db["USER"]) != ("sombra", "sombra_db", "leitor"):
-        parar("sonda_leitura.sh", 94, "conexao_fora_da_sombra_leitor")
-    if connection.in_atomic_block or not connection.get_autocommit():
-        parar("sonda_leitura.sh", 239, "sonda_exige_transacao_propria")
-
-    ano = 2026
-    saida = []
-    total = 0
-    with schema_context("juliani"):
-        connection.set_autocommit(False)
-        try:
-            with connection.cursor() as cursor:
-                cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-                cursor.execute(
-                    "SELECT current_database(), current_user, current_schema(), "
-                    "current_setting('transaction_read_only'), "
-                    "current_setting('transaction_isolation')"
-                )
-                if cursor.fetchone() != ("sombra", "leitor", "juliani", "on", "repeatable read"):
-                    parar("sonda_leitura.sh", 239, "banco_role_schema_ou_transacao_incorretos")
-
-            for mes in (11, 12):
-                for emp in (2, 3, 4):
-                    empresa = Empresa.objects.get(pk=emp)
-                    ini, fim = janela_competencia(empresa, mes, ano)
-                    qs = universo_da_competencia(mes, ano, emp)
-                    fechs = FechamentoMensal.objects.filter(
-                        mes=mes, ano=ano, colaborador__in=qs
-                    ).select_related("colaborador", "colaborador__posto",
-                                     "colaborador__empresa", "aprovado_por")
-                    resumos, _ = montar_resumos(
-                        qs, {f.colaborador_id: f for f in fechs}, mes, ano, emp
-                    )
-                    ferias = dias_ferias_com_batida(
-                        empresa, mes, ano,
-                        [r["colaborador"] for r in resumos
-                         if (r["folha"] or {}).get("motivo_juiz") == "ferias_com_batida"],
-                    )
-                    n = 0
-                    for r in sorted(resumos, key=lambda resumo: resumo["colaborador"].pk):
-                        colab, fech, pront, folha = (
-                            r["colaborador"], r["fechamento"], r["pront"], r["folha"] or {}
-                        )
-                        dias = {}
-                        if folha.get("motivo_juiz") == "furo_espelho":
-                            _, retidos = motivos_retencao_celula(colab, ini, fim, com_dias=True)
-                            dias = {item["data"]: item["motivo"] for item in retidos}
-                        elif folha.get("motivo_juiz") == "ferias_com_batida":
-                            dias = {dia: "ferias_com_batida" for dia in ferias[colab.pk]}
-
-                        trava = (
-                            trava_do_grupo(r["travas"]) if fech and fech.status == "aberto"
-                            else None
-                        )
-                        for delta in range((fim - ini).days + 1):
-                            dia = ini + timedelta(days=delta)
-                            estado, motivo = estado_da_coluna(pront, folha, dias.get(dia))
-                            if pront is not None and not pront["cego"]:
-                                motivo += f",pct={pront['pct']}"
-                            if trava:
-                                motivo += f",trava_lote={trava}"
-                            saida.append(
-                                f"TELA|{mes}|emp={emp}|col{colab.pk}|{dia:%d/%m}|{estado}|{motivo}"
-                            )
-                            n += 1
-                    saida.append(f"TELA|{mes}|emp={emp}|total={n}")
-                    total += n
-        finally:
-            connection.rollback()
-            connection.set_autocommit(True)
-
-    for linha in saida:
-        print(linha)
-    print(f"TELA|FIM|{total} linhas")
-```
-
-## 4. Cruzamento e critério de divergência
-
-1. **Valide os recibos antes do cruzamento.** Exija `rc=0`, `BECO|FIM|…` para cada competência e `TELA|FIM|…` para a sonda da tela. Leia a competência do diretório `c11` ou `c12`, pois a linha nominal `BECO` omite o mês da competência. Faça a junção pela chave `(competência, empresa, colab_pk, dd/mm)`. Preserve família e referência de cada BECO, pois a mesma chave pode ter várias perguntas ou famílias. Em **c**, `total` conta referências distintas. `logs/REMEDE-BECOS-0612/c11/becos.py:134`, `logs/REMEDE-BECOS-0612/c12/becos.py:134`, `logs/INVENTARIO/BECOS/becos.py:652`, `:655`, `:662`, `:679`.
-2. **Para f, abra `datas` e cruze cada data.** Use `dias_sem_porta` e `dias_sem_leitura` para identificar o que o retrato afirmou sobre cada dia. Trate `datas=null`, dia `-`, `NAO_MEDIDA` e chave ausente na tela como [nao verificado] para a comparação diária até esclarecer a cobertura. Confira `lavrado_em` e o motivo gravado antes de atribuir uma diferença à tela. Para férias, a autoridade distingue dia civil da batida e dia do turno. `logs/INVENTARIO/BECOS/becos.py:515`, `:521`, `:539`, `:649`, `:667`, `app/folha/retrato_folha.py:1240`, `app/folha/export.py:478`, `:995`.
-3. **Conte divergência quando as duas leituras respondem à mesma pergunta sobre a mesma data e discordam.** Em **a**, a sonda afirma retenção diária e fornece o motivo. Compare com `pendencia` e seu código. `sem_vigencia` com `retentor=` igual comprova retenção com pílula oculta, uma divergência de exibição. Um motivo mensal em outro dia, percentual abaixo de 100 ou `trava_lote=` sozinho não prova pendência naquela data. Em **b/c/d/e**, a coexistência ou ausência de pendência mede sobreposição. Em **f**, uma mudança desde a lavra pede confronto com o motivo do retrato antes de virar divergência da tela. Cada divergência confirmada vai para a fatia 3 de `BECO-FIO-FECHADO-CELULA-ABERTA`, com as duas linhas e suas fontes. `logs/INVENTARIO/BECOS/becos.py:422`, `:495`, `:568`, `app/templates/ponto/_fech_linha.html:5`, `app/folha/export.py:1308`, `logs/REMEDE-BECOS-0612/aval_remede_becos_0612_1435.txt:1`.
-
-_10960 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10961 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
