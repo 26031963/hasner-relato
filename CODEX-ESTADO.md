@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 00:37** · publicado em **06/12/2026 00:39** (UTC-3)
+> Ultima resposta processada: **06/12/2026 00:48** · publicado em **06/12/2026 00:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 00:48 · sessao eaf170ff9502 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+C28 implementada na cópia. A regen sem recálculo julga a folga reescrita antes de publicar o evento. O dia passado além do fim do vínculo também recebe o carimbo de reescrita. A regen chama o cartório existente, que lavra por `CelulaDia.lavrar_veredito`. O reconciliador lê a lavra, e `pode_executar_csf` responde somente se o sistema pode executar o CSF. Juízes novos = 0. `app/ponto/portas/celula.py:285`, `:321`, `:411`, `app/ponto/services/cartorio.py:1955`, `app/chamados/reconciliador.py:1638`, `app/ponto/supra_juiz.py:724`.
+
+**RED-CERTO.** Em `5710be966`, `Ran 2 tests / FAILED (failures=2)`. O cadastro manteve `julgada_em` às 13:59 após reescrever às 14:00, e o consumidor despachou uma vez com `forcar=True`. O subcaso acrescentado depois também caiu no HEAD por falta de carimbo além do fim do vínculo. Na cópia curada, `Ran 2 tests / OK`. `app/ponto/tests/test_e4b_c5_sem_banco.py:416`, `:1186`, `:1237`.
+
+**Mutantes.** `TOTAL: 47/47 mortos`. Recolocar o despacho no reconciliador quebra a asserção de zero chamadas. Suprimir o julgamento na regen deixa `julgada_em` antigo. Suprimir o carimbo além do fim do vínculo quebra o subcaso de borda. `app/chamados/tests/e4b_c7_mutantes.py:90`, `:99`, `:105`.
+
+**Selos atualizados.** O cadastro exige lavra e trilha antes do consumo, retenção enquanto a guarda impede e uma única retratação após a liberação. O consumidor isolado exige zero despacho e zero CSF sem lavra. O teste dos três chamadores também exige recusa para `furo/cartorio` sem lavra de CSF. O E2 ORM passou a exigir lavra e trilha antes do consumo, mantendo a transição única e os outros chamados vivos. As fixtures E4B e OS6 carregam o consumidor atual, com as asserções de OS6 preservadas. `app/ponto/tests/test_e4b_c5_sem_banco.py:224`, `:416`, `:1189`, `:1426`, `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:271`, `app/ponto/tests/test_os6_turno_aberto_saida.py:337`.
+
+**Execução na wt.** E4B, OS6 e regressões de cadastro e reversão em memória deram `Ran 135 tests / OK`. A tentativa direta de E2, O168, outbox e executor deu `Ran 4 tests / FAILED (errors=4)` na importação do Django. Isoladamente, a catraca AST do O168 deu `Ran 4 tests / OK`, a do outbox deu `Ran 2 tests / OK` e o executor com dublês deu `Ran 7 tests / OK`. A suíte Django e a certificação seguem [nao verificado]. [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:20) [nao verificado]
+
+O commit ficou pendente pela vedação expressa de `git commit` e de escrita em `.git` no brief. A linha `LEI-AKITA` está no [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:28), fora do índice. [nao verificado]
+
+## 06/12 00:46 · sessao 79772fd3d868 · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
+
+Adaptei os consumidores à tupla de cinco campos. O render continua enviando o prazo Unix no quarto argumento de `bin/encadeado.sh`. O censo com arquivo e linha, os comandos e a mensagem `LEI-AKITA` estão em `app/r.md`, fora do índice. [Orçamento da corrente](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/config/orcamento_cron.py:39) · [Render](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/core/management/commands/crons.py:47) · [r.md](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/r.md:1)
+
+O teste `test_MORDE_corrente_sem_teto_s_na_grade_nem_na_tupla` rodou via `unittest` no host. Em `5bdd3f182`, falhou por duas asserções, com 16 entradas contendo `teto_s` e 16 tuplas de seis campos. Na c9, passou. Na cópia temporária, recolocar `teto_s=900` no `ENC` de `apurar_furos_diarios` derrubou o subteste da grade. Inserir `900` na quarta posição de `corrente()` derrubou o subteste da tupla. [Teste](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/chamados/tests/test_contract_crons.py:153) · [Comandos e log do RED](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/cron-c9-red.txt:1)
+
+- **Host** — `TMPDIR="$PWD/bin" PYTHONDONTWRITEBYTECODE=1 bash bin/tests/test_furo_encadeado_ao_cartorio.sh` passou com rc 0 nos três cenários, incluindo o alarme em 1.550 s. [Log do host](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/cron-c9-host.txt:1)
+- **Django [nao verificado]** — `bin/suite.sh` aceitou o recorte em `--seco`. A execução com `-k` segue para a VM e usa Docker em rede. A conferência do RED, dos mutantes e da suite fica com o Code e o opus verificador. [Comando completo](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/r.md:25) · [Log do modo seco](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/cron-c9-suite.txt:1) · [Executor](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/bin/suite.sh:890)
 
 ## 06/12 00:37 · sessao e8008297dd08 · BECO-FIO-FECHADO-CELULA-ABERTA · construtor · origem=Code
 
@@ -385,25 +408,4 @@ Por colaborador, guardar em `logs/` **antes do apply** a identidade (`Fechamento
 
 A entrega foi somente leitura, aqui na conversa. Nenhum arquivo foi criado, editado ou apagado. [nao verificado]
 
-## 05/12 23:12 · sessao 9b941914c9e4 · INVENTARIO-GERADOR · construtor · origem=Code
-
-A c17 acrescenta dois testes. A c16 já aplicava as duas regras, então o validador foi mantido. [Evidência](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c17_evidencia.txt:9) [nao verificado]
-
-- **M6** tornou `art.` opcional. O teste falhou porque o gerador aceitou `clt: 66`. [Teste](/home/ronald/wt-codex-inventario-gerador-211854/bin/tests/test_grade_fonte_em_dados.py:820) · [RED](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c17_evidencia.txt:16) [nao verificado]
-- **M7** deu ao gerador uma cópia do validador com regex próprio. O teste falhou na identidade da função. Na execução sem mutação, o teste também confirmou que gerador e censo chamam o validador da bateria. [Teste](/home/ronald/wt-codex-inventario-gerador-211854/bin/tests/test_grade_fonte_em_dados.py:825) · [RED](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c17_evidencia.txt:40) [nao verificado]
-
-Os **124 testes** dos dois módulos passaram, incluindo os dois novos. Certificação pelo Code e pelo opus [nao verificado]. [Regressão](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c17_evidencia.txt:77) [nao verificado]
-
-O commit ficou bloqueado pela proibição de commit e de escrita em `.git` no brief. [Relato](/home/ronald/wt-codex-inventario-gerador-211854/app/r.md:8) [nao verificado]
-
-## 05/12 23:02 · sessao d16918ac8345 · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · construtor · origem=Code
-
-A c2 passou em **16 testes isolados**, com dublês de ORM e fuso. Os mutantes (a) e (c) falharam em memória pelas asserções esperadas. A suíte Django e os dados de produção ficam [nao verificado]. A certificação cabe ao Code e a verificação final ao opus. [Evidência da execução](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/red_c2_evidencia.txt:4) [nao verificado]
-
-- **Mutante (a).** Troquei a chamada ao juiz por `agora - margem > fim`, usando apelidos para `janela_turno_de` e `timedelta`. `test_ninguem_recalcula_o_prazo_da_aberta` apontou o leitor mutado. O novo teste da guarda também falhou nos três subcasos ao reinstalar a versão da c1, que só reconhecia soma. [Guarda AST](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/ponto/tests/test_contract_juiz_expiracao.py:164) [nao verificado]
-- **Mutante (c).** Troquei `data_turno` pela data de `agora` na consulta do vínculo. `test_noturno_sem_fim_gravado_conserva_o_vinculo_da_vespera_ate_o_prazo` falhou porque a candidata já havia sumido às 11h de 30/10. Na c2, ela ainda conta às 11h e sai às 11h00min01s. [Teste noturno](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/ponto/tests/test_colabs_em_turno_stored.py:127) [nao verificado]
-- **Semselo5.** O teste passou com o sítio legado presente no censo e falhou ao suprimir, separadamente, a detecção de sítios novos e a de entradas velhas. A checagem da árvore foi renomeada como guarda estrutural e acusou a exceção antiga recolocada em `ABERTO`. [Evidência do semselo5](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/red_c2_evidencia.txt:20) [nao verificado]
-
-[R.md](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:1) · [Evidência RED-CERTO](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/red_c2_evidencia.txt:8)
-
-_10810 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10812 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
