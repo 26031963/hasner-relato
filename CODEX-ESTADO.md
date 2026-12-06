@@ -1,7 +1,122 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 18:43** · publicado em **06/12/2026 18:43** (UTC-3)
+> Ultima resposta processada: **06/12/2026 18:44** · publicado em **06/12/2026 18:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 18:44 · sessao bb28b7eebb56 · MOTOR-LE-O-TURNO · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: levar :2691 ao Code como PAREI ! e encaminhar os 13 sítios cobertos à fatia 1 PAR | onde: app/ponto/motor_calculo_v2.py:2691
+
+## Aval de motor
+
+O aval está na linha **MOTOR-LE-O-TURNO**. Na cópia, `BACKLOG.md:2447` é `COMBOIO-1911-D` e `DP-LOTE-SEM-TRAVA` está em `:2448`. A trava é literal: “ponto/motor_calculo_v2.py: so com aval explicito do Ronald.” `app/docs/BACKLOG.md:2447`, `app/docs/BACKLOG.md:2448`, `app/docs/BACKLOG.md:2490`, `CLAUDE.md:119`.
+
+Trechos literais do aval registrado no `BACKLOG.md`:
+
+> “padrao=juiz unico; aval motor so ESTE escopo”
+>
+> “motor e DiaPago leem par e dia SO de core/juizes.py::turnos_do_colab.”
+>
+> “FATIA 1 PAR: MOTOR-PASSA-O-TURNO-A-VOLTA (573), col882 TURNO-ABERTO-DIA-CHEIO, JUIZ-DO-PAR-DUAS-ENTRADAS.”
+>
+> “RED casos pela regra antes; DIFF 10+11 por dono; exportada so Pauta DP; col865 com o DP.”
+
+`app/docs/BACKLOG.md:2490`. O `PROMPTS.md` registra o mesmo aval em 07/11 às 08:15. No código, `core/juizes.py` aponta `ponto/turnos.py::turnos_do_colab` como autoridade da pertença da batida. `app/docs/PROMPTS.md:1941`, `app/core/juizes.py:216`.
+
+Apliquei o aval à **leitura do par e do dia julgados**. A ordem das 18:45 põe na fatia 1 os sítios do anexo que passam nessa conferência, inclusive leitores de dia. A volta do intervalo já está nomeada na fatia 1, a pontualidade foi remetida à obra e o dia do par tem complemento próprio. A linha `MOTOR-LE-O-TURNO-INSTRUMENTO` registra a medição por AST. `app/docs/PROMPTS.md:3606`, `app/docs/BACKLOG.md:945`, `app/docs/PROMPTS.md:3160`, `app/docs/PROMPTS.md:2928`, `app/docs/BACKLOG.md:2100`, `app/docs/BACKLOG.md:2491`.
+
+O `RELATO-ARQUIVO.md` registra a colheita do `DOSSIE` e a localização do `PROXIMO.md`. O conteúdo desses dois arquivos e do original `logs/motor_turno/aval.txt`, a identidade Git da cópia e os efeitos em produção ficam [nao verificado]. `app/docs/RELATO-ARQUIVO.md:58620`, `app/docs/PROMPTS.md:1941`.
+
+## Conferência dos 14 sítios
+
+**Feriado** na última coluna significa arquivo em comum no escopo registrado de `FERIADO-L097-HERANCA-D1`, preservada em voo pela ordem das 18:45. O relato registra a etapa em curso como prova e frota, com **diff de produção zero**. Edição concorrente do motor nessa etapa [nao verificado]. `app/docs/BACKLOG.md:2299`, `app/docs/PROMPTS.md:3606`, `app/docs/RELATO.md:646`, `app/docs/RELATO.md:659`.
+
+| Sítio e função | O que muda | Cabe no aval? | Arquivo comum com outra obra em voo? |
+|---|---|---|---|
+| `app/ponto/motor_calculo_v2.py:626` `_periodos_pelo_marco` | Escolher as células de ata pelo dia atribuído às marcas apuráveis. `periodos_do_dia` segue lendo a ata da célula escolhida. `:645`, `:659`, `:664`. | **SIM** — “motor e DiaPago leem par e dia SO de core/juizes.py::turnos_do_colab.” `app/docs/BACKLOG.md:2490`. | Feriado. |
+| `app/ponto/motor_calculo_v2.py:734` `_periodos_pelo_marco` | Na substituição pela ata, retirar os pares do dia julgado. No mensal, tratar a chave ausente pelo julgamento do par. O caminho avulso tem degradação civil documentada. `:727`, `:730`, `:2594`. | **SIM** — “motor e DiaPago leem par e dia SO de core/juizes.py::turnos_do_colab.” Há antecedente explícito para o filtro de períodos. `app/docs/BACKLOG.md:2490`, `app/docs/BACKLOG.md:1882`. | Feriado. |
+| `app/ponto/motor_calculo_v2.py:735` `_periodos_pelo_marco` | Retirar os intervalos pela mesma atribuição usada para os pares substituídos pela ata. `:730`, `:734`, `:735`. | **SIM** — “motor e DiaPago leem par e dia SO de core/juizes.py::turnos_do_colab.” O antecedente nomeia também o filtro de intervalos. `app/docs/BACKLOG.md:2490`, `app/docs/BACKLOG.md:1882`. | Feriado. |
+| `app/ponto/motor_calculo_v2.py:1054` `MotorBase._dia_do_turno_do_par` | Entregar o dia julgado da entrada crua à janela de HE quando faltar a chave no mensal. O **SIM** cobre essa integração; o cálculo genuinamente avulso tem degradação civil declarada. `:1043`, `:1047`, `:1719`. | **SIM** — “dia do par = juiz do turno (L-085)”. O corte da janela tem escopo próprio: “so na ancora da janela de HE”. `app/docs/PROMPTS.md:2928`, `app/docs/CORTES.md:653`. | Feriado. O auxiliar também serve ao feriado no avulso. `app/ponto/motor_calculo_v2.py:3105`, `app/ponto/motor_calculo_v2.py:3559`. |
+| `app/ponto/motor_calculo_v2.py:1399` `MotorBase._previsto_do_dia` | Passar o dia julgado aos chamadores de período que hoje entregam um instante; usar esse dia na consulta do previsto e do piso de intrajornada. `:1425`, `:2078`, `:3076`, `:3146`. | **SIM** — “motor e DiaPago leem par e dia SO de core/juizes.py::turnos_do_colab.” A mudança coberta é a chave da consulta. `app/docs/BACKLOG.md:2490`, `CLAUDE.md:125`. | Feriado. |
+| `app/ponto/motor_calculo_v2.py:1485` `MotorBase._intervalo_descontado_no_dia` | Consultar, pelo dia julgado, quanto intervalo o previsto daquele período já deduziu. `:1499`, `:2056`, `:3151`, `:3578`. | **SIM** — “motor e DiaPago leem par e dia SO de core/juizes.py::turnos_do_colab.” A leitura da grade continua em `intervalo_declarado_do_dia`. `app/docs/BACKLOG.md:2490`, `app/ponto/motor_calculo_v2.py:1494`. | Feriado. |
+| `app/ponto/motor_calculo_v2.py:2306` `MotorBase._julgar_pontualidade` | Carregar os marcos de pontualidade pelo dia julgado, hoje tirado de `e.date()`. `:2276`, `:2301`, `:2306`. | **SIM** — “pontualidade->MOTOR-LE-O-TURNO” e “motor e DiaPago leem par e dia SO de core/juizes.py::turnos_do_colab.” `app/docs/PROMPTS.md:3160`, `app/docs/BACKLOG.md:2490`. | Feriado. |
+| `app/ponto/motor_calculo_v2.py:2346` `MotorBase._julgar_pontualidade` | Ancorar o instante previsto de entrada no dia julgado, antes de medir a diferença. `:2344`, `:2346`, `:2350`. | **SIM** — “pontualidade->MOTOR-LE-O-TURNO”. `app/docs/PROMPTS.md:3160`, `app/docs/BACKLOG.md:2490`. | Feriado. |
+| `app/ponto/motor_calculo_v2.py:2371` `MotorBase._julgar_pontualidade` | Entregar o turno julgado à régua da volta do intervalo. Hoje a chamada recebe `e.date()`, marcos e pontas do período. `:2370`, `:2372`. | **SIM** — “O motor passa o turno a `escala/regua_defesa.py::cumpriu_a_volta_do_intervalo`”. É item literal da fatia 1. `app/docs/BACKLOG.md:945`, `app/docs/BACKLOG.md:2490`. | Feriado. |
+| `app/ponto/motor_calculo_v2.py:2451` `MotorBase._julgar_pontualidade` | Na entrada de madrugada de turno que cruza, usar o dia de início já julgado. Hoje o ramo deduz a véspera pela hora da entrada. `:2440`, `:2450`, `:2454`. | **SIM** — “pontualidade->MOTOR-LE-O-TURNO” e “cauda = dia de inicio do plantao”. `app/docs/PROMPTS.md:3160`, `app/docs/BACKLOG.md:2490`. | Feriado. |
+| `app/ponto/motor_calculo_v2.py:2453` `MotorBase._julgar_pontualidade` | No outro ramo do turno que cruza, usar o mesmo dia de início julgado como base para o marco de saída em D+1. `:2450`, `:2453`, `:2454`. | **SIM** — “pontualidade->MOTOR-LE-O-TURNO”. A obra cobre a origem do dia que ancora o marco. `app/docs/PROMPTS.md:3160`, `app/docs/BACKLOG.md:2490`. | Feriado. |
+| `app/ponto/motor_calculo_v2.py:2463` `MotorBase._julgar_pontualidade` | No turno que não cruza, fixar o marco de saída no próprio dia julgado. Hoje vem da data civil da entrada crua. `:2441`, `:2463`, `:2465`. | **SIM** — “pontualidade->MOTOR-LE-O-TURNO”. `app/docs/PROMPTS.md:3160`, `app/docs/BACKLOG.md:2490`. | Feriado. |
+| `app/ponto/motor_calculo_v2.py:2663` `MotorBase.calcular_mes` | Onde falta a entrada no mapa mensal, transportar ou recompor o dia do par pelo juiz antes do corte da competência. O ramo de herança vem depois. `:2663`, `:2665`, `:2713`. | **SIM** — “dia do par = juiz do turno (L-085)” e “motor e DiaPago leem par e dia SO de core/juizes.py::turnos_do_colab.” `app/docs/PROMPTS.md:2928`, `app/docs/BACKLOG.md:2490`. | Feriado, no mesmo laço mensal. `app/docs/BACKLOG.md:2299`. |
+| `app/ponto/motor_calculo_v2.py:2691` `MotorBase.calcular_mes` | Rever a atribuição que sobrescreve o dia do par com `_prev_dj` depois do crivo do vão, da cobertura e da virada de vínculo. O predicado inclusivo está em `:2667`; a sobrescrita está em `:2691`. `:2665`, `:2670`, `:2678`, `:2688`. | **NÃO** — o aval específico destina a extração do predicado, com valor igual, ao `ACHADO-MOTORBASE-VAO-6H`. A borda exata tem fatia própria no mesmo ticket. Alterar a sobrescrita em `:2691` na PAR exige aval específico para esse efeito. `app/docs/PROMPTS.md:3481`, `app/docs/PROMPTS.md:3497`, `app/docs/PROMPTS.md:3498`, `app/docs/TICKETS.md:1205`. | Feriado, no mesmo laço. `VAO-DA-JORNADA-JUIZ` também compartilha o motor e está registrada como fatia da `ESMERIL-V2`, sem vez antes do 20/20. `app/docs/BACKLOG.md:2299`, `app/docs/BACKLOG.md:2359`, `app/docs/PROMPTS.md:3545`. |
+
+Há também registro histórico de arquivo em comum com `PAR-PELO-TURNO`. O dossiê antigo a lista como pré-requisito, junto com `DIA-DA-BATIDA-JUIZ-UNICO`, cujo pouso está registrado. O diff e o estado de voo atuais da `PAR-PELO-TURNO` ficam [nao verificado]. `app/docs/RELATO-ARQUIVO.md:56044`, `app/docs/RELATO-ARQUIVO.md:58620`, `app/docs/BACKLOG.md:1910`.
+
+## Listas para o Code
+
+- **NÃO-CABE — `PAREI !` (1).** `app/ponto/motor_calculo_v2.py:2691`. Levar a sobrescrita do dia pelo ramo de herança para decisão explícita de escopo, com o ticket `ACHADO-MOTORBASE-VAO-6H` e seu aval próprio. `app/docs/PROMPTS.md:3497`, `app/docs/PROMPTS.md:3498`, `app/docs/PROMPTS.md:3606`.
+- **CABE — fatia 1 PAR (13), em `app/ponto/motor_calculo_v2.py`.** `:626`, `:734`, `:735`, `:1054`, `:1399`, `:1485`, `:2306`, `:2346`, `:2371`, `:2451`, `:2453`, `:2463`, `:2663`. O escopo é transportar o par e o dia julgados às atas, à janela, à grade e à pontualidade, com os REDs e o DIFF por dono do aval. `app/docs/BACKLOG.md:2490`, `app/docs/PROMPTS.md:3160`, `app/docs/PROMPTS.md:3606`.
+
+## 06/12 18:44 · sessao 09d561fa4220 · REMEDE-R1-0612 · leitura · origem=Code
+
+RESUMO: achado 15 | proximo: Code registrar os enquadramentos por classe e conferir os nexos por chave | onde: app/docs/BACKLOG.md:2340
+
+São **7 dias da competência 11 e 8 da competência 12 parcial**. A tabela final conta a obra que cobre o padrão de cada dia. O vínculo nominal é registrado como candidatura para os dois dias de `col112`. Nas demais chaves, o enquadramento é por mecanismo relatado ou por assinatura, com a causa exata [nao verificado]. `app/docs/RELATO.md:642,3430`, `app/docs/BACKLOG.md:829`, `c11_s.r:23–24,28–29,33,49,57`, `c12_s.r:24–26,36–40`.
+
+**Rubrica comum aos 15:** minutos de trabalho do dia na comparação E6 × espelho. O comparador lê `minutos_realizados` e, se ausente, `pago_h`. A fonte usada em cada linha e a rubrica específica de folha ficam [nao verificado]. Nos quadros, **Esp. / piso / teto** estão em minutos e **Δ** é piso menos espelho. `app/ponto/management/commands/e6_oraculo.py:242–269,362–372,401–404,445–451`.
+
+### Pareamento e agrupamento do E6 · 7 dias
+
+**Obra** `ORACULO-E6-43-DEFEITOS`, via `EV-NA-BRECHA-1611`. O BACKLOG cita `col112` no complemento de pareamento posicional. Para as outras cinco chaves, o RELATO aponta pareamento ou corte do E6 frente ao juiz de turnos e à pausa declarada do realizado. A equivalência por chave com os defeitos da obra fica [nao verificado]. `app/docs/BACKLOG.md:829`, `app/docs/GRADE-MESTRA.md:303`, `app/docs/RELATO.md:3430,3444`.
+
+**Origem no código.** O E6 passa só timestamps ao núcleo, que separa sequências pelo vão, usa a data da primeira marca como chave e soma pares pela posição. No espelho, a soma usa os turnos atribuídos ao dia pelo juiz e pode descontar a pausa declarada. `app/ponto/management/commands/e6_oraculo.py:149–154`, `app/ponto/calculador/nucleo.py:219–230,239–257`, `app/ponto/turnos.py:702–724,739–754`.
+
+| Colab | Dia | Esp. / piso / teto | Δ | Sintoma | Fonte |
+|---|---|---:|---:|---|---|
+| col112 | 2026-10-21 | 546 / 838 / 838 | +292 | 2 batidas reportadas, piso acima do espelho | `c11_s.r:23` |
+| col112 | 2026-10-22 | 541 / 835 / 835 | +294 | Mesmo padrão com 2 batidas reportadas | `c11_s.r:24` |
+| col114 | 2026-11-15 | 499 / 440 / 499 | −59 | Feriado com 4 batidas reportadas, espelho igual ao teto | `c11_s.r:28` |
+| col130 | 2026-10-29 | 335 / 672 / 730 | +337 | 1 batida civil no E6 e `n_batidas=4`, piso acima do espelho | `c11_s.r:29` |
+| col220 | 2026-11-10 | 337 / 430 / 486 | +93 | 1 batida civil no E6 e `n_batidas=4`, piso acima do espelho | `c11_s.r:33` |
+| col874 | 2026-10-22 | 667 / 383 / 383 | −284 | 3 batidas civis no E6 e `n_batidas=2`, espelho acima do teto | `c11_s.r:49` |
+| col996 | 2026-11-10 | 443 / 1.026 / 1.116 | +583 | Dia em aberto, `n_batidas=6`, piso de 17h06 | `c11_s.r:57` |
+
+### Pausa curta no E6 frente à janela declarada · 1 dia
+
+**Obra por assinatura** `ORACULO-E6-43-DEFEITOS`, via `EV-NA-BRECHA-1611`. O E6 soma os pares posicionais, deixando o vão entre eles fora do piso. O realizado filtra pausas batidas pelo piso de 15 min e, nas condições do ramo de intervalo fixo, desconta a janela declarada. Os números são compatíveis com 12 min fora do piso do E6 e 60 min abaixo do teto no espelho. O intervalo cadastrado e o ramo executado ficam [nao verificado]. `app/docs/BACKLOG.md:829`, `app/docs/GRADE-MESTRA.md:303`, `app/ponto/calculador/nucleo.py:240–257`, `app/ponto/turnos.py:482–527,739–747`, `c12_s.r:24`.
+
+| Colab | Dia | Esp. / piso / teto | Δ | Sintoma | Fonte |
+|---|---|---:|---:|---|---|
+| col202 | 2026-11-26 | 481 / 529 / 541 | +48 | Divergência de até 60 min com 4 batidas reportadas | `c12_s.r:24` |
+
+### E6 zero e espelho com trabalho na mesma data · 5 dias
+
+**Obra por assinatura** `MOTOR-LE-O-TURNO`. O complemento cobre o E6 sem minutos na chave em que o espelho tem realizado positivo. O E6 consulta sua soma pela data e assume zero quando a chave não tem valor. O espelho consulta `turnos_do_colab` e soma pelo `data_turno`, que pode ser o da véspera. O dia efetivo de cada par e a fonte do número do espelho ficam [nao verificado]. `app/docs/BACKLOG.md:2490`, `app/ponto/management/commands/e6_oraculo.py:331–350,370–372`, `app/ponto/calculador/nucleo.py:239–251`, `app/ponto/services/espelho.py:614–619,683–684`, `app/ponto/turnos.py:292–325,702–704`.
+
+| Colab | Dia | Esp. / piso / teto | Δ | Sintoma | Fonte |
+|---|---|---:|---:|---|---|
+| col218 | 2026-11-21 | 98 / 0 / 0 | −98 | Em aberto, 3 batidas civis no E6 e `n_batidas=0` | `c12_s.r:25` |
+| col218 | 2026-11-30 | 91 / 0 / 0 | −91 | Em aberto, 3 batidas civis no E6 e `n_batidas=0` | `c12_s.r:26` |
+| col272 | 2026-12-03 | 252 / 0 / 0 | −252 | Em aberto, contagem civil e `n_batidas` em zero | `c12_s.r:36` |
+| col601 | 2026-11-22 | 576 / 0 / 0 | −576 | `trabalhou`, contagem civil e `n_batidas` em zero | `c12_s.r:39` |
+| col857 | 2026-11-28 | 303 / 0 / 0 | −303 | `trabalhou`, 1 batida civil no E6 e `n_batidas=0` | `c12_s.r:40` |
+
+### Espelho acima do envelope do E6 com dois registros · 2 dias
+
+**Obra por assinatura** `O54 · ESPELHO-VERDADE`, E3-geometria. O complemento cobre a diferença entre turnos somados, turnos exibidos e pares do E6. O teto é o envelope dos grupos do próprio E6. Do outro lado, `realizado_dos_turnos` soma os turnos do dia e o espelho publica esse valor. Para as duas chaves, a composição dos turnos e a origem exata da diferença ficam [nao verificado]. O registro de `INTERMITENTE-SEM-CONVOCACAO` para `col348` é de 11/10. O vínculo com 21/11 fica [nao verificado]. `app/docs/BACKLOG.md:1507,2534`, `app/ponto/calculador/nucleo.py:239–251`, `app/ponto/turnos.py:702–754`, `app/ponto/services/espelho.py:802–808`.
+
+| Colab | Dia | Esp. / piso / teto | Δ | Sintoma | Fonte |
+|---|---|---:|---:|---|---|
+| col348 | 2026-11-21 | 750 / 694 / 694 | −56 | `folga`, 2 batidas reportadas, espelho 56 min acima do teto | `c12_s.r:37` |
+| col516 | 2026-11-29 | 667 / 245 / 245 | −422 | `trabalhou`, 2 batidas reportadas, espelho 422 min acima do teto | `c12_s.r:38` |
+
+### Total por obra
+
+| Obra | Dias dos 15 | Registro |
+|---|---:|---|
+| `ORACULO-E6-43-DEFEITOS` via `EV-NA-BRECHA-1611` | 8 | `app/docs/BACKLOG.md:829`, `app/docs/GRADE-MESTRA.md:303` |
+| `MOTOR-LE-O-TURNO` | 5 | `app/docs/BACKLOG.md:2490` |
+| `O54 · ESPELHO-VERDADE` / E3-geometria | 2 | `app/docs/BACKLOG.md:1507` |
+| **SEM OBRA** | **0** | Cobertura por escopo nas três linhas acima. `app/docs/BACKLOG.md:829,1507,2490` |
+| **Total** | **15** | `app/docs/RELATO.md:642` |
 
 ## 06/12 18:43 · sessao e4703e9c8bb3 · - · - · origem=Ronald (tmux)
 
@@ -680,22 +795,4 @@ As últimas etapas abaixo se repetem. As linhas da tabela citam o ponto por onde
 
 Conferi os 88 sítios das linhas 151–290 do REGISTRO e enviei ao agente principal as provas e os subtotais. O sinal de criação de chamado faz os carimbos das APIs escolherem a célula a julgar e, sob as guardas da lavra, a competência a recalcular. A projeção em `materializacao.py:452` existe no código, mas encontrei apenas testes que exercitam seu ramo, pois os três chamadores de produção fornecem `pergunta`. [app/chamados/signals.py:222](/home/ronald/codex_ws/ae65946fbacd02a1d80f233bbd90fcec43a1944f/app/chamados/signals.py:222) [app/ponto/portas/celula.py:1130](/home/ronald/codex_ws/ae65946fbacd02a1d80f233bbd90fcec43a1944f/app/ponto/portas/celula.py:1130) [app/chamados/services/materializacao.py:452](/home/ronald/codex_ws/ae65946fbacd02a1d80f233bbd90fcec43a1944f/app/chamados/services/materializacao.py:452)
 
-## 06/12 17:36 · sessao fa800ef714d2 · - · - · origem=Ronald (tmux)
-
-Auditei as linhas 292–402 do REGISTRO. As provas de chamada, destinos, juízes e divergências foram enviadas ao agente principal por função e ocorrência.
-
-Os pontos com efeito financeiro demonstrado incluem a guarda de competência, os ramos do motor, a aceitação de batidas, o cartório, o crédito parcial e a lavra de `DiaPago`. O cartório também afeta a retenção do TXT pelo veredito e pelos protestos gravados. app/ponto/janelas.py:96, app/ponto/motor_calculo_v2.py:2663, app/ponto/registro_batida.py:194, app/ponto/services/cartorio.py:2014, app/ponto/services/fechamento.py:1236, app/ponto/services/dia_pago.py:395, app/folha/export.py:1084.
-
-As divergências mais nítidas de classe são `detectar_par_relampago` J→P, pois a data só monta o recorte e o dia vem de `par_completo`, e `flip_automatico` J→E, pois a data alimenta diagnóstico e notas. Em `esmeril_espelho`, :179 conserva J pelo limiar de dias distintos e :186 é evidência E, pois o limiar subsequente conta elementos agrupados pelo valor de HE. app/ponto/management/commands/detectar_par_relampago.py:178, app/ponto/management/commands/detectar_par_relampago.py:181, app/ponto/management/commands/flip_automatico.py:65, app/ponto/management/commands/flip_automatico.py:77, app/ponto/services/esmeril_espelho.py:179, app/ponto/services/esmeril_espelho.py:186.
-
-O fallback civil do oráculo está vivo e coberto em teste. A lavra passa pares já identificados pelo mapa do motor, portanto o efeito do fallback na lavra efetiva fica [nao verificado]. A versão `oraculo` grava sua própria linha de `DiaPago`. app/ponto/calculador/nucleo.py:141, app/ponto/tests/test_calculador_regras.py:171, app/ponto/calculador/alimentacao.py:92, app/ponto/services/fechamento.py:1479, app/ponto/services/fechamento.py:1504.
-
-A contagem independente do literal deu 198 linhas de dados, expandidas em 232 sítios, dos quais 87 J, 90 P e 55 E. As seis chaves de `FORMAS_LEGADAS` abrangem oito expressões já presentes no REGISTRO. app/ponto/tests/test_contract_no_batida_date.py:124, app/ponto/tests/test_contract_no_batida_date.py:134, app/ponto/tests/test_contract_no_batida_date.py:150, app/ponto/tests/test_contract_no_batida_date.py:497.
-
-## 06/12 17:35 · sessao 6ab5069c9402 · - · - · origem=Ronald (tmux)
-
-Auditei os 78 ordinais de 60 linhas do REGISTRO entre 403 e 483. Pela classe registrada, são 52 DINHEIRO, 7 TELA, 14 COMANDO e 5 RELATORIO. A classificação mantém explícito o fallback de `papel_por_minuto_da_ata` presente no código sem chamador de produção encontrado que omita `batidas`. `app/ponto/tests/test_contract_no_batida_date.py:403`, `app/ponto/tests/test_contract_no_batida_date.py:483`, `app/ponto/turnos.py:1610`, `app/ponto/turnos.py:1910`, `app/ponto/turnos.py:2271`, `app/ponto/motor_calculo_v2.py:548`, `app/ponto/services/fechamento.py:403`.
-
-A cadeia de `_autoresolve_f2_f4` alcança o fechamento quando a transição da cobrança altera a ata ou o veredito. A escolha civil do chamado acontece antes da transição que aciona o cartório. `app/ponto/services/triagem_batida.py:590`, `app/ponto/services/triagem_batida.py:611`, `app/chamados/models.py:683`, `app/chamados/models.py:313`, `app/chamados/signals.py:230`, `app/ponto/services/cartorio.py:2037`, `app/ponto/portas/celula.py:1130`.
-
-_10991 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10993 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
