@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 02:04** · publicado em **06/12/2026 02:06** (UTC-3)
+> Ultima resposta processada: **06/12/2026 02:15** · publicado em **06/12/2026 02:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 02:15 · sessao 4757570cd162 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
+
+A tarefa do dia passou a usar o resultado de C21 sobre `DecisaoPergunta.composta(agora=...)`. Com a projeção vazia às 12h, publica `responder/colaborador`. Com respostas às 11h e às 13h, lê a das 11h no corte das 12h. [tarefa_do_dia.py:448](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/chamados/services/tarefa_do_dia.py:448) [nao verificado]
+
+Na base, C21 retornou `False` e a tarefa publicou `validar/admin` porque lia `ult.ato_texto`. O RED falhou na asserção da ação esperada. [test_e4c_f8_fila_pos_pouso.py:60](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/chamados/tests/test_e4c_f8_fila_pos_pouso.py:60) [nao verificado]
+
+- **Mutante A** restaurou `ult.ato_texto` como critério e voltou a publicar `validar/admin`. Falhou na linha 60. [r.md:14](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:14) [nao verificado]
+- **Mutante B** aplicou o corte após a redução. A resposta das 13h tomou o lugar da das 11h e depois foi descartada. Falhou na linha 81. [r.md:15](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:15) [nao verificado]
+
+Os três casos passaram em memória, incluindo a regressão do C6. A rodada ampliada registrou sete erros de importação do Django. A suíte Django e a certificação ficam **[nao verificado]**. [r.md:19](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:19) [nao verificado]
+
+O censo, as leis lidas e o corpo `LEI-AKITA` estão no relatório. A entrega ficou na cópia de trabalho, conforme a vedação a `git commit`. [r.md:25](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:25) [nao verificado]
+
+## 06/12 02:10 · sessao 9781eaf01399 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
+
+RESUMO: verde | bloqueia 0 | proximo: Code executar a suíte Django e colher o Opus verificador | onde: app/ponto/services/flip_auto.py:129
+
+leis lidas: `CLAUDE.md:118`, `CLAUDE.md:158`, `CLAUDE.md:243`, `app/docs/LEIS.md:100`, `app/docs/LEIS.md:147`, `app/docs/LEIS.md:150`, `app/docs/GLOSSARIO.md:20`, `app/docs/PROMPTS.md:3225`.
+
+A fila de recusas entrega o `agora` recebido à face SQL, junto de `desde`. A consulta aplica o teto inclusivo aos atos e ao carimbo legado antes de decidir qual validação permanece vigente. `app/ponto/services/flip_auto.py:129`, `app/chamados/models.py:3937`, `app/chamados/models.py:3961`.
+
+**RED antes da cura.** Com a fonte 1 vazia e o relógio fixo às 07h12, a base retornou `{101, 103, 104, 106}` em vez de `{102, 103, 105, 106}`. Entraram as validações futuras, por ato e legada, e saíram as duas validações das 07h11 devolvidas às 07h13. A falha ocorreu no `assertEqual` do conjunto de PKs. `app/chamados/tests/test_e4c_f8_sem_banco.py:94`, `app/chamados/tests/test_e4c_f8_sem_banco.py:132`.
+
+| Mutante executado em memória | Falha no mesmo `assertEqual` |
+|---|---|
+| Omitir `agora` na chamada | Entraram `101` e `104`, faltaram `102` e `105`. `app/ponto/services/flip_auto.py:129`, `app/chamados/tests/test_e4c_f8_sem_banco.py:132` |
+| Aplicar o teto só às validações que sobreviveram à redução | As devoluções futuras eliminaram `102` e `105`. `app/chamados/models.py:3964`, `app/chamados/tests/test_e4c_f8_sem_banco.py:132` |
+| Trocar `<=` por `<` nos dois ramos | Faltaram os empates `103` e `106`. `app/chamados/models.py:3963`, `app/chamados/models.py:3973`, `app/chamados/tests/test_e4c_f8_sem_banco.py:132` |
+
+Após a cura, **11 testes sem banco passaram**. O teste executa os corpos reais da fila e da face SQL com um dublê do ORM. Django/PostgreSQL, suíte inteira, certificação e efeito em produção ficam **[nao verificado]**. `app/chamados/tests/test_e4c_f8_sem_banco.py:119`, `app/chamados/tests/test_e4c_f8_competencia_guardada_do_dia.py:17`, `app/ponto/tests/test_flip_auto_relogio.py:17`.
+
+O `r.md` segue no corpo desta resposta para respeitar o perímetro de dois arquivos. O commit ficou pendente pela proibição expressa do brief. Os leitores da fila são `flip_automatico.py` e a tela, via `avaliar_fila`. O receiver de `signals.py` atua após a gravação da batida. `CLAUDE.md:243`, `app/ponto/management/commands/flip_automatico.py:33`, `app/ponto/views.py:3523`, `app/ponto/signals.py:159`.
+
+```text
+LEI-AKITA: origem=app/ponto/services/flip_auto.py, testemunha=chamados/models.py::q_validada_pelo_ato (face SQL de DecisaoPergunta), RED=app/chamados/tests/test_e4c_f8_sem_banco.py::F8SemBanco.test_RED_fila_de_recusas_recorta_validacao_e_devolucao_no_agora, quem-mais-le=fila_flip e avaliar_fila (flip_automatico.py e ponto/views.py), signals.py apos gravacao, juizes novos=0, padrao=Clock Injection
+```
+
+## 06/12 02:07 · sessao 8dac44b5cfa7 · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · construtor · origem=Code
+
+A c4 está na cópia. `_data_do_turno` atribui a saída das **07:00** à noite anterior, e o juiz responde **sem turno vivo às 23:30**. O teste falhou no HEAD pelo motivo esperado e passou na c4 com dublês em memória. O mutante `<=` → `<` voltou a derrubar os casos de 07:00 e 05:30. [ponto/turnos.py:309](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/ponto/turnos.py:309) · [RED e mutantes](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:4) [nao verificado]
+
+Os cinco leitores e a TV consultam o juiz em lote. O selo exige os IDs corretos, exclui o desligado e compara a contagem SQL com 1 e 4 abertas de 30 h. Os mutantes recolocam a janela local de 24 h, a consulta por pessoa ou o desligado no lote. Os dois wrappers foram removidos, e restaurar qualquer um deles fez o selo falhar em memória. No situacional, o caso sem escala cobre o montador. A rota mantém o recorte operacional que exige escala vigente. [Censo e recortes](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:32)
+
+O comando exato para gerar `red_c4` na árvore **HEAD + teste das 07:00** está no [r.md:10](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:10). O relatório também registra a decisão de cadastro que falta para os níveis de 8 h e 13 h, a sonda de leitura e a mensagem `LEI-AKITA`. **Log do runner, contagem SQL e impacto em PROD [nao verificado].** [r.md:48](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:48) [nao verificado]
 
 ## 06/12 02:04 · sessao ad370773588f · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
 
@@ -360,61 +405,4 @@ Chamadas adicionais por apelido de import, `getattr` ou em `bin/` [nao verificad
 
 Leis lidas — escritor único e juiz único em `app/docs/PROMPTS.md:3549`, testemunha lê em `app/docs/LEIS.md:60`, declaração do juiz CSF em `app/docs/CORTES.md:522`. Aval nominal c28 na árvore [nao verificado].
 
-## 06/12 00:24 · sessao a4e3cf9812d4 · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · construtor · origem=Code
-
-Cura c3 implementada na cópia. O leitor gravado consulta `turno_aberto_de` pela forma em lote e devolve a linha materializada cuja entrada coincide com a julgada. O dashboard inicial e o JSON usam a mesma lista para o número e o card. A rota `/ponto/turnos-abertos/` também consulta o juiz em lote. Apliquei na cópia a baixa desse pendente, com zero juízes novos. [r.md](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:6) [nao verificado]
-
-Na base `5bc408acf`, os cinco testes focados produziram seis falhas por asserção, contando as duas variantes sem prazo. Com a cura, 39 testes passaram na execução local com dublês do Django. A contagem de carga foi de cinco chamadas para um colaborador e cinco para seis. [REDs e contagem](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:11)
-
-Cada mutante derrubou o teste correspondente: [nao verificado]
-
-- **M1** restaurou o prazo pelo vínculo da data gravada, desligando a consulta ao juiz. [r.md:15](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:15)
-- **M2** voltou a incluir linhas com prazo `None` que o juiz não selecionou. [r.md:16](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:16)
-- **M3** retirou do lote as bordas da véspera, fazendo a batida solta das 06h59 contar às 23h30. [r.md:17](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:17)
-- **M4a** restaurou a contagem do dashboard pelo estoque e o recorte de 24h do card. **M4b** restaurou o pareamento histórico e o corte de 26h da tela de abertos. [r.md:18](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:18)
-
-O runner padrão parou no import de `django.core`. A comparação SQL está no teste para a inteira. PostgreSQL, execução no runner da casa e impacto em produção [nao verificado]. O censo e o corpo do commit estão no `r.md` para conferência pelo Code e pelo Opus. [r.md:23](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:23) [nao verificado]
-
-## 06/12 00:10 · sessao ec26c34e85ca · INVENTARIO-GERADOR · construtor · origem=Code
-
-Implementei a cura c18. O validador único aceita `corte:` pela frase literal `corte Ronald` em `CORTES.md` ou pelo ID da mesma linha. A auditoria registrou as 65 etiquetas e corrigiu 28. AUS-06 passou a citar os artigos de férias da CLT. CMP-16 e CMP-14-DSR ficaram com pendências explícitas. [Validador](/home/ronald/wt-codex-inventario-gerador-211854/app/folha/tests/_inventario_bateria.py:51) · [Auditoria](/home/ronald/wt-codex-inventario-gerador-211854/app/r.md:8) [nao verificado]
-
-O RED reproduziu a aceitação indevida de `aval`, `corte`, `RETOMA` e `LU-01` na base. O selo passou após a cura. [Evidência do RED e do aceite local](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c18_evidencia.txt:152) [nao verificado]
-
-- **M1** voltou a importar IDs de `PROMPTS.md`. O selo falhou para `aval`, `corte` e `RETOMA`. [Evidência](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c18_evidencia.txt:194)
-- **M2** retirou a exigência de `corte Ronald` na frase literal. O selo falhou para `LU-01`. [Evidência](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c18_evidencia.txt:214)
-- **M3** retirou a frase literal e conservou só o ID. O selo falhou para a frase registrada. [Evidência](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c18_evidencia.txt:235)
-- **M4** restaurou o formato restrito de ID e prefixo. O selo falhou para `RESPOSTAS-COERENCIA-1.6`. [Evidência](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c18_evidencia.txt:256)
-
-Selo dirigido, publicação, censo e controle locais retornaram `rc 0`. Suíte em banco, produção e certificação pelo Code e pelo opus [nao verificado]. [Resultados finais](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c18_evidencia.txt:312) [nao verificado]
-
-## 06/12 00:03 · sessao d652be3dd4d3 · REGEN-09-PREVISTO-612-935 · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: declarar regen_previsto_exato em FORA_DE_PIPELINE e rodar o recorte no Code | onde: app/config/crons.py:769  
-leis lidas: LEI-AKITA 1, 5, 7 e 9 (`CLAUDE.md:11`, `:22`, `:26`, `:31`), L-092, L-123 e L-126 (`app/docs/LEIS.md:125`, `:144`, `:147`).
-
-Na cópia, a REGEN usa a trava canônica de Colaborador entre as travas de Empresa e `FechamentoMensal`. A restauração e o recálculo compartilham o mesmo `update` no serviço de fechamento. A restauração repassa o `atualizado_em` lido sob trava para que só `previsto_em` mude de valor. O snapshot precede a escrita e a auditoria estrita a sucede. [Porta REGEN](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/ponto/portas/regen_exportada.py:133) · [Escritor](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/ponto/services/fechamento.py:1548)
-
-| Falha da c1 | Base `82de75956` → HEAD `37f1e3464` |
-| --- | --- |
-| 1. Command sem casa | Command novo na c1, em `ponto/management/commands/regen_previsto_exato.py:33`. O contrato lê a mesma casa nos dois hashes, em `chamados/tests/test_contract_crons.py:220` e `config/crons.py:769`. |
-| 2. Trava | Trava direta nova na c1, em `ponto/portas/regen_exportada.py:135`. Na base, a REGEN delegava o recálculo em `ponto/portas/regen_exportada.py:184`. O dono da trava está em `chamados/tests/test_e1_v7_catracas.py:85`. |
-| 3. Porta da folha | Escrita nova fora do dono, em `ponto/portas/regen_exportada.py:164` na c1. O escritor do recálculo está em `ponto/services/fechamento.py:1321` nos dois hashes. |
-| 4. Carimbo | A escrita nova da c1 passa só `previsto_em`, em `ponto/portas/regen_exportada.py:164`. O escritor preexistente já passava `atualizado_em` nos dois hashes, em `ponto/services/fechamento.py:1322`. |
-| 5. Lote do gravado | O mesmo `update` novo da c1 aparece fora do dono. O selo identifica o dono pelo arquivo e usa a linha para reportar o achado, em `ponto/tests/test_selo_gravado_um_escritor_em_lote.py:39` e `:85`. |
-
-A mudança preservou as âncoras e as listas dos selos. O bloqueio B6.1 fica na casa pétrea. A entrada exata para `app/config/crons.py:769` é:
-
-```python
-    'regen_previsto_exato':
-        'CORRECAO AVULSA SOB ORDEM (REGEN-09-PREVISTO-612-935): restaura previsto_em exato '
-        'pela porta REGEN, com trilha e snapshot de reversao; nao agendar.',
-```
-
-**Contagens locais.** O runner Django tentou os seis módulos e parou antes de executar testes porque faltava `django.core`. Pelo `unittest`, a c1 original passou **16/16** e a REGEN da cópia passou **18/18**. Os recortes auxiliares deram catracas **22/22**, porta da folha **5/5**, escritor em lote **3/3** e carimbo **4/4** no recorte estático. B6.1 deu **1/2** na cópia e **2/2** com a entrada proposta aplicada só em memória. [Import do runner](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/manage.py:11) · [Contagens e limites](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/r.md:32) [nao verificado]
-
-**RED-CERTO.** Os dois testes novos falharam na c1. O mutante que omite `PerguntaDisputa.trava_do_colaborador` quebrou a asserção de ordem. O mutante que restaura o `update` direto da c1 deixou o escritor compartilhado com zero chamadas. Cada mutante produziu uma falha no teste correspondente. [Testes RED](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/ponto/tests/test_regen_previsto_exato.py:209) [nao verificado]
-
-O patch ficou na cópia, fora do índice e sem commit, conforme a vedação de escrita em `.git` do brief. O corpo proposto com `LEI-AKITA` está no [r.md](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/r.md:50). Suite Django, certificação Code/opus e estado de produção [nao verificado]. [nao verificado]
-
-_10820 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10823 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
