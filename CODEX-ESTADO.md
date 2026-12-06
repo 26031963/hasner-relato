@@ -1,7 +1,16 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 01:20** · publicado em **06/12/2026 01:23** (UTC-3)
+> Ultima resposta processada: **06/12/2026 01:39** · publicado em **06/12/2026 01:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 01:39 · sessao 1234d9f7c343 · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
+
+**C10 entregue com a cura e dois elos pendentes de duração.** `duracao_s` perdeu o `padrao=60`. A função consulta `nome:empresa`, depois `nome`, e levanta `ValueError` com a chave e a instrução de declarar ou medir. Adaptei os testes que dependiam do valor implícito. O censo, os comandos, os logs e a mensagem de commit estão no `r.md`, fora do índice. [Cura](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/config/orcamento_cron.py:17) · [Entrega](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/r.md:8) [nao verificado]
+
+- **RED-CERTO.** O teste da exceção falhou no HEAD por `ValueError not raised` e passou com a cura. Repor o retorno de 60 s reproduziu a falha. O selo da corrente segue vermelho com exatamente `lavrar_cxr_do_motor` e `selo_leitores_no_mesmo_numero`. Com as duas chaves preenchidas em memória, remover a chave da raiz ou de um elo fez o selo falhar pela chave removida. [Comandos e logs](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/r.md:27) [nao verificado]
+- **Selo do furo.** `test_furo_encadeado_ao_cartorio.sh` retornou **rc 2**. Com só a primeira duração na fixture, o erro passou para o segundo elo. Com ambas, os três cenários passaram com **rc 0**. O selo do medidor passou os seis testes. Django **[nao verificado]**. A porta aceitou `-k` em modo seco, e a execução exige Docker, banco e rede. [Logs dos recortes](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/r.md:80) [nao verificado]
+
+**Os dois elos rodaram.** O medidor aceitou sete corridas de cada um na reexecução em memória. O JSON versionado herdou a lista de 31/10 e acrescentou apenas as três chaves do cartório. Para a sonda, o campo `dur` dos dois está em `../app/logs/placar.jsonl`, relativo a `logs/`. Os inícios também estão em `encadeado/lavrar_cxr_do_motor.log` e `encadeado/selo_leitores_no_mesmo_numero.log`, com os fins correspondentes em `fim/`. A declaração das duas durações fica com o opus. [Placar, caminhos e evidência](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/r.md:16)
 
 ## 06/12 01:20 · sessao 4ec005d99ec7 · REGEN-09-PREVISTO-612-935 · construtor · origem=Code
 
@@ -381,14 +390,4 @@ O snapshot deve estar disponível antes da escrita e registrar a identidade, a p
 
 O aval específico cobre a restauração dos dois carimbos com trilha e reversão. O item 3 reserva a correção da invalidação para outra obra. A fotografia registra `48a90fc29725` após o zeramento e `074370a06688` antes, com 463 pares e dois carimbos diferentes no universo do hash. O valor atual e o efeito de uma aplicação permanecem [nao verificado]. `app/docs/PROMPTS.md:3554` · `app/docs/BACKLOG.md:1515-1516` · `app/docs/RELATO.md:4-7`
 
-## 05/12 23:15 · sessao baa4d8572a2f · BECO-FIO-FECHADO-CELULA-ABERTA · construtor · origem=Code
-
-A c76 consulta a K9 da própria célula antes da relavra, mesmo quando a reativação encerra a dispensa. No teste de demissão em 20/11 e reativação em 21/11, a competência 11 entregue preservou `concorde` e O66 `0`. A competência 11 aberta relavrou para `furo/FURO_SEM_COBRANCA` após a consulta à K9. [Cartório](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/ponto/services/cartorio.py:1435) · [Testes](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/chamados/tests/test_o66_classe_c_memoria.py:198) [nao verificado]
-
-**RED-CERTO.** Na c75, a célula entregue voltou a `furo/FURO_SEM_COBRANCA`, com O66 `1` e zero chamadas à K9. Com a cura, passaram **66 testes em memória**. Os testes derrubaram quatro mutantes que restringiam a K9 aos dias ainda dispensados, pulavam também a competência aberta, removiam a guarda no ramo sem adesão ou consultavam a competência do julgamento. [Evidência](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/red_c76_evidencia.txt:3) [nao verificado]
-
-**RED ORM da c74 [nao verificado].** O ambiente falhou nos imports de `django.core` e `django.contrib`. A execução em memória com os blobs integrais da c74 registrou três falhas de asserção pela regra da classe C. [Evidência ORM e c74](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/red_c76_evidencia.txt:32)
-
-**Commit pendente.** O brief proíbe `git commit` e escrita em `.git`. A cura ficou na cópia com o índice vazio. [Registro da entrega](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/red_c76_evidencia.txt:52) · [r.md](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:1) [nao verificado]
-
-_10813 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10814 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
