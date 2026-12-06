@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 15:00** · publicado em **06/12/2026 15:02** (UTC-3)
+> Ultima resposta processada: **06/12/2026 15:14** · publicado em **06/12/2026 15:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 15:14 · sessao 37570b670f55 · E4B-SCA-25-COBRANCA-INDEVIDA · leitura · origem=Code
+
+RESUMO: achado | proximo: conferir o diff do merge na origem antes do pouso | onde: app/ponto/portas/celula.py:399
+leis lidas: L-007, L-026, L-094, L-095, L-092, L-105, L-113 e L-113 × DINHEIRO 2 (app/docs/LEIS.md:65,77,112,113,125,131,155,156), DINHEIRO 1–3 (.claude/skills/dinheiro-e-exportacao/SKILL.md:20), MÃO ÚNICA (CLAUDE.md:152)
+
+A leitura abaixo é do snapshot fornecido. Sem metadados Git no workspace, o diff exato `2d8f851af..e68ad1137` e a atribuição de cada mudança ao merge ficam **[nao verificado]**.
+
+**1. No ato do deploy — 0 escritas** em `FechamentoMensal`, `ExportacaoDominio`, `CelulaDia` ou rubricas de folha. A 0045 acrescenta ao esquema de `EventoCelula` apenas `pedido_recalculo` (`JSONField`) e `recalculado_em` (`DateTimeField`), ambos com `null=True` e sem `default` declarado. As linhas existentes ficam com `NULL` nos dois campos. A migração contém apenas os dois `AddField`, sem backfill ou emissão de eventos. (app/escala/migrations/0045_eventocelula_pedido_recalculo.py:5–16)
+
+O deploy aplica as migrações e manda HUP. Os `ready()` registram os sinais, e a regeneração por sinal depende de `post_save` do vínculo. O consumidor roda pelo cron a cada minuto, fora do reload. Um evento antigo com `pedido_recalculo=NULL` pula a nova etapa financeira. O cron ainda pode tratar eventos comuns já pendentes, inclusive cobranças, e gravar a baixa da fila. (bin/deploy.sh:297–310,341; app/escala/apps.py:8–9; app/escala/signals.py:34,86; app/chamados/apps.py:8–10; app/config/crons.py:394; app/chamados/reconciliador.py:1587–1621,1675–1681)
+
+**2. Depois do deploy — quem × rubricas** [nao verificado]
+
+- **Gatilho.** A regeneração de vínculo com cobrança viva e recálculo habilitado grava um pedido durável no mesmo `atomic` da grade. Nesse ramo sai a chamada mensal direta da regeneração. O consumidor recalcula depois do commit, antes de adquirir a trava de colaborador da reconciliação. O teste aberto fixa o efeito no `DiaPago`: o previsto fica em 240 minutos durante o ato e passa a 480 após o consumo. (app/ponto/portas/celula.py:263–273,399–405,448–453; app/chamados/reconciliador.py:1587–1596,1633–1655; app/ponto/tests/test_e4b_c42_recalculo_regen.py:87–97)
+- **Quem e em que competência.** É o próprio colaborador do vínculo, com pelo menos uma cobrança viva de módulo de batida em dia até `hoje` no intervalo da regeneração ou entre os dias pedidos para rejulgamento. Exige `recalculo=True`, `apos_julgar is None` e pelo menos um dia efetivamente tocado. Sai um pedido por competência dos dias tocados, pelo corte da empresa, inclusive quando a cobrança está em outra competência do mesmo ato. O escritor recorta pelo PK do evento e pelo universo mensal: quem tem situação diferente de `desligado`, ou desligado com `data_demissao` igual ou posterior ao início da janela. (app/ponto/services/cartorio.py:133–157; app/ponto/portas/celula.py:260–273,328–356,380–405,1086–1098; app/ponto/janelas.py:48–75; app/chamados/reconciliador.py:1646–1650; app/ponto/services/fechamento.py:550–565,721–726)
+- **Campos e escritor único.** `ponto.services.fechamento.recalcular_fechamento_mes` reapura a competência inteira desse PK e lavra `DiaPago` no mesmo ato. O conjunto de campos regraváveis inclui horas trabalhadas e noturnas, HE 50% e 100% com seus recortes, folga trabalhada, atraso, saída antecipada, falta, intrajornada, DSR, saldo de banco, previsto, abonado, realizado, dias incertos, turnos abertos, inconsistências, motivos e causa do espelho e carimbos. O delta de cada campo depende dos insumos da competência. (app/ponto/services/fechamento.py:827–843,1361–1424)
+- **Rubricas.** Num próximo TXT, os eventos derivados do mensal que podem mudar são HE 50%, HE 100% normal, HE de feriado, folga trabalhada, adicional noturno, intrajornada e falta parcial, que soma atraso e saída antecipada. O exportador resolve os códigos pelo cadastro ativo da empresa, com fallback global, e monta a falta em dias a partir das ausências decididas. O recálculo pode gerar Pauta DP se mudar o gravado de uma exportada fora da guarda. O registro de `ExportacaoDominio` ocorre no ato de gerar o TXT. Pares nominais e deltas efetivos **[nao verificado]**. (app/folha/export.py:169–185,419–475,831–848,1100–1107; app/ponto/services/fechamento.py:612–623,1520–1521; app/folha/views.py:264–269)
+
+**3. 09/2026 exportada e guardada.** O novo pedido **não escreve o mensal, `DiaPago` ou o TXT** da empresa protegida. A guarda combina `(9, 2026)` no cadastro com exportação vigente da empresa. O escritor veta com `competencia_entregue` antes da lavra e reconfirma sob a trava de entrega quando necessário. O veto grava `LogAuditoria` com a origem do pedido e preenche `EventoCelula.recalculado_em`. Esse carimbo também significa **veto concluído**. A regeneração comum pula a janela lavrada. Um ato explícito com `apesar_da_lavra` pode escrever a célula e emitir o pedido, que continua sujeito ao veto financeiro. O teste da 09 cobre esse caso e compara o mensal e `DiaPago` antes e depois. (app/ponto/services/fechamento.py:38–44,827–830,1078–1103,1554–1565,1845–1857; app/folha/export.py:661–693; app/ponto/portas/celula.py:244–247,299–303,328–332; app/chamados/reconciliador.py:1651–1655; app/ponto/tests/test_e4b_c42_recalculo_regen.py:99–123)
+
+**4. Reversão.** `git revert` do merge mais deploy devolve o comportamento do código anterior em tese. A execução contra o pai exato fica **[nao verificado]**. O revert não repõe valores de fechamentos, `DiaPago` ou células já gravados e não remove trilhas ou carimbos já persistidos. O deploy normal aplica pendências para frente. A reversão de esquema da 0045 é separada: voltar a `escala.0044` com a 0045 ainda disponível desfaz os dois `AddField`, removendo as colunas e seus valores. (bin/deploy.sh:297–299; app/escala/migrations/0045_eventocelula_pedido_recalculo.py:5–16; app/ponto/portas/celula.py:336–353; app/ponto/services/fechamento.py:1361–1424,1554–1565)
+
+Se só o código voltar, ficam nas linhas sobreviventes o JSON `pedido_recalculo` (`autor_id`, `motivo`, `ator`) e o `recalculado_em`, preenchido após lavra ou veto definitivo de competência entregue. O leitor financeiro desses campos é o ramo introduzido no consumidor, com leitura do JSON também pelo escritor mensal para motivo e auditoria. Retirado esse ramo, sobra o processamento comum da fila pelos campos antigos, como `processado_em` e `tentativas`. Um pedido pendente pode receber baixa comum sem passar pelo recálculo da regeneração. (app/ponto/portas/celula.py:1086–1098; app/chamados/reconciliador.py:1468–1471,1587–1621,1629,1641–1658; app/ponto/services/fechamento.py:715–716,1554–1565)
+
+## 06/12 15:14 · sessao e34f5a147c07 · ACORDA-FATIA2-0612 · construtor · origem=Code
+
+Implementei a porta de colheita e o predicado único. A porta valida o candidato, publica o `PROXIMO.md` sob `lanca.lock` e só então registra a V6 no RELATO. Entrada inválida retorna `2`. Repetir o mesmo rc preserva o plano e a marca. O juiz reconhece trava nomeada em `RC SEM PROXIMA`, e a ACORDA continua responsável pelo despacho. `bin/colher_rc.py:86,133,167` `bin/rc_sem_colher.py:448,491` `bin/acorda.py:111`
+
+Os oito casos falharam na reprodução local do fluxo anterior à porta, passaram com a cura e voltaram a falhar com estes mutantes. `bin/tests/test_colher_rc.sh:78,341`
+
+| Caso | Regra retirada pelo mutante |
+|---|---|
+| Armada | Pular o rename do `PROXIMO.md`. `bin/colher_rc.py:158` |
+| Sem lançador | Aceitar `_plano` sem consultar `_passo`. `bin/rc_sem_colher.py:437` |
+| Terminal | Aceitar terminal sem `superado` da mesma chave. `bin/rc_sem_colher.py:450` |
+| Trava sem nome | Tratar a ausência de motivo como trava válida. `bin/rc_sem_colher.py:472` |
+| Marca órfã | Publicar a V6 antes do plano. `bin/colher_rc.py:158` |
+| Mesmo rc | Inserir a V6 mesmo com a chave já registrada. `bin/colher_rc.py:124` |
+| Sem próxima | Ignorar o predicado em `sem_proxima`. `bin/rc_sem_colher.py:502` |
+| Disparo | Retirar a leitura dos PROXIMOs da passagem da ACORDA. `bin/acorda.py:132` |
+
+O [r.md](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/r.md:1) ficou em `bin/`, dentro da raiz autorizada, e contém a linha LEI-AKITA com `padrao=TIPO-SOMA`. `bin/r.md:4`
+
+O controle de vaga e saúde usou a fixture. Escritores do RELATO fora de `lanca.lock` ainda podem concorrer com a publicação. A suíte inteira, a certificação do Code, o opus final e a medição de 24 h estão [nao verificado]. `bin/tests/test_colher_rc.sh:313` `bin/r.md:29,31`
 
 ## 06/12 15:00 · sessao cd5c887da638 · ACORDA-FATIA2-0612 · censo · origem=Code
 
@@ -1635,60 +1680,4 @@ Obra dona por chave [nao verificado]. Na comp. 11, col112 tem candidatura regist
 
 **06/12 — ACHADO REMEDE-R1-0612.** O campo `numero de hoje` do R1 ainda cita a remedição de 24/11 e a prova correspondente, de 12 dias antes. Para `medido em`, o gerador extrai a maior data dos nomes que casam com `logs/r1remede/r1_dono_*.txt`. O RELATO registra `r1_dono_20261204.txt` nessa fonte. Com essa data, o veredito em 06/12 dá `VERDE (termometro em dia)` porque passaram dois dias e o limite é de sete. A saída efetivamente publicada em 06/12 fica [nao verificado]. `app/core/placar_estrutural.py:64,126,133–135,653–655,660–671,682–697`, `bin/gerar_estado.py:32–58,79–85,106–121,419–422`, `app/docs/RELATO.md:1244`.
 
-## 06/12 13:42 · sessao 7195935bfb2e · REMEDE-R1-0612 · sonda · origem=Code
-
-RESUMO: achado | proximo: registrar os 17 dia-colab ESTRUTURA da fila 1 | onde: app/ponto/management/commands/e6_oraculo.py:430  
-leis lidas: LEI-AKITA 8 (CLAUDE.md:29), L-099 (app/docs/LEIS.md:122), L-114 (app/docs/LEIS.md:154)
-
-O único `rc_sombra` no dado fornecido é `0`. O código do envelope devolve o status da execução. [bin/sonda_leitura.sh:241] [bin/sonda_leitura.sh:251]
-
-A transcrição abaixo é do dado raspado fornecido para a competência 12/2026 e a sombra de 06/12 às 06:04. O envelope mostra como o cabeçalho é emitido e o oráculo mostra como os totais por dono são calculados. A confirmação independente do carimbo, do hash da cópia, do hash de `script.py` e de eventuais linhas fora do recorte fica [nao verificado]. [bin/sonda_leitura.sh:219] [bin/sonda_leitura.sh:221] [app/ponto/management/commands/e6_oraculo.py:427]
-
-```text
-sonda_leitura: script.py [4cd42fa5b9168435] no cpuset 4-7, lendo sombra como leitor (LEITURA)
-
-AUTORIDADE {'dia_sem_lavratura_no_espelho': 3892, 'dias_comparados': 3691, 'bate_ate_10min': 3541, 'esp_desconta_janela_declarada': 140, 'dia_batida_impar': 243, 'diverge_acima_60': 106, 'dono_BATIDA': 97, 'impar_que_DIVERGE': 111, 'impar_no_conjunto_do_dia': 110, 'impar_dentro_da_faixa': 100, 'dia_sem_linha_no_espelho': 7182, 'dia_isento_ou_ausencia': 355, 'impar_que_BATE': 132, 'dia_sem_trabalho_ambos': 130, 'diverge_10_60': 20, 'dono_ESTRUTURA': 17, 'e6_zero_esp_trabalho': 12, 'impar_SO_POR_CORTE_do_oraculo': 1, 'dono_CADASTRO': 36, 'impar_FORA_da_faixa': 11, 'esp_zero_e6_trabalho': 12}
-AUTORIDADE erros no espelho: 0
-AUTORIDADE BATE (ate 10 min): 95.9% de 3691 dias comparados
-AUTORIDADE dos que divergem: 100 dentro da faixa piso..teto (indecidivel sem DNA), 11 FORA da faixa (contraditorio)
-AUTORIDADE paridade de quem: 110 com contagem impar no conjunto do dia (falta OU sobra batida), 1 partidos SO pelo corte do proprio oraculo
-AUTORIDADE ESTRUTURA    17 dia-colab      37.6 h    8 colabs   o sistema se contradiz ou calcula errado DADO o cadastro -- fila 1
-AUTORIDADE CADASTRO     36 dia-colab     151.5 h   26 colabs   o DNA nao descreve as batidas -- lista do admin, nao codigo
-AUTORIDADE BATIDA       97 dia-colab     523.7 h   65 colabs   falta ou sobra batida -- lista do admin, nao codigo
-AUTORIDADE SOMA        150   <- tem de ser igual a soma das classes (150)
-AUTORIDADE colabs com divergencia: 92
-CSV_POR_DONO {'BATIDA': 97, 'ESTRUTURA': 17, 'CADASTRO': 36} TOTAL 150
-CSV_PARIDADE {('IMPAR', 'BATIDA'): 83, ('par', 'ESTRUTURA'): 16, ('IMPAR', 'ESTRUTURA'): 1, ('IMPAR', 'CADASTRO'): 27, ('par', 'CADASTRO'): 9, ('par', 'BATIDA'): 14}
-CAB emp|colab|dia|dono_da_divergencia|esp_min|piso_min|teto_min|dif|classe|paridade|dono_da_paridade|veredito
-ESTRUTURA 2|202|2026-11-26|ESTRUTURA|481|529|541|48|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|218|2026-11-21|ESTRUTURA|98|0|0|-98|e6_zero_esp_trabalho|par|3|em_aberto |n_batidas=0
-ESTRUTURA 2|218|2026-11-30|ESTRUTURA|91|0|0|-91|e6_zero_esp_trabalho|par|3|em_aberto |n_batidas=0
-ESTRUTURA 2|218|2026-12-01|ESTRUTURA|421|381|632|-40|diverge_10_60/faixa|IMPAR|CORTE_do_oraculo|trabalhou |n_batidas=6
-ESTRUTURA 2|252|2026-11-23|ESTRUTURA|552|599|612|47|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|252|2026-11-24|ESTRUTURA|550|596|610|46|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|252|2026-11-25|ESTRUTURA|549|594|609|45|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|252|2026-11-26|ESTRUTURA|551|598|612|47|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|252|2026-11-27|ESTRUTURA|550|595|610|45|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|252|2026-12-01|ESTRUTURA|553|601|614|48|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|252|2026-12-03|ESTRUTURA|554|599|614|45|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|252|2026-12-04|ESTRUTURA|552|598|611|46|diverge_10_60|par|4|trabalhou |n_batidas=4
-ESTRUTURA 2|272|2026-12-03|ESTRUTURA|252|0|0|-252|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
-ESTRUTURA 2|348|2026-11-21|ESTRUTURA|750|694|694|-56|diverge_10_60|par|2|folga |n_batidas=2
-ESTRUTURA 2|516|2026-11-29|ESTRUTURA|667|245|245|-422|diverge_acima_60|par|2|trabalhou |n_batidas=2
-ESTRUTURA 2|601|2026-11-22|ESTRUTURA|576|0|0|-576|e6_zero_esp_trabalho|par|0|trabalhou |n_batidas=0
-ESTRUTURA 4|857|2026-11-28|ESTRUTURA|303|0|0|-303|e6_zero_esp_trabalho|par|1|trabalhou |n_batidas=0
-FIM_LISTA
-E6_COLABS_DIVERGENTES 92
-FIM_SONDA
-rc_sombra=0
-```
-
-## 06/12 13:39 · sessao ecec569ad46a · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-**Bloqueia 1 — falta rodar P1 na pista.** Corrigi a âncora de `regenerar_perde_o_dia` no teste. O mutante continua trocando `hoje=hoje` por `hoje=timezone.localdate()` na chamada final da regeneração. A quebra de linha fixa a indentação e evita que o padrão também case com a chamada interna do outbox. [Âncora corrigida](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-133441/app/colaboradores/tests/test_feriado_matriz_p1.py:61) · [Chamada do outbox](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-133441/app/ponto/portas/celula.py:402) · [Chamada final](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-133441/app/ponto/portas/celula.py:448) [nao verificado]
-
-- **Antes**, reproduzi em memória o `RuntimeError` do anexo. A âncora casava duas vezes e o executor exigia uma. **Depois**, os dois testes R6 passaram em memória, com dublês de CLI, relógio e persistência. Na regeneração real, o mutante fez D+1 entrar em `despachados` e acionou a asserção `MORDE:`. [Evidência no relatório](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-133441/app/r.md:12) [nao verificado]
-- **Execução normal.** O isolado e o módulo inteiro pararam no mesmo erro de importação, `_FailedTest.test_feriado_matriz_p1`, por falta de `django.core`. A busca textual e por AST encontrou zero módulos vizinhos que importam `_mutante`. [Resultados](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-133441/app/r.md:14)
-- **Histórico.** O literal do anexo corresponde à chamada final da regeneração na cópia. A linha exata em `8274f718e^` segue [nao verificado]. [Registro](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-133441/app/r.md:6)
-
-_10950 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10952 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
