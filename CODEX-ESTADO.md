@@ -1,7 +1,61 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 22:07** · publicado em **05/12/2026 22:14** (UTC-3)
+> Ultima resposta processada: **05/12/2026 22:26** · publicado em **05/12/2026 22:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 22:26 · sessao 5faac8938f16 · RAZAO-DA-SOBRA · sonda · origem=Code
+
+RESUMO: vermelho | proximo: conferir em producao a contagem das 463 linhas por faixa de horario | onde: bin/sonda_leitura.sh:71  
+leis lidas: DINHEIRO 1(b) e 2 (.claude/skills/dinheiro-e-exportacao/SKILL.md:21 e :30), L-113 (app/docs/LEIS.md:155), LEI-AKITA 8 (CLAUDE.md:29)
+
+O wrapper local retornou `sonda_leitura: sonda_prova09.py nao existe` e saiu com código 1. Entrego o conteúdo de `r.md` aqui, conforme a regra de somente leitura. `bin/sonda_leitura.sh:71`
+
+Transcrição integral da saída raspada fornecida. A execução em produção está [nao verificado] nesta cópia.
+
+```text
+sonda_leitura: sonda_prova09.py [3d1b0ca20da02d9e] no cpuset 4-7, lendo saas_hasner como leitor (LEITURA)
+
+hash 9 1 eb1f07c6f69e
+hash 9 2 48a90fc29725
+hash 9 3 bf7a22509bc7
+hash 9 4 e396fbee4b26
+hash 9 20 d41d8cd98f00
+hash 9 21 d41d8cd98f00
+hash 9 29 d41d8cd98f00
+hash 10 1 42a2bbb60a66
+hash 10 2 690ea07aae02
+hash 10 3 9b4d5a8621f4
+hash 10 4 6f6d5bf0b8de
+hash 10 20 d41d8cd98f00
+hash 10 21 d41d8cd98f00
+hash 10 29 d41d8cd98f00
+emp2_comp09 linhas 463
+emp2_comp09 col 612 criado 20/09 18:11 atualizado 04/12 11:35
+emp2_comp09 col 935 criado 20/09 18:11 atualizado 04/12 11:30
+emp2_comp09 col 287 criado 20/09 18:11 atualizado 03/12 05:59
+emp2_comp09 col 415 criado 20/09 18:12 atualizado 01/12 16:36
+emp2_comp09 col 947 criado 20/09 18:12 atualizado 01/12 12:50
+emp2_comp09 col 670 criado 20/09 18:12 atualizado 01/12 12:48
+emp2_comp09 col 567 criado 20/09 18:11 atualizado 01/12 12:45
+emp2_comp09 col 860 criado 20/09 18:12 atualizado 01/12 05:53
+emp2_comp09 col 566 criado 20/09 18:12 atualizado 30/11 11:05
+emp2_comp09 col 97 criado 20/09 18:14 atualizado 30/11 07:19
+emp2_comp09 col 824 criado 20/09 18:12 atualizado 27/11 16:59
+emp2_comp09 col 348 criado 20/09 18:12 atualizado 24/11 09:33
+emp2_comp09 col 639 criado 20/09 18:14 atualizado 19/11 12:32
+emp2_comp09 col 572 criado 20/09 18:12 atualizado 18/11 14:29
+emp2_comp09 col 788 criado 20/09 18:12 atualizado 17/11 21:25
+```
+
+Comparação dos valores fornecidos. O RELATO registra a `prova09_depois` às 20:43 e a referência à foto das 11:22. Os hashes históricos em produção estão [nao verificado] nesta cópia. `app/docs/RELATO.md:21041`
+
+```text
+PROVA09: emp2=48a90fc29725 igual_antes_1122=nao igual_depois_2043=sim
+```
+
+Das 15 linhas detalhadas no recorte, **2** têm `atualizado` em 04/12 entre 11:22 e 20:43 (`col 935` às 11:30 e `col 612` às 11:35) e **0** depois das 20:43. A contagem entre todas as 463 linhas está [nao verificado].
+
+O cálculo do hash exclui `atualizado_em`. Quais campos ou linhas explicam a divergência em relação à foto das 11:22 fica [nao verificado]. `app/ponto/management/commands/lavrar_dias_pagos.py:68`
 
 ## 05/12 22:07 · sessao cf21e8d5989f · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
 
@@ -453,25 +507,4 @@ Os REDs diretamente correspondentes são `chamados.tests.test_e4c_b2_cerca_retra
 
 As curas acima ficam em testes ou no comando de gerenciamento, fora da pétrea, de `crons.py` e de `models/`. A volta de documentação tem uma restrição separada para o papel Codex construtor, pois o wrapper também veda caminhos fora de `app/` e `bin/`. `CLAUDE.md:226`, `CLAUDE.md:239`, `bin/codex_pergunta.sh:293`, `bin/codex_pergunta.sh:895`.
 
-## 05/12 20:59 · sessao 6fb6d6965ed9 · UI-RESCISAO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: sessão registrar somente a deleção no índice e no commit | onde: app/r.md:1  
-leis lidas: LEI-AKITA 5 e selo de conduta (CLAUDE.md:22, CLAUDE.md:58), RED-CERTO (CLAUDE.md:224, CLAUDE.md:245), L-126 (app/docs/LEIS.md:147), WRAPPER-JA-2811-1840 (app/docs/PROMPTS.md:3265).
-
-Removi `app/r.md` da cópia. O Git mostrou apenas essa deleção, sem alterações preparadas no índice, e `git diff --check` passou. O arquivo ainda consta no índice da base porque `git rm` e o commit escreveriam em `.git`, fora da permissão desta volta. (app/r.md:1, CLAUDE.md:226)
-
-O `git ls-tree` confirmou a ausência em `main`. O `git grep` encontrou zero leitores de `app/r.md` no código de `app/`. As menções encontradas são registros em documentação ou referências a outros relatórios em comentários e docstrings. (app/docs/RELATO.md:88, app/folha/tests/test_retrato_por_que_por_dia.py:1589, app/ponto/tests/test_ramo2b_turno_que_cruza.py:3)
-
-Mensagem para a sessão usar no commit. (CLAUDE.md:58) [nao verificado]
-
-```text
-OBRA UI-RESCISAO c1z4
-
-LEI-AKITA: origem=app/r.md (artefato de volta no indice), testemunha=n/a, RED=n/a (remocao de artefato), quem-mais-le=0 leitores (grep r.md em app/), juizes novos=0, padrao=n/a (instrumento)
-
-DELECAO: app/r.md nao existe em main e nenhum codigo o le.
-```
-
-RED e mutante não se aplicam à remoção do artefato. O RED Django de `turnos.py` segue com a sessão. (logs/UI-RESCISAO/final/laudo_c1z3.md:7, logs/UI-RESCISAO/final/laudo_c1z3.md:8)
-
-_10777 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10778 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
