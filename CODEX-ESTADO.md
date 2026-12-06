@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 20:27** · publicado em **06/12/2026 20:30** (UTC-3)
+> Ultima resposta processada: **06/12/2026 20:36** · publicado em **06/12/2026 20:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 20:36 · sessao 3c6e31512dfb · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
+
+Implementei os quatro reparos e deixei o diff na cópia, com o HEAD em `6b7029838`. O [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:1) contém as asserções vermelhas, os resultados verdes, os mutantes e o censo dos leitores.
+
+Os quatro REDs falharam na base com 8 falhas de asserção e passaram após a cura. Cada mutante voltou a derrubar o RED correspondente. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:6)
+
+- **B1** — Voltar a escolher a primeira ou a última lâmpada pelo tipo fez o intervalo responder pela ponta do turno. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:10)
+- **B2** — Exigir o marcador na ata para a projeção sem destino consultar o lastro voltou a trocar `None` por `False`. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:11)
+- **B3** — Retirar a trava da Empresa e manter o `atomic` voltou a permitir alteração da ata entregue na inter intercalação determinista. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:12)
+- **B4** — Omitir o marcador de `marcos_apagados` derrubou supra-juiz, placar e relatório. Voltar a exigir `dia['ponta_sem_par']` derrubou só o supra-juiz. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:13)
+
+Os seis módulos principais deram **`Ran 91 tests` · `OK`**. O Ruff local `0.17.4` passou sem B023/F401. O relatório registra os módulos que falharam na importação por dependências ausentes e os casos do supra-juiz reexecutados em memória. A suíte integral com Django e a certificação ficam **[nao verificado]**. [Suítes](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:24) [nao verificado]
 
 ## 06/12 20:27 · sessao c4a9b25755e9 · - · - · origem=Ronald (tmux)
 
@@ -368,20 +381,4 @@ RESUMO: bloqueia 6 | proximo: devolver c2 para corrigir a autoridade de pausa e 
 
 Conferi os quatro blobs-base pelos IDs do anexo. Reproduzi os contraexemplos de pareamento e dono em memória, com adaptadores de fuso, carga e dependências do Django. Hash global do commit, suíte Django, 14 mutantes relatados pelo construtor, REMEDE e efeito nos 43 dias de produção [nao verificado]. [nao verificado]
 
-## 06/12 19:50 · sessao e15b2acd4145 · SELO-LE-O-RELATO-ROTACIONADO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar Django nativo e Ruff fixado, depois colher a verificação do Opus | onde: app/core/tests/registro_relato.py:22
-
-**c2a.** Apliquei o anexo com `git apply` e conferi os três hashes. Os commits c2a e c2b ficaram pendentes pela proibição expressa de `git commit` no envelope. `app/core/tests/registro_relato.py:16` · `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:258` · `bin/tests/test_relato_guarda_pedido_de_patch.sh:330`
-
-**RED antes da cura.** Retirei em memória as duas seções e confirmei que a nota histórica ainda continha os quatro nomes. A contraprova Python falhou com `AssertionError not raised`. O selo de host saiu com `rc=1` porque o guarda deixou passar o registro sem o pedido. `app/docs/RELATO-ARQUIVO.md:36` · `app/docs/RELATO-ARQUIVO.md:25547` · `app/docs/RELATO-ARQUIVO.md:35786` · `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:285` · `bin/tests/test_relato_guarda_pedido_de_patch.sh:355`
-
-**c2b.** Os dois guardas usam o mesmo recorte e exigem os quatro nomes em cada seção encontrada. Com as duas seções retiradas, o selo de host acusou os quatro contratos ausentes. `app/core/tests/registro_relato.py:22` · `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:258` · `bin/tests/test_relato_guarda_pedido_de_patch.sh:315`
-
-**Mutante.** No Python, troquei o recorte por `(le_registro_relato(),)` em memória. A contraprova voltou a falhar com `AssertionError not raised`. No host, a troca por `(texto,)` caiu com `RED anti-vacuidade: tirar a secao da Fatia 2`. O selo final saiu com `rc=0` e derrubou os cinco mutantes. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:258` · `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:290` · `bin/tests/test_relato_guarda_pedido_de_patch.sh:389` · `bin/tests/test_relato_guarda_pedido_de_patch.sh:396`
-
-**Verificações locais.** `Fatia2RegistroTest` passou inteiro com `unittest` e substituições dos imports Django. `bash -n` e Ruff 0.17.4 passaram nos arquivos tocados, incluindo o Python embutido no selo. Django nativo e Ruff 0.16.4 [nao verificado]. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:249` · `bin/tests/test_relato_guarda_pedido_de_patch.sh:29` · `app/manage.py:11` · `app/requirements.txt:34`
-
-LEI-AKITA: origem=app/core/tests/registro_relato.py, testemunha=recorte em app/core/tests/registro_relato.py:22, RED=app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:285 + bin/tests/test_relato_guarda_pedido_de_patch.sh:355, quem-mais-le=app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:239 + bin/tests/test_relato_guarda_pedido_de_patch.sh:285, juizes novos=0, padrao=n/a (instrumento)
-
-_11043 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11044 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
