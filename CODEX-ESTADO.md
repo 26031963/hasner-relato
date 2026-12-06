@@ -1,7 +1,16 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 22:47** · publicado em **05/12/2026 22:47** (UTC-3)
+> Ultima resposta processada: **05/12/2026 22:48** · publicado em **05/12/2026 22:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 22:48 · sessao 11aee1cd782f · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+**c27 em memória: 45 mutantes, 45 mortos por asserção, 0 sobreviventes e 0 âncoras inválidas.** Atualizei as nove âncoras e preservei os 45 mutantes. O executor rejeita âncoras ausentes ou duplicadas antes do controle. As mudanças de código ficaram no executor e na bateria de testes. [Executor](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/chamados/tests/e4b_c7_mutantes.py:275) [nao verificado]
+
+- `cartorio_ignora_lavra_anterior` exclui a lavra anterior da reserva ao CSF. Com entrada às 19h e saída às 07h registradas, o cartório grava `concorde` e mantém o chamado aberto nessa passada. O mutante resolve o chamado, com e sem fio. [Teste do cartório](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/tests/test_e4b_c5_sem_banco.py:1279) [nao verificado]
+- `absolvicao_antes_da_relavra` executa a absolvição genérica antes do CSF. No teste, um chamado tem lavra CSF e o outro é de folga sem batidas. Os dois fecham, mas o mutante inverte a ordem esperada das notas de `34, 35` para `35, 34`. [Teste do consumidor](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/tests/test_e4b_c5_sem_banco.py:325) [nao verificado]
+
+Os 56 testes da bateria de ponto em memória passaram, incluindo **col246, célula 136215, chamado 36424**. O recorte completo da c27, a execução ORM e a certificação pelo Code e pelo opus ficam [nao verificado]. [Caso col246](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/tests/test_e4b_c5_sem_banco.py:236) · [Relatório r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:1) [nao verificado]
 
 ## 05/12 22:47 · sessao 46c3b97dbe52 · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · verificador · origem=Code
 
@@ -485,12 +494,4 @@ Os casos sem frase e sem lei falharam antes da cura porque a base devolvia rc 0.
 
 Certificação pelo Code, laudo do opus e publicação em produção [nao verificado].
 
-## 05/12 21:29 · sessao 91a20101f979 · UI-RESCISAO · construtor · origem=Code
-
-Acrescentei um teste que injeta `hoje=06/10` às 00:05 de 07/10 em São Paulo, com uma única entrada às 00:01. O teste espera `None`. [test_rescisao.py](/home/ronald/wt-codex-ui-rescisao-210800/app/folha/tests/test_rescisao.py:412) [nao verificado]
-
-Em memória, o teste passou com HEAD e falhou com `AssertionError` no `assertIsNone` quando m1 recalculou o dia e retornou um turno aberto. O hunk reconstruído está no relatório e foi usado só em memória. A execução no Django e a correspondência textual com o hunk original de c1z5 ficam [nao verificado]. [r.md](/home/ronald/wt-codex-ui-rescisao-210800/app/r.md:8) [nao verificado]
-
-O commit ficou pendente pela vedação a `git commit` no brief. A mensagem com `padrao=Clock Injection` e o relatório estão fora do índice. [msg_c1z6.txt](/home/ronald/wt-codex-ui-rescisao-210800/app/msg_c1z6.txt:7) [nao verificado]
-
-_10786 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10787 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
