@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 02:59** · publicado em **06/12/2026 02:58** (UTC-3)
+> Ultima resposta processada: **06/12/2026 03:08** · publicado em **06/12/2026 03:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 03:08 · sessao b562f609b424 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
+
+A c23 ajusta os quatro dublês à leitura de C21, preserva os asserts e tetos e corrige o B023 na origem ao capturar `fonte=fonte` no teste de horizonte. [Relatório da c23](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:1) · [Mensagem de commit](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/msg_c23.txt:1) [nao verificado]
+
+A execução da Folha e do teste de horizonte registrou `Ran 48 tests` e `OK (skipped=4)`. R15 e o caso de pendência administrativa da Grade passaram em memória. Os módulos completos de Chamados e Grade ficaram bloqueados pela falta de Django [nao verificado]. O Ruff local 0.17.4 passou em todo o `app/`. A versão fixada, 0.16.4, fica [nao verificado]. [Execuções locais](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:16) · [Ruff](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:14) [nao verificado]
+
+**Mutantes exercitados**
+
+- Remover `respondida` em R15 reproduziu os dois erros e a falha do coletor. Forçar `True` ou `False` fez falhar, respectivamente, a expectativa de Q3 ou Q4. [R15](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:10) [nao verificado]
+- Remover `respondida` de `_validar` reproduziu cinco erros na Folha e em c6. Removê-lo das leituras de 81 e 83 reproduziu o erro de c2. [Folha e c6](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:11) · [Folha c2](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:12) [nao verificado]
+- Remover `respondida` de `ler_tarefa` reproduziu o erro de pendência administrativa em memória. Remover `fonte=fonte` voltou a disparar B023. [Grade](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:13) · [Ruff](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:14) [nao verificado]
+
+## 06/12 03:02 · sessao 621e25513ece · E4C-F8-FILA-POS-POUSO · leitura · origem=Code
+
+RESUMO: vermelho | bloqueia 14 | proximo: c23 corrigir os dubles e obter o diagnostico do Ruff | onde: app/chamados/services/tarefa_do_dia.py:175  
+leis lidas: LEI-AKITA 1, 2 e 5 (`CLAUDE.md:11`, `CLAUDE.md:14`, `CLAUDE.md:22`), L-130 (`app/docs/LEIS.md:151`), contrato do Esmeril (`app/core/tests/test_contract_esmeril.py:1`, `app/ruff.toml:5`)
+
+Dos 14 registros, **13 são (b)**, incluindo o `FAIL` agregado de R15, e **1 é (c)**. **(a)** fica sem regressão de produção demonstrada por esses vermelhos. C19 lê `leitura.respondida`, preenchido pelo resultado de **C21** sobre `DecisaoPergunta.composta(..., agora=agora)`. C21 julga o par instante e texto, e o compositor recorta a sequência antes de reduzi-la. A autoridade está correta, sem leitura lateral de resposta em C19. `app/chamados/tests/test_e3_portas_tarefa.py:762`, `app/chamados/tests/test_e3_portas_tarefa.py:771`, `app/core/tests/test_contract_esmeril.py:24`, `app/chamados/services/tarefa_do_dia.py:175`, `app/chamados/services/tarefa_do_dia.py:448`, `app/core/juizes.py:313`, `app/chamados/juizes.py:1722`, `app/chamados/models.py:4821`
+
+| Vermelho | Classe | Cura mínima para c23 |
+|---|---|---|
+| R15 `ERROR` Q3 e `ERROR` Q4 | **(b)** | Preencher `LeituraFixture.respondida` com `False` em Q3 e `True` em Q4. Os casos já distinguem resposta vazia de resposta com texto. `app/chamados/tests/test_e3_portas_tarefa.py:738`, `app/chamados/tests/test_e3_portas_tarefa.py:762` |
+| R15 `FAIL` agregado | **(b)** | Mesma cura. Os erros de Q3 e Q4 interrompem os subtestes antes de `coletor.append`, e a comparação final exige as duas linhas. O ensaio em memória reproduziu os dois erros e o `FAIL`, e passou com a correção só no dublê. `app/chamados/tests/test_e3_portas_tarefa.py:759`, `app/chamados/tests/test_e3_portas_tarefa.py:767`, `app/chamados/tests/test_e3_portas_tarefa.py:771` |
+| Folha `JA_1039`, `JA_941`, `JA_995` e `SP_876` | **(b)** | Pôr `respondida=True` na leitura sintética de `_validar`, que já fornece resposta com texto. Em `SP_876`, a quebra vem da chamada a `_validar` para o outro dia. `app/folha/tests/test_os6_botao_do_dia.py:41`, `app/folha/tests/test_os6_botao_do_dia.py:44`, `app/folha/tests/test_os6_botao_do_dia.py:59`, `app/folha/tests/test_os6_botao_do_dia.py:111` |
+| Folha `_c2`, `test_C19_ancora_terminal_nao_herda_alcance_da_outra_instancia` | **(b)** | Preencher `respondida=True` nas leituras de 81 e 83, as duas respostas textuais. A pergunta 82 tem ato de absorção. `app/folha/tests/test_os6_botao_do_dia_c2.py:425`, `app/folha/tests/test_os6_botao_do_dia_c2.py:429` |
+| Folha `_c6`, `test_RED_validar_fora_da_fila_abre_pergunta_do_cartao_vigente` | **(b)** | A correção em `_validar` cobre este teste pelo helper importado. `app/folha/tests/test_os6_botao_do_dia_c6.py:15`, `app/folha/tests/test_os6_botao_do_dia_c6.py:103`, `app/folha/tests/test_os6_botao_do_dia.py:44` |
+| Grade `test_RED_resolver_dia_oculta_validar_com_pendencia_admin`, `g1`, `g4` e `g5` | **(b)** | Em `ler_tarefa`, compor com `atos.composta(p, agora=agora)` e passar a `_tarefa_pura` um dublê com `validada_em` da leitura composta e `respondida` calculado pelo `pergunta_respondida` que o harness já fornece. `app/ponto/tests/test_resolver_f1a_grade.py:111`, `app/ponto/tests/test_resolver_f1a_grade.py:152`, `app/ponto/tests/test_resolver_f1a_grade.py:167`, `app/ponto/tests/test_resolver_f1a_grade.py:192`, `app/ponto/tests/test_resolver_f1a_grade.py:217`, `app/ponto/tests/test_resolver_passa_na_frente.py:172` |
+| `test_ruff_zero` | **(c)** | Na c23, rodar `ruff check . --no-cache --output-format concise` a partir de `app/`, com a versão fixada, e corrigir a ocorrência na origem. O anexo mostra retorno `1`. Regra, arquivo, linha e correção exata **[nao verificado]**. `app/core/tests/test_contract_esmeril.py:19`, `app/core/tests/test_contract_esmeril.py:24`, `app/requirements.txt:34` |
+
+`colaborador_id` aparece no relato inicial sem traceback correspondente no anexo **[nao verificado]**. As leituras desse campo em `_fatos_das_perguntas` já existiam no pai da c19. `app/chamados/services/tarefa_do_dia.py:396`, `app/chamados/services/tarefa_do_dia.py:467`, `app/chamados/services/tarefa_do_dia.py:472`
+
+Para fechar a c23, aplicar as quatro correções de dublê da tabela, corrigir o diagnóstico do Ruff na origem e rodar os testes dirigidos antes da inteira, com os asserts e tetos atuais. Em memória, R15 e os seis testes da Folha passaram com as correções propostas. Na Grade, conferi a chamada a `ler_tarefa` com o adaptador. O resultado dos quatro testes completos da Grade e de uma nova inteira **[nao verificado]**. `app/chamados/tests/test_e3_portas_tarefa.py:771`, `app/folha/tests/test_os6_botao_do_dia.py:104`, `app/folha/tests/test_os6_botao_do_dia_c2.py:430`, `app/folha/tests/test_os6_botao_do_dia_c6.py:107`, `app/ponto/tests/test_resolver_f1a_grade.py:109`, `app/core/tests/test_contract_esmeril.py:24`
+
+## 06/12 02:59 · sessao 16e697b16638 · E4B-SCA-25-COBRANCA-INDEVIDA · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: re-rodar o módulo isolado no SHA 4f06df941 | onde: app/docs/RELATO.md:20628  
+leis lidas: CLAUDE.md:11, app/docs/LEIS.md:131, .claude/skills/cura-e-selos/SKILL.md:44, .claude/skills/suite-e-pistas/SKILL.md:18 e :45
+
+**(b) Instabilidade conhecida do harness de clique via CDP.** O traceback da c30 chega à asserção de `motivo`. A essa altura, o teste já validara o POST Django `204`, o toast de sucesso e a persistência de `falta/aprovada`. O `pronto: false` com `ABONA` e chips `[1, 0, 0]` é a última medição do documento inicial. As asserções de efeito, chips e painel após a recarga ficaram sem avaliação. [POST e persistência](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/core/tests/test_smoke_clique_ausencia_efeito.py:138), [sonda](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/core/tests/test_smoke_clique_ausencia_efeito.py:35), [falha e asserções](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/core/tests/test_smoke_clique_ausencia_efeito.py:168).
+
+**Caminho do diff.** A lista anexada deixa fora a view, os templates da lista e do painel e o JS de salvar e recarregar, que vive no template da lista. Há sobreposição no backend. O POST chama `editar_ausencia_registro` em `app/ponto/services/ausencia.py`, listado no diff. Nesse caso, a gravação passou pela verificação do teste antes da chamada ao Chromium. [Lista, efeito e chips](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/ponto/views.py:2314), [formulário do painel](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/templates/ponto/partials/painel_ausencia.html:148), [POST e recarga no JS](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/templates/ponto/ausencias.html:261), [chamada ao serviço](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/ponto/views.py:2978), `arquivos_do_diff.txt:40`.
+
+**Grep.** A assinatura literal aparece no `RELATO.md`. O driver tem tratamento genérico: responde a `Fetch.requestPaused` com `Fetch.fulfillRequest` ou `Fetch.failRequest` e publica a rejeição CDP como `motivo`. A busca não encontrou tratamento específico para `Invalid InterceptionId.`. O RELATO registra o mesmo método com a mesma mensagem em outra obra, seguido de inteira verde no mesmo SHA. A requisição, o comando CDP e o gatilho exato da c30 estão [nao verificado]. [Tratamento genérico](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/core/tests/smoke_feriado_chromium.js:48), [comandos Fetch](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/core/tests/smoke_feriado_chromium.js:78), [mesma falha](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/docs/RELATO.md:98), [repetição verde](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/docs/RELATO.md:133).
+
+**Conduta da casa.** Para esta triagem, o registro orienta re-rodar `core.tests.test_smoke_clique_ausencia_efeito` isolado na mesma cópia. A cura do harness tem obra própria, `SMOKE-CHROMIUM-ENCERRA-0`. Se o recorte passar, o pré-opus ainda exige inteira verde, e o pouso exige inteira certificada, sem repetição automática em outra pista por falha de Chromium. Resultado do recorte da c30 [nao verificado]. [Conduta para a assinatura](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/docs/RELATO.md:20628), [obra do harness](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/docs/RELATO.md:1394), [pré-opus](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/.claude/skills/cura-e-selos/SKILL.md:44), [certificação e regra de rota](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/.claude/skills/suite-e-pistas/SKILL.md:45).
 
 ## 06/12 02:59 · sessao 9b006e38b1ba · - · - · origem=Ronald (tmux)
 
@@ -385,54 +431,4 @@ Os cinco leitores e a TV consultam o juiz em lote. O selo exige os IDs corretos,
 
 O comando exato para gerar `red_c4` na árvore **HEAD + teste das 07:00** está no [r.md:10](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:10). O relatório também registra a decisão de cadastro que falta para os níveis de 8 h e 13 h, a sonda de leitura e a mensagem `LEI-AKITA`. **Log do runner, contagem SQL e impacto em PROD [nao verificado].** [r.md:48](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:48) [nao verificado]
 
-## 06/12 02:04 · sessao ad370773588f · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
-
-RESUMO: achado | bloqueia 1 | proximo: Code rodar o arquivo de testes no Django | onde: app/manage.py:11
-
-leis lidas: `CLAUDE.md:22`, `CLAUDE.md:59`, `CLAUDE.md:123`, `app/docs/BACKLOG.md:1424` (O7), `app/docs/PROMPTS.md:3225` (RED-CERTO), `app/docs/LEIS.md:147` (L-126)
-
-**Cura 5B.** A validação e o carimbo de materialização convergem para o único `strftime` do arquivo. Ele agora formata `timezone.localtime(quando)` com dia e hora, usando o fuso do Django. A fixture fixa de `19/11/2026 01:30Z` exibe `18/11/2026 22:30`. `app/ponto/services/procedencia_batida.py:74`, `app/ponto/services/procedencia_batida.py:99`, `app/config/settings/base.py:94`, `app/ponto/tests/test_procedencia_batida.py:33`
-
-| Ramo | RED no código anterior à cura | Mutante executado em memória |
-|---|---|---|
-| Validação | O assert esperava `18/11/2026 22:30` e recebeu `Resposta validada em 19/11/2026 por Ana Souza.` `app/ponto/tests/test_procedencia_batida.py:48` | Usar `quando` cru só na validação fez esse assert falhar com `19/11/2026 01:30`. O teste da materialização passou. `app/ponto/services/procedencia_batida.py:99`, `app/ponto/tests/test_procedencia_batida.py:48` |
-| Materialização | O assert esperava `18/11/2026 22:30` e recebeu o carimbo com `19/11/2026 por Ana Souza.` `app/ponto/tests/test_procedencia_batida.py:55` | Usar `quando` cru só na materialização fez esse assert falhar com `19/11/2026 01:30`. O teste da validação passou. `app/ponto/services/procedencia_batida.py:99`, `app/ponto/tests/test_procedencia_batida.py:55` |
-
-Os dois testes passaram com a cura em memória, executando `procedencia` da cópia com dependências Django simuladas. A execução do arquivo completo parou na importação de `django.core`. Suite Django, hash da cópia e certificação pelo Code e pelo opus **[nao verificado]**. `app/ponto/tests/test_procedencia_batida.py:32`, `app/manage.py:11`, `app/docs/LEIS.md:147`
-
-O relato e o corpo do commit ficam nesta resposta, conforme o perímetro de dois arquivos e a vedação de `git commit` no despacho. O glossário nomeia a fonte única da legenda como **Single Source of Truth / Aggregate Root**. Para a apresentação em fuso local, a referência direta é a seção 4. `app/docs/GLOSSARIO.md:11`, `CLAUDE.md:59`, `CLAUDE.md:123`
-
-```text
-LEI-AKITA: origem=app/ponto/services/procedencia_batida.py:99, testemunha=timezone.localtime (settings TIME_ZONE, app/config/settings/base.py:94), RED=app/ponto/tests/test_procedencia_batida.py::ProcedenciaBatidaFusoTest::test_validacao_exibe_dia_e_hora_locais + app/ponto/tests/test_procedencia_batida.py::ProcedenciaBatidaFusoTest::test_materializacao_exibe_dia_e_hora_locais, quem-mais-le=app/ponto/services/espelho.py:725 + app/relatorios/pdf_espelho.py:646 + app/colaboradores/services/calendario.py:771, juizes novos=0, padrao=Single Source of Truth / Aggregate Root
-```
-
-## 06/12 02:04 · sessao cd201b80fce6 · BECO-FIO-FECHADO-CELULA-ABERTA · construtor · origem=Code
-
-Entreguei a fatia 1 da c79. O cartório lê `fora_vinculo` pela porta pública `grade_da_celula`, com a ata preparada para a própria lavra. A K9 passou a preservar as classes A/C da O66 em competência fechada. As demais células voltam ao fluxo de relavra, inclusive no pós-vínculo. [Cura, aval e escopo](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:10) [nao verificado]
-
-Na medida em memória, o dia vazio pós-demissão com batida apurável distante passou de `furo` a `concorde`. Com batida no próprio dia, `FURO_PARCIAL` persistiu. Nas bordas, uma lâmpada dispensada fez o T4.2 reconhecer fato e, na fixture com outra lâmpada faltando, mudou `concorde` para `furo`. A matriz também registra o dia da demissão sem situação de desligado, a pré-admissão e os casos de órfã e minutos realizados. [Impacto por classe](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:16) [nao verificado]
-
-**RED-CERTO local.** No c78, o escritor canônico gravou `veredito_em`, mas a guarda deixou `julgada_em` vazio. O replay teve 11 falhas de asserção e zero erros. Com a cura, os 11 testes O66 passaram, assim como o recorte ampliado de 100 testes. Um recorte adicional reproduziu o mesmo `ImportError: NAO_FECHADOS` no c78 e na cópia. Suite da casa, ORM e impacto em produção [nao verificado]. [Evidência](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:33) [nao verificado]
-
-Os nove mutantes falharam por asserção. Eles reintroduzem a exigência de situação desligada, ignoram a lâmpada dispensada, anulam o T4.2 no pós-demissão, restauram a K9 genérica nos ramos sem adesão e normal, retiram a proteção A/C, congelam a classe DP ou restauram um dos dois rótulos antigos. [Mutantes e asserções](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:35)
-
-Comando para o Code guardar `red_c79` na cópia com os testes c79 sobre o código de produção do c78. [Runner da casa](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/bin/suite.sh:26) [nao verificado]
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 bash bin/suite.sh --dir "$PWD" --parallel 1 \
-  --only 'chamados.tests.test_o66_classe_c_memoria' -- -v 2
-```
-
-A mensagem de commit e o censo de leitores estão no [r.md](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md). [nao verificado]
-
-## 06/12 01:55 · sessao 226597da193f · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
-
-**C11 bloqueada.** O medidor direto saiu com `rc=1` porque `crontab -l` recebeu `Permission denied`. O único arquivo deixado na cópia foi o relatório. `cmp` confirmou que o JSON de trabalho é idêntico ao HEAD. [Execução direta](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/r.md:12) · [Estado da cópia](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/r.md:114)
-
-O import de `crons.py` no c10 passou. Reproduzi o erro histórico depois do import, quando a linha 73 chamou o filtro e este leu o `sched` derivado da sombra. Nesse ponto, a chamada já estava fora do alcance do `except Exception` da linha 41. [Traceback e reprodução](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/r.md:4) [nao verificado]
-
-O medidor real rodou com `rc=0` em uma sonda que usou o placar fornecido e a grade renderizada do c10 no lugar da grade instalada. O JSON da sonda teve **34 chaves alteradas e 14 novas**, incluindo `lavrar_cxr_do_motor` com **1101 s** e `selo_leitores_no_mesmo_numero` com **1830 s**. A sombra ficou às **00:13** e o noturno às **05:03**. A sonda não levantou `CronNaoCabe`. O impacto com a grade instalada fica **[nao verificado]**. [Tabela completa](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/r.md:36) · [Horários derivados](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/r.md:91) [nao verificado]
-
-Com o JSON da sonda, `test_orcamento_cron.py` e os dois selos de shell passaram com `rc=0`. Os outros dois módulos do c10 saíram com `rc=1` no import de `django.core` e ficam **[nao verificado]**. O contrato de duração falhou no HEAD pelas duas chaves ausentes, passou com a sonda e voltou a falhar ao remover cada chave separadamente em memória. [Testes e mutantes](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/r.md:100) [nao verificado]
-
-_10837 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10840 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
