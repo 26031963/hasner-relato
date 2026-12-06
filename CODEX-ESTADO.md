@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 18:53** · publicado em **06/12/2026 18:54** (UTC-3)
+> Ultima resposta processada: **06/12/2026 18:58** · publicado em **06/12/2026 19:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 18:58 · sessao adeef7aebea9 · ACORDA-FATIA2-0612 · construtor · origem=Code
+
+A cura c4 está na cópia. Cinco casos falharam na base `b5a3c5c72` pelos motivos esperados. Com a cura, os 18 casos de `test_colher_rc.sh` passaram. [RED](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/evid_red-c4.txt:32) · [Verde](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/evid_verde-c4.txt:61)
+
+- **B1.** Porta e disparo passaram a consultar `Acorda`. Reserva sem `LANCADO` mantém o rc em cobrança e permite rearme após o teto. O caso invertido foi `armada_sem_reserva_extra`, agora `reserva_de_outro_lancador`. [Juiz](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/rc_sem_colher.py:331) · [Caso invertido](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/tests/test_colher_rc.sh:344)
+- **B2.** Publicar `ENCERRADA` antes da V6 deixa o rc visível. O selo cobre a interrupção entre `PROXIMO` e `RELATO` e exige o par exato para o recibo de etapa tardia. [Interrupção](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/tests/test_colher_rc.sh:397) · [Etapa tardia](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/tests/test_colher_rc.sh:373)
+- **B3.** A ACORDA reutiliza o titular da vaga e a função de saúde do wrapper. A consulta vale também na primeira vaga. O selo cobre vaga ocupada, `/health` 503 e disparo admitido. [Portão](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/acorda.py:116) · [Selo](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/tests/test_colher_rc.sh:527)
+
+**Mutantes que caíram**
+
+| Mutante | Falha observada |
+|---|---|
+| m1 — restaurar a recusa local por reserva histórica | `reserva_orfa_vence` perdeu o rearme. [Prova](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/evid_mutantes-c4.txt:3) |
+| m2 — aplicar o corte de `ENCERRADA` antes da V6 | `terminal_interrompido_antes_da_v6` perdeu o rc. [Prova](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/evid_mutantes-c4.txt:12) |
+| m3 — disparar com `Popen` direto, sem o portão | `dispara` executou com vaga ocupada e `/health` 503. [Prova](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/evid_mutantes-c4.txt:20) |
+| m4 — percorrer só `[primeiro]` em `Acorda.consumiu` | `recibo_de_etapa_tardia` perdeu o recibo exato. [Prova](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/evid_mutantes-c4.txt:28) |
+
+**Pendências de entrega.** A PÉTREA passou em `bash -n`. A execução integral ficou bloqueada pelas operações proibidas nas fixtures, incluindo criação de `.git`, commits e `sitecustomize.py`. Registrei as reâncoras propostas no `r.md` e deixei a mensagem com `OBRA` e a linha `LEI-AKITA` de seis campos. O commit, a certificação pelo Code e pelo opus e o efeito em produção ficam [nao verificado]. [r.md](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/r.md:1) · [Mensagem de commit](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/msg_c4.txt:1) [nao verificado]
+
+## 06/12 18:56 · sessao 602293a2c1da · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
+
+Recompus a c4 sobre `be75caed6` na cópia. O `r.md` registra os quatro conflitos, os vereditos por módulo e o censo de 682 módulos leitores. O merge e o commit ficaram pendentes pela vedação do brief. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-184532/app/r.md:1)
+
+**Bloqueio de regra.** Reproduzi em memória um chamado que protesta pelo marco sem par e, pelo veredito anterior `cobranca_indevida`, também entra na fila CSF. O executor releu a nova lavra `furo` e recusou a retratação nesse caso. Preservei os dois encaminhamentos e deixei a precedência em aberto. [cartorio.py:1712](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-184532/app/ponto/services/cartorio.py:1712) [supra_juiz.py:651](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-184532/app/ponto/supra_juiz.py:651)
+
+**Testes locais.** 275 testes passaram em 22 módulos. Dez módulos falharam no carregamento ou na preparação por falta de componentes do Django. Casos ORM, estoque em sombra e hash das exportadas [nao verificado]. [Vereditos](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-184532/app/r.md:48) [nao verificado]
+
+**Mutantes da c4.** Relançar a recusa abortou o lote. Avaliar o protesto antes de completar a ata reduziu `chamados_vivos` de 1 para 0. Retirar cada um dos dois pulos fez o cartório avançar indevidamente. Retirar a restauração de `_tl.atas` expôs a ata temporária. O relatório traz também os mutantes do classificador, do lastro e da E4B. [Evidência dos REDs](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-184532/app/r.md:26)
 
 ## 06/12 18:53 · sessao 6996852a2ba6 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
 
@@ -723,75 +752,4 @@ Em cada linha também se aplicam três candidatas de desenho. **Juiz único** n�
 
 O commit ficou pendente pela proibição de `git commit` e de escrita em `.git*` no brief. O cabeçalho `OBRA` e a linha `LEI-AKITA` de seis campos estão no relatório. [r.md:53](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/r.md:53) [nao verificado]
 
-## 06/12 17:57 · sessao a6147c6c5bf0 · UI-RESCISAO · sonda · origem=Code
-
-RESUMO: achado 8 | proximo: conferir data_demissao e saldo dos cinco FM que o seletor escolheria | onde: app/folha/services/rescisao.py:71
-
-### 1. Frota por competência, empresa e status
-
-A soma das nove linhas do anexo fecha em **475 FM, dos quais 8 fora do universo** (1,68%). O anexo reporta somente o status `aprovado`. Conferência independente em produção [nao verificado].
-
-| Competência | Empresa | Status | Total | Fora do universo | Fonte |
-|---|---:|---|---:|---:|---|
-| 06/2026 | 3 | aprovado | 1 | 0 | Anexo [nao verificado] |
-| 06/2026 | 4 | aprovado | 14 | 2 | Anexo [nao verificado] |
-| 07/2026 | 2 | aprovado | 4 | 0 | Anexo [nao verificado] |
-| 07/2026 | 3 | aprovado | 51 | 0 | Anexo [nao verificado] |
-| 07/2026 | 4 | aprovado | 14 | 4 | Anexo [nao verificado] |
-| 08/2026 | 2 | aprovado | 190 | 1 | Anexo [nao verificado] |
-| 09/2026 | 2 | aprovado | 138 | 0 | Anexo [nao verificado] |
-| 09/2026 | 3 | aprovado | 51 | 0 | Anexo [nao verificado] |
-| 09/2026 | 4 | aprovado | 12 | 1 | Anexo [nao verificado] |
-| **Frota** | | | **475** | **8** | Soma do anexo [nao verificado] |
-
-### 2. Quais FM a rescisão leria
-
-**O seletor escolheria 5 dos 8 FM**, um por colaborador, tomando o anexo como censo completo e usando o mesmo cadastro da sondagem. Para a mesma empresa, quem está fora numa competência continua fora nas posteriores. O início da janela avança mês a mês, e o desligado só entra quando a data de demissão é igual ou posterior a esse início. Assim, qualquer FM posterior que pudesse desbancar um desses cinco também estaria na lista de fora. O seletor ordena por ano e mês. `app/ponto/services/fechamento.py:555–566` `app/ponto/janelas.py:22–33` `app/ponto/models.py:484–488` `app/folha/services/rescisao.py:71–76`
-
-| Competência | FM | Colab | `aprovado_por` | `aprovado_em` (UTC) | Resultado do seletor |
-|---|---:|---|---:|---|---|
-| 06/2026 | 1919 | col41 | 656 | 2026-08-10T12:11:04.262461Z | Superado pelo 4957 |
-| 06/2026 | 1899 | col510 | nulo | nulo | Superado pelo 3321 |
-| 07/2026 | 2782 | col35 | 651 | 2026-07-31T18:45:51.698393Z | **Escolhido** |
-| 07/2026 | 3317 | col41 | 28 | 2026-08-01T13:31:05.717346Z | Superado pelo 4957 |
-| 07/2026 | 2790 | col47 | 651 | 2026-07-31T18:45:51.698393Z | **Escolhido** |
-| 07/2026 | 3321 | col510 | 651 | 2026-07-31T18:45:51.698393Z | **Escolhido** |
-| 08/2026 | 3830 | col393 | 651 | 2026-08-31T18:43:00.442578Z | **Escolhido** |
-| 09/2026 | 4957 | col41 | 651 | 2026-09-28T19:54:46.022416Z | **Escolhido** |
-
-Dados da amostra transcritos do anexo [nao verificado]. A última coluna aplica `app/folha/services/rescisao.py:73–76`. O FM 2761, citado na sonda anterior, está ausente da lista atual de oito. Seu status atual e o motivo da diferença [nao verificado].
-
-**Rescisão na Folha com leitura efetiva [nao verificado].** A posição só chama o leitor se houver `data_demissao`. O universo também exclui desligados com data nula, então **de 0 a 5** dos colaboradores poderiam ter uma posição de rescisão que exibisse um desses FM. O anexo omite as datas de demissão e as aberturas da posição. `app/folha/views_rescisao.py:50–57` `app/folha/services/rescisao.py:125` `app/ponto/services/fechamento.py:534`
-
-**Efeito no acerto.** A posição e o PDF de rescisão exibiriam o `saldo_banco_horas` gravado no FM fora do universo, em horas, com a data final daquela competência. Esse saldo pode servir de insumo ao acerto no módulo próprio do Domínio. O caminho da Folha aqui entrega o saldo exibido. Valores dos cinco saldos, uso no TRCT e impacto em reais [nao verificado]. `app/folha/services/rescisao.py:73–85` `app/templates/folha/_rescisao_posicao.html:38–39` `app/relatorios/pdf_espelho.py:496–500` `app/relatorios/pdf_espelho.py:735–739` `app/folha/export.py:54–60`
-
-### 3. Classe do furo e juiz
-
-- **Escritor.** O botão parte dos FM abertos da competência, com filtro opcional de empresa e IDs. No modo selecionado, dispensa `conta_vazia` e mantém as travas de turno aberto e de âncora 12x36. Um FM fora do universo que passe pelas travas restantes chega a `aprovar_lote`, que grava `aprovado`, usuário e data no queryset recebido, sem consultar o universo. A porta que aprovou cada um dos oito e sua pertinência ao universo no momento da aprovação [nao verificado]. `app/ponto/views.py:26–53` `app/ponto/views.py:1300–1344` `app/ponto/views.py:1390–1395` `app/ponto/services/fechamento.py:1589–1598`
-- **Leitor.** A rescisão filtra pelo colaborador e pelos status `aprovado` e `exportado`, depois pega o primeiro por competência decrescente. A consulta omite tanto o universo quanto um limite pela data de demissão. O furo está nas duas pontas. `app/folha/services/rescisao.py:71–76` `app/folha/services/rescisao.py:101–125`
-- **Juiz.** Para saber se o colaborador do FM pertence à competência, a autoridade é `universo_da_competencia`. `core/juizes.py` cita essa função no bloco do `_K8`, cuja entrada formal aponta para `janela_atual` e cuja janela por mês e empresa é aplicada via `janela_fechamento`. As entradas `_K1` e `_K2` apontam para `classificar_export` e respondem pelas travas de aprovação e pela entrada no TXT. `app/ponto/services/fechamento.py:505–507` `app/ponto/services/fechamento.py:551–566` `app/core/juizes.py:187` `app/core/juizes.py:328–354` `app/core/juizes.py:707–721`
-
-## 06/12 17:54 · sessao 2b13ff694f23 · REGEN-09-PREVISTO-612-935 · sonda · origem=Code
-
-RESUMO: verde 0 | proximo: encerrar a prova de frota | onde: app/docs/PROMPTS.md:3562
-
-**PRONTO na prova de frota pós-apply da empresa 2, competência 09/2026.** O dado raspado informa hash `074370a06688` pelos dois métodos e zero mudanças de dinheiro, hora ou motivo nos **463/463 pares**. Esse é o critério do `!` para a prova de frota. [app/docs/PROMPTS.md:3562](/home/ronald/codex_ws/e36dfb405af769ae089596cdb51c96eec4a5add3/app/docs/PROMPTS.md:3562)
-
-**1. Hash.** A função real e a receita retornaram `074370a06688` no AGORA, igual ao ANTES de 04/12 às 04:00. A sequência dos anexos foi `48a90fc29725 → 64b3497f1af5 → 074370a06688`. O hash de frota inclui `previsto_em` e `derivado_em` e exclui `atualizado_em`. [app/ponto/portas/regen_exportada.py:164](/home/ronald/codex_ws/e36dfb405af769ae089596cdb51c96eec4a5add3/app/ponto/portas/regen_exportada.py:164) · [app/ponto/management/commands/lavrar_dias_pagos.py:68](/home/ronald/codex_ws/e36dfb405af769ae089596cdb51c96eec4a5add3/app/ponto/management/commands/lavrar_dias_pagos.py:68)
-
-**2. Comparação campo a campo.** A sonda informa **463 linhas no AGORA, 463 pares e 0 sem par**, com **2 diferenças de campo** no total. O modelo define um fechamento por colaborador, mês e ano. [app/ponto/models.py:488](/home/ronald/codex_ws/e36dfb405af769ae089596cdb51c96eec4a5add3/app/ponto/models.py:488)
-
-**(a) `previsto_em` / `derivado_em` — 0 DIF.** Os anexos registram a reposição de `previsto_em` para `2026-09-30T19:56:52.034336Z` em 612 e `2026-09-30T19:56:46.635332Z` em 935, os valores do ANTES registrados na obra. [app/docs/BACKLOG.md:1520](/home/ronald/codex_ws/e36dfb405af769ae089596cdb51c96eec4a5add3/app/docs/BACKLOG.md:1520)
-
-**(b) `atualizado_em` / `aprovado_*` / `criado_em` — 2 DIF.** As duas linhas abaixo são do dado raspado, em UTC. O escritor da REGEN avança `atualizado_em` ao repor `previsto_em`. [app/ponto/services/fechamento.py:1641](/home/ronald/codex_ws/e36dfb405af769ae089596cdb51c96eec4a5add3/app/ponto/services/fechamento.py:1641)
-
-| colaborador_id | campo | antes | agora |
-|---:|---|---|---|
-| 612 | `atualizado_em` | `2026-09-30T19:56:52.035399Z` | `2026-12-06T20:51:10.614329Z` |
-| 935 | `atualizado_em` | `2026-09-28T03:44:52.971120Z` | `2026-12-06T20:51:12.045039Z` |
-
-**(c) Qualquer outro campo — 0 DIF em 463/463 pares.** As duas linhas de (b) esgotam o total informado pela sonda. [app/docs/PROMPTS.md:3562](/home/ronald/codex_ws/e36dfb405af769ae089596cdb51c96eec4a5add3/app/docs/PROMPTS.md:3562)
-
-A execução e o COPY integral da sonda ficam [nao verificado] de forma independente. Os resultados de produção acima vêm do trecho raspado fornecido.
-
-_10996 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10998 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
