@@ -1,7 +1,134 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 17:54** · publicado em **06/12/2026 17:54** (UTC-3)
+> Ultima resposta processada: **06/12/2026 18:03** · publicado em **06/12/2026 18:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 18:03 · sessao e4748f211c99 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: vermelho | proximo: migrar os 21 sítios com juiz pronto e encaminhar as 7 perguntas de lei | onde: app/core/contratos_estruturais.py:229
+
+**N = 7 perguntas de lei de verdade. M = 21 sítios com juiz pronto. K = 8 internos de juiz.** A conferência fecha em **8 + 21 + 58 = 87**, sem sobra. `padrao=n/a (medida)`. Reexecutei o detector AST da cópia nos 798 arquivos de produção selecionados pelo teste. Foram **232 ocorrências vivas, zero novas, zero obsoletas**, das quais 87 são `J` no registro. A letra `J` registrada é a unidade da conta, inclusive quando o uso observado é projeção ou exibição. `app/ponto/tests/test_contract_no_batida_date.py:110`, `app/ponto/tests/test_contract_no_batida_date.py:487`, `app/ponto/tests/test_contract_no_batida_date.py:506`, `app/ponto/tests/test_contract_no_batida_date.py:527`.
+
+Este é o conteúdo para `r.md`, entregue em texto conforme a regra de só leitura. A correspondência da cópia com o hash informado e o efeito em produção ficam [nao verificado]. Os endereços do fechamento abaixo são os da cópia. Os cinco ordinais que mudaram de linha em relação ao anexo estão em `app/ponto/services/fechamento.py:253`, `app/ponto/services/fechamento.py:1005`, `app/ponto/services/fechamento.py:1051` e `app/ponto/services/fechamento.py:1892` ×2.
+
+## A. Internos do juiz — K = 8
+
+Considerei interno o sítio no corpo registrado ou no auxiliar que implementa um degrau do próprio veredito. **Zero dos 87** estão em `ponto/turnos.py`. As expressões desse arquivo são `P` ou `E` no literal. Estar no motor que calcula as horas do par, por sua vez, não dá autoridade sobre a pertença da batida. O registro atribui essas duas perguntas a funções diferentes. `app/ponto/tests/test_contract_no_batida_date.py:442`, `app/ponto/tests/test_contract_no_batida_date.py:462`, `app/core/juizes.py:216`, `app/core/juizes.py:1223`.
+
+| Sítio | Por que é interno |
+|---|---|
+| `app/chamados/juizes.py:55` | `_dia_da_batida` implementa o degrau por PK de `dia_do_fato`, que o registro reconhece como autoridade de `_C5`. Esse degrau também alimenta `_C14`, `competencia_do_chamado`. A própria autoridade ainda extrai ali o dia civil. `app/core/juizes.py:309`, `app/core/juizes.py:1454`, `app/chamados/juizes.py:132`, `app/chamados/juizes.py:2632`. |
+| `app/chamados/juizes.py:172` | `_dia_do_contexto_fraco` implementa o último degrau de `dia_do_fato`. O ISO pode ser carimbo de recepção no acervo legado, por isso o degrau fica abaixo da célula, do dia declarado, da PK e da disputa. `app/core/juizes.py:1454`, `app/chamados/juizes.py:130`, `app/chamados/juizes.py:141`, `app/chamados/juizes.py:154`. |
+| `app/chamados/juizes.py:206` | `dias_do_fato` declara ser a forma em lote de `dia_do_fato`. A expressão implementa o degrau por PK nessa forma. A classificação como interno vale para esse degrau, cuja entrada são as PKs recuperadas dos chamados. `app/core/juizes.py:1454`, `app/chamados/juizes.py:177`, `app/chamados/juizes.py:203`. |
+| `app/chamados/juizes.py:278` | `_plantio_na_hora_do_slot` monta a janela física do lastro. A busca é um degrau de `_decisao_materializacao_de_fato`, usado pelo `_C6` registrado, `pergunta_viva`. `app/core/juizes.py:300`, `app/chamados/juizes.py:734`, `app/chamados/juizes.py:832`, `app/chamados/juizes.py:1662`. |
+| `app/chamados/services/disputa_emissao.py:729`, `app/chamados/services/disputa_emissao.py:730` | Os dois sítios compõem o veto noturno de `_C12`, `motivo_fora_da_fabrica`. O par fechado vem de `turnos_do_colab`. O veto próprio de `_C12` testa travessia física e hoje aceita ambas as datas civis do par como referência do chamado. `app/core/juizes.py:306`, `app/chamados/services/disputa_emissao.py:721`, `app/chamados/services/disputa_emissao.py:731`, `app/chamados/services/disputa_emissao.py:794`. |
+| `app/folha/export.py:518` | `dias_ferias_com_batida` executa um crivo de `classificar_export`, registrado para `_K1` e `_K2`. A retenção testa presença física dentro das férias agendadas, na janela da competência e sobre batidas apuráveis. O dia de turno para a evidência sai em campo próprio. `app/core/juizes.py:338`, `app/folha/export.py:488`, `app/folha/export.py:517`, `app/folha/export.py:527`, `app/folha/export.py:899`, `app/folha/export.py:988`. |
+| `app/ponto/janelas.py:96` | Está no corpo de `competencia_fechada`, o `_F6` registrado. Essa autoridade aplica o corte da empresa ao dia que ela própria extrai do instante. A escolha desse dia em ato sem âncora continua relevante para a primeira pergunta de C. `app/core/juizes.py:76`, `app/core/juizes.py:324`, `app/ponto/janelas.py:87`, `app/ponto/janelas.py:96`. |
+
+## B. Juiz pronto — M = 21
+
+`turnos_do_colab` é o nome registrado para pertença ao turno. `dia_do_turno_da_batida` e `dia_das_batidas` são as faces desse mesmo julgamento para uma PK e para um lote. Preservam o dia físico da marca sem reclamante e excluem retratadas no universo vivo. Nas linhas de B, a seleção do colaborador, da PK, da amostra ou do turno continua sendo a indicada na própria linha. `app/core/juizes.py:216`, `app/ponto/turnos.py:1862`, `app/ponto/turnos.py:2942`, `app/ponto/turnos.py:2977`, `app/ponto/turnos.py:2997`.
+
+| Sítios | Pergunta e universo | Juiz registrado e face que responde |
+|---|---|---|
+| `app/api/views.py:646`, `app/api/views_core.py:635` | Qual o dia **do aberto vivo já selecionado**, antes de consultar o motivo da falta? Os ramos têm o `Turno` em mãos. `app/api/views.py:643`, `app/api/views_core.py:632`. | `turno_aberto_de`, por `Turno.data_turno`. A falta é a pergunta seguinte, de `classificar_falta`. `app/core/juizes.py:219`, `app/core/juizes.py:200`, `app/ponto/turnos.py:2282`, `app/escala/servico_jornada.py:280`. |
+| `app/api/views.py:726`, `app/api/views_core.py:718`, `app/chamados/detector_anomalias.py:140` | Qual o dia da marca aceita para consultar a escala e datar a auditoria? As duas rotas já possuem a PK. O detector recebe só o timestamp, então a identidade precisa atravessar a chamada. `app/api/views.py:661`, `app/api/views.py:711`, `app/api/views_core.py:650`, `app/api/views_core.py:700`, `app/chamados/detector_anomalias.py:126`. | `turnos_do_colab`, pela face `dia_do_turno_da_batida`. Com o dia, vínculo e marcos têm autoridades próprias. `app/core/juizes.py:216`, `app/core/juizes.py:223`, `app/core/juizes.py:1341`, `app/ponto/turnos.py:2977`. |
+| `app/chamados/management/commands/carimbar_por_batida_coincidente.py:81` | Qual o dia da única marca viva já encontrada na janela de coincidência? A janela e a regra de unicidade ficam no comando. `app/chamados/management/commands/carimbar_por_batida_coincidente.py:69`, `app/chamados/management/commands/carimbar_por_batida_coincidente.py:80`. | `turnos_do_colab`, por `dia_do_turno_da_batida` sobre a PK selecionada. `app/core/juizes.py:216`, `app/ponto/turnos.py:2977`. |
+| `app/chamados/services/desvio_escala.py:65`, `app/chamados/services/limbo_folgas.py:36`, `app/escala/regua_defesa.py:524` | Em que dia de jornada agrupar cada marca da amostra viva? O desvio conserva sua janela e sua comparação, a sugestão de folga conserva o filtro das entradas, e a régua conserva a seleção da primeira marca por grupo. `app/chamados/services/desvio_escala.py:58`, `app/chamados/services/limbo_folgas.py:36`, `app/escala/regua_defesa.py:521`. | `turnos_do_colab`, pelo mapa `dia_das_batidas` restrito às PKs da amostra. Nas duas consultas que pedem apenas timestamps, é preciso conservar as PKs. `app/core/juizes.py:216`, `app/ponto/turnos.py:2942`. |
+| `app/chamados/services/disputa_emissao.py:1213` | Qual o dia da **mesma batida-origem** para consultar o furo antes de emitir a pergunta? O emissor consulta o dia forte depois, para a mesma batida. `app/chamados/services/disputa_emissao.py:1210`, `app/chamados/services/disputa_emissao.py:1219`. | `turnos_do_colab`, por `dia_do_turno_da_batida`, que `resolver_data_evento` já usa. `app/core/juizes.py:216`, `app/ponto/turnos.py:2977`, `app/escala/servico_jornada.py:495`. |
+| `app/escala/utils.py:187` | Qual o dia do turno que o diagnóstico já selecionou para ler seus marcos de abertura? O chamador dispõe de `t.data_turno` antes de chamar o auxiliar. `app/ponto/management/commands/reconciliar_fantasmas.py:101`, `app/ponto/management/commands/reconciliar_fantasmas.py:108`. | `turnos_do_colab` é a autoridade de `Turno.data_turno`. Para esse mesmo turno, basta transportar o dia produzido pelo pareador, seguido de `EscalaColaborador.marcos_do_dia`. `app/core/juizes.py:216`, `app/core/juizes.py:223`, `app/ponto/turnos.py:319`, `app/escala/models.py:1109`. |
+| `app/ponto/management/commands/flip_automatico.py:65`, `app/ponto/services/entrada_sincronizada.py:27`, `app/ponto/services/triagem_batida.py:538`, `app/ponto/services/triagem_batida.py:560` | Qual o dia da marca identificada para anotar o flip ou localizar a cobrança da entrada/saída? O flip recebe a marca da fila efetiva. Na triagem, a saída já tenta ler o turno pela PK antes de cair na borda civil. `app/ponto/management/commands/flip_automatico.py:63`, `app/ponto/services/flip_auto.py:265`, `app/ponto/services/flip_auto.py:284`, `app/ponto/services/entrada_sincronizada.py:19`, `app/ponto/services/triagem_batida.py:553`. | `turnos_do_colab`, por `dia_do_turno_da_batida` sobre a PK, ou diretamente pelo `data_turno` do turno já localizado. `app/core/juizes.py:216`, `app/ponto/turnos.py:2977`. |
+| `app/ponto/management/commands/marcar_abandono_provisorio.py:56`, `app/ponto/services/regularizacao.py:73`, `app/ponto/services/triagem_batida.py:260`, `app/ponto/views.py:3424` | Qual o dia **do aberto histórico selecionado**? Em todos esses caminhos o turno ou sua entrada já foi escolhido. Na triagem e no GET da regularização, o empacotamento conserva a entrada e perde o dia do turno. `app/ponto/management/commands/marcar_abandono_provisorio.py:46`, `app/ponto/services/regularizacao.py:61`, `app/ponto/services/triagem_batida.py:178`, `app/ponto/views.py:3369`. | `turnos_do_colab`, por `Turno.data_turno` do turno já escolhido. Na triagem, esse atributo já existe no objeto que o pareador devolve. `app/core/juizes.py:216`, `app/ponto/turnos.py:319`, `app/ponto/turnos.py:1862`. |
+| `app/ponto/services/cartorio.py:1310` | A qual dia pertence a **primeira marca viva da vida** já selecionada pelo cartório? O filtro de retratação já está aplicado e a PK está disponível. `app/ponto/services/cartorio.py:1308`. | `turnos_do_colab`, por `dia_do_turno_da_batida` sobre essa PK. `app/core/juizes.py:216`, `app/ponto/turnos.py:2977`. |
+| `app/ponto/services/fechamento.py:1005` | Quais dias receberam as batidas apuráveis carregadas, antes de excluir os dias já cobertos? A seleção do resgate continua no fechamento. `app/ponto/services/fechamento.py:1001`, `app/ponto/services/fechamento.py:1009`. | `turnos_do_colab`, pelo mapa `dia_das_batidas` das mesmas PKs, incluindo dia físico quando ninguém reclama a marca. `app/core/juizes.py:216`, `app/ponto/turnos.py:2942`. |
+
+## C. Perguntas sem juiz registrado no mesmo universo — 58 sítios
+
+`Sim !` indica sítio no próprio `ponto/motor_calculo_v2.py`. Há leitores externos que alimentam ou consomem o cálculo. A coluna identifica esses casos sem equiparar a passagem pelo motor a uma edição nele. `CLAUDE.md:119`, `app/ponto/services/fechamento.py:413`, `app/ponto/motor_calculo_v2.py:3011`.
+
+### C.1. Perguntas de lei de verdade — N = 7, em 14 sítios
+
+Em cada linha também se aplicam três candidatas de desenho. **Juiz único** não responde porque exige uma autoridade comum, mas não escolhe o critério de domínio em falta. **Escritor único** não responde porque fixa a porta da gravação, mas não fornece a atribuição que a porta deve receber. **Contrato da obra** não responde porque mede a dívida de juízos `J`, mas não prescreve o resultado para cada caso. `app/docs/LEIS.md:60`, `app/docs/LEIS.md:65`, `app/core/contratos_estruturais.py:225`, `CLAUDE.md:180`.
+
+| Pergunta | Sítios | Motor? | Candidatas restantes e por que não respondem |
+|---|---|---|---|
+| **A que dia pertence a tentativa inédita antes de ter PK ou turno aberto que a ancore?** Vale para tipar a retroativa, consultar o furo da S, escolher a régua do aviso e escolher o dia da janela de colisão. | `app/api/views.py:591`, `app/api/views.py:629`, `app/api/views_core.py:575`, `app/api/views_core.py:618`, `app/ponto/registro_batida.py:58`, `app/ponto/services/triagem_batida.py:402`, `app/ponto/services/triagem_batida.py:669` | Não | **L-085** não responde porque atribui a jornada pelo início, mas aqui ainda falta estabelecer de qual jornada é a tentativa. **L-087 e CORTES COL200/PAR V2** não respondem porque dão critérios de marcos e de par, mas deixam sem resposta geral a S isolada, a falta de marco e a disputa entre células antes do fato gravado. **Célula soberana/4a** não responde porque fornece os marcos ou a ata depois de identificada a célula. **L-030** não responde porque fixa a porta e a proteção da batida de chão, mas não escolhe o dia. O adaptador atual de `_T1` exige PK até para reapresentar. `app/docs/LEIS.md:78`, `app/docs/LEIS.md:117`, `app/docs/LEIS.md:119`, `app/docs/CORTES.md:336`, `app/docs/CORTES.md:644`, `CLAUDE.md:126`, `.claude/skills/crons-e-tabuleiro/SKILL.md:11`, `app/ponto/turnos.py:2977`. |
+| **Um slot derivável de pergunta validada, sem célula nem dia forte recuperável, pode escolher a competência de plantio pela sua data civil?** | `app/chamados/services/passivo_validado.py:119` | Não | **L-020/4a** não responde porque a autoridade da célula pressupõe uma âncora conhecida. **L-026/L-090** não respondem porque convertem um dia em competência, sem escolher o dia do ato. **L-085 e BUG-PLANTIO-NOTURNO-MAIS-1** não respondem porque pressupõem jornada ou marca-origem identificável. **CORTES TRAVA-E-SITIO-1911** não responde porque autoriza o civil no plantio *sem pergunta*, enquanto aqui há pergunta validada. O lote já exclui slot não derivável. Ocorrência em produção com slot derivável e sem âncora forte [nao verificado]. `app/docs/LEIS.md:71`, `app/docs/LEIS.md:77`, `app/docs/LEIS.md:117`, `app/docs/LEIS.md:123`, `.claude/skills/crons-e-tabuleiro/SKILL.md:11`, `app/docs/PROMPTS.md:1915`, `app/docs/CORTES.md:573`, `app/chamados/services/passivo_validado.py:58`, `app/chamados/services/vigia_carimbo.py:65`. |
+| **Como delimitar a jornada observada independentemente da régua em teste quando o diagnóstico pode vetar a lavra?** | `app/escala/regua_defesa.py:157` | Não | **L-085/L-087 e CORTES COL200** não respondem porque dão o dia nesta geometria de marcos, que é justamente o cadastro sob teste. **L-040/L-041/L-099/L-114** não respondem porque definem lista, dono e papel do termômetro, sem selecionar a unidade observada independente. **Célula soberana/4a** não responde porque a ata é julgada contra o DNA cuja adequação o diagnóstico quer verificar. `_C16` responde pelo veto, mas não define como agrupar essa amostra. `app/escala/regua_defesa.py:118`, `app/escala/regua_defesa.py:153`, `app/docs/LEIS.md:88`, `app/docs/LEIS.md:89`, `app/docs/LEIS.md:117`, `app/docs/LEIS.md:119`, `app/docs/LEIS.md:122`, `app/docs/LEIS.md:154`, `app/docs/CORTES.md:336`, `app/core/juizes.py:310`, `.claude/skills/crons-e-tabuleiro/SKILL.md:11`. |
+| **O que conta como movimento na competência para distinguir “sumiu” de “escala x real” — registro físico, inclusive retratado, ou presença apurável atribuída ao turno?** | `app/escala/services/furos_diarios.py:267`, `app/escala/services/furos_diarios.py:268` | Não | **L-025** não responde porque dá universos diferentes para apuração e exibição crua, sem enquadrar esse classificador de relatório. **L-026/L-090** não respondem porque fixam a janela, sem definir o evento que entra nela. **L-085 e CORTES PDF-SEM-REGRA-PRÓPRIA** não respondem porque regem pertença à jornada e publicação no espelho, sem escolher a métrica de desaparecimento. **L-040/L-099 e 4a** não respondem porque dão o dono da divergência e a fonte do veredito diário, sem definir a presença agregada da competência. `app/escala/services/furos_diarios.py:247`, `app/escala/services/furos_diarios.py:281`, `app/docs/LEIS.md:76`, `app/docs/LEIS.md:77`, `app/docs/LEIS.md:88`, `app/docs/LEIS.md:117`, `app/docs/LEIS.md:122`, `app/docs/LEIS.md:123`, `app/docs/CORTES.md:335`, `.claude/skills/crons-e-tabuleiro/SKILL.md:11`. |
+| **Qual é o início da jornada intermitente na virada quando a varredura posicional encontra marcas sem âncora e sem turno reconhecido?** | `app/escala/utils.py:1649` | Não | **L-085** não responde porque atribui o dia depois de conhecido o início. **L-087/L-091, CORTES COL200 e PAR V2** não respondem porque a geometria de marco, a proximidade ou a ponta ancorada não dão critério para esse caso sem âncora. **Célula soberana/4a** não responde porque preserva o declarado e o julgado, sem escolher a primeira marca desse agrupamento. A janela posicional de 20 h existe no código. Equivalência com o universo de `_T1` [nao verificado]. `app/escala/utils.py:1621`, `app/escala/utils.py:1646`, `app/escala/utils.py:1653`, `app/docs/LEIS.md:117`, `app/docs/LEIS.md:119`, `app/docs/LEIS.md:124`, `app/docs/CORTES.md:336`, `app/docs/CORTES.md:644`, `CLAUDE.md:126`, `.claude/skills/crons-e-tabuleiro/SKILL.md:11`. |
+| **Só o texto legado de `pendentes` pode servir de âncora para decidir a retratação de uma cobrança?** | `app/ponto/management/commands/reconciliar_fantasmas.py:66` | Não | **L-085 e `_C5`** não respondem porque o texto vira candidato justamente depois de `dia_do_fato` devolver vazio, sem PK ou turno identificado. **L-073 e CORTES do fato encerrado** não respondem porque definem a prova do encerramento de um fato identificado, sem validar a identidade extraída dessa lista. **Célula soberana/4a** não responde porque exige a célula do fato, justamente o que o texto tenta suprir. O parser do formato é técnico. A suficiência do texto como testemunha é a pergunta de lei. `app/ponto/management/commands/reconciliar_fantasmas.py:58`, `app/ponto/management/commands/reconciliar_fantasmas.py:179`, `app/ponto/management/commands/reconciliar_fantasmas.py:285`, `app/core/juizes.py:1454`, `app/docs/LEIS.md:100`, `app/docs/LEIS.md:117`, `app/docs/CORTES.md:397`, `.claude/skills/crons-e-tabuleiro/SKILL.md:11`. |
+| **Para classificar “parou no meio”, os cinco dias partem do dia físico da última marca apurável ou do dia do turno dela?** | `app/ponto/services/dias_em_aberto.py:123` | Não | **L-025 e L-026/L-090** não respondem porque fixam quais marcas são apuráveis e a competência, sem escolher o ponto de partida do prazo da pauta. **L-073/L-085 e CORTES do fato encerrado** não respondem porque ancoram encerramento e jornada, sem dizer se o sinal de abandono mede silêncio do relógio ou ausência de jornadas. **Célula soberana/4a** não responde porque a lavra dá os dias em aberto, sem definir a distância que classifica o passivo. `app/ponto/services/dias_em_aberto.py:29`, `app/ponto/services/dias_em_aberto.py:52`, `app/ponto/services/dias_em_aberto.py:112`, `app/ponto/services/dias_em_aberto.py:131`, `app/docs/LEIS.md:76`, `app/docs/LEIS.md:77`, `app/docs/LEIS.md:100`, `app/docs/LEIS.md:117`, `app/docs/LEIS.md:123`, `app/docs/CORTES.md:397`, `.claude/skills/crons-e-tabuleiro/SKILL.md:11`. |
+
+### C.2. DECIDIDO PELA LEI — 35 sítios
+
+| Pergunta | Sítios | Motor? | Lei escrita e aplicação |
+|---|---|---|---|
+| Qual dia publicar no contexto provisório da saída sem entrada? | `app/api/views.py:632`, `app/api/views_core.py:621` | Não | **DECIDIDO PELA LEI BUG-PLANTIO-NOTURNO-MAIS-1 + L-085.** Dia da pergunta vem de `_T1` após gravar. Os dois contextos provisórios são descartados ou substituídos antes da emissão. `app/docs/PROMPTS.md:1915`, `app/docs/LEIS.md:117`, `app/api/views.py:755`, `app/api/views_core.py:747`. |
+| Qual dia usar na auditoria de tipo que lê retroativas cruas? | `app/chamados/management/commands/auditar_disputas.py:111` | Não | **DECIDIDO PELA LEI L-025, L-085 e L-087.** Preservar o universo cru da inspeção e confrontar com marcos do dia atribuído. O adaptador his
+
+[truncado em 20000 de 33940 caracteres]
+
+## 06/12 18:03 · sessao a9dc07dbe080 · ACORDA-FATIA2-0612 · construtor · origem=Code
+
+**ACORDA-FATIA2-0612 c3 implementada na cópia.** O juiz `Acorda` conta os 180 s desde a publicação do `PROXIMO.md`, inclusive para etapas tardias da cadeia. A porta usa `agora` para um candidato novo e preserva o `st_mtime` num retry idêntico. O retry delega a `Acorda.consumiu` a consulta pelo par exato de gatilho e lançador. [rc_sem_colher.py:305](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/rc_sem_colher.py:305) · [colher_rc.py:104](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/colher_rc.py:104)
+
+**RED-CERTO.** Na base `4d9db90e3`, os cinco casos falharam por `AssertionError`. Após a cura, os 15 casos do selo de colheita passaram, com rc 0. [RED](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/red-c3.txt:1) · [Verde](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/verde-c3.txt:53)
+
+- Restaurar o relógio do rc derrubou a primeira publicação, o limite de 179 s, o rc novo sob plano vencido e a etapa tardia. [Mutantes:1](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/mutantes-c3.txt:1)
+- Restaurar o ramo `ja_publicado` com consulta própria a `pares_lancados` derrubou o retry por falta de delegação. Também falharam os mutantes que aceitaram a igualdade de 180 s, usaram o recibo de outro lançador ou renovaram uma publicação idêntica. [Mutantes:24](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/mutantes-c3.txt:24)
+
+**Pétrea.** No recorte de oito casos com Git de fixture simulado, `caso_espera_pendente` passou a acordar e `caso_espera_pendente_vence` passou com o plano já vencido na entrada. O `r.md` traz as reâncoras antes/depois para o opus. O selo pétreo integral, a suíte e a certificação independente ficam **[nao verificado]**. [Evidência pétrea](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/petrea-c3.txt:19) · [r.md:32](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/r.md:32) [nao verificado]
+
+O commit ficou pendente pela proibição de `git commit` e de escrita em `.git*` no brief. O cabeçalho `OBRA` e a linha `LEI-AKITA` de seis campos estão no relatório. [r.md:53](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/r.md:53) [nao verificado]
+
+## 06/12 17:57 · sessao a6147c6c5bf0 · UI-RESCISAO · sonda · origem=Code
+
+RESUMO: achado 8 | proximo: conferir data_demissao e saldo dos cinco FM que o seletor escolheria | onde: app/folha/services/rescisao.py:71
+
+### 1. Frota por competência, empresa e status
+
+A soma das nove linhas do anexo fecha em **475 FM, dos quais 8 fora do universo** (1,68%). O anexo reporta somente o status `aprovado`. Conferência independente em produção [nao verificado].
+
+| Competência | Empresa | Status | Total | Fora do universo | Fonte |
+|---|---:|---|---:|---:|---|
+| 06/2026 | 3 | aprovado | 1 | 0 | Anexo [nao verificado] |
+| 06/2026 | 4 | aprovado | 14 | 2 | Anexo [nao verificado] |
+| 07/2026 | 2 | aprovado | 4 | 0 | Anexo [nao verificado] |
+| 07/2026 | 3 | aprovado | 51 | 0 | Anexo [nao verificado] |
+| 07/2026 | 4 | aprovado | 14 | 4 | Anexo [nao verificado] |
+| 08/2026 | 2 | aprovado | 190 | 1 | Anexo [nao verificado] |
+| 09/2026 | 2 | aprovado | 138 | 0 | Anexo [nao verificado] |
+| 09/2026 | 3 | aprovado | 51 | 0 | Anexo [nao verificado] |
+| 09/2026 | 4 | aprovado | 12 | 1 | Anexo [nao verificado] |
+| **Frota** | | | **475** | **8** | Soma do anexo [nao verificado] |
+
+### 2. Quais FM a rescisão leria
+
+**O seletor escolheria 5 dos 8 FM**, um por colaborador, tomando o anexo como censo completo e usando o mesmo cadastro da sondagem. Para a mesma empresa, quem está fora numa competência continua fora nas posteriores. O início da janela avança mês a mês, e o desligado só entra quando a data de demissão é igual ou posterior a esse início. Assim, qualquer FM posterior que pudesse desbancar um desses cinco também estaria na lista de fora. O seletor ordena por ano e mês. `app/ponto/services/fechamento.py:555–566` `app/ponto/janelas.py:22–33` `app/ponto/models.py:484–488` `app/folha/services/rescisao.py:71–76`
+
+| Competência | FM | Colab | `aprovado_por` | `aprovado_em` (UTC) | Resultado do seletor |
+|---|---:|---|---:|---|---|
+| 06/2026 | 1919 | col41 | 656 | 2026-08-10T12:11:04.262461Z | Superado pelo 4957 |
+| 06/2026 | 1899 | col510 | nulo | nulo | Superado pelo 3321 |
+| 07/2026 | 2782 | col35 | 651 | 2026-07-31T18:45:51.698393Z | **Escolhido** |
+| 07/2026 | 3317 | col41 | 28 | 2026-08-01T13:31:05.717346Z | Superado pelo 4957 |
+| 07/2026 | 2790 | col47 | 651 | 2026-07-31T18:45:51.698393Z | **Escolhido** |
+| 07/2026 | 3321 | col510 | 651 | 2026-07-31T18:45:51.698393Z | **Escolhido** |
+| 08/2026 | 3830 | col393 | 651 | 2026-08-31T18:43:00.442578Z | **Escolhido** |
+| 09/2026 | 4957 | col41 | 651 | 2026-09-28T19:54:46.022416Z | **Escolhido** |
+
+Dados da amostra transcritos do anexo [nao verificado]. A última coluna aplica `app/folha/services/rescisao.py:73–76`. O FM 2761, citado na sonda anterior, está ausente da lista atual de oito. Seu status atual e o motivo da diferença [nao verificado].
+
+**Rescisão na Folha com leitura efetiva [nao verificado].** A posição só chama o leitor se houver `data_demissao`. O universo também exclui desligados com data nula, então **de 0 a 5** dos colaboradores poderiam ter uma posição de rescisão que exibisse um desses FM. O anexo omite as datas de demissão e as aberturas da posição. `app/folha/views_rescisao.py:50–57` `app/folha/services/rescisao.py:125` `app/ponto/services/fechamento.py:534`
+
+**Efeito no acerto.** A posição e o PDF de rescisão exibiriam o `saldo_banco_horas` gravado no FM fora do universo, em horas, com a data final daquela competência. Esse saldo pode servir de insumo ao acerto no módulo próprio do Domínio. O caminho da Folha aqui entrega o saldo exibido. Valores dos cinco saldos, uso no TRCT e impacto em reais [nao verificado]. `app/folha/services/rescisao.py:73–85` `app/templates/folha/_rescisao_posicao.html:38–39` `app/relatorios/pdf_espelho.py:496–500` `app/relatorios/pdf_espelho.py:735–739` `app/folha/export.py:54–60`
+
+### 3. Classe do furo e juiz
+
+- **Escritor.** O botão parte dos FM abertos da competência, com filtro opcional de empresa e IDs. No modo selecionado, dispensa `conta_vazia` e mantém as travas de turno aberto e de âncora 12x36. Um FM fora do universo que passe pelas travas restantes chega a `aprovar_lote`, que grava `aprovado`, usuário e data no queryset recebido, sem consultar o universo. A porta que aprovou cada um dos oito e sua pertinência ao universo no momento da aprovação [nao verificado]. `app/ponto/views.py:26–53` `app/ponto/views.py:1300–1344` `app/ponto/views.py:1390–1395` `app/ponto/services/fechamento.py:1589–1598`
+- **Leitor.** A rescisão filtra pelo colaborador e pelos status `aprovado` e `exportado`, depois pega o primeiro por competência decrescente. A consulta omite tanto o universo quanto um limite pela data de demissão. O furo está nas duas pontas. `app/folha/services/rescisao.py:71–76` `app/folha/services/rescisao.py:101–125`
+- **Juiz.** Para saber se o colaborador do FM pertence à competência, a autoridade é `universo_da_competencia`. `core/juizes.py` cita essa função no bloco do `_K8`, cuja entrada formal aponta para `janela_atual` e cuja janela por mês e empresa é aplicada via `janela_fechamento`. As entradas `_K1` e `_K2` apontam para `classificar_export` e respondem pelas travas de aprovação e pela entrada no TXT. `app/ponto/services/fechamento.py:505–507` `app/ponto/services/fechamento.py:551–566` `app/core/juizes.py:187` `app/core/juizes.py:328–354` `app/core/juizes.py:707–721`
 
 ## 06/12 17:54 · sessao 2b13ff694f23 · REGEN-09-PREVISTO-612-935 · sonda · origem=Code
 
@@ -779,322 +906,4 @@ Os dossiês de `logs/A-TELA-DO-DIA-LE-UM-JUIZ/` e `logs/A-TELA-DO-DIA/` estavam 
 
 O bloqueio anterior do lançador está resolvido. `--rodar` é a porta da sonda, `lavra_de_prod` lê o snapshot em produção e o importa no banco lateral, e o despacho prevê a medida em `atomic` com `raise`. O método real `_hash_dos_fechamentos` começa na linha 54 da cópia. D1, D2, estoque e igualdade dos hashes entre main e c4 [nao verificado]. `bin/sombra.sh:136`, `bin/sombra.sh:157`, `bin/sombra.sh:609`, `app/config/settings/sombra.py:47`, `app/docs/RELATO.md:507`, `app/ponto/management/commands/lavrar_dias_pagos.py:54`
 
-## 06/12 16:18 · sessao 0d6938a0c18f · ATELA-PERGUNTA-PROPRIA-SEM-PAR · leitura · origem=Code
-
-RESUMO: bloqueia 3 | proximo: recuperar a regua do item D e confirmar uma entrada de sombra sem importacao de prod e com recorte de competencia | onde: bin/sombra.sh:621, app/ponto/management/commands/processar_cartorio.py:49, app/docs/CORTES.md:649  
-leis lidas: LEI-AKITA 8 (`CLAUDE.md:29`), RESPOSTA-LEI-A-TELA-2411-0050 (`app/docs/CORTES.md:649`), RESPOSTAS-2511-0815 (`app/docs/PROMPTS.md:2940`), GUARDA_COMPETENCIA (`app/ponto/services/fechamento.py:38`, `:1845`).
-
-```python
-import json
-import logging
-import sys
-from collections import Counter, defaultdict
-from contextlib import redirect_stderr, redirect_stdout
-from datetime import datetime
-from hashlib import sha256
-
-from django.conf import settings
-from django.core.management import call_command
-from django.core.serializers.json import DjangoJSONEncoder
-from django.db import connection, transaction
-from django.utils import timezone
-
-from chamados.services.vigia_fio import competencia_do_dia_entregue
-from colaboradores.models import Empresa
-from escala.models import CelulaDia
-from folha.export import (
-    classificar_export,
-    competencia_entregue,
-    hash_do_txt,
-    motivos_retencao_celula,
-)
-from folha.models import ExportacaoDominio
-from ponto.janelas import janela_atual
-from ponto.models import FechamentoMensal
-from ponto.services.fechamento import (
-    empresas_com_competencia_guardada,
-    recalcular_fechamento_mes,
-)
-
-
-EMPRESA_ID = 2
-CLASSES = ("E", "S", "sem_marca_lavrada", "tipo_inesperado", "sem_celula")
-SEM_MEDIDA = "[nao verificado]"
-
-
-class SaidaReservada:
-    def write(self, mensagem):
-        return len(mensagem)
-
-    def flush(self):
-        pass
-
-
-class EncoderDaFoto(DjangoJSONEncoder):
-    def default(self, valor):
-        if isinstance(valor, datetime) and timezone.is_aware(valor):
-            return timezone.localtime(valor).isoformat(timespec="microseconds")
-        return super().default(valor)
-
-
-def emitir(**campos):
-    print(json.dumps(campos, sort_keys=True), file=sys.__stdout__, flush=True)
-
-
-def hash_das_linhas(queryset):
-    digest = sha256()
-    total = 0
-    for linha in queryset.order_by("pk").values().iterator(chunk_size=500):
-        serializada = json.dumps(
-            linha, cls=EncoderDaFoto, sort_keys=True, separators=(",", ":")
-        )
-        digest.update(serializada.encode("utf-8"))
-        digest.update(b"\n")
-        total += 1
-    return total, digest.hexdigest()
-
-
-def foto_exportadas(fase, anteriores=()):
-    # K6 e a guarda reais. O acervo inclui as versões da mesma tripla.
-    # app/folha/export.py:661; app/ponto/services/fechamento.py:1845
-    triplas_com_txt = ExportacaoDominio.objects.order_by().values_list(
-        "empresa_id", "mes", "ano"
-    ).distinct()
-    entregues = {tripla for tripla in triplas_com_txt if competencia_entregue(*tripla)}
-    foto = {}
-    for empresa_id, mes, ano in sorted(entregues.union(anteriores)):
-        exportacoes = ExportacaoDominio.objects.filter(empresa_id=empresa_id, mes=mes, ano=ano)
-        mensais = FechamentoMensal.objects.filter(
-            colaborador__empresa_id=empresa_id, mes=mes, ano=ano
-        )
-        chave = (empresa_id, mes, ano)
-        n_export, sha_export = hash_das_linhas(exportacoes)
-        n_mensal, sha_mensal = hash_das_linhas(mensais)
-        registro = {
-            "entregue": int(chave in entregues),
-            "guardada": int(bool(empresas_com_competencia_guardada(mes, ano, empresa_id=empresa_id))),
-            "n_exportacoes": n_export,
-            "sha256_exportacoes": sha_export,
-            "n_mensais": n_mensal,
-            "sha256_mensais": sha_mensal,
-        }
-        foto[chave] = registro
-        emitir(fase=fase, empresa=empresa_id, mes=mes, ano=ano, **registro)
-        for pk, conteudo in exportacoes.order_by("pk").values_list("pk", "conteudo").iterator():
-            emitir(fase=fase, exportacao_id=pk, sha256_txt=hash_do_txt(conteudo))
-    emitir(fase=fase, competencias_entregues=len(entregues))
-    return foto
-
-
-def classe_da_ata(ata):
-    # Lê o tipo que o cartório gravou na ata. Não julga batida.
-    # wt-144600/app/ponto/services/cartorio.py:1584, :2011
-    marco = (ata or {}).get("batida_sem_par")
-    if marco is None:
-        return "sem_marca_lavrada"
-    tipo = marco.get("tipo")
-    return tipo if tipo in ("E", "S") else "tipo_inesperado"
-
-
-def foto_aberta(fase, empresa, ini, fim, agora):
-    # Mesma apuração em memória e mesmo classificador da porta do TXT.
-    # app/folha/views.py:181; app/folha/export.py:1084, :1298
-    lidos = recalcular_fechamento_mes(
-        fim.month, fim.year, empresa_id=empresa.pk, somente_leitura=True,
-        retornar_objeto=True, propagar_falha=True, agora=agora,
-    )
-    itens = classificar_export(empresa, fim.month, fim.year, fechamentos=lidos.values())
-    retidos = {
-        item["colaborador_id"] for item in itens
-        if item["status"] == "fora" and item["motivo"] == "furo_espelho"
-    }
-
-    classes = {}
-    celulas_por_classe = Counter()
-    colabs_por_classe = defaultdict(set)
-    celulas = CelulaDia.objects.filter(
-        colaborador__empresa=empresa, data__range=(ini, fim)
-    ).values_list("pk", "colaborador_id", "ata")
-    for pk, colaborador_id, ata in celulas.iterator(chunk_size=500):
-        classe = classe_da_ata(ata)
-        classes[pk] = classe
-        celulas_por_classe[classe] += 1
-        colabs_por_classe[classe].add(colaborador_id)
-
-    dias_retidos = Counter()
-    retidos_por_classe = defaultdict(set)
-    for colaborador_id in sorted(retidos):
-        _, dias = motivos_retencao_celula(
-            lidos[colaborador_id].colaborador, ini, fim, hoje=agora.date(), com_dias=True
-        )
-        for dia in dias:
-            pk = dia["celula_id"]
-            classe = "sem_celula" if pk is None else classes[pk]
-            dias_retidos[classe] += 1
-            retidos_por_classe[classe].add(colaborador_id)
-
-    emitir(fase=fase, empresa=empresa.pk, mes=fim.month, ano=fim.year,
-           universo_txt=len(itens), n_retidos_furo_espelho=len(retidos),
-           ids_retidos_furo_espelho=sorted(retidos))
-    for classe in CLASSES:
-        emitir(fase=fase, classe=classe, celulas=celulas_por_classe[classe],
-               colabs_com_celula=len(colabs_por_classe[classe]),
-               dias_retidos=dias_retidos[classe],
-               n_retidos_furo_espelho=len(retidos_por_classe[classe]),
-               ids_retidos_furo_espelho=sorted(retidos_por_classe[classe]),
-               estoque=SEM_MEDIDA, D1=SEM_MEDIDA, D2=SEM_MEDIDA)
-
-
-def medir():
-    with transaction.atomic():
-        # bin/sombra.sh:184, :622; app/config/settings/sombra.py:47
-        if (not settings.HASNER_SOMBRA or connection.settings_dict["NAME"] != "sombra"
-                or connection.settings_dict["HOST"] != "sombra_db"
-                or connection.schema_name != "juliani"):
-            raise SystemExit("BLOQUEADO_AMBIENTE")
-
-        inicio = foto_exportadas("INICIO")
-        agora = timezone.localtime(timezone.now())
-        hoje = agora.date()
-        empresa = Empresa.objects.get(pk=EMPRESA_ID)
-        ini, fim = janela_atual(hoje, empresa)
-        if competencia_do_dia_entregue(hoje, empresa):
-            foto_exportadas("FIM", inicio)
-            raise SystemExit("BLOQUEADO_COMPETENCIA_ENTREGUE")
-
-        foto_aberta("ANTES_DO_LOTE", empresa, ini, fim, agora)
-        # O comando real pega todas as células passadas e não oferece recorte.
-        # app/ponto/management/commands/processar_cartorio.py:25, :49, :61
-        fora_da_janela = CelulaDia.objects.filter(
-            colaborador__empresa=empresa, data__lt=hoje
-        ).exclude(data__range=(ini, fim)).count()
-        emitir(celulas_passadas_fora_da_janela=fora_da_janela)
-        if fora_da_janela:
-            foto_exportadas("FIM", inicio)
-            raise SystemExit("BLOQUEADO_LOTE_FORA_DA_COMPETENCIA")
-
-        reservada = SaidaReservada()
-        call_command("processar_cartorio", empresa=empresa.pk, apply=True,
-                     stdout=reservada, stderr=reservada)
-        if timezone.localtime(timezone.now()).date() != hoje:
-            raise SystemExit("BLOQUEADO_VIROU_DIA_LOCAL")
-        foto_aberta("DEPOIS_DO_LOTE", empresa, ini, fim, agora)
-        fim_exportadas = foto_exportadas("FIM", inicio)
-        emitir(hashes_exportadas_iguais=int(inicio == fim_exportadas))
-        if inicio != fim_exportadas:
-            raise SystemExit("DIVERGENCIA_EXPORTADAS_ROLLBACK")
-        raise SystemExit(0)
-
-
-nivel_anterior = logging.root.manager.disable
-logging.disable(sys.maxsize)
-try:
-    with redirect_stdout(SaidaReservada()), redirect_stderr(SaidaReservada()):
-        medir()
-except Exception as erro:
-    # A falha sai com código não zero, sem imprimir mensagens com dados pessoais.
-    raise SystemExit(f"FALHA_MEDIDA {type(erro).__name__}") from None
-finally:
-    logging.disable(nivel_anterior)
-```
-
-- **D1 e D2** — o corte pede ambos por classe e **não define** nenhum. O relato histórico registra D1 como “texto ‘Em aberto’ x status sem decisao” e D2 como “status pede decisao x texto nao”. A régua do `final_c3/r.md:8` está [nao verificado]. `app/docs/CORTES.md:649`, `app/docs/RELATO.md:3674`.
-- **Estoque** — a resposta exige “estoque na sombra antes + hash exportadas igual” e **não define** o estoque da A-TELA. O `71` da mesma linha pertence ao PAR-RELÂMPAGO. `app/docs/PROMPTS.md:2940`.
-- **Classes e retenção** — `E` e `S` são os tipos do marco gravado na ata. `dias_retidos` conta os dias devolvidos pelo juiz para os IDs cujo veredito do TXT é `fora/furo_espelho`. Um ID pode aparecer em mais de uma classe. A contagem é por colaborador ou por dia, conforme o campo. `wt-144600/app/ponto/services/cartorio.py:1584`, `app/folha/views.py:181`, `app/folha/export.py:1084`, `:1315`.
-- **Hashes** — por empresa, mês e ano, os dois agregados incluem todos os campos das respectivas linhas em ordem de PK. `sha256_txt` mede o conteúdo de cada TXT pelo leitor canônico. `guardada=1` identifica a interseção da guarda com a entrega vigente. `app/folha/models.py:75`, `app/ponto/models.py:401`, `app/folha/export.py:568`, `:661`, `app/ponto/services/fechamento.py:1845`.
-- **Lote** — o script conta as células passadas fora da janela e para se o total for positivo. A c4 muda a recusa por colaborador no comando e a ordem entre guarda de entrega, ata, protesto e repasse. O próprio cartório pode gravar células e disparar recálculo. `app/ponto/management/commands/processar_cartorio.py:49`, `wt-144600/app/ponto/management/commands/processar_cartorio.py:66`, `wt-144600/app/ponto/services/cartorio.py:1574`, `:2037`, `wt-144600/app/ponto/management/commands/detectar_ausencias.py:820`, `app/ponto/portas/celula.py:1116`.
-- **Lançador** — `--rodar` usa `config.settings.sombra`, tenant `juliani` e grava a saída em `logs/<rotulo>.out`. Antes de iniciar o Python, lê a lavra de produção e grava dois snapshots na sombra, fora do `atomic()` acima. Essa versão do lançador bloqueia as duas rodadas sob as restrições do pedido. Execução e números [nao verificado]. `bin/sombra.sh:136`, `:157`, `:184`, `:615`.
-
-## 06/12 16:17 · sessao d80ea5e684b7 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
-
-Apliquei o anexo com `git apply -3` em um índice temporário e resolvi os nove conflitos do driver conforme a decisão. A entrega ficou na árvore de trabalho. O relato registra cada resolução, as asserções alteradas, a adaptação do teste de interceptação do main ao helper e o diff final de 51 arquivos. [r.md](/home/ronald/wt-codex-smoke-chromium-encerra-0-155719/app/r.md:1) [nao verificado]
-
-O RED em memória observou **3 → 1 → 3** respostas ao mesmo `favicon` na base, na cura e com `MUT_RESPONDE_PAUSA_REPETIDA`. Esse mutante remove a reserva de `(sessionId, requestId)` antes da escrita no pipe. [RED e mutantes](/home/ronald/wt-codex-smoke-chromium-encerra-0-155719/app/r.md:28)
-
-Passaram 90 testes Python e dois testes dos lançadores. Outros 13 testes CDP passaram com os dublês em memória. A ausência de `node` bloqueou `node --check` e os testes CDP em subprocesso. Chromium real e produção [nao verificado]. [Verificações](/home/ronald/wt-codex-smoke-chromium-encerra-0-155719/app/r.md:33) [nao verificado]
-
-## 06/12 16:15 · sessao 36aa567695e4 · TIPO-NA-FONTE · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: concluir a série com ATELA c4 e abrir o RED do item 3 sobre a base recomposta | onde: app/docs/RELATO.md:499  
-leis lidas: LEI-AKITA 1, 2, 4, 5, 7, 8, 9 e 13 (`CLAUDE.md:11`, `:14`, `:19`, `:22`, `:26`, `:29`, `:31`, `:39`), PADRÃO-NA-CURA e TRAVA JUIZ-NOVO (`CLAUDE.md:61`, `:70`), LEI-SO-QUANDO-NOVA-2611 (`CLAUDE.md:180`), DOSSIE-ANTES-DO-CONSTRUTOR e DEPENDENCIA-PUXA (`.claude/skills/fila-e-dossie/SKILL.md:32`, `:35`).
-
-## 1. Mapa curto
-
-- **Base e ordem.** O RELATO registra a puxada às 14:35 e o pouso da E4B em `dd003c450` às 15:50. A leitura usa a árvore entregue localmente. A identidade Git do HEAD e o original `logs/CADEIA-DO-CONTRATO-20/situa_c1/r.md` ficam [nao verificado]. A função real `core.arquitetura_leitura.contratos_estruturais()` devolveu **18/20** nesta árvore, com `turno/marcos` e `chamado` parciais em `um juiz por pergunta`. O item 3 abre a cadeia de `chamado`, cuja célula só vira depois do LASTRO. `app/docs/RELATO.md:511`, `:512`, `:493`, `:495`, `app/core/arquitetura_leitura.py:49`, `app/core/contratos_estruturais.py:225`, `:265`, `app/docs/BACKLOG.md:2082`.
-- **Entrega do item 3.** Acessor de tipo fechado para `CelulaDia.ata`, com `LAVRADA`, `NAO_LAVRADA` e variantes `LEGADO_*` nomeadas no Expand. A leitura exige escolha explícita de estado, sem coerção por `bool`, `len`, iteração ou default. A dupla `orfas`/`n_orfas` sai por `gravar_orfas`, inclusive na ata sintética. O aceite exige dois selos por nome com mutante, tripwire de execução `acessos_crus_ata` e DIFF de frota zero por leitor. `app/docs/BACKLOG.md:2081`, `:2781`, `app/docs/PROMPTS.md:2207`, `:2577`, `app/docs/RELATO.md:3524`.
-- **O que já existe.** O item 1 está registrado como pousado. RAZAO-DA-SOBRA pousou em `c45e9d33a`. O juiz vigente `razao_da_sobra` publica PK, instante ISO, data da linha, tipo, hora e razão de cada ocorrência. O cartório ainda monta `orfas` com as horas da grade, deriva `n_orfas` dessa lista e, quando cabível, anexa `razoes_orfas`. O leitor existente `sobras_da_ata` devolve uma lista, inclusive `[]` quando falta foto. `app/docs/BACKLOG.md:2081`, `app/docs/RELATO.md:672`, `app/escala/orfa_classe.py:27`, `:68`, `:105`, `app/ponto/services/cartorio.py:768`, `:798`, `app/escala/services/leitor_celula.py:186`, `:191`.
-- **Quanto se usa.** Na árvore local há **1** sítio de chamada do juiz `razao_da_sobra`, alimentado pelos dois ramos da grade, **7** chamadas a `sobras_da_ata` nos sítios abaixo e **3** a `sobras_das_linhas`, no espelho, calendário e fechamento. Rodei a ferramenta real do item 1. O modo padrão devolveu `rc=2` pela declaração obsoleta `_orfas_da_ata`. Com `--sem-declaracoes`, as seções de produção devolveram **14 / 5 / 1** linhas para `orfas` / `n_orfas` / `razoes_orfas`, com a cópia integral `*` em cada seção. São eventos reconhecidos pela ferramenta nesse modo diagnóstico. O censo histórico anotou **158.721 células** no schema Juliani, com **142.485** pares casados, **16.236** atas nulas e **0** nos quatro casos legados contados naquela execução. Estoque e frequência de uso em produção para esta árvore [nao verificado]. `app/escala/utils.py:1036`, `:1126`, `:2211`, `app/escala/services/leitor_celula.py:219`, `:269`, `:499`, `app/ponto/services/cartorio.py:800`, `:810`, `app/ponto/supra_juiz.py:541`, `app/relatorios/cartao_pela_celula.py:281`, `app/ponto/services/espelho.py:508`, `app/colaboradores/services/calendario.py:458`, `app/ponto/services/fechamento.py:608`, `bin/leitores_de_chave.py:4`, `:78`, `:813`, `:822`, `:841`, `app/docs/RELATO.md:3524`, `:3531`.
-
-## 2. Censo de escritores e leitores
-
-**Escritores e atos sobre a ata**
-
-| Sítio | O que faz com o estado |
-|---|---|
-| `app/ponto/services/cartorio.py:756`, `:768`, `:798` | `ata_do_dia` monta a dupla e anexa a razão quando aplicável. A mesma montagem alimenta o ramo `nunca_bateu`, a ata em curso e a lavra principal. `app/ponto/services/cartorio.py:1357`, `:1402`, `:1563`, `:2010`. |
-| `app/escala/utils.py:2017`, `:2026`, `:2029` | Segundo produtor da dupla no perímetro, em cópia de célula entregue ao pareador. Hoje só escreve a lista. O desenho já manda que essa cópia nasça `LAVRADA` pela porta. `app/docs/RELATO.md:3524`, `app/docs/BACKLOG.md:2081`. |
-| `app/escala/models.py:1832`, `app/ponto/portas/celula.py:1199`, `:1254`, `:1281`, `:1373` | A porta de célula recebe e persiste a foto. O cartório usa `save=False` e `carimbar` conclui o save do ato. A projeção em curso copia a foto para o consumidor. `app/ponto/services/cartorio.py:2014`, `:2037`, `app/ponto/portas/celula.py:1156`, `app/chamados/juizes.py:472`. |
-| `app/ponto/portas/celula.py:1397`, `:1357` | `carimbar_precedencia` preserva o conteúdo e pode produzir uma ata só com precedência, classificada `NAO_LAVRADA` pelo corte já aplicado. A regeneração autorizada de célula futura pode limpar a ata, com trilha e proteção da decisão humana. `app/docs/RELATO.md:3524`, `app/ponto/portas/celula.py:1314`, `:1347`, `:1360`. |
-
-**Leitores da dupla e da anotação que a acompanha**
-
-| Sítio | Quem mais lê |
-|---|---|
-| `app/escala/services/leitor_celula.py:186`, `:191`, `:258`, `:499` | Presença de foto, horas, contagem e razões. A projeção chega ao espelho, calendário e fechamento. A grade projetada chega à contagem de furos, causas da folha e classificação do dia. `app/ponto/services/espelho.py:508`, `:856`, `app/colaboradores/services/calendario.py:458`, `app/ponto/services/fechamento.py:608`, `:1321`, `app/escala/services/furos_diarios.py:22`, `:43`, `app/folha/causas.py:43`, `:100`, `app/ponto/supra_juiz.py:528`. |
-| `app/ponto/services/cartorio.py:798`, `:810`, `:888`, `:1161`, `:1542` | Composição da razão na própria lavra, medida de cobertura, triestado de entrada/saída e preservação da foto anterior ao horizonte. O triestado também chega ao backfill e ao vigia B5. `app/ponto/management/commands/backfill_b5_insumos.py:73`, `app/ponto/management/commands/vigia_b5_ausencia.py:79`. |
-| `app/chamados/juizes.py:554`, `:566`, `:571` | `_celula_furada` usa existência de sobra na premissa de furo. O julgamento em curso pode fornecer a ata por projeção. `app/chamados/juizes.py:472`, `:520`. |
-| `app/chamados/services/materializacao.py:458`, `:467` | Usa as horas conhecidas na guarda de plantio, pela célula dona da pergunta. `app/chamados/services/materializacao.py:451`, `:470`, `:478`. |
-| `app/ponto/juiz_batida.py:190`, `:206` | Projeta horas junto da resposta dos períodos. A mesma função serve ao pareador e a leitores de cadastro, chamados e folha. `app/ponto/turnos.py:1643`, `app/escala/services/cadastro_realidade.py:300`, `app/chamados/juizes.py:1077`, `app/folha/export.py:1272`. |
-| `app/ponto/services/cluster_espurio.py:15`, `:29`, `:31` | Lê lista e lâmpadas para abrir, manter ou fechar pelo lastro do próprio dia. `app/ponto/services/cluster_espurio.py:47`, `:74`, `:126`, `app/docs/LEIS.md:146`. |
-| `app/ponto/services/esmeril_espelho.py:130`, `app/ponto/services/vigia_pareador_celula.py:74`, `app/ponto/management/commands/tripwire_celulas.py:264` | Contagem de carga do esmeril, conjunto de horas condicionado pela contagem no vigia e peneira de sobra na borda. A carga lavrada chega à lista Cadastro × Realidade. `app/ponto/services/esmeril_espelho.py:237`, `app/escala/services/cadastro_realidade.py:1055`, `app/ponto/services/vigia_pareador_celula.py:109`, `app/ponto/management/commands/tripwire_celulas.py:135`. |
-| `app/ponto/supra_juiz.py:532`, `:535`, `:541`, `app/relatorios/cartao_pela_celula.py:268`, `:281` | O supra lê a anotação da foto para detalhar o protesto. O leitor de cartão projeta o conjunto de horas conhecidas. HTML e PDF consomem também a projeção de ocorrências do espelho. `app/ponto/supra_juiz.py:543`, `app/templates/ponto/espelho.html:262`, `app/relatorios/pdf_espelho.py:575`. |
-| `bin/snapshot_o118_col221.py:25`, `:32` | Leitor operacional avulso do JSON. O script também grava um artefato em disco. A conferência foi pela fonte. `bin/snapshot_o118_col221.py:30`. |
-
-A fronteira do censo é a dupla persistida ou sintética e a sua projeção. `dia['orfas']` também é a saída da grade, consumida por status, propositor, furos e turnos. `FuroDiario.orfas` é uma agregação. Essas ocorrências entram no DIFF pela saída que consomem. As fixtures de contagem legada, duplicidade, horizonte e paridade HTML/PDF dão entradas para os REDs. `app/escala/utils.py:1936`, `app/ponto/status_dia.py:188`, `app/ponto/propositor.py:39`, `app/ponto/turnos.py:2711`, `app/escala/services/furos_diarios.py:54`, `:136`, `app/escala/tests/test_t41_leitor_celula.py:75`, `app/escala/tests/test_razao_sobra_fonte.py:101`, `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:139`, `app/ponto/tests/test_razao_sobra_leitores.py:144`.
-
-## 3. Leis herdadas
-
-- **INSTANTE-NA-FONTE.** O instante de fato pertence à fonte. Nesta cadeia, primeiro vem o tipo fechado do par existente, depois `orfas` como instantes ISO na fonte. O corte `(A)` retirou a chave paralela `orfas_instantes` do item 3. `app/docs/PROMPTS.md:2183`, `:2184`, `:2227`, `app/docs/RELATO.md:7351`, `app/docs/BACKLOG.md:2082`.
-- **CORTE-TIPO-SOMA e LEI-AKITA 2 e 7.** Ausência de lavra e lavra vazia têm respostas distintas. A lista e a contagem nascem juntas por um escritor. Os consumidores leem essa autoridade. A sequência é escritor, estoque, leitores e tripwire. `app/docs/PROMPTS.md:2929`, `app/docs/GLOSSARIO.md:34`, `app/docs/PLANO-PADROES.md:50`, `CLAUDE.md:14`, `:26`, `app/docs/LEIS.md:95`.
-- **Contrato `chamado × um juiz por pergunta`.** A célula segue parcial até o LASTRO. O LASTRO é o primeiro cliente declarado do acessor. A regra dessa obra exige faixa nomeada para cada tipo ativo, recusa nomeada para tipo sem faixa, contador esperado zero e RED para PK 5356 e tipo fantasma. O `faixa_de` local ainda usa `atestado` por default. `app/core/contratos_estruturais.py:265`, `:273`, `app/docs/BACKLOG.md:2082`, `:2219`, `app/ponto/precedencia.py:52`, `:76`.
-- **Prova.** Cada RED fixa a resposta pela regra antes do código. O DIFF zero por leitor mede impacto nessa troca. Os selos precisam morder pelo resultado, inclusive nos escapes por parâmetro, alias e ternário registrados na volta anterior. `CLAUDE.md:22`, `:39`, `app/docs/BACKLOG.md:2081`, `app/docs/RELATO.md:7350`.
-
-## 4. Contrato de entrada e matriz RED
-
-**Fonte, unidade e universo.** A entrada é a ata da célula por colaborador e data da linha, persistida, em curso ou sintética do pareador. Uma unidade é uma ocorrência de sobra. A dupla usa a lista visual `HH:MM` e a cardinalidade em ocorrências. A anotação vigente conserva o instante com fuso e o PK quando lavrados. O cartório entrega ao montador as batidas apuráveis na janela do ato, incluindo pendentes de DP e excluindo retratadas. A linha produtora fornece a data da sobra. A apuração do turno conserva a autoridade sobre o dia de início, inclusive na virada da meia-noite. `app/escala/models.py:1787`, `app/escala/utils.py:1941`, `:2017`, `:2175`, `app/ponto/services/cartorio.py:1257`, `:1275`, `app/ponto/turnos.py:2907`, `app/escala/orfa_classe.py:105`, `app/docs/LEIS.md:117`, `:119`.
-
-**Exclusões do item 3.** Conversão da dupla para ISO, adianto do LASTRO, Contract estrito, migração das onze chaves vizinhas, mudança do DNA e mudança de juiz pertencem aos cortes e etapas próprios. Para o histórico, valem o horizonte da razão e a guarda aplicável à competência. `app/docs/BACKLOG.md:2081`, `:2082`, `:2772`, `:2773`, `:2774`, `:2781`, `app/docs/CORTES.md:658`, `app/ponto/services/cartorio.py:1535`, `app/docs/LEIS.md:145`, `:156`.
-
-| RED | Entrada → resposta esperada pela regra |
-|---|---|
-| 1. Sem lavra | Ata `None`, ou ata com só `precedencia` → `NAO_LAVRADA`. Com célula de trabalho e cluster sem insumo, a resposta é `não medido`. Se a autoridade declara dia sem trabalho, prevalece a resposta dessa autoridade. `app/docs/RELATO.md:3524`, `app/docs/GLOSSARIO.md:34`, `app/ponto/services/cluster_espurio.py:15`, `:25`, `app/docs/LEIS.md:146`. |
-| 2. Primeira lavra vazia | Dia julgado com zero sobras → `LAVRADA` com `[]` e `0`. A foto vazia dá resposta medida. Exercitar `None` no mesmo teste exige saída de estado distinta. `app/docs/GLOSSARIO.md:34`, `app/ponto/services/cartorio.py:768`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:594`. |
-| 3. Primeira lavra com sobras | Duas ocorrências de PKs distintos no mesmo `HH:MM` → `LAVRADA` com duas entradas e contagem `2`. O instante e a razão já lavrados continuam ligados ao PK correto, inclusive em D+1. `app/escala/orfa_classe.py:105`, `app/escala/services/leitor_celula.py:227`, `app/escala/tests/test_razao_sobra_fonte.py:101`, `app/docs/LEIS.md:117`. |
-| 4. Lavra antiga com chaves ausentes | Ata efetivamente lavrada sem a dupla → estado legado nomeado e contado. Só lista → variante própria, com as horas disponíveis. Só contagem → variante própria, com a quantidade disponível e hora desconhecida onde ela falta. O Expand mantém a resposta anterior de cada leitor por caso explícito. `app/docs/PROMPTS.md:2207`, `app/docs/RELATO.md:5793`, `app/escala/services/leitor_celula.py:205`, `:211`, `app/escala/tests/test_t41_leitor_celula.py:75`. |
-| 5. Lavra antiga com par descasado | Lista de uma hora com contagem `2`, e o adversarial com contagem abaixo do tamanho da lista → legado de divergência contado e leitura explícita. As evidências disponíveis sobrevivem. Na projeção atual, uma hora mais uma ocorrência de hora desconhecida é a resposta do primeiro caso. `app/docs/PROMPTS.md:2207`, `app/escala/services/leitor_celula.py:198`, `:205`, `:211`. |
-| 6. Escrita nova ilegal ou incompleta | Tentar nascer com só uma chave, contagem incompatível ou forma inválida → recusa no escritor, sem persistência parcial. A ata sintética com uma sobra → `LAVRADA` com lista de uma e contagem `1`, antes de alimentar o pareador. `CLAUDE.md:26`, `app/docs/GLOSSARIO.md:34`, `app/docs/RELATO.md:3524`, `app/escala/utils.py:2017`. |
-| 7. Releitura e relavra | Repetir a mesma entrada → mesma foto, sem novo carimbo por diferença artificial. Antes do horizonte, a foto antiga sobrevive sem fato novo. Com fato novo, a relavra usa a regra vigente daquele dia. `app/ponto/portas/celula.py:1205`, `:1248`, `app/ponto/services/cartorio.py:1535`, `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:139`, `:158`, `app/docs/LEIS.md:145`. |
-| 8. Escape e observabilidade | Mutante com leitura crua fora da porta, ou que colapse o estado por coerção/default → selo vermelho com a violação identificada. Célula passada sem lavra → entra em `nao_lavrada_passado`. Exercitar banco e cópia sintética cobre as duas origens. `app/docs/BACKLOG.md:2081`, `:2208`, `:2777`, `app/docs/RELATO.md:7350`, `CLAUDE.md:22`, `:26`. |
-
-## 5. Padrão nomeado
-
-**`padrao=TIPO-SOMA`**, na fase **Expand** de **Parallel Change / Expand-Contract**. O primeiro nome é o corte específico do item 3. O Contract estrito tem ordem própria, após o contador de forma de estoque chegar a zero na frota. `app/docs/GLOSSARIO.md:19`, `:34`, `app/docs/PLANO-PADROES.md:88`, `app/docs/BACKLOG.md:2781`.
-
-## 6. Arquivos tocados × obras em voo
-
-| Obra | Cruzamento |
-|---|---|
-| **ATELA-PERGUNTA-PROPRIA-SEM-PAR c4** | **Série**, por **`app/ponto/services/cartorio.py`** e **`app/ponto/supra_juiz.py`**. O primeiro escreve a dupla. O segundo lê a anotação da foto. Dos outros dois nomes da c4, `processar_cartorio.py` é chamador da lavra e `test_atela_pergunta_sem_par_lote.py` é teste da c4. A lista vem do RELATO de `f7d4baa31`, com RED-CERTO e sombra ainda registrados como próximos. `app/docs/RELATO.md:499`, `app/ponto/services/cartorio.py:768`, `app/ponto/supra_juiz.py:532`, `app/ponto/management/commands/processar_cartorio.py:65`. |
-| **SMOKE-CHROMIUM-ENCERRA-0** | **Zero arquivos em comum no perímetro nomeado**. O JS de smoke e os testes de encerramento, interceptação e clique ficam no perímetro Chromium. O conflito registrado ali é com a E4B já pousada. `app/docs/BACKLOG.md:847`, `app/docs/RELATO.md:493`, `:498`, `:500`, `app/core/tests/smoke_feriado_chromium.js:38`, `app/core/tests/test_smoke_feriado_encerramento.py:100`, `app/core/tests/test_smoke_chromium_interceptacao.py:134`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:619`. |
-| **REGEN-09-PREVISTO-612-935** | **Interseção pelo log do ramo [nao verificado]**. O aval nomeia a porta `regen_exportada.py` e o escritor em `fechamento.py`. O fechamento consta neste censo como consumidor de `sobras_das_linhas`. A coincidência de referência fica registrada para o cruzamento do diff. `app/docs/BACKLOG.md:1520`, `app/docs/PROMPTS.md:3562`, `:3589`, `app/ponto/services/fechamento.py:590`, `:608`. |
-
-A regra **arquivo em comum = série** dá um bloqueio de construção confirmado, a ATELA c4. A trava anterior da E4B está baixada pelo pouso registrado. `app/docs/PROMPTS.md:3582`, `app/docs/RELATO.md:493`, `:499`, `:512`.
-
-## 7. Perguntas de lei
-
-**0 — abre pela lei.** A série com a ATELA c4 determina a ordem de construção. `CLAUDE.md:180`, `app/docs/PROMPTS.md:3582`, `app/docs/RELATO.md:499`.
-
-1. **Triada e respondida — o carimbo isolado de precedência constitui lavra de sobras?** LEI-AKITA 7 não responde porque fixa escritor e trilha. L-061 não responde porque fixa a fonte de leitura. O CORTE-TIPO-SOMA, aplicado expressamente no RELATO, responde `NAO_LAVRADA`. `CLAUDE.md:26`, `app/docs/LEIS.md:95`, `app/docs/PROMPTS.md:2929`, `app/docs/RELATO.md:3524`.
-2. **Triada e respondida — o que fazer no Expand com ata lavrada sem evidência para reconstituir o par?** LEI-AKITA 2 não responde porque fixa a autoridade de leitura. INSTANTE-NA-FONTE não responde porque fixa a origem do instante. O corte `TIPO-ITEM3-LEGADO=(A)` manda nomear e contar o legado, com Contract posterior. A medida histórica levou a pergunta de estoque a zero no schema examinado. Estoque atual [nao verificado]. `CLAUDE.md:14`, `app/docs/PROMPTS.md:2184`, `:2207`, `app/docs/BACKLOG.md:2781`, `app/docs/RELATO.md:3524`, `:3531`.
-
-_10977 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10980 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
