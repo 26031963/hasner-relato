@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 15:34** · publicado em **06/12/2026 15:36** (UTC-3)
+> Ultima resposta processada: **06/12/2026 15:46** · publicado em **06/12/2026 15:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 15:46 · sessao 4fe9670a8fb1 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
+
+Recompus a c32 sobre `f18985a67` com `git apply -3` usando um índice temporário. Resolvi os conflitos no driver CDP e no teste de volta ao contexto. O diff final cobre 49 arquivos, incluindo dois testes do main que precisaram adotar o helper de lançamento para passar no censo. [r.md:6](/home/ronald/wt-codex-smoke-chromium-encerra-0-153841/app/r.md:6) · [r.md:34](/home/ronald/wt-codex-smoke-chromium-encerra-0-153841/app/r.md:34)
+
+O driver publica um único veredito. Um erro CDP na mesma leitura de `pronto` tem precedência, e um erro no pipe 4 durante a execução também vira falha. Cada par `(sessionId, requestId)` é reservado antes da escrita, e o driver descarta os quadros recebidos após o início do encerramento. [smoke_feriado_chromium.js:44](/home/ronald/wt-codex-smoke-chromium-encerra-0-153841/app/core/tests/smoke_feriado_chromium.js:44) · [smoke_feriado_chromium.js:62](/home/ronald/wt-codex-smoke-chromium-encerra-0-153841/app/core/tests/smoke_feriado_chromium.js:62) · [smoke_feriado_chromium.js:90](/home/ronald/wt-codex-smoke-chromium-encerra-0-153841/app/core/tests/smoke_feriado_chromium.js:90)
+
+**RED local.** O mutante remove apenas `interceptacoesRespondidas.add(chave)`. Com os dublês em V8, ele produziu três respostas para `favicon`; o controle produziu uma. Também passaram 92 testes locais, e 97 mutantes Python falharam por assert. A suíte inteira e a certificação pelo Code e pelo opus ficam [nao verificado]. [r.md:20](/home/ronald/wt-codex-smoke-chromium-encerra-0-153841/app/r.md:20) [nao verificado]
+
+**Commit pendente.** O brief proíbe `git commit` nesta sessão, e o índice real fica na árvore viva. As alterações estão na cópia e a mensagem solicitada está no relatório. [r.md:24](/home/ronald/wt-codex-smoke-chromium-encerra-0-153841/app/r.md:24) [nao verificado]
 
 ## 06/12 15:34 · sessao aedf55cdc6af · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
 
@@ -1531,27 +1541,4 @@ No anexo, `hoje` é o valor calculado por cada árvore contra o mesmo `gravado` 
 
 A saída `CASO` dá a população atingida pelo ramo. O PRONTO ainda exige a diferença de rubricas por PK sob os mesmos insumos e relógio, com a mudança isolada. Os números mensais do anexo e as medições históricas identificam as pistas acima. O delta isolado da D1 permanece `[nao verificado]`. `app/docs/PROMPTS.md:3579`, `app/docs/RELATO.md:424`, `delta_c4/script.py:31`, `delta_c4/script.py:57`
 
-## 06/12 13:59 · sessao 5ccf40ef6cb0 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code rodar os REDs ORM e os mutantes, depois opus verificar | onde: app/ponto/tests/test_atela_pergunta_sem_par_orm.py:143  
-leis lidas: L-061, L-088 e L-126 (`app/docs/LEIS.md:95`, `:120`, `:147`) · RESPOSTA-LEI-A-TELA-2411-0050 item 1 (`app/docs/CORTES.md:649`) · RED-CERTO e avais (`app/docs/PROMPTS.md:3225`, `:3258`, `:3265`).
-
-Apliquei primeiro os dez arquivos da c1, conferidos pelos hashes do anexo. A edição da c2 ficou no teste ORM. O RED 6 agora registra um atestado aprovado com `data`, `data_fim` e `registrado_por`. O teste exige que a célula grave essa ausência e que o dia tenha zero perguntas e zero marco `batida_sem_par`. (`app/ponto/models.py:666`, `:706`, `:753`, `:814` · `app/ponto/tests/test_atela_pergunta_sem_par_orm.py:180`)
-
-| Mutante | Asserção que detecta a remoção |
-|---|---|
-| `M_sem_append` — trocar `out.append(FURO_PARCIAL_SEM_PAR[ponta_sem_par])` por `pass`. (`app/ponto/supra_juiz.py:485`) | `test_red3_entrada_sem_saida_e_saida_orfa_lavram_furo_parcial` esperava `batida sem par: falta saída` e recebeu `None`. Falha observada com o mutante em memória e com o classificador da base. Os cinco testes sem ORM passaram com a cura. (`app/ponto/tests/test_atela_pergunta_sem_par.py:30`) |
-| `M_sem_repasse` — trocar `self._repassar_sem_par(colab, chamado)` por `pass`. (`app/ponto/management/commands/detectar_ausencias.py:783`) | `test_red5_o_detector_repassa_ao_chamado_do_dia_que_renasce` exige `[(chamado.pk, 'orfao_14h')]` na saída do detector real. A expectativa é receber `[]` com o mutante, antes que a releitura do cartório possa repassar. O controle anterior segue exigindo uma única pergunta e que o chamado regularizado permaneça resolvido. ORM [nao verificado]. (`app/ponto/tests/test_atela_pergunta_sem_par_orm.py:119`, `:143`, `:152` · `app/ponto/services/cartorio.py:1132`, `:2044`) |
-
-A execução ORM ficou pendente pela restrição de acesso ao banco. O Python disponível também falhou ao importar `django.test`. (`app/config/settings/ci.py:6` · `app/ponto/tests/test_atela_pergunta_sem_par_orm.py:5`)
-
-**Arquivos tocados**
-
-- Cura c1 · `app/chamados/juizes.py:567`, `app/chamados/services/disputa_emissao.py:1108`, `app/escala/orfa_classe.py:48`, `app/escala/services/leitor_celula.py:506`, `app/ponto/management/commands/detectar_ausencias.py:783`, `app/ponto/services/cartorio.py:1590`, `app/ponto/services/lastro.py:62`, `app/ponto/supra_juiz.py:485`.
-- Testes · `app/ponto/tests/test_atela_pergunta_sem_par.py:30` da c1 e `app/ponto/tests/test_atela_pergunta_sem_par_orm.py:119` com os ajustes da c2.
-
-**Quem lê e quem escreve.** A grade e os juízes de lastro leem a ata. Calendário e gaveta da A-TELA, App, fio do painel e prévia da folha consomem a pergunta gravada. A prévia da folha exige lâmpada apagada com hora para gerar a linha. (`app/escala/services/leitor_celula.py:506` · `app/ponto/services/lastro.py:179` · `app/colaboradores/services/calendario.py:596` · `app/colaboradores/services/drawer.py:110` · `app/chamados/services/pergunta_no_app.py:45` · `app/chamados/services/fio.py:322` · `app/folha/previa.py:64`, `:84`)
-
-**Single Writer Principle.** A lavra grava `batida_sem_par`, o emissor espelha o marco no chamado e o repasse usa `PerguntaDisputa.abrir` para nascer a pergunta datada. (`app/docs/GLOSSARIO.md:12` · `app/ponto/services/cartorio.py:1590`, `:2044` · `app/chamados/services/disputa_emissao.py:1204` · `app/chamados/models.py:3273`)
-
-_10953 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10954 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
