@@ -1,7 +1,26 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 04:31** · publicado em **06/12/2026 04:36** (UTC-3)
+> Ultima resposta processada: **06/12/2026 04:49** · publicado em **06/12/2026 04:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 04:49 · sessao fe6a8068971b · E4C-F8-FILA-POS-POUSO · sonda · origem=Code
+
+RESUMO: verde | proximo: anexar a medida de impacto ao laudo c24 | onde: app/docs/RELATO.md:9
+
+| empresa_id | universo_perguntas | perguntas_com_ato | ultima_resposta_com_texto | so_texto_vazio | so_instante_ausente | ambos | alvo |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 268 | 53 | 0 | 0 | 0 | 0 | 0 |
+| 2 | 46810 | 3807 | 891 | 0 | 0 | 0 | 0 |
+| 3 | 9697 | 945 | 275 | 0 | 0 | 0 | 0 |
+| 4 | 2425 | 205 | 34 | 0 | 0 | 0 | 0 |
+| 29 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **Total** | **59201** | **5010** | **1200** | **0** | **0** | **0** | **0** |
+
+A tabela e as conferências usam o JSON raspado fornecido. O arquivo da sonda e a execução em PROD ficam [nao verificado].
+
+Em cada empresa e no total, `alvo = so_texto_vazio + so_instante_ausente + ambos` e `ultima_resposta_com_texto <= perguntas_com_ato <= universo_perguntas`. A soma das linhas por empresa confere com o total em todas as colunas do JSON fornecido.
+
+Nenhum dos dois sinais de surpresa aparece no JSON fornecido. O `alvo` é `0` em todas as empresas e fica abaixo do universo em cada uma delas e no total. A situação das disputas vivas por empresa fica [nao verificado].
 
 ## 06/12 04:31 · sessao 9f512ea536fb · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
 
@@ -378,35 +397,4 @@ leis lidas: LEI-AKITA e padrão na cura (CLAUDE.md:8, CLAUDE.md:58), C8 (PLANO_P
 
 Reexecução da suíte, flake e efeito em produção **[nao verificado]**. [nao verificado]
 
-## 06/12 02:40 · sessao cda527e386e3 · E4C-F8-FILA-POS-POUSO · leitura · origem=Code
-
-RESUMO: bloqueia 2 | proximo: corrigir os dois testes F8 e recertificar a inteira | onde: app/chamados/tests/test_e4c_f8_sem_banco.py:124  
-leis lidas: Lei-Akita (`CLAUDE.md:8`), UTC no banco e UTC−3 na exibição (`CLAUDE.md:123`), cláusula pétrea e guarda de `models/` (`CLAUDE.md:239`, `bin/codex_pergunta.sh:283`), RED-CERTO e inteira verde (`.claude/skills/cura-e-selos/SKILL.md:13`, `.claude/skills/cura-e-selos/SKILL.md:38`, `.claude/skills/suite-e-pistas/SKILL.md:20`).
-
-Os dois blocos do anexo são **classe (a), defeitos de teste expostos pela c20**. A volta passou a exibir dia e hora no fuso local tanto para validação quanto para materialização. Regeneração de diagrama, catraca ou contrato **(b)** e falha de ambiente, flake ou causa alheia **(c)** ficam [nao verificado] para além desses dois blocos. `app/ponto/services/procedencia_batida.py:74`, `app/ponto/services/procedencia_batida.py:99`, `app/chamados/tests/test_e4c_f8_sem_banco.py:124`, `app/chamados/tests/test_e4c_f8_matriz.py:64`.
-
-### 1. ERROR — `test_RED_procedencia_devolvida_identifica_o_carimbo_de_materializacao`
-
-O anexo registra `NameError: name 'timezone' is not defined` na chamada que montaria `resultado`. A comparação da lista de `(quando, quem, frase no papel)` ficou sem valor obtido. Os dois valores esperados no teste eram: [nao verificado]
-
-- `2026-11-16 02:59:59.999999 UTC`, `Ana Materialização`, `Nao veio do relogio: Ajuste Manual. Carimbo de materializacao em 16/11/2026 por Ana Materialização.` `app/chamados/tests/test_e4c_f8_sem_banco.py:15`, `app/chamados/tests/test_e4c_f8_sem_banco.py:115`, `app/chamados/tests/test_e4c_f8_sem_banco.py:134`.
-- `2026-11-17 02:59:59.999999 UTC`, `Bia Validação`, `Nao veio do relogio: Ajuste Manual. Resposta validada em 17/11/2026 por Bia Validação.` `app/chamados/tests/test_e4c_f8_sem_banco.py:15`, `app/chamados/tests/test_e4c_f8_sem_banco.py:119`, `app/chamados/tests/test_e4c_f8_sem_banco.py:136`.
-
-**Cura mínima (a).** Injetar `timezone.localtime` no namespace desse caso, com o dublê convertendo o instante recebido para o `FUSO_CIVIL` já definido no teste. O extrator AST executa apenas a função e, por isso, o import existente no serviço fica fora desse namespace. Manter a igualdade da lista completa, os instantes UTC e os autores. Pela regra UTC−3, a legenda da materialização deve conter `15/11/2026 23:59` e a da validação, `16/11/2026 23:59`. `app/chamados/tests/test_e4c_f8_sem_banco.py:15`, `app/chamados/tests/test_e4c_f8_sem_banco.py:68`, `app/chamados/tests/test_e4c_f8_sem_banco.py:124`, `app/chamados/tests/e4_apoio.py:8`, `app/ponto/services/procedencia_batida.py:30`, `app/ponto/services/procedencia_batida.py:99`, `CLAUDE.md:123`.
-
-### 2. FAIL — `test_RED_procedencia_pareia_instante_e_autor_e_recai_no_carimbo_C`
-
-A igualdade compara o sufixo da legenda da batida devolvida. `app/chamados/tests/test_e4c_f8_matriz.py:45`, `app/chamados/tests/test_e4c_f8_matriz.py:64`.
-
-- **Obtido no anexo:** `Carimbo de materializa&ccedil;&atilde;o em 18/10/2026 12:00 por f8_materializou.` `app/chamados/tests/test_e4c_f8_matriz.py:64`, `app/ponto/services/procedencia_batida.py:99`.
-- **Esperado pelo teste:** `Carimbo de materializa&ccedil;&atilde;o em 18/10/2026 por f8_materializou.` `app/chamados/tests/test_e4c_f8_matriz.py:65`.
-
-**Cura mínima (a).** Fixar `America/Sao_Paulo` no caso e usar a hora civil esperada pela fixture: `DEPOIS` vale `18/10/2026 15:00:01 UTC`, que dá `18/10/2026 12:00` na legenda. Preservar a igualdade integral da frase, a prova de uma consulta e os cinco pares de instante e autor. `app/config/settings/base.py:94`, `app/chamados/tests/test_e4c_f8_matriz.py:26`, `app/chamados/tests/test_e4c_f8_matriz.py:58`, `app/ponto/services/procedencia_batida.py:99`.
-
-### Brief para o construtor da próxima volta
-
-**E4C-F8-FILA-POS-POUSO, item 5B, sobre `03e4bd9e9`.** Escopo da cura: `app/chamados/tests/test_e4c_f8_sem_banco.py:124` e `app/chamados/tests/test_e4c_f8_matriz.py:58`. Ambos os caminhos estão fora da PETREA e de `models/`. A formatação continua na fonte compartilhada pelo espelho, calendário e PDF. `bin/codex_pergunta.sh:283`, `bin/codex_pergunta.sh:297`, `app/ponto/services/procedencia_batida.py:99`, `app/ponto/services/espelho.py:725`, `app/colaboradores/services/calendario.py:771`, `app/relatorios/pdf_espelho.py:646`.
-
-Mantenha os casos e as comparações completas. No RED-CERTO, verifique que a legenda sem hora e a formatação direta em UTC derrubam os casos pelo valor exibido. Rode os dois testes F8 e os dois casos de virada de dia da c20 antes de certificar a inteira do novo hash. Resultado dessa execução e efeito em produção [nao verificado]. `app/chamados/tests/test_e4c_f8_sem_banco.py:133`, `app/chamados/tests/test_e4c_f8_matriz.py:64`, `app/ponto/tests/test_procedencia_batida.py:32`, `.claude/skills/cura-e-selos/SKILL.md:38`, `.claude/skills/suite-e-pistas/SKILL.md:45`.
-
-_10850 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10851 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
