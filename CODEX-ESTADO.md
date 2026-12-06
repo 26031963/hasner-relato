@@ -1,7 +1,401 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 16:24** · publicado em **06/12/2026 16:30** (UTC-3)
+> Ultima resposta processada: **06/12/2026 16:33** · publicado em **06/12/2026 16:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 16:33 · sessao 9e3590b32d9c · ATELA-PERGUNTA-PROPRIA-SEM-PAR · leitura · origem=Code
+
+RESUMO: achado | proximo: rodar a sonda em main e c4 sob a mesma trava da sombra | onde: app/docs/RELATO.md:500, bin/sombra.sh:182  
+leis lidas: L-061 e L-088 (`app/docs/LEIS.md:95`, `app/docs/LEIS.md:120`), RESPOSTA-LEI-A-TELA-2411-0050 (`app/docs/CORTES.md:649`), RESPOSTAS-2511-0815 (`app/docs/PROMPTS.md:2940`), ATELA-L088-0612-1310 (`app/docs/PROMPTS.md:3578`), E2 (`CLAUDE.md:150`) e O217 (`bin/sombra.sh:609`).
+
+- **D1 e D2.** A definição histórica está em `app/docs/RELATO.md:3684` nesta cópia. `contexto_calendario` entrega a frase de `do_dia` e o status de `status_dos_dias_lavrados`. A sonda conta D1 quando a frase contém “Em aberto” e o status dispensa decisão. Conta D2 quando o status pede decisão e a frase deixa de mostrar “Em aberto”. Usa `STATUS_QUE_PEDEM_DECISAO` da tela e imprime a classe como `(status, veredito_dia)`. `app/colaboradores/services/calendario.py:93`, `app/colaboradores/services/calendario.py:731`, `app/colaboradores/services/calendario.py:839`, `app/colaboradores/services/calendario.py:845`
+- **Estoque.** `julgar_colab` executa o corpo alterado pela c4. O protesto de sem par e o marco `batida_sem_par` vêm desse corpo. A sonda exige ambos na lavra e uma `PerguntaDisputa` do motivo desse marco, nascida durante o ato e ainda viva ao final pelo juiz `pergunta_viva`. A unidade é a PK da célula, única por colaborador e dia. A diferença `c4 − main` dá o estoque que passou a ter pergunta. A saída também mostra os totais observados em cada árvore e as eventuais perdas. `obra_c4.diff → app/ponto/services/cartorio.py:1563`, `obra_c4.diff → app/ponto/supra_juiz.py:88`, `app/ponto/services/cartorio.py:989`, `app/ponto/services/cartorio.py:1103`, `app/chamados/models.py:3350`, `app/chamados/juizes.py:962`, `app/escala/models.py:1847`
+- **Exportadas.** `competencia_entregue` identifica as entregas vigentes e `_hash_dos_fechamentos` calcula o hash por empresa e competência. A sonda confere o hash dentro de cada execução, antes e depois da lavra, e compara os mapas entre as duas árvores. O lote recebe apenas células de competências abertas. As proteções temporárias cobrem as tabelas financeiras e os fatos datados listados no bloco, pois o cartório também chama rotinas que percorrem o colaborador inteiro. Uma recusa dessas proteções invalida a rodada. `app/folha/export.py:661`, `app/ponto/management/commands/lavrar_dias_pagos.py:54`, `app/ponto/services/cartorio.py:1093`, `app/ponto/services/cartorio.py:2043`, `app/chamados/reconciliador.py:732`
+- **Recorte da sonda.** Cada empresa e competência aberta com célula passada entra no censo. Para cada colaborador dessa fila, D1/D2 percorrem os dias passados que o calendário devolve na janela da competência. Fixei o relógio em 06/12 às 16:14, horário do despacho, e usei `forcar=False` para medir também os pulos do caminho normal. A equivalência com o recorte da sonda histórica, a execução do bloco e os números de main e c4 ficam [nao verificado]. `app/docs/RELATO.md:508`, `app/docs/RELATO.md:3684`, `app/ponto/management/commands/processar_cartorio.py:25`, `app/ponto/management/commands/processar_cartorio.py:45`, `app/colaboradores/services/calendario.py:308`
+
+```python
+# medida_d3.py — conteúdo para bin/sombra.sh --rodar.
+import ast
+import io
+import logging
+from collections import Counter, defaultdict
+from contextlib import redirect_stderr, redirect_stdout
+from datetime import datetime
+from pathlib import Path
+
+from django.db import DatabaseError, connection, transaction
+from django.db.models.signals import post_save, pre_save
+from django.utils import timezone
+from freezegun import freeze_time
+
+from chamados.juizes import dia_do_fato, pergunta_viva
+from chamados.models import (
+    ChamadoColaborador, DecisaoPergunta, DisputaSupervisao,
+    FollowupChamado, PerguntaDisputa,
+)
+from chamados.services.fio import UniversoMudouSobATrava
+from colaboradores.models import Empresa
+from colaboradores.services.calendario import (
+    STATUS_QUE_PEDEM_DECISAO, contexto_calendario,
+)
+from escala.models import CelulaDia, EventoCelula
+from folha.export import competencia_entregue
+from folha.models import ExportacaoDominio
+from inteligencia.models import MetricaSnapshot
+from ponto import supra_juiz
+from ponto.janelas import janela_atual, janela_fechamento
+from ponto.management.commands.detectar_ausencias import Command as Emissor
+from ponto.management.commands.lavrar_dias_pagos import Command as LavraPagos
+from ponto.models import Batida, DiaPago, FechamentoMensal
+from ponto.services.cartorio import contadores, julgar_colab
+from ponto.services.dia_decidido import EM_ABERTO, PALAVRA
+from ponto.services.esmeril_espelho import CHAVE_LAVRA_DE_PROD
+
+AGORA = datetime.fromisoformat("2026-12-06T16:14:00-03:00")
+C4 = hasattr(supra_juiz, "protesto_da_ponta_sem_par")
+SAIDA_MAIN = Path("/sombra/medida_d3_main.out")
+MARCADOR = "D3_AMOSTRA "
+ERRO_EXPORTADA = "D3_ESCRITA_EXPORTADA"
+
+
+class ReverterMedida(Exception):
+    pass
+
+
+class MedidaIncompleta(Exception):
+    pass
+
+
+def proteger_exportadas(janelas, exportada):
+    ids = defaultdict(set)
+    for pk, cid, dia in CelulaDia.objects.values_list("pk", "colaborador_id", "data").iterator():
+        if exportada(cid, dia):
+            ids["celula"].add(pk)
+
+    perguntas = PerguntaDisputa.objects.values_list(
+        "pk", "colaborador_id", "data_evento", "celula_id", "chamado_destino_id",
+    )
+    for pk, cid, dia, celula_id, chamado_id in perguntas.iterator():
+        if celula_id in ids["celula"] or exportada(cid, dia):
+            ids["pergunta"].add(pk)
+            if chamado_id is not None:
+                ids["chamado"].add(chamado_id)
+
+    for chamado in ChamadoColaborador.objects.select_related("celula").iterator():
+        if exportada(chamado.colaborador_id, dia_do_fato(chamado, fortes=True)):
+            ids["chamado"].add(chamado.pk)
+
+    with connection.cursor() as cur:
+        cur.execute("""
+            CREATE TEMP TABLE d3_janela (
+                colaborador_id bigint, inicio date, fim date
+            ) ON COMMIT DROP [nao verificado]
+        """)
+        cur.executemany("INSERT INTO d3_janela VALUES (%s, %s, %s)", janelas)
+        cur.execute("CREATE INDEX ON d3_janela (colaborador_id)")
+        cur.execute("""
+            CREATE TEMP TABLE d3_id (
+                tipo text, pk bigint, PRIMARY KEY (tipo, pk)
+            ) ON COMMIT DROP [nao verificado]
+        """)
+        cur.executemany(
+            "INSERT INTO d3_id VALUES (%s, %s)",
+            [(tipo, pk) for tipo, pks in ids.items() for pk in pks],
+        )
+        cur.execute("""
+            CREATE FUNCTION pg_temp.d3_guardar() RETURNS trigger
+            LANGUAGE plpgsql AS $$
+            DECLARE
+                linhas jsonb[] := ARRAY[]::jsonb[];
+                linha jsonb;
+            BEGIN
+                IF TG_NARGS = 0 THEN
+                    RAISE EXCEPTION 'D3_ESCRITA_EXPORTADA';
+                END IF;
+                IF TG_OP <> 'INSERT' THEN
+                    linhas := array_append(linhas, to_jsonb(OLD));
+                END IF;
+                IF TG_OP <> 'DELETE' THEN
+                    linhas := array_append(linhas, to_jsonb(NEW));
+                END IF;
+                FOREACH linha IN ARRAY linhas LOOP
+                    IF EXISTS (
+                        SELECT 1 FROM pg_temp.d3_janela j
+                        WHERE j.colaborador_id = (linha->>'colaborador_id')::bigint
+                          AND (linha->>TG_ARGV[0])::date BETWEEN j.inicio AND j.fim
+                    ) OR EXISTS (
+                        SELECT 1
+                        FROM unnest(TG_ARGV) AS campo(nome)
+                        JOIN pg_temp.d3_id i
+                          ON i.tipo = split_part(campo.nome, ':', 1)
+                         AND i.pk = (linha->>split_part(campo.nome, ':', 2))::bigint
+                        WHERE strpos(campo.nome, ':') > 0
+                    ) THEN
+                        RAISE EXCEPTION 'D3_ESCRITA_EXPORTADA';
+                    END IF;
+                END LOOP;
+                IF TG_OP = 'DELETE' THEN
+                    RETURN OLD;
+                END IF;
+                RETURN NEW;
+            END
+            $$
+        """)
+        guardas = (
+            (ExportacaoDominio, ()),
+            (FechamentoMensal, ()),
+            (DiaPago, ()),
+            (Batida, ()),
+            (CelulaDia, ("data", "celula:id")),
+            (EventoCelula, ("data", "celula:celula_id")),
+            (PerguntaDisputa, ("data_evento", "pergunta:id", "celula:celula_id")),
+            (DecisaoPergunta, ("", "pergunta:pergunta_id")),
+            (ChamadoColaborador, ("", "chamado:id", "celula:celula_id")),
+            (FollowupChamado, ("", "chamado:chamado_id")),
+            (DisputaSupervisao, ("", "chamado:chamado_id")),
+        )
+        for modelo, campos in guardas:
+            tabela = connection.ops.quote_name(modelo._meta.db_table)
+            nivel = "ROW" if campos else "STATEMENT"
+            argumentos = ", ".join(repr(campo) for campo in campos)
+            cur.execute(
+                f"CREATE TRIGGER d3_guardar BEFORE INSERT OR UPDATE OR DELETE "
+                f"ON {tabela} FOR EACH {nivel} "
+                f"EXECUTE FUNCTION pg_temp.d3_guardar({argumentos})"
+            )
+
+
+def medir():
+    with connection.cursor() as cur:
+        cur.execute("SELECT current_database(), current_schema()")
+        if cur.fetchone() != ("sombra", "juliani"):
+            raise MedidaIncompleta("banco ou schema divergente")
+
+    hoje = timezone.localdate(AGORA)
+    empresas = Empresa.objects.in_bulk()
+    entregues = {
+        (eid, ano, mes)
+        for eid, ano, mes in ExportacaoDominio.objects.order_by().values_list(
+            "empresa_id", "ano", "mes"
+        ).distinct()
+        if competencia_entregue(eid, mes, ano)
+    }
+    comando = LavraPagos()
+
+    def hashes():
+        return {
+            (eid, ano, mes): comando._hash_dos_fechamentos(empresas[eid], mes, ano)
+            for eid, ano, mes in sorted(entregues)
+        }
+
+    hash_antes = hashes()
+    lavra = (
+        MetricaSnapshot.objects.filter(chave=CHAVE_LAVRA_DE_PROD, escopo="frota")
+        .order_by("-data_ref", "-pk").values_list("detalhe", flat=True).first()
+    )
+    lavra_md5 = (lavra or {}).get("md5")
+    if not lavra_md5:
+        raise MedidaIncompleta("marcador de lavra ausente")
+
+    cels_por_colab = defaultdict(list)
+    grupos = defaultdict(set)
+    destino_da_celula = {}
+    colabs = {}
+    cels = CelulaDia.objects.filter(
+        data__lt=hoje, colaborador__empresa_id__in=empresas,
+    ).select_related("colaborador__empresa").order_by("colaborador_id", "data")
+    for cel in cels.iterator():
+        colab = cel.colaborador
+        _, fim = janela_atual(cel.data, colab.empresa)
+        grupo = (colab.empresa_id, fim.year, fim.month)
+        if grupo in entregues:
+            continue
+        colabs[colab.pk] = colab
+        cels_por_colab[colab.pk].append(cel)
+        grupos[grupo].add(colab.pk)
+        destino_da_celula[cel.pk] = grupo
+
+    janelas_empresa = defaultdict(list)
+    for eid, ano, mes in sorted(entregues):
+        janelas_empresa[eid].append(janela_fechamento(mes, ano, empresas[eid]))
+    from colaboradores.models import Colaborador
+
+    janelas_colab = {
+        cid: janelas_empresa[eid]
+        for cid, eid in Colaborador.objects.values_list("pk", "empresa_id").iterator()
+        if eid in janelas_empresa
+    }
+
+    def exportada(cid, dia):
+        return dia is not None and any(
+            inicio <= dia <= fim for inicio, fim in janelas_colab.get(cid, ())
+        )
+
+    proteger_exportadas(
+        [(cid, ini, fim) for cid, janelas in janelas_colab.items() for ini, fim in janelas],
+        exportada,
+    )
+
+    nascidas = set()
+    vetos_exportada = []
+    recusas_repasse = 0
+
+    def registrar_nascimento(sender, instance, created, **kwargs):
+        if created and not instance.conversa:
+            nascidas.add(instance.pk)
+
+    def guardar_chamado(sender, instance, **kwargs):
+        if exportada(instance.colaborador_id, dia_do_fato(instance, fortes=True)):
+            vetos_exportada.append(1)
+            raise MedidaIncompleta(ERRO_EXPORTADA)
+
+    def detectar_veto(execute, sql, params, many, context):
+        try:
+            return execute(sql, params, many, context)
+        except DatabaseError as exc:
+            if ERRO_EXPORTADA in str(exc):
+                vetos_exportada.append(1)
+            raise
+
+    post_save.connect(registrar_nascimento, sender=PerguntaDisputa, weak=False)
+    pre_save.connect(guardar_chamado, sender=ChamadoColaborador, weak=False)
+    try:
+        with connection.execute_wrapper(detectar_veto):
+            for cid, fila in cels_por_colab.items():
+                try:
+                    with transaction.atomic():
+                        julgar_colab(
+                            colabs[cid], fila, hoje=hoje, agora=AGORA, apply_=True,
+                            emissor=Emissor(), out=contadores(), forcar=False,
+                        )
+                except UniversoMudouSobATrava:
+                    if not C4:
+                        raise
+                    recusas_repasse += 1
+
+            d = Counter()
+            for (eid, ano, mes), cids in sorted(grupos.items()):
+                for cid in sorted(cids):
+                    tela = contexto_calendario(
+                        colabs[cid], {"modo": "competencia", "mes": mes, "ano": ano},
+                        agora=AGORA,
+                    )
+                    for dia in tela["dias"]:
+                        if dia["data"] >= hoje:
+                            continue
+                        if not dia["em_aberto_perguntado"]:
+                            raise MedidaIncompleta("texto do calendario sem resposta")
+                        mostra = PALAVRA[EM_ABERTO] in dia["palavra_dia"]
+                        pede = dia["status"] in STATUS_QUE_PEDEM_DECISAO
+                        if mostra != pede:
+                            classe = (dia["status"], dia["veredito_dia"])
+                            d[(eid, ano, mes, "D1" if mostra else "D2", *classe)] += 1
+
+            estoque = defaultdict(set)
+            # A consulta descarta IDs de perguntas desfeitas por savepoint.
+            perguntas = PerguntaDisputa.objects.filter(pk__in=nascidas).select_related("celula")
+            for pergunta in perguntas.iterator():
+                cel = pergunta.celula
+                if cel is None or cel.pk not in destino_da_celula:
+                    continue
+                if (pergunta.colaborador_id, pergunta.data_evento) != (cel.colaborador_id, cel.data):
+                    continue
+                marco = (cel.ata or {}).get("batida_sem_par")
+                if (
+                    marco and marco["motivo"] == pergunta.motivo
+                    and "FURO_PARCIAL" in (cel.protestos or ())
+                    and pergunta_viva(pergunta, agora=AGORA)
+                ):
+                    estoque[destino_da_celula[cel.pk]].add(cel.pk)
+    finally:
+        pre_save.disconnect(guardar_chamado, sender=ChamadoColaborador)
+        post_save.disconnect(registrar_nascimento, sender=PerguntaDisputa)
+
+    hash_depois = hashes()
+    if vetos_exportada or hash_antes != hash_depois:
+        raise MedidaIncompleta(ERRO_EXPORTADA)
+
+    return {
+        "arvore": "c4" if C4 else "main",
+        "agora": AGORA.isoformat(),
+        "lavra_md5": lavra_md5,
+        "universo": {k: len(v) for k, v in sorted(grupos.items())},
+        "d": dict(d),
+        "estoque": {k: sorted(v) for k, v in estoque.items()},
+        "hash": hash_depois,
+        "recusas_repasse": recusas_repasse,
+    }
+
+
+def comparar(antes, depois):
+    if antes["arvore"] != "main":
+        raise MedidaIncompleta("referencia de main ausente")
+    for campo in ("agora", "lavra_md5", "universo", "hash"):
+        if antes[campo] != depois[campo]:
+            raise MedidaIncompleta(f"main x c4 divergem em {campo}")
+
+    print("D1_D2 empresa ano mes medida status veredito ante depois")
+    for k in sorted(antes["d"].keys() | depois["d"].keys(), key=repr):
+        print("D1_D2", *k, antes["d"].get(k, 0), depois["d"].get(k, 0))
+
+    print("ESTOQUE empresa ano mes main c4 passaram_a_ter deixaram_de_ter")
+    for k in depois["universo"]:
+        a = set(antes["estoque"].get(k, ()))
+        b = set(depois["estoque"].get(k, ()))
+        print("ESTOQUE", *k, len(a), len(b), len(b - a), len(a - b))
+
+    print("HASH_EXPORTADAS_N", len(depois["hash"]))
+    for k, hash_c4 in depois["hash"].items():
+        print("HASH_EXPORTADA", *k, antes["hash"][k], hash_c4)
+    print("RECUSAS_REPASSE", antes["recusas_repasse"], depois["recusas_repasse"])
+    print("D3_OK")
+
+
+try:
+    logging.disable(logging.CRITICAL)
+    try:
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            with freeze_time(AGORA), transaction.atomic():
+                resultado = medir()
+                raise ReverterMedida
+    except ReverterMedida:
+        pass
+
+    if C4:
+        [linha_main] = [
+            linha[len(MARCADOR):]
+            for linha in SAIDA_MAIN.read_text(encoding="utf-8").splitlines()
+            if linha.startswith(MARCADOR)
+        ]
+        comparar(ast.literal_eval(linha_main), resultado)
+    else:
+        print(MARCADOR + repr(resultado))
+except MedidaIncompleta as exc:
+    print("D3_FALHA", str(exc))
+    raise SystemExit(1) from None
+except Exception as exc:
+    print("D3_FALHA", type(exc).__name__)
+    raise SystemExit(1) from None
+```
+
+São **duas execuções** do mesmo bloco. `SOMBRA_ARVORE` escolhe o `app` montado em cada processo. Aponte para a árvore main do despacho e para uma árvore completa com a c4. O anexo é o delta de c3 para c4. O terceiro argumento é o rótulo da saída do lançador. `sombra/medida_d3_main` coloca o resultado de main no diretório que a segunda execução recebe montado em `/sombra`. A trava externa cobre o par inteiro. O lançador repõe a lavra a cada chamada, e a sonda exige o mesmo marcador nas duas. `app/docs/RELATO.md:500`, `app/docs/RELATO.md:508`, `bin/sombra.sh:157`, `bin/sombra.sh:182`, `bin/sombra.sh:615`, `bin/sombra_trava.sh:3`
+
+```bash
+(
+  . bin/sombra_trava.sh
+  trancar_sombra medida_d3 || exit 1
+
+  SOMBRA_ARVORE="$ARVORE_MAIN/app" \
+    bin/sombra.sh --rodar medida_d3.py sombra/medida_d3_main
+  rg -q '^D3_AMOSTRA ' logs/sombra/medida_d3_main.out || exit 1
+
+  SOMBRA_ARVORE="$ARVORE_C4/app" \
+    bin/sombra.sh --rodar medida_d3.py medida_d3_c4
+  rg -q '^D3_OK$' logs/medida_d3_c4.out
+)
+```
+
+O bloco lê apenas a saída textual da própria rodada de main para comparar as árvores. `D3_OK` sai após o rollback da c4 e a conferência dos dois mapas de hash. A aplicação das proteções temporárias no banco lateral e a cobertura integral de efeitos indiretos na árvore completa da c4 ficam [nao verificado]. `bin/sombra.sh:622`, `app/ponto/services/cartorio.py:1093`, `app/ponto/services/cartorio.py:2043`, `obra_c4.diff → app/ponto/services/cartorio.py:1563`
 
 ## 06/12 16:24 · sessao 1beb5500a590 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · leitura · origem=Code
 
@@ -1353,88 +1747,4 @@ A tabela conta as linhas `<` e `>` do DIFF e os PKs distintos por rubrica. A som
 
 **Confirmado no RELATO: HE100-feriado −62,675 min**, com D em 14/11, D+1 em 15/11 e `d_folga=0`. No DIFF textual, sai a linha `<` com `gravado=6.67` e `hoje=7.72`. Os valores exibidos em centésimos de hora dão uma redução aproximada de **63 min** de 7,72 h para 6,67 h. A precisão de **−62,675 min** vem do registro do `caso_c5`. (delta_c4/delta.txt:372–374, app/docs/RELATO.md:430,450)
 
-## 06/12 14:41 · sessao 60f50bfbf520 · TIPO-NA-FONTE · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: abrir o construtor do item 3 após o pouso da E4B | onde: app/docs/BACKLOG.md:1983
-leis lidas: L-007, L-020, L-061, L-084, L-085, L-092, L-099, L-110, L-111, L-113, L-117, L-123, L-124, L-125 e L-127 (`app/docs/LEIS.md:65,71,95,116,117,125,122,136,137,155,156,138,144,145,146,148`), LEI-AKITA e célula soberana (`CLAUDE.md:11,14,19,22,26,29,39,126`), INSTANTE-NA-FONTE, TIPO-ITEM3-NAO-LAVRADA, TIPO-ITEM3-LEGADO, TIPO-ITEM3-ORFAS-INSTANTES, TIPO-ITEM3-DESENHO, CORTE-TIPO-SOMA e LEI-SO-QUANDO-NOVA (`app/docs/PROMPTS.md:2184,2201,2207,2227,2577,2929,3028`), cortes da RAZAO-DA-SOBRA (`app/docs/CORTES.md:658,659`).
-
-### 1. Mapa curto
-
-- **Entrega.** O item 3 é o passo 1 da CADEIA. A primeira chave é `orfas`, com `n_orfas` no mesmo contrato. O escritor `gravar_orfas` monta o par. O leitor recebe um tipo fechado, com operação por estado nomeado, sem `bool`, `len`, iteração ou default implícito. O corte ordena escritor → estoque → leitores → tripwire. O pronto exige dois selos por nome com mutante, `acessos_crus_ata` com meta zero e DIFF de frota zero por leitor. A chave paralela `orfas_instantes` saiu pelo corte A. A mudança de representação para instante na fonte pertence ao passo 2. O LASTRO vem no passo 3 e o selo da célula no passo 4. `app/docs/BACKLOG.md:2081,2082` · `app/docs/PROMPTS.md:2227,2577,2929` · `app/docs/RELATO.md:7269`
-- **Hoje, em `bb2883088f2dcb20d4b4804b8c28a720aa720964`.** O item 1 pousou. O cartório ainda grava horas `HH:MM` e a contagem diretamente em `ata_do_dia`. A RAZAO-DA-SOBRA já conserva PK, instante com deslocamento e razão por ocorrência em `razoes_orfas`, no horizonte próprio da lavra. `sobras_da_ata` lê essa foto e integra as formas anteriores. O tipo fechado e seu escritor seguem ausentes. `app/docs/RELATO.md:431,5711,590` · `app/docs/BACKLOG.md:2081` · `app/ponto/services/cartorio.py:769,772,799,1497` · `app/escala/orfa_classe.py:105` · `app/escala/services/leitor_celula.py:186,191`
-- **Quanto se usa.** A AST contou **20 leituras diretas de produção em 9 arquivos**, 12 de `orfas` e 8 de `n_orfas`, e **3 escritas de chave em 2 funções**. `ata_do_dia` tem três chamadas de produção no próprio cartório. A última medida registrada do estoque, em `71efa33d7` e no schema `juliani`, fechou **158.721 células = 142.485 com o par coerente + 16.236 com ata nula**, com zero nas quatro formas legadas medidas. Estoque e frequência de execução neste hash, e cobertura dos demais schemas, **[nao verificado]**. Em memória, as funções reais confirmaram que duas sobras às `02:00` conservam dois PKs e contagem 2, e que o legado só com contagem 2 projeta `?`, `?`. `app/ponto/services/cartorio.py:1325,1526,1963` · `app/escala/services/leitor_celula.py:191,211` · `app/docs/RELATO.md:3442,3449`
-
-### 2. Censo por AST
-
-Conferi os blobs de **3.663 arquivos Python versionados** do recorte contra o commit. A busca seguiu aliases de import e atribuição, incluindo o alias `_lampadas_do_dia`, e examinou acesso por índice, `.get`, presença da chave e construção do dict. O comando publicado do item 1 retorna **rc 2** neste hash, pois `PARAMS` ainda aponta para `_orfas_da_ata`. Atualizei essa declaração **só em memória** para conferir `sobras_da_ata` e fechei os sítios pela segunda AST. Em `tem_foto_de_sobras`, a segunda leitura identifica as duas chaves iteradas em `any(...)`, no mesmo sítio. O recorte fecha acessos Python diretos ao par. Despacho dinâmico arbitrário e frequência em runtime **[nao verificado]**. `bin/leitores_de_chave.py:18,32,78,748,822` · `app/escala/utils.py:2009` · `app/escala/services/leitor_celula.py:186,191`
-
-**Escritores.** `ata_do_dia` constrói `n_orfas` e `orfas`. `lavrar_veredito` persiste o envelope. A grade também constrói uma ata sintética em `_cj`, com **só a lista**, antes de chamar o pareador. `carimbar_precedencia` pode criar um envelope sem o par e copia o par quando já existe. `app/ponto/services/cartorio.py:757,769,772,1967` · `app/ponto/portas/celula.py:1153,1190,1305` · `app/escala/utils.py:2017,2026,2029`
-
-| Leitor direto de produção | Chave e uso |
-|---|---|
-| `_celula_furada` | **Ambas**. Presença de sobra depois das guardas da célula e das lâmpadas. `app/chamados/juizes.py:553,565,570` |
-| `_plantio_preenche_furo_na_data` | **Lista**. Horas candidatas no eixo da célula dona da pergunta. `app/chamados/services/materializacao.py:453,467,471` |
-| `tem_foto_de_sobras`, `sobras_da_ata` | **Ambas**. Presença da foto, lista de horas e complemento legado até a contagem. `app/escala/services/leitor_celula.py:188,205,211` |
-| `periodos_do_dia` | **Lista**. Projeta as horas no resultado do juiz da batida. `app/ponto/juiz_batida.py:202,206,209` |
-| `medir_sobra_com_tipo_trocado` | **Lista**. Passa as horas à peneira `sobra_na_borda`, que hoje tem `orfas or []`. `app/ponto/management/commands/tripwire_celulas.py:165,264` |
-| Cartório | **Contagem** no guarda de `razoes_orfas` e nos insumos sem lâmpadas. **Ambas** no placar de razões e na proteção da foto anterior. `app/ponto/services/cartorio.py:799,889,1160,1504` |
-| `_leitura_da_celula` | **Lista**, em dois acessos. Confere se foi medida e depois lê a assinatura de cluster. `app/ponto/services/cluster_espurio.py:29,31` |
-| `assinaturas_do_colab` | **Lista**. Conta ocorrências e acumula a distribuição das horas. `app/ponto/services/esmeril_espelho.py:130,135` |
-| `vigia_pareador_celula.censo` | **Ambas**. Só extrai as horas quando a contagem é verdadeira. O legado só com lista cai fora desse leitor hoje. `app/ponto/services/vigia_pareador_celula.py:69,74` |
-
-**Leitores pela função existente.** `sobras_da_ata` tem sete chamadas, na própria projeção de grade, no cartório, no supra-juiz e no cartão. Calendário, espelho e fechamento chegam por `sobras_das_linhas`. `insumos_da_ata` também chega ao backfill e ao vigia de ausência. Esses caminhos entram na prova de equivalência. `app/escala/services/leitor_celula.py:219,269,499` · `app/ponto/services/cartorio.py:801,811` · `app/ponto/supra_juiz.py:540` · `app/relatorios/cartao_pela_celula.py:281` · `app/colaboradores/services/calendario.py:458` · `app/ponto/services/espelho.py:508` · `app/ponto/services/fechamento.py:608` · `app/ponto/management/commands/backfill_b5_insumos.py:73` · `app/ponto/management/commands/vigia_b5_ausencia.py:79`
-
-**Acessor tipado.** Zero definições, imports e chamadas no hash. A cópia histórica `12e424d5f` fornece os nomes de controle da busca, entre eles `LeituraOrfas`, `leitura_orfas`, `horas_orfas`, `horas_orfas_medidas`, `contar_orfas`, `tem_orfas` e `gravar_orfas`. A AST da ferramenta, com a declaração corrigida em memória, reconheceu também 64 escritas de fixture e 12 leituras em testes. As leituras reconhecidas estão em `app/escala/tests/test_razao_sobra_fonte.py:128`, `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:163`, `app/ponto/tests/test_lampada_acende_pela_batida.py:78,81` e `app/ponto/tests/test_razao_sobra_lavra.py:60,125,126,159,184,185`. `app/docs/RELATO.md:5711,7260` · `12e424d5f:app/escala/services/ata.py:82,108,140,146,152,158,347` · `bin/leitores_de_chave.py:770`
-
-### 3. Leis herdadas
-
-- **Fonte soberana e escritor único.** L-020 congela dia e DNA na célula e reserva a correção retroativa de cadastro à porta com trilha. L-061 e LEI-AKITA 1–2 mandam os consumidores lerem a lavra. L-007 e LEI-AKITA 7 exigem escritor canônico, tripwire e trilha do ato crítico. O desenho aplica isso ao par com `gravar_orfas`, inclusive na ata sintética. `app/docs/LEIS.md:65,71,95` · `CLAUDE.md:11,14,26,126` · `app/docs/PROMPTS.md:2577` · `app/docs/GLOSSARIO.md:11,12,34`
-- **Forma e passagem.** CORTE-TIPO-SOMA distingue `NAO_LAVRADA` de `LAVRADA`, com lista e contagem juntas. O Expand admite `LEGADO_*` nomeado e contado. O CONTRACT estrito tem entrada própria, com o contador na frota em zero. INSTANTE-NA-FONTE reserva o fato temporal à fonte, e o corte A tira `orfas_instantes` deste item. `app/docs/PROMPTS.md:2184,2201,2207,2227,2929` · `app/docs/BACKLOG.md:2768,2776` · `app/docs/LEIS.md:148`
-- **Semântica e prova.** L-084/L-085, o corte da saída válida e os cortes da RAZAO-DA-SOBRA conservam cadastro, dia do turno e identidade da ocorrência. L-125 conserva o chamado sem medida e dá precedência ao dia que o juiz declarou sem trabalho. L-099 dá dono ao desvio. L-110 exige RED pelo caso e usa o DIFF para medir impacto. L-092/L-113 e L-124 regem estoque, horizonte e exportação. `app/docs/LEIS.md:116,117,122,125,136,145,146,155,156` · `app/docs/BACKLOG.md:1242` · `app/docs/CORTES.md:658,659`
-
-### 4. Contrato de entrada
-
-| Campo | Contrato |
-|---|---|
-| **Fonte** | Para ler, `CelulaDia.ata` ou a foto do julgamento em curso da mesma célula. Para escrever, a lista final da linha da grade chega pela lavra. A grade também fornece a lista à ata sintética usada em memória. `app/escala/models.py:1787` · `app/ponto/services/cartorio.py:69,757,1525` · `app/escala/utils.py:2017,2208` |
-| **Unidade** | Uma célula por colaborador e data. A lista conserva uma entrada por sobra, inclusive horas iguais. A contagem é o tamanho da lista lavrada. Em `razoes_orfas`, PK e instante identificam a ocorrência quando conhecidos. `app/escala/models.py:1846` · `app/ponto/services/cartorio.py:769,772` · `app/escala/orfa_classe.py:105` |
-| **Universo** | Estoque de células, inclusive sem foto, vazio explícito e formas legadas. A lavra recebe as batidas apuráveis da janela do cartório. Para o DIFF, medir pela função real de cada leitor alcançado. O vigia de não lavrada passada separa `data < hoje` de hoje e futuro. `app/ponto/services/cartorio.py:1231,1244,1249` · `app/ponto/turnos.py:2907` · `app/docs/PROMPTS.md:2201,2210` · `app/docs/BACKLOG.md:2772` |
-| **Exclusões** | Batida retratada fica fora da apuração. Borda já reivindicada pelo pareador e pausa que ocupou o slot `I` ficam fora da sobra. `dia['orfas']` na grade, `FuroDiario.orfas` e o contexto JSON de chamado são contratos próprios. A representação por instante da órfã da ata fica no passo 2. `app/ponto/turnos.py:2929` · `app/escala/utils.py:1942,1954,2175` · `app/escala/services/furos_diarios.py:22,136` · `app/ponto/portas/celula.py:1361` · `app/ponto/services/cluster_espurio.py:211` · `app/docs/BACKLOG.md:2082` |
-
-### 5. Matriz de REDs descritos
-
-| Caso | Cadastro e batidas | Resposta pela regra |
-|---|---|---|
-| **R1 — sem lavra** | Dia de trabalho com célula, sem batidas e sem julgamento. Rodar com ata `None` e com envelope só de precedência. | `NAO_LAVRADA` nos dois. A precedência sozinha não comprova uma foto de sobras. Em dia passado, o vigia acusa a lavra faltante. `app/docs/RELATO.md:3442` · `app/docs/BACKLOG.md:2772` · `app/ponto/portas/celula.py:1305` |
-| **R2 — lavra com zero** | Cadastro 08:00–17:00, `E 08:00` e `S 17:00` atribuídas aos marcos. Lavrar duas vezes com os mesmos insumos. | `LAVRADA`, `[]` e `0`. Há foto, e a segunda lavra idêntica não emite nem salva. `app/docs/GLOSSARIO.md:34` · `app/escala/services/leitor_celula.py:186` · `app/ponto/portas/celula.py:1176` |
-| **R3 — duas ocorrências no mesmo minuto** | Cadastro 08:00–17:00, par regular e duas sobras de PKs distintos às `02:00`, com segundos diferentes. | `LAVRADA`, duas entradas `02:00`, contagem `2`. A foto de razões conserva PKs e instantes distintos quando o horizonte a lavra. `app/ponto/services/cartorio.py:769,772,799,1497` · `app/escala/orfa_classe.py:105` |
-| **R4 — saída na madrugada** | Cadastro 19:00–07:00, `E 19:00` em D e `S 07:00` em D+1, par fechado pelo juiz. | A saída cumpre o marco de D e fica fora da lista de sobras de D+1. `app/docs/LEIS.md:117` · `app/docs/BACKLOG.md:1242` · `app/escala/utils.py:2031,2175` |
-| **R5 — só lista** | Dia de trabalho, sobra às `12:03`. Exercitar uma foto antiga e a cópia que a grade monta antes do pareador. | Na foto antiga, `LEGADO_SO_LISTA` preserva `12:03` e expõe a ausência da contagem pelo estado. Na cópia nova, o escritor já entrega `LAVRADA`, `['12:03']` e `1`. Cobrir também a equivalência do vigia que hoje depende da contagem. `app/docs/PROMPTS.md:2207` · `app/docs/RELATO.md:3442,7260` · `app/escala/utils.py:2017,2026` · `app/ponto/services/vigia_pareador_celula.py:74` |
-| **R6 — só contagem** | Cadastro 08:00–17:00, ata antiga com `n_orfas=2` e sem horas recuperáveis na foto. | `LEGADO_SO_CONTAGEM`. A projeção que precisa mostrar ocorrências devolve `?`, `?`. O cluster em dia de trabalho fica sem medida de horas. `app/docs/PROMPTS.md:2207` · `app/escala/tests/test_t41_leitor_celula.py:74,89,93` · `app/ponto/services/cluster_espurio.py:25,29` |
-| **R7 — sem chaves e descasada** | Dia de trabalho com lavra antiga demonstrada pelas lâmpadas, primeiro sem o par, depois com `['12:03']` e `2`. | `LEGADO_SEM_CHAVES` e `LEGADO_DESCASADA`, respectivamente, com contador por estado. No segundo caso, a projeção atual preserva `12:03` e completa com `?`. A próxima lavra autorizada forma o par pela lista que chegar da fonte. `app/docs/PROMPTS.md:2207` · `app/docs/BACKLOG.md:2776` · `app/escala/services/leitor_celula.py:205,211` · `app/ponto/services/cartorio.py:769,772` |
-| **R8 — cluster e desconhecido** | Chamado vivo de 15 dias. Em dia de trabalho, comparar foto sem insumos, duas sobras em rajada com lâmpada apagada, e relavra com zero sobras. Repetir sem insumos em folga certa. | Em trabalho, os dois primeiros conservam o chamado e a relavra sem assinatura permite fechar. Na folga certa, o juiz de dia sem trabalho dá o lastro de fecho. `app/docs/LEIS.md:146` · `app/ponto/services/cluster_espurio.py:25,29,33,74` · `app/ponto/tests/test_o169_cluster_nao_fecha_por_idade.py:74,80,86,108` |
-| **R9 — selos** | Reusar R1, R2 e R5. Em um leitor de produção, recolocar acesso cru por alias. Em outro mutante, reduzir o resultado a valor-verdade ou esconder o estado em fallback, inclusive via parâmetro. | O selo de fronteira e o selo do tipo mordem os respectivos mutantes. O contador de execução denuncia o sítio cru. Os leitores passam pelo método do estado nomeado. `app/docs/BACKLOG.md:2081,2208` · `app/docs/PROMPTS.md:2213,2577` · `app/docs/RELATO.md:7268` |
-
-### 6. Padrão nomeado
-
-**`Tagged union / sum type` (`TIPO-SOMA`)**. O escritor constrói a forma válida e o leitor discrimina o estado da foto. `Parallel Change / Expand-Contract` governa a passagem do estoque e dos leitores. A ordem de implantação está no próprio corte. `app/docs/GLOSSARIO.md:19,34` · `app/docs/PLANO-PADROES.md:49,50` · `app/docs/PROMPTS.md:2929`
-
-### 7. Arquivos tocados × obras em voo
-
-Refiz o cruzamento com o perímetro resultante do censo deste hash, usando os deltas próprios dos merges de ensaio `c4174eeab` e `f1f2707b9`. O perímetro direto são os nove arquivos leitores da tabela mais `app/escala/utils.py`. A porta de persistência e a catraca de linhas entram na conferência da integração. O diff final do construtor **[nao verificado]**. `app/docs/RELATO.md:438,439` · `app/escala/utils.py:2017` · `app/ponto/portas/celula.py:1103,1153,1312` · `app/core/tests/test_medida_turno_do_par.py:128,205`
-
-| Obra em voo | Cruzamento refeito |
-|---|---|
-| **E4B-SCA-25-COBRANCA-INDEVIDA** | **2 arquivos em comum no perímetro direto**, `app/chamados/juizes.py:570` e `app/ponto/services/cartorio.py:757`. A E4B também toca os dois arquivos de integração, `app/ponto/portas/celula.py:1153` e `app/core/tests/test_medida_turno_do_par.py:205`. A coincidência direta já impõe série. O APROVA c46 caducou na troca de árvore, e a recertificação está registrada. `app/docs/RELATO.md:427,439,451` · `app/docs/PROMPTS.md:3582` |
-| **CURA-DE-FASE-NO-OP-APOS-FALHA** | **0 na fatia 1**. O delta toca `app/colaboradores/services/vinculo.py:324`, `app/escala/tests/test_cura_de_fase_virada_data.py:155` e `app/ponto/tests/test_cadastro_futuro_c3.py:128`. A fatia 2 tem `app/escala/signals.py:69,123` como alvo registrado e abre depois da E4B. O delta da fatia 2 **[nao verificado]**. `logs/CURA-DE-FASE-NO-OP-APOS-FALHA/construtor_c1/r.md:4` · `app/docs/RELATO.md:438` · `app/docs/PROMPTS.md:3582` |
-| **FERIADO-L097-HERANCA-D1** | **0 no recorte em voo de prova e frota**. A herança já está no main pela RAMO2. Os testes vigentes são `app/ponto/tests/test_feriado_um_juiz_porta.py:1253` e `app/ponto/tests/test_ramo2_heranca_vao.py:123,377`. O passo despachado é `fecha_c1`, com delta de produção zero registrado. `app/docs/RELATO.md:435,453,466` · `logs/FERIADO-L097-HERANCA-D1/resto_c1/r.md:12,17` |
-
-### 8. Perguntas de lei
-
-**0 — abre pelo filtro de lei.** A trava restante é a sequência da E4B. A aplicação de LEI-SO-QUANDO-NOVA fica registrada pelos temas examinados. `CLAUDE.md:180` · `app/docs/BACKLOG.md:1983` · `app/docs/RELATO.md:3449`
-
-- **Foto vazia, precedência e legado.** L-020 não responde porque fixa a autoridade e a vigência da célula. L-007 não responde porque fixa quem escreve. CORTE-TIPO-SOMA, TIPO-ITEM3-NAO-LAVRADA e TIPO-ITEM3-LEGADO respondem pela forma e pelos estados. A evidência histórica de estoque está em `app/docs/RELATO.md:3449`, com a limitação de schema em `app/docs/RELATO.md:3442`. `app/docs/LEIS.md:65,71` · `app/docs/PROMPTS.md:2201,2207,2929`
-- **Instante e chave paralela.** L-085 não responde porque atribui a jornada ao dia de início, sem definir a chave da ata. L-061 não responde porque define de onde o consumidor lê. INSTANTE-NA-FONTE, o corte A e a ordem da CADEIA respondem pelo escopo. `app/docs/LEIS.md:95,117` · `app/docs/PROMPTS.md:2184,2227` · `app/docs/BACKLOG.md:2082,2768`
-- **Nome dos métodos, instrumentação e encaixe da cópia sintética.** L-123 não responde porque exige um padrão conhecido para a cura. CORTE-TIPO-SOMA e o desenho já fixam esse padrão e a obrigação de passar pelo escritor. As assinaturas e a integração são definição técnica de PARADA 5. O DIFF desta árvore e os dois selos da implementação futura estão **[nao verificado]**. `app/docs/LEIS.md:144` · `app/docs/PROMPTS.md:2577,2929,3028` · `app/docs/RELATO.md:3442`
-
-_10961 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10962 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
