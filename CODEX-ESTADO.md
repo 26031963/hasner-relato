@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 06:06** · publicado em **06/12/2026 06:12** (UTC-3)
+> Ultima resposta processada: **06/12/2026 07:20** · publicado em **06/12/2026 07:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 07:20 · sessao 42e5287b9654 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+Removi `snapshot_guarda_competencia.py`. A busca em `app/` e `bin/` encontrou duas referências restantes, a entrada de `FORA_DE_PIPELINE` reservada ao opus e o registro da remoção em `r.md`. Nenhum teste citava os termos pesquisados. [app/config/crons.py:771](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/config/crons.py:771) · [app/r.md:5](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:5) [nao verificado]
+
+Para a **09/2026**, `carimbo_gravado` recebe `--empresa`, `--mes` e `--ano`. Com `config.settings.sombra` e o tenant `juliani`, consulta o banco `sombra` e grava o JSON em `logs/carimbo_gravado/`. A PRE fornece os valores anteriores no universo do carimbo para o item **(a)**. A POS compara esses valores campo a campo com a última foto para o item **(b)**. A interface cobre captura e comparação, com restauração e emissão de hash PRE fora desse escopo. Os comandos exatos estão em `r.md`. Execução na sombra e resultado PRE × POS [nao verificado]. [app/r.md:13](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:13) · [app/r.md:21](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:21)
+
+A checagem estática de ausência passou na c37 e falhou na base e no mutante. O mutante repõe em memória o arquivo original no mesmo caminho, fazendo a checagem encontrar o comando duplicado. Suite, RED de certificação e laudo final [nao verificado]. [app/r.md:47](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:47) [nao verificado]
 
 ## 06/12 06:06 · sessao cc289107b817 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
 
@@ -1270,12 +1278,4 @@ O bloco `MSG:` contém a linha `LEI-AKITA` com origem nos sítios de código e o
 
 A lápide em Markdown cita a linha 36 da base. Com a inserção do comentário, a rota ativa passou para a linha 37. [LAPIDES.md:977](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/docs/LAPIDES.md:977) · [urls.py:37](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/holerite/urls.py:37) [nao verificado]
 
-## 06/12 03:59 · sessao f98fc24904aa · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-O item 2 da c32 ficou corrigido na cópia, sem commit. A porta envia a folga reescrita com cobrança viva ao cartório antes do evento da regeneração. O cartório consulta `pode_executar_csf` depois da lavra e só retrata com autorização do juiz. O critério compartilhado de decisão humana é `veredito_via == 'admin'`. A ordem de travas do item 1 ficou fora do diff. [Porta](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/portas/celula.py:335) · [Cartório](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/services/cartorio.py:1197) · [Critério](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/catalogo/vereditos.py:3) · [Travas](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/portas/celula.py:235) [nao verificado]
-
-Os três REDs em memória falharam no fonte de `4f06df941` pelos motivos esperados e passaram na cópia. O recorte local passou **146 testes**. Os **seis mutantes c32** morreram ao restaurar a comparação dos carimbos (`<` ou `<=`), vetar a via `admin` na porta ou no despacho, ou voltar a ler o rótulo do veredito em cada um dos dois leitores. [Evidências e mutantes](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:22)
-
-O `r.md` reúne o censo, os rótulos `--only` e o bloco `MSG:` com a linha LEI-AKITA. A execução ampliada encontrou dependências ausentes na sandbox. O novo RED ORM, a suíte com banco e a certificação pelo Code e pelo opus seguem **[nao verificado]**. [Censo](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:15) · [Limitações e rótulos](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:33) · [MSG](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:47) [nao verificado]
-
-_10865 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10866 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
