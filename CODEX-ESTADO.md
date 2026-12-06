@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 23:41** · publicado em **05/12/2026 23:47** (UTC-3)
+> Ultima resposta processada: **06/12/2026 00:03** · publicado em **06/12/2026 00:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 00:03 · sessao d652be3dd4d3 · REGEN-09-PREVISTO-612-935 · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: declarar regen_previsto_exato em FORA_DE_PIPELINE e rodar o recorte no Code | onde: app/config/crons.py:769  
+leis lidas: LEI-AKITA 1, 5, 7 e 9 (`CLAUDE.md:11`, `:22`, `:26`, `:31`), L-092, L-123 e L-126 (`app/docs/LEIS.md:125`, `:144`, `:147`).
+
+Na cópia, a REGEN usa a trava canônica de Colaborador entre as travas de Empresa e `FechamentoMensal`. A restauração e o recálculo compartilham o mesmo `update` no serviço de fechamento. A restauração repassa o `atualizado_em` lido sob trava para que só `previsto_em` mude de valor. O snapshot precede a escrita e a auditoria estrita a sucede. [Porta REGEN](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/ponto/portas/regen_exportada.py:133) · [Escritor](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/ponto/services/fechamento.py:1548)
+
+| Falha da c1 | Base `82de75956` → HEAD `37f1e3464` |
+| --- | --- |
+| 1. Command sem casa | Command novo na c1, em `ponto/management/commands/regen_previsto_exato.py:33`. O contrato lê a mesma casa nos dois hashes, em `chamados/tests/test_contract_crons.py:220` e `config/crons.py:769`. |
+| 2. Trava | Trava direta nova na c1, em `ponto/portas/regen_exportada.py:135`. Na base, a REGEN delegava o recálculo em `ponto/portas/regen_exportada.py:184`. O dono da trava está em `chamados/tests/test_e1_v7_catracas.py:85`. |
+| 3. Porta da folha | Escrita nova fora do dono, em `ponto/portas/regen_exportada.py:164` na c1. O escritor do recálculo está em `ponto/services/fechamento.py:1321` nos dois hashes. |
+| 4. Carimbo | A escrita nova da c1 passa só `previsto_em`, em `ponto/portas/regen_exportada.py:164`. O escritor preexistente já passava `atualizado_em` nos dois hashes, em `ponto/services/fechamento.py:1322`. |
+| 5. Lote do gravado | O mesmo `update` novo da c1 aparece fora do dono. O selo identifica o dono pelo arquivo e usa a linha para reportar o achado, em `ponto/tests/test_selo_gravado_um_escritor_em_lote.py:39` e `:85`. |
+
+A mudança preservou as âncoras e as listas dos selos. O bloqueio B6.1 fica na casa pétrea. A entrada exata para `app/config/crons.py:769` é:
+
+```python
+    'regen_previsto_exato':
+        'CORRECAO AVULSA SOB ORDEM (REGEN-09-PREVISTO-612-935): restaura previsto_em exato '
+        'pela porta REGEN, com trilha e snapshot de reversao; nao agendar.',
+```
+
+**Contagens locais.** O runner Django tentou os seis módulos e parou antes de executar testes porque faltava `django.core`. Pelo `unittest`, a c1 original passou **16/16** e a REGEN da cópia passou **18/18**. Os recortes auxiliares deram catracas **22/22**, porta da folha **5/5**, escritor em lote **3/3** e carimbo **4/4** no recorte estático. B6.1 deu **1/2** na cópia e **2/2** com a entrada proposta aplicada só em memória. [Import do runner](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/manage.py:11) · [Contagens e limites](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/r.md:32) [nao verificado]
+
+**RED-CERTO.** Os dois testes novos falharam na c1. O mutante que omite `PerguntaDisputa.trava_do_colaborador` quebrou a asserção de ordem. O mutante que restaura o `update` direto da c1 deixou o escritor compartilhado com zero chamadas. Cada mutante produziu uma falha no teste correspondente. [Testes RED](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/ponto/tests/test_regen_previsto_exato.py:209) [nao verificado]
+
+O patch ficou na cópia, fora do índice e sem commit, conforme a vedação de escrita em `.git` do brief. O corpo proposto com `LEI-AKITA` está no [r.md](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/r.md:50). Suite Django, certificação Code/opus e estado de produção [nao verificado]. [nao verificado]
+
+## 06/12 00:02 · sessao 0ba08cb4f0d2 · BECO-FIO-FECHADO-CELULA-ABERTA · construtor · origem=Code
+
+**13 falhas causadas pela c76 e 9 alheias.** A triagem das 22 está no relatório. As nove alheias repetem o mesmo controle de desligamento. O C6 devolveu `False` para a pergunta nos dois hashes em memória. A reprodução integral no pai via PostgreSQL segue [nao verificado]. [r.md](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:4)
+
+A cura libera a relavra explícita e o preenchimento isolado do status pelo D5. A K9 continua protegendo a lavra genérica, o pós-vínculo automático e o dia inexigível da O66. [cartorio.py](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/ponto/services/cartorio.py:1171) [pos_vinculo.py](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/colaboradores/services/pos_vinculo.py:80)
+
+| Módulo sem banco | Resultado |
+|---|---:|
+| `test_e3_pos_suite_sem_banco` | 7 passaram |
+| `test_o66_classe_c_memoria` | 8 passaram |
+| `test_e3_nb_impressao_memoria` | 24 passaram |
+| `test_os6_turno_aberto_saida` | 8 passaram |
+| **Total** | **47 passaram** |
+
+Os dois RED novos deram quatro falhas de asserção na c76 e passaram com a cura. Cada mutante deu duas falhas no teste correspondente. [Contagens](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:51) [nao verificado]
+
+- **M1** remove a autorização de relavra explícita antes da K9 e volta a produzir zero julgamentos. [Teste](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/chamados/tests/test_o66_classe_c_memoria.py:267) [nao verificado]
+- **M2** remove a passagem do D5 antes da K9 e volta a produzir zero status completáveis. [Teste](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/chamados/tests/test_o66_classe_c_memoria.py:285) [nao verificado]
+- **M3** ignora a proteção do pós-vínculo e permite relavrar a foto fechada pelo caminho automático. [Teste](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/chamados/tests/test_o66_classe_c_memoria.py:269) [nao verificado]
+
+A execução dos sete módulos PostgreSQL segue [nao verificado] pela restrição de banco do brief. O commit ficou pendente pela proibição expressa de `git commit` e de escrita em `.git`. O corpo com `LEI-AKITA` está no `r.md`, fora do índice. [Execução](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:71) [Corpo do commit](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:75) [nao verificado]
 
 ## 05/12 23:41 · sessao 66ce235cddde · REGEN-09-PREVISTO-612-935 · construtor · origem=Code
 
@@ -477,20 +528,4 @@ O LOG registra `regenerar_celulas_vinculo` em `EscalaColaborador`. A trilha exig
 
 Para **935** e **612**, os novos `atualizado_em` correspondem a **11:30:39.398358** e **11:35:00.816147** no fuso do LOG, dentro dos respectivos eventos de vínculo. A sequência é compatível com o `post_save` de `EscalaColaborador`, que zera `previsto_em` e avança `atualizado_em` em qualquer competência do colaborador com o previsto preenchido. Os registros de vínculo trazem autor `None`. Autoria pessoal [nao verificado]. `sonda_autopsia09b.stdout:277,439,516–542,569–588`, `app/escala/signals.py:137–146`, `app/ponto/services/fechamento.py:1835–1841`.
 
-## 05/12 22:42 · sessao d66c62042af0 · - · - · origem=Ronald (tmux)
-
-No trecho a partir do fechamento `4487`, o anexo tem 68 pares completos, 35 linhas fora do recorte e um par parcial. Os 68 pares completos não apresentam diferenças nas classes (a), (b) ou (c). O par parcial é o `col511`, fechamento `4572`, na 104ª linha do trecho. Os 30 campos até `dias_previstos` conferem. A linha termina no início de `previsto_em`, deixando os oito campos finais [nao verificado].
-
-O código de `invalidar_previsto` explica como uma troca de escala pode alterar `previsto_em` e `atualizado_em` de setembro sem recalcular valores. A função é chamada pelo `post_save` do vínculo e filtra todos os fechamentos do colaborador cujo `previsto_em` está preenchido. [Signal](/home/ronald/codex_ws/0c12edce24ed179dd23d7cf5e65f1fc0a5a9bf67/app/escala/signals.py:137), [escrita](/home/ronald/codex_ws/0c12edce24ed179dd23d7cf5e65f1fc0a5a9bf67/app/ponto/services/fechamento.py:1835).
-
-## 05/12 22:42 · sessao d15974f28499 · - · - · origem=Ronald (tmux)
-
-No recorte de `fm09_0412_0400.tsv:2–104`, há 91 pares e 12 linhas de outros colaboradores excluídas. Encontrei uma diferença de classe (c), sem diferenças de classe (a) ou (b) nesse trecho.
-
-| colaborador_id | campo | antes | agora |
-|---|---|---|---|
-| 859 | `motivos_espelho` | `["espelho_cobrado", "espelho_furo"]` | `["espelho_discordante"]` |
-
-Fonte do par: `fm09_0412_0400.tsv:2` e sonda, `ROW 4820`. Autoria da alteração de `motivos_espelho` [nao verificado]. A trilha formal usa `regen_em_exportada`, modelo `FechamentoMensal` e ID do colaborador. `app/ponto/portas/regen_exportada.py:204`.
-
-_10799 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10801 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
