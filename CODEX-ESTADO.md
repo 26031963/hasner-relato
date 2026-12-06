@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 16:33** · publicado em **06/12/2026 16:40** (UTC-3)
+> Ultima resposta processada: **06/12/2026 17:06** · publicado em **06/12/2026 17:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 17:06 · sessao 335719e47cde · BECO-FIO-FECHADO-CELULA-ABERTA · construtor · origem=Code
+
+RESUMO: bloqueia 3 | proximo: autorizar ajuste dos três dublês fora do escopo e rodar a suíte pelo Code | onde: chamados/tests/test_o66_classe_c_memoria.py:100
+
+Resolvi os **sete blocos nos cinco arquivos**. O supra mantém `_celulas` compartilhado, o cache de regeneração e o executor CSF do main. A chamada usa a assinatura presente na cópia, que recebe o colaborador e consulta `_fora`. O cartório preserva o pulo da lavra fora do vínculo em competência fechada nos dois ramos. O [r.md](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-170200/app/r.md:3) lista, por bloco, os dois lados e a resolução.
+
+**Verificação local:** `py_compile` passou nos cinco arquivos com a gravação de bytecode interceptada. O `grep` encontrou zero linhas de marcadores em `app/`. Os **37 testes focados passaram**, incluindo os 35 preservados e os dois novos. [r.md:18](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-170200/app/r.md:18) [nao verificado]
+
+- **RED da lavra:** no pai main, a execução forçada sobrescreve a foto anterior. O mutante que troca a guarda por `if False:` falha na mesma comparação. [test_e3_nb_impressao_memoria.py:262](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-170200/app/ponto/tests/test_e3_nb_impressao_memoria.py:262)
+- **RED do supra:** o pai main e o mutante que troca `_fora` por `data > data_demissao` perdem o insumo esperado de cadastro. Duplicar a consulta de células quebra a identidade entre cadastro e executor. Retirar o cache causa duas cargas de regeneração. [test_os6_lastro_sem_banco.py:54](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-170200/app/ponto/tests/test_os6_lastro_sem_banco.py:54)
+
+A rodada complementar de 84 testes registrou **47 erros e 2 falhas**, incluindo subtestes. Os três módulos com dublês incompatíveis estão fora do escopo autorizado. Suíte integral, certificação pelo Code e pelo opus e produção [nao verificado]. [r.md:22](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-170200/app/r.md:22) [nao verificado]
 
 ## 06/12 16:33 · sessao 9e3590b32d9c · ATELA-PERGUNTA-PROPRIA-SEM-PAR · leitura · origem=Code
 
@@ -1704,47 +1717,4 @@ O ramo normal monta a ata, chama o supra e só depois publica o mesmo objeto em 
 
 **`test_salvar_atestado_como_falta_atualiza_efeito_chips_e_painel`.** O teste verifica primeiro a gravação pelo Django e depois mede a recarga, os chips e o painel no Chromium. O helper usa interceptação assíncrona CDP. O RELATO registra falha intermitente nesse smoke com `Invalid InterceptionId.` e aponta a obra SMOKE-CHROMIUM-ENCERRA-0. A asserção que caiu nesta inteira e a repetição da mesma assinatura estão [nao verificado]. `app/core/tests/test_smoke_clique_ausencia_efeito.py:138`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:165`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:175`, `app/core/tests/smoke_feriado_chromium.js:62`, `app/core/tests/smoke_feriado_chromium.js:93`, `app/docs/RELATO.md:683`, `app/docs/RELATO.md:686`.
 
-## 06/12 14:42 · sessao 0cafc3e524a0 · FERIADO-L097-HERANCA-D1 · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: conferir a atribuição por rubrica da comp 10 no delta_c4 já gerado | onde: app/docs/RELATO.md:436,450–451  
-leis lidas: L-085, L-092, L-097, L-099 e L-113 (app/docs/LEIS.md:115,117,122,125,155–156), DINHEIRO 1–2 (.claude/skills/dinheiro-e-exportacao/SKILL.md:20–39), GUARDA-10-B e GUARDA-10-LISTA-DP (app/docs/PROMPTS.md:2967,2970), RAMO2-LEI-A, CINCO item 1 e HERANCA-PELO-CINCO (app/docs/PROMPTS.md:3401,3462,3579).
-
-### 1. Comp 10/2026 — DIFF do anexo raspado
-
-**Zero comprovado no recorte para `horas_extras_100_feriado`: 0 linhas, 0 PKs, 0 h nas empresas 2, 3 e 4.** O mesmo vale para `horas_extras` e `horas_extras_100`. Conferi os dois lados dos blocos nas linhas 1–371, inclusive `372c522,527`, e as duas entradas da comp 10 para o PK 857 no bloco `930,1118c1247,1263`, posições 1247–1248 do lado `>`. O zero se refere à mudança entre os motores no recorte. As divergências de HE100-feriado de 15 PKs registradas no RELATO vieram da comparação entre o gravado e o motor atual. (delta_c4/delta.txt:1–372, delta_c4/script.py:57–75, app/docs/RELATO.md:463)
-
-A tabela conta as linhas `<` e `>` do DIFF e os PKs distintos por rubrica. A soma é a variação de `hoje − gravado` do lado `>` menos a do lado `<`, no recorte. A única chave da comp 10 com os dois lados é empresa 2, PK 673, `inconsistencias`: o motor antes dava 2, o depois dá 0 e o gravado é 1. A contribuição dessa chave é **−2**. Somando somente as linhas `>` dessa rubrica na empresa 2, o resultado é **−181**. (delta_c4/delta.txt:178–186, delta_c4/script.py:57–75)
-
-| Empresa | Rubrica | Linhas | PKs distintos | Soma | Fonte |
-|---|---|---:|---:|---:|---|
-| 2 | `horas_trabalhadas` | 98 | 98 | +67,34 h | delta_c4/delta.txt:2–280 |
-| 2 | `inconsistencias` | 107 | 106 | −182 | delta_c4/delta.txt:3–279 |
-| 2 | `horas_noturnas` | 9 | 9 | +6,76 h | delta_c4/delta.txt:59–236 |
-| 2 | `turnos_abertos` | 17 | 17 | −34 | delta_c4/delta.txt:16–277 |
-| 2 | `horas_extras_100_noturna` | 2 | 2 | +2,07 h | delta_c4/delta.txt:13,221 |
-| 2 | `horas_reflexo_dsr` | 1 | 1 | −0,1838 h | delta_c4/delta.txt:60 |
-| 2 | `horas_atraso` | 1 | 1 | +0,96 h | delta_c4/delta.txt:169 |
-| 3 | `horas_trabalhadas` | 31 | 31 | +51,31 h | delta_c4/delta.txt:282–354 |
-| 3 | `inconsistencias` | 29 | 29 | −52 | delta_c4/delta.txt:284–359 |
-| 3 | `horas_noturnas` | 3 | 3 | +35,48 h | delta_c4/delta.txt:293,317,328 |
-| 3 | `turnos_abertos` | 10 | 10 | −14 | delta_c4/delta.txt:295–355 |
-| 4 | `horas_trabalhadas` | 6 | 6 | +3,87 h | delta_c4/delta.txt:360–372 |
-| 4 | `inconsistencias` | 7 | 7 | −13 | delta_c4/delta.txt:360–372 |
-
-- Empresa 2: **235 linhas, 155 PKs distintos**. Na HE100 noturna, PKs **200 e 865**. No reflexo DSR, PK **297**. No atraso, PK **634**. (delta_c4/delta.txt:1–280)
-- Empresa 3: **73 linhas, 45 PKs distintos**. Em horas noturnas, PKs **81, 129 e 155**. (delta_c4/delta.txt:281–359)
-- Empresa 4: **13 linhas, 7 PKs distintos**. Em horas trabalhadas, PKs **28, 29, 33, 37, 44 e 857**. Em inconsistências, os mesmos PKs mais o **27**. (delta_c4/delta.txt:360–372)
-
-**DIFF próprio da obra na comp 10, considerando todas as rubricas: [nao verificado].** O anexo atribui o reflexo DSR do PK 297 a RAMO2-ESTRUTURA. O RELATO registra que o `delta_c4` mistura donos, e o código mostra que o bloqueio pode alterar também minutos trabalhados e noturnos. A ausência de HE100-feriado no recorte comprova o zero dessa rubrica. A atribuição das demais linhas ainda é necessária para registrar o zero da obra inteira. (r.md:17, app/docs/RELATO.md:436,450–451, app/ponto/motor_calculo_v2.py:1655–1663)
-
-### 2. Exportação e aviso ao DP
-
-**A comp 10 consta como paga à mão, sem TXT.** A `GUARDA_COMPETENCIA` tem apenas 09/2026, e a GUARDA-10-B registra a retirada da 10. Todas as linhas da 10 no recorte têm `exportada=0`, obtido pelo juiz `competencia_entregue`, que verifica a existência de TXT vigente por empresa e competência. O estado atual em produção está [nao verificado]. (app/ponto/services/fechamento.py:38–52, app/docs/PROMPTS.md:2967, delta_c4/delta.txt:1–372, delta_c4/script.py:34–39, app/folha/export.py:661–672,693–699)
-
-**O aviso de exportada do DINHEIRO 2/L-092 não se aplica à comp 10.** Se a atribuição demonstrar impacto próprio, cabe a lista da GUARDA-10-B pela L-113. Os dois números a conciliar são **pago à mão** e **devido recalculado**, por PK e rubrica. O pago à mão está fora do sistema e seu valor está [nao verificado]. O formato aprovado para a lista usa o devido **antes e depois do recálculo**. O campo `gravado` do anexo vem do `FechamentoMensal` e não comprova pagamento. Com a atribuição pendente, o recorte não sustenta um aviso próprio desta obra. (app/docs/LEIS.md:125,155–156, .claude/skills/dinheiro-e-exportacao/SKILL.md:25–36, app/docs/PROMPTS.md:2967,2970, delta_c4/script.py:41–47,57–75, app/docs/RELATO.md:436,3355)
-
-### 3. Comp 11/2026 — empresa 2, PK 174
-
-**Confirmado no RELATO: HE100-feriado −62,675 min**, com D em 14/11, D+1 em 15/11 e `d_folga=0`. No DIFF textual, sai a linha `<` com `gravado=6.67` e `hoje=7.72`. Os valores exibidos em centésimos de hora dão uma redução aproximada de **63 min** de 7,72 h para 6,67 h. A precisão de **−62,675 min** vem do registro do `caso_c5`. (delta_c4/delta.txt:372–374, app/docs/RELATO.md:430,450)
-
-_10962 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10963 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
