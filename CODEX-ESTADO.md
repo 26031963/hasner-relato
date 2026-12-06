@@ -1,7 +1,134 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 05:35** · publicado em **06/12/2026 05:37** (UTC-3)
+> Ultima resposta processada: **06/12/2026 05:43** · publicado em **06/12/2026 05:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 05:43 · sessao 97e3afa5c680 · E4B-SCA-25-COBRANCA-INDEVIDA · leitura · origem=Code
+
+RESUMO: vermelho | proximo: corrigir a prova de RED em c34 | onde: app/ponto/tests/test_cadastro_futuro_sem_banco.py:400
+
+Usei `git show --stat`, os diffs dos commits e a busca `-S` para conferir os nomes introduzidos. `NAO-TOCADO` indica corpo de teste intacto, inclusive quando o commit alterou o carregador compartilhado. As linhas da triagem apontam para a versão do teste usada em cada execução. Os vereditos cobrem os módulos do anexo. Suíte integral e execução dos mutantes externos ao recorte ficam [nao verificado]. `app/ponto/tests/test_e4b_c5_sem_banco.py:224`, `app/ponto/tests/test_cadastro_futuro_sem_banco.py:400`, `app/chamados/tests/e4b_c7_mutantes.py:337`.
+
+### c28 · 71185a8c4
+
+O pai ainda chama `_julgar_folgas_reescritas_do_lote` antes das etapas de retenção e retratação. Os dois carregadores AST de c28 deixaram de incluir essa função. O consumidor captura a exceção e contabiliza `falhas=1`, por isso a quebra aparece como `FAIL`. O teste do evento isolado substitui `test_RED_evento_da_frota_entrega_folga_ao_cartorio_antes_do_csf` e tem nome e expectativa novos. `app/chamados/reconciliador.py:1640`, `app/chamados/reconciliador.py:1605` (pai), `app/ponto/tests/test_e4b_c5_sem_banco.py:224`, `app/ponto/tests/test_os6_turno_aberto_saida.py:337`, `app/ponto/tests/test_e4b_c5_sem_banco.py:416` (c28).
+
+O `TypeError` vem da comparação de `julgada_em=None` com `regenerada_em=FakeDatetime`. A chamada de regeneração chegou ao fim e a célula já estava de folga. A ausência de julgamento é relevante para a regra, mas a comparação precisa produzir uma falha de asserção quando o carimbo estiver ausente. `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:289`, `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:293` (c28).
+
+```text
+c28 | test_red_2_intervalo_frota_sem_recalculo | ALTERADO-em-c | não | TypeError ao comparar None com FakeDatetime | — | app/chamados/tests/test_e2_celula_regenerada_reavalia.py:293
+c28 | test_RED_36424_o_evento_executa_csf_uma_vez_com_premissa_viva | NAO-TOCADO | não | carregador omite _julgar_folgas_reescritas_do_lote, falhas=1 | — | app/ponto/tests/test_e4b_c5_sem_banco.py:254
+c28 | test_RED_conversa_impede_retratacao_generica_do_turno (premissa_morta=False) | NAO-TOCADO | não | mesmo NameError capturado, falhas=1 | — | app/ponto/tests/test_e4b_c5_sem_banco.py:320
+c28 | test_RED_conversa_impede_retratacao_generica_do_turno (premissa_morta=True) | NAO-TOCADO | não | mesmo NameError capturado, falhas=1 | — | app/ponto/tests/test_e4b_c5_sem_banco.py:320
+c28 | test_RED_conversa_redirecionada_impede_fecho_por_lastro | NAO-TOCADO | não | mesmo NameError capturado, falhas=1 | — | app/ponto/tests/test_e4b_c5_sem_banco.py:278
+c28 | test_RED_evento_da_frota_le_a_folga_sem_despachar_ao_cartorio | NOVO-em-c | não | mesmo NameError, para em falhas=1 antes de cartorio.assert_not_called() | — | app/ponto/tests/test_e4b_c5_sem_banco.py:429
+c28 | test_RED_evento_executa_csf_antes_da_absolvicao_generica | NAO-TOCADO | não | mesmo NameError capturado, falhas=1 | — | app/ponto/tests/test_e4b_c5_sem_banco.py:347
+c28 | test_RED_folga_de_hoje_reentrega_amanha_e_fecha | NAO-TOCADO | não | mesmo NameError capturado, falhas=1 | — | app/ponto/tests/test_e4b_c5_sem_banco.py:402
+c28 | test_RED_42148_saida_religa_no_corte_carimba_e_fecha_antes_da_baixa | NAO-TOCADO | não | NameError de _julgar_folgas_reescritas_do_lote registrado no evento | — | app/ponto/tests/test_os6_turno_aberto_saida.py:100, app/ponto/tests/test_os6_turno_aberto_saida.py:620
+c28 | test_RED_e2_falha_de_c7_desfaz_carimbo_e_segunda_passada_fecha | NAO-TOCADO | não | o evento registra NameError antes da falha injetada em C7 | — | app/ponto/tests/test_os6_turno_aberto_saida.py:106, app/ponto/tests/test_os6_turno_aberto_saida.py:610
+c28 | test_RED_e2_falha_de_carimbo_interrompe_as_etapas_que_dependem_dele | NAO-TOCADO | não | o evento registra NameError antes da falha injetada no carimbo | — | app/ponto/tests/test_os6_turno_aberto_saida.py:112, app/ponto/tests/test_os6_turno_aberto_saida.py:610
+c28 | test_RED_e2_falha_python_do_c6_impede_baixa_e_permite_repetir | NAO-TOCADO | não | o evento registra NameError antes da falha injetada em C6 | — | app/ponto/tests/test_os6_turno_aberto_saida.py:109, app/ponto/tests/test_os6_turno_aberto_saida.py:610
+c28 | test_RED_e2_retem_setembro_entregue_e_processa_novembro | NAO-TOCADO | não | NameError de _julgar_folgas_reescritas_do_lote registrado no evento | — | app/ponto/tests/test_os6_turno_aberto_saida.py:115, app/ponto/tests/test_os6_turno_aberto_saida.py:620
+c28 | test_RED_falha_da_fabrica_mantem_evento_pendente_e_preserva_carimbo_e_fecho | NAO-TOCADO | não | o evento registra NameError antes da falha injetada na fábrica | — | app/ponto/tests/test_os6_turno_aberto_saida.py:121, app/ponto/tests/test_os6_turno_aberto_saida.py:596
+c28 | test_RED_k6_falha_no_insert_da_retencao_de_setembro_impede_baixa | NAO-TOCADO | não | a chamada ao nome omitido precede o INSERT K6, e a lista de inserções ficou vazia | erro do evento nesse subcaso [nao verificado] | app/ponto/tests/test_os6_turno_aberto_saida.py:606, app/chamados/reconciliador.py:1640 (pai)
+c28 | test_RED_outbox_reserva_evento_posterior_ao_inicio_da_rodada | NAO-TOCADO | não | NameError de _julgar_folgas_reescritas_do_lote registrado no primeiro evento | — | app/ponto/tests/test_os6_turno_aberto_saida.py:103, app/ponto/tests/test_os6_turno_aberto_saida.py:620
+c28 | test_RED_cadastro_da_frota_lavra_a_folga_antes_do_consumo (fim_vinculo=None) | NOVO-em-c | sim, julgamento 13:59 anterior à reescrita 14:00 | — | — | app/ponto/tests/test_e4b_c5_sem_banco.py:1189
+c28 | test_RED_cadastro_da_frota_lavra_a_folga_antes_do_consumo (fim_vinculo=2026-12-02) | NOVO-em-c | sim, a reescrita saiu sem regenerada_em, pré-condição da lavra | — | — | app/ponto/tests/test_e4b_c5_sem_banco.py:1186, app/ponto/portas/celula.py:277 (pai)
+```
+
+Também houve um teste alterado que passou no pai. `test_RED_juiz_responde_igual_para_os_tres_chamadores` acrescentou o cenário `furo`, que o juiz do pai já barrava pelo veredito. Esse cenário não demonstrou RED para c28. `app/ponto/tests/test_e4b_c5_sem_banco.py:1426` (c28), `app/ponto/supra_juiz.py:603` (pai).
+
+### c29 · 9704418a6
+
+Os 22 `NameError` são de `_reescrever_grade_gerada`. A função já existe no pai c28, nascido ali segundo `-S`, e o pai a chama nas linhas 274 e 304 mostradas no traceback. c29 removeu a função e suas chamadas do código regular e também retirou o nome da lista do carregador AST. No híbrido, o carregador de c29 seleciona o corpo do pai, mas deixa sua dependência de fora. O erro antecede as asserções dos 22 testes. `app/ponto/portas/celula.py:112`, `app/ponto/portas/celula.py:274`, `app/ponto/portas/celula.py:304` (pai), `app/ponto/tests/test_cadastro_futuro_sem_banco.py:27`, `app/ponto/tests/test_cadastro_futuro_sem_banco.py:400` (c29).
+
+```text
+c29 | test_admin_tipo | NAO-TOCADO | não | AST omite _reescrever_grade_gerada | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:541
+c29 | test_calendario_alcanca_gerada_alem_da_janela_e_so_ela | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:698
+c29 | test_calendario_preserva_foto_manual_e_passado | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:684
+c29 | test_corrigir_escala_retroativa_com_piso_amanha | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:666
+c29 | test_executar_vinculo | NAO-TOCADO | não | mesmo NameError do AST, no ramo de fim de vínculo | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:480
+c29 | test_fechar_vigencia | NAO-TOCADO | não | mesmo NameError do AST, no ramo de fim de vínculo | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:505
+c29 | test_feriado_excluido | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:578
+c29 | test_feriado_movido_atualiza_data_antiga | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:585
+c29 | test_feriado_nao_escolhe_outra_geradora_sobreposta | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:752
+c29 | test_feriado_salvo | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:572
+c29 | test_foto_mensal_inclui_folga_sem_celula_fora_da_janela | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:787
+c29 | test_futuro_sem_lacunas_novas | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:523
+c29 | test_marcar_trabalha_em_feriado | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:488
+c29 | test_propagar_regeneracao_template | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:498
+c29 | test_reavaliar_pela_troca_de_municipio | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:493
+c29 | test_regeneracao_idempotente | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:722
+c29 | test_relavrar_foto_futura_so_alcanca_existentes | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:744
+c29 | test_reverter_para_snapshot | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:592
+c29 | test_salvar_calendario | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:654
+c29 | test_signal_ancora_futura_so_reescreve_existentes | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:729
+c29 | test_signal_vigencia_futura_so_reescreve_existentes | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:737
+c29 | test_trocar_calendario | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:646
+c29 | test_RED_com_recalculo_reescrita_lavra_antes_do_evento | NOVO-em-c | sim, evento emitido com julgamento 13:59 em vez de 14:00 | — | — | app/ponto/tests/test_e4b_c5_sem_banco.py:1269
+c29 | test_RED_frota_sem_cobranca_viva_nao_despacha_folga_ao_cartorio (fim_vinculo=None) | NOVO-em-c | sim, julgar.assert_not_called() viu 1 despacho | — | — | app/ponto/tests/test_e4b_c5_sem_banco.py:1263
+c29 | test_RED_frota_sem_cobranca_viva_nao_despacha_folga_ao_cartorio (fim_vinculo=2026-12-02) | NOVO-em-c | sim, julgar.assert_not_called() viu 1 despacho | — | — | app/ponto/tests/test_e4b_c5_sem_banco.py:1263
+```
+
+### c30 · 4f06df941
+
+```text
+c30 | test_RED_frota_sem_cobranca_viva_nao_trava_colaborador | NOVO-em-c | sim, cadastro.travar.assert_not_called() viu 1 chamada | — | — | app/ponto/tests/test_e4b_c5_sem_banco.py:1270
+```
+
+Os dois testes citados de c27 mordem nos pais próprios pela asserção da regra. O de despacho morde nos dois subcasos em c29. O de trava morde em c30, cujo pai travava no ramo `recalculo=False` mesmo sem cobrança viva. Em c30, o teste de despacho passou no pai com as mesmas expectativas, agora acessando o mock pelo retorno `cadastro.julgar`. `app/ponto/tests/test_e4b_c5_sem_banco.py:1263` (c29), `app/ponto/portas/celula.py:235` (pai de c30), `app/ponto/tests/test_e4b_c5_sem_banco.py:1264`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1270` (c30).
+
+### c32 · d03c5af1d
+
+```text
+c32 | test_RED_c32_rejulgamento_e_pos_vinculo_leem_a_via_humana (leitor=porta) | NOVO-em-c | sim, o dia sem via humana deveria ser julgado e teve 0 chamadas | — | — | app/ponto/tests/test_e4b_c5_sem_banco.py:1489
+c32 | test_RED_c32_rejulgamento_e_pos_vinculo_leem_a_via_humana (leitor=pos_vinculo) | NOVO-em-c | sim, o placar pulou 2 dias por decisão humana em vez de 1 | — | — | app/ponto/tests/test_e4b_c5_sem_banco.py:1493
+c32 | test_RED_c32_frota_lavra_folga_com_carimbos_iguais | NOVO-em-c | sim, a lista de chamados da lavra ficou ausente | — | — | app/chamados/tests/test_e2_celula_regenerada_reavalia.py:336
+c32 | test_RED_c32_carimbo_nao_decide_despacho_da_folga (carimbo igual) | NOVO-em-c | sim, o evento saiu com lavra_ao_emitir=None | — | — | app/ponto/tests/test_e4b_c5_sem_banco.py:1292
+c32 | test_RED_c32_carimbo_nao_decide_despacho_da_folga (carimbo posterior) | NOVO-em-c | sim, o evento saiu com lavra_ao_emitir=None | — | — | app/ponto/tests/test_e4b_c5_sem_banco.py:1292
+c32 | test_RED_c32_folga_com_decisao_humana_chega_ao_juiz | NOVO-em-c | sim, a folga com decisão humana teve 0 consultas ao juiz em vez de 1 | — | — | app/ponto/tests/test_e4b_c5_sem_banco.py:1299
+```
+
+O teste existente `test_celula_com_veredito_HUMANO_nao_e_rejulgada` passou com ajuste de fixture. Agora registra `justificado` via `admin` e continua esperando zero chamadas. O pai já excluía `justificado` pelo rótulo. A âncora `desfazer_apaga_admin` também foi ajustada no catálogo de mutantes. A execução dessa variante fica [nao verificado]. `app/ponto/tests/test_ordem_regen_julga_antes_do_dinheiro.py:118`, `app/ponto/portas/celula.py:502`, `app/colaboradores/services/pos_vinculo.py:15` (pai), `app/ponto/tests/test_cadastro_futuro_c5.py:38`, `app/ponto/tests/test_cadastro_futuro_c5.py:75`.
+
+### c33 · 5637f6735
+
+O anexo registra 34 testes passando no pai. O diff mostra dois corpos de teste ajustados e duas âncoras compartilhadas atualizadas, sem teste novo. Os quatro casos afetados são ajustes de fixture ou de âncora. `app/ponto/tests/test_porta_celula_dia.py:276`, `app/ponto/tests/test_reverter_regen_recalcula_dinheiro.py:243`, `app/colaboradores/tests/test_feriado_matriz_p1.py:58`.
+
+- `test_reverter_nao_julga_dia_futuro_nem_veredito_humano` congela o relógio em 30/09 para lavrar `trabalhou` via `admin`. O pai já usa a via humana para decidir se deve rejulgar. As expectativas continuam sendo zero chamadas nos dois cenários. `app/ponto/tests/test_porta_celula_dia.py:276`, `app/ponto/portas/celula.py:498` (pai).
+- `test_veredito_humano_preserva_ata_mas_dispara_dinheiro` passa a lavrar `justificado` via `admin`. O pai já grava `veredito_via` pela lavra e usa essa via na exclusão do rejulgamento. As asserções existentes de reversão, ata e dinheiro continuam valendo. `app/ponto/tests/test_reverter_regen_recalcula_dinheiro.py:220`, `app/ponto/tests/test_reverter_regen_recalcula_dinheiro.py:243`, `app/ponto/portas/celula.py:498`, `app/ponto/portas/celula.py:1207` (pai).
+- `test_MUTANTE_localdate_no_rabo_morre` e `test_MUTANTE_maior_vira_maior_igual_morre` mantêm os cenários e a asserção que exige a morte do mutante. As duas âncoras agora apontam para `if _d > hoje or _d in _humanas`, trecho que já existe no pai c32 e permite aplicar ambas as substituições. `app/colaboradores/tests/test_feriado_matriz_p1.py:59`, `app/colaboradores/tests/test_feriado_matriz_p1.py:71`, `app/colaboradores/tests/test_feriado_matriz_p1.py:148`, `app/ponto/portas/celula.py:501` (pai).
+
+### Volta c34
+
+```text
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_red_2_intervalo_frota_sem_recalculo volta | afirmar a presença do julgamento antes de comparar os carimbos | app/chamados/tests/test_e2_celula_regenerada_reavalia.py:293 (c28)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_36424_o_evento_executa_csf_uma_vez_com_premissa_viva volta | carregar a dependência do consumidor no pai | app/ponto/tests/test_e4b_c5_sem_banco.py:224 (c28)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_conversa_impede_retratacao_generica_do_turno volta | carregar a dependência nos dois subcasos | app/ponto/tests/test_e4b_c5_sem_banco.py:224 (c28)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_conversa_redirecionada_impede_fecho_por_lastro volta | carregar a dependência do consumidor no pai | app/ponto/tests/test_e4b_c5_sem_banco.py:224 (c28)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_evento_da_frota_le_a_folga_sem_despachar_ao_cartorio volta | corrigir o carregador para a prova chegar à asserção de despacho | app/ponto/tests/test_e4b_c5_sem_banco.py:430 (c28)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_evento_executa_csf_antes_da_absolvicao_generica volta | carregar a dependência do consumidor no pai | app/ponto/tests/test_e4b_c5_sem_banco.py:224 (c28)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_folga_de_hoje_reentrega_amanha_e_fecha volta | carregar a dependência do consumidor no pai | app/ponto/tests/test_e4b_c5_sem_banco.py:224 (c28)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_42148_saida_religa_no_corte_carimba_e_fecha_antes_da_baixa volta | carregar a dependência do consumidor no pai | app/ponto/tests/test_os6_turno_aberto_saida.py:337 (c28)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_e2_falha_de_c7_desfaz_carimbo_e_segunda_passada_fecha volta | remover o NameError que intercepta a falha C7 | app/ponto/tests/test_os6_turno_aberto_saida.py:610 (c28)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_e2_falha_de_carimbo_interrompe_as_etapas_que_dependem_dele volta | remover o NameError que intercepta a falha de carimbo | app/ponto/tests/test_os6_turno_aberto_saida.py:610 (c28)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_e2_falha_python_do_c6_impede_baixa_e_permite_repetir volta | remover o NameError que intercepta a falha C6 | app/ponto/tests/test_os6_turno_aberto_saida.py:610 (c28)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_e2_retem_setembro_entregue_e_processa_novembro volta | carregar a dependência do consumidor no pai | app/ponto/tests/test_os6_turno_aberto_saida.py:337 (c28)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_falha_da_fabrica_mantem_evento_pendente_e_preserva_carimbo_e_fecho volta | remover o NameError que intercepta a falha da fábrica | app/ponto/tests/test_os6_turno_aberto_saida.py:596 (c28)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_k6_falha_no_insert_da_retencao_de_setembro_impede_baixa volta | corrigir o carregador antes de aferir o INSERT K6 | app/ponto/tests/test_os6_turno_aberto_saida.py:337 (c28)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_outbox_reserva_evento_posterior_ao_inicio_da_rodada volta | carregar a dependência do consumidor no pai | app/ponto/tests/test_os6_turno_aberto_saida.py:337 (c28)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_cadastro_da_frota_lavra_a_folga_antes_do_consumo ok | asserções de reescrita e julgamento mordem nos dois subcasos | app/ponto/tests/test_e4b_c5_sem_banco.py:1186 (c28)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_juiz_responde_igual_para_os_tres_chamadores volta | o cenário novo já passa no pai, tratar como controle ou demonstrar a diferença de regra na asserção | app/ponto/tests/test_e4b_c5_sem_banco.py:1430 (c28), app/ponto/supra_juiz.py:606 (pai)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_admin_tipo volta | carregar _reescrever_grade_gerada do pai | app/ponto/tests/test_cadastro_futuro_sem_banco.py:541 (c29)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_calendario_alcanca_gerada_alem_da_janela_e_so_ela volta | mesmo ajuste de carregador | app/ponto/tests/test_cadastro_futuro_sem_banco.py:698 (c29)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_calendario_preserva_foto_manual_e_passado volta | mesmo ajuste de carregador | app/ponto/tests/test_cadastro_futuro_sem_banco.py:684 (c29)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_corrigir_escala_retroativa_com_piso_amanha volta | mesmo ajuste de carregador | app/ponto/tests/test_cadastro_futuro_sem_banco.py:666 (c29)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_executar_vinculo volta | mesmo ajuste de carregador | app/ponto/tests/test_cadastro_futuro_sem_banco.py:480 (c29)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_fechar_vigencia volta | mesmo ajuste de carregador | app/ponto/tests/test_cadastro_futuro_sem_banco.py:505 (c29)
+RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_feriado_excluido volta | mesmo ajuste de carregador | app/ponto/tests/test_cadastro_futuro_sem_banco.py:578 (c29)
+RED-CERTO E4B-SCA-25-COBRANCA-IN
+
+[truncado em 20000 de 25064 caracteres]
 
 ## 06/12 05:35 · sessao 9449b075c249 · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · sonda · origem=Code
 
@@ -1166,61 +1293,4 @@ Cada selo voltou a `OK` com a fonte original. O SHA-256 do cartório coincide co
 
 `manage.py test` parou na importação de `django.core`. A suíte inteira no runner Django e o efeito em produção ficam [nao verificado]. A certificação segue com Code e opus verificador. [Registro da limitação](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:75) [nao verificado]
 
-## 06/12 03:23 · sessao e0e33430f195 · CRON-NAO-CABE-SOMBRA-87-MIN · leitura · origem=Code
-
-RESUMO: vermelho 1 | proximo: ajustar os oito horários da proposta e regerar o diagrama | onde: app/chamados/tests/test_contract_crons.py:100  
-leis lidas: A4 cron como código (`app/config/crons.py:1`), A5/A5.3 ordem dos estágios (`app/config/crons.py:16`, `app/chamados/tests/test_contract_crons.py:63`), B6 duração, dependências e sobreposição (`app/chamados/tests/test_contract_crons.py:242`, `app/config/orcamento_cron.py:98`), B9 diagrama gerado (`app/core/management/commands/gerar_diagrama.py:2`).
-
-**Classe (a).** Reproduzi na cópia os **27 pares invertidos no A5** e **zero sobreposições no B6**. O A5 exige `grade → cobranca → reconciliacao → auditoria → alerta` e tem lista de exceções vazia. A própria grade registra a aplicação anterior dessa regra a `censo_fase_12x36`, agendado às 07:46 porque 08:20 o colocaria depois dos alertas. `app/config/crons.py:16` · `app/config/crons.py:692` · `app/chamados/tests/test_contract_crons.py:78` · `app/chamados/tests/test_contract_crons.py:87` · `app/config/orcamento_cron.py:98`
-
-### 1. O que a c12 mudou
-
-| Cron | Horário anterior documentado | c12 na cópia | Fonte |
-|---|---:|---:|---|
-| `health_crawl` | 05:37 | 05:38 | `app/config/crons.py:433` |
-| `auditar_invariantes_chamados` | 07:18 | **08:12** | `app/config/crons.py:578` |
-| `pipeline_placar` | 07:47 | **08:23** | `app/config/crons.py:695`, `app/config/crons.py:824` |
-| `vigiar_motor_autoridade` | domingo 07:48 | **domingo 08:24** | `app/config/crons.py:639` |
-| `pautas_do_esmeril` | 08:40 em registro histórico | 08:41 | `app/docs/TICKETS.md:1139`, `app/config/crons.py:704` |
-| `vigiar_familia_escala` | segunda 07:55 | segunda 08:42 | `app/config/crons.py:815` |
-
-A comparação exata com `f7544e0e8` fica **[nao verificado]**. A cópia disponível veio sem histórico Git. Os horários anteriores da tabela vêm dos registros locais citados.
-
-Cada célula das três colunas de auditoria é um par invertido, com o início da auditoria à esquerda e o do alerta à direita. O A5 compara hora e minuto numéricos sem cruzar dias da semana, por isso a auditoria de domingo também forma par com `vigiar_familia_ausencia` de segunda. `gerar_alertas` usa `8,18` no campo de hora e fica fora desse teste. `app/chamados/tests/test_contract_crons.py:67` · `app/chamados/tests/test_contract_crons.py:87` · `app/config/crons.py:642` · `app/config/crons.py:813` · `app/config/crons.py:823`
-
-| Alerta | `auditar_invariantes_chamados` | `pipeline_placar` | `vigiar_motor_autoridade` | Fonte do alerta |
-|---|---:|---:|---:|---|
-| `alertar_disputas_pendentes` | 08:12 > 08:10 | 08:23 > 08:10 | 08:24 > 08:10 | `app/config/crons.py:822` |
-| `alertar_ferias_vencendo` | 08:12 > 07:59 | 08:23 > 07:59 | 08:24 > 07:59 | `app/config/crons.py:779` |
-| `alertar_justificativas_sla` | 08:12 > 07:57 | 08:23 > 07:57 | 08:24 > 07:57 | `app/config/crons.py:663` |
-| `alertar_retornos` | 08:12 > 07:58 | 08:23 > 07:58 | 08:24 > 07:58 | `app/config/crons.py:664` |
-| `escalonar_documentos_ausencia` | 08:12 > 07:53 | 08:23 > 07:53 | 08:24 > 07:53 | `app/config/crons.py:786` |
-| `pautas_de_ferias` | 08:12 > 08:02 | 08:23 > 08:02 | 08:24 > 08:02 | `app/config/crons.py:782` |
-| `suporte_hasner` | 08:12 > 08:05 | 08:23 > 08:05 | 08:24 > 08:05 | `app/config/crons.py:832` |
-| `vigia_entrada_faltante` | 08:12 > 07:52 | 08:23 > 07:52 | 08:24 > 07:52 | `app/config/crons.py:808` |
-| `vigiar_familia_ausencia` | 08:12 > 07:54 | 08:23 > 07:54 | 08:24 > 07:54 | `app/config/crons.py:813` |
-
-### 2. Grade que passa A5 e B6
-
-Alterar apenas os `sched` abaixo. A escolha de **07:17** para o auditor abre 11 minutos até `vigia_plantio_overnight`, cujo horário de **07:28** é fixado por outro teste. O único alerta movido é `vigia_entrada_faltante`, três minutos mais tarde, para liberar a passagem da auditoria de domingo antes do primeiro alerta. `app/config/crons.py:708` · `app/config/crons.py:804` · `app/core/tests/test_cron_mede_as_0405.py:21`
-
-| Cron | c12 → proposta | Duração → fim previsto | Fontes |
-|---|---|---|---|
-| `auditar_invariantes_chamados` | 08:12 → **07:17** | 614 s → 07:27:14 | `app/config/crons.py:580`, `app/config/crons_duracao.json:11` |
-| `lavrar_vigencia_impossivel` | 07:17 → **07:33** | 30 s → 07:33:30 | `app/config/crons.py:538`, `app/config/crons_duracao.json:52` |
-| `tripwire_tipo_batida` | 07:25 → **07:35** | 45 s → 07:35:45 | `app/config/crons.py:741`, `app/config/crons_duracao.json:103` |
-| `marcar_foto_ausente_retro` | 07:26 → **07:39** | 30 s → 07:39:30 | `app/config/crons.py:751`, `app/config/crons_duracao.json:55` |
-| `negou_fogo_diario.sh` | 07:27 → **07:41** | 30 s → 07:41:30 | `app/config/crons.py:773`, `app/config/crons_duracao.json:56` |
-| `pipeline_placar` | 08:23 → **07:47** | 30 s → 07:47:30 | `app/config/crons.py:825`, `app/config/crons_duracao.json:60` |
-| `vigiar_motor_autoridade` | domingo 08:24 → **domingo 07:48** | 288 s → 07:52:48 | `app/config/crons.py:643`, `app/config/crons_duracao.json:121` |
-| `vigia_entrada_faltante` | 07:52 → **07:55** | 30 s → 07:55:30 | `app/config/crons.py:808`, `app/config/crons_duracao.json:112` |
-
-- **A5.** Executei o método do teste com a proposta em memória e obtive **zero pares invertidos**. O último início de auditoria fica às 07:48 e o primeiro alerta às 07:53. No domingo, a última auditoria termina às 07:52:48, com **12 s de folga** até esse alerta. `app/chamados/tests/test_contract_crons.py:87` · `app/config/crons.py:643` · `app/config/crons.py:786` · `app/config/crons_duracao.json:121`
-- **B6.** Executei as verificações de sobreposição e dependências com as durações da cópia. Resultado de **zero sobreposições em 81 disparos fixos**, incluindo RAW, horários em lista, empresas e dias em comum, e **zero violações de dependência**. Para o auditor das 07:17, o teste calcula os fins de `apurar_furos_diarios` e `flip_automatico` em 06:50 e 07:13. Para o placar das 07:47, o fim do auditor arredonda para 07:28. A suíte inteira sobre a proposta e a execução em produção ficam **[nao verificado]**. `app/chamados/tests/test_contract_crons.py:243` · `app/chamados/tests/test_contract_crons.py:272` · `app/chamados/tests/test_contract_crons.py:308` · `app/config/orcamento_cron.py:67` · `app/config/orcamento_cron.py:98`
-
-### 3. Docs derivados
-
-- **`CRONS.md`** muda de novo. Atualizar a lista de consulta no mesmo commit da grade, com os novos horários em ordem. A instrução de manutenção está no próprio documento. `app/docs/CRONS.md:7` · `app/docs/CRONS.md:65`
-- **`ARQUITETURA.mmd`** muda em **seis rótulos** de horário, conforme a comparação do bloco gerado em memória. O pipeline do diagrama inclui comandos diários com hora e minuto numéricos, então o RAW `negou_fogo_diario.sh` e o semanal `vigiar_motor_autoridade` ficam fora dos rótulos horários. No ambiente de teste com o `app/` da cópia montado, o comando é **`python manage.py gerar_diagrama --settings=config.settings.ci`**. Ele grava também `MAPA.md`. O atalho `bin/gerar_diagrama.py` aponta para o contêiner `saas_core`. `app/core/management/commands/gerar_diagrama.py:161` · `app/core/management/commands/gerar_diagrama.py:931` · `bin/molde_fatia/rodar.sh:19` · `bin/gerar_diagrama.py:15`
-
-_10861 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10862 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
