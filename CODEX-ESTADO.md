@@ -1,7 +1,18 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 22:04** · publicado em **05/12/2026 22:04** (UTC-3)
+> Ultima resposta processada: **05/12/2026 22:07** · publicado em **05/12/2026 22:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 22:07 · sessao cf21e8d5989f · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+Entreguei a cura da c26 e registrei a verificação em [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:1).
+
+1. **Vigia O168.** Mantive `agora=` porque `reconciliaria` já declara esse parâmetro e o lastro também o passa. Ajustei só a expectativa da chamada para o mesmo instante congelado. Em memória, o vigia contou uma recusa sem gravar trilha. [Contrato](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/chamados/models.py:686) · [Lastro](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/services/lastro.py:338) · [Teste](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/chamados/tests/test_laco_hx_x_bug31.py:155) [nao verificado]
+2. **Vitalidade e carimbo.** O reconciliador consulta `pergunta_viva` e delega a baixa a `DisputaSupervisao.remover_motivo`, com escopo de uma pergunta. A porta preserva carimbo, validação e resposta vigentes. Os selos de vitalidade e de chamadores falharam com a fonte da c25 e passaram com a fonte final. [Fecho CSF](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/chamados/reconciliador.py:607) · [Porta](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/chamados/models.py:2428) · [Selo de vitalidade](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/chamados/tests/test_contract_leitores_vitalidade.py:359) · [Selo de chamadores](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/chamados/tests/test_o261e_f2_porta_carimbo.py:657)
+
+**RED-CERTO.** O novo teste falhou na c25 e no mutante que chama `remover_motivo` mas ignora sua recusa. Nos dois casos, o fecho devolveu `True` indevidamente. Com a cura, a recusa marca rollback e impede a transição. [RED](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/tests/test_e4b_c5_sem_banco.py:1199) [nao verificado]
+
+Passaram **111 testes sem banco**, incluindo col246/célula 136215. A bateria de mutantes revelou **11 achados já presentes na c25**: nove âncoras textuais inválidas e dois mutantes sobreviventes. O recorte completo, os casos ORM de col246 e do vigia, e a certificação pelo Code e pelo opus ficam **[nao verificado]**. [Col246](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/tests/test_e4b_c5_sem_banco.py:236) · [Resultados](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:14) [nao verificado]
 
 ## 05/12 22:04 · sessao 0931f80ae994 · INVENTARIO-GERADOR · construtor · origem=Code
 
@@ -463,35 +474,4 @@ DELECAO: app/r.md nao existe em main e nenhum codigo o le.
 
 RED e mutante não se aplicam à remoção do artefato. O RED Django de `turnos.py` segue com a sessão. (logs/UI-RESCISAO/final/laudo_c1z3.md:7, logs/UI-RESCISAO/final/laudo_c1z3.md:8)
 
-## 05/12 20:59 · sessao 148d3f778158 · BECO-FIO-FECHADO-CELULA-ABERTA · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: conciliar a diferenca de 1 celula na comp 12, empresa 2 | onde: app/chamados/services/furo_sem_canal.py:105  
-leis lidas: O66-CURA-0512-1945 (`app/docs/PROMPTS.md:3550`), GRADE-E-O66-LEI-0512-2045 item 2 (`app/docs/PROMPTS.md:3551`), LEI-DESLIGADO-NAO-TRAVA e DESLIGAR-LIQUIDA-TUDO (`app/docs/PROMPTS.md:2219` e `:2222`), H12 (`app/folha/export.py:54`).
-
-### Censo A/B/C
-
-Borda da sombra **2026-12-05T20:56:11.896558-03:00**. As referências `JSON:n` contam a partir do primeiro registro JSON fornecido. A é desligado sem batida apurável após a demissão, com cura pela porta `esta_desligado`. B é desligado com batida apurável após a demissão, caso para o DP. C reúne os demais casos do censo. `JSON:1` · `app/docs/PROMPTS.md:3551` · `app/colaboradores/services/desligamento.py:25`.
-
-| Comp. | Empresa | A | B | C | Sombra | c68 | Faltam | Fonte |
-|---|---:|---:|---:|---:|---:|---:|---:|---|
-| 11 | 2 | 15 | 0 | 37 | 52 | 52 | 0 | `JSON:43` |
-| 11 | 3 | 0 | 0 | 5 | 5 | 5 | 0 | `JSON:46` |
-| 11 | 4 | 0 | 20 | 1 | 21 | 21 | 0 | `JSON:48` |
-| **11** | **Total** | **15** | **20** | **43** | **78** | **78** | **0** | `JSON:43–49` |
-| 12 | 2 | 7 | 0 | 1 | 8 | 9 | **1** | `JSON:100` |
-| 12 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | `JSON:101` |
-| 12 | 4 | 0 | 10 | 0 | 10 | 10 | 0 | `JSON:102` |
-| **12** | **Total** | **7** | **10** | **1** | **18** | **19** | **1** | `JSON:100–103` |
-
-Na comp. 12, o `fecha=true` da empresa 2 acompanha a soma interna `7 + 0 + 1 = 8`, com `universo=8` e `anexo=9`. O canônico confirma 18 e registra zero sem canal fora do recorte. O PK, a classe e a causa da diferença de uma célula, inclusive possível defasagem da sombra, ficam **[nao verificado]**. `JSON:100–103` · `app/chamados/services/furo_sem_canal.py:105`.
-
-### Controles e TXT
-
-- **RED col970, comp. 12.** As sete células de `147016` a `147028` são classe **A**, com zero batidas apuráveis após a demissão. Todas têm veredito `furo`, `no_denominador=true` e `no_numerador=true` na borda informada. `JSON:82–88` · `JSON:104–110` · `app/chamados/services/furo_sem_canal.py:82` e `:105`.
-- **col510, empresa 4.** A sonda mediu **236 batidas apuráveis em 63 dias civis distintos** após **06/02/2026**. Na janela da comp. 11 foram **26 batidas em 7 dias** e, na comp. 12, **0 em 0 dias**. As **20** e **10** células classe B são contagens do O66. O aval registra 237 batidas. A causa da diferença de uma batida fica **[nao verificado]**. `JSON:60` · `JSON:115` · `app/ponto/turnos.py:2908` · `app/docs/PROMPTS.md:3551`.
-- **TXT mensal do col510.** Na sombra, ambas as competências retornaram `txt_vigente=false` e `exportacao_id=null`. A prévia tem zero linhas e zero horas exportáveis para o PK nas duas. O universo do fechamento exclui o desligado com demissão anterior ao início da janela, o que explica `sem_fechamento_lido`. Se houvesse fechamento para classificar, `sai_pela_rescisao=true` o excluiria do TXT mensal. O TXT vigente em produção fica **[nao verificado]**. `JSON:59–60` · `JSON:114–115` · `app/ponto/services/fechamento.py:552` e `:676` · `app/folha/export.py:60`, `:821` e `:974`.
-- **Controle 154650, comp. 12.** Sem classe (`null`), fora do censo A/B/C. A sonda encontrou a célula com `veredito=null` e ambos os indicadores `false`. O denominador exige `furo` ou `cobrado` na janela, e o numerador é um subconjunto desse denominador. A causa do `veredito=null` fica **[nao verificado]**. `JSON:111` · `app/chamados/services/furo_sem_canal.py:41`, `:82` e `:105`.
-
-A implementação de `sonda.py` e o laudo `c69_ler/r.md` ficaram **[nao verificado]** na cópia.
-
-_10776 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10777 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
