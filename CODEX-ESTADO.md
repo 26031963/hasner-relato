@@ -1,7 +1,128 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 18:12** · publicado em **06/12/2026 18:12** (UTC-3)
+> Ultima resposta processada: **06/12/2026 18:27** · publicado em **06/12/2026 18:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 18:27 · sessao b0d66540cf4a · JULGA-B3-INCREMENTAL · censo · origem=Code
+
+RESUMO: achado 1 | proximo: provar o append no mesmo JSONL entre T1 e T2 e a recuperação de posição inválida | onde: bin/disjuntor.py:1562
+
+# JULGA-B3-INCREMENTAL
+
+**O B3 lê 0 bytes do transcript principal.** Na sessão medida, os JSONLs dos agentes e seus metadados somaram **231.644.022 bytes em duas varreduras**. Com a terceira varredura, a estimativa sobe para **347.466.033 bytes**. O PREPARA-CLEAR, em outro ramo do mesmo hook, pode ler o principal inteiro. A causa das travadas de 16:51 e 18:15 segue [nao verificado]. `bin/disjuntor.py:456`, `bin/disjuntor.py:1139`, `bin/disjuntor.py:1545`, `bin/disjuntor.py:1562`, `bin/disjuntor.py:1709`, `bin/disjuntor.py:3468`, `bin/hook_stop_fila1.py:1341`, `bin/orcamento_contexto.py:265`
+
+Censo no HEAD `d446727cebe0bb0c3323d1af230b11ebf6e0596a`. Conferi os arquivos centrais do snapshot contra o objeto Git na raiz original. A entrega do `r.md` está nesta resposta, em modo somente leitura. A execução das suítes de regressão segue [nao verificado]. `bin/disjuntor.py:1494`, `bin/tests/test_disjuntor.sh:1846`, `bin/tests/test_b3_solta_sozinho.sh:1353`
+
+## 1. Caminho real e número de leituras
+
+| Etapa | O que abre ou lê |
+|---|---|
+| `_pretool` → `julga_b3` → `decide_b3` | Um `git commit` simples que chega ao ramo chama `julga_b3` uma vez. A mesma expressão também reconhece `git merge`. `julga_b3` chama `decide_b3` uma vez. `bin/disjuntor.py:1978`, `bin/disjuntor.py:3355`, `bin/disjuntor.py:3365`, `bin/disjuntor.py:1815` |
+| `dir_subagentes` → `_reprovacoes_finais` | Deriva `<sessão>/subagents` da string `<sessão>.jsonl`, testa o diretório e enumera `agent-*.jsonl` uma vez por varredura. `None`, caminho sem `.jsonl` ou diretório ausente rende varredura vazia. O arquivo principal pode inclusive estar ausente. `bin/disjuntor.py:456`, `bin/disjuntor.py:1139` |
+| `_papel_b3` → `_meta` | Tenta abrir uma vez o `.meta.json` correspondente a **cada** JSONL enumerado. `json.load` lê o meta inteiro. Papel válido diferente de `verificador` exclui o agente antes de abrir seu JSONL. Papel ausente, inválido ou ilegível ainda manda ler o JSONL. `bin/disjuntor.py:474`, `bin/disjuntor.py:1115`, `bin/disjuntor.py:1142` |
+| `_veredito_e_obra` → `_linhas` | Abre uma vez cada JSONL elegível, em UTF-8 com `errors='replace'`, itera linha a linha e descarta JSON inválido e valores que não são objetos. Sai cedo se o primeiro `user` descaracteriza a leitura final. Para os demais, percorre até EOF. `_abre` usa arquivo regular, sem seguir symlink e com abertura não bloqueante. `bin/disjuntor.py:210`, `bin/disjuntor.py:463`, `bin/disjuntor.py:715`, `bin/orcamento_contexto.py:68` |
+| `_le_transcripts` e as transações | **Duas varreduras no fluxo normal**. A primeira vem antes da trava e participa do recibo inicial “nada a gravar”. A segunda roda em `_fn`, dentro de T1. Havendo prova Git aceita, T2 roda o mesmo `_fn` e faz a **terceira** varredura. A prova entre T1 e T2 roda fora da trava. Uma falha anterior a `_fn` pode deixar só a primeira varredura. `bin/disjuntor.py:1538`, `bin/disjuntor.py:1557`, `bin/disjuntor.py:370`, `bin/disjuntor.py:389`, `bin/disjuntor.py:1709` |
+
+Cada transação também lê o `disjuntor_estado.json` inteiro e a `logs/codex/triagem.log` inteira. `_topo_consistente` lê o `app/docs/RELATO.md` inteiro duas vezes por tentativa, com até três tentativas. `_fotografa` repete essa observação quando há disparo ou outra fotografia pendente. O reconhecedor de `DESENHO` pode abrir os arquivos citados para contar linhas, inclusive quando é chamado para extrair um selo de aprovação. A prova pode consultar objetos e histórico Git via `rev-parse`, `diff-tree` e `log --all`. `bin/disjuntor.py:136`, `bin/disjuntor.py:149`, `bin/disjuntor.py:380`, `bin/disjuntor.py:698`, `bin/disjuntor.py:754`, `bin/disjuntor.py:817`, `bin/disjuntor.py:984`, `bin/disjuntor.py:1024`, `bin/disjuntor.py:1073`, `bin/disjuntor.py:1211`, `bin/disjuntor.py:1253`, `bin/disjuntor.py:1325`, `bin/disjuntor.py:1425`
+
+**Fora do B3**, um commit admitido da sessão principal pode chegar ao PREPARA-CLEAR. A medição comum lê até 4 MiB da cauda e, sem marco, procura o primeiro timestamp. Com piso pendente, `piso_do_ciclo` lê o principal inteiro. A guarda de agentes sem entrega também pode fazer `read()` integral. No Stop, essa mesma guarda aparece após `julga_b3`. Um commit de subagente pode ainda acionar a leitura do seu próprio JSONL pelo B1. `bin/disjuntor.py:487`, `bin/disjuntor.py:534`, `bin/disjuntor.py:3371`, `bin/disjuntor.py:3468`, `bin/hook_stop_fila1.py:1197`, `bin/hook_stop_fila1.py:1341`, `bin/hook_stop_fila1.py:1546`, `bin/hook_stop_fila1.py:1637`, `bin/orcamento_contexto.py:64`, `bin/orcamento_contexto.py:114`, `bin/orcamento_contexto.py:161`, `bin/orcamento_contexto.py:265`, `bin/orcamento_contexto.py:346`
+
+## 2. Bytes por commit [nao verificado]
+
+Sonda somente leitura na sessão indicada, com **1.333.181.315 B** no principal no momento da coleta. Em `subagents/`, havia 256 JSONLs com **229.380.740 B** e 256 metas com **77.223 B**. A varredura abriu os 256 metas e 222 JSONLs. A soma dos tamanhos dos JSONLs abertos foi **156.089.109 B**. Pelo avanço dos descritores, incluindo o buffer de leitura, ela leu **115.744.788 B** dos JSONLs e **77.223 B** dos metas. A diferença vem da saída cedo na leitura de agentes cujo primeiro `user` não identifica leitura final. Os valores medem bytes entregues ao leitor, com ou sem cache do sistema operacional. `bin/disjuntor.py:463`, `bin/disjuntor.py:474`, `bin/disjuntor.py:715`, `bin/disjuntor.py:1142`
+
+| Parcela | Duas varreduras, T1 | Três varreduras, T1 + T2 |
+|---|---:|---:|
+| Principal, dentro do B3 | 0 B | 0 B |
+| Soma dos tamanhos dos JSONLs e metas abertos | 312.332.664 B | 468.498.996 B |
+| Estimativa pelos bytes efetivamente lidos na sonda | 231.644.022 B | 347.466.033 B |
+| Incluindo estado, triagem e uma observação estável do RELATO por transação | 245.696.204 B | 375.570.397 B |
+
+A última linha usa estado de **145.948 B**, triagem de **0 B** e RELATO de **6.953.117 B**. Cada observação estável adicional para fotografia soma **13.906.234 B** nesse retrato. Consultas Git, arquivos citados em `DESENHO`, novas tentativas do RELATO e PREPARA-CLEAR ficam fora da conta. `bin/disjuntor.py:380`, `bin/disjuntor.py:754`, `bin/disjuntor.py:1024`, `bin/disjuntor.py:1073`, `bin/disjuntor.py:1425`, `bin/disjuntor.py:1561`, `bin/disjuntor.py:1709`, `bin/disjuntor.py:3468`
+
+## 3. Estado necessário por JSONL
+
+- **Identidade e posição.** Vincular o resumo à sessão e ao caminho do agente, com dispositivo/inode do descritor, tamanho já observado e posição em bytes até o último `\n` confirmado. Posição e resumo precisam corresponder ao mesmo prefixo. Arquivo novo, substituição, encolhimento e posição/resumo inválidos pedem leitura desde o início. Para detectar encolhimento, comparar também com o tamanho observado, pois uma cauda parcial pode deixar a posição abaixo desse tamanho. Reescrita no mesmo inode seguida de crescimento entre observações pode passar por uma verificação só de inode e tamanho. A equivalência nesse cenário depende de verificar o prefixo ou de uma garantia de escrita por acréscimo. `bin/disjuntor.py:463`, `bin/disjuntor.py:715`, `bin/disjuntor.py:1139`
+- **Primeiro `user`, `obra` e `ini`.** Distinguir “ainda sem primeiro `user`”, “primeiro `user` fora de leitura final”, “final sem obra” (`''`) e “final com obra”. `ini` vem do timestamp desse primeiro `user`, inclusive `None` quando a forma não casa. Preservar o processamento em ordem, inclusive para handbacks anteriores ao primeiro `user`. `bin/disjuntor.py:715`, `bin/disjuntor.py:727`, `bin/disjuntor.py:1151`
+- **`ver`, `reps`, `apr` e `n_apr`.** `ver` é o último **handback reconhecido** em ordem de arquivo e de blocos, por prefixo `REPROVADO` ou `APROVADO` na primeira linha. `reps` guarda **cada** reprovação em ordem, com `ver`, `ts`, `opus`, `classe`, `arvore`, `erro_bobo`. `apr` guarda o selo da última aprovação e seu `k`, igual a `n_apr`, que conta todas as aprovações. Um agente continuado pode terminar `APROVADO` e manter todas as reprovações, com chaves `aid`, `aid#2`, etc. O modelo e o timestamp vêm do próprio registro do handback. `bin/disjuntor.py:681`, `bin/disjuntor.py:729`, `bin/disjuntor.py:1153`, `bin/disjuntor.py:1161`
+- **Papel e composição da saída.** Reenumerar os arquivos nas observações e revalidar os metas independentemente de o JSONL ter crescido. Para cada arquivo presente, reconstruir `achados`, `sem_obra`, `selos` e `selos.ilegiveis` do papel e do resumo atuais. Um arquivo removido sai da varredura atual, enquanto a decisão ainda dispõe do histórico gravado. Papel ilegível conta contra e não fornece aprovação para solta. A prova Git continua vinculada à candidata reconstruída na própria T2. `bin/disjuntor.py:1134`, `bin/disjuntor.py:1142`, `bin/disjuntor.py:1596`, `bin/disjuntor.py:1646`, `bin/disjuntor.py:1752`
+- **Cauda parcial.** O iterador atual entrega o último fragmento mesmo sem `\n`. Se for JSON inválido, descarta. Se já for um objeto válido, pode produzir handback. Para equivalência nos dois casos, o resumo persistido termina no último `\n` confirmado e o fragmento pode ser avaliado provisoriamente naquela observação. O próximo passe relê a cauda a partir da última posição confirmada. `bin/disjuntor.py:463`, `bin/disjuntor.py:729`
+
+## 4. Estado persistido e precedentes
+
+`logs/sessao/disjuntor_estado.json` é um lugar adequado para guardar a posição **junto com** o resumo que ela representa. `_com_estado` já oferece o escritor compartilhado sob `flock` exclusivo no `.lock`, com publicação por temporário e `os.replace`. A varredura prévia pode observar, mas a publicação da posição cabe à transação sob a trava. Um campo de leitura ausente ou inválido pode recomeçar do zero. O JSON **inteiro** do estado ilegível continua levantando exceção, como hoje, para preservar disparos, rearmes e contagem. `bin/disjuntor.py:136`, `bin/disjuntor.py:358`, `bin/disjuntor.py:1538`, `bin/disjuntor.py:1562`, `bin/disjuntor.py:1710`
+
+Na busca em `bin/`, não encontrei leitor de transcript com posição persistida reaproveitável. `ultima_fala` e `medir_contexto` usam `seek/tell` para ler uma cauda fixa. O cache de B1 guarda a última checagem do agente, e a foto do RELATO compara inode, mtime, tamanho e conteúdo dentro da observação. A triagem guarda número de linhas, mas relê a trilha inteira. O exemplo mais próximo de leitura por byte é `hash12_depois`, de `chamadas.log`, que recebe a posição do chamador. `bin/disjuntor.py:594`, `bin/disjuntor.py:1024`, `bin/disjuntor.py:1421`, `bin/disjuntor.py:2412`, `bin/orcamento_contexto.py:114`, `bin/retencao_disco.py:184`
+
+## 5. Chamadores e contratos
+
+| Função | Chamadores encontrados e o que usam |
+|---|---|
+| `julga_b3` | `_pretool` no commit exige `registrada == [True]`; no Bash que abre Codex verificador com obra e no `Agent` verificador final com obra, usa o efeito da varredura. `estado_b3` usa `paradas`, desconhecimento global e por obra, soltas e registros quando ainda não recebeu um julgamento. `estados_b3` coleta esses dados uma vez e os repassa para cada obra. O Stop usa as contagens `(n, nc)` e os motivos global e por obra para avisos. `bin/disjuntor.py:3365`, `bin/disjuntor.py:3376`, `bin/disjuntor.py:3389`, `bin/disjuntor.py:1829`, `bin/disjuntor.py:1844`, `bin/hook_stop_fila1.py:1627` |
+| `decide_b3` | `julga_b3` lê `DecisaoB3`, extrai os atributos e devolve `(dict de paradas, motivo global ou None)`. Exceção vira `({}, motivo)` e trilha `FALHA`. Em `test_disjuntor.sh`, `b3_atomico` faz quatro chamadas diretas para testar presença de obra parada e fronteira da fotografia. `b3_v4` chama pelo helper `parada`, também por presença. Todas essas chamadas de teste passam `transcript_path=None`. `bin/disjuntor.py:1723`, `bin/disjuntor.py:1807`, `bin/tests/test_disjuntor.sh:978`, `bin/tests/test_disjuntor.sh:984`, `bin/tests/test_disjuntor.sh:988`, `bin/tests/test_disjuntor.sh:1020`, `bin/tests/test_disjuntor.sh:1060` |
+| `estados_b3` | `merge_obra` na decisão final, sem `transcript_path`. Espera `{obra: (estado, motivo, solta)}`, recusa `PARADA` com rc 3 e recusa estado diferente de `LIVRE` ou registro alterado com rc 4. A primeira fase também chega ao B3 sem transcript, via `estado_b3`. `bin/disjuntor.py:1829`, `bin/disjuntor.py:2171`, `bin/disjuntor.py:2208`, `bin/commit_msg.sh:39` |
+| `_reprovacoes_finais` | `_le_transcripts`, dentro de `decide_b3`, espera `(achados, sem_obra)` e o preenchimento de `SelosB3`. `test_hook_stop_borda.sh::casos_b3` substitui a fonte por uma função de mesma assinatura, devolvendo `({}, [])` ou `({'aid-1': 'OBRA-X'}, [])`. As outras referências a essas APIs nos testes são comentários ou âncoras de mutantes. `bin/disjuntor.py:1535`, `bin/tests/test_hook_stop_borda.sh:244`, `bin/tests/test_disjuntor.sh:2151`, `bin/tests/test_disjuntor.sh:2171`, `bin/tests/test_b3_solta_sozinho.sh:1748`, `bin/tests/test_b3_solta_sozinho.sh:1757` |
+
+## 6. Selos a preservar
+
+- **`test_disjuntor.sh`** — `b3`, `b3_topo`, `b3_limiar`, `b3_atomico`, `b3_v4`, `b3_codex`, `b3_final_sem_obra`, `b3_sem_obra_historico` e os `b3cx_*` da lista `CASOS`. A varredura no commit é coberta pelo mutante `v2-commit-nao-varre`. `bin/tests/test_disjuntor.sh:1839`, `bin/tests/test_disjuntor.sh:2171`
+- **`test_b3_solta_sozinho.sh`** — manter a lista `CASOS` completa. Para a leitura incremental, os casos mais diretos são `c_t2_le_transcript_fresco`, `c_reprovacao_continuada`, `c_reprovacoes_acumulam`, `c_independente`, `c_aprovador_aberto_antes`, `c_reprovada_de_outro_transcript`, `c_meta_ilegivel_conta_contra`, `c_meta_ilegivel_guarda_arvore`, `c_meta_sem_papel_conta_contra`, `c_sem_obra_ilegivel_recusa`, `c_estado_ilegivel_recusa`, `c_arquivada_nao_trava` e `c_pretool_sh_efeito_da_chamada`. `foto-velha-no-t2` precisa continuar a derrubar o controle que congela a fotografia de T1. `bin/tests/test_b3_solta_sozinho.sh:1343`, `bin/tests/test_b3_solta_sozinho.sh:1756`
+- **Bordas** — `test_hook_stop_borda.sh::casos_b3`, com `b3-par` e `b3-trilha-identidade`, e `test_mao_unica.sh::casos_merge`, que força `PARADA` para testar a porta. `bin/tests/test_hook_stop_borda.sh:244`, `bin/tests/test_mao_unica.sh:153`
+
+## 7. REDs propostos e comportamento atual
+
+| Caso | O que provar |
+|---|---|
+| **(a) Append entre leituras** | Anexar um `REPROVADO` Opus com `\n` ao **mesmo inode** depois de T1, durante a prova Git. T2 deve gravar a ocorrência nova e reavaliar a candidata. Repetir na fronteira entre a pré-varredura e T1 para preservar o recibo. Hoje as releituras cobrem ambos. `c_t2_le_transcript_fresco` cobre a chegada de **outro arquivo** em T2. `c_reprovacao_continuada` usa reescrita da fixture, então vale acrescentar o controle de append no mesmo inode. `bin/disjuntor.py:1545`, `bin/disjuntor.py:1562`, `bin/disjuntor.py:1716`, `bin/tests/test_b3_solta_sozinho.sh:70`, `bin/tests/test_b3_solta_sozinho.sh:338`, `bin/tests/test_b3_solta_sozinho.sh:1062` |
+| **(b) Posição corrompida ou ilegível** | Cobrir tipo errado, posição negativa, além de EOF, dentro de linha e posição incompatível com o resumo. Em cada caso, começar no byte zero e achar uma reprovação anterior à posição adulterada. Hoje toda abertura começa do zero. O selo de estado global ilegível cobre um contrato diferente. `bin/disjuntor.py:380`, `bin/disjuntor.py:463`, `bin/tests/test_b3_solta_sozinho.sh:756` |
+| **(c) Encolhimento ou inode novo** | Depois de ler um agente, truncar o arquivo ou substituí-lo no mesmo caminho por outro de tamanho igual ou maior. Conferir a saída da fonte contra leitura integral, inclusive remoção dos selos anteriores da fotografia atual. Hoje reabrir do início já observa a troca. `bin/disjuntor.py:463`, `bin/disjuntor.py:1142`, `bin/disjuntor.py:1538` |
+| **(d) Linha parcial** | Dividir um handback JSON entre duas leituras. A primeira posição fica no último `\n`. A segunda conta o handback concluído uma vez. Incluir um JSON já válido sem `\n` para verificar a saída provisória que o HEAD hoje aceita. O HEAD recupera o fragmento inválido na releitura, pois sempre volta ao início. `bin/disjuntor.py:463`, `bin/disjuntor.py:729` |
+| **(e) Agente novo** | Criar o par JSONL/meta entre duas observações com posição já aquecida. Deve aparecer na próxima enumeração. Hoje está coberto pelo `glob` a cada passe e por `c_t2_le_transcript_fresco`. `bin/disjuntor.py:1142`, `bin/tests/test_b3_solta_sozinho.sh:1062` |
+| **(f) Meta muda ou chega depois** | Com o JSONL intacto, provar ausente → `verificador` e outro papel válido → `verificador`, além da transição inversa. Conferir `achados` e a passagem entre `selos.ilegiveis` e `selos`. Hoje o meta é relido a cada passe. `c_meta_sem_papel_conta_contra` já cobre papel inválido → `verificador` sem reescrever o JSONL. `bin/disjuntor.py:1115`, `bin/disjuntor.py:1142`, `bin/tests/test_b3_solta_sozinho.sh:793` |
+
+## 8. Medida PRONTO sem commit real [nao verificado]
+
+A sonda com estado em memória mediu **1,802–2,175 s**, mediana **1,832 s**, em cinco chamadas, com duas varreduras por chamada e nenhum commit executado. Use o comando abaixo a partir de cada versão, com o mesmo transcript e os mesmos insumos da raiz. Compare a primeira amostra com as chamadas seguintes, que carregam o estado da chamada anterior. A sonda mede `pretool`, incluindo o B3 e suas consultas Git, com persistência simulada em memória. Trava de disco, publicação do estado e PREPARA-CLEAR ficam fora. O resultado depois da mudança está [nao verificado]. `bin/disjuntor.py:358`, `bin/disjuntor.py:1183`, `bin/disjuntor.py:3337`, `bin/disjuntor.py:3365`, `bin/disjuntor.py:3468`
+
+```bash
+HOOK_STOP_RAIZ=/home/ronald/saas-hasner PYTHONPATH="$PWD/bin" python3 -B - \
+  /home/ronald/.claude/projects/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl <<'PY'
+import json
+import sys
+import time
+
+import disjuntor as d
+
+estado = json.dumps(d.ler_estado())
+
+def com_estado(fn, raiz=None, gravou=None, anuncia=None):
+    global estado
+    copia = json.loads(estado)
+    resultado = fn(copia)
+    estado = json.dumps(copia)
+    if gravou is not None:
+        gravou.append(True)
+    if anuncia is not None:
+        anuncia(True)
+    return resultado
+
+d._com_estado = com_estado
+d.trilha = lambda *args, **kwargs: None
+
+payload = {
+    'tool_name': 'Bash',
+    'transcript_path': sys.argv[1],
+    'cwd': d.RAIZ,
+    'tool_input': {'command': 'git commit -m medicao'}, [nao verificado]
+}
+
+agora = time.time()
+for amostra in range(1, 6):
+    inicio = time.perf_counter()
+    negativa = d.pretool(payload, agora)
+    print(amostra, f'{time.perf_counter() - inicio:.3f}s', 'negativa=', negativa)
+PY
+```
 
 ## 06/12 18:12 · sessao 45b5e0af1c13 · UI-RESCISAO · sonda · origem=Code
 
@@ -521,27 +642,4 @@ Cada mutante testado em memória provocou falha de asserção e zero erros:
 
 Suíte integral, produção e certificação pelo Code e pelo opus [nao verificado]. [nao verificado]
 
-## 06/12 17:12 · sessao 0f730e78d44f · ATELA-PERGUNTA-PROPRIA-SEM-PAR · leitura · origem=Code
-
-RESUMO: achado | proximo: ajustar a guarda D3 ao alcance da lei antes de repetir a medida | onde: medida_d3.py:139
-
-**1. Qual escrita e qual competência?** O veto ocorreu no `UPDATE` de uma `DisputaSupervisao` já aberta, selecionada pelo colaborador. O `save` atualiza `contexto` e, se a lista mudou, `motivos`. A disputa agrega ocorrências de vários dias. A célula que disparou a emissão veio da fila de competências **não entregues**, e `cel.data` foi passada como a data da nova ocorrência. A D3 vetou pelo `chamado_id` da disputa, pois esse ID estava no conjunto protegido por uma pergunta ou célula de janela exportada, ou pelo dia do próprio chamado apurado com `dia_do_fato(..., fortes=True)`. `c4.out:9–10`, `c4.out:17–34`, `app/chamados/services/disputa_emissao.py:539–580`, `app/chamados/services/fabrica_da_celula.py:172`, `medida_d3.py:53–70`, `medida_d3.py:133–139`, `medida_d3.py:191–220`.
-
-A competência exata do vínculo, a empresa, o dia e qual critério incluiu o chamado na guarda estão **[nao verificado]**. A única linha ativa da `GUARDA_COMPETENCIA` é `(9, 2026)`, em `app/ponto/services/fechamento.py:39`. Ela cobre o recálculo do fechamento das empresas que exportaram **09/2026**. A D3 monta suas janelas a partir de todas as entregas reconhecidas por `competencia_entregue`, então o veto sozinho não identifica a linha de setembro. `app/ponto/services/fechamento.py:746–748`, `app/ponto/services/fechamento.py:828–830`, `app/ponto/services/fechamento.py:1845–1857`, `medida_d3.py:160–166`, `medida_d3.py:202–220`.
-
-**2. Qual lei responde?** **L-113 e L-050/O44**, com o corte de emissão **F1C4-3**. A L-113 responde expressamente que um chamado pode nascer mesmo em competência já paga. A L-050/O44 mantém a emissão em dia de trabalho exportado. Para o limbo (`trabalha=None`) em competência entregue, a fábrica manda o dia e o motivo à Pauta DP. Quando a emissão é devida e há disputa aberta, a porta agrega nela pelo colaborador. `app/docs/LEIS.md:91`, `app/docs/LEIS.md:155`, `app/docs/CORTES.md:369`, `app/docs/RELATO.md:9156`, `app/chamados/services/fabrica_da_celula.py:210–231`, `app/chamados/services/disputa_emissao.py:539–580`.
-
-A disputa pertence ao fluxo de **chamados**, com vínculo a `ChamadoColaborador`. **Pauta DP** é o encaminhamento da diferença entre pago e devido na L-092 e também o destino específico do limbo entregue. Em DINHEIRO 2, o **gravado** protegido no caminho genérico é `FechamentoMensal` da competência guardada. DINHEIRO 3 disciplina o TXT e seu histórico. É esse o alcance de “exportada = Pauta DP sem tocar o gravado” sobre dinheiro. A **L-088 + ATELA-L088** manda a pergunta própria do sem par nascer da lavra de `FURO_PARCIAL` e limita essa mudança da ATELA à competência não exportada. `app/chamados/models.py:1910–1931`, `app/docs/LEIS.md:120`, `app/docs/LEIS.md:125`, `app/docs/LEIS.md:155–156`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:30–44`, `CLAUDE.md:174–179`, `app/docs/CORTES.md:649`, `app/docs/PROMPTS.md:3578`.
-
-**3. O que a D3 veta?** Instala `BEFORE INSERT OR UPDATE OR DELETE` em 11 tabelas, pelos modelos abaixo. `medida_d3.py:128–149`.
-
-- **Por instrução SQL, sem recorte de competência:** `ExportacaoDominio`, `FechamentoMensal`, `DiaPago` e `Batida`. `medida_d3.py:96–98`, `medida_d3.py:128–132`.
-- **Por linha, olhando `OLD` e/ou `NEW`:** `CelulaDia`, `EventoCelula`, `PerguntaDisputa`, `DecisaoPergunta`, `ChamadoColaborador`, `FollowupChamado` e `DisputaSupervisao`. O gatilho casa a data com a janela ou usa IDs protegidos, conforme os argumentos de cada tabela. Para a disputa, o critério é exclusivamente o `chamado_id` protegido. A sonda ainda instala um `pre_save` em `ChamadoColaborador` pelo dia forte do fato. `medida_d3.py:99–120`, `medida_d3.py:133–139`, `medida_d3.py:231–244`.
-
-**Sim, a D3 é mais larga que a lei.** Ela barra inclusive um acerto em `Batida` de competência aberta e a agregação de uma ocorrência de dia aberto a uma disputa cujo chamado já está no conjunto protegido. O segundo caso é o que explica o veto em `:579`. `medida_d3.py:96–118`, `medida_d3.py:128–139`, `app/docs/LEIS.md:155`, `app/chamados/services/disputa_emissao.py:539–580`, `c4.out:9–10`, `c4.out:33–34`.
-
-**4. O que muda na c4 e como classificar?** Comparei `f7d4baa31` com seu pai `8df352159`. A c4 muda a classificação do sem par e a ordem em que a ata alimenta o julgamento dos chamados, preserva o filtro de competência entregue para o novo protesto e trata a recusa de repasse por colaborador no comando do cron. A chamada geral da fábrica continua no mesmo ramo de `julgar_colab`, e `fabrica_da_celula.py` e `disputa_emissao.py` são idênticos aos do pai. `app/docs/RELATO.md:504`, `8df352159:app/ponto/services/cartorio.py:1104`, `8df352159:app/ponto/services/cartorio.py:1592`, `f7d4baa31:app/ponto/services/cartorio.py:1103`, `f7d4baa31:app/ponto/services/cartorio.py:1566–1596`, `f7d4baa31:app/ponto/management/commands/processar_cartorio.py:65–76`, `app/chamados/services/fabrica_da_celula.py:219`, `app/chamados/services/disputa_emissao.py:579`.
-
-**A agregação é preexistente e permitida pela lei de exportação.** O main `dde277bd4` da sonda e a cópia `18eb4d592` têm o mesmo caminho de emissão, e o anexo confirma que a c4 também chega ao `save`. O achado para a LEI-AKITA 6 está na guarda da medida, que trata essa escrita de chamados como violação da exportada. D1, D2, estoque e igualdade dos hashes ao fim da comparação ficam **[nao verificado]**. `app/docs/RELATO.md:522`, `app/docs/RELATO.md:527`, `app/ponto/services/cartorio.py:1105`, `app/chamados/services/disputa_emissao.py:579`, `app/docs/LEIS.md:155`, `CLAUDE.md:24–25`, `c4.out:9–10`, `c4.out:33–34`.
-
-_10983 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10984 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
