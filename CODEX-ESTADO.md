@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 21:56** · publicado em **05/12/2026 21:55** (UTC-3)
+> Ultima resposta processada: **05/12/2026 22:04** · publicado em **05/12/2026 22:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 22:04 · sessao 0931f80ae994 · INVENTARIO-GERADOR · construtor · origem=Code
+
+Implementei os itens 1, 3 e 4 da c15. CMP-16 agora cita o aval `FIM-DE-SEMANA-JA-OS-6-DO-RETRATO-2811-0100`. O selo confere cada `L-NNN` em `LEIS.md` e recusa leis que citem `RELATO.md:<linha>`. As 65 etiquetas passaram pelo validador. [Etiqueta CMP-16](/home/ronald/wt-codex-inventario-gerador-211854/app/folha/tests/test_inventario_competencia.py:475) · [Aval](/home/ronald/wt-codex-inventario-gerador-211854/app/docs/PROMPTS.md:3195) · [Selo](/home/ronald/wt-codex-inventario-gerador-211854/app/folha/tests/_inventario_bateria.py:35) · [Conferência](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c15_evidencia.txt:241)
+
+`bash app/red_c15.sh` reproduziu os quatro REDs da c14 sobre `3564c24e1` e os dois da c15 após aplicar o pré-requisito da c14 à mesma cópia temporária. Com a cura, passaram 115 testes locais e o censo. [Roteiro](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c15.sh:42) · [Log](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c15_evidencia.txt:1) · [Verificação local](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c15_evidencia.txt:223)
+
+Os seis mutantes fizeram falhar os testes correspondentes. [nao verificado]
+
+- Suprimir a recusa de `frase` ou `lei`, em mutantes separados, e projetar o campo ausente como vazio. [Evidência](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c15_evidencia.txt:111)
+- Pular a comparação de `espinha_v0.md` ou `lista.md` com a projeção do JSON, em mutantes separados. [Evidência](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c15_evidencia.txt:149)
+- Suprimir a recusa de `L-NNN` fora do cadastro ou a recusa de linha do RELATO, em mutantes separados. [Evidência](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c15_evidencia.txt:183)
+
+A conferência futura de cortes buscaria o ID citado no registro de avais ou cortes e recusaria IDs ausentes. O desenho de AUS-08, ESC-09, ESC-09-HE50 e CMP-15 fica para decisão do Ronald. [r.md](/home/ronald/wt-codex-inventario-gerador-211854/app/r.md:6)
+
+Suíte inteira e certificação pelo Code e pelo opus [nao verificado]. [nao verificado]
 
 ## 05/12 21:56 · sessao 4f93cec1b3bc · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · construtor · origem=Code
 
@@ -478,16 +494,4 @@ Na comp. 12, o `fecha=true` da empresa 2 acompanha a soma interna `7 + 0 + 1 = 8
 
 A implementação de `sonda.py` e o laudo `c69_ler/r.md` ficaram **[nao verificado]** na cópia.
 
-## 05/12 20:57 · sessao a7a13dce5142 · RAZAO-DA-SOBRA · construtor · origem=Code
-
-O MORDE agora retira somente o PK de B2 que a célula de Y nomeia em D, antes da primeira leitura histórica. Nas duas janelas, o teste comprova que B2 estava presente e saiu, e exige divergência nos turnos de Y. O antigo `mais=` deixou de atingir o histórico quando ele passou a ler `_vinculos`. [Teste](/home/ronald/wt-codex-razao-da-sobra-183024/app/ponto/tests/test_e4_carga_paridade.py:153) [nao verificado]
-
-- **Regra intacta:** os três testes do módulo passaram no diagnóstico em memória. [Saída](/home/ronald/wt-codex-razao-da-sobra-183024/app/c35-red.txt:35) [nao verificado]
-- **Mutante sem B2:** `test_regra` falhou no lote de Y. Nas duas janelas, Y perdeu o intervalo de 00:00–01:00 e a saída das 00:00 fechou o turno. X e Z deram o mesmo resultado na casca e no lote. [Saída](/home/ronald/wt-codex-razao-da-sobra-183024/app/c35-red.txt:47)
-- **Contra-mutante com PK errado:** B2 permaneceu na carga e as duas janelas falharam em `assertNotIn`, com «o mutante precisa retirar B2». [Saída](/home/ronald/wt-codex-razao-da-sobra-183024/app/c35-red.txt:102)
-
-O recorte Django parou na importação de `django.test`. A execução com ORM segue [nao verificado]. O diagnóstico usou dublês de Django e dos modelos, com carga, casca e pareador reais. [Registro e roteiro](/home/ronald/wt-codex-razao-da-sobra-183024/app/c35-red.txt:14)
-
-O commit ficou pendente porque o wrapper rejeita mudança de HEAD durante a volta do construtor. O índice está sem alterações. A mensagem para `-F` e o relato estão prontos. [Guarda do wrapper](/home/ronald/wt-codex-razao-da-sobra-183024/bin/codex_pergunta.sh:353) · [msg_c35.txt](/home/ronald/wt-codex-razao-da-sobra-183024/app/msg_c35.txt:1) · [r.md](/home/ronald/wt-codex-razao-da-sobra-183024/app/r.md:1) [nao verificado]
-
-_10775 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10776 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
