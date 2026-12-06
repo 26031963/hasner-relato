@@ -1,7 +1,48 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 09:59** · publicado em **06/12/2026 09:59** (UTC-3)
+> Ultima resposta processada: **06/12/2026 10:28** · publicado em **06/12/2026 10:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 10:28 · sessao 694cdc30e147 · UI-RESCISAO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code rodar com Django e mypy e encaminhar ao Opus | onde: app/ponto/services/espelho.py:1306
+
+leis lidas: LEI-AKITA, origem e RED primeiro (`CLAUDE.md:11`, `CLAUDE.md:22`), L-126 e rito RED-CERTO (`app/docs/LEIS.md:147`, `.claude/skills/codex-e-agentes/SKILL.md:21`), L-037 e L-038 (`app/docs/LEIS.md:85`, `app/docs/LEIS.md:86`) e Single Source of Truth (`app/docs/GLOSSARIO.md:11`).
+
+**Cura na origem, opção (a).** A c2z10 (`dfcc081aa`) tipou `resumo` como um dicionário de valores heterogêneos. Os casts dizem ao mypy que as três chaves usadas nas subtrações são numéricas. Uma anotação local `: float` sozinha ainda deixaria o lado direito com o tipo da união. O import local preserva o mesmo `cast`, que devolve o próprio valor, inclusive `None`. (`app/ponto/services/espelho.py:1282`, `app/ponto/services/espelho.py:1311`, `app/ponto/services/espelho.py:1322`, `/usr/lib/python3.12/typing.py:2154`)
+
+A opção (b) faria os testes passarem ao fornecer o global em cada ambiente. Os dois carregadores compilam apenas as funções selecionadas, com os nomes fornecidos pelo chamador. O import local resolve a dependência no próprio corpo extraído e dispensa alterações nos carregadores. (`app/chamados/tests/e4_apoio.py:8`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:228`, `app/ponto/tests/test_feriado_l097_c11.py:21`, `app/ponto/tests/test_feriado_l097_c11.py:236`)
+
+**Hunk** — `app/ponto/services/espelho.py:1306`, `:1311` e `:1322`. A worktree tem só esse arquivo alterado e o HEAD segue em `d9f49781d`.
+
+```diff
++    from typing import cast
++
+-    total_noturnas = typing.cast(float, resumo['total_noturnas'])
+-    noturnas_relogio = typing.cast(float, resumo['noturnas_relogio'])
++    total_noturnas = cast(float, resumo['total_noturnas'])
++    noturnas_relogio = cast(float, resumo['noturnas_relogio'])
+-        resumo['saldo'] = typing.cast(float, resumo['total_trabalhadas']) - horas_previstas
++        resumo['saldo'] = cast(float, resumo['total_trabalhadas']) - horas_previstas
+```
+
+**RED** — `d9f49781d:app/ponto/services/espelho.py:1309` reproduziu `NameError: name 'typing' is not defined` nos dois carregadores.
+
+**Mutante** — Recoloquei `typing.cast` em memória, um total de cada vez. `total_noturnas` e `noturnas_relogio` devolveram o `NameError` nos dois carregadores. `total_trabalhadas` devolveu o mesmo erro no ramo `periodo_exato` exercitado por RAZAO-DA-SOBRA. (`app/ponto/services/espelho.py:1311`, `app/ponto/services/espelho.py:1312`, `app/ponto/services/espelho.py:1322`)
+
+**Prova na worktree**
+
+- `test_feriado_l097_c11.py` — 9 passaram na execução direta. (`app/ponto/tests/test_feriado_l097_c11.py:236`)
+- `test_razao_sobra_c11_sem_banco.py` — a execução direta encontrou 37 erros de dependência do Django. Com dublês em memória para os imports do ORM e o fuso, 31 de 33 passaram. Os dois de HTML ficaram bloqueados pela ausência de `django.template`. (`app/chamados/veredito_lavrado.py:90`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:718`)
+- `test_pdf_nao_calcula.py` — a execução direta parou no import de `django.test`. Os cinco testes passaram com `unittest.TestCase` no lugar de `SimpleTestCase`, em memória. (`app/relatorios/tests/test_pdf_nao_calcula.py:28`, `app/relatorios/tests/test_pdf_nao_calcula.py:89`)
+- O Python local também não tem mypy. O contrato de tipagem e a suite inteira com o ambiente oficial ficam [nao verificado] para o Code. (`app/requirements.txt:36`, `app/core/tests/test_contract_mypy.py:19`)
+
+MSG:
+```text
+UI-RESCISAO c2z12 — resolver os casts no corpo do espelho
+
+LEI-AKITA: origem=app/ponto/services/espelho.py:1306, testemunha=app/ponto/services/espelho.py:464, RED=app/ponto/tests/test_razao_sobra_c11_sem_banco.py:228 e app/ponto/tests/test_feriado_l097_c11.py:273, quem-mais-le=app/ponto/views.py:162 e app/api/views.py:1322 e app/relatorios/pdf_espelho.py:244, juizes novos=0, padrao=Single Source of Truth
+```
 
 ## 06/12 09:59 · sessao 37c1536fec91 · UI-RESCISAO · construtor · origem=Code
 
@@ -661,14 +702,4 @@ A corrida está entre dois emissores de `fim`. A medição `pronto:true` emite p
 
 **RED determinístico.** Usar um transporte CDP controlado para entregar a foto antiga, pausar um recurso auxiliar daquele documento e pausar o GET esperado da recarga. Manter pendente a confirmação do GET. Injetar `Invalid InterceptionId.` na resposta ao comando do recurso antigo, marcado como cancelado. Usar uma barreira que deixe o `.catch` rodar antes de liberar, em outra entrega, a confirmação do GET e o `smokeRegistra` com `pronto:true`. A barreira importa porque o `bindingCalled` é processado no laço síncrono do pipe e pode ganhar se os dois quadros chegarem na mesma entrega. Pelo código atual, a ordem forçada encerra com a foto antiga e `motivo`. Com a cura, deve devolver a medição pronta e satisfazer as asserções originais de `abona`. Repetir com a ordem inversa e usar a rejeição do próprio GET esperado como controle de falha real. Execução do RED [nao verificado]. `app/core/tests/smoke_feriado_chromium.js:43`, `app/core/tests/smoke_feriado_chromium.js:54`, `app/core/tests/smoke_feriado_chromium.js:62`, `app/core/tests/smoke_feriado_chromium.js:113`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:184`.
 
-## 06/12 07:35 · sessao b62a05a1a704 · - · - · origem=Ronald (tmux)
-
-Nenhum dos blocos que examinei roda no POST efetivo ou no GET recarregado. A mudança em `silencio_ausencia` depende do callback `_depois`, registrado pelo `post_save` via `on_commit`. Este smoke usa `TestCase` e chama o POST sem executar o callback. O gancho alterado em `chamados/signals.py` requer o save de um `ChamadoColaborador`. A fixture só cria usuário, empresa, colaborador e ausência aprovada, e o cartório retorna antes do julgamento por falta de célula. `app/ponto/signals.py:281`, `app/ponto/signals.py:290`, `app/ponto/signals.py:299`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:97`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:99`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:138`, `app/ponto/tests/test_selo_chokepoint_escrita.py:301`, `app/chamados/services/silencio_ausencia.py:59`, `app/chamados/services/silencio_ausencia.py:102`, `app/chamados/services/silencio_ausencia.py:105`, `app/chamados/signals.py:195`, `app/chamados/signals.py:202`, `app/ponto/services/cartorio.py:2162`.
-
-O cartório importa `Command`, mas as alterações na busca e nos fechos estão em `handle` e nos seus dois auxiliares. Para a ausência aprovada, editar chama o `save()` e o rejulgamento retorna pelo estado antes de `mudar_estado`. O ato `decidir` fica fora da rota. `app/ponto/services/cartorio.py:2150`, `app/ponto/management/commands/detectar_ausencias.py:61`, `app/ponto/management/commands/detectar_ausencias.py:345`, `app/ponto/management/commands/detectar_ausencias.py:382`, `app/ponto/management/commands/detectar_ausencias.py:404`, `app/ponto/management/commands/detectar_ausencias.py:415`, `app/ponto/management/commands/detectar_ausencias.py:836`, `app/ponto/management/commands/detectar_ausencias.py:851`, `app/ponto/services/ausencia.py:659`, `app/ponto/services/ausencia.py:674`, `app/ponto/services/ausencia.py:687`, `app/ponto/services/ausencia.py:912`, `app/ponto/services/ausencia.py:955`, `app/ponto/services/ausencia.py:989`, `app/ponto/services/ausencia.py:1078`, `app/ponto/services/ausencia.py:1102`.
-
-A sonda já tinha obtido o `204`, o toast de sucesso, a falta aprovada persistida e a renderização do GET antes de iniciar o Chromium. O GET mede campos derivados da ausência e do catálogo. A navbar também pode contar chamados, por um caminho de leitura próprio, sem chamar os hunks examinados. O anexo c36 chegou à asserção de `motivo`, antes do HTML final. `app/core/tests/test_smoke_clique_ausencia_efeito.py:119`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:138`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:161`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:168`, `app/ponto/views.py:2314`, `app/ponto/views.py:2324`, `app/ponto/services/dia_decidido.py:511`, `app/templates/base.html:173`, `app/core/context_processors.py:59`, `app/core/context_processors.py:88`.
-
-O erro de uma interceptação pendente entra numa continuação assíncrona, enquanto o `Runtime.bindingCalled` emite o resultado imediatamente. Um RED determinístico entrega o erro do ID comprovadamente cancelado da página anterior em um turno, espera a continuação do erro rodar e só então libera a medição da recarga. Pode usar o favicon como subrecurso acessório. O controle deve manter fatal o erro do `Document` ativo. A cura é vincular cada erro à interceptação e à navegação correspondente, encerrar só a operação cancelada antiga e preservar a medição corrente. A identidade do ID de c36 fica [nao verificado]. `app/templates/base.html:9`, `app/templates/ponto/ausencias.html:272`, `app/core/tests/smoke_feriado_chromium.js:34`, `app/core/tests/smoke_feriado_chromium.js:48`, `app/core/tests/smoke_feriado_chromium.js:54`, `app/core/tests/smoke_feriado_chromium.js:58`, `app/core/tests/smoke_feriado_chromium.js:78`, `app/core/tests/smoke_feriado_chromium.js:84`, `app/core/tests/smoke_feriado_chromium.js:113`.
-
-_10889 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10890 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
