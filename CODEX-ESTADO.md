@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 02:41** · publicado em **06/12/2026 02:41** (UTC-3)
+> Ultima resposta processada: **06/12/2026 02:44** · publicado em **06/12/2026 02:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 02:44 · sessao ddcd1d0fefc2 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
+
+RESUMO: bloqueia 2 | proximo: Code executa os dois módulos pendentes com Django e roda a inteira para o opus verificador | onde: app/chamados/tests/test_e4c_f8_matriz.py:5
+
+leis lidas: `CLAUDE.md:22`, `CLAUDE.md:39`, `CLAUDE.md:59`, `CLAUDE.md:123`, `CLAUDE.md:239`, `app/docs/LEIS.md:107`, `app/docs/LEIS.md:147`, `.claude/skills/cura-e-selos/SKILL.md:38`, `.claude/skills/suite-e-pistas/SKILL.md:20`.
+
+A c22 injeta `localtime` no namespace do extrator AST e mantém a igualdade da lista inteira. A matriz fixa `America/Sao_Paulo` e mantém a asserção de uma consulta, os cinco pares instante/autor e a igualdade do sufixo da legenda. A mensagem da sessão está em `app/msg_c22.txt:6`. `app/chamados/tests/test_e4c_f8_sem_banco.py:124`, `app/chamados/tests/test_e4c_f8_sem_banco.py:134`, `app/chamados/tests/test_e4c_f8_matriz.py:58`.
+
+### Conta UTC → local
+
+| Caso | Conta pela regra UTC−3 | Valor esperado |
+|---|---|---|
+| Sem banco, materialização | `16/11/2026 02:59:59.999999Z − 3 h = 15/11/2026 23:59:59.999999` | `15/11/2026 23:59` por Ana Materialização. `app/chamados/tests/test_e4c_f8_sem_banco.py:15`, `app/chamados/tests/test_e4c_f8_sem_banco.py:116`, `app/chamados/tests/test_e4c_f8_sem_banco.py:135`. |
+| Sem banco, validação | `17/11/2026 02:59:59.999999Z − 3 h = 16/11/2026 23:59:59.999999` | `16/11/2026 23:59` por Bia Validação. `app/chamados/tests/test_e4c_f8_sem_banco.py:15`, `app/chamados/tests/test_e4c_f8_sem_banco.py:137`. |
+| Matriz, materialização | `DEPOIS = 18/10/2026 15:00:01Z − 3 h = 18/10/2026 12:00:01` | `18/10/2026 12:00` por `f8_materializou`. `app/chamados/tests/test_e4c_f8_matriz.py:26`, `app/chamados/tests/test_e4c_f8_matriz.py:65`. |
+
+### RED-CERTO
+
+Reproduzi o `NameError` da base no caso sem banco. Com a injeção de `localtime`, os dois mutantes abaixo foram aplicados em memória à expressão do serviço. Ambos os casos falharam com `AssertionError` na igualdade da legenda. `app/ponto/services/procedencia_batida.py:99`, `app/chamados/tests/test_e4c_f8_sem_banco.py:124`, `app/chamados/tests/test_e4c_f8_sem_banco.py:134`, `app/chamados/tests/test_e4c_f8_matriz.py:64`.
+
+| Mutante | Obtido no caso sem banco | Obtido na matriz com dublês |
+|---|---|---|
+| Legenda sem hora. Troca o formato por `'%d/%m/%Y'` e mantém `localtime`. | `15/11/2026` e `16/11/2026`. `app/chamados/tests/test_e4c_f8_sem_banco.py:134`. | `18/10/2026`. `app/chamados/tests/test_e4c_f8_matriz.py:64`. |
+| `strftime` direto no UTC. Troca a expressão por `quando.strftime('%d/%m/%Y %H:%M')`. | `16/11/2026 02:59` e `17/11/2026 02:59`. `app/chamados/tests/test_e4c_f8_sem_banco.py:134`. | `18/10/2026 15:00`. `app/chamados/tests/test_e4c_f8_matriz.py:64`. |
+
+Os **5 testes sem banco passaram**. Com a fonte original, passaram também o método de procedência da matriz e os dois casos de virada de dia de ponto executados por AST com dublês. `app/chamados/tests/test_e4c_f8_sem_banco.py:20`, `app/chamados/tests/test_e4c_f8_matriz.py:39`, `app/ponto/tests/test_procedencia_batida.py:43`, `app/ponto/tests/test_procedencia_batida.py:50`.
+
+A execução normal de dois módulos parou no import de `django.contrib`. A contagem SQL real, a execução integral desses módulos e a suite inteira ficam [nao verificado]. `app/chamados/tests/test_e4c_f8_matriz.py:5`, `app/chamados/tests/test_e4c_f8_matriz.py:58`, `app/ponto/tests/test_procedencia_batida.py:22`.
 
 ## 06/12 02:41 · sessao ecf80c5658fb · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · leitura · origem=Code
 
@@ -451,25 +480,4 @@ O recorte Django ficou em `--seco` pelas restrições de Docker, rede e banco. O
 
 **Os dois elos rodaram.** O medidor aceitou sete corridas de cada um na reexecução em memória. O JSON versionado herdou a lista de 31/10 e acrescentou apenas as três chaves do cartório. Para a sonda, o campo `dur` dos dois está em `../app/logs/placar.jsonl`, relativo a `logs/`. Os inícios também estão em `encadeado/lavrar_cxr_do_motor.log` e `encadeado/selo_leitores_no_mesmo_numero.log`, com os fins correspondentes em `fim/`. A declaração das duas durações fica com o opus. [Placar, caminhos e evidência](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/r.md:16)
 
-## 06/12 01:20 · sessao 4ec005d99ec7 · REGEN-09-PREVISTO-612-935 · construtor · origem=Code
-
-Implementei o corte nominal na cópia. O escritor de `FechamentoMensal` aceita a chamada direta de `restaurar_previsto_exato` apenas para 09/2026, empresa 2, colabs 612 e 935. Ele grava o `previsto_em` exato recebido pela porta e `atualizado_em=timezone.now()`. Comparei os corpos de `recalcular_fechamento_mes` e `restaurar_fechamento` com a base. Ambos são idênticos. ([fechamento.py](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/ponto/services/fechamento.py:1551), [r.md](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/r.md:6))
-
-**RED na base `d9a9d82a9`, sem banco.** O teste acusou o carimbo parado, a chamada direta aceita e os seis casos fora do universo aceitos no dry e no apply. ([saída do RED](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/r.md:11))
-
-```text
-Ran 3 tests in 0.039s
-FAILED (failures=8)
-```
-
-**Mutantes avaliados**
-
-- Reenviar `mensal.atualizado_em` no update fez o teste falhar pelo carimbo parado. ([r.md](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/r.md:35)) [nao verificado]
-- Retirar o filtro de colaborador fez o teste falhar porque aceitou col936 no dry e no apply. Retirar isoladamente o filtro de competência ou de empresa também causou falha. ([r.md](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/r.md:36)) [nao verificado]
-- Mover o `update()` para a porta fez os selos de escritor único e chokepoint falharem. Desativar a identificação do chamador fez o teste de chamada direta falhar. Os selos e allowlists ficaram fora do diff. ([r.md](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/r.md:38)) [nao verificado]
-
-**Execuções na cópia.** Obra sem banco `Ran 19 / OK`. Selos estáticos `Ran 3 / OK` para escritor único, `Ran 5 / OK` para chokepoint, `Ran 5 / OK` para carimbo e `Ran 22 / OK` para catracas. O runner Django retornou `rc=1` no import de `django.core`, antes de emitir `Ran`. Os testes com ORM real e o app `ponto` inteiro ficam [nao verificado]. ([r.md](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/r.md:41)) [nao verificado]
-
-O commit ficou pendente pela proibição expressa do brief. A mensagem com `LEI-AKITA` está em `r.md`. O hash de produção `074370a06688`, o resultado em 463/463 e o opus final ficam [nao verificado]. ([r.md](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/r.md:52))
-
-_10832 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10833 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
