@@ -1,7 +1,105 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 17:37** · publicado em **06/12/2026 17:37** (UTC-3)
+> Ultima resposta processada: **06/12/2026 17:43** · publicado em **06/12/2026 17:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 17:43 · sessao e85ab9b0f171 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: vermelho | proximo: revisar os 62 juizos paralelos com caminho para dinheiro | onde: app/core/contratos_estruturais.py:229
+
+## Resultado
+
+No commit `ae65946fbacd02a1d80f233bbd90fcec43a1944f`, **232 ocorrências vivas, zero MORTO**. Conferi os arquivos do REGISTRO contra os blobs do commit e localizei cada expressão no escopo e ordinal que o teste usa. São **198 linhas de dados no REGISTRO**. A diferença de **34** vem das linhas com mais de um ordinal. A `DIVIDA_DIA_DA_BATIDA` seleciona **87** das 232 ocorrências pela classe J registrada. `app/ponto/tests/test_contract_no_batida_date.py:110`, `app/ponto/tests/test_contract_no_batida_date.py:150`, `app/ponto/tests/test_contract_no_batida_date.py:487`, `app/ponto/tests/test_contract_no_batida_date.py:506`.
+
+Encontrei **64 DINHEIRO + J pela classe registrada** e **62 DINHEIRO + J pela função que a expressão exerce hoje**. O destino segue o uso do valor no ramo. Um comando pode chegar a DINHEIRO quando a data muda o plantio, a lavra ou a retenção do TXT. A tabela indica os caminhos condicionais e os ramos para os quais só há prova em teste. Variação de valores em produção [nao verificado]. `app/ponto/tests/test_contract_no_batida_date.py:146`, `app/ponto/services/fechamento.py:1384`, `app/ponto/portas/celula.py:1130`, `app/folha/views.py:187`.
+
+As **oito expressões** de `FORMAS_LEGADAS`, em **seis escopos**, já estão nas linhas abaixo. São `nucleo.py:184` duas vezes, `:227`, `:241`, `diff_calculador.py:244`, `e6_piso_autopsia.py:91`, `motor_calculo_v2.py:2691` e `triagem_batida.py:560`. O detector inclui essas formas antes de numerar as ocorrências. As duas chaves baixadas de `fechar_adesao_com_batida` já estão fora do REGISTRO. `app/ponto/tests/test_contract_no_batida_date.py:124`, `app/ponto/tests/test_contract_no_batida_date.py:134`, `app/ponto/tests/test_contract_no_batida_date.py:148`, `app/ponto/tests/test_contract_no_batida_date.py:620`.
+
+### Referências usadas na tabela
+
+Os caminhos da tabela começam em `app/`. Classe sem seta significa que confere. `J→P`, por exemplo, significa J no REGISTRO e P pelo uso atual. Quando as ocorrências têm a mesma prova, a linha da tabela dá todos os endereços. `×2` na mesma linha física indica duas expressões distintas. `app/ponto/tests/test_contract_no_batida_date.py:125`, `app/ponto/tests/test_contract_no_batida_date.py:146`, `app/ponto/tests/test_contract_no_batida_date.py:497`.
+
+| Juiz ou operação citada | Resposta e endereço |
+|---|---|
+| `dia_do_turno_da_batida` | Dia da marca identificada por PK. Pode reapresentar a marca para o julgamento. `ponto/turnos.py:2977` |
+| `dia_das_batidas` | Mapa por PK. Usa o dia do turno reclamante e mantém o dia físico para a marca sem reclamante. `ponto/turnos.py:2942`, `ponto/turnos.py:2997` |
+| `Turno.data_turno` | Dia já atribuído pelo pareador. `_data_do_turno` resolve a véspera e `_mk` publica o dia. `ponto/turnos.py:255`, `ponto/turnos.py:319`, `ponto/turnos.py:1177` |
+| `batidas_do_dia_turno` / `batidas_apuraveis` | O primeiro dá as marcas do dia julgado. O segundo dá o universo e admite limites por instante. `ponto/turnos.py:3307`, `ponto/turnos.py:2907` |
+| `dia_do_turno_da_celula` / `EC.marcos_do_dia` | A célula já declara o dia. O vínculo fornece os marcos para esse dia. `ponto/turnos.py:2991`, `escala/models.py:1109` |
+| `ResultadoMes.dia_da_jornada` | Mapa por identidade do período no resultado calculado. Dentro do motor, `_dia_do_turno` fornece o mapa de entrada antes da publicação do resultado. `ponto/motor_calculo_v2.py:987`, `ponto/motor_calculo_v2.py:2744`, `ponto/motor_calculo_v2.py:3011` |
+| `data_local` | Conversão para o dia físico no fuso local. Serve à geometria e à apresentação civil. `ponto/turnos.py:52` |
+
+As últimas etapas abaixo se repetem. As linhas da tabela citam o ponto por onde o valor entra em cada cadeia.
+
+| Cadeia citada | Caminho comprovado |
+|---|---|
+| **Registro de batida** | `ponto/registro_batida.py:212` grava → `:216` e `:249` passam o evento → `ponto/services/fechamento.py:2173` recalcula → `:1384` grava o mensal e `:1424` lavra `DiaPago`. |
+| **Lavratura da célula** | `chamados/signals.py:195` e `:227–230` reabrem o julgamento da célula do dia forte → `ponto/services/cartorio.py:2237`, `:2014` e `:2037` julgam e lavram → `ponto/portas/celula.py:1393` e `:1117–1130` agendam recálculo quando a lavra muda → `ponto/services/fechamento.py:2173`. A retenção também lê o veredito lavrado em `folha/export.py:1084`, `:1368` e `:1424`. |
+| **Pergunta de hora** | `chamados/services/disputa_emissao.py:419–460`, `:684` e `:696` emitem a pergunta → `chamados/services/validacao.py:711` processa a validação → `chamados/services/materializacao.py:2099` chama o ramo que planta em `:1630` → registro de batida. |
+| **Motor e mensal** | `ponto/urls.py:31` → `ponto/views.py:1284` → `ponto/services/fechamento.py:964` chama a apuração, que roda `calcular_mes` em `:412` → mensal em `:1384` e `DiaPago` em `:1424`. |
+| **Grade viva** | `escala/utils.py:2228` ou `:2230` → `:2481` → `ponto/services/fechamento.py:599` e `:608`. Na falta de foto, `escala/services/leitor_celula.py:260–270` vincula sobras da grade às batidas. O resultado muda `FechamentoMensal.turnos_abertos` em `ponto/services/fechamento.py:1244–1249` e `:1399`. A grade também entra na lavratura da célula por `ponto/services/cartorio.py:1275`. |
+
+## Censo por sítio
+
+### API e chamados
+
+| Arquivo:linha | Função | Classe | Destino | Juiz a perguntar | Prova |
+|---|---|---|---|---|---|
+| `api/views.py:303` | `api_me` | E | TELA | SEM JUIZ para contador civil. `dia_das_batidas` se o indicador passar a ser por jornada. | `api/urls.py:64` → resposta em `api/views.py:363`. |
+| `api/views.py:591` | `api_bater_ponto` | J | DINHEIRO | SEM JUIZ para a marca retroativa inédita. `dia_do_turno_da_batida` exige PK. Depois de fixado o dia, `EC.marcos_do_dia` fornece o previsto. | `api/urls.py:67` → `api/views.py:595–607` escolhe vínculo, marcos e tipo → `:661` registra. |
+| `api/views.py:629` | `api_bater_ponto` | J | DINHEIRO | SEM JUIZ para a S inédita sem turno aberto. A marca aceita pode consultar `dia_do_turno_da_batida`. | `api/urls.py:67` → `api/views.py:629–633` decide incluir o motivo → `:755–776` emite pergunta de hora. |
+| `api/views.py:632` | `api_bater_ponto` | J→P | TELA | `dia_do_turno_da_batida`, já chamado em `api/views.py:757`. | `api/urls.py:67` → `api/views.py:755–763` apaga ou substitui esse valor provisório antes da emissão em `:775`. O valor civil inicial termina ali. |
+| `api/views.py:646` | `api_bater_ponto` | J | DINHEIRO | `Turno.data_turno` do turno aberto em `api/views.py:643`, via `turno_aberto_de` em `ponto/turnos.py:2282`. | `api/urls.py:67` → `api/views.py:643–651` consulta a falta e decide o motivo → `:775` emite pergunta de hora. |
+| `api/views.py:726` | `api_bater_ponto` | J | DINHEIRO | `dia_do_turno_da_batida`, com a marca registrada em `api/views.py:661`. | `api/urls.py:67` → `api/views.py:724–739` carimba `data_turno` na auditoria → `chamados/catalogo/modulos.py:168` e `chamados/signals.py:227–230` usam o dia para disparar a lavratura da célula. |
+| `api/views.py:1016` ×2 | `api_chamados_v2.<lambda>` | E | TELA | SEM JUIZ. São carimbos de criação e atualização do chamado. | As duas chaves ordenam a lista em `api/views.py:1013–1016` → `api/urls.py:73`. |
+| `api/views_core.py:289` | `api_me` | E | TELA | SEM JUIZ para contador civil. `dia_das_batidas` se a pergunta for por jornada. | `config/urls_core.py:6` → `api/urls_core.py:13` → resposta em `api/views_core.py:349`. |
+| `api/views_core.py:575` | `api_bater_ponto` | J | DINHEIRO | SEM JUIZ pré-PK para a retroativa inédita. `EC.marcos_do_dia` recebe o dia quando conhecido. | `api/urls_core.py:14` → `api/views_core.py:579–591` escolhe vínculo, marcos e tipo → `:650` registra. |
+| `api/views_core.py:618` | `api_bater_ponto` | J | DINHEIRO | SEM JUIZ para S inédita sem turno aberto. Depois do registro, `dia_do_turno_da_batida`. | `api/urls_core.py:14` → `api/views_core.py:618–623` decide o motivo → `:747–768` emite pergunta de hora. |
+| `api/views_core.py:621` | `api_bater_ponto` | J→P | TELA | `dia_do_turno_da_batida`, já consultado em `api/views_core.py:749`. | `api/urls_core.py:14` → `api/views_core.py:747–755` apaga ou substitui o valor provisório antes da emissão em `:767`. |
+| `api/views_core.py:635` | `api_bater_ponto` | J | DINHEIRO | `Turno.data_turno` do aberto retornado em `api/views_core.py:632`. | `api/urls_core.py:14` → `api/views_core.py:632–641` decide o motivo → `:767` emite pergunta de hora. |
+| `api/views_core.py:718` | `api_bater_ponto` | J | DINHEIRO | `dia_do_turno_da_batida` com a marca de `api/views_core.py:650`. | `api/urls_core.py:14` → `api/views_core.py:716–739` data a auditoria → `chamados/catalogo/modulos.py:168` e `chamados/signals.py:227–230` selecionam a célula a julgar. |
+| `chamados/detector_anomalias.py:140` | `detectar_batida_fora_escala` | J | DINHEIRO | `dia_do_turno_da_batida` pela PK que já está com o chamador. Depois, vínculo e `EC.marcos_do_dia`. | `:146–166` escolhe vínculo e avaliação → `api/views.py:711–739` ou `api/views_core.py:700–739` gera auditoria no ramo leve → lavratura da célula. O ramo grave vai à pergunta de escolha em `chamados/catalogo/perguntas.py:82–85`. |
+| `chamados/juizes.py:55` | `_dia_da_batida` | J | DINHEIRO | `dia_do_turno_da_batida` pela PK de `:54`. | `chamados/juizes.py:133` → `chamados/services/disputa_emissao.py:231–254` seleciona chamado/dia → `:419–460` emite pergunta de hora, a partir de `api/views.py:775` e `api/urls.py:67`. |
+| `chamados/juizes.py:172` | `_dia_do_contexto_fraco` | J | DINHEIRO | SEM JUIZ para ISO legado sozinho. Pode ser hora de recepção. Se houver PK recuperável, `dia_do_turno_da_batida`. | `chamados/juizes.py:154–168` identifica a limitação → `:141` e `:232` devolvem o fallback → `chamados/services/disputa_emissao.py:231–254` usa dia do fato na emissão de pergunta de hora. |
+| `chamados/juizes.py:206` | `dias_do_fato` | J | DINHEIRO | `dia_das_batidas`, em lote por colaborador e PK. | `ponto/management/commands/curar_residuo_bug115.py:66`, `:77–87` e `:133–146` usam o dia para gerar e julgar célula → lavratura da célula. |
+| `chamados/juizes.py:278` | `_plantio_na_hora_do_slot` | J→P | DINHEIRO | `dia_do_turno_da_celula` ou `data_evento` quando disponível. SEM JUIZ para o `ts` do slot sem essa âncora. | `chamados/juizes.py:274–287` monta bordas físicas para procurar plantadas → `:841` verifica lastro → `chamados/services/materializacao.py:2111–2117` confirma ou desfaz a batida da pergunta de hora. |
+| `chamados/management/commands/auditar_disputas.py:111` | `Command.handle` | J | COMANDO | `dia_do_turno_da_batida`. A seguir, `EC.marcos_do_dia`. | `Command.handle` em `:62` → `:112–123` escolhe os marcos → saída de auditoria em `:239`. |
+| `chamados/management/commands/carimbar_por_batida_coincidente.py:81` | `Command.handle` | J | COMANDO | `dia_do_turno_da_batida` para a candidata de `:80`. | `Command.handle` em `:47` → `:82–100` escolhe célula e carimba auditoria leve → saída em `:109–112`. |
+| `chamados/management/commands/migrar_data_evento_dia_do_turno.py:103` | `_fonte_viva` | P | DINHEIRO | `Turno.data_turno` e `dia_do_turno_da_batida` em `:161` dão o dia novo. `data_local` compara a chave histórica. | `:156` chama `_fonte_viva` → `Command.handle` em `:196`, `:213` e `:242` seleciona a migração → `:445` re-chaveia pergunta viva → `chamados/services/materializacao.py:1620–1630` usa o novo dia se a resposta for plantada. |
+| `chamados/management/commands/migrar_data_evento_dia_do_turno.py:159` | `classificar` | P | COMANDO | `dia_do_turno_da_batida`, já consultado em `:161`. `data_local` identifica a chave antiga. | `:152–161` só chega à expressão no ramo já materializado → `Command.handle` em `:213`, `:242` e `:445` pode re-chavear a pergunta, preservando o plantio existente conforme `chamados/services/fio.py:1317–1324`. |
+| `chamados/services/acoes_chamado.py:36` | `acao_aprovar_excecao` | P→J | DINHEIRO | `dia_do_fato` forte se houver dia declarado, `chamados/juizes.py:89–124`. SEM JUIZ para reconstruir o dia da marca apenas de `criado_em` e hora. | `chamados/urls.py:15` → `chamados/views.py:429` → `acoes_chamado.py:38–51` compõe o instante e registra a marca aprovada. |
+| `chamados/services/acoes_chamado.py:396` | `montar_contexto_detalhe` | E | TELA | SEM JUIZ para a inspeção crua. `dia_das_batidas` para uma inspeção por jornada. | `chamados/views.py:550–552` → `chamados/urls.py:15`. |
+| `chamados/services/desvio_escala.py:61` ×2 | `medir_desvio` | P | TELA | `batidas_apuraveis` com limites por instante para a carga. | `:103` e `:110` → `chamados/services/explicador.py:201` → `chamados/services/fio.py:559` → `chamados/views.py:890` e `chamados/urls.py:42`. Ambas as pontas alimentam a amostra. |
+| `chamados/services/desvio_escala.py:65` | `medir_desvio` | J | TELA | `dia_das_batidas` com PKs. `:65–68` hoje agrupa por data civil e recua a madrugada. | Mesma cadeia do modal. O outro consumidor usa o resultado como nota/causa de auditoria em `ponto/management/commands/flip_automatico.py:67–80` e `ponto/services/flip_batida.py:47–50`. |
+| `chamados/services/disputa_emissao.py:729`, `:730` | `_orfao_resolvido_cross_meianoite` | J | DINHEIRO | `Turno.data_turno` para pertinência. `data_local` para medir a travessia física. | As duas datas decidem `dref in (de, ds)` em `:731` → `:797`, `:810`, `:1080` e `:1102` permitem ou suprimem a pergunta → `ponto/management/commands/detectar_ausencias.py:795–805` é uma raiz de emissão. |
+| `chamados/services/disputa_emissao.py:1213` | `criar_disputa_a_partir_de_chamados_orfaos` | J | DINHEIRO | `resolver_data_evento` em `escala/servico_jornada.py:495`, que consulta `dia_do_turno_da_batida`. Já é chamado depois da classificação, em `:1219`. | `ponto/management/commands/detectar_ausencias.py:805` → `:1214–1231` decide motivo e emite pergunta de hora. |
+| `chamados/services/limbo_folgas.py:36` | `sugerir_folga` | J | DINHEIRO | `dia_das_batidas` para agrupar as entradas por jornada. | `ponto/management/commands/detectar_ausencias.py:237` → `limbo_folgas.py:63–70` grava sugestão → `chamados/views.py:435` aceita pela rota `chamados/urls.py:15` → `limbo_folgas.py:82–92` muda folgas → `escala/services/cadastro_tipo.py:353–356` regenera e invalida o mensal. |
+| `chamados/services/limbo_folgas.py:37` ×2 | `sugerir_folga` | P | DINHEIRO | `batidas_apuraveis` com janela por instante para ambas as pontas. | As duas pontas selecionam a amostra que vira a sugestão persistida em `limbo_folgas.py:63–70` e aplicada em `:92`, pela cadeia de `:36`. |
+| `chamados/services/limbo_folgas.py:158` ×2 | `semana_muda` | J | DINHEIRO | SEM JUIZ de atribuição para a pergunta literal sobre sete dias civis sem registro. `batidas_apuraveis` por instante atende essa pergunta. `dia_das_batidas` se a regra passar a contar dias de turno. | As duas pontas decidem o booleano de `:156–158` → `:167` → `ponto/management/commands/detectar_ausencias.py:761–765` decide agrupamento e `:795–805` pode emitir pergunta de hora. Também `limbo_folgas.py:325–332` → `:284` fecha cobrança. |
+| `chamados/services/materializacao.py:402` | `_achar_batida_origem` | P | DINHEIRO | SEM JUIZ para `criado_em` isolado. Carga por instante e `dia_do_turno_da_batida` após identificar a marca. | `chamados/services/disputa_emissao.py:1201–1219` escolhe a origem e a pergunta de hora → raiz em `ponto/management/commands/detectar_ausencias.py:805`. |
+| `chamados/services/materializacao.py:452` | `_plantio_preenche_furo_na_data` | J | COMANDO | SEM JUIZ para o plantio hipotético desse ramo sem pergunta nem PK. | O ramo exige `pergunta is None` em `:451`. Os chamadores de produção em `:236`, `:958` e `:1533` passam a pergunta. O ramo é exercitado em `ponto/tests/test_plantio_adapter.py:50`, `:59` e `:65`. Chamador de produção que o ative [nao verificado]. |
+| `chamados/services/materializacao.py:473` | `_plantio_preenche_furo_na_data` | P | DINHEIRO | `dia_do_turno_da_celula` para o dia declarado. `data_local` para comparar o instante com a geometria de seus marcos. | `:1533` consulta a guarda antes da criação em `:1630` → pergunta de hora e registro de batida. |
+| `chamados/services/passivo_validado.py:119` | `_dia_do_plantio` | J | DINHEIRO | `dia_do_turno_da_celula` ou dia forte da pergunta. SEM JUIZ para o instante hipotético sem ambos. | `chamados/management/commands/materializar_passivo_validado.py:68` e `:104` → `passivo_validado.py:361–380` escolhe a competência → `:499` e `:509` executam plantio e regeneração. |
+| `chamados/services/passivo_validado.py:365` | `reparar` | E | COMANDO | SEM JUIZ a substituir no contador que compara a competência do instante com a do fato. `:361` já obtém o dia do fato. | `:365–366` aumenta contador de divergência → saída em `chamados/management/commands/materializar_passivo_validado.py:113`. |
+| `chamados/services/passivo_validado.py:603` | `_plantar_o_dia` | E | COMANDO | SEM JUIZ a substituir na lista de datas físicas da mensagem. | `:603` produz os dias impressos em `:608–612` → `reparar` e o comando em `materializar_passivo_validado.py:104–113`. |
+| `chamados/services/passivo_validado.py:605` | `_plantar_o_dia` | J→P | DINHEIRO | `data_local` para testar a distância física à janela medida. O dia de referência vem da pergunta/célula. | `:499` → `:593–605` testa a borda e pode desfazer o plantio em `:607–623` → raiz em `materializar_passivo_validado.py:104`. |
+| `chamados/services/tarefa_do_dia.py:132` | `instancias_do_turno` | E | TELA | `dia_do_turno_da_celula` e `EC.marcos_do_dia` para a origem do marco previsto. A data publicada é a do instante do marco. | `tarefa_do_dia.py:703`, `:720` e `:1224` → `colaboradores/services/calendario.py:115`, `:163` → `colaboradores/views.py:2045` e `colaboradores/urls.py:24`. |
+| `chamados/services/verbos.py:211` | `coletar_lente` | E | TELA | SEM JUIZ. Agrupa pelo carimbo de abertura do chamado. | `chamados/views.py:1500` → `chamados/urls.py:26`. |
+| `chamados/services/verbos.py:321` | `placar_aceite._jan_pos_cobranca` | E | TELA | SEM JUIZ. Data do log da cobrança. | `verbos.py:347–351` → `chamados/views.py:1508` → `chamados/urls.py:26`. |
+| `chamados/services/verbos.py:347` | `placar_aceite` | E | TELA | SEM JUIZ. Data da resposta à cobrança. | `verbos.py:351` → `chamados/views.py:1508` e `folha/views_retrato.py:549–551`, que publica o placar. |
+
+### Colaboradores, core, escala, férias, folha e pautas
+
+| Arquivo:linha | Função | Classe | Destino | Juiz a perguntar | Prova |
+|---|---|---|---|---|---|
+| `colaboradores/management/commands/corrigir_escala_retroativa.py:96` ×2, `:97` | `Command._rodar` | E | COMANDO | SEM JUIZ a substituir para a coluna física `BATEU`. `dia_das_batidas` se a inspeção for por jornada. | `handle:48` → as duas pontas e a projeção alimentam `:124` e `:131–136`. A aplicação em `:162` tem seus próprios argumentos. |
+| `colaboradores/services/calendario.py:378` | `contexto_calendario` | E | TELA | SEM JUIZ para a data física de evidência. `marcacoes_cruas_por_dia` em `ponto/turnos.py:3009` responde à exibição histórica por jornada, inclusive para retratadas. | Calendário em `colaboradores/services/calendario.py:768` → `colaboradores/views.py:2045`, `:2065` → `colaboradores/urls.py:24`. |
+| `colaboradores/services/detalhe.py:36` ×2, `:39`, `:41` | `contexto_detalhe` | E | TELA | SEM JUIZ para as duas janelas civis de evidência GPS. | `:20–22` e `:45–49` → `colaboradores/views.py:493` → `colaboradores/urls.py:23`. |
+| `core/cell.py:10`, `:15` | `cell_ultimas_batidas` | E | TELA | SEM JUIZ para os dois contadores civis do feed. | Registro em `core/cell.py:6`, render em `:20` → `core/live_cell.py:13–22` → `core/urls.py:16`. |
+| `core/esteira_vigia.py:1082` | `instante_de_ontem` | P | COMANDO | SEM JUIZ. Dia de relógio usado na suíte. | `core/esteira_vigia.py:1358–1361` → CLI em `:1627`, `:1653`. |
+| `core/filtro.py:133` | `dia_de` | P | TELA | SEM JUIZ. Conversor de ca
+
+[truncado em 20000 de 59048 caracteres]
 
 ## 06/12 17:37 · sessao 6da91199c4a8 · - · - · origem=Ronald (tmux)
 
@@ -933,38 +1031,4 @@ Entreguei a cura de A e B e os testes de C na wt. O [r.md](/home/ronald/wt-codex
 
 A entrega ficou sem commit pela vedação explícita do brief. O `q.md` anterior estava indisponível na cópia [não verificado]. [r.md:530](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-144600/app/r.md:530) [nao verificado]
 
-## 06/12 15:55 · sessao 7899fac1561b · E4B-SCA-25-COBRANCA-INDEVIDA · leitura · origem=Code
-
-RESUMO: achado 18/20 | proximo: REGEN-09 conforme o aval | onde: app/core/contratos_estruturais.py:1067  
-leis lidas: corte de 13/09 sobre classe de teste, exceções vazias e idempotência (`app/docs/ESTRUTURAL.md:19`, `app/docs/ESTRUTURAL.md:22`), L-100 sobre o teto (`app/docs/LEIS.md:126`) e aval LIBERA-E4B-0612-1550 (`app/docs/PROMPTS.md:3591`).
-
-Em `dd003c450`, `linha_do_placar()` devolve **`contratos_estruturais: 18/20 verdes`**. `verdes()` soma 17 flags verdes na `MATRIZ` e 1 no `GLOBAL`. `total()` calcula `7 × 3 + 1 − 2`, descontando o contrato de parâmetro de `escala` e `chamado`, as duas famílias sem cadastro na declaração. Consultei os objetos do commit no repositório local cujo `main` aponta para esse hash. `app/core/contratos_estruturais.py:45`, `app/core/contratos_estruturais.py:55`, `app/core/contratos_estruturais.py:1038`, `app/core/contratos_estruturais.py:1049`, `app/core/contratos_estruturais.py:1058`, `app/core/contratos_estruturais.py:1067`, `app/core/configuracao_efeito.py:269`, `/home/ronald/saas-hasner/.git/refs/heads/main:1`.
-
-| Família | Um juiz por pergunta | Um escritor por entidade | Parâmetro consumido ou sem efeito |
-|---|---|---|---|
-| `batida` | Verde · `app/core/contratos_estruturais.py:381` | Verde · `app/core/contratos_estruturais.py:96` | Verde · `app/core/contratos_estruturais.py:288` |
-| `celula/precedencia` | Verde · `app/core/contratos_estruturais.py:168` | Verde · `app/core/contratos_estruturais.py:118` | Verde · `app/core/contratos_estruturais.py:282` |
-| `turno/marcos` | **Não verde** · `app/core/contratos_estruturais.py:229` | Verde · `app/core/contratos_estruturais.py:107` | Verde · `app/core/contratos_estruturais.py:296` |
-| `escala` | Verde · `app/core/contratos_estruturais.py:450` | Verde · `app/core/contratos_estruturais.py:144` | Fora do teto por falta de cadastro · `app/core/contratos_estruturais.py:336` |
-| `ausencia/ferias` | Verde · `app/core/contratos_estruturais.py:253` | Verde · `app/core/contratos_estruturais.py:133` | Verde · `app/core/contratos_estruturais.py:304` |
-| `chamado` | **Não verde** · `app/core/contratos_estruturais.py:265` e `app/core/contratos_estruturais.py:62` | Verde · `app/core/contratos_estruturais.py:504` | Fora do teto por falta de cadastro · `app/core/contratos_estruturais.py:330` |
-| `folha/export` | Verde · `app/core/contratos_estruturais.py:359` | Verde · `app/core/contratos_estruturais.py:156` | Verde · `app/core/contratos_estruturais.py:313` |
-
-**GLOBAL — verde.** `app/core/contratos_estruturais.py:83`.
-
-- **`turno/marcos × juiz`** tem a classe `JuizTurnoContratoTest` e `verde=False` explícito. Das duas exceções declaradas, `PENDENTES_TURNO = ()` e `DIVIDA_DIA_DA_BATIDA` contém **87 sítios**. O registro abaixo identifica todos eles pelas linhas de classe `J`, com um sítio por ordinal. `app/core/contratos_estruturais.py:225`, `app/ponto/tests/test_contract_juiz_turno.py:22`, `app/core/juizes.py:417`, `app/core/juizes.py:1400`, `app/ponto/tests/test_contract_no_batida_date.py:497`, `app/ponto/tests/test_contract_no_batida_date.py:506`.
-- **`chamado × juiz`** tem a classe `JuizChamadoContratoTest` e as duas exceções estão vazias: `JUIZES_POR_VARREDURA = ()` e `PENDENTES_CHAMADO = ()`. A declaração omite `verde`, então `C()` aplica `verde=False`. É esse valor que mantém a célula fora do numerador. `app/chamados/tests/test_contract_juiz_chamado.py:22`, `app/config/crons.py:2082`, `app/core/juizes.py:491`, `app/core/juizes.py:1402`, `app/core/contratos_estruturais.py:265`, `app/core/contratos_estruturais.py:62`.
-
-**Lista `DIVIDA_DIA_DA_BATIDA` por linha do registro.** Cada linha abaixo do índice aponta para o arquivo que contém as expressões e os ordinais. [app/ponto/tests/test_contract_no_batida_date.py:150](/home/ronald/codex_ws/dd003c450db035a9e4b2702a2f1fabb6533e7077/app/ponto/tests/test_contract_no_batida_date.py:150)
-
-- `153, 154, 155, 161, 162, 163, 166, 169, 170, 171, 172, 175, 178, 191` · `app/ponto/tests/test_contract_no_batida_date.py:153`
-- `194, 195, 196, 199, 202, 203, 207, 211, 214, 264, 265, 268, 269, 274, 280, 281, 287` · `app/ponto/tests/test_contract_no_batida_date.py:194`
-- `294, 298, 301, 311, 314, 317, 320, 321, 324, 331, 337, 341, 347, 348` · `app/ponto/tests/test_contract_no_batida_date.py:294`
-- `363, 364, 365, 366, 367, 368, 369, 370, 371, 374, 378, 381, 385, 389, 392, 395, 398, 401` · `app/ponto/tests/test_contract_no_batida_date.py:363`
-- `410, 414, 415, 416, 417, 420, 421, 425, 429, 430, 433, 435, 436, 465, 466` · `app/ponto/tests/test_contract_no_batida_date.py:410`
-
-**Diff do merge.** `git diff dd003c450^1 dd003c450 -- app/` deixou intactas todas as células e todas as listas de exceção referenciadas pela `MATRIZ`. O único hunk em `core/juizes.py` mudou o texto da pergunta ligada a `pode_executar_csf` no registro `JUIZES`. `app/core/contratos_estruturais.py:90`, `app/core/juizes.py:318`, `app/core/juizes.py:1399`.
-
-Em selos fora do placar, o merge **alterou listas**: `FORA` perdeu `_rec` no selo D2, e `PERMITIDO` ganhou `chamados/reconciliador.py` para o consumidor do outbox, com essa entrada descontada na verificação do teto anterior. `app/ponto/tests/test_dst_l2_jz1_rejeita_justificativa.py:421`, `app/ponto/tests/test_s4_ninguem_recalcula_para_ler.py:46`, `app/ponto/tests/test_s4_ninguem_recalcula_para_ler.py:148`.
-
-_10974 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10975 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
