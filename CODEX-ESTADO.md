@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 03:08** · publicado em **06/12/2026 03:07** (UTC-3)
+> Ultima resposta processada: **06/12/2026 03:13** · publicado em **06/12/2026 03:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 03:13 · sessao 1b6f73fc7c83 · BECO-FIO-FECHADO-CELULA-ABERTA · leitura · origem=Code
+
+RESUMO: vermelho | proximo: trocar os dois selos de contagem por selos de comportamento e completar o fixture OS6 no c80 | onde: app/ponto/tests/test_os6_turno_aberto_saida.py:494  
+leis lidas: L-002, L-007 e L-061 (`app/docs/LEIS.md:60`, `app/docs/LEIS.md:65`, `app/docs/LEIS.md:95`), L-092 (`app/docs/LEIS.md:125`), T4.2 (`SERIE_T.md:223`, `SERIE_T.md:227`), avais O66-CURA-0512-1945 e GRADE-E-O66-LEI-0512-2045 (`app/docs/PROMPTS.md:3550`, `app/docs/PROMPTS.md:3551`).
+
+**Dos dez vermelhos, 2 são (b), 8 são (c) e 0 demonstram (a).** Reproduzi os dez em memória. Os seis testes de efeito da dispensa passaram, e os oito de OS6 passaram após completar apenas o fixture em memória, com as asserções originais. A suíte inteira após a cura, o diff contra o pai de c79, o texto integral do aval `BECO-PERGUNTA-AO-T42-0612-0155` e o efeito em produção ficam [nao verificado]. `app/ponto/tests/test_ausencia_ata_dispensa.py:21` `app/ponto/tests/test_ausencia_ata_dispensa.py:50` `app/ponto/tests/test_os6_turno_aberto_saida.py:91`
+
+### Dispensa na ata
+
+A contagem antiga incluía duas montagens no ramo normal, uma para leitura durante o julgamento e outra para gravar. A cópia atual monta a ata com dispensa, entrega essa ata ao T4.2 e reaproveita suas lâmpadas na lavra. O ramo sem adesão monta sua própria ata com dispensa. L-002, L-007 e L-061 sustentam o contrato de uma mesma ata para leitura e lavra. O número de chamadas é detalhe da implementação. `app/chamados/tests/e4b_c12_base.json:24` `app/ponto/services/cartorio.py:1323` `app/ponto/services/cartorio.py:1459` `app/ponto/services/cartorio.py:1948` `app/docs/LEIS.md:60` `app/docs/LEIS.md:65` `app/docs/LEIS.md:95`
+
+| Vermelho | Classe | Cura mínima |
+|---|---|---|
+| `MORDE_o_cartorio_dispensa_nos_tres_lugares_em_que_monta_a_ata` | **(b)**. Conta três chamadas onde hoje há dois caminhos de montagem. `app/ponto/tests/test_ausencia_ata_dispensa.py:47` | Selar que a ausência integral aprovada produz lâmpada dispensada no ramo sem adesão e que, no ramo normal, as lâmpadas apresentadas ao T4.2 são as que a lavra recebe. `app/ponto/services/cartorio.py:1323` `app/ponto/services/cartorio.py:1461` `app/ponto/services/cartorio.py:1952` |
+| `MORDE_os_tres_lugares_passam_o_dia` | **(b)**. Cai na contagem antes de conferir `dia=`. As duas chamadas atuais passam o dia da grade. `app/ponto/tests/test_ausencia_ata_dispensa.py:79` `app/ponto/services/cartorio.py:1323` `app/ponto/services/cartorio.py:1461` | Selar, nos dois caminhos, que `dia['justificado']` chega à lâmpada lavrada como `dispensada='justificativa'`. Esse é o efeito exigido por ATA-NAO-DISPENSA-JUSTIFICADA e L-061. `app/ponto/tests/test_ausencia_ata_dispensa.py:74` `app/docs/BACKLOG.md:1686` `app/docs/LEIS.md:95` |
+
+### OS6
+
+A cura comum é **completar o fixture para executar o T4.2 real**. Nos oito casos reproduzi o mesmo `ImportError`: o leitor importa `INSUMO_DIA_SEM_TRABALHO`, ausente no módulo substituído pelo fixture. O receiver registra a exceção e a célula conserva a ata da varredura. O evento ainda existe porque o núcleo o emite ao fechar o turno. O cartório consulta a autoridade certa, com a ata desta lavra. A adaptação pendente que explica esses oito vermelhos está no fixture. `app/ponto/tests/test_os6_turno_aberto_saida.py:340` `app/ponto/tests/test_os6_turno_aberto_saida.py:494` `app/escala/services/leitor_celula.py:359` `app/ponto/signals.py:97` `app/ponto/nucleo.py:68` `app/ponto/services/cartorio.py:1459`
+
+| Vermelho | Classe | O que a cura do fixture recupera |
+|---|---|---|
+| `RED_42148_saida_religa_no_corte` | **(c)** | Elimina o `engolido` e permite que a saída lavrada acenda o marco que a religação exige. `app/ponto/tests/test_os6_turno_aberto_saida.py:624` `app/chamados/rejuncao.py:146` |
+| `RED_e2_falha_de_c7` | **(c)** | A pergunta chega a `pode_fechar`, onde a falha injetada testa rollback e nova tentativa. `app/ponto/tests/test_os6_turno_aberto_saida.py:557` `app/ponto/tests/test_os6_turno_aberto_saida.py:588` `app/chamados/reconciliador.py:723` |
+| `RED_e2_falha_de_carimbo` | **(c)** | A pergunta chega à escrita do carimbo, onde a falha injetada deve subir ao outbox. `app/ponto/tests/test_os6_turno_aberto_saida.py:181` `app/ponto/tests/test_os6_turno_aberto_saida.py:588` `app/chamados/reconciliador.py:700` |
+| `RED_e2_falha_python_do_c6` | **(c)** | A pergunta religada chega à leitura de C6 que o teste faz falhar. `app/ponto/tests/test_os6_turno_aberto_saida.py:559` `app/ponto/tests/test_os6_turno_aberto_saida.py:588` `app/chamados/reconciliador.py:801` |
+| `RED_e2_retem_setembro_entregue_e_processa_novembro` | **(c)** | Setembro é montado copiando a célula depois da batida. Com a lavra interrompida, a cópia sai `furo` e o seletor a exclui antes da retenção. Com a lavra, o controle volta a alcançar K6. `app/ponto/tests/test_os6_turno_aberto_saida.py:536` `app/ponto/tests/test_os6_turno_aberto_saida.py:547` `app/chamados/reconciliador.py:757` |
+| `RED_falha_da_fabrica` | **(c)** | O primeiro bloco volta a carimbar e fechar. A falha posterior da fábrica deixa o evento pendente e preserva esses atos. `app/ponto/tests/test_os6_turno_aberto_saida.py:578` `app/chamados/reconciliador.py:1531` |
+| `RED_k6_falha_no_insert_da_retencao` | **(c)** | O mesmo filtro de setembro interrompe o teste antes do INSERT. Com a célula lavrada, a injeção volta a testar que falha no INSERT impede a baixa. `app/ponto/tests/test_os6_turno_aberto_saida.py:423` `app/ponto/tests/test_os6_turno_aberto_saida.py:547` `app/ponto/tests/test_os6_turno_aberto_saida.py:585` `app/chamados/reconciliador.py:1582` |
+| `RED_outbox_reserva_evento_posterior` | **(c)** | A asserção da reserva do evento futuro já passa no anexo. A falha vem depois, no contador do receiver. Corrigir o fixture recupera a lavra e mantém a prova do corte temporal. `app/ponto/tests/test_os6_turno_aberto_saida.py:604` `app/ponto/tests/test_os6_turno_aberto_saida.py:624` `app/chamados/reconciliador.py:1513` |
+
+### Para o construtor c80
+
+1. Completar `SaidaDepoisDaVarreduraTest._conferir` com `data_admissao` anterior a setembro, a constante real `INSUMO_DIA_SEM_TRABALHO`, a exportação de `DISPENSA_POR_JUSTIFICATIVA` no cartório isolado e `status_do_delta` no módulo `escala.utils` do fixture. Confirmei **8/8** com essas quatro adaptações em memória, executando o leitor T4.2 e a graduação reais. `app/ponto/tests/test_os6_turno_aberto_saida.py:151` `app/ponto/tests/test_os6_turno_aberto_saida.py:282` `app/ponto/tests/test_os6_turno_aberto_saida.py:465` `app/ponto/tests/test_os6_turno_aberto_saida.py:494` `app/escala/services/leitor_celula.py:54` `app/escala/services/leitor_celula.py:80` `app/escala/services/leitor_celula.py:365`
+2. Substituir os dois selos de contagem pelos selos de comportamento acima. A mutação que omite a dispensa ou perde o dia da grade deve voltar a dar vermelho. `app/ponto/tests/test_ausencia_ata_dispensa.py:42` `app/ponto/tests/test_ausencia_ata_dispensa.py:74` `CLAUDE.md:22`
+3. Rodar os dois módulos e os controles O66 de competência fechada, reativação e D5. Depois, rodar a inteira no hash de c80. A consulta ao T4.2 e a guarda recortada de O66 ficam nos sítios atuais. `app/chamados/tests/test_o66_classe_c_memoria.py:240` `app/chamados/tests/test_o66_classe_c_memoria.py:291` `app/chamados/tests/test_o66_classe_c_memoria.py:319` `app/ponto/services/cartorio.py:1170` `app/ponto/services/cartorio.py:1465` `app/ponto/services/cartorio.py:2169`
 
 ## 06/12 03:08 · sessao b562f609b424 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
 
@@ -423,12 +460,4 @@ O `r.md` segue no corpo desta resposta para respeitar o perímetro de dois arqui
 LEI-AKITA: origem=app/ponto/services/flip_auto.py, testemunha=chamados/models.py::q_validada_pelo_ato (face SQL de DecisaoPergunta), RED=app/chamados/tests/test_e4c_f8_sem_banco.py::F8SemBanco.test_RED_fila_de_recusas_recorta_validacao_e_devolucao_no_agora, quem-mais-le=fila_flip e avaliar_fila (flip_automatico.py e ponto/views.py), signals.py apos gravacao, juizes novos=0, padrao=Clock Injection
 ```
 
-## 06/12 02:07 · sessao 8dac44b5cfa7 · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · construtor · origem=Code
-
-A c4 está na cópia. `_data_do_turno` atribui a saída das **07:00** à noite anterior, e o juiz responde **sem turno vivo às 23:30**. O teste falhou no HEAD pelo motivo esperado e passou na c4 com dublês em memória. O mutante `<=` → `<` voltou a derrubar os casos de 07:00 e 05:30. [ponto/turnos.py:309](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/ponto/turnos.py:309) · [RED e mutantes](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:4) [nao verificado]
-
-Os cinco leitores e a TV consultam o juiz em lote. O selo exige os IDs corretos, exclui o desligado e compara a contagem SQL com 1 e 4 abertas de 30 h. Os mutantes recolocam a janela local de 24 h, a consulta por pessoa ou o desligado no lote. Os dois wrappers foram removidos, e restaurar qualquer um deles fez o selo falhar em memória. No situacional, o caso sem escala cobre o montador. A rota mantém o recorte operacional que exige escala vigente. [Censo e recortes](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:32)
-
-O comando exato para gerar `red_c4` na árvore **HEAD + teste das 07:00** está no [r.md:10](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:10). O relatório também registra a decisão de cadastro que falta para os níveis de 8 h e 13 h, a sonda de leitura e a mensagem `LEI-AKITA`. **Log do runner, contagem SQL e impacto em PROD [nao verificado].** [r.md:48](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:48) [nao verificado]
-
-_10840 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10841 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
