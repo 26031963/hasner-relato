@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 14:24** · publicado em **06/12/2026 14:29** (UTC-3)
+> Ultima resposta processada: **06/12/2026 14:34** · publicado em **06/12/2026 14:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 14:34 · sessao 1b76e90670c5 · FERIADO-L097-HERANCA-D1 · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: fechar o DIFF por dono da comp 10 e registrar o aviso DP cabível | onde: app/docs/BACKLOG.md:2298, app/docs/RELATO.md:430, app/docs/RELATO.md:435
+leis lidas: HERANCA-PELO-CINCO, CINCO item 1, RAMO2-LEI-A e GUARDA-10-B (app/docs/PROMPTS.md:3579,3462,3401,2967), L-085, L-092, L-097, L-099 e L-113 (app/docs/LEIS.md:117,125,115,122,155–156), DINHEIRO 1–2 (.claude/skills/dinheiro-e-exportacao/SKILL.md:15–39).
+
+**1. Os dois xfail históricos.** O RELATO identifica os dois pelo nome. Na árvore fornecida, ambos têm cobertura por testes normais. (app/docs/RELATO.md:2953, app/ponto/tests/test_feriado_um_juiz_porta.py:1253–1257,1280–1283)
+
+- `test_regra_c2_dois_turnos_feriado_em_D1_paga_o_feriado_6x1` foi substituído por `test_RED_c2_feriado_em_D1_herda_a_folga_comum_de_D_com_vao_de_5h`. Exige **zero HE100-feriado** e duas pendências de 240 min, ambas em D. (app/docs/RELATO.md:15,2953, app/ponto/tests/test_feriado_um_juiz_porta.py:1253–1257)
+- `test_regra_c2_troca_12x36_para_6x1_feriado_em_D1_paga_o_feriado_6x1` perdeu o `expectedFailure` e exige **4 h de HE100-feriado** na troca em que o par de D+1 fica na fatia do vínculo 6x1. (app/docs/RELATO.md:2953, app/ponto/tests/test_feriado_um_juiz_porta.py:1226–1237,1280–1283)
+
+O `certifica_c1` está registrado como **verde em `db1a660ae`**, e os dois módulos são idênticos aos da árvore fornecida, `280ba174`. Execução no próprio `280ba174` e confirmação de que ele é o HEAD vivo do `main` [nao verificado]. (app/docs/RELATO.md:448,459, app/ponto/tests/test_feriado_um_juiz_porta.py:1253,1281, app/ponto/tests/test_ramo2_heranca_vao.py:123)
+
+**2. Comp 11/2026 J.A.** A lista publicada tem **uma linha**. Os PKs 297 e 922 são reflexo DSR de RAMO2, e 82 e 215 também são RAMO2-ESTRUTURA. A conferência direta dos logs brutos ficou [nao verificado]. (app/docs/RELATO.md:430,435)
+
+| Empresa | PK | Rubrica | Delta | Jornada |
+|---|---:|---|---:|---|
+| 2 | 174 | HE100-feriado | **−62,675 min** | D 14/11, D+1 15/11, `d_folga=0`. (app/docs/RELATO.md:430) |
+
+**3. Comp 10/2026.** A atribuição colhida identifica o PK **297 / reflexo DSR** como **RAMO2-ESTRUTURA**. Os 15 PKs de HE100-feriado vieram de **gravado × motor atual**. Zero de linhas próprias no `delta_c4` completo [nao verificado]. (app/docs/RELATO.md:435–436,448,1006)
+
+A guarda contém só **09/2026**. A comp 10 saiu pela GUARDA-10-B e foi classificada como **paga à mão, sem TXT**. Havendo impacto desta obra, o rito pede **DIFF publicado antes do ato de frota** e aviso ao DP com **pago à mão e devido recalculado**. Há registros de DIFF/lista da GUARDA-10-B e de aviso do RAMO2. DIFF e aviso próprios desta obra [nao verificado]. (app/ponto/services/fechamento.py:38–52, app/docs/PROMPTS.md:2967, app/docs/LEIS.md:155–156, app/docs/RELATO.md:430,3328,20425)
+
+**4. Para marcar FECHADA.**
+
+1. Vincular o verde de `db1a660ae` aos dois testes normais e à lista J.A. já publicada no RELATO. O pré-requisito FERIADO-L097-MOTOR consta como **NO AR**, e a herança já pousou pelo RAMO2 em `54f9b267e`. (app/docs/RELATO.md:430,448, app/docs/BACKLOG.md:2297–2298,2315)
+2. Conferir a atribuição da comp 10 nos artefatos já gerados e publicar o DIFF próprio. Se der zero, registrar o zero. Se houver impacto, registrar os dois valores para o DP. Com os comprovantes, marcar a linha **FECHADA**. (app/docs/BACKLOG.md:2298, app/docs/RELATO.md:435–436, app/docs/LEIS.md:155–156)
+3. **`!`** O fechamento documental dispensa novo aval de dinheiro. Qualquer ato que toque exportada está vedado pelo aval desta obra e teria de voltar ao Ronald. A ausência da comp 10 na guarda, por si só, não autoriza mexer no gravado pago. (app/docs/PROMPTS.md:3579, app/ponto/services/fechamento.py:38–52, .claude/skills/dinheiro-e-exportacao/SKILL.md:18–39)
+
+## 06/12 14:32 · sessao 636a570f710a · CADEIA-DO-CONTRATO-20 · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: passo 1, TIPO-NA-FONTE item 3, depois do pouso da E4B | onde: app/docs/BACKLOG.md:2082  
+leis lidas: LEI-AKITA 1, 2, 5, 7, 8 e 13 (`CLAUDE.md:11`, `:14`, `:22`, `:26`, `:29`, `:39`), INSTANTE-NA-FONTE e CORTE-TIPO-SOMA (`app/docs/PROMPTS.md:2184`, `:2929`), DEPENDENCIA-PUXA e DOSSIE-ANTES-DO-CONSTRUTOR (`.claude/skills/fila-e-dossie/SKILL.md:32`, `:35`), arquivo em comum = série (`app/docs/PROMPTS.md:3582`).
+
+**1. No ar e próximo passo.** No `main` `bb2883088`, **0 dos 4 passos estão NO AR**. O item 1 da obra `TIPO-NA-FONTE`, que é a ferramenta, pousou. O item 3, que é o **passo 1 da cadeia**, segue sem o acessor tipado. `RAZAO-DA-SOBRA` pousou em `c45e9d33a` e grava ocorrências com instante, mas a ata ainda grava `orfas` e `n_orfas` pela forma antiga. O passo 2 exige o passo 1 no ar, o LASTRO ainda está aberto e a célula segue vermelha. `app/docs/BACKLOG.md:2081`, `:2082`, `:2219`; `app/docs/RELATO.md:5711`, `:590`; `app/escala/orfa_classe.py:105`; `app/ponto/services/cartorio.py:769`, `:799`; `app/core/contratos_estruturais.py:265`.
+
+A trava do **passo 1** é de sequência por arquivo em comum com **`E4B-SCA-25-COBRANCA-INDEVIDA`**. O aval coloca E4B primeiro e a CADEIA em segundo, com execução em série quando há arquivo comum. O `APROVA` da c46 caducou com a mudança da árvore de merge. A antiga dependência `A-TELA-DO-DIA-LE-UM-JUIZ` já pousou. O corte `TIPO-SOMA` e a medição do legado resolveram as questões de lei registradas para o item 3. A trava identificada é o pouso da E4B, sem lei pendente ou `!` identificado para o passo. `app/docs/BACKLOG.md:9`, `:1983`, `:2094`; `app/docs/PROMPTS.md:3582`, `:2929`; `app/docs/RELATO.md:427`, `:439`, `:3442`, `:3449`.
+
+**2. As duas vermelhas do 18/20.** O gerador do HANDOFF lê R6, que traz 18/20. A conferência pela fonte usa `MATRIZ`, `verdes()` e `total()`. O `HANDOFF-SESSAO.md` versionado no snapshot é de 03/12 e ainda mostra 19/20. `bin/handoff_sessao.sh:221`, `:224`; `app/core/placar_estrutural.py:443`; `app/core/contratos_estruturais.py:1041`, `:1056`; `app/docs/HANDOFF-SESSAO.md:3`, `:34`.
+
+| Célula vermelha | Fonte e dona no BACKLOG |
+|---|---|
+| `turno/marcos × um juiz por pergunta` | `verde=False` e `DIVIDA_DIA_DA_BATIDA` mantêm a célula vermelha. Dona: **`DIA-DA-BATIDA-JUIZ-UNICO`**. `app/core/contratos_estruturais.py:225`; `app/ponto/tests/test_contract_no_batida_date.py:506`, `:632`; `app/docs/BACKLOG.md:1909`. |
+| `chamado × um juiz por pergunta` | A entrada usa o `verde=False` padrão de `C`. Dona: **`CADEIA-DO-CONTRATO-20`**, com o verde condicionado ao pouso de **`LASTRO-FAIXA-SEM-DEFAULT`**. `app/core/contratos_estruturais.py:62`, `:265`; `app/docs/BACKLOG.md:2082`, `:2219`; `app/docs/PROMPTS.md:2872`. |
+
+**3. DEPENDENCIA-PUXA.** Para liberar a construção, a obra à frente é **`E4B-SCA-25-COBRANCA-INDEVIDA`**, já em voo e **com dossiê** em `logs/E4B-SCA-25-COBRANCA-INDEVIDA/DOSSIE/r.md:1`. Dentro da CADEIA, a entrega a puxar é **`TIPO-NA-FONTE` item 3**. A conferência local encontrou as pastas de retomada citadas no RELATO e constatou que `logs/TIPO-NA-FONTE/DOSSIE/` está ausente. `.claude/skills/fila-e-dossie/SKILL.md:32`, `:35`; `app/docs/BACKLOG.md:9`, `:2081`, `:2082`; `app/docs/RELATO.md:3446`, `:439`.
+
+**4. Arquivos em comum.** Cruzei os 23 arquivos da última cópia registrada do TIPO, `12e424d5f`, com os deltas das voltas em voo. O perímetro do passo 1 refeito sobre o `main` atual fica **[nao verificado]**. `app/docs/RELATO.md:5711`.
+
+| Obra em voo | Interseção com o passo 1 |
+|---|---|
+| `E4B-SCA-25-COBRANCA-INDEVIDA` | **4** — `app/chamados/juizes.py`, `app/core/tests/test_medida_turno_do_par.py`, `app/ponto/portas/celula.py`, `app/ponto/services/cartorio.py`. `app/docs/RELATO.md:439`, `:451`, `:5711`. |
+| `CURA-DE-FASE-NO-OP-APOS-FALHA` | **0** na fatia 1. `app/docs/RELATO.md:438`; `logs/CURA-DE-FASE-NO-OP-APOS-FALHA/construtor_c1/r.md:4`. |
+| `HOLERITE-ZIP-MATRICULA` | **0** no delta próprio do comboio. `app/docs/RELATO.md:428`; `logs/HOLERITE-ZIP-MATRICULA/final/laudo_c3.md:12`. |
+| `E4C-F8-FILA-POS-POUSO` | **0** no delta próprio do comboio. `app/docs/RELATO.md:428`; `logs/E4C-F8-FILA-POS-POUSO/final/laudo_c25.md:6`. |
+| `FERIADO-L097-HERANCA-D1` | **0** no recorte em voo de prova e frota. A herança já está no `main` pela RAMO2. `app/docs/RELATO.md:435`, `:453`, `:466`. |
+
+Na **base histórica do passo 3** (`f3ebd821b`), o cruzamento com a E4B também dá **4** — `app/core/tests/test_medida_turno_do_par.py`, `app/ponto/services/ausencia.py`, `app/ponto/services/cartorio.py`, `app/ponto/services/fechamento.py`. A interseção da base refeita fica **[nao verificado]**. `app/docs/RELATO.md:439`, `:5643`; `app/docs/BACKLOG.md:2082`.
+
+## 06/12 14:32 · sessao edc6ec32c27f · - · - · origem=Ronald (tmux)
+
+**Interseções do passo 1.** Comparei o diff da última cópia registrada de TIPO-NA-FONTE item 3, `12e424d5f`, com os diffs das voltas em voo. A interseção da implementação refeita fica [nao verificado]. [RELATO.md:5711](/home/ronald/codex_ws/bb2883088f2dcb20d4b4804b8c28a720aa720964/app/docs/RELATO.md:5711)
+
+- **E4B-SCA-25-COBRANCA-INDEVIDA c46**, `03a32a4b2`: `app/chamados/juizes.py`, `app/core/tests/test_medida_turno_do_par.py`, `app/ponto/portas/celula.py` e `app/ponto/services/cartorio.py`. [RELATO.md:427](/home/ronald/codex_ws/bb2883088f2dcb20d4b4804b8c28a720aa720964/app/docs/RELATO.md:427)
+- **CURA-DE-FASE-NO-OP-APOS-FALHA**, fatia 1 `b13b9d188`: zero em comum de três arquivos tocados. [r.md:4](/home/ronald/saas-hasner/logs/CURA-DE-FASE-NO-OP-APOS-FALHA/construtor_c1/r.md:4)
+- **HOLERITE-ZIP-MATRICULA** e **E4C-F8-FILA-POS-POUSO**: zero em comum nos diffs de pouso `7383d9244..9441853e1` e `9441853e1..8d0c53435`. [laudo_c3.md:12](/home/ronald/saas-hasner/logs/HOLERITE-ZIP-MATRICULA/final/laudo_c3.md:12), [laudo_c25.md:6](/home/ronald/saas-hasner/logs/E4C-F8-FILA-POS-POUSO/final/laudo_c25.md:6)
+- **FERIADO-L097-HERANCA-D1**: zero em comum no recorte de prova e frota em voo. A implementação já está no main pelo RAMO2, `54f9b267e`. [RELATO.md:453](/home/ronald/codex_ws/bb2883088f2dcb20d4b4804b8c28a720aa720964/app/docs/RELATO.md:453), [r.md:14](/home/ronald/saas-hasner/logs/FERIADO-L097-HERANCA-D1/resto_c1/r.md:14)
+
+O pré-requisito da ordem atual é E4B, que tem [DOSSIE/r.md:1](/home/ronald/saas-hasner/logs/E4B-SCA-25-COBRANCA-INDEVIDA/DOSSIE/r.md:1). A cópia histórica do passo 3 LASTRO, `f3ebd821b`, cruza a E4B em `app/core/tests/test_medida_turno_do_par.py`, `app/ponto/services/ausencia.py`, `app/ponto/services/cartorio.py` e `app/ponto/services/fechamento.py`. A base refeita fica [nao verificado]. [PROMPTS.md:3582](/home/ronald/codex_ws/bb2883088f2dcb20d4b4804b8c28a720aa720964/app/docs/PROMPTS.md:3582), [RELATO.md:5643](/home/ronald/codex_ws/bb2883088f2dcb20d4b4804b8c28a720aa720964/app/docs/RELATO.md:5643)
 
 ## 06/12 14:24 · sessao ae77fc1468f2 · FILA-QUE-ANDA-0612-1420 · leitura · origem=Code
 
@@ -839,57 +908,4 @@ python3 -I -B bin/disjuntor.py --digest-guardado "$arvore_recomposta" "$pouso_in
 - **Sombra.** Nenhuma contradição encontrada. `SOMBRA-DIVERGE-1-0612-0200` veda `--sem-sombra` sem palavra do Ronald, e `SOLTA-POS-JANELA-0612-0900` exige `--conferir` verde em cada pouso. O carimbo tem `OK`, `diverge=0`, `erros=0`. Nesta sessão, `--conferir` retornou 1 porque o acesso ao socket do Docker foi negado. **Verde do portão na hora do pouso: [nao verificado].** `app/docs/PROMPTS.md:3568` · `app/docs/PROMPTS.md:3569` · `.sombra_stamp:9` · `.sombra_stamp:14` · `.sombra_stamp:17` · `bin/sombra.sh:542` · `bin/sombra.sh:561`
 - **APROVA-DIFF para `bin/`.** Nenhuma contradição encontrada. Os quatro caminhos de `bin/` da INV acionam o portão e o recibo c20 bate com o digest medido. `logs/INVENTARIO-GERADOR/final/laudo_c20.md:2` · `.claude/skills/codex-e-agentes/SKILL.md:28` · `bin/disjuntor.py:2313`
 
-## 06/12 13:05 · sessao 75160dd712df · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-RESUMO: bloqueia 73 | proximo: Code rodar a suite com as dependências, conferir os RED e mutantes e encaminhar ao opus verificador | onde: app/r.md:22  
-leis lidas: LEI-AKITA, cláusula pétrea, L-020, L-099, L-113, L-123, L-124, L-126, L-128, RED-CERTO e cortes E4B. [Referências em r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-123358/app/r.md:2)
-
-- **C7.** Os dois casos falhavam no import de `anexar_nota_de_lastro`. Corrigi esse dublê e o retorno de `dias_encerrados(motivos=True)`, que introduzia `enc:0` nas impressões. Os quatro testes passaram com as asserções intactas. Remover o horizonte da v5 ou a condição de fato novo produziu zero lavras nos casos respectivos. Suprimir `razoes_orfas` também derrubou a asserção da ata. [Dublês e asserções](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-123358/app/ponto/tests/test_c7_razao_sobra_sem_banco.py:117) · [Resultados dos mutantes](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-123358/app/r.md:8) [nao verificado]
-- **S4.** A chamada é o **escritor** do recálculo mensal solicitado pelo outbox. Declarei o evento e seu motivo no censo, preservando o teto de 12 para os demais sítios. O selo acusava `chamados/reconciliador.py:1648` fora do censo. Os três testes passaram com um dublê em memória de `SimpleTestCase`. Remover a entrada reproduziu a falha, e um leitor sintético também foi rejeitado. [Consumidor](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-123358/app/chamados/reconciliador.py:1648) · [Gravação mensal](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-123358/app/ponto/services/fechamento.py:1368) · [Censo e mutantes](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-123358/app/r.md:10)
-
-Na varredura nativa, **24 de 97 módulos passaram e 73 tiveram erros de importação**. O relatório lista os módulos e os pontos de falha, incluindo Django e `freezegun`. Suite completa, banco e efeito em produção **[nao verificado]**. [Varredura em r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-123358/app/r.md:20) [nao verificado]
-
-## 06/12 13:04 · sessao 51b13facd3ec · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code rodar o recorte Django e a inteira c10, conferir RED e mutantes, depois encaminhar ao opus | onde: app/manage.py:11  
-leis lidas: LEI-AKITA (CLAUDE.md:8), L-025, L-026, L-085 e L-126 (app/docs/LEIS.md:76, :77, :117, :147), RED-CERTO e avais do construtor (app/docs/PROMPTS.md:3225, :3258, :3265).
-
-**Rescisão.** As duas falhas eram regressões de comportamento. Os símbolos observados pelos testes continuavam no caminho, mas a guarda de presença da c9 retornava antes deles para a fixture desligada. `folha_manda` agora pede `para_apuracao=True` ao mesmo juiz e repassa o dia civil recebido. A consulta de presença continua vetando desligados, e o pareador continua recebendo as marcas pela porta `batidas_apuraveis`. `app/folha/tests/test_rescisao.py:40`, `app/ponto/turnos.py:2259`, `app/ponto/turnos.py:2343`, `app/relatorios/cartao_pela_celula.py:450`.
-
-**RED e mutantes.** Executei os corpos dos dois testes com adaptadores locais para Django, ORM e a carga do espelho. Antes da cura, reproduziram `_turno_aberto_calc` chamado zero vezes e `False is not true`. Depois, ambos passaram com as asserções originais. Reaplicar a guarda de desligamento à apuração derrubou os dois. Trocar `hoje` por `agora.date()` derrubou o primeiro com `07/10` em vez de `06/10`. Ler `Batida.objects` diretamente derrubou o segundo com duas marcas em vez de uma. `app/folha/tests/test_rescisao.py:430`, `app/folha/tests/test_rescisao.py:431`, `app/folha/tests/test_rescisao.py:780`, `app/folha/tests/test_rescisao.py:782`.
-
-**Diagrama.** Regenerei `ARQUITETURA.mmd` e `MAPA.md` pela função que o selo chama. Os 21 testes do selo passaram com o adaptador local. Nenhuma aresta mudou. O nó `tela` passou de 109 para 108 pendentes e a pergunta de turno vivo, de 9 para 8. A c9 passou a importar `turnos_abertos_de` nos leitores de presença, e o gerador refletiu a redução no contador. `app/core/tests/test_selo_diagrama_do_codigo.py:29`, `app/core/tests/test_selo_diagrama_do_codigo.py:98`, `app/docs/ARQUITETURA.mmd:360`, `app/docs/MAPA.md:222`, `app/core/views.py:119`, `app/ponto/views.py:385`.
-
-**Varredura.** Zero falhas nos três testes de período de rescisão e nos 25 testes de ponto executados localmente. O recorte Django parou antes da coleta por falta de `django.core`. As demais falhas e o resultado da inteira c10 ficam **[nao verificado]**. `app/folha/tests/test_rescisao_periodo.py:10`, `app/manage.py:11`. [Relato completo](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-125438/app/r.md)
-
-## 06/12 13:02 · sessao 0a1fa7db6209 · NASCE-EM-ENTREGUE · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: encaminhar NASCE-EM-ENTREGUE à fila própria fora da cerca | onde: app/docs/BACKLOG.md:2837  
-leis lidas: L-113 (app/docs/LEIS.md:155) e L-113 x DINHEIRO 2 (app/docs/LEIS.md:156)
-
-**Sim. `com_guarda + exportada_sem_guarda = 11 + 21 = 32 > 0`.** O grupo `usuarios` concentra **20 dos 32 casos (62,5%)**, com 7 `com_guarda` e 13 `exportada_sem_guarda`. `sistema:vigia_de_hora` responde pelos outros 12 e tem o maior total geral, 8.751. `sonda/anexos:4–14`
-
-Na cópia, a regra da **fila própria fora da cerca** está no [BACKLOG.md:2837](/home/ronald/codex_ws/55093e3de25cf775d8037c56c558408aeb2a8a81/app/docs/BACKLOG.md:2837) e no [RELATO.md:5931](/home/ronald/codex_ws/55093e3de25cf775d8037c56c558408aeb2a8a81/app/docs/RELATO.md:5931). A linha 2836 é de `C6-PROJECAO-X-QVIVAS-ATO`. `app/docs/BACKLOG.md:2836`
-
-As referências `sonda/anexos` apontam para o bloco fornecido, com o cabeçalho `sonda_leitura` na linha 1.
-
-| Emissor | `com_guarda` | `exportada_sem_guarda` | `aberta` | Total | Fonte |
-|---|---:|---:|---:|---:|---|
-| `sistema:censo_fase_12x36` | 0 | 0 | 24 | 24 | `sonda/anexos:4` |
-| `sistema:consumir_eventos_celula` | 0 | 0 | 26 | 26 | `sonda/anexos:5` |
-| `sistema:detectar_ausencias` | 0 | 0 | 2 | 2 | `sonda/anexos:6` |
-| `sistema:disparar_perguntas_competencia` | 0 | 0 | 5 | 5 | `sonda/anexos:7` |
-| `sistema:lavrar_foto_folgas` | 0 | 0 | 2 | 2 | `sonda/anexos:8` |
-| `sistema:marcar_foto_ausente_retro` | 0 | 0 | 102 | 102 | `sonda/anexos:9` |
-| `sistema:processar_alertas_avancados` | 0 | 0 | 2 | 2 | `sonda/anexos:10` |
-| `sistema:processar_alertas_turno` | 0 | 0 | 631 | 631 | `sonda/anexos:11` |
-| `sistema:processar_cartorio` | 0 | 0 | 363 | 363 | `sonda/anexos:12` |
-| `sistema:vigia_de_hora` | 4 | 8 | 8.739 | 8.751 | `sonda/anexos:13` |
-| `usuarios` | 7 | 13 | 3.006 | 3.026 | `sonda/anexos:14` |
-| **Total** | **11** | **21** | **12.902** | **12.934** | `sonda/anexos:4–14` |
-
-**Controle do stderr.** `trilhas_excluidas {'conversa': 1}`, uma trilha excluída da matriz. O trecho fornecido termina nesse controle, sem linha de erro. `sonda/anexos:3–15`
-
-Outros contadores, o código de saída e a correspondência entre o script executado e o texto do dossiê ficam [nao verificado].
-
-_10937 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10940 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
