@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 19:12** · publicado em **06/12/2026 19:12** (UTC-3)
+> Ultima resposta processada: **06/12/2026 19:16** · publicado em **06/12/2026 19:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 19:16 · sessao 39340f26ee74 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
+
+Implementei as quatro curas do E6. Os quatro casos falharam no HEAD pela regra esperada. Com a cura, passaram no recorte local de 85 testes. Cada mutante fez falhar somente o caso da sua classe. [RED no HEAD](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/evid_red_oraculo.txt:54) · [Mutantes e recorte verde](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/evid_mutantes_oraculo.txt:26) [nao verificado]
+
+- **Madrugada.** A chave civil da primeira batida devolveu os 408,85 min a 01/10. A regra os atribui a 30/09. [M1](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/evid_mutantes_oraculo.txt:28)
+- **Pareamento.** Desligar a borda L-115 e usar a penúltima marca no turno ímpar devolveu 262 min. A saída das 21:00 indicada pela ata dá 502 min. [M2](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/evid_mutantes_oraculo.txt:54)
+- **Corte por vão.** Reaplicar o corte por sequência dentro do turno julgado devolveu 300 min. O turno declarado dá 810 min. [M3](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/evid_mutantes_oraculo.txt:74)
+- **Pausa cadastrada.** Descontar a pausa abaixo do piso e ignorar a janela fixa devolveu 591,42 min. A L-032 dá 546 min. [M4](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/evid_mutantes_oraculo.txt:94)
+
+O CSV conserva as 13 colunas na mesma ordem, a tabela por dono e a fórmula da `SOMA`. O relato registra os leitores diretos, o REMEDE c11/c12 conforme o anexo e a pergunta sobre a série histórica do R1. O impacto em frota está [nao verificado]. [Relato e censo](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:17) · [Mensagem da obra](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/msg_oraculo.txt:1)
+
+O recorte local usou adaptadores em memória porque o import nativo do Django falhou. O caso de col600 usa papéis sintéticos para as duas primeiras marcas, cujos papéis originais estão [nao verificado]. A certificação fica com o Code e o opus. [Montagem do caso](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:7) · [Limite da verificação](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:15)
+
+## 06/12 19:16 · sessao 8e3846311345 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+Apliquei as sete regras nos 14 sítios da C.1, usando os juízes existentes. O diff ficou na cópia, sem commit. Os 14 casos falharam por asserção no HEAD (`rc=1`) e passaram com a cura (`rc=0`). As duas catracas de fonte também passaram. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:5) [nao verificado]
+
+**Mutantes executados em memória** — cada um retornou `rc=1`, sem erro de execução. [Vereditos](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:24)
+
+1. **M1** devolveu o dia civil para a tentativa inédita. Falharam sete casos.
+2. **M2** voltou a escolher a competência pelo instante quando faltava âncora. Falhou um caso.
+3. **M3** voltou a agrupar a jornada observada pelos marcos da régua em teste. Falhou um caso. [nao verificado]
+4. **M4** restaurou as batidas cruas e os limites civis da competência. Falharam os dois casos de borda.
+5. **M5** voltou a alimentar a abertura intermitente com a lista que inclui retratadas. Falhou um caso.
+6. **M6** voltou a aceitar o texto de `pendentes` como âncora para retratação. Falhou um caso.
+7. **M7** voltou a calcular o prazo de “parou no meio” pela data física da última marca. Falhou um caso.
+
+Os predicados de contagem dos itens 2 e 6 estão no relatório. Volume em produção e suíte Django/ORM ficam **[nao verificado]**. A certificação cabe ao Code e ao opus verificador. [Predicados](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:57) · [Verificações da cópia](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:64) [nao verificado]
 
 ## 06/12 19:12 · sessao aa95e589e04a · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
 
@@ -817,40 +846,4 @@ for amostra in range(1, 6):
 PY
 ```
 
-## 06/12 18:12 · sessao 45b5e0af1c13 · UI-RESCISAO · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: localizar o anexo sonda_txt.py | onde: app/folha/export.py:247
-
-`python3 -B sonda_txt.py` retornou `[Errno 2] No such file or directory`. A saída raspada informa zero em `linhas_com_codigo` para os cinco FMs. O critério aplicado pela sonda e a presença de cada matrícula no TXT vigente ficam [nao verificado]. [nao verificado]
-
-| FM | `codigo_dominio` | Exportação | Linhas no TXT | `linhas_com_codigo` informado | Presença, linhas, rubricas e valores |
-|---:|---:|---:|---:|---:|---|
-| 2782 | `273` | 14 | 15 | 0 | [nao verificado] |
-| 2790 | `386` | 14 | 15 | 0 | [nao verificado] |
-| 3321 | `396` | 14 | 15 | 0 | [nao verificado] |
-| 3830 | `1532` | 19 | 261 | 0 | [nao verificado] |
-| 4957 | `336` | 25 | 9 | 0 | [nao verificado] |
-
-O layout exige igualdade do campo inteiro `linha[2:12]` com `codigo_dominio.strip().zfill(10)` em um registro `10` de 43 caracteres. Uma busca pelo código curto na linha inteira pode casar por acaso com a competência, a rubrica ou o valor. A rubrica fica em `linha[18:22]` e o valor bruto em `linha[24:33]`, em dias inteiros ou centésimos conforme o tipo da rubrica. O registro `11` traz apenas a data vinculada ao lançamento de falta. [app/folha/export.py:834](/home/ronald/codex_ws/676e5b7efe4be624375422df7d1a265fac629412/app/folha/export.py:834) · [app/folha/export.py:247](/home/ronald/codex_ws/676e5b7efe4be624375422df7d1a265fac629412/app/folha/export.py:247) · [app/folha/export.py:34](/home/ronald/codex_ws/676e5b7efe4be624375422df7d1a265fac629412/app/folha/export.py:34) · [app/folha/export.py:215](/home/ronald/codex_ws/676e5b7efe4be624375422df7d1a265fac629412/app/folha/export.py:215)
-
-Uma igualdade nesse campo comprovaria a presença da matrícula no arquivo. O registro `10` não carrega o ID do FM. A importação efetiva no Domínio fica [nao verificado]. [app/folha/export.py:34](/home/ronald/codex_ws/676e5b7efe4be624375422df7d1a265fac629412/app/folha/export.py:34)
-
-## 06/12 18:10 · sessao de71257c0699 · UI-RESCISAO · sonda · origem=Code
-
-RESUMO: achado 5 | proximo: conferir as matrículas no TXT vigente | onde: app/docs/RELATO.md:590
-
-A reexecução local ficou bloqueada na localização de `sonda_envelope.py` com `No such file or directory`. Faltaram o arquivo da sonda e o acesso à base para uma nova leitura [nao verificado]. O envelope abaixo usa a saída raspada fornecida.
-
-| FM / colaborador | Empresa / competência | Admissão → demissão | Gravado no FM, em horas | `ExportacaoDominio` / CPF no TXT vigente | DINHEIRO |
-|---|---|---|---|---|---|
-| 2782 / col35 | 4 / 07/2026 | 13/02/2023 → 14/06/2026 | Trabalhadas 0,00 · intra indenizada 0,00 · banco 0,00 | Sim, IDs 12, 13, 14. Vigente 14, 15 linhas. `cpf_no_txt=False` | **DINHEIRO 1 / L-113**, exportada sem linha na GUARDA |
-| 2790 / col47 | 4 / 07/2026 | 23/09/2025 → 15/06/2026 | Trabalhadas 0,00 · intra indenizada 0,00 · banco 0,00 | Sim, IDs 12, 13, 14. Vigente 14, 15 linhas. `cpf_no_txt=False` | **DINHEIRO 1 / L-113**, exportada sem linha na GUARDA |
-| 3321 / col510 | 4 / 07/2026 | 27/04/2026 → 06/02/2026, demissão anterior à admissão | Trabalhadas 7,00 · intra indenizada 0,00 · banco −177,80 | Sim, IDs 12, 13, 14. Vigente 14, 15 linhas. `cpf_no_txt=False` | **DINHEIRO 1 / L-113**, exportada sem linha na GUARDA |
-| 3830 / col393 | 2 / 08/2026 | 15/09/2025 → 13/05/2026 | Trabalhadas 0,00 · intra indenizada 0,00 · banco 0,00 | Sim, IDs 18, 19. Vigente 19, 261 linhas. `cpf_no_txt=False` | **DINHEIRO 1 / L-113**, exportada sem linha na GUARDA |
-| 4957 / col41 | 4 / 09/2026 | 01/02/2024 → 12/11/2023, demissão anterior à admissão | Trabalhadas 12,73 · intra indenizada 1,00 · banco −177,94 | Sim, IDs 22, 25. O 22 foi invalidado. Vigente 25, 9 linhas. `cpf_no_txt=False` | **GUARDA / DINHEIRO 2** |
-
-- **Fechamento e vigência.** Os cinco FMs estão `aprovado`. Nos cinco, estão zeradas as horas noturnas, extras totais e suas cinco subdivisões, folga trabalhada, atraso, saída antecipada, falta e reflexo DSR. A sonda anterior registrou os cinco fora do universo da competência. O corte exato de cada empresa [nao verificado]. `app/ponto/models.py:408–431`, `app/ponto/models.py:470–471`, `app/colaboradores/models.py:319–325`, `app/ponto/janelas.py:48–69`, `app/ponto/services/fechamento.py:555–565`, `app/docs/RELATO.md:590`.
-- **Leitura da rescisão.** A tela formata o `saldo_banco_horas` em duas casas e usa o FM aprovado ou exportado mais recente do colaborador. Os saldos da tabela são os que aparecem se esses FMs forem os selecionados. A seleção efetiva e os totais exibidos no resumo do espelho [nao verificado]. `app/folha/services/rescisao.py:71–85`, `app/folha/services/rescisao.py:101–125`, `app/relatorios/pdf_espelho.py:237–245`, `app/templates/folha/_rescisao_posicao.html:27–39`.
-- **TXT e guarda.** A exportação vigente é a mais recente por empresa e competência, com desempate por ID, e conta como entregue no sistema se estiver válida. A GUARDA exige essa exportação e uma entrada para a competência, que existe para 09/2026. O TXT identifica os lançamentos por `codigo_dominio`. O dado fornecido traz apenas `cpf_no_txt=False` para a checagem individual. Presença de rubrica por matrícula, importação no Domínio e dinheiro efetivamente enviado por colaborador [nao verificado]. `app/folha/models.py:75–102`, `app/folha/models.py:134–137`, `app/folha/export.py:693–699`, `app/folha/export.py:834–843`, `app/ponto/services/fechamento.py:39–53`, `app/ponto/services/fechamento.py:1866–1878`, `app/docs/LEIS.md:156`.
-
-_11001 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11003 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

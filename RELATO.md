@@ -645,6 +645,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 19:12 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR leitura_c6/r.rc (19:09 rc=0): bloqueia 1 -- mesmo batida_ausente em _protestam e _csf (cartorio.py:1712 le veredito anterior)
 - 19:12 DECIDIDO PELA LEI O261-E-F1-LAMPADA-COBRANCA-INDEVIDA (PROMPTS.md:1696): reserva CSF le a lavra deste julgamento | contestavel
 - 19:12 PUXADA ATELA-PERGUNTA-PROPRIA-SEM-PAR construtor_c7 -> vaga 4 (wt-codex-atela-pergunta-propria-sem-par-191049, HEAD 97bacfbde, pid 2266789)
+- 19:15 colhido PAR-PELO-TURNO recomp_c1/r.rc (19:10 rc=0): parou no RED -- classes 01/05 da matriz perguntam o noturno trabalhado a minutos_noturnos_dos_intervalos (motor_calculo_v2.py:121, que e o DESCONTO de pausa; 0 sem intervalo); defeito do TESTE, nao do motor
+- 19:15 DECISAO TECNICA (PARADA 5) PAR: assercoes 01/05 passam a perguntar a autoridade existente do noturno trabalhado, numeros esperados intactos (510/512; 80/360) | contestavel
+- 19:15 PUXADA PAR-PELO-TURNO recomp_c2 -> vaga 3 (wt-codex-par-pelo-turno-191435, HEAD 20c8006b7, pid 2308411)
+- 19:15 colhido PIRAMIDE-DOS-JUIZES P0/leitura_c3/r.rc (19:12 rc=0): vermelho -- uniao 4.313 da c2 sem lista nominal; censo de leitores parcial -> leitura_c4 (universo por script AST reproduzivel) lancada
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
