@@ -1,11 +1,12 @@
 # GRADE-MESTRA -- mapa de todas as obras abertas
+<!-- Apresentação gerada por bin/placar_grade.py. Edite GRADE-MESTRA.json. -->
 
 > Aval Ronald GRADE-MESTRA (13/11). Documento so; nenhuma lei nova; substitui o MAPA-20-DERIVADO (ref a82f7f536).
 > Fonte: Codex leitura sobre o HEAD 00a370839 (BACKLOG bloco OBRAS, 4 faixas), conferida pelo Code em amostra de 10 linhas.
-> Manutencao (L-106): marco que muda o estado de uma obra atualiza a linha dela no MESMO commit de docs; obra nova entra no registro.
+> Manutencao (L-106): a sessao atualiza `GRADE-MESTRA.json` no mesmo commit do marco. Cada registro ocupa uma linha. Rode `bin/placar_grade.py --cabecalho app/docs/GRADE-MESTRA.json` na raiz.
 > PASSADA 2 (13/11, aval SEXTA-NOITE-1311 item 6): 1143 = 456 SEGUE (tabelas por balde, contam no placar) + 548 COMPLEMENTO sob 119 obras-mae (secao COMPLEMENTOS; a mae leva `[+N compl.]` na fonte) + 139 OBSOLETA (secao propria). Fonte: logs/GRADE-MESTRA/passada2/passada2b.tsv (8 faixas Codex + 68 casos revistos pelo Codex @78ede5958, amostra de 5 citacoes conferida pelo Code; a 1a rodada acertou 16/20 na amostra). Nada saiu do BACKLOG; baixa e decidida no chat.
 > Grade (9 casas, nesta ordem): cen-lei-con-R/G-mut-ver-opus-pou-ar. `+` feito, `~` parcial, `.` falta.
-> [nome]-ANDAM-JUNTO (14/11, logs/AVAIS-1313/ramos_andam_junto.txt item 1): as tabelas ESPINHA-E, 20/20 e LATERAL-ESTRUTURA e os complementos sob FIO-E0-V4-E1-ENTRADAS e O54 ganham `fecha BO` (quantas perguntas/unidades com dono ESTRUTURA dos lotes BO-[nome]-1311 e HJ a obra fecha, com a fonte; `?` = nao medido) e `portao` (lei <qual> | arquivo congelado <qual> | colisao com <obra em voo> | censo | livre; `?` = nao medido). O placar soma `fecha BO` por estado (complemento de 10 colunas entra so nessa soma). REGRA DA VAGA VAZIA (item 2): sem obra elegivel na ordem vigente, a vaga vai ao ramo de `portao` livre com maior `fecha BO`, censo fechado e `git diff --name-only` sem arquivo comum com raia de agente vivo; teto 1 ramo de negocio ao lado da espinha + a raia wt-ui; o ramo pousa pequeno (uma classe por pouso) e cede a vez na trava de teste quando a espinha chega.
+> [nome]-ANDAM-JUNTO (14/11, logs/AVAIS-1313/ramos\_andam\_junto.txt item 1): as tabelas ESPINHA-E, 20/20 e LATERAL-ESTRUTURA e os complementos sob FIO-E0-V4-E1-ENTRADAS e O54 ganham `fecha BO` (quantas perguntas/unidades com dono ESTRUTURA dos lotes BO-\[nome\]-1311 e HJ a obra fecha, com a fonte; `?` = nao medido) e `portao` (lei <qual> | arquivo congelado <qual> | colisao com <obra em voo> | censo | livre; `?` = nao medido). O placar soma `fecha BO` por estado (complemento de 10 colunas entra so nessa soma). REGRA DA VAGA VAZIA (item 2): sem obra elegivel na ordem vigente, a vaga vai ao ramo de `portao` livre com maior `fecha BO`, censo fechado e `git diff --name-only` sem arquivo comum com raia de agente vivo; teto 1 ramo de negocio ao lado da espinha + a raia wt-ui; o ramo pousa pequeno (uma classe por pouso) e cede a vez na trava de teste quando a espinha chega.
 
 ## Contagem por balde
 
@@ -30,7 +31,7 @@ resolve preenchido 14/469
 
 Fora da grade: obras com estado terminal anterior a 13/11 sem reabertura (excluidas na leitura; lista no rodape).
 
-## ESPINHA-E (75)
+## ESPINHA-E (77)
 
 | id | balde | entrega | resolve | depende de | grade | estado | fonte | fecha BO | portao |
 |---|---|---|---|---|---|---|---|---|---|
@@ -123,7 +124,6 @@ Fora da grade: obras com estado terminal anterior a 13/11 sem reabertura (exclui
 | E3-ENTRADA-ORFA-SEM-TURNO | 20/20 | Define o tratamento da entrada real sem turno previsto. | - | lei para dia sem turno com batida | ......... | REGISTRADA (lei dada: DST-L1-1800, ESPURIAS-ABRE 17/11 18:05 item 1 literal "entrada real em dia sem turno vai a porta de decisao do admin"; construir pela DIA-SEM-TRABALHO-PORTA L1) [PERSPECTIVA 17/11: PENDENTE REAL] | BACKLOG:2016 | ? | ? |
 | CADEIA-DO-CONTRATO-20 | 20/20 | Fecha a celula chamado/um juiz por pergunta: TIPO item 3 -> orfa com instante -> LASTRO-FAIXA -> celula verde pelo selo. | 19/20 -> 20/20 | TIPO-NA-FONTE item 3; LASTRO-FAIXA-SEM-DEFAULT; um passo so abre com o anterior no ar -- ORDEM VAGA 2 pos-simulacao (SANDUICHE-DO-20-1811-1955): (1) ESCALA-NAO-DESCREVE pouso+smoke; (2) CADEIA p1 TIPO-NA-FONTE item 3 + RAZAO-DA-SOBRA; (3) DST-L2; (4) CADEIA p2 orfa com instante; (5) ESPURIA-TELA; (6) CADEIA p3 LASTRO base refeita (so com 0 arquivo em comum com a espinha); (7) DST-L1 + raia intervalo; (8) CADEIA p4 celula verde | +........ | REGISTRADA 18/11 18:2x (aval TIPO-ITEM3-DESENHO-1811-1820 item 6; medida: 19/20, listas de excecao vazias, presa pela nota O168/O169/LASTRO) | BACKLOG CADEIA-DO-CONTRATO-20 | ? | ? |
 
-
 ## PERSPECTIVA 17/11 (aval PERSPECTIVA-DA-ESPINHA itens 2-5) -- ESPINHA-E + 20/20 = 80 linhas
 
 > Classificacao: Codex leitura sobre HEAD fbc5c76ce (logs/PERSPECTIVA-ESPINHA/lote1.r, lote2.r); amostra da sessao: 5 FEITA, 5 PENDENTE REAL, todas as SUPERADA e SEM PROVA conferidas no arquivo:linha do HEAD; 1 reclassificada (O-DIA-PAGO, SUPERADA -> PENDENTE REAL). O estado canonico da linha NAO muda (a nota entra depois dele); nenhuma linha apagada. Triagem so em marco fechado ou fila sem item que ande.
@@ -133,7 +133,7 @@ Fora da grade: obras com estado terminal anterior a 13/11 sem reabertura (exclui
 - **SUPERADA (4):** C5-LISTA-DE-FROTA, JUIZ-DO-PAR-DUAS-ENTRADAS, O177, PASSADO-SEM-MARCOS-SEM-TETO
 - **SEM PROVA (2):** DOSSIES-DAS-CELULAS, O117
 
-## LATERAL-ESTRUTURA (156)
+## LATERAL-ESTRUTURA (158)
 
 | id | balde | entrega | resolve | depende de | grade | estado | fonte | fecha BO | portao |
 |---|---|---|---|---|---|---|---|---|---|
@@ -296,7 +296,7 @@ Fora da grade: obras com estado terminal anterior a 13/11 sem reabertura (exclui
 | SETNULL-ORFA-DNA | LATERAL-ESTRUTURA | Trata célula futura com vínculo apagado ainda no DNA. | - | decisao de desenho registrada (delecao de EC pela porta da celula); censo no brief; atras do espelho-verdade | +........ | PARADA (decisao de desenho registrada) | BACKLOG:2099 | ? | ? |
 | EMPRESAS-EM-OPERACAO-LE-CADASTRO | LATERAL-ESTRUTURA | O cron deixa de listar a mao as empresas em operacao e le o cadastro em_rollout. | LU2-07 | vez da CLASSE-D (censo quem-le empresas_visiveis/em_rollout) | ......... | REGISTRADA | BACKLOG:1991 | ? | ? |
 
-## INSTRUMENTO (177)
+## INSTRUMENTO (180)
 
 | id | balde | entrega | resolve | depende de | grade | estado | fonte |
 |---|---|---|---|---|---|---|---|
@@ -544,7 +544,6 @@ Fora da grade: obras com estado terminal anterior a 13/11 sem reabertura (exclui
 | FUNIL-28-PROCEDENTES | ? (áreas não discriminadas) | Guarda achados procedentes para abertura de obras. | - | nomear padrão por obra | ......... | REGISTRADA | BACKLOG:2056 |
 | AEJ-GERADOR | ? (requisito legal nao cortado) | Gerador do AEJ (Portaria 671) a partir do que existe de AEJ/AFD. | - | Codex leitura aej_leitura.r; requisito legal do Ronald antes do desenho | ......... | REGISTRADA | BACKLOG:2340 |
 
-
 ## BALDE AUSENCIA (aval BALDE-AUSENCIA-2611-1610; so registro, nada em voo interrompido)
 > Mae: PROGRAMA-ATESTADOS-O30 (BACKLOG:2371). TRONCO = curas estruturais da O30-F3 (escritor unico de `data_fim` e raiz do documento pelo `Ausencia.save`). Cabecalho fora da forma do placar de proposito: estas linhas nao contam obra nova; cada fatia segue contada onde ja esta.
 
@@ -570,7 +569,7 @@ Fora da grade: obras com estado terminal anterior a 13/11 sem reabertura (exclui
 | ANEXOS-ORFAOS-DE-AUSENCIA-RECUSADA-NAO-TEM-DONO | ponteiro (censo; anexo do tronco) | BACKLOG | BACKLOG:2941 |
 | O30-ATESTADOS-MAPA-2511 | ponteiro (censo; mapa do programa) | BACKLOG | BACKLOG:2372 |
 
-Censo Codex leitura (rc 0 16:19, logs/BALDE-AUSENCIA/censo/r.txt, copia f69a1cebf): ~250 linhas de BACKLOG/GRADE tocam Ausencia; os 12 ids do aval localizados (secao "Os 12 IDs consultados"). Diferenca censo x balde: os 7 acima sao do sitio do TRONCO (anexo, seis campos, raiz do documento) e entram como ponteiro; o resto (HJ-091*, COBPARC-*, JUSTIFICATIVA-*, FERIAS-*, TELA-*/PORT-* do censo de sitios, H12H06-*, E4D-*, O10-*...) LE Ausencia por outro dominio (ferias, cobertura parcial, justificativa, tela) e FICA ONDE ESTA, lista literal na secao "Diferenca" do r.txt. Diferenca nao classificada = 0. Nenhuma linha movida nem reescrita (aval: so registro).
+Censo Codex leitura (rc 0 16:19, logs/BALDE-AUSENCIA/censo/r.txt, copia f69a1cebf): \~250 linhas de BACKLOG/GRADE tocam Ausencia; os 12 ids do aval localizados (secao "Os 12 IDs consultados"). Diferenca censo x balde: os 7 acima sao do sitio do TRONCO (anexo, seis campos, raiz do documento) e entram como ponteiro; o resto (HJ-091\*, COBPARC-\*, JUSTIFICATIVA-\*, FERIAS-\*, TELA-\*/PORT-\* do censo de sitios, H12H06-\*, E4D-\*, O10-\*...) LE Ausencia por outro dominio (ferias, cobertura parcial, justificativa, tela) e FICA ONDE ESTA, lista literal na secao "Diferenca" do r.txt. Diferenca nao classificada = 0. Nenhuma linha movida nem reescrita (aval: so registro).
 
 ## COMPLEMENTOS por obra-mae (passada 2, 548; nao contam no placar -- a mae carrega)
 
@@ -1756,7 +1755,7 @@ Censo Codex leitura (rc 0 16:19, logs/BALDE-AUSENCIA/censo/r.txt, copia f69a1ceb
 
 ### faixa p1
 
-excluidas: 27 (encerramento anterior a 13/11 sem reabertura ou pendência posterior identificada na mesma célula: BACKLOG:752, BACKLOG:754, BACKLOG:755, BACKLOG:772, BACKLOG:781, BACKLOG:785, BACKLOG:788, BACKLOG:796, BACKLOG:810, BACKLOG:820, BACKLOG:828, BACKLOG:833, BACKLOG:841, BACKLOG:842, BACKLOG:843, BACKLOG:847, BACKLOG:858, BACKLOG:886, BACKLOG:887, BACKLOG:888, BACKLOG:914, BACKLOG:915, BACKLOG:924, BACKLOG:941, BACKLOG:944, BACKLOG:950, BACKLOG:1042) ; duplicatas: nenhuma por id literal nesta faixa do bloco OBRAS (app/docs/BACKLOG.md:728–2105) ; divergencias entre fontes: FERIADO-ESCALA -- BACKLOG:728 conserva a proposta superada, app/docs/RELATO.md:135 mantém o juiz de 16/09 intocado; DESLIGADOS-RETIDOS-CONTADOR -- BACKLOG:732 diz suíte na fila, app/docs/RELATO.md:103 registra cura na cópia e app/docs/RELATO.md:54 registra seu pouso/deploy; RAIA-PREPARACAO -- BACKLOG:739 diz REGISTRADA, app/docs/RELATO.md:12 já entrega o item 4; BO-[nome]-1311-ROTEIRO -- BACKLOG:740 registra lançamento, app/docs/RELATO.md:37 entrega roteiro parcial; LEI-DESLIGADO-NAO-TRAVA -- opus citado com 18 movimentos, medição posterior com 20, causa [nao verificado] (app/docs/RELATO.md:55); ADR-0003-CELULA-TRES-NATUREZAS -- BACKLOG:835 inclui fotografia na célula, BACKLOG:836 a situa no gravado; E4-CALENDARIO-L1 -- BACKLOG:856 diz INTERROMPIDA antiga, BACKLOG:878 registra NO AR em 03/11 e app/docs/RELATO.md:37 acrescenta complemento em 13/11; E4-APP-MAPA -- BACKLOG:885 mantém registro aguardando leitores, app/docs/RELATO.md:1720 registra NO AR antigo; O261-E-F5B-JUIZ-PORTA-ALCANCAVEL -- descrição exige antes da F5, estado diz depois da F5 (BACKLOG:895); NOREVERSE-UI-NO-CORE -- BACKLOG:953 mantém construção futura, app/docs/RELATO.md:1810 registra pouso/deploy com resultado posterior pendente; CODE-CHAMA-CODEX -- BACKLOG:1058 diz em construção, BACKLOG:1056 o cita no ar. Expansão das abreviações da grade usada na consolidação: censo–lei–construção–R/G–mutantes–verificador–opus–pouso–ar [nao verificado: o aval não expande as abreviações]. Identidade do HEAD da cópia [nao verificado: cópia sem metadados Git].
+excluidas: 27 (encerramento anterior a 13/11 sem reabertura ou pendência posterior identificada na mesma célula: BACKLOG:752, BACKLOG:754, BACKLOG:755, BACKLOG:772, BACKLOG:781, BACKLOG:785, BACKLOG:788, BACKLOG:796, BACKLOG:810, BACKLOG:820, BACKLOG:828, BACKLOG:833, BACKLOG:841, BACKLOG:842, BACKLOG:843, BACKLOG:847, BACKLOG:858, BACKLOG:886, BACKLOG:887, BACKLOG:888, BACKLOG:914, BACKLOG:915, BACKLOG:924, BACKLOG:941, BACKLOG:944, BACKLOG:950, BACKLOG:1042) ; duplicatas: nenhuma por id literal nesta faixa do bloco OBRAS (app/docs/BACKLOG.md:728–2105) ; divergencias entre fontes: FERIADO-ESCALA -- BACKLOG:728 conserva a proposta superada, app/docs/RELATO.md:135 mantém o juiz de 16/09 intocado; DESLIGADOS-RETIDOS-CONTADOR -- BACKLOG:732 diz suíte na fila, app/docs/RELATO.md:103 registra cura na cópia e app/docs/RELATO.md:54 registra seu pouso/deploy; RAIA-PREPARACAO -- BACKLOG:739 diz REGISTRADA, app/docs/RELATO.md:12 já entrega o item 4; BO-\[nome\]-1311-ROTEIRO -- BACKLOG:740 registra lançamento, app/docs/RELATO.md:37 entrega roteiro parcial; LEI-DESLIGADO-NAO-TRAVA -- opus citado com 18 movimentos, medição posterior com 20, causa \[nao verificado\] (app/docs/RELATO.md:55); ADR-0003-CELULA-TRES-NATUREZAS -- BACKLOG:835 inclui fotografia na célula, BACKLOG:836 a situa no gravado; E4-CALENDARIO-L1 -- BACKLOG:856 diz INTERROMPIDA antiga, BACKLOG:878 registra NO AR em 03/11 e app/docs/RELATO.md:37 acrescenta complemento em 13/11; E4-APP-MAPA -- BACKLOG:885 mantém registro aguardando leitores, app/docs/RELATO.md:1720 registra NO AR antigo; O261-E-F5B-JUIZ-PORTA-ALCANCAVEL -- descrição exige antes da F5, estado diz depois da F5 (BACKLOG:895); NOREVERSE-UI-NO-CORE -- BACKLOG:953 mantém construção futura, app/docs/RELATO.md:1810 registra pouso/deploy com resultado posterior pendente; CODE-CHAMA-CODEX -- BACKLOG:1058 diz em construção, BACKLOG:1056 o cita no ar. Expansão das abreviações da grade usada na consolidação: censo–lei–construção–R/G–mutantes–verificador–opus–pouso–ar \[nao verificado: o aval não expande as abreviações\]. Identidade do HEAD da cópia \[nao verificado: cópia sem metadados Git\].
 
 ### faixa p2
 
@@ -1765,8 +1764,9 @@ excluidas: 105 obras únicas (106 ocorrências, contando as duas de O81): termin
 duplicatas: O81 — app/docs/BACKLOG.md:1179 e app/docs/BACKLOG.md:1383; consolidada e excluída uma única vez como obra.
 
 divergencias entre fontes:
+
 - O81 -- app/docs/BACKLOG.md:1179 diz FECHADA em 28/09; app/docs/BACKLOG.md:1383 conserva planejamento anterior e remete ao estado da primeira ocorrência.
-- PLACAR-ESTRUTURAL -- app/docs/BACKLOG.md:1173 diz 3 fechados e 3 parciais de 6; o placar acrescenta BATERIA e SOMA ao principal e separa R1 como termômetro, correspondendo ao 3 fechados e 4 parciais de 7 do anexo ESTADO (app/core/placar_estrutural.py:74; app/core/placar_estrutural.py:118; app/core/placar_estrutural.py:123).
+- PLACAR-ESTRUTURAL -- app/docs/BACKLOG.md:1173 diz 3 fechados e 3 parciais de 6; o placar acrescenta BATERIA e SOMA ao principal e separa R1 como termômetro, correspondendo ao 3 fechados e 4 parciais de 7 do anexo ESTADO (app/core/placar\_estrutural.py:74; app/core/placar\_estrutural.py:118; app/core/placar\_estrutural.py:123).
 - O145 -- a mesma linha diz NO AR/CURADA e também “não começada” (app/docs/BACKLOG.md:1170).
 - O214 -- a mesma linha registra etapas no ar e conserva “nada construído” em outra célula (app/docs/BACKLOG.md:1172).
 - DISPUTA-S84-RETRO-PASSIVO -- uma célula espera autorização; outra registra autorização dada (app/docs/BACKLOG.md:1144).
@@ -1774,24 +1774,24 @@ divergencias entre fontes:
 - E6-14/O73b/CORTE-B-30 -- estados CONGELADOS nas respectivas linhas; PLACAR-E registra E6-14=19, O73b curado e CORTE-B-30=16 (app/docs/BACKLOG.md:1162; app/docs/BACKLOG.md:1166; app/docs/BACKLOG.md:1167; app/docs/BACKLOG.md:1176).
 - O221 -- uma célula diz três pousos no ar; outra diz “EM FILA, nada juntado” (app/docs/BACKLOG.md:1215).
 - O223 -- uma célula registra pousos no ar; outra conserva “nada construído” (app/docs/BACKLOG.md:1198).
-- O218 -- BACKLOG conserva bateria incompleta; placar declara bateria turno/marcos com 16 cenários e 64 testes (app/docs/BACKLOG.md:1214; app/core/placar_estrutural.py:74). Equivalência integral dos escopos: [nao verificado].
+- O218 -- BACKLOG conserva bateria incompleta; placar declara bateria turno/marcos com 16 cenários e 64 testes (app/docs/BACKLOG.md:1214; app/core/placar\_estrutural.py:74). Equivalência integral dos escopos: \[nao verificado\].
 - GESTAO-HE-FATIA-2-LOTE-E-LIMITE -- descrição pede default 10 e efeito de tela; localização registra entrega pela O214 com default 15 e efeito real (app/docs/BACKLOG.md:1269).
-- O35 -- BACKLOG conserva 12/22; placar declara 19/20 (app/docs/BACKLOG.md:1316; app/core/placar_estrutural.py:440).
+- O35 -- BACKLOG conserva 12/22; placar declara 19/20 (app/docs/BACKLOG.md:1316; app/core/placar\_estrutural.py:440).
 - O42 -- descrição diz itens 1/2 curados; estado diz “1 e 2 em cura” (app/docs/BACKLOG.md:1323).
-- O65 -- BACKLOG conserva obra livre; placar declara FEITO/aplicada (app/docs/BACKLOG.md:1350; app/core/espelho_verdade.py:77).
-- O73 -- BACKLOG conserva complemento dos resíduos; placar declara FEITO o núcleo da volta do intervalo (app/docs/BACKLOG.md:1360; app/core/espelho_verdade.py:117).
-- O76 -- BACKLOG conserva medição por fazer; placar declara aplicada em 27/09 (app/docs/BACKLOG.md:1363; app/core/espelho_verdade.py:80).
-- O89 -- BACKLOG espera corte de desenho; placar declara no ar em 27/09 (app/docs/BACKLOG.md:1378; app/core/espelho_verdade.py:109).
+- O65 -- BACKLOG conserva obra livre; placar declara FEITO/aplicada (app/docs/BACKLOG.md:1350; app/core/espelho\_verdade.py:77).
+- O73 -- BACKLOG conserva complemento dos resíduos; placar declara FEITO o núcleo da volta do intervalo (app/docs/BACKLOG.md:1360; app/core/espelho\_verdade.py:117).
+- O76 -- BACKLOG conserva medição por fazer; placar declara aplicada em 27/09 (app/docs/BACKLOG.md:1363; app/core/espelho\_verdade.py:80).
+- O89 -- BACKLOG espera corte de desenho; placar declara no ar em 27/09 (app/docs/BACKLOG.md:1378; app/core/espelho\_verdade.py:109).
 - O91 -- cabeçalho diz FECHADA pelo corte “não instala”; estado ainda espera autorização para instalar (app/docs/BACKLOG.md:1376).
 - O139 -- uma célula registra produto no ar e selo no pouso 2; outra diz “REGISTRADO, nada construído” (app/docs/BACKLOG.md:1393).
 - O137 -- uma célula diz nenhuma família em zero; outra registra a primeira família fechada (app/docs/BACKLOG.md:1390).
 - O30 -- linha própria aguarda vale da F1; O162 afirma que o vale abriu a F2 (app/docs/BACKLOG.md:1311; app/docs/BACKLOG.md:1416).
 
-Grade: “cen” interpretado como censo e “con” como construção; expansão literal dessas abreviações: [nao verificado]. Em obras parciais, “+” em pouso/ar refere-se à parte explicitamente entregue, conforme a nota de estado e a fonte da linha.
+Grade: “cen” interpretado como censo e “con” como construção; expansão literal dessas abreviações: \[nao verificado\]. Em obras parciais, “+” em pouso/ar refere-se à parte explicitamente entregue, conforme a nota de estado e a fonte da linha.
 
 ### faixa p3
 
-excluidas: 70 (estado terminal anterior a 13/11, sem reabertura/PAREI/parte pendente posterior na mesma célula; pendência apenas em outra coluna não preserva a obra). Fontes BACKLOG:1437,1441,1446,1450,1452,1455,1462,1463,1471,1479,1485,1489,1491,1492,1494,1514,1516,1519,1531,1543,1547,1548,1557,1563,1572,1574,1575,1577,1578,1581,1593,1595,1599,1615,1624,1668,1669,1671,1674,1676,1677,1678,1679,1681,1688,1693,1695,1696,1697,1698,1699,1700,1701,1702,1703,1706,1731,1732,1735,1736,1738,1740,1741,1742,1745,1746,1747,1748,1753,1761 ; duplicatas: nenhuma de id literal nas linhas BACKLOG:1418 a BACKLOG:1762 ; divergencias entre fontes: O169 -- BACKLOG:1424 mantém pergunta de lei, BACKLOG:1821 registra pouso em 05/11 e BACKLOG:2076 diz pousada; O248 -- BACKLOG:1480 diz nada construído, BACKLOG:1488 registra nascimento do juiz e item 1 no ar; O253 -- BACKLOG:1485 conserva ABERTO e POUSADA sem reabertura posterior; O260 -- BACKLOG:1490 conserva EM CURSO, BACKLOG:1494 informa pouso c2ab8cf5; CONTADOR-PAREADOR-X-CELULA -- BACKLOG:1510 conserva suíte em curso, BACKLOG:1506 informa par 1 no ar; CONTADOR-AUSENCIA-X-VEREDITO -- BACKLOG:1511 conserva casos exportados esperando autorização, BACKLOG:1506 informa par 2 no ar; O264 -- BACKLOG:1549 conserva corte inicial favorável à dobra e decisão posterior contrária, encaminhada à O277 em BACKLOG:1562; O280 -- BACKLOG:1565 conserva liberação para trocar antes do export e corte posterior que mantém a obra parada; SUPRA-JUIZ-AINDA-DERIVA-POR-DATA -- BACKLOG:1655 diz nada feito, BACKLOG:1677 registra migração dos ramos com turno; ADMIN-RESOLVE-FLAP -- BACKLOG:1694 conserva causa aberta, BACKLOG:1697 registra causa curada e trilha_x_banco zerada; ATA-X-TURNO -- BACKLOG:1695 diz duas metades publicadas e conserva entrada como pergunta de lei em outra coluna; FOTO-X-VIVO -- BACKLOG:1742 registra zero fotos paradas e conserva pendência de uma empresa em outra coluna; BUG-LASTRO-VAI-E-VOLTA e BUG-LASTRO-CLASSE-2 -- BACKLOG:1756 e BACKLOG:1757 conservam andamento e dependência antigos, BACKLOG:1686 registra absorção pela REABRIR-PERGUNTA-A-PREMISSA.
+excluidas: 70 (estado terminal anterior a 13/11, sem reabertura/PAREI/parte pendente posterior na mesma célula; pendência apenas em outra coluna não preserva a obra). Fontes BACKLOG:1437,1441,1446,1450,1452,1455,1462,1463,1471,1479,1485,1489,1491,1492,1494,1514,1516,1519,1531,1543,1547,1548,1557,1563,1572,1574,1575,1577,1578,1581,1593,1595,1599,1615,1624,1668,1669,1671,1674,1676,1677,1678,1679,1681,1688,1693,1695,1696,1697,1698,1699,1700,1701,1702,1703,1706,1731,1732,1735,1736,1738,1740,1741,1742,1745,1746,1747,1748,1753,1761 ; duplicatas: nenhuma de id literal nas linhas BACKLOG:1418 a BACKLOG:1762 ; divergencias entre fontes: O169 -- BACKLOG:1424 mantém pergunta de lei, BACKLOG:1821 registra pouso em 05/11 e BACKLOG:2076 diz pousada; O248 -- BACKLOG:1480 diz nada construído, BACKLOG:1488 registra nascimento do juiz e item 1 no ar; O253 -- BACKLOG:1485 conserva ABERTO e POUSADA sem reabertura posterior; O260 -- BACKLOG:1490 conserva EM CURSO, BACKLOG:1494 informa pouso c2ab8cf5; CONTADOR-PAREADOR-X-CELULA -- BACKLOG:1510 conserva suíte em curso, BACKLOG:1506 informa par 1 no ar; CONTADOR-AUSENCIA-X-VEREDITO -- BACKLOG:1511 conserva casos exportados esperando autorização, BACKLOG:1506 informa par 2 no ar; O264 -- BACKLOG:1549 conserva corte inicial favorável à dobra e decisão posterior contrária, encaminhada à O277 em BACKLOG:1562; O280 -- BACKLOG:1565 conserva liberação para trocar antes do export e corte posterior que mantém a obra parada; SUPRA-JUIZ-AINDA-DERIVA-POR-DATA -- BACKLOG:1655 diz nada feito, BACKLOG:1677 registra migração dos ramos com turno; ADMIN-RESOLVE-FLAP -- BACKLOG:1694 conserva causa aberta, BACKLOG:1697 registra causa curada e trilha\_x\_banco zerada; ATA-X-TURNO -- BACKLOG:1695 diz duas metades publicadas e conserva entrada como pergunta de lei em outra coluna; FOTO-X-VIVO -- BACKLOG:1742 registra zero fotos paradas e conserva pendência de uma empresa em outra coluna; BUG-LASTRO-VAI-E-VOLTA e BUG-LASTRO-CLASSE-2 -- BACKLOG:1756 e BACKLOG:1757 conservam andamento e dependência antigos, BACKLOG:1686 registra absorção pela REABRIR-PERGUNTA-A-PREMISSA.
 
 ### faixa p4
 
@@ -1800,11 +1800,15 @@ excluidas: 20 (terminais anteriores a 13/11, sem reabertura ou parte pendente po
 ## OBRAS PARADAS E EM VOO -- lista unica (RESCALDO-CORTE-1511, 15/11 22:3x)
 
 Uma linha por OBRA; raia so como copia dela (MATERIAL). Fonte: Codex censo logs/rescaldo/1511/corte/listaA.r sobre quadro.md (49 itens PARADA + 7 em voo).
-TOTAL MEDIDO na tabela: 45 linhas PARADA (43 obras identificadas + 2 nao identificadas: wt-ui, recon_onprem) + 6 EM VOO = 51 (o censo declarou 46+6=52; a contagem das linhas da 45, vale a medida); os 49 itens do quadro fecham em 38 grupos (31x1 + 4x2 + 2x3 + 1x4 = 49). LASTRO-FOLGA dentro de LASTRO-FAIXA (absorcao no RELATO).
-Conferencia da sessao: 52/52 caminhos logs/ de MATERIAL existem (ls); 43/43 refs @hash existem como commit; [nao verificado] onde o censo disse.
-Tabela fora do placar: cabecalho `| obra |`, nao `| id | balde |` (bin/placar_grade.py:4).
+
+TOTAL MEDIDO na tabela: 45 linhas PARADA (43 obras identificadas + 2 nao identificadas: wt-ui, recon\_onprem) + 6 EM VOO = 51 (o censo declarou 46+6=52; a contagem das linhas da 45, vale a medida); os 49 itens do quadro fecham em 38 grupos (31x1 + 4x2 + 2x3 + 1x4 = 49). LASTRO-FOLGA dentro de LASTRO-FAIXA (absorcao no RELATO).
+
+Conferencia da sessao: 52/52 caminhos logs/ de MATERIAL existem (ls); 43/43 refs @hash existem como commit; \[nao verificado\] onde o censo disse.
+
+Lista histórica de RESCALDO, fora da contagem de obras da Grade.
 
 | obra | ESTADO | DESTRAVA | DONO | MATERIAL | PROXIMA ACAO | itens do quadro |
+|---|---|---|---|---|---|---|
 | CODEX-CONTEXTO-DA-CASA | PARADA — briefs pendentes | nada | Code | ref CODEX-CONTEXTO-DA-CASA@4435ec647; brief: BACKLOG:1095 | Conferir a entrega dos briefs com PERGUNTA antes de certificar o pouso (app/docs/BACKLOG.md:1095). | CODEX-CONTEXTO-DA-CASA* (paradas49.txt:1) |
 | JUSTIFICATIVA-PAGA-O-PERIODO | PARADA — aguarda juiz | pouso de COMPETENCIA-PAGA-UM-JUIZ | Code | logs/JUSTIFICATIVA-PAGA/c17/brief.md; logs/JUSTIFICATIVA-PAGA-O-PERIODO/brief_construtor.md; ref wt-codex-justificativa-paga-o-periodo-220358@74ec17605 | Após o juiz, certificar a árvore de pouso e cumprir as condições preservadas do opus (app/docs/BACKLOG.md:1948; app/docs/RELATO.md:210). | wt-codex-justificativa-paga-o-periodo-220358*; ref JUSTIFICATIVA-PAGA-O-PERIODO; ref wt-justif-red-095036 (paradas49.txt:2,4,38) |
 | DATA-EVENTO-CRU | PARADA — matriz obrigatória | desenho | Claude-desenho | logs/DATA-EVENTO-CRU/censo_v2.r; ref wt-catraca-dec-151606@3e86f61fe | Fechar a matriz dos três bloqueantes usando a v4 documentada, pois a precedência cronológica de 70dfbc62a é [nao verificado] (app/docs/RELATO.md:1059; app/docs/RELATO.md:9123). | wt-catraca-dec-151606*; ref wt-dec-sobre-main-205403 (paradas49.txt:3,32) |
