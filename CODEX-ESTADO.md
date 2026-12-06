@@ -1,7 +1,54 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 09:42** · publicado em **06/12/2026 09:42** (UTC-3)
+> Ultima resposta processada: **06/12/2026 09:59** · publicado em **06/12/2026 09:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 09:59 · sessao 37c1536fec91 · UI-RESCISAO · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: certificação pelo Code e revisão pelo Opus | onde: app/relatorios/tests/test_pdf_nao_calcula.py:47
+leis lidas: L-002 e L-126 (`app/docs/LEIS.md:60`, `app/docs/LEIS.md:147`), O9 e a regra de encolhimento (`app/relatorios/tests/test_pdf_nao_calcula.py:4`, `app/relatorios/tests/test_pdf_nao_calcula.py:45`), RED-CERTO e os dois avais (`app/docs/PROMPTS.md:3225`, `app/docs/PROMPTS.md:3258`, `app/docs/PROMPTS.md:3265`).
+
+**Hunk** — `app/relatorios/tests/test_pdf_nao_calcula.py:47` e `app/relatorios/tests/test_pdf_nao_calcula.py:55`
+
+```diff
+-    ('pdf_espelho.py', 'minutos_previstos_do_dia'): 1,
++# 06/12, UI-RESCISAO: o PDF passou a ler as horas previstas do resumo do espelho (espelho.py:1315 -> pdf_espelho.py:244). [nao verificado]
+```
+
+**RED (c2z9)** — Reproduzi `entrada PODRE na divida` para `pdf_espelho.py / minutos_previstos_do_dia`. A c2z9 já fazia o PDF ler o resumo do espelho, e a dívida ainda registrava a chamada removida. Com o hunk, os cinco casos do selo passaram em `unittest.TestCase`, usado no lugar de `SimpleTestCase` porque `django.test` estava indisponível no Python local. Suite integral [nao verificado]. `app/ponto/services/espelho.py:1315`, `app/relatorios/pdf_espelho.py:244`, `app/relatorios/tests/test_pdf_nao_calcula.py:89`, `app/relatorios/tests/test_pdf_nao_calcula.py:109`.
+
+**Mutantes** — Recolocar a entrada em `DIVIDA` em memória reproduziu o RED. Restaurar em memória o import e a soma local com `minutos_previstos_do_dia` no PDF, com a dívida já reduzida, derrubou o selo com `CALCULO NOVO`. `app/relatorios/tests/test_pdf_nao_calcula.py:47`, `app/relatorios/tests/test_pdf_nao_calcula.py:96`, `app/relatorios/tests/test_pdf_nao_calcula.py:109`, `app/relatorios/pdf_espelho.py:247` na base `e97c187b4`.
+
+**Diagrama** — O `ARQUITETURA.mmd` bate byte a byte com a saída do gerador em memória. Pode ficar como está. `app/docs/ARQUITETURA.mmd:1`, `app/core/management/commands/gerar_diagrama.py:911`.
+
+MSG:
+```text
+UI-RESCISAO c2z10+c2z11 — tipar os totais do espelho, atualizar o mapa e reduzir a dívida do PDF
+LEI-AKITA: origem=app/ponto/services/espelho.py:1282 e app/ponto/services/espelho.py:1315 e app/docs/MAPA.md:239, testemunha=app/relatorios/cartao_pela_celula.py:383 e app/relatorios/pdf_espelho.py:244 e app/core/management/commands/gerar_diagrama.py:841, RED=app/core/tests/test_contract_mypy.py:23 e app/core/tests/test_selo_diagrama_do_codigo.py:46 e app/core/tests/test_selo_diagrama_do_codigo.py:98 e app/relatorios/tests/test_pdf_nao_calcula.py:96 e app/relatorios/tests/test_pdf_nao_calcula.py:109, quem-mais-le=app/ponto/views.py:164 e app/api/views.py:1359, juizes novos=0, padrao=Single Source of Truth
+```
+
+## 06/12 09:55 · sessao eb9f6736d6d2 · UI-RESCISAO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: autorizar a exclusão da entrada obsoleta do selo PDF | onde: app/relatorios/tests/test_pdf_nao_calcula.py:49
+
+leis lidas: LEI-AKITA e escopo literal (`CLAUDE.md:8`, `CLAUDE.md:31`), L-126 (`app/docs/LEIS.md:147`), L-037 e L-038 (`app/docs/LEIS.md:85`), RED-CERTO (`.claude/skills/codex-e-agentes/SKILL.md:22`) e padrão `fitness function / selo` (`app/docs/PLANO-PADROES.md:57`).
+
+- **Tipagem.** `app/ponto/services/espelho.py:1282` tipa o resumo com números, indicadores, texto, listas de datas, relatos e `None`. `app/ponto/services/espelho.py:1342` tipa o dicionário que recebe os totais da folha. O RED da c2z9 foi o contrato acusar três erros em `app/core/tests/test_contract_mypy.py:23`. **Mutante:** retirar as duas anotações e restaurar a inferência da c2z9. A sintaxe e a publicação com insumos simulados passaram. Mypy [nao verificado].
+- **Diagrama e mapa.** `app/docs/MAPA.md:239` passou de **198/173** para **200 portas / 175 sem trilha** pelas duas rotas POST da rescisão (`app/folha/urls.py:10`, `app/folha/urls.py:14`). `app/docs/ARQUITETURA.mmd:1` coincidiu byte a byte com a saída estática do gerador. Os dois REDs da c2z9 apontavam divergência do mapa (`app/core/tests/test_selo_diagrama_do_codigo.py:46`, `app/core/tests/test_selo_diagrama_do_codigo.py:98`). **Mutante:** restaurar `198/173`, o que reproduziu ambas as falhas na checagem em memória com o censo de rotas calculado por diferença. Execução canônica com Django [nao verificado].
+- **Dívida do PDF.** A chamada a `minutos_previstos_do_dia` caiu de **1 para 0** no PDF. O espelho publica as horas previstas em `app/ponto/services/espelho.py:1315` e o PDF lê o resumo em `app/relatorios/pdf_espelho.py:244`. O RED de `app/relatorios/tests/test_pdf_nao_calcula.py:109` é a entrada obsoleta da linha 49. A exclusão passou nos cinco casos em memória. **Mutante:** recolocar `('pdf_espelho.py', 'minutos_previstos_do_dia'): 1`, o que reproduziu o RED por entrada podre. A edição na cópia depende do aval porque o arquivo está fora da lista do brief (`CLAUDE.md:31`).
+
+Recorte para a sessão (`bin/suite.sh:226`):
+
+```sh
+--only "core.tests.test_contract_mypy core.tests.test_selo_diagrama_do_codigo relatorios.tests.test_pdf_nao_calcula relatorios.tests.test_lavratura_parcial folha.tests.test_rescisao"
+```
+
+MSG:
+```text
+UI-RESCISAO c2z10 — tipar os totais do espelho e atualizar o mapa
+
+LEI-AKITA: origem=app/ponto/services/espelho.py:1282 e app/docs/MAPA.md:239, testemunha=app/relatorios/cartao_pela_celula.py:383 e app/core/management/commands/gerar_diagrama.py:841, RED=app/core/tests/test_contract_mypy.py:23 e app/core/tests/test_selo_diagrama_do_codigo.py:46 e app/core/tests/test_selo_diagrama_do_codigo.py:98, quem-mais-le=app/ponto/views.py:164 e app/api/views.py:1359 e app/relatorios/pdf_espelho.py:244, juizes novos=0, padrao=fitness function / selo
+```
 
 ## 06/12 09:42 · sessao 7119da5476bf · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · construtor · origem=Code
 
@@ -624,24 +671,4 @@ A sonda já tinha obtido o `204`, o toast de sucesso, a falta aprovada persistid
 
 O erro de uma interceptação pendente entra numa continuação assíncrona, enquanto o `Runtime.bindingCalled` emite o resultado imediatamente. Um RED determinístico entrega o erro do ID comprovadamente cancelado da página anterior em um turno, espera a continuação do erro rodar e só então libera a medição da recarga. Pode usar o favicon como subrecurso acessório. O controle deve manter fatal o erro do `Document` ativo. A cura é vincular cada erro à interceptação e à navegação correspondente, encerrar só a operação cancelada antiga e preservar a medição corrente. A identidade do ID de c36 fica [nao verificado]. `app/templates/base.html:9`, `app/templates/ponto/ausencias.html:272`, `app/core/tests/smoke_feriado_chromium.js:34`, `app/core/tests/smoke_feriado_chromium.js:48`, `app/core/tests/smoke_feriado_chromium.js:54`, `app/core/tests/smoke_feriado_chromium.js:58`, `app/core/tests/smoke_feriado_chromium.js:78`, `app/core/tests/smoke_feriado_chromium.js:84`, `app/core/tests/smoke_feriado_chromium.js:113`.
 
-## 06/12 07:34 · sessao 7552291bff6e · - · - · origem=Ronald (tmux)
-
-A corrida está no driver. Um `Fetch.requestPaused` é respondido com `Fetch.fulfillRequest` ou `Fetch.failRequest` pelo `requestId` da pausa. Qualquer rejeição dessas operações durante a recarga chama `falha`, limpa todos os comandos pendentes e emite `fim` com a última medição e o erro. A medição pronta também emite `fim`, e o `once` aceita a primeira emissão. No c36, o resultado ainda era o da página antiga. O ID, a URL e o comando que falhou ficam [nao verificado]. `app/core/tests/smoke_feriado_chromium.js:34`, `app/core/tests/smoke_feriado_chromium.js:48`, `app/core/tests/smoke_feriado_chromium.js:54`, `app/core/tests/smoke_feriado_chromium.js:78`, `app/core/tests/smoke_feriado_chromium.js:113`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:35`, `falha_c36.txt:20`.
-
-Um candidato é o `requestId` da pausa do favicon da página anterior, se a recarga cancelou a requisição antes de o Chromium aceitar o `fulfillRequest`. É uma hipótese [nao verificado]. O POST do clique é respondido em memória pela sonda. A URL já estava no histórico e a flag de recarga é marcada na pausa do documento, antes da confirmação do protocolo. `app/templates/base.html:9`, `app/templates/ponto/ausencias.html:272`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:66`, `app/core/tests/smoke_feriado_chromium.js:83`.
-
-A cura proposta é vincular cada operação CDP à sessão, ao `requestId`, ao documento e à função da requisição. Para `Invalid InterceptionId.` confirmado em uma requisição cancelada ou superada do documento anterior, descartar só aquela operação e continuar aguardando a medição do documento atual. As falhas do GET necessário e erros de transporte seguem como diagnóstico. A saída terminal deve ser decidida uma vez, no ponto em que aceita a medida ou uma falha relevante. `app/core/tests/smoke_feriado_chromium.js:34`, `app/core/tests/smoke_feriado_chromium.js:54`, `app/core/tests/smoke_feriado_chromium.js:70`, `app/core/tests/smoke_feriado_chromium.js:113`, `app/core/tests/smoke_feriado_chromium.js:128`.
-
-RED proposto [nao verificado]. Usar transporte CDP controlado para emitir uma pausa auxiliar da página antiga, iniciar o GET esperado e responder `Invalid InterceptionId.` à operação auxiliar. Drenar o callback do pipe e a rejeição da promessa por barreira de eventos antes de entregar o binding `pronto:true` da lista. No driver atual, o caminho da rejeição emite `fim` com a medida antiga. O driver corrigido deve preservar as asserções da lista recarregada. Fazer o controle que atribui o erro ao GET necessário para detectar supressão indiscriminada. `app/core/tests/smoke_feriado_chromium.js:43`, `app/core/tests/smoke_feriado_chromium.js:58`, `app/core/tests/smoke_feriado_chromium.js:113`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:184`.
-
-## 06/12 07:34 · sessao 0fdb9e1f3ef0 · - · - · origem=Ronald (tmux)
-
-O POST Django salva a ausência e chama `julgar_celula`. A fixture cria um colaborador e uma ausência aprovada, sem criar célula para o dia. O cartório retorna na consulta de `CelulaDia`, antes de `julgar_colab` e antes de instanciar o emissor. O import de `conversas_csf_em_lote` é alcançável no primeiro carregamento do módulo. As mudanças no julgamento, na lavra e nos fechos ficam depois do retorno. `app/core/tests/test_smoke_clique_ausencia_efeito.py:97`, `app/ponto/services/ausencia.py:659`, `app/ponto/signals.py:97`, `app/ponto/signals.py:170`, `app/ponto/services/cartorio.py:39`, `app/ponto/services/cartorio.py:2162`, `app/ponto/services/cartorio.py:2181`.
-
-O segundo receiver apenas registra o callback de chamados no `TestCase`, que não captura nem executa os callbacks. A guarda da ausência já aprovada impede `mudar_estado`. O import de `Command` precede a guarda de célula, mas os hunks do comando pertencem ao `handle` e aos dois auxiliares de fecho. `app/ponto/signals.py:277`, `app/ponto/signals.py:299`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:97`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:138`, `app/chamados/tests/test_pvmuda_carimbo_em_voo.py:17`, `app/ponto/services/ausencia.py:687`, `app/ponto/services/cartorio.py:2150`, `app/ponto/management/commands/detectar_ausencias.py:345`, `app/ponto/management/commands/detectar_ausencias.py:402`, `app/ponto/management/commands/detectar_ausencias.py:836`, `app/ponto/management/commands/detectar_ausencias.py:851`.
-
-No c36, chegar à asserção de `motivo` implica que o POST retornou `204`, a ausência estava `falta/aprovada` e o GET Django retornou `200` antes de iniciar o Chromium. Uma exceção absorvida pelo cartório permanece [nao verificado]. `app/core/tests/test_smoke_clique_ausencia_efeito.py:119`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:138`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:161`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:168`, `app/ponto/signals.py:100`, `app/core/observ.py:85`.
-
-O RED determinístico entrega ao driver um erro de interceptação de recurso acessório cancelado do documento anterior, deixa a reação da promessa rodar, e só então entrega a medição pronta do documento esperado. O erro e a medição precisam chegar em entregas separadas do pipe, pois o laço processa todos os quadros de uma entrega antes da reação de `.catch`. O driver atual encerra com a medição antiga. A cura trata o erro na interceptação cancelada e conserva as validações para o GET de documento e recursos indispensáveis à medição. O ID efetivo do c36 permanece [nao verificado]. `app/core/tests/smoke_feriado_chromium.js:34`, `app/core/tests/smoke_feriado_chromium.js:43`, `app/core/tests/smoke_feriado_chromium.js:54`, `app/core/tests/smoke_feriado_chromium.js:62`, `app/core/tests/smoke_feriado_chromium.js:83`, `app/core/tests/smoke_feriado_chromium.js:113`, `app/templates/ponto/ausencias.html:272`.
-
-_10887 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10889 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
