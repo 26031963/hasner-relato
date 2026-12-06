@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 00:03** · publicado em **06/12/2026 00:04** (UTC-3)
+> Ultima resposta processada: **06/12/2026 00:10** · publicado em **06/12/2026 00:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 00:10 · sessao ec26c34e85ca · INVENTARIO-GERADOR · construtor · origem=Code
+
+Implementei a cura c18. O validador único aceita `corte:` pela frase literal `corte Ronald` em `CORTES.md` ou pelo ID da mesma linha. A auditoria registrou as 65 etiquetas e corrigiu 28. AUS-06 passou a citar os artigos de férias da CLT. CMP-16 e CMP-14-DSR ficaram com pendências explícitas. [Validador](/home/ronald/wt-codex-inventario-gerador-211854/app/folha/tests/_inventario_bateria.py:51) · [Auditoria](/home/ronald/wt-codex-inventario-gerador-211854/app/r.md:8) [nao verificado]
+
+O RED reproduziu a aceitação indevida de `aval`, `corte`, `RETOMA` e `LU-01` na base. O selo passou após a cura. [Evidência do RED e do aceite local](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c18_evidencia.txt:152) [nao verificado]
+
+- **M1** voltou a importar IDs de `PROMPTS.md`. O selo falhou para `aval`, `corte` e `RETOMA`. [Evidência](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c18_evidencia.txt:194)
+- **M2** retirou a exigência de `corte Ronald` na frase literal. O selo falhou para `LU-01`. [Evidência](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c18_evidencia.txt:214)
+- **M3** retirou a frase literal e conservou só o ID. O selo falhou para a frase registrada. [Evidência](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c18_evidencia.txt:235)
+- **M4** restaurou o formato restrito de ID e prefixo. O selo falhou para `RESPOSTAS-COERENCIA-1.6`. [Evidência](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c18_evidencia.txt:256)
+
+Selo dirigido, publicação, censo e controle locais retornaram `rc 0`. Suíte em banco, produção e certificação pelo Code e pelo opus [nao verificado]. [Resultados finais](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c18_evidencia.txt:312) [nao verificado]
 
 ## 06/12 00:03 · sessao d652be3dd4d3 · REGEN-09-PREVISTO-612-935 · construtor · origem=Code
 
@@ -482,50 +495,4 @@ Os sete testes novos falharam na c15, sem erros de execução, e passaram com a 
 
 Inteira c16, certificação pelo Code e pelo opus e publicação em produção [nao verificado].
 
-## 05/12 22:42 · sessao b2d6432ea647 · RAZAO-DA-SOBRA · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: obter o COPY integral e a trilha desde a medição das 11:22 | onde: app/docs/RELATO.md:4  
-leis lidas: L-007 (`app/docs/LEIS.md:65`), L-009 (`app/docs/LEIS.md:67`), L-092 (`app/docs/LEIS.md:125`), L-113 e DINHEIRO 2 (`app/docs/LEIS.md:155–156`), aval TRES-RESPOSTAS-0512-2235 item 1 (`app/docs/PROMPTS.md:3552`).
-
-**PAREI !** O pouso de `f4dfc6bea` segue bloqueado. Há mudança de classe (c) em **2 colaboradores** entre 04:00 e AGORA, sem `regen_em_exportada` no LOG fornecido. A ligação dessas duas mudanças com a transição específica das 11:22 e a existência de REGEN fora do LOG fornecido ficam [nao verificado]. `app/docs/RELATO.md:4`, `fm09_0412_0400.tsv:2,108`, `sonda_autopsia09b.stdout:187,375,468–588`.
-
-## 1. ANTES × AGORA
-
-Das **463** linhas `ROW` da emp 2, **228** têm par completo no COPY recebido, **234** ficam sem par e **1** tem par parcial. O COPY termina no meio de `previsto_em` do col511. O total de colaboradores com diferença de classe (c) na competência inteira fica [nao verificado]. Nas referências abaixo, `sonda_autopsia09b.stdout` numera a saída colada a partir de `sonda_leitura`. `fm09_0412_0400.tsv:1–298`, `sonda_autopsia09b.stdout:4–467`.
-
-### (a) `previsto_em` e `derivado_em`
-
-| colaborador_id | campo | antes | agora |
-|---|---|---|---|
-| 612 | `previsto_em` | `2026-09-30T19:56:52.034336+00:00` | `NULL` (`fm09_0412_0400.tsv:153`, `sonda_autopsia09b.stdout:277`) |
-| 935 | `previsto_em` | `2026-09-30T19:56:46.635332+00:00` | `NULL` (`fm09_0412_0400.tsv:125`, `sonda_autopsia09b.stdout:439`) |
-
-### (b) `atualizado_em` e `aprovado_*`
-
-| colaborador_id | campo | antes | agora |
-|---|---|---|---|
-| 612 | `atualizado_em` | `2026-09-30T19:56:52.035399+00:00` | `2026-12-04T14:35:00.816147+00:00` (`fm09_0412_0400.tsv:153`, `sonda_autopsia09b.stdout:277`) |
-| 935 | `atualizado_em` | `2026-09-28T03:44:52.971120+00:00` | `2026-12-04T14:30:39.398358+00:00` (`fm09_0412_0400.tsv:125`, `sonda_autopsia09b.stdout:439`) |
-
-### (c) Demais campos
-
-| colaborador_id | campo | antes | agora |
-|---|---|---|---|
-| 430 | `motivos_espelho` | `["espelho_furo"]` | `["espelho_cobrado"]` (`fm09_0412_0400.tsv:108`, `sonda_autopsia09b.stdout:187`) |
-| 859 | `motivos_espelho` | `["espelho_cobrado", "espelho_furo"]` | `["espelho_discordante"]` (`fm09_0412_0400.tsv:2`, `sonda_autopsia09b.stdout:375`) |
-
-## 2. Hash do ANTES
-
-**Recomputação fiel e igualdade com `074370a06688` [nao verificado].** O COPY recebido é parcial. A sonda informa `48a90fc29725` para AGORA. O hash das 11:22 é a referência registrada no aval, e a igualdade entre o estado das 04:00 e o das 11:22 fica [nao verificado]. `fm09_0412_0400.tsv:298`, `sonda_autopsia09b.stdout:3`, `app/docs/RELATO.md:4`.
-
-A função ordena as linhas por `colaborador_id` e alimenta o MD5 com `repr(sorted(f.items())).encode()` de cada linha. Retorna os 12 primeiros caracteres hexadecimais. Uma reprodução precisa preservar `Decimal` com a escala do valor, `float` nos dois campos de ponto flutuante, `datetime` com a mesma representação de fuso do ORM, `None` para `\N` e os valores JSON como listas e dicionários. A ordem interna das chaves do dicionário afeta o `repr`. `previsto_em` e `derivado_em` entram no hash. `criado_em`, `atualizado_em` e `aprovado_*` ficam fora. `app/ponto/management/commands/lavrar_dias_pagos.py:68–78`, `app/ponto/models.py:415–431,454–482`.
-
-## 3. Veredito no recorte
-
-**FURO**
-
-O LOG registra `regenerar_celulas_vinculo` em `EscalaColaborador`. A trilha exigida para a retificação do mensal é `regen_em_exportada` em `FechamentoMensal`, com competência e valores dos dois lados. Essa ação está ausente do trecho fornecido. Em 430 e 859, `atualizado_em` tem o mesmo valor nas duas fotos. Hora e autoria da troca dos motivos [nao verificado]. `app/ponto/portas/celula.py:369–380`, `app/ponto/portas/regen_exportada.py:204–217`, `sonda_autopsia09b.stdout:468–588`, `fm09_0412_0400.tsv:2,108`, `sonda_autopsia09b.stdout:187,375`.
-
-Para **935** e **612**, os novos `atualizado_em` correspondem a **11:30:39.398358** e **11:35:00.816147** no fuso do LOG, dentro dos respectivos eventos de vínculo. A sequência é compatível com o `post_save` de `EscalaColaborador`, que zera `previsto_em` e avança `atualizado_em` em qualquer competência do colaborador com o previsto preenchido. Os registros de vínculo trazem autor `None`. Autoria pessoal [nao verificado]. `sonda_autopsia09b.stdout:277,439,516–542,569–588`, `app/escala/signals.py:137–146`, `app/ponto/services/fechamento.py:1835–1841`.
-
-_10801 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10802 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
