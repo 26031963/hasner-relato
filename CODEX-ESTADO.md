@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 07:46** · publicado em **06/12/2026 07:51** (UTC-3)
+> Ultima resposta processada: **06/12/2026 09:06** · publicado em **06/12/2026 09:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 09:06 · sessao 0867bccec22c · BECO-FIO-FECHADO-CELULA-ABERTA · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: unificar a classe no T4.2 e inverter o RED da lavra fechada | onde: app/chamados/tests/test_o66_classe_c_memoria.py:291-317
+
+leis lidas: LEI-AKITA 2/5/9/11 `CLAUDE.md:14-36`, O66-CURA e GRADE-E-O66 item 2 `app/docs/PROMPTS.md:3550-3551`, LEI-DESLIGADO-NAO-TRAVA e DESLIGAR-LIQUIDA-TUDO `app/docs/BACKLOG.md:732-733`, juiz `esta_desligado` `app/docs/CORTES.md:524`, GRADE-SEM-VÍNCULO (b) `app/docs/PROMPTS.md:1437-1438`, DINHEIRO 1 `.claude/skills/dinheiro-e-exportacao/SKILL.md:15-29`, REGEN `app/ponto/portas/regen_exportada.py:2-19`, TRES-DA-MANHA-0612-0905 item 3 no enunciado, localização na cópia [nao verificado].
+
+### 1. T4.2 hoje
+
+`_fora` é uma variável local de `grade_da_celula(colab, ini, fim, *, celulas=None, escalas=None)`. Com `d` = dia, `D` = demissão, `A` = admissão e `F` = `_teve_fato`, o predicado exato é `(D and (d > D or (d == D and not F))) or (A and d < A and not F)`. `F` é `bool(ata.get('minutos_realizados')) or int(n_celulas or 0) - int(n_missing or 0) > 0`. Lâmpada dispensada lavrada pode satisfazer `F`. O predicado dispensa `esta_desligado` e `n_bat`. Depois de `D`, dá `fora_vinculo` mesmo com fato e devolve a base com minutos zerados. `app/escala/services/leitor_celula.py:350-393`
+
+Quem executa `_fora` é o próprio laço da grade. O cartório chama a grade para um dia com a ata **desta lavra**. Folha, tarefa do dia e supra-juiz de comando também leem a porta pública. `app/ponto/services/cartorio.py:1459-1466` · `app/folha/export.py:329-338` · `app/chamados/services/tarefa_do_dia.py:696` · `app/ponto/management/commands/supra_juiz.py:129`
+
+### 2. GRADE-E-O66-LEI-0512-2045, item 2 literal
+
+> (2) Resposta a lei O66 das 20:23: DECIDIDO PELA LEI-DESLIGADO-NAO-TRAVA + DESLIGAR-LIQUIDA-TUDO (13/11): a demissao manda, lida pelo juiz esta_desligado; dia depois da demissao SEM batida nao e exigivel (col970: 0 batidas depois de 18/10). Desligado COM batida depois da demissao e cadastro errado, nao codigo: col510 emp4 tem 237 batidas depois de 06/02 -> nenhuma cura por codigo nele, linha para o DP (readmissao) e medir se as horas dele estao fora do TXT. Medir a comp 11 (78 sem canal) separando: desligado sem batida (cura) x desligado com batida (DP) x outros. Proibido: mexer em vinculo ou demissao (! e do DP), barrar batida. Segue a fila; PAREI so em lei ou !.
+
+`app/docs/PROMPTS.md:3551` · `app/docs/BACKLOG.md:1521`
+
+A classe DP é do desligado com batida posterior. Uma célula sem batida própria pode pertencer à classe DP, como a fixture que julga `D+1` com batida em `D+6`. `app/docs/PROMPTS.md:3551` · `app/chamados/tests/test_o66_classe_c_memoria.py:291-310`
+
+### 3. Os três predicados e seus consumidores
+
+| Sítio | Predicado e diferença exata | Consumo |
+|---|---|---|
+| K9 | Retorna `False` em D5, sem dispensa, em `d >= D` com `esta_desligado=False`, em aberta ou em `d > D` com alguma batida apurável desde 00h civil de `D+1`, sem limite superior. Nos demais casos retorna `True`. Assim, um `fora_vinculo` do T4.2 só congela se passar por todos esses filtros. A batida posterior pode estar fora da janela julgada. `app/ponto/services/cartorio.py:1170-1203` | O `continue` pula julgamento e carimbo. A guarda conta o bloqueio mesmo na relavra forçada. `app/ponto/services/cartorio.py:1172-1175,1200-1203,1468-1469,1952-1975` |
+| `:1467` | Dispensa = `fora_vinculo and not n_bat`. Diverge do `fora_vinculo` exatamente quando este é verdadeiro e `n_bat > 0`. `n_bat` conta marcas da grade do turno sem `missing` nem `dispensada`, mais órfãs. A ata do T4.2 conta dispensadas como fato e seu `_teve_fato` não testa órfãs diretamente. `app/ponto/services/cartorio.py:1433-1467` · `app/escala/services/leitor_celula.py:380-389` | Alimenta K9, `falta_batida_exigivel` no classificador e o ramo `cobrado` com chamado vivo. O `fora_vinculo` bruto entra na impressão. `app/ponto/services/cartorio.py:1468,1492,1553-1563` |
+| Supra | Só com `ec is None`, `_apos_demissao = D is not None and d > D`. Nesse ramo coincide com o pós-demissão do T4.2, inclusive com fato ou estado ativo. Deixa de fora os outros dois casos do T4.2, `d == D` sem fato e pré-admissão sem fato. Com `ec` presente, nem faz a comparação. `app/ponto/supra_juiz.py:194-214` · `app/escala/services/leitor_celula.py:385-393` | Veta somente `sem_vinculo_em_dia_de_trabalho`. `sem_vinculo_no_dia` segue verdadeiro quando `ec is None`. O insumo chega aos ramos de `PREVISTO_COM_DIA_INDEFINIDO` e ao oráculo E6. `app/ponto/supra_juiz.py:208-210,259-268,421-424,466-471` · `app/ponto/management/commands/e6_oraculo.py:98,187-188` |
+
+### 4. Censo fora dos quatro sítios
+
+| Sítio | Perguntar ao T4.2? |
+|---|---|
+| `raiox_export` recorta os dias de furo em `D`, inclusive. `app/folha/views.py:595,632-647` | **Sim**, para exigibilidade diária. `furos_por_dia` já lê `grade_da_celula`. `app/relatorios/furos.py:200` |
+| `prontidao` compara `D` com o início para rotular rescisão e encurta `fim` no caminho sem resumo. O acumulador já lê a grade da janela inteira. `app/folha/export.py:1187-1229` | **Sim** para o previsto por dia, que já vem da grade. A classificação mensal de rescisão continua na folha. `app/folha/export.py:54-60,1219-1232` |
+| `_dias_sem_decisao` recorta `[ini, fim]` por `A/D` para retenção e informativo de rescisão. Tem também isenção específica de `sem_celula` em `d == D`. `app/folha/export.py:1335-1351,1376-1400,1417-1434` | **Sim** para exclusão por exigibilidade diária, em revisão própria de folha. Retenção pelo veredito lavrado e a exceção de rescisão têm contratos próprios. `app/folha/export.py:1300-1327,1422-1432` |
+| Outros comparadores de data encontrados: rescisão do TXT, universo mensal, disponibilidade para cobertura, efetivação agendada e contagem diagnóstica de células posteriores. `app/folha/export.py:54-60` · `app/ponto/services/fechamento.py:550-562` · `app/ponto/utils.py:141-181` · `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:39-41` · `app/colaboradores/management/commands/fechar_vinculo_de_desligado.py:35-47` | **Não.** São perguntas sobre roteamento, seleção, execução cadastral ou posição no calendário. A vigência da escala geradora também tem autoridade própria. `app/escala/alimentacao.py:213-224,240-245,281-297` |
+
+### 5. Contrato da c81 e portão de pouso [nao verificado]
+
+O mesmo T4.2 precisa entregar uma resposta que distinga **pós-demissão em cura** de **pós-demissão classe DP**, além da dispensa diária que `:1467` consome. Para classificar DP, perguntar a `esta_desligado` e à fonte `batidas_apuraveis` no recorte pós-`D` do colaborador, inclusive fora da janela. Preservar o fato da ata nas bordas de admissão e no próprio dia da demissão. O supra lê a condição pós-demissão dessa mesma resposta para a restrição E1. `app/docs/PROMPTS.md:3551` · `app/colaboradores/services/desligamento.py:25-39` · `app/ponto/turnos.py:2908-2939` · `app/escala/services/leitor_celula.py:380-393` · `app/ponto/supra_juiz.py:194-214`
+
+K9 precisa decidir o congelamento da célula fechada **antes da lavra**, tanto para a cura quanto para DP, inclusive com `n_bat > 0`. A dispensa O66 da classe DP fica desligada também na aberta. Prova da falha atual: o teste fechado com batida em outro dia espera `concorde`, contador de bloqueio zero e carimbos novos. O RED deve exigir `furo`, ata, impressão e carimbos preservados. `app/ponto/services/cartorio.py:1174-1203,1465-1469,1553-1563,1947-1975` · `app/chamados/tests/test_o66_classe_c_memoria.py:291-317` · `app/docs/PROMPTS.md:3551`
+
+A leitura de fechada usa o mês/ano do **fim da janela da empresa**, com cache por competência no ato. `competencia_fechada_para_celula` responde verdadeiro com TXT vigente ou holerite do próprio colaborador em lote publicado. Antes do pouso, o aval do enunciado exige DINHEIRO 1 e a lista de células fechadas candidatas a `furo → concorde`, com mudança só pela REGEN mediante `!` do Ronald. Resultado de DINHEIRO 1, lista, contagem e impacto no TXT de produção [nao verificado]. `app/ponto/services/cartorio.py:1166-1168,1180-1189` · `app/ponto/janelas.py:71-74` · `app/folha/export.py:695-733` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:15-36` · `app/ponto/portas/regen_exportada.py:87-121`
+
+### 6. Matriz RED para a c81
+
+Usar o ramo normal com adesão anterior, célula previamente em `furo` nos casos de cura/DP e turno encerrado. No supra, exercitar também `ec=None` com `cel.trabalha=True` para alcançar a guarda E1. `app/chamados/tests/test_o66_classe_c_memoria.py:38-47,291-317` · `app/ponto/supra_juiz.py:194-214,466-471`
+
+| Caso | T4.2 | K9 / `:1467` | Supra |
+|---|---|---|---|
+| Desligado sem batida pós-`D`, **aberta** | Fora, elegível à cura | K9 deixa passar, dispensa ativa, `furo → concorde` na fixture de furo puro | Sem furo por falta e sem acusação E1 pelo pós-`D`. `app/docs/PROMPTS.md:3551` · `app/ponto/supra_juiz.py:347-385,466-471` |
+| Mesmo caso, **fechada** | Mesma classe | K9 congela mesmo com `forcar=True`, dispensa fica como insumo | O cartório sai antes de classificar. `app/ponto/services/cartorio.py:1170-1203,1465-1469` · `app/chamados/tests/test_o66_classe_c_memoria.py:291-314` |
+| Desligado com batida pós-`D`, **aberta** | DP. Testar marca no dia e só em outro dia | K9 sem bloqueio de competência, dispensa inativa e sem cura O66 | Lê pós-`D` do T4.2, preserva a restrição E1 e encaminha a classe ao DP. `app/docs/PROMPTS.md:3551` · `app/ponto/supra_juiz.py:206-210` |
+| Mesmo caso, **fechada** | DP nas duas variantes | K9 congela nas duas, dispensa inativa e gravado íntegro | O cartório sai antes de classificar. `app/ponto/services/cartorio.py:1465-1469,1947-1975` · `app/chamados/tests/test_o66_classe_c_memoria.py:291-317` |
+| Pré-admissão | Fora sem fato. Com fato de ata, conserva o dia | Com EC vigente na fixture, dispensa no primeiro caso, K9 congela a fechada elegível. Com fato, sem dispensa O66 | Pré-admissão por si só não aciona a restrição **pós**-`D` do E1. `app/escala/services/leitor_celula.py:380-393` · `app/ponto/supra_juiz.py:194-214` · `app/chamados/tests/test_o66_classe_c_memoria.py:175-187,291-314` |
+| Férias integrais, dentro do vínculo | Conserva `ausencia` | Sem dispensa O66 e sem bloqueio K9 por O66 | Cobertura integral cala falta. Férias com fato mantêm o ramo próprio. `app/escala/utils.py:1195-1203` · `app/escala/services/leitor_celula.py:389-398` · `app/ponto/supra_juiz.py:282-283,327-330,415-420` |
+| Ativo, dia de trabalho encerrado, sem cobertura e sem batida | Dentro. Incluir `d > D` com data cadastrada e desligamento ainda não efetivado | Sem dispensa O66 e sem bloqueio K9 por O66 | Continua elegível a `FURO_SEM_COBRANCA` com os demais insumos satisfeitos. `app/docs/PROMPTS.md:3551` · `app/colaboradores/services/desligamento.py:25-39,95-98` · `app/ponto/supra_juiz.py:327-330,375-385` |
+
+RED de borda adicional: no próprio dia `D`, preservar a distinção entre zero fato, batida e lâmpada dispensada. O aval transcrito fala de **depois** de `D`. `app/docs/PROMPTS.md:3551` · `app/chamados/tests/test_o66_classe_c_memoria.py:156-173,189-219`
+
+### 7. Arquivos e obras em voo
+
+Núcleo da c81: `app/escala/services/leitor_celula.py:350-393`, `app/ponto/services/cartorio.py:1170-1203,1459-1469`, `app/ponto/supra_juiz.py:155-214` e o RED em `app/chamados/tests/test_o66_classe_c_memoria.py:291-317`. Se mudar a assinatura dos carregadores do supra, os demais chamadores estão em `app/escala/services/cadastro_realidade.py:201`, `app/ponto/management/commands/emitir_furo_retroativo.py:70-73`, `app/ponto/management/commands/supra_juiz.py:175-178` e `app/ponto/management/commands/e6_oraculo.py:187-188`.
+
+Interseção direta com os quatro arquivos de EXPIRAÇÃO informados no enunciado: **nenhuma no núcleo**. Há dependência de leitura de `batidas_apuraveis` em `turnos.py`. A lista efetiva de arquivos modificados pelas outras obras em voo [nao verificado]. `app/docs/BACKLOG.md:1220` · `app/ponto/services/cartorio.py:1242-1244` · `app/ponto/turnos.py:2908-2939`
+
+### 8. Lateral de custo
+
+**Uma chamada de grade por célula do ramo normal, zero consultas extras a `EscalaColaborador` por essa chamada no caminho atual.** O cartório fornece `celulas=` e `ata_do_dia` sempre põe `minutos_previstos` como inteiro, inclusive zero. A dispensa e o teto preservam a chave. A consulta citada no laudo só roda se a célula trabalha, o previsto da ata é `None` e a lista de escalas ainda não foi alimentada. Nesse caminho do leitor, é uma carga por chamada, reutilizada pelos demais dias da mesma janela. Tempo e custo de frota [nao verificado]. `app/ponto/services/cartorio.py:753-763,823-836,930-940,1459-1465` · `app/escala/services/leitor_celula.py:361-374,399-412`
 
 ## 06/12 07:46 · sessao 986deb419df2 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
 
@@ -1109,33 +1180,4 @@ def sondar():
 sondar()
 ```
 
-## 06/12 05:04 · sessao af321fc81f1d · E4B-SCA-25-COBRANCA-INDEVIDA · sonda · origem=Code
-
-RESUMO: verde | proximo: registrar no achado 2 que o c32 rejulgaria 0 no total e 0 em 09/2026, conforme o JSON fornecido [nao verificado] | onde: app/docs/RELATO.md:405
-
-```json
-{
-  "destaque_09_2026": {
-    "competencia": "2026-09",
-    "por_empresa": [],
-    "totais": {
-      "c32_rejulgaria": 0,
-      "c32_rejulgaria_humanos_antigos": 0,
-      "c32_rejulgaria_vereditos_admin": 0,
-      "humanos_antigos_sem_via_admin": 0,
-      "vereditos_admin_sem_via_admin": 0
-    }
-  },
-  "hoje": "2026-12-06",
-  "humanos_antigos": ["faltou", "justificado", "trabalhou"],
-  "por_empresa_competencia": [],
-  "schema": "juliani",
-  "vereditos_admin": ["faltou", "justificado", "trabalhou"]
-}
-```
-
-No JSON fornecido, `por_empresa_competencia` está vazio, o que dá **0 células para rejulgamento no total reportado**. Em **09/2026**, `por_empresa` também está vazio e os cinco contadores são zero. Conferi o JSON em memória. Uma nova execução da sonda em produção e a abrangência da consulta ficam [nao verificado].
-
-Na cópia, os rótulos humanos antigos e os vereditos de admin têm os mesmos três valores: `faltou`, `justificado` e `trabalhou`. O relato registra que o c32 passou a identificar a decisão humana pela via `admin`, que é a mudança medida pelo achado 2. [app/colaboradores/services/pos_vinculo.py:15](/home/ronald/codex_ws/75dc96a919608a67809d77e6ec51a5a2f1c1ec06/app/colaboradores/services/pos_vinculo.py:15), [app/escala/models.py:1772](/home/ronald/codex_ws/75dc96a919608a67809d77e6ec51a5a2f1c1ec06/app/escala/models.py:1772), [app/docs/RELATO.md:406](/home/ronald/codex_ws/75dc96a919608a67809d77e6ec51a5a2f1c1ec06/app/docs/RELATO.md:406)
-
-_10872 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10873 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
