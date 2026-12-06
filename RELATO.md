@@ -1,3 +1,4 @@
+PAREI: ! motor-1935-PAR-PELO-TURNO-classe19 | espera Ronald -- construtor_c4 (20:42 rc=0, logs/PAR-PELO-TURNO/construtor_c4/r.md): classe 19 (extensao diurna apos 00h) fica vermelha na matriz (test_par_pelo_turno_matriz.py:695/699/715: sem_decisao [] x [('sem_decisao',300)]; 5.0 h x 0 h; [] x [('nao',300)]). Zero nasce na guarda da virada (janela_he.py:173/183, saida_efetiva); tirar so a guarda quebra 4 casos L-097/RAMO2(b) (20h-00h10: trabalhado 250->210 min, noturno 130->90). Cura que fecha a classe exige mudar o retorno projetado em ponto/motor_calculo_v2.py:1935-1947 ((01h D+1,0,01h D+1) -> (01h D+1,0,20h D)); replay: 1080 trabalhados, 780 base, 300 na Gestao, 0 h HE; mutante devolve as 3 falhas. motor_v2 = `!` (secao 4). Frase pronta: `libera motor_calculo_v2.py:1935-1947 na PAR fatia 1 classe 19` ou `classe 19 sai da fatia 1 para <obra>`. A fatia 1 (13 sitios) espera; o resto da fila anda.
 PERGUNTA DE DESENHO ACORDA-FATIA2-0612: opus final c4 REPROVA bloqueia 2 classe DESENHO (laudo logs/ACORDA-FATIA2-0612/final/laudo_c4.md): (1) bin/tests/test_acorda.sh vermelho -- _admissao (bin/acorda.py:149-180) exige meta.lock, codex_vagas.conf e /health que as fixtures _arvore (:49-56) e _repo (:666-672) nao montam, caso_23 (:766-786) fica em 0; (2) a c4 tirou PROXIMO.md e lancadores do criterio colhido (rc_sem_colher.py:248-254, :469) sem corte; quem-mais-le faltando disjuntor.py:3044-3055, hook_stop_fila1.py:635/713. B3 segura so o MERGE; libera `DESENHO ACORDA-FATIA2-0612` (so o Ronald). A volta anda: o2 opus (selos petreos) -> c5 Codex (rc_sem_colher.py).
 DECIDIDO PELA LEI CLAUDE.md RAIAS item 3 ("colhido = arquivo dela escrito depois") + contrato rc_sem_colher.py:16,:23: o PROXIMO.md e os lancadores VOLTAM a contar como colheita (criterio da base ec072f65e:235) | contestavel
 RESPONDIDA por construtor_c2 em voo (19:4x): antes: PAREI: censo-SELO-LE-O-RELATO-ROTACIONADO | espera Codex
@@ -705,6 +706,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 20:29 colhido SELO-LE-O-RELATO-ROTACIONADO volta_c2/r.rc (20:27 rc=1): vermelho so em test_alarme_vigia_a_sessao.sh (crontab da volta nao chama o alarme; arvore viva rc 0) = transitorio de base, o mesmo das voltas de hoje. verif_c2 (Codex, diff 38e42712f..dfb44c3ba) + inteira_c2 (pista3, wt -194048) lancados.
 - 20:35 colhido PAR-PELO-TURNO volta_c3/r.rc (20:34 rc=1): vermelho so test_alarme_vigia_a_sessao.sh (transitorio de base). A construtor_c3 (commit 693366847 na wt) deixou a classe 19 da matriz aberta (janela_he.py:173 = 0 apos 00h x matriz aceita sem_decisao 300) -> construtor_c4 (Codex) so classe 19, proibido motor_v2 e :2691; verif + inteira depois dela.
 - 20:38 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR construtor_c9/r.rc (20:37 rc=0): achado so de ambiente (Django ausente na copia do Codex; 91 testes OK local); B1-B4 do verif_c8 curados com RED; commit 7ef930496 na wt (padrao Single Source of Truth / Aggregate Root). verif_c9 (Codex) + volta_c9 lancados.
+- 20:43 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_c3/r.rc (20:37 rc=0): bloqueia 1 = so ambiente; commit 5cf67c5b9 na wt -> verif_c3 + volta_c3 (base 5aae4ee0c); travada por verif_c3/r.rc, volta_c3/r.rc
+- 20:43 colhido SELO-LE-O-RELATO-ROTACIONADO verif_c2/r.rc (20:39 rc=0): bloqueia 2 (recorte trata # em bloco cercado; contraprovas dependem do historico real) -> construtor_c3; inteira_c2 sera superada pela c3; travada por construtor_c3/r.rc
+- 20:43 colhido ORACULO-E6-43-DEFEITOS volta_c3/r.rc (20:40 rc=1): so selo alarme (transitorio de base) -> construtor_c4 (vaga 1); travada por construtor_c4/r.rc
+- 20:43 colhido ACORDA-FATIA2-0612 construtor_o2/r.rc (20:41 rc=0): selos petreos verdes com criterio da base (test_acorda 24 OK) -> c5 Codex volta o criterio colhido em bin/rc_sem_colher.py; merge segue B3 ate DESENHO ACORDA-FATIA2-0612 (Ronald)
+- 20:44 colhido PAR-PELO-TURNO construtor_c4/r.rc (20:42 rc=0): bloqueia 1 = `!` motor_v2:1935-1947 (classe 19) -> PAREI ! no topo; matriz Django nao rodou no Codex [nao verificado]
+- 20:44 SELO construtor_c3 rc=2 PRE_CHECK (bin/__pycache__ na wt, da volta) -> pycache removido, c3 relancada 20:44
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -5653,6 +5660,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**06/12 20:44:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4f0703e19d (272 car., na trilha privada)
+
+**06/12 20:39:51 disjuntor (NEGOU B1)** -- agente a31baab87a6c4294e -- Bash -- alvo sha1:bb87c8dfd4 (175 car., na trilha privada)
 
 **06/12 20:28:09 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:09c470f244 (304 car., na trilha privada)
 
