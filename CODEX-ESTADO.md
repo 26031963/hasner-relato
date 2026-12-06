@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 04:03** · publicado em **06/12/2026 04:09** (UTC-3)
+> Ultima resposta processada: **06/12/2026 04:31** · publicado em **06/12/2026 04:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 04:31 · sessao 9f512ea536fb · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+A c33 está na cópia, sem commit. O diff corrige três arquivos de teste. O `r.md` contém o bloco `MSG:` com a linha LEI-AKITA e os oito rótulos `--only`, quatro das falhas e quatro dos RED da c32. [app/r.md:1](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:1) [nao verificado]
+
+- **`localdate_no_rabo`** sela a lei do relógio da borda. A âncora antiga quebrava antes do cenário. O mutante atualizado troca `hoje` por `timezone.localdate()` e deve fazer R6 acusar o despacho indevido de D+1. [test_feriado_matriz_p1.py:59](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/colaboradores/tests/test_feriado_matriz_p1.py:59)
+- **`maior_vira_maior_igual`** sela a inclusão do dia D. O mutante atualizado troca `>` por `>=` e deve fazer o controle inverso acusar a ausência de D. [test_feriado_matriz_p1.py:71](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/colaboradores/tests/test_feriado_matriz_p1.py:71)
+- **Reverter futuro ou humano.** O traceback passou pela asserção de zero chamadas para o futuro. A falha veio no segundo cenário, cuja fixture gravava apenas `trabalhou`. Agora a fixture lavra pela via `admin` e ambas as asserções continuam exigindo zero chamadas. [test_porta_celula_dia.py:276](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/tests/test_porta_celula_dia.py:276) [nao verificado]
+- **Reverter humano com recálculo.** A fixture agora lavra `justificado` pela via `admin`. O teste continua exigindo zero chamadas ao juiz, uma ao recálculo, DNA restaurado, ata preservada e veredito `justificado`. [test_reverter_regen_recalcula_dinheiro.py:222](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/tests/test_reverter_regen_recalcula_dinheiro.py:222) [nao verificado]
+
+**DECIDIDO PELA LEI E4B-PERGUNTA-SAI-DO-RECONCILIADOR-0612-0020.** As duas fixtures agora usam a via que o juiz único lê. A reversão da c32 salta dias futuros e decisões lavradas pela via `admin`. [supra_juiz.py:724](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/supra_juiz.py:724) · [celula.py:498](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/portas/celula.py:498)
+
+A checagem local confirmou as âncoras e os efeitos dos dois mutantes no despacho isolado. A suite Django e a certificação RED-CERTO pelo Code e pelo opus seguem **[nao verificado]**. [app/r.md:14](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:14) [nao verificado]
 
 ## 06/12 04:03 · sessao a1d36d50ce5e · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · construtor · origem=Code
 
@@ -396,44 +409,4 @@ A igualdade compara o sufixo da legenda da batida devolvida. `app/chamados/tests
 
 Mantenha os casos e as comparações completas. No RED-CERTO, verifique que a legenda sem hora e a formatação direta em UTC derrubam os casos pelo valor exibido. Rode os dois testes F8 e os dois casos de virada de dia da c20 antes de certificar a inteira do novo hash. Resultado dessa execução e efeito em produção [nao verificado]. `app/chamados/tests/test_e4c_f8_sem_banco.py:133`, `app/chamados/tests/test_e4c_f8_matriz.py:64`, `app/ponto/tests/test_procedencia_batida.py:32`, `.claude/skills/cura-e-selos/SKILL.md:38`, `.claude/skills/suite-e-pistas/SKILL.md:45`.
 
-## 06/12 02:37 · sessao 2753deb35eb6 · CRON-NAO-CABE-SOMBRA-87-MIN · leitura · origem=Code
-
-RESUMO: vermelho | proximo: OPUS corrige a grade B6, atualizar CRONS.md e INFRA.md pelo render, rodar a inteira e pedir OPUS final novo | onde: app/docs/RELATO.md:361  
-leis lidas: CRON fonte única e corrente por arquivo (`.claude/skills/crons-e-tabuleiro/SKILL.md:21`), B6.2 (`app/chamados/tests/test_contract_crons.py:277`), `crons.py` do OPUS (`CLAUDE.md:220`), CRON-TETO-DA-GRADE-0612-0020 e CRON-15-FIM-0512-1102 (`app/docs/PROMPTS.md:3560`, `app/docs/PROMPTS.md:3531`).
-
-A `inteira_c11` rodou 19.378 testes e teve quatro falhas. Duas são classe **(a)**, achados da própria obra expostos pela nova medição. Duas são classe **(b)**, a mesma divergência de documentação. Classe **(c)** tem zero ocorrências no anexo. (`falhas.txt:28`, `falhas.txt:60`, `falhas.txt:93`, `falhas.txt:119`, `falhas.txt:124`, `falhas.txt:126`, `app/docs/RELATO.md:419`)
-
-### B6 — classe (a)
-
-**`test_horario_respeita_dependencia_e_duracao`**. `pautas_do_esmeril` dispara às **08:40** (`520`) e declara dependência de `esmeril_espelho`, que dispara às **08:30** e tem **639 s** de duração orçada pela medida, até **08:40:39**. O B6.2 arredonda 639 s para 11 minutos e exige início a partir de **08:41** (`521`). É o mesmo par da última linha da tabela. (`falhas.txt:28`, `falhas.txt:69`, `app/config/crons.py:640`, `app/config/crons.py:643`, `app/chamados/tests/test_contract_crons.py:291`)
-
-**`test_sem_sobreposicao_no_bloco_diario`**. O anexo aponta nove pares em dias em comum. A duração abaixo é a diferença entre o início e o fim orçado impressos pelo teste. (`falhas.txt:39`, `falhas.txt:60`) [nao verificado]
-
-| Dias em comum | Cron que ainda ocupa a janela | Início → fim orçado | Duração | Cron que entra | Fonte |
-|---|---|---|---:|---|---|
-| Todos | `pre_fechamento` | 05:35:00 → 05:37:04 | 124 s | `health_crawl` às 05:37 | `falhas.txt:61` |
-| Todos | `auditar_invariantes_chamados` | 07:18:00 → 07:28:14 | 614 s | `tripwire_tipo_batida` às 07:25 | `falhas.txt:62` |
-| Todos | `auditar_invariantes_chamados` | 07:18:00 → 07:28:14 | 614 s | `marcar_foto_ausente_retro` às 07:26 | `falhas.txt:63` |
-| Todos | `auditar_invariantes_chamados` | 07:18:00 → 07:28:14 | 614 s | `negou_fogo_diario.sh` às 07:27 | `falhas.txt:64` |
-| Todos | `auditar_invariantes_chamados` | 07:18:00 → 07:28:14 | 614 s | `vigia_plantio_overnight` às 07:28 | `falhas.txt:65` |
-| Domingo | `vigiar_motor_autoridade` | 07:48:00 → 07:52:48 | 288 s | `vigia_entrada_faltante` às 07:52 | `falhas.txt:66` |
-| Segunda | `vigiar_familia_escala` | 07:55:00 → 07:58:46 | 226 s | `alertar_justificativas_sla` às 07:57 | `falhas.txt:67` |
-| Segunda | `vigiar_familia_escala` | 07:55:00 → 07:58:46 | 226 s | `alertar_retornos` às 07:58 | `falhas.txt:68` |
-| Todos | `esmeril_espelho` | 08:30:00 → 08:40:39 | 639 s | `pautas_do_esmeril` às 08:40 | `falhas.txt:69` |
-
-A cura da grade vai para o OPUS em `app/config/crons.py`, usando as durações medidas e respeitando a dependência do Esmeril. O aval da trilha A exige uma grade sem colisões B6 e veda nova marca, prazo, exceção ou mudança de folga. (`CLAUDE.md:220`, `app/docs/PROMPTS.md:3531`, `app/config/crons.py:643`)
-
-### Documentação — classe (b)
-
-- **`test_consulta_publica_os_horarios_renderizados`**. A consulta de `app/docs/CRONS.md` publica `noturno.py` às **05:03** todos os dias, e o render da c11 traz **05:02** todos os dias. (`falhas.txt:80`, `falhas.txt:93`, `falhas.txt:95`, `app/docs/RELATO.md:151`)
-- **`test_infra_publica_noturno_e_seu_vizinho`**. `app/docs/INFRA.md` tem a mesma divergência de **05:03** para **05:02** no subteste de `noturno.py`. O anexo aponta esse cron como o subteste que falhou. A duração exata de `noturno.py` na c11 e os horários do vizinho nessa revisão ficam [nao verificado]. (`falhas.txt:99`, `falhas.txt:106`, `falhas.txt:119`, `falhas.txt:121`)
-
-Na volta de construção, atualizar **`app/docs/CRONS.md` e `app/docs/INFRA.md`** a partir da saída de `cd app && python manage.py crons render`, na cópia com a grade corrigida, antes da inteira. O comando imprime o crontab em stdout e fornece os horários para atualizar os Markdown. Gerador direto de Markdown na worktree da c11 [nao verificado]. (`app/core/management/commands/crons.py:49`, `app/config/crons.py:2001`, `app/docs/RELATO.md:151`, `app/docs/RELATO.md:152`)
-
-### Aval e `PROXIMO`
-
-O aval **CRON-TETO-DA-GRADE-0612-0020, opção (b)** manda substituir o teto fixo de **900 s** contado da primeira chamada por um prazo derivado de **disparo do gatilho + maior passo da grade + duração orçada da última empresa + folga**. A corrente espera os carimbos e o aval veta paralelizar o cartório. Os achados 2 e 3 foram registrados como curados na c8. O aceite pede RED com a empresa 2 em **254 s** e em **588 s**, nos dois casos sem `ALARME` de `apurar_furos_diarios`, seguido de **inteira verde e OPUS final novo**. (`app/docs/PROMPTS.md:3560`, `.claude/skills/crons-e-tabuleiro/SKILL.md:25`, `app/docs/RELATO.md:376`)
-
-O texto vigente do `PROXIMO.md` da obra está [nao verificado]. Pelo despacho registrado e pelo resultado da c11, a volta é corrigir a grade pelo OPUS, atualizar os dois docs na árvore que vai à suíte, rodar a inteira e encaminhar ao OPUS final novo. O `RELATO` também registra a pendência de duração medida para `lavrar_cxr_do_motor` e `selo_leitores_no_mesmo_numero` após a retirada de `padrao=60` na c10. O fechamento dessa pendência no delta da c11 fica [nao verificado]. (`app/docs/RELATO.md:151`, `app/docs/RELATO.md:361`, `app/docs/RELATO.md:419`, `app/docs/RELATO.md:425`, `falhas.txt:126`)
-
-_10849 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10850 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
