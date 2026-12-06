@@ -694,6 +694,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 20:10 colhido SELO-LE-O-RELATO-ROTACIONADO volta_c2/r.rc (20:09 rc=1): unico vermelho test_alarme_vigia_a_sessao.sh ("crontab nao chama alarme_sessao_ociosa.py"); o mesmo selo da OK no main e na wt -194048 (20:1x) = transitorio do crontab; arquivado volta_c2.transitorio_2009, volta_c2 relancada
 - 20:16 colhido PAR-PELO-TURNO construtor_c3/r.rc (20:14 rc=0): bloqueia 3 -- 53 falhas triadas (A curadas, C por L-085/L-073 a escrutinar, B base), RED test_lavratura_parcial.py:46; commit 693366847 na wt -191435; volta_c3 lancada. Classe 19 aberta: matriz L-097 (sem_decisao 300) x janela_he.py:181 RAMO2(b) NOTURNO-A-DUAS-RESPOSTAS -> motor_calculo_v2.py:1935 (zona `!`); vai ao verificador.
 - 20:16 DESPACHO ORACULO-E6-43-DEFEITOS: DONO-DOS-6 leitura (6 casos O54 4 + EV-NA-BRECHA-1611 2 -> obra dona L-099) -> Codex (lancada 20:13)
+- 20:18 aval ORDEM-VIVA-0612-2020 recebido: marcador movido, 0612-2015 SUBSTITUIDA, RAIAS +NASCE-EM-ENTREGUE,PERGUNTA-DUPLICATA-1110,SAIDA-NOTURNA,[nome],RESOLVER; FECHAM ORDEM-ACERTO-0303-0850 (superada), V6-FURO-OUTPUT (sem vez), REMEDE-FIM-DE-FESTA (so medida)
+- 20:18 colhido ORACULO-E6-43-DEFEITOS dono_dos_6/r.rc (20:16 rc=0): verde, 6 ESTRUTURA com dona -- col334/col922/col935 -> MOTOR-LE-O-TURNO; col996 -> ESPELHO-VERDADE-FECHO-V2; col114/col884 -> O73 complemento R1-RESIDUO-DO-INTERVALO (L-099)
+- 20:18 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR volta_c8/r.rc (20:15 rc=1): so selo de host test_alarme_vigia_a_sessao (crontab -l vazio no ato; na viva rc=0 as 20:18) = transitorio, classe base; verif_c8 bloqueia 4 -> construtor_c9
+- 20:22 colhido ORACULO-E6-43-DEFEITOS construtor_c3/r.rc (20:14 rc=0): achado, 6 do verif_c2 curados (L-032 na origem turnos.py:629, sem motor_v2 nem :2691), 72 testes, 16 mutantes; commit 6460d5a56 na wt -190242 pela sessao -> volta_c3 + verif_c3 (Codex) lancados. c4 levara lei 1 O-PROJECOES + R1-NOTURNO-DOIS-CASOS.
+- 20:22 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_c2/r.rc (20:18 rc=1): ruff B023 escala/tests/test_dia_batida_c1.py:33 (real) + selo test_alarme_vigia_a_sessao (transitorio: crontab tem a entrada, vivo rc=0) -> construtor_c3 (6 do verif_c2 + B023), wt -185631.
+- 20:22 PUXADA ATELA-PERGUNTA-PROPRIA-SEM-PAR construtor_c9 -> vaga 1 (B1-B4 do verif_c8); PUXADA DIA-DA-BATIDA-JUIZ-UNICO construtor_c3 -> vaga 3. 1o lance dos dois recusado no PRE_CHECK (hash != HEAD da wt; superado ATELA-PERGUNTA-PROPRIA-SEM-PAR construtor_c9/r.rc (20:21 rc=2); superado DIA-DA-BATIDA-JUIZ-UNICO construtor_c3/r.rc (20:21 rc=2)), relancados com o HEAD da wt.
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -5642,6 +5648,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**06/12 20:22:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f5046a6b19 (380 car., na trilha privada)
 
 **06/12 19:50:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:909e43dc1c (233 car., na trilha privada)
 
