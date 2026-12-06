@@ -1,7 +1,159 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 00:10** · publicado em **06/12/2026 00:14** (UTC-3)
+> Ultima resposta processada: **06/12/2026 00:27** · publicado em **06/12/2026 00:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 00:27 · sessao b691a9c7d1ca · E4B-SCA-25-COBRANCA-INDEVIDA · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: fixar o RED da folga pós-julgamento na regen de frota | onde: app/escala/services/cadastro_tipo.py:355  
+leis lidas: L-002 app/docs/LEIS.md:60, L-007 app/docs/LEIS.md:65, L-061 app/docs/LEIS.md:95, P13 app/docs/ADR/0002-celula-e-o-dia.md:44, juiz CSF app/docs/CORTES.md:522, E4B-CONTRATO-UNICO app/docs/PROMPTS.md:3549. Registro na árvore do aval E4B-PERGUNTA-SAI-DO-RECONCILIADOR-0612-0020 [nao verificado].
+
+### 1. Definição
+
+- `app/ponto/supra_juiz.py:724` | `pode_executar_csf(ch, cel, *, agora, janelas_regen, motivo_dia_encerrado=None, motivos=False, quando_aplicavel=False, para_relavra=False)`.
+- `app/ponto/supra_juiz.py:735` | `para_relavra=True` responde se a folga deve ser encaminhada ao cartório. Devolve `False` sem célula, se `trabalha is not False` ou se a via é `admin`. Fora disso, devolve `True` quando há carimbo de reescrita e `julgada_em` é nulo ou estritamente anterior a ele. O carimbo é o mais recente entre `regenerada_em` e `editada_em`. `app/ponto/supra_juiz.py:738`, `app/ponto/supra_juiz.py:741`, `app/escala/services/regeneracao.py:72`
+- `app/ponto/supra_juiz.py:742` | Com o padrão `False`, responde se o sistema pode executar a cobrança sem furo. Exige lavra de cobrança indevida do cartório, código reconhecido, dia encerrado, ausência de marco pendente, de cobrança órfã e de conversa sem veredito. Devolve booleano por padrão, lista de impedimentos com `motivos=True`, ou `None` com `quando_aplicavel=True` se falta lavra ou se ela tem outro veredito. `app/ponto/supra_juiz.py:601`, `app/ponto/supra_juiz.py:613`, `app/ponto/supra_juiz.py:628`, `app/ponto/supra_juiz.py:744`
+
+### 2. Censo de chamadas e referências em `app/` e `bin/`
+
+| Arquivo:linha | Passa `para_relavra`? | O que faz com a resposta |
+|---|---|---|
+| `app/chamados/reconciliador.py:626` | Não | Se `False`, recusa o fecho. Se `True`, prossegue para a baixa das perguntas ancoradas e o fecho. `app/chamados/reconciliador.py:633` |
+| `app/chamados/reconciliador.py:1226` | Não | Qualquer resposta diferente de `None` retira a folga da absolvição genérica. `app/chamados/reconciliador.py:1228` |
+| `app/chamados/reconciliador.py:1691` | **Sim, `True`** | Se `True`, consulta a competência e, se aberta, chama o cartório com `forcar=True`. `app/chamados/reconciliador.py:1697` |
+| `app/chamados/reconciliador.py:1729` | Não | `None` pula, lista com impedimentos adia, lista vazia tenta retratar e conta o fecho. `app/chamados/reconciliador.py:1731` |
+| `app/chamados/reconciliador.py:1826` | Não | Devolve `(cel, csf)`, convertendo `None` em `False` se há conversa. A premissa morta usa `True` para tentar CSF e `None` para seguir ao fecho comum. `app/chamados/reconciliador.py:1827`, `app/chamados/reconciliador.py:1802` |
+| `app/ponto/management/commands/supra_juiz.py:218` | Não | Conta impedimentos no placar. Lista vazia permite simular ou tentar retratação, conforme a opção e a trava. `app/ponto/management/commands/supra_juiz.py:220` |
+| `app/ponto/services/cartorio.py:1199` | Não | Pula a cobrança se `False`. Se `True`, tenta retratar com o motivo da lavra. `app/ponto/services/cartorio.py:1202` |
+| `app/ponto/services/lastro.py:201` | Não | Suprime o fecho por marco quando o CSF se aplica ou há conversa. `app/ponto/services/lastro.py:204` |
+| `app/ponto/services/lastro.py:336` | Não | Usa `False` como retenção. Com `None`, consulta a conversa antes de classificar o chamado no placar do lastro. `app/ponto/services/lastro.py:337` |
+| `app/ponto/services/lastro.py:434` | Não | `True` tenta CSF, `False` preserva, `None` segue para as guardas do fecho por marco. `app/ponto/services/lastro.py:435` |
+| `app/ponto/services/triagem_batida.py:607` | Não | Qualquer resposta diferente de `None`, ou conversa, impede o fecho pela batida. `app/ponto/services/triagem_batida.py:609` |
+| `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:339` | Não | Confere `CSF_COM_CONVERSA_PRESERVADO` com o dia trancado. |
+| `app/ponto/tests/test_e4b_c12e_conversa_sem_banco.py:82` | Não | Confere `CSF_COM_CONVERSA_PRESERVADO` nos destinos da conversa. |
+| `app/ponto/tests/test_e4b_c5_sem_banco.py:275` | Não | Confere o impedimento por conversa redirecionada. |
+| `app/ponto/tests/test_e4b_c5_sem_banco.py:500` | Não | Confere os impedimentos por veredito ou código incompatível. |
+| `app/ponto/tests/test_e4b_c5_sem_banco.py:865` | Não | Confere `CSF_MARCO_PENDENTE` na célula da FK. |
+| `app/ponto/tests/test_o_outbox_celula.py:959` | Não | Confere lista vazia antes da retratação da foto 36424. |
+| `app/ponto/tests/test_o_outbox_celula.py:1037` | Não | Confere a preservação de conversa sem veredito. |
+| `app/ponto/tests/test_supra_juiz_executor.py:63` | Não | Devolve o booleano aos testes com e sem conversa. `app/ponto/tests/test_supra_juiz_executor.py:66` |
+
+| Arquivo:linha | Passa `para_relavra`? | Referência ou uso do parâmetro |
+|---|---|---|
+| `app/ponto/supra_juiz.py:725` | — | Declara o parâmetro com padrão `False`. |
+| `app/ponto/supra_juiz.py:732` | — | Documenta o modo de encaminhamento. |
+| `app/ponto/supra_juiz.py:735` | — | Lê o parâmetro e seleciona a pergunta. |
+| `app/core/juizes.py:316` | — | Registra a função pelo nome como juiz do CSF. |
+| `app/chamados/models.py:755` | — | Cita a função no texto da recusa por conversa. |
+| `app/ponto/tests/test_e4b_c5_sem_banco.py:102` | — | Extrai a função pelo nome para o módulo em memória. `app/ponto/tests/test_e4b_c5_sem_banco.py:103` |
+| `app/ponto/tests/test_e4b_c5_sem_banco.py:422` | — | Entrega a função a `Mock(wraps=...)`. |
+| `app/ponto/tests/test_e4b_c5_sem_banco.py:423` | — | Instala o mock para inspecionar as chamadas anteriores à lavra. `app/ponto/tests/test_e4b_c5_sem_banco.py:427` |
+| `app/ponto/tests/test_e4b_c5_sem_banco.py:696` | — | Lê e substitui a função por um mock que delega à original. |
+| `app/ponto/tests/test_e4b_c5_sem_banco.py:710` | — | Lê `call_args_list` para conferir o dia consultado. |
+| `app/ponto/tests/test_e4b_c5_sem_banco.py:1253` | — | Injeta um dublê que responde `True`. |
+| `app/ponto/tests/test_os6_turno_aberto_saida.py:516` | — | Injeta a função real no módulo de teste. `app/ponto/tests/test_os6_turno_aberto_saida.py:23` |
+| `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:353` | — | Procura a definição pelo nome na AST. |
+| `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:355` | — | Usa o nome como raiz da travessia de chamadas. As definições sintéticas da catraca estão em `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:418`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:438`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:451`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:456`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:461`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:466`. |
+| `app/chamados/tests/e4b_c7_mutantes.py:38` | Não, texto | Copia a chamada de lastro como alvo de mutação. |
+| `app/chamados/tests/e4b_c7_mutantes.py:78` | — | Procura `para_relavra=False` na assinatura como âncora textual. |
+| `app/chamados/tests/e4b_c7_mutantes.py:79` | — | Reescreve a assinatura no mutante, mantendo `para_relavra=False` e acrescentando `evento_de_celula`. |
+| `app/chamados/tests/e4b_c7_mutantes.py:93` | Não, texto | Troca a consulta do cartório por um trecho que ignora a resposta. |
+
+Chamadas adicionais por apelido de import, `getattr` ou em `bin/` [nao verificado].
+
+### 3. Segunda pergunta no reconciliador
+
+- `app/config/crons.py:394` → `app/chamados/management/commands/consumir_eventos_celula.py:31` → `app/chamados/reconciliador.py:1593` → `app/chamados/reconciliador.py:1640` | O consumidor chega ao despacho depois da rejunção, antes de carimbar perguntas e tentar CSF. A regen e a edição de dia emitem eventos para folgas reescritas até hoje. `app/chamados/reconciliador.py:1638`, `app/ponto/portas/celula.py:328`, `app/ponto/portas/celula.py:699`, `app/ponto/portas/celula.py:1017`
+- `app/chamados/reconciliador.py:1676` | Seleciona folgas do lote com `regenerada_em` ou `editada_em`. Escolhe o primeiro chamado vivo de `FURO_MODULES` por dia forte, em ordem de PK. `app/chamados/reconciliador.py:1683`, `app/chamados/juizes.py:89`
+- `app/chamados/reconciliador.py:1691` | **Sim:** competência entregue pula o dia. Na aberta, força `julgar_celula`, que pode lavrar a cobrança da folga. **Não:** pula o despacho, inclusive se o julgamento já alcançou a reescrita ou se a via é `admin`. Em ambos os casos, a etapa seguinte relê a célula e usa a pergunta normal de CSF. `app/chamados/reconciliador.py:1693`, `app/chamados/reconciliador.py:1697`, `app/ponto/supra_juiz.py:738`, `app/ponto/services/cartorio.py:1955`, `app/chamados/reconciliador.py:1713`, `app/chamados/reconciliador.py:1729`
+
+### 4. Cobertura na regen
+
+- **Sim, na regen com recálculo.** A reescrita da célula gerada carimba `regenerada_em` e conserva o julgamento anterior para dias até hoje. `_o_chao_do_dia_mudou` força `julgar_celula` nos dias tocados até hoje, excluídos os vereditos humanos. A edição usa o mesmo caminho com `editada_em`. `app/ponto/portas/celula.py:297`, `app/ponto/portas/celula.py:308`, `app/ponto/portas/celula.py:312`, `app/ponto/portas/celula.py:393`, `app/ponto/portas/celula.py:469`, `app/ponto/portas/celula.py:481`, `app/ponto/portas/celula.py:676`, `app/ponto/portas/celula.py:700`
+- **A porta viva já recebe a folga pós-julgamento.** O cartório usa a reescrita e o código do classificador para selecionar cobranças legadas vivas na fila sem `marcos_faltantes`. Passa `(reescrita, ids)` a `CelulaDia.lavrar_veredito` no ramo normal e no ramo sem adesão. A porta delegada grava ou retira `ata.lavra_csf`, respeita o admin, e `carimbar` registra `julgada_em`. `app/ponto/services/cartorio.py:2201`, `app/ponto/services/cartorio.py:2220`, `app/ponto/services/cartorio.py:1355`, `app/ponto/services/cartorio.py:1955`, `app/escala/models.py:1839`, `app/ponto/portas/celula.py:1127`, `app/ponto/portas/celula.py:1145`, `app/ponto/portas/celula.py:1279`
+- **Não, no ato da regen de frota.** `salvar_tipo` passa `recalculo=False`, então a regen emite o evento e pula aquela chamada síncrona ao cartório. Hoje o despacho de `:1691` cobre essa passagem. A troca de município e a regen de hoje pelo cron também passam `recalculo=False`. `app/escala/services/cadastro_tipo.py:323`, `app/escala/services/cadastro_tipo.py:355`, `app/ponto/portas/celula.py:328`, `app/ponto/portas/celula.py:469`, `app/chamados/reconciliador.py:1691`, `app/colaboradores/services/vinculo.py:972`, `app/ponto/management/commands/gerar_celulas.py:324`
+- **Borda da cobertura.** O ramo de dia passado fora do fim do vínculo grava `trabalha` e `dna` sem novo carimbo. Se não havia carimbo de reescrita, a lavra específica da folga fica sem esse insumo. `app/ponto/portas/celula.py:272`, `app/ponto/portas/celula.py:279`, `app/ponto/services/cartorio.py:2207`
+
+### 5. Testes e RED [nao verificado]
+
+- `app/ponto/tests/test_e4b_c5_sem_banco.py:415:test_RED_evento_da_frota_entrega_folga_ao_cartorio_antes_do_csf` | É o selo direto do **sim** com `julgada_em` anterior à reescrita. Exige que o consumidor consulte o juiz, despache uma vez e feche pela lavra fabricada no dublê. A exigência de despacho muda de sentido com (b). O mutante correspondente retira essa chamada. `app/ponto/tests/test_e4b_c5_sem_banco.py:418`, `app/ponto/tests/test_e4b_c5_sem_banco.py:426`, `app/ponto/tests/test_e4b_c5_sem_banco.py:441`, `app/chamados/tests/e4b_c7_mutantes.py:88`
+- `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:271:test_red_2_intervalo_frota_sem_recalculo` | Fixa a ordem em ORM: antes do consumo, folga e evento pendente sem `lavra_csf`; depois, `resolvido/sistema` e trilha de lavra. A fixture cria o dia sem armar `julgada_em` anterior, por isso o caso pós-julgamento precisa do RED próprio. `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:285`, `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:295`, `app/chamados/tests/_dia_regularizado.py:11`
+- `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:309:test_red_2_editar_dia_entrega_a_folga` | Controle do **não** por `admin`: a edição gera evento, preserva `trabalhou/admin` e o chamado segue vivo. `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:315`, `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:329`
+- `app/ponto/tests/test_e4b_c5_sem_banco.py:387:test_RED_folga_de_hoje_reentrega_amanha_e_fecha` | Controle com julgamento posterior à edição e lavra já válida. O evento espera a virada e retrata uma vez. `app/ponto/tests/test_e4b_c5_sem_banco.py:391`, `app/ponto/tests/test_e4b_c5_sem_banco.py:405`
+- `app/ponto/tests/test_e4b_c5_sem_banco.py:1345:test_RED_juiz_responde_igual_para_os_tres_chamadores` | Fixa a pergunta normal de CSF. A âncora do mutante depende da assinatura antiga. As fixtures E4B e OS6 também extraem o helper do reconciliador por nome. `app/chamados/tests/e4b_c7_mutantes.py:78`, `app/ponto/tests/test_e4b_c5_sem_banco.py:224`, `app/ponto/tests/test_os6_turno_aberto_saida.py:340`
+- **RED de cadastro.** Alterar o template de um vínculo ativo para transformar em folga um dia passado de competência aberta, antes de trabalho, com `furo/cartorio`, `julgada_em=t0` e `intervalo_pendente` vivo da fila sem `marcos_faltantes`. Após reescrita em `t1 > t0`, esperar que a regen julgue a nova folga pela porta P13 antes do consumo. Conferir `julgada_em >= t1` e a trilha de `COBRANCA_EM_DIA_SEM_TRABALHO` para o chamado antes do fecho. O CSF retrata uma vez quando as guardas liberam. A segunda passada pode retirar a chave da ata depois do fecho. `app/escala/services/cadastro_tipo.py:353`, `app/ponto/tests/test_e4b_c5_sem_banco.py:415`, `app/ponto/portas/celula.py:1131`, `app/ponto/portas/celula.py:1141`, `app/ponto/portas/celula.py:1279`, `app/ponto/services/cartorio.py:1996`, `app/ponto/services/cartorio.py:1047`, `app/ponto/portas/celula.py:1136`
+- **RED do consumidor.** Entregar isoladamente o evento dessa folga com `julgada_em=t0 < t1`, `furo/cartorio` antigo e sem lavra de CSF da reescrita. Esperar zero despacho ao cartório pelo consumidor, `None` na consulta com `quando_aplicavel=True` e zero retratação **por CSF**. Hoje a segunda pergunta aceita o despacho. Execução dos RED [nao verificado]. `app/chamados/reconciliador.py:1691`, `app/chamados/reconciliador.py:1697`, `app/chamados/reconciliador.py:1729`, `app/ponto/supra_juiz.py:606`, `app/ponto/supra_juiz.py:744`
+
+### 6. Leitores do resultado
+
+- `app/chamados/reconciliador.py:1640` | Único chamador do despacho. Descarta o dicionário de `julgar_celula`. Os leitores recebem a célula e o estado do chamado gravados. `app/chamados/reconciliador.py:1697`, `app/ponto/services/cartorio.py:2198`
+- `app/ponto/supra_juiz.py:563` | Lê semanticamente `ata.lavra_csf` se a cobrança está nomeada e o carimbo coincide com a reescrita. Alimenta a autorização e o motivo da retratação usados pelos chamadores do item 2. `app/ponto/supra_juiz.py:569`, `app/ponto/supra_juiz.py:581`, `app/ponto/supra_juiz.py:603`
+- `app/chamados/reconciliador.py:1642` | Carimba perguntas absolvidas pela célula. `app/chamados/reconciliador.py:847`
+- `app/chamados/reconciliador.py:1645` | Relê a lavra para CSF e devolve fechados e adiamento. `app/chamados/reconciliador.py:1713`, `app/chamados/reconciliador.py:1738`
+- `app/chamados/reconciliador.py:1647` | Testa a absolvição genérica, que cede quando há CSF aplicável. O mesmo predicado é lido pelo vigia e pelas guardas de nascimento de chamados de turno. `app/chamados/reconciliador.py:1226`, `app/chamados/reconciliador.py:1498`, `app/chamados/models.py:1029`, `app/chamados/models.py:1138`, `app/chamados/models.py:1182`
+- `app/chamados/reconciliador.py:1651` | A etapa de premissa morta relê célula e CSF. O vigia usa a mesma consulta para medir retenções. `app/chamados/reconciliador.py:1802`, `app/chamados/management/commands/reconciliar_chamados.py:89`
+- `app/chamados/reconciliador.py:1654` | Órfãs leem lâmpadas e vitalidade. `app/chamados/reconciliador.py:1287`
+- `app/chamados/reconciliador.py:1662` | O fechador de lastro relê célula, marcos e CSF. `app/ponto/services/lastro.py:431`
+- `app/chamados/reconciliador.py:1603` | A fábrica relê as células dos dias do lote e sai para dia sem trabalho. `app/chamados/services/fabrica_da_celula.py:112`, `app/chamados/services/fabrica_da_celula.py:299`
+- `app/chamados/reconciliador.py:1604` | A ponta pequena verifica a presença de veredito para os dias do lote. `app/ponto/services/ponta_pequena.py:55`, `app/ponto/services/ponta_pequena.py:118`
+- `app/chamados/reconciliador.py:1593` | O consumidor lê o adiamento e acumula os contadores. Na baixa, falha gasta tentativa, adiamento conserva a pendência e sucesso grava `processado_em`. `app/chamados/reconciliador.py:1594`, `app/chamados/reconciliador.py:1611`
+- `app/chamados/management/commands/consumir_eventos_celula.py:31` | Único leitor de produção do dicionário retornado pelo consumidor. O comando do cron exibe `retratados`, `premissa`, `orfas`, `disputas_barradas`, `adiados` e `falhas`. Os vigias de reconciliação, órfãs e lastro consultam o estado persistido da fila. `app/chamados/management/commands/consumir_eventos_celula.py:35`, `app/config/crons.py:394`, `app/chamados/management/commands/reconciliar_chamados.py:69`, `app/chamados/reconciliador.py:1417`, `app/ponto/services/lastro.py:465`
+
+## 06/12 00:25 · sessao 70db488e4e7f · - · - · origem=Ronald (tmux)
+
+6. Censo do resultado
+
+- `app/chamados/reconciliador.py:1640` | Único chamador de `_julgar_folgas_reescritas_do_lote`. O efeito é persistido na célula e no chamado. O retorno de `julgar_celula` é descartado em `app/chamados/reconciliador.py:1697` e produzido em `app/ponto/services/cartorio.py:2198`.
+- `app/chamados/reconciliador.py:1642` | Perguntas absolvidas leem a célula e a vitalidade para carimbar. `app/chamados/reconciliador.py:732`, `app/chamados/reconciliador.py:747`, `app/chamados/reconciliador.py:847`.
+- `app/chamados/reconciliador.py:1645` | O CSF relê as células dos dias do lote e retorna fechos e adiamento. `app/chamados/reconciliador.py:1713`, `app/chamados/reconciliador.py:1729`.
+- `app/chamados/reconciliador.py:1647` | A absolvição genérica de turno relê a célula e cede quando o CSF se aplica. `app/chamados/reconciliador.py:1190`, `app/chamados/reconciliador.py:1218`, `app/chamados/reconciliador.py:1226`. A mesma leitura abastece o vigia e a guarda de nascimento. `app/chamados/reconciliador.py:1498`, `app/chamados/models.py:1029`, `app/chamados/models.py:1138`, `app/chamados/models.py:1182`.
+- `app/chamados/reconciliador.py:1651` | Premissa morta reconsulta a célula e o CSF. `app/chamados/reconciliador.py:1802`, `app/chamados/reconciliador.py:1825`. O vigia usa o mesmo retorno para contar retidos. `app/chamados/management/commands/reconciliar_chamados.py:89`.
+- `app/chamados/reconciliador.py:1654` | Órfãs consultam lâmpada e vitalidade. `app/chamados/reconciliador.py:1287`.
+- `app/chamados/reconciliador.py:1662` | Lastro relê célula e CSF. `app/ponto/services/lastro.py:431`.
+- `app/chamados/reconciliador.py:1603` | A fábrica relê as células do lote e sai para dia sem trabalho. `app/chamados/services/fabrica_da_celula.py:299`, `app/chamados/services/fabrica_da_celula.py:112`.
+- `app/chamados/reconciliador.py:1604` | A decisão de ponta pequena por dia do lote verifica se há veredito. `app/ponto/services/ponta_pequena.py:55`, `app/ponto/services/ponta_pequena.py:118`.
+- `app/chamados/reconciliador.py:1593` | O consumidor lê o adiamento para deixar o evento pendente, registrar falha ou marcá-lo processado. `app/chamados/reconciliador.py:1611`.
+- `app/chamados/management/commands/consumir_eventos_celula.py:31` | Único leitor de produção do dicionário do consumidor. Exibe retratados, premissa, órfãs, disputas barradas, adiados e falhas. `app/chamados/management/commands/consumir_eventos_celula.py:35`, `app/config/crons.py:394`.
+- `app/chamados/management/commands/reconciliar_chamados.py:69` | Vigia do estado persistido. Também leem a pendência os vigias de órfãs e lastro. `app/chamados/reconciliador.py:1417`, `app/ponto/services/lastro.py:464`.
+- `app/ponto/supra_juiz.py:563` | Único leitor semântico de `ata['lavra_csf']`. A autorização e o texto da retratação consomem sua resposta. `app/ponto/supra_juiz.py:569`, `app/ponto/supra_juiz.py:581`, `app/ponto/supra_juiz.py:603`.
+- `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:271:test_red_2_intervalo_frota_sem_recalculo` | O teste ORM exige evento pendente sem `lavra_csf` após regen e, após consumo, resolução via sistema e auditoria da lavra. `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:285`, `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:295`. A fixture grava ata e DNA. O `julgada_em` anterior à regen não está demonstrado nela. `app/chamados/tests/_dia_regularizado.py:11`.
+- `app/ponto/tests/test_e4b_c5_sem_banco.py:415:test_RED_evento_da_frota_entrega_folga_ao_cartorio_antes_do_csf` | O teste com `julgada_em` anterior à reescrita exige despacho e consulta do consumidor e uma única ocorrência. `app/ponto/tests/test_e4b_c5_sem_banco.py:418`, `app/ponto/tests/test_e4b_c5_sem_banco.py:437`, `app/ponto/tests/test_e4b_c5_sem_banco.py:441`.
+- `app/ponto/tests/test_e4b_c5_sem_banco.py:224` | A fixture extrai a função privada por nome. Outra extração está em `app/ponto/tests/test_os6_turno_aberto_saida.py:340`. O mutante da chamada ao cartório está em `app/chamados/tests/e4b_c7_mutantes.py:88`.
+
+## 06/12 00:25 · sessao 57db95eeecf7 · - · - · origem=Ronald (tmux)
+
+- `app/ponto/tests/test_e4b_c5_sem_banco.py:415:test_RED_evento_da_frota_entrega_folga_ao_cartorio_antes_do_csf` fixa o SIM de `para_relavra`. A célula está em folga editada, com `furo/cartorio` e `julgada_em` anterior à reescrita. O teste exige que o consumidor consulte o juiz, chame o cartório uma vez e resolva o chamado pela lavra criada no dublê. Essa ordem muda com (b). `app/ponto/tests/test_e4b_c5_sem_banco.py:416`, `app/ponto/tests/test_e4b_c5_sem_banco.py:441`
+- `app/chamados/tests/e4b_c7_mutantes.py:88` remove o despacho ao cartório para matar o teste acima. `app/chamados/tests/e4b_c7_mutantes.py:78` usa `para_relavra=False` como âncora textual em outro mutante. A igualdade da resposta CSF entre consumidor, comando e cartório continua coberta em `app/ponto/tests/test_e4b_c5_sem_banco.py:1345:test_RED_juiz_responde_igual_para_os_tres_chamadores`.
+- `app/ponto/tests/test_e4b_c5_sem_banco.py:523:test_RED_E_folga_reescrita_contorna_a_lavra`, `app/ponto/tests/test_e4b_c5_sem_banco.py:527:test_RED_c21_consumidor_so_le_a_lavra_gravada` e `app/ponto/tests/test_e4b_c5_sem_banco.py:535:test_RED_evento_entrega_folga_reescrita_com_lavra_humana` testam a leitura da lavra gravada e a precedência do admin. A fixture chama diretamente `_retratar_cobrancas_das_celulas_do_lote`. `app/ponto/tests/test_e4b_c5_sem_banco.py:448`, `app/ponto/tests/test_e4b_c5_sem_banco.py:457`
+- `app/ponto/tests/test_e4b_c5_sem_banco.py:224` e `app/ponto/tests/test_os6_turno_aberto_saida.py:340` extraem `_julgar_folgas_reescritas_do_lote` por nome. Se a definição sair, a extração falha em `app/chamados/tests/e4_apoio.py:18`.
+- RED de cadastro. Edite um template compartilhado para tornar folga um dia passado em competência aberta. A célula anterior é de trabalho, `furo/cartorio`, `julgada_em=t0`, com cobrança legada da fila sem `marcos_faltantes`. A reescrita marca `t1>t0`. Esperado em (b) é julgamento da nova folga na regen, lavra `COBRANCA_EM_DIA_SEM_TRABALHO` para o chamado pela porta P13, seguida de execução CSF quando as guardas permitem. O ato de lavra deve poder ser visto na trilha, pois uma segunda passada após o fecho pode retirar `ata.lavra_csf`. A frota passa `recalculo=False` e hoje pula o julgamento explícito da regen. `app/escala/services/cadastro_tipo.py:323`, `app/escala/services/cadastro_tipo.py:355`, `app/ponto/portas/celula.py:308`, `app/ponto/portas/celula.py:469`, `app/ponto/portas/celula.py:1127`, `app/ponto/portas/celula.py:1141`, `app/ponto/services/cartorio.py:1047`
+- RED do consumidor. Entregue o evento de uma folga reescrita em `t1`, com `julgada_em=t0<t1`, veredito anterior `furo/cartorio` e ata sem lavra CSF aplicável. Esperado em (b) é zero despacho ao cartório, zero retratação CSF e `None` na consulta com `quando_aplicavel=True`. Hoje a segunda pergunta permite o despacho. `app/ponto/tests/test_e4b_c5_sem_banco.py:415`, `app/chamados/reconciliador.py:1691`, `app/chamados/reconciliador.py:1697`, `app/chamados/reconciliador.py:1729`, `app/ponto/supra_juiz.py:606`, `app/ponto/supra_juiz.py:744`
+- Leis lidas: `app/docs/LEIS.md:60` L-002, `app/docs/LEIS.md:65` L-007, `app/docs/LEIS.md:95` L-061, `app/docs/ADR/0002-celula-e-o-dia.md:44` porta P13, `app/docs/PROMPTS.md:3549` E4B-CONTRATO-UNICO-0512-1930. Registro do aval E4B-PERGUNTA-SAI-DO-RECONCILIADOR-0612-0020 na árvore [nao verificado].
+
+## 06/12 00:24 · sessao def412e67c2e · - · - · origem=Ronald (tmux)
+
+4. **Sim na regen com recálculo.** A regeneração atualiza `trabalha` e `regenerada_em`, preserva o julgamento anterior no passado e chama `julgar_celula(..., forcar=True)` nos dias tocados até hoje, excluídos os vereditos humanos. `app/ponto/portas/celula.py:297`, `app/ponto/portas/celula.py:308`, `app/ponto/portas/celula.py:312`, `app/ponto/portas/celula.py:393`, `app/ponto/portas/celula.py:469`, `app/ponto/portas/celula.py:481`
+
+- O cartório recebe a folga com reescrita registrada e usa o classificador para identificar a cobrança legada viva sem `marcos_faltantes` na fila. Passa `(reescrita, ids)` a `CelulaDia.lavrar_veredito` nos dois ramos. A porta grava ou retira `ata['lavra_csf']` e preserva o veredito do admin. `app/ponto/services/cartorio.py:1335`, `app/ponto/services/cartorio.py:1355`, `app/ponto/services/cartorio.py:1613`, `app/ponto/services/cartorio.py:1955`, `app/ponto/services/cartorio.py:2205`, `app/ponto/services/cartorio.py:2220`, `app/escala/models.py:1839`, `app/ponto/portas/celula.py:1127`, `app/ponto/portas/celula.py:1145`
+- **Não no ato da regen de frota.** A alteração de template chama a regen com `recalculo=False`; a folga tocada gera evento, e hoje o reconciliador encaminha ao cartório se `julgada_em` for anterior à reescrita. O teste da frota fixa essa ordem, inclusive a consulta à segunda pergunta antes da lavra. `app/escala/services/cadastro_tipo.py:353`, `app/ponto/portas/celula.py:328`, `app/ponto/portas/celula.py:469`, `app/ponto/supra_juiz.py:741`, `app/chamados/reconciliador.py:1691`, `app/chamados/reconciliador.py:1697`, `app/ponto/tests/test_e4b_c5_sem_banco.py:415:test_RED_evento_da_frota_entrega_folga_ao_cartorio_antes_do_csf`
+- A folga decorrente de encerramento de vínculo no passado tem um ramo que grava apenas `trabalha` e `dna`. Sem carimbo anterior de regeneração ou edição, essa folga não entra na lavra específica de reescrita. `app/ponto/portas/celula.py:272`, `app/ponto/portas/celula.py:279`, `app/ponto/services/cartorio.py:2207`
+
+Leis lidas — escritor único e juiz único em `app/docs/PROMPTS.md:3549`, testemunha lê em `app/docs/LEIS.md:60`, declaração do juiz CSF em `app/docs/CORTES.md:522`. Aval nominal c28 na árvore [nao verificado].
+
+## 06/12 00:24 · sessao a4e3cf9812d4 · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · construtor · origem=Code
+
+Cura c3 implementada na cópia. O leitor gravado consulta `turno_aberto_de` pela forma em lote e devolve a linha materializada cuja entrada coincide com a julgada. O dashboard inicial e o JSON usam a mesma lista para o número e o card. A rota `/ponto/turnos-abertos/` também consulta o juiz em lote. Apliquei na cópia a baixa desse pendente, com zero juízes novos. [r.md](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:6) [nao verificado]
+
+Na base `5bc408acf`, os cinco testes focados produziram seis falhas por asserção, contando as duas variantes sem prazo. Com a cura, 39 testes passaram na execução local com dublês do Django. A contagem de carga foi de cinco chamadas para um colaborador e cinco para seis. [REDs e contagem](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:11)
+
+Cada mutante derrubou o teste correspondente: [nao verificado]
+
+- **M1** restaurou o prazo pelo vínculo da data gravada, desligando a consulta ao juiz. [r.md:15](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:15)
+- **M2** voltou a incluir linhas com prazo `None` que o juiz não selecionou. [r.md:16](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:16)
+- **M3** retirou do lote as bordas da véspera, fazendo a batida solta das 06h59 contar às 23h30. [r.md:17](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:17)
+- **M4a** restaurou a contagem do dashboard pelo estoque e o recorte de 24h do card. **M4b** restaurou o pareamento histórico e o corte de 26h da tela de abertos. [r.md:18](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:18)
+
+O runner padrão parou no import de `django.core`. A comparação SQL está no teste para a inteira. PostgreSQL, execução no runner da casa e impacto em produção [nao verificado]. O censo e o corpo do commit estão no `r.md` para conferência pelo Code e pelo Opus. [r.md:23](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:23) [nao verificado]
 
 ## 06/12 00:10 · sessao ec26c34e85ca · INVENTARIO-GERADOR · construtor · origem=Code
 
@@ -391,108 +543,4 @@ Conferência independente com o texto oficial da CLT, suíte inteira da aplicaç
 
 Apliquei o `JUIZ-FECHADA` aos dois selos identificados no anexo. No texto atual, **nenhum dos dois nomeia um dos 12**. O juiz também examina o texto da base. Esse lado da comparação e o conjunto completo de arquivos tocados no diff c15→c16 ficam [nao verificado]. `bin/codex_pergunta.sh:294`, `bin/codex_pergunta.sh:297`, `bin/codex_pergunta.sh:302`, `bin/tests/test_grade_fonte_em_dados.py:783`, `bin/tests/test_grade_publicada.py:947`.
 
-## 05/12 22:48 · sessao 11aee1cd782f · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-**c27 em memória: 45 mutantes, 45 mortos por asserção, 0 sobreviventes e 0 âncoras inválidas.** Atualizei as nove âncoras e preservei os 45 mutantes. O executor rejeita âncoras ausentes ou duplicadas antes do controle. As mudanças de código ficaram no executor e na bateria de testes. [Executor](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/chamados/tests/e4b_c7_mutantes.py:275) [nao verificado]
-
-- `cartorio_ignora_lavra_anterior` exclui a lavra anterior da reserva ao CSF. Com entrada às 19h e saída às 07h registradas, o cartório grava `concorde` e mantém o chamado aberto nessa passada. O mutante resolve o chamado, com e sem fio. [Teste do cartório](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/tests/test_e4b_c5_sem_banco.py:1279) [nao verificado]
-- `absolvicao_antes_da_relavra` executa a absolvição genérica antes do CSF. No teste, um chamado tem lavra CSF e o outro é de folga sem batidas. Os dois fecham, mas o mutante inverte a ordem esperada das notas de `34, 35` para `35, 34`. [Teste do consumidor](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/tests/test_e4b_c5_sem_banco.py:325) [nao verificado]
-
-Os 56 testes da bateria de ponto em memória passaram, incluindo **col246, célula 136215, chamado 36424**. O recorte completo da c27, a execução ORM e a certificação pelo Code e pelo opus ficam [nao verificado]. [Caso col246](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/tests/test_e4b_c5_sem_banco.py:236) · [Relatório r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:1) [nao verificado]
-
-## 05/12 22:47 · sessao 46c3b97dbe52 · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · verificador · origem=Code
-
-RESUMO: achado | proximo: fechar os sobreviventes de derivação e data antes do opus | onde: app/ponto/tests/test_contract_juiz_expiracao.py:115  
-leis lidas: LEI-AKITA 2 e 5 (`CLAUDE.md:14`, `CLAUDE.md:22`), MÃO ÚNICA (`CLAUDE.md:154`), L-002, L-021 e L-113 (`app/docs/LEIS.md:60`, `app/docs/LEIS.md:72`, `app/docs/LEIS.md:155`).
-
-## 1. RED-CERTO
-
-O anexo mostra dez falhas em asserções. A reconstrução em memória dos dois tetos descritos para a base reproduziu as dez. Na cura, os 14 testes isolados passaram com os corpos da cópia, `unittest` e dublês de ORM e fuso. A identidade da base e a reexecução do recorte Django de 15.389 testes ficam [nao verificado]. `app/docs/BACKLOG.md:1220` · `app/ponto/tests/test_colabs_em_turno_stored.py:81` · `app/ponto/tests/test_contract_juiz_expiracao.py:126` · `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:354`
-
-| Falha | Motivo | Veredito |
-|---|---|---|
-| `test_escala_responde_pela_data_do_turno` | A base mantém a candidata às 21h30. O vínculo diurno encerrado ainda cobre `data_turno` e dá prazo às 21h. `app/ponto/tests/test_colabs_em_turno_stored.py:120` | **certo** |
-| `test_sem_escala_ou_sem_fim_continua_viva` — sem escala | O teto pela entrada elimina a candidata. O juiz devolve `None` sem escala. `app/ponto/tests/test_colabs_em_turno_stored.py:111` · `app/ponto/turnos.py:1995` | **certo** |
-| `test_sem_escala_ou_sem_fim_continua_viva` — escala sem hora de fim | O teto pela entrada elimina a candidata. A janela sem fim dá prazo `None`. `app/ponto/tests/test_colabs_em_turno_stored.py:112` · `app/ponto/turnos.py:1998` | **certo** |
-| `test_vence_so_pela_entrada_e_segue_viva_pelo_juiz` | Entrada às 8h mais jornada e margem dá 20h. Às 20h30 a candidata ainda vive pelo juiz, cujo prazo é 21h. `app/ponto/tests/test_colabs_em_turno_stored.py:98` | **certo** |
-| `test_vence_so_pelo_fim_gravado_e_segue_viva_pelo_juiz` | Fim gravado às 16h mais margem dá 20h. Às 20h30 a candidata ainda vive pelo juiz, cujo prazo é 21h. `app/ponto/tests/test_colabs_em_turno_stored.py:106` | **certo** |
-| `test_vence_so_pelo_juiz_com_fim_gravado_tardio_ou_nulo` — fim às 18h | Os tetos antigos permitem a candidata às 21h30. O juiz vence às 21h. `app/ponto/tests/test_colabs_em_turno_stored.py:91` | **certo** |
-| `test_vence_so_pelo_juiz_com_fim_gravado_tardio_ou_nulo` — fim nulo | O teto pela entrada permite a candidata às 21h30. A escala do turno dá prazo às 21h mesmo com o campo nulo. `app/ponto/tests/test_colabs_em_turno_stored.py:91` | **certo** |
-| `test_ninguem_recalcula_o_prazo_da_aberta` | O AST detecta a soma de fim gravado e margem no leitor. A reconstrução aponta `turnos_em_turno_stored`. `app/ponto/tests/test_contract_juiz_expiracao.py:109` · `app/ponto/tests/test_contract_juiz_expiracao.py:129` | **certo** |
-| `test_MORDE_sitio_novo_e_lista_velha_ficam_vermelhos` | A asserção esperava só o sítio sintético `regua_para`. O sítio antigo já presente no censo acrescenta um segundo resultado. `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:408` | **errado** como RED da expiração |
-| `test_a_arvore_nao_tem_sitio_novo_nem_lista_velha` | A guarda detecta `ativa=True` fora da lista. A reconstrução aponta `turnos_em_turno_stored`. É a guarda estrutural do mutante (d). `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:348` · `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:354` | **errado** como RED direto da expiração |
-
-## 2. Mutantes executados em memória
-
-| Mutante | Resultado |
-|---|---|
-| **(a)** Recalcular no leitor com `janela_turno_de` e `timedelta` sob apelidos | **Morto** por `test_ninguem_recalcula_o_prazo_da_aberta`. A variante equivalente `agora - margem > fim` **sobreviveu**. A guarda só procura soma. `app/ponto/tests/test_contract_juiz_expiracao.py:29` · `app/ponto/tests/test_contract_juiz_expiracao.py:115` |
-| **(b)** Ignorar o fim gravado | **Sobreviveu por construção.** A mutação tem AST idêntica à cura. O juiz já usa o fim da janela da escala. O inverso, priorizar o fim gravado, **morreu** em `test_vence_so_pelo_fim_gravado_e_segue_viva_pelo_juiz` e no subcaso de fim tardio. `app/ponto/turnos.py:1987` · `app/ponto/tests/test_colabs_em_turno_stored.py:95` · `app/ponto/tests/test_colabs_em_turno_stored.py:108` |
-| **(c)** Ignorar a escala da data do turno | Passar `tipo=None` **morreu** em `test_escala_responde_pela_data_do_turno`. Buscar o vínculo pela data de `agora` **sobreviveu** aos 14 testes. O caso de troca consulta às 21h30 do próprio `data_turno`, e a borda noturna mantém o mesmo vínculo. `app/ponto/selecao_periodo.py:271` · `app/ponto/tests/test_colabs_em_turno_stored.py:120` · `app/ponto/tests/test_colabs_em_turno_stored.py:127` |
-| **(d)** Repor a exceção `ativa=True` no semselo5 | A exceção sozinha **morreu** por lista velha em `test_a_arvore_nao_tem_sitio_novo_nem_lista_velha`. Ao repor também o filtro, a guarda aceita a exceção e `test_escala_responde_pela_data_do_turno` **mata** a regressão de valor. `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:348` · `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:360` · `app/ponto/tests/test_colabs_em_turno_stored.py:125` |
-
-## 3. Censo AST dos leitores
-
-- Nos 791 arquivos Python de produção examinados, resolvendo apelidos de import, a única soma encontrada de fim mais margem **para expirar** está no juiz. Os leitores diretos são `turnos_em_turno_stored`, `turno_aberto_vivo` e `_dia_encerrado_motivo_puro`. Entre os indiretos, `_tad_a8`, `_tad` e `_turno_vivo` resolvem para `turno_aberto_de`. `app/ponto/turnos.py:1981` · `app/ponto/turnos.py:2001` · `app/ponto/turnos.py:2090` · `app/ponto/selecao_periodo.py:277` · `app/api/views.py:621` · `app/ponto/services/triagem_batida.py:198` · `app/relatorios/cartao_pela_celula.py:404`
-- A TV e o painel operacional somam 30 minutos para definir o status visual de uma jornada já julgada viva. O cron de lembretes lê `dt_fim_previsto` e chama `lembrete_fim_turno`. O cron avançado chama `nivel_turno_aberto`. `app/core/views.py:807` · `app/core/views.py:831` · `app/core/services/painel_op.py:167` · `app/core/services/painel_op.py:190` · `app/ponto/management/commands/processar_alertas_turno.py:100` · `app/ponto/management/commands/processar_alertas_turno.py:118` · `app/ponto/management/commands/processar_alertas_avancados.py:70`
-- Ainda há diferenças na **inclusão em listas**. `/ponto/turnos_abertos/` usa um corte próprio de 26h pela entrada. O dashboard inicial e a lista do JSON pré-selecionam pelas batidas das últimas 24h. `turno_aberto_de` passa a escala de hoje ao juiz, enquanto o contador gravado passa a de `data_turno`. Assim, compartilhar o cálculo do prazo ainda permite respostas diferentes. `app/ponto/views.py:388` · `app/ponto/views.py:396` · `app/core/views.py:165` · `app/core/views.py:1184` · `app/ponto/turnos.py:2219` · `app/ponto/turnos.py:2282` · `app/ponto/selecao_periodo.py:271`
-
-## 4. Contraexemplo além do golden
-
-Entrada em **29/10 às 19h**, `dt_fim_previsto=None`, vínculo noturno **19h–07h** encerrado em 29/10 e vínculo **09h–17h** começando em 30/10. Em memória, a cura contou a candidata às **11h00** de 30/10 e a retirou às **11h00min01s**. O mutante que consulta a escala de `agora` já a retirou às **11h00**, pois calculou o fim diurno sobre 29/10. `app/escala/alimentacao.py:222` · `app/ponto/selecao_periodo.py:164` · `app/ponto/selecao_periodo.py:271` · `app/ponto/turnos.py:1998`
-
-Retirando o vínculo do dia do turno e mantendo o fim nulo, o prazo fica `None`. A candidata ainda contou às **22h de 30/10**, 27h depois da entrada. Se essa entrada for a única batida, ela já fica fora do universo de 24h da lista no mesmo JSON. `app/ponto/turnos.py:1995` · `app/ponto/selecao_periodo.py:277` · `app/core/views.py:1166` · `app/core/views.py:1184`
-
-## 5. Mão única e dinheiro gravado
-
-**O caminho verificado é de leitura.** Ele consulta `TurnoMaterializado` e os vínculos do dia, monta um mapa em memória e entrega sua contagem ao `em_turno` do JSON. A escrita de turnos fica em `recompute_turnos`. O cartão consulta `turno_aberto_de` por outro caminho. A comparação integral do diff com a base e os valores ou hashes das competências exportadas em produção ficam [nao verificado]. `app/ponto/selecao_periodo.py:251` · `app/ponto/selecao_periodo.py:266` · `app/escala/alimentacao.py:362` · `app/core/views.py:1210` · `app/ponto/nucleo.py:61` · `app/relatorios/cartao_pela_celula.py:403`
-
-## 05/12 22:47 · sessao d4164151962e · RAZAO-DA-SOBRA · sonda · origem=Code
-
-RESUMO: verde | proximo: sessao decide o pouso | onde: app/docs/PROMPTS.md:3552  
-leis lidas: L-007 (`app/docs/LEIS.md:65`), L-009 (`app/docs/LEIS.md:67`), L-092 (`app/docs/LEIS.md:125`), L-113 e DINHEIRO 2 (`app/docs/LEIS.md:155–156`). Aval conferido em `app/docs/PROMPTS.md:3552`.
-
-**LIMPO — só carimbos.** Na empresa 2, competência 09/2026, a sonda comparou os 463 pares e reportou quatro diferenças em dois colaboradores. **Zero colaboradores com diferença de classe (c)**. Nenhum campo de dinheiro, horas, minutos, dias, DSR, status, motivos ou causa mudou entre as duas fotos. As referências `sonda_autopsia09c.stdout` numeram a saída colada a partir de `sonda_leitura`, contando a linha em branco. `sonda_autopsia09c.stdout:1–11`.
-
-**1. Hashes.** Os dois AGORA batem em `48a90fc29725`. Com a mesma receita validada no AGORA e os mesmos 463 colaboradores, o ANTES das 04:00 deu `074370a06688`, igual à referência das 11:22. Nas quatro diferenças reportadas, apenas as duas de `previsto_em` entram no hash. `atualizado_em` fica fora. `sonda_autopsia09c.stdout:3–11`, `app/docs/RELATO.md:256`, `app/ponto/management/commands/lavrar_dias_pagos.py:68–78`.
-
-**2. Todas as linhas DIF.** Datas em UTC. `sonda_autopsia09c.stdout:7–11`.
-
-| Classe | colaborador_id | Campo | Antes | Agora | Fonte |
-|---|---:|---|---|---|---|
-| (a) | 612 | `previsto_em` | `2026-09-30T19:56:52.034336Z` | `NULL` | `sonda_autopsia09c.stdout:7` |
-| (a) | 935 | `previsto_em` | `2026-09-30T19:56:46.635332Z` | `NULL` | `sonda_autopsia09c.stdout:9` |
-| (b) | 612 | `atualizado_em` | `2026-09-30T19:56:52.035399Z` | `2026-12-04T14:35:00.816147Z` | `sonda_autopsia09c.stdout:8` |
-| (b) | 935 | `atualizado_em` | `2026-09-28T03:44:52.971120Z` | `2026-12-04T14:30:39.398358Z` | `sonda_autopsia09c.stdout:10` |
-
-**3. LOG e escritor.** Não há mudança (c) a explicar. A sonda informa 443 registros, e o trecho colado mostra eventos de `EscalaColaborador`. A porta do mensal registra `regen_em_exportada` em `FechamentoMensal`, com hashes e campos dos dois lados. A presença dessa ação entre os registros omitidos fica [nao verificado]. `sonda_autopsia09c.stdout:11–16`, `app/ponto/portas/celula.py:369–380`, `app/ponto/portas/regen_exportada.py:204–217`.
-
-Na cópia, `recalcular_fechamento_mes` grava `motivos_espelho` via `QuerySet.update()` no ramo de escrita com status diferente de `aberto`. O `auto_now` não dispara nesse caminho, e o próprio `update()` passa `atualizado_em=timezone.now()`. **O escritor consulta a `GUARDA_COMPETENCIA`**. Setembro de 2026 consta nela, e o recálculo pula a escrita para a empresa cuja exportação vigente a guarda protege. `app/ponto/services/fechamento.py:38–44,1031–1056,1291–1323,1347–1350,1748–1760`.
-
-Os quatro DIFs são compatíveis com `invalidar_previsto`, chamado no `post_save` de `EscalaColaborador`. Esse escritor filtra pelo colaborador e pelo `previsto_em` preenchido, zera `previsto_em` e avança `atualizado_em` sem consultar a guarda. A execução específica para 612 e 935 e a autoria ficam [nao verificado]. `app/escala/signals.py:137–146`, `app/ponto/services/fechamento.py:1835–1841`, `sonda_autopsia09c.stdout:7–10`.
-
-## 05/12 22:46 · sessao 79c88d71e09d · BECO-FIO-FECHADO-CELULA-ABERTA · construtor · origem=Code
-
-**C75 implementada na lavra existente do cartório.** Na prova em memória, o dia da demissão sem batida apurável e o dia anterior à admissão passaram a `concorde`, com O66 de **1 para 0** em cada caso. Com batida no dia da demissão, o controle preservou `FURO_PARCIAL` e a pergunta viva. O ativo sem demissão conservou `furo` ou `cobrado`, conforme o fio. [cartorio.py:1403](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/ponto/services/cartorio.py:1403) · [red_c75_evidencia.txt:9](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/red_c75_evidencia.txt:9)
-
-**RED-CERTO para conferência do Code.** Os quatro testes falharam no HEAD pelas asserções esperadas e passaram com a cura. O recorte em memória passou com 17 testes. Os oito mutantes mortos removeram a igualdade no dia da demissão, a condição anterior à admissão, a guarda de `FURO_PRE_ADOCAO`, a exigência de turno sem batida, a consulta a `esta_desligado`, a guarda da promoção a `cobrado`, a marca na impressão ou a proteção K9. [Comando e resultados](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/red_c75_evidencia.txt:16) [nao verificado]
-
-**Quem mais lê a lavra.** A fábrica e o reconciliador do fio, a folha e a ação DP, a grade, o comando `supra_juiz` e os relatórios leem o resultado gravado ou seus campos derivados. O [r.md](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:16) traz os pontos de leitura com arquivo e linha.
-
-O ORM ficou pendente porque o ambiente não encontra `django.core`. Suíte inteira c75, O66 em produção e rechecagem individual de `133670`, `148396` e `154650` [nao verificado]. A certificação fica com o Code e o opus verificador. [red_c75_evidencia.txt:101](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/red_c75_evidencia.txt:101) · [r.md:14](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:14) [nao verificado]
-
-## 05/12 22:43 · sessao fc7c0b29fde6 · INVENTARIO-GERADOR · construtor · origem=Code
-
-A c16 ficou verde no recorte local. O gerador e o censo usam o mesmo validador. Mantive as combinações de leis cadastradas da c15, com conferência de cada `L-NNN`. [Validador](/home/ronald/wt-codex-inventario-gerador-211854/app/folha/tests/_inventario_bateria.py:14) · [Relato](/home/ronald/wt-codex-inventario-gerador-211854/app/r.md:5) [nao verificado]
-
-AUS-08 e ESC-09 passaram a `clt: art.`. ESC-09-HE50 e CMP-15 passaram a `sem lei:` porque a rubrica de HE50 e o formato do recibo seguem em aberto. A porta existente gerou o par local de 65 casos com histórico sintético. O Markdown bateu byte a byte com a projeção do JSON. [Decisões](/home/ronald/wt-codex-inventario-gerador-211854/app/r.md:7) · [Markdown](/home/ronald/wt-codex-inventario-gerador-211854/app/docs/INVENTARIO-GERADOR/lista.md:1) · [JSON](/home/ronald/wt-codex-inventario-gerador-211854/app/docs/INVENTARIO-GERADOR/lista.json:1) · [Evidência](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c16_evidencia.txt:251)
-
-Os sete testes novos falharam na c15, sem erros de execução, e passaram com a cura. Os dois módulos locais passaram 122 testes. [RED](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c16_evidencia.txt:89) · [Cura](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c16_evidencia.txt:111) · [Regressão](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c16_evidencia.txt:258) [nao verificado]
-
-- **M1** removeu a exigência de corte cadastrado. Três testes detectaram a aceitação indevida de um artigo da CLT, de uma pendência da FILA e de um ID inventado. [Evidência](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c16_evidencia.txt:154) [nao verificado]
-- **M2** aceitou `sem lei:` vazio. **M3** dispensou a âncora da FILA. Cada teste detectou a entrada indevida correspondente. [M2](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c16_evidencia.txt:178) · [M3](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c16_evidencia.txt:200) [nao verificado]
-- **M4** tornou o número do artigo opcional. **M5** truncou a lei na primeira vírgula, e o teste de publicação detectou a perda do art. 134 em AUS-08. [M4](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c16_evidencia.txt:222) · [M5](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c16_evidencia.txt:246) [nao verificado]
-
-Inteira c16, certificação pelo Code e pelo opus e publicação em produção [nao verificado].
-
-_10802 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10807 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
