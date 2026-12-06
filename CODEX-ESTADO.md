@@ -1,7 +1,45 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 09:24** · publicado em **06/12/2026 09:23** (UTC-3)
+> Ultima resposta processada: **06/12/2026 09:29** · publicado em **06/12/2026 09:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 09:29 · sessao 8524b79a77c1 · UI-RESCISAO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar RED-CERTO, mutantes e suite | onde: app/ponto/services/espelho.py:1336
+
+### Hunks
+
+- O espelho repassa à folha `lavratura_parcial` e o dia civil recebido do cartão. As horas previstas e o saldo chegam ao PDF pelo resumo do espelho. O caminho visual conserva a distinção entre dia civil e teto de exibição. app/ponto/services/espelho.py:1305, app/ponto/services/espelho.py:1336.
+- A posição e a prévia da rescisão recebem os totais publicados pelo espelho. O PDF mostra `Faltas decididas` e `Abonos` com os dias e as horas disponíveis. A falta de publicação omite o contador. O selo da main e a chamada que ele verifica para o cartão comum foram preservados. app/folha/services/rescisao.py:104, app/relatorios/pdf_espelho.py:217, app/relatorios/pdf_espelho.py:237, app/relatorios/pdf_espelho.py:454, app/relatorios/tests/test_falta_um_significado.py:163.
+
+### RED e mutantes
+
+| Caso | RED na base `e97c187b4` | Mutante |
+|---|---|---|
+| Competência pedida na rescisão | O ensaio local retornou 73 h da competência em vez de 7,25 h da janela. | Remover `lavratura_parcial=lavratura_parcial` no espelho reproduziu `73 != 7.25`. Remover `hoje` no mesmo repasse fez o conversor ser chamado mesmo com a data injetada. app/relatorios/tests/test_lavratura_parcial.py:73, app/ponto/services/espelho.py:1336. |
+| Horas e fonte da posição e da prévia | A base não aciona a lavratura parcial. O RED esperado é faltar a publicação do recorte efetivo ou o rótulo `sem lavratura` quando há fechamento sem linha diária. | Remover `lavratura_parcial` no espelho. app/folha/tests/test_rescisao.py:215, app/folha/tests/test_rescisao.py:233, app/folha/tests/test_rescisao.py:248, app/folha/tests/test_rescisao.py:668. Execução com banco [nao verificado]. |
+| Falta decidida, furo e abono | A base não imprime `0 dia(s) Faltas decididas` com `1 dia(s) / 2,00 h Abonos`, nem imprime a falta decidida de 3,50 h separada do furo. | Remover o repasse de `lavratura_parcial` ou restaurar a leitura dos contadores do motor no PDF. app/folha/tests/test_rescisao.py:287, app/folha/tests/test_rescisao.py:322, app/relatorios/pdf_espelho.py:454. Execução com banco [nao verificado]. |
+| Ausências sem publicação | A base entrega valores numéricos no resumo quando a folha fica silenciosa. O teste exige `None` nos quatro campos e ausência dos rótulos. | Restaurar os zeros iniciais do resumo da rescisão. app/folha/tests/test_rescisao.py:353, app/relatorios/pdf_espelho.py:217. Execução com banco [nao verificado]. |
+| Dia civil na posição, no avulso e no lote por período livre | O RED esperado é a segunda conversão na posição e no avulso, e uma conversão extra por emissão no lote. O teste do lote atravessa a meia-noite com dois colaboradores. | Remover `hoje` no repasse espelho → folha. app/folha/tests/test_rescisao.py:407, app/folha/tests/test_rescisao.py:549, app/folha/tests/test_rescisao.py:563, app/relatorios/cartao_pela_celula.py:318. Execução com banco [nao verificado]. |
+| PDF volta a chamar a folha diretamente | O selo da main já passa na base. | Reintroduzir `_folha_manda(` no coletor do PDF. O selo rejeitou o mutante em memória. app/relatorios/tests/test_falta_um_significado.py:163. |
+
+Passaram 17 casos locais sem banco e os seis de lavratura parcial com dublês de dependências. No C11, 31 casos passaram e dois ficaram bloqueados pelo import de `django.template`. A certificação da suíte e do RED-CERTO fica com Code e opus. app/ponto/tests/test_razao_sobra_porta_pdf.py:174, app/relatorios/tests/test_lavratura_parcial.py:11, app/ponto/tests/test_razao_sobra_c11_sem_banco.py:717, app/docs/LEIS.md:147.
+
+### `--only` para a sessão
+
+Recorte focal e apps dependentes, conforme bin/suite.sh:223 e bin/regua.sh:23.
+
+```sh
+--only "folha.tests.test_rescisao folha.tests.test_rescisao_periodo relatorios.tests.test_lavratura_parcial relatorios.tests.test_falta_um_significado relatorios.tests.test_ramo2_c15_pdf relatorios.tests.test_cartao_pela_celula relatorios.tests.test_fonte_dos_totais_tem_leitor relatorios.tests.test_selo_job_lote_espelho ponto.tests.test_razao_sobra_c11_sem_banco ponto.tests.test_razao_sobra_porta_pdf ponto.tests.test_razao_sobra_leitores core.tests.test_espelho_tela_le_a_folha core.tests.test_smoke_clique_rescisao"
+--only "api chamados colaboradores core escala folha inteligencia ponto relatorios"
+```
+
+```text
+MSG:
+UI-RESCISAO c2z9 — publicar o recorte e o dia civil pelo espelho
+
+LEI-AKITA: origem=app/ponto/services/espelho.py:1336, testemunha=app/relatorios/cartao_pela_celula.py:332 e app/ponto/services/dia_pago.py:798, RED=app/relatorios/tests/test_lavratura_parcial.py:73 e app/folha/tests/test_rescisao.py:353 e app/folha/tests/test_rescisao.py:560 e app/folha/tests/test_rescisao.py:588, quem-mais-le=app/folha/services/rescisao.py:104 e app/relatorios/pdf_espelho.py:237 e app/ponto/views.py:162, juizes novos=0, padrao=fonte unica
+```
 
 ## 06/12 09:24 · sessao bf1376166bed · BECO-FIO-FECHADO-CELULA-ABERTA · construtor · origem=Code
 
@@ -354,13 +392,4 @@ Para a **09/2026**, `carimbo_gravado` recebe `--empresa`, `--mes` e `--ano`. Com
 
 A checagem estática de ausência passou na c37 e falhou na base e no mutante. O mutante repõe em memória o arquivo original no mesmo caminho, fazendo a checagem encontrar o comando duplicado. Suite, RED de certificação e laudo final [nao verificado]. [app/r.md:47](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:47) [nao verificado]
 
-## 06/12 06:06 · sessao cc289107b817 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-A c35 está no diff da cópia, sem commit. Os rótulos `--only`, a linha `leis lidas:` e o bloco `MSG:` com LEI-AKITA estão em [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:1). [nao verificado]
-
-- **Porta.** Passei `motivo_recalculo='c32'` e reproduzi o RED com a fonte de c27 em memória. O filtro antigo pula os dois dias com `justificado`, então `julgar.assert_called_once_with(colab, DIA, apply_=True, forcar=True)` falha com zero chamadas. O mutante `c32_porta_volta_a_ler_o_rotulo` restaura esse filtro e derruba a mesma asserção. c27 `app/ponto/portas/celula.py:406` e `:474`, [asserção](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/tests/test_e4b_c5_sem_banco.py:1488), [mutante](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/chamados/tests/e4b_c7_mutantes.py:139).
-- **Frota.** Os dois testes passaram com os trechos de c27 e foram renomeados para `test_CONTROLE_…`. `regen_julga_folga_sem_cobranca` despacha a folga ao cartório sem cobrança viva e falha nos dois cenários de vigência. `regen_trava_sem_cobranca` volta a travar o colaborador quando `recalculo=False` e derruba a asserção de ausência de trava. [Controles](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/tests/test_e4b_c5_sem_banco.py:1262), [mutante do despacho](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/chamados/tests/e4b_c7_mutantes.py:114), [mutante da trava](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/chamados/tests/e4b_c7_mutantes.py:151). [nao verificado]
-
-**Execução local:** 131 testes sem banco passaram e o executor reportou 56/56 mutantes mortos. Django com banco, os mutantes P1 e a certificação da volta ficam [nao verificado]. [Registro da execução](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:13) [nao verificado]
-
-_10884 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10885 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
