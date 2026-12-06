@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 17:16** · publicado em **06/12/2026 17:20** (UTC-3)
+> Ultima resposta processada: **06/12/2026 17:24** · publicado em **06/12/2026 17:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 17:24 · sessao dbe5bc3c09a8 · UI-RESCISAO · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: conferir a trilha de criação e aprovação do FM 07/2026 do col145 e aplicar o mesmo diagnóstico aos colabs do item 5 | onde: app/folha/services/rescisao.py:74
+
+## 1. De onde vêm o saldo e a data
+
+- `GET /folha/rescisao/` abre o drawer com a lista. O link do colaborador faz `GET /folha/rescisao/<id>/`. A view `posicao` exige `ver_folha`, busca o PK entre os colaboradores visíveis ao usuário e chama `rescisao.posicao` quando há `data_demissao`. `app/config/urls.py:34` `app/folha/urls.py:8` `app/folha/urls.py:13` `app/templates/folha/_rescisao_colaborador.html:1` `app/folha/views_rescisao.py:26` `app/folha/views_rescisao.py:50`
+- `rescisao.posicao` chama `saldo_banco_da_rescisao(colaborador)`. A relação reversa `colaborador.fechamentos` fixa o colaborador pela FK. A consulta aceita `status IN ('aprovado', 'exportado')`, ordena por `ano DESC, mes DESC` e pega a primeira linha, lendo apenas `ano`, `mes` e `saldo_banco_horas`. A chave é única por colaborador, mês e ano. A consulta percorre todas as competências desse colaborador, sem filtro adicional de empresa, vínculo, universo, data do desligamento ou carimbo de derivação. `app/folha/services/rescisao.py:71` `app/folha/services/rescisao.py:119` `app/ponto/models.py:408` `app/ponto/models.py:484`
+- O valor é o `saldo_banco_horas` gravado, formatado com duas casas. A data é o **fim da competência do FM escolhido**, calculado por `janela_fechamento(mes, ano, colaborador.empresa)` com o corte do cadastro atual da empresa. Com corte 21, julho/2026 vai de 21/06 a 20/07. O template imprime o rótulo e o valor recebidos. Isso explica a data do smoke se o FM selecionado foi o de julho, como registrado no aval. `app/folha/services/rescisao.py:80` `app/ponto/janelas.py:22` `app/ponto/janelas.py:62` `app/templates/folha/_rescisao_posicao.html:38` `app/docs/PROMPTS.md:3598`
+
+## 2. Quem grava e como pode aparecer um FM aprovado e zerado
+
+- **Criação em produção.** A porta declarada é `ponto/services/fechamento.py`. O ponto de inserção encontrado é `mensais.get_or_create` em `recalcular_fechamento_mes`, pela chave `(colaborador, mes, ano)`, com `status='aberto'`. O recálculo grava o aberto por `save()` e atualiza os campos calculados de linhas já fechadas por `update()`, preservando o status. O botão Recalcular, o comando com `--apply`, o recálculo por evento e a regeneração delegam ao mesmo serviço. `app/core/portas.py:503` `app/ponto/services/fechamento.py:1159` `app/ponto/services/fechamento.py:1361` `app/ponto/services/fechamento.py:1404` `app/ponto/views.py:1284` `app/ponto/management/commands/recalcular_fechamento.py:130` `app/ponto/services/fechamento.py:2142` `app/ponto/services/fechamento.py:2173` `app/ponto/portas/regen_exportada.py:190`
+- **Demais `save()` identificados.** `aprovar` salva a linha já buscada por PK pela view. `reabrir` salva os três campos do carimbo da linha existente. O `save` do modelo protege a reedição de um aprovado e delega a persistência, sem guarda de universo. Os dois scripts de restauração em `bin/` usam `save(update_fields=...)` apenas quando encontram uma linha. Os construtores do ramo de leitura e de `fechamento_em_memoria` ficam em memória. As chamadas diretas de criação nos testes semeiam fixtures, como as da própria rescisão. `app/ponto/views.py:1502` `app/ponto/views.py:1547` `app/ponto/views.py:1473` `app/ponto/views.py:1484` `app/ponto/services/fechamento.py:1600` `app/ponto/services/fechamento.py:1614` `app/ponto/models.py:495` `bin/restore_relavratura_10_2026.py:74` `bin/restore_o263_comp10.py:43` `app/ponto/services/fechamento.py:1138` `app/ponto/services/fechamento.py:2055` `app/folha/tests/test_rescisao.py:147`
+- **Guarda do escritor atual.** `recalcular_fechamento_mes` começa por `universo_da_competencia`. O predicado inclui quem tem situação diferente de `desligado` ou tem `data_demissao >= início da janela` da própria empresa. Para quem consta como desligado, demissão anterior ao início ou data nula deixa a pessoa fora. É uma guarda de cadastro e janela. O filtro de entrada dispensa checagem de admissão e de vínculo de escala vigente. Informar o ID do colaborador só restringe o universo. `app/colaboradores/services/desligamento.py:38` `app/ponto/services/fechamento.py:550` `app/ponto/services/fechamento.py:721` `app/ponto/services/fechamento.py:827`
+- **Como o zero pode chegar a aprovado.** O recálculo grava `0.0` no saldo quando a consulta da janela fica sem batidas apuráveis e sem ausências de folha. O código documenta um defeito anterior que admitia desligados entre o dia 2 e o corte real da empresa e lhes gravava FM zerado. Uma linha também pode passar a ficar fora após o cadastro mudar. Sobre uma linha aberta já existente, **Aprovar em lote com seleção** pode carimbar `aprovado` mesmo fora do universo atual, se as demais travas passarem. O lote parte dos FMs abertos, dispensa `conta_vazia` na seleção e usa `travas_aprovacao`, mesmo quando o veredito do TXT indica rescisão. A aprovação individual consulta `fechamento_lido` e recusa quando ele não responde. A aprovação pelo TXT também parte do universo da apuração e exige veredito `entra`. `app/ponto/services/fechamento.py:535` `app/ponto/services/fechamento.py:841` `app/ponto/services/fechamento.py:1348` `app/colaboradores/services/desligamento.py:166` `app/ponto/views.py:1302` `app/ponto/views.py:1321` `app/ponto/views.py:1336` `app/ponto/views.py:1394` `app/ponto/services/fechamento.py:1588` `app/folha/export.py:936` `app/folha/export.py:972` `app/ponto/views.py:1512` `app/folha/views.py:181` `app/folha/views.py:215`
+- **Col145.** O aval registra o FM de julho aprovado, zerado e fora do universo. A posição aceita essa linha porque a seleção usa a FK e o status, sem consultar o universo. A origem histórica da linha, a data de desligamento usada na criação e o ato que a aprovou seguem **[nao verificado]**. Os campos `criado_em`, `aprovado_em` e `aprovado_por` são pontos de partida para conferir a trilha. `app/docs/PROMPTS.md:3598` `app/folha/services/rescisao.py:71` `app/ponto/models.py:474`
+
+## 3. Por que os rótulos variam
+
+| Condição | O que sai |
+|---|---|
+| Há FM aprovado ou exportado | `Saldo em DD/MM/AAAA`, com o fim da competência vencedora e o valor gravado, inclusive `0,00 h`. A data pode variar pela competência escolhida ou pelo corte da empresa. `app/folha/services/rescisao.py:74` `app/folha/services/rescisao.py:82` `app/folha/tests/test_rescisao.py:147` `app/folha/tests/test_rescisao.py:177` |
+| Nenhum FM passa pelo filtro de status, inclusive quando só há aberto | `Saldo de banco de horas` / `sem fechamento`. `app/folha/services/rescisao.py:74` `app/folha/tests/test_rescisao.py:117` |
+| Cadastro sem `data_demissao` | A view entrega `posicao=None` e o template mostra `Sem data de desligamento registrada.` `app/folha/views_rescisao.py:56` `app/templates/folha/_rescisao_posicao.html:99` |
+
+A diferença de texto ou data, isoladamente, é prevista pelos ramos acima. A mesma causa do col145 se aplica aos outros casos em que o FM vencedor também falha em `universo_da_competencia`. Os FMs vencedores dos demais colaboradores do item 5 seguem **[nao verificado]**. `app/folha/services/rescisao.py:71` `app/ponto/services/fechamento.py:550` `app/docs/PROMPTS.md:3598`
+
+## 4. Autoridade e LEI-AKITA 2
+
+O aval da v1 escolheu como fonte o **saldo gravado do último FM fechado**, com rótulo no fim da competência. A decisão documenta a falta de uma autoridade para saldo numa data arbitrária dentro da competência e veda criar juiz novo ou calcular saldo até a data. O motor fornece saldo do período e `janela_fechamento` dá as datas da competência. `app/docs/PROMPTS.md:3527` `app/docs/RELATO.md:906` `app/ponto/motor_calculo_v2.py:3728` `app/ponto/janelas.py:66`
+
+A posição **lê o valor gravado** e usa a autoridade de calendário. `saldo_banco_da_rescisao` decide localmente qual FM vence e compartilha essa seleção com o PDF. O ponto da LEI-AKITA 2 neste achado é a seleção ignorar a autoridade já existente para **quem pertence à competência**, `universo_da_competencia`. `fechamento_lido` já respeita essa autoridade para um mês e ano explícitos. `CLAUDE.md:14` `app/folha/services/rescisao.py:71` `app/relatorios/pdf_espelho.py:735` `app/ponto/services/fechamento.py:504` `app/ponto/services/fechamento.py:2082`
+
+## 5. Quem mais lê
+
+| Leitor | Filtro ou fonte |
+|---|---|
+| **PDF da rescisão** | Mesmo filtro e mesmo rótulo, pela chamada ao próprio `saldo_banco_da_rescisao`. Uma emissão nova pode repetir o achado. O histórico serve os bytes já registrados. `app/relatorios/pdf_espelho.py:735` `app/relatorios/pdf_espelho.py:496` `app/folha/views_rescisao.py:81` `app/folha/views_rescisao.py:108` |
+| **Holerite** | Lê registros `Holerite` e seus PDFs. A matriz usa documentos por empresa e competência, com seu universo de vínculo. `app/holerite/views.py:1216` `app/holerite/views.py:1375` `app/holerite/matriz.py:80` `app/holerite/matriz.py:138` |
+| **TXT mensal** | Consulta FM gravado por empresa, mês e ano, com `aberto/aprovado`, para existência e carimbo. A geração monta as rubricas com os objetos da apuração e só emite quem tem veredito `entra`. A consulta direta do montador, quando recebe `fechamentos=None`, também fixa empresa, mês, ano e `aberto/aprovado`. `app/folha/views.py:155` `app/folha/views.py:181` `app/folha/views.py:234` `app/folha/export.py:792` `app/folha/export.py:819` |
+| **Painel lateral e lista de fechamento** | O painel busca o PK por colaborador, mês e ano e lê os números via `fechamento_lido`. A tela mensal e seu lote consultam a competência explícita e restringem ao `universo_da_competencia`. `app/ponto/views.py:1011` `app/ponto/views.py:1020` `app/ponto/views.py:1108` `app/ponto/views.py:1143` `app/ponto/views.py:1166` |
+| **Outras leituras próximas** | O histórico da Inteligência ordena por `-ano, -mes` por colaborador, com qualquer status. O painel da Inteligência e o dashboard do supervisor leem a competência corrente por empresa. `marcos_da_competencia` aceita `aprovado/exportado` sem checar o universo, mas testa existência por empresa e competência explícita. Assim, uma linha fora do universo pode contar para o marco `aprovada`. `app/inteligencia/resumo.py:36` `app/inteligencia/views.py:112` `app/core/views.py:426` `app/ponto/janelas.py:104` `app/ponto/services/fechamento.py:1818` |
+
+Leitura estática entregue na resposta, conforme a restrição de só leitura. A correspondência com o hash informado e a trilha do registro em produção ficam **[nao verificado]**.
 
 ## 06/12 17:16 · sessao 70131a123680 · BECO-FIO-FECHADO-CELULA-ABERTA · construtor · origem=Code
 
@@ -1116,468 +1162,4 @@ Casos de aceitação para o brief. A cópia já tem testes escritos para limbo a
 
 [truncado em 20000 de 21180 caracteres]
 
-## 06/12 14:46 · sessao 7428df7b148b · REMEDE-BECOS-0612 · leitura · origem=Code
-
-RESUMO: achado 3 | proximo: validar a v2 na sombra carimbada | onde: becos.py:235
-leis lidas: LEI-AKITA 2, 8 e 9 (`CLAUDE.md:14`, `CLAUDE.md:29`, `CLAUDE.md:31`), L-003 (`app/docs/LEIS.md:61`), PARADA 2 e 3 (`CLAUDE.md:170`, `CLAUDE.md:174`), UI L2 e L4 (`app/docs/LEIS-UI.md:23`, `app/docs/LEIS-UI.md:39`)
-
-### Âncoras na cópia `7223f3026161c217dd76c26e6878c33d409b823c`
-
-| Âncora original do anexo | Count original | Texto na cópia | Count atual | Fonte |
-|---|---:|---|---:|---|
-| Modal, `{{ perg.pergunta }}</div>` | 1 | `{{ perg.pergunta }}</div>` | 1 | `app/templates/chamados/partials/modal_fio.html:163` |
-| Modal, `<strong>Resposta:</strong> {{ perg.resposta_colab }}` | 0 | `<strong>Resposta:</strong> {{ resposta.resposta_colab }}` | 1 | `app/templates/chamados/partials/modal_fio.html:222` |
-| Modal, `{{ it.dia }}</span>` | 1 | `{{ it.dia }}</span>` | 1 | `app/templates/chamados/partials/modal_fio.html:482` |
-| Modal, `<form hx-post="{% url 'chamados:conferir_data_pergunta' perg.pk %}"␠` | 0 | `<form method="post" action="{% url 'chamados:conferir_data_pergunta' perg.pk %}" hx-post="{% url 'chamados:conferir_data_pergunta' perg.pk %}"␠` | 1 | `app/templates/chamados/partials/modal_fio.html:176` |
-| Cartão local, `{{ perg.pergunta }}</div>` | 1 | `{{ perg.pergunta }}</div>` | 1 | `app/templates/chamados/partials/_pergunta_card.html:33` |
-| Cartão local, `<strong>Resposta do colab:</strong> {{ perg.resposta_display }}` | 0 | `<strong>Resposta do colab:</strong> {{ resposta.resposta_display }}` | 1 | `app/templates/chamados/partials/_pergunta_card.html:36` |
-
-`␠` representa o espaço final da âncora do formulário. As três substituições preservam o ponto de marcação dos pares nos respectivos blocos de resposta e do formulário na mesma rota por `perg.pk`. A guarda `count == 1` passa nas seis ocorrências da v2. `becos.py:235`, `becos.py:248`, `app/templates/chamados/partials/modal_fio.html:175`, `app/templates/chamados/partials/modal_fio.html:220`, `app/templates/chamados/partials/_pergunta_card.html:34`.
-
-O `RELATO` cita `98be0e9e5`, `447bfa672` e `868d54c8e`. `git log` e `git show` devolveram `not a git repository` na cópia criada por `git archive`. A atribuição de cada mudança a um commit fica **[nao verificado]**. `app/docs/RELATO.md:435`, `bin/codex_pergunta.sh:864`.
-
-Compilei a v2 em memória e conferi as inserções de `template_marcado` nos dois arquivos. O diff altera apenas os três literais de ancoragem. A renderização pelo Django e a execução na sombra ficam **[nao verificado]**. O conteúdo de `r.md` segue na resposta, pois a cópia é somente leitura. `becos.py:221`, `becos.py:235`, `becos.py:248`, `bin/codex_pergunta.sh:865`, `bin/codex_pergunta.sh:1087`.
-
-### `becos_v2.py`
-
-```python
-import sys
-
-sys.dont_write_bytecode = True
-
-import json
-import logging
-from collections import defaultdict
-from datetime import date
-from functools import lru_cache
-from html.parser import HTMLParser
-from types import SimpleNamespace
-from typing import NamedTuple
-
-
-def parar(fonte, motivo):
-    print(f"BECO|ABORTOU|{fonte}|{motivo}", flush=True)
-    raise SystemExit(1) from None
-
-
-def fonte_segura(caminho, linha):
-    _, separador, relativo = caminho.rpartition("/app/")
-    return f"{'app/' + relativo if separador else caminho.rsplit('/', 1)[-1]}:{linha}"
-
-
-SINAIS_DE_DOMINIO = {('chamados.materializacao', 'tipo_marco_divergente')}
-SINAIS_CONTADOS = {}
-
-
-class FalhasSemDados:
-    def __enter__(self):
-        self.anterior = logging.getLogRecordFactory()
-
-        def fabrica(*args, **kwargs):
-            registro = self.anterior(*args, **kwargs)
-            _a = registro.args if isinstance(registro.args, tuple) else ()
-            if (registro.name, _a[0] if _a else None) in SINAIS_DE_DOMINIO:
-                # alarme de dominio emitido pelo codigo real (materializacao.py:595-602): a leitura
-                # deu certo e devolveu o tipo; conta-se, nao aborta. Qualquer outro ERROR aborta.
-                SINAIS_CONTADOS[_a[0]] = SINAIS_CONTADOS.get(_a[0], 0) + 1
-            elif registro.levelno >= logging.ERROR or (
-                registro.exc_info and registro.exc_info[0]
-            ):
-                parar(fonte_segura(registro.pathname, registro.lineno), "erro_do_leitor")
-            registro.msg, registro.args = "", ()
-            registro.levelno = logging.NOTSET - 1
-            return registro
-
-        logging.setLogRecordFactory(fabrica)
-
-    def __exit__(self, tipo, erro, quadro):
-        logging.setLogRecordFactory(self.anterior)
-        if tipo is None or (tipo is SystemExit and erro.code == 1):
-            return False
-        while quadro.tb_next is not None:
-            quadro = quadro.tb_next
-        parar(fonte_segura(quadro.tb_frame.f_code.co_filename, quadro.tb_lineno), tipo.__name__)
-
-
-with FalhasSemDados():
-    from django.conf import settings
-    from django.db import connection
-    from django.utils import timezone
-    from django_tenants.utils import schema_context
-
-    if getattr(settings, "HASNER_SOMBRA", False) is not True:
-        parar("bin/sonda_leitura.sh:94", "HASNER_SOMBRA_ausente")
-    db = connection.settings_dict
-    if (db["NAME"], db["HOST"]) != ("sombra", "sombra_db"):
-        parar("bin/sonda_leitura.sh:94", "conexao_fora_da_sombra")
-    if connection.in_atomic_block or not connection.get_autocommit():
-        parar("app/chamados/models.py:761", "sonda_exige_transacao_propria")
-
-    from django.contrib.auth.models import User
-    from django.db.models import Q
-    from django.template import Context, engines
-
-    from chamados.catalogo.motor import TERMINAIS, VIVOS, decidir
-    from chamados.juizes import (
-        _dia_de_turno_da_pergunta,
-        competencia_do_chamado,
-        dia_do_fato,
-        pergunta_viva,
-        perguntas_vivas_de,
-    )
-    from chamados.models import (
-        ChamadoColaborador,
-        DecisaoPergunta,
-        DisputaSupervisao,
-        PerguntaDisputa,
-        motivo_implausivel_validacao,
-    )
-    from chamados.reconciliador import (
-        _veredito_premissa,
-        eventos_pendentes,
-        retencao_da_retratacao,
-    )
-    from chamados.services.acoes_chamado import montar_contexto_detalhe
-    from chamados.services.fio import (
-        chamado_que_lista,
-        contexto_parcial_fio,
-        data_do_fato_de,
-        disputas_do_chamado_em_lote,
-    )
-    from chamados.services.materializacao import (
-        _data_em_disputa,
-        estado_aplicacao_pergunta,
-        espera_declarado_x_gravado,
-    )
-    from chamados.services.tarefa_do_dia import (
-        carga_da_tarefa,
-        exigencia_das_perguntas,
-        porta_da_tarefa,
-    )
-    from chamados.services.validacao import (
-        _e_aceite_de_folga,
-        _resposta_de_hora,
-        entrega_que_barra_a_validacao,
-        fila_validar_classificada,
-    )
-    from chamados.services.verbos import particionar_verbos
-    from chamados.utils import pode_agir_chamado
-    from chamados.views import _is_gestor
-    from chamados.views_cobrar import _pode_validar_lote
-    from colaboradores.mixins import tem_acao
-    from colaboradores.models import Empresa
-    from folha.fora_da_folha import dias_que_seguram
-    from folha.models import RetratoFolha
-    from folha.retrato_folha import TIPO_SEM_CAUSA, TIPOS, dono_da_linha
-    from ponto.janelas import janela_fechamento
-    from ponto.services.declarar_dia import checar_declaracao, o_dia_ja_e_folga
-    from ponto.supra_juiz import perguntas_que_seguram_csf
-
-
-MES, ANO = 11, 2026
-EMPRESAS = (2, 3, 4)
-GESTOR_S1_PK = 909
-NV = "[nao verificado]"
-FAMILIAS = ("a", "b", "c", "d", "e", "e_retido_pelo_fechamento",
-            "e_retido_na_retratacao", "f")
-OBRAS = {
-    "a": ("O261-FIO-MORTO-PELO-RETRATO", 1132),
-    "b": ("ORFAS-VOLTOU", 2102),
-    "c": ("FDS-S1-C2-SEM-ACAO", 2197),
-    "d": ("O261-E-CELULA-20-UM-DONO", 1012),
-    "e": ("FDS-S1-C3-PREMISSA-MORTA", 2198),
-    "f": ("FDS-S1-C1-SEM-SAIDA", 2196),
-}
-ACOES = {"validar_pergunta", "recusar_pergunta", "corrigir_resposta", "conferir_data"}
-
-
-class Linha(NamedTuple):
-    colab: int
-    dia: date | None
-    referencia: str
-    motivo: str
-    fonte: str
-    obra: tuple
-
-
-def ref(pk):
-    return str(pk) if pk is not None else "-"
-
-
-def dia_pergunta(p):
-    # O fallback pela celula e a costura da S1. app/chamados/juizes.py:58,339
-    dia = _dia_de_turno_da_pergunta(p)
-    if dia is None and not p.conversa and p.celula_id:
-        return p.celula.data, "celula"
-    return dia, "dia_do_turno"
-
-
-def consulta_perguntas(emp):
-    return PerguntaDisputa.objects.filter(disputa__colaborador__empresa_id=emp).select_related(
-        "disputa__colaborador__empresa", "disputa__chamado",
-        "chamado_destino__colaborador", "chamado_destino__celula", "celula",
-    ).prefetch_related("decisoes")
-
-
-class Cartoes(HTMLParser):
-    def __init__(self, html, chamado_local=None):
-        super().__init__()
-        self.perguntas = defaultdict(set)
-        self.pares = defaultdict(set)
-        self.formularios = defaultdict(list)
-        self.chamado_local = chamado_local
-        self.formulario = None
-        self.feed(html)
-        self.close()
-
-    def handle_starttag(self, tag, atributos):
-        a = dict(atributos)
-        if "data-beco-pergunta" in a:
-            self.perguntas[int(a["data-beco-pergunta"])].add(int(a["data-beco-chamado"]))
-        if "data-beco-par" in a:
-            self.pares[int(a["data-beco-par"])].add(int(a["data-beco-chamado"]))
-        if tag == "form":
-            self.formulario = {}
-            if "data-beco-conferir" in a:
-                self.formulario.update(
-                    acao="conferir_data",
-                    pergunta_id=a["data-beco-conferir"],
-                    chamado_id=a["data-beco-chamado"],
-                )
-        elif tag == "input" and self.formulario is not None and a.get("type") == "hidden":
-            nome = a.get("name")
-            if nome in {"acao", "pergunta_id", "chamado_id", "confirmar_implausivel"}:
-                self.formulario[nome] = a.get("value", "")
-
-    def handle_endtag(self, tag):
-        if tag != "form" or self.formulario is None:
-            return
-        f, self.formulario = self.formulario, None
-        if f.get("acao") in ACOES:
-            cid = int(f.get("chamado_id", self.chamado_local))
-            self.formularios[int(f["pergunta_id"])].append(
-                (cid, f["acao"], f.get("confirmar_implausivel") == "1")
-            )
-
-
-@lru_cache(maxsize=2)
-def template_marcado(modal):
-    # Marcadores em memoria nas ramificacoes reais. O HTML fica em memoria.
-    # app/templates/chamados/partials/modal_fio.html:160,173,219,470
-    # app/templates/chamados/partials/_pergunta_card.html:28,31
-    engine = engines["django"].engine
-    nome = "modal_fio.html" if modal else "_pergunta_card.html"
-    caminho = f"chamados/partials/{nome}"
-    fonte = engine.get_template(caminho).source
-    pk = "perg.pk"
-    card = "chamado.pk"
-
-    def marca(tipo, pergunta=pk):
-        return f'<span data-beco-{tipo}="{{{{ {pergunta} }}}}" data-beco-chamado="{{{{ {card} }}}}"></span>'
-
-    resposta = (
-        "<strong>Resposta:</strong> {{ resposta.resposta_colab }}" if modal
-        else "<strong>Resposta do colab:</strong> {{ resposta.resposta_display }}"
-    )
-    pergunta = "{{ perg.pergunta }}</div>"
-    trocas = [(pergunta, marca("pergunta") + pergunta), (resposta, marca("par") + resposta)]
-    if modal:
-        gaveta = "{{ it.dia }}</span>"
-        conferir = (
-            """<form method="post" action="{% url 'chamados:conferir_data_pergunta' perg.pk %}" """
-            """hx-post="{% url 'chamados:conferir_data_pergunta' perg.pk %}" """
-        )
-        trocas.extend((
-            (gaveta, marca("pergunta", "it.pergunta_id") + gaveta),
-            (conferir, conferir + 'data-beco-conferir="{{ perg.pk }}" data-beco-chamado="{{ chamado.pk }}" '),
-        ))
-    for original, marcado in trocas:
-        if fonte.count(original) != 1:
-            parar(f"app/templates/{caminho}:1", "marcador_do_template_mudou")
-        fonte = fonte.replace(original, marcado, 1)
-    return engine.from_string(fonte)
-
-
-@lru_cache(maxsize=None)
-def chamado_de(pk):
-    return ChamadoColaborador.objects.select_related(
-        "colaborador__empresa", "celula"
-    ).get(pk=pk)
-
-
-def validar_em_leitura(p, confirma):
-    # RECONSTRUIDO: testemunhas da S1, sem executar o ato sob trava.
-    # app/chamados/services/validacao.py:218,755,779,782
-    if not p.respondida or DecisaoPergunta.composta(p).validada_em is not None:
-        return False
-    if not confirma and motivo_implausivel_validacao(p):
-        return False
-    if _e_aceite_de_folga(p):
-        dia, colab = p.data_evento, p.disputa.colaborador
-        return bool(dia and (
-            o_dia_ja_e_folga(colab, dia)
-            or checar_declaracao(colaborador=colab, dias=[dia], tipo="folga")["aceitos"]
-        ))
-    if entrega_que_barra_a_validacao(p):
-        return False
-    if _resposta_de_hora(p):
-        if espera_declarado_x_gravado(p):
-            return False
-        aplicacao = estado_aplicacao_pergunta(p.disputa, p)
-        if aplicacao is None:
-            parar("app/chamados/services/materializacao.py:880", "sem_testemunha_da_resposta_de_hora")
-        return aplicacao["estado"] in ("aplicavel", "ja_satisfeita", "aplicada") [nao verificado]
-    return not (p.tipo_resposta == "data_hora" and _data_em_disputa(p))
-
-
-class TelaGestor:
-    def __init__(self, conta, verbos, lote):
-        self.conta = conta
-        self.req = SimpleNamespace(user=conta, GET={})
-        self.verbos = verbos
-        self.lote = lote
-        self.pode_inline = tem_acao(conta, "gerir_chamados")
-
-    @lru_cache(maxsize=None)
-    def modal(self, colab):
-        # O GET marca lidas. O construtor do parcial le o mesmo fio.
-        # app/chamados/views.py:870,881,890; app/chamados/services/fio.py:573,610
-        ctx = contexto_parcial_fio(self.req, colab)
-        ctx["cor_disputas_map"] = DisputaSupervisao.cor_map_por_colaborador(colab)
-        for ch in ctx["chamados"]:
-            if ch.disputa_obj is not None and ch.explicacao is None:
-                parar("app/chamados/services/fio.py:437", "explicador_sem_resposta")
-            for p in ch.perguntas_disputa:
-                estado = p.estado_aplicacao or {}
-                if estado.get("detalhe") == "estado de aplicacao indisponivel -- sem validar":
-                    parar("app/chamados/services/fio.py:470", "erro_na_testemunha_da_aplicacao")
-        return Cartoes(template_marcado(True).render(Context(ctx, use_l10n=False)))
-
-    @lru_cache(maxsize=None)
-    def local(self, pk):
-        ch = chamado_de(pk)
-        # Colisao GLPI -> detalhe local, igual a casca. app/chamados/views.py:219
-        if ch.ticket_id_glpi is not None:
-            alvo = ChamadoColaborador.objects.filter(
-                pk=ch.ticket_id_glpi, ticket_id_glpi__isnull=True
-            ).values_list("pk", flat=True).first()
-            return self.local(alvo) if alvo is not None else Cartoes("")
-        ctx = montar_contexto_detalhe(self.req, ch, True, ())
-        html = "".join(
-            template_marcado(False).render(Context({**ctx, "perg": p}, use_l10n=False))
-            for p in ctx["perguntas_disputa"]
-        )
-        return Cartoes(html, chamado_local=pk)
-
-    @lru_cache(maxsize=None)
-    def eleita(self, pk):
-        return disputas_do_chamado_em_lote([pk]).get(pk)
-
-    @lru_cache(maxsize=None)
-    def inline(self, pk):
-        ch = chamado_de(pk)
-        if not (self.pode_inline and self.verbos.get(pk) == "validar"
-                and pode_agir_chamado(self.conta, ch)):
-            return set()
-        d = self.eleita(pk)
-        if d is None or d.colaborador_id != ch.colaborador_id:
-            return set()
-        return {p.pk for p in perguntas_vivas_de(d) if p.respondida}
-
-    def formularios(self, p, cartoes, canal):
-        ancora = chamado_que_lista(p)
-        for cid, acao, confirma in cartoes.formularios.get(p.pk, ()):
-            if acao == "conferir_data":
-                # O POST e por pergunta, com a permissao de tela. app/chamados/views.py:1288
-                if self.pode_inline and data_do_fato_de(p)[1] and p.data_conferida_em is None:
-                    yield acao
-                continue
-            if cid != ancora or not pode_agir_chamado(self.conta, chamado_de(cid)):
-                continue
-            if canal == "local" and not p.disputa.aberta:
-                continue
-            if acao == "validar_pergunta":
-                if canal == "fio" and chamado_de(cid).colaborador_id != p.disputa.colaborador_id:
-                    continue
-                if validar_em_leitura(p, confirma):
-                    yield acao
-                continue
-            # app/chamados/services/fio.py:694,709,776
-            if not p.disputa.aberta or (canal == "fio" and self.eleita(cid) is None):
-                continue
-            if DecisaoPergunta.composta(p).validada_em is not None:
-                continue
-            if acao == "recusar_pergunta" and p.respondida and not p.fora_do_fato():
-                yield acao
-            if acao == "corrigir_resposta" and p.tipo_resposta == "hora":
-                yield acao
-
-    def consultar(self, p, ch=None, *, medir_acoes=False):
-        ids = {chamado_que_lista(p), p.disputa.chamado_id, ch.pk if ch else None} - {None}
-        colabs = {p.disputa.colaborador} | {chamado_de(pk).colaborador for pk in ids}
-        canais = [("fio", self.modal(colab)) for colab in sorted(colabs, key=lambda c: c.pk)]
-        canais += [("local", self.local(pk)) for pk in sorted(ids)]
-        no_lote = p.pk in self.lote  # app/chamados/views_cobrar.py:371
-        visivel = no_lote or any(p.pk in c.perguntas for _, c in canais)
-        par = no_lote or any(p.pk in c.pares for _, c in canais)
-        acoes = set()
-        if medir_acoes and par:
-            acoes = {acao for canal, c in canais for acao in self.formularios(p, c, canal)}
-            if (no_lote or any(p.pk in self.inline(pk) for pk in ids)) and validar_em_leitura(p, False):
-                acoes.add("validar_pergunta")
-        return visivel, par, acoes
-
-
-def medir_a(empresa, janela, agora, hoje, vivos, perguntas_dia, tela):
-    universo = dias_que_seguram(empresa, MES, ANO, hoje=hoje)
-    ancoras = defaultdict(set)
-    for ch in vivos.values():
-        dia = dia_do_fato(ch, fortes=True)
-        if dia is not None:
-            ancoras[ch.colaborador_id, dia].add(ch.pk)
-    for chave, perguntas in perguntas_dia.items():
-        for p, _ in perguntas:
-            pk = chamado_que_lista(p)
-            if pk in vivos and vivos[pk].colaborador_id == chave[0]:
-                ancoras[chave].add(pk)
-
-    candidatos = {}
-    for cid, (_, dias) in universo["dias"].items():
-        for r in dias:
-            chave = (cid, r["data"])
-            if chave not in ancoras:
-                candidatos[chave] = r
-    if not candidatos:
-        return []
-
-    colabs = universo["colabs"]
-    carga = carga_da_tarefa(
-        [colabs[cid] for cid in sorted({cid for cid, _ in candidatos})],
-        *janela, agora,
-    )
-    linhas = []
-    for (cid, dia), r in sorted(candidatos.items()):
-        tarefa = carga.tarefa(colabs[cid], dia)
-        porta = porta_da_tarefa(tarefa)
-        fila = (porta or {}).get("fila") or ()
-        if any(pk in vivos and vivos[pk].colaborador_id == cid for pk in fila):
-            continue
-        ps = [p for p, viva in perguntas_dia.get((cid, dia), ()) if viva]
-        if any(tela.consultar(p)[0] for p in ps):
-            continue
-        linhas.append(Linha(
-            cid, dia, "-",
-            f"{r['motivo']} celula={ref(r['celula_id'])} "
-            f"rota_tarefa={(porta or {}).get('rota') or '-'} "
-            f"fio_tarefa={(porta or {}).get('fio') or '-'} nao_sei={int(tarefa['nao_sei'])} "
-            "RECONSTRUIDO: juncao_colab_dia_ancora_e_superficies_admin",
-            "app/folha/export.py:1240", OBRAS["a"],
-        ))
-    return linhas
-
-
-def medir_c(emp, janela, agora, ho
-
-[truncado em 20000 de 32548 caracteres]
-
-_10965 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10966 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
