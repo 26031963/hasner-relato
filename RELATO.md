@@ -659,6 +659,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 19:26 superado SMOKE-CHROMIUM-ENCERRA-0 pouso_1853/r.rc (18:53 rc=0): PROXIMO reescrito POUSADA; superado MOTOR-LE-O-TURNO brief_f1/r.rc (18:51 rc=0): PROXIMO reescrito (fatia 1 = PAR c2)
 - 19:29 colhido DIA-DA-BATIDA-JUIZ-UNICO confere_vol26/r.rc (19:26 rc=0): verde -- volume (2) 0/748 e (6) 0/282 conferidos pela funcao real (data_do_fato_de, dia_do_fato)
 - 19:29 colhido ORACULO-E6-43-DEFEITOS verif_c1/r.rc (19:27 rc=0): bloqueia 7 (e6_oraculo.py:149) -> construtor_c2 na wt -190242: cura o que e do diff com RED-CERTO; o que e da autoridade existente vai com dono L-099
+- 19:30 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_c1/r.rc (19:28 rc=0): bloqueia 7 (aridade _janela_oposto nas 2 APIs app/api/views.py:680; tipagem retroativa le template vivo; lote x escritor em competencias diferentes alcanca a porta da exportada; historico de vida em furos_diarios; orfa retratada no laco de sobras utils.py:1942; reconciliador por evento sem ancora; diff revertia app/docs) -> construtor_c2 (wt -185631, HEAD 4def495de, slot 2) com RED-CERTO por bloqueio; prova logs/DIA-DA-BATIDA-JUIZ-UNICO/verif_c1/r.md
+- 19:32 colhido PIRAMIDE-DOS-JUIZES P0/leitura_c4/r.rc (19:29 rc=0): vermelho -- universo reproduzivel 4.344 candidatos (script AST na sec. 5), 227 perguntas (103 em JUIZES, 193 com caminho de dinheiro), 359 triados, 3.985 sem classe -> P0/leitura_c5 tria por regra escrita (modulos de dinheiro primeiro); prova logs/PIRAMIDE-DOS-JUIZES/P0/leitura_c4/r.md
+- 19:33 colhido SELO-LE-O-RELATO-ROTACIONADO construtor_c1/r.rc (19:32 rc=0): verde no recorte -- Fatia2RegistroTest e bin/tests/test_relato_guarda_pedido_de_patch.sh leem RELATO.md + RELATO-ARQUIVO.md pelo helper app/core/tests/registro_relato.py; RED na base, 3 mutantes rc 1; commit 64f3b4544 na wt -192420 -> verif_c1 (Codex) + inteira_c1 (pista3) em paralelo; prova logs/SELO-LE-O-RELATO-ROTACIONADO/construtor_c1/r.md
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -5607,6 +5610,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**06/12 19:29:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:df44d5e2d1 (288 car., na trilha privada)
 
 **06/12 19:03:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0173d367b3 (564 car., na trilha privada)
 
