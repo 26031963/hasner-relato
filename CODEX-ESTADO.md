@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 18:03** · publicado em **06/12/2026 18:03** (UTC-3)
+> Ultima resposta processada: **06/12/2026 18:12** · publicado em **06/12/2026 18:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 18:12 · sessao 45b5e0af1c13 · UI-RESCISAO · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: localizar o anexo sonda_txt.py | onde: app/folha/export.py:247
+
+`python3 -B sonda_txt.py` retornou `[Errno 2] No such file or directory`. A saída raspada informa zero em `linhas_com_codigo` para os cinco FMs. O critério aplicado pela sonda e a presença de cada matrícula no TXT vigente ficam [nao verificado]. [nao verificado]
+
+| FM | `codigo_dominio` | Exportação | Linhas no TXT | `linhas_com_codigo` informado | Presença, linhas, rubricas e valores |
+|---:|---:|---:|---:|---:|---|
+| 2782 | `273` | 14 | 15 | 0 | [nao verificado] |
+| 2790 | `386` | 14 | 15 | 0 | [nao verificado] |
+| 3321 | `396` | 14 | 15 | 0 | [nao verificado] |
+| 3830 | `1532` | 19 | 261 | 0 | [nao verificado] |
+| 4957 | `336` | 25 | 9 | 0 | [nao verificado] |
+
+O layout exige igualdade do campo inteiro `linha[2:12]` com `codigo_dominio.strip().zfill(10)` em um registro `10` de 43 caracteres. Uma busca pelo código curto na linha inteira pode casar por acaso com a competência, a rubrica ou o valor. A rubrica fica em `linha[18:22]` e o valor bruto em `linha[24:33]`, em dias inteiros ou centésimos conforme o tipo da rubrica. O registro `11` traz apenas a data vinculada ao lançamento de falta. [app/folha/export.py:834](/home/ronald/codex_ws/676e5b7efe4be624375422df7d1a265fac629412/app/folha/export.py:834) · [app/folha/export.py:247](/home/ronald/codex_ws/676e5b7efe4be624375422df7d1a265fac629412/app/folha/export.py:247) · [app/folha/export.py:34](/home/ronald/codex_ws/676e5b7efe4be624375422df7d1a265fac629412/app/folha/export.py:34) · [app/folha/export.py:215](/home/ronald/codex_ws/676e5b7efe4be624375422df7d1a265fac629412/app/folha/export.py:215)
+
+Uma igualdade nesse campo comprovaria a presença da matrícula no arquivo. O registro `10` não carrega o ID do FM. A importação efetiva no Domínio fica [nao verificado]. [app/folha/export.py:34](/home/ronald/codex_ws/676e5b7efe4be624375422df7d1a265fac629412/app/folha/export.py:34)
+
+## 06/12 18:10 · sessao de71257c0699 · UI-RESCISAO · sonda · origem=Code
+
+RESUMO: achado 5 | proximo: conferir as matrículas no TXT vigente | onde: app/docs/RELATO.md:590
+
+A reexecução local ficou bloqueada na localização de `sonda_envelope.py` com `No such file or directory`. Faltaram o arquivo da sonda e o acesso à base para uma nova leitura [nao verificado]. O envelope abaixo usa a saída raspada fornecida.
+
+| FM / colaborador | Empresa / competência | Admissão → demissão | Gravado no FM, em horas | `ExportacaoDominio` / CPF no TXT vigente | DINHEIRO |
+|---|---|---|---|---|---|
+| 2782 / col35 | 4 / 07/2026 | 13/02/2023 → 14/06/2026 | Trabalhadas 0,00 · intra indenizada 0,00 · banco 0,00 | Sim, IDs 12, 13, 14. Vigente 14, 15 linhas. `cpf_no_txt=False` | **DINHEIRO 1 / L-113**, exportada sem linha na GUARDA |
+| 2790 / col47 | 4 / 07/2026 | 23/09/2025 → 15/06/2026 | Trabalhadas 0,00 · intra indenizada 0,00 · banco 0,00 | Sim, IDs 12, 13, 14. Vigente 14, 15 linhas. `cpf_no_txt=False` | **DINHEIRO 1 / L-113**, exportada sem linha na GUARDA |
+| 3321 / col510 | 4 / 07/2026 | 27/04/2026 → 06/02/2026, demissão anterior à admissão | Trabalhadas 7,00 · intra indenizada 0,00 · banco −177,80 | Sim, IDs 12, 13, 14. Vigente 14, 15 linhas. `cpf_no_txt=False` | **DINHEIRO 1 / L-113**, exportada sem linha na GUARDA |
+| 3830 / col393 | 2 / 08/2026 | 15/09/2025 → 13/05/2026 | Trabalhadas 0,00 · intra indenizada 0,00 · banco 0,00 | Sim, IDs 18, 19. Vigente 19, 261 linhas. `cpf_no_txt=False` | **DINHEIRO 1 / L-113**, exportada sem linha na GUARDA |
+| 4957 / col41 | 4 / 09/2026 | 01/02/2024 → 12/11/2023, demissão anterior à admissão | Trabalhadas 12,73 · intra indenizada 1,00 · banco −177,94 | Sim, IDs 22, 25. O 22 foi invalidado. Vigente 25, 9 linhas. `cpf_no_txt=False` | **GUARDA / DINHEIRO 2** |
+
+- **Fechamento e vigência.** Os cinco FMs estão `aprovado`. Nos cinco, estão zeradas as horas noturnas, extras totais e suas cinco subdivisões, folga trabalhada, atraso, saída antecipada, falta e reflexo DSR. A sonda anterior registrou os cinco fora do universo da competência. O corte exato de cada empresa [nao verificado]. `app/ponto/models.py:408–431`, `app/ponto/models.py:470–471`, `app/colaboradores/models.py:319–325`, `app/ponto/janelas.py:48–69`, `app/ponto/services/fechamento.py:555–565`, `app/docs/RELATO.md:590`.
+- **Leitura da rescisão.** A tela formata o `saldo_banco_horas` em duas casas e usa o FM aprovado ou exportado mais recente do colaborador. Os saldos da tabela são os que aparecem se esses FMs forem os selecionados. A seleção efetiva e os totais exibidos no resumo do espelho [nao verificado]. `app/folha/services/rescisao.py:71–85`, `app/folha/services/rescisao.py:101–125`, `app/relatorios/pdf_espelho.py:237–245`, `app/templates/folha/_rescisao_posicao.html:27–39`.
+- **TXT e guarda.** A exportação vigente é a mais recente por empresa e competência, com desempate por ID, e conta como entregue no sistema se estiver válida. A GUARDA exige essa exportação e uma entrada para a competência, que existe para 09/2026. O TXT identifica os lançamentos por `codigo_dominio`. O dado fornecido traz apenas `cpf_no_txt=False` para a checagem individual. Presença de rubrica por matrícula, importação no Domínio e dinheiro efetivamente enviado por colaborador [nao verificado]. `app/folha/models.py:75–102`, `app/folha/models.py:134–137`, `app/folha/export.py:693–699`, `app/folha/export.py:834–843`, `app/ponto/services/fechamento.py:39–53`, `app/ponto/services/fechamento.py:1866–1878`, `app/docs/LEIS.md:156`.
+
+## 06/12 18:04 · sessao 4b80acc91f56 · UI-RESCISAO · sonda · origem=Code
+
+RESUMO: achado 5 | proximo: completar o envelope com saldos gravados, vigencias e evidencias de exportacao no Dominio | onde: app/docs/BACKLOG.md:2348
+
+**Os cinco FMs estão aprovados fora do universo, segundo o envelope.** Em todos, a situação `desligado` torna falso `~esta_desligado(filtro=True)`, e a demissão anterior ao início da janela da empresa torna falso `data_demissao__gte=inicio_da_janela`. Essa é a cláusula que exclui cada um dos cinco. O predicado usa situação e data de demissão. As datas de admissão e o histórico de vínculos ficam fora desse predicado. O dia exato do corte em PROD e a reexecução da sonda ficam [nao verificado]. `app/ponto/services/fechamento.py:555`, `app/ponto/services/fechamento.py:563`, `app/colaboradores/services/desligamento.py:38`, `app/ponto/janelas.py:48`.
+
+| FM · competência | Admissão e demissão no envelope | `historico_vinculos` no envelope — ID, data do evento e fim gravado | Primeiro FM exibido |
+|---|---|---|---|
+| **2782** · col35 · emp4 · 07/2026 | 2023-02-13 e 2026-06-14. Janela após a demissão. | 36, 2026-06-14, `NULL`<br>619, 2026-05-21, 2026-06-14 | **2782**, aprovado. |
+| **2790** · col47 · emp4 · 07/2026 | 2025-09-23 e 2026-06-15. Janela após a demissão. | 632, 2026-05-21, 2026-06-15 | **2790**, aprovado. Depois consta 1895, de 06/2026. |
+| **3321** · col510 · emp4 · 07/2026 | 2026-04-27 e 2026-02-06. Janela após ambas as datas. A demissão cadastrada antecede a admissão. | 480, 2026-07-31, `NULL`<br>1238, 2026-05-22, `NULL`<br>2661, 2026-02-06, `NULL`<br>1237, 2024-01-01, 2026-05-21 | **3321**, aprovado. Depois consta 1899, de 06/2026. |
+| **3830** · col393 · emp2 · 08/2026 | 2025-09-15 e 2026-05-13. Janela após a demissão. | 1118, 2026-07-21, `NULL`<br>2426, 2026-05-13, `NULL` | **3830**, aprovado. |
+| **4957** · col41 · emp4 · 09/2026 | 2024-02-01 e 2023-11-12. Janela após ambas as datas. A demissão cadastrada antecede a admissão. | 5, 2026-05-27, `NULL`<br>624, 2026-05-21, `NULL`<br>2925, 2023-11-12, `NULL` | **4957**, aprovado. Depois constam 3317, de 07/2026, e 1919, de 06/2026. |
+
+Os registros da tabela vêm do envelope e ficam [nao verificado] por consulta independente. As cinco janelas são posteriores à admissão cadastrada mesmo pelo menor corte permitido. Para os cinco, o início real dos vínculos e eventual sobreposição com a janela ficam [nao verificado]. O envelope traz `data` do evento, que é um campo distinto de `vigencia_ini`. Uma linha de evento pode ter `vigencia_fim=NULL`. `app/ponto/janelas.py:22`, `app/colaboradores/models.py:568`, `app/colaboradores/models.py:577`, `app/colaboradores/services/historico_vinculo.py:20`.
+
+**Último FM e saldo.** Para cada colaborador, o seletor pega o primeiro FM com status `aprovado` ou `exportado` por ano e mês decrescentes. Sobre as linhas exibidas, ele escolheria **2782, 2790, 3321, 3830 e 4957**, respectivamente. A cobertura de `exportado` pela lista `ULTIMOS_FM_APROVADOS` fica [nao verificado]. Em cada caso, a tela e o PDF exibiriam o `saldo_banco_horas` gravado no FM escolhido, com duas casas decimais e o fim da janela do FM no rótulo. Os cinco valores e as datas exatas dos rótulos ficam [nao verificado]. As verbas rescisórias são tratadas no módulo próprio do Domínio. `app/folha/services/rescisao.py:71`, `app/folha/services/rescisao.py:125`, `app/relatorios/pdf_espelho.py:735`, `app/folha/export.py:972`.
+
+**Geração, exportação e dinheiro.** PDFs de rescisão emitidos entre os cinco: **[nao verificado]**. Rescisões financeiras geradas ou exportadas no Domínio: **[nao verificado]**. A UI v1 grava o espelho informativo em `RegistroPDFAuditavel`, com `colaborador_id` e `filtros_json.origem='rescisao'`. O `ExportacaoDominio` registra TXT por empresa e competência, e a v1 remete as verbas ao módulo próprio do Domínio. **Nenhum dos cinco tem movimento financeiro comprovado pelo envelope. O total real fica [nao verificado].** `app/folha/views_rescisao.py:90`, `app/relatorios/services.py:101`, `app/folha/models.py:75`, `app/folha/export.py:972`, `app/docs/BACKLOG.md:1523`.
+
+**Conclusão.** A classe é **FM aprovado de competência fora do universo + leitor sem juiz**. No modo selecionado, a view filtra os FMs abertos pelos IDs, aplica as travas com dispensa de `conta_vazia` e entrega os IDs restantes a `aprovar_lote`, que grava o carimbo por `update`. O seletor da rescisão lê status e competência sem consultar `universo_da_competencia`. A passagem efetiva dos cinco pelo modo selecionado fica [nao verificado]. A cura segue em **mão única nas duas pontas**, conforme o BACKLOG. Para o apply, **DINHEIRO 2** se a cura mexer no gravado de competência guardada e entregue. Dos cinco, só **4957** está em uma competência listada na guarda, 09/2026. Se o apply ficar fora dessa condição, a regra é **DINHEIRO 1**. A entrega da 09/2026 da emp4 e o alcance financeiro da cura ficam [nao verificado]. `app/ponto/views.py:34`, `app/ponto/views.py:1302`, `app/ponto/views.py:1321`, `app/ponto/views.py:1394`, `app/ponto/services/fechamento.py:1589`, `app/folha/services/rescisao.py:71`, `app/docs/BACKLOG.md:2348`, `app/ponto/services/fechamento.py:39`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:25`.
 
 ## 06/12 18:03 · sessao e4748f211c99 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -486,424 +544,4 @@ A disputa pertence ao fluxo de **chamados**, com vínculo a `ChamadoColaborador`
 
 **A agregação é preexistente e permitida pela lei de exportação.** O main `dde277bd4` da sonda e a cópia `18eb4d592` têm o mesmo caminho de emissão, e o anexo confirma que a c4 também chega ao `save`. O achado para a LEI-AKITA 6 está na guarda da medida, que trata essa escrita de chamados como violação da exportada. D1, D2, estoque e igualdade dos hashes ao fim da comparação ficam **[nao verificado]**. `app/docs/RELATO.md:522`, `app/docs/RELATO.md:527`, `app/ponto/services/cartorio.py:1105`, `app/chamados/services/disputa_emissao.py:579`, `app/docs/LEIS.md:155`, `CLAUDE.md:24–25`, `c4.out:9–10`, `c4.out:33–34`.
 
-## 06/12 17:06 · sessao 335719e47cde · BECO-FIO-FECHADO-CELULA-ABERTA · construtor · origem=Code
-
-RESUMO: bloqueia 3 | proximo: autorizar ajuste dos três dublês fora do escopo e rodar a suíte pelo Code | onde: chamados/tests/test_o66_classe_c_memoria.py:100
-
-Resolvi os **sete blocos nos cinco arquivos**. O supra mantém `_celulas` compartilhado, o cache de regeneração e o executor CSF do main. A chamada usa a assinatura presente na cópia, que recebe o colaborador e consulta `_fora`. O cartório preserva o pulo da lavra fora do vínculo em competência fechada nos dois ramos. O [r.md](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-170200/app/r.md:3) lista, por bloco, os dois lados e a resolução.
-
-**Verificação local:** `py_compile` passou nos cinco arquivos com a gravação de bytecode interceptada. O `grep` encontrou zero linhas de marcadores em `app/`. Os **37 testes focados passaram**, incluindo os 35 preservados e os dois novos. [r.md:18](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-170200/app/r.md:18) [nao verificado]
-
-- **RED da lavra:** no pai main, a execução forçada sobrescreve a foto anterior. O mutante que troca a guarda por `if False:` falha na mesma comparação. [test_e3_nb_impressao_memoria.py:262](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-170200/app/ponto/tests/test_e3_nb_impressao_memoria.py:262)
-- **RED do supra:** o pai main e o mutante que troca `_fora` por `data > data_demissao` perdem o insumo esperado de cadastro. Duplicar a consulta de células quebra a identidade entre cadastro e executor. Retirar o cache causa duas cargas de regeneração. [test_os6_lastro_sem_banco.py:54](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-170200/app/ponto/tests/test_os6_lastro_sem_banco.py:54)
-
-A rodada complementar de 84 testes registrou **47 erros e 2 falhas**, incluindo subtestes. Os três módulos com dublês incompatíveis estão fora do escopo autorizado. Suíte integral, certificação pelo Code e pelo opus e produção [nao verificado]. [r.md:22](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-170200/app/r.md:22) [nao verificado]
-
-## 06/12 16:33 · sessao 9e3590b32d9c · ATELA-PERGUNTA-PROPRIA-SEM-PAR · leitura · origem=Code
-
-RESUMO: achado | proximo: rodar a sonda em main e c4 sob a mesma trava da sombra | onde: app/docs/RELATO.md:500, bin/sombra.sh:182  
-leis lidas: L-061 e L-088 (`app/docs/LEIS.md:95`, `app/docs/LEIS.md:120`), RESPOSTA-LEI-A-TELA-2411-0050 (`app/docs/CORTES.md:649`), RESPOSTAS-2511-0815 (`app/docs/PROMPTS.md:2940`), ATELA-L088-0612-1310 (`app/docs/PROMPTS.md:3578`), E2 (`CLAUDE.md:150`) e O217 (`bin/sombra.sh:609`).
-
-- **D1 e D2.** A definição histórica está em `app/docs/RELATO.md:3684` nesta cópia. `contexto_calendario` entrega a frase de `do_dia` e o status de `status_dos_dias_lavrados`. A sonda conta D1 quando a frase contém “Em aberto” e o status dispensa decisão. Conta D2 quando o status pede decisão e a frase deixa de mostrar “Em aberto”. Usa `STATUS_QUE_PEDEM_DECISAO` da tela e imprime a classe como `(status, veredito_dia)`. `app/colaboradores/services/calendario.py:93`, `app/colaboradores/services/calendario.py:731`, `app/colaboradores/services/calendario.py:839`, `app/colaboradores/services/calendario.py:845`
-- **Estoque.** `julgar_colab` executa o corpo alterado pela c4. O protesto de sem par e o marco `batida_sem_par` vêm desse corpo. A sonda exige ambos na lavra e uma `PerguntaDisputa` do motivo desse marco, nascida durante o ato e ainda viva ao final pelo juiz `pergunta_viva`. A unidade é a PK da célula, única por colaborador e dia. A diferença `c4 − main` dá o estoque que passou a ter pergunta. A saída também mostra os totais observados em cada árvore e as eventuais perdas. `obra_c4.diff → app/ponto/services/cartorio.py:1563`, `obra_c4.diff → app/ponto/supra_juiz.py:88`, `app/ponto/services/cartorio.py:989`, `app/ponto/services/cartorio.py:1103`, `app/chamados/models.py:3350`, `app/chamados/juizes.py:962`, `app/escala/models.py:1847`
-- **Exportadas.** `competencia_entregue` identifica as entregas vigentes e `_hash_dos_fechamentos` calcula o hash por empresa e competência. A sonda confere o hash dentro de cada execução, antes e depois da lavra, e compara os mapas entre as duas árvores. O lote recebe apenas células de competências abertas. As proteções temporárias cobrem as tabelas financeiras e os fatos datados listados no bloco, pois o cartório também chama rotinas que percorrem o colaborador inteiro. Uma recusa dessas proteções invalida a rodada. `app/folha/export.py:661`, `app/ponto/management/commands/lavrar_dias_pagos.py:54`, `app/ponto/services/cartorio.py:1093`, `app/ponto/services/cartorio.py:2043`, `app/chamados/reconciliador.py:732`
-- **Recorte da sonda.** Cada empresa e competência aberta com célula passada entra no censo. Para cada colaborador dessa fila, D1/D2 percorrem os dias passados que o calendário devolve na janela da competência. Fixei o relógio em 06/12 às 16:14, horário do despacho, e usei `forcar=False` para medir também os pulos do caminho normal. A equivalência com o recorte da sonda histórica, a execução do bloco e os números de main e c4 ficam [nao verificado]. `app/docs/RELATO.md:508`, `app/docs/RELATO.md:3684`, `app/ponto/management/commands/processar_cartorio.py:25`, `app/ponto/management/commands/processar_cartorio.py:45`, `app/colaboradores/services/calendario.py:308`
-
-```python
-# medida_d3.py — conteúdo para bin/sombra.sh --rodar.
-import ast
-import io
-import logging
-from collections import Counter, defaultdict
-from contextlib import redirect_stderr, redirect_stdout
-from datetime import datetime
-from pathlib import Path
-
-from django.db import DatabaseError, connection, transaction
-from django.db.models.signals import post_save, pre_save
-from django.utils import timezone
-from freezegun import freeze_time
-
-from chamados.juizes import dia_do_fato, pergunta_viva
-from chamados.models import (
-    ChamadoColaborador, DecisaoPergunta, DisputaSupervisao,
-    FollowupChamado, PerguntaDisputa,
-)
-from chamados.services.fio import UniversoMudouSobATrava
-from colaboradores.models import Empresa
-from colaboradores.services.calendario import (
-    STATUS_QUE_PEDEM_DECISAO, contexto_calendario,
-)
-from escala.models import CelulaDia, EventoCelula
-from folha.export import competencia_entregue
-from folha.models import ExportacaoDominio
-from inteligencia.models import MetricaSnapshot
-from ponto import supra_juiz
-from ponto.janelas import janela_atual, janela_fechamento
-from ponto.management.commands.detectar_ausencias import Command as Emissor
-from ponto.management.commands.lavrar_dias_pagos import Command as LavraPagos
-from ponto.models import Batida, DiaPago, FechamentoMensal
-from ponto.services.cartorio import contadores, julgar_colab
-from ponto.services.dia_decidido import EM_ABERTO, PALAVRA
-from ponto.services.esmeril_espelho import CHAVE_LAVRA_DE_PROD
-
-AGORA = datetime.fromisoformat("2026-12-06T16:14:00-03:00")
-C4 = hasattr(supra_juiz, "protesto_da_ponta_sem_par")
-SAIDA_MAIN = Path("/sombra/medida_d3_main.out")
-MARCADOR = "D3_AMOSTRA "
-ERRO_EXPORTADA = "D3_ESCRITA_EXPORTADA"
-
-
-class ReverterMedida(Exception):
-    pass
-
-
-class MedidaIncompleta(Exception):
-    pass
-
-
-def proteger_exportadas(janelas, exportada):
-    ids = defaultdict(set)
-    for pk, cid, dia in CelulaDia.objects.values_list("pk", "colaborador_id", "data").iterator():
-        if exportada(cid, dia):
-            ids["celula"].add(pk)
-
-    perguntas = PerguntaDisputa.objects.values_list(
-        "pk", "colaborador_id", "data_evento", "celula_id", "chamado_destino_id",
-    )
-    for pk, cid, dia, celula_id, chamado_id in perguntas.iterator():
-        if celula_id in ids["celula"] or exportada(cid, dia):
-            ids["pergunta"].add(pk)
-            if chamado_id is not None:
-                ids["chamado"].add(chamado_id)
-
-    for chamado in ChamadoColaborador.objects.select_related("celula").iterator():
-        if exportada(chamado.colaborador_id, dia_do_fato(chamado, fortes=True)):
-            ids["chamado"].add(chamado.pk)
-
-    with connection.cursor() as cur:
-        cur.execute("""
-            CREATE TEMP TABLE d3_janela (
-                colaborador_id bigint, inicio date, fim date
-            ) ON COMMIT DROP [nao verificado]
-        """)
-        cur.executemany("INSERT INTO d3_janela VALUES (%s, %s, %s)", janelas)
-        cur.execute("CREATE INDEX ON d3_janela (colaborador_id)")
-        cur.execute("""
-            CREATE TEMP TABLE d3_id (
-                tipo text, pk bigint, PRIMARY KEY (tipo, pk)
-            ) ON COMMIT DROP [nao verificado]
-        """)
-        cur.executemany(
-            "INSERT INTO d3_id VALUES (%s, %s)",
-            [(tipo, pk) for tipo, pks in ids.items() for pk in pks],
-        )
-        cur.execute("""
-            CREATE FUNCTION pg_temp.d3_guardar() RETURNS trigger
-            LANGUAGE plpgsql AS $$
-            DECLARE
-                linhas jsonb[] := ARRAY[]::jsonb[];
-                linha jsonb;
-            BEGIN
-                IF TG_NARGS = 0 THEN
-                    RAISE EXCEPTION 'D3_ESCRITA_EXPORTADA';
-                END IF;
-                IF TG_OP <> 'INSERT' THEN
-                    linhas := array_append(linhas, to_jsonb(OLD));
-                END IF;
-                IF TG_OP <> 'DELETE' THEN
-                    linhas := array_append(linhas, to_jsonb(NEW));
-                END IF;
-                FOREACH linha IN ARRAY linhas LOOP
-                    IF EXISTS (
-                        SELECT 1 FROM pg_temp.d3_janela j
-                        WHERE j.colaborador_id = (linha->>'colaborador_id')::bigint
-                          AND (linha->>TG_ARGV[0])::date BETWEEN j.inicio AND j.fim
-                    ) OR EXISTS (
-                        SELECT 1
-                        FROM unnest(TG_ARGV) AS campo(nome)
-                        JOIN pg_temp.d3_id i
-                          ON i.tipo = split_part(campo.nome, ':', 1)
-                         AND i.pk = (linha->>split_part(campo.nome, ':', 2))::bigint
-                        WHERE strpos(campo.nome, ':') > 0
-                    ) THEN
-                        RAISE EXCEPTION 'D3_ESCRITA_EXPORTADA';
-                    END IF;
-                END LOOP;
-                IF TG_OP = 'DELETE' THEN
-                    RETURN OLD;
-                END IF;
-                RETURN NEW;
-            END
-            $$
-        """)
-        guardas = (
-            (ExportacaoDominio, ()),
-            (FechamentoMensal, ()),
-            (DiaPago, ()),
-            (Batida, ()),
-            (CelulaDia, ("data", "celula:id")),
-            (EventoCelula, ("data", "celula:celula_id")),
-            (PerguntaDisputa, ("data_evento", "pergunta:id", "celula:celula_id")),
-            (DecisaoPergunta, ("", "pergunta:pergunta_id")),
-            (ChamadoColaborador, ("", "chamado:id", "celula:celula_id")),
-            (FollowupChamado, ("", "chamado:chamado_id")),
-            (DisputaSupervisao, ("", "chamado:chamado_id")),
-        )
-        for modelo, campos in guardas:
-            tabela = connection.ops.quote_name(modelo._meta.db_table)
-            nivel = "ROW" if campos else "STATEMENT"
-            argumentos = ", ".join(repr(campo) for campo in campos)
-            cur.execute(
-                f"CREATE TRIGGER d3_guardar BEFORE INSERT OR UPDATE OR DELETE "
-                f"ON {tabela} FOR EACH {nivel} "
-                f"EXECUTE FUNCTION pg_temp.d3_guardar({argumentos})"
-            )
-
-
-def medir():
-    with connection.cursor() as cur:
-        cur.execute("SELECT current_database(), current_schema()")
-        if cur.fetchone() != ("sombra", "juliani"):
-            raise MedidaIncompleta("banco ou schema divergente")
-
-    hoje = timezone.localdate(AGORA)
-    empresas = Empresa.objects.in_bulk()
-    entregues = {
-        (eid, ano, mes)
-        for eid, ano, mes in ExportacaoDominio.objects.order_by().values_list(
-            "empresa_id", "ano", "mes"
-        ).distinct()
-        if competencia_entregue(eid, mes, ano)
-    }
-    comando = LavraPagos()
-
-    def hashes():
-        return {
-            (eid, ano, mes): comando._hash_dos_fechamentos(empresas[eid], mes, ano)
-            for eid, ano, mes in sorted(entregues)
-        }
-
-    hash_antes = hashes()
-    lavra = (
-        MetricaSnapshot.objects.filter(chave=CHAVE_LAVRA_DE_PROD, escopo="frota")
-        .order_by("-data_ref", "-pk").values_list("detalhe", flat=True).first()
-    )
-    lavra_md5 = (lavra or {}).get("md5")
-    if not lavra_md5:
-        raise MedidaIncompleta("marcador de lavra ausente")
-
-    cels_por_colab = defaultdict(list)
-    grupos = defaultdict(set)
-    destino_da_celula = {}
-    colabs = {}
-    cels = CelulaDia.objects.filter(
-        data__lt=hoje, colaborador__empresa_id__in=empresas,
-    ).select_related("colaborador__empresa").order_by("colaborador_id", "data")
-    for cel in cels.iterator():
-        colab = cel.colaborador
-        _, fim = janela_atual(cel.data, colab.empresa)
-        grupo = (colab.empresa_id, fim.year, fim.month)
-        if grupo in entregues:
-            continue
-        colabs[colab.pk] = colab
-        cels_por_colab[colab.pk].append(cel)
-        grupos[grupo].add(colab.pk)
-        destino_da_celula[cel.pk] = grupo
-
-    janelas_empresa = defaultdict(list)
-    for eid, ano, mes in sorted(entregues):
-        janelas_empresa[eid].append(janela_fechamento(mes, ano, empresas[eid]))
-    from colaboradores.models import Colaborador
-
-    janelas_colab = {
-        cid: janelas_empresa[eid]
-        for cid, eid in Colaborador.objects.values_list("pk", "empresa_id").iterator()
-        if eid in janelas_empresa
-    }
-
-    def exportada(cid, dia):
-        return dia is not None and any(
-            inicio <= dia <= fim for inicio, fim in janelas_colab.get(cid, ())
-        )
-
-    proteger_exportadas(
-        [(cid, ini, fim) for cid, janelas in janelas_colab.items() for ini, fim in janelas],
-        exportada,
-    )
-
-    nascidas = set()
-    vetos_exportada = []
-    recusas_repasse = 0
-
-    def registrar_nascimento(sender, instance, created, **kwargs):
-        if created and not instance.conversa:
-            nascidas.add(instance.pk)
-
-    def guardar_chamado(sender, instance, **kwargs):
-        if exportada(instance.colaborador_id, dia_do_fato(instance, fortes=True)):
-            vetos_exportada.append(1)
-            raise MedidaIncompleta(ERRO_EXPORTADA)
-
-    def detectar_veto(execute, sql, params, many, context):
-        try:
-            return execute(sql, params, many, context)
-        except DatabaseError as exc:
-            if ERRO_EXPORTADA in str(exc):
-                vetos_exportada.append(1)
-            raise
-
-    post_save.connect(registrar_nascimento, sender=PerguntaDisputa, weak=False)
-    pre_save.connect(guardar_chamado, sender=ChamadoColaborador, weak=False)
-    try:
-        with connection.execute_wrapper(detectar_veto):
-            for cid, fila in cels_por_colab.items():
-                try:
-                    with transaction.atomic():
-                        julgar_colab(
-                            colabs[cid], fila, hoje=hoje, agora=AGORA, apply_=True,
-                            emissor=Emissor(), out=contadores(), forcar=False,
-                        )
-                except UniversoMudouSobATrava:
-                    if not C4:
-                        raise
-                    recusas_repasse += 1
-
-            d = Counter()
-            for (eid, ano, mes), cids in sorted(grupos.items()):
-                for cid in sorted(cids):
-                    tela = contexto_calendario(
-                        colabs[cid], {"modo": "competencia", "mes": mes, "ano": ano},
-                        agora=AGORA,
-                    )
-                    for dia in tela["dias"]:
-                        if dia["data"] >= hoje:
-                            continue
-                        if not dia["em_aberto_perguntado"]:
-                            raise MedidaIncompleta("texto do calendario sem resposta")
-                        mostra = PALAVRA[EM_ABERTO] in dia["palavra_dia"]
-                        pede = dia["status"] in STATUS_QUE_PEDEM_DECISAO
-                        if mostra != pede:
-                            classe = (dia["status"], dia["veredito_dia"])
-                            d[(eid, ano, mes, "D1" if mostra else "D2", *classe)] += 1
-
-            estoque = defaultdict(set)
-            # A consulta descarta IDs de perguntas desfeitas por savepoint.
-            perguntas = PerguntaDisputa.objects.filter(pk__in=nascidas).select_related("celula")
-            for pergunta in perguntas.iterator():
-                cel = pergunta.celula
-                if cel is None or cel.pk not in destino_da_celula:
-                    continue
-                if (pergunta.colaborador_id, pergunta.data_evento) != (cel.colaborador_id, cel.data):
-                    continue
-                marco = (cel.ata or {}).get("batida_sem_par")
-                if (
-                    marco and marco["motivo"] == pergunta.motivo
-                    and "FURO_PARCIAL" in (cel.protestos or ())
-                    and pergunta_viva(pergunta, agora=AGORA)
-                ):
-                    estoque[destino_da_celula[cel.pk]].add(cel.pk)
-    finally:
-        pre_save.disconnect(guardar_chamado, sender=ChamadoColaborador)
-        post_save.disconnect(registrar_nascimento, sender=PerguntaDisputa)
-
-    hash_depois = hashes()
-    if vetos_exportada or hash_antes != hash_depois:
-        raise MedidaIncompleta(ERRO_EXPORTADA)
-
-    return {
-        "arvore": "c4" if C4 else "main",
-        "agora": AGORA.isoformat(),
-        "lavra_md5": lavra_md5,
-        "universo": {k: len(v) for k, v in sorted(grupos.items())},
-        "d": dict(d),
-        "estoque": {k: sorted(v) for k, v in estoque.items()},
-        "hash": hash_depois,
-        "recusas_repasse": recusas_repasse,
-    }
-
-
-def comparar(antes, depois):
-    if antes["arvore"] != "main":
-        raise MedidaIncompleta("referencia de main ausente")
-    for campo in ("agora", "lavra_md5", "universo", "hash"):
-        if antes[campo] != depois[campo]:
-            raise MedidaIncompleta(f"main x c4 divergem em {campo}")
-
-    print("D1_D2 empresa ano mes medida status veredito ante depois")
-    for k in sorted(antes["d"].keys() | depois["d"].keys(), key=repr):
-        print("D1_D2", *k, antes["d"].get(k, 0), depois["d"].get(k, 0))
-
-    print("ESTOQUE empresa ano mes main c4 passaram_a_ter deixaram_de_ter")
-    for k in depois["universo"]:
-        a = set(antes["estoque"].get(k, ()))
-        b = set(depois["estoque"].get(k, ()))
-        print("ESTOQUE", *k, len(a), len(b), len(b - a), len(a - b))
-
-    print("HASH_EXPORTADAS_N", len(depois["hash"]))
-    for k, hash_c4 in depois["hash"].items():
-        print("HASH_EXPORTADA", *k, antes["hash"][k], hash_c4)
-    print("RECUSAS_REPASSE", antes["recusas_repasse"], depois["recusas_repasse"])
-    print("D3_OK")
-
-
-try:
-    logging.disable(logging.CRITICAL)
-    try:
-        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
-            with freeze_time(AGORA), transaction.atomic():
-                resultado = medir()
-                raise ReverterMedida
-    except ReverterMedida:
-        pass
-
-    if C4:
-        [linha_main] = [
-            linha[len(MARCADOR):]
-            for linha in SAIDA_MAIN.read_text(encoding="utf-8").splitlines()
-            if linha.startswith(MARCADOR)
-        ]
-        comparar(ast.literal_eval(linha_main), resultado)
-    else:
-        print(MARCADOR + repr(resultado))
-except MedidaIncompleta as exc:
-    print("D3_FALHA", str(exc))
-    raise SystemExit(1) from None
-except Exception as exc:
-    print("D3_FALHA", type(exc).__name__)
-    raise SystemExit(1) from None
-```
-
-São **duas execuções** do mesmo bloco. `SOMBRA_ARVORE` escolhe o `app` montado em cada processo. Aponte para a árvore main do despacho e para uma árvore completa com a c4. O anexo é o delta de c3 para c4. O terceiro argumento é o rótulo da saída do lançador. `sombra/medida_d3_main` coloca o resultado de main no diretório que a segunda execução recebe montado em `/sombra`. A trava externa cobre o par inteiro. O lançador repõe a lavra a cada chamada, e a sonda exige o mesmo marcador nas duas. `app/docs/RELATO.md:500`, `app/docs/RELATO.md:508`, `bin/sombra.sh:157`, `bin/sombra.sh:182`, `bin/sombra.sh:615`, `bin/sombra_trava.sh:3`
-
-```bash
-(
-  . bin/sombra_trava.sh
-  trancar_sombra medida_d3 || exit 1
-
-  SOMBRA_ARVORE="$ARVORE_MAIN/app" \
-    bin/sombra.sh --rodar medida_d3.py sombra/medida_d3_main
-  rg -q '^D3_AMOSTRA ' logs/sombra/medida_d3_main.out || exit 1
-
-  SOMBRA_ARVORE="$ARVORE_C4/app" \
-    bin/sombra.sh --rodar medida_d3.py medida_d3_c4
-  rg -q '^D3_OK$' logs/medida_d3_c4.out
-)
-```
-
-O bloco lê apenas a saída textual da própria rodada de main para comparar as árvores. `D3_OK` sai após o rollback da c4 e a conferência dos dois mapas de hash. A aplicação das proteções temporárias no banco lateral e a cobertura integral de efeitos indiretos na árvore completa da c4 ficam [nao verificado]. `bin/sombra.sh:622`, `app/ponto/services/cartorio.py:1093`, `app/ponto/services/cartorio.py:2043`, `obra_c4.diff → app/ponto/services/cartorio.py:1563`
-
-## 06/12 16:24 · sessao 1beb5500a590 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: recuperar o critério de inclusão no estoque da competência não exportada na sonda original | onde: app/docs/RELATO.md:3510, app/docs/RELATO.md:3511  
-leis lidas: RESPOSTA-LEI-A-TELA-2411-0050 (`app/docs/CORTES.md:649`), RESPOSTAS-2511-0815 (`app/docs/PROMPTS.md:2940`), A-TELA-V13-DESENHO-2511 (`app/docs/PROMPTS.md:2955`), L-061 e L-088 (`app/docs/LEIS.md:95`, `app/docs/LEIS.md:120`), O217 (`bin/sombra.sh:609`), E2 (`CLAUDE.md:150`).
-
-- **D1** — dia por colaborador cujo texto mostra “Em aberto” e cujo status dispensa decisão. A medição histórica da competência 11 registrou 394. `app/docs/RELATO.md:3681`
-- **D2** — dia por colaborador cujo status pede decisão e cujo texto deixa de mostrar “Em aberto”. A mesma medição registrou 788. O uso de `D2` em `adiar_pela_lampada` trata da releitura do cartório no ensaio v13. Q1 e Q2 tratam, respectivamente, da janela de pareamento e da retenção na folha. `app/docs/RELATO.md:3681`, `app/docs/RELATO.md:3475`, `app/docs/RELATO.md:3674`
-- **Estoque** — não definido em `app/docs/CORTES.md:649`, `app/docs/PROMPTS.md:2940`, `app/docs/RELATO.md:3508` a `app/docs/RELATO.md:3521`, `app/docs/BACKLOG.md:2094` e `app/docs/BACKLOG.md:2239`. O relato da v10 registra `acusadas_antes`, `rejulgadas` e totais por empresa e competência, mas deixa em aberto o critério de entrada dos dias sem par na contagem da competência não exportada. O total 71 pertence ao PAR-RELÂMPAGO. `app/docs/RELATO.md:3510`, `app/docs/RELATO.md:3511`, `app/docs/PROMPTS.md:2940`
-
-Os dossiês de `logs/A-TELA-DO-DIA-LE-UM-JUIZ/` e `logs/A-TELA-DO-DIA/` estavam ausentes da cópia. O critério usado pela sonda original e a régua citada em `final_c3/r.md:8` ficam [nao verificado]. A entrega do bloco Python depende da recuperação desse critério de estoque. `app/docs/RELATO.md:3511`, `app/docs/RELATO.md:3681`, `app/docs/RELATO.md:504`
-
-O bloqueio anterior do lançador está resolvido. `--rodar` é a porta da sonda, `lavra_de_prod` lê o snapshot em produção e o importa no banco lateral, e o despacho prevê a medida em `atomic` com `raise`. O método real `_hash_dos_fechamentos` começa na linha 54 da cópia. D1, D2, estoque e igualdade dos hashes entre main e c4 [nao verificado]. `bin/sombra.sh:136`, `bin/sombra.sh:157`, `bin/sombra.sh:609`, `app/config/settings/sombra.py:47`, `app/docs/RELATO.md:507`, `app/ponto/management/commands/lavrar_dias_pagos.py:54`
-
-_10980 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10983 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
