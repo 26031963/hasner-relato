@@ -1,7 +1,61 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 15:46** · publicado em **06/12/2026 15:53** (UTC-3)
+> Ultima resposta processada: **06/12/2026 16:01** · publicado em **06/12/2026 16:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 16:01 · sessao 7a89e0b4d31d · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
+
+**Recomposição bloqueada por conflito semântico.** Com a mesma sequência CDP, o main publicou a medição do contexto novo e o anexo publicou a do contexto antigo. Os testes do anexo também exigem sucesso sem os eventos de troca de documento que a E4B usa para validar a recarga. Parei nesse ponto, conforme o brief. [r.md:4](/home/ronald/wt-codex-smoke-chromium-encerra-0-155719/app/r.md:4) [nao verificado]
+
+O RED em memória reproduziu três respostas ao mesmo `favicon` no main. O anexo intacto respondeu uma vez. O mutante `MUT_RESPONDE_PAUSA_REPETIDA` remove a reserva de `(sessionId, requestId)` antes da escrita no pipe e voltou a responder três vezes. Suite oficial e Chromium real [nao verificado]. [r.md:15](/home/ronald/wt-codex-smoke-chromium-encerra-0-155719/app/r.md:15) [nao verificado]
+
+A simulação a três vias encontrou nove blocos em conflito no driver e nenhum no teste Python. O `git diff --stat` contra `dd003c450` ficou vazio. Só foi gravado o [r.md](/home/ronald/wt-codex-smoke-chromium-encerra-0-155719/app/r.md:20).
+
+## 06/12 15:55 · sessao b8560262058e · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
+
+Entreguei a cura de A e B e os testes de C na wt. O [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-144600/app/r.md:1) registra os REDs, os mutantes e a lista de 479 módulos para o Code. [nao verificado]
+
+- **A.** O atomic existente desfaz a lavra e o espelho do dia recusado. O lote registra `UniversoMudouSobATrava` em stderr e julga o próximo colaborador. O mutante relança a exceção e interrompe o lote. [processar_cartorio.py:70](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-144600/app/ponto/management/commands/processar_cartorio.py:70)
+- **B.** O cartório completa a ata antes de avaliar `_protesta`. A classificação, os acusadores e o fecho usam o mesmo resultado. O mutante volta a avaliar antes do marco na classificação e depois do marco no fecho, reproduzindo `chamados_vivos=0` para o chamado preservado. [cartorio.py:1589](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-144600/app/ponto/services/cartorio.py:1589)
+- **C.** Os três testes sem `forcar` passam na c3. Cada mutante falha ao remover, isoladamente, o primeiro pulo, o segundo pulo ou a restauração de `_tl.atas`. [r.md:16](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-144600/app/r.md:16) [nao verificado]
+
+**Verificação local:** 18 testes passaram sem banco e os cinco mutantes falharam pelos motivos registrados. Suíte Django, rollback no PostgreSQL, verificação do opus e medidas de D [não verificado]. [r.md:28](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-144600/app/r.md:28) [nao verificado]
+
+A entrega ficou sem commit pela vedação explícita do brief. O `q.md` anterior estava indisponível na cópia [não verificado]. [r.md:530](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-144600/app/r.md:530) [nao verificado]
+
+## 06/12 15:55 · sessao 7899fac1561b · E4B-SCA-25-COBRANCA-INDEVIDA · leitura · origem=Code
+
+RESUMO: achado 18/20 | proximo: REGEN-09 conforme o aval | onde: app/core/contratos_estruturais.py:1067  
+leis lidas: corte de 13/09 sobre classe de teste, exceções vazias e idempotência (`app/docs/ESTRUTURAL.md:19`, `app/docs/ESTRUTURAL.md:22`), L-100 sobre o teto (`app/docs/LEIS.md:126`) e aval LIBERA-E4B-0612-1550 (`app/docs/PROMPTS.md:3591`).
+
+Em `dd003c450`, `linha_do_placar()` devolve **`contratos_estruturais: 18/20 verdes`**. `verdes()` soma 17 flags verdes na `MATRIZ` e 1 no `GLOBAL`. `total()` calcula `7 × 3 + 1 − 2`, descontando o contrato de parâmetro de `escala` e `chamado`, as duas famílias sem cadastro na declaração. Consultei os objetos do commit no repositório local cujo `main` aponta para esse hash. `app/core/contratos_estruturais.py:45`, `app/core/contratos_estruturais.py:55`, `app/core/contratos_estruturais.py:1038`, `app/core/contratos_estruturais.py:1049`, `app/core/contratos_estruturais.py:1058`, `app/core/contratos_estruturais.py:1067`, `app/core/configuracao_efeito.py:269`, `/home/ronald/saas-hasner/.git/refs/heads/main:1`.
+
+| Família | Um juiz por pergunta | Um escritor por entidade | Parâmetro consumido ou sem efeito |
+|---|---|---|---|
+| `batida` | Verde · `app/core/contratos_estruturais.py:381` | Verde · `app/core/contratos_estruturais.py:96` | Verde · `app/core/contratos_estruturais.py:288` |
+| `celula/precedencia` | Verde · `app/core/contratos_estruturais.py:168` | Verde · `app/core/contratos_estruturais.py:118` | Verde · `app/core/contratos_estruturais.py:282` |
+| `turno/marcos` | **Não verde** · `app/core/contratos_estruturais.py:229` | Verde · `app/core/contratos_estruturais.py:107` | Verde · `app/core/contratos_estruturais.py:296` |
+| `escala` | Verde · `app/core/contratos_estruturais.py:450` | Verde · `app/core/contratos_estruturais.py:144` | Fora do teto por falta de cadastro · `app/core/contratos_estruturais.py:336` |
+| `ausencia/ferias` | Verde · `app/core/contratos_estruturais.py:253` | Verde · `app/core/contratos_estruturais.py:133` | Verde · `app/core/contratos_estruturais.py:304` |
+| `chamado` | **Não verde** · `app/core/contratos_estruturais.py:265` e `app/core/contratos_estruturais.py:62` | Verde · `app/core/contratos_estruturais.py:504` | Fora do teto por falta de cadastro · `app/core/contratos_estruturais.py:330` |
+| `folha/export` | Verde · `app/core/contratos_estruturais.py:359` | Verde · `app/core/contratos_estruturais.py:156` | Verde · `app/core/contratos_estruturais.py:313` |
+
+**GLOBAL — verde.** `app/core/contratos_estruturais.py:83`.
+
+- **`turno/marcos × juiz`** tem a classe `JuizTurnoContratoTest` e `verde=False` explícito. Das duas exceções declaradas, `PENDENTES_TURNO = ()` e `DIVIDA_DIA_DA_BATIDA` contém **87 sítios**. O registro abaixo identifica todos eles pelas linhas de classe `J`, com um sítio por ordinal. `app/core/contratos_estruturais.py:225`, `app/ponto/tests/test_contract_juiz_turno.py:22`, `app/core/juizes.py:417`, `app/core/juizes.py:1400`, `app/ponto/tests/test_contract_no_batida_date.py:497`, `app/ponto/tests/test_contract_no_batida_date.py:506`.
+- **`chamado × juiz`** tem a classe `JuizChamadoContratoTest` e as duas exceções estão vazias: `JUIZES_POR_VARREDURA = ()` e `PENDENTES_CHAMADO = ()`. A declaração omite `verde`, então `C()` aplica `verde=False`. É esse valor que mantém a célula fora do numerador. `app/chamados/tests/test_contract_juiz_chamado.py:22`, `app/config/crons.py:2082`, `app/core/juizes.py:491`, `app/core/juizes.py:1402`, `app/core/contratos_estruturais.py:265`, `app/core/contratos_estruturais.py:62`.
+
+**Lista `DIVIDA_DIA_DA_BATIDA` por linha do registro.** Cada linha abaixo do índice aponta para o arquivo que contém as expressões e os ordinais. [app/ponto/tests/test_contract_no_batida_date.py:150](/home/ronald/codex_ws/dd003c450db035a9e4b2702a2f1fabb6533e7077/app/ponto/tests/test_contract_no_batida_date.py:150)
+
+- `153, 154, 155, 161, 162, 163, 166, 169, 170, 171, 172, 175, 178, 191` · `app/ponto/tests/test_contract_no_batida_date.py:153`
+- `194, 195, 196, 199, 202, 203, 207, 211, 214, 264, 265, 268, 269, 274, 280, 281, 287` · `app/ponto/tests/test_contract_no_batida_date.py:194`
+- `294, 298, 301, 311, 314, 317, 320, 321, 324, 331, 337, 341, 347, 348` · `app/ponto/tests/test_contract_no_batida_date.py:294`
+- `363, 364, 365, 366, 367, 368, 369, 370, 371, 374, 378, 381, 385, 389, 392, 395, 398, 401` · `app/ponto/tests/test_contract_no_batida_date.py:363`
+- `410, 414, 415, 416, 417, 420, 421, 425, 429, 430, 433, 435, 436, 465, 466` · `app/ponto/tests/test_contract_no_batida_date.py:410`
+
+**Diff do merge.** `git diff dd003c450^1 dd003c450 -- app/` deixou intactas todas as células e todas as listas de exceção referenciadas pela `MATRIZ`. O único hunk em `core/juizes.py` mudou o texto da pergunta ligada a `pode_executar_csf` no registro `JUIZES`. `app/core/contratos_estruturais.py:90`, `app/core/juizes.py:318`, `app/core/juizes.py:1399`.
+
+Em selos fora do placar, o merge **alterou listas**: `FORA` perdeu `_rec` no selo D2, e `PERMITIDO` ganhou `chamados/reconciliador.py` para o consumidor do outbox, com essa entrada descontada na verificação do teto anterior. `app/ponto/tests/test_dst_l2_jz1_rejeita_justificativa.py:421`, `app/ponto/tests/test_s4_ninguem_recalcula_para_ler.py:46`, `app/ponto/tests/test_s4_ninguem_recalcula_para_ler.py:148`.
 
 ## 06/12 15:46 · sessao 4fe9670a8fb1 · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
 
@@ -1319,226 +1373,4 @@ Na **base histórica do passo 3** (`f3ebd821b`), o cruzamento com a E4B também 
 
 O pré-requisito da ordem atual é E4B, que tem [DOSSIE/r.md:1](/home/ronald/saas-hasner/logs/E4B-SCA-25-COBRANCA-INDEVIDA/DOSSIE/r.md:1). A cópia histórica do passo 3 LASTRO, `f3ebd821b`, cruza a E4B em `app/core/tests/test_medida_turno_do_par.py`, `app/ponto/services/ausencia.py`, `app/ponto/services/cartorio.py` e `app/ponto/services/fechamento.py`. A base refeita fica [nao verificado]. [PROMPTS.md:3582](/home/ronald/codex_ws/bb2883088f2dcb20d4b4804b8c28a720aa720964/app/docs/PROMPTS.md:3582), [RELATO.md:5643](/home/ronald/codex_ws/bb2883088f2dcb20d4b4804b8c28a720aa720964/app/docs/RELATO.md:5643)
 
-## 06/12 14:24 · sessao ae77fc1468f2 · FILA-QUE-ANDA-0612-1420 · leitura · origem=Code
-
-RESUMO: bloqueia 4 | proximo: acertar RAIAS e conferir os diffs das arvores de pouso | onde: app/docs/BACKLOG.md:9, app/docs/RELATO.md:1, app/docs/RELATO.md:430
-
-leis lidas: L-001, L-007, L-105, L-110, L-111, L-113, L-120 e L-123 (app/docs/LEIS.md:59, :65, :131, :136, :137, :155, :141, :144), escopo literal e zona `!` (CLAUDE.md:31, :119, :170), PACOTE e aval literal (app/docs/PROMPTS.md:3574, :3582).
-
-item 1: nao executa -- O DESENHO transcreve literalmente a opção (b), inclusive “a falha nunca fica muda”. A fatia 1 fica na porta de vínculo e exige opus final NOVO após o aval. O RELATO registra `b13b9d188`, árvore de merge-teste `8ffed6bc` e escopo OK. Se o diff tocar `app/escala/signals.py`, excede a fatia 1. O diff da última volta e o APROVA posterior ao aval estão [nao verificado] (app/docs/PROMPTS.md:3582, app/docs/RELATO.md:10, :429, :430).
-
-item 2: nao executa -- O RELATO registra APROVA com ERRO-BOBO para HOLERITE c2 `6d59b6481` e E4C-F8 c24 `a65339cab2ba`. Registra HOLERITE sem `bin/` nem migrations e E4C-F8 sem `bin/`. Migrations na c24, arquivo em comum, toque em `app/folha/export.py` e efeito em competência exportada estão [nao verificado]. O BECO veda mexer em export nesta volta. O comboio prevê uma inteira e pousos em sequência, com opus final NOVO por obra nas árvores recompostas. O HOLERITE já aparece recomposto em `2e8a9921` (app/docs/RELATO.md:1, :431, :628, :639, bin/disjuntor.py:2235, :2240, app/docs/PROMPTS.md:3574).
-
-item 3: nao executa -- Item vazio segundo o RELATO, que registra o pouso do INVENTARIO-GERADOR c20 às 14:03, merge `9a7f3eb14`, com o LIBERA das 13:05. O laudo original e a confirmação por `git log` no hash estão [nao verificado] (app/docs/PROMPTS.md:3577, app/docs/RELATO.md:2, :14, :424).
-
-item 4: nao executa -- O RELATO atribui ao c8 APROVA com `ERRO-BOBO` para `1c33ed9c` e registra recusa B3 com a pergunta ainda aberta. Laudo original [nao verificado]. O aval diz “REGEN depois do opus” e omite “libera B3”. No código, a via manual lê `DESENHO <obra>` no topo, com lei válida, pergunta, `arquivo:linha` existente e registro posterior ao disparo. A via automática exige opus final independente e posterior, `ERRO-BOBO` com motivo e árvore comprovada. Se houver reprovação tratada como DESENHO, exige também `RESPONDIDA por <aval>` posterior, sem pergunta aberta, e opus aberto e aprovado depois do aval. `_aprovacao_que_solta` aparece em comentário. A lógica está em `_selo_do_handback` e `_candidata_solta` (app/docs/PROMPTS.md:3582, app/docs/RELATO.md:9, :41, :466, bin/disjuntor.py:681, :804, :964, :1671, :1731, :1780, :2183).
-
-item 5: nao executa -- O marcador aponta para 1420 e a tabela dá a 1210 como substituída. Das oito obras, faltam dois IDs literais no bloco OBRAS. A etapa 20/20 consta como `CADEIA-DO-CONTRATO-20` no BACKLOG e na GRADE. `ORACULO-E6-43-DEFEITOS` tem linha na GRADE. As outras seis têm linha em OBRAS. A linha do MOTOR define a fatia 1 PAR e diz “aval motor so ESTE escopo”, aplicável à zona `!` de `ponto/motor_calculo_v2.py`. A leitura da linha 9 pelo código produz uma única raia `PRODUTO`: `INSTRUMENTO=` e `PAREI=` ficam colados ao ID de CURA, e `O243` cai em `PRODUTO` (app/docs/BACKLOG.md:8, :9, :718, :1654, :1912, :1983, :1984, :2082, :2467, :2473, :2532, :2552, :2847, app/docs/GRADE-MESTRA.md:125, :303, CLAUDE.md:119, :170, bin/rc_sem_colher.py:501).
-
-item 6: nao executa -- O aval traz 14:20, mas o RELATO anota recebimento às 14:15 e o BACKLOG registra a troca do marcador às 14:15. O BACKLOG também marca a adoção da 1210 às 12:06, ante 12:10 no literal. A CURA ainda remete ao aval substituído de 14:15 no BACKLOG e nas marcas `RESPONDIDA`. Se a espera do HOLERITE conta do APROVA, o `02:3x` do topo diverge do c2 registrado às 04:28. No recorte R1 citado, o ORÁCULO tem 18 de 54, enquanto o MOTOR tem 11, mais 2 da fatia DIA, de modo que “maior dona” para o MOTOR diverge desse recorte. O histórico do hash, a mudança no mesmo commit e a validação direta dos laudos e árvores estão [nao verificado] (app/docs/PROMPTS.md:3575, :3581, :3582, app/docs/BACKLOG.md:1983, :1984, :2842, app/docs/RELATO.md:1, :11, :12, :428, :440, :441, :639).
-
-## 06/12 14:14 · sessao fe0fff5f9c52 · CURA-DE-FASE-NO-OP-APOS-FALHA · leitura · origem=Code
-
-RESUMO: achado | bloqueia 0 | proximo: levar a fatia 1 ao opus final NOVO e exigir APROVA posterior ao aval antes do pouso | onde: app/docs/PROMPTS.md:3581, app/docs/RELATO.md:9  
-leis lidas: L-001 (`app/docs/LEIS.md:59`), L-004 (`:62`), L-007 (`:65`), L-092 (`:125`), L-120 (`:141`), L-123 (`:144`), L-113 (`:155`).
-
-**1. Escopo do diff.** Sim. O anexo tem três arquivos, com esta numeração no lado novo do patch:
-
-- `app/colaboradores/services/vinculo.py:172–179, 321–335` — documenta o `atomic` e remove o `except` que engolia a falha da regeneração. O `@transaction.atomic` já existe na cópia em `app/colaboradores/services/vinculo.py:170`.
-- `app/escala/tests/test_cura_de_fase_virada_data.py:155–217` e `app/ponto/tests/test_cadastro_futuro_c3.py:129–169` — cobrem falha antes e depois da reescrita, rollback, retomada e `NO_OP` após a cura.
-- `app/escala/signals.py` fica fora do patch. Os dois tratamentos de exceção da fatia 2 estão em `app/escala/signals.py:69–77, 123–129`.
-
-**2. Algo fora do aval?** Não no diff fornecido. A chamada da regeneração mantém o alvo, o intervalo, os argumentos e `_barrados`. A guarda da exportada segue na porta de célula. O recálculo e o juiz existentes continuam no caminho já chamado. O efeito novo é sair do `atomic` com a exceção e desfazer o segmento. O diff não altera regra de negócio, exportada, cálculo de dinheiro ou `motor_calculo_v2.py`, nem cria juiz. `app/colaboradores/services/vinculo.py:321–335` (anexo), `app/colaboradores/services/vinculo.py:338–351` (cópia), `app/ponto/portas/celula.py:309–313, 417–426, 480–524`.
-
-**3. RELATO contra o aval.** A decisão coincide: escritor único, pouso só da porta de vínculo com opus final novo que aprove depois do aval, e signal na fatia 2 depois do pouso da E4B. **Há omissão literal:** a linha do RELATO deixa de fora `falha nunca muda` e `outbox da E4B ou recusa com motivo, o Code decide lendo o vivo`. As referências ao signal aparecem na descrição anterior, na linha 11. `app/docs/RELATO.md:9–11`, `app/docs/PROMPTS.md:3581`.
-
-**4. Chamadores.** O censo encontrou quatro chamadas diretas no código de aplicação. A mudança vale quando a chamada de regeneração lança uma exceção que antes era capturada e o restante do ato podia devolver sucesso. O ramo inclui `data_inicio == hoje`. `app/colaboradores/services/vinculo.py:323–335, 390` (cópia), `app/colaboradores/services/vinculo.py:324–332` (anexo).
-
-| Chamador direto | O que acontece com a exceção |
-|---|---|
-| `vincular_escala` | Trata as classes reconhecidas como recusa de negócio e apresenta a mensagem. Relança falha técnica como o `RuntimeError` do anexo, que chega a HTTP 500. `app/colaboradores/views.py:449, 457–472`, `app/core/erros.py:40–55, 71–75`. |
-| `trocar_escala_porta` | Propaga para o chat. `_aplicar_troca` trata `ValueError` como `intake_recusado`. `RuntimeError` sobe até HTTP 500 no “sim” do chat. `app/colaboradores/services/troca_pelo_chat.py:64–75`, `app/core/views_ia.py:167–168, 883–893, 1019–1027`. |
-| `realocar_vinculo_para_destino` | O `try` cobre só o juiz. A exceção do executor sobe até HTTP 500 nas três entradas: realocação da lista, aplicação de proposta e ação `realocar_regua` no chamado antigo. `app/escala/regua_defesa.py:317–332`, `app/escala/views.py:443–455, 466–475, 505–511`, `app/chamados/views.py:451–454`. |
-| `Command._curar`, no `censo_fase_12x36 --curar` | Trata `Exception`, imprime `RECUSADO` com o motivo e segue o laço. É saída de comando. `app/ponto/management/commands/censo_fase_12x36.py:268, 400–402, 425–433`. |
-
-A cópia conserva o `except` antigo. O RELATO registra `b13b9d188` e prevê o opus final novo depois da inteira. A correspondência do anexo com o intervalo Git informado, o `APROVA` pós-aval, a execução dos testes e os efeitos em produção ficam como `[nao verificado]`. `app/colaboradores/services/vinculo.py:323–335`, `app/docs/RELATO.md:427`.
-
-## 06/12 14:05 · sessao e4378fbcffb3 · FERIADO-L097-HERANCA-D1 · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: colher os CASOS e comparar as rubricas com apenas a regra isolada na mesma sombra | onde: app/docs/PROMPTS.md:3579  
-leis lidas: L-008 `app/docs/LEIS.md:66`, L-085 `app/docs/LEIS.md:117`, L-092 `app/docs/LEIS.md:125`, L-097 `app/docs/LEIS.md:115`, L-099 `app/docs/LEIS.md:122`, L-113 `app/docs/LEIS.md:155`, RAMO2-LEI-A `app/docs/CORTES.md:657`, CINCO `app/docs/PROMPTS.md:3462`, HERANCA-PELO-CINCO `app/docs/PROMPTS.md:3579` e DINHEIRO `.claude/skills/dinheiro-e-exportacao/SKILL.md:15`.
-
-A cópia já contém a decisão da D1. O `RELATO` registra delta de código de produção zero para a D1 e situa o pouso da herança na RAMO2. A lista de PKs e rubricas que mudam **por esta regra** continua `[nao verificado]`. O delta fornecido compara duas árvores inteiras e seu script só imprime totais mensais. A correspondência entre a cópia sem `.git` e o hash informado também fica `[nao verificado]`. `app/docs/RELATO.md:424`, `app/docs/RELATO.md:437`, `app/docs/RELATO.md:21646`, `delta_c4/script.py:40`, `delta_c4/script.py:57`
-
-## Funções reais na cópia
-
-- **Dia da jornada.** `MotorBase.calcular_mes` começa pelo dia do juiz do turno, mede o vão desde a saída do par anterior e decide entre virada de vínculo, cobertura e herança. A atribuição por herança é `data_jornada = _prev_dj`. O dia resolvido segue para `calcular_periodo`, para a guarda L-097 e para o mapa `ResultadoMes.dia_da_jornada`. `_dia_do_turno_do_par` consulta a geometria do turno e fornece o caminho do cálculo avulso. A comparação do motor é `<= 6`, incluindo 360 minutos exatos. O aval pede `< 6` e a borda exata tem ticket próprio. `app/ponto/motor_calculo_v2.py:1039`, `app/ponto/motor_calculo_v2.py:2660`, `app/ponto/motor_calculo_v2.py:2691`, `app/ponto/motor_calculo_v2.py:2741`, `app/ponto/motor_calculo_v2.py:3011`, `app/docs/TICKETS.md:1206`
-- **Folga comum e zero HE100-feriado.** O mesmo laço julga a folga em `data_jornada`, via `EscalaColaborador.eh_dia_trabalho` ou pelo fallback `_folga_pelo_dia_previsto`, e registra a resposta em `_folga_do_par`. `_dia_sem_previsto_fora_da_janela` usa **D** para a dispensa de autorização por feriado. Quando incide o bloqueio da folga comum, zera o par e publica a pendência em D. A classificação em dinheiro de `periodos_ft` passa por `particionar_ft` e `rubrica_da_folga`, que leem a jornada publicada e o calendário aplicável. Assim, D comum tem zero HE100-feriado mesmo quando uma autorização permite pagar a folga. O teste integrado exige zero HE100-feriado e duas pendências de 240 min em D no caso sem autorização. `app/ponto/motor_calculo_v2.py:2729`, `app/escala/models.py:1080`, `app/ponto/motor_calculo_v2.py:1620`, `app/ponto/motor_calculo_v2.py:1651`, `app/ponto/motor_calculo_v2.py:1674`, `app/ponto/calculador/regras.py:370`, `app/ponto/calculador/regras.py:398`, `app/ponto/tests/test_feriado_um_juiz_porta.py:1253`
-
-## SCRIPT
-
-A sonda chama o fechamento real em memória, com as janelas de cada empresa e todas as empresas do tenant `juliani`. Observa a atribuição no laço da fatia mensal e conta pares fechados cuja data **muda** pelo ramo do vão `< 6 h`. Uma entrada que já veio atribuída a D pela geometria fica fora desse recorte. A apuração auxiliar de órfãos usa a data civil na soma mensal e fica fora do censo de jornadas publicadas pela fatia. `app/ponto/services/fechamento.py:412`, `app/ponto/services/fechamento.py:829`, `app/ponto/services/fechamento.py:961`, `app/ponto/services/fechamento.py:1035`, `app/ponto/motor_calculo_v2.py:2663`, `app/ponto/motor_calculo_v2.py:2691`
-
-`minutos` soma o `minutos_trabalhados` dos pares herdados imediatamente antes da guarda de dia sem previsto. Assim, uma cauda bloqueada pode aparecer no censo com seus minutos apurados no par. `d_folga=1` exige a folga que o motor registrou em D e D fora do calendário de feriados do próprio motor. `app/ponto/motor_calculo_v2.py:1076`, `app/ponto/motor_calculo_v2.py:1655`, `app/ponto/motor_calculo_v2.py:2741`
-
-Validei em memória a sintaxe e os três pontos observados. A execução na sombra e a saída `CASO` ficam `[nao verificado]`. O Python abaixo é compatível com a entrada do wrapper. O wrapper em si regrava o env do leitor, cria e apaga um temporário e acrescenta trilha, operações incompatíveis com a restrição de arquivos desta leitura. `bin/sonda_leitura.sh:132`, `bin/sonda_leitura.sh:216`, `bin/sonda_leitura.sh:239`, `bin/sonda_leitura.sh:248`
-
-```python
-import logging
-import sys
-from datetime import timedelta
-from inspect import getsourcelines
-from math import fsum
-
-from django.conf import settings
-from django.db import connection, transaction
-from django.utils import timezone
-
-from colaboradores.models import Empresa
-from ponto.motor_calculo_v2 import MotorBase, MotorComercial, MotorTurnoPartido
-from ponto.services import fechamento
-
-motor_base = MotorBase.calcular_mes
-overrides = (
-    MotorComercial.calcular_mes.__code__,
-    MotorTurnoPartido.calcular_mes.__code__,
-)
-fatia = fechamento.apurar_por_fatia.__code__
-mensal = fechamento.recalcular_fechamento_mes.__code__
-inicio_par, atribui_heranca, antes_guarda = 2661, 2691, 2745
-um_dia = timedelta(days=1)
-
-
-def observar_passada(casos):
-    def selecionar(frame, evento, _retorno):
-        if evento != "call" or frame.f_code is not motor_base.__code__:
-            return None
-        chamador = frame.f_back
-        while chamador is not None and chamador.f_code in overrides:
-            chamador = chamador.f_back
-        if (chamador is None or chamador.f_code is not fatia
-                or chamador.f_back is None or chamador.f_back.f_code is not mensal):
-            return None
-
-        herdou = False
-
-        def observar(frame, evento, _retorno):
-            nonlocal herdou
-            if evento != "line":
-                return observar
-            if frame.f_lineno == inicio_par:
-                herdou = False
-            elif frame.f_lineno == atribui_heranca:
-                dados = frame.f_locals
-                herdou = (dados["data_jornada"] != dados["_prev_dj"]
-                          and dados["_gap_h"] < 6 and dados["saida"] is not None)
-            elif frame.f_lineno == antes_guarda and herdou:
-                dados = frame.f_locals
-                motor = dados["self"]
-                periodo = dados["periodo"]
-                d = dados["_dia_jornada_por_periodo"][id(periodo)]
-                entrada = dados["entrada_local"]
-                d1 = entrada.date()
-                if d1 == d + um_dia and motor.eh_feriado(d1):
-                    folga = int(motor._folga_do_par[entrada] and not motor.eh_feriado(d))
-                    chave = (dados["colaborador_id"], d, d1)
-                    pares = casos.setdefault(chave, {})
-                    medida = (folga, periodo.minutos_trabalhados)
-                    if pares.setdefault(dados["_par"], medida) != medida:
-                        raise RuntimeError("medidas_conflitantes_do_mesmo_par")
-            return observar
-
-        return observar
-
-    return selecionar
-
-
-if (not getattr(settings, "HASNER_SOMBRA", False)
-        or connection.schema_name != "juliani"
-        or connection.settings_dict["NAME"] != "sombra"
-        or connection.settings_dict["HOST"] != "sombra_db"
-        or connection.settings_dict["USER"] != "leitor"):
-    raise SystemExit("FIM_SONDA status=erro motivo=ambiente_fora_da_sombra_juliani")
-
-fonte, primeira = getsourcelines(motor_base)
-ancoras = (
-    (inicio_par, "entrada_local = localizar(entrada)"),
-    (atribui_heranca, "data_jornada = _prev_dj"),
-    (antes_guarda, "self._dia_sem_previsto_fora_da_janela(data_jornada, entrada, periodo)"),
-)
-linhas = dict(enumerate(fonte, primeira))
-if any(linhas.get(numero, "").strip() != texto for numero, texto in ancoras):
-    raise SystemExit("FIM_SONDA status=erro motivo=ancoras_do_motor_divergentes")
-
-ano = 2026
-saida = []
-pares_medidos = 0
-escopo = "abertura"
-nivel_log = logging.root.manager.disable
-trace_anterior = sys.gettrace()
-
-try:
-    logging.disable(logging.CRITICAL)
-    with transaction.atomic(durable=True):
-        try:
-            with connection.cursor() as cursor:
-                cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-            agora = timezone.now()
-            empresas = list(Empresa.objects.order_by("pk").values_list("pk", flat=True))
-            for mes in (10, 11):
-                for empresa_id in empresas:
-                    escopo = f"comp={mes:02d}/{ano} empresa_id={empresa_id}"
-                    casos = {}
-                    sys.settrace(observar_passada(casos))
-                    try:
-                        fechamento.recalcular_fechamento_mes(
-                            mes, ano, empresa_id, somente_leitura=True,
-                            calcular_devido=True, propagar_falha=True, agora=agora,
-                        )
-                    finally:
-                        sys.settrace(trace_anterior)
-                    pares_medidos += 1
-                    for (pk, d, d1), pares in sorted(casos.items()):
-                        folgas = {folga for folga, _minutos in pares.values()}
-                        if len(folgas) != 1:
-                            raise RuntimeError("folga_divergente_no_mesmo_dia")
-                        minutos = fsum(valor for _folga, valor in pares.values())
-                        saida.append(
-                            f"CASO {escopo} colaborador_pk={pk} D={d} D1={d1} "
-                            f"d_folga={folgas.pop()} minutos={minutos:.3f}"
-                        )
-        finally:
-            transaction.set_rollback(True)
-except Exception as erro:
-    raise SystemExit(f"FIM_SONDA status=erro {escopo} classe={type(erro).__name__}") from None
-finally:
-    logging.disable(nivel_log)
-
-for linha in saida:
-    print(linha)
-print(f"FIM_SONDA status=ok pares_medidos={pares_medidos} casos={len(saida)}")
-```
-
-## Rubricas e dono do delta
-
-| Alcance | Rubricas e motivo |
-|---|---|
-| Pode mover diretamente | `horas_extras_100_feriado`, `horas_extras_100`, `horas_extras`, `horas_extras_100_noturna` e `horas_folga_trabalhada`. A dobra e a folga usam o dia atribuído, com o ramo histórico da FT em outubro. O campo mensal para feriado é `horas_extras_100_feriado`, lido no export como `hora_extra_feriado_diurna`. `app/ponto/calculador/regras.py:398`, `app/ponto/services/fechamento.py:1183`, `app/ponto/services/fechamento.py:1199`, `app/folha/export.py:385`, `app/folha/export.py:437`, `app/folha/export.py:457` |
-| Pode mover conforme o par e a semana | `horas_trabalhadas`, `horas_noturnas` e `horas_intra_indenizada` quando a janela bloqueia ou libera minutos. `horas_atraso` e `horas_saida_antecipada` dependem da classificação e dos marcos. HE50, HE50 noturna, banco e DSR podem mudar pela composição diária e semanal. O reflexo exclui a dobra de feriado da base e usa os dias trabalhados da semana. `app/ponto/motor_calculo_v2.py:1655`, `app/ponto/motor_calculo_v2.py:2865`, `app/ponto/motor_calculo_v2.py:2922`, `app/ponto/motor_calculo_v2.py:3624`, `app/ponto/motor_calculo_v2.py:3729`, `app/ponto/motor_calculo_v2.py:3751`, `app/ponto/services/fechamento.py:1211`, `app/ponto/services/fechamento.py:1233` |
-| Fora do efeito direto sobre o par fechado | `inconsistencias` vêm das anomalias produzidas antes da herança e do indicador de mês sem movimento. `turnos_abertos` conta períodos abertos descontadas as sobras vinculadas. Uma mudança nesse contador exige investigar quais abertos entraram na apuração ou passaram pelo filtro. `horas_falta` vem do mapa de ausências, e `minutos_previstos`, `dias_previstos`, `dias_incertos`, `minutos_abonados` e `minutos_realizados` vêm da grade da célula. `app/ponto/motor_calculo_v2.py:2607`, `app/ponto/adaptador_motor.py:60`, `app/ponto/services/fechamento.py:847`, `app/ponto/services/fechamento.py:1132`, `app/ponto/services/fechamento.py:1240`, `app/ponto/services/fechamento.py:1287`, `app/ponto/services/fechamento.py:1302`, `app/ponto/services/fechamento.py:1341` |
-
-No anexo, `hoje` é o valor calculado por cada árvore contra o mesmo `gravado` informado. Para uma chave que desaparece do diff, o `hoje` do lado omitido é igual a `gravado` **se o gravado era o mesmo nas duas passadas**. Com essa leitura, seguem as atribuições que o dado permite. `delta_c4/script.py:57`, `delta_c4/script.py:67`
-
-| Comp. | Empresa | PK | Linhas do delta e atribuição |
-|---|---:|---:|---|
-| 10/2026 | 2 | 297 | `horas_reflexo_dsr` **0,8367 → 0,6529**. O `RELATO` registra os valores exatos no laudo da RAMO2 e a etapa que mediu o efeito da semanal. Dono provável **ESTRUTURA**, RAMO2 semanal. A coincidência de PK e rubrica não atribui as outras linhas desse PK. Hunk `17a55,71` do anexo. `app/docs/RELATO.md:874`, `app/docs/RELATO.md:2812` |
-| 11/2026 | 2 | 922 | `horas_reflexo_dsr` **0 → 5,4463**. O mesmo efeito está documentado na medição da RAMO2 semanal. Dono provável **ESTRUTURA**, RAMO2 semanal. A linha de `turnos_abertos` desse PK exige outra evidência. Hunk `1193,1238c1315,1316` do anexo. `app/docs/RELATO.md:2720`, `app/docs/RELATO.md:2812`, `app/ponto/services/fechamento.py:1241` |
-| 11/2026 | 3 | 82 | `horas_extras_100_feriado`, `horas_extras_100` e `horas_extras` sobem **7,11 h** cada. O histórico identifica a dobra de 20/11 com esse valor na remoção do filtro de borda do feriado. Dono provável **ESTRUTURA**, item (c) da RAMO2, fora da D1 de folga comum. Hunk `1357,1437c1420,1428` do anexo. `app/docs/RELATO.md:21247`, `app/docs/RELATO.md:21257`, `app/docs/RELATO.md:2281`, `app/docs/PROMPTS.md:3401` |
-| 11/2026 | 2 | 215 | `horas_saida_antecipada` **0 → 1,05 h** e `turnos_abertos` **3 → 2**. O histórico liga a saída antecipada de 20/11 e o fechamento do turno à remoção do filtro de borda. Dono provável **ESTRUTURA**, item (c) da RAMO2. Hunk `930,1118c1247,1263` do anexo. `app/docs/RELATO.md:21247`, `app/docs/RELATO.md:21257`, `app/docs/RELATO.md:2281` |
-| 11/2026 | 2 | 174 | `horas_extras_100_feriado`, `horas_extras_100` e `horas_extras` caem **7,72 → 6,67 h**. São compatíveis com perda de dobra. O dia, o vão e o nexo com a D1 ficam `[nao verificado]`. Hunk `930,1118c1247,1263` do anexo. `app/ponto/services/fechamento.py:1199`, `delta_c4/script.py:57` |
-
-**Demais linhas de `inconsistencias` e `turnos_abertos`.** As linhas de `inconsistencias` pertencem à apuração de anomalias ou movimento, fora da guarda D1. Para `turnos_abertos`, a **RAZAO-DA-SOBRA** é candidata **ESTRUTURA** quando muda o filtro que publica o aberto. Uma mudança no pareamento ou na atribuição da batida também tem caminho próprio, com **DIA-DA-BATIDA-JUIZ-UNICO** como candidata estrutural. O dono L-099 por PK permanece `[nao verificado]`: o juiz precisa do dia, da batida fora do turno ou ímpar, do vínculo, da folga definida e de Cadastro × Realidade. Esses insumos também podem levar a **BATIDA** ou **CADASTRO**. `delta_c4/delta.txt:3`, `delta_c4/delta.txt:16`, `app/docs/CORTES.md:659`, `app/docs/RELATO.md:143`, `app/ponto/juiz_dia_aberto.py:12`, `app/ponto/management/commands/e6_oraculo.py:98`, `app/ponto/management/commands/e6_oraculo.py:182`
-
-A saída `CASO` dá a população atingida pelo ramo. O PRONTO ainda exige a diferença de rubricas por PK sob os mesmos insumos e relógio, com a mudança isolada. Os números mensais do anexo e as medições históricas identificam as pistas acima. O delta isolado da D1 permanece `[nao verificado]`. `app/docs/PROMPTS.md:3579`, `app/docs/RELATO.md:424`, `delta_c4/script.py:31`, `delta_c4/script.py:57`
-
-_10954 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10957 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
