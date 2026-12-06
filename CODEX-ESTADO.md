@@ -1,7 +1,93 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 17:43** · publicado em **06/12/2026 17:46** (UTC-3)
+> Ultima resposta processada: **06/12/2026 17:54** · publicado em **06/12/2026 17:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 17:54 · sessao 2b13ff694f23 · REGEN-09-PREVISTO-612-935 · sonda · origem=Code
+
+RESUMO: verde 0 | proximo: encerrar a prova de frota | onde: app/docs/PROMPTS.md:3562
+
+**PRONTO na prova de frota pós-apply da empresa 2, competência 09/2026.** O dado raspado informa hash `074370a06688` pelos dois métodos e zero mudanças de dinheiro, hora ou motivo nos **463/463 pares**. Esse é o critério do `!` para a prova de frota. [app/docs/PROMPTS.md:3562](/home/ronald/codex_ws/e36dfb405af769ae089596cdb51c96eec4a5add3/app/docs/PROMPTS.md:3562)
+
+**1. Hash.** A função real e a receita retornaram `074370a06688` no AGORA, igual ao ANTES de 04/12 às 04:00. A sequência dos anexos foi `48a90fc29725 → 64b3497f1af5 → 074370a06688`. O hash de frota inclui `previsto_em` e `derivado_em` e exclui `atualizado_em`. [app/ponto/portas/regen_exportada.py:164](/home/ronald/codex_ws/e36dfb405af769ae089596cdb51c96eec4a5add3/app/ponto/portas/regen_exportada.py:164) · [app/ponto/management/commands/lavrar_dias_pagos.py:68](/home/ronald/codex_ws/e36dfb405af769ae089596cdb51c96eec4a5add3/app/ponto/management/commands/lavrar_dias_pagos.py:68)
+
+**2. Comparação campo a campo.** A sonda informa **463 linhas no AGORA, 463 pares e 0 sem par**, com **2 diferenças de campo** no total. O modelo define um fechamento por colaborador, mês e ano. [app/ponto/models.py:488](/home/ronald/codex_ws/e36dfb405af769ae089596cdb51c96eec4a5add3/app/ponto/models.py:488)
+
+**(a) `previsto_em` / `derivado_em` — 0 DIF.** Os anexos registram a reposição de `previsto_em` para `2026-09-30T19:56:52.034336Z` em 612 e `2026-09-30T19:56:46.635332Z` em 935, os valores do ANTES registrados na obra. [app/docs/BACKLOG.md:1520](/home/ronald/codex_ws/e36dfb405af769ae089596cdb51c96eec4a5add3/app/docs/BACKLOG.md:1520)
+
+**(b) `atualizado_em` / `aprovado_*` / `criado_em` — 2 DIF.** As duas linhas abaixo são do dado raspado, em UTC. O escritor da REGEN avança `atualizado_em` ao repor `previsto_em`. [app/ponto/services/fechamento.py:1641](/home/ronald/codex_ws/e36dfb405af769ae089596cdb51c96eec4a5add3/app/ponto/services/fechamento.py:1641)
+
+| colaborador_id | campo | antes | agora |
+|---:|---|---|---|
+| 612 | `atualizado_em` | `2026-09-30T19:56:52.035399Z` | `2026-12-06T20:51:10.614329Z` |
+| 935 | `atualizado_em` | `2026-09-28T03:44:52.971120Z` | `2026-12-06T20:51:12.045039Z` |
+
+**(c) Qualquer outro campo — 0 DIF em 463/463 pares.** As duas linhas de (b) esgotam o total informado pela sonda. [app/docs/PROMPTS.md:3562](/home/ronald/codex_ws/e36dfb405af769ae089596cdb51c96eec4a5add3/app/docs/PROMPTS.md:3562)
+
+A execução e o COPY integral da sonda ficam [nao verificado] de forma independente. Os resultados de produção acima vêm do trecho raspado fornecido.
+
+## 06/12 17:47 · sessao 808c9512b53d · ACORDA-FATIA2-0612 · leitura · origem=Code
+
+RESUMO: achado | proximo: fixar o relogio do PROXIMO no juiz unico e provar os dois sentidos da troca | onde: bin/rc_sem_colher.py:324
+
+**ACORDA-FATIA2-0612, árvore `de5863b4c`.** Conferi os arquivos citados contra o commit. Os dois pontos da segunda reprovação são o relógio do rc na validação da porta e a decisão de consumo repetida em `ja_publicado`. Fiz sondas em memória. Os selos de shell ficaram sem execução, pois criam e apagam arquivos. `logs/ACORDA-FATIA2-0612/final/laudo_c2.md:3–7`, `bin/tests/test_colher_rc.sh:6–7`, `bin/tests/test_rc_sem_colher.sh:80–81`.
+
+## 1. Censo fechado e efeito por leitor
+
+Em `bin/`, incluindo `bin/tests/`, a busca no commit encontrou **quatro chamadas diretas executáveis de `vai_consumir`** (`colheu`, `proximo_colhido`, `paradas` e um selo) e **duas de `consumiu`** (`colheu` e `paradas`). A porta usa o apelido de módulo `juiz`. A busca em `app/` e por apelidos adicionais de método deu zero chamadas. Os casos que exercitam os métodos pela saída do juiz estão no quadro. `bin/rc_sem_colher.py:331`, `bin/rc_sem_colher.py:453`, `bin/rc_sem_colher.py:553–554`, `bin/colher_rc.py:16`, `bin/tests/test_colher_rc.sh:237–241`.
+
+| Leitor | Pergunta e relógio de hoje | Efeito de contar da publicação |
+|---|---|---|
+| `colheu` → `_obras_vivas` | Para rc zero, pergunta primeiro por `LANCADO` do caminho com hora ≥ `int(mtime_rc)`. Se faltar, pergunta se é gatilho em `pendentes` e se `agora - mtime_rc < 180`. A foto retira os colhidos da seleção e desconsidera escritos nas suas pastas ao calcular `outro`. | Rc velho com plano fresco passa a sair da seleção. Rc novo com plano vencido volta a concorrer. Um `LANCADO` válido continua retirando o rc zero, mesmo sem PROXIMO. `bin/rc_sem_colher.py:245–250`, `bin/rc_sem_colher.py:319–331`. |
+| `sem_colher` via `_obras_vivas` | Usa o rc selecionado, idade pelo mtime do rc, marca V6, fim da obra e avanço pelo mtime de `outro` ou do PROXIMO, com folga de 5 s. | Pode mudar o rc selecionado e, com ele, a linha. Um PROXIMO recém-armado mais de 5 s depois do rc velho já cala **essa** linha hoje. No sentido inverso, rc novo e sem marca pode aparecer com o PROXIMO velho. `bin/rc_sem_colher.py:245–250`, `bin/rc_sem_colher.py:408–423`. |
+| `paradas`, ramo de caminho | Para arquivo existente, cobra se faltarem tanto `consumiu` (trilha × mtime do alvo) quanto `vai_consumir` (idade do alvo), respeitando fim, job, lease e a deduplicação com `sem_colher`. Pode apontar para `logs/OUTRA-OBRA/...`. | Rc velho com plano fresco deixa de acusar pelo caminho. Rc novo com plano vencido passa a poder acusar, salvo se já saiu em `RC SEM COLHER` ou outro filtro se aplicar. O relógio é o do plano que fornece **aquele gatilho**, inclusive quando a trava é de outra obra. `bin/rc_sem_colher.py:286–301`, `bin/rc_sem_colher.py:533–559`. |
+| `sem_proxima` → `proximo_colhido` | Recebe a foto e o mesmo `ac`. A classe `armada` consulta `vai_consumir` pelo mtime do rc. A lista tem seu próprio prazo, mais de 15 min desde o fim do minuto da marca V6. | Rc velho com marca vencida e plano fresco pode deixar de listar. Rc novo com plano vencido volta à seleção, mas a marca **desse rc novo** ainda não pode ter 15 min. A troca também pode mudar qual rc antigo chegaria à lista. `bin/rc_sem_colher.py:245–250`, `bin/rc_sem_colher.py:440–454`, `bin/rc_sem_colher.py:479–504`. |
+| `colher_rc._prepara`, **candidato** | `juiz.Acorda(..., plano=plano)` recebe o candidato em memória e usa o mtime do rc. `ja_publicado` vale quando o arquivo de destino existe e tem o mesmo texto. Numa troca de plano, a porta também veta caminho de gatilho ou lançador já reservado. | Candidato novo com rc velho pode passar usando a publicação que a porta está prestes a realizar. Candidato idêntico ao arquivo vencido usa a idade do arquivo existente e só recupera `armada` por consumo válido. Repetir a chamada não renova a versão publicada. `bin/colher_rc.py:86–87`, `bin/colher_rc.py:104–120`, `bin/colher_rc.py:159–171`. |
+| `colher_rc._prepara`, **plano atual** | A segunda chamada, com `ja_publicado=True`, classifica o PROXIMO atual para a mesma chave V6. Com marca antiga e classe válida, preserva o plano. Senão, `_passo` ainda pode impedir a substituição por haver passo utilizável. | Um plano atual fresco pode ganhar a classe com rc velho. Um plano vencido com rc novo perde a classe por pendência, mas a guarda de `_passo` ainda pode levar a rc 2 em vez de autorizar a substituição. Consumo válido ainda preserva o plano. `bin/colher_rc.py:120–128`, `bin/colher_rc.py:184–186`, `bin/rc_sem_colher.py:449–462`. |
+| Selo direto `armada_sem_reserva_extra` | Instancia `juiz.Acorda` com `ob.agora`, chama `vai_consumir` com mtime de rc de 60 s e compara com `juiz.proximo_colhido`. A reserva de outro lançador para o mesmo rc não tira a pendência do juiz. | O plano recém-escrito continua fresco. A asserção deve migrar para a assinatura nova e continuar provando a mesma política de reserva. `bin/tests/test_colher_rc.sh:232–241`, `bin/rc_sem_colher.py:286–301`. |
+
+**Leitores da saída.** `ESPERA_UNICA` pergunta ao juiz na entrada. No laço, só pergunta quando algum `.rc` tem `ctime` posterior à marca recuada 180 s. Se um plano for publicado agora para rc com `ctime` antigo e for o único caso, a espera pode entrar enquanto o plano está fresco e deixar passar o vencimento até o próximo chamado, mesmo que o juiz já pudesse listar. O `vercodex` executa o juiz sem flags e imprime sua saída. `OCIOSA` recebe a mesma foto, mas usa `ultimo`, calculado antes de excluir qualquer escrita por consumo, e seu prazo próprio de 600 s. `bin/disjuntor.py:3042–3056`, `/home/ronald/.local/bin/vercodex:163–169`, `bin/rc_sem_colher.py:245–250`, `bin/rc_sem_colher.py:715–728`.
+
+**`bin/acorda.py`.** É a fonte de `_plano` e `_passo`. O executor consulta esses dois, a pausa e as reservas por caminho. Pode lançar com PROXIMO de qualquer idade. Já hoje, um par `RESERVADO` pode ser pendente para o juiz e bloqueado para o executor. Assim, vencer os 180 s devolve o rc à avaliação da sessão e o cron ainda pode lançar esse passo. As menções do Stop nessa busca são autoridades que o vigia consulta, e o selo de RAIAS chama `defeito_raias`. `bin/rc_sem_colher.py:137–139`, `bin/rc_sem_colher.py:286–301`, `bin/acorda.py:111–152`, `bin/rc_sem_colher.py:682–689`, `bin/tests/test_raias_viva.sh:60–66`.
+
+## 2. Onde a publicação fica registrada
+
+- **Arquivo e escritores.** A versão visível fica em `logs/<OBRA>/PROXIMO.md`, com `- estado: armada`, `- quem: pista`, `- travada por`, `- lanca`, `- sha` e `- cadeia` opcional. Há **dois caminhos de escrita** na árvore. Na F1, `codex_pergunta.sh::_enc_grava` publica por `mv` sob `lanca.lock`, após o commit da porta. A porta de colheita usa `_publica` com `os.replace` sob a mesma trava, antes da marca V6. O “UM escritor” do wrapper é declarado **dentro daquela porta**. `bin/acorda.py:30–32`, `bin/acorda.py:39–73`, `bin/codex_pergunta.sh:587–615`, `bin/codex_pergunta.sh:1184–1189`, `bin/colher_rc.py:66–81`, `bin/colher_rc.py:143–171`.
+- **Instante disponível.** O `st_mtime` do PROXIMO publicado é legível e o vigia já lê texto e mtime pelo mesmo descritor. É a hora da escrita da versão, que pode anteceder o rename. Na colheita há `flush`, `fsync` e conferência entre escrita e rename. O arquivo não tem campo com instante de publicação. O `fim` do `.id` do wrapper antecede o armamento, o `ARMOU` do stderr não carimba a hora e a V6 registra a marca da colheita e o minuto do rc. `bin/rc_sem_colher.py:235–239`, `bin/acorda.py:30–32`, `bin/codex_pergunta.sh:590–611`, `bin/codex_pergunta.sh:1179–1187`, `bin/colher_rc.py:70–76`, `bin/rc_sem_colher.py:146–148`.
+- **Trilha e lei.** `disparos.tsv` tem escritor único, `acorda._registra`. Coluna 1 é a hora do evento, colunas 4 e 5 são rc e lançador. `SHA_PLANO`, `RESERVADO` e `LANCADO` são registrados durante o despacho. Um PROXIMO pode estar publicado antes de existir qualquer linha na trilha. A proposta adota o **mtime da versão publicada** como relógio operacional, com os escritores existentes. Exigir o instante exato do rename ou um histórico durável de publicações requer fechar pela LEI-AKITA 7/9 a fonte e seu escritor canônico, cobrindo também a F1 pétrea. `bin/acorda.py:104–108`, `bin/acorda.py:132–152`, `bin/tests/test_colher_rc.sh:133–140`, `CLAUDE.md:26–32`, `bin/codex_pergunta.sh:297–302`.
+
+## 3. Contraexemplos concretos
+
+| À hora `T` | Hoje → relógio da publicação |
+|---|---|
+| **Rc zero `T−2400 s`, PROXIMO armado `T−10 s`, sem `LANCADO`.** | `vai_consumir` falso → verdadeiro. Na porta, publicar pela primeira vez passa de recusa a aceite se passar as demais guardas. No vigia, com V6 de 35 min atrás, some `RC SEM PROXIMA`. Sem V6, a folga de `sem_colher` já deixa o rc fora, mas `OBRA PARADA` pela trava de caminho pode sumir com a troca. `bin/rc_sem_colher.py:324–331`, `bin/rc_sem_colher.py:414–422`, `bin/rc_sem_colher.py:490–503`, `bin/rc_sem_colher.py:550–556`, `bin/colher_rc.py:104–116`. |
+| **PROXIMO armado `T−300 s`, rc zero `T−30 s`, sem `LANCADO`.** | `vai_consumir` verdadeiro → falso. Sem marca ou avanço, aparece `RC SEM COLHER`. Com marca recente, pode aparecer `OBRA PARADA` pela trava de caminho. No laço da espera com `ctime` recente, o novo veredito já pode acordar na primeira consulta que enxergar o rc. `bin/rc_sem_colher.py:324–331`, `bin/rc_sem_colher.py:408–423`, `bin/rc_sem_colher.py:550–556`, `bin/tests/test_rc_sem_colher.sh:1045–1057`. |
+| **Rc zero sem PROXIMO e sem `LANCADO`.** | `vai_consumir` falso nos dois relógios. Sem marca nem avanço, pode dar `RC SEM COLHER`. Com marca vencida, pode dar `RC SEM PROXIMA`. Se a sessão trouxer um candidato válido para a primeira publicação, aplica-se o caso da porta acima. `bin/rc_sem_colher.py:286–301`, `bin/rc_sem_colher.py:408–423`, `bin/rc_sem_colher.py:484–503`, `bin/colher_rc.py:104–116`. |
+| **PROXIMO armado, rc zero e `LANCADO` do par depois do rc.** | `consumiu` verdadeiro mesmo depois do teto. `colheu` retira o rc e `paradas` deixa de acusar pelo caminho. A porta ainda precisa aceitar o plano idêntico ao recuperar uma colheita interrompida entre publicar e gravar a V6. `bin/rc_sem_colher.py:319–331`, `bin/rc_sem_colher.py:455–462`, `bin/rc_sem_colher.py:553–555`, `bin/tests/test_colher_rc.sh:287–311`. |
+
+## 4. O que `ja_publicado` acrescenta
+
+`consumiu(caminho, mtime)` responde por **qualquer lançador** registrado para aquele caminho de rc. O ramo `ja_publicado` só chega depois de `vai_consumir` falso e exige plano publicado, rc zero e `LANCADO` do **par exato** `(gatilho, lanca)` de uma das arestas do plano. Ambos usam `>= int(mtime_rc)`. Exemplo com pendência falsa: `LANCADO(red/r.rc, outra/lanca.sh)` satisfaz `consumiu` hoje, mas o plano publicado `red/r.rc → inteira/lanca.sh` é recusado. Uma delegação direta à assinatura atual aceitaria esse falso positivo. Apagar o ramo sem repor o reconhecimento do par perderia o retry legítimo após `LANCADO`. `bin/rc_sem_colher.py:273–282`, `bin/rc_sem_colher.py:319–322`, `bin/rc_sem_colher.py:449–462`, `bin/tests/test_colher_rc.sh:287–311`.
+
+A delegação preserva os casos se **`Acorda.consumiu` oferecer a consulta pelo par do plano publicado**, além da consulta por caminho que `colheu` e `paradas` já fazem. A colheita fornece a versão lida do destino. O juiz associa a aresta e consulta a trilha. Um candidato diferente só passa pela consulta de pendência antes da publicação. `bin/colher_rc.py:86–109`, `bin/colher_rc.py:120–128`, `bin/rc_sem_colher.py:273–282`, `bin/rc_sem_colher.py:319–331`, `bin/rc_sem_colher.py:455–462`.
+
+## 5. Selos e lacunas
+
+- **RED previsto — `armada_fora_do_teto`.** O rc tem 40 min e o PROXIMO acabou de ser escrito. O selo exige `RC SEM PROXIMA`, que some com o relógio novo. Para provar vencimento, a fixture precisa envelhecer o PROXIMO explicitamente. O caso atual serve para provar que o plano novo segura o rc velho. `bin/tests/test_colher_rc.sh:51–76`, `bin/tests/test_colher_rc.sh:224–229`.
+- **RED previsto — `caso_espera_pendente`.** A fixture arma o plano com 300 s de idade e cria o rc no laço. Hoje exige silêncio até o teto. Pela publicação, o juiz lista. `caso_espera_pendente_vence` já usa plano de 300 s e exige alerta em menos de 4 s. Deve continuar passando, mas pode passar **já na entrada** e deixar de provar a transição. As âncoras textuais dos mutantes `parada-sem-pendente` e `pendente-sem-teto` também dependem da expressão atual. `bin/tests/test_rc_sem_colher.sh:1028–1057`, `bin/tests/test_rc_sem_colher.sh:1255–1257`, `bin/tests/test_rc_sem_colher.sh:1268–1276`.
+- **Controles.** `armada` e `dispara` usam rc de 60 s. `sem_marca_orfa` e `mesmo_rc` protegem os retries. `caso_encadeado` cobre rc não zero, recibo anterior ao rc refeito e linha parcial. `caso_trava_satisfeita` cobre arquivo já consumido. O selo da ACORDA cobre despacho e devolução à sessão. O selo do wrapper prova a publicação F1. `bin/tests/test_colher_rc.sh:133–155`, `bin/tests/test_colher_rc.sh:287–311`, `bin/tests/test_colher_rc.sh:343–368`, `bin/tests/test_rc_sem_colher.sh:932–957`, `bin/tests/test_acorda.sh:674–745`, `bin/tests/test_codex_pergunta.sh:1184–1209`.
+- **Lacunas a selar.** Primeira publicação pela porta com rc zero de mais de 3 min, seguida de passagem real da ACORDA. Mesmo rc e plano com relógio controlado nos lados de 180 s, inclusive etapa tardia da cadeia. Retry com par exato, par diferente e só `RESERVADO`. `paradas` por caminho de outra obra. Espera com `ctime` velho e sem outro `.rc` para provocar nova consulta. `bin/tests/test_colher_rc.sh:224–241`, `bin/tests/test_colher_rc.sh:287–311`, `bin/tests/test_rc_sem_colher.sh:943–957`, `bin/tests/test_rc_sem_colher.sh:1040–1057`, `bin/tests/test_acorda.sh:674–698`, `bin/disjuntor.py:3053–3056`.
+- **Pétrea.** A proposta de código fica em `bin/rc_sem_colher.py` e `bin/colher_rc.py`, com selo em `bin/tests/test_colher_rc.sh`. Reancorar `test_rc_sem_colher.sh` exige mão autorizada pela Pétrea. `test_acorda.sh`, `test_agente_no_modelo.sh` e `test_codex_pergunta.sh` também caem na regra dos selos. Mudar a frequência da espera seria alteração explícita em `bin/disjuntor.py` e no contrato descrito no `CLAUDE.md`. `bin/codex_pergunta.sh:285–302`, `bin/tests/test_rc_sem_colher.sh:3`, `bin/tests/test_acorda.sh:764`, `bin/tests/test_agente_no_modelo.sh:397–434`, `bin/tests/test_codex_pergunta.sh:1184–1209`, `CLAUDE.md:196–210`.
+
+## 6. Contrato proposto de `Acorda.vai_consumir`
+
+1. Recebe o caminho canônico do rc. A instância de `Acorda` tem a raiz, um `agora`, a trilha e a foto dos planos. `bin/rc_sem_colher.py:309–327`.
+2. Cada gatilho pendente carrega o lançador e o `st_mtime` do PROXIMO que o originou, com texto e mtime do mesmo descritor. Toda a cadeia herda a mesma publicação. `bin/rc_sem_colher.py:235–239`, `bin/rc_sem_colher.py:286–301`, `bin/acorda.py:88–101`.
+3. Na validação prévia da porta, candidato novo usa `agora` como instante hipotético da publicação. Se o texto for o da versão já instalada, usa o `st_mtime` lido do destino. `bin/colher_rc.py:45–51`, `bin/colher_rc.py:86–109`, `bin/colher_rc.py:159–171`.
+4. O universo vem de `_plano` e `_passo`, com rc zero, lançador utilizável, regras da cadeia e trilha de reservas de hoje. Em pausa, o conjunto de pendências é vazio. `bin/acorda.py:39–101`, `bin/rc_sem_colher.py:286–301`.
+5. Retorna verdadeiro se o caminho é o gatilho desse passo e `agora − instante_da_publicação < 180 s`. A igualdade vence. Ausência de plano, de passo ou de instante para versão publicada dá falso. `bin/rc_sem_colher.py:143`, `bin/rc_sem_colher.py:324–327`.
+6. `consumiu` usa `LANCADO >= int(mtime_rc)`, por caminho para os leitores gerais e pelo par exato na recuperação de plano publicado com rc zero. Sai `ja_publicado` como ramo de decisão. `bin/rc_sem_colher.py:273–282`, `bin/rc_sem_colher.py:319–331`, `bin/rc_sem_colher.py:449–462`.
+7. `colheu`, `sem_colher`, `sem_proxima`, `paradas` e a porta herdam o veredito. O teto governa a pendência vista pela sessão. O executor continua julgando o despacho pelas regras de `_passagem`. `bin/rc_sem_colher.py:809–817`, `bin/colher_rc.py:104–128`, `bin/acorda.py:111–152`.
 
 ## 06/12 17:43 · sessao e85ab9b0f171 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1011,24 +1097,4 @@ A regra **arquivo em comum = série** dá um bloqueio de construção confirmado
 1. **Triada e respondida — o carimbo isolado de precedência constitui lavra de sobras?** LEI-AKITA 7 não responde porque fixa escritor e trilha. L-061 não responde porque fixa a fonte de leitura. O CORTE-TIPO-SOMA, aplicado expressamente no RELATO, responde `NAO_LAVRADA`. `CLAUDE.md:26`, `app/docs/LEIS.md:95`, `app/docs/PROMPTS.md:2929`, `app/docs/RELATO.md:3524`.
 2. **Triada e respondida — o que fazer no Expand com ata lavrada sem evidência para reconstituir o par?** LEI-AKITA 2 não responde porque fixa a autoridade de leitura. INSTANTE-NA-FONTE não responde porque fixa a origem do instante. O corte `TIPO-ITEM3-LEGADO=(A)` manda nomear e contar o legado, com Contract posterior. A medida histórica levou a pergunta de estoque a zero no schema examinado. Estoque atual [nao verificado]. `CLAUDE.md:14`, `app/docs/PROMPTS.md:2184`, `:2207`, `app/docs/BACKLOG.md:2781`, `app/docs/RELATO.md:3524`, `:3531`.
 
-## 06/12 16:01 · sessao 7a89e0b4d31d · SMOKE-CHROMIUM-ENCERRA-0 · construtor · origem=Code
-
-**Recomposição bloqueada por conflito semântico.** Com a mesma sequência CDP, o main publicou a medição do contexto novo e o anexo publicou a do contexto antigo. Os testes do anexo também exigem sucesso sem os eventos de troca de documento que a E4B usa para validar a recarga. Parei nesse ponto, conforme o brief. [r.md:4](/home/ronald/wt-codex-smoke-chromium-encerra-0-155719/app/r.md:4) [nao verificado]
-
-O RED em memória reproduziu três respostas ao mesmo `favicon` no main. O anexo intacto respondeu uma vez. O mutante `MUT_RESPONDE_PAUSA_REPETIDA` remove a reserva de `(sessionId, requestId)` antes da escrita no pipe e voltou a responder três vezes. Suite oficial e Chromium real [nao verificado]. [r.md:15](/home/ronald/wt-codex-smoke-chromium-encerra-0-155719/app/r.md:15) [nao verificado]
-
-A simulação a três vias encontrou nove blocos em conflito no driver e nenhum no teste Python. O `git diff --stat` contra `dd003c450` ficou vazio. Só foi gravado o [r.md](/home/ronald/wt-codex-smoke-chromium-encerra-0-155719/app/r.md:20).
-
-## 06/12 15:55 · sessao b8560262058e · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
-
-Entreguei a cura de A e B e os testes de C na wt. O [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-144600/app/r.md:1) registra os REDs, os mutantes e a lista de 479 módulos para o Code. [nao verificado]
-
-- **A.** O atomic existente desfaz a lavra e o espelho do dia recusado. O lote registra `UniversoMudouSobATrava` em stderr e julga o próximo colaborador. O mutante relança a exceção e interrompe o lote. [processar_cartorio.py:70](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-144600/app/ponto/management/commands/processar_cartorio.py:70)
-- **B.** O cartório completa a ata antes de avaliar `_protesta`. A classificação, os acusadores e o fecho usam o mesmo resultado. O mutante volta a avaliar antes do marco na classificação e depois do marco no fecho, reproduzindo `chamados_vivos=0` para o chamado preservado. [cartorio.py:1589](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-144600/app/ponto/services/cartorio.py:1589)
-- **C.** Os três testes sem `forcar` passam na c3. Cada mutante falha ao remover, isoladamente, o primeiro pulo, o segundo pulo ou a restauração de `_tl.atas`. [r.md:16](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-144600/app/r.md:16) [nao verificado]
-
-**Verificação local:** 18 testes passaram sem banco e os cinco mutantes falharam pelos motivos registrados. Suíte Django, rollback no PostgreSQL, verificação do opus e medidas de D [não verificado]. [r.md:28](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-144600/app/r.md:28) [nao verificado]
-
-A entrega ficou sem commit pela vedação explícita do brief. O `q.md` anterior estava indisponível na cópia [não verificado]. [r.md:530](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-144600/app/r.md:530) [nao verificado]
-
-_10975 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10977 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
