@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 00:27** · publicado em **06/12/2026 00:31** (UTC-3)
+> Ultima resposta processada: **06/12/2026 00:37** · publicado em **06/12/2026 00:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 00:37 · sessao e8008297dd08 · BECO-FIO-FECHADO-CELULA-ABERTA · construtor · origem=Code
+
+A regressão nasceu na **c76 (`d6db74eea`)**. Em `d6db74eea:app/ponto/services/cartorio.py:1264`, a K9 passou a pular a primeira lavra da célula sem adesão porque a fixture já trazia `ok`, sem carimbos. A pergunta ficou fora da lista de vivas que a porta `desligamento` carimba. A falha do anexo ocorre em `[CONTROLE]`, com `materializada_em=None`. [Fixture da cerca](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/chamados/tests/test_e4c_b2_cerca_retratar.py:543)
+
+Corrigi a guarda do cartório para permitir a primeira lavra quando faltam `julgada_em` e `veredito_em`. A K9 continua protegendo a lavra registrada e os dias inexigíveis da O66. O teste da cerca ficou intacto. [Cura](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/ponto/services/cartorio.py:1171) [nao verificado]
+
+**RED em memória.** Base `2779507b4`, c74 e c75 deram `Ran 1 / OK` cada. c76 e c77 deram `Ran 1 / FAILED (failures=1)` cada. O mutante remove a condição que libera a primeira lavra e seu `return False`. Deu `Ran 1 / FAILED (failures=1)` ao manter `('ok', None, None)` onde o teste exige `nunca_bateu` e os dois carimbos. [Asserção do RED](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/chamados/tests/test_o66_classe_c_memoria.py:243)
+
+**Contagens.** O66 em memória `Ran 9 / OK`, pós-suite E3 `Ran 7 / OK`, impressão sem adesão `Ran 24 / OK` e OS6 `Ran 8 / OK`. Juntos, `Ran 48 / OK`. A cerca, o RED ORM da O66 e `chamados` inteiro saíram com rc 1 antes de `Ran`, por falta de `django.core`. Integração ORM [nao verificado]. [Contagens por módulo](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:10) [nao verificado]
+
+O commit ficou pendente pela proibição de escrever em `.git`. A mensagem com `LEI-AKITA` e `padrao=Single Writer Principle` está no `r.md`, fora do índice. [Mensagem proposta](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:19) [nao verificado]
+
+## 06/12 00:35 · sessao 90b8eec0478c · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
+
+O render agora entrega ao encadeado um prazo absoluto. Para o cartório, a grade e o orçamento dão **06:52:50**, com a folga de **5 min** que adotei. Nos elos seguintes, o prazo avança pelo orçamento de cada elo. O Bash continua liberando a execução pelos carimbos. [Cálculo do prazo](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/config/orcamento_cron.py:23) · [Espera no Bash](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/bin/encadeado.sh:88)
+
+**Selo de host, rc 0.** Nos casos de 254 s e 588 s, o furo rodou após o último carimbo, sem ALARME. Com o último carimbo ausente, alarmou às 06:52:50 com rc 2. Os três casos falharam por asserção na base. O mutante recolocou `t0` no início da espera e restaurou os 900 s relativos. Os três casos voltaram a falhar, incluindo o de 588 s. [Verde](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/bin/cron-c8-host-verde.txt:1) · [RED](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/bin/cron-c8-host-red.txt:1) · [Mutante](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/bin/cron-c8-host-mutante.txt:3) [nao verificado]
+
+O `r.md` traz o censo do quarto argumento, o antes/depois para o opus aplicar em `crons.py` e a mensagem `LEI-AKITA` para o commit, que ficou pendente pela restrição de escrita em Git. Suite Django, produção e certificação Code/opus [nao verificado]. [r.md](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/bin/r.md:25) [nao verificado]
+
+## 06/12 00:34 · sessao d3643629643e · REGEN-09-PREVISTO-612-935 · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: obter corte literal do Ronald para a escrita de previsto_em | onde: app/ponto/services/fechamento.py:1037  
+leis lidas: LEI-AKITA 4, 5 e 7 (CLAUDE.md:19, :22 e :26), L-123 e L-126 (app/docs/LEIS.md:144 e :147).
+
+O selo identifica `recalcular_fechamento_mes` como dono da escrita em lote. A porta REGEN exige uma competência guardada. Para essa mesma condição, o dono retorna `competencia_entregue` antes de escrever, inclusive na reconferência após a trava de Empresa. `restaurar_fechamento` também recusa a competência listada na guarda. (app/ponto/tests/test_selo_gravado_um_escritor_em_lote.py:10, app/ponto/portas/regen_exportada.py:143, app/ponto/services/fechamento.py:1037, :1054 e :1578)
+
+O hash de frota exclui `atualizado_em` antes da consulta dos campos e do cálculo. Avançar o carimbo preserva o hash para os mesmos valores incluídos. O valor `074370a06688` em produção fica [nao verificado]. (app/ponto/management/commands/lavrar_dias_pagos.py:68)
+
+Registrei a parada exigida no item 2 em [r.md](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/r.md:1). A cura ficou pendente, e teste com banco, mutantes e contagens ficaram [nao verificado]. O commit ficou pendente pela proibição expressa no brief. [nao verificado]
+
+Ronald, você autoriza um corte explícito no escritor canônico para restaurar `previsto_em` e avançar `atualizado_em` em competência guardada, preservando o veto ao recálculo? (app/ponto/services/fechamento.py:1037, app/ponto/portas/regen_exportada.py:143)
 
 ## 06/12 00:27 · sessao b691a9c7d1ca · E4B-SCA-25-COBRANCA-INDEVIDA · leitura · origem=Code
 
@@ -373,174 +406,4 @@ A c2 passou em **16 testes isolados**, com dublês de ORM e fuso. Os mutantes (a
 
 [R.md](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:1) · [Evidência RED-CERTO](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/red_c2_evidencia.txt:8)
 
-## 05/12 22:59 · sessao 24e27eb0ea6f · PREVISTO-ZERADO-SEM-GUARDA · censo · origem=Code
-
-RESUMO: achado | proximo: escrever RED do post_save com 09/2026 guardada e 10/2026 sem linha | onde: app/ponto/services/fechamento.py:1835  
-leis lidas: DINHEIRO 2 (`.claude/skills/dinheiro-e-exportacao/SKILL.md:30–39`), LEI-AKITA 1, 2, 5 e 7 (`CLAUDE.md:11–28`), L-007, L-009, L-092 e L-113 (`app/docs/LEIS.md:65–67,125,155–156`).
-
-**O furo está em `invalidar_previsto`.** Um `post_save` de `EscalaColaborador` pode zerar `previsto_em` e avançar `atualizado_em` de um mensal guardado. No anexo, os 463 pares da empresa 2 em 09/2026 tiveram quatro diferenças, todas nesses dois campos, nos colaboradores 612 e 935. O hash passou de `074370a06688` para `48a90fc29725`. O padrão é compatível com esse escritor. A execução específica, a autoria e eventual ação REGEN nos registros omitidos ficam [nao verificado]. `app/escala/signals.py:137–151`, `app/ponto/services/fechamento.py:1835–1841`, `sonda_autopsia09c.stdout:3–16`.
-
-### 1. Censo de escritores de `FechamentoMensal`
-
-A busca por AST seguiu imports com apelido, instâncias como `fechamento` e `f`, e querysets recebidos como `qs`. Na coluna **Guarda**, “sim” significa que a consulta pode vetar a **escrita**. Algumas views consultam a guarda para escolher a fonte da leitura ou o ramo de feriado e depois aprovam ou reabrem por outra regra. `app/ponto/services/fechamento.py:719–732,1505–1536`, `app/ponto/views.py:1321–1329,1438–1455,1511–1547`, `app/folha/export.py:1138–1143`, `app/folha/views.py:215–220,254–260`.
-
-| Escritor | Campos | Guarda | Quem chama |
-|---|---|---|---|
-| `recalcular_fechamento_mes`, `get_or_create`, `save()` e `QuerySet.update()` | Cria por colaborador, mês e ano com `status='aberto'`. Em aberto, faz `save()` integral. Nos demais estados, atualiza horas, DSR, saldo, turnos e inconsistências, minutos e dias da grade, motivos e causa do espelho, `previsto_em`, `derivado_em` e `atualizado_em`. `app/ponto/services/fechamento.py:1111–1114,1264–1285,1298–1350` | **Sim.** Linha no cadastro e exportação vigente da empresa, com checagem no caminho transacional. `app/ponto/services/fechamento.py:700–718,1030–1063,1748–1760` | Botão Recalcular, comando manual `--apply`, eventos de batida, célula, HE e validação, e a porta REGEN. `app/ponto/views.py:1284`, `app/ponto/management/commands/recalcular_fechamento.py:111–138`, `app/ponto/registro_batida.py:211–218,352,378`, `app/ponto/portas/celula.py:497–510`, `app/ponto/portas/he.py:249–250,549`, `app/chamados/services/validacao.py:641–642,822–824`, `app/ponto/portas/regen_exportada.py:174–185` |
-| `aprovar_lote`, `qs.update()` | `status`, `aprovado_por`, `aprovado_em` e `observacao` quando fornecida. `app/ponto/services/fechamento.py:1505–1514` | **Não.** `app/ponto/services/fechamento.py:1505–1514` | Views de aprovação em lote e de geração do TXT. `app/ponto/views.py:1391–1395`, `app/folha/views.py:254–264` |
-| `aprovar`, `save()` integral | Atribui os três campos de aprovação e persiste a instância inteira, com `atualizado_em` automático. `app/ponto/services/fechamento.py:1517–1523`, `app/ponto/models.py:474–506` | **Não.** O `save()` do modelo veta `aprovado → aprovado`. `app/ponto/models.py:493–506` | View `aprovar_colaborador`. `app/ponto/views.py:1537–1548` |
-| `reabrir_lote` e `reabrir` | `status='aberto'`, `aprovado_por=NULL`, `aprovado_em=NULL`, via `qs.update()` ou `save(update_fields=...)`. `app/ponto/services/fechamento.py:1526–1537` | **Não.** `app/ponto/services/fechamento.py:1526–1537` | Views `reavaliar_vazios` e `reabrir_colaborador`. `app/ponto/views.py:1441–1459,1473–1486` |
-| `reabrir_periodo`, `QuerySet.update()` | Os mesmos três campos da reabertura, mais `atualizado_em`, nos aprovados da empresa e competência. O `save()` anterior é de `PeriodoFechado`. `app/ponto/services/fechamento.py:1619–1639` | **Não.** `app/ponto/services/fechamento.py:1619–1639` | View `reabrir_periodo`, com permissão e motivo. `app/ponto/views.py:1552–1579` |
-| `restaurar_fechamento`, `QuerySet.update()` | Campos válidos pedidos, `atualizado_em` e `derivado_em=NULL` por padrão. `app/ponto/services/fechamento.py:1557–1584` | **Sim.** A mera linha no cadastro veta a escrita. `app/ponto/services/fechamento.py:1567–1568` | Comandos `aplicar_09_corte_b`, `aplicar_09_he_intra`, `diff_reclassificar_partido` e `desvio_o68b`. `app/ponto/management/commands/aplicar_09_corte_b.py:249,296`, `app/ponto/management/commands/aplicar_09_he_intra.py:147–150`, `app/ponto/management/commands/diff_reclassificar_partido.py:285`, `app/ponto/management/commands/desvio_o68b.py:197` |
-| `invalidar_previsto`, `QuerySet.update()` | `previsto_em=NULL` e `atualizado_em=now()`. `app/ponto/services/fechamento.py:1835–1841` | **Não.** `app/ponto/services/fechamento.py:1835–1841` | Signal `post_save` de `EscalaColaborador`. `app/escala/signals.py:137–146` |
-| `invalidar_fechamento`, `QuerySet.update()` | `derivado_em=NULL` e `atualizado_em=now()` nas competências do fato com `derivado_em` preenchido. `app/ponto/services/fechamento.py:1876–1887` | **Não.** `app/ponto/services/fechamento.py:1876–1887` | Ausências, justificativas, aprovação em lote de justificativas, propagação de tipo de escala e troca de município de posto. `app/ponto/services/ausencia.py:179–195`, `app/ponto/services/justificativa.py:215,510`, `app/ponto/views.py:1837`, `app/escala/services/cadastro_tipo.py:353–364`, `app/colaboradores/services/vinculo.py:967–973` |
-| `bin/restore_o263_comp10.py` e `bin/restore_relavratura_10_2026.py`, `f.save(update_fields=VALOR)` e `delete()` | Restauram os campos de `CAMPOS` exceto `mes` e `ano`, e removem linhas criadas pelo apply conforme o snapshot. `bin/restore_o263_comp10.py:20–27,40–53`, `bin/restore_relavratura_10_2026.py:26–35,69–84`, `app/ponto/management/commands/aplicar_09_corte_b.py:71–78` | **Não.** São scripts manuais de reversão, com `DRY` padrão e alvo fixo 10/2026. `bin/restore_o263_comp10.py:23–39`, `bin/restore_relavratura_10_2026.py:31–35,64–69` |
-| `apagar_em_ensaio`, `queryset.delete()` | Remove as linhas do queryset. `app/ponto/services/fechamento.py:1990–1994` | **Não.** Exige banco de ensaio. `app/ponto/services/fechamento.py:1990–1994` | Comando `zerar_dados_operacionais`, via alias `apagar_fechamentos_em_ensaio`. `app/ponto/management/commands/zerar_dados_operacionais.py:92–94` |
-
-O censo estático não encontrou `bulk_update` de `FechamentoMensal` fora de testes. O `bulk_update` do retrato de exportada é de `DiaPago`. O recálculo mensal manual está declarado sem cron próprio. O cron `gerar_celulas` passa `recalculo=False` ao regenerar as células existentes de hoje. `app/folha/tests/test_chokepoint_folha_gate.py:5–18,72–79`, `app/ponto/services/dia_pago.py:570–578`, `app/config/crons.py:425–426,1174–1181`, `app/ponto/management/commands/gerar_celulas.py:303–325`.
-
-**REGEN na cópia.** `regenerar_em_exportada` exige staff e motivo, chama o mesmo recálculo sem parâmetro de exceção e registra os hashes e campos dos dois lados. Portanto, com linha na guarda e TXT vigente, o recálculo interno também pode ser vetado. A existência da trilha `regen_em_exportada`, por si só, não demonstra escrita do mensal. `app/ponto/portas/regen_exportada.py:107–119,174–217`, `app/ponto/services/fechamento.py:1030–1056`.
-
-### 2. Chamadores e alcance de `invalidar_previsto`
-
-O único chamador de execução encontrado é `_ec_invalida_previsto`, carregado pelo `AppConfig` de escala. O receiver recebe qualquer `post_save` de `EscalaColaborador`, inclusive criação, e não filtra `created`, `raw`, `update_fields` ou mudança efetiva. Os signals de vigência e âncora chamam regeneração de células. O outro chamador direto encontrado é o teste de idempotência. `app/escala/apps.py:4–9`, `app/escala/signals.py:34–75,86–127,137–151`, `app/folha/tests/test_porta_folha.py:92–98`.
-
-**Sim, atinge todas as competências daquele colaborador com `previsto_em` preenchido.** O filtro tem apenas `colaborador_id` e `previsto_em__isnull=False`. Linhas já nulas ficam fora do `update()`, inclusive do avanço de `atualizado_em`. Um `QuerySet.update()` no vínculo não dispara o receiver, como no encerramento em lote de vigência. `app/ponto/services/fechamento.py:1835–1841`, `app/colaboradores/services/vinculo.py:641–655`.
-
-### 3. O que muda para os leitores
-
-| Leitor | Efeito se só os dois carimbos mudarem |
-|---|---|
-| **Tela de fechamento, Prontidão** | Com empresa selecionada, `prontidao()` usa o snapshot se houver `previsto_em` e minutos previstos. Com o carimbo nulo, lê a grade da célula e calcula previsto e percentual em memória. Pode mudar horas previstas, percentual, estado `cego`, faixa e ordem da lista. O efeito para 612 e 935 fica [nao verificado]. `app/ponto/services/fechamento_lista.py:83–90,111–134`, `app/templates/ponto/_fech_linha.html:5–11`, `app/folha/export.py:1149–1237,329–338` |
-| **Tela do retrato da folha** | O avanço de `atualizado_em` pode mudar o aviso para `desatualizado` se o novo máximo ultrapassar `lavrado_em` e a competência estiver no recorte. Efeito no caso fornecido [nao verificado]. `app/folha/retrato_folha.py:1424–1464`, `app/folha/views_retrato.py:203–214` |
-| **Espelho em tela, PDF do cartão, PDF de validação e TXT** | A troca isolada dos carimbos não muda números nesses caminhos. Espelho e cartão usam os campos de totais, entre eles `minutos_previstos`. O PDF de validação usa o classificador e o montador do TXT. Na empresa guardada, a leitura padrão usada para gerar o TXT devolve o mensal gravado, e as rubricas saem dos eventos e das faltas. O TXT já registrado guarda conteúdo e hash próprios. `app/relatorios/cartao_pela_celula.py:67–74,87–120`, `app/relatorios/pdf_espelho.py:259–261,322`, `app/ponto/services/espelho.py:1294`, `app/folha/validacao_pdf.py:58–69`, `app/folha/views.py:215–220,273–276`, `app/ponto/services/fechamento.py:719–732`, `app/folha/export.py:819–850`, `app/folha/models.py:173–187` |
-| **Hashes e fotos** | `lavrar_dias_pagos` inclui `previsto_em` e exclui `atualizado_em`. Só as duas transições para `NULL` entram no delta do hash observado. O hash de REGEN e a foto de `carimbo_gravado` excluem ambos. `app/ponto/management/commands/lavrar_dias_pagos.py:63–78`, `sonda_autopsia09c.stdout:3–11`, `app/ponto/portas/regen_exportada.py:35–38,56–74`, `app/ponto/management/commands/carimbo_gravado.py:24–36,50–56` |
-
-**Quem recalcula ao ver `NULL` é a Prontidão.** Ela devolve um dicionário de leitura, sem gravar o mensal. O recálculo normal pode preencher `previsto_em` ao montar a grade, mas sua entrada de escrita tem a guarda. A geração do TXT pode chamar `aprovar_lote` em um ato separado, por elegibilidade e status, sem depender do `NULL`. `app/folha/export.py:1169–1237`, `app/escala/services/leitor_celula.py:350–412`, `app/ponto/services/fechamento.py:1030–1056,1264–1267`, `app/folha/views.py:251–264`.
-
-### 4. Cura na fonte e casos RED
-
-- **(a) Mais restritiva sobre a escrita, e a indicada para esta obra.** Excluir, no queryset de `invalidar_previsto`, cada par exato `(mes, ano)` já cadastrado em `GUARDA_COMPETENCIA`. Segue o precedente de `restaurar_fechamento`, protege toda empresa na competência listada e mantém o filtro atual nas demais. O escritor continua sendo o mesmo. `app/ponto/services/fechamento.py:38–52,1564–1579,1835–1841`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:30–39`.
-- **(b) Mais estreita no alcance da mudança.** Reusar `empresas_com_competencia_guardada` no próprio invalidante e pular apenas a empresa com TXT vigente na competência listada, seguindo a checagem sob a trava de Empresa usada pelo recálculo. A diferença aparece quando há linha no cadastro e a empresa está sem TXT vigente. Nesse caso, (a) preserva o carimbo e (b) invalida. `app/ponto/services/fechamento.py:1030–1063,1683–1705,1748–1760`, `app/folha/export.py:661–696`.
-
-Casos RED propostos em leitura, com execução [nao verificado]:
-
-| Cadastro | Ato | Resposta esperada |
-|---|---|---|
-| Mesmo colaborador com `previsto_em` preenchido em **09/2026 guardada com TXT vigente** e **10/2026 sem linha**. Outro colaborador com mensal preenchido. `app/ponto/services/fechamento.py:38–52,1748–1760` | Salvar o vínculo real por um caminho que emita `post_save`. `app/colaboradores/services/vinculo.py:829–848`, `app/escala/signals.py:137–146` | 09 mantém todos os campos, inclusive os dois carimbos, e o hash da competência. 10 zera `previsto_em` e avança `atualizado_em`. O outro colaborador mantém a linha íntegra. No HEAD, o filtro alcança as duas competências do colaborador salvo. `app/ponto/services/fechamento.py:1835–1841`, `app/ponto/management/commands/lavrar_dias_pagos.py:68–78` |
-| Competência listada, empresa sem TXT vigente ou com TXT revogado sem substituta. `app/ponto/services/fechamento.py:1748–1760`, `app/folha/export.py:669–679,693–696` | Disparar o mesmo signal. `app/escala/signals.py:137–146` | (a) preserva ambos os carimbos. (b) zera o previsto e avança o carimbo de toque. Esse caso distingue as duas candidatas. `app/ponto/services/fechamento.py:1567–1568,1748–1760,1835–1841` |
-| Competência sem linha, com `previsto_em` já nulo, ou mesmo mês em outro ano que não consta na guarda. `app/ponto/services/fechamento.py:38–52,1835–1841` | Repetir o save ou chamar o invalidante de novo. `app/escala/signals.py:137–146`, `app/folha/tests/test_porta_folha.py:92–98` | Linha já nula preserva `atualizado_em`. O mesmo mês em outro ano segue elegível se o carimbo estiver preenchido. O teste existente cobre o retorno `1` e depois `0` fora da guarda. `app/ponto/services/fechamento.py:1835–1841`, `app/folha/tests/test_porta_folha.py:92–98` |
-
-### 5. Outras ocorrências
-
-Na cópia, a única chave ativa da guarda é **09/2026**. O código permite que o mesmo caminho tenha atingido outros colaboradores ou empresas dessa competência, pois o invalidante filtra pelo colaborador e pelo carimbo preenchido. Um `NULL` sozinho não identifica a origem: o modelo aceita `NULL` e o recálculo também o atribui quando a grade fica sem resposta. Nas duas fotos da empresa 2 há duas transições observadas. O total de linhas já nulas, outros colaboradores ou empresas atingidos, e a autoria de cada `NULL` ficam **[nao verificado]**. `app/ponto/services/fechamento.py:38–52,1268–1280,1835–1841`, `app/ponto/models.py:456`, `sonda_autopsia09c.stdout:3–11`.
-
-## 05/12 22:59 · sessao 5c2ccba4d46c · BECO-FIO-FECHADO-CELULA-ABERTA · verificador · origem=Code
-
-RESUMO: achado 1 | proximo: fechar a brecha K9 na reativação e repetir o RED-CERTO com os blobs c74 e o ORM antes do opus | onde: app/ponto/services/cartorio.py:1415
-leis lidas: L-126 e L-113 × DINHEIRO 2 (`app/docs/LEIS.md:147`, `:156`), LEI-DESLIGADO-NAO-TRAVA e DESLIGAR-LIQUIDA-TUDO (`app/docs/PROMPTS.md:2219`, `:2222`), O66-CURA e GRADE-E-O66-LEI (`app/docs/PROMPTS.md:3550`, `:3551`), MÃO ÚNICA (`CLAUDE.md:154`), TRES-RESPOSTAS-0512-2235 item 3 (brief fornecido, registro na cópia [nao verificado]).
-
-## 1. RED-CERTO
-
-Os quatro testes em memória passaram na c75, junto com os outros 13 do recorte. O anexo relata cinco falhas de asserção e zero erros com os blobs c74. Reproduzi as mesmas cinco falhas com três substituições em memória. A repetição com os blobs integrais da c74 fica [nao verificado]. `app/chamados/tests/test_o66_classe_c_memoria.py:129` · anexo `red_c75_evidencia.txt:86`, `:98`
-
-| Teste | Falha → motivo → juízo | [nao verificado]
-|---|---|
-| `test_demissao_sem_batida_apuravel` | `furo/FURO_SEM_COBRANCA`, O66 `1/1` → dia da própria demissão sem marca no turno continua exigível, mesmo com a marca distante em outro turno → **certo**. `app/chamados/tests/test_o66_classe_c_memoria.py:141`, `:155` |
-| `test_dia_antes_da_admissao` | Dois `furo`, um com `FURO_SEM_COBRANCA` e outro com `FURO_PRE_ADOCAO`, O66 `1/1` → a véspera da admissão continua exigível nos dois subcasos → **certo**. `app/chamados/tests/test_o66_classe_c_memoria.py:158`, `:170` |
-| `test_demissao_com_batida_preserva_o_fio` | `cobrado`, O66 `1/1`, após retratar a única entrada → o fio ainda promove a `cobrado` quando o turno da demissão passa a ter zero marcas. O controle anterior entrega `FURO_PARCIAL` → **certo**. `app/chamados/tests/test_o66_classe_c_memoria.py:172`, `:181` |
-| `test_sem_demissao_mantem_resultado_do_head` | `cobrado`, O66 `1/1`, na contraprova com desligamento confirmado → falta a dispensa do dia da demissão. Os controles ativo sem demissão e ativo com apenas a data passam antes → **certo**. `app/chamados/tests/test_o66_classe_c_memoria.py:183`, `:193` |
-| `test_relavra_so_a_classe_a_e_o_contador_le_a_lavra` | A execução local para no import de `django.contrib`. A asserção acrescentada para a classe C exige `concorde` e O66 `0`, após montar e julgar a célula → **errado como prova de RED neste ambiente**. Falha pela regra na c74 e sucesso ORM na c75 [nao verificado]. `app/chamados/tests/test_o66_cartorio_desligado.py:4`, `:59`, `:89`, `:93` |
-
-## 2. Mutantes em memória
-
-| Mutante | Teste que mata e efeito observado | [nao verificado]
-|---|---|
-| **a.** Sem marca no dia da demissão volta a `furo` | `test_demissao_sem_batida_apuravel` recebe `furo/FURO_SEM_COBRANCA`, O66 `1/1`. `app/ponto/services/cartorio.py:1413` · `app/chamados/tests/test_o66_classe_c_memoria.py:155` |
-| **b.** Véspera da admissão volta a `furo` | `test_dia_antes_da_admissao` falha nos dois subcasos, com `FURO_SEM_COBRANCA` e `FURO_PRE_ADOCAO`. `app/ponto/services/cartorio.py:1414` · `app/chamados/tests/test_o66_classe_c_memoria.py:170` |
-| **c.** Dia da demissão **com** entrada vira `concorde` | Injetei `concorde` e protestos vazios antes da projeção da lavra. `test_demissao_com_batida_preserva_o_fio` falha na comparação com `furo/FURO_PARCIAL`. O mutante `desconsidera_batida_do_turno` do anexo morre na asserção seguinte, pela chamada à K9. `app/ponto/services/cartorio.py:1584` · `app/chamados/tests/test_o66_classe_c_memoria.py:176`, `:177` |
-| **d.** Ativo sem demissão vira `concorde` | Injetei o veredito e protestos vazios no controle sem demissão. `test_sem_demissao_mantem_resultado_do_head` falha já no primeiro `furo`. O mutante `data_basta_sem_juiz` do anexo exercita outro caso e morre no controle ativo **com** data. `app/ponto/services/cartorio.py:1584` · `app/chamados/tests/test_o66_classe_c_memoria.py:186`, `:191` |
-| **e.** `supra_juiz.py` volta à base | Reverti em memória a condição visível de `FURO_PRE_ADOCAO`. `test_dia_antes_da_admissao` recebe esse protesto quando a primeira batida cai na admissão. Reversão pelo blob integral c74 [nao verificado]. `app/ponto/supra_juiz.py:348` · `app/chamados/tests/test_o66_classe_c_memoria.py:160`, `:170` |
-
-## 3. O que pode ser retratado
-
-O cron roda `supra_juiz --executar`. O comando chama `classificar_dia` com `falta_batida_exigivel=True` por padrão e usa a classificação para placar e exemplos. A escrita do CSF exige **lavra** `cobranca_indevida`, protesto correspondente e chamado vivo, além das guardas de conversa e regeneração. A transição de `furo` ou `cobrado` para `concorde` fica fora desse seletor. `app/config/crons.py:599` · `app/ponto/supra_juiz.py:222` · `app/ponto/management/commands/supra_juiz.py:223`, `:246`, `:260`, `:275`, `:286` · `app/escala/models.py:1622`
-
-A consequência de escrita vem também pelo **reconciliador da célula**. A lavra pode gerar `EventoCelula`, e `concorde` pode tornar um chamado de turno elegível à retratação por célula absolvida, se não houver marcos pendentes e a porta aceitar o ato. A mudança em `FURO_PRE_ADOCAO` cabe no aval como aplicação da exigibilidade na porta existente. Ela usa `esta_desligado`, lê as marcas atribuídas ao turno e altera o julgamento da ausência de marca. Chamados efetivamente retratados em produção [nao verificado]. `app/ponto/portas/celula.py:1011` · `app/chamados/reconciliador.py:595`, `:1139`, `:1161`, `:1491` · `app/ponto/services/cartorio.py:1360`, `:1409`, `:1544` · `app/docs/PROMPTS.md:3550`, `:3551`
-
-## 4. Escritor único e leitores
-
-**Sim, para o campo `CelulaDia.veredito` da cura.** `CelulaDia.lavrar_veredito(save=False)` delega à porta, que atribui veredito, via e protestos. `carimbar` persiste os campos devolvidos pela lavra junto com a impressão. O par usado durante o julgamento é uma projeção em memória. `app/ponto/services/cartorio.py:1584`, `:1943`, `:1965` · `app/escala/models.py:1832` · `app/ponto/portas/celula.py:1044`, `:1146`, `:1235`
-
-No censo AST de código de produção, procurei acessos ao atributo, `getattr`, campos de consulta ORM e os apelidos pelos quais o valor segue aos consumidores. `app/chamados/juizes.py:1583` · `app/chamados/models.py:4047` · `app/escala/services/leitor_celula.py:424`
-
-- **O66 / `ver`** lê `furo` e `cobrado` gravados e conta os dias sem rota publicada. O comando lavra o contador. `app/chamados/services/furo_sem_canal.py:41`, `:82`, `:105` · `app/chamados/management/commands/lavrar_furo_sem_canal.py:34`
-- **Fábrica, C6 e fio** leem `cel.veredito`, o alias `_cel` ou `celula__veredito`. A premissa e a ressuscitação podem receber `_v_em_curso`. Os demais leitores desse circuito incluem o reconciliador, a consulta em lote, o vigia do fio, emissão de disputa, silêncio de ausência, limbo de folgas, resposta tardia e seleção de perguntas no app. `app/chamados/services/fabrica_da_celula.py:120` · `app/chamados/juizes.py:482`, `:1583`, `:1620` · `app/chamados/models.py:1579`, `:4047` · `app/chamados/reconciliador.py:766`, `:1170` · `app/chamados/services/vigia_fio.py:365` · `app/chamados/services/disputa_emissao.py:786` · `app/chamados/services/silencio_ausencia.py:41` · `app/chamados/services/limbo_folgas.py:195` · `app/chamados/services/resposta_tardia.py:45` · `app/chamados/services/pergunta_no_app.py:94`
-- **Folha e grade** leem `c.veredito` para retenção ou informativo de rescisão, e a grade o expõe como `veredito`. Por essa chave chegam leituras à tarefa e à prévia. A ação DP também consulta a célula, e calendário e decisão humana consultam a lavra e a via. `app/folha/export.py:1339`, `:1426` · `app/folha/portas_retencao.py:82` · `app/folha/previa.py:94` · `app/escala/services/leitor_celula.py:424` · `app/chamados/services/tarefa_do_dia.py:374`, `:786` · `app/colaboradores/services/calendario.py:535` · `app/ponto/services/veredito_celula.py:111`
-- **Retrato, veto, diagnósticos e relatórios** incluem `_lavra` → `_ver/_prot` no supra, o veto de marcos, os leitores de furos, régua e cadastro, e a frota. O relatório de furos lê `status_dia` lavrado e a ata. `app/ponto/management/commands/supra_juiz.py:165`, `:246` · `app/ponto/marcos.py:155` · `app/ponto/services/furos_sem_cobranca.py:61` · `app/ponto/services/furos_vetados.py:64` · `app/escala/regua_defesa.py:691` · `app/escala/services/cadastro_realidade.py:684` · `app/relatorios/dia_da_frota.py:54` · `app/relatorios/furos.py:129`, `:138` · `app/ponto/status_dia.py:287`
-
-## 5. Mão única, competência exportada e dinheiro
-
-**Achado: a proteção da célula exportada depende de o dia continuar enquadrado na dispensa.** A K9 protege a classe C enquanto ela é elegível, inclusive antes do caminho de `forcar`. Usa a competência da própria célula e fecha com TXT vigente ou holerite publicado do colaborador. `GUARDA_COMPETENCIA` é a guarda do recálculo, com 09/2026 cadastrada na cópia. `app/ponto/services/cartorio.py:1415`, `:1420`, `:1487`, `:2160` · `app/folha/export.py:702`, `:722` · `app/ponto/services/fechamento.py:38`, `:700`
-
-**Contraprova em memória além do golden.** Com corte 21, simulei demissão em **20/11**, último dia da competência 11, e volta em **21/11**, primeiro dia da 12. A 11 aberta lavrou `concorde` no dia 20. Em seguida, simulei a 11 entregue e a reativação da porta local, que volta a `ativo`, limpa `data_demissao` e mantém a admissão antiga. O dia 20 voltou a `furo/FURO_SEM_COBRANCA`, O66 `1/1`, com **zero chamadas à K9**. O cartório em lote alcança células passadas. Com `data_admissao=21/11` na mesma fixture, a K9 foi consultada para a **11** e preservou a foto. A entrada sem saída do dia 21 continuou `FURO_PARCIAL` na **12**. A sonda usou a grade e a persistência da fixture em memória. Ocorrência em produção [nao verificado]. `app/ponto/janelas.py:35`, `:71` · `app/colaboradores/services/desligamento.py:255` · `app/ponto/management/commands/processar_cartorio.py:59` · `app/ponto/services/cartorio.py:1412`, `:1478`, `:1943` · `app/chamados/tests/test_o66_classe_c_memoria.py:103`, `:117`, `:129`
-
-**Dinheiro gravado.** A escrita direta examinada é da célula e do seu evento. A mudança da lavra pode mudar o informativo de rescisão ou a retenção lida numa próxima exportação. Delta em `FechamentoMensal`, `DiaPago` ou TXT em produção [nao verificado]. Diff integral c74→c75, incluindo a conferência de `try/except` novos [nao verificado]. `app/ponto/portas/celula.py:1011`, `:1235` · `app/folha/export.py:1330`, `:1351`, `:1426`
-
-Suíte inteira, rechecagem individual de 133670, 148396 e 154650, e condição de pronto **O66 = 0 nas empresas 2/3/4 nas competências 11 e 12** [nao verificado]. `app/manage.py:11` · `app/docs/PROMPTS.md:3550`
-
-## 05/12 22:59 · sessao 56e661049ccb · INVENTARIO-GERADOR · verificador · origem=Code
-
-RESUMO: achado 2 | proximo: testar a recusa de `clt: 66` e exigir o mesmo validador no gerador e no censo | onde: bin/tests/test_grade_fonte_em_dados.py:814
-leis lidas: TRES-RESPOSTAS-0512-2235 item 2 (regra fornecida no pedido, registro em arquivo [nao verificado]), INVENTARIO-GUIA (app/docs/BACKLOG.md:2323), LEI-AKITA 2, 5 e 13 (CLAUDE.md:14, CLAUDE.md:22, CLAUDE.md:39) e cláusula pétrea (CLAUDE.md:239).
-
-### 1. RED-CERTO
-
-O anexo registra **7 falhas de asserção e 0 erros na c15**. Todas chegaram à regra do rótulo. A reexecução independente da c15 fica [nao verificado]. Na cópia c16, passaram os 7 testes e os 122 dos dois módulos de regressão. `app/red_c16_evidencia.txt:89` (anexo), `bin/tests/test_grade_fonte_em_dados.py:733`, `bin/tests/test_grade_publicada.py:947`.
-
-| Teste | Falha na c15 → motivo → veredito | [nao verificado]
-|---|---|
-| Corte com artigo da CLT | Aceitou `corte: CLT art. 66` → artigo tratado como corte cadastrado → **certo**. `bin/tests/test_grade_fonte_em_dados.py:783` |
-| Corte com pendência | Aceitou `corte: pergunta-esc-09-he50` → pendência tratada como corte cadastrado → **certo**. `bin/tests/test_grade_fonte_em_dados.py:788` |
-| Corte sem aval | Aceitou `corte: CORTE-SEM-AVAL` → ID sem registro passou → **certo**. `bin/tests/test_grade_fonte_em_dados.py:794` |
-| `sem lei:` vazio | Recusou o controle válido `sem lei: pergunta-esc-09-he50` → a c15 barrou o formato antes de chegar à entrada vazia → **certo**. `bin/tests/test_grade_fonte_em_dados.py:800` |
-| Pendência sem âncora | Recusou o mesmo controle válido → a c15 barrou o formato antes de chegar à âncora inventada → **certo**. `bin/tests/test_grade_fonte_em_dados.py:806` |
-| CLT sem artigo | Recusou o controle válido `clt: art. 130, 134` → a c15 barrou o formato antes das entradas inválidas → **certo**. `bin/tests/test_grade_fonte_em_dados.py:814` |
-| Lei na publicação | Publicou AUS-08 como `corte: dias corridos de férias da CLT arts. 130 e 134` → o rótulo antigo chegou ao JSON → **certo**. `bin/tests/test_grade_publicada.py:956` |
-
-### 2. Mutantes em memória
-
-| Mutante | Resultado |
-|---|---|
-| **M1** | **Morto** pelos três testes de corte. Eles flagraram a aceitação de artigo, pendência e ID inventado como corte. `bin/tests/test_grade_fonte_em_dados.py:783`, `bin/tests/test_grade_fonte_em_dados.py:788`, `bin/tests/test_grade_fonte_em_dados.py:794` |
-| **M2** | **Morto** pelo teste que flagrou a aceitação de `sem lei:` vazio. `bin/tests/test_grade_fonte_em_dados.py:800` |
-| **M3** | **Morto** pelo teste que flagrou a aceitação de `sem lei: pergunta-sem-registro`. `bin/tests/test_grade_fonte_em_dados.py:806` |
-| **M4** | **Morto** pelo teste que flagrou a aceitação de `clt:` vazio. `bin/tests/test_grade_fonte_em_dados.py:814` |
-| **M5** | **Morto** pelo teste de publicação. AUS-08 saiu como `clt: art. 130`, com perda do art. 134. `bin/gerar_inventario.py:277`, `bin/tests/test_grade_publicada.py:956` |
-| **M6** | **Sobreviveu — achado.** Tornei `art.` opcional e mantive o número obrigatório para exercitar `clt: 66`. O gerador e o censo recusaram essa entrada na c16 e a aceitaram sob M6. Os 122 testes passaram. A variante que aceita `clt:` vazio é a M4. `app/folha/tests/_inventario_bateria.py:17`, `app/folha/tests/_inventario_c3_mutantes.py:119`, `bin/tests/test_grade_fonte_em_dados.py:814` |
-| **M7** | **Sobreviveu — achado.** O gerador usou uma cópia independente da função e do regex idêntico. O censo continuou usando o original. Os 122 testes passaram e o censo conferiu 65 métodos. Uma asserção de identidade entre as funções usadas pelos dois leitores detecta essa duplicação. `app/folha/tests/_inventario_bateria.py:63`, `bin/gerar_inventario.py:255`, `app/folha/tests/_inventario_c3_mutantes.py:119` |
-
-A proteção de escrita da primeira tentativa também bloqueou pipes e `/dev/null`. As contagens acima são das reexecuções com esses canais liberados e a escrita em arquivos bloqueada. `bin/gerar_inventario.py:156`, `bin/tests/test_grade_publicada.py:62`.
-
-### 3. Fonte única
-
-Na c16, gerador e censo chamam o mesmo `erro_do_guia`. Ele confere os IDs e as âncoras cadastradas. Para `clt:`, confere a forma e os números positivos. `app/folha/tests/_inventario_bateria.py:14`, `app/folha/tests/_inventario_bateria.py:53`, `app/folha/tests/_inventario_bateria.py:63`, `bin/gerar_inventario.py:255`, `app/folha/tests/_inventario_c3_mutantes.py:119`.
-
-O `placar_grade.py` lê a Grade. O `relato.sh` chama o gerador e a publicação. O gerador copia `frase` e `lei` das etiquetas e deriva JSON e Markdown dos mesmos casos. Nesse fluxo, a leitura confirmou fonte única, sem regra paralela nos leitores, serviço novo, segunda lista de etiquetas ou texto manual nas linhas da bateria. `bin/placar_grade.py:243`, `bin/relato.sh:175`, `bin/relato.sh:185`, `bin/gerar_inventario.py:274`, `bin/gerar_inventario.py:636`.
-
-### 4. Quatro rótulos
-
-| Caso | Conferência com a referência da cópia |
-|---|---|
-| **AUS-08** | `clt: art. 130, 134` bate com os artigos citados pelo caso. O teste conta 30 dias corridos e verifica que o feriado está dentro do gozo. `app/ponto/tests/test_inventario_ausencia.py:183`, `app/ponto/tests/test_inventario_ausencia.py:194` |
-| **ESC-09** | `clt: art. 66` bate com a referência ao repouso de 11 horas e ao alerta de déficit. `app/ponto/tests/test_inventario_escala.py:351`, `app/ponto/tests/test_inventario_escala.py:354`, `app/docs/FILA.md:23` |
-| **ESC-09-HE50** | `sem lei: pergunta-esc-09-he50` aponta para a âncora que mantém em aberto a rubrica e a competência do lançamento. `app/ponto/tests/test_inventario_escala.py:385`, `app/docs/FILA.md:41` |
-| **CMP-15** | `sem lei: pergunta-cmp-15` aponta para a âncora que mantém em aberto a unidade e a competência do recibo no Domínio. `app/folha/tests/test_inventario_competencia.py:589`, `app/docs/FILA.md:38` |
-
-Conferência independente com o texto oficial da CLT, suíte inteira da aplicação e publicação em produção [nao verificado]. [nao verificado]
-
-### 5. Pétrea
-
-Apliquei o `JUIZ-FECHADA` aos dois selos identificados no anexo. No texto atual, **nenhum dos dois nomeia um dos 12**. O juiz também examina o texto da base. Esse lado da comparação e o conjunto completo de arquivos tocados no diff c15→c16 ficam [nao verificado]. `bin/codex_pergunta.sh:294`, `bin/codex_pergunta.sh:297`, `bin/codex_pergunta.sh:302`, `bin/tests/test_grade_fonte_em_dados.py:783`, `bin/tests/test_grade_publicada.py:947`.
-
-_10807 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10810 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
