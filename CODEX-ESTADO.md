@@ -1,7 +1,292 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 09:29** · publicado em **06/12/2026 09:32** (UTC-3)
+> Ultima resposta processada: **06/12/2026 09:42** · publicado em **06/12/2026 09:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 09:42 · sessao 7119da5476bf · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · construtor · origem=Code
+
+A c8 usa `Turno.data_turno` fornecido pelo pareador e o `hf` dos marcos já carregados. No ensaio em memória, o `hf` exato fechou a presença, e `hf ± 1s` e `hf ± 1µs` ficaram abertos no singular e em lote. [ponto/turnos.py:2325](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/ponto/turnos.py:2325)
+
+Os 54 testes estáticos passaram no recorte sem Django. `derivacoes_de_dia` voltou a **71**, e o registro por sítio ficou sem diferenças. O mutante que restaura `data_local(entrada)` volta a 72 e reintroduz o sítio. [r.md:11](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:11) [nao verificado]
+
+O RED novo cobre a consulta no dia seguinte. Ele falha ao trocar `turno.data_turno` por `hoje` ou ao apagar o bloco de presença, pois a marca solta volta a aparecer como turno aberto. [ponto/tests/test_colabs_em_turno_stored.py:204](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/ponto/tests/test_colabs_em_turno_stored.py:204)
+
+O `r.md` reúne os rótulos `--only`, os mutantes e o bloco `MSG:` com a linha LEI-AKITA. Execução Django com banco e certificação pelo Code e pelo opus [nao verificado]. [r.md:15](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:15)
+
+## 06/12 09:34 · sessao 15c2298afe00 · BECO-FIO-FECHADO-CELULA-ABERTA · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: rodar a mesma sonda nas duas arvores e comparar o veredito por chave CEL | onde: app/docs/PROMPTS.md:3570
+
+- **Fechamento nas duas pernas.** A c81 chama `folha.export.competencia_fechada_para_celula` com a competência do fim de `ponto.janelas.janela_atual` e o ID do colaborador. `fontes=True` devolve `exportacao`, `holerite` ou ambas. O relato registra que esse juiz já havia pousado em 24/10, por isso a sonda procura a mesma API na base. O código exato de `219043aa4` está [nao verificado]. Se a API divergir, a sonda registra `SEM-RESPOSTA` para as células afetadas. `app/ponto/services/cartorio.py:1216` · `app/ponto/janelas.py:72` · `app/folha/export.py:661` · `app/folha/export.py:702` · `app/docs/RELATO.md:10275`
+- **Universo comum.** O recorte cadastral inclui toda `CelulaDia` anterior à admissão, no dia da demissão ou posterior a ela. Situação, batidas e ata ficam como insumos do julgamento. Na c81, a sonda observa a classe que `_fora` devolve ao próprio cartório com a ata da passagem. O mesmo juiz alimenta E1. O hash usa as chaves das células fechadas, inclusive as que tiverem erro de julgamento. `app/colaboradores/models.py:321` · `app/escala/models.py:1846` · `app/escala/services/leitor_celula.py:38` · `app/ponto/services/cartorio.py:1353` · `app/ponto/services/cartorio.py:1481` · `app/ponto/supra_juiz.py:155` · `app/ponto/supra_juiz.py:204`
+- **Veredito.** A entrada pública é `cartorio.julgar_celula`, com `apply_=False` e `forcar=True`. A sonda observa o retorno da porta `veredito_que_a_lavra_escreve`, que incorpora a decisão do admin e o `cobrado` calculado pelo cartório. Quando K9 declara bloqueio, o veredito efetivo é o que a célula já guarda. No ramo sem adesão, o modo de leitura pode devolver apenas o contador. Esse caso sai como `SEM-RESPOSTA`. A medida cobre a passagem de leitura, e o fluxo aplicado pode ter outras passagens após reconciliar ou emitir. `app/ponto/services/cartorio.py:2163` · `app/ponto/services/cartorio.py:1227` · `app/ponto/services/cartorio.py:1371` · `app/ponto/services/cartorio.py:1601` · `app/ponto/services/cartorio.py:1631` · `app/ponto/portas/celula.py:1070` · `app/ponto/services/cartorio.py:1083` · `app/ponto/services/cartorio.py:1091`
+- **Conferência do A/B.** Use o mesmo `md5` de `lavra_de_prod=OK` no terminal e confira o mesmo `universo_sha256`, `TOTAL` e contagens nas duas pernas. Nas linhas `CEL`, a chave está nos campos 2 a 5 e a troca de veredito está no campo 6. O relógio do juiz foi fixado no instante do aval para as duas pernas. O wrapper inicializa Django em `juliani`, importa a lavra na sombra antes da sonda e grava o `.out`. A transação `READ ONLY` cobre a sonda. Execução em sombra, lista de produção e DINHEIRO 1 estão [nao verificado]. `bin/sombra.sh:136` · `bin/sombra.sh:182` · `bin/sombra.sh:615` · `app/chamados/management/commands/medir_ramo_slot_celula.py:264` · `app/docs/PROMPTS.md:3570`
+
+```python
+# lista_fechadas.py — TRES-DA-MANHA-0612-0905, item 3 (app/docs/PROMPTS.md:3570).
+# Entrada: tenant_command shell --schema=juliani, via bin/sombra.sh:615.
+# O wrapper emite lavra_de_prod=OK antes do processo da sonda (bin/sombra.sh:164).
+import io
+import json
+import logging
+import sys
+from collections import Counter
+from contextlib import redirect_stderr, redirect_stdout
+from datetime import datetime
+from functools import lru_cache
+from hashlib import sha256
+from inspect import signature
+from unittest.mock import patch
+
+from django.conf import settings
+from django.db import connection, transaction
+from django.db.models import F, Q
+from freezegun import freeze_time
+
+AGORA = datetime.fromisoformat("2026-12-06T09:05:00-03:00")
+OPCOES = dict(agora=AGORA, apply_=False, forcar=True)
+FONTES_K9 = ("exportacao", "holerite")
+BLOQUEIO_K9 = "lavras_o66_bloqueadas_competencia_fechada"
+
+
+class FimLeitura(Exception):
+    pass
+
+
+def json_estavel(valor):
+    return json.dumps(valor, sort_keys=True, separators=(",", ":"))
+
+
+def aceita(funcao, *args, **kwargs):
+    if not callable(funcao):
+        return False
+    try:
+        signature(funcao).bind(*args, **kwargs)
+    except (TypeError, ValueError):
+        return False
+    return True
+
+
+def consultar(funcao, *args, **kwargs):
+    """Isola a falha SQL e conserva na saída só o tipo do erro."""
+    tipos = set()
+    saida, avisos = io.StringIO(), io.StringIO()
+
+    def registrar(_logger, registro):
+        if registro.exc_info and registro.exc_info[0] is not None:
+            tipos.add(registro.exc_info[0].__name__)
+        elif registro.levelno >= logging.ERROR:
+            tipos.add("ErroRegistrado")
+
+    resultado = None
+    try:
+        with transaction.atomic(), patch.object(logging.Logger, "callHandlers", registrar):
+            with redirect_stdout(saida), redirect_stderr(avisos):
+                resultado = funcao(*args, **kwargs)
+    except Exception as exc:
+        tipos.add(type(exc).__name__)
+    if saida.getvalue() or avisos.getvalue():
+        tipos.add("SaidaInterna")
+    return resultado, sorted(tipos)
+
+
+def observar_julgamento(julgar, cel, corpo, porta, fora, tipo_classe):
+    # Observação de retorno do juiz real, como em
+    # app/chamados/tests/test_cortes_f2_f9_m18.py:55.
+    par = codigo_vinculo = None
+    classe = "-"
+
+    def observar(frame, evento, retorno):
+        nonlocal par, codigo_vinculo, classe
+        if evento != "return" or frame.f_back is None or frame.f_back.f_code is not corpo:
+            return
+        if frame.f_code is porta:
+            par = retorno
+        elif fora is not None and frame.f_code is fora and callable(retorno):
+            codigo_vinculo = retorno.__code__
+        elif frame.f_code is codigo_vinculo and isinstance(retorno, tipo_classe):
+            classe = retorno.value
+
+    anterior = sys.getprofile()
+    sys.setprofile(observar)
+    try:
+        out = julgar(cel.colaborador, cel.data, **OPCOES)
+    finally:
+        sys.setprofile(anterior)
+
+    if out is None:
+        return "-", "-", classe, "cartorio_sem_retorno"
+    if out.get(BLOQUEIO_K9):
+        return cel.veredito or "sem_veredito", "K9_FECHADA", classe, None
+    if par is None:
+        motivo = "sem_adesao_sem_veredito_em_leitura" if out.get("nunca_bateu") else "sem_par_de_lavra"
+        return "-", "-", classe, motivo
+
+    veredito, via = par
+    codigos = (out.get("cods") or {}).get(cel.data, ())
+    motivo = "ADMIN" if via == "admin" else "+".join(sorted(set(codigos))) or "SEM_PROTESTO"
+    return veredito or "sem_veredito", motivo, classe, None
+
+
+def medir(banco, schema):
+    from chamados.models import ChamadoColaborador
+    from escala.models import CelulaDia
+    from escala.services import leitor_celula
+    from folha import export
+    from ponto import janelas
+    from ponto.portas import celula as porta_celula
+    from ponto.services import cartorio
+
+    def contagens():
+        return {
+            "CelulaDia": CelulaDia.objects.count(),
+            "ata": CelulaDia.objects.filter(ata__isnull=False).exclude(ata=None).count(),
+            "chamado": ChamadoColaborador.objects.count(),
+        }
+
+    janela = getattr(janelas, "janela_atual", None)
+    fecha = getattr(export, "competencia_fechada_para_celula", None)
+    julgar = getattr(cartorio, "julgar_celula", None)
+    corpo = getattr(getattr(cartorio, "_julgar_colab_corpo", None), "__code__", None)
+    porta = getattr(getattr(porta_celula, "veredito_que_a_lavra_escreve", None), "__code__", None)
+    classe_tipo = getattr(leitor_celula, "ClasseVinculo", None)
+    fora = getattr(getattr(leitor_celula, "_fora", None), "__code__", None) if classe_tipo else None
+
+    tem_janela = aceita(janela, AGORA.date(), None)
+    tem_fecha = aceita(fecha, 1, 11, 2026, colaborador_id=1, fontes=True)
+    tem_julgar = aceita(julgar, None, AGORA.date(), **OPCOES) and corpo is not None
+    arvore = "obra" if fora is not None else "base"
+    print(
+        f"API {arvore}: "
+        f"{'ponto.janelas.janela_atual' if tem_janela else 'janela_indisponivel'} "
+        f"{'folha.export.competencia_fechada_para_celula(fontes=True)' if tem_fecha else 'fechamento_indisponivel'} "
+        f"{'cartorio.julgar_celula(apply_=False,forcar=True)' if tem_julgar else 'cartorio_indisponivel'} "
+        f"{'porta.veredito_que_a_lavra_escreve' if porta else 'par_de_lavra_indisponivel'} "
+        f"{'leitor_celula._fora' if fora else 'classe_indisponivel'}"
+    )
+    print(f"SONDA banco={banco} schema={schema} agora={AGORA.isoformat()}")
+    antes = contagens()
+    print("CONTAGENS antes=" + json_estavel(antes))
+
+    @lru_cache(maxsize=None)
+    def janela_lida(dia, empresa):
+        return consultar(janela, dia, empresa)
+
+    @lru_cache(maxsize=None)
+    def fontes_lidas(empresa_id, mes, ano, colaborador_id):
+        return consultar(fecha, empresa_id, mes, ano, colaborador_id=colaborador_id, fontes=True)
+
+    candidatos = (
+        CelulaDia.objects.filter(
+            Q(data__lt=F("colaborador__data_admissao"))
+            | Q(data__gte=F("colaborador__data_demissao"))
+        )
+        .select_related("colaborador__empresa")
+        .defer("dna", "ata")
+        .order_by("colaborador__empresa_id", "colaborador_id", "data")
+    )
+    fechado, pendencias = [], []
+    cadastro = abertas = 0
+    for cel in candidatos.iterator(chunk_size=1000):
+        cadastro += 1
+        col = cel.colaborador
+        comp = "-"
+        erros = []
+        falta = None
+        if not tem_janela:
+            falta = "janela_indisponivel"
+        else:
+            janela_do_dia, erros = janela_lida(cel.data, col.empresa)
+            if not erros:
+                fim = janela_do_dia[1]
+                comp = f"{fim.year:04d}-{fim.month:02d}"
+
+        chave = (col.empresa_id, comp, col.pk, cel.data.isoformat())
+        if not erros and falta is None:
+            if not tem_fecha:
+                falta = "juiz_fechamento_indisponivel"
+            else:
+                fontes, erros = fontes_lidas(col.empresa_id, fim.month, fim.year, col.pk)
+                if not erros:
+                    if not isinstance(fontes, (list, tuple)) or any(f not in FONTES_K9 for f in fontes):
+                        falta = "retorno_fontes_incompativel"
+                    elif fontes:
+                        fechado.append((chave, cel, "+".join(sorted(set(fontes)))))
+                        continue
+                    else:
+                        abertas += 1
+                        continue
+        pendencias.append((chave, falta, erros))
+
+    n_erros = n_sem_resposta = 0
+    for chave, falta, erros in sorted(pendencias):
+        if erros:
+            n_erros += 1
+            print("ERRO", *chave, "+".join(erros))
+        else:
+            n_sem_resposta += 1
+            print("SEM-RESPOSTA", falta, *chave)
+
+    por_comp, erros_comp, sem_comp = Counter(), Counter(), Counter()
+    universo_hash = sha256()
+    for chave, cel, fonte in sorted(fechado, key=lambda item: item[0]):
+        comp = chave[1]
+        por_comp[comp] += 1
+        universo_hash.update((" ".join(map(str, chave)) + "\n").encode("ascii"))
+        if tem_julgar:
+            resposta, erros = consultar(observar_julgamento, julgar, cel, corpo, porta, fora, classe_tipo)
+        else:
+            resposta, erros = ("-", "-", "-", "cartorio_indisponivel"), []
+
+        if erros:
+            n_erros += 1
+            erros_comp[comp] += 1
+            print("CEL", *chave, "-", "ERRO", "-", fonte)
+            print("ERRO", *chave, "+".join(erros))
+            continue
+        veredito, motivo, classe, falta = resposta
+        print("CEL", *chave, veredito, motivo if falta is None else "SEM_RESPOSTA", classe, fonte)
+        if falta is not None:
+            n_sem_resposta += 1
+            sem_comp[comp] += 1
+            print("SEM-RESPOSTA", falta, *chave)
+
+    for comp in sorted(por_comp):
+        ano, mes = map(int, comp.split("-"))
+        print("JSONDUMP " + json_estavel({
+            "banco": banco, "schema": schema, "ano": ano, "mes": mes,
+            "universo": por_comp[comp], "erros": erros_comp[comp],
+            "sem_resposta": sem_comp[comp],
+        }))
+    depois = contagens()
+    print("CONTAGENS depois=" + json_estavel(depois))
+    if antes != depois:
+        raise RuntimeError("contagens divergentes")
+    print(
+        f"COBERTURA cadastro={cadastro} abertas={abertas} "
+        f"fechamento_indeterminado={len(pendencias)} erros={n_erros} "
+        f"sem_resposta={n_sem_resposta} universo_sha256={universo_hash.hexdigest()}"
+    )
+    print(f"TOTAL universo={len(fechado)} por_comp={json_estavel(dict(por_comp))}")
+
+
+try:
+    with transaction.atomic(durable=True):
+        with connection.cursor() as cursor:
+            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+            cursor.execute("SELECT current_database(), current_schema()")
+            banco, schema = cursor.fetchone()
+        if (banco, schema, settings.SETTINGS_MODULE) != ("sombra", "juliani", "config.settings.sombra"):
+            raise RuntimeError("alvo da sonda divergente")
+        with freeze_time(AGORA):
+            medir(banco, schema)
+        raise FimLeitura
+except FimLeitura:
+    print("FIM-DA-SONDA")
+except Exception as exc:
+    print("ERRO SONDA", type(exc).__name__)
+    raise SystemExit(1) from None
+```
 
 ## 06/12 09:29 · sessao 8524b79a77c1 · UI-RESCISAO · construtor · origem=Code
 
@@ -359,37 +644,4 @@ No c36, chegar à asserção de `motivo` implica que o POST retornou `204`, a au
 
 O RED determinístico entrega ao driver um erro de interceptação de recurso acessório cancelado do documento anterior, deixa a reação da promessa rodar, e só então entrega a medição pronta do documento esperado. O erro e a medição precisam chegar em entregas separadas do pipe, pois o laço processa todos os quadros de uma entrega antes da reação de `.catch`. O driver atual encerra com a medição antiga. A cura trata o erro na interceptação cancelada e conserva as validações para o GET de documento e recursos indispensáveis à medição. O ID efetivo do c36 permanece [nao verificado]. `app/core/tests/smoke_feriado_chromium.js:34`, `app/core/tests/smoke_feriado_chromium.js:43`, `app/core/tests/smoke_feriado_chromium.js:54`, `app/core/tests/smoke_feriado_chromium.js:62`, `app/core/tests/smoke_feriado_chromium.js:83`, `app/core/tests/smoke_feriado_chromium.js:113`, `app/templates/ponto/ausencias.html:272`.
 
-## 06/12 07:32 · sessao 5e0d92c80b41 · E4B-SCA-25-COBRANCA-INDEVIDA · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: obter o diff exato d7b42e7ce..52455a2b9 | onde: app/core/tests/smoke_feriado_chromium.js:58
-
-**Veredito.** O c36 falhou no driver CDP, antes das asserções sobre a lista recarregada. O driver tem uma corrida entre a medição final e o erro de qualquer interceptação pendente. Qual requisição perdeu o ID no c36 e se o diff da obra expôs essa corrida ficam [nao verificado]. `app/core/tests/smoke_feriado_chromium.js:34`, `app/core/tests/smoke_feriado_chromium.js:48`, `app/core/tests/smoke_feriado_chromium.js:54`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:165`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:184`.
-
-### 1. De onde vem `Invalid InterceptionId.`
-
-- `Fetch.enable` pausa todas as requisições no estágio `Request`. Para cada `Fetch.requestPaused`, o driver envia `Fetch.fulfillRequest` para um GET da origem virtual ou `Fetch.failRequest` nos demais casos. O erro indica que o Chromium rejeitou o `requestId` enviado. O driver tem uma operação por evento e nenhum `continueRequest`. Duas pausas com IDs distintos são tratadas separadamente. Cancelamento na navegação ou uma segunda operação sobre o mesmo ID são hipóteses para o c36 [nao verificado]. `app/core/tests/smoke_feriado_chromium.js:58`, `app/core/tests/smoke_feriado_chromium.js:78`, `app/core/tests/smoke_feriado_chromium.js:108`.
-- O driver copia `mensagem.error.message` para `motivo` e conserva a última medição. **“Aguardando o GET após o clique” é o rótulo da página antiga.** A URL esperada já havia sido posta no histórico antes do clique. O driver marca `recargaSolicitada` ao ver a pausa do GET de documento, antes de o Chromium aceitar o `fulfillRequest`. A etapa e a URL do anexo, portanto, deixam em aberto se o GET chegou a ser interceptado [nao verificado]. `app/core/tests/test_smoke_clique_ausencia_efeito.py:35`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:66`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:83`, `app/core/tests/smoke_feriado_chromium.js:34`, `app/core/tests/smoke_feriado_chromium.js:48`, `app/core/tests/smoke_feriado_chromium.js:83`.
-
-### 2. O caminho do clique na cópia
-
-- **Requisições.** O formulário chama `salvarAusencia`, que cancela o submit nativo e faz um POST com `HX-Request: true`. A view retorna `204` com `HX-Trigger: showToast`. O JS lê o toast e chama `location.reload()` uma vez, na mesma URL. No fluxo do smoke com `efeito=abona`, o painel só faria outro GET se a linha ainda estivesse na lista recarregada. `app/templates/ponto/partials/painel_ausencia.html:148`, `app/ponto/views.py:2999`, `app/core/respostas.py:159`, `app/templates/ponto/ausencias.html:204`, `app/templates/ponto/ausencias.html:246`, `app/templates/ponto/ausencias.html:261`.
-- **Save e tempo.** A view chama `editar_ausencia_registro`, que salva e invalida a projeção da folha. O `post_save` chama o cartório e registra o consumidor de chamados via `on_commit`. Para a ausência já `aprovada` da fixture, o rejulgamento por tipo retorna antes de `mudar_estado`. `_decidir_no_ato` pertence à porta `decidir`, fora desse clique. Mesmo que o save tivesse ficado mais lento, o POST Django e a renderização pós-save já terminaram quando o Chromium inicia. No clique, a sonda fornece o `204` em memória. `app/ponto/views.py:2978`, `app/ponto/services/ausencia.py:658`, `app/ponto/services/ausencia.py:680`, `app/ponto/services/ausencia.py:912`, `app/ponto/services/ausencia.py:1078`, `app/ponto/signals.py:170`, `app/ponto/signals.py:277`, `app/ponto/signals.py:302`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:67`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:138`.
-- **HTML esperado.** O GET aplica os filtros de status e efeito à lista e calcula os contadores. O smoke espera linha ausente, chips `[0, 1, 0]`, zero aprovadas, chip `Abona` ativo, mensagem de lista vazia e painel fechado. O c36 parou na asserção de `motivo`, antes de verificar esse HTML. `app/ponto/views.py:2314`, `app/templates/ponto/ausencias.html:187`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:168`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:184`.
-
-### 3. O que falta para atribuir a causa
-
-A cópia foi entregue sem `.git` e o comando retornou `Not a git repository`. Assim, mudanças do diff na ordem ou no número de requisições, no trabalho do save ou no HTML ficam [nao verificado].
-
-A corrida está em `app/core/tests/smoke_feriado_chromium.js:54`: a medição pronta e o erro de qualquer `Fetch.requestPaused` disputam o mesmo `fim`, consumido uma vez. Para fechar a causa do c36, falta o diff exato e uma sequência CDP da falha que ligue `sessionId`, `requestId`, URL, tipo de recurso, comando e erro à navegação. Isso distinguiria o GET da lista de um recurso cancelado e de uma segunda operação sobre o mesmo ID. A linha de origem a corrigir fica [nao verificado]. `app/core/tests/smoke_feriado_chromium.js:54`, `app/core/tests/smoke_feriado_chromium.js:70`, `app/core/tests/smoke_feriado_chromium.js:113`.
-
-Conteúdo do `r.md` entregue nesta resposta, conforme a regra de somente leitura.
-
-## 06/12 07:20 · sessao 42e5287b9654 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-Removi `snapshot_guarda_competencia.py`. A busca em `app/` e `bin/` encontrou duas referências restantes, a entrada de `FORA_DE_PIPELINE` reservada ao opus e o registro da remoção em `r.md`. Nenhum teste citava os termos pesquisados. [app/config/crons.py:771](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/config/crons.py:771) · [app/r.md:5](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:5) [nao verificado]
-
-Para a **09/2026**, `carimbo_gravado` recebe `--empresa`, `--mes` e `--ano`. Com `config.settings.sombra` e o tenant `juliani`, consulta o banco `sombra` e grava o JSON em `logs/carimbo_gravado/`. A PRE fornece os valores anteriores no universo do carimbo para o item **(a)**. A POS compara esses valores campo a campo com a última foto para o item **(b)**. A interface cobre captura e comparação, com restauração e emissão de hash PRE fora desse escopo. Os comandos exatos estão em `r.md`. Execução na sombra e resultado PRE × POS [nao verificado]. [app/r.md:13](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:13) · [app/r.md:21](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:21)
-
-A checagem estática de ausência passou na c37 e falhou na base e no mutante. O mutante repõe em memória o arquivo original no mesmo caminho, fazendo a checagem encontrar o comando duplicado. Suite, RED de certificação e laudo final [nao verificado]. [app/r.md:47](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:47) [nao verificado]
-
-_10885 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10887 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
