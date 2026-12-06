@@ -1,7 +1,86 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 22:26** · publicado em **05/12/2026 22:30** (UTC-3)
+> Ultima resposta processada: **05/12/2026 22:37** · publicado em **05/12/2026 22:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 22:37 · sessao 52998c9b9988 · RAZAO-DA-SOBRA · sonda · origem=Code
+
+RESUMO: bloqueia 2 | proximo: recuperar a foto de 11:22 por campo e a trilha de 11:30–11:35 | onde: app/docs/RELATO.md:254  
+leis lidas: L-092 `app/docs/LEIS.md:125`, L-113 e recorte da GUARDA `app/docs/LEIS.md:155-156`, DINHEIRO 2 `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-39`
+
+**Veredito — CARIMBO | REGEN | FURO: [nao verificado].** A troca de hash está registrada. Faltam os valores anteriores de 612 e 935 e a trilha que identifica a escrita. `app/docs/RELATO.md:254` `app/ponto/portas/regen_exportada.py:193-218`
+
+### 1. O que mudou
+
+Na empresa 2, competência 09/2026, o hash passou de `074370a06688` às 11:22 para `48a90fc29725` às 20:43 de 04/12. A cópia referencia `prova09_c22_antes`, e as reversões documentadas naquele trecho cobrem 10, 11 e 12. As pastas `logs/RAMO2-HERANCA-VAO/` e `logs/RAZAO-DA-SOBRA/` estão ausentes na cópia examinada. O snapshot de 09 por colaborador, anterior a 11:30, fica **[nao verificado]**. O relato de `+0,17 h` para 935 pertence ao `apply11`, da competência 11. `app/docs/RELATO.md:254` `app/docs/RELATO.md:20036` `app/docs/RELATO.md:20070-20072` `app/docs/RELATO.md:1235-1246`
+
+O hash é da empresa inteira. Inclui `colaborador_id`, `status`, horas, minutos, DSR, `previsto_em`, `derivado_em` e os JSONs do espelho. `atualizado_em` fica fora. Os toques de 935 às 11:30:39 e de 612 às 11:35:00 aparecem na sonda fornecida. Sozinhos, eles não explicam a troca de hash nem identificam o campo que mudou. `app/ponto/management/commands/lavrar_dias_pagos.py:54-78` `app/ponto/models.py:401-482`
+
+### 2. Quem podia escrever e quem escreveu
+
+| Caminho na cópia | O que grava |
+|---|---|
+| `recalcular_fechamento_mes` | É o escritor declarado dos valores mensais. Grava horas, minutos, dias, DSR, motivos e causa do espelho. Usa `save()` para aberto e `update()` para os demais, com `derivado_em=now()` nos dois. O recálculo por evento chama esse mesmo serviço. `app/core/portas.py:503` `app/ponto/services/fechamento.py:1298-1351` `app/ponto/services/fechamento.py:2051-2068` |
+| `invalidar_previsto` e `invalidar_fechamento` | São dois caminhos compatíveis com o estado da sonda. Cada um exige seu carimbo anterior preenchido, zera esse carimbo e atualiza `atualizado_em`, sem consultar a GUARDA. O primeiro vem do `post_save` de vínculo de escala e alcança todas as competências do colaborador. O segundo recorta as competências do fato. A execução para 612 ou 935 é **[nao verificado]**. `app/escala/signals.py:137-146` `app/ponto/services/fechamento.py:1835-1841` `app/ponto/services/fechamento.py:1874-1887` |
+| Aprovar, reabrir e restaurar | As rotinas de aprovação e reabertura escrevem `status` e dados de aprovação, com `observacao` opcional na aprovação em lote. A aprovação individual faz `save()` inteiro. `restaurar_fechamento` aceita campos do snapshot, mas recusa 09/2026 pela presença na GUARDA. `app/ponto/services/fechamento.py:1505-1537` `app/ponto/services/fechamento.py:1557-1582` |
+| Escritas diretas fora do serviço | Os dois restores legados em `bin/` fazem `save(update_fields=...)` direto. Ambos usam snapshots destinados a 10/2026. Qualquer execução deles no incidente é **[nao verificado]**. `bin/restore_o263_comp10.py:23-53` `bin/restore_relavratura_10_2026.py:31-35` `bin/restore_relavratura_10_2026.py:66-84` |
+
+**REGEN.** O chamador encontrado na aplicação é o passivo validado. A porta exige um colaborador, ator staff e motivo. Ela registra `regen_em_exportada` com hash e campos antes/depois, e registra também no log da aplicação. Seu hash é por colaborador e exclui `previsto_em` e `derivado_em`. Nesta cópia, a porta delega ao recálculo comum apenas com `motivo_exportada`, que não libera a GUARDA. Com TXT vigente da empresa 2 no instante do ato, o recálculo da 09 é barrado mesmo por esse caminho. A vigência naquele instante e uma execução da porta para os dois IDs são **[nao verificado]**. `app/chamados/services/passivo_validado.py:479-506` `app/ponto/portas/regen_exportada.py:35-38` `app/ponto/portas/regen_exportada.py:109-122` `app/ponto/portas/regen_exportada.py:174-218` `app/ponto/services/fechamento.py:1031-1039` `app/ponto/services/fechamento.py:1470-1486` `app/folha/export.py:661-679`
+
+**11:30 e 11:35.** A sonda informa 224 linhas de `LogAuditoria` entre 11h e 12h e exibe 40 pares de ação/modelo. Nesses 40 não aparece `FechamentoMensal`, `regen_em_exportada` nem `recalculo_barrado_guarda`. A gravação da auditoria pode falhar sem derrubar o ato. O cron declarado tem rotinas recorrentes nesses minutos, mas `recalcular_fechamento` é explicitamente avulso. O `pre_fechamento` das 05:25 grava pauta, e o elo `recusar_ponta_pequena` roda como vigia. A execução efetiva dos crons, o escritor e a passagem por REGEN ou por outro caminho ficam **[nao verificado]**. Para fechar a autoria, faltam as linhas de auditoria filtradas por competência e colaborador, com antes/depois, e os logs de execução do horário. `app/core/auditoria.py:17-27` `app/core/observ.py:94-102` `app/config/crons.py:362-406` `app/config/crons.py:1174-1181` `app/config/crons.py:1612-1617` `app/folha/management/commands/pre_fechamento.py:7-14` `app/docs/CRONS.md:7-11` `app/docs/CRONS.md:19-49`
+
+### Anexo — saída raspada da sonda fornecida
+
+`sonda_autopsia09.py [ef8f252f47468d26]`, leitura, cpuset 4–7. A saída fornecida mostra 463 fechamentos. Na faixa de 11h a 12h, `atualizado_em` selecionou 2 (`612`, `935`), `previsto_em` selecionou 0 e `derivado_em` selecionou 0. Execução independente **[nao verificado]**. A tabela transcreve o estado posterior e usa `?` para **[nao verificado]** no anterior. Os nomes dos campos seguem `app/ponto/models.py:401-482`.
+
+| Campo | 612 antes | 612 depois | 935 antes | 935 depois |
+|---|---:|---:|---:|---:|
+| `status` | ? | `aberto` | ? | `aprovado` |
+| `horas_trabalhadas` | ? | 105.00 | ? | 87.17 |
+| `horas_noturnas` | ? | 86.83 | ? | 62.94 |
+| `horas_extras` | ? | 0.00 | ? | 0.00 |
+| `horas_extras_50` | ? | 0.00 | ? | 0.00 |
+| `horas_extras_50_noturna` | ? | 0.00 | ? | 0.00 |
+| `horas_extras_100` | ? | 0.00 | ? | 0.00 |
+| `horas_extras_100_feriado` | ? | 0.00 | ? | 0.00 |
+| `horas_extras_100_noturna` | ? | 0.00 | ? | 0.00 |
+| `horas_folga_trabalhada` | ? | 0.00 | ? | 0.00 |
+| `horas_atraso` | ? | 0.93 | ? | 0.00 |
+| `horas_saida_antecipada` | ? | 0.00 | ? | 0.00 |
+| `horas_falta` | ? | 0.00 | ? | 0.00 |
+| `horas_intra_indenizada` | ? | 1.43 | ? | 0.00 |
+| `turnos_abertos` | ? | 1 | ? | 0 |
+| `minutos_previstos` | ? | 10560 | ? | 5040 |
+| `dias_incertos` | ? | 0 | ? | 0 |
+| `minutos_abonados` | ? | 1980 | ? | 0 |
+| `minutos_realizados` | ? | 6763 | ? | 4623 |
+| `dias_previstos` | ? | 18 | ? | 7 |
+| `motivos_espelho` | ? | `['espelho_furo']` | ? | `[]` |
+| `causa_espelho` | ? | `falta_real`, `dias_furo=4`, `dias_previstos=13`, evidência `4 de 13 dia(s) previsto(s) sem batida` | ? | `sem_furo`, `dias_furo=0`, `dias_previstos=7`, evidência `nenhuma celula missing` |
+| `previsto_em` | ? | `None` | ? | `None` |
+| `derivado_em` | ? | `None` | ? | `None` |
+| `semanas_dsr_ok` | ? | 3 | ? | 2 |
+| `semanas_dsr_perdido` | ? | 2 | ? | 0 |
+| `horas_reflexo_dsr` | ? | 0.0 | ? | 0.0 |
+| `saldo_banco_horas` | ? | 0.0 | ? | 0.0 |
+| `inconsistencias` | ? | 2 | ? | 2 |
+| `observacao` | ? | vazia | ? | vazia |
+| `aprovado_em` | ? | `None` | ? | `2026-09-28T16:54:17.667406-03:00` |
+| `criado_em` | ? | `2026-09-20T18:11:59.588671-03:00` | ? | `2026-09-20T18:11:56.351742-03:00` |
+| `atualizado_em` | ? | `2026-12-04T11:35:00.816147-03:00` | ? | `2026-12-04T11:30:39.398358-03:00` |
+
+**Auditoria exibida na sonda, agrupada por ação/modelo.** Recorte de 40 dos 224 registros informados. A íntegra da janela e o vínculo dos eventos com 612 ou 935 ficam **[nao verificado]**. O modelo de auditoria guarda ação, objeto, antes/depois e horário. `app/core/models.py:285-307`
+
+| Ação | Modelo | Ocorrências exibidas |
+|---|---|---:|
+| `anexar_foto_batida` | `Batida` | 10 |
+| `veredito_celula` | `CelulaDia` | 8 |
+| `pergunta_emitida` | `PerguntaDisputa` | 7 |
+| `nascimento_chamado` | `ChamadoColaborador` | 5 |
+| `estado_chamado` | `ChamadoColaborador` | 4 |
+| `urgencia_escalada` | `ChamadoColaborador` | 3 |
+| `carimbo_desfeito_por_lastro` | `PerguntaDisputa` | 2 |
+| `recusar_ponta_pequena` | `DecisaoHE` | 1 |
 
 ## 05/12 22:26 · sessao 5faac8938f16 · RAZAO-DA-SOBRA · sonda · origem=Code
 
@@ -498,13 +577,4 @@ Os alvos acima ficam fora da pétrea e de `crons.py` e `models/`. `CLAUDE.md:239
 
 Os REDs diretamente correspondentes são `chamados.tests.test_e4c_b2_cerca_retratar`, `ponto.tests.test_fechar3_troca_escala_gate.TrocaDeEscalaNaoPrendeOChamadoTest` e `ponto.tests.test_o_outbox_celula.CobrancaIndevida36424Test`. Os arquivos de cura imediata ficam fora da pétrea, de `crons.py` e de `models/`, conforme `bin/codex_pergunta.sh:275-303,895`.
 
-## 05/12 21:05 · sessao 66b698079419 · - · - · origem=Ronald (tmux)
-
-- **8 TypeErrors, obra.** A base chamava `pode_executar_csf(ch)`. O HEAD exige célula, instante e janelas, e usa `motivo_dia_encerrado` com `None` para turno encerrado. Só os dois testes ainda passam `turno_encerrado`. Migrar ambos para `motivo_dia_encerrado=lambda d: None`, preservando os sete casos do executor e a comparação com a retratação para pai e destino. `d7b42e7ce:app/ponto/supra_juiz.py:579`, `app/ponto/supra_juiz.py:622`, `app/ponto/supra_juiz.py:723`, `app/ponto/tests/test_supra_juiz_executor.py:63`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:339`.
-- **1 ImportError, obra.** `julgar_colab` ganhou o import de uma função que já existia na base. O teste sem banco substitui o módulo por um dublê que só expõe `classificar_dia`. Completar o dublê mantendo a exceção deliberada do corpo e a asserção de restauração do colaborador. `d7b42e7ce:app/ponto/supra_juiz.py:561`, `d7b42e7ce:app/ponto/services/cartorio.py:990`, `app/ponto/services/cartorio.py:985`, `app/chamados/tests/test_e4b_c4_tranca_memoria.py:134`.
-- **1 SimpleNamespace, obra.** A base fechava diretamente. O HEAD lê a conversa em lote antes do fecho, e o dublê de ordenação ficou sem `colaborador_id`. Isolar `ponto.supra_juiz.perguntas_que_seguram_csf` no teste, devolvendo `[]`, e exigir a segunda passada com as duas datas esperadas em ordem. `d7b42e7ce:app/ponto/services/cartorio.py:1035`, `app/ponto/services/cartorio.py:1027`, `app/ponto/supra_juiz.py:713`, `app/chamados/tests/test_o261e_f1_codex_v5.py:170`, `app/chamados/tests/test_o261e_f1_codex_v5.py:179`.
-- **15 erros UTC e 1 falha Ruff, obra.** A base usava `datetime.timezone.utc`. O novo import Django local em `handle` o sombreia e explica `F401/F811`; o `lambda` introduzido no laço explica `B023`. No comando, dar nome distinto ao timezone Django usado para `.now()` e vincular `ch.colaborador_id` na criação do callback. `d7b42e7ce:app/chamados/management/commands/reconciliar_chamados.py:31`, `d7b42e7ce:app/chamados/management/commands/reconciliar_chamados.py:117`, `app/chamados/management/commands/reconciliar_chamados.py:48`, `app/chamados/management/commands/reconciliar_chamados.py:78`, `app/chamados/management/commands/reconciliar_chamados.py:90`, `app/chamados/management/commands/reconciliar_chamados.py:131`.
-
-As curas acima ficam em testes ou no comando de gerenciamento, fora da pétrea, de `crons.py` e de `models/`. A volta de documentação tem uma restrição separada para o papel Codex construtor, pois o wrapper também veda caminhos fora de `app/` e `bin/`. `CLAUDE.md:226`, `CLAUDE.md:239`, `bin/codex_pergunta.sh:293`, `bin/codex_pergunta.sh:895`.
-
-_10778 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10779 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
