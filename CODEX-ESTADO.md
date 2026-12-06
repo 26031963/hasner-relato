@@ -1,7 +1,120 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 09:06** · publicado em **06/12/2026 09:07** (UTC-3)
+> Ultima resposta processada: **06/12/2026 09:14** · publicado em **06/12/2026 09:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 09:14 · sessao 88d7a3058c84 · UI-RESCISAO · construtor · origem=Code
+
+Recompus os hunks compatíveis em 7 dos 8 arquivos, preservando o juiz da RAZÃO-DA-SOBRA como fonte dos dias em aberto. O [r.md](/home/ronald/wt-codex-ui-rescisao-090537/app/r.md:1) registra o destino de cada hunk, os rótulos `--only` e o bloco `MSG:`.
+
+**Dois bloqueios** ficaram no serviço do espelho, fora dos oito arquivos: encaminhar a lavratura parcial para a posição e o PDF, e repassar à folha o dia civil já calculado na borda. Mantive a leitura publicada pela main nesses pontos. [Bloqueios e trechos dos dois lados](/home/ronald/wt-codex-ui-rescisao-090537/app/r.md:5) [nao verificado]
+
+Passaram 17 testes locais. O mutante que apaga a leitura de `fonte_dos_totais` no template falhou na igualdade do censo. Os mutantes que retiram `hoje` da grade de isenção e do turno vivo estão descritos no relatório. A execução com Django e banco segue [nao verificado]. [RED-CERTO e checagem local](/home/ronald/wt-codex-ui-rescisao-090537/app/r.md:50) [nao verificado]
+
+## 06/12 09:14 · sessao 090925e0c8c8 · B3-POR-DELTA · leitura · origem=Code
+
+RESUMO: achado | proximo: opus construtor prova GRADE e recomposicao nos selos existentes | onde: bin/disjuntor.py:2163  
+leis lidas: LEI-AKITA 5/9 (CLAUDE.md:22 e :31), 7b e cláusula pétrea (CLAUDE.md:152 e :239), PARADA 4 (.claude/skills/paradas-e-avais/SKILL.md:19), B3-POR-EFEITO (app/docs/PROMPTS.md:3439), B3-POR-DELTA e SOLTA-POS-JANELA (app/docs/PROMPTS.md:3557 e :3569), recibo APROVA-DIFF (.claude/skills/codex-e-agentes/SKILL.md:28).
+
+### 1. Como o B3 decide hoje
+
+1. `commit_msg.sh` obtém a árvore **do índice** com `git write-tree`. Se existe `MERGE_HEAD`, chama `--merge-obra` com a mensagem limpa e essa árvore. Qualquer retorno diferente de zero recusa o commit. `merge_obra` valida `OBRA:` e o recibo guardado antes de classificar o merge. `bin/commit_msg.sh:19–41`, `bin/disjuntor.py:3938–3949`, `bin/disjuntor.py:2151–2162`.
+2. **A mão dupla retorna `0` com aviso antes de consultar o estado do B3**, inclusive para obra armada. A mão única lê o estado de cada obra: `PARADA` dá `3`, `NAO_SEI` dá `4`. Para uma obra livre com `arvore_solta`, `_difere_da_solta` faz `git diff-tree -r -z --no-renames --name-only` entre a árvore aprovada e a árvore efetiva do índice, exclui `app/docs/` e recusa diferença com `3` ou leitura inconclusiva com `4`. `bin/disjuntor.py:2163–2193`, `bin/disjuntor.py:1203–1215`, `bin/tests/test_disjuntor.sh:1357–1362`.
+3. Se a comparação passa, o merge revalida o histórico, o alcance `reps_solta` e `_solta_vale`. Esse predicado veta árvore equivalente a uma reprovada e prova o vínculo das árvores com a obra via `git log --all`. Havendo amarra ou várias obras, o merge faz nova leitura conjunta sob trava e recusa se alguma parou ou mudou de registro. A liberação manual por `DESENHO` limpa a amarra. `bin/disjuntor.py:2194–2220`, `bin/disjuntor.py:1259–1289`, `bin/disjuntor.py:1322–1334`, `bin/disjuntor.py:1671–1687`.
+
+**Como a aprovação chega ali.** `_aprovacao_que_solta` é o nome citado no comentário. O caminho executado é `_selo_do_handback` → `_candidata_solta` → `_prova_solta`. O leitor extrai `APROVADO` e `ERRO-BOBO … arvore=`, usando modelo e horário do transcript. A candidatura exige opus final independente, aberto e entregue depois da última reprovação ativa e, quando aplicável, da resposta de `DESENHO`. Hoje percorre IDs ordenados e aceita a primeira prova válida. A prova roda fora da trava e a segunda transação grava `arvore_solta` e `reps_solta` se a candidata continuar válida. A varredura com transcript ocorre no PreToolUse e no Stop. O hook de commit lê o estado sem transcript. `bin/disjuntor.py:681–745`, `bin/disjuntor.py:1646–1674`, `bin/disjuntor.py:1709–1727`, `bin/disjuntor.py:1744–1790`, `bin/disjuntor.py:2174`, `bin/disjuntor.py:3364–3369`, `bin/hook_stop_fila1.py:1627`.
+
+### 2. Qual diff classifica a mão
+
+`mao_unica(caminhos_do_merge(...), arvore=...)` recebe a união de **`HEAD...MERGE_HEAD`** (base comum → ponta da raia) e **`HEAD → árvore do índice`** (efeito efetivo, incluindo resolução). A leitura usa `--name-status -z --no-renames`, então renomeação entra como exclusão e adição. O classificador também consulta a união dos registros de juízes da casa e da árvore candidata. Diff ou registro ilegível cai em mão única. `bin/disjuntor.py:2159–2162`, `bin/mao_unica.py:165–187`, `bin/mao_unica.py:220–278`.
+
+### 3. Delta e menor ponto de encaixe
+
+O B3 ainda não tem um delta aprovado por obra. Já existem dois insumos: a primeira perna de `caminhos_do_merge` dá os caminhos desde a base comum, e `selo_proporcao.py` explicita o intervalo `merge-base(main, head) → head` e extrai os caminhos com `--name-only -z`. Para o **delta que pousa**, o encaixe é reutilizar a leitura `main → árvore efetiva` em `merge_obra`, logo após o classificador, e usar a transição existente de `decide_b3` para conservar a evidência que o hook consome. Alterar só o comparador deixaria o atalho de mão dupla e o veto prévio da mesma árvore. `bin/mao_unica.py:261–278`, `bin/selo_proporcao.py:141–157`, `bin/disjuntor.py:1646–1659`, `bin/disjuntor.py:1787–1790`, `bin/disjuntor.py:2161–2186`.
+
+Para operacionalizar, sejam `M0` o commit da main usado na aprovação, `X` a árvore aprovada, `M1` o `HEAD` do pouso e `Y` o `write-tree` atual. A proposta é fixar os caminhos da obra na aprovação e comparar **`M0 → X` com `M1 → Y`** nesses caminhos, conferindo conteúdo e modos e detectando caminhos novos no delta efetivo. Hoje o estado guarda `X`, e o vínculo por árvore lê `%T` e a mensagem, sem identificar `M0`. A base precisa vir da composição aprovada identificável. O filtro de `app/docs/` existente é explícito na comparação por árvore e no recibo. O aval de 09:00 pede a comparação restrita aos caminhos da obra. `bin/disjuntor.py:1203–1215`, `bin/disjuntor.py:1325–1334`, `bin/disjuntor.py:1652–1659`, `bin/mao_unica.py:261–278`, `app/docs/PROMPTS.md:3569`.
+
+### 4. Como detectar a recomposição
+
+- `git merge-tree --write-tree M1 <ponta-da-raia>` já é usado para obter a árvore prevista. Um auto-merge limpo pode ter arquivo em comum. Para o caso **(b)**, confira a interseção entre os caminhos da obra e `diff --name-only -z M0 M1`: qualquer caminho comum exige novo opus, mesmo com auto-merge limpo. `bin/tests/test_wrapper2_lista_fechada.sh:111`, `app/docs/RELATO-ARQUIVO.md:433`, `app/docs/PROMPTS.md:3557 e :3569`.
+- Confira também a árvore **efetiva**: `diff-tree X Y` restrito aos caminhos da obra deve vir vazio, como na conferência pós-JANELA. Isso captura edição na resolução que a árvore prevista deixaria passar. Sem base ou árvore verificável, a prova fica inconclusiva. `app/docs/PROMPTS.md:3569`, `app/docs/RELATO.md:6`, `bin/mao_unica.py:266–277`, `bin/disjuntor.py:2183–2189`.
+
+### 5. Selos e REDs mínimos
+
+- **Mudar as expectativas do atalho.** `b3_codex` usa o hook real e exige passe com aviso para mão dupla armada. `casos_merge` força `PARADA` e exige o mesmo, inclusive no mutante do aviso. Atualizar essas expectativas para a obra armada sem aprovação válida e preservar os controles de classificação e índice. `bin/tests/test_disjuntor.sh:1344–1363`, `bin/tests/test_mao_unica.sh:128–148`, `bin/tests/test_mao_unica.sh:153–180`, `bin/tests/test_mao_unica.sh:270–277`.
+- **(a)** Mão dupla, opus novo aprova `X`, main avança fora dos caminhos da obra, `Y ≠ X` e o merge solta. Para o verde ter valor, parear com **(b)**: main altera outro trecho de um arquivo da obra, Git recompõe limpo e B3 barra. Hoje o atalho pode deixar ambos passarem. **(c)** Repetir (a) com `app/ponto/` e exigir recusa pela diferença de árvore fora de docs. Esse é controle do comportamento atual. `app/docs/PROMPTS.md:3569`, `bin/disjuntor.py:2163–2193`, `bin/tests/test_b3_solta_sozinho.sh:379–412`.
+- **(d)** Mesmo delta, aprovação válida e depois reprovação mais nova: varrer pelo PreToolUse e exigir recusa real no merge. Ordenar IDs ao contrário dos timestamps para que o teste detecte escolha por ID. Cobrir também **GRADE** no sentido inverso: reprovação antiga e aprovação independente mais nova sobre a mesma árvore soltam em mão dupla. Isolar o veto histórico do problema adicional de vínculo relatado em GRADE. Preservar os controles de mesma árvore, docs e reprovação posterior do selo atual. `bin/disjuntor.py:1761–1790`, `bin/disjuntor.py:3364–3369`, `bin/tests/test_b3_solta_sozinho.sh:130–140`, `bin/tests/test_b3_solta_sozinho.sh:291–302`, `bin/tests/test_b3_solta_sozinho.sh:459–466`, `app/docs/RELATO.md:553`, `app/docs/BACKLOG.md:1519`.
+
+### 6. APROVA-DIFF
+
+O recibo usa a árvore do merge para calcular **o SHA-256 do diff `HEAD → árvore do índice`**, excluindo `app/docs/`. Havendo `bin/` ou `migrations/` no diff coberto, exige um recibo correspondente de cada `OBRA:`. Um avanço da main fora do diff que pousa pode preservar o digest mesmo com outro OID de árvore. O leitor aceita qualquer recibo correspondente e não ordena laudos por data. `bin/disjuntor.py:2235–2255`, `bin/disjuntor.py:2286–2332`.
+
+O aval cobre a **soltura do B3 em mão dupla** e mantém mão única por árvore. Ele não altera gatilho, cálculo, cobertura ou exigência de `APROVA-DIFF`. A guarda do recibo roda antes do B3 e os casos de recibo ausente, divergente, por obra e por caminho resolvido seguem como controles. `app/docs/PROMPTS.md:3557 e :3569`, `bin/disjuntor.py:2151–2162`, `bin/tests/test_wrapper2_lista_fechada.sh:101–205`.
+
+Hash Git da cópia e resultados de execução dos selos [nao verificado].
+
+## 06/12 09:13 · sessao efe3d668f4fc · - · - · origem=Ronald (tmux)
+
+- Hoje o `commit_msg` passa ao B3 a árvore que o índice vai gravar. O B3 valida `OBRA` e `APROVA-DIFF` antes de classificar. Mão dupla sai `rc 0` com aviso, sem consultar o estado. Mão única consulta todas as obras, recusa `PARADA` ou `NAO_SEI` e, havendo `arvore_solta`, compara a árvore aprovada com a staged fora de `app/docs/`. Depois re-prova histórico e vínculo e relê os registros sob a trava. `bin/commit_msg.sh:20-41`, `bin/disjuntor.py:2151-2220`, `bin/disjuntor.py:1203-1215`.
+- A varredura do Stop ou PreToolUse lê o transcript. `_selo_do_handback` extrai o veredito, os tempos, o modelo e `ERRO-BOBO … arvore=…`. `_candidata_solta` exige outro opus final aberto e entregue depois da última reprovação ou aval de resposta. `_prova_solta` usa o primeiro candidato que passa, em ordem de ID e sem ordenar entregas por data. A prova por árvore e o veto da reprovada equivalente precedem a gravação de `arvore_solta` e `reps_solta`. `_aprovacao_que_solta` é nome residual em comentário. O commit lê estado sem transcript. `bin/hook_stop_fila1.py:1627`, `bin/disjuntor.py:3364-3369`, `bin/disjuntor.py:681-746`, `bin/disjuntor.py:1731-1790`, `bin/disjuntor.py:1278-1289`, `bin/disjuntor.py:1646-1659`, `bin/disjuntor.py:1673`, `bin/disjuntor.py:2174`.
+- O conjunto de caminhos da obra já existe como primeira perna de `caminhos_do_merge`, `HEAD...MERGE_HEAD`, equivalente a base comum → ponta da obra. A segunda perna, `HEAD → árvore staged`, acrescenta caminhos de resolução ao classificador. O registro de juízes da casa é unido ao da candidata. Há definição explícita do intervalo em `selo_proporcao`. O B3 atual persiste árvore e alcance das reprovações, sem persistir a main de origem ou o delta. `bin/mao_unica.py:165-187`, `bin/mao_unica.py:220-278`, `bin/selo_proporcao.py:141-157`, `bin/disjuntor.py:1657-1659`.
+- Para o construtor, os pontos existentes são seleção/gravação em `_candidata_solta` e `decide_b3`, e validação no ramo mão dupla de `merge_obra`. O crivo de (b) é a interseção dos caminhos da obra com os caminhos alterados da main usada no laudo até `HEAD`, distinguindo toque de conflito efetivo. `git merge-tree --write-tree` já aparece nos selos como composição. A comparação da árvore aprovada com a staged restrita aos caminhos da obra é a conferência literal do reforço, inclusive para resolução manual. Uma árvore isolada gravada hoje não identifica a main de origem. `bin/disjuntor.py:1646-1659`, `bin/disjuntor.py:1731-1777`, `bin/disjuntor.py:2159-2166`, `bin/tests/test_wrapper2_lista_fechada.sh:111`, `app/docs/PROMPTS.md:3569`.
+- Trocar os controles que esperam passe com aviso de mão dupla armada em `bin/tests/test_disjuntor.sh:1354-1363` e `bin/tests/test_mao_unica.sh:153-176`. Manter os controles de mão única para árvore diferente, índice e exclusão de `app/docs/`, mais a releitura de reprovação durante a prova. Acrescentar mão dupla por porta real para main disjunta, main tocando caminho da obra e reprovação posterior. GRADE é caso adicional com a mesma árvore aprovada após reprovação, e seu relato também acusa commit sem `OBRA`. `bin/tests/test_b3_solta_sozinho.sh:291-302`, `bin/tests/test_b3_solta_sozinho.sh:379-412`, `bin/tests/test_b3_solta_sozinho.sh:1060-1072`, `app/docs/BACKLOG.md:1519`, `app/docs/RELATO.md:553`.
+- `APROVA-DIFF` cobre o diff `HEAD → árvore staged`, com SHA-256 de metadados e caminhos crus de todo o diff fora de `app/docs/` se houver `bin/` ou `migrations/`. Uma main nova fora desse diff pode preservar o digest. O recibo aceita qualquer digest coincidente por obra, sem ordenar laudos por data. Os avais mudam a soltura do B3 para mão dupla e preservam a de mão única por árvore. O recibo segue seu contrato próprio. `bin/disjuntor.py:2154-2156`, `bin/disjuntor.py:2235-2255`, `bin/disjuntor.py:2286-2343`, `app/docs/PROMPTS.md:3557`, `app/docs/PROMPTS.md:3569`.
+
+## 06/12 09:13 · sessao e5efb8cbb249 · - · - · origem=Ronald (tmux)
+
+- **Delta existente.** `bin/mao_unica.py:240-278` lê `git diff -z --no-renames --name-status HEAD...MERGE_HEAD`, da base comum até a ponta da raia, e une com `HEAD → árvore do índice`, que inclui resoluções. `bin/selo_proporcao.py:142-157` usa explicitamente `merge-base(main, head)` e o diff de caminhos dessa base até `head`. O B3 guarda a árvore aprovada e o alcance das reprovações, sem a base da aprovação. Seu vínculo de árvore por `git log --all` não usa os pais do commit. `bin/disjuntor.py:1322-1334`, `bin/disjuntor.py:1652-1659`.
+
+- **Menor encaixe.** A ramificação de mão dupla em `merge_obra` já tem o classificador, as pontas do merge e a árvore real. A soltura no escritor também precisa acomodar a aprovação posterior na mesma árvore, pois `_solta_vale` hoje veta qualquer árvore equivalente a uma reprovada. `bin/disjuntor.py:1259-1289`, `bin/disjuntor.py:1646-1659`, `bin/disjuntor.py:1780-1790`, `bin/disjuntor.py:2159-2166`.
+
+- **Recomposição.** Seja `M0` a main comprovada na aprovação, `X` a árvore aprovada, `M1` o `HEAD` do pouso, `Y` a árvore do índice e `W` os caminhos do diff `M0 → X`. Compare o delta de `M0 → X` com `M1 → Y` e exija que `paths(M0 → M1) ∩ W` seja vazio para o caso solicitado de toque no mesmo arquivo. A conferência documentada de RAZÃO/UI foi `diff-tree X Y` restrito aos caminhos da obra, vazio. `git merge-tree` pode devolver merge limpo com alteração no mesmo arquivo. Um conflito ainda aberto já impede o `write-tree`. `app/docs/PROMPTS.md:3569`, `app/docs/RELATO.md:6`, `app/docs/RELATO-ARQUIVO.md:433`, `bin/commit_msg.sh:19-20`, `bin/tests/test_wrapper2_lista_fechada.sh:111`.
+
+- **Cronologia.** A candidatura hoje compara os horários de abertura e aprovação com a última reprovação ativa, mas percorre agentes por ID. O hook de commit julga o estado com transcript `None`. O RED da reprovação mais nova precisa ingressar pelo fluxo que grava o handback antes do merge. `bin/disjuntor.py:456-460`, `bin/disjuntor.py:1139-1142`, `bin/disjuntor.py:1596-1621`, `bin/disjuntor.py:1758-1789`, `bin/disjuntor.py:2174`.
+
+- **Recibo.** `APROVA-DIFF` cobra o SHA-256 do diff bruto inteiro `HEAD → árvore efetiva` fora de `app/docs/` quando há `bin/` ou migrations. Uma mudança da árvore global pode preservar o recibo quando esse diff continua idêntico. A porta do recibo antecede o classificador. Os dois avais tratam da soltura B3 e o de 00:15 preserva o contrato anterior B3-POR-EFEITO. `bin/disjuntor.py:2154-2162`, `bin/disjuntor.py:2243-2255`, `bin/disjuntor.py:2313-2329`, `app/docs/PROMPTS.md:3557`, `app/docs/PROMPTS.md:3569`, `app/docs/BACKLOG.md:1519`.
+
+- **Leituras de referência.** LEI-AKITA e princípio 7b em `CLAUDE.md:8-57` e `CLAUDE.md:147-164`, PARADA item 4 em `.claude/skills/paradas-e-avais/SKILL.md:19-34`, L-126 em `app/docs/LEIS.md:147`. Hash do instantâneo e execução dos selos [nao verificado].
+
+## 06/12 09:13 · sessao 5865614f54ad · - · - · origem=Ronald (tmux)
+
+- `b3_codex` integra o `commit_msg.sh` em merge real. Hoje o caso de mão dupla armada sem laudo exige passagem e aviso. É essa expectativa que muda. A recusa de mão única serve de controle. [bin/tests/test_disjuntor.sh:1344](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/bin/tests/test_disjuntor.sh:1344)
+- `casos_merge` força `PARADA` e espera rc 0 para mão dupla. Atualizar essa expectativa e o mutante do aviso. Preservar as provas do diff de três pontos, da resolução no índice alternativo e de diff ilegível. [bin/tests/test_mao_unica.sh:128](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/bin/tests/test_mao_unica.sh:128) [bin/tests/test_mao_unica.sh:170](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/bin/tests/test_mao_unica.sh:170) [bin/tests/test_mao_unica.sh:187](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/bin/tests/test_mao_unica.sh:187) [bin/tests/test_mao_unica.sh:277](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/bin/tests/test_mao_unica.sh:277)
+- A fixture de `test_b3_solta_sozinho.sh` cria `MERGE_HEAD` sintético sem base comum e cai em mão única por diff ilegível. Usar o grafo real de `b3_codex` para os casos de mão dupla. Manter os controles de vínculo à árvore, comparação do índice e veto a laudo do mesmo agente. [bin/tests/test_b3_solta_sozinho.sh:105](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/bin/tests/test_b3_solta_sozinho.sh:105) [bin/mao_unica.py:261](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/bin/mao_unica.py:261) [bin/tests/test_b3_solta_sozinho.sh:291](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/bin/tests/test_b3_solta_sozinho.sh:291) [bin/tests/test_b3_solta_sozinho.sh:379](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/bin/tests/test_b3_solta_sozinho.sh:379)
+- Casos do novo fluxo: (a) após reprovação e aprovação independente em X, `main` muda outro caminho e o merge volta rc 0 com árvore diferente, (b) edição da `main` em outro trecho do mesmo arquivo produz merge textual limpo, mas B3 barra, (c) o arranjo de (a) em `app/ponto/` preserva rc 3, (d) o PreToolUse grava reprovação mais nova e o merge barra sem novo APROVA. O bypass atual faria (a) passar sem exercer a soltura, por isso parear com (b)/(d). Acrescentar o caso GRADE de reprovação e aprovação independente na mesma árvore. [app/docs/PROMPTS.md:3557](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/app/docs/PROMPTS.md:3557) [app/docs/PROMPTS.md:3569](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/app/docs/PROMPTS.md:3569) [bin/disjuntor.py:2163](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/bin/disjuntor.py:2163) [bin/tests/test_disjuntor.sh:454](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/bin/tests/test_disjuntor.sh:454)
+- Os selos do APROVA-DIFF cobrem digest certo e errado, ausência, obra distinta, recibo por obra, exclusão de `app/docs/`, bytes dos nomes, identidade com cauda e `final/` resolvido. São controles da porta anterior ao B3. [bin/tests/test_wrapper2_lista_fechada.sh:101](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/bin/tests/test_wrapper2_lista_fechada.sh:101) [bin/tests/test_wrapper2_lista_fechada.sh:135](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/bin/tests/test_wrapper2_lista_fechada.sh:135) [bin/tests/test_wrapper2_lista_fechada.sh:176](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/bin/tests/test_wrapper2_lista_fechada.sh:176) [bin/disjuntor.py:2154](/home/ronald/codex_ws/52419ffaf78f4f3ed7ca60fc0a1443343821f6a6/bin/disjuntor.py:2154)
+
+## 06/12 09:11 · sessao 56bf8594ed03 · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · construtor · origem=Code
+
+C7 entregue na worktree, sem commit. `_data_do_turno` voltou ao `<` e está idêntica à função do `main` local. A saída solta no `hf` noturno exato fecha a presença no singular e no lote, com precisão de microssegundos e sem tolerância. A borda usa os marcos já carregados da escala vigente. [Data do turno](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/ponto/turnos.py:308) · [Presença](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/ponto/turnos.py:2317) [nao verificado]
+
+- **M1–M3** apagam a guarda ou truncam o instante ao minuto ou ao segundo. **M5–M6** desligam a guarda em uma das duas entradas públicas. O teste com batidas persistidas distingue esses casos. [Teste de presença](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/core/tests/test_expiracao_aberta_leitores.py:194) [nao verificado]
+- **M4** restaura `<=` e desloca a entrada exata para a véspera. **M7** fixa `hf=07:00` e deixa aberta a saída do noturno que termina às 05:30. [Teste do histórico](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/core/tests/test_expiracao_aberta_leitores.py:221) · [Teste das 05:30](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/ponto/tests/test_colabs_em_turno_stored.py:192) [nao verificado]
+
+As sondas sem banco distinguiram a c6, a c7 e os mutantes. A suíte Django e o efeito em produção seguem [nao verificado]. O `r.md` reúne os rótulos `--only`, o `MSG` com o censo dos leitores e os achados sobre 07:00:17, 07:03, férias, afastamentos, níveis 8h/13h e polling. [r.md](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:15) [nao verificado]
+
+## 06/12 09:11 · sessao fa10681f6dee · - · - · origem=Ronald (tmux)
+
+Rótulos diretos para `--only` são `relatorios.tests.test_falta_um_significado relatorios.tests.test_fonte_dos_totais_tem_leitor relatorios.tests.test_ramo2_c15_pdf`. Os dependentes diretos abrangem `api chamados colaboradores core escala folha inteligencia ponto relatorios`. A sintaxe e a origem dos rótulos estão em `bin/suite.sh:223-231` e `bin/regua.sh:23`.
+
+A incompatibilidade principal está em `ponto/services/espelho.py:1237,1319-1320`. O PDF da main reaproveita os totais que o espelho publica. O espelho não recebe a indicação de lavratura parcial nem encaminha `hoje` a `folha_manda`. A chamada direta exigida pelo lado UI contradiz `relatorios/tests/test_falta_um_significado.py:163-165` e `core/tests/test_espelho_tela_le_a_folha.py:115-117`. Os testes de posição e relógio já aplicados em `folha/tests/test_rescisao.py:384-410,528-565` precisam ser considerados no bloqueio.
+
+Preliminares em memória passaram 3 testes de porta do PDF e extrato, 14 de C15N e contagem gravada e 3 de catraca sem Django. O c11 terminou com 37 erros na sandbox, com imports ausentes de Django e um dublê de `folha` sem subpacotes. A lavratura parcial teve 4 casos verdes e 2 erros de import ao entrar em consultas preservadas da main. Os testes que exigem banco e a certificação seguem [nao verificado]. [nao verificado]
+
+## 06/12 09:09 · sessao c4091df41961 · - · - · origem=Ronald (tmux)
+
+O conflito está na passagem da lavratura parcial ao PDF. O espelho chama `folha_manda` uma vez e publica os totais, as datas e a palavra do dia. Seu contrato não recebe `lavratura_parcial`. A UI chamava a folha diretamente no coletor, e o selo da main veda essa chamada. O encaixe exige autorização para editar `app/ponto/services/espelho.py`. Até lá, o rótulo “Faltas decididas” também fica bloqueado, pois o coletor pode receber o contador do motor. `app/ponto/services/espelho.py:1237,1318–1336`, `app/relatorios/pdf_espelho.py:240–246,268`, `app/relatorios/tests/test_falta_um_significado.py:163`.
+
+Marcação crua, saldo de banco do último fechamento e emissão informacional comportam recomposição independente. O PDF pode identificar a sobra pela PK publicada no espelho e continuar a desenhá-la com a razão lavrada. `app/ponto/services/espelho.py:700–701,763–767`, `app/relatorios/pdf_espelho.py:527–540`, `app/folha/services/rescisao.py:71–86`, `app/relatorios/services.py:101–113`.
+
+O módulo C11 rodou na base, com 31 testes concluídos e 2 erros ao importar `django.template`. O módulo de lavratura parcial traz um mock da chamada antiga `totais_da_folha`, que a main substituiu por `_ler_folha`. O resultado desse teste após a recomposição está [nao verificado]. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:718,739–751`, `app/relatorios/tests/test_lavratura_parcial.py:36–44`, `app/relatorios/cartao_pela_celula.py:328–331`.
+
+## 06/12 09:08 · sessao 3e8f1a41b27a · - · - · origem=Ronald (tmux)
+
+- `grade_espelho_janela` pode receber o conversor da UI e preservar a carga da RAZÃO. [app/escala/utils.py:2464]
+- A recomposição de `turnos.py` mantém a leitura crua reapresentada em histórico próprio e preserva os caches da apuração e das células. [app/ponto/turnos.py:3009]
+- O extrato passou a pedir cobertura na competência e segue lendo os abertos do espelho. O selo sem banco passou em uma execução. [app/relatorios/views.py:557] [app/relatorios/tests/test_razao_sobra_extrato_sem_banco.py:13] [nao verificado]
+- O teste pré-aplicado da posição exige a chamada direta de `pdf_espelho._folha_manda` e a grade direta, em choque com o selo da main e a publicação pelo espelho. [app/folha/tests/test_rescisao.py:384] [app/relatorios/tests/test_falta_um_significado.py:163] [nao verificado]
 
 ## 06/12 09:06 · sessao 0867bccec22c · BECO-FIO-FECHADO-CELULA-ABERTA · leitura · origem=Code
 
@@ -251,933 +364,4 @@ O executor local registrou **56/56 mutantes mortos por asserção**. `evento_vol
 
 O instrumento de leitura da SOMBRA grava a foto integral de `FechamentoMensal` da 09/2026 e calcula o SHA-256 do arquivo gravado. Os comandos exatos de PRE e POS, os rótulos `--only` e os híbridos c28, c29, c30, c32 e c33 estão no relato. A execução com Django, os hashes reais e a certificação pelo Code e pelo opus ficam [nao verificado]. [Comandos PRE/POS](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:46) · [Rótulos e RED por commit](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:24) [nao verificado]
 
-## 06/12 05:43 · sessao 97e3afa5c680 · E4B-SCA-25-COBRANCA-INDEVIDA · leitura · origem=Code
-
-RESUMO: vermelho | proximo: corrigir a prova de RED em c34 | onde: app/ponto/tests/test_cadastro_futuro_sem_banco.py:400
-
-Usei `git show --stat`, os diffs dos commits e a busca `-S` para conferir os nomes introduzidos. `NAO-TOCADO` indica corpo de teste intacto, inclusive quando o commit alterou o carregador compartilhado. As linhas da triagem apontam para a versão do teste usada em cada execução. Os vereditos cobrem os módulos do anexo. Suíte integral e execução dos mutantes externos ao recorte ficam [nao verificado]. `app/ponto/tests/test_e4b_c5_sem_banco.py:224`, `app/ponto/tests/test_cadastro_futuro_sem_banco.py:400`, `app/chamados/tests/e4b_c7_mutantes.py:337`.
-
-### c28 · 71185a8c4
-
-O pai ainda chama `_julgar_folgas_reescritas_do_lote` antes das etapas de retenção e retratação. Os dois carregadores AST de c28 deixaram de incluir essa função. O consumidor captura a exceção e contabiliza `falhas=1`, por isso a quebra aparece como `FAIL`. O teste do evento isolado substitui `test_RED_evento_da_frota_entrega_folga_ao_cartorio_antes_do_csf` e tem nome e expectativa novos. `app/chamados/reconciliador.py:1640`, `app/chamados/reconciliador.py:1605` (pai), `app/ponto/tests/test_e4b_c5_sem_banco.py:224`, `app/ponto/tests/test_os6_turno_aberto_saida.py:337`, `app/ponto/tests/test_e4b_c5_sem_banco.py:416` (c28).
-
-O `TypeError` vem da comparação de `julgada_em=None` com `regenerada_em=FakeDatetime`. A chamada de regeneração chegou ao fim e a célula já estava de folga. A ausência de julgamento é relevante para a regra, mas a comparação precisa produzir uma falha de asserção quando o carimbo estiver ausente. `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:289`, `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:293` (c28).
-
-```text
-c28 | test_red_2_intervalo_frota_sem_recalculo | ALTERADO-em-c | não | TypeError ao comparar None com FakeDatetime | — | app/chamados/tests/test_e2_celula_regenerada_reavalia.py:293
-c28 | test_RED_36424_o_evento_executa_csf_uma_vez_com_premissa_viva | NAO-TOCADO | não | carregador omite _julgar_folgas_reescritas_do_lote, falhas=1 | — | app/ponto/tests/test_e4b_c5_sem_banco.py:254
-c28 | test_RED_conversa_impede_retratacao_generica_do_turno (premissa_morta=False) | NAO-TOCADO | não | mesmo NameError capturado, falhas=1 | — | app/ponto/tests/test_e4b_c5_sem_banco.py:320
-c28 | test_RED_conversa_impede_retratacao_generica_do_turno (premissa_morta=True) | NAO-TOCADO | não | mesmo NameError capturado, falhas=1 | — | app/ponto/tests/test_e4b_c5_sem_banco.py:320
-c28 | test_RED_conversa_redirecionada_impede_fecho_por_lastro | NAO-TOCADO | não | mesmo NameError capturado, falhas=1 | — | app/ponto/tests/test_e4b_c5_sem_banco.py:278
-c28 | test_RED_evento_da_frota_le_a_folga_sem_despachar_ao_cartorio | NOVO-em-c | não | mesmo NameError, para em falhas=1 antes de cartorio.assert_not_called() | — | app/ponto/tests/test_e4b_c5_sem_banco.py:429
-c28 | test_RED_evento_executa_csf_antes_da_absolvicao_generica | NAO-TOCADO | não | mesmo NameError capturado, falhas=1 | — | app/ponto/tests/test_e4b_c5_sem_banco.py:347
-c28 | test_RED_folga_de_hoje_reentrega_amanha_e_fecha | NAO-TOCADO | não | mesmo NameError capturado, falhas=1 | — | app/ponto/tests/test_e4b_c5_sem_banco.py:402
-c28 | test_RED_42148_saida_religa_no_corte_carimba_e_fecha_antes_da_baixa | NAO-TOCADO | não | NameError de _julgar_folgas_reescritas_do_lote registrado no evento | — | app/ponto/tests/test_os6_turno_aberto_saida.py:100, app/ponto/tests/test_os6_turno_aberto_saida.py:620
-c28 | test_RED_e2_falha_de_c7_desfaz_carimbo_e_segunda_passada_fecha | NAO-TOCADO | não | o evento registra NameError antes da falha injetada em C7 | — | app/ponto/tests/test_os6_turno_aberto_saida.py:106, app/ponto/tests/test_os6_turno_aberto_saida.py:610
-c28 | test_RED_e2_falha_de_carimbo_interrompe_as_etapas_que_dependem_dele | NAO-TOCADO | não | o evento registra NameError antes da falha injetada no carimbo | — | app/ponto/tests/test_os6_turno_aberto_saida.py:112, app/ponto/tests/test_os6_turno_aberto_saida.py:610
-c28 | test_RED_e2_falha_python_do_c6_impede_baixa_e_permite_repetir | NAO-TOCADO | não | o evento registra NameError antes da falha injetada em C6 | — | app/ponto/tests/test_os6_turno_aberto_saida.py:109, app/ponto/tests/test_os6_turno_aberto_saida.py:610
-c28 | test_RED_e2_retem_setembro_entregue_e_processa_novembro | NAO-TOCADO | não | NameError de _julgar_folgas_reescritas_do_lote registrado no evento | — | app/ponto/tests/test_os6_turno_aberto_saida.py:115, app/ponto/tests/test_os6_turno_aberto_saida.py:620
-c28 | test_RED_falha_da_fabrica_mantem_evento_pendente_e_preserva_carimbo_e_fecho | NAO-TOCADO | não | o evento registra NameError antes da falha injetada na fábrica | — | app/ponto/tests/test_os6_turno_aberto_saida.py:121, app/ponto/tests/test_os6_turno_aberto_saida.py:596
-c28 | test_RED_k6_falha_no_insert_da_retencao_de_setembro_impede_baixa | NAO-TOCADO | não | a chamada ao nome omitido precede o INSERT K6, e a lista de inserções ficou vazia | erro do evento nesse subcaso [nao verificado] | app/ponto/tests/test_os6_turno_aberto_saida.py:606, app/chamados/reconciliador.py:1640 (pai)
-c28 | test_RED_outbox_reserva_evento_posterior_ao_inicio_da_rodada | NAO-TOCADO | não | NameError de _julgar_folgas_reescritas_do_lote registrado no primeiro evento | — | app/ponto/tests/test_os6_turno_aberto_saida.py:103, app/ponto/tests/test_os6_turno_aberto_saida.py:620
-c28 | test_RED_cadastro_da_frota_lavra_a_folga_antes_do_consumo (fim_vinculo=None) | NOVO-em-c | sim, julgamento 13:59 anterior à reescrita 14:00 | — | — | app/ponto/tests/test_e4b_c5_sem_banco.py:1189
-c28 | test_RED_cadastro_da_frota_lavra_a_folga_antes_do_consumo (fim_vinculo=2026-12-02) | NOVO-em-c | sim, a reescrita saiu sem regenerada_em, pré-condição da lavra | — | — | app/ponto/tests/test_e4b_c5_sem_banco.py:1186, app/ponto/portas/celula.py:277 (pai)
-```
-
-Também houve um teste alterado que passou no pai. `test_RED_juiz_responde_igual_para_os_tres_chamadores` acrescentou o cenário `furo`, que o juiz do pai já barrava pelo veredito. Esse cenário não demonstrou RED para c28. `app/ponto/tests/test_e4b_c5_sem_banco.py:1426` (c28), `app/ponto/supra_juiz.py:603` (pai).
-
-### c29 · 9704418a6
-
-Os 22 `NameError` são de `_reescrever_grade_gerada`. A função já existe no pai c28, nascido ali segundo `-S`, e o pai a chama nas linhas 274 e 304 mostradas no traceback. c29 removeu a função e suas chamadas do código regular e também retirou o nome da lista do carregador AST. No híbrido, o carregador de c29 seleciona o corpo do pai, mas deixa sua dependência de fora. O erro antecede as asserções dos 22 testes. `app/ponto/portas/celula.py:112`, `app/ponto/portas/celula.py:274`, `app/ponto/portas/celula.py:304` (pai), `app/ponto/tests/test_cadastro_futuro_sem_banco.py:27`, `app/ponto/tests/test_cadastro_futuro_sem_banco.py:400` (c29).
-
-```text
-c29 | test_admin_tipo | NAO-TOCADO | não | AST omite _reescrever_grade_gerada | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:541
-c29 | test_calendario_alcanca_gerada_alem_da_janela_e_so_ela | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:698
-c29 | test_calendario_preserva_foto_manual_e_passado | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:684
-c29 | test_corrigir_escala_retroativa_com_piso_amanha | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:666
-c29 | test_executar_vinculo | NAO-TOCADO | não | mesmo NameError do AST, no ramo de fim de vínculo | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:480
-c29 | test_fechar_vigencia | NAO-TOCADO | não | mesmo NameError do AST, no ramo de fim de vínculo | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:505
-c29 | test_feriado_excluido | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:578
-c29 | test_feriado_movido_atualiza_data_antiga | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:585
-c29 | test_feriado_nao_escolhe_outra_geradora_sobreposta | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:752
-c29 | test_feriado_salvo | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:572
-c29 | test_foto_mensal_inclui_folga_sem_celula_fora_da_janela | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:787
-c29 | test_futuro_sem_lacunas_novas | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:523
-c29 | test_marcar_trabalha_em_feriado | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:488
-c29 | test_propagar_regeneracao_template | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:498
-c29 | test_reavaliar_pela_troca_de_municipio | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:493
-c29 | test_regeneracao_idempotente | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:722
-c29 | test_relavrar_foto_futura_so_alcanca_existentes | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:744
-c29 | test_reverter_para_snapshot | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:592
-c29 | test_salvar_calendario | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:654
-c29 | test_signal_ancora_futura_so_reescreve_existentes | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:729
-c29 | test_signal_vigencia_futura_so_reescreve_existentes | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:737
-c29 | test_trocar_calendario | NAO-TOCADO | não | mesmo NameError do AST | — | app/ponto/tests/test_cadastro_futuro_sem_banco.py:646
-c29 | test_RED_com_recalculo_reescrita_lavra_antes_do_evento | NOVO-em-c | sim, evento emitido com julgamento 13:59 em vez de 14:00 | — | — | app/ponto/tests/test_e4b_c5_sem_banco.py:1269
-c29 | test_RED_frota_sem_cobranca_viva_nao_despacha_folga_ao_cartorio (fim_vinculo=None) | NOVO-em-c | sim, julgar.assert_not_called() viu 1 despacho | — | — | app/ponto/tests/test_e4b_c5_sem_banco.py:1263
-c29 | test_RED_frota_sem_cobranca_viva_nao_despacha_folga_ao_cartorio (fim_vinculo=2026-12-02) | NOVO-em-c | sim, julgar.assert_not_called() viu 1 despacho | — | — | app/ponto/tests/test_e4b_c5_sem_banco.py:1263
-```
-
-### c30 · 4f06df941
-
-```text
-c30 | test_RED_frota_sem_cobranca_viva_nao_trava_colaborador | NOVO-em-c | sim, cadastro.travar.assert_not_called() viu 1 chamada | — | — | app/ponto/tests/test_e4b_c5_sem_banco.py:1270
-```
-
-Os dois testes citados de c27 mordem nos pais próprios pela asserção da regra. O de despacho morde nos dois subcasos em c29. O de trava morde em c30, cujo pai travava no ramo `recalculo=False` mesmo sem cobrança viva. Em c30, o teste de despacho passou no pai com as mesmas expectativas, agora acessando o mock pelo retorno `cadastro.julgar`. `app/ponto/tests/test_e4b_c5_sem_banco.py:1263` (c29), `app/ponto/portas/celula.py:235` (pai de c30), `app/ponto/tests/test_e4b_c5_sem_banco.py:1264`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1270` (c30).
-
-### c32 · d03c5af1d
-
-```text
-c32 | test_RED_c32_rejulgamento_e_pos_vinculo_leem_a_via_humana (leitor=porta) | NOVO-em-c | sim, o dia sem via humana deveria ser julgado e teve 0 chamadas | — | — | app/ponto/tests/test_e4b_c5_sem_banco.py:1489
-c32 | test_RED_c32_rejulgamento_e_pos_vinculo_leem_a_via_humana (leitor=pos_vinculo) | NOVO-em-c | sim, o placar pulou 2 dias por decisão humana em vez de 1 | — | — | app/ponto/tests/test_e4b_c5_sem_banco.py:1493
-c32 | test_RED_c32_frota_lavra_folga_com_carimbos_iguais | NOVO-em-c | sim, a lista de chamados da lavra ficou ausente | — | — | app/chamados/tests/test_e2_celula_regenerada_reavalia.py:336
-c32 | test_RED_c32_carimbo_nao_decide_despacho_da_folga (carimbo igual) | NOVO-em-c | sim, o evento saiu com lavra_ao_emitir=None | — | — | app/ponto/tests/test_e4b_c5_sem_banco.py:1292
-c32 | test_RED_c32_carimbo_nao_decide_despacho_da_folga (carimbo posterior) | NOVO-em-c | sim, o evento saiu com lavra_ao_emitir=None | — | — | app/ponto/tests/test_e4b_c5_sem_banco.py:1292
-c32 | test_RED_c32_folga_com_decisao_humana_chega_ao_juiz | NOVO-em-c | sim, a folga com decisão humana teve 0 consultas ao juiz em vez de 1 | — | — | app/ponto/tests/test_e4b_c5_sem_banco.py:1299
-```
-
-O teste existente `test_celula_com_veredito_HUMANO_nao_e_rejulgada` passou com ajuste de fixture. Agora registra `justificado` via `admin` e continua esperando zero chamadas. O pai já excluía `justificado` pelo rótulo. A âncora `desfazer_apaga_admin` também foi ajustada no catálogo de mutantes. A execução dessa variante fica [nao verificado]. `app/ponto/tests/test_ordem_regen_julga_antes_do_dinheiro.py:118`, `app/ponto/portas/celula.py:502`, `app/colaboradores/services/pos_vinculo.py:15` (pai), `app/ponto/tests/test_cadastro_futuro_c5.py:38`, `app/ponto/tests/test_cadastro_futuro_c5.py:75`.
-
-### c33 · 5637f6735
-
-O anexo registra 34 testes passando no pai. O diff mostra dois corpos de teste ajustados e duas âncoras compartilhadas atualizadas, sem teste novo. Os quatro casos afetados são ajustes de fixture ou de âncora. `app/ponto/tests/test_porta_celula_dia.py:276`, `app/ponto/tests/test_reverter_regen_recalcula_dinheiro.py:243`, `app/colaboradores/tests/test_feriado_matriz_p1.py:58`.
-
-- `test_reverter_nao_julga_dia_futuro_nem_veredito_humano` congela o relógio em 30/09 para lavrar `trabalhou` via `admin`. O pai já usa a via humana para decidir se deve rejulgar. As expectativas continuam sendo zero chamadas nos dois cenários. `app/ponto/tests/test_porta_celula_dia.py:276`, `app/ponto/portas/celula.py:498` (pai).
-- `test_veredito_humano_preserva_ata_mas_dispara_dinheiro` passa a lavrar `justificado` via `admin`. O pai já grava `veredito_via` pela lavra e usa essa via na exclusão do rejulgamento. As asserções existentes de reversão, ata e dinheiro continuam valendo. `app/ponto/tests/test_reverter_regen_recalcula_dinheiro.py:220`, `app/ponto/tests/test_reverter_regen_recalcula_dinheiro.py:243`, `app/ponto/portas/celula.py:498`, `app/ponto/portas/celula.py:1207` (pai).
-- `test_MUTANTE_localdate_no_rabo_morre` e `test_MUTANTE_maior_vira_maior_igual_morre` mantêm os cenários e a asserção que exige a morte do mutante. As duas âncoras agora apontam para `if _d > hoje or _d in _humanas`, trecho que já existe no pai c32 e permite aplicar ambas as substituições. `app/colaboradores/tests/test_feriado_matriz_p1.py:59`, `app/colaboradores/tests/test_feriado_matriz_p1.py:71`, `app/colaboradores/tests/test_feriado_matriz_p1.py:148`, `app/ponto/portas/celula.py:501` (pai).
-
-### Volta c34
-
-```text
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_red_2_intervalo_frota_sem_recalculo volta | afirmar a presença do julgamento antes de comparar os carimbos | app/chamados/tests/test_e2_celula_regenerada_reavalia.py:293 (c28)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_36424_o_evento_executa_csf_uma_vez_com_premissa_viva volta | carregar a dependência do consumidor no pai | app/ponto/tests/test_e4b_c5_sem_banco.py:224 (c28)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_conversa_impede_retratacao_generica_do_turno volta | carregar a dependência nos dois subcasos | app/ponto/tests/test_e4b_c5_sem_banco.py:224 (c28)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_conversa_redirecionada_impede_fecho_por_lastro volta | carregar a dependência do consumidor no pai | app/ponto/tests/test_e4b_c5_sem_banco.py:224 (c28)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_evento_da_frota_le_a_folga_sem_despachar_ao_cartorio volta | corrigir o carregador para a prova chegar à asserção de despacho | app/ponto/tests/test_e4b_c5_sem_banco.py:430 (c28)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_evento_executa_csf_antes_da_absolvicao_generica volta | carregar a dependência do consumidor no pai | app/ponto/tests/test_e4b_c5_sem_banco.py:224 (c28)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_folga_de_hoje_reentrega_amanha_e_fecha volta | carregar a dependência do consumidor no pai | app/ponto/tests/test_e4b_c5_sem_banco.py:224 (c28)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_42148_saida_religa_no_corte_carimba_e_fecha_antes_da_baixa volta | carregar a dependência do consumidor no pai | app/ponto/tests/test_os6_turno_aberto_saida.py:337 (c28)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_e2_falha_de_c7_desfaz_carimbo_e_segunda_passada_fecha volta | remover o NameError que intercepta a falha C7 | app/ponto/tests/test_os6_turno_aberto_saida.py:610 (c28)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_e2_falha_de_carimbo_interrompe_as_etapas_que_dependem_dele volta | remover o NameError que intercepta a falha de carimbo | app/ponto/tests/test_os6_turno_aberto_saida.py:610 (c28)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_e2_falha_python_do_c6_impede_baixa_e_permite_repetir volta | remover o NameError que intercepta a falha C6 | app/ponto/tests/test_os6_turno_aberto_saida.py:610 (c28)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_e2_retem_setembro_entregue_e_processa_novembro volta | carregar a dependência do consumidor no pai | app/ponto/tests/test_os6_turno_aberto_saida.py:337 (c28)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_falha_da_fabrica_mantem_evento_pendente_e_preserva_carimbo_e_fecho volta | remover o NameError que intercepta a falha da fábrica | app/ponto/tests/test_os6_turno_aberto_saida.py:596 (c28)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_k6_falha_no_insert_da_retencao_de_setembro_impede_baixa volta | corrigir o carregador antes de aferir o INSERT K6 | app/ponto/tests/test_os6_turno_aberto_saida.py:337 (c28)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_outbox_reserva_evento_posterior_ao_inicio_da_rodada volta | carregar a dependência do consumidor no pai | app/ponto/tests/test_os6_turno_aberto_saida.py:337 (c28)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_cadastro_da_frota_lavra_a_folga_antes_do_consumo ok | asserções de reescrita e julgamento mordem nos dois subcasos | app/ponto/tests/test_e4b_c5_sem_banco.py:1186 (c28)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_RED_juiz_responde_igual_para_os_tres_chamadores volta | o cenário novo já passa no pai, tratar como controle ou demonstrar a diferença de regra na asserção | app/ponto/tests/test_e4b_c5_sem_banco.py:1430 (c28), app/ponto/supra_juiz.py:606 (pai)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_admin_tipo volta | carregar _reescrever_grade_gerada do pai | app/ponto/tests/test_cadastro_futuro_sem_banco.py:541 (c29)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_calendario_alcanca_gerada_alem_da_janela_e_so_ela volta | mesmo ajuste de carregador | app/ponto/tests/test_cadastro_futuro_sem_banco.py:698 (c29)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_calendario_preserva_foto_manual_e_passado volta | mesmo ajuste de carregador | app/ponto/tests/test_cadastro_futuro_sem_banco.py:684 (c29)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_corrigir_escala_retroativa_com_piso_amanha volta | mesmo ajuste de carregador | app/ponto/tests/test_cadastro_futuro_sem_banco.py:666 (c29)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_executar_vinculo volta | mesmo ajuste de carregador | app/ponto/tests/test_cadastro_futuro_sem_banco.py:480 (c29)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_fechar_vigencia volta | mesmo ajuste de carregador | app/ponto/tests/test_cadastro_futuro_sem_banco.py:505 (c29)
-RED-CERTO E4B-SCA-25-COBRANCA-INDEVIDA test_feriado_excluido volta | mesmo ajuste de carregador | app/ponto/tests/test_cadastro_futuro_sem_banco.py:578 (c29)
-RED-CERTO E4B-SCA-25-COBRANCA-IN
-
-[truncado em 20000 de 25064 caracteres]
-
-## 06/12 05:35 · sessao 9449b075c249 · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: registrar 1 batida com mudança de data_turno em 129.923 apuráveis, 0 de 26.799 em 09/2026 e 0 de 4.631 em 12/2026 (DADO RASPADO:3) | onde: app/ponto/turnos.py:308
-
-```json
-{
-  "competencia_corrente": "2026-12",
-  "competencia_exportada_guardada": "2026-09",
-  "destaques_por_competencia_e_empresa": {
-    "2026-09": {
-      "1": {
-        "apuraveis": {"batidas": 59, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 59, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 13, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 13, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
-      },
-      "2": {
-        "apuraveis": {"batidas": 20914, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 505, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 432, "data_turno_diferente": 0}, "igual_hf": {"batidas": 48, "data_turno_diferente": 0}, "sem_hf": {"batidas": 15170, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 1610, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 1488, "data_turno_diferente": 0}, "igual_hf": {"batidas": 188, "data_turno_diferente": 0}, "sem_hf": {"batidas": 159, "data_turno_diferente": 0}}
-      },
-      "3": {
-        "apuraveis": {"batidas": 4785, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 83, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 106, "data_turno_diferente": 0}, "igual_hf": {"batidas": 10, "data_turno_diferente": 0}, "sem_hf": {"batidas": 3433, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 330, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 415, "data_turno_diferente": 0}, "igual_hf": {"batidas": 48, "data_turno_diferente": 0}, "sem_hf": {"batidas": 74, "data_turno_diferente": 0}}
-      },
-      "4": {
-        "apuraveis": {"batidas": 1041, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 38, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 28, "data_turno_diferente": 0}, "igual_hf": {"batidas": 2, "data_turno_diferente": 0}, "sem_hf": {"batidas": 648, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 97, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 74, "data_turno_diferente": 0}, "igual_hf": {"batidas": 10, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
-      },
-      "20": {
-        "apuraveis": {"batidas": 0, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
-      },
-      "21": {
-        "apuraveis": {"batidas": 0, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
-      },
-      "29": {
-        "apuraveis": {"batidas": 0, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
-      }
-    },
-    "2026-12": {
-      "1": {
-        "apuraveis": {"batidas": 15, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 15, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 1, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 1, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
-      },
-      "2": {
-        "apuraveis": {"batidas": 3742, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 87, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 88, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 2660, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 249, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 276, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 1, "data_turno_diferente": 0}}
-      },
-      "3": {
-        "apuraveis": {"batidas": 737, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 11, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 20, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 507, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 43, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 48, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
-      },
-      "4": {
-        "apuraveis": {"batidas": 137, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 7, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 7, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 67, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 13, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 13, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
-      },
-      "20": {
-        "apuraveis": {"batidas": 0, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
-      },
-      "21": {
-        "apuraveis": {"batidas": 0, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
-      },
-      "29": {
-        "apuraveis": {"batidas": 0, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
-      }
-    }
-  },
-  "fuso": "UTC-03:00",
-  "por_empresa_e_competencia": {
-    "1": {
-      "2026-07": {
-        "apuraveis": {"batidas": 2, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 2, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 2, "data_turno_diferente": 0}}
-      },
-      "2026-09": {
-        "apuraveis": {"batidas": 59, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 59, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 13, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 13, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
-      },
-      "2026-10": {
-        "apuraveis": {"batidas": 115, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 115, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 32, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 32, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
-      },
-      "2026-11": {
-        "apuraveis": {"batidas": 104, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 104, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 26, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 24, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
-      },
-      "2026-12": {
-        "apuraveis": {"batidas": 15, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 15, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 1, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 1, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
-      }
-    },
-    "2": {
-      "2026-04": {
-        "apuraveis": {"batidas": 2, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 2, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 2, "data_turno_diferente": 0}}
-      },
-      "2026-05": {
-        "apuraveis": {"batidas": 30, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 29, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 1, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 5, "data_turno_diferente": 0}, "igual_hf": {"batidas": 1, "data_turno_diferente": 0}, "sem_hf": {"batidas": 1, "data_turno_diferente": 0}}
-      },
-      "2026-06": {
-        "apuraveis": {"batidas": 154, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 5, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 6, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 118, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 14, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 9, "data_turno_diferente": 0}, "igual_hf": {"batidas": 4, "data_turno_diferente": 0}, "sem_hf": {"batidas": 40, "data_turno_diferente": 0}}
-      },
-      "2026-07": {
-        "apuraveis": {"batidas": 7315, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 182, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 133, "data_turno_diferente": 0}, "igual_hf": {"batidas": 10, "data_turno_diferente": 0}, "sem_hf": {"batidas": 5369, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 594, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 489, "data_turno_diferente": 0}, "igual_hf": {"batidas": 47, "data_turno_diferente": 0}, "sem_hf": {"batidas": 108, "data_turno_diferente": 0}}
-      },
-      "2026-08": {
-        "apuraveis": {"batidas": 20772, "data_turno_diferente": 1},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 582, "data_turno_diferente": 1}, "hf_1min_a_10min": {"batidas": 430, "data_turno_diferente": 0}, "igual_hf": {"batidas": 52, "data_turno_diferente": 1}, "sem_hf": {"batidas": 14890, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 1695, "data_turno_diferente": 1}, "hf_1min_a_10min": {"batidas": 1482, "data_turno_diferente": 0}, "igual_hf": {"batidas": 146, "data_turno_diferente": 1}, "sem_hf": {"batidas": 133, "data_turno_diferente": 0}}
-      },
-      "2026-09": {
-        "apuraveis": {"batidas": 20914, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 505, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 432, "data_turno_diferente": 0}, "igual_hf": {"batidas": 48, "data_turno_diferente": 0}, "sem_hf": {"batidas": 15170, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 1610, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 1488, "data_turno_diferente": 0}, "igual_hf": {"batidas": 188, "data_turno_diferente": 0}, "sem_hf": {"batidas": 159, "data_turno_diferente": 0}}
-      },
-      "2026-10": {
-        "apuraveis": {"batidas": 21887, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 571, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 446, "data_turno_diferente": 0}, "igual_hf": {"batidas": 61, "data_turno_diferente": 0}, "sem_hf": {"batidas": 15823, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 1662, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 1429, "data_turno_diferente": 0}, "igual_hf": {"batidas": 189, "data_turno_diferente": 0}, "sem_hf": {"batidas": 28, "data_turno_diferente": 0}}
-      },
-      "2026-11": {
-        "apuraveis": {"batidas": 21082, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 549, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 501, "data_turno_diferente": 0}, "igual_hf": {"batidas": 33, "data_turno_diferente": 0}, "sem_hf": {"batidas": 15017, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 1573, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 1527, "data_turno_diferente": 0}, "igual_hf": {"batidas": 128, "data_turno_diferente": 0}, "sem_hf": {"batidas": 73, "data_turno_diferente": 0}}
-      },
-      "2026-12": {
-        "apuraveis": {"batidas": 3742, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 87, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 88, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 2660, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 249, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 276, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 1, "data_turno_diferente": 0}}
-      }
-    },
-    "3": {
-      "2026-05": {
-        "apuraveis": {"batidas": 97, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 4, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 4, "data_turno_diferente": 0}, "sem_hf": {"batidas": 46, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 4, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 4, "data_turno_diferente": 0}, "sem_hf": {"batidas": 32, "data_turno_diferente": 0}}
-      },
-      "2026-06": {
-        "apuraveis": {"batidas": 1900, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 19, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 52, "data_turno_diferente": 0}, "igual_hf": {"batidas": 8, "data_turno_diferente": 0}, "sem_hf": {"batidas": 1250, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 94, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 163, "data_turno_diferente": 0}, "igual_hf": {"batidas": 34, "data_turno_diferente": 0}, "sem_hf": {"batidas": 96, "data_turno_diferente": 0}}
-      },
-      "2026-07": {
-        "apuraveis": {"batidas": 5537, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 93, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 118, "data_turno_diferente": 0}, "igual_hf": {"batidas": 10, "data_turno_diferente": 0}, "sem_hf": {"batidas": 3772, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 313, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 458, "data_turno_diferente": 0}, "igual_hf": {"batidas": 46, "data_turno_diferente": 0}, "sem_hf": {"batidas": 147, "data_turno_diferente": 0}}
-      },
-      "2026-08": {
-        "apuraveis": {"batidas": 4959, "data_turno_diferente": 0},
-        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 81, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 130, "data_turno_diferente": 0}, "igual_hf": {"batidas": 14, "data_turno_diferente": 0}, "sem_hf": {"batidas": 3442, "data_turno_diferente": 0}},
-        "hf_do_dia_civil": {"hf_0s_a_59s":
-
-[truncado em 20000 de 35352 caracteres]
-
-## 06/12 05:32 · sessao f7037a2789bc · E4B-SCA-25-COBRANCA-INDEVIDA · leitura · origem=Code
-
-RESUMO: bloqueia 19 | proximo: validar a base com fixtures compatíveis e confirmar a coleta dos dois REDs ausentes | onde: app/ponto/tests/test_os6_turno_aberto_saida.py:337
-
-Das 27 ocorrências, **8 atingem a asserção da regra e 19 são artefatos da execução mista**. Entre os artefatos, 17 ocorrências são de métodos antigos e 2 de métodos novos. A origem de cada método foi apurada com `git log -S 'def test_…('` na ancestralidade de `5637f6735`. As linhas abaixo seguem a ordem do anexo e citam o ponto da falha.
-
-### 27 ocorrências
-
-`test_red_2_intervalo_frota_sem_recalculo` | ANTIGO `1992f7a41` | ARTEFATO — c28 trocou a expectativa anterior por uma comparação que levanta `TypeError` com `julgada_em=None`. `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:293`, `c27:app/chamados/tests/test_e2_celula_regenerada_reavalia.py:290`  
-`test_RED_c32_rejulgamento_e_pos_vinculo_leem_a_via_humana` (`leitor='porta'`) | NOVO `d03c5af1d` | ARTEFATO — a chamada omite `motivo_recalculo`, obrigatório na assinatura c27. `app/ponto/tests/test_e4b_c5_sem_banco.py:1487`, `c27:app/ponto/portas/celula.py:406`  
-`test_MUTANTE_localdate_no_rabo_morre` | ANTIGO `58de06922` | ARTEFATO — a âncora de texto atualizada em c33 procura `hoje` onde c27 usa `_hoje_j`. O mutante aborta antes do cenário. `app/colaboradores/tests/test_feriado_matriz_p1.py:59`, `app/colaboradores/tests/test_feriado_matriz_p1.py:86`, `c27:app/ponto/portas/celula.py:478`  
-`test_MUTANTE_maior_vira_maior_igual_morre` | ANTIGO `58de06922` | ARTEFATO — a mesma incompatibilidade de âncora impede aplicar a troca de `>` por `>=`. `app/colaboradores/tests/test_feriado_matriz_p1.py:71`, `app/colaboradores/tests/test_feriado_matriz_p1.py:86`, `c27:app/ponto/portas/celula.py:478`  
-`test_RED_36424_o_evento_executa_csf_uma_vez_com_premissa_viva` | ANTIGO `1992f7a41` | ARTEFATO — `falhas=1` no consumidor montado por AST com o auxiliar ausente. `app/ponto/tests/test_e4b_c5_sem_banco.py:254`  
-`test_RED_conversa_impede_retratacao_generica_do_turno` (`premissa_morta=False`) | ANTIGO `1992f7a41` | ARTEFATO — `falhas=1` no mesmo consumidor isolado. `app/ponto/tests/test_e4b_c5_sem_banco.py:320`  
-`test_RED_conversa_impede_retratacao_generica_do_turno` (`premissa_morta=True`) | ANTIGO `1992f7a41` | ARTEFATO — `falhas=1` no mesmo consumidor isolado. `app/ponto/tests/test_e4b_c5_sem_banco.py:320`  
-`test_RED_conversa_redirecionada_impede_fecho_por_lastro` | ANTIGO `1992f7a41` | ARTEFATO — `falhas=1` no mesmo consumidor isolado. `app/ponto/tests/test_e4b_c5_sem_banco.py:278`  
-`test_RED_evento_da_frota_le_a_folga_sem_despachar_ao_cartorio` | NOVO `71185a8c4` | ARTEFATO — o contador cai antes de `cartorio.assert_not_called()`, que verifica a regra. `app/ponto/tests/test_e4b_c5_sem_banco.py:429`, `app/ponto/tests/test_e4b_c5_sem_banco.py:430`  
-`test_RED_evento_executa_csf_antes_da_absolvicao_generica` | ANTIGO `5710be966` | ARTEFATO — `falhas=1` no consumidor isolado. `app/ponto/tests/test_e4b_c5_sem_banco.py:347`  
-`test_RED_folga_de_hoje_reentrega_amanha_e_fecha` | ANTIGO `1992f7a41` | ARTEFATO — `falhas=1` no consumidor isolado. `app/ponto/tests/test_e4b_c5_sem_banco.py:402`  
-`test_RED_c32_frota_lavra_folga_com_carimbos_iguais` | NOVO `d03c5af1d` | RED-CERTO — os carimbos estão iguais e a folga está gravada, mas falta a lavra do chamado. `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:334`, `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:336`  
-`test_RED_c32_rejulgamento_e_pos_vinculo_leem_a_via_humana` (`leitor='pos_vinculo'`) | NOVO `d03c5af1d` | RED-CERTO — c27 pula as duas células pelo veredito, embora só uma tenha via humana. `app/ponto/tests/test_e4b_c5_sem_banco.py:1467`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1493`, `c27:app/colaboradores/services/pos_vinculo.py:68`  
-`test_RED_42148_saida_religa_no_corte_carimba_e_fecha_antes_da_baixa` | ANTIGO `941570863` | ARTEFATO — `NameError` registrado no evento. `app/ponto/tests/test_os6_turno_aberto_saida.py:100`, `app/ponto/tests/test_os6_turno_aberto_saida.py:620`  
-`test_RED_e2_falha_de_c7_desfaz_carimbo_e_segunda_passada_fecha` | ANTIGO `941570863` | ARTEFATO — o evento registra `NameError` antes da falha de C7 injetada pelo teste. `app/ponto/tests/test_os6_turno_aberto_saida.py:106`, `app/ponto/tests/test_os6_turno_aberto_saida.py:610`  
-`test_RED_e2_falha_de_carimbo_interrompe_as_etapas_que_dependem_dele` | ANTIGO `941570863` | ARTEFATO — o evento registra `NameError` antes da falha de carimbo esperada. `app/ponto/tests/test_os6_turno_aberto_saida.py:112`, `app/ponto/tests/test_os6_turno_aberto_saida.py:610`  
-`test_RED_e2_falha_python_do_c6_impede_baixa_e_permite_repetir` | ANTIGO `941570863` | ARTEFATO — o evento registra `NameError` antes da falha de C6 injetada pelo teste. `app/ponto/tests/test_os6_turno_aberto_saida.py:109`, `app/ponto/tests/test_os6_turno_aberto_saida.py:610`  
-`test_RED_e2_retem_setembro_entregue_e_processa_novembro` | ANTIGO `941570863` | ARTEFATO — `NameError` registrado no evento. `app/ponto/tests/test_os6_turno_aberto_saida.py:115`, `app/ponto/tests/test_os6_turno_aberto_saida.py:620`  
-`test_RED_falha_da_fabrica_mantem_evento_pendente_e_preserva_carimbo_e_fecho` | ANTIGO `f733f25c4` | ARTEFATO — o evento registra `NameError` antes da falha de fábrica esperada. `app/ponto/tests/test_os6_turno_aberto_saida.py:596`, `c27:app/chamados/reconciliador.py:1593`  
-`test_RED_k6_falha_no_insert_da_retencao_de_setembro_impede_baixa` | ANTIGO `96dc3ea35` | ARTEFATO — a chamada ao auxiliar ausente precede o INSERT. A lista vazia é verificada antes da leitura do erro do evento. `c27:app/chamados/reconciliador.py:1640`, `c27:app/chamados/reconciliador.py:1644`, `app/ponto/tests/test_os6_turno_aberto_saida.py:606`  
-`test_RED_outbox_reserva_evento_posterior_ao_inicio_da_rodada` | ANTIGO `acd0e673c` | ARTEFATO — `NameError` no evento da rodada. `app/ponto/tests/test_os6_turno_aberto_saida.py:103`, `app/ponto/tests/test_os6_turno_aberto_saida.py:620`  
-`test_RED_c32_carimbo_nao_decide_despacho_da_folga` (`julgada_em_anterior=14:00:00`) | NOVO `d03c5af1d` | RED-CERTO — com carimbos iguais, o evento sai sem a lavra. `app/ponto/tests/test_e4b_c5_sem_banco.py:1292`  
-`test_RED_c32_carimbo_nao_decide_despacho_da_folga` (`julgada_em_anterior=14:00:01`) | NOVO `d03c5af1d` | RED-CERTO — com julgamento anterior à operação mas carimbo maior que o da reescrita, o evento também sai sem a lavra. `app/ponto/tests/test_e4b_c5_sem_banco.py:1284`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1292`  
-`test_RED_c32_folga_com_decisao_humana_chega_ao_juiz` | NOVO `d03c5af1d` | RED-CERTO — o juiz recebe zero chamadas para a folga com decisão humana. `app/ponto/tests/test_e4b_c5_sem_banco.py:1299`  
-`test_RED_cadastro_da_frota_lavra_a_folga_antes_do_consumo` (`fim_vinculo=None`) | NOVO `71185a8c4` | RED-CERTO — a folga reescrita mantém o julgamento anterior à reescrita. `app/ponto/tests/test_e4b_c5_sem_banco.py:1213`  
-`test_RED_cadastro_da_frota_lavra_a_folga_antes_do_consumo` (`fim_vinculo=2026-12-02`) | NOVO `71185a8c4` | RED-CERTO — a célula vira folga, mas c27 grava só `trabalha` e `dna` nesse ramo e deixa `regenerada_em=None`. A asserção do carimbo falha antes da checagem da lavra. `app/ponto/tests/test_e4b_c5_sem_banco.py:1210`, `c27:app/ponto/portas/celula.py:272`, `c27:app/ponto/portas/celula.py:279`  
-`test_RED_com_recalculo_reescrita_lavra_antes_do_evento` | NOVO `9704418a6` | RED-CERTO — o evento é emitido com a hora do julgamento anterior à reescrita. `app/ponto/tests/test_e4b_c5_sem_banco.py:1280`, `c27:app/ponto/portas/celula.py:328`
-
-### Por que o `NameError` aparece
-
-**A omissão veio de c28 `71185a8c4`.** O teste extrai funções individuais do fonte por AST e as executa no dicionário `rec`. Em c27, o OS6 incluía `_julgar_folgas_reescritas_do_lote` nessa lista. C28 retirou a inclusão junto com a chamada e a definição no reconciliador. Na combinação do anexo, a função continua definida no arquivo c27, mas o carregador dos testes c33 executa apenas os nós da lista e deixa esse nome fora de `rec`. A chamada c27 então levanta `NameError`. `app/chamados/tests/e4_apoio.py:8`, `app/chamados/tests/e4_apoio.py:14`, `c27:app/ponto/tests/test_os6_turno_aberto_saida.py:340`, `app/ponto/tests/test_os6_turno_aberto_saida.py:337`, `c27:app/chamados/reconciliador.py:1640`, `c27:app/chamados/reconciliador.py:1666`.
-
-O consumidor captura a exceção, grava `evento.erro` e soma `falhas`. O carregador de `EntregaCsfTest` perdeu a mesma inclusão em c28. Isso explica estaticamente os sete `falhas=1` dessa classe e o INSERT ausente no caso K6. A mensagem interna desses oito casos é [nao verificado], pois o anexo mostra apenas o contador ou a lista vazia. Com os testes próprios de c27, o nome é carregado e esse `NameError` específico fica explicado pela mistura de versões. O resultado de uma execução de c27 com seus próprios testes é [nao verificado]. `c27:app/chamados/reconciliador.py:1605`, `c27:app/chamados/reconciliador.py:1612`, `c27:app/chamados/reconciliador.py:1620`, `c27:app/ponto/tests/test_e4b_c5_sem_banco.py:224`, `app/ponto/tests/test_e4b_c5_sem_banco.py:224`, `app/ponto/tests/test_os6_turno_aberto_saida.py:606`.
-
-### Novos ausentes dos `ERROR` e `FAIL`
-
-- `test_RED_frota_sem_cobranca_viva_nao_despacha_folga_ao_cartorio` | NOVO `9704418a6` (c29). Os dois subcasos retornam após `salvar_tipo`. A frota de c27 já chama a regeneração com `recalculo=False`, e o julgamento nessa base depende de `recalculo`. A expectativa de zero despachos já é satisfeita em c27. `app/ponto/tests/test_e4b_c5_sem_banco.py:1206`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1266`, `c27:app/escala/services/cadastro_tipo.py:353`, `c27:app/ponto/portas/celula.py:469`.
-- `test_RED_frota_sem_cobranca_viva_nao_trava_colaborador` | NOVO `4f06df941` (c30). A regeneração de c27 já entra no bloco de escrita sem essa trava. A trava que o teste verifica existia em c29 para o caminho com `recalculo=False`. `app/ponto/tests/test_e4b_c5_sem_banco.py:1273`, `c27:app/ponto/portas/celula.py:225`, `c29:app/ponto/portas/celula.py:235`.
-
-Os nove módulos de teste alterados somam 180 métodos, o total informado no anexo. Os dois métodos ausentes pertencem à mesma classe que aparece entre as falhas, e a leitura do caminho executado sustenta que ambos **não mordem em c27**. A lista literal dos nove labels e o resultado individual dos testes que passaram são [nao verificado]. `app/ponto/tests/test_e4b_c5_sem_banco.py:941`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1266`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1273`.
-
-## 06/12 05:31 · sessao 82a168bb074b · - · - · origem=Ronald (tmux)
-
-O `NameError` é um artefato do ensaio misto. No c27, o teste OS6 carregava `_julgar_folgas_reescritas_do_lote` no dicionário `rec`. O c28 `71185a8c4` tirou essa entrada da lista de extração, e o c33 herdou a remoção. `funcao()` compila uma função por vez com `rec` como namespace, de modo que uma definição presente no arquivo pode faltar no namespace. O c27 chama o nome em `:1640` e o define em `:1666`. A fixture do próprio c27 inclui o nome e usa uma célula de trabalho sem carimbo de reescrita, que o helper descarta. O resultado integral de c27 com seus próprios testes segue [nao verificado]. `c27:app/ponto/tests/test_os6_turno_aberto_saida.py:160`, `c27:app/ponto/tests/test_os6_turno_aberto_saida.py:340`, `app/ponto/tests/test_os6_turno_aberto_saida.py:337`, `app/chamados/tests/e4_apoio.py:8`, `c27:app/chamados/reconciliador.py:1640`, `c27:app/chamados/reconciliador.py:1666`, `c27:app/chamados/reconciliador.py:1676`.
-
-| Teste OS6 | Origem e classificação | [nao verificado]
-|---|---|
-| `test_RED_42148_saida_religa_no_corte_carimba_e_fecha_antes_da_baixa` | ANTIGO `941570863` · ARTEFATO · `NameError` em `app/ponto/tests/test_os6_turno_aberto_saida.py:620` |
-| `test_RED_e2_falha_de_c7_desfaz_carimbo_e_segunda_passada_fecha` | ANTIGO `941570863` · ARTEFATO · `NameError` em `app/ponto/tests/test_os6_turno_aberto_saida.py:610` |
-| `test_RED_e2_falha_de_carimbo_interrompe_as_etapas_que_dependem_dele` | ANTIGO `941570863` · ARTEFATO · `NameError` em `app/ponto/tests/test_os6_turno_aberto_saida.py:610` |
-| `test_RED_e2_falha_python_do_c6_impede_baixa_e_permite_repetir` | ANTIGO `941570863` · ARTEFATO · `NameError` em `app/ponto/tests/test_os6_turno_aberto_saida.py:610` |
-| `test_RED_e2_retem_setembro_entregue_e_processa_novembro` | ANTIGO `941570863` · ARTEFATO · `NameError` em `app/ponto/tests/test_os6_turno_aberto_saida.py:620` |
-| `test_RED_falha_da_fabrica_mantem_evento_pendente_e_preserva_carimbo_e_fecho` | ANTIGO `f733f25c4` · ARTEFATO · `NameError` em `app/ponto/tests/test_os6_turno_aberto_saida.py:596` |
-| `test_RED_k6_falha_no_insert_da_retencao_de_setembro_impede_baixa` | ANTIGO `96dc3ea35` · ARTEFATO · `[] != [23]` em `app/ponto/tests/test_os6_turno_aberto_saida.py:606`. A chamada do helper ausente antecede `registrar_retencao` em `c27:app/chamados/reconciliador.py:1640` e `c27:app/chamados/reconciliador.py:1644`. Erro interno desta ocorrência [nao verificado]. |
-| `test_RED_outbox_reserva_evento_posterior_ao_inicio_da_rodada` | ANTIGO `acd0e673c` · ARTEFATO · `NameError` em `app/ponto/tests/test_os6_turno_aberto_saida.py:620` |
-
-A fixture de `EntregaCsfTest` perdeu a mesma entrada em `71185a8c4`. Isso explica estaticamente as sete ocorrências de `falhas=1` na classe. O log só imprime o contador para elas, então a exceção interna individual segue [nao verificado]. `c27:app/ponto/tests/test_e4b_c5_sem_banco.py:224`, `app/ponto/tests/test_e4b_c5_sem_banco.py:224`, `c27:app/chamados/reconciliador.py:1605`, `c27:app/chamados/reconciliador.py:1620`.
-
-Dois métodos adicionados ficaram fora da lista de falhas: `test_RED_frota_sem_cobranca_viva_nao_despacha_folga_ao_cartorio` (`9704418a6`, c29) e `test_RED_frota_sem_cobranca_viva_nao_trava_colaborador` (`4f06df941`, c30). Ambos pertencem à classe com falhas registradas no anexo. A passagem individual é inferida pela ausência de falhas, já que o anexo não lista os sucessos nominalmente. `app/ponto/tests/test_e4b_c5_sem_banco.py:939`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1266`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1273`.
-
-## 06/12 05:31 · sessao 06d01f0536f9 · - · - · origem=Ronald (tmux)
-
-A faixa introduz 9 nomes de teste, incluindo uma substituição em c28. Os únicos ausentes das ocorrências ERROR/FAIL são: [nao verificado]
-
-- `test_RED_frota_sem_cobranca_viva_nao_despacha_folga_ao_cartorio` — c29 `9704418a6`, confirmado por `git log -S`. Os dois subcasos verificam ausência de despacho e preservação do carimbo anterior. `app/ponto/tests/test_e4b_c5_sem_banco.py:1266`
-- `test_RED_frota_sem_cobranca_viva_nao_trava_colaborador` — c30 `4f06df941`, confirmado por `git log -S`. Verifica ausência da trava. `app/ponto/tests/test_e4b_c5_sem_banco.py:1273`
-
-Os nove módulos `test_*.py` tocados somam 180 métodos, exatamente a contagem do anexo. A classe inclui quatro métodos novos que constam do log e os dois acima, todos coletáveis e sem marca de skip. O comando literal dos nove labels está [nao verificado]. `app/ponto/tests/test_e4b_c5_sem_banco.py:941`
-
-Ambos os testes entram no ramo `legada=False` e param depois de `salvar_tipo`. A frota c27 usa `recalculo=False` e, portanto, pula o julgamento. A porta de regeneração c27 também não chama a trava introduzida no intervalo. Isso explica por que as duas asserções já são satisfeitas na base comum. `app/ponto/tests/test_e4b_c5_sem_banco.py:1206`, `5710be966:app/escala/services/cadastro_tipo.py:355`, `5710be966:app/ponto/portas/celula.py:225`, `5710be966:app/ponto/portas/celula.py:469`
-
-## 06/12 05:31 · sessao a4bd8bad978d · - · - · origem=Ronald (tmux)
-
-As sete ocorrências de `EntregaCsfTest` são artefatos do carregamento por AST. O c28 `71185a8c4` retirou `_julgar_folgas_reescritas_do_lote` da lista de funções que o teste carrega. A rotina c27 ainda chama o nome no namespace isolado e converte a exceção em `falhas=1`. O anexo imprime apenas o contador para esses sete casos, mas o encadeamento explica a falha antes das asserções de regra. `c33:app/ponto/tests/test_e4b_c5_sem_banco.py:217–229`, `app/chamados/tests/e4_apoio.py:8–20`, `c27:app/chamados/reconciliador.py:1593`, `:1605–1620`, `:1640`.
-
-- `test_RED_36424_o_evento_executa_csf_uma_vez_com_premissa_viva` | ANTIGO `1992f7a41` | ARTEFATO, global omitida no carregamento AST. `app/ponto/tests/test_e4b_c5_sem_banco.py:254`.
-- `test_RED_conversa_impede_retratacao_generica_do_turno` (`premissa_morta=False`) | ANTIGO `1992f7a41` | ARTEFATO, global omitida no carregamento AST. `app/ponto/tests/test_e4b_c5_sem_banco.py:320`.
-- `test_RED_conversa_impede_retratacao_generica_do_turno` (`premissa_morta=True`) | ANTIGO `1992f7a41` | ARTEFATO, global omitida no carregamento AST. `app/ponto/tests/test_e4b_c5_sem_banco.py:320`.
-- `test_RED_conversa_redirecionada_impede_fecho_por_lastro` | ANTIGO `1992f7a41` | ARTEFATO, global omitida no carregamento AST. `app/ponto/tests/test_e4b_c5_sem_banco.py:278`.
-- `test_RED_evento_da_frota_le_a_folga_sem_despachar_ao_cartorio` | NOVO `71185a8c4` | ARTEFATO, global omitida no carregamento AST. A execução para no contador em `app/ponto/tests/test_e4b_c5_sem_banco.py:429`, antes de `cartorio.assert_not_called()` em `:430`.
-- `test_RED_evento_executa_csf_antes_da_absolvicao_generica` | ANTIGO `5710be966` | ARTEFATO, global omitida no carregamento AST. `app/ponto/tests/test_e4b_c5_sem_banco.py:347`.
-- `test_RED_folga_de_hoje_reentrega_amanha_e_fecha` | ANTIGO `1992f7a41` | ARTEFATO, global omitida no carregamento AST. `app/ponto/tests/test_e4b_c5_sem_banco.py:402`.
-- `test_MUTANTE_localdate_no_rabo_morre` | ANTIGO `58de06922` | ARTEFATO, o padrão atualizado em c33 aborta a aplicação do mutante. `c33:app/colaboradores/tests/test_feriado_matriz_p1.py:59`, `:86`, `:153`, `c27:app/ponto/portas/celula.py:473`, `:478`.
-- `test_MUTANTE_maior_vira_maior_igual_morre` | ANTIGO `58de06922` | ARTEFATO, o padrão atualizado em c33 aborta a aplicação do mutante. `c33:app/colaboradores/tests/test_feriado_matriz_p1.py:71`, `:86`, `:162`, `c27:app/ponto/portas/celula.py:478`.
-
-O carregador original de c27 inclui o auxiliar tanto em Entrega quanto em OS6. O c28 remove a inclusão dos dois testes junto com a definição e a chamada do código. O `NameError` específico está explicado pela combinação do carregador novo com a chamada antiga. O resultado de uma execução integral do próprio c27 é [nao verificado]. `c27:app/ponto/tests/test_e4b_c5_sem_banco.py:224`, `c27:app/ponto/tests/test_os6_turno_aberto_saida.py:340`, `c33:app/ponto/tests/test_os6_turno_aberto_saida.py:337–343`, `c27:app/chamados/reconciliador.py:1640`, `:1666`. [nao verificado]
-
-No K6, a chamada ao auxiliar precede o trecho que coleta e registra a retenção, o que explica estaticamente a lista sem INSERT. O anexo traz `[] != [23]`; a exceção individual de K6 é [nao verificado]. `c27:app/chamados/reconciliador.py:1640–1644`, `c33:app/ponto/tests/test_os6_turno_aberto_saida.py:437–443`, `:603–610`.
-
-## 06/12 05:22 · sessao bf9fbf7e0f8d · E4B-SCA-25-COBRANCA-INDEVIDA · sonda · origem=Code
-
-RESUMO: verde | proximo: usar 0 de 191 na GUARDA 09/2026 | onde: app/docs/RELATO.md:403
-
-1. **O universo é plausível e não vazio.** O JSON traz `"celulas_total": 159152`, `"celulas_com_veredito": 148886` e `"celulas_veredito_no_alvo": 839`. A distribuição `{"faltou": 108, "justificado": 57, "trabalhou": 674}` soma `839` e coincide com os valores de `VEREDITOS_ADMIN` e `_HUMANOS`. Dentro do alvo, o filtro `veredito_via IS NULL OR veredito_via <> 'admin'` deveria retornar **0**, pois `"alvo_por_via": {"admin": 839}` cobre o alvo inteiro. (`app/escala/models.py:1772`, `app/colaboradores/services/pos_vinculo.py:15`, `app/docs/RELATO.md:403`)
-2. **O zero da `sonda_via_c33` se confirma no JSON fornecido.** São **0 de 839** no total e **0 de 191** em `2026-09`, onde o JSON traz `"c32_rejulgaria": 0`. A execução em PROD e o código da sonda que gerou este JSON ficam [nao verificado]. (`app/docs/RELATO.md:403`)
-3. **Impacto do achado 2 na GUARDA 09/2026: 0 células do alvo com via diferente de `admin` e 0 com via nula.** O JSON traz `"alvo_09_2026_por_via": {"admin": 191}`. Na cópia, a lavra do cartório preserva o veredito quando a via é `admin`. (`app/ponto/portas/celula.py:1114`, `app/ponto/portas/celula.py:1121`)
-
-## 06/12 05:21 · sessao c7b8d3af385a · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: revisar a SONDA corrigida | onde: sonda_falhou.py:143
-
-### Causas e caminhos de falha
-
-1. **`TypeError` confirmado no anexo.** `contar_faixas` exige `mudou`. A chamada da faixa civil passa esse argumento e a chamada da véspera noturna o omite. A primeira batida que chegar à segunda chamada encerra a sonda, inclusive quando `hf_noturno` é `None`. A exceção que efetivamente produziu o `rc=1` em PROD é [nao verificado]. `sonda_falhou.py:91`, `sonda_falhou.py:137`, `sonda_falhou.py:143`.
-
-2. **Envelope e guarda de transação.** Em PROD, o wrapper monta a árvore em `/app:ro`, usa `config.settings.saas` e chama `python manage.py tenant_command shell --schema=juliani --command "exec(...)"` com a role `leitor`. O envelope inicia um processo de shell Django e o `atomic()` explícito está na sonda. O settings da cópia usa o backend PostgreSQL de `django-tenants` com o autocommit padrão do Django. Se a conexão chegar com `in_atomic_block=True` ou autocommit desligado, o anexo levanta seu próprio `RuntimeError`. Se `get_autocommit()` falhar ao obter a conexão, a exceção também escapa. O estado da conexão na execução de PROD é [nao verificado]. `bin/sonda_leitura.sh:93`, `bin/sonda_leitura.sh:128`, `bin/sonda_leitura.sh:140`, `bin/sonda_leitura.sh:232`, `bin/sonda_leitura.sh:235`, `bin/sonda_leitura.sh:239`, `app/config/settings/saas.py:83`, `sonda_falhou.py:147`.
-
-3. **`SET TRANSACTION` e `.iterator()`.** O anexo pede `REPEATABLE READ, READ ONLY` antes da primeira consulta ORM explícita do seu `atomic()`. Uma consulta que já tenha fixado o snapshot **na mesma transação** pode fazer o `SET` falhar. O `.iterator()` aparece depois do `SET` e é consumido dentro do `atomic()`, portanto sua posição no anexo não causa um `SET` tardio. Falhas do cursor ou do banco durante a leitura também escapam no original. O SQL emitido pelas dependências e o estado do cursor naquela execução são [nao verificado]. A correção usa o cursor do driver para o `SET` antes do primeiro cursor ORM da transação e materializa páginas por colaborador. `sonda_falhou.py:152`, `sonda_falhou.py:154`, `sonda_falhou.py:158`, `sonda_falhou.py:163`, `app/requirements.txt:16`, `app/requirements.txt:21`.
-
-4. **Vínculo, aridade e chaves conferem.** `celulas_do_periodo` retorna `dict[(colaborador_id, data), CelulaDia]`. Cada valor tem `escala_geradora_id`, que pode ser nulo e é aceito em `mais=`. `vinculo_do_dia` recebe o mesmo mapa e devolve `EscalaColaborador` ou `None`. `EscalaColaborador.marcos_do_dia` aceita `celulas=` e devolve quatro itens. Seu fallback chama `TipoEscala.marcos_do_dia(data)`, que aceita só `data` e também devolve quatro itens. O anexo passa a keyword ao vínculo, como exige o contrato. `app/escala/alimentacao.py:54`, `app/escala/alimentacao.py:75`, `app/escala/alimentacao.py:157`, `app/escala/alimentacao.py:240`, `app/escala/alimentacao.py:281`, `app/escala/models.py:1703`, `app/escala/models.py:1109`, `app/escala/models.py:1144`, `app/escala/models.py:326`.
-
-5. **Horários e dados inválidos podem derrubar a leitura.** Os campos do template são `TimeField`. Os overrides e o DNA são convertidos para `time` antes do retorno normal. Um override malformado pode falhar no `.get`, no índice ou na conversão. Um `dna` ou `marcos` com estrutura inesperada pode falhar no `.get`, e um marco fora de `HH:MM` pode falhar no `.split`, no desempacotamento ou em `time(...)`. Isso alcança tanto a leitura das faixas como a carga histórica. Se um `str` chegar diretamente aos consumidores, há caminhos para `TypeError` em `combine` e nas comparações, e para `AttributeError` em `hi.hour`. Timestamp ingênuo também pode falhar em `localtime`. A presença desses dados em PROD é [nao verificado]. `app/escala/models.py:50`, `app/escala/models.py:214`, `app/escala/models.py:224`, `app/escala/models.py:337`, `app/escala/models.py:1135`, `app/escala/utils.py:19`, `app/escala/utils.py:103`, `app/escala/servico_jornada.py:111`, `app/ponto/turnos.py:55`, `app/ponto/turnos.py:236`, `app/ponto/turnos.py:343`, `app/ponto/turnos.py:3076`, `sonda_falhou.py:45`, `sonda_falhou.py:48`, `sonda_falhou.py:95`.
-
-6. **O histórico cobre as PKs apresentadas na mesma fotografia.** Nesta chamada sem recorte, evento ou `ate`, a carga usa o mesmo `batidas_apuraveis(None)`, filtrado pelos colaboradores do lote. Inicializa `dias` com a data civil de cada PK e sobrescreve as reclamadas por turno. A forma é `{cid: (turnos, dias)}`. Os acessos diretos do anexo poderiam levantar `KeyError` se faltasse `cid` ou `pk`. Com carga concluída, mesmos IDs e mesmo snapshot, a cobertura decorre desse código, inclusive para batida sem turno reclamante. `app/ponto/turnos.py:2932`, `app/ponto/turnos.py:2998`, `app/ponto/turnos.py:3019`, `app/ponto/turnos.py:3043`, `app/ponto/turnos.py:3079`, `app/ponto/turnos.py:3085`, `sonda_falhou.py:126`, `sonda_falhou.py:132`.
-
-7. **O patch alcança o juiz nesta cópia.** A carga chama `_turnos_do_colab_puro`, que chama `parear_turnos`, que chama `_mk`. `_mk` resolve `_data_do_turno` no próprio módulo `ponto.turnos`, onde a sonda aplica o patch. O predicado da cópia usa `<`; a variante inclusiva troca essa comparação por `<=`. `app/ponto/turnos.py:3077`, `app/ponto/turnos.py:1963`, `app/ponto/turnos.py:1498`, `app/ponto/turnos.py:325`, `app/ponto/turnos.py:308`, `sonda_falhou.py:62`.
-
-O wrapper registra o `rc` do `docker run` e encaminha a saída filtrada ao terminal. A linha da trilha, por si só, não distingue falha de inicialização de exceção no anexo. A árvore efetivamente montada e a causa da saída em PROD são [nao verificado]. `bin/sonda_leitura.sh:232`, `bin/sonda_leitura.sh:235`, `bin/sonda_leitura.sh:241`, `bin/sonda_leitura.sh:249`.
-
-### SONDA
-
-O JSON mantém as chaves e faixas do anexo. Uma batida observada continua em `batidas`. Quando falta o veredito, ela soma em `nao_julgado_data_turno` e fica fora de `data_turno_diferente`. Falha de leitura de marco soma no `nao_julgado_*` do eixo. Os contadores de conexão, abertura e enumeração contam falhas da etapa, pois o número de batidas pendentes pode ser desconhecido. Os históricos que falham em lote são tentados em lotes menores na mesma fotografia. Validação sintática feita em memória. Execução e contagens em PROD [nao verificado]. `sonda_falhou.py:67`, `sonda_falhou.py:76`, `sonda_falhou.py:176`, `app/ponto/turnos.py:3010`.
-
-```python
-import json
-from collections import Counter, defaultdict
-from datetime import datetime, time, timedelta, timezone as datetime_timezone
-from functools import lru_cache, partial
-from unittest.mock import patch
-
-from django.db import connection, transaction
-from django.utils import timezone
-
-from colaboradores.models import Empresa
-from escala.alimentacao import (
-    celulas_do_periodo,
-    escalas_do_periodo_por_colab,
-    vinculo_do_dia,
-)
-from escala.servico_jornada import turno_cruza_meia_noite
-from ponto import turnos
-
-
-SCHEMA = "juliani"
-FUSO = datetime_timezone(timedelta(hours=-3))
-UM_DIA = timedelta(days=1)
-COMPETENCIA_EXPORTADA = "2026-09"
-TAMANHO_LOTE = 16
-CIVIL = "hf_do_dia_civil"
-VESPERA = "hf_da_vespera_noturna"
-FAIXAS = ("sem_hf", "igual_hf", "hf_0s_a_59s", "hf_1min_a_10min")
-
-
-def hora(valor):
-    if valor is None:
-        return None
-    if isinstance(valor, str):
-        valor = time.fromisoformat(valor)
-    if not isinstance(valor, time) or valor.tzinfo is not None:
-        raise ValueError("Marco sem hora local valida")
-    return valor
-
-
-def data_do_turno(entrada, vespera, saida=None, cont_max_s=14 * 3600, *, inclui_hf):
-    referencia = entrada if entrada is not None else saida
-    dia = turnos.data_local(referencia.timestamp)
-    if not vespera:
-        return dia
-    hi, hf = map(hora, vespera)
-    if not turno_cruza_meia_noite(hi, hf):
-        return dia
-    if entrada is None:
-        cabe = turnos._cabe_na_jornada_da_vespera(dia, hi, hf, saida, cont_max_s)
-        return dia - UM_DIA if cabe else dia
-    t = timezone.localtime(entrada.timestamp).time()
-    minuto = t.hour * 60 + t.minute
-    minuto_hi = hi.hour * 60 + hi.minute
-    dentro = t <= hf if inclui_hf else t < hf
-    longe = (minuto_hi - minuto) % 1440 > turnos.VESPERA_LONGE_DO_INICIO_MIN
-    if dentro and longe:
-        if saida is not None and not turnos._cabe_na_jornada_da_vespera(
-            dia, hi, hf, saida, cont_max_s
-        ):
-            return dia
-        return dia - UM_DIA
-    return dia
-
-
-def julgar(ids, inclui_hf):
-    predicado = partial(data_do_turno, inclui_hf=inclui_hf)
-    with patch.object(turnos, "_data_do_turno", predicado):
-        return turnos._carregar_dias_das_batidas(ids)
-
-
-def mapa_de_dias(resultado, cid):
-    item = resultado.get(cid) if isinstance(resultado, dict) else None
-    if isinstance(item, tuple) and len(item) == 2 and isinstance(item[1], dict):
-        return item[1]
-    return None
-
-
-def historicos(ids):
-    etapa = "historico_exclusivo"
-    try:
-        with transaction.atomic():
-            base = julgar(ids, False)
-            etapa = "historico_inclusivo"
-            inclusivo = julgar(ids, True)
-            etapa = "savepoint_historico"
-    except Exception:
-        if len(ids) == 1:
-            yield ids[0], None, None, etapa
-        else:
-            meio = len(ids) // 2
-            yield from historicos(ids[:meio])
-            yield from historicos(ids[meio:])
-        return
-    for cid in ids:
-        yield cid, mapa_de_dias(base, cid), mapa_de_dias(inclusivo, cid), None
-
-
-def preparar_bordas(ids, inicio, fim):
-    try:
-        with transaction.atomic():
-            inicio -= UM_DIA
-            celulas = celulas_do_periodo(ids, inicio, fim)
-            escalas = escalas_do_periodo_por_colab(
-                ids, inicio, fim,
-                mais=[c.escala_geradora_id for c in celulas.values()],
-            )
-    except Exception:
-        return None
-
-    @lru_cache(maxsize=None)
-    def bordas(cid, dia):
-        try:
-            vinculo = vinculo_do_dia(cid, dia, escalas.get(cid, ()), celulas=celulas)
-            if vinculo is None:
-                return None, None
-            hi, hf, _, _ = vinculo.marcos_do_dia(dia, celulas=celulas)
-            return hi, hf
-        except Exception:
-            return None
-
-    return bordas
-
-
-def contagem():
-    return {"batidas": 0, "data_turno_diferente": 0}
-
-
-def contagem_competencia():
-    return {
-        "apuraveis": contagem(),
-        CIVIL: {faixa: contagem() for faixa in FAIXAS},
-        VESPERA: {faixa: contagem() for faixa in FAIXAS},
-    }
-
-
-def incrementar(contador, chave):
-    contador[chave] = contador.get(chave, 0) + 1
-
-
-def registrar(contador, mudou):
-    incrementar(contador, "batidas")
-    if mudou is None:
-        incrementar(contador, "nao_julgado_data_turno")
-    else:
-        contador["data_turno_diferente"] += mudou
-
-
-def faixas_da_batida(local, hf):
-    if hf is None:
-        return ("sem_hf",)
-    marco = datetime.combine(local.date(), hf, tzinfo=FUSO)
-    segundos = (local - marco).total_seconds()
-    if segundos == 0:
-        return ("igual_hf", "hf_0s_a_59s")
-    if 0 < segundos < 60:
-        return ("hf_0s_a_59s",)
-    if 60 <= segundos <= 600:
-        return ("hf_1min_a_10min",)
-    return ()
-
-
-def contar_hf(linha, eixo, bordas, cid, local, mudou, falhas):
-    motivo = "carga_bordas_" + eixo
-    try:
-        if bordas is not None:
-            motivo = eixo
-            dia = local.date() - UM_DIA if eixo == VESPERA else local.date()
-            par = bordas(cid, dia)
-            if par is not None:
-                hi, hf = par
-                hf = hora(hf)
-                if eixo == VESPERA and not turno_cruza_meia_noite(hora(hi), hf):
-                    hf = None
-                for faixa in faixas_da_batida(local, hf):
-                    registrar(linha[eixo][faixa], mudou)
-                return
-    except Exception:
-        pass
-    falhas[motivo] += 1
-    incrementar(linha, "nao_julgado_" + eixo)
-
-
-def contar_lote(marcas, por_empresa, falhas):
-    por_colab = defaultdict(list)
-    datas = set()
-    for cid, empresa, pk, timestamp in marcas:
-        try:
-            if not isinstance(timestamp, datetime):
-                falhas["timestamp"] += 1
-                continue
-            local = timezone.localtime(timestamp)
-        except (TypeError, ValueError, OverflowError):
-            falhas["timestamp"] += 1
-            continue
-        por_colab[cid].append((empresa, pk, local))
-        datas.add(local.date())
-    if not por_colab:
-        return
-
-    ids = list(por_colab)
-    bordas = preparar_bordas(ids, min(datas), max(datas))
-    for cid, base, inclusivo, erro in historicos(ids):
-        for empresa, pk, local in por_colab[cid]:
-            linha = por_empresa[empresa][local.strftime("%Y-%m")]
-            mudou = None
-            if erro is not None:
-                falhas[erro] += 1
-            elif base is None or inclusivo is None:
-                falhas["historico_sem_mapa"] += 1
-            elif base.get(pk) is None or inclusivo.get(pk) is None:
-                falhas["historico_sem_pk"] += 1
-            else:
-                mudou = base[pk] != inclusivo[pk]
-            registrar(linha["apuraveis"], mudou)
-            contar_hf(linha, CIVIL, bordas, cid, local, mudou, falhas)
-            contar_hf(linha, VESPERA, bordas, cid, local, mudou, falhas)
-
-
-def sondar():
-    por_empresa = defaultdict(lambda: defaultdict(contagem_competencia))
-    falhas = Counter()
-    empresas = []
-    corrente = datetime.now(FUSO).strftime("%Y-%m")
-    etapa = "conexao"
-    try:
-        if connection.in_atomic_block or not connection.get_autocommit():
-            falhas["transacao_externa"] += 1
-        elif getattr(connection, "schema_name", None) != SCHEMA:
-            falhas["schema"] += 1
-        else:
-            etapa = "snapshot"
-            with timezone.override(FUSO), transaction.atomic():
-                # O SET precede o primeiro cursor ORM da transacao.
-                with connection.connection.cursor() as cursor:
-                    cursor.execute(
-                        "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
-                    )
-                etapa = "consulta_empresas"
-                empresas = list(Empresa.objects.order_by("pk").values_list("pk", flat=True))
-                universo = turnos.batidas_apuraveis(None)
-                ultimo = None
-                while True:
-                    etapa = "enumeracao_batidas"
-                    pagina = universo
-                    if ultimo is not None:
-                        pagina = pagina.filter(colaborador_id__gt=ultimo)
-                    ids = list(
-                        pagina.order_by("colaborador_id")
-                        .values_list("colaborador_id", flat=True).distinct()[:TAMANHO_LOTE]
-                    )
-                    if not ids:
-                        break
-                    marcas = list(
-                        universo.filter(colaborador_id__in=ids)
-                        .order_by("colaborador_id", "timestamp", "pk")
-                        .values_list("colaborador_id", "colaborador__empresa_id", "pk", "timestamp")
-                    )
-                    etapa = "lote"
-                    contar_lote(marcas, por_empresa, falhas)
-                    ultimo = ids[-1]
-                etapa = "fim_snapshot"
-    except Exception:
-        falhas[etapa] += 1
-
-    destaques = {
-        competencia: {empresa: por_empresa[empresa][competencia] for empresa in empresas}
-        for competencia in (COMPETENCIA_EXPORTADA, corrente)
-    }
-    print(json.dumps({
-        "schema": SCHEMA,
-        "fuso": "UTC-03:00",
-        "competencia_exportada_guardada": COMPETENCIA_EXPORTADA,
-        "competencia_corrente": corrente,
-        "destaques_por_competencia_e_empresa": destaques,
-        "por_empresa_e_competencia": por_empresa,
-        **{"nao_julgado_" + motivo: total for motivo, total in falhas.items()},
-    }, sort_keys=True))
-
-
-sondar()
-```
-
-## 06/12 05:06 · sessao 5bc5338a067d · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: medir a incidencia por empresa e competencia com a sonda de leitura | onde: app/ponto/turnos.py:309
-
-## 1. O que muda e quem lê
-
-- **Base 328bc5142 e `main` local usam `t < hf`. O HEAD a17934199 usa `t <= hf`.** A alteração só faz diferença direta quando a hora local da batida que o pareador escolheu como **entrada** é exatamente igual ao `hf` da véspera, incluindo segundos e microssegundos. Com `hf=07:00`, `07:00:00.000000` entra no ramo do HEAD. `07:00:00.000001`, `07:00:17` e `07:03` ficam fora desse ramo nas duas versões. O teste do c6 usa a entrada solta no instante exato. `328bc5142:app/ponto/turnos.py:308`, `main:app/ponto/turnos.py:308`, `app/ponto/turnos.py:306–317`, `app/ponto/tests/test_colabs_em_turno_stored.py:183–190`, `logs/EXPIRACAO-DA-ABERTA-COPIA-ANTIGA/final/laudo_c6.md:4`
-- **Entrada solta ou turno aberto.** Se o pareador fornecer as bordas da véspera, elas cruzarem a meia-noite e `(m_hi - m) % 1440 > 90`, a entrada exata em `hf` passa do dia civil `D` para `D−1`. O pareador pode suprimir as bordas da véspera se ela já tiver um turno aberto ou encerrado naquele dia. Cadastro diurno **da véspera**, com `hf > hi`, sai antes da comparação. Bordas iguais contam como travessia de 24 h, mas na igualdade a distância em minutos é zero. Uma entrada de trabalho diurno real também pode cair no ramo se o **cadastro da véspera** for noturno. `app/ponto/turnos.py:62`, `app/ponto/turnos.py:292–317`, `app/ponto/turnos.py:1284–1291`, `app/escala/servico_jornada.py:104–111`, `logs/EXPIRACAO-DA-ABERTA-COPIA-ANTIGA/final/laudo_c6.md:5`
-- **Par fechado e saída órfã.** Se a entrada do par cai exatamente em `hf`, a troca para `D−1` ainda exige que a saída caiba no envelope da véspera, ancorado em `hi` e calculado pela duração prevista mais 4 h nesse caso. Uma `S` efetiva sem entrada usa o ramo do envelope que vem antes da comparação alterada. Uma `S` efetiva que fecha um par pode mudar de dia **junto com a entrada**, assim como as demais marcas do turno. O que vale para essa distinção é o papel atribuído pelo pareador, que pode vir da ata. Uma saída real gravada como `E` pode, portanto, virar a entrada solta do caso acima. Há ainda efeitos indiretos possíveis em marcas fora de `hf`, pois o pareador consulta o `data_turno` já atribuído ao julgar marcas seguintes e ao tentar fechar uma aberta. `app/ponto/turnos.py:85–89`, `app/ponto/turnos.py:236–238`, `app/ponto/turnos.py:300–332`, `app/ponto/turnos.py:1070–1087`, `app/ponto/turnos.py:1284–1291`, `app/ponto/turnos.py:1385–1390`, `app/ponto/turnos.py:1498–1509`, `app/ponto/tests/test_colabs_em_turno_stored.py:183–190`
-- **Dinheiro e espelho.** `_mk` é o chamador direto. No histórico, `turnos_do_colab` chega a `_carregar_dias_das_batidas` e a `_turnos_do_colab_puro`, que chama `parear_turnos` e recorta por `data_turno`. O espelho web usa esses turnos para o realizado por dia, e o PDF os lê para o resumo. O motor também tem caminho próprio até o mesmo pareador, por `turnos_de_batidas`, e usa o dia retornado ao atribuir o período à jornada. O fechamento chama `motor.calcular_mes` e usa os períodos resultantes na lavra de `DiaPago`. Impacto monetário ou sobre a exportada de 09/2026 [nao verificado]. `app/ponto/turnos.py:320–332`, `app/ponto/turnos.py:1543–1545`, `app/ponto/turnos.py:1874–1878`, `app/ponto/turnos.py:1964–1969`, `app/ponto/turnos.py:3144–3147`, `app/ponto/services/espelho.py:584–590`, `app/ponto/services/espelho.py:648`, `app/relatorios/pdf_espelho.py:251–254`, `app/ponto/motor_calculo_v2.py:975–997`, `app/ponto/motor_calculo_v2.py:2660–2663`, `app/ponto/services/fechamento.py:412–417`, `app/ponto/services/fechamento.py:1360–1367`
-- **Presença.** `turno_aberto_de` e `turnos_abertos_de` chegam a `_turno_aberto_puro`, que pareia e consulta a expiração usando o fim previsto do `data_turno` mais 4 h. Para uma entrada solta às `07:00` em escala `19:00–07:00`, a troca da âncora de `D` para `D−1` antecipa a expiração de `D+1 11:00` para `D 11:00`. Leem o lote o dashboard e seu polling, o supervisor, a TV, a tela de turnos abertos, o painel operacional e o situacional. Entre os leitores singulares estão `api_me`, o ping geográfico, a triagem e as verificações de entrada ou saída sem par da API. `app/ponto/turnos.py:1972–2002`, `app/ponto/turnos.py:2245–2260`, `app/ponto/turnos.py:2314–2336`, `app/ponto/turnos.py:2431–2435`, `app/ponto/selecao_periodo.py:43`, `app/core/views.py:122`, `app/core/views.py:366`, `app/core/views.py:770`, `app/core/views.py:1147`, `app/ponto/views.py:391`, `app/core/services/painel_op.py:80`, `app/colaboradores/services/situacional.py:155`, `app/api/views_core.py:299`, `app/api/views_core.py:914`, `app/ponto/services/geofence.py:219`, `app/ponto/services/triagem_batida.py:650`, `app/api/views.py:621–643`
-
-**Critério da sonda.** A competência é o mês civil da batida em UTC−3. A empresa é o `empresa_id` do cadastro do colaborador no snapshot. O JSON traz o `hf` cadastrado para o dia civil e, em contadores próprios, o `hf` da véspera quando suas bordas cruzam meia-noite. A igualdade também entra na faixa `[0, 60 s)`, e a segunda faixa vai de `+60 s` até `+600 s`, inclusive. A diferença de `data_turno` é medida por PK sobre todo o histórico apurável reprocessado com os dois predicados, usando o mesmo mapa que atribui o dia civil a uma marca sem turno reclamante. `app/ponto/models.py:25–27`, `app/colaboradores/models.py:321`, `app/escala/alimentacao.py:240–245`, `app/escala/models.py:1109–1114`, `app/ponto/turnos.py:2976–3008`, `app/ponto/turnos.py:3011–3038`, `app/ponto/turnos.py:3066–3075`
-
-SONDA:
-```python
-import json
-from collections import defaultdict
-from datetime import datetime, timedelta, timezone as datetime_timezone
-from functools import lru_cache, partial
-from itertools import groupby, islice
-from operator import itemgetter
-from unittest.mock import patch
-
-from django.db import connection, transaction
-from django.utils import timezone
-from django_tenants.utils import schema_context
-
-from colaboradores.models import Empresa
-from escala.alimentacao import (
-    celulas_do_periodo,
-    escalas_do_periodo_por_colab,
-    vinculo_do_dia,
-)
-from escala.servico_jornada import turno_cruza_meia_noite
-from ponto import turnos
-
-
-UM_DIA = timedelta(days=1)
-FUSO = datetime_timezone(timedelta(hours=-3))
-COMPETENCIA_EXPORTADA = "2026-09"
-
-
-def data_do_turno(entrada, vespera, saida=None, cont_max_s=14 * 3600, *, inclui_hf):
-    referencia = entrada if entrada is not None else saida
-    dia = turnos.data_local(referencia.timestamp)
-    if not vespera or not vespera[0] or not vespera[1]:
-        return dia
-
-    hi, hf = vespera
-    if not turno_cruza_meia_noite(hi, hf):
-        return dia
-
-    if entrada is None:
-        if turnos._cabe_na_jornada_da_vespera(dia, hi, hf, saida, cont_max_s):
-            return dia - UM_DIA
-        return dia
-
-    t = timezone.localtime(entrada.timestamp).time()
-    minuto = t.hour * 60 + t.minute
-    minuto_hi = hi.hour * 60 + hi.minute
-    # Base 328bc5142 e main local: app/ponto/turnos.py:308.
-    # HEAD a17934199: app/ponto/turnos.py:309.
-    dentro_da_fronteira = t <= hf if inclui_hf else t < hf
-    longe_do_inicio = (minuto_hi - minuto) % 1440 > turnos.VESPERA_LONGE_DO_INICIO_MIN
-    if dentro_da_fronteira and longe_do_inicio:
-        if saida is not None and not turnos._cabe_na_jornada_da_vespera(
-            dia, hi, hf, saida, cont_max_s
-        ):
-            return dia
-        return dia - UM_DIA
-    return dia
-
-
-def julgar_historicos(ids, *, inclui_hf):
-    # Troca a função só em memória durante a leitura histórica do MAIN.
-    # main:app/ponto/turnos.py:3010 e :3076–3086.
-    predicado = partial(data_do_turno, inclui_hf=inclui_hf)
-    with patch.object(turnos, "_data_do_turno", predicado):
-        return turnos._carregar_dias_das_batidas(ids)
-
-
-def contagem():
-    return {"batidas": 0, "data_turno_diferente": 0}
-
-
-def registrar(contador, mudou):
-    contador["batidas"] += 1
-    contador["data_turno_diferente"] += mudou
-
-
-def faixas_vazias():
-    return {
-        chave: contagem()
-        for chave in ("sem_hf", "igual_hf", "hf_0s_a_59s", "hf_1min_a_10min")
-    }
-
-
-def contagem_competencia():
-    return {
-        "apuraveis": contagem(),
-        "hf_do_dia_civil": faixas_vazias(),
-        "hf_da_vespera_noturna": faixas_vazias(),
-    }
-
-
-def contar_faixas(faixas, local, hf, mudou):
-    if hf is None:
-        registrar(faixas["sem_hf"], mudou)
-        return
-    marco = datetime.combine(local.date(), hf, tzinfo=FUSO)
-    segundos = (local - marco).total_seconds()
-
-    if segundos == 0:
-        registrar(faixas["igual_hf"], mudou)
-    if 0 <= segundos < 60:
-        registrar(faixas["hf_0s_a_59s"], mudou)
-    elif 60 <= segundos <= 600:
-        registrar(faixas["hf_1min_a_10min"], mudou)
-
-
-def contar_lote(lote, por_empresa):
-    ids = [cid for cid, _ in lote]
-    inicio = min(timezone.localtime(marcas[0][3]).date() for _, marcas in lote) - UM_DIA
-    fim = max(timezone.localtime(marcas[-1][3]).date() for _, marcas in lote)
-    celulas = celulas_do_periodo(ids, inicio, fim)
-    escalas = escalas_do_periodo_por_colab(
-        ids, inicio, fim, mais=[celula.escala_geradora_id for celula in celulas.values()]
-    )
-
-    @lru_cache(maxsize=None)
-    def bordas(cid, dia):
-        vinculo = vinculo_do_dia(cid, dia, escalas.get(cid, ()), celulas=celulas)
-        if vinculo is None:
-            return None, None
-        hi, hf, _, _ = vinculo.marcos_do_dia(dia, celulas=celulas)
-        return hi, hf
-
-    base = julgar_historicos(ids, inclui_hf=False)
-    head = julgar_historicos(ids, inclui_hf=True)
-    for cid, marcas in lote:
-        _, dias_base = base[cid]
-        _, dias_head = head[cid]
-        for _, empresa_id, pk, timestamp in marcas:
-            local = timezone.localtime(timestamp)
-            dia = local.date()
-            competencia = dia.strftime("%Y-%m")
-            mudou = dias_base[pk] != dias_head[pk]
-            linha = por_empresa[empresa_id][competencia]
-            registrar(linha["apuraveis"], mudou)
-
-            _, hf = bordas(cid, dia)
-            contar_faixas(linha["hf_do_dia_civil"], local, hf, mudou)
-
-            hi_anterior, hf_anterior = bordas(cid, dia - UM_DIA)
-            hf_noturno = (
-                hf_anterior if turno_cruza_meia_noite(hi_anterior, hf_anterior) else None
-            )
-            contar_faixas(linha["hf_da_vespera_noturna"], local, hf_noturno)
-
-
-def sondar():
-    if connection.in_atomic_block or not connection.get_autocommit():
-        raise RuntimeError("A sonda exige transação externa própria de leitura.")
-
-    por_empresa = defaultdict(lambda: defaultdict(contagem_competencia))
-    # app/chamados/tests/cef_c3_sonda.py:16–25.
-    with schema_context("juliani"), timezone.override(FUSO), transaction.atomic():
-        with connection.cursor() as cursor:
-            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-
-        corrente = timezone.localdate().strftime("%Y-%m")
-        competencias_em_destaque = (COMPETENCIA_EXPORTADA, corrente)
-        empresas = list(Empresa.objects.order_by("pk").values_list("pk", flat=True))
-        marcas = (
-            turnos.batidas_apuraveis(None)
-            .order_by("colaborador_id", "timestamp", "pk")
-            .values_list("colaborador_id", "colaborador__empresa_id", "pk", "timestamp")
-            .iterator(chunk_size=2000)
-        )
-        grupos = ((cid, list(grupo)) for cid, grupo in groupby(marcas, key=itemgetter(0)))
-        while lote := list(islice(grupos, 16)):
-            contar_lote(lote, por_empresa)
-
-        destaques = {
-            competencia: {
-                empresa_id: por_empresa[empresa_id][competencia]
-                for empresa_id in empresas
-            }
-            for competencia in competencias_em_destaque
-        }
-
-    print(json.dumps({
-        "schema": "juliani",
-        "fuso": "UTC-03:00",
-        "competencia_exportada_guardada": COMPETENCIA_EXPORTADA,
-        "competencia_corrente": corrente,
-        "destaques_por_competencia_e_empresa": destaques,
-        "por_empresa_e_competencia": por_empresa,
-    }, sort_keys=True))
-
-
-sondar()
-```
-
-_10873 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10882 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
