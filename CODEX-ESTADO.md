@@ -1,7 +1,124 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 02:22** · publicado em **06/12/2026 02:25** (UTC-3)
+> Ultima resposta processada: **06/12/2026 02:41** · publicado em **06/12/2026 02:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 02:41 · sessao ecf80c5658fb · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · leitura · origem=Code
+
+RESUMO: vermelho | proximo: curar o custo do painel, explicitar o lote e sincronizar registro e derivados | onde: app/core/services/painel_op.py:87  
+leis lidas: LEI-AKITA e padrão na cura (CLAUDE.md:8, CLAUDE.md:58), C8 (PLANO_PISCADA.md:10), cláusula PÉTREA e restrições do inventário (CLAUDE.md:239, bin/codex_pergunta.sh:283).
+
+1. **`test_painel_operacional` — (a), regressão de custo no caminho alterado.** `assertLessEqual(medido, teto)` recebeu **21 queries contra 18**, com **60 ms** informativos. A fixture cria três colaboradores com entrada em D−2. A c3 pré-selecionava candidatos por batida nas últimas 24 h. A c4 passa todos os ativos do recorte ao juiz em lote, que carrega células, vínculos do dia, vínculos da ata e batidas. Quatro cargas em lote no lugar da pré-seleção são compatíveis com o `+3`. A atribuição SQL exata e a existência de N+1 nessa execução ficam **[nao verificado]**. `app/core/tests/test_selo_performance.py:269`, `app/core/tests/test_selo_performance.py:296`, `app/core/tests/test_selo_performance.py:340`, `app/core/tests/test_selo_performance.py:418`, `app/core/services/painel_op.py:92` (c3), `app/core/services/painel_op.py:87` (c4), `app/ponto/turnos.py:2357`.
+
+   **Cura mínima:** medir pai e c4 com a mesma fixture e atribuir as consultas por origem. Começar pelas cargas sobrepostas de células e batidas entre painel e juiz, reaproveitando os insumos quando a janela cobrir os dois usos. O aceite é **≤ 18** com o juiz em lote. O teste de leitores exige que uma entrada de **30 h** sem escala continue visível e que a contagem de consultas seja igual com um e quatro colaboradores. `app/core/services/painel_op.py:80`, `app/core/services/painel_op.py:123`, `app/ponto/turnos.py:2376`, `app/core/tests/test_selo_performance.py:269`, `app/core/tests/test_expiracao_aberta_leitores.py:125`, `app/core/tests/test_expiracao_aberta_leitores.py:155`, `PLANO_PISCADA.md:10`.
+
+2. **`test_MORDE_pendente_curado_sai_da_lista` — (b), impressão do registro desatualizada.** `assertEqual(sumiram, [])` recebeu `['core/views.py: from escala.models import CelulaDia as _CelulaDia']`. A c4 trocou a carga direta pelo carregador em lote. A view ainda compõe `ausentes_hoje` com quem está sem entrada e tem dia de trabalho, enquanto `_TT3` registra a pergunta sobre o veredito do dia. **Cura mínima:** reancorar a mesma entrada `PENDENTES['tela']` em `ausentes_hoje.append(c)`. O registro continua com o mesmo pendente e o contador deriva da lista. `app/core/tests/test_contract_juiz_tela.py:34`, `app/core/juizes.py:751`, `app/core/juizes.py:785`, `app/core/juizes.py:1505`, `app/core/views.py:381`, `app/core/views.py:388`, `app/core/views.py:401`.
+
+3. **`test_MORDE_carregador_PLURAL_nao_recebe_um_pk` — (a), chamada nova com nome que dispara o AST.** `assertEqual([], fora)` recebeu `fora = ['core/views.py:396 celulas_do_periodo']`. `ids_sem_entrada` é um `set`. O selo classifica nomes pelo sufixo e interpreta esse nome como escalar. **Cura mínima:** renomear para `sem_entrada_ids` na definição e nos dois usos. O carregador já aceita o conjunto e o converte em lista. `app/escala/tests/test_carregadores_contrato.py:41`, `app/escala/tests/test_carregadores_contrato.py:83`, `app/core/views.py:390`, `app/core/views.py:396`, `app/escala/alimentacao.py:69`.
+
+4. **`test_MORDE_o_mmd_commitado_bate_com_o_codigo` — (b), MAPA desatualizado.** `assertEqual(rc, 0)` recebeu **`1 != 0`**. A saída específica foi `DIVERGE: docs/MAPA.md nao bate com o codigo`. A leitura estática do gerador confirmou **108** pendentes de tela nas duas voltas. Na c4, `sem chamar` cai de **66 para 65**, `chama e deriva` fica em **5**, e `nao sei` sobe de **37 para 38** pela impressão ausente do item 2. **Cura mínima:** rodar o gerador canônico depois do ajuste de registro e conferir os dois arquivos com `--check`. `app/core/tests/test_selo_diagrama_do_codigo.py:44`, `app/core/management/commands/gerar_diagrama.py:587`, `app/core/management/commands/gerar_diagrama.py:758`, `app/core/management/commands/gerar_diagrama.py:911`, `app/docs/MAPA.md:92`.
+
+5. **`test_MORDE_uma_aresta_a_mais_no_mmd_derruba_o_selo` — (b), mesma divergência do MAPA.** A falha foi no `assertEqual(rc, 0)` **depois** de restaurar o `.mmd`, com **`1 != 0`** e a mesma mensagem sobre `docs/MAPA.md`. A execução chegou à verificação final após passar pela asserção `rc == 1` com a aresta extra. **Cura mínima:** a mesma regeneração do item 4. `app/core/tests/test_selo_diagrama_do_codigo.py:85`, `app/core/tests/test_selo_diagrama_do_codigo.py:93`, `app/core/tests/test_selo_diagrama_do_codigo.py:98`, `app/core/management/commands/gerar_diagrama.py:923`.
+
+**PÉTREA e `models/`.** Nenhum alvo das curas propostas cai nessas restrições. Os alvos são o serviço do painel, a carga em `ponto/turnos.py` conforme a medição, a view, o registro e os derivados em `app/docs/`. `bin/gerar_diagrama.py` está fora da lista fechada. Para gerar na cópia, use `python manage.py gerar_diagrama` a partir de `app/` no ambiente isolado da volta. O atalho de host aponta para o container `saas_core`. `CLAUDE.md:239`, `bin/codex_pergunta.sh:283`, `bin/codex_pergunta.sh:297`, `bin/gerar_diagrama.py:15`, `app/core/management/commands/gerar_diagrama.py:946`.
+
+**Brief para o construtor**
+
+> Partir de `2e1e8435b`. Reproduzir **21 > 18** no selo do painel e medir o pai com a mesma fixture. Eliminar cargas redundantes e provar **≤ 18** com os asserts atuais. Preservar o juiz em lote, a borda noturna das **07:00**, a entrada de **30 h** sem escala, a exclusão de desligados e o custo constante com mais colaboradores. `app/core/tests/test_selo_performance.py:269`, `app/core/tests/test_selo_performance.py:415`, `app/ponto/turnos.py:309`, `app/ponto/tests/test_colabs_em_turno_stored.py:180`, `app/core/tests/test_expiracao_aberta_leitores.py:155`.
+>
+> Renomear `ids_sem_entrada` para `sem_entrada_ids`, reancorar `_TT3` no `append` e regenerar `MAPA.md` e `ARQUITETURA.mmd`. Rodar os quatro módulos dos cinco vermelhos e os testes de borda e leitores antes da inteira da próxima volta. Registrar a medição e a linha `LEI-AKITA` no commit. `app/core/views.py:390`, `app/core/views.py:401`, `app/core/juizes.py:785`, `app/core/management/commands/gerar_diagrama.py:911`, `CLAUDE.md:58`.
+
+Reexecução da suíte, flake e efeito em produção **[nao verificado]**. [nao verificado]
+
+## 06/12 02:40 · sessao cda527e386e3 · E4C-F8-FILA-POS-POUSO · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: corrigir os dois testes F8 e recertificar a inteira | onde: app/chamados/tests/test_e4c_f8_sem_banco.py:124  
+leis lidas: Lei-Akita (`CLAUDE.md:8`), UTC no banco e UTC−3 na exibição (`CLAUDE.md:123`), cláusula pétrea e guarda de `models/` (`CLAUDE.md:239`, `bin/codex_pergunta.sh:283`), RED-CERTO e inteira verde (`.claude/skills/cura-e-selos/SKILL.md:13`, `.claude/skills/cura-e-selos/SKILL.md:38`, `.claude/skills/suite-e-pistas/SKILL.md:20`).
+
+Os dois blocos do anexo são **classe (a), defeitos de teste expostos pela c20**. A volta passou a exibir dia e hora no fuso local tanto para validação quanto para materialização. Regeneração de diagrama, catraca ou contrato **(b)** e falha de ambiente, flake ou causa alheia **(c)** ficam [nao verificado] para além desses dois blocos. `app/ponto/services/procedencia_batida.py:74`, `app/ponto/services/procedencia_batida.py:99`, `app/chamados/tests/test_e4c_f8_sem_banco.py:124`, `app/chamados/tests/test_e4c_f8_matriz.py:64`.
+
+### 1. ERROR — `test_RED_procedencia_devolvida_identifica_o_carimbo_de_materializacao`
+
+O anexo registra `NameError: name 'timezone' is not defined` na chamada que montaria `resultado`. A comparação da lista de `(quando, quem, frase no papel)` ficou sem valor obtido. Os dois valores esperados no teste eram: [nao verificado]
+
+- `2026-11-16 02:59:59.999999 UTC`, `Ana Materialização`, `Nao veio do relogio: Ajuste Manual. Carimbo de materializacao em 16/11/2026 por Ana Materialização.` `app/chamados/tests/test_e4c_f8_sem_banco.py:15`, `app/chamados/tests/test_e4c_f8_sem_banco.py:115`, `app/chamados/tests/test_e4c_f8_sem_banco.py:134`.
+- `2026-11-17 02:59:59.999999 UTC`, `Bia Validação`, `Nao veio do relogio: Ajuste Manual. Resposta validada em 17/11/2026 por Bia Validação.` `app/chamados/tests/test_e4c_f8_sem_banco.py:15`, `app/chamados/tests/test_e4c_f8_sem_banco.py:119`, `app/chamados/tests/test_e4c_f8_sem_banco.py:136`.
+
+**Cura mínima (a).** Injetar `timezone.localtime` no namespace desse caso, com o dublê convertendo o instante recebido para o `FUSO_CIVIL` já definido no teste. O extrator AST executa apenas a função e, por isso, o import existente no serviço fica fora desse namespace. Manter a igualdade da lista completa, os instantes UTC e os autores. Pela regra UTC−3, a legenda da materialização deve conter `15/11/2026 23:59` e a da validação, `16/11/2026 23:59`. `app/chamados/tests/test_e4c_f8_sem_banco.py:15`, `app/chamados/tests/test_e4c_f8_sem_banco.py:68`, `app/chamados/tests/test_e4c_f8_sem_banco.py:124`, `app/chamados/tests/e4_apoio.py:8`, `app/ponto/services/procedencia_batida.py:30`, `app/ponto/services/procedencia_batida.py:99`, `CLAUDE.md:123`.
+
+### 2. FAIL — `test_RED_procedencia_pareia_instante_e_autor_e_recai_no_carimbo_C`
+
+A igualdade compara o sufixo da legenda da batida devolvida. `app/chamados/tests/test_e4c_f8_matriz.py:45`, `app/chamados/tests/test_e4c_f8_matriz.py:64`.
+
+- **Obtido no anexo:** `Carimbo de materializa&ccedil;&atilde;o em 18/10/2026 12:00 por f8_materializou.` `app/chamados/tests/test_e4c_f8_matriz.py:64`, `app/ponto/services/procedencia_batida.py:99`.
+- **Esperado pelo teste:** `Carimbo de materializa&ccedil;&atilde;o em 18/10/2026 por f8_materializou.` `app/chamados/tests/test_e4c_f8_matriz.py:65`.
+
+**Cura mínima (a).** Fixar `America/Sao_Paulo` no caso e usar a hora civil esperada pela fixture: `DEPOIS` vale `18/10/2026 15:00:01 UTC`, que dá `18/10/2026 12:00` na legenda. Preservar a igualdade integral da frase, a prova de uma consulta e os cinco pares de instante e autor. `app/config/settings/base.py:94`, `app/chamados/tests/test_e4c_f8_matriz.py:26`, `app/chamados/tests/test_e4c_f8_matriz.py:58`, `app/ponto/services/procedencia_batida.py:99`.
+
+### Brief para o construtor da próxima volta
+
+**E4C-F8-FILA-POS-POUSO, item 5B, sobre `03e4bd9e9`.** Escopo da cura: `app/chamados/tests/test_e4c_f8_sem_banco.py:124` e `app/chamados/tests/test_e4c_f8_matriz.py:58`. Ambos os caminhos estão fora da PETREA e de `models/`. A formatação continua na fonte compartilhada pelo espelho, calendário e PDF. `bin/codex_pergunta.sh:283`, `bin/codex_pergunta.sh:297`, `app/ponto/services/procedencia_batida.py:99`, `app/ponto/services/espelho.py:725`, `app/colaboradores/services/calendario.py:771`, `app/relatorios/pdf_espelho.py:646`.
+
+Mantenha os casos e as comparações completas. No RED-CERTO, verifique que a legenda sem hora e a formatação direta em UTC derrubam os casos pelo valor exibido. Rode os dois testes F8 e os dois casos de virada de dia da c20 antes de certificar a inteira do novo hash. Resultado dessa execução e efeito em produção [nao verificado]. `app/chamados/tests/test_e4c_f8_sem_banco.py:133`, `app/chamados/tests/test_e4c_f8_matriz.py:64`, `app/ponto/tests/test_procedencia_batida.py:32`, `.claude/skills/cura-e-selos/SKILL.md:38`, `.claude/skills/suite-e-pistas/SKILL.md:45`.
+
+## 06/12 02:37 · sessao 2753deb35eb6 · CRON-NAO-CABE-SOMBRA-87-MIN · leitura · origem=Code
+
+RESUMO: vermelho | proximo: OPUS corrige a grade B6, atualizar CRONS.md e INFRA.md pelo render, rodar a inteira e pedir OPUS final novo | onde: app/docs/RELATO.md:361  
+leis lidas: CRON fonte única e corrente por arquivo (`.claude/skills/crons-e-tabuleiro/SKILL.md:21`), B6.2 (`app/chamados/tests/test_contract_crons.py:277`), `crons.py` do OPUS (`CLAUDE.md:220`), CRON-TETO-DA-GRADE-0612-0020 e CRON-15-FIM-0512-1102 (`app/docs/PROMPTS.md:3560`, `app/docs/PROMPTS.md:3531`).
+
+A `inteira_c11` rodou 19.378 testes e teve quatro falhas. Duas são classe **(a)**, achados da própria obra expostos pela nova medição. Duas são classe **(b)**, a mesma divergência de documentação. Classe **(c)** tem zero ocorrências no anexo. (`falhas.txt:28`, `falhas.txt:60`, `falhas.txt:93`, `falhas.txt:119`, `falhas.txt:124`, `falhas.txt:126`, `app/docs/RELATO.md:419`)
+
+### B6 — classe (a)
+
+**`test_horario_respeita_dependencia_e_duracao`**. `pautas_do_esmeril` dispara às **08:40** (`520`) e declara dependência de `esmeril_espelho`, que dispara às **08:30** e tem **639 s** de duração orçada pela medida, até **08:40:39**. O B6.2 arredonda 639 s para 11 minutos e exige início a partir de **08:41** (`521`). É o mesmo par da última linha da tabela. (`falhas.txt:28`, `falhas.txt:69`, `app/config/crons.py:640`, `app/config/crons.py:643`, `app/chamados/tests/test_contract_crons.py:291`)
+
+**`test_sem_sobreposicao_no_bloco_diario`**. O anexo aponta nove pares em dias em comum. A duração abaixo é a diferença entre o início e o fim orçado impressos pelo teste. (`falhas.txt:39`, `falhas.txt:60`) [nao verificado]
+
+| Dias em comum | Cron que ainda ocupa a janela | Início → fim orçado | Duração | Cron que entra | Fonte |
+|---|---|---|---:|---|---|
+| Todos | `pre_fechamento` | 05:35:00 → 05:37:04 | 124 s | `health_crawl` às 05:37 | `falhas.txt:61` |
+| Todos | `auditar_invariantes_chamados` | 07:18:00 → 07:28:14 | 614 s | `tripwire_tipo_batida` às 07:25 | `falhas.txt:62` |
+| Todos | `auditar_invariantes_chamados` | 07:18:00 → 07:28:14 | 614 s | `marcar_foto_ausente_retro` às 07:26 | `falhas.txt:63` |
+| Todos | `auditar_invariantes_chamados` | 07:18:00 → 07:28:14 | 614 s | `negou_fogo_diario.sh` às 07:27 | `falhas.txt:64` |
+| Todos | `auditar_invariantes_chamados` | 07:18:00 → 07:28:14 | 614 s | `vigia_plantio_overnight` às 07:28 | `falhas.txt:65` |
+| Domingo | `vigiar_motor_autoridade` | 07:48:00 → 07:52:48 | 288 s | `vigia_entrada_faltante` às 07:52 | `falhas.txt:66` |
+| Segunda | `vigiar_familia_escala` | 07:55:00 → 07:58:46 | 226 s | `alertar_justificativas_sla` às 07:57 | `falhas.txt:67` |
+| Segunda | `vigiar_familia_escala` | 07:55:00 → 07:58:46 | 226 s | `alertar_retornos` às 07:58 | `falhas.txt:68` |
+| Todos | `esmeril_espelho` | 08:30:00 → 08:40:39 | 639 s | `pautas_do_esmeril` às 08:40 | `falhas.txt:69` |
+
+A cura da grade vai para o OPUS em `app/config/crons.py`, usando as durações medidas e respeitando a dependência do Esmeril. O aval da trilha A exige uma grade sem colisões B6 e veda nova marca, prazo, exceção ou mudança de folga. (`CLAUDE.md:220`, `app/docs/PROMPTS.md:3531`, `app/config/crons.py:643`)
+
+### Documentação — classe (b)
+
+- **`test_consulta_publica_os_horarios_renderizados`**. A consulta de `app/docs/CRONS.md` publica `noturno.py` às **05:03** todos os dias, e o render da c11 traz **05:02** todos os dias. (`falhas.txt:80`, `falhas.txt:93`, `falhas.txt:95`, `app/docs/RELATO.md:151`)
+- **`test_infra_publica_noturno_e_seu_vizinho`**. `app/docs/INFRA.md` tem a mesma divergência de **05:03** para **05:02** no subteste de `noturno.py`. O anexo aponta esse cron como o subteste que falhou. A duração exata de `noturno.py` na c11 e os horários do vizinho nessa revisão ficam [nao verificado]. (`falhas.txt:99`, `falhas.txt:106`, `falhas.txt:119`, `falhas.txt:121`)
+
+Na volta de construção, atualizar **`app/docs/CRONS.md` e `app/docs/INFRA.md`** a partir da saída de `cd app && python manage.py crons render`, na cópia com a grade corrigida, antes da inteira. O comando imprime o crontab em stdout e fornece os horários para atualizar os Markdown. Gerador direto de Markdown na worktree da c11 [nao verificado]. (`app/core/management/commands/crons.py:49`, `app/config/crons.py:2001`, `app/docs/RELATO.md:151`, `app/docs/RELATO.md:152`)
+
+### Aval e `PROXIMO`
+
+O aval **CRON-TETO-DA-GRADE-0612-0020, opção (b)** manda substituir o teto fixo de **900 s** contado da primeira chamada por um prazo derivado de **disparo do gatilho + maior passo da grade + duração orçada da última empresa + folga**. A corrente espera os carimbos e o aval veta paralelizar o cartório. Os achados 2 e 3 foram registrados como curados na c8. O aceite pede RED com a empresa 2 em **254 s** e em **588 s**, nos dois casos sem `ALARME` de `apurar_furos_diarios`, seguido de **inteira verde e OPUS final novo**. (`app/docs/PROMPTS.md:3560`, `.claude/skills/crons-e-tabuleiro/SKILL.md:25`, `app/docs/RELATO.md:376`)
+
+O texto vigente do `PROXIMO.md` da obra está [nao verificado]. Pelo despacho registrado e pelo resultado da c11, a volta é corrigir a grade pelo OPUS, atualizar os dois docs na árvore que vai à suíte, rodar a inteira e encaminhar ao OPUS final novo. O `RELATO` também registra a pendência de duração medida para `lavrar_cxr_do_motor` e `selo_leitores_no_mesmo_numero` após a retirada de `padrao=60` na c10. O fechamento dessa pendência no delta da c11 fica [nao verificado]. (`app/docs/RELATO.md:151`, `app/docs/RELATO.md:361`, `app/docs/RELATO.md:419`, `app/docs/RELATO.md:425`, `falhas.txt:126`)
+
+## 06/12 02:35 · sessao 0a4dae2069ef · HOLERITE-ZIP-MATRICULA · construtor · origem=Code
+
+O lote configurável agora aceita só CPF ou nome completo. Chave ausente ou proibida leva o lote a `ERRO` com motivo, inclusive ao confirmar uma prévia antiga. O nome capturado é comparado no CNPJ da página. [motor.py](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/holerite/motor.py:172) · [processar_lote_holerite.py](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/holerite/management/commands/processar_lote_holerite.py:85)
+
+A porta ZIP v1 saiu pela L-111, com baixa de PORT-69. Em `core/juizes.py`, o diff remove apenas a entrada da v1. [LAPIDES.md](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/docs/LAPIDES.md:963) · [juizes.py](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/core/juizes.py:1137)
+
+Os seis testes foram escritos antes da cura. As sondas locais com dublês falharam na base, passaram com a cura e voltaram a falhar com os mutantes. A execução Django parou no import de `django.core`, antes de rodar os casos. RED-CERTO e suíte Django **[nao verificado]**. [Testes](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/holerite/tests/test_lote_match_so_cpf_ou_nome.py:121) · [manage.py](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/manage.py:11) [nao verificado]
+
+**Mutantes descritos para a sessão**
+
+- **CPF.** Usar a captura mascarada diretamente no filtro. [motor.py](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/holerite/motor.py:242)
+- **Nome.** Gravar a captura em `identificador` e deixar `nome_extraido` vazio. [motor.py](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/holerite/motor.py:153)
+- **Código de folha.** Readmitir `codigo_dominio` no motor ou restaurá-lo como default no POST vazio ou omitido. [r.md](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/r.md:20)
+- **Matrículas.** Readmitir Nexti e Hasner na v2 ou restaurar a rota e a view ZIP. [r.md](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/r.md:21)
+- **Campo livre.** Remover a guarda de `_casar` ou a validação do comando antes de abrir o PDF. [r.md](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/r.md:22)
+- **Ciência.** Restaurar o ZIP que apaga e recria o recibo da competência. [r.md](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/r.md:23)
+
+O comando da suíte para o Code está no [r.md](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/r.md:36). A mensagem de commit proposta está no [msg_c1.txt](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/msg_c1.txt:1). [nao verificado]
 
 ## 06/12 02:22 · sessao 632650ebd72a · HOLERITE-ZIP-MATRICULA · censo · origem=Code
 
@@ -355,47 +472,4 @@ FAILED (failures=8)
 
 O commit ficou pendente pela proibição expressa do brief. A mensagem com `LEI-AKITA` está em `r.md`. O hash de produção `074370a06688`, o resultado em 463/463 e o opus final ficam [nao verificado]. ([r.md](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/r.md:52))
 
-## 06/12 00:48 · sessao eaf170ff9502 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-C28 implementada na cópia. A regen sem recálculo julga a folga reescrita antes de publicar o evento. O dia passado além do fim do vínculo também recebe o carimbo de reescrita. A regen chama o cartório existente, que lavra por `CelulaDia.lavrar_veredito`. O reconciliador lê a lavra, e `pode_executar_csf` responde somente se o sistema pode executar o CSF. Juízes novos = 0. `app/ponto/portas/celula.py:285`, `:321`, `:411`, `app/ponto/services/cartorio.py:1955`, `app/chamados/reconciliador.py:1638`, `app/ponto/supra_juiz.py:724`.
-
-**RED-CERTO.** Em `5710be966`, `Ran 2 tests / FAILED (failures=2)`. O cadastro manteve `julgada_em` às 13:59 após reescrever às 14:00, e o consumidor despachou uma vez com `forcar=True`. O subcaso acrescentado depois também caiu no HEAD por falta de carimbo além do fim do vínculo. Na cópia curada, `Ran 2 tests / OK`. `app/ponto/tests/test_e4b_c5_sem_banco.py:416`, `:1186`, `:1237`.
-
-**Mutantes.** `TOTAL: 47/47 mortos`. Recolocar o despacho no reconciliador quebra a asserção de zero chamadas. Suprimir o julgamento na regen deixa `julgada_em` antigo. Suprimir o carimbo além do fim do vínculo quebra o subcaso de borda. `app/chamados/tests/e4b_c7_mutantes.py:90`, `:99`, `:105`.
-
-**Selos atualizados.** O cadastro exige lavra e trilha antes do consumo, retenção enquanto a guarda impede e uma única retratação após a liberação. O consumidor isolado exige zero despacho e zero CSF sem lavra. O teste dos três chamadores também exige recusa para `furo/cartorio` sem lavra de CSF. O E2 ORM passou a exigir lavra e trilha antes do consumo, mantendo a transição única e os outros chamados vivos. As fixtures E4B e OS6 carregam o consumidor atual, com as asserções de OS6 preservadas. `app/ponto/tests/test_e4b_c5_sem_banco.py:224`, `:416`, `:1189`, `:1426`, `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:271`, `app/ponto/tests/test_os6_turno_aberto_saida.py:337`.
-
-**Execução na wt.** E4B, OS6 e regressões de cadastro e reversão em memória deram `Ran 135 tests / OK`. A tentativa direta de E2, O168, outbox e executor deu `Ran 4 tests / FAILED (errors=4)` na importação do Django. Isoladamente, a catraca AST do O168 deu `Ran 4 tests / OK`, a do outbox deu `Ran 2 tests / OK` e o executor com dublês deu `Ran 7 tests / OK`. A suíte Django e a certificação seguem [nao verificado]. [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:20) [nao verificado]
-
-O commit ficou pendente pela vedação expressa de `git commit` e de escrita em `.git` no brief. A linha `LEI-AKITA` está no [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:28), fora do índice. [nao verificado]
-
-## 06/12 00:46 · sessao 79772fd3d868 · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
-
-Adaptei os consumidores à tupla de cinco campos. O render continua enviando o prazo Unix no quarto argumento de `bin/encadeado.sh`. O censo com arquivo e linha, os comandos e a mensagem `LEI-AKITA` estão em `app/r.md`, fora do índice. [Orçamento da corrente](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/config/orcamento_cron.py:39) · [Render](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/core/management/commands/crons.py:47) · [r.md](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/r.md:1)
-
-O teste `test_MORDE_corrente_sem_teto_s_na_grade_nem_na_tupla` rodou via `unittest` no host. Em `5bdd3f182`, falhou por duas asserções, com 16 entradas contendo `teto_s` e 16 tuplas de seis campos. Na c9, passou. Na cópia temporária, recolocar `teto_s=900` no `ENC` de `apurar_furos_diarios` derrubou o subteste da grade. Inserir `900` na quarta posição de `corrente()` derrubou o subteste da tupla. [Teste](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/chamados/tests/test_contract_crons.py:153) · [Comandos e log do RED](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/cron-c9-red.txt:1)
-
-- **Host** — `TMPDIR="$PWD/bin" PYTHONDONTWRITEBYTECODE=1 bash bin/tests/test_furo_encadeado_ao_cartorio.sh` passou com rc 0 nos três cenários, incluindo o alarme em 1.550 s. [Log do host](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/cron-c9-host.txt:1)
-- **Django [nao verificado]** — `bin/suite.sh` aceitou o recorte em `--seco`. A execução com `-k` segue para a VM e usa Docker em rede. A conferência do RED, dos mutantes e da suite fica com o Code e o opus verificador. [Comando completo](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/r.md:25) · [Log do modo seco](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/cron-c9-suite.txt:1) · [Executor](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/bin/suite.sh:890)
-
-## 06/12 00:37 · sessao e8008297dd08 · BECO-FIO-FECHADO-CELULA-ABERTA · construtor · origem=Code
-
-A regressão nasceu na **c76 (`d6db74eea`)**. Em `d6db74eea:app/ponto/services/cartorio.py:1264`, a K9 passou a pular a primeira lavra da célula sem adesão porque a fixture já trazia `ok`, sem carimbos. A pergunta ficou fora da lista de vivas que a porta `desligamento` carimba. A falha do anexo ocorre em `[CONTROLE]`, com `materializada_em=None`. [Fixture da cerca](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/chamados/tests/test_e4c_b2_cerca_retratar.py:543)
-
-Corrigi a guarda do cartório para permitir a primeira lavra quando faltam `julgada_em` e `veredito_em`. A K9 continua protegendo a lavra registrada e os dias inexigíveis da O66. O teste da cerca ficou intacto. [Cura](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/ponto/services/cartorio.py:1171) [nao verificado]
-
-**RED em memória.** Base `2779507b4`, c74 e c75 deram `Ran 1 / OK` cada. c76 e c77 deram `Ran 1 / FAILED (failures=1)` cada. O mutante remove a condição que libera a primeira lavra e seu `return False`. Deu `Ran 1 / FAILED (failures=1)` ao manter `('ok', None, None)` onde o teste exige `nunca_bateu` e os dois carimbos. [Asserção do RED](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/chamados/tests/test_o66_classe_c_memoria.py:243)
-
-**Contagens.** O66 em memória `Ran 9 / OK`, pós-suite E3 `Ran 7 / OK`, impressão sem adesão `Ran 24 / OK` e OS6 `Ran 8 / OK`. Juntos, `Ran 48 / OK`. A cerca, o RED ORM da O66 e `chamados` inteiro saíram com rc 1 antes de `Ran`, por falta de `django.core`. Integração ORM [nao verificado]. [Contagens por módulo](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:10) [nao verificado]
-
-O commit ficou pendente pela proibição de escrever em `.git`. A mensagem com `LEI-AKITA` e `padrao=Single Writer Principle` está no `r.md`, fora do índice. [Mensagem proposta](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:19) [nao verificado]
-
-## 06/12 00:35 · sessao 90b8eec0478c · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
-
-O render agora entrega ao encadeado um prazo absoluto. Para o cartório, a grade e o orçamento dão **06:52:50**, com a folga de **5 min** que adotei. Nos elos seguintes, o prazo avança pelo orçamento de cada elo. O Bash continua liberando a execução pelos carimbos. [Cálculo do prazo](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/app/config/orcamento_cron.py:23) · [Espera no Bash](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/bin/encadeado.sh:88)
-
-**Selo de host, rc 0.** Nos casos de 254 s e 588 s, o furo rodou após o último carimbo, sem ALARME. Com o último carimbo ausente, alarmou às 06:52:50 com rc 2. Os três casos falharam por asserção na base. O mutante recolocou `t0` no início da espera e restaurou os 900 s relativos. Os três casos voltaram a falhar, incluindo o de 588 s. [Verde](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/bin/cron-c8-host-verde.txt:1) · [RED](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/bin/cron-c8-host-red.txt:1) · [Mutante](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/bin/cron-c8-host-mutante.txt:3) [nao verificado]
-
-O `r.md` traz o censo do quarto argumento, o antes/depois para o opus aplicar em `crons.py` e a mensagem `LEI-AKITA` para o commit, que ficou pendente pela restrição de escrita em Git. Suite Django, produção e certificação Code/opus [nao verificado]. [r.md](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-221243/bin/r.md:25) [nao verificado]
-
-_10828 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10832 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
