@@ -1,7 +1,324 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 05:06** · publicado em **06/12/2026 05:10** (UTC-3)
+> Ultima resposta processada: **06/12/2026 05:22** · publicado em **06/12/2026 05:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 05:22 · sessao bf9fbf7e0f8d · E4B-SCA-25-COBRANCA-INDEVIDA · sonda · origem=Code
+
+RESUMO: verde | proximo: usar 0 de 191 na GUARDA 09/2026 | onde: app/docs/RELATO.md:403
+
+1. **O universo é plausível e não vazio.** O JSON traz `"celulas_total": 159152`, `"celulas_com_veredito": 148886` e `"celulas_veredito_no_alvo": 839`. A distribuição `{"faltou": 108, "justificado": 57, "trabalhou": 674}` soma `839` e coincide com os valores de `VEREDITOS_ADMIN` e `_HUMANOS`. Dentro do alvo, o filtro `veredito_via IS NULL OR veredito_via <> 'admin'` deveria retornar **0**, pois `"alvo_por_via": {"admin": 839}` cobre o alvo inteiro. (`app/escala/models.py:1772`, `app/colaboradores/services/pos_vinculo.py:15`, `app/docs/RELATO.md:403`)
+2. **O zero da `sonda_via_c33` se confirma no JSON fornecido.** São **0 de 839** no total e **0 de 191** em `2026-09`, onde o JSON traz `"c32_rejulgaria": 0`. A execução em PROD e o código da sonda que gerou este JSON ficam [nao verificado]. (`app/docs/RELATO.md:403`)
+3. **Impacto do achado 2 na GUARDA 09/2026: 0 células do alvo com via diferente de `admin` e 0 com via nula.** O JSON traz `"alvo_09_2026_por_via": {"admin": 191}`. Na cópia, a lavra do cartório preserva o veredito quando a via é `admin`. (`app/ponto/portas/celula.py:1114`, `app/ponto/portas/celula.py:1121`)
+
+## 06/12 05:21 · sessao c7b8d3af385a · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: revisar a SONDA corrigida | onde: sonda_falhou.py:143
+
+### Causas e caminhos de falha
+
+1. **`TypeError` confirmado no anexo.** `contar_faixas` exige `mudou`. A chamada da faixa civil passa esse argumento e a chamada da véspera noturna o omite. A primeira batida que chegar à segunda chamada encerra a sonda, inclusive quando `hf_noturno` é `None`. A exceção que efetivamente produziu o `rc=1` em PROD é [nao verificado]. `sonda_falhou.py:91`, `sonda_falhou.py:137`, `sonda_falhou.py:143`.
+
+2. **Envelope e guarda de transação.** Em PROD, o wrapper monta a árvore em `/app:ro`, usa `config.settings.saas` e chama `python manage.py tenant_command shell --schema=juliani --command "exec(...)"` com a role `leitor`. O envelope inicia um processo de shell Django e o `atomic()` explícito está na sonda. O settings da cópia usa o backend PostgreSQL de `django-tenants` com o autocommit padrão do Django. Se a conexão chegar com `in_atomic_block=True` ou autocommit desligado, o anexo levanta seu próprio `RuntimeError`. Se `get_autocommit()` falhar ao obter a conexão, a exceção também escapa. O estado da conexão na execução de PROD é [nao verificado]. `bin/sonda_leitura.sh:93`, `bin/sonda_leitura.sh:128`, `bin/sonda_leitura.sh:140`, `bin/sonda_leitura.sh:232`, `bin/sonda_leitura.sh:235`, `bin/sonda_leitura.sh:239`, `app/config/settings/saas.py:83`, `sonda_falhou.py:147`.
+
+3. **`SET TRANSACTION` e `.iterator()`.** O anexo pede `REPEATABLE READ, READ ONLY` antes da primeira consulta ORM explícita do seu `atomic()`. Uma consulta que já tenha fixado o snapshot **na mesma transação** pode fazer o `SET` falhar. O `.iterator()` aparece depois do `SET` e é consumido dentro do `atomic()`, portanto sua posição no anexo não causa um `SET` tardio. Falhas do cursor ou do banco durante a leitura também escapam no original. O SQL emitido pelas dependências e o estado do cursor naquela execução são [nao verificado]. A correção usa o cursor do driver para o `SET` antes do primeiro cursor ORM da transação e materializa páginas por colaborador. `sonda_falhou.py:152`, `sonda_falhou.py:154`, `sonda_falhou.py:158`, `sonda_falhou.py:163`, `app/requirements.txt:16`, `app/requirements.txt:21`.
+
+4. **Vínculo, aridade e chaves conferem.** `celulas_do_periodo` retorna `dict[(colaborador_id, data), CelulaDia]`. Cada valor tem `escala_geradora_id`, que pode ser nulo e é aceito em `mais=`. `vinculo_do_dia` recebe o mesmo mapa e devolve `EscalaColaborador` ou `None`. `EscalaColaborador.marcos_do_dia` aceita `celulas=` e devolve quatro itens. Seu fallback chama `TipoEscala.marcos_do_dia(data)`, que aceita só `data` e também devolve quatro itens. O anexo passa a keyword ao vínculo, como exige o contrato. `app/escala/alimentacao.py:54`, `app/escala/alimentacao.py:75`, `app/escala/alimentacao.py:157`, `app/escala/alimentacao.py:240`, `app/escala/alimentacao.py:281`, `app/escala/models.py:1703`, `app/escala/models.py:1109`, `app/escala/models.py:1144`, `app/escala/models.py:326`.
+
+5. **Horários e dados inválidos podem derrubar a leitura.** Os campos do template são `TimeField`. Os overrides e o DNA são convertidos para `time` antes do retorno normal. Um override malformado pode falhar no `.get`, no índice ou na conversão. Um `dna` ou `marcos` com estrutura inesperada pode falhar no `.get`, e um marco fora de `HH:MM` pode falhar no `.split`, no desempacotamento ou em `time(...)`. Isso alcança tanto a leitura das faixas como a carga histórica. Se um `str` chegar diretamente aos consumidores, há caminhos para `TypeError` em `combine` e nas comparações, e para `AttributeError` em `hi.hour`. Timestamp ingênuo também pode falhar em `localtime`. A presença desses dados em PROD é [nao verificado]. `app/escala/models.py:50`, `app/escala/models.py:214`, `app/escala/models.py:224`, `app/escala/models.py:337`, `app/escala/models.py:1135`, `app/escala/utils.py:19`, `app/escala/utils.py:103`, `app/escala/servico_jornada.py:111`, `app/ponto/turnos.py:55`, `app/ponto/turnos.py:236`, `app/ponto/turnos.py:343`, `app/ponto/turnos.py:3076`, `sonda_falhou.py:45`, `sonda_falhou.py:48`, `sonda_falhou.py:95`.
+
+6. **O histórico cobre as PKs apresentadas na mesma fotografia.** Nesta chamada sem recorte, evento ou `ate`, a carga usa o mesmo `batidas_apuraveis(None)`, filtrado pelos colaboradores do lote. Inicializa `dias` com a data civil de cada PK e sobrescreve as reclamadas por turno. A forma é `{cid: (turnos, dias)}`. Os acessos diretos do anexo poderiam levantar `KeyError` se faltasse `cid` ou `pk`. Com carga concluída, mesmos IDs e mesmo snapshot, a cobertura decorre desse código, inclusive para batida sem turno reclamante. `app/ponto/turnos.py:2932`, `app/ponto/turnos.py:2998`, `app/ponto/turnos.py:3019`, `app/ponto/turnos.py:3043`, `app/ponto/turnos.py:3079`, `app/ponto/turnos.py:3085`, `sonda_falhou.py:126`, `sonda_falhou.py:132`.
+
+7. **O patch alcança o juiz nesta cópia.** A carga chama `_turnos_do_colab_puro`, que chama `parear_turnos`, que chama `_mk`. `_mk` resolve `_data_do_turno` no próprio módulo `ponto.turnos`, onde a sonda aplica o patch. O predicado da cópia usa `<`; a variante inclusiva troca essa comparação por `<=`. `app/ponto/turnos.py:3077`, `app/ponto/turnos.py:1963`, `app/ponto/turnos.py:1498`, `app/ponto/turnos.py:325`, `app/ponto/turnos.py:308`, `sonda_falhou.py:62`.
+
+O wrapper registra o `rc` do `docker run` e encaminha a saída filtrada ao terminal. A linha da trilha, por si só, não distingue falha de inicialização de exceção no anexo. A árvore efetivamente montada e a causa da saída em PROD são [nao verificado]. `bin/sonda_leitura.sh:232`, `bin/sonda_leitura.sh:235`, `bin/sonda_leitura.sh:241`, `bin/sonda_leitura.sh:249`.
+
+### SONDA
+
+O JSON mantém as chaves e faixas do anexo. Uma batida observada continua em `batidas`. Quando falta o veredito, ela soma em `nao_julgado_data_turno` e fica fora de `data_turno_diferente`. Falha de leitura de marco soma no `nao_julgado_*` do eixo. Os contadores de conexão, abertura e enumeração contam falhas da etapa, pois o número de batidas pendentes pode ser desconhecido. Os históricos que falham em lote são tentados em lotes menores na mesma fotografia. Validação sintática feita em memória. Execução e contagens em PROD [nao verificado]. `sonda_falhou.py:67`, `sonda_falhou.py:76`, `sonda_falhou.py:176`, `app/ponto/turnos.py:3010`.
+
+```python
+import json
+from collections import Counter, defaultdict
+from datetime import datetime, time, timedelta, timezone as datetime_timezone
+from functools import lru_cache, partial
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from colaboradores.models import Empresa
+from escala.alimentacao import (
+    celulas_do_periodo,
+    escalas_do_periodo_por_colab,
+    vinculo_do_dia,
+)
+from escala.servico_jornada import turno_cruza_meia_noite
+from ponto import turnos
+
+
+SCHEMA = "juliani"
+FUSO = datetime_timezone(timedelta(hours=-3))
+UM_DIA = timedelta(days=1)
+COMPETENCIA_EXPORTADA = "2026-09"
+TAMANHO_LOTE = 16
+CIVIL = "hf_do_dia_civil"
+VESPERA = "hf_da_vespera_noturna"
+FAIXAS = ("sem_hf", "igual_hf", "hf_0s_a_59s", "hf_1min_a_10min")
+
+
+def hora(valor):
+    if valor is None:
+        return None
+    if isinstance(valor, str):
+        valor = time.fromisoformat(valor)
+    if not isinstance(valor, time) or valor.tzinfo is not None:
+        raise ValueError("Marco sem hora local valida")
+    return valor
+
+
+def data_do_turno(entrada, vespera, saida=None, cont_max_s=14 * 3600, *, inclui_hf):
+    referencia = entrada if entrada is not None else saida
+    dia = turnos.data_local(referencia.timestamp)
+    if not vespera:
+        return dia
+    hi, hf = map(hora, vespera)
+    if not turno_cruza_meia_noite(hi, hf):
+        return dia
+    if entrada is None:
+        cabe = turnos._cabe_na_jornada_da_vespera(dia, hi, hf, saida, cont_max_s)
+        return dia - UM_DIA if cabe else dia
+    t = timezone.localtime(entrada.timestamp).time()
+    minuto = t.hour * 60 + t.minute
+    minuto_hi = hi.hour * 60 + hi.minute
+    dentro = t <= hf if inclui_hf else t < hf
+    longe = (minuto_hi - minuto) % 1440 > turnos.VESPERA_LONGE_DO_INICIO_MIN
+    if dentro and longe:
+        if saida is not None and not turnos._cabe_na_jornada_da_vespera(
+            dia, hi, hf, saida, cont_max_s
+        ):
+            return dia
+        return dia - UM_DIA
+    return dia
+
+
+def julgar(ids, inclui_hf):
+    predicado = partial(data_do_turno, inclui_hf=inclui_hf)
+    with patch.object(turnos, "_data_do_turno", predicado):
+        return turnos._carregar_dias_das_batidas(ids)
+
+
+def mapa_de_dias(resultado, cid):
+    item = resultado.get(cid) if isinstance(resultado, dict) else None
+    if isinstance(item, tuple) and len(item) == 2 and isinstance(item[1], dict):
+        return item[1]
+    return None
+
+
+def historicos(ids):
+    etapa = "historico_exclusivo"
+    try:
+        with transaction.atomic():
+            base = julgar(ids, False)
+            etapa = "historico_inclusivo"
+            inclusivo = julgar(ids, True)
+            etapa = "savepoint_historico"
+    except Exception:
+        if len(ids) == 1:
+            yield ids[0], None, None, etapa
+        else:
+            meio = len(ids) // 2
+            yield from historicos(ids[:meio])
+            yield from historicos(ids[meio:])
+        return
+    for cid in ids:
+        yield cid, mapa_de_dias(base, cid), mapa_de_dias(inclusivo, cid), None
+
+
+def preparar_bordas(ids, inicio, fim):
+    try:
+        with transaction.atomic():
+            inicio -= UM_DIA
+            celulas = celulas_do_periodo(ids, inicio, fim)
+            escalas = escalas_do_periodo_por_colab(
+                ids, inicio, fim,
+                mais=[c.escala_geradora_id for c in celulas.values()],
+            )
+    except Exception:
+        return None
+
+    @lru_cache(maxsize=None)
+    def bordas(cid, dia):
+        try:
+            vinculo = vinculo_do_dia(cid, dia, escalas.get(cid, ()), celulas=celulas)
+            if vinculo is None:
+                return None, None
+            hi, hf, _, _ = vinculo.marcos_do_dia(dia, celulas=celulas)
+            return hi, hf
+        except Exception:
+            return None
+
+    return bordas
+
+
+def contagem():
+    return {"batidas": 0, "data_turno_diferente": 0}
+
+
+def contagem_competencia():
+    return {
+        "apuraveis": contagem(),
+        CIVIL: {faixa: contagem() for faixa in FAIXAS},
+        VESPERA: {faixa: contagem() for faixa in FAIXAS},
+    }
+
+
+def incrementar(contador, chave):
+    contador[chave] = contador.get(chave, 0) + 1
+
+
+def registrar(contador, mudou):
+    incrementar(contador, "batidas")
+    if mudou is None:
+        incrementar(contador, "nao_julgado_data_turno")
+    else:
+        contador["data_turno_diferente"] += mudou
+
+
+def faixas_da_batida(local, hf):
+    if hf is None:
+        return ("sem_hf",)
+    marco = datetime.combine(local.date(), hf, tzinfo=FUSO)
+    segundos = (local - marco).total_seconds()
+    if segundos == 0:
+        return ("igual_hf", "hf_0s_a_59s")
+    if 0 < segundos < 60:
+        return ("hf_0s_a_59s",)
+    if 60 <= segundos <= 600:
+        return ("hf_1min_a_10min",)
+    return ()
+
+
+def contar_hf(linha, eixo, bordas, cid, local, mudou, falhas):
+    motivo = "carga_bordas_" + eixo
+    try:
+        if bordas is not None:
+            motivo = eixo
+            dia = local.date() - UM_DIA if eixo == VESPERA else local.date()
+            par = bordas(cid, dia)
+            if par is not None:
+                hi, hf = par
+                hf = hora(hf)
+                if eixo == VESPERA and not turno_cruza_meia_noite(hora(hi), hf):
+                    hf = None
+                for faixa in faixas_da_batida(local, hf):
+                    registrar(linha[eixo][faixa], mudou)
+                return
+    except Exception:
+        pass
+    falhas[motivo] += 1
+    incrementar(linha, "nao_julgado_" + eixo)
+
+
+def contar_lote(marcas, por_empresa, falhas):
+    por_colab = defaultdict(list)
+    datas = set()
+    for cid, empresa, pk, timestamp in marcas:
+        try:
+            if not isinstance(timestamp, datetime):
+                falhas["timestamp"] += 1
+                continue
+            local = timezone.localtime(timestamp)
+        except (TypeError, ValueError, OverflowError):
+            falhas["timestamp"] += 1
+            continue
+        por_colab[cid].append((empresa, pk, local))
+        datas.add(local.date())
+    if not por_colab:
+        return
+
+    ids = list(por_colab)
+    bordas = preparar_bordas(ids, min(datas), max(datas))
+    for cid, base, inclusivo, erro in historicos(ids):
+        for empresa, pk, local in por_colab[cid]:
+            linha = por_empresa[empresa][local.strftime("%Y-%m")]
+            mudou = None
+            if erro is not None:
+                falhas[erro] += 1
+            elif base is None or inclusivo is None:
+                falhas["historico_sem_mapa"] += 1
+            elif base.get(pk) is None or inclusivo.get(pk) is None:
+                falhas["historico_sem_pk"] += 1
+            else:
+                mudou = base[pk] != inclusivo[pk]
+            registrar(linha["apuraveis"], mudou)
+            contar_hf(linha, CIVIL, bordas, cid, local, mudou, falhas)
+            contar_hf(linha, VESPERA, bordas, cid, local, mudou, falhas)
+
+
+def sondar():
+    por_empresa = defaultdict(lambda: defaultdict(contagem_competencia))
+    falhas = Counter()
+    empresas = []
+    corrente = datetime.now(FUSO).strftime("%Y-%m")
+    etapa = "conexao"
+    try:
+        if connection.in_atomic_block or not connection.get_autocommit():
+            falhas["transacao_externa"] += 1
+        elif getattr(connection, "schema_name", None) != SCHEMA:
+            falhas["schema"] += 1
+        else:
+            etapa = "snapshot"
+            with timezone.override(FUSO), transaction.atomic():
+                # O SET precede o primeiro cursor ORM da transacao.
+                with connection.connection.cursor() as cursor:
+                    cursor.execute(
+                        "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
+                    )
+                etapa = "consulta_empresas"
+                empresas = list(Empresa.objects.order_by("pk").values_list("pk", flat=True))
+                universo = turnos.batidas_apuraveis(None)
+                ultimo = None
+                while True:
+                    etapa = "enumeracao_batidas"
+                    pagina = universo
+                    if ultimo is not None:
+                        pagina = pagina.filter(colaborador_id__gt=ultimo)
+                    ids = list(
+                        pagina.order_by("colaborador_id")
+                        .values_list("colaborador_id", flat=True).distinct()[:TAMANHO_LOTE]
+                    )
+                    if not ids:
+                        break
+                    marcas = list(
+                        universo.filter(colaborador_id__in=ids)
+                        .order_by("colaborador_id", "timestamp", "pk")
+                        .values_list("colaborador_id", "colaborador__empresa_id", "pk", "timestamp")
+                    )
+                    etapa = "lote"
+                    contar_lote(marcas, por_empresa, falhas)
+                    ultimo = ids[-1]
+                etapa = "fim_snapshot"
+    except Exception:
+        falhas[etapa] += 1
+
+    destaques = {
+        competencia: {empresa: por_empresa[empresa][competencia] for empresa in empresas}
+        for competencia in (COMPETENCIA_EXPORTADA, corrente)
+    }
+    print(json.dumps({
+        "schema": SCHEMA,
+        "fuso": "UTC-03:00",
+        "competencia_exportada_guardada": COMPETENCIA_EXPORTADA,
+        "competencia_corrente": corrente,
+        "destaques_por_competencia_e_empresa": destaques,
+        "por_empresa_e_competencia": por_empresa,
+        **{"nao_julgado_" + motivo: total for motivo, total in falhas.items()},
+    }, sort_keys=True))
+
+
+sondar()
+```
 
 ## 06/12 05:06 · sessao 5bc5338a067d · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · leitura · origem=Code
 
@@ -719,18 +1036,4 @@ O caminho de UI passa por `app/templates/ponto/partials/painel_ausencia.html:148
 
 **Próximo passo:** reexecutar isoladamente `core.tests.test_smoke_clique_ausencia_efeito` na mesma cópia/SHA, como orienta o registro específico do flake (`app/docs/RELATO.md:1792,20628`). O precedente de mesmo erro registra recorte verde e nova inteira antes do opus (`app/docs/RELATO.md:1737,1740`; `.claude/skills/cura-e-selos/SKILL.md:38-45`). A cura fica na obra `SMOKE-CHROMIUM-ENCERRA-0` (`app/docs/RELATO.md:1427,20900`; `app/docs/PROMPTS.md:3543`). O aval anterior da própria E4B vedou tocar no smoke ou ampliar o diff e mandou esperar a cura se o flake da tentativa específica reaparecesse (`app/docs/PROMPTS.md:3482,3487`). A aplicação dessa condição à c30 e o resultado do recorte da c30 estão [nao verificado].
 
-## 06/12 02:59 · sessao 9935617fa94c · - · - · origem=Ronald (tmux)
-
-**(b) Instabilidade conhecida do harness CDP.** O POST Django já retornara 204 e o teste já verificara `falta/aprovada` antes de chamar o Chromium. A falha no `motivo` interrompeu a leitura antes das asserções da tela recarregada. O gatilho exato desta ocorrência e o resultado de uma nova rodada estão [nao verificado]. `app/core/tests/test_smoke_clique_ausencia_efeito.py:138`, `:143`, `:161`, `:168`, `:175`; `app/docs/RELATO.md:20628`.
-
-O diff anexado deixa fora as views e os pontos que abrem o drawer, submetem o formulário, recarregam a lista e apresentam coluna e chips. Há arquivos alterados no backend. A view usa `services/ausencia.py`, cujos hunks estão em `mudar_estado` e `decidir`. O caso começa aprovado e o rejulgamento da edição retorna antes de `mudar_estado`. O `save` também aciona o cartório alterado. `app/ponto/views.py:2099`, `:2314`, `:2355`, `:2978`; `app/templates/ponto/ausencias.html:67`, `:149`, `:161`, `:228`, `:261`, `:272`; `app/templates/ponto/partials/painel_ausencia.html:148`; `app/core/tests/test_smoke_clique_ausencia_efeito.py:105`; `app/ponto/services/ausencia.py:659`, `:687`, `:955`, `:1102`; `app/ponto/signals.py:105`, `:170`; `app/ponto/services/cartorio.py:2146`.
-
-O procedimento registrado para essa assinatura é repetir o módulo isolado na mesma cópia. A cura na origem pertence ao instrumento, com precedente de separação de pouso pela L-105. Para certificar pouso segue exigida a inteira verde. `app/docs/RELATO.md:20623`, `:20625`, `:20628`; `app/docs/LEIS.md:131`; `.claude/skills/suite-e-pistas/SKILL.md:45`.
-
-## 06/12 02:58 · sessao 46a4b01a54c1 · - · - · origem=Ronald (tmux)
-
-- **Triagem (b).** A assinatura literal é conhecida no `RELATO.md:20623` e `:20628`. O mesmo método e erro derrubaram a inteira da obra SMOKE-CHROMIUM-ENCERRA-0, e a repetição no mesmo SHA ficou verde (`app/docs/RELATO.md:98`, `:133`). No JS da cópia o erro passa pelo tratamento genérico dos comandos Fetch e é publicado no campo `motivo` da última medição (`app/core/tests/smoke_feriado_chromium.js:34`, `:51`, `:58`, `:78`). O comando e a requisição exatos são [nao verificado].
-- **Próximo passo:** repetir isoladamente `core.tests.test_smoke_clique_ausencia_efeito` na mesma árvore. O procedimento está registrado em `app/docs/RELATO.md:20628`, com precedente que também tinha `ponto/services/ausencia.py` no diff (`:1792`, `:1775`). A nova tentativa pela régua com causa registrada é pré-aprovada (`.claude/skills/paradas-e-avais/SKILL.md:42`). A cura na origem, com fixtures HTTP locais sem interceptação Fetch, já tem obra própria (`app/docs/RELATO.md:20628`, `:1792`). A L-105 separa instrumento de produto (`app/docs/LEIS.md:131`).
-- O verde isolado serve à triagem. O pre-opus exige inteira verde (`.claude/skills/cura-e-selos/SKILL.md:44`, `app/docs/RELATO.md:1737`) e o `--only` não certifica pouso (`.claude/skills/suite-e-pistas/SKILL.md:45`). O aval `CINCO-0412-0545` retirou a exceção Chromium na troca automática de pista de pouso (`app/docs/PROMPTS.md:3462`, `.claude/skills/suite-e-pistas/SKILL.md:18`). O papel verificador deixa a execução da suíte ao Code (`.claude/agents/verificador.md:7`).
-
-_10854 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10856 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
