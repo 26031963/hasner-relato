@@ -1,7 +1,68 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 21:36** · publicado em **05/12/2026 21:38** (UTC-3)
+> Ultima resposta processada: **05/12/2026 21:46** · publicado em **05/12/2026 21:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 21:46 · sessao 62fc914b3c30 · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · leitura · origem=Code
+
+RESUMO: verde 0 | proximo: abrir construtor no leitor gravado e nos testes | onde: app/docs/BACKLOG.md:1220
+leis lidas: LEI-AKITA 1/2/4 (CLAUDE.md:11), LEI-SO-QUANDO-NOVA (CLAUDE.md:180), L-011/L-020/L-073/L-085/L-087/L-092/L-110/L-111/L-123 (app/docs/LEIS.md:69,71,100,117,119,125,136,137,144), ORFAS #6 (app/ponto/turnos.py:1987), cortes de dia, par, vínculo e QUATRO-PRAZOS (app/docs/CORTES.md:62,63,434,435,436), RAIAS 1 (.claude/skills/raias-e-pouso/SKILL.md:36).
+
+**1. Citações do anexo, antiga → atual**
+
+- `app/ponto/turnos.py:66→73, :230→237, :731→714, :768→751, :1086→1071, :1177→1162` — mesmo sentido nas referências de teto e turno longo. `:1434→1440` — envelope de 26 h passou à constante em `app/ponto/turnos.py:390`, com o mesmo valor.
+- `app/ponto/turnos.py:1868→1874` — mudou o sentido da carga. O leitor delega ao histórico apurável e recorta os turnos julgados por `data_turno`. O `pad` agora integra a carga e a apresentação em `app/ponto/turnos.py:3019,3026,3056,3080`.
+- `app/ponto/turnos.py:2013→1971, :2019→1977, :2023→1981, :2024→1982, :2029→1987, :2032→1990, :2037→1995, :2040→1998, :2043→2001, :2071→2029, :2132→2090, :2135→2093` — mesmo sentido para expiração e motivações do dia.
+- `app/ponto/turnos.py:2252→2219, :2315→2282` — mesma janela de três dias e mesma delegação ao juiz, com mudanças no pareador que pode produzir os candidatos (`app/ponto/turnos.py:1292,1315,1810`). `:2941→2908` — ganhou `*, batidas=None` para filtrar lote em memória. A consulta mantém pendentes de DP, exclui retratadas e usa limites inclusivos (`app/ponto/turnos.py:2911,2930,2935`).
+- `app/ponto/nucleo.py:47→47–51` — passou a aceitar os turnos já julgados pelo signal e a recortá-los por dia. `:55→59` — mesma gravação do fim previsto, calculado pela escala da `data_turno` (`app/ponto/nucleo.py:31,37,40`, `app/ponto/signals.py:27,30`).
+- Mesmas linhas e sentido em `app/ponto/selecao_periodo.py:144,145,164,173,209,251,256,269,270,278,281,284,287,288,290` e `app/core/views.py:206,827,831,1167,1184,1212`. O JSON `em_turno` segue no leitor gravado. O JavaScript `app/templates/core/dashboard2.html:171→179` segue usando `feed_html` (`app/templates/core/dashboard2.html:181`).
+- Mesmas linhas e sentido nos alertas e na ausência: `app/config/crons.py:362`, `app/ponto/management/commands/processar_alertas_turno.py:100,109,118`, `app/ponto/management/commands/processar_alertas_avancados.py:71,72`, `app/ponto/management/commands/detectar_ausencias.py:313`.
+- Outras referências de código deslocadas, com o mesmo sentido no trecho citado: `app/ponto/motor_calculo_v2.py:2291→2344, :2387→2440, :3243→3331`, `app/ponto/calculador/alimentacao.py:290→307`, `app/core/juizes.py:1471→1474`, `app/escala/alimentacao.py:273→281, :289→297`.
+- Na trilha documental, `app/docs/BACKLOG.md:1216→1220`, `app/docs/CORTES.md:433→434, :434→435` e `CLAUDE.md:122→123, :157→154, :183→180–183`. A espera antiga foi de `app/docs/RELATO.md:451→1385` e foi cumprida pelo merge `0747ffc92` (`app/docs/RELATO.md:66`). ORFAS-FOLHA-E-ALARME também consta como pousada (`app/docs/RELATO.md:1232,19663`).
+
+**2. Cópia e autoridade**
+
+- A cópia existe. Entre registros gravados abertos com entrada, o leitor mantém o mais recente que passa pelos dois limites: entrada real + jornada + margem e, quando presente, fim gravado + margem. A jornada vem da escala ativa, com reserva de 24 h (`app/ponto/selecao_periodo.py:256,269–292`).
+- `expiracao_da_aberta(turno, tipo_escala=None, margem_horas=4)` manteve assinatura, prazo e fonte desde o anexo, inclusive após o merge da DIA. Lê o template vivo em `janela_turno_de(tipo_escala, turno.data_turno)`, sem `ec`. Devolve `None` sem escala ou fim. A borda é inclusiva. O fim congelado via `ec` entra no juízo de encerramento do dia (`app/ponto/turnos.py:1981–2001,2029–2035,2088–2096`, `app/ponto/selecao_periodo.py:151`).
+
+**3. Matriz (e), gravado → autoridade para a mesma candidata**
+
+- A matriz temporal se confirmou em memória com as funções da cópia e dublês de ORM. Às 20:00 e 21:00, conta → conta. Às 21:00:01, fora → fora. No noturno 19–07, às 11:00 D+1 conta → conta e às 11:00:01 sai em ambos (`app/ponto/selecao_periodo.py:164–169,288–290`, `app/ponto/turnos.py:1982,1998–2001`, `app/chamados/tests/test_orfas_pelo_evento.py:412`).
+- Vence só pela entrada às 20:30, fora → conta até 21:00. Vence só pelo fim gravado às 20:30, fora → conta. Vence só pelo juiz às 21:30, com fim gravado às 18:00 ou nulo, conta → fora (`app/ponto/selecao_periodo.py:287–291`, `app/ponto/turnos.py:1982,1998–2001`).
+- Sem escala ou fim, no exemplo de 29 h, fora → viva enquanto candidata, com `expira=None`. Sem célula, com vínculo vigente e fim, vale o prazo normal (`app/ponto/selecao_periodo.py:269,287–291`, `app/ponto/turnos.py:1982,1995–2000`, `app/escala/alimentacao.py:297`).
+- O RED estrutural segue devido. O selo de propriedade morde a troca de margem. Os regex atuais cobrem última batida e `hi`/`hf`. O BACKLOG pede guarda AST para a cópia inline, inclusive se ela produzir o mesmo valor (`app/chamados/tests/test_orfas_pelo_evento.py:428`, `app/core/juizes.py:1474–1480`, `app/docs/BACKLOG.md:1220`). Impacto em produção [nao verificado].
+
+**4. Interseção com obras em voo**
+
+- Pelo `git worktree list`, diff desde a base comum e status dos quatro caminhos, a interseção viva é `app/ponto/turnos.py`: RAZÃO-DA-SOBRA `…-183024` na carga histórica e UI-RESCISÃO `…-210800` no turno ao vivo e na carga. [RAZÃO](/home/ronald/wt-codex-razao-da-sobra-183024/app/ponto/turnos.py:3010) · [UI-RESCISÃO](/home/ronald/wt-codex-ui-rescisao-210800/app/ponto/turnos.py:2282) · `app/docs/RELATO.md:223,225`.
+- Zero interseção nos outros três caminhos: `app/ponto/selecao_periodo.py:256`, `app/ponto/tests/test_colabs_em_turno_stored.py:46`, `app/ponto/tests/test_contract_juiz_turno.py:37`. E4B, O66, INVENTÁRIO, CRON, CUSTO tf2 e a recomposição da SMOKE deram zero nos quatro (`app/docs/RELATO.md:64,139,219,221,222,226,237`). DIA e E4C do anexo já pousaram (`app/docs/RELATO.md:66,1571`).
+- A abertura em paralelo cabe no leitor e nos selos. Escrita em `turnos.py` depende da raia pelo critério de arquivo em comum (`app/docs/BACKLOG.md:1220`, `.claude/skills/raias-e-pouso/SKILL.md:36`).
+
+**5. Perguntas de lei — 0**
+
+- A LEI-AKITA manda o leitor consultar a autoridade. ORFAS #6 responde prazo, borda e ausência de fim. O corte do vínculo responde quem vale na `data_turno`. Alimentar o juiz a partir das candidatas gravadas e escrever a guarda são decisões técnicas (`CLAUDE.md:11–21`, `app/ponto/turnos.py:1981–2001`, `app/docs/CORTES.md:434`, `.claude/skills/paradas-e-avais/SKILL.md:35`).
+- L-020 não responde porque rege o DNA da célula. L-073 não responde porque prescreve instante ou fato encerrado, sem fixar a margem. L-085/L-087 e o corte do cálculo por par não respondem porque regem dia, papel e geometria da batida. O corte de dia encerrado rege o veredito composto (`app/docs/LEIS.md:71,100,117,119`, `app/docs/CORTES.md:62,63`, `app/ponto/turnos.py:2088–2096`).
+- QUATRO-PRAZOS não responde porque rege idade desde a entrada e lembretes. L-092 não responde porque rege competência exportada. L-110 dá o gabarito pela regra. L-011/L-111/L-123 regem registro, retirada de duplicação e padrão. Padrão da cura: fonte única, com zero juízes novos (`app/docs/CORTES.md:435,436`, `app/docs/LEIS.md:69,125,136,137,144`, `app/docs/GLOSSARIO.md:11`, `app/docs/BACKLOG.md:1220`).
+
+## 05/12 21:45 · sessao 183f456bc080 · BECO-FIO-FECHADO-CELULA-ABERTA · construtor · origem=Code
+
+A cura da classe A ficou no cartório. Após a demissão, sem batida apurável posterior e com a competência elegível pela K9, o dia sem protestos lavra `concorde` pela porta existente. [cartorio.py:1358](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/ponto/services/cartorio.py:1358) · [cartorio.py:1940](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/ponto/services/cartorio.py:1940)
+
+Na sonda em memória, o HEAD lavrou `furo` e o O66 contou **1**. Com a cura, lavrou `concorde` e o O66 contou **0**. Os três controles conservaram o resultado do HEAD. O mutante que troca `data > demissao_sem_batidas` por `False` restaurou `furo` e O66 **1**, além de `cobrado` no caso com fio vivo. [r.md:11](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:11) · [r.md:23](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:23)
+
+O teste de integração e o recorte `chamados ponto escala colaboradores` pararam no import de `django.core`. O RED-CERTO ORM e o placar de produção seguem [nao verificado]. O relatório traz os comandos para o Code, as quatro chamadas de produção a `classificar_dia` e os leitores da lavra. [r.md:29](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:29) · [r.md:44](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:44) [nao verificado]
+
+Diff e [msg_c74.txt](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/msg_c74.txt:1) ficaram na cópia, com o índice vazio e o HEAD em `2779507b4`. [nao verificado]
+
+## 05/12 21:41 · sessao 558b6c2008d6 · RAZAO-DA-SOBRA · construtor · origem=Code
+
+**c37 verde no caso dirigido.** Fixei `turno_aberto_de` em `None` no teste existente. O código mostrou a direção inversa à frase do brief. Com a sobra vinculada, o calendário recebe `em_aberto=False`. Com o mapa vazio, recebe `True`. [Teste](/home/ronald/wt-codex-razao-da-sobra-183024/app/ponto/tests/test_razao_sobra_c11_sem_banco.py:543) · [Regra do veto](/home/ronald/wt-codex-razao-da-sobra-183024/app/ponto/juiz_dia_aberto.py:19) [nao verificado]
+
+**RED local, rc 1.** Troquei em memória `sobras_por_data=sobras_por_data` por `sobras_por_data={}` na chamada ao resumo do espelho. O teste falhou com `(0, 0, 0, True) != (0, 0, 0, False)` e a mensagem “escritor, tela, PDF e calendário devem vetar a mesma entrada”. Retirei o mutante e rodei o caso novamente com sucesso. O arquivo de produção ficou intacto. [Ponto da mutação](/home/ronald/wt-codex-razao-da-sobra-183024/app/colaboradores/services/calendario.py:699) · [Evidência local](/home/ronald/wt-codex-razao-da-sobra-183024/app/r.md:6) [nao verificado]
+
+O módulo executou 33 testes, com 31 aprovados e dois erros de importação de `django.template` também reproduzidos na base. Suite inteira e certificações do Code e do opus [nao verificado]. [Resultado local](/home/ronald/wt-codex-razao-da-sobra-183024/app/r.md:7) [nao verificado]
+
+Entreguei [r.md](/home/ronald/wt-codex-razao-da-sobra-183024/app/r.md:1) e [msg_c37.txt](/home/ronald/wt-codex-razao-da-sobra-183024/app/msg_c37.txt:1) fora do índice, sem commit. [nao verificado]
 
 ## 05/12 21:36 · sessao a9c16c7c8c60 · RAZAO-DA-SOBRA · construtor · origem=Code
 
@@ -665,37 +726,4 @@ def diagnosticar_txt(mes, empresa, colabs, dias_b, agora, entregue):
 
 [truncado em 20000 de 22267 caracteres]
 
-## 05/12 20:52 · sessao f0d4cd22b244 · RAZAO-DA-SOBRA · leitura · origem=Code
-
-RESUMO: vermelho 2 | proximo: fazer o MORDE retirar B2 de `_vinculos` no lote | onde: app/ponto/tests/test_e4_carga_paridade.py:152  
-leis lidas: LEI-AKITA 1, 2, 5 e 7 (`CLAUDE.md:11`, `CLAUDE.md:14`, `CLAUDE.md:22`, `CLAUDE.md:26`), RED-CERTO (`bin/codex_pergunta.sh:897`).
-
-**1. Por que o mutante perdeu o dente.** A casca é calculada antes do patch. Durante `_lote`, o mock intercepta `escala.alimentacao.escalas_do_periodo_por_colab` e chama a função real descartando `mais`. O patch ainda alcança a montagem de `_cand` e passa pelo `m.called`. O vermelho do anexo ocorre no assert seguinte, com `div == []` nas duas janelas. [test_e4_carga_paridade.py:152–167](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/ponto/tests/test_e4_carga_paridade.py:152) [turnos.py:3180–3186](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/ponto/turnos.py:3180)
-
-No lado `main` do diff fornecido, `_carregar_dias_das_batidas` buscava os `candidatos` com `mais=` mesmo quando recebia `_ata`. O mock atingia também essa busca histórica, que alimentava a escolha do dono do dia. Na obra, o lote passa `_vinculos` com e sem `ate`. Uma consulta por colaborador, sem filtro de atividade ou vigência, já põe B2 nesse mapa. Com o mapa fornecido, o histórico pula a busca por período e usa o mesmo lote para os candidatos e para a ata. A célula de Y continua nomeando B2, e a juíza o encontra pelo PK. [Diff fornecido, `app/ponto/turnos.py:3063` e `:3182` no lado `main`.] [turnos.py:3077–3088](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/ponto/turnos.py:3077) [turnos.py:3182–3186](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/ponto/turnos.py:3182) [turnos.py:3204–3219](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/ponto/turnos.py:3204) [alimentacao.py:281–298](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/escala/alimentacao.py:281)
-
-**2. Classificação (c) para turnos.** O `mais=` do construtor ficou redundante **para o histórico do lote**. `_vinculos` é a alimentação única desse julgamento no lote. A autoridade segue sendo `CelulaDia.escala_geradora_id`, lida por `vinculo_do_dia`. A consulta só carrega registros, sem criar outro derivador ou escritor de estado. O `mais=` continua funcional para `CargaDaJanela.vinculo()`, que lê `_cand`, e a casca continua usando o `mais=` do carregador histórico. O anexo mostra paridade nas duas janelas da fixture sob o mutante antigo. Paridade fora desse recorte e efeito em produção [nao verificado]. [turnos.py:1862–1877](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/ponto/turnos.py:1862) [turnos.py:1927–1937](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/ponto/turnos.py:1927) [turnos.py:3248–3261](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/ponto/turnos.py:3248)
-
-**3. Cura mínima e RED.** Mudar o alvo do MORDE em `app/ponto/tests/test_e4_carga_paridade.py:152–167`. No teste, chamar o construtor real e retirar **só** o PK que a célula de Y nomeia em D de `carga._vinculos[y.pk]`, antes da primeira leitura histórica. Confirmar que o mutante de fato retirou B2 e manter o `assertIn(('COLAB E4C Y', 'turnos'), ...)` nas duas janelas. O RED-CERTO é o `test_regra` cair no lado lote com essa retirada. Y deve ficar aberto porque a saída de 00:00 cai no intervalo de B2. Com B2 ausente, o resultado esperado do mutante é perder esse intervalo e fechar o turno. X e Z servem de controles. Execução do mutante proposto [nao verificado]. [test_e4_carga_paridade.py:74–96](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/ponto/tests/test_e4_carga_paridade.py:74) [test_e4_carga_paridade.py:129–167](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/ponto/tests/test_e4_carga_paridade.py:129) [turnos.py:1954–1966](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/ponto/turnos.py:1954)
-
-`LEI-AKITA: origem=app/ponto/turnos.py:3182, testemunha=app/escala/alimentacao.py:281, RED=app/ponto/tests/test_e4_carga_paridade.py:129, quem-mais-le=turnos.py:3226 (grade) / :3237 (encerramento) / :3243 (mapa por PK) / escala/utils.py:1063 e :1422 (vínculos da grade) / colaboradores/services/calendario.py:440, juizes novos=0, padrao=fitness function / selo (app/docs/PLANO-PADROES.md:55)`
-
-## 05/12 20:50 · sessao 6d428b3869d8 · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
-
-O B6 agora expande cada hora de `8,18` com minuto fixo. O MORDE falhou na base às 08:00 e às 18:00 por `AssertionError not raised`. Com a cura, passou nos dois horários e no controle das 08:05. O mutante trocou `all(hora.isdigit() for hora in horas)` por `h.isdigit()`, voltou a descartar listas e fez os dois subcasos falharem pelo mesmo motivo. [Cura](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-200941/app/config/orcamento_cron.py:37) · [RED e mutante](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-200941/app/r.md:10) [nao verificado]
-
-O único vermelho do recorte local foi `test_sem_sobreposicao_no_bloco_diario`. Na grade da cópia, `alertar_disputas_pendentes` começa às 08:00 e ocupa até 08:01:12, enquanto `gerar_alertas` também começa às 08:00, todos os dias. Esse foi o único par novo que o B6 acusou. [Log da cura](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-200941/app/cron-87-c7z-cura.txt:18)
-
-O `r.md` reúne os comandos, logs e a mensagem `LEI-AKITA`. A porta aceitou o recorte em modo seco. A suíte oficial ficou pendente porque a execução usa rede ou Docker, e o commit ficou pendente pela vedação de escrita em `.git*`. [Comandos e logs](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-200941/app/r.md:23) · [Mensagem para o Code](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-200941/app/r.md:83) [nao verificado]
-
-## 05/12 20:29 · sessao ec171ac721bf · RAZAO-DA-SOBRA · construtor · origem=Code
-
-Apliquei as 11 curas da c34 e deixei o relato e a mensagem de commit na cópia, com o índice sem alterações. [r.md](/home/ronald/wt-codex-razao-da-sobra-183024/app/r.md:4) · [msg_c34.txt](/home/ronald/wt-codex-razao-da-sobra-183024/app/msg_c34.txt:1) [nao verificado]
-
-**213 testes sem banco passaram.** Reproduzi os 39 blocos de `ponto` na c32 e confirmei que os 18 casos comuns passam com os fontes e testes da main. O contrato AST passou com 88 asserts. O Ruff 0.17.4 disponível localmente passou na c34 e reproduziu o F401 da base. [Verificação local](/home/ronald/wt-codex-razao-da-sobra-183024/app/r.md:16) · [Ruff](/home/ronald/wt-codex-razao-da-sobra-183024/app/r.md:12) [nao verificado]
-
-**RED em memória.** Voltar a consultar as células ou os vínculos em cada julgamento derrubou as contagens do calendário. Descartar a ata montada devolveu o turno da ata gravada e falhou na comparação. Inverter as travas Empresa → Colaborador, omitir `motivo_exportada` ou passar `serializar=False` também derrubou os respectivos selos. [Calendário](/home/ronald/wt-codex-razao-da-sobra-183024/app/r.md:14) · [Eventos](/home/ronald/wt-codex-razao-da-sobra-183024/app/r.md:9)
-
-O teto permanece em **55 consultas**. O SQL final da rota, a inteira e os três casos locais que exigem Django ficam **[nao verificado]** nesta volta. [Selo de performance](/home/ronald/wt-codex-razao-da-sobra-183024/app/core/tests/test_selo_performance.py:257) · [Limites da verificação](/home/ronald/wt-codex-razao-da-sobra-183024/app/r.md:22)
-
-_10771 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10774 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
