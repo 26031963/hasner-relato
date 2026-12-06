@@ -1,7 +1,287 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 05:22** · publicado em **06/12/2026 05:28** (UTC-3)
+> Ultima resposta processada: **06/12/2026 05:35** · publicado em **06/12/2026 05:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 05:35 · sessao 9449b075c249 · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: registrar 1 batida com mudança de data_turno em 129.923 apuráveis, 0 de 26.799 em 09/2026 e 0 de 4.631 em 12/2026 (DADO RASPADO:3) | onde: app/ponto/turnos.py:308
+
+```json
+{
+  "competencia_corrente": "2026-12",
+  "competencia_exportada_guardada": "2026-09",
+  "destaques_por_competencia_e_empresa": {
+    "2026-09": {
+      "1": {
+        "apuraveis": {"batidas": 59, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 59, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 13, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 13, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
+      },
+      "2": {
+        "apuraveis": {"batidas": 20914, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 505, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 432, "data_turno_diferente": 0}, "igual_hf": {"batidas": 48, "data_turno_diferente": 0}, "sem_hf": {"batidas": 15170, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 1610, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 1488, "data_turno_diferente": 0}, "igual_hf": {"batidas": 188, "data_turno_diferente": 0}, "sem_hf": {"batidas": 159, "data_turno_diferente": 0}}
+      },
+      "3": {
+        "apuraveis": {"batidas": 4785, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 83, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 106, "data_turno_diferente": 0}, "igual_hf": {"batidas": 10, "data_turno_diferente": 0}, "sem_hf": {"batidas": 3433, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 330, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 415, "data_turno_diferente": 0}, "igual_hf": {"batidas": 48, "data_turno_diferente": 0}, "sem_hf": {"batidas": 74, "data_turno_diferente": 0}}
+      },
+      "4": {
+        "apuraveis": {"batidas": 1041, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 38, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 28, "data_turno_diferente": 0}, "igual_hf": {"batidas": 2, "data_turno_diferente": 0}, "sem_hf": {"batidas": 648, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 97, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 74, "data_turno_diferente": 0}, "igual_hf": {"batidas": 10, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
+      },
+      "20": {
+        "apuraveis": {"batidas": 0, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
+      },
+      "21": {
+        "apuraveis": {"batidas": 0, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
+      },
+      "29": {
+        "apuraveis": {"batidas": 0, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
+      }
+    },
+    "2026-12": {
+      "1": {
+        "apuraveis": {"batidas": 15, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 15, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 1, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 1, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
+      },
+      "2": {
+        "apuraveis": {"batidas": 3742, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 87, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 88, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 2660, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 249, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 276, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 1, "data_turno_diferente": 0}}
+      },
+      "3": {
+        "apuraveis": {"batidas": 737, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 11, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 20, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 507, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 43, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 48, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
+      },
+      "4": {
+        "apuraveis": {"batidas": 137, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 7, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 7, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 67, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 13, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 13, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
+      },
+      "20": {
+        "apuraveis": {"batidas": 0, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
+      },
+      "21": {
+        "apuraveis": {"batidas": 0, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
+      },
+      "29": {
+        "apuraveis": {"batidas": 0, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
+      }
+    }
+  },
+  "fuso": "UTC-03:00",
+  "por_empresa_e_competencia": {
+    "1": {
+      "2026-07": {
+        "apuraveis": {"batidas": 2, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 2, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 2, "data_turno_diferente": 0}}
+      },
+      "2026-09": {
+        "apuraveis": {"batidas": 59, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 59, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 13, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 13, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
+      },
+      "2026-10": {
+        "apuraveis": {"batidas": 115, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 115, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 32, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 32, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
+      },
+      "2026-11": {
+        "apuraveis": {"batidas": 104, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 104, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 26, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 24, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
+      },
+      "2026-12": {
+        "apuraveis": {"batidas": 15, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 15, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 1, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 1, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 0, "data_turno_diferente": 0}}
+      }
+    },
+    "2": {
+      "2026-04": {
+        "apuraveis": {"batidas": 2, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 2, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 2, "data_turno_diferente": 0}}
+      },
+      "2026-05": {
+        "apuraveis": {"batidas": 30, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 0, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 29, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 1, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 5, "data_turno_diferente": 0}, "igual_hf": {"batidas": 1, "data_turno_diferente": 0}, "sem_hf": {"batidas": 1, "data_turno_diferente": 0}}
+      },
+      "2026-06": {
+        "apuraveis": {"batidas": 154, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 5, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 6, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 118, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 14, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 9, "data_turno_diferente": 0}, "igual_hf": {"batidas": 4, "data_turno_diferente": 0}, "sem_hf": {"batidas": 40, "data_turno_diferente": 0}}
+      },
+      "2026-07": {
+        "apuraveis": {"batidas": 7315, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 182, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 133, "data_turno_diferente": 0}, "igual_hf": {"batidas": 10, "data_turno_diferente": 0}, "sem_hf": {"batidas": 5369, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 594, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 489, "data_turno_diferente": 0}, "igual_hf": {"batidas": 47, "data_turno_diferente": 0}, "sem_hf": {"batidas": 108, "data_turno_diferente": 0}}
+      },
+      "2026-08": {
+        "apuraveis": {"batidas": 20772, "data_turno_diferente": 1},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 582, "data_turno_diferente": 1}, "hf_1min_a_10min": {"batidas": 430, "data_turno_diferente": 0}, "igual_hf": {"batidas": 52, "data_turno_diferente": 1}, "sem_hf": {"batidas": 14890, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 1695, "data_turno_diferente": 1}, "hf_1min_a_10min": {"batidas": 1482, "data_turno_diferente": 0}, "igual_hf": {"batidas": 146, "data_turno_diferente": 1}, "sem_hf": {"batidas": 133, "data_turno_diferente": 0}}
+      },
+      "2026-09": {
+        "apuraveis": {"batidas": 20914, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 505, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 432, "data_turno_diferente": 0}, "igual_hf": {"batidas": 48, "data_turno_diferente": 0}, "sem_hf": {"batidas": 15170, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 1610, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 1488, "data_turno_diferente": 0}, "igual_hf": {"batidas": 188, "data_turno_diferente": 0}, "sem_hf": {"batidas": 159, "data_turno_diferente": 0}}
+      },
+      "2026-10": {
+        "apuraveis": {"batidas": 21887, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 571, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 446, "data_turno_diferente": 0}, "igual_hf": {"batidas": 61, "data_turno_diferente": 0}, "sem_hf": {"batidas": 15823, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 1662, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 1429, "data_turno_diferente": 0}, "igual_hf": {"batidas": 189, "data_turno_diferente": 0}, "sem_hf": {"batidas": 28, "data_turno_diferente": 0}}
+      },
+      "2026-11": {
+        "apuraveis": {"batidas": 21082, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 549, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 501, "data_turno_diferente": 0}, "igual_hf": {"batidas": 33, "data_turno_diferente": 0}, "sem_hf": {"batidas": 15017, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 1573, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 1527, "data_turno_diferente": 0}, "igual_hf": {"batidas": 128, "data_turno_diferente": 0}, "sem_hf": {"batidas": 73, "data_turno_diferente": 0}}
+      },
+      "2026-12": {
+        "apuraveis": {"batidas": 3742, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 87, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 88, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 2660, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 249, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 276, "data_turno_diferente": 0}, "igual_hf": {"batidas": 0, "data_turno_diferente": 0}, "sem_hf": {"batidas": 1, "data_turno_diferente": 0}}
+      }
+    },
+    "3": {
+      "2026-05": {
+        "apuraveis": {"batidas": 97, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 4, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 4, "data_turno_diferente": 0}, "sem_hf": {"batidas": 46, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 4, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 0, "data_turno_diferente": 0}, "igual_hf": {"batidas": 4, "data_turno_diferente": 0}, "sem_hf": {"batidas": 32, "data_turno_diferente": 0}}
+      },
+      "2026-06": {
+        "apuraveis": {"batidas": 1900, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 19, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 52, "data_turno_diferente": 0}, "igual_hf": {"batidas": 8, "data_turno_diferente": 0}, "sem_hf": {"batidas": 1250, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 94, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 163, "data_turno_diferente": 0}, "igual_hf": {"batidas": 34, "data_turno_diferente": 0}, "sem_hf": {"batidas": 96, "data_turno_diferente": 0}}
+      },
+      "2026-07": {
+        "apuraveis": {"batidas": 5537, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 93, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 118, "data_turno_diferente": 0}, "igual_hf": {"batidas": 10, "data_turno_diferente": 0}, "sem_hf": {"batidas": 3772, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s": {"batidas": 313, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 458, "data_turno_diferente": 0}, "igual_hf": {"batidas": 46, "data_turno_diferente": 0}, "sem_hf": {"batidas": 147, "data_turno_diferente": 0}}
+      },
+      "2026-08": {
+        "apuraveis": {"batidas": 4959, "data_turno_diferente": 0},
+        "hf_da_vespera_noturna": {"hf_0s_a_59s": {"batidas": 81, "data_turno_diferente": 0}, "hf_1min_a_10min": {"batidas": 130, "data_turno_diferente": 0}, "igual_hf": {"batidas": 14, "data_turno_diferente": 0}, "sem_hf": {"batidas": 3442, "data_turno_diferente": 0}},
+        "hf_do_dia_civil": {"hf_0s_a_59s":
+
+[truncado em 20000 de 35352 caracteres]
+
+## 06/12 05:32 · sessao f7037a2789bc · E4B-SCA-25-COBRANCA-INDEVIDA · leitura · origem=Code
+
+RESUMO: bloqueia 19 | proximo: validar a base com fixtures compatíveis e confirmar a coleta dos dois REDs ausentes | onde: app/ponto/tests/test_os6_turno_aberto_saida.py:337
+
+Das 27 ocorrências, **8 atingem a asserção da regra e 19 são artefatos da execução mista**. Entre os artefatos, 17 ocorrências são de métodos antigos e 2 de métodos novos. A origem de cada método foi apurada com `git log -S 'def test_…('` na ancestralidade de `5637f6735`. As linhas abaixo seguem a ordem do anexo e citam o ponto da falha.
+
+### 27 ocorrências
+
+`test_red_2_intervalo_frota_sem_recalculo` | ANTIGO `1992f7a41` | ARTEFATO — c28 trocou a expectativa anterior por uma comparação que levanta `TypeError` com `julgada_em=None`. `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:293`, `c27:app/chamados/tests/test_e2_celula_regenerada_reavalia.py:290`  
+`test_RED_c32_rejulgamento_e_pos_vinculo_leem_a_via_humana` (`leitor='porta'`) | NOVO `d03c5af1d` | ARTEFATO — a chamada omite `motivo_recalculo`, obrigatório na assinatura c27. `app/ponto/tests/test_e4b_c5_sem_banco.py:1487`, `c27:app/ponto/portas/celula.py:406`  
+`test_MUTANTE_localdate_no_rabo_morre` | ANTIGO `58de06922` | ARTEFATO — a âncora de texto atualizada em c33 procura `hoje` onde c27 usa `_hoje_j`. O mutante aborta antes do cenário. `app/colaboradores/tests/test_feriado_matriz_p1.py:59`, `app/colaboradores/tests/test_feriado_matriz_p1.py:86`, `c27:app/ponto/portas/celula.py:478`  
+`test_MUTANTE_maior_vira_maior_igual_morre` | ANTIGO `58de06922` | ARTEFATO — a mesma incompatibilidade de âncora impede aplicar a troca de `>` por `>=`. `app/colaboradores/tests/test_feriado_matriz_p1.py:71`, `app/colaboradores/tests/test_feriado_matriz_p1.py:86`, `c27:app/ponto/portas/celula.py:478`  
+`test_RED_36424_o_evento_executa_csf_uma_vez_com_premissa_viva` | ANTIGO `1992f7a41` | ARTEFATO — `falhas=1` no consumidor montado por AST com o auxiliar ausente. `app/ponto/tests/test_e4b_c5_sem_banco.py:254`  
+`test_RED_conversa_impede_retratacao_generica_do_turno` (`premissa_morta=False`) | ANTIGO `1992f7a41` | ARTEFATO — `falhas=1` no mesmo consumidor isolado. `app/ponto/tests/test_e4b_c5_sem_banco.py:320`  
+`test_RED_conversa_impede_retratacao_generica_do_turno` (`premissa_morta=True`) | ANTIGO `1992f7a41` | ARTEFATO — `falhas=1` no mesmo consumidor isolado. `app/ponto/tests/test_e4b_c5_sem_banco.py:320`  
+`test_RED_conversa_redirecionada_impede_fecho_por_lastro` | ANTIGO `1992f7a41` | ARTEFATO — `falhas=1` no mesmo consumidor isolado. `app/ponto/tests/test_e4b_c5_sem_banco.py:278`  
+`test_RED_evento_da_frota_le_a_folga_sem_despachar_ao_cartorio` | NOVO `71185a8c4` | ARTEFATO — o contador cai antes de `cartorio.assert_not_called()`, que verifica a regra. `app/ponto/tests/test_e4b_c5_sem_banco.py:429`, `app/ponto/tests/test_e4b_c5_sem_banco.py:430`  
+`test_RED_evento_executa_csf_antes_da_absolvicao_generica` | ANTIGO `5710be966` | ARTEFATO — `falhas=1` no consumidor isolado. `app/ponto/tests/test_e4b_c5_sem_banco.py:347`  
+`test_RED_folga_de_hoje_reentrega_amanha_e_fecha` | ANTIGO `1992f7a41` | ARTEFATO — `falhas=1` no consumidor isolado. `app/ponto/tests/test_e4b_c5_sem_banco.py:402`  
+`test_RED_c32_frota_lavra_folga_com_carimbos_iguais` | NOVO `d03c5af1d` | RED-CERTO — os carimbos estão iguais e a folga está gravada, mas falta a lavra do chamado. `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:334`, `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:336`  
+`test_RED_c32_rejulgamento_e_pos_vinculo_leem_a_via_humana` (`leitor='pos_vinculo'`) | NOVO `d03c5af1d` | RED-CERTO — c27 pula as duas células pelo veredito, embora só uma tenha via humana. `app/ponto/tests/test_e4b_c5_sem_banco.py:1467`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1493`, `c27:app/colaboradores/services/pos_vinculo.py:68`  
+`test_RED_42148_saida_religa_no_corte_carimba_e_fecha_antes_da_baixa` | ANTIGO `941570863` | ARTEFATO — `NameError` registrado no evento. `app/ponto/tests/test_os6_turno_aberto_saida.py:100`, `app/ponto/tests/test_os6_turno_aberto_saida.py:620`  
+`test_RED_e2_falha_de_c7_desfaz_carimbo_e_segunda_passada_fecha` | ANTIGO `941570863` | ARTEFATO — o evento registra `NameError` antes da falha de C7 injetada pelo teste. `app/ponto/tests/test_os6_turno_aberto_saida.py:106`, `app/ponto/tests/test_os6_turno_aberto_saida.py:610`  
+`test_RED_e2_falha_de_carimbo_interrompe_as_etapas_que_dependem_dele` | ANTIGO `941570863` | ARTEFATO — o evento registra `NameError` antes da falha de carimbo esperada. `app/ponto/tests/test_os6_turno_aberto_saida.py:112`, `app/ponto/tests/test_os6_turno_aberto_saida.py:610`  
+`test_RED_e2_falha_python_do_c6_impede_baixa_e_permite_repetir` | ANTIGO `941570863` | ARTEFATO — o evento registra `NameError` antes da falha de C6 injetada pelo teste. `app/ponto/tests/test_os6_turno_aberto_saida.py:109`, `app/ponto/tests/test_os6_turno_aberto_saida.py:610`  
+`test_RED_e2_retem_setembro_entregue_e_processa_novembro` | ANTIGO `941570863` | ARTEFATO — `NameError` registrado no evento. `app/ponto/tests/test_os6_turno_aberto_saida.py:115`, `app/ponto/tests/test_os6_turno_aberto_saida.py:620`  
+`test_RED_falha_da_fabrica_mantem_evento_pendente_e_preserva_carimbo_e_fecho` | ANTIGO `f733f25c4` | ARTEFATO — o evento registra `NameError` antes da falha de fábrica esperada. `app/ponto/tests/test_os6_turno_aberto_saida.py:596`, `c27:app/chamados/reconciliador.py:1593`  
+`test_RED_k6_falha_no_insert_da_retencao_de_setembro_impede_baixa` | ANTIGO `96dc3ea35` | ARTEFATO — a chamada ao auxiliar ausente precede o INSERT. A lista vazia é verificada antes da leitura do erro do evento. `c27:app/chamados/reconciliador.py:1640`, `c27:app/chamados/reconciliador.py:1644`, `app/ponto/tests/test_os6_turno_aberto_saida.py:606`  
+`test_RED_outbox_reserva_evento_posterior_ao_inicio_da_rodada` | ANTIGO `acd0e673c` | ARTEFATO — `NameError` no evento da rodada. `app/ponto/tests/test_os6_turno_aberto_saida.py:103`, `app/ponto/tests/test_os6_turno_aberto_saida.py:620`  
+`test_RED_c32_carimbo_nao_decide_despacho_da_folga` (`julgada_em_anterior=14:00:00`) | NOVO `d03c5af1d` | RED-CERTO — com carimbos iguais, o evento sai sem a lavra. `app/ponto/tests/test_e4b_c5_sem_banco.py:1292`  
+`test_RED_c32_carimbo_nao_decide_despacho_da_folga` (`julgada_em_anterior=14:00:01`) | NOVO `d03c5af1d` | RED-CERTO — com julgamento anterior à operação mas carimbo maior que o da reescrita, o evento também sai sem a lavra. `app/ponto/tests/test_e4b_c5_sem_banco.py:1284`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1292`  
+`test_RED_c32_folga_com_decisao_humana_chega_ao_juiz` | NOVO `d03c5af1d` | RED-CERTO — o juiz recebe zero chamadas para a folga com decisão humana. `app/ponto/tests/test_e4b_c5_sem_banco.py:1299`  
+`test_RED_cadastro_da_frota_lavra_a_folga_antes_do_consumo` (`fim_vinculo=None`) | NOVO `71185a8c4` | RED-CERTO — a folga reescrita mantém o julgamento anterior à reescrita. `app/ponto/tests/test_e4b_c5_sem_banco.py:1213`  
+`test_RED_cadastro_da_frota_lavra_a_folga_antes_do_consumo` (`fim_vinculo=2026-12-02`) | NOVO `71185a8c4` | RED-CERTO — a célula vira folga, mas c27 grava só `trabalha` e `dna` nesse ramo e deixa `regenerada_em=None`. A asserção do carimbo falha antes da checagem da lavra. `app/ponto/tests/test_e4b_c5_sem_banco.py:1210`, `c27:app/ponto/portas/celula.py:272`, `c27:app/ponto/portas/celula.py:279`  
+`test_RED_com_recalculo_reescrita_lavra_antes_do_evento` | NOVO `9704418a6` | RED-CERTO — o evento é emitido com a hora do julgamento anterior à reescrita. `app/ponto/tests/test_e4b_c5_sem_banco.py:1280`, `c27:app/ponto/portas/celula.py:328`
+
+### Por que o `NameError` aparece
+
+**A omissão veio de c28 `71185a8c4`.** O teste extrai funções individuais do fonte por AST e as executa no dicionário `rec`. Em c27, o OS6 incluía `_julgar_folgas_reescritas_do_lote` nessa lista. C28 retirou a inclusão junto com a chamada e a definição no reconciliador. Na combinação do anexo, a função continua definida no arquivo c27, mas o carregador dos testes c33 executa apenas os nós da lista e deixa esse nome fora de `rec`. A chamada c27 então levanta `NameError`. `app/chamados/tests/e4_apoio.py:8`, `app/chamados/tests/e4_apoio.py:14`, `c27:app/ponto/tests/test_os6_turno_aberto_saida.py:340`, `app/ponto/tests/test_os6_turno_aberto_saida.py:337`, `c27:app/chamados/reconciliador.py:1640`, `c27:app/chamados/reconciliador.py:1666`.
+
+O consumidor captura a exceção, grava `evento.erro` e soma `falhas`. O carregador de `EntregaCsfTest` perdeu a mesma inclusão em c28. Isso explica estaticamente os sete `falhas=1` dessa classe e o INSERT ausente no caso K6. A mensagem interna desses oito casos é [nao verificado], pois o anexo mostra apenas o contador ou a lista vazia. Com os testes próprios de c27, o nome é carregado e esse `NameError` específico fica explicado pela mistura de versões. O resultado de uma execução de c27 com seus próprios testes é [nao verificado]. `c27:app/chamados/reconciliador.py:1605`, `c27:app/chamados/reconciliador.py:1612`, `c27:app/chamados/reconciliador.py:1620`, `c27:app/ponto/tests/test_e4b_c5_sem_banco.py:224`, `app/ponto/tests/test_e4b_c5_sem_banco.py:224`, `app/ponto/tests/test_os6_turno_aberto_saida.py:606`.
+
+### Novos ausentes dos `ERROR` e `FAIL`
+
+- `test_RED_frota_sem_cobranca_viva_nao_despacha_folga_ao_cartorio` | NOVO `9704418a6` (c29). Os dois subcasos retornam após `salvar_tipo`. A frota de c27 já chama a regeneração com `recalculo=False`, e o julgamento nessa base depende de `recalculo`. A expectativa de zero despachos já é satisfeita em c27. `app/ponto/tests/test_e4b_c5_sem_banco.py:1206`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1266`, `c27:app/escala/services/cadastro_tipo.py:353`, `c27:app/ponto/portas/celula.py:469`.
+- `test_RED_frota_sem_cobranca_viva_nao_trava_colaborador` | NOVO `4f06df941` (c30). A regeneração de c27 já entra no bloco de escrita sem essa trava. A trava que o teste verifica existia em c29 para o caminho com `recalculo=False`. `app/ponto/tests/test_e4b_c5_sem_banco.py:1273`, `c27:app/ponto/portas/celula.py:225`, `c29:app/ponto/portas/celula.py:235`.
+
+Os nove módulos de teste alterados somam 180 métodos, o total informado no anexo. Os dois métodos ausentes pertencem à mesma classe que aparece entre as falhas, e a leitura do caminho executado sustenta que ambos **não mordem em c27**. A lista literal dos nove labels e o resultado individual dos testes que passaram são [nao verificado]. `app/ponto/tests/test_e4b_c5_sem_banco.py:941`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1266`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1273`.
+
+## 06/12 05:31 · sessao 82a168bb074b · - · - · origem=Ronald (tmux)
+
+O `NameError` é um artefato do ensaio misto. No c27, o teste OS6 carregava `_julgar_folgas_reescritas_do_lote` no dicionário `rec`. O c28 `71185a8c4` tirou essa entrada da lista de extração, e o c33 herdou a remoção. `funcao()` compila uma função por vez com `rec` como namespace, de modo que uma definição presente no arquivo pode faltar no namespace. O c27 chama o nome em `:1640` e o define em `:1666`. A fixture do próprio c27 inclui o nome e usa uma célula de trabalho sem carimbo de reescrita, que o helper descarta. O resultado integral de c27 com seus próprios testes segue [nao verificado]. `c27:app/ponto/tests/test_os6_turno_aberto_saida.py:160`, `c27:app/ponto/tests/test_os6_turno_aberto_saida.py:340`, `app/ponto/tests/test_os6_turno_aberto_saida.py:337`, `app/chamados/tests/e4_apoio.py:8`, `c27:app/chamados/reconciliador.py:1640`, `c27:app/chamados/reconciliador.py:1666`, `c27:app/chamados/reconciliador.py:1676`.
+
+| Teste OS6 | Origem e classificação | [nao verificado]
+|---|---|
+| `test_RED_42148_saida_religa_no_corte_carimba_e_fecha_antes_da_baixa` | ANTIGO `941570863` · ARTEFATO · `NameError` em `app/ponto/tests/test_os6_turno_aberto_saida.py:620` |
+| `test_RED_e2_falha_de_c7_desfaz_carimbo_e_segunda_passada_fecha` | ANTIGO `941570863` · ARTEFATO · `NameError` em `app/ponto/tests/test_os6_turno_aberto_saida.py:610` |
+| `test_RED_e2_falha_de_carimbo_interrompe_as_etapas_que_dependem_dele` | ANTIGO `941570863` · ARTEFATO · `NameError` em `app/ponto/tests/test_os6_turno_aberto_saida.py:610` |
+| `test_RED_e2_falha_python_do_c6_impede_baixa_e_permite_repetir` | ANTIGO `941570863` · ARTEFATO · `NameError` em `app/ponto/tests/test_os6_turno_aberto_saida.py:610` |
+| `test_RED_e2_retem_setembro_entregue_e_processa_novembro` | ANTIGO `941570863` · ARTEFATO · `NameError` em `app/ponto/tests/test_os6_turno_aberto_saida.py:620` |
+| `test_RED_falha_da_fabrica_mantem_evento_pendente_e_preserva_carimbo_e_fecho` | ANTIGO `f733f25c4` · ARTEFATO · `NameError` em `app/ponto/tests/test_os6_turno_aberto_saida.py:596` |
+| `test_RED_k6_falha_no_insert_da_retencao_de_setembro_impede_baixa` | ANTIGO `96dc3ea35` · ARTEFATO · `[] != [23]` em `app/ponto/tests/test_os6_turno_aberto_saida.py:606`. A chamada do helper ausente antecede `registrar_retencao` em `c27:app/chamados/reconciliador.py:1640` e `c27:app/chamados/reconciliador.py:1644`. Erro interno desta ocorrência [nao verificado]. |
+| `test_RED_outbox_reserva_evento_posterior_ao_inicio_da_rodada` | ANTIGO `acd0e673c` · ARTEFATO · `NameError` em `app/ponto/tests/test_os6_turno_aberto_saida.py:620` |
+
+A fixture de `EntregaCsfTest` perdeu a mesma entrada em `71185a8c4`. Isso explica estaticamente as sete ocorrências de `falhas=1` na classe. O log só imprime o contador para elas, então a exceção interna individual segue [nao verificado]. `c27:app/ponto/tests/test_e4b_c5_sem_banco.py:224`, `app/ponto/tests/test_e4b_c5_sem_banco.py:224`, `c27:app/chamados/reconciliador.py:1605`, `c27:app/chamados/reconciliador.py:1620`.
+
+Dois métodos adicionados ficaram fora da lista de falhas: `test_RED_frota_sem_cobranca_viva_nao_despacha_folga_ao_cartorio` (`9704418a6`, c29) e `test_RED_frota_sem_cobranca_viva_nao_trava_colaborador` (`4f06df941`, c30). Ambos pertencem à classe com falhas registradas no anexo. A passagem individual é inferida pela ausência de falhas, já que o anexo não lista os sucessos nominalmente. `app/ponto/tests/test_e4b_c5_sem_banco.py:939`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1266`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1273`.
+
+## 06/12 05:31 · sessao 06d01f0536f9 · - · - · origem=Ronald (tmux)
+
+A faixa introduz 9 nomes de teste, incluindo uma substituição em c28. Os únicos ausentes das ocorrências ERROR/FAIL são: [nao verificado]
+
+- `test_RED_frota_sem_cobranca_viva_nao_despacha_folga_ao_cartorio` — c29 `9704418a6`, confirmado por `git log -S`. Os dois subcasos verificam ausência de despacho e preservação do carimbo anterior. `app/ponto/tests/test_e4b_c5_sem_banco.py:1266`
+- `test_RED_frota_sem_cobranca_viva_nao_trava_colaborador` — c30 `4f06df941`, confirmado por `git log -S`. Verifica ausência da trava. `app/ponto/tests/test_e4b_c5_sem_banco.py:1273`
+
+Os nove módulos `test_*.py` tocados somam 180 métodos, exatamente a contagem do anexo. A classe inclui quatro métodos novos que constam do log e os dois acima, todos coletáveis e sem marca de skip. O comando literal dos nove labels está [nao verificado]. `app/ponto/tests/test_e4b_c5_sem_banco.py:941`
+
+Ambos os testes entram no ramo `legada=False` e param depois de `salvar_tipo`. A frota c27 usa `recalculo=False` e, portanto, pula o julgamento. A porta de regeneração c27 também não chama a trava introduzida no intervalo. Isso explica por que as duas asserções já são satisfeitas na base comum. `app/ponto/tests/test_e4b_c5_sem_banco.py:1206`, `5710be966:app/escala/services/cadastro_tipo.py:355`, `5710be966:app/ponto/portas/celula.py:225`, `5710be966:app/ponto/portas/celula.py:469`
+
+## 06/12 05:31 · sessao a4bd8bad978d · - · - · origem=Ronald (tmux)
+
+As sete ocorrências de `EntregaCsfTest` são artefatos do carregamento por AST. O c28 `71185a8c4` retirou `_julgar_folgas_reescritas_do_lote` da lista de funções que o teste carrega. A rotina c27 ainda chama o nome no namespace isolado e converte a exceção em `falhas=1`. O anexo imprime apenas o contador para esses sete casos, mas o encadeamento explica a falha antes das asserções de regra. `c33:app/ponto/tests/test_e4b_c5_sem_banco.py:217–229`, `app/chamados/tests/e4_apoio.py:8–20`, `c27:app/chamados/reconciliador.py:1593`, `:1605–1620`, `:1640`.
+
+- `test_RED_36424_o_evento_executa_csf_uma_vez_com_premissa_viva` | ANTIGO `1992f7a41` | ARTEFATO, global omitida no carregamento AST. `app/ponto/tests/test_e4b_c5_sem_banco.py:254`.
+- `test_RED_conversa_impede_retratacao_generica_do_turno` (`premissa_morta=False`) | ANTIGO `1992f7a41` | ARTEFATO, global omitida no carregamento AST. `app/ponto/tests/test_e4b_c5_sem_banco.py:320`.
+- `test_RED_conversa_impede_retratacao_generica_do_turno` (`premissa_morta=True`) | ANTIGO `1992f7a41` | ARTEFATO, global omitida no carregamento AST. `app/ponto/tests/test_e4b_c5_sem_banco.py:320`.
+- `test_RED_conversa_redirecionada_impede_fecho_por_lastro` | ANTIGO `1992f7a41` | ARTEFATO, global omitida no carregamento AST. `app/ponto/tests/test_e4b_c5_sem_banco.py:278`.
+- `test_RED_evento_da_frota_le_a_folga_sem_despachar_ao_cartorio` | NOVO `71185a8c4` | ARTEFATO, global omitida no carregamento AST. A execução para no contador em `app/ponto/tests/test_e4b_c5_sem_banco.py:429`, antes de `cartorio.assert_not_called()` em `:430`.
+- `test_RED_evento_executa_csf_antes_da_absolvicao_generica` | ANTIGO `5710be966` | ARTEFATO, global omitida no carregamento AST. `app/ponto/tests/test_e4b_c5_sem_banco.py:347`.
+- `test_RED_folga_de_hoje_reentrega_amanha_e_fecha` | ANTIGO `1992f7a41` | ARTEFATO, global omitida no carregamento AST. `app/ponto/tests/test_e4b_c5_sem_banco.py:402`.
+- `test_MUTANTE_localdate_no_rabo_morre` | ANTIGO `58de06922` | ARTEFATO, o padrão atualizado em c33 aborta a aplicação do mutante. `c33:app/colaboradores/tests/test_feriado_matriz_p1.py:59`, `:86`, `:153`, `c27:app/ponto/portas/celula.py:473`, `:478`.
+- `test_MUTANTE_maior_vira_maior_igual_morre` | ANTIGO `58de06922` | ARTEFATO, o padrão atualizado em c33 aborta a aplicação do mutante. `c33:app/colaboradores/tests/test_feriado_matriz_p1.py:71`, `:86`, `:162`, `c27:app/ponto/portas/celula.py:478`.
+
+O carregador original de c27 inclui o auxiliar tanto em Entrega quanto em OS6. O c28 remove a inclusão dos dois testes junto com a definição e a chamada do código. O `NameError` específico está explicado pela combinação do carregador novo com a chamada antiga. O resultado de uma execução integral do próprio c27 é [nao verificado]. `c27:app/ponto/tests/test_e4b_c5_sem_banco.py:224`, `c27:app/ponto/tests/test_os6_turno_aberto_saida.py:340`, `c33:app/ponto/tests/test_os6_turno_aberto_saida.py:337–343`, `c27:app/chamados/reconciliador.py:1640`, `:1666`. [nao verificado]
+
+No K6, a chamada ao auxiliar precede o trecho que coleta e registra a retenção, o que explica estaticamente a lista sem INSERT. O anexo traz `[] != [23]`; a exceção individual de K6 é [nao verificado]. `c27:app/chamados/reconciliador.py:1640–1644`, `c33:app/ponto/tests/test_os6_turno_aberto_saida.py:437–443`, `:603–610`.
 
 ## 06/12 05:22 · sessao bf9fbf7e0f8d · E4B-SCA-25-COBRANCA-INDEVIDA · sonda · origem=Code
 
@@ -943,97 +1223,4 @@ Alterar apenas os `sched` abaixo. A escolha de **07:17** para o auditor abre 11 
 - **`CRONS.md`** muda de novo. Atualizar a lista de consulta no mesmo commit da grade, com os novos horários em ordem. A instrução de manutenção está no próprio documento. `app/docs/CRONS.md:7` · `app/docs/CRONS.md:65`
 - **`ARQUITETURA.mmd`** muda em **seis rótulos** de horário, conforme a comparação do bloco gerado em memória. O pipeline do diagrama inclui comandos diários com hora e minuto numéricos, então o RAW `negou_fogo_diario.sh` e o semanal `vigiar_motor_autoridade` ficam fora dos rótulos horários. No ambiente de teste com o `app/` da cópia montado, o comando é **`python manage.py gerar_diagrama --settings=config.settings.ci`**. Ele grava também `MAPA.md`. O atalho `bin/gerar_diagrama.py` aponta para o contêiner `saas_core`. `app/core/management/commands/gerar_diagrama.py:161` · `app/core/management/commands/gerar_diagrama.py:931` · `bin/molde_fatia/rodar.sh:19` · `bin/gerar_diagrama.py:15`
 
-## 06/12 03:13 · sessao 1b6f73fc7c83 · BECO-FIO-FECHADO-CELULA-ABERTA · leitura · origem=Code
-
-RESUMO: vermelho | proximo: trocar os dois selos de contagem por selos de comportamento e completar o fixture OS6 no c80 | onde: app/ponto/tests/test_os6_turno_aberto_saida.py:494  
-leis lidas: L-002, L-007 e L-061 (`app/docs/LEIS.md:60`, `app/docs/LEIS.md:65`, `app/docs/LEIS.md:95`), L-092 (`app/docs/LEIS.md:125`), T4.2 (`SERIE_T.md:223`, `SERIE_T.md:227`), avais O66-CURA-0512-1945 e GRADE-E-O66-LEI-0512-2045 (`app/docs/PROMPTS.md:3550`, `app/docs/PROMPTS.md:3551`).
-
-**Dos dez vermelhos, 2 são (b), 8 são (c) e 0 demonstram (a).** Reproduzi os dez em memória. Os seis testes de efeito da dispensa passaram, e os oito de OS6 passaram após completar apenas o fixture em memória, com as asserções originais. A suíte inteira após a cura, o diff contra o pai de c79, o texto integral do aval `BECO-PERGUNTA-AO-T42-0612-0155` e o efeito em produção ficam [nao verificado]. `app/ponto/tests/test_ausencia_ata_dispensa.py:21` `app/ponto/tests/test_ausencia_ata_dispensa.py:50` `app/ponto/tests/test_os6_turno_aberto_saida.py:91`
-
-### Dispensa na ata
-
-A contagem antiga incluía duas montagens no ramo normal, uma para leitura durante o julgamento e outra para gravar. A cópia atual monta a ata com dispensa, entrega essa ata ao T4.2 e reaproveita suas lâmpadas na lavra. O ramo sem adesão monta sua própria ata com dispensa. L-002, L-007 e L-061 sustentam o contrato de uma mesma ata para leitura e lavra. O número de chamadas é detalhe da implementação. `app/chamados/tests/e4b_c12_base.json:24` `app/ponto/services/cartorio.py:1323` `app/ponto/services/cartorio.py:1459` `app/ponto/services/cartorio.py:1948` `app/docs/LEIS.md:60` `app/docs/LEIS.md:65` `app/docs/LEIS.md:95`
-
-| Vermelho | Classe | Cura mínima |
-|---|---|---|
-| `MORDE_o_cartorio_dispensa_nos_tres_lugares_em_que_monta_a_ata` | **(b)**. Conta três chamadas onde hoje há dois caminhos de montagem. `app/ponto/tests/test_ausencia_ata_dispensa.py:47` | Selar que a ausência integral aprovada produz lâmpada dispensada no ramo sem adesão e que, no ramo normal, as lâmpadas apresentadas ao T4.2 são as que a lavra recebe. `app/ponto/services/cartorio.py:1323` `app/ponto/services/cartorio.py:1461` `app/ponto/services/cartorio.py:1952` |
-| `MORDE_os_tres_lugares_passam_o_dia` | **(b)**. Cai na contagem antes de conferir `dia=`. As duas chamadas atuais passam o dia da grade. `app/ponto/tests/test_ausencia_ata_dispensa.py:79` `app/ponto/services/cartorio.py:1323` `app/ponto/services/cartorio.py:1461` | Selar, nos dois caminhos, que `dia['justificado']` chega à lâmpada lavrada como `dispensada='justificativa'`. Esse é o efeito exigido por ATA-NAO-DISPENSA-JUSTIFICADA e L-061. `app/ponto/tests/test_ausencia_ata_dispensa.py:74` `app/docs/BACKLOG.md:1686` `app/docs/LEIS.md:95` |
-
-### OS6
-
-A cura comum é **completar o fixture para executar o T4.2 real**. Nos oito casos reproduzi o mesmo `ImportError`: o leitor importa `INSUMO_DIA_SEM_TRABALHO`, ausente no módulo substituído pelo fixture. O receiver registra a exceção e a célula conserva a ata da varredura. O evento ainda existe porque o núcleo o emite ao fechar o turno. O cartório consulta a autoridade certa, com a ata desta lavra. A adaptação pendente que explica esses oito vermelhos está no fixture. `app/ponto/tests/test_os6_turno_aberto_saida.py:340` `app/ponto/tests/test_os6_turno_aberto_saida.py:494` `app/escala/services/leitor_celula.py:359` `app/ponto/signals.py:97` `app/ponto/nucleo.py:68` `app/ponto/services/cartorio.py:1459`
-
-| Vermelho | Classe | O que a cura do fixture recupera |
-|---|---|---|
-| `RED_42148_saida_religa_no_corte` | **(c)** | Elimina o `engolido` e permite que a saída lavrada acenda o marco que a religação exige. `app/ponto/tests/test_os6_turno_aberto_saida.py:624` `app/chamados/rejuncao.py:146` |
-| `RED_e2_falha_de_c7` | **(c)** | A pergunta chega a `pode_fechar`, onde a falha injetada testa rollback e nova tentativa. `app/ponto/tests/test_os6_turno_aberto_saida.py:557` `app/ponto/tests/test_os6_turno_aberto_saida.py:588` `app/chamados/reconciliador.py:723` |
-| `RED_e2_falha_de_carimbo` | **(c)** | A pergunta chega à escrita do carimbo, onde a falha injetada deve subir ao outbox. `app/ponto/tests/test_os6_turno_aberto_saida.py:181` `app/ponto/tests/test_os6_turno_aberto_saida.py:588` `app/chamados/reconciliador.py:700` |
-| `RED_e2_falha_python_do_c6` | **(c)** | A pergunta religada chega à leitura de C6 que o teste faz falhar. `app/ponto/tests/test_os6_turno_aberto_saida.py:559` `app/ponto/tests/test_os6_turno_aberto_saida.py:588` `app/chamados/reconciliador.py:801` |
-| `RED_e2_retem_setembro_entregue_e_processa_novembro` | **(c)** | Setembro é montado copiando a célula depois da batida. Com a lavra interrompida, a cópia sai `furo` e o seletor a exclui antes da retenção. Com a lavra, o controle volta a alcançar K6. `app/ponto/tests/test_os6_turno_aberto_saida.py:536` `app/ponto/tests/test_os6_turno_aberto_saida.py:547` `app/chamados/reconciliador.py:757` |
-| `RED_falha_da_fabrica` | **(c)** | O primeiro bloco volta a carimbar e fechar. A falha posterior da fábrica deixa o evento pendente e preserva esses atos. `app/ponto/tests/test_os6_turno_aberto_saida.py:578` `app/chamados/reconciliador.py:1531` |
-| `RED_k6_falha_no_insert_da_retencao` | **(c)** | O mesmo filtro de setembro interrompe o teste antes do INSERT. Com a célula lavrada, a injeção volta a testar que falha no INSERT impede a baixa. `app/ponto/tests/test_os6_turno_aberto_saida.py:423` `app/ponto/tests/test_os6_turno_aberto_saida.py:547` `app/ponto/tests/test_os6_turno_aberto_saida.py:585` `app/chamados/reconciliador.py:1582` |
-| `RED_outbox_reserva_evento_posterior` | **(c)** | A asserção da reserva do evento futuro já passa no anexo. A falha vem depois, no contador do receiver. Corrigir o fixture recupera a lavra e mantém a prova do corte temporal. `app/ponto/tests/test_os6_turno_aberto_saida.py:604` `app/ponto/tests/test_os6_turno_aberto_saida.py:624` `app/chamados/reconciliador.py:1513` |
-
-### Para o construtor c80
-
-1. Completar `SaidaDepoisDaVarreduraTest._conferir` com `data_admissao` anterior a setembro, a constante real `INSUMO_DIA_SEM_TRABALHO`, a exportação de `DISPENSA_POR_JUSTIFICATIVA` no cartório isolado e `status_do_delta` no módulo `escala.utils` do fixture. Confirmei **8/8** com essas quatro adaptações em memória, executando o leitor T4.2 e a graduação reais. `app/ponto/tests/test_os6_turno_aberto_saida.py:151` `app/ponto/tests/test_os6_turno_aberto_saida.py:282` `app/ponto/tests/test_os6_turno_aberto_saida.py:465` `app/ponto/tests/test_os6_turno_aberto_saida.py:494` `app/escala/services/leitor_celula.py:54` `app/escala/services/leitor_celula.py:80` `app/escala/services/leitor_celula.py:365`
-2. Substituir os dois selos de contagem pelos selos de comportamento acima. A mutação que omite a dispensa ou perde o dia da grade deve voltar a dar vermelho. `app/ponto/tests/test_ausencia_ata_dispensa.py:42` `app/ponto/tests/test_ausencia_ata_dispensa.py:74` `CLAUDE.md:22`
-3. Rodar os dois módulos e os controles O66 de competência fechada, reativação e D5. Depois, rodar a inteira no hash de c80. A consulta ao T4.2 e a guarda recortada de O66 ficam nos sítios atuais. `app/chamados/tests/test_o66_classe_c_memoria.py:240` `app/chamados/tests/test_o66_classe_c_memoria.py:291` `app/chamados/tests/test_o66_classe_c_memoria.py:319` `app/ponto/services/cartorio.py:1170` `app/ponto/services/cartorio.py:1465` `app/ponto/services/cartorio.py:2169`
-
-## 06/12 03:08 · sessao b562f609b424 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
-
-A c23 ajusta os quatro dublês à leitura de C21, preserva os asserts e tetos e corrige o B023 na origem ao capturar `fonte=fonte` no teste de horizonte. [Relatório da c23](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:1) · [Mensagem de commit](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/msg_c23.txt:1) [nao verificado]
-
-A execução da Folha e do teste de horizonte registrou `Ran 48 tests` e `OK (skipped=4)`. R15 e o caso de pendência administrativa da Grade passaram em memória. Os módulos completos de Chamados e Grade ficaram bloqueados pela falta de Django [nao verificado]. O Ruff local 0.17.4 passou em todo o `app/`. A versão fixada, 0.16.4, fica [nao verificado]. [Execuções locais](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:16) · [Ruff](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:14) [nao verificado]
-
-**Mutantes exercitados**
-
-- Remover `respondida` em R15 reproduziu os dois erros e a falha do coletor. Forçar `True` ou `False` fez falhar, respectivamente, a expectativa de Q3 ou Q4. [R15](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:10) [nao verificado]
-- Remover `respondida` de `_validar` reproduziu cinco erros na Folha e em c6. Removê-lo das leituras de 81 e 83 reproduziu o erro de c2. [Folha e c6](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:11) · [Folha c2](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:12) [nao verificado]
-- Remover `respondida` de `ler_tarefa` reproduziu o erro de pendência administrativa em memória. Remover `fonte=fonte` voltou a disparar B023. [Grade](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:13) · [Ruff](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:14) [nao verificado]
-
-## 06/12 03:02 · sessao 621e25513ece · E4C-F8-FILA-POS-POUSO · leitura · origem=Code
-
-RESUMO: vermelho | bloqueia 14 | proximo: c23 corrigir os dubles e obter o diagnostico do Ruff | onde: app/chamados/services/tarefa_do_dia.py:175  
-leis lidas: LEI-AKITA 1, 2 e 5 (`CLAUDE.md:11`, `CLAUDE.md:14`, `CLAUDE.md:22`), L-130 (`app/docs/LEIS.md:151`), contrato do Esmeril (`app/core/tests/test_contract_esmeril.py:1`, `app/ruff.toml:5`)
-
-Dos 14 registros, **13 são (b)**, incluindo o `FAIL` agregado de R15, e **1 é (c)**. **(a)** fica sem regressão de produção demonstrada por esses vermelhos. C19 lê `leitura.respondida`, preenchido pelo resultado de **C21** sobre `DecisaoPergunta.composta(..., agora=agora)`. C21 julga o par instante e texto, e o compositor recorta a sequência antes de reduzi-la. A autoridade está correta, sem leitura lateral de resposta em C19. `app/chamados/tests/test_e3_portas_tarefa.py:762`, `app/chamados/tests/test_e3_portas_tarefa.py:771`, `app/core/tests/test_contract_esmeril.py:24`, `app/chamados/services/tarefa_do_dia.py:175`, `app/chamados/services/tarefa_do_dia.py:448`, `app/core/juizes.py:313`, `app/chamados/juizes.py:1722`, `app/chamados/models.py:4821`
-
-| Vermelho | Classe | Cura mínima para c23 |
-|---|---|---|
-| R15 `ERROR` Q3 e `ERROR` Q4 | **(b)** | Preencher `LeituraFixture.respondida` com `False` em Q3 e `True` em Q4. Os casos já distinguem resposta vazia de resposta com texto. `app/chamados/tests/test_e3_portas_tarefa.py:738`, `app/chamados/tests/test_e3_portas_tarefa.py:762` |
-| R15 `FAIL` agregado | **(b)** | Mesma cura. Os erros de Q3 e Q4 interrompem os subtestes antes de `coletor.append`, e a comparação final exige as duas linhas. O ensaio em memória reproduziu os dois erros e o `FAIL`, e passou com a correção só no dublê. `app/chamados/tests/test_e3_portas_tarefa.py:759`, `app/chamados/tests/test_e3_portas_tarefa.py:767`, `app/chamados/tests/test_e3_portas_tarefa.py:771` |
-| Folha `JA_1039`, `JA_941`, `JA_995` e `SP_876` | **(b)** | Pôr `respondida=True` na leitura sintética de `_validar`, que já fornece resposta com texto. Em `SP_876`, a quebra vem da chamada a `_validar` para o outro dia. `app/folha/tests/test_os6_botao_do_dia.py:41`, `app/folha/tests/test_os6_botao_do_dia.py:44`, `app/folha/tests/test_os6_botao_do_dia.py:59`, `app/folha/tests/test_os6_botao_do_dia.py:111` |
-| Folha `_c2`, `test_C19_ancora_terminal_nao_herda_alcance_da_outra_instancia` | **(b)** | Preencher `respondida=True` nas leituras de 81 e 83, as duas respostas textuais. A pergunta 82 tem ato de absorção. `app/folha/tests/test_os6_botao_do_dia_c2.py:425`, `app/folha/tests/test_os6_botao_do_dia_c2.py:429` |
-| Folha `_c6`, `test_RED_validar_fora_da_fila_abre_pergunta_do_cartao_vigente` | **(b)** | A correção em `_validar` cobre este teste pelo helper importado. `app/folha/tests/test_os6_botao_do_dia_c6.py:15`, `app/folha/tests/test_os6_botao_do_dia_c6.py:103`, `app/folha/tests/test_os6_botao_do_dia.py:44` |
-| Grade `test_RED_resolver_dia_oculta_validar_com_pendencia_admin`, `g1`, `g4` e `g5` | **(b)** | Em `ler_tarefa`, compor com `atos.composta(p, agora=agora)` e passar a `_tarefa_pura` um dublê com `validada_em` da leitura composta e `respondida` calculado pelo `pergunta_respondida` que o harness já fornece. `app/ponto/tests/test_resolver_f1a_grade.py:111`, `app/ponto/tests/test_resolver_f1a_grade.py:152`, `app/ponto/tests/test_resolver_f1a_grade.py:167`, `app/ponto/tests/test_resolver_f1a_grade.py:192`, `app/ponto/tests/test_resolver_f1a_grade.py:217`, `app/ponto/tests/test_resolver_passa_na_frente.py:172` |
-| `test_ruff_zero` | **(c)** | Na c23, rodar `ruff check . --no-cache --output-format concise` a partir de `app/`, com a versão fixada, e corrigir a ocorrência na origem. O anexo mostra retorno `1`. Regra, arquivo, linha e correção exata **[nao verificado]**. `app/core/tests/test_contract_esmeril.py:19`, `app/core/tests/test_contract_esmeril.py:24`, `app/requirements.txt:34` |
-
-`colaborador_id` aparece no relato inicial sem traceback correspondente no anexo **[nao verificado]**. As leituras desse campo em `_fatos_das_perguntas` já existiam no pai da c19. `app/chamados/services/tarefa_do_dia.py:396`, `app/chamados/services/tarefa_do_dia.py:467`, `app/chamados/services/tarefa_do_dia.py:472`
-
-Para fechar a c23, aplicar as quatro correções de dublê da tabela, corrigir o diagnóstico do Ruff na origem e rodar os testes dirigidos antes da inteira, com os asserts e tetos atuais. Em memória, R15 e os seis testes da Folha passaram com as correções propostas. Na Grade, conferi a chamada a `ler_tarefa` com o adaptador. O resultado dos quatro testes completos da Grade e de uma nova inteira **[nao verificado]**. `app/chamados/tests/test_e3_portas_tarefa.py:771`, `app/folha/tests/test_os6_botao_do_dia.py:104`, `app/folha/tests/test_os6_botao_do_dia_c2.py:430`, `app/folha/tests/test_os6_botao_do_dia_c6.py:107`, `app/ponto/tests/test_resolver_f1a_grade.py:109`, `app/core/tests/test_contract_esmeril.py:24`
-
-## 06/12 02:59 · sessao 16e697b16638 · E4B-SCA-25-COBRANCA-INDEVIDA · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: re-rodar o módulo isolado no SHA 4f06df941 | onde: app/docs/RELATO.md:20628  
-leis lidas: CLAUDE.md:11, app/docs/LEIS.md:131, .claude/skills/cura-e-selos/SKILL.md:44, .claude/skills/suite-e-pistas/SKILL.md:18 e :45
-
-**(b) Instabilidade conhecida do harness de clique via CDP.** O traceback da c30 chega à asserção de `motivo`. A essa altura, o teste já validara o POST Django `204`, o toast de sucesso e a persistência de `falta/aprovada`. O `pronto: false` com `ABONA` e chips `[1, 0, 0]` é a última medição do documento inicial. As asserções de efeito, chips e painel após a recarga ficaram sem avaliação. [POST e persistência](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/core/tests/test_smoke_clique_ausencia_efeito.py:138), [sonda](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/core/tests/test_smoke_clique_ausencia_efeito.py:35), [falha e asserções](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/core/tests/test_smoke_clique_ausencia_efeito.py:168).
-
-**Caminho do diff.** A lista anexada deixa fora a view, os templates da lista e do painel e o JS de salvar e recarregar, que vive no template da lista. Há sobreposição no backend. O POST chama `editar_ausencia_registro` em `app/ponto/services/ausencia.py`, listado no diff. Nesse caso, a gravação passou pela verificação do teste antes da chamada ao Chromium. [Lista, efeito e chips](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/ponto/views.py:2314), [formulário do painel](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/templates/ponto/partials/painel_ausencia.html:148), [POST e recarga no JS](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/templates/ponto/ausencias.html:261), [chamada ao serviço](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/ponto/views.py:2978), `arquivos_do_diff.txt:40`.
-
-**Grep.** A assinatura literal aparece no `RELATO.md`. O driver tem tratamento genérico: responde a `Fetch.requestPaused` com `Fetch.fulfillRequest` ou `Fetch.failRequest` e publica a rejeição CDP como `motivo`. A busca não encontrou tratamento específico para `Invalid InterceptionId.`. O RELATO registra o mesmo método com a mesma mensagem em outra obra, seguido de inteira verde no mesmo SHA. A requisição, o comando CDP e o gatilho exato da c30 estão [nao verificado]. [Tratamento genérico](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/core/tests/smoke_feriado_chromium.js:48), [comandos Fetch](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/core/tests/smoke_feriado_chromium.js:78), [mesma falha](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/docs/RELATO.md:98), [repetição verde](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/docs/RELATO.md:133).
-
-**Conduta da casa.** Para esta triagem, o registro orienta re-rodar `core.tests.test_smoke_clique_ausencia_efeito` isolado na mesma cópia. A cura do harness tem obra própria, `SMOKE-CHROMIUM-ENCERRA-0`. Se o recorte passar, o pré-opus ainda exige inteira verde, e o pouso exige inteira certificada, sem repetição automática em outra pista por falha de Chromium. Resultado do recorte da c30 [nao verificado]. [Conduta para a assinatura](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/docs/RELATO.md:20628), [obra do harness](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/app/docs/RELATO.md:1394), [pré-opus](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/.claude/skills/cura-e-selos/SKILL.md:44), [certificação e regra de rota](/home/ronald/codex_ws/4f06df941b49dfe2b023810fc9c4672ab84f38bd/.claude/skills/suite-e-pistas/SKILL.md:45).
-
-## 06/12 02:59 · sessao 9b006e38b1ba · - · - · origem=Ronald (tmux)
-
-**(b) Instabilidade do harness CDP.** A falha ocorre em `app/core/tests/test_smoke_clique_ausencia_efeito.py:168`, após o teste validar o POST Django `204`, o toast de sucesso e a gravação de `falta` aprovada (`:132-146`), antes dos asserts pós-recarga de efeito, chips e painel (`:175-182`). O payload é a medição do documento antigo (`:35-47,66-89`), não a medição da lista recarregada.
-
-O harness usa `Fetch.enable` para todos os pedidos (`app/core/tests/smoke_feriado_chromium.js:108-110`), responde a `Fetch.requestPaused` por `Fetch.failRequest` ou `Fetch.fulfillRequest` (`:58-64,78-97`) e propaga erro CDP na última medição (`:34-37,48-56`). Existe tratamento genérico durante essa etapa, sem tratamento nominal desse erro. O `git grep` local encontra a assinatura somente no histórico documentado em `app/docs/RELATO.md:98,1229,1234,1427,20628`. A requisição e o ID específicos que falharam na c30 estão [nao verificado].
-
-O caminho de UI passa por `app/templates/ponto/partials/painel_ausencia.html:148`, `app/templates/ponto/ausencias.html:246-272` e `app/ponto/views.py:2204-2207,2262-2269,2310-2324`; esses caminhos e o harness não constam do `arquivos_do_diff.txt` fornecido. O diff inclui `app/ponto/services/ausencia.py`; a edição o chama (`app/ponto/views.py:2978`), mas a edição de aprovada retorna do rejulgamento antes do trecho alterado de `mudar_estado` (`app/ponto/services/ausencia.py:674-692,955-989`). O hunk de decisão fica em `app/ponto/services/ausencia.py:1077-1104`.
-
-**Próximo passo:** reexecutar isoladamente `core.tests.test_smoke_clique_ausencia_efeito` na mesma cópia/SHA, como orienta o registro específico do flake (`app/docs/RELATO.md:1792,20628`). O precedente de mesmo erro registra recorte verde e nova inteira antes do opus (`app/docs/RELATO.md:1737,1740`; `.claude/skills/cura-e-selos/SKILL.md:38-45`). A cura fica na obra `SMOKE-CHROMIUM-ENCERRA-0` (`app/docs/RELATO.md:1427,20900`; `app/docs/PROMPTS.md:3543`). O aval anterior da própria E4B vedou tocar no smoke ou ampliar o diff e mandou esperar a cura se o flake da tentativa específica reaparecesse (`app/docs/PROMPTS.md:3482,3487`). A aplicação dessa condição à c30 e o resultado do recorte da c30 estão [nao verificado].
-
-_10856 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10861 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
