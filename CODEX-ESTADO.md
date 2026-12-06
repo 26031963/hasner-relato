@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 05:43** · publicado em **06/12/2026 05:45** (UTC-3)
+> Ultima resposta processada: **06/12/2026 05:53** · publicado em **06/12/2026 05:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 05:53 · sessao 422453c473d7 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+A c34 está na cópia de trabalho, sem commit. O `MSG:` traz a LEI-AKITA com os leitores por arquivo e linha e a medida fornecida da `sonda_universo_c33` de 0 mudanças em 839 células, sendo 0 em 191 na 09/2026. [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:5) [nao verificado]
+
+Os **112 testes sem banco passaram**. Com as fontes do pai de c28 em memória, o RED do evento chegou a `cartorio.assert_not_called()` e acusou uma chamada. O cenário `furo` passou no pai e ficou como controle de paridade. O teste ORM agora afirma a presença do julgamento antes de comparar os carimbos. [Prova local](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:16) · [Asserção ORM](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/chamados/tests/test_e2_celula_regenerada_reavalia.py:293) [nao verificado]
+
+O executor local registrou **56/56 mutantes mortos por asserção**. `evento_volta_a_despachar` recoloca o despacho do consumidor ao cartório. `regen_sem_julgar_folga` remove a lavra anterior à emissão. `resposta_depende_do_chamador` permite que só o consumidor aceite a folga sem a lavra exigida pelos outros leitores. [Mutantes](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:19)
+
+O instrumento de leitura da SOMBRA grava a foto integral de `FechamentoMensal` da 09/2026 e calcula o SHA-256 do arquivo gravado. Os comandos exatos de PRE e POS, os rótulos `--only` e os híbridos c28, c29, c30, c32 e c33 estão no relato. A execução com Django, os hashes reais e a certificação pelo Code e pelo opus ficam [nao verificado]. [Comandos PRE/POS](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:46) · [Rótulos e RED por commit](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:24) [nao verificado]
 
 ## 06/12 05:43 · sessao 97e3afa5c680 · E4B-SCA-25-COBRANCA-INDEVIDA · leitura · origem=Code
 
@@ -1279,18 +1289,4 @@ A medição AST somente leitura deu **71 derivações no main e na c4, 73 na c5*
 2. **Remedir antes de registrar.** Confirmar a eliminação dos dois B1 novos contra a base **71 derivações, 68 B1, 131 ocorrências de dia e 9 pareadores**. Republicar `CLASSIFICAR` e acertar o inventário civil a partir do código final. Preservar os predicados, tetos e mutantes dos selos. `app/core/tests/test_medida_turno_do_par.py:23`, `app/core/tests/test_medida_turno_do_par.py:521`, `app/core/tests/test_medida_turno_do_par.py:657`, `app/ponto/tests/test_contract_no_batida_date.py:526`.
 3. **Provar a volta na cópia.** Rodar os nove seletores, a regressão de entrada retratada, a borda noturna, a igualdade entre leitores e o teste de carga compartilhada que exige **`ponto_batida=1` e `escala_celuladia=1`** na fixture. Conferir o diagrama, colher a inteira verde do mesmo commit e seguir para a verificação final de MÃO ÚNICA. Padrão da cura **fonte única**, com **zero juízes novos**. `app/core/tests/test_e4_7_painel_entrada_retratada.py:59`, `app/ponto/tests/test_colabs_em_turno_stored.py:189`, `app/core/tests/test_expiracao_aberta_leitores.py:155`, `app/core/tests/test_expiracao_aberta_leitores.py:169`, `app/core/tests/test_selo_diagrama_do_codigo.py:44`, `app/docs/GLOSSARIO.md:11`, `CLAUDE.md:58`, `.claude/skills/cura-e-selos/SKILL.md:38`.
 
-## 06/12 03:26 · sessao cd06f512ce10 · BECO-FIO-FECHADO-CELULA-ABERTA · construtor · origem=Code
-
-**c80 verde em memória.** `Ran 28 tests in 9.185s` / `OK` (rc 0), incluindo os controles O66 de competência fechada, reativação e D5. O fixture OS6 recebeu as quatro adaptações da triagem. Os oito métodos de teste e as 68 asserções de `_conferir` são idênticos aos da base por AST. [Veredito](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:73) · [OS6](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/ponto/tests/test_os6_turno_aberto_saida.py:93) [nao verificado]
-
-Os três selos de comportamento deram RED por asserção com quatro mutantes do cartório aplicados em memória: [nao verificado]
-
-- **Sem adesão.** Omitir a dispensa deixou apagada a lâmpada da ausência integral aprovada. [Prova](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:14)
-- **Ramo normal.** Omitir a dispensa na ata entregue ao T4.2 e reaplicá-la na lavra fez as listas de lâmpadas divergirem. [Prova](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:15)
-- **Justificativa.** Trocar o dia da grade por `None`, em cada ramo separadamente, fez sumir `dispensada='justificativa'`. [Prova](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:16)
-
-Cada selo voltou a `OK` com a fonte original. O SHA-256 do cartório coincide com `HEAD`. [Reprodução e hash](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:10) · [Mensagem de commit](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/msg_c80.txt:1) [nao verificado]
-
-`manage.py test` parou na importação de `django.core`. A suíte inteira no runner Django e o efeito em produção ficam [nao verificado]. A certificação segue com Code e opus verificador. [Registro da limitação](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:75) [nao verificado]
-
-_10862 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10863 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
