@@ -1,72 +1,72 @@
 # Nascentes da bateria
 
-| classe | nascente | teste |
-| --- | --- | --- |
-| CMP-01 | app/ponto/janelas.py:26 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_01_feriado_fecha_competencia_e_sabado_abre_a_seguinte |
-| CMP-02 | app/folha/export.py:457 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_02_feriado_municipal_trabalhado_sem_compensacao |
-| CMP-03 | app/ponto/services/fechamento.py:1142 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_03_folga_compensatoria_integral_tira_a_dobra |
-| CMP-04 | app/ponto/motor_calculo_v2.py:3780 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_04_feriado_estadual_coincide_com_um_dsr |
-| CMP-05 | app/ponto/motor_calculo_v2.py:3925 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_05_plantao_diurno_previsto_no_natal_sem_dobra |
-| CMP-06 | app/core/regua_cct.py:477 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_06_vigilante_entra_no_feriado_de_ano_novo |
-| CMP-07 | app/ponto/motor_calculo_v2.py:987 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_07_vigilante_entra_na_vespera_de_natal |
-| CMP-08 | app/ponto/motor_calculo_v2.py:987 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_08_vigilante_entra_na_vespera_de_ano_novo |
-| CMP-09 | app/ponto/motor_calculo_v2.py:3787 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_09_horista_admitido_no_sabado_de_dezembro |
-| CMP-09-PONTO | app/docs/LEIS.md:120 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_09_PONTO_primeiro_repouso_sem_falta |
-| CMP-10 | app/ponto/motor_calculo_v2.py:3787 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_10_horista_admitido_no_dia_21_apos_feriado |
-| CMP-10-PONTO | app/docs/LEIS.md:120 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_10_PONTO_repouso_apos_admissao_no_corte |
-| CMP-11 | app/ponto/motor_calculo_v2.py:3787 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_11_horista_admitido_no_dia_20_com_dois_repousos |
-| CMP-11-PONTO | app/docs/LEIS.md:120 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_11_PONTO_dois_repousos_sem_desconto_no_corte |
-| CMP-12 | app/folha/export.py:974 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_12_desligado_no_dia_20_vai_para_rescisao_com_informativo |
-| CMP-16 | app/folha/export.py:1376 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_dias_retidos_so_incluem_chamados_acusadores_com_lastro |
-| CMP-13 | app/folha/export.py:974 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_13_desligado_no_dia_21_vai_para_rescisao_em_janeiro |
-| CMP-13-MOVIMENTO | app/folha/export.py:453 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_13_MOVIMENTO_mensal_de_dezembro |
-| CMP-14 | app/folha/export.py:974 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_14_desligado_no_meio_da_semana_vai_para_rescisao |
-| CMP-14-DSR | app/ponto/motor_calculo_v2.py:3773 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_14_DSR_posterior_ao_desligamento |
-| CMP-15 | app/folha/export.py:207 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_15_ferias_de_30_dias_atravessam_o_dia_21 |
-| CMP-15-PONTO | app/folha/export.py:207 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_15_PONTO_gozo_sem_desconto_e_retorno_na_12 |
-| FOL-01 | app/folha/export.py:419 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_01_dia_comum_contribui_para_folha |
-| FOL-02 | app/folha/export.py:455 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_02_extra_autorizada_no_txt |
-| FOL-03 | app/folha/export.py:460 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_03_dsr_trabalhado_em_rubrica_propria |
-| FOL-04 | app/folha/export.py:457 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_04_feriado_trabalhado_em_rubrica_propria |
-| FOL-05 | app/folha/export.py:447 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_05_noturno_cct_base_da_0025 |
-| FOL-06 | app/ponto/motor_calculo_v2.py:3780 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_06_semana_integral_do_horista |
-| FOL-07 | app/folha/export.py:215 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_07_falta_decidida_na_rubrica |
-| FOL-08 | app/folha/export.py:215 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_08_falta_e_dsr_ficam_em_rubricas_distintas |
-| FOL-09 | app/folha/export.py:400 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_09_atraso_sem_falta_nem_antecipada |
-| FOL-10 | app/folha/export.py:419 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_10_partes_do_trabalhado_e_desconto |
-| FOL-11 | app/ponto/janelas.py:26 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_11_quatro_dias_de_borda_do_corte |
-| FOL-12 | app/ponto/services/dia_pago.py:109 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_12_noturno_na_virada_da_competencia |
-| FOL-13 | app/folha/export.py:565 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_13_gerar_duas_vezes_mesmos_bytes_e_totais |
-| FOL-14 | app/folha/views.py:276 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_14_correcao_reemite_e_preserva_historico_e_controles |
-| FOL-14-AVISO | app/docs/LEIS.md:156 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_14_AVISO_ao_dp_apos_correcao |
-| FOL-15 | app/folha/export.py:34 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_15_contrato_externo_dominio |
-| AUS-01 | app/ponto/motor_calculo_v2.py:3773 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_01_falta_decidida_e_dsr_do_horista |
-| AUS-02 | app/ponto/services/dia_pago.py:431 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_02_atestado_de_dia_previsto |
-| AUS-03 | app/escala/utils.py:1262 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_03_atestado_em_folga_de_plantao |
-| AUS-04 | app/ponto/services/dia_pago.py:296 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_04_atraso_sem_falta_integral |
-| AUS-05 | app/ponto/services/dia_pago.py:378 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_05_uma_batida_com_pergunta_em_aberto |
-| AUS-06 | app/ferias/services.py:504 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_06_ferias_de_trinta_dias_com_salario_fixo |
-| AUS-07 | app/folha/export.py:90 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_07_gozo_continuo_no_corte_do_dia_21 |
-| AUS-08 | app/ferias/services.py:49 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_08_feriado_conta_dentro_do_gozo |
-| AUS-09 | app/ponto/catalogo/ausencias.py:93 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_09_inss_suprime_cinco_dias_com_retorno_batido |
-| AUS-10 | app/ponto/services/dia_pago.py:431 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_10_licenca_casamento_tres_dias |
-| AUS-11 | app/ponto/models.py:565 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_11_licenca_particular_efeito_cadastrado |
-| AUS-12 | app/folha/export.py:207 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_12_ferias_continuas_sem_falta_ou_cobranca_nos_dois_recortes |
-| ESC-01 | app/escala/utils.py:2284 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_01_comercial_semana_com_sabado_e_dsr |
-| ESC-02 | app/escala/utils.py:2284 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_02_plantoes_diurnos_e_descanso |
-| ESC-03 | app/escala/alimentacao.py:240 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_03_troca_de_vinculo_na_competencia |
-| ESC-04 | app/ponto/turnos.py:2943 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_04_plantao_noturno_cct_pertence_a_entrada |
-| ESC-05 | app/ponto/motor_calculo_v2.py:1089 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_05_plantao_noturno_clt_relogio_e_hora_reduzida |
-| ESC-06 | app/ponto/motor_calculo_v2.py:1037 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_06_plantao_previsto_em_feriado |
-| ESC-07 | app/ponto/precedencia.py:259 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_07_feriado_na_folga_do_plantao |
-| ESC-08 | app/ponto/services/dia_pago.py:254 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_08_folga_comum_autorizada_em_rubrica_unica |
-| ESC-09 | app/docs/BACKLOG.md:2097 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_09_descanso_entre_jornadas_de_22h_a_8h |
-| ESC-09-HE50 | app/docs/BACKLOG.md:2097 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_09_HE50_lancamento_do_deficit |
-| ESC-10 | app/ponto/motor_calculo_v2.py:1837 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_10_hora_extra_autorizada |
-| ESC-11 | app/ponto/motor_calculo_v2.py:3713 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_11_extra_integral_acima_de_duas_horas |
-| ESC-12 | app/ponto/services/dia_pago.py:254 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_12_domingo_dsr_trabalhado |
-| ESC-13 | app/ponto/services/dia_pago.py:267 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_13_comercial_trabalhado_em_feriado_dispensado |
-| ESC-15 | app/ponto/services/espelho.py:968 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_15_quatro_horas_e_saida_antecipada |
+| classe | nascente | teste | frase | lei |
+| --- | --- | --- | --- | --- |
+| CMP-01 | app/ponto/janelas.py:26 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_01_feriado_fecha_competencia_e_sabado_abre_a_seguinte | Põe o feriado do dia 20 e o sábado do dia 21 em folhas diferentes. | L-026 |
+| CMP-02 | app/folha/export.py:457 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_02_feriado_municipal_trabalhado_sem_compensacao | Lança em dobro as horas do feriado municipal trabalhado sem compensação. | L-086/L-095 |
+| CMP-03 | app/ponto/services/fechamento.py:1142 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_03_folga_compensatoria_integral_tira_a_dobra | Preserva as horas do feriado e retira a dobra quando a folga compensou todo o trabalho. | sem lei: pergunta-cmp-03-etiqueta |
+| CMP-04 | app/ponto/motor_calculo_v2.py:3780 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_04_feriado_estadual_coincide_com_um_dsr | Conta um só repouso quando o domingo também é feriado. | sem lei: pergunta-cmp-04-etiqueta |
+| CMP-05 | app/ponto/motor_calculo_v2.py:3925 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_05_plantao_diurno_previsto_no_natal_sem_dobra | Aplica o acordo de plantão diurno no Natal sem lançar a dobra. | L-086 |
+| CMP-06 | app/core/regua_cct.py:477 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_06_vigilante_entra_no_feriado_de_ano_novo | Expõe a decisão pendente sobre quanto pagar pelo plantão iniciado no Ano-Novo. | sem lei: pergunta-cmp-06 |
+| CMP-07 | app/ponto/motor_calculo_v2.py:987 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_07_vigilante_entra_na_vespera_de_natal | Mostra as horas de feriado em discussão no plantão que começa na véspera de Natal. | sem lei: pergunta-cmp-07 |
+| CMP-08 | app/ponto/motor_calculo_v2.py:987 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_08_vigilante_entra_na_vespera_de_ano_novo | Mostra as horas de feriado em discussão no plantão que começa na véspera de Ano-Novo. | sem lei: pergunta-cmp-08 |
+| CMP-09 | app/ponto/motor_calculo_v2.py:3787 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_09_horista_admitido_no_sabado_de_dezembro | Expõe a decisão pendente sobre o primeiro repouso pago após admissão no sábado. | sem lei: pergunta-cmp-09 |
+| CMP-09-PONTO | app/docs/LEIS.md:120 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_09_PONTO_primeiro_repouso_sem_falta | Mantém o primeiro repouso após a admissão sem falta, desconto ou cobrança. | L-088 |
+| CMP-10 | app/ponto/motor_calculo_v2.py:3787 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_10_horista_admitido_no_dia_21_apos_feriado | Expõe a decisão pendente sobre a base do repouso pago após admissão no dia 21. | sem lei: pergunta-cmp-10 |
+| CMP-10-PONTO | app/docs/LEIS.md:120 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_10_PONTO_repouso_apos_admissao_no_corte | Põe o sábado de admissão e o repouso seguinte na nova folha sem descontar o feriado anterior. | L-026/L-088 |
+| CMP-11 | app/ponto/motor_calculo_v2.py:3787 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_11_horista_admitido_no_dia_20_com_dois_repousos | Expõe a decisão pendente sobre a base de pagamento de dois repousos após admissão no dia 20. | sem lei: pergunta-cmp-11 |
+| CMP-11-PONTO | app/docs/LEIS.md:120 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_11_PONTO_dois_repousos_sem_desconto_no_corte | Preserva dois repousos sem desconto ao separar os dias trabalhados entre as duas folhas. | L-026/L-088 |
+| CMP-12 | app/folha/export.py:974 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_12_desligado_no_dia_20_vai_para_rescisao_com_informativo | Leva o acerto de quem sai no dia 20 à rescisão e informa ao departamento pessoal o dia pendente. | corte: JUIZ-ESTA-DESLIGADO-NASCE |
+| CMP-16 | app/folha/export.py:1376 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_dias_retidos_so_incluem_chamados_acusadores_com_lastro | Mostra os chamados ligados ao motivo que impede o dia de entrar na folha. | sem lei: pergunta-cmp-16-etiqueta |
+| CMP-13 | app/folha/export.py:974 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_13_desligado_no_dia_21_vai_para_rescisao_em_janeiro | Leva à rescisão os eventos de janeiro de quem foi desligado no dia 21 de dezembro. | sem lei: pergunta-rescisao-janela-etiqueta |
+| CMP-13-MOVIMENTO | app/folha/export.py:453 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_13_MOVIMENTO_mensal_de_dezembro | Expõe a decisão pendente sobre enviar ao arquivo as horas comuns de dezembro. | sem lei: pergunta-cmp-13 |
+| CMP-14 | app/folha/export.py:974 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_14_desligado_no_meio_da_semana_vai_para_rescisao | Conta as horas até o desligamento e encaminha o acerto à rescisão. | sem lei: pergunta-rescisao-janela-etiqueta |
+| CMP-14-DSR | app/ponto/motor_calculo_v2.py:3773 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_14_DSR_posterior_ao_desligamento | Impede contar repouso depois do fim do vínculo. | sem lei: pergunta-cmp-14-dsr-etiqueta |
+| CMP-15 | app/folha/export.py:207 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_15_ferias_de_30_dias_atravessam_o_dia_21 | Expõe a decisão pendente sobre como informar no recibo as férias que passam pelo dia 21. | sem lei: pergunta-cmp-15 |
+| CMP-15-PONTO | app/folha/export.py:207 | folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_15_PONTO_gozo_sem_desconto_e_retorno_na_12 | Mantém as férias sem desconto nas duas folhas e volta a contar horas no retorno. | clt: art. 130, 134 |
+| FOL-01 | app/folha/export.py:419 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_01_dia_comum_contribui_para_folha | Leva à folha as horas trabalhadas num dia comum. | L-024/L-095 |
+| FOL-02 | app/folha/export.py:455 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_02_extra_autorizada_no_txt | Leva as horas extras autorizadas ao campo correspondente do arquivo da folha. | L-095/L-097 |
+| FOL-03 | app/folha/export.py:460 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_03_dsr_trabalhado_em_rubrica_propria | Lança o trabalho no dia de repouso no campo próprio da folha. | L-086/L-095 |
+| FOL-04 | app/folha/export.py:457 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_04_feriado_trabalhado_em_rubrica_propria | Lança o trabalho no feriado no campo próprio da folha. | L-086/L-095 |
+| FOL-05 | app/folha/export.py:447 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_05_noturno_cct_base_da_0025 | Envia as horas que dão direito ao adicional noturno previsto na convenção. | L-036 |
+| FOL-06 | app/ponto/motor_calculo_v2.py:3780 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_06_semana_integral_do_horista | Preserva o repouso pago do horista que cumpriu a semana inteira. | sem lei: pergunta-dsr-horista-etiqueta |
+| FOL-07 | app/folha/export.py:215 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_07_falta_decidida_na_rubrica | Envia ao arquivo da folha as horas de falta já confirmadas. | L-039/L-088/L-095 |
+| FOL-08 | app/folha/export.py:215 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_08_falta_e_dsr_ficam_em_rubricas_distintas | Lança a falta e a perda do repouso em campos diferentes da folha. | sem lei: pergunta-dsr-txt |
+| FOL-09 | app/folha/export.py:400 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_09_atraso_sem_falta_nem_antecipada | Envia o atraso à folha sem criar falta nem saída antecipada. | L-039/L-093/L-095 |
+| FOL-10 | app/folha/export.py:419 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_10_partes_do_trabalhado_e_desconto | Separa horas comuns, horas extras e descontos ao montar a folha. | L-093/L-095 |
+| FOL-11 | app/ponto/janelas.py:26 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_11_quatro_dias_de_borda_do_corte | Coloca os dias ao redor da virada no período certo da folha. | L-026 |
+| FOL-12 | app/ponto/services/dia_pago.py:109 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_12_noturno_na_virada_da_competencia | Mantém o plantão noturno no período em que começou ao virar a folha. | L-026/L-085 |
+| FOL-13 | app/folha/export.py:565 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_13_gerar_duas_vezes_mesmos_bytes_e_totais | Gera o mesmo arquivo e os mesmos totais ao repetir a exportação com os mesmos dados. | L-099/L-114 |
+| FOL-14 | app/folha/views.py:276 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_14_correcao_reemite_e_preserva_historico_e_controles | Emite a folha corrigida e guarda as versões anteriores e as folhas de controle. | L-093/L-113 |
+| FOL-14-AVISO | app/docs/LEIS.md:156 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_14_AVISO_ao_dp_apos_correcao | Avisa o departamento pessoal quando uma correção muda os valores de uma folha já entregue. | L-113 |
+| FOL-15 | app/folha/export.py:34 | folha.tests.test_inventario_folha.InventarioFolhaTest.test_FOL_15_contrato_externo_dominio | Aponta os campos do arquivo que dependem de aprovação do formato pelo sistema de folha. | sem lei: pergunta-fol-15 |
+| AUS-01 | app/ponto/motor_calculo_v2.py:3773 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_01_falta_decidida_e_dsr_do_horista | Aplica a falta confirmada e o efeito dela sobre o repouso pago do horista. | sem lei: pergunta-dsr-horista-etiqueta |
+| AUS-02 | app/ponto/services/dia_pago.py:431 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_02_atestado_de_dia_previsto | Justifica as horas devidas no dia coberto pelo atestado. | L-088/L-089 |
+| AUS-03 | app/escala/utils.py:1262 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_03_atestado_em_folga_de_plantao | Mantém a folga do plantão quando há atestado no mesmo dia. | L-022/L-089 |
+| AUS-04 | app/ponto/services/dia_pago.py:296 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_04_atraso_sem_falta_integral | Desconta o tempo de atraso sem transformar o dia em falta integral. | L-039/L-088/L-093 |
+| AUS-05 | app/ponto/services/dia_pago.py:378 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_05_uma_batida_com_pergunta_em_aberto | Mantém a falta sem decisão enquanto a pergunta sobre a marcação segue aberta. | L-039/L-088 |
+| AUS-06 | app/ferias/services.py:504 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_06_ferias_de_trinta_dias_com_salario_fixo | Calcula trinta dias de férias e o terço para quem tem salário fixo. | clt: art. 129, 130, 142 |
+| AUS-07 | app/folha/export.py:90 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_07_gozo_continuo_no_corte_do_dia_21 | Mantém as mesmas férias quando os dias passam de um período da folha para outro. | clt: art. 130, 134 |
+| AUS-08 | app/ferias/services.py:49 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_08_feriado_conta_dentro_do_gozo | Conta o feriado dentro dos dias corridos de férias. | clt: art. 130, 134 |
+| AUS-09 | app/ponto/catalogo/ausencias.py:93 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_09_inss_suprime_cinco_dias_com_retorno_batido | Suspende faltas e cobranças durante o afastamento pelo INSS e conta o trabalho no retorno. | sem lei: pergunta-aus-09-etiqueta |
+| AUS-10 | app/ponto/services/dia_pago.py:431 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_10_licenca_casamento_tres_dias | Justifica as horas previstas nos três dias de licença por casamento. | clt: art. 473 |
+| AUS-11 | app/ponto/models.py:565 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_11_licenca_particular_efeito_cadastrado | Remete ao cadastro aprovado a decisão de como tratar a licença particular. | sem lei: pergunta-aus-11 |
+| AUS-12 | app/folha/export.py:207 | ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_12_ferias_continuas_sem_falta_ou_cobranca_nos_dois_recortes | Mantém as férias sem faltas nem cobranças nos dois períodos da folha. | clt: art. 130, 134 |
+| ESC-01 | app/escala/utils.py:2284 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_01_comercial_semana_com_sabado_e_dsr | Soma as horas de segunda a sábado e mantém o repouso de domingo. | L-024 |
+| ESC-02 | app/escala/utils.py:2284 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_02_plantoes_diurnos_e_descanso | Mostra as horas de dois plantões diurnos e preserva o descanso entre eles. | L-022/L-024 |
+| ESC-03 | app/escala/alimentacao.py:240 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_03_troca_de_vinculo_na_competencia | Aplica o horário antigo e o novo apenas nos dias em que cada um valia. | L-020/L-024 |
+| ESC-04 | app/ponto/turnos.py:2943 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_04_plantao_noturno_cct_pertence_a_entrada | Conta o trabalho de um plantão noturno no dia em que a pessoa entrou. | L-085 |
+| ESC-05 | app/ponto/motor_calculo_v2.py:1089 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_05_plantao_noturno_clt_relogio_e_hora_reduzida | Aplica a hora noturna reduzida a partir das marcações do plantão. | clt: art. 73 |
+| ESC-06 | app/ponto/motor_calculo_v2.py:1037 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_06_plantao_previsto_em_feriado | Aplica a regra do feriado a um plantão que já estava previsto. | L-086 |
+| ESC-07 | app/ponto/precedencia.py:259 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_07_feriado_na_folga_do_plantao | Mantém a folga do plantão quando ela cai num feriado. | L-022/L-024 |
+| ESC-08 | app/ponto/services/dia_pago.py:254 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_08_folga_comum_autorizada_em_rubrica_unica | Lança o trabalho autorizado na folga uma só vez e no campo próprio. | L-086/L-095 |
+| ESC-09 | app/docs/BACKLOG.md:2097 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_09_descanso_entre_jornadas_de_22h_a_8h | Avisa quando houve menos de onze horas de descanso entre dois turnos. | clt: art. 66 |
+| ESC-09-HE50 | app/docs/BACKLOG.md:2097 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_09_HE50_lancamento_do_deficit | Expõe a decisão pendente sobre pagar como extra o descanso que faltou. | sem lei: pergunta-esc-09-he50 |
+| ESC-10 | app/ponto/motor_calculo_v2.py:1837 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_10_hora_extra_autorizada | Conta como extra o tempo autorizado além da jornada prevista. | L-024/L-097 |
+| ESC-11 | app/ponto/motor_calculo_v2.py:3713 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_11_extra_integral_acima_de_duas_horas | Conta todas as horas extras devidas mesmo acima de duas horas no dia. | sem lei: pergunta-esc-11-etiqueta |
+| ESC-12 | app/ponto/services/dia_pago.py:254 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_12_domingo_dsr_trabalhado | Paga em dobro o trabalho autorizado no domingo de descanso sem compensação. | L-086 |
+| ESC-13 | app/ponto/services/dia_pago.py:267 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_13_comercial_trabalhado_em_feriado_dispensado | Separa as horas pagas em dobro quando se trabalha num feriado que seria livre. | L-086/L-095 |
+| ESC-15 | app/ponto/services/espelho.py:968 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_15_quatro_horas_e_saida_antecipada | Mostra a saída antecipada num dia de quatro horas sem inflar a falta. | L-024/L-093 |
 
 <!-- inventario:acervo anterior -->
 # INVENTARIO-PELA-REGRA -- nascentes.md (publicada 19:23 27/11): X1 (lote 1) + X2 (lote 2), Codex leitura sobre HEAD 59600163c, texto integral das respostas

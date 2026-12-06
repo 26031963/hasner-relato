@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 13:46** · publicado em **06/12/2026 13:45** (UTC-3)
+> Ultima resposta processada: **06/12/2026 13:59** · publicado em **06/12/2026 14:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 13:59 · sessao 5ccf40ef6cb0 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code rodar os REDs ORM e os mutantes, depois opus verificar | onde: app/ponto/tests/test_atela_pergunta_sem_par_orm.py:143  
+leis lidas: L-061, L-088 e L-126 (`app/docs/LEIS.md:95`, `:120`, `:147`) · RESPOSTA-LEI-A-TELA-2411-0050 item 1 (`app/docs/CORTES.md:649`) · RED-CERTO e avais (`app/docs/PROMPTS.md:3225`, `:3258`, `:3265`).
+
+Apliquei primeiro os dez arquivos da c1, conferidos pelos hashes do anexo. A edição da c2 ficou no teste ORM. O RED 6 agora registra um atestado aprovado com `data`, `data_fim` e `registrado_por`. O teste exige que a célula grave essa ausência e que o dia tenha zero perguntas e zero marco `batida_sem_par`. (`app/ponto/models.py:666`, `:706`, `:753`, `:814` · `app/ponto/tests/test_atela_pergunta_sem_par_orm.py:180`)
+
+| Mutante | Asserção que detecta a remoção |
+|---|---|
+| `M_sem_append` — trocar `out.append(FURO_PARCIAL_SEM_PAR[ponta_sem_par])` por `pass`. (`app/ponto/supra_juiz.py:485`) | `test_red3_entrada_sem_saida_e_saida_orfa_lavram_furo_parcial` esperava `batida sem par: falta saída` e recebeu `None`. Falha observada com o mutante em memória e com o classificador da base. Os cinco testes sem ORM passaram com a cura. (`app/ponto/tests/test_atela_pergunta_sem_par.py:30`) |
+| `M_sem_repasse` — trocar `self._repassar_sem_par(colab, chamado)` por `pass`. (`app/ponto/management/commands/detectar_ausencias.py:783`) | `test_red5_o_detector_repassa_ao_chamado_do_dia_que_renasce` exige `[(chamado.pk, 'orfao_14h')]` na saída do detector real. A expectativa é receber `[]` com o mutante, antes que a releitura do cartório possa repassar. O controle anterior segue exigindo uma única pergunta e que o chamado regularizado permaneça resolvido. ORM [nao verificado]. (`app/ponto/tests/test_atela_pergunta_sem_par_orm.py:119`, `:143`, `:152` · `app/ponto/services/cartorio.py:1132`, `:2044`) |
+
+A execução ORM ficou pendente pela restrição de acesso ao banco. O Python disponível também falhou ao importar `django.test`. (`app/config/settings/ci.py:6` · `app/ponto/tests/test_atela_pergunta_sem_par_orm.py:5`)
+
+**Arquivos tocados**
+
+- Cura c1 · `app/chamados/juizes.py:567`, `app/chamados/services/disputa_emissao.py:1108`, `app/escala/orfa_classe.py:48`, `app/escala/services/leitor_celula.py:506`, `app/ponto/management/commands/detectar_ausencias.py:783`, `app/ponto/services/cartorio.py:1590`, `app/ponto/services/lastro.py:62`, `app/ponto/supra_juiz.py:485`.
+- Testes · `app/ponto/tests/test_atela_pergunta_sem_par.py:30` da c1 e `app/ponto/tests/test_atela_pergunta_sem_par_orm.py:119` com os ajustes da c2.
+
+**Quem lê e quem escreve.** A grade e os juízes de lastro leem a ata. Calendário e gaveta da A-TELA, App, fio do painel e prévia da folha consomem a pergunta gravada. A prévia da folha exige lâmpada apagada com hora para gerar a linha. (`app/escala/services/leitor_celula.py:506` · `app/ponto/services/lastro.py:179` · `app/colaboradores/services/calendario.py:596` · `app/colaboradores/services/drawer.py:110` · `app/chamados/services/pergunta_no_app.py:45` · `app/chamados/services/fio.py:322` · `app/folha/previa.py:64`, `:84`)
+
+**Single Writer Principle.** A lavra grava `batida_sem_par`, o emissor espelha o marco no chamado e o repasse usa `PerguntaDisputa.abrir` para nascer a pergunta datada. (`app/docs/GLOSSARIO.md:12` · `app/ponto/services/cartorio.py:1590`, `:2044` · `app/chamados/services/disputa_emissao.py:1204` · `app/chamados/models.py:3273`)
 
 ## 06/12 13:46 · sessao 06e1a8d7ce43 · REMEDE-R1-0612 · leitura · origem=Code
 
@@ -906,13 +929,4 @@ print("trilhas_excluidas", dict(sorted(exclusoes.items())), file=sys.stderr)
 - O censo de 16 chamadas diretas à regeneração e das quatro entradas do executor foi enviado à raiz com nomes e sítios. A leitura de fase tem dois consumidores imediatos do `None`: a montagem omite o dia, podendo omitir a linha inteira, e o executor da cura volta à porta. A geração diária também pula `None` e não resolve o defeito por varredura. [censo_fase_12x36.py](/home/ronald/codex_ws/50ee59a6c44a941dc9e0d4912aa0c66721ae4539/app/ponto/management/commands/censo_fase_12x36.py:157), [censo_fase_12x36.py](/home/ronald/codex_ws/50ee59a6c44a941dc9e0d4912aa0c66721ae4539/app/ponto/management/commands/censo_fase_12x36.py:417), [gerar_celulas.py](/home/ronald/codex_ws/50ee59a6c44a941dc9e0d4912aa0c66721ae4539/app/ponto/management/commands/gerar_celulas.py:319).
 - A auditoria exige distinguir a trilha de banco do arquivo externo de reversão, escrito antes da tentativa. A guarda de lavra é um caso legal separado da exceção técnica, com prova histórica de células barradas pela porta ordinária e corrigidas pela porta própria. [censo_fase_12x36.py](/home/ronald/codex_ws/50ee59a6c44a941dc9e0d4912aa0c66721ae4539/app/ponto/management/commands/censo_fase_12x36.py:380), [RELATO-ARQUIVO.md](/home/ronald/codex_ws/50ee59a6c44a941dc9e0d4912aa0c66721ae4539/app/docs/RELATO-ARQUIVO.md:20776).
 
-## 06/12 12:58 · sessao 032e2be761ae · - · - · origem=Ronald (tmux)
-
-- **Escritor único da trilha.** `PerguntaDisputa.abrir` e `abrir_conversa` convergem em `_nascer`. A inserção real escreve `pergunta_emitida` com `objeto_id=p.pk`, `colab`, `motivo`, `dia`, `disputa` e `celula`. Reuso retorna antes do log. A auditoria usa `criado_em`, `ator` para comandos e `usuario_id` para autoria humana. A falha de auditoria pode deixar uma pergunta sem trilha. `app/chamados/models.py:3273,3291,3303,3322,3509,3517–3531`; `app/core/models.py:295–307`; `app/core/observ.py:22–32,94–102,112–127,137–152`.
-- **Entradas diretas confirmadas via AST.** Quatro de fato, duas de geração e repasse e duas de declaração. Três de conversa, pela geração, âncora ausente e reabertura do admin. `app/chamados/services/disputa_emissao.py:448,453,851,1385`; `app/chamados/services/declaracao_texto.py:404,702`; `app/chamados/services/acoes_disputa.py:272`.
-- **Emissores a montante.** `processar_cartorio` e `vigia_de_hora` passam pelo cartório e pela fábrica, e o consumidor de eventos também chama a fábrica. Entram ainda a triagem da batida, a foto retroativa, as APIs e o repasse de chamados órfãos. O ator histórico `reconciliar_chamados` consta no relato, enquanto o comando na árvore é vigia de leitura. `app/ponto/management/commands/processar_cartorio.py:65`; `app/ponto/services/vigia_de_hora.py:183–186`; `app/ponto/services/cartorio.py:1104,2173`; `app/chamados/reconciliador.py:1545`; `app/chamados/services/fabrica_da_celula.py:160–174,288–301`; `app/ponto/services/triagem_batida.py:734`; `app/ponto/management/commands/marcar_foto_ausente_retro.py:96`; `app/api/views.py:775`; `app/api/views_core.py:767`; `app/chamados/services/disputa_emissao.py:1041,1167,1227,1258`; `app/docs/RELATO.md:5923`; `app/chamados/management/commands/reconciliar_chamados.py:16–29`.
-- **Leitores.** Tela de auditoria filtra a trilha. Selo testa um log para duas chamadas idênticas. Fábrica e vigia leem fato, deduplicação e Pauta. C6, projeção do aplicativo e tarefa do dia leem o estado das perguntas. `app/core/views.py:709–737`; `app/chamados/tests/test_porta_pergunta_identidade.py:162–176`; `app/chamados/services/fabrica_da_celula.py:145–154,234–245,251–265`; `app/chamados/juizes.py:961,1669`; `app/chamados/services/pergunta_no_app.py:45–79`; `app/chamados/services/tarefa_do_dia.py:676–688`.
-- **Contrato temporal.** Use o `dia` gravado na descrição, pois a pergunta pode ser rechaveada. Associe a janela pelo corte da empresa. Leia a exportação mais recente anterior a `criado_em`, com desempate por `pk`, e só então teste a invalidação. Filtrar a invalidação primeiro pode ressuscitar TXT substituído implicitamente. O cadastro atual é aproximação para empresa e corte alteráveis, e a trilha não carimba `trabalha`. `app/chamados/models.py:3431–3455,3526–3528`; `app/chamados/services/vigia_fio.py:839–861`; `app/folha/export.py:661–696`; `app/folha/models.py:192–225`; `app/colaboradores/views.py:521–549,1462–1483`.
-- **Destino já decidido.** Limbo vai à Pauta DP e dia de trabalho segue cobrando pela L-050/O44. A inserção foi explicitamente deixada fora da cerca. L-092 e L-113 governam efeitos no gravado e no TXT, com precedência da L-113 fora da guarda. Contagem positiva nas duas classes exportadas aciona a obra de fila pelo registro, e a sonda ainda não mede quais eram limbo. `app/docs/RELATO.md:5942,8953`; `app/chamados/services/fabrica_da_celula.py:210–245`; `app/docs/LEIS.md:91,125,155–156`; `app/docs/BACKLOG.md:2836`.
-
-_10933 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10934 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
