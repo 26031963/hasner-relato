@@ -66,7 +66,7 @@
       "id": "O261-E-F5C-PERGUNTA-SEM-ACAO-POSSIVEL",
       "estado_17_11": "REGISTRADA",
       "estado_hoje": "REGISTRADA",
-      "prova": "app/docs/GRADE-MESTRA.json:13 / app/docs/BACKLOG.md:1026 (escopo [nao verificado])",
+      "prova": "app/docs/GRADE-MESTRA.json:13 / app/docs/BACKLOG.md:1027 (escopo [nao verificado])",
       "dossie": "[nao verificado]",
       "mapa": "[nao verificado]",
       "censo": "[nao verificado]",
@@ -108,7 +108,7 @@
       "id": "BACKFILL-UNICO",
       "estado_17_11": "REGISTRADA",
       "estado_hoje": "REGISTRADA",
-      "prova": "app/docs/GRADE-MESTRA.json:18 / app/docs/BACKLOG.md:1092 (escopo [nao verificado])",
+      "prova": "app/docs/GRADE-MESTRA.json:18 / app/docs/BACKLOG.md:1093 (escopo [nao verificado])",
       "dossie": "[nao verificado]",
       "mapa": "[nao verificado]",
       "censo": "[nao verificado]",
@@ -818,7 +818,7 @@
     "- ESPURIAS-PRE-MAPA: [nao verificado] → NO AR hoje. Registro: 29/11. Prova datada: [nao verificado]. app/docs/GRADE-MESTRA.json:75 / BACKLOG.md:2402 (escopo [nao verificado])"
   ],
   "emissao": {
-    "deploy": "2026-12-06 09:02:01.480063 c45e9d33a6e9ecf70642fd94651d58fef8b2bbb2 0",
+    "deploy": "2026-12-06 12:07:12.505000 30ed57d31bae82f05dbf3f90ded21629f03ca1bd 0",
     "grade_sha256": "4e299702cb603a1424d82c120a8d7548d06a390bb94f3994ff345ed866c84c3b"
   }
 }
