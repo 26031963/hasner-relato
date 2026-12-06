@@ -1,7 +1,56 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 23:02** · publicado em **05/12/2026 23:04** (UTC-3)
+> Ultima resposta processada: **05/12/2026 23:13** · publicado em **05/12/2026 23:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 23:13 · sessao 8ab1657428e7 · REGEN-09-PREVISTO-612-935 · leitura · origem=Code
+
+RESUMO: achado | proximo: desenhar na REGEN a operacao restrita de restaurar e reverter previsto_em | onde: app/ponto/portas/regen_exportada.py:87  
+leis lidas: LEI-AKITA 1, 5, 7–9 (`CLAUDE.md:11-31`), L-007, L-009, L-092 e L-113 (`app/docs/LEIS.md:65,67,125,155-156`), DINHEIRO 2 (`.claude/skills/dinheiro-e-exportacao/SKILL.md:30-39`), RESPOSTA-09-0512-2305 itens 2 e 3 (`app/docs/PROMPTS.md:3554`).
+
+### 1. O que a REGEN faz hoje
+
+**A porta atual não aceita um valor para `previsto_em`.** Ela recebe um colaborador e um intervalo, regenera as células por vínculo e tenta recalcular o mensal e retratar `DiaPago`. Nas competências em que o recálculo escreve, ele persiste os campos calculados do mensal, incluindo horas, DSR, saldo, grade, motivos e carimbos. Com grade calculada, `previsto_em` recebe `timezone.now()`. Se a grade ficar sem resposta, recebe `NULL`. Nenhum desses ramos repõe o instante do dump. [app/ponto/portas/regen_exportada.py:87](/home/ronald/codex_ws/603559c71cbff193c5c488dbde523d2215383cf4/app/ponto/portas/regen_exportada.py:87) · `app/ponto/portas/regen_exportada.py:174-193` · `app/ponto/services/fechamento.py:1264-1280,1298-1350`
+
+**Na 09/2026 guardada da empresa 2, o recálculo e o retrato são barrados.** O motivo passado pela REGEN abre a guarda da **célula** via `apesar_da_lavra`. A guarda do **mensal** continua barrando a escrita, e `retratar_exportada` também retorna barrado. A porta ignora esses retornos e segue até a trilha. Assim, pode haver regeneração de células e registro `regen_em_exportada` com o mensal intacto e `previsto_em` ainda nulo. `app/ponto/portas/regen_exportada.py:174-217` · `app/ponto/portas/celula.py:213-226` · `app/ponto/services/fechamento.py:700-702,781-784,1470-1493,1748-1760` · `app/ponto/services/dia_pago.py:481-493`
+
+O chamador de produção encontrado no código é `materializar_passivo_validado` → `reparar` → `_trabalhar_o_par`, após plantar batida em competência exportada. O comando é declarado como ato sob aval. A própria REGEN exige `autor.is_staff`, uma instância de `Colaborador` e motivo escrito de pelo menos dez caracteres. A Pauta DP e o TXT parcial ficam no chamador. `app/config/crons.py:885-890` · `app/chamados/management/commands/materializar_passivo_validado.py:67-83,112-114,276-300` · `app/chamados/services/passivo_validado.py:479-516` · `app/ponto/portas/regen_exportada.py:107-119`
+
+A trilha persistida fica em `LogAuditoria`, ação `regen_em_exportada`, modelo `FechamentoMensal` e `objeto_id` igual ao **PK do colaborador**. `usuario` e `criado_em` registram quem e quando. O motivo vai na descrição e os hashes, a régua e o recorte dos campos ficam em `valor_antes` e `valor_depois`. Há também um `WARNING`. O hash da porta e sua foto de campos omitem `previsto_em`, e a auditoria usada hoje pode falhar sem abortar o ato. `app/ponto/portas/regen_exportada.py:35-38,56-84,204-225` · `app/ponto/management/commands/aplicar_09_corte_b.py:71-78` · `app/core/auditoria.py:17-27` · `app/core/observ.py:94-110,128-152` · `app/core/models.py:295-307`
+
+### 2. Menor encaixe dentro da porta
+
+**Hoje não há caminho pela REGEN para restaurar o instante exato com trilha e reversão.** O restaurador genérico `restaurar_fechamento` recusa a mera presença do par na guarda e, onde pode escrever, avança `atualizado_em` e põe `derivado_em` em `NULL` por padrão. A reversão existente da REGEN de célula repõe DNA do dia. `app/ponto/services/fechamento.py:1540-1584` · `app/ponto/portas/celula.py:820-847`
+
+O menor encaixe é uma operação explícita em `regen_exportada.py`, **um colaborador por ato**, com as mesmas exigências de staff e motivo. Sob transação e trava da linha, conferir a guarda vigente, a empresa, a competência, o mensal existente e o valor anterior esperado. O único campo escrito seria `previsto_em`, com o timestamp UTC exato do aval. Ida e volta usariam a mesma operação, com `NULL` aceito na volta quando constar no snapshot. Registrar os valores exatos e o hash da empresa antes/depois com o escritor canônico `evento(..., estrito=True)`, para a falha de auditoria desfazer a escrita, sem `try/except` novo. O ramo termina após a conferência do mensal e a trilha, sem chamar regeneração de células, recálculo ou retrato. `app/docs/PROMPTS.md:3554` · `app/docs/BACKLOG.md:1516` · `app/ponto/portas/regen_exportada.py:107-119,174-217` · `app/ponto/services/fechamento.py:1748-1760` · `app/core/observ.py:94-110,137-152`
+
+### 3. Hash e critério de pronto
+
+O hash de `lavrar_dias_pagos` **inclui `previsto_em` e `derivado_em` e exclui `atualizado_em`**. Na foto da `autopsia09c`, os 463 pares tiveram quatro diferenças, das quais só os dois `previsto_em` entram no hash. Restaurar **612 → `2026-09-30T19:56:52.034336+00:00`** e **935 → `2026-09-30T19:56:46.635332+00:00`** basta para voltar a **`074370a06688`** se o conjunto de linhas e os demais campos do hash continuarem iguais à foto. Valor atual em produção e hash após restauração [nao verificado]. [app/ponto/management/commands/lavrar_dias_pagos.py:68](/home/ronald/codex_ws/603559c71cbff193c5c488dbde523d2215383cf4/app/ponto/management/commands/lavrar_dias_pagos.py:68) · [autopsia09c/r.md:4-15](/home/ronald/saas-hasner/logs/RAZAO-DA-SOBRA/autopsia09c/r.md:4)
+
+### 4. Risco de zerar de novo
+
+**O signal está ativo.** Qualquer `post_save` de `EscalaColaborador`, inclusive criação, salvamento parcial ou salvamento sem mudança efetiva, chama `invalidar_previsto`. O filtro alcança todas as competências do colaborador com o carimbo preenchido. Portanto, um novo `save` de um vínculo de 612 ou 935 basta para zerar de novo a 09 e avançar `atualizado_em`. `app/escala/apps.py:4-9` · `app/escala/signals.py:137-151` · `app/ponto/services/fechamento.py:1835-1841`
+
+- **Tela e portas de cadastro.** A tela de vínculo chama `executar_vinculo`, que faz `save()` ou `create()`. Troca de calendário, encerramento pela tela e correção retroativa também passam por `save()`. A REGEN do mensal chama a porta de células com os vínculos já carregados. `app/colaboradores/views.py:245-246,449` · `app/escala/views.py:270-273` · `app/colaboradores/services/vinculo.py:284-300,453-465,829-848,991-998` · `app/ponto/portas/regen_exportada.py:143-147,174-185`
+- **Cron.** Nas rotinas declaradas que conferi, `termometro_regua` grava o vínculo via `QuerySet.update()`, e `efetivar_desligamentos_agendados` fecha vigências também via `update()`. Ambos passam sem `post_save`. O `censo_fase_12x36` agendado roda com `--lavrar`. A chamada que salva vínculo fica no ramo `--curar`. `ajustar_escalas_auto` pode criar vínculo, mas é declarado como ato sob aval, sem cron. Agendamento instalado em produção, novo disparo para esses dois e autoria do evento de 04/12 [nao verificado]. `app/config/crons.py:428-441,628-639,1220-1222` · `app/escala/regua_defesa.py:745,768` · `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:52-58` · `app/colaboradores/services/desligamento.py:167-169` · `app/colaboradores/services/vinculo.py:641-655,858-868,1062-1084,1116-1130` · `app/ponto/management/commands/censo_fase_12x36.py:267-268,423-427` · [autopsia09c/r.md:21](/home/ronald/saas-hasner/logs/RAZAO-DA-SOBRA/autopsia09c/r.md:21)
+
+### 5. Snapshot de reversão
+
+Por colaborador, guardar em `logs/` **antes do apply** a identidade (`FechamentoMensal.pk`, `colaborador_id`, empresa, mês e ano) e o `previsto_em` lido sob trava, com `NULL` explícito ou UTC com microssegundos. Esse é o campo a repor na volta. Guardar também `atualizado_em` e `derivado_em` como testemunhas de que os outros carimbos ficaram intactos, mais o hash empresarial antes/depois. A volta deve conferir que o valor ainda é o aplicado, repor o valor do snapshot pela mesma porta e gravar sua própria trilha. O `NULL` visto para ambos na autópsia é histórico. O snapshot tem de ler o valor do momento do ato. `app/docs/BACKLOG.md:1516` · `app/ponto/models.py:408-412,456-488` · `app/ponto/management/commands/lavrar_dias_pagos.py:68-78` · [autopsia09c/r.md:10-15](/home/ronald/saas-hasner/logs/RAZAO-DA-SOBRA/autopsia09c/r.md:10)
+
+A entrega foi somente leitura, aqui na conversa. Nenhum arquivo foi criado, editado ou apagado. [nao verificado]
+
+## 05/12 23:12 · sessao 9b941914c9e4 · INVENTARIO-GERADOR · construtor · origem=Code
+
+A c17 acrescenta dois testes. A c16 já aplicava as duas regras, então o validador foi mantido. [Evidência](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c17_evidencia.txt:9) [nao verificado]
+
+- **M6** tornou `art.` opcional. O teste falhou porque o gerador aceitou `clt: 66`. [Teste](/home/ronald/wt-codex-inventario-gerador-211854/bin/tests/test_grade_fonte_em_dados.py:820) · [RED](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c17_evidencia.txt:16) [nao verificado]
+- **M7** deu ao gerador uma cópia do validador com regex próprio. O teste falhou na identidade da função. Na execução sem mutação, o teste também confirmou que gerador e censo chamam o validador da bateria. [Teste](/home/ronald/wt-codex-inventario-gerador-211854/bin/tests/test_grade_fonte_em_dados.py:825) · [RED](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c17_evidencia.txt:40) [nao verificado]
+
+Os **124 testes** dos dois módulos passaram, incluindo os dois novos. Certificação pelo Code e pelo opus [nao verificado]. [Regressão](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c17_evidencia.txt:77) [nao verificado]
+
+O commit ficou bloqueado pela proibição de commit e de escrita em `.git` no brief. [Relato](/home/ronald/wt-codex-inventario-gerador-211854/app/r.md:8) [nao verificado]
 
 ## 05/12 23:02 · sessao d16918ac8345 · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · construtor · origem=Code
 
@@ -564,24 +613,4 @@ leis lidas: LEI-AKITA 1/2/4 (CLAUDE.md:11), LEI-SO-QUANDO-NOVA (CLAUDE.md:180), 
 - L-020 não responde porque rege o DNA da célula. L-073 não responde porque prescreve instante ou fato encerrado, sem fixar a margem. L-085/L-087 e o corte do cálculo por par não respondem porque regem dia, papel e geometria da batida. O corte de dia encerrado rege o veredito composto (`app/docs/LEIS.md:71,100,117,119`, `app/docs/CORTES.md:62,63`, `app/ponto/turnos.py:2088–2096`).
 - QUATRO-PRAZOS não responde porque rege idade desde a entrada e lembretes. L-092 não responde porque rege competência exportada. L-110 dá o gabarito pela regra. L-011/L-111/L-123 regem registro, retirada de duplicação e padrão. Padrão da cura: fonte única, com zero juízes novos (`app/docs/CORTES.md:435,436`, `app/docs/LEIS.md:69,125,136,137,144`, `app/docs/GLOSSARIO.md:11`, `app/docs/BACKLOG.md:1220`).
 
-## 05/12 21:45 · sessao 183f456bc080 · BECO-FIO-FECHADO-CELULA-ABERTA · construtor · origem=Code
-
-A cura da classe A ficou no cartório. Após a demissão, sem batida apurável posterior e com a competência elegível pela K9, o dia sem protestos lavra `concorde` pela porta existente. [cartorio.py:1358](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/ponto/services/cartorio.py:1358) · [cartorio.py:1940](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/ponto/services/cartorio.py:1940)
-
-Na sonda em memória, o HEAD lavrou `furo` e o O66 contou **1**. Com a cura, lavrou `concorde` e o O66 contou **0**. Os três controles conservaram o resultado do HEAD. O mutante que troca `data > demissao_sem_batidas` por `False` restaurou `furo` e O66 **1**, além de `cobrado` no caso com fio vivo. [r.md:11](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:11) · [r.md:23](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:23)
-
-O teste de integração e o recorte `chamados ponto escala colaboradores` pararam no import de `django.core`. O RED-CERTO ORM e o placar de produção seguem [nao verificado]. O relatório traz os comandos para o Code, as quatro chamadas de produção a `classificar_dia` e os leitores da lavra. [r.md:29](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:29) · [r.md:44](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:44) [nao verificado]
-
-Diff e [msg_c74.txt](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/msg_c74.txt:1) ficaram na cópia, com o índice vazio e o HEAD em `2779507b4`. [nao verificado]
-
-## 05/12 21:41 · sessao 558b6c2008d6 · RAZAO-DA-SOBRA · construtor · origem=Code
-
-**c37 verde no caso dirigido.** Fixei `turno_aberto_de` em `None` no teste existente. O código mostrou a direção inversa à frase do brief. Com a sobra vinculada, o calendário recebe `em_aberto=False`. Com o mapa vazio, recebe `True`. [Teste](/home/ronald/wt-codex-razao-da-sobra-183024/app/ponto/tests/test_razao_sobra_c11_sem_banco.py:543) · [Regra do veto](/home/ronald/wt-codex-razao-da-sobra-183024/app/ponto/juiz_dia_aberto.py:19) [nao verificado]
-
-**RED local, rc 1.** Troquei em memória `sobras_por_data=sobras_por_data` por `sobras_por_data={}` na chamada ao resumo do espelho. O teste falhou com `(0, 0, 0, True) != (0, 0, 0, False)` e a mensagem “escritor, tela, PDF e calendário devem vetar a mesma entrada”. Retirei o mutante e rodei o caso novamente com sucesso. O arquivo de produção ficou intacto. [Ponto da mutação](/home/ronald/wt-codex-razao-da-sobra-183024/app/colaboradores/services/calendario.py:699) · [Evidência local](/home/ronald/wt-codex-razao-da-sobra-183024/app/r.md:6) [nao verificado]
-
-O módulo executou 33 testes, com 31 aprovados e dois erros de importação de `django.template` também reproduzidos na base. Suite inteira e certificações do Code e do opus [nao verificado]. [Resultado local](/home/ronald/wt-codex-razao-da-sobra-183024/app/r.md:7) [nao verificado]
-
-Entreguei [r.md](/home/ronald/wt-codex-razao-da-sobra-183024/app/r.md:1) e [msg_c37.txt](/home/ronald/wt-codex-razao-da-sobra-183024/app/msg_c37.txt:1) fora do índice, sem commit. [nao verificado]
-
-_10791 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10793 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
