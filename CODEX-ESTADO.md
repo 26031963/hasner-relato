@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 23:13** · publicado em **05/12/2026 23:14** (UTC-3)
+> Ultima resposta processada: **05/12/2026 23:15** · publicado em **05/12/2026 23:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 23:15 · sessao baa4d8572a2f · BECO-FIO-FECHADO-CELULA-ABERTA · construtor · origem=Code
+
+A c76 consulta a K9 da própria célula antes da relavra, mesmo quando a reativação encerra a dispensa. No teste de demissão em 20/11 e reativação em 21/11, a competência 11 entregue preservou `concorde` e O66 `0`. A competência 11 aberta relavrou para `furo/FURO_SEM_COBRANCA` após a consulta à K9. [Cartório](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/ponto/services/cartorio.py:1435) · [Testes](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/chamados/tests/test_o66_classe_c_memoria.py:198) [nao verificado]
+
+**RED-CERTO.** Na c75, a célula entregue voltou a `furo/FURO_SEM_COBRANCA`, com O66 `1` e zero chamadas à K9. Com a cura, passaram **66 testes em memória**. Os testes derrubaram quatro mutantes que restringiam a K9 aos dias ainda dispensados, pulavam também a competência aberta, removiam a guarda no ramo sem adesão ou consultavam a competência do julgamento. [Evidência](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/red_c76_evidencia.txt:3) [nao verificado]
+
+**RED ORM da c74 [nao verificado].** O ambiente falhou nos imports de `django.core` e `django.contrib`. A execução em memória com os blobs integrais da c74 registrou três falhas de asserção pela regra da classe C. [Evidência ORM e c74](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/red_c76_evidencia.txt:32)
+
+**Commit pendente.** O brief proíbe `git commit` e escrita em `.git`. A cura ficou na cópia com o índice vazio. [Registro da entrega](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/red_c76_evidencia.txt:52) · [r.md](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:1) [nao verificado]
 
 ## 05/12 23:13 · sessao 8ab1657428e7 · REGEN-09-PREVISTO-612-935 · leitura · origem=Code
 
@@ -572,45 +582,4 @@ PYTHONDONTWRITEBYTECODE=1 python3 manage.py test ponto core escala chamados --se
 
 [Relatório c1](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:1) · [Mensagem de commit](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/msg_c1.txt:1) [nao verificado]
 
-## 05/12 21:46 · sessao 62fc914b3c30 · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · leitura · origem=Code
-
-RESUMO: verde 0 | proximo: abrir construtor no leitor gravado e nos testes | onde: app/docs/BACKLOG.md:1220
-leis lidas: LEI-AKITA 1/2/4 (CLAUDE.md:11), LEI-SO-QUANDO-NOVA (CLAUDE.md:180), L-011/L-020/L-073/L-085/L-087/L-092/L-110/L-111/L-123 (app/docs/LEIS.md:69,71,100,117,119,125,136,137,144), ORFAS #6 (app/ponto/turnos.py:1987), cortes de dia, par, vínculo e QUATRO-PRAZOS (app/docs/CORTES.md:62,63,434,435,436), RAIAS 1 (.claude/skills/raias-e-pouso/SKILL.md:36).
-
-**1. Citações do anexo, antiga → atual**
-
-- `app/ponto/turnos.py:66→73, :230→237, :731→714, :768→751, :1086→1071, :1177→1162` — mesmo sentido nas referências de teto e turno longo. `:1434→1440` — envelope de 26 h passou à constante em `app/ponto/turnos.py:390`, com o mesmo valor.
-- `app/ponto/turnos.py:1868→1874` — mudou o sentido da carga. O leitor delega ao histórico apurável e recorta os turnos julgados por `data_turno`. O `pad` agora integra a carga e a apresentação em `app/ponto/turnos.py:3019,3026,3056,3080`.
-- `app/ponto/turnos.py:2013→1971, :2019→1977, :2023→1981, :2024→1982, :2029→1987, :2032→1990, :2037→1995, :2040→1998, :2043→2001, :2071→2029, :2132→2090, :2135→2093` — mesmo sentido para expiração e motivações do dia.
-- `app/ponto/turnos.py:2252→2219, :2315→2282` — mesma janela de três dias e mesma delegação ao juiz, com mudanças no pareador que pode produzir os candidatos (`app/ponto/turnos.py:1292,1315,1810`). `:2941→2908` — ganhou `*, batidas=None` para filtrar lote em memória. A consulta mantém pendentes de DP, exclui retratadas e usa limites inclusivos (`app/ponto/turnos.py:2911,2930,2935`).
-- `app/ponto/nucleo.py:47→47–51` — passou a aceitar os turnos já julgados pelo signal e a recortá-los por dia. `:55→59` — mesma gravação do fim previsto, calculado pela escala da `data_turno` (`app/ponto/nucleo.py:31,37,40`, `app/ponto/signals.py:27,30`).
-- Mesmas linhas e sentido em `app/ponto/selecao_periodo.py:144,145,164,173,209,251,256,269,270,278,281,284,287,288,290` e `app/core/views.py:206,827,831,1167,1184,1212`. O JSON `em_turno` segue no leitor gravado. O JavaScript `app/templates/core/dashboard2.html:171→179` segue usando `feed_html` (`app/templates/core/dashboard2.html:181`).
-- Mesmas linhas e sentido nos alertas e na ausência: `app/config/crons.py:362`, `app/ponto/management/commands/processar_alertas_turno.py:100,109,118`, `app/ponto/management/commands/processar_alertas_avancados.py:71,72`, `app/ponto/management/commands/detectar_ausencias.py:313`.
-- Outras referências de código deslocadas, com o mesmo sentido no trecho citado: `app/ponto/motor_calculo_v2.py:2291→2344, :2387→2440, :3243→3331`, `app/ponto/calculador/alimentacao.py:290→307`, `app/core/juizes.py:1471→1474`, `app/escala/alimentacao.py:273→281, :289→297`.
-- Na trilha documental, `app/docs/BACKLOG.md:1216→1220`, `app/docs/CORTES.md:433→434, :434→435` e `CLAUDE.md:122→123, :157→154, :183→180–183`. A espera antiga foi de `app/docs/RELATO.md:451→1385` e foi cumprida pelo merge `0747ffc92` (`app/docs/RELATO.md:66`). ORFAS-FOLHA-E-ALARME também consta como pousada (`app/docs/RELATO.md:1232,19663`).
-
-**2. Cópia e autoridade**
-
-- A cópia existe. Entre registros gravados abertos com entrada, o leitor mantém o mais recente que passa pelos dois limites: entrada real + jornada + margem e, quando presente, fim gravado + margem. A jornada vem da escala ativa, com reserva de 24 h (`app/ponto/selecao_periodo.py:256,269–292`).
-- `expiracao_da_aberta(turno, tipo_escala=None, margem_horas=4)` manteve assinatura, prazo e fonte desde o anexo, inclusive após o merge da DIA. Lê o template vivo em `janela_turno_de(tipo_escala, turno.data_turno)`, sem `ec`. Devolve `None` sem escala ou fim. A borda é inclusiva. O fim congelado via `ec` entra no juízo de encerramento do dia (`app/ponto/turnos.py:1981–2001,2029–2035,2088–2096`, `app/ponto/selecao_periodo.py:151`).
-
-**3. Matriz (e), gravado → autoridade para a mesma candidata**
-
-- A matriz temporal se confirmou em memória com as funções da cópia e dublês de ORM. Às 20:00 e 21:00, conta → conta. Às 21:00:01, fora → fora. No noturno 19–07, às 11:00 D+1 conta → conta e às 11:00:01 sai em ambos (`app/ponto/selecao_periodo.py:164–169,288–290`, `app/ponto/turnos.py:1982,1998–2001`, `app/chamados/tests/test_orfas_pelo_evento.py:412`).
-- Vence só pela entrada às 20:30, fora → conta até 21:00. Vence só pelo fim gravado às 20:30, fora → conta. Vence só pelo juiz às 21:30, com fim gravado às 18:00 ou nulo, conta → fora (`app/ponto/selecao_periodo.py:287–291`, `app/ponto/turnos.py:1982,1998–2001`).
-- Sem escala ou fim, no exemplo de 29 h, fora → viva enquanto candidata, com `expira=None`. Sem célula, com vínculo vigente e fim, vale o prazo normal (`app/ponto/selecao_periodo.py:269,287–291`, `app/ponto/turnos.py:1982,1995–2000`, `app/escala/alimentacao.py:297`).
-- O RED estrutural segue devido. O selo de propriedade morde a troca de margem. Os regex atuais cobrem última batida e `hi`/`hf`. O BACKLOG pede guarda AST para a cópia inline, inclusive se ela produzir o mesmo valor (`app/chamados/tests/test_orfas_pelo_evento.py:428`, `app/core/juizes.py:1474–1480`, `app/docs/BACKLOG.md:1220`). Impacto em produção [nao verificado].
-
-**4. Interseção com obras em voo**
-
-- Pelo `git worktree list`, diff desde a base comum e status dos quatro caminhos, a interseção viva é `app/ponto/turnos.py`: RAZÃO-DA-SOBRA `…-183024` na carga histórica e UI-RESCISÃO `…-210800` no turno ao vivo e na carga. [RAZÃO](/home/ronald/wt-codex-razao-da-sobra-183024/app/ponto/turnos.py:3010) · [UI-RESCISÃO](/home/ronald/wt-codex-ui-rescisao-210800/app/ponto/turnos.py:2282) · `app/docs/RELATO.md:223,225`.
-- Zero interseção nos outros três caminhos: `app/ponto/selecao_periodo.py:256`, `app/ponto/tests/test_colabs_em_turno_stored.py:46`, `app/ponto/tests/test_contract_juiz_turno.py:37`. E4B, O66, INVENTÁRIO, CRON, CUSTO tf2 e a recomposição da SMOKE deram zero nos quatro (`app/docs/RELATO.md:64,139,219,221,222,226,237`). DIA e E4C do anexo já pousaram (`app/docs/RELATO.md:66,1571`).
-- A abertura em paralelo cabe no leitor e nos selos. Escrita em `turnos.py` depende da raia pelo critério de arquivo em comum (`app/docs/BACKLOG.md:1220`, `.claude/skills/raias-e-pouso/SKILL.md:36`).
-
-**5. Perguntas de lei — 0**
-
-- A LEI-AKITA manda o leitor consultar a autoridade. ORFAS #6 responde prazo, borda e ausência de fim. O corte do vínculo responde quem vale na `data_turno`. Alimentar o juiz a partir das candidatas gravadas e escrever a guarda são decisões técnicas (`CLAUDE.md:11–21`, `app/ponto/turnos.py:1981–2001`, `app/docs/CORTES.md:434`, `.claude/skills/paradas-e-avais/SKILL.md:35`).
-- L-020 não responde porque rege o DNA da célula. L-073 não responde porque prescreve instante ou fato encerrado, sem fixar a margem. L-085/L-087 e o corte do cálculo por par não respondem porque regem dia, papel e geometria da batida. O corte de dia encerrado rege o veredito composto (`app/docs/LEIS.md:71,100,117,119`, `app/docs/CORTES.md:62,63`, `app/ponto/turnos.py:2088–2096`).
-- QUATRO-PRAZOS não responde porque rege idade desde a entrada e lembretes. L-092 não responde porque rege competência exportada. L-110 dá o gabarito pela regra. L-011/L-111/L-123 regem registro, retirada de duplicação e padrão. Padrão da cura: fonte única, com zero juízes novos (`app/docs/CORTES.md:435,436`, `app/docs/LEIS.md:69,125,136,137,144`, `app/docs/GLOSSARIO.md:11`, `app/docs/BACKLOG.md:1220`).
-
-_10793 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10794 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
