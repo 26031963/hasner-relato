@@ -84,7 +84,7 @@ core/tests/test_selo_diagrama_do_codigo.py regenera os dois e compara.
 | familia | perguntas juiz/sem | fora_de_autoridade | sem chamar | chama e deriva | nao sei | proibidos | selos |
 |---|---|---|---|---|---|---|---|
 | celula/precedencia | 10/0 | 0 | 0 | 0 | 0 | 3 | 2 |
-| turno/marcos | 15/0 | 0 | 0 | 0 | 0 | 3 | 1 |
+| turno/marcos | 16/0 | 0 | 0 | 0 | 0 | 3 | 1 |
 | ausencia/ferias | 17/0 | 0 | 0 | 0 | 0 | 6 | 4 |
 | chamado | 24/0 | 0 | 0 | 0 | 0 | 3 | 13 |
 | feriado/prazo | 6/2 | 11 | 8 | 2 | 1 | 4 | 1 |
@@ -92,7 +92,7 @@ core/tests/test_selo_diagrama_do_codigo.py regenera os dois e compara.
 | tela | 12/1 | 109 + sitio novo: nao sei (sem varredor) | 67 | 5 | 37 + sitio novo: nao sei (sem varredor) | 0 | 2 |
 | portas | 1/0 | 124 + sitio novo: nao sei (sem varredor) | 0 | 0 | 124 + sitio novo: nao sei (sem varredor) | 0 | 25 |
 | batida | 5/2 | 0 + sitio novo: nao sei (sem varredor) | 0 | 0 | 0 + sitio novo: nao sei (sem varredor) | 0 | 2 |
-| escala | 2/0 | 0 + sitio novo: nao sei (sem varredor) | 0 | 0 | 0 + sitio novo: nao sei (sem varredor) | 0 | 1 |
+| escala | 3/0 | 0 + sitio novo: nao sei (sem varredor) | 0 | 0 | 0 + sitio novo: nao sei (sem varredor) | 0 | 1 |
 
 ### celula/precedencia -- fora_de_autoridade('celula/precedencia') = 0
 - pendentes: sem chamar 0 · chama e deriva 0 · nao sei 0
@@ -119,6 +119,7 @@ core/tests/test_selo_diagrama_do_codigo.py regenera os dois e compara.
   - a proxima batida e entrada ou saida? -> `ponto/turnos.py::proximo_tipo_de` · registro 0
   - o tipo gravado deve virar (flip)? -> `ponto/turnos.py::decidir_tipo_estrito` · registro 0
   - ha turno aberto vivo agora? -> `ponto/turnos.py::turno_aberto_de` · registro 0
+  - este dia tem turno aberto descontada a sobra? -> `ponto/juiz_dia_aberto.py::dia_aberto_descontada_a_sobra` · registro 0
   - que marco previsto a batida ocupa? -> `escala/utils.py::_match_marcos` · registro 0
   - quais sao os marcos previstos do dia? -> `escala/models.py::EscalaColaborador.marcos_do_dia` · registro 0
   - o vao entre batidas foi intervalo? -> `ponto/turnos.py::intervalos_do_turno` · registro 0
@@ -261,3 +262,4 @@ core/tests/test_selo_diagrama_do_codigo.py regenera os dois e compara.
 - perguntas:
   - qual vinculo vale neste dia? -> `escala/alimentacao.py::vinculo_do_dia` · registro 0
   - o vinculo cobre a data? -> `escala/alimentacao.py::vinculo_cobre_a_data` · registro 0
+  - qual a razao desta ocorrencia que sobrou na grade? -> `escala/orfa_classe.py::razao_da_sobra` · registro 0

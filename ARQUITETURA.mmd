@@ -329,12 +329,12 @@ flowchart TD
     ja_escala_servico_jornada_py(["escala/servico_jornada.py"]) --- jf_celula_precedencia
     ja_escala_utils_py(["escala/utils.py"]) --- jf_celula_precedencia
     jmais_celula_precedencia["... +3 arquivos de juiz"] --- jf_celula_precedencia
-    jf_turno_marcos["turno/marcos<br/>15 com juiz · 0 sem juiz<br/>registro: 0 sitio(s)"]
+    jf_turno_marcos["turno/marcos<br/>16 com juiz · 0 sem juiz<br/>registro: 0 sitio(s)"]
     ja_escala_models_py(["escala/models.py"]) --- jf_turno_marcos
     ja_escala_servico_jornada_py(["escala/servico_jornada.py"]) --- jf_turno_marcos
     ja_escala_utils_py(["escala/utils.py"]) --- jf_turno_marcos
-    ja_ponto_motor_calculo_v2_py(["ponto/motor_calculo_v2.py"]) --- jf_turno_marcos
-    jmais_turno_marcos["... +1 arquivos de juiz"] --- jf_turno_marcos
+    ja_ponto_juiz_dia_aberto_py(["ponto/juiz_dia_aberto.py"]) --- jf_turno_marcos
+    jmais_turno_marcos["... +2 arquivos de juiz"] --- jf_turno_marcos
     jf_ausencia_ferias["ausencia/ferias<br/>17 com juiz · 0 sem juiz<br/>registro: 0 sitio(s)"]
     ja_colaboradores_services_desligamento_py(["colaboradores/services/desligamento.py"]) --- jf_ausencia_ferias
     ja_ferias_models_py(["ferias/models.py"]) --- jf_ausencia_ferias
@@ -370,8 +370,9 @@ flowchart TD
     ja_ponto_motor_calculo_v2_py(["ponto/motor_calculo_v2.py"]) --- jf_batida
     ja_ponto_registro_batida_py(["ponto/registro_batida.py"]) --- jf_batida
     ja_ponto_services_geofence_py(["ponto/services/geofence.py"]) --- jf_batida
-    jf_escala["escala<br/>2 com juiz · 0 sem juiz<br/>registro: 0 sitio(s)"]
+    jf_escala["escala<br/>3 com juiz · 0 sem juiz<br/>registro: 0 sitio(s)"]
     ja_escala_alimentacao_py(["escala/alimentacao.py"]) --- jf_escala
+    ja_escala_orfa_classe_py(["escala/orfa_classe.py"]) --- jf_escala
   end
 
   %% (g) PORTAS DE ESCRITA — fonte: core/portas_da_tela.py (FAMILIAS; censo em prod: manage.py censo_portas)
