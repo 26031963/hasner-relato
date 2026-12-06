@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 03:48** · publicado em **06/12/2026 03:52** (UTC-3)
+> Ultima resposta processada: **06/12/2026 04:00** · publicado em **06/12/2026 04:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 04:00 · sessao 25d12614057f · HOLERITE-ZIP-MATRICULA · construtor · origem=Code
+
+Corrigi os três itens da c2 na cópia, sem commit. As lápides marcam os sítios da view e da rota removidas e apontam para `LAPIDES.md#lap-80`. A busca na cópia confirmou que a âncora antiga aparecia apenas na definição substituída. [views.py:1213](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/holerite/views.py:1213) · [urls.py:9](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/holerite/urls.py:9) · [LAPIDES.md:962](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/docs/LAPIDES.md:962) [nao verificado]
+
+`git diff --check` passou e as árvores sintáticas dos arquivos Python coincidem com a base. As verificações estáticas rejeitaram três mutantes em memória: apagar a lápide da view, apagar a lápide da rota e restaurar a âncora antiga. [r.md:5](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/r.md:5) [nao verificado]
+
+O bloco `MSG:` contém a linha `LEI-AKITA` com origem nos sítios de código e o RED da c1 registrado pela sessão (`Ran 6`, `failures=20`). Suíte Django da c2 [nao verificado]. [r.md:10](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/r.md:10) [nao verificado]
+
+A lápide em Markdown cita a linha 36 da base. Com a inserção do comentário, a rota ativa passou para a linha 37. [LAPIDES.md:977](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/docs/LAPIDES.md:977) · [urls.py:37](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/holerite/urls.py:37) [nao verificado]
+
+## 06/12 03:59 · sessao f98fc24904aa · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+O item 2 da c32 ficou corrigido na cópia, sem commit. A porta envia a folga reescrita com cobrança viva ao cartório antes do evento da regeneração. O cartório consulta `pode_executar_csf` depois da lavra e só retrata com autorização do juiz. O critério compartilhado de decisão humana é `veredito_via == 'admin'`. A ordem de travas do item 1 ficou fora do diff. [Porta](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/portas/celula.py:335) · [Cartório](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/services/cartorio.py:1197) · [Critério](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/catalogo/vereditos.py:3) · [Travas](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/portas/celula.py:235) [nao verificado]
+
+Os três REDs em memória falharam no fonte de `4f06df941` pelos motivos esperados e passaram na cópia. O recorte local passou **146 testes**. Os **seis mutantes c32** morreram ao restaurar a comparação dos carimbos (`<` ou `<=`), vetar a via `admin` na porta ou no despacho, ou voltar a ler o rótulo do veredito em cada um dos dois leitores. [Evidências e mutantes](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:22)
+
+O `r.md` reúne o censo, os rótulos `--only` e o bloco `MSG:` com a linha LEI-AKITA. A execução ampliada encontrou dependências ausentes na sandbox. O novo RED ORM, a suíte com banco e a certificação pelo Code e pelo opus seguem **[nao verificado]**. [Censo](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:15) · [Limitações e rótulos](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:33) · [MSG](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:47) [nao verificado]
 
 ## 06/12 03:48 · sessao 0eebf8ea5741 · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · leitura · origem=Code
 
@@ -499,39 +517,4 @@ O recorte direto reúne `app/holerite/views.py`, `app/holerite/urls.py`, `app/ho
 
 **Single Writer Principle** (`escritor unico`). É o termo do glossário e o padrão registrado nas duas obras. O desvio do ZIP é um segundo escritor de publicação em massa, com identidade por matrícula e exclusão de recibo assinado fora da guarda. `app/docs/GLOSSARIO.md:12` · `app/docs/PLANO-PADROES.md:56` · `app/docs/BACKLOG.md:2477–2478` · `app/holerite/views.py:1174–1191,1240–1265` · `app/holerite/motor.py:410–424,467–487`
 
-## 06/12 02:20 · sessao f33fba3edd64 · - · - · origem=Ronald (tmux)
-
-- O commit `9a97df691ca3d44830eb61a4876d3501d57f9f03` existe no repositório de objetos local. Conferi por comparação de conteúdo as fontes citadas nesta leitura. A ordem põe HOLERITE-CAMPO-MATCH-LIVRE em terceiro e o BACKLOG registra HOLERITE-ZIP-MATRICULA como pré-requisito no mesmo lote. As linhas próprias registram E1 e E2 concluídas. `app/docs/PROMPTS.md:3565`, `app/docs/BACKLOG.md:1979`, `app/docs/BACKLOG.md:2477–2478`, `app/docs/BACKLOG.md:2482–2483`, `app/docs/BACKLOG.md:2495`.
-
-- A seção 4 fecha as chaves em CPF ou nome completo. C2 aplica nome completo normalizado + CNPJ ao recibo Domínio e declara ambiguidade `duplicado`. O relato C2 corrige o número do comentário no motor para 28/29 contra 28/29. O código Domínio é matrícula de folha, embora continue extraído do PDF. `CLAUDE.md:118–122`, `SERIE_T.md:3326–3345`, `app/holerite/motor.py:99–118`, `app/holerite/motor.py:158–165`, `app/holerite/motor.py:180–215`.
-
-- L-111 determina tirar sítio sem chamador de produção, testes que o sustentam e pendente no mesmo commit. O destino L-111 já está registrado para a v1, com 3 GET e 0 POST v1 e 6 POST v2 na medição de 22:16, desde 15/09. O censo anterior de UI encontra zero ligação registrada. Uso atual ou consumidor fora do recorte [nao verificado]. `app/docs/LEIS.md:137`, `app/docs/CONDUTAS.md:15–18`, `app/docs/BACKLOG.md:2477`, `app/docs/RELATO.md:8065–8067`.
-
-- A linha `app/core/juizes.py:1095` atualmente é `rejeitar_lote_justificativas` de ponto. v1 está em `app/core/juizes.py:1139` e v2 em `app/core/juizes.py:1137`. São itens da dívida de uso humano e smoke de clique, sob `PENDENTES['portas']`. O juiz que mede essa pergunta é `core/portas_da_tela.py::censo`. `app/core/juizes.py:1062–1070`, `app/core/portas_da_tela.py:156–185`.
-
-- O corte de nova versão preserva documento e ciência da versão antiga. O avulso recusa a substituição de assinado. O lote v2 normalmente marca recibo existente `ja_publicado`, e a guarda de `_gravar` barra, em transação, o caso que ainda se apresenta como item `ok` de colaborador com ciência. A anexação de comunicado tem seu próprio efeito sobre os bytes e mantém versão e ciência. `app/holerite/models.py:138–142`, `app/holerite/views.py:1169–1191`, `app/holerite/motor.py:316–326`, `app/holerite/motor.py:338–345`, `app/holerite/motor.py:385–387`, `app/holerite/motor.py:410–424`, `app/holerite/motor.py:434–461`.
-
-- `nome_completo` está permitido no BACKLOG, mas um RED pelo PDF real no formato `config` detecta que o parser põe o grupo 1 em `identificador`, preenche `nome_extraido` com vazio e o ramo por nome lê exclusivamente este último depois do ramo CPF de comunicado. A lista de UI oferece CPF e três campos proibidos, sem nome completo. A seção 4 e o BACKLOG respondem à chave aceita, enquanto a extração e a mensagem exata ficam no desenho técnico do contrato existente. `app/docs/BACKLOG.md:2478`, `CLAUDE.md:122`, `app/holerite/motor.py:143–154`, `app/holerite/motor.py:192–205`, `app/templates/holerite/upload_lote_v2.html:38–49`, `app/holerite/management/commands/processar_lote_holerite.py:85–100`, `.claude/skills/fila-e-dossie/SKILL.md:32–34`.
-
-- Cruzei diffs nas raias. UI-RESCISAO `1538ad3fe` sem caminho em comum com holerite/core juiz. RAZAO-DA-SOBRA `76eb34024` cruza `app/core/juizes.py` nas regiões do juiz de turno, pendências de tela e juiz de escala. E4B `d7b42e7ce..9704418a6` cruza o mesmo arquivo na região do juiz da cobrança, `:316`. Os dois diffs deixam o bloco `portas` fora de seus hunks. E4C-F8-FILA, nas cópias c19, c20 `03e4bd9e9` e c21 `d24a59653`, não cruza os caminhos. A ordem e o cruzamento por arquivo estão registrados. `app/docs/BACKLOG.md:1510`, `app/docs/BACKLOG.md:1979`, `app/docs/BACKLOG.md:2202`, `app/docs/BACKLOG.md:2408`, `app/docs/BACKLOG.md:2523`, `app/docs/CORTES.md:311–312`, `app/docs/RELATO.md:27`, `app/docs/RELATO.md:363`, `app/docs/RELATO.md:384`, `app/docs/RELATO.md:395`, `app/docs/RELATO.md:402–407`, `app/docs/RELATO.md:412`, `app/docs/RELATO.md:2000`, `.claude/skills/raias-e-pouso/SKILL.md:36–45`.
-
-- Padrão com o termo exato `Single Writer Principle`, alias escritor único, já indicado para as duas obras. O caso `app/docs/RELATO.md:384` inclusive registra a rejeição do alias no campo `padrao=` e a aceitação do termo em inglês. `app/docs/GLOSSARIO.md:12`, `app/docs/BACKLOG.md:2477–2478`, `CLAUDE.md:58–66`.
-
-## 06/12 02:20 · sessao 5dd3eb79db32 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-A cura c30 está aplicada na cópia. O commit ficou pendente porque o cabeçalho do construtor veda `git commit` e escrita em `.git*`. Deixei o título e a linha LEI-AKITA em [msg_c30.txt](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/msg_c30.txt:1) e os quatro rótulos `--only` em [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:18). A entrega do commit cabe à sessão. [bin/codex_pergunta.sh:102](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/bin/codex_pergunta.sh:102) [nao verificado]
-
-| Teste | Causa | Da obra? | [nao verificado]
-|---|---|---|
-| `test_09_com_flag_restaura_celula_mas_guarda_preserva_dinheiro` | Na IDA, a primeira regeneração registrava a trava de Colaborador sem cobrança viva. Pela leitura do código, o recálculo imediato encontrava essa trava antes da de Empresa e a guarda da 09 recusava a lavra por `ordem_travas`. O ramo já existia em `71185a8c4:app/ponto/portas/celula.py:238` e estava ausente em `main:app/ponto/portas/celula.py:225`. [fechamento.py:1040](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/services/fechamento.py:1040) | **Sim, da c28.** |
-| `test_custo_do_E2_sem_falta_aberta_e_medido` | A mesma trava inseria um sentinela em `on_commit`, somando um segundo callback ao E2. A c28 já tomava essa trava sem cobrança. O main agendava o E2 sem esse ramo. `71185a8c4:app/ponto/portas/celula.py:238`, `main:app/ponto/portas/celula.py:554`. [trava_do_colaborador.py:58](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/chamados/services/trava_do_colaborador.py:58) | **Sim, da c28.** |
-| `test_MORDE_nenhum_save_de_veredito_ou_ata_fora_de_salvar_e_emitir` | A c29 introduziu o `save(update_fields=campos)` direto. O selo acusa campos dinâmicos fora da porta. A c28 e o main passam no mesmo AST com campos literais. `9704418a6:app/ponto/portas/celula.py:288`, `71185a8c4:app/ponto/portas/celula.py:120`, `main:app/ponto/portas/celula.py:265`. [test_o_outbox_celula.py:718](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/tests/test_o_outbox_celula.py:718) | **Sim, da c29.** |
-
-A regeneração agora toma a trava quando encontra cobrança viva no intervalo até hoje e salva a grade por `salvar_e_emitir`. O cartório lavra o veredito por `CelulaDia.lavrar_veredito` antes da publicação do evento de regeneração. O reconciliador consulta `pode_executar_csf` para decidir a execução da retratação, conforme a opção (b). `main:app/docs/PROMPTS.md:3549`, `main:app/docs/PROMPTS.md:3559`. [Porta da célula](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/portas/celula.py:228), [cartório](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/services/cartorio.py:1959), [reconciliador](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/chamados/reconciliador.py:1694)
-
-- **RED de (a) e (b).** O teste novo falhou sobre `9704418a6` em `assert_not_called`, com `call(7)`. O mutante que recoloca `not recalculo or` no gate repetiu a falha. As asserções originais ficaram intactas. [Teste](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/tests/test_e4b_c5_sem_banco.py:1268), [mutante](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/chamados/tests/e4b_c7_mutantes.py:117)
-- **RED de (c).** Trocar `salvar_e_emitir(_cel_fv, campos)` pelo `save` direto reproduziu no AST o achado `('regenerar_celulas_vinculo', 288)` do HEAD. [Porta](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/portas/celula.py:288), [selo](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/tests/test_o_outbox_celula.py:739)
-
-Passaram 101 testes sem banco. Os cinco mutantes do recorte da regeneração falharam por asserção com controles verdes. Execução Django e certificação pelo Code e pelo opus [nao verificado]. [r.md:28](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:28) [nao verificado]
-
-_10845 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10847 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
