@@ -1,7 +1,185 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 13:59** · publicado em **06/12/2026 14:04** (UTC-3)
+> Ultima resposta processada: **06/12/2026 14:05** · publicado em **06/12/2026 14:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 14:05 · sessao e4378fbcffb3 · FERIADO-L097-HERANCA-D1 · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: colher os CASOS e comparar as rubricas com apenas a regra isolada na mesma sombra | onde: app/docs/PROMPTS.md:3579  
+leis lidas: L-008 `app/docs/LEIS.md:66`, L-085 `app/docs/LEIS.md:117`, L-092 `app/docs/LEIS.md:125`, L-097 `app/docs/LEIS.md:115`, L-099 `app/docs/LEIS.md:122`, L-113 `app/docs/LEIS.md:155`, RAMO2-LEI-A `app/docs/CORTES.md:657`, CINCO `app/docs/PROMPTS.md:3462`, HERANCA-PELO-CINCO `app/docs/PROMPTS.md:3579` e DINHEIRO `.claude/skills/dinheiro-e-exportacao/SKILL.md:15`.
+
+A cópia já contém a decisão da D1. O `RELATO` registra delta de código de produção zero para a D1 e situa o pouso da herança na RAMO2. A lista de PKs e rubricas que mudam **por esta regra** continua `[nao verificado]`. O delta fornecido compara duas árvores inteiras e seu script só imprime totais mensais. A correspondência entre a cópia sem `.git` e o hash informado também fica `[nao verificado]`. `app/docs/RELATO.md:424`, `app/docs/RELATO.md:437`, `app/docs/RELATO.md:21646`, `delta_c4/script.py:40`, `delta_c4/script.py:57`
+
+## Funções reais na cópia
+
+- **Dia da jornada.** `MotorBase.calcular_mes` começa pelo dia do juiz do turno, mede o vão desde a saída do par anterior e decide entre virada de vínculo, cobertura e herança. A atribuição por herança é `data_jornada = _prev_dj`. O dia resolvido segue para `calcular_periodo`, para a guarda L-097 e para o mapa `ResultadoMes.dia_da_jornada`. `_dia_do_turno_do_par` consulta a geometria do turno e fornece o caminho do cálculo avulso. A comparação do motor é `<= 6`, incluindo 360 minutos exatos. O aval pede `< 6` e a borda exata tem ticket próprio. `app/ponto/motor_calculo_v2.py:1039`, `app/ponto/motor_calculo_v2.py:2660`, `app/ponto/motor_calculo_v2.py:2691`, `app/ponto/motor_calculo_v2.py:2741`, `app/ponto/motor_calculo_v2.py:3011`, `app/docs/TICKETS.md:1206`
+- **Folga comum e zero HE100-feriado.** O mesmo laço julga a folga em `data_jornada`, via `EscalaColaborador.eh_dia_trabalho` ou pelo fallback `_folga_pelo_dia_previsto`, e registra a resposta em `_folga_do_par`. `_dia_sem_previsto_fora_da_janela` usa **D** para a dispensa de autorização por feriado. Quando incide o bloqueio da folga comum, zera o par e publica a pendência em D. A classificação em dinheiro de `periodos_ft` passa por `particionar_ft` e `rubrica_da_folga`, que leem a jornada publicada e o calendário aplicável. Assim, D comum tem zero HE100-feriado mesmo quando uma autorização permite pagar a folga. O teste integrado exige zero HE100-feriado e duas pendências de 240 min em D no caso sem autorização. `app/ponto/motor_calculo_v2.py:2729`, `app/escala/models.py:1080`, `app/ponto/motor_calculo_v2.py:1620`, `app/ponto/motor_calculo_v2.py:1651`, `app/ponto/motor_calculo_v2.py:1674`, `app/ponto/calculador/regras.py:370`, `app/ponto/calculador/regras.py:398`, `app/ponto/tests/test_feriado_um_juiz_porta.py:1253`
+
+## SCRIPT
+
+A sonda chama o fechamento real em memória, com as janelas de cada empresa e todas as empresas do tenant `juliani`. Observa a atribuição no laço da fatia mensal e conta pares fechados cuja data **muda** pelo ramo do vão `< 6 h`. Uma entrada que já veio atribuída a D pela geometria fica fora desse recorte. A apuração auxiliar de órfãos usa a data civil na soma mensal e fica fora do censo de jornadas publicadas pela fatia. `app/ponto/services/fechamento.py:412`, `app/ponto/services/fechamento.py:829`, `app/ponto/services/fechamento.py:961`, `app/ponto/services/fechamento.py:1035`, `app/ponto/motor_calculo_v2.py:2663`, `app/ponto/motor_calculo_v2.py:2691`
+
+`minutos` soma o `minutos_trabalhados` dos pares herdados imediatamente antes da guarda de dia sem previsto. Assim, uma cauda bloqueada pode aparecer no censo com seus minutos apurados no par. `d_folga=1` exige a folga que o motor registrou em D e D fora do calendário de feriados do próprio motor. `app/ponto/motor_calculo_v2.py:1076`, `app/ponto/motor_calculo_v2.py:1655`, `app/ponto/motor_calculo_v2.py:2741`
+
+Validei em memória a sintaxe e os três pontos observados. A execução na sombra e a saída `CASO` ficam `[nao verificado]`. O Python abaixo é compatível com a entrada do wrapper. O wrapper em si regrava o env do leitor, cria e apaga um temporário e acrescenta trilha, operações incompatíveis com a restrição de arquivos desta leitura. `bin/sonda_leitura.sh:132`, `bin/sonda_leitura.sh:216`, `bin/sonda_leitura.sh:239`, `bin/sonda_leitura.sh:248`
+
+```python
+import logging
+import sys
+from datetime import timedelta
+from inspect import getsourcelines
+from math import fsum
+
+from django.conf import settings
+from django.db import connection, transaction
+from django.utils import timezone
+
+from colaboradores.models import Empresa
+from ponto.motor_calculo_v2 import MotorBase, MotorComercial, MotorTurnoPartido
+from ponto.services import fechamento
+
+motor_base = MotorBase.calcular_mes
+overrides = (
+    MotorComercial.calcular_mes.__code__,
+    MotorTurnoPartido.calcular_mes.__code__,
+)
+fatia = fechamento.apurar_por_fatia.__code__
+mensal = fechamento.recalcular_fechamento_mes.__code__
+inicio_par, atribui_heranca, antes_guarda = 2661, 2691, 2745
+um_dia = timedelta(days=1)
+
+
+def observar_passada(casos):
+    def selecionar(frame, evento, _retorno):
+        if evento != "call" or frame.f_code is not motor_base.__code__:
+            return None
+        chamador = frame.f_back
+        while chamador is not None and chamador.f_code in overrides:
+            chamador = chamador.f_back
+        if (chamador is None or chamador.f_code is not fatia
+                or chamador.f_back is None or chamador.f_back.f_code is not mensal):
+            return None
+
+        herdou = False
+
+        def observar(frame, evento, _retorno):
+            nonlocal herdou
+            if evento != "line":
+                return observar
+            if frame.f_lineno == inicio_par:
+                herdou = False
+            elif frame.f_lineno == atribui_heranca:
+                dados = frame.f_locals
+                herdou = (dados["data_jornada"] != dados["_prev_dj"]
+                          and dados["_gap_h"] < 6 and dados["saida"] is not None)
+            elif frame.f_lineno == antes_guarda and herdou:
+                dados = frame.f_locals
+                motor = dados["self"]
+                periodo = dados["periodo"]
+                d = dados["_dia_jornada_por_periodo"][id(periodo)]
+                entrada = dados["entrada_local"]
+                d1 = entrada.date()
+                if d1 == d + um_dia and motor.eh_feriado(d1):
+                    folga = int(motor._folga_do_par[entrada] and not motor.eh_feriado(d))
+                    chave = (dados["colaborador_id"], d, d1)
+                    pares = casos.setdefault(chave, {})
+                    medida = (folga, periodo.minutos_trabalhados)
+                    if pares.setdefault(dados["_par"], medida) != medida:
+                        raise RuntimeError("medidas_conflitantes_do_mesmo_par")
+            return observar
+
+        return observar
+
+    return selecionar
+
+
+if (not getattr(settings, "HASNER_SOMBRA", False)
+        or connection.schema_name != "juliani"
+        or connection.settings_dict["NAME"] != "sombra"
+        or connection.settings_dict["HOST"] != "sombra_db"
+        or connection.settings_dict["USER"] != "leitor"):
+    raise SystemExit("FIM_SONDA status=erro motivo=ambiente_fora_da_sombra_juliani")
+
+fonte, primeira = getsourcelines(motor_base)
+ancoras = (
+    (inicio_par, "entrada_local = localizar(entrada)"),
+    (atribui_heranca, "data_jornada = _prev_dj"),
+    (antes_guarda, "self._dia_sem_previsto_fora_da_janela(data_jornada, entrada, periodo)"),
+)
+linhas = dict(enumerate(fonte, primeira))
+if any(linhas.get(numero, "").strip() != texto for numero, texto in ancoras):
+    raise SystemExit("FIM_SONDA status=erro motivo=ancoras_do_motor_divergentes")
+
+ano = 2026
+saida = []
+pares_medidos = 0
+escopo = "abertura"
+nivel_log = logging.root.manager.disable
+trace_anterior = sys.gettrace()
+
+try:
+    logging.disable(logging.CRITICAL)
+    with transaction.atomic(durable=True):
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+            agora = timezone.now()
+            empresas = list(Empresa.objects.order_by("pk").values_list("pk", flat=True))
+            for mes in (10, 11):
+                for empresa_id in empresas:
+                    escopo = f"comp={mes:02d}/{ano} empresa_id={empresa_id}"
+                    casos = {}
+                    sys.settrace(observar_passada(casos))
+                    try:
+                        fechamento.recalcular_fechamento_mes(
+                            mes, ano, empresa_id, somente_leitura=True,
+                            calcular_devido=True, propagar_falha=True, agora=agora,
+                        )
+                    finally:
+                        sys.settrace(trace_anterior)
+                    pares_medidos += 1
+                    for (pk, d, d1), pares in sorted(casos.items()):
+                        folgas = {folga for folga, _minutos in pares.values()}
+                        if len(folgas) != 1:
+                            raise RuntimeError("folga_divergente_no_mesmo_dia")
+                        minutos = fsum(valor for _folga, valor in pares.values())
+                        saida.append(
+                            f"CASO {escopo} colaborador_pk={pk} D={d} D1={d1} "
+                            f"d_folga={folgas.pop()} minutos={minutos:.3f}"
+                        )
+        finally:
+            transaction.set_rollback(True)
+except Exception as erro:
+    raise SystemExit(f"FIM_SONDA status=erro {escopo} classe={type(erro).__name__}") from None
+finally:
+    logging.disable(nivel_log)
+
+for linha in saida:
+    print(linha)
+print(f"FIM_SONDA status=ok pares_medidos={pares_medidos} casos={len(saida)}")
+```
+
+## Rubricas e dono do delta
+
+| Alcance | Rubricas e motivo |
+|---|---|
+| Pode mover diretamente | `horas_extras_100_feriado`, `horas_extras_100`, `horas_extras`, `horas_extras_100_noturna` e `horas_folga_trabalhada`. A dobra e a folga usam o dia atribuído, com o ramo histórico da FT em outubro. O campo mensal para feriado é `horas_extras_100_feriado`, lido no export como `hora_extra_feriado_diurna`. `app/ponto/calculador/regras.py:398`, `app/ponto/services/fechamento.py:1183`, `app/ponto/services/fechamento.py:1199`, `app/folha/export.py:385`, `app/folha/export.py:437`, `app/folha/export.py:457` |
+| Pode mover conforme o par e a semana | `horas_trabalhadas`, `horas_noturnas` e `horas_intra_indenizada` quando a janela bloqueia ou libera minutos. `horas_atraso` e `horas_saida_antecipada` dependem da classificação e dos marcos. HE50, HE50 noturna, banco e DSR podem mudar pela composição diária e semanal. O reflexo exclui a dobra de feriado da base e usa os dias trabalhados da semana. `app/ponto/motor_calculo_v2.py:1655`, `app/ponto/motor_calculo_v2.py:2865`, `app/ponto/motor_calculo_v2.py:2922`, `app/ponto/motor_calculo_v2.py:3624`, `app/ponto/motor_calculo_v2.py:3729`, `app/ponto/motor_calculo_v2.py:3751`, `app/ponto/services/fechamento.py:1211`, `app/ponto/services/fechamento.py:1233` |
+| Fora do efeito direto sobre o par fechado | `inconsistencias` vêm das anomalias produzidas antes da herança e do indicador de mês sem movimento. `turnos_abertos` conta períodos abertos descontadas as sobras vinculadas. Uma mudança nesse contador exige investigar quais abertos entraram na apuração ou passaram pelo filtro. `horas_falta` vem do mapa de ausências, e `minutos_previstos`, `dias_previstos`, `dias_incertos`, `minutos_abonados` e `minutos_realizados` vêm da grade da célula. `app/ponto/motor_calculo_v2.py:2607`, `app/ponto/adaptador_motor.py:60`, `app/ponto/services/fechamento.py:847`, `app/ponto/services/fechamento.py:1132`, `app/ponto/services/fechamento.py:1240`, `app/ponto/services/fechamento.py:1287`, `app/ponto/services/fechamento.py:1302`, `app/ponto/services/fechamento.py:1341` |
+
+No anexo, `hoje` é o valor calculado por cada árvore contra o mesmo `gravado` informado. Para uma chave que desaparece do diff, o `hoje` do lado omitido é igual a `gravado` **se o gravado era o mesmo nas duas passadas**. Com essa leitura, seguem as atribuições que o dado permite. `delta_c4/script.py:57`, `delta_c4/script.py:67`
+
+| Comp. | Empresa | PK | Linhas do delta e atribuição |
+|---|---:|---:|---|
+| 10/2026 | 2 | 297 | `horas_reflexo_dsr` **0,8367 → 0,6529**. O `RELATO` registra os valores exatos no laudo da RAMO2 e a etapa que mediu o efeito da semanal. Dono provável **ESTRUTURA**, RAMO2 semanal. A coincidência de PK e rubrica não atribui as outras linhas desse PK. Hunk `17a55,71` do anexo. `app/docs/RELATO.md:874`, `app/docs/RELATO.md:2812` |
+| 11/2026 | 2 | 922 | `horas_reflexo_dsr` **0 → 5,4463**. O mesmo efeito está documentado na medição da RAMO2 semanal. Dono provável **ESTRUTURA**, RAMO2 semanal. A linha de `turnos_abertos` desse PK exige outra evidência. Hunk `1193,1238c1315,1316` do anexo. `app/docs/RELATO.md:2720`, `app/docs/RELATO.md:2812`, `app/ponto/services/fechamento.py:1241` |
+| 11/2026 | 3 | 82 | `horas_extras_100_feriado`, `horas_extras_100` e `horas_extras` sobem **7,11 h** cada. O histórico identifica a dobra de 20/11 com esse valor na remoção do filtro de borda do feriado. Dono provável **ESTRUTURA**, item (c) da RAMO2, fora da D1 de folga comum. Hunk `1357,1437c1420,1428` do anexo. `app/docs/RELATO.md:21247`, `app/docs/RELATO.md:21257`, `app/docs/RELATO.md:2281`, `app/docs/PROMPTS.md:3401` |
+| 11/2026 | 2 | 215 | `horas_saida_antecipada` **0 → 1,05 h** e `turnos_abertos` **3 → 2**. O histórico liga a saída antecipada de 20/11 e o fechamento do turno à remoção do filtro de borda. Dono provável **ESTRUTURA**, item (c) da RAMO2. Hunk `930,1118c1247,1263` do anexo. `app/docs/RELATO.md:21247`, `app/docs/RELATO.md:21257`, `app/docs/RELATO.md:2281` |
+| 11/2026 | 2 | 174 | `horas_extras_100_feriado`, `horas_extras_100` e `horas_extras` caem **7,72 → 6,67 h**. São compatíveis com perda de dobra. O dia, o vão e o nexo com a D1 ficam `[nao verificado]`. Hunk `930,1118c1247,1263` do anexo. `app/ponto/services/fechamento.py:1199`, `delta_c4/script.py:57` |
+
+**Demais linhas de `inconsistencias` e `turnos_abertos`.** As linhas de `inconsistencias` pertencem à apuração de anomalias ou movimento, fora da guarda D1. Para `turnos_abertos`, a **RAZAO-DA-SOBRA** é candidata **ESTRUTURA** quando muda o filtro que publica o aberto. Uma mudança no pareamento ou na atribuição da batida também tem caminho próprio, com **DIA-DA-BATIDA-JUIZ-UNICO** como candidata estrutural. O dono L-099 por PK permanece `[nao verificado]`: o juiz precisa do dia, da batida fora do turno ou ímpar, do vínculo, da folga definida e de Cadastro × Realidade. Esses insumos também podem levar a **BATIDA** ou **CADASTRO**. `delta_c4/delta.txt:3`, `delta_c4/delta.txt:16`, `app/docs/CORTES.md:659`, `app/docs/RELATO.md:143`, `app/ponto/juiz_dia_aberto.py:12`, `app/ponto/management/commands/e6_oraculo.py:98`, `app/ponto/management/commands/e6_oraculo.py:182`
+
+A saída `CASO` dá a população atingida pelo ramo. O PRONTO ainda exige a diferença de rubricas por PK sob os mesmos insumos e relógio, com a mudança isolada. Os números mensais do anexo e as medições históricas identificam as pistas acima. O delta isolado da D1 permanece `[nao verificado]`. `app/docs/PROMPTS.md:3579`, `app/docs/RELATO.md:424`, `delta_c4/script.py:31`, `delta_c4/script.py:57`
 
 ## 06/12 13:59 · sessao 5ccf40ef6cb0 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
 
@@ -922,11 +1100,4 @@ for emissor, contagem in sorted(contagens.items()):
 print("trilhas_excluidas", dict(sorted(exclusoes.items())), file=sys.stderr)
 ```
 
-## 06/12 12:59 · sessao ceb51f914cf0 · - · - · origem=Ronald (tmux)
-
-- A falha está no ato composto. `_curar` usa `escala_vigente` sobre a data da virada e exige início e âncora iguais para declarar `NO_OP`. O carregador consulta a geradora nomeada na célula, e a juíza devolve `None` se essa vigência terminou antes da virada. A linha reentra no executor mesmo quando o juiz de cadastro devolve `acao='no_op'`. [censo_fase_12x36.py](/home/ronald/codex_ws/50ee59a6c44a941dc9e0d4912aa0c66721ae4539/app/ponto/management/commands/censo_fase_12x36.py:417), [servico_jornada.py](/home/ronald/codex_ws/50ee59a6c44a941dc9e0d4912aa0c66721ae4539/app/escala/servico_jornada.py:46), [alimentacao.py](/home/ronald/codex_ws/50ee59a6c44a941dc9e0d4912aa0c66721ae4539/app/escala/alimentacao.py:281), [vinculo.py](/home/ronald/codex_ws/50ee59a6c44a941dc9e0d4912aa0c66721ae4539/app/colaboradores/services/vinculo.py:119).
-- A exceção de reescrita passada é engolida dentro do `atomic` externo. A guarda do futuro deixa a falha subir no mesmo `atomic`. Nos REDs, a falha técnica precisa aparecer na saída e preservar o estado inicial da unidade em falha. A primeira reaplicação que completa o ato é uma aplicação efetiva, e a próxima passagem da mesma linha é `NO_OP`. O aval exige cadastro, regeneração e rejulgamento, e o selo anterior só prova a repetição quando a célula já nomeia o vínculo correto. [vinculo.py](/home/ronald/codex_ws/50ee59a6c44a941dc9e0d4912aa0c66721ae4539/app/colaboradores/services/vinculo.py:170), [vinculo.py](/home/ronald/codex_ws/50ee59a6c44a941dc9e0d4912aa0c66721ae4539/app/colaboradores/services/vinculo.py:318), [PROMPTS.md](/home/ronald/codex_ws/50ee59a6c44a941dc9e0d4912aa0c66721ae4539/app/docs/PROMPTS.md:265), [test_cura_de_fase_virada_data.py](/home/ronald/codex_ws/50ee59a6c44a941dc9e0d4912aa0c66721ae4539/app/escala/tests/test_cura_de_fase_virada_data.py:121).
-- O censo de 16 chamadas diretas à regeneração e das quatro entradas do executor foi enviado à raiz com nomes e sítios. A leitura de fase tem dois consumidores imediatos do `None`: a montagem omite o dia, podendo omitir a linha inteira, e o executor da cura volta à porta. A geração diária também pula `None` e não resolve o defeito por varredura. [censo_fase_12x36.py](/home/ronald/codex_ws/50ee59a6c44a941dc9e0d4912aa0c66721ae4539/app/ponto/management/commands/censo_fase_12x36.py:157), [censo_fase_12x36.py](/home/ronald/codex_ws/50ee59a6c44a941dc9e0d4912aa0c66721ae4539/app/ponto/management/commands/censo_fase_12x36.py:417), [gerar_celulas.py](/home/ronald/codex_ws/50ee59a6c44a941dc9e0d4912aa0c66721ae4539/app/ponto/management/commands/gerar_celulas.py:319).
-- A auditoria exige distinguir a trilha de banco do arquivo externo de reversão, escrito antes da tentativa. A guarda de lavra é um caso legal separado da exceção técnica, com prova histórica de células barradas pela porta ordinária e corrigidas pela porta própria. [censo_fase_12x36.py](/home/ronald/codex_ws/50ee59a6c44a941dc9e0d4912aa0c66721ae4539/app/ponto/management/commands/censo_fase_12x36.py:380), [RELATO-ARQUIVO.md](/home/ronald/codex_ws/50ee59a6c44a941dc9e0d4912aa0c66721ae4539/app/docs/RELATO-ARQUIVO.md:20776).
-
-_10934 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10935 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
