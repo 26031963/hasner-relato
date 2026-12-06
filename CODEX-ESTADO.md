@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 19:51** · publicado em **06/12/2026 19:50** (UTC-3)
+> Ultima resposta processada: **06/12/2026 19:56** · publicado em **06/12/2026 19:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 19:56 · sessao 32997030eb9f · - · - · origem=Ronald (tmux)
+
+A seção 5 da c4 e o `r.md` com as regras novas não apareceram na cópia nem no envelope fornecido. O anexo c5 depende da seção 5 para `arquivos()`, `predicado()`, `autoridades()` e `classe()`. Os três hashes permanecem [nao verificado]. `p0_c5.md:15`, `p0_c5.md:103`, `app/docs/RELATO.md:651`, `bin/codex_pergunta.sh:880`
+
+Os recortes disponíveis percorrem 799 Python pelo instrumento de turno e 791 pelo gerador do diagrama. O recorte da c5 informa 796. A contagem independente de 284 HTML e 15 JS coincide com o anexo. `app/core/medida_turno_do_par.py:231`, `app/core/management/commands/gerar_diagrama.py:43`, `app/core/management/commands/gerar_diagrama.py:435`, `p0_c5.md:15`, `p0_c5.md:47`
+
+O saldo utilizável segue sendo o publicado na c5. São 1.983 candidatos prioritários em 313 arquivos e 816 nos demais módulos em 120 arquivos. O total aritmético fecha 4.344 com 2.799 sem classe. Uma prova nominal por arquivo exige a base da c4. `p0_c5.md:13`, `p0_c5.md:17`, `p0_c5.md:23`, `p0_c5.md:41` [nao verificado]
+
+## 06/12 19:56 · sessao a94f5cf2f25a · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+Entreguei a cura no diff da cópia. **61 testes focados passaram em memória**, incluindo os 26 casos C.1. Os 12 casos novos falharam no HEAD pelo motivo esperado e voltaram a falhar com a regra removida. A conferência mostrou zero alterações em `app/docs/`, no motor e nos arquivos da porta da exportada. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:22) [nao verificado]
+
+Os mutantes exercitados foram:
+
+- Omitir `tipo` na resposta de colisão de cada API e voltar a consultar o template vivo na tipagem retroativa. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:11)
+- Deixar o lote aceitar a discordância entre âncora e slot no corte 21 e retirar a mesma conferência dos escritores de `hora` e `data_hora`. O controle alinhado chamou a porta simulada para novembro e encaminhou à pauta o diff devolvido por ela. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:13)
+- Excluir a marca retratada do histórico de vida, devolver a retratada como órfã na grade e forçar `sem_ancora=True` numa jornada com âncora. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:16)
+- Restaurar a consulta global no fecho por evento e, no controle inverso, impedir o fecho mesmo com `data_turno` declarado. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:18)
+- Fundir duas jornadas observadas no mesmo dia e voltar a contar `n_batidas` pelo recorte do dia do turno, trocando `parou_no_meio` por `quase_nunca_bateu` no caso de borda. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:19)
+
+As descobertas amplas de API e Chamados registraram erros de importação. A suíte com ORM, o teto de 26 consultas e os efeitos em produção ficam **[nao verificado]**. O HEAD permanece no hash de entrada por causa da vedação inicial a commit. A certificação segue com Code e opus. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:31) [nao verificado]
+
+## 06/12 19:54 · sessao 4a6adadcd775 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
+
+Apliquei a c7 e corrigi B1, B2 e B3 na cópia. O relatório reúne as asserções do RED, os resultados por módulo, o censo de leitores e a linha LEI-AKITA. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md) [nao verificado]
+
+- **B1.** O lastro lê a lâmpada da ponta na ata. O mutante que voltou a tratar a ausência do marcador como luz acesa falhou com `True is not False`. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:26)
+- **B2.** Chamado e projeção dão a mesma resposta para o marco sem par, e o classificador aplica o veto da competência entregue. Falharam os três mutantes que retiraram a leitura do marcador da ata, omitiram o chamado na rejunção ou removeram o veto. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:27)
+- **B3.** Com impressão igual e `forcar=False`, o cartório preservou a ata inteira e registrou `carimbadas=0`. Remover a guarda fez a ata perder `batida_sem_par` novamente. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:20)
+
+Os seis módulos prioritários passaram, com **87 testes**. Nove módulos adjacentes tiveram erros de importação. ORM e produção ficam [nao verificado]. [Rodadas locais](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:42) [nao verificado]
+
+O HEAD ficou em `e0455b932`. Os commits c8a e c8b ficaram pendentes pela proibição de `git commit` no brief. A certificação cabe ao Code e ao opus verificador. [Base e estado da cópia](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:4)
 
 ## 06/12 19:51 · sessao 990c1edb3656 · ORACULO-E6-43-DEFEITOS · verificador · origem=Code
 
@@ -447,34 +481,4 @@ Hash do commit da cópia e nova execução em produção [nao verificado]. [nao 
 
 5. **O piso permanece uma segunda conta e a janela do ato continua aberta.** Para E 07:00:59 e S 17:00:00 sem pausa, o E6 retorna 599,0167 min e o realizado retorna 600 pelo minuto de relógio. No caminho novo, `self.agora` também fica de fora do carregamento do juiz, embora exista o parâmetro `ate`. Uma consulta às 12:00 pode usar a S das 17:00 já presente na cópia. A falha de corte existia no cru e passa ao caminho julgado. `CLAUDE.md:14` · `app/ponto/calculador/nucleo.py:124` (diff) · `app/ponto/turnos.py:588` · `app/ponto/turnos.py:723` · `app/ponto/management/commands/e6_oraculo.py:149` · `app/ponto/management/commands/e6_oraculo.py:156` · `app/ponto/turnos.py:1862` · `app/ponto/turnos.py:3048`
 
-## 06/12 19:25 · sessao f109935f3e97 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
-
-A reserva CSF agora consulta a lavra deste julgamento pelo mesmo leitor usado na execução. O chamado que lavra `furo` fica em `_protestam`, segue pela ATELA e o lote termina. No caso inverso, a lavra aplicável de `cobranca_indevida` mantém o chamado em `_csf`. [cartorio.py](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-191049/app/ponto/services/cartorio.py:1718) · [Teste do lote](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-191049/app/ponto/tests/test_atela_pergunta_sem_par_lote.py:29) [nao verificado]
-
-**RED-CERTO.** A recomposição falhou em `self.assertNotIn(resultado.ch.pk, csf)` com `AssertionError: 34 unexpectedly found in [34]`. A cura deu `Ran 1 test · OK`. O mutante que restaurou a condição com `cel.veredito` anterior falhou na mesma asserção. [r.md — RED e mutante](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-191049/app/r.md:17)
-
-**Recorte local.** 271 testes passaram em 22 módulos. Um módulo teve quatro erros no `setUp` por falta de `django.db`. Os módulos ORM ficaram fora da execução pelo limite de banco do brief. O relatório inclui o resultado por módulo, o censo de leitores e a linha `LEI-AKITA`. [r.md — resultados](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-191049/app/r.md:29) [nao verificado]
-
-Normalizei o caminho absoluto do teste no patch para esta cópia. c7a e c7b ficaram no diff, com o HEAD original, conforme a proibição de commits do brief. [r.md — recomposição](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-191049/app/r.md:9) [nao verificado]
-
-## 06/12 19:23 · sessao 9cbca7ded994 · - · - · origem=Ronald (tmux)
-
-Triagem nominal enviada ao agente principal. Apliquei o predicado a 76 candidatos únicos nos três arquivos pedidos e classifiquei 25 como a, 29 como b e 22 como c. Também classifiquei os seis candidatos de `folha/models.py`, quatro b e dois c. `app/folha/export.py:23`, `app/folha/porta_export.py:26`, `app/folha/services/rescisao.py:19`, `app/folha/models.py:70`
-
-O censo AST com aliases e a busca HTML/JS localizaram leitores adicionais de K1, K4/K7, K6, K12, K18, C20, NF4 e NK1. A equivalência semântica fora dos recortes segue [nao verificado]. `app/core/management/commands/gerar_diagrama.py:475`, `app/folha/views.py:213`, `app/ponto/services/fechamento.py:1775`, `app/chamados/services/tarefa_do_dia.py:618`, `app/templates/folha/historico_exportacoes.html:25`, `app/folha/porta_export.py:1445`, `app/chamados/services/tarefa_do_dia.py:597`, `app/folha/retidos_pdf.py:90`, `app/templates/ponto/_fech_linha.html:29`
-
-O consolidado dos anexos soma **200 perguntas, 169 com dinheiro e 31 sem caminho no fluxo examinado**. As três novas da c3 acrescem três caminhos de dinheiro às 166 marcações positivas da base corrigida. `app/folha/export.py:400`, `app/folha/export.py:478`, `app/ponto/motor_calculo_v2.py:1089`
-
-## 06/12 19:23 · sessao 76c728bdf827 · - · - · origem=Ronald (tmux)
-
-Triagem manual de `DiaPago` concluída na cópia. O predicado c4 selecionou **16 funções** entre 18 definições. A classificação fechou em **8 a + 6 b + 2 c = 16**. [dia_pago.py](/home/ronald/codex_ws/20c8006b79a40e2dcf67c6d7ef1cd471deca3b2c/app/ponto/services/dia_pago.py:50)
-
-- **a — 8:** `_dia_de` (`:109`), `lavrar` (`:160`), `retratar_exportada` (`:440`), `soma_da_competencia` (`:583`), `apurar_furo_da_exportada` (`:631`), `competencias_do_intervalo` (`:748`), `pago_do_dia` (`:913`) e `rubricas_do_dia` (`:947`). Cobrem perguntas já inventariadas em B10, F5, K16, K18 e TT5.
-- **b — 6 funções, 5 perguntas:** procedência exigida para lavrar (`:50`), dobra da folga-feriado após abatimento (`:139`), abono residual e realizado limitado na grade financeira (`:399`), contagem de dias abonados (`:726`) e total lavrado de um intervalo com distinção entre falta de apuração e falta de lavratura (`:768`, `:798`).
-- **c — 2:** `_linha` inicializa o mapa de acumulação (`:191`) e `linhas_do_periodo` consulta e indexa os registros por data (`:879`).
-
-A soma das marcações da c3 fecha em **200 perguntas, 169 com caminho para dinheiro e 31 sem caminho no fluxo examinado**. As duas partições do próprio anexo confirmam o total. O agregado histórico permanece **[nao verificado]** fora do texto fornecido.
-
-Para B06, o filtro AST literal confirmou **44 sítios em 34 arquivos**. A oitava coordenada que apareceu no grupo de sete na c3 é `app/core/services/painel_op.py:76`, fora do filtro literal. O sítio aplicável está em `app/core/services/painel_op.py:93`.
-
-_11025 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11028 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
