@@ -1,7 +1,147 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 13:10** · publicado em **06/12/2026 13:10** (UTC-3)
+> Ultima resposta processada: **06/12/2026 13:24** · publicado em **06/12/2026 13:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 13:24 · sessao 6373ae987ebf · FERIADO-L097-HERANCA-D1 · leitura · origem=Code
+
+RESUMO: achado | proximo: medir 10 e 11/2026 na sombra antes do pouso | onde: app/docs/PROMPTS.md:3579
+leis lidas: LEI-AKITA 2, 8 e 9 (`CLAUDE.md:14–16`, `:29–32`), DINHEIRO 1–3 (`.claude/skills/dinheiro-e-exportacao/SKILL.md:15–44`), L-085, L-086, L-092, L-097, L-110 e L-113 (`app/docs/LEIS.md:115–118`, `:125`, `:136`, `:155–156`), GUARDA_COMPETENCIA (`app/ponto/services/fechamento.py:38–51`), CINCO item 1 e aval HERANCA-PELO-CINCO-0612-1315 (`app/docs/PROMPTS.md:3462`, `:3579`), RAMO2-LEI-A (`app/docs/CORTES.md:657`).
+
+```python
+import logging
+from decimal import Decimal
+
+from django.conf import settings
+from django.db import connection, transaction
+from django.utils import timezone
+
+from colaboradores.models import Empresa
+from folha.export import competencia_entregue
+from ponto.management.commands.recalcular_fechamento import RUBRICAS
+from ponto.models import FechamentoMensal
+from ponto.services.fechamento import recalcular_fechamento_mes, universo_da_competencia
+
+ano = 2026
+rubrica_feriado = "horas_extras_100_feriado"
+rubricas = (rubrica_feriado, *(r for r in RUBRICAS if r != rubrica_feriado))
+ausente = "AUSENTE"
+pares_medidos = total_linhas = 0
+exportadas_ignoradas = []
+nivel_log = logging.root.manager.disable
+
+with transaction.atomic():
+    try:
+        if not getattr(settings, "HASNER_SOMBRA", False) or connection.schema_name != "juliani":
+            raise SystemExit("FIM_SONDA status=erro motivo=ambiente_fora_da_sombra_juliani")
+
+        logging.disable(logging.CRITICAL)
+        with connection.cursor() as cursor:
+            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+
+        agora = timezone.now()
+        empresas = list(Empresa.objects.order_by("pk").values_list("pk", flat=True))
+
+        for mes in (10, 11):
+            competencia = f"{mes:02d}/{ano}"
+            for empresa_id in empresas:
+                if competencia_entregue(empresa_id, mes, ano):
+                    exportadas_ignoradas.append(f"{competencia}@{empresa_id}")
+                    continue
+
+                mensais = FechamentoMensal.objects.filter(
+                    mes=mes, ano=ano, colaborador__empresa_id=empresa_id,
+                ).order_by()
+                gravados = {
+                    pk: dict(zip(rubricas, valores))
+                    for pk, *valores in mensais.values_list("colaborador_id", *rubricas)
+                }
+                if not gravados and not universo_da_competencia(mes, ano, empresa_id).exists():
+                    continue
+
+                motor = recalcular_fechamento_mes(
+                    mes, ano, empresa_id,
+                    somente_leitura=True, propagar_falha=True, agora=agora,
+                )
+                pares_medidos += 1
+                contagem = dict.fromkeys(rubricas, 0)
+                for pk in sorted(gravados.keys() | motor.keys()):
+                    linha_gravada = gravados.get(pk)
+                    linha_motor = motor.get(pk)
+                    for rubrica in rubricas:
+                        gravado = ausente if linha_gravada is None else linha_gravada[rubrica]
+                        hoje = ausente if linha_motor is None else linha_motor[rubrica]
+                        if isinstance(gravado, Decimal) and isinstance(hoje, float):
+                            hoje = Decimal(str(hoje))
+                        if gravado == hoje:
+                            continue
+
+                        contagem[rubrica] += 1
+                        total_linhas += 1
+                        print(
+                            f"LINHA comp={competencia} empresa_id={empresa_id} "
+                            f"colaborador_pk={pk} rubrica={rubrica} "
+                            f"gravado={gravado if gravado is not None else 'NULL'} "
+                            f"hoje={hoje if hoje is not None else 'NULL'}"
+                        )
+
+                for rubrica, quantidade in contagem.items():
+                    print(
+                        f"CONTA comp={competencia} empresa_id={empresa_id} "
+                        f"rubrica={rubrica} linhas={quantidade}"
+                    )
+    finally:
+        transaction.set_rollback(True)
+        logging.disable(nivel_log)
+
+print(
+    f"FIM_SONDA status=ok pares_medidos={pares_medidos} linhas={total_linhas} "
+    f"exportadas_ignoradas={','.join(exportadas_ignoradas) or '-'}"
+)
+```
+
+- **Retorno real.** `recalcular_fechamento_mes` preenche `leitura[colab.pk]` e, com `somente_leitura=True`, retorna esse mapa. Na chamada acima, cada valor é um dicionário `{campo: valor}` montado a partir de `CAMPOS`. `RUBRICAS` reutiliza essa lista e retira `mes` e `ano`. `app/ponto/services/fechamento.py:1351–1357`, `:1554–1557`, `:2056–2060`; `app/ponto/management/commands/recalcular_fechamento.py:32–54`.
+- **Escopo e contagem.** A sonda consulta `competencia_entregue` antes de carregar o gravado ou chamar o motor. Para cada empresa e competência elegível, compara a união dos PKs do gravado e do retorno do motor, que usa `universo_da_competencia` e a janela da empresa. `AUSENTE` indica falta da linha no respectivo lado. `NULL` indica campo nulo numa linha existente. Cada `CONTA` soma as `LINHA` da mesma empresa, competência e rubrica, inclusive quando a contagem é zero. A 09 fica fora do laço. `app/folha/export.py:661–699`; `app/ponto/services/fechamento.py:38–51`, `:550–565`, `:716–723`, `:824–831`, `:1328–1339`; `app/ponto/models.py:484–488`.
+- **Atribuição à regra.** Com o gravado e o motor de hoje, a sonda entrega o diff total. O motor publica o dia herdado por par no resultado intermediário, e o retorno do recálculo contém os valores mensais. Mesmo quando o motor encontra o caso D/D+1, a ocorrência por si só não demonstra a causa do delta mensal. Isolar esse efeito exigiria duas apurações dos mesmos insumos, com a regra como única diferença. A atribuição dos deltas desta frota fica [nao verificado]. `app/ponto/motor_calculo_v2.py:2660–2691`, `:2738–2745`, `:3011–3015`; `app/ponto/services/fechamento.py:2056–2060`; `app/ponto/services/diff_frota.py:7–12`.
+- **Envelope.** A chamada prevista é `bin/sonda_leitura.sh --sombra <arquivo.py>`, com `SONDA_ARVORE=<cópia>/app` para selecionar esta árvore. O envelope usa o schema `juliani`, monta a árvore em leitura e tem escritas próprias de credencial, temporário e trilha. As leituras e comparações do Python ficam na transação, e `FIM_SONDA status=ok` sai depois do rollback. Execução na sombra, PKs, valores e contagens reais [nao verificado]. `bin/sonda_leitura.sh:84–95`, `:115–143`, `:216–240`, `:245–250`; `app/chamados/management/commands/medir_ramo_slot_celula.py:264–268`.
+
+## 06/12 13:19 · sessao 754deb9d6991 · REMEDE-R1-0612 · leitura · origem=Code
+
+RESUMO: achado | proximo: medir 11 e 12 na sombra já carimbada e registrar a diferença entre a data citada no R1 e a data usada pelo placar | onde: app/docs/RELATO.md:1244  
+leis lidas: LEI-AKITA 2, 8 e 9 (CLAUDE.md:14–16,29–32), L-099, L-114 e L-123 (app/docs/LEIS.md:122,154,144).
+
+### 1. Método do aval
+
+O aval de 06/12 repete o método de 24/11 **uma execução real do `e6_oraculo` por competência**, com tabela e CSV do mesmo julgamento. ESTRUTURA + CADASTRO + BATIDA somam o total de divergências. O aval original pediu as comps 10 e 11. O novo pede 11 e 12 parcial. `aval_remede_r1_0612_1320.txt:1`, `app/docs/PROMPTS.md:2874`, `app/core/placar_estrutural.py:133`.
+
+Os dois anexos cumprem o método. Cada um chama `call_command('e6_oraculo', ...)` uma vez e agrupa o CSV pela coluna `dono_da_divergencia` já preenchida pelo comando. A sonda lê o julgamento sem criar leitor próprio de dia, hora ou dono. A lista de ESTRUTURA traz os dias, e a atribuição de cada dia à obra dona fica para a leitura posterior, como no precedente de 04/12. `script_c11.py:8–26`, `script_c12.py:8–26`, `app/ponto/management/commands/e6_oraculo.py:378–404,425–451`, `app/docs/RELATO.md:1235,1244`.
+
+### 2. Competência parcial
+
+O comando aceita `mes=12, ano=2026` em curso. Para empresas com corte 21, a janela nominal é **21/11 a 20/12**. Em 06/12 o E6 pode comparar **de 21/11 até 06/12 inclusive**, pois chama o espelho no modo cujo teto é `hoje`. O laço percorre até o fim nominal, mas as **14 datas futuras**, de 07/12 a 20/12 nesse corte, só entram em `dia_sem_linha_no_espelho`. **Zero divergências por dia futuro.** O corte efetivo por empresa e a presença de fechamentos da comp 12 na sombra estão [nao verificado]. `app/ponto/janelas.py:22–33,48–69`, `app/ponto/management/commands/e6_oraculo.py:276–280,296–338`, `app/ponto/services/espelho.py:1237–1238,1272–1279,1300–1305`.
+
+A janela parcial permite o PRONTO. Os totais de 06/12 e a lista de dias ESTRUTURA com obra dona estão [nao verificado]. `aval_remede_r1_0612_1320.txt:1`, `app/ponto/management/commands/e6_oraculo.py:425–451`.
+
+### 3. Envelope e portão
+
+O envelope chama `sonda_leitura.sh --sombra`. A rota usa `sombra_db/sombra` com a role `leitor`, e os anexos marcam rollback no `finally`. A preparação sobe ou ajusta o Postgres de ensaio, sem restaurar o dump ou acessar o banco de prod. Credencial, grants, trilha e CSV temporário ficam fora do rollback. `envelope.sh:3–4`, `script_c11.py:6–12`, `script_c12.py:6–12`, `bin/sonda_leitura.sh:38–45,93–108,115–164,235–251`, `bin/sombra_db.sh:86–109`.
+
+A sonda não toma a trava da sombra. O portão do deploy chama `sombra.sh --conferir`, que lê **`.sombra_stamp`**, exige dia atual e status `OK` e consulta `juliani.django_migrations` na sombra. `logs/fim/sombra.sh.-.<dia>` segue o formato do carimbo do cron. O estado do carimbo de hoje e da fila de pousos está [nao verificado]. O envelope imprime o retorno da sonda em `rc_sombra`, mas seu próprio retorno é o do `echo`. `bin/deploy.sh:132–149`, `bin/sombra.sh:81–83,542–565,568–595`, `bin/cron_run.sh:15–25`, `envelope.sh:4`.
+
+### 4. Referência de 24/11
+
+| Competência | Total | ESTRUTURA | CADASTRO | BATIDA | Fonte |
+|---|---:|---:|---:|---:|---|
+| 10/2026 | 318 | 26 | 75 | 217 | `app/docs/BACKLOG.md:835` |
+| 11/2026 | 391 | 37 | 79 | 275 | `app/docs/BACKLOG.md:835` |
+
+A comparação direta com a rodada do aval é a da comp 11. Para 12/2026 em 24/11, a referência está [nao verificado]. `app/docs/BACKLOG.md:835`, `aval_remede_r1_0612_1320.txt:1`.
+
+### 5. Placar e registro do achado
+
+A frase **“termometro em dia”** sai de `veredito()` e é publicada no `ESTADO.md` por `bin/gerar_estado.py`. As ocorrências históricas no RELATO arquivado citam 09/10. O texto e a prova do R1 na cópia citam **24/11/2026**, 12 dias antes do aval. Já o campo `medido em` usa a maior data encontrada no nome dos arquivos da fonte declarada. O RELATO registra uma medição de **04/12/2026** nessa fonte, dois dias antes do aval. `app/core/placar_estrutural.py:126–135,682–697`, `bin/gerar_estado.py:32–58,79–85,106–121,419–422`, `app/docs/RELATO-ARQUIVO.md:41090–41092`, `app/docs/RELATO.md:1244`.
+
+Com `medido em 24/11`, o código daria **AMARELO**, pois vence a partir de sete dias. O achado comprovado é que o texto do R1 ainda cita 24/11 enquanto o RELATO registra 04/12 na fonte usada para a data. A saída publicada em 06/12 está [nao verificado]. O registro cabe no **RELATO de 06/12**, junto ao resultado do REMEDE-R1-0612, seguindo o precedente de `app/docs/RELATO.md:1244`. `app/core/placar_estrutural.py:64,133–135,660–697`, `app/docs/RELATO.md:401–402,1244`.
 
 ## 06/12 13:10 · sessao 8d8f739b6e94 · CURA-DE-FASE-NO-OP-APOS-FALHA · construtor · origem=Code
 
@@ -557,22 +697,4 @@ Os quatro mutantes em memória falharam por asserção. Nenhum arquivo de teste 
 
 ORM, suíte integral e certificação Code/opus [nao verificado]. [nao verificado]
 
-## 06/12 12:40 · sessao 24f84ffd0071 · - · - · origem=Ronald (tmux)
-
-Recompus os três arquivos atribuídos.
-
-- `core/tests/smoke_feriado_chromium.js:38-126,129-218` combina a identificação do documento recarregado da E4B com o encerramento único e o tratamento de erros do main. A decisão de sucesso ocorre após a leitura do lote inteiro. A simulação em V8 reproduziu os sete cenários E4B. Remover o tratamento do auxiliar cancelado devolveu a foto antiga. Reavaliar a cada quadro suprimiu um erro CDP recebido no mesmo lote. Execução via Node [nao verificado]. Leitores em `core/tests/test_smoke_chromium_interceptacao.py:135-179`, `core/tests/test_smoke_feriado_encerramento.py:80-100`, `core/tests/test_smoke_clique_feriado_vira_trabalho.py:561-575` e `core/tests/test_smoke_clique_rescisao.py:133`.
-- `core/tests/test_medida_turno_do_par.py:355,455,467` preserva o registro do main e acrescenta `impedimento_csf`. Os 43 testes passaram em memória pelo procedimento de `core/tests/test_medida_turno_do_par.py:39-94`. Retirar apenas a entrada de `impedimento_csf` produziu RED na comparação de `core/tests/test_medida_turno_do_par.py:653`.
-- `escala/services/cadastro_tipo.py:342-355` combina a ordem de trava da E4B com a invalidação mensal da frota do main. A prova em memória observou a ordem `(2, 4), (2, 8), (3, 1)`. Retirar `order_by` devolveu a ordem de entrada. Leitores em `escala/views_wizard.py:108`, `ponto/tests/test_cadastro_futuro_c3.py:50`, `ponto/tests/test_e4b_c5_sem_banco.py:998-1002` e `ponto/tests/test_razao_sobra_c15n_sem_banco.py:320,371-381`.
-
-A simulação de encerramento do main omite a sessão e os eventos que identificam o documento recarregado. A simulação de frota do main devolve uma lista no ponto em que a consulta real aplica `order_by`. São incompatibilidades nos testes fora dos sete arquivos autorizados. `core/tests/test_smoke_feriado_encerramento.py:29-37,50-57`, `ponto/tests/test_razao_sobra_c15n_sem_banco.py:338-340`.
-
-## 06/12 12:39 · sessao 49743e0930df · - · - · origem=Ronald (tmux)
-
-Recompus os dois testes OS6. Lastro localiza a lavra pela chamada AST e combina os dados de CSF da E4B com `incluir_razoes` do main. Saída incorpora os dublês de CSF e a extração do reconciliador, preservando a razão da sobra e o agendamento mensal da batida. [test_os6_lastro_sem_banco.py:23] [test_os6_turno_aberto_saida.py:289] [test_os6_turno_aberto_saida.py:341] [test_os6_turno_aberto_saida.py:393] [nao verificado]
-
-Os 11 testes OS6 passaram em `unittest` sem banco. No mutante em memória, suprimir a escrita de `chamados_acusadores` produziu a falha esperada pela ausência dos IDs 41 e 42. [ponto/services/cartorio.py:2013] [test_os6_lastro_sem_banco.py:46] [nao verificado]
-
-A rodada final dos vizinhos passou em RAZAO-DA-SOBRA fechamento, OS6 fio e botão e E4B conversa C12e. O C5 registrou 5 falhas e 24 erros nos dublês de frota, `Counter` e `ContextVar`. O arquivo fica fora dos sete autorizados. [ponto/tests/test_razao_sobra_fechamento.py:115] [folha/tests/test_os6_fio_unico_sem_banco.py:193] [folha/tests/test_os6_botao_do_dia.py:111] [ponto/tests/test_e4b_c12e_conversa_sem_banco.py:20] [ponto/tests/test_e4b_c5_sem_banco.py:1205] [ponto/tests/test_e4b_c5_sem_banco.py:1234] [ponto/tests/test_e4b_c5_sem_banco.py:1487] [nao verificado]
-
-_10924 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10926 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
