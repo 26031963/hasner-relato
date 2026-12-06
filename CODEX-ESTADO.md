@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 14:05** · publicado em **06/12/2026 14:12** (UTC-3)
+> Ultima resposta processada: **06/12/2026 14:14** · publicado em **06/12/2026 14:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 14:14 · sessao fe0fff5f9c52 · CURA-DE-FASE-NO-OP-APOS-FALHA · leitura · origem=Code
+
+RESUMO: achado | bloqueia 0 | proximo: levar a fatia 1 ao opus final NOVO e exigir APROVA posterior ao aval antes do pouso | onde: app/docs/PROMPTS.md:3581, app/docs/RELATO.md:9  
+leis lidas: L-001 (`app/docs/LEIS.md:59`), L-004 (`:62`), L-007 (`:65`), L-092 (`:125`), L-120 (`:141`), L-123 (`:144`), L-113 (`:155`).
+
+**1. Escopo do diff.** Sim. O anexo tem três arquivos, com esta numeração no lado novo do patch:
+
+- `app/colaboradores/services/vinculo.py:172–179, 321–335` — documenta o `atomic` e remove o `except` que engolia a falha da regeneração. O `@transaction.atomic` já existe na cópia em `app/colaboradores/services/vinculo.py:170`.
+- `app/escala/tests/test_cura_de_fase_virada_data.py:155–217` e `app/ponto/tests/test_cadastro_futuro_c3.py:129–169` — cobrem falha antes e depois da reescrita, rollback, retomada e `NO_OP` após a cura.
+- `app/escala/signals.py` fica fora do patch. Os dois tratamentos de exceção da fatia 2 estão em `app/escala/signals.py:69–77, 123–129`.
+
+**2. Algo fora do aval?** Não no diff fornecido. A chamada da regeneração mantém o alvo, o intervalo, os argumentos e `_barrados`. A guarda da exportada segue na porta de célula. O recálculo e o juiz existentes continuam no caminho já chamado. O efeito novo é sair do `atomic` com a exceção e desfazer o segmento. O diff não altera regra de negócio, exportada, cálculo de dinheiro ou `motor_calculo_v2.py`, nem cria juiz. `app/colaboradores/services/vinculo.py:321–335` (anexo), `app/colaboradores/services/vinculo.py:338–351` (cópia), `app/ponto/portas/celula.py:309–313, 417–426, 480–524`.
+
+**3. RELATO contra o aval.** A decisão coincide: escritor único, pouso só da porta de vínculo com opus final novo que aprove depois do aval, e signal na fatia 2 depois do pouso da E4B. **Há omissão literal:** a linha do RELATO deixa de fora `falha nunca muda` e `outbox da E4B ou recusa com motivo, o Code decide lendo o vivo`. As referências ao signal aparecem na descrição anterior, na linha 11. `app/docs/RELATO.md:9–11`, `app/docs/PROMPTS.md:3581`.
+
+**4. Chamadores.** O censo encontrou quatro chamadas diretas no código de aplicação. A mudança vale quando a chamada de regeneração lança uma exceção que antes era capturada e o restante do ato podia devolver sucesso. O ramo inclui `data_inicio == hoje`. `app/colaboradores/services/vinculo.py:323–335, 390` (cópia), `app/colaboradores/services/vinculo.py:324–332` (anexo).
+
+| Chamador direto | O que acontece com a exceção |
+|---|---|
+| `vincular_escala` | Trata as classes reconhecidas como recusa de negócio e apresenta a mensagem. Relança falha técnica como o `RuntimeError` do anexo, que chega a HTTP 500. `app/colaboradores/views.py:449, 457–472`, `app/core/erros.py:40–55, 71–75`. |
+| `trocar_escala_porta` | Propaga para o chat. `_aplicar_troca` trata `ValueError` como `intake_recusado`. `RuntimeError` sobe até HTTP 500 no “sim” do chat. `app/colaboradores/services/troca_pelo_chat.py:64–75`, `app/core/views_ia.py:167–168, 883–893, 1019–1027`. |
+| `realocar_vinculo_para_destino` | O `try` cobre só o juiz. A exceção do executor sobe até HTTP 500 nas três entradas: realocação da lista, aplicação de proposta e ação `realocar_regua` no chamado antigo. `app/escala/regua_defesa.py:317–332`, `app/escala/views.py:443–455, 466–475, 505–511`, `app/chamados/views.py:451–454`. |
+| `Command._curar`, no `censo_fase_12x36 --curar` | Trata `Exception`, imprime `RECUSADO` com o motivo e segue o laço. É saída de comando. `app/ponto/management/commands/censo_fase_12x36.py:268, 400–402, 425–433`. |
+
+A cópia conserva o `except` antigo. O RELATO registra `b13b9d188` e prevê o opus final novo depois da inteira. A correspondência do anexo com o intervalo Git informado, o `APROVA` pós-aval, a execução dos testes e os efeitos em produção ficam como `[nao verificado]`. `app/colaboradores/services/vinculo.py:323–335`, `app/docs/RELATO.md:427`.
 
 ## 06/12 14:05 · sessao e4378fbcffb3 · FERIADO-L097-HERANCA-D1 · leitura · origem=Code
 
@@ -946,158 +972,4 @@ O recorte de construção indicado é `app/colaboradores/services/vinculo.py` pa
 
 [truncado em 20000 de 23408 caracteres]
 
-## 06/12 13:00 · sessao 3734360e2e70 · NASCE-EM-ENTREGUE · leitura · origem=Code
-
-RESUMO: achado | proximo: rodar sonda de leitura em juliani | onde: app/docs/BACKLOG.md:2836
-leis lidas: L-050/O44 (`app/docs/LEIS.md:91`, `app/docs/RELATO.md:8953`), L-092 (`app/docs/LEIS.md:125`), L-113 × DINHEIRO 2 (`app/docs/LEIS.md:155–156`), F1C4-3-EMISSORES (`app/docs/PROMPTS.md:1719`), RESPOSTAS-1711-1750 item 1 (`app/docs/PROMPTS.md:2489`, `app/docs/RELATO.md:5942`).
-
-## Mapa curto
-
-A ORDEM-VIVA-0612-1210 manda puxar o bloco estrutural depois das vagas nomeadas, e o RELATO registra o despacho de `vagas_c2`. A puxada específica de NASCE-EM-ENTREGUE em `vagas_c2` está [nao verificado] na árvore consultada. `app/docs/BACKLOG.md:1982` · `app/docs/RELATO.md:406`
-
-A medição anterior encontrou **1.845 de 13.909 perguntas de fato** com o dia em competência entregue **na hora da consulta**. Eram 13.910 trilhas, com uma conversa, zero duplicadas e zero sem objeto. Das 1.845, 1.804 estavam atribuídas a `sistema:processar_cartorio`. O número ao nascer segue [nao verificado]. `app/docs/BACKLOG.md:2836` · `app/docs/RELATO.md:5923`
-
-## Censo de escritores e leitores
-
-| Superfície | Escritores e leitores |
-|---|---|
-| Nascimento e trilha | `abrir` e `abrir_conversa` convergem em `_nascer`. O reuso retorna antes da trilha. O INSERT novo emite `pergunta_emitida` via `registrar_log` → `core.observ.evento`. A tela de auditoria lê `LogAuditoria` e o selo verifica uma trilha para duas chamadas idênticas. `app/chamados/models.py:3273–3325,3509–3532` · `app/core/auditoria.py:17–26` · `app/core/observ.py:94–102,137–152` · `app/core/views.py:709–737` · `app/chamados/tests/test_porta_pergunta_identidade.py:162–176` |
-| Entradas da porta | Quatro chamadas diretas de fato, duas em `disputa_emissao` e duas em `declaracao_texto`. Três de conversa, duas em `disputa_emissao` e uma em `acoes_disputa`. `app/chamados/services/disputa_emissao.py:448,453,851,1385` · `app/chamados/services/declaracao_texto.py:404,702` · `app/chamados/services/acoes_disputa.py:272` |
-| Emissores a montante | Cartório, vigia de hora e consumidor de eventos chegam à fábrica da célula. Há também entradas pelas APIs de batida, triagem e foto retroativa. `reconciliar_chamados` aparece como ator na medida anterior e o comando na revisão consultada é um vigia de leitura. `app/ponto/management/commands/processar_cartorio.py:65` · `app/ponto/services/cartorio.py:1104,2173` · `app/ponto/services/vigia_de_hora.py:183–186` · `app/chamados/reconciliador.py:1545` · `app/chamados/services/fabrica_da_celula.py:288–301` · `app/api/views.py:775` · `app/api/views_core.py:767` · `app/ponto/services/triagem_batida.py:734` · `app/ponto/management/commands/marcar_foto_ausente_retro.py:96` · `app/docs/RELATO.md:5923` · `app/chamados/management/commands/reconciliar_chamados.py:16–29` |
-| Destino e consumo | A fábrica emite a pergunta ou escreve a Pauta DP pela porta de Pautas. `motivos_que_o_evento_deixou` lê o mesmo predicado e a mesma deduplicação. O contador de fio mudo ainda lê os motivos antes do desvio, divergência já registrada. O app e a tarefa do dia leem a vida da pergunta pelo C6. `app/chamados/services/fabrica_da_celula.py:210–245,251–285` · `app/chamados/management/commands/disparar_perguntas_competencia.py:110–119,181–189` · `app/docs/BACKLOG.md:2678` · `app/chamados/services/pergunta_no_app.py:45–79` · `app/chamados/services/tarefa_do_dia.py:671–688` |
-| Exportação e guarda | A exportação web e a regeração usam `ExportacaoDominio.registrar`. A regeração invalida o anterior com trilha, preservando o registro. K6 lê a versão vigente por empresa e competência. A guarda de fechamento exige linha cadastrada e exportação vigente da mesma empresa. `app/folha/views.py:254–270` · `app/folha/management/commands/regerar_txt_dominio.py:121–129` · `app/folha/models.py:143–188` · `app/folha/export.py:661–699` · `app/ponto/services/fechamento.py:1826–1838` |
-
-## Destino e decisão de fila
-
-**DECIDIDO PELA LEI L-050/O44 e F1C4-3-EMISSORES.** `limbo_vai_a_pauta` manda **limbo com motivo e competência entregue** para a **Pauta DP**, com dia e motivo, antes de emitir pergunta ao colaborador. Dia de trabalho confirmado segue podendo perguntar. A L-113 permite que chamado nasça em competência já paga, e RESPOSTAS-1711-1750 põe a inserção da pergunta fora da cerca B2. `app/docs/RELATO.md:8953,5942` · `app/chamados/services/fabrica_da_celula.py:210–231,268–285` · `app/docs/LEIS.md:155`
-
-A **L-092** dá destino à diferença do gravado protegido, com os dois números na Pauta DP. A **L-113 × DINHEIRO 2** limita essa proteção às competências com linha de guarda. Fora dela, vale o recálculo genérico, com preservação do TXT anterior, DIFF antes de ato de frota e aviso ao DP se os números mudarem. A fórmula **“exportada = Pauta DP”** se aplica ao limbo entregue e aos casos expressamente encaminhados, como o sinal C13. `app/docs/LEIS.md:125,155–156` · `app/chamados/services/fabrica_da_celula.py:210–231` · `app/ponto/services/par_relampago_na_lista.py:24–26`
-
-**Perguntas de lei para esta volta: 0.** Pelo aval, `com_guarda + exportada_sem_guarda > 0` põe a investigação em **fila própria, fora da cerca**. A soma mede nascimentos em competência entregue. Para identificar quais eram limbo, seria preciso comprovar `trabalha=None` no ato, valor que a trilha de emissão não carimba. `app/docs/BACKLOG.md:2836` · `app/docs/PROMPTS.md:2489` · `app/chamados/models.py:3524–3528` · `app/chamados/services/fabrica_da_celula.py:223–231`
-
-## Contrato de entrada
-
-- **Fonte** — `LogAuditoria` com `acao='pergunta_emitida'` e `modelo='PerguntaDisputa'`. `criado_em` é o instante e `dia=` da descrição é o dia registrado na emissão. O dia da pergunta pode ser rechaveado depois. A competência é o mês e ano do fim de `janela_atual(dia, empresa)`. `app/core/models.py:295–307` · `app/chamados/models.py:3431–3459,3524–3528` · `app/chamados/services/vigia_fio.py:839–861`
-- **Unidade** — Uma pergunta de fato por `objeto_id`, pela primeira trilha em ordem `(criado_em, pk)`. O emissor é o comando em `ator` ou o grupo `usuarios` quando há autoria humana. A ausência de autoria fica em `sem_atribuicao`. `app/chamados/models.py:2916–2924,3509–3532` · `app/core/observ.py:22–32,112–127`
-- **Universo** — Tenant `juliani`, 30 dias em `[fim − 30 dias, fim)`, por horário da trilha. Para cada tripla `(empresa, mês, ano)`, a sonda escolhe o último TXT com `gerado_em < criado_em`, desempata por maior `pk` e **depois** testa a invalidação. Pelo literal “não invalidada antes”, igualdade em `invalidada_em` entra. Uma versão anterior substituída continua fora. `bin/sombra.sh:502–505` · `app/docs/BACKLOG.md:2836` · `app/folha/models.py:75–102,120–137,192–200` · `app/folha/export.py:669–699`
-- **Exclusões e limites** — Conversas, duplicatas, alvos ausentes e casos sem dia ou identidade recuperável saem em contagens de controle. A trilha é parcial. A sonda usa **empresa e corte do cadastro disponível**, pois a emissão não os fotografa e ambos podem mudar. A classe `com_guarda` cruza a exportação histórica com a **linha da guarda nesta revisão**, que lista 09/2026. Sem TXT vigente no instante, a classe é `aberta`, mesmo quando a chave consta na guarda. `app/chamados/models.py:2916–2924,3524–3531` · `app/core/observ.py:128–152` · `app/colaboradores/views.py:545–549,1389–1390,1462–1484` · `app/ponto/services/par_relampago_na_lista.py:68–77` · `app/ponto/services/fechamento.py:38–52,1826–1838`
-
-## Texto da sonda
-
-Corpo para o Django shell já aberto no schema `juliani` com conexão de leitura. A saída padrão é a matriz CSV por emissor e classe. As exclusões vão para `stderr` em contagens agregadas. Ambos os fluxos omitem nomes, CPF e identificadores individuais. Execução no tenant e resultado histórico [nao verificado]. `bin/sombra.sh:502–505` · `bin/sonda_leitura.sh:223–240` · `app/core/observ.py:112–127`
-
-```python
-import csv
-import re
-import sys
-from bisect import bisect_left
-from collections import Counter, defaultdict
-from datetime import date, timedelta
-from operator import itemgetter
-from types import SimpleNamespace
-
-from django.db import connection
-from django.db.models import OuterRef, Subquery
-from django.utils import timezone
-
-from chamados.models import PerguntaDisputa
-from core.models import LogAuditoria
-from folha.models import ExportacaoDominio
-from ponto.janelas import janela_atual
-from ponto.services.fechamento import GUARDA_COMPETENCIA
-
-if connection.schema_name != "juliani":
-    raise SystemExit("Abra o shell no schema juliani.")
-
-fim = timezone.now()
-inicio = fim - timedelta(days=30)
-origem = LogAuditoria.objects.filter(acao="pergunta_emitida", modelo="PerguntaDisputa")
-janela = origem.filter(criado_em__gte=inicio, criado_em__lt=fim)
-primeiro_log = origem.filter(objeto_id=OuterRef("objeto_id")).order_by("criado_em", "pk")
-logs = janela.annotate(primeiro_pk=Subquery(primeiro_log.values("pk")[:1]))
-perguntas = {
-    pk: (conversa, colab, empresa, corte)
-    for pk, conversa, colab, empresa, corte in PerguntaDisputa.objects.filter(
-        pk__in=janela.order_by().values("objeto_id")
-    ).values_list(
-        "pk", "conversa", "colaborador_id", "colaborador__empresa_id",
-        "colaborador__empresa__dia_inicio_competencia",
-    )
-}
-
-formato = re.compile(r"^HX-LOG-EMISSAO: colab=([0-9]+) motivo=.+? dia=(\d{4}-\d{2}-\d{2}) disputa=")
-comando = re.compile(r"sistema:[a-z][a-z0-9_]*")
-exclusoes = Counter()
-chaves = set()
-nascimentos = []
-linhas = logs.order_by().values_list(
-    "pk", "primeiro_pk", "objeto_id", "criado_em", "descricao", "ator", "usuario_id"
-)
-
-for pk, primeiro_pk, alvo, instante, descricao, ator, usuario in linhas.iterator(chunk_size=2000):
-    if alvo is None:
-        exclusoes["sem_objeto_id"] += 1
-        continue
-    if pk != primeiro_pk:
-        exclusoes["trilha_duplicada"] += 1
-        continue
-    if alvo not in perguntas:
-        exclusoes["alvo_ausente"] += 1
-        continue
-    conversa, colab, empresa, corte = perguntas[alvo]
-    if conversa:
-        exclusoes["conversa"] += 1
-        continue
-    marca = formato.match(descricao)
-    if marca is None:
-        exclusoes["sem_dia_de_emissao"] += 1
-        continue
-    try:
-        dia = date.fromisoformat(marca[2])
-    except ValueError:
-        exclusoes["sem_dia_de_emissao"] += 1
-        continue
-    if colab != int(marca[1]) or empresa is None:
-        exclusoes["sem_empresa_confirmavel"] += 1
-        continue
-
-    fim_comp = janela_atual(dia, SimpleNamespace(dia_inicio_competencia=corte))[1]
-    chave = (empresa, fim_comp.month, fim_comp.year)
-    emissor = "usuarios" if usuario is not None else "sem_atribuicao"
-    if ator:
-        emissor = ator if comando.fullmatch(ator) else "ator_fora_do_formato"
-    chaves.add(chave)
-    nascimentos.append((emissor, chave, instante))
-
-historico = defaultdict(list)
-exportacoes = ExportacaoDominio.objects.filter(
-    empresa_id__in={empresa for empresa, mes, ano in chaves},
-    mes__in={mes for empresa, mes, ano in chaves},
-    ano__in={ano for empresa, mes, ano in chaves},
-    gerado_em__lt=fim,
-).order_by("gerado_em", "pk").values_list(
-    "empresa_id", "mes", "ano", "gerado_em", "invalidada_em",
-)
-for empresa, mes, ano, gerado, invalidada in exportacoes.iterator(chunk_size=2000):
-    if (empresa, mes, ano) in chaves:
-        historico[empresa, mes, ano].append((gerado, invalidada))
-
-classes = ("com_guarda", "exportada_sem_guarda", "aberta")
-contagens = defaultdict(Counter)
-for emissor, chave, instante in nascimentos:
-    versoes = historico[chave]
-    indice = bisect_left(versoes, instante, key=itemgetter(0)) - 1
-    vigente = indice >= 0 and (versoes[indice][1] is None or versoes[indice][1] >= instante)
-    classe = "aberta"
-    if vigente:
-        classe = "com_guarda" if chave[1:] in GUARDA_COMPETENCIA else "exportada_sem_guarda"
-    contagens[emissor][classe] += 1
-
-saida = csv.writer(sys.stdout)
-saida.writerow(("emissor", *classes))
-for emissor, contagem in sorted(contagens.items()):
-    saida.writerow((emissor, *(contagem[classe] for classe in classes)))
-print("trilhas_excluidas", dict(sorted(exclusoes.items())), file=sys.stderr)
-```
-
-_10935 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10936 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
