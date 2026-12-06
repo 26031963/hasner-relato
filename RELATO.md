@@ -700,6 +700,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 20:22 colhido ORACULO-E6-43-DEFEITOS construtor_c3/r.rc (20:14 rc=0): achado, 6 do verif_c2 curados (L-032 na origem turnos.py:629, sem motor_v2 nem :2691), 72 testes, 16 mutantes; commit 6460d5a56 na wt -190242 pela sessao -> volta_c3 + verif_c3 (Codex) lancados. c4 levara lei 1 O-PROJECOES + R1-NOTURNO-DOIS-CASOS.
 - 20:22 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_c2/r.rc (20:18 rc=1): ruff B023 escala/tests/test_dia_batida_c1.py:33 (real) + selo test_alarme_vigia_a_sessao (transitorio: crontab tem a entrada, vivo rc=0) -> construtor_c3 (6 do verif_c2 + B023), wt -185631.
 - 20:22 PUXADA ATELA-PERGUNTA-PROPRIA-SEM-PAR construtor_c9 -> vaga 1 (B1-B4 do verif_c8); PUXADA DIA-DA-BATIDA-JUIZ-UNICO construtor_c3 -> vaga 3. 1o lance dos dois recusado no PRE_CHECK (hash != HEAD da wt; superado ATELA-PERGUNTA-PROPRIA-SEM-PAR construtor_c9/r.rc (20:21 rc=2); superado DIA-DA-BATIDA-JUIZ-UNICO construtor_c3/r.rc (20:21 rc=2)), relancados com o HEAD da wt.
+- 20:25 colhido PIRAMIDE-DOS-JUIZES P0/leitura_c7/r.rc (20:20 rc=124): exec do Codex recusou "Argument list too long" (script da c4 no argv) e a volta estourou o teto; r.md vazio. PUXADA PIRAMIDE P0 leitura_c8 -> vaga leitura (script por stdin, escopo hashes + ponto/ + folha/; resto na c9). Agente ACORDA o2 entregou sem achado novo (aguardava test_disjuntor); ACORDA segue REPROVADA DESENHO, espera Ronald.
+- 20:28 colhido ORACULO-E6-43-DEFEITOS verif_c3/r.rc (20:26 rc=0): bloqueia 5 -- pausa mista (turnos.py:711 descarta toda pre-assinalacao, 570 x 510), alimentacao do teto historico x porta do motor (L-084), PK consumida pela borda posicional contada como sobra (L-099), corte em dois retratos (espelho x E6, C9), contrato L-114. construtor_c4 escrito (5 + lei 1 O-PROJECOES + fatia R1-NOTURNO-DOIS-CASOS; PROIBIDO :2691/motor_v2/folha/export), lanca depois da volta_c3 (wt sob medicao).
+- 20:29 colhido SELO-LE-O-RELATO-ROTACIONADO volta_c2/r.rc (20:27 rc=1): vermelho so em test_alarme_vigia_a_sessao.sh (crontab da volta nao chama o alarme; arvore viva rc 0) = transitorio de base, o mesmo das voltas de hoje. verif_c2 (Codex, diff 38e42712f..dfb44c3ba) + inteira_c2 (pista3, wt -194048) lancados.
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -5648,6 +5651,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**06/12 20:28:09 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:09c470f244 (304 car., na trilha privada)
 
 **06/12 20:22:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f5046a6b19 (380 car., na trilha privada)
 
