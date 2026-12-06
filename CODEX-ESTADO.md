@@ -1,7 +1,70 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 14:54** · publicado em **06/12/2026 14:53** (UTC-3)
+> Ultima resposta processada: **06/12/2026 15:00** · publicado em **06/12/2026 15:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 15:00 · sessao cd5c887da638 · ACORDA-FATIA2-0612 · censo · origem=Code
+
+RESUMO: achado | proximo: registrar o brief vivo e abrir o construtor pelo disjuntor | onde: bin/disjuntor.py:2797  
+leis lidas: L-002, L-007, L-105 e L-117 (`app/docs/LEIS.md:60,65,131,138`), PARADA 5 (`.claude/skills/paradas-e-avais/SKILL.md:35`), CONTRATO-DE-INSTRUMENTO (`app/docs/PISTA.md:174`), COLHEITA-NUM-BASH (`.claude/skills/relato-e-pendentes/SKILL.md:33`), cláusula pétrea (`CLAUDE.md:239`) e aval nominal ACORDA-FATIA2-COLHEITA-ARMA-0612-1445 (`app/docs/PROMPTS.md:3586`).
+
+# CENSO — ACORDA-FATIA2-0612
+
+Conferência estática na cópia fornecida. A confirmação independente do hash pelo Git e a leitura dos `logs/` vivos estão [nao verificado]. O disjuntor exige os rótulos literais `leitores:`, `escritores:` e `DECISOES:` sob o CENSO. A abertura procura `*brief*.md` na pasta da obra ou até um nível abaixo e considera o mtime para identificar o brief vivo. A aceitação do brief na abertura real está [nao verificado]. `bin/disjuntor.py:2657–2682,2697–2773,2797–2821,2944–2961`
+
+## leitores
+
+leitores:
+
+- **`PROXIMO.md`**. `bin/acorda.py` lê o plano e procura o primeiro passo pendente. `bin/rc_sem_colher.py` reutiliza `_plano` e `_passo` para detectar gatilho pendente e lê diretamente o estado terminal, a trava e o mtime. O wrapper `--encadeia` lê o estado no GO e confere o conteúdo exato antes de armar. A sessão lê o plano no mesmo Bash da colheita. `bin/acorda.py:39–98,129–139` `bin/rc_sem_colher.py:229–237,262–274,306–317,431–440` `bin/codex_pergunta.sh:599–611` `.claude/skills/relato-e-pendentes/SKILL.md:28–39`
+- **Marca V6**. `rc_sem_colher.py` lê `colhido` e `superado` no início da linha e cruza obra, caminho relativo do `.rc` e minuto local do mtime. `sem_colher` usa a presença da chave. `sem_proxima` lê o tipo e a hora da marca, com prazo superior a 900 s contado do fim do minuto da colheita. O `vercodex` é consumidor documentado do veredito. Seu executável está [nao verificado]. `bin/rc_sem_colher.py:3–8,143–148,173–186,376–428,723–742`
+- **`.rc` em `logs/`**. O juiz lê conteúdo e mtime pelo mesmo descritor e escolhe o `.rc` elegível mais novo da obra. A ACORDA testa a existência do `r.rc` irmão do lançador e lê o primeiro token do gatilho, aceitando `rc=0` ou `0`. O wrapper testa a presença dos `r.rc` no GO. A `ESPERA_UNICA` do disjuntor observa o ctime para decidir quando consultar de novo o juiz. A sessão lê o resultado no Bash único. `bin/rc_sem_colher.py:199–237,282–303` `bin/acorda.py:73–98` `bin/codex_pergunta.sh:1055–1065` `bin/disjuntor.py:3042–3056` `.claude/skills/relato-e-pendentes/SKILL.md:28–39`
+- **Stop e leitores do RELATO**. `hook_stop_fila1.py` lê o painel e a faixa do censo. Se `ESPERANDO` nomeia um arquivo, confere identidade e avanço do mtime, inclusive se o alvo for um `.rc`. A memória dessa prova é escrita pelo Stop e consultada pelo juiz. A interpretação da V6 fica em `rc_sem_colher.py`. `handoff_sessao.sh` lê o topo e `relato.sh` lê o RELATO para prova e publicação. `bin/hook_stop_fila1.py:488–543,711–733,760–805,912–941` `bin/rc_sem_colher.py:173–186,601` `bin/handoff_sessao.sh:101–110` `bin/relato.sh:69–76,231`
+- **Selos existentes**. `test_acorda.sh` lê o plano e confere que a passagem preserva seu conteúdo. `test_codex_pergunta.sh` inspeciona o plano durante o GO e depois da armação. Os selos do juiz leem o veredito sobre marcas, resultados e travas de fixture. `bin/tests/test_acorda.sh:680–698` `bin/tests/test_codex_pergunta.sh:1165–1204` `bin/tests/test_rc_sem_colher.sh:123–149` `bin/tests/test_rc_sem_colher_trava_vencida.sh:59–77`
+
+## escritores
+
+escritores:
+
+- **`PROXIMO.md`**. `_enc_grava`, de `bin/codex_pergunta.sh --construtor --encadeia`, publica `construindo/codex` no GO e `armada/pista` após rc 0, promoção da resposta e commit aceito. Usa `lanca.lock` e rename. A sessão também escreve o plano por conduta, conforme os registros de renovação da UI-RESCISAO e do terminal da OS6. Há uma ordem histórica para Codex leitura escrever um plano, posteriormente substituída. A execução dessa ordem está [nao verificado]. `bin/codex_pergunta.sh:145–146,587–616,1052–1065,1184–1193` `app/docs/RELATO.md:137,155,205,309,434–440` `app/docs/PROMPTS.md:3290`
+- **Marca V6**. A sessão é a escritora identificada no RELATO. O contrato atribui a ela a chamada da porta de colheita, e o registro da LISTA-LIMPA mostra marcas `superado` publicadas após a gravação dos terminais. O ramo `--encadeia` publica o plano, e o trap do wrapper publica o sidecar de fim. A ACORDA escreve sua trilha de disparos. `app/docs/RELATO.md:432,434–440,457` `bin/codex_pergunta.sh:800–820,1184–1193` `bin/acorda.py:101–105,140–149`
+- **Escritores concorrentes do RELATO**. O disjuntor escreve negativas e `PAREI` do censo pelo escritor da esteira. `disco_estado.py` usa a mesma trava do diretório para o topo. `gerar_cortes.py` e `deploy_agendado.sh` reescrevem o RELATO por inteiro em seus fluxos, fora dessa trava. São pontos de concorrência da publicação da marca. `bin/disjuntor.py:307–353` `app/core/esteira_vigia.py:834–862,865–892` `bin/disco_estado.py:413–453` `bin/gerar_cortes.py:114–136` `bin/deploy_agendado.sh:31–44,77`
+- **`.rc` em `logs/`**. O trap `_saida` do wrapper publica `<resposta>.rc` do construtor iniciado, por rename, com `chamada=… rc=N fim=…`. O `r.rc` que destrava a F1 é atribuído pelo próprio wrapper ao `lanca.sh` da sessão. Os lançadores vivos e os comandos avulsos que escrevem outros `.rc` estão [nao verificado]. O sidecar com `chamada=` no primeiro token e o gatilho `r.rc` têm contratos diferentes. `bin/codex_pergunta.sh:94–104,800–820,1007–1008` `bin/acorda.py:56–58,73–74` `.gitignore:53–54`
+- **Fixtures**. `test_acorda.sh` grava plano e `r.rc`. `test_rc_sem_colher.sh` grava resultados, marcas V6 e planos. `test_rc_sem_colher_trava_vencida.sh` semeia plano e resultado. `test_codex_pergunta.sh` planta um plano de outra volta e um `r.rc` preexistente para provar as recusas. `bin/tests/test_acorda.sh:66–79` `bin/tests/test_rc_sem_colher.sh:123–149,931,1028–1032` `bin/tests/test_rc_sem_colher_trava_vencida.sh:59–77` `bin/tests/test_codex_pergunta.sh:1251–1273`
+
+## DECISOES
+
+DECISOES:
+
+- **Porta e juiz único.** A sessão chama `bin/colher_rc.py` no Bash da colheita. A porta e `sem_proxima` usam o mesmo predicado em `bin/rc_sem_colher.py`. `armada` reutiliza a gramática de `_plano` e a escolha de `_passo`, com `lanca.sh` canônico, gatilho zero correspondente e verificação de reserva do gatilho **e** do lançador. `terminal` exige `POUSADA` ou `ENCERRADA` com `superado` V6 da mesma chave. `travada` exige referência concreta à lei, ao `!`, ao B3 ou ao pré-requisito. `OBRA PARADA` continua expondo a trava vencida. `app/docs/RELATO.md:432,457,445,19984–19992` `bin/acorda.py:35–98,118–139` `bin/rc_sem_colher.py:146,173–186,306–317,407–498`
+- **Efeito no juiz.** Hoje um `PROXIMO.md` recente pode calar `RC SEM PROXIMA` só pelo mtime. O terminal no plano e o `superado` também podem calar a lista de forma independente. Para a decisão de colheita, fazer o plano valer pelo predicado do par. Preservar a evidência independente de etapa posterior, disparo já registrado ou pouso confirmado no HEAD. A ACORDA continua responsável pelo disparo pela rota de vaga e `/health` do contrato. No código atual, `LANCADO` comprova criação do processo. A cobertura dos lançadores vivos pelo portão está [nao verificado]. `bin/rc_sem_colher.py:229–237,291–303,320–351,407–428` `bin/acorda.py:140–149` `bin/codex_pergunta.sh:691–735` `app/docs/RELATO.md:432`
+- **Um escritor por estado da volta.** `_enc_grava` é o dono de `construindo → armada` na F1. Se a cadeia F1 ainda cobre a volta, `colher_rc.py` valida e reaproveita o plano byte a byte. A porta de colheita é a dona de `armada`, `terminal` ou `travada` da próxima volta entregue à sessão. Para assumir, comprova que a F1 terminou ou perdeu o passo, que a entrega pertence àquela volta e que a versão esperada ainda está no arquivo. Uma mera reserva, um lançador ainda em andamento ou um plano de versão incerta exigem preservar o dono atual. O GO de `--encadeia` hoje protege `armada`, e a armação final confere os bytes desde o GO. Por isso, a sessão só abre outro GO para a obra após a entrega ou reabertura explícita. O lock serializa as gravações, e essa regra de despacho evita que um GO posterior tome um terminal ou uma trava da colheita. A execução dessa coordenação está [nao verificado]. `app/docs/LEIS.md:65` `app/docs/PROMPTS.md:3546,3586` `app/docs/BACKLOG.md:1521` `bin/codex_pergunta.sh:599–616,1052–1065,1184–1193` `bin/acorda.py:85–98,118–149`
+- **Publicação e recusa.** Sob `logs/acorda/lanca.lock`, reler plano, resultado e versão esperada e validar o par antes de alterar os destinos. Caso inválido retorna **rc 2** com ambos os destinos preservados. Publicar o `PROXIMO.md` por rename **antes** da marca V6 e gravar a marca ainda sob a trava, reaproveitando a coordenação existente do RELATO. Se houver interrupção entre as publicações, a repetição completa o par sem duplicar a marca nem renovar o mtime de um plano idêntico. Marca legada sozinha exige reparar o plano. A garantia de concorrência depende da coordenação com as reescritas do RELATO que hoje operam fora da trava do diretório. `app/docs/RELATO.md:432` `bin/acorda.py:108–118` `bin/codex_pergunta.sh:599–616` `bin/rc_sem_colher.py:173–186,393–428` `app/core/esteira_vigia.py:834–862` `bin/gerar_cortes.py:114–136` `bin/deploy_agendado.sh:31–44`
+- **Selo `bin/tests/test_colher_rc.sh`**. O runner de host descobre `test_*.sh`. Os oito casos abaixo são o aceite do construtor. A execução está [nao verificado]. `app/docs/RELATO.md:457` `bin/suite_impacto_host.sh:5–15`
+
+| Caso | Aceite |
+|---|---|
+| 1. Armada válida | Rc 0, uma marca V6, gatilho e lançador corretos. Controle com F1 utilizável preserva bytes e mtime. `bin/acorda.py:39–98` `bin/tests/test_acorda.sh:680–698` |
+| 2. `lanca.sh` inexistente | Rc 2, com os dois destinos iguais ao estado anterior, inclusive se ausentes. `bin/acorda.py:56–70,85–98` `app/docs/RELATO.md:432` |
+| 3. Terminal sem `superado` | `POUSADA` e `ENCERRADA` com marca ausente ou só `colhido` dão rc 2. `superado` da mesma chave aceita. `bin/rc_sem_colher.py:173–186,306–317,415–420` `app/docs/RELATO.md:432` |
+| 4. Trava sem nome | Ausente, vazia, `nada` ou categoria solta dão rc 2. Cada motivo com referência tem controle positivo. Pré-requisito vencido permanece visível em `OBRA PARADA`. `bin/rc_sem_colher.py:431–498` `app/docs/RELATO.md:432` |
+| 5. Marca sem PROXIMO | Falha no rename do plano deixa a marca intacta. Interrupção entre as publicações deixa o plano para a repetição completar o par. Mudança de versão sob concorrência preserva o plano do outro dono. `bin/codex_pergunta.sh:599–616` `bin/rc_sem_colher.py:173–186` |
+| 6. Mesmo `.rc` duas vezes | Uma marca e plano estável, inclusive na repetição após o disparo. Controle com marca legada isolada repara o plano. `bin/rc_sem_colher.py:173–186,415–428` `bin/acorda.py:125–149` |
+| 7. Colhida sem próxima | `RC SEM PROXIMA` aparece com plano ausente, velho ou recente inválido. A linha some após registrar o par válido. A UI-RESCISAO, a OS6 e a E4B dão os registros de referência. `bin/rc_sem_colher.py:229–237,407–428` `app/docs/RELATO.md:137,309,319` `app/docs/BACKLOG.md:1521` |
+| 8. ACORDA dispara o plano da porta | A passagem real registra `SHA_PLANO`, um `RESERVADO` e um `LANCADO`, e o lançador produz seu efeito. Segunda passagem mantém um disparo. Controle de recusa no portão verifica a diferença entre processo criado e trabalho admitido. `bin/acorda.py:129–166` `bin/tests/test_acorda.sh:58–63,680–698` `bin/codex_pergunta.sh:691–735` |
+
+## perguntas de lei
+
+perguntas de lei: 0
+
+O aval nominal autoriza este elo e define os três estados, o juiz e o contrato. A pergunta registrada da tf2 é sobre a duração do pouso nas cabeças da `OBRA OCIOSA`. O brief deixa essa regra com a tf2. `app/docs/PROMPTS.md:3502,3586` `app/docs/RELATO.md:96,177,432,457`
+
+## arquivos tocados x obra em voo
+
+- **Diff da fatia**. `bin/colher_rc.py`, `bin/rc_sem_colher.py` e `bin/tests/test_colher_rc.sh`. Os destinos em execução são `logs/<OBRA>/PROXIMO.md` e `app/docs/RELATO.md`. O selo de bin comum pode exercitar a colisão com um plano representativo da F1. Referenciar um arquivo da lista fechada no texto do selo o sujeita à cláusula pétrea. `app/docs/RELATO.md:432–433,457` `bin/codex_pergunta.sh:293–302` `CLAUDE.md:239–248`
+- **Colisões**. `bin/rc_sem_colher.py` é compartilhado com TRAVA-VENCIDA-FONTE, da CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA. A cópia registra tf1 em `paradas()` e tf2 em `cabecas()`, com tf2 parada por desenho. Conferir a base e a sobreposição antes de integrar. Os diffs e worktrees vivos estão [nao verificado]. A F1 compartilha o `PROXIMO.md`, com a entrega de dono decidida acima. `app/docs/BACKLOG.md:1516,1521,2485` `app/docs/RELATO.md:96,136,145,171,177,789` `bin/codex_pergunta.sh:599–616`
+- **Padrão TIPO-SOMA**. Formas fechadas `armada`, `terminal` e `travada`, com os dados obrigatórios de cada caso verificados pelo mesmo predicado. A porta concentra a escrita da colheita e o selo prova que as formas inválidas são recusadas. `app/docs/GLOSSARIO.md:34` `app/docs/RELATO.md:432,457`
+- **Pronto da obra**. Suíte verde, opus final e a medida registrada para 07/12 às 14:42. Meta de `RC SEM PROXIMA` igual a zero fora de lei, `!` ou B3, com mais de zero eventos `LANCADO` depois da referência de 05/12 às 21:32. O horário do último disparo na trilha, a medida, a suíte e o opus final estão [nao verificado]. O contrato atribui a reversão do pouso a Ronald, por aval. `app/docs/BACKLOG.md:2343` `app/docs/RELATO.md:432` `bin/rc_sem_colher.py:733–757` `bin/acorda.py:140–149`
 
 ## 06/12 14:54 · sessao a0e0a4cfc48b · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
 
@@ -1628,78 +1691,4 @@ rc_sombra=0
 - **Execução normal.** O isolado e o módulo inteiro pararam no mesmo erro de importação, `_FailedTest.test_feriado_matriz_p1`, por falta de `django.core`. A busca textual e por AST encontrou zero módulos vizinhos que importam `_mutante`. [Resultados](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-133441/app/r.md:14)
 - **Histórico.** O literal do anexo corresponde à chamada final da regeneração na cópia. A linha exata em `8274f718e^` segue [nao verificado]. [Registro](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-133441/app/r.md:6)
 
-## 06/12 13:39 · sessao 195161b68a94 · FERIADO-L097-HERANCA-D1 · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: comprovar a lista de PKs e rubricas com o delta do motor na mesma sombra | onde: app/docs/PROMPTS.md:3579  
-leis lidas: L-085 (`app/docs/LEIS.md:117`), L-092 (`app/docs/LEIS.md:125`), L-097 (`app/docs/LEIS.md:115`), L-099 (`app/docs/LEIS.md:122`), L-113 (`app/docs/LEIS.md:155`), RAMO2-LEI-A (`app/docs/CORTES.md:657`), CINCO (`app/docs/PROMPTS.md:3462`), HERANCA-PELO-CINCO (`app/docs/PROMPTS.md:3579`), DINHEIRO (`.claude/skills/dinheiro-e-exportacao/SKILL.md:15`).
-
-### 1. Onde mora a cura
-
-**A herança já está no código da cópia.** O `RELATO` registra o pouso da `RAMO2-HERANCA-VAO` na `main` pelo merge `54f9b267e`, em 04/12 às 20:25. A cópia de pouso registrada é `/home/ronald/wt-pouso-ramo2-193120`, commit `a2df72fdf`. Para a `FERIADO-L097-HERANCA-D1`, o resumo do `resto_c1` registra **delta de produção zero, com prova e frota pendentes naquela etapa**. A cópia não contém `.git` nem os arquivos de `dossie_c1` e `resto_c1`. A ancestralidade do hash informado e uma wt ou commit separado da D1 ficam [nao verificado]. `app/docs/RELATO.md:9` `app/docs/RELATO.md:415` `app/docs/RELATO.md:417` `app/docs/RELATO.md:21494` `app/docs/RELATO.md:21535`
-
-No motor, `calcular_mes` resolve `data_jornada` pela herança e pelas exceções de cobertura e virada de vínculo. Usa esse dia para julgar a folga do par, calcular o período e aplicar a guarda da L-097. A partição da folga também lê o dia publicado antes de classificar a rubrica. O teste da D1 fixa o caso de vão de 5 h, D de folga comum, D+1 feriado e zero HE100-feriado sem autorização. `app/ponto/motor_calculo_v2.py:2660` `app/ponto/motor_calculo_v2.py:2729` `app/ponto/motor_calculo_v2.py:1643` `app/ponto/calculador/regras.py:398` `app/ponto/tests/test_feriado_um_juiz_porta.py:1253`
-
-As **1.552 linhas** são `FechamentoMensal` gravado × motor carregado na rodada. O cabeçalho identifica o hash do **script**, e o wrapper usa a árvore padrão ou o override `SONDA_ARVORE`. O hash do motor executado fica [nao verificado]. Se a rodada usou a `main` documentada no `RELATO`, ela já incluía a herança. Em qualquer caso, o anexo contém uma única execução e o delta antes × depois da cura fica [nao verificado]. `s.out:1` `s.out:1747` `script.py:40` `script.py:51` `bin/sonda_leitura.sh:216` `bin/sonda_leitura.sh:232` `app/docs/RELATO.md:21535`
-
-### 2. Linhas por causa e dono
-
-**HERANCA — nenhum PK confirmado pelo anexo.** A sonda imprime totais mensais. Para casar qualquer um dos dois predicados, faltam o dia D, sua classe, o feriado de D ou D+1, o par e seu dia atribuído e, para a cauda, o vão desde a saída anterior. O dono L-099 também depende de insumos do dia, como vínculo, folga definida, batidas e Cadastro × Realidade. A classificação nominal fica [nao verificado]. `script.py:57` `script.py:70` `app/docs/PROMPTS.md:3579` `app/ponto/management/commands/e6_oraculo.py:98` `app/ponto/management/commands/e6_oraculo.py:113`
-
-**Outra causa ou causa em aberto — triagem das diferenças numéricas de HE100-feriado.** São 15 PKs em outubro. Cada célula abaixo mostra `gravado → hoje`. O código pode mover as três rubricas juntas ao somar a dobra de uma folga em feriado. Há registro no código do PK **784** como folga em feriado trabalhado com 5,03 h. A causa de cada diferença mensal desta rodada fica [nao verificado]. `app/ponto/services/fechamento.py:1184` `app/ponto/services/fechamento.py:1195` `app/ponto/tests/test_bob_b2_abono_feriado_guarda.py:13` `s.out:578`
-
-| Comp. | Empresa | PK | `horas_extras_100_feriado` | `horas_extras` | `horas_extras_100` | Fonte |
-|---|---:|---:|---:|---:|---:|---|
-| 10/2026 | 2 | 191 | 8.00 → 7.0 | 8.00 → 7.0 | 8.00 → 7.0 | `s.out:30–32` |
-| 10/2026 | 2 | 203 | 0.00 → 7.08 | 0.00 → 7.08 | 0.00 → 7.08 | `s.out:43–45` |
-| 10/2026 | 2 | 242 | 0.00 → 6.85 | 0.00 → 6.85 | 0.00 → 6.85 | `s.out:65–67` |
-| 10/2026 | 2 | 263 | 7.00 → 6.0 | 11.37 → 10.37 | 7.37 → 6.37 | `s.out:76–78` |
-| 10/2026 | 2 | 309 | 0.00 → 7.16 | 0.00 → 7.16 | 0.00 → 7.16 | `s.out:101–103` |
-| 10/2026 | 2 | 382 | 7.18 → 6.99 | 7.53 → 7.34 | 7.18 → 6.99 | `s.out:141–144` |
-| 10/2026 | 2 | 476 | 0.00 → 7.4 | 0.00 → 7.4 | 0.00 → 7.4 | `s.out:326–328` |
-| 10/2026 | 2 | 617 | 0.00 → 7.01 | 0.00 → 7.01 | 0.00 → 7.01 | `s.out:455–457` |
-| 10/2026 | 2 | 784 | 0.00 → 5.03 | 0.00 → 5.03 | 0.00 → 5.03 | `s.out:578–580` |
-| 10/2026 | 2 | 864 | 0.00 → 7.48 | 0.00 → 7.48 | 0.00 → 7.48 | `s.out:680–683` |
-| 10/2026 | 2 | 941 | 7.64 → 6.64 | 7.64 → 6.64 | 7.64 → 6.64 | `s.out:909–911` |
-| 10/2026 | 2 | 944 | 0.00 → 7.04 | 0.00 → 7.04 | 0.00 → 7.04 | `s.out:912–914` |
-| 10/2026 | 2 | 951 | 0.00 → 7.35 | 0.00 → 7.35 | 0.00 → 7.35 | `s.out:921–923` |
-| 10/2026 | 3 | 82 | 7.88 → 6.71 | 9.38 → 8.21 | 7.88 → 6.71 | `s.out:1121–1123` |
-| 10/2026 | 3 | 87 | 6.24 → 6.04 | 6.24 → 6.04 | 6.24 → 6.04 | `s.out:1128–1130` |
-
-**ESTRUTURA — diferença observável de universo.** São 47 combinações de empresa, PK e competência com um lado `AUSENTE`, gerando 24 linhas cada, **1.128 ao todo**. A sonda emite todas as rubricas quando falta o registro de um lado, inclusive HE100-feriado `0.00 → AUSENTE` e `AUSENTE → 0.0`. O motivo da entrada ou saída de cada PK e seu dono formal L-099 ficam [nao verificado]. Em novembro, as 40 diferenças entre dois valores presentes são de `turnos_abertos`. `script.py:57–73` `s.out:104–127` `s.out:942–965` `s.out:1371–1543` `s.out:1568–1650` `s.out:1675–1722` `app/ponto/management/commands/e6_oraculo.py:98–110`
-
-### 3. `exportada=0` em 10/2026
-
-**É o resultado esperado, sem evidência de furo da sonda.** A flag imprime `competencia_entregue(empresa_id, mes, ano)`. O juiz procura o `ExportacaoDominio` vigente e não invalidado dessa tripla. O corte GUARDA-10-B registra outubro como pago à mão, sem TXT, e retirou `(10, 2026)` da `GUARDA_COMPETENCIA`. A guarda de recálculo exige **entrada na guarda e exportação vigente**. A flag por si só é informativa e a sonda continua em leitura. O estado atual de produção fica [nao verificado]. `s.out:3–1322` `script.py:34–53` `app/folha/export.py:661–699` `app/folha/models.py:192–225` `app/ponto/services/fechamento.py:38–52` `app/ponto/services/fechamento.py:1826–1838` `app/docs/PROMPTS.md:2967`
-
-### 4. Comando para medir na sombra existente
-
-A interface da casa é `SONDA_ARVORE="$CURA_APP" bin/sonda_leitura.sh --sombra "$SONDA"`. O wrapper regrava o env do leitor, cria uma cópia temporária, reafirma grants e acrescenta uma linha à trilha. Com a restrição de escrita, a invocação abaixo usa a credencial e a rede **já provisionadas**, monta o código somente para leitura e passa o mesmo `script.py` por stdin. A execução e a disponibilidade dessas precondições ficam [nao verificado]. `bin/sonda_leitura.sh:93–104` `bin/sonda_leitura.sh:115–164` `bin/sonda_leitura.sh:216–250` `app/config/settings/sombra.py:29–60` `app/config/settings/saas.py:119–166` `script.py:22–29`
-
-```bash
-SONDA="$PWD/logs/FERIADO-L097-HERANCA-D1/sonda_frota_c1/script.py"
-
-medir() {
-  docker run --rm -i --pull=never --read-only --log-driver=none \
-    --cpuset-cpus 4-7 --network sonda_leitura \
-    --env-file "$PWD/logs/.env_leitor" \
-    -e POSTGRES_USER=leitor -e POSTGRES_DB=sombra -e TZ=America/Sao_Paulo \
-    -e DJANGO_SETTINGS_MODULE=config.settings.sombra \
-    --mount "type=bind,source=$1,target=/app,readonly" \
-    -w /app saas-hasner-core:latest python -B -c '
-from django.conf import settings
-from django.core.management import execute_from_command_line
-
-settings.LOGGING_CONFIG = None
-execute_from_command_line([
-    "manage.py", "tenant_command", "shell", "--schema=juliani",
-    "--command", "exec(__import__(\"sys\").stdin.read())",
-])
-' < "$SONDA"
-}
-
-antes=$(medir "$BASE_APP") && depois=$(medir "$CURA_APP")
-```
-
-Para medir a **RAMO2 histórica**, `BASE_APP` é o `app/` de uma árvore existente no primeiro pai documentado do pouso, `175155eb8`, e `CURA_APP` é o `app/` da cópia certificada em `a2df72fdf`. Para medir um delta **adicional da D1**, é preciso uma árvore candidata sobre a mesma base. O `resto_c1` reporta delta de produção zero e essa candidata fica [nao verificado]. Compare `hoje` pela chave `(comp, empresa_id, colaborador_pk, rubrica)`, na união das duas saídas e com o mesmo gravado. Quando a chave aparece em só uma saída, o lado omitido vale `gravado`, pois a sonda omite igualdades. Cada execução captura seu próprio `agora`, então o anexo não comprova que duas rodadas têm o mesmo relógio de referência. `app/docs/RELATO.md:417` `app/docs/RELATO.md:21494` `app/docs/RELATO.md:21535` `app/docs/RELATO.md:21622` `script.py:31` `script.py:57–73`
-
-_10949 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10950 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
