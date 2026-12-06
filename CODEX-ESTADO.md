@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 01:55** · publicado em **06/12/2026 01:56** (UTC-3)
+> Ultima resposta processada: **06/12/2026 02:04** · publicado em **06/12/2026 02:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 02:04 · sessao ad370773588f · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
+
+RESUMO: achado | bloqueia 1 | proximo: Code rodar o arquivo de testes no Django | onde: app/manage.py:11
+
+leis lidas: `CLAUDE.md:22`, `CLAUDE.md:59`, `CLAUDE.md:123`, `app/docs/BACKLOG.md:1424` (O7), `app/docs/PROMPTS.md:3225` (RED-CERTO), `app/docs/LEIS.md:147` (L-126)
+
+**Cura 5B.** A validação e o carimbo de materialização convergem para o único `strftime` do arquivo. Ele agora formata `timezone.localtime(quando)` com dia e hora, usando o fuso do Django. A fixture fixa de `19/11/2026 01:30Z` exibe `18/11/2026 22:30`. `app/ponto/services/procedencia_batida.py:74`, `app/ponto/services/procedencia_batida.py:99`, `app/config/settings/base.py:94`, `app/ponto/tests/test_procedencia_batida.py:33`
+
+| Ramo | RED no código anterior à cura | Mutante executado em memória |
+|---|---|---|
+| Validação | O assert esperava `18/11/2026 22:30` e recebeu `Resposta validada em 19/11/2026 por Ana Souza.` `app/ponto/tests/test_procedencia_batida.py:48` | Usar `quando` cru só na validação fez esse assert falhar com `19/11/2026 01:30`. O teste da materialização passou. `app/ponto/services/procedencia_batida.py:99`, `app/ponto/tests/test_procedencia_batida.py:48` |
+| Materialização | O assert esperava `18/11/2026 22:30` e recebeu o carimbo com `19/11/2026 por Ana Souza.` `app/ponto/tests/test_procedencia_batida.py:55` | Usar `quando` cru só na materialização fez esse assert falhar com `19/11/2026 01:30`. O teste da validação passou. `app/ponto/services/procedencia_batida.py:99`, `app/ponto/tests/test_procedencia_batida.py:55` |
+
+Os dois testes passaram com a cura em memória, executando `procedencia` da cópia com dependências Django simuladas. A execução do arquivo completo parou na importação de `django.core`. Suite Django, hash da cópia e certificação pelo Code e pelo opus **[nao verificado]**. `app/ponto/tests/test_procedencia_batida.py:32`, `app/manage.py:11`, `app/docs/LEIS.md:147`
+
+O relato e o corpo do commit ficam nesta resposta, conforme o perímetro de dois arquivos e a vedação de `git commit` no despacho. O glossário nomeia a fonte única da legenda como **Single Source of Truth / Aggregate Root**. Para a apresentação em fuso local, a referência direta é a seção 4. `app/docs/GLOSSARIO.md:11`, `CLAUDE.md:59`, `CLAUDE.md:123`
+
+```text
+LEI-AKITA: origem=app/ponto/services/procedencia_batida.py:99, testemunha=timezone.localtime (settings TIME_ZONE, app/config/settings/base.py:94), RED=app/ponto/tests/test_procedencia_batida.py::ProcedenciaBatidaFusoTest::test_validacao_exibe_dia_e_hora_locais + app/ponto/tests/test_procedencia_batida.py::ProcedenciaBatidaFusoTest::test_materializacao_exibe_dia_e_hora_locais, quem-mais-le=app/ponto/services/espelho.py:725 + app/relatorios/pdf_espelho.py:646 + app/colaboradores/services/calendario.py:771, juizes novos=0, padrao=Single Source of Truth / Aggregate Root
+```
+
+## 06/12 02:04 · sessao cd201b80fce6 · BECO-FIO-FECHADO-CELULA-ABERTA · construtor · origem=Code
+
+Entreguei a fatia 1 da c79. O cartório lê `fora_vinculo` pela porta pública `grade_da_celula`, com a ata preparada para a própria lavra. A K9 passou a preservar as classes A/C da O66 em competência fechada. As demais células voltam ao fluxo de relavra, inclusive no pós-vínculo. [Cura, aval e escopo](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:10) [nao verificado]
+
+Na medida em memória, o dia vazio pós-demissão com batida apurável distante passou de `furo` a `concorde`. Com batida no próprio dia, `FURO_PARCIAL` persistiu. Nas bordas, uma lâmpada dispensada fez o T4.2 reconhecer fato e, na fixture com outra lâmpada faltando, mudou `concorde` para `furo`. A matriz também registra o dia da demissão sem situação de desligado, a pré-admissão e os casos de órfã e minutos realizados. [Impacto por classe](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:16) [nao verificado]
+
+**RED-CERTO local.** No c78, o escritor canônico gravou `veredito_em`, mas a guarda deixou `julgada_em` vazio. O replay teve 11 falhas de asserção e zero erros. Com a cura, os 11 testes O66 passaram, assim como o recorte ampliado de 100 testes. Um recorte adicional reproduziu o mesmo `ImportError: NAO_FECHADOS` no c78 e na cópia. Suite da casa, ORM e impacto em produção [nao verificado]. [Evidência](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:33) [nao verificado]
+
+Os nove mutantes falharam por asserção. Eles reintroduzem a exigência de situação desligada, ignoram a lâmpada dispensada, anulam o T4.2 no pós-demissão, restauram a K9 genérica nos ramos sem adesão e normal, retiram a proteção A/C, congelam a classe DP ou restauram um dos dois rótulos antigos. [Mutantes e asserções](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:35)
+
+Comando para o Code guardar `red_c79` na cópia com os testes c79 sobre o código de produção do c78. [Runner da casa](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/bin/suite.sh:26) [nao verificado]
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 bash bin/suite.sh --dir "$PWD" --parallel 1 \
+  --only 'chamados.tests.test_o66_classe_c_memoria' -- -v 2
+```
+
+A mensagem de commit e o censo de leitores estão no [r.md](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md). [nao verificado]
 
 ## 06/12 01:55 · sessao 226597da193f · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
 
@@ -377,36 +417,4 @@ A mudança preservou as âncoras e as listas dos selos. O bloqueio B6.1 fica na 
 
 O patch ficou na cópia, fora do índice e sem commit, conforme a vedação de escrita em `.git` do brief. O corpo proposto com `LEI-AKITA` está no [r.md](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/r.md:50). Suite Django, certificação Code/opus e estado de produção [nao verificado]. [nao verificado]
 
-## 06/12 00:02 · sessao 0ba08cb4f0d2 · BECO-FIO-FECHADO-CELULA-ABERTA · construtor · origem=Code
-
-**13 falhas causadas pela c76 e 9 alheias.** A triagem das 22 está no relatório. As nove alheias repetem o mesmo controle de desligamento. O C6 devolveu `False` para a pergunta nos dois hashes em memória. A reprodução integral no pai via PostgreSQL segue [nao verificado]. [r.md](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:4)
-
-A cura libera a relavra explícita e o preenchimento isolado do status pelo D5. A K9 continua protegendo a lavra genérica, o pós-vínculo automático e o dia inexigível da O66. [cartorio.py](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/ponto/services/cartorio.py:1171) [pos_vinculo.py](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/colaboradores/services/pos_vinculo.py:80)
-
-| Módulo sem banco | Resultado |
-|---|---:|
-| `test_e3_pos_suite_sem_banco` | 7 passaram |
-| `test_o66_classe_c_memoria` | 8 passaram |
-| `test_e3_nb_impressao_memoria` | 24 passaram |
-| `test_os6_turno_aberto_saida` | 8 passaram |
-| **Total** | **47 passaram** |
-
-Os dois RED novos deram quatro falhas de asserção na c76 e passaram com a cura. Cada mutante deu duas falhas no teste correspondente. [Contagens](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:51) [nao verificado]
-
-- **M1** remove a autorização de relavra explícita antes da K9 e volta a produzir zero julgamentos. [Teste](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/chamados/tests/test_o66_classe_c_memoria.py:267) [nao verificado]
-- **M2** remove a passagem do D5 antes da K9 e volta a produzir zero status completáveis. [Teste](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/chamados/tests/test_o66_classe_c_memoria.py:285) [nao verificado]
-- **M3** ignora a proteção do pós-vínculo e permite relavrar a foto fechada pelo caminho automático. [Teste](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/chamados/tests/test_o66_classe_c_memoria.py:269) [nao verificado]
-
-A execução dos sete módulos PostgreSQL segue [nao verificado] pela restrição de banco do brief. O commit ficou pendente pela proibição expressa de `git commit` e de escrita em `.git`. O corpo com `LEI-AKITA` está no `r.md`, fora do índice. [Execução](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:71) [Corpo do commit](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:75) [nao verificado]
-
-## 05/12 23:41 · sessao 66ce235cddde · REGEN-09-PREVISTO-612-935 · construtor · origem=Code
-
-Implementei a restauração exata de `previsto_em` pela REGEN. Cada ato confere a guarda vigente e o valor anterior sob trava, altera somente esse campo e grava auditoria estrita com os hashes da empresa. [Porta REGEN](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/ponto/portas/regen_exportada.py:105)
-
-O comando usa `--dry` por padrão e projeta o resultado pela função canônica de hash. `--aplicar` exige um snapshot sincronizado antes da escrita. Para reverter, troque `--antes` e `--depois`, usando `NULL` quando for o valor do snapshot. [Comando](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/ponto/management/commands/regen_previsto_exato.py:34) · [Hash canônico](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/ponto/management/commands/lavrar_dias_pagos.py:54)
-
-**RED-CERTO em memória:** 17 falhas na base, 16 testes novos verdes com a cura e 54 verdes com as regressões adjacentes. Os 18 mutantes detectados incluem retirar a comparação do anterior, tornar a auditoria tolerante a falhas, truncar os microssegundos, escrever em `--dry` e aplicar sem snapshot. [Evidência e descrição dos mutantes](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/red_c1_evidencia.txt:6) [nao verificado]
-
-A suíte inteira, a certificação do Code e do opus e o retorno do hash de produção a `074370a06688` estão **[nao verificado]**. [r.md](/home/ronald/wt-codex-regen-09-previsto-612-935-231936/app/r.md:1)
-
-_10818 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10820 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
