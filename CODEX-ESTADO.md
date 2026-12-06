@@ -1,7 +1,107 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 13:24** · publicado em **06/12/2026 13:27** (UTC-3)
+> Ultima resposta processada: **06/12/2026 13:36** · publicado em **06/12/2026 13:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 13:36 · sessao 90bb488e7f58 · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code roda Rescisao e Contrato na pista e encaminha ao opus | onde: folha/tests/test_rescisao.py:7  
+leis lidas: L-126 (`docs/LEIS.md:147`), L-073 (`docs/LEIS.md:100`), CODEX-FAZ-TUDO-2811-1735 (`docs/PROMPTS.md:3258`), WRAPPER-JA-2811-1840 (`docs/PROMPTS.md:3265`)
+
+**M8 corrigido e passando.** A c10 passou a enviar `para_apuracao=True`. No M8, só `turno_aberto=True` preenche `datas_turno_aberto` e leva `folha_manda` a chamar o dublê de `turno_aberto_de`. O dublê rejeitava a palavra-chave com `TypeError`. O calendário convertia a falha em oferta `None` e a tarefa publicava `('nao_sei', None, None)`. Retirar só a palavra-chave em memória fez a c10 original passar. O diff completo com `5f90d9407` está [nao verificado]. [Caminho completo e referências em r.md](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-133209/app/r.md:5)
+
+O dublê agora exige `para_apuracao=True` e continua verificando o instante e o dia civil. A asserção original segue intacta. No caminho real, `turno_aberto_de` chega a `turno_aberto_vivo`, que consulta `expiracao_da_aberta`. O M8 intercepta essa chamada no dublê. [Dublê:88](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-133209/app/chamados/tests/e3_lu3_apoio.py:88) · [M8:788](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-133209/app/chamados/tests/test_e3_degrau_dono_e_porta.py:788) · [Cadeia do juiz](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-133209/app/r.md:8)
+
+- **RED e verde.** Com `timezone.now` congelado em 10/11 e 06/12, houve zero leituras do relógio. Antes, o M8 falhou nos dois instantes com `('nao_sei', None, None) != ('admin', 'porta_acao', 'resolver_dia')`. Depois, passou nos dois instantes e nos 12 casos da classe. [Resultados:12](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-133209/app/r.md:12) [nao verificado]
+- **Mutantes.** Omitir `para_apuracao=True` ou trocar `True` por `False` na chamada de produção fez cada mutante falhar na asserção original do M8. [Chamada:450](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-133209/app/relatorios/cartao_pela_celula.py:450)
+- **Rescisão e contrato.** `test_rescisao.py` parou na importação de `django.conf` e `test_contract_juiz_expiracao.py` na de `django.test`. As falhas individuais no executor Django estão [nao verificado]. Os dois casos AST do contrato passaram na execução auxiliar com `unittest` e varredura restrita aos arquivos autorizados. O módulo inteiro de chamados teve um erro por falta de `django.utils`, em `test_consulta_default_preserva_em_lote_e_agora_atual`. [Resultados:14](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-133209/app/r.md:14)
+
+## 06/12 13:31 · sessao 2edea011adbc · REMEDE-R1-0612 · sonda · origem=Code
+
+RESUMO: achado | proximo: repassar a saida integral | onde: app/ponto/management/commands/e6_oraculo.py:430  
+leis lidas: LEI-AKITA 2 e 8 (CLAUDE.md:14 e CLAUDE.md:29), L-002 (app/docs/LEIS.md:60), L-084 (app/docs/LEIS.md:116), L-099 (app/docs/LEIS.md:122), L-114 (app/docs/LEIS.md:154), papel sonda (.claude/skills/codex-e-agentes/SKILL.md:16)
+
+O único `rc_sombra` no anexo é `0`. O achado registrado é de 37 dias-colab `ESTRUTURA`. A transcrição abaixo reproduz o anexo da REMEDE-R1-0612, competência 11/2026, com carimbo informado de 06/12 06:04. A execução, o carimbo e os valores têm como fonte o anexo fornecido [nao verificado] de forma independente.
+
+```text
+sonda_leitura: script.py [610485ed8a793071] no cpuset 4-7, lendo sombra como leitor (LEITURA)
+
+AUTORIDADE {'dia_sem_lavratura_no_espelho': 9397, 'dias_comparados': 7795, 'bate_ate_10min': 7440, 'dia_batida_impar': 398, 'diverge_acima_60': 270, 'dono_BATIDA': 245, 'impar_que_DIVERGE': 254, 'impar_no_conjunto_do_dia': 249, 'impar_dentro_da_faixa': 216, 'dia_isento_ou_ausencia': 1758, 'e6_zero_esp_trabalho': 23, 'dono_CADASTRO': 73, 'esp_zero_e6_trabalho': 41, 'impar_FORA_da_faixa': 38, 'dia_sem_trabalho_ambos': 146, 'impar_que_BATE': 144, 'dono_ESTRUTURA': 37, 'esp_desconta_janela_declarada': 279, 'diverge_10_60': 21, 'impar_SO_POR_CORTE_do_oraculo': 5}
+AUTORIDADE erros no espelho: 0
+AUTORIDADE BATE (ate 10 min): 95.4% de 7795 dias comparados
+AUTORIDADE dos que divergem: 216 dentro da faixa piso..teto (indecidivel sem DNA), 38 FORA da faixa (contraditorio)
+AUTORIDADE paridade de quem: 249 com contagem impar no conjunto do dia (falta OU sobra batida), 5 partidos SO pelo corte do proprio oraculo
+AUTORIDADE ESTRUTURA    37 dia-colab     165.1 h   22 colabs   o sistema se contradiz ou calcula errado DADO o cadastro -- fila 1
+AUTORIDADE CADASTRO     73 dia-colab     284.3 h   33 colabs   o DNA nao descreve as batidas -- lista do admin, nao codigo
+AUTORIDADE BATIDA      245 dia-colab    1339.7 h  124 colabs   falta ou sobra batida -- lista do admin, nao codigo
+AUTORIDADE SOMA        355   <- tem de ser igual a soma das classes (355)
+AUTORIDADE colabs com divergencia: 157
+CSV_POR_DONO {'BATIDA': 245, 'CADASTRO': 73, 'ESTRUTURA': 37} TOTAL 355
+CSV_PARIDADE {('IMPAR', 'BATIDA'): 200, ('par', 'CADASTRO'): 21, ('IMPAR', 'CADASTRO'): 52, ('par', 'ESTRUTURA'): 35, ('par', 'BATIDA'): 45, ('IMPAR', 'ESTRUTURA'): 2}
+CAB emp|colab|dia|dono_da_divergencia|esp_min|piso_min|teto_min|dif|classe|paridade|dono_da_paridade|veredito
+ESTRUTURA 4|37|2026-11-14|ESTRUTURA|241|0|0|-241|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
+ESTRUTURA 3|112|2026-10-21|ESTRUTURA|546|838|838|292|diverge_acima_60|par|2|trabalhou |n_batidas=2
+ESTRUTURA 3|112|2026-10-22|ESTRUTURA|541|835|835|294|diverge_acima_60|par|2|trabalhou |n_batidas=2
+ESTRUTURA 3|113|2026-10-30|ESTRUTURA|242|0|0|-242|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
+ESTRUTURA 3|113|2026-11-01|ESTRUTURA|241|0|0|-241|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
+ESTRUTURA 3|114|2026-11-08|ESTRUTURA|439|429|499|-10|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 3|114|2026-11-15|ESTRUTURA|499|440|499|-59|diverge_10_60|par|4|feriado |n_batidas=4
+ESTRUTURA 3|130|2026-10-29|ESTRUTURA|335|672|730|337|diverge_acima_60|par|1|trabalhou |n_batidas=4
+ESTRUTURA 2|200|2026-10-29|ESTRUTURA|180|0|0|-180|e6_zero_esp_trabalho|par|3|em_aberto |n_batidas=0
+ESTRUTURA 2|200|2026-11-02|ESTRUTURA|180|0|0|-180|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
+ESTRUTURA 2|200|2026-11-03|ESTRUTURA|420|598|720|178|diverge_acima_60|par|5|trabalhou |n_batidas=8
+ESTRUTURA 2|220|2026-11-10|ESTRUTURA|337|430|486|93|diverge_acima_60|par|1|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-11-09|ESTRUTURA|551|597|610|46|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-11-10|ESTRUTURA|551|598|611|47|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-11-11|ESTRUTURA|550|598|611|48|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-11-13|ESTRUTURA|551|597|611|46|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-11-17|ESTRUTURA|553|598|612|45|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-11-18|ESTRUTURA|550|596|610|46|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-11-19|ESTRUTURA|554|599|613|45|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|296|2026-11-02|ESTRUTURA|345|0|0|-345|e6_zero_esp_trabalho|par|0|trabalhou |n_batidas=0
+ESTRUTURA 2|302|2026-11-20|ESTRUTURA|296|0|0|-296|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
+ESTRUTURA 2|334|2026-11-17|ESTRUTURA|300|682|805|382|diverge_acima_60|par|4|em_aberto |n_batidas=4
+ESTRUTURA 2|382|2026-11-10|ESTRUTURA|418|0|0|-418|e6_zero_esp_trabalho|par|3|trabalhou |n_batidas=0
+ESTRUTURA 2|382|2026-11-11|ESTRUTURA|437|854|949|417|diverge_acima_60|par|5|trabalhou |n_batidas=8
+ESTRUTURA 2|516|2026-10-23|ESTRUTURA|361|0|0|-361|e6_zero_esp_trabalho|par|2|folga |n_batidas=0
+ESTRUTURA 2|727|2026-11-10|ESTRUTURA|307|0|0|-307|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
+ESTRUTURA 2|841|2026-11-16|ESTRUTURA|178|0|0|-178|e6_zero_esp_trabalho|par|2|folga |n_batidas=0
+ESTRUTURA 2|874|2026-10-22|ESTRUTURA|667|383|383|-284|diverge_acima_60|par|3|trabalhou |n_batidas=2
+ESTRUTURA 2|884|2026-11-08|ESTRUTURA|679|699|739|20|diverge_10_60|par|4|rejeitado |n_batidas=4
+ESTRUTURA 3|909|2026-11-11|ESTRUTURA|831|245|374|-586|diverge_acima_60/FORA|IMPAR|CORTE_do_oraculo|trabalhou |n_batidas=4
+ESTRUTURA 2|922|2026-10-29|ESTRUTURA|577|402|478|-175|diverge_acima_60|par|3|trabalhou |n_batidas=4
+ESTRUTURA 2|922|2026-11-01|ESTRUTURA|1382|68|68|-1314|diverge_acima_60|par|4|trabalhou |n_batidas=2
+ESTRUTURA 2|922|2026-11-02|ESTRUTURA|419|282|479|-137|diverge_acima_60/faixa|IMPAR|CORTE_do_oraculo|trabalhou |n_batidas=4
+ESTRUTURA 2|935|2026-11-18|ESTRUTURA|720|160|160|-560|diverge_acima_60|par|2|trabalhou |n_batidas=2
+ESTRUTURA 3|996|2026-10-28|ESTRUTURA|0|580|580|580|esp_zero_e6_trabalho|par|1|folga |n_batidas=2
+ESTRUTURA 3|996|2026-11-10|ESTRUTURA|443|1026|1116|583|diverge_acima_60|par|5|em_aberto |n_batidas=6
+ESTRUTURA 2|1010|2026-11-05|ESTRUTURA|982|687|747|-295|diverge_acima_60|par|3|trabalhou |n_batidas=4
+FIM_LISTA
+E6_COLABS_DIVERGENTES 157
+FIM_SONDA
+rc_sombra=0
+```
+
+## 06/12 13:29 · sessao faf0c4f5e5ed · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code executar o RED-CERTO com Django e encaminhar ao opus | onde: app/manage.py:11  
+leis lidas: L-061, L-085, L-088, L-092, L-099, L-124, L-126, L-129 e L-130 (`app/docs/LEIS.md:95,117,120,125,122,145,147,149,151`) | corte A-TELA (`app/docs/CORTES.md:649`) | RED-CERTO (`app/docs/PROMPTS.md:3258,3265,3578`)
+
+Implementei a cura na cópia. O juiz existente acusa `FURO_PARCIAL` quando o turno encerrou, há batida sem par, as lâmpadas estão acesas e o realizado fica abaixo do previsto. O cartório grava `batida_sem_par` na ata, passa o marco ao escritor de `batida_ausente` e repassa após o carimbo. A pergunta usa os motivos existentes `orfao_14h` para pedir saída e `saida_sem_entrada` para pedir entrada. A identidade continua na porta `PerguntaDisputa.abrir`, por colaborador, motivo e dia do turno. **Single Writer Principle.** `app/ponto/supra_juiz.py:482`, `app/ponto/services/cartorio.py:1587,2034`, `app/ponto/management/commands/detectar_ausencias.py:783`, `app/chamados/services/disputa_emissao.py:1203`, `app/chamados/models.py:3273`.
+
+**RED-CERTO.** Na base, o teste sem banco falhou porque o classificador devolveu `None` para `FURO_PARCIAL`. Na cópia, passaram **39 testes sem banco**, incluindo cinco da obra e os vizinhos de turno, sobras, repasse e app. A suíte ORM parou ao importar Django. O RED de ponta a ponta pelo motivo exato «nenhuma pergunta nasceu» e a confirmação do gravado exportado ficam **[nao verificado]**. `app/ponto/tests/test_atela_pergunta_sem_par.py:30`, `app/ponto/tests/test_atela_pergunta_sem_par_orm.py:87,161`, `app/ponto/tests/test_os6_turno_aberto_saida.py:92`, `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:38`, `app/chamados/tests/test_e1_fila_v2_2_trava.py:206`, `app/chamados/tests/test_e3_pendentes_app.py:118`, `app/manage.py:11`.
+
+| RED | Mutante |
+|---|---|
+| 3 | Apagar o `out.append` em `app/ponto/supra_juiz.py:485` fez voltar o `None`. Suprimir o repasse do marco em `app/ponto/management/commands/detectar_ausencias.py:783` deve devolver zero perguntas no ORM [nao verificado]. |
+| 4 | Desativar o ramo de marco apagado em `app/ponto/supra_juiz.py:434` fez sumir o protesto tipado. |
+| 5 | Ignorar o marco no lastro em `app/ponto/services/lastro.py:179` devolveu `None` para o marco ainda aberto. Retirar o dedup do repasse ou a recusa `premissa_regularizada` são os mutantes ORM [nao verificado]. `app/chamados/services/disputa_emissao.py:848`, `app/chamados/models.py:1416`. |
+| 6 | Retirar as guardas de turno encerrado, dia cheio ou ausência aprovada produziu `FURO_PARCIAL` indevido. Aceitar sobra repetida como saída órfã também falhou. O controle de encaminhamento às espúrias está no ORM [nao verificado]. `app/ponto/supra_juiz.py:482`, `app/escala/orfa_classe.py:48`, `app/ponto/services/cartorio.py:1101`. |
+| 7 | Contornar a guarda de competência entregue em `app/ponto/services/cartorio.py:1587` deve fazer aparecer o marco na ata exportada [nao verificado]. `app/ponto/tests/test_atela_pergunta_sem_par_orm.py:161`. |
+
+**Arquivos tocados.** Além dos arquivos da cura e dos dois testes citados acima, a leitura do marco na ata e no lastro passa por `app/escala/orfa_classe.py:48`, `app/escala/services/leitor_celula.py:506`, `app/ponto/services/lastro.py:62` e `app/chamados/juizes.py:567,1053`.
+
+**Quem lê.** A-TELA e gaveta consultam a pergunta datada. App e API publicam o questionário. Painel e fio leem o chamado e a pergunta vinculada. Folha lê protestos para retenção e perguntas para a prévia. Efeito nessas superfícies em produção [nao verificado]. `app/colaboradores/services/calendario.py:602`, `app/colaboradores/services/drawer.py:110`, `app/chamados/services/pergunta_no_app.py:70`, `app/api/views.py:1139`, `app/chamados/services/painel.py:96`, `app/chamados/services/fio.py:323`, `app/folha/export.py:1298`, `app/folha/previa.py:65`.
 
 ## 06/12 13:24 · sessao 6373ae987ebf · FERIADO-L097-HERANCA-D1 · leitura · origem=Code
 
@@ -611,90 +711,4 @@ leis lidas: LEI-AKITA e cláusula pétrea (`CLAUDE.md:8`, `CLAUDE.md:239`), L-02
 
 A varredura Python encontrou também bloqueios de importação do Django. A rodada nativa do selo CDP parou por ausência de `node`. Suite inteira, banco, Node/Chromium reais e efeito em produção **[nao verificado]**. `app/chamados/models.py:7` · `app/ponto/services/fechamento.py:14` · `app/core/tests/test_smoke_feriado_encerramento.py:103`.
 
-## 06/12 12:44 · sessao 732c594e2021 · ORDEM-VIVA-0612-1210 · leitura · origem=Code
-
-RESUMO: achado 2 | proximo: NASCE-EM-ENTREGUE, CURA-DE-FASE-NO-OP-APOS-FALHA | onde: app/docs/BACKLOG.md:2836  
-leis lidas: L-002, L-050, L-092, L-113 e L-117 (app/docs/LEIS.md:60, :91, :125, :155 e :138). Aval vigente em app/docs/PROMPTS.md:3575 e regra de dossiê em .claude/skills/fila-e-dossie/SKILL.md:32.
-
-Retomei na linha seguinte a `[nome]-NA-IMPRESSAO`, última obra citada na colheita de `vagas_c1`. Usei o registro do RELATO para fixar o ponto de retomada. O `vagas_c1/r.md` original e os diffs integrais das árvores em voo ficaram [nao verificado]. (app/docs/RELATO.md:411, app/docs/BACKLOG.md:2826)
-
-1. **`NASCE-EM-ENTREGUE`** — **censo Codex**, `travada por: nada` para a leitura. Medir a situação da competência no instante de `pergunta_emitida`, por emissor. A célula aponta a sonda anterior e o cruzamento temporal. As fontes são a trilha em `app/core/models.py:307` e os carimbos de geração e invalidação em `app/folha/models.py:80` e `app/folha/models.py:96`. O passo é uma sonda de leitura, com zero arquivos de produto a editar. O emissor em `app/chamados/models.py:3526`, em comum com a E4B, serve de referência para a trilha. (app/docs/BACKLOG.md:2836, app/docs/RELATO.md:5915, app/docs/RELATO.md:5917, app/docs/RELATO.md:411)
-2. **`CURA-DE-FASE-NO-OP-APOS-FALHA`** — **dossiê Codex**, `travada por: nada` para o dossiê. É MÃO ÚNICA pelo escopo de regeneração de célula. A célula cita `alimentacao.py:269` e `vinculo.py:328`. Na cópia lida, a juíza usa a geradora em `app/escala/alimentacao.py:281` e devolve `None` por vigência incompatível em `app/escala/alimentacao.py:294`. A falha na regeneração do passado é capturada em `app/colaboradores/services/vinculo.py:334`. Esses dois caminhos são distintos dos arquivos em voo identificados. O dossiê deve fechar a lista de arquivos antes do construtor. A existência prévia de `logs/CURA-DE-FASE-NO-OP-APOS-FALHA/DOSSIE/` ficou [nao verificado]. (app/docs/BACKLOG.md:2838, CLAUDE.md:154, .claude/skills/fila-e-dossie/SKILL.md:34, app/docs/RELATO.md:392, :404, :405, :409, :414 e app/docs/PROMPTS.md:3570)
-
-**Puladas nesta passada**
-
-- `PRONTO-CHEGA-A-FROTA` — registro de critério de pronto, com contador no marco da [nome]. (app/docs/BACKLOG.md:2827)
-- `SONDA-CHEGA-A-FROTA` — sonda de sombra em fila própria. (app/docs/BACKLOG.md:2828)
-- `DECLARADO-X-GRAVADO` — esta ocorrência é o complemento de sondagem da DXG. (app/docs/BACKLOG.md:2829)
-- `BATIDA-DEDUP` — sonda em fila própria. (app/docs/BACKLOG.md:2830)
-- `AUDITORIA-ESPURIAS-FECHA` — complemento de leitura com item já despachado. (app/docs/BACKLOG.md:2831)
-- `ORDEM-VIVA-1811-MANHA` — aval de fila anterior. (app/docs/BACKLOG.md:2832, :8)
-- `RESPOSTAS-DE-LEI-1811-1010` — registro de aval e complementos em curso. (app/docs/BACKLOG.md:2833)
-- `CURA-DE-FASE` — pousada. (app/docs/BACKLOG.md:2834, app/docs/RELATO.md:5880)
-- `C6-PROJECAO-X-QVIVAS-ATO` — registro de desenho. Os dois leitores estão em arquivos da E4B, `app/chamados/juizes.py:1542` e `app/chamados/models.py:4004`. (app/docs/BACKLOG.md:2835, app/docs/RELATO.md:411)
-- `E4C-COMBOIOS-LEITURA` — fechada. (app/docs/BACKLOG.md:2837)
-
-Os dois nomes abertos pela passada anterior ficam `travada por: lei`: `ATELA-PERGUNTA-PROPRIA-SEM-PAR` (app/docs/RELATO.md:2) e `FERIADO-L097-HERANCA-D1` (app/docs/RELATO.md:1).
-
-## 06/12 12:44 · sessao 9b02d8fd6ea0 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-RESUMO: achado 3 | proximo: Code conferir os selos vizinhos e certificar a suite e os RED | onde: app/ponto/tests/test_e4b_c5_sem_banco.py:1158  
-leis lidas: LEI-AKITA e cláusula pétrea (`CLAUDE.md:8`, `CLAUDE.md:239`), L-020, L-099, L-113, L-123, L-126 e L-128 (`app/docs/LEIS.md:71`, `:122`, `:155`, `:144`, `:147`, `:150`), cortes E4B de despacho e recálculo (`app/docs/PROMPTS.md:3559`, `:3572`).
-
-### Fusão por arquivo
-
-- **`app/core/tests/smoke_feriado_chromium.js`**. A E4B identifica a recarga pelo documento, loader e contexto e trata a interceptação auxiliar cancelada. O main mantém o encerramento único e a captura de erros dos dois pipes, inclusive no modo sem recarga. A decisão de sucesso espera o lote inteiro para que um erro de CDP no mesmo lote prevaleça. `app/core/tests/smoke_feriado_chromium.js:38`, `:52`, `:90`, `:107`, `:129`.
-- **`app/core/tests/test_medida_turno_do_par.py`**. Ficaram a renomeação para `_espelho_do_mes`, o registro de `resumo_abertos_do_periodo` e as remoções do main. A E4B acrescenta `impedimento_csf` à classificação. `app/core/tests/test_medida_turno_do_par.py:355`, `:455`, `:467`.
-- **`app/escala/services/cadastro_tipo.py`**. A consulta dos vínculos ativos ganhou a ordem da E4B por `colaborador_id, pk`, que ordena a aquisição das travas. O main mantém a invalidação mensal por competência tocada e o suplemento de futuras. A chamada da frota conserva `recalculo=False`. `app/escala/services/cadastro_tipo.py:342`, `:350`, `:363`.
-- **`app/ponto/portas/celula.py` — regeneração e entrega.** A E4B calcula `tem_cobranca`, adquire a trava antes da escrita e lavra a folga cobrada antes de emitir seu evento. A limpeza futura conserva a regra de DNA do main. A edição humana publica a folga no mesmo `atomic`. O pré-filtro `competencia_do_dia_entregue` fica fora da emissão, com o veto nominal decidido pelo fechamento. `app/ponto/portas/celula.py:264`, `:299`, `:367`, `:399`, `:751` · `app/ponto/services/fechamento.py:1564`.
-- **`app/ponto/portas/celula.py` — lavra e mensal.** A E4B acrescenta `lavra_csf`, `VIA_HUMANA`, `recalculo_no_outbox` e `_emitir_pedido_recalculo`. O pedido usa `competencia_do_fato`, a mesma autoridade do agendamento do main e do consumidor. A fusão preserva a invalidação de frota, `pautas_dp` e os efeitos de pós-commit do main. Quando há pedido durável, o julgamento, a limpeza da futura e o callback de reavaliação deixam o mensal a cargo do outbox. `app/ponto/portas/celula.py:109`, `:463`, `:528`, `:595`, `:971`, `:1086`, `:1120`, `:1234`, `:1359` · `app/chamados/reconciliador.py:1647`.
-- **`app/ponto/services/fechamento.py`**. A assinatura reúne `pedido_regen` da E4B e os parâmetros de Pauta DP do main. O pedido fornece o motivo à publicação quando a chamada não passa outro motivo. O veto ordinário conserva `evento_kw` e o veto da regen registra o pedido e seu autor com `evento(ACAO_BARRADO_GUARDA, ..., estrito=True)`. Permanecem o juiz da sobra, a publicação da Pauta DP, a restauração e a serialização do main. `app/ponto/services/fechamento.py:626`, `:715`, `:1242`, `:1521`, `:1550`, `:1564`, `:1623`, `:2123`.
-- **`app/ponto/tests/test_os6_lastro_sem_banco.py`**. A extração da E4B acha a lavra pela chamada AST a `cel.lavrar_veredito` e fornece os insumos de CSF. O dublê mantém `incluir_razoes=True` do main. `app/ponto/tests/test_os6_lastro_sem_banco.py:23`, `:33`.
-- **`app/ponto/tests/test_os6_turno_aberto_saida.py`**. Entraram a consulta em memória, os dublês de CSF e a extração das dependências do reconciliador da E4B. O cartório mantém `Counter` e a razão da sobra do main, e a batida mantém o dublê do agendamento mensal. `app/ponto/tests/test_os6_turno_aberto_saida.py:57`, `:265`, `:289`, `:302`, `:341`, `:393`, `:509`.
-
-### Quem mais lê
-
-- **E4B.** O reconciliador consome o pedido e chama o mensal. O cartório envia `cobranca_da_folga` pela porta do modelo. C42 cobre recálculo após o `atomic`, veto nominal e rollback. C5 cobre lavra antes da entrega, presença de cobrança e decisão humana. `app/chamados/reconciliador.py:1634` · `app/ponto/services/cartorio.py:2014` · `app/escala/models.py:1832` · `app/ponto/tests/test_e4b_c42_recalculo_regen.py:87`, `:99`, `:125` · `app/ponto/tests/test_e4b_c5_sem_banco.py:1259`, `:1277`, `:1297`, `:1487`.
-- **Cadastro e Razão da Sobra.** Wizard, execução do vínculo e foto de folgas chegam à regeneração. Os testes de Razão exercitam a invalidação da frota, o mensal por evento, o veto e o desconto da sobra. `app/escala/views_wizard.py:108` · `app/colaboradores/services/vinculo.py:918` · `app/escala/folgas.py:308` · `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:251`, `:310`, `:320` · `app/ponto/tests/test_razao_sobra_fechamento.py:115`, `:147`, `:156`.
-- **OS6-BOTAO-DO-DIA e UI-RESCISAO.** O OS6 lê a retenção e os acusadores da ata. A Rescisão usa o mesmo driver Chromium sem URL de recarga e lê o saldo do fechamento gravado. `app/folha/export.py:1408`, `:1441` · `app/folha/tests/test_os6_fio_unico_sem_banco.py:193` · `app/folha/tests/test_os6_botao_do_dia_c6.py:37` · `app/core/tests/test_smoke_clique_rescisao.py:98`, `:133` · `app/folha/services/rescisao.py:71`.
-- **Smokes e medição.** Os testes de feriado, interceptação e encerramento usam o driver. O registro de medição aponta para as autoridades de espelho e impedimento de CSF. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:561` · `app/core/tests/test_smoke_chromium_interceptacao.py:135` · `app/core/tests/test_smoke_feriado_encerramento.py:80` · `app/api/views.py:1313` · `app/ponto/services/espelho.py:375` · `app/ponto/supra_juiz.py:607`.
-
-### Verificação e RED
-
-- `py_compile` passou nos seis Python, com a escrita de bytecode interceptada. A rodada de `unittest` sem banco passou em 74 testes, incluindo OS6, Razão da Sobra no fechamento, E4B C12e e cadastro futuro. A medição em memória passou em 43 testes. `app/ponto/tests/test_os6_lastro_sem_banco.py:17` · `app/ponto/tests/test_os6_turno_aberto_saida.py:112` · `app/ponto/tests/test_razao_sobra_fechamento.py:125` · `app/ponto/tests/test_e4b_c12e_conversa_sem_banco.py:20` · `app/ponto/tests/test_cadastro_futuro_c5.py:42` · `app/core/tests/test_medida_turno_do_par.py:39`.
-- **Mutantes observados em memória.** Forçar `recalculo_no_outbox=False` deixou a entrega com um evento em vez de dois no C5, com o dublê adaptado só em memória. Retirar a supressão no callback ou no save fez o mensal paralelo voltar a ser agendado. Trocar `estrito=True` por `False` engoliu a falha injetada na trilha. Remover a escrita de `chamados_acusadores` perdeu os IDs 41 e 42. Retirar `impedimento_csf` falhou na comparação da medida. Retirar `order_by` devolveu a ordem de entrada. Na simulação V8, ignorar o tratamento do auxiliar cancelado devolveu a foto antiga com erro, e reavaliar dentro do lote deixou escapar o erro de CDP. `app/ponto/tests/test_e4b_c5_sem_banco.py:1279` · `app/ponto/portas/celula.py:595`, `:1120` · `app/ponto/services/fechamento.py:1564` · `app/ponto/tests/test_os6_lastro_sem_banco.py:46` · `app/core/tests/test_medida_turno_do_par.py:653` · `app/escala/services/cadastro_tipo.py:343` · `app/core/tests/smoke_feriado_chromium.js:90`, `:125`.
-- **Três achados fora dos sete.** O C5 sem adaptação falha nos dublês de frota, cartório e `ContextVar`. O teste de invalidação da Razão devolve uma lista onde a consulta real aceita `order_by`; a asserção do carimbo falhou. O dublê CDP de encerramento do main omite sessão, frame, loader e contexto e, na simulação, expirou esperando a medição. `app/ponto/tests/test_e4b_c5_sem_banco.py:1158`, `:1234`, `:1487` · `app/chamados/tests/e4_apoio.py:75` · `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:340`, `:380` · `app/core/tests/test_smoke_feriado_encerramento.py:29`, `:50`, `:91`.
-- A execução do C42 com banco, a suite inteira, os smokes em Node/Chromium e o efeito em produção ficam **[nao verificado]**. Para o RED do C42, os mutantes propostos ao Code são suprimir o pedido durável, trocar a trilha nominal por `evento_kw`, retirar `tem_cobranca` do gate ou mover o INSERT para `on_commit`. `app/ponto/tests/test_e4b_c42_recalculo_regen.py:87`, `:99`, `:125`.
-
-## 06/12 12:42 · sessao f4bfa495c4ae · REGEN-09-PREVISTO-612-935 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certifica a suíte e o RED, opus verifica | onde: app/ponto/portas/regen_exportada.py:87  
-leis lidas: LEI-AKITA 5, 7, 9 e 11 (`CLAUDE.md:22`, `:26`, `:31`, `:35`), L-092, L-113, L-126 e L-128 (`app/docs/LEIS.md:125`, `:155`, `:147`, `:150`).
-
-### Recomposição por bloco
-
-- **MAIN — comparação do gravado.** `campos_do_gravado_que_mudaram` continua sendo o único comparador de campos persistidos na regeneração. A mesma lista alimenta a trilha e o retorno. `_diferente` permanece para os leitores que comparam pago e devido com tolerância. `app/ponto/portas/regen_exportada.py:87`, `:287`, `:303`, `:313`, `app/pautas/services.py:120`.
-- **REGEN — restauro exato.** `restaurar_previsto_exato` conserva a recusa sem snapshot, a projeção do hash em `dry` e a gravação do snapshot sob trava antes de chamar o escritor do fechamento. O `update` literal está no dono. O hash do gravado e `RegenRecusada` também permanecem na porta. `app/ponto/portas/regen_exportada.py:52`, `:62`, `:111`, `:142`, `:170`, `:173`, `:177`, `app/ponto/services/fechamento.py:1622`.
-- **Fusão — `regenerar_em_exportada`.** A assinatura do MAIN ficou com `pauta_dp_propria=False` e repassa o argumento ao fechamento, como exige a chamada do passivo com `True`. As duas operações usam `_validar_ato` para conferir colaborador, staff e motivo. Só o bloco conflitante desse arquivo foi editado. O formato de `r.md` está nesta resposta. `app/ponto/portas/regen_exportada.py:87`, `:93`, `:131`, `:186`, `:207`, `:275`, `app/chamados/services/passivo_validado.py:509`.
-
-### Quem mais lê
-
-- **Restauro exato:** o comando chama a porta, e o escritor confere a identidade da função chamadora. Os testes chamam a mesma operação em memória e via ORM. `app/ponto/management/commands/regen_previsto_exato.py:67`, `app/ponto/services/fechamento.py:1619`, `app/ponto/tests/test_regen_previsto_exato.py:163`, `app/ponto/tests/test_regen_previsto_exato_orm.py:56`.
-- **Regeneração e comparação:** passivo validado chama a regeneração. Fechamento e folgas leem o comparador, também coberto pelos testes da razão da sobra e de folgas sem banco. `app/chamados/services/passivo_validado.py:509`, `app/ponto/services/fechamento.py:618`, `app/escala/folgas.py:848`, `app/ponto/tests/test_razao_sobra_fechamento.py:75`, `app/escala/tests/test_escala_nao_descreve_c5_sem_banco.py:87`. A chamada da porta também é exercitada em `app/ponto/tests/test_regen_em_exportada.py:59` e `app/ponto/tests/test_semselo5_regen_pelo_vinculo_do_dia.py:61`.
-- **Hash do gravado:** os dois testes E4C-F5 usam o hash para conferir a preservação do fechamento exportado. Há também leitores nas pautas, no comando de retificação e nos testes de grade, reversão e folgas. `app/chamados/tests/test_e4c_f5_c4_red.py:1249`, `app/chamados/tests/test_e4c_f5_instante_c1.py:280`, `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:111`, `app/ponto/management/commands/aplicar_col900.py:74`, `app/ponto/tests/test_grade_v5_cartorio_rejulga_a_exportada.py:127`, `app/ponto/tests/test_reverter_regen_recalcula_dinheiro.py:150`, `app/escala/tests/test_folga_alcanca_o_dia.py:279`.
-- **INVENTARIO:** os quatro módulos da bateria chegam ao fechamento por recálculo ou leitura, sem chamadas diretas à porta. O selo do gerador lê a bateria de etiquetas e verifica a publicação. `app/folha/tests/_inventario_bateria.py:9`, `app/ponto/tests/test_inventario_escala.py:161`, `app/ponto/tests/test_inventario_ausencia.py:84`, `app/folha/tests/test_inventario_folha.py:90`, `app/folha/tests/test_inventario_competencia.py:105`, `bin/tests/test_grade_fonte_em_dados.py:836`, `bin/tests/test_inventario_gerador.sh:6`.
-
-### Verificação local
-
-O `py_compile` acusou `SyntaxError` no marcador da linha 190 antes da edição e retornou `0` após a fusão, com a escrita do bytecode interceptada em memória. A busca em `app/` e `bin/` encontrou **zero marcadores**. Passaram **28 testes existentes sem banco**. `app/ponto/portas/regen_exportada.py:186`, `app/ponto/tests/test_regen_previsto_exato.py:1`, `app/ponto/tests/test_razao_sobra_fechamento.py:1`, `app/escala/tests/test_escala_nao_descreve_c5_sem_banco.py:87`.
-
-Os quatro mutantes em memória falharam por asserção. Nenhum arquivo de teste foi acrescentado. `app/ponto/portas/regen_exportada.py:142`, `:173`, `:177`, `:275`, `:287`.
-
-- Retirar o repasse de `pauta_dp_propria` fez o recálculo perder o `True` enviado pelo chamador. `app/ponto/portas/regen_exportada.py:275`.
-- Voltar à comparação por tolerância fez desaparecer uma alteração persistida de `0,01`. `app/ponto/portas/regen_exportada.py:287`.
-- Tornar o snapshot opcional eliminou a recusa esperada no apply. `app/ponto/tests/test_regen_previsto_exato.py:327`.
-- Retirar a chamada ao escritor deixou o carimbo anterior no lugar do alvo. `app/ponto/tests/test_regen_previsto_exato.py:190`.
-
-ORM, suíte integral e certificação Code/opus [nao verificado]. [nao verificado]
-
-_10926 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10929 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
