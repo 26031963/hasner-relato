@@ -1,7 +1,271 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 13:36** · publicado em **06/12/2026 13:36** (UTC-3)
+> Ultima resposta processada: **06/12/2026 13:46** · publicado em **06/12/2026 13:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 13:46 · sessao 06e1a8d7ce43 · REMEDE-R1-0612 · leitura · origem=Code
+
+RESUMO: achado 54 | proximo: registrar a remedição e o achado do placar no RELATO | onde: app/docs/RELATO.md:1244  
+leis lidas: LEI-AKITA 2, 8 e 9 (`CLAUDE.md:14–16,29–32`), L-002, L-032, L-084, L-085, L-099 e L-114 (`app/docs/LEIS.md:60,80,116–117,122,154`).
+
+## A. 24/11 × 04/12 × 06/12 por dono
+
+A ordem das parcelas é **ESTRUTURA + CADASTRO + BATIDA = TOTAL**, em dias-colab. O método do aval usa a tabela e o CSV do mesmo julgamento por competência. `aval_remede_r1_0612_1320.txt:1`, `app/docs/PROMPTS.md:2874`, `app/core/placar_estrutural.py:133`.
+
+| Comp. | 24/11 | 04/12 | 06/12 |
+|---|---|---|---|
+| 10/2026 | **26 + 75 + 217 = 318** · `app/docs/BACKLOG.md:835` | **28 + 71 + 209 = 308** · `r1_dono_20261204.txt:4–9` | [nao verificado] |
+| 11/2026 | **37 + 79 + 275 = 391** · `app/docs/BACKLOG.md:835` | **37 + 73 + 245 = 355** · `r1_dono_20261204.txt:40–45` | **37 + 73 + 245 = 355** · `c11_s.r:14–19` |
+| 12/2026 parcial | [nao verificado] | [nao verificado] | **17 + 36 + 97 = 150** · `c12_s.r:16–21` |
+
+**Falta zero nas cinco contas disponíveis.** Em 06/12, `AUTORIDADE SOMA` e `CSV_POR_DONO` batem com a soma das classes de `AUTORIDADE`: comp. 11, `21 + 270 + 41 + 23 = 355`, também `7.795 − 7.440 = 355`; comp. 12, `20 + 106 + 12 + 12 = 150`, também `3.691 − 3.541 = 150`. `app/docs/BACKLOG.md:835`, `r1_dono_20261204.txt:4–9,40–45`, `c11_s.r:9–19`, `c12_s.r:11–21`, `app/ponto/management/commands/e6_oraculo.py:425–439`.
+
+A comp. 12 é parcial. No corte 21, a janela nominal é de 21/11 a 20/12 e a comparação em 06/12 vai até 06/12 inclusive. As 14 datas futuras dessa janela ficam fora das divergências. O corte efetivo por empresa e o carimbo da sombra fora dos anexos ficam [nao verificado]. `confere_r.md:12`, `app/ponto/janelas.py:22–33,48–69`, `app/ponto/management/commands/e6_oraculo.py:315–338`, `app/ponto/services/espelho.py:1272–1279,1300–1305`.
+
+## B. Dias ESTRUTURA por obra dona
+
+O E6 calcula `dif = piso − espelho`, aplica a tolerância de 10 min e classifica pelos zeros ou pelo limite de 60 min antes do arredondamento. O juiz do R1 preenche `dono_da_divergencia` separadamente. `CORTE_do_oraculo` vem do corte marcado pelo núcleo, e `/faixa` e `/FORA` vêm da posição do espelho no intervalo piso–teto, com tolerância de 10 min. A obra dona é atribuída pelo escopo registrado no bloco OBRAS. `app/ponto/management/commands/e6_oraculo.py:98–110,182–195,359–404,445–451`, `app/ponto/calculador/nucleo.py:219–228`, `app/docs/BACKLOG.md:717,2843`, `app/docs/LEIS.md:122`.
+
+### ORACULO-E6-43-DEFEITOS, via EV-NA-BRECHA-1611 — comp. 11: 9 · comp. 12: 9
+
+Os três `CORTE_do_oraculo` entram pelo carimbo do núcleo. Para col252, usei o escopo de pausa curta pelo padrão recorrente das linhas, com quatro batidas, `diverge_10_60` e diferença de +45 a +48 min. A causa de cada dia novo de col252 fica [nao verificado]. `app/docs/BACKLOG.md:827`, `app/docs/GRADE-MESTRA.md:303`, `app/docs/RELATO.md:1244,6323`, `app/ponto/management/commands/e6_oraculo.py:395–403`, `c11_s.r:34–40,51,54`, `c12_s.r:27–35`.
+
+| Comp. | Fonte | Linha ESTRUTURA |
+|---|---|---|
+| 11 | `c11_s.r:34` | `ESTRUTURA 2\|252\|2026-11-09\|ESTRUTURA\|551\|597\|610\|46\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 11 | `c11_s.r:35` | `ESTRUTURA 2\|252\|2026-11-10\|ESTRUTURA\|551\|598\|611\|47\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 11 | `c11_s.r:36` | `ESTRUTURA 2\|252\|2026-11-11\|ESTRUTURA\|550\|598\|611\|48\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 11 | `c11_s.r:37` | `ESTRUTURA 2\|252\|2026-11-13\|ESTRUTURA\|551\|597\|611\|46\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 11 | `c11_s.r:38` | `ESTRUTURA 2\|252\|2026-11-17\|ESTRUTURA\|553\|598\|612\|45\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 11 | `c11_s.r:39` | `ESTRUTURA 2\|252\|2026-11-18\|ESTRUTURA\|550\|596\|610\|46\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 11 | `c11_s.r:40` | `ESTRUTURA 2\|252\|2026-11-19\|ESTRUTURA\|554\|599\|613\|45\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 11 | `c11_s.r:51` | `ESTRUTURA 3\|909\|2026-11-11\|ESTRUTURA\|831\|245\|374\|-586\|diverge_acima_60/FORA\|IMPAR\|CORTE_do_oraculo\|trabalhou \|n_batidas=4` |
+| 11 | `c11_s.r:54` | `ESTRUTURA 2\|922\|2026-11-02\|ESTRUTURA\|419\|282\|479\|-137\|diverge_acima_60/faixa\|IMPAR\|CORTE_do_oraculo\|trabalhou \|n_batidas=4` |
+| 12 | `c12_s.r:27` | `ESTRUTURA 2\|218\|2026-12-01\|ESTRUTURA\|421\|381\|632\|-40\|diverge_10_60/faixa\|IMPAR\|CORTE_do_oraculo\|trabalhou \|n_batidas=6` |
+| 12 | `c12_s.r:28` | `ESTRUTURA 2\|252\|2026-11-23\|ESTRUTURA\|552\|599\|612\|47\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 12 | `c12_s.r:29` | `ESTRUTURA 2\|252\|2026-11-24\|ESTRUTURA\|550\|596\|610\|46\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 12 | `c12_s.r:30` | `ESTRUTURA 2\|252\|2026-11-25\|ESTRUTURA\|549\|594\|609\|45\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 12 | `c12_s.r:31` | `ESTRUTURA 2\|252\|2026-11-26\|ESTRUTURA\|551\|598\|612\|47\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 12 | `c12_s.r:32` | `ESTRUTURA 2\|252\|2026-11-27\|ESTRUTURA\|550\|595\|610\|45\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 12 | `c12_s.r:33` | `ESTRUTURA 2\|252\|2026-12-01\|ESTRUTURA\|553\|601\|614\|48\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 12 | `c12_s.r:34` | `ESTRUTURA 2\|252\|2026-12-03\|ESTRUTURA\|554\|599\|614\|45\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 12 | `c12_s.r:35` | `ESTRUTURA 2\|252\|2026-12-04\|ESTRUTURA\|552\|598\|611\|46\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+
+### EV-NA-BRECHA-1611 — comp. 11: 2 · comp. 12: 0
+
+O complemento da obra registra col114 de 08/11 e col884 de 08/11 pelos papéis das batidas internas e pela origem dos descontos de pausa. `app/docs/BACKLOG.md:827`, `r1_dono_20261204.txt:51,74`.
+
+| Comp. | Fonte | Linha ESTRUTURA |
+|---|---|---|
+| 11 | `c11_s.r:27` | `ESTRUTURA 3\|114\|2026-11-08\|ESTRUTURA\|439\|429\|499\|-10\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 11 | `c11_s.r:50` | `ESTRUTURA 2\|884\|2026-11-08\|ESTRUTURA\|679\|699\|739\|20\|diverge_10_60\|par\|4\|rejeitado \|n_batidas=4` |
+
+### MOTOR-LE-O-TURNO — comp. 11: 11 · comp. 12: 0
+
+São as dez chaves da primeira atribuição de 04/12 mais col302 de 20/11, registrada como R66 no complemento. As onze têm classe `e6_zero_esp_trabalho`. `app/docs/BACKLOG.md:2470`, `app/docs/RELATO.md:1244,1279`, `r1_dono_20261204.txt:66`, `app/ponto/management/commands/e6_oraculo.py:370–372`.
+
+| Comp. | Fonte | Linha ESTRUTURA |
+|---|---|---|
+| 11 | `c11_s.r:22` | `ESTRUTURA 4\|37\|2026-11-14\|ESTRUTURA\|241\|0\|0\|-241\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
+| 11 | `c11_s.r:25` | `ESTRUTURA 3\|113\|2026-10-30\|ESTRUTURA\|242\|0\|0\|-242\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
+| 11 | `c11_s.r:26` | `ESTRUTURA 3\|113\|2026-11-01\|ESTRUTURA\|241\|0\|0\|-241\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
+| 11 | `c11_s.r:30` | `ESTRUTURA 2\|200\|2026-10-29\|ESTRUTURA\|180\|0\|0\|-180\|e6_zero_esp_trabalho\|par\|3\|em_aberto \|n_batidas=0` |
+| 11 | `c11_s.r:31` | `ESTRUTURA 2\|200\|2026-11-02\|ESTRUTURA\|180\|0\|0\|-180\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
+| 11 | `c11_s.r:41` | `ESTRUTURA 2\|296\|2026-11-02\|ESTRUTURA\|345\|0\|0\|-345\|e6_zero_esp_trabalho\|par\|0\|trabalhou \|n_batidas=0` |
+| 11 | `c11_s.r:42` | `ESTRUTURA 2\|302\|2026-11-20\|ESTRUTURA\|296\|0\|0\|-296\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
+| 11 | `c11_s.r:44` | `ESTRUTURA 2\|382\|2026-11-10\|ESTRUTURA\|418\|0\|0\|-418\|e6_zero_esp_trabalho\|par\|3\|trabalhou \|n_batidas=0` |
+| 11 | `c11_s.r:46` | `ESTRUTURA 2\|516\|2026-10-23\|ESTRUTURA\|361\|0\|0\|-361\|e6_zero_esp_trabalho\|par\|2\|folga \|n_batidas=0` |
+| 11 | `c11_s.r:47` | `ESTRUTURA 2\|727\|2026-11-10\|ESTRUTURA\|307\|0\|0\|-307\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
+| 11 | `c11_s.r:48` | `ESTRUTURA 2\|841\|2026-11-16\|ESTRUTURA\|178\|0\|0\|-178\|e6_zero_esp_trabalho\|par\|2\|folga \|n_batidas=0` |
+
+### MOTOR-LE-O-TURNO-DIA-DO-PAR — comp. 11: 2 · comp. 12: 0
+
+O complemento registra R56 e R69, as duas chaves de oito batidas, pelo pertencimento dos pares de madrugada. `app/docs/BACKLOG.md:2097`, `r1_dono_20261204.txt:56,69`.
+
+| Comp. | Fonte | Linha ESTRUTURA |
+|---|---|---|
+| 11 | `c11_s.r:32` | `ESTRUTURA 2\|200\|2026-11-03\|ESTRUTURA\|420\|598\|720\|178\|diverge_acima_60\|par\|5\|trabalhou \|n_batidas=8` |
+| 11 | `c11_s.r:45` | `ESTRUTURA 2\|382\|2026-11-11\|ESTRUTURA\|437\|854\|949\|417\|diverge_acima_60\|par\|5\|trabalhou \|n_batidas=8` |
+
+### O54 · ESPELHO-VERDADE — comp. 11: 4 · comp. 12: 0
+
+O complemento registra R67, R77 e R79 em **E3-geometria**, e R80 em **E1-sem-previsão**. `app/docs/BACKLOG.md:1505`, `r1_dono_20261204.txt:67,77,79–80`.
+
+| Comp. | Fonte | Linha ESTRUTURA |
+|---|---|---|
+| 11 | `c11_s.r:43` | `ESTRUTURA 2\|334\|2026-11-17\|ESTRUTURA\|300\|682\|805\|382\|diverge_acima_60\|par\|4\|em_aberto \|n_batidas=4` |
+| 11 | `c11_s.r:53` | `ESTRUTURA 2\|922\|2026-11-01\|ESTRUTURA\|1382\|68\|68\|-1314\|diverge_acima_60\|par\|4\|trabalhou \|n_batidas=2` |
+| 11 | `c11_s.r:55` | `ESTRUTURA 2\|935\|2026-11-18\|ESTRUTURA\|720\|160\|160\|-560\|diverge_acima_60\|par\|2\|trabalhou \|n_batidas=2` |
+| 11 | `c11_s.r:56` | `ESTRUTURA 3\|996\|2026-10-28\|ESTRUTURA\|0\|580\|580\|580\|esp_zero_e6_trabalho\|par\|1\|folga \|n_batidas=2` |
+
+### R1-NOTURNO-DOIS-CASOS — comp. 11: 2 · comp. 12: 0
+
+O BACKLOG registra os dois casos. As duas linhas de 06/12 trazem `ESTRUTURA` no campo do R1. `app/docs/BACKLOG.md:2278`, `app/docs/RELATO.md:1244`, `c11_s.r:52,58`.
+
+| Comp. | Fonte | Linha ESTRUTURA |
+|---|---|---|
+| 11 | `c11_s.r:52` | `ESTRUTURA 2\|922\|2026-10-29\|ESTRUTURA\|577\|402\|478\|-175\|diverge_acima_60\|par\|3\|trabalhou \|n_batidas=4` |
+| 11 | `c11_s.r:58` | `ESTRUTURA 2\|1010\|2026-11-05\|ESTRUTURA\|982\|687\|747\|-295\|diverge_acima_60\|par\|3\|trabalhou \|n_batidas=4` |
+
+### SEM DONO — comp. 11: 7 · comp. 12: 8
+
+Obra dona por chave [nao verificado]. Na comp. 11, col112 tem candidatura registrada para pareamento posicional. Para os outros cinco dias deste grupo na comp. 11, o RELATO aponta mecanismo no oráculo e deixa a equivalência com `ORACULO-E6-43-DEFEITOS` a conferir. O RELATO posterior registra 65/65 atribuídos em 04/12, mas as atribuições nominais desses sete dias ficam [nao verificado] no material fornecido. `app/docs/BACKLOG.md:827,839`, `app/docs/RELATO.md:1279,3170`, `c12_s.r:24–26,36–40`.
+
+| Comp. | Fonte | Linha ESTRUTURA |
+|---|---|---|
+| 11 | `c11_s.r:23` | `ESTRUTURA 3\|112\|2026-10-21\|ESTRUTURA\|546\|838\|838\|292\|diverge_acima_60\|par\|2\|trabalhou \|n_batidas=2` |
+| 11 | `c11_s.r:24` | `ESTRUTURA 3\|112\|2026-10-22\|ESTRUTURA\|541\|835\|835\|294\|diverge_acima_60\|par\|2\|trabalhou \|n_batidas=2` |
+| 11 | `c11_s.r:28` | `ESTRUTURA 3\|114\|2026-11-15\|ESTRUTURA\|499\|440\|499\|-59\|diverge_10_60\|par\|4\|feriado \|n_batidas=4` |
+| 11 | `c11_s.r:29` | `ESTRUTURA 3\|130\|2026-10-29\|ESTRUTURA\|335\|672\|730\|337\|diverge_acima_60\|par\|1\|trabalhou \|n_batidas=4` |
+| 11 | `c11_s.r:33` | `ESTRUTURA 2\|220\|2026-11-10\|ESTRUTURA\|337\|430\|486\|93\|diverge_acima_60\|par\|1\|trabalhou \|n_batidas=4` |
+| 11 | `c11_s.r:49` | `ESTRUTURA 2\|874\|2026-10-22\|ESTRUTURA\|667\|383\|383\|-284\|diverge_acima_60\|par\|3\|trabalhou \|n_batidas=2` |
+| 11 | `c11_s.r:57` | `ESTRUTURA 3\|996\|2026-11-10\|ESTRUTURA\|443\|1026\|1116\|583\|diverge_acima_60\|par\|5\|em_aberto \|n_batidas=6` |
+| 12 | `c12_s.r:24` | `ESTRUTURA 2\|202\|2026-11-26\|ESTRUTURA\|481\|529\|541\|48\|diverge_10_60\|par\|4\|trabalhou \|n_batidas=4` |
+| 12 | `c12_s.r:25` | `ESTRUTURA 2\|218\|2026-11-21\|ESTRUTURA\|98\|0\|0\|-98\|e6_zero_esp_trabalho\|par\|3\|em_aberto \|n_batidas=0` |
+| 12 | `c12_s.r:26` | `ESTRUTURA 2\|218\|2026-11-30\|ESTRUTURA\|91\|0\|0\|-91\|e6_zero_esp_trabalho\|par\|3\|em_aberto \|n_batidas=0` |
+| 12 | `c12_s.r:36` | `ESTRUTURA 2\|272\|2026-12-03\|ESTRUTURA\|252\|0\|0\|-252\|e6_zero_esp_trabalho\|par\|0\|em_aberto \|n_batidas=0` |
+| 12 | `c12_s.r:37` | `ESTRUTURA 2\|348\|2026-11-21\|ESTRUTURA\|750\|694\|694\|-56\|diverge_10_60\|par\|2\|folga \|n_batidas=2` |
+| 12 | `c12_s.r:38` | `ESTRUTURA 2\|516\|2026-11-29\|ESTRUTURA\|667\|245\|245\|-422\|diverge_acima_60\|par\|2\|trabalhou \|n_batidas=2` |
+| 12 | `c12_s.r:39` | `ESTRUTURA 2\|601\|2026-11-22\|ESTRUTURA\|576\|0\|0\|-576\|e6_zero_esp_trabalho\|par\|0\|trabalhou \|n_batidas=0` |
+| 12 | `c12_s.r:40` | `ESTRUTURA 4\|857\|2026-11-28\|ESTRUTURA\|303\|0\|0\|-303\|e6_zero_esp_trabalho\|par\|1\|trabalhou \|n_batidas=0` |
+
+**Conferência dos grupos, na ordem das tabelas.** Comp. 11: `9 + 2 + 11 + 2 + 4 + 2 + 7 = 37`. Comp. 12: `9 + 0 + 0 + 0 + 0 + 0 + 8 = 17`. **Total: `37 + 17 = 54`**, uma vez por linha `ESTRUTURA` dos anexos. `c11_s.r:14,22–58`, `c12_s.r:16,24–40`.
+
+**Entradas e saídas desde 04/12.** Na comp. 11, pela chave empresa + colab + dia, **37 ficaram, 0 saíram e 0 entraram**. As **17** linhas da comp. 12 são entradas na lista fornecida de 06/12. Entradas e saídas da própria comp. 12 desde 04/12 ficam [nao verificado], pois a rodada anterior cobre as comps. 10 e 11. Os 28 dias da comp. 10 ficam fora da comparação de chaves. `r1_dono_20261204.txt:2,10–38,46–82`, `c11_s.r:22–58`, `c12_s.r:24–40`, `aval_remede_r1_0612_1320.txt:1`.
+
+## C. Achado do placar
+
+**06/12 — ACHADO REMEDE-R1-0612.** O campo `numero de hoje` do R1 ainda cita a remedição de 24/11 e a prova correspondente, de 12 dias antes. Para `medido em`, o gerador extrai a maior data dos nomes que casam com `logs/r1remede/r1_dono_*.txt`. O RELATO registra `r1_dono_20261204.txt` nessa fonte. Com essa data, o veredito em 06/12 dá `VERDE (termometro em dia)` porque passaram dois dias e o limite é de sete. A saída efetivamente publicada em 06/12 fica [nao verificado]. `app/core/placar_estrutural.py:64,126,133–135,653–655,660–671,682–697`, `bin/gerar_estado.py:32–58,79–85,106–121,419–422`, `app/docs/RELATO.md:1244`.
+
+## 06/12 13:42 · sessao 7195935bfb2e · REMEDE-R1-0612 · sonda · origem=Code
+
+RESUMO: achado | proximo: registrar os 17 dia-colab ESTRUTURA da fila 1 | onde: app/ponto/management/commands/e6_oraculo.py:430  
+leis lidas: LEI-AKITA 8 (CLAUDE.md:29), L-099 (app/docs/LEIS.md:122), L-114 (app/docs/LEIS.md:154)
+
+O único `rc_sombra` no dado fornecido é `0`. O código do envelope devolve o status da execução. [bin/sonda_leitura.sh:241] [bin/sonda_leitura.sh:251]
+
+A transcrição abaixo é do dado raspado fornecido para a competência 12/2026 e a sombra de 06/12 às 06:04. O envelope mostra como o cabeçalho é emitido e o oráculo mostra como os totais por dono são calculados. A confirmação independente do carimbo, do hash da cópia, do hash de `script.py` e de eventuais linhas fora do recorte fica [nao verificado]. [bin/sonda_leitura.sh:219] [bin/sonda_leitura.sh:221] [app/ponto/management/commands/e6_oraculo.py:427]
+
+```text
+sonda_leitura: script.py [4cd42fa5b9168435] no cpuset 4-7, lendo sombra como leitor (LEITURA)
+
+AUTORIDADE {'dia_sem_lavratura_no_espelho': 3892, 'dias_comparados': 3691, 'bate_ate_10min': 3541, 'esp_desconta_janela_declarada': 140, 'dia_batida_impar': 243, 'diverge_acima_60': 106, 'dono_BATIDA': 97, 'impar_que_DIVERGE': 111, 'impar_no_conjunto_do_dia': 110, 'impar_dentro_da_faixa': 100, 'dia_sem_linha_no_espelho': 7182, 'dia_isento_ou_ausencia': 355, 'impar_que_BATE': 132, 'dia_sem_trabalho_ambos': 130, 'diverge_10_60': 20, 'dono_ESTRUTURA': 17, 'e6_zero_esp_trabalho': 12, 'impar_SO_POR_CORTE_do_oraculo': 1, 'dono_CADASTRO': 36, 'impar_FORA_da_faixa': 11, 'esp_zero_e6_trabalho': 12}
+AUTORIDADE erros no espelho: 0
+AUTORIDADE BATE (ate 10 min): 95.9% de 3691 dias comparados
+AUTORIDADE dos que divergem: 100 dentro da faixa piso..teto (indecidivel sem DNA), 11 FORA da faixa (contraditorio)
+AUTORIDADE paridade de quem: 110 com contagem impar no conjunto do dia (falta OU sobra batida), 1 partidos SO pelo corte do proprio oraculo
+AUTORIDADE ESTRUTURA    17 dia-colab      37.6 h    8 colabs   o sistema se contradiz ou calcula errado DADO o cadastro -- fila 1
+AUTORIDADE CADASTRO     36 dia-colab     151.5 h   26 colabs   o DNA nao descreve as batidas -- lista do admin, nao codigo
+AUTORIDADE BATIDA       97 dia-colab     523.7 h   65 colabs   falta ou sobra batida -- lista do admin, nao codigo
+AUTORIDADE SOMA        150   <- tem de ser igual a soma das classes (150)
+AUTORIDADE colabs com divergencia: 92
+CSV_POR_DONO {'BATIDA': 97, 'ESTRUTURA': 17, 'CADASTRO': 36} TOTAL 150
+CSV_PARIDADE {('IMPAR', 'BATIDA'): 83, ('par', 'ESTRUTURA'): 16, ('IMPAR', 'ESTRUTURA'): 1, ('IMPAR', 'CADASTRO'): 27, ('par', 'CADASTRO'): 9, ('par', 'BATIDA'): 14}
+CAB emp|colab|dia|dono_da_divergencia|esp_min|piso_min|teto_min|dif|classe|paridade|dono_da_paridade|veredito
+ESTRUTURA 2|202|2026-11-26|ESTRUTURA|481|529|541|48|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|218|2026-11-21|ESTRUTURA|98|0|0|-98|e6_zero_esp_trabalho|par|3|em_aberto |n_batidas=0
+ESTRUTURA 2|218|2026-11-30|ESTRUTURA|91|0|0|-91|e6_zero_esp_trabalho|par|3|em_aberto |n_batidas=0
+ESTRUTURA 2|218|2026-12-01|ESTRUTURA|421|381|632|-40|diverge_10_60/faixa|IMPAR|CORTE_do_oraculo|trabalhou |n_batidas=6
+ESTRUTURA 2|252|2026-11-23|ESTRUTURA|552|599|612|47|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-11-24|ESTRUTURA|550|596|610|46|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-11-25|ESTRUTURA|549|594|609|45|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-11-26|ESTRUTURA|551|598|612|47|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-11-27|ESTRUTURA|550|595|610|45|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-12-01|ESTRUTURA|553|601|614|48|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-12-03|ESTRUTURA|554|599|614|45|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|252|2026-12-04|ESTRUTURA|552|598|611|46|diverge_10_60|par|4|trabalhou |n_batidas=4
+ESTRUTURA 2|272|2026-12-03|ESTRUTURA|252|0|0|-252|e6_zero_esp_trabalho|par|0|em_aberto |n_batidas=0
+ESTRUTURA 2|348|2026-11-21|ESTRUTURA|750|694|694|-56|diverge_10_60|par|2|folga |n_batidas=2
+ESTRUTURA 2|516|2026-11-29|ESTRUTURA|667|245|245|-422|diverge_acima_60|par|2|trabalhou |n_batidas=2
+ESTRUTURA 2|601|2026-11-22|ESTRUTURA|576|0|0|-576|e6_zero_esp_trabalho|par|0|trabalhou |n_batidas=0
+ESTRUTURA 4|857|2026-11-28|ESTRUTURA|303|0|0|-303|e6_zero_esp_trabalho|par|1|trabalhou |n_batidas=0
+FIM_LISTA
+E6_COLABS_DIVERGENTES 92
+FIM_SONDA
+rc_sombra=0
+```
+
+## 06/12 13:39 · sessao ecec569ad46a · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+**Bloqueia 1 — falta rodar P1 na pista.** Corrigi a âncora de `regenerar_perde_o_dia` no teste. O mutante continua trocando `hoje=hoje` por `hoje=timezone.localdate()` na chamada final da regeneração. A quebra de linha fixa a indentação e evita que o padrão também case com a chamada interna do outbox. [Âncora corrigida](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-133441/app/colaboradores/tests/test_feriado_matriz_p1.py:61) · [Chamada do outbox](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-133441/app/ponto/portas/celula.py:402) · [Chamada final](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-133441/app/ponto/portas/celula.py:448) [nao verificado]
+
+- **Antes**, reproduzi em memória o `RuntimeError` do anexo. A âncora casava duas vezes e o executor exigia uma. **Depois**, os dois testes R6 passaram em memória, com dublês de CLI, relógio e persistência. Na regeneração real, o mutante fez D+1 entrar em `despachados` e acionou a asserção `MORDE:`. [Evidência no relatório](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-133441/app/r.md:12) [nao verificado]
+- **Execução normal.** O isolado e o módulo inteiro pararam no mesmo erro de importação, `_FailedTest.test_feriado_matriz_p1`, por falta de `django.core`. A busca textual e por AST encontrou zero módulos vizinhos que importam `_mutante`. [Resultados](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-133441/app/r.md:14)
+- **Histórico.** O literal do anexo corresponde à chamada final da regeneração na cópia. A linha exata em `8274f718e^` segue [nao verificado]. [Registro](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-133441/app/r.md:6)
+
+## 06/12 13:39 · sessao 195161b68a94 · FERIADO-L097-HERANCA-D1 · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: comprovar a lista de PKs e rubricas com o delta do motor na mesma sombra | onde: app/docs/PROMPTS.md:3579  
+leis lidas: L-085 (`app/docs/LEIS.md:117`), L-092 (`app/docs/LEIS.md:125`), L-097 (`app/docs/LEIS.md:115`), L-099 (`app/docs/LEIS.md:122`), L-113 (`app/docs/LEIS.md:155`), RAMO2-LEI-A (`app/docs/CORTES.md:657`), CINCO (`app/docs/PROMPTS.md:3462`), HERANCA-PELO-CINCO (`app/docs/PROMPTS.md:3579`), DINHEIRO (`.claude/skills/dinheiro-e-exportacao/SKILL.md:15`).
+
+### 1. Onde mora a cura
+
+**A herança já está no código da cópia.** O `RELATO` registra o pouso da `RAMO2-HERANCA-VAO` na `main` pelo merge `54f9b267e`, em 04/12 às 20:25. A cópia de pouso registrada é `/home/ronald/wt-pouso-ramo2-193120`, commit `a2df72fdf`. Para a `FERIADO-L097-HERANCA-D1`, o resumo do `resto_c1` registra **delta de produção zero, com prova e frota pendentes naquela etapa**. A cópia não contém `.git` nem os arquivos de `dossie_c1` e `resto_c1`. A ancestralidade do hash informado e uma wt ou commit separado da D1 ficam [nao verificado]. `app/docs/RELATO.md:9` `app/docs/RELATO.md:415` `app/docs/RELATO.md:417` `app/docs/RELATO.md:21494` `app/docs/RELATO.md:21535`
+
+No motor, `calcular_mes` resolve `data_jornada` pela herança e pelas exceções de cobertura e virada de vínculo. Usa esse dia para julgar a folga do par, calcular o período e aplicar a guarda da L-097. A partição da folga também lê o dia publicado antes de classificar a rubrica. O teste da D1 fixa o caso de vão de 5 h, D de folga comum, D+1 feriado e zero HE100-feriado sem autorização. `app/ponto/motor_calculo_v2.py:2660` `app/ponto/motor_calculo_v2.py:2729` `app/ponto/motor_calculo_v2.py:1643` `app/ponto/calculador/regras.py:398` `app/ponto/tests/test_feriado_um_juiz_porta.py:1253`
+
+As **1.552 linhas** são `FechamentoMensal` gravado × motor carregado na rodada. O cabeçalho identifica o hash do **script**, e o wrapper usa a árvore padrão ou o override `SONDA_ARVORE`. O hash do motor executado fica [nao verificado]. Se a rodada usou a `main` documentada no `RELATO`, ela já incluía a herança. Em qualquer caso, o anexo contém uma única execução e o delta antes × depois da cura fica [nao verificado]. `s.out:1` `s.out:1747` `script.py:40` `script.py:51` `bin/sonda_leitura.sh:216` `bin/sonda_leitura.sh:232` `app/docs/RELATO.md:21535`
+
+### 2. Linhas por causa e dono
+
+**HERANCA — nenhum PK confirmado pelo anexo.** A sonda imprime totais mensais. Para casar qualquer um dos dois predicados, faltam o dia D, sua classe, o feriado de D ou D+1, o par e seu dia atribuído e, para a cauda, o vão desde a saída anterior. O dono L-099 também depende de insumos do dia, como vínculo, folga definida, batidas e Cadastro × Realidade. A classificação nominal fica [nao verificado]. `script.py:57` `script.py:70` `app/docs/PROMPTS.md:3579` `app/ponto/management/commands/e6_oraculo.py:98` `app/ponto/management/commands/e6_oraculo.py:113`
+
+**Outra causa ou causa em aberto — triagem das diferenças numéricas de HE100-feriado.** São 15 PKs em outubro. Cada célula abaixo mostra `gravado → hoje`. O código pode mover as três rubricas juntas ao somar a dobra de uma folga em feriado. Há registro no código do PK **784** como folga em feriado trabalhado com 5,03 h. A causa de cada diferença mensal desta rodada fica [nao verificado]. `app/ponto/services/fechamento.py:1184` `app/ponto/services/fechamento.py:1195` `app/ponto/tests/test_bob_b2_abono_feriado_guarda.py:13` `s.out:578`
+
+| Comp. | Empresa | PK | `horas_extras_100_feriado` | `horas_extras` | `horas_extras_100` | Fonte |
+|---|---:|---:|---:|---:|---:|---|
+| 10/2026 | 2 | 191 | 8.00 → 7.0 | 8.00 → 7.0 | 8.00 → 7.0 | `s.out:30–32` |
+| 10/2026 | 2 | 203 | 0.00 → 7.08 | 0.00 → 7.08 | 0.00 → 7.08 | `s.out:43–45` |
+| 10/2026 | 2 | 242 | 0.00 → 6.85 | 0.00 → 6.85 | 0.00 → 6.85 | `s.out:65–67` |
+| 10/2026 | 2 | 263 | 7.00 → 6.0 | 11.37 → 10.37 | 7.37 → 6.37 | `s.out:76–78` |
+| 10/2026 | 2 | 309 | 0.00 → 7.16 | 0.00 → 7.16 | 0.00 → 7.16 | `s.out:101–103` |
+| 10/2026 | 2 | 382 | 7.18 → 6.99 | 7.53 → 7.34 | 7.18 → 6.99 | `s.out:141–144` |
+| 10/2026 | 2 | 476 | 0.00 → 7.4 | 0.00 → 7.4 | 0.00 → 7.4 | `s.out:326–328` |
+| 10/2026 | 2 | 617 | 0.00 → 7.01 | 0.00 → 7.01 | 0.00 → 7.01 | `s.out:455–457` |
+| 10/2026 | 2 | 784 | 0.00 → 5.03 | 0.00 → 5.03 | 0.00 → 5.03 | `s.out:578–580` |
+| 10/2026 | 2 | 864 | 0.00 → 7.48 | 0.00 → 7.48 | 0.00 → 7.48 | `s.out:680–683` |
+| 10/2026 | 2 | 941 | 7.64 → 6.64 | 7.64 → 6.64 | 7.64 → 6.64 | `s.out:909–911` |
+| 10/2026 | 2 | 944 | 0.00 → 7.04 | 0.00 → 7.04 | 0.00 → 7.04 | `s.out:912–914` |
+| 10/2026 | 2 | 951 | 0.00 → 7.35 | 0.00 → 7.35 | 0.00 → 7.35 | `s.out:921–923` |
+| 10/2026 | 3 | 82 | 7.88 → 6.71 | 9.38 → 8.21 | 7.88 → 6.71 | `s.out:1121–1123` |
+| 10/2026 | 3 | 87 | 6.24 → 6.04 | 6.24 → 6.04 | 6.24 → 6.04 | `s.out:1128–1130` |
+
+**ESTRUTURA — diferença observável de universo.** São 47 combinações de empresa, PK e competência com um lado `AUSENTE`, gerando 24 linhas cada, **1.128 ao todo**. A sonda emite todas as rubricas quando falta o registro de um lado, inclusive HE100-feriado `0.00 → AUSENTE` e `AUSENTE → 0.0`. O motivo da entrada ou saída de cada PK e seu dono formal L-099 ficam [nao verificado]. Em novembro, as 40 diferenças entre dois valores presentes são de `turnos_abertos`. `script.py:57–73` `s.out:104–127` `s.out:942–965` `s.out:1371–1543` `s.out:1568–1650` `s.out:1675–1722` `app/ponto/management/commands/e6_oraculo.py:98–110`
+
+### 3. `exportada=0` em 10/2026
+
+**É o resultado esperado, sem evidência de furo da sonda.** A flag imprime `competencia_entregue(empresa_id, mes, ano)`. O juiz procura o `ExportacaoDominio` vigente e não invalidado dessa tripla. O corte GUARDA-10-B registra outubro como pago à mão, sem TXT, e retirou `(10, 2026)` da `GUARDA_COMPETENCIA`. A guarda de recálculo exige **entrada na guarda e exportação vigente**. A flag por si só é informativa e a sonda continua em leitura. O estado atual de produção fica [nao verificado]. `s.out:3–1322` `script.py:34–53` `app/folha/export.py:661–699` `app/folha/models.py:192–225` `app/ponto/services/fechamento.py:38–52` `app/ponto/services/fechamento.py:1826–1838` `app/docs/PROMPTS.md:2967`
+
+### 4. Comando para medir na sombra existente
+
+A interface da casa é `SONDA_ARVORE="$CURA_APP" bin/sonda_leitura.sh --sombra "$SONDA"`. O wrapper regrava o env do leitor, cria uma cópia temporária, reafirma grants e acrescenta uma linha à trilha. Com a restrição de escrita, a invocação abaixo usa a credencial e a rede **já provisionadas**, monta o código somente para leitura e passa o mesmo `script.py` por stdin. A execução e a disponibilidade dessas precondições ficam [nao verificado]. `bin/sonda_leitura.sh:93–104` `bin/sonda_leitura.sh:115–164` `bin/sonda_leitura.sh:216–250` `app/config/settings/sombra.py:29–60` `app/config/settings/saas.py:119–166` `script.py:22–29`
+
+```bash
+SONDA="$PWD/logs/FERIADO-L097-HERANCA-D1/sonda_frota_c1/script.py"
+
+medir() {
+  docker run --rm -i --pull=never --read-only --log-driver=none \
+    --cpuset-cpus 4-7 --network sonda_leitura \
+    --env-file "$PWD/logs/.env_leitor" \
+    -e POSTGRES_USER=leitor -e POSTGRES_DB=sombra -e TZ=America/Sao_Paulo \
+    -e DJANGO_SETTINGS_MODULE=config.settings.sombra \
+    --mount "type=bind,source=$1,target=/app,readonly" \
+    -w /app saas-hasner-core:latest python -B -c '
+from django.conf import settings
+from django.core.management import execute_from_command_line
+
+settings.LOGGING_CONFIG = None
+execute_from_command_line([
+    "manage.py", "tenant_command", "shell", "--schema=juliani",
+    "--command", "exec(__import__(\"sys\").stdin.read())",
+])
+' < "$SONDA"
+}
+
+antes=$(medir "$BASE_APP") && depois=$(medir "$CURA_APP")
+```
+
+Para medir a **RAMO2 histórica**, `BASE_APP` é o `app/` de uma árvore existente no primeiro pai documentado do pouso, `175155eb8`, e `CURA_APP` é o `app/` da cópia certificada em `a2df72fdf`. Para medir um delta **adicional da D1**, é preciso uma árvore candidata sobre a mesma base. O `resto_c1` reporta delta de produção zero e essa candidata fica [nao verificado]. Compare `hoje` pela chave `(comp, empresa_id, colaborador_pk, rubrica)`, na união das duas saídas e com o mesmo gravado. Quando a chave aparece em só uma saída, o lado omitido vale `gravado`, pois a sonda omite igualdades. Cada execução captura seu próprio `agora`, então o anexo não comprova que duas rodadas têm o mesmo relógio de referência. `app/docs/RELATO.md:417` `app/docs/RELATO.md:21494` `app/docs/RELATO.md:21535` `app/docs/RELATO.md:21622` `script.py:31` `script.py:57–73`
 
 ## 06/12 13:36 · sessao 90bb488e7f58 · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · construtor · origem=Code
 
@@ -651,64 +915,4 @@ print("trilhas_excluidas", dict(sorted(exclusoes.items())), file=sys.stderr)
 - **Contrato temporal.** Use o `dia` gravado na descrição, pois a pergunta pode ser rechaveada. Associe a janela pelo corte da empresa. Leia a exportação mais recente anterior a `criado_em`, com desempate por `pk`, e só então teste a invalidação. Filtrar a invalidação primeiro pode ressuscitar TXT substituído implicitamente. O cadastro atual é aproximação para empresa e corte alteráveis, e a trilha não carimba `trabalha`. `app/chamados/models.py:3431–3455,3526–3528`; `app/chamados/services/vigia_fio.py:839–861`; `app/folha/export.py:661–696`; `app/folha/models.py:192–225`; `app/colaboradores/views.py:521–549,1462–1483`.
 - **Destino já decidido.** Limbo vai à Pauta DP e dia de trabalho segue cobrando pela L-050/O44. A inserção foi explicitamente deixada fora da cerca. L-092 e L-113 governam efeitos no gravado e no TXT, com precedência da L-113 fora da guarda. Contagem positiva nas duas classes exportadas aciona a obra de fila pelo registro, e a sonda ainda não mede quais eram limbo. `app/docs/RELATO.md:5942,8953`; `app/chamados/services/fabrica_da_celula.py:210–245`; `app/docs/LEIS.md:91,125,155–156`; `app/docs/BACKLOG.md:2836`.
 
-## 06/12 12:58 · sessao 73918d78e07c · - · - · origem=Ronald (tmux)
-
-**Fila e escopo.** A obra está registrada em `app/docs/BACKLOG.md:2838`. A ORDEM-VIVA-0612-1210 está no marcador e manda serializar arquivo em comum (`app/docs/BACKLOG.md:8`, `app/docs/BACKLOG.md:1982`, `app/docs/PROMPTS.md:3575`). O lançamento de `vagas_c2` consta em `app/docs/RELATO.md:406`. A colheita nominal da CURA e os diffs atuais das worktrees ficaram [nao verificado]. O formato da primeira linha consta em `.claude/skills/codex-e-agentes/SKILL.md:59`, o conteúdo do dossiê em `.claude/skills/fila-e-dossie/SKILL.md:32-34` e o campo de leis em `app/docs/PROMPTS.md:3454`.
-
-**Cruzamentos.** A origem da falha é `app/colaboradores/services/vinculo.py:318-335` e a reentrada está em `app/ponto/management/commands/censo_fase_12x36.py:417-433`. O recorte de prova tem o teste existente `app/escala/tests/test_cura_de_fase_virada_data.py:121-153`. Se a cura alterar `app/ponto/portas/celula.py`, entra em série com E4B, que também ocupa `cadastro_tipo.py`, `fechamento.py` e `chamados/models.py` (`app/docs/RELATO.md:415-417`). REG reserva `fechamento.py` e `regen_exportada.py` (`app/docs/PROMPTS.md:3562`, `app/docs/BACKLOG.md:1519`, `app/docs/RELATO.md:403`). EXP ocupa `ponto/turnos.py`, `ponto/selecao_periodo.py`, `core/views.py` e `ponto/views.py` (`app/docs/PROMPTS.md:3570`, `app/docs/RELATO.md:394`). BECO ocupa `cartorio.py` (`app/docs/RELATO.md:8`, `app/docs/RELATO.md:417`). O voo de INV e o cruzamento com FOLGA-TRAB estão registrados (`app/docs/RELATO.md:406`, `app/docs/RELATO.md:417`), mas o arquivo `cartorio.py` no diff de INV ficou [nao verificado].
-
-**Uso medido.** A execução real registrada em `app/docs/RELATO.md:5818` atingiu 4 colaboradores, 76 células e 32 chamados encerrados. O cron chama só `--lavrar` (`app/config/crons.py:638`). Executei também o juiz puro do código atual, extraído em memória, com seis entradas sintéticas. Geradora vencida ou ausente da carga deu `None`. Geradora nova deu o novo vínculo. Ausência de célula ou de carimbo permitiu o fallback. Geradora inativa com vigência na data respondeu por ela (`app/escala/alimentacao.py:240-298`). A frequência atual de falhas em produção ficou [nao verificado].
-
-**REDs adversariais.** A ação declarada `no_op` no julgamento continua fazendo escritas no executor quando atravessa essa borda. Provar que a repetição legada com célula velha e vigência posterior preserva os vínculos campo a campo e não leva a uma nova absorção (`app/colaboradores/services/vinculo.py:119-125`, `app/colaboradores/services/vinculo.py:197-258`, `app/colaboradores/services/vinculo.py:260-301`). A execução ordena segmentos por data e, após `RECUSADO`, segue. Provar com duas viradas do mesmo colaborador que uma falha da primeira nunca leva a desfazer a segunda em nova passagem (`app/ponto/management/commands/censo_fase_12x36.py:400-433`, `app/docs/PROMPTS.md:265`, `app/docs/PROMPTS.md:272`). O executor já tem `atomic` externo. Existe prova de rollback na falha do futuro, e falta o RED equivalente do passado (`app/colaboradores/services/vinculo.py:170-175`, `app/colaboradores/services/vinculo.py:318-343`, `app/ponto/tests/test_cadastro_futuro_c3.py:104-126`). Guardas de célula humana e dia lavrado merecem controles próprios. O barrado retorna intervalo e autoridade e a CLI trunca a mensagem em 120 caracteres (`app/ponto/portas/celula.py:140-154`, `app/ponto/portas/celula.py:309-336`, `app/ponto/portas/celula.py:421-426`, `app/colaboradores/services/vinculo.py:344-345`, `app/ponto/management/commands/censo_fase_12x36.py:428-430`).
-
-**Leis e padrão.** `celula soberana` é o alias registrado mais aderente (`app/docs/GLOSSARIO.md:11`). A exceção formal, a autoridade do DNA e P13 constam em `CLAUDE.md:125-132`. A exigência de autor, antes/depois e motivo está em `CLAUDE.md:26-28`. `FAMILIA-FASE-12x36` já determina escritor, regeneração, re-julgamento, trilha, reversão e repetir = `no_op` (`app/docs/PROMPTS.md:265`). A atomicidade e a retomada do mesmo ato são decisões técnicas sustentadas por essas leis. O filtro para perguntas de lei está em `CLAUDE.md:174-184`.
-
-## 06/12 12:57 · sessao 3cc4b89110ed · - · - · origem=Ronald (tmux)
-
-A reconstrução temporal do K6 usa a exportação da mesma `(empresa_id, mes, ano)` mais recente entre as que têm `gerado_em < LogAuditoria.criado_em`, com desempate pelo maior `pk`. Verifique `invalidada_em` somente depois de escolher essa versão, para preservar a regra que impede uma versão anterior de voltar a valer. Pelo literal “não invalidada antes”, `invalidada_em == criado_em` entra. `app/folha/models.py:75–102`, `app/folha/models.py:120–137`, `app/folha/models.py:192–200`, `app/folha/export.py:662–699`.
-
-A competência vem do mês e ano do fim de `janela_atual(dia, empresa)`. O dia registrado no nascimento aparece na descrição da trilha, e o `data_evento` atual pode ter sido rechaveado. Exclua conversas pela flag, pois elas também podem carregar dia. `app/ponto/janelas.py:48–75`, `app/chamados/models.py:3442–3459`, `app/chamados/models.py:3514–3532`, `app/chamados/models.py:2916–2924`, `app/chamados/services/fio.py:2132–2156`.
-
-A trilha não captura a empresa nem seu dia de corte. Empresa do colaborador e corte podem mudar no cadastro. `HistoricoVinculo` guarda posto e datas, sem capturar esses dois valores. A sonda pode reconstruir o estado da exportação no instante da trilha sob o cadastro disponível, com essa ressalva explícita. `app/chamados/models.py:3524–3528`, `app/colaboradores/models.py:46`, `app/colaboradores/models.py:321`, `app/colaboradores/models.py:548–584`, `app/colaboradores/views.py:545–549`, `app/colaboradores/views.py:1461–1484`.
-
-A classe guardada exige exportação da mesma empresa e linha em `GUARDA_COMPETENCIA`. A revisão lista somente 09/2026, com indicação de início em 23/10; a antiga linha de 10/2026 saiu e, segundo o código, nunca agiu. `app/ponto/services/fechamento.py:27–52`, `app/ponto/services/fechamento.py:1826–1838`.
-
-A exportação web registra cada nova geração. O apply de regeração usa o mesmo escritor e invalida a versão anterior e seus dados de substituição, preservando a evidência. `app/folha/views.py:254–270`, `app/folha/models.py:143–188`, `app/folha/management/commands/regerar_txt_dominio.py:121–129`.
-
-O padrão de shell `tenant_command shell --schema=juliani` aceita texto por stdin. O wrapper `bin/sonda_leitura.sh` em si regrava arquivo de credenciais, provisiona role, cria temporário e anexa log. Para a entrega textual sem arquivos, use o shell no schema já provisionado com uma conexão de leitura. `bin/sombra.sh:502–505`, `bin/sonda_leitura.sh:115–143`, `bin/sonda_leitura.sh:215–218`, `bin/sonda_leitura.sh:235–250`.
-
-## 06/12 12:57 · sessao 5045c488657d · - · - · origem=Ronald (tmux)
-
-O aval RESPOSTAS-1711-1750 item 1 já fixa a decisão operacional. Medida histórica positiva entra em fila própria, fora da cerca. A medição anterior documenta 1.845 de 13.909 por estado atual. A ordem vigente e o lançamento de `vagas_c2` estão documentados. A puxada específica fornecida pelo usuário está [nao verificado] no recorte. `app/docs/BACKLOG.md:2836`, `app/docs/PROMPTS.md:2489`, `app/docs/PROMPTS.md:3575`, `app/docs/RELATO.md:406`, `app/docs/RELATO.md:5923`.
-
-**Zero perguntas de lei.** A L-113 permite nascer em competência paga. Para a classe específica, o aval F1C4-3-EMISSORES interpretado pela L-050/O44 dá ao limbo com motivo e competência entregue o destino Pauta DP, com dia e motivo. Dia de trabalho confirmado continua a perguntar. A L-092 regula a diferença no gravado, e a consolidação L-113 × DINHEIRO 2 aplica a proteção do gravado às exportadas com guarda. Fora da guarda, exportada recalcula pela via genérica, conserva o TXT anterior e avisa o DP com os dois números quando houver alteração. A fórmula “exportada = Pauta DP” também é expressa para o sinal C13. `app/docs/LEIS.md:91`, `app/docs/LEIS.md:125`, `app/docs/LEIS.md:155`, `app/docs/LEIS.md:156`, `app/docs/PROMPTS.md:1719`, `app/docs/RELATO.md:8953`, `app/chamados/services/fabrica_da_celula.py:210`, `app/chamados/services/fabrica_da_celula.py:223`, `app/ponto/services/par_relampago_na_lista.py:24`, `CLAUDE.md:174`.
-
-O escritor é `perguntar_pela_celula`, inclusive pelo lote C20. A Pauta sai pela porta `pautas.services.escrever`. `motivos_que_o_evento_deixou` lê o mesmo predicado e dedup. O contador de fio mudo lê motivos crus, divergência já registrada. `app/chamados/services/fabrica_da_celula.py:214`, `app/chamados/services/fabrica_da_celula.py:234`, `app/chamados/services/fabrica_da_celula.py:251`, `app/chamados/services/fabrica_da_celula.py:268`, `app/chamados/services/fabrica_da_celula.py:288`, `app/chamados/management/commands/disparar_perguntas_competencia.py:110`, `app/docs/BACKLOG.md:2678`.
-
-Na sonda, use o `dia` da descrição, pois `data_evento` pode ser rechaveada. A trilha parcial e sem retrato de empresa ou corte sustenta a ressalva de usar a empresa/corte cadastrados conforme a composição do escritor. Antes de testar invalidação, selecione o TXT mais recente estritamente anterior à trilha, com desempate por PK. Isso reproduz a escolha de K6 e evita ressuscitar TXT antigo quando o último foi revogado. Cruze apenas a classe exportada com o cadastro atual da `GUARDA_COMPETENCIA`, cuja única linha é 09/2026. `app/chamados/models.py:3521`, `app/chamados/services/fio.py:1068`, `app/core/observ.py:94`, `app/chamados/services/fabrica_da_celula.py:230`, `app/chamados/services/vigia_fio.py:839`, `app/folha/models.py:120`, `app/folha/export.py:661`, `app/folha/export.py:693`, `app/ponto/services/fechamento.py:38`.
-
-## 06/12 12:55 · sessao 0b340c528331 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-RESUMO: achado 2 | proximo: Code conferir os vizinhos e certificar a suite e os RED, com revisão final do opus | onde: app/ponto/tests/test_c7_razao_sobra_sem_banco.py:148  
-leis lidas: LEI-AKITA e cláusula pétrea (`CLAUDE.md:8`, `CLAUDE.md:239`), L-020, L-099, L-113, L-123, L-126 e L-128 (`app/docs/LEIS.md:71`, `:122`, `:155`, `:144`, `:147`, `:150`), RED-CERTO e cortes E4B (`app/docs/PROMPTS.md:3225`, `:3258`, `:3265`, `:3559`, `:3572`).
-
-### Três curas da c44
-
-- **C5 — 60 testes passaram.** Antes, faltavam `invalidar_mensal_da_frota` e `Counter`, e o extrator falhava com `ValueError: malformed node or string` ao resolver o `ContextVar`. O teste agora fornece os `ContextVar`, usa o escopo real de invalidação, extrai a medição da sobra do cartório e executa os callbacks de pós-commit em memória. `app/chamados/tests/e4_apoio.py:75` · `app/ponto/tests/test_e4b_c5_sem_banco.py:51`, `:968`, `:1206`, `:1221`.
-- **Razão C15n — 11 testes passaram.** Antes, `AttributeError: 'list' object has no attribute 'order_by'` interrompia a regeneração e deixava o carimbo de novembro preenchido. O dublê agora usa a `Query` que implementa a ordenação. A asserção continua exigindo novembro e dezembro invalidados, janeiro preservado e nenhuma lavra mensal no pós-commit. `app/escala/services/cadastro_tipo.py:343` · `app/ponto/tests/test_cadastro_futuro_sem_banco.py:191` · `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:341`, `:381`.
-- **Encerramento CDP — 8 cenários passaram em V8 com transporte simulado.** Antes, seis expiravam com `Chromium sem medição concluída` e o caso de erro com recarga devolvia `frameId=undefined, loaderId=?`. O dublê agora entrega sessão, frame, loader e contexto e verifica uma única chamada a `kill`. Os sete cenários do selo vizinho de interceptação também passaram em V8. `app/core/tests/test_smoke_feriado_encerramento.py:33`, `:83`, `:111`, `:117` · `app/core/tests/test_smoke_chromium_interceptacao.py:135`.
-
-### Mutantes em memória
-
-- Forçar `recalculo_no_outbox=False` deixou **um evento em vez de dois**. Antecipar a emissão à lavra entregou o carimbo anterior no primeiro evento. Remover a guarda do callback agendou um mensal paralelo. Remover os filtros de cobrança e decisão humana fez o cartório julgar, respectivamente, a folga sem cobrança e o dia já decidido. `app/ponto/portas/celula.py:367`, `:399`, `:525`, `:595` · `app/ponto/tests/test_e4b_c5_sem_banco.py:1290`, `:1300`, `:1303`, `:1511`.
-- Suprimir `dias_frota.update(_tocadas)` manteve o carimbo de novembro preenchido e derrubou a asserção da Razão. `app/ponto/portas/celula.py:505` · `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:381`.
-- Reavaliar dentro do lote CDP devolveu `motivo=None` nos dois modos. Remover a guarda de `conclui` chamou `kill` duas vezes. Os dois mutantes derrubaram as asserções do selo. `app/core/tests/smoke_feriado_chromium.js:38`, `:125` · `app/core/tests/test_smoke_feriado_encerramento.py:83`, `:117`.
-
-### Achados vizinhos reproduzidos
-
-- **Razão C7.** `test_horizonte_invalida_a_impressao_v4_e_lavra_a_razao` e `test_fato_novo_rejulga_antes_do_horizonte_pela_v4` falham no import de `anexar_nota_de_lastro` pelo dublê. `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:148`, `:157` · `app/ponto/services/cartorio.py:1571`.
-- **Censo S4.** `test_toda_chamada_do_recalculo_esta_no_censo_declarado` acusa a chamada do consumidor do outbox fora do censo. `app/ponto/tests/test_s4_ninguem_recalcula_para_ler.py:119` · `app/chamados/reconciliador.py:1648`.
-
-A varredura Python encontrou também bloqueios de importação do Django. A rodada nativa do selo CDP parou por ausência de `node`. Suite inteira, banco, Node/Chromium reais e efeito em produção **[nao verificado]**. `app/chamados/models.py:7` · `app/ponto/services/fechamento.py:14` · `app/core/tests/test_smoke_feriado_encerramento.py:103`.
-
-_10929 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10933 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
