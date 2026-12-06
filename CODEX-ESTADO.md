@@ -1,7 +1,121 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 10:35** · publicado em **06/12/2026 10:39** (UTC-3)
+> Ultima resposta processada: **06/12/2026 11:30** · publicado em **06/12/2026 11:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 11:30 · sessao b8ef8ed9d322 · BECO-FIO-FECHADO-CELULA-ABERTA · leitura · origem=Code
+
+RESUMO: achado | proximo: corrigir o censo de 08 no laudo | onde: obra.cel:966  
+leis lidas: K9/K6, L-052, L-092, REGEN-EM-EXPORTADA e T4.2-RETENCAO-LE-O-PROTESTO. `app/folha/export.py:702`, `app/docs/LEIS.md:93`, `app/docs/LEIS.md:125`, `app/ponto/portas/regen_exportada.py:93`, `app/ponto/supra_juiz.py:29`.
+
+Pareamento de **2026-08** por `(emp, comp, colab, dia)` **1.009/1.009**, sem duplicatas nem chaves órfãs. As 1.009 tuplas mudam, incluindo 143 cujo único delta é `fato: - → dentro`. O artefato `SEM_RESPOSTA → nunca_bateu` soma **263** em 08. `main.cel:1–1009`, `obra.cel:1–1009`.  
+**31 candidatas nas quatro classes pedidas, frente às 47 do laudo.** São **17 `FURO_COM_COBRANCA_MORTA`** (7 `fora_na_borda`, 10 `pos_demissao_dp`), **12 `FURO_PRE_ADOCAO`** e **2 `FURO_SEM_COBRANCA`** (todas `fora_na_borda`), **0 `furo → concorde`** e **0 candidatas `pos_demissao_cura`**. A regra de vínculo dispensa falta de batida em 21 dessas chaves, e pré-adoção já isenta de cobrança. Os 10 casos `pos_demissao_dp` ficam depois do corte de data do informativo de rescisão. O resultado de um rejulgamento sem a K9 e a exibição efetiva ao DP são [nao verificado]. `main.cel:1–1009`, `obra.cel:1–1009`, `app/escala/services/leitor_celula.py:21–27`, `app/ponto/services/furos_sem_cobranca.py:35`, `app/ponto/supra_juiz.py:47–49`, `app/folha/export.py:1374–1385`.  
+**0 dessas mudanças são gravadas pelo caminho genérico do Cartório.** K9 consulta a competência da célula, fechada por exportação vigente ou holerite publicado do próprio colaborador. Para `fora_vinculo`, o `continue` vem antes da lavra, tanto no ramo sem adesão quanto no principal. `K9_FECHADA` é a marca do bloqueio no anexo. A retificação de exportada segue pela porta REGEN. Execução em produção [nao verificado]. `app/folha/export.py:693–733`, `app/ponto/services/cartorio.py:1216–1233`, `:1353–1355`, `:1486–1489`, `:1986–2014`, `app/ponto/portas/regen_exportada.py:113–123`, `:180–191`.
+
+| Comp. | Tupla main → obra (`veredito, protesto, fato`) | N | Exemplo nos dois anexos |
+|---|---|---:|---|
+| 2026-08 | `concorde, SEM_PROTESTO, - → concorde, K9_FECHADA, fora_na_borda` | 311 | `main.cel:1`, `obra.cel:1` |
+| 2026-08 | `concorde, SEM_PROTESTO, - → concorde, K9_FECHADA, pos_demissao_cura` | 179 | `main.cel:65`, `obra.cel:65` |
+| 2026-08 | `concorde, SEM_PROTESTO, - → concorde, K9_FECHADA, pos_demissao_dp` | 66 | `main.cel:607`, `obra.cel:607` |
+| 2026-08 | `concorde, SEM_PROTESTO, - → concorde, SEM_PROTESTO, dentro` | 137 | `main.cel:2`, `obra.cel:2` |
+| 2026-08 | `-, SEM_RESPOSTA, - → nunca_bateu, K9_FECHADA, pos_demissao_cura` | 258 | `main.cel:79`, `obra.cel:79` |
+| 2026-08 | `-, SEM_RESPOSTA, - → nunca_bateu, K9_FECHADA, fora_na_borda` | 5 | `main.cel:159`, `obra.cel:159` |
+| 2026-08 | `furo, FURO_COM_COBRANCA_MORTA, - → furo, K9_FECHADA, fora_na_borda` | 7 | `main.cel:64`, `obra.cel:64` |
+| 2026-08 | `furo, FURO_COM_COBRANCA_MORTA, - → furo, K9_FECHADA, pos_demissao_dp` | 10 | `main.cel:966`, `obra.cel:966` |
+| 2026-08 | `furo, FURO_PRE_ADOCAO, - → furo, K9_FECHADA, fora_na_borda` | 12 | `main.cel:635`, `obra.cel:635` |
+| 2026-08 | `furo, FURO_SEM_COBRANCA, - → furo, K9_FECHADA, fora_na_borda` | 2 | `main.cel:169`, `obra.cel:169` |
+| 2026-08 | `furo, FURO_PARCIAL, - → furo, FURO_PARCIAL, dentro` | 1 | `main.cel:902`, `obra.cel:902` |
+| 2026-08 | `indefinida, PREVISTO_COM_DIA_INDEFINIDO, - → indefinida, K9_FECHADA, fora_na_borda` | 10 | `main.cel:38`, `obra.cel:38` |
+| 2026-08 | `indefinida, PREVISTO_COM_DIA_INDEFINIDO, - → indefinida, PREVISTO_COM_DIA_INDEFINIDO, dentro` | 3 | `main.cel:596`, `obra.cel:596` |
+| 2026-08 | `fato_sem_previsao, FATO_SEM_PREVISAO, - → fato_sem_previsao, K9_FECHADA, fora_na_borda` | 1 | `main.cel:911`, `obra.cel:911` |
+| 2026-08 | `faltou, ADMIN, - → faltou, ADMIN, dentro` | 2 | `main.cel:873`, `obra.cel:873` |
+| 2026-08 | `trabalhou, ADMIN, - → trabalhou, K9_FECHADA, pos_demissao_dp` | 5 | `main.cel:979`, `obra.cel:979` |
+
+**31 candidatas por chave.** Em todas, o veredito é `furo → furo` e o fato é `- →` a classe indicada na última coluna. `main.cel:64–981`, `obra.cel:64–981`.
+```text
+2 2026-08 223 2026-08-06 FURO_COM_COBRANCA_MORTA → K9_FECHADA fora_na_borda    main.cel:64 obra.cel:64
+2 2026-08 448 2026-08-07 FURO_SEM_COBRANCA       → K9_FECHADA fora_na_borda    main.cel:169 obra.cel:169
+2 2026-08 630 2026-08-05 FURO_COM_COBRANCA_MORTA → K9_FECHADA fora_na_borda    main.cel:312 obra.cel:312
+2 2026-08 728 2026-08-08 FURO_COM_COBRANCA_MORTA → K9_FECHADA fora_na_borda    main.cel:375 obra.cel:375
+2 2026-08 831 2026-08-17 FURO_SEM_COBRANCA       → K9_FECHADA fora_na_borda    main.cel:581 obra.cel:581
+2 2026-08 858 2026-08-20 FURO_COM_COBRANCA_MORTA → K9_FECHADA fora_na_borda    main.cel:629 obra.cel:629
+2 2026-08 866 2026-07-23 FURO_PRE_ADOCAO         → K9_FECHADA fora_na_borda    main.cel:635 obra.cel:635
+2 2026-08 866 2026-08-04 FURO_COM_COBRANCA_MORTA → K9_FECHADA fora_na_borda    main.cel:647 obra.cel:647
+2 2026-08 891 2026-07-21 FURO_PRE_ADOCAO         → K9_FECHADA fora_na_borda    main.cel:833 obra.cel:833
+2 2026-08 891 2026-07-23 FURO_PRE_ADOCAO         → K9_FECHADA fora_na_borda    main.cel:835 obra.cel:835
+2 2026-08 891 2026-07-25 FURO_PRE_ADOCAO         → K9_FECHADA fora_na_borda    main.cel:837 obra.cel:837
+2 2026-08 891 2026-07-27 FURO_PRE_ADOCAO         → K9_FECHADA fora_na_borda    main.cel:839 obra.cel:839
+2 2026-08 891 2026-07-29 FURO_PRE_ADOCAO         → K9_FECHADA fora_na_borda    main.cel:841 obra.cel:841
+2 2026-08 891 2026-07-31 FURO_PRE_ADOCAO         → K9_FECHADA fora_na_borda    main.cel:843 obra.cel:843
+2 2026-08 891 2026-08-02 FURO_PRE_ADOCAO         → K9_FECHADA fora_na_borda    main.cel:845 obra.cel:845
+2 2026-08 891 2026-08-04 FURO_PRE_ADOCAO         → K9_FECHADA fora_na_borda    main.cel:847 obra.cel:847
+2 2026-08 891 2026-08-06 FURO_PRE_ADOCAO         → K9_FECHADA fora_na_borda    main.cel:849 obra.cel:849
+2 2026-08 891 2026-08-08 FURO_PRE_ADOCAO         → K9_FECHADA fora_na_borda    main.cel:851 obra.cel:851
+2 2026-08 891 2026-08-10 FURO_PRE_ADOCAO         → K9_FECHADA fora_na_borda    main.cel:853 obra.cel:853
+3 2026-08 172 2026-08-12 FURO_COM_COBRANCA_MORTA → K9_FECHADA fora_na_borda    main.cel:892 obra.cel:892
+4 2026-08 31  2026-08-19 FURO_COM_COBRANCA_MORTA → K9_FECHADA fora_na_borda    main.cel:933 obra.cel:933
+4 2026-08 510 2026-07-21 FURO_COM_COBRANCA_MORTA → K9_FECHADA pos_demissao_dp main.cel:966 obra.cel:966
+4 2026-08 510 2026-07-22 FURO_COM_COBRANCA_MORTA → K9_FECHADA pos_demissao_dp main.cel:967 obra.cel:967
+4 2026-08 510 2026-07-23 FURO_COM_COBRANCA_MORTA → K9_FECHADA pos_demissao_dp main.cel:968 obra.cel:968
+4 2026-08 510 2026-07-24 FURO_COM_COBRANCA_MORTA → K9_FECHADA pos_demissao_dp main.cel:969 obra.cel:969
+4 2026-08 510 2026-07-27 FURO_COM_COBRANCA_MORTA → K9_FECHADA pos_demissao_dp main.cel:972 obra.cel:972
+4 2026-08 510 2026-07-28 FURO_COM_COBRANCA_MORTA → K9_FECHADA pos_demissao_dp main.cel:973 obra.cel:973
+4 2026-08 510 2026-07-29 FURO_COM_COBRANCA_MORTA → K9_FECHADA pos_demissao_dp main.cel:974 obra.cel:974
+4 2026-08 510 2026-07-30 FURO_COM_COBRANCA_MORTA → K9_FECHADA pos_demissao_dp main.cel:975 obra.cel:975
+4 2026-08 510 2026-07-31 FURO_COM_COBRANCA_MORTA → K9_FECHADA pos_demissao_dp main.cel:976 obra.cel:976
+4 2026-08 510 2026-08-05 FURO_COM_COBRANCA_MORTA → K9_FECHADA pos_demissao_dp main.cel:981 obra.cel:981
+```
+
+## 06/12 11:25 · sessao 0078d4ba0cd3 · BECO-FIO-FECHADO-CELULA-ABERTA · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: completar o anexo raspado a partir da linha cortada | onde: obra.wrapper:964
+
+leis lidas: K9 fecha a célula por TXT vigente da empresa ou holerite publicado do colaborador (`app/folha/export.py:693–699`, `:722–733`). A L-092 registra a proteção do gravado e a porta REGEN. A L-113 altera a regra de recálculo (`app/docs/LEIS.md:125`, `:155`).
+
+| Tupla `(veredito, protesto, fato)` main → obra | 2026-08 | 2026-09 | 2026-10 |
+|---|---:|---:|---:|
+| `(concorde, SEM_PROTESTO, -)` → `(concorde, SEM_PROTESTO, dentro)` | 98 | 16 | — |
+| `(concorde, SEM_PROTESTO, -)` → `(concorde, K9_FECHADA, fora_na_borda)` | 275 | 16 | — |
+| `(concorde, SEM_PROTESTO, -)` → `(concorde, K9_FECHADA, pos_demissao_cura)` | 170 | 58 | — |
+| `(concorde, SEM_PROTESTO, -)` → `(concorde, K9_FECHADA, pos_demissao_dp)` | 19 | 0 | — |
+| `(-, SEM_RESPOSTA, -)` → `(nunca_bateu, K9_FECHADA, fora_na_borda)` | 5 | 0 | — |
+| `(-, SEM_RESPOSTA, -)` → `(nunca_bateu, K9_FECHADA, pos_demissao_cura)` | 258 | 13 | — |
+| `(indefinida, PREVISTO_COM_DIA_INDEFINIDO, -)` → `(indefinida, PREVISTO_COM_DIA_INDEFINIDO, dentro)` | 1 | 0 | — |
+| `(indefinida, PREVISTO_COM_DIA_INDEFINIDO, -)` → `(indefinida, K9_FECHADA, fora_na_borda)` | 9 | 0 | — |
+| `(furo, FURO_COM_COBRANCA_MORTA, -)` → `(furo, K9_FECHADA, fora_na_borda)` | 5 | 0 | — |
+| `(furo, FURO_PRE_ADOCAO, -)` → `(furo, K9_FECHADA, fora_na_borda)` | 12 | 0 | — |
+| `(furo, FURO_SEM_COBRANCA, -)` → `(furo, K9_FECHADA, fora_na_borda)` | 2 | 0 | — |
+| **Chaves pareadas / universo declarado** | **854 / 1.009** | **103 / 1.470** | **0 / 345** |
+
+Contagens só das linhas completas pareadas por `(emp, comp, colab, dia)`. O zero vale para o trecho pareado. `—` indica [nao verificado]. Das 450 mudanças brutas informadas, o trecho confirma 276 saídas de `SEM_RESPOSTA` para `nunca_bateu`. As 174 restantes ficam [nao verificado]. `main.wrapper:7–1239`, `:3281–3286` · `obra.wrapper:7–964`.
+
+**DP.** O trecho confirma **19 candidatos** nas classes pedidas, todos `fora_na_borda`: 5 `FURO_COM_COBRANCA_MORTA`, 12 `FURO_PRE_ADOCAO` e 2 `FURO_SEM_COBRANCA`. Foram observados 0 `furo → concorde` e 0 candidatos `pos_demissao_cura` nesse trecho. O total de **47** do laudo fica [nao verificado]. Os 9 `indefinida → indefinida` com troca de protesto são casos de cadastro. `obra.wrapper:44–859` · `app/escala/services/leitor_celula.py:25–27` · `app/ponto/supra_juiz.py:347–385`.
+
+**Escrita genérica.** **0 para as células fechadas que o Cartório classifica fora do vínculo**, inclusive com `forcar=True`. A guarda roda com a ata do ato, antes da lavra, tanto no ramo sem adesão quanto no normal, e o contador da guarda também impede a escrita de precedência. Isso cobre `fora_na_borda` e `pos_demissao_cura`; células `dentro` seguem pelo julgamento normal. A retificação da exportada passa pela REGEN com motivo explícito. `app/ponto/services/cartorio.py:1216–1233`, `:1353–1355`, `:1483–1489`, `:2208–2210` · `app/escala/services/leitor_celula.py:15–27` · `app/ponto/portas/regen_exportada.py:117–123`, `:180–191`.
+
+**Células candidatas pareadas** — `emp comp colab dia antes→depois`. Em cada linha, `furo` permanece, o fato passa de `-` a `fora_na_borda` e a seta mostra o protesto. As referências são `main.wrapper` e `obra.wrapper`.
+
+```text
+2 2026-08 223 2026-08-06 FURO_COM_COBRANCA_MORTA→K9_FECHADA main.wrapper:70 obra.wrapper:70
+2 2026-08 630 2026-08-05 FURO_COM_COBRANCA_MORTA→K9_FECHADA main.wrapper:441 obra.wrapper:318
+2 2026-08 728 2026-08-08 FURO_COM_COBRANCA_MORTA→K9_FECHADA main.wrapper:520 obra.wrapper:381
+2 2026-08 858 2026-08-20 FURO_COM_COBRANCA_MORTA→K9_FECHADA main.wrapper:898 obra.wrapper:635
+2 2026-08 866 2026-08-04 FURO_COM_COBRANCA_MORTA→K9_FECHADA main.wrapper:916 obra.wrapper:653
+2 2026-08 866 2026-07-23 FURO_PRE_ADOCAO→K9_FECHADA main.wrapper:904 obra.wrapper:641
+2 2026-08 891 2026-07-21 FURO_PRE_ADOCAO→K9_FECHADA main.wrapper:1102 obra.wrapper:839
+2 2026-08 891 2026-07-23 FURO_PRE_ADOCAO→K9_FECHADA main.wrapper:1104 obra.wrapper:841
+2 2026-08 891 2026-07-25 FURO_PRE_ADOCAO→K9_FECHADA main.wrapper:1106 obra.wrapper:843
+2 2026-08 891 2026-07-27 FURO_PRE_ADOCAO→K9_FECHADA main.wrapper:1108 obra.wrapper:845
+2 2026-08 891 2026-07-29 FURO_PRE_ADOCAO→K9_FECHADA main.wrapper:1110 obra.wrapper:847
+2 2026-08 891 2026-07-31 FURO_PRE_ADOCAO→K9_FECHADA main.wrapper:1112 obra.wrapper:849
+2 2026-08 891 2026-08-02 FURO_PRE_ADOCAO→K9_FECHADA main.wrapper:1114 obra.wrapper:851
+2 2026-08 891 2026-08-04 FURO_PRE_ADOCAO→K9_FECHADA main.wrapper:1116 obra.wrapper:853
+2 2026-08 891 2026-08-06 FURO_PRE_ADOCAO→K9_FECHADA main.wrapper:1118 obra.wrapper:855
+2 2026-08 891 2026-08-08 FURO_PRE_ADOCAO→K9_FECHADA main.wrapper:1120 obra.wrapper:857
+2 2026-08 891 2026-08-10 FURO_PRE_ADOCAO→K9_FECHADA main.wrapper:1122 obra.wrapper:859
+2 2026-08 448 2026-08-07 FURO_SEM_COBRANCA→K9_FECHADA main.wrapper:246 obra.wrapper:175
+2 2026-08 831 2026-08-17 FURO_SEM_COBRANCA→K9_FECHADA main.wrapper:850 obra.wrapper:587
+```
 
 ## 06/12 10:35 · sessao c3de6969b5db · BECO-FIO-FECHADO-CELULA-ABERTA · construtor · origem=Code
 
@@ -614,88 +728,4 @@ O módulo C11 rodou na base, com 31 testes concluídos e 2 erros ao importar `dj
 - O extrato passou a pedir cobertura na competência e segue lendo os abertos do espelho. O selo sem banco passou em uma execução. [app/relatorios/views.py:557] [app/relatorios/tests/test_razao_sobra_extrato_sem_banco.py:13] [nao verificado]
 - O teste pré-aplicado da posição exige a chamada direta de `pdf_espelho._folha_manda` e a grade direta, em choque com o selo da main e a publicação pelo espelho. [app/folha/tests/test_rescisao.py:384] [app/relatorios/tests/test_falta_um_significado.py:163] [nao verificado]
 
-## 06/12 09:06 · sessao 0867bccec22c · BECO-FIO-FECHADO-CELULA-ABERTA · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: unificar a classe no T4.2 e inverter o RED da lavra fechada | onde: app/chamados/tests/test_o66_classe_c_memoria.py:291-317
-
-leis lidas: LEI-AKITA 2/5/9/11 `CLAUDE.md:14-36`, O66-CURA e GRADE-E-O66 item 2 `app/docs/PROMPTS.md:3550-3551`, LEI-DESLIGADO-NAO-TRAVA e DESLIGAR-LIQUIDA-TUDO `app/docs/BACKLOG.md:732-733`, juiz `esta_desligado` `app/docs/CORTES.md:524`, GRADE-SEM-VÍNCULO (b) `app/docs/PROMPTS.md:1437-1438`, DINHEIRO 1 `.claude/skills/dinheiro-e-exportacao/SKILL.md:15-29`, REGEN `app/ponto/portas/regen_exportada.py:2-19`, TRES-DA-MANHA-0612-0905 item 3 no enunciado, localização na cópia [nao verificado].
-
-### 1. T4.2 hoje
-
-`_fora` é uma variável local de `grade_da_celula(colab, ini, fim, *, celulas=None, escalas=None)`. Com `d` = dia, `D` = demissão, `A` = admissão e `F` = `_teve_fato`, o predicado exato é `(D and (d > D or (d == D and not F))) or (A and d < A and not F)`. `F` é `bool(ata.get('minutos_realizados')) or int(n_celulas or 0) - int(n_missing or 0) > 0`. Lâmpada dispensada lavrada pode satisfazer `F`. O predicado dispensa `esta_desligado` e `n_bat`. Depois de `D`, dá `fora_vinculo` mesmo com fato e devolve a base com minutos zerados. `app/escala/services/leitor_celula.py:350-393`
-
-Quem executa `_fora` é o próprio laço da grade. O cartório chama a grade para um dia com a ata **desta lavra**. Folha, tarefa do dia e supra-juiz de comando também leem a porta pública. `app/ponto/services/cartorio.py:1459-1466` · `app/folha/export.py:329-338` · `app/chamados/services/tarefa_do_dia.py:696` · `app/ponto/management/commands/supra_juiz.py:129`
-
-### 2. GRADE-E-O66-LEI-0512-2045, item 2 literal
-
-> (2) Resposta a lei O66 das 20:23: DECIDIDO PELA LEI-DESLIGADO-NAO-TRAVA + DESLIGAR-LIQUIDA-TUDO (13/11): a demissao manda, lida pelo juiz esta_desligado; dia depois da demissao SEM batida nao e exigivel (col970: 0 batidas depois de 18/10). Desligado COM batida depois da demissao e cadastro errado, nao codigo: col510 emp4 tem 237 batidas depois de 06/02 -> nenhuma cura por codigo nele, linha para o DP (readmissao) e medir se as horas dele estao fora do TXT. Medir a comp 11 (78 sem canal) separando: desligado sem batida (cura) x desligado com batida (DP) x outros. Proibido: mexer em vinculo ou demissao (! e do DP), barrar batida. Segue a fila; PAREI so em lei ou !.
-
-`app/docs/PROMPTS.md:3551` · `app/docs/BACKLOG.md:1521`
-
-A classe DP é do desligado com batida posterior. Uma célula sem batida própria pode pertencer à classe DP, como a fixture que julga `D+1` com batida em `D+6`. `app/docs/PROMPTS.md:3551` · `app/chamados/tests/test_o66_classe_c_memoria.py:291-310`
-
-### 3. Os três predicados e seus consumidores
-
-| Sítio | Predicado e diferença exata | Consumo |
-|---|---|---|
-| K9 | Retorna `False` em D5, sem dispensa, em `d >= D` com `esta_desligado=False`, em aberta ou em `d > D` com alguma batida apurável desde 00h civil de `D+1`, sem limite superior. Nos demais casos retorna `True`. Assim, um `fora_vinculo` do T4.2 só congela se passar por todos esses filtros. A batida posterior pode estar fora da janela julgada. `app/ponto/services/cartorio.py:1170-1203` | O `continue` pula julgamento e carimbo. A guarda conta o bloqueio mesmo na relavra forçada. `app/ponto/services/cartorio.py:1172-1175,1200-1203,1468-1469,1952-1975` |
-| `:1467` | Dispensa = `fora_vinculo and not n_bat`. Diverge do `fora_vinculo` exatamente quando este é verdadeiro e `n_bat > 0`. `n_bat` conta marcas da grade do turno sem `missing` nem `dispensada`, mais órfãs. A ata do T4.2 conta dispensadas como fato e seu `_teve_fato` não testa órfãs diretamente. `app/ponto/services/cartorio.py:1433-1467` · `app/escala/services/leitor_celula.py:380-389` | Alimenta K9, `falta_batida_exigivel` no classificador e o ramo `cobrado` com chamado vivo. O `fora_vinculo` bruto entra na impressão. `app/ponto/services/cartorio.py:1468,1492,1553-1563` |
-| Supra | Só com `ec is None`, `_apos_demissao = D is not None and d > D`. Nesse ramo coincide com o pós-demissão do T4.2, inclusive com fato ou estado ativo. Deixa de fora os outros dois casos do T4.2, `d == D` sem fato e pré-admissão sem fato. Com `ec` presente, nem faz a comparação. `app/ponto/supra_juiz.py:194-214` · `app/escala/services/leitor_celula.py:385-393` | Veta somente `sem_vinculo_em_dia_de_trabalho`. `sem_vinculo_no_dia` segue verdadeiro quando `ec is None`. O insumo chega aos ramos de `PREVISTO_COM_DIA_INDEFINIDO` e ao oráculo E6. `app/ponto/supra_juiz.py:208-210,259-268,421-424,466-471` · `app/ponto/management/commands/e6_oraculo.py:98,187-188` |
-
-### 4. Censo fora dos quatro sítios
-
-| Sítio | Perguntar ao T4.2? |
-|---|---|
-| `raiox_export` recorta os dias de furo em `D`, inclusive. `app/folha/views.py:595,632-647` | **Sim**, para exigibilidade diária. `furos_por_dia` já lê `grade_da_celula`. `app/relatorios/furos.py:200` |
-| `prontidao` compara `D` com o início para rotular rescisão e encurta `fim` no caminho sem resumo. O acumulador já lê a grade da janela inteira. `app/folha/export.py:1187-1229` | **Sim** para o previsto por dia, que já vem da grade. A classificação mensal de rescisão continua na folha. `app/folha/export.py:54-60,1219-1232` |
-| `_dias_sem_decisao` recorta `[ini, fim]` por `A/D` para retenção e informativo de rescisão. Tem também isenção específica de `sem_celula` em `d == D`. `app/folha/export.py:1335-1351,1376-1400,1417-1434` | **Sim** para exclusão por exigibilidade diária, em revisão própria de folha. Retenção pelo veredito lavrado e a exceção de rescisão têm contratos próprios. `app/folha/export.py:1300-1327,1422-1432` |
-| Outros comparadores de data encontrados: rescisão do TXT, universo mensal, disponibilidade para cobertura, efetivação agendada e contagem diagnóstica de células posteriores. `app/folha/export.py:54-60` · `app/ponto/services/fechamento.py:550-562` · `app/ponto/utils.py:141-181` · `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:39-41` · `app/colaboradores/management/commands/fechar_vinculo_de_desligado.py:35-47` | **Não.** São perguntas sobre roteamento, seleção, execução cadastral ou posição no calendário. A vigência da escala geradora também tem autoridade própria. `app/escala/alimentacao.py:213-224,240-245,281-297` |
-
-### 5. Contrato da c81 e portão de pouso [nao verificado]
-
-O mesmo T4.2 precisa entregar uma resposta que distinga **pós-demissão em cura** de **pós-demissão classe DP**, além da dispensa diária que `:1467` consome. Para classificar DP, perguntar a `esta_desligado` e à fonte `batidas_apuraveis` no recorte pós-`D` do colaborador, inclusive fora da janela. Preservar o fato da ata nas bordas de admissão e no próprio dia da demissão. O supra lê a condição pós-demissão dessa mesma resposta para a restrição E1. `app/docs/PROMPTS.md:3551` · `app/colaboradores/services/desligamento.py:25-39` · `app/ponto/turnos.py:2908-2939` · `app/escala/services/leitor_celula.py:380-393` · `app/ponto/supra_juiz.py:194-214`
-
-K9 precisa decidir o congelamento da célula fechada **antes da lavra**, tanto para a cura quanto para DP, inclusive com `n_bat > 0`. A dispensa O66 da classe DP fica desligada também na aberta. Prova da falha atual: o teste fechado com batida em outro dia espera `concorde`, contador de bloqueio zero e carimbos novos. O RED deve exigir `furo`, ata, impressão e carimbos preservados. `app/ponto/services/cartorio.py:1174-1203,1465-1469,1553-1563,1947-1975` · `app/chamados/tests/test_o66_classe_c_memoria.py:291-317` · `app/docs/PROMPTS.md:3551`
-
-A leitura de fechada usa o mês/ano do **fim da janela da empresa**, com cache por competência no ato. `competencia_fechada_para_celula` responde verdadeiro com TXT vigente ou holerite do próprio colaborador em lote publicado. Antes do pouso, o aval do enunciado exige DINHEIRO 1 e a lista de células fechadas candidatas a `furo → concorde`, com mudança só pela REGEN mediante `!` do Ronald. Resultado de DINHEIRO 1, lista, contagem e impacto no TXT de produção [nao verificado]. `app/ponto/services/cartorio.py:1166-1168,1180-1189` · `app/ponto/janelas.py:71-74` · `app/folha/export.py:695-733` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:15-36` · `app/ponto/portas/regen_exportada.py:87-121`
-
-### 6. Matriz RED para a c81
-
-Usar o ramo normal com adesão anterior, célula previamente em `furo` nos casos de cura/DP e turno encerrado. No supra, exercitar também `ec=None` com `cel.trabalha=True` para alcançar a guarda E1. `app/chamados/tests/test_o66_classe_c_memoria.py:38-47,291-317` · `app/ponto/supra_juiz.py:194-214,466-471`
-
-| Caso | T4.2 | K9 / `:1467` | Supra |
-|---|---|---|---|
-| Desligado sem batida pós-`D`, **aberta** | Fora, elegível à cura | K9 deixa passar, dispensa ativa, `furo → concorde` na fixture de furo puro | Sem furo por falta e sem acusação E1 pelo pós-`D`. `app/docs/PROMPTS.md:3551` · `app/ponto/supra_juiz.py:347-385,466-471` |
-| Mesmo caso, **fechada** | Mesma classe | K9 congela mesmo com `forcar=True`, dispensa fica como insumo | O cartório sai antes de classificar. `app/ponto/services/cartorio.py:1170-1203,1465-1469` · `app/chamados/tests/test_o66_classe_c_memoria.py:291-314` |
-| Desligado com batida pós-`D`, **aberta** | DP. Testar marca no dia e só em outro dia | K9 sem bloqueio de competência, dispensa inativa e sem cura O66 | Lê pós-`D` do T4.2, preserva a restrição E1 e encaminha a classe ao DP. `app/docs/PROMPTS.md:3551` · `app/ponto/supra_juiz.py:206-210` |
-| Mesmo caso, **fechada** | DP nas duas variantes | K9 congela nas duas, dispensa inativa e gravado íntegro | O cartório sai antes de classificar. `app/ponto/services/cartorio.py:1465-1469,1947-1975` · `app/chamados/tests/test_o66_classe_c_memoria.py:291-317` |
-| Pré-admissão | Fora sem fato. Com fato de ata, conserva o dia | Com EC vigente na fixture, dispensa no primeiro caso, K9 congela a fechada elegível. Com fato, sem dispensa O66 | Pré-admissão por si só não aciona a restrição **pós**-`D` do E1. `app/escala/services/leitor_celula.py:380-393` · `app/ponto/supra_juiz.py:194-214` · `app/chamados/tests/test_o66_classe_c_memoria.py:175-187,291-314` |
-| Férias integrais, dentro do vínculo | Conserva `ausencia` | Sem dispensa O66 e sem bloqueio K9 por O66 | Cobertura integral cala falta. Férias com fato mantêm o ramo próprio. `app/escala/utils.py:1195-1203` · `app/escala/services/leitor_celula.py:389-398` · `app/ponto/supra_juiz.py:282-283,327-330,415-420` |
-| Ativo, dia de trabalho encerrado, sem cobertura e sem batida | Dentro. Incluir `d > D` com data cadastrada e desligamento ainda não efetivado | Sem dispensa O66 e sem bloqueio K9 por O66 | Continua elegível a `FURO_SEM_COBRANCA` com os demais insumos satisfeitos. `app/docs/PROMPTS.md:3551` · `app/colaboradores/services/desligamento.py:25-39,95-98` · `app/ponto/supra_juiz.py:327-330,375-385` |
-
-RED de borda adicional: no próprio dia `D`, preservar a distinção entre zero fato, batida e lâmpada dispensada. O aval transcrito fala de **depois** de `D`. `app/docs/PROMPTS.md:3551` · `app/chamados/tests/test_o66_classe_c_memoria.py:156-173,189-219`
-
-### 7. Arquivos e obras em voo
-
-Núcleo da c81: `app/escala/services/leitor_celula.py:350-393`, `app/ponto/services/cartorio.py:1170-1203,1459-1469`, `app/ponto/supra_juiz.py:155-214` e o RED em `app/chamados/tests/test_o66_classe_c_memoria.py:291-317`. Se mudar a assinatura dos carregadores do supra, os demais chamadores estão em `app/escala/services/cadastro_realidade.py:201`, `app/ponto/management/commands/emitir_furo_retroativo.py:70-73`, `app/ponto/management/commands/supra_juiz.py:175-178` e `app/ponto/management/commands/e6_oraculo.py:187-188`.
-
-Interseção direta com os quatro arquivos de EXPIRAÇÃO informados no enunciado: **nenhuma no núcleo**. Há dependência de leitura de `batidas_apuraveis` em `turnos.py`. A lista efetiva de arquivos modificados pelas outras obras em voo [nao verificado]. `app/docs/BACKLOG.md:1220` · `app/ponto/services/cartorio.py:1242-1244` · `app/ponto/turnos.py:2908-2939`
-
-### 8. Lateral de custo
-
-**Uma chamada de grade por célula do ramo normal, zero consultas extras a `EscalaColaborador` por essa chamada no caminho atual.** O cartório fornece `celulas=` e `ata_do_dia` sempre põe `minutos_previstos` como inteiro, inclusive zero. A dispensa e o teto preservam a chave. A consulta citada no laudo só roda se a célula trabalha, o previsto da ata é `None` e a lista de escalas ainda não foi alimentada. Nesse caminho do leitor, é uma carga por chamada, reutilizada pelos demais dias da mesma janela. Tempo e custo de frota [nao verificado]. `app/ponto/services/cartorio.py:753-763,823-836,930-940,1459-1465` · `app/escala/services/leitor_celula.py:361-374,399-412`
-
-## 06/12 07:46 · sessao 986deb419df2 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-Corrigi o driver CDP para descartar apenas a interceptação cancelada do auxiliar do documento anterior. O sucesso exige o aceite do GET esperado e a medição do novo documento. Falhas do GET ou de recursos necessários trazem o `requestId`, e o driver emite um único resultado. [Driver CDP](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/core/tests/smoke_feriado_chromium.js:38)
-
-No ensaio auxiliar em V8, a base devolveu a foto antiga com `Invalid InterceptionId.` e a cura devolveu a lista recarregada com `pronto:true`. A ordem inversa passou nas duas versões. O mutante que remove o registro da rejeição em `rejeicoes` restaurou a falha original. Os mutantes que removem a comparação do contexto ou a guarda de encerramento devolveram, respectivamente, a foto antiga e dois resultados. [RED](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/core/tests/test_smoke_chromium_interceptacao.py:135) · [Mutantes e censo](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:9) [nao verificado]
-
-**Bloqueio de ambiente.** O `unittest` parou por falta de `node` na cópia. Chromium e `django.core` também estavam indisponíveis. O RED em Node, o recorte com Chromium e a certificação seguem [nao verificado]. [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:21)
-
-```sh
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest core.tests.test_smoke_chromium_interceptacao
-PYTHONDONTWRITEBYTECODE=1 TMPDIR="$PWD" python3 manage.py test --settings=config.settings.ci --noinput core.tests.test_smoke_clique_ausencia_efeito core.tests.test_smoke_clique_feriado_vira_trabalho
-```
-
-_10891 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10893 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
