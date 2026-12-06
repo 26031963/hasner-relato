@@ -1,7 +1,280 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 20:29** · publicado em **05/12/2026 20:30** (UTC-3)
+> Ultima resposta processada: **05/12/2026 20:53** · publicado em **05/12/2026 20:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 20:53 · sessao 673dace39957 · BECO-FIO-FECHADO-CELULA-ABERTA · leitura · origem=Code
+
+RESUMO: achado 2 | proximo: rodar o censo A/B/C e provar a relavra de 147016 com o O66 antes e depois | onde: app/ponto/services/cartorio.py:1506, app/ponto/supra_juiz.py:326  
+leis lidas: LEI-DESLIGADO-NAO-TRAVA, DESLIGAR-LIQUIDA-TUDO, GRADE-E-O66-LEI-0512-2045 item 2, O66-CURA-0512-1945, L-002, L-020, L-021, L-061, L-085, L-092, L-099, L-113, L-121 e PARADA item 2. [app/docs/PROMPTS.md:2219] [app/docs/PROMPTS.md:2222] [app/docs/PROMPTS.md:3550] [app/docs/PROMPTS.md:3551] [app/docs/LEIS.md:60] [app/docs/LEIS.md:71] [app/docs/LEIS.md:72] [app/docs/LEIS.md:95] [app/docs/LEIS.md:117] [app/docs/LEIS.md:125] [app/docs/LEIS.md:122] [app/docs/LEIS.md:155] [app/docs/LEIS.md:142] [CLAUDE.md:170]
+
+## 1. Juiz e leitores
+
+`core/juizes.py` declara `colaboradores.services.desligamento.esta_desligado(colaborador=None, *, lote=None, filtro=False, relacao='')`. O predicado é `situacao == 'desligado'` sobre o estado cadastral lido. Por objeto, devolve `bool`. Por mapa de chave para situação, devolve o conjunto de chaves. Por lote de PKs, consulta `Colaborador` e devolve o conjunto de PKs. Por `QuerySet`, devolve o conjunto filtrado como `QuerySet`. `filtro=True` devolve um `Q`, com prefixo `relacao` se fornecido. O universo é o cadastro de colaboradores, inclusive o estado de um objeto em memória. A assinatura não recebe dia. Para aplicar o aval a um dia, a condição é juiz verdadeiro **e** `dia > data_demissao`, com data de demissão preenchida. O próprio dia da demissão fica fora desse recorte. [app/core/juizes.py:280] [app/colaboradores/services/desligamento.py:25] [app/docs/PROMPTS.md:3551]
+
+No caminho direto do O66, `medir` seleciona `furo` e `cobrado` na janela de cada empresa ativa e consulta a porta real de `CargaDaTarefa.tarefa`. A tarefa lê `grade_da_celula`, que toma `fora_vinculo` após a data de demissão pela comparação de datas. O corpo da tarefa sai desse ramo sem instâncias. A carga ainda pode oferecer uma ação DP de retenção a partir da célula, e o O66 só considera que existe canal quando a porta devolve `rota`. Nenhum desses pontos consulta `esta_desligado` diretamente. [app/chamados/services/furo_sem_canal.py:41] [app/chamados/services/furo_sem_canal.py:64] [app/chamados/services/furo_sem_canal.py:82] [app/chamados/services/furo_sem_canal.py:96] [app/escala/services/leitor_celula.py:389] [app/chamados/services/tarefa_do_dia.py:224] [app/chamados/services/tarefa_do_dia.py:691] [app/chamados/services/tarefa_do_dia.py:725] [app/chamados/services/tarefa_do_dia.py:779] [app/folha/portas_retencao.py:77]
+
+O cartório já consulta o juiz nas duas guardas de **emissão**, a de furo e a de furo parcial. Na folha, `motivos_retencao_celula` e `informativo_rescisao` já o consultam para decidir se o dia pertence à retenção ou ao informativo da rescisão. [app/ponto/services/cartorio.py:1803] [app/ponto/services/cartorio.py:1869] [app/folha/export.py:1329] [app/folha/export.py:1347]
+
+## 2. Origem, porta da cura e RED
+
+**O furo nasce no julgamento normal do cartório.** `_julgar_colab_corpo` monta a grade de julgamento com as batidas apuráveis. Nessa grade, a geradora ainda responde pelo dia se sua vigência o cobre. O carregador `cadastro_do_dia` só considera a demissão no ramo em que o vínculo é `None`. Com geradora vigente, dia de trabalho previsto, turno encerrado e ausência de batida, o julgamento pode produzir `FURO_SEM_COBRANCA` sem consultar `esta_desligado`. A lavra deriva `furo` desse código e o persiste. A guarda de emissão do desligado atua depois da classificação e deixa o código de furo chegar à lavra. Assim, o O66 recebe uma célula acusadora enquanto a tarefa recebe `fora_vinculo`. [app/ponto/services/cartorio.py:1201] [app/escala/utils.py:1349] [app/escala/utils.py:2138] [app/escala/alimentacao.py:281] [app/ponto/supra_juiz.py:194] [app/ponto/supra_juiz.py:326] [app/ponto/supra_juiz.py:380] [app/ponto/services/cartorio.py:1506] [app/ponto/services/cartorio.py:1803] [app/ponto/services/cartorio.py:1912] [app/escala/models.py:1622] [app/ponto/portas/celula.py:1235]
+
+**Sítio da cura.** No ramo normal de `_julgar_colab_corpo`, alimentar o portão de furo sem batida em `classificar_dia` com a condição do aval, usando o juiz existente, a data estritamente posterior e a inexistência de qualquer `batidas_apuraveis` desde a meia-noite local seguinte à demissão. Usar a mesma condição no caminho que promove a `cobrado` quando há fio vivo, para a classe A também sair desse ramo se ele ocorrer. A projeção do veredito em curso e a persistência seguem pela mesma porta, `julgar_celula` → `CelulaDia.lavrar_veredito` → `ponto.portas.celula.lavrar_veredito`. Para uma célula de cartório cujo único protesto é `FURO_SEM_COBRANCA` e sem fio de cobrança, a saída esperada pela derivação existente é `concorde`. [app/docs/PROMPTS.md:3551] [app/ponto/turnos.py:2908] [app/ponto/supra_juiz.py:326] [app/ponto/services/cartorio.py:1506] [app/ponto/services/cartorio.py:1545] [app/ponto/services/cartorio.py:2082] [app/escala/models.py:1635] [app/escala/models.py:1832] [app/ponto/portas/celula.py:1024]
+
+O escopo é a exigibilidade na lavra normal da classe A em competência aberta, sob a guarda de célula que lê entrega vigente e holerite publicado. A relavra do passivo precisa ser dirigida aos dias elegíveis, pois a impressão igual pode pular a célula. Para o caminho recorrente, o insumo da cura tem de participar da impressão de julgamento, inclusive quando uma batida posterior muda A para B ou uma retratação muda B para A. O aval reserva vínculo e demissão ao DP e preserva batidas, exportadas, o ramo `nunca_bateu`, o julgamento de `discordante` e o residual `cobrar`. [app/folha/export.py:702] [app/ponto/services/cartorio.py:491] [app/ponto/services/cartorio.py:531] [app/ponto/services/cartorio.py:1444] [app/ponto/services/cartorio.py:1242] [app/ponto/supra_juiz.py:513] [app/chamados/services/tarefa_do_dia.py:832] [app/docs/PROMPTS.md:3550] [app/docs/PROMPTS.md:3551] [CLAUDE.md:170] [nao verificado]
+
+**Quem mais lê.** O mesmo corpo do cartório é chamado pelo lote `processar_cartorio` e pelo julgamento avulso que os sinais acionam. `classificar_dia` também é chamado pelo ramo `nunca_bateu`, por `emitir_furo_retroativo` e pelo comando `supra_juiz`. Este último usa a classificação para o placar e lê o veredito lavrado para a escrita. A fábrica de perguntas lê o veredito da célula, e a premissa e a ressuscitação leem a projeção do julgamento em curso. São leitores a conferir no RED junto com o O66. [app/ponto/management/commands/processar_cartorio.py:65] [app/ponto/signals.py:97] [app/ponto/services/cartorio.py:1301] [app/ponto/management/commands/emitir_furo_retroativo.py:101] [app/ponto/management/commands/supra_juiz.py:223] [app/ponto/management/commands/supra_juiz.py:239] [app/chamados/services/fabrica_da_celula.py:120] [app/chamados/juizes.py:471]
+
+**RED de 970.** Usar a célula **147016**, de **21/11/2026**, empresa **2**, na janela real da empresa. O anexo relata geradora **1444** vigente, demissão em **18/10/2026**, `furo` com `FURO_SEM_COBRANCA` e tarefa sem rota para o caso. O aval informa zero batidas após a demissão. **Antes**, exigir `no_denominador=true`, `no_numerador=true` e classe A na captura do `medir` real. **Depois**, exigir `no_denominador=false` e `no_numerador=false` para o mesmo dia, por saída de `furo`/`cobrado` na célula. A sonda imprime os sete IDs do anexo e o controle **154650**, observado na comp. 12 com `cobrado`, sem rota e dentro do numerador. A execução da nova sonda, o resultado pós-cura e o delta financeiro estão [nao verificado]. [app/docs/PROMPTS.md:3551] [app/chamados/services/furo_sem_canal.py:82] [app/chamados/services/furo_sem_canal.py:105] [Anexo raspado `dia_alvo_a` e `controle_154650`]
+
+## 3. Base disponível e prova do TXT
+
+| Comp. de 2026 | Sem canal por empresa 2 / 3 / 4 | Sem canal / universo do contador |
+|---|---:|---:|
+| 11 | 52 / 5 / 21 | 78 / 1.368 |
+| 12 | 9 / 0 / 10 | 19 / 893 |
+
+Os totais são os da c68. As classes daquela sonda usavam outros critérios. O A/B/C pedido aqui, o total de batidas **apuráveis** de 510 e a quantidade de dias distintos dessas batidas estão [nao verificado]. O aval informa **237 batidas** após **06/02** para **510**, empresa **4**, e destina o caso ao DP para tratar a readmissão. A sonda conta os dias das marcações em data civil local e lê as horas lavradas no eixo do dia do turno. [Anexo raspado `conferencia_empresa` e `conferencia_competencia`] [app/docs/PROMPTS.md:3551] [app/ponto/turnos.py:2908] [app/ponto/models.py:318] [app/docs/LEIS.md:117]
+
+**TXT mensal de 510.** Com o estado desligado e a demissão em **06/02/2026** informados no aval, o universo do fechamento lido exclui 510 nas duas competências, porque a demissão antecede o início das duas janelas. Se houver fechamento disponível para classificação, `sai_pela_rescisao` dá `fora / rescisao_modulo_proprio` porque a data antecede o fim da janela. Pelas duas portas, a previsão é zero linhas e zero horas de 510 no TXT mensal atual. O anexo informa zero exportações vigentes nos seis pares. O conteúdo de eventual TXT histórico e o que saiu pelo módulo de rescisão estão [nao verificado]. [app/docs/PROMPTS.md:3551] [app/ponto/janelas.py:21] [app/ponto/services/fechamento.py:550] [app/folha/export.py:54] [app/folha/export.py:974] [Anexo raspado `exportacao_guarda`]
+
+A sonda usa `recalcular_fechamento_mes(somente_leitura=True)`, `folha.export.classificar_export` e `folha.export.montar_linhas_export`, a sequência do gerador mensal. Para o arquivo entregue, lê `competencia_entregue(registro=True).conteudo` por `vigia_txt._desmontar`, que chama `folha.export.partes_da_linha`. A data explícita no TXT é de falta. As horas são rubricas mensais, então uma linha mensal presente deixa a atribuição das horas a um dia como `null`. A consulta ao vigente é pela matrícula atual quando ela é válida e única, sem imprimi-la. A sonda foi conferida sintaticamente em memória. Execução com ORM e dados de produção [nao verificado]. [app/folha/views.py:215] [app/folha/views.py:276] [app/ponto/services/fechamento.py:605] [app/ponto/services/fechamento.py:672] [app/folha/export.py:224] [app/folha/export.py:661] [app/folha/models.py:86] [app/folha/services/vigia_txt.py:53] [bin/codex_pergunta.sh:872] [bin/sonda_leitura.sh:235]
+
+```python
+import json
+import logging
+from collections import Counter, defaultdict
+from datetime import datetime, time, timedelta
+from functools import lru_cache
+from unittest.mock import patch
+
+from django.db import connection
+from django.utils import timezone
+
+from chamados.services import furo_sem_canal
+from chamados.services import tarefa_do_dia as servico_tarefa
+from colaboradores.models import Colaborador, Empresa
+from colaboradores.services.cadastro import codigo_dominio_e_numerico
+from colaboradores.services.desligamento import esta_desligado
+from escala.models import CelulaDia
+from folha import export
+from folha.models import EmpresaIntegracao
+from folha.services.vigia_txt import _desmontar
+from ponto.models import DiaPago
+from ponto.services.fechamento import GUARDA_COMPETENCIA, recalcular_fechamento_mes
+from ponto.turnos import batidas_apuraveis
+
+
+ANO = 2026
+MESES = (11, 12)
+EMPRESAS = (2, 3, 4)
+BASE = {11: (52, 5, 21), 12: (9, 0, 10)}
+RED_970 = (147016, 147018, 147020, 147022, 147024, 147026, 147028)
+CONTROLE_154650 = 154650
+
+
+def emitir(secao, **dados):
+    print(json.dumps(dict(secao=secao, **dados), sort_keys=True))
+
+
+def numero_dia(dia):
+    return int(dia.strftime("%Y%m%d")) if dia is not None else None
+
+
+@lru_cache(maxsize=None)
+def batidas_pos_demissao(cid, demissao):
+    # ponto/turnos.py:2908,2933. Eixo civil local, sem teto de competencia.
+    inicio = timezone.make_aware(datetime.combine(demissao + timedelta(days=1), time.min))
+    instantes = batidas_apuraveis(cid, ini=inicio).values_list("timestamp", flat=True)
+    return Counter(timezone.localdate(ts) for ts in instantes.iterator())
+
+
+def medir_com_tarefas(mes, agora):
+    lidas, sem_canal = set(), {}
+    porta_real = servico_tarefa.porta_da_tarefa
+
+    def observar(tarefa):
+        porta = porta_real(tarefa)
+        par = tarefa["colaborador_id"], tarefa["dia_do_turno"]
+        if par in lidas:
+            raise RuntimeError("O66 repetiu colaborador-dia.")
+        lidas.add(par)
+        if not (porta or {}).get("rota"):
+            sem_canal[par] = tarefa
+        return porta
+
+    # chamados/services/furo_sem_canal.py:51,96,105. O import acontece em medir.
+    with patch.object(servico_tarefa, "porta_da_tarefa", observar):
+        oficial = furo_sem_canal.medir(mes, ANO, agora=agora)
+    if (len(lidas), len(sem_canal)) != (oficial.get("universo", 0), oficial["total"]):
+        raise RuntimeError("Captura e contador O66 divergiram.")
+    return lidas, sem_canal, oficial
+
+
+def censo(mes, agora, controles):
+    lidas, sem_canal, oficial = medir_com_tarefas(mes, agora)
+    empresas = dict(Colaborador.objects.filter(pk__in={cid for cid, _ in lidas})
+                    .values_list("pk", "empresa_id"))
+    cobraveis = Counter(empresas[cid] for cid, _ in lidas)
+    tarefas = {par: t for par, t in sem_canal.items() if empresas[par[0]] in EMPRESAS}
+    celulas = {}
+    if tarefas:
+        datas = [dia for _, dia in tarefas]
+        celulas = {
+            (cel.colaborador_id, cel.data): cel
+            for cel in CelulaDia.objects.select_related("colaborador").filter(
+                colaborador_id__in={cid for cid, _ in tarefas},
+                data__range=(min(datas), max(datas)),
+                veredito__in=furo_sem_canal.VEREDITOS_QUE_COBRAM,
+            )
+            if (cel.colaborador_id, cel.data) in tarefas
+        }
+    if celulas.keys() != tarefas.keys():
+        raise RuntimeError("Celulas do numerador O66 divergiram da captura.")
+
+    classes = {eid: Counter(A=0, B=0, C=0) for eid in EMPRESAS}
+    assinaturas = {eid: defaultdict(list) for eid in EMPRESAS}
+    dias_b = defaultdict(set)
+    por_pk = {}
+    for par, cel in sorted(celulas.items(), key=lambda item: item[1].pk):
+        col = cel.colaborador
+        razao = tarefas[par]["razao"]
+        demissao = col.data_demissao
+        classe = "C"
+        if esta_desligado(col) and demissao is not None and cel.data > demissao:
+            batidas = batidas_pos_demissao(col.pk, demissao)
+            classe = "B" if batidas else "A"
+            if classe == "B":
+                dias_b[(col.empresa_id, col.pk)].add(cel.data)
+            emitir("item", ano=ANO, competencia=mes, empresa=col.empresa_id,
+                   colaborador=col.pk, celula=cel.pk, dia=numero_dia(cel.data),
+                   classe=classe, tarefa_razao=razao,
+                   batidas_pos_demissao=sum(batidas.values()), dias_pos_demissao=len(batidas),
+                   batidas_no_dia_civil=batidas[cel.data],
+                   minutos_realizados_ata=(cel.ata or {}).get("minutos_realizados"))
+        if classe == "C":
+            assinatura = (razao, cel.origem, cel.veredito, tuple(sorted(cel.protestos or ())))
+            assinaturas[col.empresa_id][assinatura].append(cel.pk)
+        classes[col.empresa_id][classe] += 1
+        por_pk[cel.pk] = classe
+
+    universo = Counter(empresas[cid] for cid, _ in tarefas)
+    for eid, base in zip(EMPRESAS, BASE[mes]):
+        for (razao, origem, veredito, protestos), ids in sorted(assinaturas[eid].items()):
+            emitir("assinatura_C", ano=ANO, competencia=mes, empresa=eid, tarefa_razao=razao,
+                   origem=origem, veredito=veredito, protestos=protestos, total=len(ids), celulas=ids)
+        totals = classes[eid]
+        fecha = sum(totals.values()) == universo[eid]
+        emitir("conferencia", ano=ANO, competencia=mes, empresa=eid,
+               universo=universo[eid], universo_cobravel=cobraveis[eid], anexo=base,
+               fecha=fecha, **totals)
+        if not fecha:
+            raise RuntimeError("A+B+C divergiu do numerador da empresa.")
+    emitir("canonico", ano=ANO, competencia=mes, total=oficial["total"],
+           universo_cobravel=oficial.get("universo", 0), universo_recorte=len(tarefas),
+           sem_canal_fora_do_recorte=oficial["total"] - len(tarefas))
+
+    ids = RED_970 + ((CONTROLE_154650,) if mes == 12 else ())
+    for pk in ids:
+        cel = controles.get(pk)
+        par = (cel.colaborador_id, cel.data) if cel is not None else None
+        emitir("controle", ano=ANO, competencia=mes, celula=pk, encontrada=cel is not None,
+               colaborador=None if cel is None else cel.colaborador_id,
+               veredito=None if cel is None else cel.veredito,
+               no_denominador=par in lidas, no_numerador=pk in por_pk, classe=por_pk.get(pk))
+    return dias_b
+
+
+def ler_linhas(linhas, matricula):
+    valores, datas, desconhecidas, sem_dono = _desmontar(linhas)
+    if desconhecidas or sem_dono:
+        return None
+    rubricas = {int(rub): valor for (mat, rub), valor in valores.items() if mat == matricula}
+    faltas = {int(d) for (mat, _), dias in datas.items() if mat == matricula for d in dias}
+    return rubricas, faltas
+
+
+def ler_dia_no_txt(leitura, dia):
+    if leitura is None:
+        return None
+    rubricas, faltas = leitura
+    return dict(data_de_falta=dia in faltas, horas_do_dia=None if rubricas else False)
+
+
+def diagnosticar_txt(mes, empresa, colabs, dias_b, agora, entregue):
+    # folha/views.py:215,220,276. Mesmo leitor e mesmo montador, com escopo de PKs.
+    fechamentos = recalcular_fechamento_mes(
+        mes, ANO, empresa_id=empresa.pk, colaborador_ids=sorted(colabs),
+        somente_leitura=True, lavrar_dias_pagos=False, retornar_objeto=True,
+        propagar_falha=True, agora=agora,
+    )
+    itens = {
+        item["colaborador_id"]: item
+        for item in export.classificar_export(empresa, mes, ANO, fechamentos=list(fechamentos.values()))
+    }
+    integrado = EmpresaIntegracao.objects.filter(empresa=empresa, sistema="dominio", ativo=True).exists()
+    matriculas = Counter((codigo or "").strip().zfill(10) for codigo in
+                         Colaborador.objects.filter(empresa=empresa).values_list("codigo_dominio", flat=True))
+    inicio, fim = export.janela_competencia(empresa, mes, ANO)
+    for cid, col in sorted(colabs.items()):
+        item = itens.get(cid)
+        previa, vigente = None, None
+        codigo = (col.codigo_dominio or "").strip()
+        mat = codigo.zfill(10)
+        if integrado:
+            linhas, _ = export.montar_linhas_export(
+                empresa, mes, ANO, itens=[item] if item is not None else [],
+                fechamentos=[fechamentos[cid]] if cid in fechamentos else [],
+            )
+            previa = ler_linhas(linhas, mat)
+        if (entregue is not None and (entregue.conteudo or not entregue.total_linhas)
+                and codigo_dominio_e_numerico(codigo) and len(mat) == 10 and matriculas[mat] == 1):
+            vigente = ler_linhas(entregue.conteudo.splitlines(), mat)
+
+        demissao = col.data_demissao
+        pos = batidas_pos_demissao(cid, demissao) if demissao is not None else None
+        na_janela = {dia: n for dia, n in (pos or {}).items() if inicio <= dia <= fim}
+        dias = set(na_janela) | dias_b.get((empresa.pk, cid), set())
+        pagos = {
+            linha.data: linha for linha in DiaPago.objects.filter(
+                colaborador_id=cid, ano=ANO, mes=mes, tipo=DiaPago.TIPO_DIA,
+                versao="motor", data__in=dias,
+            )
+        }
+        emitir("DP_TXT", ano=ANO, competencia=mes, empresa=empresa.pk, colaborador=cid,
+               esta_desligado=esta_desligado(col), demissao=numero_dia(demissao),
+               batidas_pos_demissao=None if pos is None else sum(pos.values()),
+               dias_pos_demissao=None if pos is None else len(pos),
+               batidas_civis_na_janela=sum(na_janela.values()), dias_civis_na_janela=len(na_janela),
+               dias_O66_B=len(dias_b.get((empresa.pk, cid), ())),
+               status_export_lido="sem_fechamento_lido" if item is None else item["status"],
+               motivo_export_lido=None i
+
+[truncado em 20000 de 22267 caracteres]
+
+## 05/12 20:52 · sessao f0d4cd22b244 · RAZAO-DA-SOBRA · leitura · origem=Code
+
+RESUMO: vermelho 2 | proximo: fazer o MORDE retirar B2 de `_vinculos` no lote | onde: app/ponto/tests/test_e4_carga_paridade.py:152  
+leis lidas: LEI-AKITA 1, 2, 5 e 7 (`CLAUDE.md:11`, `CLAUDE.md:14`, `CLAUDE.md:22`, `CLAUDE.md:26`), RED-CERTO (`bin/codex_pergunta.sh:897`).
+
+**1. Por que o mutante perdeu o dente.** A casca é calculada antes do patch. Durante `_lote`, o mock intercepta `escala.alimentacao.escalas_do_periodo_por_colab` e chama a função real descartando `mais`. O patch ainda alcança a montagem de `_cand` e passa pelo `m.called`. O vermelho do anexo ocorre no assert seguinte, com `div == []` nas duas janelas. [test_e4_carga_paridade.py:152–167](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/ponto/tests/test_e4_carga_paridade.py:152) [turnos.py:3180–3186](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/ponto/turnos.py:3180)
+
+No lado `main` do diff fornecido, `_carregar_dias_das_batidas` buscava os `candidatos` com `mais=` mesmo quando recebia `_ata`. O mock atingia também essa busca histórica, que alimentava a escolha do dono do dia. Na obra, o lote passa `_vinculos` com e sem `ate`. Uma consulta por colaborador, sem filtro de atividade ou vigência, já põe B2 nesse mapa. Com o mapa fornecido, o histórico pula a busca por período e usa o mesmo lote para os candidatos e para a ata. A célula de Y continua nomeando B2, e a juíza o encontra pelo PK. [Diff fornecido, `app/ponto/turnos.py:3063` e `:3182` no lado `main`.] [turnos.py:3077–3088](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/ponto/turnos.py:3077) [turnos.py:3182–3186](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/ponto/turnos.py:3182) [turnos.py:3204–3219](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/ponto/turnos.py:3204) [alimentacao.py:281–298](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/escala/alimentacao.py:281)
+
+**2. Classificação (c) para turnos.** O `mais=` do construtor ficou redundante **para o histórico do lote**. `_vinculos` é a alimentação única desse julgamento no lote. A autoridade segue sendo `CelulaDia.escala_geradora_id`, lida por `vinculo_do_dia`. A consulta só carrega registros, sem criar outro derivador ou escritor de estado. O `mais=` continua funcional para `CargaDaJanela.vinculo()`, que lê `_cand`, e a casca continua usando o `mais=` do carregador histórico. O anexo mostra paridade nas duas janelas da fixture sob o mutante antigo. Paridade fora desse recorte e efeito em produção [nao verificado]. [turnos.py:1862–1877](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/ponto/turnos.py:1862) [turnos.py:1927–1937](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/ponto/turnos.py:1927) [turnos.py:3248–3261](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/ponto/turnos.py:3248)
+
+**3. Cura mínima e RED.** Mudar o alvo do MORDE em `app/ponto/tests/test_e4_carga_paridade.py:152–167`. No teste, chamar o construtor real e retirar **só** o PK que a célula de Y nomeia em D de `carga._vinculos[y.pk]`, antes da primeira leitura histórica. Confirmar que o mutante de fato retirou B2 e manter o `assertIn(('COLAB E4C Y', 'turnos'), ...)` nas duas janelas. O RED-CERTO é o `test_regra` cair no lado lote com essa retirada. Y deve ficar aberto porque a saída de 00:00 cai no intervalo de B2. Com B2 ausente, o resultado esperado do mutante é perder esse intervalo e fechar o turno. X e Z servem de controles. Execução do mutante proposto [nao verificado]. [test_e4_carga_paridade.py:74–96](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/ponto/tests/test_e4_carga_paridade.py:74) [test_e4_carga_paridade.py:129–167](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/ponto/tests/test_e4_carga_paridade.py:129) [turnos.py:1954–1966](/home/ronald/codex_ws/b6f8fbef49ebca6ef5a54f59010c988fb5c5f648/app/ponto/turnos.py:1954)
+
+`LEI-AKITA: origem=app/ponto/turnos.py:3182, testemunha=app/escala/alimentacao.py:281, RED=app/ponto/tests/test_e4_carga_paridade.py:129, quem-mais-le=turnos.py:3226 (grade) / :3237 (encerramento) / :3243 (mapa por PK) / escala/utils.py:1063 e :1422 (vínculos da grade) / colaboradores/services/calendario.py:440, juizes novos=0, padrao=fitness function / selo (app/docs/PLANO-PADROES.md:55)`
+
+## 05/12 20:50 · sessao 6d428b3869d8 · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
+
+O B6 agora expande cada hora de `8,18` com minuto fixo. O MORDE falhou na base às 08:00 e às 18:00 por `AssertionError not raised`. Com a cura, passou nos dois horários e no controle das 08:05. O mutante trocou `all(hora.isdigit() for hora in horas)` por `h.isdigit()`, voltou a descartar listas e fez os dois subcasos falharem pelo mesmo motivo. [Cura](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-200941/app/config/orcamento_cron.py:37) · [RED e mutante](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-200941/app/r.md:10) [nao verificado]
+
+O único vermelho do recorte local foi `test_sem_sobreposicao_no_bloco_diario`. Na grade da cópia, `alertar_disputas_pendentes` começa às 08:00 e ocupa até 08:01:12, enquanto `gerar_alertas` também começa às 08:00, todos os dias. Esse foi o único par novo que o B6 acusou. [Log da cura](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-200941/app/cron-87-c7z-cura.txt:18)
+
+O `r.md` reúne os comandos, logs e a mensagem `LEI-AKITA`. A porta aceitou o recorte em modo seco. A suíte oficial ficou pendente porque a execução usa rede ou Docker, e o commit ficou pendente pela vedação de escrita em `.git*`. [Comandos e logs](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-200941/app/r.md:23) · [Mensagem para o Code](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-200941/app/r.md:83) [nao verificado]
 
 ## 05/12 20:29 · sessao ec171ac721bf · RAZAO-DA-SOBRA · construtor · origem=Code
 
@@ -991,439 +1264,4 @@ leis lidas: `CLAUDE.md:147`, `app/docs/LEIS.md:101` (L-074), `.claude/skills/sui
 
 3. **Veredito (b), instabilidade do Chromium.** A c7w ficou vermelha com 1 falha em 19.192 testes. A c7m já teve o mesmo erro no mesmo subteste, e a c7n passou a inteira com o mesmo SHA da c7m. A E4B ficou verde na pista3 em outra árvore. O próximo passo é relançar a inteira de `fbccaf0fa49daa7e4cb6735d0a05b5e7b708f88b`. A causa da saída do Chromium é **[nao verificado]**. `logs/CRON-NAO-CABE-SOMBRA-87-MIN/c7w_inteira/suite.log:8040`, `:8052`, `logs/CRON-NAO-CABE-SOMBRA-87-MIN/inteira_c7m/suite.log:7967`, `:8020`, `:8042`, `logs/CRON-NAO-CABE-SOMBRA-87-MIN/inteira_c7n/suite.log:8085`, `logs/E4B-SCA-25-COBRANCA-INDEVIDA/c23_inteira/suite.log:2`, `:7974`.
 
-## 05/12 19:24 · sessao faa25249e72f · UI-RESCISAO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code executar RED, mutantes, smoke, CHECK-DE-TELA e inteira, depois opus final novo | onde: app/core/tests/test_smoke_clique_rescisao.py:108  
-leis lidas: LEI-AKITA 1, 2, 5 e 9 (`CLAUDE.md:11`, `CLAUDE.md:14`, `CLAUDE.md:22`, `CLAUDE.md:31`), L-095, L-123 e L-126 (`app/docs/LEIS.md:113`, `app/docs/LEIS.md:144`, `app/docs/LEIS.md:147`).
-
-**Arquivos tocados**
-
-- `app/relatorios/cartao_pela_celula.py:337` publica **sem lavratura** na origem. A expressão já existe no vocabulário da casa e preserva a distinção de **sem apuracao ainda**. A posição e o PDF exibem o valor publicado. `app/relatorios/management/commands/diff_extrato_parcial.py:122`, `app/templates/folha/_rescisao_posicao.html:25`, `app/relatorios/pdf_espelho.py:541`.
-- `app/core/tests/test_smoke_clique_rescisao.py:87` congela o relógio e cobre o clique em Rescisão, a seleção da fixture pelo nome na lista, o saldo gravado de `-6,75 h` e a abertura do histórico com a emissão da fixture. A seleção pela lista mantém o percurso em GET. O formulário de busca existente usa POST. `app/core/tests/test_smoke_clique_rescisao.py:43`, `app/core/tests/test_smoke_clique_rescisao.py:119`, `app/core/tests/test_smoke_clique_rescisao.py:141`, `app/templates/folha/_rescisao_drawer.html:5`.
-- `app/folha/tests/test_rescisao.py:233` confere o rótulo visível no drawer e no texto extraído do PDF. `app/relatorios/tests/test_lavratura_parcial.py:75` confere o valor publicado pela autoridade. A mensagem está em `app/msg_c1y.txt:1`, com `LEI-AKITA` na linha 13.
-
-**RED e mutantes**
-
-- `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v relatorios.tests.test_lavratura_parcial` teve duas falhas na base pelo motivo esperado: `sem_lavratura` em vez de `sem lavratura`. Com a cura, os seis testes passaram. Restaurar `_fonte = 'sem_lavratura'` em memória reproduziu as duas falhas. `app/relatorios/tests/test_lavratura_parcial.py:80`, `app/relatorios/tests/test_lavratura_parcial.py:96`, `app/relatorios/cartao_pela_celula.py:337`.
-- Para o smoke, remover o filtro de status em `saldo_banco_da_rescisao` deve fazer aparecer `32,25 h` do fechamento aberto em vez de `-6,75 h` do aprovado. Remover o link **Emissões deste colaborador** deve fazer o smoke falhar ao iniciar a abertura do histórico. Restaurar o rótulo cru deve falhar nas verificações da posição e do PDF. `app/folha/services/rescisao.py:74`, `app/core/tests/test_smoke_clique_rescisao.py:99`, `app/core/tests/test_smoke_clique_rescisao.py:70`, `app/core/tests/test_smoke_clique_rescisao.py:141`, `app/templates/folha/_rescisao_posicao.html:3`, `app/folha/tests/test_rescisao.py:239`.
-- A tentativa local do teste integrado e do smoke parou na importação do Django. RED e mutantes integrados, smoke Chromium, CHECK-DE-TELA 10×200, inteira e opus final desta volta seguem `[nao verificado]`. `app/folha/tests/test_rescisao.py:7`, `app/core/tests/test_smoke_clique_rescisao.py:8`, `app/folha/tests/test_rescisao.py:795`.
-
-**Quem mais lê**
-
-- Além da posição e do PDF, o censo confirmou a ficha, a API e a porta de medição do export. A leitura do saldo gravado também chega ao PDF pela mesma função usada na posição. `app/colaboradores/services/ficha.py:211`, `app/api/views.py:1655`, `app/folha/porta_export.py:269`, `app/folha/services/rescisao.py:125`, `app/relatorios/pdf_espelho.py:795`.
-
-## 05/12 19:20 · sessao 7cac7fdcd166 · BECO-FIO-FECHADO-CELULA-ABERTA · sonda · origem=Code
-
-RESUMO: achado | proximo: colher no RELATO e aguardar aval de mao unica para cura | onde: app/docs/RELATO.md:107  
-leis lidas: LEI-AKITA 2, 7, 8 e 9 (`CLAUDE.md:14–16`, `CLAUDE.md:26–31`), mão única (`CLAUDE.md:152–160`), L-002 e L-003 (`app/docs/LEIS.md:60–61`).
-
-`anexo:N` aponta para a linha do dado raspado, contando o cabeçalho `sonda_leitura` como linha 1 e a linha em branco como linha 2. O `c66_ler/r.md` e o fonte da `sonda.py` estão indisponíveis na cópia. A identidade byte a byte da sonda com a etapa anterior fica [nao verificado]. O despacho está em `app/docs/RELATO.md:107`.
-
-## 1. Caso literal — col246, empresa 2, 01/11/2026
-
-**Caminho provado: vivo com `cobrar` sem ação.** O chamado `36424`, ligado à célula `136215`, tem `status=em_analise`, `resolvido_em=null`, `fio_vivo=true`, `na_fila=true` e `verbo=cobrar`. A tarefa lê `verbos={"36424":"cobrar"}`. Os quatro marcos têm `lampada=true`, `vencido=true`, `razao=aceso`, `pergunta_id=null` e `acoes=[]`. A tarefa encerra a leitura de cada marco aceso antes de procurar a pergunta e exclui `cobrar` dos verbos residuais que dão dono. O resultado publicado é `fio=nada`, `fio_da_porta=nada`, `porta=null`, `nao_sei=false` e `resolver=false`. O `status=ok` também fica fora dos status que oferecem **Resolver dia**. (`anexo:4–5`, `anexo:16`, `app/chamados/services/tarefa_do_dia.py:299–314`, `app/chamados/services/tarefa_do_dia.py:832–851`, `app/chamados/services/tarefa_do_dia.py:879–894`, `app/colaboradores/services/calendario.py:94–104`)
-
-| Outro caminho candidato | O que a saída prova |
-|---|---|
-| Chamado encerrado | `36322` e `36324` têm `status=resolvido`, `resolvido_em` preenchido e `fio_vivo=false`. O único chamado no mapa de verbos da tarefa é `36424`, em análise. (`anexo:5`, `anexo:14–16`, `app/chamados/services/tarefa_do_dia.py:804–817`) |
-| Pergunta carimbada ou disputa fechada | `52482` tem `materializada_em` preenchido, `via=celula_absolveu`, `fato_no_espelho=true` e `viva_c6=false`. A disputa `7755` tem `fechada_em` preenchido e `pode_fechar_c7=false`. `52485` e `52715` seguem `viva_c6=true`, com `materializada_em=null` e `validada_em=null`. O app põe ambas no histórico e retorna `pendentes=[]`, pois exige disputa aberta para publicar pendência. `52715` também aparece em `vivas_apos_fecho` de `36424`. (`anexo:9–13`, `anexo:16`, `app/chamados/services/pergunta_no_app.py:106–118`, `app/chamados/juizes.py:1614–1621`) |
-| Canal ausente ou oculto | A ausência de **porta publicada pela tarefa** está provada por `porta=null` e `nao_sei=false`. Ocultação na interface [nao verificado]. (`anexo:5`, `app/chamados/services/tarefa_do_dia.py:879–889`) |
-| Retrato gravado ou legado | No retrato `10`, `gravado` e `leitura_atual` coincidem em `status=fora`, `motivo=furo_espelho`, `fio=fio_gravado=ninguem`, `dono=sem_acao_disponivel`, `acoes=[]` e `n_portas=0`. A tarefa atual também retorna sem porta. Origem legada [nao verificado]. (`anexo:5`, `anexo:7`, `app/folha/fora_da_folha.py:70–91`, `app/folha/retrato_folha.py:228–232`) |
-
-A célula `136215` está `trancada=false`, com veredito lavrado `cobranca_indevida`, protesto `COBRANCA_SEM_FURO` e retenção `espelho_cobranca_indevida`. O `furo_espelho` é o motivo exibido no retrato. A célula 136215 está na janela **21/10–20/11** e no recorte de vereditos acusadores; o invariante estrito da O66 seleciona `furo` e `cobrado` na janela corrente. (`anexo:4`, `anexo:6–8`, `app/folha/export.py:1366–1373`, `app/folha/export.py:1426–1430`, `app/escala/models.py:1780–1781`, `app/chamados/services/furo_sem_canal.py:41`, `app/chamados/services/furo_sem_canal.py:82–89`)
-
-## 2. Contadores em 05/12/2026
-
-A borda da sonda é **19:16:36 −03:00**. As empresas 2, 3 e 4 estão ativas na janela **21/11–20/12/2026**. `universo` conta células por veredito no recorte; `ninguem` e `sem_rota` são os numeradores publicados e coincidem com `por_fio.nada` em todas as linhas do anexo. A soma de `por_fio` fecha com `universo` em cada linha. O código do contador O66 usa a rota publicada pela tarefa e tem esperado **0**. (`anexo:3`, `anexo:17–49`, `app/ponto/janelas.py:71–74`, `app/chamados/services/furo_sem_canal.py:82–112`)
-
-### `o66_competencia_corrente` — células `furo` ou `cobrado` na janela corrente
-
-| Empresa | Classe | Universo | Ninguém | Sem rota | `por_fio` | Fonte |
-|---:|---|---:|---:|---:|---|---|
-| 2 | `furo` | 365 | 8 | 8 | admin 99, colab 258, nada 8 | `anexo:17` |
-| 2 | `cobrado` | 379 | 0 | 0 | admin 27, colab 352 | `anexo:18` |
-| **2** | **total** | **744** | **8** | **8** | admin 126, colab 610, nada 8 | `anexo:19` |
-| 3 | `furo` | 75 | 0 | 0 | admin 22, colab 53 | `anexo:28` |
-| 3 | `cobrado` | 30 | 0 | 0 | admin 12, colab 18 | `anexo:29` |
-| **3** | **total** | **105** | **0** | **0** | admin 34, colab 71 | `anexo:30` |
-| 4 | `furo` | 22 | 10 | 10 | admin 8, colab 4, nada 10 | `anexo:39` |
-| 4 | `cobrado` | 9 | 0 | 0 | admin 3, colab 6 | `anexo:40` |
-| **4** | **total** | **31** | **10** | **10** | admin 11, colab 10, nada 10 | `anexo:41` |
-
-**IDs do numerador** em pares `(célula, colaborador)`. Os pares de `furo` são também os pares de `total` da O66 em cada empresa. (`anexo:17–19`, `anexo:28–30`, `anexo:39–41`)
-
-- **Empresa 2:** `(147016,970)`, `(147018,970)`, `(147020,970)`, `(147022,970)`, `(147024,970)`, `(147026,970)`, `(147028,970)`, `(148396,354)`. (`anexo:17`, `anexo:19`)
-- **Empresa 3:** `[]`. (`anexo:28–30`)
-- **Empresa 4:** `(158198,510)`, `(158199,510)`, `(158200,510)`, `(158201,510)`, `(158202,510)`, `(158205,510)`, `(158206,510)`, `(158207,510)`, `(158208,510)`, `(158209,510)`. (`anexo:39`, `anexo:41`)
-
-### `acusadoras_competencia_aberta` — células dos sete `VEREDITOS_ACUSAM` na janela corrente
-
-As sete classes abaixo são as da tupla `CelulaDia.VEREDITOS_ACUSAM`. (`app/escala/models.py:1780–1781`)
-
-| Empresa | Classe | Universo | Ninguém | Sem rota | `por_fio` | Fonte |
-|---:|---|---:|---:|---:|---|---|
-| 2 | `furo` | 365 | 8 | 8 | admin 99, colab 258, nada 8 | `anexo:20` |
-| 2 | `discordante` | 4 | 1 | 1 | admin 1, colab 2, nada 1 | `anexo:21` |
-| 2 | `indefinida` | 181 | 0 | 0 | admin 12, colab 169 | `anexo:22` |
-| 2 | `cobranca_indevida` | 3 | 1 | 1 | admin 2, nada 1 | `anexo:23` |
-| 2 | `cobrado` | 379 | 0 | 0 | admin 27, colab 352 | `anexo:24` |
-| 2 | `nunca_bateu` | 168 | 162 | 162 | admin 1, colab 5, nada 162 | `anexo:25` |
-| 2 | `fato_em_ausencia` | 11 | 0 | 0 | admin 11 | `anexo:26` |
-| **2** | **total** | **1111** | **172** | **172** | admin 153, colab 786, nada 172 | `anexo:27` |
-| 3 | `furo` | 75 | 0 | 0 | admin 22, colab 53 | `anexo:31` |
-| 3 | `discordante` | 6 | 1 | 1 | colab 5, nada 1 | `anexo:32` |
-| 3 | `indefinida` | 22 | 0 | 0 | colab 22 | `anexo:33` |
-| 3 | `cobranca_indevida` | 0 | 0 | 0 | `{}` | `anexo:34` |
-| 3 | `cobrado` | 30 | 0 | 0 | admin 12, colab 18 | `anexo:35` |
-| 3 | `nunca_bateu` | 8 | 8 | 8 | nada 8 | `anexo:36` |
-| 3 | `fato_em_ausencia` | 0 | 0 | 0 | `{}` | `anexo:37` |
-| **3** | **total** | **141** | **9** | **9** | admin 34, colab 98, nada 9 | `anexo:38` |
-| 4 | `furo` | 22 | 10 | 10 | admin 8, colab 4, nada 10 | `anexo:42` |
-| 4 | `discordante` | 0 | 0 | 0 | `{}` | `anexo:43` |
-| 4 | `indefinida` | 0 | 0 | 0 | `{}` | `anexo:44` |
-| 4 | `cobranca_indevida` | 0 | 0 | 0 | `{}` | `anexo:45` |
-| 4 | `cobrado` | 9 | 0 | 0 | admin 3, colab 6 | `anexo:46` |
-| 4 | `nunca_bateu` | 0 | 0 | 0 | `{}` | `anexo:47` |
-| 4 | `fato_em_ausencia` | 1 | 0 | 0 | admin 1 | `anexo:48` |
-| **4** | **total** | **32** | **10** | **10** | admin 12, colab 10, nada 10 | `anexo:49` |
-
-**IDs do numerador das acusadoras**
-
-- **Empresa 2:** os oito pares de `furo` da O66, `(152242,442)` em `discordante`, `(141956,369)` em `cobranca_indevida` e os 162 pares de `nunca_bateu` abaixo. O total é 172 pares. (`anexo:20–27`)
-- **Empresa 3:** `(145182,911)` em `discordante`. Em `nunca_bateu`, `(157446,144)`, `(157448,144)`, `(157450,144)`, `(157452,144)`, `(157454,144)`, `(157456,144)`, `(157458,144)`, `(157460,144)`. (`anexo:32`, `anexo:36`, `anexo:38`)
-- **Empresa 4:** os mesmos dez pares de `furo` da O66. (`anexo:39`, `anexo:42–49`)
-
-**Empresa 2, `nunca_bateu`** — cada linha traz o ID do colaborador seguido dos IDs das células. (`anexo:25`, `anexo:27`)
-
-```text
- 574 | 96861 96862 96863 96864 96865 96866 96868 96869 96870 96871 96872 96873
- 216 | 124463 124464 124465 124470 126780 126781 126782 126783
-1049 | 144377 144379 144381 144383 144385 144387 144389
-1033 | 145026 145027 145028 145029 145030 145031 145032 145033 145034 145035 145036 145037 145038 145039 145040
-1029 | 145216 145218 145220
-1027 | 145737 145739 145741 145743 145745 145747 145749
-1025 | 145918 145919 145920 145921 145922 145925 145926 145927 145928 145929
-1009 | 146066 146068
-1016 | 146126 146128 146130 146132
- 186 | 146868 146869 146870 146871 146875 146876 146877 146878
- 209 | 150956 150958 150960 150962 150964 150966 150968 150970
- 225 | 151707 151709 151711 151713 151715 151717 151719
- 257 | 151828 151829 151830 151831 151832 151835 151836 151837 151838 151839
- 291 | 151886 151888 151890 151892 151894 151896 151898
- 312 | 152326 152328 152330 152332 152334 152336 152338 152340
- 650 | 152417 152419 152421 152423 152425 152427 152429
- 393 | 152536 152538 152540 152542 152544 152546 152548
- 268 | 153886 153888 153890 153892 153894 153896 153898 153900
- 298 | 154967 154976 154977 154978 154979 154980
- 534 | 154996 154997 154998 154999 155000 155001 155002 155003 155004 155005 155006 155007 155008 155009 155010
-1072 | 159118 159119
-1073 | 159136
-```
-
-## 3. Execução da sonda
-
-O anexo chega ao último total da empresa 4 sem erro ou traceback visível. O código de saída `rc` fica [nao verificado]. (`anexo:1–49`, `bin/sonda_leitura.sh:241–251`)
-
-## 05/12 19:18 · sessao f6720d0dd3fc · UI-RESCISAO · leitura · origem=Code
-
-RESUMO: achado | proximo: sessão rodar a sonda na SOMBRA, primeiro na main e depois na obra | onde: app/folha/tests/test_rescisao.py:787
-leis lidas: CHECK-DE-TELA-NA-BRECHA-1911-0150 (app/docs/CORTES.md:619) | avais UI-RESCISAO-CONSTROI-0512-0020 e 0025 (app/docs/PROMPTS.md:3522–3523)
-
-O aval 0025 substitui o 0020 e inclui `CHECK-DE-TELA 10x200` no PRONTO. Os ponteiros registram a sigla como etapa da fila. O teste da obra dá sentido aos dois números no código: compara lista e histórico com **10 e 200 pessoas**, com uma emissão por pessoa na fixture, e testa também a segunda página do histórico. [app/docs/PROMPTS.md:3522–3523] [logs/UI-RESCISAO/PROXIMO.anterior_0044.md:3] [logs/UI-RESCISAO/PROXIMO.anterior_0921.md:19] [app/folha/tests/test_rescisao.py:787–829]
-
-[nao verificado] leitura: na SOMBRA, fazer **10 repetições por tela em cada carga de 10 e 200 colaboradores com data de desligamento registrada**. Usar as emissões já existentes desses colaboradores. A disponibilidade das duas cargas, de uma segunda página preenchida e de um PDF arquivado segue [nao verificado].
-
-| Tela ou função | Caminho real |
-|---|---|
-| Índice `/folha/` e abertura do drawer | `folha.views.index` renderiza o botão. `views_rescisao.drawer` abre o painel com a primeira página de `rescisao.lista`. [app/folha/views.py:463] [app/templates/folha/index.html:14–16] [app/folha/views_rescisao.py:29–31] |
-| Lista de desligamentos | `views_rescisao.lista` → `rescisao.lista` → `com_estado_do_desligamento` e `_pagina`. A lista seleciona quem tem `data_demissao` preenchida e exibe o estado do desligamento. [app/folha/views_rescisao.py:37–39] [app/folha/services/rescisao.py:35–51] [app/colaboradores/services/desligamento.py:103–117] |
-| Busca por CPF ou nome completo | `views_rescisao.busca` recebe POST. A sonda chama `rescisao.buscar` diretamente e renderiza o fragmento. O serviço busca CPF normalizado ou formatado e nome completo por igualdade sem distinção de maiúsculas. [app/folha/views_rescisao.py:42–47] [app/folha/services/rescisao.py:19–32] |
-| Posição | `views_rescisao.posicao` → `rescisao.posicao`, que usa a janela da competência até a data de desligamento e lê espelho, saldo gravado, faltas, ausências e férias. [app/folha/views_rescisao.py:53–57] [app/folha/services/rescisao.py:12–16, 89–137] |
-| Histórico paginado e PDF arquivado | `views_rescisao.historico` → `rescisao.historico` → `rescisao.registros`, com filtros opcionais por colaborador e período. `views_rescisao.arquivo` lê o PDF já guardado. [app/folha/views_rescisao.py:63–78, 105–111] [app/folha/services/rescisao.py:54–68] |
-| Prévia PDF | `views_rescisao.pdf` → `gerar_pdf_espelho_livre` → `_gerar_pdf_espelho_informacional_bytes` → `registrar_emissao_pdf`. A sonda mede a seleção, a validação e a geração em memória. O `INSERT` da emissão fica fora da medida. [app/folha/views_rescisao.py:87–102] [app/relatorios/services.py:101–116] [app/relatorios/pdf_espelho.py:783–820] [app/relatorios/pdf_base.py:92–103] |
-
-O índice existe nas duas árvores. As rotas de rescisão, da abertura do drawer ao PDF, estão na obra e saem como `ausente na main` na comparação. O Gerar TXT ficou pendente segundo o ponteiro da obra. [app/folha/urls.py:7–14 (obra)] [app/folha/urls.py:6–30 (main)] [logs/UI-RESCISAO/PROXIMO.anterior_0044.md:2–3]
-
-[nao verificado] A sessão pode iniciar o `sonda.py` de fora das cópias com `python -B - < /caminho/fora/sonda.py`, a partir do `app/` de cada árvore e no ambiente da SOMBRA. O arquivo abre o Django shell com os settings `config.settings.sombra`. A inicialização suprime os logs em arquivo e usa URLs de estáticos sem manifesto, pois os settings SaaS criam `/app/logs` e configuram o backend com manifesto. [app/config/settings/sombra.py:27–29, 47–51] [app/config/settings/saas.py:109–118, 136–142, 160–167]
-
-[nao verificado] `consultas` é o máximo observado nas dez repetições e `n` é o número de repetições concluídas. O mesmo superusuário existente é usado em toda a execução. Cada coorte é um recorte por PK dos desligamentos mais recentes, aplicado sobre o seletor real de visibilidade. O índice usa seu escopo normal. A sonda e as medidas ficam [nao verificado] até a sessão executar nas duas árvores. [nao verificado]
-
-```python
-import logging
-import os
-import re
-import sys
-from contextlib import redirect_stderr, redirect_stdout, suppress
-from importlib import import_module
-from io import StringIO
-from statistics import median
-from time import perf_counter_ns
-from unittest.mock import patch
-
-
-REPETICOES = 10
-CARGAS = (10, 200)
-SETTINGS_SOMBRA = "config.settings.sombra"
-
-ROTAS = {
-    "drawer": "rescisao_drawer",
-    "lista": "rescisao_lista",
-    "busca_cpf": "rescisao_busca",
-    "busca_nome": "rescisao_busca",
-    "posicao": "rescisao_posicao",
-    "historico_p1": "rescisao_historico",
-    "historico_p2": "rescisao_historico",
-    "preview_pdf": "rescisao_pdf",
-    "pdf_arquivado": "rescisao_arquivo",
-}
-
-saida = sys.stdout
-pendentes = dict.fromkeys(
-    ["folha"] + [f"{tela}_{carga}" for carga in CARGAS for tela in ROTAS]
-)
-
-
-class RollbackSonda(Exception):
-    pass
-
-
-def linha(tela, consultas, mediana="-", maximo="-", n=0):
-    print(f"{tela}|{consultas}|{mediana}|{maximo}|{n}", file=saida, flush=True)
-    pendentes.pop(tela, None)
-
-
-def sem_medida(tela, motivo):
-    linha(tela, f"CHECK-DE-TELA nao medido: {motivo}")
-
-
-def falha_sem_dados(tipo, _valor, _trilha):
-    for tela in tuple(pendentes):
-        sem_medida(tela, f"execucao interrompida ({tipo.__name__})")
-
-
-def medir(conexao, tela, executar):
-    from django.test.utils import CaptureQueriesContext
-
-    consultas = []
-    tempos = []
-    for _ in range(REPETICOES):
-        conexao.queries_log.clear()
-        with CaptureQueriesContext(conexao) as captura:
-            inicio = perf_counter_ns()
-            resposta = executar()
-            fim = perf_counter_ns()
-        consultas.append(len(captura))
-        conexao.queries_log.clear()
-        if getattr(resposta, "status_code", 200) != 200:
-            sem_medida(tela, f"HTTP {resposta.status_code}")
-            return
-        tempos.append((fim - inicio) / 1_000_000)
-
-    linha(tela, max(consultas), f"{median(tempos):.3f}",
-          f"{max(tempos):.3f}", len(tempos))
-
-
-def telas(conexao):
-    from django.contrib.auth import get_user_model
-    from django.shortcuts import get_object_or_404
-    from django.template.loader import render_to_string
-    from django.test import RequestFactory
-    from django.urls import reverse
-    from django.utils import timezone
-    from folha.urls import urlpatterns
-
-    views = {rota.name: rota.callback for rota in urlpatterns}
-    for carga in CARGAS:
-        for tela, rota in ROTAS.items():
-            if rota not in views:
-                linha(f"{tela}_{carga}", "ausente na main")
-
-    ator = (get_user_model().objects.filter(is_active=True, is_superuser=True)
-           .order_by("-is_staff", "pk").first())
-    if ator is None:
-        for tela in tuple(pendentes):
-            sem_medida(tela, "sem superusuario ativo")
-        return
-
-    fabrica = RequestFactory()
-
-    def requisicao(rota, parametros=None, **chaves):
-        caminho = reverse(f"folha:{rota}", kwargs=chaves or None)
-        request = fabrica.get(
-            caminho, data=parametros or {}, secure=True,
-            HTTP_HOST="juliani.hasner.com.br",
-        )
-        request.user = ator
-        return request
-
-    def medir_get(tela, rota, parametros=None, **chaves):
-        medir(conexao, tela, lambda: views[rota](
-            requisicao(rota, parametros, **chaves), **chaves
-        ))
-
-    medir_get("folha", "index")
-    if "rescisao_drawer" not in views:
-        return
-
-    from chamados.veredito_lavrado import _hoje
-    from colaboradores.mixins import get_colaboradores_visiveis
-    from folha import views_rescisao
-    from folha.services import rescisao
-    from relatorios.models import RegistroPDFAuditavel
-    from relatorios.pdf_espelho import _gerar_pdf_espelho_informacional_bytes
-    from relatorios.services import recusa_por_data_final
-
-    agora = timezone.now()
-    hoje = _hoje(agora)
-    amostra = list(
-        get_colaboradores_visiveis(ator)
-        .filter(data_demissao__isnull=False)
-        .order_by("-data_demissao", "pk")
-        .values_list("pk", "data_demissao", "nome", "cpf")[:max(CARGAS)]
-    )
-
-    modelo = RegistroPDFAuditavel._meta
-    with conexao.cursor() as cursor:
-        cursor.execute(
-            "SELECT column_name FROM information_schema.columns "
-            "WHERE table_schema = current_schema() AND table_name = %s",
-            [modelo.db_table],
-        )
-        colunas = {nome for (nome,) in cursor.fetchall()}
-    historico_disponivel = {campo.column for campo in modelo.local_fields} <= colunas
-
-    for carga in CARGAS:
-        coorte = amostra[:carga]
-        if len(coorte) < carga:
-            for tela in ROTAS:
-                sem_medida(f"{tela}_{carga}", f"carga disponivel {len(coorte)}")
-            continue
-
-        ids = [item[0] for item in coorte]
-        alvo_pdf = next((item[0] for item in coorte if item[1] < hoje), None)
-        alvo_posicao = alvo_pdf if alvo_pdf is not None else ids[0]
-        termo_nome = next((nome for _, _, nome, _ in coorte if nome and nome.strip()), "")
-        termo_cpf = next(
-            (cpf for _, _, _, cpf in coorte
-             if cpf and re.fullmatch(r"[0-9]{11}", cpf)),
-            "",
-        )
-
-        def visiveis_da_coorte(usuario):
-            return get_colaboradores_visiveis(usuario).filter(pk__in=ids)
-
-        def busca(termo):
-            encontrados = rescisao.buscar(visiveis_da_coorte(ator), termo)
-            return render_to_string(
-                "folha/_rescisao_busca.html", {"encontrados": encontrados},
-                request=requisicao("rescisao_busca"),
-            )
-
-        def preview():
-            colaborador = get_object_or_404(
-                visiveis_da_coorte(ator).select_related("empresa"),
-                pk=alvo_pdf, data_demissao__isnull=False,
-            )
-            inicio, fim, _ = rescisao.periodo_da_rescisao(colaborador)
-            if recusa_por_data_final(fim, hoje):
-                raise RuntimeError("periodo recusado")
-            return _gerar_pdf_espelho_informacional_bytes(
-                colaborador, inicio, fim, por=ator, origem=rescisao.ORIGEM_RESCISAO,
-                agora=agora, hoje=hoje,
-            )
-
-        with patch.object(views_rescisao, "get_colaboradores_visiveis",
-                          visiveis_da_coorte):
-            medir_get(f"drawer_{carga}", "rescisao_drawer")
-            medir_get(f"lista_{carga}", "rescisao_lista", {"pagina": 1})
-            for tela, termo in (("busca_cpf", termo_cpf), ("busca_nome", termo_nome)):
-                if termo:
-                    medir(conexao, f"{tela}_{carga}", lambda: busca(termo))
-                else:
-                    sem_medida(f"{tela}_{carga}", "sem termo utilizavel")
-
-            medir_get(f"posicao_{carga}", "rescisao_posicao", colaborador_id=alvo_posicao)
-            if alvo_pdf is None:
-                sem_medida(f"preview_pdf_{carga}", "sem desligamento ate ontem na coorte")
-            else:
-                medir(conexao, f"preview_pdf_{carga}", preview)
-
-            if not historico_disponivel:
-                for tela in ("historico_p1", "historico_p2", "pdf_arquivado"):
-                    sem_medida(f"{tela}_{carga}", "schema de emissoes indisponivel")
-                continue
-
-            registros = list(
-                rescisao.registros(visiveis_da_coorte(ator))
-                .order_by("-gerado_em", "-pk")
-                .values_list("pk", flat=True)[:rescisao.POR_PAGINA + 1]
-            )
-            medir_get(f"historico_p1_{carga}", "rescisao_historico", {"pagina": 1})
-            if len(registros) > rescisao.POR_PAGINA:
-                medir_get(f"historico_p2_{carga}", "rescisao_historico", {"pagina": 2})
-            else:
-                sem_medida(f"historico_p2_{carga}", "sem segunda pagina preenchida")
-            if registros:
-                medir_get(f"pdf_arquivado_{carga}", "rescisao_arquivo", registro_id=registros[0])
-            else:
-                sem_medida(f"pdf_arquivado_{carga}", "sem emissao arquivada na coorte")
-
-
-def sondar():
-    from django.conf import settings
-    from django.db import connection, transaction
-    from django_tenants.utils import schema_context
-
-    banco = connection.settings_dict
-    if (settings.SETTINGS_MODULE != SETTINGS_SOMBRA
-            or not settings.HASNER_SOMBRA
-            or (banco["NAME"], banco["HOST"]) != ("sombra", "sombra_db")
-            or connection.in_atomic_block):
-        raise RuntimeError("ambiente da sonda invalido")
-
-    with suppress(RollbackSonda), schema_context("juliani"), transaction.atomic():
-        with connection.cursor() as cursor:
-            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-            cursor.execute("SELECT current_database(), current_schema()")
-            if cursor.fetchone() != ("sombra", "juliani"):
-                raise RuntimeError("banco ou schema invalido")
-        telas(connection)
-        raise RollbackSonda
-
-
-def iniciar_shell():
-    import django
-    from django.core.management import call_command
-
-    if os.environ.setdefault("DJANGO_SETTINGS_MODULE", SETTINGS_SOMBRA) != SETTINGS_SOMBRA:
-        raise RuntimeError("settings da sombra obrigatorios")
-    os.environ["POSTGRES_DB"] = "sombra"
-
-    def impedir_mkdir(caminho, *args, **kwargs):
-        if os.fspath(caminho) != "/app/logs":
-            raise RuntimeError("mkdir inesperado nos settings")
-
-    with patch.object(os, "makedirs", impedir_mkdir):
-        sombra = import_module(SETTINGS_SOMBRA)
-    sombra.LOGGING_CONFIG = None
-    sombra.ROOT_URLCONF = "config.urls"
-    sombra.STORAGES = {
-        **sombra.STORAGES,
-        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
-    }
-
-    django.setup()
-    call_command("shell", command="from __main__ import sondar; sondar()",
-                 no_imports=True, verbosity=0)
-
-
-if __name__ == "__main__":
-    sys.dont_write_bytecode = True
-    sys.excepthook = falha_sem_dados
-    logging.disable(logging.CRITICAL)
-    print("tela|consultas|ms_mediana|ms_max|n", file=saida, flush=True)
-    with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
-        iniciar_shell()
-```
-
-_10752 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10755 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
