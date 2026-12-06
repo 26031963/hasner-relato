@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 21:12** · publicado em **05/12/2026 21:13** (UTC-3)
+> Ultima resposta processada: **05/12/2026 21:22** · publicado em **05/12/2026 21:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 21:22 · sessao 2e22ca23dddc · BECO-FIO-FECHADO-CELULA-ABERTA · sonda · origem=Code
+
+RESUMO: achado 2 | proximo: obter os 75 PKs faltantes do c68/11 e os insumos de classificação dos 41 pares pendentes | onde: app/chamados/services/furo_sem_canal.py:105, app/docs/PROMPTS.md:3551  
+leis lidas: O66-CURA-0512-1945 e GRADE-E-O66-LEI-0512-2045 item 2 (app/docs/PROMPTS.md:3550–3551), LEI-DESLIGADO-NAO-TRAVA e DESLIGAR-LIQUIDA-TUDO (app/docs/PROMPTS.md:2219, :2222).
+
+`sonda.jsonl` referencia o trecho JSON fornecido, com `borda` na linha 1. As linhas dos dois anexos são contadas a partir de `RESUMO`.
+
+## 1. Diferença c68 → c71
+
+**A 9ª célula da emp. 2 na comp. 12 é `154650`.** Ela integrava o c68, ficou fora na c70 com `veredito=null` e está de volta no numerador da c71. A causa da mudança de veredito está [nao verificado]. `c68_r.md:55` · `dossie_r.md:48` · `sonda.jsonl:82`
+
+| Célula | Colaborador | Dia | Veredito agora | Razão | Rota | `no_numerador` agora | Fonte |
+|---:|---:|---|---|---|---|---|---|
+| 154650 | 719 | 05/12/2026 | `cobrado` | `""` | `null` | `true` | `sonda.jsonl:82` |
+
+- **Comp. 12.** Entradas `∅`, saídas `∅` nas três empresas. Na emp. 2, os nove PKs são `147016`, `147018`, `147020`, `147022`, `147024`, `147026`, `147028`, `148396` e `154650`. A emp. 3 tem zero nas duas fotos. Os dez PKs da emp. 4 coincidem. `c68_r.md:13–14`, `:20`, `:34–36`, `:55` · `sonda.jsonl:81–100`
+- **Comp. 11.** Os totais seguem em **52 / 5 / 21** nas emps. 2 / 3 / 4. Dos 78 pares, o anexo c68 identifica três por PK nessa competência, todos presentes agora: `135376`, `133670` e `140949`. Para fechar a diferença, faltam os **75 PKs históricos restantes** (49 da emp. 2, 5 da emp. 3 e 21 da emp. 4). Entradas e saídas desse trecho [nao verificado]. `c68_r.md:30–33`, `:39`, `:53` · `sonda.jsonl:2–80`
+
+## 2. Classes pelo aval de 20:45
+
+O item 2 usa `esta_desligado` e exige que o dia da célula seja posterior à demissão. **A** é desligado sem batida apurável desde o início civil do dia seguinte à demissão, sem teto de competência. O dia é inexigível e entra na cura. **B** satisfaz o mesmo corte e tem ao menos uma batida apurável posterior, com encaminhamento ao DP. **C** reúne os demais casos, inclusive o próprio dia da demissão. `app/docs/PROMPTS.md:3551` · `app/colaboradores/services/desligamento.py:25` · `app/ponto/turnos.py:2908`, `:2933–2939` · `dossie_r.md:28`, `:45`
+
+| Comp. | Empresa | A | B | C | Classe [nao verificado] | Total | Fonte |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 11 | 2 | 15 | 0 | 2 | 35 | 52 | `sonda.jsonl:2–53` · `app/docs/PROMPTS.md:3551` · `c68_r.md:39` |
+| 11 | 3 | 0 | 0 | 0 | 5 | 5 | `sonda.jsonl:54–58` |
+| 11 | 4 | 0 | 20 | 0 | 1 | 21 | `sonda.jsonl:59–79`, `:101` · `app/docs/PROMPTS.md:3551` |
+| 12 | 2 | 7 | 0 | 2 | 0 | 9 | `sonda.jsonl:81–89` · `app/docs/PROMPTS.md:3551` |
+| 12 | 3 | 0 | 0 | 0 | 0 | 0 | `sonda.jsonl:100` |
+| 12 | 4 | 0 | 10 | 0 | 0 | 10 | `sonda.jsonl:90–99`, `:102` · `app/docs/PROMPTS.md:3551` |
+| **Total** | | **22** | **30** | **4** | **41** | **97** | `sonda.jsonl:2–102` |
+
+- **A, col970.** Na 11, `126998` a `127026` de 2 em 2. Na 12, `147016` a `147028` de 2 em 2. O aval registra zero batidas depois de 18/10/2026. `sonda.jsonl:21–35`, `:83–89` · `c68_r.md:13` · `app/docs/PROMPTS.md:3551`
+- **B, col510.** Todas as 20 células dele na 11 e as 10 na 12. O aval registra **237** batidas posteriores à demissão de 06/02/2026. A c70 mediu **236** apuráveis em 63 dias civis. A causa da diferença está [nao verificado]. `sonda.jsonl:60–79`, `:90–99`, `:101–102` · `app/docs/PROMPTS.md:3551` · `dossie_r.md:44`
+- **C.** `135376` cai no próprio dia da demissão segundo o c68. Para `133670`, `148396` e `154650`, a razão vazia permite excluir o corte pós-demissão pelo código da cópia: todo dia posterior à demissão sai da tarefa com `fora_vinculo`. O rótulo B de `148396` no c68 descrevia o caso O317 da pergunta `65287`. `c68_r.md:20`, `:39` · `sonda.jsonl:9–10`, `:81–82` · `app/escala/services/leitor_celula.py:385–393` · `app/chamados/services/tarefa_do_dia.py:224–229`, `:725–733`
+- **Demais 41 pares, todos na comp. 11.** A razão `fora_vinculo` também cobre pré-admissão e o próprio dia da demissão. Para fechar as classes faltam, por colaborador, `esta_desligado`, `data_demissao` e, quando o dia for posterior, a existência de batida apurável após o corte. A c70 publicou **15/0/37**, **0/0/5** e **0/20/1** em A/B/C para as emps. 2/3/4. A correspondência desses agregados com os 41 PKs pendentes da c71 está [nao verificado]. `sonda.jsonl:2–79` · `app/escala/services/leitor_celula.py:385–393` · `dossie_r.md:32` · `app/docs/RELATO.md:194`
+
+## 3. TXT vigente do col510
+
+A sonda encontrou **0 exportações vigentes** da emp. 4 nas duas competências. A exclusão das horas do col510 de um TXT vigente está [nao verificado]. Os campos de rubricas e datas vieram `null` nas duas leituras. `sonda.jsonl:101–102` · `app/folha/export.py:693–699`
+
+| Comp. | `txt_vigente` | `exportacao_id` | `leitura_limpa` | `matricula_presente` | `rubricas_valor_cru` | `datas_falta` | Fonte |
+|---|---|---|---|---|---|---|---|
+| 11/2026 | `false` | `null` | `false` | `false` | `null` | `null` | `sonda.jsonl:101` |
+| 12/2026 | `false` | `null` | `false` | `false` | `null` | `null` | `sonda.jsonl:102` |
 
 ## 05/12 21:12 · sessao b7c76b2ed1d8 · UI-RESCISAO · construtor · origem=Code
 
@@ -961,10 +1007,4 @@ Confirmei 25 blocos ligados à recomposição. Os 17 testes de `JuizUnicoEventos
 
 Para o F401, importar `MARGEM_BATIDAS_APURACAO` diretamente de `ponto.janelas` no consumidor e remover o alias privado do fechamento. O alias ainda é consumido pelo registro. `app/ponto/janelas.py:9`, `app/ponto/registro_batida.py:42`, `app/ponto/services/fechamento.py:17`
 
-## 05/12 20:11 · sessao 3bfda7c3307c · - · - · origem=Ronald (tmux)
-
-- **Calendário, 1 FAIL, regressão provável na reaplicação de `calendario.py` e `turnos.py`.** O selo cobrou 59 consultas para teto 55 e mede contagem de SQL, com duração informativa. A grade viva entra para dias com batida sem foto e chama o mesmo juiz com as atas gravadas e com as montadas. Cada chamada reaproveita as batidas, mas consulta novamente as células e os vínculos históricos. Isso identifica quatro consultas candidatas. A atribuição das quatro consultas do recibo a esses pontos está [nao verificado]. A cura é carregar células e vínculos históricos uma vez na mesma `CargaDaJanela` e alimentar os dois julgamentos, preservando o instante, o envelope e as geradoras da célula. O teto segue 55 pelo C8. A inteira verde de `f668a038d`, em `app/docs/RELATO.md:156`, tinha o mesmo código do selo e da rota da base. `app/core/tests/test_selo_performance.py:257,340,409`, `app/colaboradores/services/calendario.py:439,452,454`, `app/escala/services/leitor_celula.py:258`, `app/escala/utils.py:1696,1702,2029`, `app/ponto/turnos.py:3020,3063,3071,3219`, `PLANO_PISCADA.md:10`.
-- **Ruff, 1 FAIL, resíduo direto da reaplicação de `fechamento.py`.** A versão anterior da obra usava o alias no cálculo da margem do seu publicador por evento. A reaplicação trouxe o import e o deixou órfão ao preservar o publicador por dias da jornada. A cura mínima é retirar o alias que sobrou, preservando a chamada do envelope canônico. `1dd14a284:app/ponto/services/fechamento.py:2194`, `3072d895d:app/ponto/services/fechamento.py:17,839,2105`, `app/core/tests/test_contract_esmeril.py:24`.
-- **Chamados, 1 FAIL, efeito direto da reaplicação de `test_e3_c8b_sem_banco.py`.** A mesma contagem AST do selo dá 86 na main, em `1dd14a284` e em `02a6a983c`, e 88 em `3072d895d` e na foto da pista. As duas asserções novas cobrem a batida sem turno e o retorno do julgamento da grade com as atas fornecidas. A correção mínima é registrar 88 e documentar as duas provas na entrada correspondente do contrato, que já registra aumentos intencionais. `app/chamados/tests/test_e3_c8b_sem_banco.py:550,569`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:18,22,31,37,89`.
-
-_10764 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10765 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
