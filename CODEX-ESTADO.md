@@ -1,7 +1,82 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **05/12/2026 23:15** · publicado em **05/12/2026 23:22** (UTC-3)
+> Ultima resposta processada: **05/12/2026 23:28** · publicado em **05/12/2026 23:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 05/12 23:28 · sessao 3affc25e1b4e · REGEN-09-PREVISTO-612-935 · censo · origem=Code
+
+RESUMO: achado | proximo: construir a operacao restrita da REGEN e provar os RED em sombra | onde: app/ponto/portas/regen_exportada.py:87  
+leis lidas: LEI-AKITA 1–9 e 13 (`CLAUDE.md:11–45`), L-007, L-009, L-092, L-113 e L-123 (`app/docs/LEIS.md:65,67,125,144,155–156`), DINHEIRO 2 (`.claude/skills/dinheiro-e-exportacao/SKILL.md:30–39`), RESPOSTA-09-0512-2305 itens 1–3 (`app/docs/PROMPTS.md:3554`) e DOSSIE-ANTES-DO-CONSTRUTOR (`.claude/skills/fila-e-dossie/SKILL.md:32–34`).
+
+## LEITORES:
+
+- **Tela de fechamento.** `prontidao` testa a presença de `previsto_em` e de `minutos_previstos`. Com ambos, usa o previsto materializado. Sem eles, consulta a grade. A página e os lotes chamam `montar_resumos`, que calcula a prontidão quando há empresa selecionada. `simular_folha` usa o mesmo leitor na foto dos retidos. `app/folha/export.py:1149–1175,1200–1237` · `app/ponto/services/fechamento_lista.py:54,83–90,109–121` · `app/ponto/views.py:1108–1117,1167–1183` · `app/templates/ponto/_fech_linha.html:5–11` · `app/folha/management/commands/simular_folha.py:72–90`
+- **PDF e TXT.** O PDF do espelho lê horas, rubricas e `minutos_previstos`. O PDF do export salvo lê `reg.conteudo`, o de retidos lê a classificação e o de validação usa as linhas do export e a ata de `CelulaDia`. O TXT principal e o parcial de retificação usam `montar_linhas_export`, que consome classificação, faltas e rubricas sem testar `previsto_em`. O parcial seleciona os casos por `regen['mudou']`, cuja digital hoje exclui o carimbo. `app/relatorios/pdf_espelho.py:322` · `app/relatorios/cartao_pela_celula.py:67–120,328–330` · `app/folha/views.py:215–220,273–289,845–886` · `app/folha/pdf_export.py:54–66,173–185` · `app/folha/validacao_pdf.py:40–69` · `app/folha/export.py:388–397,434–475,819–849` · `app/chamados/management/commands/materializar_passivo_validado.py:276–302` · `app/ponto/portas/regen_exportada.py:35–38,194–203,221–225`
+- **Cópias e fotos.** `_destacar_fechamento` copia o carimbo da linha guardada e também o carrega ao preparar o objeto de leitura nas demais competências. A forma de saída por `CAMPOS` o exclui. A foto persistida da E4B o inclui por metadados e a foto online o exclui. O recálculo lê o carimbo calculado para persistir e a invalidação consulta se está preenchido. As sondas O118, O119 e O120 o incluem em fotos e digitais próprias. `app/ponto/services/fechamento.py:725–732,1102–1107,1349,1838–1841,1963–1987` · `app/ponto/management/commands/aplicar_09_corte_b.py:71–78` · `app/chamados/services/foto_e4b.py:15,248–253,291,325–334` · `bin/relavrar_o118_col221.py:22–39` · `bin/relavrar_o119_col221.py:21–38` · `bin/relavrar_o120_col221_09.py:25–29,61–68`
+- **Hash alvo.** `_hash_dos_fechamentos` calcula MD5 truncado a 12 caracteres, por empresa e competência, com linhas ordenadas por `colaborador_id`. Inclui `previsto_em` e `derivado_em` e exclui `atualizado_em`. Seus consumidores são o próprio comando antes e depois da lavra, a chamada da fatia de deploy para 09 e 10 e o teste que importa `Command` como `_Lavra` e chama o método pelo alias `_h`. `hash_do_gravado` da REGEN e `carimbo_gravado` têm digitais distintas, ambas com exclusão explícita dos dois carimbos de frescor. `app/ponto/management/commands/lavrar_dias_pagos.py:54–78,91,132–139` · `fatias_agendadas/abono-no-ar/esteira.sh:41–50` · `app/ponto/tests/test_o214_ponta_pequena.py:395–407` · `app/ponto/portas/regen_exportada.py:35–38,56–74` · `app/ponto/management/commands/carimbo_gravado.py:24–36`
+- **Crons declarados.** `lavrar_dias_pagos`, `simular_folha` e o backfill E4B constam como atos. `calcular_scores` recebe o mensal destacado, mas usa pontualidade e escala. `gerar_alertas` lê horas extras, `pre_fechamento` lê bloqueios e marcos, `projecoes_vencidas` mede `derivado_em`, o retrato de folha lê veredito, causa e `atualizado_em`, e `vigiar_txt_dominio` compara o SHA do TXT. Agendamento instalado e disparos em produção [nao verificado]. `app/config/crons.py:401,406,746,822–824,1069–1077,1190–1194,1484,1640–1642,1680–1682` · `app/inteligencia/management/commands/calcular_scores.py:87–96` · `app/inteligencia/management/commands/gerar_alertas.py:121–142` · `app/folha/management/commands/pre_fechamento.py:41–77` · `app/ponto/services/fechamento.py:1924–1928` · `app/folha/retrato_folha.py:1163–1182,1433–1435` · `app/folha/services/vigia_txt.py:231–244`
+
+## ESCRITORES:
+
+Censo por AST com resolução de apelidos, seguido da conferência de atribuições, `save()`, argumentos de `update()` e dicionários repassados por `**`. `app/core/censo_escritas.py:287–329,701–741`
+
+| Escritor e apelido | Escrita e consulta à guarda |
+|---|---|
+| `recalcular_fechamento_mes`, instância `fechamento` | `get_or_create` pode inserir `NULL` inicial. A grade atribui `timezone.now()` ou `None`. O mensal aberto usa `save()` integral e os demais usam `update(previsto_em=fechamento.previsto_em, ...)`. **Consulta a guarda**, com exportação vigente e reconferência sob trava. `app/ponto/services/fechamento.py:700–702,781–784,1029–1063,1111–1114,1264–1280,1291–1350,1748–1760` |
+| `invalidar_previsto`, chamada por `_ec_invalida_previsto` | Zera todos os carimbos preenchidos do colaborador e avança `atualizado_em`. **Sem consulta à guarda.** O `post_save` de `EscalaColaborador` chama a função a cada salvamento, inclusive parcial. `app/ponto/services/fechamento.py:1835–1841` · `app/escala/signals.py:137–151` · `app/escala/apps.py:4–9` |
+| `restaurar_fechamento`, via `**_upd` | Aceita o campo pelo dicionário e também avança `atualizado_em`, com `derivado_em=NULL` por padrão. **Consulta a tabela da guarda diretamente** e recusa qualquer par listado. `desvio_o68b --reverter` pode encaminhar o campo se a chave vier preenchida no JSON. Os recortes dos outros chamadores identificados o excluem. `app/ponto/services/fechamento.py:1540–1584` · `app/ponto/management/commands/desvio_o68b.py:148–166,192–199` · `app/ponto/management/commands/aplicar_09_corte_b.py:71–78,249–251,295–298` · `app/ponto/management/commands/diff_reclassificar_partido.py:285–287` · `app/ponto/management/commands/aplicar_09_he_intra.py:39–40,139–150` |
+| `aprovar(fechamento)`, chamado como `_fech.aprovar` | Escrita incidental por `save()` integral da instância gravada. Pode repor um carimbo carregado antes de outra escrita. **Sem consulta à guarda no escritor.** O `save()` do modelo veta aprovado → aprovado. Ocorrência em produção [nao verificado]. `app/ponto/views.py:1502–1512,1546–1547` · `app/ponto/services/fechamento.py:1517–1523` · `app/ponto/models.py:495–506` |
+
+A migração introduz o campo anulável. Há escrita direta em fixtures de teste. Os dois restauradores em `bin/` usam `save(update_fields=VALOR)`, com `VALOR` derivado do recorte que exclui o carimbo. `app/ponto/migrations/0044_fechamentomensal_minutos_previstos.py:27–32` · `app/folha/tests/test_porta_folha.py:94–98` · `app/colaboradores/tests/test_feriado_previa_da_marca.py:80–82` · `bin/restore_relavratura_10_2026.py:29–34,74–81` · `bin/restore_o263_comp10.py:21–27,43–50` · `app/ponto/management/commands/aplicar_09_corte_b.py:71–78`
+
+## DECISOES:
+
+1. **Encaixe.** Operação explícita em `regen_exportada.py`, um colaborador e um mensal existente por ato. O ramo atual recebe um intervalo, chama células, recálculo e retrato. Na guardada, o motivo abre a passagem da célula, enquanto o recálculo e o retrato barram suas escritas. O ramo do carimbo termina após alterar `previsto_em` e gravar a trilha, dentro do escopo específico do item 2. A prova de frota compara os demais campos antes e depois. `app/ponto/portas/regen_exportada.py:87–119,174–217` · `app/ponto/portas/celula.py:213–226` · `app/ponto/services/fechamento.py:781–784,1470–1493` · `app/ponto/services/dia_pago.py:481–493` · `app/docs/PROMPTS.md:3554` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:30–39`
+2. **Contrato da porta.** Receber identidade do mensal, colaborador, empresa, competência, valor anterior esperado, valor de destino, autor staff persistido e motivo escrito de ao menos dez caracteres após `strip`. Dentro de `atomic`, seguir a ordem Empresa → Colaborador → mensal, com a trava canônica de entrega, releitura do colaborador e `select_for_update` do mensal. Conferir a identidade e o valor anterior até o microssegundo. Consultar `empresas_com_competencia_guardada`, que exige par na tabela e TXT vigente para aquela empresa. Atualizar exatamente uma linha e somente `previsto_em`. `NULL` é um valor explícito de reversão. `app/ponto/portas/regen_exportada.py:109–117` · `app/folha/export.py:599–611,661–699` · `app/ponto/services/fechamento.py:1029–1063,1748–1760` · `app/ponto/models.py:456–467,481–506`
+3. **Trilha e selos.** Dentro do mesmo `atomic`, usar `evento(..., ator=autor, estrito=True)`, com identidade do mensal e do colaborador, direção, motivo, valores exatos antes/depois e hash empresarial nos dois lados. A exceção de auditoria propaga e desfaz a escrita, sem `try/except` novo. Compartilhar a implementação do hash da lavra, preservando a chamada existente no comando. A escrita precisa de uma exceção nominal no selo de escritor e de cobertura explícita no selo de `auto_now`, que hoje exige `atualizado_em` em `update()`. O selo da REGEN deve reconhecer a função exata e exigir que a única coluna escrita seja `previsto_em`. Padrão do dossiê: escritor único. `app/core/observ.py:94–110,137–152` · `app/core/models.py:295–307` · `app/ponto/management/commands/lavrar_dias_pagos.py:54–78` · `app/core/portas.py:496–504` · `app/folha/tests/test_chokepoint_folha_gate.py:34–44,58–73` · `app/ponto/tests/test_carimbo_acompanha_a_escrita.py:41–65,141–177,204–224` · `app/docs/GLOSSARIO.md:12`
+4. **Comando e volta.** `regen_previsto_exato` com um colaborador por invocação. `--dry` confere e apresenta o plano, sem escrita no banco nem trilha de ato. `--aplicar` exige `--snapshot`. Guardar em `logs/`, antes do `UPDATE`, a identidade, o valor relido sob trava, o destino, o hash inicial e os valores de `atualizado_em` e `derivado_em` como testemunhas. Serializar instantes em UTC com seis casas e nulos como `null`. Na volta, usar a mesma operação, vincular a trilha do apply confirmado, exigir que o valor aplicado ainda esteja presente e repor a imagem anterior com nova trilha e novos hashes. `app/docs/RELATO.md:308–311` · `app/docs/BACKLOG.md:1516` · `app/ponto/management/commands/aplicar_09_corte_b.py:199–224` · `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:220–242` · `app/core/observ.py:137–152`
+5. **Critério de pronto e risco residual.** Para 09/2026, empresa 2, os destinos são **612 → `2026-09-30T19:56:52.034336+00:00`** e **935 → `2026-09-30T19:56:46.635332+00:00`**. A foto registrou 463 pares e `48a90fc29725` após o zeramento. Após os dois atos, a releitura pelo hash canônico deve retornar **`074370a06688`**, se as linhas e os outros campos do hash continuarem iguais aos da foto. O sinal de escala ainda pode zerar o carimbo após o commit. A cura desse escritor tem aval próprio após a E4B. Estado atual, autoria do disparo histórico e hash após aplicação [nao verificado]. `app/docs/BACKLOG.md:1515–1516` · `app/docs/RELATO.md:4–7,283` · `app/docs/PROMPTS.md:3554` · `app/ponto/management/commands/lavrar_dias_pagos.py:68–78` · `app/escala/signals.py:137–151`
+
+**RED propostos** · `CLAUDE.md:22–28,39–45` · `app/docs/RELATO.md:311`
+
+| Cadastro | Ato | Resposta da regra |
+|---|---|---|
+| Dois mensais na 09/2026 emp 2, TXT vigente, carimbos nulos e demais campos conhecidos | Staff aplica os dois instantes exatos em atos separados | Um campo de uma linha e uma trilha por ato. O hash da massa de teste retorna ao mesmo hash calculado antes de zerar os carimbos. `app/docs/BACKLOG.md:1516` · `app/ponto/management/commands/lavrar_dias_pagos.py:54–78` |
+| Mês exportado fora da tabela, ou 09 listada para empresa sem TXT vigente | Aplicar com staff e motivo válido | Recusa antes de escrever ou auditar o ato. `app/ponto/services/fechamento.py:1748–1760` · `app/folha/export.py:685–699` |
+| Mensal guardado, usuário não staff ou motivo vazio | Aplicar ou reverter | Recusa sem alteração e sem trilha de ato. `app/ponto/portas/regen_exportada.py:109–117` |
+| Mensal inexistente, identidade divergente ou anterior diferente por um microssegundo | Aplicar com a foto antiga | Recusa sem sobrescrever nem criar mensal. `app/ponto/models.py:456,484–488` · `CLAUDE.md:26–32` |
+| Mensal elegível e falha na criação de `LogAuditoria` | Aplicar pela porta real | O erro propaga. A releitura confirma o valor e o hash anteriores e a ausência de trilha de sucesso. `app/core/observ.py:94–110,137–152` · `app/escala/tests/test_vigencia_um_escritor.py:119` |
+| Apply confirmado com `null` no snapshot | Reverter pela mesma operação, incluindo variante em que outro ato mudou o carimbo depois | Repõe `NULL` e grava trilha própria quando o aplicado confere. Com divergência, recusa. `app/docs/BACKLOG.md:1516` · `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:220–242` |
+| Alvo elegível e snapshot ausente, inválido ou impossível de persistir | Rodar `--dry` e depois tentar `--aplicar` | A prévia lê sem escrever no banco. O apply para antes da escrita se faltar a imagem de reversão. `app/ponto/management/commands/aplicar_09_corte_b.py:199–224` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:33–39` |
+
+Entrega somente em conversa, com inspeção estática da cópia. Vínculo do checkout ao HEAD indicado e execução dos RED [nao verificado].
+
+perguntas de lei: 0 (`CLAUDE.md:174–184` · `app/docs/PROMPTS.md:3554` · `app/docs/BACKLOG.md:1515–1516`)
+
+## 05/12 23:27 · sessao 64cb1b7dc700 · - · - · origem=Ronald (tmux)
+
+- **Tela e simulação.** `prontidao` usa a presença de `previsto_em` e de `minutos_previstos` para escolher o snapshot. Sem eles, usa a grade. A página principal e os lotes da tela usam o mesmo `montar_resumos` com empresa selecionada. `simular_folha` usa `prontidao` na foto dos retidos. `app/folha/export.py:1149-1175,1200-1237` · `app/ponto/services/fechamento_lista.py:83-90,109-121` · `app/ponto/views.py:1108-1117,1167-1183` · `app/templates/ponto/_fech_linha.html:5-11` · `app/folha/management/commands/simular_folha.py:72-90,124-134`.
+- **Cópia, auditoria e invalidação.** `_destacar_fechamento` copia todos os campos concretos fora PK e colaborador, inclusive o carimbo gravado da guardada. A foto persistida E4B lê o carimbo por metadados e a foto online o exclui. O recálculo lê o valor calculado para o `update`, e a invalidação consulta se ele está preenchido. `app/ponto/services/fechamento.py:725-732,1102-1107,1349,1835-1841,1963-1987` · `app/chamados/services/foto_e4b.py:15,248-253,291,325-334`. Os scripts de ato `bin/relavrar_o118_col221.py:22-39`, `bin/relavrar_o119_col221.py:21-38` e `bin/relavrar_o120_col221_09.py:25-29,61-68` incluem o campo em suas próprias digitais e snapshots.
+- **Hash alvo.** `_hash_dos_fechamentos` calcula MD5 truncado a 12, ordenado por colaborador no recorte empresa/competência. Inclui `previsto_em` e `derivado_em`. O comando lê e compara antes/depois. A fatia de deploy chama o comando para 09 e 10, e o teste `_h` verifica estabilidade em outro ato da 09. `app/ponto/management/commands/lavrar_dias_pagos.py:54-78,91,132-139` · `app/ponto/models.py:456-466` · `fatias_agendadas/abono-no-ar/esteira.sh:41-50` · `app/ponto/tests/test_o214_ponta_pequena.py:393-409`. A digital por colaborador da REGEN e a foto `carimbo_gravado` têm exclusão explícita dos dois carimbos. `app/ponto/portas/regen_exportada.py:35-38,56-84` · `app/ponto/management/commands/carimbo_gravado.py:24-36,50-56`.
+- **PDF e TXT.** O espelho em PDF usa rubricas, horas e `minutos_previstos` sem condicionar pelo carimbo. PDF do TXT salvo usa `reg.conteudo`. PDF dos retidos usa a classificação. PDF de validação junta as linhas do export e referência de `CelulaDia.ata`. TXT principal classifica e monta a partir dos objetos em leitura. TXT parcial seleciona plantadas/exportadas com `regen['mudou']`, carrega os mensais gravados dos afetados e usa o mesmo montador, publicando SHA do conteúdo. Na REGEN existente, `mudou` vem da digital que exclui `previsto_em`. `app/relatorios/pdf_espelho.py:322,529-531` · `app/relatorios/cartao_pela_celula.py:67-74,87-120,328-330` · `app/folha/pdf_export.py:54-66,173-185` · `app/folha/views.py:215-220,273-289,867-886` · `app/folha/validacao_pdf.py:40-52,58-69` · `app/folha/export.py:388-397,434-475,819-849` · `app/chamados/management/commands/materializar_passivo_validado.py:276-302` · `app/ponto/portas/regen_exportada.py:35-38,194-203`.
+- **Crons.** `lavrar_dias_pagos`, `simular_folha` e `backfill_fio_morto_e4b` são declarados atos na cópia. `vigiar_txt_dominio` compara a digital SHA do conteúdo TXT, `pre_fechamento` lê bloqueios e marcos, `projecoes_vencidas` mede `derivado_em`. `calcular_scores` recebe o mensal destacado e usa os campos de pontualidade/escala, `gerar_alertas` usa horas extras e o retrato folha usa veredito/causa e `atualizado_em`. `app/config/crons.py:401,406,746,822-824,1069-1077,1190-1194,1484,1640-1642,1680-1682` · `app/folha/services/vigia_txt.py:231-244` · `app/folha/management/commands/pre_fechamento.py:41-61,69-77` · `app/ponto/services/fechamento.py:1924-1928` · `app/inteligencia/management/commands/calcular_scores.py:87-96` · `app/inteligencia/management/commands/gerar_alertas.py:121-142` · `app/folha/retrato_folha.py:1163-1182,1433-1435`. Agendamento instalado e disparos efetivos [nao verificado].
+
+## 05/12 23:26 · sessao e4fe95d9bf81 · - · - · origem=Ronald (tmux)
+
+- **Recálculo.** O alias `fechamento` recebe `timezone.now()` com grade ou `None` quando a grade não responde. Persiste por `save()` integral em mensal aberto e por `update(previsto_em=...)` nos demais estados. Na criação, `get_or_create` admite o valor inicial nulo. Consulta `GUARDA_COMPETENCIA` e a exportação vigente, com conferência sob as travas existentes. `app/ponto/services/fechamento.py:681-702,781-784,1029-1063,1111-1114,1267,1280,1291-1305,1321-1349,1748-1760`
+- **Invalidação.** `invalidar_previsto` zera o carimbo preenchido em todas as competências do colaborador e avança `atualizado_em`. A busca encontrou um chamador no `post_save` de `EscalaColaborador` e nenhuma consulta à guarda nesse caminho. A correção da invalidação tem aval próprio e fila após a E4B. `app/ponto/services/fechamento.py:1835-1841` · `app/escala/signals.py:137-151` · `app/escala/apps.py:4-9` · `app/docs/PROMPTS.md:3554` · `app/docs/BACKLOG.md:1515`
+- **Restauração genérica.** `restaurar_fechamento` aceita o campo pelo `**_upd`, recusa toda competência que conste da tabela de guarda, avança `atualizado_em` e põe `derivado_em=NULL` por padrão. `desvio_o68b --reverter` pode passar `previsto_em` se a chave constar do JSON com valor não nulo em um colaborador selecionado pela divergência. Os demais chamadores identificados passam recortes sem o campo. `app/ponto/services/fechamento.py:1540-1584` · `app/ponto/management/commands/desvio_o68b.py:148-166,192-199` · `app/ponto/management/commands/aplicar_09_corte_b.py:71-78,249-251,295-298` · `app/ponto/management/commands/diff_reclassificar_partido.py:285-287` · `app/ponto/management/commands/aplicar_09_he_intra.py:39-40,139-150`
+- **Aprovação individual.** `aprovar(fechamento)` executa `save()` integral e, por isso, pode regravar incidentalmente o `previsto_em` carregado na instância. A tela passa a instância gravada e o método `save()` só veta a transição aprovado → aprovado. A leitura do objeto destacado para decidir a aprovação não protege a escrita contra uma instância desatualizada. Ocorrência em produção [nao verificado]. `app/ponto/views.py:1502-1512,1546-1547` · `app/ponto/services/fechamento.py:1517-1523` · `app/ponto/models.py:495-506`
+- **Método.** AST com o varredor da cópia, que segue apelidos de importação, escopos e gerentes, complementado por inspeção de atribuições, argumentos, literais e repasses dinâmicos. Em `bin/`, os dois restauradores com `setattr` limitam a escrita a `CAMPOS` e excluem o carimbo por esse recorte. A migração acrescenta o campo nulo. Os testes gravam diretamente o campo em fixture e também usam objetos sem persistência. `app/core/censo_escritas.py:287-329,701-741` · `bin/restore_relavratura_10_2026.py:29-34,74-81` · `bin/restore_o263_comp10.py:21-27,43-50` · `app/ponto/management/commands/aplicar_09_corte_b.py:71-78` · `app/ponto/migrations/0044_fechamentomensal_minutos_previstos.py:27-32` · `app/folha/tests/test_porta_folha.py:94` · `app/colaboradores/tests/test_feriado_previa_da_marca.py:80-82` · `app/ponto/tests/test_fech_tique_pelo_juiz.py:46-53` · `app/chamados/tests/test_e4b_c4v7_memoria.py:357`
+- **Impactos no encaixe.** O selo atual declara `services/fechamento.py` como único módulo escritor de `FechamentoMensal`. A operação nominal da REGEN precisa entrar na declaração e ter selo por operação e estado. Para a guarda vigente, usar a autoridade que exige o TXT vigente e seguir a ordem existente Empresa → Colaborador → mensal. A trava da linha protege o ato, enquanto o sinal existente pode voltar a zerar o carimbo após o commit. `app/core/portas.py:496-504` · `app/folha/tests/test_chokepoint_folha_gate.py:34-44,58-73` · `app/folha/export.py:599-611,661-699` · `app/ponto/services/fechamento.py:1029-1063,1835-1841` · `app/docs/RELATO.md:308-313`
+
+## 05/12 23:25 · sessao 8d191ace38e2 · - · - · origem=Ronald (tmux)
+
+A porta REGEN pode receber uma operação restrita a um mensal, com staff persistido, motivo, `atomic`, trava canônica da empresa e `select_for_update` no mensal. A aplicação deve reconfirmar a guarda combinada com exportação vigente, identidade do mensal e valor anterior exato. Um `UPDATE` restrito a `previsto_em` preserva `atualizado_em`, inclusive em mensal aprovado. A trilha estrita deve integrar a mesma transação. `app/ponto/portas/regen_exportada.py:109-117` · `app/folha/export.py:599-611` · `app/ponto/services/fechamento.py:1748-1760,1835-1841` · `app/ponto/models.py:481-506` · `app/core/observ.py:94-110,137-152`
+
+O snapshot deve estar disponível antes da escrita e registrar a identidade, a preimagem, o valor a aplicar e os hashes consultados. A volta usa a mesma operação, exige que o valor aplicado ainda esteja presente e repõe a preimagem com trilha própria. A função canônica de hash é a de `lavrar_dias_pagos`, que inclui os dois carimbos de frescor. O hash atual da REGEN os exclui, e executar o comando de lavratura pode escrever `DiaPago`. `app/ponto/management/commands/aplicar_09_corte_b.py:199-224` · `app/ponto/management/commands/lavrar_dias_pagos.py:54-78,104-108,118-139` · `app/ponto/portas/regen_exportada.py:35-38,62-74`
+
+O aval específico cobre a restauração dos dois carimbos com trilha e reversão. O item 3 reserva a correção da invalidação para outra obra. A fotografia registra `48a90fc29725` após o zeramento e `074370a06688` antes, com 463 pares e dois carimbos diferentes no universo do hash. O valor atual e o efeito de uma aplicação permanecem [nao verificado]. `app/docs/PROMPTS.md:3554` · `app/docs/BACKLOG.md:1515-1516` · `app/docs/RELATO.md:4-7`
 
 ## 05/12 23:15 · sessao baa4d8572a2f · BECO-FIO-FECHADO-CELULA-ABERTA · construtor · origem=Code
 
@@ -487,99 +562,4 @@ O hash é da empresa inteira. Inclui `colaborador_id`, `status`, horas, minutos,
 | `carimbo_desfeito_por_lastro` | `PerguntaDisputa` | 2 |
 | `recusar_ponta_pequena` | `DecisaoHE` | 1 |
 
-## 05/12 22:26 · sessao 5faac8938f16 · RAZAO-DA-SOBRA · sonda · origem=Code
-
-RESUMO: vermelho | proximo: conferir em producao a contagem das 463 linhas por faixa de horario | onde: bin/sonda_leitura.sh:71  
-leis lidas: DINHEIRO 1(b) e 2 (.claude/skills/dinheiro-e-exportacao/SKILL.md:21 e :30), L-113 (app/docs/LEIS.md:155), LEI-AKITA 8 (CLAUDE.md:29)
-
-O wrapper local retornou `sonda_leitura: sonda_prova09.py nao existe` e saiu com código 1. Entrego o conteúdo de `r.md` aqui, conforme a regra de somente leitura. `bin/sonda_leitura.sh:71`
-
-Transcrição integral da saída raspada fornecida. A execução em produção está [nao verificado] nesta cópia.
-
-```text
-sonda_leitura: sonda_prova09.py [3d1b0ca20da02d9e] no cpuset 4-7, lendo saas_hasner como leitor (LEITURA)
-
-hash 9 1 eb1f07c6f69e
-hash 9 2 48a90fc29725
-hash 9 3 bf7a22509bc7
-hash 9 4 e396fbee4b26
-hash 9 20 d41d8cd98f00
-hash 9 21 d41d8cd98f00
-hash 9 29 d41d8cd98f00
-hash 10 1 42a2bbb60a66
-hash 10 2 690ea07aae02
-hash 10 3 9b4d5a8621f4
-hash 10 4 6f6d5bf0b8de
-hash 10 20 d41d8cd98f00
-hash 10 21 d41d8cd98f00
-hash 10 29 d41d8cd98f00
-emp2_comp09 linhas 463
-emp2_comp09 col 612 criado 20/09 18:11 atualizado 04/12 11:35
-emp2_comp09 col 935 criado 20/09 18:11 atualizado 04/12 11:30
-emp2_comp09 col 287 criado 20/09 18:11 atualizado 03/12 05:59
-emp2_comp09 col 415 criado 20/09 18:12 atualizado 01/12 16:36
-emp2_comp09 col 947 criado 20/09 18:12 atualizado 01/12 12:50
-emp2_comp09 col 670 criado 20/09 18:12 atualizado 01/12 12:48
-emp2_comp09 col 567 criado 20/09 18:11 atualizado 01/12 12:45
-emp2_comp09 col 860 criado 20/09 18:12 atualizado 01/12 05:53
-emp2_comp09 col 566 criado 20/09 18:12 atualizado 30/11 11:05
-emp2_comp09 col 97 criado 20/09 18:14 atualizado 30/11 07:19
-emp2_comp09 col 824 criado 20/09 18:12 atualizado 27/11 16:59
-emp2_comp09 col 348 criado 20/09 18:12 atualizado 24/11 09:33
-emp2_comp09 col 639 criado 20/09 18:14 atualizado 19/11 12:32
-emp2_comp09 col 572 criado 20/09 18:12 atualizado 18/11 14:29
-emp2_comp09 col 788 criado 20/09 18:12 atualizado 17/11 21:25
-```
-
-Comparação dos valores fornecidos. O RELATO registra a `prova09_depois` às 20:43 e a referência à foto das 11:22. Os hashes históricos em produção estão [nao verificado] nesta cópia. `app/docs/RELATO.md:21041`
-
-```text
-PROVA09: emp2=48a90fc29725 igual_antes_1122=nao igual_depois_2043=sim
-```
-
-Das 15 linhas detalhadas no recorte, **2** têm `atualizado` em 04/12 entre 11:22 e 20:43 (`col 935` às 11:30 e `col 612` às 11:35) e **0** depois das 20:43. A contagem entre todas as 463 linhas está [nao verificado].
-
-O cálculo do hash exclui `atualizado_em`. Quais campos ou linhas explicam a divergência em relação à foto das 11:22 fica [nao verificado]. `app/ponto/management/commands/lavrar_dias_pagos.py:68`
-
-## 05/12 22:07 · sessao cf21e8d5989f · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
-
-Entreguei a cura da c26 e registrei a verificação em [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:1).
-
-1. **Vigia O168.** Mantive `agora=` porque `reconciliaria` já declara esse parâmetro e o lastro também o passa. Ajustei só a expectativa da chamada para o mesmo instante congelado. Em memória, o vigia contou uma recusa sem gravar trilha. [Contrato](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/chamados/models.py:686) · [Lastro](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/services/lastro.py:338) · [Teste](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/chamados/tests/test_laco_hx_x_bug31.py:155) [nao verificado]
-2. **Vitalidade e carimbo.** O reconciliador consulta `pergunta_viva` e delega a baixa a `DisputaSupervisao.remover_motivo`, com escopo de uma pergunta. A porta preserva carimbo, validação e resposta vigentes. Os selos de vitalidade e de chamadores falharam com a fonte da c25 e passaram com a fonte final. [Fecho CSF](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/chamados/reconciliador.py:607) · [Porta](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/chamados/models.py:2428) · [Selo de vitalidade](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/chamados/tests/test_contract_leitores_vitalidade.py:359) · [Selo de chamadores](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/chamados/tests/test_o261e_f2_porta_carimbo.py:657)
-
-**RED-CERTO.** O novo teste falhou na c25 e no mutante que chama `remover_motivo` mas ignora sua recusa. Nos dois casos, o fecho devolveu `True` indevidamente. Com a cura, a recusa marca rollback e impede a transição. [RED](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/tests/test_e4b_c5_sem_banco.py:1199) [nao verificado]
-
-Passaram **111 testes sem banco**, incluindo col246/célula 136215. A bateria de mutantes revelou **11 achados já presentes na c25**: nove âncoras textuais inválidas e dois mutantes sobreviventes. O recorte completo, os casos ORM de col246 e do vigia, e a certificação pelo Code e pelo opus ficam **[nao verificado]**. [Col246](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/ponto/tests/test_e4b_c5_sem_banco.py:236) · [Resultados](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:14) [nao verificado]
-
-## 05/12 22:04 · sessao 0931f80ae994 · INVENTARIO-GERADOR · construtor · origem=Code
-
-Implementei os itens 1, 3 e 4 da c15. CMP-16 agora cita o aval `FIM-DE-SEMANA-JA-OS-6-DO-RETRATO-2811-0100`. O selo confere cada `L-NNN` em `LEIS.md` e recusa leis que citem `RELATO.md:<linha>`. As 65 etiquetas passaram pelo validador. [Etiqueta CMP-16](/home/ronald/wt-codex-inventario-gerador-211854/app/folha/tests/test_inventario_competencia.py:475) · [Aval](/home/ronald/wt-codex-inventario-gerador-211854/app/docs/PROMPTS.md:3195) · [Selo](/home/ronald/wt-codex-inventario-gerador-211854/app/folha/tests/_inventario_bateria.py:35) · [Conferência](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c15_evidencia.txt:241)
-
-`bash app/red_c15.sh` reproduziu os quatro REDs da c14 sobre `3564c24e1` e os dois da c15 após aplicar o pré-requisito da c14 à mesma cópia temporária. Com a cura, passaram 115 testes locais e o censo. [Roteiro](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c15.sh:42) · [Log](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c15_evidencia.txt:1) · [Verificação local](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c15_evidencia.txt:223)
-
-Os seis mutantes fizeram falhar os testes correspondentes. [nao verificado]
-
-- Suprimir a recusa de `frase` ou `lei`, em mutantes separados, e projetar o campo ausente como vazio. [Evidência](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c15_evidencia.txt:111)
-- Pular a comparação de `espinha_v0.md` ou `lista.md` com a projeção do JSON, em mutantes separados. [Evidência](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c15_evidencia.txt:149)
-- Suprimir a recusa de `L-NNN` fora do cadastro ou a recusa de linha do RELATO, em mutantes separados. [Evidência](/home/ronald/wt-codex-inventario-gerador-211854/app/red_c15_evidencia.txt:183)
-
-A conferência futura de cortes buscaria o ID citado no registro de avais ou cortes e recusaria IDs ausentes. O desenho de AUS-08, ESC-09, ESC-09-HE50 e CMP-15 fica para decisão do Ronald. [r.md](/home/ronald/wt-codex-inventario-gerador-211854/app/r.md:6)
-
-Suíte inteira e certificação pelo Code e pelo opus [nao verificado]. [nao verificado]
-
-## 05/12 21:56 · sessao 4f93cec1b3bc · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · construtor · origem=Code
-
-A cura c1 está na cópia, sem commit. `turnos_em_turno_stored` carrega em lote o vínculo da `data_turno` e delega a expiração de cada candidata gravada a `expiracao_da_aberta`. Retirei a exceção `ativa=True` desse leitor. A mudança chega ao campo JSON `em_turno`. O dashboard inicial, a lista de turnos abertos e os alertas seguem caminhos próprios. `app/ponto/selecao_periodo.py:256` · `app/ponto/turnos.py:1987` · `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:244` · `app/r.md:29`
-
-**RED-CERTO em memória.** No HEAD, sete asserções de valor falharam pelas divergências da matriz, e a guarda apontou a soma do fim gravado com a margem. As bordas diurna e noturna passaram. Com a cura, passaram 21 testes em memória. Repor os dois tetos inline fez os REDs e a guarda falharem novamente. Repor a conta equivalente com `janela_turno_de` e `timedelta` sob apelidos fez a guarda falhar e preservou os resultados de valor. `app/r.md:10` · `app/r.md:23`
-
-**Recorte Django pendente.** O Python da cópia parou ao importar `django.core`. A certificação fica com o Code e o opus. `app/manage.py:11` · `app/r.md:36`
-
-```sh
-PYTHONDONTWRITEBYTECODE=1 python3 manage.py test ponto core escala chamados --settings=config.settings.ci
-```
-
-[Relatório c1](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:1) · [Mensagem de commit](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/msg_c1.txt:1) [nao verificado]
-
-_10794 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10798 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
