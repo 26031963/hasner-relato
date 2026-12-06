@@ -183,7 +183,7 @@ core/tests/test_selo_diagrama_do_codigo.py regenera os dois e compara.
   - a pergunta esta respondida (instante E texto nao vazio apos o trim)? -> `chamados/juizes.py::pergunta_respondida` · registro 0
   - o dia passado sem turno previsto do colaborador ja esta entregue ao DP como pendencia de CADASTRO? -> `chamados/services/fabrica_da_celula.py::pauta_cadastro_existente` · registro 0
   - quais respostas do colaborador na disputa esperam veredito (nem validadas nem materializadas)? -> `chamados/models.py::DisputaSupervisao.respostas_sem_veredito` · registro 0
-  - o chamado tem resposta do colaborador SEM veredito e por isso nao pode ser encerrado pelo sistema? -> `ponto/supra_juiz.py::pode_executar_csf` · registro 0
+  - a cobranca sem furo pode ser executada pelo sistema? -> `ponto/supra_juiz.py::pode_executar_csf` · registro 0
 
 ### feriado/prazo -- fora_de_autoridade('feriado/prazo') = 11
 - pendentes: sem chamar 8 · chama e deriva 2 · nao sei 1 · [pergunta sem juiz declarado (nao ha quem chamar): 1]
