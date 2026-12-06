@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 03:13** · publicado em **06/12/2026 03:18** (UTC-3)
+> Ultima resposta processada: **06/12/2026 03:26** · publicado em **06/12/2026 03:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 03:26 · sessao cd06f512ce10 · BECO-FIO-FECHADO-CELULA-ABERTA · construtor · origem=Code
+
+**c80 verde em memória.** `Ran 28 tests in 9.185s` / `OK` (rc 0), incluindo os controles O66 de competência fechada, reativação e D5. O fixture OS6 recebeu as quatro adaptações da triagem. Os oito métodos de teste e as 68 asserções de `_conferir` são idênticos aos da base por AST. [Veredito](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:73) · [OS6](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/ponto/tests/test_os6_turno_aberto_saida.py:93) [nao verificado]
+
+Os três selos de comportamento deram RED por asserção com quatro mutantes do cartório aplicados em memória: [nao verificado]
+
+- **Sem adesão.** Omitir a dispensa deixou apagada a lâmpada da ausência integral aprovada. [Prova](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:14)
+- **Ramo normal.** Omitir a dispensa na ata entregue ao T4.2 e reaplicá-la na lavra fez as listas de lâmpadas divergirem. [Prova](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:15)
+- **Justificativa.** Trocar o dia da grade por `None`, em cada ramo separadamente, fez sumir `dispensada='justificativa'`. [Prova](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:16)
+
+Cada selo voltou a `OK` com a fonte original. O SHA-256 do cartório coincide com `HEAD`. [Reprodução e hash](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:10) · [Mensagem de commit](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/msg_c80.txt:1) [nao verificado]
+
+`manage.py test` parou na importação de `django.core`. A suíte inteira no runner Django e o efeito em produção ficam [nao verificado]. A certificação segue com Code e opus verificador. [Registro da limitação](/home/ronald/wt-codex-beco-fio-fechado-celula-aberta-213503/app/r.md:75) [nao verificado]
+
+## 06/12 03:23 · sessao e0e33430f195 · CRON-NAO-CABE-SOMBRA-87-MIN · leitura · origem=Code
+
+RESUMO: vermelho 1 | proximo: ajustar os oito horários da proposta e regerar o diagrama | onde: app/chamados/tests/test_contract_crons.py:100  
+leis lidas: A4 cron como código (`app/config/crons.py:1`), A5/A5.3 ordem dos estágios (`app/config/crons.py:16`, `app/chamados/tests/test_contract_crons.py:63`), B6 duração, dependências e sobreposição (`app/chamados/tests/test_contract_crons.py:242`, `app/config/orcamento_cron.py:98`), B9 diagrama gerado (`app/core/management/commands/gerar_diagrama.py:2`).
+
+**Classe (a).** Reproduzi na cópia os **27 pares invertidos no A5** e **zero sobreposições no B6**. O A5 exige `grade → cobranca → reconciliacao → auditoria → alerta` e tem lista de exceções vazia. A própria grade registra a aplicação anterior dessa regra a `censo_fase_12x36`, agendado às 07:46 porque 08:20 o colocaria depois dos alertas. `app/config/crons.py:16` · `app/config/crons.py:692` · `app/chamados/tests/test_contract_crons.py:78` · `app/chamados/tests/test_contract_crons.py:87` · `app/config/orcamento_cron.py:98`
+
+### 1. O que a c12 mudou
+
+| Cron | Horário anterior documentado | c12 na cópia | Fonte |
+|---|---:|---:|---|
+| `health_crawl` | 05:37 | 05:38 | `app/config/crons.py:433` |
+| `auditar_invariantes_chamados` | 07:18 | **08:12** | `app/config/crons.py:578` |
+| `pipeline_placar` | 07:47 | **08:23** | `app/config/crons.py:695`, `app/config/crons.py:824` |
+| `vigiar_motor_autoridade` | domingo 07:48 | **domingo 08:24** | `app/config/crons.py:639` |
+| `pautas_do_esmeril` | 08:40 em registro histórico | 08:41 | `app/docs/TICKETS.md:1139`, `app/config/crons.py:704` |
+| `vigiar_familia_escala` | segunda 07:55 | segunda 08:42 | `app/config/crons.py:815` |
+
+A comparação exata com `f7544e0e8` fica **[nao verificado]**. A cópia disponível veio sem histórico Git. Os horários anteriores da tabela vêm dos registros locais citados.
+
+Cada célula das três colunas de auditoria é um par invertido, com o início da auditoria à esquerda e o do alerta à direita. O A5 compara hora e minuto numéricos sem cruzar dias da semana, por isso a auditoria de domingo também forma par com `vigiar_familia_ausencia` de segunda. `gerar_alertas` usa `8,18` no campo de hora e fica fora desse teste. `app/chamados/tests/test_contract_crons.py:67` · `app/chamados/tests/test_contract_crons.py:87` · `app/config/crons.py:642` · `app/config/crons.py:813` · `app/config/crons.py:823`
+
+| Alerta | `auditar_invariantes_chamados` | `pipeline_placar` | `vigiar_motor_autoridade` | Fonte do alerta |
+|---|---:|---:|---:|---|
+| `alertar_disputas_pendentes` | 08:12 > 08:10 | 08:23 > 08:10 | 08:24 > 08:10 | `app/config/crons.py:822` |
+| `alertar_ferias_vencendo` | 08:12 > 07:59 | 08:23 > 07:59 | 08:24 > 07:59 | `app/config/crons.py:779` |
+| `alertar_justificativas_sla` | 08:12 > 07:57 | 08:23 > 07:57 | 08:24 > 07:57 | `app/config/crons.py:663` |
+| `alertar_retornos` | 08:12 > 07:58 | 08:23 > 07:58 | 08:24 > 07:58 | `app/config/crons.py:664` |
+| `escalonar_documentos_ausencia` | 08:12 > 07:53 | 08:23 > 07:53 | 08:24 > 07:53 | `app/config/crons.py:786` |
+| `pautas_de_ferias` | 08:12 > 08:02 | 08:23 > 08:02 | 08:24 > 08:02 | `app/config/crons.py:782` |
+| `suporte_hasner` | 08:12 > 08:05 | 08:23 > 08:05 | 08:24 > 08:05 | `app/config/crons.py:832` |
+| `vigia_entrada_faltante` | 08:12 > 07:52 | 08:23 > 07:52 | 08:24 > 07:52 | `app/config/crons.py:808` |
+| `vigiar_familia_ausencia` | 08:12 > 07:54 | 08:23 > 07:54 | 08:24 > 07:54 | `app/config/crons.py:813` |
+
+### 2. Grade que passa A5 e B6
+
+Alterar apenas os `sched` abaixo. A escolha de **07:17** para o auditor abre 11 minutos até `vigia_plantio_overnight`, cujo horário de **07:28** é fixado por outro teste. O único alerta movido é `vigia_entrada_faltante`, três minutos mais tarde, para liberar a passagem da auditoria de domingo antes do primeiro alerta. `app/config/crons.py:708` · `app/config/crons.py:804` · `app/core/tests/test_cron_mede_as_0405.py:21`
+
+| Cron | c12 → proposta | Duração → fim previsto | Fontes |
+|---|---|---|---|
+| `auditar_invariantes_chamados` | 08:12 → **07:17** | 614 s → 07:27:14 | `app/config/crons.py:580`, `app/config/crons_duracao.json:11` |
+| `lavrar_vigencia_impossivel` | 07:17 → **07:33** | 30 s → 07:33:30 | `app/config/crons.py:538`, `app/config/crons_duracao.json:52` |
+| `tripwire_tipo_batida` | 07:25 → **07:35** | 45 s → 07:35:45 | `app/config/crons.py:741`, `app/config/crons_duracao.json:103` |
+| `marcar_foto_ausente_retro` | 07:26 → **07:39** | 30 s → 07:39:30 | `app/config/crons.py:751`, `app/config/crons_duracao.json:55` |
+| `negou_fogo_diario.sh` | 07:27 → **07:41** | 30 s → 07:41:30 | `app/config/crons.py:773`, `app/config/crons_duracao.json:56` |
+| `pipeline_placar` | 08:23 → **07:47** | 30 s → 07:47:30 | `app/config/crons.py:825`, `app/config/crons_duracao.json:60` |
+| `vigiar_motor_autoridade` | domingo 08:24 → **domingo 07:48** | 288 s → 07:52:48 | `app/config/crons.py:643`, `app/config/crons_duracao.json:121` |
+| `vigia_entrada_faltante` | 07:52 → **07:55** | 30 s → 07:55:30 | `app/config/crons.py:808`, `app/config/crons_duracao.json:112` |
+
+- **A5.** Executei o método do teste com a proposta em memória e obtive **zero pares invertidos**. O último início de auditoria fica às 07:48 e o primeiro alerta às 07:53. No domingo, a última auditoria termina às 07:52:48, com **12 s de folga** até esse alerta. `app/chamados/tests/test_contract_crons.py:87` · `app/config/crons.py:643` · `app/config/crons.py:786` · `app/config/crons_duracao.json:121`
+- **B6.** Executei as verificações de sobreposição e dependências com as durações da cópia. Resultado de **zero sobreposições em 81 disparos fixos**, incluindo RAW, horários em lista, empresas e dias em comum, e **zero violações de dependência**. Para o auditor das 07:17, o teste calcula os fins de `apurar_furos_diarios` e `flip_automatico` em 06:50 e 07:13. Para o placar das 07:47, o fim do auditor arredonda para 07:28. A suíte inteira sobre a proposta e a execução em produção ficam **[nao verificado]**. `app/chamados/tests/test_contract_crons.py:243` · `app/chamados/tests/test_contract_crons.py:272` · `app/chamados/tests/test_contract_crons.py:308` · `app/config/orcamento_cron.py:67` · `app/config/orcamento_cron.py:98`
+
+### 3. Docs derivados
+
+- **`CRONS.md`** muda de novo. Atualizar a lista de consulta no mesmo commit da grade, com os novos horários em ordem. A instrução de manutenção está no próprio documento. `app/docs/CRONS.md:7` · `app/docs/CRONS.md:65`
+- **`ARQUITETURA.mmd`** muda em **seis rótulos** de horário, conforme a comparação do bloco gerado em memória. O pipeline do diagrama inclui comandos diários com hora e minuto numéricos, então o RAW `negou_fogo_diario.sh` e o semanal `vigiar_motor_autoridade` ficam fora dos rótulos horários. No ambiente de teste com o `app/` da cópia montado, o comando é **`python manage.py gerar_diagrama --settings=config.settings.ci`**. Ele grava também `MAPA.md`. O atalho `bin/gerar_diagrama.py` aponta para o contêiner `saas_core`. `app/core/management/commands/gerar_diagrama.py:161` · `app/core/management/commands/gerar_diagrama.py:931` · `bin/molde_fatia/rodar.sh:19` · `bin/gerar_diagrama.py:15`
 
 ## 06/12 03:13 · sessao 1b6f73fc7c83 · BECO-FIO-FECHADO-CELULA-ABERTA · leitura · origem=Code
 
@@ -423,41 +494,4 @@ Campos fixos com valores do request ou derivados: ZIP por matrícula `app/holeri
 - Testes chamadores HTTP da v2 em [app/holerite/tests/test_selo_job_lote.py:81] [app/holerite/tests/test_selo_previa_lote.py:88] [app/holerite/tests/test_selo_c4_previa_fora_da_sessao.py:60] [app/holerite/tests/test_publicar_lote.py:58] [app/holerite/tests/test_drawer_erro.py:16] [app/holerite/tests/test_contract_lapide_nao_vaza.py:137]. [nao verificado]
 - A referência `core/juizes.py:1095` no BACKLOG aponta hoje para `rejeitar_lote_justificativas`. A entrada real da v1 é `1139`, dentro de `PENDENTES['portas']`. [app/docs/BACKLOG.md:2477] [app/core/juizes.py:1095] [app/core/juizes.py:1070] [app/core/juizes.py:1139]
 
-## 06/12 02:15 · sessao 4757570cd162 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
-
-A tarefa do dia passou a usar o resultado de C21 sobre `DecisaoPergunta.composta(agora=...)`. Com a projeção vazia às 12h, publica `responder/colaborador`. Com respostas às 11h e às 13h, lê a das 11h no corte das 12h. [tarefa_do_dia.py:448](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/chamados/services/tarefa_do_dia.py:448) [nao verificado]
-
-Na base, C21 retornou `False` e a tarefa publicou `validar/admin` porque lia `ult.ato_texto`. O RED falhou na asserção da ação esperada. [test_e4c_f8_fila_pos_pouso.py:60](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/chamados/tests/test_e4c_f8_fila_pos_pouso.py:60) [nao verificado]
-
-- **Mutante A** restaurou `ult.ato_texto` como critério e voltou a publicar `validar/admin`. Falhou na linha 60. [r.md:14](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:14) [nao verificado]
-- **Mutante B** aplicou o corte após a redução. A resposta das 13h tomou o lugar da das 11h e depois foi descartada. Falhou na linha 81. [r.md:15](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:15) [nao verificado]
-
-Os três casos passaram em memória, incluindo a regressão do C6. A rodada ampliada registrou sete erros de importação do Django. A suíte Django e a certificação ficam **[nao verificado]**. [r.md:19](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:19) [nao verificado]
-
-O censo, as leis lidas e o corpo `LEI-AKITA` estão no relatório. A entrega ficou na cópia de trabalho, conforme a vedação a `git commit`. [r.md:25](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:25) [nao verificado]
-
-## 06/12 02:10 · sessao 9781eaf01399 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
-
-RESUMO: verde | bloqueia 0 | proximo: Code executar a suíte Django e colher o Opus verificador | onde: app/ponto/services/flip_auto.py:129
-
-leis lidas: `CLAUDE.md:118`, `CLAUDE.md:158`, `CLAUDE.md:243`, `app/docs/LEIS.md:100`, `app/docs/LEIS.md:147`, `app/docs/LEIS.md:150`, `app/docs/GLOSSARIO.md:20`, `app/docs/PROMPTS.md:3225`.
-
-A fila de recusas entrega o `agora` recebido à face SQL, junto de `desde`. A consulta aplica o teto inclusivo aos atos e ao carimbo legado antes de decidir qual validação permanece vigente. `app/ponto/services/flip_auto.py:129`, `app/chamados/models.py:3937`, `app/chamados/models.py:3961`.
-
-**RED antes da cura.** Com a fonte 1 vazia e o relógio fixo às 07h12, a base retornou `{101, 103, 104, 106}` em vez de `{102, 103, 105, 106}`. Entraram as validações futuras, por ato e legada, e saíram as duas validações das 07h11 devolvidas às 07h13. A falha ocorreu no `assertEqual` do conjunto de PKs. `app/chamados/tests/test_e4c_f8_sem_banco.py:94`, `app/chamados/tests/test_e4c_f8_sem_banco.py:132`.
-
-| Mutante executado em memória | Falha no mesmo `assertEqual` |
-|---|---|
-| Omitir `agora` na chamada | Entraram `101` e `104`, faltaram `102` e `105`. `app/ponto/services/flip_auto.py:129`, `app/chamados/tests/test_e4c_f8_sem_banco.py:132` |
-| Aplicar o teto só às validações que sobreviveram à redução | As devoluções futuras eliminaram `102` e `105`. `app/chamados/models.py:3964`, `app/chamados/tests/test_e4c_f8_sem_banco.py:132` |
-| Trocar `<=` por `<` nos dois ramos | Faltaram os empates `103` e `106`. `app/chamados/models.py:3963`, `app/chamados/models.py:3973`, `app/chamados/tests/test_e4c_f8_sem_banco.py:132` |
-
-Após a cura, **11 testes sem banco passaram**. O teste executa os corpos reais da fila e da face SQL com um dublê do ORM. Django/PostgreSQL, suíte inteira, certificação e efeito em produção ficam **[nao verificado]**. `app/chamados/tests/test_e4c_f8_sem_banco.py:119`, `app/chamados/tests/test_e4c_f8_competencia_guardada_do_dia.py:17`, `app/ponto/tests/test_flip_auto_relogio.py:17`.
-
-O `r.md` segue no corpo desta resposta para respeitar o perímetro de dois arquivos. O commit ficou pendente pela proibição expressa do brief. Os leitores da fila são `flip_automatico.py` e a tela, via `avaliar_fila`. O receiver de `signals.py` atua após a gravação da batida. `CLAUDE.md:243`, `app/ponto/management/commands/flip_automatico.py:33`, `app/ponto/views.py:3523`, `app/ponto/signals.py:159`.
-
-```text
-LEI-AKITA: origem=app/ponto/services/flip_auto.py, testemunha=chamados/models.py::q_validada_pelo_ato (face SQL de DecisaoPergunta), RED=app/chamados/tests/test_e4c_f8_sem_banco.py::F8SemBanco.test_RED_fila_de_recusas_recorta_validacao_e_devolucao_no_agora, quem-mais-le=fila_flip e avaliar_fila (flip_automatico.py e ponto/views.py), signals.py apos gravacao, juizes novos=0, padrao=Clock Injection
-```
-
-_10841 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10843 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
