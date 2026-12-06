@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 04:00** · publicado em **06/12/2026 04:00** (UTC-3)
+> Ultima resposta processada: **06/12/2026 04:03** · publicado em **06/12/2026 04:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 04:03 · sessao a1d36d50ce5e · EXPIRACAO-DA-ABERTA-COPIA-ANTIGA · construtor · origem=Code
+
+A c6 ficou no diff da cópia. O painel e o juiz usam a mesma janela civil, da meia-noite local do primeiro dia até a meia-noite de amanhã, exclusiva. O painel mantém as entradas futuras no recorte de exibição e usa a entrada julgada quando há turno vivo. [turnos.py:2216](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/ponto/turnos.py:2216) · [painel_op.py:77](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/core/services/painel_op.py:77)
+
+O censo voltou a **9 pareadores e 71 derivações**. Os nove testes da triagem passaram no recorte em memória. Os dois novos REDs falharam contra a c5 e derrubaram os mutantes que incluíam a meia-noite de amanhã no lote do juiz e que excluíam as entradas futuras da exibição, respectivamente. [r.md:8](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:8) · [r.md:17](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:17) [nao verificado]
+
+A sandbox parou no import de `django.core`. O custo real de **1 consulta de Batida + 1 de CelulaDia**, a inteira da c6 e a conferência integral do mapa ficam **[nao verificado]**. Os rótulos `--only`, os mutantes e o bloco `MSG:` estão no [r.md](/home/ronald/wt-codex-expiracao-da-aberta-copia-antiga-214840/app/r.md:1).
+
+## 06/12 04:02 · sessao 70b91b092dd3 · E4C-F8-FILA-POS-POUSO · construtor · origem=Code
+
+A c24 está na cópia de trabalho, com o teste atualizado e a entrega em [r.md](/home/ronald/wt-codex-e4c-f8-fila-pos-pouso-015822/app/r.md:1). [nao verificado]
+
+- **REDs na base `5704cff52`.** Pela leitura do código, os dois casos com texto vazio na projeção, um com `respondida_em=CORTE` e outro com `None`, devem falhar porque a base devolve `aguarda_validacao` / `validar` onde as asserções exigem `respondida_sem_texto` / `responder`. `app/chamados/tests/test_e4c_f8_fila_pos_pouso.py:80` e `:93`, `5704cff52:app/chamados/services/tarefa_do_dia.py:175`.
+- **Controles.** Renomeei o caso das duas respostas e documentei que é controle. O caso com `respondida_em=None` e texto preenchido também é controle. A leitura composta usa o instante do ato e o texto da projeção, o que conserva `aguarda_validacao` / `validar`. `app/chamados/tests/test_e4c_f8_fila_pos_pouso.py:98` e `:112`, `app/chamados/models.py:4922`.
+- **Mutantes.** O (a) restaura `texto_vazio(ult.ato_texto)` e seu import em `app/chamados/services/tarefa_do_dia.py:175` e `:155`. O (b) remove a comparação com `cls._reduzir(seq)['respondida']`, deixando apenas `len(no_corte) == len(seq)` em `app/chamados/models.py:4825`. As trocas exatas e o `--only` estão em `app/r.md:14`.
+
+Conferi a sintaxe do teste e da sonda. O `r.md` contém a sonda somente leitura em `juliani`, com contagens por empresa, total e universo, e o bloco `MSG:` com a linha LEI-AKITA. `app/r.md:12`, `:40` e `:104`. Execução Django/Postgres, morte dos mutantes e contagens de PROD [nao verificado].
 
 ## 06/12 04:00 · sessao 25d12614057f · HOLERITE-ZIP-MATRICULA · construtor · origem=Code
 
@@ -418,103 +436,4 @@ O aval **CRON-TETO-DA-GRADE-0612-0020, opção (b)** manda substituir o teto fix
 
 O texto vigente do `PROXIMO.md` da obra está [nao verificado]. Pelo despacho registrado e pelo resultado da c11, a volta é corrigir a grade pelo OPUS, atualizar os dois docs na árvore que vai à suíte, rodar a inteira e encaminhar ao OPUS final novo. O `RELATO` também registra a pendência de duração medida para `lavrar_cxr_do_motor` e `selo_leitores_no_mesmo_numero` após a retirada de `padrao=60` na c10. O fechamento dessa pendência no delta da c11 fica [nao verificado]. (`app/docs/RELATO.md:151`, `app/docs/RELATO.md:361`, `app/docs/RELATO.md:419`, `app/docs/RELATO.md:425`, `falhas.txt:126`)
 
-## 06/12 02:35 · sessao 0a4dae2069ef · HOLERITE-ZIP-MATRICULA · construtor · origem=Code
-
-O lote configurável agora aceita só CPF ou nome completo. Chave ausente ou proibida leva o lote a `ERRO` com motivo, inclusive ao confirmar uma prévia antiga. O nome capturado é comparado no CNPJ da página. [motor.py](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/holerite/motor.py:172) · [processar_lote_holerite.py](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/holerite/management/commands/processar_lote_holerite.py:85)
-
-A porta ZIP v1 saiu pela L-111, com baixa de PORT-69. Em `core/juizes.py`, o diff remove apenas a entrada da v1. [LAPIDES.md](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/docs/LAPIDES.md:963) · [juizes.py](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/core/juizes.py:1137)
-
-Os seis testes foram escritos antes da cura. As sondas locais com dublês falharam na base, passaram com a cura e voltaram a falhar com os mutantes. A execução Django parou no import de `django.core`, antes de rodar os casos. RED-CERTO e suíte Django **[nao verificado]**. [Testes](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/holerite/tests/test_lote_match_so_cpf_ou_nome.py:121) · [manage.py](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/manage.py:11) [nao verificado]
-
-**Mutantes descritos para a sessão**
-
-- **CPF.** Usar a captura mascarada diretamente no filtro. [motor.py](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/holerite/motor.py:242)
-- **Nome.** Gravar a captura em `identificador` e deixar `nome_extraido` vazio. [motor.py](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/holerite/motor.py:153)
-- **Código de folha.** Readmitir `codigo_dominio` no motor ou restaurá-lo como default no POST vazio ou omitido. [r.md](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/r.md:20)
-- **Matrículas.** Readmitir Nexti e Hasner na v2 ou restaurar a rota e a view ZIP. [r.md](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/r.md:21)
-- **Campo livre.** Remover a guarda de `_casar` ou a validação do comando antes de abrir o PDF. [r.md](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/r.md:22)
-- **Ciência.** Restaurar o ZIP que apaga e recria o recibo da competência. [r.md](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/r.md:23)
-
-O comando da suíte para o Code está no [r.md](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/r.md:36). A mensagem de commit proposta está no [msg_c1.txt](/home/ronald/wt-codex-holerite-zip-matricula-022350/app/msg_c1.txt:1). [nao verificado]
-
-## 06/12 02:22 · sessao 632650ebd72a · HOLERITE-ZIP-MATRICULA · censo · origem=Code
-
-RESUMO: achado | proximo: RED do lote único na vaga do item (3) | onde: app/docs/BACKLOG.md:1979
-leis lidas: CLAUDE.md:11–42, CLAUDE.md:58–72, CLAUDE.md:118–122, CLAUDE.md:174–184, app/docs/LEIS.md:130, app/docs/LEIS.md:137, app/docs/CONDUTAS.md:15–23, SERIE_T.md:3223–3242, SERIE_T.md:3326–3345, app/holerite/models.py:138–142, .claude/skills/fila-e-dossie/SKILL.md:32–35, .claude/skills/raias-e-pouso/SKILL.md:36–45
-
-# Dossiê — HOLERITE-ZIP-MATRICULA + HOLERITE-CAMPO-MATCH-LIVRE
-
-Conferi os arquivos do recorte contra os objetos Git do commit `9a97df691ca3d44830eb61a4876d3501d57f9f03`. O item (3) puxa **HOLERITE-CAMPO-MATCH-LIVRE**, que traz **HOLERITE-ZIP-MATRICULA** como pré-requisito no mesmo lote. E1 e E2 constam como anteriores nas duas entradas, com E1 fechada e E2 no ar nas respectivas linhas. `app/docs/BACKLOG.md:1979,2477–2478,2482–2483,2495` · `.claude/skills/fila-e-dossie/SKILL.md:35`
-
-## 1. Mapa e contrato de entrada
-
-| Porta | Fluxo e chamadores |
-|---|---|
-| **v1** `/holerite/upload-lote/` | Exige login e `editar_folha`. GET abre o próprio formulário, que envia POST para a mesma URL. A unidade é um PDF dentro do ZIP, com mês e ano comuns ao lote. O POST ignora entradas sem extensão `.pdf`, busca `matricula_nexti` pelo basename e, para cada colaborador encontrado, apaga os holerites da competência e cria outro direto na view. O caminho termina na view. `app/config/urls.py:33` · `app/holerite/urls.py:9` · `app/holerite/views.py:1216–1282` · `app/templates/holerite/upload_lote.html:9–17,37–43` |
-| **v2** `/holerite/lote/` | Exige login e `editar_folha`. `+ Lote` na lista do DP e no histórico abre o drawer por GET via `abrirDrawer` e `fetch`. Drawer geral, quadrinho da empresa e página inteira enviam a análise. O progresso consulta `/estado/` e o botão de confirmação envia outro POST. `app/holerite/urls.py:10,37–39` · `app/holerite/views.py:340–362,1720–1725,1787–1790` · `app/templates/holerite/lista_dp.html:12` · `app/templates/holerite/historico_lotes.html:7` · `app/templates/core/_drawer_generico.html:12–34` · `app/templates/holerite/_quadrinho_celula.html:17` · `app/templates/holerite/_drawer_modo_lote.html:13–19` · `app/templates/holerite/_lote_drawer.html:17–20` · `app/templates/holerite/upload_lote_v2.html:23,66–69` · `app/templates/holerite/_lote_progresso.html:8–9,119–127` |
-| **v2 até o motor** | A view persiste o PDF, a competência e o `cfg` no lote. Prévia e confirmação passam pelo mesmo comando `processar_lote_holerite`, com `--publicar` na confirmação. O job recupera arquivo e configuração e chama `motor.processar`. A unidade de análise é a página do PDF. O motor distingue recibo, comunicado e página desconhecida, usa o CNPJ como contexto do match e grava na confirmação. Só recibos `ok` geram holerite novo. `app/holerite/views.py:1703–1711,1733–1742,1750–1785` · `app/holerite/management/commands/processar_lote_holerite.py:85–100,123–146` · `app/holerite/motor.py:93–120,142–154,192–230,295–345,370–387,467–487` |
-
-- **Chamadores e testes.** A busca estática no hash achou a URL, os redirects próprios e o formulário autoenviado da v1. Zero link externo de template, JS ou menu e zero teste dedicado localizado. A v2 tem testes de POST/prévia, confirmação, erro no drawer e comando. `app/holerite/urls.py:9` · `app/holerite/views.py:1229,1235,1276–1282` · `app/templates/holerite/upload_lote.html:12` · `app/docs/RELATO.md:8067` · `app/holerite/tests/test_selo_previa_lote.py:88,105` · `app/holerite/tests/test_publicar_lote.py:58,71` · `app/holerite/tests/test_drawer_erro.py:16–32` · `app/holerite/tests/test_selo_job_lote.py:81,125`
-- **Uso histórico.** Em 06/11 às 22:16, o RELATO registra v1 com **3 GET em 07/10 e 0 POST**, v2 com **6 POST**. A contagem de lotes às 22:14 registra **14 Domínio e 0 configuráveis**. Os logs brutos, `q1.r` e o uso posterior ficam [nao verificado]. `app/docs/RELATO.md:8065–8067,8085` · `app/docs/BACKLOG.md:2477–2478`
-- **Achado na entrada configurável.** A página inteira oferece `codigo_dominio`, `cpf` e as duas matrículas. Os drawers oferecem o seletor de formato sem os campos de configuração. Quando `campo_match` vem vazio ou omitido em `config`, a view assume `codigo_dominio`. Há ainda um defeito no caminho do nome permitido: o parser configurável põe o grupo capturado em `identificador` e deixa `nome_extraido` vazio. O motor lê `nome_extraido` para casar por nome. `app/templates/holerite/upload_lote_v2.html:38–57` · `app/templates/holerite/_lote_drawer.html:26–35` · `app/templates/holerite/_drawer_modo_lote.html:27–37` · `app/holerite/views.py:1733–1742` · `app/holerite/motor.py:145–154,192–215`
-
-## 2. Censo fechado do caminho
-
-| Estado | Escritores e leitores |
-|---|---|
-| **Criação e apagamento do recibo** | **ZIP** apaga todas as linhas da pessoa na competência e cria outra. A assinatura vinculada cai por `CASCADE`. **Avulso** lê as linhas e assinaturas, recusa se alguma tiver ciência, audita a exclusão das demais e cria o recibo novo. **Motor v2** lê a existência por pessoa e competência, classifica recibo existente como `ja_publicado` e cria só os itens `ok`, em transação. Uma segunda leitura de assinaturas barra a gravação se um item ainda `ok` encontrar recibo assinado. `app/holerite/views.py:1174–1203,1255–1265` · `app/holerite/models.py:192–202` · `app/holerite/motor.py:323–345,385–387,410–424,467–487` |
-| **Arquivo e versões** | A carona do comunicado lê o recibo existente de `seq=1` e atualiza arquivo e SHA do anexo, preservando versão e ciência. `nova_versao` lê a versão e a assinatura, grava a auditoria e devolve um número. O único chamador encontrado é um teste. A função atual não carimba `substituido_em`. `app/holerite/motor.py:434–461` · `app/holerite/servicos.py:51–73` · `app/holerite/tests/test_selo_verbos.py:213–227` |
-| **Ciência e entrega** | **Web e API** são os dois escritores diretos de ciência encontrados. Ambos exigem titular e `entrega_comprovada`, gravam com `get_or_create` e auditam a primeira criação. A prova de entrega lê sessão ou `visto_em`. Visualizador e download carimbam entrega, e o ZIP apaga ciência por cascata. `app/holerite/views.py:1344–1364,1524–1526,1540–1557,1573–1599` · `app/api/views.py:1244–1250,1276–1308` · `app/holerite/models.py:192–202` |
-| **Leitores do DP, do titular e de prova** | Matriz e drawer, maço e relatórios, lista de entrega e CSV, busca e confirmação DP, lista do titular e da API, visualizador, download e link temporário, comprovante e verificadores de autenticidade. `app/holerite/matriz.py:154–172,247–265,495–499` · `app/holerite/views.py:250–304,849–913,917–1023,1071–1095,1131–1136,1286–1318,1393–1512,1607–1626` · `app/holerite/link_temporario.py:38–55` · `app/holerite/comprovante.py:24–36` · `app/api/views.py:1180–1206,1244–1250` |
-| **Aviso e efeito fora do app** | Aviso de lote, envio e lembretes leem documentos e atualizam carimbos de notificação. Lembretes também leem ciência. A guarda da célula, o universo de regeneração e o marco `paga` leem a publicação vinculada a lote publicado. O ZIP e o avulso criam sem esse vínculo. Portanto, o ZIP pode apagar a linha que sustentava a prova de publicação, mesmo recriando um recibo para a mesma pessoa e competência. `app/holerite/views.py:1193–1203,1255–1265,1808–1828` · `app/holerite/servicos.py:95–131` · `app/holerite/management/commands/enviar_holerites_em_lote.py:58` · `app/holerite/management/commands/lembrar_holerites.py:48–50,77–104,136–139` · `app/folha/export.py:725–730` · `app/ponto/management/commands/gerar_celulas.py:172–183` · `app/ponto/services/fechamento.py:1729–1730` |
-
-**Filtros de `Colaborador`.** O único sítio de produção encontrado em que o request escolhe o **nome do campo** é `campo_match` do POST `config`, persistido no lote, relido pelo job e usado em `_casar`. O ramo `nome_completo` usa CPF da página quando resolve univocamente, depois compara o nome inteiro normalizado com recorte por CNPJ quando informado. `app/holerite/views.py:1733–1742,1773–1779` · `app/holerite/management/commands/processar_lote_holerite.py:85–93` · `app/holerite/motor.py:192–230,295–313`
-
-Os sítios com **campo fixo e valor do request ou derivado** são ZIP por `matricula_nexti`, busca DP por `q` em CPF ou substring do nome, avulso por PK no decorador e no corpo, drawer/matriz por empresa e PK do universo e aviso por PK dos itens persistidos do lote. A busca do DP é uma consulta de histórico. `app/holerite/views.py:250–270,415–429,1104–1136,1144,1155,1167,1230–1246,1802–1812` · `app/holerite/matriz.py:80–91`
-
-## 3. Leis herdadas
-
-- **Chave de match.** A seção 4 fecha em CPF ou nome completo. C2 registra que `codigo_dominio` é matrícula de folha e que o recibo Domínio usa nome completo normalizado, com desempate por CNPJ e ambiguidade declarada. O código ainda pode ser dado extraído da página. `CLAUDE.md:118–122` · `SERIE_T.md:3326–3345` · `app/holerite/motor.py:116–118,158–164,203–215`
-- **L-111.** Função que perdeu o último chamador de produção sai com lápide, testes que a sustentam e reconciliação do pendente no mesmo marco. O destino da v1 está registrado no RELATO e no BACKLOG após o censo histórico. `app/docs/LEIS.md:137` · `app/docs/CONDUTAS.md:15–18` · `app/docs/RELATO.md:8065–8067` · `app/docs/BACKLOG.md:2477`
-- **`core/juizes.py:1095`.** A referência do BACKLOG está deslocada no hash. A linha `1095` é a pendência de `rejeitar_lote_justificativas` do ponto. A v1 está em `1139`, a v2 em `1137` e a ficha da v1 é `PORT-69`. A pergunta de `PENDENTES['portas']` é sobre uso humano e smoke de clique. A autoridade declarada é `core/portas_da_tela.py::censo`. `app/docs/BACKLOG.md:2477,3041–3044` · `app/core/juizes.py:1064–1070,1095,1137–1140`
-- **Ciência e competência.** H-b define ciência como ato explícito do titular após entrega, com idempotência e trilha P14. O corte de 05/09 preserva o documento original e a ciência quando a folha é refeita. L-104 fixa o mês civil para a matriz de holerite. `SERIE_T.md:3223–3242` · `app/holerite/models.py:138–142` · `app/holerite/motor.py:316–326,410–424` · `app/docs/LEIS.md:130`
-
-## 4. Matriz de transições para o RED
-
-Os nomes, fixtures e asserts abaixo especificam os casos. O resultado de execução fica [nao verificado]. `CLAUDE.md:22–23,39–42`
-
-| Caso | Nome e fixture | Assert pela regra |
-|---|---|---|
-| **CPF** | `test_config_publica_por_cpf` · PDF configurável com CPF do titular e código de folha de outra pessoa, competência vazia. | Prévia identifica o titular pelo CPF e publicação cria um recibo para ele. A fixture com CPF canônico cobre o caminho permitido que já existe. O mesmo CPF com máscara cobre a comparação contra o cadastro canônico. `CLAUDE.md:122` · `app/core/identifiers.py:24–43` · `app/colaboradores/models.py:415–418` · `app/holerite/motor.py:145–154,216–230` |
-| **Nome completo** | `test_config_publica_por_nome_completo_do_pdf` · PDF configurável real cujo grupo da regex captura o nome inteiro, sem CPF, com homônimo em outro CNPJ. | Prévia associa somente à pessoa da empresa da página e confirmação publica para ela. A fixture atravessa o parser, onde a captura hoje fica fora do atributo que o ramo de nome lê. `CLAUDE.md:122` · `SERIE_T.md:3332–3334` · `app/holerite/motor.py:145–154,192–215` |
-| **`codigo_dominio`** | `test_config_recusa_codigo_dominio_explicito_e_implicito` · Código válido e único no cadastro. Exercitar campo explícito, vazio e omitido no `config`, e uma prévia já persistida com essa chave. | O lote acusa recusa tanto ao analisar quanto ao confirmar a prévia antiga. Zero recibos publicados. A omissão em `config` não pode casar por código. `CLAUDE.md:122` · `app/docs/BACKLOG.md:2478` · `app/holerite/views.py:1736–1742,1750–1763` · `app/holerite/management/commands/processar_lote_holerite.py:85–100` |
-| **Matrícula** | `test_matricula_nao_publica_em_nenhuma_porta_de_lote` · Pessoa identificável por Nexti e Hasner, PDF configurável e ZIP legado nomeado pela matrícula. | Ambas as chaves são recusadas na v2. Pelo destino registrado para a v1, o ZIP não tem porta de publicação. Zero criação ou exclusão de recibos nos dois caminhos. `CLAUDE.md:122` · `app/docs/BACKLOG.md:2477–2478` · `app/holerite/views.py:1240–1265` · `app/holerite/motor.py:218–224` |
-| **Campo inválido** | `test_config_recusa_campo_fora_da_lista_antes_do_match` · Campo inexistente e, em outra entrada, campo real fora do conjunto permitido. PDF com identificador extraível. | Recusa explícita da configuração antes de consultar `Colaborador` com a chave recebida. Zero gravação de recibo. O teste distingue recusa de entrada de erro incidental do ORM. `app/docs/BACKLOG.md:2478` · `app/holerite/motor.py:216–224,295–313` |
-| **Ciência existente** | `test_reimportacao_preserva_recibo_assinado_e_ciencia` · Recibo já assinado, com bytes, PK, versão, data, IP e agente conhecidos. Reenvio de recibo diferente para a mesma pessoa e competência, sem comunicado. | Na v2, `ja_publicado` para o recibo e preservação integral do original e da ciência. No avulso, recusa com a mesma preservação. Na v1, nenhuma escrita alcançável pela porta legada. A carona de comunicado tem cobertura própria. `app/holerite/models.py:138–142,192–202` · `app/holerite/views.py:1174–1191,1255–1265` · `app/holerite/motor.py:323–345,415–424` · `app/holerite/tests/test_selo_carona_comunicado.py:97` |
-
-## 5. Arquivos do lote × obras em voo
-
-O recorte direto reúne `app/holerite/views.py`, `app/holerite/urls.py`, `app/holerite/motor.py`, os formulários v1/v2 e `app/core/juizes.py`. O comando de lote é o consumidor do `cfg`. API, exportação e fechamento são leitores dos efeitos da publicação. `app/docs/BACKLOG.md:2477–2478` · `app/holerite/urls.py:9,37` · `app/templates/holerite/upload_lote.html:12` · `app/templates/holerite/upload_lote_v2.html:45–50` · `app/holerite/management/commands/processar_lote_holerite.py:85–93` · `app/core/juizes.py:1137–1139` · `app/api/views.py:1189–1206` · `app/folha/export.py:725–730` · `app/ponto/services/fechamento.py:1729–1730`
-
-| Obra | Cruzamento conferido |
-|---|---|
-| **UI-RESCISAO** | Zero arquivo direto em comum no delta `1538ad3fe` usado para `pouso_c2z7`. `app/docs/BACKLOG.md:1510,1979` · `app/docs/RELATO.md:363,371` |
-| **RAZAO-DA-SOBRA** | **`app/core/juizes.py` em comum** na árvore de pouso `f506bf616`. A RAZAO mexe em escala, dia e espelho. O HOLERITE incide no bloco de portas. O delta também toca três leitores do fato de holerite, `app/api/views.py`, `app/folha/export.py` e `app/ponto/services/fechamento.py`. `app/docs/BACKLOG.md:1979,2202` · `app/docs/RELATO.md:357,395,2000` · `app/core/juizes.py:1064–1070,1137–1139` |
-| **E4C-F8-FILA-POS-POUSO** | Zero arquivo direto em comum nas fatias c19, c20 e c21 conferidas. O pouso de 05/12 registrado no BACKLOG é anterior à retomada dos itens da ordem atual. `app/docs/BACKLOG.md:1979,2408` · `app/docs/RELATO.md:402–407,1535` |
-| **E4B-SCA-25-COBRANCA-INDEVIDA** | **`app/core/juizes.py` em comum** no delta da raia. A E4B altera a pergunta de cobrança na linha `316`. A entrada ZIP fica em `1139`. São dois cruzamentos reais por arquivo, com RAZAO e E4B, pelo critério de raia. `app/docs/BACKLOG.md:1979,2523` · `app/docs/RELATO.md:27,384,412` · `app/core/juizes.py:316,1139` · `.claude/skills/raias-e-pouso/SKILL.md:36–45` |
-
-## 6. Perguntas de lei
-
-**Perguntas de lei abertas: 0.** As candidatas abaixo têm decisão escrita ou são de implementação e evidência. `CLAUDE.md:174–184` · `.claude/skills/fila-e-dossie/SKILL.md:34`
-
-1. **Código, matrícula, campo livre ou omissão que cai no código podem casar?** Seção 4 e BACKLOG respondem pela lista fechada. O padrão do formato Domínio continua sendo nome completo, conforme C2. `CLAUDE.md:122` · `app/docs/BACKLOG.md:2478` · `SERIE_T.md:3326–3334`
-2. **Retirar ou migrar a v1?** L-111 responde sob a condição de zero chamador de produção, e o destino registrado é a retirada. A lei não responde se existe consumidor externo atual porque isso é evidência de uso. O recorte histórico viu zero POST e três GET. `app/docs/LEIS.md:137` · `app/docs/BACKLOG.md:2477` · `app/docs/RELATO.md:8065,8085`
-3. **O lote pode substituir recibo já assinado?** O corte de preservação e a regra de republicação incremental respondem que o recibo e sua ciência ficam preservados. A troca deliberada do documento é outro ato, com trilha própria. `app/holerite/models.py:138–142` · `app/holerite/motor.py:316–326,410–424` · `CLAUDE.md:26–28`
-4. **Nome completo vale no configurável?** A seção 4 e o BACKLOG respondem que vale. Não respondem qual atributo do parser deve carregar a captura porque isso é encaixe de implementação. `CLAUDE.md:122,180–183` · `app/docs/BACKLOG.md:2478` · `app/holerite/motor.py:145–154,192–215`
-5. **Qual HTTP, texto de erro ou tratamento de estoque para configuração proibida?** O BACKLOG responde pela recusa do campo. Não responde a forma do feedback nem determina migração de lotes antigos porque o contrato escrito é sobre a chave aceita. O job já tem estado `ERRO`. `app/docs/BACKLOG.md:2478` · `app/holerite/management/commands/processar_lote_holerite.py:85–100` · `CLAUDE.md:180–183`
-
-## 7. Padrão nomeado
-
-**Single Writer Principle** (`escritor unico`). É o termo do glossário e o padrão registrado nas duas obras. O desvio do ZIP é um segundo escritor de publicação em massa, com identidade por matrícula e exclusão de recibo assinado fora da guarda. `app/docs/GLOSSARIO.md:12` · `app/docs/PLANO-PADROES.md:56` · `app/docs/BACKLOG.md:2477–2478` · `app/holerite/views.py:1174–1191,1240–1265` · `app/holerite/motor.py:410–424,467–487`
-
-_10847 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10849 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
