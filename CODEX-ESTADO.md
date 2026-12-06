@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 07:35** · publicado em **06/12/2026 07:35** (UTC-3)
+> Ultima resposta processada: **06/12/2026 07:46** · publicado em **06/12/2026 07:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 07:46 · sessao 986deb419df2 · E4B-SCA-25-COBRANCA-INDEVIDA · construtor · origem=Code
+
+Corrigi o driver CDP para descartar apenas a interceptação cancelada do auxiliar do documento anterior. O sucesso exige o aceite do GET esperado e a medição do novo documento. Falhas do GET ou de recursos necessários trazem o `requestId`, e o driver emite um único resultado. [Driver CDP](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/core/tests/smoke_feriado_chromium.js:38)
+
+No ensaio auxiliar em V8, a base devolveu a foto antiga com `Invalid InterceptionId.` e a cura devolveu a lista recarregada com `pronto:true`. A ordem inversa passou nas duas versões. O mutante que remove o registro da rejeição em `rejeicoes` restaurou a falha original. Os mutantes que removem a comparação do contexto ou a guarda de encerramento devolveram, respectivamente, a foto antiga e dois resultados. [RED](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/core/tests/test_smoke_chromium_interceptacao.py:135) · [Mutantes e censo](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:9) [nao verificado]
+
+**Bloqueio de ambiente.** O `unittest` parou por falta de `node` na cópia. Chromium e `django.core` também estavam indisponíveis. O RED em Node, o recorte com Chromium e a certificação seguem [nao verificado]. [r.md](/home/ronald/wt-codex-e4b-sca-25-cobranca-indevida-201950/app/r.md:21)
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest core.tests.test_smoke_chromium_interceptacao
+PYTHONDONTWRITEBYTECODE=1 TMPDIR="$PWD" python3 manage.py test --settings=config.settings.ci --noinput core.tests.test_smoke_clique_ausencia_efeito core.tests.test_smoke_clique_feriado_vira_trabalho
+```
 
 ## 06/12 07:35 · sessao 44a589c7c563 · E4B-SCA-25-COBRANCA-INDEVIDA · leitura · origem=Code
 
@@ -1125,186 +1138,4 @@ No JSON fornecido, `por_empresa_competencia` está vazio, o que dá **0 células
 
 Na cópia, os rótulos humanos antigos e os vereditos de admin têm os mesmos três valores: `faltou`, `justificado` e `trabalhou`. O relato registra que o c32 passou a identificar a decisão humana pela via `admin`, que é a mudança medida pelo achado 2. [app/colaboradores/services/pos_vinculo.py:15](/home/ronald/codex_ws/75dc96a919608a67809d77e6ec51a5a2f1c1ec06/app/colaboradores/services/pos_vinculo.py:15), [app/escala/models.py:1772](/home/ronald/codex_ws/75dc96a919608a67809d77e6ec51a5a2f1c1ec06/app/escala/models.py:1772), [app/docs/RELATO.md:406](/home/ronald/codex_ws/75dc96a919608a67809d77e6ec51a5a2f1c1ec06/app/docs/RELATO.md:406)
 
-## 06/12 05:02 · sessao aa6d60e60bae · E4B-SCA-25-COBRANCA-INDEVIDA · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: medir o impacto em PROD com a sonda, destacando 09/2026 | onde: logs/E4B-SCA-25-COBRANCA-INDEVIDA/final/laudo_c33.md:6
-
-## 1. Censo no hash `5637f6735`
-
-O c32 passou a proteger a célula por `veredito_via='admin'`. Um rótulo humano com via nula, vazia ou diferente de `admin` perde essa proteção. Para um dia no recorte do ato, até `hoje` e ainda pendente, os dois caminhos podem chamar `julgar_celula(..., forcar=True)`. Se a execução chegar à lavra do cartório, ela pode substituir o par gravado. `app/ponto/catalogo/vereditos.py:3–7`, `app/colaboradores/services/pos_vinculo.py:62–79`, `app/ponto/portas/celula.py:490–504`, `app/ponto/portas/celula.py:1068–1077`, `app/ponto/portas/celula.py:1174–1183`, `app/ponto/portas/celula.py:1207–1212`.
-
-### Leitores e escritores em código de aplicação
-
-| Papel | Arquivo e linha |
-|---|---|
-| Declara `VEREDITOS_ADMIN`, `VIAS_VEREDITO` e o campo anulável `veredito_via` | `app/escala/models.py:1772`, `app/escala/models.py:1782–1784` |
-| Define `VIA_HUMANA` e filtra as datas pela via | `app/ponto/catalogo/vereditos.py:3–7` |
-| Aplica o filtro no pós-vínculo e na porta de regeneração. `so_julgar=True` usa o conjunto vazio na porta | `app/colaboradores/services/pos_vinculo.py:59`, `app/colaboradores/services/pos_vinculo.py:68–79`, `app/ponto/portas/celula.py:494`, `app/ponto/portas/celula.py:498–504` |
-| Lê a via para projetar o par da lavra, determinar o status, preservar decisão administrativa e comparar a lavra nova com a anterior. Valida `VEREDITOS_ADMIN` na projeção e na escrita | `app/ponto/portas/celula.py:1067–1077`, `app/ponto/portas/celula.py:1106–1109`, `app/ponto/portas/celula.py:1138–1143`, `app/ponto/portas/celula.py:1174–1190` |
-| Escreve o par na instância e salva os campos. O método do modelo delega. O caminho `save=False` entrega os campos a `carimbar`, que os salva | `app/ponto/portas/celula.py:1046–1054`, `app/ponto/portas/celula.py:1207–1219`, `app/escala/models.py:1832–1842`, `app/ponto/portas/celula.py:1297–1317`, `app/ponto/services/cartorio.py:1359`, `app/ponto/services/cartorio.py:1387`, `app/ponto/services/cartorio.py:1959`, `app/ponto/services/cartorio.py:1983` |
-| Transporta o par do julgamento em curso e atribui o par à cópia em memória | `app/ponto/services/cartorio.py:80–86`, `app/ponto/services/cartorio.py:1588–1592`, `app/chamados/juizes.py:472–486`, `app/ponto/portas/celula.py:1080–1096` |
-| Lê o par na trilha do julgamento futuro, preserva via administrativa ou grava `None` nos campos do julgamento | `app/ponto/portas/celula.py:1226–1235`, `app/ponto/portas/celula.py:1260–1287` |
-| Lê a via para contar julgamentos futuros administrativos e para decidir qual lavra vale na cobrança | `app/ponto/services/vigia_cadastro_futuro.py:28`, `app/ponto/services/vigia_cadastro_futuro.py:54–57`, `app/ponto/supra_juiz.py:563–575` |
-| Lê para o histórico do app, a chave de memoização, a precedência da decisão administrativa e a reconciliação. Também lê a via registrada na trilha do ato | `app/chamados/services/pergunta_no_app.py:89–95`, `app/chamados/juizes.py:950–955`, `app/chamados/juizes.py:1463–1469`, `app/chamados/juizes.py:1574`, `app/chamados/juizes.py:1591–1593`, `app/chamados/models.py:1272–1273`, `app/chamados/models.py:1346–1349`, `app/chamados/reconciliador.py:1196–1201` |
-| Lê para a decisão mostrada no calendário. O serviço de decisão reexporta `VIA_HUMANA` e chama a lavra com `via='admin'` | `app/colaboradores/services/calendario.py:531–536`, `app/ponto/services/veredito_celula.py:16`, `app/ponto/services/veredito_celula.py:108–112`, `app/ponto/services/veredito_celula.py:235–236` |
-| Lê para o diagnóstico do comando `celula_veredito_velho` | `app/ponto/management/commands/celula_veredito_velho.py:109`, `app/ponto/management/commands/celula_veredito_velho.py:127` |
-| Adiciona as colunas de veredito e via por migration de esquema | `app/escala/migrations/0036_b5_celula_veredito.py:18–31` |
-| Copia ou restaura a linha inteira, incluindo a via de origem, quando a tabela está no dump. A prova da cópia incremental compara `veredito` entre as colunas selecionadas | `bin/sombra_incremental.sh:35`, `bin/sombra_incremental.sh:55–68`, `bin/sombra_incremental.sh:74–77`, `bin/sombra.sh:335`, `bin/sombra.sh:358`, `scripts/backup_tenant.sh:10`, `scripts/restore_tenant.sh:8` |
-
-`VEREDITOS_ADMIN` e `_HUMANOS` antigo contêm exatamente `trabalhou`, `faltou`, `justificado`. No hash da obra, a referência remanescente a `_HUMANOS` em Python está no texto que o teste AST usa como fonte antiga. No pai do c32 e no `main` conferido (`25aebab1e`), `_HUMANOS` é executável. `app/escala/models.py:1772`, `app/ponto/tests/test_reverter_regen_sem_banco.py:25–41`, `d03c5af1d^:app/colaboradores/services/pos_vinculo.py:15`, `d03c5af1d^:app/colaboradores/services/pos_vinculo.py:68`, `d03c5af1d^:app/ponto/portas/celula.py:495–502`, `25aebab1e:app/colaboradores/services/pos_vinculo.py:15`, `25aebab1e:app/colaboradores/services/pos_vinculo.py:68`, `25aebab1e:app/ponto/portas/celula.py:470–475`.
-
-### Acessos em testes e fixtures [nao verificado]
-
-| Grupo | Arquivos e linhas |
-|---|---|
-| Chamados, fixtures e escritas de teste | `app/chamados/tests/_celula_absolve.py:22`, `app/chamados/tests/e3_c8b_apoio.py:194`, `app/chamados/tests/e3_fixtures.py:55`, `app/chamados/tests/test_adesao_agrupa_so_vivo.py:47`, `app/chamados/tests/test_b2d_resposta_visivel.py:88,124`, `app/chamados/tests/test_bug117_marco_no_espelho.py:61`, `app/chamados/tests/test_cortes_f2_f9_m18.py:46`, `app/chamados/tests/test_cortes_f2_f9_m4.py:41`, `app/chamados/tests/test_e2_pergunta_so_ao_c6.py:77`, `app/chamados/tests/test_e3_bloqueantes.py:79,134`, `app/chamados/tests/test_e3_item1b.py:75`, `app/chamados/tests/test_e3_leitores_c17_chamadores.py:79`, `app/chamados/tests/test_e3_leitores_fio_disputa.py:56`, `app/chamados/tests/test_e3_portas_tarefa.py:361`, `app/chamados/tests/test_e3_pos_suite_sem_banco.py:107`, `app/chamados/tests/test_e3_tarefa_admin_sem_banco.py:114,203` |
-| Chamados, demais fixtures e escritas de teste | `app/chamados/tests/test_e4b_c11_orm.py:139`, `app/chamados/tests/test_e4b_c12_orm.py:50,58`, `app/chamados/tests/test_e4b_c4v11_memoria.py:65`, `app/chamados/tests/test_e4b_c6_memoria.py:21`, `app/chamados/tests/test_e4b_c6_orm.py:64,69`, `app/chamados/tests/test_e4b_classe_e_memoria.py:290,935,1017`, `app/chamados/tests/test_e4c_b2_cerca_retratar.py:142,178`, `app/chamados/tests/test_e4c_f2_leitura_do_ato.py:408`, `app/chamados/tests/test_e4c_f5_82_render_le_o_juiz.py:57`, `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:83`, `app/chamados/tests/test_e4c_f5_guarda_reconciliador.py:157`, `app/chamados/tests/test_explicador_disputa.py:165`, `app/chamados/tests/test_fio_disputa_resolvido.py:48`, `app/chamados/tests/test_fio_le_o_juiz.py:53`, `app/chamados/tests/test_jv3_reconciliar_vira_vigia.py:132`, `app/chamados/tests/test_limbo_nao_fecha_com_filho_no_defeito.py:69`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:329`, `app/chamados/tests/test_o261_resposta_vazia.py:48`, `app/chamados/tests/test_o261e_f1_porta_encerramento.py:216` |
-| Chamados, demais fixtures e escritas de teste | `app/chamados/tests/test_orfas_nao_morre_na_guarda_da_porta.py:67,107`, `app/chamados/tests/test_orfas_pelo_evento.py:68,313`, `app/chamados/tests/test_os6_relogio_memoria.py:226`, `app/chamados/tests/test_pergunta_respondida_e_marco_aceso.py:45`, `app/chamados/tests/test_pergunta_viva.py:34,39,45,56,63,69,74`, `app/chamados/tests/test_raiz_disputa_acervo.py:72`, `app/chamados/tests/test_raiz_disputa_col265.py:30`, `app/chamados/tests/test_reconciliar_pergunta_a_premissa.py:223,228,240,250`, `app/chamados/tests/test_selo_celula_absolveu.py:55,131–132`, `app/chamados/tests/test_selo_disparo_nao_cobra_desligado.py:73`, `app/chamados/tests/test_selo_memo_pergunta_viva.py:149` |
-| Chamados, leituras e mutantes | `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:363`, `app/chamados/tests/test_hx_b7_trilha.py:40–44`, `app/chamados/tests/test_o261e_f2_ramo_e_i20.py:171`, `app/chamados/tests/test_selo_memo_pergunta_viva.py:150`, `app/chamados/tests/test_viva_delega_ao_juiz.py:97`, `app/chamados/tests/e4b_c7_mutantes.py:54,133,136–149,250`, `app/chamados/tests/test_tranca_vivas_08.py:303` |
-| Colaboradores, Escala, Folha e Relatórios, fixtures e leituras | `app/colaboradores/tests/test_calendario_hoje_nao_e_falta.py:83,132`, `app/colaboradores/tests/test_calendario_um_juiz.py:90`, `app/escala/tests/test_b5_veredito.py:40,42,53`, `app/escala/tests/test_f3_beco1_cadastro_entrou.py:71`, `app/escala/tests/test_f3_beco1_folga_na_lista.py:101`, `app/escala/tests/test_hx_numero_honesto.py:63`, `app/folha/tests/test_o48_passo4_simular_folha_lido.py:109,112`, `app/relatorios/tests/test_cauda_trilha_do_cartao.py:105` |
-| Ponto, fixtures, escritas e leituras | `app/ponto/tests/test_a_tela_v18_protestos_gravado.py:64,78,193`, `app/ponto/tests/test_bateria_lavratura.py:129,131,293,295,1163`, `app/ponto/tests/test_cadastro_futuro_c5.py:116`, `app/ponto/tests/test_cadastro_futuro_c5d_banco.py:34,62`, `app/ponto/tests/test_cadastro_futuro_sem_banco.py:294`, `app/ponto/tests/test_cxr_tela_le_o_motor.py:360`, `app/ponto/tests/test_e3_status_lavrado.py:235`, `app/ponto/tests/test_e4b_c5_sem_banco.py:77,309,330,392,418,499,509,618,623,627,1019,1021,1241,1300,1468,1469,1529,1531,1533` |
-| Ponto, demais fixtures, escritas e leituras | `app/ponto/tests/test_fechar3_troca_escala_gate.py:441,668,675`, `app/ponto/tests/test_lastro_parte3_fecho_na_pergunta.py:87`, `app/ponto/tests/test_o261e_f1c4_ressuscita_pergunta_ao_c6.py:53`, `app/ponto/tests/test_o_outbox_celula.py:899`, `app/ponto/tests/test_orfas_vigia.py:57`, `app/ponto/tests/test_os6_turno_aberto_saida.py:163,277`, `app/ponto/tests/test_resolver_f1a.py:543`, `app/ponto/tests/test_resolver_passa_na_frente.py:254,258,305,358,360,419,472`, `app/ponto/tests/test_selo_b5u_nunca_bateu_ve_ausencia.py:114`, `app/ponto/tests/test_supra_juiz_executor.py:60`, `app/ponto/tests/test_t31_gate_celula.py:22`, `app/ponto/tests/test_veredito_celula.py:121,140,204` |
-| Contratos que buscam o campo no fonte, mutantes e snapshots de código | `app/core/tests/test_contract_escritores_estado.py:45`, `app/core/tests/test_contrato_varre_comentario.py:61–63`, `app/core/tests/test_o20_contrato_julga_codigo.py:21,47–48`, `app/escala/tests/test_d3_guarda_da_linha_celula.py:56,225`, `app/ponto/tests/test_cadastro_futuro_c5.py:39`, `app/ponto/tests/test_reverter_regen_sem_banco.py:31–34`, `app/ponto/tests/test_selo_veredito_so_pela_porta.py:16–18,83,214,231`, `app/chamados/tests/e4b_c12_base.json:4,15,24,30` |
-
-### Escritas de rótulo humano sem via `admin`
-
-- **Fixtures ORM da obra.** `trabalhou` é gravado omitindo a via em três pontos de `app/folha/tests/test_haiku_fora_da_folha.py:65–67,77–80,459–463`, na criação por `_cel` em `app/folha/tests/test_previa_cobre_pelo_juiz.py:57–59,100` e na criação direta em `app/folha/tests/test_txt_le_a_celula_e_o_juiz.py:136–138`. O campo admite `NULL` e a declaração não fornece default. `app/escala/models.py:1784`.
-- **Fixture em memória da obra.** O teste do c32 monta `justificado` com `veredito_via=None` e verifica a chamada forçada pelos dois caminhos. O cartório é um mock nesse teste. `app/ponto/tests/test_e4b_c5_sem_banco.py:1464–1478`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1485–1494`.
-- **`.update()` legado reproduzível no `main` e no pai do c32.** São os três testes que alteravam só o rótulo: `25aebab1e:app/ponto/tests/test_ordem_regen_julga_antes_do_dinheiro.py:122`, `25aebab1e:app/ponto/tests/test_porta_celula_dia.py:281`, `25aebab1e:app/ponto/tests/test_reverter_regen_recalcula_dinheiro.py:245`. Na obra, os três gravam pela lavra administrativa. `app/ponto/tests/test_ordem_regen_julga_antes_do_dinheiro.py:123`, `app/ponto/tests/test_porta_celula_dia.py:282`, `app/ponto/tests/test_reverter_regen_recalcula_dinheiro.py:245`.
-- **Código de aplicação.** A varredura do hash encontrou a lavra como escritora do par. A via administrativa aceita os rótulos humanos, a do cartório valida seu próprio conjunto e o desfazimento grava `None` nos dois campos. O `.update()` da reversão escreve DNA e vínculo, e o `bulk_update()` de `CelulaDia` escreve os insumos. A migration que introduz o par usa `AddField`. Não encontrei `.update()`, `bulk_update()` ou migration de dados que introduza rótulo humano sem via administrativa na aplicação deste hash. Escritas históricas fora da árvore e a origem de eventuais linhas em PROD ficam [nao verificado]. `app/ponto/portas/celula.py:908–910`, `app/ponto/portas/celula.py:1068–1077`, `app/ponto/portas/celula.py:1140–1142`, `app/ponto/portas/celula.py:1182–1212`, `app/ponto/portas/celula.py:1281–1283`, `app/ponto/portas/celula.py:1353`, `app/escala/migrations/0036_b5_celula_veredito.py:18–31`, `app/ponto/tests/test_selo_veredito_so_pela_porta.py:181–198`.
-
-## 2. Sonda de leitura
-
-Os campos usados coincidem no `main` conferido (`25aebab1e`) e na obra: `CelulaDia.colaborador`, `data`, `veredito`, `veredito_via` e a unicidade de `(colaborador, data)`. A empresa é a FK atual `Colaborador.empresa`. A diferença em `CelulaDia` está na assinatura e no repasse de `cobranca_da_folga` em `lavrar_veredito`. `25aebab1e:app/escala/models.py:1692–1696,1772–1784,1832–1846`, `app/escala/models.py:1692–1696,1772–1784,1832–1847`, `25aebab1e:app/colaboradores/models.py:321`, `app/colaboradores/models.py:321`.
-
-A sonda usa o mês civil de `data`, a empresa atual e contadores independentes para os dois conjuntos. O subtotal `c32_rejulgaria` conta uma vez cada célula da união que passaria pelo filtro até `hoje`, sob a hipótese de o dia estar no recorte do ato e ainda pendente. A execução efetiva ainda depende da chamada e das guardas do cartório. No `main`, que ainda usa `_HUMANOS`, a sonda reproduz o filtro do c32 pela exclusão de `admin`, equivalente por colaborador e dia dada a unicidade. Na árvore da obra, importa e aplica o helper por colaborador. `app/colaboradores/services/pos_vinculo.py:62–79`, `app/ponto/portas/celula.py:490–504`, `app/ponto/services/cartorio.py:2160–2173`, `app/ponto/catalogo/vereditos.py:3–7`, `app/escala/models.py:1847`, `25aebab1e:app/colaboradores/services/pos_vinculo.py:68`.
-
-A transação segue o molde solicitado e o script imprime um único JSON com IDs de empresa, competências e contagens. Execução e contagens de PROD [nao verificado]. `app/chamados/tests/cef_c3_sonda.py:16–25`, `bin/sonda_leitura.sh:232–241`.
-
-SONDA:
-
-```python
-import json
-from itertools import groupby
-from operator import itemgetter
-
-from django.db import connection, transaction
-from django.db.models import Q
-from django.utils import timezone
-from django_tenants.utils import schema_context
-
-from colaboradores.services import pos_vinculo
-from escala.models import CelulaDia
-
-try:
-    from ponto.catalogo.vereditos import VIA_HUMANA, datas_com_decisao_humana
-except ModuleNotFoundError as exc:
-    if exc.name != "ponto.catalogo.vereditos":
-        raise
-    # Reprodução no MAIN do predicado de app/ponto/catalogo/vereditos.py:3–7.
-    VIA_HUMANA = "admin"
-    datas_com_decisao_humana = None
-
-# No MAIN, a definição vem de app/colaboradores/services/pos_vinculo.py:15.
-# O literal conserva o conjunto de d03c5af1d^ quando executado na obra.
-HUMANOS_ANTIGOS = frozenset(
-    getattr(pos_vinculo, "_HUMANOS", ("trabalhou", "faltou", "justificado"))
-)
-VEREDITOS_ADMIN = frozenset(CelulaDia.VEREDITOS_ADMIN)
-SETEMBRO = "2026-09"
-
-
-def contadores():
-    return {
-        "vereditos_admin_sem_via_admin": 0,
-        "humanos_antigos_sem_via_admin": 0,
-        "c32_rejulgaria": 0,
-        "c32_rejulgaria_vereditos_admin": 0,
-        "c32_rejulgaria_humanos_antigos": 0,
-    }
-
-
-def sondar():
-    # Molde de app/chamados/tests/cef_c3_sonda.py:16–25.
-    if connection.in_atomic_block:
-        raise RuntimeError("A sonda exige transação externa própria de leitura.")
-
-    por_empresa_competencia = {}
-    with schema_context("juliani"), transaction.atomic(), connection.cursor() as cursor:
-        cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-        hoje = timezone.localdate()
-        celulas = CelulaDia.objects.using(connection.alias)
-
-        # O complemento de via='admin' inclui NULL, vazio e qualquer outra via.
-        sem_via_admin = Q(veredito_via__isnull=True) | ~Q(veredito_via=VIA_HUMANA)
-        linhas = (
-            celulas.filter(
-                sem_via_admin,
-                veredito__in=sorted(VEREDITOS_ADMIN | HUMANOS_ANTIGOS),
-            )
-            .order_by("colaborador_id", "data")
-            .values_list("colaborador_id", "colaborador__empresa_id", "data", "veredito")
-        )
-
-        for colaborador_id, grupo in groupby(
-            linhas.iterator(chunk_size=2000), key=itemgetter(0)
-        ):
-            linhas_do_colaborador = list(grupo)
-            humanas = set()
-            if datas_com_decisao_humana is not None:
-                humanas = datas_com_decisao_humana(
-                    celulas.filter(
-                        colaborador_id=colaborador_id,
-                        data__in=[linha[2] for linha in linhas_do_colaborador],
-                    )
-                )
-
-            for _, empresa_id, dia, veredito in linhas_do_colaborador:
-                competencia = dia.strftime("%Y-%m")
-                totais = por_empresa_competencia.setdefault(
-                    (empresa_id, competencia), contadores()
-                )
-                em_admin = veredito in VEREDITOS_ADMIN
-                em_humanos = veredito in HUMANOS_ANTIGOS
-
-                # No MAIN, sem_via_admin já aplica o complemento do helper
-                # para a chave única (colaborador, data) de escala/models.py:1846.
-                # Teto e filtro do despacho c32 em pos_vinculo.py:62–79
-                # e em ponto/portas/celula.py:490–504.
-                rejulgaria = dia <= hoje and dia not in humanas
-
-                totais["vereditos_admin_sem_via_admin"] += int(em_admin)
-                totais["humanos_antigos_sem_via_admin"] += int(em_humanos)
-                totais["c32_rejulgaria"] += int(rejulgaria)
-                totais["c32_rejulgaria_vereditos_admin"] += int(rejulgaria and em_admin)
-                totais["c32_rejulgaria_humanos_antigos"] += int(
-                    rejulgaria and em_humanos
-                )
-
-    resultado = [
-        {"empresa_id": empresa_id, "competencia": competencia, **totais}
-        for (empresa_id, competencia), totais in sorted(por_empresa_competencia.items())
-    ]
-    setembro = [linha for linha in resultado if linha["competencia"] == SETEMBRO]
-    totais_setembro = {
-        chave: sum(linha[chave] for linha in setembro) for chave in contadores()
-    }
-
-    print(json.dumps({
-        "schema": "juliani",
-        "hoje": hoje.isoformat(),
-        "vereditos_admin": sorted(VEREDITOS_ADMIN),
-        "humanos_antigos": sorted(HUMANOS_ANTIGOS),
-        "destaque_09_2026": {
-            "competencia": SETEMBRO,
-            "totais": totais_setembro,
-            "por_empresa": setembro,
-        },
-        "por_empresa_competencia": resultado,
-    }, sort_keys=True))
-
-
-sondar()
-```
-
-_10871 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10872 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
