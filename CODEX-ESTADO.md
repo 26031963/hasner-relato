@@ -1,7 +1,74 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 11:30** · publicado em **06/12/2026 11:29** (UTC-3)
+> Ultima resposta processada: **06/12/2026 11:31** · publicado em **06/12/2026 11:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 11:31 · sessao 9fcd4adc8985 · BECO-FIO-FECHADO-CELULA-ABERTA · leitura · origem=Code
+
+RESUMO: achado 2 | proximo: consolidar 26 candidatos de dispensa e 0 escritas genericas no recorte 09–10 | onde: app/ponto/services/cartorio.py:1488
+
+leis lidas:
+
+- **T4.2 / O66.** `fora_na_borda` e `pos_demissao_cura` dispensam a falta de batida. `pos_demissao_dp` mantém a falta exigível. O cartório passa essa decisão ao classificador. `FURO_COM_COBRANCA_MORTA` e `FURO_SEM_COBRANCA` são protestos que cobram. `FURO_PRE_ADOCAO` é isento. `app/escala/services/leitor_celula.py:15–31`, `app/ponto/services/cartorio.py:1586–1597`, `app/ponto/services/furos_sem_cobranca.py:35`, `app/ponto/supra_juiz.py:47–49`.
+- **K9 / L-092 / REGEN.** K9 fecha por TXT vigente válido ou holerite do colaborador em lote publicado. Para as classes fora do vínculo, os dois ramos do cartório dão `continue` antes da lavra. **0 das mudanças listadas chega à escrita pelo caminho genérico**, inclusive na entrada de uma única célula, que também pula o carimbo de precedência após o veto. A guarda é específica desse recorte. A porta formal `regenerar_em_exportada` abre a guarda de regeneração com `apesar_da_lavra=motivo`. `app/folha/export.py:693–733`, `app/ponto/services/cartorio.py:1216–1233`, `:1353–1355`, `:1487–1489`, `:2197–2209`, `app/docs/LEIS.md:125`, `app/ponto/portas/regen_exportada.py:117–123`, `:180–191`. Identidade Git da cópia com `a4f99a66f` [nao verificado].
+
+Pareei **1.470/1.470** chaves em 2026-09 e **345/345** em 2026-10, com **0 duplicatas e 0 chaves exclusivas** em cada competência. Todas as tuplas mudam porque `fato` sai de `-` em todo o recorte. O delta bruto de veredito é **187 `- → nunca_bateu`**, todos partindo de `SEM_RESPOSTA`. O total de 450 fora deste recorte [nao verificado]. As referências aos anexos numeram as linhas `CEL` a partir de 1. `main.cel:1–1815`, `obra.cel:1–1815`.
+
+| `(veredito, protesto, fato)` main → obra | 2026-09 | 2026-10 |
+|---|---:|---:|
+| `(-, SEM_RESPOSTA, -) → (nunca_bateu, K9_FECHADA, fora_na_borda)` | 2 | 0 |
+| `(-, SEM_RESPOSTA, -) → (nunca_bateu, K9_FECHADA, pos_demissao_cura)` | 185 | 0 |
+| `(concorde, SEM_PROTESTO, -) → (concorde, SEM_PROTESTO, dentro)` | 98 | 52 |
+| `(concorde, SEM_PROTESTO, -) → (concorde, K9_FECHADA, fora_na_borda)` | 110 | 59 |
+| `(concorde, SEM_PROTESTO, -) → (concorde, K9_FECHADA, pos_demissao_cura)` | 947 | 201 |
+| `(concorde, SEM_PROTESTO, -) → (concorde, K9_FECHADA, pos_demissao_dp)` | 93 | 18 |
+| `(fato_em_ausencia, FATO_EM_AUSENCIA, -) → (fato_em_ausencia, FATO_EM_AUSENCIA, dentro)` | 2 | 0 |
+| `(fato_sem_previsao, FATO_SEM_PREVISAO, -) → (fato_sem_previsao, FATO_SEM_PREVISAO, dentro)` | 5 | 0 |
+| `(furo, FURO_COM_COBRANCA_MORTA, -) → (furo, K9_FECHADA, fora_na_borda)` | 16 | 9 |
+| `(furo, FURO_COM_COBRANCA_MORTA, -) → (furo, K9_FECHADA, pos_demissao_cura)` | 0 | 1 |
+| `(furo, FURO_COM_COBRANCA_MORTA, -) → (furo, K9_FECHADA, pos_demissao_dp)` | 3 | 0 |
+| `(furo, FURO_PARCIAL, -) → (furo, FURO_PARCIAL, dentro)` | 3 | 1 |
+| `(furo, BATIDA_ORFA_FORA_TOLERANCIA+FURO_PARCIAL, -) → (furo, BATIDA_ORFA_FORA_TOLERANCIA+FURO_PARCIAL, dentro)` | 0 | 1 |
+| `(indefinida, PREVISTO_COM_DIA_INDEFINIDO, -) → (indefinida, K9_FECHADA, fora_na_borda)` | 5 | 2 |
+| `(indefinida, PARCIAL_SEM_PERIODO, -) → (indefinida, PARCIAL_SEM_PERIODO, dentro)` | 1 | 0 |
+| `(justificado, ADMIN, -) → (justificado, ADMIN, dentro)` | 0 | 1 |
+| **Total pareado** (`main.cel:1–1815`, `obra.cel:1–1815`) | **1.470** | **345** |
+
+**Correção dos 47 para 09–10.** São **26 candidatos de dispensa pela regra**: `FURO_COM_COBRANCA_MORTA` **25 na borda + 1 pós-demissão cura** (16 em setembro e 10 em outubro), `FURO_PRE_ADOCAO` **0**, `FURO_SEM_COBRANCA` **0**, `furo → concorde` **0 observado**. Há **29** trocas brutas de protesto de cobrança para `K9_FECHADA`, incluindo **3** `pos_demissao_dp`, em que a falta continua exigível. Os outros **7** `K9_FECHADA` com protesto anterior `PREVISTO_COM_DIA_INDEFINIDO` são de cadastro e mantêm `indefinida` no anexo. O veredito que sairia de um rejulgamento sem K9 [nao verificado]. `main.cel:1–1815`, `obra.cel:1–1815`, `app/escala/services/leitor_celula.py:22–27`, `app/ponto/supra_juiz.py:38–49`, `:350–388`.
+
+**Células com troca de protesto de cobrança.** Em cada linha, `n` referencia `main.cel:n` e `obra.cel:n`. Todas têm `furo` antes e depois, com `FURO_COM_COBRANCA_MORTA → K9_FECHADA`. A lista mostra a transição de `fato`.
+
+```text
+2 2026-09 403 2026-09-10 - → fora_na_borda       n=281
+2 2026-09 430 2026-09-09 - → fora_na_borda       n=323
+2 2026-09 460 2026-09-10 - → fora_na_borda       n=369
+2 2026-09 492 2026-09-09 - → fora_na_borda       n=411
+2 2026-09 555 2026-09-10 - → fora_na_borda       n=472
+2 2026-09 651 2026-09-06 - → fora_na_borda       n=641
+2 2026-09 659 2026-09-09 - → fora_na_borda       n=656
+2 2026-09 669 2026-09-20 - → fora_na_borda       n=668
+2 2026-09 703 2026-09-01 - → fora_na_borda       n=669
+2 2026-09 906 2026-09-18 - → fora_na_borda       n=1137
+3 2026-09 91  2026-09-13 - → fora_na_borda       n=1483
+3 2026-09 122 2026-08-26 - → fora_na_borda       n=1491
+3 2026-09 515 2026-08-22 - → fora_na_borda       n=1591
+3 2026-09 515 2026-08-24 - → fora_na_borda       n=1593
+3 2026-09 515 2026-08-26 - → fora_na_borda       n=1595
+3 2026-09 515 2026-08-28 - → fora_na_borda       n=1597
+4 2026-09 510 2026-08-28 - → pos_demissao_dp    n=1792
+4 2026-09 510 2026-09-15 - → pos_demissao_dp    n=1810
+4 2026-09 510 2026-09-16 - → pos_demissao_dp    n=1811
+2 2026-10 228 2026-10-15 - → fora_na_borda       n=1198
+2 2026-10 325 2026-10-15 - → fora_na_borda       n=1204
+2 2026-10 370 2026-10-19 - → fora_na_borda       n=1230
+2 2026-10 576 2026-10-13 - → fora_na_borda       n=1265
+2 2026-10 863 2026-10-16 - → fora_na_borda       n=1333
+2 2026-10 951 2026-10-17 - → fora_na_borda       n=1388
+2 2026-10 970 2026-10-18 - → fora_na_borda       n=1411
+2 2026-10 970 2026-10-20 - → pos_demissao_cura  n=1413
+3 2026-10 643 2026-10-09 - → fora_na_borda       n=1694
+3 2026-10 946 2026-10-10 - → fora_na_borda       n=1742
+```
 
 ## 06/12 11:30 · sessao b8ef8ed9d322 · BECO-FIO-FECHADO-CELULA-ABERTA · leitura · origem=Code
 
@@ -721,11 +788,4 @@ Marcação crua, saldo de banco do último fechamento e emissão informacional c
 
 O módulo C11 rodou na base, com 31 testes concluídos e 2 erros ao importar `django.template`. O módulo de lavratura parcial traz um mock da chamada antiga `totais_da_folha`, que a main substituiu por `_ler_folha`. O resultado desse teste após a recomposição está [nao verificado]. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:718,739–751`, `app/relatorios/tests/test_lavratura_parcial.py:36–44`, `app/relatorios/cartao_pela_celula.py:328–331`.
 
-## 06/12 09:08 · sessao 3e8f1a41b27a · - · - · origem=Ronald (tmux)
-
-- `grade_espelho_janela` pode receber o conversor da UI e preservar a carga da RAZÃO. [app/escala/utils.py:2464]
-- A recomposição de `turnos.py` mantém a leitura crua reapresentada em histórico próprio e preserva os caches da apuração e das células. [app/ponto/turnos.py:3009]
-- O extrato passou a pedir cobertura na competência e segue lendo os abertos do espelho. O selo sem banco passou em uma execução. [app/relatorios/views.py:557] [app/relatorios/tests/test_razao_sobra_extrato_sem_banco.py:13] [nao verificado]
-- O teste pré-aplicado da posição exige a chamada direta de `pdf_espelho._folha_manda` e a grade direta, em choque com o selo da main e a publicação pelo espelho. [app/folha/tests/test_rescisao.py:384] [app/relatorios/tests/test_falta_um_significado.py:163] [nao verificado]
-
-_10893 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_10894 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
