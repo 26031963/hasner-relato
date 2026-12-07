@@ -866,6 +866,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 03:20 colhido ORACULO-E6-43-DEFEITOS construtor_c7/r.md.rc (03:20 rc=75): vigia espera_codex tentativa 2 em LIMITE, vigia vivo (pid 4067311), proxima ~04:20
 - 04:15 colhido DIA-DA-BATIDA-JUIZ-UNICO red_c5/r.rc (04:14 rc=75): a vez nao chegou (ATELA red_c5 segura desde 00:52, viva), relancada 04:15
 - 04:21 colhido ORACULO-E6-43-DEFEITOS construtor_c7/r.md.rc (04:20 rc=75): vigia tentativa 3 rc 75 (Codex LIMITE), vigia segue vivo
+- 05:17 colhido DIA-DA-BATIDA-JUIZ-UNICO red_c5/r.rc (05:16 rc=75): a vez nao chegou (ATELA red_c5 segura desde 00:52, viva), relancada 05:17
+- 05:21 colhido ORACULO-E6-43-DEFEITOS construtor_c7/r.md.rc (05:20 rc=75): vigia tentativa 4 rc 75 (Codex LIMITE), vigia segue vivo
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
