@@ -1131,7 +1131,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:13 colhido PAR-PELO-TURNO construtor_c13/r.rc (15:12 rc=0): bloqueia 1 = so falta Django real; motor so em 1944-1956 da copia (=1935-1947 da base, aval PAR-CLASSE19-0612-2115); controle teto exato HE 240->0; commit 92ba6be79 -> inteira_c13
 - 15:13 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c8/r.rc (15:12 rc=0): bloqueia 1 = so falta Django real (modal 94/92 a medir); 29 arquivos, motor intocado; commit ae3a328a5 -> inteira_c8
 - 15:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c11/r.rc (15:16 rc=0) -- vermelho bloqueia 7: BOB pela L-032 = 106 trab/101 fora/0 HE (teste congela 166), oraculo noturno prorrogado 480x390, duracao com 2 leitores de cadastro, 8 pontos O280 alterados, G03 perdeu o controle, commit/DIFF [nao verificado] -> construtor_c12 Codex (wt 092125, anexo o laudo; O280 por conta da regra ponto a ponto).
+- 15:23 colhido ORACULO-E6-43-DEFEITOS inteira_c15/r.rc (15:23 rc=1): Ran 19781 FAILED 2 = Fatia2RegistroTest (base) + core.tests.test_smoke_clique_ausencia_efeito atestado_como_falta, Chromium Fetch.fulfillRequest (classe FLAKE-SMOKE-CHROMIUM, 10 inteiras com a assinatura); o diff nao toca template/static/ausencia -> modulo isolado flake_c15 na mesma wt (precedente flake_c2).
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
+- 15:27 colhido ORACULO-E6-43-DEFEITOS flake_c15/r.rc (15:24 rc=0): test_smoke_clique_ausencia_efeito isolado na wt OK Ran 3 = flake Chromium; inteira_c15 = so base -> verif_c15 Codex (sha abcc035e6, anexos diff_obra+laudo_c8+r c13-c15); rotulo da linha da inteira_c15 corrigido 15:26->15:23 (hora lida sem date)
+- 15:27 construtor_o3 AVAL-CONFERIDO encerrou o turno esperando o proprio selo (sem entrega.rc) -> retomado por SendMessage, entrega.rc ao fim do selo
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
 - 14:36 superado HOLERITE-ZIP-MATRICULA inteira_m1/r.rc (14:33 rc=1): volta superada pela inteira do comboio_1420; os 2 FAIL dela (core.tests.test_selo_diagrama_do_codigo, mmd x codigo) vao como pergunta na leitura do comboio
@@ -6079,6 +6082,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**07/12 15:28:16 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:10e2c876bd (276 car., na trilha privada)
 
 **07/12 14:51:33 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:14d10edbca (657 car., na trilha privada)
 
