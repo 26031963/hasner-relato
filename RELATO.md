@@ -754,6 +754,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 21:35 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_c3/r.rc (21:31 rc=0): verde na copia, 8 mutantes mordem -> commit 432c41ab2 na wt, verif_c3 21:34
 - 21:35 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c2/try1/r.rc (21:30 rc=2): PRE_CHECK app/logs e app/media na wt -> removidas, relancado 21:30
 - 21:35 colhido PIRAMIDE-DOS-JUIZES P0/leitura_c11/r.rc (21:32 rc=0): bloqueia 1, faltou anexo (secao 5 da c4, nominal da c5), 0 decisoes novas -> leitura_c12 com os 4 laudos; chamados vira c13
+- 21:38 colhido PAR-PELO-TURNO construtor_c6/r.rc (21:34 rc=2): PORTAO /health/ 0.39 s > p95 (Codex nao chamado) -> relancado 21:38 (health 0.07 s); DIA c5 segue esperando vaga
+- 21:40 colhido PAR-PELO-TURNO construtor_c6/r.rc (21:37 rc=2): PORTAO de novo (health 0.27 s) -> relancado 21:39
+- 21:40 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_c3/r.rc (21:37 rc=0): bloqueia 2 (`!` e `source` passam no leitor da entrada ativa; os 2 da c2 curados) -> construtor_c4 pronto (leitor pela forma canonica, cura da classe), espera vaga atras do DIA c5
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1

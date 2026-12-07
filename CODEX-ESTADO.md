@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 21:32** · publicado em **06/12/2026 21:34** (UTC-3)
+> Ultima resposta processada: **06/12/2026 21:38** · publicado em **06/12/2026 21:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 21:38 · sessao feecc101ca41 · - · - · origem=Ronald (tmux)
+
+Reproduzi as perdas em B1 e B5 sem banco, usando as funções da cópia. A grade c10 repetiu o estado da saída na pausa e na ponta. Com a ponta apagada, ambas ficaram apagadas. Com a ponta às 07:14, ambas receberam 07:14. A testemunha precisa conferir as duas luzes, incluindo a pausa às 07:00. [app/escala/utils.py:810, app/ponto/services/cartorio.py:672]
+
+Na sonda de dinheiro, a c10 deu **359 min**, reteve o furo só de pausa e reteve a ponta aberta. Remover em memória a rejeição geral por tipo nominal devolveu **419 min**, liberou a pausa e manteve `espelho_furo` para a ponta aberta. A conferência estrita continua cabendo à prova de sem par. [app/ponto/juiz_batida.py:287, app/ponto/services/lastro.py:162, app/ponto/motor_calculo_v2.py:664, app/folha/export.py:1272]
+
+O cartório ainda tem um consumidor que agrega a luz da pausa à da ponta por tipo e hora ao calcular `tem_saida`. A existência de atas com essa colisão em produção fica [nao verificado]. [app/ponto/services/cartorio.py:877, app/ponto/services/cartorio.py:2151]
+
+## 06/12 21:37 · sessao a7dcb00840fd · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: cobrir `!` em pipelines e `source` na leitura do RAW, depois repetir a matriz | onde: bin/tests/test_alarme_vigia_a_sessao.sh:189
+
+A c3 cura **os dois bloqueios exatos da c2** no hash `432c41ab20fa3e37de9f17274cde364cfb8a703d`. Repeti os casos na cópia e reverti cada regra isoladamente em memória. Dois outros mutantes ainda dão verde indevido. [fixture_alarme_crons.py:28](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/fixture_alarme_crons.py:28) [test_alarme_vigia_a_sessao.sh:181](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:181)
+
+| Bloqueio da c2 | Testemunha na c3 | Mutante que morde |
+|---|---|---|
+| `exit 0;` antes do alarme | `saida_antes` passou de `rc=0` na c2 para `rc=1`, **alarme ausente**. | Removi o corte da rota que executou `exit`. `saida_antes` voltou a `rc=0` e `antiga_env` continuou em `rc=1`. [Fixture:28](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/fixture_alarme_crons.py:28) [Selo:200](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:200) | [nao verificado]
+| Script velho via `env bash -e` | `antiga_env` passou de `rc=0` na c2 para `rc=1`, **chamada antiga**. | Removi o laço que abre o comando encapsulado por `env`. `antiga_env` voltou a `rc=0` e `saida_antes` continuou em `rc=1`. [Fixture:29](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/fixture_alarme_crons.py:29) [Selo:165](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:165) | [nao verificado]
+
+**Vermelhos preservados.** Declaração removida, comentário Python, horário `#*/20` e `false &&` deram `rc=1` por alarme ausente. `bash -n` e `bash -o noexec` antes do alarme deram o mesmo diagnóstico. O script velho via `bash` ou `bash -e` deu `rc=1` por chamada antiga. [Fixture:21](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/fixture_alarme_crons.py:21) [Selo:61](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:61) [Selo:214](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:214) [Selo:235](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:235)
+
+**Contraexemplos confirmados em memória**
+
+1. `! true && …/bin/alarme_sessao_ociosa.py --push` como única entrada da sessão deu **`rc=0` indevido**. No `bash -c`, o teste com marcador inofensivo deu `rc=1` e saída vazia. O leitor trata `!` como nome de comando de resultado desconhecido, então aceita a rota à direita de `&&`. [cron_run.sh:11](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/cron_run.sh:11) [Selo:144](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:144) [Selo:189](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:189) [nao verificado]
+2. Manter a sessão e acrescentar `source …/bin/alarme_sem_fatia.sh` deu **`rc=0` indevido**. No `bash -c`, `source` executou o marcador inofensivo fornecido por `/dev/stdin`. O leitor registra `source` e perde o caminho do script que ele carrega. [cron_run.sh:11](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/cron_run.sh:11) [Selo:163](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:163) [Selo:237](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:237)
+
+**Verde sem crontab real.** Com ambiente limpo, `TMPDIR=/dev/null` e uma função `crontab` que retorna `125`, a base `c7f51db7a` deu `rc=1` e a c3 sem mutação deu `rc=0`. A c3 lê `app/config/crons.py` da cópia e chama seu `render()` sobre o recorte RAW dos dois alarmes. O `render()` integral da cópia deu `CronNaoCabe` para `sombra.sh`, com início calculado em `03:56` e piso `04:05`. Execução da bateria dentro do `bwrap`, crontab instalado e produção [nao verificado]. `bin/tests/test_alarme_vigia_a_sessao.sh:31` em `c7f51db7a`. [Selo:223](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:223) [crons.py:271](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/app/config/crons.py:271) [suite_impacto_host.sh:47](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/suite_impacto_host.sh:47)
+
+**Quem mais lê.** A suíte de impacto e a régua executam o selo pelo glob `test_*.sh`. O atalho de carimbo da régua pode sair antes do glob. O pre-push chama outros selos explicitamente e consulta o carimbo para decidir se roda o arsenal. A busca literal nos selos versionados encontrou os nomes dos dois arquivos da obra apenas no próprio selo e na docstring da fixture, que fica fora do glob. [suite_impacto_host.sh:7](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/suite_impacto_host.sh:7) [regua.sh:84](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/regua.sh:84) [regua.sh:138](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/regua.sh:138) [pre-push.sh:14](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/pre-push.sh:14) [pre-push.sh:65](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/pre-push.sh:65) [Fixture:1](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/fixture_alarme_crons.py:1) [nao verificado]
+
+**Pétrea.** Apliquei o juiz do wrapper aos caminhos e aos textos da base e da cópia. O selo e a fixture ficam fora da lista fechada. O diff da c3 e a simulação de merge da obra contêm só esses dois arquivos, fora de `crons.py`, `.claude/` e `.git*`. As 12 exclusões de `RELATO.md` no diff direto vêm dos commits do lado de `c7f51db7a`. Outros selos nomeiam `RELATO.md`, como `test_acorda.sh`. `app/docs/RELATO.md:724` em `c7f51db7a`. [codex_pergunta.sh:283](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/codex_pergunta.sh:283) [codex_pergunta.sh:297](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/codex_pergunta.sh:297) [codex_pergunta.sh:347](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/codex_pergunta.sh:347) [test_acorda.sh:279](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_acorda.sh:279)
+
+## 06/12 21:37 · sessao 4e670b426792 · - · - · origem=Ronald (tmux)
+
+A proteção de B3 já relê o lote sob a trava da Empresa. As portas unitária e de vínculo não pedem essa releitura, e a unitária usa a instância antiga também no teto do dia corrente. [app/ponto/services/cartorio.py:1048, app/ponto/services/cartorio.py:1061, app/ponto/services/cartorio.py:2361, app/ponto/services/cartorio.py:2380, app/escala/regua_defesa.py:690]
+
+O harness existente permite reproduzir o defeito com ata entregue, cópia antiga, spy da entrega e trilha de escrita. A execução em memória da suíte de lote antes do novo RED deu 5 verdes. [app/ponto/tests/test_atela_pergunta_sem_par_lote.py:66, app/ponto/tests/test_e4b_c5_sem_banco.py:1234]
+
+O `post_save` do chamado pode entrar no unitário com a trava do Colaborador já adquirida. A ordem da trava precisa ser considerada ao ampliar a releitura protegida. Concorrência com PostgreSQL [nao verificado]. [app/chamados/models.py:294, app/chamados/signals.py:222, app/folha/export.py:599]
+
+## 06/12 21:37 · sessao 91c33d4332e5 · - · - · origem=Ronald (tmux)
+
+B2 deve gravar a origem na emissão a partir do marco validado na ata. A porta existente já encaminha campos ao `save(force_insert=True)`. O leitor e a projeção da rejunção podem usar o dado gravado após `SET_NULL`. [app/chamados/services/disputa_emissao.py:1115, app/chamados/services/disputa_emissao.py:1205, app/chamados/models.py:3542, app/chamados/juizes.py:1052, app/chamados/rejuncao.py:146]
+
+A sonda sem banco executou o repasse e o helper reais na c10. A chamada a `PerguntaDisputa.abrir` recebeu motivo, destino e dia, e a asserção pela origem do marco falhou. Os quatro testes existentes de `MarcoProjetadoTest` passaram na c10. [app/chamados/services/disputa_emissao.py:840, app/chamados/services/disputa_emissao.py:1044, app/ponto/tests/test_atela_pergunta_sem_par.py:331]
+
+A procedência de perguntas antigas cujo destino já foi apagado ou reapontado fica [nao verificado]. [app/chamados/models.py:3497, app/chamados/models.py:4125]
 
 ## 06/12 21:32 · sessao 752af569ca28 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
 
@@ -343,55 +391,4 @@ Vizinhos executados:
 
 Impacto real sobre folha e TXT [nao verificado].
 
-## 06/12 21:11 · sessao f7bc32e10ef2 · - · - · origem=Ronald (tmux)
-
-A grade passou a reservar, pelo T1, as batidas dos turnos fixos que alcançam a varredura histórica do vínculo intermitente. A consulta final da grade mantém a janela de exibição. `app/escala/utils.py:1575`, `app/escala/utils.py:1665`, `app/escala/utils.py:2050`.
-
-O teste executa a função inteira com e sem carga em lote. Na base e no mutante, `Ran 1 — FAILED (failures=2)`, com `E 02:00 / S 19:00` nos dois subtestes. Na cura, `Ran 1 — OK`, com `E 19:00 / S 02:00`. O mutante restaura `inicio=_ini_al` na consulta preliminar, mantendo disponíveis as células históricas. Os vizinhos de escala deram `Ran 9 — OK`. `app/escala/tests/test_dia_batida_c1.py:154`, `app/escala/tests/test_dia_batida_c1.py:195`, `app/escala/utils.py:1587`.
-
-A comparação AST do arquivo da grade encontrou zero sítios novos ou obsoletos. O custo ORM real e o Ruff pinado ficam [nao verificado]. `app/ponto/tests/test_contract_no_batida_date.py:110`, `app/ponto/tests/test_contract_no_batida_date.py:267`, `app/requirements.txt:34`.
-
-## 06/12 21:10 · sessao 9102a7708a4b · - · - · origem=Ronald (tmux)
-
-Bloqueio 4 curado. A absolvição automática exige dia estruturado pelo C5, incluindo o dia que o T1 atribui à PK da batida. O comando de fantasmas usa o mesmo recorte de turno do evento. `app/chamados/reconciliador.py:293`, `app/chamados/reconciliador.py:1220`, `app/chamados/juizes.py:51`, `app/ponto/management/commands/reconciliar_fantasmas.py:230`.
-
-RED no HEAD: `Ran 2`, `FAILED (failures=2)`. Sem âncora, a absolvição devolveu `1` em vez de `0`. Com somente a véspera aberta, o comando devolveu `fantasmas=0 legitimos=1` em vez de `fantasmas=1 legitimos=0`. Após a cura: `Ran 2`, `OK`. Com o vizinho C.1: `Ran 10`, `OK`. `app/ponto/tests/test_dia_batida_reconciliacao_c4.py:47`, `app/ponto/tests/test_dia_batida_reconciliacao_c4.py:87`, `app/ponto/tests/test_dia_batida_c1.py:112`.
-
-- M4a removeu `estruturado=True` e reproduziu a absolvição indevida. `app/ponto/tests/test_dia_batida_reconciliacao_c4.py:47`.
-- M4b restaurou `_tem_turno_aberto(c.colaborador, dia=_dia)` e voltou a contar o turno da véspera. `app/ponto/tests/test_dia_batida_reconciliacao_c4.py:87`.
-- M4c trocou `estruturado=True` por `fortes=True` e impediu a busca da célula do dia identificado pela PK. `app/ponto/tests/test_dia_batida_reconciliacao_c4.py:54`.
-
-Cada mutante produziu `Ran 1`, `FAILED (failures=1)` em memória. Ruff pinado [nao verificado].
-
-## 06/12 21:09 · sessao 668424b1df2c · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: fazer o selo rejeitar entradas inativas e detectar a chamada antiga com opções do Bash | onde: bin/tests/test_alarme_vigia_a_sessao.sh:40
-
-1. **O selo corrige o vermelho original e pega os três mutantes pedidos.** Com `crontab -l` simulado para falhar e `TMPDIR` apontando para um caminho inexistente, a versão anterior, reconstruída do diff, saiu com `rc=1` e a cópia saiu com `rc=0`. Reproduzi em memória o diagnóstico para entrada removida, nome apenas em comentário Python e chamada antiga via `bash`. O anexo registra `rc=1` nos três casos. `diff.patch:16`, `mutantes.txt:5`, `mutantes.txt:10`, `mutantes.txt:15`, `bin/tests/test_alarme_vigia_a_sessao.sh:58`.
-
-2. **Bloqueio — o selo ainda deixa passar os dois lados do defeito.** Em mutações em memória, o bloco Python ficou sem diagnóstico quando a única entrada do alarme novo ganhou um horário começando com `#` ou um comando começando com `false &&`. No render isolado, o primeiro virou comentário e o segundo manteve o alarme num ramo que nunca roda. Também passou uma entrada adicional com `bash -e …/bin/alarme_sem_fatia.sh`, pois o selo lê `-e` como se fosse o script. `bin/tests/test_alarme_vigia_a_sessao.sh:44`, `bin/tests/test_alarme_vigia_a_sessao.sh:51`, `app/config/crons.py:1934`, `bin/cron_run.sh:11`.
-
-3. **Crontab instalado.** A comparação ficou em `bin/crons.sh check`, que lê o crontab real e acusa divergência quando o render termina. O placar consome esse diff. O selo `test_crons_sh_so_install_passa_o_host.sh` usa `docker` e `crontab` falsos para testar o roteamento de `check` e `install`. Na cópia, o render integral parou porque `sombra.sh` exigiria início às 03:56, antes do piso de 04:05. Nesse cenário, `check` sai com `2` antes da comparação. Estado do crontab instalado em produção [nao verificado]. `bin/crons.sh:27`, `bin/crons.sh:29`, `bin/placar_code.sh:37`, `bin/tests/test_crons_sh_so_install_passa_o_host.sh:21`, `bin/tests/test_crons_sh_so_install_passa_o_host.sh:41`, `app/config/crons_duracao.json:78`, `app/config/crons.py:270`.
-
-4. **Isolamento e censo.** No caminho padrão, o selo chama `decidir`, desativa bytecode e carrega a configuração local com `run_path`, que executa o módulo Python. A leitura da configuração consulta o JSON local em modo leitura. O caminho examinado dispensa rede, crontab real, `/tmp` do host e escrita fora de `/tmp`. A única outra chamada a `crontab -l` localizada a partir de `bin/tests` passa pelo falso no `PATH` do ensaio. Bateria completa no bwrap [nao verificado]. `bin/tests/test_alarme_vigia_a_sessao.sh:7`, `bin/tests/test_alarme_vigia_a_sessao.sh:16`, `bin/tests/test_alarme_vigia_a_sessao.sh:58`, `app/config/crons.py:153`, `bin/tests/test_crons_sh_so_install_passa_o_host.sh:27`, `bin/tests/test_crons_sh_so_install_passa_o_host.sh:41`, `bin/suite_impacto_host.sh:47`.
-
-5. **Lint e LEI-AKITA.** `bash -n` passou no selo e nos três scripts de suporte examinados. O Ruff da volta seleciona `.py` alterados em `app/`, fora do escopo do diff fornecido. Ruff avulso e ShellCheck [nao verificado]. `padrao=n/a (instrumento)` é coerente com o diff restrito ao selo. A descrição «AST» diverge do uso de `run_path`. O blob da cópia coincide com o do anexo. A identidade do commit, sua base e a linha LEI-AKITA no corpo do commit [nao verificado]. `bin/tests/test_alarme_vigia_a_sessao.sh:32`, `bin/tests/test_alarme_vigia_a_sessao.sh:58`, `bin/volta_intermediaria.sh:24`, `diff.patch:2`, `CLAUDE.md:60`, `CLAUDE.md:64`, `bin/tests/test_lei_akita.sh:152`.
-
-## 06/12 21:07 · sessao 608e891ba949 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
-
-Entreguei a cura, a tabela RED-CERTO e o diff exato de `6460d5a56` em [app/r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:1). Na base, os 11 testes novos produziram 13 falhas de assertiva contando os subcasos. Com a cura, passaram 124 testes no ensaio em memória e caíram os 14 mutantes. Suíte Django e medição de frota [nao verificado]. A certificação fica com Code e opus. [Evidência](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:5)
-
-| Item | Resultado e mutante |
-|---|---|
-| A1 · Pausa mista | **510 min, carimbo 60** com a primeira pausa batida. Grade, cartório, vigia e relatório recebem o realizado corrigido. A defesa de régua segue singular porque lê `.longo`. Caíram o retorno antecipado por pausa batida e a redução ao primeiro par em cada leitor migrado. [RED e leitores](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:9) |
-| A2 · Teto | Histórico e portas do motor separam **780/732** na quarta sem célula. A saída pertence a **03/09**, também a data civil da retenção por férias. No ensaio, a sobra das 17:30 vetou o período aberto e a projeção de `turnos_abertos` deu **0**. Retirar os marcos datados da porta do motor voltou a fechar 780 min. [Caso e efeito](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:10) |
-| A3 · Dono posicional | **555 min, `aberto=False`, ESTRUTURA** na fixture. Retirar a exclusão das PKs consumidas às 12:45 e 17:00 devolveu BATIDA. [RED](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:11) |
-| A4 · Corte | A S de 11:59 ficou fora do retrato já carregado. No C9, a linha **780/732** começa às 06:30. Caíram a recarga do E6 e a seleção própria do C9 sem `ate`. [REDs](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:12) |
-| A5 · L-114 | Comando e placar declaram a medição compartilhada com o espelho. Caiu o texto mutante de certificador independente. A redação para `crons.py` está no relato para o opus. [Contrato](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:13) · [Texto proposto](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:35) |
-| CSV civil | E 07:00/S 23:01 publica **2 civis**. Caiu `batidas_civis = 0`. [RED](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:14) |
-| B · Série | `realizada-v2` agrega e compara somente pontos da própria versão. A foto `batida-crua-v1` fica arquivada. Caiu a remoção do filtro de versão. [Teste e publicação](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:15) | [nao verificado]
-| C · Dono propagado | Nas divergências reproduzidas, **col922 29/10 → BATIDA, origem 28/10** e **col1010 05/11 → BATIDA, origem 04/11**. Caíram a remoção da propagação, a atribuição só por vizinhança ímpar e a retirada da origem do CSV. [Casos](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:16) |
-
-**PAREI !** As portas do motor ainda descartam o mapa de DNA para templates com segundo intervalo. A quarta sem célula está coberta. A equiparação do caso vizinho com DNA congelado exige aval para mexer no motor. O valor gravado de `turnos_abertos`, as rubricas, o TXT e a série de produção ficam [nao verificado]. [Limite da entrega](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:10)
-
-_11084 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11088 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
