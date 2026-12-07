@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 22:14** · publicado em **06/12/2026 22:14** (UTC-3)
+> Ultima resposta processada: **06/12/2026 22:22** · publicado em **06/12/2026 22:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 22:22 · sessao 3b226f0dc56d · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
+
+RESUMO: bloqueia 3 | proximo: preservar a recusa de agenda, fechar os verdes indevidos e aceitar renderizações equivalentes | onde: bin/tests/test_alarme_vigia_a_sessao.sh:45
+
+**1. Os quatro casos que motivaram os dois bloqueios da c4 foram corrigidos.** Repeti a matriz na cópia. `antiga_aspas` deu `rc=1` por chamada antiga e `render_recortado` deu `rc=1` por sessão ausente. `cabecalho_extra` e `espaco_extra` deram `rc=0`. A rodada confirmou `rc=0` sem mutação e `rc=1` nos 15 mutantes de defeito. Os contraexemplos abaixo mantêm o bloqueio da c5. `bin/tests/fixture_alarme_crons.py:21` `bin/tests/fixture_alarme_crons.py:49` `bin/tests/test_alarme_vigia_a_sessao.sh:75` `bin/tests/test_alarme_vigia_a_sessao.sh:87` `bin/tests/test_alarme_vigia_a_sessao.sh:94`
+
+**2. Bloqueio 1 — o ensaio mascara uma recusa real do render integral.** A sessão tem horário fixo `*/20` em `app/config/crons.py:311`. Quem estoura a janela na cópia é `sombra.sh`, declarada em `app/config/crons.py:350`. Com os 5.188 s medidos, o início calculado é `03:56`, antes do piso `04:05`. A exceção em `app/config/crons.py:271` impede `render()` de devolver o crontab inteiro, incluindo a sessão. O selo troca a duração por 60 s e fica verde. `app/config/crons_duracao.json:78` `app/config/crons.py:1934` `app/config/crons.py:2009` `bin/tests/test_alarme_vigia_a_sessao.sh:52`
+
+- O `check` usa o render puro. O `install` tem a exceção CRON-15 para preservar uma única linha idêntica da sombra que já esteja no host, dentro do prazo. Com dados fictícios, confirmei que esse caminho emite a sessão quando a linha da sombra atende à regra e recusa o render quando ela falta ou o prazo vence. `bin/crons.sh:23` `app/core/management/commands/crons.py:97` `app/core/management/commands/crons.py:116` `app/core/tests/marca_cron15.py:30`
+- O ajuste de 60 s vale também para a própria sessão. Em memória, fiz o horário em `app/config/crons.py:311` devolver `*/20` só após passar pela verificação da janela. Com 120 s e vizinho às `04:08`, o render puro recusou a sessão às `04:04`. O selo encurtou a sessão e a sombra, então deu `rc=0`. O `install` só admite a exceção para `sombra.sh`. `app/config/crons.py:245` `app/config/crons.py:271` `bin/tests/test_alarme_vigia_a_sessao.sh:45` `bin/tests/test_alarme_vigia_a_sessao.sh:52` `app/core/management/commands/crons.py:97`
+
+**3. Bloqueios 2 e 3 — novos verdes indevidos e um falso vermelho.**
+
+- **Verdes indevidos.** Acrescentei um RAW com `bash …/alarme_sem_fati[a].sh --push` e log em `/dev/null`. O selo deu `rc=0`. O Bash expandiu o padrão para `alarme_sem_fatia.sh` na cópia, enquanto o selo comparou o nome literal. Outro mutante prefixou a linha da sessão com `#` e um tab vertical (`\v`). A saída tinha zero linhas da sessão fora de comentários quando dividida por `\n`, mas `splitlines()` separou o tab vertical e o selo deu `rc=0`. `app/config/crons.py:312` `app/config/crons.py:2009` `bin/cron_run.sh:11` `bin/tests/test_alarme_vigia_a_sessao.sh:75` `bin/tests/test_alarme_vigia_a_sessao.sh:89`
+- **Falso vermelho.** Trocar `>> caminho` por `>>caminho` no render do RAW preservou os tokens do comando e do redirecionamento. O selo deu `rc=1` por sessão ausente, porque compara a grafia da linha. `app/config/crons.py:1934` `bin/tests/test_alarme_vigia_a_sessao.sh:68` `bin/tests/test_alarme_vigia_a_sessao.sh:91` `bin/tests/test_alarme_vigia_a_sessao.sh:94`
+
+**4. Chamadores e `bwrap`.** A suíte de impacto segue rodando `test_*.sh` da candidata com `bash` sob `timeout`, inclusive pelo caminho com `bwrap`. A régua segue chamando o mesmo glob com `bash` quando chega ao laço. O pre-push versionado chama selos específicos e suítes Django. O laço de selos de host está na régua e na suíte de impacto. `bin/suite_impacto_host.sh:7` `bin/suite_impacto_host.sh:13` `bin/suite_impacto_host.sh:47` `bin/regua.sh:84` `bin/regua.sh:138` `bin/pre-push.sh:15` `bin/pre-push.sh:38` `bin/pre-push.sh:186`
+
+A dependência de `crontab -l` foi removida do selo. Simulei `crontab` inacessível com `rc=126` e o selo deu `rc=0`. O `bwrap` local recusou a criação do namespace. A execução completa no `bwrap`, o hook instalado, o `main` publicado, o crontab do host e a execução em produção ficam [nao verificado]. `bin/tests/test_alarme_vigia_a_sessao.sh:63` `bin/tests/test_alarme_vigia_a_sessao.sh:98`
 
 ## 06/12 22:14 · sessao b6cd47236dd2 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
 
@@ -547,12 +567,4 @@ A c3 cura **os dois bloqueios exatos da c2** no hash `432c41ab20fa3e37de9f17274c
 
 **Pétrea.** Apliquei o juiz do wrapper aos caminhos e aos textos da base e da cópia. O selo e a fixture ficam fora da lista fechada. O diff da c3 e a simulação de merge da obra contêm só esses dois arquivos, fora de `crons.py`, `.claude/` e `.git*`. As 12 exclusões de `RELATO.md` no diff direto vêm dos commits do lado de `c7f51db7a`. Outros selos nomeiam `RELATO.md`, como `test_acorda.sh`. `app/docs/RELATO.md:724` em `c7f51db7a`. [codex_pergunta.sh:283](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/codex_pergunta.sh:283) [codex_pergunta.sh:297](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/codex_pergunta.sh:297) [codex_pergunta.sh:347](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/codex_pergunta.sh:347) [test_acorda.sh:279](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_acorda.sh:279)
 
-## 06/12 21:37 · sessao 4e670b426792 · - · - · origem=Ronald (tmux)
-
-A proteção de B3 já relê o lote sob a trava da Empresa. As portas unitária e de vínculo não pedem essa releitura, e a unitária usa a instância antiga também no teto do dia corrente. [app/ponto/services/cartorio.py:1048, app/ponto/services/cartorio.py:1061, app/ponto/services/cartorio.py:2361, app/ponto/services/cartorio.py:2380, app/escala/regua_defesa.py:690]
-
-O harness existente permite reproduzir o defeito com ata entregue, cópia antiga, spy da entrega e trilha de escrita. A execução em memória da suíte de lote antes do novo RED deu 5 verdes. [app/ponto/tests/test_atela_pergunta_sem_par_lote.py:66, app/ponto/tests/test_e4b_c5_sem_banco.py:1234]
-
-O `post_save` do chamado pode entrar no unitário com a trava do Colaborador já adquirida. A ordem da trava precisa ser considerada ao ampliar a releitura protegida. Concorrência com PostgreSQL [nao verificado]. [app/chamados/models.py:294, app/chamados/signals.py:222, app/folha/export.py:599]
-
-_11105 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11106 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
