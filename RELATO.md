@@ -1,4 +1,4 @@
-PAREI: codex-LIMITE ORACULO-E6-43-DEFEITOS INTERVALO-PRE-ASSINALADO-CONTRATO ATELA-PERGUNTA-PROPRIA-SEM-PAR DIA-DA-BATIDA-JUIZ-UNICO | espera Codex (LIMITE ate 10/12 04:27; RETOMADA no PROXIMO.md de cada obra, aval FINALIZA-O-QUE-DER-0712-1540)
+PAREI: codex-LIMITE ORACULO-E6-43-DEFEITOS PAR-PELO-TURNO INTERVALO-PRE-ASSINALADO-CONTRATO ATELA-PERGUNTA-PROPRIA-SEM-PAR DIA-DA-BATIDA-JUIZ-UNICO | espera Codex (LIMITE ate 10/12 04:27; RETOMADA no PROXIMO.md de cada obra, aval FINALIZA-O-QUE-DER-0712-1540)
 
 PAREI: censo-AVAL-CONFERIDO-NO-CENSO-0712-1345 | espera Codex -- RESPONDIDA por construtor_o4 opus (15:48; censo_c1 13:49 rc=0)
 
@@ -1135,6 +1135,7 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c11/r.rc (15:16 rc=0) -- vermelho bloqueia 7: BOB pela L-032 = 106 trab/101 fora/0 HE (teste congela 166), oraculo noturno prorrogado 480x390, duracao com 2 leitores de cadastro, 8 pontos O280 alterados, G03 perdeu o controle, commit/DIFF [nao verificado] -> construtor_c12 Codex (wt 092125, anexo o laudo; O280 por conta da regra ponto a ponto).
 - 15:23 colhido ORACULO-E6-43-DEFEITOS inteira_c15/r.rc (15:23 rc=1): Ran 19781 FAILED 2 = Fatia2RegistroTest (base) + core.tests.test_smoke_clique_ausencia_efeito atestado_como_falta, Chromium Fetch.fulfillRequest (classe FLAKE-SMOKE-CHROMIUM, 10 inteiras com a assinatura); o diff nao toca template/static/ausencia -> modulo isolado flake_c15 na mesma wt (precedente flake_c2).
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
+- 15:54 colhido PAR-PELO-TURNO inteira_c13/r.rc (15:50 rc=1): FAILED 9 de 19821 -- 8 fora da base (CatracaTurnoDoParTest x5, ContractNoBatidaDateTest.test_registro_por_sitio, C8cSemBanco.test_selo_turno_sem_derivacao_nova, EncerramentoChromiumTest) + Fatia2RegistroTest (base); cura e app/ = Codex construtor, LIMITE ate 10/12 04:27 -> PAR entra no PAREI codex-LIMITE; RETOMADA em logs/PAR-PELO-TURNO/PROXIMO.md
 - 15:50 PRE-APROVADO (b): topo -- PAREI censo-AVAL-CONFERIDO desce RESPONDIDA (obra em construtor_o4); PAREI codex-LIMITE nomeia as 4 obras que esperam o Codex (rc_sem_colher: ORACULO OCIOSA SEM-LINHA 15:48)
 - 15:48 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 verif_c3s/r.rc (15:46 rc=0): bloqueia 4 (ancora no proprio aval fere L-124 -- direcao do o3 foi erro da sessao; `!` tranca sem saida; ID obra+carimbo nao vincula; confere.rc sem escritor e le rc do lancador) -> construtor_o4 opus (bin/ petrea). DECIDIDO PELA LEI LEI-AKITA 7/8: escritor unico do confere.rc le o veredito do r.md | contestavel
 - 15:36 aval FINALIZA-O-QUE-DER-0712-1540 recebido; item (3) feito: RETOMADA no topo dos PROXIMO.md de ORACULO (c16), ATELA (c19), DIA (c16), INTERVALO (c12) para 10/12 04:27; (1) verif_c3s opus em voo; (2) inteiras PAR c13 e FOLHA c8 em voo
@@ -6097,6 +6098,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**07/12 15:55:19 disjuntor (NEGOU CHAVE)** -- agente a15c88c7b9db99ed7 -- Bash -- alvo sha1:d37513fd04 (748 car., na trilha privada)
 
 **07/12 15:30:00 disjuntor (NEGOU MODELO)** -- agente principal -- Agent verificador -- alvo sha1:58a1b6f861 (41 car., na trilha privada)
 
