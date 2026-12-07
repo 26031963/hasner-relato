@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 21:51** · publicado em **06/12/2026 21:52** (UTC-3)
+> Ultima resposta processada: **06/12/2026 21:55** · publicado em **06/12/2026 21:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 21:55 · sessao 21a903168ad5 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
+
+Implementei as cinco correções da c11. O [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:1) traz a LEI-AKITA e os resultados antes e depois. Os nove testes novos produziram 18 falhas de asserção nos blobs c10. Na c11, passaram 33 testes focados e 184 no recorte ampliado, sem banco. [Registro da execução](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:3) [nao verificado]
+
+**Mutantes executados em memória**
+
+- **B1.** Colapsar as ocorrências de `S07:00` na grade, copiar a primeira luz na lavra ou aceitar a pausa como saída voltou a quebrar a prova da ponta. [Testes B1](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/tests/test_atela_pergunta_sem_par.py:202) [nao verificado]
+- **B2.** Omitir a origem no nascimento, voltar a inferi-la pela FK ou descartá-la na projeção quebrou a emissão, a prova após `SET_NULL` simulado ou a rejunção. [Testes B2](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/tests/test_atela_pergunta_sem_par.py:513) [nao verificado]
+- **B3.** Omitir a releitura sob trava voltou a carimbar a ata entregue. Retirar o adiamento do signal ou inverter a ordem das travas na regeneração quebrou os testes de ordem. [Teste da ata entregue](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/tests/test_atela_pergunta_sem_par_lote.py:67) · [Teste da regeneração](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/tests/test_e4b_c5_sem_banco.py:1462) [nao verificado]
+- **B4.** Restaurar o inventário c10 escondeu `S16:00` e devolveu 1/1 no indicador. Restaurar a worklist c10 voltou a tratar a luz indefinida como dia completo. [Testes B4](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/tests/test_atela_pergunta_sem_par.py:403) [nao verificado]
+- **B5.** Exigir tipo nominal em toda leitura derrubou **419 para 359 minutos** e reteve o furo só de pausa. Remover a guarda do sem par lavrado liberou a ponta aberta. Na c11, só a pausa libera e a ponta aberta retém. O blob do motor permaneceu igual ao da base. [Testes B5](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/tests/test_atela_pergunta_sem_par.py:604) · [Registro do blob](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:13) [nao verificado]
+
+A migração atribui `nominal` às linhas anteriores e ficou sem execução. Origem histórica de perguntas sem par, ORM, concorrência PostgreSQL, tetos de consultas e efeitos em competências reais ficam [nao verificado]. A certificação cabe ao Code e ao opus. [Limites da verificação](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:19)
+
+## 06/12 21:53 · sessao e76fbcc7c7df · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
+
+Entreguei a c4 em [app/r.md](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/app/r.md:1). O selo exige a linha inteira de `render()`, com espaçamento literal. Qualquer RAW descomentado que mencione o alarme antigo gera `chamada antiga`. [Selo](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:45)
+
+Na cópia, o selo sem mutação e `bash -n` deram `rc=0`. Os oito mutantes anteriores mantiveram `rc=1`. Os cinco novos passaram de `rc=0` indevido na base para `rc=1` na c4. [Matriz](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/app/r.md:9) · [Saída completa](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/app/r.md:36)
+
+- Ao substituir a linha renderizada pela linha esperada antes da comparação, `! true &&` e `| cat` voltaram a `rc=0`. [Mutante da forma canônica](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/app/r.md:29)
+- Ao remover a marcação do RAW antigo, `source`, `eval` e `.` voltaram a `rc=0`. [Mutante da chamada antiga](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/app/r.md:30)
+
+O ambiente recusou `ptrace`. Auditoria por chamadas de sistema, produção e certificação pelo Code e pelo opus [nao verificado]. [Condições da execução](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/app/r.md:34)
 
 ## 06/12 21:51 · sessao d5bfb7365794 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
 
@@ -523,18 +548,4 @@ RESUMO: bloqueia 2 | proximo: cobrir a saída antes do alarme e a chamada antiga
 
 **5. A c2 está fora da pétrea.** Apliquei as regras do wrapper aos caminhos e aos textos da base e da cópia. O selo e a fixture ficam fora da lista fechada. `app/config/crons.py`, `.claude/` e `.git*` ficam fora da mudança. O diff direto contra `c7f51db7a` mostra também 12 exclusões no `RELATO.md`. Elas vêm de dois commits que ficaram no lado do main. A simulação de merge pela base comum trouxe apenas o selo e a fixture. `bin/codex_pergunta.sh:283`, `bin/codex_pergunta.sh:297`, `bin/codex_pergunta.sh:347`, `app/docs/RELATO.md:724` em `c7f51db7a`.
 
-## 06/12 21:22 · sessao d7af876009b9 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-Entreguei [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:1) com 12 testes candidatos, as asserções esperadas, os mutantes propostos e o censo dos leitores. Os casos incluem idempotência, soma do diário com o mensal e preservação integral da competência exportada. [test_folha_online_defasagem.py](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_folha_online_defasagem.py:37) [nao verificado]
-
-A cura segue pendente. As quatro tentativas pararam na importação de `django.core`, antes de `Ran N`. O Ruff estava ausente. A sintaxe passou em memória. RED, verde, mutantes e Ruff limpo seguem **[nao verificado]**. O próximo passo do rito é o Code executar os testes sobre a base em ambiente de ensaio autorizado. [Execução na cópia](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:36) [nao verificado]
-
-## 06/12 21:21 · sessao 44719c248d6e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-Deixei na cópia, sem commit, as correções dos cinco bloqueios e dos leitores cobrados pelo anexo. O [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:1) traz as asserções do RED no HEAD, os resultados após a cura, o censo de leitores e as baixas dos sítios de L4 e L9. [nao verificado]
-
-Os mutantes falharam pelas asserções esperadas. Eles retiraram a âncora ou a data confirmada do plantio, voltaram a consultar a competência só pelo instante ou mudaram a faixa do lote, encurtaram a reserva da grade, restauraram a leitura fraca na reconciliação, apagaram ou releram a PK da colisão e voltaram a usar o dia civil nos leitores corrigidos. [RED-CERTO](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:7)
-
-As suítes focadas passaram em memória, com `Ran 109 — OK` somando os nove módulos. Os vizinhos adicionais deram `Ran 117 — OK`. A descoberta de `api/tests` deu `Ran 107 — FAILED (errors=88)` por imports ausentes de Django e `freezegun`. O Ruff 0.17.4 passou nos 33 arquivos Python alterados. A versão pinada, a execução HTTP e ORM e os efeitos reais em folha e TXT ficam [nao verificado]. [Execuções na cópia](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:43) [nao verificado]
-
-_11095 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11097 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
