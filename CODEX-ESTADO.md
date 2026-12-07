@@ -1,7 +1,210 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 21:43** · publicado em **06/12/2026 21:46** (UTC-3)
+> Ultima resposta processada: **06/12/2026 21:51** · publicado em **06/12/2026 21:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 21:51 · sessao d5bfb7365794 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
+
+RESUMO: achado | proximo: c12 em chamados/ (750) | onde: app/docs/RELATO.md:719
+
+## P0 · PIRAMIDE-DOS-JUIZES · recorte c11
+
+**Fechei as 434 pendências do recorte.** Sobre a base c10 publicada, o acumulado passa a **844 a, 327 b, 1.607 c e 1.566 sem classe**. Os três SHA-256 bateram. A conferência encontrou uma divergência na tabela por arquivo da c8, detalhada abaixo. As 434 decisões desta volta foram verificadas contra o manifesto nominal da c5. `app/docs/RELATO.md:719`, `app/docs/RELATO.md:748`, `app/core/medida_turno_do_par.py:231`, `app/escala/alimentacao.py:373`, `app/core/busca.py:42`
+
+O texto desta resposta é o `r.md`, entregue em modo somente leitura. A identidade Git da cópia com o hash informado fica [nao verificado].
+
+### Reprodução da base
+
+Executei o predicado e os manifestos da seção 5 da c4 e da extensão da c5 em memória, com `python3 -B -` por stdin. Usei `ARVORES` para o identificador raspado `[nome]`. A execução confirmou **796 Python e 4.344 chaves únicas** `(arquivo, linha, coluna AST, símbolo qualificado)`. `p0_c5.md:15`, `p0_c5.md:17`, `app/core/medida_turno_do_par.py:231`, `app/core/juizes.py:190`
+
+| TSV | SHA-256 calculado, igual ao publicado | [nao verificado]
+|---|---|
+| Contagem por arquivo | `2a4c04e97253d2c0647d0518907872b5155ed7e3b50fb574a0a6a964c1d478a9` · `p0_c5.md:15` |
+| Nominal c4 | `2138622ace2222370b81619a998b740020bba4536332e604b8b93d7df2016d00` · `p0_c5.md:15` |
+| Nominal c5 | `c481e567265f05adebc725dded06d89759ffe6eaa7bbac9c6be91284630250f3` · `p0_c5.md:15` |
+
+**Divergência histórica.** A soma das 135 linhas de `ponto/` no anexo c8 dá **386 a, 8 b, 291 c e 89 pendentes**, total **774**. O manifesto c5 dá **767** pendentes nesse módulo. O delta publicado e usado no acumulado c8 é **390 a, 8 b e 280 c**, que, com os 89 pendentes, soma **767**. Em `folha/`, as 14 linhas do anexo fecham **11 a, 12 b e 9 c**, e cada total por arquivo bate com o manifesto. `p0_c5.md:23`, `p0_c5.md:24`, `app/docs/RELATO.md:684`, `app/docs/RELATO.md:719`
+
+| Arquivo com diferença em `ponto/` | Total na linha do anexo c8 | Pendentes no nominal c5 |
+|---|---:|---:|
+| `app/ponto/services/efeito_ausencia.py:28` | 2 | 1 |
+| `app/ponto/services/entrada_sincronizada.py:19` | 2 | 1 |
+| `app/ponto/services/gestao_he.py:69` | 5 | 3 |
+| `app/ponto/services/passivo_s84.py:50` | 2 | 3 |
+| `app/ponto/services/pautas_dos_deslogados.py:31` | 4 | 3 |
+| `app/ponto/services/vigia_de_hora.py:34` | 4 | 3 |
+| `app/ponto/utils.py:9` | 7 | 5 |
+
+Apliquei os **deltas agregados publicados** da c8 à c5 reproduzida. Para a c10, conferi as **89 coordenadas distintas** da tabela c8 contra o pendente c5 e confirmei que são exatamente as 89 decisões `19 a / 66 b / 4 c` do anexo c10. Assim, o **acumulado publicado** da c10 se recompõe por aritmética e pelas chaves dos 89. A distribuição nominal integral `a/b/c` da c8, diante da divergência acima, fica [nao verificado]. `p0_c5.md:23`, `p0_c5.md:24`, `app/docs/RELATO.md:719`, `app/docs/RELATO.md:748`, `app/ponto/calculador/periodo.py:370`, `app/ponto/views.py:1795`
+
+### Acumulado e prova de cobertura
+
+| Recorte | a | b | c | Sem classe | Total | Âncora |
+|---|---:|---:|---:|---:|---:|---|
+| c5 reproduzida | 319 | 59 | 1.167 | 2.799 | 4.344 | `app/docs/RELATO.md:684` |
+| c8 com os deltas publicados | 720 | 79 | 1.456 | 2.089 | 4.344 | `app/docs/RELATO.md:719` |
+| c10 com as 89 decisões conferidas | 739 | 145 | 1.460 | 2.000 | 4.344 | `app/docs/RELATO.md:748` |
+| Delta `escala/` | +68 | +139 | +51 | −258 | 0 | `p0_c5.md:25`, manifesto abaixo |
+| Delta `core/` | +37 | +43 | +96 | −176 | 0 | `p0_c5.md:27`, manifesto abaixo |
+| **Acumulado desta volta** | **844** | **327** | **1.607** | **1.566** | **4.344** | `app/docs/RELATO.md:748`, manifesto abaixo |
+
+O conjunto das decisões é igual ao dos pendentes nominais em `escala/` e `core/`, com uma decisão por chave em **35 + 33 arquivos**. `68 + 139 + 51 = 258`, `37 + 43 + 96 = 176` e `105 + 182 + 147 = 434`. A partição acumulada fecha **`844 + 327 + 1.607 + 1.566 = 4.344`**. `p0_c5.md:25`, `p0_c5.md:27`, `app/core/medida_turno_do_par.py:231`, `app/docs/RELATO.md:748`
+
+| Módulo | Saldo | Fonte |
+|---|---:|---|
+| `chamados/` | **750** | `p0_c5.md:26`, `app/docs/RELATO.md:748` |
+| `api/` | 148 | `p0_c5.md:29` |
+| `colaboradores/` | 228 | `p0_c5.md:30` |
+| `comunicados/` | 20 | `p0_c5.md:31` |
+| `config/` | 22 | `p0_c5.md:32` |
+| `ferias/` | 93 | `p0_c5.md:33` |
+| `holerite/` | 100 | `p0_c5.md:34` |
+| `inteligencia/` | 23 | `p0_c5.md:35` |
+| `pautas/` | 55 | `p0_c5.md:36` |
+| `relatorios/` | 113 | `p0_c5.md:37` |
+| `tenants/` | 7 | `p0_c5.md:38` |
+| `tools/` | 2 | `p0_c5.md:39` |
+| Direto em `app/` | 5 | `p0_c5.md:40` |
+| `escala/` | 0 | `p0_c5.md:25`, manifesto abaixo |
+| `core/` | 0 | `p0_c5.md:27`, manifesto abaixo |
+| `ponto/` | 0 | `app/docs/RELATO.md:748` |
+| `folha/` | 0 | `p0_c5.md:24`, `app/docs/RELATO.md:719` |
+| **Total** | **1.566** | `p0_c5.md:25` a `p0_c5.md:41`, `app/docs/RELATO.md:748` |
+
+### Manifesto das 434 decisões
+
+Usei `a` para faces e delegações de pergunta já inventariada, `b` para decisão própria com universo, resposta ou efeito distinto e `c` para carga, formato, instrumentação, consulta ou execução mecânica. Por exemplo, `feriado_vira_folga` ficou em `a` por ser insumo explícito do predicado F2, e `_num` ficou em `c` por aplicar a conversão e o padrão passado pelo chamador. A comparação com as linhas integrais de c1–c3 fica [nao verificado]. `app/docs/PROMPTS.md:3602`, `app/core/juizes.py:321`, `app/ponto/precedencia.py:369`, `app/escala/models.py:1384`, `app/core/views_config.py:275`
+
+As três colunas abaixo são as linhas de `a`, `b` e `c`, na ordem, sob o diretório indicado. `M/` abrevia `management/commands/` e `S/` abrevia `services/`. As linhas `b` também aparecem nas fichas, com **182 faces em 108 perguntas agrupadas**. `p0_c5.md:25`, `p0_c5.md:27`, `app/escala/alimentacao.py:373`, `app/core/busca.py:63`
+
+```text
+app/escala/                              a | b | c
+alimentacao.py                           -|373|-
+detector_proposta.py                     -|58,115,156|151
+folgas.py                                238,387,422,444,578|6,18,43,59,83,94,179,251,263,318,364,491,520,611,620,654,694,714,777|124,145
+M/ajustar_escalas_auto.py                -|31|-
+M/corrigir_vinculo_vigencia.py            -|45|-
+M/desfazer_corroboracao_regua.py          20|-|-
+M/fechar_avisos_regua_na_lista.py         -|24|-
+M/lavrar_foto_folgas.py                   90|59,101,144|-
+M/propostas_de_escala.py                  -|27|-
+models.py                                224,326,578,816,1146,1263,1384|233,243,262,281,347,667,707,806,905,1177,1252,1635|417,724,931
+orfa_classe.py                            19,53|-|48
+proposta_pdf.py                           27|-|-
+regua_defesa.py                          36,329,348,445,557|16,118,246,291,398,462,501,506,591,602,623,637,644,650,680,700,733|113,425
+S/agenda.py                              -|11|-
+S/cadastro_realidade.py                  205,354,611,813,1180,1245,1270|139,269,500,643,736,886,907,1234|185,247,329,830,931
+S/cadastro_tipo.py                       376|63,74,118,143,334,362|425
+S/escala_auto.py                         -|61,72,76,163|47,51
+S/escala_auto_executor.py                -|24,61,87,118,155|39,43,52
+S/escala_certa.py                        49|19|-
+S/fase_12x36.py                          113,245|27,54,117,151|-
+S/fase_na_tela.py                        40,216|28,50,98,125,168|-
+S/furos_diarios.py                       12,123,167|25,60,247|-
+S/impacto_troca.py                       16|22|-
+S/leitor_celula.py                       71|85|14,63,114,160
+S/meio_periodo.py                        44|-|60,67,120
+S/pausa.py                               52|29|20
+S/propositor.py                          106,264,597,617|121,136,145,162,200,211,235,246,280,288,308,382,656,668,693,705,730|158,285,378,638,723
+S/regua_na_lista.py                       -|-|22
+S/semana_do_posto.py                      59,90,168|126,182|51,82,219
+S/vinculos_inconsistentes.py              -|-|16
+servico_jornada.py                       69,97,495,558|220,513|117,167,263
+signals.py                               186|35,87,156|19
+utils.py                                 27,111,216,502,511,552,932,1044,1212,1696,2225|173,437,477,694,851,1258,1389,1441,1709,2234,2338,2464|257,954,1024,1131,1490
+views.py                                 259,471,479|159,379|14,144,319
+views_plano_folgas.py                     -|134,181|115
+
+app/core/                                a | b | c
+busca.py                                 -|63,93,116|42,48,59,86,152,159,172,180,190,207
+canal.py                                 -|19|33
+cell.py                                  -|-|7
+context_processors.py                    59,131|-|5,102,116,194
+credenciais.py                           -|126|84,100,150,196
+erros.py                                 -|-|33,58
+ia_acoes.py                              -|66|-
+intake.py                                -|191,219,280,315,327,359,389,411,451,475|213,348,365,376
+intake_conversa.py                       -|29|34,55,62,70,90
+live_cell.py                             -|-|18
+M/alarme_arvore.py                        -|-|27
+M/alarme_esteira.py                       -|-|26
+M/cron_quebrado.py                        -|-|21
+M/lavrar_badge_navbar.py                  -|-|23
+M/lavrar_placar_situacional.py            -|-|41,63
+M/replay_credenciais.py                   -|-|46
+M/semear_aplicacao_convencao.py           48|-|-
+media_protegida.py                       -|-|7
+middleware.py                            -|-|24,76,111,131,165,207,253,291
+models.py                                -|76|-
+placar_leitura.py                        -|-|28,37
+respostas.py                             51|-|38,73,115,173
+S/crons_quebrados.py                      -|-|24,51,57,76
+S/painel_op.py                           27,38,142,313|-|-
+signals.py                               29|-|15,47,73
+templatetags/hasner_filters.py            -|-|164,181
+utils.py                                 -|-|45,67
+validacao.py                             -|-|36,46,62
+views.py                                 42,118,277,339,476,625,753,1046,1077,1106,1123,1153,1264|-|79,89,447,532,537,564,593,690,903,932,958,972,1222
+views_config.py                          156,390|41,127,261|185,275
+views_ia.py                              154,172,598,680,721,766,801,846,936,957,983,1009|97,103,124,231,250,270,287,308,342,433,497,528,574,652,871|32,45,64,191,226,382,399,419
+views_quadro.py                          -|-|13
+views_usuarios.py                        309|44,70,191,239,262,324,356|93,139,148,217
+```
+
+### Fichas das novas `b`
+
+Os caminhos começam em `app/`. Nas fichas `ES`, `S/` e `M/` partem de `escala/`. `J` é `core/juizes.py`. Na coluna **JUIZES?**, `—` indica ausência de entrada própria pelo destino exato. A referência ao lado indica juiz ou pergunta vizinha. `NV` significa **[nao verificado]**. O tamanho conta sítios confirmados ou indica rotas, comandos e sinais quando esse é o despacho. As cadeias nas fichas com dinheiro **Sim** são os leitores confirmados no recorte estático. `app/core/juizes.py:190`, `app/core/management/commands/gerar_diagrama.py:475`, `app/core/management/commands/gerar_diagrama.py:555`, `app/docs/MAPA.md:79`
+
+#### Escala · modelos, grade e atos
+
+| ID | Pergunta | Família | Camada | Juiz atual | JUIZES? | Lê de quais camadas, pula? | Consumidores | Leitores paralelos | Dinheiro? | Tamanho |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ES01 | Quais dias previstos entram no motor do espelho? | Escala | C2 | `escala/alimentacao.py:373` | — · `J:192,1341` | C0–2, união das fatias com piso e exclusão de suprimidos `:400–411` | `ponto/services/espelho.py:1106,1152` → `ponto/motor_calculo_v2.py:2891,3771` | `ponto/services/fechamento.py:940,951` | Sim, conferência `ponto/services/espelho.py:1234` | 1 operacional e 3 no diff |
+| ES02 | Quando o cadastro declara pausa fixa ou suprime seus marcos? | Escala | C1 | `escala/models.py:233,243` | — · `J:223` | C0, par completo e supressão pelo modo duração `:236–250` | `escala/models.py:306,335,791`, `ponto/management/commands/gerar_celulas.py:111` | Rótulo `escala/models.py:554`, leituras `escala/utils.py:284,1485,1766,2185` | Sim, DNA e regeneração `S/cadastro_tipo.py:325,353` | 1 e ≥6 por face |
+| ES03 | Quais pares de pausa o template e o dia declaram? | Escala | C2 | `escala/models.py:262,281,1177` | — · `J:223` | C0/C1, par completo, override e prioridade do DNA `:275–279,304–308,1200–1219` | `escala/utils.py:271,736,1738,2432`, `ponto/services/cartorio.py:2105`, `ponto/juiz_batida.py:132` | Primeira pausa `escala/models.py:1174` → `ponto/turnos.py:777`; HTML `templates/escala/wizard_tipo_escala.html:104,105` | Sim, previsto líquido `escala/utils.py:2446–2461` | ≥8 sítios |
+| ES04 | Quais combinações de hierarquia, ciclo e base são válidas? | Escala | C2 | `escala/models.py:347` | — · `J:226,230` | C0/C1, coerência entre base, cruzamento e pai `:358–384` | `escala/models.py:798` → `S/cadastro_tipo.py:309,325,353` | Seleção do motor `ponto/motor_calculo_v2.py:3928` | Sim, guarda de alteração do template | 1 despacho `full_clean`, 1 entrada wizard |
+| ES05 | Qual mapa de horários por dia da semana pode ser gravado? | Escala | C1 | `escala/models.py:667` | — · `J:223` | C0, chave de 0 a 6, entrada/saída, par de intervalo e piso `:674–705` | `escala/models.py:351,798`, `S/cadastro_tipo.py:309,325,353` | Formulário `templates/escala/wizard_tipo_escala.html:20,481` | Sim, guarda da escrita com regeneração | 1 chamada e 1 HTML |
+| ES06 | Quando a falta da lista de dias invalida o ciclo semanal? | Escala | C1 | `escala/models.py:707` | — · `J:192` | C0, ciclo semanal exige dias `:712` | `escala/models.py:350,798` → `S/cadastro_tipo.py:309,325,353` | Fallback de leitura `escala/models.py:816`, campo `templates/escala/wizard_tipo_escala.html:21` | Sim, guarda da escrita | 1 chamada e 1 HTML |
+| ES07 | De qual nível se herda o valor efetivo de um campo? | Escala | C1 | `escala/models.py:806` | — | C0, vazio, zero ou `None` sobem ao pai `:811–814` | Autorreferência `escala/models.py:814` | NV | NV | 1 autorreferência, externo NV |
+| ES08 | Com que flag de trabalho em feriado nasce o vínculo? | Feriado | C1 | `escala/models.py:905` | — · `J:196,322` | C0/C1, cargo administrativo, posto explícito e padrão comercial `:919–928` | `colaboradores/services/vinculo.py:298`, `colaboradores/services/feriado_do_posto.py:203`, `colaboradores/management/commands/sincronizar_feriado_admin.py:62` | Leitura do dia `escala/models.py:1380` | Sim, regime da rubrica `ponto/calculador/regras.py:430` | 3/3 diretos |
+| ES09 | Quando a folga 6×1 está indefinida no mês? | Folga | C1 | `escala/models.py:1252` | — · `J:192,212` | C0, 6×1 sem folga fixa nem foto `:1257–1261` | `escala/folgas.py:248,257`, `ponto/supra_juiz.py:214`, `ponto/management/commands/detectar_ausencias.py:145,188,659,750`, `chamados/services/limbo_folgas.py:200,322` | Diagnóstico `escala/regua_defesa.py:145,176` | Sim, julgamento/relavra e retenção `ponto/portas/celula.py:396`, `folha/export.py:1424` | ≥9 sítios |
+| ES10 | Qual veredito vence entre os códigos da célula? | Célula | C2 | `escala/models.py:1635` | — · `J:207` | C1/C2, precedência de vocabulário, vazio concorde `:1637–1643` | `ponto/portas/celula.py:1147`, `ponto/services/cartorio.py:1384` | Veredito explícito no ramo `ponto/portas/celula.py:1147` | Sim, lavra → retenção `ponto/portas/celula.py:1258`, `folha/export.py:1424` | 2/2 |
+| ES11 | Quando turno noturno completo afasta furo no dia civil? | Turno | C2 | `escala/servico_jornada.py:220` | — · `J:200,216,226,251` | C0/C1, previsão cruzada, fechamento e dia inicial ou seguinte `:236–260` | `escala/servico_jornada.py:364,566` → `ponto/services/triagem_batida.py:669,741–748` | `api/views.py:389`, `api/views_core.py:373` | Sim, indireto pelo crivo da disputa e retenção `chamados/services/disputa_emissao.py:288,820`, `chamados/signals.py:228`, `folha/export.py:1424` | 1/1 direto |
+| ES12 | Que procedência o saldo E/S e a escala dão à disputa? | Chamado | C2 | `escala/servico_jornada.py:513` | — · `J:192,216` | C0/C1, saldo do tipo gravado e fallback trabalho/folga/ambiguidade `:531–555` | Ensaio `M/hub_smoke.py:130` | Furo `escala/servico_jornada.py:280` | Uso financeiro NV | 0 nominal produtivo localizado |
+| ES13 | Quando uma entrada é abertura no diagnóstico de fantasma? | Turno | C2 | `escala/utils.py:173` | — · `J:219,223` | C0/C1, compara distância circular à entrada e volta `:179–204` | `ponto/management/commands/reconciliar_fantasmas.py:108,205` | A decisão de fechar usa núcleo e catálogo `:245–258` | Não no diagnóstico localizado | 1/1 |
+| ES14 | Quando os papéis de turno são explícitos ou inferidos? | Turno | C2 | `escala/utils.py:437,477,1709` | — · `J:216,222,224` | C0–2, fechamento único ou sequência E/S alternada na janela `:445–474,484–499,1714–1717` | `escala/utils.py:615,617,632,1823` → `ponto/services/cartorio.py:1275,1283` | Alinhamento posicional `escala/utils.py:647–655` | Sim, grade → retenção `folha/export.py:1424` | ≥3 sítios diretos |
+| ES15 | Quais marcas repetidas saem antes do alinhamento? | Batida | C2 | `escala/utils.py:694,1441` | — · `J:222` | C0/C1, última aceita do mesmo tipo e distância <10 min `:709–717,1445–1451` | `escala/utils.py:1095,1453,1602` → `ponto/services/cartorio.py:1275` | Dedup na gravação com outra janela `ponto/services/triagem_batida.py:664` | Sim, insumo da retenção `folha/export.py:1424` | 1 e 2 sítios |
+| ES16 | Que marcos e status a grade publica para o isento? | Isenção | C2 | `escala/utils.py:851` | — · NT1, `J:207,223` | C1/C2, neutraliza falta/pontualidade e exige trabalho com célula conhecida para isenção de dia `:884–929` | `escala/utils.py:949`, `S/leitor_celula.py:299`, `ponto/status_dia.py:182`, `ponto/services/espelho.py:865` | Isenção direta do TXT `folha/export.py:435,1328`, HTML `templates/ponto/espelho.html:157,201,233` | Sim, grade avaliada no cartório e na retenção `ponto/services/cartorio.py:1275`, `folha/export.py:1424` | 2/2 diretos |
+| ES17 | Como ausência ou justificativa aprovada muda o protesto da grade? | Ausência | C2 | `escala/utils.py:1258` | — · `J:194,198,264,276,279` | C0–2, falta preserva folga, parcial dispensa marcos internos, justificada pode limpar furo `:1294–1371` | `escala/utils.py:839,1087,1976` → `ponto/services/cartorio.py:1336,1346` | Recomposição da ata `S/leitor_celula.py:512` | Sim, insumos de retenção `folha/export.py:1424` | 3/1 diretos |
+| ES18 | Que linha da grade recebe turno e ocorrências? | Escala | C2 | `escala/utils.py:1389` | — · `J:192,216,222,1341` | C0–2, vigência, consumo compartilhado e pré-busca do intermitente `:1425–1454,1592–1629,1719–1830` | `escala/utils.py:2228`, `ponto/management/commands/detectar_par_relampago.py:89`, `ponto/services/cartorio.py:1275` | Via anterior `escala/utils.py:1044` | Sim, lavra/retém `folha/export.py:1424` | 2/2 diretos, mais despacho |
+| ES19 | Quando uma troca ou reaproveitamento invalida a âncora antiga? | Escala | C2 | `escala/utils.py:2234` | — · NE2, `J:1341` | C0/C1, preserva explícita e invalida anterior incoerente `:2244–2264` | `colaboradores/services/vinculo.py:312,331,341,997–1005` | Teto futuro de NE2 `escala/models.py:949` | Sim, regenera grade e mensal `ponto/portas/celula.py:553` | 1/1 direto |
+| ES20 | Quanto de pausa prevista o teto e a supressão recebem de volta? | HE | C2 | `escala/utils.py:2338` | — · `J:192,193,223` | C0–2, primeiro par válido `:2349–2368` | `ponto/motor_calculo_v2.py:1499`, `ponto/calculador/periodo.py:516`, `ponto/calculador/alimentacao.py:605`, `ponto/services/espelho.py:1194`, `folha/porta_export.py:600` | O previsto desconta também pausas adicionais válidas `escala/utils.py:2446–2461` | Sim, teto/conferência `ponto/calculador/regras.py:869`, `folha/porta_export.py:600` | 5/5 |
+| ES21 | Que janela recorta a grade viva para tela, PDF e folha? | Escala/folha | C3 | `escala/utils.p
+
+[truncado em 20000 de 57176 caracteres]
+
+## 06/12 21:49 · sessao bca632e297f4 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+Cura entregue na cópia. O agendamento consulta `competencia_entregue` sob as travas Empresa → Colaborador, antes da invalidação e da lavra. O RED c1, o escritor único e `GUARDA_COMPETENCIA` foram conferidos contra o HEAD. [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:3)
+
+**168 testes sem banco passaram.** Compilei 23 arquivos Python em memória. Seis mutantes falharam por asserção ao retirar o disparo do desfazer, do wizard, do cadastro ou da exclusão de feriado, a consulta à entrega ou a proteção herdada pela cascata. [Resultados](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:25) [nao verificado]
+
+Para regime, régua e aplicação, usei todas as competências já materializadas nas empresas candidatas, inclusive quando a aplicação é por praça. O relatório descreve esse recorte, os demais mutantes por sítio e os testes esperados para cada um. [Recorte e matriz](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:23) [nao verificado]
+
+A suíte Django e os mutantes de persistência seguem **[nao verificado]: sessão roda**. As labels estão na entrega para certificação pelo Code e verificação pelo Opus. [Labels](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:60) [nao verificado]
+
+## 06/12 21:47 · sessao f3c5e58cb4dc · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
+
+**Bloqueia 2.** O texto operacional da L-114 está pronto para o Opus, e a bateria Django parou antes da coleta por falta de `django.core`. Em memória, os nove testes focais deram dez falhas de assertiva na base `f80e61790`, contando as duas portas do motor. Com a correção, passaram os 55 testes dos três módulos focais. [Relato da obra](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:1)
+
+1. **L-032.** `565/0 → 505/60`. Grade e ata mostram 505 min. No vizinho de 450 min com 510 previstos, o mapa produz 60 min de abono e passa ao Fechamento e ao DiaPago. O mutante que procura só janelas pendentes volta a `565/0`. [Prova por leitor](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:7)
+2. **L-084.** Histórico e duas portas do motor dão 0 min, com separação `780 > 732`. Descartar o DNA no teto de duas pausas devolve 780 min nas portas do motor. [Prova do teto](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:21)
+3. **Corte do ato.** Espelho, dono e C9 usam os vínculos da mesma carga. A grade com `GRADE_POR_TURNO=False` usa as mesmas batidas. Os mutantes restauram as releituras avulsas ou a chamada da lista como função. [Provas do corte](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:27)
+4. **L-114.** A linha exata está no relato. A substituição passou em memória, e restaurar a descrição antiga reproduziu o RED. [Texto para o Opus](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:35) [nao verificado]
+5. **Lei 1.** A rodada `0/0` preserva o ponto `5/10` e sua data. O CSV vazio carimba a versão no cabeçalho. Aceitar a rodada vazia, gravar seu ponto ou omitir o carimbo derruba as respectivas assertivas. [Provas da série](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:46)
+6. **Dono propagado.** Pelo caminho do espelho, col922 deu `577 × 402`, **BATIDA**, origem 28/10. Col1010 deu `982 × 687`, **BATIDA**, origem 04/11. Omitir o sinal da origem, suprimir a propagação no juiz ou retirar a projeção do turno próprio derruba as provas correspondentes. [Provas dos dois casos](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:52)
+
+O relato registra o comando Django com os **594 rótulos** selecionados e o resultado `rc 1`. Certificação e impacto em produção [nao verificado]. [Comando e resultado](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:65)
 
 ## 06/12 21:43 · sessao 8c709ece7b66 · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -334,53 +537,4 @@ Os mutantes falharam pelas asserções esperadas. Eles retiraram a âncora ou a 
 
 As suítes focadas passaram em memória, com `Ran 109 — OK` somando os nove módulos. Os vizinhos adicionais deram `Ran 117 — OK`. A descoberta de `api/tests` deu `Ran 107 — FAILED (errors=88)` por imports ausentes de Django e `freezegun`. O Ruff 0.17.4 passou nos 33 arquivos Python alterados. A versão pinada, a execução HTTP e ORM e os efeitos reais em folha e TXT ficam [nao verificado]. [Execuções na cópia](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:43) [nao verificado]
 
-## 06/12 21:20 · sessao 822e4fa6c60a · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
-
-Deixei a cura dos cinco bloqueios na cópia, sem commit e com zero juízes novos. Os 24 testes ATELA passaram. O caso do lote antigo preservou a ata fotografada, com zero carimbadas e zero gravações de precedência. [REDs e resultados](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:6) [nao verificado]
-
-Os mutantes derrubaram as asserções esperadas ao restaurar a busca por hora e tipo, retirar a conferência de tipo ou a guarda de `ler_lampada`, omitir a releitura ou o veto à precedência, contar `acesa=None`, omitir o sem par dos leitores ou suprimir sua classificação na cobertura parcial. [Mutantes](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:20)
-
-A reexecução conjunta sem banco deu **56 OK**. A falta de Django e freezegun impediu a execução integral dos grupos de regressão. A concorrência em PostgreSQL e a origem nominal de perguntas antigas cujo destino foi apagado ficam [nao verificado]. [Testes e limites](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:32) [nao verificado]
-
-## 06/12 21:19 · sessao 1be4dd18887a · - · - · origem=Ronald (tmux)
-
-No recorte delegado, conferi 25 definições e propus 3 `a` e 22 `b`. As três `a` delegam a validação do sinal e do verbo antes de executar o ato. `app/ponto/services/par_relampago_na_lista.py:461`, `app/ponto/services/par_relampago_na_lista.py:482`, `app/ponto/services/par_relampago_na_lista.py:511`
-
-Enviei ao agente principal as decisões, as colunas da c2 e os leitores estáticos dos caminhos financeiros. O vigia e o degrau N5 chegam ao julgamento da célula, cujo veredito pode reter a pessoa na folha. A classificação da urgência, por sua vez, modifica somente a prioridade no trajeto examinado. `app/ponto/services/vigia_de_hora.py:179`, `app/ponto/services/vigia_de_hora.py:183`, `app/ponto/management/commands/processar_alertas_avancados.py:94`, `app/ponto/management/commands/processar_alertas_avancados.py:121`, `app/chamados/signals.py:200`, `app/chamados/signals.py:230`, `app/ponto/services/cartorio.py:2037`, `app/folha/export.py:1424`
-
-A novidade frente aos inventários integrais da c2 e c5, a cobertura dinâmica e os efeitos em produção ficam [nao verificado].
-
-## 06/12 21:19 · sessao 210758c65325 · ORACULO-E6-43-DEFEITOS · verificador · origem=Code
-
-RESUMO: bloqueia 6 | proximo: devolver c4 para corrigir os seis bloqueios e rodar a bateria Django pela regra | onde: app/ponto/turnos.py:735
-
-Conferi `f80e61790` e `6460d5a56` pelo Git. Em memória, com consultas e modelos substituídos, executei os 11 testes novos: 11 passaram na c4 e a base deu 13 falhas de assertiva, contando os subcasos. O RED do CSV foi pelo carimbo. A suíte Django, os 14 mutantes relatados, os 43 dias em produção e o impacto gravado ficam [nao verificado]. `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:445` · `app/core/tests/test_r1_termometro_uma_medicao.py:84`
-
-### Bloqueios e REDs
-
-| Item | Verificação |
-|---|---|
-| **1 · L-032, pausa mista** | A correção está na origem. Na base, os dois subcasos deram **570/0** e **540/0**. A c4 deu **510/60** e **510/30**. O teste de grade também mordeu **570 → 510**. O vizinho ainda falha: em 07:00–17:00, com janelas 10:00–11:00 e 13:00–14:00 e duas pausas reconhecidas, 10:00–10:15 e 10:25–10:45, a c4 dá **565 min, carimbo 0**. A primeira pausa remove a primeira janela. A segunda, também dentro da primeira janela, acaba consumindo a única janela restante. Mantida a pré-assinalação de 13:00–14:00, são **505 min, carimbo 60**. `app/docs/LEIS.md:80` · `app/ponto/turnos.py:712` · `app/ponto/turnos.py:735` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:445` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:451` |
-| **2 · L-084, teto da quarta** | O RED sem célula morde onde devia: o período do motor passou de **17:30–06:30 fechado (780 min)** na base para **17:30 aberto**, com **0 min** e separação **780 > 732** na c4. No vizinho com duas pausas e DNA congelado em **21:30–05:42** sobre template vivo **21:30–07:30**, reproduzi na própria c4 **0 min no histórico e 780 nas duas portas do motor**. A guarda de duas pausas descarta o mapa que essas portas entregam ao teto. A mesma autoridade recebe fatos diferentes. `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:472` · `app/ponto/turnos.py:2056` · `app/ponto/motor_calculo_v2.py:519` · `app/ponto/motor_calculo_v2.py:980` |
-| **L-099, órfãs posicionais · curado no caso da c3** | A origem publica as PKs consumidas. O leitor retira só essas PKs das sobras. O RED deu **BATIDA → ESTRUTURA** com os mesmos **555 min** e dia fechado. O controle E 07:00/S 17:00, mais S 17:05/S 18:00, continuou **BATIDA**, com **600 min** e entrada no alvo de pauta. `app/ponto/turnos.py:769` · `app/ponto/management/commands/e6_oraculo.py:264` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:521` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:324` |
-| **3 · Corte do ato** | A carga compartilhada resolve os dois REDs: a S retroativa de 11:59 deixa de produzir **299 min só no E6**. No C9, a base publicou **780/732 às 06:00** e leu duas vezes às 06:30. A c4 publica a partir de 06:30, com uma leitura de batidas. O ato ainda pode misturar cadastro: o dono relê `cadastro_do_dia_carregado`, o C9 relê o vínculo da linha e a autoridade do espelho volta a consultar vínculos. Um vínculo alterado entre essas leituras pode trocar o dono ou o vínculo exibido depois de o teto ter sido decidido. Reproduzi outro vizinho com `GRADE_POR_TURNO=False` e uma sobra: a grade chama `carga.turnos(colab)` sobre uma lista, dá `TypeError` e o E6 conta erro e pula o colaborador. `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:532` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:555` · `app/ponto/management/commands/e6_oraculo.py:191` · `app/ponto/services/teto_na_lista.py:78` · `app/ponto/services/espelho.py:1089` · `app/escala/utils.py:1125` · `app/ponto/turnos.py:1966` · `app/ponto/management/commands/e6_oraculo.py:363` |
-| **4 · L-114, contrato publicado** | O RED falha na base pela descrição antiga. Na c4, comando e placar usam a mesma descrição de termômetro. O leitor operacional em `config/crons.py` ainda anuncia calculadora independente de batida crua, sem motor, pareador ou célula. O RED cobre `Command.help`, placar e stdout. A cadência efetivamente cumprida fica [nao verificado]. `app/docs/LEIS.md:154` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:595` · `app/config/crons.py:1082` · `app/config/crons.py:1088` |
-| **5 · Lei 1, série R1** | O agregador filtra **versão e universo antes** de escolher, somar e comparar os pontos. O teste dá **5/8 e +25 pp** em `realizada-v2` e **99/100** em `batida-crua-v1`. O RED da base é a ausência dos carimbos. O placar carimba a foto antiga e a versão atual. O ESTADO usa a versão atual e exibe a foto antiga como arquivo. O CSV carimba cada linha, mas um CSV vazio traz apenas o nome da coluna. Reproduzi um defeito dentro da versão atual: uma rodada mais recente **0/0** derruba o ponto anterior **5/10** da mesma competência e pode renovar a data de todo o R1 no ESTADO. A publicação aceita rodada com zero comparados, e o teste novo exercita só o agregador. `app/core/placar_estrutural.py:51` · `app/core/placar_estrutural.py:156` · `app/core/tests/test_r1_termometro_uma_medicao.py:84` · `bin/gerar_estado.py:63` · `bin/gerar_estado.py:95` · `bin/gerar_estado.py:130` · `app/ponto/management/commands/e6_oraculo.py:475` · `app/ponto/management/commands/e6_oraculo.py:481` |
-| **6 · Caudas de col922 e col1010** | Os dois REDs trocam **ESTRUTURA → BATIDA** com o espelho fixado em **402,1** e **686,0**. Repeti as duas entradas pelo realizado real do espelho usando a mesma carga: ele dá **577** e **982**, iguais ao piso do E6. Os testes provam a reclassificação quando a diferença é fornecida. A ocorrência desse desvio no caminho real de produção fica [nao verificado]. No próprio col922, a origem **28/10** deu **ESTRUTURA** pela porta `dono`, com duas marcas atribuídas. A propagação deu **BATIDA** ao consultar o juiz com um grupo histórico ímpar que inclui duas marcas de **29/10**. O controle de vizinhos ímpares sem cauda passa, mas deixa escapar essa troca da entrada do juiz. `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:605` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:621` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:637` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:656` · `app/ponto/services/espelho.py:270` · `app/ponto/management/commands/e6_oraculo.py:188` · `app/ponto/management/commands/e6_oraculo.py:241` |
-
-**CSV civil e unidade.** E 07:00/S 23:01 já dava **duas civis** na base. O RED novo morde apenas `versao_r1`. O caso de **zero civis e 409 min atribuídos**, e o teste de piso/vão no mesmo minuto de relógio, passaram nas duas árvores. `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:319` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:410` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:581`
-
-### Leitores e dinheiro
-
-- **Grade, ata, Fechamento e DiaPago.** Além da grade, do relatório de vínculos e do vigia cobertos pelo teste, o cartório lavra o realizado e a folha lê a ata. No vizinho E 07:00/S 10:00/E 10:30/S 16:00, com a segunda pausa 13:00–14:00, reproduzi **510 → 450 min** na grade e no mapa de realizado, com **510 previstos**. Para uma linha de ausência com essa cobertura, o mapa de abono muda **0 → 60 min**. O fechamento soma esses mapas e os passa ao escritor de `DiaPago`. A L-032 manda descontar a segunda janela. O teste novo para na ata em memória. A defesa de régua lê `.longo`, calculado pelo vão bruto. `app/escala/utils.py:2179` · `app/ponto/services/cartorio.py:766` · `app/ponto/services/cartorio.py:1275` · `app/escala/services/leitor_celula.py:505` · `app/folha/export.py:329` · `app/ponto/services/dia_pago.py:429` · `app/ponto/services/fechamento.py:1305` · `app/ponto/services/fechamento.py:1436` · `app/docs/LEIS.md:80` · `app/escala/regua_defesa.py:366`
-- **Motor e TXT.** No caso 2, confirmei na entrada dos períodos pagos a perda do par fechado de **780 min**, exigida pelo teto **732** com apenas uma ponta fora da tolerância de L-084. A data de turno da saída muda **02/09 → 03/09**, com retenção civil de férias em **03/09**. O teste verifica o veto da sobra ao aberto e a data de férias, sem executar a lavra de rubricas. Fechamento, DiaPago e TXT têm caminho para receber a mudança. Valores de rubricas, centavos e bytes de TXT ficam [nao verificado]. `app/docs/LEIS.md:116` · `app/ponto/turnos.py:1500` · `app/ponto/motor_calculo_v2.py:557` · `app/ponto/services/fechamento.py:1219` · `app/ponto/services/fechamento.py:1245` · `app/ponto/services/fechamento.py:1425` · `app/folha/export.py:517` · `app/folha/export.py:527` · `app/folha/export.py:836` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:491`
-- **Outros leitores.** A atribuição por PK chega à API, ao julgamento de célula e ao lote. Admin, app e PDF também leem o espelho, mas o compartilhamento novo é opt-in. O teste da saída retroativa substitui `autoridade_do_periodo` e o leitor de sobras, deixando essas integrações fora da prova. Nos leitores do núcleo com `pares=`, o caminho continua o mesmo, inclusive a base de HE. `app/api/views.py:1435` · `app/ponto/services/veredito_celula.py:475` · `app/ponto/turnos.py:3371` · `app/ponto/views.py:162` · `app/api/views.py:1322` · `app/relatorios/pdf_espelho.py:273` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:205` · `app/ponto/calculador/periodo.py:350` · `app/ponto/calculador/alimentacao.py:518` · `app/ponto/management/commands/diff_calculador.py:413`
-- **Dono fora do R1.** Pautas, C9, C×R, censo 12×36, férias e C5/C11 recebem o novo filtro de órfãs. O ramo de propagação é chamado só pelo E6. Para o caso 6, esses leitores continuam pedindo o dono local. O escritor de pautas existente abre ou fecha pelo dono recebido. Efeito efetivo nas filas fica [nao verificado]. `app/ponto/management/commands/e6_oraculo.py:416` · `app/ponto/management/commands/pautas_discordantes.py:118` · `app/ponto/services/teto_na_lista.py:88` · `app/ponto/services/cxr_na_lista.py:103` · `app/ponto/management/commands/censo_fase_12x36.py:289` · `app/ferias/management/commands/listar_ferias_com_batida.py:57` · `app/escala/services/cadastro_realidade.py:242` · `app/escala/services/cadastro_realidade.py:597` · `app/ponto/services/pautas_dos_discordantes.py:196`
-
-### Guardas e LEI-AKITA
-
-O diff tem **zero hunks no motor**, inclusive na linha proibida `:2691`, e zero alterações diretas nas portas de fechamento, DiaPago e exportação. O novo escritor é de **JSON de medição** via `--serie`, com publicação por `os.replace`. Os `except Exception` de E6, C9 e ESTADO já existiam. O novo caminho de grade pode cair nessa captura do E6. Continuam as rotas alternativas por `pago_h` e pela consulta avulsa de PKs. Alteração de competência já exportada em produção fica [nao verificado]. `app/ponto/motor_calculo_v2.py:2691` · `app/ponto/services/fechamento.py:747` · `app/ponto/management/commands/e6_oraculo.py:264` · `app/ponto/management/commands/e6_oraculo.py:308` · `app/ponto/management/commands/e6_oraculo.py:353` · `app/ponto/management/commands/e6_oraculo.py:490` · `app/ponto/services/teto_na_lista.py:91` · `bin/gerar_estado.py:101`
-
-O corpo de `git log -1 f80e61790` declara `padrao=single source of truth` e `juizes novos=0`. O padrão aparece no realizado compartilhado e no filtro de versão único. **A declaração falha no dono propagado**: `_origem_do_excesso` introduz uma decisão de atribuição dentro do leitor R1, usando o agrupamento histórico e a coincidência de minutos para mover ESTRUTURA a BATIDA. O caso 6 demonstra dois donos para a origem conforme a entrada usada. O caso 2 demonstra dois resultados de teto conforme a porta. Ambos impedem o selo de fonte única. `CLAUDE.md:14` · `CLAUDE.md:58` · `app/docs/PLANO-PADROES.md:53` · `app/ponto/management/commands/e6_oraculo.py:208` · `app/ponto/management/commands/e6_oraculo.py:226` · `app/ponto/motor_calculo_v2.py:980`
-
-_11092 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11095 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
