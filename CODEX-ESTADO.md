@@ -1,7 +1,16 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 10:46** · publicado em **07/12/2026 10:49** (UTC-3)
+> Ultima resposta processada: **07/12/2026 10:53** · publicado em **07/12/2026 10:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 10:53 · sessao 2b9822d36251 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+Cura c6 entregue. O noturno lê a pausa carimbada no período e dá **360 min** no par 19h–07h com pausa de 01h–02h. Na escala por duração sem `CelulaDia`, a sonda confirmou **75 min descontados e zero indenizado** com `False`. Com `True`, confirmou 75 min indenizados sem pausa e 45 min após 30 min gozados. [Noturno](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/ponto/tests/test_noturno_desconta_intervalo.py:66) · [Intrajornada](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/ponto/tests/test_he_intra_dobrada.py:139)
+
+- **Mutantes do noturno.** Voltar a passar `intervalos` ao escritor em qualquer dos dois ramos faz aquele ramo voltar a 420 min. [12x36](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/ponto/motor_calculo_v2.py:3164) · [Comercial](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/ponto/motor_calculo_v2.py:3626)
+- **Mutantes da intrajornada.** Voltar ao cálculo de suprimido no DNA só com bordas restaura 60 min de indenização. Voltar a exigir célula para ler o modo por duração derruba o desconto de 75 para zero. [MotorBase](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/ponto/motor_calculo_v2.py:2136)
+
+Os RED, o censo de leitores e a linha `LEI-AKITA` estão no [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md). Suite Django, certificações do Code e do opus, DIFF 243/25 da competência 11 e reversão [nao verificado]. [nao verificado]
 
 ## 07/12 10:46 · sessao 9e48f9bfece2 · ORACULO-E6-43-DEFEITOS · leitura · origem=Code
 
@@ -2241,16 +2250,4 @@ São 31 dias inclusivos por par e 27.497 avaliações lógicas para 887 pares di
 
 O envelope inicia o shell `juliani` com código montado em leitura e credencial `leitor`. A preparação do próprio envelope escreve metadados de credencial, cria cópia temporária e grava trilha. Nenhum comando do envelope foi executado. [bin/sonda_leitura.sh:126] [bin/sonda_leitura.sh:140] [bin/sonda_leitura.sh:216] [bin/sonda_leitura.sh:235] [bin/sonda_leitura.sh:245]
 
-## 07/12 09:55 · sessao d9655031380a · - · - · origem=Ronald (tmux)
-
-A sonda pode reaproveitar `_carga_do_cadastro` e `InsumosDoDono.dono(data)` com `sem_motor=True` e `cxr=cxr_lavrado()(colab.pk, ini)`. `_nunca_bateu` usa essa montagem. A janela da sonda vem de `janela_competencia(colab.empresa, 11, 2026)`, com os dois limites inclusivos. `app/escala/services/cadastro_realidade.py:185-243`, `app/ponto/management/commands/e6_oraculo.py:128-195`, `app/folha/export.py:47-51,329-338`, `app/ponto/janelas.py:22-33,48-69`.
-
-O juiz devolve três donos. `InsumosDoDono` pode devolver `None` quando falta publicação de CxR e a resposta depende dela. `sem_divergencia` fica em zero porque a sonda consulta todos os dias, e o teste de divergência do E6 fica no comando que chama o juiz. A relação causal do rótulo diário com a rubrica mensal é [nao verificado]. `app/ponto/management/commands/e6_oraculo.py:98-110,182-195,331-378`, `app/ponto/services/cxr_na_lista.py:165-185`.
-
-As três fontes consultadas descrevem o dono diário e o destino das classes. A precedência entre dias para um par vem do pedido. `app/docs/LEIS.md:122`, `app/ponto/management/commands/e6_oraculo.py:98-110,425-439`, `app/core/placar_estrutural.py:116-145`.
-
-Cada janela de novembro tem 31 dias, totalizando 27.497 dias-par para os 887 pares informados [nao verificado em produção]. Pode-se julgar `31 × número de colaboradores distintos` e reutilizar a contagem para cada rubrica. Tempo de execução [nao verificado], com custo de batidas, histórico de turnos, leitura de fase e consultas condicionais de turno aberto. `app/ponto/janelas.py:22-33`, `app/ponto/management/commands/e6_oraculo.py:149-160,174-195,207-212`, `app/ponto/turnos.py:3122-3214`, `app/escala/services/fase_12x36.py:97-148`.
-
-O envelope executa `tenant_command shell --schema=juliani` com a aplicação montada somente para leitura. Sua preparação altera credencial e grants, grava a cópia temporária e apensa a trilha. Esses efeitos importam se o requisito de zero escrita se estender à futura execução do envelope. `bin/sonda_leitura.sh:115-143,153-164,191-193,216-217,235-250`.
-
-_11163 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11164 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
