@@ -1,7 +1,45 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 11:36** · publicado em **07/12/2026 11:35** (UTC-3)
+> Ultima resposta processada: **07/12/2026 11:39** · publicado em **07/12/2026 11:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 11:39 · sessao 990b354668f9 · PAR-PELO-TURNO · leitura · origem=Code
+
+RESUMO: bloqueia 5 | proximo: corrigir os cinco testes da obra antes do pouso | onde: app/relatorios/tests/test_pdf_sem_regra_propria.py:1
+
+`relatorios.tests.test_pdf_sem_regra_propria` (ERROR) | classe: OBRA | O diff introduziu UTF-8 na docstring sob `coding: ascii`, causando o erro no byte 6412, enquanto o módulo do main é ASCII e passa pela análise sintática. | onde: `app/relatorios/tests/test_pdf_sem_regra_propria.py:1`, `app/relatorios/tests/test_pdf_sem_regra_propria.py:128` | Declarar UTF-8 no próprio arquivo. O teste afirma a L-085, premissa do NOTURNO-A. A cura é só no teste, sem efeito sobre exportada ou HE do vão C9. `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:10`
+
+`DiaDaBatidaEstavelNaJanelaTest.test_serie_de_saidas_orfas_tem_um_dia_so` | classe: OBRA | Para `D=25/10`, o pad do main começa em 23/10 e o da obra começa em 21/10, incluindo exatamente as três marcas extras da fixture. | onde: `app/ponto/turnos.py:1859` (main e obra), `app/ponto/turnos.py:3209`, `app/ponto/tests/test_dia_das_batidas_estavel_na_janela.py:66` | Esperar os seis PKs em `[D,D]` e preservar a checagem do dia por PK entre janelas e entre leitura singular e lote. Essa é a regra do juiz único, premissa da L-085 e do NOTURNO-A. A contagem de três caracteriza o pad antigo. Cura só no teste, sem efeito sobre exportada ou HE do vão C9. `app/ponto/tests/test_dia_das_batidas_estavel_na_janela.py:51`
+
+`ContratoEsmerilTest.test_ruff_zero` | classe: OBRA | A fixture nova, ausente no main, captura `bs` do laço numa lambda e dispara B023. | onde: `app/ponto/tests/test_par_pelo_turno.py:148`, `app/ponto/tests/test_par_pelo_turno.py:151`, `app/core/tests/test_contract_esmeril.py:22` | Vincular `bs` ao construir o dublê em cada iteração. O teste vermelho cobra lint. O cenário corrigido cobra o dia único do par pela L-085. Cura só no teste, sem efeito sobre exportada ou HE do vão C9. `app/ponto/tests/test_par_pelo_turno.py:162`
+
+`EscopoDaCaudaTest.test_partido_e_partido_noturno_tem_o_corpo_do_main` (`MotorTurnoPartido`) | classe: OBRA | A exclusão de C9 das apurações diária, de feriado e semanal mudou o SHA-256 de `5bd1c976…` no main para `c54cd2d8…` na obra, enquanto o corpo de `MotorTurnoPartidoNoturno` conserva o hash esperado. | onde: `app/ponto/tests/test_ramo2b_c2u_escopo.py:72`, `app/ponto/motor_calculo_v2.py:3383`, `app/ponto/motor_calculo_v2.py:3463`, `app/ponto/motor_calculo_v2.py:3871` | Substituir o hash integral do Partido por verificações de comportamento nos dois partidos, com controles de HE regular e HE zero no vão C9, inclusive na soma e no lançamento semanal. O hash caracteriza o motor antigo. A cura cobre C9 no teste, sem efeito sobre exportada ou pagamento do vão. `app/ponto/tests/test_motor_he_c9.py:75`, `app/ponto/tests/test_motor_he_c9.py:125`
+
+`Fatia2RegistroTest.test_MORDE_a_fatia_2_segue_REGISTRADA_com_o_pedido_de_patch` | classe: BASE | O teste e o `RELATO.md` são idênticos no main e na obra, e `limite_decisao_rotulo` é o primeiro dos nomes exigidos que falta nos dois. | onde: `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:59`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254`, `app/docs/RELATO.md:952` | Repor o pedido de patch completo em um registro estável e fazer o selo ler esse registro diretamente. Liberado pelo VERMELHO-DE-BASE. `app/docs/RELATO.md:844`
+
+`JuizUnicoEventosTest.test_rf4_6_celulas_fornecidas_substituem_janela_declarada` | classe: OBRA | `fora=D-4` (21/10) ficava fora do pad do main e entra no da obra, então a célula fornecida `pk=2` substitui a gravada `pk=1` conforme o contrato. | onde: `app/ponto/tests/test_juiz_unico_eventos.py:727`, `app/ponto/turnos.py:1859`, `app/ponto/turnos.py:3188` | Mover `fora` para `D-5` e testar `D-4` como borda inclusiva, preservando a checagem da célula gravada fora do pad e da substituição dentro dele. A expectativa antiga caracteriza a borda da carga de atas. Cura só no teste, sem efeito sobre exportada ou HE do vão C9. `app/ponto/turnos.py:1867`
+
+As curas dos cinco bloqueios ficam nos testes. `motor_calculo_v2.py:2691` e `motor_calculo_v2.py:1935–1947` são intocáveis, assim como a guarda da exportada. O selo do alarme tem a exceção indicada no pedido e está fora das seis ocorrências do anexo. Seu resultado nesta execução é [nao verificado]. `app/ponto/services/fechamento.py:747`, `bin/tests/test_alarme_vigia_a_sessao.sh:30`
+
+O conteúdo de `r.md` está nesta resposta. A sessão é somente leitura e nenhum arquivo foi gravado. Resultado pós-cura e impacto em produção [nao verificado].
+
+## 07/12 11:37 · sessao 9a415d0bcc88 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
+
+A cura c9 está na cópia. O [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:1) traz o diff por item, o censo de `mi` e a lista de esperados revistos.
+
+- **Motor:** as portas juiz e períodos voltaram a dar **780 min** no caso com `intervalo2`. O pareamento e o alcance das 26 h seguem a base `eff4a728f`. [Teste do motor](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:335) · [Fecho em fluxo](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/ponto/turnos.py:1497)
+- **Oráculo:** o E6 mede pelas batidas apuráveis e pelo cadastro. A mudança de método gerou a versão `batida-cadastro-v3`. O texto protegido do cron ainda descreve a medição anterior. [Leitura do E6](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/ponto/management/commands/e6_oraculo.py:145) · [Versão do R1](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/core/placar_estrutural.py:45) · [Cron](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/config/crons.py:1083)
+- **RED e mutantes:** reintroduzir a tupla aninhada derrubou as duas portas para **0 min**. Trocar o piso pelo realizado do juiz disparou a guarda do teste. Apagar a pré-assinalação com `pre_assinaladas = []` elevou o piso de **500 para 560 min** e fez o teste da janela perder o acordo em **540 min**. [Evidência dos REDs](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:23) [nao verificado]
+
+Passaram **91 testes com dependências Django substituídas em memória**, **43 testes da catraca AST** e o selo de host do R1. A suíte Django nativa ficou bloqueada por imports ausentes. Sombra, DIFF por rubrica e reversão de folha ficam **[nao verificado]**. [Execução e pendências](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:31) [nao verificado]
+
+## 07/12 11:37 · sessao 359ce5b84830 · - · - · origem=Ronald (tmux)
+
+A guarda de c12 adia toda lavra sob uma trava de Colaborador quando falta a trava da Empresa. Os selos de c12 exigem esse adiamento no caso sem prova disponível e no caso da ata sem-par entregue. A lavra ordinária pode voltar a ser síncrona sob C, reservando E para a fronteira sem-par, que já consulta a competência entregue. `ponto/services/cartorio.py:1427`, `:1594`, `:2370` · `ponto/tests/test_cartorio_adiamento.py:53` · `ponto/tests/test_atela_pergunta_sem_par_lote.py:67`
+
+Os pontos que podem preparar E antes de C são edição e troca de plantão, aprovação de justificativa, nascimento avulso de pergunta e transições de chamado. A preparação deve ocorrer na primeira trava da transação. A matrícula usa como trava a maior matrícula global e pode registrar C de outra empresa. Isso impede resolver todos os casos antecipando E somente nas portas de chamados. `ponto/portas/celula.py:701`, `:805` · `ponto/services/justificativa.py:110`, `:129` · `chamados/models.py:294`, `:3347`, `:3379` · `chamados/reconciliador.py:569` · `colaboradores/models.py:427`
+
+A trava genérica de C deve continuar independente de E. Os selos exigem C sozinho e rejeitam E tomada depois de C, inclusive em lotes com duas empresas. A cobertura dos casos com banco permanece [nao verificado]. `chamados/tests/test_e4c_f5_c4_red.py:1148`, `:1161`, `:1181`
 
 ## 07/12 11:36 · sessao 7b2922bf73a2 · - · - · origem=Ronald (tmux)
 
@@ -2088,406 +2126,4 @@ RESUMO: achado 1 | proximo: Code rodar o recorte e os mutantes na pista | onde: 
 
 O vermelho de base segue com `SELO-LE-O-RELATO-ROTACIONADO`. Sintaxe, `git diff --check` e checks em memória passaram. O recorte Django, o aceite RED-CERTO, o opus e o DIFF da rubrica 243 na sombra ficam **[nao verificado]**. O commit ficou pendente porque o Git da worktree grava metadados fora das raízes autorizadas. [app/r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:9) [nao verificado]
 
-## 07/12 10:14 · sessao ff0bdcb0b199 · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: bloqueia 2 | proximo: Code rodar a suíte com Django e registrar o commit | onde: app/ponto/turnos.py:1866
-
-O commit `2e3ccd605` levou a chamada ao pareador para dentro do carregador. A cura devolve a chamada direta a `turnos_do_colab`. O carregador entrega os dados, e a casca e `CargaDaJanela.turnos` usam o mesmo corpo puro. [turnos.py:1866](/home/ronald/wt-codex-par-pelo-turno-222914/app/ponto/turnos.py:1866) · [turnos.py:3138](/home/ronald/wt-codex-par-pelo-turno-222914/app/ponto/turnos.py:3138)
-
-**RED-CERTO.** Na base, o selo falhou na asserção da chamada direta. Com a cura, passaram os cinco testes estruturais executados com `unittest.TestCase` em memória. O mutante substitui a chamada da casca por `return []` e faz o selo falhar na mesma asserção. [Selo:187](/home/ronald/wt-codex-par-pelo-turno-222914/app/ponto/tests/test_selo_motor_nao_pareia_pelo_tipo_gravado.py:187) · [Comando reproduzível](/home/ronald/wt-codex-par-pelo-turno-222914/app/r.md:22) [nao verificado]
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest \
-  ponto.tests.test_selo_motor_nao_pareia_pelo_tipo_gravado \
-  ponto.tests.test_gestao_he_c9 \
-  ponto.tests.test_motor_he_c9 \
-  ponto.tests.test_par_pelo_turno
-```
-
-O comando terminou com quatro erros de importação do Django. O selo completo e os testes da obra ficam [nao verificado]. O commit ficou pendente pela proibição de `git commit` no brief. A mensagem com `OBRA` e `LEI-AKITA` está no relatório. [Resultado da execução](/home/ronald/wt-codex-par-pelo-turno-222914/app/r.md:10) · [Mensagem de commit](/home/ronald/wt-codex-par-pelo-turno-222914/app/r.md:74) [nao verificado]
-
-## 07/12 10:14 · sessao a54880a2451d · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-Corrigi o teste do desfazer. Ele agora chama `retratar_humano.desfazer`, a mesma porta da view, e verifica que o mensal passa de `0` a `1` antes dos callbacks. A porta já pede a relavra no ato ao escritor único. O c3 confirma a invalidação da jornada de 23/10, a lavra de 10/2026 e a preservação de 11/2026, marcada como entregue no cenário. [views.py:3481](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/views.py:3481) · [retratar_humano.py:204](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/services/retratar_humano.py:204) · [teste da publicação:246](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:246) · [c3:69](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_folha_online_defasagem_c3_sem_banco.py:69) [nao verificado]
-
-**RED e mutantes em memória**
-
-- O teste antigo chamava `anotar` sem `relavrar_no_ato` e falhava com `0 != 1`. No teste corrigido, forçar `desfez_retratacao = False` ou adiar a relavra para `on_commit` devolveu o mesmo `0 != 1`. [r.md:5](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:5) · [r.md:11](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:11) [nao verificado]
-- No c3, usar só a data da saída eliminou a consulta de outubro. Antecipar a jornada em um dia produziu `22/10` onde o teste esperava `23/10`. Desativar o veto da competência entregue produziu uma segunda invalidação, em `24/10`. [r.md:12](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:12) · [r.md:13](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:13) [nao verificado]
-
-**Validação local:** 20 testes sem banco passaram. O recorte ampliado de 66 casos teve um erro de importação de `django.db`, reproduzido isoladamente. O vermelho de base da fatia 2 segue com `SELO-LE-O-RELATO-ROTACIONADO`. [r.md:17](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:17) · [r.md:18](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:18) [nao verificado]
-
-A pista fica com a sessão. Certificação do Code e verificação do opus [nao verificado]. O commit ficou pendente porque os metadados Git da worktree ficam fora das raízes autorizadas para escrita. [r.md:19](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:19) [nao verificado]
-
-## 07/12 10:13 · sessao b11b6d10d35e · ORACULO-E6-43-DEFEITOS · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: recuperar na VM a normalizacao de nome e o mapa de empresas do gerador do TSV | onde: app/docs/RELATO.md:912
-
-A rubrica **25 / 0025** é `adicional_noturno`. O export lê `FechamentoMensal.horas_noturnas`, em horas, e `_rubricas_map` dá precedência ao cadastro ativo da empresa sobre o global. A sonda confere código e tipo em cada empresa. O corte 21 produz **21/10/2026 a 20/11/2026**, inclusive. O corte efetivo e o mapa das três empresas serão conferidos pela sonda na VM. `app/folha/export.py:34`, `app/folha/export.py:442`, `app/folha/export.py:461`, `app/folha/export.py:1100`, `app/ponto/models.py:416`, `app/ponto/janelas.py:22`, `app/ponto/janelas.py:48` [nao verificado]
-
-### Régua da sonda
-
-- **Batidas e dia.** O universo é a união de colaboradores com `CelulaDia`, batida apurável na janela civil ou fechamento da competência, sem filtro de situação ou de status do fechamento. O pareador lê o histórico de batidas apuráveis e atribui a madrugada ao `data_turno`. A sonda usa a borda posicional da L-115 quando o juiz a reconhece. Ela usa os instantes das batidas e conserva o trecho trabalhado após a saída prevista, conforme a emenda da L-097. A classificação desse trecho como HE fica fora da medição. `app/ponto/turnos.py:2997`, `app/ponto/turnos.py:3122`, `app/ponto/turnos.py:3200`, `app/docs/LEIS.md:115`, `app/docs/LEIS.md:117`, `app/docs/LEIS.md:119`, `app/docs/LEIS.md:153`, `app/docs/CORTES.md:645`
-- **Pausa.** L-032 retira o intervalo cadastrado da jornada. A pausa efetiva reconhecida pelo pareador usa seus próprios instantes, inclusive quando deslocada dentro do envelope. A pausa fixa sem par reconhecido usa a janela declarada do dia, limitada ao trecho de trabalho. A sonda desconta a interseção da pausa com a mesma janela noturna da jornada, inclusive na prorrogação. As pausas fixas do previsto vêm do DNA da célula, inclusive o segundo par. `app/docs/LEIS.md:80`, `app/ponto/turnos.py:485`, `app/ponto/turnos.py:690`, `app/ponto/turnos.py:1234`, `app/escala/models.py:1177`, `app/docs/BACKLOG.md:2851`, `app/docs/PROMPTS.md:1759`
-- **Janela, redução e prorrogação.** A janela-base é 22h–05h. A hora legal é de 52min30s, salvo o afastamento cadastrado da redução no 12x36. Para CLT declarada, a prorrogação fica desligada no 12x36 e ligada na jornada comum. Em CCT vale o flag do sindicato vigente, resolvido por empresa e praça do vínculo do dia. A aplicação da praça vence a geral e o empate é lacuna de cadastro. A sonda consulta essa régua no dia do turno. Usa como evidência de continuidade o trabalho na madrugada e a cauda da mesma jornada fechada, preservando a continuidade através de pausa reconhecida. O percentual do adicional não entra na conversão da referência em horas. `app/docs/LEIS.md:83`, `app/docs/LEIS.md:84`, `app/core/models.py:34`, `app/core/models.py:72`, `app/core/models.py:119`, `app/core/regua_cct.py:153`, `app/core/regua_cct.py:231`, `app/core/regua_cct.py:297`, `app/core/regua_cct.py:352`, `app/docs/PROMPTS.md:1937`, `app/folha/export.py:34`, `app/folha/export.py:461`
-- **Escala e gravado.** O previsto diário usa `CelulaDia.trabalha`, `EC.marcos_do_dia` e `EC.pausas_do_dia`, respeitando a virada. O fechamento guarda o total mensal. A leitura diária vem de `DiaPago`, `tipo=dia`, `versao=motor`, via `rubricas_do_dia()['noturnas']`. A ausência de linha diária fica como `null`. A sonda mostra o resíduo entre o mensal e a soma das linhas diárias disponíveis, sem atribuí-lo a um dia. `app/escala/models.py:1109`, `app/escala/models.py:1177`, `app/escala/models.py:1692`, `app/escala/servico_jornada.py:69`, `app/ponto/models.py:314`, `app/ponto/models.py:401`, `app/ponto/services/dia_pago.py:583`, `app/ponto/services/dia_pago.py:947`
-- **Diferenças.** `dif_a` é referência pelas batidas menos horas do fechamento. `dif_b` é referência pela escala menos referência do TSV. As duas convertem a soma mensal para horas centesimais no fim. `dias_dif_a` conta diferenças diárias observadas, inclusive quando se cancelam no mês. Uma diferença mensal com dias desconhecidos ou resíduo precisa dessa evidência antes de ser atribuída a defeito com data. `dif_b=0` mostra coincidência com a escala no recorte, sem verificar o procedimento do DP. `app/folha/export.py:34`, `app/ponto/services/fechamento.py:1187`, `app/ponto/services/dia_pago.py:947`, `app/docs/RELATO.md:912` [nao verificado]
-
-lei: L-032 manda deduzir a duração cadastrada, mas não dá posição no relógio à pausa livre ou ao complemento de uma pausa curta. Se posições possíveis mudarem o total noturno, a sonda emite `ERRO LeiPendente` e deixa o lado indeterminado. Também pede revisão se a posição puder mudar a própria incidência da prorrogação. `app/docs/LEIS.md:80`, `app/ponto/turnos.py:690`, `app/ponto/juiz_batida.py:379`, `app/docs/PROMPTS.md:1759`
-
-lei: L-032 não define janela, redução ou prorrogação. A janela-base vem da regra escrita e o cadastro expõe a prorrogação, sem campos de início e fim em `Sindicato`. O código cadastral só representa o afastamento da redução no 12x36, embora o registro da cláusula 10 do SINEEPRES cite hora de 60 minutos. A sonda sinaliza a combinação identificada como SINEEPRES/SINDEPRESTEM fora do 12x36, com noturno positivo, em vez de adjudicar a referência. A identificação e a configuração efetivas na VM estão [nao verificado]. `app/docs/LEIS.md:80`, `app/docs/LEIS.md:83`, `app/docs/LEIS.md:84`, `app/core/models.py:34`, `app/core/regua_cct.py:153`, `app/docs/PROMPTS.md:1293`
-
-### Uso pela sessão
-
-O anexo `base_sonda_contraste5.py` fornecido não contém a função de normalização nem o casamento do TSV. A cópia confirma o contrato de SHA-256 do nome completo, sem `cod_colab`. Na VM, a sessão deve antepor ao bloco a **função pura original** `normalizar_nome_gab(nome)` e o dicionário `EMPRESAS_TSV` com as chaves do produtor, no formato `{rotulo_tsv: empresa_id}`. Os aliases do exemplo não demonstram a correspondência com os IDs. O bloco reporta falta desse insumo sem apresentar `dif_b` ou contar falsos `sem_gabarito`. `app/docs/RELATO.md:912`, `app/docs/RELATO.md:918` [nao verificado]
-
-O wrapper da cópia monta `/app/logs` em `tmpfs` e passa apenas a sonda. Se o TSV não estiver visível no contêiner, a sessão pode antepor `GAB_TSV` com o **texto lido do arquivo na própria VM**, pelo mesmo mecanismo de injeção já registrado. A sonda aceita essa entrada ou abre `GAB` em leitura. Ela escreve as três `TABELA`, os `ERRO` e o `FIM`, nessa ordem, antes de `COLAB` e `DIA`. O bloco está entregue aqui em formato de `r.md`. A execução Django, os totais e os dados da VM estão [nao verificado]. `bin/sonda_leitura.sh:203`, `bin/sonda_leitura.sh:214`, `bin/sonda_leitura.sh:235`, `app/docs/RELATO.md:918`
-
-### Sonda
-
-```python
-import builtins
-import csv
-import inspect
-import io
-import json
-import re
-from collections import Counter, defaultdict
-from datetime import date, datetime, timedelta
-from decimal import Decimal
-from hashlib import sha256
-from unittest.mock import patch
-
-from django.utils import timezone
-
-from colaboradores.models import Colaborador, Empresa
-from core.regua_cct import regua_para
-from escala.alimentacao import celulas_do_periodo, vinculos_dos_dias
-from escala.models import CelulaDia
-from folha.export import _rubricas_map, janela_competencia
-from ponto import turnos
-from ponto.juiz_batida import intervalo_cadastrado
-from ponto.models import DiaPago, FechamentoMensal
-from ponto.services.dia_pago import rubricas_do_dia
-
-ANO, MES = 2026, 11
-INI, FIM = date(2026, 10, 21), date(2026, 11, 20)
-EMPRESAS = (2, 3, 4)
-GAB = "logs/INVENTARIO-PELA-REGRA/gabarito_c1/gabarito_hash.tsv"
-COLUNAS = ("empresa", "cod_colab", "nome_sha256", "cod_rubrica", "referencia")
-ZERO = Decimal(0)
-CENT = Decimal("0.01")
-PREC_DIA = Decimal("0.000001")
-MIN_DIA, NOITE_INI, NOITE_FIM = 1440, 22 * 60, 5 * 60
-
-ERROS = []
-DETALHES = []
-
-
-class Insumo(ValueError):
-    pass
-
-
-class LeiPendente(ValueError):
-    pass
-
-
-def registrar(exc, etapa, empresa=None, cid=None, dia=None):
-    partes = [f"etapa={etapa}"]
-    if empresa is not None:
-        partes.append(f"empresa={empresa}")
-    if cid is not None:
-        partes.append(f"colab_id={cid}")
-    if dia is not None:
-        partes.append(f"dia={dia}")
-    # Mensagens do ORM ou do parser podem incorporar dados individuais.
-    if isinstance(exc, (Insumo, LeiPendente, OSError)):
-        msg = str(exc) if not isinstance(exc, OSError) else "falha de leitura"
-        partes.append(msg.replace("\n", " ").replace("\r", " "))
-    ERROS.append((empresa, f"ERRO {type(exc).__name__} {' '.join(partes)}"))
-
-
-def geometria():
-    # Na cópia, os únicos dois imports locais desse cálculo buscam o
-    # limiar da L-084 (app/ponto/turnos.py:1447 e :1708).
-    # Executa em namespace privado a mesma geometria, com o limiar escrito
-    # em app/docs/LEIS.md:116. Não altera o módulo nem o arquivo.
-    fonte = inspect.getsource(turnos)
-    nome_modulo = "ponto." + "motor_calculo_v2"
-    importacao = f"from {nome_modulo} import {'Motor' + 'Base'} as _MB"
-    limite = "_MB.CADASTRO_NAO_DESCREVE_MIN"
-    if fonte.count(importacao) != 2 or fonte.count(limite) != 3:
-        raise Insumo("revisar dependencias da geometria desta copia")
-    fonte = fonte.replace(importacao, "pass").replace(limite, "180")
-    escopo = {"__name__": turnos.__name__, "__file__": turnos.__file__}
-    exec(compile(fonte, turnos.__file__, "exec"), escopo)
-    return escopo["turnos_do_colab"]
-
-
-def ler_gabarito():
-    normalizar = globals().get("normalizar_nome_gab")
-    empresas_tsv = globals().get("EMPRESAS_TSV")
-    if not callable(normalizar) or not isinstance(empresas_tsv, dict):
-        raise Insumo("faltam normalizador original e mapa de empresas do produtor TSV")
-    if not set(EMPRESAS).issubset(empresas_tsv.values()):
-        raise Insumo("mapa TSV sem todas as empresas do recorte")
-
-    texto_vm = globals().get("GAB_TSV")
-    entrada = (
-        open(GAB, "r", encoding="utf-8-sig", newline="")
-        if texto_vm is None
-        else io.StringIO(texto_vm.removeprefix("\ufeff"), newline="")
-    )
-    valores = defaultdict(list)
-    with entrada as arquivo:
-        leitor = csv.DictReader(arquivo, delimiter="\t", strict=True)
-        if tuple(leitor.fieldnames or ()) != COLUNAS:
-            raise Insumo("cabecalho TSV inesperado")
-        for row in leitor:
-            if None in row or any(value is None for value in row.values()):
-                raise Insumo(f"TSV linha={leitor.line_num} numero de campos invalido")
-            if row["cod_rubrica"].strip().lstrip("0") != "25":
-                continue
-            empresa = empresas_tsv.get(row["empresa"].strip())
-            if empresa is None:
-                raise Insumo(f"TSV linha={leitor.line_num} empresa sem mapa")
-            if empresa not in EMPRESAS:
-                continue
-            nome_hash = row["nome_sha256"].strip().lower()
-            ref = row["referencia"].strip()
-            if not re.fullmatch(r"[0-9a-f]{64}", nome_hash):
-                raise Insumo(f"TSV linha={leitor.line_num} hash invalido")
-            if not re.fullmatch(r"[0-9]+(?:,[0-9]{1,2})?", ref):
-                raise Insumo(f"TSV linha={leitor.line_num} referencia invalida")
-            valores[(empresa, nome_hash)].append(Decimal(ref.replace(",", ".")))
-    if not valores:
-        raise Insumo("TSV sem linhas da rubrica 25 no recorte")
-    return normalizar, valores
-
-
-def universo(empresa):
-    celulas = CelulaDia.objects.filter(
-        colaborador__empresa=empresa, data__range=(INI, FIM)
-    )
-    batidas = turnos.batidas_apuraveis(None).filter(
-        colaborador__empresa=empresa, timestamp__date__range=(INI, FIM)
-    )
-    mensais = dict(FechamentoMensal.objects.filter(
-        colaborador__empresa=empresa, ano=ANO, mes=MES
-    ).order_by().values_list("colaborador_id", "horas_noturnas"))
-    ids = set(mensais)
-    for qs in (celulas, batidas):
-        ids.update(qs.order_by().values_list("colaborador_id", flat=True).distinct())
-    return ids, mensais
-
-
-def minuto(ts):
-    if timezone.is_aware(ts):
-        ts = timezone.localtime(ts)
-    return ts.date().toordinal() * MIN_DIA + ts.hour * 60 + ts.minute
-
-
-def marca(dia, hora):
-    return minuto(datetime.combine(dia, hora))
-
-
-def trechos_previstos(colab, dia, cel, ec, celulas):
-    dna = (cel.dna or {}) if cel is not None else {}
-    tipo = ec.tipo_escala if ec is not None else None
-    if ec is not None:
-        hi, hf, _, _ = ec.marcos_do_dia(dia, celulas=celulas)
-        pausas = ec.pausas_do_dia(dia, celulas=celulas)
-    else:
-        marcos = dna.get("marcos") or {}
-        horas = {
-            chave: datetime.strptime(hora, "%H:%M").time()
-            for _, chave, hora in CelulaDia.marcos_presentes(marcos)
-        }
-        hi, hf = horas.get("hi"), horas.get("hf")
-        pausas = [(horas.get(a), horas.get(z)) for a, z in CelulaDia.PARES_PAUSA_DNA]
-
-    livre = dna.get("intervalo_livre")
-    if livre is None and tipo is not None:
-        livre = tipo.intervalo_modo == tipo.INTERVALO_DURACAO
-    if livre and tipo is None:
-        raise LeiPendente("pausa por duracao sem modelo do dia")
-    duracao = intervalo_cadastrado(tipo, dia=dia)[0] if livre else 0
-
-    bordas = None
-    if hi is not None and hf is not None:
-        a, z = marca(dia, hi), marca(dia, hf)
-        bordas = (a, z + MIN_DIA if z <= a else z)
-
-    fixas = []
-    for inicio, fim in pausas:
-        if inicio is None and fim is None:
-            continue
-        if inicio is None or fim is None or bordas is None:
-            raise LeiPendente("pausa fixa com marcos incompletos")
-        a, z = marca(dia, inicio), marca(dia, fim)
-        if a < bordas[0]:
-            a += MIN_DIA
-        while z < a:
-            z += MIN_DIA
-        if not (bordas[0] <= a < z <= bordas[1]):
-            raise LeiPendente("pausa fixa fora dos marcos do dia")
-        if fixas and a < fixas[-1][1]:
-            raise LeiPendente("pausas fixas fora de ordem ou sobrepostas")
-        fixas.append((a, z))
-    if bordas is None and cel is not None and cel.trabalha is True:
-        raise LeiPendente("celula de trabalho sem marcos de inicio e fim")
-    return bordas, fixas, duracao
-
-
-def batidas_do_dia(do_dia):
-    pos = turnos._borda_posicional(do_dia)
-    if pos is not None:
-        primeiro, ultimo, (a, z) = pos
-        return (
-            [(minuto(primeiro.entrada.timestamp), minuto(ultimo.timestamp))],
-            [(minuto(a), minuto(z))],
-        )
-    trechos, pausas = [], []
-    for turno in do_dia:
-        if turno.entrada is None or turno.saida is None or turno.aberto:
-            raise LeiPendente("turno sem ambas as bordas confirmadas")
-        a, z = minuto(turno.entrada.timestamp), minuto(turno.saida.timestamp)
-        if z < a:
-            raise LeiPendente("bordas do turno invertidas")
-        trechos.append((a, z))
-        pausas.extend((minuto(i), minuto(f)) for i, f in turnos.intervalos_do_turno(turno))
-    return trechos, sorted(set(pausas))
-
-
-def pausas_pelas_batidas(reais, fixas, duracao):
-    # L-032 e envelope do pareador em app/ponto/turnos.py:1234-1239.
-    faltam = max(0, duracao - sum(z - a for a, z in reais))
-    usadas = set()
-    janelas = list(reais)
-    for a, z in fixas:
-        candidatas = [
-            par for par in reais
-            if abs(par[0] - a) <= 90 and abs(par[1] - z) <= 90
-        ]
-        if len(candidatas) > 1 or any(par in usadas for par in candidatas):
-            raise LeiPendente("casamento ambiguo de pausa batida com pausa fixa")
-        if candidatas:
-            par = candidatas[0]
-            usadas.add(par)
-            faltam += max(0, (z - a) - (par[1] - par[0]))
-        elif reais and len(fixas) == 1:
-            raise LeiPendente("pausa batida e janela fixa sem correspondencia")
-        else:
-            janelas.append((a, z))
-    return janelas, faltam
-
-
-def minutos_noturnos(trechos, pausas, sem_posicao, prorrogacao):
-    # Minuto civil local (app/ponto/turnos.py:567 e :588).
-    # União evita contar a mesma marca ou janela duas vezes.
-    pausa = {m for a, z in pausas for m in range(a, z)}
-    trabalho, noite = set(), set()
-    for a, z in trechos:
-        parte = set(range(a, z)) - pausa
-        trabalho.update(parte)
-        noite.update(m for m in parte if m % MIN_DIA >= NOITE_INI or m % MIN_DIA < NOITE_FIM)
-        if not prorrogacao:
-            continue
-        for ordinal in range(a // MIN_DIA, z // MIN_DIA + 1):
-            virada = ordinal * MIN_DIA
-            cinco = virada + NOITE_FIM
-            if z <= cinco:
-                continue
-            madrugada = sum(m in parte for m in range(virada, cinco))
-            cauda = parte.intersection(range(cinco, z))
-            if madrugada and cauda:
-                if madrugada <= sem_posicao:
-                    raise LeiPendente("pausa sem posicao pode mudar a prorrogacao")
-                noite.update(cauda)
-
-    if sem_posicao > len(trabalho):
-        raise LeiPendente("duracao cadastrada excede o trecho disponivel")
-    # Menor e maior desconto noturno possíveis para a duração sem posição.
-    minimo = max(0, sem_posicao - len(trabalho - noite))
-    maximo = min(len(noite), sem_posicao)
-    if minimo != maximo:
-        raise LeiPendente("posicao da pausa cadastrada muda os minutos noturnos")
-    return len(noite) - minimo
-
-
-def minutos_legais(trechos, pausas, sem_posicao, regua, ciclo, cct_pendente):
-    relogio = minutos_noturnos(
-        trechos, pausas, sem_posicao, regua["prorrogacao_noturna_pos5h"]
-    )
-    if not relogio:
-        return ZERO
-    if cct_pendente:
-        raise LeiPendente("regime ou aplicacao CCT sem resolucao")
-    if not ciclo:
-        raise LeiPendente("ciclo do turno sem cadastro para resolver hora reduzida")
-    fonte = regua["fonte"].upper()
-    if ciclo != "12x36" and ("SINEEPRES" in fonte or "SINDEPRESTEM" in fonte):
-        raise LeiPendente("hora de 60 min da clausula sem campo para este ciclo")
-    if ciclo == "12x36" and regua["hora_reduzida_afastada_12x36"]:
-        return Decimal(relogio)
-    return Decimal(relogio) * 8 / 7
-
-
-def referencia(minutos):
-    # Mesma unidade e operação de arredondamento do TXT
-    # (app/folha/export.py:34-43), aplicada depois da soma mensal.
-    if minutos is None:
-        return None
-    return Decimal(round(float(minutos / 60) * 100)) / 100
-
-
-def total(valores):
-    return None if any(v is None for v in valores) else sum(valores, ZERO)
-
-
-def subtrair(a, b):
-    return None if a is None or b is None else a - b
-
-
-def json_detalhe(obj):
-    return json.dumps(obj, ensure_ascii=True, default=str, separators=(",", ":"))
-
-
-def sondar_colab(colab, mensal, calcular_turnos, rubrica_ok, ref_gab):
-    eid, cid = colab.empresa_id, colab.pk
-    celulas = celulas_do_periodo([cid], INI, FIM)
-    linhas = {linha.data: linha for linha in DiaPago.objects.filter(
-        colaborador_id=cid, ano=ANO, mes=MES, versao="motor",
-        tipo=DiaPago.TIPO_DIA, data__range=(INI, FIM),
-    )}
-    por_dia = defaultdict(list)
-    a_disponivel = calcular_turnos is not None
-    if a_disponivel:
-        try:
-            for turno in calcular_turnos(colab, INI, FIM):
-                por_dia[turno.data_turno].append(turno)
-        except Exception as exc:
-            registrar(exc, "parear", eid, cid)
-            a_disponivel = False
-
-    dias = sorted({d for _, d in celulas} | linhas.keys() | por_dia.keys())
-    chaves = [(cid, d) for d in (dias or [FIM])]
-    vinculos = vinculos_dos_dias(chaves)
-    valores_a, valores_b, dias_diff = [], [], []
-    cct_pendente = False
-    sem_linha_diaria = 0
-    regime = (colab.empresa.regime_trabalhista or "").strip()
-
-    for chave in chaves:
-        dia = chave[1]
-        cel, ec = celulas.get(chave), vinculos[chave]
-        ciclo = ((cel.dna or {}).get("tipo_ciclo") if cel is not None else None)
-        if ciclo is None and ec is not None:
-            ciclo = ec.tipo_escala.tipo_ciclo
-        try:
-            regua = regua_para(colab, dia, tipo_ciclo=ciclo)
-            cct_dia = regime != "clt" and regua["reg
-
-[truncado em 20000 de 29460 caracteres]
-
-_11172 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11175 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
