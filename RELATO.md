@@ -739,6 +739,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 21:19 PUXADA PAR-PELO-TURNO construtor_c5 -> vaga 4 (21:18; try1 = PRE_CHECK wt suja com o replay da c4, movido a construtor_c4/wt_evid)
 - 21:19 colhido PAR-PELO-TURNO construtor_c5/try1/r.rc (21:18 rc=2): PRE_CHECK, curado
 - 21:21 colhido ORACULO-E6-43-DEFEITOS verif_c4/r.rc (21:19 rc=0): bloqueia 6 (L-032 vizinho 505/60, L-084 duas portas, corte do ato, crons.py:1082 petrea, serie R1 0/0, dono propagado) -> construtor_c5 montado sobre f80e61790; try1 PORTAO (/health/ 0.35 s > p95 0.11 s), relanca na proxima acordada
+- 21:23 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR construtor_c10/r.rc (21:20 rc=0): 5 bloqueios curados, 24 testes ATELA verdes; commit 2ac203073 na wt -193658 -> verif_c10
+- 21:23 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_c4/r.rc (21:21 rc=0): 5 bloqueios + leitores; commit e7398af8a na wt -185631 -> verif_c4
+- 21:23 ORACULO construtor_c5 try2 PORTAO (/health lento); relanca na proxima acordada
+- 21:26 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c1/r.rc (21:22 rc=0): bloqueia 2 (12 REDs escritos, nao rodados: Codex sem Postgres; sem cura) -> sessao roda o RED na copia pela pista3 (red_c1, job 1206212559_697895d7); depois construtor_c2 cura na origem.
+- 21:26 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_c2/r.rc (21:23 rc=0): bloqueia 2 (`exit 0;` antes do alarme e `env bash -e` passam) -> construtor_c3 lancado 21:25 (slot 3, base 593960487).
+- 21:26 colhido ORACULO-E6-43-DEFEITOS construtor_c5/try2/r.rc (21:22 rc=2): PORTAO /health -> relancado 21:25 (slot 4).
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1

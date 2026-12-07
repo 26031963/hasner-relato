@@ -1,7 +1,133 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 21:20** · publicado em **06/12/2026 21:20** (UTC-3)
+> Ultima resposta processada: **06/12/2026 21:26** · publicado em **06/12/2026 21:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 21:26 · sessao af1ac34aaa58 · PAR-PELO-TURNO · construtor · origem=Code
+
+Entreguei a cura e o laudo em [app/r.md](/home/ronald/wt-codex-par-pelo-turno-191435/app/r.md:1). O diff do motor ficou restrito às linhas 1935–1947. [Motor](/home/ronald/wt-codex-par-pelo-turno-191435/app/ponto/motor_calculo_v2.py:1935)
+
+No replay em memória, a classe 19 ficou com **1.080 min trabalhados, 180 min noturnos, 300 min na Gestão e 0 HE automática**. Os três subtestes falharam no HEAD e passaram com a cura. Os quatro casos do selo e o controle passaram, incluindo 20h–00h10 com **250 min trabalhados e 130 min noturnos**. [Resultados](/home/ronald/wt-codex-par-pelo-turno-191435/app/r.md:27)
+
+Os mutantes confirmaram o RED. **m1** restaurou a guarda e trouxe de volta as 5 h de HE e as listas vazias. **m2** devolveu a batida como fim da base e reintroduziu as 5 h de HE. **m3** publicou zero minutos e apagou as pendências. **m4** retirou a exceção do feriado e reduziu a dobra de 250 para 210 min. Todos saíram com `rc=1`. [Mutantes](/home/ronald/wt-codex-par-pelo-turno-191435/app/r.md:37)
+
+**Bloqueia 1.** A suíte Django segue [nao verificado]. A porta autorizada nesta cópia foi `suite.sh --seco`, e a tentativa local parou no import de `django.core`, `rc=1`. [Execução](/home/ronald/wt-codex-par-pelo-turno-191435/app/r.md:46) [nao verificado]
+
+## 06/12 21:25 · sessao 4f4b5b74bce3 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
+
+RESUMO: vermelho | proximo: c11 em escala, chamados e core | onde: app/docs/RELATO.md:717
+
+## P0 c10 · PIRAMIDE-DOS-JUIZES
+
+**Classifiquei as 89 coordenadas de `ponto/`: 19 a, 66 b e 4 c.** O acumulado fica em **739 a, 145 b, 1.460 c e 2.000 sem classe**. A conferência em memória encontrou uma definição AST por coordenada, 89 chaves distintas em 45 arquivos e uma decisão por chave. A conferência das 4.344 chaves nominais completas fica [nao verificado]. `app/docs/RELATO.md:670`, `app/docs/RELATO.md:717`, `app/ponto/calculador/periodo.py:370`, `app/ponto/views.py:1795`
+
+O conteúdo de `r.md` está nesta resposta, conforme a restrição de somente leitura. A identidade Git da cópia e os bytes do `r.md` da c9 ficam [nao verificado].
+
+### Reprodução da c8
+
+Somei novamente as linhas por arquivo do anexo. `ponto/` dá **390 a, 8 b, 280 c e 89 pendentes**. `folha/` dá **11 a, 12 b, 9 c e zero pendentes**. Aplicados ao saldo da c5, os deltas dão `319 + 390 + 11 = 720 a`, `59 + 8 + 12 = 79 b`, `1.167 + 280 + 9 = 1.456 c` e `2.799 − 678 − 32 = 2.089 sem classe`. `app/docs/RELATO.md:682`, `app/docs/RELATO.md:717`, `p0_c5.md:23`, `p0_c5.md:24` conforme o anexo
+
+| TSV | SHA-256 publicado pela c8 | Recálculo na cópia | [nao verificado]
+|---|---|---|
+| Contagem por arquivo | `2a4c04e97253d2c0647d0518907872b5155ed7e3b50fb574a0a6a964c1d478a9` | [nao verificado] |
+| Nominal c4 | `2138622ace2222370b81619a998b740020bba4536332e604b8b93d7df2016d00` | [nao verificado] |
+| Nominal c5 | `c481e567265f05adebc725dded06d89759ffe6eaa7bbac9c6be91284630250f3` | [nao verificado] |
+
+Os três valores vêm do anexo, que atribui os hashes a `p0_c5.md:15`. A seção 5 da c4, a extensão da c5 e os três TSVs de referência ficaram indisponíveis no material da c10. O relato da cópia registra a dependência da seção 5 e a falta dela na c6. `app/docs/RELATO.md:670`, `app/docs/RELATO.md:690`, `app/docs/RELATO.md:706`
+
+### Cobertura depois dos 89
+
+| Recorte | a | b | c | Sem classe | Total |
+|---|---:|---:|---:|---:|---:|
+| Acumulado c8, `app/docs/RELATO.md:717` | 720 | 79 | 1.456 | 2.089 | 4.344 |
+| Delta c10, coordenadas das tabelas abaixo | 19 | 66 | 4 | −89 | 0 |
+| **Acumulado c10** | **739** | **145** | **1.460** | **2.000** | **4.344** |
+
+**Prova de cobertura:** `19 + 66 + 4 = 89` e `739 + 145 + 1.460 + 2.000 = 4.344`. São **2.344 classificados**. Dos **2.000** ainda sem classe, restam para a c11 **258 em `escala/`**, **750 em `chamados/`** e **176 em `core/`**. Esses três somam **1.184**. O saldo dos demais módulos soma **816**. O saldo de `ponto/` é **0**. `app/docs/RELATO.md:670`, `app/docs/RELATO.md:717`, `p0_c5.md:25`, `p0_c5.md:26`, `p0_c5.md:27`, `p0_c5.md:41` conforme o anexo
+
+### Critério aplicado e decisões a/c [nao verificado]
+
+Adotei **a** para pergunta já ancorada ou função que encaminha a decisão existente, **b** para predicado, cálculo ou guarda de negócio que a função decide, e **c** para instrumentação ou mecânica de um ato cujo critério já vem decidido. A c8 fornece exemplos de **b** em cálculo, escrita, seleção e conferência. A redação integral das regras c5/c8 e a novidade de cada pergunta frente ao inventário integral c1–c5 ficam [nao verificado]. As camadas seguem o aval: C0 fato cru, C1 juiz de fato, C2 composição e C3 consumidor. `app/docs/PROMPTS.md:3602`, `app/docs/RELATO.md:670`, `app/docs/RELATO.md:682`, `app/ponto/models.py:1282`, `app/folha/porta_export.py:439`
+
+Nas tabelas, os caminhos começam em `app/`. `Cmd/` abrevia `ponto/management/commands/`.
+
+| Classe | Coordenadas c8 | Motivo e âncora |
+|---|---|---|
+| a | `ponto/calculador/regras.py:610` | Consulta a tabela de classes por identidade. `ponto/calculador/regras.py:595`, `ponto/calculador/regras.py:624` |
+| a | `ponto/portas/celula.py:115`, `ponto/portas/celula.py:463` | Agrupa pela competência do fato, consulta a guarda e encadeia julgamento e mensal. `ponto/portas/celula.py:125`, `ponto/portas/celula.py:129`, `ponto/portas/celula.py:514`, `ponto/portas/celula.py:553` |
+| a | `Cmd/curar_residuo_bug115.py:66`, `Cmd/desvio_o68b.py:142` | Despacha a classe apurada e reutiliza a restauração do mensal. `Cmd/curar_residuo_bug115.py:85`, `Cmd/curar_residuo_bug115.py:95`, `Cmd/desvio_o68b.py:159`, `Cmd/desvio_o68b.py:197` |
+| a | `Cmd/detectar_par_relampago.py:107`, `Cmd/detectar_par_relampago.py:130`, `Cmd/detectar_par_relampago.py:141` | Faces da pergunta registrada em `SEM_JUIZ` para o detector, com a decisão de par completo ancorada em `JUIZES`. `core/juizes.py:249`, `core/juizes.py:251`, `core/juizes.py:1241`, `Cmd/detectar_par_relampago.py:115`, `Cmd/detectar_par_relampago.py:132`, `Cmd/detectar_par_relampago.py:145` |
+| a | `Cmd/escalonar_chamados_supervisao.py:24` | Sítio F9 já nomeado para a janela comercial. `core/juizes.py:372`, `core/juizes.py:514` |
+| a | `Cmd/flip_automatico.py:21`, `Cmd/passivo_disputa_retro.py:67` | Encadeiam veredito, seleção e ato de serviços de domínio. `Cmd/flip_automatico.py:38`, `Cmd/flip_automatico.py:55`, `Cmd/passivo_disputa_retro.py:70`, `Cmd/passivo_disputa_retro.py:124` |
+| a | `Cmd/reconciliar_fantasmas.py:152`, `Cmd/reconciliar_vinculo.py:25` | Leem núcleo, catálogo, vínculo e premissa e passam pela porta de reconciliação. `Cmd/reconciliar_fantasmas.py:245`, `Cmd/reconciliar_fantasmas.py:284`, `Cmd/reconciliar_vinculo.py:42`, `Cmd/reconciliar_vinculo.py:67` |
+| a | `ponto/services/cartorio.py:989`, `ponto/services/cartorio.py:1203`, `ponto/services/declarar_dia.py:153` | Organizam passadas, alimentam classificadores ou despacham as escritas dos itens aceitos. `ponto/services/cartorio.py:1041`, `ponto/services/cartorio.py:1081`, `ponto/services/cartorio.py:1279`, `ponto/services/cartorio.py:2014`, `ponto/services/declarar_dia.py:160`, `ponto/services/declarar_dia.py:167`, `ponto/services/declarar_dia.py:215` |
+| a | `ponto/services/par_relampago_na_lista.py:461`, `ponto/services/par_relampago_na_lista.py:482`, `ponto/services/par_relampago_na_lista.py:511` | Os três atos reconsultam sinal e verbo e executam a trilha ou a restauração. `ponto/services/par_relampago_na_lista.py:467`, `ponto/services/par_relampago_na_lista.py:491`, `ponto/services/par_relampago_na_lista.py:517` |
+| c | `Cmd/aplicar_col900.py:141`, `Cmd/aplicar_janela_he_total.py:60`, `Cmd/curar_residuo_bug115.py:112`, `ponto/services/cluster_espurio.py:227` | Execução delimitada e foto/diff, aplicação de configuração, idempotência da cura e reparo do estoque fixado por contador, respectivamente. `Cmd/aplicar_col900.py:172`, `Cmd/aplicar_col900.py:188`, `Cmd/aplicar_janela_he_total.py:119`, `Cmd/aplicar_janela_he_total.py:145`, `Cmd/curar_residuo_bug115.py:121`, `ponto/services/cluster_espurio.py:250`, `ponto/services/cluster_espurio.py:264` |
+
+### Novas b e leitores com dinheiro
+
+`D` conta chamadas diretas confirmadas no recorte e `M` conta sítios confirmados por receptor ou ramo. Em **Tamanho**, `s/a` significa sítios/arquivos. `—` em **JUIZES?** indica chave própria não localizada na cópia. Uma chave citada é autoridade de uma entrada ou de uma pergunta vizinha. As linhas com dinheiro **Sim** incluem escrita, guarda ou conferência financeira, conforme indicado em cada linha. A cobertura é estática e parcial. A busca literal de campos selecionados alcançou **284 HTML em `app/templates` e 15 JS em `app/static`**, incluindo os trechos inline ancorados abaixo. Total dinâmico de leitores, invocações externas, ramos efetivamente tomados e efeito em produção ficam [nao verificado]. `app/docs/MAPA.md:75`, `app/docs/MAPA.md:78`, `app/docs/MAPA.md:79`, `app/docs/MAPA.md:80`
+
+| ID | Pergunta | Família | Camada | Juiz atual | JUIZES? | Lê de quais camadas, pula? | Consumidores | Leitores paralelos | Dinheiro? | Tamanho |
+|---|---|---|---:|---|---|---|---|---|---|---|
+| B01 | Como repartir a HE excedente entre 50% e 100%? | HE | 2 | `ponto/calculador/periodo.py:370` | — | C1/C2. Degrau de 120 min e piso zero. `ponto/calculador/periodo.py:169`, `ponto/calculador/periodo.py:377` | Releitura V3. `ponto/calculador/periodo.py:414` | A rubrica do oráculo faz a divisão em sua própria regra. `ponto/calculador/regras.py:903`, `ponto/calculador/regras.py:918` | Não no percurso operacional localizado para esta função. `ponto/tests/test_o280_bateria_da_lei.py:657` | D 1/1 |
+| B02 | Quanto do dia excede o previsto? | HE | 2 | `ponto/calculador/periodo.py:385` | — | C1/C2. Previsto mais o menor entre suprimido e declarado, tolerância diária e estado sem previsto. `ponto/calculador/periodo.py:406`, `ponto/calculador/periodo.py:412` | Releitura V3. `ponto/calculador/periodo.py:851` | Fórmula no oráculo. `ponto/calculador/regras.py:869` | Não no percurso operacional localizado para esta função. `ponto/tests/test_o280_bateria_da_lei.py:657` | D 1/1 local |
+| B03 | Quais rubricas o oráculo afirma para o dia e quais deixa sem entrada? | Rubricas | 2 | `ponto/calculador/regras.py:680` | F3 e juízes de turno como entradas. `core/juizes.py:225`, `core/juizes.py:322` | C1/C2. Base da HE e pausa, suficiência de insumos, dobra antes do excedente e faixas. `ponto/calculador/regras.py:719`, `ponto/calculador/regras.py:732`, `ponto/calculador/regras.py:869`, `ponto/calculador/regras.py:886` | `ponto/calculador/alimentacao.py:600` → `ponto/services/fechamento.py:1480`, `ponto/services/fechamento.py:1488`, `ponto/services/fechamento.py:1499`, `ponto/services/fechamento.py:1505` | Comparação por rubrica. `Cmd/diff_calculador.py:310`, `Cmd/diff_calculador.py:553` | Sim, lavra `DiaPago` versão oráculo. `ponto/services/fechamento.py:1505` | D 1/1 mais as duas entradas do cálculo citadas |
+| B04 | Qual posto vale para uma batida? | Batida | 1 | `ponto/models.py:101` | — | C0. Prefere posto efetivo, cai no cadastro. `ponto/models.py:103` | Geofence e posto no turno. `ponto/services/geofence.py:222`, `ponto/services/geofence.py:258` | — | Sem caminho financeiro confirmado [nao verificado]. | M 5/4, incluindo `ponto/views.py:3146`, `api/views.py:2347`, `api/views_core.py:921` |
+| B05 | Quando `save()` veda editar o mensal aprovado? | Folha | 3 | `ponto/models.py:495` | K4 responde a trava da competência. `core/juizes.py:341` | C0/C3. Compara o estado persistido com o proposto. `ponto/models.py:499`, `ponto/models.py:501` | Escrita, aprovação individual e reabertura. `ponto/services/fechamento.py:1369`, `ponto/services/fechamento.py:1606`, `ponto/services/fechamento.py:1620` | O escritor canônico pode atualizar campos calculados via queryset. `ponto/services/fechamento.py:1374`, `ponto/services/fechamento.py:1390` | Sim, guarda de escrita do mensal lido pelo TXT. `folha/export.py:437`, `folha/export.py:455` | M 3/1 no serviço |
+| B06 | Em que instante uma ordem está ativa? | Cobertura | 1 | `ponto/models.py:1157` | — | C0. Dois estados ativos e intervalo inclusivo. `ponto/models.py:1158`, `ponto/models.py:1160` | [nao verificado] | Consulta irmã com limites inclusivos. `ponto/models.py:1163`, `ponto/models.py:1168`, `ponto/models.py:1169` | Caminho da função [nao verificado]. | 0 na busca por chamada nominal |
+| B07 | Quando um par herda o dia anterior na apuração mensal? | Turno/folha | 2 | `ponto/motor_calculo_v2.py:2518` | Dia do turno. `core/juizes.py:216` | C0/C1/C2. Lê o dia do juiz e pode sobrescrevê-lo pela condição do vão de até 6 h, cobertura e virada. `ponto/motor_calculo_v2.py:2663`, `ponto/motor_calculo_v2.py:2667`, `ponto/motor_calculo_v2.py:2688`, `ponto/motor_calculo_v2.py:2691` | Mensal por fatia e espelho. `ponto/services/fechamento.py:413`, `ponto/services/fechamento.py:1188`, `ponto/services/espelho.py:1219` | Dois `super()` e o próprio juiz de turno. `ponto/motor_calculo_v2.py:3220`, `ponto/motor_calculo_v2.py:3608`, `core/juizes.py:216` | Sim, atribuição de períodos que alimentam as rubricas. `ponto/services/fechamento.py:1189`, `folha/export.py:455` | M 2/1 de `super()`, despacho por classe na interface |
+| B08 | Como o motor partido apura HE diária ou semanal? | HE | 2 | `ponto/motor_calculo_v2.py:3211` | F3 e turno. `core/juizes.py:216`, `core/juizes.py:322` | C1/C2. Reagrupa por dia de jornada, dobra antes do excedente e escolhe régua diária ou semanal. `ponto/motor_calculo_v2.py:3233`, `ponto/motor_calculo_v2.py:3383`, `ponto/motor_calculo_v2.py:3405`, `ponto/motor_calculo_v2.py:3439`, `ponto/motor_calculo_v2.py:3446` | Interface do mensal. `ponto/services/fechamento.py:413`, `ponto/services/fechamento.py:1189` | Motor comercial e conferência do espelho. `ponto/motor_calculo_v2.py:3706`, `ponto/services/esmeril_espelho.py:174`, `ponto/services/esmeril_espelho.py:185` | Sim, rubricas do mensal e TXT. `folha/export.py:437`, `folha/export.py:455` | M interface, classe selecionada em `ponto/motor_calculo_v2.py:3994` |
+| B09 | Como o comercial reparte a HE e calcula o banco semanal? | HE/banco | 2 | `ponto/motor_calculo_v2.py:3602` | F3 e previsto do vínculo. `core/juizes.py:192`, `core/juizes.py:322` | C1/C2. Dobra, tolerância, faixas e saldo semanal sem minutos já pagos. `ponto/motor_calculo_v2.py:3646`, `ponto/motor_calculo_v2.py:3706`, `ponto/motor_calculo_v2.py:3738`, `ponto/motor_calculo_v2.py:3749` | Mensal e lavra. `ponto/services/fechamento.py:413`, `ponto/services/fechamento.py:1189`, `ponto/services/fechamento.py:1495` | Partido e oráculo apuram faixas em outros sítios. `ponto/motor_calculo_v2.py:3439`, `ponto/calculador/regras.py:903` | Sim. `folha/export.py:437`, `folha/export.py:455` | M interface, classe selecionada em `ponto/motor_calculo_v2.py:3989`, `ponto/motor_calculo_v2.py:3994` |
+| B10 | Que motor a geometria e o ciclo selecionam? | Escala/folha | 2 | `ponto/motor_calculo_v2.py:3928` | F3, cruzamento e turno partido. `core/juizes.py:226`, `core/juizes.py:230`, `core/juizes.py:322` | C0/C1. Base, geometria e ciclo selecionam classe e dobra, com override explícito. `ponto/motor_calculo_v2.py:3949`, `ponto/motor_calculo_v2.py:3961`, `ponto/motor_calculo_v2.py:3995` | CCT → mensal e espelho. `core/regua_cct.py:457`, `core/regua_cct.py:479`, `ponto/services/fechamento.py:947`, `ponto/services/espelho.py:1148` | Seleção de período e vigia chamam a fábrica diretamente. `ponto/selecao_periodo.py:37`, `Cmd/vigiar_motor_autoridade.py:57` | Sim, a classe executa a apuração mensal. `ponto/services/fechamento.py:413`, `ponto/services/fechamento.py:1188` | D 4/3 nos sítios citados |
+| B11 | Quando uma regeneração de dia pode ser revertida? | Célula/folha | 3 | `ponto/portas/celula.py:874` | K9 fornece a guarda de entrega. `core/juizes.py:362` | C0/C2/C3. Origem gerada, DNA anterior, guarda de lavra e atualização condicionada à versão lida. `ponto/portas/celula.py:913`, `ponto/portas/celula.py:915`, `ponto/portas/celula.py:935` | `Cmd/aplicar_col900.py:188` → `ponto/portas/celula.py:964`, `ponto/portas/celula.py:553` | A ida e a edição dividem o mesmo despacho. `ponto/portas/celula.py:448`, `ponto/portas/celula.py:752` | Sim, restaura a base do dia e encaminha o mensal. `ponto/portas/celula.py:936`, `ponto/portas/celula.py:964` | D 1/1 |
+| B12 | Quem pode retificar e qual motivo é aceito? | Folha | 2 | `ponto/portas/regen_exportada.py:93` | K6 relacionado. `core/juizes.py:352` | C0/C1. Um colaborador, staff e motivo com ao menos dez caracteres após aparar. `ponto/portas/regen_exportada.py:96`, `ponto/portas/regen_exportada.py:102` | Guardas de reposição exata e regeneração. `ponto/portas/regen_exportada.py:131`, `ponto/portas/regen_exportada.py:207` | O escritor da reposição verifica a identidade da porta. `ponto/services/fechamento.py:1638` | Sim, guarda das duas escritas. `ponto/services/fechamento.py:1640`, `ponto/portas/regen_exportada.py:274` | D 2/1 |
+| B13 | Quais dias e vínculos entram na regeneração de exportada? | Folha | 3 | `ponto/portas/regen_exportada.py:186` | K6 e vínculo. `core/juizes.py:352`, `core/juizes.py:1341` | C0/C1/C3. Vínculo único, geradora órfã como fallback, ambiguidade explícita e escrita atômica. `ponto/portas/regen_exportada.py:242`, `ponto/portas/regen_exportada.py:246`, `ponto/portas/regen_exportada.py:250`, `ponto/portas/regen_exportada.py:264` | Passivo lê `mudou` e encaminha pauta. `chamados/services/passivo_validado.py:509`, `chamados/services/passivo_validado.py:513`, `chamados/services/passivo_validado.py:203` | Recalcula mensal e retrata lavra. `ponto/portas/regen_exportada.py:274`, `ponto/portas/regen_exportada.py:283` | Sim, mensal e `DiaPago`. `ponto/portas/regen_exportada.py:274`, `ponto/portas/regen_exportada.py:283` | D 1/1 |
+| B14 | Quando um dia é degenerado ou não avaliável? | Batida/grade | 2 | `ponto/propositor.py:34` | Cluster vizinho em `SEM_JUIZ`. `core/juizes.py:1239` | C1/C2. Disponibilidade de horas, cluster, órfãs, incoerência e delta. `ponto/propositor.py:52`, `ponto/propositor.py:57`, `ponto/propositor.py:67`, `ponto/propositor.py:71` | Seleção de propostas. `Cmd/propor_reorganizacao.py:71`, `Cmd/propor_reorganizacao.py:83` | — | Não no trajeto da proposta examinado. `Cmd/propor_reorganizacao.py:83` | D 1/1 |
+| B15 | Quando o deslocamento da régua sugere erro de cadastro? | Escala | 2 | `ponto/propositor.py:217` | — | C1/C2. Dias de trabalho com marcas casadas e mediana do delta. `ponto/propositor.py:226`, `ponto/propositor.py:233`, `ponto/propositor.py:237` | Proposta e diagnóstico. `Cmd/propor_reorganizacao.py:67`, `inteligencia/calculadores.py:334` | — | Não no diagnóstico examinado. `Cmd/propor_reorganizacao.py:83`, `inteligencia/calculadores.py:334` | D 2/2 |
+| B16 | Quando o plantio preenche um furo sem deslocar marcas existentes? | Batida | 2 | `ponto/propositor.py:254` | Marco do turno. `core/juizes.py:222` | C1/C2. Compara as atribuições, veta ambiguidade e exige que o slot novo fosse furo. `ponto/propositor.py:265`, `ponto/propositor.py:267`, `ponto/propositor.py:270`, `ponto/propositor.py:274` | Guarda em `chamados/services/materializacao.py:478`, prévia em `chamados/services/materializacao.py:958` e escrita em `chamados/services/materializacao.py:1533`, `chamados/services/materializacao.py:1630` | A prévia e o escritor consultam a mesma guarda com finalidades distintas. `chamados/services/materializacao.py:958`, `chamados/services/materializacao.py:1533` | Sim, autoriza passagem para registro e recálculo. `ponto/registro_batida.py:212`, `ponto/registro_batida.py:216` | D 1/1 direto, M 3/1 até a guarda, incluindo `chamados/services/materializacao.py:236` |
+| B17 | Quem fica fora da aplicação do corte B de setembro? | Folha | 2/3 | `Cmd/aplicar_09_corte_b.py:92`, `Cmd/aplicar_09_corte_b.py:174` | K1/K2 e K6. `core/juizes.py:338`, `core/juizes.py:352` | C0–C3. Escopo de campos, perda acima de 0,01 h com saída real, recorte por vínculo e restauração da pessoa toda. `Cmd/aplicar_09_corte_b.py:146`, `Cmd/aplicar_09_corte_b.py:263`, `Cmd/aplicar_09_corte_b.py:274`, `Cmd/aplicar_09_corte_b.py:286` | Auxiliar, escritor e relatório. `Cmd/aplicar_09_corte_b.py:277`, `Cmd/aplicar_09_corte_b.py:296`, `Cmd/aplicar_09_corte_b.py:332`, `ponto/services/fechamento.py:1695` | Restauração pelo mesmo tipo de foto. `Cmd/desvio_o68b.py:197` | Sim, pode restaurar o mensal lido na exportação. `folha/export.py:836` | D 1/1 do auxiliar, entrada CLI em `config/crons.py:1117` |
+| B18 | Que viradas de fase 12×36 entram na cura? | Escala/folha | 3 | `Cmd/censo_fase_12x36.py:339` | Vínculo. `core/juizes.py:192` | C0/C1/C2. Aplica segmentos por ordem, vigência, âncora e limite por pessoa. `Cmd/censo_fase_12x36.py:372`, `Cmd/censo_fase_12x36.py:402`, `Cmd/censo_fase_12x36.py:426` | `Cmd/censo_fase_12x36.py:268` → `colaboradores/services/vinculo.py:331`, `colaboradores/services/vinculo.py:341` | Regeneração chama o despacho comum. `ponto/portas/celula.py:448` | Sim, caminho condicional ao aplicar. `ponto/portas/celula.py:553` | D 1/1 |
+| B19 | Que classe determina o destino do chamado sem marco? | Chamado | 2 | `Cmd/curar_residuo_bug115.py:39` | C16/K2. `core/juizes.py:310`, `core/juizes.py:339` | C0/C1/C2. Dia, célula, ata e candidatas selecionam a classe. `Cmd/curar_residuo_bug115.py:41`, `Cmd/curar_residuo_bug115.py:57` | `Cmd/curar_residuo_bug115.py:85`, `
+
+[truncado em 20000 de 48806 caracteres]
+
+## 06/12 21:23 · sessao 422cfb7fc5a8 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: cobrir a saída antes do alarme e a chamada antiga via env, depois repetir os mutantes | onde: bin/tests/test_alarme_vigia_a_sessao.sh:77
+
+**1. Os casos exatos da c1 foram curados.** Reexecutei os três na c1 e na c2. A c1 deu `rc=0` nos três. A c2 deu `rc=1` com o diagnóstico esperado. `bin/tests/fixture_alarme_crons.py:25`, `bin/tests/test_alarme_vigia_a_sessao.sh:134`, `bin/tests/test_alarme_vigia_a_sessao.sh:174`.
+
+| Caso | Resultado na c2 |
+|---|---|
+| Horário `#*/20` | Vermelho por alarme ausente. O render preserva o `#` e o selo descarta a linha comentada. `app/config/crons.py:1934`, `bin/tests/test_alarme_vigia_a_sessao.sh:113` |
+| `false &&` antes do alarme | Vermelho por alarme ausente. O selo reconhece `false` e pula o ramo à direita de `&&`. `bin/tests/test_alarme_vigia_a_sessao.sh:87`, `bin/tests/test_alarme_vigia_a_sessao.sh:94`, `bin/tests/test_alarme_vigia_a_sessao.sh:100` |
+| `bash -e …/bin/alarme_sem_fatia.sh` | Vermelho por chamada antiga. O leitor passa por `-e` e identifica o caminho do script. `bin/tests/test_alarme_vigia_a_sessao.sh:44`, `bin/tests/test_alarme_vigia_a_sessao.sh:74`, `bin/tests/test_alarme_vigia_a_sessao.sh:136` |
+
+**2. Os três casos originais continuam vermelhos, com duas escapadas fora da matriz.** Remover a declaração ou deixá-la só em comentário Python deu `rc=1` por alarme ausente. Acrescentar `bash …/bin/alarme_sem_fatia.sh` deu `rc=1` por chamada antiga. A ausência do arquivo do alarme também tem uma guarda explícita. `bin/tests/fixture_alarme_crons.py:22`, `bin/tests/test_alarme_vigia_a_sessao.sh:12`, `bin/tests/test_alarme_vigia_a_sessao.sh:134`.
+
+1. **Alarme inalcançável passa verde.** Prefixei a única entrada da sessão com `exit 0;`. O selo deu `rc=0`, embora o Bash encerre antes de chegar ao alarme. O leitor volta a considerar ativo o trecho após `;`. Confirmei a execução do Bash com um marcador inofensivo. `bin/cron_run.sh:11`, `bin/tests/test_alarme_vigia_a_sessao.sh:84`, `bin/tests/test_alarme_vigia_a_sessao.sh:100`.
+2. **Chamada antiga via `env` passa verde.** Mantive a sessão e acrescentei `env bash -e …/bin/alarme_sem_fatia.sh`. O selo deu `rc=0`. O leitor registra `env` como comando e deixa de examinar o Bash que ele inicia. Confirmei a execução com um script inofensivo fornecido pela entrada padrão. `bin/cron_run.sh:11`, `bin/tests/test_alarme_vigia_a_sessao.sh:96`, `bin/tests/test_alarme_vigia_a_sessao.sh:108`, `bin/tests/test_alarme_vigia_a_sessao.sh:136`.
+
+**3. Verde local sem crontab real.** Com `crontab` substituído por uma função que retorna `125` e `TMPDIR` inexistente, a base deu `rc=1`, a c2 sem mutação deu `rc=0` e os seis mutantes deram `rc=1`. A c2 lê `crons.py` da cópia e renderiza o recorte dos dois alarmes. O render integral da cópia ainda deu `CronNaoCabe` para `sombra.sh` (03:56, antes do piso de 04:05). `bin/crons.sh check` permanece responsável pela comparação com o crontab instalado. O bwrap recusou a criação do namespace. Execução dentro do bwrap, crontab instalado e produção [nao verificado]. `bin/tests/test_alarme_vigia_a_sessao.sh:32`, `bin/tests/test_alarme_vigia_a_sessao.sh:122`, `app/config/crons.py:270`, `app/config/crons.py:350`, `bin/crons.sh:27`, `bin/suite_impacto_host.sh:47`.
+
+**4. Quem mais lê.** A suíte de impacto e a régua executam o selo pelo glob `test_*.sh`. O atalho de carimbo da régua fica antes do glob. O pre-push usa chamadas explícitas para outros selos e consulta o carimbo da régua para decidir sobre o arsenal. A busca pelo nome exato do selo encontrou apenas o próprio arquivo entre os selos versionados. A fixture o cita na docstring e fica fora do glob. `bin/suite_impacto_host.sh:7`, `bin/regua.sh:84`, `bin/regua.sh:138`, `bin/pre-push.sh:14`, `bin/pre-push.sh:38`, `bin/pre-push.sh:65`, `bin/tests/test_alarme_vigia_a_sessao.sh:175`, `bin/tests/fixture_alarme_crons.py:1`.
+
+**5. A c2 está fora da pétrea.** Apliquei as regras do wrapper aos caminhos e aos textos da base e da cópia. O selo e a fixture ficam fora da lista fechada. `app/config/crons.py`, `.claude/` e `.git*` ficam fora da mudança. O diff direto contra `c7f51db7a` mostra também 12 exclusões no `RELATO.md`. Elas vêm de dois commits que ficaram no lado do main. A simulação de merge pela base comum trouxe apenas o selo e a fixture. `bin/codex_pergunta.sh:283`, `bin/codex_pergunta.sh:297`, `bin/codex_pergunta.sh:347`, `app/docs/RELATO.md:724` em `c7f51db7a`.
+
+## 06/12 21:22 · sessao d7af876009b9 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+Entreguei [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:1) com 12 testes candidatos, as asserções esperadas, os mutantes propostos e o censo dos leitores. Os casos incluem idempotência, soma do diário com o mensal e preservação integral da competência exportada. [test_folha_online_defasagem.py](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_folha_online_defasagem.py:37) [nao verificado]
+
+A cura segue pendente. As quatro tentativas pararam na importação de `django.core`, antes de `Ran N`. O Ruff estava ausente. A sintaxe passou em memória. RED, verde, mutantes e Ruff limpo seguem **[nao verificado]**. O próximo passo do rito é o Code executar os testes sobre a base em ambiente de ensaio autorizado. [Execução na cópia](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:36) [nao verificado]
+
+## 06/12 21:21 · sessao 44719c248d6e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+Deixei na cópia, sem commit, as correções dos cinco bloqueios e dos leitores cobrados pelo anexo. O [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:1) traz as asserções do RED no HEAD, os resultados após a cura, o censo de leitores e as baixas dos sítios de L4 e L9. [nao verificado]
+
+Os mutantes falharam pelas asserções esperadas. Eles retiraram a âncora ou a data confirmada do plantio, voltaram a consultar a competência só pelo instante ou mudaram a faixa do lote, encurtaram a reserva da grade, restauraram a leitura fraca na reconciliação, apagaram ou releram a PK da colisão e voltaram a usar o dia civil nos leitores corrigidos. [RED-CERTO](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:7)
+
+As suítes focadas passaram em memória, com `Ran 109 — OK` somando os nove módulos. Os vizinhos adicionais deram `Ran 117 — OK`. A descoberta de `api/tests` deu `Ran 107 — FAILED (errors=88)` por imports ausentes de Django e `freezegun`. O Ruff 0.17.4 passou nos 33 arquivos Python alterados. A versão pinada, a execução HTTP e ORM e os efeitos reais em folha e TXT ficam [nao verificado]. [Execuções na cópia](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:43) [nao verificado]
 
 ## 06/12 21:20 · sessao 822e4fa6c60a · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
 
@@ -247,44 +373,4 @@ As **75 funções b** correspondem a **47 perguntas**. A leitura encontrou camin
 
 Os leitores foram verificados por AST com aliases, conferência de receptores e busca de campos em **284 HTML e 15 JS**. A cobertura é estática e parcial. Despachos adicionais, incidência em produção e valores em minutos ou reais ficam [nao verificado]. `app/docs/MAPA.md:79`, `app/docs/MAPA.md:80`
 
-## 06/12 20:58 · sessao fcd4ee024dd6 · - · - · origem=Ronald (tmux)
-
-`escala/` fechada em **80 a, 109 b, 69 c e 0 pendentes**, com 258 chaves distintas em 35 arquivos. A partição foi verificada sobre o saldo nominal reproduzido da c5. O manifesto, a contagem por arquivo e as 41 perguntas `b` foram enviados para consolidação. [Juízes de escala](/home/ronald/codex_ws/db2456dccd54530262dcb090bc5b336960d08403/app/core/juizes.py:1341)
-
-As **37 perguntas com caminho de código para dinheiro** têm censo estático parcial por AST, verificação de receptores e busca em 284 HTML e 15 JS. Despachos adicionais, invocações efetivas e efeito financeiro em produção ficam [nao verificado]. [Critério do recorte estático](/home/ronald/codex_ws/db2456dccd54530262dcb090bc5b336960d08403/app/docs/MAPA.md:79)
-
-Em E9-02, a medição consulta a guarda de competência. O ramo de aplicação reconsulta falta e sobra antes de gravar a foto. Uma mudança concorrente da competência e seu efeito ficam [nao verificado]. [Medição](/home/ronald/codex_ws/db2456dccd54530262dcb090bc5b336960d08403/app/escala/management/commands/lavrar_foto_folgas.py:125), [aplicação](/home/ronald/codex_ws/db2456dccd54530262dcb090bc5b336960d08403/app/escala/management/commands/lavrar_foto_folgas.py:167)
-
-## 06/12 20:57 · sessao 20d8ed365e1c · - · - · origem=Ronald (tmux)
-
-`chamados/` fora de `management/commands`: **664 candidatos em 68 arquivos, 379 a, 28 b, 200 c e 57 sem classe**. A validação executada confirmou uma linha por chave `(arquivo, linha, coluna AST, símbolo)` e igualdade com o saldo nominal desse recorte. O SHA-256 do TSV ordenado com coordenada, símbolo e classe é `a6c234c5c53c7120b74bba38ec80230386ef2bf1099d42d3f2a50ee89990a71e`. `app/core/medida_turno_do_par.py:231`, `app/chamados/juizes.py:241`, `app/chamados/models.py:141`
-
-Enviei a tabela por arquivo, as 57 coordenadas pendentes e as nove perguntas `b` com as colunas da c2. Sete perguntas têm caminho de código para dinheiro. Os sítios incluem chamadas AST com aliases, ramos conferidos manualmente, rotas Django e campos publicados. A cobertura de leitores é estática e parcial. Despachos adicionais, execução em produção e efeito em minutos ou em reais ficam [nao verificado]. `app/docs/MAPA.md:79`, `app/docs/MAPA.md:80`, `app/chamados/services/validacao.py:844`, `app/chamados/services/acoes_chamado.py:277`
-
-## 06/12 20:55 · sessao 53d73305372c · - · - · origem=Ronald (tmux)
-
-B3 nasce no uso da ata da instância carregada pelo lote para decidir se a entrega precisa ser consultada. A releitura do lote deve ocorrer sob a trava da Empresa, antes do instantâneo usado pelo julgamento, e a trava deve cobrir o carimbo e a precedência. [ponto/management/commands/processar_cartorio.py:62, ponto/services/cartorio.py:1053, ponto/services/cartorio.py:1075, ponto/services/cartorio.py:1205, ponto/services/cartorio.py:1587]
-
-O RED pode deixar a instância antiga sem marcador, colocar o sem par na ata persistida e fotografada, regularizar a grade e executar com `lavrar_precedencia=True`. Asserções de zero carimbadas, ata idêntica e nenhuma chamada à precedência distinguem a perda da releitura e a perda do veto à precedência. [ponto/tests/test_e4b_c5_sem_banco.py:1037, ponto/tests/test_e4b_c5_sem_banco.py:1050, ponto/tests/test_atela_pergunta_sem_par_lote.py:55]
-
-A trava da Empresa precede a do colaborador. A regeneração e os sinais de chamado têm caminhos que já seguram o colaborador ao chamar o julgamento unitário. Uma aquisição incondicional nesse ponto introduziria inversão de ordem. Concorrência em banco [nao verificado]. [folha/export.py:599, ponto/portas/celula.py:263, ponto/portas/celula.py:370, chamados/models.py:294, chamados/signals.py:222]
-
-## 06/12 20:55 · sessao feb5cfd63c8d · - · - · origem=Ronald (tmux)
-
-Reproduzi B4 no código da cópia com dublês. A mesma ata com marcador `S sem par` e lâmpadas nominais acesas produziu `(False, '')` na worklist, `[]` no Raio-X, `linhas=[]` na prévia e `[2026-11-24]` no placar. [ponto/worklist.py:24, relatorios/furos.py:208, folha/previa.py:84, folha/services/sem_furo.py:22]
-
-O controle do placar com `acesa=None` e sem marcador devolveu `[]`. O mutante que troca `apenas_apagados=True` por `False` devolveu `[2026-11-24]`. [ponto/services/lastro.py:133, folha/services/sem_furo.py:22]
-
-A grade já transporta a ata inteira. Worklist, Raio-X e auditoria podem ler dali o mesmo `lastro.marcos_apagados` usado pelo placar e pela frota. A prévia deve exibir o sem par sem horário nem proposta, preservando o efeito da retenção e a contagem de propostas efetivas. [escala/services/leitor_celula.py:510, ponto/services/lastro.py:120, relatorios/dia_da_frota.py:23, relatorios/furos.py:142, folha/previa.py:119, folha/views.py:724, folha/views.py:767]
-
-Integração ORM e PostgreSQL [nao verificado].
-
-## 06/12 20:55 · sessao 8a5738a7ca0e · - · - · origem=Ronald (tmux)
-
-O RED de B5 reproduziu a lacuna da c9 com cobertura parcial aprovada e batidas fora do período: `None != 'batida sem par: falta saída'`. [ponto/tests/test_atela_pergunta_sem_par.py:147]
-
-A classificação pertence a `classificar_dia`, onde a cobertura integral, a ausência sem período e o furo fora do período já têm tratamento próprio. O cartório pode registrar a ponta a partir do resultado dessa classificação e disponibilizar a ata para o lastro antes de contar os chamados que protestam. O ramo de `COBRANCA_EM_DIA_COBERTO` também precisa reconhecer o furo parcial sem par quando houver chamado vivo. [ponto/supra_juiz.py:399, ponto/supra_juiz.py:457, ponto/supra_juiz.py:571, ponto/services/cartorio.py:1655]
-
-A guarda da emissão já admite a cobertura parcial com período declarado. [chamados/services/materializacao.py:70]
-
-_11075 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11080 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
