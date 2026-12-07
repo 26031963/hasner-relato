@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 07/12/2026 17:21:38.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1679.6 MB). Acoes na janela: **1366**.
+**Medido em 07/12/2026 17:27:17.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1679.6 MB). Acoes na janela: **1364**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -1374,5 +1374,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 05:30:50 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'EOF' p='app/docs/RELATO.md'; s=open(p).read() a='- 14:36 aval CERCA-DO-DEV-0612-1435 recebido' assert s.count(a)==1 s=s.replace(a,'- 05:30 colhido BECO-FIO-FECHADO-CELULA-ABERTA sombra_0712b/r.rc (05:28 rc=0): refazer:0 bloco:0 conferir:0, bloco 82/82 erro=0 diverge=0 dump_de_hoje=sim; lanca repouso_0712 (revert do revert 7a7fbed0e, arvore conferida contra ...` |
 | 05:30:14 | Bash |  | `cd /home/ronald/saas-hasner; B=logs/BECO-FIO-FECHADO-CELULA-ABERTA; echo "== rc"; cat $B/sombra_0712b/r.rc; echo "== log"; tail -15 $B/sombra_0712b/sombra.log \| cut -c1-200; echo "== lanca"; ls -la $B/repouso_0712/; head -60 $B/repouso_0712/lanca.sh \| cut -c1-200; echo "== proximo"; tail -4 $B/PROXIMO.md \| cut -c1-250; test -e .git/MERGE_HEAD && echo MERGE_HEAD; git log --oneline -1; date +%H:% ...` |
 | 05:29:05 | Bash |  | `cd /home/ronald/saas-hasner; cut -c1-250 /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/bn656o67i.output \| tail -4; find logs -mindepth 2 -name '*.rc' -mmin -7 2>/dev/null; kill -0 3910198 4067311 && echo vivos; python3 bin/rc_sem_colher.py 2>&1 \| cut -c1-300; date +%H:%M` |
-| 05:26:16 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
-| 05:26:09 | Bash |  | `cd /home/ronald/saas-hasner; cut -c1-250 /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/b65u614kj.output \| tail -4; find logs -mindepth 2 -name '*.rc' -mmin -7 2>/dev/null; kill -0 3910198 4067311 && echo vivos; python3 bin/rc_sem_colher.py 2>&1 \| cut -c1-300; ls -la --time-style=+%H:%M logs/BECO-FIO-FECHADO-CELULA-ABERTA/sombra_0712b/ \| tail -2; date +%H:% ...` |
