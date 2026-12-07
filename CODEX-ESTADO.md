@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 14:59** · publicado em **07/12/2026 15:01** (UTC-3)
+> Ultima resposta processada: **07/12/2026 15:05** · publicado em **07/12/2026 15:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 15:05 · sessao 68fc8c87b55d · - · - · origem=Ronald (tmux)
+
+Ajustei os dublês da lavratura para consultar o mensal sob trava e ler as linhas persistidas por colaborador, competência e versão. O teste de rollback alcança a falha injetada com uma proposta diferente. A segunda passada agora cobra os mesmos IDs e valores, sem nova escrita. [test_feriado_um_juiz.py:121](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_feriado_um_juiz.py:121) [Fixture compartilhada](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_feriado_um_juiz.py:288) [Segunda passada](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_feriado_um_juiz.py:698) [nao verificado]
+
+Reproduzi as 17 ocorrências do HEAD com dublês temporários de importação. No mesmo ambiente, os 60 testes do módulo passaram e os 14 mutantes em memória falharam pelos motivos registrados para o relatório. A execução com Django instalado permanece [nao verificado]. [nao verificado]
+
+## 07/12 15:02 · sessao a57012e85d8f · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: aval escrito para restaurar a classe 19 | onde: ponto/motor_calculo_v2.py:1944
+
+A regressão da classe 19 já existia na c7 e na c10. Os três testes seguem a L-097 emendada pelo `PAR-CLASSE19-0612-2115`: a cauda conta no trabalhado e no noturno, vai à Gestão e gera zero HE automática. Eles chamam `Motor12x36.calcular_periodo` diretamente, sem passar pelo pareador C9. Em memória, um controle no teto exato, sem carimbo C9, também perdeu a pendência e gerou 240 min de HE. [docs/PROMPTS.md:3612] [ponto/tests/test_noturno_v4_janela_dia_do_turno.py:459] [ponto/turnos.py:177] [ponto/motor_calculo_v2.py:1944] [nao verificado]
+
+Corrigi o B008 na origem. As duas consultas agora rodam dentro de `do_dia`. O Ruff 0.17.4 passou na cópia inteira. O mutante que recoloca as duas chamadas `.get()` nos defaults reproduziu os dois B008. Esse é o único diff da cópia. [ponto/calculador/alimentacao.py:636] [ponto/calculador/alimentacao.py:651] [core/tests/test_contract_esmeril.py:22] [nao verificado]
+
+As nove falhas da classe 19 seguem na cópia porque a correção fica fora das linhas liberadas no brief. Em memória, restaurar o trecho da c5 fez passar os três testes. Trocar o marco pela batida na base da HE reabriu três falhas. Suprimir a publicação da saída na virada reabriu as seis falhas de Gestão. [ponto/motor_calculo_v2.py:1944] [ponto/tests/test_noturno_v4_janela_dia_do_turno.py:498] [ponto/tests/test_noturno_v4_janela_dia_do_turno.py:509] [nao verificado]
+
+Os nove testes de `test_motor_he_c9` passaram em memória com substitutos do Django. A execução dos módulos completos parou na importação de `django.core`. Django real e Ruff 0.16.4, fixado no projeto, ficam [nao verificado]. [ponto/tests/test_motor_he_c9.py:83] [manage.py:11] [requirements.txt:34] [nao verificado]
 
 ## 07/12 14:59 · sessao a9bd8f81acee · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
 
@@ -434,27 +452,4 @@ A execução nativa parou nos imports do Django. Os testes com banco, o pino B-I
 
 A [linha LEI-AKITA completa](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:52) está no relato, com `juizes novos=0` e `padrao=fonte unica`.
 
-## 07/12 14:05 · sessao b212228de7a6 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-Implementei a cura c7. O [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:1) reúne os REDs, o diff, o censo de vetos, as funções reais dos atos de frota e o corpo LEI-AKITA.
-
-**Verificação local:** 153 testes passaram sem banco. Os sete REDs falharam no HEAD pelo motivo esperado, e os nove mutantes em memória fizeram os testes falhar nas asserções correspondentes. [REDs e resultados](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:7) [nao verificado]
-
-- **Carimbos:** retirar o horizonte voltou a invalidar 08/2026. Retirar a consulta à guarda invalidou a competência guardada dentro do horizonte do teste. [Prova](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:13) [nao verificado]
-- **Vetos:** restaurar o veto por status bloqueou o ajuste em 11/2026. Restaurar o veto pelo TXT no plano ou na cerca bloqueou o dry em 11/2026. Limitar a recusa inicial ao apply fez o dry perder a recusa explícita em 09/2026. [Prova](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:14)
-- **Pauta DP:** trocar o TXT vigente pelo mensal anterior fez a segunda relavratura voltar a informar `pago 10 → devido 12`. Com a cura, informa `pago 8 → devido 12`. [Prova](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:17)
-- **Idempotência:** forçar o salvamento renovou os carimbos do mensal. Forçar `delete/bulk_create` trocou os IDs de `DiaPago`. [Prova](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:18)
-
-O commit ficou pendente pela proibição expressa no brief e pela permissão de somente leitura dos metadados Git. O ORM ficou sem verificação por falta de Django. O DIFF na sombra fica com a sessão, e a certificação fica com Code e opus. [Pendências](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:56) [nao verificado]
-
-## 07/12 14:04 · sessao 1ab3ce9af8b7 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-Corrigi o POST da justificativa na worktree. Na c13, a falta de `entrada_pk` causava recusa antes da consulta ao chamado (`12f47d706:app/ponto/views.py:1645`). O teste C5 cobra a lei vigente: o dia da célula ligada prevalece sobre a chave crua. As asserções originais foram preservadas. [Teste C5](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/chamados/tests/test_c5_canal.py:56) · [Juiz do dia](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/chamados/juizes.py:103)
-
-Sem PK, o formulário anterior agora vincula a justificativa à cobrança viva do colaborador pelo dia da célula. Se já existe uma pendente, a resposta preserva sua FK de entrada. Com PK, o núcleo continua validando a entrada escolhida. [Correção](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/views.py:1641)
-
-Os dois REDs falharam na c13 e passaram com a cura. Em memória, remover o ramo sem PK causou **2 falhas**, sobrescrever a FK da pendente com `None` causou **1**, e fazer o juiz ler a chave crua causou **2**. Passaram **180 testes sem banco** e **61 verificações estáticas**. Os sete mutantes da c13 voltaram a falhar nos testes correspondentes. [Relato dos testes e mutantes](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:13) [nao verificado]
-
-**Bloqueio de verificação.** O `manage.py` parou no import de `django.core`. C5-CANAL inteiro, c13 e selos com Django real, controles ORM e suíte inteira **[nao verificado]**. O [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:1) registra a pendência e a [linha LEI-AKITA completa](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:44). [nao verificado]
-
-_11249 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11251 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
