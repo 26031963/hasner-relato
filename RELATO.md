@@ -1,4 +1,5 @@
 PAREI: censo-CADEIA-DO-CONTRATO-20 | espera Codex
+PAREI: b3-INTERVALO-PRE-ASSINALADO-CONTRATO | espera Ronald -- opus final c5p REPROVADO classe DESENHO (final/laudo_c5p.md): (1) noturno do par 420 no motor x 360 no carimbo/calculador (escala 19-07, pausa 01-02, flag False); (2) flag False indeniza 60 sem pausa no DNA. DECIDIDO PELA LEI L-032 (LEIS.md:80) + aval 0712-1040 -> 360; L-031 (LEIS.md:79) -> False indeniza 0 | contestavel; volta construtor_c6 segue; B3 segura so o merge
 
 PAREI: ! motor-PAR-C9-HE-fora-1935-1947 | espera Ronald -- RESPONDIDA por PISTA-E-PAR-C9-0712-0945 item 2 (! so nos 5 sitios, lei b)
 RESPONDIDA por CODEX-VOLTA-E-INTERVALO-0712-0915 (09:15 construtores relancados): antes: P-A-R-E-I: ORACULO-E6-43-DEFEITOS construtor_c8 | espera Codex -- LIMITE semanal ate 10/12 04:27 (logs/codex/ORACULO-E6-43-DEFEITOS_20261207_072053_628205.jsonl); travada por logs/ORACULO-E6-43-DEFEITOS/construtor_c8/r.md.rc
@@ -968,6 +969,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 10:42 colhido PAR-PELO-TURNO red_c3/r.rc (10:39 rc=1): inteira pre-opus da wt 96098512f FAILED (failures=8 errors=17) Ran 18124 -- fora da VERMELHO-DE-BASE (contract_crons, cron_longo, e3_c8b, medida_turno_do_par, espelho_app, pdf_sem_regra) | DESPACHO PAR: triagem OBRA x BASE x AMBIENTE -> Codex leitura triagem_c3 (slot 1)
 - 10:46 colhido INTERVALO-PRE-ASSINALADO-CONTRATO red_c5p/r.rc (10:40 rc=1): Ran 19779 FAILED failures=1 = so ponto Fatia2RegistroTest (VERMELHO-DE-BASE item 1) -> opus final c5p (verificador opus, arvore 583599c85) em paralelo; pouso so em comboio com a PAR (PISTA-E-PAR-C9), PAR red_c3 em triagem; app/r.md solto na wt sai antes do merge
 - 10:44 colhido CADEIA-DO-CONTRATO-20 p4_c2/r.rc (10:42 rc=0): celula (chamado, um juiz por pergunta) declarada verde na wt -103248 (contratos_estruturais.py +placar_estrutural.py, 19/20), sem commit; app/r.md solto copiado a p4_c2/wt_app_r.md e removido -> p4_c3 = recorte JuizChamadoContratoTest + test_selo_r6_frase_do_juiz COM o verde (--dir wt)
+- 10:45 colhido INTERVALO-PRE-ASSINALADO-CONTRATO final c5p (10:44 laudo): REPROVADO DESENHO (4 achados: noturno 420x360, False indeniza, LEI-AKITA de d480260f5 incompleta, sem DIFF 243/25 desta arvore) -> laudo gravado pela sessao; construtor_c6 lancado na wt -092125 (anexos laudo + aval L032); app/r.md solto removido (copia em red_c5p/wt_app_r.md)
+- 10:47 colhido PAR-PELO-TURNO triagem_c3/r.rc (10:45 rc=0): bloqueia 25 = 15 AMBIENTE (CronNaoCabe, base 59600163 velha) + 10 OBRA (Col297, e3_c8b _PAD_FECHO/_turnos_com_contexto, api geometria, CATRACA congelada); merge do main na wt -222914 deu conflito em turnos.py/views.py (abortado) -> cura_c4 numa wt nova do main recompondo c1..c3 (anexo obra_c1c3.patch) + os 10
+- 10:49 colhido ORACULO-E6-43-DEFEITOS r1_noturno_c4/r.rc (10:46 rc=0): RESUMO bloqueia 2 (dias_dif_b=NA sem gabarito diario; lancador RO igual a c2) -> sonda.py = GAB_TSV da c2 + codigo do r.md, sem DETALHES_VM; rodando na VM (r1_noturno_c4/sonda.rc), so TABELA/FIM
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -5916,6 +5920,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**07/12 10:45:58 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8966fe1d75 (246 car., na trilha privada)
 
 **07/12 10:35:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5c7e43987e (660 car., na trilha privada)
 

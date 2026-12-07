@@ -1,7 +1,520 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 10:42** · publicado em **07/12/2026 10:43** (UTC-3)
+> Ultima resposta processada: **07/12/2026 10:46** · publicado em **07/12/2026 10:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 10:46 · sessao 9e48f9bfece2 · ORACULO-E6-43-DEFEITOS · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: obter gabarito diario da 0025 e confirmar o lancador somente leitura na VM | onde: formato_sintetico.tsv:1
+
+**`sonda.py`** — a jornada vem de `EC.marcos_do_dia` e os dois pares de pausa vêm de `EC.pausas_do_dia`, com precedência do DNA da célula. Quando há célula sem vínculo, a sonda lê os mesmos pares diretamente do DNA. A duração sem horário segue o leitor usado na c2. `app/escala/models.py:1109-1144`, `app/escala/models.py:1177-1219`, `app/escala/models.py:1663-1690`, `app/ponto/juiz_batida.py:109-153`
+
+A pausa batida reconhecida conserva seus horários. Cada par cadastrado sem batida correspondente é descontado no próprio horário. A janela vai das 22h do dia do turno às 05h do dia seguinte. Para a pausa sem horário, colocá-la fora da janela minimiza o **desconto** noturno e maximiza os **minutos noturnos**. A sonda imprime a faixa de minutos em ordem crescente e considera a capacidade dos trechos e a prorrogação da régua. `app/docs/LEIS.md:80-83`, `app/docs/CORTES.md:654`, `app/ponto/turnos.py:690-699`
+
+- `dif_a` conta colaboradores com pelo menos uma divergência diária exata em `DiaPago`. `dias_dif_a` e os dois campos `dif_a_sem_horario_*` contam pares colaborador × dia. `sem_horario_cadastrado` conta cada par uma vez, mesmo quando os dois lados têm duração sem horário. `app/ponto/models.py:318-330`, `app/ponto/services/dia_pago.py:947-970`
+- `dif_b` e `dif_b_sem_horario_*` contam colaboradores na competência, usando a soma da escala e a referência da rubrica 0025. O TSV fornecido tem referência por colaborador e rubrica. A sonda emite `dias_dif_b=NA`, pois falta uma referência por dia para localizar a divergência. `formato_sintetico.tsv:1-4`, `sonda_c2.py:1`, `app/folha/export.py:34-43`
+- A cópia de `bin/sonda_leitura.sh` executa `ALTER ROLE` e rotinas de `GRANT` antes do Python. A versão instalada na VM está [nao verificado]. Com a porta somente leitura confirmada, a sessão pode antepor `GAB_TSV` com o conteúdo do TSV local, como na c2, e `DETALHES_VM = True` para a captura privada. O lançador reúne os fluxos, portanto a sessão deve redirecionar a rodada inteira a um arquivo privado na VM e publicar somente as linhas que começam com `TABELA empresa=` ou `FIM `. Sem `DETALHES_VM`, o Python emite apenas as linhas agregadas. `bin/sonda_leitura.sh:140-164`, `bin/sonda_leitura.sh:191-193`, `bin/sonda_leitura.sh:235-241`, `sonda_c2.py:1`
+- Foram exercitados em memória casos sintéticos de duas pausas, virada do dia e faixa com prorrogação. A execução da sonda completa na VM e as contagens da competência estão [nao verificado].
+
+```python
+import builtins
+import csv
+import inspect
+import io
+import json
+import re
+import unicodedata
+from collections import Counter, defaultdict
+from datetime import date, datetime
+from decimal import Decimal
+from hashlib import sha256
+from unittest.mock import patch
+
+
+ANO, MES = 2026, 11
+INI, FIM = date(2026, 10, 21), date(2026, 11, 20)
+EMPRESAS_TSV = {"ja": 2, "jsp": 3, "g3": 4}
+EMPRESAS = tuple(EMPRESAS_TSV.values())
+GAB = "logs/INVENTARIO-PELA-REGRA/gabarito_c1/gabarito_hash.tsv"
+COLUNAS = ("empresa", "cod_colab", "nome_sha256", "cod_rubrica", "referencia")
+ZERO = Decimal(0)
+PREC_DIA = Decimal("0.000001")
+MIN_DIA, NOITE_INI, NOITE_FIM = 1440, 22 * 60, 5 * 60
+ERROS = []
+
+
+class Insumo(ValueError):
+    pass
+
+
+def normalizar_nome_gab(s):
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return " ".join(s.upper().split())
+
+
+def detalhe_vm(tipo, empresa=None, colab_id=None, dia=None, **dados):
+    if not globals().get("DETALHES_VM", False):
+        return
+    partes = [tipo]
+    if empresa is not None:
+        partes.append(f"empresa={empresa}")
+    if colab_id is not None:
+        partes.append(f"colab_id={colab_id}")
+    if dia is not None:
+        partes.append(f"dia={dia.isoformat()}")
+    carga = json.dumps(dados, ensure_ascii=True, default=str, separators=(",", ":"))
+    print(" ".join(partes) + f" dados={carga}")
+
+
+def registrar(exc, etapa, empresa=None, cid=None, dia=None):
+    ERROS.append(empresa)
+    local = None
+    quadro = exc.__traceback__
+    while quadro is not None:
+        if quadro.tb_frame.f_globals is globals():
+            local = f"sonda.py:{quadro.tb_lineno}"
+        quadro = quadro.tb_next
+    detalhe_vm(
+        "ERRO", empresa, cid, dia, etapa=etapa, em=local,
+        classe=type(exc).__name__,
+        msg=str(exc) if isinstance(exc, Insumo) else "mensagem ocultada",
+    )
+
+
+def geometria():
+    # Pareamento da c2 com o limiar da L-084 (app/docs/LEIS.md:116).
+    # Os imports locais do limiar ficam fora da cópia em memória.
+    fonte = inspect.getsource(turnos)
+    importacao = "from ponto.motor_calculo_v2 import MotorBase as _MB"
+    limite = "_MB.CADASTRO_NAO_DESCREVE_MIN"
+    if fonte.count(importacao) != 2 or fonte.count(limite) != 3:
+        raise Insumo("revisar dependencias da geometria desta copia")
+    fonte = fonte.replace(importacao, "pass").replace(limite, "180")
+    escopo = {"__name__": turnos.__name__, "__file__": turnos.__file__}
+    exec(compile(fonte, turnos.__file__, "exec"), escopo)
+    return escopo["turnos_do_colab"]
+
+
+def ler_gabarito():
+    texto_vm = globals().get("GAB_TSV")
+    entrada = (
+        open(GAB, "r", encoding="utf-8-sig", newline="")
+        if texto_vm is None
+        else io.StringIO(texto_vm.removeprefix("\ufeff"), newline="")
+    )
+    valores = defaultdict(list)
+    with entrada as arquivo:
+        leitor = csv.DictReader(arquivo, delimiter="\t", strict=True)
+        if tuple(leitor.fieldnames or ()) != COLUNAS:
+            raise Insumo("cabecalho TSV inesperado")
+        for row in leitor:
+            if None in row or any(valor is None for valor in row.values()):
+                raise Insumo(f"TSV linha={leitor.line_num} numero de campos invalido")
+            if row["cod_rubrica"].strip().lstrip("0") != "25":
+                continue
+            empresa = EMPRESAS_TSV.get(row["empresa"].strip())
+            if empresa is None:
+                raise Insumo(f"TSV linha={leitor.line_num} empresa sem mapa")
+            nome_hash = row["nome_sha256"].strip().lower()
+            ref = row["referencia"].strip()
+            if not re.fullmatch(r"[0-9a-f]{64}", nome_hash):
+                raise Insumo(f"TSV linha={leitor.line_num} hash invalido")
+            if not re.fullmatch(r"[0-9]+(?:,[0-9]{1,2})?", ref):
+                raise Insumo(f"TSV linha={leitor.line_num} referencia invalida")
+            valores[(empresa, nome_hash)].append(Decimal(ref.replace(",", ".")))
+    if not valores:
+        raise Insumo("TSV sem linhas da rubrica 25 no recorte")
+    return valores
+
+
+def universo(empresa):
+    celulas = CelulaDia.objects.filter(
+        colaborador__empresa=empresa, data__range=(INI, FIM),
+    )
+    batidas = turnos.batidas_apuraveis(None).filter(
+        colaborador__empresa=empresa, timestamp__date__range=(INI, FIM),
+    )
+    mensais = dict(FechamentoMensal.objects.filter(
+        colaborador__empresa=empresa, ano=ANO, mes=MES,
+    ).order_by().values_list("colaborador_id", "horas_noturnas"))
+    ids = set(mensais)
+    for qs in (celulas, batidas):
+        ids.update(qs.order_by().values_list("colaborador_id", flat=True).distinct())
+    return ids, mensais
+
+
+def minuto(ts):
+    if timezone.is_aware(ts):
+        ts = timezone.localtime(ts)
+    return ts.date().toordinal() * MIN_DIA + ts.hour * 60 + ts.minute
+
+
+def marca(dia, hora):
+    return minuto(datetime.combine(dia, hora))
+
+
+def trechos_previstos(dia, cel, ec, celulas):
+    dna = (cel.dna or {}) if cel is not None else {}
+    marcos = dna.get("marcos") or {}
+    tipo = ec.tipo_escala if ec is not None else None
+
+    for ini, fim in CelulaDia.PARES_PAUSA_DNA:
+        if bool(marcos.get(ini)) != bool(marcos.get(fim)):
+            raise Insumo("par de pausa incompleto no DNA do dia")
+
+    if ec is not None:
+        hi, hf, pi, pf = ec.marcos_do_dia(dia, celulas=celulas)
+        if cel is None and ((pi is None) != (pf is None)):
+            raise Insumo("par de pausa incompleto no vinculo do dia")
+        pausas = ec.pausas_do_dia(dia, celulas=celulas)
+    else:
+        horas = {
+            chave: datetime.strptime(hora, "%H:%M").time()
+            for _, chave, hora in CelulaDia.marcos_presentes(marcos)
+        }
+        hi, hf = horas.get("hi"), horas.get("hf")
+        pausas = [
+            (horas[ini], horas[fim])
+            for ini, fim in CelulaDia.PARES_PAUSA_DNA
+            if ini in horas and fim in horas
+        ]
+
+    bordas = None
+    if hi is not None and hf is not None:
+        a, z = marca(dia, hi), marca(dia, hf)
+        bordas = (a, z + MIN_DIA if z <= a else z)
+    if bordas is None and cel is not None and cel.trabalha is True:
+        raise Insumo("celula de trabalho sem marcos de inicio e fim")
+
+    fixas = []
+    for inicio, fim in pausas:
+        if inicio is None or fim is None or bordas is None:
+            raise Insumo("pausa fixa com marcos incompletos")
+        a, z = marca(dia, inicio), marca(dia, fim)
+        if a < bordas[0]:
+            a += MIN_DIA
+        while z < a:
+            z += MIN_DIA
+        if not bordas[0] <= a < z <= bordas[1]:
+            raise Insumo("pausa fixa fora dos marcos do dia")
+        if fixas and a < fixas[-1][1]:
+            raise Insumo("pausas fixas fora de ordem ou sobrepostas")
+        fixas.append((a, z))
+
+    if fixas:
+        return bordas, fixas, 0
+    livre = dna.get("intervalo_livre")
+    if livre is None and tipo is not None:
+        livre = tipo.intervalo_modo == tipo.INTERVALO_DURACAO
+    if livre and tipo is None:
+        raise Insumo("pausa por duracao sem modelo do dia")
+    duracao = intervalo_cadastrado(tipo, dia=dia)[0] if livre else 0
+    return bordas, fixas, duracao
+
+
+def batidas_do_dia(do_dia):
+    pos = turnos._borda_posicional(do_dia)
+    if pos is not None:
+        primeiro, ultimo, (a, z) = pos
+        return (
+            [(minuto(primeiro.entrada.timestamp), minuto(ultimo.timestamp))],
+            [(minuto(a.timestamp), minuto(z.timestamp))],
+        )
+    trechos, pausas = [], []
+    for turno in do_dia:
+        if turno.entrada is None or turno.saida is None or turno.aberto:
+            raise Insumo("turno sem ambas as bordas confirmadas")
+        a, z = minuto(turno.entrada.timestamp), minuto(turno.saida.timestamp)
+        if z < a:
+            raise Insumo("bordas do turno invertidas")
+        trechos.append((a, z))
+        pausas.extend((minuto(i), minuto(f)) for i, f in turnos.intervalos_do_turno(turno))
+    return trechos, sorted(set(pausas))
+
+
+def pausas_pelas_batidas(reais, fixas, duracao):
+    if not fixas:
+        minutos_batidos = {m for a, z in reais for m in range(a, z)}
+        return reais, max(0, duracao - len(minutos_batidos))
+
+    # Envelope da c2 (app/ponto/turnos.py:1234-1239).
+    usadas = set()
+    janelas = list(reais)
+    for a, z in fixas:
+        candidatas = [
+            par for par in reais
+            if abs(par[0] - a) <= 90 and abs(par[1] - z) <= 90
+        ]
+        if len(candidatas) > 1 or any(par in usadas for par in candidatas):
+            raise Insumo("casamento ambiguo de pausa batida com pausa fixa")
+        if candidatas:
+            usadas.add(candidatas[0])
+        elif reais and len(fixas) == 1:
+            raise Insumo("pausa batida e janela fixa sem correspondencia")
+        else:
+            janelas.append((a, z))
+    return janelas, 0
+
+
+def minutos_noturnos(data_jornada, trechos, pausas, falta, prorrogacao):
+    base = data_jornada.toordinal() * MIN_DIA
+    vinte_duas, virada = base + NOITE_INI, base + MIN_DIA
+    cinco = virada + NOITE_FIM
+    pausa = {m for a, z in pausas for m in range(a, z)}
+    trabalho, noite = set(), set()
+    extensoes = []
+    for a, z in trechos:
+        parte = set(range(a, z)) - pausa
+        trabalho.update(parte)
+        noite.update(parte.intersection(range(vinte_duas, cinco)))
+        if prorrogacao and a < cinco < z:
+            madrugada = parte.intersection(range(virada, cinco))
+            cauda = parte.intersection(range(cinco, z))
+            if madrugada and cauda:
+                extensoes.append((madrugada, cauda))
+
+    completa = noite.union(*(cauda for _, cauda in extensoes))
+    if not falta:
+        return len(completa)
+    if falta > len(trabalho):
+        raise Insumo("duracao cadastrada excede o trecho disponivel")
+
+    maximo = min(len(completa), len(trabalho) - falta)
+    minimo = max(0, len(completa) - falta)
+    # As madrugadas dos trechos que atravessam o mesmo 05h são aninhadas.
+    # O mínimo também considera perder a cauda quando a pausa cobre seu gatilho.
+    for removidos, _ in extensoes:
+        if len(removidos) <= falta:
+            restante = noite.union(*(
+                cauda for gatilho, cauda in extensoes if not gatilho <= removidos
+            ))
+            minimo = min(minimo, max(0, len(restante) - falta))
+    return minimo, maximo
+
+
+def minutos_legais(dia, trechos, pausas, falta, regua, ciclo, cct_pendente):
+    relogio = minutos_noturnos(
+        dia, trechos, pausas, falta, regua["prorrogacao_noturna_pos5h"],
+    )
+    faixa = isinstance(relogio, tuple)
+    valores = relogio if faixa else (relogio,)
+    if max(valores) == 0:
+        return (ZERO, ZERO) if faixa else ZERO
+    if cct_pendente:
+        raise Insumo("regime ou aplicacao CCT sem resolucao")
+    if not ciclo:
+        raise Insumo("ciclo do turno sem cadastro para resolver hora reduzida")
+    fonte = regua["fonte"].upper()
+    if ciclo != "12x36" and ("SINEEPRES" in fonte or "SINDEPRESTEM" in fonte):
+        raise Insumo("hora de 60 min da clausula sem campo para este ciclo")
+    if ciclo == "12x36" and regua["hora_reduzida_afastada_12x36"]:
+        legais = tuple(Decimal(v) for v in valores)
+    else:
+        legais = tuple(Decimal(v) * 8 / 7 for v in valores)
+    return legais if faixa else legais[0]
+
+
+def referencia(minutos):
+    return Decimal(round(float(minutos / 60) * 100)) / 100
+
+
+def limites(valor):
+    return valor if isinstance(valor, tuple) else (valor, valor)
+
+
+def referencia_total(valores):
+    if any(valor is None for valor in valores):
+        return None
+    if any(isinstance(valor, tuple) for valor in valores):
+        pares = [limites(valor) for valor in valores]
+        return (
+            referencia(sum((a for a, _ in pares), ZERO)),
+            referencia(sum((z for _, z in pares), ZERO)),
+        )
+    return referencia(sum(valores, ZERO))
+
+
+def classificar(calculado, comparado, *, separado=False, precisao=None):
+    if calculado is None or comparado is None:
+        return None
+    inferior, superior = limites(calculado)
+    delta_inf, delta_sup = inferior - comparado, superior - comparado
+    if precisao is not None:
+        delta_inf = delta_inf.quantize(precisao)
+        delta_sup = delta_sup.quantize(precisao)
+    if separado or isinstance(calculado, tuple):
+        return "fora" if delta_inf > 0 or delta_sup < 0 else "faixa"
+    return "dif" if delta_inf != 0 else "igual"
+
+
+def sondar_colab(colab, mensal, calcular_turnos, rubrica_ok, ref_gab):
+    eid, cid = colab.empresa_id, colab.pk
+    celulas = celulas_do_periodo([cid], INI, FIM)
+    linhas = {linha.data: linha for linha in DiaPago.objects.filter(
+        colaborador_id=cid, ano=ANO, mes=MES, versao="motor",
+        tipo=DiaPago.TIPO_DIA, data__range=(INI, FIM),
+    )}
+    por_dia = defaultdict(list)
+    a_disponivel = calcular_turnos is not None
+    if a_disponivel:
+        try:
+            for turno in calcular_turnos(colab, INI, FIM):
+                por_dia[turno.data_turno].append(turno)
+        except Exception as exc:
+            registrar(exc, "parear", eid, cid)
+            a_disponivel = False
+            por_dia.clear()
+
+    dias = sorted({d for _, d in celulas} | linhas.keys() | por_dia.keys())
+    chaves = [(cid, dia) for dia in dias]
+    vinculos = vinculos_dos_dias(chaves)
+    contagem = Counter()
+    valores_a, valores_b = [], []
+    regime = (colab.empresa.regime_trabalhista or "").strip()
+
+    for chave in chaves:
+        dia = chave[1]
+        cel, ec = celulas.get(chave), vinculos[chave]
+        ciclo = (cel.dna or {}).get("tipo_ciclo") if cel is not None else None
+        if ciclo is None and ec is not None:
+            ciclo = ec.tipo_escala.tipo_ciclo
+        do_dia = por_dia.get(dia, ())
+        trabalha = cel is not None and cel.trabalha is True
+        a = ZERO if a_disponivel and not do_dia else None
+        b = ZERO if cel is not None and cel.trabalha is False else None
+        if cel is not None and cel.trabalha is None:
+            registrar(Insumo("celula com trabalha indeterminado"), "escala", eid, cid, dia)
+
+        cadastro, regua = None, None
+        cct_pendente = False
+        if do_dia or trabalha:
+            try:
+                cadastro = trechos_previstos(dia, cel, ec, celulas)
+            except Exception as exc:
+                registrar(exc, "marcos", eid, cid, dia)
+            try:
+                regua = regua_para(colab, dia, tipo_ciclo=ciclo)
+                cct_pendente = regime != "clt" and regua["regua_excedente"] != "legais"
+            except Exception as exc:
+                registrar(exc, "regua", eid, cid, dia)
+                regua = None
+
+        falta_a = falta_b = 0
+        if cadastro is not None:
+            bordas, fixas, duracao = cadastro
+            if a_disponivel and do_dia:
+                try:
+                    trechos, reais = batidas_do_dia(do_dia)
+                    pausas, falta_a = pausas_pelas_batidas(reais, fixas, duracao)
+                    if regua is not None:
+                        a = minutos_legais(
+                            dia, trechos, pausas, falta_a, regua, ciclo, cct_pendente,
+                        )
+                except Exception as exc:
+                    registrar(exc, "batidas", eid, cid, dia)
+
+            if trabalha:
+                falta_b = duracao
+                if regua is not None:
+                    try:
+                        b = minutos_legais(
+                            dia, [bordas], fixas, falta_b, regua, ciclo, cct_pendente,
+                        )
+                    except Exception as exc:
+                        registrar(exc, "escala", eid, cid, dia)
+
+        sem_horario = bool(falta_a or falta_b)
+        contagem["sem_horario_cadastrado"] += sem_horario
+        valores_a.append(a)
+        if cel is not None:
+            valores_b.append(b)
+
+        gravado = None
+        try:
+            rub = rubricas_do_dia(linhas.get(dia))
+            if rub["lavrada"]:
+                gravado = Decimal(str(rub["noturnas"])) * 60
+        except Exception as exc:
+            registrar(exc, "gravado", eid, cid, dia)
+
+        estado_a = classificar(a, gravado, separado=sem_horario, precisao=PREC_DIA)
+        if estado_a == "dif":
+            contagem["dias_dif_a"] += 1
+        elif estado_a in ("fora", "faixa"):
+            contagem[f"dif_a_sem_horario_{estado_a}"] += 1
+
+        detalhe_vm(
+            "DIA", eid, cid, dia, min_lei=a, min_gravado=gravado, min_escala=b,
+            pausa_sem_horario_a=falta_a, pausa_sem_horario_b=falta_b, estado_a=estado_a,
+        )
+
+    contagem["dif_a"] = int(contagem["dias_dif_a"] > 0)
+    ref_a = referencia_total(valores_a) if a_disponivel else None
+    ref_b = referencia_total(valores_b) if valores_b else None
+    estado_b = classificar(ref_b, ref_gab) if rubrica_ok else None
+    if estado_b == "dif":
+        contagem["dif_b"] = 1
+    elif estado_b in ("fora", "faixa"):
+        contagem[f"dif_b_sem_horario_{estado_b}"] = 1
+    detalhe_vm(
+        "COLAB", eid, cid, ref_batidas=ref_a, ref_mensal=mensal,
+        ref_escala=ref_b, ref_gab=ref_gab, estado_b=estado_b,
+    )
+    return contagem
+
+
+def emitir(resultados, universo_incompleto):
+    campos = (
+        "colabs", "dif_a", "dias_dif_a", "dif_b", "dias_dif_b",
+        "sem_horario_cadastrado", "dif_a_sem_horario_fora", "dif_a_sem_horario_faixa",
+        "dif_b_sem_horario_fora", "dif_b_sem_horario_faixa", "sem_gabarito", "er
+
+[truncado em 20000 de 24702 caracteres]
+
+## 07/12 10:45 · sessao e5d000170034 · PAR-PELO-TURNO · leitura · origem=Code
+
+RESUMO: bloqueia 25 | proximo: atualizar a base da obra para ae908416b, corrigir os 10 resultados de OBRA e repetir a inteira | onde: app/docs/PROMPTS.md:3613
+
+A foto da pista `5385f44f` é filha de `96098512` e acrescenta apenas `app/r.md`. O diff da obra foi conferido contra a base da worktree `59600163` e os pontos de falha foram comparados com o main `ae908416b`. As linhas abaixo são da foto, salvo quando indiqué o main. `bin/suite.sh:417–437`
+
+```text
+relatorios.tests.test_pdf_sem_regra_propria.Col297MadrugadaDeForaTest.test_o_juiz_NAO_reclama_a_madrugada_para_a_competencia | classe: OBRA | A projeção nova descarta a batida de 21/09 fora da janela cujo PK o teste espera encontrar com a data civil. | onde: app/relatorios/tests/test_pdf_sem_regra_propria.py:131, app/ponto/turnos.py:3047, app/ponto/turnos.py:3053
+chamados.tests.test_contract_crons.ContratoCronsTest.test_por_empresa_expande_universo | classe: AMBIENTE | A renderização aborta com `CronNaoCabe` depois de vencida a marca da foto. | onde: app/chamados/tests/test_contract_crons.py:59, app/config/crons.py:271, app/core/tests/marca_cron15.py:27
+chamados.tests.test_contract_crons.ContratoCronsTest.test_sem_duplicata | classe: AMBIENTE | A renderização aborta com `CronNaoCabe` depois de vencida a marca da foto. | onde: app/chamados/tests/test_contract_crons.py:51, app/config/crons.py:271, app/core/tests/marca_cron15.py:27
+chamados.tests.test_contract_crons.ContratoOrquestracaoA5Test.test_allowlist_nao_esta_podre | classe: AMBIENTE | A coleta de pares de cron aborta com `CronNaoCabe` depois de vencida a marca da foto. | onde: app/chamados/tests/test_contract_crons.py:109, app/config/crons.py:271, app/core/tests/marca_cron15.py:27
+chamados.tests.test_contract_crons.ContratoOrquestracaoA5Test.test_ordem_dos_estagios_diarios | classe: AMBIENTE | A coleta de pares de cron aborta com `CronNaoCabe` depois de vencida a marca da foto. | onde: app/chamados/tests/test_contract_crons.py:104, app/config/crons.py:271, app/core/tests/marca_cron15.py:27
+chamados.tests.test_contract_crons.ContratoPipelineB6Test.test_placar_acusa_dependencia_quebrada | classe: AMBIENTE | O cálculo dos horários esperados aborta com `CronNaoCabe` depois de vencida a marca da foto. | onde: app/chamados/tests/test_contract_crons.py:405, app/core/management/commands/pipeline_placar.py:45, app/core/tests/marca_cron15.py:27
+chamados.tests.test_contract_crons.ContratoPipelineB6Test.test_sem_sobreposicao_no_bloco_diario | classe: AMBIENTE | A leitura do horário derivado aborta com `CronNaoCabe` depois de vencida a marca da foto. | onde: app/chamados/tests/test_contract_crons.py:349, app/config/crons.py:271, app/core/tests/marca_cron15.py:27
+chamados.tests.test_contract_crons.ContratoPlacarA5Test.test_MORDE_a_corrente_nao_viaja_INLINE_na_linha | classe: AMBIENTE | A renderização aborta com `CronNaoCabe` antes de o teste inspecionar as linhas. | onde: app/chamados/tests/test_contract_crons.py:155, app/config/crons.py:271, app/core/tests/marca_cron15.py:27
+chamados.tests.test_contract_crons.ContratoPlacarA5Test.test_MORDE_nenhuma_linha_renderizada_passa_do_TETO_do_cron | classe: AMBIENTE | A renderização aborta com `CronNaoCabe` antes da medição do comprimento das linhas. | onde: app/chamados/tests/test_contract_crons.py:140, app/config/crons.py:271, app/core/tests/marca_cron15.py:27
+chamados.tests.test_contract_crons.ContratoPlacarA5Test.test_exit2_e_alarme_nao_erro | classe: AMBIENTE | O placar aborta com `CronNaoCabe` ao calcular os horários esperados. | onde: app/chamados/tests/test_contract_crons.py:201, app/core/management/commands/pipeline_placar.py:45, app/core/tests/marca_cron15.py:27
+chamados.tests.test_contract_crons.ContratoPlacarA5Test.test_placar_acusa_nao_rodou_e_erro | classe: AMBIENTE | O placar aborta com `CronNaoCabe` ao calcular os horários esperados. | onde: app/chamados/tests/test_contract_crons.py:181, app/core/management/commands/pipeline_placar.py:45, app/core/tests/marca_cron15.py:27
+chamados.tests.test_contract_crons.ContratoPlacarA5Test.test_toda_linha_renderizada_passa_pelo_envelope | classe: AMBIENTE | A renderização aborta com `CronNaoCabe` antes da verificação do envelope. | onde: app/chamados/tests/test_contract_crons.py:121, app/config/crons.py:271, app/core/tests/marca_cron15.py:27
+chamados.tests.test_cron_longo_sai_da_medida.CronLongoSaiDaMedidaTest.test_o_derivado_respeita_o_PISO_do_dump | classe: AMBIENTE | A duração de 87 min exige início às 03:56, aquém do piso de 04:05, e a marca da foto venceu. | onde: app/chamados/tests/test_cron_longo_sai_da_medida.py:68, app/config/crons.py:266, app/core/tests/marca_cron15.py:27
+chamados.tests.test_cron_longo_sai_da_medida.CronLongoSaiDaMedidaTest.test_o_derivado_termina_ANTES_do_vizinho_com_a_tolerancia | classe: AMBIENTE | Com 87 min e 2 min de tolerância, a sombra excede a janela antes do vizinho e a marca da foto venceu. | onde: app/chamados/tests/test_cron_longo_sai_da_medida.py:57, app/config/crons.py:266, app/core/tests/marca_cron15.py:27
+chamados.tests.test_cron_longo_sai_da_medida.MedicaoAusenteLevantaTest.test_MORDE_com_medida_ele_deriva_como_sempre | classe: AMBIENTE | A medida de 5.188 s está presente e excede a janela, então a derivação lança `CronNaoCabe` após o vencimento da marca. | onde: app/chamados/tests/test_cron_longo_sai_da_medida.py:136, app/config/crons_duracao.json:78, app/core/tests/marca_cron15.py:27
+core.tests.test_contract_crons_duracao_horario.DuracaoSoDoHorarioTest.test_horario_livre_e_nome_desconhecido_contam_sempre | classe: AMBIENTE | A enumeração lê o horário da sombra e aborta com `CronNaoCabe` depois de vencida a marca da foto. | onde: app/core/tests/test_contract_crons_duracao_horario.py:54, app/config/crons.py:350, app/core/tests/marca_cron15.py:27
+chamados.tests.test_e3_c8b_sem_banco.CargaBasicaLeitura.test_carregar_batidas_uma_vez_sem_executar_pareador | classe: OBRA | `CargaDaJanela.turnos` passou a chamar `_turnos_com_contexto`, método ausente no `SimpleNamespace` da fixture. | onde: app/chamados/tests/test_e3_c8b_sem_banco.py:538, app/ponto/turnos.py:3146
+api.tests.test_espelho_app_fonte_e_geometria.TurnoAbertoPelaGeometriaTest.test_MORDE_o_card_diz_o_que_a_GEOMETRIA_diz_e_nao_o_que_o_motor_diz | classe: OBRA | Após as mudanças de fecho, o motor devolve `False` na pré-condição que exigia período aberto, antes de o teste consultar o card, com o ramo exato do fecho [nao verificado]. | onde: app/api/tests/test_espelho_app_fonte_e_geometria.py:301, app/api/tests/test_espelho_app_fonte_e_geometria.py:318, app/ponto/motor_calculo_v2.py:557
+core.tests.test_medida_turno_do_par.CatracaTurnoDoParTest.test_CATRACA_composicao_congelada_exige_registro_no_mesmo_commit | classe: OBRA | O censo da composição passou a alcançar novas funções, entre elas `janela_he.marco_de_saida` via `_c9_do_par`, e o registro congelado ficou defasado. | onde: app/ponto/turnos.py:174, app/ponto/turnos.py:322, app/core/tests/test_medida_turno_do_par.py:517
+core.tests.test_medida_turno_do_par.CatracaTurnoDoParTest.test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit | classe: OBRA | O diff deslocou ocorrências rastreadas pelo censo, como `_pares_marcados` de 812 para 816, sem atualizar o registro congelado. | onde: app/ponto/turnos.py:816, app/core/tests/test_medida_turno_do_par.py:256, app/core/tests/test_medida_turno_do_par.py:563
+chamados.tests.test_e3_c8b_sem_banco.AlimentacaoC6.test_ausencia_alimentada_nao_pode_sumir_ou_ser_de_outro_colab | classe: OBRA | Ao retirar a ausência da carga, o teste chega ao juiz cujo `janela_com_pad` isolado carece do novo `_PAD_FECHO`, e `pergunta_viva` devolve `False` ao capturar a exceção. | onde: app/chamados/tests/test_e3_c8b_sem_banco.py:312, app/chamados/tests/e3_c8b_apoio.py:139, app/ponto/turnos.py:1851, app/chamados/juizes.py:1590
+chamados.tests.test_e3_c8b_sem_banco.AlimentacaoC6.test_memo_avulso_nao_contamina_nem_e_contaminado_pela_carga | classe: OBRA | A consulta com carga sem ausência alcança o `janela_com_pad` isolado sem `_PAD_FECHO` e devolve `False` antes da comparação do memo. | onde: app/chamados/tests/test_e3_c8b_sem_banco.py:325, app/chamados/tests/e3_c8b_apoio.py:139, app/ponto/turnos.py:1851, app/chamados/juizes.py:1590
+chamados.tests.test_e3_c8b_sem_banco.AlimentacaoC6.test_turno_textual_fechado_e_trilha_com_e_sem_carga (fechado=True, auditada=False) | classe: OBRA | O juiz registra `juiz_indisponivel` porque o `janela_com_pad` isolado carece de `_PAD_FECHO`, e o teste esperava a lista de erros vazia. | onde: app/chamados/tests/test_e3_c8b_sem_banco.py:449, app/chamados/tests/e3_c8b_apoio.py:139, app/chamados/juizes.py:1592
+chamados.tests.test_e3_c8b_sem_banco.AlimentacaoC6.test_turno_textual_fechado_e_trilha_com_e_sem_carga (fechado=False, auditada=True) | classe: OBRA | O mesmo `NameError` ocorre na consulta de completude antes da consulta à trilha e deixa a lista de erros preenchida. | onde: app/chamados/tests/test_e3_c8b_sem_banco.py:449, app/chamados/tests/e3_c8b_apoio.py:139, app/chamados/juizes.py:865
+chamados.tests.test_e3_c8b_sem_banco.AlimentacaoC6.test_turno_textual_fechado_e_trilha_com_e_sem_carga (fechado=False, auditada=False) | classe: OBRA | A captura do erro de `_PAD_FECHO` devolve `False` onde o subteste esperava que a pergunta continuasse viva. | onde: app/chamados/tests/test_e3_c8b_sem_banco.py:447, app/chamados/tests/e3_c8b_apoio.py:139, app/ponto/turnos.py:1851, app/chamados/juizes.py:1593
+```
+
+**Cron e montagem.** Os 15 erros de AMBIENTE têm a mesma causa. A foto lê `sombra.sh = 5188` s do JSON versionado, que arredonda para 87 min e excede os 78 min disponíveis. Em 07/12, a marca da foto já tinha vencido em 27/11. O main tem a mesma medida e mantém a falha esperada até 12/12, pelo relógio de São Paulo. Em uma árvore atualizada com essa marca, os 15 devem voltar a ser falhas esperadas dentro do prazo. Resultado de nova execução [nao verificado]. `app/config/crons_duracao.json:78`, `app/config/crons.py:146–160`, `app/config/crons.py:266–271`, `app/core/tests/marca_cron15.py:27,52–65` na foto e `app/core/tests/marca_cron15.py:30,55–82` no main.
+
+Repetir a mesma foto com a montagem padrão, que usa `tmpfs` em `/app/logs` e `/app/media`, não cura nenhum dos 25 resultados do anexo. A derivação lê `/app/config/crons_duracao.json`, já presente na foto. Montagem efetivamente ausente na pista [nao verificado]. `bin/arvore_do_push.sh:81`, `bin/suite.sh:523–526,563–569`, `app/config/crons.py:146–160`, `app/config/crons_duracao.json:78`.
+
+**Confronto com o main.** O main mantém as PKs do pad no mapa civil e usa a carga histórica, exerce o caso do card com divergência injetada, substitui o teste que chamava `turnos` num `SimpleNamespace` e usa `timedelta` diretamente em `janela_com_pad`. As catracas de composição e linhas têm registros próprios no main. Execução comparativa dos casos no main [nao verificado]. `app/ponto/turnos.py:1859,3051–3057,3087–3095,3168,3339–3342`, `app/api/tests/test_espelho_app_fonte_e_geometria.py:307–324`, `app/chamados/tests/test_e3_c8b_sem_banco.py:536`, `app/core/tests/test_medida_turno_do_par.py:128,529,585` no main.
+
+**Pouso.** Dos 25 blocos, 10 são OBRA, 15 são AMBIENTE e zero se enquadram em BASE pela definição pedida. `Fatia2RegistroTest` e `bin/tests/test_alarme_vigia_a_sessao.sh` são as duas exceções admitidas e nenhum aparece no anexo. A inteira fornecida bloqueia o pouso. `app/docs/PROMPTS.md:3613,3616` no main.
+
+Entrega em texto, conforme a regra de somente leitura.
 
 ## 07/12 10:42 · sessao 467cfafb3fe1 · CADEIA-DO-CONTRATO-20 · construtor · origem=Code
 
@@ -1740,26 +2253,4 @@ Cada janela de novembro tem 31 dias, totalizando 27.497 dias-par para os 887 par
 
 O envelope executa `tenant_command shell --schema=juliani` com a aplicação montada somente para leitura. Sua preparação altera credencial e grants, grava a cópia temporária e apensa a trilha. Esses efeitos importam se o requisito de zero escrita se estender à futura execução do envelope. `bin/sonda_leitura.sh:115-143,153-164,191-193,216-217,235-250`.
 
-## 07/12 09:53 · sessao 8b35978c4c3c · - · - · origem=Ronald (tmux)
-
-A janela da sonda é `janela_competencia(colab.empresa, 11, 2026)`, como no leitor da grade do fechamento. Os limites são inclusivos e somam 31 dias para qualquer corte configurado. O recorte admissão/demissão pertence à pergunta de retenção e fica fora da janela pedida. `app/folha/export.py:47-51`, `app/folha/export.py:329-338`, `app/folha/export.py:1374-1389`, `app/ponto/janelas.py:22-33`, `app/ponto/janelas.py:48-69`.
-
-O caminho em lote existente usa `_carga_do_cadastro(por_jan, col)` e passa `cadastro=cad[(cid, ini)]`, `sem_motor=True` e `cxr=cxr_lavrado()(cid, ini)` a `InsumosDoDono`. A chamada `.dono(dia)` delega ao juiz real. `None` significa `sem_dono`, enquanto `sem_divergencia` fica zero sob a instrução de consultar todos os dias. O E6 original só consulta dono após detectar uma diferença diária de minutos. `app/escala/services/cadastro_realidade.py:185-202`, `app/escala/services/cadastro_realidade.py:565-597`, `app/ponto/services/cxr_na_lista.py:152-185`, `app/ponto/management/commands/e6_oraculo.py:98-110`, `app/ponto/management/commands/e6_oraculo.py:182-195`, `app/ponto/management/commands/e6_oraculo.py:331-378`.
-
-A precedência pedida é própria da agregação mensal. Os três pontos consultados definem o dono diário, destinos, somas e ordem de exibição. `app/docs/LEIS.md:122`, `app/core/placar_estrutural.py:116-141`, `app/ponto/management/commands/e6_oraculo.py:98-110`, `app/ponto/management/commands/e6_oraculo.py:378-381`, `app/ponto/management/commands/e6_oraculo.py:425-439`.
-
-O teto calculado é 27.497 dias-par, usando os 887 pares relatados [nao verificado]. A sonda pode consultar 31 vezes por colaborador distinto e reutilizar a contagem para suas rubricas. Tempo estimado na ordem de minutos [nao verificado], com custo também dependente do histórico de batidas e da lavra. `app/ponto/management/commands/e6_oraculo.py:156-180`, `app/ponto/management/commands/e6_oraculo.py:207-212`, `app/ponto/turnos.py:3138-3183`.
-
-O envelope executa `tenant_command shell --schema=juliani` com os mounts da árvore e da sonda em leitura. O envelope mantém credencial, grants, arquivo temporário e trilha operacional próprios. `bin/sonda_leitura.sh:121-143`, `bin/sonda_leitura.sh:153-164`, `bin/sonda_leitura.sh:216-218`, `bin/sonda_leitura.sh:235-250`.
-
-## 07/12 09:52 · sessao 744e1a131f4b · PAR-PELO-TURNO · construtor · origem=Code
-
-**PAR-PELO-TURNO cura_c2 — achado.** Na cópia, o 12x36 e o Turno Partido passaram a excluir os pares C9 da HE automática usando a mesma leitura da Gestão. No feriado de controle, o par no teto manteve os 732 minutos de dobra. [Motor](/home/ronald/wt-codex-par-pelo-turno-222914/app/ponto/motor_calculo_v2.py:557) · [Teste](/home/ronald/wt-codex-par-pelo-turno-222914/app/ponto/tests/test_motor_he_c9.py:68) [nao verificado]
-
-O RED inicial teve 10 falhas de asserção. Após a cura, os quatro testes novos e o recorte de 32 testes passaram em memória. Os cinco mutantes voltaram a falhar ao esvaziar a leitura C9, desligar a guarda da ata, retirar o bloqueio no 12x36, retirar o filtro diário ou reincluir o C9 na soma semanal. A suíte Django e a certificação pelo Code e pelo Opus ficam [nao verificado]. [RED, mutantes e comandos](/home/ronald/wt-codex-par-pelo-turno-222914/app/r.md:25) [nao verificado]
-
-Há dois pontos pendentes. O Comercial e o oráculo ainda geram HE na fixture por caminhos fora do aval. A igualdade entre a HE retirada e o sinal da Gestão valeu na dobra integral e na base semanal ensaiadas. No dia comum, a cura retirou 465 minutos de HE e a Gestão mostrou os 945 minutos do vão bruto. [Pendências](/home/ronald/wt-codex-par-pelo-turno-222914/app/r.md:35)
-
-O commit ficou pendente pela vedação expressa do brief. O corpo com `LEI-AKITA` e `OBRA` está no [r.md](/home/ronald/wt-codex-par-pelo-turno-222914/app/r.md:40). [nao verificado]
-
-_11161 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11163 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
