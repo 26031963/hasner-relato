@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 14:26** · publicado em **07/12/2026 14:31** (UTC-3)
+> Ultima resposta processada: **07/12/2026 14:32** · publicado em **07/12/2026 14:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 14:32 · sessao 5324029be82e · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: exigir vínculo inequívoco no POST sem PK e validar a entrada antes de salvar uma saída | onde: app/ponto/views.py:1663
+
+## 1. Os bloqueios da c12 foram curados na origem para o POST com PK
+
+- **Seleção após 48h.** O GET limita as opções a 48h. O POST procura a PK no histórico julgado pelo núcleo e exige que o turno continue aberto. Reexecutei o teste contra a cópia do pai `64b1a8b59`. Na avulsa, o pai aprovou com FK vazia e zero chamadas ao escritor. No lote, chamou o escritor, mas a FK também ficou vazia. Na c14, os dois modos preservam a PK e chamam o escritor uma vez para a saída da manhã seguinte. O controle adicional cobre entrada retratada ou fechada entre GET e POST e exige recusa sem criar justificativa. `app/ponto/views.py:1606`, `app/ponto/views.py:1647`, `app/ponto/tests/test_justificativa_entrada_c13.py:148`, `app/ponto/tests/test_justificativa_entrada_c13.py:163`, `app/ponto/tests/test_justificativa_entrada_c13.py:221`.
+- **Dois turnos no mesmo dia.** O `<select>` agora envia a PK. Reexecutei o teste no pai e obtive a PK das 06h e **15h** nos dois modos. Na c14, a escolha das 19h chega ao DP com **2h**. No caso adicional em memória, escolhi 19h, informei saída às 06h do dia seguinte e enviei uma `data_turno` divergente. A avulsa recebeu a PK das 19h, o dia de início e **11h**. Com a saída inserida na alimentação do núcleo, o turno das 19h fechou e o das 06h ficou aberto. `app/templates/ponto/justificativa_form.html:28`, `app/ponto/views.py:1657`, `app/ponto/tests/test_justificativa_entrada_c13.py:176`, `app/ponto/turnos.py:3139`.
+
+## 2. O POST sem PK ainda tem dois bloqueios
+
+1. **Escolhe a cobrança de menor PK e pode devolver sucesso com vínculos divergentes.** O filtro exige cobrança viva do colaborador, módulo do catálogo e célula ligada no dia julgado. `order_by('pk')` seguido de `next()` resolve qualquer empate. Com duas cobranças elegíveis na mesma célula, o POST escolheu a primeira. Com uma pendente cuja origem era a segunda, o POST manteve essa origem e apontou a primeira cobrança para a mesma justificativa. Com a primeira já apontando para outra justificativa, a porta de vínculo devolveu `False` e o POST ainda respondeu sucesso. Reproduzi os três estados em memória. Os testes c14 têm uma única cobrança elegível. Incidência em produção [nao verificado]. `app/ponto/views.py:1660`, `app/ponto/views.py:1689`, `app/ponto/views.py:1703`, `app/chamados/services/vinculos.py:81`, `app/ponto/tests/test_justificativa_celula_c14.py:16`.
+2. **Aceita uma saída sem identificar a entrada que ela encerra.** Com uma única cobrança elegível, enviei `saida_informada` sem PK. O POST devolveu sucesso e gravou a saída com FK vazia. Avulsa e lote recusaram depois, com zero chamadas ao escritor. Com uma pendente já ligada às 06h e uma saída informada às 21h para o turno das 19h, o mesmo POST conservou a FK das 06h. As duas aprovações chamaram o escritor e a avulsa avisou **15h**. Os testes c14 enviam descrição sem saída. `app/ponto/views.py:1640`, `app/ponto/views.py:1683`, `app/ponto/views.py:1693`, `app/ponto/services/justificativa.py:132`, `app/ponto/services/justificativa.py:186`, `app/ponto/views.py:1849`, `app/ponto/tests/test_justificativa_celula_c14.py:43`.
+
+A regressão original da c13 está documentada no teste C5, que enviava só o dia e falhava ao buscar a justificativa. Os dois testes c14 passaram localmente e cobrem a precedência da célula e a preservação da entrada existente. A execução desses dois testes contra o commit exato `12f47d706` consta do anexo. Reexecução independente nesse commit [nao verificado]. `app/chamados/tests/test_c5_canal.py:56`, `app/ponto/tests/test_justificativa_celula_c14.py:49`, `app/ponto/tests/test_justificativa_celula_c14.py:61`.
+
+## 3. Leitores e dinheiro
+
+- O painel lê o chamado de origem e a hora da entrada. A materialização retroativa compara a saída com essa hora, e o Resolver exige entrada apurável. O encerramento usa `chamado_origem`, enquanto a premissa do chamado e a retratação também consultam o ponteiro inverso. Os testes novos param na chamada simulada ao escritor ou na gravação simulada dos ponteiros. Cobertura desses leitores com ponteiros divergentes [nao verificado]. `app/ponto/views.py:1737`, `app/templates/ponto/partials/painel_justificativa.html:128`, `app/ponto/services/justificativa.py:487`, `app/ponto/services/veredito_celula.py:322`, `app/ponto/services/justificativa.py:33`, `app/ponto/services/justificativa.py:274`, `app/chamados/models.py:1333`.
+- O fechamento lê `status='aprovada'` e `data_turno`. A aprovação invalida o carimbo e uma batida criada aciona o recálculo. O mesmo resultado alimenta o mensal e o `DiaPago`. O TXT lê os valores do mensal. O delta provado aqui é de vínculo, aprovação e chamadas ao escritor. Horas pagas, reais, linhas de `DiaPago` e bytes do TXT [nao verificado]. `app/ponto/services/fechamento.py:871`, `app/ponto/services/fechamento.py:1420`, `app/ponto/services/fechamento.py:2006`, `app/ponto/registro_batida.py:221`, `app/folha/export.py:823`.
+
+## 4. Diff, testes e LEI-AKITA [nao verificado]
+
+- Na comparação das cópias c12 → c14, os dez arquivos alterados reutilizam o núcleo, o juiz de dia do chamado e os escritores existentes. O ramo sem PK é novo. O `except Exception` interno saiu, entrou `except IntegrityError` e a captura genérica da casca continua. Nesse recorte, zero alterações em `motor_calculo_v2.py` ou nas portas da exportada. No acumulado, o passivo usa o dia canônico para classificar a competência e pode chamar a regeneração em exportada. `app/ponto/views.py:1589`, `app/ponto/views.py:1641`, `app/ponto/views.py:1703`, `app/ponto/services/justificativa.py:202`, `app/chamados/services/passivo_validado.py:369`, `app/chamados/services/passivo_validado.py:523`.
+- No mesmo recorte, zero testes apagados e zero marcas novas de `skip` ou `xfail`. O lote ganhou a exigência de duas chamadas ao escritor. O GET ganhou a asserção da PK. Dedup e vínculo na virada passaram de `data_turno` para `entrada_pk`, retirando desses testes a cobertura do envio legado com cobrança sem célula. Rodei **81 testes sem banco**, todos verdes. Reproduzi o vermelho da Fatia 2 no mesmo assert nas duas cópias. A inteira fornecida reporta **19.818 testes, 1 falha, 95 skips e 43 expected failures**. Inteira independente e comparação direta com o `main` [nao verificado]. `app/ponto/tests/test_lote_justificativas_honesto.py:47`, `app/ponto/tests/test_turnos_abertos_nucleo.py:79`, `app/ponto/tests/test_justificativa_dedup.py:56`, `app/ponto/tests/test_vinculo_justificativa_cross_day.py:48`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254`.
+- **Single Source of Truth** descreve a c13 para a identidade e o dia do turno selecionado. Descreve a c14 para o dia da cobrança, que vem da célula via `dia_do_fato`. A identidade da cobrança continua decidida localmente pela menor PK, inclusive quando o vínculo já gravado aponta para outra. A linha LEI-AKITA foi avaliada pelos anexos. Texto literal dos dois commits [nao verificado]. `app/docs/GLOSSARIO.md:11`, `app/docs/LEIS.md:144`, `app/ponto/views.py:1657`, `app/chamados/juizes.py:103`, `app/ponto/views.py:1663`, `app/ponto/views.py:1689`.
+
+**REPROVA** (`app/ponto/views.py:1663`, `app/ponto/views.py:1685`).
 
 ## 07/12 14:26 · sessao 84fdaab9da08 · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -263,14 +292,4 @@ No calculador, escolhi `nao_decide` para declarar a falta de teto nas cinco rubr
 
 O commit e a retirada do relatório da árvore ficaram bloqueados pelos limites de escrita da cópia. O [r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:1) contém o diff stat, os hunks, as medições e o corpo do commit. Suíte com Django real, certificação pelo Code e pelo opus, e produção ficam **[nao verificado]**. [nao verificado]
 
-## 07/12 13:36 · sessao 68c0c416aee8 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-A cura da c13 está na cópia. O POST vincula a PK escolhida entre os turnos abertos julgados pelo núcleo. O corte de 48h vale só para o GET. Entrada fechada, retratada ou de outro colaborador gera recusa explícita. As aprovações avulsa e em lote recusam saída informada sem entrada apurável. [POST](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/views.py:1637) · [Aprovação](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/services/justificativa.py:132)
-
-**186 testes sem banco passaram.** Os sete REDs deram 13 falhas de asserção no pai e passaram na cura. O formulário enviado após 48h chegou ao escritor uma vez em cada modo. A escolha das 19h chegou com **PK 2 e 2h**. Passaram os controles da virada, das três cascas S148 com PK 1 e do julgamento de tipo cru. [REDs e controles](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:21) [nao verificado]
-
-Os mutantes falharam como esperado ao restaurar o `value` comum, aceitar a primeira entrada pelo dia, reaplicar as 48h no POST com FK vazia, gravar FK vazia no lugar da recusa, suprimir a guarda do DP, preservar a FK antiga da pendente e permitir a troca de entrada sem nova hora de saída. [Saídas dos mutantes](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:37)
-
-O `HEAD` segue na base. O índice da worktree fica fora das raízes autorizadas, então o stage e o commit ficaram pendentes. O `r.md` permanece na cópia com o diff stat, os hunks e a mensagem de commit. Suíte inteira e controles ORM [nao verificado]. [Entrega ao Code](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:57) [nao verificado]
-
-_11237 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11238 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
