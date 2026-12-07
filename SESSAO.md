@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 07/12/2026 20:40:10.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1679.6 MB). Acoes na janela: **1195**.
+**Medido em 07/12/2026 20:45:49.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1679.6 MB). Acoes na janela: **1193**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -1203,5 +1203,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 08:53:39 | Bash |  | `cd /home/ronald/saas-hasner; cut -c1-200 /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/b8bfh9ocs.output; date +%H:%M` |
 | 08:48:33 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
 | 08:48:28 | Bash |  | `cd /home/ronald/saas-hasner; cut -c1-200 /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/bizljrmvy.output; date +%H:%M` |
-| 08:43:23 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
-| 08:43:18 | Bash |  | `cd /home/ronald/saas-hasner; cut -c1-200 /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/b242h80tn.output; bin/trava_teste.sh --quem 2>&1 \| cut -c1-120; date +%H:%M` |
