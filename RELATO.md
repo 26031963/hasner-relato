@@ -1135,6 +1135,7 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c11/r.rc (15:16 rc=0) -- vermelho bloqueia 7: BOB pela L-032 = 106 trab/101 fora/0 HE (teste congela 166), oraculo noturno prorrogado 480x390, duracao com 2 leitores de cadastro, 8 pontos O280 alterados, G03 perdeu o controle, commit/DIFF [nao verificado] -> construtor_c12 Codex (wt 092125, anexo o laudo; O280 por conta da regra ponto a ponto).
 - 15:23 colhido ORACULO-E6-43-DEFEITOS inteira_c15/r.rc (15:23 rc=1): Ran 19781 FAILED 2 = Fatia2RegistroTest (base) + core.tests.test_smoke_clique_ausencia_efeito atestado_como_falta, Chromium Fetch.fulfillRequest (classe FLAKE-SMOKE-CHROMIUM, 10 inteiras com a assinatura); o diff nao toca template/static/ausencia -> modulo isolado flake_c15 na mesma wt (precedente flake_c2).
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
+- 16:32 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 construtor_o4/entrega.rc (16:31 rc=0): verde, sha 31f51b4c0 (pai 66d5bdd95); B1 ancora=merge --no-ff com OBRA:, B2 `! <ID>`, B3 sufixo DDMM-HHMM, B4 escritor unico --grava-confere com sha256 do r.md, M5 verificador prova censo; selos censo 16:30 / disjuntor 16:21 / hook 16:12 rc=0, 43 mutantes mortos, RED 109 FALHA contra 66d5bdd95 -> verif_c4s (agente verificador opus)
 - 16:04 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO inteira_c8/r.rc (16:03 rc=1): FAILED 2 de 19784 -- 1 fora da base (DublePerguntaConformeTest.test_contagem_dos_asserts_igual_ao_main) + Fatia2RegistroTest (base); cura = Codex construtor, LIMITE ate 10/12 04:27 -> FOLHA entra no PAREI codex-LIMITE; RETOMADA em logs/FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO/PROXIMO.md. Item (2) do aval FINALIZA-O-QUE-DER cumprido (PAR c13 e FOLHA c8 colhidas)
 - 15:54 colhido PAR-PELO-TURNO inteira_c13/r.rc (15:50 rc=1): FAILED 9 de 19821 -- 8 fora da base (CatracaTurnoDoParTest x5, ContractNoBatidaDateTest.test_registro_por_sitio, C8cSemBanco.test_selo_turno_sem_derivacao_nova, EncerramentoChromiumTest) + Fatia2RegistroTest (base); cura e app/ = Codex construtor, LIMITE ate 10/12 04:27 -> PAR entra no PAREI codex-LIMITE; RETOMADA em logs/PAR-PELO-TURNO/PROXIMO.md
 - 15:50 PRE-APROVADO (b): topo -- PAREI censo-AVAL-CONFERIDO desce RESPONDIDA (obra em construtor_o4); PAREI codex-LIMITE nomeia as 4 obras que esperam o Codex (rc_sem_colher: ORACULO OCIOSA SEM-LINHA 15:48)
@@ -6099,6 +6100,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**07/12 16:31:44 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:86b22b19c5 (338 car., na trilha privada)
 
 **07/12 15:55:19 disjuntor (NEGOU CHAVE)** -- agente a15c88c7b9db99ed7 -- Bash -- alvo sha1:d37513fd04 (748 car., na trilha privada)
 
