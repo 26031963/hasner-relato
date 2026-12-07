@@ -794,6 +794,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 22:49 colhido ACORDA-FATIA2-0612 construtor_c5/r.rc (22:47 rc=2): PRE_CHECK, logs/ vazio deixado pela o2 na wt (antes, __pycache__); rmdir e relancada
 - 22:55 colhido ORACULO-E6-43-DEFEITOS construtor_c6/r.rc (22:53 rc=0): achado -- causas 2-11 curadas com mutante (commit wt 76700f973); causa 1 (teto do template em dia sem DNA) conflita A6b/A9/B26 (par fechado) x L-084/C9 (saida orfa): tirar o teto fecha os dois. Django nao verificado no Codex
 - 22:55 DESPACHO ORACULO-E6-43-DEFEITOS: red_c6 (ponto core escala chamados, copia de 76700f973) -> suite | qual lei decide a causa 1 -> Codex leitura_lei_c7
+- 22:59 colhido EXPIRACAO-DA-ABERTA-COPIA-ANTIGA remerge_2231/r.rc (22:53 rc=1): Ran 19755, FAILED failures=1, unica falha ponto Fatia2RegistroTest test_MORDE (linha 257), mas a mensagem nomeia o 2o nome do contrato e nao o 1o: a linha 22:29 deste RELATO passou a citar o 1o nome, e o teste le o RELATO. Mensagem diferente = nao IDENTICA pela letra do VERMELHO-DE-BASE-0612-2210 -> volta do main do mesmo teste em f41274847 (logs/VERMELHO-DE-BASE-0612-2210/volta_main_fatia2); IDENTICA la = item 1 vale, opus final novo sobre a arvore 879492637
+- 22:59 colhido PIRAMIDE-DOS-JUIZES P0/leitura_c15/r.rc (22:55 rc=0): bloqueia 1 -- censo parcial 124 fichas b Sim, 1.311 pares ficha x sitio, 51 recalculadores; HL31 provado (gaveta 1 x CSV 0, holerite/views.py:1068-1083); faltam as fichas b nominais de c4/c8/c10/c12/c13 -> leitura_c16
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -5742,6 +5744,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**06/12 22:57:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d3605f6810 (307 car., na trilha privada)
 
 **06/12 22:40 vigia da esteira** -- esteira em espera de janela: 0 fatias prontas, reabre 00:00.
 
