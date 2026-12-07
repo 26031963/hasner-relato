@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 09:29** · publicado em **07/12/2026 09:29** (UTC-3)
+> Ultima resposta processada: **07/12/2026 09:34** · publicado em **07/12/2026 09:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 09:34 · sessao c5c7ff406167 · PAR-PELO-TURNO · construtor · origem=Code
+
+**Vermelho. A Gestão de HE recebeu o sinal de conferência dos pares C9. O bloqueio de HE automática segue pendente.** Na base `2e3ccd605`, as linhas 1935–1947 tratam de intrajornada. A dobra e a soma de excedentes ficam fora do trecho autorizado. [r.md](/home/ronald/wt-codex-par-pelo-turno-222914/app/r.md:1) · [motor_calculo_v2.py:1935](/home/ronald/wt-codex-par-pelo-turno-222914/app/ponto/motor_calculo_v2.py:1935)
+
+- **Quatro feriados C9.** A tela lê os pares da lavra existente. O ensaio financeiro da base ficou RED com 492 min em cada uma das três rubricas de HE 100, por par, contra zero esperado. O anexo registrou 432 min por rubrica na revisão da sonda. [gestao_he.html:41](/home/ronald/wt-codex-par-pelo-turno-222914/app/templates/ponto/gestao_he.html:41) · [r.md:15](/home/ronald/wt-codex-par-pelo-turno-222914/app/r.md:15)
+- **col988.** A sonda sintética confirmou que feriado só em 30/10 não dispara a dobra do turno de 29/10 e que o excedente comum pode gerar HE 100. A origem dos +620,81 min e +23,51 min, a folga e o feriado civil de 30/10 ficam [nao verificado]. [r.md:20](/home/ronald/wt-codex-par-pelo-turno-222914/app/r.md:20)
+- **col572 e competência 12.** A causa dos −174,9 min e o dono L-099 de col572 ficam [nao verificado]. Em dezembro, o anexo mostra col450 passando a aberto e col788 trocando a saída. O ramo do pareador que tomou essas decisões fica [nao verificado]. [r.md:14](/home/ronald/wt-codex-par-pelo-turno-222914/app/r.md:14) · [r.md:16](/home/ronald/wt-codex-par-pelo-turno-222914/app/r.md:16)
+
+O teste da Gestão falhou com zero pares, passou com quatro e voltou a falhar quando o mutante trocou o retorno de `conferencias_c9` por `[]`. Rodei a view em memória com dublês nas fronteiras de Django. Renderização, suíte e certificação pelo Code e pelo opus ficam [nao verificado]. [test_gestao_he_c9.py:39](/home/ronald/wt-codex-par-pelo-turno-222914/app/ponto/tests/test_gestao_he_c9.py:39) · [r.md:24](/home/ronald/wt-codex-par-pelo-turno-222914/app/r.md:24) [nao verificado]
+
+## 07/12 09:31 · sessao 5066f8aea9cd · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+Recompus c1–c3 na cópia. O motor lê `intervalo_indenizavel` pelo vínculo do dia, aplica a pausa contratual à jornada líquida e usa as pausas batidas no adicional noturno do par. O desconto respeita o recorte da base da HE do RAMO2-B, a herança e a virada de vínculo. [motor_calculo_v2.py:2081](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/ponto/motor_calculo_v2.py:2081) · [r.md:5](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:5)
+
+Os mutantes descritos removem o ramo pré-assinalado para B1 e O280, apagam a leitura da flag para B2 e o selo estrutural, forçam a pausa do template no dia sem cadastro, passam o carimbo contratual ao cálculo do noturno ou descontam a pausa inteira da base da HE. O relatório traz o motivo de cada RED e a linha `LEI-AKITA`. [r.md:23](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:23)
+
+A catraca passou em **43 testes em memória**. O selo estrutural e o RED da cauda passaram com a cura e falharam na base e com seus mutantes. A suíte Django e os oito casos O280 em integração ficam **[nao verificado]** porque o ambiente não carrega `django.core`. A certificação fica com o Code e o Opus verificador. [r.md:41](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:41) · [manage.py:11](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/manage.py:11) [nao verificado]
 
 ## 07/12 09:29 · sessao ae9154b02a39 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -465,24 +483,4 @@ Os mutantes isolados falharam nas sondas locais.
 
 A bateria Django parou no import de `django.core`. O comando `ruff check . --no-cache --output-format concise` retornou 127. Resultados desses selos completos [nao verificado]. `app/manage.py:11`, `app/core/tests/test_contract_esmeril.py:22`
 
-## 06/12 22:48 · sessao 31c8aaaec1c6 · - · - · origem=Ronald (tmux)
-
-Conferi as 28 fichas `Sim` de Relatórios e Holerite em `p0_c14.md:37,34`, com 124 sítios enumerados no inventário parcial enviado ao agente principal. A exaustividade permanece [nao verificado], sobretudo para leitores externos e consultas ORM que compartilham registros de origens diferentes.
-
-**HL31.** A entrada `?chip=sem_ciencia` seleciona `lido` na gaveta e exclui a mesma linha do CSV. A gaveta normaliza `chip` para `estado` e expande o badge. O CSV exige igualdade literal. Com `?estado=assinado` e `chip` ausente, a gaveta exclui `lido` e o CSV inclui. Validei ambos os casos com uma linha sintética e código extraído em memória. `app/core/filtro.py:88–91,173–192`, `app/holerite/matriz.py:368–381,472–475`, `app/holerite/views.py:425–436,1075–1077`.
-
-**HL07.** Para um titular com primeiro recibo assinado e segundo sem assinatura, a matriz conta o titular em `sem_ciencia` e o resumo de entrega o exclui desse total. São dois predicados sobre os mesmos documentos. `app/holerite/matriz.py:154–160,247–265,472–475`.
-
-**RL09.** Sem certificação, o comando emite `?`. O script de cobrança descarta esse valor, converte a ausência em zero e publica `FEITO`. O portão de exportação preserva a ausência e falha a tentativa. `app/relatorios/management/commands/cartao_x_txt_divergentes.py:38–42`, `bin/gate_cobranca.sh:40–41,54–63`, `app/core/gate_cobranca.py:52–57,76–77`, `app/folha/porta_export.py:701–708,1277–1280`.
-
-Ocorrência em produção e identidade da cópia com o hash solicitado ficam [nao verificado].
-
-## 06/12 22:47 · sessao f275675772d4 · - · - · origem=Ronald (tmux)
-
-**Achado na causa 1.** Na sonda com o colaborador sintético 1, retirar o fallback do template fecha A6b (`08:00–22:00`, 840 min, teto cadastrado de 780) nas duas portas do motor e no histórico. A mesma alteração fecha C9 (`17:30–06:30 +1d`, 780 min, teto da quarta de 732), cujo teste exige entrada aberta e saída órfã nas três portas. Passar o mesmo mapa explicitamente reproduz as separações atuais. O DNA explícito continua separando C9. `app/ponto/tests/test_o280_bateria_da_lei.py:2344`, `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:640`, `app/ponto/turnos.py:1267`, `app/ponto/turnos.py:1606`
-
-As portas do motor passam `marcos_por_dia`; o único chamador que entrega `marcos_fecho` de fora do pareador é o histórico. O mesmo mapa alimenta as duas passagens finais. Na sonda com `07:00–20:00`, ambas fecham com o mapa vazio e mantêm o turno aberto com o teto de 720 min fornecido pelo template ou DNA. `app/ponto/motor_calculo_v2.py:551`, `app/ponto/motor_calculo_v2.py:985`, `app/ponto/turnos.py:1577`, `app/ponto/turnos.py:2090`
-
-Executei ambas as sondas com `PYTHONDONTWRITEBYTECODE=1 python3 -`, carregando os corpos da cópia e dublando timezone e carga. O mutante em memória substituiu `_MarcosDeFecho.get` por `return self.marcos.get(dia)`. Deixei a causa 1 pendente de decisão sobre o alcance do teto sem DNA. A execução das duas baterias Django está [nao verificado]. `app/ponto/turnos.py:1613`
-
-_11135 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11137 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
