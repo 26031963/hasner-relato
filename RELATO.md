@@ -835,6 +835,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 23:51 colhido ACORDA-FATIA2-0612 inteira_c5/r.rc (23:49 rc=1): Ran 19735, so Fatia2RegistroTest (base); selos.rc segue rc=1 (test_colher_rc) -> c6 espera o Codex
 - 23:51 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c3/r.rc (23:49 rc=75): Codex LIMITE; FOLHA espera o Codex (q.md pronto)
 - 23:59 superado VERMELHO-DE-BASE-0612-2210 volta_main_fatia2/r.rc (23:58 rc=75) -- a vez nao chegou; prova dispensada pelo SOLTA-NOITE-2-0612-2355 item 2 (mesmo assert = identica), nao se relanca
+- 00:06 colhido PAR-PELO-TURNO dinheiro1_diff/r.rc (00:03 rc=0) -- sombra main 20c8006b7 x obra 54034f4d5: FM intacto, universo igual; ABERTA Gestao colabs=291 minutos=78717 delta=+3368 (3 colabs com acrescimo), novos_bloqueios_export=0; SURPRESA: 11/2026 he_100 +2338.8 (4 colabs), he_50 +23.4 (1) contra "0 HE automatica" -> nao pousa; DESPACHO PAR-DINHEIRO1: atribuicao por sitio e por dia -> Codex leitura dinheiro1_atrib
+- 00:09 colhido EXPIRACAO-DA-ABERTA-COPIA-ANTIGA inteira_b2334/r.rc (00:06 rc=1) -- pista job 1206233316_22a5a5c1 sha 22a5a5c1 arvore 4e50c7e5 (a da solta SOLTA-NOITE-2 item 1): Ran 19776, FAILED (failures=1), a unica falha e Fatia2RegistroTest.test_MORDE_a_fatia_2_segue_REGISTRADA_com_o_pedido_de_patch, assert 'abaixo_limite' not found (mesmo assert = identica pelo SOLTA-NOITE-2 item 2); EXPIRACAO pronta, pousa depois da BECO
+- 00:09 colhido PAR-PELO-TURNO dinheiro1_atrib/r.rc (00:05 rc=75) -- Codex LIMITE
+- 00:09 DESPACHO PAR-DINHEIRO1: atribuicao da HE 100 na 11 (leitura de codigo + roteiro de sonda colab x dia) -> sonnet (Codex rc 75 LIMITE, logs/PAR-PELO-TURNO/dinheiro1_atrib/wrapper.out); saida logs/PAR-PELO-TURNO/dinheiro1_atrib_sonnet/r.md
+- 00:11 AGENTE NEGADO PAR-PELO-TURNO: sonnet leitura recusado pelo DISJUNTOR MODELO (general-purpose so construtor de lista fechada) -> dinheiro1_atrib espera o Codex sair do LIMITE e relanca o mesmo q.md; PAR segue sem pouso (DIFF surpreendeu)
+- 00:13 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR red_c5/r.rc (00:08 rc=75) -- a vez nao chegou (pista segura ORACULO red_c6, suite:3636085 desde 23:47); relancado o mesmo lanca.sh (rc anterior em r.rc.75_0008)
+- 00:13 colhido DIA-DA-BATIDA-JUIZ-UNICO red_c5/r.rc (00:08 rc=75) -- idem, relancado (r.rc.75_0008)
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -5783,6 +5790,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**07/12 00:08:48 disjuntor (NEGOU MODELO)** -- agente principal -- Agent general-purpose -- alvo sha1:3551f1eebb (39 car., na trilha privada)
 
 **06/12 23:20:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2b52f485be (434 car., na trilha privada)
 
