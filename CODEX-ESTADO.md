@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 11:39** · publicado em **07/12/2026 11:40** (UTC-3)
+> Ultima resposta processada: **07/12/2026 11:51** · publicado em **07/12/2026 11:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 11:51 · sessao 4aa2a186352b · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+Implementei a cura c7 e atualizei os sete casos da triagem. `reler` preserva o trabalhado, o desconto e a intra gravados pelo motor, inclusive com desconto zero ou duração sem janela. A HE lê a base gravada. [periodo.py](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/ponto/calculador/periodo.py:746)
+
+O teste novo falhou nos oito subcasos antes da cura, passou com a guarda e voltou a falhar quando o mutante trocou a guarda por `if True`. No ensaio em memória, o B-I28 deu **675 min trabalhados, 60 min de desconto e zero de intra, HE e HE50**. [Evidências e mutante](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:25) [nao verificado]
+
+O [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:1) traz os REDs por caso, os seletores renomeados, o censo de leitores e a linha LEI-AKITA. A suíte Django e o `PINADO` integrado ficam **[nao verificado]**. A certificação cabe ao Code e ao opus verificador. [Limites da execução](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:42) [nao verificado]
+
+## 07/12 11:50 · sessao 9cceb2aa252a · PAR-PELO-TURNO · construtor · origem=Code
+
+Entreguei as cinco curas da c5 em testes. O [r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:1) registra as funções alteradas, a lei de cada caso, os REDs e a linha LEI-AKITA. O Ruff passou nos cinco arquivos e no selo da árvore. Os casos alterados passaram no recorte local, com dublês em memória onde havia ORM. [Verificação local](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:5) [nao verificado]
+
+Mutantes reproduzidos:
+
+- Restaurar `coding: ascii` rejeita a docstring UTF-8. Restaurar a lambda que captura `bs` dispara B023. [Codificação](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:9) · [Captura](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:11)
+- Recuar só até D-2 perde três dos seis PKs e faz prevalecer a célula gravada em D-4. Projetar pelo dia civil atribui a saída a 21/10, quando o juiz a atribui a 20/10. [PKs](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:10) · [Dia do par](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:11) · [Células](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:16)
+- Nos dois partidos, retirar a exclusão diária lança 465 minutos de HE em dia comum e 780 no feriado. Somar o C9 à semana eleva a HE de 60 para 1.005 minutos. Alterar só o lançamento transfere os 60 minutos da sexta para o sábado. [Casos de HE](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:12)
+
+Suíte Django com banco, renderização do PDF e certificação pelo Code e pelo opus: [nao verificado]. [nao verificado]
+
+## 07/12 11:49 · sessao a2e8ea9f26f4 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
+
+Entreguei na cópia o patch para as oito causas do `red_c6`. Dos 19 casos pendentes, 18 foram rastreados ao adiamento da lavra. O Ramo E I20 reproduziu na base e na obra em memória, com D4 dublado. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:18)
+
+Passaram **122 testes sem banco** e **21 verificações recompiladas em memória**. A catraca do relógio passou com o teto de K6 reduzido de 3 para 1, sem alteração dos assertos. A suíte Django e a concorrência real das travas ficam **[nao verificado]**. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:44) [nao verificado]
+
+Os três testes novos falharam no HEAD c12, passaram com a cura e voltaram a falhar com seus mutantes: [nao verificado]
+
+- Derivar `hoje` do relógio do processo em vez do instante recebido. [Teste do relógio](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/tests/test_cartorio_c13_sem_banco.py:46) [nao verificado]
+- Voltar a adiar a lavra ordinária quando o Colaborador já está travado. [Teste da lavra](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/tests/test_cartorio_c13_sem_banco.py:55) [nao verificado]
+- Voltar a exigir no C6 o alinhamento do turno inteiro para cotejar a luz nominal. [Teste do C6](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/tests/test_cartorio_c13_sem_banco.py:64) [nao verificado]
+
+O commit ficou pendente por causa da proibição explícita de `git commit`. O corpo solicitado está no relatório para o Code. [Corpo do commit](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:51) [nao verificado]
 
 ## 07/12 11:39 · sessao 990b354668f9 · PAR-PELO-TURNO · leitura · origem=Code
 
@@ -2093,37 +2127,4 @@ def sondar_colab(colab, mensal, calcular_turnos, rubrica_ok, ref_gab):
 
 [truncado em 20000 de 26183 caracteres]
 
-## 07/12 10:26 · sessao fa423d7f9452 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
-
-Corrigi na cópia o laço introduzido pelo c11. O silenciamento registra a trava do colaborador. Na aprovação, `captureOnCommitCallbacks(execute=True)` executava o callback com a transação ainda aberta, e cada execução enfileirava outra antes de consultar a célula. [Caminho do laço no r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:5)
-
-O cartório agora consulta a célula antes de agendar. Quando precisa adiar, o callback aguarda o fim do `atomic`. O julgamento relê a célula sob a trava da Empresa. Mantive o teste original no `TestCase`, com as asserções de fechamento, lastro e limpeza do marcador. [cartorio.py:2363](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/services/cartorio.py:2363) · [cartorio.py:1063](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/services/cartorio.py:1063) · [Teste original:81](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/chamados/tests/test_s4_pendente_suspende_cobranca.py:81) [nao verificado]
-
-**RED-CERTO.** Os dois testes novos falharam no c11 e passaram com a cura. Mover a consulta para depois do agendamento deixou **1 callback onde se esperava 0**. Remover a guarda do `atomic` fez a captura deixar **2 onde se esperava 1**. Ao todo, passaram 68 testes locais sem banco. [Provas e mutantes no r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:13) [nao verificado]
-
-O `isola_c5` após a cura segue **[nao verificado]**. O Python local não importa `django.core`, e a integração exige o PostgreSQL de CI. O commit ficou pendente pela proibição expressa nas regras da volta. O corpo solicitado está no `r.md`. [Limite da execução](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:17) · [Corpo do commit](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:24) [nao verificado]
-
-## 07/12 10:23 · sessao 5d2faa1ea471 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-Cura c8 aplicada na cópia. **55 testes sem banco passaram**, incluindo os quatro selos afetados pelo `NameError`. [r.md:7](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:7) [nao verificado]
-
-O extrator compila a constante S148 junto com as funções, a partir do mesmo texto que os selos usam para aplicar mutações. [test_dedup_retratada_c1.py:45](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/tests/test_dedup_retratada_c1.py:45)  
-Os **300 s** continuam definidos uma única vez em produção. [registro_batida.py:7](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/registro_batida.py:7)
-
-- **RED e mutantes.** Reproduzi os 24 `NameError`. O teste novo também cai na base. Omitir a constante do trecho reproduz o erro. Injetar o valor do módulo importado ignora os 120 s da fonte mutada e falha por `ignorada_intervalo` em vez de `ok`. [test_dedup_retratada_c2.py:262](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/tests/test_dedup_retratada_c2.py:262) [nao verificado]
-- **Relógio, regressão da obra.** Fixei o instante da fixture e removi a entrada obsoleta. Os três testes do selo passaram com `unittest.TestCase` no lugar de `SimpleTestCase`. Repor a entrada faz `test_a_lista_so_encolhe` falhar novamente. [r.md:8](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:8) [nao verificado]
-- **Fatia 2, falha de base.** O mesmo `assertIn` falha no ancestral comum e no `main` local. Na cópia falta `url_autorizar_marcados`. No `main` atual falta `limite_decisao_rotulo`. O selo foi preservado. [r.md:9](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:9)
-
-O POST com ORM e a suíte Django integral ficam **[nao verificado]**. O commit ficou pendente porque o diretório Git comum está fora das raízes de escrita. O corpo `OBRA` e `LEI-AKITA` está no relatório. [r.md:11](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:11) [nao verificado]
-
-## 07/12 10:16 · sessao c2b99430d81b · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: Code rodar o recorte e os mutantes na pista | onde: app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:257
-
-- **PDF da competência 12.** O dublê agora fornece a flag, o dia de trabalho e a lista vazia de pausas. As asserções de dia herdado e igualdade tela/PDF foram preservadas. Retirar qualquer um dos três atributos reproduziu isoladamente o `AttributeError`. `app/ponto/tests/test_ramo2_heranca_vao.py:685` · `app/ponto/tests/test_ramo2_heranca_vao.py:727`
-- **L-031.** Os 16 subcasos mantêm as duas apurações e comparam os dias na ordem dos períodos, consultando o mapa de cada resultado. Restaurar a igualdade direta reproduziu a falha por identidade. Fazer `_intervalo_pre_assinalado` retornar `(None, (), 0)` devolveu 60 minutos indenizados em vez de zero no ramo isolado dos dois motores. `app/ponto/tests/test_he_intra_dobrada.py:90` · `app/ponto/tests/test_he_intra_dobrada.py:116` · `app/ponto/motor_calculo_v2.py:2081`
-- **I26-D1.** A O271 alinha 12h ao `hii` por custo. Pelo papel no turno fechado, a ata classifica a batida como entrada e deixa os dois marcos da pausa livres. O fixture declara `intervalo_indenizavel=True` só no D1, preservando **426 minutos trabalhados e 234 de atraso**. Retirar essa configuração devolveu **366 e 294** no check isolado. `app/escala/utils.py:403` · `app/escala/utils.py:514` · `app/docs/LEIS.md:79` · `app/docs/LEIS.md:111` · `app/ponto/tests/test_o280_bateria_da_lei.py:5849`
-
-O vermelho de base segue com `SELO-LE-O-RELATO-ROTACIONADO`. Sintaxe, `git diff --check` e checks em memória passaram. O recorte Django, o aceite RED-CERTO, o opus e o DIFF da rubrica 243 na sombra ficam **[nao verificado]**. O commit ficou pendente porque o Git da worktree grava metadados fora das raízes autorizadas. [app/r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:9) [nao verificado]
-
-_11175 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11178 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
