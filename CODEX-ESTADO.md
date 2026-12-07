@@ -1,7 +1,151 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 09:56** · publicado em **07/12/2026 09:55** (UTC-3)
+> Ultima resposta processada: **07/12/2026 09:56** · publicado em **07/12/2026 10:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 09:56 · sessao 2e46e06d5bfe · INVENTARIO-PELA-REGRA · leitura · origem=Code
+
+RESUMO: achado 2 | proximo: injetar DIV na VM para a rodada de leitura | onde: app/ponto/management/commands/e6_oraculo.py:182, bin/sonda_leitura.sh:191
+
+```python
+DIV_TXT = """__DIV__"""
+
+from collections import Counter, defaultdict
+from datetime import timedelta
+import re
+import sys
+
+RUBRICAS = (25, 150, 200, 243, 8069, 8792)
+TIPOS = {"dif", "so_dominio", "so_hasner"}
+DONOS = ("ESTRUTURA", "CADASTRO", "BATIDA")
+DONOS_PAR = (*DONOS, "INDEFINIDO")
+CAMPOS_DIA = (*DONOS, "sem_dono", "sem_divergencia")
+LIMITE_BYTES = 200_000
+UM_DIA = timedelta(days=1)
+
+
+def ler_pares():
+    pares = {}
+    for n, linha in enumerate(DIV_TXT.splitlines(), 1):
+        if linha.split(maxsplit=1)[:1] != ["DIV"]:
+            continue
+        campos = re.findall(r"(?<!\S)(rubrica|colab_id|tipo)=(\S+)", linha)
+        dados = dict(campos)
+        if (
+            len(campos) != 3
+            or dados.keys() != {"rubrica", "colab_id", "tipo"}
+            or not re.fullmatch(r"[0-9]{1,19}", dados["colab_id"])
+            or dados["rubrica"] not in {str(r) for r in RUBRICAS}
+            or dados["tipo"] not in TIPOS
+        ):
+            raise SystemExit(f"ERRO DIV invalida na linha {n}")
+        rubrica, cid = int(dados["rubrica"]), int(dados["colab_id"])
+        if not 1 <= cid <= 2**63 - 1:
+            raise SystemExit(f"ERRO colab_id fora da faixa na linha {n}")
+        if pares.setdefault((rubrica, cid), dados["tipo"]) != dados["tipo"]:
+            raise SystemExit(f"ERRO tipos conflitantes para o par na linha {n}")
+    if not pares:
+        raise SystemExit("ERRO nenhuma linha DIV valida. Injete __DIV__ na VM.")
+    return sorted(pares)
+
+
+def contar_dias(pares):
+    etapa = "importar_leitores"
+    cid_em_leitura = None
+    try:
+        from django.utils import timezone
+
+        from colaboradores.models import Colaborador
+        from escala.services.cadastro_realidade import _carga_do_cadastro
+        from folha.export import janela_competencia
+        from ponto.management.commands.e6_oraculo import InsumosDoDono
+        from ponto.services.cxr_na_lista import cxr_lavrado
+
+        etapa = "carregar_colabs_e_janelas"
+        agora = timezone.now()
+        hoje = timezone.localdate(agora)
+        ids = {cid for _, cid in pares}
+        colabs = Colaborador._base_manager.select_related("empresa").in_bulk(sorted(ids))
+        janelas = {cid: janela_competencia(c.empresa, 11, 2026) for cid, c in colabs.items()}
+        por_janela = defaultdict(set)
+        for cid, janela in janelas.items():
+            por_janela[janela].add(cid)
+
+        etapa = "carregar_cadastro_e_cxr"
+        _, cadastros = _carga_do_cadastro(por_janela, colabs)
+        cxr_do = cxr_lavrado()
+        ini_ref, fim_ref = janela_competencia(None, 11, 2026)
+        dias_comp = (fim_ref - ini_ref).days + 1
+        contagens = {cid: Counter(sem_dono=dias_comp) for cid in ids - colabs.keys()}
+
+        etapa = "julgar_dias"
+        for cid, (ini, fim) in janelas.items():
+            cid_em_leitura = cid
+            insumos = InsumosDoDono(
+                colabs[cid], ini, fim, hoje, agora=agora,
+                cadastro=cadastros[(cid, ini)], sem_motor=True, cxr=cxr_do(cid, ini),
+            )
+            contagem = Counter()
+            dia = ini
+            while dia <= fim:
+                dono = insumos.dono(dia)
+                if dono is None:
+                    contagem["sem_dono"] += 1
+                elif dono in DONOS:
+                    contagem[dono] += 1
+                else:
+                    raise ValueError("retorno inesperado do juiz")
+                dia += UM_DIA
+            contagens[cid] = contagem
+        return contagens
+    except Exception as erro:
+        identificador = "" if cid_em_leitura is None else f" colab_id={cid_em_leitura}"
+        raise SystemExit(f"ERRO etapa={etapa}{identificador} classe={type(erro).__name__}") from None
+
+
+def publicar(pares, contagens):
+    totais = {r: Counter() for r in RUBRICAS}
+    detalhes = []
+    for rubrica, cid in pares:
+        dias = contagens[cid]
+        dono = next((d for d in DONOS if dias[d]), "INDEFINIDO")
+        totais[rubrica][dono] += 1
+        contadores = "/".join(str(dias[d]) for d in CAMPOS_DIA)
+        detalhes.append(f"PAR rubrica={rubrica} colab_id={cid} dono={dono} dias={contadores}\n")
+
+    linhas = [
+        f"TABELA rubrica={r} " + " ".join(f"{d}={totais[r][d]}" for d in DONOS_PAR) + "\n"
+        for r in RUBRICAS
+    ]
+    linhas.append("FIM\n")
+    tamanho = sum(len(linha.encode("utf-8")) for linha in linhas)
+
+    def aviso(restantes):
+        return f"DETALHE CORTADO na sonda: {restantes} linhas\n"
+
+    if tamanho + sum(len(linha.encode("utf-8")) for linha in detalhes) <= LIMITE_BYTES:
+        linhas.extend(detalhes)
+    else:
+        reserva = len(aviso(len(detalhes)).encode("utf-8"))
+        for i, linha in enumerate(detalhes):
+            tamanho += len(linha.encode("utf-8"))
+            if tamanho + reserva > LIMITE_BYTES:
+                linhas.append(aviso(len(detalhes) - i))
+                break
+            linhas.append(linha)
+    sys.stdout.write("".join(linhas))
+
+
+pares = ler_pares()
+publicar(pares, contar_dias(pares))
+```
+
+- **Janela.** `janela_competencia(colab.empresa, 11, 2026)` é a mesma chamada usada pelo leitor da grade do fechamento. A janela inclusiva tem 31 dias para qualquer corte admitido. Se um ID do `DIV` estiver ausente no cadastro, a sonda mantém o par com 31 `sem_dono`, usando só a duração comum da competência, sem atribuir datas ou empresa ao ID. A presença desses IDs em PROD é [nao verificado]. `app/folha/export.py:47`, `app/folha/export.py:329`, `app/ponto/janelas.py:22`, `app/ponto/janelas.py:48`.
+- **Juiz e insumos.** A sonda usa o mesmo caminho da C5. `_carga_do_cadastro` carrega células e vínculos em lote e `InsumosDoDono.dono(dia)` chama `dono_da_divergencia` com as batidas apuráveis, os turnos, a fase lavrada e o cadastro do dia. `cxr_lavrado()` fornece o Cadastro x Realidade já publicado. Com `sem_motor=True`, um dia que depende de CxR sem cobertura retorna `None` e soma em `sem_dono`. A cobertura da comp 11 em PROD é [nao verificado]. `app/escala/services/cadastro_realidade.py:185`, `app/escala/services/cadastro_realidade.py:224`, `app/ponto/management/commands/e6_oraculo.py:128`, `app/ponto/management/commands/e6_oraculo.py:182`, `app/ponto/services/cxr_na_lista.py:152`.
+- **Precedência do par.** A sonda aplica `ESTRUTURA > CADASTRO > BATIDA > INDEFINIDO` do enunciado. Entre as três fontes pedidas, a L-099 define os donos e seus destinos, o placar soma os dias por dono, e o E6 tem uma ordem interna para decidir **um dia**. A precedência entre dias de um par mensal está ausente nesses trechos. `app/docs/LEIS.md:122`, `app/core/placar_estrutural.py:116`, `app/core/placar_estrutural.py:130`, `app/ponto/management/commands/e6_oraculo.py:98`, `app/ponto/management/commands/e6_oraculo.py:425`.
+- **Achado 1 — `sem_divergencia`.** O quinto contador fica em zero porque a chamada diária retorna um dos três donos ou `None`. O comando E6 verifica a divergência diária de minutos antes de chamar o juiz. Ao consultar a janela inteira, inclusive dias sem batida, a sonda agrega os rótulos que o juiz devolve. A existência de divergência em cada dia e a causa da divergência mensal de cada rubrica são [nao verificado]. `app/ponto/management/commands/e6_oraculo.py:53`, `app/ponto/management/commands/e6_oraculo.py:98`, `app/ponto/management/commands/e6_oraculo.py:182`, `app/ponto/management/commands/e6_oraculo.py:331`.
+- **Achado 2 — envelope.** O Python usa leitores e escreve em stdout. `bin/sonda_leitura.sh` executa o shell de `juliani` com a árvore e a sonda montadas em leitura. O próprio envelope reescreve a credencial, ajusta a role e os grants, cria a cópia temporária e registra a trilha. A exigência de zero escrita, se aplicada também ao envelope, é incompatível com essa versão. `bin/sonda_leitura.sh:121`, `bin/sonda_leitura.sh:140`, `bin/sonda_leitura.sh:153`, `bin/sonda_leitura.sh:191`, `bin/sonda_leitura.sh:216`, `bin/sonda_leitura.sh:235`, `bin/sonda_leitura.sh:245`.
+- **Tempo.** Com os 887 pares informados [nao verificado], são 27.497 contribuições dia-par. A sonda faz 31 consultas ao carregador do juiz por colaborador distinto encontrado e reutiliza a contagem para suas rubricas. Para 887 colaboradores distintos, uma média hipotética de 0,1–0,5 s por colaborador daria **1,5–7,4 minutos**, mais a carga inicial [nao verificado]. O custo depende do histórico apurável carregado para os turnos e das lavras de fase. Tempo e totais de PROD [nao verificado]. `app/ponto/janelas.py:22`, `app/ponto/management/commands/e6_oraculo.py:149`, `app/ponto/management/commands/e6_oraculo.py:174`, `app/ponto/turnos.py:3138`, `app/escala/services/fase_12x36.py:117`.
 
 ## 07/12 09:56 · sessao 9bfe446c9425 · - · - · origem=Ronald (tmux)
 
@@ -846,8 +990,4 @@ Reproduzi F5 sem banco. A c2 passou a tratar `retratada_em=None` em `anotar` com
 
 O desfazer humano pode seguir o precedente de relavra síncrona de ato administrativo. A porta existente já documenta a ordem Empresa → Colaborador → Batida e o RED c1 exige as rubricas gravadas após o desfazer, incluindo o turno que cruza a competência. [fechamento.py:2316](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/services/fechamento.py:2316) [test_folha_online_defasagem.py:120](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_folha_online_defasagem.py:120)
 
-## 07/12 09:11 · sessao 2288811250e3 · - · - · origem=Ronald (tmux)
-
-ok
-
-_11145 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11146 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -922,6 +922,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 09:58 colhido ACORDA-FATIA2-0612 final_c7/r.rc (09:58 rc=1): opus final c7 REPROVADO bloqueia 2 DESENHO (logs/ACORDA-FATIA2-0612/final/laudo_c7.md) -- bloqueio 1 do c4 curado (test_acorda 24 OK); bloqueio 2 voltou: c7 tirou o PROXIMO.md do criterio colhido (rc_sem_colher.py:251-253,472-476,535), contra o DECIDIDO PELA LEI RAIAS 3 da c5; RED morde pelo selo estreitado (test_colher_rc.sh:261,:277,:434,:532); obra parada no DESENHO, sem nova volta
 - 09:59 colhido PAR-PELO-TURNO cura_c2/r.rc (09:52 rc=0): achado -- 12x36 e Turno Partido tiram o vao C9 da HE automatica (diaria e semanal), mesma leitura da Gestao; RED 10 falhas na base, 5 mutantes mordem (logs/PAR-PELO-TURNO/cura_c2/wt_r.md); commit 5a7ed49d8 na wt; hunks em :556 :702-714 :2924 :3196-3203 :3279-3314 -- o :3196-3203 e o filtro da lista do mesmo laco diario cuja HE esta em :3260 (DECIDIDO pelo aval item 2: mesmo sitio, mesmo predicado | contestavel, vai ao opus final); red_c2 (ponto folha) lancado pela wt
 - lei: PAR-PELO-TURNO -- MotorComercial (motor :3398 :3472) e oraculo do_dia (calculador/regras.py:781) seguem pagando HE no vao C9 (fixture 945 min: 120 HE50 + 345 HE100); fora dos 5 sitios do aval PISTA-E-PAR-C9-0712-0945 = ! novo se col129/col155/col988 estiverem nesses motores; a esteira segue para o DINHEIRO 1 que mede
+- 09:59 colhido INVENTARIO-PELA-REGRA dono_c3/r.rc (09:56 rc=0): achado 2 (sem_divergencia fica 0 pelo juiz diario; envelope escreve trilha) -- sonda montada com as 887 DIV injetadas na VM, dono_c4 lancado pelo envelope direto (saida fica na VM)
+- 09:59 PUXADA BECO-FATIA-3-EXPORT-FORA -> vaga Codex leitura (DOSSIE, mao unica; pre-requisito BECO pousou 05:31 703fa07b3; RESOLVER POUSADA, SAIDA-NOTURNA espera DIA red_c8, CURA-DE-FASE em DESENHO) -- logs/BECO-FATIA-3-EXPORT-FORA/dossie_c1
+- 10:02 colhido ACORDA-FATIA2-0612 final_c7/r.rc (09:56 rc=1): marca pelo mtime do rc (a de 09:58 levou a hora da colheita); estado igual, parada no DESENHO
+- 10:02 colhido INVENTARIO-PELA-REGRA dono_c4/r.rc (09:59 rc=1): ERRO DIV invalida -- 11 DIV de rubricas 251/284/286 fora da tupla da sonda; dono_c4b relancado com o universo inteiro (9 rubricas, contador == universo), saida na VM
+- 10:02 colhido INTERVALO-PRE-ASSINALADO-CONTRATO red_c4p/r.rc (09:56 rc=1): ROTA PISTA job 1207094202_f5a87d3f, Ran 11118, failures=18 errors=1 (16 subtests test_RED_L031 em MotorComercial, i26_D1, MORDE_fatia_2, ERROR pdf_comp12) -> triagem Codex tri_c4p
+- 10:02 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO red_c3p/r.rc (09:59 rc=1): ROTA PISTA job 1207094202_5a892ea3, Ran 16655, failures=2 (MORDE_fatia_2, razao_sobra_c15n anotacao_desfaz) -> triagem Codex tri_c3p
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -5870,6 +5876,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**07/12 10:03:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f28aaf808e (292 car., na trilha privada)
 
 **07/12 09:44:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:75d7320e70 (1350 car., na trilha privada)
 
