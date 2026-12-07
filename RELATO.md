@@ -745,6 +745,15 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 21:26 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c1/r.rc (21:22 rc=0): bloqueia 2 (12 REDs escritos, nao rodados: Codex sem Postgres; sem cura) -> sessao roda o RED na copia pela pista3 (red_c1, job 1206212559_697895d7); depois construtor_c2 cura na origem.
 - 21:26 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_c2/r.rc (21:23 rc=0): bloqueia 2 (`exit 0;` antes do alarme e `env bash -e` passam) -> construtor_c3 lancado 21:25 (slot 3, base 593960487).
 - 21:26 colhido ORACULO-E6-43-DEFEITOS construtor_c5/try2/r.rc (21:22 rc=2): PORTAO /health -> relancado 21:25 (slot 4).
+- 21:29 colhido PIRAMIDE-DOS-JUIZES P0/leitura_c10/r.rc (21:25 rc=0): 89 de ponto/ fechados, acumulado 739 a/145 b/1.460 c/2.000 sem classe; c11 (escala 258 + core 176) lancada 21:29, chamados 750 na c12
+- 21:29 colhido PAR-PELO-TURNO construtor_c5/r.rc (21:26 rc=0): cura em motor 1935-1947 (aval PAR-CLASSE19) + teste noturno_v4; commit wt a5164a209 (1a tentativa recusada pelo padrao com parentese); red_c5 1a rodada com N antigo invalidada (red_c5/invalido_N_antigo), relancada 21:29 base 693366847+teste x cura a5164a209
+- 21:31 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO red_c1/r.rc (21:26 rc=1): RED-CERTO, Ran 12 FAILED failures=16, todas AssertionError por valor defasado (pista3 job 1206212559_697895d7); teste commitado na wt 530ee6a63; PUXADA FOLHA-ONLINE construtor_c2 (cura na origem por recalcular_por_evento) -> vaga livre 21:30
+- 21:35 colhido PAR-PELO-TURNO red_c5/r.rc (21:29 rc=0): base failures=9, cura a5164a209 failures=2 (classe 19 nao chega a Gestao: [] != sem_decisao 300 / nao 300) -> construtor_c6 21:34
+- 21:35 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR verif_c10/r.rc (21:30 rc=0): bloqueia 5 (B1-B4 + dinheiro -60 min no motor) -> construtor_c11 21:34
+- 21:35 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_c4/r.rc (21:30 rc=0): bloqueia 5 (alcance novo na exportada, fase, reconciliacao [:19], S148) -> construtor_c5 espera vaga (4 vivas: ORACULO, FOLHA, PAR, ATELA)
+- 21:35 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_c3/r.rc (21:31 rc=0): verde na copia, 8 mutantes mordem -> commit 432c41ab2 na wt, verif_c3 21:34
+- 21:35 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c2/try1/r.rc (21:30 rc=2): PRE_CHECK app/logs e app/media na wt -> removidas, relancado 21:30
+- 21:35 colhido PIRAMIDE-DOS-JUIZES P0/leitura_c11/r.rc (21:32 rc=0): bloqueia 1, faltou anexo (secao 5 da c4, nominal da c5), 0 decisoes novas -> leitura_c12 com os 4 laudos; chamados vira c13
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -5693,6 +5702,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**06/12 21:34:37 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:53a1844d55 (2614 car., na trilha privada)
+
+**06/12 21:29:35 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2e6335382f (170 car., na trilha privada)
 
 **06/12 21:09:31 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:1b7cfba6b7 (59 car., na trilha privada)
 
