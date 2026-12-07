@@ -856,6 +856,7 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 01:20 colhido ORACULO-E6-43-DEFEITOS construtor_c7/r.rc (01:18 rc=75): re-tentativa, Codex segue em LIMITE; construtor nao tem caminho sonnet
 - 01:20 ORACULO: vigia setsid logs/ORACULO-E6-43-DEFEITOS/espera_codex (pid 4067311) re-tenta o c7 de hora em hora, ate 6x; rc 75 so no tentativas.log, rc != 75 grava construtor_c7/r.rc; fim em espera_codex/r.rc
 - 01:20 desvio da espera (precedente 00:51): OBRA OCIOSA ORACULO (SEM-LINHA) faz o juiz devolver rc 3 na largada; o ESPERANDO nao vai ao topo porque empurraria os DESENHO do Ronald (disjuntor le so as 2 linhas uteis); a sessao espera rc novo em logs/ e pergunta ao juiz no fim
+- 02:11 colhido DIA-DA-BATIDA-JUIZ-UNICO red_c5/r.rc (02:10 rc=75): a vez nao chegou em 3600 s (trava com suite:3910198 ATELA desde 00:52); relancado, rc antigo em r.rc.75_0210.
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -5804,6 +5805,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**07/12 02:10:29 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6e2148567d (483 car., na trilha privada)
 
 **07/12 00:55:43 disjuntor (NEGOU MODELO)** -- agente principal -- Agent claude -- alvo sha1:7c8f497ae8 (30 car., na trilha privada)
 
