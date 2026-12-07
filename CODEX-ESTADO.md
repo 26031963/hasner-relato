@@ -1,7 +1,185 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 09:56** · publicado em **07/12/2026 10:01** (UTC-3)
+> Ultima resposta processada: **07/12/2026 10:05** · publicado em **07/12/2026 10:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 10:05 · sessao 2cdbf1da2bc3 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: bloqueia 3 | proximo: completar o duble do PDF, corrigir a comparacao do RED e conferir a elegibilidade B1 no I26-D1 | onde: app/ponto/motor_calculo_v2.py:2087
+
+O recorte tem **18 falhas e 1 erro**. Três métodos concentram os 18 registros da CURA, já contando os 16 subcasos do RED L-031. O outro método é da BASE. `app/ponto/tests/test_he_intra_dobrada.py:115` · `app/ponto/tests/test_o280_bateria_da_lei.py:1321` · `app/ponto/tests/test_ramo2_heranca_vao.py:720` · `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:257`
+
+### `test_RED_pdf_comp12_le_a_apuracao_da_tela_com_a_vespera_inteira`
+
+- **CURA.** O teste e o dublê são iguais no main `c42327017` e na cura `f5a87d3f0`. O caminho do main não lê a flag. A cura passou a lê-la durante a apuração da tela, antes da chamada ao PDF. Resultado integral do teste no main [nao verificado]. `app/ponto/tests/test_ramo2_heranca_vao.py:680` · `app/ponto/tests/test_ramo2_heranca_vao.py:720` · main `app/ponto/motor_calculo_v2.py:3061` · cura `app/ponto/motor_calculo_v2.py:3114`
+- **Causa.** O `SimpleNamespace` de `tipo_escala` não tem `intervalo_indenizavel`, que o novo ramo lê diretamente. `app/ponto/tests/test_ramo2_heranca_vao.py:40` · `app/ponto/motor_calculo_v2.py:2112`
+- **Próxima volta.** Completar o dublê local. O cenário usa vínculo sem pausa cadastrada. Declarar a flag e, se usar `False` como no default do modelo, fornecer também o contrato de dia de trabalho e de lista de pausas vazia. Preservar as asserções de dia herdado e igualdade tela/PDF. `app/escala/models.py:108` · `app/ponto/motor_calculo_v2.py:2111` · `app/ponto/tests/test_ramo2_heranca_vao.py:684` · `app/ponto/tests/test_ramo2_heranca_vao.py:724`
+
+### `test_RED_L031_pausa_ausente_obedece_ao_vinculo_do_dia`
+
+- **CURA, 16 subcasos.** O método foi acrescentado pela cura. São oito casos de `Motor12x36` e oito de `MotorComercial`, com `False` e `True` para cada pausa ausente, completa, curta e abaixo do piso. Todos os tracebacks chegam à última asserção, depois das verificações de previsto, desconto, indenização, trabalhado e HE. Main `app/ponto/tests/test_he_intra_dobrada.py:77` · cura `app/ponto/tests/test_he_intra_dobrada.py:78` · `app/ponto/tests/test_he_intra_dobrada.py:89` · `app/ponto/tests/test_he_intra_dobrada.py:104` · `app/ponto/tests/test_he_intra_dobrada.py:115`
+- **Causa.** A igualdade dos dois `ResultadoMes` inclui `dia_da_jornada`. O motor já indexava esse mapa por `id(periodo)`, e cada execução cria outro período para a mesma data. Main `app/ponto/motor_calculo_v2.py:2744` · cura `app/ponto/motor_calculo_v2.py:313` · `app/ponto/motor_calculo_v2.py:2797`
+- **Próxima volta.** Manter as duas execuções e os demais asserts. Comparar os dias na ordem dos períodos, consultando o `id()` de cada período no mapa do próprio resultado. `app/ponto/tests/test_he_intra_dobrada.py:115` · `app/docs/LEIS.md:136`
+- **Escopo do `MotorComercial`.** Está dentro do aval V2 e já chama `_intervalo_pre_assinalado` neste commit. Seus oito vermelhos pedem a mesma correção no teste. A L-031 já dá a regra, portanto o motor não vira linha de lei. `app/docs/BACKLOG.md:2851` · `app/ponto/motor_calculo_v2.py:3586` · `app/docs/LEIS.md:79` · `app/docs/LEIS.md:138`
+
+### `test_i26_D1_a_batida_no_hii_e_saida_PARA_o_intervalo`
+
+- **CURA.** O teste e a expectativa `426 trabalhados / 234 de atraso` já existem no main. No caminho do main, o motor carimba os intervalos julgados. A dedução contratual que explica a diferença foi introduzida pela cura. Execução do teste no main [nao verificado]. Main `app/ponto/tests/test_o280_bateria_da_lei.py:5830` · main `app/ponto/motor_calculo_v2.py:3061` · cura `app/ponto/motor_calculo_v2.py:3125`
+- **Causa.** Com a flag `False`, o ramo novo toma as duas pontas do par como prova de ausência de batida na pausa e tira os 60 min de 12h–13h. O trabalhado cai de 426 para 366 e o teto da L-093 sobe de 234 para `660 − 366 = 294`. `app/ponto/tests/test_o280_bateria_da_lei.py:1167` · `app/escala/models.py:108` · `app/ponto/motor_calculo_v2.py:2087` · `app/ponto/motor_calculo_v2.py:2125` · `app/ponto/motor_calculo_v2.py:3125` · `app/ponto/motor_calculo_v2.py:1331`
+- **Próxima volta.** Conferir a batida das 12h pela autoridade da pausa. A O271 a alinha em `hii` para decidir a pontualidade, e o código distingue esse alinhamento por custo do papel da batida. O aval manda decidir por pausa. Zero batidas é B1. Uma ponta segue pela lâmpada. O estado da lâmpada no caso executado fica [nao verificado]. Se houver uma ponta, corrigir o predicado da cura e preservar `426/234`. Se a autoridade confirmar B1, explicitar `intervalo_indenizavel=True` apenas no D1 para conservar a prova numérica da O271/L-093, com `False` coberto pelo RED L-031. `app/escala/utils.py:403` · `app/ponto/juiz_batida.py:294` · `logs/AVAIS-1515/INTERVALO-LEIS-1-4-2611.txt:1` · `app/ponto/tests/test_o280_bateria_da_lei.py:1269` · `app/ponto/tests/test_o280_bateria_da_lei.py:5849` · `app/ponto/tests/test_he_intra_dobrada.py:89`
+
+### `test_MORDE_a_fatia_2_segue_REGISTRADA_com_o_pedido_de_patch`
+
+- **BASE.** O teste existe no main e a cura não altera o teste, o template ou o `RELATO.md` em relação à sua base `91c8ff302`. No `RELATO.md` de `c42327017`, os dois primeiros nomes checados estão presentes e `limite_decisao_rotulo` está ausente. Isso determina a mesma falha no mesmo `assertIn` por inspeção. O `RELATO` registra uma execução anterior no main com falha nesse assert. Execução no SHA exato `c42327017` [nao verificado]. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:60` · `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254` · main `app/docs/RELATO.md:789` · main `app/docs/RELATO.md:834`
+- **Causa.** O selo lê apenas o `RELATO.md` vivo, mas o pedido com `limite_decisao_rotulo` foi movido ao `RELATO-ARQUIVO.md`. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:255` · `app/docs/RELATO-ARQUIVO.md:25723` · `app/docs/BACKLOG.md:1913`
+- **Próxima volta.** Registrar o vermelho de base e deixar o reparo com `SELO-LE-O-RELATO-ROTACIONADO`. O aval já aceita o mesmo teste e o mesmo assert quando varia o nome citado na mensagem. `app/docs/BACKLOG.md:1913` · `app/docs/PROMPTS.md:3613` · `app/docs/PROMPTS.md:3616`
+
+Depois das correções, repetir o recorte. A entrega da obra pede também a rubrica 243 da comp. 11 na sombra, antes e depois, com DIFF ao DP. Resultado dessa medição [nao verificado]. `app/docs/PROMPTS.md:3619`
+
+## 07/12 10:04 · sessao 04f62f43a8c9 · BECO-FATIA-3-EXPORT-FORA · leitura · origem=Code
+
+RESUMO: achado bloqueia 0 | proximo: alinhar o hunk do Raio-X e medir DINHEIRO 1 e lista | onde: app/folha/views.py:600
+
+# BECO-FATIA-3-EXPORT-FORA — Dossiê antes do construtor
+
+Base `ca8d1e6012e9bf03f2c01baf54d66c33df0170ed`. Conferi os três arquivos do mapa contra o objeto Git desse hash, acessível pelas worktrees. O commit `703fa07b3` é ancestral da base. Dossiê entregue na conversa, em leitura estática. As referências sem prefixo de worktree apontam para a cópia. `app/folha/export.py:1209`, `app/folha/views.py:600`, `app/escala/services/leitor_celula.py:38`, `app/docs/RELATO.md:875`.
+
+## 1. Mapa
+
+**T4.2 é `escala.services.leitor_celula._fora(colab)`.** A função devolve `julgar(data, ata) -> ClasseVinculo`. Criar o juiz custa O(1), com zero SQL se os campos do colaborador já estão carregados. Cada dia custa O(1) em Python. Na primeira consulta a um dia posterior à demissão de um **desligado efetivo**, há um `EXISTS` de batida apurável desde D+1. A resposta posterior é memorizada na função devolvida, então há **no máximo um `EXISTS` por colaborador por instância do juiz**, inclusive quando vários dias posteriores são lidos. A consulta ao estado de um objeto em `esta_desligado` é em memória. Latência em produção [nao verificado]. `app/escala/services/leitor_celula.py:34–67`, `app/colaboradores/services/desligamento.py:26–40`, `app/ponto/turnos.py:3021–3029`.
+
+| Sítio no HEAD | O que faz hoje e de onde vem a data | Resposta que deve ler |
+|---|---|---|
+| **Retenção, recorte** `app/folha/export.py:1382–1398` | Recorta `[ini, fim]` pelos dois campos do `Colaborador`, inclusive. Se a janela colapsa, devolve `([], [])` antes de carregar as células e os vínculos de escala. | T4.2 pode dizer `DENTRO` depois de D para um ativo e antes da admissão se a ata do dia traz fato. A vigência da escala para dia sem célula já vem de `vinculo_cobre_a_data`. `app/escala/services/leitor_celula.py:45–65`, `app/folha/export.py:1393–1398`. |
+| **Retenção, borda** `app/folha/export.py:1415–1432` | Compara o dia com `colab.data_demissao`. Em D dispensa `sem_celula`, tanto quando a célula falta quanto quando existe sem veredito e com `trabalha` definido. O ramo de veredito acusatório lê o gravado e aplica suas isenções. | D sem fato é `FORA_NA_BORDA` e dispensa falta de batida. D com fato é `DENTRO` e segue o fluxo de auditoria do dia. O veredito gravado continua sendo a fonte da acusação. `app/escala/services/leitor_celula.py:21–27,60–65`, `app/folha/export.py:1364–1371,1420–1430`. |
+| **Prontidão** `app/folha/export.py:1147,1167–1235` | No cálculo ao vivo, `colab.data_demissao` encurta **a variável local** `fim`. O efeito é o retorno antecipado `cego=True, motivo='rescisao'` se D antecede a janela. Se a janela sobrevive, `grade_do_fechamento` busca **a janela inteira** e já lê T4.2. No ramo de snapshot com previsto zero, há outra comparação crua no mesmo leitor, em `:1190`, para escolher `rescisao` ou `sem_escala`. | Para ativo com D anterior à janela, T4.2 devolve `DENTRO` nos dias posteriores, respeitada a borda de admissão. Ao vivo, a grade pode produzir previsto e percentual. Com snapshot zerado e sem base para `rescisao`, o resultado continua cego, com `sem_escala`. `app/folha/export.py:329–338,1172–1193,1203–1235`, `app/escala/services/leitor_celula.py:45–65,512–525`. |
+| **Raio-X** `app/folha/views.py:574–608` | Entre itens `fora/furo_espelho`, recarrega `Colaborador`, encurta a consulta a `furos_por_dia` em `c.data_demissao` e pula a linha se D antecede a janela. `furos_por_dia` já chega a T4.2 pela grade, restrito aos dias que recebeu. | Entregar a janela ao leitor existente permite que ele veja D+1 `DENTRO` para ativo. As classes fora da grade e os dias sem marco faltante seguem sem pintura. O acesso à matriz depende da classificação anterior do TXT. `app/relatorios/furos.py:192–215`, `app/escala/services/leitor_celula.py:502,514–525`, `app/folha/views.py:577–604`. |
+
+## 2. Censo em `app/`
+
+Cruzei `data_demissao`, `data_admissao`, `_dia_dem` e `desligad*` em código e templates. O censo registra a pergunta feita em cada sítio, inclusive os portões de janela encontrados na busca. O aval da fatia enumera retenção, prontidão e Raio-X. `app/docs/BACKLOG.md:1532`, `app/docs/RELATO.md:56`.
+
+### Dinheiro — exportação, fechamento e holerite
+
+| Sítio | Pergunta ou efeito | Pergunta ao T4.2? |
+|---|---|---|
+| `app/folha/export.py:1382–1385` | Quais dias entram na retenção e no informativo de rescisão. | **Não.** Datas cadastrais diretas. |
+| `app/folha/export.py:1420–1430` | D está dispensado da pendência `sem_celula`? | **Não.** Igualdade direta com a data de demissão. |
+| `app/folha/export.py:54–60,972–977` | H12, roteamento da verba para o módulo de rescisão ou TXT mensal. `D <= fim` dá `rescisao_modulo_proprio`, inclusive para ativo com essa data preenchida. | **Não.** Autoridade própria de destino da verba. O mesmo portão alimenta a tela do fechamento e a posição de rescisão. `app/ponto/services/fechamento_lista.py:107–115`, `app/folha/services/rescisao.py:129–134`. |
+| `app/ponto/services/fechamento.py:551–566` | Quem entra no universo mensal do fechamento. Inclui todo não desligado e o desligado com D a partir do início da janela da empresa. Desligado com D nula fica fora. | **Não.** Consulta `esta_desligado` e aplica o corte mensal. Escritor e telas leem esse mesmo universo. `app/ponto/services/fechamento.py:505–513,723`, `app/ponto/views.py:1100,1137`. |
+| `app/holerite/matriz.py:80–101` | Quem tinha vínculo no mês civil para a matriz de holerite. Exclui `admissão > fim`, `demissão < início` e desligado com ambas as datas nulas. | **Não.** Consulta `esta_desligado` para a exclusão sem datas e cruza as datas cadastrais com o mês civil. Também alimenta o detalhe da competência. `app/holerite/matriz.py:52–56,89–100,146`, `app/holerite/views.py:259`. |
+| `app/folha/export.py:329–338` | Grade da competência para o fechamento. | **Sim**, por `grade_da_celula`. `app/escala/services/leitor_celula.py:502,514–525`. |
+
+O TXT consulta o retentor em `app/folha/export.py:1084–1089,1435–1441`, e o recálculo materializa `motivos_espelho` pelo mesmo caminho em `app/ponto/services/fechamento.py:1311–1314`. A prévia, os dias que seguram e o informativo do Retrato também leem a origem, herdando hoje o recorte cru. `app/folha/previa.py:171`, `app/folha/fora_da_folha.py:124–136`, `app/folha/retrato_folha.py:1291–1305`.
+
+### Tela e operação
+
+| Sítio | Pergunta ou efeito | Pergunta ao T4.2? |
+|---|---|---|
+| `app/folha/export.py:1185–1193,1203–1217` | Prontidão da lista de fechamento. A data decide `rescisao` no snapshot zerado e no retorno antecipado do cálculo ao vivo. | **Não** nesses dois portões. **Sim** para os dias da grade que o cálculo ao vivo chega a consultar. `app/ponto/services/fechamento_lista.py:89–90,115–121`, `app/folha/export.py:329–338`. |
+| `app/folha/views.py:597–608` | Quais dias o Raio-X entrega à consulta de furos. | **Não** no recorte. **Sim** a jusante para os dias entregues. `app/relatorios/furos.py:192–215`. |
+| `app/folha/views.py:646` | A presença de D imprime o rótulo `†deslig.` na linha. | **Não.** É outro uso da data nesse leitor, para rótulo de estado. A autoridade de estado é `esta_desligado`. `app/colaboradores/services/desligamento.py:26–40`. |
+| `app/ponto/utils.py:141–150,169–181` | Disponibilidade de ativo para cobrir posto. D até o dia final exclui o candidato, inclusive quando a janela é de agendamento. Alimenta tela e serviço de cobertura. | **Não.** É um portão de disponibilidade de outra operação. `app/ponto/views.py:3253,3271`, `app/ponto/services/cobertura.py:49,86`. |
+| `app/relatorios/furos.py:192–215` | Dias de trabalho ou ausência parcial com marco apagado na ata. | **Sim**, por `grade_da_celula`. `app/escala/services/leitor_celula.py:502,514–525`. |
+
+A busca também encontrou seleção de registros e períodos da **rescisão** (`app/folha/services/rescisao.py:12–16,47–51`, `app/folha/views_rescisao.py:53–57,90–101`), classificação de **recém-admitidos** (`app/api/views_mensageria.py:1247–1253`, `app/relatorios/views.py:1763`), **efetivação** de desligamento agendado e **reparo** de vínculo legado (`app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:39–58`, `app/colaboradores/management/commands/fechar_vinculo_de_desligado.py:36–57`). São usos cadastrais ou operacionais com perguntas próprias. Na outra ponta, o cartório pergunta diretamente ao T4.2 pela inexigibilidade, e o supra-juiz pergunta pela classe pós-demissão no ramo de célula de trabalho sem vínculo de escala. `app/ponto/services/cartorio.py:1211–1217,1524–1530,1623–1630`, `app/ponto/supra_juiz.py:170–180,205–218`.
+
+## 3. Leis herdadas
+
+- **L-099.** O desacordo entre leitores sobre o mesmo cadastro e dia é de ESTRUTURA. Batida apurável depois do desligamento efetivo é caso de CADASTRO para o DP, pelo corte O66. `app/docs/LEIS.md:122`, `app/docs/RELATO.md:123,297`.
+- **L-020 e L-061, célula soberana.** Dia, marcos e veredito vêm de `CelulaDia` e da ata lavrada. O leitor usa esse fato na borda, e a retenção lê a acusação gravada. `app/docs/LEIS.md:71,199`, `app/escala/services/leitor_celula.py:34–35,60–65`, `app/folha/export.py:1298–1306,1424–1428`.
+- **Juiz único e LEI-AKITA 2 / L-002.** A testemunha lê a mesma autoridade. T4.2 responde pela classe do dia em relação à vida laboral. `vinculo_do_dia` responde **qual** vínculo de escala vale naquele dia, pela geradora e sua vigência. `CLAUDE.md:14–21,35–36`, `app/docs/LEIS.md:60`, `app/escala/alimentacao.py:240–259,281–294`.
+- **GRADE-E-O66-LEI-0512-2045 item 2 e DESLIGADO-NAO-TRAVA.** Depois de D efetivada, sem batida apurável há dispensa; com batida apurável há caso de cadastro para o DP. Desligado segue sem reter a folha em qualquer dia da competência. Pendência anterior à saída segue no informativo. `app/docs/RELATO.md:123,297`, `app/docs/CORTES.md:525`, `app/folha/export.py:1318–1349`.
+- **L-117 e aval da fatia.** A troca de autoridade nos leitores já foi decidida. O aval pede DINHEIRO 1 e lista antes da construção, na vez da obra. `app/docs/LEIS.md:138`, `app/docs/RELATO.md:56`, `app/docs/BACKLOG.md:1532`.
+
+## 4. Contrato de entrada do T4.2
+
+| Campo | Contrato |
+|---|---|
+| **Fonte e unidade** | Um `Colaborador` com `data_admissao` e `data_demissao` (`DateField` anuláveis) e `situacao` carregados. Cada chamada recebe **um dia** como `date` e a `ata` daquele dia, ou `None` sem ata. Na borda, fato é `minutos_realizados` ou `n_celulas - n_missing > 0`, inclusive lâmpada dispensada já lavrada. `app/colaboradores/models.py:324–325`, `app/escala/services/leitor_celula.py:34–65`. |
+| **Universo do dia** | Para não desligado, D+1 em diante é `DENTRO`, salvo a regra de pré-admissão. Antes da admissão e em D, sem fato dá `FORA_NA_BORDA`; com fato dá `DENTRO`. O próprio dia da admissão não é pré-admissão. Uma data cadastral ausente desativa a respectiva borda. `app/escala/services/leitor_celula.py:38–65`. |
+| **Universo do pós-demissão** | Para desligado efetivo, D+1 em diante recebe `POS_DEMISSAO_CURA` sem batida apurável, ou `POS_DEMISSAO_DP` se existir qualquer batida apurável desde a meia-noite local de D+1, **sem teto de competência**. Batida retratada fica fora; pendente de DP conta. As duas classes são fora do vínculo. Só `FORA_NA_BORDA` e `POS_DEMISSAO_CURA` dispensam falta de batida. `app/escala/services/leitor_celula.py:15–31,45–59`, `app/ponto/turnos.py:2997–3014,3021–3029`. |
+| **Janela e escala** | O chamador fornece a janela inclusiva e reutiliza uma instância por colaborador. A classe usa cadastro e ata, sem receber a lista de `EscalaColaborador`. Assim, `DENTRO` num intervalo entre dois vínculos não cria escala nem célula. Grade, vigência e elegibilidade mensal têm seus contratos próprios. `app/escala/services/leitor_celula.py:38–67,487–525`, `app/escala/alimentacao.py:213–224,240–259`, `app/folha/export.py:1391–1398,1415–1423`. |
+
+## 5. Matriz de transições e REDs
+
+Dias sintéticos na competência `21/10/2026–20/11/2026`, com `hoje=07/12/2026`. **Hoje → pela lei** é leitura estática. Para provar o recorte do Raio-X em isolamento, fornecer à view um item `fora/furo_espelho`. Na rota real, H12 intercepta todo D preenchido até o fim da janela e devolve `rescisao_modulo_proprio` antes de `furo_espelho`. Um teste integrado deve observar esse portão também. `app/ponto/janelas.py:66–69,87–92`, `app/folha/export.py:54–60,972–977,1084–1089`, `app/folha/views.py:577–604`.
+
+| Caso sintético | Retenção e borda hoje → pela lei | Prontidão hoje → pela lei | Raio-X hoje → pela lei |
+|---|---|---|---|
+| **1. Ativo com D passada.** Admissão `01/09`, D `15/10`, escala vigente e ata acusatória em `28/10`, com 480 min previstos, 240 realizados e marco faltante. Único dia computável da fixture. | `([], [])` pela janela colapsada → `28/10` é `DENTRO`; retorna a acusação lavrada se ela passa pelas isenções do retentor. `app/folha/export.py:1364–1371,1382–1389,1424–1428`, `app/escala/services/leitor_celula.py:45–65`. | Ao vivo, `cego/rescisao` → `previsto=8 h`, `pct=50`. Com snapshot zerado, `cego/rescisao` → `cego/sem_escala`. `app/folha/export.py:1172–1193,1203–1235`. | Com item de furo fornecido, pula a linha → mostra `28/10` pela ata. Na rota real, o item hoje chega como rescisão. `app/folha/views.py:577–608`, `app/relatorios/furos.py:192–215`, `app/folha/export.py:972–977`. |
+| **2. Demitido efetivo no meio.** Admissão `01/09`, D `10/11`, pendência lavrada em `08/11`. Rodar sem batida posterior e depois com uma apurável em `24/11`, fora da competência. | Trava vazia; `08/11` no informativo → mesmo destino. Em `11/11`, o corte cru hoje cala as duas variantes; a autoridade distingue `POS_DEMISSAO_CURA` de `POS_DEMISSAO_DP`. A segunda é caso do DP, sem virar trava da folha. `app/folha/export.py:1318–1349,1382–1389`, `app/escala/services/leitor_celula.py:21–31,45–59`, `app/docs/RELATO.md:297`. | Ambas as classes pós-D já ficam fora do denominador ao vivo, pois D cai dentro da janela e a grade inteira é consultada → mesmo resultado. `app/folha/export.py:1203–1228`, `app/escala/services/leitor_celula.py:514–525`. | Rescisão na rota; nenhuma pintura pós-D mesmo com item de furo fornecido → mesmo resultado, com a exclusão posterior vinda da grade. `app/folha/views.py:577–604`, `app/folha/export.py:972–977`, `app/relatorios/furos.py:200–209`. |
+| **3. Readmitido com dois vínculos.** Admissão `01/09`, antigo até `31/10`, novo a partir de `06/11`, ativo. Sem célula em `03/11`; ata com furo em `09/11`. Rodar com D limpa pela reativação e repetir com D residual `31/10`. | D limpa: `09/11` acusa e `03/11` fica vazio → idem. D residual: recorte perde `09/11` → T4.2 dá `DENTRO` e o furo volta ao leitor. Sem célula e sem escala, `03/11` continua fora da lista de retenção. `app/colaboradores/services/desligamento.py:273–285`, `app/folha/export.py:1382–1398,1415–1428`, `app/escala/services/leitor_celula.py:45–65`. | Ao vivo, o `fim` local em `31/10` não colapsa a janela. Já lê a ata do vínculo novo e `03/11` fica sem célula → idem nas duas variantes. `app/folha/export.py:1203–1223`, `app/escala/services/leitor_celula.py:514–525`. | D limpa: `09/11` aparece se o item é de furo → idem. D residual: na prova isolada, some pelo recorte → aparece pela ata. Na rota real, a variante residual aciona H12. `app/folha/views.py:577–608`, `app/relatorios/furos.py:192–215`, `app/folha/export.py:972–977`. |
+| **4. Admissão no meio.** Ativo, admissão `06/11`, sem D. Em `05/11`, testar primeiro sem fato e depois com ata de trabalho com um marco casado, outro faltante e veredito acusatório. | `05/11` cai fora nas duas variantes → sem fato fica `FORA_NA_BORDA`; com fato fica `DENTRO` e a acusação lavrada pode reter. `06/11` é dia dentro, inclusive se faltar uma célula de escala vigente. `app/folha/export.py:1382–1383,1415–1430`, `app/escala/services/leitor_celula.py:60–65`. | A grade já exclui `05/11` sem fato e leva o dia ao denominador na variante com ata de trabalho → idem. `app/folha/export.py:1217–1223`, `app/escala/services/leitor_celula.py:514–525`. | Se o item chega como furo, a grade já esconde `05/11` sem fato e mostra o marco faltante com fato → idem. Se esse for o único dia acusatório, o retentor atual pode impedir que o item chegue à matriz. `app/folha/views.py:577–604`, `app/relatorios/furos.py:200–215`, `app/folha/export.py:1084–1089,1382–1383`. |
+| **5. Demissão no último dia.** Desligado, D `20/11`. Variar em D entre célula sem fato, célula com fato mas sem veredito e célula com fato e acusação lavrada. | A trava é vazia em todas as variantes. No informativo, `_dia_dem` hoje oculta `sem_celula` mesmo com fato → sem fato mantém a dispensa; com fato e `trabalha` definido o dia pendente aparece no informativo. A acusação lavrada com fato continua passando pelas isenções existentes. `app/folha/export.py:1326–1349,1364–1371,1420–1430`, `app/escala/services/leitor_celula.py:60–65`. | Sem corte por `< fim`. Ao vivo, D sem fato fica fora; D com fato e ata de trabalho ou ausência entra no denominador → idem. `app/folha/export.py:1203–1223`, `app/escala/services/leitor_celula.py:60–65,514–525`. | H12 dá rescisão inclusive no último dia → idem. Com item de furo fornecido, D com fato e marco faltante já é visível e D sem fato fica fora. `app/folha/export.py:54–60,972–977`, `app/folha/views.py:593–608`, `app/relatorios/furos.py:200–215`. |
+
+Os casos 1, 3 com D residual, 4 com fato pré-admissão e 5 com fato sem veredito distinguem o recorte cru da resposta do juiz. O caso 2 e as variantes coincidentes são controles de preservação. A força dos REDs executados [nao verificado]. `CLAUDE.md:22–23`, `app/folha/export.py:1382–1432`, `app/escala/services/leitor_celula.py:45–65`.
+
+## 6. Padrão
+
+**`padrao=Single Writer Principle`**, alias **juiz único**. A pergunta sobre a classe do dia tem uma fonte em `_fora`. O retentor continua lendo a ata e o veredito da célula soberana, o **Single Source of Truth** do fato lavrado. Juízes novos previstos pelo dossiê: zero. `app/docs/GLOSSARIO.md:11–12`, `app/docs/LEIS.md:144`, `app/escala/services/leitor_celula.py:38–67`, `app/folha/export.py:1298–1306,1424–1428`.
+
+## 7. Arquivos da fatia e obras em voo
+
+Arquivos de negócio delimitados pelo aval: `app/folha/export.py` e `app/folha/views.py`. Conferi `git -C <wt> diff main...HEAD -- app/folha/` nas três worktrees. Os números de hunk abaixo pertencem à base de cada diff. `app/docs/BACKLOG.md:1532`, `app/folha/export.py:1209,1382,1420`, `app/folha/views.py:600`.
+
+| Worktree | Colisão de hunk |
+|---|---|
+| `wt-codex-atela-pergunta-propria-sem-par-193658` | **Não.** O diff toca `_furo_so_da_pausa` (`@@ -1271,0 +1272,2`) e `previa_proposta` (base `:724`, `:757–769`). Há encontro funcional pela isenção de pausa que a retenção já chama. `app/folha/export.py:1238,1280–1295,1364–1371`, `app/folha/views.py:689`. |
+| `wt-codex-razao-da-sobra-220856` | **Não.** Os hunks ficam em `classificar_export` (base `:869–941`) e `gerar_dominio_txt` (base `:176–255`). O caminho funcional do TXT continua chegando à retenção mais adiante. `app/folha/export.py:869,1084–1089`, `app/folha/views.py:105`. |
+| `wt-codex-raiox-dias-deriva-033939` | **Sim, em `views.py`.** O hunk `@@ -631,16 +632,14` remove precisamente o recorte por `data_demissao` que está em `app/folha/views.py:597–604` na cópia. O HEAD da wt passa a ler `dias_que_seguram` para escolher os dias e usa `furos_por_dia` para detalhe. Nenhum hunk em `export.py` nessa wt. A lista da nova view continua dependendo do retentor. `wt-codex-raiox-dias-deriva-033939/app/folha/views.py:614–616,632–644`, `wt-codex-raiox-dias-deriva-033939/app/folha/fora_da_folha.py:155–174`. |
+
+## 8. Perguntas de lei
+
+**0 — abre quanto à lei.** Juiz único, L-002 e o aval da fatia já decidem a migração. A readmissão com dois vínculos usa o contrato existente de vigência para a escala e o T4.2 para a classe do dia. H12, universo do fechamento e universo do holerite ficam registrados no censo com seus contratos e fora dos sítios enumerados 
+
+[truncado em 20000 de 20712 caracteres]
+
+## 07/12 10:04 · sessao 016279089b36 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: alinhar o teste do desfazer à porta real e repetir o recorte pela pista | onde: app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:233
+
+1. **BASE — `test_MORDE_a_fatia_2_segue_REGISTRADA_com_o_pedido_de_patch`.** O teste é idêntico no main `c42327017`, na base `c7f51db7a` e na cura `5a892ea3d`. Reexecutei a asserção em memória com o `RELATO.md` de cada commit. No main falta `limite_decisao_rotulo`. Na base e na cura falta `url_autorizar_marcados`, como no anexo. É o mesmo teste e o mesmo assert, com o nome ausente variando conforme o RELATO, conforme o aval registrado. Rodada Django no SHA exato do main [nao verificado]. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254–257` · `app/docs/RELATO.md:789,834` (main) · `app/docs/PROMPTS.md:3616` (main).
+
+   **Causa.** O selo lê só `RELATO.md`, e a rotação levou o registro durável a `RELATO-ARQUIVO.md`. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:255` · `app/docs/RELATO-ARQUIVO.md:36` · `app/docs/BACKLOG.md:1913` (main).
+
+   **Próxima volta.** Registrar a evidência de base e encaminhar o selo à dona `SELO-LE-O-RELATO-ROTACIONADO`, cujo escopo já prevê ler o RELATO e o arquivo, com a asserção preservada. `app/docs/BACKLOG.md:1913` (main) · `app/docs/PROMPTS.md:3613,3616` (main).
+
+2. **CURA — `test_anotacao_que_desfaz_retratacao_publica_o_mensal`.** O caso entrou na c2 (`a347ac1f6`). No main e na base, o arquivo passa do caso de troca de tipo direto para `lavra`. `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:212–223` (main/base) · `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:224–235` (c2/cura).
+
+   **Causa.** O teste limpa `retratada_em` chamando `anotar` sem `relavrar_no_ato`, então o ramo que dispara a relavra do desfazer fica inativo e o gravado permanece em `0`. `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:224–235` · `app/ponto/registro_batida.py:305–307,361–378`.
+
+   **Próxima volta.** Exercitar `retratar_humano.desfazer`, a porta usada pela view, e cobrar a publicação `0 → 1` antes de drenar callbacks. Usar o caso c3 para conferir a jornada da véspera e a preservação da competência entregue. Rodar os casos focados e repetir o `--only` pela pista. `app/ponto/views.py:3475–3481` · `app/ponto/services/retratar_humano.py:204–205` · `app/ponto/tests/test_folha_online_defasagem_c3_sem_banco.py:50–71` · `app/docs/PROMPTS.md:3622` (main).
+
+**Motor e INTERVALO.** RED desta obra falhando no `MotorComercial` [nao verificado]. O aval da FOLHA cobre a defasagem do gravado por evento. O `!` de motor da L-031/V2 é exclusivo de `INTERVALO-PRE-ASSINALADO-CONTRATO`. Se aparecer um RED que exija tocar o motor fora do aval, registrar no topo do RELATO uma linha `lei:` como pergunta com os valores observado e esperado, conforme L-117. `app/docs/BACKLOG.md:2577,2851` (main) · `CLAUDE.md:119` · `app/docs/LEIS.md:79,138`.
+
+## 07/12 10:04 · sessao 787e10749592 · - · - · origem=Ronald (tmux)
+
+**RED L-031, 16 subcasos — CURA.** O método foi acrescentado em `app/ponto/tests/test_he_intra_dobrada.py:78`. No main `c42327017`, `_roda` passa direto ao RED anterior em `app/ponto/tests/test_he_intra_dobrada.py:66–77`. Os oito casos de cada motor chegam à última asserção, depois das verificações de previsto, desconto, indenização, trabalhado e HE. `app/ponto/tests/test_he_intra_dobrada.py:89–115`.
+
+**Causa.** A comparação de dois `ResultadoMes` compara também `dia_da_jornada`, indexado pelo `id()` de cada período recém-criado. As duas execuções têm chaves diferentes para a mesma data. O mapa já existia no main, em `app/ponto/motor_calculo_v2.py:313,2744,3011`, e o RED novo expõe essa diferença na cura em `app/ponto/motor_calculo_v2.py:313,2795–2797,3064`.
+
+**Próxima volta.** Preservar as verificações de negócio e a repetição. Comparar a associação ao dia por período correspondente, consultando o seu `id()` em cada resultado. A idempotência segue exigida pela L-110. `app/ponto/tests/test_he_intra_dobrada.py:104–115`, `app/docs/LEIS.md:136`.
+
+**MotorComercial.** Está no escopo do V2, que autoriza o motor em função da escala e do intervalo cadastrado, e já chama a mesma apuração de pré-assinalação na cura. Os oito subcasos chegaram à mesma comparação de identidades. A correção é no selo e segue a L-117. `app/docs/BACKLOG.md:2851` no main, `app/ponto/motor_calculo_v2.py:3584–3598`, `app/docs/LEIS.md:138`.
+
+**Apoio ao D1.** A cura toma duas extremidades do par como ausência de batida de intervalo, mas o caso existente identifica a primeira batida exatamente em `hii` e cobra pela O271/L-093. O gate deve respeitar a classificação já vigente e preservar os controles E2/E5. Apenas receber o rótulo `hii` por alinhamento de custo não prova uma batida de intervalo cumprida. `app/ponto/motor_calculo_v2.py:2087–2095,2415–2425`, `app/escala/utils.py:477–490,647–655`, `app/ponto/tests/test_o280_bateria_da_lei.py:5840–5851,5896–5904,5926–5930`.
+
+**Apoio à Fatia 2.** O BACKLOG registra o mesmo selo vermelho no main, a rotação do registro e a obra específica que deve corrigir seu leitor. A execução exatamente em `c42327017` permanece [nao verificado]. `app/docs/BACKLOG.md:1913`, `app/docs/RELATO.md:674`.
+
+## 07/12 10:03 · sessao 05a3a071fa40 · - · - · origem=Ronald (tmux)
+
+**I26-D1 — CURA, por comparação estática.** O main contém o mesmo teste, com 426 min trabalhados e 234 min de atraso, e carimba apenas os intervalos já julgados. A execução no main fica [nao verificado]. `app/ponto/tests/test_o280_bateria_da_lei.py:5830` e `app/ponto/motor_calculo_v2.py:3061` no main.
+
+**Causa.** O D12 cadastra pausa de 12h–13h com `intervalo_indenizavel=False` por padrão. A cura passa a descontar os 60 min do par E–S sem pausa interna. O trabalhado cai de 426 para 366 min e o teto L-093 passa a `660 − 366 = 294`. `app/ponto/tests/test_o280_bateria_da_lei.py:1167`, `app/escala/models.py:108`, `app/ponto/motor_calculo_v2.py:2093`, `app/ponto/motor_calculo_v2.py:2125`, `app/ponto/motor_calculo_v2.py:3125`, `app/ponto/motor_calculo_v2.py:1331`.
+
+**Próxima volta.** Atualizar a expectativa e a descrição de I26-D1 para 366/294, mantendo a testemunha de O271, o atraso cru de 300 min e a L-093. A grade alinha a batida das 12h em `hii` por custo, e o juiz do turno lhe atribui a entrada do par. O aval autoriza deduzir a pausa cadastrada nesse caso. `app/ponto/tests/test_o280_bateria_da_lei.py:1007`, `app/ponto/tests/test_o280_bateria_da_lei.py:5840`, `app/escala/utils.py:403`, `app/escala/utils.py:437`, `logs/INTERVALO-PRE-ASSINALADO-CONTRATO/DOSSIE-2611/aval.txt:1`.
+
+## 07/12 10:02 · sessao 2895b6ad37df · - · - · origem=Ronald (tmux)
+
+**PDF da comp. 12 — CURA.** O teste já existe no main, com o mesmo corpo. O erro observado nasce da chamada adicionada pela cura: `_intervalo_pre_assinalado` lê `intervalo_indenizavel` de um `SimpleNamespace` sem esse campo na apuração da tela, antes de chamar o PDF. O main entra no cálculo anterior, sem essa leitura. Resultado integral do teste no main [nao verificado]. `app/ponto/tests/test_ramo2_heranca_vao.py:40`, `app/ponto/tests/test_ramo2_heranca_vao.py:680`, `app/ponto/tests/test_ramo2_heranca_vao.py:720`, cura `app/ponto/motor_calculo_v2.py:2112`, cura `app/ponto/motor_calculo_v2.py:3114`, main `app/ponto/motor_calculo_v2.py:3068`.
+
+**Próxima volta.** Completar a fixture local com o contrato do vínculo e a ausência de pausa cadastrada, preservando as asserções de dia herdado e igualdade tela/PDF. O aval V2 cobre a leitura pelo motor. `app/ponto/tests/test_ramo2_heranca_vao.py:684`, `app/ponto/tests/test_ramo2_heranca_vao.py:724`, `app/escala/models.py:108`, `app/escala/models.py:1080`, `app/escala/models.py:1177`, main `app/docs/BACKLOG.md:2851`.
 
 ## 07/12 09:56 · sessao 2e46e06d5bfe · INVENTARIO-PELA-REGRA · leitura · origem=Code
 
@@ -910,84 +1088,4 @@ O RED-CERTO reproduziu três falhas em memória. Restaurar o fallback do c6 sepa
 
 Passaram **19 testes de G2** e **54 testes de portão, COL129 puro e E6 com dublês locais**. A pista oficial e os contraexemplos com banco seguem **[nao verificado]**. A entrega ficou em diff pela restrição de `git commit` do brief, com a mensagem preparada no relatório. [r.md:19](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:19) · [r.md:24](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:24) [nao verificado]
 
-## 07/12 09:24 · sessao c7f9226afefd · ATELA-PERGUNTA-PROPRIA-SEM-PAR · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: isolar o teste de aprovação na obra e no main com timeout e pilha | onde: app/ponto/services/cartorio.py:2368
-
-**1. Último bloco.** Os dois recortes terminam no mesmo ponto **da saída** de `reavaliar_ausencias_lancadas` com `--apply --suspender`. O comando encontrou uma cobrança viva, registrou `silenciou` e imprimiu `APLICADO: 0 chamados reconciliados. {'silenciou': 1}` na última instrução de `handle()`. [app/ponto/management/commands/reavaliar_ausencias_lancadas.py:39](/home/ronald/codex_ws/35506c04c5add29c3cef322816f524986778d589/app/ponto/management/commands/reavaliar_ausencias_lancadas.py:39), [app/ponto/management/commands/reavaliar_ausencias_lancadas.py:57](/home/ronald/codex_ws/35506c04c5add29c3cef322816f524986778d589/app/ponto/management/commands/reavaliar_ausencias_lancadas.py:57)
-
-O primeiro candidato é `PendenteSuspendeCobrancaTest.test_MORDE_aprovar_pela_porta_fecha_por_lastro`. Ele produz esse bloco em `_varrer()` e em seguida chama `decidir()` dentro de `captureOnCommitCallbacks(execute=True)`. Outros métodos da classe usam `_varrer()`, e a suíte roda com quatro processos por padrão. O método exato em execução quando cada corrida parou segue [nao verificado]. [app/chamados/tests/test_s4_pendente_suspende_cobranca.py:46](/home/ronald/codex_ws/35506c04c5add29c3cef322816f524986778d589/app/chamados/tests/test_s4_pendente_suspende_cobranca.py:46), [app/chamados/tests/test_s4_pendente_suspende_cobranca.py:81](/home/ronald/codex_ws/35506c04c5add29c3cef322816f524986778d589/app/chamados/tests/test_s4_pendente_suspende_cobranca.py:81), `bin/suite.sh:191`
-
-**2. Espera possível e relação com o diff.** O silenciamento toma a trava do colaborador dentro da transação do `TestCase`. A aprovação salva a ausência e o signal chama `julgar_celula`. Com a trava do colaborador registrada e a da empresa ausente, `julgar_celula` agenda **a si própria** em `on_commit`, antes mesmo de consultar se a célula existe. Executar o callback sem encerrar a transação mantém a condição e acrescenta outro callback à fila. Na sonda em memória da função da cópia, cinco execuções acrescentaram cinco callbacks e fizeram zero consultas de célula. Ao simular a liberação da trava, a chamada consultou a célula e parou de reagendar. [app/chamados/services/arquivo.py:170](/home/ronald/codex_ws/35506c04c5add29c3cef322816f524986778d589/app/chamados/services/arquivo.py:170), `app/chamados/models.py:511`, `app/chamados/services/trava_do_colaborador.py:39`, `app/ponto/services/ausencia.py:989`, `app/ponto/signals.py:170`, [app/ponto/services/cartorio.py:2368](/home/ronald/codex_ws/35506c04c5add29c3cef322816f524986778d589/app/ponto/services/cartorio.py:2368)
-
-O hunk visível do diff que acrescenta `reler_lote=True` entra por `rejulgar_furos_do_vinculo`, do desfazimento da régua. O caminho deste teste entra por `post_save(Ausencia) → julgar_celula`, e o reagendamento acontece antes de `julgar_colab`. O anexo do diff acaba no meio do hunk de `detectar_ausencias.py`. A presença ou ausência da mudança em `cartorio.py:2368` no diff completo, e a atribuição do travamento a ela, seguem [nao verificado]. `diff_c11.patch` (hunk `@@ -693,7 +693,7`), `app/escala/regua_defesa.py:696`, `app/escala/regua_defesa.py:728`, `app/ponto/management/commands/detectar_ausencias.py:681`, `app/ponto/services/cartorio.py:2371`, `app/ponto/services/cartorio.py:2395`
-
-**3. Prova no main.** No ambiente de CI, a partir de `app/`, rode o mesmo método na obra e no main, com a mesma imagem e o mesmo limite. Timeout com a mesma pilha de reagendamento nos dois confirma que o defeito já existia no main. Se só a obra reproduzir, compare o ramo de `julgar_celula` e seus chamadores entre as duas árvores. O teste Django e a comparação com o main seguem [nao verificado]. `bin/suite.sh:890`, `app/chamados/tests/test_s4_pendente_suspende_cobranca.py:81`, `app/ponto/services/cartorio.py:2368`
-
-```sh
-(ulimit -c 0
- timeout -s ABRT -k 10s 180s python -B -u -X faulthandler manage.py test \
-   chamados.tests.test_s4_pendente_suspende_cobranca.PendenteSuspendeCobrancaTest.test_MORDE_aprovar_pela_porta_fecha_por_lastro \
-   --settings=config.settings.ci --noinput --parallel 1 -v 2)
-```
-
-**4. Cura proposta ao construtor**
-
-- Em `julgar_celula`, confirme que existe célula antes de adiar. Releia a célula sob a trava da empresa quando houver trabalho. `app/ponto/services/cartorio.py:2368`, `app/ponto/services/cartorio.py:1063`
-- Separe o agendamento da execução pós-commit para que o callback não se reinscreva. Preserve a ordem Empresa → Colaborador. `app/ponto/services/cartorio.py:2368`, `app/folha/export.py:599`
-- Execute o teste de aprovação em `TransactionTestCase`, com commit real, preservando as asserções de fechamento, lastro e limpeza do marcador. `app/chamados/tests/test_s4_pendente_suspende_cobranca.py:81`
-- Valide também com uma célula existente para exercitar o adiamento e confirmar que a fila termina após o commit. `app/ponto/services/cartorio.py:2371`
-
-## 07/12 09:23 · sessao 4b276745b5de · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-RESUMO: bloqueia 2 | proximo: Code roda C6 e os 12 RED c1 no PostgreSQL e registra o commit na wt | onde: app/ponto/tests/test_folha_online_defasagem.py:38
-
-- **C6.** A c2 adiou a invalidação para o callback pós-commit. Por isso a aprovação ainda via a projeção como fresca. A decisão agora vence o carimbo no próprio ato. O callback revalida a entrega e relavra a competência aberta. [app/ponto/tests/test_lote7_fato_de_ausencia_acorda_projecao.py:376] [app/ponto/services/ausencia.py:1130] [app/ponto/services/fechamento.py:2197] [nao verificado]
-- **F5.** A c2 fez `anotar` agendar um terceiro callback ao limpar `retratada_em`. O desfazer humano agora relavra no próprio ato, sob as travas de Empresa e Colaborador e com a guarda de entrega. A restauração C13 segue pela sua própria relavra. [app/ponto/tests/test_juiz_unico_eventos.py:923] [app/ponto/registro_batida.py:323] [app/ponto/registro_batida.py:363] [app/ponto/registro_batida.py:394]
-
-**RED-CERTO.** Os dois testes novos falharam na c2, passaram na cópia corrigida e voltaram a falhar com seus mutantes em memória. No C6, retirar `invalidar_no_ato=True` deixa outubro fresco antes do callback. No F5, retirar `no_atomic_do_ato=True` volta a registrar um callback no desfazer. [app/ponto/tests/test_folha_online_defasagem_c3_sem_banco.py:43] [app/ponto/tests/test_folha_online_defasagem_c3_sem_banco.py:69] [nao verificado]
-
-O recorte local passou **48 testes**, incluindo a F5 original. O dublê original da F5 omite o juiz de entrega e emite um aviso. O teste novo fornece esse dublê e verifica a relavra e a proteção da competência entregue. C6 original e os 12 RED c1 **[nao verificado]** por indisponibilidade de Django/PostgreSQL. [app/ponto/tests/test_juiz_unico_eventos.py:139] [app/ponto/tests/test_folha_online_defasagem_c3_sem_banco.py:69] [app/config/settings_test.py:4] [nao verificado]
-
-O patch ficou na wt. O commit segue pendente pelo veto do cabeçalho ao construtor. [bin/codex_pergunta.sh:894] [nao verificado]
-
-## 07/12 09:22 · sessao d770e6cdd0b7 · ACORDA-FATIA2-0612 · construtor · origem=Code
-
-**Volta c6 descartada pela regra do brief, rc 3.** O `test_colher_rc.sh` retornou rc 0 nos 19 casos, mas o `TMPDIR` que escolhi para a execução fez o selo criar fixtures sob `logs/`, caminho coberto pelo `.gitignore`. O `trap` removeu as fixtures ao sair. [test_colher_rc.sh:6](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/tests/test_colher_rc.sh:6) · [.gitignore:53](/home/ronald/wt-codex-acorda-fatia2-0612-145521/.gitignore:53)
-
-Reproduzi as seis falhas na base. A c5 deixava o mtime do `PROXIMO.md` calar a cobrança antes da validação da V6, do teto de 180 s ou do recibo do par. A cura ficou no juiz existente. O único ajuste de expectativa foi em `reserva_orfa_vence`, para a reescrita do `lanca.sh` contar como avanço conforme o laudo c4. O [r.md](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/r.md:1) detalha a origem e a cura de cada caso. [rc_sem_colher.py:251](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/rc_sem_colher.py:251) · [test_colher_rc.sh:371](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/tests/test_colher_rc.sh:371)
-
-O teste novo falhou na base porque o plano vencido ainda calava seu gatilho sem V6 nem `LANCADO`. O mutante que volta a contar sempre o mtime em `RC SEM COLHER` reproduziu essa falha. O mutante que desconsidera todo plano armado falhou no controle do RC alheio ao plano. O relatório registra os seis mutantes executados e suas asserções. [test_colher_rc.sh:281](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/tests/test_colher_rc.sh:281) · [r.md:28](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/r.md:28) [nao verificado]
-
-| Selo | Resultado local |
-| --- | --- |
-| `test_colher_rc.sh` | rc 0, com a ressalva acima. [r.md:41](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/r.md:41) |
-| `test_rc_sem_colher.sh` | rc [nao verificado]. O selo cria repositório de fixture e grava `sitecustomize.py`. [r.md:42](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/r.md:42) |
-| `test_acorda.sh` | rc [nao verificado]. O selo faz `git init` e `git commit` na fixture. [r.md:43](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/r.md:43) | [nao verificado]
-| `test_disjuntor.sh` | rc [nao verificado]. O selo grava `.claude/` e faz commit e merge na fixture. [r.md:44](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/r.md:44) | [nao verificado]
-
-A cura ficou na wt sem commit, pela vedação expressa do brief. A minuta `LEI-AKITA`, com `padrao=TIPO-SOMA`, está no [r.md:50](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/r.md:50). [nao verificado]
-
-## 07/12 09:18 · sessao dfc7effb2f0d · - · - · origem=Ronald (tmux)
-
-F5 reproduz sem banco. O comando `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest ponto.tests.test_juiz_unico_eventos.JuizUnicoEventosTest.test_f5_retratar_depois_de_desfazer_com_copia_retratada` falhou na base com `3 != 2`. O módulo completo executou 46 testes e teve também um erro de ambiente ao importar `django.db`. `app/ponto/tests/test_juiz_unico_eventos.py:468`, `app/ponto/tests/test_juiz_unico_eventos.py:923`.
-
-C6 e os 12 REDs c1 usam fixtures Django/PostgreSQL. A classe c1 inteira pode ser selecionada pelo rótulo `ponto.tests.test_folha_online_defasagem.FolhaOnlineDefasagemTest`. A execução PostgreSQL fica pendente. `app/config/settings_test.py:4`, `app/ponto/tests/test_lote7_fato_de_ausencia_acorda_projecao.py:63`, `app/ponto/tests/test_folha_online_defasagem.py:38`.
-
-A primeira linha da resposta final alimenta o arquivo de resposta do wrapper. O wrapper também distingue o commit externo pela porta em voltas encadeadas e a proibição de commit pelo construtor. `bin/codex_pergunta.sh:97`, `bin/codex_pergunta.sh:102`, `bin/codex_pergunta.sh:894`, `bin/codex_pergunta.sh:1078`.
-
-## 07/12 09:18 · sessao 9457ba4cfa02 · - · - · origem=Ronald (tmux)
-
-A regressão C6 começa em `_acordar_projecao`. A c2 moveu a invalidação do ato de ausência para o callback pós-commit. O escalonamento passou pelas asserções que exigem carimbo e contador intactos. A aprovação falhou ao consultar o contador antes da execução do callback. `ponto/services/ausencia.py:192–195,1114–1115`, `ponto/services/fechamento.py:2190–2199,2214–2219`, `ponto/tests/test_lote7_fato_de_ausencia_acorda_projecao.py:362–377`.
-
-A correção proposta invalida uma vez no ato, aplica a guarda existente de competência entregue e mantém a reconstrução pós-commit com nova conferência da guarda. A ordem Empresa → Colaborador deve ser respeitada, inclusive quando o cartório já travou o dono. `ponto/services/fechamento.py:1080–1105,2293–2309`, `ponto/services/cartorio.py:1059–1063`, `ponto/tests/test_folha_online_defasagem.py:205–210,417–421`.
-
-Mutante proposto: retirar a invalidação no ato, preservando a reconstrução pós-commit. A asserção C6 volta a encontrar a projeção carimbada enquanto o callback estiver pendente. `ponto/tests/test_lote7_fato_de_ausencia_acorda_projecao.py:376–377`. Execução e mutante [nao verificado].
-
-## 07/12 09:17 · sessao df2ea697d67d · - · - · origem=Ronald (tmux)
-
-Reproduzi F5 sem banco. A c2 passou a tratar `retratada_em=None` em `anotar` como gatilho automático do mensal. O desfazer humano entrou como terceiro `on_commit`, além das duas retratações efetivas. O mesmo gatilho redundante alcança a restauração C13, que já recalcula no próprio ato. [registro_batida.py:348](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/registro_batida.py:348) [registro_batida.py:394](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/registro_batida.py:394) [test_juiz_unico_eventos.py:923](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_juiz_unico_eventos.py:923) [nao verificado]
-
-O desfazer humano pode seguir o precedente de relavra síncrona de ato administrativo. A porta existente já documenta a ordem Empresa → Colaborador → Batida e o RED c1 exige as rubricas gravadas após o desfazer, incluindo o turno que cruza a competência. [fechamento.py:2316](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/services/fechamento.py:2316) [test_folha_online_defasagem.py:120](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_folha_online_defasagem.py:120)
-
-_11146 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11152 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
