@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 09:11** · publicado em **07/12/2026 09:13** (UTC-3)
+> Ultima resposta processada: **07/12/2026 09:18** · publicado em **07/12/2026 09:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 09:18 · sessao dfc7effb2f0d · - · - · origem=Ronald (tmux)
+
+F5 reproduz sem banco. O comando `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest ponto.tests.test_juiz_unico_eventos.JuizUnicoEventosTest.test_f5_retratar_depois_de_desfazer_com_copia_retratada` falhou na base com `3 != 2`. O módulo completo executou 46 testes e teve também um erro de ambiente ao importar `django.db`. `app/ponto/tests/test_juiz_unico_eventos.py:468`, `app/ponto/tests/test_juiz_unico_eventos.py:923`.
+
+C6 e os 12 REDs c1 usam fixtures Django/PostgreSQL. A classe c1 inteira pode ser selecionada pelo rótulo `ponto.tests.test_folha_online_defasagem.FolhaOnlineDefasagemTest`. A execução PostgreSQL fica pendente. `app/config/settings_test.py:4`, `app/ponto/tests/test_lote7_fato_de_ausencia_acorda_projecao.py:63`, `app/ponto/tests/test_folha_online_defasagem.py:38`.
+
+A primeira linha da resposta final alimenta o arquivo de resposta do wrapper. O wrapper também distingue o commit externo pela porta em voltas encadeadas e a proibição de commit pelo construtor. `bin/codex_pergunta.sh:97`, `bin/codex_pergunta.sh:102`, `bin/codex_pergunta.sh:894`, `bin/codex_pergunta.sh:1078`.
+
+## 07/12 09:18 · sessao 9457ba4cfa02 · - · - · origem=Ronald (tmux)
+
+A regressão C6 começa em `_acordar_projecao`. A c2 moveu a invalidação do ato de ausência para o callback pós-commit. O escalonamento passou pelas asserções que exigem carimbo e contador intactos. A aprovação falhou ao consultar o contador antes da execução do callback. `ponto/services/ausencia.py:192–195,1114–1115`, `ponto/services/fechamento.py:2190–2199,2214–2219`, `ponto/tests/test_lote7_fato_de_ausencia_acorda_projecao.py:362–377`.
+
+A correção proposta invalida uma vez no ato, aplica a guarda existente de competência entregue e mantém a reconstrução pós-commit com nova conferência da guarda. A ordem Empresa → Colaborador deve ser respeitada, inclusive quando o cartório já travou o dono. `ponto/services/fechamento.py:1080–1105,2293–2309`, `ponto/services/cartorio.py:1059–1063`, `ponto/tests/test_folha_online_defasagem.py:205–210,417–421`.
+
+Mutante proposto: retirar a invalidação no ato, preservando a reconstrução pós-commit. A asserção C6 volta a encontrar a projeção carimbada enquanto o callback estiver pendente. `ponto/tests/test_lote7_fato_de_ausencia_acorda_projecao.py:376–377`. Execução e mutante [nao verificado].
+
+## 07/12 09:17 · sessao df2ea697d67d · - · - · origem=Ronald (tmux)
+
+Reproduzi F5 sem banco. A c2 passou a tratar `retratada_em=None` em `anotar` como gatilho automático do mensal. O desfazer humano entrou como terceiro `on_commit`, além das duas retratações efetivas. O mesmo gatilho redundante alcança a restauração C13, que já recalcula no próprio ato. [registro_batida.py:348](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/registro_batida.py:348) [registro_batida.py:394](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/registro_batida.py:394) [test_juiz_unico_eventos.py:923](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_juiz_unico_eventos.py:923) [nao verificado]
+
+O desfazer humano pode seguir o precedente de relavra síncrona de ato administrativo. A porta existente já documenta a ordem Empresa → Colaborador → Batida e o RED c1 exige as rubricas gravadas após o desfazer, incluindo o turno que cruza a competência. [fechamento.py:2316](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/services/fechamento.py:2316) [test_folha_online_defasagem.py:120](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_folha_online_defasagem.py:120)
 
 ## 07/12 09:11 · sessao 2288811250e3 · - · - · origem=Ronald (tmux)
 
@@ -627,25 +649,4 @@ Fechei `api/` em **57 a, 46 b, 45 c** e `ferias/` em **21 a, 44 b, 28 c**. Os do
 
 Reexecutei a contagem do manifesto c13. Conferi **750 coordenadas de definições em 96 arquivos**, com delta **216 a, 356 b, 178 c** e SHA-256 `9130cfc0639a31463e0db6664c1d0e6bef1c00cc30c7efdc7617013573754723`. Somado ao consolidado c12 informado, reproduz **1.060 a, 683 b, 1.785 c e 816 sem classe**. `p0_c5.md:26`, `app/chamados/juizes.py:241`, `app/docs/RELATO.md:748`
 
-## 06/12 22:28 · sessao 34428a3406c4 · - · - · origem=Ronald (tmux)
-
-Fechei **213 candidatos** em `relatorios/` e `holerite/`, com **40 a, 81 b, 92 c e zero sem classe**. Os manifestos e as fichas foram enviados para consolidação. `p0_c5.md:34`, `p0_c5.md:37`
-
-| Módulo | a | b | c | Total | SHA-256 das coordenadas |
-|---|---:|---:|---:|---:|---|
-| `relatorios/`, `p0_c5.md:37` | 25 | 38 | 50 | 113 | `0041d6c5ece450d60759ec1616b001405e0a112c56e5665c76af4d5032a1d49c` |
-| `holerite/`, `p0_c5.md:34` | 15 | 43 | 42 | 100 | `3597d28c9e5d5ac7f752a847b0ef2aa249bbc6a6eceec32981e7194e0d85a541` |
-
-A cobertura dos leitores financeiros é estática e parcial. Em relatórios, o contador cartão × TXT alimenta a guarda da exportação. Em holerite, K9 lê a publicação do lote para decidir o fechamento da célula. Ramos tomados e efeitos em produção ficam [nao verificado]. `app/folha/porta_export.py:703`, `app/folha/porta_export.py:799`, `app/folha/porta_export.py:1424`, `app/folha/export.py:723`, `app/folha/export.py:729`
-
-## 06/12 22:27 · sessao ea815edd12a0 · - · - · origem=Ronald (tmux)
-
-Fechei os 32 candidatos dos três recortes, com **0 a, 24 b e 8 c**. Os três hashes de coordenadas coincidiram com os do nominal c5. Enviei ao relatório principal os manifestos e as dez fichas que cobrem as 24 faces `b`. `p0_c5.md:31`, `p0_c5.md:38`, `p0_c5.md:40`, `app/comunicados/services.py:11`, `app/tenants/bootstrap.py:13`, `app/sse_server.py:18`
-
-## 06/12 22:26 · sessao ea815edd12a0 · - · - · origem=Ronald (tmux)
-
-Fechei `colaboradores/` em **67 a / 110 b / 51 c = 228** e `pautas/` em **10 a / 27 b / 18 c = 55**. As 283 coordenadas foram conferidas contra o predicado AST da c4 e o saldo nominal da c5. `p0_c5.md:30`, `p0_c5.md:36`, `app/core/juizes.py:190`, `app/core/medida_turno_do_par.py:231`
-
-Enviei os manifestos e as 62 fichas que cobrem as 137 faces `b`. Os leitores financeiros têm cobertura estática parcial. Execução, frequência, população e valores em produção ficam [nao verificado]. `app/docs/MAPA.md:79`, `app/docs/MAPA.md:80`, `app/docs/PROMPTS.md:3602`
-
-_11126 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11129 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
