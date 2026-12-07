@@ -796,6 +796,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 22:55 DESPACHO ORACULO-E6-43-DEFEITOS: red_c6 (ponto core escala chamados, copia de 76700f973) -> suite | qual lei decide a causa 1 -> Codex leitura_lei_c7
 - 22:59 colhido EXPIRACAO-DA-ABERTA-COPIA-ANTIGA remerge_2231/r.rc (22:53 rc=1): Ran 19755, FAILED failures=1, unica falha ponto Fatia2RegistroTest test_MORDE (linha 257), mas a mensagem nomeia o 2o nome do contrato e nao o 1o: a linha 22:29 deste RELATO passou a citar o 1o nome, e o teste le o RELATO. Mensagem diferente = nao IDENTICA pela letra do VERMELHO-DE-BASE-0612-2210 -> volta do main do mesmo teste em f41274847 (logs/VERMELHO-DE-BASE-0612-2210/volta_main_fatia2); IDENTICA la = item 1 vale, opus final novo sobre a arvore 879492637
 - 22:59 colhido PIRAMIDE-DOS-JUIZES P0/leitura_c15/r.rc (22:55 rc=0): bloqueia 1 -- censo parcial 124 fichas b Sim, 1.311 pares ficha x sitio, 51 recalculadores; HL31 provado (gaveta 1 x CSV 0, holerite/views.py:1068-1083); faltam as fichas b nominais de c4/c8/c10/c12/c13 -> leitura_c16
+- 23:05 aval BECO-REARMA-0612-2305 recebido (PROMPTS.md). DESPACHO BECO-REARMA-0612-2305: remerge 98d55c5a7 sobre e83f14b97 sem conflito (wt-merge-beco-230343, arvore 6426891d9) -> inteira_r2305 (pista3, VERMELHO-DE-BASE item 1 vale) + dinheiro_r2305 (sombra, mao unica) -> opus final completo -> pouso no comboio com EXPIRACAO e CURA-DE-FASE; 0 construcao nova. PROXIMO da BECO reescrito com trava real
+- 23:07 colhido ORACULO-E6-43-DEFEITOS leitura_lei_c7/r.rc (22:57 rc=0): achado -- causa 1 (A6b fecha x C9 separa, ambos sem marcos no DNA) so e lei se o C9 for regra; c7 deixou [nao verificado] se a fixture C9 e incompleta (caso real com dna.marcos 21:30-05:42). Antes de subir lei (LEI-SO-QUANDO-NOVA): leitura_c8 (fixture C9/A6b, caso real, gerar_celulas grava marcos?) em 76700f973
+- 23:07 colhido ACORDA-FATIA2-0612 construtor_c5/r.rc (22:57 rc=0): bloqueia 1 = so o commit (wt sem escrita no .git); test_rc_sem_colher OK, test_acorda 24 OK, mutantes caem. Commit 8fbcfc14c na wt; copia c47b73f4d (diff aplicado sobre e83f14b97, arvore 4b0b80539; merge na copia recusado pelo B3 sem APROVA-DIFF, por isso commit comum) -> inteira_c5 (selos + inteira) -> opus final NOVO; merge segue no B3 ate DESENHO ACORDA-FATIA2-0612
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -5744,6 +5747,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**06/12 23:08:28 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f4cd8fbe7b (524 car., na trilha privada)
+
+**06/12 23:07:05 disjuntor (NEGOU B3-MERGE)** -- agente principal -- Bash -- alvo sha1:6061301a34 (621 car., na trilha privada)
 
 **06/12 22:57:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d3605f6810 (307 car., na trilha privada)
 

@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 22:57** · publicado em **06/12/2026 23:00** (UTC-3)
+> Ultima resposta processada: **06/12/2026 23:06** · publicado em **06/12/2026 23:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 23:06 · sessao b98af9d94db7 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: cruzar as fichas recuperadas com a lista nominal da c15 | onde: app/docs/RELATO.md:789
+
+As cinco voltas fecham **658 faces `b` nominais**, com **diferença zero** frente aos subtotais dos anexos. Cada coordenada aponta para uma definição distinta na cópia e satisfaz o predicado AST da c4. As tabelas agrupadas já trazem ID, pergunta e juiz para todas essas faces. O bloqueio restante é a lista das **124 fichas da c15**. A abertura informa seu tamanho, mas a composição por ficha e por sítio fica [nao verificado]. `app/core/medida_turno_do_par.py:231`, `app/docs/RELATO.md:672`, `app/docs/RELATO.md:719`, `app/docs/RELATO.md:748`, `app/docs/RELATO.md:766`, `app/docs/RELATO.md:776`, `app/docs/RELATO.md:789`
+
+### Fechamento nominal
+
+Cada definição conta como uma face. As colunas `Sim`, `Não` e `NV` contam as perguntas agrupadas e preservam as marcações dos anexos. A atualização de B48 aparece abaixo. `app/docs/PROMPTS.md:3602`, `app/folha/export.py:95`, `app/ponto/models.py:1282`, `app/ponto/services/triagem_batida.py:390`, `app/chamados/catalogo/natureza.py:36`
+
+| Volta e bloco | Faces nominais / anexo | Diferença | Perguntas `Sim / Não / NV` | Evidência |
+|---|---:|---:|---:|---|
+| c4 | **34 / 34** | 0 | 24 / 3 / 0 | O mapa `B` da seção 5 vincula as faces às fichas. Os arquivos com subtotal individual somam 24 e os demais somam 10. `app/folha/export.py:23`, `app/ponto/services/dia_pago.py:50`, `app/ponto/janelas.py:48`, `app/ponto/services/credito_parcial.py:15`, `app/ponto/portas/celula.py:1135`, `app/docs/RELATO.md:672` |
+| c8 | **20 / 20** | 0 | 11 / 4 / 0 | `folha/` fecha **12 / 12** e `ponto/` fecha **8 / 8**. `app/folha/views.py:105`, `app/folha/views.py:454`, `app/ponto/portas/he.py:110`, `app/ponto/services/fechamento.py:1632`, `app/docs/RELATO.md:719` |
+| c10 | **66 / 66** | 0 | 43 / 12 / 4 | As 66 faces das fichas e as 19 `a` e 4 `c` das tabelas recompõem exatamente as 89 coordenadas pendentes da c8. `app/ponto/calculador/periodo.py:370`, `app/ponto/views.py:1795`, `app/docs/RELATO.md:748` |
+| c12 | **182 / 182** | 0 | 87 / 5 / 16 | `escala/` fecha **139 / 139** e `core/` fecha **43 / 43**. As coordenadas das fichas coincidem com a coluna `b` do manifesto em ambos os módulos. `app/escala/alimentacao.py:373`, `app/core/busca.py:63`, `app/docs/RELATO.md:766` |
+| c13 | **356 / 356** | 0 | 146 / 19 / 34 | Raiz e catálogo **96 / 96**, views e tags **26 / 26**, serviços **195 / 195**, comandos **39 / 39**. As coordenadas das fichas coincidem com a coluna `b` do manifesto nos quatro blocos. `app/chamados/juizes.py:241`, `app/chamados/views.py:37`, `app/chamados/services/abertura.py:19`, `app/chamados/management/commands/arquivar_competencia_encerrada.py:90`, `app/docs/RELATO.md:776` |
+| **Total recuperado** | **658 / 658** | **0** | **311 / 43 / 54** | `app/docs/RELATO.md:672`, `app/docs/RELATO.md:719`, `app/docs/RELATO.md:748`, `app/docs/RELATO.md:766`, `app/docs/RELATO.md:776` |
+
+**Para fechar as 1.031 faces `b`, faltam 373 coordenadas no material desta volta.** São **25 do delta c5** (`59 − 34`) e **348 do delta c14** (`1.031 − 683`). Os dois deltas estão fora dos cinco anexos solicitados. Quais dessas coordenadas foram publicadas na c15 fica [nao verificado]. `app/docs/RELATO.md:672`, `app/core/medida_turno_do_par.py:231`, `app/docs/RELATO.md:684`, `app/docs/RELATO.md:776`, `app/docs/RELATO.md:789`
+
+### Dinheiro e leitores conferidos na cópia
+
+**c10 · B48 · Quando a escala fixa gera aviso por horário? · Dinheiro Sim, condicional.** O crivo cria ou reaproveita o chamado `batida_fora_horario`. O aviso fornece tipo e hora ao pedido de anuência. O POST pode reaproveitar o chamado vivo, selecionado por pessoa e módulo, e gravar o motivo. A aprovação pode registrar batida e acionar o mensal. Há **uma chamada direta localizada**, além do consumo do retorno no registro e do formulário de anuência. A execução do ramo e a presença de B48 na c15 ficam [nao verificado]. Com essa revisão, a c10 passa a **44 Sim / 12 Não / 3 NV** e as cinco voltas passam a **312 Sim / 43 Não / 53 NV** por pergunta agrupada. `app/ponto/services/triagem_batida.py:390`, `app/ponto/services/triagem_batida.py:459`, `app/ponto/services/triagem_batida.py:671`, `app/ponto/services/triagem_batida.py:699`, `app/ponto/services/triagem_batida.py:325`, `app/ponto/services/triagem_batida.py:371`, `app/templates/ponto/triagem/fora_horario.html:22`, `app/templates/chamados/partials/modal_fio.html:630`, `app/chamados/views.py:428`, `app/chamados/services/acoes_chamado.py:44`, `app/ponto/registro_batida.py:216`
+
+| Ficha `Sim` | Leitores confirmados no recorte | Recalculam a mesma resposta, LEI-AKITA 2 |
+|---|---|---|
+| **c4 · NK10** — Quanto atraso sobra após o crédito parcial do próprio dia? `app/ponto/services/credito_parcial.py:91` | **2**. Mensal em `app/ponto/services/fechamento.py:1239` e lavra diária em `app/ponto/services/dia_pago.py:294`. A lavra recebe os mesmos mapas em `app/ponto/services/fechamento.py:1429`. | **1**. A lavra calcula de novo o abatimento diário e o atraso residual em `app/ponto/services/dia_pago.py:294`, `app/ponto/services/dia_pago.py:296`. |
+| **c8 · H16** — Qual motivo permite autorizar HE? `app/ponto/portas/he.py:110` | **4**. Porta avulsa e lote em `app/ponto/portas/he.py:203`, `app/ponto/portas/he.py:617`. Os dois formulários aplicam o piso em `app/templates/ponto/gestao_he.html:376`, `app/templates/ponto/gestao_he.html:417`. | **2**. Cada formulário aplica seu próprio literal de comprimento após `trim()`. `app/templates/ponto/gestao_he.html:375`, `app/templates/ponto/gestao_he.html:376`, `app/templates/ponto/gestao_he.html:416`, `app/templates/ponto/gestao_he.html:417`, `app/ponto/portas/he.py:124` |
+| **c10 · B39** — Quando e sob que guarda se pode inverter E/S? `app/ponto/services/flip_batida.py:10`, `app/ponto/services/flip_batida.py:29` | **4 chamadas**. View, veredito e comando chamam a porta. A porta delega à face sob trava. `app/ponto/views.py:3458`, `app/ponto/services/veredito_celula.py:484`, `app/ponto/management/commands/flip_automatico.py:69`, `app/ponto/services/flip_batida.py:26` | As quatro chamadas delegam. Outras implementações da mesma guarda ficam [nao verificado]. `app/ponto/services/flip_batida.py:18`, `app/ponto/services/flip_batida.py:34`, `app/ponto/services/flip_batida.py:43` |
+| **c12 · ES20** — Quanto de pausa declarada retorna ao teto? `app/escala/utils.py:2338` | **5 chamadas**. `app/ponto/motor_calculo_v2.py:1499`, `app/ponto/calculador/periodo.py:516`, `app/ponto/calculador/alimentacao.py:605`, `app/ponto/services/espelho.py:1194`, `app/folha/porta_export.py:600` | Os cinco sítios leem a duração declarada. O cálculo vizinho do previsto líquido pode descontar múltiplas pausas. A equivalência para esses dias fica [nao verificado]. `app/escala/utils.py:2368`, `app/escala/utils.py:2446`, `app/folha/porta_export.py:365` |
+| **c13 · R13** — Qual batida existente ocupa a janela do plantio? `app/chamados/juizes.py:241` | **7 chamadas**. As seis das fichas estão em `app/chamados/juizes.py:909`, `app/chamados/services/materializacao.py:233`, `app/chamados/services/materializacao.py:245`, `app/chamados/services/materializacao.py:1000`, `app/chamados/services/materializacao.py:1004`, `app/chamados/services/carga_pergunta_viva.py:169`. A sétima é diagnóstica, em `app/chamados/management/commands/medir_ramo_slot_celula.py:119`. O mesmo comando registra a função como valor em `app/chamados/management/commands/medir_ramo_slot_celula.py:59`. | As sete chamadas reutilizam a consulta. O plantio consulta universos bruto e apurável para efeitos distintos. Implementações adicionais ficam [nao verificado]. `app/chamados/juizes.py:249`, `app/chamados/services/materializacao.py:998`, `app/chamados/services/materializacao.py:1004` |
+
+**Contadores finais.** O recorte das cinco fichas da tabela tem **22 pares ficha × sítio**, dos quais **3 recalculam** a resposta. B48 tem a cadeia adicional indicada acima. O total combinado de fichas `Sim` (**124 + novas**), leitores, recalculadores e pendências de verificação fica **[nao verificado]**. Os **1.311 pares e 51 sítios recalculadores** são os agregados fornecidos para a c15. Para somar o delta é preciso saber quais fichas e sítios a c15 já contou. Os **53 NV** acima medem a coluna *Dinheiro* das fichas agrupadas. Despachos dinâmicos, campos renomeados e clientes externos seguem [nao verificado] no censo de leitores. `CLAUDE.md:14`, `app/docs/MAPA.md:78`, `app/docs/MAPA.md:79`, `app/docs/MAPA.md:80`, `app/docs/RELATO.md:789`
+
+**HL31 conferido.** Gaveta e CSV leem `_pessoas_da_celula`. A gaveta usa o filtro universal, que inclui praça, posto e escala. O CSV aplica seleção própria por `chip` e igualdade de estado. A diferença nas linhas efetivamente exportadas fica [nao verificado]. `app/holerite/views.py:395`, `app/holerite/views.py:425`, `app/holerite/views.py:432`, `app/holerite/views.py:1075`, `app/holerite/views.py:1077`, `app/core/filtro.py:181`
 
 ## 06/12 22:57 · sessao 5f427d66a2e9 · ORACULO-E6-43-DEFEITOS · leitura · origem=Code
 
@@ -627,196 +664,4 @@ RESUMO: bloqueia 3 | proximo: preservar a recusa de agenda, fechar os verdes ind
 
 A dependência de `crontab -l` foi removida do selo. Simulei `crontab` inacessível com `rc=126` e o selo deu `rc=0`. O `bwrap` local recusou a criação do namespace. A execução completa no `bwrap`, o hook instalado, o `main` publicado, o crontab do host e a execução em produção ficam [nao verificado]. `bin/tests/test_alarme_vigia_a_sessao.sh:63` `bin/tests/test_alarme_vigia_a_sessao.sh:98`
 
-## 06/12 22:14 · sessao b6cd47236dd2 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
-
-RESUMO: achado | proximo: triar os 816 candidatos dos módulos restantes | onde: p0_c5.md:29
-
-## PIRAMIDE-DOS-JUIZES · P0 c13 · r.md
-
-**Fechei os 750 candidatos de `chamados/` em 96 arquivos.** O delta é **216 `a`, 356 `b` e 178 `c`**. O acumulado fica em **1.060 `a`, 683 `b`, 1.785 `c` e 816 sem classe**, total **4.344**. Entrego o `r.md` no corpo da resposta, em modo somente leitura. `p0_c5.md:17`, `p0_c5.md:26`, `app/docs/RELATO.md:748`
-
-### 1. Reprodução da c12
-
-Executei a seção 5 da c4 e a extensão c5 em memória, por `python3 -B -` com o script via stdin. Na transcrição, usei `ARVORES` no lugar do identificador raspado `[nome]`. Os três SHA-256 coincidiram. O recorte produziu **796 arquivos Python e 4.344 chaves únicas** `(arquivo, linha, coluna AST, símbolo qualificado)`. A identidade Git da cópia com o hash informado fica [nao verificado]. `p0_c5.md:15`, `p0_c5.md:17`, `app/core/medida_turno_do_par.py:231`, `app/core/juizes.py:190`
-
-| TSV | SHA-256 calculado | Fonte |
-|---|---|---|
-| Contagem por arquivo | `2a4c04e97253d2c0647d0518907872b5155ed7e3b50fb574a0a6a964c1d478a9` | `p0_c5.md:15` |
-| Nominal c4 | `2138622ace2222370b81619a998b740020bba4536332e604b8b93d7df2016d00` | `p0_c5.md:15` |
-| Nominal c5 | `c481e567265f05adebc725dded06d89759ffe6eaa7bbac9c6be91284630250f3` | `p0_c5.md:15` |
-
-| Base ou delta | `a` | `b` | `c` | Sem classe | Total | Fonte |
-|---|---:|---:|---:|---:|---:|---|
-| c5 reproduzida | 319 | 59 | 1.167 | 2.799 | 4.344 | `app/docs/RELATO.md:684` |
-| c8 recomposta | 720 | 79 | 1.456 | 2.089 | 4.344 | `app/docs/RELATO.md:719` |
-| c10 recomposta | 739 | 145 | 1.460 | 2.000 | 4.344 | `app/docs/RELATO.md:748` |
-| Delta c12 `escala/` | +68 | +139 | +51 | −258 | 0 | `p0_c5.md:25`, `app/escala/alimentacao.py:373` |
-| Delta c12 `core/` | +37 | +43 | +96 | −176 | 0 | `p0_c5.md:27`, `app/core/busca.py:42` |
-| **c12 reproduzida** | **844** | **327** | **1.607** | **1.566** | **4.344** | `p0_c5.md:25`, `p0_c5.md:27`, `app/docs/RELATO.md:748` |
-| Delta c13 `chamados/` | +216 | +356 | +178 | −750 | 0 | `p0_c5.md:26`, manifesto abaixo |
-| **c13 final** | **1.060** | **683** | **1.785** | **816** | **4.344** | `p0_c5.md:17`, `p0_c5.md:26`, manifesto abaixo |
-
-As **258 coordenadas de 35 arquivos** de `escala/` e as **176 de 33 arquivos** de `core/` transcritas do manifesto c12 coincidiram com os respectivos conjuntos pendentes do nominal c5. Recompus a c10 com o delta **19/66/4** informado na c12 e o acumulado registrado no RELATO. A atribuição individual das três classes da c10 fica [nao verificado] nesta volta, pois o anexo nominal c10 integral não veio no dado. `p0_c5.md:25`, `p0_c5.md:27`, `app/docs/RELATO.md:748`
-
-### 2. Divergência histórica de `ponto/`
-
-**Valem 767 membros**, pelo manifesto nominal c5. A soma das **135 linhas da c8 colada neste pedido** é **390 `a`, 8 `b`, 280 `c` e 89 `?`**. Os 135 totais por arquivo batem com o nominal c5. As **89 coordenadas `?` são distintas, estão em 45 arquivos e pertencem ao saldo nominal**. Assim, a c8 literal também confirma o delta publicado. A origem da contagem histórica **386/8/291 + 89 = 774**, relatada na c12, fica [nao verificado]. **O acumulado da c12 continua em 844/327/1.607/1.566.** `p0_c5.md:23`, `app/docs/RELATO.md:719`, `app/docs/RELATO.md:748`, `app/ponto/calculador/periodo.py:370`
-
-| Arquivo | Total histórico relatado na c12 | `a/b/c/?` na c8 colada | Total que vale | Linhas do nominal c5 |
-|---|---:|---:|---:|---|
-| `app/ponto/services/efeito_ausencia.py:28` | 2 | 1/0/0/0 | **1** | 28 |
-| `app/ponto/services/entrada_sincronizada.py:19` | 2 | 1/0/0/0 | **1** | 19 |
-| `app/ponto/services/gestao_he.py:69` | 5 | 3/0/0/0 | **3** | 69, 234, 397 |
-| `app/ponto/services/passivo_s84.py:50` | 2 | 1/0/2/0 | **3** | 50, 62, 108 |
-| `app/ponto/services/pautas_dos_deslogados.py:31` | 4 | 0/0/3/0 | **3** | 31, 39, 52 |
-| `app/ponto/services/vigia_de_hora.py:34` | 4 | 2/0/0/1 | **3** | 34, 70, 128 |
-| `app/ponto/utils.py:9` | 7 | 3/0/0/2 | **5** | 9, 71, 141, 222, 240 |
-
-### 3. Manifesto das 750 decisões
-
-Apliquei `a` a faces, composições e delegações de perguntas inventariadas, `b` a decisões com universo, resposta ou efeito próprio, e `c` a carga, formato, instrumentação e execução mecânica. Por exemplo, `models.py:601` recebe o prazo já decidido e persiste o valor, enquanto `models.py:541` decide se a urgência pode subir. A comparação com o texto integral das fichas c1–c3 fica [nao verificado]. `p0_c5.md:43`, `app/docs/PROMPTS.md:3602`, `app/core/juizes.py:295`, `app/chamados/models.py:541`, `app/chamados/models.py:601`
-
-| Recorte em `app/chamados/` | `a` | `b` | `c` | Membros | Âncora |
-|---|---:|---:|---:|---:|---|
-| Raiz e catálogo, exceto views | 90 | 96 | 47 | 233 | `app/chamados/juizes.py:241` |
-| Views e tags | 24 | 26 | 18 | 68 | `app/chamados/views.py:30`, `app/chamados/templatetags/chamados_tags.py:35` |
-| `services/` | 83 | 195 | 85 | 363 | `app/chamados/services/abertura.py:19` |
-| `management/commands/` | 19 | 39 | 28 | 86 | `app/chamados/management/commands/arquivar_competencia_encerrada.py:90` |
-| **Total** | **216** | **356** | **178** | **750** | `p0_c5.md:26` |
-
-Cada linha abaixo traz as coordenadas de `a | b | c` sob `app/chamados/`. `S/` expande para `services/`, `M/` para `management/commands/`, e todos os nomes têm sufixo `.py`. A união contém **750 coordenadas distintas**, exatamente as do saldo nominal c5. O controle do conjunto, SHA-256 de `caminho:linha\n` em ordem lexicográfica com caminho relativo a `app/`, deu `9130cfc0639a31463e0db6664c1d0e6bef1c00cc30c7efdc7617013573754723` nos dois lados. `p0_c5.md:17`, `p0_c5.md:26`, `app/core/medida_turno_do_par.py:231`
-
-```text
-arquivo                               a | b | c
-canal                                 -|53|23
-catalogo/modulos                      -|253,268,275,281|208,287,306,312
-catalogo/motivos                      -|-|59
-catalogo/natureza                     -|36,41|-
-classificador                         -|268|-
-data_evento                           16|-|7
-detector_anomalias                    -|19,126|-
-juizes                                256,290,294,346,520,584,600,645,1501,1704,1709,1715,1876,2066,2114,2165,2241,2313,2746|241,308,367,437,1030,1939,1947,1962,1983,2038,2097,2220,2264,2371,2419,2502,2694|359,1532
-models                                141,356,376,669,686,692,727,731,784,840,867,1100,1121,1170,1185,1311,1319,1771,1788,2019,2088,2192,2355,3563,3584,3937,3948,3978,3987,4004,4771,4832,4945,4972,4999,5041,5060,5227|401,437,487,516,535,541,622,876,1050,1385,1429,1535,1603,2182,2343,2374,2561,2600,2621,2629,2652,2743,3222,3256,3271,3301,3350,3650,3779,3815,3825,3896,3962,4178,4200,4227,4777,4789,4846,4880,4911,4964,4988,5015,5052,5118,5176,5207|214,503,601,646,762,1114,1222,1258,1291,2167,2510,2543,2769,3146,3176,3847,3872,4751,5103,5200,5249
-push_utils                            -|89|12,114 [nao verificado]
-reconciliador                         83,162,182,239,341,607,678,796,827,904,940,1149,1310,1696,1770,1815,1888,2000|118,440,949,1210,1245,1261,1315,1506,1543,1661,1864|313,431,1633
-rejuncao                              50,98|66,119|114
-rotulos                               -|32,36|41,50,77,108,114
-signals                               20,57,94,127,154,242,287,301,343,368|196,267|78,187
-veredito_lavrado                      107,263|119,151,213|95,163,166,240
-views                                 141,356,660,870,962,1288|37,43,71,213,271,1009,1042,1186,1229,1317,1377,1514|30,49,58,64,312,344,374,560,603,722,772,883,1129,1140,1160,1167,1401,1483
-views_arquivar                        24|52,93,153,185|-
-views_cobrar                          250,292,326,356,375,396|24,61,145|-
-views_disputa_admin                   63|38|-
-views_regularizacao                   19,188|42,60,74,137,154|-
-templatetags/chamados_extras          15,37,50|6|-
-templatetags/chamados_tags            35,280,287,294,301|-|-
-S/abertura                            -|19,122|-
-S/acoes_chamado                       -|21,84,127,171,251,292|244,337
-S/acoes_disputa                       204,217|105,124,185,242,311,359|77
-S/adesao                              27|46|14
-S/arquivo                             -|141,177|-
-S/aviso_pendencia                     -|-|12
-S/becos                               21|25,38,80|-
-S/celula_carimbada                     -|74|31,115
-S/cobranca                            75|98,140,221|51,122,199,261
-S/cobrar_dia                          -|16|-
-S/competencia_trancada                188|66,241,264,305|54,335
-S/contexto                            -|-|55,62,82,108,131
-S/declaracao_texto                    76,217,280,339|87,151,177,190,232,259,308,455,510,523,622,669|29,583
-S/desenlace                           -|44|36
-S/desvio_escala                       -|38|21,93,100
-S/disputa_emissao                     45,648,804,930,2006|97,166,257,300,483,705,736,823,837,864,901,959,1007,1041,1316,1399,1439,1471,1632,1724,1772,1815,1930,2050,2071,2079|144,148,1870,1882,1917
-S/explicador                          151|47,96|-
-S/fabrica_da_celula                   87,160,178,288,354|35,52,223,234,251,268|308,339
-S/fecho_runtime                       146|95|-
-S/feriado_reavaliar                    44|24,69|15
-S/fila                                53|-|49,78,88,145
-S/fila_por_causa                      -|139,214,295,304,349|120,278,389
-S/fio                                 40,160,225,239,254,680,1468,1580,1586,1733,1822,1925,1942,1972,2004,2059,2115,2440|97,136,184,351,361,379,388,399,404,1019,1268,1309,1385,1448,1554,1568,1592,1670,1848,2080,2096,2132,2206,2232,2308,2448,2576|259,297,447,694,742,1089,2566
-S/janela_colab                        40|49|-
-S/limbo_folgas                        226|19,58,74,161,173,214,250,298|49
-S/materializacao                      60,175,781,792,928,1402,1867,2311|96,140,186,266,389,422,490,542,629,755,767,823,900,998,1010,1044,1086,1217,1253,1366,1420,1449,1737,1804,2014,2302,2419|298,313,524,563,609,743,1282,1720,1994
-S/na_fila                             10|-|-
-S/nota                                -|75|68
-S/ordem_perguntas                     -|-|1
-S/painel                              -|158|96,198
-S/passivo_validado                    104,122|306,465,487,545|83,87,138,158,256,288,531,634
-S/pergunta_no_app                     45,254|106,199,274|121,155,221
-S/proposta_no_fio                     96,124,158|59|36
-S/raiox                               51|10,65,75,166,177|-
-S/regularizacao_ext                   234|265,313,343|335
-S/relavra_via                         82|171|-
-S/resposta_tardia                     -|31|18
-S/silencio_isentos                    34,52|20|-
-S/sla                                 33,56|17,42,48|-
-S/solicitacoes_no_app                  -|13|-
-S/tarefa_do_dia                       82,97,112,119,136,624,983,1137,1146,1193|960,997,1162,1201|1099
-S/texto                               -|-|21
-S/universo_bug_par                    -|33|12
-S/validacao                           195,210,219,663,1295|249,347,421,448,515,520,937,983,1066|238,1119
-S/verbos                              30|188,242,277,303|25,149,162,180
-S/vinculos                            -|81,93,121,139|73,105
-M/arquivar_competencia_encerrada       148,178|90,166|-
-M/arquivar_prescritos                  -|37|-
-M/arquivar_sem_dia_irrecuperavel        -|43|-
-M/backfill_decisoes_pergunta           138,486,528|121,175,193,389|44,95,108,442,466
-M/backfill_fio_morto_e4b               79,150,186,407|85,140,202,241,288,343,365|59,129,322
-M/bug_par_103                         -|37,130|143,154,160
-M/consumir_eventos_celula              -|-|17,25
-M/curar_perguntas_em_limbo             -|26,43|-
-M/dedup_perguntas_fato                 49|-|-
-M/disparar_perguntas_competencia        -|-|25,39,77,147
-M/encerrar_perguntas_com_fato          -|27|-
-M/encerrar_por_competencia_trancada     19|-|-
-M/estoque_l130_instante_sem_texto       -|30,117|-
-M/fechar_becos_disputa                 27|-|-
-M/geofence_registrados_para_analise     -|18|-
-M/lavrar_furo_sem_canal                29|-|-
-M/lavrar_perguntas_stale               -|50|-
-M/marcar_corte_sla                     -|15|-
-M/materializar_passivo_validado        201|189|67,144,154,172,227,305
-M/migrar_data_evento_dia_do_turno       83,477|66,95,130,196,286,315,384|305,369,470
-M/nomear_marco_por_lampada             -|41|-
-M/perguntar_chamados_sem_pergunta      19|-|-
-M/reatar_beco_folga_ao_limbo           -|46|36
-M/reconciliar_chamados                 -|-|46
-M/relavrar_via_i6                     82|44|-
-M/retratar_chamados_lei_cala           -|26|-
-M/silenciar_chamados_isentos           31|-|-
-M/validar_classe_a                    -|30,55|-
-```
-
-### 4. Fichas das `b` e leitores financeiros
-
-As fichas cobrem as **356 faces `b`**. Cada coordenada do juiz aponta para a definição. `J` = `app/core/juizes.py`, `E` = `app/folha/export.py`, `V` = `app/chamados/views.py`, `P` = `app/chamados/models.py` e `Q` = `app/chamados/juizes.py`. Caminhos de chamados sem prefixo partem de `app/chamados/`. Caminhos de outros módulos partem de `app/`. `:linha` retoma o arquivo do juiz da ficha quando usado sozinho. A coluna **JUIZES?** indica **sem destino exato** para todas as novas `b` e cita a autoridade vizinha quando identificada. `NV` = `[nao verificado]`. As camadas seguem o aval. A coluna de leitura indica as camadas observadas e explicita leitura direta quando relevante. O tamanho é de sítios estáticos, rotas ou despachos indicados. `app/docs/PROMPTS.md:3602`, `app/core/juizes.py:190`, `app/docs/MAPA.md:75`, `app/docs/MAPA.md:79`
-
-Dois percursos comuns às fichas financeiras aparecem abreviados nas tabelas. **Plantio** chama o escritor de batida e solicita recálculo. **Retenção** lê o veredito lavrado, que pode mudar pelo julgamento disparado no sinal do chamado. O caminho concreto de cada ficha passa pelos sítios nela citados. `app/chamados/services/materializacao.py:1630`, `app/chamados/services/materializacao.py:1748`, `app/ponto/registro_batida.py:216`, `app/ponto/registro_batida.py:249`, `app/chamados/signals.py:228`, `app/chamados/signals.py:230`, `app/folha/export.py:1424`
-
-#### Raiz e catálogo
-
-| ID | Pergunta | Família | Camada | Juiz atual | JUIZES? | Lê de quais camadas, pula? | Consumidores | Leitores paralelos | Dinheiro? | Tamanho |
-|---|---|---|---|---|---|---|---|---|---|---|
-| R01 | Que pergunta muda tem resposta no fio da mesma pessoa e dia? | Chamado | 3 | `canal.py:53` | `J:300,315` | C0–2, nota, dia canônico e pergunta sem resposta `:61–73` | NV | NV | NV | NV |
-| R02 | Que módulo é de cadastro e fica fora da tranca? | Chamado/folha | 1 | `catalogo/modulos.py:253,268` | `J:308,314` | C0, dono dos dois catálogos e atos do DP `:259,272` | `P:1108`, `S/competencia_trancada.py:113` | `S/fila_por_causa.py:270` | Sim, seleção da tranca e renascimento `P:1076` | 2 chamadas por face |
-| R03 | Que módulo cala a cobrança do isento? | Isenção | 1 | `catalogo/modulos.py:275` | `J:310` | C0, lista de módulos `:277` | `reconciliador.py:1038` | `ponto/management/commands/detectar_intervalo_ausente.py:151` | Sim, guarda de reemissão | 2 sítios |
-| R04 | Que tipos cada porta humana pode abrir? | Chamado | 1 | `catalogo/modulos.py:281` | `J:302` | C0, autorização declarada por porta `:283` | NV | NV | NV | NV |
-| R05 | Que módulo é acionável e de quem fica a pendência? | Chamado | 1/2 | `catalogo/natureza.py:36,41` | `J:295,313` | C0–2, auditoria, validação, resposta e cadastro `:38–54` | `P:1118` na face de nascimento | `:44` | Sim na face que separa emitir de registrar. Efeito do dono publicado NV | 2 sítios na primeira face |
-| R06 | Que área e categoria vencem na classificação do texto? | Chamado | 2 | `classificador.py:268` | — | C0 direto, módulo, palavras e pontuação `:277–309` | NV | NV | NV | NV |
-| R07 | Que anomalias alimentam disputa e que desvio é grave, leve ou informativo? | Batida | 2 | `detector_anomalias.py:19,126` | `J:192,216,302` | C0–2, vínculo, posto, turno, folga, marcos e 15/30 min `:63,101,166,225,239,245` | `api/views.py:441,711,776`, `api/views_core.py:425,700,768` | Ramo leve em `api/views.py:727` | Sim, no ramo que abre disputa e alcança julgamento/retenção | 2 sítios por face |
-| R08 | Quem recebe o push de supervisão? | Push | 1 | `push_utils.py:89` | — | C0, setor ativo, grupo e empresa opcional `:98–111` | — | — | Não, envio de aviso | 1 despacho no corpo | [nao verificado]
-| R09 | Que chamado ou pergunta pode religar a célula do fato? | Célula | 2/3 | `rejuncao.py:66,119` | `J:299,300` | C0–2, escopo dia, vínculo, marco aceso, alcance e C6 `:78–95,130–152` | `:103`, `reconciliador.py:1669,1670`, `S/fio.py:1100` | `S/vinculos.py:93` | Sim, célula consumida no julgamento e na retenção | 3 sítios citados |
-| R10 | Que módulo representa uma solicitação humana? | Chamado | 1 | `rotulos.py:32,36` | — | C0, dois módulos `:26,33,38` | NV | NV | Efeito dos usos além do rótulo NV | NV |
-| R11 | Que gravação aciona julgamento ou acorda a célula? | Célula | 3 | `signals.py:196,267` | `J:299,300,315` | C0–2, mudança de status, data, lastro, campos e origem da gravação `:197–230,268–275` | `:195,266`, `ponto/portas/celula.py:1072`, `P:3892` | `P:5172` acorda pela porta de atos | Sim, julgamento e retenção `E:1424` | 2 receptores |
-| R12 | Quando vence a lavra e que fato posterior a torna obsoleta? | Disputa | 2/3 | `veredito_lavrado.py:119,151,213` | `J:300,313` | C0–3, janela, relógio, batida, célula e mudança posterior `:140–148,177–209,224–233` | `:283`, `S/tarefa_do_dia.py:483,485`, `S/raiox.py:38` | `Q:645`, `M/backfill_veredito_lavrado.py:111` | Sim, seleção de relavra ou materialização `S/tarefa_do_dia.py:182–190` | ≥2/3/2 por face |
-| R13 | Qual batida existente ocupa a janela do plantio? | Batida | 2 | `Q:241` | `J:216,1221` | C0/C1, pessoa, tipo, tolerância e primeira por horário `Q:245–253` | `Q:909`, `S/materializacao.py:233,245,1000,1004` | `S/carga_pergunta_viva.py:169` | Sim, evita novo plantio | 6 sítios citados |
-| R14 | Em qual dia civil cai a hora respondida no noturno? | Turno | 2 | `Q:308` | `J:216,223` | C0–2, marcos e envelope de 90 min `Q:324–343` | `S/materializacao.py:723`, `ponto/services/veredito_celula.py:344,345` | `M/medir_passivo_slot_celula.py:47` | Sim, data da batida | 3 sítios |
-| R15 | Qual slot ou impedimento vale e quando a saída fechada testemunha o fato? | Disputa | 2 | `Q:367,437` | `J:216,300` | C0–2, resposta vigente no horizonte, tipo, slot e turno `Q:369–434,437` | `Q:832,915`, `S/carga_pergunta_viva.py:115`, `S/validacao.py:1330` | `S/explicador.py:51` | Sim, seleção de materialização e validade da pergunta | ≥4 e 1 |
-| R16 | O próprio marco da pergunta está aceso? | Célula | 2 | `Q:1030` | `J:190,300` | C0–2, motivo, DNA, tipo e luz da ata `Q:1030` | `Q:848,1515,1624,1641`, `P:1580`, `reconciliador.py:1287`, `rejuncao.py:146`, `S/materializacao.py:279` | `M/encerrar_perguntas_com_fato.py:44` | Sim, prova de fato para carimbo e retenção | 9 sítios |
-| R17 | Quais respostas da disputa podem voltar a pendente? | Disputa | 2 | `Q:1939` | `J:300,315` | C0–2, respondida e viva ou sem lastro `Q:1942–1944` | `P:2702,2726`, `S/acoes_disputa.py:117` | `templatetags/chamados_tags.py:248`, `templates/chamados/partials/modal_fio.html:405` | Sim, universo da reabertura | 4 sítios citados |
-| R18 | Que respostas vivas entram na fila global de validação? | Disputa | 2 | `Q:1947` | `J:300,315` | C0–2, texto, validade e ordem por instante/PK `Q:1949–1958` | `S/validacao.py:1384`, `api/views_mensageria.py:541` | NV | Sim, insumo da validação em lote | 2 sítios |
-| R19 | O texto declara hora e que via o fato sustenta? | Disputa | 2 | `Q:1962,1983` | `J:300,315` | C0–2, escape, adesão, ausência e fim de turno `Q:1977–1980,2011–2035` | `S/materializacao.py:1141`, `S/validacao.py:204`, `S/disputa_emissao.py:2186,2248` | `S/relavra_via.py:97,103` | Sim, via e carimbo | ≥3 por face |
-| R20 | Que distância torna resposta implausível e qual classe de validação resulta? | Disputa | 2 | `Q:2038,2097,2220` | `J:315`, NC4 | C0–2,
-
-[truncado em 20000 de 77353 caracteres]
-
-_11124 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11125 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
