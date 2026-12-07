@@ -768,6 +768,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 21:58 DESPACHO PAR-DINHEIRO1: scripts de sombra (aberta + he_pendente do portao) -> Codex leitura (logs/PAR-PELO-TURNO/dinheiro1/leitura.rc) | lancar DIFF na sombra -> sessao
 - 22:01 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_c4/r.rc (21:54 rc=0) verde -> a6300efad, red_c4 (selo na copia) + verif_c4 Codex
 - 22:01 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR construtor_c11/r.rc (21:55 rc=0) verde -> 35506c04c, red_c5 suite (migration 0060 e retencao do export: mao unica, opus final depois)
+- 22:05 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_c4/r.rc (22:04 rc=0) bloqueia 2 -> construtor_c5
+- 22:05 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_c5/r.rc (22:04 rc=0) verde -> d5273630788d091df2f1bf4e447a282a1300b3cc, red_c5 suite
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
