@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 13:18** · publicado em **07/12/2026 13:19** (UTC-3)
+> Ultima resposta processada: **07/12/2026 13:25** · publicado em **07/12/2026 13:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 13:25 · sessao 21b51ff67d53 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: vincular o POST à entrada escolhida, tratar seleção expirada e provar ambos até a aprovação do DP | onde: app/ponto/views.py:1630
+
+## Dois bloqueios na justificativa
+
+1. **A c12 aceita um formulário expirado e o DP aprova sem registrar a saída.** No ensaio em memória, a entrada `PK 1`, de 20/11 às 19h, aparecia no GET com 47h59 de idade. Enviei o mesmo formulário dois minutos depois, com saída informada às 07h do dia seguinte. No pai, o POST vinculou `PK 1` e a aprovação chamou o escritor de saída uma vez. Na c12, o POST gravou `batida_entrada=None`, respondeu sucesso e a aprovação devolveu sucesso com **zero chamadas ao escritor**. Nos dois casos a aprovação invalidou o fechamento. O limite de exibição do GET passou a determinar se uma saída informada chega ao escritor. `21c915ebe:app/ponto/views.py:1630`, `app/ponto/views.py:1613`, `app/ponto/views.py:1663`, `app/ponto/services/justificativa.py:152`, `app/ponto/services/justificativa.py:187`, `app/ponto/services/justificativa.py:205`.
+2. **Dois turnos abertos no mesmo dia continuam indistinguíveis no POST.** Com duas entradas vivas, às 06h (`PK 1`) e às 19h (`PK 2`), o juiz real devolveu dois turnos abertos de 20/11. O HTML dá o mesmo valor às duas opções. Ao escolher 19h, o POST vinculou `PK 1` tanto no pai quanto na c12. Para uma saída às 21h, a aprovação recebe um intervalo de **15h em vez de 2h**, cruzando o limiar de aviso de 12h. O defeito antecede a c12 e permanece na seleção que ela alterou. `app/ponto/turnos.py:1424`, `app/templates/ponto/justificativa_form.html:27`, `app/ponto/views.py:1630`, `app/ponto/services/justificativa.py:171`.
+
+## As cinco causas da triagem
+
+| Causa | Prova contra o pai e caso adicional |
+|---|---|
+| **15 erros do `supra_juiz`** | Curada na origem dos erros, os dois dublês. Reproduzi as **15 ocorrências** no pai por `ImportError` de `dia_das_batidas`. Na c12, `test_RED_comando_le_lavra_da_fk`, o controle sem FK e as guardas passam. O caso adicional de virada usa o juiz real e exige **duas marcas no dia do turno**, inclusive a saída civil do dia seguinte. `app/ponto/management/commands/supra_juiz.py:73`, `app/ponto/tests/test_e4b_c5_sem_banco.py:593`, `app/ponto/tests/test_e4b_c5_sem_banco.py:736`, `app/ponto/tests/test_e4b_c5_sem_banco.py:745`, `app/ponto/tests/test_dia_batida_leitores_c10.py:249`. |
+| **Tupla do GET** | Curada no teste, que lia o campo errado. Executei o trecho de `test_lista_oferece_entrada_real` com a tupla publicada. O pai dá `TypeError` ao subtrair `date` de `datetime`; a c12 mede **14h**. A volta do intervalo, com **7h**, falharia na igualdade do timestamp e no piso de 13h. `21c915ebe:app/ponto/tests/test_turnos_abertos_nucleo.py:79`, `app/ponto/tests/test_turnos_abertos_nucleo.py:64`, `app/ponto/tests/test_turnos_abertos_nucleo.py:79`. |
+| **Relógio solto** | Curado no teste. Rodei o selo nas duas cópias: o pai acusa precisamente `test_bater_colisao_oposto.py`, a c12 passa. O teste agora congela o POST 30 s depois da E e exige status, PK e zero S nova. O controle de fronteira é o mesmo instante da E, que retorna pela chave idempotente antes de S148. `app/core/tests/test_selo_teste_sem_relogio.py:67`, `app/ponto/tests/test_bater_colisao_oposto.py:38`, `app/ponto/registro_batida.py:199`, `app/ponto/registro_batida.py:213`. |
+| **POST julga tipo cru** | O julgamento cru saiu da origem. No pai, o selo acusa `views.py:1630` e o teste funcional recebe **PK 2** do turno fechado onde exige **PK 1** do aberto. Ambos passam na c12. A virada também passa. Os dois bloqueios acima mostram onde a seleção continua incompleta. `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:58`, `app/ponto/tests/test_dia_batida_leitores_c10.py:285`, `app/ponto/tests/test_dia_batida_leitores_c10.py:320`. |
+| **Reconsulta após S148** | Curada na origem da divergência, as três cascas. No pai, o C4 devolve **PK 2** nos três subtestes após a chegada da concorrente. Na c12, devolve **PK 1**, com timestamp e sequência conferidos nas APIs. Os controles também cobrem duas opostas já vivas, retratada a 30 s versus viva a 40 s e os limites inclusivos de ±300 s. `app/ponto/tests/test_dia_batida_leitores_c4.py:60`, `app/ponto/tests/test_dedup_retratada_c4.py:90`, `app/ponto/tests/test_dedup_retratada_c2.py:287`, `app/ponto/tests/test_dedup_retratada_c2.py:299`. |
+
+## Leitores, dinheiro e diff
+
+- **Justificativa.** A FK alimenta o painel do DP, a aprovação avulsa, a validação da hora na materialização retroativa e a ação do Resolver, que exige uma entrada apurável. A aprovação em lote usa `saida_informada` e `batida_gerada_id` e pode chamar o escritor mesmo com FK vazia. O teste novo termina na FK e na lista renderizada. Cobertura da seleção expirada ou ambígua até esses consumidores [nao verificado]. `app/templates/ponto/partials/painel_justificativa.html:129`, `app/ponto/services/justificativa.py:152`, `app/ponto/services/justificativa.py:475`, `app/ponto/services/veredito_celula.py:322`, `app/ponto/views.py:1835`, `app/ponto/tests/test_dia_batida_leitores_c10.py:319`.
+- **Recusa.** O PWA v2 usa `status`, a fila offline remove o item após 2xx e o PWA clássico exibe o corpo da resposta. A materialização de par usa `batidas_ids` e `janela`, com teste para colisão só com a irmã e para colisão também com marca alheia. S148 retorna antes da criação da batida e do evento de fechamento. Consumidores nativos do JSON [nao verificado]. `app/templates/ponto/bater_ponto_v2.html:168`, `app/static/pwa.js:153`, `app/templates/ponto/bater_ponto.html:533`, `app/chamados/services/materializacao.py:1735`, `app/ponto/tests/test_dia_batida_leitores_c4.py:41`, `app/ponto/registro_batida.py:220`.
+- **Dinheiro.** No caso das 48h, o delta provado é **1 chamada ao escritor de saída → 0**. Com a saída, a porta aciona o recálculo por evento. A aprovação isolada invalida o carimbo. O fechamento lê a justificativa aprovada, lavra o `DiaPago` a partir do resultado e fornece os valores ao TXT. Delta de horas pagas, reais, `DiaPago` ou bytes do TXT em produção [nao verificado]. A L-085 manda atribuir a jornada ao dia de início. A L-113 permite recálculo fora da guarda e preserva o TXT anterior. A guarda da exportada 09/2026 protege o gravado. Autorização para suprimir a saída pelo vencimento da seleção [nao verificado]. `app/ponto/registro_batida.py:228`, `app/ponto/services/fechamento.py:871`, `app/ponto/services/fechamento.py:1420`, `app/ponto/services/fechamento.py:2006`, `app/folha/export.py:823`, `app/docs/LEIS.md:117`, `app/docs/LEIS.md:155`, `app/docs/LEIS.md:156`, `app/ponto/services/fechamento.py:39`.
+- **Contra o pai**, os 12 arquivos conferem com o anexo. Zero juiz ou escritor novo, `except` genérico acrescentado, arquivo de teste removido ou marca `skip`/`xfail` acrescentada. `motor_calculo_v2.py` e os caminhos de exportada ficaram fora do diff da c12. Há duas mudanças de expectativa: PK da concorrente → PK julgada e teto exato de consultas cruas **2 → 1** em cada API. O fallback para `None` já existia, mas ganhou alcance com o filtro de turnos recentes. No diff acumulado, o passivo consulta a competência do dia canônico e pode chamar a regeneração em exportada. O teste K6 prova validação sem reabrir a disputa e uma batida nova em memória. `diff_c12.patch:1`, `diff_stat_obra.txt:11`, `app/api/tests/test_dia_batida_c1.py:80`, `app/ponto/tests/test_dedup_retratada_c2.py:283`, `app/ponto/tests/test_tripwire_bocais_apuracao.py:20`, `app/ponto/views.py:1630`, `app/chamados/services/passivo_validado.py:369`, `app/chamados/services/passivo_validado.py:529`, `app/chamados/tests/test_fio_k6_sem_banco.py:89`.
+
+## LEI-AKITA e inteira
+
+**Single Source of Truth** descreve as três recusas: a resposta vem da decisão já tomada pelo escritor. Na justificativa, `turnos_do_colab` é a fonte da geometria, mas o formulário perde a identidade da opção e o POST pode perder o vínculo pelo relógio. O padrão declarado no anexo se realiza parcialmente nesse fluxo. Texto literal da mensagem do commit [nao verificado]. `app/docs/LEIS.md:144`, `app/ponto/registro_batida.py:158`, `app/api/views.py:675`, `app/api/views_core.py:664`, `app/ponto/services/triagem_batida.py:710`, `app/ponto/views.py:1615`, `app/templates/ponto/justificativa_form.html:29`.
+
+Rodei **132 testes sem banco**, todos verdes. Reproduzi o vermelho da Fatia 2 no pai e na c12 no mesmo assert, antes da leitura do template. Os 19.809 testes e os 43 `expected failures` são do resultado fornecido. Inteira independente, execução local dos dois módulos ORM e reprodução no `main` do mesmo dia [nao verificado]. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254`, `app/ponto/tests/test_bater_colisao_oposto.py:38`, `app/ponto/tests/test_turnos_abertos_nucleo.py:64`.
+
+**REPROVA** — `app/ponto/views.py:1630`.
+
+## 07/12 13:21 · sessao f7ef0a3ef8c9 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
+
+Incluí `julgar_celula` em `B2_menos_B1`. As duas suítes passaram, com 48 testes sem banco. Os três mutantes em memória falharam nas asserções esperadas. [Alteração](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/core/tests/test_medida_turno_do_par.py:452) · [Relato e REDs](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:1) [nao verificado]
+
+A suíte completa da pista3 e `Fatia2RegistroTest` ficaram fora da execução local. [Escopo da verificação](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:13) [nao verificado]
 
 ## 07/12 13:18 · sessao 4f574f866dcb · PAR-PELO-TURNO · verificador · origem=Code
 
@@ -344,18 +384,4 @@ Os mutantes reproduziram os REDs ao restaurar a expansão por data com o `Contex
 
 Passaram 114 testes sem banco. Ruff 0.17.4 deu zero ocorrências nos 20 arquivos Python tocados. Suíte integral, Ruff 0.16.4 e certificação pelo Code e pelo Opus [nao verificado]. [Verificação local](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:82) [nao verificado]
 
-## 07/12 12:17 · sessao b98e55799710 · - · - · origem=Ronald (tmux)
-
-As cinco falhas de reabertura e a Golden convergem no adiamento antecipado da c13. Em ordem inversa de travas, uma ata nominal preenchida e sem `julgada_em` retorna antes da lavra. Os selos de reabertura mantêm a trava adquirida pelo S143. Na Golden, o cadastro do segundo colaborador trava o primeiro ao numerar a matrícula. A correção remove `julgada_em` do critério de adiamento. A ata com marcador anterior e a publicação de marcador novo continuam protegidas. `ponto/services/cartorio.py:2405`, `:1612`, `:1702`, `chamados/signals.py:118`, `chamados/services/disputa_emissao.py:2056`, `colaboradores/models.py:427`, `folha/tests/test_haiku_fora_da_folha.py:437`, `:459`.
-
-A recusa de dia futuro deixou de passar por `timezone.localdate`, que o selo injeta. A conversão `localdate(agora)` conserva a leitura única de `now()` e permite a recusa. Dois dublês sem banco declaram `localdate` sem argumento e precisam reproduzir a assinatura real para exercitar essa costura. `ponto/services/cartorio.py:2374`, `escala/tests/test_hx_teto_jornada.py:127`, `ponto/tests/test_cartorio_adiamento.py:35`, `ponto/tests/test_cartorio_c13_sem_banco.py:20`, `docs/GLOSSARIO.md:20`.
-
-Execução dos sete casos com banco [nao verificado].
-
-## 07/12 12:16 · sessao fa4a3ad2d662 · - · - · origem=Ronald (tmux)
-
-A falha de dia futuro pertence à obra. A c13 substituiu `_tz.localdate()` por `agora.date()` no cartório, deixando de consultar a data civil fixada pelo teste. O teste compara o retorno com `None` e cria a célula no banco. [cartorio.py:2374](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/services/cartorio.py:2374) [test_hx_teto_jornada.py:123](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/escala/tests/test_hx_teto_jornada.py:123) [nao verificado]
-
-Em memória, a guarda civil na entrada sem `agora` fez a sonda e os dois selos de adiamento passarem. Apagar a guarda fez a sonda receber `{'julgadas': 0}` onde esperava `None`. A conversão única via `_tz.localdate(agora)` causou quatro erros de assinatura nos dois dublês existentes. A guarda civil evita editar os testes, com duas leituras na via implícita que prossegue. O teste de banco segue [nao verificado]. [test_cartorio_c13_sem_banco.py:20](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/tests/test_cartorio_c13_sem_banco.py:20) [test_cartorio_adiamento.py:35](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/tests/test_cartorio_adiamento.py:35) [nao verificado]
-
-_11210 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11212 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
