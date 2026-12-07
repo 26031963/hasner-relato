@@ -1,7 +1,468 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 11:51** · publicado em **07/12/2026 11:52** (UTC-3)
+> Ultima resposta processada: **07/12/2026 12:04** · publicado em **07/12/2026 12:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 12:04 · sessao d8d7bef40143 · INVENTARIO-PODA-CADASTRO-0712 · leitura · origem=Code
+
+RESUMO: achado 75 | proximo: sessao aplica A/B | onde: A=24 B=15 C=1 D=23 E=12
+
+| ID | classe | prova (commit + arquivo:linha, ou dona+lugar, ou dono/vez) | [nao verificado]
+|---|---|---|
+| O95 | A | `27c2dd85a` e `eb87a7c21` + resgate da saída após o pareamento, preservando a pausa em curso. `app/ponto/turnos.py:1091`, `app/ponto/turnos.py:1508` |
+| O96 | D | Cadastro do limite de pausa fora da meta. O motor ainda declara o limite em constante. `app/docs/BACKLOG.md:1555`, `app/ponto/motor_calculo_v2.py:826` |
+| O97 | E | O selo funcional existe. Commit de pouso citando O97 [nao verificado]. `app/colaboradores/tests/test_gate_disputa_isento.py:110`, `app/docs/BACKLOG.md:1421` |
+| O98 | C | Dona da fatia de documentação: O98. Vez registrada no aval de 04/12 para o fim da sequência do ESMERIL-V2, após o disparo de 20/20. O glossário principal segue aguardando vaga. `app/docs/BACKLOG.md:1917`, `app/docs/PROMPTS.md:3509`, `app/docs/BACKLOG.md:1327` |
+| O99 | B | PRIORIDADE-ESPELHO-VERDADE-E-TRES-CORTES, item 5. O corte encerrou a O99 e encaminhou os casos à lista do admin de Cadastro. `app/docs/BACKLOG.md:1420`, `app/docs/BACKLOG.md:2814` |
+| O101 | E | A trilha estruturada está na cópia. Commit de pouso citando O101 [nao verificado]. `app/colaboradores/views.py:190`, `app/docs/BACKLOG.md:1418` |
+| O102 | E | A classe do relógio de 10 px está na cópia. Commit de pouso citando O102 [nao verificado]. `app/static/css/hasner-ponto.css:600`, `app/docs/BACKLOG.md:1417` |
+| O103 | E | A porta por dia está na cópia e a O105 recebeu o TXT residual. Commit de pouso da porta citando O103 [nao verificado]. `app/ponto/portas/celula.py:836`, `app/docs/BACKLOG.md:1416` |
+| O104 | E | O emissor retroativo está na cópia. Commit de pouso citando O104 [nao verificado]. `app/ponto/management/commands/emitir_turno_aberto_retroativo.py:52`, `app/docs/BACKLOG.md:1415` |
+| O105 | D | Aguarda decisão sobre substituir o TXT ou investigar `datas_falta`. `app/docs/BACKLOG.md:1414` |
+| O106 | E | `ace162dea` registra o fechamento por medição. Pouso de implementação [nao verificado]. `app/docs/BACKLOG.md:1413`, `app/docs/RELATO-ARQUIVO.md:31261` |
+| O107 | A | `6bde56bac` + início da sombra calculado pela duração medida, com guarda para medida ausente. `app/config/crons.py:245`, `app/config/crons.py:259`, `app/config/crons.py:350` |
+| O108 | D | DIFF publicado e aplicação ainda sujeita a autorização. A previsão de pouso conjunto com a O9 consta no relato. `app/docs/BACKLOG.md:1411`, `app/docs/RELATO-ARQUIVO.md:28315` |
+| O109 | B | O111 assumiu a pergunta no DIFF refeito. O relato registra que isso dispensa item próprio. `app/docs/RELATO-ARQUIVO.md:31253` |
+| O110 | A | `90120fa6b` + função única de distância circular que preserva a fração. `app/escala/regua_defesa.py:398`, `app/docs/TICKETS.md:279` |
+| O111 | A | `0488d42bc` + DIFF agrupado por `dia_da_jornada`. `app/ponto/management/commands/diff_calculador.py:214`, `app/docs/TICKETS.md:275` |
+| O112 | A | `6bde56bac` + o push chama o script que atualiza e registra o topo do TICKETS. `bin/push.sh:8`, `bin/pos_push.sh:29` |
+| O113 | E | Consulta em lote e contagens presentes. Commit de pouso citando O113 [nao verificado]. `app/colaboradores/services/situacional.py:155`, `app/core/management/commands/lavrar_placar_situacional.py:79`, `app/docs/BACKLOG.md:1406` |
+| O114 | A | `a2e903e16` + DNA da célula com as chaves `hii2` e `hfi2`. `app/ponto/management/commands/gerar_celulas.py:29`, `app/docs/BACKLOG.md:1405` |
+| O115 | B | S5b-CALCULADOR-ESCREVE entregou as três rubricas e o ancoramento por período. `app/docs/BACKLOG.md:1404`, `app/docs/RELATO-ARQUIVO.md:24247`, `app/docs/RELATO-ARQUIVO.md:24635` |
+| O116 | B | S5b-CALCULADOR-ESCREVE incorporou a composição do mapa do motor e sua leitura pela lavratura. `app/docs/RELATO-ARQUIVO.md:24625`, `app/ponto/services/dia_pago.py:109` |
+| O117 | E | O censo registrou zero casos e dispensou o corte. Entrega de implementação [nao verificado]. `app/docs/TICKETS.md:253`, `app/docs/GRADE-MESTRA.md:70` |
+| O118 | A | `96beb8035` + sequência da grade construída com todas as pausas do dia. `app/escala/utils.py:1739`, `app/docs/BACKLOG.md:1401` |
+| O119 | A | `801253ed4` + leitura e soma de todas as pausas no cálculo. `app/ponto/juiz_batida.py:126`, `app/ponto/juiz_batida.py:364`, `app/docs/BACKLOG.md:1394` |
+| O120 | E | `14b1de9c8` registra a aplicação na competência 09. O script está na cópia e seu pouso pelo commit [nao verificado]. `bin/relavrar_o120_col221_09.py:74`, `app/docs/RELATO-ARQUIVO.md:23850` |
+| O121 | D | A1 ganhou item próprio. A2 e A3 seguem no escopo da O121. `app/docs/BACKLOG.md:1192`, `app/docs/BACKLOG.md:1396` |
+| O122 | A | `1d6cadf34` + restauração da barra de gestão e do quadro Atalhos na etapa 1. `app/templates/escala/tipos_lista.html:21`, `app/escala/views.py:108`, `app/docs/RELATO-ARQUIVO.md:50640` |
+| O123 | D | A raia registra como pendente a prova de que as consultas ficam constantes entre N e 2N disputas. `app/docs/RELATO-CHAMADO-EM-RAIA.md:101`, `app/docs/BACKLOG.md:1398` |
+| O124 | A | `4088657e8` + consumo do cadastro de tipos médicos e retirada de 15 campos da edição. `app/relatorios/views.py:285`, `app/core/views_config.py:490`, `app/docs/BACKLOG.md:1399` |
+| O125 | D | A lista de Cadastro e a cobrança dos casos de Batida seguem abertas. `app/docs/BACKLOG.md:1400` |
+| O126 | A | `c7b05d592` + os três leitores do flip recebem a assinatura de três valores. `app/ponto/services/flip_auto.py:201`, `app/ponto/services/flip_auto.py:215`, `app/ponto/services/flip_auto.py:290`, `app/docs/TICKETS.md:244` |
+| O127 | D | O flip ainda monta os marcos pelo primeiro intervalo. `app/docs/BACKLOG.md:1390`, `app/ponto/services/flip_auto.py:218` |
+| O128 | B | O122, etapa 1. O backlog vincula a saída da O128 à restauração da barra ou ao smoke da própria O122. `app/docs/BACKLOG.md:1387`, `app/docs/RELATO-ARQUIVO.md:50640` |
+| O129 | D | A declaração dos 28 campos do wizard segue pendente, com dependência registrada na O127. `app/docs/BACKLOG.md:1388`, `app/docs/GRADE-MESTRA.md:69` |
+| O130 | A | `62492b220` e `879fc7a26` + o compositor nomeia o marco que falta e o calendário exibe a frase no `title`. `app/ponto/services/dia_decidido.py:88`, `app/templates/colaboradores/partials/_calendario_grade.html:69`, `app/docs/RELATO-ARQUIVO.md:50910` |
+| O131 | A | `d4af46e8d` + carregador plural de vínculos, usado pela entrada singular. `app/escala/alimentacao.py:107`, `app/escala/alimentacao.py:188`, `app/docs/RELATO-ARQUIVO.md:30056` |
+| O132 | D | As pendências do filtro de amostras e do cálculo do p95 seguem registradas. `app/docs/BACKLOG.md:1568`, `bin/crons_duracao.py:43`, `bin/crons_duracao.py:50` |
+| O133 | B | AUTO-CLEAR-NO-MARCO incorporou a retomada da O133. O corte posterior passou a execução ao VIGIA-DO-TMUX. `app/docs/BACKLOG.md:3240`, `app/docs/CORTES.md:640` |
+| O134 | E | O registro do corte está concluído. Commit de pouso citando O134 [nao verificado]. `app/docs/CORTES.md:384`, `app/docs/BACKLOG.md:1570` |
+| O135 | A | `48805bbf6` e `5d31530f8` + teto calculado a partir das famílias com parâmetro editável. `app/core/contratos_estruturais.py:1043`, `app/docs/CORTES.md:385` |
+| O136 | D | A consulta ao juiz continua restrita ao ramo cujo rótulo já indica turno partido. `app/ponto/motor_calculo_v2.py:3961`, `app/docs/BACKLOG.md:1572` |
+| O137 | B | O134 ESPINHA-ANTES-DA-UI. O backlog define o esmeril como parte do fechamento de cada família da O134. `app/docs/BACKLOG.md:1573` |
+| O138 | D | A cura de origem segue registrada e o script ainda grava dados do Git no rodapé. `app/docs/BACKLOG.md:1575`, `bin/tickets_rodape.sh:63` |
+| O139 | A | `bb0bd0fa4` + papel `prazo` no cadastro e selo de delegação presente. Os pousos de produto e instrumento constam na O221. `app/config/crons.py:2058`, `app/config/crons.py:2221`, `bin/tests/test_papel_prazo_nao_deriva.sh:68`, `app/docs/BACKLOG.md:1383` |
+| O140 | A | `aa12ad699` + `furo_apurado` gravado na lavratura, com porta de preenchimento retroativo. `app/ponto/models.py:372`, `app/ponto/services/dia_pago.py:378`, `app/ponto/services/dia_pago.py:631`, `app/docs/RELATO-ARQUIVO.md:44176` |
+| O141 | B | FLUXO 2 do fechamento assumiu as baixas de K4 e a definição de K6 após a entrega de K1. `app/docs/BACKLOG.md:1578`, `app/docs/RELATO-ARQUIVO.md:50985`, `app/docs/RELATO-ARQUIVO.md:50990` |
+| O142 | A | `5bdf439ce` + o pareamento consulta o vínculo do próprio dia. Pouso conjunto registrado no relato. `app/ponto/turnos.py:1931`, `app/docs/TICKETS.md:212`, `app/docs/RELATO-ARQUIVO.md:37752` |
+| O143 | D | Cadastro é o dono indicado. Seguem pendentes o censo de frota e a pauta administrativa com prazo. `app/docs/BACKLOG.md:1582` |
+| O144 | D | Os dois leitores limitam a contagem ao dia atual no código. A prova por execução do relatório irmão segue pendente no backlog. `app/relatorios/views.py:211`, `app/relatorios/views.py:298`, `app/docs/BACKLOG.md:1583` |
+| O145 | A | `32782d0d4` + a Gestão de HE lê as pontas reportadas pelo motor. `app/ponto/services/espelho.py:747`, `app/docs/TICKETS.md:193` |
+| O146 | A | `cfd4ff830` e `ce212bb80` + campos de extra declarada na escala e consumo no motor. `app/escala/models.py:78`, `app/escala/models.py:83`, `app/ponto/motor_calculo_v2.py:1830`, `app/docs/RELATO-ARQUIVO.md:54183` |
+| O147 | D | Medição do efeito financeiro pendente na competência exportada. `app/docs/BACKLOG.md:1584` |
+| O148 | D | `90bc68d6f` cobre o item da foto contínua, com cron presente. O restante da obra conjunta de UI segue pendente. `app/config/crons.py:425`, `app/docs/BACKLOG.md:1585` |
+| O149 | D | A entrega da lista administrativa de vínculos ainda consta como pendente. `app/docs/BACKLOG.md:1586` |
+| O150 | E | O backlog registra o furo sem identificar o caso. Reprodução e dono atual [nao verificado]. `app/docs/BACKLOG.md:1587` |
+| O151 | D | Julgamento dos chamados e retratação pela porta constam como encaixe ainda não iniciado. `app/docs/BACKLOG.md:1588` |
+| O152 | B | O148 CALENDARIO DE FOLGAS é a dona da obra conjunta de UI, que inclui a busca da O152. `app/docs/BACKLOG.md:1585`, `app/docs/BACKLOG.md:1589` |
+| O153 | D | Selo de autorização registrado como encaixe ainda não iniciado. `app/docs/BACKLOG.md:1596` |
+| O154 | A | `a62593f78` + busca pelo mesmo rótulo canônico que a tela exibe. `app/escala/views.py:231`, `app/docs/RELATO-ARQUIVO.md:28970` |
+| O155 | B | ESMERIL-SEM-DIAS-PREVISTOS incorpora explicitamente o selo `espelho_x_fechamento_dias`. `app/docs/BACKLOG.md:2261` |
+| O156 | D | A soma dos minutos exibidos e a linha de folga trabalhada seguem pendentes na entrega conjunta de O27 e O33. `app/docs/BACKLOG.md:1592` |
+| O157 | D | A migração do art. 130 para o catálogo segue pendente. A projeção ainda filtra por `falta`. `app/docs/BACKLOG.md:1593`, `app/ferias/models.py:144`, `app/ferias/models.py:148` |
+| O158 | A | `4d8e37f86` + o selo exige que o marcador aponte para uma obra existente e aberta. `bin/tests/test_hook_nao_cobra_congelado.sh:119`, `bin/tests/test_hook_nao_cobra_congelado.sh:143`, `app/docs/BACKLOG.md:1594` |
+| O159 | B | H06-FALTA-PELA-GRADE assumiu o cálculo da falta integral pelo previsto da grade, com rederivação em LEI-H12H06-B-A. `app/docs/BACKLOG.md:2061`, `app/docs/BACKLOG.md:2082`, `app/docs/BACKLOG.md:2085`, `app/chamados/services/materializacao.py:1072` |
+| O160 | E | A guarda está no deploy. `32346df6e` menciona o título em um registro do relato. Commit de pouso citando O160 [nao verificado]. `bin/deploy.sh:101`, `app/docs/BACKLOG.md:1597` |
+| O161 | D | UI-EDITAR-RAIZ entregou Editar na raiz. Copiar segue pendente para a raiz e aparece na linha filha. `app/docs/BACKLOG.md:1598`, `app/docs/BACKLOG.md:2140`, `app/templates/escala/tipos_lista.html:58`, `app/templates/escala/tipos_lista.html:92` |
+| O162 | B | O30 F2 recebe explicitamente os dois ajustes de rótulo do drawer de Ausências. `app/docs/BACKLOG.md:1599` |
+| O163 | B | O137 ESMERIL-NO-RASTRO é a dona do SEXTO-BANCO, com pouso nomeado para o esmeril de Ausência. `app/docs/BACKLOG.md:1600`, `app/docs/RELATO-ARQUIVO.md:33163` |
+| O164 | B | CHAMADO-EM-RAIA, parte 1, contém a sequência C2, C3, C4 e C1. O pouso da raia foi registrado na O221. `app/docs/BACKLOG.md:1577`, `app/docs/BACKLOG.md:1601`, `app/docs/BACKLOG.md:1383` |
+| O165 | D | Censo de dependências aberto em outubro. Há resposta parcial registrada e o fechamento do censo [nao verificado]. `app/docs/BACKLOG.md:1602`, `app/docs/PROMPTS.md:860` |
+| O166 | B | O139 PAPEL-PRAZO é a dona indicada para a implementação do papel e a migração dos crons. `app/docs/BACKLOG.md:1603`, `app/docs/BACKLOG.md:1576` |
+| O167 | A | `e7dcd9701` + os quatro cadastros usam o mixin de somente leitura. `app/ponto/admin.py:38`, `app/escala/admin.py:19`, `app/colaboradores/admin.py:33`, `app/colaboradores/admin.py:48`, `app/docs/RELATO-ARQUIVO.md:33165` |
+| O168 | A | `d33c0a899` + o evento e a varredura consultam a guarda de conversa. A agenda ainda declara `--executar` e o zero de `CSF_RETRATADO` [nao verificado]. `app/ponto/services/cartorio.py:1273`, `app/ponto/management/commands/supra_juiz.py:218`, `app/config/crons.py:599` |
+| O169 | A | `bede09aad` e `ca978f65d` + fechamento por lastro na célula do próprio dia e tratamento dos encerrados sem lastro. `app/ponto/services/cluster_espurio.py:53`, `app/ponto/services/cluster_espurio.py:88`, `app/ponto/management/commands/detectar_cluster_espurio.py:46` |
+| O170 | D | Plano dos 12 ganchos registrado. A migração posterior ainda cita C1 da O170 como dependência. `app/docs/BACKLOG.md:1608`, `app/docs/BACKLOG.md:1689`, `app/docs/GRADE-MESTRA.md:662` |
+
+## 07/12 12:03 · sessao cbeb156fdce2 · INVENTARIO-PODA-CADASTRO-0712 · leitura · origem=Code
+
+RESUMO: achado 67 | proximo: sessao aplica A/B | onde: A=21 B=5 C=0 D=39 E=2
+
+| ID | classe | prova (commit + arquivo:linha, ou dona+lugar, ou dono/vez) | [nao verificado]
+|---|---|---|
+| O171 | D | Dono ESTRUTURA. Falta conferir o gravado depois do primeiro evento. `app/docs/BACKLOG.md:1609`. Fora das raias da ordem vigente em `app/docs/BACKLOG.md:8` e `app/docs/BACKLOG.md:9`. |
+| O172 | D | A data do dia ainda falta na composição da impressão. `app/docs/BACKLOG.md:1610`, `app/ponto/services/cartorio.py:498`. |
+| O173 | D | O vermelho de outubro foi dado como resolvido. A verificação na direção ar → disco segue aberta. `app/docs/BACKLOG.md:1611`. |
+| O174 | D | O backlog registra a diferença entre cron e worker e pede a documentação dos dois caminhos e do reload agendado. Pouso com o ID [nao verificado]. `app/docs/BACKLOG.md:1612`. |
+| O175 | D | A remedição registrou a falta da guarda. O comando da cópia ainda chama `recompute_turnos` no intervalo inteiro. `app/docs/BACKLOG.md:1613`, `app/ponto/management/commands/materializar_turnos.py:24`. |
+| O176 | D | A decisão registrada mantém a liberação por título e condiciona a retomada à reativação do fabricante. `app/docs/BACKLOG.md:2206`. |
+| O177 | D | Falta a soma da segunda pausa nos dois caminhos de cálculo que ficaram fora da entrega de geometria. `app/docs/BACKLOG.md:1615`. |
+| O178 | D | Continua aberta a definição de prazo e responsável pela leitura da pauta. `app/docs/BACKLOG.md:1616`. |
+| O179 | E | A causa segue indeterminada entre ESTRUTURA e BATIDA. Dono, commit de cura e implementação [nao verificado]. `app/docs/BACKLOG.md:1617`. |
+| O180 | D | Dono CADASTRO. A regeneração pelo DP depende de autorização. `app/docs/BACKLOG.md:1618`. |
+| O181 | D | Dono ESTRUTURA. O contador está registrado e a trilha nominal continua pendente. `app/docs/BACKLOG.md:1619`. |
+| O182 | A | `5eb61383f` e `2b7891ed0`. A porta da suíte chama `trava_teste.sh` em `bin/suite.sh:888`. O marco está registrado em `app/docs/RELATO-ARQUIVO.md:38151`. |
+| O183 | D | `urgencia_declarada` está na árvore. A correção do estoque continua atribuída a ESTRUTURA e aguarda o DIFF e o apply. `app/chamados/juizes.py:2694`, `app/docs/BACKLOG.md:1621`. |
+| O184 | B | Dona **CASA-ESCALA-E4**. O relato da obra registra a retirada de `minutos_previstos_periodo` com lápide, presente em `app/escala/utils.py:2267`. `app/docs/RELATO-ARQUIVO.md:50315`, `app/docs/RELATO-ARQUIVO.md:50318`. |
+| O185 | D | O `--forcar` ficou para uma fatia própria após a passagem da O135 pela saída existente. `app/docs/BACKLOG.md:1623`. |
+| O186 | D | O backlog registra fechamento e a chamada do selo está na árvore. Commit com O186 no anexo [nao verificado]. `app/docs/BACKLOG.md:1624`, `bin/pre-push.sh:16`. |
+| O187 | D | O mapa de leitores está registrado na fila 2, com construção condicionada ao fechamento da matriz. `app/docs/BACKLOG.md:1625`. |
+| O188 | D | O selo por chamada está registrado na fila 2, com ordem de aguardar o estrutural. `app/docs/BACKLOG.md:1626`. |
+| O189 | D | A medição prometida está publicada. Commit com O189 no anexo [nao verificado]. `app/docs/BACKLOG.md:1627`, `app/docs/RELATO-ARQUIVO.md:37476`. |
+| O190 | D | A chamada do núcleo pelo vigia ficou registrada na fila 2 para depois do CERT-AST. `app/docs/BACKLOG.md:1628`. |
+| O191 | A | `fdd6f42cc` e `b9c7e68dd`. O montador consulta `realizado_do_dia` e trata o retorno sem turno em `app/escala/utils.py:2182` e `app/escala/utils.py:2195`. |
+| O192 | B | Dona **CERT-AST**. O backlog atribui expressamente a correção da montagem ao pouso da CERT-AST. `app/docs/BACKLOG.md:1630`. |
+| O193 | D | Instrumento com pouso próprio, previsto junto à janela do CERT-AST. Os dois trabalhos foram registrados como suspensos. `app/docs/BACKLOG.md:1631`, `app/docs/RELATO-ARQUIVO.md:35673`. |
+| O194 | D | Dono ESTRUTURA. O teto da lavra está registrado como defeito separado, ainda por construir. `app/docs/BACKLOG.md:1632`. |
+| O195 | A | `8fce49673` e `c8031f6d3`. A atribuição do dia usa o envelope em `app/ponto/turnos.py:255`, com caso de borda em `app/ponto/tests/test_o195_dia_do_turno_por_envelope.py:71`. A relavratura da 09 tem autorização separada em `app/docs/BACKLOG.md:1633`. |
+| O196 | D | A ampliação da foto da porta de relavratura foi registrada sem construção. `app/docs/BACKLOG.md:1634`. |
+| O197 | A | `faa783e1e`. O teto para faltas está em `app/ponto/services/fechamento.py:447`. A cobertura de futuro e de isenção está em `app/relatorios/tests/test_o197_futuro_nao_e_em_aberto.py:236` e `app/relatorios/tests/test_o197_futuro_nao_e_em_aberto.py:433`. |
+| O198 | A | `2eb92a989`. A porta recusa falta em dia sem jornada em `app/ponto/precedencia.py:540`. O passivo ficou parado após o censo, conforme `app/docs/BACKLOG.md:1636`. |
+| O200 | A | `d29b7f142`. O pino consulta `classificar_posicao` e `raio_do_posto` em `app/colaboradores/views.py:2590`. |
+| O201 | D | A regra 2 do selo segue como questão de desenho na fila de instrumento. `app/docs/BACKLOG.md:1639`. |
+| O202 | D | O cálculo dos pings ficou expressamente fora do escopo da O200 e registrado na fila 2. `app/docs/BACKLOG.md:1640`. |
+| O203 | D | O caso de esvaziar a célula PROTEGE no mesmo commit está registrado como pendente do selo. `app/docs/BACKLOG.md:1641`. |
+| O204 | A | `d2cf66065`. O leitor único de hora está em `app/api/hora_do_aparelho.py:98` e a validação em `app/api/hora_do_aparelho.py:124`. A linha do placar ficou em `DESCARTADAS-SEM-LEITOR`, em `app/docs/BACKLOG.md:1924`. |
+| O205 | D | A verificação da árvore após a reversão ficou registrada, sem construção. `app/docs/BACKLOG.md:1643`. |
+| O206 | A | `b5700cbb7` e `d6cadadb5`. A ação Cobrar está ligada no painel em `app/templates/chamados/partials/modal_fio.html:389`, com definição em `app/templates/chamados/partials/_js_cobranca.html:47`. |
+| O207 | A | `353818c56`. O modo de início por data declarada está em `app/colaboradores/views_fase.py:23` e é aplicado em `app/colaboradores/views_fase.py:89`. |
+| O209 | A | `212b25a7b`. O DIFF de frota pedido foi publicado em `app/docs/RELATO-ARQUIVO.md:34553`. A conferência da relavratura está registrada em `app/docs/RELATO-ARQUIVO.md:34516`. |
+| O210 | D | A deriva do fechamento segue na fatia própria, com apply pendente no backlog e complementos atribuídos à O210. `app/docs/BACKLOG.md:1647`, `app/docs/BACKLOG.md:1231`. |
+| O211 | A | `4adbbfff6` e `037ae7159`. O cadastro está em `app/core/models.py:119` e a régua consulta as aplicações por empresa em `app/core/regua_cct.py:253`. |
+| O212 | D | A falta da FK foi contornada com dump completo. A correção do incremental segue registrada na fila 2. `app/docs/BACKLOG.md:1386`. |
+| O213 | B | Dona **O306 — BUG-RESPOSTA-NAO-PERSISTE** para o censo pedido. O backlog registra que o censo foi entregue no trabalho da O306. `app/docs/BACKLOG.md:1648`, `app/docs/BACKLOG.md:1776`. |
+| O214 | A | `bf83856d2` e `a28ca8cf3`. A recusa e a autorização em lote estão em `app/ponto/portas/he.py:317` e `app/ponto/portas/he.py:554`. A trava e o caso da pauta DP estão em `app/folha/porta_export.py:720` e `app/ponto/tests/test_o214_item4_dia_do_admin.py:299`. |
+| O215 | D | A comparação dos dois TXTs está registrada como medição pendente na sombra, com decisão reservada ao solicitante. `app/docs/BACKLOG.md:1650`. |
+| O216 | D | Falta republicar o número de entrada da L-103 após a cura da O195. `app/docs/BACKLOG.md:1651`. |
+| O217 | B | Dona **O218 — BATERIA-DA-LAVRATURA**. O escopo da O218 inclui expressamente a cura na origem e a prova de ponto fixo. `app/docs/BACKLOG.md:1382`, `app/docs/BACKLOG.md:1652`. |
+| O218 | A | `1b6d5d029` e `b43726155`. A bateria prova uma passada suficiente e igualdade entre uma e duas passadas em `app/ponto/tests/test_bateria_lavratura.py:169` e `app/ponto/tests/test_bateria_lavratura.py:193`. |
+| O219 | A | `d20a0e452` e `1ceed412b`. A versão declarada entra na impressão em `app/ponto/services/cartorio.py:162` e `app/ponto/services/cartorio.py:527`. O TXT novo da 09 e a pauta DP foram registrados como ato separado em `app/docs/BACKLOG.md:1365`. |
+| O220 | A | `cd37557ae`. A transferência das histórias está identificada em `app/docs/LAPIDES.md:3`, com o resultado da redução registrado em `app/docs/BACKLOG.md:1384`. |
+| O221 | A | `bb0bd0fa4`, `d06253074` e `52bfc524b`. O cadastro de papéis está em `app/config/crons.py:2158`, o selo em `bin/tests/test_papel_prazo_nao_deriva.sh:68` e o comando da raia de chamados em `app/chamados/management/commands/reconciliar_chamados.py:1`. |
+| O222 | A | `b92cbc7f2`. `julgar_colab` relê o dia após a emissão no mesmo ato em `app/ponto/services/cartorio.py:1136` e `app/ponto/services/cartorio.py:1142`. |
+| O223 | A | `ae775a7b0` e `04392fe41`. O formulário da aplicação está em `app/core/views_config.py:390`, a gravação do regime em `app/colaboradores/views.py:538` e o censo de escritores em `app/core/tests/test_o223_porta_humana_da_aplicacao.py:219`. |
+| O224 | A | `9cf555923` e `0093834b1`. As histórias movidas estão em `app/docs/LAPIDES.md:23`. As tabelas de consulta estão em `app/docs/JUIZES.md:17` e `app/docs/CRONS.md:19`. |
+| O225 | D | A tag sem chamador segue registrada como achado do pouso A da O211, na fila de instrumento ou UI conforme a cura. `app/docs/BACKLOG.md:1380`. |
+| O226 | D | O censo dos leitores dos dois predicados segue pendente na fila de instrumento. `app/docs/BACKLOG.md:1379`. |
+| O227 | D | A recusa da leitura segue registrada na fila de instrumento posterior à O211. `app/docs/BACKLOG.md:1378`. |
+| O228 | A | `cb6cd3425`, `31fce87c5` e `c1d3a6e49`. Os censos de célula e turno estão em `bin/esmeril_celula_censo.py:153` e `bin/esmeril_turno_censo.py:258`. O pareador recebe o envelope do chamador em `app/ponto/turnos.py:1178`. |
+| O229 | D | Os sete achados ficaram em fila própria, com donos distintos por caso, sem início registrado. `app/docs/BACKLOG.md:1649`. |
+| O230 | D | `e38d4039b` comprova o primeiro pouso, com a sonda na árvore. O segundo pouso e o selo prometido seguem sem prova [nao verificado]. `bin/sonda_leitura.sh:17`, `app/docs/BACKLOG.md:1653`. |
+| O231 | B | Dona **LASTRO-PARTE-2**. O backlog passa o fechamento ao reconciliador e atribui ao comando a função de vigia. O comando usa o mesmo resultado de `julgar` para imprimir e vigiar. `app/docs/BACKLOG.md:2042`, `app/ponto/management/commands/fechar_cobranca_com_lastro.py:53`, `app/ponto/management/commands/fechar_cobranca_com_lastro.py:77`. |
+| O232 | A | `c7b8bfdb2` e `a5ae50138`. O juiz da pausa e a guarda que aproveita a saída posicional estão em `app/ponto/turnos.py:898` e `app/ponto/turnos.py:1053`. |
+| O233 | D | O contador de item aberto sem commit foi destinado ao segundo pouso da O230. O medidor presente conta a idade do commit à frente. A entrega do contador pedido [nao verificado]. `app/docs/BACKLOG.md:1655`, `bin/raias_estado.py:123`. |
+| O234 | D | O selo que deve recusar contagem vencida está registrado na fila de instrumento, sem cura registrada. `app/docs/BACKLOG.md:1370`. |
+| O235 | D | O conflito entre o rótulo e o valor que o wizard grava foi medido. A posição após a O207 era da raia de outubro. `app/docs/BACKLOG.md:1656`, `app/escala/services/cadastro_tipo.py:246`. |
+| O236 | D | Falta abrir a retenção por motivo. A referência é `motivos_retencao_celula`, indicada em `app/docs/BACKLOG.md:1371`. |
+| O237 | D | O censo das três cópias foi feito. A migração dos scripts e o selo seguem pendentes. `app/docs/BACKLOG.md:1372`. |
+| O238 | D | A O219 recebeu o item sobre a leitura da mudança de valor. O item da trilha com modelo incorreto segue registrado em aberto. `app/docs/BACKLOG.md:1373`. |
+| O239 | E | O diagnóstico foi registrado. O caminho e o dono das duas escritas, assim como um commit de cura, seguem [nao verificado]. `app/docs/BACKLOG.md:1374`. |
+
+## 07/12 12:03 · sessao d247318eabc0 · INVENTARIO-PODA-CADASTRO-0712 · leitura · origem=Code
+
+RESUMO: achado 43 | proximo: sessao aplica A/B | onde: A=29 B=14 C=2 D=42 E=0
+
+| ID | classe | prova (commit + arquivo:linha, ou dona+lugar, ou dono/vez) | [nao verificado]
+|---|---|---|
+| O240 | D | Correção do veredito da suíte registrada na fila de instrumento. `app/docs/BACKLOG.md:1375` |
+| O241 | D | Medição dos 7+7 commits registrada para decidir o destino das duas raias. `app/docs/BACKLOG.md:1376` |
+| O242 | D | Medição e correção do selo da corrente aguardam pouso próprio de instrumento. `app/docs/BACKLOG.md:1377` |
+| O243 | C | A liberação cabe ao responsável pelo aval. A ordem vigente marca `PAREI` até os contratos chegarem a 20/20 e haver liberação. `app/docs/BACKLOG.md:9`, `app/docs/BACKLOG.md:838`, `app/docs/BACKLOG.md:1657` |
+| O244 | D | Documentação dos contratos por família registrada, com gatilho de 20/20. `app/docs/BACKLOG.md:1659` |
+| O245 | D | `0bfbb7f60` cobre a camada de cobertura do mapa. O diagrama completo segue condicionado a 20/20. `app/docs/BACKLOG.md:926`, `app/docs/BACKLOG.md:1660` |
+| O246 | D | Backfill registrado atrás da O48, do RECALC-09 e da O219. `app/docs/BACKLOG.md:1661` |
+| O247 | A | `fb3f6ad98`. Pareador lê `batidas_apuraveis` e o tripwire cobre o universo. `app/ponto/management/commands/reconciliar_fantasmas.py:96`, `bin/tests/test_esmeril_batida_censo.sh:46`, `app/docs/BACKLOG.md:1662` |
+| O248 | B | O258, CHAMADO-X-JUIZ-EM-PARALELO, absorve o juiz do dia encerrado no item 1. `app/docs/BACKLOG.md:1663`, `app/docs/BACKLOG.md:1671` |
+| O249 | B | O258, CHAMADO-X-JUIZ-EM-PARALELO, absorve o juiz do par completo como complemento. `app/docs/BACKLOG.md:1664`, `app/docs/BACKLOG.md:1671` |
+| O250 | A | `30d48a4d9`. Leitor da declaração por raia integrado ao gerador de estado. `bin/raias_estado.py:89`, `bin/gerar_estado.py:216`, `app/docs/TICKETS.md:172` |
+| O251 | D | Prévia e campo de cadastro seguem registrados em duas frentes, com DIFF e reversão para o cadastro. `app/docs/BACKLOG.md:1666` |
+| O252 | B | O141 assumiu o crivo do botão, O48 passo 5 assumiu a migração, e FLUXO 2 M1 assumiu a baixa do carimbo como conforme. `app/docs/BACKLOG.md:1578`, `app/docs/BACKLOG.md:477`, `app/docs/RELATO-ARQUIVO.md:50935`, `app/core/juizes.py:546` |
+| O253 | B | O256, UI-RETRATO-TRIAGEM, substitui o aval anterior e absorve a parte entregue na E1. `app/docs/BACKLOG.md:1250`, `app/docs/BACKLOG.md:1668` |
+| O254 | A | `27c1b4f6a` e `850d4eecb`. Leitor registrado no contrato de batida e tratamento do furo só de pausa na retenção. `app/core/contratos_estruturais.py:380`, `app/folha/export.py:1238`, `app/docs/TICKETS.md:164`, `app/docs/TICKETS.md:167` |
+| O255 | A | `4242f1ddc`. O hook obtém o próximo item pelo marcador. `bin/hook_stop_fila1.py:368`, `app/docs/BACKLOG.md:1249` |
+| O256 | C | Dona da construção é a raia de UI. O despacho de 05/12 registra a fatia do próximo responsável por dia, com vez depois da espinha. `app/docs/BACKLOG.md:1250`, `app/docs/RELATO.md:239` |
+| O257 | B | CONTRATOS-RESTANTES-E1-E2-FOLHA-K6 assumiu a autoridade e os leitores de `gerar_celulas`, incluindo o ramo de holerite no K9. `app/docs/BACKLOG.md:1690`, `app/docs/CORTES.md:427` |
+| O258 | D | `f1249fa83` cobre o item 1. A própria linha mantém o item 2 e os predicados restantes como pendentes. `app/docs/BACKLOG.md:1671` |
+| O259 | A | `7834b94d1` e `649a9e7b5`. Autoridade do cálculo do par declarada e pendentes da família baixados. `app/core/juizes.py:1221`, `app/core/juizes.py:1301`, `app/docs/BACKLOG.md:1672` |
+| O260 | A | `c2ab8cf58`. Retorno de `motivos_retencao_celula` respeita `com_dias=True`. `app/folha/export.py:1332`, `app/folha/export.py:1334`, `app/docs/TICKETS.md:161` |
+| O261 | A | `bc37d1c60`. Marco de fechamento e elo do vigia com `--alarme-passivo` na árvore. `app/docs/BACKLOG.md:1677`, `app/config/crons.py:1774` |
+| O262 | A | `3bf5337ec`. A declaração da família escala tem teste e exceção registrados na matriz. `app/core/contratos_estruturais.py:449`, `app/docs/BACKLOG.md:1730` |
+| O263 | A | `5d157d1f4`. O desconto do intervalo está no cálculo comum do noturno. `app/ponto/motor_calculo_v2.py:1105`, `app/docs/BACKLOG.md:1731` |
+| O264 | B | O277, SDF-FERIADO-SEM-DOBRA, recebeu o resíduo após o corte que cancelou a cura anterior. `app/docs/BACKLOG.md:1733`, `app/docs/BACKLOG.md:1746` |
+| O265 | B | O48, FECHAMENTO-ONLINE, passo 6. O corte põe a atualização da foto pelo dia encerrado nesse passo. `app/docs/PROMPTS.md:1214`, `app/docs/BACKLOG.md:1497`, `app/docs/BACKLOG.md:1734` |
+| O266 | B | CONTRATOS-RESTANTES-E1-E2-FOLHA-K6, itens E1/E2. Os cortes atribuem as duas autoridades à CASA-ESCALA-E5 e à CASA-ESCALA-E4. `app/docs/BACKLOG.md:1690`, `app/docs/CORTES.md:435`, `app/docs/CORTES.md:438` |
+| O267 | B | O256, UI-RETRATO-TRIAGEM, etapa E2. O corte atribui à E2 a coluna que conta os dias que seguram a folha. `app/docs/PROMPTS.md:1217`, `app/docs/BACKLOG.md:1250`, `app/docs/BACKLOG.md:1736` |
+| O268 | B | O258, CHAMADO-X-JUIZ-EM-PARALELO, item 3. O corte põe os três juízes de instante nesse item. `app/docs/PROMPTS.md:1216`, `app/docs/BACKLOG.md:1671`, `app/docs/BACKLOG.md:1737` |
+| O269 | D | Relavra da 09 registrada com prova do retrato, DIFF, reversão e autorização para aplicar. Aplicação [nao verificado]. `app/docs/BACKLOG.md:1738`, `app/docs/RELATO.md:5209` |
+| O270 | D | Registrada atrás da O263-FT. O motor comercial ainda condiciona o trecho à duração superior a seis horas. `app/docs/BACKLOG.md:1739`, `app/ponto/motor_calculo_v2.py:3538` |
+| O271 | A | `7ea7d4028`. O comercial chama a régua comum de pontualidade. `app/ponto/motor_calculo_v2.py:3600`, `app/docs/RELATO-ARQUIVO.md:1569` |
+| O272 | A | `aad64415a`. Recorte dos intervalos pela janela efetiva do turno. `app/ponto/motor_calculo_v2.py:2098`, `app/docs/BACKLOG.md:1741` |
+| O273 | A | `d9a32f552`. A porta marca a recusa de sistema como revogada. O acervo de revogações ficou para o cron. `app/ponto/portas/he.py:461`, `app/docs/BACKLOG.md:1742` |
+| O274 | D | Correção do alvo do fio no drawer registrada na fila de UI, com smoke de clique pendente. `app/docs/BACKLOG.md:1743` |
+| O275 | D | Obra interrompida. O corte posterior mantém a necessidade de aval próprio e os pré-requisitos de retomada. `app/docs/BACKLOG.md:1744`, `app/docs/CORTES.md:276` |
+| O276 | B | R1-H-PORTAO-DE-26H é a entrega sob outro nome, com o teto do dia no pareador. `app/docs/RELATO-ARQUIVO.md:46507`, `app/ponto/turnos.py:1440` |
+| O277 | D | O lado SDF depende do pouso da O275 para ler o flag. `app/docs/BACKLOG.md:1746` |
+| O278 | A | `587a55d57`. O hook julga o fechamento pela coluna de estado e pelo tachado da descrição. `bin/hook_stop_fila1.py:156`, `app/docs/BACKLOG.md:1747` |
+| O279 | D | Religamento registrado e parado na decisão sobre a forma de execução. `app/docs/BACKLOG.md:1748`, `app/docs/GRADE-MESTRA.md:405` |
+| O280 | D | `2d8bfd1f8` comprova o pouso do módulo. A troca do motor prevista pela obra segue parada no portão e no aval. `app/ponto/calculador/periodo.py:334`, `app/docs/BACKLOG.md:1749`, `app/docs/GRADE-MESTRA.md:1850` |
+| O281 | D | A medição do bloco A permanece registrada como leitura antiga. A transferência para O280 cobre o bloco B. `app/docs/BACKLOG.md:1751`, `app/docs/GRADE-MESTRA.md:235` |
+| O282 | D | Construção depende da medição do item A3 da O281. `app/docs/BACKLOG.md:1752` |
+| O283 | D | O selo das duas cascas depende da O274 e da correção dos destinos nos hosts. `app/docs/BACKLOG.md:1753`, `app/docs/GRADE-MESTRA.md:406` |
+| O284 | A | `8c545a89f`. Job do espelho e deduplicação do pedido em curso. A parte de consultas foi atribuída à O280. `app/relatorios/lote_espelho.py:98`, `app/docs/BACKLOG.md:1754`, `app/docs/TICKETS.md:135` |
+| O285 | D | Suporte a `--lido` registrado. O script de simulação ainda chama `--recalcular`. `app/docs/BACKLOG.md:1755`, `bin/simular_folha.sh:73` |
+| O286 | A | `ba2892190`. A sombra está configurada para o host `sombra_db`. `app/config/settings/sombra.py:47`, `app/docs/RELATO-ARQUIVO.md:1551` |
+| O287 | B | O280, MOTOR-V3-UM-PERIODO, é a dona do esmeril adversarial da V3. `app/docs/BACKLOG.md:1757` |
+| O288 | A | `bb3e47f20`. A rubrica 8069 compara a soma de atraso e saída antecipada. `app/relatorios/cartao_pela_celula.py:261`, `app/docs/BACKLOG.md:1758` |
+| O289 | A | `691f1a35d`. A sétima testemunha devolve um motivo explícito quando a medição falha. `app/folha/porta_export.py:85`, `app/docs/BACKLOG.md:1759` |
+| O290 | A | `53872a001`. O selo agrega os campos `_nao_medido` pelos motivos retornados. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:262`, `app/docs/BACKLOG.md:1760` |
+| O291 | B | O292, FALHAS-SOMA-NUMERO-DA-COMPETENCIA, incorporou a correção documental no mesmo commit. `app/docs/BACKLOG.md:1761`, `app/docs/RELATO-ARQUIVO.md:1445` |
+| O292 | A | `2613da74a`. O portão separa `falhas_proprias` de `falhas_da_competencia`. `app/folha/porta_export.py:798`, `app/docs/BACKLOG.md:1762` |
+| O293 | D | A separação no snapshot segue aberta. O registro ainda grava a soma. `app/docs/BACKLOG.md:1763`, `app/folha/porta_export.py:817` |
+| O294 | D | Investigação da alteração do TXT da 09 aguarda leitura da trilha e decisão sobre Pauta DP. `app/docs/BACKLOG.md:1764`, `app/docs/GRADE-MESTRA.md:409` |
+| O295 | A | `579d40d36`. O detector casa tokens sem distinção de caixa e valida a forma do achado. `bin/nome_no_texto.py:74`, `bin/nome_no_texto.py:86`, `app/docs/BACKLOG.md:1765` |
+| O296 | D | A correção dos comentários segue aberta, com aval específico pendente para o sítio protegido. `app/docs/BACKLOG.md:1766`, `app/docs/RELATO.md:5298` |
+| O297 | D | Vigia da retenção segue registrado. `5fdb03e50` cobre o complemento de Stop e commit. `app/docs/BACKLOG.md:1767`, `app/docs/RELATO-ARQUIVO.md:50628` |
+| O298 | D | Guarda da medição declarada segue registrada após correções parciais. `app/docs/BACKLOG.md:1768`, `app/docs/GRADE-MESTRA.md:412` |
+| O299 | D | O leitor do topo ainda busca marcas na prosa. `app/docs/BACKLOG.md:1769`, `bin/gerar_backlog_topo.py:30` |
+| O300 | D | Alimentação da régua e do feriado registrada para o passo 5 da O280. `app/docs/BACKLOG.md:1770` |
+| O301 | D | Guarda de unicidade das chaves de `CASOS` registrada na fila de instrumento. `app/docs/BACKLOG.md:1771`, `app/docs/GRADE-MESTRA.md:414` |
+| O302 | D | Identificação e atribuição de responsável à suíte órfã registradas na fila de instrumento. `app/docs/BACKLOG.md:1772` |
+| O303 | D | Selo do invariante de `sem_carimbo` registrado na fila de instrumento. `app/docs/BACKLOG.md:1773` |
+| O304 | D | Deduplicação da pontualidade espera o aval da reancoragem. `app/docs/BACKLOG.md:1774` |
+| O305 | D | Correção das referências registrada para o próximo toque em `periodo.py`. `app/docs/BACKLOG.md:1775` |
+| O306 | A | `4ae5d677a`. A cura da escolha do marco está em `entrada_de_marco`. `app/chamados/juizes.py:600`, `app/docs/TICKETS.md:123` |
+| O307 | A | `5b52ff7f0`. O rodapé distingue o estado em curso do caderno encerrado. `app/templates/relatorios/_lote_espelho_progresso.html:73`, `app/templates/relatorios/_lote_espelho_progresso.html:79`, `app/docs/BACKLOG.md:1777` |
+| O308 | D | Correção do contexto do vínculo segue aberta. O registro de dezembro trata a volta ao contexto em obra própria. `app/docs/BACKLOG.md:1778`, `app/docs/BACKLOG.md:2842` |
+| O309 | A | `5b52ff7f0`. A tela explica a queda ao piso legal e mostra o alerta no escopo do empate. `app/templates/core/config/aplicacoes.html:48`, `app/templates/core/config/aplicacoes.html:67`, `app/docs/BACKLOG.md:1779` |
+| O310 | A | `5b52ff7f0` levou “O que fazer” ao cabeçalho. `3ea519d7f` entregou a lente. `app/templates/colaboradores/partials/painel_colaborador.html:26`, `app/folha/views_retrato.py:492`, `app/docs/BACKLOG.md:1789` |
+| O311 | D | Push nativo e cobrança de disputa seguem abertos na fila de UI. `app/docs/BACKLOG.md:1781` |
+| O312 | D | Falta o caso sintético de HE para o smoke da O214. `app/docs/BACKLOG.md:1782` |
+| O313 | A | `077ffaa49`. O medidor de obras interrompidas está integrado ao gerador de estado. `bin/interrompidas_estado.py:85`, `bin/gerar_estado.py:237`, `app/docs/TICKETS.md:129` |
+| O314 | D | Medição de possível cobrança em dobro segue aberta. `app/docs/BACKLOG.md:1784`, `app/docs/GRADE-MESTRA.md:237` |
+| O315 | D | Recorte da mensagem para a classe P segue registrado como aberto. `app/docs/BACKLOG.md:1785`, `app/docs/GRADE-MESTRA.md:1034` |
+| O316 | D | Entregas parciais documentadas. O item I17 segue retido até a troca do motor. `app/docs/BACKLOG.md:1786`, `app/docs/RELATO-ARQUIVO.md:362` |
+| O317 | B | O261, BUG-FIO-MORTO-CHAMADO, incorpora o passivo pela porta como item 2. `app/docs/BACKLOG.md:188`, `app/docs/BACKLOG.md:1796` |
+| O318 | A | `7678542a6` e `bcc8a8ba9`. O card usa a resposta da porta para ocultar o formulário quando o caso está em regularização. `app/chamados/services/declaracao_texto.py:536`, `app/templates/chamados/partials/_card_atendimento.html:222` |
+| O319 | D | Smoke de gravação separado, registrado com dependências da O317 e da O318. `app/docs/BACKLOG.md:1802` |
+| O320 | A | `fade91bd6`. Comando e serviço da pauta de discordantes por dono presentes. A reconciliação do universo em produção segue [nao verificado]. `app/ponto/management/commands/pautas_discordantes.py:56`, `app/ponto/services/pautas_dos_discordantes.py:168`, `app/docs/RELATO-ARQUIVO.md:44074` |
+| O322 | A | `f2375ab00`. Os dois portões do cartório verificam o afastamento antes de cobrar. `app/ponto/services/cartorio.py:1944`, `app/ponto/services/cartorio.py:1996` |
+| O323 | A | `e876a6e27`. Campo editável na tela e gravação com trilha de auditoria. `app/templates/core/config/sindicato_form.html:98`, `app/core/views_config.py:300`, `app/core/views_config.py:255`, `app/docs/TICKETS.md:120` |
+| O324 | D | O placar ainda conta erro de interpretação do juiz como falha. `app/docs/BACKLOG.md:1843`, `eval/juiz.py:331` |
+| O325 | D | ESTRUTURA é a dona registrada na fila histórica. A ordem vigente não tem posição para a obra. `app/docs/BACKLOG.md:1844`, `app/docs/BACKLOG.md:9` |
+| O326 | D | Campo próprio de nascimento e migração seguem registrados como pendentes. `app/docs/BACKLOG.md:1845`, `app/docs/GRADE-MESTRA.md:426` |
+| O327 | D | A competência 10 segue com a trava de ancoramento registrada. A baixa de novembro cobre a fatia O327-C11-93. `app/docs/BACKLOG.md:1846`, `app/docs/BACKLOG.md:1847` |
+
+## 07/12 12:02 · sessao 7b586e26dd88 · - · - · origem=Ronald (tmux)
+
+O240–O269 somam A=9, B=11, C=2, D=8, E=0.
+
+| ID | Classe | Prova |
+|---|---|---|
+| O240 | D | Correção do veredito da suíte registrada na fila de instrumento. `app/docs/BACKLOG.md:1375` |
+| O241 | D | Leitura dos commits das duas raias ainda pendente no registro. `app/docs/BACKLOG.md:1376` |
+| O242 | D | Correção do selo registrada na fila de instrumento. `app/docs/BACKLOG.md:1377` |
+| O243 | C | ESMERIL, na raia `PAREI` da ordem vigente, com gatilho 20/20. `app/docs/BACKLOG.md:9`, `app/docs/BACKLOG.md:1657` |
+| O244 | D | Documentos das famílias registrados para o gatilho 20/20. `app/docs/BACKLOG.md:1659` |
+| O245 | D | Cobertura é a camada entregue. Leis, obras e camadas visuais seguem no gatilho 20/20. `app/docs/BACKLOG.md:926`, `app/docs/BACKLOG.md:1660` |
+| O246 | D | Backfill de folga registrado, ainda por construir. `app/docs/BACKLOG.md:1661` |
+| O247 | A | `fb3f6ad98`, filtro comum com janela opcional e guarda da leitura crua. `app/ponto/turnos.py:2997`, `bin/esmeril_batida_censo.py:281`, `app/docs/BACKLOG.md:1662` |
+| O248 | B | O258 CHAMADO-X-JUIZ-EM-PARALELO absorve o juiz do dia encerrado. `app/docs/BACKLOG.md:1663`, `app/docs/BACKLOG.md:1671` |
+| O249 | B | O258 CHAMADO-X-JUIZ-EM-PARALELO absorve o juiz do par completo. `app/docs/BACKLOG.md:1664`, `app/docs/BACKLOG.md:1671` |
+| O250 | A | `30d48a4d9`, medidor de raias lido pelo gerador de estado. `bin/raias_estado.py:89`, `bin/gerar_estado.py:216`, `app/docs/RELATO-ARQUIVO.md:39292` |
+| O251 | D | Prévia e campo de cadastro na fila de UI histórica, atrás da O207. `app/docs/BACKLOG.md:1666` |
+| O252 | B | O141 recebe o crivo do botão, O48 passo 5 recebe a migração do crivo 375, e FLUXO 2 M1 dá a baixa CONFORME. `app/docs/BACKLOG.md:1578`, `app/docs/BACKLOG.md:477`, `app/docs/RELATO-ARQUIVO.md:50935` |
+| O253 | B | O256 UI-RETRATO-TRIAGEM absorve a parte feita da E1. `app/docs/BACKLOG.md:1250`, `app/docs/BACKLOG.md:1668` |
+| O254 | A | `27c1b4f6a` e `850d4eecb`, leitor do contrato e retenção que consulta `periodos_do_dia`. `app/ponto/tests/test_contract_juiz_batida.py:159`, `app/folha/export.py:1272`, `app/docs/RELATO-ARQUIVO.md:1010`, `app/docs/BACKLOG.md:1669` |
+| O255 | A | `4242f1ddc`, `_proximo_da_fila` lê o marcador. `bin/hook_stop_fila1.py:368`, `app/docs/BACKLOG.md:1249` |
+| O256 | C | UI, depois da espinha, com aval de registro em 05/12. `app/docs/RELATO.md:239`, `app/docs/PROMPTS.md:3547` |
+| O257 | B | CONTRATOS-RESTANTES-E1-E2-FOLHA-K6 recebe a autoridade e a migração dos leitores de `gerar_celulas`. `app/docs/BACKLOG.md:1690`, `app/docs/CORTES.md:427` |
+| O258 | B | CADEIA-DO-CONTRATO-20 é a dona nomeada da célula `chamado × um juiz por pergunta`. O censo dos crons segue em VARREDURA-VIRA-EVENTO-24-CRONS e o item 2 em PAR-RELAMPAGO-PELO-TURNO. `app/docs/RELATO.md:1021`, `app/docs/BACKLOG.md:1689`, `app/docs/BACKLOG.md:1870` |
+| O259 | A | `649a9e7b5`, autoridade do par declarada e lista de pendentes vazia. `app/core/juizes.py:1221`, `app/core/juizes.py:1301`, `app/docs/RELATO-ARQUIVO.md:42964` |
+| O260 | A | `c2ab8cf58`, retorno em par quando `com_dias=True`. `app/folha/export.py:1332`, `app/folha/export.py:1334`, `app/docs/RELATO-ARQUIVO.md:43083` |
+| O261 | A | `bc37d1c60`, alarme passivo no elo do vigia. `app/config/crons.py:1774`, `app/chamados/management/commands/vigiar_fio_morto.py:215`, `app/docs/BACKLOG.md:1677` |
+| O262 | A | `3bf5337ec`, contrato da família escala declara a exceção. `app/core/contratos_estruturais.py:451`, `app/docs/BACKLOG.md:1730` |
+| O263 | A | `5d157d1f4`, desconto do intervalo no cálculo noturno comum e leitores comercial e partido. `app/ponto/motor_calculo_v2.py:1105`, `app/ponto/motor_calculo_v2.py:3208`, `app/ponto/motor_calculo_v2.py:3555`, `app/docs/BACKLOG.md:1731` |
+| O264 | B | O277 SDF-FERIADO-SEM-DOBRA assume a correção do intermitente após o corte do DP. `app/docs/BACKLOG.md:1746`, `app/docs/RELATO-ARQUIVO.md:737` |
+| O265 | B | O48 FECHAMENTO-ONLINE passo 6 recebe o desenho da foto. `app/docs/PROMPTS.md:1214`, `app/docs/BACKLOG.md:1497` |
+| O266 | B | CONTRATOS-RESTANTES-E1-E2-FOLHA-K6 recebe os dois juízes de vínculo, detalhados em CASA-ESCALA-E5 e E4. `app/docs/BACKLOG.md:1690`, `app/docs/CORTES.md:435`, `app/docs/CORTES.md:438` |
+| O267 | B | O256 UI-RETRATO-TRIAGEM E2 recebe a coluna e sua fonte. `app/docs/BACKLOG.md:1250`, `app/docs/PROMPTS.md:1217` |
+| O268 | B | O258 CHAMADO-X-JUIZ-EM-PARALELO item 3 recebe os três juízes. `app/docs/RELATO-ARQUIVO.md:919`, `app/docs/PROMPTS.md:1216` |
+| O269 | D | Relavratura da competência exportada depende de autorização própria. `app/docs/BACKLOG.md:1738`, `app/docs/RELATO.md:5209` |
+
+## 07/12 12:02 · sessao 73a3036fff39 · - · - · origem=Ronald (tmux)
+
+O146–O170: A=6 B=7 C=0 D=10 E=2. A ordem vigente está em `app/docs/BACKLOG.md:8`, `:9` e `:1991`.
+
+| ID | Classe | Prova |
+|---|---|---|
+| O146 | A | `cfd4ff830` e `ce212bb80`, pouso registrado em `app/docs/RELATO-ARQUIVO.md:54183`. Cadastro em `app/escala/models.py:78` e `:83`, motor em `app/ponto/motor_calculo_v2.py:1830`. |
+| O147 | D | Encaixe parado na competência exportada, medição pendente em `app/docs/BACKLOG.md:1584`. |
+| O148 | D | `90bc68d6f` cobre a foto contínua, com cron em `app/config/crons.py:425`. O restante consta como não começado em `app/docs/BACKLOG.md:1585`. |
+| O149 | D | Lista administrativa ainda não iniciada em `app/docs/BACKLOG.md:1586`. |
+| O150 | E | `app/docs/BACKLOG.md:1587` registra o furo sem identificar o caso. Reprodução e dona atual [nao verificado]. |
+| O151 | D | Encaixe para julgar os chamados, registrado como não começado em `app/docs/BACKLOG.md:1588`. |
+| O152 | B | **O148** é a dona da obra conjunta de UI do calendário, com a busca da O152, explicitada em `app/docs/BACKLOG.md:1585` e `:1589`. |
+| O153 | D | Encaixe para o selo de autorização, registrado como não começado em `app/docs/BACKLOG.md:1596`. |
+| O154 | A | `a62593f78`, pouso conjunto registrado em `app/docs/RELATO-ARQUIVO.md:28970` e `:28980`. Busca pelo rótulo canônico em `app/escala/views.py:231`. |
+| O155 | B | **ESMERIL-SEM-DIAS-PREVISTOS** incorpora explicitamente o selo da O155 em `app/docs/BACKLOG.md:2261`. |
+| O156 | D | A entrega conjunta da O27 e O33 é a própria O156 e está registrada como não começada em `app/docs/BACKLOG.md:1592`. |
+| O157 | D | `app/docs/BACKLOG.md:1593` registra a mudança pendente. O leitor ainda filtra apenas `falta` em `app/ferias/models.py:144` e `:148`. |
+| O158 | A | `4d8e37f86`, fechamento em `app/docs/BACKLOG.md:1594`. Selo consulta a autoridade em `bin/tests/test_hook_nao_cobra_congelado.sh:119` e exige os vereditos em `:143`. |
+| O159 | B | **H06-FALTA-PELA-GRADE** assume a troca dos 720 fixos pelo previsto da grade, `app/docs/BACKLOG.md:2061` e `:2082`, com DIFF e rederivação em **LEI-H12H06-B-A**, `app/docs/BACKLOG.md:2085`. A origem corrigida está em `app/chamados/services/materializacao.py:1072` e `app/ponto/models.py:758`. |
+| O160 | E | Guarda presente em `bin/deploy.sh:101`; fechamento relatado em `app/docs/BACKLOG.md:1597`. O assunto de `32346df6e` menciona o nome da obra em registro de RELATO. Commit de pouso citando O160 [nao verificado]. |
+| O161 | D | `app/docs/BACKLOG.md:1598`. O botão Editar da raiz entrou por **UI-EDITAR-RAIZ** em `app/docs/BACKLOG.md:2140` e `app/templates/escala/tipos_lista.html:58`. Copiar consta na linha filha em `app/templates/escala/tipos_lista.html:92`. |
+| O162 | B | **O30 F2** recebe explicitamente os dois ajustes em `app/docs/BACKLOG.md:1599`. |
+| O163 | B | **O137 / SEXTO-BANCO** responde pelos entregáveis em `app/docs/BACKLOG.md:1600`, com pouso nomeado em `app/docs/RELATO-ARQUIVO.md:33163`. |
+| O164 | B | **CHAMADO-EM-RAIA** contém a mesma sequência de portas C2/C3/C4/C1 em `app/docs/BACKLOG.md:1577` e `:1601`. O pouso dessa raia consta em `app/docs/BACKLOG.md:1383`. |
+| O165 | D | Censo antigo em `app/docs/BACKLOG.md:1602`. Resposta parcial registrada em `app/docs/PROMPTS.md:860`. |
+| O166 | B | **O139 PAPEL-PRAZO**, identificação explícita em `app/docs/BACKLOG.md:1603` e `app/docs/CORTES.md:387`. Cadastro e queda do contador registrados em `app/docs/RELATO-ARQUIVO.md:34037`. |
+| O167 | A | `e7dcd9701`, pouso em `app/docs/RELATO-ARQUIVO.md:33165`. Mixin em `app/core/admin.py:53` e registros em `app/ponto/admin.py:38`, `app/escala/admin.py:19` e `app/colaboradores/admin.py:33` e `:48`. |
+| O168 | A | `d33c0a899`, guarda no evento em `app/ponto/services/cartorio.py:1273` e na varredura em `app/ponto/management/commands/supra_juiz.py:218`. A agenda ainda contém `--executar` em `app/config/crons.py:599`. Medição de `CSF_RETRATADO` em zero [nao verificado]. |
+| O169 | A | `bede09aad`, fechamento avalia a célula do próprio dia em `app/ponto/services/cluster_espurio.py:53` e `:74`. |
+| O170 | D | Plano dos 12 ganchos e pré-requisitos em `app/docs/BACKLOG.md:1608`. `app/docs/BACKLOG.md:1689` registra migração posterior com dependência do C1 da O170. |
+
+## 07/12 12:01 · sessao 664799a10679 · - · - · origem=Ronald (tmux)
+
+O120–O145 totalizam 26 linhas. A=12 B=4 C=0 D=9 E=1. As raias da ordem de 07/12 não trazem nenhum desses IDs. `app/docs/BACKLOG.md:8` e `app/docs/BACKLOG.md:9`.
+
+| ID | Classe | Prova |
+|---|---|---|
+| O120 | A | `14b1de9c8` + recálculo da competência 09 em `bin/relavrar_o120_col221_09.py:74`. Aplicação registrada em `app/docs/RELATO-ARQUIVO.md:23850`. |
+| O121 | D | A1 ganhou item próprio em `app/docs/BACKLOG.md:1192`. O escopo original inclui A2 e A3, e o wizard mantém `12x36` como padrão em `app/escala/views_wizard.py:50`. `app/docs/BACKLOG.md:1396`. |
+| O122 | A | `1d6cadf34` + barra de gestão em `app/templates/escala/tipos_lista.html:21` e quadro Atalhos em `app/escala/views.py:108`. Restauração registrada em `app/docs/RELATO-ARQUIVO.md:50640`. |
+| O123 | D | O relatório da raia registra o critério N contra 2N pendente. `app/docs/RELATO-CHAMADO-EM-RAIA.md:101`. |
+| O124 | A | `4088657e8` + leitura dos tipos médicos em `app/ponto/services/alertas_ausencia.py:49` e retirada de campos das telas em `app/templates/colaboradores/praca_form.html:32` e `app/templates/colaboradores/posto_form.html:114`. Fechamento do conjunto em `app/docs/BACKLOG.md:1399`. |
+| O125 | D | A lista de cadastro e a cobrança de batidas seguem abertas em `app/docs/BACKLOG.md:1400`. |
+| O126 | A | `c7b05d592` + desempacotamento em três valores em `app/ponto/services/flip_auto.py:201`, `app/ponto/services/flip_auto.py:215` e `app/ponto/services/flip_auto.py:290`. `app/docs/TICKETS.md:244`. |
+| O127 | D | O flip ainda monta os slots pelo primeiro intervalo em `app/ponto/services/flip_auto.py:218`. `app/docs/BACKLOG.md:1390`. |
+| O128 | A | `1d6cadf34` + consumo dos quadros na barra em `app/templates/escala/tipos_lista.html:21`. Restauração registrada em `app/docs/RELATO-ARQUIVO.md:50640`. |
+| O129 | D | Declaração dos campos do wizard segue como obra própria em `app/docs/BACKLOG.md:1388`. |
+| O130 | A | `879fc7a26` + frase do dia em aberto no calendário em `app/templates/colaboradores/partials/_calendario_grade.html:69` e compositor em `app/ponto/services/dia_decidido.py:88`. Comboio registrado em `app/docs/RELATO-ARQUIVO.md:50910`. |
+| O131 | A | `d4af46e8d` + carregador plural e delegação da entrada singular em `app/escala/alimentacao.py:107` e `app/escala/alimentacao.py:188`. Hash ligado ao deploy em `app/docs/RELATO-ARQUIVO.md:30056`. |
+| O132 | D | O medidor ainda aceita corridas sem filtro se o import falhar e mantém o cálculo de p95 descrito na obra. `bin/crons_duracao.py:43`, `bin/crons_duracao.py:50` e `app/docs/BACKLOG.md:1568`. |
+| O133 | B | Dona AUTO-CLEAR-NO-MARCO, cuja aprovação registra a retomada da O133 com escopo revisto. `app/docs/BACKLOG.md:3240` e `app/docs/RELATO.md:4525`. |
+| O134 | E | Registro do corte em `app/docs/CORTES.md:384` e fechamento documental em `app/docs/BACKLOG.md:1570`. Commit de pouso citando O134 [nao verificado]. |
+| O135 | A | `48805bbf6` e `5d31530f8` + teto calculado em `app/core/contratos_estruturais.py:1043`. `app/docs/CORTES.md:385`. |
+| O136 | D | O despacho ainda consulta o juiz dentro do ramo `turno_partido`. `app/ponto/motor_calculo_v2.py:3961` e `app/docs/BACKLOG.md:1572`. |
+| O137 | B | Dona O134 ESPINHA-ANTES-DA-UI. O backlog estabelece que o esmeril integra o fechamento de cada família da O134. `app/docs/BACKLOG.md:1573`. |
+| O138 | D | A cura de origem segue registrada, e o modo `--escrever` ainda grava os dados do Git no rodapé. `app/docs/BACKLOG.md:1575` e `bin/tickets_rodape.sh:63`. |
+| O139 | A | `bb0bd0fa4` + papel `prazo` em `app/config/crons.py:2058` e selo em `bin/tests/test_papel_prazo_nao_deriva.sh:68`. Produto e instrumento registrados na O221 em `app/docs/BACKLOG.md:1383`. |
+| O140 | A | `aa12ad699` + campo em `app/ponto/models.py:372`, lavratura em `app/ponto/services/dia_pago.py:378` e backfill em `app/ponto/services/dia_pago.py:631`. Comboio no main registrado em `app/docs/RELATO-ARQUIVO.md:44176`. |
+| O141 | B | Dono FLUXO 2 do fechamento, com K1, K4 e K6 distribuídos nos marcos. `app/docs/RELATO-ARQUIVO.md:50990`, `app/docs/RELATO-ARQUIVO.md:50935` e `app/docs/RELATO-ARQUIVO.md:50857`. |
+| O142 | A | `5bdf439ce` + consulta ao vínculo do próprio dia em `app/ponto/turnos.py:1931`. Cura ligada ao commit em `app/docs/TICKETS.md:212` e ato de pouso em `app/docs/RELATO-ARQUIVO.md:37752`. |
+| O143 | D | A lista do admin e a pauta com prazo seguem como entrega aberta de Cadastro em `app/docs/BACKLOG.md:1582`. |
+| O144 | B | Donas CONTRATOS-14, item A12, e AUS-ESPELHO-2. `app/docs/RELATO-ARQUIVO.md:19108`, `app/docs/RELATO-ARQUIVO.md:19115` e `app/docs/RELATO-ARQUIVO.md:19126`. Ambas as telas limitam a contagem ao dia atual em `app/relatorios/views.py:211` e `app/relatorios/views.py:298`. |
+| O145 | A | `32782d0d4` + uso de `pontas_do_relato` em `app/ponto/services/espelho.py:747`. A ligação da cura ao pouso está em `app/docs/TICKETS.md:193`. |
+
+## 07/12 12:01 · sessao 27673241bc4a · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+Entreguei a volta c10 com o censo, os REDs e os mutantes descritos no [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:1).
+
+- **Flip:** a saída de 21/11 às 02h permanece `S` quando novembro, competência do turno de 20/11, está exportado. O mutante remove `data_turno` da consulta ao F6. Com ele, o flip consulta dezembro e troca `S` por `E`. [Código](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/services/flip_batida.py:39) · [RED](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/tests/test_dia_batida_leitores_c10.py:17)
+- **Passivo:** preserva `data_evento` quando declarado. Sem essa data, lê o juiz para a batida de origem. O mutante restaura a conversão civil do slot e devolve 21/11 para uma batida do turno de 20/11. [Código](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/chamados/services/passivo_validado.py:105) · [RED](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/tests/test_dia_batida_leitores_c10.py:49)
+
+Na checagem local, passaram **94 testes em memória e 21 testes de contratos de fonte**. Os 16 mutantes falharam por asserção. O Ruff 0.17.4 deu zero apontamentos nos 19 arquivos Python tocados. A versão pinada, a suíte completa, a produção e a certificação pelo Code e pelo opus ficam como [nao verificado]. [Checagem local](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:44) [nao verificado]
+
+## 07/12 12:01 · sessao 404cc9f2e1ef · - · - · origem=Ronald (tmux)
+
+O270–O298 somam A=11, B=3, C=0, D=15, E=0. Ordem vigente em `app/docs/BACKLOG.md:8` e `app/docs/BACKLOG.md:9`.
+
+| ID | Classe | Prova |
+|---|---|---|
+| O270 | D | Aguarda O263-FT em `app/docs/BACKLOG.md:1739`. O motor comercial ainda condiciona a indenização a mais de seis horas em `app/ponto/motor_calculo_v2.py:3538`. |
+| O271 | A | `7ea7d4028` no anexo. O comercial usa a régua comum em `app/ponto/motor_calculo_v2.py:3600`. Pouso em `app/docs/RELATO-ARQUIVO.md:1569`. |
+| O272 | A | `aad64415a` no anexo. Recorte central em `app/ponto/motor_calculo_v2.py:2098`. Pouso em `app/docs/RELATO-ARQUIVO.md:42600`. |
+| O273 | A | `d9a32f552` no anexo. Revogação com marca em `app/ponto/portas/he.py:441` e `app/ponto/portas/he.py:461`. Pouso em `app/docs/RELATO-ARQUIVO.md:42596`. |
+| O274 | D | Fila 2, aguarda smoke de clique em `app/docs/BACKLOG.md:1743`. O formulário conserva o alvo em `app/templates/chamados/partials/modal_fio.html:50`. |
+| O275 | D | Interrompida em `app/docs/BACKLOG.md:1744`. O corte de 20/11 exige aval próprio após F5, CADEIA e FERIADO em `app/docs/CORTES.md:276`. |
+| O276 | B | Dona R1-H-PORTAO-DE-26H, identificada como a entrega sob outro nome em `app/docs/RELATO-ARQUIVO.md:46507`. Teto do dia em `app/ponto/turnos.py:1440`. |
+| O277 | D | O lado SDF aguarda o pouso da O275 em `app/docs/BACKLOG.md:1746`. |
+| O278 | A | `587a55d57` no anexo. Leitura da coluna de estado em `bin/hook_stop_fila1.py:156`. Pouso em `app/docs/RELATO-ARQUIVO.md:42572`. |
+| O279 | D | Parada na decisão sobre o religamento em `app/docs/BACKLOG.md:1748` e `app/docs/GRADE-MESTRA.md:405`. |
+| O280 | D | `2d8bfd1f8` no anexo e `app/ponto/calculador/periodo.py:334` comprovam o módulo. A troca prevista em `app/docs/BACKLOG.md:1749` segue parada no aval e no portão em `app/docs/GRADE-MESTRA.md:1850`. |
+| O281 | D | Bloco A registrado como leitura antiga em `app/docs/GRADE-MESTRA.md:235`. A O280 recebeu o bloco B em `app/docs/BACKLOG.md:1751`. |
+| O282 | D | Abertura registrada, construção depende da medição do item A3 da O281 em `app/docs/BACKLOG.md:1752`. |
+| O283 | D | Selo das duas cascas depende da O274 e dos hosts corrigidos em `app/docs/BACKLOG.md:1753` e `app/docs/GRADE-MESTRA.md:406`. |
+| O284 | A | `8c545a89f` no anexo. O job devolve pedido em curso em `app/relatorios/lote_espelho.py:98`. A parte B ficou com a O280 em `app/docs/BACKLOG.md:1754`. |
+| O285 | D | Pendente em `app/docs/BACKLOG.md:1755`. O script ainda usa `--recalcular` em `bin/simular_folha.sh:73`. |
+| O286 | A | `ba2892190` no anexo. `sombra_db` configurado em `app/config/settings/sombra.py:47`. Pouso em `app/docs/RELATO-ARQUIVO.md:1551`. |
+| O287 | B | Dona O280, MOTOR-V3-UM-PERIODO, identificada em `app/docs/BACKLOG.md:1757`. |
+| O288 | A | `bb3e47f20` no anexo. Comparação da rubrica composta em `app/relatorios/cartao_pela_celula.py:264`. Fecho em `app/docs/BACKLOG.md:1758`. |
+| O289 | A | `691f1a35d` no anexo. Motivo de falha de medição em `app/folha/porta_export.py:85`. Fecho em `app/docs/BACKLOG.md:1759`. |
+| O290 | A | `53872a001` no anexo. Agregação das chaves `_nao_medido` em `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:262`. Entrega em `app/docs/BACKLOG.md:1760`. |
+| O291 | B | Dona O292, que entregou a correção documental no seu marco em `app/docs/RELATO-ARQUIVO.md:1445` e `app/docs/RELATO-ARQUIVO.md:1455`. |
+| O292 | A | `2613da74a` no anexo. Falhas da empresa e da competência separadas em `app/folha/porta_export.py:798`. Fecho em `app/docs/BACKLOG.md:1762`. |
+| O293 | D | Aberta em `app/docs/BACKLOG.md:1763`. O snapshot ainda grava a soma em `app/folha/porta_export.py:817`. |
+| O294 | D | Aguarda leitura da trilha e definição sobre Pauta DP em `app/docs/BACKLOG.md:1764` e `app/docs/GRADE-MESTRA.md:409`. |
+| O295 | A | `579d40d36` no anexo. Predicado de caixa para texto gerado em `bin/nome_no_texto.py:86`. Fecho em `app/docs/BACKLOG.md:1765`. |
+| O296 | D | Aval específico pendente para o sítio protegido em `app/docs/BACKLOG.md:1766` e `app/docs/RELATO.md:5298`. |
+| O297 | D | Vigia registrado em `app/docs/BACKLOG.md:1767`. O pouso do complemento cobre Stop e commit em `app/docs/RELATO-ARQUIVO.md:50628`. |
+| O298 | D | Guarda geral registrada, com correções parciais, em `app/docs/BACKLOG.md:1768` e `app/docs/GRADE-MESTRA.md:412`. |
+
+## 07/12 12:01 · sessao 479214b494f1 · - · - · origem=Ronald (tmux)
+
+| ID | Classe | Prova |
+|---|---|---|
+| O95 | A | `27c2dd85a` + resgate após o pareamento em `app/ponto/turnos.py:1091` e `app/ponto/turnos.py:1508`. O DIFF posterior identifica a função como resgate da O95 em `app/docs/RELATO-ARQUIVO.md:45643`. |
+| O96 | D | Cadastro do limite ficou fora da meta. O motor ainda declara o limite em constantes. `app/docs/BACKLOG.md:1555`, `app/ponto/motor_calculo_v2.py:826`. |
+| O97 | E | Os casos funcionais estão na cópia. Pouso citando o ID [nao verificado]. `app/colaboradores/tests/test_gate_disputa_isento.py:110`, `app/docs/BACKLOG.md:1421`. |
+| O98 | D | Glossário parcial, esperando vaga. A fatia futura de entrada de desenvolvedores está vinculada ao disparo manual do ESMERIL-V2. `app/docs/BACKLOG.md:1327`, `app/docs/BACKLOG.md:1917`, `app/docs/CORTES.md:441`. |
+| O99 | B | PRIORIDADE-ESPELHO-VERDADE-E-TRES-CORTES, item 5, encerrou a obra com encaminhamento ao CADASTRO. `app/docs/BACKLOG.md:1420`, `app/docs/BACKLOG.md:2814`, `app/docs/RELATO-ARQUIVO.md:45494`. |
+| O101 | E | Trilha estruturada presente. Pouso citando o ID [nao verificado]. `app/colaboradores/views.py:190`, `app/docs/BACKLOG.md:1418`. |
+| O102 | E | Ícone de 10 px presente. Pouso citando o ID [nao verificado]. `app/static/css/hasner-ponto.css:600`, `app/docs/BACKLOG.md:1417`. |
+| O103 | E | Porta por dia presente. Pouso citando o ID [nao verificado]. O105 recebe o TXT residual. `app/ponto/portas/celula.py:836`, `app/docs/BACKLOG.md:1416`. |
+| O104 | E | Emissor retroativo presente. Pouso citando o ID [nao verificado]. `app/ponto/management/commands/emitir_turno_aberto_retroativo.py:52`, `app/docs/RELATO-ARQUIVO.md:31265`. |
+| O105 | D | Parada aguardando decisão sobre substituir o TXT ou investigar `datas_falta`. `app/docs/BACKLOG.md:1414`, `app/folha/export.py:844`. |
+| O106 | E | `ace162dea` registra o fecho por medição. Pouso de implementação [nao verificado]. `app/docs/BACKLOG.md:1413`, `app/docs/RELATO-ARQUIVO.md:31261`. |
+| O107 | A | `6bde56bac` + guarda para ausência de duração e cron da sombra calculado pela medida. `app/config/crons.py:259`, `app/config/crons.py:350`. |
+| O108 | D | DIFF publicado e correção revertida na raia. O pouso conjunto com a O9 foi previsto, com absorção [nao verificado]. `app/docs/BACKLOG.md:1411`, `app/docs/RELATO-ARQUIVO.md:28315`. |
+| O109 | B | O111 assume a pergunta no DIFF refeito, com a dispensa de item próprio registrada. `app/docs/RELATO-ARQUIVO.md:31253`. |
+| O110 | A | `90120fa6b` + `distancia_do_marco`. `app/escala/regua_defesa.py:398`, `app/docs/TICKETS.md:279`. |
+| O111 | A | `0488d42bc` + DIFF lê `dia_da_jornada`. `app/ponto/management/commands/diff_calculador.py:214`, `app/docs/TICKETS.md:275`. |
+| O112 | A | `6bde56bac` + o push chama o script que grava o topo. `bin/push.sh:8`, `bin/pos_push.sh:29`. |
+| O113 | E | Consulta em lote e contagens presentes. Pouso citando o ID [nao verificado]. `app/colaboradores/services/situacional.py:155`, `app/core/management/commands/lavrar_placar_situacional.py:79`, `app/docs/BACKLOG.md:1406`. |
+| O114 | A | `a2e903e16` + geração da célula com `hii2` e `hfi2`. `app/ponto/management/commands/gerar_celulas.py:29`. |
+| O115 | B | S5b-CALCULADOR-ESCREVE entrega as rubricas e o ancoramento. `app/docs/BACKLOG.md:1404`, `app/docs/RELATO-ARQUIVO.md:24247`. |
+| O116 | B | S5b-CALCULADOR-ESCREVE incorpora a composição e a leitura do mapa pela lavratura. `app/docs/RELATO-ARQUIVO.md:24625`, `app/ponto/services/dia_pago.py:109`. |
+| O117 | E | A medição encerrou a necessidade do corte, com a entrega [nao verificado]. `app/docs/TICKETS.md:253`, `app/docs/GRADE-MESTRA.md:70`. |
+| O118 | A | `96beb8035` + sequência do dia construída com todas as pausas. `app/escala/utils.py:1739`. |
+| O119 | A | `801253ed4` + leitura e soma de todas as pausas. `app/ponto/juiz_batida.py:126`, `app/ponto/juiz_batida.py:364`, `app/docs/BACKLOG.md:1394`. |
+
+## 07/12 12:00 · sessao fe473afce803 · - · - · origem=Ronald (tmux)
+
+O299–O327, com O321 ausente do lote. A=9, B=1, C=0, D=18, E=0. Ordem vigente em `app/docs/BACKLOG.md:8`, `:9`, `:1990` e `:1991`.
+
+| ID | classe | prova |
+|---|---|---|
+| O299 | D | Leitor ainda procura marcas na prosa. `bin/gerar_backlog_topo.py:30`, `app/docs/BACKLOG.md:1769` |
+| O300 | D | Alimentação da régua e do feriado registrada para o passo 5 da O280. `app/docs/BACKLOG.md:1770`, `app/ponto/calculador/periodo.py:510` |
+| O301 | D | Guarda AST de unicidade das chaves de `CASOS` registrada. `app/docs/BACKLOG.md:1771`, `app/ponto/tests/test_o280_bateria_da_lei.py:284` |
+| O302 | D | Identificação do contêiner órfão registrada. `app/docs/BACKLOG.md:1772`, `bin/suite.sh:890` |
+| O303 | D | Selo do invariante de `sem_carimbo` pendente. `app/docs/BACKLOG.md:1773`, `app/ponto/calculador/periodo.py:652` |
+| O304 | D | Deduplicação da pontualidade espera reancoragem. `app/docs/BACKLOG.md:1774`, `app/ponto/calculador/alimentacao.py:241` |
+| O305 | D | Correção das referências registrada para o próximo toque em `periodo.py`. `app/docs/BACKLOG.md:1775` |
+| O306 | A | `4ae5d677a` e `app/chamados/juizes.py:600`. Pouso registrado em `app/docs/TICKETS.md:123`, que mantém o smoke pendente. |
+| O307 | A | `5b52ff7f0` e `app/templates/relatorios/_lote_espelho_progresso.html:73`, `:79`. |
+| O308 | D | Tela ainda pendente na linha registrada, distinta da obra de retorno ao contexto. `app/docs/BACKLOG.md:1778`, `:2842`, `app/colaboradores/views_fase.py:93` |
+| O309 | A | `5b52ff7f0` e `app/templates/core/config/aplicacoes.html:48`, `:67`. |
+| O310 | A | `5b52ff7f0` e `app/templates/colaboradores/partials/painel_colaborador.html:26`. A lente também pousou em `3ea519d7f` e está em `app/folha/views_retrato.py:492`. |
+| O311 | D | Restam push nativo e cobrança de disputa. `app/docs/BACKLOG.md:1781` |
+| O312 | D | Resta o caso sintético para o smoke da O214. `app/docs/BACKLOG.md:1782` |
+| O313 | A | `077ffaa49` e `bin/interrompidas_estado.py:85`, com publicação pelo leitor em `bin/gerar_estado.py:237`. `app/docs/TICKETS.md:129` |
+| O314 | D | Medição da eventual cobrança em dobro pendente. `app/docs/BACKLOG.md:1784` |
+| O315 | D | Recorte para a classe P registrado como aberto. `app/docs/BACKLOG.md:1785` |
+| O316 | D | Pousos parciais e item I17 retido até a troca. `app/docs/BACKLOG.md:1786`, `app/docs/RELATO-ARQUIVO.md:362` |
+| O317 | B | O261, BUG-FIO-MORTO-CHAMADO, incorpora a O317 como item 2. `app/docs/BACKLOG.md:188`, `:1796` |
+| O318 | A | `bcc8a8ba9` e `app/chamados/services/declaracao_texto.py:536`, `app/templates/chamados/partials/_card_atendimento.html:222`. |
+| O319 | D | Smoke próprio de gravação registrado à espera das dependências. `app/docs/BACKLOG.md:1802`, `app/docs/RELATO-ARQUIVO.md:44312` |
+| O320 | A | `fade91bd6` e `app/ponto/management/commands/pautas_discordantes.py:56`, `app/ponto/services/pautas_dos_discordantes.py:168`. Limites do pouso em `app/docs/RELATO-ARQUIVO.md:44074`. |
+| O322 | A | `f2375ab00` e `app/ponto/services/cartorio.py:1944`, `:1996`, `app/escala/services/cadastro_realidade.py:643`. |
+| O323 | A | `e876a6e27` e `app/core/views_config.py:255`, `:300`, `app/templates/core/config/sindicato_form.html:98`. Pouso registrado em `app/docs/TICKETS.md:120` e `app/docs/RELATO-ARQUIVO.md:535`. |
+| O324 | D | Placar ainda trata `erro_parse` como falha. `app/docs/BACKLOG.md:1843`, `eval/juiz.py:276`, `:331` |
+| O325 | D | ESTRUTURA nomeada na fila histórica, sem posição vigente. `app/docs/BACKLOG.md:1844`, `:9`, `app/ponto/services/fechamento.py:2006` |
+| O326 | D | Carimbo de nascimento registrado como pendente. `app/docs/BACKLOG.md:1845`, `app/chamados/models.py:2923` |
+| O327 | D | Trava de ancoramento registrada. Fechamento de novembro cobre a fatia O327-C11-93. `app/docs/BACKLOG.md:1846`, `:1847` |
 
 ## 07/12 11:51 · sessao 4aa2a186352b · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -130,2001 +591,4 @@ Entreguei as duas correções de texto no [r.md](/home/ronald/wt-codex-cadeia-do
 
 O mutante `p4_c2` põe `verde=False` na célula e mantém o R6 em 19/20, o que deve fazer falhar o selo que compara a frase do R6 com a do juiz. Os resultados históricos de `p4_c2` e `p4_c3` vieram do brief [nao verificado]. [Descrição do mutante](/home/ronald/wt-codex-cadeia-do-contrato-20-103248/app/r.md:5) [nao verificado]
 
-## 07/12 11:10 · sessao 0186927ed6f9 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · leitura · origem=Code
-
-RESUMO: vermelho | bloqueia 8 | proximo: restaurar a lavra no ato e rodar os grupos isolados | onde: app/ponto/services/cartorio.py:2370
-
-Das 146 entradas, **126 são OBRA**, **1 reproduz a falha na base `e0455b932`** e **19 ficam [nao verificado]**. O número de bloqueios conta as oito causas atribuídas ao diff. Comparei as duas árvores locais e executei as verificações sem banco em memória. A reprodução no `main` e os resultados de uma nova suíte Django ficam [nao verificado]. `app/ponto/services/cartorio.py:2370`, `app/ponto/tests/test_cadastro_futuro_c5e.py:599`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254`
-
-| Causa | Classe | n | Testes (módulo.Classe) | Arquivo:linha | [nao verificado]
-|---|---|---:|---|---|
-| **1. Quarta leitura de relógio em `julgar_celula`.** O censo inteiro passa a acusar o cartório, inclusive enquanto testa mutantes de outros arquivos. | OBRA | 59 | `ponto.tests.test_cadastro_futuro_c5e.CatracaDoRelogioNoInteriorTest` | Diff `app/ponto/services/cartorio.py:2371`. Teste `app/ponto/tests/test_cadastro_futuro_c5e.py:380`, `:601`, `:630`, `:634`, `:644`, `:697`. |
-| **2. A função do leitor recompilada por AST perdeu uma dependência.** O corpo novo chama `estado_da_lampada`, que só é importado no topo do módulo. | OBRA | 6 | `chamados.tests.test_e3_r3_c7_sem_banco.F1FixturesConhecidas` (3) e `.F2FixturesConhecidas` (3) | Diff `app/escala/services/leitor_celula.py:13`, `:121`. Teste `app/chamados/tests/test_e3_r3_c7_sem_banco.py:96`, `:117`, `:138`, `:158`, `:171`. O extrator executa só o nó da função em `app/chamados/tests/e4_apoio.py:7`. |
-| **3. A lavra síncrona virou `on_commit` com retorno `None`.** A guarda dispara se houver **qualquer** colaborador registrado na transação e faltar a trava da empresa do alvo. As etapas seguintes leem a célula sem a lavra esperada. Na migração, a fixture perde a prova do plantio, o comando mede `descarimbaria=1` e faz rollback. O teste de colisão para antes, na falta das duas perguntas que o julgamento deveria abrir. | OBRA | 48 | **Migração e reversão (26)** — `chamados.tests.test_e1_c2_reversao_por_grupo.ReversaoPorGrupoTest` (4), `chamados.tests.test_e1_v13d_exportada_fora.MigrarExportadaForaTest` (2) e `.Codexv18MigrarTest` (1), `chamados.tests.test_e1_v15f.ConversaForaDoMigrarTest` (1), `.MatrizApplyTest` (2) e `.OrdemDeTravaMigrarTest` (6, incluindo 3 erros), `chamados.tests.test_e1_v15g.ReverterEspelhoDaIdaTest` (4), `chamados.tests.test_migrar_data_evento_dia_do_turno.CasoVelhoMaterializadaTest` (2) e `.CommandTest` (4, incluindo a colisão).<br>**Demais caminhos (22)** — `chamados.tests.test_limbo_nao_fecha_com_filho_no_defeito.LimboNaoFechaComFilhoNoDefeitoTest` (3), `chamados.tests.test_o44_tranca_nao_barra_o_toque.O44PisoDaEmissaoTest` (1), `ponto.tests.test_x1_folga_sem_adesao.FolgaSemAdesaoTest` (3), `ponto.tests.test_furo_cobranca_morta_reabre.CobrancaMortaReabre` (3), `ponto.tests.test_furo_parcial_sem_cobranca.CasoB_ChamadoDoDiaEspelhoDaCelula` (2), `ponto.tests.test_cxr_tela_le_o_motor.C11SemMotorTest` (3), `ponto.tests.test_vigia_de_hora.EdnaNoLimboTest` (3), `ponto.tests.test_dst_l2_jz1_rejeita_justificativa.FechoPormRejeitaTest` (1), `ponto.tests.test_dst_l2_jz1_c3_lote_portao.FechoPormOcorrenciaTest` (1), `ponto.tests.test_e4b_c12_conversa.ConversaEmCobrancaTest` (2). | Diff `app/ponto/services/cartorio.py:2370`, `:2376`, `:2381`. Migração: fixture comum em `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:55`, `:80`, `:192`, com trava em `app/chamados/models.py:3379` e rollback em `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:271`. Chamado terminal: `app/chamados/signals.py:118`, `:230` e `app/chamados/services/disputa_emissao.py:2056`. Asserções: `app/chamados/tests/test_limbo_nao_fecha_com_filho_no_defeito.py:81`; `app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:645`; `app/ponto/tests/test_x1_folga_sem_adesao.py:71`, `:332`; `app/ponto/tests/test_furo_cobranca_morta_reabre.py:54`, `:65`, `:94`; `app/ponto/tests/test_furo_parcial_sem_cobranca.py:117`, `:152`; `app/ponto/tests/test_cxr_tela_le_o_motor.py:362`, `:377`, `:388`; `app/ponto/tests/test_vigia_de_hora.py:191`, `:199`, `:205`, `:213`; `app/ponto/tests/test_dst_l2_jz1_rejeita_justificativa.py:142`, `:160`; `app/ponto/tests/test_dst_l2_jz1_c3_lote_portao.py:231`, com trava em `app/ponto/services/justificativa.py:129`, `:141`; `app/ponto/tests/test_e4b_c12_conversa.py:96`, `:182`, `:208`, com trava e chamada da lavra em `app/ponto/portas/celula.py:703`, `:756`, `:534`. |
-| **4. C6 passou a exigir o alinhamento do turno inteiro para conferir a luz de uma ponta nominal.** Uma ata com apenas `hf` e sua lâmpada perde uma resposta antes conclusiva. Com essa entrada, o corpo antigo retorna `True` e o novo retorna `None`. O C6 então mantém a pergunta viva e pode recusar o carimbo antes da guarda `par_ato_coluna`. | OBRA | 7 | `chamados.tests.test_e4c_f5_a1c_passagem_da_ausencia.PassagemDaAusenciaTest` (3), `chamados.tests.test_e4c_f5_guarda_par_s143.GuardaParS143Test` (2), `chamados.tests.test_e4c_f5_volta3_ausencia.AusenciaVolta3Test` (1), `chamados.tests.test_e4c_f5_c4_red.HorizonteDoCarimboTest` (1) | Diff `app/chamados/juizes.py:1533`, `:1536`, `:1625`. Recusa `app/ponto/management/commands/gerar_celulas.py:46`, `app/ponto/juiz_batida.py:253`, `app/chamados/models.py:3739`. Testes `app/chamados/tests/test_e4c_f5_a1c_passagem_da_ausencia.py:52`, `:150`, `:289`, `:464`; `app/chamados/tests/test_e4c_f5_guarda_par_s143.py:32`, `:49`; `app/chamados/tests/test_e4c_f5_volta3_ausencia.py:230`; `app/chamados/tests/test_e4c_f5_c4_red.py:285`, `:324`, `:335`. |
-| **5. O adaptador escondeu os dois produtores de insumo na chamada ao supra-juiz.** A chamada passou a receber `dia_julgado` e `**cadastro` já prontos. As catracas exigem `com_insumo_dia_sem_trabalho(...)` e `**_cadastro(...)` no ponto da chamada. | OBRA | 2 | `ponto.tests.test_fnd_pergunta_a_juiza.ChamadoresPassamPeloCarregadorTest`, `ponto.tests.test_f1c4_3_supra_pergunta_ao_juiz.CatracaProdutoresDoDictTest` | Diff `app/ponto/services/cartorio.py:1322`, `:1323`, `:1437`, `:1672`. Testes `app/ponto/tests/test_fnd_pergunta_a_juiza.py:167`, `app/ponto/tests/test_f1c4_3_supra_pergunta_ao_juiz.py:227`. |
-| **6. O `try/finally` do ato ficou dentro de `ExitStack`.** O dreno continua no corpo, mas o selo o procura no topo e o mutante textual perdeu a âncora. | OBRA | 2 | `ponto.tests.test_out_do_lote.EstruturaTest` — `test_toda_chave_do_ato_sai_no_finally`, `test_MORDE_finally_sem_o_dreno` | Diff `app/ponto/services/cartorio.py:1061`, `:1220`. Teste `app/ponto/tests/test_out_do_lote.py:178`, `:204`, `:259`, `:261`. |
-| **7. `out` passou a escapar pelas duas formas que o censo acusa.** O retorno direto expõe o dicionário e `_kw.update(...)` torna `_kw` um uso fora dos repasses aceitos. O censo em memória apontou as mesmas linhas do anexo. | OBRA | 1 | `ponto.tests.test_out_do_lote.EstruturaTest` — `test_chaves_do_ato_sao_exatamente_as_medidas` | Diff `app/ponto/services/cartorio.py:1072`, `:1073`, `:1075`. Teste `app/ponto/tests/test_out_do_lote.py:78`, `:98`, `:199`. |
-| **8. A publicação da precedência saiu da borda K6.** O teste substitui `julgar_colab` pelo produtor de uma linha de saída. A precedência passou para dentro dele e a borda chamou `write` sem a publicar. | OBRA | 1 | `ponto.tests.test_a_tela_v18_protestos_gravado.PrecedenciaNaoDependeDoWriteTest` | Diff `app/ponto/services/cartorio.py:1212`, `:1218`, `:2399`, `:2407`. Teste `app/ponto/tests/test_a_tela_v18_protestos_gravado.py:348`, `:362`, `:369`. |
-| **O registro da Fatia 2 está ausente do `RELATO.md` lido pelo teste.** Reproduzi a primeira asserção em ambas as cópias com a mesma falta de `url_autorizar_marcados`. O método e o `RELATO.md` são iguais entre as duas árvores. | BASE em `e0455b932` · `main` [nao verificado] | 1 | `ponto.tests.test_tela_gestao_he_fatia2_lote_limite.Fatia2RegistroTest` | `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:60`, `:254`, `:257`. O histórico local registra essa falha na base em `app/docs/RELATO.md:664`. |
-| **O vigia e o julgamento direto deixam o noturno sem perguntas vencidas.** Um caso registra três candidatas e zero julgadas. Falta confirmar qual guarda interrompeu a lavra nesses sete casos. | [nao verificado] | 7 | `chamados.tests.test_pergunta_do_dia_em_curso.TetoPorInstanteParaToda_a_Data` | `app/chamados/tests/test_pergunta_do_dia_em_curso.py:342`, `:346`, `:358`, `:386`, `:392`, `:400`, `:435`; `app/ponto/services/vigia_de_hora.py:183`; possíveis pontos do diff em `app/ponto/services/cartorio.py:1596`, `:1670`, `:2370`. |
-| **A declaração falha antes de testar a guarda do reparo.** Cinco entradas retornam `indeterminado` e a noturna retorna `nao_casa`. Falta identificar a primeira divergência da ata ou do casamento. | [nao verificado] | 6 | `chamados.tests.test_o330_plantio_nao_abre_turno.ReparoNaoAbreTurnoTest` | `app/chamados/tests/test_o330_plantio_nao_abre_turno.py:111`, `:112`, `:150`, `:173`, `:188`, `:205`, `:227`, `:240`; `app/chamados/services/declaracao_texto.py:101`, `:127`, `:347`, `:354`. |
-| **O passe retroativo emite onde a fixture esperava que a lavra absolvesse.** O dry e o apply consultam a mesma absolvição. Falta a ata efetiva para distinguir lavra ausente de veredito alterado pelo sem-par. | [nao verificado] | 2 | `ponto.tests.test_passe_turno_aberto_retroativo.PasseTurnoAbertoRetroativoTest` | `app/ponto/tests/test_passe_turno_aberto_retroativo.py:57`, `:118`, `:153`; `app/ponto/management/commands/emitir_turno_aberto_retroativo.py:134`, `:174`; diff candidato `app/chamados/juizes.py:568`. |
-| **A célula do controle ficou sem `status_dia=folga_trabalhada`.** A asserção falha antes da troca. | [nao verificado] | 1 | `ponto.tests.test_o10b_editar_dia_troca.Golden` | `app/ponto/tests/test_o10b_editar_dia_troca.py:119`, `:175`; `app/ponto/status_dia.py:157`. |
-| **O retrato conserva `espelho_furo` depois do nascimento do chamado.** O fio mudou para Admin. Falta confirmar por que a relavra esperada ficou ausente. | [nao verificado] | 1 | `folha.tests.test_haiku_fora_da_folha.GoldenDonoDoBloqueadoTest` | `app/folha/tests/test_haiku_fora_da_folha.py:606`, `:619`; `app/chamados/signals.py:230`. |
-| **A célula ficou sem `nunca_bateu` com apenas uma batida retratada.** A falha ocorre na leitura do veredito gravado, antes da asserção do rótulo. | [nao verificado] | 1 | `folha.tests.test_retrato_por_que_por_dia.RotuloDizSoOQueOProdutorGaranteTest` | `app/folha/tests/test_retrato_por_que_por_dia.py:1694`, `:1699`; diff no caminho de lavra `app/ponto/services/cartorio.py:1437`, `:1463`. |
-| **O vigia publica `porta_acao` para o caso esperado sem porta.** A pergunta continuou viva. Falta identificar qual leitura publicou a ação. | [nao verificado] | 1 | `chamados.tests.test_o261e_f2_ramo_e_i20.FechoSemCredorRamoEI20Test` | `app/chamados/tests/test_o261e_f2_ramo_e_i20.py:185`, `:193`, `:206`. |
-| **Total** | | **146** | | |
-
-### Catraca e exceções
-
-- **A catraca morde um arquivo alterado, `app/ponto/services/cartorio.py`.** A linha nova é `agora = agora or _tz.localtime(_tz.now())`, em **`:2371`**. O que conta ali é `_tz.now()`. A chamada de `localtime` recebe um instante. `localdate()` já existia na base. O censo em memória encontrou `localdate` e dois `now` na base, e `localdate` e três `now` na obra. A classe teve 59 falhas na obra e zero na base. Os mutantes de `vinculo.py` e `pos_vinculo.py` produziram a acusação esperada mais o excesso do cartório. `app/ponto/tests/test_cadastro_futuro_c5e.py:380`, `:569`, `:582`, `:620`, `:689`; `app/ponto/services/cartorio.py:2352`, `:2371`, `:2390`, `:2399`.
-- **`test_e1_v15f`, 3 erros.** `ValueError: not enough values to unpack (expected 1, got 0)` ao desempacotar `Path(self.dir).glob('reversao_*.json')`. O teste chegou ao `glob` porque a ida reportou contagens da simulação. A guarda do comando fez rollback e o ramo que escreve o JSON ficou fora da execução. O gatilho mostrado nas falhas da mesma fixture é `descarimbaria=1`, com `delta=0` e `erros=0`. `app/chamados/tests/test_e1_v15f.py:221`, `:222`, `:249`, `:250`, `:262`, `:263`; `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:250`, `:263`, `:271`, `:278`.
-- **`test_e3_r3_c7_sem_banco`, 6 erros.** `NameError: name 'estado_da_lampada' is not defined`. `_celulas_da_ata` recebe um namespace com dois dublês, e `funcao(...)` compila só o corpo selecionado. O import de módulo fica de fora. Reproduzido seis vezes na obra e zero na base. `app/chamados/tests/test_e3_r3_c7_sem_banco.py:96`, `:97`; `app/chamados/tests/e4_apoio.py:7`, `:18`; `app/escala/services/leitor_celula.py:13`, `:121`.
-- **`test_limbo_nao_fecha_com_filho_no_defeito`, 3 erros.** `chamados.models.PerguntaDisputa.DoesNotExist` no `.get()` da pergunta `orfao_14h`. O filho nasce `resolvido`, o receiver S143 registra a trava antes do receiver do cartório, e a lavra que abriria a pergunta fica para o commit. A fixture consulta a pergunta antes de chamar o detector que os três testes pretendem avaliar. `app/chamados/tests/test_limbo_nao_fecha_com_filho_no_defeito.py:72`, `:81`, `:90`, `:97`, `:106`, `:116`; `app/chamados/signals.py:118`, `:230`; `app/chamados/services/disputa_emissao.py:2056`; `app/ponto/services/cartorio.py:1145`, `:2370`.
-
-### Cura na origem
-
-1. **Relógio.** Resolva `agora` uma vez na entrada de `julgar_celula` e derive `hoje` desse instante. Use o mesmo valor no teto, na lavra e no callback, inclusive quando o chamador injeta o instante. `app/ponto/services/cartorio.py:2352`, `:2371`, `:2390`, `:2399`.
-2. **Leitor da ata.** Importe `estado_da_lampada` dentro de `_celulas_da_ata`, onde o corpo isolado também resolve a dependência. Preserve o triestado e a leitura legada no helper único. `app/escala/services/leitor_celula.py:116`, `:121`; `app/ponto/marcos.py:20`; `app/chamados/tests/e4_apoio.py:7`.
-3. **Ordem das travas.** Adquira Empresa → Colaborador na borda dos atos que precisam da lavra síncrona. Relia a célula sob essa ordem e publique ata, perguntas e fechos antes das leituras que dependem deles. Quando um consumidor puder trabalhar depois, adie a unidade inteira com o evento pendente até concluir a lavra. `app/folha/export.py:599`; `app/ponto/services/cartorio.py:1049`, `:2370`; `app/ponto/portas/celula.py:703`, `:755`; `app/chamados/reconciliador.py:1613`.
-4. **Luz nominal no C6.** Leia a ocorrência da ponta cobrada com a prova que a ata realmente contém. Preserve a resposta conclusiva para uma ponta nominal única e comprovada, e use a posição para resolver repetições quando a ata as distingue. Preserve `None` na ambiguidade e a leitura própria de `batida_sem_par`. `app/chamados/juizes.py:1032`, `:1053`, `:1533`; `app/ponto/juiz_batida.py:253`.
-5. **Insumos do supra-juiz.** Faça o adaptador receber os dados da célula e do dia. No único ponto de chamada, construa `com_insumo_dia_sem_trabalho(...)` e expanda `**_cadastro(data)` diretamente, usando o carregador já cacheado. `app/ponto/services/cartorio.py:1264`, `:1322`, `:1437`, `:1672`.
-6. **Dreno do ato.** Reponha o `try/finally` no topo de `julgar_colab` e organize o contexto transacional de modo que o dreno e a restauração do estado rodem antes da liberação da transação, inclusive nas saídas antecipadas. `app/ponto/services/cartorio.py:1061`, `:1220`; `app/ponto/tests/test_out_do_lote.py:173`, `:258`.
-7. **Passagem de `out`.** Passe `out` explicitamente aos corpos que o recebem. Monte os argumentos de trava sem mutar um dicionário que carrega `out` e preserve o contrato de retorno quando a releitura encontrar zero células. `app/ponto/services/cartorio.py:1069`, `:1073`, `:1075`, `:1179`; `app/ponto/tests/test_out_do_lote.py:78`.
-8. **Precedência antes do log.** Faça a borda de `julgar_celula` possuir a sequência julgamento → precedência → `write`. Use a célula relida sob a trava, respeite a guarda de competência entregue e solte o buffer após a publicação. `app/ponto/services/cartorio.py:1212`, `:2393`, `:2407`; `app/ponto/tests/test_a_tela_v18_protestos_gravado.py:344`.
-
-### Prova de base para o pouso [nao verificado]
-
-- **Fatia 2.** No `main` exato do pouso, rode `bin/suite.sh --dir <main> --only "ponto.tests.test_tela_gestao_he_fatia2_lote_limite.Fatia2RegistroTest" --parallel 1`. Compare a primeira asserção e o nome ausente com os da candidata. A igualdade em `e0455b932` está demonstrada para a primeira asserção. A igualdade no `main` atual fica [nao verificado]. `bin/suite.sh:226`; `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254`, `:257`.
-- **Alarme.** Está fora das 146 entradas do recorte. Para aplicar a exceção, rode `bin/tests/test_alarme_vigia_a_sessao.sh` isolado no `main` com o mesmo invólucro de host da candidata. O código consulta `crontab -l`, e o relato local registra um vermelho anterior com `/run` isolado pelo `bwrap`. O resultado desse par de execuções fica [nao verificado]. `bin/tests/test_alarme_vigia_a_sessao.sh:30`, `:34`; `bin/suite_impacto_host.sh:47`; `app/docs/RELATO.md:271`, `:272`.
-
-## 07/12 11:03 · sessao 01406ba22abb · PAR-PELO-TURNO · construtor · origem=Code
-
-Recompus a obra na cópia e registrei os conflitos, as causas dos 10 resultados e os mutantes em [r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:1).
-
-No ensaio geométrico do col297, as duas batidas da madrugada ficaram no turno de **21/09**, fora da competência encerrada em 20/09. No caso do card, o par **12:50 → 21:20** já estava fechado antes de O68b. [Caso do PDF](/home/ronald/wt-codex-par-pelo-turno-104635/app/relatorios/tests/test_pdf_sem_regra_propria.py:127) · [Caso do card](/home/ronald/wt-codex-par-pelo-turno-104635/app/api/tests/test_espelho_app_fonte_e_geometria.py:292)
-
-As verificações locais sem banco passaram. A suíte Django completa, os RED com banco e a certificação por Code e opus seguem **[nao verificado]**. [Registro das verificações](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:37) [nao verificado]
-
-## 07/12 11:02 · sessao db3cd3937a4a · ACORDA-FATIA2-0612 · construtor · origem=Code
-
-**Cura c8 implementada na cópia.** `PROXIMO.md` e lançadores voltaram a contar como escrita posterior nas duas listas de rc, com a folga de 5 s. A trava nomeada continua valendo com mtime recuado. [Juiz](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/rc_sem_colher.py:250) [Selo](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/tests/test_colher_rc.sh:535)
-
-Os quatro selos deram **rc 0**: `test_colher_rc.sh`, `test_rc_sem_colher.sh`, `test_acorda.sh` e `test_disjuntor.sh`. O último foi confirmado em espelho isolado com `python3 -B`. A primeira execução no espelho gerou bytecode na cópia. Removi o arquivo e a varredura após a reexecução encontrou zero `.pyc`. O `r.md` registra **vermelho** pela regra de descarte do brief. [Placar e incidente](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/r.md:44)
-
-Sete casos falharam na base c7 pelo motivo esperado. Os mutantes excluíram `PROXIMO.md` do mtime comum, retiraram o marco terminal das listas de rc, combinaram esses dois cortes, excluíram lançadores `.sh` ou desligaram a trava nomeada. Todos falharam pelas asserções registradas. A certificação cabe ao Code e ao opus. [RED e mutantes](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/r.md:24)
-
-No armado posterior vencido, a espera ainda acorda por `OBRA PARADA`. O `vercodex` instalado ficou [nao verificado]. O commit ficou pendente pela proibição explícita do brief, com o corpo `LEI-AKITA` preparado. [Leitores](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/r.md:38) [Corpo do commit](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/r.md:55) [nao verificado]
-
-## 07/12 11:02 · sessao cdf1c141d97f · ORACULO-E6-43-DEFEITOS · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: rodar a sonda corrigida em leitura na comp 2026-11 | onde: agregado_c4.txt:4
-
-A c4 registrou **1.300 ocorrências**, 855 na empresa 2, 401 na 3 e 44 na 4. O agregado registra zero erros globais e zero empresas com falha na carga inicial do universo. A c4 soma ocorrências, inclusive duas no mesmo dia quando A e B falham. A distribuição por exceção, linha e causa em produção continua **[nao verificado]**. `agregado_c4.txt:1–4`, `sonda_c4.py:51–62`, `sonda_c4.py:386–406`, `sonda_c4.py:448–467`.
-
-### Caminhos da c4
-
-| Caminho | O que o código permite afirmar |
-|---|---|
-| Instrumentação | `registrar` conserva só a empresa no agregado. A saída opcional inclui identificador individual e procura a origem apenas nos quadros da sonda. As chamadas com `Insumo(...)` construído diretamente chegam sem traceback. Ao terminar, `emitir` imprime o total e retorna normalmente mesmo com erros. `sonda_c4.py:37–62`, `sonda_c4.py:368`, `sonda_c4.py:528`, `sonda_c4.py:448–467`, `sonda_c4.py:571–574`. |
-| Inicialização e insumos | `Insumo` pode sair da guarda da geometria, do import vedado ou da validação do TSV. A leitura também pode propagar `OSError`, `UnicodeDecodeError` ou `csv.Error`. O exemplo sintético tem zero linhas `0025`. A cópia contém os dois imports locais e os três usos do limiar esperados pela c4. `sonda_c4.py:66–108`, `sonda_c4.py:548–574`, `formato_sintetico.tsv:2–4`, `app/ponto/turnos.py:1447–1450`, `app/ponto/turnos.py:1708–1712`. |
-| Carga e leitura | As capturas de universo, pareamento, marcos, régua, gravado e colaborador aceitam qualquer `Exception`. Exemplos concretos são `Empresa.DoesNotExist` na busca da empresa, `KeyError` se um ID carregado no universo faltar em `in_bulk`, e `ValueError` no parse de hora incompatível com o DNA. A guarda de `TypeError` de `regua_para` exige `date`, tipo que a c4 já passa. A guarda de chaves de `turnos_do_colab` também existe, mas a c4 chama o leitor sem esse argumento. `sonda_c4.py:339–381`, `sonda_c4.py:415–420`, `sonda_c4.py:484–493`, `sonda_c4.py:535–540`, `app/escala/utils.py:19–24`, `app/escala/utils.py:103–107`, `app/core/regua_cct.py:317–320`, `app/ponto/turnos.py:1862–1877`. |
-| Cadastro, batida e referência | A c4 registra como erro fase indeterminada, marcos ausentes, pausa incompleta, inválida ou sobreposta, duração sem modelo ou maior que o trecho, turno sem par ou invertido, pausa sem correspondência ou ambígua, regime/CCT/ciclo sem resolução e casamento ambíguo por nome. Dia sem célula e colaborador sem vínculo no recorte precisam de contadores próprios. Dia sem lavratura também é ausência de referência. `sonda_c4.py:138–193`, `sonda_c4.py:197–235`, `sonda_c4.py:262`, `sonda_c4.py:285–291`, `sonda_c4.py:368`, `sonda_c4.py:528`, `app/docs/LEIS.md:122`, `app/escala/alimentacao.py:240–259`, `app/ponto/services/dia_pago.py:947–959`. |
-| Defeitos de cálculo ou cobertura | O casamento guloso pode recusar dois pares que, avaliados juntos, têm uma atribuição única. O leitor genérico de duração pode retornar a extensão dos campos horários do modelo mesmo quando o modo efetivo é duração. A c4 usa a falta de pausa de **B** para colocar um **A** exato na faixa. Também soma B só onde havia célula, podendo comparar uma previsão parcial com um gabarito mensal. `sonda_c4.py:185–193`, `sonda_c4.py:217–238`, `sonda_c4.py:408–423`, `sonda_c4.py:435–436`, `app/ponto/juiz_batida.py:129–152`, `app/escala/models.py:326–345`, `app/escala/models.py:1080–1107`. |
-
-A sonda abaixo usa o vínculo vigente para a previsão quando falta célula, registra essa ausência e só compara B se todos os dias considerados tiverem resultado. A população inclui também quem tem apenas `DiaPago` e quem aparece na margem de batidas com turno atribuído à competência. `dias_dif_b=NA` fica explícito porque o TSV fornece uma referência por colaborador e rubrica, sem data. A guarda da c4 para CCT de 60 minutos sem parâmetro para o ciclo vira uma pendência de cobertura. `app/escala/alimentacao.py:240–259`, `app/escala/models.py:1080–1107`, `app/ponto/turnos.py:1846–1877`, `app/ponto/turnos.py:3207–3213`, `formato_sintetico.tsv:1`, `sonda_c4.py:289–291`, `app/core/models.py:45–48`.
-
-Em memória, conferi a compilação da geometria transformada e 13 casos sintéticos dos trechos de pausa e janela. A execução integrada, os novos totais e a identidade Git da cópia disponibilizada estão **[nao verificado]**. `app/ponto/turnos.py:1447–1450`, `app/ponto/turnos.py:1708–1712`, `app/docs/LEIS.md:80`, `app/docs/LEIS.md:117`.
-
-```python
-import ast
-import builtins
-import csv
-import inspect
-import io
-import logging
-import re
-import unicodedata
-from collections import Counter, defaultdict
-from contextlib import redirect_stderr, redirect_stdout
-from datetime import date, datetime, time, timedelta
-from decimal import Decimal
-from hashlib import sha256
-from pathlib import Path
-from unittest.mock import patch
-
-
-ANO, MES = 2026, 11
-INI, FIM = date(2026, 10, 21), date(2026, 11, 20)
-DIAS = tuple(INI + timedelta(days=i) for i in range((FIM - INI).days + 1))
-EMPRESAS_TSV = {"ja": 2, "jsp": 3, "g3": 4}
-EMPRESAS = tuple(EMPRESAS_TSV.values())
-GAB = "logs/INVENTARIO-PELA-REGRA/gabarito_c1/gabarito_hash.tsv"
-COLUNAS = ("empresa", "cod_colab", "nome_sha256", "cod_rubrica", "referencia")
-ZERO = Decimal(0)
-PREC_DIA = Decimal("0.000001")
-MIN_DIA = 1440
-MOTOR_MODULO = "ponto.motor_calculo_v2"
-ERROS = Counter()
-IMPORT_ORIGINAL = builtins.__import__
-
-CAMPOS = (
-    "colabs", "dif_a", "dias_dif_a", "dif_b", "dias_dif_b",
-    "dias_comparados_a", "colabs_comparados_b", "colabs_b_sem_calculo",
-    "sem_horario_cadastrado", "dias_sem_horario_a", "dias_sem_horario_b",
-    "dif_a_sem_horario_fora", "dif_a_sem_horario_faixa",
-    "dif_b_sem_horario_fora", "dif_b_sem_horario_faixa",
-    "dias_sem_celula", "dias_sem_vinculo", "colabs_sem_escala",
-    "dias_fase_indeterminada", "dias_sem_marcos_previstos",
-    "dias_dna_invalido", "dias_modo_pausa_ausente", "dias_pausa_sem_modelo",
-    "dias_pausa_incompleta", "dias_pausa_fora_jornada", "dias_pausa_sobreposta",
-    "dias_pausa_ambigua", "dias_pausa_fora_envelope", "dias_duracao_excede_trecho",
-    "dias_batida_sem_par", "dias_bordas_invertidas",
-    "dias_sem_regime", "dias_cct_sem_aplicacao", "dias_cct_ambigua",
-    "dias_sem_ciclo", "dias_hora_cct_sem_parametro", "dias_sem_lavratura",
-    "sem_gabarito", "gabarito_ambiguo", "nome_sem_chave_gabarito",
-    "colabs_nao_carregados", "janela_divergente", "rubrica_incompativel", "erros",
-)
-
-
-class Insumo(ValueError):
-    pass
-
-
-class Pendencia(ValueError):
-    pass
-
-
-class DependenciaProibida(ImportError):
-    pass
-
-
-class Silencio(io.TextIOBase):
-    def write(self, mensagem):
-        return len(mensagem)
-
-
-def registrar(empresa, exc):
-    quadro = exc.__traceback__
-    while quadro.tb_next is not None:
-        quadro = quadro.tb_next
-
-    frame = quadro.tb_frame
-    origem = frame.f_code.co_filename
-    if frame.f_globals is globals():
-        arquivo = "sonda.py"
-    elif "/app/" in origem:
-        arquivo = "app/" + origem.rsplit("/app/", 1)[1]
-    elif "/site-packages/" in origem:
-        arquivo = origem.rsplit("/site-packages/", 1)[1]
-    else:
-        arquivo = Path(origem).name.strip("<>")
-    ERROS[(empresa, type(exc).__name__, arquivo, quadro.tb_lineno)] += 1
-
-
-def tentar(empresa, operacao, *args, pendencias=None):
-    try:
-        return operacao(*args)
-    except Pendencia as exc:
-        if pendencias is None:
-            registrar(empresa, exc)
-        else:
-            pendencias.add(exc.args[0])
-    except Exception as exc:
-        registrar(empresa, exc)
-    return None
-
-
-def importar_sem_motor(nome, globais=None, locais=None, fromlist=(), level=0):
-    if (nome in (MOTOR_MODULO, "motor_calculo_v2")
-            or nome.startswith(MOTOR_MODULO + ".")
-            or "motor_calculo_v2" in (fromlist or ())):
-        raise DependenciaProibida()
-    return IMPORT_ORIGINAL(nome, globais, locais, fromlist, level)
-
-
-class GeometriaSemMotor(ast.NodeTransformer):
-    def __init__(self):
-        self.imports = self.limiares = 0
-
-    def visit_ImportFrom(self, no):
-        if no.module == MOTOR_MODULO and no.level == 0:
-            if [(a.name, a.asname) for a in no.names] != [("MotorBase", "_MB")]:
-                raise Insumo("importacao da geometria mudou")
-            self.imports += 1
-            return ast.copy_location(ast.Pass(), no)
-        return no
-
-    def visit_Attribute(self, no):
-        if (isinstance(no.value, ast.Name) and no.value.id == "_MB"
-                and no.attr == "CADASTRO_NAO_DESCREVE_MIN"):
-            self.limiares += 1
-            # L-084, app/docs/LEIS.md:116
-            return ast.copy_location(ast.Constant(180), no)
-        return self.generic_visit(no)
-
-
-def geometria():
-    fonte = inspect.getsource(turnos)
-    arvore = ast.parse(fonte, turnos.__file__)
-    transformador = GeometriaSemMotor()
-    arvore = transformador.visit(arvore)
-    if (transformador.imports, transformador.limiares) != (2, 3):
-        raise Insumo("revisar geometria da copia")
-    escopo = {
-        "__name__": turnos.__name__,
-        "__package__": turnos.__package__,
-        "__file__": turnos.__file__,
-    }
-    exec(compile(arvore, turnos.__file__, "exec"), escopo)
-    return escopo["turnos_do_colab"]
-
-
-def ler_gabarito():
-    texto = globals().get("GAB_TSV")
-    entrada = (open(GAB, "r", encoding="utf-8-sig", newline="")
-               if texto is None else io.StringIO(texto.removeprefix("\ufeff"), newline=""))
-    valores = defaultdict(list)
-    with entrada as arquivo:
-        leitor = csv.DictReader(arquivo, delimiter="\t", strict=True)
-        if tuple(leitor.fieldnames or ()) != COLUNAS:
-            raise Insumo("cabecalho TSV inesperado")
-        for linha in leitor:
-            if None in linha or any(v is None for v in linha.values()):
-                raise Insumo("numero de campos TSV invalido")
-            if linha["cod_rubrica"].strip().lstrip("0") != "25":
-                continue
-            empresa = EMPRESAS_TSV.get(linha["empresa"].strip())
-            if empresa is None:
-                raise Insumo("empresa TSV sem mapa")
-            nome_hash = linha["nome_sha256"].strip().lower()
-            ref = linha["referencia"].strip()
-            if not re.fullmatch(r"[0-9a-f]{64}", nome_hash):
-                raise Insumo("hash TSV invalido")
-            if not re.fullmatch(r"[0-9]+(?:,[0-9]{1,2})?", ref):
-                raise Insumo("referencia TSV invalida")
-            valores[empresa, nome_hash].append(Decimal(ref.replace(",", ".")))
-    if not valores:
-        raise Insumo("TSV sem rubrica 0025")
-    return valores
-
-
-def chave_gabarito(nome):
-    normalizado = unicodedata.normalize("NFKD", nome or "")
-    normalizado = "".join(c for c in normalizado if not unicodedata.combining(c))
-    normalizado = " ".join(normalizado.upper().split())
-    if not normalizado:
-        raise Pendencia("nome_sem_chave_gabarito")
-    return sha256(normalizado.encode("utf-8")).hexdigest()
-
-
-def ids_de(consulta):
-    return set(consulta.order_by().values_list("colaborador_id", flat=True).distinct())
-
-
-def universo(empresa):
-    filtro = {"colaborador__empresa": empresa}
-    batidas = turnos.batidas_apuraveis(None).filter(**filtro)
-    periodo = (INI, FIM)
-    base = ids_de(batidas.filter(timestamp__date__range=periodo))
-    base.update(ids_de(CelulaDia.objects.filter(data__range=periodo, **filtro)))
-    base.update(ids_de(FechamentoMensal.objects.filter(ano=ANO, mes=MES, **filtro)))
-    base.update(ids_de(DiaPago.objects.filter(
-        ano=ANO, mes=MES, versao="motor", tipo=DiaPago.TIPO_DIA,
-        data__range=periodo, **filtro,
-    )))
-    margem = ids_de(batidas.filter(timestamp__date__range=turnos.janela_com_pad(INI, FIM)))
-    return base, margem - base
-
-
-def minuto(instante):
-    if timezone.is_aware(instante):
-        instante = timezone.localtime(instante)
-    return instante.date().toordinal() * MIN_DIA + instante.hour * 60 + instante.minute
-
-
-def marca(dia, hora):
-    return minuto(datetime.combine(dia, hora))
-
-
-def hora_dna(valor):
-    try:
-        h, m = valor.split(":")
-        return time(int(h), int(m))
-    except (AttributeError, ValueError, TypeError) as exc:
-        raise Pendencia("dias_dna_invalido") from exc
-
-
-def dna_do_dia(celula):
-    if celula is None or celula.dna is None:
-        return {}
-    if not isinstance(celula.dna, dict):
-        raise Pendencia("dias_dna_invalido")
-    return celula.dna
-
-
-def cadastro_do_dia(dia, celula, tipo, dna):
-    if celula is not None:
-        marcos = dna.get("marcos")
-        if marcos is not None and not isinstance(marcos, dict):
-            raise Pendencia("dias_dna_invalido")
-        horas = {
-            chave: hora_dna(hora)
-            for _, chave, hora in CelulaDia.marcos_presentes(marcos)
-        }
-        hi, hf = horas.get("hi"), horas.get("hf")
-        pausas = [(horas.get(a), horas.get(z)) for a, z in CelulaDia.PARES_PAUSA_DNA]
-        livre = dna.get("intervalo_livre")
-    elif tipo is not None:
-        hi, hf, pi, pf = tipo.marcos_do_dia(dia)
-        livre = tipo.intervalo_modo == tipo.INTERVALO_DURACAO
-        pausas = [(pi, pf)]
-        if not livre and not tipo._override_do_dia(dia):
-            pausas = [(getattr(tipo, a), getattr(tipo, z))
-                      for a, z in tipo.PARES_PAUSA_CADASTRO]
-    else:
-        return None, [], 0
-
-    bordas = None
-    if hi is not None and hf is not None:
-        a, z = marca(dia, hi), marca(dia, hf)
-        bordas = (a, z + MIN_DIA if z <= a else z)
-
-    fixas = []
-    for inicio, fim in pausas:
-        if inicio is None and fim is None:
-            continue
-        if inicio is None or fim is None or bordas is None:
-            raise Pendencia("dias_pausa_incompleta")
-        a, z = marca(dia, inicio), marca(dia, fim)
-        if a < bordas[0]:
-            a += MIN_DIA
-        while z < a:
-            z += MIN_DIA
-        if not bordas[0] <= a < z <= bordas[1]:
-            raise Pendencia("dias_pausa_fora_jornada")
-        if fixas and a < fixas[-1][1]:
-            raise Pendencia("dias_pausa_sobreposta")
-        fixas.append((a, z))
-
-    if fixas:
-        return bordas, fixas, 0
-    if livre is None:
-        raise Pendencia("dias_modo_pausa_ausente")
-    if not isinstance(livre, bool):
-        raise Pendencia("dias_dna_invalido")
-    if livre and tipo is None:
-        raise Pendencia("dias_pausa_sem_modelo")
-    duracao = int(tipo.intervalo_duracao_min or 0) if livre else 0
-    return bordas, fixas, duracao
-
-
-def turnos_por_dia(calcular, colab):
-    por_dia = defaultdict(list)
-    for turno in calcular(colab, INI, FIM):
-        por_dia[turno.data_turno].append(turno)
-    return por_dia
-
-
-def batidas_do_dia(do_dia):
-    posicional = turnos._borda_posicional(do_dia)
-    if posicional is not None:
-        primeiro, ultimo, (a, z) = posicional
-        return ([(minuto(primeiro.entrada.timestamp), minuto(ultimo.timestamp))],
-                [(minuto(a.timestamp), minuto(z.timestamp))])
-
-    trechos, pausas = [], []
-    for turno in do_dia:
-        if turno.entrada is None or turno.saida is None or turno.aberto:
-            raise Pendencia("dias_batida_sem_par")
-        a, z = minuto(turno.entrada.timestamp), minuto(turno.saida.timestamp)
-        if z < a:
-            raise Pendencia("dias_bordas_invertidas")
-        trechos.append((a, z))
-        pausas.extend((minuto(i), minuto(f)) for i, f in turnos.intervalos_do_turno(turno))
-    return trechos, sorted(set(pausas))
-
-
-def minutos_em(intervalos):
-    return {m for a, z in intervalos for m in range(a, z)}
-
-
-def pausas_pelas_batidas(reais, fixas, duracao):
-    if not fixas:
-        return reais, max(0, duracao - len(minutos_em(reais)))
-
-    # Maximiza os casamentos em ordem, sem reaproveitar uma pausa real.
-    # Se escolhas diferentes deixam as mesmas janelas ausentes, o desconto é o mesmo.
-    estados = {(0, ())}
-    for a, z in fixas:
-        proximas = set()
-        for inicio, ausentes in estados:
-            proximas.add((inicio, ausentes + ((a, z),)))
-            for j in range(inicio, len(reais)):
-                r, s = reais[j]
-                if abs(r - a) <= 90 and abs(s - z) <= 90:
-                    proximas.add((j + 1, ausentes))
-        estados = proximas
-
-    menor_falta = min(len(ausentes) for _, ausentes in estados)
-    faltantes = {ausentes for _, ausentes in estados if len(ausentes) == menor_falta}
-    if len(faltantes) != 1:
-        raise Pendencia("dias_pausa_ambigua")
-    ausentes, = faltantes
-    if ausentes and len(reais) > len(fixas) - menor_falta:
-        raise Pendencia("dias_pausa_fora_envelope")
-    return [*reais, *ausentes], 0
-
-
-def minutos_noturnos(dia, trechos, pausas, falta, prorrogacao):
-    base = dia.toordinal() * MIN_DIA
-    virada = base + MIN_DIA
-    cinco = virada + 300
-    janela = range(base + 1320, cinco)
-    descanso = minutos_em(pausas)
-    trabalho, noite, extensoes = set(), set(), []
-    for a, z in trechos:
-        trecho = set(range(a, z)) - descanso
-        trabalho.update(trecho)
-        noite.update(trecho.intersection(janela))
-        if prorrogacao and a < cinco < z:
-            gatilho = trecho.intersection(range(virada, cinco))
-            cauda = trecho.intersection(range(cinco, z))
-            if gatilho and cauda:
-                extensoes.append((gatilho, cauda))
-
-    completa = noite.union(*(cauda for _, cauda in extensoes))
-    if not falta:
-        return len(completa)
-    if falta > len(trabalho):
-        raise Pendencia("dias_duracao_excede_trecho")
-    minimo = max(0, len(completa) - falta)
-    maximo = min(len(completa), len(trabalho) - falta)
-    for removidos, _ in extensoes:
-        if len(removidos) <= falta:
-            restante = noite.union(*(cauda for gatilho, cauda in extensoes
-                                      if not gatilho <= removidos))
-            minimo = min(minimo, max(0, len(restante) - falta))
-    return minimo, maximo
-
-
-def minutos_legais(dia, trechos, pausas, falta, regua, ciclo, regime):
-    relogio = minutos_noturnos(
-        dia, trechos, pausas, falta, regua["prorrogacao_noturna_pos5h"],
-    )
-    faixa = isinstance(relogio, tuple)
-    valores = relogio if faixa else (relogio,)
-    if max(valores) == 0:
-        return (ZERO, ZERO) if faixa else ZERO
-
-    fonte = regua["fonte"]
-    if regime != "clt" and regua["regua_excedente"] != "legais":
-        if regime != "cct":
-            raise Pendencia("dias_sem_regime")
-        if fonte.startswith("legal (empresa cct, empate"):
-            raise Pendencia("dias_cct_ambigua")
-        raise Pendencia("dias_cct_sem_aplicacao")
-    if ciclo not in CICLOS:
-        raise Pendencia("dias_sem_ciclo")
-    if ciclo != "12x36" and any(sigla in fonte.upper() for sigla in
-                                ("SINEEPRES", "SINDEPRESTEM")):
-        raise Pendencia("dias_hora_cct_sem_parametro")
-
-    if ciclo == "12x36" and regua["hora_reduzida_afastada_12x36"]:
-        legais = tuple(Decimal(v) for v in valores)
-    else:
-        legais = tuple(Decimal(v) * 8 / 7 for v in valores)
-    return legais if faixa else legais[0]
-
-
-def limites(valor):
-    return valor if isinstance(valor, tuple) else (valor, valor)
-
-
-def referencia(minutos):
-    return Decimal(round(float(minutos / 60) * 100)) / 100
-
-
-def referencia_total(valores):
-    if not valores or any(v is None for v in valores):
-        return None
-    if any(isinstance(v, tuple) for v in valores):
-        pares = [limites(v) for v in valores]
-        return (referencia(sum((a for a, _ in pares), ZERO)),
-                referencia(sum((z for _, z in pares), ZERO)))
-    return referencia(sum(valores, ZERO))
-
-
-def comparar(calculado, gravado, precisao=None):
-    if calculado is None or gravado is None:
-        return None
-    a, z = limites(calculado)
-    a, z = a - gravado, z - gravado
-    if precisao is not None:
-        a, z = a.quantize(precisao), z.quantize(precisao)
-    if isinstance(calculado, tuple):
-        return "fora" if a > 0 or z < 0 else "faixa"
-    return "dif" if a != 0 e
-
-[truncado em 20000 de 29622 caracteres]
-
-## 07/12 10:53 · sessao 2b9822d36251 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-Cura c6 entregue. O noturno lê a pausa carimbada no período e dá **360 min** no par 19h–07h com pausa de 01h–02h. Na escala por duração sem `CelulaDia`, a sonda confirmou **75 min descontados e zero indenizado** com `False`. Com `True`, confirmou 75 min indenizados sem pausa e 45 min após 30 min gozados. [Noturno](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/ponto/tests/test_noturno_desconta_intervalo.py:66) · [Intrajornada](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/ponto/tests/test_he_intra_dobrada.py:139)
-
-- **Mutantes do noturno.** Voltar a passar `intervalos` ao escritor em qualquer dos dois ramos faz aquele ramo voltar a 420 min. [12x36](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/ponto/motor_calculo_v2.py:3164) · [Comercial](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/ponto/motor_calculo_v2.py:3626)
-- **Mutantes da intrajornada.** Voltar ao cálculo de suprimido no DNA só com bordas restaura 60 min de indenização. Voltar a exigir célula para ler o modo por duração derruba o desconto de 75 para zero. [MotorBase](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/ponto/motor_calculo_v2.py:2136)
-
-Os RED, o censo de leitores e a linha `LEI-AKITA` estão no [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md). Suite Django, certificações do Code e do opus, DIFF 243/25 da competência 11 e reversão [nao verificado]. [nao verificado]
-
-## 07/12 10:46 · sessao 9e48f9bfece2 · ORACULO-E6-43-DEFEITOS · leitura · origem=Code
-
-RESUMO: bloqueia 2 | proximo: obter gabarito diario da 0025 e confirmar o lancador somente leitura na VM | onde: formato_sintetico.tsv:1
-
-**`sonda.py`** — a jornada vem de `EC.marcos_do_dia` e os dois pares de pausa vêm de `EC.pausas_do_dia`, com precedência do DNA da célula. Quando há célula sem vínculo, a sonda lê os mesmos pares diretamente do DNA. A duração sem horário segue o leitor usado na c2. `app/escala/models.py:1109-1144`, `app/escala/models.py:1177-1219`, `app/escala/models.py:1663-1690`, `app/ponto/juiz_batida.py:109-153`
-
-A pausa batida reconhecida conserva seus horários. Cada par cadastrado sem batida correspondente é descontado no próprio horário. A janela vai das 22h do dia do turno às 05h do dia seguinte. Para a pausa sem horário, colocá-la fora da janela minimiza o **desconto** noturno e maximiza os **minutos noturnos**. A sonda imprime a faixa de minutos em ordem crescente e considera a capacidade dos trechos e a prorrogação da régua. `app/docs/LEIS.md:80-83`, `app/docs/CORTES.md:654`, `app/ponto/turnos.py:690-699`
-
-- `dif_a` conta colaboradores com pelo menos uma divergência diária exata em `DiaPago`. `dias_dif_a` e os dois campos `dif_a_sem_horario_*` contam pares colaborador × dia. `sem_horario_cadastrado` conta cada par uma vez, mesmo quando os dois lados têm duração sem horário. `app/ponto/models.py:318-330`, `app/ponto/services/dia_pago.py:947-970`
-- `dif_b` e `dif_b_sem_horario_*` contam colaboradores na competência, usando a soma da escala e a referência da rubrica 0025. O TSV fornecido tem referência por colaborador e rubrica. A sonda emite `dias_dif_b=NA`, pois falta uma referência por dia para localizar a divergência. `formato_sintetico.tsv:1-4`, `sonda_c2.py:1`, `app/folha/export.py:34-43`
-- A cópia de `bin/sonda_leitura.sh` executa `ALTER ROLE` e rotinas de `GRANT` antes do Python. A versão instalada na VM está [nao verificado]. Com a porta somente leitura confirmada, a sessão pode antepor `GAB_TSV` com o conteúdo do TSV local, como na c2, e `DETALHES_VM = True` para a captura privada. O lançador reúne os fluxos, portanto a sessão deve redirecionar a rodada inteira a um arquivo privado na VM e publicar somente as linhas que começam com `TABELA empresa=` ou `FIM `. Sem `DETALHES_VM`, o Python emite apenas as linhas agregadas. `bin/sonda_leitura.sh:140-164`, `bin/sonda_leitura.sh:191-193`, `bin/sonda_leitura.sh:235-241`, `sonda_c2.py:1`
-- Foram exercitados em memória casos sintéticos de duas pausas, virada do dia e faixa com prorrogação. A execução da sonda completa na VM e as contagens da competência estão [nao verificado].
-
-```python
-import builtins
-import csv
-import inspect
-import io
-import json
-import re
-import unicodedata
-from collections import Counter, defaultdict
-from datetime import date, datetime
-from decimal import Decimal
-from hashlib import sha256
-from unittest.mock import patch
-
-
-ANO, MES = 2026, 11
-INI, FIM = date(2026, 10, 21), date(2026, 11, 20)
-EMPRESAS_TSV = {"ja": 2, "jsp": 3, "g3": 4}
-EMPRESAS = tuple(EMPRESAS_TSV.values())
-GAB = "logs/INVENTARIO-PELA-REGRA/gabarito_c1/gabarito_hash.tsv"
-COLUNAS = ("empresa", "cod_colab", "nome_sha256", "cod_rubrica", "referencia")
-ZERO = Decimal(0)
-PREC_DIA = Decimal("0.000001")
-MIN_DIA, NOITE_INI, NOITE_FIM = 1440, 22 * 60, 5 * 60
-ERROS = []
-
-
-class Insumo(ValueError):
-    pass
-
-
-def normalizar_nome_gab(s):
-    s = unicodedata.normalize("NFKD", s)
-    s = "".join(c for c in s if not unicodedata.combining(c))
-    return " ".join(s.upper().split())
-
-
-def detalhe_vm(tipo, empresa=None, colab_id=None, dia=None, **dados):
-    if not globals().get("DETALHES_VM", False):
-        return
-    partes = [tipo]
-    if empresa is not None:
-        partes.append(f"empresa={empresa}")
-    if colab_id is not None:
-        partes.append(f"colab_id={colab_id}")
-    if dia is not None:
-        partes.append(f"dia={dia.isoformat()}")
-    carga = json.dumps(dados, ensure_ascii=True, default=str, separators=(",", ":"))
-    print(" ".join(partes) + f" dados={carga}")
-
-
-def registrar(exc, etapa, empresa=None, cid=None, dia=None):
-    ERROS.append(empresa)
-    local = None
-    quadro = exc.__traceback__
-    while quadro is not None:
-        if quadro.tb_frame.f_globals is globals():
-            local = f"sonda.py:{quadro.tb_lineno}"
-        quadro = quadro.tb_next
-    detalhe_vm(
-        "ERRO", empresa, cid, dia, etapa=etapa, em=local,
-        classe=type(exc).__name__,
-        msg=str(exc) if isinstance(exc, Insumo) else "mensagem ocultada",
-    )
-
-
-def geometria():
-    # Pareamento da c2 com o limiar da L-084 (app/docs/LEIS.md:116).
-    # Os imports locais do limiar ficam fora da cópia em memória.
-    fonte = inspect.getsource(turnos)
-    importacao = "from ponto.motor_calculo_v2 import MotorBase as _MB"
-    limite = "_MB.CADASTRO_NAO_DESCREVE_MIN"
-    if fonte.count(importacao) != 2 or fonte.count(limite) != 3:
-        raise Insumo("revisar dependencias da geometria desta copia")
-    fonte = fonte.replace(importacao, "pass").replace(limite, "180")
-    escopo = {"__name__": turnos.__name__, "__file__": turnos.__file__}
-    exec(compile(fonte, turnos.__file__, "exec"), escopo)
-    return escopo["turnos_do_colab"]
-
-
-def ler_gabarito():
-    texto_vm = globals().get("GAB_TSV")
-    entrada = (
-        open(GAB, "r", encoding="utf-8-sig", newline="")
-        if texto_vm is None
-        else io.StringIO(texto_vm.removeprefix("\ufeff"), newline="")
-    )
-    valores = defaultdict(list)
-    with entrada as arquivo:
-        leitor = csv.DictReader(arquivo, delimiter="\t", strict=True)
-        if tuple(leitor.fieldnames or ()) != COLUNAS:
-            raise Insumo("cabecalho TSV inesperado")
-        for row in leitor:
-            if None in row or any(valor is None for valor in row.values()):
-                raise Insumo(f"TSV linha={leitor.line_num} numero de campos invalido")
-            if row["cod_rubrica"].strip().lstrip("0") != "25":
-                continue
-            empresa = EMPRESAS_TSV.get(row["empresa"].strip())
-            if empresa is None:
-                raise Insumo(f"TSV linha={leitor.line_num} empresa sem mapa")
-            nome_hash = row["nome_sha256"].strip().lower()
-            ref = row["referencia"].strip()
-            if not re.fullmatch(r"[0-9a-f]{64}", nome_hash):
-                raise Insumo(f"TSV linha={leitor.line_num} hash invalido")
-            if not re.fullmatch(r"[0-9]+(?:,[0-9]{1,2})?", ref):
-                raise Insumo(f"TSV linha={leitor.line_num} referencia invalida")
-            valores[(empresa, nome_hash)].append(Decimal(ref.replace(",", ".")))
-    if not valores:
-        raise Insumo("TSV sem linhas da rubrica 25 no recorte")
-    return valores
-
-
-def universo(empresa):
-    celulas = CelulaDia.objects.filter(
-        colaborador__empresa=empresa, data__range=(INI, FIM),
-    )
-    batidas = turnos.batidas_apuraveis(None).filter(
-        colaborador__empresa=empresa, timestamp__date__range=(INI, FIM),
-    )
-    mensais = dict(FechamentoMensal.objects.filter(
-        colaborador__empresa=empresa, ano=ANO, mes=MES,
-    ).order_by().values_list("colaborador_id", "horas_noturnas"))
-    ids = set(mensais)
-    for qs in (celulas, batidas):
-        ids.update(qs.order_by().values_list("colaborador_id", flat=True).distinct())
-    return ids, mensais
-
-
-def minuto(ts):
-    if timezone.is_aware(ts):
-        ts = timezone.localtime(ts)
-    return ts.date().toordinal() * MIN_DIA + ts.hour * 60 + ts.minute
-
-
-def marca(dia, hora):
-    return minuto(datetime.combine(dia, hora))
-
-
-def trechos_previstos(dia, cel, ec, celulas):
-    dna = (cel.dna or {}) if cel is not None else {}
-    marcos = dna.get("marcos") or {}
-    tipo = ec.tipo_escala if ec is not None else None
-
-    for ini, fim in CelulaDia.PARES_PAUSA_DNA:
-        if bool(marcos.get(ini)) != bool(marcos.get(fim)):
-            raise Insumo("par de pausa incompleto no DNA do dia")
-
-    if ec is not None:
-        hi, hf, pi, pf = ec.marcos_do_dia(dia, celulas=celulas)
-        if cel is None and ((pi is None) != (pf is None)):
-            raise Insumo("par de pausa incompleto no vinculo do dia")
-        pausas = ec.pausas_do_dia(dia, celulas=celulas)
-    else:
-        horas = {
-            chave: datetime.strptime(hora, "%H:%M").time()
-            for _, chave, hora in CelulaDia.marcos_presentes(marcos)
-        }
-        hi, hf = horas.get("hi"), horas.get("hf")
-        pausas = [
-            (horas[ini], horas[fim])
-            for ini, fim in CelulaDia.PARES_PAUSA_DNA
-            if ini in horas and fim in horas
-        ]
-
-    bordas = None
-    if hi is not None and hf is not None:
-        a, z = marca(dia, hi), marca(dia, hf)
-        bordas = (a, z + MIN_DIA if z <= a else z)
-    if bordas is None and cel is not None and cel.trabalha is True:
-        raise Insumo("celula de trabalho sem marcos de inicio e fim")
-
-    fixas = []
-    for inicio, fim in pausas:
-        if inicio is None or fim is None or bordas is None:
-            raise Insumo("pausa fixa com marcos incompletos")
-        a, z = marca(dia, inicio), marca(dia, fim)
-        if a < bordas[0]:
-            a += MIN_DIA
-        while z < a:
-            z += MIN_DIA
-        if not bordas[0] <= a < z <= bordas[1]:
-            raise Insumo("pausa fixa fora dos marcos do dia")
-        if fixas and a < fixas[-1][1]:
-            raise Insumo("pausas fixas fora de ordem ou sobrepostas")
-        fixas.append((a, z))
-
-    if fixas:
-        return bordas, fixas, 0
-    livre = dna.get("intervalo_livre")
-    if livre is None and tipo is not None:
-        livre = tipo.intervalo_modo == tipo.INTERVALO_DURACAO
-    if livre and tipo is None:
-        raise Insumo("pausa por duracao sem modelo do dia")
-    duracao = intervalo_cadastrado(tipo, dia=dia)[0] if livre else 0
-    return bordas, fixas, duracao
-
-
-def batidas_do_dia(do_dia):
-    pos = turnos._borda_posicional(do_dia)
-    if pos is not None:
-        primeiro, ultimo, (a, z) = pos
-        return (
-            [(minuto(primeiro.entrada.timestamp), minuto(ultimo.timestamp))],
-            [(minuto(a.timestamp), minuto(z.timestamp))],
-        )
-    trechos, pausas = [], []
-    for turno in do_dia:
-        if turno.entrada is None or turno.saida is None or turno.aberto:
-            raise Insumo("turno sem ambas as bordas confirmadas")
-        a, z = minuto(turno.entrada.timestamp), minuto(turno.saida.timestamp)
-        if z < a:
-            raise Insumo("bordas do turno invertidas")
-        trechos.append((a, z))
-        pausas.extend((minuto(i), minuto(f)) for i, f in turnos.intervalos_do_turno(turno))
-    return trechos, sorted(set(pausas))
-
-
-def pausas_pelas_batidas(reais, fixas, duracao):
-    if not fixas:
-        minutos_batidos = {m for a, z in reais for m in range(a, z)}
-        return reais, max(0, duracao - len(minutos_batidos))
-
-    # Envelope da c2 (app/ponto/turnos.py:1234-1239).
-    usadas = set()
-    janelas = list(reais)
-    for a, z in fixas:
-        candidatas = [
-            par for par in reais
-            if abs(par[0] - a) <= 90 and abs(par[1] - z) <= 90
-        ]
-        if len(candidatas) > 1 or any(par in usadas for par in candidatas):
-            raise Insumo("casamento ambiguo de pausa batida com pausa fixa")
-        if candidatas:
-            usadas.add(candidatas[0])
-        elif reais and len(fixas) == 1:
-            raise Insumo("pausa batida e janela fixa sem correspondencia")
-        else:
-            janelas.append((a, z))
-    return janelas, 0
-
-
-def minutos_noturnos(data_jornada, trechos, pausas, falta, prorrogacao):
-    base = data_jornada.toordinal() * MIN_DIA
-    vinte_duas, virada = base + NOITE_INI, base + MIN_DIA
-    cinco = virada + NOITE_FIM
-    pausa = {m for a, z in pausas for m in range(a, z)}
-    trabalho, noite = set(), set()
-    extensoes = []
-    for a, z in trechos:
-        parte = set(range(a, z)) - pausa
-        trabalho.update(parte)
-        noite.update(parte.intersection(range(vinte_duas, cinco)))
-        if prorrogacao and a < cinco < z:
-            madrugada = parte.intersection(range(virada, cinco))
-            cauda = parte.intersection(range(cinco, z))
-            if madrugada and cauda:
-                extensoes.append((madrugada, cauda))
-
-    completa = noite.union(*(cauda for _, cauda in extensoes))
-    if not falta:
-        return len(completa)
-    if falta > len(trabalho):
-        raise Insumo("duracao cadastrada excede o trecho disponivel")
-
-    maximo = min(len(completa), len(trabalho) - falta)
-    minimo = max(0, len(completa) - falta)
-    # As madrugadas dos trechos que atravessam o mesmo 05h são aninhadas.
-    # O mínimo também considera perder a cauda quando a pausa cobre seu gatilho.
-    for removidos, _ in extensoes:
-        if len(removidos) <= falta:
-            restante = noite.union(*(
-                cauda for gatilho, cauda in extensoes if not gatilho <= removidos
-            ))
-            minimo = min(minimo, max(0, len(restante) - falta))
-    return minimo, maximo
-
-
-def minutos_legais(dia, trechos, pausas, falta, regua, ciclo, cct_pendente):
-    relogio = minutos_noturnos(
-        dia, trechos, pausas, falta, regua["prorrogacao_noturna_pos5h"],
-    )
-    faixa = isinstance(relogio, tuple)
-    valores = relogio if faixa else (relogio,)
-    if max(valores) == 0:
-        return (ZERO, ZERO) if faixa else ZERO
-    if cct_pendente:
-        raise Insumo("regime ou aplicacao CCT sem resolucao")
-    if not ciclo:
-        raise Insumo("ciclo do turno sem cadastro para resolver hora reduzida")
-    fonte = regua["fonte"].upper()
-    if ciclo != "12x36" and ("SINEEPRES" in fonte or "SINDEPRESTEM" in fonte):
-        raise Insumo("hora de 60 min da clausula sem campo para este ciclo")
-    if ciclo == "12x36" and regua["hora_reduzida_afastada_12x36"]:
-        legais = tuple(Decimal(v) for v in valores)
-    else:
-        legais = tuple(Decimal(v) * 8 / 7 for v in valores)
-    return legais if faixa else legais[0]
-
-
-def referencia(minutos):
-    return Decimal(round(float(minutos / 60) * 100)) / 100
-
-
-def limites(valor):
-    return valor if isinstance(valor, tuple) else (valor, valor)
-
-
-def referencia_total(valores):
-    if any(valor is None for valor in valores):
-        return None
-    if any(isinstance(valor, tuple) for valor in valores):
-        pares = [limites(valor) for valor in valores]
-        return (
-            referencia(sum((a for a, _ in pares), ZERO)),
-            referencia(sum((z for _, z in pares), ZERO)),
-        )
-    return referencia(sum(valores, ZERO))
-
-
-def classificar(calculado, comparado, *, separado=False, precisao=None):
-    if calculado is None or comparado is None:
-        return None
-    inferior, superior = limites(calculado)
-    delta_inf, delta_sup = inferior - comparado, superior - comparado
-    if precisao is not None:
-        delta_inf = delta_inf.quantize(precisao)
-        delta_sup = delta_sup.quantize(precisao)
-    if separado or isinstance(calculado, tuple):
-        return "fora" if delta_inf > 0 or delta_sup < 0 else "faixa"
-    return "dif" if delta_inf != 0 else "igual"
-
-
-def sondar_colab(colab, mensal, calcular_turnos, rubrica_ok, ref_gab):
-    eid, cid = colab.empresa_id, colab.pk
-    celulas = celulas_do_periodo([cid], INI, FIM)
-    linhas = {linha.data: linha for linha in DiaPago.objects.filter(
-        colaborador_id=cid, ano=ANO, mes=MES, versao="motor",
-        tipo=DiaPago.TIPO_DIA, data__range=(INI, FIM),
-    )}
-    por_dia = defaultdict(list)
-    a_disponivel = calcular_turnos is not None
-    if a_disponivel:
-        try:
-            for turno in calcular_turnos(colab, INI, FIM):
-                por_dia[turno.data_turno].append(turno)
-        except Exception as exc:
-            registrar(exc, "parear", eid, cid)
-            a_disponivel = False
-            por_dia.clear()
-
-    dias = sorted({d for _, d in celulas} | linhas.keys() | por_dia.keys())
-    chaves = [(cid, dia) for dia in dias]
-    vinculos = vinculos_dos_dias(chaves)
-    contagem = Counter()
-    valores_a, valores_b = [], []
-    regime = (colab.empresa.regime_trabalhista or "").strip()
-
-    for chave in chaves:
-        dia = chave[1]
-        cel, ec = celulas.get(chave), vinculos[chave]
-        ciclo = (cel.dna or {}).get("tipo_ciclo") if cel is not None else None
-        if ciclo is None and ec is not None:
-            ciclo = ec.tipo_escala.tipo_ciclo
-        do_dia = por_dia.get(dia, ())
-        trabalha = cel is not None and cel.trabalha is True
-        a = ZERO if a_disponivel and not do_dia else None
-        b = ZERO if cel is not None and cel.trabalha is False else None
-        if cel is not None and cel.trabalha is None:
-            registrar(Insumo("celula com trabalha indeterminado"), "escala", eid, cid, dia)
-
-        cadastro, regua = None, None
-        cct_pendente = False
-        if do_dia or trabalha:
-            try:
-                cadastro = trechos_previstos(dia, cel, ec, celulas)
-            except Exception as exc:
-                registrar(exc, "marcos", eid, cid, dia)
-            try:
-                regua = regua_para(colab, dia, tipo_ciclo=ciclo)
-                cct_pendente = regime != "clt" and regua["regua_excedente"] != "legais"
-            except Exception as exc:
-                registrar(exc, "regua", eid, cid, dia)
-                regua = None
-
-        falta_a = falta_b = 0
-        if cadastro is not None:
-            bordas, fixas, duracao = cadastro
-            if a_disponivel and do_dia:
-                try:
-                    trechos, reais = batidas_do_dia(do_dia)
-                    pausas, falta_a = pausas_pelas_batidas(reais, fixas, duracao)
-                    if regua is not None:
-                        a = minutos_legais(
-                            dia, trechos, pausas, falta_a, regua, ciclo, cct_pendente,
-                        )
-                except Exception as exc:
-                    registrar(exc, "batidas", eid, cid, dia)
-
-            if trabalha:
-                falta_b = duracao
-                if regua is not None:
-                    try:
-                        b = minutos_legais(
-                            dia, [bordas], fixas, falta_b, regua, ciclo, cct_pendente,
-                        )
-                    except Exception as exc:
-                        registrar(exc, "escala", eid, cid, dia)
-
-        sem_horario = bool(falta_a or falta_b)
-        contagem["sem_horario_cadastrado"] += sem_horario
-        valores_a.append(a)
-        if cel is not None:
-            valores_b.append(b)
-
-        gravado = None
-        try:
-            rub = rubricas_do_dia(linhas.get(dia))
-            if rub["lavrada"]:
-                gravado = Decimal(str(rub["noturnas"])) * 60
-        except Exception as exc:
-            registrar(exc, "gravado", eid, cid, dia)
-
-        estado_a = classificar(a, gravado, separado=sem_horario, precisao=PREC_DIA)
-        if estado_a == "dif":
-            contagem["dias_dif_a"] += 1
-        elif estado_a in ("fora", "faixa"):
-            contagem[f"dif_a_sem_horario_{estado_a}"] += 1
-
-        detalhe_vm(
-            "DIA", eid, cid, dia, min_lei=a, min_gravado=gravado, min_escala=b,
-            pausa_sem_horario_a=falta_a, pausa_sem_horario_b=falta_b, estado_a=estado_a,
-        )
-
-    contagem["dif_a"] = int(contagem["dias_dif_a"] > 0)
-    ref_a = referencia_total(valores_a) if a_disponivel else None
-    ref_b = referencia_total(valores_b) if valores_b else None
-    estado_b = classificar(ref_b, ref_gab) if rubrica_ok else None
-    if estado_b == "dif":
-        contagem["dif_b"] = 1
-    elif estado_b in ("fora", "faixa"):
-        contagem[f"dif_b_sem_horario_{estado_b}"] = 1
-    detalhe_vm(
-        "COLAB", eid, cid, ref_batidas=ref_a, ref_mensal=mensal,
-        ref_escala=ref_b, ref_gab=ref_gab, estado_b=estado_b,
-    )
-    return contagem
-
-
-def emitir(resultados, universo_incompleto):
-    campos = (
-        "colabs", "dif_a", "dias_dif_a", "dif_b", "dias_dif_b",
-        "sem_horario_cadastrado", "dif_a_sem_horario_fora", "dif_a_sem_horario_faixa",
-        "dif_b_sem_horario_fora", "dif_b_sem_horario_faixa", "sem_gabarito", "er
-
-[truncado em 20000 de 24702 caracteres]
-
-## 07/12 10:45 · sessao e5d000170034 · PAR-PELO-TURNO · leitura · origem=Code
-
-RESUMO: bloqueia 25 | proximo: atualizar a base da obra para ae908416b, corrigir os 10 resultados de OBRA e repetir a inteira | onde: app/docs/PROMPTS.md:3613
-
-A foto da pista `5385f44f` é filha de `96098512` e acrescenta apenas `app/r.md`. O diff da obra foi conferido contra a base da worktree `59600163` e os pontos de falha foram comparados com o main `ae908416b`. As linhas abaixo são da foto, salvo quando indiqué o main. `bin/suite.sh:417–437`
-
-```text
-relatorios.tests.test_pdf_sem_regra_propria.Col297MadrugadaDeForaTest.test_o_juiz_NAO_reclama_a_madrugada_para_a_competencia | classe: OBRA | A projeção nova descarta a batida de 21/09 fora da janela cujo PK o teste espera encontrar com a data civil. | onde: app/relatorios/tests/test_pdf_sem_regra_propria.py:131, app/ponto/turnos.py:3047, app/ponto/turnos.py:3053
-chamados.tests.test_contract_crons.ContratoCronsTest.test_por_empresa_expande_universo | classe: AMBIENTE | A renderização aborta com `CronNaoCabe` depois de vencida a marca da foto. | onde: app/chamados/tests/test_contract_crons.py:59, app/config/crons.py:271, app/core/tests/marca_cron15.py:27
-chamados.tests.test_contract_crons.ContratoCronsTest.test_sem_duplicata | classe: AMBIENTE | A renderização aborta com `CronNaoCabe` depois de vencida a marca da foto. | onde: app/chamados/tests/test_contract_crons.py:51, app/config/crons.py:271, app/core/tests/marca_cron15.py:27
-chamados.tests.test_contract_crons.ContratoOrquestracaoA5Test.test_allowlist_nao_esta_podre | classe: AMBIENTE | A coleta de pares de cron aborta com `CronNaoCabe` depois de vencida a marca da foto. | onde: app/chamados/tests/test_contract_crons.py:109, app/config/crons.py:271, app/core/tests/marca_cron15.py:27
-chamados.tests.test_contract_crons.ContratoOrquestracaoA5Test.test_ordem_dos_estagios_diarios | classe: AMBIENTE | A coleta de pares de cron aborta com `CronNaoCabe` depois de vencida a marca da foto. | onde: app/chamados/tests/test_contract_crons.py:104, app/config/crons.py:271, app/core/tests/marca_cron15.py:27
-chamados.tests.test_contract_crons.ContratoPipelineB6Test.test_placar_acusa_dependencia_quebrada | classe: AMBIENTE | O cálculo dos horários esperados aborta com `CronNaoCabe` depois de vencida a marca da foto. | onde: app/chamados/tests/test_contract_crons.py:405, app/core/management/commands/pipeline_placar.py:45, app/core/tests/marca_cron15.py:27
-chamados.tests.test_contract_crons.ContratoPipelineB6Test.test_sem_sobreposicao_no_bloco_diario | classe: AMBIENTE | A leitura do horário derivado aborta com `CronNaoCabe` depois de vencida a marca da foto. | onde: app/chamados/tests/test_contract_crons.py:349, app/config/crons.py:271, app/core/tests/marca_cron15.py:27
-chamados.tests.test_contract_crons.ContratoPlacarA5Test.test_MORDE_a_corrente_nao_viaja_INLINE_na_linha | classe: AMBIENTE | A renderização aborta com `CronNaoCabe` antes de o teste inspecionar as linhas. | onde: app/chamados/tests/test_contract_crons.py:155, app/config/crons.py:271, app/core/tests/marca_cron15.py:27
-chamados.tests.test_contract_crons.ContratoPlacarA5Test.test_MORDE_nenhuma_linha_renderizada_passa_do_TETO_do_cron | classe: AMBIENTE | A renderização aborta com `CronNaoCabe` antes da medição do comprimento das linhas. | onde: app/chamados/tests/test_contract_crons.py:140, app/config/crons.py:271, app/core/tests/marca_cron15.py:27
-chamados.tests.test_contract_crons.ContratoPlacarA5Test.test_exit2_e_alarme_nao_erro | classe: AMBIENTE | O placar aborta com `CronNaoCabe` ao calcular os horários esperados. | onde: app/chamados/tests/test_contract_crons.py:201, app/core/management/commands/pipeline_placar.py:45, app/core/tests/marca_cron15.py:27
-chamados.tests.test_contract_crons.ContratoPlacarA5Test.test_placar_acusa_nao_rodou_e_erro | classe: AMBIENTE | O placar aborta com `CronNaoCabe` ao calcular os horários esperados. | onde: app/chamados/tests/test_contract_crons.py:181, app/core/management/commands/pipeline_placar.py:45, app/core/tests/marca_cron15.py:27
-chamados.tests.test_contract_crons.ContratoPlacarA5Test.test_toda_linha_renderizada_passa_pelo_envelope | classe: AMBIENTE | A renderização aborta com `CronNaoCabe` antes da verificação do envelope. | onde: app/chamados/tests/test_contract_crons.py:121, app/config/crons.py:271, app/core/tests/marca_cron15.py:27
-chamados.tests.test_cron_longo_sai_da_medida.CronLongoSaiDaMedidaTest.test_o_derivado_respeita_o_PISO_do_dump | classe: AMBIENTE | A duração de 87 min exige início às 03:56, aquém do piso de 04:05, e a marca da foto venceu. | onde: app/chamados/tests/test_cron_longo_sai_da_medida.py:68, app/config/crons.py:266, app/core/tests/marca_cron15.py:27
-chamados.tests.test_cron_longo_sai_da_medida.CronLongoSaiDaMedidaTest.test_o_derivado_termina_ANTES_do_vizinho_com_a_tolerancia | classe: AMBIENTE | Com 87 min e 2 min de tolerância, a sombra excede a janela antes do vizinho e a marca da foto venceu. | onde: app/chamados/tests/test_cron_longo_sai_da_medida.py:57, app/config/crons.py:266, app/core/tests/marca_cron15.py:27
-chamados.tests.test_cron_longo_sai_da_medida.MedicaoAusenteLevantaTest.test_MORDE_com_medida_ele_deriva_como_sempre | classe: AMBIENTE | A medida de 5.188 s está presente e excede a janela, então a derivação lança `CronNaoCabe` após o vencimento da marca. | onde: app/chamados/tests/test_cron_longo_sai_da_medida.py:136, app/config/crons_duracao.json:78, app/core/tests/marca_cron15.py:27
-core.tests.test_contract_crons_duracao_horario.DuracaoSoDoHorarioTest.test_horario_livre_e_nome_desconhecido_contam_sempre | classe: AMBIENTE | A enumeração lê o horário da sombra e aborta com `CronNaoCabe` depois de vencida a marca da foto. | onde: app/core/tests/test_contract_crons_duracao_horario.py:54, app/config/crons.py:350, app/core/tests/marca_cron15.py:27
-chamados.tests.test_e3_c8b_sem_banco.CargaBasicaLeitura.test_carregar_batidas_uma_vez_sem_executar_pareador | classe: OBRA | `CargaDaJanela.turnos` passou a chamar `_turnos_com_contexto`, método ausente no `SimpleNamespace` da fixture. | onde: app/chamados/tests/test_e3_c8b_sem_banco.py:538, app/ponto/turnos.py:3146
-api.tests.test_espelho_app_fonte_e_geometria.TurnoAbertoPelaGeometriaTest.test_MORDE_o_card_diz_o_que_a_GEOMETRIA_diz_e_nao_o_que_o_motor_diz | classe: OBRA | Após as mudanças de fecho, o motor devolve `False` na pré-condição que exigia período aberto, antes de o teste consultar o card, com o ramo exato do fecho [nao verificado]. | onde: app/api/tests/test_espelho_app_fonte_e_geometria.py:301, app/api/tests/test_espelho_app_fonte_e_geometria.py:318, app/ponto/motor_calculo_v2.py:557
-core.tests.test_medida_turno_do_par.CatracaTurnoDoParTest.test_CATRACA_composicao_congelada_exige_registro_no_mesmo_commit | classe: OBRA | O censo da composição passou a alcançar novas funções, entre elas `janela_he.marco_de_saida` via `_c9_do_par`, e o registro congelado ficou defasado. | onde: app/ponto/turnos.py:174, app/ponto/turnos.py:322, app/core/tests/test_medida_turno_do_par.py:517
-core.tests.test_medida_turno_do_par.CatracaTurnoDoParTest.test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit | classe: OBRA | O diff deslocou ocorrências rastreadas pelo censo, como `_pares_marcados` de 812 para 816, sem atualizar o registro congelado. | onde: app/ponto/turnos.py:816, app/core/tests/test_medida_turno_do_par.py:256, app/core/tests/test_medida_turno_do_par.py:563
-chamados.tests.test_e3_c8b_sem_banco.AlimentacaoC6.test_ausencia_alimentada_nao_pode_sumir_ou_ser_de_outro_colab | classe: OBRA | Ao retirar a ausência da carga, o teste chega ao juiz cujo `janela_com_pad` isolado carece do novo `_PAD_FECHO`, e `pergunta_viva` devolve `False` ao capturar a exceção. | onde: app/chamados/tests/test_e3_c8b_sem_banco.py:312, app/chamados/tests/e3_c8b_apoio.py:139, app/ponto/turnos.py:1851, app/chamados/juizes.py:1590
-chamados.tests.test_e3_c8b_sem_banco.AlimentacaoC6.test_memo_avulso_nao_contamina_nem_e_contaminado_pela_carga | classe: OBRA | A consulta com carga sem ausência alcança o `janela_com_pad` isolado sem `_PAD_FECHO` e devolve `False` antes da comparação do memo. | onde: app/chamados/tests/test_e3_c8b_sem_banco.py:325, app/chamados/tests/e3_c8b_apoio.py:139, app/ponto/turnos.py:1851, app/chamados/juizes.py:1590
-chamados.tests.test_e3_c8b_sem_banco.AlimentacaoC6.test_turno_textual_fechado_e_trilha_com_e_sem_carga (fechado=True, auditada=False) | classe: OBRA | O juiz registra `juiz_indisponivel` porque o `janela_com_pad` isolado carece de `_PAD_FECHO`, e o teste esperava a lista de erros vazia. | onde: app/chamados/tests/test_e3_c8b_sem_banco.py:449, app/chamados/tests/e3_c8b_apoio.py:139, app/chamados/juizes.py:1592
-chamados.tests.test_e3_c8b_sem_banco.AlimentacaoC6.test_turno_textual_fechado_e_trilha_com_e_sem_carga (fechado=False, auditada=True) | classe: OBRA | O mesmo `NameError` ocorre na consulta de completude antes da consulta à trilha e deixa a lista de erros preenchida. | onde: app/chamados/tests/test_e3_c8b_sem_banco.py:449, app/chamados/tests/e3_c8b_apoio.py:139, app/chamados/juizes.py:865
-chamados.tests.test_e3_c8b_sem_banco.AlimentacaoC6.test_turno_textual_fechado_e_trilha_com_e_sem_carga (fechado=False, auditada=False) | classe: OBRA | A captura do erro de `_PAD_FECHO` devolve `False` onde o subteste esperava que a pergunta continuasse viva. | onde: app/chamados/tests/test_e3_c8b_sem_banco.py:447, app/chamados/tests/e3_c8b_apoio.py:139, app/ponto/turnos.py:1851, app/chamados/juizes.py:1593
-```
-
-**Cron e montagem.** Os 15 erros de AMBIENTE têm a mesma causa. A foto lê `sombra.sh = 5188` s do JSON versionado, que arredonda para 87 min e excede os 78 min disponíveis. Em 07/12, a marca da foto já tinha vencido em 27/11. O main tem a mesma medida e mantém a falha esperada até 12/12, pelo relógio de São Paulo. Em uma árvore atualizada com essa marca, os 15 devem voltar a ser falhas esperadas dentro do prazo. Resultado de nova execução [nao verificado]. `app/config/crons_duracao.json:78`, `app/config/crons.py:146–160`, `app/config/crons.py:266–271`, `app/core/tests/marca_cron15.py:27,52–65` na foto e `app/core/tests/marca_cron15.py:30,55–82` no main.
-
-Repetir a mesma foto com a montagem padrão, que usa `tmpfs` em `/app/logs` e `/app/media`, não cura nenhum dos 25 resultados do anexo. A derivação lê `/app/config/crons_duracao.json`, já presente na foto. Montagem efetivamente ausente na pista [nao verificado]. `bin/arvore_do_push.sh:81`, `bin/suite.sh:523–526,563–569`, `app/config/crons.py:146–160`, `app/config/crons_duracao.json:78`.
-
-**Confronto com o main.** O main mantém as PKs do pad no mapa civil e usa a carga histórica, exerce o caso do card com divergência injetada, substitui o teste que chamava `turnos` num `SimpleNamespace` e usa `timedelta` diretamente em `janela_com_pad`. As catracas de composição e linhas têm registros próprios no main. Execução comparativa dos casos no main [nao verificado]. `app/ponto/turnos.py:1859,3051–3057,3087–3095,3168,3339–3342`, `app/api/tests/test_espelho_app_fonte_e_geometria.py:307–324`, `app/chamados/tests/test_e3_c8b_sem_banco.py:536`, `app/core/tests/test_medida_turno_do_par.py:128,529,585` no main.
-
-**Pouso.** Dos 25 blocos, 10 são OBRA, 15 são AMBIENTE e zero se enquadram em BASE pela definição pedida. `Fatia2RegistroTest` e `bin/tests/test_alarme_vigia_a_sessao.sh` são as duas exceções admitidas e nenhum aparece no anexo. A inteira fornecida bloqueia o pouso. `app/docs/PROMPTS.md:3613,3616` no main.
-
-Entrega em texto, conforme a regra de somente leitura.
-
-## 07/12 10:42 · sessao 467cfafb3fe1 · CADEIA-DO-CONTRATO-20 · construtor · origem=Code
-
-A célula **(chamado, um juiz por pergunta)** ficou verde após a confirmação de que as duas listas de exceções estão vazias. A função do placar e o R6 agora registram `contratos_estruturais: 19/20 verdes`, com 20 declaradas. [Célula](/home/ronald/wt-codex-cadeia-do-contrato-20-103248/app/core/contratos_estruturais.py:265) · [R6](/home/ronald/wt-codex-cadeia-do-contrato-20-103248/app/core/placar_estrutural.py:443) [nao verificado]
-
-**RED e mutante.** Com o R6 em 19/20, voltar apenas a célula para `verde=False` em memória fez o selo falhar na comparação com os 18/20 da função. Com a célula verde, passaram 52 casos locais usando `unittest` em memória. A execução oficial na pista e dois casos da matriz que dependem de Django seguem [nao verificado]. [Selo](/home/ronald/wt-codex-cadeia-do-contrato-20-103248/app/core/tests/test_selo_r6_frase_do_juiz.py:24) · [Execução local](/home/ronald/wt-codex-cadeia-do-contrato-20-103248/app/r.md:16) [nao verificado]
-
-O censo explica por que o bloco gerado do TICKETS e os registros históricos foram preservados. As alterações estão na cópia, sem commit pela proibição expressa do brief. O corpo solicitado está no relatório. [Censo](/home/ronald/wt-codex-cadeia-do-contrato-20-103248/app/r.md:9) · [Corpo do commit](/home/ronald/wt-codex-cadeia-do-contrato-20-103248/app/r.md:22) [nao verificado]
-
-## 07/12 10:41 · sessao 5af1786add82 · - · - · origem=Ronald (tmux)
-
-RESUMO: achado | proximo: rodar a c3 na VM e colher TABELA/FIM | onde: bin/sonda_leitura.sh:235
-
-O aval nomeia os cenários pela posição da pausa. Para comparar **minutos trabalhados**, a sonda ordena os resultados em `[inferior, superior]`: mais pausa dentro da janela reduz o saldo noturno. Quando a pausa pode eliminar a madrugada trabalhada, a faixa também incorpora o efeito sobre a prorrogação. A c3 mantém os critérios de cadastro da c2. `app/docs/PROMPTS.md:3626`, `app/docs/LEIS.md:80`, `app/docs/LEIS.md:83`, `app/docs/LEIS.md:84`.
-
-Em (a), os contadores de colaboradores usam o `FechamentoMensal`, e os de dias usam o `DiaPago`. Em (b), a sonda soma os limites diários da escala e compara com a referência mensal da rubrica 25. O TSV fornecido tem uma referência por colaborador e rubrica, sem data. Por isso, `dias_dif_b_fora` e `dias_dif_b_faixa` saem como `NA` [nao verificado]. `app/docs/PROMPTS.md:3623`, `app/ponto/models.py:322`, `app/ponto/models.py:416`, `app/folha/export.py:34`.
-
-Na VM, antepor `GAB_TSV` como na c2. Para colher também os detalhes, antepor `DETALHAR_NA_VM = True` e redirecionar o envelope inteiro para um arquivo privado da VM, com `umask 077`. Da captura, colher somente as linhas que casam com `^(TABELA empresa=|FIM )`. A execução da c3 na VM está [nao verificado]. `app/docs/RELATO.md:943`, `app/docs/RELATO.md:956`, `bin/sonda_leitura.sh:203`, `bin/sonda_leitura.sh:235`.
-
-### `sonda.py`
-
-```python
-import builtins
-import csv
-import inspect
-import io
-import json
-import re
-import unicodedata
-from collections import Counter, defaultdict
-from datetime import date, datetime
-from decimal import Decimal
-from hashlib import sha256
-from itertools import product
-from unittest.mock import patch
-
-from django.utils import timezone
-
-from colaboradores.models import Colaborador, Empresa
-from core.regua_cct import regua_para
-from escala.alimentacao import celulas_do_periodo, vinculos_dos_dias
-from escala.models import CelulaDia
-from folha.export import _rubricas_map, janela_competencia
-from ponto import turnos
-from ponto.juiz_batida import intervalo_cadastrado
-from ponto.models import DiaPago, FechamentoMensal
-from ponto.services.dia_pago import rubricas_do_dia
-
-ANO, MES = 2026, 11
-INI, FIM = date(2026, 10, 21), date(2026, 11, 20)
-EMPRESAS = (2, 3, 4)
-EMPRESAS_TSV_PADRAO = {"ja": 2, "jsp": 3, "g3": 4}
-GAB = "logs/INVENTARIO-PELA-REGRA/gabarito_c1/gabarito_hash.tsv"
-COLUNAS = ("empresa", "cod_colab", "nome_sha256", "cod_rubrica", "referencia")
-ZERO = Decimal(0)
-FAIXA_ZERO = (ZERO, ZERO)
-PREC_DIA = Decimal("0.000001")
-MIN_DIA, NOITE_INI, NOITE_FIM = 1440, 22 * 60, 5 * 60
-
-DETALHAR = globals().get("DETALHAR_NA_VM") is True
-ERROS = Counter()
-DETALHES = []
-
-
-class Insumo(ValueError):
-    pass
-
-
-class LeiPendente(ValueError):
-    pass
-
-
-def detalhar(tipo, empresa, cid, **dados):
-    if DETALHAR:
-        DETALHES.append((tipo, empresa, cid, dados))
-
-
-def registrar(exc, etapa, empresa=None, cid=None, dia=None):
-    ERROS[empresa] += 1
-    if not DETALHAR:
-        return
-    dados = {"etapa": etapa, "dia": dia, "erro": type(exc).__name__}
-    if type(exc) in (Insumo, LeiPendente):
-        dados["msg"] = str(exc)
-    else:
-        quadro = exc.__traceback__
-        while quadro is not None:
-            if quadro.tb_frame.f_globals is globals():
-                dados["em"] = f"sonda.py:{quadro.tb_lineno}"
-            quadro = quadro.tb_next
-        dados["msg"] = "falha de leitura" if isinstance(exc, OSError) else "mensagem ocultada"
-    detalhar("ERRO", empresa, cid, **dados)
-
-
-def geometria():
-    # Os dois imports em app/ponto/turnos.py:1447 e :1708 leem o limiar
-    # da L-084. Usa a geometria em memoria com os 180 min de app/docs/LEIS.md:116.
-    fonte = inspect.getsource(turnos)
-    importacao = "from ponto.motor_calculo_v2 import MotorBase as _MB"
-    limite = "_MB.CADASTRO_NAO_DESCREVE_MIN"
-    if fonte.count(importacao) != 2 or fonte.count(limite) != 3:
-        raise Insumo("revisar dependencias da geometria desta copia")
-    fonte = fonte.replace(importacao, "pass").replace(limite, "180")
-    escopo = {"__name__": turnos.__name__, "__file__": turnos.__file__}
-    exec(compile(fonte, turnos.__file__, "exec"), escopo)
-    return escopo["turnos_do_colab"]
-
-
-def normalizar_nome_padrao(s):
-    s = unicodedata.normalize("NFKD", s)
-    s = "".join(c for c in s if not unicodedata.combining(c))
-    return " ".join(s.upper().split())
-
-
-def ler_gabarito():
-    normalizar = globals().get("normalizar_nome_gab", normalizar_nome_padrao)
-    empresas_tsv = globals().get("EMPRESAS_TSV", EMPRESAS_TSV_PADRAO)
-    if not callable(normalizar) or not isinstance(empresas_tsv, dict):
-        raise Insumo("normalizador ou mapa de empresas invalido")
-    if not set(EMPRESAS).issubset(empresas_tsv.values()):
-        raise Insumo("mapa TSV sem todas as empresas do recorte")
-
-    texto_vm = globals().get("GAB_TSV")
-    entrada = (
-        open(GAB, "r", encoding="utf-8-sig", newline="")
-        if texto_vm is None
-        else io.StringIO(texto_vm.removeprefix("\ufeff"), newline="")
-    )
-    valores = defaultdict(list)
-    with entrada as arquivo:
-        leitor = csv.DictReader(arquivo, delimiter="\t", strict=True)
-        if tuple(leitor.fieldnames or ()) != COLUNAS:
-            raise Insumo("cabecalho TSV inesperado")
-        for row in leitor:
-            if None in row or any(value is None for value in row.values()):
-                raise Insumo(f"TSV linha={leitor.line_num} numero de campos invalido")
-            if row["cod_rubrica"].strip().lstrip("0") != "25":
-                continue
-            empresa = empresas_tsv.get(row["empresa"].strip())
-            if empresa is None:
-                raise Insumo(f"TSV linha={leitor.line_num} empresa sem mapa")
-            if empresa not in EMPRESAS:
-                continue
-            nome_hash = row["nome_sha256"].strip().lower()
-            ref = row["referencia"].strip()
-            if not re.fullmatch(r"[0-9a-f]{64}", nome_hash):
-                raise Insumo(f"TSV linha={leitor.line_num} hash invalido")
-            if not re.fullmatch(r"[0-9]+(?:,[0-9]{1,2})?", ref):
-                raise Insumo(f"TSV linha={leitor.line_num} referencia invalida")
-            valores[(empresa, nome_hash)].append(Decimal(ref.replace(",", ".")))
-    if not valores:
-        raise Insumo("TSV sem linhas da rubrica 25 no recorte")
-    return normalizar, valores
-
-
-def universo(empresa):
-    celulas = CelulaDia.objects.filter(
-        colaborador__empresa=empresa, data__range=(INI, FIM)
-    )
-    batidas = turnos.batidas_apuraveis(None).filter(
-        colaborador__empresa=empresa, timestamp__date__range=(INI, FIM)
-    )
-    mensais = dict(FechamentoMensal.objects.filter(
-        colaborador__empresa=empresa, ano=ANO, mes=MES
-    ).order_by().values_list("colaborador_id", "horas_noturnas"))
-    ids = set(mensais)
-    for qs in (celulas, batidas):
-        ids.update(qs.order_by().values_list("colaborador_id", flat=True).distinct())
-    return ids, mensais
-
-
-def minuto(ts):
-    if timezone.is_aware(ts):
-        ts = timezone.localtime(ts)
-    return ts.date().toordinal() * MIN_DIA + ts.hour * 60 + ts.minute
-
-
-def marca(dia, hora):
-    return minuto(datetime.combine(dia, hora))
-
-
-def trechos_previstos(dia, cel, ec, celulas):
-    dna = (cel.dna or {}) if cel is not None else {}
-    tipo = ec.tipo_escala if ec is not None else None
-    if ec is not None:
-        hi, hf, _, _ = ec.marcos_do_dia(dia, celulas=celulas)
-        pausas = ec.pausas_do_dia(dia, celulas=celulas)
-    else:
-        marcos = dna.get("marcos") or {}
-        horas = {
-            chave: datetime.strptime(hora, "%H:%M").time()
-            for _, chave, hora in CelulaDia.marcos_presentes(marcos)
-        }
-        hi, hf = horas.get("hi"), horas.get("hf")
-        pausas = [(horas.get(a), horas.get(z)) for a, z in CelulaDia.PARES_PAUSA_DNA]
-
-    livre = dna.get("intervalo_livre")
-    if livre is None and tipo is not None:
-        livre = tipo.intervalo_modo == tipo.INTERVALO_DURACAO
-    if livre and tipo is None:
-        raise LeiPendente("pausa por duracao sem modelo do dia")
-    duracao = intervalo_cadastrado(tipo, dia=dia)[0] if livre else 0
-
-    bordas = None
-    if hi is not None and hf is not None:
-        a, z = marca(dia, hi), marca(dia, hf)
-        bordas = (a, z + MIN_DIA if z <= a else z)
-
-    fixas = []
-    for inicio, fim in pausas:
-        if inicio is None and fim is None:
-            continue
-        if inicio is None or fim is None or bordas is None:
-            raise LeiPendente("pausa fixa com marcos incompletos")
-        a, z = marca(dia, inicio), marca(dia, fim)
-        if a < bordas[0]:
-            a += MIN_DIA
-        while z < a:
-            z += MIN_DIA
-        if not (bordas[0] <= a < z <= bordas[1]):
-            raise LeiPendente("pausa fixa fora dos marcos do dia")
-        if fixas and a < fixas[-1][1]:
-            raise LeiPendente("pausas fixas fora de ordem ou sobrepostas")
-        fixas.append((a, z))
-    if bordas is None and cel is not None and cel.trabalha is True:
-        raise LeiPendente("celula de trabalho sem marcos de inicio e fim")
-    return bordas, fixas, duracao
-
-
-def batidas_do_dia(do_dia):
-    pos = turnos._borda_posicional(do_dia)
-    if pos is not None:
-        primeiro, ultimo, (a, z) = pos
-        return (
-            [(minuto(primeiro.entrada.timestamp), minuto(ultimo.timestamp))],
-            [(minuto(a.timestamp), minuto(z.timestamp))],
-        )
-    trechos, pausas = [], []
-    for turno in do_dia:
-        if turno.entrada is None or turno.saida is None or turno.aberto:
-            raise LeiPendente("turno sem ambas as bordas confirmadas")
-        a, z = minuto(turno.entrada.timestamp), minuto(turno.saida.timestamp)
-        if z < a:
-            raise LeiPendente("bordas do turno invertidas")
-        trechos.append((a, z))
-        pausas.extend((minuto(i), minuto(f)) for i, f in turnos.intervalos_do_turno(turno))
-    return trechos, sorted(set(pausas))
-
-
-def pausas_pelas_batidas(reais, fixas, duracao):
-    # L-032 em app/docs/LEIS.md:80.
-    faltam = max(0, duracao - sum(z - a for a, z in reais))
-    usadas = set()
-    janelas = list(reais)
-    for a, z in fixas:
-        candidatas = [
-            par for par in reais
-            if abs(par[0] - a) <= 90 and abs(par[1] - z) <= 90
-        ]
-        if len(candidatas) > 1 or any(par in usadas for par in candidatas):
-            raise LeiPendente("casamento ambiguo de pausa batida com pausa fixa")
-        if candidatas:
-            par = candidatas[0]
-            usadas.add(par)
-            faltam += max(0, (z - a) - (par[1] - par[0]))
-        elif reais and len(fixas) == 1:
-            raise LeiPendente("pausa batida e janela fixa sem correspondencia")
-        else:
-            janelas.append((a, z))
-    return janelas, faltam
-
-
-def faixa_relogio(trechos, pausas, sem_posicao, prorrogacao):
-    # Minuto civil local em app/ponto/turnos.py:588 e prorrogacao em app/docs/LEIS.md:83.
-    pausa = {m for a, z in pausas for m in range(a, z)}
-    trabalho, noite = set(), set()
-    condicionais = defaultdict(dict)
-    for a, z in trechos:
-        parte = set(range(a, z)) - pausa
-        trabalho.update(parte)
-        noite.update(m for m in parte if m % MIN_DIA >= NOITE_INI or m % MIN_DIA < NOITE_FIM)
-        if not prorrogacao:
-            continue
-        for ordinal in range(a // MIN_DIA, z // MIN_DIA + 1):
-            virada = ordinal * MIN_DIA
-            cinco = virada + NOITE_FIM
-            madrugada = frozenset(parte.intersection(range(virada, cinco)))
-            cauda = parte.intersection(range(cinco, z))
-            if madrugada and cauda:
-                if len(madrugada) > sem_posicao:
-                    noite.update(cauda)
-                else:
-                    condicionais[cinco].setdefault(madrugada, set()).update(cauda)
-    if not 0 <= sem_posicao <= len(trabalho):
-        raise LeiPendente("duracao cadastrada excede o trecho disponivel ou e negativa")
-
-    # Em uma mesma madrugada, os trechos que passam das 05h compartilham
-    # o fim da janela. Cobrir a maior janela desativada cobre as menores.
-    # Preservar um minuto da menor janela ativa basta para todas as ativas.
-    opcoes = []
-    for por_madrugada in condicionais.values():
-        janelas = sorted(por_madrugada, key=len)
-        alternativas = [(janelas[-1], 0, set())]
-        cauda_ativa = set()
-        for i in range(len(janelas) - 1, -1, -1):
-            cauda_ativa.update(por_madrugada[janelas[i]])
-            removida = janelas[i - 1] if i else frozenset()
-            alternativas.append((removida, 1, cauda_ativa.copy()))
-        opcoes.append(alternativas)
-
-    # A duracao livre consome minutos disponiveis. Em cada cenario,
-    # o menor saldo maximiza o desconto noturno e o maior o minimiza.
-    minimo, maximo = len(trabalho), 0
-    for alternativas in product(*opcoes):
-        desconto_obrigatorio = set().union(*(p for p, _, _ in alternativas))
-        reservas = sum(r for _, r, _ in alternativas)
-        restantes = sem_posicao - len(desconto_obrigatorio)
-        if not 0 <= restantes <= len(trabalho) - len(desconto_obrigatorio) - reservas:
-            continue
-        noite_caso = noite.union(*(cauda for _, _, cauda in alternativas))
-        dentro = len(noite_caso - desconto_obrigatorio)
-        fora = len(trabalho) - len(desconto_obrigatorio) - dentro
-        minimo = min(minimo, dentro - min(restantes, dentro - reservas))
-        maximo = max(maximo, dentro - max(0, restantes - fora))
-    return minimo, maximo
-
-
-def faixa_legal(trechos, pausas, sem_posicao, regua, ciclo, cct_pendente):
-    inferior, superior = faixa_relogio(
-        trechos, pausas, sem_posicao, regua["prorrogacao_noturna_pos5h"]
-    )
-    if superior == 0:
-        return FAIXA_ZERO
-    if cct_pendente:
-        raise LeiPendente("regime ou aplicacao CCT sem resolucao")
-    if not ciclo:
-        raise LeiPendente("ciclo do turno sem cadastro para resolver hora reduzida")
-    fonte = regua["fonte"].upper()
-    if ciclo != "12x36" and ("SINEEPRES" in fonte or "SINDEPRESTEM" in fonte):
-        raise LeiPendente("hora de 60 min da clausula sem campo para este ciclo")
-    if ciclo == "12x36" and regua["hora_reduzida_afastada_12x36"]:
-        return Decimal(inferior), Decimal(superior)
-    return Decimal(inferior) * 8 / 7, Decimal(superior) * 8 / 7
-
-
-def faixa_mensal(faixas):
-    if any(faixa is None for faixa in faixas):
-        return None
-    inferior = sum((faixa[0] for faixa in faixas), ZERO)
-    superior = sum((faixa[1] for faixa in faixas), ZERO)
-    # Soma em minutos e aplica a unidade do TXT em app/folha/export.py:34.
-    return tuple(
-        Decimal(round(float(minutos / 60) * 100)) / 100
-        for minutos in (inferior, superior)
-    )
-
-
-def classificar(faixa, observado, precisao=None):
-    if faixa is None or observado is None:
-        return None
-    inferior, superior = faixa
-    abaixo, acima = observado - inferior, observado - superior
-    if precisao is not None:
-        abaixo, acima = abaixo.quantize(precisao), acima.quantize(precisao)
-    if abaixo < 0 or acima > 0:
-        return "fora"
-    return "faixa" if inferior < superior else "zero"
-
-
-def sondar_colab(colab, mensal, calcular_turnos, rubrica_ok, ref_gab):
-    eid, cid = colab.empresa_id, colab.pk
-    celulas = celulas_do_periodo([cid], INI, FIM)
-    linhas = {linha.data: linha for linha in DiaPago.objects.filter(
-        colaborador_id=cid, ano=ANO, mes=MES, versao="motor",
-        tipo=DiaPago.TIPO_DIA, data__range=(INI, FIM),
-    )}
-    por_dia = defaultdict(list)
-    a_disponivel = calcular_turnos is not None
-    if a_disponivel:
-        try:
-            for turno in calcular_turnos(colab, INI, FIM):
-                por_dia[turno.data_turno].append(turno)
-        except Exception as exc:
-            registrar(exc, "parear", eid, cid)
-            a_disponivel = False
-
-    dias = sorted({d for _, d in celulas} | linhas.keys() | por_dia.keys())
-    chaves = [(cid, d) for d in (dias or [FIM])]
-    vinculos = vinculos_dos_dias(chaves)
-    faixas_a, faixas_b = [], []
-    dias_a = Counter()
-    regime = (colab.empresa.regime_trabalhista or "").strip()
-
-    for chave in chaves:
-        dia = chave[1]
-        cel, ec = celulas.get(chave), vinculos[chave]
-        ciclo = (cel.dna or {}).get("tipo_ciclo") if cel is not None else None
-        if ciclo is None and ec is not None:
-            ciclo = ec.tipo_escala.tipo_ciclo
-        try:
-            regua = regua_para(colab, dia, tipo_ciclo=ciclo)
-            cct_dia = regime != "clt" and regua["regua_excedente"] != "legais"
-        except Exception as exc:
-            registrar(exc, "regua", eid, cid, dia)
-            regua = None
-        if not dias:
-            continue
-
-        a = FAIXA_ZERO if a_disponivel and not por_dia[dia] else None
-        b = FAIXA_ZERO if cel is not None and cel.trabalha is False else None
-        if regua is not None:
-            cadastro = None
-            if por_dia[dia] or (cel is not None and cel.trabalha is True):
-                try:
-                    cadastro = trechos_previstos(dia, cel, ec, celulas)
-                except Exception as exc:
-                    registrar(exc, "marcos", eid, cid, dia)
-
-            if a_disponivel and por_dia[dia] and cadastro is not None:
-                try:
-                    trechos, reais = batidas_do_dia(por_dia[dia])
-                    _, fixas, duracao = cadastro
-                    pausas, faltam = pausas_pelas_batidas(reais, fixas, duracao)
-                    a = faixa_legal(trechos, pausas, faltam, regua, ciclo, cct_dia)
-                except Exception as exc:
-                    registrar(exc, "batidas", eid, cid, dia)
-
-            if cel is not None and cel.trabalha is True and cadastro is not None:
-                try:
-                    bordas, fixas, duracao = cadastro
-                    b = faixa_legal([bordas], fixas, duracao, regua, ciclo, cct_dia)
-                except Exception as exc:
-                    registrar(exc, "escala", eid, cid, dia)
-
-        if cel is not None and cel.trabalha is None:
-            registrar(LeiPendente("celula com trabalha indeterminado"), "escala", eid, cid, dia)
-
-        faixas_a.append(a)
-        if cel is not None:
-            faixas_b.append(b)
-        rub = rubricas_do_dia(linhas.get(dia))
-        gravado = Decimal(str(rub["noturnas"])) * 60 if rub["lavrada"] else None
-        classe_a = classificar(a, gravado, PREC_DIA) if rubrica_ok else None
-        if classe_a is not None:
-            dias_a[classe_a] += 1
-        detalhar(
-            "DIA", eid, cid, dia=dia, faixa_a_min=a, gravado_min=gravado,
-            faixa_b_min=b, dif_a=classe_a, dif_b=None,
-        )
-
-    ref_a = faixa_mensal(faixas_a) if a_disponivel else None
-    ref_b = faixa_mensal(faixas_b) if celulas else None
-    classe_a = classificar(ref_a, mensal) if rubrica_ok else None
-    classe_b = classificar(ref_b, ref_gab) if rubrica_ok else None
-    detalhar(
-        "COLAB", eid, cid, faixa_a_ref=ref_a, ref_mensal=mensal,
-        faixa_b_ref=ref_b, ref_gab=ref_gab, dif_a=classe_a, dif_b=classe_b,
-    )
-    return classe_a, classe_b, dias_a
-
-
-def main():
-    resultados = {eid: Counter() for eid in EMPRESAS}
-    try:
-        calcular_turnos = geometria()
-    except Exception as exc:
-        registrar(exc, "geometria")
-        calcular_turnos = None
-    try:
-        gabarito = ler_gabarito()
-    except Exception as exc:
-        registrar(exc, "gabarito")
-        gabarito = None
-
-    universo_incompleto = 0
-    for eid, contagem in resultados.items():
-        try:
-            empresa = Empresa.objects.get(pk=eid)
-            ids, mensais = universo(empresa)
-            contagem["colabs"] = len(ids)
-            colabs = Colaborador.objects.select_related("empresa").in_bulk(ids)
-        except Exception as exc:
-            registrar(exc, "universo", eid)
-            universo_incompleto += 1
-            continue
-
-        rubrica_ok = janela_ok = False
-        try:
-            janela_ok
-
-[truncado em 20000 de 23797 caracteres]
-
-## 07/12 10:27 · sessao d2e764a95922 · ORACULO-E6-43-DEFEITOS · leitura · origem=Code
-
-RESUMO: achado | proximo: rodar a c2 na VM com o mesmo GAB_TSV | onde: app/ponto/turnos.py:713
-
-## Causa provável
-
-A c1 passa `a` e `z` diretamente a `minuto()` no ramo de borda posicional. Ali, `_borda_posicional()` devolve duas instâncias de `Batida` como pontas da pausa. O acesso que falha é a leitura de `utcoffset` em `timezone.is_aware(ts)` quando `ts` ainda é uma `Batida`. A correção é ler `a.timestamp` e `z.timestamp`, exatamente como faz o consumidor no app. No ramo comum, `intervalos_do_turno()` já devolve pares de timestamps. `app/ponto/turnos.py:680`, `app/ponto/turnos.py:687`, `app/ponto/turnos.py:713`, `app/ponto/models.py:26`, `app/ponto/turnos.py:528`, `app/ponto/turnos.py:797`, `app/ponto/turnos.py:866`
-
-`Turno` tem `entrada`, `saida` e `aberto`. A borda posicional exige uma entrada e um par de pausa concreto. No ramo comum, a guarda existente transforma a falta de borda em `LeiPendente("turno sem ambas as bordas confirmadas")`. A escala admite vínculo `None`, já tratado pela sonda, e `tipo_escala` é obrigatório quando há vínculo. Na régua, `fonte` vem de texto composto ou de `Sindicato.nome`, que é `CharField`. Esses contratos sustentam os acessos atuais da sonda. `app/ponto/turnos.py:43`, `app/ponto/turnos.py:319`, `app/ponto/turnos.py:675`, `app/ponto/turnos.py:680`, `app/escala/alimentacao.py:347`, `app/escala/models.py:874`, `app/escala/models.py:117`, `app/core/regua_cct.py:354`, `app/core/regua_cct.py:379`, `app/core/models.py:35`
-
-Em memória, reproduzi o `AttributeError` da c1 e conferi a pausa de 45 minutos na c2, o ramo com pausa marcada, o motivo para turno aberto e o último quadro da sonda sob `exec`. A confirmação de que esse defeito responde pelos episódios agregados da VM e a execução integral da c2 em produção ficam [nao verificado]. `app/ponto/turnos.py:658`, `app/ponto/turnos.py:713`, `app/ponto/turnos.py:866`, `bin/sonda_leitura.sh:240`
-
-## Sonda c2
-
-O bloco contém o código completo. Na VM, mantenha antes dele a atribuição `GAB_TSV` da c1, com o mesmo conteúdo. O carregador conserva a leitura pelo caminho `GAB` quando esse arquivo está visível. O envelope monta `/app/logs` em `tmpfs`, por isso a execução pelo mesmo envelope usa o TSV injetado. O conteúdo do `r.md` segue nesta resposta, conforme a regra de só leitura. `sonda_c1.py:7`, `bin/sonda_leitura.sh:203`, `bin/sonda_leitura.sh:238`, `app/docs/RELATO.md:913`
-
-```python
-import unicodedata as _ud
-def normalizar_nome_gab(s):
-    s = _ud.normalize('NFKD', s)
-    s = ''.join(c for c in s if not _ud.combining(c))
-    return ' '.join(s.upper().split())
-EMPRESAS_TSV = {"ja": 2, "jsp": 3, "g3": 4}
-
-import builtins
-import csv
-import inspect
-import io
-import json
-import re
-from collections import Counter, defaultdict
-from datetime import date, datetime, timedelta
-from decimal import Decimal
-from hashlib import sha256
-from unittest.mock import patch
-
-from django.utils import timezone
-
-from colaboradores.models import Colaborador, Empresa
-from core.regua_cct import regua_para
-from escala.alimentacao import celulas_do_periodo, vinculos_dos_dias
-from escala.models import CelulaDia
-from folha.export import _rubricas_map, janela_competencia
-from ponto import turnos
-from ponto.juiz_batida import intervalo_cadastrado
-from ponto.models import DiaPago, FechamentoMensal
-from ponto.services.dia_pago import rubricas_do_dia
-
-ANO, MES = 2026, 11
-INI, FIM = date(2026, 10, 21), date(2026, 11, 20)
-EMPRESAS = (2, 3, 4)
-GAB = "logs/INVENTARIO-PELA-REGRA/gabarito_c1/gabarito_hash.tsv"
-COLUNAS = ("empresa", "cod_colab", "nome_sha256", "cod_rubrica", "referencia")
-ZERO = Decimal(0)
-CENT = Decimal("0.01")
-PREC_DIA = Decimal("0.000001")
-MIN_DIA, NOITE_INI, NOITE_FIM = 1440, 22 * 60, 5 * 60
-
-ERROS = []
-DETALHES = []
-
-ATRIBUTO_PUBLICO = re.compile(
-    r"'(?:Batida|Turno|NoneType|datetime|date|time|str|dict|list|tuple|int|bool|Decimal|"
-    r"EscalaColaborador|TipoEscala|CelulaDia)' object has no attribute "
-    r"'(?:timestamp|utcoffset|tzinfo|date|hour|minute|localtime|replace|total_seconds|"
-    r"entrada|saida|aberto|batidas|tipo|data_turno|tipo_escala|tipo_ciclo|"
-    r"intervalo_modo|INTERVALO_DURACAO|marcos_do_dia|pausas_do_dia|"
-    r"dna|trabalha|get|upper|strip|split)'"
-)
-
-
-class Insumo(ValueError):
-    pass
-
-
-class LeiPendente(ValueError):
-    pass
-
-
-def mensagem_publica(exc):
-    try:
-        msg = " ".join(str(exc).splitlines())
-    except Exception:
-        return "[mensagem indisponivel]"
-    if isinstance(exc, (Insumo, LeiPendente)):
-        return msg[:200]
-    if isinstance(exc, AttributeError) and ATRIBUTO_PUBLICO.fullmatch(msg):
-        return msg[:200]
-    if isinstance(exc, OSError):
-        return "falha de leitura"
-    return "[mensagem ocultada por privacidade]"
-
-
-def registrar(exc, etapa, empresa=None, cid=None, dia=None):
-    partes = [f"etapa={etapa}"]
-    if empresa is not None:
-        partes.append(f"empresa={empresa}")
-    if cid is not None:
-        partes.append(f"colab_id={cid}")
-    if dia is not None:
-        partes.append(f"dia={dia}")
-    if not isinstance(exc, (LeiPendente, Insumo)):
-        quadro = exc.__traceback__
-        linha = None
-        while quadro is not None:
-            frame = quadro.tb_frame
-            if (frame.f_globals is globals()
-                    and frame.f_code.co_filename == registrar.__code__.co_filename):
-                linha = quadro.tb_lineno
-            quadro = quadro.tb_next
-        if linha is not None:
-            partes.append(f"em=sonda.py:{linha}")
-    partes.append(f"msg={mensagem_publica(exc)}")
-    ERROS.append((empresa, f"ERRO {type(exc).__name__} {' '.join(partes)}"))
-
-
-def geometria():
-    # Na cópia, os únicos dois imports locais desse cálculo buscam o
-    # limiar da L-084 (app/ponto/turnos.py:1447 e :1708).
-    # Executa em namespace privado a mesma geometria, com o limiar escrito
-    # em app/docs/LEIS.md:116. Não altera o módulo nem o arquivo.
-    fonte = inspect.getsource(turnos)
-    nome_modulo = "ponto." + "motor_calculo_v2"
-    importacao = f"from {nome_modulo} import {'Motor' + 'Base'} as _MB"
-    limite = "_MB.CADASTRO_NAO_DESCREVE_MIN"
-    if fonte.count(importacao) != 2 or fonte.count(limite) != 3:
-        raise Insumo("revisar dependencias da geometria desta copia")
-    fonte = fonte.replace(importacao, "pass").replace(limite, "180")
-    escopo = {"__name__": turnos.__name__, "__file__": turnos.__file__}
-    exec(compile(fonte, turnos.__file__, "exec"), escopo)
-    return escopo["turnos_do_colab"]
-
-
-def ler_gabarito():
-    normalizar = globals().get("normalizar_nome_gab")
-    empresas_tsv = globals().get("EMPRESAS_TSV")
-    if not callable(normalizar) or not isinstance(empresas_tsv, dict):
-        raise Insumo("faltam normalizador original e mapa de empresas do produtor TSV")
-    if not set(EMPRESAS).issubset(empresas_tsv.values()):
-        raise Insumo("mapa TSV sem todas as empresas do recorte")
-
-    texto_vm = globals().get("GAB_TSV")
-    entrada = (
-        open(GAB, "r", encoding="utf-8-sig", newline="")
-        if texto_vm is None
-        else io.StringIO(texto_vm.removeprefix("\ufeff"), newline="")
-    )
-    valores = defaultdict(list)
-    with entrada as arquivo:
-        leitor = csv.DictReader(arquivo, delimiter="\t", strict=True)
-        if tuple(leitor.fieldnames or ()) != COLUNAS:
-            raise Insumo("cabecalho TSV inesperado")
-        for row in leitor:
-            if None in row or any(value is None for value in row.values()):
-                raise Insumo(f"TSV linha={leitor.line_num} numero de campos invalido")
-            if row["cod_rubrica"].strip().lstrip("0") != "25":
-                continue
-            empresa = empresas_tsv.get(row["empresa"].strip())
-            if empresa is None:
-                raise Insumo(f"TSV linha={leitor.line_num} empresa sem mapa")
-            if empresa not in EMPRESAS:
-                continue
-            nome_hash = row["nome_sha256"].strip().lower()
-            ref = row["referencia"].strip()
-            if not re.fullmatch(r"[0-9a-f]{64}", nome_hash):
-                raise Insumo(f"TSV linha={leitor.line_num} hash invalido")
-            if not re.fullmatch(r"[0-9]+(?:,[0-9]{1,2})?", ref):
-                raise Insumo(f"TSV linha={leitor.line_num} referencia invalida")
-            valores[(empresa, nome_hash)].append(Decimal(ref.replace(",", ".")))
-    if not valores:
-        raise Insumo("TSV sem linhas da rubrica 25 no recorte")
-    return normalizar, valores
-
-
-def universo(empresa):
-    celulas = CelulaDia.objects.filter(
-        colaborador__empresa=empresa, data__range=(INI, FIM)
-    )
-    batidas = turnos.batidas_apuraveis(None).filter(
-        colaborador__empresa=empresa, timestamp__date__range=(INI, FIM)
-    )
-    mensais = dict(FechamentoMensal.objects.filter(
-        colaborador__empresa=empresa, ano=ANO, mes=MES
-    ).order_by().values_list("colaborador_id", "horas_noturnas"))
-    ids = set(mensais)
-    for qs in (celulas, batidas):
-        ids.update(qs.order_by().values_list("colaborador_id", flat=True).distinct())
-    return ids, mensais
-
-
-def minuto(ts):
-    if timezone.is_aware(ts):
-        ts = timezone.localtime(ts)
-    return ts.date().toordinal() * MIN_DIA + ts.hour * 60 + ts.minute
-
-
-def marca(dia, hora):
-    return minuto(datetime.combine(dia, hora))
-
-
-def trechos_previstos(colab, dia, cel, ec, celulas):
-    dna = (cel.dna or {}) if cel is not None else {}
-    tipo = ec.tipo_escala if ec is not None else None
-    if ec is not None:
-        hi, hf, _, _ = ec.marcos_do_dia(dia, celulas=celulas)
-        pausas = ec.pausas_do_dia(dia, celulas=celulas)
-    else:
-        marcos = dna.get("marcos") or {}
-        horas = {
-            chave: datetime.strptime(hora, "%H:%M").time()
-            for _, chave, hora in CelulaDia.marcos_presentes(marcos)
-        }
-        hi, hf = horas.get("hi"), horas.get("hf")
-        pausas = [(horas.get(a), horas.get(z)) for a, z in CelulaDia.PARES_PAUSA_DNA]
-
-    livre = dna.get("intervalo_livre")
-    if livre is None and tipo is not None:
-        livre = tipo.intervalo_modo == tipo.INTERVALO_DURACAO
-    if livre and tipo is None:
-        raise LeiPendente("pausa por duracao sem modelo do dia")
-    duracao = intervalo_cadastrado(tipo, dia=dia)[0] if livre else 0
-
-    bordas = None
-    if hi is not None and hf is not None:
-        a, z = marca(dia, hi), marca(dia, hf)
-        bordas = (a, z + MIN_DIA if z <= a else z)
-
-    fixas = []
-    for inicio, fim in pausas:
-        if inicio is None and fim is None:
-            continue
-        if inicio is None or fim is None or bordas is None:
-            raise LeiPendente("pausa fixa com marcos incompletos")
-        a, z = marca(dia, inicio), marca(dia, fim)
-        if a < bordas[0]:
-            a += MIN_DIA
-        while z < a:
-            z += MIN_DIA
-        if not (bordas[0] <= a < z <= bordas[1]):
-            raise LeiPendente("pausa fixa fora dos marcos do dia")
-        if fixas and a < fixas[-1][1]:
-            raise LeiPendente("pausas fixas fora de ordem ou sobrepostas")
-        fixas.append((a, z))
-    if bordas is None and cel is not None and cel.trabalha is True:
-        raise LeiPendente("celula de trabalho sem marcos de inicio e fim")
-    return bordas, fixas, duracao
-
-
-def batidas_do_dia(do_dia):
-    pos = turnos._borda_posicional(do_dia)
-    if pos is not None:
-        primeiro, ultimo, (a, z) = pos
-        return (
-            [(minuto(primeiro.entrada.timestamp), minuto(ultimo.timestamp))],
-            [(minuto(a.timestamp), minuto(z.timestamp))],
-        )
-    trechos, pausas = [], []
-    for turno in do_dia:
-        if turno.entrada is None or turno.saida is None or turno.aberto:
-            raise LeiPendente("turno sem ambas as bordas confirmadas")
-        a, z = minuto(turno.entrada.timestamp), minuto(turno.saida.timestamp)
-        if z < a:
-            raise LeiPendente("bordas do turno invertidas")
-        trechos.append((a, z))
-        pausas.extend((minuto(i), minuto(f)) for i, f in turnos.intervalos_do_turno(turno))
-    return trechos, sorted(set(pausas))
-
-
-def pausas_pelas_batidas(reais, fixas, duracao):
-    # L-032 e envelope do pareador em app/ponto/turnos.py:1234-1239.
-    faltam = max(0, duracao - sum(z - a for a, z in reais))
-    usadas = set()
-    janelas = list(reais)
-    for a, z in fixas:
-        candidatas = [
-            par for par in reais
-            if abs(par[0] - a) <= 90 and abs(par[1] - z) <= 90
-        ]
-        if len(candidatas) > 1 or any(par in usadas for par in candidatas):
-            raise LeiPendente("casamento ambiguo de pausa batida com pausa fixa")
-        if candidatas:
-            par = candidatas[0]
-            usadas.add(par)
-            faltam += max(0, (z - a) - (par[1] - par[0]))
-        elif reais and len(fixas) == 1:
-            raise LeiPendente("pausa batida e janela fixa sem correspondencia")
-        else:
-            janelas.append((a, z))
-    return janelas, faltam
-
-
-def minutos_noturnos(trechos, pausas, sem_posicao, prorrogacao):
-    # Minuto civil local (app/ponto/turnos.py:567 e :588).
-    # União evita contar a mesma marca ou janela duas vezes.
-    pausa = {m for a, z in pausas for m in range(a, z)}
-    trabalho, noite = set(), set()
-    for a, z in trechos:
-        parte = set(range(a, z)) - pausa
-        trabalho.update(parte)
-        noite.update(m for m in parte if m % MIN_DIA >= NOITE_INI or m % MIN_DIA < NOITE_FIM)
-        if not prorrogacao:
-            continue
-        for ordinal in range(a // MIN_DIA, z // MIN_DIA + 1):
-            virada = ordinal * MIN_DIA
-            cinco = virada + NOITE_FIM
-            if z <= cinco:
-                continue
-            madrugada = sum(m in parte for m in range(virada, cinco))
-            cauda = parte.intersection(range(cinco, z))
-            if madrugada and cauda:
-                if madrugada <= sem_posicao:
-                    raise LeiPendente("pausa sem posicao pode mudar a prorrogacao")
-                noite.update(cauda)
-
-    if sem_posicao > len(trabalho):
-        raise LeiPendente("duracao cadastrada excede o trecho disponivel")
-    # Menor e maior desconto noturno possíveis para a duração sem posição.
-    minimo = max(0, sem_posicao - len(trabalho - noite))
-    maximo = min(len(noite), sem_posicao)
-    if minimo != maximo:
-        raise LeiPendente("posicao da pausa cadastrada muda os minutos noturnos")
-    return len(noite) - minimo
-
-
-def minutos_legais(trechos, pausas, sem_posicao, regua, ciclo, cct_pendente):
-    relogio = minutos_noturnos(
-        trechos, pausas, sem_posicao, regua["prorrogacao_noturna_pos5h"]
-    )
-    if not relogio:
-        return ZERO
-    if cct_pendente:
-        raise LeiPendente("regime ou aplicacao CCT sem resolucao")
-    if not ciclo:
-        raise LeiPendente("ciclo do turno sem cadastro para resolver hora reduzida")
-    fonte = regua["fonte"].upper()
-    if ciclo != "12x36" and ("SINEEPRES" in fonte or "SINDEPRESTEM" in fonte):
-        raise LeiPendente("hora de 60 min da clausula sem campo para este ciclo")
-    if ciclo == "12x36" and regua["hora_reduzida_afastada_12x36"]:
-        return Decimal(relogio)
-    return Decimal(relogio) * 8 / 7
-
-
-def referencia(minutos):
-    # Mesma unidade e operação de arredondamento do TXT
-    # (app/folha/export.py:34-43), aplicada depois da soma mensal.
-    if minutos is None:
-        return None
-    return Decimal(round(float(minutos / 60) * 100)) / 100
-
-
-def total(valores):
-    return None if any(v is None for v in valores) else sum(valores, ZERO)
-
-
-def subtrair(a, b):
-    return None if a is None or b is None else a - b
-
-
-def json_detalhe(obj):
-    return json.dumps(obj, ensure_ascii=True, default=str, separators=(",", ":"))
-
-
-def sondar_colab(colab, mensal, calcular_turnos, rubrica_ok, ref_gab):
-    eid, cid = colab.empresa_id, colab.pk
-    celulas = celulas_do_periodo([cid], INI, FIM)
-    linhas = {linha.data: linha for linha in DiaPago.objects.filter(
-        colaborador_id=cid, ano=ANO, mes=MES, versao="motor",
-        tipo=DiaPago.TIPO_DIA, data__range=(INI, FIM),
-    )}
-    por_dia = defaultdict(list)
-    a_disponivel = calcular_turnos is not None
-    if a_disponivel:
-        try:
-            for turno in calcular_turnos(colab, INI, FIM):
-                por_dia[turno.data_turno].append(turno)
-        except Exception as exc:
-            registrar(exc, "parear", eid, cid)
-            a_disponivel = False
-
-    dias = sorted({d for _, d in celulas} | linhas.keys() | por_dia.keys())
-    chaves = [(cid, d) for d in (dias or [FIM])]
-    vinculos = vinculos_dos_dias(chaves)
-    valores_a, valores_b, dias_diff = [], [], []
-    cct_pendente = False
-    sem_linha_diaria = 0
-    regime = (colab.empresa.regime_trabalhista or "").strip()
-
-    for chave in chaves:
-        dia = chave[1]
-        cel, ec = celulas.get(chave), vinculos[chave]
-        ciclo = ((cel.dna or {}).get("tipo_ciclo") if cel is not None else None)
-        if ciclo is None and ec is not None:
-            ciclo = ec.tipo_escala.tipo_ciclo
-        try:
-            regua = regua_para(colab, dia, tipo_ciclo=ciclo)
-            cct_dia = regime != "clt" and regua["regua_excedente"] != "legais"
-            cct_pendente |= cct_dia
-        except Exception as exc:
-            registrar(exc, "regua", eid, cid, dia)
-            regua = None
-        if not dias:
-            continue
-
-        a = ZERO if a_disponivel and not por_dia[dia] else None
-        b = ZERO if cel is not None and cel.trabalha is False else None
-        if regua is not None:
-            cadastro = None
-            if por_dia[dia] or (cel is not None and cel.trabalha is True):
-                try:
-                    cadastro = trechos_previstos(colab, dia, cel, ec, celulas)
-                except Exception as exc:
-                    registrar(exc, "marcos", eid, cid, dia)
-
-            if a_disponivel and por_dia[dia] and cadastro is not None:
-                try:
-                    trechos, reais = batidas_do_dia(por_dia[dia])
-                    _, fixas, duracao = cadastro
-                    pausas, faltam = pausas_pelas_batidas(reais, fixas, duracao)
-                    a = minutos_legais(trechos, pausas, faltam, regua, ciclo, cct_dia)
-                except Exception as exc:
-                    registrar(exc, "batidas", eid, cid, dia)
-
-            if cel is not None and cel.trabalha is True and cadastro is not None:
-                try:
-                    bordas, fixas, duracao = cadastro
-                    b = minutos_legais([bordas], fixas, duracao, regua, ciclo, cct_dia)
-                except Exception as exc:
-                    registrar(exc, "escala", eid, cid, dia)
-
-        if cel is not None and cel.trabalha is None:
-            registrar(LeiPendente("celula com trabalha indeterminado"), "escala", eid, cid, dia)
-
-        valores_a.append(a)
-        if cel is not None:
-            valores_b.append(b)
-        rub = rubricas_do_dia(linhas.get(dia))
-        gravado = Decimal(str(rub["noturnas"])) * 60 if rub["lavrada"] else None
-        if gravado is None:
-            sem_linha_diaria += 1
-        dif = subtrair(a, gravado)
-        if dif is not None and dif.quantize(PREC_DIA) != 0:
-            dias_diff.append(dia.isoformat())
-        DETALHES.append((
-            "DIA", eid, cid,
-            dict(dia=dia, min_lei=a, min_gravado=gravado,
-                 min_previsto=b, dif_a_min=dif.quantize(PREC_DIA) if dif is not None else None),
-        ))
-
-    ref_a = referencia(total(valores_a)) if a_disponivel else None
-    ref_b = referencia(total(valores_b)) if celulas else None
-    soma_diaria = (
-        referencia(sum((Decimal(str(rubricas_do_dia(l)["noturnas"])) * 60
-                        for l in linhas.values()), ZERO))
-        if linhas else None
-    )
-    return dict(
-        dif_a=subtrair(ref_a, mensal) if rubrica_ok else None,
-        dif_b=subtrair(ref_b, ref_gab) if rubrica_ok else None,
-        dias=dias_diff,
-        ref_batidas=ref_a, ref_mensal=mensal, ref_escala=ref_b, ref_gab=ref_gab,
-        mensal_menos_diarios_disponiveis=subtrair(mensal, soma_diaria),
-  
-
-[truncado em 20000 de 26183 caracteres]
-
-_11178 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11188 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
