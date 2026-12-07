@@ -1,7 +1,13 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 11:10** · publicado em **07/12/2026 11:13** (UTC-3)
+> Ultima resposta processada: **07/12/2026 11:20** · publicado em **07/12/2026 11:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 11:20 · sessao 91904b6d8c2f · CADEIA-DO-CONTRATO-20 · construtor · origem=Code
+
+Entreguei as duas correções de texto no [r.md](/home/ronald/wt-codex-cadeia-do-contrato-20-103248/app/r.md:1), com o diff unificado e as linhas de cada troca. Confirmei que nenhum booleano ou lógica mudou. O `py_compile` passou nos dois módulos com saída em memória. [Verificações](/home/ronald/wt-codex-cadeia-do-contrato-20-103248/app/r.md:6) [nao verificado]
+
+O mutante `p4_c2` põe `verde=False` na célula e mantém o R6 em 19/20, o que deve fazer falhar o selo que compara a frase do R6 com a do juiz. Os resultados históricos de `p4_c2` e `p4_c3` vieram do brief [nao verificado]. [Descrição do mutante](/home/ronald/wt-codex-cadeia-do-contrato-20-103248/app/r.md:5) [nao verificado]
 
 ## 07/12 11:10 · sessao 0186927ed6f9 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · leitura · origem=Code
 
@@ -2585,18 +2591,4 @@ RESUMO: bloqueia 1 | proximo: alinhar o teste do desfazer à porta real e repeti
 
 **Motor e INTERVALO.** RED desta obra falhando no `MotorComercial` [nao verificado]. O aval da FOLHA cobre a defasagem do gravado por evento. O `!` de motor da L-031/V2 é exclusivo de `INTERVALO-PRE-ASSINALADO-CONTRATO`. Se aparecer um RED que exija tocar o motor fora do aval, registrar no topo do RELATO uma linha `lei:` como pergunta com os valores observado e esperado, conforme L-117. `app/docs/BACKLOG.md:2577,2851` (main) · `CLAUDE.md:119` · `app/docs/LEIS.md:79,138`.
 
-## 07/12 10:04 · sessao 787e10749592 · - · - · origem=Ronald (tmux)
-
-**RED L-031, 16 subcasos — CURA.** O método foi acrescentado em `app/ponto/tests/test_he_intra_dobrada.py:78`. No main `c42327017`, `_roda` passa direto ao RED anterior em `app/ponto/tests/test_he_intra_dobrada.py:66–77`. Os oito casos de cada motor chegam à última asserção, depois das verificações de previsto, desconto, indenização, trabalhado e HE. `app/ponto/tests/test_he_intra_dobrada.py:89–115`.
-
-**Causa.** A comparação de dois `ResultadoMes` compara também `dia_da_jornada`, indexado pelo `id()` de cada período recém-criado. As duas execuções têm chaves diferentes para a mesma data. O mapa já existia no main, em `app/ponto/motor_calculo_v2.py:313,2744,3011`, e o RED novo expõe essa diferença na cura em `app/ponto/motor_calculo_v2.py:313,2795–2797,3064`.
-
-**Próxima volta.** Preservar as verificações de negócio e a repetição. Comparar a associação ao dia por período correspondente, consultando o seu `id()` em cada resultado. A idempotência segue exigida pela L-110. `app/ponto/tests/test_he_intra_dobrada.py:104–115`, `app/docs/LEIS.md:136`.
-
-**MotorComercial.** Está no escopo do V2, que autoriza o motor em função da escala e do intervalo cadastrado, e já chama a mesma apuração de pré-assinalação na cura. Os oito subcasos chegaram à mesma comparação de identidades. A correção é no selo e segue a L-117. `app/docs/BACKLOG.md:2851` no main, `app/ponto/motor_calculo_v2.py:3584–3598`, `app/docs/LEIS.md:138`.
-
-**Apoio ao D1.** A cura toma duas extremidades do par como ausência de batida de intervalo, mas o caso existente identifica a primeira batida exatamente em `hii` e cobra pela O271/L-093. O gate deve respeitar a classificação já vigente e preservar os controles E2/E5. Apenas receber o rótulo `hii` por alinhamento de custo não prova uma batida de intervalo cumprida. `app/ponto/motor_calculo_v2.py:2087–2095,2415–2425`, `app/escala/utils.py:477–490,647–655`, `app/ponto/tests/test_o280_bateria_da_lei.py:5840–5851,5896–5904,5926–5930`.
-
-**Apoio à Fatia 2.** O BACKLOG registra o mesmo selo vermelho no main, a rotação do registro e a obra específica que deve corrigir seu leitor. A execução exatamente em `c42327017` permanece [nao verificado]. `app/docs/BACKLOG.md:1913`, `app/docs/RELATO.md:674`.
-
-_11168 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11169 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
