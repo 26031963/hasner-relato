@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 09:18** · publicado em **07/12/2026 09:19** (UTC-3)
+> Ultima resposta processada: **07/12/2026 09:24** · publicado em **07/12/2026 09:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 09:24 · sessao c7f9226afefd · ATELA-PERGUNTA-PROPRIA-SEM-PAR · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: isolar o teste de aprovação na obra e no main com timeout e pilha | onde: app/ponto/services/cartorio.py:2368
+
+**1. Último bloco.** Os dois recortes terminam no mesmo ponto **da saída** de `reavaliar_ausencias_lancadas` com `--apply --suspender`. O comando encontrou uma cobrança viva, registrou `silenciou` e imprimiu `APLICADO: 0 chamados reconciliados. {'silenciou': 1}` na última instrução de `handle()`. [app/ponto/management/commands/reavaliar_ausencias_lancadas.py:39](/home/ronald/codex_ws/35506c04c5add29c3cef322816f524986778d589/app/ponto/management/commands/reavaliar_ausencias_lancadas.py:39), [app/ponto/management/commands/reavaliar_ausencias_lancadas.py:57](/home/ronald/codex_ws/35506c04c5add29c3cef322816f524986778d589/app/ponto/management/commands/reavaliar_ausencias_lancadas.py:57)
+
+O primeiro candidato é `PendenteSuspendeCobrancaTest.test_MORDE_aprovar_pela_porta_fecha_por_lastro`. Ele produz esse bloco em `_varrer()` e em seguida chama `decidir()` dentro de `captureOnCommitCallbacks(execute=True)`. Outros métodos da classe usam `_varrer()`, e a suíte roda com quatro processos por padrão. O método exato em execução quando cada corrida parou segue [nao verificado]. [app/chamados/tests/test_s4_pendente_suspende_cobranca.py:46](/home/ronald/codex_ws/35506c04c5add29c3cef322816f524986778d589/app/chamados/tests/test_s4_pendente_suspende_cobranca.py:46), [app/chamados/tests/test_s4_pendente_suspende_cobranca.py:81](/home/ronald/codex_ws/35506c04c5add29c3cef322816f524986778d589/app/chamados/tests/test_s4_pendente_suspende_cobranca.py:81), `bin/suite.sh:191`
+
+**2. Espera possível e relação com o diff.** O silenciamento toma a trava do colaborador dentro da transação do `TestCase`. A aprovação salva a ausência e o signal chama `julgar_celula`. Com a trava do colaborador registrada e a da empresa ausente, `julgar_celula` agenda **a si própria** em `on_commit`, antes mesmo de consultar se a célula existe. Executar o callback sem encerrar a transação mantém a condição e acrescenta outro callback à fila. Na sonda em memória da função da cópia, cinco execuções acrescentaram cinco callbacks e fizeram zero consultas de célula. Ao simular a liberação da trava, a chamada consultou a célula e parou de reagendar. [app/chamados/services/arquivo.py:170](/home/ronald/codex_ws/35506c04c5add29c3cef322816f524986778d589/app/chamados/services/arquivo.py:170), `app/chamados/models.py:511`, `app/chamados/services/trava_do_colaborador.py:39`, `app/ponto/services/ausencia.py:989`, `app/ponto/signals.py:170`, [app/ponto/services/cartorio.py:2368](/home/ronald/codex_ws/35506c04c5add29c3cef322816f524986778d589/app/ponto/services/cartorio.py:2368)
+
+O hunk visível do diff que acrescenta `reler_lote=True` entra por `rejulgar_furos_do_vinculo`, do desfazimento da régua. O caminho deste teste entra por `post_save(Ausencia) → julgar_celula`, e o reagendamento acontece antes de `julgar_colab`. O anexo do diff acaba no meio do hunk de `detectar_ausencias.py`. A presença ou ausência da mudança em `cartorio.py:2368` no diff completo, e a atribuição do travamento a ela, seguem [nao verificado]. `diff_c11.patch` (hunk `@@ -693,7 +693,7`), `app/escala/regua_defesa.py:696`, `app/escala/regua_defesa.py:728`, `app/ponto/management/commands/detectar_ausencias.py:681`, `app/ponto/services/cartorio.py:2371`, `app/ponto/services/cartorio.py:2395`
+
+**3. Prova no main.** No ambiente de CI, a partir de `app/`, rode o mesmo método na obra e no main, com a mesma imagem e o mesmo limite. Timeout com a mesma pilha de reagendamento nos dois confirma que o defeito já existia no main. Se só a obra reproduzir, compare o ramo de `julgar_celula` e seus chamadores entre as duas árvores. O teste Django e a comparação com o main seguem [nao verificado]. `bin/suite.sh:890`, `app/chamados/tests/test_s4_pendente_suspende_cobranca.py:81`, `app/ponto/services/cartorio.py:2368`
+
+```sh
+(ulimit -c 0
+ timeout -s ABRT -k 10s 180s python -B -u -X faulthandler manage.py test \
+   chamados.tests.test_s4_pendente_suspende_cobranca.PendenteSuspendeCobrancaTest.test_MORDE_aprovar_pela_porta_fecha_por_lastro \
+   --settings=config.settings.ci --noinput --parallel 1 -v 2)
+```
+
+**4. Cura proposta ao construtor**
+
+- Em `julgar_celula`, confirme que existe célula antes de adiar. Releia a célula sob a trava da empresa quando houver trabalho. `app/ponto/services/cartorio.py:2368`, `app/ponto/services/cartorio.py:1063`
+- Separe o agendamento da execução pós-commit para que o callback não se reinscreva. Preserve a ordem Empresa → Colaborador. `app/ponto/services/cartorio.py:2368`, `app/folha/export.py:599`
+- Execute o teste de aprovação em `TransactionTestCase`, com commit real, preservando as asserções de fechamento, lastro e limpeza do marcador. `app/chamados/tests/test_s4_pendente_suspende_cobranca.py:81`
+- Valide também com uma célula existente para exercitar o adiamento e confirmar que a fila termina após o commit. `app/ponto/services/cartorio.py:2371`
+
+## 07/12 09:23 · sessao 4b276745b5de · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+RESUMO: bloqueia 2 | proximo: Code roda C6 e os 12 RED c1 no PostgreSQL e registra o commit na wt | onde: app/ponto/tests/test_folha_online_defasagem.py:38
+
+- **C6.** A c2 adiou a invalidação para o callback pós-commit. Por isso a aprovação ainda via a projeção como fresca. A decisão agora vence o carimbo no próprio ato. O callback revalida a entrega e relavra a competência aberta. [app/ponto/tests/test_lote7_fato_de_ausencia_acorda_projecao.py:376] [app/ponto/services/ausencia.py:1130] [app/ponto/services/fechamento.py:2197] [nao verificado]
+- **F5.** A c2 fez `anotar` agendar um terceiro callback ao limpar `retratada_em`. O desfazer humano agora relavra no próprio ato, sob as travas de Empresa e Colaborador e com a guarda de entrega. A restauração C13 segue pela sua própria relavra. [app/ponto/tests/test_juiz_unico_eventos.py:923] [app/ponto/registro_batida.py:323] [app/ponto/registro_batida.py:363] [app/ponto/registro_batida.py:394]
+
+**RED-CERTO.** Os dois testes novos falharam na c2, passaram na cópia corrigida e voltaram a falhar com seus mutantes em memória. No C6, retirar `invalidar_no_ato=True` deixa outubro fresco antes do callback. No F5, retirar `no_atomic_do_ato=True` volta a registrar um callback no desfazer. [app/ponto/tests/test_folha_online_defasagem_c3_sem_banco.py:43] [app/ponto/tests/test_folha_online_defasagem_c3_sem_banco.py:69] [nao verificado]
+
+O recorte local passou **48 testes**, incluindo a F5 original. O dublê original da F5 omite o juiz de entrega e emite um aviso. O teste novo fornece esse dublê e verifica a relavra e a proteção da competência entregue. C6 original e os 12 RED c1 **[nao verificado]** por indisponibilidade de Django/PostgreSQL. [app/ponto/tests/test_juiz_unico_eventos.py:139] [app/ponto/tests/test_folha_online_defasagem_c3_sem_banco.py:69] [app/config/settings_test.py:4] [nao verificado]
+
+O patch ficou na wt. O commit segue pendente pelo veto do cabeçalho ao construtor. [bin/codex_pergunta.sh:894] [nao verificado]
+
+## 07/12 09:22 · sessao d770e6cdd0b7 · ACORDA-FATIA2-0612 · construtor · origem=Code
+
+**Volta c6 descartada pela regra do brief, rc 3.** O `test_colher_rc.sh` retornou rc 0 nos 19 casos, mas o `TMPDIR` que escolhi para a execução fez o selo criar fixtures sob `logs/`, caminho coberto pelo `.gitignore`. O `trap` removeu as fixtures ao sair. [test_colher_rc.sh:6](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/tests/test_colher_rc.sh:6) · [.gitignore:53](/home/ronald/wt-codex-acorda-fatia2-0612-145521/.gitignore:53)
+
+Reproduzi as seis falhas na base. A c5 deixava o mtime do `PROXIMO.md` calar a cobrança antes da validação da V6, do teto de 180 s ou do recibo do par. A cura ficou no juiz existente. O único ajuste de expectativa foi em `reserva_orfa_vence`, para a reescrita do `lanca.sh` contar como avanço conforme o laudo c4. O [r.md](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/r.md:1) detalha a origem e a cura de cada caso. [rc_sem_colher.py:251](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/rc_sem_colher.py:251) · [test_colher_rc.sh:371](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/tests/test_colher_rc.sh:371)
+
+O teste novo falhou na base porque o plano vencido ainda calava seu gatilho sem V6 nem `LANCADO`. O mutante que volta a contar sempre o mtime em `RC SEM COLHER` reproduziu essa falha. O mutante que desconsidera todo plano armado falhou no controle do RC alheio ao plano. O relatório registra os seis mutantes executados e suas asserções. [test_colher_rc.sh:281](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/tests/test_colher_rc.sh:281) · [r.md:28](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/r.md:28) [nao verificado]
+
+| Selo | Resultado local |
+| --- | --- |
+| `test_colher_rc.sh` | rc 0, com a ressalva acima. [r.md:41](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/r.md:41) |
+| `test_rc_sem_colher.sh` | rc [nao verificado]. O selo cria repositório de fixture e grava `sitecustomize.py`. [r.md:42](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/r.md:42) |
+| `test_acorda.sh` | rc [nao verificado]. O selo faz `git init` e `git commit` na fixture. [r.md:43](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/r.md:43) | [nao verificado]
+| `test_disjuntor.sh` | rc [nao verificado]. O selo grava `.claude/` e faz commit e merge na fixture. [r.md:44](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/r.md:44) | [nao verificado]
+
+A cura ficou na wt sem commit, pela vedação expressa do brief. A minuta `LEI-AKITA`, com `padrao=TIPO-SOMA`, está no [r.md:50](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/r.md:50). [nao verificado]
 
 ## 07/12 09:18 · sessao dfc7effb2f0d · - · - · origem=Ronald (tmux)
 
@@ -551,102 +609,4 @@ Cada coordenada de juiz na tabela corresponde a uma face `b` do manifesto. Agrup
 
 [truncado em 20000 de 69787 caracteres]
 
-## 06/12 22:37 · sessao 70690a22645b · ORACULO-E6-43-DEFEITOS · leitura · origem=Code
-
-RESUMO: bloqueia 82 | proximo: corrigir a expansão do teto e os dublês, recuperar a cauda e repetir o recorte | onde: app/ponto/turnos.py:1264
-
-O anexo permite atribuir causa a **79 ocorrências**: 36 erros e 43 falhas, contando cada subteste como uma ocorrência. Das três falhas restantes no total informado, uma tem apenas o início do cabeçalho, `test_r2_pergunta_aberta_na_competencia_corrente_oferece_e_resolve`, e duas ficaram fora do trecho. As três causas finais estão **[nao verificado]**. O relatório da suíte inteira do main também está **[nao verificado]**. Entrego o conteúdo de `r.md` nesta resposta, em modo somente leitura. `app/ponto/tests/test_resolver_passa_na_frente.py:507`
-
-As referências marcadas **c5** usam a numeração do lado `+` do diff ou do traceback. As demais usam a cópia disponível. As curas abaixo são propostas para c6. O resultado de uma nova rodada está **[nao verificado]**.
-
-## Causas e curas mínimas
-
-### 1. Teto do template passou a separar pares antes fechados — 18 falhas, tipo (a) [nao verificado]
-
-| Arquivo de teste | Qtde. | Prova no assert final | [nao verificado]
-|---|---:|---|
-| `app/ponto/tests/test_avancados_grade.py:72` | 1 | `_enviar_push_nivel3` foi chamado uma vez. O caso bate entrada às 19h e saída às 12h do dia seguinte, 17 h para uma escala de 12 h. `app/ponto/tests/test_avancados_grade.py:31`, `app/ponto/tests/test_avancados_grade.py:53` |
-| `app/ponto/tests/test_bordas_realizado.py:41` | 1 | `diag` veio `None` para 07:06–23:03. O diagnóstico depende de um turno fechado que marque `.longo`. `app/ponto/tests/test_bordas_realizado.py:35`, `app/escala/regua_defesa.py:361` |
-| `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:477` | 2 | C8, competências 10 e 11. O par de 18 h chega à FT com `(T, S) = (0, 0)`, esperado `(1080, 60)`. A mensagem `fixture` é o nome da checagem dos períodos produzidos pelo fechamento. `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:448`, `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:515` |
-| `app/ponto/tests/test_o280_bateria_da_lei.py:1312` | 13 | A6, A6b, A7, A9 e A15 falham duas vezes cada, com par aberto e zero trabalhado. Somam-se `V3Familia2` e B-I27g, com `relidos=0, abertos=1`, e F11b, com 240 em vez de 840 min e zero noturno. `app/ponto/tests/test_o280_bateria_da_lei.py:1776`, `app/ponto/tests/test_o280_bateria_da_lei.py:3943`, `app/ponto/tests/test_o280_bateria_da_lei.py:4343`, `app/ponto/tests/test_o280_bateria_da_lei.py:4876` |
-| `app/ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:331` | 1 | B26, o par de 1.440 min aparece aberto. `app/ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:327` |
-
-**Causa.** `_MarcosDeFecho.get` passou a preencher dias sem DNA com marcos do template, tanto pela criação implícita em `parear_turnos` quanto pela carga em `_turnos_do_colab_puro`. O fecho em fluxo e as duas passagens finais consomem essa alimentação. Assim o teto de jornada + 4 h alcança pares que antes passavam pelo envelope de 26 h. Reproduzi em memória a separação nas geometrias da tabela, alterando a alimentação dos três pontos de fecho. Para A9, o caminho do teste entrega as marcas diretamente ao motor, e a separação se reproduz sem filtro de hora corrente. `c5 app/ponto/turnos.py:1124`, `c5 app/ponto/turnos.py:1264`, `c5 app/ponto/turnos.py:1504`, `c5 app/ponto/turnos.py:1574`, `c5 app/ponto/turnos.py:1597`, `c5 app/ponto/turnos.py:2052`, `app/ponto/turnos.py:73`, `app/ponto/tests/test_o280_bateria_da_lei.py:2406`
-
-**Cura c6.** Em `parear_turnos` e `_turnos_do_colab_puro`, retirar o preenchimento implícito do teto pelo template dos chamadores existentes e preservar o teto por DNA onde esse DNA foi fornecido. Aplicar a mesma decisão ao fecho em fluxo e às duas passagens finais. Há um conflito de alcance a resolver nessa cura: os novos casos L-084/C9 pedem teto sem célula também nas portas do motor. Se esse comportamento integrar c6, precisa de alimentação explícita que preserve os pares dos vizinhos ou de uma mudança de contrato validada para eles. A bateria distingue o gêmeo medido A6 do pino do teto do dia. `c5 app/ponto/turnos.py:1264`, `c5 app/ponto/turnos.py:1574`, `c5 app/ponto/turnos.py:2082`, `c5 app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:1`, `app/ponto/tests/test_o280_bateria_da_lei.py:2264`, `app/ponto/tests/test_o280_bateria_da_lei.py:2290`
-
-### 2. Dublê exige `ate` de um leitor que o omite — 33 erros, tipo (b)
-
-Todos em `test_razao_sobra_c11_sem_banco.py`. O hunk tornou `ate` obrigatório na `lambda` de `RazaoSobraC11Test.coletar`. O PDF chama o dublê sem essa palavra-chave e termina em `TypeError: ... missing 1 required keyword-only argument: 'ate'`. Em c6, usar `lambda *_, ate=None: ()` no dublê. Se houver asserção do corte, fazê-la na chamada do espelho que ganhou `ate=agora`. `c5 app/ponto/tests/test_razao_sobra_c11_sem_banco.py:274`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:293`, `app/relatorios/pdf_espelho.py:250`, `c5 app/ponto/services/espelho.py:613`, `app/ponto/turnos.py:1862`
-
-### 3. Extrator do calendário deixou uma dependência fora do namespace — 13 falhas, tipo (a)
-
-| Arquivo de teste | Qtde. | Prova no assert final | [nao verificado]
-|---|---:|---|
-| `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:77` | 2 | `em_aberto_perguntado=False` nos dois valores de `minutos`. |
-| `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:437` | 3 | Mesmo `False` para `gravado=None`, `0` e `3`. |
-| `app/ponto/tests/test_resolver_f1a_grade.py:148` | 6 | Um `warning('calendario: dia em aberto falhou …', exc_info=True)` por caso. |
-| `app/ponto/tests/test_resolver_passa_na_frente.py:389` | 2 | O mesmo warning nos casos `c3` e `c6`. `app/ponto/tests/test_resolver_passa_na_frente.py:396`, `app/ponto/tests/test_resolver_passa_na_frente.py:480` |
-
-O c5 fez `datas_saida_orfa` depender de `turnos_com_saida_orfa`. A fixture comum extrai só `datas_saida_orfa`, com globais vazios. Reproduzi em memória o `NameError: name 'turnos_com_saida_orfa' is not defined` usando o extrator da cópia e o corpo do hunk. Esse é o caminho que o calendário captura ao publicar `em_aberto_perguntado=False`. A exceção interna da rodada ficou fora do traceback fornecido **[nao verificado]**. Em c6, carregar as duas funções no mesmo namespace em `e3_lu3_apoio.py::calendario_inteiro`. `c5 app/ponto/turnos.py:239`, `c5 app/ponto/turnos.py:255`, `app/chamados/tests/e3_lu3_apoio.py:121`, `app/chamados/tests/e4_apoio.py:14`, `app/ponto/services/espelho.py:356`, `app/colaboradores/services/calendario.py:697`
-
-### 4. Mock tenta sobrescrever a propriedade do manager — 2 erros, tipo (b)
-
-Os dois subtestes de C9, às 06:00 e 06:30, param ao instalar `mock.patch('colaboradores.models.Colaborador._base_manager')`. O erro final é `AttributeError: property '_base_manager' of 'ModelBase' object has no deleter`, na limpeza do patch. Em c6, interceptar `get` no manager existente com `mock.patch.object(Colaborador._base_manager, 'get', return_value=COLAB)` dentro de `QuatroRegrasVizinhosTest.test_c9_selecao_e_dono_usam_a_mesma_carga_as_06_e_as_0630`. `c5 app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:1`, `/usr/local/lib/python3.13/unittest/mock.py:1617`, `/usr/local/lib/python3.13/unittest/mock.py:1641`, `app/ponto/services/teto_na_lista.py:66`
-
-### 5. A migração para múltiplas pausas perdeu o modo livre — 1 falha, tipo (a)
-
-`test_vinculo_do_dia_pela_celula.py` recebeu **480 em vez de 540 min**. `_realizado_do_dia_tela` ainda consulta `vinculo_do_dia`, mas o hunk retirou `livre` e passou as janelas congeladas. O DNA do fixture tem 12h–13h, enquanto a geradora está em modo duração. O assert mede a perda dessa hora e sua mensagem atribui o valor ao vínculo ativo. Em c6, preservar o modo livre do vínculo escolhido na alimentação de `janelas_de_pausa_do_dia` e `realizado_do_dia`, com a mesma decisão no E6, no espelho e na grade. Conferir os casos novos de DNA noturno e de duas pausas junto com O69. `app/ponto/tests/test_vinculo_do_dia_pela_celula.py:103`, `app/ponto/tests/test_vinculo_do_dia_pela_celula.py:202`, `c5 app/ponto/services/espelho.py:268`, `c5 app/ponto/turnos.py:614`, `c5 app/escala/utils.py:2178`, `c5 app/ponto/management/commands/e6_oraculo.py:126`
-
-### 6. Carga de vínculos introduziu ordenação por `ativa` — 1 falha, tipo (a)
-
-O censo de `test_vinculo_do_dia_pela_celula.py` encontrou `1` ocorrência em `turnos.py`, com teto `0`. O hunk de `_escalas_da_ata` introduz `.order_by('colaborador_id', '-ativa', '-data_inicio')`, exatamente a forma detectada pelo AST. Em c6, retirar `'-ativa'` dessa carga, conservar a seleção em lote e deixar a precedência a cargo de `vinculo_do_dia`. `app/ponto/tests/test_vinculo_do_dia_pela_celula.py:269`, `app/ponto/tests/test_vinculo_do_dia_pela_celula.py:281`, `c5 app/ponto/turnos.py:1642`, `app/escala/alimentacao.py:281`
-
-### 7. Duas projeções civis novas na prova da cauda — 6 falhas, tipo (a)
-
-Uma em `test_contract_no_batida_date.py`, que lista os dois `tz.localdate` de `_caudas_por_dia`, e cinco em `test_medida_turno_do_par.py`. Nestas cinco há uma diferença de ocorrências por sítio, três `72 > 71` e um `AssertionError not raised`: o mutante subtrai um de 72, cai em 71 e deixa de acionar o selo de baixa. O hunk do teste atualizou apenas a contagem de `minutos_do_oraculo`, de 3 para 2. Em c6, expor em `ApuracaoDaJanela` a data civil por PK que `_carregar_dias_das_batidas` já monta e usá-la em `_caudas_por_dia` para conferir as duas pontas. Recontar os registros por sítio na mesma alteração. `c5 app/ponto/management/commands/e6_oraculo.py:238`, `c5 app/ponto/management/commands/e6_oraculo.py:239`, `c5 app/ponto/turnos.py:3254`, `app/ponto/tests/test_contract_no_batida_date.py:527`, `c5 app/core/tests/test_medida_turno_do_par.py:296`, `app/core/tests/test_medida_turno_do_par.py:520`, `app/core/tests/test_medida_turno_do_par.py:949`
-
-### 8. Candidato informativo novo no censo — 1 falha, tipo (a)
-
-`test_medida_turno_do_par.py` também falha numa checagem distinta. O assert de `CLASSIFICAR` mostra `bordas_realizado.py::bordas_do_realizado`, que ganhou `timezone.localdate(agora)`. O detector conta essa projeção em B2. Em c6, registrar o sítio em `CLASSIFICAR` após conferir o delta completo. O assert fornecido abrevia o restante da diferença **[nao verificado]**. `c5 app/ponto/services/bordas_realizado.py:54`, `app/core/medida_turno_do_par.py:217`, `app/core/tests/test_medida_turno_do_par.py:653`
-
-### 9. Função de ordenação captura variáveis do laço — 1 falha, tipo (a)
-
-`test_contract_esmeril.py::test_ruff_zero` recebe retorno 1. São quatro apontamentos `B023` na mesma função `distancia`, que captura `a` e `z` do laço de `pausas_no_trecho_realizado`. Em c6, ligar `a` e `z` como parâmetros com valores padrão no `def distancia`, preservando o critério de sobreposição e distância. `app/core/tests/test_contract_esmeril.py:22`, `c5 app/ponto/turnos.py:709`, `c5 app/ponto/turnos.py:734`
-
-### 10. Selo O81 compara a grafia antiga da chamada — 1 falha, tipo (a)
-
-`test_o81_celula_da_competencia.py:42` exige a chamada literal terminada logo após `data_fim_mes`. `montar_dias` mantém `_cel_ini` como segundo argumento e acrescenta a carga de células. Em c6, ajustar `test_RED_a_celula_e_lida_de_max_data_ini_apur_ini` para verificar os argumentos posicionais via AST, aceitando os argumentos nomeados e preservando a checagem de `max(data_ini, apur_ini)`. `app/ponto/tests/test_o81_celula_da_competencia.py:38`, `c5 app/ponto/services/espelho.py:521`
-
-### 11. Script do estado fora da montagem — 1 erro, tipo (c)
-
-`test_r1_termometro_uma_medicao.py:56` termina em `FileNotFoundError` para `/bin/gerar_estado.py`. O teste novo calcula a raiz a partir de `/app/core/tests`, e a rota da cópia descrita pela suíte monta `app/` em `/app`. A causa imediata é arquivo ausente no ambiente em que esse teste decidiu procurá-lo. A correção de empacotamento do teste é manter a checagem pura de `resumir_serie_r1` em `core` e executar a checagem de `_placar_estrutural` no ambiente de `bin/tests`, que tem acesso à raiz. `c5 app/core/tests/test_r1_termometro_uma_medicao.py:56`, `bin/suite.sh:607`, `bin/suite.sh:890`, `bin/tests/test_suite_impacto.py:810`, `c5 bin/gerar_estado.py:87`
-
-### 12. O RELATO lido perdeu o registro da fatia 2 — 1 falha, tipo (c)
-
-`test_tela_gestao_he_fatia2_lote_limite.py:257` acusa a ausência de `url_autorizar_marcados` no texto de `docs/RELATO.md`. O assert prova a ausência do nome na versão lida. A rotação do RELATO e a ocorrência na rodada do main foram informadas no enunciado **[nao verificado]**. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254`
-
-## Vizinhos atingidos
-
-**30 ocorrências com causa atribuída ao c5 estão em arquivos de teste fora do diff.** São as 18 do teto, oito dos dois arquivos Resolver, duas de vínculo pela célula, uma do Ruff e uma do O81. O PDF também está fora do diff, mas os 33 `TypeError` foram registrados no arquivo de teste C11, que o diff tocou. Há ainda a falha contextual do RELATO em arquivo fora do diff. O cabeçalho cortado de `r2` identifica outro teste no arquivo Resolver, com causa final **[nao verificado]**. `app/ponto/tests/test_avancados_grade.py:72`, `app/ponto/tests/test_bordas_realizado.py:41`, `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:477`, `app/ponto/tests/test_o280_bateria_da_lei.py:1312`, `app/ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:331`, `app/ponto/tests/test_resolver_f1a_grade.py:148`, `app/ponto/tests/test_resolver_passa_na_frente.py:389`, `app/ponto/tests/test_resolver_passa_na_frente.py:507`, `app/ponto/tests/test_vinculo_do_dia_pela_celula.py:202`, `app/ponto/tests/test_vinculo_do_dia_pela_celula.py:281`, `app/core/tests/test_contract_esmeril.py:22`, `app/ponto/tests/test_o81_celula_da_competencia.py:42`, `app/relatorios/pdf_espelho.py:250`, `c5 app/ponto/tests/test_razao_sobra_c11_sem_banco.py:274`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:257`
-
-## 06/12 22:32 · sessao e388d3b097a9 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
-
-A matriz c6 conferiu os **25 casos** por `rc` e motivo. O selo usa o render do `install` com CRON-15, expande o glob sobre o `bin` da cópia, separa linhas por `\n` e aceita `>>caminho` e `>> caminho`. A tabela completa está em [bin/r.md:11](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/r.md:11).
-
-**Achado:** com a entrada do crontab do host vazia, o selo devolve **rc=1**. Os **5.188 s** de `sombra.sh` exigem início às **03:56**, antes do piso **04:05**. A linha de host usada nos ensaios da CRON-15 é fictícia. O `main` publicado e o crontab efetivo do host ficam [nao verificado]. [bin/r.md:3](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/r.md:3) [nao verificado]
-
-**Mutantes executados em memória**
-
-- Desativar a expansão do glob ou voltar a `splitlines()` fez voltar os dois verdes indevidos. Comparar a grafia da linha fez `redir_colado` voltar a falhar. [bin/r.md:47](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/r.md:47)
-- Reduzir a sombra a 60 s ou fixar o horário da sessão em `*/20` ocultou as respectivas recusas. Apagar a condição de prazo ou a igualdade exata da linha do host fez o `install` aceitar os casos que deveria recusar. [bin/r.md:50](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/r.md:50)
-
-A certificação cabe ao Code e ao Opus. [bin/r.md:55](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/r.md:55)
-
-## 06/12 22:29 · sessao f9b56862dc06 · - · - · origem=Ronald (tmux)
-
-Fechei `api/` em **57 a, 46 b, 45 c** e `ferias/` em **21 a, 44 b, 28 c**. Os dois módulos somam **241 candidatos**, com manifestos completos e fichas para as **90 faces `b`** enviados para consolidação. A cobertura financeira é estática e parcial. Uso efetivo, frequência, minutos e valores em produção ficam [nao verificado]. `p0_c5.md:29`, `p0_c5.md:33`, `app/api/views.py:394`, `app/ferias/services.py:694`
-
-Reexecutei a contagem do manifesto c13. Conferi **750 coordenadas de definições em 96 arquivos**, com delta **216 a, 356 b, 178 c** e SHA-256 `9130cfc0639a31463e0db6664c1d0e6bef1c00cc30c7efdc7617013573754723`. Somado ao consolidado c12 informado, reproduz **1.060 a, 683 b, 1.785 c e 816 sem classe**. `p0_c5.md:26`, `app/chamados/juizes.py:241`, `app/docs/RELATO.md:748`
-
-_11129 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11132 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
