@@ -1,7 +1,109 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 12:04** · publicado em **07/12/2026 12:03** (UTC-3)
+> Ultima resposta processada: **07/12/2026 12:06** · publicado em **07/12/2026 12:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 12:06 · sessao 23ad62e9ae4c · INVENTARIO-PODA-CADASTRO-0712 · leitura · origem=Code
+
+RESUMO: achado 45 | proximo: sessao aplica A/B | onde: A=28 B=17 C=2 D=34 E=14
+
+| ID | classe | prova (commit + arquivo:linha, ou dona+lugar, ou dono/vez) | [nao verificado]
+|---|---|---|
+| O1 | A | `29386d87c` + `d07f8e74f`. A porta do TXT recusa divergência, e o PDF lê o juiz do turno. `app/folha/porta_export.py:1286`, `app/relatorios/pdf_espelho.py:250`, `app/docs/BACKLOG.md:1422` |
+| O2 | A | `f71d1ec40`. A regra limita a data final a ontem e é usada no avulso e no lote. `app/relatorios/services.py:40`, `app/relatorios/views.py:1148`, `app/relatorios/views.py:1249` |
+| O3 | E | O selo existe. `25c2ede3e` cita uma O3 de julho sobre outro assunto. Pouso deste selo [nao verificado]. `bin/tests/test_artefato_de_estado.sh:38`, `app/docs/BACKLOG.md:1424` |
+| O4 | A | `2f522b8e0`. O replay fecha os seis itens segundo o registro, e o selo de credencial por evento está na árvore. `app/docs/BACKLOG.md:1425`, `app/api/tests/test_credencial_por_estado.py:1` |
+| O5 | E | O BACKLOG registra a publicação do deck. Pouso com o ID e artefato na cópia [nao verificado]. `app/docs/BACKLOG.md:1426` |
+| O6 | E | A porta humana de retratar e desfazer existe. Pouso com o ID no anexo [nao verificado]. `app/ponto/services/retratar_humano.py:146`, `app/ponto/services/retratar_humano.py:187`, `app/docs/BACKLOG.md:1427` |
+| O7 | E | O BACKLOG registra as medições e uma cura estrutural. Pouso com o ID no anexo [nao verificado]. `app/docs/BACKLOG.md:1428` |
+| O8 | B | Dona **O9 PDF-E-O-ESPELHO**. A O9 supera a O8 e incorpora seus casos de regressão. `app/docs/BACKLOG.md:1430` |
+| O9 | D | Passo 1 fechado. O passo 3 aguarda o DIFF de frota, fora da ordem atual. `app/docs/BACKLOG.md:1430`, `app/docs/BACKLOG.md:9` |
+| O10 | D | `fde354ace` pousou a porta da fatia B. A O10-C segue interrompida com a lista histórica e a porta de UI pendentes. `app/ponto/portas/celula.py:759`, `app/docs/BACKLOG.md:2737`, `app/docs/BACKLOG.md:2788` |
+| O11 | A | `f49f2b250` + `ae32c5a9d`. O contrato deriva o contador da lista, e o registro da baixa documenta a retirada do ajuste manual. `app/ponto/tests/test_contract_juiz_feriado.py:96`, `app/core/registro_baixa.py:141` |
+| O12 | A | `35803556a`. O selo barra o retorno das chaves mortas e verifica que o cartão lê o feriado. `app/relatorios/tests/test_chave_sem_leitor_nao_volta.py:75`, `app/relatorios/tests/test_chave_sem_leitor_nao_volta.py:101`, `app/docs/RELATO-ARQUIVO.md:19797` |
+| O13 | A | `6e4251a67` + `1c1ac3e05`. A tela consulta o juiz do dia e o selo por AST verifica essa chamada. `app/ponto/services/espelho.py:470`, `app/ponto/tests/test_espelho_tela_le_o_juiz_do_dia.py:194` |
+| O14 | A | `f55d5526d`. A API usa o dia apurado das batidas e lê do espelho as entradas em aberto. Smoke no celular pendente no registro. `app/api/views.py:1435`, `app/api/views.py:2002`, `app/docs/BACKLOG.md:1461` |
+| O15 | E | O comando da pauta existe. `541a48780` registra conferência, e o pouso da implementação com o ID fica [nao verificado]. `app/pautas/management/commands/pauta_dia_em_aberto.py:64`, `app/docs/BACKLOG.md:1462` |
+| O16 | E | O mapa de causas e donos existe. `ea5dd942f` registra a conferência dos pacotes, e o pouso da cura com o ID fica [nao verificado]. `bin/esteira_classes.py:51`, `app/docs/BACKLOG.md:1463` |
+| O17 | A | `1e9520f72`. O contador distingue pausa com dono e está ligado ao placar. `bin/trava_a_vazia.sh:56`, `bin/placar_code.sh:355` |
+| O18 | A | `65838e75c`. O status chama o classificador que publica as classes e conta pacotes sem classe. Quatro resíduos ficaram registrados. `bin/esteira_status.sh:121`, `bin/esteira_classes.py:268`, `app/docs/BACKLOG.md:1465` |
+| O19 | E | O servidor consta como publicado, e o smoke de 16/11 encerrou o relato do erro de câmera. Pouso da implementação no app [nao verificado]. `app/docs/BACKLOG.md:1466`, `app/docs/RELATO-ARQUIVO.md:45469` |
+| O20 | A | `4793cc106` + `3f09091b1`. O censo centraliza a leitura de código e de markup em `codigo_de` e `markup_de`. `app/core/censo_fonte.py:110`, `app/core/censo_fonte.py:136` |
+| O21 | A | `f46938569`. A API copia veredito, palavra e cor da decisão já calculada no espelho. `app/api/views.py:1382`, `app/api/views.py:1389`, `app/docs/RELATO-ARQUIVO.md:25083` |
+| O22 | E | `reverter_rejeicao` existe. `6b1ae4f96` é o registro da conferência, e o pouso da porta com o ID fica [nao verificado]. `app/ponto/services/ausencia.py:1249`, `app/docs/TICKETS.md:278` |
+| O23 | A | `6e7a2d17f`. `contadores` aceita usuário e ações, e o selo delimita o universo do teste. `app/core/intake_conversa.py:90`, `app/core/tests/test_haiku_cirurgico.py:151` |
+| O24 | B | Dona **O39 REABRIR-LINHA-UI**. A linha da O39 declara que supera a O24. `app/docs/BACKLOG.md:1488` |
+| O25 | A | `b817f399b`. `piso_visual` usa o cadastro, e o selo de convergência ganhou linha própria na O155. `app/ponto/services/espelho.py:15`, `app/docs/CORTES.md:351`, `app/docs/BACKLOG.md:1591` |
+| O26 | A | `3aa5e2b64`. O wizard lê `horarios_por_dia`, e o selo cobre o plantão 12x36 com horário próprio no domingo. `app/escala/views_wizard.py:53`, `app/escala/tests/test_w12x36_hpd.py:41`, `app/docs/BACKLOG.md:1475` |
+| O27 | B | Dona **O156 CARTAO SOMA O EXIBIDO**. O corte reúne O27 e O33 na mesma entrega. `app/docs/BACKLOG.md:1592` |
+| O28 | D | O corte pede DIFF na competência aberta antes do aval sobre dinheiro. A grade mantém a obra parada. `app/docs/BACKLOG.md:1477`, `app/docs/GRADE-MESTRA.md:208` |
+| O29 | B | Dona **O30 AUSENCIAS-DRAWER-E-LOTE**, fatia 3. A absorção está escrita nas duas linhas. `app/docs/BACKLOG.md:1478`, `app/docs/BACKLOG.md:1479` |
+| O30 | D | `59600163c` pousou o lote mínimo. O histórico segue no programa, e a F3 completa foi reprovada na divergência de contagem. `app/relatorios/views.py:347`, `app/docs/BACKLOG.md:2624`, `app/docs/RELATO-ARQUIVO.md:57393` |
+| O31 | D | Obra da esteira e do fabricante, registrada fora da sessão pelo item 4. `app/docs/BACKLOG.md:1480`, `app/docs/GRADE-MESTRA.md:369` |
+| O32 | D | Obra da esteira e do fabricante, subordinada à regra da O31. `app/docs/BACKLOG.md:1481`, `app/docs/GRADE-MESTRA.md:1263` |
+| O33 | B | Dona **O156 CARTAO SOMA O EXIBIDO**. O corte reúne O33 e O27 na mesma entrega. `app/docs/BACKLOG.md:1592` |
+| O34 | D | Causa medida, aguardando corte de desenho. `app/docs/BACKLOG.md:1483`, `app/docs/GRADE-MESTRA.md:1264` |
+| O35 | D | Contratos parcialmente construídos, com famílias pendentes. `app/docs/BACKLOG.md:1484`, `app/docs/GRADE-MESTRA.md:949` |
+| O36 | E | O BACKLOG registra a cura no ar e separa o trabalho sobre o fabricante seco. Pouso com o ID no anexo [nao verificado]. `app/docs/BACKLOG.md:1485`, `app/docs/GRADE-MESTRA.md:1718` |
+| O37 | B | Dona **O54 ESPELHO-VERDADE**, etapa E1. A absorção inclui o passivo sujeito a DIFF e aval. `app/docs/BACKLOG.md:1507` |
+| O38 | D | Censo concluído. A O39 absorve o item (a), e o restante segue registrado. `app/docs/BACKLOG.md:1487`, `app/docs/BACKLOG.md:1488`, `app/docs/GRADE-MESTRA.md:209` |
+| O39 | D | A O44 suspendeu a obra. A grade mantém esse estado. `app/docs/BACKLOG.md:1493`, `app/docs/GRADE-MESTRA.md:505` |
+| O40 | D | Tripwire no ar. A O44 cobre parte do trabalho, e a fronteira entre fechamento mensal e período fechado segue pendente. `app/docs/BACKLOG.md:1489`, `app/docs/GRADE-MESTRA.md:884` |
+| O41 | B | Dona **O-GEO-DECISAO**. A etapa 1 declara a absorção da O41. `app/docs/BACKLOG.md:1315` |
+| O42 | D | O BACKLOG registra oito de dez itens feitos. A grade registra divergência sobre a cura dos itens 1 e 2. `app/docs/BACKLOG.md:1491`, `app/docs/GRADE-MESTRA.md:370` |
+| O43 | D | RASTRO-ADMIN fica na fila de BO, depois da ESTEIRA-SECA. `app/docs/BACKLOG.md:1492`, `app/docs/GRADE-MESTRA.md:210` |
+| O44 | A | `70d159b9d` + `4c9cad930`. O pouso dos itens 2–8 está registrado, e o cartório usa o piso de emissão. `app/docs/BACKLOG.md:1493`, `app/ponto/services/cartorio.py:324`, `app/ponto/services/cartorio.py:1909` |
+| O45 | D | A remedição localizou o problema na tela, e a cura segue registrada. `app/docs/BACKLOG.md:1494`, `app/docs/GRADE-MESTRA.md:1719` |
+| O46 | D | Dois casos de abertura foram curados. O censo geral segue registrado depois da esteira e dos bugs. `app/docs/BACKLOG.md:1495`, `app/docs/GRADE-MESTRA.md:371` |
+| O47 | B | Dona **O43 RASTRO-ADMIN**. A auditoria de IP está escrita dentro da O43 como parte da camada 1. `app/docs/BACKLOG.md:1496` |
+| O48 | B | Dona **O53 JUIZ-UNICO-DA-BATIDA**, absorvida pelo **O54 ESPELHO-VERDADE**. O fecho V3 explicita o encaminhamento do fechamento lido. `app/docs/BACKLOG.md:1506`, `app/docs/BACKLOG.md:1507`, `app/docs/BACKLOG.md:2817` |
+| O49 | B | Dona **O54 ESPELHO-VERDADE**, etapa E2. A absorção está escrita, e a ordem atual dá vez à fatia **INTERVALO-PRE-ASSINALADO-CONTRATO**. `app/docs/BACKLOG.md:1507`, `app/docs/RELATO.md:1506`, `app/docs/BACKLOG.md:1991` |
+| O50 | B | Dona **O54 ESPELHO-VERDADE**, etapa E1. A absorção inclui a guarda de vigência e o saneamento do passivo. `app/docs/BACKLOG.md:1507` |
+| O51 | B | Dona **O54 ESPELHO-VERDADE**, etapa E4. A absorção inclui a coluna de saída antecipada. `app/docs/BACKLOG.md:1507` |
+| O52 | B | Dona **O54 ESPELHO-VERDADE**, etapa E4. A linha do programa inclui expressamente a O52. `app/docs/BACKLOG.md:1507` |
+| O53 | B | Dona **O54 ESPELHO-VERDADE**. A absorção está explícita, com a F1 na E2 e as demais fases distribuídas pelo programa. `app/docs/BACKLOG.md:1507` |
+| O54 | C | **Estrutura**, com remanescentes atribuídos ao programa no recenso de 07/12. A frente do oráculo está na ordem viva, com Codex na construção e a suíte da c9 como passo registrado. `app/docs/RELATO.md:1041`, `app/docs/BACKLOG.md:9`, `app/docs/RELATO.md:1002` |
+| O55 | D | Ajuste da idade relativa registrado para o renderizador do placar. `app/docs/BACKLOG.md:1508`, `app/docs/GRADE-MESTRA.md:372` |
+| O56 | A | `2ceaaefbb` + `48e408eda`. O pre-push monta o `app/` da árvore materializada para o SHA empurrado. `bin/pre-push.sh:39`, `bin/pre-push.sh:144`, `app/docs/BACKLOG.md:1509` |
+| O57 | A | `a8fa5dcff`. A guarda de deleção está na árvore, e o wrapper faz commit com a lista explícita de caminhos. `bin/commit_so_o_declarado.sh:32`, `bin/codex_pergunta.sh:633` |
+| O58 | D | A emissão livre já grava o PDF recuperável. O hash do período livre segue no parecer jurídico. `app/relatorios/services.py:101`, `app/relatorios/services.py:112`, `app/docs/BACKLOG.md:1511` |
+| O59 | B | Dona **UI-RESCISAO**. A absorção está registrada no complemento de 13/11 e na linha da dona. `app/docs/BACKLOG.md:1512`, `app/docs/BACKLOG.md:1514` |
+| O60 | B | Dona **O54 ESPELHO-VERDADE**, etapa E3. A linha da O60 identifica a obra como **O54-E3**. `app/docs/BACKLOG.md:1525`, `app/docs/BACKLOG.md:1507` |
+| O61 | E | Cancelada pelo corte sobre competência paga fora do sistema. Pouso ou obra sucessora [nao verificado]. `app/docs/BACKLOG.md:1526` |
+| O62 | A | `c9525109a` + `335650292`. O juiz consulta o intervalo cadastrado usando a data da célula. `app/ponto/juiz_batida.py:381`, `app/ponto/juiz_batida.py:389` |
+| O63 | A | `9e608c513`. A leitura da lavra pelo snapshot está na árvore. A regra financeira posterior passou a medir a competência do dia. `app/ponto/services/esmeril_espelho.py:370`, `app/docs/RELATO-ARQUIVO.md:50658` |
+| O64 | D | A divergência segue sem causa identificada, com o apply condicionado à explicação. `app/docs/BACKLOG.md:1529`, `app/docs/GRADE-MESTRA.md:374` |
+| O65 | D | O juiz de geometria lê o papel da ata. O BACKLOG mantém uma frente de janela e classificação ainda aberta. `app/ponto/turnos.py:1910`, `app/docs/BACKLOG.md:1530`, `app/docs/GRADE-MESTRA.md:1724` |
+| O66 | C | **BECO** está na ordem viva. O RELATO registra o repouso `703fa07b3`. Codex fez a leitura da fatia 3, cuja construção aguarda a ATELA. Pouso com o ID no anexo [nao verificado]. `app/docs/BACKLOG.md:9`, `app/docs/RELATO.md:882`, `app/docs/RELATO.md:933`, `app/docs/RELATO.md:942` |
+| O67 | D | Medições por classe registradas. A linha histórica vincula a entrada à O66, e a ordem atual lista BECO. `app/docs/BACKLOG.md:1535`, `app/docs/BACKLOG.md:9`, `app/docs/GRADE-MESTRA.md:920` |
+| O68 | D | Plano B medido. A grade mantém a obra registrada com dependências da O65 e O71 e aval para a parte de dinheiro. `app/docs/BACKLOG.md:1537`, `app/docs/GRADE-MESTRA.md:922` |
+| O69 | A | `9b67131e1` + `a497ed37a`. Fechamento e espelho consultam `vinculo_do_dia` com as células. `app/ponto/services/fechamento.py:236`, `app/ponto/services/espelho.py:272`, `app/docs/TICKETS.md:602` |
+| O70 | D | Geradora em toda célula segue registrada depois da O68, com DIFF pendente. `app/docs/BACKLOG.md:1540`, `app/docs/GRADE-MESTRA.md:923` |
+| O71 | B | Dona **O67**, item 2. A O71 se identifica como essa fatia, que reúne contador e rejulgamento pelo cartório. `app/docs/BACKLOG.md:1541`, `app/docs/BACKLOG.md:1535` |
+| O72 | E | A implementação usa a entrada para ancorar o marco. Pouso citando O72 no anexo [nao verificado]. `app/ponto/motor_calculo_v2.py:2455`, `app/docs/BACKLOG.md:1542`, `app/docs/RELATO-ARQUIVO.md:6997` |
+| O73 | D | O núcleo da volta da pausa foi curado. O complemento de resíduos segue registrado e recebeu dois casos no recenso, com vez [nao verificado]. `app/ponto/tests/test_o73_volta_do_intervalo.py:88`, `app/docs/GRADE-MESTRA.md:925`, `app/docs/RELATO.md:720` |
+| O74 | D | Mudança do rótulo da escala registrada, com smoke previsto. `app/docs/BACKLOG.md:1544`, `app/docs/GRADE-MESTRA.md:507` |
+| O75 | D | Impressão do universo dos campos do DIFF segue registrada para os medidores. `app/docs/BACKLOG.md:1545`, `app/docs/GRADE-MESTRA.md:375` |
+| O76 | A | `c6c3785b7`. O pouso em `origin/main` está documentado, e o motor usa o mapa de dia do juiz no cálculo da jornada. `app/docs/RELATO-ARQUIVO.md:7902`, `app/ponto/motor_calculo_v2.py:2643` |
+| O77 | D | O selo específico da L-084 com o par de casos opostos segue registrado. `app/docs/BACKLOG.md:1547`, `app/docs/GRADE-MESTRA.md:1727` |
+| O78 | E | O selo da L-086 existe. Pouso citando O78 no anexo [nao verificado]. `app/ponto/tests/test_selo_l086_feriado_previsto_nao_dobra.py:52`, `app/docs/BACKLOG.md:1548` |
+| O79 | D | A cobertura atual é parcial. O selo de vocabulário por AST segue registrado. `app/docs/BACKLOG.md:1549`, `app/docs/GRADE-MESTRA.md:376` |
+| O80 | E | `ae058f68c` registra a recusa histórica. O selo atual verifica o recálculo sob a L-113. Obra sucessora expressa [nao verificado]. `app/ponto/tests/test_o80_selo_l092.py:4`, `app/ponto/tests/test_o80_selo_l092.py:98`, `app/docs/LEIS.md:155` |
+| O81 | A | `cfffd8de1`. A linha **ATA-SEM-LAMPADA** se declara o mesmo item da fila. O selo verifica o contador da degradação e a recusa do export. `app/docs/BACKLOG.md:1566`, `app/ponto/tests/test_o81_celula_da_competencia.py:60`, `app/ponto/tests/test_o81_celula_da_competencia.py:66` |
+| O81 | A | `cfffd8de1`. A linha sobre a ata agregada de agosto registra a entrega. A leitura de células começa no recorte da competência. `app/docs/BACKLOG.md:1329`, `app/ponto/services/espelho.py:490`, `app/ponto/services/espelho.py:530` |
+| O82 | D | O `--refazer` ainda usa o backup mais recente quando executado sem `--dump-agora`. A mudança automática segue registrada. `bin/sombra.sh:327`, `bin/sombra.sh:339`, `app/docs/GRADE-MESTRA.md:378` |
+| O83 | D | A taxonomia E6 foi medida. A grade mantém este ID registrado, com andamento atual [nao verificado]. `app/docs/BACKLOG.md:1564`, `app/docs/GRADE-MESTRA.md:927` |
+| O84 | A | `b93b05b05`. O juiz reconhece a forma posicional da ata e usa suas bordas para entrada e saída. `app/ponto/juiz_batida.py:247`, `app/ponto/juiz_batida.py:313`, `app/docs/BACKLOG.md:1563` |
+| O85 | A | `237c9b168` + `80da23e69`. O fechamento inclui a passada dos dias órfãos, e o deploy da cura está registrado. `app/ponto/services/fechamento.py:1009`, `app/ponto/services/fechamento.py:1056`, `app/docs/RELATO-ARQUIVO.md:6999` |
+| O86 | D | A taxonomia encaminhou parte dos casos para outras obras. A investigação das formas próprias da O86 segue registrada. `app/docs/BACKLOG.md:1553`, `app/docs/GRADE-MESTRA.md:929` |
+| O87 | A | `dfb0418c6`. A validação do cadastro chama a guarda de intervalo dentro do turno. O passivo dos sete templates ficou registrado. `app/escala/models.py:353`, `app/escala/models.py:620`, `app/docs/RELATO-ARQUIVO.md:7002`, `app/docs/RELATO-ARQUIVO.md:6878` |
+| O88 | D | Causa própria do pareamento, registrada para andar com a O86. `app/docs/BACKLOG.md:1551`, `app/docs/GRADE-MESTRA.md:930` |
+| O89 | A | `96a8c0d72` + `d90b9338b`. O motor trabalha com cópias das batidas, e o smoke das passadas repetidas está registrado. `app/ponto/motor_calculo_v2.py:2489`, `app/ponto/motor_calculo_v2.py:2521`, `app/docs/RELATO-ARQUIVO.md:6706` |
+| O90 | D | O placar ainda extrai o hash gravado do último push. A correção do renderizador segue registrada. `bin/tickets_placar.sh:32`, `app/docs/BACKLOG.md:1560`, `app/docs/GRADE-MESTRA.md:1226` |
+| O91 | E | `c5337c0fa` e o RELATO registram encerramento pelo corte de não instalar. Pouso da instalação ou obra sucessora [nao verificado]. `app/docs/BACKLOG.md:1559`, `app/docs/RELATO-ARQUIVO.md:6621` |
+| O92 | D | A alimentação em lote está presente para a tela. A grade registra os demais chamadores como pendentes. `app/ponto/services/espelho.py:1190`, `app/docs/GRADE-MESTRA.md:75` |
+| O93 | A | `0a657eb06` + `acfa037f3`. O motor exige fim real para herdar o dia, e o RELATO registra a cura das duas portas. `app/ponto/motor_calculo_v2.py:2707`, `app/ponto/turnos.py:255`, `app/docs/RELATO-ARQUIVO.md:6263` |
+| O94 | D | Cura de código registrada no ar. A decisão sobre o pagamento já gravado continua aguardando aval. `app/docs/BACKLOG.md:1556`, `app/docs/GRADE-MESTRA.md:933` |
 
 ## 07/12 12:04 · sessao d8d7bef40143 · INVENTARIO-PODA-CADASTRO-0712 · leitura · origem=Code
 
@@ -585,10 +687,4 @@ São **7 OBRA, 1 BASE e 0 AMBIENTE**. O `RELATO` registra no main o mesmo teste 
 - **Dinheiro exportado: não nos oito casos.** A API passa pela porta de leitura da comp. **09/2026**, mas a fixture cria um mensal com status padrão `aberto`. A guarda exige exportação da empresa e, nesse caso, devolve a linha gravada. Os testes da comp. 11 exercitam mensal, lavra e eventos de folha com dados de teste. Qualquer efeito em dinheiro exportado de produção é **[nao verificado]**. `app/api/tests/test_espelho_app_fonte_e_geometria.py:78,91–111`, `app/ponto/models.py:401–415`, `app/ponto/services/fechamento.py:39–45,766–783,1866–1878,2103–2111`, `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:225–243,259–288`.
 - **HE de vão C9: não.** O B-I28 tem dois pares fechados, com **28 min de vão** e **11 min no segundo par**, fora do marco da jornada. O PDF testa herança entre dois pares fechados com **5 h de vão**. C9 é o sinal do pareador para o vão acima do teto do dia, levado à Gestão com **0 HE automática**. A cura indicada fica na releitura, fora de `motor_calculo_v2.py:2691` e `:1935–1947`. `app/ponto/tests/test_o280_bateria_da_lei.py:5152–5161,5212–5227`, `app/ponto/tests/test_ramo2_heranca_vao.py:68–77,684,727–731`, `app/ponto/turnos.py:73–89,190–219`, `app/docs/PROMPTS.md:3618`.
 
-## 07/12 11:20 · sessao 91904b6d8c2f · CADEIA-DO-CONTRATO-20 · construtor · origem=Code
-
-Entreguei as duas correções de texto no [r.md](/home/ronald/wt-codex-cadeia-do-contrato-20-103248/app/r.md:1), com o diff unificado e as linhas de cada troca. Confirmei que nenhum booleano ou lógica mudou. O `py_compile` passou nos dois módulos com saída em memória. [Verificações](/home/ronald/wt-codex-cadeia-do-contrato-20-103248/app/r.md:6) [nao verificado]
-
-O mutante `p4_c2` põe `verde=False` na célula e mantém o R6 em 19/20, o que deve fazer falhar o selo que compara a frase do R6 com a do juiz. Os resultados históricos de `p4_c2` e `p4_c3` vieram do brief [nao verificado]. [Descrição do mutante](/home/ronald/wt-codex-cadeia-do-contrato-20-103248/app/r.md:5) [nao verificado]
-
-_11188 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11189 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

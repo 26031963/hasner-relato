@@ -1016,6 +1016,20 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 12:02 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_c10/r.rc (12:01 rc=0): 19 arquivos, leitores da batida no dia_do_turno_da_batida + test_dia_batida_leitores_c10, commit wt 30a42ab59 -> inteira_c10 (pre-opus)
 - 12:06 aval DESENHO-FOLHA-E-DIA-0712-1205 recebido; PRE-APROVADO (b): PAREI b3 FOLHA e DIA -> RESPONDIDA
 - 12:06 DESPACHO DESENHO-FOLHA-E-DIA-0712-1205: FOLHA construtor_c5 (itens 1-6 do laudo_c4p pela lei do aval) -> Codex | DIA construtor_c11 (itens 2 e 3 do laudo_c9 sobre a c10) -> Codex | DIA-CHAO-S148-APP registrada (BACKLOG) | Codex verificador + opus final novo -> depois
+- 12:06 PUXADA DIA-DA-BATIDA-JUIZ-UNICO construtor_c11 -> vaga Codex (K6 sem ContextVar, LEIS-AGRUPA-87, chao_s148 revertido); inteira_c10 segue ate o commit da c11 (depois PRE-APROVADO (a))
+- 12:06 PUXADA FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c5 -> vaga Codex (GUARDA unico juiz, L-113/L-124, avisos restaurados)
+- 12:10 INVENTARIO-PODA-CADASTRO-0712 (aval 11:50) PRONTO -- tabela unica das 324 linhas do BACKLOG-TOPO (Codex leitura, lotes c0-c3, logs/INVENTARIO-PELA-REGRA/poda/cN/r.md):
+  lote | A | B | C | D | E | n
+  c0 | 28 | 17 | 2 | 34 | 14 | 95
+  c1 | 24 | 15 | 1 | 23 | 12 | 75
+  c2 | 21 | 5 | 0 | 39 | 2 | 67
+  c3 | 29 | 14 | 2 | 42 | 0 | 87
+  TOTAL | 102 | 51 | 5 | 138 | 28 | 324
+  conferencia da sessao (poda/confere_AB.txt): todo commit citado e ancestral do HEAD e todo arquivo citado existe nas 153 A/B; 5 B sem dona com linha no BACKLOG (O115 O116 O141 O192 O276) e O81 (ID duplicado :1329/:1566) NAO baixadas. BACKLOG: 146 linhas com estado prefixado `BAIXA INVENTARIO-PODA 07/12: A|B (prova ...)` (100 A + 46 B), nenhuma apagada. C/D/E + as 6 nao baixadas em poda/CDE.md para a ordem viva.
+- 12:10 colhido INVENTARIO-PELA-REGRA poda/c0/r.rc (12:06 rc=0): A28 B17 C2 D34 E14
+- 12:10 colhido INVENTARIO-PELA-REGRA poda/c1/r.rc (12:04 rc=0): A24 B15 C1 D23 E12
+- 12:10 colhido INVENTARIO-PELA-REGRA poda/c2/r.rc (12:03 rc=0): A21 B5 C0 D39 E2
+- 12:10 colhido INVENTARIO-PELA-REGRA poda/c3/r.rc (12:03 rc=0): A29 B14 C2 D42 E0
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
