@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 14:32** · publicado em **07/12/2026 14:37** (UTC-3)
+> Ultima resposta processada: **07/12/2026 14:43** · publicado em **07/12/2026 14:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 14:43 · sessao aed06751549e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+A cura c15 está na cópia. O POST sem PK recusa cobrança ambígua, origem divergente e saída sem entrada inequívoca. Se a pendente aponta para outra entrada, a recusa ocorre antes do `save`. Se a porta de vínculo devolve `False`, a transação reverte a criação ou atualização da pendente. [views.py:1670](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/views.py:1670), [views.py:1735](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/views.py:1735)
+
+**RED-CERTO em memória.** Os seis testes novos falharam na base com oito falhas de asserção, contando os subcasos, e passaram após a cura. Passaram também os 81 testes do recorte sem banco, incluindo c13, c14 e K6. O Ruff 0.17.4 passou nos dois arquivos Python com o `ruff.toml` da cópia. [r.md:10](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:10), [r.md:38](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:38) [nao verificado]
+
+Os sete mutantes falharam como esperado ao remover a recusa da segunda cobrança, aceitar origem divergente, ignorar o `False`, omitir o rollback, aceitar saída sem pareamento, permitir a troca silenciosa de entrada e descartar a FK julgada ou chamar de novo a porta para um vínculo já feito. A matriz do relato registra cada mutação e sua asserção. [r.md:23](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:23)
+
+**Bloqueia 1.** Django real, incluindo `chamados.tests.test_c5_canal::test_03`, ficou [nao verificado]. O runner parou no import de `django.core`. O relato lista os módulos pendentes, os leitores que continuam vendo o estado anterior ao POST recusado e a linha LEI-AKITA completa com `juizes novos=0`. [manage.py:11](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/manage.py:11), [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:1)
+
+## 07/12 14:38 · sessao 4c8c9ab296d8 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+Corrigi as duas regressões da c10 na cópia. O [relato da c11](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:1) contém os resultados, os mutantes e a [linha LEI-AKITA completa](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:40) com `juizes novos=0` e `padrao=fonte unica`.
+
+- **Selo estrutural.** A c10 trocou a leitura direta por `getattr`, e o selo encontrou zero acessos de atributo. Restaurei a leitura direta no vínculo do dia com tratamento para a flag ausente. Reintroduzir `getattr` derruba o selo com `0 != 1`. Remover o tratamento reproduz o `AttributeError` no teste da c10. `app/ponto/motor_calculo_v2.py:2126`, `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:162`, `app/ponto/tests/test_he_intra_dobrada.py:418`.
+- **Ruff.** O lambda da c10 capturava `hi`, `hf` e `pausa` do laço. Fixei a tupla no argumento padrão. Reverter essa linha reproduz os três B023. O Ruff 0.17.4 passou nos 17 arquivos Python da obra e em todo `app/`. A versão 0.16.4 do manifesto fica [nao verificado]. `app/ponto/tests/test_he_intra_dobrada.py:406`, `app/core/tests/test_contract_esmeril.py:22`, `app/requirements.txt:34`.
+
+Em memória, com dublês de infraestrutura, passaram os dez casos recuperados pela c10, o selo estrutural, os oito testes de pré-assinalação e a catraca de turno. A sonda mensal do vão C9 devolveu zero trabalhado e zero HE nos dois motores. [Resultados e referências](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:18). [nao verificado]
+
+O `manage.py test` parou ao importar `django.core`. O recorte com Django real, os módulos completos de HE e O280 e a inteira da c11 ficam [nao verificado]. A certificação cabe ao Code e ao opus verificador. [Bloqueio registrado](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:21).
 
 ## 07/12 14:32 · sessao 5324029be82e · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -270,26 +291,4 @@ A sonda executou o MAIN, a base e uma alteração em memória da guarda comum. P
 
 O controle `03:01 S` manteve 481 min. A sonda de fechamento executou `apurar_por_fatia` com um dublê de `calcular_mes` que delega à porta real de períodos. Folha gravada e rubricas [nao verificado]. `app/c13_sonda_geometria.py:66`
 
-## 07/12 13:38 · sessao d3accbe29c63 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
-
-**Bloqueio no item 3.** O teste de equivalência em memória falhou ao comparar a base `65548173c` com o main `eff4a728f`. Com duas pausas fixas e o mesmo turno de 07:00 a 17:00, o espelho passou de **570 para 510 minutos** e `ata_x_juiz_residual` passou de **0 para 1**. O controle com uma pausa deu **570 minutos e zero residual** nas duas revisões. [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:7)
-
-O mutante descrito troca, nesses leitores, a primeira pausa pela cadeia completa. A base já tem esse comportamento e produziu o RED. Mutante aplicado após a cura e verde final [nao verificado]. [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:16) [nao verificado]
-
-Parei conforme o item 3. A entrega ficou só no `r.md`, sem commit. Cura, selos e versão R1 ficaram pendentes. Equivalência do motor e do fechamento, folha e rubricas [nao verificado]. [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:18) [nao verificado]
-
-## 07/12 13:37 · sessao 13d92df6c038 · PAR-PELO-TURNO · construtor · origem=Code
-
-Implementei a cura c9 na cópia `898a9e4da`. Restaurei `MotorComercial.calcular_periodo` byte a byte ao c7. No cálculo mensal, o fecho C9 de 840 min manteve 840 min trabalhados, zero HE automática, saldo de −0,8 h no 5×2 e conferência de 840 min na Gestão simulada. [Motor Comercial](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/motor_calculo_v2.py:3512) · [Controles](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:85)
-
-No calculador, escolhi `nao_decide` para declarar a falta de teto nas cinco rubricas de HE e preservar o trabalho e a indenização. A exclusão usa a duração do fecho, o teto do DNA e os segmentos já montados, com uma chamada a `do_dia`. [Calculador](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/calculador/alimentacao.py:619)
-
-**Medição em memória** — 27 testes passaram, os 10 mutantes falharam por asserção e a classe 19 repetiu as mesmas nove falhas do c7. Os nove controles sem C9 conservaram a HE da base. [Resultados](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:36) [nao verificado]
-
-- Recolocar C9 na soma gerou 120/300 min de HE50/HE100 no par regular. Recolocá-lo na lista da dobra devolveu 780 min de HE100 ao C9. [Mutantes do Comercial](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:68)
-- Repor a base integral do calculador devolveu 120/345 min de HE50/HE100. Retirar a declaração de teto ausente devolveu os mesmos valores sem causa declarada. [Mutantes do calculador](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:68)
-- Restaurar o filtro semanal do c8 fez o saldo cair de −0,8 h para −8,8 h. Os cinco mutantes adicionais estão descritos com as respectivas saídas. [Mutantes do banco e do feriado](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:68)
-
-O commit e a retirada do relatório da árvore ficaram bloqueados pelos limites de escrita da cópia. O [r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:1) contém o diff stat, os hunks, as medições e o corpo do commit. Suíte com Django real, certificação pelo Code e pelo opus, e produção ficam **[nao verificado]**. [nao verificado]
-
-_11238 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11240 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
