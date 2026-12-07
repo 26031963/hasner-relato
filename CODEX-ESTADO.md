@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 22:38** · publicado em **06/12/2026 22:38** (UTC-3)
+> Ultima resposta processada: **06/12/2026 22:42** · publicado em **06/12/2026 22:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 22:42 · sessao 7961137fa2f5 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: revalidar a c7 sem crontab do host apos o pouso da trilha A da CRON-NAO-CABE-SOMBRA-87-MIN | onde: app/docs/BACKLOG.md:875
+
+### 1. Vizinho, piso e dependências
+
+- **05:25 é `pre_fechamento --apply`**, cron diário da madrugada que escreve a pauta de bloqueios do DP. **04:05 é `PISO_DEPOIS_DO_DUMP`**, após o backup das 04:00 que fornece o dump do dia. `VIZINHO_SOMBRA` alimenta a derivação de `sombra.sh`, com dois minutos de tolerância. `app/config/crons.py:182` `app/config/crons.py:219` `app/config/crons.py:282` `app/config/crons.py:350` `app/config/crons.py:406` `app/folha/management/commands/pre_fechamento.py:7`
+- **A corrente existente depende do fim de `processar_cartorio`.** Conferi na declaração da cópia que `corrente('pre_fechamento')` é vazia e que nenhuma entrada declara `depende` dele. `cron_run.sh` pode gravar `logs/fim/pre_fechamento.-.<dia>` em rc 0 ou 2. O primeiro elo do cartório, `apurar_furos_diarios`, espera os carimbos do cartório por empresa. O minuto do pré-fechamento entra no render, na ordem do bloco ensaiado, no placar e no diagrama. `app/config/crons.py:1564` `app/config/crons.py:1864` `app/config/crons.py:1898` `app/config/crons.py:1944` `app/config/crons.py:1974` `bin/cron_run.sh:22` `bin/encadeado.sh:84` `app/core/management/commands/pipeline_placar.py:39` `app/core/management/commands/gerar_diagrama.py:164`
+- **Os portões leem sinais distintos.** `deploy_agendado.sh` agenda a hora recebida em `/etc/cron.d` e grava o `.done` da fatia. O portão de publicação em `deploy.sh` chama `sombra.sh --conferir`, que exige o carimbo **de hoje e `OK`** e verifica se o banco de ensaio responde. A janela **06:00–07:30**, com bordas inclusas, é a do portão do Codex quando já há outra vaga viva. Ele consulta o relógio e `/health/`. Nenhum desses trechos consulta o minuto de `pre_fechamento`. `bin/deploy_agendado.sh:49` `bin/deploy_agendado.sh:73` `bin/deploy.sh:132` `bin/sombra.sh:542` `bin/codex_pergunta.sh:712` `bin/codex_pergunta.sh:735`
+
+### 2. Prazo, obra dona e saída da CRON-15
+
+**Prazo duro até 12/12/2026 às 23:59, horário de São Paulo.** O item dono é **`CRON-NAO-CABE-SOMBRA-87-MIN`**, com a prorrogação vinculada a `CRON-15-SOMBRA-CABE` e `SOMBRA-DA-VIRADA`. A marca cobre 15 testes nomeados. No install ela só preserva a sombra se houver exatamente uma linha ativa correspondente no host e se a linha reproduzida coincidir com a original. `app/core/tests/marca_cron15.py:7` `app/core/tests/marca_cron15.py:30` `app/core/tests/marca_cron15.py:55` `app/core/management/commands/crons.py:93` `app/core/management/commands/crons.py:116` `app/docs/BACKLOG.md:2399` `app/docs/BACKLOG.md:2400`
+
+O **CORTES** registra a decisão original de medir e encurtar na origem, com sombra incremental por comando enquanto a cura de escala não pousasse. O **BACKLOG** registra a saída posterior e explícita da marca: **a trilha A move `pre_fechamento` e `health_crawl` para depois de 05:34 e retira a CRON-15 inteira no mesmo pouso**. A trilha B troca o horário fixo desses dois pelo fim comprovado da sombra. O **RELATO** registra o despacho das duas trilhas e o aval está transcrito no `PROMPTS`. `app/docs/CORTES.md:494` `app/docs/BACKLOG.md:874` `app/docs/BACKLOG.md:875` `app/docs/BACKLOG.md:876` `app/docs/RELATO.md:2042` `app/docs/PROMPTS.md:3531`
+
+### 3. Origem do vermelho e candidatas
+
+A cura de origem cabe à **`CRON-NAO-CABE-SOMBRA-87-MIN`**, que já está aberta. Esta obra de selos verifica o crontab que a candidata consegue renderizar. O item 5 da PARADA dá ao Code a decisão técnica dos minutos, e `app/config/crons.py` cabe ao Opus construtor. Na cópia, reproduzi a recusa do render puro e da função usada pelo install com entrada vazia, executada isoladamente. Com **5.188 s**, o cálculo dá **05:25 − 2 min − 87 min = 03:56**, nove minutos antes do piso. A recusa acontece antes de sair um crontab completo. `app/docs/BACKLOG.md:875` `app/docs/BACKLOG.md:1188` `app/docs/RELATO.md:778` `.claude/skills/paradas-e-avais/SKILL.md:40` `bin/codex_pergunta.sh:283` `app/config/crons_duracao.json:78` `app/config/crons.py:266` `app/core/management/commands/crons.py:93`
+
+| Candidata | Efeito e leitores |
+|---|---|
+| **Trilha A — reencaixe e retirada da marca** | O aval manda passar de **05:34**. A c6 da obra de cron registrou `pre_fechamento` **05:25 → 05:35 (+10 min)** e `health_crawl` **05:30 → 05:37 (+7 min)**. Mover só o pré-fechamento deixaria o health às 05:30 como vizinho efetivo, ainda cedo demais. Leem a grade o render, os contratos A5/B6, a sombra, o placar e o diagrama. O RELATO registra reencaixes posteriores, inteira verde e Opus final aprovando a c14, com pouso ainda na fila naquele registro. Os minutos finais instalados estão [nao verificado]. `app/config/crons.py:266` `app/docs/RELATO.md:2055` `app/docs/RELATO.md:1062` `app/docs/RELATO.md:998` `app/docs/RELATO.md:1001` |
+| **`SOMBRA-DA-VIRADA` — antecipar o ensaio** | A volta registrada moveu `sombra.sh` de **04:11 para 00:13 (−3 h 58 min)** com `--dump-agora`, e inicialmente moveu `noturno.py` de **02:48 para 04:53 (+2 h 05 min)**. Uma volta posterior registrou render do noturno às **05:02**. A mudança antecipa o carimbo consumido pelo deploy e afeta os leitores da grade e da janela da esteira. O RELATO registra a virada incorporada à candidata da trilha A. `app/docs/RELATO.md:2418` `app/docs/RELATO.md:2428` `app/docs/RELATO.md:1065` `app/docs/RELATO.md:2072` `bin/sombra.sh:327` `bin/trava.sh:22` |
+| **Trilha B — disparar pelo fim da sombra** | `pre_fechamento` e `health_crawl` passam a executar após o fim com carimbo **OK do dia**, sem deslocamento fixo. O recorte registrado mantém `calcular_metricas` e o eval fora da corrente. O consumidor passa a depender do fato de fim, e o desenho precisa distinguir esse OK do carimbo genérico de `cron_run.sh`, que aceita rc 2. A construção em `crons.py` vem depois do pouso de A. `app/docs/BACKLOG.md:876` `app/docs/RELATO.md:2064` `bin/cron_run.sh:19` `bin/sombra.sh:542` |
+| **Encurtar na origem / portão por comando — caminho original** | A cura de escala previa N1 e `lavrar_he_pendente`, sem mover cron. Com a grade da cópia, a sombra precisa cair de **5.188 s para no máximo 4.680 s** no orçamento (**508 s a menos**, p95 bruto de até **3.120 s**). O portão incremental mudaria a cobertura exigida pelo deploy para os comandos tocados pela fatia. O BACKLOG registra as duas otimizações como pousadas, mas a duração versionada da cópia ainda recusa o render. `app/docs/CORTES.md:494` `app/docs/BACKLOG.md:874` `app/docs/BACKLOG.md:903` `app/docs/BACKLOG.md:904` `app/docs/BACKLOG.md:906` `app/core/tests/marca_cron15.py:32` `app/config/crons_duracao.json:78` |
+
+### 4. Fonte do host no `bwrap` e veredito da c7
+
+**A bateria da cópia não fornece um crontab do host.** O `bwrap` monta `/` em leitura e sobrepõe a árvore viva com a candidata. Portanto, o backup `logs/crontab_backup_*.txt` escrito antes de um install fica sob o caminho sobreposto e, mesmo fora dele, é uma captura anterior à instalação. A bateria não monta nem injeta um espelho ou render gravado. A montagem de `/` também não prova que o spool esteja ilegível em todo host. A leitura efetiva do spool e o hook instalado ficam [nao verificado]. O `pre-push.sh` versionado explicita que não roda a pasta inteira de selos. `bin/suite_impacto_host.sh:26` `bin/suite_impacto_host.sh:38` `bin/suite_impacto_host.sh:47` `bin/crons.sh:35` `.gitignore:53` `bin/pre-push.sh:12`
+
+**O selo deve continuar vermelho com entrada vazia até a cura de origem.** No anexo c6, `host_vazio` deu **rc 1**, `host_real` deu **rc 0** pela preservação da linha, e a matriz de **25 casos** deu **rc 0** incluindo a recusa esperada sem host. A cópia disponível ainda contém o selo anterior, que lê `crontab -l` diretamente. A execução da c6 vem dos anexos. O hash da wt, a suíte inteira sob `bwrap` e o estado publicado ficam [nao verificado]. `bin/tests/test_alarme_vigia_a_sessao.sh:30` `app/docs/RELATO.md:778` `app/core/management/commands/crons.py:97` `bin/suite_impacto_host.sh:13`
 
 ## 06/12 22:38 · sessao 3f8b668df938 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
 
@@ -841,14 +874,4 @@ Os caminhos começam em `app/`. Nas fichas `ES`, `S/` e `M/` partem de `escala/`
 
 [truncado em 20000 de 57176 caracteres]
 
-## 06/12 21:49 · sessao bca632e297f4 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-Cura entregue na cópia. O agendamento consulta `competencia_entregue` sob as travas Empresa → Colaborador, antes da invalidação e da lavra. O RED c1, o escritor único e `GUARDA_COMPETENCIA` foram conferidos contra o HEAD. [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:3)
-
-**168 testes sem banco passaram.** Compilei 23 arquivos Python em memória. Seis mutantes falharam por asserção ao retirar o disparo do desfazer, do wizard, do cadastro ou da exclusão de feriado, a consulta à entrega ou a proteção herdada pela cascata. [Resultados](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:25) [nao verificado]
-
-Para regime, régua e aplicação, usei todas as competências já materializadas nas empresas candidatas, inclusive quando a aplicação é por praça. O relatório descreve esse recorte, os demais mutantes por sítio e os testes esperados para cada um. [Recorte e matriz](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:23) [nao verificado]
-
-A suíte Django e os mutantes de persistência seguem **[nao verificado]: sessão roda**. As labels estão na entrega para certificação pelo Code e verificação pelo Opus. [Labels](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:60) [nao verificado]
-
-_11113 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11114 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
