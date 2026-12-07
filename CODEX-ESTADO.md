@@ -1,7 +1,18 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 12:28** · publicado em **07/12/2026 12:27** (UTC-3)
+> Ultima resposta processada: **07/12/2026 12:29** · publicado em **07/12/2026 12:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 12:29 · sessao 2b8678aa81fe · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: ! motor fora dos 5 sitios | onde: app/ponto/motor_calculo_v2.py:3650
+
+O Comercial inclui o C9 na soma e na lista usadas pela dobra e pelo excedente diário. A cura na origem precisa excluir o par dessas entradas e preservar o fecho de 840 min para a Gestão. Parei com os REDs e o mapa dos seis hunks em [r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:1). [motor_calculo_v2.py:3636](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/motor_calculo_v2.py:3636)
+
+- **C9.** Os REDs em memória reproduziram 360 min de HE no Comercial comum, 780 em feriado e 465 no calculador. Os mutantes propostos recolocam o C9, respectivamente, na soma diária, na lista da dobra e na base do excedente do calculador. A execução desses mutantes fica [nao verificado]. [test_motor_he_c9.py:68](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/tests/test_motor_he_c9.py:68)
+- **Classe 19.** Recoloquei o RED histórico com as asserções originais e acrescentei feriado e virada do mês. Os três casos passaram em memória com `_saida_efetiva` de `a5164a209`. O mutante restaurou o corpo de `c865fd4a5` e trouxe de volta a base de 1.080 min, 300 min de HE automática e a Gestão vazia. A aplicação ficou pendente porque a faixa `1935–1947` em `2e3ccd605` aponta para outro bloco. [test_noturno_v4_janela_dia_do_turno.py:470](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:470) [r.md:18](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:18)
+
+Suíte Django, certificação Code e opus e DINHEIRO 1 [nao verificado]. [nao verificado]
 
 ## 07/12 12:28 · sessao 8bd9b34ae80b · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
 
@@ -670,12 +681,4 @@ O299–O327, com O321 ausente do lote. A=9, B=1, C=0, D=18, E=0. Ordem vigente e
 | O326 | D | Carimbo de nascimento registrado como pendente. `app/docs/BACKLOG.md:1845`, `app/chamados/models.py:2923` |
 | O327 | D | Trava de ancoramento registrada. Fechamento de novembro cobre a fatia O327-C11-93. `app/docs/BACKLOG.md:1846`, `:1847` |
 
-## 07/12 11:51 · sessao 4aa2a186352b · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-Implementei a cura c7 e atualizei os sete casos da triagem. `reler` preserva o trabalhado, o desconto e a intra gravados pelo motor, inclusive com desconto zero ou duração sem janela. A HE lê a base gravada. [periodo.py](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/ponto/calculador/periodo.py:746)
-
-O teste novo falhou nos oito subcasos antes da cura, passou com a guarda e voltou a falhar quando o mutante trocou a guarda por `if True`. No ensaio em memória, o B-I28 deu **675 min trabalhados, 60 min de desconto e zero de intra, HE e HE50**. [Evidências e mutante](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:25) [nao verificado]
-
-O [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:1) traz os REDs por caso, os seletores renomeados, o censo de leitores e a linha LEI-AKITA. A suíte Django e o `PINADO` integrado ficam **[nao verificado]**. A certificação cabe ao Code e ao opus verificador. [Limites da execução](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:42) [nao verificado]
-
-_11197 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11198 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
