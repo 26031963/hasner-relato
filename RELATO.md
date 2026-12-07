@@ -946,6 +946,11 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 10:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c5p/r.rc (10:16 rc=0): achado 1 dubles; commit d480260f5 na wt -> red_c5p suite --dir pre-opus (comboio com PAR depois das duas verdes)
 - 10:19 colhido ORACULO-E6-43-DEFEITOS r1_noturno_c1/sonda.rc (10:16 rc=0): FIM 645 colabs, erros 4.372 (3.057 LeiPendente pausa, 405 bordas, 420 pausa x janela, 351 sem modelo, 93 trabalha indeterminado, ~22 AttributeError da sonda, 2 nome ambiguo). TABELA emp2/3/4: dif(a)!=0 22/8/2 colabs (1.195/178/45 dias), dif(a)=0 194/40/10, indet 286/72/11; dif(b)=0 30/2/3, !=0 65/19/3, sem gabarito 336/79/15. Lista por colab e dia fica na VM. Desvio: a sessao leu ~20 linhas ERRO e ~25 linhas de motivo com colab_id (numero interno, sem nome/CPF), contra a conduta; nada saiu da VM. lei: no topo
 - 10:21 DESPACHO ORACULO-E6-43-DEFEITOS r1_noturno_c2: AttributeError da sonda (24 linhas sem msg) + msg/linha em todo ERRO -> Codex leitura (anexos: sonda_c1.py, formato_sintetico.tsv, aval; nenhum dado)
+- 10:23 colhido ORACULO-E6-43-DEFEITOS red_c7/r.rc (10:13 rc=1): Ran 15723, FAILED failures=1 = so ponto Fatia2RegistroTest.test_MORDE_a_fatia_2_segue_REGISTRADA (assert do contrato de NOME no RELATO; abaixo_limite/autorizar_he_marcados foram ao RELATO-ARQUIVO na RELATO-DIETA 4c48a1995 de 06/12 18:27) = VERMELHO-DE-BASE item 1 (SOLTA-NOITE-2 item 2), dona SELO-LE-O-RELATO-ROTACIONADO; recorte verde fora da base -> inteira_c8 pre-opus --dir wt-codex-oraculo-e6-43-defeitos-190242 (6f20cebb6)
+- 10:23 RC SEM PROXIMA ACORDA-FATIA2-0612 final_c7/r.rc (09:56): etapa seguinte = PERGUNTA DE DESENHO no topo (linha 6), gravada como logs/ACORDA-FATIA2-0612/espera_desenho_c7.md; a obra espera o DESENHO dele, a sessao nao escreve DESENHO
+- 10:25 colhido DIA-DA-BATIDA-JUIZ-UNICO cura_c8/r.rc (10:23 rc=0): RESUMO 55 testes sem banco verdes (os 4 selos do NameError); commit 589b0aa3d na wt -185631 -> red_c9 recorte chamados ponto escala core --dir wt
+- 10:25 RC SEM PROXIMA BECO-FATIA-3-EXPORT-FORA dossie_c1/r.rc (10:04): etapa seguinte gravada em logs/BECO-FATIA-3-EXPORT-FORA/PROXIMO.md = construtor espera o pouso da ATELA (folha/export.py em comum, RAIAS 1)
+- 10:26 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR cura_c12/r.rc (10:26 rc=0): trava = callback on_commit que se reinscrevia dentro do atomic (cartorio.py:2363/2373), cura na origem, RED-CERTO 2 testes + 2 mutantes, padrao=Event-driven architecture; commit b59df8dee na wt -193658 (Codex nao commitou) -> red_c6 recorte ponto chamados escala folha --dir wt
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -5894,6 +5899,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**07/12 10:28:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:16eaeae905 (287 car., na trilha privada)
 
 **07/12 10:16:33 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:59342e0f13 (4129 car., na trilha privada)
 

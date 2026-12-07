@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 10:16** · publicado em **07/12/2026 10:15** (UTC-3)
+> Ultima resposta processada: **07/12/2026 10:26** · publicado em **07/12/2026 10:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 10:26 · sessao fa423d7f9452 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
+
+Corrigi na cópia o laço introduzido pelo c11. O silenciamento registra a trava do colaborador. Na aprovação, `captureOnCommitCallbacks(execute=True)` executava o callback com a transação ainda aberta, e cada execução enfileirava outra antes de consultar a célula. [Caminho do laço no r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:5)
+
+O cartório agora consulta a célula antes de agendar. Quando precisa adiar, o callback aguarda o fim do `atomic`. O julgamento relê a célula sob a trava da Empresa. Mantive o teste original no `TestCase`, com as asserções de fechamento, lastro e limpeza do marcador. [cartorio.py:2363](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/services/cartorio.py:2363) · [cartorio.py:1063](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/services/cartorio.py:1063) · [Teste original:81](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/chamados/tests/test_s4_pendente_suspende_cobranca.py:81) [nao verificado]
+
+**RED-CERTO.** Os dois testes novos falharam no c11 e passaram com a cura. Mover a consulta para depois do agendamento deixou **1 callback onde se esperava 0**. Remover a guarda do `atomic` fez a captura deixar **2 onde se esperava 1**. Ao todo, passaram 68 testes locais sem banco. [Provas e mutantes no r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:13) [nao verificado]
+
+O `isola_c5` após a cura segue **[nao verificado]**. O Python local não importa `django.core`, e a integração exige o PostgreSQL de CI. O commit ficou pendente pela proibição expressa nas regras da volta. O corpo solicitado está no `r.md`. [Limite da execução](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:17) · [Corpo do commit](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:24) [nao verificado]
+
+## 07/12 10:23 · sessao 5d2faa1ea471 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+Cura c8 aplicada na cópia. **55 testes sem banco passaram**, incluindo os quatro selos afetados pelo `NameError`. [r.md:7](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:7) [nao verificado]
+
+O extrator compila a constante S148 junto com as funções, a partir do mesmo texto que os selos usam para aplicar mutações. [test_dedup_retratada_c1.py:45](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/tests/test_dedup_retratada_c1.py:45)  
+Os **300 s** continuam definidos uma única vez em produção. [registro_batida.py:7](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/registro_batida.py:7)
+
+- **RED e mutantes.** Reproduzi os 24 `NameError`. O teste novo também cai na base. Omitir a constante do trecho reproduz o erro. Injetar o valor do módulo importado ignora os 120 s da fonte mutada e falha por `ignorada_intervalo` em vez de `ok`. [test_dedup_retratada_c2.py:262](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/tests/test_dedup_retratada_c2.py:262) [nao verificado]
+- **Relógio, regressão da obra.** Fixei o instante da fixture e removi a entrada obsoleta. Os três testes do selo passaram com `unittest.TestCase` no lugar de `SimpleTestCase`. Repor a entrada faz `test_a_lista_so_encolhe` falhar novamente. [r.md:8](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:8) [nao verificado]
+- **Fatia 2, falha de base.** O mesmo `assertIn` falha no ancestral comum e no `main` local. Na cópia falta `url_autorizar_marcados`. No `main` atual falta `limite_decisao_rotulo`. O selo foi preservado. [r.md:9](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:9)
+
+O POST com ORM e a suíte Django integral ficam **[nao verificado]**. O commit ficou pendente porque o diretório Git comum está fora das raízes de escrita. O corpo `OBRA` e `LEI-AKITA` está no relatório. [r.md:11](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:11) [nao verificado]
 
 ## 07/12 10:16 · sessao c2b99430d81b · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -1154,178 +1177,4 @@ A numeração da tabela é a do BACKLOG no anexo `linhas.txt`. Em **presente no 
 
 [truncado em 20000 de 23850 caracteres]
 
-## 07/12 09:39 · sessao 1bf288a63765 · INVENTARIO-PELA-REGRA · leitura · origem=Code
-
-RESUMO: achado 25 | proximo: conferir os diffs dos pousos apontados | onde: app/docs/BACKLOG.md:1238
-
-`BACKLOG.md` abaixo é `app/docs/BACKLOG.md`. A coluna do `stat` cruza os arquivos prometidos com a união dos blocos dos tokens citados na própria linha. `†` indica `NAO-E-COMMIT` no anexo. `FALSO` indica que pelo menos um arquivo prometido ficou fora dessa união. O critério inclui alterações descritas como pendentes e arquivos cuja publicação é explícita. Isso permite ler os achados de pouso parcial no contexto da própria linha. (`BACKLOG.md:913`, `BACKLOG.md:942`, `BACKLOG.md:1497`)
-
-Na coluna do HEAD, **Sim** significa que todos os caminhos da célula existem na cópia entregue, com a linha 1 disponível em cada arquivo. As ausências na cópia estão discriminadas. A identidade Git do HEAD fica **[nao verificado]**, pois a cópia não tem `.git`. O relatório segue no chat para respeitar a regra de só leitura.
-
-| linha BACKLOG | obra | token(s) | arquivo prometido | presente no stat? | existe no HEAD? | veredito |
-|---|---|---|---|---|---|---|
-| BACKLOG.md:18 | DEPLOY-[nome]-ELO-DA-CORRENTE → MODO-COMUM-OUT-DO-LOTE | `af710af2`, `dcd18e10`, `a25e2149` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:19 | JUSTIFICATIVA-ENCERRA-ORIGEM → O261-FIO-MORTO-PELO-RETRATO | `77eb28ce` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:22 | COL129-DONO-PELO-JUIZ → LASTRO-DEGRAU-2 | `98dea532` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:23 | CONTRATO-20-LASTRO-E-ORFAS → COL129-DONO-PELO-JUIZ | `ac721607`, `6e43f5cd` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:24 | O-OUTBOX → CONTRATO-20-LASTRO-E-ORFAS | `e0bb9cf8`, `2cd634cb`, `42d59e46` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:25 | JUIZ-DO-PAR-DUAS-ENTRADAS → O-OUTBOX | `b3bf529e`, `77c6193c` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:30 | PENDENCIA-SEM-JUIZ-3 → SILENCIO-VENCIDO-VOLTA | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:31 | REGISTRADO-INSTRUMENTO → PENDENCIA-SEM-JUIZ-3 | `a8730557` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:32 | CONTRATO-20-DOIS-EVENTOS → REGISTRADO-INSTRUMENTO | `38f9fd00` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:35 | TERMOMETRO-GRAVA-SEM-TRILHA → SOMBRA-NAO-CABE-ANTES-DO-VIZINHO | `96c5225c` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:37 | O245-CAMADA-COBERTURA → SELO-FECHAR3-INSTAVEL | `9d0cd974` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:38 | TRILHA-DO-VINCULO-MENTE → O245-CAMADA-COBERTURA | `5e9a0a51` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:40 | JUIZ-PERGUNTA-VIVA-MUDA-SEM-FATO → PASSIVO-VIVA-EM-DISPUTA-FECHADA | `2db04de4` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:49 | FECHAR-PERGUNTA-A-PREMISSA → COBERTURA-PARCIAL-UM-JUIZ | `927d8a02` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:50 | PERGUNTA-DO-DIA-EM-CURSO → FECHAR-PERGUNTA-A-PREMISSA | `165fee20` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:84 | CASA-CHAMADO-C1 → CASA-ESCALA-E4 | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:90 | JUIZ-CLASSIFICAR-POSICAO-NAO-POUSOU | `c7147608` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:93 | CASA-CHAMADO-C3 | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:96 | CASA-ESCALA-E3 → CASA-CHAMADO-C3 | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:99 | CASA-ESCALA E1–E3 / CASA-CHAMADO C1–C2 | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:102 | CASA-ESCALA-E2 → CASA-CHAMADO-C1 | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:104 | CASA-ESCALA-E1 → CASA-ESCALA-E2 | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:106 | GRUPO-D-DIA-ACUSA-SEM-FIO → CASA-ESCALA-E1 | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:109 | SEM-CELULA-11-DEVE-TER-CELULA | `a391c6e4` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:119 | REABRIR-NAO-DESTROI | `0204513c` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:123 | BO-ATESTADO-ANDROID-ERRO-AO-ENVIAR | `51cc4984` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:128 | VIGIA-NAO-VE-350-DOS-369-DIAS-CALADOS | `d7ca74da` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:135 | BO-INSS-LEITORES-QUE-NAO-MIGRARAM → SEM-CELULA-NA-JANELA-INTEIRA | `9e0ce0f6` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:138 | LOG-BEST-EFFORT-EM-DOBRO → BO-INSS-LEITORES-QUE-NAO-MIGRARAM | `a86d0e1d` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:150 | E1, pares (5) | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:241 | O286 citada | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:321 | O259 / O262 / GRUPO-D | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:581 | O204 / O200 / GEO-SILENCIO-DE-PING | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:600 | O197 → O44 | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:737 | LEI-DESLIGADO-NAO-TRAVA | `9e2c54017` | `app/folha/fora_da_folha.py`, `app/folha/export.py` | Sim | Sim | OK |
-| BACKLOG.md:744 | SITUACAO-LEITOR-CRU | `c06ed46c7`, `5bfb8cb76` | `app/colaboradores/services/desligamento.py` | Sim | Sim | OK |
-| BACKLOG.md:757 | HJ-091-LISTA | `63bed9ab5`, `8376da7aa` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:777 | E3-RESTO-R3 | `522b7eb48`, `f8ee770a5`, `690fde88b` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:785 | HOOK-DE-MENSAGEM-EM-TODA-COPIA | — | `commit-msg` | — | Ausente na cópia | SEM-COMMIT | [nao verificado]
-| BACKLOG.md:809 | SELOS-CANON-I1 | `8f0982990` | `bin/tests/test_censo_antes_da_vaga.sh` | Sim | Sim | OK |
-| BACKLOG.md:814 | O-OUTBOX | `e0bb9cf8` | `app/docs/PLANO-PADROES.md`, `app/config/crons.py` | Só `crons.py` | Sim | FALSO |
-| BACKLOG.md:832 | E4C-F1-B2 | `c26d0941f` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:836 | E4D-CONTRATO-ROTA-B | `bd8973793`, `a6b4feb71`, `bf7b6deba` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:848 | SMOKE-CHROMIUM-ENCERRA-0 | `557110fab` | `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py`, `app/core/tests/smoke_feriado_chromium.js` | Sim | Sim | OK |
-| BACKLOG.md:852 | AUSENCIA-EFEITO-PELO-ESTADO | `44e0be955` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:853 | AUSENCIA-EFEITO-POS-SALVAR-FILA | `e62b7091c` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:865 | UI-VINCULO-MOSTRA-O-CALENDARIO | `7849ee7d2` | `app/templates/colaboradores/partials/painel_vinculo.html`, `app/colaboradores/views.py` | Sim | Sim | OK |
-| BACKLOG.md:872 | TERMOMETRO-GRAVA-SEM-TRILHA | `96c5225c`, `47ce5996` | `app/colaboradores/services/vinculo.py`, `app/escala/regua_defesa.py` | Sim, `96c5225c` | Sim | OK |
-| BACKLOG.md:873 | SOMBRA-NAO-CABE-ANTES-DO-VIZINHO | `9269eae0` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:892 | POUSOS-CONDICIONAIS-1611 | `3adf703e3` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:903 | N1-PERGUNTAS-DO-APP | `4892a6ab`, `0e4e4b71`, `3e631f42` | `app/chamados/juizes.py`, `app/colaboradores/services/ficha.py` | Sim, `4892a6ab` | Sim | OK |
-| BACKLOG.md:904 | LAVRAR-HE-PENDENTE-ESCALA | `18e1afc4` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:907 | JUIZ-DO-PAR-DUAS-ENTRADAS | `b3bf529e`, `77c6193c` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:909 | TRILHA-DO-VINCULO-MENTE | `5e9a0a51` | `app/colaboradores/services/vinculo.py`, `app/colaboradores/views.py` | Sim | Sim | OK |
-| BACKLOG.md:911 | REGISTRADO-NAO-E-VIVO | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:912 | REGISTRADO-INSTRUMENTO | `a8730557` | `app/core/tests/test_registrado_nao_e_pendencia.py` | Não | Sim | FALSO |
-| BACKLOG.md:913 | PENDENCIA-SEM-JUIZ-3 | `a8730557`, `511b6cad` | `app/chamados/services/painel.py`, `app/chamados/views.py`, `app/escala/services/furos_diarios.py` | Faltou `painel.py` | Sim | FALSO |
-| BACKLOG.md:917 | COBERTURA-PARCIAL-UM-JUIZ | `fb813587`, `03bb451d` | `app/ponto/supra_juiz.py`, `app/escala/utils.py` | Só `supra_juiz.py`, em `03bb451d` | Sim | FALSO |
-| BACKLOG.md:925 | FIO-LE-O-JUIZ | `7c9e4c27` | `app/chamados/services/disputa_emissao.py`, `app/chamados/services/fio.py` | Sim | Sim | OK |
-| BACKLOG.md:926 | O245-CAMADA-COBERTURA | `9d0cd974` | `app/docs/MAPA.md` | Sim | Sim | OK |
-| BACKLOG.md:927 | SELO-FECHAR3-INSTAVEL | `5e8a2fd4`, `368067ac` | `app/chamados/tests/test_fechar3_retorno_do_gate.py` | Sim, `368067ac` | Sim | OK |
-| BACKLOG.md:930 | CXR-TELA-LE-O-MOTOR | `94d41ea5`, `6a5e5ad8` | `app/escala/services/cadastro_realidade.py` | Sim, `94d41ea5` | Sim | OK |
-| BACKLOG.md:942 | CODEX-ESTADO-NO-RELATO | `0161967a` | `CODEX-ESTADO.md`, `bin/raspar_publico.py`, `bin/relato.sh` | Só `bin/relato.sh` | `CODEX-ESTADO.md` ausente na cópia, outros dois presentes | FALSO |
-| BACKLOG.md:944 | JUIZ-DO-PAR-GRUPO-1 | `9ed75130` | `app/ponto/propositor.py`, `app/ponto/services/flip_auto.py`, `app/chamados/services/materializacao.py`, `app/ponto/management/commands/propor_reorganizacao.py`, `app/ponto/services/cartorio.py`, `app/chamados/services/desvio_escala.py`, `app/chamados/services/declaracao_texto.py`, `app/chamados/detector_anomalias.py`, `app/ponto/services/lastro.py` | Só `flip_auto.py` e `cartorio.py` | Sim | FALSO |
-| BACKLOG.md:952 | CALENDARIO-HOJE-MINIMO | `8c23399a` | `app/colaboradores/services/calendario.py` | Sim | Sim | OK |
-| BACKLOG.md:965 | E4-7-LOTE-D4 | `a62862d4` | `app/ponto/status_dia.py` | Não | Sim | FALSO |
-| BACKLOG.md:970 | DISJUNTOR-B1-ESPERA-OCIOSA | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:973 | E4-D5-PROD | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:974 | E4-1-SAIDA-II | `fb84b97d` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:975 | E4-6-SAIDA-II | `fb84b97d` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:979 | E4-7-SAIDA-III | `a62862d4` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:984 | B3-DISPARO-TARDIO-EM-OBRA-POUSADA | `4307c01e6`, `a3657859e95eaebb1`† | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:985 | E4-8-SAIDA-I | `115196f4` | `app/relatorios/furos.py` | Sim | Sim | OK |
-| BACKLOG.md:991 | COBPARC-FILA-ROTULO | — | `app/inteligencia/calculadores.py`, `app/chamados/services/pergunta_no_app.py` | — | Sim | SEM-COMMIT |
-| BACKLOG.md:1011 | E4CAL-L1-POUSO-0411 | `95aa4fe1`, `44dd43c6`, `c960973b` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:1024 | V3-DOBRA-SEM-NOTURNA | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:1026 | O261-E-CELULA-20-UM-DONO | `a8709a53` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:1039 | O261-E-F1C4-LEN-VIVOS | — | `app/ponto/supra_juiz.py` | — | Sim | SEM-COMMIT |
-| BACKLOG.md:1067 | F1C4-3-NONE-COBRA | `4f771457` | `app/chamados/juizes.py` | Sim | Sim | OK |
-| BACKLOG.md:1079 | BUG-ENC-CELULAS-FORMA | `7825fec5b`, `a2cd7981d` | `app/ponto/turnos.py` | Sim, `7825fec5b` | Sim | OK |
-| BACKLOG.md:1089 | F1C4-3-EMISSORES | `3885d5f8` | `app/chamados/services/fabrica_da_celula.py`, `app/chamados/services/materializacao.py`, `app/ponto/services/cluster_espurio.py`, `app/ponto/management/commands/detectar_intervalo_ausente.py` | Nenhum | Sim | FALSO |
-| BACKLOG.md:1092 | ISENTO-H10 | `c9f16a60`, `1222ab98`, `e8d4f4f3` | `app/ponto/services/cartorio.py`, `app/docs/ADR/0003-celula-tres-naturezas.md` | Sim, ambos em `1222ab98` | Sim | OK |
-| BACKLOG.md:1098 | DEPLOY-[nome]-ELO-DA-CORRENTE | `e1c08457`, `af710af2`, `c0aa9993` | `bin/deploy.sh` | Sim, `af710af2` | Sim | OK |
-| BACKLOG.md:1108 | CLAUDE-MD-ENXUTO | `9ce5181d` | `CLAUDE.md`, `app/docs/LAPIDES.md`, `app/docs/PISTA.md` | Sim | Sim | OK |
-| BACKLOG.md:1175 | O261-VETO-NA-PORTA | `7a8e4604`, `cdc7d8e2` | `app/core/juizes.py`, `app/docs/MAPA.md` | Sim, `cdc7d8e2` | Sim | OK |
-| BACKLOG.md:1178 | CALENDARIO-HOJE-NAO-E-FALTA | `8c23399a` | `app/colaboradores/services/calendario.py` | Sim | Sim | OK |
-| BACKLOG.md:1187 | SUITE-POR-IMPACTO | `12f5a285b`, `c8fe9d3646`, `2d91d5905`, `08928f59b` | `bin/suite.sh` | Sim, `12f5a285b`, `2d91d5905`, `08928f59b` | Sim | OK |
-| BACKLOG.md:1196 | ESPERA-SEM-TURNO | `bdcad619` | `bin/hook_stop_fila1.py` | Sim | Sim | OK |
-| BACKLOG.md:1223 | JUSTIFICATIVA-ENCERRA-ORIGEM | `77eb28ce` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:1224 | COL129-DONO-PELO-JUIZ | `98dea532` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:1225 | EXPIRACAO-DA-ABERTA-COPIA-ANTIGA | `20fc5accd`, `4e50c7e5`† | `app/ponto/selecao_periodo.py` | Sim, `20fc5accd` | Sim | OK |
-| BACKLOG.md:1226 | JUIZ-PERGUNTA-VIVA-MUDA-SEM-FATO | `f3dfe90b`, `2db04de4` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:1233 | BO-INSS-NUNCA-BATEU | `09955e50` | `app/ponto/services/cartorio.py` | Sim | Sim | OK |
-| BACKLOG.md:1237 | BO-INSS-LEITORES-QUE-NAO-MIGRARAM | `9e0ce0f6` | `app/escala/services/leitor_celula.py` | Sim | Sim | OK |
-| BACKLOG.md:1238 | LOG-BEST-EFFORT-EM-DOBRO | `b139562e`, `a86d0e1d` | `app/config/settings/base.py` | Não | Sim | FALSO |
-| BACKLOG.md:1239 | SEM-CELULA-NA-JANELA-INTEIRA | `a391c6e4` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:1240 | VIGIA-NAO-VE-350-DOS-369-DIAS-CALADOS | `d7ca74da` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:1241 | BO-ATESTADO-ANDROID-ERRO-AO-ENVIAR | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:1242 | RETRATO-PARADO-2010 | `3cdd49a7`, `8959d592` | `app/ponto/management/commands/detectar_cluster_espurio.py`, `app/config/crons.py`, `eval/golden.py` | Só `crons.py` | Sim | FALSO |
-| BACKLOG.md:1243 | SAIDA-VALIDA-VIRA-ORFA | `3bcabf1c`, `02d65a44` | `app/escala/utils.py`, `app/chamados/detector_anomalias.py` | Só `utils.py`, em `3bcabf1c` | Sim | FALSO |
-| BACKLOG.md:1244 | REABRIR-NAO-DESTROI | `0204513c` | `app/chamados/services/disputa_emissao.py` | Sim | Sim | OK |
-| BACKLOG.md:1247 | PARADO-CITADO-E-PROSA-QUE-EXPLICA | `e900c2a0`, `246c3988`, `85962605`, `16c0e012` | `app/core/placar_tickets.py` | Não | Sim | FALSO |
-| BACKLOG.md:1250 | O256 | — | `app/templates/core/_barra_gestao.html`, `app/templates/core/_filtro_universal.html`, `app/templates/core/_drawer_generico.html`, `eval/golden.py` | — | Sim | SEM-COMMIT |
-| BACKLOG.md:1284 | O-JANELA-HE | `843f74e8` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:1289 | GRUPO-D-DIA-ACUSA-SEM-FIO | `a391c6e4` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:1298 | BUG-APP-SESSAO-401 | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:1305 | O-JANELA-HE Gestao de HE (LISTAGEM) | `6f77788a`, `882c2dbd` | `app/ponto/views.py`, `app/templates/ponto/gestao_he.html` | Sim, `6f77788a` | Sim | OK |
-| BACKLOG.md:1307 | GESTAO-HE-FORMA | `04c027ed` | `app/templates/ponto/gestao_he.html` | Não | Sim | FALSO |
-| BACKLOG.md:1308 | O-JANELA-HE parte B2 (AUTORIZAR) | `95389e29`, `843f74e8` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:1320 | O145 | `32782d0d` | `app/ponto/janela_he.py` | Sim | Sim | OK |
-| BACKLOG.md:1321 | O146 | `cfd4ff83`, `ce212bb8` | `app/escala/models.py` | Sim, `cfd4ff83` | Sim | OK |
-| BACKLOG.md:1364 | O232 | — | `app/ponto/tests/test_bateria_lavratura.py` | — | Sim | SEM-COMMIT |
-| BACKLOG.md:1365 | O219 | `374b7712` | `app/ponto/services/cartorio.py` | Não | Sim | FALSO |
-| BACKLOG.md:1366 | O223 | — | `app/core/configuracao_efeito.py` | — | Sim | SEM-COMMIT |
-| BACKLOG.md:1369 | O228 | `b4d938aa`, `7cb0efbb`, `31fce87c` | `app/ponto/turnos.py` | Sim, `31fce87c` | Sim | OK |
-| BACKLOG.md:1381 | O222 | — | `app/ponto/services/cartorio.py`, `app/ponto/management/commands/processar_cartorio.py` | — | Sim | SEM-COMMIT |
-| BACKLOG.md:1382 | O218 | `672f88e1`, `a364847b` | `app/ponto/services/cartorio.py` | Não | Sim | FALSO |
-| BACKLOG.md:1391 | O130 | `d1689254` | `app/ponto/services/dia_decidido.py` | Não | Sim | FALSO |
-| BACKLOG.md:1394 | O119 | `801253ed` | `app/ponto/motor_calculo_v2.py`, `app/ponto/tests/test_o119_intra_de_todas_as_pausas.py` | Sim | Sim | OK |
-| BACKLOG.md:1399 | O124 | `4088657e` | `app/ponto/services/alertas_ausencia.py`, `app/relatorios/views.py`, `app/ponto/views.py` | Sim | Sim | OK |
-| BACKLOG.md:1401 | O118 | `96beb803` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:1403 | O116 | `abea49b1` | `app/ponto/services/dia_pago.py` | Sim | Sim | OK |
-| BACKLOG.md:1404 | O115 | `69f42550` | `app/ponto/tests/test_s5b_split_noturno_tem_um_dono.py` | Não | Sim | FALSO |
-| BACKLOG.md:1405 | O114 | `a2e903e1` | `app/ponto/management/commands/gerar_celulas.py`, `app/templates/escala/_wizard_preview.html`, `app/templates/escala/tipos_lista.html` | Faltou `tipos_lista.html` | Sim | FALSO |
-| BACKLOG.md:1419 | O100 | — | `CLAUDE.md`, `app/folha/export.py`, `app/folha/haiku_export.py` | — | Sim | SEM-COMMIT |
-| BACKLOG.md:1420 | O99 | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:1426 | O5 | — | `deck.py`, `deck.html` | — | Ambos ausentes na cópia | SEM-COMMIT | [nao verificado]
-| BACKLOG.md:1440 | L-084-VENCE-O-T8 | — | `app/ponto/motor_calculo_v2.py`, `app/ponto/tests/test_l084_vence_o_t8.py` | — | Sim | SEM-COMMIT |
-| BACKLOG.md:1441 | DOIS-JUIZES-DA-ENTRADA-LONGE | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:1442 | PONTUALIDADE-EM-TURNO-ABERTO | — | `app/ponto/motor_calculo_v2.py` | — | Sim | SEM-COMMIT |
-| BACKLOG.md:1451 | UI-RESPOSTA-DIZ-O-QUE-E | `432058dd` | `app/templates/chamados/partials/_pergunta_card.html`, `app/templates/chamados/partials/modal_fio.html`, `app/templates/chamados/detalhe_local.html`, `app/chamados/services/validacao.py` | Sim | Sim | OK |
-| BACKLOG.md:1454 | FILA-DA-NOITE | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:1461 | O14 | `099fa332` | `app/api/views.py` | Sim | Sim | OK |
-| BACKLOG.md:1485 | O36 | — | `bin/fabricante.sh`, `bin/selo_espera_por_processo.sh`, `bin/tests/test_selo_espera_processo_morde.sh` | — | Sim | SEM-COMMIT |
-| BACKLOG.md:1493 | O44 | — | `app/chamados/services/cobrar_dia.py`, `app/ponto/services/cartorio.py` | — | Sim | SEM-COMMIT |
-| BACKLOG.md:1497 | O48 | `00e4593a` | `bin/simular_folha.sh`, `app/folha/export.py`, `app/ponto/services/fechamento.py`, `app/colaboradores/services/detalhe.py`, `app/inteligencia/resumo.py` | Só `export.py` | Sim | FALSO |
-| BACKLOG.md:1571 | O135 | `fb1c78ac` | `app/core/contratos_estruturais.py`, `app/core/placar_estrutural.py` | Nenhum | Sim | FALSO |
-| BACKLOG.md:1576 | O139 | — | `app/config/crons.py` | — | Sim | SEM-COMMIT |
-| BACKLOG.md:1579 | DOSSIES-DAS-CELULAS | `4ecf7a39` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:1585 | O148 | — | `app/escala/folgas.py`, `app/docs/LEIS.md` | — | Sim | SEM-COMMIT |
-| BACKLOG.md:1623 | O185 | `e49a8289` | `bin/janela_auth.sh`, `bin/deploy.sh` | Nenhum | `deploy.sh` presente, `janela_auth.sh` ausente na cópia | FALSO |
-| BACKLOG.md:1629 | O191 | `fdd6f42c`, `20261005`† | `app/ponto/supra_juiz.py` | Não | Sim | FALSO |
-| BACKLOG.md:1637 | O199 | — | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:1638 | O200 | `6c53bc46` | `app/colaboradores/views.py`, `app/ponto/services/geofence.py`, `app/api/views_core.py`, `app/api/views.py`, `app/ponto/views.py`, `app/colaboradores/services/situacional.py`, `app/colaboradores/painel_cell.py`, `app/ponto/management/commands/reconciliar_vinculo.py`, `app/ponto/management/commands/reconciliar_geofence.py`, `app/colaboradores/services/geofence_raios.py` | Sim | Sim | OK |
-| BACKLOG.md:1642 | O204 | `1791071932000`†, `1791158355000`†, `d2cf6606` | `app/api/views_core.py`, `app/api/views.py`, `app/api/hora_do_aparelho.py` | Sim, `d2cf6606` | Sim | OK |
-| BACKLOG.md:1644 | O206 | `c849f340` | `app/templates/chamados/partials/modal_fio.html`, `app/templates/chamados/partials/_lista_chamados.html`, `app/templates/chamados/partials/_js_cobranca.html` | Nenhum | Sim | FALSO |
-| BACKLOG.md:1645 | O207 | `353818c5`, `4831eb93` | `app/colaboradores/views_fase.py` | Sim, nos dois | Sim | OK |
-| BACKLOG.md:1651 | O216 | `8fce4967` | — | — | — | SEM-ARQUIVO-PROMETIDO |
-| BACKLOG.md:1654 | O231 | — | `app/ponto/management/commands/fechar_cobranca_com_lastro.py` | — | Sim | SEM-COMMIT |
-| BACKLOG.md:1668 | O253 | `f2659343` | `app/templates/folha/retrato_folha.html`, `app/folha/retrato_folha.py`, `app/templates/core/_led.html`, `app/folha/views_retrato.py` | Sim | Sim | OK |
-| BACKLOG.md:1671 | O258 | `f1249fa8` | `app/config/crons.py`, `app/ponto/turnos.py`, `app/ponto/supra_juiz.py` | Faltou `supra_juiz.
-
-[truncado em 20000 de 24364 caracteres]
-
-## 07/12 09:34 · sessao c5c7ff406167 · PAR-PELO-TURNO · construtor · origem=Code
-
-**Vermelho. A Gestão de HE recebeu o sinal de conferência dos pares C9. O bloqueio de HE automática segue pendente.** Na base `2e3ccd605`, as linhas 1935–1947 tratam de intrajornada. A dobra e a soma de excedentes ficam fora do trecho autorizado. [r.md](/home/ronald/wt-codex-par-pelo-turno-222914/app/r.md:1) · [motor_calculo_v2.py:1935](/home/ronald/wt-codex-par-pelo-turno-222914/app/ponto/motor_calculo_v2.py:1935)
-
-- **Quatro feriados C9.** A tela lê os pares da lavra existente. O ensaio financeiro da base ficou RED com 492 min em cada uma das três rubricas de HE 100, por par, contra zero esperado. O anexo registrou 432 min por rubrica na revisão da sonda. [gestao_he.html:41](/home/ronald/wt-codex-par-pelo-turno-222914/app/templates/ponto/gestao_he.html:41) · [r.md:15](/home/ronald/wt-codex-par-pelo-turno-222914/app/r.md:15)
-- **col988.** A sonda sintética confirmou que feriado só em 30/10 não dispara a dobra do turno de 29/10 e que o excedente comum pode gerar HE 100. A origem dos +620,81 min e +23,51 min, a folga e o feriado civil de 30/10 ficam [nao verificado]. [r.md:20](/home/ronald/wt-codex-par-pelo-turno-222914/app/r.md:20)
-- **col572 e competência 12.** A causa dos −174,9 min e o dono L-099 de col572 ficam [nao verificado]. Em dezembro, o anexo mostra col450 passando a aberto e col788 trocando a saída. O ramo do pareador que tomou essas decisões fica [nao verificado]. [r.md:14](/home/ronald/wt-codex-par-pelo-turno-222914/app/r.md:14) · [r.md:16](/home/ronald/wt-codex-par-pelo-turno-222914/app/r.md:16)
-
-O teste da Gestão falhou com zero pares, passou com quatro e voltou a falhar quando o mutante trocou o retorno de `conferencias_c9` por `[]`. Rodei a view em memória com dublês nas fronteiras de Django. Renderização, suíte e certificação pelo Code e pelo opus ficam [nao verificado]. [test_gestao_he_c9.py:39](/home/ronald/wt-codex-par-pelo-turno-222914/app/ponto/tests/test_gestao_he_c9.py:39) · [r.md:24](/home/ronald/wt-codex-par-pelo-turno-222914/app/r.md:24) [nao verificado]
-
-_11156 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11158 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
