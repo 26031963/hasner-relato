@@ -9,35 +9,35 @@ lista — ela e o que esta EM PE._
 
 | ID | obra | estado |
 |---|---|---|
-| **O1** | COERENCIA-PORTAO | **FECHADA 30/09 21:5x -- os quatro itens |
+| **O1** | COERENCIA-PORTAO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O2** | FILTRO-COERENTE fatia 1 (Gabriel): o filtro do cartao nao aceita data final depois de onte | PAREI |
 | **O3** | Selo de CLASSE "artefato de estado obsoleto lido como sinal bom" — 5 casos em 22/09 (`mate | **FECHADA 30/09 23:0x** -- e a trava era |
-| **O4** | ACESSO-NUNCA-EM-LOTE | **FECHADA 01/10 01:4x -- os SEIS itens** |
+| **O4** | ACESSO-NUNCA-EM-LOTE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O5** | DECK-30DIAS | **FECHADA 01/10 01:5x -- NO AR** |
 | **O6** | PORTA-RETRATAR-BATIDA | **FECHADA 01/10 02:0x -- a fatia estava  |
 | **O7** | COL857 / ORIGEM-DA-BATIDA | **FECHADA 01/10 02:3x -- as duas medicoe |
-| **O8** | PDF-ROTULO-PARCIAL-E-PENDENTE | **FECHADA 01/10 03:0x no (a) e no PENDEN |
+| **O8** | PDF-ROTULO-PARCIAL-E-PENDENTE | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O9** | PDF-E-O-ESPELHO | espera corte |
 | **O10** | TROCA-DE-PLANTAO | espera corte |
 | **O11** | BAIXA-DIFERIDA-TODA-FAMILIA | espera corte |
-| **O12** | CHAVE-MORTA-TRAB-FERIADO | **FECHADO 01/10 12:4x -- e o censo de ho |
-| **O13** | ESPELHO-TELA-TAMBEM-DERIVA-DIA | **FECHADA 01/10**: o codigo ja estava cu |
+| **O12** | CHAVE-MORTA-TRAB-FERIADO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O13** | ESPELHO-TELA-TAMBEM-DERIVA-DIA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O14** | ESPELHO-APP-DERIVA-DIA | espera aval |
 | **O15** | PAUTA-DP-DIAS-EM-ABERTO | **FECHADA: esta VIVA em prod, confirmado |
 | **O16** | PORTAS-SEM-CAUSA-CONHECIDA | **FECHADA: conferido hoje, a classe DESA |
-| **O17** | TRAVA-A-VAZIA-8H | **FECHADA**: o contador existe, esta com |
+| **O17** | TRAVA-A-VAZIA-8H | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O18** | PARADAS-NAO-SAO-PARADAS | espera aval |
 | **O19** | BO-APP-ANDROID-ATESTADO | espera `!` |
-| **O20** | CONTRATO-VARRE-COMENTARIO | **FECHADA 01/10**: `core/censo_fonte.py` |
-| **O21** | ROTULO-DO-DIA-DECIDIDO | **FECHADA 02/10 10:16, no ar** -- o app  |
+| **O20** | CONTRATO-VARRE-COMENTARIO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O21** | ROTULO-DO-DIA-DECIDIDO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O22** | AUSENCIA-REVERTER-REJEICAO | **FECHADA, e estava CONSTRUIDA: conferi  |
 | **O23** | HAIKU-CONTADOR-UNIVERSO | espera `!` |
-| **O24** | FECHAMENTO-UI-PORTAS | **PORTAO: fila (depois do export de 09)* |
-| **O25** | PISO-NAO-SOBE-POR-BATIDA | **FECHADA 02/10 10:35, no ar** (`b817f39 |
-| **O26** | W12X36-HPD | **FECHADA 02/10 11:47, no ar** (`3aa5e2b |
+| **O24** | FECHAMENTO-UI-PORTAS | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
+| **O25** | PISO-NAO-SOBE-POR-BATIDA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O26** | W12X36-HPD | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O27** | JANELA-EXATA | espera `!` |
 | **O28** | CATALOGO-SAIDA-ANTECIPADA-DESCONTA | espera `!` |
-| **O29** | RELATORIO-ATESTADOS-FOTOS | **FECHADA — SUPERADO pelo O30** (virou a |
+| **O29** | RELATORIO-ATESTADOS-FOTOS | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O30** | AUSENCIAS-DRAWER-E-LOTE | espera aval |
 | **O31** | ESTEIRA-RETA-FINAL | **recebido -- obra de ESTEIRA/FABRICANTE |
 | **O32** | ZUMBIDO | **recebido -- obra de ESTEIRA/FABRICANTE |
@@ -49,13 +49,13 @@ lista — ela e o que esta EM PE._
 | **O38** | VALIDACAO-QUE-NAO-GRAVA-DIZ-O-MOTIVO | **CENSO FEITO, e ele parte o bug em DOIS |
 | **O39** | REABRIR-LINHA-UI | **FRENTE DA FILA** |
 | **O40** | K8-COMPETENCIA-NAO-E-MES-CIVIL | **tripwire no ar; a fronteira FM x Perio |
-| **O41** | GEOFENCE-VALIDAR-SEM-VOLTA | **FECHADA 25/09** (`ebde81d4`, nome `GEO |
+| **O41** | GEOFENCE-VALIDAR-SEM-VOLTA | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O42** | ESTEIRA-SECA-25-09 + ADENDO | **8 de 10 feitos; 1 e 2 em cura** |
 | **O43** | RASTRO-ADMIN | **livre** |
-| **O44** | ARQUIVO-SIMPLES v2 | **itens 2-8 + PISO DA EMISSAO (aval 11/1 |
+| **O44** | ARQUIVO-SIMPLES v2 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O45** | EM-ABERTO-CARTAO-X-TELA | **REMEDIDO 02/10 06:2x, e o fato e MAIS  |
 | **O46** | EXECUTA-CLAUDE-6 / SINAL-QUE-MENTE | o que afirma |
-| **O47** | AUDITORIA-JSP02: ato de admin sem IP | **na fila BO, dentro do RASTRO-ADMIN (O4 |
+| **O47** | AUDITORIA-JSP02: ato de admin sem IP | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O48** | FECHAMENTO-ONLINE | espera aval |
 | **O49** | INTERVALO-CADASTRADO-NAO-VIRA-HE | espera `!` |
 | **O50** | VINCULO-FIM-ANTES-DO-INICIO | espera `!` |
@@ -65,10 +65,10 @@ lista — ela e o que esta EM PE._
 | **O54** | ESPELHO-VERDADE | espera `!` |
 | **O55** | PLACAR-COM-IDADE-RELATIVA | nao comecado |
 | **O56** | PRE-PUSH-TESTA-A-ARVORE, NAO O COMMIT | nao comecado |
-| **O57** | COMMIT-CARREGA-O-INDICE | **livre** |
+| **O57** | COMMIT-CARREGA-O-INDICE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O58** | PUXADA pela UI-RESCISAO (DEPENDENCIA-PUXA, aval UI-RESCISAO-DOSSIE-2611): pre-requisito =  | espera aval |
-| **O59** | ABSORVIDA pela UI-RESCISAO (COMPLEMENTO-DESLIGAR-1311 13/11) | **livre na parte de leitura; o hash herd |
-| **O60** | ESPELHO-VERDADE-E3-COMPLETA | HEAD x novo = CURA |
+| **O59** | ABSORVIDA pela UI-RESCISAO (COMPLEMENTO-DESLIGAR-1311 13/11) | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
+| **O60** | ESPELHO-VERDADE-E3-COMPLETA | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O61** | CANCELADA 27/09 09:4x pelo corte "competencia paga fora do sistema" | espera `!` |
 | **O62** | JUIZ-DIZ-SEM-INTERVALO-COM-CADASTRO-DE-70 | espera corte |
 | **O63** | A SOMBRA MENTE SOBRE FOLGA TRABALHADA | espera corte |
@@ -77,7 +77,7 @@ lista — ela e o que esta EM PE._
 | **O66** | BECO-FIO-FECHADO-CELULA-ABERTA | espera `!` |
 | **O67** | CASO [nome] -> QUATRO CLASSES DE FROTA | **livre** -- entra junto da O66 |
 | **O68** | APOSENTAR O PLANO B NO DINHEIRO | espera corte |
-| **O69** | VINCULO-DO-DIA | **FECHADA 26/09 -- as duas metades**: di |
+| **O69** | VINCULO-DO-DIA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O70** | GERADORA-EM-TODA-CELULA | **livre** -- entra APOS a O68 |
 | **O71** | REJULGAR-09 | espera `!` |
 | **O72** | COL704-MARCO-DO-DIA-SEGUINTE | **P7.1 -- fura a fila, antes do apply da |
@@ -93,10 +93,10 @@ lista — ela e o que esta EM PE._
 | **O81** | o espelho cai no builder na 09 por ata AGREGADA de 08/2026 | espera corte |
 | **O82** | PORTAO-DA-SOMBRA-CEGO-ENTRE-00-E-04 | espera aval |
 | **O83** | E6-CLASSES | **em curso** |
-| **O84** | FECHADA 27/09 ~14:5x | **livre, depois do deploy** |
-| **O85** | BURACO DE VINCULO: dia com batida e sem escala vigente nao entra em soma nenhuma | **proxima da fila** |
+| **O84** | FECHADA 27/09 ~14:5x | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O85** | BURACO DE VINCULO: dia com batida e sem escala vigente nao entra em soma nenhuma | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O86** | O PAREADOR NAO FECHA TENDO `S` NA MAO | **livre, depois da O85 e da O84** |
-| **O87** | NAO HA GUARDA CONTRA INTERVALO FORA DO TURNO | **livre, depois do push do E1** |
+| **O87** | NAO HA GUARDA CONTRA INTERVALO FORA DO TURNO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O88** | O PAREAMENTO NAO SABE O QUE A L-084 JA SABE | **livre, com a O86** |
 | **O89** | O MOTOR MUTACIONA A `Batida` QUE RECEBE | espera `!` |
 | **O90** | O PLACAR DO TICKETS GUARDA O HASH DO ULTIMO PUSH, ENTAO NASCE VELHO | **livre, pequena** |
@@ -115,18 +115,18 @@ lista — ela e o que esta EM PE._
 | **O104** | ENTRADA SEM PAR DE 20 DIAS ATRAS NAO TEM COMO ACENDER | espera `!` |
 | **O105** | O TXT NAO E FUNCAO PURA DO GRAVADO | PAREI |
 | **O106** | 252 CELULAS FORAM JULGADAS ANTES DE SEREM REESCRITAS | **FECHADA 01/10 00:2x -- e o numero pela |
-| **O107** | O HORARIO DA SOMBRA E LITERAL E A SOMBRA CRESCE: a MESMA colisao pela TERCEIRA vez | **FECHADA 01/10 04:5x -- o literal morre |
+| **O107** | O HORARIO DA SOMBRA E LITERAL E A SOMBRA CRESCE: a MESMA colisao pela TERCEIRA vez | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O108** | O ESPELHO REPORTA ZERO FURO APURADO ONDE O CARTAO REPORTA 22 | espera `!` |
 | **O109** | O CHAMADOR DO CALCULADOR NAO ALINHA O PERIODO AO SEU MARCO | espera `!` |
-| **O110** | A DISTANCIA CIRCULAR TEM SEIS COPIAS A MAO, nao quatro | **FECHADA 02/10 05:5x: as SEIS copias vi |
-| **O111** | A ANTECIPADA QUE SOBRA NO DIFF E PAREAMENTO, NAO REGRA -- tres causas MEDIDAS | **FECHADA 02/10 09:xx.** O mapa `dia_da_ |
-| **O112** | O TOPO DO TICKETS BLOQUEIA O PUSH SEGUINTE, e isso aconteceu QUATRO vezes numa noite | **FECHADA 02/10 05:2x** -- nasceu `bin/p |
+| **O110** | A DISTANCIA CIRCULAR TEM SEIS COPIAS A MAO, nao quatro | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O111** | A ANTECIPADA QUE SOBRA NO DIFF E PAREAMENTO, NAO REGRA -- tres causas MEDIDAS | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O112** | O TOPO DO TICKETS BLOQUEIA O PUSH SEGUINTE, e isso aconteceu QUATRO vezes numa noite | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O113** | PAINEL-SITUACIONAL-N+1 + PLACAR-EM-TURNO-DOIS-NUMEROS | espera `!` |
 | **O114** | CELULA-SEGUNDO-INTERVALO: a celula nao carrega o segundo intervalo, e motor e pareamento a | espera `!` |
 | **O115** | S5b-3-SPLITS: as TRES rubricas que o `DiaPago` paga e o calculador nao decide | espera `!` |
 | **O116** | A LAVRATURA DO `DiaPago` TEM UM SEGUNDO JUIZ DE DIA, e o O111 nunca a alcancou | **NO AR** desde o deploy de 18:27:52 (`a |
 | **O117** | DOIS CORTES DELE COLIDEM sobre celula que EXISTE com `dna.marcos` NULO | espera `!` |
-| **O118** | A GRADE CASAVA A PRIMEIRA PAUSA, NAO TODAS | **NO AR** (deploy `96beb803`, 19:27). Cu |
+| **O118** | A GRADE CASAVA A PRIMEIRA PAUSA, NAO TODAS | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O119** | O `intra_descontada` do motor oscila no MESMO cadastro e no MESMO padrao de batidas | espera `!` |
 | **O120** | COL221-VINCULO-DESDE-2107 | espera `!` |
 | **O121** | VINCULO-CORRIGE-O-PASSADO | espera corte |
@@ -134,14 +134,14 @@ lista — ela e o que esta EM PE._
 | **O123** | O-PENDENCIAS-DISPUTA-N+1 | espera aval |
 | **O124** | PARAMETROS-SEM-EFEITO-16-CAMPOS | espera `!` |
 | **O125** | R2-A-LISTA-TEM-DE-ALCANCAR | **aberta, recebida no mesmo turno do cen |
-| **O126** | FLIP-ARIDADE | **FECHADA 03/10, no ar neste commit.** C |
+| **O126** | FLIP-ARIDADE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O127** | FLIP-LE-AS-DUAS-PAUSAS | **fila 1, atras da O124.** Nao entrou na |
-| **O128** | O122-ETAPA-1-INCOMPLETA | fila 2 (UI), raia `wt-ui` |
+| **O128** | O122-ETAPA-1-INCOMPLETA | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O129** | DECLARAR O WIZARD DE ESCALA. | fila 1, atras da O127. **Nao e fatia de  |
 | **O130** | EM ABERTO DIZ O QUE FALTA | espera `!` |
-| **O131** | UM CARREGADOR DE CANDIDATOS | fila 1. De-duplicacao PURA: nasce a irma |
+| **O131** | UM CARREGADOR DE CANDIDATOS | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O132** | A MEDIDA QUE AGENDA O CRON NAO SE DEFENDE DE SI | espera `!` |
-| **O133** | CLEAR-NO-MARCO | **fila 2**, ordem dele. Nao e dinheiro,  |
+| **O133** | CLEAR-NO-MARCO | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O134** | ESPINHA-ANTES-DA-UI | espera corte |
 | **O135** | TETO-20: a matriz desconta familia sem campo editavel | espera `!` |
 | **O136** | O DISPATCH SO PERGUNTA NUM SENTIDO | **livre, fila 1 atras da espinha** -- `m |
@@ -153,31 +153,31 @@ lista — ela e o que esta EM PE._
 | **O142** | `turnos_do_colab` RESPONDE DIFERENTE CONFORME A JANELA, e os 33 dia-colab sao isso | espera corte |
 | **O143** | DIA COM BATIDA REAL E SEM VINCULO QUE O CUBRA E DONO CADASTRO, nao ESTRUTURA | ABERTA. Falta o censo de frota (dia-cola |
 | **O144** | O DIA QUE CONTA PARA OS 15 DA EMPRESA E O DECORRIDO, NAS DUAS TELAS | ABERTA. Falta provar o irmao `absenteism |
-| **O145** | HE-INVISIVEL | **NO AR** e CURADA (`32782d0d` + deploy) |
+| **O145** | HE-INVISIVEL | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O146** | HE-FIXA-DA-ESCALA-E-CADASTRO | espera corte |
 | **O147** | OS 3 ATRASADOS DA 09 | PAREI |
 | **O148** | FOLGAS DUPLICANDO | nao comecado |
 | **O149** | 3 VINCULOS COM FIM ANTES DO INICIO | ENCAIXE. Mudanca de dado de VINCULO e NU |
 | **O150** | FURO DO HOOK NAO-PARAR | ENCAIXE. Selo de host, sem Django |
 | **O151** | OS 13 CHAMADOS DO `--forcar` DE 02/10 | ENCAIXE. Retratacao pela porta (`chamado |
-| **O152** | BUSCA-DA-CASA | **FILA 2 (UI), depois dos BOs** -- ordem |
+| **O152** | BUSCA-DA-CASA | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O153** | ROTA-PEDE-SESSAO NAO PROVA AUTORIZACAO | ENCAIXE. Nao e furo do selo atual: e a f |
-| **O154** | BUSCA-DE-ESCALA PROCURA O QUE MOSTRA | **fila 2, raia `wt-ui`**, deploy `--sem- |
-| **O155** | SELO DO O25: `espelho_x_fechamento_dias` | fila 1, atras do item em curso. **Nao e  |
+| **O154** | BUSCA-DE-ESCALA PROCURA O QUE MOSTRA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O155** | SELO DO O25: `espelho_x_fechamento_dias` | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O156** | CARTAO SOMA O EXIBIDO (O27 + O33 FECHAM JUNTOS) | espera corte |
 | **O157** | ART.130 LE O CATALOGO, NAO UM LITERAL | fila 1, atras do item em curso. Toca DIR |
 | **O158** | ORDEM-VIVA-TOPO E AUTORIDADE | espera corte |
 | **O159** | DIA INTEIRO E O PREVISTO DO DIA | espera `!` |
 | **O160** | ARVORE-SEM-CONFLITO: O DEPLOY RECUSA ARVORE QUEBRADA | tail -3 && bin/deploy.sh` -- o pipe entr |
 | **O161** | a linha do tipo PAI nao tem Editar nem Copiar | **fila 2 (UI), raia `wt-ui`** -- registr |
-| **O162** | DOIS ROTULOS QUE NAO DIZEM O QUE SABEM, no drawer de Ausencias | **entra na O30 F2**, que o vale dele aca |
+| **O162** | DOIS ROTULOS QUE NAO DIZEM O QUE SABEM, no drawer de Ausencias | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O163** | ESMERIL DA FAMILIA AUSENCIA, o SEXTO BANCO | espera aval |
-| **O164** | RAIA-CHAMADO VOLTA A CONSTRUIR: os 60 pontos do escritor unico | **agente na raia `/home/ronald/wt-esmeri |
+| **O164** | RAIA-CHAMADO VOLTA A CONSTRUIR: os 60 pontos do escritor unico | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O165** | OS 39 .py DA RAIA-CHAMADO QUE NAO SAO AUTH PODEM POUSAR SOZINHOS? | **censo somente-leitura aberto 03/10 23: |
-| **O166** | O139 NO CODIGO: o papel `prazo` nasce em `config/crons.py::PAPEIS` | **agente em worktree proprio, aberto 03/ |
+| **O166** | O139 NO CODIGO: o papel `prazo` nasce em `config/crons.py::PAPEIS` | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O167** | OS QUATRO CADASTROS FICAM SOMENTE LEITURA NO DJANGO ADMIN | espera corte |
-| **O168** | A GUARDA DE CONVERSA VALE NO EVENTO, NAO SO NA VARREDURA | **ordem explicita de sequencia**: o `--e |
-| **O169** | O CHAMADO DE CLUSTER MORRE POR IDADE, NAO POR LASTRO -- E ISSO E LEI NA MESA DELE | **lei na mesa** -- as duas pernas escrev |
+| **O168** | A GUARDA DE CONVERSA VALE NO EVENTO, NAO SO NA VARREDURA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O169** | O CHAMADO DE CLUSTER MORRE POR IDADE, NAO POR LASTRO -- E ISSO E LEI NA MESA DELE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O170** | JUIZ-DE-CHAMADO: OS 12 GANCHOS, COM OS 4 PRE-REQUISITOS NA FRENTE | espera aval |
 | **O171** | O GRAVADO DA FOLHA NAO SEGUIU A ATA CURADA PELO O142 | espera corte |
 | **O172** | A `impressao_insumos` NAO IDENTIFICA O DIA QUE A GEROU | achado de carona do O142, **nao tocado** |
@@ -192,53 +192,53 @@ lista — ela e o que esta EM PE._
 | **O181** | A TRILHA NOMINAL DO O85 E MUDA EM PROD | ABERTA. Dono = ESTRUTURA: o sistema nao  |
 | **O182** | O COMANDO CANONICO DA SEC.3 NAO PASSA PELA TRAVA QUE A PROPRIA SEC.3 EXIGE | em voo |
 | **O183** | O CAMPO `urgencia` DECLARA 4 VALORES E O BANCO TEM 6 -- 494 LINHAS, 468 VIVAS | espera `!` |
-| **O184** | `minutos_previstos_periodo` E CODIGO MORTO COM CERTIDAO, e a docstring dele ENSINA ERRADO | ABERTA. **NAO removida nesta fatia** --  |
+| **O184** | `minutos_previstos_periodo` E CODIGO MORTO COM CERTIDAO, e a docstring dele ENSINA ERRADO | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O185** | A `janela_auth` DIFFA CONTRA O QUE EU VOU EMPURRAR, NAO CONTRA O QUE ESTA NO AR | espera `!` |
 | **O186** | LEI-PROTEGE-SITIO: a lei escrita passa a MORDER no diff | espera corte |
 | **O187** | MAPA-QUEM-LE: o MAPA lista, por campo de ata/fechamento, quem LE | espera corte |
 | **O188** | SELO-DE-PENDENTE-POR-CHAMADA: o selo de PENDENTES casa FRASE LITERAL, e renomear passa por | **REGISTRADO, NAO CONSTRUIR** -- fila 2, |
 | **O189** | MEDE-OS-73-DE-ATA-ZERO | **MEDIDA e PUBLICADA** (RELATO 13:3x): 7 |
 | **O190** | O VIGIA PERIODICO E CEGO AO NUCLEO. | fila 2, depois do pouso do `cert-ast` |
-| **O191** | A PALAVRA SEM NUMERO, E O ZERO DECLARADO | **FECHADA e NO AR** -- `fdd6f42c`, deplo |
+| **O191** | A PALAVRA SEM NUMERO, E O ZERO DECLARADO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O192** | A COPIA E DOS DOIS PROJETOS, OS TRES `--tmpfs` SAO DE UM | **ABERTA, e PERTENCE AO POUSO DO `cert-a |
 | **O193** | O ALARME `vigia_sem_efeito` NAO MIGROU PARA A PAUSA COM DONO | **ABERTA, INSTRUMENTO -- pouso proprio p |
 | **O194** | O TETO TEMPORAL DA LAVRA NAO ESPERA O TURNO DO DIA DE FOLGA | **REGISTRADO, NAO CONSTRUIDO** -- defeit |
 | **O195** | A GUARDA L-085 MANDA O TURNO PARA O DIA DE FOLGA, E O SELO DA O76 NAO MORDE | espera `!` |
 | **O196** | A FOTO DA PORTA DE RELAVRATURA COBRE UMA TABELA DE DUAS, E A CASA JA TINHA ESCRITO ISSO | **registrado, nao construido** -- a orde |
 | **O197** | FUTURO-NAO-E-EM-ABERTO | espera `!` |
-| **O198** | FALTA-EM-DIA-SEM-JORNADA | **CENSO PUBLICADO 20/10 10:3x, PARADO pe |
-| **O200** | PINO-GEO-LE-O-JUIZ | **NO AR** (pouso + deploy 08/10 23:1x).  |
+| **O198** | FALTA-EM-DIA-SEM-JORNADA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O200** | PINO-GEO-LE-O-JUIZ | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O201** | A REGRA 2 DO CONTRATO NAO PODE PASSAR A VARRER COMENTARIO | **fila 2** -- e INSTRUMENTO (selo), e a  |
 | **O202** | O TERCEIRO CALCULO DE GEO -- OS PINGS | **fila 2**. O aval dos 4 BOs o declarou  |
 | **O203** | O SELO DA COLUNA PROTEGE FICA CEGO QUANDO A CELULA E ESVAZIADA NO MESMO COMMIT | **fila 2** -- INSTRUMENTO (portao do pus |
-| **O204** | HORA-DO-APARELHO-LIDA-COMO-DATA | **NO AR 08/10 20:02** (`d2cf6606`, ff +  |
+| **O204** | HORA-DO-APARELHO-LIDA-COMO-DATA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O205** | O GATE TEMPORAL REVERTE POR ARQUIVO E NAO OLHA A ARVORE DEPOIS | **fila 2 -- e INSTRUMENTO**, e a L-105 m |
 | **O206** | PAINEL-OFERECE-COBRAR-NAO-REABRIR | espera `!` |
-| **O207** | VINCULO-INICIO-DECLARADO | **POUSOU 10/10: NO AR por `353818c5`** ( |
+| **O207** | VINCULO-INICIO-DECLARADO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O209** | A ATA DA FROTA ESTA STALE CONTRA O JUIZ DE HOJE | espera `!` |
 | **O210** | A DERIVA DA COMPETENCIA 10: 174 de 572 fechamentos | **portao aberto** -- comp 10 aberta, app |
-| **O211** | REGUA-PELA-EMPRESA | **fila 1, logo ATRAS da O209** (ordem li |
+| **O211** | REGUA-PELA-EMPRESA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O212** | O INCREMENTAL DA SOMBRA NAO FECHA A FK DO CADASTRO | **fila 2, pouso de INSTRUMENTO proprio** |
-| **O213** | O TIPO DERIVADO DO MOTIVO DISCORDA DO TIPO DA ATA NO MESMO MARCO | **sem portao** -- achado medido, nao e d |
+| **O213** | O TIPO DERIVADO DO MOTIVO DISCORDA DO TIPO DA ATA NO MESMO MARCO | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O214** | HE-DECISAO-EM-ESCALA | espera `!` |
 | **O215** | PAUTA-DP-09-RELAVRATURA: O NUMERO DO DOMINIO, TXT x TXT | **sem portao** -- e MEDICAO na sombra, n |
 | **O216** | O NUMERO DA L-103 SE REPUBLICA COM O JUIZ CURADO | **sem portao** -- conta e publica, PRE-A |
-| **O217** | A LAVRATURA NAO E PONTO FIXO: relavrar de novo muda o numero | **sem portao** -- medir na sombra e PRE- |
-| **O218** | BATERIA-DA-LAVRATURA | **fila 1, a FRENTE da O211** (ordem lite |
-| **O219** | REGRA-NA-IMPRESSAO | **NO AR 10/10 -- a VIRADA pousou JUNTO d |
-| **O220** | DIETA-DE-CARGA | **paralela**, sem portao -- nao toca pro |
+| **O217** | A LAVRATURA NAO E PONTO FIXO: relavrar de novo muda o numero | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
+| **O218** | BATERIA-DA-LAVRATURA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O219** | REGRA-NA-IMPRESSAO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O220** | DIETA-DE-CARGA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O221** | POUSO DAS DUAS RAIAS AVALIZADAS | espera `!` |
 | **O222** | O VEREDITO DO DIA LIA O CHAMADO QUE A PROPRIA PASSADA CRIA | espera `!` |
 | **O223** | A APLICACAO DE CONVENCAO SE EDITA PELA UI | espera aval |
-| **O224** | DIETA-DO-CLAUDE-MD | **FECHADA 10/10 11:3x.** 3a fatia (aval  |
+| **O224** | DIETA-DO-CLAUDE-MD | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O225** | UM ROTULO DE EFEITO SEM NENHUM LEITOR DE TEMPLATE | livre -- e tela e tag, nao numero. Fila  |
 | **O226** | DUAS VERDADES SOBRE "ESTE PARAMETRO TEM EFEITO" | livre. Fila de INSTRUMENTO (ordem dele d |
 | **O227** | O GUARDA DA L-092 RECUSA LEITURA | livre -- nao toca numero, so quem pode P |
-| **O228** | ESMERIL-CELULA-TURNO | **NO AR** -- O228 INTEIRA: metade CELULA |
+| **O228** | ESMERIL-CELULA-TURNO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O229** | OS IRMAOS DA O145 -- o que o censo dos dois leitores achou e a O145 NAO cura | **na fila, nenhum comecado** -- nascem d |
 | **O230** | SONDA-LEITURA-[nome]: o dev da casa le TUDO e nao escreve em nada | **POUSO 1 FECHADO** 09/10 14:1x: `bin/so |
 | **O231** | LASTRO-MEDE-DUAS-VEZES | espera `!` |
-| **O232** | L-115 POUSO 2 -- A BORDA QUE NASCE | **POUSOS A E B NO AR 09/10.** A: -1.140  |
+| **O232** | L-115 POUSO 2 -- A BORDA QUE NASCE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O233** | CONTADOR DE RAIA SEM COMMIT | espera aval |
 | **O234** | O SELO DE PUBLICACAO NAO VE CONTAGEM VENCIDA | livre -- toca so `bin/tests/`, nao toca  |
 | **O235** | BO-WIZARD-DIZ-O-QUE-GRAVA | ABERTO -- **medido antes de uma linha de |
@@ -256,17 +256,17 @@ lista — ela e o que esta EM PE._
 | **O247** | UNIVERSO-CRU-PAREAR-TURNOS + TRIPWIRE B5-j | espera corte |
 | **O248** | JUIZ-DIA-ENCERRADO | espera corte |
 | **O249** | JUIZ-PAR-COMPLETO | espera aval |
-| **O250** | RAIA-COM-AGENTE-DECLARADO | **construido em copia do HEAD, selo VERD |
+| **O250** | RAIA-COM-AGENTE-DECLARADO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O251** | BO-PREVIA-E-CAMPO-SEM-TELA | **RED antes em cada um; nenhuma lei nova |
-| **O252** | FOLHA-EXPORT-BOTAO-UNIFICA-E-377-CONFORME | **MEDIDO 16:4x** (993 ABERTO, pelo juiz  |
-| **O253** | UI-RETRATO-CORRECOES | POUSADA 12/10 11:5x: merge --no-ff de f2 |
+| **O252** | FOLHA-EXPORT-BOTAO-UNIFICA-E-377-CONFORME | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
+| **O253** | UI-RETRATO-CORRECOES | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O254** | CONTRATO-BATIDA-GANHA-LEITOR | espera aval |
-| **O255** | HOOK-LE-O-MARCADOR | **FECHADA 12/10 11:5x (neste push), no a |
+| **O255** | HOOK-LE-O-MARCADOR | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O256** | UI-RETRATO-TRIAGEM | espera aval |
 | **O257** | JUIZ-COMPETENCIA-LAVRADA | espera `!` |
 | **O258** | CHAMADO-X-JUIZ-EM-PARALELO | espera `!` |
 | **O259** | JUIZ-DO-PAR-DECLARADO | espera `!` |
-| **O260** | COM-DIAS-HONRA-O-CONTRATO | **EM CURSO 12/10 20:3x** -- RED primeiro |
+| **O260** | COM-DIAS-HONRA-O-CONTRATO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O261** | BUG-FIO-MORTO-CHAMADO | espera `!` |
 | **O262** | ESCALA X UM JUIZ POR PERGUNTA | espera `!` |
 | **O263** | NOTURNO-NO-SITIO-UNICO | espera `!` |
@@ -277,9 +277,9 @@ lista — ela e o que esta EM PE._
 | **O268** | TRES-JUIZES-DE-INSTANTE | espera corte |
 | **O269** | RELAVRA-09-MOTOR-DE-HOJE | espera corte |
 | **O270** | INTRA-4H-A-6H-INDENIZA | aberta, atras da O263-FT (mesma familia  |
-| **O271** | BUG-COMERCIAL-SEM-PONTUALIDADE | **O DP DECIDIU 17/10 20:4x**: recalcula  |
-| **O272** | BUG-INTRA-FORA-DA-JANELA | **FECHADA 14/10 20:3x, NO AR** -- commit |
-| **O273** | BUG-RECUSA-SISTEMA-ENVELHECE | **FECHADA 14/10 22:1x, NO AR e EMPURRADA |
+| **O271** | BUG-COMERCIAL-SEM-PONTUALIDADE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O272** | BUG-INTRA-FORA-DA-JANELA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O273** | BUG-RECUSA-SISTEMA-ENVELHECE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O274** | BUG-FIO-SEM-ALVO-NO-DRAWER | espera corte |
 | **O275** | SDF-FERIADO-E-DIA | espera corte |
 | **O276** | BUG-PAR-ATRAVESSA-O-DIA | PAREI |
@@ -290,15 +290,15 @@ lista — ela e o que esta EM PE._
 | **O281** | CENSO-14-15/10 bloco A | espera corte |
 | **O282** | ESTADO-DERIVADO-SEM-EVENTO | **aberta, NAO comecada** -- registrada n |
 | **O283** | SELO-HX-TARGET-EXISTE-NO-HOST | **aberta, NAO comecada, FILA 2.** Nasce  |
-| **O284** | BUG-LOTE-ESPELHO-14MIN | **A NO AR** (commit 8c545a89, deploy rc  |
+| **O284** | BUG-LOTE-ESPELHO-14MIN | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O285** | SIMULAR-FOLHA-SH-SEM-LIDO | aberta, NAO comecada. Instrumento (`bin/ |
 | **O286** | BUG-SOMBRA-NO-POSTGRES-DE-PROD | espera corte |
 | **O287** | ESMERIL-V3 | espera `!` |
-| **O288** | PORTAO-COMPARA-METADE-DA-8069 | **FECHADA 15/10 22:30 neste commit, NO A |
-| **O289** | PORTA-EXPORT-NAO-MEDI-E-MEDI-ZERO | **FECHADA, NO AR.** commit neste marco,  |
-| **O290** | SELO-LEITORES-NAO-IMPRIME-NAO-MEDIDO | livre -- toca so um command de selo, nao |
-| **O291** | CLAUDE-MD-GUARDA-O-NUMERO-DO-BLOCO | livre -- o diagnostico e LEITURA. A cura |
-| **O292** | FALHAS-SOMA-NUMERO-DA-COMPETENCIA | **FECHADA 16/10 06:5x, NO AR** -- commit |
+| **O288** | PORTAO-COMPARA-METADE-DA-8069 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O289** | PORTA-EXPORT-NAO-MEDI-E-MEDI-ZERO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O290** | SELO-LEITORES-NAO-IMPRIME-NAO-MEDIDO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O291** | CLAUDE-MD-GUARDA-O-NUMERO-DO-BLOCO | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
+| **O292** | FALHAS-SOMA-NUMERO-DA-COMPETENCIA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O293** | SNAPSHOT-DO-PORTAO-GUARDA-A-SOMA-MISTURADA | ABERTA, e o portao e livre -- toca so o  |
 | **O294** | VIGIA-TXT-09-EMP4 | ABERTA. **NAO e do pouso da v3**, e isso |
 | **O295** | PORTAO-DE-PRIVACIDADE-CEGO-A-TITLE-CASE | espera `!` |
@@ -313,13 +313,13 @@ lista — ela e o que esta EM PE._
 | **O304** | A COPIA DO PAR DUPLICADO CHEGA DUAS VEZES A PONTUALIDADE, E O TETO LIMITA MAS NAO COLAPSA | espera `!` |
 | **O305** | CITACAO DE OFFSET MINHA APONTANDO PARA OUTRA FUNCAO | registrada |
 | **O306** | BUG-RESPOSTA-NAO-PERSISTE | espera corte |
-| **O307** | O284A-PEDIDO-DEPOIS-DE-CONCLUIDO | **FECHADA -- NO AR** (comboio 18/10 03:3 |
+| **O307** | O284A-PEDIDO-DEPOIS-DE-CONCLUIDO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O308** | O207-TELA-LE-O-VINCULO | ABERTA -- fila 2 (UI), e em 18/10 a ORIG |
-| **O309** | O223-AVISO-DO-EMPATE | **FECHADA -- NO AR** (comboio 18/10 03:3 |
-| **O310** | O256-E4-FALTA-O-RAIO-X | **FECHADA -- NO AR** (comboio 18/10 03:3 |
+| **O309** | O223-AVISO-DO-EMPATE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O310** | O256-E4-FALTA-O-RAIO-X | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O311** | O206-PUSH-NATIVO-E-COBRANCA-DE-DISPUTA | ABERTA -- fila 2 (UI). O painel de cobra |
 | **O312** | O214-COLAB-SINTETICO-COM-HE | ABERTA -- insumo. O codigo do item 2 da  |
-| **O313** | OBRA-INTERROMPIDA-VOLTA-SOZINHA -- o medidor | **FECHADA** 18/10 00:4x. `bin/interrompi |
+| **O313** | OBRA-INTERROMPIDA-VOLTA-SOZINHA -- o medidor | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O314** | COL427-O-DIA-CUSTA-UMA-VEZ-SO | ABERTO |
 | **O315** | ABSURDO-E-REGRA-SO-DA-CLASSE-P | espera corte |
 | **O316** | AS-CINCO-MENORES-DO-ESMERIL | espera `!` |

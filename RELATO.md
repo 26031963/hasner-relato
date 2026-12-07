@@ -1030,6 +1030,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 12:10 colhido INVENTARIO-PELA-REGRA poda/c1/r.rc (12:04 rc=0): A24 B15 C1 D23 E12
 - 12:10 colhido INVENTARIO-PELA-REGRA poda/c2/r.rc (12:03 rc=0): A21 B5 C0 D39 E2
 - 12:10 colhido INVENTARIO-PELA-REGRA poda/c3/r.rc (12:03 rc=0): A29 B14 C2 D42 E0
+- 12:13 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR red_c7/r.rc (12:11 rc=1): inteira 09a30546f FAILED failures=8 Ran 15365; 1 base (Fatia2RegistroTest, VERMELHO-DE-BASE), 7 OBRA (so em red_c6/red_c7 hoje) -> construtor_c14 na wt -193658 (anexo falhas_red_c7.txt)
+- 12:16 colhido PAR-PELO-TURNO red_c5/r.rc (12:14 rc=1): inteira pista3 da6b0237f FAILED failures=1 Ran 19812, so Fatia2RegistroTest (VERMELHO-DE-BASE) -> verif_c7 Codex verificador (mao unica); depois DINHEIRO 1 lei (b) e opus final; pouso so em comboio com INTERVALO (PISTA-E-PAR-C9)
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1

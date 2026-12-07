@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 12:06** · publicado em **07/12/2026 12:09** (UTC-3)
+> Ultima resposta processada: **07/12/2026 12:17** · publicado em **07/12/2026 12:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 12:17 · sessao ddb7658b091c · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+A c11 está na cópia, com os casos pela lei, o censo dos chamadores e a linha LEI-AKITA no [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:1).
+
+O K6 perdeu o `ContextVar`. Testemunha, validação e lote usam o mesmo recorte da guarda. Isso retira também o veto genérico da c5 por `data_evento`. A pergunta viva em disputa fechada segue pela porta do fio com `sem_reabrir`. O S148 voltou a julgar o toque do app e do PWA. [K6](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/chamados/services/materializacao.py:890) · [Lote](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/chamados/services/passivo_validado.py:384) · [Fio](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/chamados/services/fio.py:878) · [S148](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/registro_batida.py:212)
+
+Os mutantes reproduziram os REDs ao restaurar a expansão por data com o `ContextVar`, retirar o filtro comum do lote, restaurar `chao_s148` e inverter a ordenação da oposta nas respostas. [RED-CERTO](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:34)
+
+Passaram 114 testes sem banco. Ruff 0.17.4 deu zero ocorrências nos 20 arquivos Python tocados. Suíte integral, Ruff 0.16.4 e certificação pelo Code e pelo Opus [nao verificado]. [Verificação local](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:82) [nao verificado]
+
+## 07/12 12:17 · sessao b98e55799710 · - · - · origem=Ronald (tmux)
+
+As cinco falhas de reabertura e a Golden convergem no adiamento antecipado da c13. Em ordem inversa de travas, uma ata nominal preenchida e sem `julgada_em` retorna antes da lavra. Os selos de reabertura mantêm a trava adquirida pelo S143. Na Golden, o cadastro do segundo colaborador trava o primeiro ao numerar a matrícula. A correção remove `julgada_em` do critério de adiamento. A ata com marcador anterior e a publicação de marcador novo continuam protegidas. `ponto/services/cartorio.py:2405`, `:1612`, `:1702`, `chamados/signals.py:118`, `chamados/services/disputa_emissao.py:2056`, `colaboradores/models.py:427`, `folha/tests/test_haiku_fora_da_folha.py:437`, `:459`.
+
+A recusa de dia futuro deixou de passar por `timezone.localdate`, que o selo injeta. A conversão `localdate(agora)` conserva a leitura única de `now()` e permite a recusa. Dois dublês sem banco declaram `localdate` sem argumento e precisam reproduzir a assinatura real para exercitar essa costura. `ponto/services/cartorio.py:2374`, `escala/tests/test_hx_teto_jornada.py:127`, `ponto/tests/test_cartorio_adiamento.py:35`, `ponto/tests/test_cartorio_c13_sem_banco.py:20`, `docs/GLOSSARIO.md:20`.
+
+Execução dos sete casos com banco [nao verificado].
+
+## 07/12 12:16 · sessao fa4a3ad2d662 · - · - · origem=Ronald (tmux)
+
+A falha de dia futuro pertence à obra. A c13 substituiu `_tz.localdate()` por `agora.date()` no cartório, deixando de consultar a data civil fixada pelo teste. O teste compara o retorno com `None` e cria a célula no banco. [cartorio.py:2374](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/services/cartorio.py:2374) [test_hx_teto_jornada.py:123](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/escala/tests/test_hx_teto_jornada.py:123) [nao verificado]
+
+Em memória, a guarda civil na entrada sem `agora` fez a sonda e os dois selos de adiamento passarem. Apagar a guarda fez a sonda receber `{'julgadas': 0}` onde esperava `None`. A conversão única via `_tz.localdate(agora)` causou quatro erros de assinatura nos dois dublês existentes. A guarda civil evita editar os testes, com duas leituras na via implícita que prossegue. O teste de banco segue [nao verificado]. [test_cartorio_c13_sem_banco.py:20](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/tests/test_cartorio_c13_sem_banco.py:20) [test_cartorio_adiamento.py:35](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/tests/test_cartorio_adiamento.py:35) [nao verificado]
+
+## 07/12 12:16 · sessao 791358722e83 · - · - · origem=Ronald (tmux)
+
+O GOLDEN e os cinco casos de reabertura chegam ao mesmo guarda da c13. Com a trava do colaborador tomada, uma ata nominal sem `julgada_em` é adiada, mesmo quando contém apenas lâmpadas. O GOLDEN mantém `furo`, que a Folha publica como `espelho_furo`. Nas reaberturas, o retorno antecipado impede a reconciliação e a emissão. `ponto/services/cartorio.py:2389-2411`, `folha/export.py:1366-1373`, `ponto/services/cartorio.py:1810-1833,2050-2078,2106-2134`.
+
+No GOLDEN, a matrícula do segundo colaborador toma a trava do primeiro. A criação do chamado aciona o cartório pelo signal. Nos cinco casos, o S143 toma a trava ao criar o chamado já resolvido, antes de a fixture criar a célula. `folha/tests/test_haiku_fora_da_folha.py:437-442,459-463,606-620`, `colaboradores/models.py:427-438`, `chamados/signals.py:93-121,222-230`, `chamados/services/disputa_emissao.py:2040-2056`, `ponto/tests/test_furo_cobranca_morta_reabre.py:29-65,83-95`, `ponto/tests/test_furo_parcial_sem_cobranca.py:53-63,76-84,109-119,144-152`.
+
+A cura proposta remove o adiamento por falta de carimbo inicial. A leitura sob trava do dono e a proteção da ata com `batida_sem_par`, existente ou descoberta, seguem no cartório. Reproduzi o RED sem banco usando a borda real extraída pelo selo da c13. Uma ata nominal sem carimbo produziu `lavra=0, callbacks=1`. O mutante reinsere `or not getattr(cel, 'julgada_em', None)` no guarda. Execução ORM [nao verificado]. `ponto/tests/test_cartorio_c13_sem_banco.py:16-60`, `ponto/services/cartorio.py:1043-1049,1063-1083,1609-1616,1697-1705,2405-2411,2458-2462`.
 
 ## 07/12 12:06 · sessao 23ad62e9ae4c · INVENTARIO-PODA-CADASTRO-0712 · leitura · origem=Code
 
@@ -630,61 +662,4 @@ A cura c9 está na cópia. O [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos
 
 Passaram **91 testes com dependências Django substituídas em memória**, **43 testes da catraca AST** e o selo de host do R1. A suíte Django nativa ficou bloqueada por imports ausentes. Sombra, DIFF por rubrica e reversão de folha ficam **[nao verificado]**. [Execução e pendências](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:31) [nao verificado]
 
-## 07/12 11:37 · sessao 359ce5b84830 · - · - · origem=Ronald (tmux)
-
-A guarda de c12 adia toda lavra sob uma trava de Colaborador quando falta a trava da Empresa. Os selos de c12 exigem esse adiamento no caso sem prova disponível e no caso da ata sem-par entregue. A lavra ordinária pode voltar a ser síncrona sob C, reservando E para a fronteira sem-par, que já consulta a competência entregue. `ponto/services/cartorio.py:1427`, `:1594`, `:2370` · `ponto/tests/test_cartorio_adiamento.py:53` · `ponto/tests/test_atela_pergunta_sem_par_lote.py:67`
-
-Os pontos que podem preparar E antes de C são edição e troca de plantão, aprovação de justificativa, nascimento avulso de pergunta e transições de chamado. A preparação deve ocorrer na primeira trava da transação. A matrícula usa como trava a maior matrícula global e pode registrar C de outra empresa. Isso impede resolver todos os casos antecipando E somente nas portas de chamados. `ponto/portas/celula.py:701`, `:805` · `ponto/services/justificativa.py:110`, `:129` · `chamados/models.py:294`, `:3347`, `:3379` · `chamados/reconciliador.py:569` · `colaboradores/models.py:427`
-
-A trava genérica de C deve continuar independente de E. Os selos exigem C sozinho e rejeitam E tomada depois de C, inclusive em lotes com duas empresas. A cobertura dos casos com banco permanece [nao verificado]. `chamados/tests/test_e4c_f5_c4_red.py:1148`, `:1161`, `:1181`
-
-## 07/12 11:36 · sessao 7b2922bf73a2 · - · - · origem=Ronald (tmux)
-
-Cinco falhas vêm da guarda de adiamento do cartório. A criação de colaboradores registra a trava usada para alocar matrícula, e `julgar_celula` usa esse registro para adiar toda lavra quando falta a trava da Empresa. O passe retroativo perde a absolvição em dois casos, o O10B chega à troca sem `folga_trabalhada`, o Haiku conserva `espelho_furo` e o retrato fica sem `nunca_bateu`. [Alocação da matrícula](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/colaboradores/models.py:427) · [Guarda do cartório](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/services/cartorio.py:2370) · [Leitura da absolvição](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/chamados/reconciliador.py:1210).
-
-O caso Ramo E I20 é de base no recorte reproduzido. Executei C6, a oferta do calendário e a publicação da tarefa em memória nas duas revisões, com D4 dublado em `sem_certidao`. As duas mantiveram a pergunta viva e publicaram `porta_acao` com `resolver_dia`. O texto sem instante faz C6 pular o degrau de comparação com a luz alterado pela obra. A execução integrada em banco fica [nao verificado]. [C6](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/chamados/juizes.py:1613) · [Oferta](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/colaboradores/services/calendario.py:185) · [Publicação](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/chamados/services/tarefa_do_dia.py:850). [nao verificado]
-
-## 07/12 11:36 · sessao 49a4b68b5126 · - · - · origem=Ronald (tmux)
-
-Classifiquei os 13 casos examinados como OBRA pelo fluxo do código. Nos sete casos de `TetoPorInstanteParaToda_a_Data`, a alocação de matrícula registra colaboradores anteriores na transação. A guarda da obra adia a lavra inclusive para o último colaborador, que ficou fora desse registro. A reprodução por AST chamou o produtor na base `e0455b932` e registrou apenas o callback em `b59df8dee`. [colaboradores/models.py](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/colaboradores/models.py:427) · [test_pergunta_do_dia_em_curso.py](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/chamados/tests/test_pergunta_do_dia_em_curso.py:217) · [cartorio.py](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/services/cartorio.py:2370)
-
-Nos seis casos de O330, a mesma guarda deixa a declaração sem a ata que o sinal do chamado deveria lavrar. Conferi em memória que a leitura do diurno sem ata produz `sem_celula`, que a declaração traduz para `indeterminado`. O noturno sem fase chega como `indefinido`, fica sem candidatos e retorna `nao_casa`. [test_o330_plantio_nao_abre_turno.py](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/chamados/tests/test_o330_plantio_nao_abre_turno.py:76) · [signals.py](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/chamados/signals.py:230) · [leitor_celula.py](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/escala/services/leitor_celula.py:480) · [declaracao_texto.py](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/chamados/services/declaracao_texto.py:347)
-
-A execução dos 13 testes Django com banco segue [nao verificado]. [nao verificado]
-
-## 07/12 11:35 · sessao e4c2c1448198 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: preservar a decisão de intervalo na releitura v3 | onde: app/ponto/calculador/periodo.py:747
-
-### 1. Classificação dos oito resultados
-
-| causa | classe | n | testes | arquivo:linha | [nao verificado]
-|---|---|---:|---|---|
-| O ramo novo sem célula chama `_intervalo_livre()`. O dublê recebeu a flag e `pausas_do_dia`, mas ficou sem esse método. | OBRA | 1 | `test_RED_pdf_comp12_le_a_apuracao_da_tela_com_a_vespera_inteira` | Diff `app/ponto/motor_calculo_v2.py:2136–2137` e `app/ponto/tests/test_ramo2_heranca_vao.py:684–687`. Erro na chamada do teste em `app/ponto/tests/test_ramo2_heranca_vao.py:723`. |
-| A nova dedução de 60 min faz o total online arredondar para as mesmas 11,0 h da foto de teste. Cai a asserção que exige contraste entre as fontes. | OBRA | 1 | `test_MORDE_com_fechamento_gravado_o_payload_diz_FOLHA` | Diff `app/ponto/motor_calculo_v2.py:2136–2141,3130–3133`. Fixture e assert em `app/api/tests/test_espelho_app_fonte_e_geometria.py:95–123`. |
-| A célula de trabalho tem DNA sem pausa e flag `False`. O ramo comercial passa a devolver zero de intra. Isso muda a dobra e deixa o vigia sem a segunda rubrica para acusar. | OBRA | 2 | `test_DISCRIMINA_declarado_zero_a_dobra_tira_o_suprimido_inteiro` e `test_V1_MORDE_medir_acusa_a_dobra_que_paga_o_suprimido` | Diff `app/ponto/motor_calculo_v2.py:2115–2142,3597–3600`. Fixture `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:237–252`, asserts `:336–338` e `:378–382`. Filtro do vigia em `app/folha/porta_export.py:349–362`. |
-| O dia assumido passa a descontar 23:00–00:00 do noturno. O controle do teste é uma folga trabalhada e fica fora da pré-assinalação. | OBRA | 1 | `test_G03_substituto_dia_assumido_e_normal_sem_HE100_e_deixa_de_ser_folga_trabalhada` | Diff `app/ponto/motor_calculo_v2.py:2115–2132,3163–3164`. Escala e comparação em `app/ponto/tests/test_o10b_editar_dia_troca.py:79–82,170–186`. |
-| A dedução por duração baixa a base da HE. A v3 lê essa base líquida, mas recompõe o trabalhado e a intra a partir das janelas, que vieram vazias. | OBRA | 1 | `test_v3_B_I28_o_par_da_CAUDA_nao_tem_janela_e_o_dia_paga_HE` | Diff `app/ponto/motor_calculo_v2.py:2136–2141,3130–3133,3159–3160`. Releitura em `app/ponto/calculador/periodo.py:747–771,847–851`. Assert em `app/ponto/tests/test_o280_bateria_da_lei.py:5262–5265`. |
-| O 12x36 do controle fica com 11 h líquidas após a dedução de 60 min por duração. O primeiro assert ainda cobra 12 h brutas. | OBRA | 1 | `test_CONTROLE_12x36_feriado_em_dobra_segue_dobrando` | Diff `app/ponto/motor_calculo_v2.py:2136–2141,3130–3133`. Fixture e asserts em `app/ponto/tests/test_s6_intermitente_feriado.py:81–83,168–181`. |
-| O selo abre `RELATO.md` e procura os nomes do contrato da fatia 2. O diff fornecido deixa intactos o leitor e o documento que ele consulta. | BASE | 1 | `test_MORDE_a_fatia_2_segue_REGISTRADA_com_o_pedido_de_patch` | `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254–259`, `app/docs/RELATO.md:1,788`. |
-
-São **7 OBRA, 1 BASE e 0 AMBIENTE**. O `RELATO` registra no main o mesmo teste no mesmo assert, com outro nome ausente. O adendo define identidade pelo teste e pelo assert. A reprodução nesta rodada contra o main atual fica **[nao verificado]**. `app/docs/RELATO.md:788,839`, `app/docs/PROMPTS.md:3613,3616`.
-
-### 2. O que cada teste deve afirmar [nao verificado]
-
-- **PDF comp. 12.** O contrato é manter os dois pares de **660 e 480 min** na jornada da véspera e publicar **0 h** na comp. 12, com igualdade entre tela e PDF. Complete na origem o dublê da escala sem pausa, com `_intervalo_livre()` retornando `False`, e preserve esses asserts. O traceback para antes deles. `app/docs/LEIS.md:117`, `app/ponto/tests/test_ramo2_heranca_vao.py:684–687,723–731`, `app/ponto/motor_calculo_v2.py:2136–2142`.
-- **Payload `folha`.** O rótulo e a leitura pela autoridade online continuam sendo o contrato. Os **12,0 h** descritos no teste eram o bruto arredondado. Pela L-031/L-032, a escala da fixture salva em modo duração com 60 min e o par de 721 min dá **661 min líquidos**, exibidos como **11,0 h**. Grave uma foto de **10,0 h** na fixture, afirme os **11,0 h** online e preserve o selo de diferença na precisão de uma casa. `app/docs/LEIS.md:79–80`, `app/escala/models.py:108–110,790–799`, `app/api/tests/test_espelho_app_fonte_e_geometria.py:95–125`.
-- **Dobra regular com declarado zero.** Para o cadastro atual (`False`, DNA sem pausa), **1 h de intra e 8 h de dobra** caracterizam a conta anterior. O teste deve afirmar **0 min de intra e 540 min de HE100-feriado (9 h)** no mensal, na lavra e no evento. A L-031 governa a indenização e a dobra incide sobre os minutos trabalhados sem repetir os indenizados. `app/docs/LEIS.md:79–80`, `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:249–252,328–338`, `app/ponto/motor_calculo_v2.py:1997–2008,2134–2142`.
-- **Vigia da porta real.** O teste afirma um invariante válido. Com **60 min de intra indenizada** pela L-031 e pelo art. 71 §4 citado na lei, adulterar a dobra para **540 min** deve acusar um teto de **480 min**. Declare `intervalo_indenizavel=True` na fixture do vigia, preserve o positivo `(540, 480)` e o controle limpo `[]`. Com `False`, a intra vale zero e a porta descarta o caso antes de comparar o teto. `app/docs/LEIS.md:79`, `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:341–382`, `app/folha/porta_export.py:349–367`.
-- **G03, plantão assumido.** A igualdade com as **8 h legais** da folga trabalhada caracterizava o cálculo anterior. Afirme **360 min de relógio**, ou **6,857142857 h noturnas legais**, no dia assumido e mantenha **zero de HE100 e de folga trabalhada**. A L-032 retira os 60 min de 23:00–00:00 da faixa de 420 min. O selo de 01:00–02:00 também cobra **360 min** para o par 19:00–07:00. `app/docs/LEIS.md:80`, `app/ponto/motor_calculo_v2.py:1098–1107`, `app/ponto/tests/test_o10b_editar_dia_troca.py:79–82,175–186`, `app/ponto/tests/test_noturno_desconta_intervalo.py:75–97`.
-- **B-I28.** O próprio teste chama **11 min de HE50** de gêmeo medido. A L-097 e a âncora do NOTURNO-A dão **`extra=0`, `he50=0`** para o par inteiro depois das 07:00. O zero observado convive com **735 min trabalhados e 60 min indenizados**, porque a releitura perde a pré-assinalação por duração. Com a mesma geometria efetiva do anexo e a dedução de 60 min, a conta fica em **675 min trabalhados e 0 de intra**. Esse total é condicional à geometria atual. O resultado do teste `PINADO` na rodada é **[nao verificado]**. `app/docs/LEIS.md:79–80,115`, `app/docs/CORTES.md:654`, `app/ponto/tests/test_o280_bateria_da_lei.py:5220–5227,5258–5293`, `app/ponto/calculador/periodo.py:747–771`.
-- **S6, dobra do 12x36.** As **12 h trabalhadas** caracterizavam o bruto anterior à L-031. Para a fixture salva em modo duração, afirme **660 min trabalhados, 0 de intra e 660 min tanto de HE100 quanto de HE100-feriado**, com a dobra explicitamente ligada. `app/docs/LEIS.md:79–80`, `app/escala/models.py:108–110,790–799`, `app/ponto/motor_calculo_v2.py:3130–3133,3184–3187`, `app/ponto/tests/test_s6_intermitente_feriado.py:168–181`.
-
-**Cura de código para o construtor.** Em `reler`, preserve a decisão do motor sobre a pré-assinalação, inclusive quando o desconto é zero ou vem em minutos sem janela. Use o desconto e a base gravados pelo motor e preserve a intra decidida nesse ramo. Sele o caso por duração com HE, trabalhado e intra no mesmo assert, sem fabricar horário de pausa nem mexer na âncora da HE. `app/ponto/motor_calculo_v2.py:2081–2087,2134–2142,3130–3160`, `app/ponto/calculador/periodo.py:747–771`, `app/ponto/tests/test_he_intra_dobrada.py:139–179`.
-
-### 3. Competência exportada e vão C9
-
-- **Dinheiro exportado: não nos oito casos.** A API passa pela porta de leitura da comp. **09/2026**, mas a fixture cria um mensal com status padrão `aberto`. A guarda exige exportação da empresa e, nesse caso, devolve a linha gravada. Os testes da comp. 11 exercitam mensal, lavra e eventos de folha com dados de teste. Qualquer efeito em dinheiro exportado de produção é **[nao verificado]**. `app/api/tests/test_espelho_app_fonte_e_geometria.py:78,91–111`, `app/ponto/models.py:401–415`, `app/ponto/services/fechamento.py:39–45,766–783,1866–1878,2103–2111`, `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:225–243,259–288`.
-- **HE de vão C9: não.** O B-I28 tem dois pares fechados, com **28 min de vão** e **11 min no segundo par**, fora do marco da jornada. O PDF testa herança entre dois pares fechados com **5 h de vão**. C9 é o sinal do pareador para o vão acima do teto do dia, levado à Gestão com **0 HE automática**. A cura indicada fica na releitura, fora de `motor_calculo_v2.py:2691` e `:1935–1947`. `app/ponto/tests/test_o280_bateria_da_lei.py:5152–5161,5212–5227`, `app/ponto/tests/test_ramo2_heranca_vao.py:68–77,684,727–731`, `app/ponto/turnos.py:73–89,190–219`, `app/docs/PROMPTS.md:3618`.
-
-_11189 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11193 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
