@@ -1,7 +1,215 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 09:40** · publicado em **07/12/2026 09:42** (UTC-3)
+> Ultima resposta processada: **07/12/2026 09:44** · publicado em **07/12/2026 09:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 09:44 · sessao 6a723aceca60 · INVENTARIO-PELA-REGRA · leitura · origem=Code
+
+RESUMO: verde | proximo: injetar o TSV na VM e rodar a sonda pelo envelope | onde: bin/sonda_leitura.sh:235–241
+
+```python
+GABARITO_TSV = """__GABARITO__"""
+
+import csv
+import hashlib
+import io
+import re
+import unicodedata
+from collections import Counter, defaultdict
+from decimal import Decimal
+
+from colaboradores.models import Colaborador
+from folha.export import (
+    _feriado_no_mensal, _rubricas_map, datas_falta,
+    eventos_do_fechamento_da_competencia, montar_bloco_falta, montar_linha_10,
+    partes_da_linha,
+)
+from folha.pdf_export import _fmt
+from ponto.models import FechamentoMensal
+
+ANO, MES = 2026, 11
+COMP = f"{ANO:04d}{MES:02d}"
+EMPRESAS = {"ja": 2, "jsp": 3, "g3": 4}
+PRINCIPAIS = ("25", "150", "200", "243", "8069", "8792")
+AVULSAS = ("284", "251", "286")
+RUBRICAS = tuple(codigo.zfill(4) for codigo in PRINCIPAIS + AVULSAS)
+COLUNAS = ["empresa", "cod_colab", "nome_sha256", "cod_rubrica", "referencia"]
+TOLERANCIA = Decimal("0.01")
+ZERO = Decimal("0")
+LIMITE_BYTES = 200_000
+CORTE = "DETALHE CORTADO na sonda: "
+DONO_NAO_APLICAVEL = (
+    "DONO_NAO_APLICAVEL e6_oraculo.dono_da_divergencia recebe insumos "
+    "de dia-colab, e o gabarito fornece referencias mensais por rubrica"
+)
+
+
+def norm(s):
+    s = unicodedata.normalize('NFKD', s)
+    s = ''.join(c for c in s if not unicodedata.combining(c))
+    return ' '.join(s.upper().split())
+
+
+def ler_dominio():
+    por_hash = defaultdict(list)
+    colabs = Colaborador.objects.order_by().values_list("pk", "nome", "empresa_id")
+    for cid, nome, empresa_id in colabs.iterator():
+        chave = hashlib.sha256(norm(nome).encode("utf-8")).hexdigest()
+        por_hash[chave].append((cid, empresa_id))
+
+    texto = GABARITO_TSV.strip("\r\n").removeprefix("\ufeff")
+    leitor = csv.reader(io.StringIO(texto), delimiter="\t", strict=True)
+    if next(leitor, None) != COLUNAS:
+        raise ValueError("Cabecalho do TSV invalido ou gabarito ainda nao injetado")
+
+    valores = defaultdict(Decimal)
+    sem_par = Counter()
+    ambiguos = 0
+    pares_ambiguos = set()
+    for linha in leitor:
+        if len(linha) != len(COLUNAS):
+            raise ValueError(f"Numero de colunas invalido na linha {leitor.line_num}")
+        empresa, _, chave, codigo, referencia = (campo.strip() for campo in linha)
+        if empresa not in EMPRESAS or not re.fullmatch(r"[0-9a-f]{64}", chave):
+            raise ValueError(f"Empresa ou hash invalido na linha {leitor.line_num}")
+        if not re.fullmatch(r"[0-9]{1,4}", codigo):
+            raise ValueError(f"Rubrica invalida na linha {leitor.line_num}")
+        codigo = codigo.zfill(4)
+        if codigo not in RUBRICAS:
+            continue
+        if not re.fullmatch(r"[+-]?[0-9]+(?:,[0-9]+)?", referencia):
+            raise ValueError(f"Referencia invalida na linha {leitor.line_num}")
+
+        candidatos = por_hash.get(chave, ())
+        if len(candidatos) > 1:
+            ambiguos += 1
+            pares_ambiguos.update((cid, codigo) for cid, _ in candidatos)
+        elif not candidatos or candidatos[0][1] != EMPRESAS[empresa]:
+            sem_par[empresa] += 1
+        else:
+            cid = candidatos[0][0]
+            valores[cid, codigo] += Decimal(referencia.replace(",", "."))
+    return valores, sem_par, ambiguos, pares_ambiguos
+
+
+def ler_hasner(pares_ambiguos):
+    valores = defaultdict(Decimal)
+    unidades = {r.zfill(4): "dias" if r == "8792" else "horas" for r in PRINCIPAIS}
+    config = {}
+    mensais = FechamentoMensal.objects.filter(
+        ano=ANO, mes=MES, colaborador__empresa_id__in=EMPRESAS.values(),
+    ).select_related("colaborador__empresa").order_by()
+
+    for fech in mensais.iterator():
+        colab = fech.colaborador
+        empresa = colab.empresa
+        if empresa.pk not in config:
+            config[empresa.pk] = (
+                _rubricas_map(empresa), _feriado_no_mensal(MES, ANO, empresa.pk),
+            )
+        mapa, feriado_no_mensal = config[empresa.pk]
+        linhas = []
+        for evento, valor in eventos_do_fechamento_da_competencia(
+            fech, feriado_no_mensal=feriado_no_mensal,
+        ):
+            rubrica = mapa.get(evento)
+            if valor and rubrica and rubrica.codigo_fopag.zfill(4) in RUBRICAS:
+                linhas.append((
+                    montar_linha_10("0", COMP, rubrica.codigo_fopag, rubrica.tipo, valor, "0"),
+                    rubrica.tipo,
+                ))
+
+        falta = mapa.get("falta_diurna")
+        if falta and falta.codigo_fopag.zfill(4) in RUBRICAS:
+            bloco = montar_bloco_falta(
+                "0", COMP, datas_falta(colab, empresa, MES, ANO), "0",
+                falta.codigo_fopag, falta.tipo,
+            )
+            if bloco:
+                linhas.append((bloco[0], falta.tipo))
+
+        for linha, tipo in linhas:
+            registro = partes_da_linha(linha)
+            if registro is None or registro["reg"] != "10":
+                raise ValueError(f"Registro 10 invalido para colab_id={colab.pk}")
+            codigo = registro["rubrica"]
+            if tipo not in ("horas", "dias") or unidades.setdefault(codigo, tipo) != tipo:
+                raise ValueError(f"Unidade incompativel na rubrica {int(codigo)}")
+            par = (colab.pk, codigo)
+            if par not in pares_ambiguos:
+                numero = _fmt(registro["valor"], tipo).split()[0]
+                valores[par] += Decimal(numero.replace(",", "."))
+    return valores
+
+
+def comparar(dominio, hasner):
+    agregados, detalhes = [], []
+    chaves = dominio.keys() | hasner.keys()
+    for codigo in RUBRICAS:
+        rubrica = int(codigo)
+        contagem = Counter()
+        soma_dom = soma_has = ZERO
+        for cid in sorted(cid for cid, rub in chaves if rub == codigo):
+            par = (cid, codigo)
+            dom, has = dominio.get(par, ZERO), hasner.get(par, ZERO)
+            soma_dom += dom
+            soma_has += has
+            if par not in hasner:
+                tipo = "so_dominio"
+            elif par not in dominio:
+                tipo = "so_hasner"
+            else:
+                tipo = "iguais" if abs(dom - has) <= TOLERANCIA else "dif"
+            contagem[tipo] += 1
+            if tipo != "iguais":
+                detalhes.append(
+                    f"DIV rubrica={rubrica} colab_id={cid} dom={dom:f} has={has:f} tipo={tipo}"
+                )
+        agregados.append(
+            f"AGREGADO rubrica={rubrica} iguais={contagem['iguais']} dif={contagem['dif']} "
+            f"so_dominio={contagem['so_dominio']} so_hasner={contagem['so_hasner']} "
+            f"soma_dom={soma_dom:f} soma_has={soma_has:f}"
+        )
+    return agregados, detalhes
+
+
+def emitir(cabecalho, detalhes):
+    def tamanho(linha):
+        return len(linha.encode("utf-8")) + 1
+
+    usados = sum(map(tamanho, cabecalho))
+    print(*cabecalho, sep="\n")
+    if usados + sum(map(tamanho, detalhes)) <= LIMITE_BYTES:
+        for linha in detalhes:
+            print(linha)
+        return
+
+    reserva = tamanho(f"{CORTE}{len(detalhes)} linhas")
+    for i, linha in enumerate(detalhes):
+        usados += tamanho(linha)
+        if usados + reserva > LIMITE_BYTES:
+            print(f"{CORTE}{len(detalhes) - i} linhas")
+            break
+        print(linha)
+
+
+def main():
+    dominio, sem_par, ambiguos, pares_ambiguos = ler_dominio()
+    hasner = ler_hasner(pares_ambiguos)
+    agregados, detalhes = comparar(dominio, hasner)
+    cabecalho = agregados + [f"SEM_PAR empresa={e} n={sem_par[e]}" for e in EMPRESAS]
+    cabecalho.extend([f"AMBIGUO n={ambiguos}", "FIM", DONO_NAO_APLICAVEL])
+    emitir(cabecalho, detalhes)
+
+
+main()
+```
+
+- O hash usa `Colaborador.nome` e a normalização fornecida. A sonda procura o hash no cadastro inteiro e, quando encontra um único colaborador, confere a empresa da linha. O mapeamento usado é `ja=2`, `jsp=3`, `g3=4`. `SEM_PAR` e `AMBIGUO` contam linhas do TSV. Pares Hasner ligados a um hash ambíguo ficam fora da comparação daquela rubrica para evitar um `so_hasner` indevido. `app/colaboradores/models.py:319–321`, `CLAUDE.md:118–122`, `app/docs/RELATORIOS-PLANO.md:27`, `app/docs/E0-FOLHA.md:14–18`.
+- Para **25, 150, 200, 243 e 8069**, `eventos_do_fechamento_da_competencia` lê o `FechamentoMensal` de 11/2026 e devolve valores **em horas** por evento. `_rubricas_map` resolve evento para código e unidade, com precedência do cadastro da empresa. A sonda usa todos os mensais gravados das três empresas como universo Hasner. Os filtros de entrada e de status do emissor respondem a quem sairia no TXT. `app/ponto/models.py:408–431`, `app/ponto/models.py:484–490`, `app/folha/export.py:388–397`, `app/folha/export.py:419–466`, `app/folha/export.py:819–843`, `app/folha/export.py:1100–1107`.
+- Para **8792**, o valor **em dias** vem de `datas_falta` e `montar_bloco_falta`. O export consulta as faltas aprovadas na janela da empresa e usa `len(datas)` no registro 10. Para ambas as unidades, a sonda usa a montagem real, lê o valor bruto com `partes_da_linha` e chama `_fmt` para obter a referência em horas decimais ou dias inteiros. Os zeros passados à montagem preenchem apenas os campos de identificação dessas linhas em memória. Eventos com o mesmo código são somados por `colab_id` e rubrica. `app/folha/export.py:34–45`, `app/folha/export.py:165–185`, `app/folha/export.py:215–252`, `app/folha/export.py:836–848`, `app/folha/pdf_export.py:34–40`.
+- **284, 251 e 286** ocupam os três `AGREGADO` finais e aparecem por `colab_id` quando divergem. O aviso `DONO_NAO_APLICAVEL` sai uma vez após `FIM`. O juiz L-099 recebe insumos de **dia-colab**, e a assinatura não atribui dono a uma diferença mensal por rubrica. A atribuição fica para a leitura seguinte. O contraste mede impacto, conforme L-110. `app/ponto/management/commands/e6_oraculo.py:53–55`, `app/ponto/management/commands/e6_oraculo.py:182–195`, `app/docs/LEIS.md:122`, `app/docs/LEIS.md:138`, `CLAUDE.md:39–52`.
+- O ensaio em memória passou com dados fictícios e as funções reais de montagem, leitura e conversão. Cobriu colisão de hash, soma de eventos, tolerância de `0,01` e corte em 200.000 bytes. O envelope da cópia executa `tenant_command shell --schema=juliani` com a role `leitor` e mantém sua própria trilha administrativa. Execução na VM, conteúdo do TSV real e resultados de produção: [nao verificado]. `bin/sonda_leitura.sh:115–143`, `bin/sonda_leitura.sh:235–250`.
 
 ## 07/12 09:40 · sessao 24e5468af6ac · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -764,20 +972,4 @@ Nesta tabela, `R/` = `relatorios/`, `H/` = `holerite/`, `RV` = `relatorios/views
 
 [truncado em 20000 de 46914 caracteres]
 
-## 06/12 22:53 · sessao 9744af3ff8c2 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
-
-**Achado na causa 1.** As curas das causas 2 a 11 estão na cópia. O [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:1) registra a LEI-AKITA, os comandos e os REDs.
-
-Na sonda com o colab sintético PK 1, retirar o teto implícito fechou **A6b**, 08:00–22:00, com 840 min e teto de 780. Esse é o resultado esperado por A6b. A mesma alteração fechou **C9**, 17:30–06:30 do dia seguinte, com 780 min e teto de 732. C9 exige entrada aberta e saída órfã. Passar o mesmo mapa explicitamente reproduziu as separações atuais. As duas passagens finais também responderam à troca do mapa. O alcance do teto ficou pendente. `app/ponto/tests/test_o280_bateria_da_lei.py:2346`, `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:632`, `app/ponto/turnos.py:1581`
-
-**Mutantes ensaiados**
-
-- **2–4.** Exigir `ate` no dublê, extrair só `datas_saida_orfa` e substituir o manager inteiro de C9. As sondas reproduziram `TypeError`, falhas de calendário e `AttributeError`, respectivamente. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:274`, `app/chamados/tests/e3_lu3_apoio.py:117`, `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:728`
-- **5–8.** Retirar a guarda do modo livre devolveu 510 min em vez de 570. Recolocar `-ativa` fez o censo contar 1 contra 0. Publicar `dias` no lugar de `dias_civis` errou a data da saída e restaurar as duas projeções elevou o contador de 71 para 72. Retirar `bordas_do_realizado` do registro derrubou `CLASSIFICAR`. `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:413`, `app/ponto/tests/test_vinculo_do_dia_pela_celula.py:277`, `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:260`, `app/core/tests/test_medida_turno_do_par.py:654`
-- **9–11.** Retirar os valores padrão de `distancia` restaurou quatro B023. Trocar `_cel_ini` por `data_ini` derrubou O81. Remover a publicação da data de R1 derrubou o selo de host, e aceitar rodada vazia provocou `ZeroDivisionError` na checagem da série. `app/ponto/turnos.py:736`, `app/ponto/tests/test_o81_celula_da_competencia.py:46`, `bin/tests/test_r1_termometro_uma_medicao.sh:22`, `app/core/tests/test_r1_termometro_uma_medicao.py:50`
-
-A bateria `manage.py test` saiu com código 1 antes de iniciar, por falta de `django.core`. A execução Django está **[nao verificado]**. Passaram 53 testes estruturais em memória, 15 testes do Resolver, o selo R1 de host e `ruff check . --no-cache --output-format concise` com Ruff 0.17.4. A execução com a versão fixada 0.16.4 está **[nao verificado]**. [Comandos e resultados](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:44) [nao verificado]
-
-O commit ficou pendente pela proibição explícita do brief de executar `git commit` e escrever em `.git`. [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:68) [nao verificado]
-
-_11140 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11141 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
