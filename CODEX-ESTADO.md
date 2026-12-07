@@ -1,7 +1,498 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 10:27** · publicado em **07/12/2026 10:32** (UTC-3)
+> Ultima resposta processada: **07/12/2026 10:42** · publicado em **07/12/2026 10:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 10:42 · sessao 467cfafb3fe1 · CADEIA-DO-CONTRATO-20 · construtor · origem=Code
+
+A célula **(chamado, um juiz por pergunta)** ficou verde após a confirmação de que as duas listas de exceções estão vazias. A função do placar e o R6 agora registram `contratos_estruturais: 19/20 verdes`, com 20 declaradas. [Célula](/home/ronald/wt-codex-cadeia-do-contrato-20-103248/app/core/contratos_estruturais.py:265) · [R6](/home/ronald/wt-codex-cadeia-do-contrato-20-103248/app/core/placar_estrutural.py:443) [nao verificado]
+
+**RED e mutante.** Com o R6 em 19/20, voltar apenas a célula para `verde=False` em memória fez o selo falhar na comparação com os 18/20 da função. Com a célula verde, passaram 52 casos locais usando `unittest` em memória. A execução oficial na pista e dois casos da matriz que dependem de Django seguem [nao verificado]. [Selo](/home/ronald/wt-codex-cadeia-do-contrato-20-103248/app/core/tests/test_selo_r6_frase_do_juiz.py:24) · [Execução local](/home/ronald/wt-codex-cadeia-do-contrato-20-103248/app/r.md:16) [nao verificado]
+
+O censo explica por que o bloco gerado do TICKETS e os registros históricos foram preservados. As alterações estão na cópia, sem commit pela proibição expressa do brief. O corpo solicitado está no relatório. [Censo](/home/ronald/wt-codex-cadeia-do-contrato-20-103248/app/r.md:9) · [Corpo do commit](/home/ronald/wt-codex-cadeia-do-contrato-20-103248/app/r.md:22) [nao verificado]
+
+## 07/12 10:41 · sessao 5af1786add82 · - · - · origem=Ronald (tmux)
+
+RESUMO: achado | proximo: rodar a c3 na VM e colher TABELA/FIM | onde: bin/sonda_leitura.sh:235
+
+O aval nomeia os cenários pela posição da pausa. Para comparar **minutos trabalhados**, a sonda ordena os resultados em `[inferior, superior]`: mais pausa dentro da janela reduz o saldo noturno. Quando a pausa pode eliminar a madrugada trabalhada, a faixa também incorpora o efeito sobre a prorrogação. A c3 mantém os critérios de cadastro da c2. `app/docs/PROMPTS.md:3626`, `app/docs/LEIS.md:80`, `app/docs/LEIS.md:83`, `app/docs/LEIS.md:84`.
+
+Em (a), os contadores de colaboradores usam o `FechamentoMensal`, e os de dias usam o `DiaPago`. Em (b), a sonda soma os limites diários da escala e compara com a referência mensal da rubrica 25. O TSV fornecido tem uma referência por colaborador e rubrica, sem data. Por isso, `dias_dif_b_fora` e `dias_dif_b_faixa` saem como `NA` [nao verificado]. `app/docs/PROMPTS.md:3623`, `app/ponto/models.py:322`, `app/ponto/models.py:416`, `app/folha/export.py:34`.
+
+Na VM, antepor `GAB_TSV` como na c2. Para colher também os detalhes, antepor `DETALHAR_NA_VM = True` e redirecionar o envelope inteiro para um arquivo privado da VM, com `umask 077`. Da captura, colher somente as linhas que casam com `^(TABELA empresa=|FIM )`. A execução da c3 na VM está [nao verificado]. `app/docs/RELATO.md:943`, `app/docs/RELATO.md:956`, `bin/sonda_leitura.sh:203`, `bin/sonda_leitura.sh:235`.
+
+### `sonda.py`
+
+```python
+import builtins
+import csv
+import inspect
+import io
+import json
+import re
+import unicodedata
+from collections import Counter, defaultdict
+from datetime import date, datetime
+from decimal import Decimal
+from hashlib import sha256
+from itertools import product
+from unittest.mock import patch
+
+from django.utils import timezone
+
+from colaboradores.models import Colaborador, Empresa
+from core.regua_cct import regua_para
+from escala.alimentacao import celulas_do_periodo, vinculos_dos_dias
+from escala.models import CelulaDia
+from folha.export import _rubricas_map, janela_competencia
+from ponto import turnos
+from ponto.juiz_batida import intervalo_cadastrado
+from ponto.models import DiaPago, FechamentoMensal
+from ponto.services.dia_pago import rubricas_do_dia
+
+ANO, MES = 2026, 11
+INI, FIM = date(2026, 10, 21), date(2026, 11, 20)
+EMPRESAS = (2, 3, 4)
+EMPRESAS_TSV_PADRAO = {"ja": 2, "jsp": 3, "g3": 4}
+GAB = "logs/INVENTARIO-PELA-REGRA/gabarito_c1/gabarito_hash.tsv"
+COLUNAS = ("empresa", "cod_colab", "nome_sha256", "cod_rubrica", "referencia")
+ZERO = Decimal(0)
+FAIXA_ZERO = (ZERO, ZERO)
+PREC_DIA = Decimal("0.000001")
+MIN_DIA, NOITE_INI, NOITE_FIM = 1440, 22 * 60, 5 * 60
+
+DETALHAR = globals().get("DETALHAR_NA_VM") is True
+ERROS = Counter()
+DETALHES = []
+
+
+class Insumo(ValueError):
+    pass
+
+
+class LeiPendente(ValueError):
+    pass
+
+
+def detalhar(tipo, empresa, cid, **dados):
+    if DETALHAR:
+        DETALHES.append((tipo, empresa, cid, dados))
+
+
+def registrar(exc, etapa, empresa=None, cid=None, dia=None):
+    ERROS[empresa] += 1
+    if not DETALHAR:
+        return
+    dados = {"etapa": etapa, "dia": dia, "erro": type(exc).__name__}
+    if type(exc) in (Insumo, LeiPendente):
+        dados["msg"] = str(exc)
+    else:
+        quadro = exc.__traceback__
+        while quadro is not None:
+            if quadro.tb_frame.f_globals is globals():
+                dados["em"] = f"sonda.py:{quadro.tb_lineno}"
+            quadro = quadro.tb_next
+        dados["msg"] = "falha de leitura" if isinstance(exc, OSError) else "mensagem ocultada"
+    detalhar("ERRO", empresa, cid, **dados)
+
+
+def geometria():
+    # Os dois imports em app/ponto/turnos.py:1447 e :1708 leem o limiar
+    # da L-084. Usa a geometria em memoria com os 180 min de app/docs/LEIS.md:116.
+    fonte = inspect.getsource(turnos)
+    importacao = "from ponto.motor_calculo_v2 import MotorBase as _MB"
+    limite = "_MB.CADASTRO_NAO_DESCREVE_MIN"
+    if fonte.count(importacao) != 2 or fonte.count(limite) != 3:
+        raise Insumo("revisar dependencias da geometria desta copia")
+    fonte = fonte.replace(importacao, "pass").replace(limite, "180")
+    escopo = {"__name__": turnos.__name__, "__file__": turnos.__file__}
+    exec(compile(fonte, turnos.__file__, "exec"), escopo)
+    return escopo["turnos_do_colab"]
+
+
+def normalizar_nome_padrao(s):
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return " ".join(s.upper().split())
+
+
+def ler_gabarito():
+    normalizar = globals().get("normalizar_nome_gab", normalizar_nome_padrao)
+    empresas_tsv = globals().get("EMPRESAS_TSV", EMPRESAS_TSV_PADRAO)
+    if not callable(normalizar) or not isinstance(empresas_tsv, dict):
+        raise Insumo("normalizador ou mapa de empresas invalido")
+    if not set(EMPRESAS).issubset(empresas_tsv.values()):
+        raise Insumo("mapa TSV sem todas as empresas do recorte")
+
+    texto_vm = globals().get("GAB_TSV")
+    entrada = (
+        open(GAB, "r", encoding="utf-8-sig", newline="")
+        if texto_vm is None
+        else io.StringIO(texto_vm.removeprefix("\ufeff"), newline="")
+    )
+    valores = defaultdict(list)
+    with entrada as arquivo:
+        leitor = csv.DictReader(arquivo, delimiter="\t", strict=True)
+        if tuple(leitor.fieldnames or ()) != COLUNAS:
+            raise Insumo("cabecalho TSV inesperado")
+        for row in leitor:
+            if None in row or any(value is None for value in row.values()):
+                raise Insumo(f"TSV linha={leitor.line_num} numero de campos invalido")
+            if row["cod_rubrica"].strip().lstrip("0") != "25":
+                continue
+            empresa = empresas_tsv.get(row["empresa"].strip())
+            if empresa is None:
+                raise Insumo(f"TSV linha={leitor.line_num} empresa sem mapa")
+            if empresa not in EMPRESAS:
+                continue
+            nome_hash = row["nome_sha256"].strip().lower()
+            ref = row["referencia"].strip()
+            if not re.fullmatch(r"[0-9a-f]{64}", nome_hash):
+                raise Insumo(f"TSV linha={leitor.line_num} hash invalido")
+            if not re.fullmatch(r"[0-9]+(?:,[0-9]{1,2})?", ref):
+                raise Insumo(f"TSV linha={leitor.line_num} referencia invalida")
+            valores[(empresa, nome_hash)].append(Decimal(ref.replace(",", ".")))
+    if not valores:
+        raise Insumo("TSV sem linhas da rubrica 25 no recorte")
+    return normalizar, valores
+
+
+def universo(empresa):
+    celulas = CelulaDia.objects.filter(
+        colaborador__empresa=empresa, data__range=(INI, FIM)
+    )
+    batidas = turnos.batidas_apuraveis(None).filter(
+        colaborador__empresa=empresa, timestamp__date__range=(INI, FIM)
+    )
+    mensais = dict(FechamentoMensal.objects.filter(
+        colaborador__empresa=empresa, ano=ANO, mes=MES
+    ).order_by().values_list("colaborador_id", "horas_noturnas"))
+    ids = set(mensais)
+    for qs in (celulas, batidas):
+        ids.update(qs.order_by().values_list("colaborador_id", flat=True).distinct())
+    return ids, mensais
+
+
+def minuto(ts):
+    if timezone.is_aware(ts):
+        ts = timezone.localtime(ts)
+    return ts.date().toordinal() * MIN_DIA + ts.hour * 60 + ts.minute
+
+
+def marca(dia, hora):
+    return minuto(datetime.combine(dia, hora))
+
+
+def trechos_previstos(dia, cel, ec, celulas):
+    dna = (cel.dna or {}) if cel is not None else {}
+    tipo = ec.tipo_escala if ec is not None else None
+    if ec is not None:
+        hi, hf, _, _ = ec.marcos_do_dia(dia, celulas=celulas)
+        pausas = ec.pausas_do_dia(dia, celulas=celulas)
+    else:
+        marcos = dna.get("marcos") or {}
+        horas = {
+            chave: datetime.strptime(hora, "%H:%M").time()
+            for _, chave, hora in CelulaDia.marcos_presentes(marcos)
+        }
+        hi, hf = horas.get("hi"), horas.get("hf")
+        pausas = [(horas.get(a), horas.get(z)) for a, z in CelulaDia.PARES_PAUSA_DNA]
+
+    livre = dna.get("intervalo_livre")
+    if livre is None and tipo is not None:
+        livre = tipo.intervalo_modo == tipo.INTERVALO_DURACAO
+    if livre and tipo is None:
+        raise LeiPendente("pausa por duracao sem modelo do dia")
+    duracao = intervalo_cadastrado(tipo, dia=dia)[0] if livre else 0
+
+    bordas = None
+    if hi is not None and hf is not None:
+        a, z = marca(dia, hi), marca(dia, hf)
+        bordas = (a, z + MIN_DIA if z <= a else z)
+
+    fixas = []
+    for inicio, fim in pausas:
+        if inicio is None and fim is None:
+            continue
+        if inicio is None or fim is None or bordas is None:
+            raise LeiPendente("pausa fixa com marcos incompletos")
+        a, z = marca(dia, inicio), marca(dia, fim)
+        if a < bordas[0]:
+            a += MIN_DIA
+        while z < a:
+            z += MIN_DIA
+        if not (bordas[0] <= a < z <= bordas[1]):
+            raise LeiPendente("pausa fixa fora dos marcos do dia")
+        if fixas and a < fixas[-1][1]:
+            raise LeiPendente("pausas fixas fora de ordem ou sobrepostas")
+        fixas.append((a, z))
+    if bordas is None and cel is not None and cel.trabalha is True:
+        raise LeiPendente("celula de trabalho sem marcos de inicio e fim")
+    return bordas, fixas, duracao
+
+
+def batidas_do_dia(do_dia):
+    pos = turnos._borda_posicional(do_dia)
+    if pos is not None:
+        primeiro, ultimo, (a, z) = pos
+        return (
+            [(minuto(primeiro.entrada.timestamp), minuto(ultimo.timestamp))],
+            [(minuto(a.timestamp), minuto(z.timestamp))],
+        )
+    trechos, pausas = [], []
+    for turno in do_dia:
+        if turno.entrada is None or turno.saida is None or turno.aberto:
+            raise LeiPendente("turno sem ambas as bordas confirmadas")
+        a, z = minuto(turno.entrada.timestamp), minuto(turno.saida.timestamp)
+        if z < a:
+            raise LeiPendente("bordas do turno invertidas")
+        trechos.append((a, z))
+        pausas.extend((minuto(i), minuto(f)) for i, f in turnos.intervalos_do_turno(turno))
+    return trechos, sorted(set(pausas))
+
+
+def pausas_pelas_batidas(reais, fixas, duracao):
+    # L-032 em app/docs/LEIS.md:80.
+    faltam = max(0, duracao - sum(z - a for a, z in reais))
+    usadas = set()
+    janelas = list(reais)
+    for a, z in fixas:
+        candidatas = [
+            par for par in reais
+            if abs(par[0] - a) <= 90 and abs(par[1] - z) <= 90
+        ]
+        if len(candidatas) > 1 or any(par in usadas for par in candidatas):
+            raise LeiPendente("casamento ambiguo de pausa batida com pausa fixa")
+        if candidatas:
+            par = candidatas[0]
+            usadas.add(par)
+            faltam += max(0, (z - a) - (par[1] - par[0]))
+        elif reais and len(fixas) == 1:
+            raise LeiPendente("pausa batida e janela fixa sem correspondencia")
+        else:
+            janelas.append((a, z))
+    return janelas, faltam
+
+
+def faixa_relogio(trechos, pausas, sem_posicao, prorrogacao):
+    # Minuto civil local em app/ponto/turnos.py:588 e prorrogacao em app/docs/LEIS.md:83.
+    pausa = {m for a, z in pausas for m in range(a, z)}
+    trabalho, noite = set(), set()
+    condicionais = defaultdict(dict)
+    for a, z in trechos:
+        parte = set(range(a, z)) - pausa
+        trabalho.update(parte)
+        noite.update(m for m in parte if m % MIN_DIA >= NOITE_INI or m % MIN_DIA < NOITE_FIM)
+        if not prorrogacao:
+            continue
+        for ordinal in range(a // MIN_DIA, z // MIN_DIA + 1):
+            virada = ordinal * MIN_DIA
+            cinco = virada + NOITE_FIM
+            madrugada = frozenset(parte.intersection(range(virada, cinco)))
+            cauda = parte.intersection(range(cinco, z))
+            if madrugada and cauda:
+                if len(madrugada) > sem_posicao:
+                    noite.update(cauda)
+                else:
+                    condicionais[cinco].setdefault(madrugada, set()).update(cauda)
+    if not 0 <= sem_posicao <= len(trabalho):
+        raise LeiPendente("duracao cadastrada excede o trecho disponivel ou e negativa")
+
+    # Em uma mesma madrugada, os trechos que passam das 05h compartilham
+    # o fim da janela. Cobrir a maior janela desativada cobre as menores.
+    # Preservar um minuto da menor janela ativa basta para todas as ativas.
+    opcoes = []
+    for por_madrugada in condicionais.values():
+        janelas = sorted(por_madrugada, key=len)
+        alternativas = [(janelas[-1], 0, set())]
+        cauda_ativa = set()
+        for i in range(len(janelas) - 1, -1, -1):
+            cauda_ativa.update(por_madrugada[janelas[i]])
+            removida = janelas[i - 1] if i else frozenset()
+            alternativas.append((removida, 1, cauda_ativa.copy()))
+        opcoes.append(alternativas)
+
+    # A duracao livre consome minutos disponiveis. Em cada cenario,
+    # o menor saldo maximiza o desconto noturno e o maior o minimiza.
+    minimo, maximo = len(trabalho), 0
+    for alternativas in product(*opcoes):
+        desconto_obrigatorio = set().union(*(p for p, _, _ in alternativas))
+        reservas = sum(r for _, r, _ in alternativas)
+        restantes = sem_posicao - len(desconto_obrigatorio)
+        if not 0 <= restantes <= len(trabalho) - len(desconto_obrigatorio) - reservas:
+            continue
+        noite_caso = noite.union(*(cauda for _, _, cauda in alternativas))
+        dentro = len(noite_caso - desconto_obrigatorio)
+        fora = len(trabalho) - len(desconto_obrigatorio) - dentro
+        minimo = min(minimo, dentro - min(restantes, dentro - reservas))
+        maximo = max(maximo, dentro - max(0, restantes - fora))
+    return minimo, maximo
+
+
+def faixa_legal(trechos, pausas, sem_posicao, regua, ciclo, cct_pendente):
+    inferior, superior = faixa_relogio(
+        trechos, pausas, sem_posicao, regua["prorrogacao_noturna_pos5h"]
+    )
+    if superior == 0:
+        return FAIXA_ZERO
+    if cct_pendente:
+        raise LeiPendente("regime ou aplicacao CCT sem resolucao")
+    if not ciclo:
+        raise LeiPendente("ciclo do turno sem cadastro para resolver hora reduzida")
+    fonte = regua["fonte"].upper()
+    if ciclo != "12x36" and ("SINEEPRES" in fonte or "SINDEPRESTEM" in fonte):
+        raise LeiPendente("hora de 60 min da clausula sem campo para este ciclo")
+    if ciclo == "12x36" and regua["hora_reduzida_afastada_12x36"]:
+        return Decimal(inferior), Decimal(superior)
+    return Decimal(inferior) * 8 / 7, Decimal(superior) * 8 / 7
+
+
+def faixa_mensal(faixas):
+    if any(faixa is None for faixa in faixas):
+        return None
+    inferior = sum((faixa[0] for faixa in faixas), ZERO)
+    superior = sum((faixa[1] for faixa in faixas), ZERO)
+    # Soma em minutos e aplica a unidade do TXT em app/folha/export.py:34.
+    return tuple(
+        Decimal(round(float(minutos / 60) * 100)) / 100
+        for minutos in (inferior, superior)
+    )
+
+
+def classificar(faixa, observado, precisao=None):
+    if faixa is None or observado is None:
+        return None
+    inferior, superior = faixa
+    abaixo, acima = observado - inferior, observado - superior
+    if precisao is not None:
+        abaixo, acima = abaixo.quantize(precisao), acima.quantize(precisao)
+    if abaixo < 0 or acima > 0:
+        return "fora"
+    return "faixa" if inferior < superior else "zero"
+
+
+def sondar_colab(colab, mensal, calcular_turnos, rubrica_ok, ref_gab):
+    eid, cid = colab.empresa_id, colab.pk
+    celulas = celulas_do_periodo([cid], INI, FIM)
+    linhas = {linha.data: linha for linha in DiaPago.objects.filter(
+        colaborador_id=cid, ano=ANO, mes=MES, versao="motor",
+        tipo=DiaPago.TIPO_DIA, data__range=(INI, FIM),
+    )}
+    por_dia = defaultdict(list)
+    a_disponivel = calcular_turnos is not None
+    if a_disponivel:
+        try:
+            for turno in calcular_turnos(colab, INI, FIM):
+                por_dia[turno.data_turno].append(turno)
+        except Exception as exc:
+            registrar(exc, "parear", eid, cid)
+            a_disponivel = False
+
+    dias = sorted({d for _, d in celulas} | linhas.keys() | por_dia.keys())
+    chaves = [(cid, d) for d in (dias or [FIM])]
+    vinculos = vinculos_dos_dias(chaves)
+    faixas_a, faixas_b = [], []
+    dias_a = Counter()
+    regime = (colab.empresa.regime_trabalhista or "").strip()
+
+    for chave in chaves:
+        dia = chave[1]
+        cel, ec = celulas.get(chave), vinculos[chave]
+        ciclo = (cel.dna or {}).get("tipo_ciclo") if cel is not None else None
+        if ciclo is None and ec is not None:
+            ciclo = ec.tipo_escala.tipo_ciclo
+        try:
+            regua = regua_para(colab, dia, tipo_ciclo=ciclo)
+            cct_dia = regime != "clt" and regua["regua_excedente"] != "legais"
+        except Exception as exc:
+            registrar(exc, "regua", eid, cid, dia)
+            regua = None
+        if not dias:
+            continue
+
+        a = FAIXA_ZERO if a_disponivel and not por_dia[dia] else None
+        b = FAIXA_ZERO if cel is not None and cel.trabalha is False else None
+        if regua is not None:
+            cadastro = None
+            if por_dia[dia] or (cel is not None and cel.trabalha is True):
+                try:
+                    cadastro = trechos_previstos(dia, cel, ec, celulas)
+                except Exception as exc:
+                    registrar(exc, "marcos", eid, cid, dia)
+
+            if a_disponivel and por_dia[dia] and cadastro is not None:
+                try:
+                    trechos, reais = batidas_do_dia(por_dia[dia])
+                    _, fixas, duracao = cadastro
+                    pausas, faltam = pausas_pelas_batidas(reais, fixas, duracao)
+                    a = faixa_legal(trechos, pausas, faltam, regua, ciclo, cct_dia)
+                except Exception as exc:
+                    registrar(exc, "batidas", eid, cid, dia)
+
+            if cel is not None and cel.trabalha is True and cadastro is not None:
+                try:
+                    bordas, fixas, duracao = cadastro
+                    b = faixa_legal([bordas], fixas, duracao, regua, ciclo, cct_dia)
+                except Exception as exc:
+                    registrar(exc, "escala", eid, cid, dia)
+
+        if cel is not None and cel.trabalha is None:
+            registrar(LeiPendente("celula com trabalha indeterminado"), "escala", eid, cid, dia)
+
+        faixas_a.append(a)
+        if cel is not None:
+            faixas_b.append(b)
+        rub = rubricas_do_dia(linhas.get(dia))
+        gravado = Decimal(str(rub["noturnas"])) * 60 if rub["lavrada"] else None
+        classe_a = classificar(a, gravado, PREC_DIA) if rubrica_ok else None
+        if classe_a is not None:
+            dias_a[classe_a] += 1
+        detalhar(
+            "DIA", eid, cid, dia=dia, faixa_a_min=a, gravado_min=gravado,
+            faixa_b_min=b, dif_a=classe_a, dif_b=None,
+        )
+
+    ref_a = faixa_mensal(faixas_a) if a_disponivel else None
+    ref_b = faixa_mensal(faixas_b) if celulas else None
+    classe_a = classificar(ref_a, mensal) if rubrica_ok else None
+    classe_b = classificar(ref_b, ref_gab) if rubrica_ok else None
+    detalhar(
+        "COLAB", eid, cid, faixa_a_ref=ref_a, ref_mensal=mensal,
+        faixa_b_ref=ref_b, ref_gab=ref_gab, dif_a=classe_a, dif_b=classe_b,
+    )
+    return classe_a, classe_b, dias_a
+
+
+def main():
+    resultados = {eid: Counter() for eid in EMPRESAS}
+    try:
+        calcular_turnos = geometria()
+    except Exception as exc:
+        registrar(exc, "geometria")
+        calcular_turnos = None
+    try:
+        gabarito = ler_gabarito()
+    except Exception as exc:
+        registrar(exc, "gabarito")
+        gabarito = None
+
+    universo_incompleto = 0
+    for eid, contagem in resultados.items():
+        try:
+            empresa = Empresa.objects.get(pk=eid)
+            ids, mensais = universo(empresa)
+            contagem["colabs"] = len(ids)
+            colabs = Colaborador.objects.select_related("empresa").in_bulk(ids)
+        except Exception as exc:
+            registrar(exc, "universo", eid)
+            universo_incompleto += 1
+            continue
+
+        rubrica_ok = janela_ok = False
+        try:
+            janela_ok
+
+[truncado em 20000 de 23797 caracteres]
 
 ## 07/12 10:27 · sessao d2e764a95922 · ORACULO-E6-43-DEFEITOS · leitura · origem=Code
 
@@ -1271,220 +1762,4 @@ Há dois pontos pendentes. O Comercial e o oráculo ainda geram HE na fixture po
 
 O commit ficou pendente pela vedação expressa do brief. O corpo com `LEI-AKITA` e `OBRA` está no [r.md](/home/ronald/wt-codex-par-pelo-turno-222914/app/r.md:40). [nao verificado]
 
-## 07/12 09:44 · sessao 6a723aceca60 · INVENTARIO-PELA-REGRA · leitura · origem=Code
-
-RESUMO: verde | proximo: injetar o TSV na VM e rodar a sonda pelo envelope | onde: bin/sonda_leitura.sh:235–241
-
-```python
-GABARITO_TSV = """__GABARITO__"""
-
-import csv
-import hashlib
-import io
-import re
-import unicodedata
-from collections import Counter, defaultdict
-from decimal import Decimal
-
-from colaboradores.models import Colaborador
-from folha.export import (
-    _feriado_no_mensal, _rubricas_map, datas_falta,
-    eventos_do_fechamento_da_competencia, montar_bloco_falta, montar_linha_10,
-    partes_da_linha,
-)
-from folha.pdf_export import _fmt
-from ponto.models import FechamentoMensal
-
-ANO, MES = 2026, 11
-COMP = f"{ANO:04d}{MES:02d}"
-EMPRESAS = {"ja": 2, "jsp": 3, "g3": 4}
-PRINCIPAIS = ("25", "150", "200", "243", "8069", "8792")
-AVULSAS = ("284", "251", "286")
-RUBRICAS = tuple(codigo.zfill(4) for codigo in PRINCIPAIS + AVULSAS)
-COLUNAS = ["empresa", "cod_colab", "nome_sha256", "cod_rubrica", "referencia"]
-TOLERANCIA = Decimal("0.01")
-ZERO = Decimal("0")
-LIMITE_BYTES = 200_000
-CORTE = "DETALHE CORTADO na sonda: "
-DONO_NAO_APLICAVEL = (
-    "DONO_NAO_APLICAVEL e6_oraculo.dono_da_divergencia recebe insumos "
-    "de dia-colab, e o gabarito fornece referencias mensais por rubrica"
-)
-
-
-def norm(s):
-    s = unicodedata.normalize('NFKD', s)
-    s = ''.join(c for c in s if not unicodedata.combining(c))
-    return ' '.join(s.upper().split())
-
-
-def ler_dominio():
-    por_hash = defaultdict(list)
-    colabs = Colaborador.objects.order_by().values_list("pk", "nome", "empresa_id")
-    for cid, nome, empresa_id in colabs.iterator():
-        chave = hashlib.sha256(norm(nome).encode("utf-8")).hexdigest()
-        por_hash[chave].append((cid, empresa_id))
-
-    texto = GABARITO_TSV.strip("\r\n").removeprefix("\ufeff")
-    leitor = csv.reader(io.StringIO(texto), delimiter="\t", strict=True)
-    if next(leitor, None) != COLUNAS:
-        raise ValueError("Cabecalho do TSV invalido ou gabarito ainda nao injetado")
-
-    valores = defaultdict(Decimal)
-    sem_par = Counter()
-    ambiguos = 0
-    pares_ambiguos = set()
-    for linha in leitor:
-        if len(linha) != len(COLUNAS):
-            raise ValueError(f"Numero de colunas invalido na linha {leitor.line_num}")
-        empresa, _, chave, codigo, referencia = (campo.strip() for campo in linha)
-        if empresa not in EMPRESAS or not re.fullmatch(r"[0-9a-f]{64}", chave):
-            raise ValueError(f"Empresa ou hash invalido na linha {leitor.line_num}")
-        if not re.fullmatch(r"[0-9]{1,4}", codigo):
-            raise ValueError(f"Rubrica invalida na linha {leitor.line_num}")
-        codigo = codigo.zfill(4)
-        if codigo not in RUBRICAS:
-            continue
-        if not re.fullmatch(r"[+-]?[0-9]+(?:,[0-9]+)?", referencia):
-            raise ValueError(f"Referencia invalida na linha {leitor.line_num}")
-
-        candidatos = por_hash.get(chave, ())
-        if len(candidatos) > 1:
-            ambiguos += 1
-            pares_ambiguos.update((cid, codigo) for cid, _ in candidatos)
-        elif not candidatos or candidatos[0][1] != EMPRESAS[empresa]:
-            sem_par[empresa] += 1
-        else:
-            cid = candidatos[0][0]
-            valores[cid, codigo] += Decimal(referencia.replace(",", "."))
-    return valores, sem_par, ambiguos, pares_ambiguos
-
-
-def ler_hasner(pares_ambiguos):
-    valores = defaultdict(Decimal)
-    unidades = {r.zfill(4): "dias" if r == "8792" else "horas" for r in PRINCIPAIS}
-    config = {}
-    mensais = FechamentoMensal.objects.filter(
-        ano=ANO, mes=MES, colaborador__empresa_id__in=EMPRESAS.values(),
-    ).select_related("colaborador__empresa").order_by()
-
-    for fech in mensais.iterator():
-        colab = fech.colaborador
-        empresa = colab.empresa
-        if empresa.pk not in config:
-            config[empresa.pk] = (
-                _rubricas_map(empresa), _feriado_no_mensal(MES, ANO, empresa.pk),
-            )
-        mapa, feriado_no_mensal = config[empresa.pk]
-        linhas = []
-        for evento, valor in eventos_do_fechamento_da_competencia(
-            fech, feriado_no_mensal=feriado_no_mensal,
-        ):
-            rubrica = mapa.get(evento)
-            if valor and rubrica and rubrica.codigo_fopag.zfill(4) in RUBRICAS:
-                linhas.append((
-                    montar_linha_10("0", COMP, rubrica.codigo_fopag, rubrica.tipo, valor, "0"),
-                    rubrica.tipo,
-                ))
-
-        falta = mapa.get("falta_diurna")
-        if falta and falta.codigo_fopag.zfill(4) in RUBRICAS:
-            bloco = montar_bloco_falta(
-                "0", COMP, datas_falta(colab, empresa, MES, ANO), "0",
-                falta.codigo_fopag, falta.tipo,
-            )
-            if bloco:
-                linhas.append((bloco[0], falta.tipo))
-
-        for linha, tipo in linhas:
-            registro = partes_da_linha(linha)
-            if registro is None or registro["reg"] != "10":
-                raise ValueError(f"Registro 10 invalido para colab_id={colab.pk}")
-            codigo = registro["rubrica"]
-            if tipo not in ("horas", "dias") or unidades.setdefault(codigo, tipo) != tipo:
-                raise ValueError(f"Unidade incompativel na rubrica {int(codigo)}")
-            par = (colab.pk, codigo)
-            if par not in pares_ambiguos:
-                numero = _fmt(registro["valor"], tipo).split()[0]
-                valores[par] += Decimal(numero.replace(",", "."))
-    return valores
-
-
-def comparar(dominio, hasner):
-    agregados, detalhes = [], []
-    chaves = dominio.keys() | hasner.keys()
-    for codigo in RUBRICAS:
-        rubrica = int(codigo)
-        contagem = Counter()
-        soma_dom = soma_has = ZERO
-        for cid in sorted(cid for cid, rub in chaves if rub == codigo):
-            par = (cid, codigo)
-            dom, has = dominio.get(par, ZERO), hasner.get(par, ZERO)
-            soma_dom += dom
-            soma_has += has
-            if par not in hasner:
-                tipo = "so_dominio"
-            elif par not in dominio:
-                tipo = "so_hasner"
-            else:
-                tipo = "iguais" if abs(dom - has) <= TOLERANCIA else "dif"
-            contagem[tipo] += 1
-            if tipo != "iguais":
-                detalhes.append(
-                    f"DIV rubrica={rubrica} colab_id={cid} dom={dom:f} has={has:f} tipo={tipo}"
-                )
-        agregados.append(
-            f"AGREGADO rubrica={rubrica} iguais={contagem['iguais']} dif={contagem['dif']} "
-            f"so_dominio={contagem['so_dominio']} so_hasner={contagem['so_hasner']} "
-            f"soma_dom={soma_dom:f} soma_has={soma_has:f}"
-        )
-    return agregados, detalhes
-
-
-def emitir(cabecalho, detalhes):
-    def tamanho(linha):
-        return len(linha.encode("utf-8")) + 1
-
-    usados = sum(map(tamanho, cabecalho))
-    print(*cabecalho, sep="\n")
-    if usados + sum(map(tamanho, detalhes)) <= LIMITE_BYTES:
-        for linha in detalhes:
-            print(linha)
-        return
-
-    reserva = tamanho(f"{CORTE}{len(detalhes)} linhas")
-    for i, linha in enumerate(detalhes):
-        usados += tamanho(linha)
-        if usados + reserva > LIMITE_BYTES:
-            print(f"{CORTE}{len(detalhes) - i} linhas")
-            break
-        print(linha)
-
-
-def main():
-    dominio, sem_par, ambiguos, pares_ambiguos = ler_dominio()
-    hasner = ler_hasner(pares_ambiguos)
-    agregados, detalhes = comparar(dominio, hasner)
-    cabecalho = agregados + [f"SEM_PAR empresa={e} n={sem_par[e]}" for e in EMPRESAS]
-    cabecalho.extend([f"AMBIGUO n={ambiguos}", "FIM", DONO_NAO_APLICAVEL])
-    emitir(cabecalho, detalhes)
-
-
-main()
-```
-
-- O hash usa `Colaborador.nome` e a normalização fornecida. A sonda procura o hash no cadastro inteiro e, quando encontra um único colaborador, confere a empresa da linha. O mapeamento usado é `ja=2`, `jsp=3`, `g3=4`. `SEM_PAR` e `AMBIGUO` contam linhas do TSV. Pares Hasner ligados a um hash ambíguo ficam fora da comparação daquela rubrica para evitar um `so_hasner` indevido. `app/colaboradores/models.py:319–321`, `CLAUDE.md:118–122`, `app/docs/RELATORIOS-PLANO.md:27`, `app/docs/E0-FOLHA.md:14–18`.
-- Para **25, 150, 200, 243 e 8069**, `eventos_do_fechamento_da_competencia` lê o `FechamentoMensal` de 11/2026 e devolve valores **em horas** por evento. `_rubricas_map` resolve evento para código e unidade, com precedência do cadastro da empresa. A sonda usa todos os mensais gravados das três empresas como universo Hasner. Os filtros de entrada e de status do emissor respondem a quem sairia no TXT. `app/ponto/models.py:408–431`, `app/ponto/models.py:484–490`, `app/folha/export.py:388–397`, `app/folha/export.py:419–466`, `app/folha/export.py:819–843`, `app/folha/export.py:1100–1107`.
-- Para **8792**, o valor **em dias** vem de `datas_falta` e `montar_bloco_falta`. O export consulta as faltas aprovadas na janela da empresa e usa `len(datas)` no registro 10. Para ambas as unidades, a sonda usa a montagem real, lê o valor bruto com `partes_da_linha` e chama `_fmt` para obter a referência em horas decimais ou dias inteiros. Os zeros passados à montagem preenchem apenas os campos de identificação dessas linhas em memória. Eventos com o mesmo código são somados por `colab_id` e rubrica. `app/folha/export.py:34–45`, `app/folha/export.py:165–185`, `app/folha/export.py:215–252`, `app/folha/export.py:836–848`, `app/folha/pdf_export.py:34–40`.
-- **284, 251 e 286** ocupam os três `AGREGADO` finais e aparecem por `colab_id` quando divergem. O aviso `DONO_NAO_APLICAVEL` sai uma vez após `FIM`. O juiz L-099 recebe insumos de **dia-colab**, e a assinatura não atribui dono a uma diferença mensal por rubrica. A atribuição fica para a leitura seguinte. O contraste mede impacto, conforme L-110. `app/ponto/management/commands/e6_oraculo.py:53–55`, `app/ponto/management/commands/e6_oraculo.py:182–195`, `app/docs/LEIS.md:122`, `app/docs/LEIS.md:138`, `CLAUDE.md:39–52`.
-- O ensaio em memória passou com dados fictícios e as funções reais de montagem, leitura e conversão. Cobriu colisão de hash, soma de eventos, tolerância de `0,01` e corte em 200.000 bytes. O envelope da cópia executa `tenant_command shell --schema=juliani` com a role `leitor` e mantém sua própria trilha administrativa. Execução na VM, conteúdo do TSV real e resultados de produção: [nao verificado]. `bin/sonda_leitura.sh:115–143`, `bin/sonda_leitura.sh:235–250`.
-
-## 07/12 09:40 · sessao 24e5468af6ac · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-C7 entregue com [relatório r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:1). A expansão do K6 por dia datado ficou fora da leitura do modal e do POST que valida a pergunta viva sem reabrir a disputa. A exceção vale só para o PK selecionado no fio. [Seleção do K6](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/chamados/services/materializacao.py:890) · [Leitura do modal](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/chamados/services/fio.py:362) · [POST](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/chamados/services/fio.py:881)
-
-**96 testes sem banco passaram.** Os dois novos falharam na base `ce1cbeeb9` pelo veto do K6, que ocultou Validar e recusou o POST. Ambos passaram com a cura e voltaram a falhar com o mutante que remove a condição por PK e reaplica o K6 a toda pergunta datada. [Resultados e mutante](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:11)
-
-Os dois testes ORM de referência ficaram intactos. A execução local parou no import de `django.contrib`, antes das asserções. O RED e o verde ORM seguem **[nao verificado]**, com os módulos para o Code no relatório. [Testes ORM](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/chamados/tests/test_fio_le_o_juiz.py:17) · [Módulos para o Code](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:24) [nao verificado]
-
-_11159 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11161 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
