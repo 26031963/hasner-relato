@@ -1,3 +1,5 @@
+PAREI: censo-AVAL-CONFERIDO-NO-CENSO-0712-1345 | espera Codex
+
 PAREI: ! motor-PAR-C9-comercial-fora-dos-5-sitios | espera Ronald -- RESPONDIDA por PAR-C9-COMERCIAL-0712-1305 (13:05), substituido por PAR-C9-COMERCIAL-0712-1330 -- PAR c7 bloqueia 1: o vao C9 so zera HE se a exclusao chegar a MotorComercial.calcular_mes (motor_calculo_v2.py:3636-3637 soma, :3650-3656 lista da dobra/excedente, :3576/:3590 HE por par) e ao calculador (alimentacao.py:600-605); o aval PISTA-E-PAR-C9-0712-0945 so libera :557 :706 :2925 :3260 :3285 (base 2e3ccd605). Sem isso: comercial comum paga HE50 120 + HE100 240, feriado HE100 780, calculador HE50 120 + HE100 345 no vao C9 (devido 0, minutos a Gestao). Pedido: ! para MotorComercial.calcular_mes :3576 :3590 :3636-3656 so com o predicado C9 da lei (b) TRES-DECISOES item 2. Reversao: nada aplicado; REDs so na wt 66088a6cf. Segue: FOLHA, ORACULO, ATELA, DIA, INTERVALO
 PAREI: b3-FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO | espera Ronald -- RESPONDIDA por DESENHO-FOLHA-E-DIA-0712-1205 (B3 segue so no merge: opus final novo na arvore nova)
 PAREI: censo-CADEIA-DO-CONTRATO-20 | espera Codex -- RESPONDIDA por PRE-APROVADO (b) (11:3x; brief da sessao em p4_c3/p4_c4, ambos rc 0)
@@ -1077,6 +1079,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 13:43 colhido ORACULO-E6-43-DEFEITOS construtor_c12/r.rc (13:38 rc=0): RESUMO bloqueia 1 -- segunda pausa fixa muda o espelho (main 570/30 x c11 510/90). DECIDIDO PELA LEI LEI-AKITA 9 (escopo literal; aval R1 nao move valor) + mao unica: construtor_c13 restaura o leitor do main em espelho.py/bordas_realizado.py e cura os 4 do verif_c5; linha lei: no topo | contestavel
 - 13:43 colhido PAR-PELO-TURNO construtor_c9/r.rc (13:37 rc=0): RESUMO bloqueia 1 (commit e da sessao); medido 27 verdes, 10 mutantes, 9 falhas classe 19 = c7. NAO commitada: fora do escopo literal do aval PAR-C9-COMERCIAL-0712-1330 -- banco de horas tocado (_ajuste_banco_por_dia, PROIBIDO), hunks motor :3682/:3714/:3755, alimentacao.py :42/:127/:176/:619/:645/:672, regras.py :690/:872/:882. LEI-AKITA 9 -> construtor_c10 restrito aos sitios literais; se a lei (b) nao fechar sem o banco, PARA com numeros (vira !). diff c9 em construtor_c9/c9_nao_commitada.patch
 - 13:45 aval AVAL-CONFERIDO-NO-CENSO-0712-1345 recebido (PROMPTS.md, BACKLOG OBRAS). DESPACHO AVAL-CONFERIDO-NO-CENSO-0712-1345: bin/disjuntor.py + selos (petrea) -> opus construtor em wt | verificacao -> Codex verificador + opus final
+- 13:46 DESPACHO AVAL-CONFERIDO-NO-CENSO-0712-1345: censo -> Codex (logs/AVAL-CONFERIDO-NO-CENSO-0712-1345/censo_c1/, brief_c1.md) | construtor -> opus depois do brief (o Agent foi negado 13:44 pelo DISJUNTOR CENSO: sem brief)
+- 13:48 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO verif_c6/r.rc (13:47 rc=0): REPROVA bloqueia 5 (carimbos da guardada via _ec_invalida_previsto fechamento.py:1953; vetos fora do juiz janelas.py:87 e dry E4B foto_e4b.py:168; DIFF de frota antes do pouso; Pauta pago != TXT vigente fechamento.py:1159; idempotencia fechamento.py:617) -> construtor_c7 (4 curas com RED; DIFF de frota fica com a sessao na sombra antes do pouso)
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -6025,6 +6029,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**07/12 13:44:24 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:a8417cd624 (50 car., na trilha privada)
 
 **07/12 13:05:14 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:97328f536c (364 car., na trilha privada)
 
