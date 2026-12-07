@@ -813,6 +813,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 23:17 colhido opus final NOVO CURA-DE-FASE-NO-OP-APOS-FALHA: APROVA arvore=26cf8f3798215ca8b230d14d02268d7a4c4d3240 (logs/CURA-DE-FASE-NO-OP-APOS-FALHA/final/laudo_noite.md); decisao tecnica (PARADA 5): CURA pousa ja na arvore aprovada (main inalterado fora de app/docs desde 2a45aa7d0), EXPIRACAO fica para a arvore combinada bd8582929 com solta nova; pouso por logs/CURA-DE-FASE-NO-OP-APOS-FALHA/pouso_noite/lanca.sh
 - 23:17 AGENTE NEGADO PIRAMIDE-DOS-JUIZES: sonnet leitura c17 recusado (DISJUNTOR MODELO: general-purpose so construtor); c17 Codex rc 75 LIMITE fica na fila do Codex, relanca quando a vaga abrir
 - 23:18 colhido opus final NOVO EXPIRACAO-DA-ABERTA-COPIA-ANTIGA: APROVA arvore=879492637976564342cdf200094a15dbd6f687c8 (logs/EXPIRACAO-DA-ABERTA-COPIA-ANTIGA/final/laudo_noite.md); ressalvas a-e dos laudos c11/c12 seguem abertas; pousa depois da CURA so com solta para bd8582929 + inteira_comb + APROVA sobre bd8582929
+- 23:18 colhido CURA-DE-FASE-NO-OP-APOS-FALHA pouso_noite/r.rc (23:17 rc=0): POUSADA merge e8b7816b9, arvore fora de app/docs = 26cf8f379 (aprovada no laudo_noite; fora.txt vazio), deploy ok 23:17:56 (BUG 128 verde, importerror_500=0, tres cascas); VERMELHO-DE-BASE item 1: o vermelho era a Fatia2 (remerge_2235), prova no main logs/VERMELHO-DE-BASE-0612-2210/inteira_main; aval SOLTA-NOITE item 1 CUMPRIDO
+- 23:18 PIRAMIDE-DOS-JUIZES leitura_c17 relancada no Codex (rc 75 das 23:09 superado; sonnet negado pelo disjuntor)
+- 23:23 colhido BECO-FIO-FECHADO-CELULA-ABERTA inteira_r2305/r.rc (23:19 rc=1): Ran 19754, FAILED (failures=1), unica falha Fatia2RegistroTest = VERMELHO-DE-BASE item 1 (prova no main logs/VERMELHO-DE-BASE-0612-2210/inteira_main). O main andou (CURA pousada e8b7816b9): remerge da f150ec7fd sobre 558b0e9b5 em /home/ronald/wt-merge-beco-2323 = b82c05360 arvore=cf7672ce881e (22 arquivos, 0 em comum com a CURA); a arvore 6426891d93f7 fica superada. Nova inteira em logs/BECO-FIO-FECHADO-CELULA-ABERTA/inteira_r2323 (pista3) e opus final COMPLETO NOVO sobre cf7672ce (verificador opus, em paralelo); dinheiro_r2305 segue na sombra.
+- 23:23 colhido PIRAMIDE-DOS-JUIZES P0/leitura_c17/r.rc (23:19 rc=75): Codex no LIMITE de novo e sonnet negado pelo DISJUNTOR MODELO; OBRA PARADA ate o LIMITE passar, relanca a c17 na proxima acordada com vaga.
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -5761,6 +5765,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**06/12 23:20:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2b52f485be (434 car., na trilha privada)
 
 **06/12 23:14:28 disjuntor (NEGOU MODELO)** -- agente principal -- Agent general-purpose -- alvo sha1:53e7076753 (44 car., na trilha privada)
 
