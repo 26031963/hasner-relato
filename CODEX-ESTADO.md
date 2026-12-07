@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 13:00** · publicado em **07/12/2026 13:01** (UTC-3)
+> Ultima resposta processada: **07/12/2026 13:09** · publicado em **07/12/2026 13:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 13:09 · sessao c373bfe6209c · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: construtor_c6 atualizar ASSERTS_MAIN de 72 para 77 | onde: app/chamados/tests/test_e4c_f5_duble_conforme.py:34
+
+### 1. O selo e a origem do 72
+
+O selo compara o dublê com o modelo real pelo conjunto e pela ordem dos campos de `LeituraComposta`, pela assinatura de `DecisaoPergunta.composta` e pelo valor de sete atos. Os mutantes exercitam campo ausente, assinatura alterada e valor de ato divergente. A outra metade do selo compara, por módulo migrado, a contagem estática de `assert` e chamadas `self.assert*`. A igualdade detecta acréscimos e perdas na contagem. O próprio selo testa a perda de um assert. `app/chamados/tests/test_e4c_f5_duble_conforme.py:40`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:51`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:66`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:88`
+
+O **72 é um literal** em `ASSERTS_MAIN`. O comentário identifica `eb1e49c1e` como a referência histórica do censo. Em execução, o teste lê os arquivos da cópia e compara com a tabela fixa. O RELATO registra o 72 para esse módulo na RAZAO-DA-SOBRA c36. A contagem direta no commit histórico ficou [nao verificado]. `app/chamados/tests/test_e4c_f5_duble_conforme.py:14`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:34`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:88`, `app/docs/RELATO.md:331`
+
+A cura é **atualizar `ASSERTS_MAIN` para 77, documentar o `+5` e manter os asserts no teste da cerca E4B**. O contador do próprio selo mediu `77`, dos quais cinco pertencem ao novo caso da Pauta DP. O mesmo censo deu `72` ao omitir esse caso em memória. Os demais módulos bateram. A origem do vermelho é a entrada desatualizada da tabela. O selo cita o `MAIN` histórico, sem citar uma lei nominal. O precedente documentado para esse mesmo selo aplica a **LEI-AKITA 6**, que manda corrigir o defeito provado no caminho, e atualiza o literal com o aumento motivado. `app/chamados/tests/test_e4b_c4v7_memoria.py:515`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:14`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:34`, `CLAUDE.md:24`, `app/docs/RELATO.md:6834`, `app/docs/RELATO.md:7356`
+
+### 2. Novembro exportado, fora da guarda
+
+A troca para `resolvido` é coerente. O caso simula **col7, empresa 2, 11/2026 entregue e sem guarda**. O `True` alimenta o mock de `competencia_entregue`. A guarda do fixture fica vazia nesse caso, e a tabela real da cópia contém apenas `(9, 2026)`. O `UPDATE` do teste é simulado. `app/chamados/tests/test_e4b_c4v7_memoria.py:192`, `app/chamados/tests/test_e4b_c4v7_memoria.py:205`, `app/chamados/tests/test_e4b_c4v7_memoria.py:248`, `app/chamados/tests/test_e4b_classe_e_memoria.py:283`, `app/chamados/tests/test_e4b_classe_e_memoria.py:615`, `app/chamados/tests/test_e4b_classe_e_memoria.py:643`, `app/ponto/services/fechamento.py:39`
+
+A L-113 permite o recálculo da exportada fora da guarda. A cerca E4B consome o efeito no ato, e `lavrar_efeito_mensal_no_ato` valida colaborador e competência antes de chamar o escritor com `motivo_exportada='efeito mensal E4B'` e devolver eventual veto. Se os valores mudarem, o escritor publica a Pauta DP com antes e depois. Na exportada **guardada**, o escritor genérico barra a gravação antes de chegar ao mensal ou ao `DiaPago`. O motivo alimenta a trilha. A `REGEN-EM-EXPORTADA` é uma porta separada de retificação e o efeito E4B chama diretamente o escritor genérico. `app/docs/LEIS.md:125`, `app/docs/LEIS.md:155`, `app/docs/LEIS.md:156`, `app/chamados/services/foto_e4b.py:77`, `app/ponto/services/fechamento.py:2294`, `app/ponto/services/fechamento.py:735`, `app/ponto/services/fechamento.py:613`, `app/ponto/services/fechamento.py:1521`, `app/ponto/services/fechamento.py:828`, `app/ponto/portas/regen_exportada.py:2`
+
+### 3. Tarefa para o construtor_c6
+
+1. Alterar só a entrada de `test_e4b_c4v7_memoria` para `77`, com comentário sobre os cinco asserts da Pauta DP. Preservar o contador e os mutantes do selo. Em memória, reproduzi `77 != 72`, passei o censo com `77` e confirmei que retirar o assert que exclui `col70` dá `76 != 77`. `app/chamados/tests/test_e4c_f5_duble_conforme.py:34`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:88`, `app/chamados/tests/test_e4b_c4v7_memoria.py:522`
+2. Rodar o selo e a inteira da c6 com os controles existentes. Novembro entregue resolve com motivo e escopo corretos. Outro colaborador, outra competência e falha do escritor exercitam a recusa. A foto inclui as pautas do col7, exclui a do col70 e recusa o contador fora da competência. Setembro entregue veta o `apply`, inclusive na revalidação, e o controle ORM exige foto integral idêntica de `FechamentoMensal` e `DiaPago`. `app/chamados/tests/test_e4b_c4v7_memoria.py:223`, `app/chamados/tests/test_e4b_c4v7_memoria.py:515`, `app/chamados/tests/test_e4b_c4v7_memoria.py:137`, `app/chamados/tests/test_e4b_c4v7_memoria.py:369`, `app/ponto/tests/test_folha_online_defasagem.py:114`, `app/ponto/tests/test_folha_online_defasagem.py:395`
+
+Rodei **38 testes sem banco** na cópia, todos verdes. A inteira da c6, o impacto em produção e a reprodução independente de `Fatia2RegistroTest` na base ficam [nao verificado]. `app/chamados/tests/test_e4b_c4v7_memoria.py:57`, `app/ponto/tests/test_folha_online_defasagem_c3_sem_banco.py:11`, `app/ponto/tests/test_folha_online_defasagem_c5_sem_banco.py:24`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254`
+
+## 07/12 13:08 · sessao 069e77d1a931 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
+
+Corrigi a origem da geometria do E6. A apuração entrega as bordas que `periodos_do_dia` julgou no mesmo lote e corte. O E6 soma **502 min** uma vez e conserva as três marcas na evidência. Com `hf=17:00`, o caso continua em **262 min**. [turnos.py](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/ponto/turnos.py:1926) · [test_e6_quatro_regras_do_oraculo.py](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:91)
+
+**RED-CERTO.** Os dois testes novos falharam na base com 240 contra 480 min. O mutante que bloqueia a publicação na guarda do miolo reproduziu as duas falhas. O mutante que mantém os fragmentos na soma elevou o caso original a 764 min. [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:7) [nao verificado]
+
+Passaram **15 testes comportamentais isolados**, incluindo os controles solicitados, e **61 testes estruturais**. A suíte nativa e a inteira ficam [nao verificado] por falta de Django no ambiente. O commit ficou pendente porque os metadados Git estão em somente leitura. O corpo LEI-AKITA está no relatório. [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:17) [nao verificado]
 
 ## 07/12 13:00 · sessao 2086e668c249 · ORACULO-E6-43-DEFEITOS · leitura · origem=Code
 
@@ -588,73 +621,4 @@ RESUMO: achado 43 | proximo: sessao aplica A/B | onde: A=29 B=14 C=2 D=42 E=0
 | O326 | D | Campo próprio de nascimento e migração seguem registrados como pendentes. `app/docs/BACKLOG.md:1845`, `app/docs/GRADE-MESTRA.md:426` |
 | O327 | D | A competência 10 segue com a trava de ancoramento registrada. A baixa de novembro cobre a fatia O327-C11-93. `app/docs/BACKLOG.md:1846`, `app/docs/BACKLOG.md:1847` |
 
-## 07/12 12:02 · sessao 7b586e26dd88 · - · - · origem=Ronald (tmux)
-
-O240–O269 somam A=9, B=11, C=2, D=8, E=0.
-
-| ID | Classe | Prova |
-|---|---|---|
-| O240 | D | Correção do veredito da suíte registrada na fila de instrumento. `app/docs/BACKLOG.md:1375` |
-| O241 | D | Leitura dos commits das duas raias ainda pendente no registro. `app/docs/BACKLOG.md:1376` |
-| O242 | D | Correção do selo registrada na fila de instrumento. `app/docs/BACKLOG.md:1377` |
-| O243 | C | ESMERIL, na raia `PAREI` da ordem vigente, com gatilho 20/20. `app/docs/BACKLOG.md:9`, `app/docs/BACKLOG.md:1657` |
-| O244 | D | Documentos das famílias registrados para o gatilho 20/20. `app/docs/BACKLOG.md:1659` |
-| O245 | D | Cobertura é a camada entregue. Leis, obras e camadas visuais seguem no gatilho 20/20. `app/docs/BACKLOG.md:926`, `app/docs/BACKLOG.md:1660` |
-| O246 | D | Backfill de folga registrado, ainda por construir. `app/docs/BACKLOG.md:1661` |
-| O247 | A | `fb3f6ad98`, filtro comum com janela opcional e guarda da leitura crua. `app/ponto/turnos.py:2997`, `bin/esmeril_batida_censo.py:281`, `app/docs/BACKLOG.md:1662` |
-| O248 | B | O258 CHAMADO-X-JUIZ-EM-PARALELO absorve o juiz do dia encerrado. `app/docs/BACKLOG.md:1663`, `app/docs/BACKLOG.md:1671` |
-| O249 | B | O258 CHAMADO-X-JUIZ-EM-PARALELO absorve o juiz do par completo. `app/docs/BACKLOG.md:1664`, `app/docs/BACKLOG.md:1671` |
-| O250 | A | `30d48a4d9`, medidor de raias lido pelo gerador de estado. `bin/raias_estado.py:89`, `bin/gerar_estado.py:216`, `app/docs/RELATO-ARQUIVO.md:39292` |
-| O251 | D | Prévia e campo de cadastro na fila de UI histórica, atrás da O207. `app/docs/BACKLOG.md:1666` |
-| O252 | B | O141 recebe o crivo do botão, O48 passo 5 recebe a migração do crivo 375, e FLUXO 2 M1 dá a baixa CONFORME. `app/docs/BACKLOG.md:1578`, `app/docs/BACKLOG.md:477`, `app/docs/RELATO-ARQUIVO.md:50935` |
-| O253 | B | O256 UI-RETRATO-TRIAGEM absorve a parte feita da E1. `app/docs/BACKLOG.md:1250`, `app/docs/BACKLOG.md:1668` |
-| O254 | A | `27c1b4f6a` e `850d4eecb`, leitor do contrato e retenção que consulta `periodos_do_dia`. `app/ponto/tests/test_contract_juiz_batida.py:159`, `app/folha/export.py:1272`, `app/docs/RELATO-ARQUIVO.md:1010`, `app/docs/BACKLOG.md:1669` |
-| O255 | A | `4242f1ddc`, `_proximo_da_fila` lê o marcador. `bin/hook_stop_fila1.py:368`, `app/docs/BACKLOG.md:1249` |
-| O256 | C | UI, depois da espinha, com aval de registro em 05/12. `app/docs/RELATO.md:239`, `app/docs/PROMPTS.md:3547` |
-| O257 | B | CONTRATOS-RESTANTES-E1-E2-FOLHA-K6 recebe a autoridade e a migração dos leitores de `gerar_celulas`. `app/docs/BACKLOG.md:1690`, `app/docs/CORTES.md:427` |
-| O258 | B | CADEIA-DO-CONTRATO-20 é a dona nomeada da célula `chamado × um juiz por pergunta`. O censo dos crons segue em VARREDURA-VIRA-EVENTO-24-CRONS e o item 2 em PAR-RELAMPAGO-PELO-TURNO. `app/docs/RELATO.md:1021`, `app/docs/BACKLOG.md:1689`, `app/docs/BACKLOG.md:1870` |
-| O259 | A | `649a9e7b5`, autoridade do par declarada e lista de pendentes vazia. `app/core/juizes.py:1221`, `app/core/juizes.py:1301`, `app/docs/RELATO-ARQUIVO.md:42964` |
-| O260 | A | `c2ab8cf58`, retorno em par quando `com_dias=True`. `app/folha/export.py:1332`, `app/folha/export.py:1334`, `app/docs/RELATO-ARQUIVO.md:43083` |
-| O261 | A | `bc37d1c60`, alarme passivo no elo do vigia. `app/config/crons.py:1774`, `app/chamados/management/commands/vigiar_fio_morto.py:215`, `app/docs/BACKLOG.md:1677` |
-| O262 | A | `3bf5337ec`, contrato da família escala declara a exceção. `app/core/contratos_estruturais.py:451`, `app/docs/BACKLOG.md:1730` |
-| O263 | A | `5d157d1f4`, desconto do intervalo no cálculo noturno comum e leitores comercial e partido. `app/ponto/motor_calculo_v2.py:1105`, `app/ponto/motor_calculo_v2.py:3208`, `app/ponto/motor_calculo_v2.py:3555`, `app/docs/BACKLOG.md:1731` |
-| O264 | B | O277 SDF-FERIADO-SEM-DOBRA assume a correção do intermitente após o corte do DP. `app/docs/BACKLOG.md:1746`, `app/docs/RELATO-ARQUIVO.md:737` |
-| O265 | B | O48 FECHAMENTO-ONLINE passo 6 recebe o desenho da foto. `app/docs/PROMPTS.md:1214`, `app/docs/BACKLOG.md:1497` |
-| O266 | B | CONTRATOS-RESTANTES-E1-E2-FOLHA-K6 recebe os dois juízes de vínculo, detalhados em CASA-ESCALA-E5 e E4. `app/docs/BACKLOG.md:1690`, `app/docs/CORTES.md:435`, `app/docs/CORTES.md:438` |
-| O267 | B | O256 UI-RETRATO-TRIAGEM E2 recebe a coluna e sua fonte. `app/docs/BACKLOG.md:1250`, `app/docs/PROMPTS.md:1217` |
-| O268 | B | O258 CHAMADO-X-JUIZ-EM-PARALELO item 3 recebe os três juízes. `app/docs/RELATO-ARQUIVO.md:919`, `app/docs/PROMPTS.md:1216` |
-| O269 | D | Relavratura da competência exportada depende de autorização própria. `app/docs/BACKLOG.md:1738`, `app/docs/RELATO.md:5209` |
-
-## 07/12 12:02 · sessao 73a3036fff39 · - · - · origem=Ronald (tmux)
-
-O146–O170: A=6 B=7 C=0 D=10 E=2. A ordem vigente está em `app/docs/BACKLOG.md:8`, `:9` e `:1991`.
-
-| ID | Classe | Prova |
-|---|---|---|
-| O146 | A | `cfd4ff830` e `ce212bb80`, pouso registrado em `app/docs/RELATO-ARQUIVO.md:54183`. Cadastro em `app/escala/models.py:78` e `:83`, motor em `app/ponto/motor_calculo_v2.py:1830`. |
-| O147 | D | Encaixe parado na competência exportada, medição pendente em `app/docs/BACKLOG.md:1584`. |
-| O148 | D | `90bc68d6f` cobre a foto contínua, com cron em `app/config/crons.py:425`. O restante consta como não começado em `app/docs/BACKLOG.md:1585`. |
-| O149 | D | Lista administrativa ainda não iniciada em `app/docs/BACKLOG.md:1586`. |
-| O150 | E | `app/docs/BACKLOG.md:1587` registra o furo sem identificar o caso. Reprodução e dona atual [nao verificado]. |
-| O151 | D | Encaixe para julgar os chamados, registrado como não começado em `app/docs/BACKLOG.md:1588`. |
-| O152 | B | **O148** é a dona da obra conjunta de UI do calendário, com a busca da O152, explicitada em `app/docs/BACKLOG.md:1585` e `:1589`. |
-| O153 | D | Encaixe para o selo de autorização, registrado como não começado em `app/docs/BACKLOG.md:1596`. |
-| O154 | A | `a62593f78`, pouso conjunto registrado em `app/docs/RELATO-ARQUIVO.md:28970` e `:28980`. Busca pelo rótulo canônico em `app/escala/views.py:231`. |
-| O155 | B | **ESMERIL-SEM-DIAS-PREVISTOS** incorpora explicitamente o selo da O155 em `app/docs/BACKLOG.md:2261`. |
-| O156 | D | A entrega conjunta da O27 e O33 é a própria O156 e está registrada como não começada em `app/docs/BACKLOG.md:1592`. |
-| O157 | D | `app/docs/BACKLOG.md:1593` registra a mudança pendente. O leitor ainda filtra apenas `falta` em `app/ferias/models.py:144` e `:148`. |
-| O158 | A | `4d8e37f86`, fechamento em `app/docs/BACKLOG.md:1594`. Selo consulta a autoridade em `bin/tests/test_hook_nao_cobra_congelado.sh:119` e exige os vereditos em `:143`. |
-| O159 | B | **H06-FALTA-PELA-GRADE** assume a troca dos 720 fixos pelo previsto da grade, `app/docs/BACKLOG.md:2061` e `:2082`, com DIFF e rederivação em **LEI-H12H06-B-A**, `app/docs/BACKLOG.md:2085`. A origem corrigida está em `app/chamados/services/materializacao.py:1072` e `app/ponto/models.py:758`. |
-| O160 | E | Guarda presente em `bin/deploy.sh:101`; fechamento relatado em `app/docs/BACKLOG.md:1597`. O assunto de `32346df6e` menciona o nome da obra em registro de RELATO. Commit de pouso citando O160 [nao verificado]. |
-| O161 | D | `app/docs/BACKLOG.md:1598`. O botão Editar da raiz entrou por **UI-EDITAR-RAIZ** em `app/docs/BACKLOG.md:2140` e `app/templates/escala/tipos_lista.html:58`. Copiar consta na linha filha em `app/templates/escala/tipos_lista.html:92`. |
-| O162 | B | **O30 F2** recebe explicitamente os dois ajustes em `app/docs/BACKLOG.md:1599`. |
-| O163 | B | **O137 / SEXTO-BANCO** responde pelos entregáveis em `app/docs/BACKLOG.md:1600`, com pouso nomeado em `app/docs/RELATO-ARQUIVO.md:33163`. |
-| O164 | B | **CHAMADO-EM-RAIA** contém a mesma sequência de portas C2/C3/C4/C1 em `app/docs/BACKLOG.md:1577` e `:1601`. O pouso dessa raia consta em `app/docs/BACKLOG.md:1383`. |
-| O165 | D | Censo antigo em `app/docs/BACKLOG.md:1602`. Resposta parcial registrada em `app/docs/PROMPTS.md:860`. |
-| O166 | B | **O139 PAPEL-PRAZO**, identificação explícita em `app/docs/BACKLOG.md:1603` e `app/docs/CORTES.md:387`. Cadastro e queda do contador registrados em `app/docs/RELATO-ARQUIVO.md:34037`. |
-| O167 | A | `e7dcd9701`, pouso em `app/docs/RELATO-ARQUIVO.md:33165`. Mixin em `app/core/admin.py:53` e registros em `app/ponto/admin.py:38`, `app/escala/admin.py:19` e `app/colaboradores/admin.py:33` e `:48`. |
-| O168 | A | `d33c0a899`, guarda no evento em `app/ponto/services/cartorio.py:1273` e na varredura em `app/ponto/management/commands/supra_juiz.py:218`. A agenda ainda contém `--executar` em `app/config/crons.py:599`. Medição de `CSF_RETRATADO` em zero [nao verificado]. |
-| O169 | A | `bede09aad`, fechamento avalia a célula do próprio dia em `app/ponto/services/cluster_espurio.py:53` e `:74`. |
-| O170 | D | Plano dos 12 ganchos e pré-requisitos em `app/docs/BACKLOG.md:1608`. `app/docs/BACKLOG.md:1689` registra migração posterior com dependência do C1 da O170. |
-
-_11203 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11205 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
