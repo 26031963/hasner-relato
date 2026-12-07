@@ -1,7 +1,18 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 12:22** · publicado em **07/12/2026 12:22** (UTC-3)
+> Ultima resposta processada: **07/12/2026 12:28** · publicado em **07/12/2026 12:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 12:28 · sessao 8bd9b34ae80b · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
+
+O R1 agora lê os turnos julgados e os mapas de dia por PK da mesma apuração. O núcleo continua somando os minutos. A série passou a `batida-cadastro-v4` porque mudou a fonte da geometria. [nucleo.py](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/ponto/calculador/nucleo.py:92) · [e6_oraculo.py](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/ponto/management/commands/e6_oraculo.py:164) · [placar_estrutural.py](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/core/placar_estrutural.py:45) [nao verificado]
+
+Os três contratos reproduziram os vermelhos da c9 e passaram com a cura na checagem local. O recorte somou 68 testes com um substituto em memória para `SimpleTestCase`. Sete fontes passaram pelo `py_compile` sem gravação de bytecode. A inteira no Django e a certificação pelo Code e pelo Opus seguem [nao verificado]. [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:11) [nao verificado]
+
+- **Mutante sem turnos julgados.** Troquei `turnos=apuracao.turnos` por `turnos=()`. O teste da saída julgada caiu de 540 para 0 min. Na c9, deu 300 min. [teste](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/ponto/tests/test_e6_oraculo_le_geometria.py:32) [nao verificado]
+- **Mutante com dia civil na exibição.** Troquei `apuracao.dias[batida.pk]` por `civil` no agrupamento das horas. O teste voltou a juntar as duas PKs no mesmo dia, como na c9. [teste](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/ponto/tests/test_e6_oraculo_le_geometria.py:47) [nao verificado]
+
+O diff ficou na cópia sob a proibição explícita de `git commit`. O relatório traz o censo dos leitores e o corpo solicitado para o commit. [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:19) [nao verificado]
 
 ## 07/12 12:22 · sessao 5671a56e54f8 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
 
@@ -667,16 +678,4 @@ O teste novo falhou nos oito subcasos antes da cura, passou com a guarda e volto
 
 O [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:1) traz os REDs por caso, os seletores renomeados, o censo de leitores e a linha LEI-AKITA. A suíte Django e o `PINADO` integrado ficam **[nao verificado]**. A certificação cabe ao Code e ao opus verificador. [Limites da execução](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:42) [nao verificado]
 
-## 07/12 11:50 · sessao 9cceb2aa252a · PAR-PELO-TURNO · construtor · origem=Code
-
-Entreguei as cinco curas da c5 em testes. O [r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:1) registra as funções alteradas, a lei de cada caso, os REDs e a linha LEI-AKITA. O Ruff passou nos cinco arquivos e no selo da árvore. Os casos alterados passaram no recorte local, com dublês em memória onde havia ORM. [Verificação local](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:5) [nao verificado]
-
-Mutantes reproduzidos:
-
-- Restaurar `coding: ascii` rejeita a docstring UTF-8. Restaurar a lambda que captura `bs` dispara B023. [Codificação](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:9) · [Captura](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:11)
-- Recuar só até D-2 perde três dos seis PKs e faz prevalecer a célula gravada em D-4. Projetar pelo dia civil atribui a saída a 21/10, quando o juiz a atribui a 20/10. [PKs](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:10) · [Dia do par](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:11) · [Células](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:16)
-- Nos dois partidos, retirar a exclusão diária lança 465 minutos de HE em dia comum e 780 no feriado. Somar o C9 à semana eleva a HE de 60 para 1.005 minutos. Alterar só o lançamento transfere os 60 minutos da sexta para o sábado. [Casos de HE](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:12)
-
-Suíte Django com banco, renderização do PDF e certificação pelo Code e pelo opus: [nao verificado]. [nao verificado]
-
-_11196 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11197 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

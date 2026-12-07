@@ -1036,6 +1036,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 12:21 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_c11/r.rc (12:17 rc=0): K6 sem ContextVar, chao_s148 sai da obra, mutantes mordem; commit 21c915ebe na wt -185631 -> inteira_c11 (pista3 job=1207122035_21c915eb)
 - 12:21 PRE-APROVADO (a): cancelada inteira_c10 da DIA (job 1207120215_30a42ab5 + pgid 1613802), volta superada pela c11, log logs/DIA-DA-BATIDA-JUIZ-UNICO/inteira_c10/
 - 12:22 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR construtor_c14/r.rc (12:21 rc=0): lavra nominal no ato + dia futuro por localdate(agora); 2 REDs novos, mutantes mordem, dublê so muda assinatura; commit b2fd2b2bc -> red_c8 (pista3 job=1207122214_b2fd2b2b)
+- 12:25 colhido PAR-PELO-TURNO verif_c7/r.rc (12:22 rc=0): bloqueia 3 (cerca: 5 sitios do aval citados na base 2e3ccd605, hunks na base c865fd4a5 por mapear; HE nova no C9 no MotorComercial e no calculador; classe 19 regrediu, RED de a5164a209 saiu) -> construtor_c7 (slot 2)
+- 12:27 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c5/r.rc (12:22 rc=0): bloqueia 2 (ORM e ruff nao rodados no Codex; 172 sem banco, mutantes M1-M8 mordem; achado 6 do laudo fora) -> commit wt b017cf136, inteira_c5 pista3
+- 12:29 colhido ORACULO-E6-43-DEFEITOS construtor_c10/r.rc (12:28 rc=0): achado (R1 le parear_turnos e dia por PK; 3 contratos passam em memoria; serie batida-cadastro-v4) -> commit wt b19b22790, inteira_c10
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -5984,6 +5987,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**07/12 12:29:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:15e62ce818 (930 car., na trilha privada)
 
 **07/12 10:45:58 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8966fe1d75 (246 car., na trilha privada)
 
