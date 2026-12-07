@@ -1,7 +1,341 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 22:29** · publicado em **06/12/2026 22:29** (UTC-3)
+> Ultima resposta processada: **06/12/2026 22:38** · publicado em **06/12/2026 22:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 22:38 · sessao 3f8b668df938 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
+
+RESUMO: achado | proximo: completar o censo estático dos leitores financeiros | onde: app/docs/MAPA.md:80
+
+# PIRAMIDE-DOS-JUIZES · P0 c14 · r.md
+
+**Fechei os 816 candidatos dos 12 módulos.** O delta foi **198 `a`, 348 `b` e 270 `c`**. O acumulado final é **1.258 `a` + 1.031 `b` + 2.055 `c` + 0 sem classe = 4.344**. Os três SHA-256 históricos coincidiram. O `r.md` está no corpo da resposta, em cumprimento à regra de só leitura. `p0_c5.md:15`, `p0_c5.md:29–41`, `p0_c13.md:5`, `app/core/medida_turno_do_par.py:231`, `app/docs/PROMPTS.md:3602`
+
+**Achado de código.** O CSV de holerites se apresenta como exportação do filtro atual. A lista da gaveta aplica o filtro composto, enquanto o CSV seleciona por igualdade de `chip` com o estado. Os predicados podem selecionar populações diferentes. A ocorrência em produção fica [nao verificado]. `app/holerite/views.py:425–436`, `app/holerite/views.py:1068–1083`
+
+## 1. Reprodução e cobertura
+
+Executei o predicado, o recorte e os manifestos das seções fornecidas da c4 e da c5 em `python3 -B -`, com o script pelo stdin. Usei `ARVORES` para o identificador raspado. O resultado teve **796 arquivos Python e 4.344 chaves distintas** por caminho, linha, coluna AST e símbolo qualificado. A identidade Git da cópia com `209540555c67af30ad5a68e520774c879afd1cd0` fica [nao verificado]. `p0_c5.md:15–17`, `app/core/medida_turno_do_par.py:231`, `app/core/juizes.py:190`, `app/docs/RELATO.md:672,708`
+
+| TSV reproduzido | SHA-256 calculado | Referência |
+|---|---|---|
+| Contagem por arquivo | `2a4c04e97253d2c0647d0518907872b5155ed7e3b50fb574a0a6a964c1d478a9` | `p0_c5.md:15` |
+| Nominal c4 | `2138622ace2222370b81619a998b740020bba4536332e604b8b93d7df2016d00` | `p0_c5.md:15` |
+| Nominal c5 | `c481e567265f05adebc725dded06d89759ffe6eaa7bbac9c6be91284630250f3` | `p0_c5.md:15` |
+
+| Etapa | `a` | `b` | `c` | Sem classe | Total | Evidência |
+|---|---:|---:|---:|---:|---:|---|
+| c5 executada | 319 | 59 | 1.167 | 2.799 | 4.344 | `p0_c5.md:15–17`, `app/docs/RELATO.md:684` |
+| c8 recomposta, delta 401/20/289 | 720 | 79 | 1.456 | 2.089 | 4.344 | `p0_c5.md:23–24`, `app/docs/RELATO.md:719` |
+| c10 recomposta, delta 19/66/4 | 739 | 145 | 1.460 | 2.000 | 4.344 | `app/docs/RELATO.md:748` |
+| c12 recomposta, escala 68/139/51 e core 37/43/96 | 844 | 327 | 1.607 | 1.566 | 4.344 | `p0_c5.md:25,27`, `p0_c13.md:5` e quadro da seção 1 |
+| c13, delta 216/356/178 | 1.060 | 683 | 1.785 | 816 | 4.344 | `p0_c13.md:5`, `p0_c5.md:26`, `app/chamados/juizes.py:241` |
+| **c14, delta 198/348/270** | **1.258** | **1.031** | **2.055** | **0** | **4.344** | Manifestos abaixo, `p0_c5.md:29–41` |
+
+Reexecutei a contagem do manifesto c13. Suas **750 coordenadas distintas, em 96 arquivos**, coincidiram com todo o saldo c5 de `chamados/`. O SHA-256 de `caminho:linha\n`, com caminho relativo a `app/` e ordenação lexicográfica, foi `9130cfc0639a31463e0db6664c1d0e6bef1c00cc30c7efdc7617013573754723` nos dois conjuntos. Para c8, c10 e c12, a recomposição usa os deltas fornecidos. A auditoria das decisões individuais dessas voltas e a comparação com o texto integral das fichas c1–c3, c10 e c12 ficam [nao verificado]. `p0_c5.md:23–27`, `p0_c13.md:5`, `app/docs/RELATO.md:719,748`
+
+| Módulo | Arquivos com saldo c13 | Novos `a` | Novos `b` | Novos `c` | Decididos | Saldo final | Fonte |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `colaboradores/` | 41 | 67 | 110 | 51 | 228 | 0 | `p0_c5.md:30` |
+| `api/` | 8 | 57 | 46 | 45 | 148 | 0 | `p0_c5.md:29` |
+| `relatorios/` | 20 | 25 | 38 | 50 | 113 | 0 | `p0_c5.md:37` |
+| `holerite/` | 11 | 15 | 43 | 42 | 100 | 0 | `p0_c5.md:34` |
+| `ferias/` | 9 | 21 | 44 | 28 | 93 | 0 | `p0_c5.md:33` |
+| `pautas/` | 10 | 10 | 27 | 18 | 55 | 0 | `p0_c5.md:36` |
+| `comunicados/` | 3 | 0 | 15 | 5 | 20 | 0 | `p0_c5.md:31` |
+| `config/` | 2 | 0 | 4 | 18 | 22 | 0 | `p0_c5.md:32` |
+| `inteligencia/` | 8 | 3 | 12 | 8 | 23 | 0 | `p0_c5.md:35` |
+| `tenants/` | 5 | 0 | 6 | 1 | 7 | 0 | `p0_c5.md:38` |
+| `tools/` | 1 | 0 | 0 | 2 | 2 | 0 | `p0_c5.md:39` |
+| Direto em `app/` | 2 | 0 | 3 | 2 | 5 | 0 | `p0_c5.md:40` |
+| **Total c14** | **120** | **198** | **348** | **270** | **816** | **0** | `p0_c5.md:29–41` |
+
+Validei, módulo a módulo, que caminhos e linhas são únicos e que a união `a ∪ b ∪ c` coincide exatamente com o saldo nominal c5 herdado na c13. O SHA-256 das 816 linhas `caminho:linha\n` é `a755391c162909f96e997e7f1887c51d181c7554ff25f24ff0ae163715d4e7f9`. Incluindo a classe, no formato `caminho:linha<TAB>classe\n`, é `61aaa562df16da57339093b7480eae472c8ece7a9ed6a7a430249f14f447159c`. Ambos usam caminho relativo a `app/` e ordenação lexicográfica. **3.528 herdados + 816 decididos = 4.344.** `p0_c5.md:17,23–41`, `p0_c13.md:5`, `app/core/medida_turno_do_par.py:231`
+
+## 2. Manifesto das 816 decisões
+
+`a` cobre faces, composições e delegações de perguntas inventariadas. `b` exige diferença de universo, resposta ou efeito. `c` cobre execução mecânica, carga, formato, instrumentação e ensaio. Por exemplo, a edição comum de férias delega às guardas já inventariadas, a edição administrativa tem alcance próprio e o tripwire mede a divergência. Cada linha abaixo traz as coordenadas `a | b | c` do arquivo. Dentro de cada módulo, acrescente `.py` ao nome. `M/` expande para `management/commands/` e `S/` para `services/`. `p0_c5.md:17,43`, `app/core/juizes.py:190`, `app/ferias/views.py:471,708,744`, `app/ferias/management/commands/tripwire_status_ferias.py:26`
+
+```text
+[colaboradores]
+fcm -|33|-
+legenda_calendario -|-|43
+M/backfill_municipio_posto -|44|26
+M/backfill_plataforma_fossil -|43|35
+M/corrigir_escala_retroativa -|53,90,164|-
+M/diagnostico_login -|12|-
+M/efetivar_desligamentos_agendados 32|-|-
+M/fechar_vinculo_de_desligado 33|-|-
+M/importar_telefones_nexti -|-|12,16
+M/marcar_feriado_do_posto 103|41|-
+M/normalizar_identificadores -|26|-
+M/pauta_aparelhos_compartilhados -|42|-
+M/regerar_senhas_iniciais -|21|-
+M/seed_municipios -|-|10
+M/sincronizar_feriado_admin -|20|13
+M/tripwire_vinculo_orfao -|-|42
+mixins 184,339|86,110,126,154,200,238,269,300,322,390|-
+models 444|12,411,465,515,930,993|164,205,591,638,977,982
+painel_cell 11|-|75
+S/aparelho -|16|59
+S/cadastro 109|53,63,78,84|100
+S/calendario 61,106,141,177,185,218,451|-|274,286,959
+S/colaborador 84,94,126,140,184|55,110,164|105
+S/conta_bancaria -|8|-
+S/detalhe 10|-|-
+S/drawer 17|-|-
+S/estrutura -|67|18,36,99
+S/feriado_do_posto 47,149,389|60,74,137,179,192,207,241,269,296|226,432,439
+S/ficha 99|-|27,31,44,61,67,79,255,275
+S/geofence_raios -|35|78
+S/historico_vinculo -|-|7
+S/pos_vinculo 56|17|-
+S/senha_provisoria -|7|-
+S/situacao_exibida 40,53,69|-|-
+S/situacional 65|26,34,56|16
+S/troca_pelo_chat 50,64|18,41|11,37
+S/vinculo 171,482,1097|152,453,508,583,677,759,829,872,937,1008,1132|29,47,1056,1061
+signals -|10,51,87,106|-
+telefone -|17|-
+views 24,219,269,329,399,483,503,576,621,657,684,707,980,1076,1449,1497,1518,1538,1739,2030,2115,2138,2289,2506,2558,2657,3056,3102,3122|152,511,584,637,740,902,940,944,953,1169,1311,1552,1569,1586,1609,1629,1651,1678,1696,1754,1862,1913,1970,1984,2015,2068,2149,2212,2244,2253,2365,2419,2444,2844,2922,3142,3167,3215,3239|419,764,926,3156,3197,3206
+views_fase 36,118|-|29
+
+[api]
+corpo_recebido -|45|-
+credencial -|56,87,105|71,153,187,201
+foto_recebida -|48,64,99|-
+hora_do_aparelho -|124|72,85,98,156,189
+login_helpers -|86,114,123,169|76,101,105
+views 16,210,258,290,381,905,1313,1327,1554,2090,2190,2523,2585,2673,2826,2963,2986|65,79,138,394,846,972,1214,1257,1660,1895,1918,2283,2422,2487,2515,2712,2888,3066|59,62,269,1180,1402,1875,2035,2228,2451,2468,2647,3020
+views_core 13,194,244,276,365,1139,1276,1299|56,133,378,828,857,996,1025,1201|255
+views_mensageria 145,390,524,656,677,776,974,994,1115,1140,1177,1314,1357,1408,1512,1533,1559,1589,1624,1653,1674,1704,1778,1789,1815,1838,1936,1982,2022,2069,2145,2206|166,427,478,696,859,1208,1300,1739|33,94,116,307,353,556,583,911,922,1055,1281,1438,1466,1493,1639,1664,1729,1857,1879,1897
+
+[relatorios]
+cartao_pela_celula 27,55,73,119,146,189,268,289|204|-
+dia_da_frota -|25|20
+furos 36,53,192|17,105|176
+furos_pdf -|-|25,73
+lote_espelho -|49,66,83,150,188|117,170,177
+M/cartao_x_txt_divergentes -|26|-
+M/diff_extrato_parcial -|-|33
+M/gerar_cartoes_em_lote -|-|33,47
+M/pdf_x_espelho_divergentes -|-|35
+M/selo_leitores_no_mesmo_numero -|43,70|59
+M/vinculo_do_dia_divergentes -|-|32,77
+models -|150|76,145
+pdf_base -|-|92,106
+pdf_chamados -|-|25,158
+pdf_espelho 174,727,767|777|135,320,334,346,401
+pendencias -|17,48,65,120,135|33,40,61,103
+services 298|15,51,124,190|101,139,146,325
+utils_audit -|-|11,23,31
+views 63,135,404,456,1378,1657|21,186,255,347,505,656,750,926,1026,1075,1105,1210,1356,1490,1570|28,838,862,1319,1345,1387,1413,1426,1451,1456,1533,1632,1647
+views_pend 14,54,75,88|-|36
+
+[holerite]
+comprovante -|105|24,41,54,82,110
+link_temporario -|38|-
+M/backfill_empresa_folha -|-|21
+M/enviar_holerites_em_lote -|37|27
+M/lembrar_holerites -|35,61,123|28
+M/processar_lote_holerite -|48|36,76
+matriz 24,220,280|52,59,80,104,138,455|213,421,495,502
+models -|68,272|63,267
+motor -|60,85,124,175,181,200,261,312,414|191,517,533
+servicos 24,145|51|-
+views 38,101,193,249,412,602,731,1395,1420,1537|339,550,619,678,846,868,891,1068,1142,1216,1234,1274,1440,1470,1492,1582,1657,1727|333,442,721,747,779,813,914,949,964,974,1010,1023,1052,1101,1251,1298,1345,1375,1560,1568,1611,1622,1766
+
+[ferias]
+M/alertar_retornos -|9|-
+M/listar_ferias_dp -|-|26,46,89
+M/pautas_de_ferias 96|99,145|106,111,122,130
+M/realinhar_concedidos_ferias -|101,110|44,63,67,76,81
+M/tripwire_status_ferias -|-|26
+models 255,264,334,396|166,233,241,245,340,344,351,539|543
+services 49,256,273,367,405,940|180,220,243,416,504,556,694,748,805,813,829,864,895,917|73,135,172,460,629
+situacao 68,115|72,102,138,309|131
+views 289,349,372,708,833,884,915,1024|24,108,133,246,421,471,575,639,761,795,852,938,983|16,145,383,431,494,718,783,872
+
+[pautas]
+context_processors 16|-|-
+M/lavrar_pautas 42|-|-
+M/pauta_dia_em_aberto -|76|26,46
+M/pauta_folga_nao_definida_exportada -|48|-
+M/pauta_pago_x_devido_exportada -|74,98,143,235,249|279
+M/suporte_hasner 127,143|69,117|52,59
+models -|-|136,173
+semanal -|139,171,202|69,76,102,149
+services 256,396,434|42,51,72,98,113,176,215,227,279,304,327,334,378,474|105,126,367,415,424
+views 29,37,72|16|22,129
+
+[comunicados]
+models -|49,59|-
+services -|11,43,53,85|36
+views -|32,41,59,105,139,168,180,194,207|16,73,82,94
+
+[config]
+crons -|245,1867,1875,1961|24,29,36,92,96,102,146,1539,1543,1549,1921,1928,2359,2364,2395,2403
+esteira -|-|22,39
+
+[inteligencia]
+calculadores 185,304|11,114,242|-
+M/calcular_scores -|19,30|-
+M/gerar_alertas -|21|-
+M/lavrar_fabrica -|-|32
+M/lavrar_jornada_lixo -|-|37
+metricas -|-|24,36
+resumo -|-|10,18
+views 14|25,32,55,202,445,496|419,432
+
+[tenants]
+bootstrap -|13|-
+cron -|13|-
+M/criar_cliente -|-|20
+services -|5|-
+views -|8,25,43|-
+
+[tools]
+check_frontend_urls -|-|40,69
+
+[app]
+manage -|-|7
+sse_server -|18,31,60|51
+```
+
+## 3. Fichas das 348 faces `b`
+
+Cada coordenada de juiz na tabela corresponde a uma face `b` do manifesto. Agrupei faces relacionadas na mesma ficha e qualifiquei por ramo quando o caminho financeiro muda. `J` é `app/core/juizes.py` e `E` é `app/folha/export.py`. **JUIZES?** indica ausência de destino exato em todas as faces e aponta o vizinho quando há um. Caminhos do juiz partem do módulo da subseção. Caminhos de outros módulos partem de `app/`, salvo `bin/` e `mensageria/`. `NV` significa **[nao verificado]**. O tamanho é o dos sítios estáticos indicados. Usei **Sim** para lançamento, recálculo, guarda ou conferência financeira demonstrados no código. `app/core/juizes.py:190,338–362`, `app/docs/PROMPTS.md:3602`, `app/docs/MAPA.md:75–80`, `app/folha/porta_export.py:723–749`
+
+### Colaboradores · 110 faces
+
+`V` é `app/colaboradores/views.py`. `S/` e `M/` conservam as expansões do manifesto. `app/colaboradores/views.py:24`, `app/colaboradores/services/vinculo.py:53`
+
+| ID | Pergunta | Família | Camada | Juiz atual | JUIZES? | Lê de quais camadas, pula? | Consumidores | Leitores paralelos | Dinheiro? | Tamanho |
+|---|---|---|---|---|---|---|---|---|---|---|
+| CO01 | Quando limpar o token e gravar motivo? | Push | 3 | `fcm.py:33` | — | C0, alvo, motivo e token | — | — | Não, higiene do canal | — | [nao verificado]
+| CO02 | Que posto sem município tem correspondência inequívoca? | Feriado | 2/3 | `M/backfill_municipio_posto.py:44` | `J:321` | C0/C1, UF, nome normalizado e divergência | `M/backfill_municipio_posto.py:93`, `S/estrutura.py:62,106`, `S/vinculo.py:967` | `V:845,888` | Sim, regeneração do posto | 1 comando, 1 escritor |
+| CO03 | Que plataforma corrige o cadastro antigo? | Aparelho | 2/3 | `M/backfill_plataforma_fossil.py:43` | — | C0, último aparelho ativo | — | — | Não, metadado | — |
+| CO04 | Quando cabe correção retroativa e até onde regenerar? | Escala | 3 | `M/corrigir_escala_retroativa.py:53,90,164` | `J:352,1341` | C0–3, vigência, entrega, âncora e previsão | `M/corrigir_escala_retroativa.py:156,185,229,238`, `escala/services/propositor.py:765` | `S/vinculo.py:325,341` | Sim, regeneração e reconciliação | 1 comando |
+| CO05 | Que cadastro entra no diagnóstico que troca credencial ou na regeneração de senha? | Acesso | 3 | `M/diagnostico_login.py:12`, `M/regerar_senhas_iniciais.py:21` | — | C0, alvo, escopo e modo | — | — | Não, credencial | — |
+| CO06 | Que opções permitem marcar, sugerir ou retomar feriado? | Feriado | 3 | `M/marcar_feriado_do_posto.py:41` | `J:322` | C0–2, exclusão entre opções e reexecução | `M/marcar_feriado_do_posto.py:103,122`, `S/feriado_do_posto.py:354,370` | `S/feriado_do_posto.py:269` | Sim, guarda da marca que regenera | 1 comando |
+| CO07 | Que lote de identificadores pode ser saneado? | Cadastro | 3 | `M/normalizar_identificadores.py:26` | — | C0, validade, colisão e aplicação | — | — | NV | — |
+| CO08 | Quando aparelhos compartilhados entram na pauta? | Aparelho | 3 | `M/pauta_aparelhos_compartilhados.py:42` | `J:1074` | C0–2, evidência, corte e autoria | — | — | Não na publicação | — |
+| CO09 | Qual cargo administrativo muda o regime do feriado? | Feriado | 1 | `M/sincronizar_feriado_admin.py:20` | `J:322` | C0, catálogo normalizado | `M/sincronizar_feriado_admin.py:63,73`, `escala/models.py:920`, `S/feriado_do_posto.py:188,201` | `S/feriado_do_posto.py:192` | Sim, chave do vínculo | ≥4 sítios |
+| CO10 | Como aliases, grupos e precedência determinam o perfil eficaz? | Permissão | 1/2 | `mixins.py:86,110,126,154` | `J:1074` | C0/C1, prioridade e fallback | `mixins.py:184,209,247`, `V:406`, `S/troca_pelo_chat.py:72`, `escala/regua_defesa.py:319` | `chamados/utils.py:59` | Sim, autorização de ato sobre vínculo | ≥6 sítios |
+| CO11 | Que pessoa e posto estão no alcance do perfil? | Permissão | 2 | `mixins.py:200,238` | `J:1074` | C0–2, função, posto e praça | `mixins.py:259`, `ponto/services/par_relampago_na_lista.py:407`, `folha/views_rescisao.py:30,38,46,54,64,91,109` | `escala/views.py:538` | Sim, ato de ponto e conferência rescisória | ≥9 sítios |
+| CO12 | Quando trocar senha e quais etapas de ingresso faltam? | Acesso | 1/2 | `mixins.py:269`, `models.py:411` | — | C0, autenticação, flag e etapas | — | — | Não, ingresso | — |
+| CO13 | Quando disputa ativa veta POST? | Disputa | 3 | `mixins.py:300` | `J:301,1074` | C0/C2, porta, alvo e disputa | `V:1448,1496,1517,1695,1861,1969` | `chamados/juizes.py:2326` usa outra guarda | Sim, guarda de transferência e benefício | 6 decoradores |
+| CO14 | Que permissão ou padrão de competência autoriza o ato? | Permissão | 1/2 | `mixins.py:322,390` | `J:1074` | C0/C1, permissão, superusuário e mapa | `V:158,2375`, `signals.py:30`, `ponto/services/par_relampago_na_lista.py:407` | `mixins.py:339` delega | Sim, isenção e ponto | ≥1 por face |
+| CO15 | O identificador passa pelo crivo cadastral? | Cadastro | 1 | `models.py:12` | — | C0, formato e validação | — | — | NV para efeito autônomo | — |
+| CO16 | Que salário-base vigora na data e quando as faixas colidem? | Salário | 1/2 | `models.py:465,515` | — | C0 direto, início na leitura e dois extremos no crivo | — | — | NV para consumo pela folha | — |
+| CO17 | Quando o dispositivo exige posto e quando conservar ou mudar o pareamento? | Aparelho | 1/3 | `models.py:930`, `S/aparelho.py:16` | `J:1221` | C0, tipo, titular e registro anterior | `api/views.py:2733–2773`, `S/aparelho.py:33,43–54` | `api/views_core.py:1046–1086` | Sim no ramo que grava a chave lida na batida, `api/views.py:481–485` | 2 portas de pareamento |
+| CO18 | Quantos dias úteis multiplicam o custo de VT e VA? | Benefício | 2 | `models.py:993` | `J:321` | C0/C1, mês e feriado local opcional | `models.py:825`, `V:2235`, `inteligencia/views.py:148,452`, `templates/colaboradores/linhas_transporte.html:59` | `inteligencia/views.py:152,460` | Sim, estimativa de custo | 5 sítios citados |
+| CO19 | Que código identifica o trabalhador no TXT? | Exportação | 1 | `S/cadastro.py:53` | `J:339` | C0, código cadastrado | `V:1180,1341`, `E:982,984` | `E:978` distingue ausência | Sim, guarda do TXT | 3 chamadas |
+| CO20 | Que dados barram o cadastro ou geram pendência? | Cadastro | 1/2 | `S/cadastro.py:63,78,84` | `J:1154` | C0, operação, campo, alias e vazio | `V:1190,1361,1434,3293`, `S/cadastro.py:121,130` | `E:978,982` criva código | Sim na guarda de admissão. Efeito da pendência isolada NV | ≥1 por ramo citado |
+| CO21 | Que alteração de situação e campos pode ser gravada, inclusive em lote? | Cadastro | 3 | `S/colaborador.py:55,110,164` | `J:285` | C0/C1, matriz de campos e releitura sob trava | `S/colaborador.py:91,129,143,169,180,190`, `ponto/views.py:2583`, `E:972` | `S/colaborador.py:195` | Sim, situação e cadastro financeiro | ≥1 por face |
+| CO22 | Quem pode gravar conta nova ou registrar a anterior? | Conta | 3 | `S/conta_bancaria.py:8`, `V:1696` | `J:1162` | C0/C1, existência, titular, permissão e campos | — | — | NV para uso em pagamento | — |
+| CO23 | Quando a escrita de posto recusa marca ou reavalia município? | Feriado | 3 | `S/estrutura.py:67` | `J:321,322` | C0/C1, campo exclusivo e município anterior | `V:888`, `S/estrutura.py:59,62,78`, `S/vinculo.py:967` | `S/estrutura.py:99` | Sim, dono do feriado e regeneração | 1 chamada da view |
+| CO24 | Quando feriado no posto afasta cobrança? | Feriado | 2 | `S/feriado_do_posto.py:60` | `J:321,322` | C0/C1, posto, marca e dia | `ponto/management/commands/detectar_ausencias.py:631` | `S/feriado_do_posto.py:352` retrata | Sim, emissão e retenção | 1 chamada |
+| CO25 | Que amostra recomenda operar ou fechar em feriado? | Feriado | 2/3 | `S/feriado_do_posto.py:74,137` | `J:321,322` | C1/C2, célula, posto, lâmpadas e diferença | — | — | Não na proposta. Uso humano NV | — |
+| CO26 | Que cargo, ciclo e vínculo recebem a marca, e com qual chave? | Feriado | 1/2 | `S/feriado_do_posto.py:179,192,207` | `J:322` | C0/C1, cargo, ciclo, posto e vigência | `S/feriado_do_posto.py:223,291,368,370`, `S/vinculo.py:1128,1162` | `escala/models.py:920` | Sim, chave e regeneração | ≥1 por face |
+| CO27 | Que chamados e vínculos entram na aplicação e na retomada da marca? | Feriado/disputa | 2/3 | `S/feriado_do_posto.py:241,269,296` | `J:299,321` | C0–3, dia, dono, município e releitura | `S/feriado_do_posto.py:284,331,350,354,370,378,418`, `M/marcar_feriado_do_posto.py:122` | `S/feriado_do_posto.py:389` é prévia | Sim, retratação e regeneração | ≥1 por face |
+| CO28 | Que raios, senhas, plataformas e LEDs entram nas listas? | Diagnóstico | 2/3 | `S/geofence_raios.py:35`, `S/senha_provisoria.py:7`, `S/situacional.py:26,34,56` | `J:750,753` | C0–2, raio, janela, flags, presença e aparelho | — | — | Não nas listas | — |
+| CO29 | Que adesão pode fechar após batida no período? | Chamado | 3 | `S/pos_vinculo.py:17` | `J:296,302` | C0–2, categoria, vida, data e batida | `ponto/signals.py:261`, `S/pos_vinculo.py:95` | `chamados/services/adesao.py:46` | Sim, fecho e retenção | 2 chamadas |
+| CO30 | Que templates o chat oferece e quando exige início? | Escala | 2/3 | `S/troca_pelo_chat.py:18,41` | `J:1341` | C0/C1, 
+
+[truncado em 20000 de 69787 caracteres]
+
+## 06/12 22:37 · sessao 70690a22645b · ORACULO-E6-43-DEFEITOS · leitura · origem=Code
+
+RESUMO: bloqueia 82 | proximo: corrigir a expansão do teto e os dublês, recuperar a cauda e repetir o recorte | onde: app/ponto/turnos.py:1264
+
+O anexo permite atribuir causa a **79 ocorrências**: 36 erros e 43 falhas, contando cada subteste como uma ocorrência. Das três falhas restantes no total informado, uma tem apenas o início do cabeçalho, `test_r2_pergunta_aberta_na_competencia_corrente_oferece_e_resolve`, e duas ficaram fora do trecho. As três causas finais estão **[nao verificado]**. O relatório da suíte inteira do main também está **[nao verificado]**. Entrego o conteúdo de `r.md` nesta resposta, em modo somente leitura. `app/ponto/tests/test_resolver_passa_na_frente.py:507`
+
+As referências marcadas **c5** usam a numeração do lado `+` do diff ou do traceback. As demais usam a cópia disponível. As curas abaixo são propostas para c6. O resultado de uma nova rodada está **[nao verificado]**.
+
+## Causas e curas mínimas
+
+### 1. Teto do template passou a separar pares antes fechados — 18 falhas, tipo (a) [nao verificado]
+
+| Arquivo de teste | Qtde. | Prova no assert final | [nao verificado]
+|---|---:|---|
+| `app/ponto/tests/test_avancados_grade.py:72` | 1 | `_enviar_push_nivel3` foi chamado uma vez. O caso bate entrada às 19h e saída às 12h do dia seguinte, 17 h para uma escala de 12 h. `app/ponto/tests/test_avancados_grade.py:31`, `app/ponto/tests/test_avancados_grade.py:53` |
+| `app/ponto/tests/test_bordas_realizado.py:41` | 1 | `diag` veio `None` para 07:06–23:03. O diagnóstico depende de um turno fechado que marque `.longo`. `app/ponto/tests/test_bordas_realizado.py:35`, `app/escala/regua_defesa.py:361` |
+| `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:477` | 2 | C8, competências 10 e 11. O par de 18 h chega à FT com `(T, S) = (0, 0)`, esperado `(1080, 60)`. A mensagem `fixture` é o nome da checagem dos períodos produzidos pelo fechamento. `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:448`, `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:515` |
+| `app/ponto/tests/test_o280_bateria_da_lei.py:1312` | 13 | A6, A6b, A7, A9 e A15 falham duas vezes cada, com par aberto e zero trabalhado. Somam-se `V3Familia2` e B-I27g, com `relidos=0, abertos=1`, e F11b, com 240 em vez de 840 min e zero noturno. `app/ponto/tests/test_o280_bateria_da_lei.py:1776`, `app/ponto/tests/test_o280_bateria_da_lei.py:3943`, `app/ponto/tests/test_o280_bateria_da_lei.py:4343`, `app/ponto/tests/test_o280_bateria_da_lei.py:4876` |
+| `app/ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:331` | 1 | B26, o par de 1.440 min aparece aberto. `app/ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:327` |
+
+**Causa.** `_MarcosDeFecho.get` passou a preencher dias sem DNA com marcos do template, tanto pela criação implícita em `parear_turnos` quanto pela carga em `_turnos_do_colab_puro`. O fecho em fluxo e as duas passagens finais consomem essa alimentação. Assim o teto de jornada + 4 h alcança pares que antes passavam pelo envelope de 26 h. Reproduzi em memória a separação nas geometrias da tabela, alterando a alimentação dos três pontos de fecho. Para A9, o caminho do teste entrega as marcas diretamente ao motor, e a separação se reproduz sem filtro de hora corrente. `c5 app/ponto/turnos.py:1124`, `c5 app/ponto/turnos.py:1264`, `c5 app/ponto/turnos.py:1504`, `c5 app/ponto/turnos.py:1574`, `c5 app/ponto/turnos.py:1597`, `c5 app/ponto/turnos.py:2052`, `app/ponto/turnos.py:73`, `app/ponto/tests/test_o280_bateria_da_lei.py:2406`
+
+**Cura c6.** Em `parear_turnos` e `_turnos_do_colab_puro`, retirar o preenchimento implícito do teto pelo template dos chamadores existentes e preservar o teto por DNA onde esse DNA foi fornecido. Aplicar a mesma decisão ao fecho em fluxo e às duas passagens finais. Há um conflito de alcance a resolver nessa cura: os novos casos L-084/C9 pedem teto sem célula também nas portas do motor. Se esse comportamento integrar c6, precisa de alimentação explícita que preserve os pares dos vizinhos ou de uma mudança de contrato validada para eles. A bateria distingue o gêmeo medido A6 do pino do teto do dia. `c5 app/ponto/turnos.py:1264`, `c5 app/ponto/turnos.py:1574`, `c5 app/ponto/turnos.py:2082`, `c5 app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:1`, `app/ponto/tests/test_o280_bateria_da_lei.py:2264`, `app/ponto/tests/test_o280_bateria_da_lei.py:2290`
+
+### 2. Dublê exige `ate` de um leitor que o omite — 33 erros, tipo (b)
+
+Todos em `test_razao_sobra_c11_sem_banco.py`. O hunk tornou `ate` obrigatório na `lambda` de `RazaoSobraC11Test.coletar`. O PDF chama o dublê sem essa palavra-chave e termina em `TypeError: ... missing 1 required keyword-only argument: 'ate'`. Em c6, usar `lambda *_, ate=None: ()` no dublê. Se houver asserção do corte, fazê-la na chamada do espelho que ganhou `ate=agora`. `c5 app/ponto/tests/test_razao_sobra_c11_sem_banco.py:274`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:293`, `app/relatorios/pdf_espelho.py:250`, `c5 app/ponto/services/espelho.py:613`, `app/ponto/turnos.py:1862`
+
+### 3. Extrator do calendário deixou uma dependência fora do namespace — 13 falhas, tipo (a)
+
+| Arquivo de teste | Qtde. | Prova no assert final | [nao verificado]
+|---|---:|---|
+| `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:77` | 2 | `em_aberto_perguntado=False` nos dois valores de `minutos`. |
+| `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:437` | 3 | Mesmo `False` para `gravado=None`, `0` e `3`. |
+| `app/ponto/tests/test_resolver_f1a_grade.py:148` | 6 | Um `warning('calendario: dia em aberto falhou …', exc_info=True)` por caso. |
+| `app/ponto/tests/test_resolver_passa_na_frente.py:389` | 2 | O mesmo warning nos casos `c3` e `c6`. `app/ponto/tests/test_resolver_passa_na_frente.py:396`, `app/ponto/tests/test_resolver_passa_na_frente.py:480` |
+
+O c5 fez `datas_saida_orfa` depender de `turnos_com_saida_orfa`. A fixture comum extrai só `datas_saida_orfa`, com globais vazios. Reproduzi em memória o `NameError: name 'turnos_com_saida_orfa' is not defined` usando o extrator da cópia e o corpo do hunk. Esse é o caminho que o calendário captura ao publicar `em_aberto_perguntado=False`. A exceção interna da rodada ficou fora do traceback fornecido **[nao verificado]**. Em c6, carregar as duas funções no mesmo namespace em `e3_lu3_apoio.py::calendario_inteiro`. `c5 app/ponto/turnos.py:239`, `c5 app/ponto/turnos.py:255`, `app/chamados/tests/e3_lu3_apoio.py:121`, `app/chamados/tests/e4_apoio.py:14`, `app/ponto/services/espelho.py:356`, `app/colaboradores/services/calendario.py:697`
+
+### 4. Mock tenta sobrescrever a propriedade do manager — 2 erros, tipo (b)
+
+Os dois subtestes de C9, às 06:00 e 06:30, param ao instalar `mock.patch('colaboradores.models.Colaborador._base_manager')`. O erro final é `AttributeError: property '_base_manager' of 'ModelBase' object has no deleter`, na limpeza do patch. Em c6, interceptar `get` no manager existente com `mock.patch.object(Colaborador._base_manager, 'get', return_value=COLAB)` dentro de `QuatroRegrasVizinhosTest.test_c9_selecao_e_dono_usam_a_mesma_carga_as_06_e_as_0630`. `c5 app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:1`, `/usr/local/lib/python3.13/unittest/mock.py:1617`, `/usr/local/lib/python3.13/unittest/mock.py:1641`, `app/ponto/services/teto_na_lista.py:66`
+
+### 5. A migração para múltiplas pausas perdeu o modo livre — 1 falha, tipo (a)
+
+`test_vinculo_do_dia_pela_celula.py` recebeu **480 em vez de 540 min**. `_realizado_do_dia_tela` ainda consulta `vinculo_do_dia`, mas o hunk retirou `livre` e passou as janelas congeladas. O DNA do fixture tem 12h–13h, enquanto a geradora está em modo duração. O assert mede a perda dessa hora e sua mensagem atribui o valor ao vínculo ativo. Em c6, preservar o modo livre do vínculo escolhido na alimentação de `janelas_de_pausa_do_dia` e `realizado_do_dia`, com a mesma decisão no E6, no espelho e na grade. Conferir os casos novos de DNA noturno e de duas pausas junto com O69. `app/ponto/tests/test_vinculo_do_dia_pela_celula.py:103`, `app/ponto/tests/test_vinculo_do_dia_pela_celula.py:202`, `c5 app/ponto/services/espelho.py:268`, `c5 app/ponto/turnos.py:614`, `c5 app/escala/utils.py:2178`, `c5 app/ponto/management/commands/e6_oraculo.py:126`
+
+### 6. Carga de vínculos introduziu ordenação por `ativa` — 1 falha, tipo (a)
+
+O censo de `test_vinculo_do_dia_pela_celula.py` encontrou `1` ocorrência em `turnos.py`, com teto `0`. O hunk de `_escalas_da_ata` introduz `.order_by('colaborador_id', '-ativa', '-data_inicio')`, exatamente a forma detectada pelo AST. Em c6, retirar `'-ativa'` dessa carga, conservar a seleção em lote e deixar a precedência a cargo de `vinculo_do_dia`. `app/ponto/tests/test_vinculo_do_dia_pela_celula.py:269`, `app/ponto/tests/test_vinculo_do_dia_pela_celula.py:281`, `c5 app/ponto/turnos.py:1642`, `app/escala/alimentacao.py:281`
+
+### 7. Duas projeções civis novas na prova da cauda — 6 falhas, tipo (a)
+
+Uma em `test_contract_no_batida_date.py`, que lista os dois `tz.localdate` de `_caudas_por_dia`, e cinco em `test_medida_turno_do_par.py`. Nestas cinco há uma diferença de ocorrências por sítio, três `72 > 71` e um `AssertionError not raised`: o mutante subtrai um de 72, cai em 71 e deixa de acionar o selo de baixa. O hunk do teste atualizou apenas a contagem de `minutos_do_oraculo`, de 3 para 2. Em c6, expor em `ApuracaoDaJanela` a data civil por PK que `_carregar_dias_das_batidas` já monta e usá-la em `_caudas_por_dia` para conferir as duas pontas. Recontar os registros por sítio na mesma alteração. `c5 app/ponto/management/commands/e6_oraculo.py:238`, `c5 app/ponto/management/commands/e6_oraculo.py:239`, `c5 app/ponto/turnos.py:3254`, `app/ponto/tests/test_contract_no_batida_date.py:527`, `c5 app/core/tests/test_medida_turno_do_par.py:296`, `app/core/tests/test_medida_turno_do_par.py:520`, `app/core/tests/test_medida_turno_do_par.py:949`
+
+### 8. Candidato informativo novo no censo — 1 falha, tipo (a)
+
+`test_medida_turno_do_par.py` também falha numa checagem distinta. O assert de `CLASSIFICAR` mostra `bordas_realizado.py::bordas_do_realizado`, que ganhou `timezone.localdate(agora)`. O detector conta essa projeção em B2. Em c6, registrar o sítio em `CLASSIFICAR` após conferir o delta completo. O assert fornecido abrevia o restante da diferença **[nao verificado]**. `c5 app/ponto/services/bordas_realizado.py:54`, `app/core/medida_turno_do_par.py:217`, `app/core/tests/test_medida_turno_do_par.py:653`
+
+### 9. Função de ordenação captura variáveis do laço — 1 falha, tipo (a)
+
+`test_contract_esmeril.py::test_ruff_zero` recebe retorno 1. São quatro apontamentos `B023` na mesma função `distancia`, que captura `a` e `z` do laço de `pausas_no_trecho_realizado`. Em c6, ligar `a` e `z` como parâmetros com valores padrão no `def distancia`, preservando o critério de sobreposição e distância. `app/core/tests/test_contract_esmeril.py:22`, `c5 app/ponto/turnos.py:709`, `c5 app/ponto/turnos.py:734`
+
+### 10. Selo O81 compara a grafia antiga da chamada — 1 falha, tipo (a)
+
+`test_o81_celula_da_competencia.py:42` exige a chamada literal terminada logo após `data_fim_mes`. `montar_dias` mantém `_cel_ini` como segundo argumento e acrescenta a carga de células. Em c6, ajustar `test_RED_a_celula_e_lida_de_max_data_ini_apur_ini` para verificar os argumentos posicionais via AST, aceitando os argumentos nomeados e preservando a checagem de `max(data_ini, apur_ini)`. `app/ponto/tests/test_o81_celula_da_competencia.py:38`, `c5 app/ponto/services/espelho.py:521`
+
+### 11. Script do estado fora da montagem — 1 erro, tipo (c)
+
+`test_r1_termometro_uma_medicao.py:56` termina em `FileNotFoundError` para `/bin/gerar_estado.py`. O teste novo calcula a raiz a partir de `/app/core/tests`, e a rota da cópia descrita pela suíte monta `app/` em `/app`. A causa imediata é arquivo ausente no ambiente em que esse teste decidiu procurá-lo. A correção de empacotamento do teste é manter a checagem pura de `resumir_serie_r1` em `core` e executar a checagem de `_placar_estrutural` no ambiente de `bin/tests`, que tem acesso à raiz. `c5 app/core/tests/test_r1_termometro_uma_medicao.py:56`, `bin/suite.sh:607`, `bin/suite.sh:890`, `bin/tests/test_suite_impacto.py:810`, `c5 bin/gerar_estado.py:87`
+
+### 12. O RELATO lido perdeu o registro da fatia 2 — 1 falha, tipo (c)
+
+`test_tela_gestao_he_fatia2_lote_limite.py:257` acusa a ausência de `url_autorizar_marcados` no texto de `docs/RELATO.md`. O assert prova a ausência do nome na versão lida. A rotação do RELATO e a ocorrência na rodada do main foram informadas no enunciado **[nao verificado]**. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254`
+
+## Vizinhos atingidos
+
+**30 ocorrências com causa atribuída ao c5 estão em arquivos de teste fora do diff.** São as 18 do teto, oito dos dois arquivos Resolver, duas de vínculo pela célula, uma do Ruff e uma do O81. O PDF também está fora do diff, mas os 33 `TypeError` foram registrados no arquivo de teste C11, que o diff tocou. Há ainda a falha contextual do RELATO em arquivo fora do diff. O cabeçalho cortado de `r2` identifica outro teste no arquivo Resolver, com causa final **[nao verificado]**. `app/ponto/tests/test_avancados_grade.py:72`, `app/ponto/tests/test_bordas_realizado.py:41`, `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:477`, `app/ponto/tests/test_o280_bateria_da_lei.py:1312`, `app/ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:331`, `app/ponto/tests/test_resolver_f1a_grade.py:148`, `app/ponto/tests/test_resolver_passa_na_frente.py:389`, `app/ponto/tests/test_resolver_passa_na_frente.py:507`, `app/ponto/tests/test_vinculo_do_dia_pela_celula.py:202`, `app/ponto/tests/test_vinculo_do_dia_pela_celula.py:281`, `app/core/tests/test_contract_esmeril.py:22`, `app/ponto/tests/test_o81_celula_da_competencia.py:42`, `app/relatorios/pdf_espelho.py:250`, `c5 app/ponto/tests/test_razao_sobra_c11_sem_banco.py:274`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:257`
+
+## 06/12 22:32 · sessao e388d3b097a9 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
+
+A matriz c6 conferiu os **25 casos** por `rc` e motivo. O selo usa o render do `install` com CRON-15, expande o glob sobre o `bin` da cópia, separa linhas por `\n` e aceita `>>caminho` e `>> caminho`. A tabela completa está em [bin/r.md:11](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/r.md:11).
+
+**Achado:** com a entrada do crontab do host vazia, o selo devolve **rc=1**. Os **5.188 s** de `sombra.sh` exigem início às **03:56**, antes do piso **04:05**. A linha de host usada nos ensaios da CRON-15 é fictícia. O `main` publicado e o crontab efetivo do host ficam [nao verificado]. [bin/r.md:3](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/r.md:3) [nao verificado]
+
+**Mutantes executados em memória**
+
+- Desativar a expansão do glob ou voltar a `splitlines()` fez voltar os dois verdes indevidos. Comparar a grafia da linha fez `redir_colado` voltar a falhar. [bin/r.md:47](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/r.md:47)
+- Reduzir a sombra a 60 s ou fixar o horário da sessão em `*/20` ocultou as respectivas recusas. Apagar a condição de prazo ou a igualdade exata da linha do host fez o `install` aceitar os casos que deveria recusar. [bin/r.md:50](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/r.md:50)
+
+A certificação cabe ao Code e ao Opus. [bin/r.md:55](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/r.md:55)
 
 ## 06/12 22:29 · sessao f9b56862dc06 · - · - · origem=Ronald (tmux)
 
@@ -517,33 +851,4 @@ Para regime, régua e aplicação, usei todas as competências já materializada
 
 A suíte Django e os mutantes de persistência seguem **[nao verificado]: sessão roda**. As labels estão na entrega para certificação pelo Code e verificação pelo Opus. [Labels](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:60) [nao verificado]
 
-## 06/12 21:47 · sessao f3c5e58cb4dc · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
-
-**Bloqueia 2.** O texto operacional da L-114 está pronto para o Opus, e a bateria Django parou antes da coleta por falta de `django.core`. Em memória, os nove testes focais deram dez falhas de assertiva na base `f80e61790`, contando as duas portas do motor. Com a correção, passaram os 55 testes dos três módulos focais. [Relato da obra](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:1)
-
-1. **L-032.** `565/0 → 505/60`. Grade e ata mostram 505 min. No vizinho de 450 min com 510 previstos, o mapa produz 60 min de abono e passa ao Fechamento e ao DiaPago. O mutante que procura só janelas pendentes volta a `565/0`. [Prova por leitor](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:7)
-2. **L-084.** Histórico e duas portas do motor dão 0 min, com separação `780 > 732`. Descartar o DNA no teto de duas pausas devolve 780 min nas portas do motor. [Prova do teto](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:21)
-3. **Corte do ato.** Espelho, dono e C9 usam os vínculos da mesma carga. A grade com `GRADE_POR_TURNO=False` usa as mesmas batidas. Os mutantes restauram as releituras avulsas ou a chamada da lista como função. [Provas do corte](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:27)
-4. **L-114.** A linha exata está no relato. A substituição passou em memória, e restaurar a descrição antiga reproduziu o RED. [Texto para o Opus](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:35) [nao verificado]
-5. **Lei 1.** A rodada `0/0` preserva o ponto `5/10` e sua data. O CSV vazio carimba a versão no cabeçalho. Aceitar a rodada vazia, gravar seu ponto ou omitir o carimbo derruba as respectivas assertivas. [Provas da série](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:46)
-6. **Dono propagado.** Pelo caminho do espelho, col922 deu `577 × 402`, **BATIDA**, origem 28/10. Col1010 deu `982 × 687`, **BATIDA**, origem 04/11. Omitir o sinal da origem, suprimir a propagação no juiz ou retirar a projeção do turno próprio derruba as provas correspondentes. [Provas dos dois casos](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:52)
-
-O relato registra o comando Django com os **594 rótulos** selecionados e o resultado `rc 1`. Certificação e impacto em produção [nao verificado]. [Comando e resultado](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:65)
-
-## 06/12 21:43 · sessao 8c709ece7b66 · PAR-PELO-TURNO · construtor · origem=Code
-
-A falha estava na **fixture da classe 19**. O `bulk_create` inseria as batidas sem acionar o Cartório. Sem a ata, o espelho recebia uma grade vazia e descartava o relato de 300 minutos antes de entregá-lo à Gestão. [Fixture:473](/home/ronald/wt-codex-par-pelo-turno-191435/app/ponto/tests/test_par_pelo_turno_matriz.py:473) · [Leitor da ata:460](/home/ronald/wt-codex-par-pelo-turno-191435/app/escala/services/leitor_celula.py:460) · [Janela de HE:372](/home/ronald/wt-codex-par-pelo-turno-191435/app/ponto/janela_he.py:372)
-
-A fixture agora chama a porta real `julgar_celula` antes de `apurar`. A alteração ficou restrita à preparação do teste. As asserções originais foram preservadas. [Matriz:692](/home/ronald/wt-codex-par-pelo-turno-191435/app/ponto/tests/test_par_pelo_turno_matriz.py:692) · [Laudo:9](/home/ronald/wt-codex-par-pelo-turno-191435/app/r.md:9) [nao verificado]
-
-No recorte em memória, a ata produziu `sem_decisao=300` e `nao=300`. O **mutante** remove a chamada `julgar_celula`. Sem a ata, o recorte voltou às duas listas vazias. A suíte da c6 e o mutante com banco ficam **[nao verificado]**, a cargo do Code e do opus verificador. [r.md:13](/home/ronald/wt-codex-par-pelo-turno-191435/app/r.md:13) [nao verificado]
-
-## 06/12 21:43 · sessao 8b53e79644e1 · - · - · origem=Ronald (tmux)
-
-Decidi 187 candidatos de `escala/` em 29 arquivos, com **43 a, 108 b e 36 c**. O manifesto e as fichas cobrem as 108 b por coordenada única. O recorte nominal coincide com o saldo c5 reconstruído pelo agente principal. `p0_c5.md:25`, `app/escala/folgas.py:6`, `app/escala/services/propositor.py:730`, `app/escala/signals.py:186`
-
-A cobertura dos leitores financeiros é estática e parcial. A busca literal de campos selecionados percorreu 284 HTML e 15 JS. Despacho adicional, ramo tomado e impacto em produção ficam [nao verificado]. `app/docs/MAPA.md:79`, `app/docs/MAPA.md:80`, `app/templates/escala/plano_folgas.html:173`, `app/templates/chamados/partials/modal_fio.html:52`
-
-O piso efetivo da sugestão de âncora é **seis dias** e a documentação da função informa **oito**. `app/escala/services/fase_12x36.py:23`, `app/escala/services/fase_12x36.py:40`, `app/escala/services/fase_12x36.py:49`
-
-_11110 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11113 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

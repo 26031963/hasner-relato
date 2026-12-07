@@ -780,6 +780,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 22:29 POUSO JULGA-B3-INCREMENTAL lancado: logs/JULGA-B3-INCREMENTAL/pouso_c1 (commit wt 01e9f9d79, arvore 0230efc8e, digest bcd0efa9 = laudo_o1; merge --no-ff + deploy --sem-migrate; VERMELHO-DE-BASE item 1 citado no corpo)
 - 22:31 colhido JULGA-B3-INCREMENTAL pouso_c1/r.rc (22:29 rc=0): POUSADA, merge 6f2df8585, deploy --sem-migrate ok (BUG 128 verde, 3 cascas, 3 rotas); B3 mao dupla; VERMELHO-DE-BASE item 1 usado (Fatia2, prova no main inteira_main 22:25)
 - 22:31 colhido ORACULO-E6-43-DEFEITOS red_c5/r.rc (22:26 rc=1): suite ponto core escala na copia dce038197 FAILED failures=46 errors=36 (Ran 9471) contra 1 no main -> DESPACHO ORACULO red_c5: leitura das 82 por causa raiz -> Codex (leitura_red_c5)
+- 22:36 EXPIRACAO-DA-ABERTA-COPIA-ANTIGA remerge_2231: wt-merge-expir-223147 sobre 2a45aa7d0, commit 937d28937 arvore 879492637 (conflitos MAPA.md e core/tests/test_medida_turno_do_par.py = uniao do c30d0dc9f); inteira pre-opus pista3 job 1206223232_937d2893 -> depois opus final novo (mao unica)
+- 22:36 CURA-DE-FASE-NO-OP-APOS-FALHA remerge_2235: wt-merge-fase-223454 sobre 2a45aa7d0, merge limpo, commit 243c283d2 arvore 26cf8f379; inteira pre-opus pista3 job 1206223518_243c283d -> opus final novo -> pouso so com "libera B3" do Ronald
+- 22:39 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_c6/r.rc (22:32 rc=0): achado -- selo le o render do install; host vazio = rc 1 (sombra.sh inicio 03:56 < piso 04:05); wt 151e9d68c -> red_c6 lancado
+- 22:40 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN red_c6/r.rc (22:37 rc=0): host_vazio rc 1, host_real rc 0, matriz 25 rc 0 -- vermelho da suite persiste, origem no crontab do main (sombra nao cabe sem a linha do host) -> leitura_c7 Codex
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -5728,6 +5732,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**06/12 22:40 vigia da esteira** -- esteira em espera de janela: 0 fatias prontas, reabre 00:00.
 
 **06/12 22:30:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c2d93bb68a (226 car., na trilha privada)
 
