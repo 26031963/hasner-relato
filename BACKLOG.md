@@ -2871,6 +2871,7 @@
 | FECHAMENTO-ONDE-RESOLVER | UI, aval REGISTRA-UI-GESTAO-FOLHA-0612-1525 fatia (1), SO REGISTRAR (congelada ate a cobranca): tela de fechamento com "onde resolver" por linha (link ao dia do espelho ou ao fio do chamado, so quando ha acao, L4), pilulas que filtram, bloco de atalhos padrao, filtro universal (L6), ritmo de bloqueados por dia so se o retrato diario ja e guardado; "onde resolver" candidato a entrar antes da cobranca | REGISTRADA 15:25, congelada | -- | 06/12 |
 | UI-RESCISAO-V2 | UI, aval REGISTRA-UI-GESTAO-FOLHA-0612-1525 fatia (2), SO REGISTRAR (congelada ate a cobranca): historico das rescisoes com estado pelo fato mais adiantado (L3), prazo de pagamento (CLT art. 477 par. 6, confirmar com o DP), guarda de demissao antes da admissao (col510); depois da UI-RESCISAO | REGISTRADA 15:25, congelada | -- | 06/12 |
 | LISTA-DE-GESTAO-TEM-PDF | REGRA de UI, aval REGISTRA-UI-GESTAO-FOLHA-0612-1525 fatia (3), SO REGISTRAR (congelada ate a cobranca): toda lista de gestao tem PDF da visao filtrada, mesma fonte da tela (L1), mesmo filtro (L6), botao PDF padrao (L9), sem regra propria (L-038); modelo = relatorio de atestados com imagem, pedido do DP | REGISTRADA 15:25, congelada | -- | 06/12 |
+| VIGIA-OCIOSA-LE-SO-A-1A-LINHA | INSTRUMENTO, aval TRES-DECISOES-0712-0800 item 3, LINHA DE FILA sem obra agora: bin/rc_sem_colher.py::_pareis_do_topo (:551-556) cala OBRA OCIOSA so pela faixa + janela[:1] do topo; PAREI legitimo na 2a linha util nao cala (ORACULO 07/12 07:36) | registrada | 07/12 08:0x |
 <!-- OBRAS:FIM -->
 
 ## Contagem por portao
