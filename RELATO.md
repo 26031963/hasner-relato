@@ -1132,7 +1132,17 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:13 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c8/r.rc (15:12 rc=0): bloqueia 1 = so falta Django real (modal 94/92 a medir); 29 arquivos, motor intocado; commit ae3a328a5 -> inteira_c8
 - 15:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c11/r.rc (15:16 rc=0) -- vermelho bloqueia 7: BOB pela L-032 = 106 trab/101 fora/0 HE (teste congela 166), oraculo noturno prorrogado 480x390, duracao com 2 leitores de cadastro, 8 pontos O280 alterados, G03 perdeu o controle, commit/DIFF [nao verificado] -> construtor_c12 Codex (wt 092125, anexo o laudo; O280 por conta da regra ponto a ponto).
 - 15:23 colhido ORACULO-E6-43-DEFEITOS inteira_c15/r.rc (15:23 rc=1): Ran 19781 FAILED 2 = Fatia2RegistroTest (base) + core.tests.test_smoke_clique_ausencia_efeito atestado_como_falta, Chromium Fetch.fulfillRequest (classe FLAKE-SMOKE-CHROMIUM, 10 inteiras com a assinatura); o diff nao toca template/static/ausencia -> modulo isolado flake_c15 na mesma wt (precedente flake_c2).
-- 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
+- 14:36 aval CERCA-DO-DEV-0612-1435 recebido
+- 15:34 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR verif_c18s/r.rc (15:34 rc=0) -- verificador opus bloqueia 3: FuroDiario (furos_diarios.py:20) e preenchimento_marcos (calculadores.py:157) cegos a batida_sem_par; leitores crus de acesa x estado_da_lampada (chamados/juizes.py:571, cartorio.py:774/875/909/971, supra_juiz.py:414...); supra_juiz.py:590 sem_par_lavrado suprime COBRANCA_EM_DIA_COBERTO -> construtor_c19 Codex (LIMITE ate 10/12 04:27)
+- 15:33 superado INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c12/r.rc (15:29 rc=75) -- Codex LIMITE ate 10/12 04:27 (jsonl 'try again at'); construtor app/ refaz quando abrir
+- 15:33 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 construtor_o3/entrega.rc (15:30 rc=0) -- 66d5bdd95 verde (RED 14 falhas B2/B3/B4/M5 contra 48ba5ac9e; mutantes AVAL mortos; selos rc=0) -> verif_c3s verificador opus
+- 15:33 colhido DIA-DA-BATIDA-JUIZ-UNICO inteira_c15/r.rc (15:32 rc=1) -- FAILED 2: base Fatia2 + test_justificativa_sem_pk_c15:129 RED da propria obra ('erro' != 'sucesso') -> construtor_c16 Codex (LIMITE ate 10/12 04:27)
+- 15:33 colhido ORACULO-E6-43-DEFEITOS verif_c15s/r.rc (15:33 rc=0) -- verificador opus bloqueia 4: grade/vinculo_do_dia em janelas_de_pausa_do_dia x espelho/bordas/regua_defesa em pausa unica (escala/utils.py:2179); dinheiro sem caso/DIFF (dia_pago:429, export:1226, cartorio:766); termometro R1 tautologico (item 5 laudo_c8, DESENHO, B3 segue); testes fracos -> construtor_c16 Codex (LIMITE ate 10/12 04:27)
+- 15:33 Codex LIMITE ate 10/12 04:27: construcao de app/ (ORACULO c16, DIA c16, INTERVALO c12) espera; opus construtor so abre na petrea e sonnet e recusado pelo DISJUNTOR MODELO -- verificacoes seguem em opus (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
+- 15:30 superado ORACULO-E6-43-DEFEITOS verif_c15/r.rc (15:29 rc=75): Codex LIMITE -> verif_c15s
+- 15:30 superado ATELA-PERGUNTA-PROPRIA-SEM-PAR verif_c18/r.rc (15:29 rc=75): Codex LIMITE -> verif_c18s
+- 15:30 DESPACHO ORACULO-E6-43-DEFEITOS,ATELA-PERGUNTA-PROPRIA-SEM-PAR: verificacao -> sonnet por rc 75 LIMITE do Codex; RECUSADO pelo DISJUNTOR MODELO (model difere da sessao) -> agente verificador opus (model herdado), sem vaga, um por obra; laudos intermediarios, opus final segue depois
+- 15:28 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_c17/r.rc (15:25 rc=1): Ran 19777 FAILED 1 = so Fatia2RegistroTest (base) -> verif_c18 Codex (sha f43812192, mao unica: migration 0060 + ponto/)
 - 15:27 colhido ORACULO-E6-43-DEFEITOS flake_c15/r.rc (15:24 rc=0): test_smoke_clique_ausencia_efeito isolado na wt OK Ran 3 = flake Chromium; inteira_c15 = so base -> verif_c15 Codex (sha abcc035e6, anexos diff_obra+laudo_c8+r c13-c15); rotulo da linha da inteira_c15 corrigido 15:26->15:23 (hora lida sem date)
 - 15:27 construtor_o3 AVAL-CONFERIDO encerrou o turno esperando o proprio selo (sem entrega.rc) -> retomado por SendMessage, entrega.rc ao fim do selo
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
@@ -6082,6 +6092,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**07/12 15:30:00 disjuntor (NEGOU MODELO)** -- agente principal -- Agent verificador -- alvo sha1:58a1b6f861 (41 car., na trilha privada)
+
+**07/12 15:29:54 disjuntor (NEGOU MODELO)** -- agente principal -- Agent verificador -- alvo sha1:5485f81699 (43 car., na trilha privada)
 
 **07/12 15:28:16 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:10e2c876bd (276 car., na trilha privada)
 
