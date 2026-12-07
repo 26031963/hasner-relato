@@ -1,3 +1,5 @@
+PAREI: censo-AVAL-CONFERIDO-NO-CENSO-0712-1345 | espera Codex
+
 PAREI: censo-AVAL-CONFERIDO-NO-CENSO-0712-1345 | espera Codex -- RESPONDIDA por censo_c1 (13:49 rc=0; brief_c1.md, perguntas de lei 0) -> construtor opus
 
 PAREI: ! motor-PAR-C9-comercial-fora-dos-5-sitios | espera Ronald -- RESPONDIDA por PAR-C9-COMERCIAL-0712-1305 (13:05), substituido por PAR-C9-COMERCIAL-0712-1330 -- PAR c7 bloqueia 1: o vao C9 so zera HE se a exclusao chegar a MotorComercial.calcular_mes (motor_calculo_v2.py:3636-3637 soma, :3650-3656 lista da dobra/excedente, :3576/:3590 HE por par) e ao calculador (alimentacao.py:600-605); o aval PISTA-E-PAR-C9-0712-0945 so libera :557 :706 :2925 :3260 :3285 (base 2e3ccd605). Sem isso: comercial comum paga HE50 120 + HE100 240, feriado HE100 780, calculador HE50 120 + HE100 345 no vao C9 (devido 0, minutos a Gestao). Pedido: ! para MotorComercial.calcular_mes :3576 :3590 :3636-3656 so com o predicado C9 da lei (b) TRES-DECISOES item 2. Reversao: nada aplicado; REDs so na wt 66088a6cf. Segue: FOLHA, ORACULO, ATELA, DIA, INTERVALO
@@ -1092,6 +1094,14 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 14:07 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c7/r.rc (14:05 rc=0): verde local (Django real nao rodou) -> commit 5c0edd517 na wt; inteira_c7 na pista3 roda a foto 148a81fa7 de arvore identica (f78e08241); DIFF de frota na sombra antes do pouso
 - 14:07 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c10/r.rc (14:06 rc=0): achado: 10 regressoes c9 curadas em memoria; lei: L-032 x test_caso4_MORDE_uma_ponta_so_longe (166 pagos mantidos) e L-084 x test_i26_A3 (zero mantido) vao ao verificador -> commit 8dfb0d5d9 -> inteira_c10
 - 14:10 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR construtor_c16/r.rc (14:10 rc=0): bloqueia 1 -- Codex sem Django (0/18 smokes iniciados), codigo intocado -> smoke_c15: os 2 modulos smoke_clique no HEAD b67e22aee pela pista (reproduz ou instabilidade)
+- 14:15 colhido ORACULO-E6-43-DEFEITOS construtor_c14/r.rc (14:11 rc=0): E6 le turnos/dias por PK da apuracao comum, 9 recortes iguais ao main -> commit 2a1529bb0 na wt -> inteira_c14 (B3 laudo_c8 segue no merge)
+- 14:15 colhido PAR-PELO-TURNO construtor_c10/r.rc (14:11 rc=0): bloqueia 1 (banco main x c8). DECIDIDO PELA LEI PAR-C9-COMERCIAL-0712-1330 (PROIBIDO mexer no banco/filtro de trab_por_dia): banco do main prevalece; HE do par C9 = 0, banco no caso de ensaio comercial 5x2 E07-S21 = +5,2 h (840-0-528) | contestavel: as horas do vao C9 entram no banco -> commit c015b1d19 na wt -> construtor_c11
+- 14:15 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR smoke_c15/r.rc (14:12 rc=0): 2 modulos smoke_clique no b67e22aee OK Ran 13 -> as 3 falhas da inteira_c15 nao reproduzem isoladas -> inteira_c15b (mesma arvore)
+- 14:15 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 construtor_o1/censo.rc (14:13 rc=0): agente opus entregou bin/disjuntor.py::_aval_nao_conferido + casos (selo censo OK, mutantes mordem; test_disjuntor rc=0) -> commit c56889e38 na wt -> verif_c1 Codex
+- 14:17 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 construtor_o1/selos.rc (14:16 rc=0): selos do disjuntor verdes, 79 mutantes; agente opus afaa063 (ocioso, esperando o proprio selo) encerrado; wt c56889e38 intacta, verif_c1 segue
+- 14:18 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 construtor_o1/codex_pergunta.rc (14:17 rc=0): selo do wrapper verde na wt c56889e38 (lancado pelo agente antes de encerrado)
+- 14:21 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 verif_c1/r.rc (14:18 rc=0): bloqueia 3 (vinculo nega obras da fila 1 sem aval pos-marco; MARCO/ano pelo relogio; dispensa sem contexto) + 2 medias (confere.rc permissivo; mutantes de diagnostico)
+- 14:21 DESPACHO AVAL-CONFERIDO-NO-CENSO-0712-1345 c2: cura -> opus construtor (petrea bin/disjuntor.py) | verificacao -> Codex verif_c2
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -6040,6 +6050,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**07/12 14:20:10 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:1a1c5ea6ff (45 car., na trilha privada)
 
 **07/12 13:44:24 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:a8417cd624 (50 car., na trilha privada)
 
