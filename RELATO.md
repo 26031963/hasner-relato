@@ -1,3 +1,5 @@
+PAREI: censo-FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO | espera Codex
+
 PAREI: censo-SELOS-DE-HOST-VERMELHOS-NO-MAIN | espera Codex
 
 PAREI: ! motor-1935-PAR-PELO-TURNO-classe19 | espera Ronald -- construtor_c4 (20:42 rc=0, logs/PAR-PELO-TURNO/construtor_c4/r.md): classe 19 (extensao diurna apos 00h) fica vermelha na matriz (test_par_pelo_turno_matriz.py:695/699/715: sem_decisao [] x [('sem_decisao',300)]; 5.0 h x 0 h; [] x [('nao',300)]). Zero nasce na guarda da virada (janela_he.py:173/183, saida_efetiva); tirar so a guarda quebra 4 casos L-097/RAMO2(b) (20h-00h10: trabalhado 250->210 min, noturno 130->90). Cura que fecha a classe exige mudar o retorno projetado em ponto/motor_calculo_v2.py:1935-1947 ((01h D+1,0,01h D+1) -> (01h D+1,0,20h D)); replay: 1080 trabalhados, 780 base, 300 na Gestao, 0 h HE; mutante devolve as 3 falhas. motor_v2 = `!` (secao 4). Frase pronta: `libera motor_calculo_v2.py:1935-1947 na PAR fatia 1 classe 19` ou `classe 19 sai da fatia 1 para <obra>`. A fatia 1 (13 sitios) espera; o resto da fila anda.
@@ -723,6 +725,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 20:58 PUXADA FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO (espinha 4, sem dossie) -> Codex leitura_c1 (dossie: escritores do gravado x eventos por insumo)
 - 21:02 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_c3/r.rc (20:55 rc=1): labels=0, so selo de host test_alarme_vigia_a_sessao.sh. ACHADO (corrige as linhas 20:10/20:18/20:22 que diziam transitorio): sistematico -- bin/suite_impacto_host.sh:47 roda bin/tests/ em bwrap (--tmpfs /run, --unshare-pid) onde crontab -l = 'fopen: Permission denied' rc 1; o selo le o crontab vivo (:31). Voltas SELO c2, ATELA c8/c9, DIA c2/c3, PAR c3, ORACULO c3 NAO certificaram; refazem depois da cura.
 - 21:02 PUXADA SELOS-DE-HOST-VERMELHOS-NO-MAIN (obra existente, BACKLOG:1188; bug no caminho LEI-AKITA 6) -> Codex construtor_c1 vaga livre (wt -210036, brief_c1 com CENSO): o selo pergunta a fonte app/config/crons.py, nao o crontab vivo. 1a abertura recusada pelo CENSO (rc=2, sem brief): colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_c1/try1/r.rc (21:00 rc=2).
+- 21:06 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO leitura_c1/r.rc (21:01 rc=0): achado, dossie com matriz de 8 insumos (furos: desfazer retratacao, wizard de template em frota, ausencia/ferias sem efeito mensal, feriado passado, parametro empresa/CCT sem lavra), 0 perguntas de lei; DOSSIE/dossie_c1.md + brief_c1.md (CENSO) prontos; travada por vaga Codex (4/4 cheias)
+- 21:06 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_c3/r.rc (20:48 rc=0): bloqueia 5 (plantio data_hora, exportada com data_evento, troca de vinculo, reconciliacao automatica, colisao com PK retratada) + leitores divergentes -> construtor_c4 (vaga, 21:05; try1 rc=2 PRE_CHECK por bin/__pycache__ da volta, limpo e relancado)
+- 21:06 colhido DIA-DA-BATIDA-JUIZ-UNICO lotes_m21/r.rc (20:54 rc=0): achado, 21 sitios pendentes em 13 lotes; L1-L5 (6 sitios) abrem agora (L1 desvio/folga e L2 carimbo mao dupla; L3-L5 mao unica), L6-L13 esperam DIA c3/PAR/ATELA/BECO/EXPIRACAO; vaga para L1 quando abrir
+- 21:06 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_c4/try1/r.rc (21:04 rc=2)
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -5671,6 +5677,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**06/12 21:09:31 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:1b7cfba6b7 (59 car., na trilha privada)
+
+**06/12 21:09:31 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:1b7cfba6b7 (59 car., na trilha privada)
+
+**06/12 21:07:39 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:1b7cfba6b7 (59 car., na trilha privada)
 
 **06/12 21:00:39 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:66111136f3 (57 car., na trilha privada)
 

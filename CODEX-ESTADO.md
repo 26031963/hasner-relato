@@ -1,7 +1,61 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 21:01** · publicado em **06/12/2026 21:01** (UTC-3)
+> Ultima resposta processada: **06/12/2026 21:07** · publicado em **06/12/2026 21:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 21:07 · sessao 608e891ba949 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
+
+Entreguei a cura, a tabela RED-CERTO e o diff exato de `6460d5a56` em [app/r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:1). Na base, os 11 testes novos produziram 13 falhas de assertiva contando os subcasos. Com a cura, passaram 124 testes no ensaio em memória e caíram os 14 mutantes. Suíte Django e medição de frota [nao verificado]. A certificação fica com Code e opus. [Evidência](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:5)
+
+| Item | Resultado e mutante |
+|---|---|
+| A1 · Pausa mista | **510 min, carimbo 60** com a primeira pausa batida. Grade, cartório, vigia e relatório recebem o realizado corrigido. A defesa de régua segue singular porque lê `.longo`. Caíram o retorno antecipado por pausa batida e a redução ao primeiro par em cada leitor migrado. [RED e leitores](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:9) |
+| A2 · Teto | Histórico e portas do motor separam **780/732** na quarta sem célula. A saída pertence a **03/09**, também a data civil da retenção por férias. No ensaio, a sobra das 17:30 vetou o período aberto e a projeção de `turnos_abertos` deu **0**. Retirar os marcos datados da porta do motor voltou a fechar 780 min. [Caso e efeito](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:10) |
+| A3 · Dono posicional | **555 min, `aberto=False`, ESTRUTURA** na fixture. Retirar a exclusão das PKs consumidas às 12:45 e 17:00 devolveu BATIDA. [RED](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:11) |
+| A4 · Corte | A S de 11:59 ficou fora do retrato já carregado. No C9, a linha **780/732** começa às 06:30. Caíram a recarga do E6 e a seleção própria do C9 sem `ate`. [REDs](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:12) |
+| A5 · L-114 | Comando e placar declaram a medição compartilhada com o espelho. Caiu o texto mutante de certificador independente. A redação para `crons.py` está no relato para o opus. [Contrato](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:13) · [Texto proposto](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:35) |
+| CSV civil | E 07:00/S 23:01 publica **2 civis**. Caiu `batidas_civis = 0`. [RED](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:14) |
+| B · Série | `realizada-v2` agrega e compara somente pontos da própria versão. A foto `batida-crua-v1` fica arquivada. Caiu a remoção do filtro de versão. [Teste e publicação](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:15) | [nao verificado]
+| C · Dono propagado | Nas divergências reproduzidas, **col922 29/10 → BATIDA, origem 28/10** e **col1010 05/11 → BATIDA, origem 04/11**. Caíram a remoção da propagação, a atribuição só por vizinhança ímpar e a retirada da origem do CSV. [Casos](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:16) |
+
+**PAREI !** As portas do motor ainda descartam o mapa de DNA para templates com segundo intervalo. A quarta sem célula está coberta. A equiparação do caso vizinho com DNA congelado exige aval para mexer no motor. O valor gravado de `turnos_abertos`, as rubricas, o TXT e a série de produção ficam [nao verificado]. [Limite da entrega](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:10)
+
+## 06/12 21:05 · sessao a2466b4d2dd2 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
+
+O selo agora consulta as entradas declaradas em `app/config/crons.py`. Ele exige a chamada de `bin/alarme_sessao_ociosa.py` e rejeita chamadas de `alarme_sem_fatia`. [test_alarme_vigia_a_sessao.sh:58](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:58)
+
+- O HEAD deu RED com “o crontab nao chama” usando um dublê de `crontab -l`. O selo corrigido passou fora do `bwrap`, inclusive com o mesmo dublê. `bash -n` passou e `shellcheck` estava indisponível. [red_head.txt:6](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/app/construtor_c1/red_head.txt:6), [verde.txt:5](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/app/construtor_c1/verde.txt:5) [nao verificado]
+- Os três mutantes deram RED. M1 removeu a entrada do alarme da sessão. M2 acrescentou uma entrada que executa `alarme_sem_fatia.sh`. M3 removeu a entrada da sessão e deixou o nome exato só em comentário. [mutantes.txt:5](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/app/construtor_c1/mutantes.txt:5)
+
+O `bwrap` recusou criar o namespace nas duas tentativas. O RED e o verde no sandbox da volta ficam pendentes para a sessão. O relatório e as evidências estão em `app/construtor_c1/`, dentro da área de escrita autorizada. [r.md:1](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/app/construtor_c1/r.md:1) [nao verificado]
+
+## 06/12 21:03 · sessao 4f9715670486 · SELO-LE-O-RELATO-ROTACIONADO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: isolar o recorte por arquivo e ignorar cercas em comentários HTML | onde: app/core/tests/registro_relato.py:19
+
+## Bloqueios da c3
+
+1. **Uma cerca aberta no vivo atravessa a rotação.** Simulei os dois arquivos separadamente, em memória. Com o pedido completo só no arquivo histórico, ambos os guardas passaram. Acrescentei apenas uma cerca aberta no fim do vivo, de crases ou de tis, e o Python acusou seção ausente enquanto o host saiu `1` pelos quatro contratos. No sentido inverso, um pedido incompleto no vivo passou nos dois guardas quando a cerca aberta fez o recorte engolir os nomes de uma seção alheia no arquivo histórico. A leitura junta os arquivos antes de procurar o fim da cerca e da seção. `app/core/tests/registro_relato.py:19` · `app/core/tests/registro_relato.py:31` · `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:266` · `bin/tests/test_relato_guarda_pedido_de_patch.sh:331`
+
+2. **Uma cerca escrita dentro de um comentário HTML esconde um pedido válido.** Coloquei `<!--`, uma linha com três crases ou três tis, e `-->` antes de um pedido completo no mesmo arquivo. O recorte da c2 encontrou o pedido. Na c3, ambos os guardas ficaram vermelhos por seção ausente. Também reproduzi o falso verde inverso na c3: um pedido inteiro entre `<!--` e `-->` contou como seção válida. `app/core/tests/registro_relato.py:30` · `app/core/tests/registro_relato.py:41` · `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:266` · `bin/tests/test_relato_guarda_pedido_de_patch.sh:331`
+
+## Contraprovas e escopo
+
+- **Os dois bloqueios da c2 foram curados nos casos originais.** Retirei as duas seções reais e inseri só o título e os quatro nomes em um bloco cercado. A c2 passou no Python e no host. A c3 deu seção ausente no Python e `rc=1` pelos quatro contratos no host, com crases e com tis. Ao recolocar o recorte da c2 na c3, as novas contraprovas falharam nos dois guardas. Com um pedido completo e os quatro nomes exclusivamente dentro dele, a contraprova da c2 falhou e os dois guardas da c3 passaram. `app/docs/RELATO-ARQUIVO.md:25547` · `app/docs/RELATO-ARQUIVO.md:35786` · `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:293` · `bin/tests/test_relato_guarda_pedido_de_patch.sh:363`
+- **RED anterior à migração.** O registro da falha no main aponta para a leitura do vivo após o arquivamento. Na cópia, os quatro nomes estão ausentes do vivo, começando por `url_autorizar_marcados` na ordem da asserção Python. Com a leitura restrita ao vivo, o host da c3 saiu `1` pelos quatro contratos ausentes. Na cópia íntegra, o host saiu `0`, derrubou os seis mutantes embutidos e os oito casos Python passaram com `unittest` e substitutos dos imports Django. Identidade e execução do `HEAD` Git, Django nativo e Ruff fixado [nao verificado]. `app/docs/RELATO.md:655` · `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:269` · `bin/tests/test_relato_guarda_pedido_de_patch.sh:341` · `bin/tests/test_relato_guarda_pedido_de_patch.sh:418` · `app/requirements.txt:34`
+- **Guardas preservadas.** Retirar o pedido e seu identificador dos dois arquivos, mantendo os quatro nomes no restante, derrubou ambos os guardas. Retirar cada nome de apenas uma das duas seções derrubou ambos pelo nome correspondente, nas oito combinações. Os testes mataram os mutantes de leitura só do arquivo histórico, ordem invertida, separador omitido, Latin-1, bytes inválidos ignorados, arquivo ausente tolerado e recorte limitado à primeira seção. Uma citação em cerca aberta até o fim do mesmo arquivo foi rejeitada com crases e com tis. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:265` · `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:303` · `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:320` · `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:341` · `bin/tests/test_relato_guarda_pedido_de_patch.sh:332`
+- **Mutantes sobreviventes.** Alterei cada guarda para julgar só a primeira seção, mantendo o recorte com todas as seções. O mutante Python passou nos oito casos. O mutante do host passou na cópia íntegra e preservou os seis diagnósticos internos. Com uma segunda seção sem `autorizar_he_marcados`, ambos os mutantes passaram e ambos os guardas intactos reprovaram. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:268` · `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:320` · `bin/tests/test_relato_guarda_pedido_de_patch.sh:331` · `bin/tests/test_relato_guarda_pedido_de_patch.sh:409`
+- **Escopo.** O diff fornecido altera três arquivos de teste. Os três blobs da cópia e os três da c2 reconstruídos em memória bateram com os prefixos do anexo. A árvore completa dos commits [nao verificado]. `app/core/tests/registro_relato.py:23` · `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:293` · `bin/tests/test_relato_guarda_pedido_de_patch.sh:350`
+
+## Censo da próxima rotação
+
+| Leitor | Efeito |
+|---|---|
+| Selo de cortes | Fica vermelho se a rotação levar `SEUS-CORTES:INICIO`. O marcador está no vivo da cópia. A checagem isolada passou com ele e falhou após sua retirada em memória. `bin/tests/test_cortes_registrados.sh:18` · `app/docs/RELATO.md:6228` |
+| Selo da hora da seção | Só consulta o vivo. O juiz retornou `3` com o conteúdo atual em um `blame` simulado, pois viu zero títulos no formato exigido. Com um título datado de controle, retornou `0`. O script converte `3` em vermelho. `git blame` real [nao verificado]. `bin/tests/test_hora_da_secao_nao_e_futura.sh:23` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:55` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:76` |
+| `Fatia2LimiteDeDecisaoTest` | Também usa o recorte compartilhado e está sob `@skip`. O selo de host encontrou um único arquivo Python leitor, com quatro contratos. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:185` · `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:250` · `bin/tests/test_relato_guarda_pedido_de_patch.sh:286` |
+| Inventário da Grade | Lê o vivo indiretamente. Os 21 casos passaram com o vivo íntegro e com o corpo retirado em memória. Referências por número de linha continuam sujeitas a perder a evidência quando o texto é movido. `bin/tests/test_grade_fonte_em_dados.py:912` · `bin/gerar_inventario.py:374` · `bin/gerar_inventario.py:388` |
+| UI-CAL, seção pinada, prova no Stop e alarme de sessão | UI-CAL lê `calendario.py`. Seção pinada e prova no Stop/commit usam relatos montados pelos testes. O selo do alarme passa `PAREI` ao juiz como argumento e confere a referência no fonte. `app/colaboradores/tests/test_ui_cal_competencia.py:209` · `app/core/tests/test_no_relato_tem_secao_pinada.py:44` · `bin/tests/test_relato_prova_no_stop.sh:20` · `bin/tests/test_relato_prova_no_stop.sh:37` · `bin/tests/test_alarme_vigia_a_sessao.sh:17` · `bin/tests/test_alarme_vigia_a_sessao.sh:64` |
 
 ## 06/12 21:01 · sessao b4c5b6d7c32a · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · leitura · origem=Code
 
@@ -433,32 +487,4 @@ RESUMO: bloqueia 2 | proximo: reconhecer títulos Markdown fora de blocos de có
 
 **Escopo.** Os três arquivos reconstruídos em memória bateram com os hashes do anexo. O diff se limita ao helper de teste, ao teste da Fatia 2 e ao selo de host. O teste Python rodou com `unittest` e substitutos dos imports Django. A identidade do `HEAD` e dos commits, o Django nativo e o Ruff fixado ficam [nao verificado]. `app/core/tests/registro_relato.py:16` · `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:258` · `bin/tests/test_relato_guarda_pedido_de_patch.sh:330` · `app/manage.py:11` · `app/requirements.txt:34`
 
-## 06/12 20:37 · sessao ef55718f52e2 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-Deixei a cura dos seis bloqueios no diff local e entreguei o [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:1) com as asserções, os mutantes e o censo dos leitores. O lote agora recusa com `DATA_EM_DISPUTA` uma saída overnight sem data declarada quando o slot mudaria a competência, antes de consultar a exportada. [RED do lote](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:9)
-
-Nove cenários falharam por asserção na base `25148ecef` e passaram com a cura. Os 13 mutantes caíram. Os testes focados e vizinhos sem banco passaram, e o Ruff 0.17.4 ficou limpo nos 18 arquivos Python alterados. [Resultados](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:23)
-
-A descoberta completa de `api/tests` registrou `Ran 107 tests` e `FAILED (errors=88)` por dependências Django ausentes. A execução com ORM, os tetos de consultas e o efeito em folha ou TXT ficam [nao verificado]. [Bloqueio de verificação](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:27)
-
-## 06/12 20:36 · sessao 3c6e31512dfb · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
-
-Implementei os quatro reparos e deixei o diff na cópia, com o HEAD em `6b7029838`. O [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:1) contém as asserções vermelhas, os resultados verdes, os mutantes e o censo dos leitores.
-
-Os quatro REDs falharam na base com 8 falhas de asserção e passaram após a cura. Cada mutante voltou a derrubar o RED correspondente. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:6)
-
-- **B1** — Voltar a escolher a primeira ou a última lâmpada pelo tipo fez o intervalo responder pela ponta do turno. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:10)
-- **B2** — Exigir o marcador na ata para a projeção sem destino consultar o lastro voltou a trocar `None` por `False`. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:11)
-- **B3** — Retirar a trava da Empresa e manter o `atomic` voltou a permitir alteração da ata entregue na inter intercalação determinista. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:12)
-- **B4** — Omitir o marcador de `marcos_apagados` derrubou supra-juiz, placar e relatório. Voltar a exigir `dia['ponta_sem_par']` derrubou só o supra-juiz. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:13)
-
-Os seis módulos principais deram **`Ran 91 tests` · `OK`**. O Ruff local `0.17.4` passou sem B023/F401. O relatório registra os módulos que falharam na importação por dependências ausentes e os casos do supra-juiz reexecutados em memória. A suíte integral com Django e a certificação ficam **[nao verificado]**. [Suítes](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:24) [nao verificado]
-
-## 06/12 20:27 · sessao c4a9b25755e9 · - · - · origem=Ronald (tmux)
-
-- As duas APIs devolveram `('ignorada_intervalo', None, None)` no HEAD quando a segunda leitura viu uma janela menor. A porta já havia recusado pela entrada existente. Repassar a decisão da porta às cascas preserva o registro que motivou a recusa. `api/views.py:680`, `api/views_core.py:669`, `ponto/registro_batida.py:194`.
-- Uma batida exatamente à meia-noite da competência seguinte elevou o volume de quatro para cinco no HEAD. O ensaio em memória com fim no último instante do dia voltou a quatro, preservando a primeira borda. `ponto/services/dias_em_aberto.py:106`, `ponto/turnos.py:2934`.
-- Atualizar a impressão `_ult` em memória mudou o selo de tela de `Ran 7 tests / FAILED (failures=1)` para `Ran 7 tests / OK`. O gerador passou de divergência no `MAPA.md` para igualdade dos dois documentos com os totais de rotas fornecidos pelo mapa. Descoberta real de rotas [nao verificado]. `core/juizes.py:811`, `escala/services/furos_diarios.py:264`, `core/tests/test_contract_juiz_tela.py:34`, `docs/MAPA.md:239`.
-- A descoberta das APIs no HEAD deu `Ran 107 tests / FAILED (errors=88)` com dependências Django ausentes. O cache local tem Ruff 0.17.4 e a cópia fixa 0.16.4. `api/tests/test_situacao_leitor_cru_pelo_juiz.py:5`, `requirements.txt:34`.
-
-_11062 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11065 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
