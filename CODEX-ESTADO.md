@@ -1,7 +1,102 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 13:29** · publicado em **07/12/2026 13:31** (UTC-3)
+> Ultima resposta processada: **07/12/2026 13:37** · publicado em **07/12/2026 13:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 13:37 · sessao 13d92df6c038 · PAR-PELO-TURNO · construtor · origem=Code
+
+Implementei a cura c9 na cópia `898a9e4da`. Restaurei `MotorComercial.calcular_periodo` byte a byte ao c7. No cálculo mensal, o fecho C9 de 840 min manteve 840 min trabalhados, zero HE automática, saldo de −0,8 h no 5×2 e conferência de 840 min na Gestão simulada. [Motor Comercial](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/motor_calculo_v2.py:3512) · [Controles](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:85)
+
+No calculador, escolhi `nao_decide` para declarar a falta de teto nas cinco rubricas de HE e preservar o trabalho e a indenização. A exclusão usa a duração do fecho, o teto do DNA e os segmentos já montados, com uma chamada a `do_dia`. [Calculador](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/calculador/alimentacao.py:619)
+
+**Medição em memória** — 27 testes passaram, os 10 mutantes falharam por asserção e a classe 19 repetiu as mesmas nove falhas do c7. Os nove controles sem C9 conservaram a HE da base. [Resultados](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:36) [nao verificado]
+
+- Recolocar C9 na soma gerou 120/300 min de HE50/HE100 no par regular. Recolocá-lo na lista da dobra devolveu 780 min de HE100 ao C9. [Mutantes do Comercial](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:68)
+- Repor a base integral do calculador devolveu 120/345 min de HE50/HE100. Retirar a declaração de teto ausente devolveu os mesmos valores sem causa declarada. [Mutantes do calculador](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:68)
+- Restaurar o filtro semanal do c8 fez o saldo cair de −0,8 h para −8,8 h. Os cinco mutantes adicionais estão descritos com as respectivas saídas. [Mutantes do banco e do feriado](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:68)
+
+O commit e a retirada do relatório da árvore ficaram bloqueados pelos limites de escrita da cópia. O [r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:1) contém o diff stat, os hunks, as medições e o corpo do commit. Suíte com Django real, certificação pelo Code e pelo opus, e produção ficam **[nao verificado]**. [nao verificado]
+
+## 07/12 13:36 · sessao 68c0c416aee8 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+A cura da c13 está na cópia. O POST vincula a PK escolhida entre os turnos abertos julgados pelo núcleo. O corte de 48h vale só para o GET. Entrada fechada, retratada ou de outro colaborador gera recusa explícita. As aprovações avulsa e em lote recusam saída informada sem entrada apurável. [POST](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/views.py:1637) · [Aprovação](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/services/justificativa.py:132)
+
+**186 testes sem banco passaram.** Os sete REDs deram 13 falhas de asserção no pai e passaram na cura. O formulário enviado após 48h chegou ao escritor uma vez em cada modo. A escolha das 19h chegou com **PK 2 e 2h**. Passaram os controles da virada, das três cascas S148 com PK 1 e do julgamento de tipo cru. [REDs e controles](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:21) [nao verificado]
+
+Os mutantes falharam como esperado ao restaurar o `value` comum, aceitar a primeira entrada pelo dia, reaplicar as 48h no POST com FK vazia, gravar FK vazia no lugar da recusa, suprimir a guarda do DP, preservar a FK antiga da pendente e permitir a troca de entrada sem nova hora de saída. [Saídas dos mutantes](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:37)
+
+O `HEAD` segue na base. O índice da worktree fica fora das raízes autorizadas, então o stage e o commit ficaram pendentes. O `r.md` permanece na cópia com o diff stat, os hunks e a mensagem de commit. Suíte inteira e controles ORM [nao verificado]. [Entrega ao Code](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:57) [nao verificado]
+
+## 07/12 13:35 · sessao 600f6a7b07d9 · ORACULO-E6-43-DEFEITOS · verificador · origem=Code
+
+RESUMO: bloqueia 4 | proximo: publicar dia e bordas pelo juiz comum e repetir os REDs pela regra | onde: app/ponto/turnos.py:1798
+
+**Reprovo o pouso de `65548173c` na volta `verif_c5`.** Os quatro bloqueios são a geometria exclusiva do E6, a perda de força dos selos, a falta de prova do alcance financeiro da obra inteira e a mistura de métodos na série R1. A inteira de 19.778 testes, com um vermelho de base permitido e 43 falhas esperadas, é a execução informada. A confirmação independente da inteira fica [nao verificado]. Os recortes comportamentais abaixo foram executados em memória, com dublês de infraestrutura e sem executar o motor. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:246` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:268`
+
+### 1. O E6 ainda tem um julgamento paralelo
+
+O piso deixou de chamar `medir_realizado_dos_turnos` para obter o total. O núcleo soma as marcas e reusa os auxiliares de pausa e de fecho. O c11, porém, cria um segundo `Turno` sujeito a regras exclusivas do E6. Exige `hi` e `hf` no minuto exato do marco, exatamente uma PK no miolo e ausência de reivindicação concorrente. Em seguida, elimina **turnos inteiros** que compartilhem qualquer PK com esse trecho e dá prioridade ao novo mapa de dias. Isso muda borda e dia depois da decisão de `periodos_do_dia`. `app/ponto/calculador/nucleo.py:93` · `app/ponto/juiz_batida.py:311` · `app/ponto/turnos.py:1798` · `app/ponto/turnos.py:1926` · `app/ponto/turnos.py:1981` · `app/ponto/management/commands/e6_oraculo.py:165`
+
+**Contraexemplo reproduzido além de 262/502.** DNA `19:00–03:00`, batidas `19:00 E`, `23:00 S`, `03:01 E`, com a luz de saída às `03:01`. O juiz fecha às `03:01`, dando **481 min brutos**. O mapa de papéis sai vazio pelo miolo solitário, o trecho exclusivo é recusado pelo minuto e o E6 dá **240 min em D e zero em D+1**. Trocar só o tipo gravado da última PK de `E` para `S`, com a ata idêntica, faz o E6 dar **481 min em D** e muda o dia da PK. Com a luz às `03:00` exatas, ambos os tipos dão **480 min**. O teste atual de `03:01` exige apenas que a tupla de trechos fique vazia. O piso e o dia ficam sem asserção. `app/docs/LEIS.md:119` · `app/ponto/juiz_batida.py:293` · `app/ponto/juiz_batida.py:323` · `app/ponto/turnos.py:1450` · `app/ponto/turnos.py:1836` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:305`
+
+O R1 também usa duas geometrias dentro do mesmo comando. No controle exato, piso e evidência põem a PK das `03:00` no turno fechado de D, enquanto `batida_fora_de_turno` ainda a acusa como entrada aberta em D+1 ao ler os turnos originais. O sinal pode determinar dono `BATIDA`. Além disso, `_caudas_por_dia` ainda reagrupa a sequência crua pelo corte de 8/14 h para propagar o dono. `app/ponto/management/commands/e6_oraculo.py:86` · `app/ponto/management/commands/e6_oraculo.py:187` · `app/ponto/management/commands/e6_oraculo.py:218` · `app/ponto/management/commands/e6_oraculo.py:237` · `app/ponto/management/commands/e6_oraculo.py:293` · `app/ponto/calculador/nucleo.py:267`
+
+### 2. Motor, dinheiro e os itens do laudo c8
+
+- **Itens 1 e 2, guarda e censo.** Em `6f20cebb6`, `mi` tinha dois pares aninhados e `len(mi) == 2`. Em c11 é uma tupla plana de quatro horas. A guarda `len(mi) > 2` **volta a disparar** e impede a carga do DNA nas duas portas. O histórico também volta a passar sem mapa de DNA no segmento com `intervalo2`. O caso `17:30→06:30`, com DNA `21:30→05:42`, muda de **0 para 780 min** frente à c8. O teto de **732 min** deixa de separar o par nas duas portas do motor. O teste fixa o par fechado e os 780 min de realizado. Ele não apura folha ou rubrica. `6f20cebb6:app/ponto/turnos.py:1599` · `app/ponto/turnos.py:1575` · `app/ponto/turnos.py:2091` · `app/ponto/motor_calculo_v2.py:515` · `app/ponto/motor_calculo_v2.py:975` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:404`
+- **c11 isolado, os quatro leitores.** Fechamento e motor chamam o mapa de papéis sem pedir `trechos_da_ata_e6`. Espelho e `bordas_realizado` leem os campos originais `apuracao.dias` e `apuracao.turnos`. A inspeção do caminho mostra que a geometria nova muda o piso do E6 e fica fora do valor devolvido a esses quatro leitores. O **0 → 780** acima vem da restauração de c9 frente à c8. Valor por rubrica, alcance em frota e hashes da exportada ficam [nao verificado]. `app/ponto/services/fechamento.py:404` · `app/ponto/motor_calculo_v2.py:548` · `app/ponto/services/espelho.py:462` · `app/ponto/services/espelho.py:616` · `app/ponto/services/espelho.py:1285` · `app/ponto/services/bordas_realizado.py:68` · `app/ponto/turnos.py:3270`
+- **Item 3, MÃO ÚNICA.** A classificação continua aplicável. A obra inteira também altera a alimentação usada pelo espelho ao chamar o fechamento por fatia. A prova financeira disponível termina no par de 780 min. Reversão e prova de frota ficam [nao verificado]. A regra vigente prevê exceção operacional para o Espelho Online, de modo que sombra e DIFF antecipado não são requisitos universais dessa leitura. `CLAUDE.md:154` · `bin/mao_unica.py:22` · `app/ponto/services/espelho.py:1204` · `app/ponto/services/fechamento.py:266` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:20`
+- **Item 4, envelope de 26 h.** O ramo de fecho em fluxo de c11 coincide com o de `eff4a728f`. A aplicação de teto do dia com envelope de 26 h e a exceção da L-084 já têm cortes registrados. A remoção do selo com template vivo continua sendo perda de cobertura. `eff4a728f:app/ponto/turnos.py:1428` · `app/ponto/turnos.py:1489` · `app/docs/PROMPTS.md:1484` · `6f20cebb6:app/ponto/tests/test_h_portao_teto_do_dia.py:49`
+- **Itens 5 a 7.** O item 5 foi curado para a leitura direta do total, mas permanece aberto para a geometria e os sinais do R1. O item 6 permanece parcialmente aberto pelos selos abaixo. O item 7 é de escopo: os números do laudo, 8 commits, 28 arquivos, `+1648/-451`, conferem incluindo `d3debab50`. A volta posterior tem 3 commits, 11 arquivos e `+403/-246`. `app/ponto/calculador/nucleo.py:93` · `app/ponto/management/commands/e6_oraculo.py:237` · `app/core/tests/test_medida_turno_do_par.py:299` · `laudo_c8.md:11` · `diff_c9_c11.patch:1`
+
+### 3. REDs e força dos selos
+
+| Teste ou grupo | Resultado frente à c8 | [nao verificado]
+|---|---|
+| Saída pela ata e dois testes noturnos novos | **REDs reproduzidos pelo número certo**. A saída pela ata dá 262 contra 502. Os dois noturnos dão 240 contra 480. Os controles negativos só verificam ausência de trecho e deixam passar o defeito de `03:01`. `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:80` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:268` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:291` |
+| Saída julgada injetada e pausa mista | **REDs de arquitetura reproduzidos**. A c8 chama o total do realizado e dispara o mock. Em c11, a pausa mista afirma **500/100/60**. O teste das duas PKs no mesmo instante passa em ambos, apesar do nome `test_RED`. `6f20cebb6:app/ponto/calculador/nucleo.py:109` · `app/ponto/tests/test_e6_oraculo_le_geometria.py:32` · `app/ponto/tests/test_e6_oraculo_le_geometria.py:47` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:465` |
+| Janela, madrugada, vão, pausa curta e quarta noturna | O novo teste de janela falha na c8 no subcaso **540** porque o mock fornece **600** ao realizado. O subcaso **480** já diverge na c8. A comparação de janela sem esse mock, os casos de madrugada, vão e pausa curta e o recorte histórico/grade/sobra da quarta passam em ambos. A nova grade exige explicitamente `05:42` e `07:30`. As portas do motor da quarta foram inspecionadas em código. `app/ponto/tests/test_e6_janela_declarada_nao_e_divergencia.py:67` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:70` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:97` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:106` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:661` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:717` |
+| Intervalo2, envelope e caudas | O teste de 780 removeu a **porta histórica** daquele caso. Saiu o caso de **961 min** sem DNA com template vivo. Nas caudas `col922` e `col1010`, o caminho com espelho real trocou os pares exatos **577/402** e **982/687**, dono e origem no CSV, por acordo dentro de **10 min**. As provas de PK e as asserções com espelho simulado ficaram. `6f20cebb6:app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:361` · `6f20cebb6:app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:844` · `6f20cebb6:app/ponto/tests/test_h_portao_teto_do_dia.py:49` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:423` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:875` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:922` |
+| Série, CSV, ajuda e censo | Os vermelhos de versão e texto são de metadado. Rodada vazia com versão passada explicitamente já passava na c8. A contagem `B1` termina em **2**, igual à c8. O diff acumulado acrescenta só o comentário à entrada do censo. O selo shell passou em c11. `app/core/tests/test_r1_termometro_uma_medicao.py:50` · `app/core/tests/test_r1_termometro_uma_medicao.py:91` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:446` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:839` · `app/core/tests/test_medida_turno_do_par.py:299` · `bin/tests/test_r1_termometro_uma_medicao.sh:22` |
+
+### 4. Série R1, autorizações e LEI-AKITA
+
+**A série mistura dois métodos sob `batida-cadastro-v4`.** c10 e c11 têm o mesmo carimbo, embora c11 mude o piso de 240 para 480 no caso noturno. Reproduzi em memória que duas competências carimbadas por esses dois commits entram na mesma série e geram variação entre si. A existência de rodadas c10 arquivadas fica [nao verificado]. O cron ainda descreve a medição compartilhada anterior. `6e7fa2247:app/core/placar_estrutural.py:45` · `app/core/placar_estrutural.py:55` · `app/ponto/management/commands/e6_oraculo.py:503` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:275` · `app/config/crons.py:1083`
+
+A revisão do diff confirmou **um novo predicado de juiz na prática**, com retorno aos turnos originais quando ele se abstém. O registro de juízes, os escritores, os `except Exception` e os mecanismos de skip/xfail ficam fora das alterações c9–c11. Os escritores de CSV e série e os `except` do comando já existiam. O arquivo do motor está intacto, inclusive `:2691` e `:1935–1947`. A guarda da exportada continua no fechamento. Escrita ou alteração de gravado em produção fica [nao verificado]. `app/ponto/turnos.py:1798` · `app/ponto/turnos.py:1981` · `app/ponto/management/commands/e6_oraculo.py:375` · `app/ponto/management/commands/e6_oraculo.py:492` · `app/ponto/motor_calculo_v2.py:1935` · `app/ponto/motor_calculo_v2.py:2691` · `app/ponto/services/fechamento.py:39`
+
+Os três corpos declaram `padrao=Single Source of Truth`. Pela exigência de conferir o padrão contra o diff, o resultado é este. `CLAUDE.md:58` · `app/docs/PLANO-PADROES.md:53`
+
+- **c9 `b19b22790`. Parcial.** Restaura a origem de `mi`, mas a versão daquele commit cria no núcleo suas próprias decisões de dia, última saída e teto. `b19b22790:app/ponto/turnos.py:1582` · `b19b22790:app/ponto/calculador/nucleo.py:59`
+- **c10 `6e7fa2247`. Parcial.** O piso volta a ler turnos e datas por PK da mesma apuração. A atribuição de dono ainda usa a sequência histórica cortada à parte. `6e7fa2247:app/ponto/management/commands/e6_oraculo.py:165` · `app/ponto/management/commands/e6_oraculo.py:237`
+- **c11 `65548173c`. Reprovado.** A fonte das duas pontas é a declarada no selo. A decisão de aceitar essas pontas, substituir turnos e reatribuir PKs é exclusiva do E6. O `juizes novos=0` não descreve esse comportamento. O censo também deixa de fora consumidores do dono, como as pautas e a lista de teto. `app/ponto/juiz_batida.py:323` · `app/ponto/turnos.py:1798` · `app/ponto/turnos.py:1926` · `app/ponto/turnos.py:1981` · `app/ponto/management/commands/pautas_discordantes.py:103` · `app/ponto/services/teto_na_lista.py:87`
+
+## 07/12 13:35 · sessao f3c601ffb40f · - · - · origem=Ronald (tmux)
+
+- A guarda de duas pausas voltou a funcionar nas duas portas. A c8 devolvia `mi` aninhado com comprimento 2 e a c11 devolve quatro horários planos. Com isso, `len(mi) > 2` volta a impedir a leitura do DNA de quatro marcos pelo motor. A fixture 17:30–06:30 passa de 0 a 780 min entre c8 e c11. O teste fixa o par fechado e os 780 min nas duas portas. O valor de cada rubrica e o impacto de frota seguem [nao verificado]. [turnos.py](/home/ronald/codex_ws/65548173c8c054ff91731fc099e71cda6f304be5/app/ponto/turnos.py:1575) · [motor_calculo_v2.py, períodos](/home/ronald/codex_ws/65548173c8c054ff91731fc099e71cda6f304be5/app/ponto/motor_calculo_v2.py:515) · [motor_calculo_v2.py, juiz](/home/ronald/codex_ws/65548173c8c054ff91731fc099e71cda6f304be5/app/ponto/motor_calculo_v2.py:977) · [teste](/home/ronald/codex_ws/65548173c8c054ff91731fc099e71cda6f304be5/app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:404)
+- Em c11 isolado, fechamento e motor recebem o mesmo mapa de papéis. Espelho e vigia usam os campos originais de turno e dia da apuração. O E6 é o leitor do trecho adicional. O calculador com `pares=` segue o ramo anterior. Efeito em exportada gravada [nao verificado]. [fechamento.py](/home/ronald/codex_ws/65548173c8c054ff91731fc099e71cda6f304be5/app/ponto/services/fechamento.py:404) · [motor_calculo_v2.py](/home/ronald/codex_ws/65548173c8c054ff91731fc099e71cda6f304be5/app/ponto/motor_calculo_v2.py:548) · [espelho.py](/home/ronald/codex_ws/65548173c8c054ff91731fc099e71cda6f304be5/app/ponto/services/espelho.py:616) · [bordas_realizado.py](/home/ronald/codex_ws/65548173c8c054ff91731fc099e71cda6f304be5/app/ponto/services/bordas_realizado.py:68) · [e6_oraculo.py](/home/ronald/codex_ws/65548173c8c054ff91731fc099e71cda6f304be5/app/ponto/management/commands/e6_oraculo.py:165) · [nucleo.py](/home/ronald/codex_ws/65548173c8c054ff91731fc099e71cda6f304be5/app/ponto/calculador/nucleo.py:158)
+- **Contraexemplo reproduzido em memória.** DNA 19:00–03:00 e batidas 19:00 E, 23:00 S, 03:00 E. A ata fecha às 03:00 e o E6 dá 480 min. Deslocando só a última batida e a luz do `hf` para 03:01, `periodos_do_dia` fecha às 03:01, mas o filtro adicional da c11 recusa o trecho. O E6 dá 240 min e põe a terceira PK no dia seguinte. A L-087 corresponde a 481 min com essas bordas sem pausa. O teste do `hf` deslocado exige a recusa do trecho. A reprodução usou as funções da cópia e substituições de infraestrutura em memória, sem executar o motor. [juiz_batida.py](/home/ronald/codex_ws/65548173c8c054ff91731fc099e71cda6f304be5/app/ponto/juiz_batida.py:293) · [turnos.py](/home/ronald/codex_ws/65548173c8c054ff91731fc099e71cda6f304be5/app/ponto/turnos.py:1798) · [L-087](/home/ronald/codex_ws/65548173c8c054ff91731fc099e71cda6f304be5/app/docs/LEIS.md:119) · [teste](/home/ronald/codex_ws/65548173c8c054ff91731fc099e71cda6f304be5/app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:305)
+- A fixture da grade passou a distinguir 05:42 e 07:30. O assert por conjunto aceita horários trocados entre dias e duplicados. O teste de duas pausas retirou a porta histórico. Também saiu o teste de fechamento de 961 min quando só o template vivo declarava 07:00–19:00. Segue o teste de 25 h com chamador sem marcos. [teste da grade](/home/ronald/codex_ws/65548173c8c054ff91731fc099e71cda6f304be5/app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:735) · [teste de duas pausas](/home/ronald/codex_ws/65548173c8c054ff91731fc099e71cda6f304be5/app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:423) · [teste das 26 h](/home/ronald/codex_ws/65548173c8c054ff91731fc099e71cda6f304be5/app/ponto/tests/test_h_portao_teto_do_dia.py:44)
+- A classificação MÃO ÚNICA permanece aplicável. A regra de dinheiro tem cláusulas diferentes para cálculo operacional online e competência guardada. Sombra, reversão, variação por rubrica e integridade do gravado seguem [nao verificado]. [CLAUDE.md](/home/ronald/codex_ws/65548173c8c054ff91731fc099e71cda6f304be5/CLAUDE.md:154) · [Dinheiro e exportação](/home/ronald/codex_ws/65548173c8c054ff91731fc099e71cda6f304be5/.claude/skills/dinheiro-e-exportacao/SKILL.md:20)
+
+## 07/12 13:34 · sessao fd6fbe0f9614 · - · - · origem=Ronald (tmux)
+
+- **RED comportamental confirmado.** Com os testes atuais aplicados ao código de `6f20cebb6` e dublês de Django, a borda de saída diurna deu 262 em vez de 502 e os dois casos noturnos deram 240 em vez de 480. Os três passam no c11. Os testes da saída julgada e da pausa mista também falharam na base por chamar `medir_realizado_dos_turnos`, conforme pretendido. `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:80-95`, `:268-322`, `:465-475`, `app/ponto/tests/test_e6_oraculo_le_geometria.py:32-45`.
+- **Falsos REDs e controles.** As duas PKs no mesmo instante, madrugada, vão, pausa curta, janela preexistente, exclusão de rodada vazia e as asserções de histórico, régua e sobra da quarta passaram nos dois códigos. Os selos de CSV e versão falham na base pela etiqueta ou texto. `app/ponto/tests/test_e6_oraculo_le_geometria.py:47-55`, `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:70-118`, `:446-449`, `:661-675`, `:717-738`, `:839-851`, `app/core/tests/test_r1_termometro_uma_medicao.py:50-55`, `:91-110`.
+- **Cobertura perdida.** O teste do template vivo sem DNA foi apagado e ainda passa no c11 quando executado isoladamente. O teste intervalo2 retirou a porta histórica. Nos casos `col922` e `col1010`, a comparação com o espelho real perdeu os valores exatos, o dono e a origem no CSV, e aceita acordo na faixa de dez minutos. Os testes com espelho simulado preservam os asserts de divergência. `6f20cebb6:app/ponto/tests/test_h_portao_teto_do_dia.py:49-55`, `6f20cebb6:app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:361-371`, `:821-849`, `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:423-432`, `:875-928`.
+- **Contraexemplo reproduzido.** Acrescentando uma saída às 08:00 do dia seguinte à fixture noturna, a apuração conserva o turno 03:00–08:00 com 300 minutos. No c11, o E6 usa a PK das 03:00 para fechar a ata do dia anterior e exclui integralmente o turno das 03:00–08:00. O E6 muda de 240/300 para 480/0 entre os dois dias e exibe só 08:00 no segundo dia. A colisão com turno apurado do vizinho passa pela guarda, que verifica reivindicações das atas. `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:268-280`, `app/ponto/turnos.py:1926-1937`, `:1981-1987`, `app/ponto/management/commands/e6_oraculo.py:165-176`.
+
+## 07/12 13:34 · sessao abf956440aa1 · - · - · origem=Ronald (tmux)
+
+**A c11 conserva um julgamento paralelo de borda e dia.** O piso deixou de consumir o total de `medir_realizado_dos_turnos`. A apuração passou a construir um `Turno` exclusivo do E6 quando as duas luzes caem no minuto exato, existe uma única PK no miolo e nenhuma outra ata reivindica as três marcas. Essa construção pode publicar o trecho mesmo quando o mapa oficial recusou emitir papéis. `app/ponto/management/commands/e6_oraculo.py:161–181`, `app/ponto/calculador/nucleo.py:93–156`, `app/ponto/turnos.py:1798–1802,1836–1861,1926–1937`.
+
+**Contraexemplo reproduzido em memória.** Com marcos `19:00–03:00`, luz da saída às `03:01` e marcas `19:00 E, 23:00 S, 03:01 E`, `periodos_do_dia` fecha `19:00–03:01`, equivalente a 481 minutos brutos. O E6 conta 240 minutos em D e põe `03:01` em D+1. Trocar só o tipo gravado da última marca para `S` leva o E6 a 481 e põe a mesma PK em D. Com a luz e a marca às `03:00`, ambos os tipos dão 480. Isso fere a L‑087. O teste existente de `03:01` exige somente a tupla exclusiva vazia. `app/docs/LEIS.md:119`, `app/ponto/juiz_batida.py:293–300,323–329`, `app/ponto/turnos.py:1445–1450,1798–1802`, `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:305–322`.
+
+**A substituição apaga turnos inteiros.** Com `07E 12S 17E 21S` e luzes `07–17`, o pareador publica `[1,2]` e `[3,4]`. O trecho exclusivo toma `[1,2,3]`; o filtro remove os dois turnos e a PK 4 fica só na evidência. O piso resultante é 600. `app/ponto/turnos.py:1926–1937,1981–1987`, `app/ponto/calculador/nucleo.py:126–134`.
+
+**O dono ainda lê outra geometria.** No controle exato `19E 23S 03E`, a marca das 03:00 é saída de D no piso de 480 minutos e entrada aberta de D+1 no sinal do dono. Esse sinal usa os turnos originais e chama `medir_realizado_dos_turnos`. A regra de cauda ainda remonta a sequência pelos cortes próprios de 8/14 h e usa o mapa original de PKs. `app/ponto/management/commands/e6_oraculo.py:187–188,218–223,237–275,293–304`, `app/ponto/calculador/nucleo.py:237–279`.
+
+**A série manteve a versão após mudar o método.** C10 e c11 publicam `batida-cadastro-v4`. O agregador pode somar e comparar rodadas com geometria distinta entre competências sob esse mesmo selo. A existência de rodadas c10 arquivadas está [nao verificado]. `6e7fa2247:app/core/placar_estrutural.py:45`, `app/core/placar_estrutural.py:45,55–71`, `app/ponto/management/commands/e6_oraculo.py:503–518`.
 
 ## 07/12 13:29 · sessao 0d60266d379f · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -259,130 +354,4 @@ A sonda sem banco passou nos nove subtestes da O280 e reproduziu os nove vermelh
 
 A execução nativa parou na importação de `django.test`. A suíte Django completa e a certificação ficam [nao verificado]. [Verificação local](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:36) [nao verificado]
 
-## 07/12 12:37 · sessao 40a668b2a536 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: vermelho | bloqueia 10 | proximo: explicitar pausa zero nas fixtures O280, corrigir B023 e rodar a inteira | onde: app/ponto/motor_calculo_v2.py:2141, app/ponto/tests/test_he_intra_dobrada.py:232
-
-### 1. Classificação das 11 falhas
-
-| causa | classe | n | testes | arquivo:linha | [nao verificado]
-|---|---|---:|---|---|
-| `PL` recebe 60 min de pré-assinalação. `MotorPlantao` delega ao `Motor12x36`, que grava o desconto. A c7 passa a preservar esse valor na releitura. | OBRA | 2 | `V3Familia3Test`, B-I27f com entrada às 07:00 e às 07:30 | Diff `app/ponto/motor_calculo_v2.py:2141`, `:3133` e `app/ponto/calculador/periodo.py:748`. Delegação em `app/ponto/motor_calculo_v2.py:3906`. Asserções em `app/ponto/tests/test_o280_bateria_da_lei.py:4321` e `:4326`. |
-| `D12F` e `N12S` também recebem os 60 min. O I26-A7 chega à regra de HE com 671 min para um previsto de 720, o que derruba o extra de 11 para 0. | OBRA | 7 | `V3ReapontarTest`, I26-A1, A4, A6, A7, F1, F2 e F3 | Diff `app/ponto/motor_calculo_v2.py:2141`, `:3133` e `app/ponto/calculador/periodo.py:748`, `:847`. Asserções em `app/ponto/tests/test_o280_bateria_da_lei.py:5629`, `:5665`, `:5689`, `:5692`, `:5862`, `:5869` e `:5880`. |
-| O Ruff acusa **B023** duas vezes no arquivo adicionado ao diff da c7: os `lambda` capturam `desconto` e `regua` do laço. | OBRA | 1 | `ContratoEsmerilTest.test_ruff_zero` | `app/ponto/tests/test_he_intra_dobrada.py:232` e `:247`. O teste verifica o retorno do Ruff em `app/core/tests/test_contract_esmeril.py:24`. |
-| O selo lê só o `RELATO.md` corrente e falha pela ausência de `limite_decisao_rotulo`. O termo está no `RELATO-ARQUIVO.md`. O teste e os dois documentos estão fora dos diffs fornecidos. | BASE | 1 | `Fatia2RegistroTest.test_MORDE_a_fatia_2_segue_REGISTRADA_com_o_pedido_de_patch` | `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:255`, `:257` e `app/docs/RELATO-ARQUIVO.md:36`. |
-
-O main documentado falhou no mesmo teste e na mesma asserção da Fatia 2. O corte aceita essa identidade mesmo quando muda o rótulo ausente, por isso o placar é **10 bloqueantes, 1 BASE e 0 AMBIENTE**. Uma nova execução no main está [nao verificado]. (`app/docs/RELATO.md:788`, `app/docs/PROMPTS.md:3613`, `:3616`)
-
-### 2. Lei, valores e cura na origem
-
-As nove asserções da O280 cobram regras válidas para o cenário **sem pausa declarada**. O `trab` bruto esperado, porém, reproduz a conta antiga **para as fixtures como estão gravadas**. `PL`, `D12F` e `N12S` omitem os marcos de pausa e recebem modo `duracao`, `intervalo_indenizavel=False` e duração de 60 min pelo modelo. O leitor do cadastro trata essa duração positiva como declarada. A L-031/L-032 manda descontá-la nesse cenário. O zero de `intervalo_declarado_do_dia` responde quanto o **previsto** já descontou. (`app/ponto/tests/test_o280_bateria_da_lei.py:1182`, `:1228`, `:1232`, `app/escala/models.py:108`, `:110`, `:790`, `app/ponto/juiz_batida.py:150`, `app/escala/utils.py:2338`, `app/docs/LEIS.md:79`, `:80`)
-
-| caso | c7 com duração de 60 min, pela L-031/L-032 | regra que o teste deve continuar cobrando com pausa zero | arquivo:linha | [nao verificado]
-|---|---|---|---|
-| B-I27f, 07:00 | `trab=1380`, 1 par, atraso e antecipada 0 | O276 e `hf <= hi`: cruza a meia-noite, `trab=1440` e pontas 0/0. | `app/escala/servico_jornada.py:104`, `app/ponto/tests/test_o280_bateria_da_lei.py:4321` |
-| B-I27f, 07:30 | `trab=1350`, 1 par, atraso 30, antecipada 0 | Mesma virada, `trab=1410`, atraso 30 e antecipada 0. | `app/ponto/tests/test_o280_bateria_da_lei.py:4326` |
-| I26-A1 | `trab=620`, atraso 40 | Art. 58 §1, Súmula 366 e L-093: `trab=680`, atraso integral de 40, teto `720−680=40`. | `app/ponto/tests/test_o280_bateria_da_lei.py:5629`, `app/docs/LEIS.md:111` |
-| I26-A4 | `trab=540`, antecipada 120 | Mesma regra: `trab=600`, antecipada integral de 120, teto `720−600=120`. | `app/ponto/tests/test_o280_bateria_da_lei.py:5665`, `app/docs/LEIS.md:111` |
-| I26-A6 | `trab=670`, HE 0 | Art. 58 §1 e Súmula 366: `trab=730`, variação de 10 min, HE 0. | `app/ponto/tests/test_o280_bateria_da_lei.py:5689`, `app/ponto/calculador/periodo.py:410` |
-| I26-A7 | `trab=671`, HE 0 | Mesma regra: `trab=731`, variação de 11 min, HE integral de 11. | `app/ponto/tests/test_o280_bateria_da_lei.py:5692`, `app/ponto/calculador/periodo.py:410` |
-| I26-F1 | `trab=645`, atraso 15 | Art. 58 §1, Súmula 366 e L-093: `trab=705`, atraso 15, teto 15. | `app/ponto/tests/test_o280_bateria_da_lei.py:5862`, `app/docs/LEIS.md:111` |
-| I26-F2 | `trab=630`, antecipada 30 | Mesma regra: `trab=690`, antecipada 30, teto 30. | `app/ponto/tests/test_o280_bateria_da_lei.py:5869`, `app/docs/LEIS.md:111` |
-| I26-F3 | `trab=636`, atraso 12 e antecipada 12 | Mesma regra: `trab=696`, pontas de 12/12, teto conjunto de 24. | `app/ponto/tests/test_o280_bateria_da_lei.py:5880`, `app/docs/LEIS.md:111` |
-
-**Cura O280, para os nove subtestes.** Nos dias desses casos, materializar a fixture sem pausa com `CelulaDia` do vínculo, DNA só com `hi`/`hf` e `intervalo_livre=False`. A obra já tem um selo para esse cenário com desconto e intra zerados.  
-Manter as asserções da tabela e aplicar a fixture apenas a esses dias. O B-I28 usa `N12S` e exige os 60 min de duração em seu próprio cenário. (`app/ponto/tests/test_o280_bateria_da_lei.py:1182`, `:1228`, `:1232`, `:5150`, `:5206`, `app/ponto/tests/test_he_intra_dobrada.py:123`, `app/ponto/motor_calculo_v2.py:2138`)
-
-**Cura Ruff.** O vermelho cobra o contrato de lint. Fixar cada valor na criação do `lambda` com `lambda desconto=desconto: desconto == 75` e `lambda _dia, regua=regua: regua`. (`app/core/tests/test_contract_esmeril.py:22`, `app/ponto/tests/test_he_intra_dobrada.py:232`, `:247`)
-
-### 3. Dinheiro e vão C9
-
-- **GUARDA_COMPETENCIA: não, nas 11 falhas.** Os nove subtestes leem o resultado do motor e da releitura sobre fixtures. O I26-A7 altera **11 min de HE no teste**. A escrita de competência exportada é protegida em outra porta. Impacto em produção [nao verificado]. (`app/ponto/tests/test_o280_bateria_da_lei.py:157`, `:4037`, `:5692`, `app/ponto/services/fechamento.py:39`, `:747`)
-- **HE de vão C9: não.** O B-I27f tem um par dentro da duração do plantão previsto. O I26-A7 mede a tolerância diária de um único par, e o C9 exige saída além do teto da jornada declarada mais 4 h. O B-I28 é outro caso, fora das 11 falhas. A cura indicada fica nas fixtures e no lint, fora dos trechos protegidos do motor e da âncora da NOTURNO-A. (`app/ponto/tests/test_o280_bateria_da_lei.py:4320`, `:4325`, `:5692`, `:5211`, `app/escala/services/cadastro_realidade.py:105`, `app/docs/PROMPTS.md:3618`, `app/docs/CORTES.md:654`, `app/ponto/motor_calculo_v2.py:1935`, `:2691`)
-
-A análise foi só leitura. Usei os diffs e os tracebacks fornecidos para atribuir as mudanças. A confirmação independente do SHA e a execução das curas estão [nao verificado].
-
-## 07/12 12:29 · sessao 2b8678aa81fe · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: ! motor fora dos 5 sitios | onde: app/ponto/motor_calculo_v2.py:3650
-
-O Comercial inclui o C9 na soma e na lista usadas pela dobra e pelo excedente diário. A cura na origem precisa excluir o par dessas entradas e preservar o fecho de 840 min para a Gestão. Parei com os REDs e o mapa dos seis hunks em [r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:1). [motor_calculo_v2.py:3636](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/motor_calculo_v2.py:3636)
-
-- **C9.** Os REDs em memória reproduziram 360 min de HE no Comercial comum, 780 em feriado e 465 no calculador. Os mutantes propostos recolocam o C9, respectivamente, na soma diária, na lista da dobra e na base do excedente do calculador. A execução desses mutantes fica [nao verificado]. [test_motor_he_c9.py:68](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/tests/test_motor_he_c9.py:68)
-- **Classe 19.** Recoloquei o RED histórico com as asserções originais e acrescentei feriado e virada do mês. Os três casos passaram em memória com `_saida_efetiva` de `a5164a209`. O mutante restaurou o corpo de `c865fd4a5` e trouxe de volta a base de 1.080 min, 300 min de HE automática e a Gestão vazia. A aplicação ficou pendente porque a faixa `1935–1947` em `2e3ccd605` aponta para outro bloco. [test_noturno_v4_janela_dia_do_turno.py:470](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:470) [r.md:18](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:18)
-
-Suíte Django, certificação Code e opus e DINHEIRO 1 [nao verificado]. [nao verificado]
-
-## 07/12 12:28 · sessao 8bd9b34ae80b · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
-
-O R1 agora lê os turnos julgados e os mapas de dia por PK da mesma apuração. O núcleo continua somando os minutos. A série passou a `batida-cadastro-v4` porque mudou a fonte da geometria. [nucleo.py](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/ponto/calculador/nucleo.py:92) · [e6_oraculo.py](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/ponto/management/commands/e6_oraculo.py:164) · [placar_estrutural.py](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/core/placar_estrutural.py:45) [nao verificado]
-
-Os três contratos reproduziram os vermelhos da c9 e passaram com a cura na checagem local. O recorte somou 68 testes com um substituto em memória para `SimpleTestCase`. Sete fontes passaram pelo `py_compile` sem gravação de bytecode. A inteira no Django e a certificação pelo Code e pelo Opus seguem [nao verificado]. [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:11) [nao verificado]
-
-- **Mutante sem turnos julgados.** Troquei `turnos=apuracao.turnos` por `turnos=()`. O teste da saída julgada caiu de 540 para 0 min. Na c9, deu 300 min. [teste](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/ponto/tests/test_e6_oraculo_le_geometria.py:32) [nao verificado]
-- **Mutante com dia civil na exibição.** Troquei `apuracao.dias[batida.pk]` por `civil` no agrupamento das horas. O teste voltou a juntar as duas PKs no mesmo dia, como na c9. [teste](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/ponto/tests/test_e6_oraculo_le_geometria.py:47) [nao verificado]
-
-O diff ficou na cópia sob a proibição explícita de `git commit`. O relatório traz o censo dos leitores e o corpo solicitado para o commit. [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:19) [nao verificado]
-
-## 07/12 12:22 · sessao 5671a56e54f8 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-Implementei a c5. A exportada fora da `GUARDA_COMPETENCIA` volta a recalcular. A 09/2026 entregue preserva o gravado e seus carimbos. O cadastro da empresa agenda recálculo a partir de 10/2026. A foto E4B passou a incluir a Pauta DP gerada pela relavratura. [Casos, funções alteradas, censo e LEI-AKITA](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:5) [nao verificado]
-
-Na execução local, **172 testes sem banco passaram**. O RED contra a base produziu **20 falhas de asserção**. Os mutantes reproduziram **21 falhas esperadas** ao repor o veto por exportação, trocar o efeito tipado por um callback comum, desativar a guarda, remover o horizonte, fixar as medições em zero ou omitir a Pauta DP da foto. [RED e mutantes](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:38) [nao verificado]
-
-**C2 ORM e Ruff [nao verificado]** por falta das dependências locais. A certificação fica com Code e Opus. [Verificação local](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:82)
-
-## 07/12 12:22 · sessao 00fb8abe7692 · PAR-PELO-TURNO · verificador · origem=Code
-
-RESUMO: bloqueia 3 | proximo: confirmar os pontos autorizados na base, recompor a classe 19 e fechar o vazamento de HE C9 | onde: app/ponto/motor_calculo_v2.py:578
-
-### 1. Cerca literal do motor
-
-**O diff ultrapassa a cerca literal na base `c865fd4a5`.** São seis hunks em cinco áreas funcionais. As mudanças leem o C9, preservam suas pontas na substituição pela ata e excluem o par da HE em 12x36 e nos partidos. O aval enumera linhas específicas, e as alterações efetivas na base são as seguintes. `app/docs/PROMPTS.md:3622`
-
-| Hunk em `app/ponto/motor_calculo_v2.py`, linhas da base | Alteração efetiva |
-|---|---|
-| `:575–581` | Substitui `:578` pela leitura do C9. A função começa em `:557`. |
-| `:721–735` | Move os contadores de `:724–726` para depois do veto C9 inserido após `:732`. |
-| `:3118–3123` | Insere o retorno do 12x36 após `:3120`, antes da dobra e do excedente diário. |
-| `:3369–3380` | Altera `:3372` e `:3375` e insere a soma dos períodos elegíveis após `:3377`. |
-| `:3446–3461` | Altera `:3449–3452`, `:3454` e `:3458` para excluir C9 do acumulado semanal. |
-| `:3463–3473` | Substitui `:3466–3470` para lançar a HE no último período elegível. |
-
-A instrução da base em `:2691` reaparece intacta em `:2700` no alvo. A faixa autorizada para a classe 19 também ficou sem hunk. `app/ponto/motor_calculo_v2.py:2700`, `app/ponto/motor_calculo_v2.py:1944`, `app/docs/PROMPTS.md:3612`
-
-### 2. HE e Gestão
-
-- **Há pagamento novo pela regra antiga.** O diff do motor conserva as faixas e rubricas existentes. Em ensaio em memória com `MotorComercial`, cadastro `08:00–17:00` e batidas `07:00–21:00`, a base deixou o turno aberto com 0 HE. O alvo fechou o C9 de 840 min, teto de 780, e lançou **360 min de HE em dia comum** e **780 min de HE100 em feriado com dobra**. O cálculo diário do oráculo também pode gerar excedente sobre o vão. Com 945 min trabalhados e 480 previstos, devolveu 120 min de HE50 e 345 min de HE100 no ensaio. `app/ponto/turnos.py:323`, `app/ponto/motor_calculo_v2.py:3507`, `app/ponto/motor_calculo_v2.py:3658`, `app/ponto/motor_calculo_v2.py:3713`, `app/ponto/calculador/alimentacao.py:600`, `app/ponto/calculador/regras.py:869`
-- **A classe 19 perdeu a correção da árvore anterior.** Reapliquei em memória o cenário do teste histórico, com marco de saída às 20h e batida às 01h. O alvo devolveu 1.080 min trabalhados, 180 min noturnos, base de HE de **1.080** e **300 min de HE automática**, com a lista de ocorrências da janela vazia. O esperado era base de **780**, **0 HE automática** e **300 min pendentes** na Gestão. `app/ponto/motor_calculo_v2.py:1944`, `app/ponto/motor_calculo_v2.py:3162`, `app/ponto/janela_he.py:183`, `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:470` no commit `a5164a209`
-- **Nos caminhos testados de 12x36 e dos partidos**, o C9 fica com zero HE automática em dia comum e em feriado. A Gestão exibe as pontas e o vão quando o item consta da última lavra da competência, sem somá-lo aos totais de HE. Os quatro itens da tela vêm de um retrato simulado no teste. Feriado do posto em 08/11, aparição efetiva na Gestão e valores pagos em produção ficam [nao verificado]. `app/ponto/tests/test_motor_he_c9.py:68`, `app/ponto/tests/test_ramo2b_c2u_escopo.py:75`, `app/ponto/tests/test_gestao_he_c9.py:17`, `app/ponto/services/gestao_he.py:69`, `app/ponto/views.py:978`
-
-### 3. Leitores e universo
-
-A Gestão lê a lavra, que recebe o par e o dia de `turnos_do_colab`. Tela, espelho e PDF continuam consumindo o espelho ou o mapa por PK. O TXT lê `FechamentoMensal` e consulta `dia_das_batidas` no recorte de férias. O e6 já tinha uma conta independente sobre instantes apuráveis e já consultava `turnos_do_colab` quando precisava dos turnos. O diff dos leitores não acrescenta um pareador. A carga de apuração continua por `batidas_apuraveis`, com `retratada_em` nulo. `app/ponto/services/teto_na_lista.py:51`, `app/ponto/views.py:162`, `app/ponto/services/espelho.py:470`, `app/relatorios/pdf_espelho.py:255`, `app/folha/export.py:527`, `app/folha/export.py:825`, `app/ponto/management/commands/e6_oraculo.py:152`, `app/ponto/turnos.py:3019`, `app/ponto/turnos.py:3139`
-
-### 4. REDs e lacunas
-
-- **Os mutantes de domínio reproduzidos mordem pelo motivo certo.** Nos dois partidos, retirar a exclusão diária devolveu 465 min de HE no dia comum e 780 no feriado. Somar o C9 à semana elevou 60 para 1.005 min. Mudar só o destino transferiu os 60 min da sexta para o C9 de sábado. Nos testes de janela, reduzir a borda esquerda devolveu três PKs em vez de seis e fez a célula gravada vencer em D−4. Usar o dia civil devolveu 21/10 e 22/10 onde o pareador deu 20/10. O mutante ASCII falhou na coleta. O B023 é evidência do laudo c5, com reexecução local [nao verificado]. `app/ponto/tests/test_ramo2b_c2u_escopo.py:75`, `app/ponto/tests/test_ramo2b_c2u_escopo.py:116`, `app/ponto/tests/test_dia_das_batidas_estavel_na_janela.py:66`, `app/ponto/tests/test_juiz_unico_eventos.py:727`, `app/ponto/tests/test_par_pelo_turno.py:151`, `app/relatorios/tests/test_pdf_sem_regra_propria.py:1`
-- **Meia-noite, virada de competência, virada civil do mês e feriado C9 têm casos gerais.** Continuam faltando os casos específicos da classe 19 em feriado e do último dia do mês para o dia 1. Os controles antigos de feriado continuam na árvore, e o RED específico da classe 19 do commit anterior ficou fora dela. Falta também um RED para o C9 do comercial e do calculador de rubricas. `app/ponto/tests/test_par_pelo_turno.py:111`, `app/ponto/tests/test_par_pelo_turno.py:344`, `app/ponto/tests/test_motor_he_c9.py:68`, `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:438`, `app/ponto/motor_calculo_v2.py:3658`, `app/ponto/calculador/regras.py:869`
-
-### 5. Mudanças nos testes [nao verificado]
-
-O selo SHA dos partidos foi removido e substituído por três testes de comportamento. Os mutantes confirmam os casos escolhidos, enquanto a garantia de identidade integral dos corpos saiu. O A6 perdeu `expectedFailure` e passou a exigir o fecho V6 e o sinal C9. A lavra trocou o dono fixo por igualdade com o juiz e manteve uma prova de `BATIDA` com furo real. O teste da carga passou a obter a borda da própria `janela_com_pad`, deixando de fixar ali o tamanho absoluto do pad. O diff não adiciona `skip` nem `xfail`. `app/ponto/tests/test_ramo2b_c2u_escopo.py:75`, `app/ponto/tests/test_o280_bateria_da_lei.py:2290`, `app/ponto/tests/test_col129_teto_vira_lista.py:209`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:119`, `diff_total.patch`
-
-A inteira fornecida rodou **19.812 testes**, com uma falha, 95 skips e 42 falhas esperadas. A falha é `Fatia2RegistroTest`, coberta pelo aval de vermelho de base. A conferência local foi em memória e em leitura da cópia. `red_c5_veredito.txt:3`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254`, `app/docs/PROMPTS.md:3613`
-
-## 07/12 12:21 · sessao 9ba76f062f5d · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
-
-RESUMO: achado 7 | proximo: Code rodar os sete casos com banco e a suíte inteira, depois opus verificar | onde: app/ponto/services/cartorio.py:2374
-
-Corrigi as duas causas na origem. Cinco reaberturas e a GOLDEN paravam na guarda que adiava a primeira lavra de uma ata nominal sem carimbo. A lavra volta a ocorrer no ato, com a proteção da entrega preservada para atas reescritas ou com `batida_sem_par`. O caso de dia futuro volta a consultar `localdate(agora)` usando o único instante da borda. [Guarda da lavra](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/services/cartorio.py:2406) [Data civil](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/services/cartorio.py:2374)
-
-**207 testes sem banco passaram.** Os dois testes novos falharam sobre a c13 e passaram com a cura. Cada mutante reproduziu o RED correspondente. [Verificação local](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:30) [nao verificado]
-
-- **Dia futuro:** substituir `localdate(agora)` por `localtime(agora).date()` faz o julgamento retornar um contador onde deveria retornar `None`. [Teste](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/tests/test_cartorio_c13_sem_banco.py:56) [nao verificado]
-- **Primeira lavra nominal:** restaurar o adiamento para toda ata preenchida sem `julgada_em` faz a chamada retornar `None` antes da lavra. [Teste](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/tests/test_cartorio_c13_sem_banco.py:76) [nao verificado]
-
-Ajustei a assinatura de dois dublês sem banco para aceitar o instante de `localdate`. Os sete testes do anexo mantêm seus assertos originais. A execução deles com banco e a suíte inteira seguem [nao verificado]. O commit ficou pendente pela proibição expressa do brief. O corpo solicitado está no relatório. [Dublês](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:28) [Corpo do commit](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:36) [nao verificado]
-
-_11213 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11219 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
