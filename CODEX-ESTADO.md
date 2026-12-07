@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 14:00** · publicado em **07/12/2026 14:00** (UTC-3)
+> Ultima resposta processada: **07/12/2026 14:06** · publicado em **07/12/2026 14:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 14:06 · sessao ed5337ef1862 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+Implementei a c10 na cópia. **Os dez casos da c9 passaram em memória**, sem alterar os asserts existentes. O relato registra a causa de cada regressão e os conflitos de lei. No caso BOB, preservei os 166 minutos pagos exigidos pelo teste e registrei a divergência com a leitura literal da L-032. [Relato da c10](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:7) [nao verificado]
+
+Os três REDs novos falharam com o motor da c9 e passaram na c10. Voltaram a falhar ao reativar a duração padrão em par curto, remover as guardas de corte ou da L-084, aceitar pausa parcialmente contida ou voltar a ler a flag ausente diretamente. Tratar a flag ausente como `False` também derrubou o RED. Os mutantes dos três bloqueios da c9 continuaram sendo detectados. [RED-CERTO e mutantes](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:27)
+
+A execução nativa parou nos imports do Django. Os testes com banco, o pino B-I28 persistido e a suíte inteira ficam **[nao verificado]**. A certificação cabe ao Code e ao opus verificador. [Alcance da execução](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:43) [nao verificado]
+
+A [linha LEI-AKITA completa](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:52) está no relato, com `juizes novos=0` e `padrao=fonte unica`.
+
+## 07/12 14:05 · sessao b212228de7a6 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+Implementei a cura c7. O [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:1) reúne os REDs, o diff, o censo de vetos, as funções reais dos atos de frota e o corpo LEI-AKITA.
+
+**Verificação local:** 153 testes passaram sem banco. Os sete REDs falharam no HEAD pelo motivo esperado, e os nove mutantes em memória fizeram os testes falhar nas asserções correspondentes. [REDs e resultados](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:7) [nao verificado]
+
+- **Carimbos:** retirar o horizonte voltou a invalidar 08/2026. Retirar a consulta à guarda invalidou a competência guardada dentro do horizonte do teste. [Prova](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:13) [nao verificado]
+- **Vetos:** restaurar o veto por status bloqueou o ajuste em 11/2026. Restaurar o veto pelo TXT no plano ou na cerca bloqueou o dry em 11/2026. Limitar a recusa inicial ao apply fez o dry perder a recusa explícita em 09/2026. [Prova](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:14)
+- **Pauta DP:** trocar o TXT vigente pelo mensal anterior fez a segunda relavratura voltar a informar `pago 10 → devido 12`. Com a cura, informa `pago 8 → devido 12`. [Prova](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:17)
+- **Idempotência:** forçar o salvamento renovou os carimbos do mensal. Forçar `delete/bulk_create` trocou os IDs de `DiaPago`. [Prova](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:18)
+
+O commit ficou pendente pela proibição expressa no brief e pela permissão de somente leitura dos metadados Git. O ORM ficou sem verificação por falta de Django. O DIFF na sombra fica com a sessão, e a certificação fica com Code e opus. [Pendências](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:56) [nao verificado]
+
+## 07/12 14:04 · sessao 1ab3ce9af8b7 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+Corrigi o POST da justificativa na worktree. Na c13, a falta de `entrada_pk` causava recusa antes da consulta ao chamado (`12f47d706:app/ponto/views.py:1645`). O teste C5 cobra a lei vigente: o dia da célula ligada prevalece sobre a chave crua. As asserções originais foram preservadas. [Teste C5](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/chamados/tests/test_c5_canal.py:56) · [Juiz do dia](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/chamados/juizes.py:103)
+
+Sem PK, o formulário anterior agora vincula a justificativa à cobrança viva do colaborador pelo dia da célula. Se já existe uma pendente, a resposta preserva sua FK de entrada. Com PK, o núcleo continua validando a entrada escolhida. [Correção](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/views.py:1641)
+
+Os dois REDs falharam na c13 e passaram com a cura. Em memória, remover o ramo sem PK causou **2 falhas**, sobrescrever a FK da pendente com `None` causou **1**, e fazer o juiz ler a chave crua causou **2**. Passaram **180 testes sem banco** e **61 verificações estáticas**. Os sete mutantes da c13 voltaram a falhar nos testes correspondentes. [Relato dos testes e mutantes](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:13) [nao verificado]
+
+**Bloqueio de verificação.** O `manage.py` parou no import de `django.core`. C5-CANAL inteiro, c13 e selos com Django real, controles ORM e suíte inteira **[nao verificado]**. O [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:1) registra a pendência e a [linha LEI-AKITA completa](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:44). [nao verificado]
 
 ## 07/12 14:00 · sessao 943b0fde01a8 · - · - · origem=Ronald (tmux)
 
@@ -233,64 +266,4 @@ A entrega está em [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrat
 
 **45 testes passaram em memória**, e os mutantes provocaram as falhas descritas no relatório. A suíte nativa parou no import de `django.test`. O total de 43 falhas esperadas fica [nao verificado]. `app/r.md:23`
 
-## 07/12 13:25 · sessao 21b51ff67d53 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: vincular o POST à entrada escolhida, tratar seleção expirada e provar ambos até a aprovação do DP | onde: app/ponto/views.py:1630
-
-## Dois bloqueios na justificativa
-
-1. **A c12 aceita um formulário expirado e o DP aprova sem registrar a saída.** No ensaio em memória, a entrada `PK 1`, de 20/11 às 19h, aparecia no GET com 47h59 de idade. Enviei o mesmo formulário dois minutos depois, com saída informada às 07h do dia seguinte. No pai, o POST vinculou `PK 1` e a aprovação chamou o escritor de saída uma vez. Na c12, o POST gravou `batida_entrada=None`, respondeu sucesso e a aprovação devolveu sucesso com **zero chamadas ao escritor**. Nos dois casos a aprovação invalidou o fechamento. O limite de exibição do GET passou a determinar se uma saída informada chega ao escritor. `21c915ebe:app/ponto/views.py:1630`, `app/ponto/views.py:1613`, `app/ponto/views.py:1663`, `app/ponto/services/justificativa.py:152`, `app/ponto/services/justificativa.py:187`, `app/ponto/services/justificativa.py:205`.
-2. **Dois turnos abertos no mesmo dia continuam indistinguíveis no POST.** Com duas entradas vivas, às 06h (`PK 1`) e às 19h (`PK 2`), o juiz real devolveu dois turnos abertos de 20/11. O HTML dá o mesmo valor às duas opções. Ao escolher 19h, o POST vinculou `PK 1` tanto no pai quanto na c12. Para uma saída às 21h, a aprovação recebe um intervalo de **15h em vez de 2h**, cruzando o limiar de aviso de 12h. O defeito antecede a c12 e permanece na seleção que ela alterou. `app/ponto/turnos.py:1424`, `app/templates/ponto/justificativa_form.html:27`, `app/ponto/views.py:1630`, `app/ponto/services/justificativa.py:171`.
-
-## As cinco causas da triagem
-
-| Causa | Prova contra o pai e caso adicional |
-|---|---|
-| **15 erros do `supra_juiz`** | Curada na origem dos erros, os dois dublês. Reproduzi as **15 ocorrências** no pai por `ImportError` de `dia_das_batidas`. Na c12, `test_RED_comando_le_lavra_da_fk`, o controle sem FK e as guardas passam. O caso adicional de virada usa o juiz real e exige **duas marcas no dia do turno**, inclusive a saída civil do dia seguinte. `app/ponto/management/commands/supra_juiz.py:73`, `app/ponto/tests/test_e4b_c5_sem_banco.py:593`, `app/ponto/tests/test_e4b_c5_sem_banco.py:736`, `app/ponto/tests/test_e4b_c5_sem_banco.py:745`, `app/ponto/tests/test_dia_batida_leitores_c10.py:249`. |
-| **Tupla do GET** | Curada no teste, que lia o campo errado. Executei o trecho de `test_lista_oferece_entrada_real` com a tupla publicada. O pai dá `TypeError` ao subtrair `date` de `datetime`; a c12 mede **14h**. A volta do intervalo, com **7h**, falharia na igualdade do timestamp e no piso de 13h. `21c915ebe:app/ponto/tests/test_turnos_abertos_nucleo.py:79`, `app/ponto/tests/test_turnos_abertos_nucleo.py:64`, `app/ponto/tests/test_turnos_abertos_nucleo.py:79`. |
-| **Relógio solto** | Curado no teste. Rodei o selo nas duas cópias: o pai acusa precisamente `test_bater_colisao_oposto.py`, a c12 passa. O teste agora congela o POST 30 s depois da E e exige status, PK e zero S nova. O controle de fronteira é o mesmo instante da E, que retorna pela chave idempotente antes de S148. `app/core/tests/test_selo_teste_sem_relogio.py:67`, `app/ponto/tests/test_bater_colisao_oposto.py:38`, `app/ponto/registro_batida.py:199`, `app/ponto/registro_batida.py:213`. |
-| **POST julga tipo cru** | O julgamento cru saiu da origem. No pai, o selo acusa `views.py:1630` e o teste funcional recebe **PK 2** do turno fechado onde exige **PK 1** do aberto. Ambos passam na c12. A virada também passa. Os dois bloqueios acima mostram onde a seleção continua incompleta. `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:58`, `app/ponto/tests/test_dia_batida_leitores_c10.py:285`, `app/ponto/tests/test_dia_batida_leitores_c10.py:320`. |
-| **Reconsulta após S148** | Curada na origem da divergência, as três cascas. No pai, o C4 devolve **PK 2** nos três subtestes após a chegada da concorrente. Na c12, devolve **PK 1**, com timestamp e sequência conferidos nas APIs. Os controles também cobrem duas opostas já vivas, retratada a 30 s versus viva a 40 s e os limites inclusivos de ±300 s. `app/ponto/tests/test_dia_batida_leitores_c4.py:60`, `app/ponto/tests/test_dedup_retratada_c4.py:90`, `app/ponto/tests/test_dedup_retratada_c2.py:287`, `app/ponto/tests/test_dedup_retratada_c2.py:299`. |
-
-## Leitores, dinheiro e diff
-
-- **Justificativa.** A FK alimenta o painel do DP, a aprovação avulsa, a validação da hora na materialização retroativa e a ação do Resolver, que exige uma entrada apurável. A aprovação em lote usa `saida_informada` e `batida_gerada_id` e pode chamar o escritor mesmo com FK vazia. O teste novo termina na FK e na lista renderizada. Cobertura da seleção expirada ou ambígua até esses consumidores [nao verificado]. `app/templates/ponto/partials/painel_justificativa.html:129`, `app/ponto/services/justificativa.py:152`, `app/ponto/services/justificativa.py:475`, `app/ponto/services/veredito_celula.py:322`, `app/ponto/views.py:1835`, `app/ponto/tests/test_dia_batida_leitores_c10.py:319`.
-- **Recusa.** O PWA v2 usa `status`, a fila offline remove o item após 2xx e o PWA clássico exibe o corpo da resposta. A materialização de par usa `batidas_ids` e `janela`, com teste para colisão só com a irmã e para colisão também com marca alheia. S148 retorna antes da criação da batida e do evento de fechamento. Consumidores nativos do JSON [nao verificado]. `app/templates/ponto/bater_ponto_v2.html:168`, `app/static/pwa.js:153`, `app/templates/ponto/bater_ponto.html:533`, `app/chamados/services/materializacao.py:1735`, `app/ponto/tests/test_dia_batida_leitores_c4.py:41`, `app/ponto/registro_batida.py:220`.
-- **Dinheiro.** No caso das 48h, o delta provado é **1 chamada ao escritor de saída → 0**. Com a saída, a porta aciona o recálculo por evento. A aprovação isolada invalida o carimbo. O fechamento lê a justificativa aprovada, lavra o `DiaPago` a partir do resultado e fornece os valores ao TXT. Delta de horas pagas, reais, `DiaPago` ou bytes do TXT em produção [nao verificado]. A L-085 manda atribuir a jornada ao dia de início. A L-113 permite recálculo fora da guarda e preserva o TXT anterior. A guarda da exportada 09/2026 protege o gravado. Autorização para suprimir a saída pelo vencimento da seleção [nao verificado]. `app/ponto/registro_batida.py:228`, `app/ponto/services/fechamento.py:871`, `app/ponto/services/fechamento.py:1420`, `app/ponto/services/fechamento.py:2006`, `app/folha/export.py:823`, `app/docs/LEIS.md:117`, `app/docs/LEIS.md:155`, `app/docs/LEIS.md:156`, `app/ponto/services/fechamento.py:39`.
-- **Contra o pai**, os 12 arquivos conferem com o anexo. Zero juiz ou escritor novo, `except` genérico acrescentado, arquivo de teste removido ou marca `skip`/`xfail` acrescentada. `motor_calculo_v2.py` e os caminhos de exportada ficaram fora do diff da c12. Há duas mudanças de expectativa: PK da concorrente → PK julgada e teto exato de consultas cruas **2 → 1** em cada API. O fallback para `None` já existia, mas ganhou alcance com o filtro de turnos recentes. No diff acumulado, o passivo consulta a competência do dia canônico e pode chamar a regeneração em exportada. O teste K6 prova validação sem reabrir a disputa e uma batida nova em memória. `diff_c12.patch:1`, `diff_stat_obra.txt:11`, `app/api/tests/test_dia_batida_c1.py:80`, `app/ponto/tests/test_dedup_retratada_c2.py:283`, `app/ponto/tests/test_tripwire_bocais_apuracao.py:20`, `app/ponto/views.py:1630`, `app/chamados/services/passivo_validado.py:369`, `app/chamados/services/passivo_validado.py:529`, `app/chamados/tests/test_fio_k6_sem_banco.py:89`.
-
-## LEI-AKITA e inteira
-
-**Single Source of Truth** descreve as três recusas: a resposta vem da decisão já tomada pelo escritor. Na justificativa, `turnos_do_colab` é a fonte da geometria, mas o formulário perde a identidade da opção e o POST pode perder o vínculo pelo relógio. O padrão declarado no anexo se realiza parcialmente nesse fluxo. Texto literal da mensagem do commit [nao verificado]. `app/docs/LEIS.md:144`, `app/ponto/registro_batida.py:158`, `app/api/views.py:675`, `app/api/views_core.py:664`, `app/ponto/services/triagem_batida.py:710`, `app/ponto/views.py:1615`, `app/templates/ponto/justificativa_form.html:29`.
-
-Rodei **132 testes sem banco**, todos verdes. Reproduzi o vermelho da Fatia 2 no pai e na c12 no mesmo assert, antes da leitura do template. Os 19.809 testes e os 43 `expected failures` são do resultado fornecido. Inteira independente, execução local dos dois módulos ORM e reprodução no `main` do mesmo dia [nao verificado]. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254`, `app/ponto/tests/test_bater_colisao_oposto.py:38`, `app/ponto/tests/test_turnos_abertos_nucleo.py:64`.
-
-**REPROVA** — `app/ponto/views.py:1630`.
-
-## 07/12 13:21 · sessao f7ef0a3ef8c9 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
-
-Incluí `julgar_celula` em `B2_menos_B1`. As duas suítes passaram, com 48 testes sem banco. Os três mutantes em memória falharam nas asserções esperadas. [Alteração](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/core/tests/test_medida_turno_do_par.py:452) · [Relato e REDs](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:1) [nao verificado]
-
-A suíte completa da pista3 e `Fatia2RegistroTest` ficaram fora da execução local. [Escopo da verificação](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:13) [nao verificado]
-
-## 07/12 13:18 · sessao 4f574f866dcb · PAR-PELO-TURNO · verificador · origem=Code
-
-RESUMO: bloqueia 4 | proximo: ajustar o Comercial ao aval literal, retirar a reclassificação de C9 no calculador e repetir os mutantes | onde: app/ponto/motor_calculo_v2.py:3576
-
-**REPROVA.** `app/ponto/motor_calculo_v2.py:3512`, `app/ponto/turnos.py:182`, `app/ponto/calculador/alimentacao.py:617`, `app/ponto/tests/test_motor_he_c9.py:77`
-
-1. **Escopo literal — bloqueia.** A guarda de `:3576` está em `MotorComercial.calcular_periodo`. `calcular_mes` começa em `:3616`. Os dois hunks mensais usam o carimbo C9 existente, mas o filtro de `trab_por_dia` também muda o banco semanal. Em memória, com vínculo 5×2 e um par C9 de 840 min, o saldo passou de **−0,8 h para −8,8 h**, com os mesmos 840 min trabalhados. As linhas protegidas `:2691` e `:1935–1947` ficaram byte a byte iguais à base c7 reconstruída pelos hunks. O diff acumulado desde `main` inclui os cinco sítios anteriores. `app/ponto/motor_calculo_v2.py:578`, `app/ponto/motor_calculo_v2.py:736`, `app/ponto/motor_calculo_v2.py:1935`, `app/ponto/motor_calculo_v2.py:2691`, `app/ponto/motor_calculo_v2.py:3130`, `app/ponto/motor_calculo_v2.py:3383`, `app/ponto/motor_calculo_v2.py:3465`, `app/ponto/motor_calculo_v2.py:3576`, `app/ponto/motor_calculo_v2.py:3616`, `app/ponto/motor_calculo_v2.py:3640`, `app/ponto/motor_calculo_v2.py:3657`, `app/ponto/motor_calculo_v2.py:3750`
-
-2. **Predicado e importação — bloqueia.** O hunk chama a mesma `_c9_do_par`, sem copiar seu corpo e sem import direto do motor no hunk. A chamada introduz dependência indireta de `localizar` e `MotorBase._cadastro_nao_descreve`, importados do motor dentro de `_c9_do_par`. Os cinco sítios anteriores consomem o carimbo do fecho por `_pares_c9`. O pacote do calculador também já tinha imports diretos em `regras.py`. `app/ponto/calculador/alimentacao.py:604`, `app/ponto/calculador/alimentacao.py:618`, `app/ponto/turnos.py:177`, `app/ponto/turnos.py:182`, `app/ponto/turnos.py:194`, `app/ponto/motor_calculo_v2.py:580`, `app/ponto/calculador/regras.py:35`
-
-3. **Derivação e fallback — bloqueia.** O dia vem de `dia_da_jornada`. A porta recalcula a duração, reaplica teto e envelope, decide por contenção de horários quais segmentos excluir, invoca o núcleo para somar trabalho e pausas de novo e combina duas respostas de `do_dia`. Isso excede o predicado autorizado. Sem célula ou teto válido, segue a conta integral. Repeti o caso de 945 min do RED sem passar `celulas` ao calculador, com o C9 já reconhecido pelo motor. O motor manteve **0 HE** e o calculador voltou a lançar **120 min de HE50 e 345 min de HE100**. `CLAUDE.md:14`, `app/ponto/calculador/alimentacao.py:606`, `app/ponto/calculador/alimentacao.py:617`, `app/ponto/calculador/alimentacao.py:624`, `app/ponto/calculador/alimentacao.py:635`, `app/ponto/calculador/alimentacao.py:642`, `app/ponto/turnos.py:85`, `app/ponto/tests/test_motor_he_c9.py:104`
-
-4. **REDs e contraprovas — bloqueia.** Em memória, com substitutos de Django e cadastro, os três REDs ficaram verdes no c8 e vermelhos no c7. Os três mutantes do relato falharam por asserção de HE. Repor C9 na soma produziu **120/300 min** de HE50/HE100 no par regular. Repor C9 na lista da dobra devolveu **780 min** de HE100 de feriado ao C9. Repor a base integral no calculador devolveu **120/345 min** de HE50/HE100. Um quarto mutante, retirando só a guarda de `:3576`, passou nos **sete** testes C9. `app/ponto/motor_calculo_v2.py:3576`, `app/ponto/motor_calculo_v2.py:3640`, `app/ponto/motor_calculo_v2.py:3657`, `app/ponto/calculador/alimentacao.py:642`, `app/ponto/tests/test_motor_he_c9.py:77`, `app/ponto/tests/test_motor_he_c9.py:98`, `app/ponto/tests/test_motor_he_c9.py:99`, `app/ponto/tests/test_motor_he_c9.py:123`
-
-   Nos controles em memória, motor e calculador conservaram a HE do c7 no dia sem C9, no par de **779 min** para teto de **780 min**, no feriado exatamente no teto e na virada **30/11 → 01/12** abaixo do teto. Com C9 acima do teto, na mesma virada a HE50/HE100 caiu de **120/345 para 0/0**. No feriado com C9, a dobra caiu de **780 para 0 min** e o par regular do teste misto manteve **60 min** de dobra. `app/ponto/turnos.py:179`, `app/ponto/turnos.py:317`, `app/ponto/motor_calculo_v2.py:2722`, `app/ponto/motor_calculo_v2.py:3657`, `app/ponto/calculador/alimentacao.py:614`, `app/ponto/tests/test_motor_he_c9.py:84`, `app/ponto/tests/test_motor_he_c9.py:98`
-
-5. **Classe 19 — nove falhas idênticas.** Comparei subteste e traceback entre o c8 e o c7 reconstruído. Foram **9 falhas e 0 erros** em cada lado. Nos três cenários, **1.080 min trabalhados e 180 noturnos** passaram. Repetiram-se **300 min de HE automática sobre base de 1.080 min** e a lista vazia de Gestão nos estados `sem_decisao` e `nao`. `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:470`, `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:493`, `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:498`, `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:509`
-
-Os blobs do motor e do calculador bateram com os anexos na cópia e após a inversão dos hunks. O SHA do commit, a suíte com Django real e os efeitos em produção ficam [nao verificado]. `app/ponto/motor_calculo_v2.py:3576`, `app/ponto/calculador/alimentacao.py:600`
-
-_11229 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11232 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
