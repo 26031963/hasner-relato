@@ -1,7 +1,26 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 12:56** · publicado em **07/12/2026 12:55** (UTC-3)
+> Ultima resposta processada: **07/12/2026 13:00** · publicado em **07/12/2026 13:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 13:00 · sessao 2086e668c249 · ORACULO-E6-43-DEFEITOS · leitura · origem=Code
+
+RESUMO: vermelho 1 | proximo: levar ao E6 a borda exata julgada pela célula e repetir o caso 502/262 | onde: app/ponto/turnos.py:1842
+
+**1. A regressão é da c10.** Na c9, `InsumosDoDono.oraculo` entregava batidas e cadastro a `_medir_batidas_com_cadastro`. Essa rotina mantinha a última `E` na sequência quando seu minuto coincidia com `hf` e fechava o trecho pela condição `ultima == hf`. Na c10, esse caminho saiu. O E6 passou a somar os turnos de `apuracao.turnos`, usando a saída já pareada. O 502 na c9 é derivado do diff. O resultado executado da c9 está [nao verificado]. A c10b registrou `262 != 502`. (`diff_volta.patch`, hunks de `app/ponto/calculador/nucleo.py:28` e `app/ponto/management/commands/e6_oraculo.py:165` na c9; `app/ponto/management/commands/e6_oraculo.py:161`, `app/ponto/calculador/nucleo.py:125`, `falha.txt:19`.)
+
+Na cópia, `periodos_do_dia` lê `hf` como saída às 21h, mesmo com `tipo_real='E'`. O papel se perde depois, em `papel_por_minuto_da_ata`: 17h fica em `_resto`, a 240 minutos da luz mais próxima, e é uma única marca interior sem luz de intervalo. O `continue` em `:1842` deixa o dia inteiro sem papel publicado. O pareador então fecha `12:38 E → 17:00 S` e abre outro turno às 21h. `_borda_posicional` exige pelo menos quatro marcas, e `_fim_fechado` só entrega a saída das 17h para a soma. (`app/ponto/juiz_batida.py:295`, `app/ponto/juiz_batida.py:313`, `app/escala/orfa_classe.py:16`, `app/ponto/turnos.py:1811`, `app/ponto/turnos.py:1837`, `app/ponto/turnos.py:1449`, `app/ponto/turnos.py:1484`, `app/ponto/turnos.py:1557`, `app/ponto/turnos.py:600`, `app/ponto/turnos.py:698`.)
+
+O laudo da c8 tratava de outro caminho. Com dois intervalos, a tupla aninhada tinha comprimento 2 e tornava inoperante a guarda `len(mi) > 2` nas duas portas do motor, que então carregavam o DNA e podiam trocar o teto de 26h pelo da jornada mais 4h. A tupla plana restaurada na c9 tem quatro elementos nesse caso. O selo atual exige **780 min** nas duas portas. A regressão das 21h ocorre num dia sem pausa declarada. (`laudo_c8.md:5`, `app/ponto/turnos.py:1574`, `app/ponto/motor_calculo_v2.py:519`, `app/ponto/motor_calculo_v2.py:980`, `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:339`, `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:80`.)
+
+**2. Pela L-087, são 502 minutos.** Em 02/09/2026, o DNA da célula declara `hi=12:38`, `hf=21:00`, sem pausa. As batidas são `12:38 E`, `17:00 S`, `21:00 E`. As duas luzes externas estão acesas nos minutos exatos. A marca das 17h fica como evidência interior, sem par de pausa. O trecho fechado vai de 12h38 a 21h, **8h22 = 502 min**. A asserção confere a regra, como exige a L-110. O restante do cadastro original está [nao verificado]. (`app/docs/LEIS.md:119`, `app/docs/LEIS.md:136`, `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:7`, `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:80`.)
+
+**3. A cura mais restrita fica na alimentação da geometria do E6.** O ponto de perda é `papel_por_minuto_da_ata`, mas o motor também consome esse mapa. Na apuração, exponha **para o E6** as duas bordas que `periodos_do_dia` já julgou, vinculadas às PKs do mesmo lote e corte. Restrinja a seleção a `hi` e `hf` acesos **nos minutos exatos do DNA**, com uma batida apurável por ponta, uma única marca estritamente interior sem pausa e sem colisão com outra ata. Entregue esse trecho uma vez à soma existente e conserve as três marcas na evidência. Isso aplica a L-087 no fluxo da c10, sem fallback, novo pareamento, alteração de tolerância ou intervenção no motor. (`app/ponto/juiz_batida.py:283`, `app/ponto/juiz_batida.py:313`, `app/ponto/turnos.py:1731`, `app/ponto/turnos.py:1842`, `app/ponto/turnos.py:1874`, `app/ponto/turnos.py:3238`, `app/ponto/motor_calculo_v2.py:548`, `app/ponto/management/commands/e6_oraculo.py:164`, `app/ponto/calculador/nucleo.py:107`, `app/docs/LEIS.md:138`.)
+
+- **Controles da guarda.** Com `hf=17:00`, as mesmas batidas continuam valendo **262 min** pelo BUG-144. O selo O68b de uma sobra interior também precisa continuar recusado: cadastro `08:00–17:00`, batidas `08:49 E`, `12:30 S`, `16:46 E`, sem luz de pausa e com as duas pontas fora do minuto exato. O outro selo O68b protege a ausência real de quatro horas no miolo. (`app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:93`, `app/ponto/tests/test_o68b_papel_da_ata_no_motor.py:478`, `app/ponto/tests/test_o68b_papel_da_ata_no_motor.py:201`.)
+- **Outros testes da obra no caminho.** O L-087 de duas marcas exige **502** e passa pela leitura real da ata. O L-115 de quatro marcas exige **421**, com **60** de pausa. O teste de geometria injetada já entrega a saída julgada ao E6 e exige **540**, com **60** de janela, sem reparear. O selo de intervalo2 cobre o efeito indireto nas portas do motor. (`app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:561`, `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:570`, `app/ponto/tests/test_e6_oraculo_le_geometria.py:20`, `app/ponto/tests/test_e6_oraculo_le_geometria.py:32`, `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:339`.)
+
+**4. Outro vermelho da obra encoberto pelos 43 está [nao verificado].** A c10b registra duas falhas e 43 esperadas. O traceback identifica a falha da obra na linha 91. A classificação de `Fatia2RegistroTest` como falha de base vem do enunciado, e seu recibo comparativo está [nao verificado]. Há uma inteira de `main` com **43** registrada no relato, no SHA `e97e20b55`. A contagem no merge-base exato `eff4a728f` e a identidade dos 43 casos nas duas rodadas estão [nao verificado]. A igualdade do total, por si só, não comprova que cada teste falhou pelo motivo esperado. (`falha.txt:12`, `falha.txt:24`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254`, `app/docs/RELATO.md:813`, `app/ponto/tests/test_d3_impressao_cobre_insumos.py:117`.)
 
 ## 07/12 12:56 · sessao a83c449a86d1 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -638,37 +657,4 @@ O146–O170: A=6 B=7 C=0 D=10 E=2. A ordem vigente está em `app/docs/BACKLOG.md
 | O169 | A | `bede09aad`, fechamento avalia a célula do próprio dia em `app/ponto/services/cluster_espurio.py:53` e `:74`. |
 | O170 | D | Plano dos 12 ganchos e pré-requisitos em `app/docs/BACKLOG.md:1608`. `app/docs/BACKLOG.md:1689` registra migração posterior com dependência do C1 da O170. |
 
-## 07/12 12:01 · sessao 664799a10679 · - · - · origem=Ronald (tmux)
-
-O120–O145 totalizam 26 linhas. A=12 B=4 C=0 D=9 E=1. As raias da ordem de 07/12 não trazem nenhum desses IDs. `app/docs/BACKLOG.md:8` e `app/docs/BACKLOG.md:9`.
-
-| ID | Classe | Prova |
-|---|---|---|
-| O120 | A | `14b1de9c8` + recálculo da competência 09 em `bin/relavrar_o120_col221_09.py:74`. Aplicação registrada em `app/docs/RELATO-ARQUIVO.md:23850`. |
-| O121 | D | A1 ganhou item próprio em `app/docs/BACKLOG.md:1192`. O escopo original inclui A2 e A3, e o wizard mantém `12x36` como padrão em `app/escala/views_wizard.py:50`. `app/docs/BACKLOG.md:1396`. |
-| O122 | A | `1d6cadf34` + barra de gestão em `app/templates/escala/tipos_lista.html:21` e quadro Atalhos em `app/escala/views.py:108`. Restauração registrada em `app/docs/RELATO-ARQUIVO.md:50640`. |
-| O123 | D | O relatório da raia registra o critério N contra 2N pendente. `app/docs/RELATO-CHAMADO-EM-RAIA.md:101`. |
-| O124 | A | `4088657e8` + leitura dos tipos médicos em `app/ponto/services/alertas_ausencia.py:49` e retirada de campos das telas em `app/templates/colaboradores/praca_form.html:32` e `app/templates/colaboradores/posto_form.html:114`. Fechamento do conjunto em `app/docs/BACKLOG.md:1399`. |
-| O125 | D | A lista de cadastro e a cobrança de batidas seguem abertas em `app/docs/BACKLOG.md:1400`. |
-| O126 | A | `c7b05d592` + desempacotamento em três valores em `app/ponto/services/flip_auto.py:201`, `app/ponto/services/flip_auto.py:215` e `app/ponto/services/flip_auto.py:290`. `app/docs/TICKETS.md:244`. |
-| O127 | D | O flip ainda monta os slots pelo primeiro intervalo em `app/ponto/services/flip_auto.py:218`. `app/docs/BACKLOG.md:1390`. |
-| O128 | A | `1d6cadf34` + consumo dos quadros na barra em `app/templates/escala/tipos_lista.html:21`. Restauração registrada em `app/docs/RELATO-ARQUIVO.md:50640`. |
-| O129 | D | Declaração dos campos do wizard segue como obra própria em `app/docs/BACKLOG.md:1388`. |
-| O130 | A | `879fc7a26` + frase do dia em aberto no calendário em `app/templates/colaboradores/partials/_calendario_grade.html:69` e compositor em `app/ponto/services/dia_decidido.py:88`. Comboio registrado em `app/docs/RELATO-ARQUIVO.md:50910`. |
-| O131 | A | `d4af46e8d` + carregador plural e delegação da entrada singular em `app/escala/alimentacao.py:107` e `app/escala/alimentacao.py:188`. Hash ligado ao deploy em `app/docs/RELATO-ARQUIVO.md:30056`. |
-| O132 | D | O medidor ainda aceita corridas sem filtro se o import falhar e mantém o cálculo de p95 descrito na obra. `bin/crons_duracao.py:43`, `bin/crons_duracao.py:50` e `app/docs/BACKLOG.md:1568`. |
-| O133 | B | Dona AUTO-CLEAR-NO-MARCO, cuja aprovação registra a retomada da O133 com escopo revisto. `app/docs/BACKLOG.md:3240` e `app/docs/RELATO.md:4525`. |
-| O134 | E | Registro do corte em `app/docs/CORTES.md:384` e fechamento documental em `app/docs/BACKLOG.md:1570`. Commit de pouso citando O134 [nao verificado]. |
-| O135 | A | `48805bbf6` e `5d31530f8` + teto calculado em `app/core/contratos_estruturais.py:1043`. `app/docs/CORTES.md:385`. |
-| O136 | D | O despacho ainda consulta o juiz dentro do ramo `turno_partido`. `app/ponto/motor_calculo_v2.py:3961` e `app/docs/BACKLOG.md:1572`. |
-| O137 | B | Dona O134 ESPINHA-ANTES-DA-UI. O backlog estabelece que o esmeril integra o fechamento de cada família da O134. `app/docs/BACKLOG.md:1573`. |
-| O138 | D | A cura de origem segue registrada, e o modo `--escrever` ainda grava os dados do Git no rodapé. `app/docs/BACKLOG.md:1575` e `bin/tickets_rodape.sh:63`. |
-| O139 | A | `bb0bd0fa4` + papel `prazo` em `app/config/crons.py:2058` e selo em `bin/tests/test_papel_prazo_nao_deriva.sh:68`. Produto e instrumento registrados na O221 em `app/docs/BACKLOG.md:1383`. |
-| O140 | A | `aa12ad699` + campo em `app/ponto/models.py:372`, lavratura em `app/ponto/services/dia_pago.py:378` e backfill em `app/ponto/services/dia_pago.py:631`. Comboio no main registrado em `app/docs/RELATO-ARQUIVO.md:44176`. |
-| O141 | B | Dono FLUXO 2 do fechamento, com K1, K4 e K6 distribuídos nos marcos. `app/docs/RELATO-ARQUIVO.md:50990`, `app/docs/RELATO-ARQUIVO.md:50935` e `app/docs/RELATO-ARQUIVO.md:50857`. |
-| O142 | A | `5bdf439ce` + consulta ao vínculo do próprio dia em `app/ponto/turnos.py:1931`. Cura ligada ao commit em `app/docs/TICKETS.md:212` e ato de pouso em `app/docs/RELATO-ARQUIVO.md:37752`. |
-| O143 | D | A lista do admin e a pauta com prazo seguem como entrega aberta de Cadastro em `app/docs/BACKLOG.md:1582`. |
-| O144 | B | Donas CONTRATOS-14, item A12, e AUS-ESPELHO-2. `app/docs/RELATO-ARQUIVO.md:19108`, `app/docs/RELATO-ARQUIVO.md:19115` e `app/docs/RELATO-ARQUIVO.md:19126`. Ambas as telas limitam a contagem ao dia atual em `app/relatorios/views.py:211` e `app/relatorios/views.py:298`. |
-| O145 | A | `32782d0d4` + uso de `pontas_do_relato` em `app/ponto/services/espelho.py:747`. A ligação da cura ao pouso está em `app/docs/TICKETS.md:193`. |
-
-_11202 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11203 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
