@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 13:47** · publicado em **07/12/2026 13:48** (UTC-3)
+> Ultima resposta processada: **07/12/2026 13:51** · publicado em **07/12/2026 13:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 13:51 · sessao 3deca2d29772 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
+
+**Bloqueia 2.** Deixei na cópia a restauração dos leitores da primeira pausa do MAIN. Com duas pausas fixas, o espelho voltou a **570 min realizados e 30 min descontados**, e o residual de `bordas_realizado` voltou de **1 para 0**. A pergunta sobre descontar a segunda pausa segue aberta. [app/r.md:1](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:1)
+
+1. **Borda comum.** O candidato executado em memória elevou de **240 para 480 min** a saída gravada como E às 03:00 e de **240 para 481 min** às 03:01, na porta de períodos do motor, no fechamento por fatia e no espelho. O residual subiu de **0 para 1** nos dois casos. [app/r.md:10](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:10)
+2. **Corte do espelho.** Com a saída das 12:01 já disponível no corte das 12:00, o MAIN publicou **301 min**. A base e a cópia restaurada publicaram **0 min**. [app/r.md:11](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:11)
+
+Sete testes de pausas passaram em memória. Os três REDs reapareceram ao repor isoladamente a cadeia de pausas no espelho, a cadeia em `bordas_realizado` e a projeção da janela pelo horário de fim. [app/r.md:29](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:29) [nao verificado]
+
+A cura da geometria do E6, os demais selos e a nova versão do R1 ficaram pendentes pela parada. A suite inteira, as rubricas e a folha gravada estão [nao verificado]. [app/r.md:39](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:39) [nao verificado]
+
+## 07/12 13:49 · sessao c137cecda398 · - · - · origem=Ronald (tmux)
+
+Reproduzi pela entrada `espelho_do_colab` a diferença de **301 para 0 minutos** com a batida de saída das 12:01 já visível no corte das 12:00. O MAIN consulta os turnos sem `ate`, enquanto a base e a árvore passam o corte. A restauração da primeira pausa preserva essa diferença. `eff4a728f:app/ponto/services/espelho.py:619` · `app/ponto/services/espelho.py:619` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:630`
+
+Confirmei 961 minutos no MAIN, na base e na árvore para o template vivo sem DNA. É um selo de preservação. As caudas julgadas já explicam os pares **577/402** e **982/687** pela contribuição de 175 e 295 minutos dos primeiros turnos de cada dia. Na origem de col922, o juiz comum publicou um turno fechado de 964 minutos e o grupo ímpar só aparece pelo corte legado de 14 horas. `6f20cebb6:app/ponto/tests/test_h_portao_teto_do_dia.py:49` · `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:883` · `app/ponto/calculador/nucleo.py:267` · `app/docs/RELATO.md:3450`
+
+## 07/12 13:49 · sessao 790065fbb5a2 · AVAL-CONFERIDO-NO-CENSO-0712-1345 · censo · origem=Code
+
+RESUMO: achado | proximo: devolver ao chat `aval nao confere: BACKLOG:2871 aponta outra obra`, corrigir a referência e fechar o registro da dispensa, o marco do pouso e a gravação do confere antes de abrir o opus | onde: app/docs/BACKLOG.md:2871, app/docs/BACKLOG.md:2874, app/docs/PROMPTS.md:3633, bin/codex_pergunta.sh:808
+
+## CENSO
+
+- leitores:
+  - A porta comum é `_censo_nega`. Na via Agent, o `PreToolUse` registrado chama `_pretool`, que resolve a obra pelo prompt ou pela cópia `wt-*` e chama a porta. Em recuperação de exceção, `_censo_na_excecao` volta à mesma porta em `:3223`. [`.claude/settings.json:68`] [bin/disjuntor.py:3140] [bin/disjuntor.py:3623] [bin/disjuntor.py:3687] [bin/disjuntor.py:3223]
+  - Na via Codex, o wrapper chama `--censo` antes da vaga e recusa qualquer retorno diferente de zero. O CLI despacha para `main_censo`, que lê a fila da raiz viva e chama `_censo_nega` em `:4100`. [bin/codex_pergunta.sh:669] [bin/disjuntor.py:4138] [bin/disjuntor.py:4091] [bin/disjuntor.py:4100]
+  - O handoff lê o `PROMPTS.md` para listar avais de hoje ligados a itens em aberto e, em outro trecho, pega o último `COTA-*`. O placar conta repetições e o selo `test_prompt_virou_item.sh` cruza IDs `Oxx`/`Fxx` com o BACKLOG. Leitor genérico de **aval mais recente por obra** não localizado. `_instante_do_aval` só interpreta o sufixo `DDMM-HHMM` para o B3 e não consulta o PROMPTS. [bin/handoff_sessao.sh:158] [bin/handoff_sessao.sh:174] [bin/handoff_sessao.sh:253] [bin/placar_code.sh:403] [bin/tests/test_prompt_virou_item.sh:21] [bin/disjuntor.py:1127] [bin/disjuntor.py:1175]
+  - O censo atual lê `logs/<OBRA>/[<sub>/]*brief*.md` e briefs citados na abertura. Leitor de `logs/avais/<ID>/confere.rc` não localizado. A pasta `logs/avais/` está ausente nesta cópia, por consulta de metadados. Na raiz operacional, a existência da pasta está [nao verificado]. [bin/disjuntor.py:3012] [bin/disjuntor.py:3023] [bin/disjuntor.py:3159] [app/docs/PROMPTS.md:3633] [.gitignore:53]
+
+- escritores:
+  - O Code registra o prompt recebido no `PROMPTS.md` e, quando pede obra, registra o item no bloco OBRAS do BACKLOG no mesmo turno. Escritor automático do PROMPTS não localizado. Na forma `- HH:MM aval Ronald: <ID> -- ...`, o ID do aval fica no cabeçalho. A obra pode vir em `Item: BACKLOG <OBRA>`, `Item: obra <OBRA>` ou no texto `item 2 da <OBRA>`. Também há registros em tabela, com formatos próprios. [CLAUDE.md:215] [app/docs/LEIS.md:68] [bin/placar_code.sh:403] [app/docs/PROMPTS.md:3019] [app/docs/PROMPTS.md:3631] [app/docs/PROMPTS.md:3632] [app/docs/PROMPTS.md:3633]
+  - Escritor dedicado de `confere.rc` não localizado. O aval dá ao Codex **verificador** a conferência de cada `arquivo:linha`, método e lei contra o vivo. O wrapper roda esse papel em leitura e só grava o sidecar `.rc` no ramo **construtor**. O RELATO registra um precedente em que o Codex verificador terminou com `rc=0` e encontrou divergências no aval. Portanto, o `rc=0` da execução por si só não serve de conferência verde. O gravador de `confere.rc` ainda precisa ser definido. [app/docs/PROMPTS.md:3633] [bin/codex_pergunta.sh:808] [bin/codex_pergunta.sh:818] [bin/codex_pergunta.sh:1087] [app/docs/RELATO.md:4417] [nao verificado]
+  - `trilha()` acrescenta linhas a `logs/sessao/disjuntor.log`. `_censo_nega` grava `CENSO APROVADO` na via CLI. No Agent, `pretool` só grava a aprovação depois de a abertura passar. O CLI grava `FORA` ou `DESLIGADO`, e o Agent também registra `DESLIGADO`. As negativas saem como `NEGOU` e passam pelo escritor do `PAREI` no topo do RELATO. [bin/disjuntor.py:135] [bin/disjuntor.py:216] [bin/disjuntor.py:3166] [bin/disjuntor.py:3552] [bin/disjuntor.py:3641] [bin/disjuntor.py:3679] [bin/disjuntor.py:4077] [bin/disjuntor.py:4097] [bin/disjuntor.py:4102] [bin/disjuntor.py:324]
+
+- decisoes:
+  - **Obra → aval.** Usar o BACKLOG para a identidade e a pertença à fila 1. Selecionar no PROMPTS o aval de Ronald mais recente que vincula inequivocamente essa obra pelo ID inteiro ou por um vínculo explícito com o item. Usar o ID do **aval** na pasta de conferência. Os avais `PAR-C9-COMERCIAL-0712-1305` e `PAR-C9-COMERCIAL-0712-1330` apontam ambos para `PAR-PELO-TURNO`, e o segundo substitui o primeiro. No caso deste censo, a referência `BACKLOG:2871` do pedido aponta `CURA-DE-FASE-NO-OP-APOS-FALHA`. O item-mãe está em `:2874` e o registro do aval das 13:45 em `:2882`. [bin/disjuntor.py:3039] [bin/disjuntor.py:3114] [bin/hook_stop_fila1.py:117] [app/docs/PROMPTS.md:3631] [app/docs/PROMPTS.md:3632] [app/docs/PROMPTS.md:3633] [app/docs/BACKLOG.md:2871] [app/docs/BACKLOG.md:2874] [app/docs/BACKLOG.md:2882]
+  - **Dispensa literal.** O aval autoriza `aval sem conferencia <ID>: <motivo>` de Ronald. A ocorrência no PROMPTS exemplifica o literal e o BACKLOG reproduz a regra. Leitor da dispensa não localizado. Proposta técnica: registrar a linha autônoma de Ronald no `PROMPTS.md`, com o ID exato do aval selecionado e motivo preenchido, e lê-la na mesma consulta. A dispensa satisfaz a conferência, e o brief continua a passar pelo juiz atual. [app/docs/PROMPTS.md:3633] [app/docs/BACKLOG.md:2882] [CLAUDE.md:217] [bin/disjuntor.py:3159]
+  - **Corte do pouso.** A L-124 fixa vigência para frente e mantém o passado como foto. O aval das 13:45 aplica isso expressamente aos avais anteriores ao pouso. Proposta técnica: comparar o instante do aval com um marco fixo e registrado da entrada da regra na raiz viva, identificado pelo commit de pouso. A L-124 e o aval não elegem o timestamp do commit como relógio. O B3 fornece precedente de leitura de `DDMM-HHMM` com precisão de minuto. A fonte do marco e o tratamento de avais no mesmo minuto ainda estão [nao verificado]. [app/docs/LEIS.md:145] [app/docs/PLANO-PADROES.md:70] [app/docs/PROMPTS.md:3633] [bin/disjuntor.py:1127] [bin/disjuntor.py:1147] [` .claude/skills/raias-e-pouso/SKILL.md:46`]
+  - **NAO SEI.** PROMPTS ausente, ilegível ou com associação ou vigência indeterminável deve negar pela porta comum, antes de `CENSO APROVADO`. Para aval comprovadamente anterior ao marco, segue o censo atual. Para aval sujeito à regra, ausência de `confere.rc`, conteúdo inválido ou `rc` diferente de zero nega sem a dispensa literal válida. Quando a conferência encontra divergência, a saída pedida é `aval nao confere: <o que>` e volta ao chat sem construir. [bin/disjuntor.py:3053] [bin/disjuntor.py:3166] [bin/disjuntor.py:3178] [app/docs/PROMPTS.md:3633]
+  - **Selos e casos.** `test_censo_antes_da_vaga.sh` é o selo direto da porta real. `casos_rc` cobre o CLI e `casos_pretool` cobre o Agent. Colocar ali os três casos com brief conforme e aval posterior ao marco: sem `confere.rc` nega, `rc=0` passa, dispensa de Ronald para o mesmo ID sem `confere.rc` passa. O mutante que retira a exigência deve derrubar o primeiro caso. O controle sem mutação e o executor de mutantes já existem no selo. A isenção do aval anterior ao pouso e a recusa por PROMPTS ilegível também têm saídas distintas para verificar. [bin/tests/test_censo_antes_da_vaga.sh:73] [bin/tests/test_censo_antes_da_vaga.sh:90] [bin/tests/test_censo_antes_da_vaga.sh:297] [bin/tests/test_censo_antes_da_vaga.sh:840] [bin/tests/test_censo_antes_da_vaga.sh:847] [app/docs/PROMPTS.md:3633] [nao verificado]
+  - **Regressão de host e entrega.** `test_disjuntor.sh` é o selo geral e a menção a `CODEX_PAPEL=censo` ali cobre o B4, não a aprovação de `_censo_nega`. `test_codex_pergunta.sh` usa disjuntor falso para testar a chamada, os argumentos e a recusa antes da vaga, inclusive `rc=2`. `test_wrapper2_lista_fechada.sh` inclui esses casos na seleção. Os selos não foram executados neste censo, pois criam arquivos. O pronto do aval exige selos verdes, mutante que morde, opus final e pouso. [bin/tests/test_disjuntor.sh:37] [bin/tests/test_disjuntor.sh:576] [bin/tests/test_disjuntor.sh:587] [bin/tests/test_codex_pergunta.sh:84] [bin/tests/test_codex_pergunta.sh:262] [bin/tests/test_codex_pergunta.sh:278] [bin/tests/test_wrapper2_lista_fechada.sh:68] [bin/tests/test_censo_antes_da_vaga.sh:29] [app/docs/PROMPTS.md:3633] [nao verificado]
+- perguntas de lei: 0
 
 ## 07/12 13:47 · sessao f9586ac3caf3 · - · - · origem=Ronald (tmux)
 
@@ -286,51 +329,4 @@ O novo campo distingue **desconto zero decidido** de **seguir a apuração anter
 
 **Suíte informada:** o job `1207124618_9ab0c1c0` rodou 19.781 testes, com uma falha e 42 falhas esperadas, conforme o dado fornecido. A falha de `Fatia2RegistroTest` coincide com o teste e o assert registrados para o main. O aval aceita a diferença no nome ausente no `RELATO`. A execução independente da suíte fica [nao verificado]. `app/docs/RELATO.md:788`, `app/docs/PROMPTS.md:3616`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:257`
 
-## 07/12 13:13 · sessao 1b29aa6d3731 · PAR-PELO-TURNO · construtor · origem=Code
-
-A cura C9 está na cópia. Os sete testes C9 passaram no ensaio local. O Comercial preservou os **840 min na conferência simulada da Gestão**, com **zero HE automática** em dia comum e feriado. Seis cenários sem C9 tiveram HE idêntica à base. [Testes C9](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/tests/test_motor_he_c9.py:68) · [Resultados](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:44) [nao verificado]
-
-Cada mutante isolado falhou por asserção:
-
-- **Soma diária do Comercial.** Recolocar o C9 na soma lançou 120 min de HE50 e 300 min de HE100 no par regular. [Saída](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:115)
-- **Lista da dobra.** Recolocar o C9 na lista lançou 780 min de HE100 de feriado no próprio C9. [Saída](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:141)
-- **Base do calculador.** Restaurar a base integral lançou 120 min de HE50 e 345 min de HE100. [Saída](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:167)
-
-A **classe 19** repetiu as nove falhas de subteste da base, incluindo feriado e virada do mês. A suíte Django e as certificações Code e opus ficam [nao verificado]. [Classe 19](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:191) · [Método do ensaio](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:30) [nao verificado]
-
-O Git ficou em leitura pela proibição expressa do brief. O diff, as saídas e o corpo do commit pendente estão no [r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:1). [nao verificado]
-
-## 07/12 13:09 · sessao c373bfe6209c · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: construtor_c6 atualizar ASSERTS_MAIN de 72 para 77 | onde: app/chamados/tests/test_e4c_f5_duble_conforme.py:34
-
-### 1. O selo e a origem do 72
-
-O selo compara o dublê com o modelo real pelo conjunto e pela ordem dos campos de `LeituraComposta`, pela assinatura de `DecisaoPergunta.composta` e pelo valor de sete atos. Os mutantes exercitam campo ausente, assinatura alterada e valor de ato divergente. A outra metade do selo compara, por módulo migrado, a contagem estática de `assert` e chamadas `self.assert*`. A igualdade detecta acréscimos e perdas na contagem. O próprio selo testa a perda de um assert. `app/chamados/tests/test_e4c_f5_duble_conforme.py:40`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:51`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:66`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:88`
-
-O **72 é um literal** em `ASSERTS_MAIN`. O comentário identifica `eb1e49c1e` como a referência histórica do censo. Em execução, o teste lê os arquivos da cópia e compara com a tabela fixa. O RELATO registra o 72 para esse módulo na RAZAO-DA-SOBRA c36. A contagem direta no commit histórico ficou [nao verificado]. `app/chamados/tests/test_e4c_f5_duble_conforme.py:14`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:34`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:88`, `app/docs/RELATO.md:331`
-
-A cura é **atualizar `ASSERTS_MAIN` para 77, documentar o `+5` e manter os asserts no teste da cerca E4B**. O contador do próprio selo mediu `77`, dos quais cinco pertencem ao novo caso da Pauta DP. O mesmo censo deu `72` ao omitir esse caso em memória. Os demais módulos bateram. A origem do vermelho é a entrada desatualizada da tabela. O selo cita o `MAIN` histórico, sem citar uma lei nominal. O precedente documentado para esse mesmo selo aplica a **LEI-AKITA 6**, que manda corrigir o defeito provado no caminho, e atualiza o literal com o aumento motivado. `app/chamados/tests/test_e4b_c4v7_memoria.py:515`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:14`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:34`, `CLAUDE.md:24`, `app/docs/RELATO.md:6834`, `app/docs/RELATO.md:7356`
-
-### 2. Novembro exportado, fora da guarda
-
-A troca para `resolvido` é coerente. O caso simula **col7, empresa 2, 11/2026 entregue e sem guarda**. O `True` alimenta o mock de `competencia_entregue`. A guarda do fixture fica vazia nesse caso, e a tabela real da cópia contém apenas `(9, 2026)`. O `UPDATE` do teste é simulado. `app/chamados/tests/test_e4b_c4v7_memoria.py:192`, `app/chamados/tests/test_e4b_c4v7_memoria.py:205`, `app/chamados/tests/test_e4b_c4v7_memoria.py:248`, `app/chamados/tests/test_e4b_classe_e_memoria.py:283`, `app/chamados/tests/test_e4b_classe_e_memoria.py:615`, `app/chamados/tests/test_e4b_classe_e_memoria.py:643`, `app/ponto/services/fechamento.py:39`
-
-A L-113 permite o recálculo da exportada fora da guarda. A cerca E4B consome o efeito no ato, e `lavrar_efeito_mensal_no_ato` valida colaborador e competência antes de chamar o escritor com `motivo_exportada='efeito mensal E4B'` e devolver eventual veto. Se os valores mudarem, o escritor publica a Pauta DP com antes e depois. Na exportada **guardada**, o escritor genérico barra a gravação antes de chegar ao mensal ou ao `DiaPago`. O motivo alimenta a trilha. A `REGEN-EM-EXPORTADA` é uma porta separada de retificação e o efeito E4B chama diretamente o escritor genérico. `app/docs/LEIS.md:125`, `app/docs/LEIS.md:155`, `app/docs/LEIS.md:156`, `app/chamados/services/foto_e4b.py:77`, `app/ponto/services/fechamento.py:2294`, `app/ponto/services/fechamento.py:735`, `app/ponto/services/fechamento.py:613`, `app/ponto/services/fechamento.py:1521`, `app/ponto/services/fechamento.py:828`, `app/ponto/portas/regen_exportada.py:2`
-
-### 3. Tarefa para o construtor_c6
-
-1. Alterar só a entrada de `test_e4b_c4v7_memoria` para `77`, com comentário sobre os cinco asserts da Pauta DP. Preservar o contador e os mutantes do selo. Em memória, reproduzi `77 != 72`, passei o censo com `77` e confirmei que retirar o assert que exclui `col70` dá `76 != 77`. `app/chamados/tests/test_e4c_f5_duble_conforme.py:34`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:88`, `app/chamados/tests/test_e4b_c4v7_memoria.py:522`
-2. Rodar o selo e a inteira da c6 com os controles existentes. Novembro entregue resolve com motivo e escopo corretos. Outro colaborador, outra competência e falha do escritor exercitam a recusa. A foto inclui as pautas do col7, exclui a do col70 e recusa o contador fora da competência. Setembro entregue veta o `apply`, inclusive na revalidação, e o controle ORM exige foto integral idêntica de `FechamentoMensal` e `DiaPago`. `app/chamados/tests/test_e4b_c4v7_memoria.py:223`, `app/chamados/tests/test_e4b_c4v7_memoria.py:515`, `app/chamados/tests/test_e4b_c4v7_memoria.py:137`, `app/chamados/tests/test_e4b_c4v7_memoria.py:369`, `app/ponto/tests/test_folha_online_defasagem.py:114`, `app/ponto/tests/test_folha_online_defasagem.py:395`
-
-Rodei **38 testes sem banco** na cópia, todos verdes. A inteira da c6, o impacto em produção e a reprodução independente de `Fatia2RegistroTest` na base ficam [nao verificado]. `app/chamados/tests/test_e4b_c4v7_memoria.py:57`, `app/ponto/tests/test_folha_online_defasagem_c3_sem_banco.py:11`, `app/ponto/tests/test_folha_online_defasagem_c5_sem_banco.py:24`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254`
-
-## 07/12 13:08 · sessao 069e77d1a931 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
-
-Corrigi a origem da geometria do E6. A apuração entrega as bordas que `periodos_do_dia` julgou no mesmo lote e corte. O E6 soma **502 min** uma vez e conserva as três marcas na evidência. Com `hf=17:00`, o caso continua em **262 min**. [turnos.py](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/ponto/turnos.py:1926) · [test_e6_quatro_regras_do_oraculo.py](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:91)
-
-**RED-CERTO.** Os dois testes novos falharam na base com 240 contra 480 min. O mutante que bloqueia a publicação na guarda do miolo reproduziu as duas falhas. O mutante que mantém os fragmentos na soma elevou o caso original a 764 min. [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:7) [nao verificado]
-
-Passaram **15 testes comportamentais isolados**, incluindo os controles solicitados, e **61 testes estruturais**. A suíte nativa e a inteira ficam [nao verificado] por falta de Django no ambiente. O commit ficou pendente porque os metadados Git estão em somente leitura. O corpo LEI-AKITA está no relatório. [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:17) [nao verificado]
-
-_11223 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11226 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
