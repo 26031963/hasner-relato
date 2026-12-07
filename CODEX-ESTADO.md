@@ -1,7 +1,86 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 22:42** · publicado em **06/12/2026 22:45** (UTC-3)
+> Ultima resposta processada: **06/12/2026 22:53** · publicado em **06/12/2026 22:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 22:53 · sessao 9744af3ff8c2 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
+
+**Achado na causa 1.** As curas das causas 2 a 11 estão na cópia. O [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:1) registra a LEI-AKITA, os comandos e os REDs.
+
+Na sonda com o colab sintético PK 1, retirar o teto implícito fechou **A6b**, 08:00–22:00, com 840 min e teto de 780. Esse é o resultado esperado por A6b. A mesma alteração fechou **C9**, 17:30–06:30 do dia seguinte, com 780 min e teto de 732. C9 exige entrada aberta e saída órfã. Passar o mesmo mapa explicitamente reproduziu as separações atuais. As duas passagens finais também responderam à troca do mapa. O alcance do teto ficou pendente. `app/ponto/tests/test_o280_bateria_da_lei.py:2346`, `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:632`, `app/ponto/turnos.py:1581`
+
+**Mutantes ensaiados**
+
+- **2–4.** Exigir `ate` no dublê, extrair só `datas_saida_orfa` e substituir o manager inteiro de C9. As sondas reproduziram `TypeError`, falhas de calendário e `AttributeError`, respectivamente. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:274`, `app/chamados/tests/e3_lu3_apoio.py:117`, `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:728`
+- **5–8.** Retirar a guarda do modo livre devolveu 510 min em vez de 570. Recolocar `-ativa` fez o censo contar 1 contra 0. Publicar `dias` no lugar de `dias_civis` errou a data da saída e restaurar as duas projeções elevou o contador de 71 para 72. Retirar `bordas_do_realizado` do registro derrubou `CLASSIFICAR`. `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:413`, `app/ponto/tests/test_vinculo_do_dia_pela_celula.py:277`, `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:260`, `app/core/tests/test_medida_turno_do_par.py:654`
+- **9–11.** Retirar os valores padrão de `distancia` restaurou quatro B023. Trocar `_cel_ini` por `data_ini` derrubou O81. Remover a publicação da data de R1 derrubou o selo de host, e aceitar rodada vazia provocou `ZeroDivisionError` na checagem da série. `app/ponto/turnos.py:736`, `app/ponto/tests/test_o81_celula_da_competencia.py:46`, `bin/tests/test_r1_termometro_uma_medicao.sh:22`, `app/core/tests/test_r1_termometro_uma_medicao.py:50`
+
+A bateria `manage.py test` saiu com código 1 antes de iniciar, por falta de `django.core`. A execução Django está **[nao verificado]**. Passaram 53 testes estruturais em memória, 15 testes do Resolver, o selo R1 de host e `ruff check . --no-cache --output-format concise` com Ruff 0.17.4. A execução com a versão fixada 0.16.4 está **[nao verificado]**. [Comandos e resultados](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:44) [nao verificado]
+
+O commit ficou pendente pela proibição explícita do brief de executar `git commit` e escrever em `.git`. [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:68) [nao verificado]
+
+## 06/12 22:49 · sessao 83bc21ece254 · - · - · origem=Ronald (tmux)
+
+A base histórica fica [nao verificado] por ficha. A c13 acumulou 683 faces `b`. Retiradas as 25 faces identificadas no anexo c5, faltam os vínculos nominais de 658 faces com ID, pergunta e classificação financeira. O relato confirma 11 perguntas novas com dinheiro na c8, mas registra apenas o agregado. Os laudos históricos são referenciados em `logs/PIRAMIDE-DOS-JUIZES/P0`, fora do material recebido. O mapa de juízes cobre o registro de autoridades e a resolução por import, sem identificar a classe `b` ou `Dinheiro?` por ficha. `p0_c5.md:17,29–41`, `app/docs/RELATO.md:672,684,719,748,766,776`, `app/docs/MAPA.md:75–82`, `app/docs/MAPA-JUIZES.md:3–11`
+
+Passei à consolidação as 14 fichas c5 com os sítios individualizados. Os principais acréscimos foram o `getattr` do motor e a derivação própria da geração de células em H15, o teto duplicado na tela em NE2, os consumidores Python e JS em NC4, o leitor de unidade do PDF em NK25, o despacho por chaves do selo em NK26/NK27 e a conferência de vigência que falta no alerta de aplicação de convenção em NK31. `app/ponto/motor_calculo_v2.py:1533,2549–2550`, `app/ponto/management/commands/gerar_celulas.py:128–131`, `app/escala/services/fase_na_tela.py:25`, `app/escala/models.py:977`, `mensageria/nucleo/ferramentas.py:197–218,1533–1543`, `app/templates/core/_copiloto.html:232–256`, `app/folha/pdf_export.py:91–101,117–119`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:238–271`, `app/core/services/aplicacao_convencao.py:61–64`, `app/core/regua_cct.py:261–274`
+
+Em NC3, o reexport no anexo é o reexport de um símbolo Python. O disparo demonstrado é o receptor de `post_save` de disputa fechada, com `on_commit`. A retomada por reabertura da competência fica [nao verificado]. `app/chamados/models.py:5422–5423`, `app/chamados/signals.py:126–150`, `app/chamados/services/regularizacao_ext.py:195–198`
+
+## 06/12 22:49 · sessao c8b8c4e63630 · - · - · origem=Ronald (tmux)
+
+Cobri as 49 fichas `Sim` de Colaboradores e API da c14 e encaminhei as coordenadas por ficha. O levantamento inclui rotas, HTML/JS, sinais e crons demonstráveis. Os leitores dos campos pelo APK e as invocações externas de comandos ficam [nao verificado]. `p0_c14.md:§3`, `app/api/urls.py:73–93`, `app/config/crons.py:364,1383,1458–1468`
+
+- CO14 tem 255 coordenadas Python localizadas, sendo 234 linhas de chamadas diretas e 21 aplicações do decorador intermediário. Três linhas têm duas chamadas cada. `app/colaboradores/mixins.py:322,334,342,390`, `app/colaboradores/views.py:941`, `app/ponto/services/par_relampago_na_lista.py:386`, `app/ponto/views.py:931`, `app/escala/views.py:81`, `app/escala/views_wizard.py:64`, `app/folha/views_rescisao.py:27`
+- CO18 identifica duas derivações da fórmula monetária do VT no painel, ambas lendo os dias úteis do juiz. `app/colaboradores/models.py:825–826,993`, `app/inteligencia/views.py:148,152,452,460`
+- CO45 tem recortes distintos em lista, CSV e consulta pessoal. A lista admite cancelados e filtra empresa, tipo e estado. O CSV recebe mês e ano e exporta somente ativos. A consulta pessoal recorta por titular sem competência única. `app/colaboradores/views.py:1773–1782,1825–1839,1990–1994,2020`, `app/templates/colaboradores/beneficios_lista.html:59`
+- AP28 conta código de folha ausente por `NULL` ou vazio literal. Um ativo não isento com código `ABC` fica fora desse contador e falha no crivo do TXT. `app/api/views_mensageria.py:1276–1288`, `app/folha/export.py:946,978–984`, `app/colaboradores/services/cadastro.py:53–60`
+- AP12 e AP13 têm consumidores indiretos demonstráveis por estado persistido, incluindo CSV, cálculo de `chip` e guardas de substituição. O CSV acessa `assinatura` por `getattr` com nome literal e lê data e IP. `app/holerite/views.py:1086,1091–1093,1173–1174,1487`, `app/holerite/matriz.py:160,474`, `app/holerite/motor.py:439–443`
+
+## 06/12 22:48 · sessao cba982a6730a · - · - · origem=Ronald (tmux)
+
+Corrigi as causas 5, 6 e 9 em `app/ponto/turnos.py:630`, `app/ponto/turnos.py:1645` e `app/ponto/turnos.py:736`. O teste noturno mantém 300 minutos e 30 de pausa descontada, com o vínculo fixo explícito na fixture. O caso novo cobre duas janelas no DNA e uma pausa batida no modo duração. `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:406`, `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:413`
+
+Os mutantes isolados falharam nas sondas locais.
+
+- Retirar a guarda do modo livre devolveu 510 minutos, contra 570 esperados no espelho, E6, porta direta e grade. `app/ponto/turnos.py:637`
+- Recolocar `-ativa` devolveu uma ocorrência no censo, contra zero. `app/ponto/tests/test_vinculo_do_dia_pela_celula.py:277`
+- Retirar os valores padrão de `distancia` restaurou duas variáveis livres na análise por `symtable`. `app/ponto/turnos.py:736`
+
+A bateria Django parou no import de `django.core`. O comando `ruff check . --no-cache --output-format concise` retornou 127. Resultados desses selos completos [nao verificado]. `app/manage.py:11`, `app/core/tests/test_contract_esmeril.py:22`
+
+## 06/12 22:48 · sessao 31c8aaaec1c6 · - · - · origem=Ronald (tmux)
+
+Conferi as 28 fichas `Sim` de Relatórios e Holerite em `p0_c14.md:37,34`, com 124 sítios enumerados no inventário parcial enviado ao agente principal. A exaustividade permanece [nao verificado], sobretudo para leitores externos e consultas ORM que compartilham registros de origens diferentes.
+
+**HL31.** A entrada `?chip=sem_ciencia` seleciona `lido` na gaveta e exclui a mesma linha do CSV. A gaveta normaliza `chip` para `estado` e expande o badge. O CSV exige igualdade literal. Com `?estado=assinado` e `chip` ausente, a gaveta exclui `lido` e o CSV inclui. Validei ambos os casos com uma linha sintética e código extraído em memória. `app/core/filtro.py:88–91,173–192`, `app/holerite/matriz.py:368–381,472–475`, `app/holerite/views.py:425–436,1075–1077`.
+
+**HL07.** Para um titular com primeiro recibo assinado e segundo sem assinatura, a matriz conta o titular em `sem_ciencia` e o resumo de entrega o exclui desse total. São dois predicados sobre os mesmos documentos. `app/holerite/matriz.py:154–160,247–265,472–475`.
+
+**RL09.** Sem certificação, o comando emite `?`. O script de cobrança descarta esse valor, converte a ausência em zero e publica `FEITO`. O portão de exportação preserva a ausência e falha a tentativa. `app/relatorios/management/commands/cartao_x_txt_divergentes.py:38–42`, `bin/gate_cobranca.sh:40–41,54–63`, `app/core/gate_cobranca.py:52–57,76–77`, `app/folha/porta_export.py:701–708,1277–1280`.
+
+Ocorrência em produção e identidade da cópia com o hash solicitado ficam [nao verificado].
+
+## 06/12 22:47 · sessao f275675772d4 · - · - · origem=Ronald (tmux)
+
+**Achado na causa 1.** Na sonda com o colaborador sintético 1, retirar o fallback do template fecha A6b (`08:00–22:00`, 840 min, teto cadastrado de 780) nas duas portas do motor e no histórico. A mesma alteração fecha C9 (`17:30–06:30 +1d`, 780 min, teto da quarta de 732), cujo teste exige entrada aberta e saída órfã nas três portas. Passar o mesmo mapa explicitamente reproduz as separações atuais. O DNA explícito continua separando C9. `app/ponto/tests/test_o280_bateria_da_lei.py:2344`, `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:640`, `app/ponto/turnos.py:1267`, `app/ponto/turnos.py:1606`
+
+As portas do motor passam `marcos_por_dia`; o único chamador que entrega `marcos_fecho` de fora do pareador é o histórico. O mesmo mapa alimenta as duas passagens finais. Na sonda com `07:00–20:00`, ambas fecham com o mapa vazio e mantêm o turno aberto com o teto de 720 min fornecido pelo template ou DNA. `app/ponto/motor_calculo_v2.py:551`, `app/ponto/motor_calculo_v2.py:985`, `app/ponto/turnos.py:1577`, `app/ponto/turnos.py:2090`
+
+Executei ambas as sondas com `PYTHONDONTWRITEBYTECODE=1 python3 -`, carregando os corpos da cópia e dublando timezone e carga. O mutante em memória substituiu `_MarcosDeFecho.get` por `return self.marcos.get(dia)`. Deixei a causa 1 pendente de decisão sobre o alcance do teto sem DNA. A execução das duas baterias Django está [nao verificado]. `app/ponto/turnos.py:1613`
+
+## 06/12 22:47 · sessao 4339f32915b1 · - · - · origem=Ronald (tmux)
+
+Corrigi as causas 2, 3, 4, 10 e 11. O dublê C11 aceita `ate` opcional, a fixture carrega as duas funções no mesmo namespace, o mock C9 intercepta `get` e o selo O81 confere os argumentos posicionais pela AST. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:274`, `app/chamados/tests/e3_lu3_apoio.py:117`, `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:728`, `app/ponto/tests/test_o81_celula_da_competencia.py:40`
+
+O selo R1 de publicação passou para o host. A checagem da série pura permanece no Django. `bin/tests/test_r1_termometro_uma_medicao.sh:20`, `app/core/tests/test_r1_termometro_uma_medicao.py:50`
+
+- O Resolver passou 15 testes via `unittest`. Os dois métodos C11 de calendário passaram. O mutante que carrega só `datas_saida_orfa` falhou nos cinco subcasos. `app/ponto/tests/test_resolver_passa_na_frente.py:116`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:55`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:415`
+- Com `_hoje` extraído por AST e fuso dublado, C11 executou 33 testes. Passaram 31 e os outros dois pararam no import de `django.template`. O mutante que exige `ate` falhou nos dois subcasos selecionados com `TypeError` na chamada do PDF. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:718`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:820`, `app/relatorios/pdf_espelho.py:250`
+- Em memória, o mutante de C9 que restaura o patch do manager inteiro reproduziu `AttributeError`. O mutante O81 que troca `_cel_ini` por `data_ini` falhou no selo corrigido. `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:728`, `app/ponto/tests/test_o81_celula_da_competencia.py:44`
+- O selo host passou. Retirar a atribuição de `med['R1']` manteve `5/10` e apagou a data publicada, fazendo o selo falhar. O teste puro falhou quando o mutante passou a aceitar `comparados=0`. `bin/tests/test_r1_termometro_uma_medicao.sh:22`, `bin/gerar_estado.py:94`, `app/core/placar_estrutural.py:59`
+
+`python3 manage.py test --settings=config.settings_test …` parou por falta de `django.core`. Os seis testes F1a executados diretamente pararam por falta de `django.template`. A execução Django permanece [nao verificado]. `app/manage.py:11`, `app/ponto/tests/test_resolver_f1a_grade.py:23`
 
 ## 06/12 22:42 · sessao 7961137fa2f5 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · leitura · origem=Code
 
@@ -636,242 +715,4 @@ Recontrei as 135 linhas do quadro literal da c8. Elas dão `390 a / 8 b / 280 c 
 
 O nominal de `chamados/` contém 750 chaves em 96 arquivos. A partição de trabalho foi raiz e catálogo 233, comandos 86, serviços 363, templatetags 9 e views 59. Encaminhei ao agente principal as coordenadas e as fichas solicitadas, com leitores confirmados e limites de cobertura. `p0_c5.md:26`, `app/chamados/signals.py:195`, `app/chamados/signals.py:266`, `app/chamados/services/tarefa_do_dia.py:482`
 
-## 06/12 22:05 · sessao cc3e0fa73c69 · - · - · origem=Ronald (tmux)
-
-Fechei 154 chaves do manifesto nominal da c5 em 36 arquivos de `app/chamados/`, com **43 a, 65 b e 46 c**. As views e tags somam **24 a, 26 b e 18 c**. Os comandos somam **19 a, 39 b e 28 c**. Entreguei ao coordenador o manifesto por linha e as 42 fichas agrupadas das funções `b`, com leitores estáticos nos caminhos financeiros confirmados. Uso em produção [nao verificado]. `p0_c5.md:17`, `p0_c5.md:26`, `app/chamados/urls.py:9`, `app/chamados/management/commands/disparar_perguntas_competencia.py:130`
-
-## 06/12 22:05 · sessao 560187fdea77 · - · - · origem=Ronald (tmux)
-
-`app/chamados/services/` fechou **363 candidatos em 46 arquivos**, com **83 a, 195 b, 85 c e zero sem classe**. Comparei as coordenadas com o manifesto nominal c5 reproduzido. O manifesto e as fichas das 195 faces `b` foram enviados em cinco blocos. `p0_c5.md:26`, `app/chamados/services/abertura.py:19`, `app/chamados/services/vinculos.py:139`
-
-Os leitores com caminho financeiro têm cobertura estática parcial. As cadeias incluem plantio e recálculo de batida, regeneração após alteração de escala, retenção por veredito de célula e reparo de competência entregue. Chamadas dinâmicas adicionais, clientes externos, ramo efetivo, frequência e efeito em minutos ou reais ficam [nao verificado]. `app/chamados/services/materializacao.py:1630`, `app/ponto/registro_batida.py:216`, `app/ponto/registro_batida.py:249`, `app/colaboradores/services/vinculo.py:1046`, `app/folha/export.py:1424`, `app/chamados/services/passivo_validado.py:509`
-
-## 06/12 22:04 · sessao 2c0d7c6a65a7 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-C.5 implementada na cópia, com o diff sem commit. O caso #13 no corte 25 agora recusa no lote e no escritor avulso, com zero chamadas à REGEN. A grade preserva a fase com marcas reservadas, a reconciliação compara instantes com fuso e o escritor grava a batida de chão dentro da janela de S148. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:5) [nao verificado]
-
-Os testes focados passaram, os cinco mutantes foram derrubados e o Ruff passou nos 20 arquivos Python tocados. [RED-CERTO e testes](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:7) [nao verificado]
-
-**Bloqueio restante.** `api/tests` registrou `Ran 107 tests` e `FAILED (errors=88)` por dependências de importação ausentes. HTTP e ORM seguem [nao verificado]. A certificação fica com o Code e o opus verificador. [Resultado da suíte](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:20) [nao verificado]
-
-## 06/12 22:04 · sessao bd5d56489cd1 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: fechar os verdes indevidos e aceitar mudanças cosméticas no render | onde: bin/tests/test_alarme_vigia_a_sessao.sh:55
-
-**1. Os dois bloqueios da c3 foram curados.** `ramo_negado` (`! true && …`) deu `rc=1` por alarme ausente. `antiga_source` (`source …/bin/alarme_sem_fatia.sh`) deu `rc=1` por chamada antiga. `bin/tests/fixture_alarme_crons.py:30` `bin/tests/fixture_alarme_crons.py:31` `bin/tests/test_alarme_vigia_a_sessao.sh:68` `bin/tests/test_alarme_vigia_a_sessao.sh:74`
-
-**2. A matriz passou, mas há verdes indevidos.** Repeti o selo na cópia. Com o `crons.py` sem mutação, deu `rc=0`. Os 13 mutantes deram `rc=1`, sete por alarme ausente e seis por chamada antiga. O selo chama o `render()` da fonte com uma entrada por vez. Na cópia, o `render()` integral levantou `CronNaoCabe` para `sombra.sh` (`03:56` antes do piso `04:05`). A identidade da árvore completa com o hash informado, o `main` publicado e o crontab instalado ficam [nao verificado]. `bin/tests/fixture_alarme_crons.py:21` `bin/tests/test_alarme_vigia_a_sessao.sh:59` `bin/tests/test_alarme_vigia_a_sessao.sh:78` `app/config/crons.py:271` `app/config/crons.py:350`
-
-- **Chamada antiga sobrevive.** Logo após `app/config/crons.py:312`, acrescentei em memória `RAW('0 * * * *', 'bash ' + HOME + '/bin/alarme_sem_"fatia".sh', '/dev/null', estagio='alerta'),`. O selo deu `rc=0`: o texto bruto passa pelo filtro porque as aspas interrompem o nome procurado. Confirmei com um marcador que o Bash recompõe o caminho `bin/alarme_sem_fatia.sh` como argumento de `bash`. A execução do alarme antigo fica [nao verificado]. `bin/tests/test_alarme_vigia_a_sessao.sh:54` `app/config/crons.py:1546` `bin/cron_run.sh:11`
-- **A sessão some do crontab.** Troquei em memória `for e in CRONS:` por `for e in CRONS[:1]:` em `app/config/crons.py:1931`. O selo deu `rc=0`, pois a sessão é a primeira entrada do recorte que ele monta. Com a lista inteira, o mesmo mutante emitiu apenas o backup. `app/config/crons.py:282` `app/config/crons.py:311` `bin/tests/test_alarme_vigia_a_sessao.sh:59`
-
-**3. A folga zero gera falso vermelho.** Acrescentei uma segunda linha de comentário ao cabeçalho de `render()`. As linhas ativas ficaram idênticas e o selo deu `rc=1` por alarme ausente, pois descarta só a primeira linha do cabeçalho. Um espaço extra entre o horário e o runner também deu `rc=1`. Para comparar os renders integrais nessa sondagem, ajustei somente em memória as durações de `sombra.sh` e `noturno.py`. Pela LEI-AKITA, chamar o produtor real atende à leitura da fonte. Exigir a grafia inteira só se justifica se ela fizer parte do contrato. O contrato que o selo anuncia é a chamada do alarme da sessão e a ausência da chamada antiga. Para esse contrato, o falso vermelho é um bloqueio. `app/config/crons.py:1934` `app/config/crons.py:2009` `bin/crons.sh:29` `bin/tests/test_alarme_vigia_a_sessao.sh:45` `bin/tests/test_alarme_vigia_a_sessao.sh:61` `bin/tests/test_alarme_vigia_a_sessao.sh:74` `CLAUDE.md:14`
-
-**4. Os dois chamadores seguem iguais.** A suíte de impacto usa o glob `test_*.sh` da candidata e executa cada selo com `bash` sob `timeout`. A régua usa o mesmo glob e chama `bash` quando chega ao laço. Um carimbo verde coincidente pode fazê-la sair antes. A execução integral dos dois chamadores fica [nao verificado]. `bin/suite_impacto_host.sh:7` `bin/suite_impacto_host.sh:13` `bin/regua.sh:84` `bin/regua.sh:138` `bin/regua.sh:140`
-
-## 06/12 21:55 · sessao 21a903168ad5 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
-
-Implementei as cinco correções da c11. O [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:1) traz a LEI-AKITA e os resultados antes e depois. Os nove testes novos produziram 18 falhas de asserção nos blobs c10. Na c11, passaram 33 testes focados e 184 no recorte ampliado, sem banco. [Registro da execução](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:3) [nao verificado]
-
-**Mutantes executados em memória**
-
-- **B1.** Colapsar as ocorrências de `S07:00` na grade, copiar a primeira luz na lavra ou aceitar a pausa como saída voltou a quebrar a prova da ponta. [Testes B1](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/tests/test_atela_pergunta_sem_par.py:202) [nao verificado]
-- **B2.** Omitir a origem no nascimento, voltar a inferi-la pela FK ou descartá-la na projeção quebrou a emissão, a prova após `SET_NULL` simulado ou a rejunção. [Testes B2](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/tests/test_atela_pergunta_sem_par.py:513) [nao verificado]
-- **B3.** Omitir a releitura sob trava voltou a carimbar a ata entregue. Retirar o adiamento do signal ou inverter a ordem das travas na regeneração quebrou os testes de ordem. [Teste da ata entregue](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/tests/test_atela_pergunta_sem_par_lote.py:67) · [Teste da regeneração](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/tests/test_e4b_c5_sem_banco.py:1462) [nao verificado]
-- **B4.** Restaurar o inventário c10 escondeu `S16:00` e devolveu 1/1 no indicador. Restaurar a worklist c10 voltou a tratar a luz indefinida como dia completo. [Testes B4](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/tests/test_atela_pergunta_sem_par.py:403) [nao verificado]
-- **B5.** Exigir tipo nominal em toda leitura derrubou **419 para 359 minutos** e reteve o furo só de pausa. Remover a guarda do sem par lavrado liberou a ponta aberta. Na c11, só a pausa libera e a ponta aberta retém. O blob do motor permaneceu igual ao da base. [Testes B5](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/tests/test_atela_pergunta_sem_par.py:604) · [Registro do blob](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:13) [nao verificado]
-
-A migração atribui `nominal` às linhas anteriores e ficou sem execução. Origem histórica de perguntas sem par, ORM, concorrência PostgreSQL, tetos de consultas e efeitos em competências reais ficam [nao verificado]. A certificação cabe ao Code e ao opus. [Limites da verificação](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:19)
-
-## 06/12 21:53 · sessao e76fbcc7c7df · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
-
-Entreguei a c4 em [app/r.md](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/app/r.md:1). O selo exige a linha inteira de `render()`, com espaçamento literal. Qualquer RAW descomentado que mencione o alarme antigo gera `chamada antiga`. [Selo](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:45)
-
-Na cópia, o selo sem mutação e `bash -n` deram `rc=0`. Os oito mutantes anteriores mantiveram `rc=1`. Os cinco novos passaram de `rc=0` indevido na base para `rc=1` na c4. [Matriz](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/app/r.md:9) · [Saída completa](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/app/r.md:36)
-
-- Ao substituir a linha renderizada pela linha esperada antes da comparação, `! true &&` e `| cat` voltaram a `rc=0`. [Mutante da forma canônica](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/app/r.md:29)
-- Ao remover a marcação do RAW antigo, `source`, `eval` e `.` voltaram a `rc=0`. [Mutante da chamada antiga](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/app/r.md:30)
-
-O ambiente recusou `ptrace`. Auditoria por chamadas de sistema, produção e certificação pelo Code e pelo opus [nao verificado]. [Condições da execução](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/app/r.md:34)
-
-## 06/12 21:51 · sessao d5bfb7365794 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
-
-RESUMO: achado | proximo: c12 em chamados/ (750) | onde: app/docs/RELATO.md:719
-
-## P0 · PIRAMIDE-DOS-JUIZES · recorte c11
-
-**Fechei as 434 pendências do recorte.** Sobre a base c10 publicada, o acumulado passa a **844 a, 327 b, 1.607 c e 1.566 sem classe**. Os três SHA-256 bateram. A conferência encontrou uma divergência na tabela por arquivo da c8, detalhada abaixo. As 434 decisões desta volta foram verificadas contra o manifesto nominal da c5. `app/docs/RELATO.md:719`, `app/docs/RELATO.md:748`, `app/core/medida_turno_do_par.py:231`, `app/escala/alimentacao.py:373`, `app/core/busca.py:42`
-
-O texto desta resposta é o `r.md`, entregue em modo somente leitura. A identidade Git da cópia com o hash informado fica [nao verificado].
-
-### Reprodução da base
-
-Executei o predicado e os manifestos da seção 5 da c4 e da extensão da c5 em memória, com `python3 -B -` por stdin. Usei `ARVORES` para o identificador raspado `[nome]`. A execução confirmou **796 Python e 4.344 chaves únicas** `(arquivo, linha, coluna AST, símbolo qualificado)`. `p0_c5.md:15`, `p0_c5.md:17`, `app/core/medida_turno_do_par.py:231`, `app/core/juizes.py:190`
-
-| TSV | SHA-256 calculado, igual ao publicado | [nao verificado]
-|---|---|
-| Contagem por arquivo | `2a4c04e97253d2c0647d0518907872b5155ed7e3b50fb574a0a6a964c1d478a9` · `p0_c5.md:15` |
-| Nominal c4 | `2138622ace2222370b81619a998b740020bba4536332e604b8b93d7df2016d00` · `p0_c5.md:15` |
-| Nominal c5 | `c481e567265f05adebc725dded06d89759ffe6eaa7bbac9c6be91284630250f3` · `p0_c5.md:15` |
-
-**Divergência histórica.** A soma das 135 linhas de `ponto/` no anexo c8 dá **386 a, 8 b, 291 c e 89 pendentes**, total **774**. O manifesto c5 dá **767** pendentes nesse módulo. O delta publicado e usado no acumulado c8 é **390 a, 8 b e 280 c**, que, com os 89 pendentes, soma **767**. Em `folha/`, as 14 linhas do anexo fecham **11 a, 12 b e 9 c**, e cada total por arquivo bate com o manifesto. `p0_c5.md:23`, `p0_c5.md:24`, `app/docs/RELATO.md:684`, `app/docs/RELATO.md:719`
-
-| Arquivo com diferença em `ponto/` | Total na linha do anexo c8 | Pendentes no nominal c5 |
-|---|---:|---:|
-| `app/ponto/services/efeito_ausencia.py:28` | 2 | 1 |
-| `app/ponto/services/entrada_sincronizada.py:19` | 2 | 1 |
-| `app/ponto/services/gestao_he.py:69` | 5 | 3 |
-| `app/ponto/services/passivo_s84.py:50` | 2 | 3 |
-| `app/ponto/services/pautas_dos_deslogados.py:31` | 4 | 3 |
-| `app/ponto/services/vigia_de_hora.py:34` | 4 | 3 |
-| `app/ponto/utils.py:9` | 7 | 5 |
-
-Apliquei os **deltas agregados publicados** da c8 à c5 reproduzida. Para a c10, conferi as **89 coordenadas distintas** da tabela c8 contra o pendente c5 e confirmei que são exatamente as 89 decisões `19 a / 66 b / 4 c` do anexo c10. Assim, o **acumulado publicado** da c10 se recompõe por aritmética e pelas chaves dos 89. A distribuição nominal integral `a/b/c` da c8, diante da divergência acima, fica [nao verificado]. `p0_c5.md:23`, `p0_c5.md:24`, `app/docs/RELATO.md:719`, `app/docs/RELATO.md:748`, `app/ponto/calculador/periodo.py:370`, `app/ponto/views.py:1795`
-
-### Acumulado e prova de cobertura
-
-| Recorte | a | b | c | Sem classe | Total | Âncora |
-|---|---:|---:|---:|---:|---:|---|
-| c5 reproduzida | 319 | 59 | 1.167 | 2.799 | 4.344 | `app/docs/RELATO.md:684` |
-| c8 com os deltas publicados | 720 | 79 | 1.456 | 2.089 | 4.344 | `app/docs/RELATO.md:719` |
-| c10 com as 89 decisões conferidas | 739 | 145 | 1.460 | 2.000 | 4.344 | `app/docs/RELATO.md:748` |
-| Delta `escala/` | +68 | +139 | +51 | −258 | 0 | `p0_c5.md:25`, manifesto abaixo |
-| Delta `core/` | +37 | +43 | +96 | −176 | 0 | `p0_c5.md:27`, manifesto abaixo |
-| **Acumulado desta volta** | **844** | **327** | **1.607** | **1.566** | **4.344** | `app/docs/RELATO.md:748`, manifesto abaixo |
-
-O conjunto das decisões é igual ao dos pendentes nominais em `escala/` e `core/`, com uma decisão por chave em **35 + 33 arquivos**. `68 + 139 + 51 = 258`, `37 + 43 + 96 = 176` e `105 + 182 + 147 = 434`. A partição acumulada fecha **`844 + 327 + 1.607 + 1.566 = 4.344`**. `p0_c5.md:25`, `p0_c5.md:27`, `app/core/medida_turno_do_par.py:231`, `app/docs/RELATO.md:748`
-
-| Módulo | Saldo | Fonte |
-|---|---:|---|
-| `chamados/` | **750** | `p0_c5.md:26`, `app/docs/RELATO.md:748` |
-| `api/` | 148 | `p0_c5.md:29` |
-| `colaboradores/` | 228 | `p0_c5.md:30` |
-| `comunicados/` | 20 | `p0_c5.md:31` |
-| `config/` | 22 | `p0_c5.md:32` |
-| `ferias/` | 93 | `p0_c5.md:33` |
-| `holerite/` | 100 | `p0_c5.md:34` |
-| `inteligencia/` | 23 | `p0_c5.md:35` |
-| `pautas/` | 55 | `p0_c5.md:36` |
-| `relatorios/` | 113 | `p0_c5.md:37` |
-| `tenants/` | 7 | `p0_c5.md:38` |
-| `tools/` | 2 | `p0_c5.md:39` |
-| Direto em `app/` | 5 | `p0_c5.md:40` |
-| `escala/` | 0 | `p0_c5.md:25`, manifesto abaixo |
-| `core/` | 0 | `p0_c5.md:27`, manifesto abaixo |
-| `ponto/` | 0 | `app/docs/RELATO.md:748` |
-| `folha/` | 0 | `p0_c5.md:24`, `app/docs/RELATO.md:719` |
-| **Total** | **1.566** | `p0_c5.md:25` a `p0_c5.md:41`, `app/docs/RELATO.md:748` |
-
-### Manifesto das 434 decisões
-
-Usei `a` para faces e delegações de pergunta já inventariada, `b` para decisão própria com universo, resposta ou efeito distinto e `c` para carga, formato, instrumentação, consulta ou execução mecânica. Por exemplo, `feriado_vira_folga` ficou em `a` por ser insumo explícito do predicado F2, e `_num` ficou em `c` por aplicar a conversão e o padrão passado pelo chamador. A comparação com as linhas integrais de c1–c3 fica [nao verificado]. `app/docs/PROMPTS.md:3602`, `app/core/juizes.py:321`, `app/ponto/precedencia.py:369`, `app/escala/models.py:1384`, `app/core/views_config.py:275`
-
-As três colunas abaixo são as linhas de `a`, `b` e `c`, na ordem, sob o diretório indicado. `M/` abrevia `management/commands/` e `S/` abrevia `services/`. As linhas `b` também aparecem nas fichas, com **182 faces em 108 perguntas agrupadas**. `p0_c5.md:25`, `p0_c5.md:27`, `app/escala/alimentacao.py:373`, `app/core/busca.py:63`
-
-```text
-app/escala/                              a | b | c
-alimentacao.py                           -|373|-
-detector_proposta.py                     -|58,115,156|151
-folgas.py                                238,387,422,444,578|6,18,43,59,83,94,179,251,263,318,364,491,520,611,620,654,694,714,777|124,145
-M/ajustar_escalas_auto.py                -|31|-
-M/corrigir_vinculo_vigencia.py            -|45|-
-M/desfazer_corroboracao_regua.py          20|-|-
-M/fechar_avisos_regua_na_lista.py         -|24|-
-M/lavrar_foto_folgas.py                   90|59,101,144|-
-M/propostas_de_escala.py                  -|27|-
-models.py                                224,326,578,816,1146,1263,1384|233,243,262,281,347,667,707,806,905,1177,1252,1635|417,724,931
-orfa_classe.py                            19,53|-|48
-proposta_pdf.py                           27|-|-
-regua_defesa.py                          36,329,348,445,557|16,118,246,291,398,462,501,506,591,602,623,637,644,650,680,700,733|113,425
-S/agenda.py                              -|11|-
-S/cadastro_realidade.py                  205,354,611,813,1180,1245,1270|139,269,500,643,736,886,907,1234|185,247,329,830,931
-S/cadastro_tipo.py                       376|63,74,118,143,334,362|425
-S/escala_auto.py                         -|61,72,76,163|47,51
-S/escala_auto_executor.py                -|24,61,87,118,155|39,43,52
-S/escala_certa.py                        49|19|-
-S/fase_12x36.py                          113,245|27,54,117,151|-
-S/fase_na_tela.py                        40,216|28,50,98,125,168|-
-S/furos_diarios.py                       12,123,167|25,60,247|-
-S/impacto_troca.py                       16|22|-
-S/leitor_celula.py                       71|85|14,63,114,160
-S/meio_periodo.py                        44|-|60,67,120
-S/pausa.py                               52|29|20
-S/propositor.py                          106,264,597,617|121,136,145,162,200,211,235,246,280,288,308,382,656,668,693,705,730|158,285,378,638,723
-S/regua_na_lista.py                       -|-|22
-S/semana_do_posto.py                      59,90,168|126,182|51,82,219
-S/vinculos_inconsistentes.py              -|-|16
-servico_jornada.py                       69,97,495,558|220,513|117,167,263
-signals.py                               186|35,87,156|19
-utils.py                                 27,111,216,502,511,552,932,1044,1212,1696,2225|173,437,477,694,851,1258,1389,1441,1709,2234,2338,2464|257,954,1024,1131,1490
-views.py                                 259,471,479|159,379|14,144,319
-views_plano_folgas.py                     -|134,181|115
-
-app/core/                                a | b | c
-busca.py                                 -|63,93,116|42,48,59,86,152,159,172,180,190,207
-canal.py                                 -|19|33
-cell.py                                  -|-|7
-context_processors.py                    59,131|-|5,102,116,194
-credenciais.py                           -|126|84,100,150,196
-erros.py                                 -|-|33,58
-ia_acoes.py                              -|66|-
-intake.py                                -|191,219,280,315,327,359,389,411,451,475|213,348,365,376
-intake_conversa.py                       -|29|34,55,62,70,90
-live_cell.py                             -|-|18
-M/alarme_arvore.py                        -|-|27
-M/alarme_esteira.py                       -|-|26
-M/cron_quebrado.py                        -|-|21
-M/lavrar_badge_navbar.py                  -|-|23
-M/lavrar_placar_situacional.py            -|-|41,63
-M/replay_credenciais.py                   -|-|46
-M/semear_aplicacao_convencao.py           48|-|-
-media_protegida.py                       -|-|7
-middleware.py                            -|-|24,76,111,131,165,207,253,291
-models.py                                -|76|-
-placar_leitura.py                        -|-|28,37
-respostas.py                             51|-|38,73,115,173
-S/crons_quebrados.py                      -|-|24,51,57,76
-S/painel_op.py                           27,38,142,313|-|-
-signals.py                               29|-|15,47,73
-templatetags/hasner_filters.py            -|-|164,181
-utils.py                                 -|-|45,67
-validacao.py                             -|-|36,46,62
-views.py                                 42,118,277,339,476,625,753,1046,1077,1106,1123,1153,1264|-|79,89,447,532,537,564,593,690,903,932,958,972,1222
-views_config.py                          156,390|41,127,261|185,275
-views_ia.py                              154,172,598,680,721,766,801,846,936,957,983,1009|97,103,124,231,250,270,287,308,342,433,497,528,574,652,871|32,45,64,191,226,382,399,419
-views_quadro.py                          -|-|13
-views_usuarios.py                        309|44,70,191,239,262,324,356|93,139,148,217
-```
-
-### Fichas das novas `b`
-
-Os caminhos começam em `app/`. Nas fichas `ES`, `S/` e `M/` partem de `escala/`. `J` é `core/juizes.py`. Na coluna **JUIZES?**, `—` indica ausência de entrada própria pelo destino exato. A referência ao lado indica juiz ou pergunta vizinha. `NV` significa **[nao verificado]**. O tamanho conta sítios confirmados ou indica rotas, comandos e sinais quando esse é o despacho. As cadeias nas fichas com dinheiro **Sim** são os leitores confirmados no recorte estático. `app/core/juizes.py:190`, `app/core/management/commands/gerar_diagrama.py:475`, `app/core/management/commands/gerar_diagrama.py:555`, `app/docs/MAPA.md:79`
-
-#### Escala · modelos, grade e atos
-
-| ID | Pergunta | Família | Camada | Juiz atual | JUIZES? | Lê de quais camadas, pula? | Consumidores | Leitores paralelos | Dinheiro? | Tamanho |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ES01 | Quais dias previstos entram no motor do espelho? | Escala | C2 | `escala/alimentacao.py:373` | — · `J:192,1341` | C0–2, união das fatias com piso e exclusão de suprimidos `:400–411` | `ponto/services/espelho.py:1106,1152` → `ponto/motor_calculo_v2.py:2891,3771` | `ponto/services/fechamento.py:940,951` | Sim, conferência `ponto/services/espelho.py:1234` | 1 operacional e 3 no diff |
-| ES02 | Quando o cadastro declara pausa fixa ou suprime seus marcos? | Escala | C1 | `escala/models.py:233,243` | — · `J:223` | C0, par completo e supressão pelo modo duração `:236–250` | `escala/models.py:306,335,791`, `ponto/management/commands/gerar_celulas.py:111` | Rótulo `escala/models.py:554`, leituras `escala/utils.py:284,1485,1766,2185` | Sim, DNA e regeneração `S/cadastro_tipo.py:325,353` | 1 e ≥6 por face |
-| ES03 | Quais pares de pausa o template e o dia declaram? | Escala | C2 | `escala/models.py:262,281,1177` | — · `J:223` | C0/C1, par completo, override e prioridade do DNA `:275–279,304–308,1200–1219` | `escala/utils.py:271,736,1738,2432`, `ponto/services/cartorio.py:2105`, `ponto/juiz_batida.py:132` | Primeira pausa `escala/models.py:1174` → `ponto/turnos.py:777`; HTML `templates/escala/wizard_tipo_escala.html:104,105` | Sim, previsto líquido `escala/utils.py:2446–2461` | ≥8 sítios |
-| ES04 | Quais combinações de hierarquia, ciclo e base são válidas? | Escala | C2 | `escala/models.py:347` | — · `J:226,230` | C0/C1, coerência entre base, cruzamento e pai `:358–384` | `escala/models.py:798` → `S/cadastro_tipo.py:309,325,353` | Seleção do motor `ponto/motor_calculo_v2.py:3928` | Sim, guarda de alteração do template | 1 despacho `full_clean`, 1 entrada wizard |
-| ES05 | Qual mapa de horários por dia da semana pode ser gravado? | Escala | C1 | `escala/models.py:667` | — · `J:223` | C0, chave de 0 a 6, entrada/saída, par de intervalo e piso `:674–705` | `escala/models.py:351,798`, `S/cadastro_tipo.py:309,325,353` | Formulário `templates/escala/wizard_tipo_escala.html:20,481` | Sim, guarda da escrita com regeneração | 1 chamada e 1 HTML |
-| ES06 | Quando a falta da lista de dias invalida o ciclo semanal? | Escala | C1 | `escala/models.py:707` | — · `J:192` | C0, ciclo semanal exige dias `:712` | `escala/models.py:350,798` → `S/cadastro_tipo.py:309,325,353` | Fallback de leitura `escala/models.py:816`, campo `templates/escala/wizard_tipo_escala.html:21` | Sim, guarda da escrita | 1 chamada e 1 HTML |
-| ES07 | De qual nível se herda o valor efetivo de um campo? | Escala | C1 | `escala/models.py:806` | — | C0, vazio, zero ou `None` sobem ao pai `:811–814` | Autorreferência `escala/models.py:814` | NV | NV | 1 autorreferência, externo NV |
-| ES08 | Com que flag de trabalho em feriado nasce o vínculo? | Feriado | C1 | `escala/models.py:905` | — · `J:196,322` | C0/C1, cargo administrativo, posto explícito e padrão comercial `:919–928` | `colaboradores/services/vinculo.py:298`, `colaboradores/services/feriado_do_posto.py:203`, `colaboradores/management/commands/sincronizar_feriado_admin.py:62` | Leitura do dia `escala/models.py:1380` | Sim, regime da rubrica `ponto/calculador/regras.py:430` | 3/3 diretos |
-| ES09 | Quando a folga 6×1 está indefinida no mês? | Folga | C1 | `escala/models.py:1252` | — · `J:192,212` | C0, 6×1 sem folga fixa nem foto `:1257–1261` | `escala/folgas.py:248,257`, `ponto/supra_juiz.py:214`, `ponto/management/commands/detectar_ausencias.py:145,188,659,750`, `chamados/services/limbo_folgas.py:200,322` | Diagnóstico `escala/regua_defesa.py:145,176` | Sim, julgamento/relavra e retenção `ponto/portas/celula.py:396`, `folha/export.py:1424` | ≥9 sítios |
-| ES10 | Qual veredito vence entre os códigos da célula? | Célula | C2 | `escala/models.py:1635` | — · `J:207` | C1/C2, precedência de vocabulário, vazio concorde `:1637–1643` | `ponto/portas/celula.py:1147`, `ponto/services/cartorio.py:1384` | Veredito explícito no ramo `ponto/portas/celula.py:1147` | Sim, lavra → retenção `ponto/portas/celula.py:1258`, `folha/export.py:1424` | 2/2 |
-| ES11 | Quando turno noturno completo afasta furo no dia civil? | Turno | C2 | `escala/servico_jornada.py:220` | — · `J:200,216,226,251` | C0/C1, previsão cruzada, fechamento e dia inicial ou seguinte `:236–260` | `escala/servico_jornada.py:364,566` → `ponto/services/triagem_batida.py:669,741–748` | `api/views.py:389`, `api/views_core.py:373` | Sim, indireto pelo crivo da disputa e retenção `chamados/services/disputa_emissao.py:288,820`, `chamados/signals.py:228`, `folha/export.py:1424` | 1/1 direto |
-| ES12 | Que procedência o saldo E/S e a escala dão à disputa? | Chamado | C2 | `escala/servico_jornada.py:513` | — · `J:192,216` | C0/C1, saldo do tipo gravado e fallback trabalho/folga/ambiguidade `:531–555` | Ensaio `M/hub_smoke.py:130` | Furo `escala/servico_jornada.py:280` | Uso financeiro NV | 0 nominal produtivo localizado |
-| ES13 | Quando uma entrada é abertura no diagnóstico de fantasma? | Turno | C2 | `escala/utils.py:173` | — · `J:219,223` | C0/C1, compara distância circular à entrada e volta `:179–204` | `ponto/management/commands/reconciliar_fantasmas.py:108,205` | A decisão de fechar usa núcleo e catálogo `:245–258` | Não no diagnóstico localizado | 1/1 |
-| ES14 | Quando os papéis de turno são explícitos ou inferidos? | Turno | C2 | `escala/utils.py:437,477,1709` | — · `J:216,222,224` | C0–2, fechamento único ou sequência E/S alternada na janela `:445–474,484–499,1714–1717` | `escala/utils.py:615,617,632,1823` → `ponto/services/cartorio.py:1275,1283` | Alinhamento posicional `escala/utils.py:647–655` | Sim, grade → retenção `folha/export.py:1424` | ≥3 sítios diretos |
-| ES15 | Quais marcas repetidas saem antes do alinhamento? | Batida | C2 | `escala/utils.py:694,1441` | — · `J:222` | C0/C1, última aceita do mesmo tipo e distância <10 min `:709–717,1445–1451` | `escala/utils.py:1095,1453,1602` → `ponto/services/cartorio.py:1275` | Dedup na gravação com outra janela `ponto/services/triagem_batida.py:664` | Sim, insumo da retenção `folha/export.py:1424` | 1 e 2 sítios |
-| ES16 | Que marcos e status a grade publica para o isento? | Isenção | C2 | `escala/utils.py:851` | — · NT1, `J:207,223` | C1/C2, neutraliza falta/pontualidade e exige trabalho com célula conhecida para isenção de dia `:884–929` | `escala/utils.py:949`, `S/leitor_celula.py:299`, `ponto/status_dia.py:182`, `ponto/services/espelho.py:865` | Isenção direta do TXT `folha/export.py:435,1328`, HTML `templates/ponto/espelho.html:157,201,233` | Sim, grade avaliada no cartório e na retenção `ponto/services/cartorio.py:1275`, `folha/export.py:1424` | 2/2 diretos |
-| ES17 | Como ausência ou justificativa aprovada muda o protesto da grade? | Ausência | C2 | `escala/utils.py:1258` | — · `J:194,198,264,276,279` | C0–2, falta preserva folga, parcial dispensa marcos internos, justificada pode limpar furo `:1294–1371` | `escala/utils.py:839,1087,1976` → `ponto/services/cartorio.py:1336,1346` | Recomposição da ata `S/leitor_celula.py:512` | Sim, insumos de retenção `folha/export.py:1424` | 3/1 diretos |
-| ES18 | Que linha da grade recebe turno e ocorrências? | Escala | C2 | `escala/utils.py:1389` | — · `J:192,216,222,1341` | C0–2, vigência, consumo compartilhado e pré-busca do intermitente `:1425–1454,1592–1629,1719–1830` | `escala/utils.py:2228`, `ponto/management/commands/detectar_par_relampago.py:89`, `ponto/services/cartorio.py:1275` | Via anterior `escala/utils.py:1044` | Sim, lavra/retém `folha/export.py:1424` | 2/2 diretos, mais despacho |
-| ES19 | Quando uma troca ou reaproveitamento invalida a âncora antiga? | Escala | C2 | `escala/utils.py:2234` | — · NE2, `J:1341` | C0/C1, preserva explícita e invalida anterior incoerente `:2244–2264` | `colaboradores/services/vinculo.py:312,331,341,997–1005` | Teto futuro de NE2 `escala/models.py:949` | Sim, regenera grade e mensal `ponto/portas/celula.py:553` | 1/1 direto |
-| ES20 | Quanto de pausa prevista o teto e a supressão recebem de volta? | HE | C2 | `escala/utils.py:2338` | — · `J:192,193,223` | C0–2, primeiro par válido `:2349–2368` | `ponto/motor_calculo_v2.py:1499`, `ponto/calculador/periodo.py:516`, `ponto/calculador/alimentacao.py:605`, `ponto/services/espelho.py:1194`, `folha/porta_export.py:600` | O previsto desconta também pausas adicionais válidas `escala/utils.py:2446–2461` | Sim, teto/conferência `ponto/calculador/regras.py:869`, `folha/porta_export.py:600` | 5/5 |
-| ES21 | Que janela recorta a grade viva para tela, PDF e folha? | Escala/folha | C3 | `escala/utils.p
-
-[truncado em 20000 de 57176 caracteres]
-
-_11114 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11121 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
