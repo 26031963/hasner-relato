@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 13:37** · publicado em **07/12/2026 13:37** (UTC-3)
+> Ultima resposta processada: **07/12/2026 13:38** · publicado em **07/12/2026 13:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 13:38 · sessao d3accbe29c63 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
+
+**Bloqueio no item 3.** O teste de equivalência em memória falhou ao comparar a base `65548173c` com o main `eff4a728f`. Com duas pausas fixas e o mesmo turno de 07:00 a 17:00, o espelho passou de **570 para 510 minutos** e `ata_x_juiz_residual` passou de **0 para 1**. O controle com uma pausa deu **570 minutos e zero residual** nas duas revisões. [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:7)
+
+O mutante descrito troca, nesses leitores, a primeira pausa pela cadeia completa. A base já tem esse comportamento e produziu o RED. Mutante aplicado após a cura e verde final [nao verificado]. [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:16) [nao verificado]
+
+Parei conforme o item 3. A entrega ficou só no `r.md`, sem commit. Cura, selos e versão R1 ficaram pendentes. Equivalência do motor e do fechamento, folha e rubricas [nao verificado]. [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:18) [nao verificado]
 
 ## 07/12 13:37 · sessao 13d92df6c038 · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -346,12 +354,4 @@ Nenhuma das 22 ocorrências exige restaurar o `ContextVar`. A cobertura pertinen
 
 **Não. Nenhuma falha listada demonstra passagem pela `GUARDA_COMPETENCIA` ou alteração do gravado.** Nos três subtestes de colisão, `competencia_fechada` é um dublê que devolve `''`. O teste vizinho que simula competência exportada pelo dia forte e pelo instante fica fora da lista de falhas. A obra tem mudanças no caminho de exportada, inclusive no K6 do lote e na chamada à porta de regeneração. Impacto monetário em produção **[nao verificado]**. `app/ponto/tests/test_dedup_retratada_c2.py:110`, `app/ponto/tests/test_dia_batida_leitores_c4.py:19`, `app/ponto/services/fechamento.py:39`, `:1866`, `app/chamados/services/passivo_validado.py:384`, `:529`.
 
-## 07/12 12:45 · sessao 9efd7b199e34 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir a suíte, os REDs e os mutantes, seguido do opus verificador | onde: app/r.md:1
-
-A sonda sem banco passou nos nove subtestes da O280 e reproduziu os nove vermelhos ao retirar a célula sem pausa. O Ruff passou na cópia inteira e voltou a acusar B023 ao reverter cada lambda separadamente. [Mapa dos casos e mutantes](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:13) [nao verificado]
-
-A execução nativa parou na importação de `django.test`. A suíte Django completa e a certificação ficam [nao verificado]. [Verificação local](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:36) [nao verificado]
-
-_11219 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11220 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
