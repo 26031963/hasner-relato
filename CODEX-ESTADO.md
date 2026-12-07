@@ -1,7 +1,171 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 09:24** · publicado em **07/12/2026 09:24** (UTC-3)
+> Ultima resposta processada: **07/12/2026 09:29** · publicado em **07/12/2026 09:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 09:29 · sessao ae9154b02a39 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+**Vermelho, 2 bloqueios de regra.** O `r.md` registra causa, cura e veredito para os 21 casos. Os dois testes do fio em disputa fechada continuam bloqueados pelo conflito entre o aval FIO-EXPORTADA-X-O44 e o veto K6 vigente. [Relatório](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:1) · [Veto K6](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/chamados/services/validacao.py:805) [nao verificado]
+
+**71 testes sem banco passaram.** Os mutantes falharam por restaurar a chamada sem `exc`, apagar o registro da falha da nota ou voltar a consultar o turno quando a janela S148 está vazia. A suíte ORM parou no import de `django.core`. Os tetos de 32 e 26 consultas e o Ruff ficam [nao verificado]. [Execuções e RED-CERTO](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:41) [nao verificado]
+
+**Resolver F1-a.** A obra passou a consultar K6 nesse caminho e expôs um dublê incompleto no recorte. A sonda em memória reproduziu o `ImportError` ao retirar a correção. A execução isolada completa parou antes da renderização por falta de `django.template`. [Diagnóstico](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:35) [nao verificado]
+
+## 07/12 09:26 · sessao df3e16a963a1 · INVENTARIO-PELA-REGRA · leitura · origem=Code
+
+RESUMO: bloqueia 75 | proximo: obter os stats integrais e conferir os SHAs de pouso pendentes | onde: app/docs/BACKLOG.md:917
+
+**O inventário não fecha nas quatro classes com o material disponível.** A busca literal por `POUSADO`, `POUSADA` ou `NO AR` na cópia retornou 305 linhas. Dessas, 235 têm pelo menos um token hexadecimal de 8 a 40 caracteres, num total de 344 tokens distintos. Os blocos colados cobrem 236 desses tokens. Os 108 restantes e o histórico Git da cópia ficaram [nao verificado]. app/docs/BACKLOG.md:18, app/docs/BACKLOG.md:3251
+
+A tabela compara o arquivo que a linha atribui à fatia pousada com o stat do SHA associado. Quando a linha nomeia uma função, usei o arquivo que a define ou o leitor que a linha manda alterar. Referências a dependências, versões de teste e pousos de outras obras ficaram fora dessa comparação. Entrego o conteúdo no chat, conforme a restrição de somente leitura. app/docs/BACKLOG.md:913, app/docs/BACKLOG.md:1089, app/docs/BACKLOG.md:2850
+
+| obra | linha BACKLOG | merge | arquivo prometido | presente? | classe |
+|---|---|---|---|---|---|
+| LEI-DESLIGADO-NAO-TRAVA | app/docs/BACKLOG.md:737 | `9e2c54017` | `app/folha/fora_da_folha.py`, `app/folha/export.py` | Sim | PRESENTE |
+| SITUACAO-LEITOR-CRU | app/docs/BACKLOG.md:744 | `c06ed46c7` | `app/colaboradores/services/desligamento.py` | Sim | PRESENTE |
+| SELOS-CANON-I1 | app/docs/BACKLOG.md:809 | `8f0982990` | `bin/tests/test_censo_antes_da_vaga.sh` | Sim | PRESENTE |
+| O-OUTBOX | app/docs/BACKLOG.md:814 | `e0bb9cf8` | `app/config/crons.py`, `app/chamados/management/commands/consumir_eventos_celula.py` | Sim | PRESENTE |
+| E4D-CONTRATO-ROTA-B | app/docs/BACKLOG.md:836 | `bd8973793` | — | — | SEM-PROMESSA |
+| SMOKE-CHROMIUM-ENCERRA-0 | app/docs/BACKLOG.md:848 | `557110fab` | `app/core/tests/smoke_feriado_chromium.js` | Sim | PRESENTE |
+| AUSENCIA-EFEITO-PELO-ESTADO | app/docs/BACKLOG.md:852 | `44e0be955` | `app/ponto/views.py`, `app/templates/ponto/ausencias.html` | Sim | PRESENTE |
+| UI-VINCULO-MOSTRA-O-CALENDARIO | app/docs/BACKLOG.md:865 | `7849ee7d2` | `app/templates/colaboradores/partials/painel_vinculo.html`, `app/colaboradores/views.py` | Sim | PRESENTE |
+| TERMOMETRO-GRAVA-SEM-TRILHA | app/docs/BACKLOG.md:872 | `96c5225c` | `app/colaboradores/services/vinculo.py`, `app/escala/regua_defesa.py` | Sim | PRESENTE |
+| N1-PERGUNTAS-DO-APP | app/docs/BACKLOG.md:903 | `4892a6ab` | `app/chamados/services/pergunta_no_app.py`, `app/chamados/juizes.py`, `app/colaboradores/services/ficha.py` | Sim | PRESENTE |
+| LAVRAR-HE-PENDENTE-ESCALA | app/docs/BACKLOG.md:904 | `18e1afc4` | `app/ponto/services/fechamento.py` (`apurar_por_fatia`) | Sim | PRESENTE |
+| TRILHA-DO-VINCULO-MENTE | app/docs/BACKLOG.md:909 | `5e9a0a51` | `app/colaboradores/services/vinculo.py`, `app/colaboradores/views.py` | Sim | PRESENTE |
+| REGISTRADO-INSTRUMENTO | app/docs/BACKLOG.md:912 | `a8730557` | `app/core/tests/test_registrado_nao_e_pendencia.py` | Não | FALSO |
+| PENDENCIA-SEM-JUIZ-3, sítios 2 e 3 | app/docs/BACKLOG.md:913 | `511b6cad` | `app/chamados/views.py`, `app/escala/services/furos_diarios.py` | Sim | PRESENTE |
+| COBERTURA-PARCIAL-UM-JUIZ | app/docs/BACKLOG.md:917 | `b264acbb` no relato de deploy, `fb813587` na linha | `app/ponto/supra_juiz.py`, `app/escala/utils.py` | [nao verificado] no SHA de deploy | [nao verificado] |
+| FIO-LE-O-JUIZ | app/docs/BACKLOG.md:925 | `7c9e4c27` | `app/chamados/services/disputa_emissao.py`, `app/chamados/services/fio.py` | Sim | PRESENTE |
+| O245-CAMADA-COBERTURA | app/docs/BACKLOG.md:926 | `9d0cd974` | `app/docs/MAPA.md` | Sim | PRESENTE |
+| SELO-FECHAR3-INSTAVEL | app/docs/BACKLOG.md:927 | `368067ac` | `app/chamados/tests/test_fechar3_retorno_do_gate.py` | Sim | PRESENTE |
+| CXR-TELA-LE-O-MOTOR | app/docs/BACKLOG.md:930 | `94d41ea5` | `app/escala/services/cadastro_realidade.py` | Sim | PRESENTE |
+| CODEX-ESTADO-NO-RELATO | app/docs/BACKLOG.md:942 | `0161967a` | `bin/relato.sh` | Sim | PRESENTE |
+| CALENDARIO-HOJE-MINIMO | app/docs/BACKLOG.md:952 | `8c23399a` | `app/colaboradores/services/calendario.py` | Sim | PRESENTE |
+| E4-7-LOTE-D4 | app/docs/BACKLOG.md:965 | `b0c77771` | `app/ponto/status_dia.py` | [nao verificado] | [nao verificado] |
+| E4-6-SAIDA-II | app/docs/BACKLOG.md:975 | `fb84b97d` | `app/escala/views.py` (`minha_escala`) | Sim | PRESENTE |
+| E4-7-SAIDA-III | app/docs/BACKLOG.md:979 | `b0c77771` | Leitor do painel operacional e medidor | [nao verificado] | [nao verificado] |
+| E4-8-SAIDA-I | app/docs/BACKLOG.md:985 | `115196f4` | `app/relatorios/furos.py` | Sim | PRESENTE |
+| E4CAL-L1-POUSO-0411 | app/docs/BACKLOG.md:1011 | `c960973b` | — | — | SEM-PROMESSA |
+| O261-E-CELULA-20-UM-DONO, F2 | app/docs/BACKLOG.md:1026 | `a8709a53` | — | — | SEM-PROMESSA |
+| F1C4-3-NONE-COBRA | app/docs/BACKLOG.md:1067 | `4f771457` | `app/chamados/juizes.py` | Sim | PRESENTE |
+| BUG-ENC-CELULAS-FORMA | app/docs/BACKLOG.md:1079 | `7825fec5b` | `app/ponto/turnos.py` (`dias_encerrados`) | Sim | PRESENTE |
+| F1C4-3-EMISSORES | app/docs/BACKLOG.md:1089 | `836c57b7` | `fabrica_da_celula.py`, `materializacao.py`, `cluster_espurio.py`, `detectar_intervalo_ausente.py` | [nao verificado] | [nao verificado] |
+| DEPLOY-[nome]-ELO-DA-CORRENTE | app/docs/BACKLOG.md:1098 | `af710af2` | `bin/deploy.sh` | Sim | PRESENTE |
+| CLAUDE-MD-ENXUTO | app/docs/BACKLOG.md:1108 | `9ce5181d` | `CLAUDE.md`, `app/docs/LAPIDES.md`, `app/docs/PISTA.md` | Sim | PRESENTE |
+| O261-VETO-NA-PORTA, pouso A | app/docs/BACKLOG.md:1175 | `cdc7d8e2` | `app/core/juizes.py`, `app/chamados/models.py` | Sim | PRESENTE |
+| CALENDARIO-HOJE-NAO-E-FALTA | app/docs/BACKLOG.md:1178 | `8c23399a` | `app/colaboradores/services/calendario.py`, `app/ponto/turnos.py` | Sim | PRESENTE |
+| ESPERA-SEM-TURNO | app/docs/BACKLOG.md:1196 | `bdcad619` | `bin/hook_stop_fila1.py` | Sim | PRESENTE |
+| JUSTIFICATIVA-ENCERRA-ORIGEM | app/docs/BACKLOG.md:1223 | `77eb28ce` | `app/ponto/services/justificativa.py`, porta de aprovação | Sim | PRESENTE |
+| COL129-DONO-PELO-JUIZ | app/docs/BACKLOG.md:1224 | `98dea532` | `app/ponto/management/commands/e6_oraculo.py` (`dono_da_divergencia`) | Sim | PRESENTE |
+| EXPIRACAO-DA-ABERTA-COPIA-ANTIGA | app/docs/BACKLOG.md:1225 | `20fc5accd` | `app/ponto/selecao_periodo.py`, `app/ponto/turnos.py` | Sim | PRESENTE |
+| JUIZ-PERGUNTA-VIVA-MUDA-SEM-FATO | app/docs/BACKLOG.md:1226 | `2db04de4` | `app/chamados/services/validacao.py`, carimbo e devolução | Sim | PRESENTE |
+| BO-INSS-NUNCA-BATEU | app/docs/BACKLOG.md:1233 | `09955e50` | `app/ponto/services/cartorio.py` | Sim | PRESENTE |
+| BO-INSS-LEITORES-QUE-NAO-MIGRARAM | app/docs/BACKLOG.md:1237 | `9e0ce0f6` | `app/escala/services/leitor_celula.py` (`grade_da_celula`) | Sim | PRESENTE |
+| LOG-BEST-EFFORT-EM-DOBRO | app/docs/BACKLOG.md:1238 | `a86d0e1d` | `app/config/settings/base.py` | Não | FALSO |
+| VIGIA-NAO-VE-350-DOS-369-DIAS-CALADOS | app/docs/BACKLOG.md:1240 | `d7ca74da` | `app/folha/management/commands/vigiar_retido_calado.py` | Sim | PRESENTE |
+| RETRATO-PARADO-2010 | app/docs/BACKLOG.md:1242 | `3cdd49a7` | `app/config/crons.py` | Sim | PRESENTE |
+| SAIDA-VALIDA-VIRA-ORFA | app/docs/BACKLOG.md:1243 | `3bcabf1c` | `app/escala/utils.py` (`_match_marcos`) | Sim | PRESENTE |
+| REABRIR-NAO-DESTROI | app/docs/BACKLOG.md:1244 | `0204513c` | `app/chamados/services/disputa_emissao.py` | Sim | PRESENTE |
+| O-JANELA-HE, listagem na raia | app/docs/BACKLOG.md:1305 | `6f77788a` | `app/ponto/views.py`, `app/templates/ponto/gestao_he.html` | Sim | PRESENTE |
+| GESTAO-HE-FORMA | app/docs/BACKLOG.md:1307 | `04c027ed` | `app/templates/ponto/gestao_he.html` | Não | FALSO |
+| O-JANELA-HE, B2 | app/docs/BACKLOG.md:1308 | `95389e29`, motor. `843f74e8`, tela | `app/ponto/motor_calculo_v2.py`, `app/templates/ponto/gestao_he.html`, respectivamente | Sim | PRESENTE |
+| O145 | app/docs/BACKLOG.md:1320 | `32782d0d` | `app/ponto/janela_he.py` | Sim | PRESENTE |
+| O146 | app/docs/BACKLOG.md:1321 | `cfd4ff83` | `app/escala/models.py`, `app/ponto/janela_he.py` | Sim | PRESENTE |
+| O228, metade turno | app/docs/BACKLOG.md:1369 | `31fce87c` | `app/ponto/turnos.py` | Sim | PRESENTE |
+| O130 | app/docs/BACKLOG.md:1391 | `d1689254` | `app/ponto/services/dia_decidido.py` | Não | FALSO |
+| O119 | app/docs/BACKLOG.md:1394 | `801253ed` | `app/ponto/motor_calculo_v2.py` | Sim | PRESENTE |
+| O124 | app/docs/BACKLOG.md:1399 | `4088657e` | `app/ponto/services/alertas_ausencia.py`, `app/ponto/views.py`, `app/relatorios/views.py` | Sim | PRESENTE |
+| O118 | app/docs/BACKLOG.md:1401 | `96beb803` | `app/escala/utils.py` (`_seq_do_dia`), `app/ponto/services/cartorio.py` | Sim | PRESENTE |
+| O116 | app/docs/BACKLOG.md:1403 | `abea49b1` | `app/ponto/services/dia_pago.py` | Sim | PRESENTE |
+| O114 | app/docs/BACKLOG.md:1405 | `a2e903e1` | `app/escala/models.py`, `app/ponto/management/commands/gerar_celulas.py` | Sim | PRESENTE |
+| UI-RESPOSTA-DIZ-O-QUE-E | app/docs/BACKLOG.md:1451 | `432058dd` | `app/templates/chamados/partials/_pergunta_card.html`, `app/templates/chamados/partials/modal_fio.html`, `app/templates/chamados/detalhe_local.html` | Sim | PRESENTE |
+| O14 | app/docs/BACKLOG.md:1461 | `099fa332` | `app/api/views.py`, leitor do juiz | Sim | PRESENTE |
+| O48, passo 4 | app/docs/BACKLOG.md:1497 | `00e4593a` | `app/folha/export.py`, `app/folha/management/commands/simular_folha.py` | Sim | PRESENTE |
+| O135 | app/docs/BACKLOG.md:1571 | `fb1c78ac` | `app/core/contratos_estruturais.py`, `app/core/placar_estrutural.py` | Não | FALSO |
+| O191 | app/docs/BACKLOG.md:1629 | `fdd6f42c` | `app/ponto/supra_juiz.py`, zero declarado | Não | FALSO |
+| O200 | app/docs/BACKLOG.md:1638 | `6c53bc46` | `app/colaboradores/views.py`, `app/ponto/services/geofence.py`, `app/colaboradores/services/geofence_raios.py` | Sim | PRESENTE |
+| O204 | app/docs/BACKLOG.md:1642 | `d2cf6606` | `app/api/hora_do_aparelho.py`, `app/api/views.py`, `app/api/views_core.py` | Sim | PRESENTE |
+| O207 | app/docs/BACKLOG.md:1645 | `353818c5` | `app/colaboradores/views_fase.py` | Sim | PRESENTE |
+| O258, item 1 | app/docs/BACKLOG.md:1671 | `f1249fa8` | `app/ponto/turnos.py`, `app/ponto/services/flip_auto.py`, `app/config/crons.py` | Sim | PRESENTE |
+| BUG-LINHA-X-BADGE, parte B | app/docs/BACKLOG.md:1674 | `861100a1` | `app/ponto/services/dia_pago.py`, `app/ponto/services/fechamento.py`, `app/core/regua_cct.py`, `app/folha/porta_export.py` | Sim | PRESENTE |
+| BO-ATESTADO-409-MUDO | app/docs/BACKLOG.md:1684 | `665dd97e` | — | — | SEM-PROMESSA |
+| TURNO-ABERTO-UM-EMISSOR, B3 | app/docs/BACKLOG.md:1697 | `02d65a44` | `app/ponto/management/commands/reconciliar_fantasmas.py` | Sim | PRESENTE |
+| ATA-NAO-DISPENSA-JUSTIFICADA | app/docs/BACKLOG.md:1699 | `44e268a8` | `app/ponto/services/cartorio.py` | Sim | PRESENTE |
+| VARREDURA-TRIAGEM, lote prazo 1 | app/docs/BACKLOG.md:1707 | `23146e4e` | — | — | SEM-PROMESSA |
+| ESPELHO-FERIADO-DOBRA | app/docs/BACKLOG.md:1715 | `917b8afa` | `app/ponto/services/dia_pago.py`, `app/folha/porta_export.py` | Sim | PRESENTE |
+| O263 | app/docs/BACKLOG.md:1731 | `5d157d1f` | `app/ponto/motor_calculo_v2.py`, `app/ponto/calculador/regras.py` | Sim | PRESENTE |
+| O272 | app/docs/BACKLOG.md:1741 | `aad64415` | `app/ponto/motor_calculo_v2.py` | Sim | PRESENTE |
+| O273, deploy da cura | app/docs/BACKLOG.md:1742 | `d9a32f55` | `app/ponto/portas/he.py`, `app/ponto/services/he_pendente_lavrado.py` | Sim | PRESENTE |
+| O284 | app/docs/BACKLOG.md:1754 | `8c545a89` | `app/relatorios/views.py`, `app/relatorios/services.py`, entrada do lote | Sim | PRESENTE |
+| O292 | app/docs/BACKLOG.md:1762 | `2613da74` | `app/folha/porta_export.py` | Sim | PRESENTE |
+| O307 | app/docs/BACKLOG.md:1777 | `5b37100b` | — | — | SEM-PROMESSA |
+| O309 | app/docs/BACKLOG.md:1779 | `dd7beaad`, `6bd163b3` | — | — | SEM-PROMESSA |
+| O310, bloco nas abas | app/docs/BACKLOG.md:1780 | `14a34256` | — | — | SEM-PROMESSA |
+| O316, parcial | app/docs/BACKLOG.md:1786 | `bed515b7` | — | — | SEM-PROMESSA |
+| O310-RAIOX | app/docs/BACKLOG.md:1789 | `3ea519d7` | `app/folha/views_retrato.py`, `app/folha/urls.py`, `app/templates/folha/_retrato_raiox.html` | Sim | PRESENTE |
+| REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE | app/docs/BACKLOG.md:1799 | `0752101f` | `app/ponto/services/fechamento.py`, `app/ponto/services/espelho.py`, `app/relatorios/pdf_espelho.py` | Sim | PRESENTE |
+| SEM-CELULA-11-DEVE-TER-CELULA | app/docs/BACKLOG.md:1849 | `a391c6e4` | `app/ponto/portas/celula.py` | Sim | PRESENTE |
+| JUIZ-CLASSIFICAR-POSICAO-NAO-POUSOU | app/docs/BACKLOG.md:1854 | `c7147608` | `app/config/crons.py`, `app/ponto/management/commands/reconciliar_geofence.py` | Sim | PRESENTE |
+| ITEM-3-TRANCA-SAI-PELA-L111, produto | app/docs/BACKLOG.md:1856 | `a7b8346a` | `app/ponto/services/fechamento.py`, `app/folha/management/commands/pre_fechamento.py` | Sim | PRESENTE |
+| PAR-RELAMPAGO-PELO-TURNO | app/docs/BACKLOG.md:1870 | `87b42b45` | `app/ponto/management/commands/detectar_par_relampago.py`, `app/ponto/turnos.py` | Sim | PRESENTE |
+| REABRIR-PERGUNTA-A-PREMISSA | app/docs/BACKLOG.md:1871 | `bdfad18f` | `app/chamados/models.py` (`reabrir`) | Sim | PRESENTE |
+| FECHADOR-POR-BATIDA-X-ENTRADA-ADIANTADA | app/docs/BACKLOG.md:1873 | `c03d1831` | `app/ponto/management/commands/detectar_ausencias.py`, `app/api/views.py`, `app/api/views_core.py`, `app/ponto/services/lastro.py` | Sim | PRESENTE |
+| ADMIN-RESOLVE-FLAP, reabrir | app/docs/BACKLOG.md:1879 | `9705fb1f` | `app/chamados/models.py` (`reabrir`) | Sim | PRESENTE |
+| FECHAR-PERGUNTA-A-PREMISSA | app/docs/BACKLOG.md:1883 | `927d8a02` | `app/chamados/models.py` (`reconciliar`) | Sim | PRESENTE |
+| CELULA-CONCORDE-NO-MEIO-DO-TURNO | app/docs/BACKLOG.md:1887 | `a6e1a86a` | `app/ponto/services/cartorio.py` (`impressao_insumos`) | Sim | PRESENTE |
+| HE100-SEM-PREVISTO-SOZINHA | app/docs/BACKLOG.md:1890 | `46b61163` | — | — | SEM-PROMESSA |
+| ABONADO-COM-SAIDA-ANTECIPADA | app/docs/BACKLOG.md:1891 | `3df9c01f` | — | — | SEM-PROMESSA |
+| CONTRATO-20-DOIS-EVENTOS, E2 | app/docs/BACKLOG.md:1899 | `38f9fd00` | `app/ponto/portas/celula.py`, `app/chamados/services/feriado_reavaliar.py` | Sim | PRESENTE |
+| DIA-DA-BATIDA-JUIZ-UNICO | app/docs/BACKLOG.md:1912 | `0747ffc92` | — | — | SEM-PROMESSA |
+| ESMERIL-PENDENTE, instrumento | app/docs/BACKLOG.md:1923 | `01632417` | — | — | SEM-PROMESSA |
+| R1-H-TURNO-DE-21H | app/docs/BACKLOG.md:1927 | `aaadf877` | `app/ponto/turnos.py` | Sim | PRESENTE |
+| BUG-RETRATO-HE-COMP-ANTERIOR | app/docs/BACKLOG.md:1928 | `a51b5dd4` | `app/ponto/management/commands/lavrar_he_pendente.py` | Sim | PRESENTE |
+| FOTO-X-VIVO | app/docs/BACKLOG.md:1929 | `d6e31350`, `5830d894` | — | — | SEM-PROMESSA |
+| R1-DONO-LE-A-TELA | app/docs/BACKLOG.md:1932 | `a61ece3b` | `app/ponto/management/commands/e6_oraculo.py` | Sim | PRESENTE |
+| R1-B-CXR-DIA | app/docs/BACKLOG.md:1933 | `a61ece3b` | `app/ponto/motor_calculo_v2.py` | Sim | PRESENTE |
+| R1-F-ECO-FLUSH-SEM-TETO | app/docs/BACKLOG.md:1935 | `a61ece3b` | `app/ponto/turnos.py` | Sim | PRESENTE |
+| TOAST-E-NOME-CALENDARIO, A e B | app/docs/BACKLOG.md:1965 | `ffd97ed8`, `6310e141` | `app/escala/folgas.py`, `app/templates/core/_dialogo.html`, respectivamente | Sim | PRESENTE |
+| CODEX-FAZ-TUDO-WRAPPER-2 | app/docs/BACKLOG.md:2020 | `c8fe9d364` | `CLAUDE.md`, `bin/codex_pergunta.sh`, `bin/disjuntor.py` | Sim | PRESENTE |
+| PEP-REENTRADA | app/docs/BACKLOG.md:2043 | `fbd10adb`, identificado em app/docs/BACKLOG.md:1969 | `app/chamados/services/disputa_emissao.py`, `app/chamados/services/materializacao.py` | Sim | PRESENTE |
+| F-346 | app/docs/BACKLOG.md:2079 | `2d508beb` é a ponta da raia | `app/ferias/services.py` (`remarcar_agendamento`) | [nao verificado] no pouso | [nao verificado] |
+| H12H06-SEPARA-E-CRONTAB, A | app/docs/BACKLOG.md:2080 | `ca278fc4` | — | — | SEM-PROMESSA |
+| LEI-H12H06-B-A | app/docs/BACKLOG.md:2083 | `858b5d7a` | — | — | SEM-PROMESSA |
+| FERIADO-POR-POSTO | app/docs/BACKLOG.md:2092 | `df7cd9d29` | — | — | SEM-PROMESSA |
+| A-TELA-DO-DIA-LE-UM-JUIZ | app/docs/BACKLOG.md:2102 | `4bac7b0f9` | — | — | SEM-PROMESSA |
+| NOTURNO-A-JANELA-NO-DIA-DO-TURNO | app/docs/BACKLOG.md:2105 | `0d1e5ddf5` | `app/ponto/motor_calculo_v2.py`, `app/ponto/janela_he.py` | Sim | PRESENTE |
+| FERIADO-SEM-LIMITE-DO-SUPRIMIDO | app/docs/BACKLOG.md:2117 | `03e430f59` | `app/ponto/motor_calculo_v2.py`, `app/folha/porta_export.py` | Sim | PRESENTE |
+| A4-ESPELHO-AUSENCIA-ABERTA | app/docs/BACKLOG.md:2118 | `1fdc76986`; `fe0d48b36` certificou a cópia | Leitores de `Ausencia.esta_aberta` no espelho e no PDF | [nao verificado] | [nao verificado] |
+| GUARDA-10-B | app/docs/BACKLOG.md:2133 | `4bac7b0f9` | — | — | SEM-PROMESSA |
+| UI-EDITAR-RAIZ | app/docs/BACKLOG.md:2138 | `be0bf6863` | `app/templates/escala/tipos_lista.html` | Sim | PRESENTE |
+| RESOLVER-PASSA-NA-FRENTE | app/docs/BACKLOG.md:2142 | `a103bd362` | — | — | SEM-PROMESSA |
+| FERIADO-PELA-TELA | app/docs/BACKLOG.md:2148 | `4b6c5cf6e` | — | — | SEM-PROMESSA |
+| CODIGO-DOMINIO-VALIDO | app/docs/BACKLOG.md:2154 | SHA publicado [nao verificado]; `9fe5de435` é o merge de main **na cópia** | `classificar_export` e o formulário de cadastro | [nao verificado] | [nao verificado] |
+| FIM-DE-SEMANA-JA-OS-6-DO-RETRATO | app/docs/BACKLOG.md:2160 | `a062568df` | — | — | SEM-PROMESSA |
+| SIMPLIFICA-V3-2211-1726 | app/docs/BACKLOG.md:2180 | `6f48ecf3b` | `bin/pista_certifica.sh`, `bin/hooks.sh` | Sim | PRESENTE |
+| FIO-DUP-BUG31-PAI | app/docs/BACKLOG.md:2223 | `212742e70` | `app/chamados/reconciliador.py` | Sim | PRESENTE |
+| C20-JUIZ-3 | app/docs/BACKLOG.md:2230 | `de9fd69b` | `app/ponto/nucleo.py` (`recompute_turnos`), `app/chamados/models.py` (`criar`) | Sim | PRESENTE |
+| INTERVALO-PRE-ASSINALADO-CONTRATO | app/docs/BACKLOG.md:2850 | `3d8438278` | `app/ponto/motor_calculo_v2.py` | Não, segundo o enunciado e o RELATO; bloco integral [nao verificado] | FALSO |
+
+Para as divergências de SHA na tabela, o arquivo de relato identifica `fb813587` como HEAD da cópia certificada e `b264acbb` como commit de deploy, `b0c77771` como merge de `a62862d4`, `836c57b7` como merge de `3885d5f8`, e `1fdc76986` como merge da A4. Para F-346, o relato registra a ponta `2d508beb`, a árvore de pouso e a faixa do push. Para CODIGO-DOMINIO-VALIDO, registra `9fe5de435` como merge de main na cópia. O stat do SHA publicado em cada um desses casos ficou [nao verificado]. app/docs/RELATO-ARQUIVO.md:49293, app/docs/RELATO-ARQUIVO.md:49294, app/docs/RELATO-ARQUIVO.md:54772, app/docs/RELATO-ARQUIVO.md:54752, app/docs/RELATO.md:3838, app/docs/RELATO-ARQUIVO.md:55456, app/docs/RELATO-ARQUIVO.md:55465, app/docs/RELATO-ARQUIVO.md:55467, app/docs/RELATO-ARQUIVO.md:57049
+
+### FALSO — prova por obra
+
+- **REGISTRADO-INSTRUMENTO, `a8730557`.** A linha nomeia `app/core/tests/test_registrado_nao_e_pendencia.py` como o tripwire a mudar. O bloco inteiro traz `app/core/tests/test_tripwire_contagem_de_pendencia.py | 473 …` e `1 file changed`. O caminho prometido está ausente. app/docs/BACKLOG.md:912 · `stat_a.txt`, bloco `a8730557`.
+- **LOG-BEST-EFFORT-EM-DOBRO, `a86d0e1d`.** A linha põe a cura no `LOGGING` de `app/config/settings/base.py`. O bloco traz `app/config/settings/saas.py | 17 …` e `4 files changed`, sem `base.py`. O `LOGGING` da cópia está em `saas.py`. app/docs/BACKLOG.md:1238, app/config/settings/saas.py:119 · `stat_a.txt`, bloco `a86d0e1d`.
+- **GESTAO-HE-FORMA, `04c027ed`.** A linha identifica `app/templates/ponto/gestao_he.html` como a página a refazer e associa o `NO AR` ao SHA. O bloco traz, entre outros, `app/ponto/services/fechamento.py | 16 …`, `app/ponto/services/he_pendente_lavrado.py | 36 …` e `13 files changed`, sem o template. A própria linha registra a volta do expandido para a bancada. app/docs/BACKLOG.md:1307 · `stat_a.txt`, bloco `04c027ed`.
+- **O130, `d1689254`.** A linha localiza a palavra a corrigir em `app/ponto/services/dia_decidido.py`. O bloco traz `app/ponto/services/dia_pago.py | 4 …` e `15 files changed`, sem `dia_decidido.py`. app/docs/BACKLOG.md:1391 · `stat_a.txt`, bloco `d1689254`.
+- **O135, `fb1c78ac`.** A linha nomei
+
+[truncado em 20000 de 23621 caracteres]
+
+## 07/12 09:25 · sessao 209356fa6a0c · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
+
+G1 e G2 corrigidos na cópia. O teto do pareador lê o DNA da célula e o fecho em fluxo usa o envelope de 26 h quando o dia não declara jornada. O dublê de G2 agora aciona a leitura do espelho. [turnos.py:1506](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/ponto/turnos.py:1506) · [test_e3_r3_c14_sem_banco.py:212](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/chamados/tests/test_e3_r3_c14_sem_banco.py:212)
+
+O RED-CERTO reproduziu três falhas em memória. Restaurar o fallback do c6 separou o par de 961 min. Retirar a célula fez falhar os seis casos E6, incluindo o C9 das 06:30 encontrado durante a revisão. Apagar `dono_local_sem_cxr` reproduziu os dois `AttributeError`. No teste integrado, alinhei a coluna fixa da grade a 05:42 para preservar a asserção de sobras. [r.md:6](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:6) · [r.md:13](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:13) [nao verificado]
+
+Passaram **19 testes de G2** e **54 testes de portão, COL129 puro e E6 com dublês locais**. A pista oficial e os contraexemplos com banco seguem **[nao verificado]**. A entrega ficou em diff pela restrição de `git commit` do brief, com a mensagem preparada no relatório. [r.md:19](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:19) · [r.md:24](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:24) [nao verificado]
 
 ## 07/12 09:24 · sessao c7f9226afefd · ATELA-PERGUNTA-PROPRIA-SEM-PAR · leitura · origem=Code
 
@@ -321,292 +485,4 @@ As portas do motor passam `marcos_por_dia`; o único chamador que entrega `marco
 
 Executei ambas as sondas com `PYTHONDONTWRITEBYTECODE=1 python3 -`, carregando os corpos da cópia e dublando timezone e carga. O mutante em memória substituiu `_MarcosDeFecho.get` por `return self.marcos.get(dia)`. Deixei a causa 1 pendente de decisão sobre o alcance do teto sem DNA. A execução das duas baterias Django está [nao verificado]. `app/ponto/turnos.py:1613`
 
-## 06/12 22:47 · sessao 4339f32915b1 · - · - · origem=Ronald (tmux)
-
-Corrigi as causas 2, 3, 4, 10 e 11. O dublê C11 aceita `ate` opcional, a fixture carrega as duas funções no mesmo namespace, o mock C9 intercepta `get` e o selo O81 confere os argumentos posicionais pela AST. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:274`, `app/chamados/tests/e3_lu3_apoio.py:117`, `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:728`, `app/ponto/tests/test_o81_celula_da_competencia.py:40`
-
-O selo R1 de publicação passou para o host. A checagem da série pura permanece no Django. `bin/tests/test_r1_termometro_uma_medicao.sh:20`, `app/core/tests/test_r1_termometro_uma_medicao.py:50`
-
-- O Resolver passou 15 testes via `unittest`. Os dois métodos C11 de calendário passaram. O mutante que carrega só `datas_saida_orfa` falhou nos cinco subcasos. `app/ponto/tests/test_resolver_passa_na_frente.py:116`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:55`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:415`
-- Com `_hoje` extraído por AST e fuso dublado, C11 executou 33 testes. Passaram 31 e os outros dois pararam no import de `django.template`. O mutante que exige `ate` falhou nos dois subcasos selecionados com `TypeError` na chamada do PDF. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:718`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:820`, `app/relatorios/pdf_espelho.py:250`
-- Em memória, o mutante de C9 que restaura o patch do manager inteiro reproduziu `AttributeError`. O mutante O81 que troca `_cel_ini` por `data_ini` falhou no selo corrigido. `app/ponto/tests/test_e6_quatro_regras_do_oraculo.py:728`, `app/ponto/tests/test_o81_celula_da_competencia.py:44`
-- O selo host passou. Retirar a atribuição de `med['R1']` manteve `5/10` e apagou a data publicada, fazendo o selo falhar. O teste puro falhou quando o mutante passou a aceitar `comparados=0`. `bin/tests/test_r1_termometro_uma_medicao.sh:22`, `bin/gerar_estado.py:94`, `app/core/placar_estrutural.py:59`
-
-`python3 manage.py test --settings=config.settings_test …` parou por falta de `django.core`. Os seis testes F1a executados diretamente pararam por falta de `django.template`. A execução Django permanece [nao verificado]. `app/manage.py:11`, `app/ponto/tests/test_resolver_f1a_grade.py:23`
-
-## 06/12 22:42 · sessao 7961137fa2f5 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: revalidar a c7 sem crontab do host apos o pouso da trilha A da CRON-NAO-CABE-SOMBRA-87-MIN | onde: app/docs/BACKLOG.md:875
-
-### 1. Vizinho, piso e dependências
-
-- **05:25 é `pre_fechamento --apply`**, cron diário da madrugada que escreve a pauta de bloqueios do DP. **04:05 é `PISO_DEPOIS_DO_DUMP`**, após o backup das 04:00 que fornece o dump do dia. `VIZINHO_SOMBRA` alimenta a derivação de `sombra.sh`, com dois minutos de tolerância. `app/config/crons.py:182` `app/config/crons.py:219` `app/config/crons.py:282` `app/config/crons.py:350` `app/config/crons.py:406` `app/folha/management/commands/pre_fechamento.py:7`
-- **A corrente existente depende do fim de `processar_cartorio`.** Conferi na declaração da cópia que `corrente('pre_fechamento')` é vazia e que nenhuma entrada declara `depende` dele. `cron_run.sh` pode gravar `logs/fim/pre_fechamento.-.<dia>` em rc 0 ou 2. O primeiro elo do cartório, `apurar_furos_diarios`, espera os carimbos do cartório por empresa. O minuto do pré-fechamento entra no render, na ordem do bloco ensaiado, no placar e no diagrama. `app/config/crons.py:1564` `app/config/crons.py:1864` `app/config/crons.py:1898` `app/config/crons.py:1944` `app/config/crons.py:1974` `bin/cron_run.sh:22` `bin/encadeado.sh:84` `app/core/management/commands/pipeline_placar.py:39` `app/core/management/commands/gerar_diagrama.py:164`
-- **Os portões leem sinais distintos.** `deploy_agendado.sh` agenda a hora recebida em `/etc/cron.d` e grava o `.done` da fatia. O portão de publicação em `deploy.sh` chama `sombra.sh --conferir`, que exige o carimbo **de hoje e `OK`** e verifica se o banco de ensaio responde. A janela **06:00–07:30**, com bordas inclusas, é a do portão do Codex quando já há outra vaga viva. Ele consulta o relógio e `/health/`. Nenhum desses trechos consulta o minuto de `pre_fechamento`. `bin/deploy_agendado.sh:49` `bin/deploy_agendado.sh:73` `bin/deploy.sh:132` `bin/sombra.sh:542` `bin/codex_pergunta.sh:712` `bin/codex_pergunta.sh:735`
-
-### 2. Prazo, obra dona e saída da CRON-15
-
-**Prazo duro até 12/12/2026 às 23:59, horário de São Paulo.** O item dono é **`CRON-NAO-CABE-SOMBRA-87-MIN`**, com a prorrogação vinculada a `CRON-15-SOMBRA-CABE` e `SOMBRA-DA-VIRADA`. A marca cobre 15 testes nomeados. No install ela só preserva a sombra se houver exatamente uma linha ativa correspondente no host e se a linha reproduzida coincidir com a original. `app/core/tests/marca_cron15.py:7` `app/core/tests/marca_cron15.py:30` `app/core/tests/marca_cron15.py:55` `app/core/management/commands/crons.py:93` `app/core/management/commands/crons.py:116` `app/docs/BACKLOG.md:2399` `app/docs/BACKLOG.md:2400`
-
-O **CORTES** registra a decisão original de medir e encurtar na origem, com sombra incremental por comando enquanto a cura de escala não pousasse. O **BACKLOG** registra a saída posterior e explícita da marca: **a trilha A move `pre_fechamento` e `health_crawl` para depois de 05:34 e retira a CRON-15 inteira no mesmo pouso**. A trilha B troca o horário fixo desses dois pelo fim comprovado da sombra. O **RELATO** registra o despacho das duas trilhas e o aval está transcrito no `PROMPTS`. `app/docs/CORTES.md:494` `app/docs/BACKLOG.md:874` `app/docs/BACKLOG.md:875` `app/docs/BACKLOG.md:876` `app/docs/RELATO.md:2042` `app/docs/PROMPTS.md:3531`
-
-### 3. Origem do vermelho e candidatas
-
-A cura de origem cabe à **`CRON-NAO-CABE-SOMBRA-87-MIN`**, que já está aberta. Esta obra de selos verifica o crontab que a candidata consegue renderizar. O item 5 da PARADA dá ao Code a decisão técnica dos minutos, e `app/config/crons.py` cabe ao Opus construtor. Na cópia, reproduzi a recusa do render puro e da função usada pelo install com entrada vazia, executada isoladamente. Com **5.188 s**, o cálculo dá **05:25 − 2 min − 87 min = 03:56**, nove minutos antes do piso. A recusa acontece antes de sair um crontab completo. `app/docs/BACKLOG.md:875` `app/docs/BACKLOG.md:1188` `app/docs/RELATO.md:778` `.claude/skills/paradas-e-avais/SKILL.md:40` `bin/codex_pergunta.sh:283` `app/config/crons_duracao.json:78` `app/config/crons.py:266` `app/core/management/commands/crons.py:93`
-
-| Candidata | Efeito e leitores |
-|---|---|
-| **Trilha A — reencaixe e retirada da marca** | O aval manda passar de **05:34**. A c6 da obra de cron registrou `pre_fechamento` **05:25 → 05:35 (+10 min)** e `health_crawl` **05:30 → 05:37 (+7 min)**. Mover só o pré-fechamento deixaria o health às 05:30 como vizinho efetivo, ainda cedo demais. Leem a grade o render, os contratos A5/B6, a sombra, o placar e o diagrama. O RELATO registra reencaixes posteriores, inteira verde e Opus final aprovando a c14, com pouso ainda na fila naquele registro. Os minutos finais instalados estão [nao verificado]. `app/config/crons.py:266` `app/docs/RELATO.md:2055` `app/docs/RELATO.md:1062` `app/docs/RELATO.md:998` `app/docs/RELATO.md:1001` |
-| **`SOMBRA-DA-VIRADA` — antecipar o ensaio** | A volta registrada moveu `sombra.sh` de **04:11 para 00:13 (−3 h 58 min)** com `--dump-agora`, e inicialmente moveu `noturno.py` de **02:48 para 04:53 (+2 h 05 min)**. Uma volta posterior registrou render do noturno às **05:02**. A mudança antecipa o carimbo consumido pelo deploy e afeta os leitores da grade e da janela da esteira. O RELATO registra a virada incorporada à candidata da trilha A. `app/docs/RELATO.md:2418` `app/docs/RELATO.md:2428` `app/docs/RELATO.md:1065` `app/docs/RELATO.md:2072` `bin/sombra.sh:327` `bin/trava.sh:22` |
-| **Trilha B — disparar pelo fim da sombra** | `pre_fechamento` e `health_crawl` passam a executar após o fim com carimbo **OK do dia**, sem deslocamento fixo. O recorte registrado mantém `calcular_metricas` e o eval fora da corrente. O consumidor passa a depender do fato de fim, e o desenho precisa distinguir esse OK do carimbo genérico de `cron_run.sh`, que aceita rc 2. A construção em `crons.py` vem depois do pouso de A. `app/docs/BACKLOG.md:876` `app/docs/RELATO.md:2064` `bin/cron_run.sh:19` `bin/sombra.sh:542` |
-| **Encurtar na origem / portão por comando — caminho original** | A cura de escala previa N1 e `lavrar_he_pendente`, sem mover cron. Com a grade da cópia, a sombra precisa cair de **5.188 s para no máximo 4.680 s** no orçamento (**508 s a menos**, p95 bruto de até **3.120 s**). O portão incremental mudaria a cobertura exigida pelo deploy para os comandos tocados pela fatia. O BACKLOG registra as duas otimizações como pousadas, mas a duração versionada da cópia ainda recusa o render. `app/docs/CORTES.md:494` `app/docs/BACKLOG.md:874` `app/docs/BACKLOG.md:903` `app/docs/BACKLOG.md:904` `app/docs/BACKLOG.md:906` `app/core/tests/marca_cron15.py:32` `app/config/crons_duracao.json:78` |
-
-### 4. Fonte do host no `bwrap` e veredito da c7
-
-**A bateria da cópia não fornece um crontab do host.** O `bwrap` monta `/` em leitura e sobrepõe a árvore viva com a candidata. Portanto, o backup `logs/crontab_backup_*.txt` escrito antes de um install fica sob o caminho sobreposto e, mesmo fora dele, é uma captura anterior à instalação. A bateria não monta nem injeta um espelho ou render gravado. A montagem de `/` também não prova que o spool esteja ilegível em todo host. A leitura efetiva do spool e o hook instalado ficam [nao verificado]. O `pre-push.sh` versionado explicita que não roda a pasta inteira de selos. `bin/suite_impacto_host.sh:26` `bin/suite_impacto_host.sh:38` `bin/suite_impacto_host.sh:47` `bin/crons.sh:35` `.gitignore:53` `bin/pre-push.sh:12`
-
-**O selo deve continuar vermelho com entrada vazia até a cura de origem.** No anexo c6, `host_vazio` deu **rc 1**, `host_real` deu **rc 0** pela preservação da linha, e a matriz de **25 casos** deu **rc 0** incluindo a recusa esperada sem host. A cópia disponível ainda contém o selo anterior, que lê `crontab -l` diretamente. A execução da c6 vem dos anexos. O hash da wt, a suíte inteira sob `bwrap` e o estado publicado ficam [nao verificado]. `bin/tests/test_alarme_vigia_a_sessao.sh:30` `app/docs/RELATO.md:778` `app/core/management/commands/crons.py:97` `bin/suite_impacto_host.sh:13`
-
-## 06/12 22:38 · sessao 3f8b668df938 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
-
-RESUMO: achado | proximo: completar o censo estático dos leitores financeiros | onde: app/docs/MAPA.md:80
-
-# PIRAMIDE-DOS-JUIZES · P0 c14 · r.md
-
-**Fechei os 816 candidatos dos 12 módulos.** O delta foi **198 `a`, 348 `b` e 270 `c`**. O acumulado final é **1.258 `a` + 1.031 `b` + 2.055 `c` + 0 sem classe = 4.344**. Os três SHA-256 históricos coincidiram. O `r.md` está no corpo da resposta, em cumprimento à regra de só leitura. `p0_c5.md:15`, `p0_c5.md:29–41`, `p0_c13.md:5`, `app/core/medida_turno_do_par.py:231`, `app/docs/PROMPTS.md:3602`
-
-**Achado de código.** O CSV de holerites se apresenta como exportação do filtro atual. A lista da gaveta aplica o filtro composto, enquanto o CSV seleciona por igualdade de `chip` com o estado. Os predicados podem selecionar populações diferentes. A ocorrência em produção fica [nao verificado]. `app/holerite/views.py:425–436`, `app/holerite/views.py:1068–1083`
-
-## 1. Reprodução e cobertura
-
-Executei o predicado, o recorte e os manifestos das seções fornecidas da c4 e da c5 em `python3 -B -`, com o script pelo stdin. Usei `ARVORES` para o identificador raspado. O resultado teve **796 arquivos Python e 4.344 chaves distintas** por caminho, linha, coluna AST e símbolo qualificado. A identidade Git da cópia com `209540555c67af30ad5a68e520774c879afd1cd0` fica [nao verificado]. `p0_c5.md:15–17`, `app/core/medida_turno_do_par.py:231`, `app/core/juizes.py:190`, `app/docs/RELATO.md:672,708`
-
-| TSV reproduzido | SHA-256 calculado | Referência |
-|---|---|---|
-| Contagem por arquivo | `2a4c04e97253d2c0647d0518907872b5155ed7e3b50fb574a0a6a964c1d478a9` | `p0_c5.md:15` |
-| Nominal c4 | `2138622ace2222370b81619a998b740020bba4536332e604b8b93d7df2016d00` | `p0_c5.md:15` |
-| Nominal c5 | `c481e567265f05adebc725dded06d89759ffe6eaa7bbac9c6be91284630250f3` | `p0_c5.md:15` |
-
-| Etapa | `a` | `b` | `c` | Sem classe | Total | Evidência |
-|---|---:|---:|---:|---:|---:|---|
-| c5 executada | 319 | 59 | 1.167 | 2.799 | 4.344 | `p0_c5.md:15–17`, `app/docs/RELATO.md:684` |
-| c8 recomposta, delta 401/20/289 | 720 | 79 | 1.456 | 2.089 | 4.344 | `p0_c5.md:23–24`, `app/docs/RELATO.md:719` |
-| c10 recomposta, delta 19/66/4 | 739 | 145 | 1.460 | 2.000 | 4.344 | `app/docs/RELATO.md:748` |
-| c12 recomposta, escala 68/139/51 e core 37/43/96 | 844 | 327 | 1.607 | 1.566 | 4.344 | `p0_c5.md:25,27`, `p0_c13.md:5` e quadro da seção 1 |
-| c13, delta 216/356/178 | 1.060 | 683 | 1.785 | 816 | 4.344 | `p0_c13.md:5`, `p0_c5.md:26`, `app/chamados/juizes.py:241` |
-| **c14, delta 198/348/270** | **1.258** | **1.031** | **2.055** | **0** | **4.344** | Manifestos abaixo, `p0_c5.md:29–41` |
-
-Reexecutei a contagem do manifesto c13. Suas **750 coordenadas distintas, em 96 arquivos**, coincidiram com todo o saldo c5 de `chamados/`. O SHA-256 de `caminho:linha\n`, com caminho relativo a `app/` e ordenação lexicográfica, foi `9130cfc0639a31463e0db6664c1d0e6bef1c00cc30c7efdc7617013573754723` nos dois conjuntos. Para c8, c10 e c12, a recomposição usa os deltas fornecidos. A auditoria das decisões individuais dessas voltas e a comparação com o texto integral das fichas c1–c3, c10 e c12 ficam [nao verificado]. `p0_c5.md:23–27`, `p0_c13.md:5`, `app/docs/RELATO.md:719,748`
-
-| Módulo | Arquivos com saldo c13 | Novos `a` | Novos `b` | Novos `c` | Decididos | Saldo final | Fonte |
-|---|---:|---:|---:|---:|---:|---:|---|
-| `colaboradores/` | 41 | 67 | 110 | 51 | 228 | 0 | `p0_c5.md:30` |
-| `api/` | 8 | 57 | 46 | 45 | 148 | 0 | `p0_c5.md:29` |
-| `relatorios/` | 20 | 25 | 38 | 50 | 113 | 0 | `p0_c5.md:37` |
-| `holerite/` | 11 | 15 | 43 | 42 | 100 | 0 | `p0_c5.md:34` |
-| `ferias/` | 9 | 21 | 44 | 28 | 93 | 0 | `p0_c5.md:33` |
-| `pautas/` | 10 | 10 | 27 | 18 | 55 | 0 | `p0_c5.md:36` |
-| `comunicados/` | 3 | 0 | 15 | 5 | 20 | 0 | `p0_c5.md:31` |
-| `config/` | 2 | 0 | 4 | 18 | 22 | 0 | `p0_c5.md:32` |
-| `inteligencia/` | 8 | 3 | 12 | 8 | 23 | 0 | `p0_c5.md:35` |
-| `tenants/` | 5 | 0 | 6 | 1 | 7 | 0 | `p0_c5.md:38` |
-| `tools/` | 1 | 0 | 0 | 2 | 2 | 0 | `p0_c5.md:39` |
-| Direto em `app/` | 2 | 0 | 3 | 2 | 5 | 0 | `p0_c5.md:40` |
-| **Total c14** | **120** | **198** | **348** | **270** | **816** | **0** | `p0_c5.md:29–41` |
-
-Validei, módulo a módulo, que caminhos e linhas são únicos e que a união `a ∪ b ∪ c` coincide exatamente com o saldo nominal c5 herdado na c13. O SHA-256 das 816 linhas `caminho:linha\n` é `a755391c162909f96e997e7f1887c51d181c7554ff25f24ff0ae163715d4e7f9`. Incluindo a classe, no formato `caminho:linha<TAB>classe\n`, é `61aaa562df16da57339093b7480eae472c8ece7a9ed6a7a430249f14f447159c`. Ambos usam caminho relativo a `app/` e ordenação lexicográfica. **3.528 herdados + 816 decididos = 4.344.** `p0_c5.md:17,23–41`, `p0_c13.md:5`, `app/core/medida_turno_do_par.py:231`
-
-## 2. Manifesto das 816 decisões
-
-`a` cobre faces, composições e delegações de perguntas inventariadas. `b` exige diferença de universo, resposta ou efeito. `c` cobre execução mecânica, carga, formato, instrumentação e ensaio. Por exemplo, a edição comum de férias delega às guardas já inventariadas, a edição administrativa tem alcance próprio e o tripwire mede a divergência. Cada linha abaixo traz as coordenadas `a | b | c` do arquivo. Dentro de cada módulo, acrescente `.py` ao nome. `M/` expande para `management/commands/` e `S/` para `services/`. `p0_c5.md:17,43`, `app/core/juizes.py:190`, `app/ferias/views.py:471,708,744`, `app/ferias/management/commands/tripwire_status_ferias.py:26`
-
-```text
-[colaboradores]
-fcm -|33|-
-legenda_calendario -|-|43
-M/backfill_municipio_posto -|44|26
-M/backfill_plataforma_fossil -|43|35
-M/corrigir_escala_retroativa -|53,90,164|-
-M/diagnostico_login -|12|-
-M/efetivar_desligamentos_agendados 32|-|-
-M/fechar_vinculo_de_desligado 33|-|-
-M/importar_telefones_nexti -|-|12,16
-M/marcar_feriado_do_posto 103|41|-
-M/normalizar_identificadores -|26|-
-M/pauta_aparelhos_compartilhados -|42|-
-M/regerar_senhas_iniciais -|21|-
-M/seed_municipios -|-|10
-M/sincronizar_feriado_admin -|20|13
-M/tripwire_vinculo_orfao -|-|42
-mixins 184,339|86,110,126,154,200,238,269,300,322,390|-
-models 444|12,411,465,515,930,993|164,205,591,638,977,982
-painel_cell 11|-|75
-S/aparelho -|16|59
-S/cadastro 109|53,63,78,84|100
-S/calendario 61,106,141,177,185,218,451|-|274,286,959
-S/colaborador 84,94,126,140,184|55,110,164|105
-S/conta_bancaria -|8|-
-S/detalhe 10|-|-
-S/drawer 17|-|-
-S/estrutura -|67|18,36,99
-S/feriado_do_posto 47,149,389|60,74,137,179,192,207,241,269,296|226,432,439
-S/ficha 99|-|27,31,44,61,67,79,255,275
-S/geofence_raios -|35|78
-S/historico_vinculo -|-|7
-S/pos_vinculo 56|17|-
-S/senha_provisoria -|7|-
-S/situacao_exibida 40,53,69|-|-
-S/situacional 65|26,34,56|16
-S/troca_pelo_chat 50,64|18,41|11,37
-S/vinculo 171,482,1097|152,453,508,583,677,759,829,872,937,1008,1132|29,47,1056,1061
-signals -|10,51,87,106|-
-telefone -|17|-
-views 24,219,269,329,399,483,503,576,621,657,684,707,980,1076,1449,1497,1518,1538,1739,2030,2115,2138,2289,2506,2558,2657,3056,3102,3122|152,511,584,637,740,902,940,944,953,1169,1311,1552,1569,1586,1609,1629,1651,1678,1696,1754,1862,1913,1970,1984,2015,2068,2149,2212,2244,2253,2365,2419,2444,2844,2922,3142,3167,3215,3239|419,764,926,3156,3197,3206
-views_fase 36,118|-|29
-
-[api]
-corpo_recebido -|45|-
-credencial -|56,87,105|71,153,187,201
-foto_recebida -|48,64,99|-
-hora_do_aparelho -|124|72,85,98,156,189
-login_helpers -|86,114,123,169|76,101,105
-views 16,210,258,290,381,905,1313,1327,1554,2090,2190,2523,2585,2673,2826,2963,2986|65,79,138,394,846,972,1214,1257,1660,1895,1918,2283,2422,2487,2515,2712,2888,3066|59,62,269,1180,1402,1875,2035,2228,2451,2468,2647,3020
-views_core 13,194,244,276,365,1139,1276,1299|56,133,378,828,857,996,1025,1201|255
-views_mensageria 145,390,524,656,677,776,974,994,1115,1140,1177,1314,1357,1408,1512,1533,1559,1589,1624,1653,1674,1704,1778,1789,1815,1838,1936,1982,2022,2069,2145,2206|166,427,478,696,859,1208,1300,1739|33,94,116,307,353,556,583,911,922,1055,1281,1438,1466,1493,1639,1664,1729,1857,1879,1897
-
-[relatorios]
-cartao_pela_celula 27,55,73,119,146,189,268,289|204|-
-dia_da_frota -|25|20
-furos 36,53,192|17,105|176
-furos_pdf -|-|25,73
-lote_espelho -|49,66,83,150,188|117,170,177
-M/cartao_x_txt_divergentes -|26|-
-M/diff_extrato_parcial -|-|33
-M/gerar_cartoes_em_lote -|-|33,47
-M/pdf_x_espelho_divergentes -|-|35
-M/selo_leitores_no_mesmo_numero -|43,70|59
-M/vinculo_do_dia_divergentes -|-|32,77
-models -|150|76,145
-pdf_base -|-|92,106
-pdf_chamados -|-|25,158
-pdf_espelho 174,727,767|777|135,320,334,346,401
-pendencias -|17,48,65,120,135|33,40,61,103
-services 298|15,51,124,190|101,139,146,325
-utils_audit -|-|11,23,31
-views 63,135,404,456,1378,1657|21,186,255,347,505,656,750,926,1026,1075,1105,1210,1356,1490,1570|28,838,862,1319,1345,1387,1413,1426,1451,1456,1533,1632,1647
-views_pend 14,54,75,88|-|36
-
-[holerite]
-comprovante -|105|24,41,54,82,110
-link_temporario -|38|-
-M/backfill_empresa_folha -|-|21
-M/enviar_holerites_em_lote -|37|27
-M/lembrar_holerites -|35,61,123|28
-M/processar_lote_holerite -|48|36,76
-matriz 24,220,280|52,59,80,104,138,455|213,421,495,502
-models -|68,272|63,267
-motor -|60,85,124,175,181,200,261,312,414|191,517,533
-servicos 24,145|51|-
-views 38,101,193,249,412,602,731,1395,1420,1537|339,550,619,678,846,868,891,1068,1142,1216,1234,1274,1440,1470,1492,1582,1657,1727|333,442,721,747,779,813,914,949,964,974,1010,1023,1052,1101,1251,1298,1345,1375,1560,1568,1611,1622,1766
-
-[ferias]
-M/alertar_retornos -|9|-
-M/listar_ferias_dp -|-|26,46,89
-M/pautas_de_ferias 96|99,145|106,111,122,130
-M/realinhar_concedidos_ferias -|101,110|44,63,67,76,81
-M/tripwire_status_ferias -|-|26
-models 255,264,334,396|166,233,241,245,340,344,351,539|543
-services 49,256,273,367,405,940|180,220,243,416,504,556,694,748,805,813,829,864,895,917|73,135,172,460,629
-situacao 68,115|72,102,138,309|131
-views 289,349,372,708,833,884,915,1024|24,108,133,246,421,471,575,639,761,795,852,938,983|16,145,383,431,494,718,783,872
-
-[pautas]
-context_processors 16|-|-
-M/lavrar_pautas 42|-|-
-M/pauta_dia_em_aberto -|76|26,46
-M/pauta_folga_nao_definida_exportada -|48|-
-M/pauta_pago_x_devido_exportada -|74,98,143,235,249|279
-M/suporte_hasner 127,143|69,117|52,59
-models -|-|136,173
-semanal -|139,171,202|69,76,102,149
-services 256,396,434|42,51,72,98,113,176,215,227,279,304,327,334,378,474|105,126,367,415,424
-views 29,37,72|16|22,129
-
-[comunicados]
-models -|49,59|-
-services -|11,43,53,85|36
-views -|32,41,59,105,139,168,180,194,207|16,73,82,94
-
-[config]
-crons -|245,1867,1875,1961|24,29,36,92,96,102,146,1539,1543,1549,1921,1928,2359,2364,2395,2403
-esteira -|-|22,39
-
-[inteligencia]
-calculadores 185,304|11,114,242|-
-M/calcular_scores -|19,30|-
-M/gerar_alertas -|21|-
-M/lavrar_fabrica -|-|32
-M/lavrar_jornada_lixo -|-|37
-metricas -|-|24,36
-resumo -|-|10,18
-views 14|25,32,55,202,445,496|419,432
-
-[tenants]
-bootstrap -|13|-
-cron -|13|-
-M/criar_cliente -|-|20
-services -|5|-
-views -|8,25,43|-
-
-[tools]
-check_frontend_urls -|-|40,69
-
-[app]
-manage -|-|7
-sse_server -|18,31,60|51
-```
-
-## 3. Fichas das 348 faces `b`
-
-Cada coordenada de juiz na tabela corresponde a uma face `b` do manifesto. Agrupei faces relacionadas na mesma ficha e qualifiquei por ramo quando o caminho financeiro muda. `J` é `app/core/juizes.py` e `E` é `app/folha/export.py`. **JUIZES?** indica ausência de destino exato em todas as faces e aponta o vizinho quando há um. Caminhos do juiz partem do módulo da subseção. Caminhos de outros módulos partem de `app/`, salvo `bin/` e `mensageria/`. `NV` significa **[nao verificado]**. O tamanho é o dos sítios estáticos indicados. Usei **Sim** para lançamento, recálculo, guarda ou conferência financeira demonstrados no código. `app/core/juizes.py:190,338–362`, `app/docs/PROMPTS.md:3602`, `app/docs/MAPA.md:75–80`, `app/folha/porta_export.py:723–749`
-
-### Colaboradores · 110 faces
-
-`V` é `app/colaboradores/views.py`. `S/` e `M/` conservam as expansões do manifesto. `app/colaboradores/views.py:24`, `app/colaboradores/services/vinculo.py:53`
-
-| ID | Pergunta | Família | Camada | Juiz atual | JUIZES? | Lê de quais camadas, pula? | Consumidores | Leitores paralelos | Dinheiro? | Tamanho |
-|---|---|---|---|---|---|---|---|---|---|---|
-| CO01 | Quando limpar o token e gravar motivo? | Push | 3 | `fcm.py:33` | — | C0, alvo, motivo e token | — | — | Não, higiene do canal | — | [nao verificado]
-| CO02 | Que posto sem município tem correspondência inequívoca? | Feriado | 2/3 | `M/backfill_municipio_posto.py:44` | `J:321` | C0/C1, UF, nome normalizado e divergência | `M/backfill_municipio_posto.py:93`, `S/estrutura.py:62,106`, `S/vinculo.py:967` | `V:845,888` | Sim, regeneração do posto | 1 comando, 1 escritor |
-| CO03 | Que plataforma corrige o cadastro antigo? | Aparelho | 2/3 | `M/backfill_plataforma_fossil.py:43` | — | C0, último aparelho ativo | — | — | Não, metadado | — |
-| CO04 | Quando cabe correção retroativa e até onde regenerar? | Escala | 3 | `M/corrigir_escala_retroativa.py:53,90,164` | `J:352,1341` | C0–3, vigência, entrega, âncora e previsão | `M/corrigir_escala_retroativa.py:156,185,229,238`, `escala/services/propositor.py:765` | `S/vinculo.py:325,341` | Sim, regeneração e reconciliação | 1 comando |
-| CO05 | Que cadastro entra no diagnóstico que troca credencial ou na regeneração de senha? | Acesso | 3 | `M/diagnostico_login.py:12`, `M/regerar_senhas_iniciais.py:21` | — | C0, alvo, escopo e modo | — | — | Não, credencial | — |
-| CO06 | Que opções permitem marcar, sugerir ou retomar feriado? | Feriado | 3 | `M/marcar_feriado_do_posto.py:41` | `J:322` | C0–2, exclusão entre opções e reexecução | `M/marcar_feriado_do_posto.py:103,122`, `S/feriado_do_posto.py:354,370` | `S/feriado_do_posto.py:269` | Sim, guarda da marca que regenera | 1 comando |
-| CO07 | Que lote de identificadores pode ser saneado? | Cadastro | 3 | `M/normalizar_identificadores.py:26` | — | C0, validade, colisão e aplicação | — | — | NV | — |
-| CO08 | Quando aparelhos compartilhados entram na pauta? | Aparelho | 3 | `M/pauta_aparelhos_compartilhados.py:42` | `J:1074` | C0–2, evidência, corte e autoria | — | — | Não na publicação | — |
-| CO09 | Qual cargo administrativo muda o regime do feriado? | Feriado | 1 | `M/sincronizar_feriado_admin.py:20` | `J:322` | C0, catálogo normalizado | `M/sincronizar_feriado_admin.py:63,73`, `escala/models.py:920`, `S/feriado_do_posto.py:188,201` | `S/feriado_do_posto.py:192` | Sim, chave do vínculo | ≥4 sítios |
-| CO10 | Como aliases, grupos e precedência determinam o perfil eficaz? | Permissão | 1/2 | `mixins.py:86,110,126,154` | `J:1074` | C0/C1, prioridade e fallback | `mixins.py:184,209,247`, `V:406`, `S/troca_pelo_chat.py:72`, `escala/regua_defesa.py:319` | `chamados/utils.py:59` | Sim, autorização de ato sobre vínculo | ≥6 sítios |
-| CO11 | Que pessoa e posto estão no alcance do perfil? | Permissão | 2 | `mixins.py:200,238` | `J:1074` | C0–2, função, posto e praça | `mixins.py:259`, `ponto/services/par_relampago_na_lista.py:407`, `folha/views_rescisao.py:30,38,46,54,64,91,109` | `escala/views.py:538` | Sim, ato de ponto e conferência rescisória | ≥9 sítios |
-| CO12 | Quando trocar senha e quais etapas de ingresso faltam? | Acesso | 1/2 | `mixins.py:269`, `models.py:411` | — | C0, autenticação, flag e etapas | — | — | Não, ingresso | — |
-| CO13 | Quando disputa ativa veta POST? | Disputa | 3 | `mixins.py:300` | `J:301,1074` | C0/C2, porta, alvo e disputa | `V:1448,1496,1517,1695,1861,1969` | `chamados/juizes.py:2326` usa outra guarda | Sim, guarda de transferência e benefício | 6 decoradores |
-| CO14 | Que permissão ou padrão de competência autoriza o ato? | Permissão | 1/2 | `mixins.py:322,390` | `J:1074` | C0/C1, permissão, superusuário e mapa | `V:158,2375`, `signals.py:30`, `ponto/services/par_relampago_na_lista.py:407` | `mixins.py:339` delega | Sim, isenção e ponto | ≥1 por face |
-| CO15 | O identificador passa pelo crivo cadastral? | Cadastro | 1 | `models.py:12` | — | C0, formato e validação | — | — | NV para efeito autônomo | — |
-| CO16 | Que salário-base vigora na data e quando as faixas colidem? | Salário | 1/2 | `models.py:465,515` | — | C0 direto, início na leitura e dois extremos no crivo | — | — | NV para consumo pela folha | — |
-| CO17 | Quando o dispositivo exige posto e quando conservar ou mudar o pareamento? | Aparelho | 1/3 | `models.py:930`, `S/aparelho.py:16` | `J:1221` | C0, tipo, titular e registro anterior | `api/views.py:2733–2773`, `S/aparelho.py:33,43–54` | `api/views_core.py:1046–1086` | Sim no ramo que grava a chave lida na batida, `api/views.py:481–485` | 2 portas de pareamento |
-| CO18 | Quantos dias úteis multiplicam o custo de VT e VA? | Benefício | 2 | `models.py:993` | `J:321` | C0/C1, mês e feriado local opcional | `models.py:825`, `V:2235`, `inteligencia/views.py:148,452`, `templates/colaboradores/linhas_transporte.html:59` | `inteligencia/views.py:152,460` | Sim, estimativa de custo | 5 sítios citados |
-| CO19 | Que código identifica o trabalhador no TXT? | Exportação | 1 | `S/cadastro.py:53` | `J:339` | C0, código cadastrado | `V:1180,1341`, `E:982,984` | `E:978` distingue ausência | Sim, guarda do TXT | 3 chamadas |
-| CO20 | Que dados barram o cadastro ou geram pendência? | Cadastro | 1/2 | `S/cadastro.py:63,78,84` | `J:1154` | C0, operação, campo, alias e vazio | `V:1190,1361,1434,3293`, `S/cadastro.py:121,130` | `E:978,982` criva código | Sim na guarda de admissão. Efeito da pendência isolada NV | ≥1 por ramo citado |
-| CO21 | Que alteração de situação e campos pode ser gravada, inclusive em lote? | Cadastro | 3 | `S/colaborador.py:55,110,164` | `J:285` | C0/C1, matriz de campos e releitura sob trava | `S/colaborador.py:91,129,143,169,180,190`, `ponto/views.py:2583`, `E:972` | `S/colaborador.py:195` | Sim, situação e cadastro financeiro | ≥1 por face |
-| CO22 | Quem pode gravar conta nova ou registrar a anterior? | Conta | 3 | `S/conta_bancaria.py:8`, `V:1696` | `J:1162` | C0/C1, existência, titular, permissão e campos | — | — | NV para uso em pagamento | — |
-| CO23 | Quando a escrita de posto recusa marca ou reavalia município? | Feriado | 3 | `S/estrutura.py:67` | `J:321,322` | C0/C1, campo exclusivo e município anterior | `V:888`, `S/estrutura.py:59,62,78`, `S/vinculo.py:967` | `S/estrutura.py:99` | Sim, dono do feriado e regeneração | 1 chamada da view |
-| CO24 | Quando feriado no posto afasta cobrança? | Feriado | 2 | `S/feriado_do_posto.py:60` | `J:321,322` | C0/C1, posto, marca e dia | `ponto/management/commands/detectar_ausencias.py:631` | `S/feriado_do_posto.py:352` retrata | Sim, emissão e retenção | 1 chamada |
-| CO25 | Que amostra recomenda operar ou fechar em feriado? | Feriado | 2/3 | `S/feriado_do_posto.py:74,137` | `J:321,322` | C1/C2, célula, posto, lâmpadas e diferença | — | — | Não na proposta. Uso humano NV | — |
-| CO26 | Que cargo, ciclo e vínculo recebem a marca, e com qual chave? | Feriado | 1/2 | `S/feriado_do_posto.py:179,192,207` | `J:322` | C0/C1, cargo, ciclo, posto e vigência | `S/feriado_do_posto.py:223,291,368,370`, `S/vinculo.py:1128,1162` | `escala/models.py:920` | Sim, chave e regeneração | ≥1 por face |
-| CO27 | Que chamados e vínculos entram na aplicação e na retomada da marca? | Feriado/disputa | 2/3 | `S/feriado_do_posto.py:241,269,296` | `J:299,321` | C0–3, dia, dono, município e releitura | `S/feriado_do_posto.py:284,331,350,354,370,378,418`, `M/marcar_feriado_do_posto.py:122` | `S/feriado_do_posto.py:389` é prévia | Sim, retratação e regeneração | ≥1 por face |
-| CO28 | Que raios, senhas, plataformas e LEDs entram nas listas? | Diagnóstico | 2/3 | `S/geofence_raios.py:35`, `S/senha_provisoria.py:7`, `S/situacional.py:26,34,56` | `J:750,753` | C0–2, raio, janela, flags, presença e aparelho | — | — | Não nas listas | — |
-| CO29 | Que adesão pode fechar após batida no período? | Chamado | 3 | `S/pos_vinculo.py:17` | `J:296,302` | C0–2, categoria, vida, data e batida | `ponto/signals.py:261`, `S/pos_vinculo.py:95` | `chamados/services/adesao.py:46` | Sim, fecho e retenção | 2 chamadas |
-| CO30 | Que templates o chat oferece e quando exige início? | Escala | 2/3 | `S/troca_pelo_chat.py:18,41` | `J:1341` | C0/C1, 
-
-[truncado em 20000 de 69787 caracteres]
-
-_11132 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11135 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
