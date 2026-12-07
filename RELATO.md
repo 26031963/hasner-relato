@@ -1,4 +1,6 @@
-PAREI: censo-AVAL-CONFERIDO-NO-CENSO-0712-1345 | espera Codex
+PAREI: codex-LIMITE ORACULO-E6-43-DEFEITOS INTERVALO-PRE-ASSINALADO-CONTRATO ATELA-PERGUNTA-PROPRIA-SEM-PAR DIA-DA-BATIDA-JUIZ-UNICO | espera Codex (LIMITE ate 10/12 04:27; RETOMADA no PROXIMO.md de cada obra, aval FINALIZA-O-QUE-DER-0712-1540)
+
+PAREI: censo-AVAL-CONFERIDO-NO-CENSO-0712-1345 | espera Codex -- RESPONDIDA por construtor_o4 opus (15:48; censo_c1 13:49 rc=0)
 
 PAREI: censo-AVAL-CONFERIDO-NO-CENSO-0712-1345 | espera Codex -- RESPONDIDA por censo_c1 (13:49 rc=0; brief_c1.md, perguntas de lei 0) -> construtor opus
 
@@ -1133,6 +1135,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c11/r.rc (15:16 rc=0) -- vermelho bloqueia 7: BOB pela L-032 = 106 trab/101 fora/0 HE (teste congela 166), oraculo noturno prorrogado 480x390, duracao com 2 leitores de cadastro, 8 pontos O280 alterados, G03 perdeu o controle, commit/DIFF [nao verificado] -> construtor_c12 Codex (wt 092125, anexo o laudo; O280 por conta da regra ponto a ponto).
 - 15:23 colhido ORACULO-E6-43-DEFEITOS inteira_c15/r.rc (15:23 rc=1): Ran 19781 FAILED 2 = Fatia2RegistroTest (base) + core.tests.test_smoke_clique_ausencia_efeito atestado_como_falta, Chromium Fetch.fulfillRequest (classe FLAKE-SMOKE-CHROMIUM, 10 inteiras com a assinatura); o diff nao toca template/static/ausencia -> modulo isolado flake_c15 na mesma wt (precedente flake_c2).
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
+- 15:50 PRE-APROVADO (b): topo -- PAREI censo-AVAL-CONFERIDO desce RESPONDIDA (obra em construtor_o4); PAREI codex-LIMITE nomeia as 4 obras que esperam o Codex (rc_sem_colher: ORACULO OCIOSA SEM-LINHA 15:48)
+- 15:48 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 verif_c3s/r.rc (15:46 rc=0): bloqueia 4 (ancora no proprio aval fere L-124 -- direcao do o3 foi erro da sessao; `!` tranca sem saida; ID obra+carimbo nao vincula; confere.rc sem escritor e le rc do lancador) -> construtor_o4 opus (bin/ petrea). DECIDIDO PELA LEI LEI-AKITA 7/8: escritor unico do confere.rc le o veredito do r.md | contestavel
 - 15:36 aval FINALIZA-O-QUE-DER-0712-1540 recebido; item (3) feito: RETOMADA no topo dos PROXIMO.md de ORACULO (c16), ATELA (c19), DIA (c16), INTERVALO (c12) para 10/12 04:27; (1) verif_c3s opus em voo; (2) inteiras PAR c13 e FOLHA c8 em voo
 - 15:34 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR verif_c18s/r.rc (15:34 rc=0) -- verificador opus bloqueia 3: FuroDiario (furos_diarios.py:20) e preenchimento_marcos (calculadores.py:157) cegos a batida_sem_par; leitores crus de acesa x estado_da_lampada (chamados/juizes.py:571, cartorio.py:774/875/909/971, supra_juiz.py:414...); supra_juiz.py:590 sem_par_lavrado suprime COBRANCA_EM_DIA_COBERTO -> construtor_c19 Codex (LIMITE ate 10/12 04:27)
 - 15:33 superado INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c12/r.rc (15:29 rc=75) -- Codex LIMITE ate 10/12 04:27 (jsonl 'try again at'); construtor app/ refaz quando abrir
