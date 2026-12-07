@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 07/12/2026 19:53:04.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1679.6 MB). Acoes na janela: **1248**.
+**Medido em 07/12/2026 19:58:40.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1679.6 MB). Acoes na janela: **1245**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -1255,6 +1255,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 07:59:21 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'EOF' p='app/docs/RELATO.md'; L=open(p).read().split('\n') top=L[:18]; rest=L[18:] def pega(pref): i=[k for k,l in enumerate(top) if l.startswith(pref)]; assert len(i)==1,(pref,i); return top[i[0]] m={ 'DESENHO EXPIRACAO-DA-ABERTA-COPIA-ANTIGA:':'POUSADA EXPIRACAO-DA-ABERTA-COPIA-ANTIGA (05:33, aval TRES-DECISOES-0712-0800 item 3) -- antes: ', 'DESENHO CURA ...` |
 | 07:59:05 | Bash |  | `cd /home/ronald/saas-hasner; sed -n 19,40p app/docs/RELATO.md \| cut -c1-160; grep -n "^# RELATO\\|POUSADA" app/docs/RELATO.md \| head -8 \| cut -c1-160; date +%H:%M` |
 | 07:58:56 | Bash |  | `cd /home/ronald/saas-hasner; cat > bin/../logs/teto_suite_container.sh <<'EOF' #!/bin/bash # teto de tempo de UMA suite (aval TRES-DECISOES-0712-0800 item 1): para SO o container que monta <copia>/app, quando # ele roda ha mais de <seg> s e o <rc> ainda nao existe. Sai quando o <rc> aparece. copia=$(realpath "$1"); rc="$2"; lim="$3"; log="$4" while [ ! -e "$rc" ]; do for c in $(docker ps -q); do i ...` |
-| 07:58:17 | Bash |  | `cd /home/ronald/saas-hasner; docker stop -t 10 zealous_kilby; /usr/bin/sleep 8; ps -o pid,args -p 3910052,3910054,3910196,3910198,4006083,4006105 \| cut -c1-120; cat logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c5/r.rc 2>&1; bash bin/trava_teste.sh --quem 2>&1\|head -3; date +%H:%M` |
-| 07:58:14 | Bash |  | `cd /home/ronald/saas-hasner; echo "- 07:58 aval Ronald: TRES-DECISOES-0712-0800 -- (1) ! ATELA red_c5: matar a suite 3910198 e o container dela e relancar com teto de tempo; DIA red_c5 entra na vez. (2) lei PAR C9 em feriado = (b): vao C9 acima do teto vai a Gestao como sinal de conferencia, 0 HE automatica; conferir se 08/11 e feriado do posto do col129. (3) DESENHO e PAREI de EXPIRACAO e CURA-DE ...` |
-| 07:58:06 | Bash |  | `cd /home/ronald/saas-hasner; ps -o pid,etime,args -p 3910198 \| cut -c1-250; docker ps --format '{{.Names}} {{.RunningFor}} {{.Command}}' \| cut -c1-200; bash bin/trava_teste.sh --quem 2>&1 \| head -5; echo == ATELA; ls logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c5/; cat logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c5/lanca.sh \| cut -c1-300; echo == DIA; cat logs/DIA-DA-BATIDA-JUIZ-UNICO/red_c5/lanca.sh  ...` |
