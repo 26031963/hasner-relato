@@ -1,7 +1,54 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 12:37** · publicado em **07/12/2026 12:38** (UTC-3)
+> Ultima resposta processada: **07/12/2026 12:47** · publicado em **07/12/2026 12:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 12:47 · sessao 22639b612689 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: bloqueia 21 | proximo: corrigir as cinco causas da obra e repetir a inteira | onde: app/ponto/management/commands/supra_juiz.py:73
+
+A lista contém **21 ocorrências de OBRA, 1 de BASE e 0 de AMBIENTE**. A BASE é elegível à exceção, com a ressalva de comprovação no `main` abaixo. A contagem inclui cada subteste vermelho. `9bb0595c:app/docs/RELATO.md:1048`, `9bb0595c:app/docs/PROMPTS.md:3613`.
+
+### 1. Classificação
+
+| causa | classe | n | testes | arquivo:linha | [nao verificado]
+|---|---|---:|---|---|
+| A c10 passou a importar `dia_das_batidas`. O dublê de `DiaCanonicoDaLavraTest` omite a função. | OBRA | 2 | `test_RED_comando_le_lavra_da_fk` e `test_sem_fk_a_lavra_e_do_contexto` (`_comando`) | `app/ponto/management/commands/supra_juiz.py:73`, `app/ponto/tests/test_e4b_c5_sem_banco.py:731`, `:741`, `:746` |
+| Mesmo import ausente no dublê de `GuardasDoComandoTest`. | OBRA | 9 | `test_RED_D_sem_veredito_via` (`None`, `admin`, controle `cartorio`), `test_RED_comando_mede_duas_orfas_e_retrata_so_a_cobranca_posterior`, `test_RED_comando_preserva_motivo_da_espera_temporal` (`relogio`, `turno_aberto_relogio`, `turno_aberto`), `test_RED_janela_e_retratacao_leem_o_mesmo_instante`, `test_motivo_da_retratacao_le_os_marcos_da_lavra` | `app/ponto/management/commands/supra_juiz.py:73`, `app/ponto/tests/test_e4b_c5_sem_banco.py:590`, `:616`, `:629`, `:633`, `:640`, `:649`, `:660` |
+| O controle dos três chamadores passa pelo mesmo dublê de `GuardasDoComandoTest`. | OBRA | 4 | `test_CONTROLE_juiz_responde_igual_para_os_tres_chamadores` (`humana`, `furo`, `cartorio`, `ata`) | `app/ponto/management/commands/supra_juiz.py:73`, `app/ponto/tests/test_e4b_c5_sem_banco.py:590`, `:1548`, `:1560` |
+| A c10 mudou a tupla de `(instante, None)` para `(dia_turno, instante)`. O teste ainda subtrai o primeiro campo de um `datetime`. | OBRA | 1 | `test_lista_oferece_entrada_real` | `app/ponto/views.py:1616`, `app/templates/ponto/justificativa_form.html:29`, `app/ponto/tests/test_turnos_abertos_nucleo.py:79` |
+| A c11 restaurou o `timezone.now()` solto no teste do PWA. O arquivo já existia e voltou **sem** a entrada antiga em `testes_sem_relogio.txt`. | OBRA | 1 | `test_MORDE_teste_novo_com_relogio_solto_e_vermelho` | `app/ponto/tests/test_bater_colisao_oposto.py:38`, `5aae4ee0c:app/core/tests/testes_sem_relogio.txt:334`, `app/core/tests/test_selo_teste_sem_relogio.py:69` |
+| O POST da justificativa passou a escolher a primeira marca com `b.tipo == 'E'` fora da autoridade, em `ponto/views.py:1630`. | OBRA | 1 | `test_julgamento_tipo_so_na_autoridade_ou_allowlist` | `app/ponto/views.py:1630`, `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:48`, `:78` |
+| A c11 recolocou a consulta depois da recusa nas três cascas. O teste retrata a oposta julgada (`id=1`) e insere a concorrente (`id=2`) entre a decisão e a resposta. A nova consulta devolve `id=2`. | OBRA | 3 | `test_recusa_conserva_oposta_mesmo_retratada_apos_o_escritor` (`api/views.py`, `api/views_core.py`, `ponto/services/triagem_batida.py`) | `app/api/views.py:681`, `app/api/views_core.py:670`, `app/ponto/services/triagem_batida.py:713`, `app/ponto/tests/test_dia_batida_leitores_c4.py:66`, `:69`, `app/ponto/tests/test_dedup_retratada_c2.py:96` |
+| O selo procura `url_autorizar_marcados` no `RELATO.md`. O pedido está no `RELATO-ARQUIVO.md`. Conferi que o teste e o `RELATO.md` têm blobs idênticos no merge-base `5aae4ee0c` e na c11. A falha ocorre antes da leitura do template. | BASE | 1 | `Fatia2RegistroTest.test_MORDE_a_fatia_2_segue_REGISTRADA_com_o_pedido_de_patch` | `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:60`, `:255`, `:265`, `app/docs/RELATO-ARQUIVO.md:25593` |
+
+A inteira histórica do `main` em `d024d3176` registrou o mesmo teste, o mesmo assert e o mesmo nome ausente. No `main` consultado (`9bb0595c`), `url_autorizar_marcados` já aparece no próprio relato e a leitura estática chega a outro nome ausente, `limite_decisao_rotulo`. A prova literal no `main` do mesmo dia para este pouso está **[nao verificado]**. O selo do alarme fica fora das 22 ocorrências da lista. `9bb0595c:app/docs/RELATO.md:797`, `9bb0595c:app/docs/PROMPTS.md:3613`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:255`, `bin/tests/test_alarme_vigia_a_sessao.sh:31`.
+
+### 2. O que preservar e onde curar
+
+1. **`supra_juiz` — manter os 15 casos.** Eles exercitam a lavra pela FK ou pelo contexto, as guardas CSF e a paridade entre consumidor, comando e cartório. O import já estava na c10. Nos dois dublês do comando, forneça `dia_das_batidas` com um mapa `{pk: dia_do_turno}` coerente com cada cenário. Preserve a contagem do comando pelo mapa do juiz e as asserções de lavra e retratação. `app/ponto/tests/test_e4b_c5_sem_banco.py:590`, `:731`, `:741`, `:746`, `:1560`, `app/ponto/management/commands/supra_juiz.py:102`, `:186`, `app/ponto/turnos.py:2942`.
+
+2. **Lista da justificativa — reapontar o teste da c10.** Desempacote `(dia_turno, entrada_ts)`, confira o instante da entrada real e use esse segundo campo no cálculo de horas. Preserve `dia_turno` como valor enviado pelo formulário e `entrada_ts` como horário exibido. `app/ponto/tests/test_turnos_abertos_nucleo.py:64`, `:79`, `app/ponto/views.py:1616`, `app/templates/ponto/justificativa_form.html:29`.
+
+3. **Relógio solto — manter o teste da recusa e congelar a origem.** O teste da c10 que esperava gravar o toque oposto pertencia a `chao_s148` e saiu no recuo autorizado. Para o teste restaurado, fixe o instante do POST, grave a E 30 segundos antes e confira `ignorada_intervalo`, o ID da E e a ausência de uma S nova. Assim o cenário exercita S148 sem cair no retorno por timestamp idêntico. `30a42ab59:app/ponto/tests/test_bater_colisao_oposto.py:27`, `app/ponto/tests/test_bater_colisao_oposto.py:37`, `app/ponto/registro_batida.py:199`, `:213`, `9bb0595c:app/docs/PROMPTS.md:3630`.
+
+4. **Tipo cru — curar o POST na origem.** Substitua a escolha da primeira `E` pela `entrada` do turno aberto que o núcleo associa ao `data_turno` selecionado, usando a mesma seleção que alimenta o GET. Preserve o selo de autoridade e o dia do juiz. `app/ponto/views.py:1615`, `:1630`, `app/ponto/turnos.py:1862`, `:2985`, `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:71`, `app/docs/CORTES.md:665`.
+
+5. **Recusa nas três cascas — manter o C4 e curar o leitor.** O teste já existia antes da c10 e força a via institucional. Ele cobra que a resposta use a colisão decidida pelo escritor. Nas duas APIs e no PWA, monte a resposta com `ColisaoTipoOposto.oposta`, mantendo S148 no escritor conforme o recuo. Reaponte os testes que hoje esperam a concorrente tardia e os mutantes de ordem para a seleção feita pelo escritor. `app/ponto/tests/test_dia_batida_leitores_c4.py:60`, `app/ponto/tests/test_dedup_retratada_c2.py:93`, `:276`, `app/api/tests/test_dia_batida_c1.py:75`, `app/ponto/tests/test_dedup_retratada_c4.py:105`, `app/ponto/registro_batida.py:144`, `:165`, `:213`, `9bb0595c:app/docs/PROMPTS.md:3630`.
+
+Nenhuma das 22 ocorrências exige restaurar o `ContextVar`. A cobertura pertinente ao aval fica na paridade do K6 entre fio e validação avulsa, com a validação da pergunta viva sem reabrir. A inteira da c10 foi lançada e consta como cancelada. A atribuição à c10 ou à c11 acima vem da comparação do código. `app/chamados/tests/test_fio_k6_sem_banco.py:44`, `:59`, `app/chamados/services/materializacao.py:890`, `app/chamados/services/fio.py:880`, `app/docs/CORTES.md:478`, `9bb0595c:app/docs/RELATO.md:1017`, `:1038`.
+
+### 3. Dinheiro de competência exportada
+
+**Não. Nenhuma falha listada demonstra passagem pela `GUARDA_COMPETENCIA` ou alteração do gravado.** Nos três subtestes de colisão, `competencia_fechada` é um dublê que devolve `''`. O teste vizinho que simula competência exportada pelo dia forte e pelo instante fica fora da lista de falhas. A obra tem mudanças no caminho de exportada, inclusive no K6 do lote e na chamada à porta de regeneração. Impacto monetário em produção **[nao verificado]**. `app/ponto/tests/test_dedup_retratada_c2.py:110`, `app/ponto/tests/test_dia_batida_leitores_c4.py:19`, `app/ponto/services/fechamento.py:39`, `:1866`, `app/chamados/services/passivo_validado.py:384`, `:529`.
+
+## 07/12 12:45 · sessao 9efd7b199e34 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir a suíte, os REDs e os mutantes, seguido do opus verificador | onde: app/r.md:1
+
+A sonda sem banco passou nos nove subtestes da O280 e reproduziu os nove vermelhos ao retirar a célula sem pausa. O Ruff passou na cópia inteira e voltou a acusar B023 ao reverter cada lambda separadamente. [Mapa dos casos e mutantes](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:13) [nao verificado]
+
+A execução nativa parou na importação de `django.test`. A suíte Django completa e a certificação ficam [nao verificado]. [Verificação local](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:36) [nao verificado]
 
 ## 07/12 12:37 · sessao 40a668b2a536 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -624,69 +671,4 @@ Entreguei a volta c10 com o censo, os REDs e os mutantes descritos no [r.md](/ho
 
 Na checagem local, passaram **94 testes em memória e 21 testes de contratos de fonte**. Os 16 mutantes falharam por asserção. O Ruff 0.17.4 deu zero apontamentos nos 19 arquivos Python tocados. A versão pinada, a suíte completa, a produção e a certificação pelo Code e pelo opus ficam como [nao verificado]. [Checagem local](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:44) [nao verificado]
 
-## 07/12 12:01 · sessao 404cc9f2e1ef · - · - · origem=Ronald (tmux)
-
-O270–O298 somam A=11, B=3, C=0, D=15, E=0. Ordem vigente em `app/docs/BACKLOG.md:8` e `app/docs/BACKLOG.md:9`.
-
-| ID | Classe | Prova |
-|---|---|---|
-| O270 | D | Aguarda O263-FT em `app/docs/BACKLOG.md:1739`. O motor comercial ainda condiciona a indenização a mais de seis horas em `app/ponto/motor_calculo_v2.py:3538`. |
-| O271 | A | `7ea7d4028` no anexo. O comercial usa a régua comum em `app/ponto/motor_calculo_v2.py:3600`. Pouso em `app/docs/RELATO-ARQUIVO.md:1569`. |
-| O272 | A | `aad64415a` no anexo. Recorte central em `app/ponto/motor_calculo_v2.py:2098`. Pouso em `app/docs/RELATO-ARQUIVO.md:42600`. |
-| O273 | A | `d9a32f552` no anexo. Revogação com marca em `app/ponto/portas/he.py:441` e `app/ponto/portas/he.py:461`. Pouso em `app/docs/RELATO-ARQUIVO.md:42596`. |
-| O274 | D | Fila 2, aguarda smoke de clique em `app/docs/BACKLOG.md:1743`. O formulário conserva o alvo em `app/templates/chamados/partials/modal_fio.html:50`. |
-| O275 | D | Interrompida em `app/docs/BACKLOG.md:1744`. O corte de 20/11 exige aval próprio após F5, CADEIA e FERIADO em `app/docs/CORTES.md:276`. |
-| O276 | B | Dona R1-H-PORTAO-DE-26H, identificada como a entrega sob outro nome em `app/docs/RELATO-ARQUIVO.md:46507`. Teto do dia em `app/ponto/turnos.py:1440`. |
-| O277 | D | O lado SDF aguarda o pouso da O275 em `app/docs/BACKLOG.md:1746`. |
-| O278 | A | `587a55d57` no anexo. Leitura da coluna de estado em `bin/hook_stop_fila1.py:156`. Pouso em `app/docs/RELATO-ARQUIVO.md:42572`. |
-| O279 | D | Parada na decisão sobre o religamento em `app/docs/BACKLOG.md:1748` e `app/docs/GRADE-MESTRA.md:405`. |
-| O280 | D | `2d8bfd1f8` no anexo e `app/ponto/calculador/periodo.py:334` comprovam o módulo. A troca prevista em `app/docs/BACKLOG.md:1749` segue parada no aval e no portão em `app/docs/GRADE-MESTRA.md:1850`. |
-| O281 | D | Bloco A registrado como leitura antiga em `app/docs/GRADE-MESTRA.md:235`. A O280 recebeu o bloco B em `app/docs/BACKLOG.md:1751`. |
-| O282 | D | Abertura registrada, construção depende da medição do item A3 da O281 em `app/docs/BACKLOG.md:1752`. |
-| O283 | D | Selo das duas cascas depende da O274 e dos hosts corrigidos em `app/docs/BACKLOG.md:1753` e `app/docs/GRADE-MESTRA.md:406`. |
-| O284 | A | `8c545a89f` no anexo. O job devolve pedido em curso em `app/relatorios/lote_espelho.py:98`. A parte B ficou com a O280 em `app/docs/BACKLOG.md:1754`. |
-| O285 | D | Pendente em `app/docs/BACKLOG.md:1755`. O script ainda usa `--recalcular` em `bin/simular_folha.sh:73`. |
-| O286 | A | `ba2892190` no anexo. `sombra_db` configurado em `app/config/settings/sombra.py:47`. Pouso em `app/docs/RELATO-ARQUIVO.md:1551`. |
-| O287 | B | Dona O280, MOTOR-V3-UM-PERIODO, identificada em `app/docs/BACKLOG.md:1757`. |
-| O288 | A | `bb3e47f20` no anexo. Comparação da rubrica composta em `app/relatorios/cartao_pela_celula.py:264`. Fecho em `app/docs/BACKLOG.md:1758`. |
-| O289 | A | `691f1a35d` no anexo. Motivo de falha de medição em `app/folha/porta_export.py:85`. Fecho em `app/docs/BACKLOG.md:1759`. |
-| O290 | A | `53872a001` no anexo. Agregação das chaves `_nao_medido` em `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:262`. Entrega em `app/docs/BACKLOG.md:1760`. |
-| O291 | B | Dona O292, que entregou a correção documental no seu marco em `app/docs/RELATO-ARQUIVO.md:1445` e `app/docs/RELATO-ARQUIVO.md:1455`. |
-| O292 | A | `2613da74a` no anexo. Falhas da empresa e da competência separadas em `app/folha/porta_export.py:798`. Fecho em `app/docs/BACKLOG.md:1762`. |
-| O293 | D | Aberta em `app/docs/BACKLOG.md:1763`. O snapshot ainda grava a soma em `app/folha/porta_export.py:817`. |
-| O294 | D | Aguarda leitura da trilha e definição sobre Pauta DP em `app/docs/BACKLOG.md:1764` e `app/docs/GRADE-MESTRA.md:409`. |
-| O295 | A | `579d40d36` no anexo. Predicado de caixa para texto gerado em `bin/nome_no_texto.py:86`. Fecho em `app/docs/BACKLOG.md:1765`. |
-| O296 | D | Aval específico pendente para o sítio protegido em `app/docs/BACKLOG.md:1766` e `app/docs/RELATO.md:5298`. |
-| O297 | D | Vigia registrado em `app/docs/BACKLOG.md:1767`. O pouso do complemento cobre Stop e commit em `app/docs/RELATO-ARQUIVO.md:50628`. |
-| O298 | D | Guarda geral registrada, com correções parciais, em `app/docs/BACKLOG.md:1768` e `app/docs/GRADE-MESTRA.md:412`. |
-
-## 07/12 12:01 · sessao 479214b494f1 · - · - · origem=Ronald (tmux)
-
-| ID | Classe | Prova |
-|---|---|---|
-| O95 | A | `27c2dd85a` + resgate após o pareamento em `app/ponto/turnos.py:1091` e `app/ponto/turnos.py:1508`. O DIFF posterior identifica a função como resgate da O95 em `app/docs/RELATO-ARQUIVO.md:45643`. |
-| O96 | D | Cadastro do limite ficou fora da meta. O motor ainda declara o limite em constantes. `app/docs/BACKLOG.md:1555`, `app/ponto/motor_calculo_v2.py:826`. |
-| O97 | E | Os casos funcionais estão na cópia. Pouso citando o ID [nao verificado]. `app/colaboradores/tests/test_gate_disputa_isento.py:110`, `app/docs/BACKLOG.md:1421`. |
-| O98 | D | Glossário parcial, esperando vaga. A fatia futura de entrada de desenvolvedores está vinculada ao disparo manual do ESMERIL-V2. `app/docs/BACKLOG.md:1327`, `app/docs/BACKLOG.md:1917`, `app/docs/CORTES.md:441`. |
-| O99 | B | PRIORIDADE-ESPELHO-VERDADE-E-TRES-CORTES, item 5, encerrou a obra com encaminhamento ao CADASTRO. `app/docs/BACKLOG.md:1420`, `app/docs/BACKLOG.md:2814`, `app/docs/RELATO-ARQUIVO.md:45494`. |
-| O101 | E | Trilha estruturada presente. Pouso citando o ID [nao verificado]. `app/colaboradores/views.py:190`, `app/docs/BACKLOG.md:1418`. |
-| O102 | E | Ícone de 10 px presente. Pouso citando o ID [nao verificado]. `app/static/css/hasner-ponto.css:600`, `app/docs/BACKLOG.md:1417`. |
-| O103 | E | Porta por dia presente. Pouso citando o ID [nao verificado]. O105 recebe o TXT residual. `app/ponto/portas/celula.py:836`, `app/docs/BACKLOG.md:1416`. |
-| O104 | E | Emissor retroativo presente. Pouso citando o ID [nao verificado]. `app/ponto/management/commands/emitir_turno_aberto_retroativo.py:52`, `app/docs/RELATO-ARQUIVO.md:31265`. |
-| O105 | D | Parada aguardando decisão sobre substituir o TXT ou investigar `datas_falta`. `app/docs/BACKLOG.md:1414`, `app/folha/export.py:844`. |
-| O106 | E | `ace162dea` registra o fecho por medição. Pouso de implementação [nao verificado]. `app/docs/BACKLOG.md:1413`, `app/docs/RELATO-ARQUIVO.md:31261`. |
-| O107 | A | `6bde56bac` + guarda para ausência de duração e cron da sombra calculado pela medida. `app/config/crons.py:259`, `app/config/crons.py:350`. |
-| O108 | D | DIFF publicado e correção revertida na raia. O pouso conjunto com a O9 foi previsto, com absorção [nao verificado]. `app/docs/BACKLOG.md:1411`, `app/docs/RELATO-ARQUIVO.md:28315`. |
-| O109 | B | O111 assume a pergunta no DIFF refeito, com a dispensa de item próprio registrada. `app/docs/RELATO-ARQUIVO.md:31253`. |
-| O110 | A | `90120fa6b` + `distancia_do_marco`. `app/escala/regua_defesa.py:398`, `app/docs/TICKETS.md:279`. |
-| O111 | A | `0488d42bc` + DIFF lê `dia_da_jornada`. `app/ponto/management/commands/diff_calculador.py:214`, `app/docs/TICKETS.md:275`. |
-| O112 | A | `6bde56bac` + o push chama o script que grava o topo. `bin/push.sh:8`, `bin/pos_push.sh:29`. |
-| O113 | E | Consulta em lote e contagens presentes. Pouso citando o ID [nao verificado]. `app/colaboradores/services/situacional.py:155`, `app/core/management/commands/lavrar_placar_situacional.py:79`, `app/docs/BACKLOG.md:1406`. |
-| O114 | A | `a2e903e16` + geração da célula com `hii2` e `hfi2`. `app/ponto/management/commands/gerar_celulas.py:29`. |
-| O115 | B | S5b-CALCULADOR-ESCREVE entrega as rubricas e o ancoramento. `app/docs/BACKLOG.md:1404`, `app/docs/RELATO-ARQUIVO.md:24247`. |
-| O116 | B | S5b-CALCULADOR-ESCREVE incorpora a composição e a leitura do mapa pela lavratura. `app/docs/RELATO-ARQUIVO.md:24625`, `app/ponto/services/dia_pago.py:109`. |
-| O117 | E | A medição encerrou a necessidade do corte, com a entrega [nao verificado]. `app/docs/TICKETS.md:253`, `app/docs/GRADE-MESTRA.md:70`. |
-| O118 | A | `96beb8035` + sequência do dia construída com todas as pausas. `app/escala/utils.py:1739`. |
-| O119 | A | `801253ed4` + leitura e soma de todas as pausas. `app/ponto/juiz_batida.py:126`, `app/ponto/juiz_batida.py:364`, `app/docs/BACKLOG.md:1394`. |
-
-_11199 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11201 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
