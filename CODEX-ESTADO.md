@@ -1,7 +1,18 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 13:25** · publicado em **07/12/2026 13:25** (UTC-3)
+> Ultima resposta processada: **07/12/2026 13:29** · publicado em **07/12/2026 13:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 13:29 · sessao 0d60266d379f · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar a suíte nativa e encaminhar ao opus verificador | onde: app/r.md:1
+
+A entrega está em [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:1), com o mapa dos três bloqueios, os mutantes e a linha LEI-AKITA.
+
+- O B-I28 voltou a `expectedFailure`. A sonda manteve o segundo par inteiro e os deltas −688/1397. A HE50 foi de 11 min sem pausa e zero com 60 min de desconto. `app/ponto/tests/test_he_intra_dobrada.py:273` · `app/ponto/tests/test_o280_bateria_da_lei.py:5242`
+- O oráculo passou a ler a apuração carimbada pelo motor. A dedução contratual passou a funcionar nos dois limiares testados. `app/ponto/calculador/alimentacao.py:170` · `app/ponto/tests/test_he_intra_dobrada.py:342`
+
+**45 testes passaram em memória**, e os mutantes provocaram as falhas descritas no relatório. A suíte nativa parou no import de `django.test`. O total de 43 falhas esperadas fica [nao verificado]. `app/r.md:23`
 
 ## 07/12 13:25 · sessao 21b51ff67d53 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -374,14 +385,4 @@ Corrigi as duas causas na origem. Cinco reaberturas e a GOLDEN paravam na guarda
 
 Ajustei a assinatura de dois dublês sem banco para aceitar o instante de `localdate`. Os sete testes do anexo mantêm seus assertos originais. A execução deles com banco e a suíte inteira seguem [nao verificado]. O commit ficou pendente pela proibição expressa do brief. O corpo solicitado está no relatório. [Dublês](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:28) [Corpo do commit](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:36) [nao verificado]
 
-## 07/12 12:17 · sessao ddb7658b091c · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-A c11 está na cópia, com os casos pela lei, o censo dos chamadores e a linha LEI-AKITA no [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:1).
-
-O K6 perdeu o `ContextVar`. Testemunha, validação e lote usam o mesmo recorte da guarda. Isso retira também o veto genérico da c5 por `data_evento`. A pergunta viva em disputa fechada segue pela porta do fio com `sem_reabrir`. O S148 voltou a julgar o toque do app e do PWA. [K6](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/chamados/services/materializacao.py:890) · [Lote](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/chamados/services/passivo_validado.py:384) · [Fio](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/chamados/services/fio.py:878) · [S148](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/registro_batida.py:212)
-
-Os mutantes reproduziram os REDs ao restaurar a expansão por data com o `ContextVar`, retirar o filtro comum do lote, restaurar `chao_s148` e inverter a ordenação da oposta nas respostas. [RED-CERTO](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:34)
-
-Passaram 114 testes sem banco. Ruff 0.17.4 deu zero ocorrências nos 20 arquivos Python tocados. Suíte integral, Ruff 0.16.4 e certificação pelo Code e pelo Opus [nao verificado]. [Verificação local](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:82) [nao verificado]
-
-_11212 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11213 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
