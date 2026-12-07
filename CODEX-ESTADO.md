@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 12:29** · publicado em **07/12/2026 12:33** (UTC-3)
+> Ultima resposta processada: **07/12/2026 12:37** · publicado em **07/12/2026 12:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 12:37 · sessao 40a668b2a536 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: vermelho | bloqueia 10 | proximo: explicitar pausa zero nas fixtures O280, corrigir B023 e rodar a inteira | onde: app/ponto/motor_calculo_v2.py:2141, app/ponto/tests/test_he_intra_dobrada.py:232
+
+### 1. Classificação das 11 falhas
+
+| causa | classe | n | testes | arquivo:linha | [nao verificado]
+|---|---|---:|---|---|
+| `PL` recebe 60 min de pré-assinalação. `MotorPlantao` delega ao `Motor12x36`, que grava o desconto. A c7 passa a preservar esse valor na releitura. | OBRA | 2 | `V3Familia3Test`, B-I27f com entrada às 07:00 e às 07:30 | Diff `app/ponto/motor_calculo_v2.py:2141`, `:3133` e `app/ponto/calculador/periodo.py:748`. Delegação em `app/ponto/motor_calculo_v2.py:3906`. Asserções em `app/ponto/tests/test_o280_bateria_da_lei.py:4321` e `:4326`. |
+| `D12F` e `N12S` também recebem os 60 min. O I26-A7 chega à regra de HE com 671 min para um previsto de 720, o que derruba o extra de 11 para 0. | OBRA | 7 | `V3ReapontarTest`, I26-A1, A4, A6, A7, F1, F2 e F3 | Diff `app/ponto/motor_calculo_v2.py:2141`, `:3133` e `app/ponto/calculador/periodo.py:748`, `:847`. Asserções em `app/ponto/tests/test_o280_bateria_da_lei.py:5629`, `:5665`, `:5689`, `:5692`, `:5862`, `:5869` e `:5880`. |
+| O Ruff acusa **B023** duas vezes no arquivo adicionado ao diff da c7: os `lambda` capturam `desconto` e `regua` do laço. | OBRA | 1 | `ContratoEsmerilTest.test_ruff_zero` | `app/ponto/tests/test_he_intra_dobrada.py:232` e `:247`. O teste verifica o retorno do Ruff em `app/core/tests/test_contract_esmeril.py:24`. |
+| O selo lê só o `RELATO.md` corrente e falha pela ausência de `limite_decisao_rotulo`. O termo está no `RELATO-ARQUIVO.md`. O teste e os dois documentos estão fora dos diffs fornecidos. | BASE | 1 | `Fatia2RegistroTest.test_MORDE_a_fatia_2_segue_REGISTRADA_com_o_pedido_de_patch` | `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:255`, `:257` e `app/docs/RELATO-ARQUIVO.md:36`. |
+
+O main documentado falhou no mesmo teste e na mesma asserção da Fatia 2. O corte aceita essa identidade mesmo quando muda o rótulo ausente, por isso o placar é **10 bloqueantes, 1 BASE e 0 AMBIENTE**. Uma nova execução no main está [nao verificado]. (`app/docs/RELATO.md:788`, `app/docs/PROMPTS.md:3613`, `:3616`)
+
+### 2. Lei, valores e cura na origem
+
+As nove asserções da O280 cobram regras válidas para o cenário **sem pausa declarada**. O `trab` bruto esperado, porém, reproduz a conta antiga **para as fixtures como estão gravadas**. `PL`, `D12F` e `N12S` omitem os marcos de pausa e recebem modo `duracao`, `intervalo_indenizavel=False` e duração de 60 min pelo modelo. O leitor do cadastro trata essa duração positiva como declarada. A L-031/L-032 manda descontá-la nesse cenário. O zero de `intervalo_declarado_do_dia` responde quanto o **previsto** já descontou. (`app/ponto/tests/test_o280_bateria_da_lei.py:1182`, `:1228`, `:1232`, `app/escala/models.py:108`, `:110`, `:790`, `app/ponto/juiz_batida.py:150`, `app/escala/utils.py:2338`, `app/docs/LEIS.md:79`, `:80`)
+
+| caso | c7 com duração de 60 min, pela L-031/L-032 | regra que o teste deve continuar cobrando com pausa zero | arquivo:linha | [nao verificado]
+|---|---|---|---|
+| B-I27f, 07:00 | `trab=1380`, 1 par, atraso e antecipada 0 | O276 e `hf <= hi`: cruza a meia-noite, `trab=1440` e pontas 0/0. | `app/escala/servico_jornada.py:104`, `app/ponto/tests/test_o280_bateria_da_lei.py:4321` |
+| B-I27f, 07:30 | `trab=1350`, 1 par, atraso 30, antecipada 0 | Mesma virada, `trab=1410`, atraso 30 e antecipada 0. | `app/ponto/tests/test_o280_bateria_da_lei.py:4326` |
+| I26-A1 | `trab=620`, atraso 40 | Art. 58 §1, Súmula 366 e L-093: `trab=680`, atraso integral de 40, teto `720−680=40`. | `app/ponto/tests/test_o280_bateria_da_lei.py:5629`, `app/docs/LEIS.md:111` |
+| I26-A4 | `trab=540`, antecipada 120 | Mesma regra: `trab=600`, antecipada integral de 120, teto `720−600=120`. | `app/ponto/tests/test_o280_bateria_da_lei.py:5665`, `app/docs/LEIS.md:111` |
+| I26-A6 | `trab=670`, HE 0 | Art. 58 §1 e Súmula 366: `trab=730`, variação de 10 min, HE 0. | `app/ponto/tests/test_o280_bateria_da_lei.py:5689`, `app/ponto/calculador/periodo.py:410` |
+| I26-A7 | `trab=671`, HE 0 | Mesma regra: `trab=731`, variação de 11 min, HE integral de 11. | `app/ponto/tests/test_o280_bateria_da_lei.py:5692`, `app/ponto/calculador/periodo.py:410` |
+| I26-F1 | `trab=645`, atraso 15 | Art. 58 §1, Súmula 366 e L-093: `trab=705`, atraso 15, teto 15. | `app/ponto/tests/test_o280_bateria_da_lei.py:5862`, `app/docs/LEIS.md:111` |
+| I26-F2 | `trab=630`, antecipada 30 | Mesma regra: `trab=690`, antecipada 30, teto 30. | `app/ponto/tests/test_o280_bateria_da_lei.py:5869`, `app/docs/LEIS.md:111` |
+| I26-F3 | `trab=636`, atraso 12 e antecipada 12 | Mesma regra: `trab=696`, pontas de 12/12, teto conjunto de 24. | `app/ponto/tests/test_o280_bateria_da_lei.py:5880`, `app/docs/LEIS.md:111` |
+
+**Cura O280, para os nove subtestes.** Nos dias desses casos, materializar a fixture sem pausa com `CelulaDia` do vínculo, DNA só com `hi`/`hf` e `intervalo_livre=False`. A obra já tem um selo para esse cenário com desconto e intra zerados.  
+Manter as asserções da tabela e aplicar a fixture apenas a esses dias. O B-I28 usa `N12S` e exige os 60 min de duração em seu próprio cenário. (`app/ponto/tests/test_o280_bateria_da_lei.py:1182`, `:1228`, `:1232`, `:5150`, `:5206`, `app/ponto/tests/test_he_intra_dobrada.py:123`, `app/ponto/motor_calculo_v2.py:2138`)
+
+**Cura Ruff.** O vermelho cobra o contrato de lint. Fixar cada valor na criação do `lambda` com `lambda desconto=desconto: desconto == 75` e `lambda _dia, regua=regua: regua`. (`app/core/tests/test_contract_esmeril.py:22`, `app/ponto/tests/test_he_intra_dobrada.py:232`, `:247`)
+
+### 3. Dinheiro e vão C9
+
+- **GUARDA_COMPETENCIA: não, nas 11 falhas.** Os nove subtestes leem o resultado do motor e da releitura sobre fixtures. O I26-A7 altera **11 min de HE no teste**. A escrita de competência exportada é protegida em outra porta. Impacto em produção [nao verificado]. (`app/ponto/tests/test_o280_bateria_da_lei.py:157`, `:4037`, `:5692`, `app/ponto/services/fechamento.py:39`, `:747`)
+- **HE de vão C9: não.** O B-I27f tem um par dentro da duração do plantão previsto. O I26-A7 mede a tolerância diária de um único par, e o C9 exige saída além do teto da jornada declarada mais 4 h. O B-I28 é outro caso, fora das 11 falhas. A cura indicada fica nas fixtures e no lint, fora dos trechos protegidos do motor e da âncora da NOTURNO-A. (`app/ponto/tests/test_o280_bateria_da_lei.py:4320`, `:4325`, `:5692`, `:5211`, `app/escala/services/cadastro_realidade.py:105`, `app/docs/PROMPTS.md:3618`, `app/docs/CORTES.md:654`, `app/ponto/motor_calculo_v2.py:1935`, `:2691`)
+
+A análise foi só leitura. Usei os diffs e os tracebacks fornecidos para atribuir as mudanças. A confirmação independente do SHA e a execução das curas estão [nao verificado].
 
 ## 07/12 12:29 · sessao 2b8678aa81fe · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -646,39 +689,4 @@ O270–O298 somam A=11, B=3, C=0, D=15, E=0. Ordem vigente em `app/docs/BACKLOG.
 | O118 | A | `96beb8035` + sequência do dia construída com todas as pausas. `app/escala/utils.py:1739`. |
 | O119 | A | `801253ed4` + leitura e soma de todas as pausas. `app/ponto/juiz_batida.py:126`, `app/ponto/juiz_batida.py:364`, `app/docs/BACKLOG.md:1394`. |
 
-## 07/12 12:00 · sessao fe473afce803 · - · - · origem=Ronald (tmux)
-
-O299–O327, com O321 ausente do lote. A=9, B=1, C=0, D=18, E=0. Ordem vigente em `app/docs/BACKLOG.md:8`, `:9`, `:1990` e `:1991`.
-
-| ID | classe | prova |
-|---|---|---|
-| O299 | D | Leitor ainda procura marcas na prosa. `bin/gerar_backlog_topo.py:30`, `app/docs/BACKLOG.md:1769` |
-| O300 | D | Alimentação da régua e do feriado registrada para o passo 5 da O280. `app/docs/BACKLOG.md:1770`, `app/ponto/calculador/periodo.py:510` |
-| O301 | D | Guarda AST de unicidade das chaves de `CASOS` registrada. `app/docs/BACKLOG.md:1771`, `app/ponto/tests/test_o280_bateria_da_lei.py:284` |
-| O302 | D | Identificação do contêiner órfão registrada. `app/docs/BACKLOG.md:1772`, `bin/suite.sh:890` |
-| O303 | D | Selo do invariante de `sem_carimbo` pendente. `app/docs/BACKLOG.md:1773`, `app/ponto/calculador/periodo.py:652` |
-| O304 | D | Deduplicação da pontualidade espera reancoragem. `app/docs/BACKLOG.md:1774`, `app/ponto/calculador/alimentacao.py:241` |
-| O305 | D | Correção das referências registrada para o próximo toque em `periodo.py`. `app/docs/BACKLOG.md:1775` |
-| O306 | A | `4ae5d677a` e `app/chamados/juizes.py:600`. Pouso registrado em `app/docs/TICKETS.md:123`, que mantém o smoke pendente. |
-| O307 | A | `5b52ff7f0` e `app/templates/relatorios/_lote_espelho_progresso.html:73`, `:79`. |
-| O308 | D | Tela ainda pendente na linha registrada, distinta da obra de retorno ao contexto. `app/docs/BACKLOG.md:1778`, `:2842`, `app/colaboradores/views_fase.py:93` |
-| O309 | A | `5b52ff7f0` e `app/templates/core/config/aplicacoes.html:48`, `:67`. |
-| O310 | A | `5b52ff7f0` e `app/templates/colaboradores/partials/painel_colaborador.html:26`. A lente também pousou em `3ea519d7f` e está em `app/folha/views_retrato.py:492`. |
-| O311 | D | Restam push nativo e cobrança de disputa. `app/docs/BACKLOG.md:1781` |
-| O312 | D | Resta o caso sintético para o smoke da O214. `app/docs/BACKLOG.md:1782` |
-| O313 | A | `077ffaa49` e `bin/interrompidas_estado.py:85`, com publicação pelo leitor em `bin/gerar_estado.py:237`. `app/docs/TICKETS.md:129` |
-| O314 | D | Medição da eventual cobrança em dobro pendente. `app/docs/BACKLOG.md:1784` |
-| O315 | D | Recorte para a classe P registrado como aberto. `app/docs/BACKLOG.md:1785` |
-| O316 | D | Pousos parciais e item I17 retido até a troca. `app/docs/BACKLOG.md:1786`, `app/docs/RELATO-ARQUIVO.md:362` |
-| O317 | B | O261, BUG-FIO-MORTO-CHAMADO, incorpora a O317 como item 2. `app/docs/BACKLOG.md:188`, `:1796` |
-| O318 | A | `bcc8a8ba9` e `app/chamados/services/declaracao_texto.py:536`, `app/templates/chamados/partials/_card_atendimento.html:222`. |
-| O319 | D | Smoke próprio de gravação registrado à espera das dependências. `app/docs/BACKLOG.md:1802`, `app/docs/RELATO-ARQUIVO.md:44312` |
-| O320 | A | `fade91bd6` e `app/ponto/management/commands/pautas_discordantes.py:56`, `app/ponto/services/pautas_dos_discordantes.py:168`. Limites do pouso em `app/docs/RELATO-ARQUIVO.md:44074`. |
-| O322 | A | `f2375ab00` e `app/ponto/services/cartorio.py:1944`, `:1996`, `app/escala/services/cadastro_realidade.py:643`. |
-| O323 | A | `e876a6e27` e `app/core/views_config.py:255`, `:300`, `app/templates/core/config/sindicato_form.html:98`. Pouso registrado em `app/docs/TICKETS.md:120` e `app/docs/RELATO-ARQUIVO.md:535`. |
-| O324 | D | Placar ainda trata `erro_parse` como falha. `app/docs/BACKLOG.md:1843`, `eval/juiz.py:276`, `:331` |
-| O325 | D | ESTRUTURA nomeada na fila histórica, sem posição vigente. `app/docs/BACKLOG.md:1844`, `:9`, `app/ponto/services/fechamento.py:2006` |
-| O326 | D | Carimbo de nascimento registrado como pendente. `app/docs/BACKLOG.md:1845`, `app/chamados/models.py:2923` |
-| O327 | D | Trava de ancoramento registrada. Fechamento de novembro cobre a fatia O327-C11-93. `app/docs/BACKLOG.md:1846`, `:1847` |
-
-_11198 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11199 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
