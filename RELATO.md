@@ -958,6 +958,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 10:32 colhido CADEIA-DO-CONTRATO-20 p4_c1/r.rc (10:29 rc=0): JuizChamadoContratoTest OK Ran 11 em 1bfecfecc -> verde da celula (chamado, um juiz por pergunta) + R6 19/20 -> Codex construtor p4_c2
 - 10:32 aval DESENHO ACORDA-FATIA2-0612 recebido | DESPACHO ACORDA: construtor_c8 (PROXIMO.md e lancadores voltam ao criterio colhido, base ec072f65e:235) -> Codex | selos + opus final contra a lei -> opus | 3a reprovacao da classe = congela
 - 10:32 aval ORACULO-E6-R1-NOTURNO-FAIXA-0712-1030 recebido | DESPACHO ORACULO R1: sonda c3 com faixa [b,c] por colab x dia -> Codex leitura r1_noturno_c3 | rodar na VM -> sessao (sonda_leitura.sh) | c2 em voo segue so como medida
+- 10:36 colhido ORACULO-E6-43-DEFEITOS r1_noturno_c2/sonda.rc (10:31 rc=0): TABELA e2 502 colabs dif_a_nao_zero 22 (1195 dias) indeterminado 286, e3 120/8/71, e4 23/2/11; LeiPendente da pausa ~4.358 -> respondida pela FAIXA, sonda c3
+- 10:36 LANCADOS: CADEIA p4_c2 (wt-codex-cadeia-do-contrato-20, verde chamado 19/20), ACORDA construtor_c8 (criterio colhido da lei), ORACULO r1_noturno_c3 (faixa)
+- 10:37 colhido CADEIA-DO-CONTRATO-20 p4_c2/r.rc (10:32 rc=2): PRE_CHECK sem brief de censo -> brief.md escrito (mao dupla: mapa+censo), relancado
+- 10:37 colhido ACORDA-FATIA2-0612 construtor_c8/r.rc (10:35 rc=2): PRE_CHECK __pycache__ na wt -> limpo, relancado
+- 10:40 ACORDA construtor_c8 2a tentativa: PRE_CHECK logs/ vazio na raiz da wt (nascido 09:51) -> rmdir, relancado
+- 10:41 aval CADEIA-20-P4-CHAMADO-0712-1036 recebido (substitui o 1030). DESPACHO CADEIA p4: verde na wt -> Codex p4_c2 (em voo, L-119) | 2o verde JuizChamadoContratoTest + test_selo_r6_frase_do_juiz COM o verde -> p4_c3 suite --dir na wt | opus final + pista -> pouso. DECIDIDO PELA LEI 10 (construir em copia, aplicar no commit): commit na wt e construcao; o verde so entra no main pelo merge, depois do p4_c3 verde | contestavel
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -5906,6 +5912,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**07/12 10:35:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5c7e43987e (660 car., na trilha privada)
 
 **07/12 10:32:49 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:98b7c13dc0 (47 car., na trilha privada)
 
