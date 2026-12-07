@@ -1,7 +1,16 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 12:47** · publicado em **07/12/2026 12:50** (UTC-3)
+> Ultima resposta processada: **07/12/2026 12:56** · publicado em **07/12/2026 12:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 12:56 · sessao a83c449a86d1 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+A c12 está na cópia de trabalho. O POST da justificativa usa a entrada do turno aberto exibido no GET, e as três cascas respondem à recusa com `ColisaoTipoOposto.oposta`. Os 15 casos de `supra_juiz` foram preservados. [Relatório r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:5)
+
+- **RED do POST.** Restaurar a seleção da primeira `b.tipo == 'E'` faz o selo acusar o julgamento cru e o teste comportamental receber a PK 2 do turno fechado em vez da PK 1 do turno aberto. [r.md:30](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:30) [nao verificado]
+- **RED das recusas.** Restaurar a reconsulta da c11 em cada casca faz seu subteste devolver a PK 2 da concorrente. Usei a c10 como referência porque o merge-base e o `main` locais ainda reconsultam. O diff dos três trechos está no relatório. [r.md:7](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:7) · [RED](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:31) · [Diff](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:57)
+
+**Verificação local.** Passaram 132 testes sem banco, seis checagens estáticas com dublê de `SimpleTestCase` e Ruff 0.17.4 nos 12 arquivos Python tocados. Os dois módulos de integração ficaram **[nao verificado]** por falta de `django.test`. A inteira e a certificação ficam com o Code e o opus verificador. [r.md:50](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:50) [nao verificado]
 
 ## 07/12 12:47 · sessao 22639b612689 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -662,13 +671,4 @@ O120–O145 totalizam 26 linhas. A=12 B=4 C=0 D=9 E=1. As raias da ordem de 07/1
 | O144 | B | Donas CONTRATOS-14, item A12, e AUS-ESPELHO-2. `app/docs/RELATO-ARQUIVO.md:19108`, `app/docs/RELATO-ARQUIVO.md:19115` e `app/docs/RELATO-ARQUIVO.md:19126`. Ambas as telas limitam a contagem ao dia atual em `app/relatorios/views.py:211` e `app/relatorios/views.py:298`. |
 | O145 | A | `32782d0d4` + uso de `pontas_do_relato` em `app/ponto/services/espelho.py:747`. A ligação da cura ao pouso está em `app/docs/TICKETS.md:193`. |
 
-## 07/12 12:01 · sessao 27673241bc4a · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-Entreguei a volta c10 com o censo, os REDs e os mutantes descritos no [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:1).
-
-- **Flip:** a saída de 21/11 às 02h permanece `S` quando novembro, competência do turno de 20/11, está exportado. O mutante remove `data_turno` da consulta ao F6. Com ele, o flip consulta dezembro e troca `S` por `E`. [Código](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/services/flip_batida.py:39) · [RED](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/tests/test_dia_batida_leitores_c10.py:17)
-- **Passivo:** preserva `data_evento` quando declarado. Sem essa data, lê o juiz para a batida de origem. O mutante restaura a conversão civil do slot e devolve 21/11 para uma batida do turno de 20/11. [Código](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/chamados/services/passivo_validado.py:105) · [RED](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/tests/test_dia_batida_leitores_c10.py:49)
-
-Na checagem local, passaram **94 testes em memória e 21 testes de contratos de fonte**. Os 16 mutantes falharam por asserção. O Ruff 0.17.4 deu zero apontamentos nos 19 arquivos Python tocados. A versão pinada, a suíte completa, a produção e a certificação pelo Code e pelo opus ficam como [nao verificado]. [Checagem local](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:44) [nao verificado]
-
-_11201 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11202 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
