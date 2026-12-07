@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 07/12/2026 19:00:14.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1679.6 MB). Acoes na janela: **1281**.
+**Medido em 07/12/2026 19:06:10.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1679.6 MB). Acoes na janela: **1279**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -1289,5 +1289,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 07:14:33 | Bash |  | `cd /home/ronald/saas-hasner; cut -c1-250 /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/bn2lv0j6j.output \| tail -4; find logs -mindepth 2 -name '*.rc' -mmin -7 2>/dev/null; kill -0 3910198 4067311 && echo vivos; python3 bin/rc_sem_colher.py 2>&1 \| cut -c1-300; date +%H:%M` |
 | 07:09:27 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
 | 07:09:21 | Bash |  | `cd /home/ronald/saas-hasner; cut -c1-250 /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/bi2oc4k08.output \| tail -4; find logs -mindepth 2 -name '*.rc' -mmin -7 2>/dev/null; kill -0 3910198 4067311 && echo vivos; python3 bin/rc_sem_colher.py 2>&1 \| cut -c1-300; date +%H:%M` |
-| 07:04:15 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
-| 07:04:08 | Bash |  | `cd /home/ronald/saas-hasner; cut -c1-250 /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/bv7k18sdn.output \| tail -4; find logs -mindepth 2 -name '*.rc' -mmin -7 2>/dev/null; kill -0 3910198 4067311 && echo vivos; python3 bin/rc_sem_colher.py 2>&1 \| cut -c1-300; date +%H:%M` |
