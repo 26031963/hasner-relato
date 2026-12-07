@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 15:05** · publicado em **07/12/2026 15:06** (UTC-3)
+> Ultima resposta processada: **07/12/2026 15:12** · publicado em **07/12/2026 15:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 15:12 · sessao c3c5b3306fc3 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+A cura da c8 está na cópia, sem commit. O [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:1) registra os REDs, os mutantes e o bloqueio de verificação. [nao verificado]
+
+- **F6** cobre os quatro estados da guarda e preserva a precedência de K6 pelo dia do fato. Em memória, falharam os mutantes que omitem o veto, trocam o dia consultado ou antecipam F6. [Matriz e precedência](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:7)
+- **Feriado, selos, Pauta e horizonte** tiveram os dublês e as expectativas atualizados. Falharam, entre outros, os mutantes que desmontam o rollback, escrevem na leitura pura, contornam o veto do backfill, trocam o texto do gravado ou retiram o piso do horizonte. [Evidências por classe](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:14)
+- **Modal** reutiliza o memo da guarda por render e consulta diretamente o juiz do TXT. A sonda isolada reproduziu o acréscimo de duas leituras no caminho da c7. Os mutantes que restauram a leitura dos marcos ou retiram o memo falharam. [Sonda do modal](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:38)
+
+Passaram **156 testes sem banco** e, em execução separada, **60 testes de feriado com dublês de importação**. Os módulos Django pararam na importação. O resultado integral e a contagem do segundo GET sob o teto de **92** seguem [nao verificado], para Code e opus. [Execução local](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:47) [nao verificado]
+
+## 07/12 15:12 · sessao 3242881839c7 · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code rodar os módulos com Django real e conferir o RED e o mutante | onde: manage.py:11
+
+Restaurei o bloco da c5 no trecho liberado. A batida define o trabalhado e o noturno, o marco limita a base da HE, e a cauda acima do teto da janela chega à Gestão no dia do turno. O diff no motor ficou em `ponto/motor_calculo_v2.py:1944–1957`, conforme `docs/PROMPTS.md:3612`. A cópia ficou sem commit.
+
+**Contraexemplos.** Em 30/11, a saída à 01h de 01/12 publica a pendência de 300 min em 30/11. No controle das 07h à meia-noite, o par fecha no teto exato de 1.020 min **sem carimbo C9**. A HE automática cai de **240 para 0 min**, a base fica em 780 min, e o resultado tem 1.020 min trabalhados, 120 min noturnos de relógio e 240 min na Gestão. [ponto/tests/test_noturno_v4_janela_dia_do_turno.py:477] [ponto/tests/test_noturno_v4_janela_dia_do_turno.py:482] [ponto/tests/test_noturno_v4_janela_dia_do_turno.py:510] [ponto/tests/test_noturno_v4_janela_dia_do_turno.py:522]
+
+**RED e mutante.** Recoloquei em memória o bloco de `4f0be90a2`. A saída voltava inteira para a base da HE e a janela deixava de publicar a cauda. Os três testes originais voltaram a falhar em nove subtestes por asserção, seis deles na Gestão. O controle novo falhou nas mesmas três asserções, com 240 min de HE e publicação vazia. Com a cura, os quatro testes passaram em memória. [ponto/motor_calculo_v2.py:1948] [ponto/tests/test_noturno_v4_janela_dia_do_turno.py:515] [ponto/tests/test_noturno_v4_janela_dia_do_turno.py:526]
+
+**Censo de leitores.**
+
+- `_janela_do_par` é o leitor direto. 12x36 e Comercial pedem a base da HE, Partido usa o retorno de quatro valores, e Plantão e Intermitente têm a projeção da cauda desativada. [ponto/motor_calculo_v2.py:1976] [ponto/motor_calculo_v2.py:3062] [ponto/motor_calculo_v2.py:3209] [ponto/motor_calculo_v2.py:3521] [ponto/motor_calculo_v2.py:3825] [ponto/motor_calculo_v2.py:3893]
+- A base alimenta as somas do Comercial, o calculador e a conferência da dobra no export. [ponto/motor_calculo_v2.py:3639] [ponto/motor_calculo_v2.py:3659] [ponto/calculador/alimentacao.py:169] [ponto/calculador/periodo.py:769] [folha/porta_export.py:353]
+- O Espelho lê o relato do motor para publicar a ponta na Gestão e no portão `he_pendente`. Cadastro × Realidade também consome o relato. [ponto/services/espelho.py:747] [ponto/services/he_pendente_lavrado.py:96] [ponto/views.py:943] [folha/porta_export.py:556] [ponto/services/cxr_na_lista.py:79]
+
+**Execução.** Passaram 17 testes em memória com substitutos do Django, incluindo os nove de `test_motor_he_c9` e o teste da Gestão C9 com o corpo da view isolado. O selo `Fatia2RegistroTest` reproduziu a falha de base pelo nome `limite_decisao_rotulo`. O Ruff 0.17.4 passou na cópia inteira. Os módulos completos ficam [nao verificado] porque `manage.py` parou ao importar `django.core`. Ruff 0.16.4, impacto na competência aberta e portão do export em produção ficam [nao verificado]. [ponto/tests/test_motor_he_c9.py:83] [ponto/tests/test_gestao_he_c9.py:8] [ponto/tests/test_ramo2b_c2h_saida.py:68] [ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:257] [core/tests/test_contract_esmeril.py:22] [manage.py:11] [requirements.txt:34] [docs/PROMPTS.md:3612] [nao verificado]
+
+## 07/12 15:09 · sessao ce7336c16359 · - · - · origem=Ronald (tmux)
+
+Corrigi as fixtures F6 para preservar a recusa com TXT vigente na guarda. A matriz mantém livres a aprovação isolada, o TXT invalidado e o TXT vigente fora da guarda. O caso de Item 13 conserva a prova de devolução, carimbos, trilha e foto do gravado. `ponto/tests/test_ajuste_retroativo_folha_fechada.py:34`, `chamados/tests/test_e4c_f5_c4_red.py:1359`.
+
+As duas telas RED_2 usam o juiz real. A fixture cruza o corte da empresa e a precedência distingue K6 pelo dia do fato e F6 pelo instante do plantio. `chamados/tests/test_bug_par_projetado.py:120`, `chamados/tests/test_bug_par_projetado.py:696`, `chamados/tests/test_bug_par_volta.py:323`.
+
+A execução local passou 11 testes sem banco. O harness matou 22 mutantes por asserção, incluindo omitir K6 ou F6, antecipar F6, ignorar a lista ou o TXT vigente e voltar ao status mensal. Dois overlays adicionais morreram ao trocar o dia usado por cada juiz. `chamados/tests/bug_par_mutantes.py:39`, `chamados/tests/test_bug_par_sem_banco.py:179`.
+
+Os sete módulos de integração foram tentados e pararam na importação por ausência de Django completo ou `freezegun`. O resultado integrado e os mutantes que exigem ORM ficam [nao verificado].
+
+## 07/12 15:07 · sessao 492652ef1923 · - · - · origem=Ronald (tmux)
+
+Atualizei os cinco selos. Os três selos mensais verificam coleta sem escrita, persistência da folga e uso do mesmo total de turnos abertos na retenção e na lavra. As mutações em memória falharam ao introduzir `save()` na leitura ou retirar um dos campos da projeção mensal. `ponto/tests/test_e5_fechamento_como_leitura.py:51`, `ponto/tests/test_classe3_folga_100.py:62`, `ponto/tests/test_selo_turnos_abertos_gravados.py:132`.
+
+O enxerto ORM localiza a revalidação pela AST e recusa uma segunda ocorrência executável. Contornar o veto preservou a cerca posterior e produziu uma tentativa que a asserção do ORM detectou no ensaio em memória. `chamados/tests/e4b_c4_verificar.py:46`, `chamados/tests/test_e4b_c4_orm_protocolo.py:182`, `chamados/tests/test_e4_backfill.py:255`.
+
+Passaram 37 testes sem banco e o preflight dos enxertos. Os módulos integrais com Django seguem [nao verificado]. `chamados/tests/test_e4b_c4_orm_protocolo.py:26`, `chamados/tests/test_e4b_c4v7_memoria.py:369`, `ponto/tests/test_selo_turnos_abertos_gravados.py:87`, `chamados/tests/e4b_c4_verificar.py:104`.
 
 ## 07/12 15:05 · sessao 68fc8c87b55d · - · - · origem=Ronald (tmux)
 
@@ -403,53 +449,4 @@ RESUMO: bloqueia 3 | proximo: voltar ao chat para corrigir vínculo, marco do po
 
 Os verdes dos selos são os informados no anexo. A revisão usou leitura da cópia e sondas em memória. O shell do selo cria e altera fixtures, então sua reexecução, o hash Git da cópia e o opus final estão [nao verificado]. `bin/tests/test_censo_antes_da_vaga.sh:23–35`, `bin/tests/test_censo_antes_da_vaga.sh:959–975`, `app/docs/PROMPTS.md:3633`.
 
-## 07/12 14:11 · sessao 4f6651efe9f9 · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Ronald definir qual saldo do banco prevalece entre main e c8 | onde: app/ponto/motor_calculo_v2.py:3637
-
-No ensaio Comercial 5×2, o cadastro tinha marcos **08:00–17:00**, 480 min cadastrados e previsão proporcional de 528 min. As batidas **07:00–21:00** deram **840 min trabalhados** e sinal C9 de **840 min para teto de 780 min**. [Ensaio em app/r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:9)
-
-| Caso | Banco do main, antes | c8 | HE zerada com banco do main |
-|---|---|---|---|
-| 09/11, dia comum | HE50/HE100 120/240 min, **−0,8 h** | HE 0, **−8,8 h** | HE 0, **+5,2 h** |
-| 02/11, feriado em dobra | HE100 780 min, **−8,8 h** | HE 0, **−8,8 h** | HE 0, **+5,2 h** |
-
-O main inclui os 840 min em `trab_por_dia`. A c8 já os exclui. Para preservar os **−8,8 h da c8** nos dois casos, seria preciso autorizar o filtro em `:3637` ou compensar 840 min no débito semanal em `:3750`. [Acúmulo do banco](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/motor_calculo_v2.py:3637) · [Débito semanal](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/motor_calculo_v2.py:3750)
-
-Restaurei o motor e o calculador à c7 para preservar os bytes do Comercial do main e retirar a chamada indireta da c8 ao motor. Restaurei `regras.py` ao blob comum à c7 e à c8. Os três REDs de HE e o novo teste do banco ficam vermelhos na cópia. A classe 19 reproduziu as mesmas nove falhas de asserção da base. [Estado da cópia e resultados](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:22) [nao verificado]
-
-Os mutantes em memória devolveram **120/300 min** ao par regular ao retirar o filtro da soma, **780 min** de dobra ao C9 ao retirar o filtro da lista e **120/345 min** de HE ao desligar o bloco C9 do calculador. O mutante do banco retirou o filtro de `trab_por_dia` e manteve a HE zerada, fazendo os dois subcasos falharem com **+5,2 h contra −8,8 h**. Suíte integral e certificação Code/opus [nao verificado]. [RED-CERTO](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:28) [nao verificado]
-
-## 07/12 14:11 · sessao cc5a79494e7f · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
-
-**c14 entregue na cópia.** O E6 passou a ler os turnos e os dias por PK da apuração comum. Os nove recortes deram os mesmos valores do MAIN nas quatro portas públicas. No caso do corte, o espelho público deu **301 min**, e o comando comparou **0/0 às 12:00** e **301/301 às 12:01**. [Apuração comum](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/ponto/management/commands/e6_oraculo.py:165) · [Relato](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:6) [nao verificado]
-
-O CSV voltou a publicar **577/402** para col922 e **982/687** para col1010, ambos com dono **BATIDA** e a data da origem. A associação usa o turno julgado da véspera, aberto ou com vão acima do teto cadastrado. O alcance dessa associação fora dos recortes fica [nao verificado]. A série passou a `batida-cadastro-v5`, e a pergunta da segunda pausa segue aberta no topo do relato. [Caudas](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:17) · [Série](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/core/tests/test_r1_termometro_uma_medicao.py:91) · [Pergunta de lei](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:2) [nao verificado]
-
-**Mutantes exercitados em memória**
-
-- Restaurar o julgamento exclusivo do E6 fez reaparecer **502** e **480 min**, frente aos **262** e **240 min** da leitura comum. Repor `ate` na consulta pública devolveu **0** às 12:00. Omitir a carga cortada na chamada do comando devolveu **301** no lado do espelho nessa comparação. [Selos de borda e corte](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:42)
-- Apagar o subtotal da cauda eliminou as duas divergências do CSV. Suprimir a origem apagou as duas datas. Retirar a comparação com o teto fez o vizinho de **484 min** herdar BATIDA. [Selos das caudas](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:44)
-- Voltar a v4 misturou as competências e gerou **+25 pp**. Remover o filtro de versão misturou pontos históricos. Forçar o DNA no segmento de duas pausas derrubou os **780 min** históricos para **0**. Injetar o template vivo como DNA separou o par de **961 min**. Os dois últimos selos já passam na base e cobrem regressões. [Selos de série e preservação](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:45)
-
-Passaram **97 testes em memória** e o selo shell do R1. Suíte Django inteira e certificação pelo Code e pelo Opus [nao verificado]. [Registro da validação](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:49) [nao verificado]
-
-## 07/12 14:09 · sessao 6561924c5c7f · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
-
-**Bloqueia 1.** Nas seis rodadas, os 18 processos pararam ao importar `django.core`. Foram **0/9 smokes iniciados no c15** e **0/9 no c14**. Reprodução dos timeouts e instabilidade da pista [nao verificado]. [app/manage.py:11](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/manage.py:11) · [app/r.md:7](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:7)
-
-O único delta entre c14 e c15 é a entrada de `cartorio.julgar_celula` em `CLASSIFICAR['B2_menos_B1']`. No ensaio em memória, a catraca passou **43/43** no c15. O mutante que apaga somente essa entrada reproduziu o c14 e derrubou apenas a asserção esperada de `CLASSIFICAR`. O cartório passou **5/5** no `unittest` sem banco. [app/core/tests/test_medida_turno_do_par.py:452](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/core/tests/test_medida_turno_do_par.py:452) · [app/r.md:34](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:34) [nao verificado]
-
-A única entrega é o relato `app/r.md`. A comparação dos smokes depende de Django, PostgreSQL de ensaio, Node.js e Chromium. [app/r.md:1](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:1)
-
-## 07/12 14:06 · sessao ed5337ef1862 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-Implementei a c10 na cópia. **Os dez casos da c9 passaram em memória**, sem alterar os asserts existentes. O relato registra a causa de cada regressão e os conflitos de lei. No caso BOB, preservei os 166 minutos pagos exigidos pelo teste e registrei a divergência com a leitura literal da L-032. [Relato da c10](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:7) [nao verificado]
-
-Os três REDs novos falharam com o motor da c9 e passaram na c10. Voltaram a falhar ao reativar a duração padrão em par curto, remover as guardas de corte ou da L-084, aceitar pausa parcialmente contida ou voltar a ler a flag ausente diretamente. Tratar a flag ausente como `False` também derrubou o RED. Os mutantes dos três bloqueios da c9 continuaram sendo detectados. [RED-CERTO e mutantes](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:27)
-
-A execução nativa parou nos imports do Django. Os testes com banco, o pino B-I28 persistido e a suíte inteira ficam **[nao verificado]**. A certificação cabe ao Code e ao opus verificador. [Alcance da execução](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:43) [nao verificado]
-
-A [linha LEI-AKITA completa](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:52) está no relato, com `juizes novos=0` e `padrao=fonte unica`.
-
-_11251 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11255 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
