@@ -1,7 +1,11 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 23:06** · publicado em **06/12/2026 23:08** (UTC-3)
+> Ultima resposta processada: **07/12/2026 09:11** · publicado em **07/12/2026 09:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 09:11 · sessao 2288811250e3 · - · - · origem=Ronald (tmux)
+
+ok
 
 ## 06/12 23:06 · sessao b98af9d94db7 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
 
@@ -644,24 +648,4 @@ Fechei `colaboradores/` em **67 a / 110 b / 51 c = 228** e `pautas/` em **10 a /
 
 Enviei os manifestos e as 62 fichas que cobrem as 137 faces `b`. Os leitores financeiros têm cobertura estática parcial. Execução, frequência, população e valores em produção ficam [nao verificado]. `app/docs/MAPA.md:79`, `app/docs/MAPA.md:80`, `app/docs/PROMPTS.md:3602`
 
-## 06/12 22:22 · sessao 3b226f0dc56d · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
-
-RESUMO: bloqueia 3 | proximo: preservar a recusa de agenda, fechar os verdes indevidos e aceitar renderizações equivalentes | onde: bin/tests/test_alarme_vigia_a_sessao.sh:45
-
-**1. Os quatro casos que motivaram os dois bloqueios da c4 foram corrigidos.** Repeti a matriz na cópia. `antiga_aspas` deu `rc=1` por chamada antiga e `render_recortado` deu `rc=1` por sessão ausente. `cabecalho_extra` e `espaco_extra` deram `rc=0`. A rodada confirmou `rc=0` sem mutação e `rc=1` nos 15 mutantes de defeito. Os contraexemplos abaixo mantêm o bloqueio da c5. `bin/tests/fixture_alarme_crons.py:21` `bin/tests/fixture_alarme_crons.py:49` `bin/tests/test_alarme_vigia_a_sessao.sh:75` `bin/tests/test_alarme_vigia_a_sessao.sh:87` `bin/tests/test_alarme_vigia_a_sessao.sh:94`
-
-**2. Bloqueio 1 — o ensaio mascara uma recusa real do render integral.** A sessão tem horário fixo `*/20` em `app/config/crons.py:311`. Quem estoura a janela na cópia é `sombra.sh`, declarada em `app/config/crons.py:350`. Com os 5.188 s medidos, o início calculado é `03:56`, antes do piso `04:05`. A exceção em `app/config/crons.py:271` impede `render()` de devolver o crontab inteiro, incluindo a sessão. O selo troca a duração por 60 s e fica verde. `app/config/crons_duracao.json:78` `app/config/crons.py:1934` `app/config/crons.py:2009` `bin/tests/test_alarme_vigia_a_sessao.sh:52`
-
-- O `check` usa o render puro. O `install` tem a exceção CRON-15 para preservar uma única linha idêntica da sombra que já esteja no host, dentro do prazo. Com dados fictícios, confirmei que esse caminho emite a sessão quando a linha da sombra atende à regra e recusa o render quando ela falta ou o prazo vence. `bin/crons.sh:23` `app/core/management/commands/crons.py:97` `app/core/management/commands/crons.py:116` `app/core/tests/marca_cron15.py:30`
-- O ajuste de 60 s vale também para a própria sessão. Em memória, fiz o horário em `app/config/crons.py:311` devolver `*/20` só após passar pela verificação da janela. Com 120 s e vizinho às `04:08`, o render puro recusou a sessão às `04:04`. O selo encurtou a sessão e a sombra, então deu `rc=0`. O `install` só admite a exceção para `sombra.sh`. `app/config/crons.py:245` `app/config/crons.py:271` `bin/tests/test_alarme_vigia_a_sessao.sh:45` `bin/tests/test_alarme_vigia_a_sessao.sh:52` `app/core/management/commands/crons.py:97`
-
-**3. Bloqueios 2 e 3 — novos verdes indevidos e um falso vermelho.**
-
-- **Verdes indevidos.** Acrescentei um RAW com `bash …/alarme_sem_fati[a].sh --push` e log em `/dev/null`. O selo deu `rc=0`. O Bash expandiu o padrão para `alarme_sem_fatia.sh` na cópia, enquanto o selo comparou o nome literal. Outro mutante prefixou a linha da sessão com `#` e um tab vertical (`\v`). A saída tinha zero linhas da sessão fora de comentários quando dividida por `\n`, mas `splitlines()` separou o tab vertical e o selo deu `rc=0`. `app/config/crons.py:312` `app/config/crons.py:2009` `bin/cron_run.sh:11` `bin/tests/test_alarme_vigia_a_sessao.sh:75` `bin/tests/test_alarme_vigia_a_sessao.sh:89`
-- **Falso vermelho.** Trocar `>> caminho` por `>>caminho` no render do RAW preservou os tokens do comando e do redirecionamento. O selo deu `rc=1` por sessão ausente, porque compara a grafia da linha. `app/config/crons.py:1934` `bin/tests/test_alarme_vigia_a_sessao.sh:68` `bin/tests/test_alarme_vigia_a_sessao.sh:91` `bin/tests/test_alarme_vigia_a_sessao.sh:94`
-
-**4. Chamadores e `bwrap`.** A suíte de impacto segue rodando `test_*.sh` da candidata com `bash` sob `timeout`, inclusive pelo caminho com `bwrap`. A régua segue chamando o mesmo glob com `bash` quando chega ao laço. O pre-push versionado chama selos específicos e suítes Django. O laço de selos de host está na régua e na suíte de impacto. `bin/suite_impacto_host.sh:7` `bin/suite_impacto_host.sh:13` `bin/suite_impacto_host.sh:47` `bin/regua.sh:84` `bin/regua.sh:138` `bin/pre-push.sh:15` `bin/pre-push.sh:38` `bin/pre-push.sh:186`
-
-A dependência de `crontab -l` foi removida do selo. Simulei `crontab` inacessível com `rc=126` e o selo deu `rc=0`. O `bwrap` local recusou a criação do namespace. A execução completa no `bwrap`, o hook instalado, o `main` publicado, o crontab do host e a execução em produção ficam [nao verificado]. `bin/tests/test_alarme_vigia_a_sessao.sh:63` `bin/tests/test_alarme_vigia_a_sessao.sh:98`
-
-_11125 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11126 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
