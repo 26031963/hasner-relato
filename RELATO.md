@@ -937,6 +937,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 10:10 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c4p/r.rc (10:07 rc=2): mesmo PRE_CHECK -> rmdir, relancado
 - 10:10 colhido PAR-PELO-TURNO red_c2/r.rc (10:05 rc=1): pista 6602, 1 FAIL = test_selo_motor_nao_pareia_pelo_tipo_gravado:187 (turnos_do_colab deixou de chamar _turnos_do_colab_puro) -- regressao da obra, NAO base -> DESPACHO PAR-PELO-TURNO: cura_c3 -> Codex construtor (wt 222914)
 - 10:12 INVENTARIO-PELA-REGRA: aval INVENTARIO-POUSO-E-GABARITO-0712-0915 entregue -- (1) 25+19 candidatos a pouso falso em pousos_falsos_c2a/c2b r.md; (2) dono_c4b por rubrica; PROXIMO.md travada por: nada (OBRA PARADA do juiz era a trava dono_c3 ja colhida 09:59)
+- 10:14 colhido ORACULO-E6-43-DEFEITOS r1_noturno_c1/r.rc (10:13 rc=0): bloqueia 1 = faltava normalizador+mapa de empresas do TSV -> antepostos da contraste_c2 (norm NFKD, {ja:2,jsp:3,g3:4}) e GAB_TSV injetado na VM; sonda pelo envelope direto (saida na VM, r1_noturno_c1/sonda.rc); linhas lei: L-032 sem posicao da pausa livre e sem janela/prorrogacao -> a sonda emite ERRO LeiPendente onde mudar o total
+- 10:17 colhido DIA-DA-BATIDA-JUIZ-UNICO red_c8/r.rc (10:13 rc=1): 2 FAIL + 24 ERROR; 21 NameError _SEGUNDOS_ENVELOPE_MAXIMO_S148 (selos dedup extraem so o trecho de funcoes de registro_batida.py, constante de modulo fica fora) + 2 FAIL selo relogio/fatia2 -> cura_c8 construtor Codex na wt 185631 (anexo tri_c8/falhas.txt)
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -5885,6 +5887,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**07/12 10:16:33 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:59342e0f13 (4129 car., na trilha privada)
+
+**07/12 10:16:06 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ead564a669 (428 car., na trilha privada)
+
+**07/12 10:14:28 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:867787a869 (612 car., na trilha privada)
 
 **07/12 10:03:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f28aaf808e (292 car., na trilha privada)
 
