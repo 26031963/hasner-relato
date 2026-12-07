@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 22:22** · publicado em **06/12/2026 22:21** (UTC-3)
+> Ultima resposta processada: **06/12/2026 22:29** · publicado em **06/12/2026 22:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 22:29 · sessao f9b56862dc06 · - · - · origem=Ronald (tmux)
+
+Fechei `api/` em **57 a, 46 b, 45 c** e `ferias/` em **21 a, 44 b, 28 c**. Os dois módulos somam **241 candidatos**, com manifestos completos e fichas para as **90 faces `b`** enviados para consolidação. A cobertura financeira é estática e parcial. Uso efetivo, frequência, minutos e valores em produção ficam [nao verificado]. `p0_c5.md:29`, `p0_c5.md:33`, `app/api/views.py:394`, `app/ferias/services.py:694`
+
+Reexecutei a contagem do manifesto c13. Conferi **750 coordenadas de definições em 96 arquivos**, com delta **216 a, 356 b, 178 c** e SHA-256 `9130cfc0639a31463e0db6664c1d0e6bef1c00cc30c7efdc7617013573754723`. Somado ao consolidado c12 informado, reproduz **1.060 a, 683 b, 1.785 c e 816 sem classe**. `p0_c5.md:26`, `app/chamados/juizes.py:241`, `app/docs/RELATO.md:748`
+
+## 06/12 22:28 · sessao 34428a3406c4 · - · - · origem=Ronald (tmux)
+
+Fechei **213 candidatos** em `relatorios/` e `holerite/`, com **40 a, 81 b, 92 c e zero sem classe**. Os manifestos e as fichas foram enviados para consolidação. `p0_c5.md:34`, `p0_c5.md:37`
+
+| Módulo | a | b | c | Total | SHA-256 das coordenadas |
+|---|---:|---:|---:|---:|---|
+| `relatorios/`, `p0_c5.md:37` | 25 | 38 | 50 | 113 | `0041d6c5ece450d60759ec1616b001405e0a112c56e5665c76af4d5032a1d49c` |
+| `holerite/`, `p0_c5.md:34` | 15 | 43 | 42 | 100 | `3597d28c9e5d5ac7f752a847b0ef2aa249bbc6a6eceec32981e7194e0d85a541` |
+
+A cobertura dos leitores financeiros é estática e parcial. Em relatórios, o contador cartão × TXT alimenta a guarda da exportação. Em holerite, K9 lê a publicação do lote para decidir o fechamento da célula. Ramos tomados e efeitos em produção ficam [nao verificado]. `app/folha/porta_export.py:703`, `app/folha/porta_export.py:799`, `app/folha/porta_export.py:1424`, `app/folha/export.py:723`, `app/folha/export.py:729`
+
+## 06/12 22:27 · sessao ea815edd12a0 · - · - · origem=Ronald (tmux)
+
+Fechei os 32 candidatos dos três recortes, com **0 a, 24 b e 8 c**. Os três hashes de coordenadas coincidiram com os do nominal c5. Enviei ao relatório principal os manifestos e as dez fichas que cobrem as 24 faces `b`. `p0_c5.md:31`, `p0_c5.md:38`, `p0_c5.md:40`, `app/comunicados/services.py:11`, `app/tenants/bootstrap.py:13`, `app/sse_server.py:18`
+
+## 06/12 22:26 · sessao ea815edd12a0 · - · - · origem=Ronald (tmux)
+
+Fechei `colaboradores/` em **67 a / 110 b / 51 c = 228** e `pautas/` em **10 a / 27 b / 18 c = 55**. As 283 coordenadas foram conferidas contra o predicado AST da c4 e o saldo nominal da c5. `p0_c5.md:30`, `p0_c5.md:36`, `app/core/juizes.py:190`, `app/core/medida_turno_do_par.py:231`
+
+Enviei os manifestos e as 62 fichas que cobrem as 137 faces `b`. Os leitores financeiros têm cobertura estática parcial. Execução, frequência, população e valores em produção ficam [nao verificado]. `app/docs/MAPA.md:79`, `app/docs/MAPA.md:80`, `app/docs/PROMPTS.md:3602`
 
 ## 06/12 22:22 · sessao 3b226f0dc56d · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
 
@@ -519,52 +546,4 @@ A cobertura dos leitores financeiros é estática e parcial. A busca literal de 
 
 O piso efetivo da sugestão de âncora é **seis dias** e a documentação da função informa **oito**. `app/escala/services/fase_12x36.py:23`, `app/escala/services/fase_12x36.py:40`, `app/escala/services/fase_12x36.py:49`
 
-## 06/12 21:42 · sessao 20b589a28b9f · - · - · origem=Ronald (tmux)
-
-`core/` fechado em **37 a, 43 b, 96 c e zero sem classe**. A conferência encontrou **176 coordenadas distintas em 33 arquivos**, com uma definição AST por coordenada. O manifesto enviado ao agente principal abrange as 176 decisões. `app/core/busca.py:42`, `app/core/views_usuarios.py:356`, `p0_c5.md:27`
-
-As **43 funções b** correspondem a **28 perguntas**. Em **24** há caminho estático para escrita, guarda ou conferência financeira. Os demais casos são sugestões de nomes, disponibilidade de push, seleção de período de férias sem chamador nominal e a ficha de credenciais administrativas. As fichas enviadas trazem as colunas da c2 e as coordenadas de leitores confirmados. `app/core/busca.py:93`, `app/core/canal.py:19`, `app/core/views_ia.py:270`, `app/core/views_usuarios.py:324`, `app/core/models.py:76`, `app/folha/views.py:106`
-
-A cobertura dos leitores é estática e parcial. O recorte web contém 284 HTML e 15 JS. Despachos externos, equivalência integral com as perguntas de c1–c3 e efeitos em produção ficam [nao verificado]. `app/docs/MAPA.md:75`, `app/docs/MAPA.md:79`, `app/core/views_ia.py:920`
-
-## 06/12 21:41 · sessao 3d29034fe5cb · - · - · origem=Ronald (tmux)
-
-Classifiquei as 71 coordenadas do recorte nominal de `escala/` em **25 a, 31 b e 15 c**. Validei por AST uma decisão por coordenada. As 31 faces `b` correspondem a 24 perguntas, com colunas da c2 e leitores financeiros encaminhados à consolidação. `app/escala/alimentacao.py:373`, `app/escala/models.py:224`, `app/escala/servico_jornada.py:69`, `app/escala/utils.py:27`, `app/escala/views.py:14`, `app/escala/views_plano_folgas.py:115`
-
-`feriado_vira_folga` ficou em **a**. O juiz de F2 usa a função como predicado explícito. `app/escala/models.py:1384`, `app/core/juizes.py:171`, `app/core/juizes.py:321`, `app/ponto/precedencia.py:369`
-
-A leitura estática mostrou dois recortes para as pausas. O teto recebe a duração do primeiro par e o previsto líquido pode descontar todos os pares. Ocorrência, frequência e efeito financeiro em produção ficam [nao verificado]. `app/escala/utils.py:2359`, `app/escala/utils.py:2446`, `app/ponto/calculador/regras.py:869`, `app/folha/porta_export.py:600`
-
-## 06/12 21:38 · sessao feecc101ca41 · - · - · origem=Ronald (tmux)
-
-Reproduzi as perdas em B1 e B5 sem banco, usando as funções da cópia. A grade c10 repetiu o estado da saída na pausa e na ponta. Com a ponta apagada, ambas ficaram apagadas. Com a ponta às 07:14, ambas receberam 07:14. A testemunha precisa conferir as duas luzes, incluindo a pausa às 07:00. [app/escala/utils.py:810, app/ponto/services/cartorio.py:672]
-
-Na sonda de dinheiro, a c10 deu **359 min**, reteve o furo só de pausa e reteve a ponta aberta. Remover em memória a rejeição geral por tipo nominal devolveu **419 min**, liberou a pausa e manteve `espelho_furo` para a ponta aberta. A conferência estrita continua cabendo à prova de sem par. [app/ponto/juiz_batida.py:287, app/ponto/services/lastro.py:162, app/ponto/motor_calculo_v2.py:664, app/folha/export.py:1272]
-
-O cartório ainda tem um consumidor que agrega a luz da pausa à da ponta por tipo e hora ao calcular `tem_saida`. A existência de atas com essa colisão em produção fica [nao verificado]. [app/ponto/services/cartorio.py:877, app/ponto/services/cartorio.py:2151]
-
-## 06/12 21:37 · sessao a7dcb00840fd · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: cobrir `!` em pipelines e `source` na leitura do RAW, depois repetir a matriz | onde: bin/tests/test_alarme_vigia_a_sessao.sh:189
-
-A c3 cura **os dois bloqueios exatos da c2** no hash `432c41ab20fa3e37de9f17274cde364cfb8a703d`. Repeti os casos na cópia e reverti cada regra isoladamente em memória. Dois outros mutantes ainda dão verde indevido. [fixture_alarme_crons.py:28](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/fixture_alarme_crons.py:28) [test_alarme_vigia_a_sessao.sh:181](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:181)
-
-| Bloqueio da c2 | Testemunha na c3 | Mutante que morde |
-|---|---|---|
-| `exit 0;` antes do alarme | `saida_antes` passou de `rc=0` na c2 para `rc=1`, **alarme ausente**. | Removi o corte da rota que executou `exit`. `saida_antes` voltou a `rc=0` e `antiga_env` continuou em `rc=1`. [Fixture:28](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/fixture_alarme_crons.py:28) [Selo:200](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:200) | [nao verificado]
-| Script velho via `env bash -e` | `antiga_env` passou de `rc=0` na c2 para `rc=1`, **chamada antiga**. | Removi o laço que abre o comando encapsulado por `env`. `antiga_env` voltou a `rc=0` e `saida_antes` continuou em `rc=1`. [Fixture:29](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/fixture_alarme_crons.py:29) [Selo:165](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:165) | [nao verificado]
-
-**Vermelhos preservados.** Declaração removida, comentário Python, horário `#*/20` e `false &&` deram `rc=1` por alarme ausente. `bash -n` e `bash -o noexec` antes do alarme deram o mesmo diagnóstico. O script velho via `bash` ou `bash -e` deu `rc=1` por chamada antiga. [Fixture:21](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/fixture_alarme_crons.py:21) [Selo:61](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:61) [Selo:214](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:214) [Selo:235](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:235)
-
-**Contraexemplos confirmados em memória**
-
-1. `! true && …/bin/alarme_sessao_ociosa.py --push` como única entrada da sessão deu **`rc=0` indevido**. No `bash -c`, o teste com marcador inofensivo deu `rc=1` e saída vazia. O leitor trata `!` como nome de comando de resultado desconhecido, então aceita a rota à direita de `&&`. [cron_run.sh:11](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/cron_run.sh:11) [Selo:144](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:144) [Selo:189](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:189) [nao verificado]
-2. Manter a sessão e acrescentar `source …/bin/alarme_sem_fatia.sh` deu **`rc=0` indevido**. No `bash -c`, `source` executou o marcador inofensivo fornecido por `/dev/stdin`. O leitor registra `source` e perde o caminho do script que ele carrega. [cron_run.sh:11](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/cron_run.sh:11) [Selo:163](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:163) [Selo:237](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:237)
-
-**Verde sem crontab real.** Com ambiente limpo, `TMPDIR=/dev/null` e uma função `crontab` que retorna `125`, a base `c7f51db7a` deu `rc=1` e a c3 sem mutação deu `rc=0`. A c3 lê `app/config/crons.py` da cópia e chama seu `render()` sobre o recorte RAW dos dois alarmes. O `render()` integral da cópia deu `CronNaoCabe` para `sombra.sh`, com início calculado em `03:56` e piso `04:05`. Execução da bateria dentro do `bwrap`, crontab instalado e produção [nao verificado]. `bin/tests/test_alarme_vigia_a_sessao.sh:31` em `c7f51db7a`. [Selo:223](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:223) [crons.py:271](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/app/config/crons.py:271) [suite_impacto_host.sh:47](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/suite_impacto_host.sh:47)
-
-**Quem mais lê.** A suíte de impacto e a régua executam o selo pelo glob `test_*.sh`. O atalho de carimbo da régua pode sair antes do glob. O pre-push chama outros selos explicitamente e consulta o carimbo para decidir se roda o arsenal. A busca literal nos selos versionados encontrou os nomes dos dois arquivos da obra apenas no próprio selo e na docstring da fixture, que fica fora do glob. [suite_impacto_host.sh:7](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/suite_impacto_host.sh:7) [regua.sh:84](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/regua.sh:84) [regua.sh:138](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/regua.sh:138) [pre-push.sh:14](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/pre-push.sh:14) [pre-push.sh:65](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/pre-push.sh:65) [Fixture:1](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/fixture_alarme_crons.py:1) [nao verificado]
-
-**Pétrea.** Apliquei o juiz do wrapper aos caminhos e aos textos da base e da cópia. O selo e a fixture ficam fora da lista fechada. O diff da c3 e a simulação de merge da obra contêm só esses dois arquivos, fora de `crons.py`, `.claude/` e `.git*`. As 12 exclusões de `RELATO.md` no diff direto vêm dos commits do lado de `c7f51db7a`. Outros selos nomeiam `RELATO.md`, como `test_acorda.sh`. `app/docs/RELATO.md:724` em `c7f51db7a`. [codex_pergunta.sh:283](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/codex_pergunta.sh:283) [codex_pergunta.sh:297](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/codex_pergunta.sh:297) [codex_pergunta.sh:347](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/codex_pergunta.sh:347) [test_acorda.sh:279](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_acorda.sh:279)
-
-_11106 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11110 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -776,6 +776,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 22:18 colhido PIRAMIDE-DOS-JUIZES P0/leitura_c13/r.rc (22:14 rc=0): achado -- chamados/ 750 fechados (216 a/356 b/178 c); acumulado 1.060/683/1.785/816 sem classe = 4.344; divergencia ponto/ resolvida pelo nominal c5 (767, acumulado intacto) -> leitura_c14 nos 816 (api 148, colaboradores 228, relatorios 113, holerite 100, ferias 93, pautas 55, outros 79)
 - 22:18 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN red_c5/r.rc (22:14 rc=0): matriz bate o esperado (sem_mutacao rc 0; 15 mutantes rc 1; cabecalho_extra e espaco_extra rc 0); selo e fixture nao nomeiam os 12 da JUIZ-FECHADA -> verificador Codex verif_c5 (pergunta a duracao sintetica de 60 s)
 - 22:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_c5/r.rc (22:22 rc=0): bloqueia 3 -- (1) duracao sintetica de 60 s mascara recusa real do render (sombra.sh 5.188 s, inicio 03:56 < piso 04:05; crons.py:271); (2) verdes indevidos por glob no nome e por # + tab vertical; (3) falso vermelho em >>caminho -> construtor_c6 (selo pergunta pelo caminho do install com CRON-15 e duracoes reais; tokens, nao grafia)
+- 22:29 colhido VERMELHO-DE-BASE-0612-2210 inteira_main/r.rc (22:25 rc=1): main Ran 19735, FAILED failures=1, unica falha ponto Fatia2RegistroTest test_MORDE linha 257 ('url_autorizar_marcados' not found) = IDENTICA a da inteira_pouso da JULGA -> item 1 do aval vale para a JULGA
+- 22:29 POUSO JULGA-B3-INCREMENTAL lancado: logs/JULGA-B3-INCREMENTAL/pouso_c1 (commit wt 01e9f9d79, arvore 0230efc8e, digest bcd0efa9 = laudo_o1; merge --no-ff + deploy --sem-migrate; VERMELHO-DE-BASE item 1 citado no corpo)
+- 22:31 colhido JULGA-B3-INCREMENTAL pouso_c1/r.rc (22:29 rc=0): POUSADA, merge 6f2df8585, deploy --sem-migrate ok (BUG 128 verde, 3 cascas, 3 rotas); B3 mao dupla; VERMELHO-DE-BASE item 1 usado (Fatia2, prova no main inteira_main 22:25)
+- 22:31 colhido ORACULO-E6-43-DEFEITOS red_c5/r.rc (22:26 rc=1): suite ponto core escala na copia dce038197 FAILED failures=46 errors=36 (Ran 9471) contra 1 no main -> DESPACHO ORACULO red_c5: leitura das 82 por causa raiz -> Codex (leitura_red_c5)
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -5724,6 +5728,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**06/12 22:30:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c2d93bb68a (226 car., na trilha privada)
+
+**06/12 22:25:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ca84e798ce (523 car., na trilha privada)
 
 **06/12 21:34:37 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:53a1844d55 (2614 car., na trilha privada)
 
