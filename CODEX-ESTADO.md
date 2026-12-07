@@ -1,7 +1,477 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 10:53** · publicado em **07/12/2026 10:54** (UTC-3)
+> Ultima resposta processada: **07/12/2026 11:03** · publicado em **07/12/2026 11:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 07/12 11:03 · sessao 01406ba22abb · PAR-PELO-TURNO · construtor · origem=Code
+
+Recompus a obra na cópia e registrei os conflitos, as causas dos 10 resultados e os mutantes em [r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:1).
+
+No ensaio geométrico do col297, as duas batidas da madrugada ficaram no turno de **21/09**, fora da competência encerrada em 20/09. No caso do card, o par **12:50 → 21:20** já estava fechado antes de O68b. [Caso do PDF](/home/ronald/wt-codex-par-pelo-turno-104635/app/relatorios/tests/test_pdf_sem_regra_propria.py:127) · [Caso do card](/home/ronald/wt-codex-par-pelo-turno-104635/app/api/tests/test_espelho_app_fonte_e_geometria.py:292)
+
+As verificações locais sem banco passaram. A suíte Django completa, os RED com banco e a certificação por Code e opus seguem **[nao verificado]**. [Registro das verificações](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:37) [nao verificado]
+
+## 07/12 11:02 · sessao db3cd3937a4a · ACORDA-FATIA2-0612 · construtor · origem=Code
+
+**Cura c8 implementada na cópia.** `PROXIMO.md` e lançadores voltaram a contar como escrita posterior nas duas listas de rc, com a folga de 5 s. A trava nomeada continua valendo com mtime recuado. [Juiz](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/rc_sem_colher.py:250) [Selo](/home/ronald/wt-codex-acorda-fatia2-0612-145521/bin/tests/test_colher_rc.sh:535)
+
+Os quatro selos deram **rc 0**: `test_colher_rc.sh`, `test_rc_sem_colher.sh`, `test_acorda.sh` e `test_disjuntor.sh`. O último foi confirmado em espelho isolado com `python3 -B`. A primeira execução no espelho gerou bytecode na cópia. Removi o arquivo e a varredura após a reexecução encontrou zero `.pyc`. O `r.md` registra **vermelho** pela regra de descarte do brief. [Placar e incidente](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/r.md:44)
+
+Sete casos falharam na base c7 pelo motivo esperado. Os mutantes excluíram `PROXIMO.md` do mtime comum, retiraram o marco terminal das listas de rc, combinaram esses dois cortes, excluíram lançadores `.sh` ou desligaram a trava nomeada. Todos falharam pelas asserções registradas. A certificação cabe ao Code e ao opus. [RED e mutantes](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/r.md:24)
+
+No armado posterior vencido, a espera ainda acorda por `OBRA PARADA`. O `vercodex` instalado ficou [nao verificado]. O commit ficou pendente pela proibição explícita do brief, com o corpo `LEI-AKITA` preparado. [Leitores](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/r.md:38) [Corpo do commit](/home/ronald/wt-codex-acorda-fatia2-0612-145521/app/r.md:55) [nao verificado]
+
+## 07/12 11:02 · sessao cdf1c141d97f · ORACULO-E6-43-DEFEITOS · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: rodar a sonda corrigida em leitura na comp 2026-11 | onde: agregado_c4.txt:4
+
+A c4 registrou **1.300 ocorrências**, 855 na empresa 2, 401 na 3 e 44 na 4. O agregado registra zero erros globais e zero empresas com falha na carga inicial do universo. A c4 soma ocorrências, inclusive duas no mesmo dia quando A e B falham. A distribuição por exceção, linha e causa em produção continua **[nao verificado]**. `agregado_c4.txt:1–4`, `sonda_c4.py:51–62`, `sonda_c4.py:386–406`, `sonda_c4.py:448–467`.
+
+### Caminhos da c4
+
+| Caminho | O que o código permite afirmar |
+|---|---|
+| Instrumentação | `registrar` conserva só a empresa no agregado. A saída opcional inclui identificador individual e procura a origem apenas nos quadros da sonda. As chamadas com `Insumo(...)` construído diretamente chegam sem traceback. Ao terminar, `emitir` imprime o total e retorna normalmente mesmo com erros. `sonda_c4.py:37–62`, `sonda_c4.py:368`, `sonda_c4.py:528`, `sonda_c4.py:448–467`, `sonda_c4.py:571–574`. |
+| Inicialização e insumos | `Insumo` pode sair da guarda da geometria, do import vedado ou da validação do TSV. A leitura também pode propagar `OSError`, `UnicodeDecodeError` ou `csv.Error`. O exemplo sintético tem zero linhas `0025`. A cópia contém os dois imports locais e os três usos do limiar esperados pela c4. `sonda_c4.py:66–108`, `sonda_c4.py:548–574`, `formato_sintetico.tsv:2–4`, `app/ponto/turnos.py:1447–1450`, `app/ponto/turnos.py:1708–1712`. |
+| Carga e leitura | As capturas de universo, pareamento, marcos, régua, gravado e colaborador aceitam qualquer `Exception`. Exemplos concretos são `Empresa.DoesNotExist` na busca da empresa, `KeyError` se um ID carregado no universo faltar em `in_bulk`, e `ValueError` no parse de hora incompatível com o DNA. A guarda de `TypeError` de `regua_para` exige `date`, tipo que a c4 já passa. A guarda de chaves de `turnos_do_colab` também existe, mas a c4 chama o leitor sem esse argumento. `sonda_c4.py:339–381`, `sonda_c4.py:415–420`, `sonda_c4.py:484–493`, `sonda_c4.py:535–540`, `app/escala/utils.py:19–24`, `app/escala/utils.py:103–107`, `app/core/regua_cct.py:317–320`, `app/ponto/turnos.py:1862–1877`. |
+| Cadastro, batida e referência | A c4 registra como erro fase indeterminada, marcos ausentes, pausa incompleta, inválida ou sobreposta, duração sem modelo ou maior que o trecho, turno sem par ou invertido, pausa sem correspondência ou ambígua, regime/CCT/ciclo sem resolução e casamento ambíguo por nome. Dia sem célula e colaborador sem vínculo no recorte precisam de contadores próprios. Dia sem lavratura também é ausência de referência. `sonda_c4.py:138–193`, `sonda_c4.py:197–235`, `sonda_c4.py:262`, `sonda_c4.py:285–291`, `sonda_c4.py:368`, `sonda_c4.py:528`, `app/docs/LEIS.md:122`, `app/escala/alimentacao.py:240–259`, `app/ponto/services/dia_pago.py:947–959`. |
+| Defeitos de cálculo ou cobertura | O casamento guloso pode recusar dois pares que, avaliados juntos, têm uma atribuição única. O leitor genérico de duração pode retornar a extensão dos campos horários do modelo mesmo quando o modo efetivo é duração. A c4 usa a falta de pausa de **B** para colocar um **A** exato na faixa. Também soma B só onde havia célula, podendo comparar uma previsão parcial com um gabarito mensal. `sonda_c4.py:185–193`, `sonda_c4.py:217–238`, `sonda_c4.py:408–423`, `sonda_c4.py:435–436`, `app/ponto/juiz_batida.py:129–152`, `app/escala/models.py:326–345`, `app/escala/models.py:1080–1107`. |
+
+A sonda abaixo usa o vínculo vigente para a previsão quando falta célula, registra essa ausência e só compara B se todos os dias considerados tiverem resultado. A população inclui também quem tem apenas `DiaPago` e quem aparece na margem de batidas com turno atribuído à competência. `dias_dif_b=NA` fica explícito porque o TSV fornece uma referência por colaborador e rubrica, sem data. A guarda da c4 para CCT de 60 minutos sem parâmetro para o ciclo vira uma pendência de cobertura. `app/escala/alimentacao.py:240–259`, `app/escala/models.py:1080–1107`, `app/ponto/turnos.py:1846–1877`, `app/ponto/turnos.py:3207–3213`, `formato_sintetico.tsv:1`, `sonda_c4.py:289–291`, `app/core/models.py:45–48`.
+
+Em memória, conferi a compilação da geometria transformada e 13 casos sintéticos dos trechos de pausa e janela. A execução integrada, os novos totais e a identidade Git da cópia disponibilizada estão **[nao verificado]**. `app/ponto/turnos.py:1447–1450`, `app/ponto/turnos.py:1708–1712`, `app/docs/LEIS.md:80`, `app/docs/LEIS.md:117`.
+
+```python
+import ast
+import builtins
+import csv
+import inspect
+import io
+import logging
+import re
+import unicodedata
+from collections import Counter, defaultdict
+from contextlib import redirect_stderr, redirect_stdout
+from datetime import date, datetime, time, timedelta
+from decimal import Decimal
+from hashlib import sha256
+from pathlib import Path
+from unittest.mock import patch
+
+
+ANO, MES = 2026, 11
+INI, FIM = date(2026, 10, 21), date(2026, 11, 20)
+DIAS = tuple(INI + timedelta(days=i) for i in range((FIM - INI).days + 1))
+EMPRESAS_TSV = {"ja": 2, "jsp": 3, "g3": 4}
+EMPRESAS = tuple(EMPRESAS_TSV.values())
+GAB = "logs/INVENTARIO-PELA-REGRA/gabarito_c1/gabarito_hash.tsv"
+COLUNAS = ("empresa", "cod_colab", "nome_sha256", "cod_rubrica", "referencia")
+ZERO = Decimal(0)
+PREC_DIA = Decimal("0.000001")
+MIN_DIA = 1440
+MOTOR_MODULO = "ponto.motor_calculo_v2"
+ERROS = Counter()
+IMPORT_ORIGINAL = builtins.__import__
+
+CAMPOS = (
+    "colabs", "dif_a", "dias_dif_a", "dif_b", "dias_dif_b",
+    "dias_comparados_a", "colabs_comparados_b", "colabs_b_sem_calculo",
+    "sem_horario_cadastrado", "dias_sem_horario_a", "dias_sem_horario_b",
+    "dif_a_sem_horario_fora", "dif_a_sem_horario_faixa",
+    "dif_b_sem_horario_fora", "dif_b_sem_horario_faixa",
+    "dias_sem_celula", "dias_sem_vinculo", "colabs_sem_escala",
+    "dias_fase_indeterminada", "dias_sem_marcos_previstos",
+    "dias_dna_invalido", "dias_modo_pausa_ausente", "dias_pausa_sem_modelo",
+    "dias_pausa_incompleta", "dias_pausa_fora_jornada", "dias_pausa_sobreposta",
+    "dias_pausa_ambigua", "dias_pausa_fora_envelope", "dias_duracao_excede_trecho",
+    "dias_batida_sem_par", "dias_bordas_invertidas",
+    "dias_sem_regime", "dias_cct_sem_aplicacao", "dias_cct_ambigua",
+    "dias_sem_ciclo", "dias_hora_cct_sem_parametro", "dias_sem_lavratura",
+    "sem_gabarito", "gabarito_ambiguo", "nome_sem_chave_gabarito",
+    "colabs_nao_carregados", "janela_divergente", "rubrica_incompativel", "erros",
+)
+
+
+class Insumo(ValueError):
+    pass
+
+
+class Pendencia(ValueError):
+    pass
+
+
+class DependenciaProibida(ImportError):
+    pass
+
+
+class Silencio(io.TextIOBase):
+    def write(self, mensagem):
+        return len(mensagem)
+
+
+def registrar(empresa, exc):
+    quadro = exc.__traceback__
+    while quadro.tb_next is not None:
+        quadro = quadro.tb_next
+
+    frame = quadro.tb_frame
+    origem = frame.f_code.co_filename
+    if frame.f_globals is globals():
+        arquivo = "sonda.py"
+    elif "/app/" in origem:
+        arquivo = "app/" + origem.rsplit("/app/", 1)[1]
+    elif "/site-packages/" in origem:
+        arquivo = origem.rsplit("/site-packages/", 1)[1]
+    else:
+        arquivo = Path(origem).name.strip("<>")
+    ERROS[(empresa, type(exc).__name__, arquivo, quadro.tb_lineno)] += 1
+
+
+def tentar(empresa, operacao, *args, pendencias=None):
+    try:
+        return operacao(*args)
+    except Pendencia as exc:
+        if pendencias is None:
+            registrar(empresa, exc)
+        else:
+            pendencias.add(exc.args[0])
+    except Exception as exc:
+        registrar(empresa, exc)
+    return None
+
+
+def importar_sem_motor(nome, globais=None, locais=None, fromlist=(), level=0):
+    if (nome in (MOTOR_MODULO, "motor_calculo_v2")
+            or nome.startswith(MOTOR_MODULO + ".")
+            or "motor_calculo_v2" in (fromlist or ())):
+        raise DependenciaProibida()
+    return IMPORT_ORIGINAL(nome, globais, locais, fromlist, level)
+
+
+class GeometriaSemMotor(ast.NodeTransformer):
+    def __init__(self):
+        self.imports = self.limiares = 0
+
+    def visit_ImportFrom(self, no):
+        if no.module == MOTOR_MODULO and no.level == 0:
+            if [(a.name, a.asname) for a in no.names] != [("MotorBase", "_MB")]:
+                raise Insumo("importacao da geometria mudou")
+            self.imports += 1
+            return ast.copy_location(ast.Pass(), no)
+        return no
+
+    def visit_Attribute(self, no):
+        if (isinstance(no.value, ast.Name) and no.value.id == "_MB"
+                and no.attr == "CADASTRO_NAO_DESCREVE_MIN"):
+            self.limiares += 1
+            # L-084, app/docs/LEIS.md:116
+            return ast.copy_location(ast.Constant(180), no)
+        return self.generic_visit(no)
+
+
+def geometria():
+    fonte = inspect.getsource(turnos)
+    arvore = ast.parse(fonte, turnos.__file__)
+    transformador = GeometriaSemMotor()
+    arvore = transformador.visit(arvore)
+    if (transformador.imports, transformador.limiares) != (2, 3):
+        raise Insumo("revisar geometria da copia")
+    escopo = {
+        "__name__": turnos.__name__,
+        "__package__": turnos.__package__,
+        "__file__": turnos.__file__,
+    }
+    exec(compile(arvore, turnos.__file__, "exec"), escopo)
+    return escopo["turnos_do_colab"]
+
+
+def ler_gabarito():
+    texto = globals().get("GAB_TSV")
+    entrada = (open(GAB, "r", encoding="utf-8-sig", newline="")
+               if texto is None else io.StringIO(texto.removeprefix("\ufeff"), newline=""))
+    valores = defaultdict(list)
+    with entrada as arquivo:
+        leitor = csv.DictReader(arquivo, delimiter="\t", strict=True)
+        if tuple(leitor.fieldnames or ()) != COLUNAS:
+            raise Insumo("cabecalho TSV inesperado")
+        for linha in leitor:
+            if None in linha or any(v is None for v in linha.values()):
+                raise Insumo("numero de campos TSV invalido")
+            if linha["cod_rubrica"].strip().lstrip("0") != "25":
+                continue
+            empresa = EMPRESAS_TSV.get(linha["empresa"].strip())
+            if empresa is None:
+                raise Insumo("empresa TSV sem mapa")
+            nome_hash = linha["nome_sha256"].strip().lower()
+            ref = linha["referencia"].strip()
+            if not re.fullmatch(r"[0-9a-f]{64}", nome_hash):
+                raise Insumo("hash TSV invalido")
+            if not re.fullmatch(r"[0-9]+(?:,[0-9]{1,2})?", ref):
+                raise Insumo("referencia TSV invalida")
+            valores[empresa, nome_hash].append(Decimal(ref.replace(",", ".")))
+    if not valores:
+        raise Insumo("TSV sem rubrica 0025")
+    return valores
+
+
+def chave_gabarito(nome):
+    normalizado = unicodedata.normalize("NFKD", nome or "")
+    normalizado = "".join(c for c in normalizado if not unicodedata.combining(c))
+    normalizado = " ".join(normalizado.upper().split())
+    if not normalizado:
+        raise Pendencia("nome_sem_chave_gabarito")
+    return sha256(normalizado.encode("utf-8")).hexdigest()
+
+
+def ids_de(consulta):
+    return set(consulta.order_by().values_list("colaborador_id", flat=True).distinct())
+
+
+def universo(empresa):
+    filtro = {"colaborador__empresa": empresa}
+    batidas = turnos.batidas_apuraveis(None).filter(**filtro)
+    periodo = (INI, FIM)
+    base = ids_de(batidas.filter(timestamp__date__range=periodo))
+    base.update(ids_de(CelulaDia.objects.filter(data__range=periodo, **filtro)))
+    base.update(ids_de(FechamentoMensal.objects.filter(ano=ANO, mes=MES, **filtro)))
+    base.update(ids_de(DiaPago.objects.filter(
+        ano=ANO, mes=MES, versao="motor", tipo=DiaPago.TIPO_DIA,
+        data__range=periodo, **filtro,
+    )))
+    margem = ids_de(batidas.filter(timestamp__date__range=turnos.janela_com_pad(INI, FIM)))
+    return base, margem - base
+
+
+def minuto(instante):
+    if timezone.is_aware(instante):
+        instante = timezone.localtime(instante)
+    return instante.date().toordinal() * MIN_DIA + instante.hour * 60 + instante.minute
+
+
+def marca(dia, hora):
+    return minuto(datetime.combine(dia, hora))
+
+
+def hora_dna(valor):
+    try:
+        h, m = valor.split(":")
+        return time(int(h), int(m))
+    except (AttributeError, ValueError, TypeError) as exc:
+        raise Pendencia("dias_dna_invalido") from exc
+
+
+def dna_do_dia(celula):
+    if celula is None or celula.dna is None:
+        return {}
+    if not isinstance(celula.dna, dict):
+        raise Pendencia("dias_dna_invalido")
+    return celula.dna
+
+
+def cadastro_do_dia(dia, celula, tipo, dna):
+    if celula is not None:
+        marcos = dna.get("marcos")
+        if marcos is not None and not isinstance(marcos, dict):
+            raise Pendencia("dias_dna_invalido")
+        horas = {
+            chave: hora_dna(hora)
+            for _, chave, hora in CelulaDia.marcos_presentes(marcos)
+        }
+        hi, hf = horas.get("hi"), horas.get("hf")
+        pausas = [(horas.get(a), horas.get(z)) for a, z in CelulaDia.PARES_PAUSA_DNA]
+        livre = dna.get("intervalo_livre")
+    elif tipo is not None:
+        hi, hf, pi, pf = tipo.marcos_do_dia(dia)
+        livre = tipo.intervalo_modo == tipo.INTERVALO_DURACAO
+        pausas = [(pi, pf)]
+        if not livre and not tipo._override_do_dia(dia):
+            pausas = [(getattr(tipo, a), getattr(tipo, z))
+                      for a, z in tipo.PARES_PAUSA_CADASTRO]
+    else:
+        return None, [], 0
+
+    bordas = None
+    if hi is not None and hf is not None:
+        a, z = marca(dia, hi), marca(dia, hf)
+        bordas = (a, z + MIN_DIA if z <= a else z)
+
+    fixas = []
+    for inicio, fim in pausas:
+        if inicio is None and fim is None:
+            continue
+        if inicio is None or fim is None or bordas is None:
+            raise Pendencia("dias_pausa_incompleta")
+        a, z = marca(dia, inicio), marca(dia, fim)
+        if a < bordas[0]:
+            a += MIN_DIA
+        while z < a:
+            z += MIN_DIA
+        if not bordas[0] <= a < z <= bordas[1]:
+            raise Pendencia("dias_pausa_fora_jornada")
+        if fixas and a < fixas[-1][1]:
+            raise Pendencia("dias_pausa_sobreposta")
+        fixas.append((a, z))
+
+    if fixas:
+        return bordas, fixas, 0
+    if livre is None:
+        raise Pendencia("dias_modo_pausa_ausente")
+    if not isinstance(livre, bool):
+        raise Pendencia("dias_dna_invalido")
+    if livre and tipo is None:
+        raise Pendencia("dias_pausa_sem_modelo")
+    duracao = int(tipo.intervalo_duracao_min or 0) if livre else 0
+    return bordas, fixas, duracao
+
+
+def turnos_por_dia(calcular, colab):
+    por_dia = defaultdict(list)
+    for turno in calcular(colab, INI, FIM):
+        por_dia[turno.data_turno].append(turno)
+    return por_dia
+
+
+def batidas_do_dia(do_dia):
+    posicional = turnos._borda_posicional(do_dia)
+    if posicional is not None:
+        primeiro, ultimo, (a, z) = posicional
+        return ([(minuto(primeiro.entrada.timestamp), minuto(ultimo.timestamp))],
+                [(minuto(a.timestamp), minuto(z.timestamp))])
+
+    trechos, pausas = [], []
+    for turno in do_dia:
+        if turno.entrada is None or turno.saida is None or turno.aberto:
+            raise Pendencia("dias_batida_sem_par")
+        a, z = minuto(turno.entrada.timestamp), minuto(turno.saida.timestamp)
+        if z < a:
+            raise Pendencia("dias_bordas_invertidas")
+        trechos.append((a, z))
+        pausas.extend((minuto(i), minuto(f)) for i, f in turnos.intervalos_do_turno(turno))
+    return trechos, sorted(set(pausas))
+
+
+def minutos_em(intervalos):
+    return {m for a, z in intervalos for m in range(a, z)}
+
+
+def pausas_pelas_batidas(reais, fixas, duracao):
+    if not fixas:
+        return reais, max(0, duracao - len(minutos_em(reais)))
+
+    # Maximiza os casamentos em ordem, sem reaproveitar uma pausa real.
+    # Se escolhas diferentes deixam as mesmas janelas ausentes, o desconto é o mesmo.
+    estados = {(0, ())}
+    for a, z in fixas:
+        proximas = set()
+        for inicio, ausentes in estados:
+            proximas.add((inicio, ausentes + ((a, z),)))
+            for j in range(inicio, len(reais)):
+                r, s = reais[j]
+                if abs(r - a) <= 90 and abs(s - z) <= 90:
+                    proximas.add((j + 1, ausentes))
+        estados = proximas
+
+    menor_falta = min(len(ausentes) for _, ausentes in estados)
+    faltantes = {ausentes for _, ausentes in estados if len(ausentes) == menor_falta}
+    if len(faltantes) != 1:
+        raise Pendencia("dias_pausa_ambigua")
+    ausentes, = faltantes
+    if ausentes and len(reais) > len(fixas) - menor_falta:
+        raise Pendencia("dias_pausa_fora_envelope")
+    return [*reais, *ausentes], 0
+
+
+def minutos_noturnos(dia, trechos, pausas, falta, prorrogacao):
+    base = dia.toordinal() * MIN_DIA
+    virada = base + MIN_DIA
+    cinco = virada + 300
+    janela = range(base + 1320, cinco)
+    descanso = minutos_em(pausas)
+    trabalho, noite, extensoes = set(), set(), []
+    for a, z in trechos:
+        trecho = set(range(a, z)) - descanso
+        trabalho.update(trecho)
+        noite.update(trecho.intersection(janela))
+        if prorrogacao and a < cinco < z:
+            gatilho = trecho.intersection(range(virada, cinco))
+            cauda = trecho.intersection(range(cinco, z))
+            if gatilho and cauda:
+                extensoes.append((gatilho, cauda))
+
+    completa = noite.union(*(cauda for _, cauda in extensoes))
+    if not falta:
+        return len(completa)
+    if falta > len(trabalho):
+        raise Pendencia("dias_duracao_excede_trecho")
+    minimo = max(0, len(completa) - falta)
+    maximo = min(len(completa), len(trabalho) - falta)
+    for removidos, _ in extensoes:
+        if len(removidos) <= falta:
+            restante = noite.union(*(cauda for gatilho, cauda in extensoes
+                                      if not gatilho <= removidos))
+            minimo = min(minimo, max(0, len(restante) - falta))
+    return minimo, maximo
+
+
+def minutos_legais(dia, trechos, pausas, falta, regua, ciclo, regime):
+    relogio = minutos_noturnos(
+        dia, trechos, pausas, falta, regua["prorrogacao_noturna_pos5h"],
+    )
+    faixa = isinstance(relogio, tuple)
+    valores = relogio if faixa else (relogio,)
+    if max(valores) == 0:
+        return (ZERO, ZERO) if faixa else ZERO
+
+    fonte = regua["fonte"]
+    if regime != "clt" and regua["regua_excedente"] != "legais":
+        if regime != "cct":
+            raise Pendencia("dias_sem_regime")
+        if fonte.startswith("legal (empresa cct, empate"):
+            raise Pendencia("dias_cct_ambigua")
+        raise Pendencia("dias_cct_sem_aplicacao")
+    if ciclo not in CICLOS:
+        raise Pendencia("dias_sem_ciclo")
+    if ciclo != "12x36" and any(sigla in fonte.upper() for sigla in
+                                ("SINEEPRES", "SINDEPRESTEM")):
+        raise Pendencia("dias_hora_cct_sem_parametro")
+
+    if ciclo == "12x36" and regua["hora_reduzida_afastada_12x36"]:
+        legais = tuple(Decimal(v) for v in valores)
+    else:
+        legais = tuple(Decimal(v) * 8 / 7 for v in valores)
+    return legais if faixa else legais[0]
+
+
+def limites(valor):
+    return valor if isinstance(valor, tuple) else (valor, valor)
+
+
+def referencia(minutos):
+    return Decimal(round(float(minutos / 60) * 100)) / 100
+
+
+def referencia_total(valores):
+    if not valores or any(v is None for v in valores):
+        return None
+    if any(isinstance(v, tuple) for v in valores):
+        pares = [limites(v) for v in valores]
+        return (referencia(sum((a for a, _ in pares), ZERO)),
+                referencia(sum((z for _, z in pares), ZERO)))
+    return referencia(sum(valores, ZERO))
+
+
+def comparar(calculado, gravado, precisao=None):
+    if calculado is None or gravado is None:
+        return None
+    a, z = limites(calculado)
+    a, z = a - gravado, z - gravado
+    if precisao is not None:
+        a, z = a.quantize(precisao), z.quantize(precisao)
+    if isinstance(calculado, tuple):
+        return "fora" if a > 0 or z < 0 else "faixa"
+    return "dif" if a != 0 e
+
+[truncado em 20000 de 29622 caracteres]
 
 ## 07/12 10:53 · sessao 2b9822d36251 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -2088,166 +2558,4 @@ RESUMO: bloqueia 1 | proximo: alinhar o teste do desfazer à porta real e repeti
 
 **Próxima volta.** Atualizar a expectativa e a descrição de I26-D1 para 366/294, mantendo a testemunha de O271, o atraso cru de 300 min e a L-093. A grade alinha a batida das 12h em `hii` por custo, e o juiz do turno lhe atribui a entrada do par. O aval autoriza deduzir a pausa cadastrada nesse caso. `app/ponto/tests/test_o280_bateria_da_lei.py:1007`, `app/ponto/tests/test_o280_bateria_da_lei.py:5840`, `app/escala/utils.py:403`, `app/escala/utils.py:437`, `logs/INTERVALO-PRE-ASSINALADO-CONTRATO/DOSSIE-2611/aval.txt:1`.
 
-## 07/12 10:02 · sessao 2895b6ad37df · - · - · origem=Ronald (tmux)
-
-**PDF da comp. 12 — CURA.** O teste já existe no main, com o mesmo corpo. O erro observado nasce da chamada adicionada pela cura: `_intervalo_pre_assinalado` lê `intervalo_indenizavel` de um `SimpleNamespace` sem esse campo na apuração da tela, antes de chamar o PDF. O main entra no cálculo anterior, sem essa leitura. Resultado integral do teste no main [nao verificado]. `app/ponto/tests/test_ramo2_heranca_vao.py:40`, `app/ponto/tests/test_ramo2_heranca_vao.py:680`, `app/ponto/tests/test_ramo2_heranca_vao.py:720`, cura `app/ponto/motor_calculo_v2.py:2112`, cura `app/ponto/motor_calculo_v2.py:3114`, main `app/ponto/motor_calculo_v2.py:3068`.
-
-**Próxima volta.** Completar a fixture local com o contrato do vínculo e a ausência de pausa cadastrada, preservando as asserções de dia herdado e igualdade tela/PDF. O aval V2 cobre a leitura pelo motor. `app/ponto/tests/test_ramo2_heranca_vao.py:684`, `app/ponto/tests/test_ramo2_heranca_vao.py:724`, `app/escala/models.py:108`, `app/escala/models.py:1080`, `app/escala/models.py:1177`, main `app/docs/BACKLOG.md:2851`.
-
-## 07/12 09:56 · sessao 2e46e06d5bfe · INVENTARIO-PELA-REGRA · leitura · origem=Code
-
-RESUMO: achado 2 | proximo: injetar DIV na VM para a rodada de leitura | onde: app/ponto/management/commands/e6_oraculo.py:182, bin/sonda_leitura.sh:191
-
-```python
-DIV_TXT = """__DIV__"""
-
-from collections import Counter, defaultdict
-from datetime import timedelta
-import re
-import sys
-
-RUBRICAS = (25, 150, 200, 243, 8069, 8792)
-TIPOS = {"dif", "so_dominio", "so_hasner"}
-DONOS = ("ESTRUTURA", "CADASTRO", "BATIDA")
-DONOS_PAR = (*DONOS, "INDEFINIDO")
-CAMPOS_DIA = (*DONOS, "sem_dono", "sem_divergencia")
-LIMITE_BYTES = 200_000
-UM_DIA = timedelta(days=1)
-
-
-def ler_pares():
-    pares = {}
-    for n, linha in enumerate(DIV_TXT.splitlines(), 1):
-        if linha.split(maxsplit=1)[:1] != ["DIV"]:
-            continue
-        campos = re.findall(r"(?<!\S)(rubrica|colab_id|tipo)=(\S+)", linha)
-        dados = dict(campos)
-        if (
-            len(campos) != 3
-            or dados.keys() != {"rubrica", "colab_id", "tipo"}
-            or not re.fullmatch(r"[0-9]{1,19}", dados["colab_id"])
-            or dados["rubrica"] not in {str(r) for r in RUBRICAS}
-            or dados["tipo"] not in TIPOS
-        ):
-            raise SystemExit(f"ERRO DIV invalida na linha {n}")
-        rubrica, cid = int(dados["rubrica"]), int(dados["colab_id"])
-        if not 1 <= cid <= 2**63 - 1:
-            raise SystemExit(f"ERRO colab_id fora da faixa na linha {n}")
-        if pares.setdefault((rubrica, cid), dados["tipo"]) != dados["tipo"]:
-            raise SystemExit(f"ERRO tipos conflitantes para o par na linha {n}")
-    if not pares:
-        raise SystemExit("ERRO nenhuma linha DIV valida. Injete __DIV__ na VM.")
-    return sorted(pares)
-
-
-def contar_dias(pares):
-    etapa = "importar_leitores"
-    cid_em_leitura = None
-    try:
-        from django.utils import timezone
-
-        from colaboradores.models import Colaborador
-        from escala.services.cadastro_realidade import _carga_do_cadastro
-        from folha.export import janela_competencia
-        from ponto.management.commands.e6_oraculo import InsumosDoDono
-        from ponto.services.cxr_na_lista import cxr_lavrado
-
-        etapa = "carregar_colabs_e_janelas"
-        agora = timezone.now()
-        hoje = timezone.localdate(agora)
-        ids = {cid for _, cid in pares}
-        colabs = Colaborador._base_manager.select_related("empresa").in_bulk(sorted(ids))
-        janelas = {cid: janela_competencia(c.empresa, 11, 2026) for cid, c in colabs.items()}
-        por_janela = defaultdict(set)
-        for cid, janela in janelas.items():
-            por_janela[janela].add(cid)
-
-        etapa = "carregar_cadastro_e_cxr"
-        _, cadastros = _carga_do_cadastro(por_janela, colabs)
-        cxr_do = cxr_lavrado()
-        ini_ref, fim_ref = janela_competencia(None, 11, 2026)
-        dias_comp = (fim_ref - ini_ref).days + 1
-        contagens = {cid: Counter(sem_dono=dias_comp) for cid in ids - colabs.keys()}
-
-        etapa = "julgar_dias"
-        for cid, (ini, fim) in janelas.items():
-            cid_em_leitura = cid
-            insumos = InsumosDoDono(
-                colabs[cid], ini, fim, hoje, agora=agora,
-                cadastro=cadastros[(cid, ini)], sem_motor=True, cxr=cxr_do(cid, ini),
-            )
-            contagem = Counter()
-            dia = ini
-            while dia <= fim:
-                dono = insumos.dono(dia)
-                if dono is None:
-                    contagem["sem_dono"] += 1
-                elif dono in DONOS:
-                    contagem[dono] += 1
-                else:
-                    raise ValueError("retorno inesperado do juiz")
-                dia += UM_DIA
-            contagens[cid] = contagem
-        return contagens
-    except Exception as erro:
-        identificador = "" if cid_em_leitura is None else f" colab_id={cid_em_leitura}"
-        raise SystemExit(f"ERRO etapa={etapa}{identificador} classe={type(erro).__name__}") from None
-
-
-def publicar(pares, contagens):
-    totais = {r: Counter() for r in RUBRICAS}
-    detalhes = []
-    for rubrica, cid in pares:
-        dias = contagens[cid]
-        dono = next((d for d in DONOS if dias[d]), "INDEFINIDO")
-        totais[rubrica][dono] += 1
-        contadores = "/".join(str(dias[d]) for d in CAMPOS_DIA)
-        detalhes.append(f"PAR rubrica={rubrica} colab_id={cid} dono={dono} dias={contadores}\n")
-
-    linhas = [
-        f"TABELA rubrica={r} " + " ".join(f"{d}={totais[r][d]}" for d in DONOS_PAR) + "\n"
-        for r in RUBRICAS
-    ]
-    linhas.append("FIM\n")
-    tamanho = sum(len(linha.encode("utf-8")) for linha in linhas)
-
-    def aviso(restantes):
-        return f"DETALHE CORTADO na sonda: {restantes} linhas\n"
-
-    if tamanho + sum(len(linha.encode("utf-8")) for linha in detalhes) <= LIMITE_BYTES:
-        linhas.extend(detalhes)
-    else:
-        reserva = len(aviso(len(detalhes)).encode("utf-8"))
-        for i, linha in enumerate(detalhes):
-            tamanho += len(linha.encode("utf-8"))
-            if tamanho + reserva > LIMITE_BYTES:
-                linhas.append(aviso(len(detalhes) - i))
-                break
-            linhas.append(linha)
-    sys.stdout.write("".join(linhas))
-
-
-pares = ler_pares()
-publicar(pares, contar_dias(pares))
-```
-
-- **Janela.** `janela_competencia(colab.empresa, 11, 2026)` é a mesma chamada usada pelo leitor da grade do fechamento. A janela inclusiva tem 31 dias para qualquer corte admitido. Se um ID do `DIV` estiver ausente no cadastro, a sonda mantém o par com 31 `sem_dono`, usando só a duração comum da competência, sem atribuir datas ou empresa ao ID. A presença desses IDs em PROD é [nao verificado]. `app/folha/export.py:47`, `app/folha/export.py:329`, `app/ponto/janelas.py:22`, `app/ponto/janelas.py:48`.
-- **Juiz e insumos.** A sonda usa o mesmo caminho da C5. `_carga_do_cadastro` carrega células e vínculos em lote e `InsumosDoDono.dono(dia)` chama `dono_da_divergencia` com as batidas apuráveis, os turnos, a fase lavrada e o cadastro do dia. `cxr_lavrado()` fornece o Cadastro x Realidade já publicado. Com `sem_motor=True`, um dia que depende de CxR sem cobertura retorna `None` e soma em `sem_dono`. A cobertura da comp 11 em PROD é [nao verificado]. `app/escala/services/cadastro_realidade.py:185`, `app/escala/services/cadastro_realidade.py:224`, `app/ponto/management/commands/e6_oraculo.py:128`, `app/ponto/management/commands/e6_oraculo.py:182`, `app/ponto/services/cxr_na_lista.py:152`.
-- **Precedência do par.** A sonda aplica `ESTRUTURA > CADASTRO > BATIDA > INDEFINIDO` do enunciado. Entre as três fontes pedidas, a L-099 define os donos e seus destinos, o placar soma os dias por dono, e o E6 tem uma ordem interna para decidir **um dia**. A precedência entre dias de um par mensal está ausente nesses trechos. `app/docs/LEIS.md:122`, `app/core/placar_estrutural.py:116`, `app/core/placar_estrutural.py:130`, `app/ponto/management/commands/e6_oraculo.py:98`, `app/ponto/management/commands/e6_oraculo.py:425`.
-- **Achado 1 — `sem_divergencia`.** O quinto contador fica em zero porque a chamada diária retorna um dos três donos ou `None`. O comando E6 verifica a divergência diária de minutos antes de chamar o juiz. Ao consultar a janela inteira, inclusive dias sem batida, a sonda agrega os rótulos que o juiz devolve. A existência de divergência em cada dia e a causa da divergência mensal de cada rubrica são [nao verificado]. `app/ponto/management/commands/e6_oraculo.py:53`, `app/ponto/management/commands/e6_oraculo.py:98`, `app/ponto/management/commands/e6_oraculo.py:182`, `app/ponto/management/commands/e6_oraculo.py:331`.
-- **Achado 2 — envelope.** O Python usa leitores e escreve em stdout. `bin/sonda_leitura.sh` executa o shell de `juliani` com a árvore e a sonda montadas em leitura. O próprio envelope reescreve a credencial, ajusta a role e os grants, cria a cópia temporária e registra a trilha. A exigência de zero escrita, se aplicada também ao envelope, é incompatível com essa versão. `bin/sonda_leitura.sh:121`, `bin/sonda_leitura.sh:140`, `bin/sonda_leitura.sh:153`, `bin/sonda_leitura.sh:191`, `bin/sonda_leitura.sh:216`, `bin/sonda_leitura.sh:235`, `bin/sonda_leitura.sh:245`.
-- **Tempo.** Com os 887 pares informados [nao verificado], são 27.497 contribuições dia-par. A sonda faz 31 consultas ao carregador do juiz por colaborador distinto encontrado e reutiliza a contagem para suas rubricas. Para 887 colaboradores distintos, uma média hipotética de 0,1–0,5 s por colaborador daria **1,5–7,4 minutos**, mais a carga inicial [nao verificado]. O custo depende do histórico apurável carregado para os turnos e das lavras de fase. Tempo e totais de PROD [nao verificado]. `app/ponto/janelas.py:22`, `app/ponto/management/commands/e6_oraculo.py:149`, `app/ponto/management/commands/e6_oraculo.py:174`, `app/ponto/turnos.py:3138`, `app/escala/services/fase_12x36.py:117`.
-
-## 07/12 09:56 · sessao 9bfe446c9425 · - · - · origem=Ronald (tmux)
-
-A precedência entre dias de um par é a do pedido: `ESTRUTURA > CADASTRO > BATIDA`. A L-099 reserva ESTRUTURA à fatia e o placar documenta o dono de um dia-colab. A precedência no juiz resolve sinais concorrentes dentro de um dia. [app/docs/LEIS.md:122] [app/core/placar_estrutural.py:130] [app/ponto/management/commands/e6_oraculo.py:98]
-
-O caminho sem motor usa `cxr_lavrado()` e `InsumosDoDono(..., sem_motor=True, cxr=...)`, com carga opcional em lote por `_carga_do_cadastro`, como na C5. `dono(data)` é o chamador do juiz e devolve `None` quando falta a lavra necessária para responder. [app/escala/services/cadastro_realidade.py:185] [app/escala/services/cadastro_realidade.py:232] [app/ponto/services/cxr_na_lista.py:165] [app/ponto/management/commands/e6_oraculo.py:182]
-
-O juiz presume uma divergência diária e só devolve os três donos. O `BATE` do comando depende de comparação anterior com o espelho. A sonda deve manter `sem_divergencia` em zero, com igualdade diária `[nao verificado]`. ESTRUTURA residual na janela tampouco identifica a causa de uma rubrica mensal. [app/ponto/management/commands/e6_oraculo.py:53] [app/ponto/management/commands/e6_oraculo.py:98] [app/ponto/management/commands/e6_oraculo.py:315] [app/ponto/management/commands/e6_oraculo.py:365]
-
-São 31 dias inclusivos por par e 27.497 avaliações lógicas para 887 pares distintos. O juiz pode ser consultado uma vez por colab/dia, pois não recebe rubrica. A duração é `[nao verificado]` e depende também do histórico carregado para resolver turnos e das lavras de fase. [app/folha/export.py:47] [app/ponto/janelas.py:22] [app/ponto/turnos.py:3138] [app/escala/services/fase_12x36.py:117]
-
-O envelope inicia o shell `juliani` com código montado em leitura e credencial `leitor`. A preparação do próprio envelope escreve metadados de credencial, cria cópia temporária e grava trilha. Nenhum comando do envelope foi executado. [bin/sonda_leitura.sh:126] [bin/sonda_leitura.sh:140] [bin/sonda_leitura.sh:216] [bin/sonda_leitura.sh:235] [bin/sonda_leitura.sh:245]
-
-_11164 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11167 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
