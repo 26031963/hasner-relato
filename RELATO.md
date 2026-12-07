@@ -1115,6 +1115,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 14:50 TOLERANCIA aceite: o RED 0->15 fecha em semanal_44 (motor_calculo_v2.py:3464 `extra <= TOLERANCIA_HE_MIN_DIA * dias_sem`: +15 num dia de semana de 5 = sob 50 -> hoje 0; por dia -> 15); confirmar no dossie_c2
 - 14:50 DECIDIDO PELA LEI CORTES.md:529 (RC1.4, CLT 58 par.1 teto de 10 NO DIA): semanal_44 julga cada dia pela tolerancia do cadastro antes de reconciliar a semana; o teto 10 x dias sai | contestavel; reversao antes: motor_calculo_v2.py:3464 de hoje; prova depois: RED semanal + DIFF comp 11 na sombra
 - 14:50 DECIDIDO PELA LEI CORTES.md:529 + integralidade (BACKLOG:797, calculador/periodo.py:388-395): variacoes do dia somam em absoluto (deficit + sobra); excedido o teto do dia ou o da marca, toda variacao conta pela natureza (atraso/antecipada; sobra -> HE se a Janela deixa) e a lampada de cada marca contribuinte acende | contestavel; reversao antes: regra 0/0 de hoje no partido +4/+4/+4/0; prova depois: RED partido + DIFF comp 11
+- 14:51 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 construtor_o2/entrega.rc (14:50 rc=0): commit wt 48ba5ac9e (bin/disjuntor.py + selo censo), 16 REDs, 23 mutantes AVAL (87 no selo), selos censo/disjuntor/codex_pergunta rc=0; 7 divergencias declaradas -> verif_c2 Codex; depois opus final completo (petrea)
+- 14:51 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO inteira_c7/r.rc (14:50 rc=1): FAILED failures=36 errors=4 (Ran 19781; 17 test_feriado_um_juiz, 5 test_bug_par_volta, resto espalhado em chamados/ponto/folha/escala/core) -> triagem_c7 Codex (causa por vermelho, classe, cura pela classe)
+- 14:55 colhido PAR-PELO-TURNO inteira_c11/r.rc (14:51 rc=1): FAILED 11 (1 base, ruff B008 alimentacao.py:636, 9 subtests classe 19) -> construtor_c12 Codex
+- 14:55 colhido ORACULO-E6-43-DEFEITOS inteira_c14/r.rc (14:53 rc=1): FAILED 3 (1 base, ruff B023, catraca CLASSIFICAR test_medida_turno_do_par) -> construtor_c15 Codex
+- 14:55 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_c15b/r.rc (14:53 rc=1): FAILED 2 (1 base, smoke pauta_lida remetente; passou isolado no smoke_c15) -> construtor_c17 Codex (causa de ordem/estado)
+- 14:56 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 verif_c2/r.rc (14:54 rc=0): bloqueia 3 (B3 ano/ancora, B2 ID colide, B4 cerca 4 crases e 99:99; placeholder inseguro) -> construtor_o3 opus (petrea) na wt-aval-conferido-no-censo
+- 14:56 colhido TOLERANCIA-SEM-LEITOR dossie_c2/r.rc (14:55 rc=0): achado = 0->15 semanal confirmado (fixture 5x528, sexta +15), matriz de 11 REDs sob B/C, 8 grupos de selos que congelam 10/20, perguntas de lei 0 -> DOSSIE fechado; construtor espera o comboio PAR+INTERVALO (arquivo comum motor_calculo_v2.py, aval: fila do motor depois do comboio)
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -6063,6 +6070,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**07/12 14:51:33 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:14d10edbca (657 car., na trilha privada)
 
 **07/12 14:20:10 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:1a1c5ea6ff (45 car., na trilha privada)
 
