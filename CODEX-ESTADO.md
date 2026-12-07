@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **06/12/2026 21:38** · publicado em **06/12/2026 21:40** (UTC-3)
+> Ultima resposta processada: **06/12/2026 21:43** · publicado em **06/12/2026 21:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 06/12 21:43 · sessao 8c709ece7b66 · PAR-PELO-TURNO · construtor · origem=Code
+
+A falha estava na **fixture da classe 19**. O `bulk_create` inseria as batidas sem acionar o Cartório. Sem a ata, o espelho recebia uma grade vazia e descartava o relato de 300 minutos antes de entregá-lo à Gestão. [Fixture:473](/home/ronald/wt-codex-par-pelo-turno-191435/app/ponto/tests/test_par_pelo_turno_matriz.py:473) · [Leitor da ata:460](/home/ronald/wt-codex-par-pelo-turno-191435/app/escala/services/leitor_celula.py:460) · [Janela de HE:372](/home/ronald/wt-codex-par-pelo-turno-191435/app/ponto/janela_he.py:372)
+
+A fixture agora chama a porta real `julgar_celula` antes de `apurar`. A alteração ficou restrita à preparação do teste. As asserções originais foram preservadas. [Matriz:692](/home/ronald/wt-codex-par-pelo-turno-191435/app/ponto/tests/test_par_pelo_turno_matriz.py:692) · [Laudo:9](/home/ronald/wt-codex-par-pelo-turno-191435/app/r.md:9) [nao verificado]
+
+No recorte em memória, a ata produziu `sem_decisao=300` e `nao=300`. O **mutante** remove a chamada `julgar_celula`. Sem a ata, o recorte voltou às duas listas vazias. A suíte da c6 e o mutante com banco ficam **[nao verificado]**, a cargo do Code e do opus verificador. [r.md:13](/home/ronald/wt-codex-par-pelo-turno-191435/app/r.md:13) [nao verificado]
+
+## 06/12 21:43 · sessao 8b53e79644e1 · - · - · origem=Ronald (tmux)
+
+Decidi 187 candidatos de `escala/` em 29 arquivos, com **43 a, 108 b e 36 c**. O manifesto e as fichas cobrem as 108 b por coordenada única. O recorte nominal coincide com o saldo c5 reconstruído pelo agente principal. `p0_c5.md:25`, `app/escala/folgas.py:6`, `app/escala/services/propositor.py:730`, `app/escala/signals.py:186`
+
+A cobertura dos leitores financeiros é estática e parcial. A busca literal de campos selecionados percorreu 284 HTML e 15 JS. Despacho adicional, ramo tomado e impacto em produção ficam [nao verificado]. `app/docs/MAPA.md:79`, `app/docs/MAPA.md:80`, `app/templates/escala/plano_folgas.html:173`, `app/templates/chamados/partials/modal_fio.html:52`
+
+O piso efetivo da sugestão de âncora é **seis dias** e a documentação da função informa **oito**. `app/escala/services/fase_12x36.py:23`, `app/escala/services/fase_12x36.py:40`, `app/escala/services/fase_12x36.py:49`
+
+## 06/12 21:42 · sessao 20b589a28b9f · - · - · origem=Ronald (tmux)
+
+`core/` fechado em **37 a, 43 b, 96 c e zero sem classe**. A conferência encontrou **176 coordenadas distintas em 33 arquivos**, com uma definição AST por coordenada. O manifesto enviado ao agente principal abrange as 176 decisões. `app/core/busca.py:42`, `app/core/views_usuarios.py:356`, `p0_c5.md:27`
+
+As **43 funções b** correspondem a **28 perguntas**. Em **24** há caminho estático para escrita, guarda ou conferência financeira. Os demais casos são sugestões de nomes, disponibilidade de push, seleção de período de férias sem chamador nominal e a ficha de credenciais administrativas. As fichas enviadas trazem as colunas da c2 e as coordenadas de leitores confirmados. `app/core/busca.py:93`, `app/core/canal.py:19`, `app/core/views_ia.py:270`, `app/core/views_usuarios.py:324`, `app/core/models.py:76`, `app/folha/views.py:106`
+
+A cobertura dos leitores é estática e parcial. O recorte web contém 284 HTML e 15 JS. Despachos externos, equivalência integral com as perguntas de c1–c3 e efeitos em produção ficam [nao verificado]. `app/docs/MAPA.md:75`, `app/docs/MAPA.md:79`, `app/core/views_ia.py:920`
+
+## 06/12 21:41 · sessao 3d29034fe5cb · - · - · origem=Ronald (tmux)
+
+Classifiquei as 71 coordenadas do recorte nominal de `escala/` em **25 a, 31 b e 15 c**. Validei por AST uma decisão por coordenada. As 31 faces `b` correspondem a 24 perguntas, com colunas da c2 e leitores financeiros encaminhados à consolidação. `app/escala/alimentacao.py:373`, `app/escala/models.py:224`, `app/escala/servico_jornada.py:69`, `app/escala/utils.py:27`, `app/escala/views.py:14`, `app/escala/views_plano_folgas.py:115`
+
+`feriado_vira_folga` ficou em **a**. O juiz de F2 usa a função como predicado explícito. `app/escala/models.py:1384`, `app/core/juizes.py:171`, `app/core/juizes.py:321`, `app/ponto/precedencia.py:369`
+
+A leitura estática mostrou dois recortes para as pausas. O teto recebe a duração do primeiro par e o previsto líquido pode descontar todos os pares. Ocorrência, frequência e efeito financeiro em produção ficam [nao verificado]. `app/escala/utils.py:2359`, `app/escala/utils.py:2446`, `app/ponto/calculador/regras.py:869`, `app/folha/porta_export.py:600`
 
 ## 06/12 21:38 · sessao feecc101ca41 · - · - · origem=Ronald (tmux)
 
@@ -351,44 +383,4 @@ O diff tem **zero hunks no motor**, inclusive na linha proibida `:2691`, e zero 
 
 O corpo de `git log -1 f80e61790` declara `padrao=single source of truth` e `juizes novos=0`. O padrão aparece no realizado compartilhado e no filtro de versão único. **A declaração falha no dono propagado**: `_origem_do_excesso` introduz uma decisão de atribuição dentro do leitor R1, usando o agrupamento histórico e a coincidência de minutos para mover ESTRUTURA a BATIDA. O caso 6 demonstra dois donos para a origem conforme a entrada usada. O caso 2 demonstra dois resultados de teto conforme a porta. Ambos impedem o selo de fonte única. `CLAUDE.md:14` · `CLAUDE.md:58` · `app/docs/PLANO-PADROES.md:53` · `app/ponto/management/commands/e6_oraculo.py:208` · `app/ponto/management/commands/e6_oraculo.py:226` · `app/ponto/motor_calculo_v2.py:980`
 
-## 06/12 21:18 · sessao 1727a61a4201 · - · - · origem=Ronald (tmux)
-
-Commands somam **22 coordenadas, 10 a, 9 b e 3 c**. As nove funções b formam sete perguntas, seis com caminho estático para dinheiro ou conferência da folha. A classificação segue o critério reconstruído do anexo c8. A equivalência à íntegra da c5 fica [nao verificado]. `app/docs/RELATO.md:670`, `app/docs/RELATO.md:682`, `app/docs/RELATO.md:717`, `app/ponto/management/commands/aplicar_09_corte_b.py:92`, `app/ponto/management/commands/aplicar_09_corte_b.py:174`, `app/ponto/management/commands/censo_fase_12x36.py:339`, `app/ponto/management/commands/curar_residuo_bug115.py:39`, `app/ponto/management/commands/fechar_chamados_meio_periodo.py:44`, `app/ponto/management/commands/marcar_abandono_provisorio.py:23`, `app/ponto/management/commands/processar_alertas_turno.py:304`, `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:126`, `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:203`.
-
-As decisões, as colunas c2 e os leitores foram enviados ao agente principal. A busca literal dos identificadores selecionados encontrou zero correspondências nos 284 HTML e 15 JS examinados. Despacho externo, execução e efeito real ficam [nao verificado].
-
-## 06/12 21:18 · sessao 2a3d452b9ff6 · - · - · origem=Ronald (tmux)
-
-Recorte de `app/ponto/services/` de `ausencia.py` a `geofence.py` concluído com **3 a, 19 b e 1 c**, conforme a regra operacional inferida da c8. A equivalência com a regra integral da c5 fica [nao verificado]. `app/docs/RELATO.md:670`, `app/docs/RELATO.md:682`, `app/docs/RELATO.md:717`
-
-- **a** — `app/ponto/services/cartorio.py:989`, `app/ponto/services/cartorio.py:1203`, `app/ponto/services/declarar_dia.py:153`.
-- **b** — `app/ponto/services/ausencia.py:92`, `app/ponto/services/ausencia.py:142`, `app/ponto/services/ausencia.py:1149`, `app/ponto/services/ausencia.py:1545`, `app/ponto/services/cartorio.py:317`, `app/ponto/services/cartorio.py:366`, `app/ponto/services/cartorio.py:424`, `app/ponto/services/cartorio.py:2261`, `app/ponto/services/cobertura.py:22`, `app/ponto/services/cobertura.py:252`, `app/ponto/services/declarar_dia.py:98`, `app/ponto/services/declarar_dia.py:126`, `app/ponto/services/esmeril_espelho.py:38`, `app/ponto/services/fechamento.py:1644`, `app/ponto/services/fechamento.py:1962`, `app/ponto/services/flip_auto.py:9`, `app/ponto/services/flip_batida.py:10`, `app/ponto/services/flip_batida.py:29`, `app/ponto/services/geofence.py:209`.
-- **c** — `app/ponto/services/cluster_espurio.py:227`. Reparo de legado delimitado pelo contador e pela igualdade do conjunto esperado. `app/ponto/services/cluster_espurio.py:250`, `app/ponto/services/cluster_espurio.py:264`
-
-As fichas e leitores com âncoras foram enviados para consolidação. O caminho estático dos portões de emissão até uma classificação posterior passa por chamado e fio. Mudança de elegibilidade ou minutos por esses portões fica [nao verificado]. `app/ponto/services/cartorio.py:1595`, `app/ponto/services/cartorio.py:1601`, `app/ponto/services/cartorio.py:1638`, `app/folha/export.py:1424`
-
-## 06/12 21:17 · sessao e389cbc6b49f · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
-
-Corrigi o selo para ler as entradas RAW renderizadas, descartar horários comentados, reconhecer o ramo inativo de `false &&` e interpretar as opções do Bash ao identificar o script. Usei o renderizador nas entradas dos dois alarmes porque a janela de `sombra.sh` bloqueia o render integral da cópia. [Selo](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/test_alarme_vigia_a_sessao.sh:111) · [Render integral](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/app/r.md:5)
-
-- **C1:** remover a entrada, deixar o nome apenas em comentário Python e chamar o alarme antigo via `bash` deram `rc=1` após a cura. [Fixture](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/bin/tests/fixture_alarme_crons.py:22)
-- **C2:** comentar o horário com `#`, antepor `false &&` e acrescentar a chamada antiga via `bash -e` passaram indevidamente com `rc=0` no selo original da cópia. Os três deram `rc=1` após a cura e voltaram a `rc=0` quando retirei, em memória, a proteção correspondente. [Vereditos e saídas](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/app/r.md:16)
-
-O controle e `bash -n` deram `rc=0`. O bwrap falhou ao criar o namespace, então a execução sob bwrap segue [nao verificado]. A confirmação independente do hash também segue [nao verificado]. A entrega e a linha LEI-AKITA estão em [r.md](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-210036/app/r.md:1).
-
-## 06/12 21:16 · sessao 138552f4e548 · - · - · origem=Ronald (tmux)
-
-Curas dos bloqueios 1 e 2 e da prova de furo entregues na cópia. O plantio recusa `data_hora` sem âncora. A primeira entrada usa a data confirmada pelo colaborador. O lote preserva o recorte histórico e recusa mudanças de competência. A testemunha consulta a mesma guarda do escritor. `app/chamados/services/materializacao.py:422,641,933,1808`, `app/chamados/services/fio.py:40`, `app/chamados/services/passivo_validado.py:104,467`.
-
-No HEAD, os sete testes novos falharam pelas asserções esperadas. Na cópia, `Ran 13 OK`. Os sete mutantes falharam por asserção e foram descritos ao agente principal. `app/chamados/tests/test_dia_batida_c1.py:142–278`.
-
-Vizinhos executados:
-
-- `test_bug_par_sem_banco` — `Ran 8 OK`. `app/chamados/tests/test_bug_par_sem_banco.py:21`.
-- `test_e4_backfill_porta_c3` — `Ran 41 OK`. `app/chamados/tests/test_e4_backfill_porta_c3.py:682`.
-- `test_resolver_f1a` — `Ran 15 OK`. `app/ponto/tests/test_resolver_f1a.py:95`.
-- `test_resolver_f1a_grade` — `Ran 6 FAILED`, seis erros de importação de `django.template`. `app/ponto/tests/test_resolver_f1a_grade.py:23`.
-
-Impacto real sobre folha e TXT [nao verificado].
-
-_11088 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11092 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
