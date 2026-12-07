@@ -846,6 +846,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 00:38 colhido BECO-FIO-FECHADO-CELULA-ABERTA dinheiro_r2331/r.rc (00:38 rc=0): DINHEIRO 1 verde sobre cf7672ce -- sombra main e8b7816b9 x obra b82c05360, comps 10/11/12 com 658/614/563 colabs, 0 movidos; hash FechamentoMensal+Export PRE=POS (export 26, 6f1c0b90); reversao snap.PRE.out
 - 00:40 colhido BECO-FIO-FECHADO-CELULA-ABERTA pouso_noite/r.rc (00:39 rc=1): merge 4be64f864 (B3-MERGE livre) e deploy RECUSADO pelo portao da sombra (ensaio e de 06/12, o dia virou); revert 7a7fbed0e no mesmo ato, deploy do revert tambem recusado pelo mesmo portao -> prod segue e8b7816b, nada foi ao ar. Causa: virada do dia. Sombra do dia: logs/BECO-FIO-FECHADO-CELULA-ABERTA/sombra_0712 (refazer+bloco+conferir); repouso = revert do revert 7a7fbed0e (arvore fora de app/docs tem de ser cf7672ce), sem --sem-sombra (SOMBRA-DIVERGE-1)
 - 00:50 recebido PAR-ATRIB-SONNET-0712-0050 (PROMPTS; obra PAR-PELO-TURNO ja no BACKLOG). DESPACHO PAR-PELO-TURNO: dinheiro1_atrib leitura -> sonnet (Codex rc 75 LIMITE em dinheiro1_atrib/r.rc 00:05; forma da PIRAMIDE c19 23:27: subagent claude, PAPEL leitura), saida logs/PAR-PELO-TURNO/dinheiro1_atrib_c2/r.md | sonda colab x dia (par_d1_dia.py) -> sombra depois do pouso BECO/EXPIRACAO
+- 00:55 colhido ORACULO-E6-43-DEFEITOS red_c6/r.rc (00:52 rc=1): 76700f973 ponto core escala chamados Ran 15722 FAILED 19F/2E -- A6/A6b/A7/A15/A9, C8 par longo, saida_tardia+3h, B26, MORDE turno longo, F11b, I27g, 2E chamados C3Espelho, 1 Fatia2RegistroTest (VERMELHO-DE-BASE item 1). Grosso = causa 1 (A6b x C9, teto do par longo).
+- 00:55 DESPACHO ORACULO-E6-43-DEFEITOS: triagem_red_c6 = das 21 + pergunta da leitura_c8 (C9 fixture x regra) -> sonnet (Codex rc 75 LIMITE: leitura_c8 23:07, dinheiro1_atrib 00:05; CODEX item 2)
+- 00:55 colhido PAR-PELO-TURNO dinheiro1_atrib_c2/r.rc (00:52 rc=0): achado -- classe 19 (motor:1935-1947) NAO cresce HE (nao-feriado encolhe, feriado = main); origem provavel pareador turnos.py:_mk fechando par C9 ate 26h + dias_por_pk no dia do turno; par C9 com dia do turno feriado dobra em HE100 (col129/155/788). col988 he_50 +23,4 sem atribuicao por leitura. Proximo: sonda par_d1_dia na sombra depois do pouso BECO/EXPIRACAO; tabela colab x dia x sitio. Possivel lei: vao C9 em feriado paga HE100 x '0 HE automatica' -- sobe so com numero da sonda.
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido (PROMPTS + item CERCA-DO-DEV-0612 no bloco OBRAS do BACKLOG); cerca registrada na skill infra-operacional (linha CPUSET) e em app/docs/INFRA.md neste commit
 - 14:36 DESPACHO CERCA-DO-DEV-0612: registro skill+INFRA -> opus (sessao, .claude/) | medidor p95 do /health/ pela conta do portao (bin/codex_pergunta.sh #V:health_serie) + recusas health_lento por janela -> Codex mede_c1 | lado depois so a partir de 07/12 14:33
 - 14:36 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_m1/r.rc (14:33 rc=1) vermelho: FAILED failures=5 errors=11 em 19523 (sha 5bcc9c666, wt-merge-atela-141026): 9 ERROR sentinela_volta5_sem_banco, 1 os6_lastro_sem_banco, 1 e3_c8b_sem_banco; FAIL ausencia_ata_dispensa x2, f1c4_3_supra, razao_sobra_lavra, smoke_clique_ausencia_efeito -> Codex triagem_m1
@@ -5794,6 +5797,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**07/12 00:55:43 disjuntor (NEGOU MODELO)** -- agente principal -- Agent claude -- alvo sha1:7c8f497ae8 (30 car., na trilha privada)
+
+**07/12 00:54:14 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a3d134cb61 (430 car., na trilha privada)
 
 **07/12 00:16:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:321682a2fe (413 car., na trilha privada)
 
