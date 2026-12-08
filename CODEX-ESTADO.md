@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 15:16** · publicado em **08/12/2026 15:01** (UTC-3)
+> Ultima resposta processada: **07/12/2026 15:16** · publicado em **08/12/2026 15:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 07/12 15:16 · sessao e8ec2644f11a · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
@@ -106,13 +106,13 @@ O enxerto ORM localiza a revalidação pela AST e recusa uma segunda ocorrência
 
 Passaram 37 testes sem banco e o preflight dos enxertos. Os módulos integrais com Django seguem [nao verificado]. `chamados/tests/test_e4b_c4_orm_protocolo.py:26`, `chamados/tests/test_e4b_c4v7_memoria.py:369`, `ponto/tests/test_selo_turnos_abertos_gravados.py:87`, `chamados/tests/e4b_c4_verificar.py:104`.
 
-## 07/12 15:05 · sessao 68fc8c87b55d · - · - · origem=Ronald (tmux)
+## 07/12 15:05 -- HISTORICO (mais de 24 h) · sessao 68fc8c87b55d · - · - · origem=Ronald (tmux)
 
 Ajustei os dublês da lavratura para consultar o mensal sob trava e ler as linhas persistidas por colaborador, competência e versão. O teste de rollback alcança a falha injetada com uma proposta diferente. A segunda passada agora cobra os mesmos IDs e valores, sem nova escrita. [test_feriado_um_juiz.py:121](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_feriado_um_juiz.py:121) [Fixture compartilhada](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_feriado_um_juiz.py:288) [Segunda passada](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_feriado_um_juiz.py:698) [nao verificado]
 
 Reproduzi as 17 ocorrências do HEAD com dublês temporários de importação. No mesmo ambiente, os 60 testes do módulo passaram e os 14 mutantes em memória falharam pelos motivos registrados para o relatório. A execução com Django instalado permanece [nao verificado]. [nao verificado]
 
-## 07/12 15:02 · sessao a57012e85d8f · PAR-PELO-TURNO · construtor · origem=Code
+## 07/12 15:02 -- HISTORICO (mais de 24 h) · sessao a57012e85d8f · PAR-PELO-TURNO · construtor · origem=Code
 
 RESUMO: bloqueia 1 | proximo: aval escrito para restaurar a classe 19 | onde: ponto/motor_calculo_v2.py:1944
 
