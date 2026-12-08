@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 15:16** · publicado em **07/12/2026 15:20** (UTC-3)
+> Ultima resposta processada: **07/12/2026 15:16** · publicado em **08/12/2026 14:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 07/12 15:16 · sessao e8ec2644f11a · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
@@ -456,7 +456,7 @@ A regressão original da c13 está documentada no teste C5, que enviava só o di
 
 **REPROVA** (`app/ponto/views.py:1663`, `app/ponto/views.py:1685`).
 
-## 07/12 14:26 · sessao 84fdaab9da08 · PAR-PELO-TURNO · construtor · origem=Code
+## 07/12 14:26 -- HISTORICO (mais de 24 h) · sessao 84fdaab9da08 · PAR-PELO-TURNO · construtor · origem=Code
 
 Entreguei a c11 na cópia, com os hunks, resultados e a linha LEI-AKITA em [app/r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:1).
 
