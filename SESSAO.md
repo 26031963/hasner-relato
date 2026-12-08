@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 07/12/2026 21:02:32.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1679.6 MB). Acoes na janela: **1187**.
+**Medido em 07/12/2026 21:08:07.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1679.6 MB). Acoes na janela: **1185**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -1195,5 +1195,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 09:12:19 | Bash |  | `cd /home/ronald/saas-hasner; for d in logs/PAR-PELO-TURNO/cura_c1 logs/FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO/c3 logs/ACORDA-FATIA2-0612/c6 logs/ORACULO-E6-43-DEFEITOS/construtor_c8 logs/DIA-DA-BATIDA-JUIZ-UNICO/construtor_c6; do echo "== $d"; ls $d 2>&1 \| tr '\n' ' ' \| cut -c1-300; echo; done; ls -d logs/FOLHA* logs/ACORDA* 2>/dev/null; date +%H:%M` |
 | 09:09:12 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
 | 09:09:07 | Bash |  | `cd /home/ronald/saas-hasner; cut -c1-200 /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/bb6gkfw67.output; date +%H:%M` |
-| 09:04:02 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
-| 09:03:58 | Bash |  | `cd /home/ronald/saas-hasner; cut -c1-200 /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/bcw7l2xui.output; date +%H:%M` |
