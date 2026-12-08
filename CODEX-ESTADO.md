@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 15:16** · publicado em **08/12/2026 14:29** (UTC-3)
+> Ultima resposta processada: **07/12/2026 15:16** · publicado em **08/12/2026 14:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 07/12 15:16 · sessao e8ec2644f11a · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
@@ -427,7 +427,7 @@ Em memória, com dublês de infraestrutura, passaram os dez casos recuperados pe
 
 O `manage.py test` parou ao importar `django.core`. O recorte com Django real, os módulos completos de HE e O280 e a inteira da c11 ficam [nao verificado]. A certificação cabe ao Code e ao opus verificador. [Bloqueio registrado](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:21).
 
-## 07/12 14:32 · sessao 5324029be82e · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+## 07/12 14:32 -- HISTORICO (mais de 24 h) · sessao 5324029be82e · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
 RESUMO: bloqueia 2 | proximo: exigir vínculo inequívoco no POST sem PK e validar a entrada antes de salvar uma saída | onde: app/ponto/views.py:1663
 
