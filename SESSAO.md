@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 08/12/2026 03:39:28.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1679.6 MB). Acoes na janela: **44**.
+**Medido em 08/12/2026 03:44:38.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1679.6 MB). Acoes na janela: **43**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -53,4 +53,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 15:46:56 | Write |  | `/home/ronald/saas-hasner/logs/AVAL-CONFERIDO-NO-CENSO-0712-1345/verif_c3s/r.md` |
 | 15:45:34 | Bash | Espera única pelo próximo rc a colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
 | 15:44:39 | Bash | Checar se as inteiras PAR c13 e FOLHA c8 estão vivas | `cd /home/ronald/saas-hasner; cat /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/bai1yf6kg.output \| cut -c1-200; date +%H:%M; for d in $(ls -d logs/PAR*/inteira_c13 logs/FOLHA*/inteira_c8 2>/dev/null); do echo "== $d"; ls $d; tail -3 $d/setsid.out 2>/dev/null \| cut -c1-200; grep -h 'ROTA PISTA' $d/*.out $d/*.log 2>/dev/null \| tail -1 \| cut -c1-200; done; ss ...` |
-| 15:39:33 | Bash | Espera única pelo próximo rc a colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
