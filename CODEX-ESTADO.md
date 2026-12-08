@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 15:16** · publicado em **08/12/2026 14:34** (UTC-3)
+> Ultima resposta processada: **07/12/2026 15:16** · publicado em **08/12/2026 14:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 07/12 15:16 · sessao e8ec2644f11a · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
@@ -416,7 +416,7 @@ Os sete mutantes falharam como esperado ao remover a recusa da segunda cobrança
 
 **Bloqueia 1.** Django real, incluindo `chamados.tests.test_c5_canal::test_03`, ficou [nao verificado]. O runner parou no import de `django.core`. O relato lista os módulos pendentes, os leitores que continuam vendo o estado anterior ao POST recusado e a linha LEI-AKITA completa com `juizes novos=0`. [manage.py:11](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/manage.py:11), [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:1)
 
-## 07/12 14:38 · sessao 4c8c9ab296d8 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+## 07/12 14:38 -- HISTORICO (mais de 24 h) · sessao 4c8c9ab296d8 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
 Corrigi as duas regressões da c10 na cópia. O [relato da c11](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:1) contém os resultados, os mutantes e a [linha LEI-AKITA completa](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:40) com `juizes novos=0` e `padrao=fonte unica`.
 
