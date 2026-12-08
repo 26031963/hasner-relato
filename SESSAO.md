@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 08/12/2026 04:06:54.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1679.6 MB). Acoes na janela: **16**.
+**Medido em 08/12/2026 04:12:10.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1679.6 MB). Acoes na janela: **14**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -24,5 +24,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 16:19:47 | Bash | Colher o que a espera acordou | `cd /home/ronald/saas-hasner; cat /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/bweah5clo.output \| cut -c1-200; date +%H:%M; python3 bin/rc_sem_colher.py \| grep -E 'RC SEM COLHER\|OBRA\|RC SEM' \| cut -c1-200; ls logs/AVAL-CONFERIDO-NO-CENSO-0712-1345/construtor_o4/` |
 | 16:14:42 | Bash | Espera única pelo próximo rc a colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
 | 16:14:37 | Bash | Colher o que a espera acordou | `cd /home/ronald/saas-hasner; cat /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/b060jphtg.output \| cut -c1-200; date +%H:%M; python3 bin/rc_sem_colher.py \| grep -E 'RC SEM COLHER\|OBRA\|RC SEM' \| cut -c1-200; ls logs/AVAL-CONFERIDO-NO-CENSO-0712-1345/construtor_o4/` |
-| 16:09:33 | Bash | Espera única pelo próximo rc a colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
-| 16:09:28 | Bash | Colher o que a espera acordou | `cd /home/ronald/saas-hasner; cat /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/bitqyqbiz.output \| cut -c1-200; date +%H:%M; python3 bin/rc_sem_colher.py \| grep -E 'RC SEM COLHER\|OBRA\|RC SEM' \| cut -c1-200; ls logs/AVAL-CONFERIDO-NO-CENSO-0712-1345/construtor_o4/` |
