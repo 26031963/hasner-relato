@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 15:16** · publicado em **08/12/2026 14:39** (UTC-3)
+> Ultima resposta processada: **07/12/2026 15:16** · publicado em **08/12/2026 14:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 07/12 15:16 · sessao e8ec2644f11a · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
@@ -406,7 +406,7 @@ Os leitores finais herdam o valor apurado. O espelho soma os valores já julgado
 
 Há literais vizinhos que respondem perguntas diferentes. A triagem sinaliza fora de uma janela de 10 min e cita Art. 58, mas seu contrato prevê aceitar a batida. O esmeril A6 só agrupa recorrências de HE a partir de 10 min em blocos aproximados de 10. A janela de HE preserva um default `piso_min=10` e cita o artigo, mas a produção do espelho passa o piso da Empresa. A documentação da UI repete 5 min e o manual chega a dizer «10 min por turno». `app/ponto/services/triagem_batida.py:390-412,428-429`; `app/ponto/services/esmeril_espelho.py:168-189`; `app/ponto/janela_he.py:72-82,107-118`; `app/ponto/services/espelho.py:728-735`; `app/templates/core/glossario.html:100-102`; `app/templates/core/manual.html:131,368`.
 
-## 07/12 14:43 · sessao aed06751549e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+## 07/12 14:43 -- HISTORICO (mais de 24 h) · sessao aed06751549e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
 A cura c15 está na cópia. O POST sem PK recusa cobrança ambígua, origem divergente e saída sem entrada inequívoca. Se a pendente aponta para outra entrada, a recusa ocorre antes do `save`. Se a porta de vínculo devolve `False`, a transação reverte a criação ou atualização da pendente. [views.py:1670](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/views.py:1670), [views.py:1735](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/views.py:1735)
 
