@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 15:16** · publicado em **08/12/2026 14:44** (UTC-3)
+> Ultima resposta processada: **07/12/2026 15:16** · publicado em **08/12/2026 14:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 07/12 15:16 · sessao e8ec2644f11a · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
@@ -272,7 +272,7 @@ Os três bloqueios são **B2**, uma conferência pode valer para dois avais dist
 
 **O placeholder é inseguro no pouso.** Se o pouso for às 14:10, um aval das 14:00 registrado após a âncora já seria exigido, em desacordo com o aval literal. Se o pouso for às 13:47, um aval das 13:48 ficaria isento. A sessão precisa gravar o instante efetivo em `MARCO_CONFERE` e resolver a fronteira de avais do mesmo minuto, pois `t == marco` fica isento. O horário efetivo do pouso está [nao verificado]. [app/docs/PROMPTS.md:3633](/home/ronald/codex_ws/48ba5ac9ed6fe2301ffa3071ef539a86755c1949/app/docs/PROMPTS.md:3633) · [bin/disjuntor.py:3145](/home/ronald/codex_ws/48ba5ac9ed6fe2301ffa3071ef539a86755c1949/bin/disjuntor.py:3145) · [bin/disjuntor.py:3223](/home/ronald/codex_ws/48ba5ac9ed6fe2301ffa3071ef539a86755c1949/bin/disjuntor.py:3223)
 
-## 07/12 14:49 · sessao 0603932ec5d6 · TOLERANCIA-SEM-LEITOR · censo · origem=Code
+## 07/12 14:49 -- HISTORICO (mais de 24 h) · sessao 0603932ec5d6 · TOLERANCIA-SEM-LEITOR · censo · origem=Code
 
 RESUMO: bloqueia 3 | proximo: localizar o caso de HE 0→15 e fechar o acumulado diário e semanal | onde: app/ponto/motor_calculo_v2.py:3151
 
@@ -356,7 +356,7 @@ Casos sintéticos para apuração em dia previsto e não feriado, sem abono, com
 
 [truncado em 20000 de 25242 caracteres]
 
-## 07/12 14:46 · sessao 2a219e154698 · - · - · origem=Ronald (tmux)
+## 07/12 14:46 -- HISTORICO (mais de 24 h) · sessao 2a219e154698 · - · - · origem=Ronald (tmux)
 
 ### Leis herdadas
 
@@ -380,7 +380,7 @@ Casos sintéticos para apuração em dia previsto e não feriado, sem abono, com
 2. **Como julgar e pintar a pontualidade de quatro marcas dentro do piso individual, totalizando 16 min?** O Art. 58 dá o teto, mas não responde quais papéis entram na soma nem como a lâmpada por marca fica após o estouro. L-093 não responde porque só limita débito ao déficit efetivo. O precedente I17 explicita a diferença entre cobrar só o excesso e cobrar o total. Fixture Partido `07:00–11:00 / 13:00–17:00`, batidas `07:04 / 10:56 / 13:04 / 16:56`, quatro deltas de 4 min. Hoje o motor perdoa as quatro pontas e o pintor marca `ok`. `app/docs/CORTES.md:529`, `app/docs/LEIS.md:111`, `app/ponto/tests/test_f0_conformidade.py:186`, `app/ponto/motor_calculo_v2.py:2259`, `app/ponto/motor_calculo_v2.py:3364`, `app/escala/utils.py:299`.
 3. **Como ler 0/0 ou 3/6 persistido fora da tela, se houver?** A recusa de ambos pelo formulário já está decidida. CORTES:529 fixa 5/10 legal e L-034 define quando usar o piso, mas não respondem como a folha trata um Sindicato vigente com dados persistidos abaixo do piso. A função atual devolve atributos explícitos e o cadastro faltante é um caso distinto. O estoque dessas linhas está [nao verificado]. `app/docs/CORTES.md:529`, `app/docs/LEIS.md:82`, `app/core/models.py:76`, `app/core/views_config.py:312`, `app/core/regua_cct.py:366`.
 
-## 07/12 14:46 · sessao 08b537a69cc9 · - · - · origem=Ronald (tmux)
+## 07/12 14:46 -- HISTORICO (mais de 24 h) · sessao 08b537a69cc9 · - · - · origem=Ronald (tmux)
 
 - Cadastro e autoridade. Os dois campos são `PositiveSmallIntegerField`, com `null=False`, `blank=False` e defaults 5/10. O texto de ajuda atribui os valores à Portaria 671 e diz que a CCT pode ampliar. A tela grava os dois campos, converte POST vazio nos defaults e recusa 0/0 e 3/6 por `full_clean`. A migração confirma o tipo e os defaults. Juliani em produção [nao verificado]. `app/core/models.py:59-62,76-90`; `app/core/migrations/0007_sindicato_regua_cct.py:48-57`; `app/core/urls.py:46-52`; `app/templates/core/config/sindicato_form.html:61-69`; `app/core/views_config.py:274-284,302-339`.
 - `regua_para(colaborador, date)` já devolve as duas chaves. Lê `Colaborador.empresa` e o regime, resolve vínculo vigente do dia, lê `EscalaColaborador.posto → Posto.praca` e, se CCT, procura `AplicacaoConvencao` ativa e Sindicato com vigência inclusiva na data. Prevalece praça sobre empresa. CLT, lacuna ou empate devolvem piso 5/10. O leitor atual preserva 0 ou `None` entregues pelo atributo excepcionalmente, pois o default de `getattr` só cobre atributo ausente. Os dois valores estão declarados sem efeito, e `get_motor_cct` atual só injeta as outras chaves com o switch ligado. O motor real é montado em `fatia_ini`, o que não garante a regra diária na borda da CCT. `app/colaboradores/models.py:147-155,230,321`; `app/escala/models.py:871-877`; `app/escala/alimentacao.py:281-329`; `app/core/models.py:143-156`; `app/core/regua_cct.py:39-54,72-89,251-275,297-380,428-479`; `app/ponto/services/fechamento.py:935-952`; `app/ponto/services/espelho.py:1137-1152`.
@@ -389,7 +389,7 @@ Casos sintéticos para apuração em dia previsto e não feriado, sem abono, com
 - Campos. `horas_atraso`, `horas_saida_antecipada`, HE50, HE100 e subconjuntos. 8069 é `rubrica_atraso_parcial(atraso, saida_antecipada)`, e a HE100 normal no TXT é o total menos feriado. Distinguir `NOVO−HOJE` de `HOJE−GRAVADO` e checar mudanças fora das rubricas esperadas. `app/ponto/services/fechamento.py:1188-1193,1231-1241`; `app/folha/export.py:400-416,437-466`; `app/ponto/services/diff_frota.py:7-12,101-126`.
 - RED de +15 HE. Comercial e 12x36 já pagam 15 se a saída ingressa na base e o excedente líquido é 15. A janela ativa sem autorização pode zerar antes da tolerância. O caso pedido de 0→15 precisa de condição adicional verificável. Caso que diferencia o comportamento puro em 5/10 é uma saída autorizada isolada de +6, hoje zerada pelo teto só diário. CCT 10/20 com três marcas de +5 que gerem 15 de excedente oferece o controle inverso contra o teto fixo atual. `app/ponto/motor_calculo_v2.py:1925-1948,3146-3165,3701-3714`; `app/core/regua_cct.py:39-46,374-380`.
 
-## 07/12 14:45 · sessao f5badeb672e3 · - · - · origem=Ronald (tmux)
+## 07/12 14:45 -- HISTORICO (mais de 24 h) · sessao f5badeb672e3 · - · - · origem=Ronald (tmux)
 
 O censo encontrou estes leitores vivos fora de `motor_calculo_v2.py` e `_match_marcos`:
 
