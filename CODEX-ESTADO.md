@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 15:16** · publicado em **08/12/2026 14:50** (UTC-3)
+> Ultima resposta processada: **07/12/2026 15:16** · publicado em **08/12/2026 14:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 07/12 15:16 · sessao e8ec2644f11a · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
@@ -196,7 +196,7 @@ A **17ª** é `test_RED_c4_delete_e_bulk_create_usam_a_mesma_transacao`. Ela cha
 
 **B3 armado e flakiness nesta inteira ficam [nao verificado].** O disjuntor vincula B3 a reprovação final ou ao limiar de voltas Codex procedentes. A evidência aqui sustenta o bloqueio da inteira e a triagem acima. `bin/disjuntor.py:11`, `bin/disjuntor.py:147`.
 
-## 07/12 14:55 · sessao a58bd7702da1 · TOLERANCIA-SEM-LEITOR · censo · origem=Code
+## 07/12 14:55 -- HISTORICO (mais de 24 h) · sessao a58bd7702da1 · TOLERANCIA-SEM-LEITOR · censo · origem=Code
 
 RESUMO: achado | proximo: selar o RED semanal com mutante e medir o DIFF da competência 11 | onde: app/ponto/motor_calculo_v2.py:3464
 
@@ -252,7 +252,7 @@ Minutos abaixo. `A/S/HE50` indica atraso, saída antecipada e hora extra a 50%. 
 
 **Zero no recorte de B/C.** B decide quando a tolerância entra na apuração semanal. C decide quais variações contam, quanto entra em cada rubrica e quais marcas recebem status de desvio. A elegibilidade da sobra segue a Janela de HE. O choque numérico com a rotina atual da L-093 está explícito na linha mista e tem resultado definido por C para esse RED. `app/docs/CORTES.md:529` · `app/docs/BACKLOG.md:797` · `app/docs/LEIS.md:111,115` · `app/ponto/calculador/periodo.py:388–395` · `app/ponto/motor_calculo_v2.py:1318–1344`
 
-## 07/12 14:54 · sessao 3d82dbccb095 · AVAL-CONFERIDO-NO-CENSO-0712-1345 · verificador · origem=Code
+## 07/12 14:54 -- HISTORICO (mais de 24 h) · sessao 3d82dbccb095 · AVAL-CONFERIDO-NO-CENSO-0712-1345 · verificador · origem=Code
 
 RESUMO: bloqueia 3 | proximo: corrigir vínculo, marco e dispensa antes do pouso | onde: bin/disjuntor.py:3217
 
