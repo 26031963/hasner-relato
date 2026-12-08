@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 15:16** · publicado em **08/12/2026 15:06** (UTC-3)
+> Ultima resposta processada: **07/12/2026 15:16** · publicado em **08/12/2026 15:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 07/12 15:16 · sessao e8ec2644f11a · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
@@ -88,7 +88,7 @@ Restaurei o bloco da c5 no trecho liberado. A batida define o trabalhado e o not
 
 **Execução.** Passaram 17 testes em memória com substitutos do Django, incluindo os nove de `test_motor_he_c9` e o teste da Gestão C9 com o corpo da view isolado. O selo `Fatia2RegistroTest` reproduziu a falha de base pelo nome `limite_decisao_rotulo`. O Ruff 0.17.4 passou na cópia inteira. Os módulos completos ficam [nao verificado] porque `manage.py` parou ao importar `django.core`. Ruff 0.16.4, impacto na competência aberta e portão do export em produção ficam [nao verificado]. [ponto/tests/test_motor_he_c9.py:83] [ponto/tests/test_gestao_he_c9.py:8] [ponto/tests/test_ramo2b_c2h_saida.py:68] [ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:257] [core/tests/test_contract_esmeril.py:22] [manage.py:11] [requirements.txt:34] [docs/PROMPTS.md:3612] [nao verificado]
 
-## 07/12 15:09 · sessao ce7336c16359 · - · - · origem=Ronald (tmux)
+## 07/12 15:09 -- HISTORICO (mais de 24 h) · sessao ce7336c16359 · - · - · origem=Ronald (tmux)
 
 Corrigi as fixtures F6 para preservar a recusa com TXT vigente na guarda. A matriz mantém livres a aprovação isolada, o TXT invalidado e o TXT vigente fora da guarda. O caso de Item 13 conserva a prova de devolução, carimbos, trilha e foto do gravado. `ponto/tests/test_ajuste_retroativo_folha_fechada.py:34`, `chamados/tests/test_e4c_f5_c4_red.py:1359`.
 
@@ -98,7 +98,7 @@ A execução local passou 11 testes sem banco. O harness matou 22 mutantes por a
 
 Os sete módulos de integração foram tentados e pararam na importação por ausência de Django completo ou `freezegun`. O resultado integrado e os mutantes que exigem ORM ficam [nao verificado].
 
-## 07/12 15:07 · sessao 492652ef1923 · - · - · origem=Ronald (tmux)
+## 07/12 15:07 -- HISTORICO (mais de 24 h) · sessao 492652ef1923 · - · - · origem=Ronald (tmux)
 
 Atualizei os cinco selos. Os três selos mensais verificam coleta sem escrita, persistência da folga e uso do mesmo total de turnos abertos na retenção e na lavra. As mutações em memória falharam ao introduzir `save()` na leitura ou retirar um dos campos da projeção mensal. `ponto/tests/test_e5_fechamento_como_leitura.py:51`, `ponto/tests/test_classe3_folga_100.py:62`, `ponto/tests/test_selo_turnos_abertos_gravados.py:132`.
 
