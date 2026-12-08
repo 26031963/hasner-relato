@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 08/12/2026 00:47:17.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1679.6 MB). Acoes na janela: **496**.
+**Medido em 08/12/2026 00:52:36.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1679.6 MB). Acoes na janela: **491**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -501,8 +501,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 12:54:09 | Bash | Espera única pelo próximo rc das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
 | 12:53:48 | Bash | Pergunta ao juiz o que está para colher | `cd /home/ronald/saas-hasner; python3 bin/rc_sem_colher.py 2>&1 \| sed -E 's/colab_id=[0-9]+//g' \| head -20; date +%H:%M` |
 | 12:53:02 | Bash | Colhe os rc pendentes num só comando | `cd /home/ronald/saas-hasner; sed -E 's/colab_id=[0-9]+//g' /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/bd1rh351k.output; for f in $(python3 bin/rc_sem_colher.py 2>/dev/null \| grep -o 'RC SEM COLHER [^ ]* [^ ]*' \| awk '{print "logs/"$4"/"$5}'); do echo "== $f"; cat $f; d=$(dirname $f); [ -f $d/r.md ] && head -1 $d/r.md \| cut -c1-700; [ -f $d/suite.log ] & ...` |
-| 12:47:57 | Bash | Espera única pelo próximo rc a colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
-| 12:47:52 | Bash | Lança construtor c12 do DIA e registra | `cd /home/ronald/saas-hasner; O=logs/DIA-DA-BATIDA-JUIZ-UNICO; D=$O/construtor_c12; W=/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631; mkdir -p $D; git -C $W status --porcelain \| head -3; git -C $W log --oneline -1 cat > $D/q.md <<'EOF' PAPEL: construir. OBRA: DIA-DA-BATIDA-JUIZ-UNICO (MAO UNICA). Volta c12 = cura das 21 ocorrencias de OBRA da inteira_c11 (arvore 21c915ebe, base merge-base 5 ...` |
-| 12:47:28 | Bash | Lê o lançador e o fim do q do construtor c11 | `cd /home/ronald/saas-hasner; O=logs/DIA-DA-BATIDA-JUIZ-UNICO; cat $O/construtor_c11/lanca.sh; sed -n '12,40p' $O/construtor_c11/q.md \| cut -c1-400` |
-| 12:47:24 | Bash | Lê a triagem c12 do DIA | `cd /home/ronald/saas-hasner; cut -c1-900 logs/DIA-DA-BATIDA-JUIZ-UNICO/triagem_c12/r.md \| head -60` |
-| 12:47:21 | Bash | Colhe os rc pendentes num só comando | `cd /home/ronald/saas-hasner; sed -E 's/colab_id=[0-9]+//g' /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/b4hpcrjhp.output; for f in $(python3 bin/rc_sem_colher.py 2>/dev/null \| grep -o 'RC SEM COLHER [^ ]* [^ ]*' \| awk '{print "logs/"$4"/"$5}'); do echo "== $f"; cat $f; d=$(dirname $f); [ -f $d/r.md ] && head -1 $d/r.md \| cut -c1-700; [ -f $d/suite.log ] & ...` |
