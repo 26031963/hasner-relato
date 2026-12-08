@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 15:16** · publicado em **08/12/2026 14:55** (UTC-3)
+> Ultima resposta processada: **07/12/2026 15:16** · publicado em **08/12/2026 15:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 07/12 15:16 · sessao e8ec2644f11a · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
@@ -124,7 +124,7 @@ As nove falhas da classe 19 seguem na cópia porque a correção fica fora das l
 
 Os nove testes de `test_motor_he_c9` passaram em memória com substitutos do Django. A execução dos módulos completos parou na importação de `django.core`. Django real e Ruff 0.16.4, fixado no projeto, ficam [nao verificado]. [ponto/tests/test_motor_he_c9.py:83] [manage.py:11] [requirements.txt:34] [nao verificado]
 
-## 07/12 14:59 · sessao a9bd8f81acee · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
+## 07/12 14:59 -- HISTORICO (mais de 24 h) · sessao a9bd8f81acee · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
 
 RESUMO: bloqueia 1 | proximo: Code rodar o modulo isolado e com os smokes vizinhos no ambiente da suite | onde: app/manage.py:11
 
@@ -136,7 +136,7 @@ A sonda agora aguarda a atualização da lista, usa “Pra mim” já carregada 
 
 **Rodadas reais.** As duas chamadas, isolada e com os smokes vizinhos, pararam na importação de `django.core`. A execução em Chromium e a certificação do RED ficam pendentes com o Code. `app/manage.py:11` · `app/pautas/tests/test_smoke_clique_pauta_lida.py:128`
 
-## 07/12 14:59 · sessao e77dff174e89 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
+## 07/12 14:59 -- HISTORICO (mais de 24 h) · sessao e77dff174e89 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
 
 RESUMO: bloqueia 1 | proximo: Code rodar o módulo E6 com Django para certificar | onde: ponto/tests/test_e6_quatro_regras_do_oraculo.py:31
 
@@ -144,7 +144,7 @@ RESUMO: bloqueia 1 | proximo: Code rodar o módulo E6 com Django para certificar
 - **Catraca.** A c14 herdou o registro defasado da c13. Retirei apenas `bordas_do_realizado` de `CLASSIFICAR`: a c13 restaurou `localdate()` sem argumento, como na main, e a regra B2 exige argumento para essa chamada. `cxr_na_lista::medir` já constava do registro e segue em B2−B1 porque `localtime(agora).date()` extrai o dia civil para a competência. A lista medida ficou com 118 itens, com os contadores em 9 pareadores e 71 derivações. `ponto/services/bordas_realizado.py:60` · `ponto/services/cxr_na_lista.py:60` · `core/medida_turno_do_par.py:216` · `core/tests/test_medida_turno_do_par.py:453`
 - **RED e execução.** A catraca falhou na base pela divergência do registro. Após a correção, seus 43 testes passaram pelo modo `unittest` em memória documentado no módulo. O mutante que reinsere `bordas_do_realizado` falhou na mesma asserção. O módulo E6 parou no import de `django.utils`, ausente neste ambiente. A execução dos testes desse módulo fica [nao verificado]. `core/tests/test_medida_turno_do_par.py:39` · `core/tests/test_medida_turno_do_par.py:655` · `ponto/tests/test_e6_quatro_regras_do_oraculo.py:31`
 
-## 07/12 14:58 · sessao 18f6bc0e2979 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · censo · origem=Code
+## 07/12 14:58 -- HISTORICO (mais de 24 h) · sessao 18f6bc0e2979 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · censo · origem=Code
 
 RESUMO: bloqueia 39 | proximo: conferir o diff main→c7, corrigir os dublês e repetir a inteira | onde: app/ponto/services/fechamento.py:1194
 
