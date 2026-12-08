@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 08/12/2026 03:56:36.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1679.6 MB). Acoes na janela: **21**.
+**Medido em 08/12/2026 04:01:43.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1679.6 MB). Acoes na janela: **19**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -29,5 +29,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 16:04:24 | Bash | Espera única pelo próximo rc a colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
 | 16:04:18 | Bash | Gravar veredito FOLHA e commitar | `cd /home/ronald/saas-hasner; O=FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO; P=logs/$O/PROXIMO.md; sed -i 's/^- travada por:/- era travada por:/' $P; { printf -- "- 16:04 inteira_c8 (ae3a328a5) FAILED 2 (Ran 19784): 1 fora da base -- chamados.tests.test_e4c_f5_duble_conforme.DublePerguntaConformeTest.test_contagem_dos_asserts_igual_ao_main; Fatia2RegistroTest = base. RETOMADA 10/12 04:27: Codex leitura do in ...` |
 | 16:03:49 | Bash | Colher o que a espera acordou | `cd /home/ronald/saas-hasner; cat /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/bujv8vhf7.output \| cut -c1-200; date +%H:%M; python3 bin/rc_sem_colher.py \| grep -E 'RC SEM COLHER\|OBRA\|RC SEM' \| while read a b c obra f rest; do echo "== $a $b $c $obra $f $rest"; [ -f logs/$obra/$f ] \|\| continue; cat logs/$obra/$f; d=logs/$obra/$(dirname $f); for x in $d/ ...` |
-| 15:59:04 | Bash | Espera única pelo próximo rc a colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
-| 15:58:43 | Bash | Colher o que a espera acordou | `cd /home/ronald/saas-hasner; cat /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/bb78lcam5.output \| cut -c1-200; date +%H:%M; python3 bin/rc_sem_colher.py \| grep -E 'RC SEM COLHER\|OBRA\|RC SEM' \| while read a b c obra f rest; do echo "== $a $b $c $obra $f $rest"; [ -f logs/$obra/$f ] \|\| continue; cat logs/$obra/$f; d=logs/$obra/$(dirname $f); for x in $d/ ...` |
