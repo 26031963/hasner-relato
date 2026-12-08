@@ -1,9 +1,9 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 15:16** · publicado em **08/12/2026 15:11** (UTC-3)
+> Ultima resposta processada: **07/12/2026 15:16** · publicado em **08/12/2026 15:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
-## 07/12 15:16 · sessao e8ec2644f11a · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+## 07/12 15:16 -- HISTORICO (mais de 24 h) · sessao e8ec2644f11a · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
 RESUMO: vermelho | bloqueia 7 | proximo: corrigir a dedução do BOB e os leitores, restaurar os selos e comprovar commit e DIFF | onde: app/ponto/motor_calculo_v2.py:2095
 
@@ -60,7 +60,7 @@ A escala é 07:00–15:20 com pausa 13:00–14:00. A flag omitida pela fixture v
 
 **Placar recebido:** 19.788 testes, uma falha atribuída à base, 43 falhas esperadas e 95 pulados. A cópia contém o assert do `Fatia2RegistroTest` e o registro da falha de base. A suíte nativa e o recibo da pista ficam [nao verificado] independentemente. Rodei em memória os oito testes de `PausaPreAssinaladaComCaudaTest` e os quatro da catraca de fechamento, com dublês de infraestrutura e zero falhas. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254–260` · `app/docs/RELATO.md:788` · `app/ponto/tests/test_he_intra_dobrada.py:211–522` · `app/ponto/tests/test_h_portao_teto_do_dia.py:31–54`
 
-## 07/12 15:12 · sessao c3c5b3306fc3 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+## 07/12 15:12 -- HISTORICO (mais de 24 h) · sessao c3c5b3306fc3 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
 
 A cura da c8 está na cópia, sem commit. O [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:1) registra os REDs, os mutantes e o bloqueio de verificação. [nao verificado]
 
@@ -70,7 +70,7 @@ A cura da c8 está na cópia, sem commit. O [r.md](/home/ronald/wt-codex-folha-o
 
 Passaram **156 testes sem banco** e, em execução separada, **60 testes de feriado com dublês de importação**. Os módulos Django pararam na importação. O resultado integral e a contagem do segundo GET sob o teto de **92** seguem [nao verificado], para Code e opus. [Execução local](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:47) [nao verificado]
 
-## 07/12 15:12 · sessao 3242881839c7 · PAR-PELO-TURNO · construtor · origem=Code
+## 07/12 15:12 -- HISTORICO (mais de 24 h) · sessao 3242881839c7 · PAR-PELO-TURNO · construtor · origem=Code
 
 RESUMO: bloqueia 1 | proximo: Code rodar os módulos com Django real e conferir o RED e o mutante | onde: manage.py:11
 
