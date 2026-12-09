@@ -1135,6 +1135,7 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c11/r.rc (15:16 rc=0) -- vermelho bloqueia 7: BOB pela L-032 = 106 trab/101 fora/0 HE (teste congela 166), oraculo noturno prorrogado 480x390, duracao com 2 leitores de cadastro, 8 pontos O280 alterados, G03 perdeu o controle, commit/DIFF [nao verificado] -> construtor_c12 Codex (wt 092125, anexo o laudo; O280 por conta da regra ponto a ponto).
 - 15:23 colhido ORACULO-E6-43-DEFEITOS inteira_c15/r.rc (15:23 rc=1): Ran 19781 FAILED 2 = Fatia2RegistroTest (base) + core.tests.test_smoke_clique_ausencia_efeito atestado_como_falta, Chromium Fetch.fulfillRequest (classe FLAKE-SMOKE-CHROMIUM, 10 inteiras com a assinatura); o diff nao toca template/static/ausencia -> modulo isolado flake_c15 na mesma wt (precedente flake_c2).
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
+- 19:48 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 construtor_o6/entrega.rc (19:48 rc=0): verde 8b6b30bdd (construtor o6 cortado pelo B1 antes do commit; fecho por o6b sem mudar o diff, mtimes antes do selo); selo rc=0 132 mutantes, RED falhas=7 -> opus final completo (petrea)
 - 19:11 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 verif_c5s/r.rc (19:11 rc=0): achado, 3 menores; DECIDIDO PELA LEI (PARADA 5, cura mais restritiva sem tocar wrapper): construtor_o6 opus exige o ID do aval na pergunta raspada da linha ini (achado 1) e declara LIMITE de 2 e 3 | contestavel
 - 19:1x (09/12) colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 construtor_o5/entrega.rc (19:08 rc=0): verde 9b81e535a -- grava_confere exige prova do wrapper (sidecar r.md.id papel verificador + sha256 + ini/fim rc 0 em chamadas.log), trilha CONFERE; LIMITE: registro forjado coerente passa. -> verif_c5s (verificador opus).
 - 18:31 (09/12) aval CUSTO-DE-COORDENACAO-TURNOS-0912-1830 recebido (PROMPTS.md, BACKLOG OBRAS). DESPACHO CUSTO-DE-COORDENACAO-TURNOS-0912-1830: censo dos ritos repetidos (transcript do main, por comando) + baseline turnos/hora + brief -> Codex leitura | scripts bin/ comuns -> Codex construtor | verificacao final -> opus. Codex em LIMITE ate 10/12 04:27 (aval FINALIZA-O-QUE-DER proibe relancar antes) -> entra no PAREI codex-LIMITE; RETOMADA em logs/CUSTO-DE-COORDENACAO-TURNOS-0912-1830/PROXIMO.md. Conduta ja hoje: colheita e registro num Bash.
@@ -6105,6 +6106,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**09/12 19:46:36 disjuntor (NEGOU B1)** -- agente ae66eb3928d3c7492 -- Bash -- alvo sha1:f5fa101be4 (4577 car., na trilha privada)
 
 **09/12 19:45:44 disjuntor (NEGOU B1)** -- agente ae66eb3928d3c7492 -- Write -- alvo sha1:42a3045b09 (88 car., na trilha privada)
 
