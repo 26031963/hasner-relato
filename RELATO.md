@@ -1135,6 +1135,7 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c11/r.rc (15:16 rc=0) -- vermelho bloqueia 7: BOB pela L-032 = 106 trab/101 fora/0 HE (teste congela 166), oraculo noturno prorrogado 480x390, duracao com 2 leitores de cadastro, 8 pontos O280 alterados, G03 perdeu o controle, commit/DIFF [nao verificado] -> construtor_c12 Codex (wt 092125, anexo o laudo; O280 por conta da regra ponto a ponto).
 - 15:23 colhido ORACULO-E6-43-DEFEITOS inteira_c15/r.rc (15:23 rc=1): Ran 19781 FAILED 2 = Fatia2RegistroTest (base) + core.tests.test_smoke_clique_ausencia_efeito atestado_como_falta, Chromium Fetch.fulfillRequest (classe FLAKE-SMOKE-CHROMIUM, 10 inteiras com a assinatura); o diff nao toca template/static/ausencia -> modulo isolado flake_c15 na mesma wt (precedente flake_c2).
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
+- 20:48 AVAL-CONFERIDO construtor_o7 cortado pelo B1 (30 min sem arquivo novo na wt) antes do commit: curas 1 e 2 no disco da wt, red_o7.log 21 FALHA pelo motivo certo, test_censo_antes_da_vaga rc=0 (141 mutantes vermelhos), ruff rc=0, medida PROMPTS 231 linhas = 161 com ID + 70 ilegiveis (L-124 segura: sem pouso, nada exigido); faltam test_disjuntor.rc, test_hook_parei_so_lei.rc, pasta de selos de host, commit e entrega -> construtor_o7b opus (agente novo, a sessao nao faz o que o hook negou)
 - 20:01 aval COMBOIO-PRIMEIRO-0912-2010 recebido: ORDEM VIVA reescrita (marcador ORDEM-VIVA-TOPO -> COMBOIO-PRIMEIRO-0912-2010; RAIAS: INTERVALO+PAR+FOLHA no topo, ORACULO/ATELA/DIA/CUSTO-TURNOS em SOBRA); na abertura do Codex (10/12 04:27) as vagas enchem por essa ordem; verificador/opus final/B3 intactos
 - 19:52 AVAL-CONFERIDO opus final bloqueia 2 (final/laudo.rc rc=1 19:51:03; mao dupla pelo bin/mao_unica.py, B3 nao segura): (1) `_AVAL_RONALD_RE` (bin/disjuntor.py:3160) ve so `- HH:MM aval Ronald:`; 97 de 230 cabecalhos fora, inclusive PROMPTS.md:3637 -> construtor_o7 cobre todas as formas ou nega fail-closed; (2) `_PAPEL_CENSO` ampliado no hook -> DECIDIDO PELA LEI LEI-AKITA 9 (escopo literal 'PROIBIDO outra mudanca no censo') + PARADA 5 (cura mais restritiva): o7 reverte o hook ao main e a negativa ensina ESPERANDO com produtor | contestavel; (3) o7 junta o log da pasta de selos de host. DESPACHO AVAL-CONFERIDO: o7 -> opus (petrea; Codex LIMITE ate 10/12 04:27)
 - 19:48 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 construtor_o6/entrega.rc (19:48 rc=0): verde 8b6b30bdd (construtor o6 cortado pelo B1 antes do commit; fecho por o6b sem mudar o diff, mtimes antes do selo); selo rc=0 132 mutantes, RED falhas=7 -> opus final completo (petrea)
@@ -6108,6 +6109,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**09/12 20:47:42 disjuntor (NEGOU B1)** -- agente a2ce6c36cd1564ca8 -- Bash -- alvo sha1:876919e7c2 (119 car., na trilha privada)
 
 **09/12 19:46:36 disjuntor (NEGOU B1)** -- agente ae66eb3928d3c7492 -- Bash -- alvo sha1:f5fa101be4 (4577 car., na trilha privada)
 
