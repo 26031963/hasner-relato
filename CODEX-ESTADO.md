@@ -1,7 +1,51 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 17:20** · publicado em **10/12/2026 17:21** (UTC-3)
+> Ultima resposta processada: **10/12/2026 17:35** · publicado em **10/12/2026 17:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 17:35 · sessao 367138a76135 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+A integração em três vias da main `3a19d37ec` foi aplicada aos arquivos permitidos da cópia. Os quatro conflitos do anexo estão resolvidos. **PEDE !** O merge Git e o commit ficam com a sessão que pode escrever os metadados Git e integrar `.claude/`, `bin/disjuntor.py` e os três selos protegidos. A base da cópia segue em `3b1f4a4e9`, conforme as restrições do brief. [CLAUDE.md:224](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/CLAUDE.md:224) · [test_acorda.sh:764](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/bin/tests/test_acorda.sh:764) · [test_b3_solta_sozinho.sh:13](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/bin/tests/test_b3_solta_sozinho.sh:13) · [test_rc_sem_colher.sh:3](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/bin/tests/test_rc_sem_colher.sh:3)
+
+### Resolução dos conflitos
+
+- **`materializacao.py`** — A main define os pares `(instante, pergunta)` e o dia do turno de cada plantio. A obra mantém K6 antes de F6 e reutiliza o memo da guarda no plantio simples e nas duas metades do intervalo. [materializacao.py:931](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/chamados/services/materializacao.py:931) · [materializacao.py:1036](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/chamados/services/materializacao.py:1036) · [materializacao.py:1061](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/chamados/services/materializacao.py:1061)
+- **`test_bug_par_projetado.py`** — O dublê encaminha `data_turno` da main e `memo` da obra. A recusa usa a mensagem da guarda e o teste continua exigindo a reversão do par inteiro. [test_bug_par_projetado.py:724](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/chamados/tests/test_bug_par_projetado.py:724) [nao verificado]
+- **`test_bug_par_sem_banco.py`** — A fixture da obra conserva a janela e a guarda reais. Os slots da main alimentam o teste que exige K6 primeiro e F6 no plantio. [test_bug_par_sem_banco.py:146](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/chamados/tests/test_bug_par_sem_banco.py:146) [nao verificado]
+- **`janelas.py`** — A main define os dois dias consultados. A obra define o veto pelo corte da empresa, `GUARDA_COMPETENCIA` e TXT vigente, com memo por competência. [janelas.py:87](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/janelas.py:87) · [fechamento.py:1909](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/services/fechamento.py:1909)
+
+Na revisão dos auto-merges, conferi a testemunha no fio, a âncora do passivo, o dia do evento no escritor de batida e o recálculo na aprovação de justificativas. A main termina em `0078`, portanto a migração da obra fica em `0079`, com a dependência existente. [fio.py:362](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/chamados/services/fio.py:362) · [passivo_validado.py:105](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/chamados/services/passivo_validado.py:105) · [registro_batida.py:208](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/registro_batida.py:208) · [views.py:1919](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/views.py:1919) · [0079_fechamentomensal_projecao_lavrada.py:5](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/migrations/0079_fechamentomensal_projecao_lavrada.py:5)
+
+### Sombra
+
+**PEDE !** A execução cabe à sessão operadora porque usa Docker, o banco lateral e os diretórios de montagem e saída. O lançador arquiva a main pelo hash fixo, prepara `app/logs` e `app/media`, usa a cópia integrada no lado `novo` e mantém a trava nas duas rodadas. Cada sonda grava seu próprio rc. Na simulação, o wrapper voltou zero sem JSON e o lançador gravou `c21.rc=1`. [folha_c21_sessao.sh:56](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/scripts/folha_c21_sessao.sh:56) · [folha_c21_sessao.sh:66](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/scripts/folha_c21_sessao.sh:66) · [folha_c21_sessao.sh:98](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/scripts/folha_c21_sessao.sh:98)
+
+```bash
+COPIA=/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708
+bash "$COPIA/app/scripts/folha_c21_sessao.sh" \
+  /home/ronald/saas-hasner "$COPIA"
+```
+
+A sonda exige `sombra_db/sombra`, schema `juliani`. Ela aplica `0079` na mesma transação PostgreSQL da medição e confere que o catálogo ganhou exatamente a coluna e o registro esperados. O rollback desfaz ambos por serem escritas transacionais. No sucesso ele é explícito. Na exceção ele ocorre na saída do `atomic`. A sonda relê o catálogo após a transação, e a sessão compara os catálogos antes e depois por uma conexão independente. `--conferir` exige `diverge=0` no carimbo nas duas pontas. A igualdade do catálogo comprova o retorno ao retrato inicial da sombra. A comparação fresca com o catálogo de prod segue [nao verificado]. [folha_c20_custo_e_diff.py:232](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/scripts/folha_c20_custo_e_diff.py:232) · [folha_c20_custo_e_diff.py:256](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/scripts/folha_c20_custo_e_diff.py:256) · [folha_c21_sessao.sh:19](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/scripts/folha_c21_sessao.sh:19) · [sombra.sh:542](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/bin/sombra.sh:542)
+
+### Testes e RED-CERTO [nao verificado]
+
+A bateria abaixo passou com **198 testes**. A varredura por módulo da obra e da integração teve **722 testes em 57 módulos verdes**. Outros 67 módulos ficaram limitados por Django ou freezegun e três por Node. Ruff 0.17.4 e compilação em memória passaram nos **130 arquivos Python tocados**. [test_folha_online_defasagem.py:5](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_folha_online_defasagem.py:5) · [test_flip_auto.py:1](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_flip_auto.py:1) · [test_smoke_feriado_encerramento.py:125](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/core/tests/test_smoke_feriado_encerramento.py:125) · [ruff.toml:1](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ruff.toml:1) [nao verificado]
+
+```bash
+cd /home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest \
+  ponto.tests.test_folha_online_defasagem_{c10,c13,c14,c18,c21,c3_sem_banco,c5_sem_banco,c7} \
+  ponto.tests.test_cadastro_futuro_{sem_banco,c3} \
+  chamados.tests.test_{bug_par_sem_banco,dia_batida_c1,e4c_f8_competencia_guardada_do_dia} \
+  ponto.tests.test_{dia_batida_c1,dia_batida_leitores_c4,dia_batida_leitores_c10,justificativa_entrada_c13}
+```
+
+- **Overnight.** Restringir o laço ao dia local ou ao dia do turno matou, por asserção, o subcaso em que só a outra competência estava guardada. [test_folha_online_defasagem_c7.py:190](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_folha_online_defasagem_c7.py:190)
+- **Snapshot.** Trocar `.values(*campos)` por `.values()` reintroduziu `projecao_lavrada` no retrato comum e matou o teste por diferença no conteúdo. [test_folha_online_defasagem_c21.py:13](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_folha_online_defasagem_c21.py:13) [nao verificado]
+- **Migração temporária.** Remover `aplicar_migracao_temporaria()` matou os dois subcasos pela falta da coluna e do registro durante a medição. Remover `transaction.set_rollback(True)` matou o subcaso de sucesso pela divergência após a saída da transação. [test_folha_online_defasagem_c21.py:26](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_folha_online_defasagem_c21.py:26)
+
+**PEDE ! R6.** `N`, segundos, ms/colab, DIFF real, hash real de setembro, rollback no PostgreSQL da sombra e efeitos sobre sequências seguem [nao verificado]. A sessão coleta `C20 CUSTO template`. A certificação do RED-CERTO fica com o Code e o opus verificador. [cadastro_tipo.py:313](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/escala/services/cadastro_tipo.py:313) · [folha_c20_custo_e_diff.py:191](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/scripts/folha_c20_custo_e_diff.py:191)
 
 ## 10/12 17:20 · sessao 58381b63f4e2 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -228,17 +272,4 @@ A guarda do 12x36 na c21 passou nos dois RED7 com **0 HE e 0 indenização**. A 
 
 A suíte Django parou no import de `django.core`. Suíte oficial, certificação pelo Code e verificação pelo opus [nao verificado]. [r.md:20](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:20) [nao verificado]
 
-## 10/12 15:36 · sessao 085cc4299ae9 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-**C29 construída nas linhas liberadas. Quatro testes ficam vermelhos por dependerem de aval adicional.** O relatório registra o mapa do motor, os comandos com rc e as pendências. O HEAD permanece na base c27. [r.md:1](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:1) · [r.md:40](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:40) [nao verificado]
-
-- Os dois RED7 passaram em memória com **746 + 295 min trabalhados, 0 HE e 0 indenização**, inclusive na lavratura do `DiaPago`. A pausa **90 × 60** ficou com **0 HE e 0 indenização**. O controle Comercial manteve **60 min de HE50 efetiva**. [r.md:7](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:7)
-- O 12x36 usa o dia do juiz no piso, no previsto e na pausa do limite da HE. O Partido voltou byte a byte ao `main` e os hashes do selo conferiram. O caso **600 × 540** saiu da suíte desta obra e ficou registrado como fatia separada, com o antes e o depois medidos. [r.md:9](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:9) · [r.md:14](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:14) [nao verificado]
-
-**RED-CERTO em memória.** A base teve seis falhas por asserção e o controle verde. A cura teve sete testes verdes. Os mutantes fizeram as asserções falhar ao restaurar o limite líquido após o veto, converter o veto em indenização, deixar a diferença de 90 × 60 virar HE, devolver a data civil separadamente ao piso, ao previsto e ao limite do 12x36, ou apagar os 60 min de HE50 efetiva do Comercial. [r.md:20](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:20) · [r.md:48](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:48) [nao verificado]
-
-**PENDENTE DO !** Piso do Comercial `3685`, limite avulso do Comercial `3724`, piso do Partido `3420` e pontualidade compartilhada `2425`. Os quatro testes têm as asserções finais e falham na cópia. Na simulação em memória, cada retorno isolado à data civil fez falhar o teste correspondente. [r.md:31](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:31) [nao verificado]
-
-A sonda usou pares e entradas do juiz fornecidos em memória. `django.test` está indisponível na cópia. Suíte Django, pareamento integrado, ORM e produção [nao verificado]. A certificação fica com o Code e o opus verificador. [r.md:18](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:18) · [r.md:47](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:47) [nao verificado]
-
-_11403 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11404 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
