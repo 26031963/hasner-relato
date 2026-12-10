@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 13:30** · publicado em **10/12/2026 13:15** (UTC-3)
+> Ultima resposta processada: **10/12/2026 13:33** · publicado em **10/12/2026 13:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 13:33 · sessao 4715e2702af1 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+A cura c24 e os comandos do RED-CERTO estão no [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/r.md:1).
+
+A triagem passou a consultar `expiracao_da_aberta` com o fim previsto da célula e a tolerância de dez minutos. O dublê do lastro passou a oferecer `dia_das_batidas`, preservando a asserção de identidade da célula. [triagem_batida.py](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/ponto/services/triagem_batida.py:424) [test_os6_lastro_sem_banco.py](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/ponto/tests/test_os6_lastro_sem_banco.py:77) [nao verificado]
+
+Os testes-alvo passaram, assim como o selo C8. Os mutantes falharam ao recolocar a soma local do prazo e ao entregar ao executor uma cópia da célula. O contrato AST rodou com um dublê de `SimpleTestCase`. A execução dos vizinhos com Django e dos selos CDP com Node segue [nao verificado]. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/r.md:41) [nao verificado]
 
 ## 10/12 13:30 · sessao 4711a2920384 · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
 
@@ -744,22 +752,4 @@ Cada memória abaixo é condicional. **PA** identifica uma decisão ainda necess
 
 O único arquivo entregue é [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:1). Os quatro bloqueios seguem abertos. Verde e mutantes [nao verificado]. [nao verificado]
 
-## 10/12 12:01 · sessao 942c95926a88 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: bloqueia 4 | proximo: alinhar os leitores da pausa, corrigir o noturno e provar RED e exportada | onde: app/ponto/juiz_batida.py:369
-
-1. **O desconto ainda depende do leitor.** O 12x36 e o comercial descontam os 60 min quando o dia é elegível. Uma célula antiga sem `intervalo_livre` e sem marcos de pausa ainda produz zero, mesmo com duração 60 no tipo. No sentido inverso, com DNA em modo duração e template com grade por dia, a ata pode voltar às janelas do template. Na leitura em memória, o mesmo cadastro deu **60 min no caminho do motor e 90 min no caminho da ata**, diferença que o diagnóstico Cadastro × Realidade subtrai. O turno partido com vão maior que 2 h também tem caminho próprio, que conserva a duração integral de um par fechado sem batidas de pausa. `app/ponto/motor_calculo_v2.py:2134`, `app/ponto/motor_calculo_v2.py:3280`, `app/ponto/motor_calculo_v2.py:4063`, `app/ponto/juiz_batida.py:127`, `app/ponto/juiz_batida.py:369`, `app/escala/services/cadastro_realidade.py:300`.
-
-   **Censo dos leitores.** O previsto fica bruto e o seu leitor de intervalo devolve zero quando faltam `hii` e `hfi`. O realizado usado no espelho também fica bruto nesse caso. Já o **pago** diário do espelho e do PDF vem de `DiaPago`. O fechamento usa os totais do motor e a geração do TXT usa as rubricas do fechamento lido. Assim, o mesmo dia pode ter previsto e realizado brutos e trabalhado pago líquido. `app/escala/utils.py:2359`, `app/escala/utils.py:2371`, `app/ponto/turnos.py:739`, `app/ponto/services/espelho.py:808`, `app/ponto/services/espelho.py:829`, `app/relatorios/pdf_espelho.py:598`, `app/ponto/services/fechamento.py:1219`, `app/folha/views.py:182`, `app/folha/views.py:237`.
-
-2. **O noturno sem janela ainda remunera a pausa.** Para um par elegível de **22h a 05h**, com 60 min declarados e `intervalo_indenizavel=False`, o ramo deixa **360 min trabalhados**, mas passa janelas vazias ao adicional. A função do noturno, exercitada em memória com esse insumo, devolveu **420 min de relógio**. Como o par inteiro está na faixa noturna, os 60 min necessariamente saem dela. A folha e o TXT propagam o adicional apurado. `app/ponto/motor_calculo_v2.py:2167`, `app/ponto/motor_calculo_v2.py:3158`, `app/ponto/motor_calculo_v2.py:3192`, `app/ponto/motor_calculo_v2.py:1100`, `app/ponto/services/fechamento.py:1211`, `app/folha/export.py:444`.
-
-   **Controles.** Em jornada curta elegível, o selo de 240 min exige **180 trabalhados** com pausa de 60. F2 declara zero na célula e exige **360 trabalhados**. Com janela fixa de 01h a 02h no 12x36 de 19h a 07h, o teste exige **660 trabalhados e 360 noturnos de relógio**. `app/ponto/tests/test_he_intra_dobrada.py:406`, `app/ponto/tests/test_o280_bateria_da_lei.py:1260`, `app/ponto/tests/test_o280_bateria_da_lei.py:1393`, `app/ponto/tests/test_noturno_desconta_intervalo.py:89`.
-
-3. **O I26-A2 tem a asserção certa. RED/GREEN com Django real segue [nao verificado].** O teste original da `main` cobra só pontualidade. Com a asserção da c22 aplicada à `main`, a leitura do código prevê **700 trabalhados e zero descontado**, contra **640 e 60** exigidos na árvore. F2 é o controle de pausa zero. O RED com dublês do anexo mede outro teste, o de **420 contra 480 min**. A execução pareada e a atribuição da única falha da inteira à base seguem [nao verificado]. `main:app/ponto/tests/test_o280_bateria_da_lei.py:5689`, `main:app/ponto/calculador/periodo.py:755`, `app/ponto/tests/test_o280_bateria_da_lei.py:5669`, `app/ponto/tests/test_he_intra_dobrada.py:538`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:246`, `x_c22_r.md:4`.
-
-4. **Competência exportada intocada [nao verificado].** O download histórico entrega o conteúdo gravado. A guarda de escrita protege **09/2026 nas empresas que exportaram**. Fora da guarda, gerar outro TXT lê a apuração corrente e pode registrar uma nova versão. A igualdade antes/depois do TXT vigente e do gravado da competência exportada segue [nao verificado]. `app/folha/views.py:536`, `app/ponto/services/fechamento.py:39`, `app/ponto/services/fechamento.py:1079`, `app/folha/views.py:182`, `app/folha/models.py:174`.
-
-**Escopo do motor.** O diff concentra as mudanças executáveis no carimbo de `PeriodoCalculo`, no helper de pré-assinalação e nos corpos de `calcular_periodo` do 12x36 e do comercial. Plantão e intermitente também alcançam o corpo alterado por delegação ou herança. O aval literal desses efeitos indiretos segue [nao verificado]. `app/ponto/motor_calculo_v2.py:264`, `app/ponto/motor_calculo_v2.py:2083`, `app/ponto/motor_calculo_v2.py:3142`, `app/ponto/motor_calculo_v2.py:3614`, `app/ponto/motor_calculo_v2.py:3933`, `app/ponto/motor_calculo_v2.py:3970`.
-
-_11354 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11355 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
