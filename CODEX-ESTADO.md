@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 07:09** · publicado em **10/12/2026 07:11** (UTC-3)
+> Ultima resposta processada: **10/12/2026 07:22** · publicado em **10/12/2026 07:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 07:22 · sessao e20d14700ba8 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+Implementei os itens 1 e 4. O 12x36 e o Comercial leem `TipoEscala.intervalo_indenizavel` no vínculo do dia, no mesmo ponto. Com `False`, o par longo sem pausa batida recebe zero de indenização mesmo sob veto da L-084 ou com dois turnos no dia. O calculador lê esse zero no carimbo. Removi o `except AttributeError` e deixei a flag explícita no dublê. [Motor](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/motor_calculo_v2.py:2124) · [Leitor do carimbo](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/calculador/alimentacao.py:172) · [Dublê](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_he_intra_dobrada.py:511)
+
+No ensaio isolado com dublês do Django, os quatro subcasos `False` falharam antes da cura com `60 != 0`. Após a cura, passaram os oito subcasos, com 60 minutos nos controles `True`. O mutante em memória substituiu `vinculo.tipo_escala.intervalo_indenizavel is not False` por `True` e reproduziu as quatro falhas. O mutante inverso fez os quatro controles falharem com `0 != 60`. [Teste](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_he_intra_dobrada.py:464) · [Relato](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:1) [nao verificado]
+
+As suítes `ponto.tests.test_he_intra_dobrada` e `ponto.tests.test_o280_bateria_da_lei` pararam antes da coleta por falta de `django.core`. C9, DIFF da competência 11, reversão e certificação pelo Code e pelo opus seguem [nao verificado]. [Entrada do runner](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/manage.py:11)
+
+LEI-AKITA: origem=app/escala/models.py:108, testemunha=app/ponto/tests/test_he_intra_dobrada.py:464, RED=app/ponto/tests/test_he_intra_dobrada.py:492, quem-mais-le=app/ponto/motor_calculo_v2.py:3146 e app/ponto/motor_calculo_v2.py:3618 + app/ponto/juiz_batida.py:419 + app/escala/models.py:574 + carimbo em app/ponto/calculador/alimentacao.py:172, juizes novos=0, padrao=fonte unica
 
 ## 10/12 07:09 · sessao ff4eab9cec3d · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
 
@@ -253,13 +263,4 @@ LEI-AKITA: origem=app/core/tests/test_medida_turno_do_par.py:128, testemunha=app
 
 [resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
 
-## 10/12 05:15 · sessao fe8f92dbdddc · - · - · origem=Ronald (tmux)
-
-- O construtor exige `CODEX_OBRA`, `CODEX_PAPEL=construtor`, `--construtor` e uma worktree ligada ao mesmo `git-common-dir` do repo vivo, limpa no SHA de base. O titular executa o Codex localmente em `<wt>/app`, com acesso de escrita adicional a `<wt>/bin` e `taskset` no `TESTE_CPUSET`. `bin/codex_pergunta.sh:109-146`, `:549-553`, `:642-662`, `:736-741`, `:1018-1022`, `:1067-1082`; `bin/recursos.sh:37-41`.
-- `main` fornece 4 vagas e 30 s de meta-trava. O kernel determina ocupação pelo `flock` em `vaga.k` e no diretório da worktree. O titular conserva os descritores e os passa ao executor. `vaga.k.json` é diagnóstico. Censo, pausa, log e portão de concorrência consultam o vivo. `bin/codex_vagas.conf:1-2`; `bin/codex_pergunta.sh:555-567`, `:664-702`, `:710-735`; `bin/codex_admissao.py:4-31`, `:249-268`, `:294-306`.
-- Para mover, provisionar repo e worktree reais na pista, autenticação do Codex no host executor, decisão única de admissão preservando pausa/censo/portão e retorno verificável do diff, inventário e recibos pelo mesmo job/base. O login da VPS consta no histórico. Login da pista [nao verificado]. `app/docs/RELATO.md:4541-4542`; `bin/codex_health.sh:5-13`; `bin/codex_pergunta.sh:1023-1050`, `:1106-1138`, `:1170-1187`.
-- O inventário lê Git e o sistema de arquivos inteiro, inclusive ignorados, e recusa se HEAD/gitfile mudarem ou a lease se perder. O retorno deve preservar o limite `logs/<OBRA>/final` do opus. `--encadeia` também exige commit por caminho e atualização de `PROXIMO.md`. `bin/codex_pergunta.sh:168-187`, `:254-260`, `:618-638`, `:1122-1138`, `:1184-1189`.
-- Em falha local, EOF no pipe do wrapper encerra o grupo executor. O lock cai com o último descritor. Uma queda de conexão não comprova esse EOF no host remoto. Para o construtor futuro, estado desconhecido até reconciliar o mesmo job e seus locks, com worktree parcial preservada para o Code. `LEASE_PERDIDA` atual rc 3 impede copiar, commitar ou remover. `bin/codex_admissao.py:139-176`, `:249-254`, `:301-306`; `bin/codex_pergunta.sh:1127-1138`.
-- `acorda.py` consome o mesmo portão, meta, pausa, vaga e titular. Candidatos pétreos incluem `codex_pergunta.sh`, `codex_admissao.py`, `codex_vagas.conf` se precisar mudar, `test_codex_pergunta.sh`, `test_codex_n_vagas.sh` e `test_acorda.sh`. O juiz inclui todo selo que nomeie elemento da lista na candidata ou base. `bin/acorda.py:116-179`, `:195-210`; `bin/codex_pergunta.sh:293-302`, `:347-357`; `bin/tests/test_acorda.sh:60-61`; `CLAUDE.md:239-246`.
-
-_11291 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11292 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
