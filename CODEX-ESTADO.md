@@ -1,7 +1,16 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 07:01** · publicado em **10/12/2026 07:05** (UTC-3)
+> Ultima resposta processada: **10/12/2026 07:09** · publicado em **10/12/2026 07:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 07:09 · sessao ff4eab9cec3d · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
+
+Corrigi a corrida no harness CDP compartilhado. Na base, a pausa do GET da recarga fazia o driver parar de registrar o loader do documento antigo. Um favicon pausado nessa janela, sem `networkId`, ficava sem loader. Quando o Chromium rejeitava o `fulfill` com `Invalid InterceptionId.`, o harness mantinha a rejeição até o prazo e a publicava como falha. A correção registra o loader para esse favicon e exige a troca confirmada do documento para descartar a rejeição. A ordem exata dos eventos na inteira está [nao verificado]. [Driver CDP](/home/ronald/wt-codex-vermelho-de-base-0612-2210-060351/app/core/tests/smoke_feriado_chromium.js:192)
+
+- **RED do favicon.** Em V8 com APIs do Node simuladas, o HEAD falhou com `loaderId=?` e a cura devolveu a medição nova. O mutante que restaura `!recarga && noDocumentoPrincipal` falhou no mesmo assert. [Teste do favicon](/home/ronald/wt-codex-vermelho-de-base-0612-2210-060351/app/core/tests/test_smoke_chromium_interceptacao.py:195) [nao verificado]
+- **Erro no GET principal.** O teste passou na base e na cura, exigindo `pronto: false` e o motivo exato do GET. O mutante que marca o GET rejeitado como aceito publicou `pronto: true` e falhou no assert. [Teste do GET](/home/ronald/wt-codex-vermelho-de-base-0612-2210-060351/app/core/tests/test_smoke_chromium_interceptacao.py:198) [nao verificado]
+
+Passaram 84 testes Python da porta de processos e do selo. A execução nativa dos testes CDP e dos smokes de clique ficou [nao verificado] pela falta de Node, Chromium e `django.contrib`. O commit ficou pendente pela proibição de `git commit` nas regras da volta. A linha `LEI-AKITA` fecha o relatório. [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-060351/app/r.md:1) [nao verificado]
 
 ## 10/12 07:01 · sessao 4ee3b2e3503e · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
 
@@ -253,12 +262,4 @@ LEI-AKITA: origem=app/core/tests/test_medida_turno_do_par.py:128, testemunha=app
 - Em falha local, EOF no pipe do wrapper encerra o grupo executor. O lock cai com o último descritor. Uma queda de conexão não comprova esse EOF no host remoto. Para o construtor futuro, estado desconhecido até reconciliar o mesmo job e seus locks, com worktree parcial preservada para o Code. `LEASE_PERDIDA` atual rc 3 impede copiar, commitar ou remover. `bin/codex_admissao.py:139-176`, `:249-254`, `:301-306`; `bin/codex_pergunta.sh:1127-1138`.
 - `acorda.py` consome o mesmo portão, meta, pausa, vaga e titular. Candidatos pétreos incluem `codex_pergunta.sh`, `codex_admissao.py`, `codex_vagas.conf` se precisar mudar, `test_codex_pergunta.sh`, `test_codex_n_vagas.sh` e `test_acorda.sh`. O juiz inclui todo selo que nomeie elemento da lista na candidata ou base. `bin/acorda.py:116-179`, `:195-210`; `bin/codex_pergunta.sh:293-302`, `:347-357`; `bin/tests/test_acorda.sh:60-61`; `CLAUDE.md:239-246`.
 
-## 10/12 05:14 · sessao 1984a3234cc6 · - · - · origem=Ronald (tmux)
-
-- O cliente SSH usa `pista3` e `pista`, sonda `ping`/`estado`, prioriza a primeira vaga imediata e, sem vaga imediata, escolhe a menor espera estimada dentro do limite. Publica `HEAD` ou foto dos arquivos alterados de `app/` em `refs/pista/<sha>`, pede `pede SHA --only labels` e associa o job ao host e SHA pelo ID. Configuração efetiva do túnel e serviço remoto [nao verificado]. `bin/suite.sh:394,429,496-547,551-553,589-679`.
-- Após aceite, `espera ID` e `log ID 1000000` vão ao mesmo host, com até três leituras. O certificador roda no chamador e confere SHA, camadas Docker comparadas às da VM, seleção e contagem da suíte inteira, `rc=0` e `oom=0`. `bin/suite.sh:685-770,788-809`, `bin/pista_certifica.sh:48-79,86-115`.
-- Pista3 fora antes do aceite permite a pista 2. Pedido sem ID tenta a outra elegível. Esgotadas as opções, testes comuns permitem `ROTA VM` pela trava, enquanto pouso inteiro e ACORDA devolvem 71. Depois do ID, `espera` sem recibo final devolve 71 sem repetição. Pouso pode repetir em outra pista após recibo final apenas nas condições de infra elegíveis. Vermelho real, inclusive Chromium, devolve 1 sem repetir. `bin/suite.sh:385-410,637-656,688-748,766-809,813-831,886-896`.
-- Selos, Ruff e etapas auxiliares ainda rodam no host chamador. O executor remoto precisaria da candidata inteira e metadados Git para a bateria `suite_impacto_host.sh`. A volta intermediária registra `testes_rc=71` no log, mas encerra como `VOLTA_VERMELHA`, rc 1. `bin/regua.sh:128-149`, `bin/suite_impacto_host.sh:5-58`, `bin/volta_intermediaria.sh:21-73`.
-- Selos pétreos relevantes incluem `bin/tests/test_suite_rota_pista.sh:15`, `bin/tests/test_pista_certifica.sh:2`, `bin/tests/test_volta_intermediaria_rc.sh:4` e, para encadeamento, `bin/tests/test_acorda.sh:60-61`. O juiz classifica pelo conteúdo da base ou candidata. `bin/codex_pergunta.sh:293-302,347-357`.
-
-_11290 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11291 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

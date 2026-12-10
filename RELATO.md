@@ -1143,6 +1143,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c11/r.rc (15:16 rc=0) -- vermelho bloqueia 7: BOB pela L-032 = 106 trab/101 fora/0 HE (teste congela 166), oraculo noturno prorrogado 480x390, duracao com 2 leitores de cadastro, 8 pontos O280 alterados, G03 perdeu o controle, commit/DIFF [nao verificado] -> construtor_c12 Codex (wt 092125, anexo o laudo; O280 por conta da regra ponto a ponto).
 - 15:23 colhido ORACULO-E6-43-DEFEITOS inteira_c15/r.rc (15:23 rc=1): Ran 19781 FAILED 2 = Fatia2RegistroTest (base) + core.tests.test_smoke_clique_ausencia_efeito atestado_como_falta, Chromium Fetch.fulfillRequest (classe FLAKE-SMOKE-CHROMIUM, 10 inteiras com a assinatura); o diff nao toca template/static/ausencia -> modulo isolado flake_c15 na mesma wt (precedente flake_c2).
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
+- 07:12 colhido VERMELHO-DE-BASE-0612-2210 construtor_c11/r.rc (07:09 rc=0): harness CDP registra loader do favicon na recarga, RED+mutante, sem retry/sleep; commit a917d91c7 na wt; inteira_c11 lancada
+- 07:08 colhido INTERVALO-PRE-ASSINALADO-CONTRATO inteira_c15/r.rc (07:04 rc=1): pista3 Ran 19790, so Fatia2 (base) -> verde sobre 0b5d12e14; proximo opus final final_c6
 - 07:04 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR construtor_c22/r.rc (07:01 rc=0): itens 2-4 do final_c4 curados (comando conta UniversoMudouSobATrava por vinculo; RED ORM dos 2 pulos _em_dia; leitor devolve so o lavrado, ata legada -> None como na main, DECIDIDO PELA LEI L-061 | contestavel); 'bloqueia 2' do r.md = ORM [nao verificado] e commit, nao trava; commit c4f6c8293 na wt; inteira_c22 lancada
 - 07:01 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO inteira_c9b/r.rc (07:00 rc=1): pista 2 Ran 19785, so Fatia2 (base) -> verde; segue travada por B3 DESENHO (espera Ronald)
 - 07:01 colhido VERMELHO-DE-BASE-0612-2210 inteira_c10/r.rc (07:00 rc=1): pista 2 Ran 19776, Fatia2 + SmokeCliqueAusenciaEfeitoTest (Chromium Invalid InterceptionId do favicon, intermitente: passou na c9b no mesmo horario; c10 so tocou test_a2_precedencia.py); construtor_c11 lancado p/ a origem no harness do smoke
@@ -6229,6 +6231,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 07:12:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fe5b4e43ff (316 car., na trilha privada)
 
 **10/12 06:49:44 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fd6f3c0874 (676 car., na trilha privada)
 
