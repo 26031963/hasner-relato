@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 07:22** · publicado em **10/12/2026 07:22** (UTC-3)
+> Ultima resposta processada: **10/12/2026 07:48** · publicado em **10/12/2026 07:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 07:48 · sessao 576d2b5b6a5a · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code confere suite, RED e mutantes e encaminha ao opus | onde: app/api/views.py:1927
+
+LEI-AKITA: origem=app/api/views.py:1927, app/ponto/views.py:1666, app/chamados/services/passivo_validado.py:118 e :386, testemunha=dia_do_fato app/chamados/juizes.py:90, _k6_que_barra app/chamados/services/materializacao.py:895, dia_do_turno_da_batida app/ponto/turnos.py:2985, RED=app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:106 e app/chamados/tests/test_dia_batida_c1.py:146 e :164, quem-mais-le=censo abaixo, juizes novos=0, padrao=Single Source of Truth / Aggregate Root (app/docs/GLOSSARIO.md:11)
+
+**RED-CERTO.** Os três testes novos passaram na cópia. Na base `ca8c1116b813ba7f51a029ef8f667b0f933adbb4`, deram quatro `FAIL`, dois deles no teste da PWA. Cada mutante foi aplicado isoladamente em memória e reproduziu as falhas do seu item.
+
+| Item | `FAIL` na base e no mutante | Trecho restaurado pelo mutante |
+|---|---|---|
+| 1 | A PWA vinculou o chamado avulso `#3` em vez da cobrança `#1` e respondeu `200` quando havia duas cobranças, com `400` esperado. `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:106` | Busca por `contexto_json__data_turno` ou `criado_em__date`, módulos fixos e `.first()`. `app/api/views.py:1927` |
+| 2 | `erros` veio vazio para a metade de intervalo sem `data_evento`. O juiz devolveu `bloqueada_sem_dia_do_fato` e o motivo da recusa. `app/chamados/tests/test_dia_batida_c1.py:146` | Guarda `exportada and p.data_evento is not None and k6_consulta_a_pergunta(p)`. `app/chamados/services/passivo_validado.py:386` |
+| 4 | O lote agrupou a saída da madrugada em `21/11`. O juiz atribuiu a saída ao turno de `20/11`. `app/chamados/tests/test_dia_batida_c1.py:164` | `timezone.localdate(ts)` no ramo sem batida de origem. `app/chamados/services/passivo_validado.py:118` |
+
+A PWA usa o serviço extraído do web e aceita uma cobrança única sem célula quando `dia_do_fato` responde. O formulário web sem PK exige célula. No passivo, o lote reapresenta o instante e o tipo vindos do classificador. Se o juiz devolver `None`, a pergunta recebe `DATA_EM_DISPUTA`. `app/ponto/services/justificativa.py:16`, `app/ponto/views.py:1666`, `app/chamados/services/vigia_carimbo.py:65`, `app/chamados/services/passivo_validado.py:105`
+
+**Censo quem-mais-le**
+
+- `processar_alertas_turno` usa a chave de data no cria-ou-pega e entrega o chamado à justificativa automática. O mesmo comando busca por data para resolver chamados de turno. São o emissor e o fechamento automático, fora dos POSTs. `app/ponto/management/commands/processar_alertas_turno.py:153`, `:316`, `:335`, `:392`
+- `_cascata_do_turno` consulta `data_turno` e `criado_em__date` para fechar chamados na materialização retroativa do DP. `processar_alertas_avancados` e `emitir_turno_aberto_retroativo` também buscam chamados por data para escalonamento ou emissão. Esses atos ficaram fora da cura. `app/ponto/services/justificativa.py:71`, `:547`, `app/ponto/management/commands/processar_alertas_avancados.py:100`, `app/ponto/management/commands/emitir_turno_aberto_retroativo.py:120`
+- A busca `cobranca_viva_do_dia` já lê `dia_do_fato` para o ciclo do chamado. A validação e a materialização já chamam `_k6_que_barra`. Os leitores de BUG-PAR-103 e de estoque leem `competencia_do_fato` para a devolução, o veto de estoque ou a listagem. A montagem paralela da guarda de plantio encontrada foi a de `reparar`. `app/chamados/juizes.py:2445`, `app/chamados/services/validacao.py:235`, `:377`, `:440`, `app/chamados/services/materializacao.py:351`, `:938`, `app/chamados/management/commands/bug_par_103.py:59`, `:76`, `:122`, `app/chamados/management/commands/estoque_ato_x_coluna.py:37`, `app/chamados/models.py:5272`
+
+**Arquivos mudados.** `app/api/views.py:1927`, `app/ponto/views.py:1666`, `app/ponto/services/justificativa.py:16`, `app/chamados/services/passivo_validado.py:105`, `app/chamados/services/vigia_carimbo.py:65`, `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:106`, `app/chamados/tests/test_dia_batida_c1.py:44`, `app/ponto/tests/test_cadastro_futuro_c5e.py:213`, `app/ponto/tests/test_dia_batida_leitores_c10.py:49`, `app/ponto/tests/test_justificativa_celula_c14.py:27`, `app/ponto/tests/test_justificativa_entrada_c13.py:102`.
+
+**Execução local.** 77 testes nos módulos tocados e 29 regressões adicionais passaram sem banco. Suite inteira, integração com banco e incidência em produção `[nao verificado]`. A certificação segue com Code e opus. `app/docs/LEIS.md:147`
+
+## 10/12 07:48 · sessao 5016e3c51173 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: bloqueia 2 | proximo: decidir o destino dos gemeos medidos F7e e F10h | onde: ponto/tests/test_o280_bateria_da_lei.py:3885
+
+- **F7e** exige 60 min de indenização apesar de 30 min de descanso gozado. A regra do caso pede 30 min de indenização. [Asserção F7e](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_o280_bateria_da_lei.py:3885) · [L-031](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/docs/LEIS.md:79)
+- **F10h** exige 60 min de indenização e 600 min em dobra apesar de 60 min de descanso gozado. A regra pede zero de intra e 660 min em dobra. O `expectedFailure` permanece porque o sucesso inesperado veio do `False` da fixture, enquanto o reconhecimento da pausa segue em obra própria. [Asserção F10h](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_o280_bateria_da_lei.py:1662) · [Corte da obra](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/docs/BACKLOG.md:2116)
+
+O **mutante isolado** troca o valor de `sem_desconto` por `apurar_suprimido`. Em memória, a troca fez os três cenários com `False` voltarem ao retorno da c15. O RED integrado e o resultado dos seis módulos estão **[nao verificado]**. O runner parou no import de `django.core`. [Mutante](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/motor_calculo_v2.py:2128) · [Ponto de falha do runner](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/manage.py:11)
+
+Apliquei a parada do brief antes de alterar código, fixtures ou asserções. O único arquivo criado foi o [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/docs/intervalo-pre-assinalado-contrato/r.md:1), com a tabela por falha e a linha LEI-AKITA. [nao verificado]
 
 ## 10/12 07:22 · sessao e20d14700ba8 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -255,12 +292,4 @@ O censo real mediu **53 itens contra 52 registrados**. A única entrada, `estado
 
 LEI-AKITA: origem=app/core/tests/test_medida_turno_do_par.py:128, testemunha=app/core/medida_turno_do_par.py:447 e app/ponto/marcos.py:20, RED=app/core/tests/test_medida_turno_do_par.py:532, quem-mais-le=app/ponto/juiz_batida.py:297 e app/ponto/turnos.py:1648, juizes novos=0, padrao=n/a (instrumento)
 
-## 10/12 05:16 · sessao 6384d497f462 · CONSTRUTOR-FORA-DA-VPS · leitura · origem=Code
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-## 10/12 05:15 · sessao 49c55091dd6f · - · - · origem=Ronald (tmux)
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-_11292 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11294 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
