@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 17:08** · publicado em **10/12/2026 17:10** (UTC-3)
+> Ultima resposta processada: **10/12/2026 17:11** · publicado em **10/12/2026 17:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 17:11 · sessao 973726e12053 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+Implementei a guarda comum para template e feriado. Se `medir_ato` falha, o savepoint desfaz a medição, o log registra a causa e a edição segue. [diff_frota.py:107](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/services/diff_frota.py:107)
+
+- **RED-CERTO:** na c19, a exceção interrompe o admin e o wizard. Na c20, os três caminhos passam. O mutante retira `engolir(...)` e mantém `transaction.atomic(...)`. Com ele, a exceção interrompe também o feriado. [r.md:5](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:5)
+- **Verificação local:** 106 testes sem banco e Ruff passaram. Cinco módulos pararam no import por falta de Django. [r.md:16](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:16) [nao verificado]
+- **PEDE !** O `r.md` traz os comandos, na ordem, para a sessão instalar a sonda e gerar os JSONs de impacto e reversão. O número que completa o R6, o DIFF da frota e o hash real de 09/2026 seguem **[nao verificado]** até a rodada na sombra. [r.md:34](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:34)
 
 ## 10/12 17:08 · sessao 5f96fa4aa02e · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -237,15 +245,4 @@ A sonda com dublês passou em **44 testes**. Quatro mutantes falharam por asser�
 
 **PENDENTE DO !** Os dois RED7 chegaram com HE zero e falharam na asserção de indenização zero. O motor ainda produziu **60 min** no par e o DiaPago, **1 h**. As duas asserções seguem ativas. [Guarda pendente e resultados](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:4)
 
-## 10/12 15:35 · sessao 51445b7fccb1 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-A c17 aplicou a saída **(b)**. `ASSERTS_MAIN` passou de 77 para 81 pelos quatro asserts da c16. A c6 da mesma obra já havia atualizado a contagem desse módulo de 72 para 77. O selo continua exigindo igualdade exata por módulo. [Selo](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/chamados/tests/test_e4c_f5_duble_conforme.py:35) · [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:1) [nao verificado]
-
-Reproduzi `81 != 77` antes da alteração. Depois, passaram os 35 testes dos dois módulos de regressão e os seis casos do selo, executados em `unittest` por extração AST. [Verificações](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:11) [nao verificado]
-
-- `foto_sem_agora` remove `agora=agora` da chamada a `fechamento_lido`. `derivacao_le_relogio` troca `_agora_da_passada` por `timezone.now()`. Cada mutante falhou com `rc=1` porque a comparação detectou mudança em `dinheiro_online:11/2026`. [Mutantes](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:13)
-- O mutante do feriado, que move a regeneração para dentro de `if mudou`, também falhou. O teste esperava uma chamada e recebeu zero. [RED do feriado](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:15) [nao verificado]
-
-Suite inteira da c17 e execução pelo runner Django [nao verificado]. [nao verificado]
-
-_11401 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11402 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

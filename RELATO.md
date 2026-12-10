@@ -1267,6 +1267,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 17:10 colhido PAR-PELO-TURNO construtor_c24/r.rc (17:08 rc=0): C9 dos 4 leitores + guarda da cauda pelo juiz do turno; sonda 140 testes rc=0, mutantes mordem; commit 6cac8e3a6 na wt; Partido :3374 intocado -> inteira_c24 (pista3)
 - 17:10 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 opus final do merge 6face2de7 (APROVADO, APROVA-DIFF guardado=ff8cc8db...): o verificador da main nao grava (sem Write ate este merge pousar) -> recibo PEDE ! ao Ronald (transcricao pela sessao, como laudo_porta_a)
 - 17:11 colhido PAR-PELO-TURNO inteira_c24/r.rc (17:10 rc=2): suite.sh recusou o motivo com sufixo c24; relancada com 'pre-opus PAR-PELO-TURNO' (r_recusado_motivo.rc guardado)
+- 17:12 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c20/r.rc (17:11 rc=0): guarda da medicao (engolir+savepoint) em template e feriado, RED c13:272 + mutante; aviso R6 de volta; sondas de custo/DIFF; commit 3b1f4a4e9 -> sombra_c20 (hoje 07919bdfd x novo) destacada
+- 17:13 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO sombra_c20/r.rc (17:12 rc=1): docker recusou montar /app/logs (arvore extraida e copia sem app/logs e app/media) -> mkdir nas duas, relancada
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
