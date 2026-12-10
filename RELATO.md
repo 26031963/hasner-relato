@@ -1158,6 +1158,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c11/r.rc (15:16 rc=0) -- vermelho bloqueia 7: BOB pela L-032 = 106 trab/101 fora/0 HE (teste congela 166), oraculo noturno prorrogado 480x390, duracao com 2 leitores de cadastro, 8 pontos O280 alterados, G03 perdeu o controle, commit/DIFF [nao verificado] -> construtor_c12 Codex (wt 092125, anexo o laudo; O280 por conta da regra ponto a ponto).
 - 15:23 colhido ORACULO-E6-43-DEFEITOS inteira_c15/r.rc (15:23 rc=1): Ran 19781 FAILED 2 = Fatia2RegistroTest (base) + core.tests.test_smoke_clique_ausencia_efeito atestado_como_falta, Chromium Fetch.fulfillRequest (classe FLAKE-SMOKE-CHROMIUM, 10 inteiras com a assinatura); o diff nao toca template/static/ausencia -> modulo isolado flake_c15 na mesma wt (precedente flake_c2).
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
+- 12:37 colhido DIA-DA-BATIDA-JUIZ-UNICO inteira_c21/r.rc (12:30 rc=1): Ran 19828, FAILED failures=1 so Fatia2RegistroTest (VERMELHO-DE-BASE) = verde para a arvore 552e2b96f; main andou 436 commits (58 arquivos fora de app/docs)
+- 12:37 RECOMPOSTA DIA sobre a main e6f2e7d86: diff 5aae4ee0c..552e2b96f aplicado limpo (git apply -3), commit afe795347 na wt-codex-dia-da-batida-juiz-unico-123551, tree 69dbad0a0 = merge-tree main x 552e2b96f. DESPACHO DIA: inteira_c22r (pista3) | opus final NOVO (verificador, grava ele mesmo final/laudo_c22r.md)
 - 12:31 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c24/r.rc (12:27 rc=0): RESUMO bloqueia 1 (turno partido vao >2h, motor :3280/:3293, pede !); 7 arquivos +154/-145, MotorBase._fim_da_medida_noturna motor :2169 (sitio liberado BACKLOG:2863); commit wt b0ed19c93 (r.md do construtor -> construtor_c24/x_c24_r.md)
 - 12:31 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: inteira_c24 (pista3, pre-opus) | verif_c25 -> Codex verificador (4 bloqueios do c23, RED-CERTO, exportada, turno partido e lacuna ou fila). VAGAS 2/5 (FOLHA c13, INTERVALO verif_c25); demais obras travadas por DESENHO/!/PA/aval
 - 12:27 espera acordou OBRA OCIOSA ORACULO-E6-43-DEFEITOS (SEM-LINHA, 600s): parada legitima por DESENHO, sem PAREI com o id na trava -> linha PAREI: B3 no topo
@@ -6398,6 +6400,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 12:35:54 disjuntor (NEGOU B3-MERGE)** -- agente principal -- Bash -- alvo sha1:fe2af2f58d (269 car., na trilha privada)
 
 **10/12 12:14:57 disjuntor (NEGOU B1)** -- agente a5e1d1d441baa75ee -- Bash -- alvo sha1:80cbcf6ac6 (145 car., na trilha privada)
 
