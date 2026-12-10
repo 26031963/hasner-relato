@@ -1406,6 +1406,7 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 19:57 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA verif_aval_1953/r.rc (19:55 rc=0): DIVERGE 4 (1 red/mutantes/inteira ja passam em mao unica sem consulta; 2 triagem nao e tipo aceito; 3 cabeca da cadeia fora de _mecanico; 4 passo aceito pode escrever em prod via --sonda/envelope) sitio=bin/acorda.py:_passo constroi=opus -> pelo aval ACORDA-MAO-UNICA-MECANICA-1012-1953 volta ao chat SEM executar
 - 19:58 colhido INVENTARIO-PELA-REGRA item21_sonda/r.rc (19:56 rc=0): ITEM 21 (21/10-20/11, prod, so contagem de CPFs) empresa2 (universo 464): troca de empresa pela vigencia destino 1 / origem 2, pelo historico 0/0; troca de posto pela vigencia 20/21, pelo historico 27/30 | empresa3 (107): empresa 2/0 e 0/0; posto 7/6 e 10/5 | empresa4 (21): empresa 1/1 e 0/0; posto 1/1 e 2/3. Sem uniao distinta por empresa (criterios se sobrepoem); as duas fontes (vigencia x historico) divergem no posto -> nao ha numero unico
 - 19:59 colhido PAR-PELO-TURNO construtor_c29/r.rc (19:56 rc=0): portado=sim, RED test_juiz_unico_eventos.py:215 (mutante [d,d] vermelho), catraca 54/51; commit 829d8b5c9 + merge do main 0cf69a849 na wt -> inteira_c29 (pre-opus) lancada
+- 20:02 colhido INTERVALO-PRE-ASSINALADO-CONTRATO comboio_1945/r.rc (20:00 rc=0): inteira da arvore 3d14686ab (main cbb30a957 + FERIADO 0533b92e3 + INTERVALO 2f3ae5bd2) Ran 19917 OK (skipped=95, xfail=43); FERIADO ja pousada 0cf69a849; INTERVALO NAO POUSA: ultimo opus final final/laudo_c5p.md REPROVADO DESENHO (L-032/L-031) e B/C esperam o ! do motor :1247/:2395 -- a arvore verde fica como prova de convivencia
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
@@ -6705,6 +6706,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 20:00:55 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:620017c2d5 (253 car., na trilha privada)
 
 **10/12 19:56:26 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8b595e8130 (472 car., na trilha privada)
 
