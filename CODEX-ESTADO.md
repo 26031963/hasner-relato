@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 11:46** · publicado em **10/12/2026 11:46** (UTC-3)
+> Ultima resposta processada: **10/12/2026 11:57** · publicado em **10/12/2026 11:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 11:57 · sessao a8df2fcd3a22 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+A falha era **preexistente à obra**. O driver e o smoke de ausência são idênticos entre `5aae4ee0c`, base da C.1, e `9760cc493`. A sequência CDP que invalidou o ID na c20 segue [nao verificado]. [Comparação da base](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:3)
+
+Corrigi o driver compartilhado. Ele descarta `Invalid InterceptionId.` de pedidos acessórios sem resposta configurada e continua exigindo o aceite do GET pós-clique e a medição no novo documento. A asserção da ausência segue na linha 168. O censo registrou três smokes de tela e três módulos com dublês. [Driver](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/core/tests/smoke_feriado_chromium.js:61) · [Asserção](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/core/tests/test_smoke_clique_ausencia_efeito.py:168) · [Censo](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:7)
+
+**RED e mutante.** Antes da cura, o dublê CDP reproduziu o erro em `motivo`. Com a cura, os sete métodos passaram usando 25 saídas do dublê em V8. O mutante restaurou apenas o driver de `9760cc493`, repondo a publicação imediata do erro sem recarga e a espera por loader e cancelamento com recarga. Os sete subcasos voltaram a falhar em `assertIsNone(motivo)`. [Evidência](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:12)
+
+O runner nativo parou por falta de Node. Chromium real, inteira e certificação seguem [nao verificado]. A entrega ficou sem commit pelo veto do brief. A mensagem com `OBRA` e `LEI-AKITA` está no [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:18). [nao verificado]
 
 ## 10/12 11:46 · sessao b26793cba2ad · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · verificador · origem=Code
 
@@ -358,14 +368,4 @@ Os três casos falharam na base pelos valores acima e passaram com a cura. O mut
 
 O comando dos módulos retornou `rc 1` na importação por ausência de Django. Suíte e certificação pelo Code e pelo Opus [nao verificado]. O patch ficou sem commit por causa da proibição explícita do brief. A linha LEI-AKITA completa está no relatório. [Comando e pendências](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:34) [nao verificado]
 
-## 10/12 09:14 · sessao 352b70dd1945 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-Retirei `erro_entrada_da_saida` da cópia de trabalho. A aprovação avulsa e a aprovação em lote voltaram ao texto da base, como confirma o diff contra `5aae4ee0c`. [r.md:5](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:5)
-
-Removi `test_RED_dp_recusa_saida_sem_entrada_apuravel` e registrei o motivo na linha `DIA-ERRO-ENTRADA-DA-SAIDA`. O teste passou com o código do c18 e falhou nas quatro combinações quando retirei a função e suas chamadas e restaurei a condição original da aprovação avulsa. [r.md:9](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:9) [r.md:15](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:15) [nao verificado]
-
-Os 8 testes do recorte de justificativas passaram. Na seleção ampla, 326 passaram e 28 deram erro por dependências ausentes. A suíte Django/PostgreSQL ficou pendente. [r.md:15](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:15) [r.md:27](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:27) [nao verificado]
-
-Segui a proibição explícita de commit. O `HEAD` segue em `f9de8ef70`, então a prova vale para o diff da cópia de trabalho. A mensagem com `OBRA` e `LEI-AKITA` está no relatório. [r.md:14](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:14) [r.md:31](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:31)
-
-_11333 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11334 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
