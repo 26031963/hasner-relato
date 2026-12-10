@@ -1,7 +1,89 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 07:48** · publicado em **10/12/2026 07:51** (UTC-3)
+> Ultima resposta processada: **10/12/2026 07:55** · publicado em **10/12/2026 07:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 07:55 · sessao cfd78d220183 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar o RED-CERTO e a suíte, depois encaminhar ao opus verificador | onde: ponto/tests/test_feriado_sem_limite_do_suprimido.py:327
+
+A cura declara `intervalo_indenizavel=True` no `TipoEscala` real de cada cenário pedido. F7e e F10h também recebem `True` nas fixtures compartilhadas com os pinos. Os docstrings dos medidos pressupõem um cadastro que indeniza a supressão. Os pinos continuam cobrando o reconhecimento da pausa gozada, com os `expectedFailure` preservados. `docs/LEIS.md:79`, `ponto/tests/test_o280_bateria_da_lei.py:1632`, `:1652`, `:1673`, `:1687`, `:3868`, `:3883`, `:3895`.
+
+### Fixtures e controles com `False`
+
+| Caso | Fixture mudada | Controle com `False` |
+|---|---|---|
+| C8 comp. 10 e 11, dois pares | `FSLS-6X1`, `ponto/tests/test_feriado_sem_limite_do_suprimido.py:529` | Folga-feriado em `ponto/tests/test_feriado_sem_limite_do_suprimido.py:327` e dois turnos em `ponto/tests/test_he_intra_dobrada.py:464` |
+| C8 comp. 10 e 11, par de 7 h | `FSLS-6X1`, `ponto/tests/test_feriado_sem_limite_do_suprimido.py:537` | Folga-feriado com par acima de 6 h, `ponto/tests/test_feriado_sem_limite_do_suprimido.py:327` |
+| C8 comp. 10 e 11, par de 18 h | `FSLS-6X1`, `ponto/tests/test_feriado_sem_limite_do_suprimido.py:544` | Folga-feriado com par acima de 6 h, `ponto/tests/test_feriado_sem_limite_do_suprimido.py:327` |
+| PR1 | `FSLS-6X1`, `ponto/tests/test_feriado_sem_limite_do_suprimido.py:311` | Mesmas batidas na via LIMBO, `ponto/tests/test_feriado_sem_limite_do_suprimido.py:327`, e via regular com declarado zero, `:342` |
+| PR2 | `FSLS-6X1`, `ponto/tests/test_feriado_sem_limite_do_suprimido.py:316` | Mesmas batidas e mesma via LIMBO, `ponto/tests/test_feriado_sem_limite_do_suprimido.py:327` |
+| PR3 | `FSLS-6X1`, `ponto/tests/test_feriado_sem_limite_do_suprimido.py:323` | Folga-feriado em `ponto/tests/test_feriado_sem_limite_do_suprimido.py:327` e dois turnos em `ponto/tests/test_he_intra_dobrada.py:464` |
+| B-O272 e B-O272b | `D12`, `ponto/tests/test_o280_bateria_da_lei.py:2631`, `:2679` | Veto geométrico e dois turnos, `ponto/tests/test_he_intra_dobrada.py:464` |
+| B-SOBRA | `D12`, `ponto/tests/test_o280_bateria_da_lei.py:2860` | Par 12x36 sem pausa, `ponto/tests/test_he_intra_dobrada.py:78` |
+| F11c | `COM`, `ponto/tests/test_o280_bateria_da_lei.py:1815` | Folga-feriado promovida com par acima de 6 h, `ponto/tests/test_feriado_sem_limite_do_suprimido.py:327` |
+| F7e e F10h | `COM` e `N12`, `ponto/tests/test_o280_bateria_da_lei.py:3870`, `:1634` | Dois turnos em Comercial e 12x36, `ponto/tests/test_he_intra_dobrada.py:464` |
+| Noturno da primeira fatia 6x1 | Tipo da fatia 6x1, `ponto/tests/test_feriado_um_juiz_porta.py:359` | Folga-feriado promovida com par acima de 6 h, `ponto/tests/test_feriado_sem_limite_do_suprimido.py:327` |
+| Plantões de 26 h, inclusive C4 | Tipo 24x48, `ponto/tests/test_feriado_um_juiz_porta.py:1100`, `:1109`, `:1115` | Plantão de 26 h com as batidas do C4, `ponto/tests/test_feriado_um_juiz_porta.py:1122` |
+| BUG100 sem gozo | `B100-12x36`, `ponto/tests/test_bug100_intra_da_autoridade.py:132` | Pausa por duração sem batida, `ponto/tests/test_he_intra_dobrada.py:139`, e par noturno 19h–07h, `ponto/tests/test_noturno_desconta_intervalo.py:66` |
+| RAMO2-B `piso_sem_previsto` | `SEM_PREVISTO_3605`, `ponto/tests/test_ramo2b_c2_base_da_he.py:351` | Mesma célula com `trabalha=None`, mesmas batidas e base de 360,5 min, `ponto/tests/test_ramo2b_c2_base_da_he.py:364` |
+
+### RED-CERTO
+
+Mutante para os três testes novos: em `ponto/motor_calculo_v2.py:2128`, substituir a atribuição por `sem_desconto = apurar_suprimido`. A saída de `:2132` volta a abrir a apuração do suprimido para esses cadastros `False`. A sonda em memória, com as entradas dos três casos e dependências substituídas, devolveu `(0, (), 0)` na c16 e `(None, (), 0)` no mutante. `ponto/motor_calculo_v2.py:2083`, `:2124`, `:2128`, `:2132`.
+
+| RED novo | Motivo esperado da falha com o mutante |
+|---|---|
+| Folga-feriado LIMBO | O par de 540 min volta a gerar intra na apuração comercial. A asserção cobra zero no mensal e no DiaPago. `ponto/motor_calculo_v2.py:3627`, `:3640`, `ponto/tests/test_feriado_sem_limite_do_suprimido.py:333` |
+| Plantão de 26 h | O plantão volta a apurar a intra do par pelo motor 12x36. A primeira rubrica cobrada é intra zero. `ponto/motor_calculo_v2.py:3162`, `:3186`, `:3933`, `ponto/tests/test_feriado_um_juiz_porta.py:1125` |
+| Previsto indeterminado | A base de 360,5 min volta a abrir a apuração. O teste cobra intra zero no par e no oráculo. `ponto/motor_calculo_v2.py:3169`, `:3186`, `ponto/calculador/regras.py:858`, `ponto/tests/test_ramo2b_c2_base_da_he.py:375` |
+
+A checagem estática compilou os cinco módulos e comparou as asserções, os docstrings e os decoradores existentes com a base. A execução integrada dos testes e do mutante pelo Django está [nao verificado]. A certificação fica com o Code e o opus verificador. `docs/PROMPTS.md:3225`, `docs/LEIS.md:147`.
+
+LEI-AKITA: origem=ponto/motor_calculo_v2.py:2083 e :2128, testemunha=escala/servico_jornada.py:15 e escala/alimentacao.py:240 selecionam o vínculo cujo TipoEscala.intervalo_indenizavel está em escala/models.py:108, RED=ponto/tests/test_feriado_sem_limite_do_suprimido.py:327; ponto/tests/test_feriado_um_juiz_porta.py:1122; ponto/tests/test_ramo2b_c2_base_da_he.py:364; ponto/tests/test_he_intra_dobrada.py:464, quem-mais-le=ponto/motor_calculo_v2.py:3146 e :3618; ponto/calculador/alimentacao.py:173 e :522; ponto/calculador/regras.py:714 e :858; ponto/services/dia_pago.py:154; ponto/services/fechamento.py:1243; folha/porta_export.py:353, juizes novos=0, padrao=Single Source of Truth / Aggregate Root (docs/GLOSSARIO.md:11)
+
+### Arquivos mudados e labels exatos
+
+**`ponto/tests/test_feriado_sem_limite_do_suprimido.py`**
+
+- `ponto.tests.test_feriado_sem_limite_do_suprimido.MesmaGeometriaComp10Test.test_C8_RED_dois_pares_S60_os_diurnos_do_outro_par_saem_e_a_noturna_cheia_fica` (`:526`)
+- `ponto.tests.test_feriado_sem_limite_do_suprimido.MesmaGeometriaComp10Test.test_C8_RED_um_par_S60_o_insumo_e_a_noturna_cheia` (`:533`)
+- `ponto.tests.test_feriado_sem_limite_do_suprimido.MesmaGeometriaComp10Test.test_C8_RED_par_longo_com_prorrogacao_S60` (`:540`)
+- `ponto.tests.test_feriado_sem_limite_do_suprimido.MesmaGeometriaComp11Test.test_C8_RED_dois_pares_S60_os_diurnos_do_outro_par_saem_e_a_noturna_cheia_fica` (`:526`)
+- `ponto.tests.test_feriado_sem_limite_do_suprimido.MesmaGeometriaComp11Test.test_C8_RED_um_par_S60_o_insumo_e_a_noturna_cheia` (`:533`)
+- `ponto.tests.test_feriado_sem_limite_do_suprimido.MesmaGeometriaComp11Test.test_C8_RED_par_longo_com_prorrogacao_S60` (`:540`)
+- `ponto.tests.test_feriado_sem_limite_do_suprimido.PromocaoDaFolgaFeriadoTest.test_PR1_escala_certa_folga_feriado_sem_o_suprimido` (`:309`)
+- `ponto.tests.test_feriado_sem_limite_do_suprimido.PromocaoDaFolgaFeriadoTest.test_PR2_escala_errada_LIMBO_promovida_sem_o_suprimido` (`:315`)
+- `ponto.tests.test_feriado_sem_limite_do_suprimido.PromocaoDaFolgaFeriadoTest.test_PR3_noturna_os_diurnos_de_outro_par_saem_primeiro` (`:320`)
+- `ponto.tests.test_feriado_sem_limite_do_suprimido.PromocaoDaFolgaFeriadoTest.test_RED_L031_folga_feriado_LIMBO_com_flag_false_nao_indeniza` (`:327`)
+
+**`ponto/tests/test_o280_bateria_da_lei.py`**
+
+- `ponto.tests.test_o280_bateria_da_lei.BugsTest.test_B_O272_intervalo_fora_da_janela_nao_desconta_duas_vezes` (`:2597`)
+- `ponto.tests.test_o280_bateria_da_lei.BugsTest.test_B_O272b_com_a_janela_LIGADA_o_recorte_nao_desconta_duas_vezes` (`:2638`)
+- `ponto.tests.test_o280_bateria_da_lei.BugsTest.test_B_SOBRA_batida_no_raio_da_ponta_nao_vira_marco_de_intervalo` (`:2848`)
+- `ponto.tests.test_o280_bateria_da_lei.FronteiraTest.test_F11c_promocao_ft_feriado_leva_a_parte_noturna_para_a_folha` (`:1790`)
+- `ponto.tests.test_o280_bateria_da_lei.FronteiraTest.test_F10h_GEMEO_MEDIDO_a_cauda_do_feriado_conta_sozinha_hoje` (`:1642`)
+- `ponto.tests.test_o280_bateria_da_lei.FronteiraTest.test_F10h_INTERVALO_a_pausa_entre_pares_nao_e_suprimida` (`:1674`)
+- `ponto.tests.test_o280_bateria_da_lei.FronteiraTest.test_F10h_PINADO_a_cauda_do_feriado_leva_a_prorrogacao_da_jornada` (`:1688`)
+- `ponto.tests.test_o280_bateria_da_lei.V3Familia2Test.test_v3_F7e_GEMEO_MEDIDO_a_pausa_na_borda_vira_DOIS_turnos` (`:3874`)
+- `ponto.tests.test_o280_bateria_da_lei.V3Familia2Test.test_v3_F7e_PINADO_o_descanso_que_HOUVE_nao_se_indeniza` (`:3896`)
+
+**`ponto/tests/test_feriado_um_juiz_porta.py`**
+
+- `ponto.tests.test_feriado_um_juiz_porta.FeriadoUmJuizPortaTest.test_RED_noturno_legal_da_fatia_6x1_e_lido_nas_duas_lavras` (`:355`)
+- `ponto.tests.test_feriado_um_juiz_porta.FeriadoUmJuizPortaTest.test_RED_split_do_plantao_de_26h_e_subconjunto` (`:1109`)
+- `ponto.tests.test_feriado_um_juiz_porta.FeriadoUmJuizPortaTest.test_RED_c4_plantao_de_21h_a_23h_tem_25h_noturnas_no_mensal_e_nas_lavras` (`:1115`)
+- `ponto.tests.test_feriado_um_juiz_porta.FeriadoUmJuizPortaTest.test_RED_L031_plantao_na_folga_feriado_com_flag_false_nao_indeniza` (`:1122`)
+
+**`ponto/tests/test_bug100_intra_da_autoridade.py`**
+
+- `ponto.tests.test_bug100_intra_da_autoridade.ConservacaoTest.test_MORDE_quem_nao_gozou_intervalo_NENHUM_segue_indenizado` (`:128`)
+
+**`ponto/tests/test_ramo2b_c2_base_da_he.py`**
+
+- `ponto.tests.test_ramo2b_c2_base_da_he.Ramo2bC2BaseDaHeTest.test_RED_piso_sem_previsto_le_a_base_bruta_da_he` (`:343`)
+- `ponto.tests.test_ramo2b_c2_base_da_he.Ramo2bC2BaseDaHeTest.test_RED_L031_previsto_indeterminado_com_flag_false_nao_indeniza` (`:364`)
 
 ## 10/12 07:48 · sessao 576d2b5b6a5a · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -279,17 +361,4 @@ RESUMO: achado | proximo: conferir o diff da base main ate 7073e820 e repetir o 
 
 **Alcance do diff da PAR: [nao verificado].** A cópia não contém histórico Git para comparar com `main`. No código disponível, a edição passa pelo serviço de ausência, a lista e o painel consultam `turnos.cobre_parte_do_dia`, e a coluna Efeito e os chips usam o veredito por tipo e status do catálogo. O template dispara o reload e a base declara o favicon. O motor lê os pares C9, mas a participação desse trecho na execução observada está [nao verificado]. `app/ponto/views.py:2114–2121,2207–2210,2347–2360,2981–2990` · `app/ponto/services/dia_decidido.py:508–536` · `app/templates/ponto/ausencias.html:261–272` · `app/templates/base.html:9` · `app/ponto/motor_calculo_v2.py:578–585`
 
-## 10/12 05:22 · sessao 1f46a0e1d4e0 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
-
-RESUMO: verde | proximo: Code confere o RED e repete as duas suites com Django | onde: app/core/tests/test_medida_turno_do_par.py:147
-
-O censo real mediu **53 itens contra 52 registrados**. A única entrada, `estado_da_lampada`, veio da troca de leitores da c19. Houve zero saídas e zero derivações novas de turno na diferença medida. `_cabe_na_jornada_da_vespera` passou da posição 17 para a 18. Registrei a entrada com o comentário da c19. A comparação item a item está no [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:7). [Classificação da diferença](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:63) [nao verificado]
-
-**RED e mutante.** A catraca existente falhou antes da edição. Retirar apenas a nova entrada de `COMPOSICAO_REGISTRADA` em memória, com o censo real ativo, reproduziu a falha `composicao mudou: registrar no MESMO commit`. [Asserção da catraca](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/core/tests/test_medida_turno_do_par.py:529) [nao verificado]
-
-- `test_medida_turno_do_par.py` inteiro deu `Ran 43 tests in 49.724s — OK`. Usei `unittest.TestCase` em memória porque o Python local não tinha `django.test`. A execução com Django fica [nao verificado]. [Importação da catraca](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/core/tests/test_medida_turno_do_par.py:121)
-- `test_c19_pergunta_propria.py` inteiro deu `Ran 8 tests in 0.526s — OK` via `unittest`. [Testes da c19](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/ponto/tests/test_c19_pergunta_propria.py:33) [nao verificado]
-
-LEI-AKITA: origem=app/core/tests/test_medida_turno_do_par.py:128, testemunha=app/core/medida_turno_do_par.py:447 e app/ponto/marcos.py:20, RED=app/core/tests/test_medida_turno_do_par.py:532, quem-mais-le=app/ponto/juiz_batida.py:297 e app/ponto/turnos.py:1648, juizes novos=0, padrao=n/a (instrumento)
-
-_11294 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11295 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
