@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 10/12/2026 06:53:18.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1746.1 MB). Acoes na janela: **483**.
+**Medido em 10/12/2026 06:59:14.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1746.2 MB). Acoes na janela: **485**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 06:57:42 | Bash | Espera única pelos resultados das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
+| 06:57:38 | Bash | Ler saída da espera e o juiz | `cd /home/ronald/saas-hasner; cat /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/bzauzblns.output; python3 bin/rc_sem_colher.py; date +%H:%M` |
 | 06:52:35 | Bash | Espera única pelos resultados das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
 | 06:52:14 | Bash | Registrar colheitas no RELATO e commitar | `cd /home/ronald/saas-hasner; python3 - <<'EOF' p='app/docs/RELATO.md'; s=open(p).read(); a='- 14:36 aval CERCA-DO-DEV-0612-1435 recebido\n'; assert s.count(a)==1 n=("- 06:51 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c15/r.rc (06:48 rc=0): F2 da v3 passa a _dia_sem_pausa('B6'), esperado intacto (trab 360, intra 0); commit 0b5d12e14 na wt; inteira_c15 lancada (pista3)\n" "- 06:52 ATELA-PE ...` |
 | 06:52:04 | Bash | Lançar construtor_c22 da ATELA | `cd /home/ronald/saas-hasner; O=ATELA-PERGUNTA-PROPRIA-SEM-PAR; W=/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959; D=logs/$O/construtor_c22; mkdir -p $D; git -C $W status --short \| head -5; git -C $W rev-parse --short HEAD cat > $D/q.md <<'EOF' OBRA ATELA-PERGUNTA-PROPRIA-SEM-PAR, volta c22 (construtor; wt no HEAD 88b69ea39 = c21 resolvida sobre a main 3f999cba7, inteira_c21b verde sal ...` |
