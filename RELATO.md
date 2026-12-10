@@ -1198,6 +1198,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:23 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c28/r.rc (15:22 rc=0): bloqueia 1, PEDE ! :3685 :3724 + Partido :3420 -> PAREI ! no topo; 0 linhas do motor tocadas
 - 15:25 colhido PAR-PELO-TURNO construtor_c19/r.rc (15:23 rc=0): bloqueia 1 PEDE ! :3086/:3103 (guarda de indenizacao 12x36 roda antes do C9; RED7 col1010 indeniza 60 min / 1 h no DiaPago) -> PAREI ! no topo; 0 linhas do motor tocadas; volta parcial c20 (tudo o que cabe nas linhas liberadas) e INTERVALO c29 idem
 - 15:30 colhido VERMELHO-DE-BASE-0612-2210 construtor_fav2/r.rc (15:30 rc=0): verde 29, cura da classe (auxiliar + Invalid InterceptionId. nunca publica falha), RED 26 na base, 2 mutantes mordem -> commit fb956f6a8 na wt -> inteira_fav2 pre-opus
+- 15:32 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO inteira_c16/r.rc (15:31 rc=1): Ran 19820, 2 FAIL = Fatia2 (base) + selo e4c_f5 contagem de asserts test_e4b_c4v7_memoria 81!=77 (desta obra) -> construtor_c17 Codex
+- 15:36 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c17/r.rc (15:35 rc=0): ASSERTS_MAIN memoria 77->81 (precedente c6 7dcb0ddbf), mutantes c16 mordem -> commit 6c0e95da1 na wt -> inteira_c17 pre-opus
+- 15:36 colhido PAR-PELO-TURNO construtor_c20/r.rc (15:35 rc=0): parcial V3 so nas linhas liberadas (hunks conferidos vs 0ebeb40bd), C9 unico, cauda com pendencia na dobra, banco 244; 2 RED7 vermelhos PENDENTE DO ! :3093/:3110 -> commit a2b2821c8 na wt
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
@@ -6497,6 +6500,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 15:32:14 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7350d71fc6 (217 car., na trilha privada)
 
 **10/12 14:55:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d4cb233dd7 (494 car., na trilha privada)
 

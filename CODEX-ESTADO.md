@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 15:30** · publicado em **10/12/2026 15:29** (UTC-3)
+> Ultima resposta processada: **10/12/2026 15:36** · publicado em **10/12/2026 15:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 15:36 · sessao 085cc4299ae9 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+**C29 construída nas linhas liberadas. Quatro testes ficam vermelhos por dependerem de aval adicional.** O relatório registra o mapa do motor, os comandos com rc e as pendências. O HEAD permanece na base c27. [r.md:1](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:1) · [r.md:40](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:40) [nao verificado]
+
+- Os dois RED7 passaram em memória com **746 + 295 min trabalhados, 0 HE e 0 indenização**, inclusive na lavratura do `DiaPago`. A pausa **90 × 60** ficou com **0 HE e 0 indenização**. O controle Comercial manteve **60 min de HE50 efetiva**. [r.md:7](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:7)
+- O 12x36 usa o dia do juiz no piso, no previsto e na pausa do limite da HE. O Partido voltou byte a byte ao `main` e os hashes do selo conferiram. O caso **600 × 540** saiu da suíte desta obra e ficou registrado como fatia separada, com o antes e o depois medidos. [r.md:9](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:9) · [r.md:14](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:14) [nao verificado]
+
+**RED-CERTO em memória.** A base teve seis falhas por asserção e o controle verde. A cura teve sete testes verdes. Os mutantes fizeram as asserções falhar ao restaurar o limite líquido após o veto, converter o veto em indenização, deixar a diferença de 90 × 60 virar HE, devolver a data civil separadamente ao piso, ao previsto e ao limite do 12x36, ou apagar os 60 min de HE50 efetiva do Comercial. [r.md:20](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:20) · [r.md:48](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:48) [nao verificado]
+
+**PENDENTE DO !** Piso do Comercial `3685`, limite avulso do Comercial `3724`, piso do Partido `3420` e pontualidade compartilhada `2425`. Os quatro testes têm as asserções finais e falham na cópia. Na simulação em memória, cada retorno isolado à data civil fez falhar o teste correspondente. [r.md:31](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:31) [nao verificado]
+
+A sonda usou pares e entradas do juiz fornecidos em memória. `django.test` está indisponível na cópia. Suíte Django, pareamento integrado, ORM e produção [nao verificado]. A certificação fica com o Code e o opus verificador. [r.md:18](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:18) · [r.md:47](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:47) [nao verificado]
+
+## 10/12 15:35 · sessao d7c6a2081ba3 · PAR-PELO-TURNO · construtor · origem=Code
+
+Volta c20 entregue nas linhas liberadas, com o HEAD em `58b1ce01c` e o mapa das alterações no [r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:23).
+
+- Todos os leitores do motor usam o C9 dos turnos já julgados em `calcular_mes`. A montagem avulsa usa um índice vazio. [Motor](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/motor_calculo_v2.py:581)
+- O feriado de 20:00 a 00:10 ficou com **250 min trabalhados, 210 min de HE100 e 40 min pendentes na Gestão**. Antes, os 250 min entravam na HE100. A prova da cauda isolada registrou **40 min pendentes e 0 HE**. [Testes da dobra](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:443) [nao verificado]
+- O banco semanal recebeu **244 min** no caso 20:00–00:04 com marco 23:55. A base da HE ficou em 235 min. [Teste do banco](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/tests/test_motor_he_c9.py:134) [nao verificado]
+
+A sonda com dublês passou em **44 testes**. Quatro mutantes falharam por asserção ao voltar a indexar C9 por `turnos_via_autoridade`, devolver a batida como fim da base de HE, relatar só acima do teto ou somar a base encurtada no banco. A suíte oficial ficou [nao verificado] porque o CLI falhou no import de `django.core`. [RED-CERTO e comandos](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:31) [nao verificado]
+
+**PENDENTE DO !** Os dois RED7 chegaram com HE zero e falharam na asserção de indenização zero. O motor ainda produziu **60 min** no par e o DiaPago, **1 h**. As duas asserções seguem ativas. [Guarda pendente e resultados](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:4)
+
+## 10/12 15:35 · sessao 51445b7fccb1 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+A c17 aplicou a saída **(b)**. `ASSERTS_MAIN` passou de 77 para 81 pelos quatro asserts da c16. A c6 da mesma obra já havia atualizado a contagem desse módulo de 72 para 77. O selo continua exigindo igualdade exata por módulo. [Selo](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/chamados/tests/test_e4c_f5_duble_conforme.py:35) · [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:1) [nao verificado]
+
+Reproduzi `81 != 77` antes da alteração. Depois, passaram os 35 testes dos dois módulos de regressão e os seis casos do selo, executados em `unittest` por extração AST. [Verificações](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:11) [nao verificado]
+
+- `foto_sem_agora` remove `agora=agora` da chamada a `fechamento_lido`. `derivacao_le_relogio` troca `_agora_da_passada` por `timezone.now()`. Cada mutante falhou com `rc=1` porque a comparação detectou mudança em `dinheiro_online:11/2026`. [Mutantes](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:13)
+- O mutante do feriado, que move a regeneração para dentro de `if mudou`, também falhou. O teste esperava uma chamada e recebeu zero. [RED do feriado](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:15) [nao verificado]
+
+Suite inteira da c17 e execução pelo runner Django [nao verificado]. [nao verificado]
 
 ## 10/12 15:30 · sessao 1c92b0c47aa2 · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
 
@@ -267,56 +303,4 @@ Há precedente de instabilidade nesse smoke com `Invalid InterceptionId.` no fav
 
 LEI-AKITA: origem=n/a, testemunha=suite.log, RED=n/a, quem-mais-le=n/a, juizes novos=0, padrao=n/a (medida) [nao verificado]
 
-## 10/12 13:52 · sessao 0a588d6bfa12 · PAR-PELO-TURNO · leitura · origem=Code
-
-RESUMO: bloqueia 4 | proximo: encerrar a leitura | onde: app/ponto/motor_calculo_v2.py:2605
-LEI-AKITA: origem=n/a, testemunha=git show, RED=n/a, quem-mais-le=n/a, juizes novos=0, padrao=n/a (medida)
-
-**Os dois pedidos estão fora dos sítios dos avais listados.** São quatro trechos distintos: os dois pedidos e três hunks fora, com o leitor mensal contado uma vez. As linhas abaixo são da base `0ebeb40bd`, salvo indicação de outra árvore. `app/docs/PROMPTS.md:3647`, `app/docs/PROMPTS.md:3660`, `app/ponto/motor_calculo_v2.py:2605`, `app/ponto/motor_calculo_v2.py:2656`, `app/ponto/motor_calculo_v2.py:1936`, `app/ponto/motor_calculo_v2.py:3576`, `app/ponto/motor_calculo_v2.py:3637`.
-
-1. **Passar os turnos julgados à guarda da ata — sítio novo.** Em `MotorBase.calcular_mes`, `:2616` do c18 corresponde a `:2605` da base, onde começa o bloco que entrega o mapa à montagem (`:2605–2609`). A publicação em `:2667` do c18 corresponde a `:2656` da base. O pedido incide no escritor em `calcular_mes`. O sítio liberado em `:732` é o leitor em `_periodos_pelo_marco`, e `:578` fica em `_periodos_via_autoridade`. `app/ponto/motor_calculo_v2.py:2518`, `app/ponto/motor_calculo_v2.py:2605`, `app/ponto/motor_calculo_v2.py:2656`, `app/ponto/motor_calculo_v2.py:732`, `app/ponto/motor_calculo_v2.py:578`.
-2. **Migrar o leitor mensal do Comercial — sítio novo.** Em `MotorComercial.calcular_mes`, `:3671` do c18 é uma inserção após `:3637` da base. O filtro entra após `:3641`. A referência a `:3672` confere no c17 (`39ae0248d`). Na base `0ebeb40bd`, `:3672` é `ultimo.alertas.append(...)`. O sítio liberado em `:3564` pertence a `MotorComercial.calcular_periodo`, no ramo de feriado. `app/ponto/motor_calculo_v2.py:3672` (`39ae0248d`), `app/ponto/motor_calculo_v2.py:3602`, `app/ponto/motor_calculo_v2.py:3637`, `app/ponto/motor_calculo_v2.py:3641`, `app/ponto/motor_calculo_v2.py:3672`, `app/ponto/motor_calculo_v2.py:3564` (base).
-
-**Diff do motor, hunk a hunk**
-
-| Hunk na base | Linhas alteradas ou âncora da inserção | Sítio nos avais listados |
-|---|---|---|
-| `-575,7` | `app/ponto/motor_calculo_v2.py:578` | SEIS `:578`, montagem via autoridade |
-| `-730,6` | Após `app/ponto/motor_calculo_v2.py:732` | SEIS `:732`, guarda da ata |
-| `-1933,17` | `app/ponto/motor_calculo_v2.py:1936–1943` e `:1945–1946` | **FORA** — `MotorBase._saida_efetiva` |
-| `-2181,7` | `app/ponto/motor_calculo_v2.py:2184` | QUATRO `:2184`, constante da L-084 |
-| `-2196,10` | `app/ponto/motor_calculo_v2.py:2199–2202` | QUATRO `:2186`, corpo de `_cadastro_nao_descreve` |
-| `-3118,6` | Após `app/ponto/motor_calculo_v2.py:3120` | SEIS `:3120`, guarda antes da dobra no 12x36 |
-| `-3369,10` | Antes de `app/ponto/motor_calculo_v2.py:3372` e após `:3375` | SEIS `:3372–3377`, HE diária do Partido |
-| `-3446,16` | `app/ponto/motor_calculo_v2.py:3449–3452`, `:3454–3455` e `:3458` | SEIS `:3449–3470`, soma semanal do Partido |
-| `-3463,11` | `app/ponto/motor_calculo_v2.py:3466–3470` | SEIS `:3449–3470`, seleção do último período elegível |
-| `-3561,6` | Antes de `app/ponto/motor_calculo_v2.py:3564` | SEIS `:3564`, guarda de feriado por período |
-| `-3574,6` | Após `app/ponto/motor_calculo_v2.py:3576` | **FORA** — segunda leitura de C9, no ramo de HE normal por período |
-| `-3634,11` | Após `app/ponto/motor_calculo_v2.py:3636`, `:3637` e `:3641` | **FORA** — leitor mensal do Comercial, o mesmo do pedido 2 |
-
-As marcações **SEIS** indicam coincidência de sítio. A condição de juiz único segue pendente no c18: o escritor ainda monta `_pares_c9` a partir de `turnos_via_autoridade`, e a guarda ainda lê esse índice. O **FORA** da tabela se refere aos dois avais da pergunta. A base também registra avais anteriores para a classe 19 e para o Comercial. `app/docs/PROMPTS.md:3647`, `app/docs/PROMPTS.md:3658`, `app/ponto/motor_calculo_v2.py:580` e `:739` (c18), `app/docs/PROMPTS.md:3612`, `app/docs/PROMPTS.md:3632`.
-
-## 10/12 13:47 · sessao 836521ac5614 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-**C26 com 3 testes bloqueados.** A matriz de [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:34) classifica as 97 ocorrências do anexo, 46 NOVO e 51 HERDADO, com o cálculo antes e depois nos casos da L-032. [nao verificado]
-
-Corrigi o dublê que causava os seis erros de assinatura, restaurei a leitura F1 do previsto e a régua de 480 min do Comercial no cruzamento com pausa fixa. A leitura de `intervalo_indenizavel` passou a ter um único sítio. As checagens locais em memória estão registradas em [r.md:8](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:8). [nao verificado]
-
-- **PEDE ! 3296** para o teste do hash congelado do `MotorTurnoPartido`. [r.md:5](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:5) [nao verificado]
-- **PEDE ! 2032** para os dois testes de col1010. O anexo mostra 60 min de HE no motor e a mesma hora no `DiaPago`, onde os testes exigem zero. A direção da cura fica [nao verificado]. [r.md:6](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:6) [nao verificado]
-
-Os mutantes RED-CERTO são retirar `folgas` do dublê, duplicar a leitura da flag, retirar o ramo F1, esvaziar as pausas do dublê Comercial, voltar a usar o previsto incondicionalmente no limite mensal, restaurar cada lista antiga da catraca, apagar a dedução por duração, tratar zero como 60, devolver o bruto no dublê de pontualidade, trocar a geradora pelo vínculo ativo e retirar o limite líquido do noturno. Cada efeito esperado está descrito em [r.md:16](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:16).
-
-**Django, Ruff e mypy [nao verificado].** A execução local parou no import de `django.core.management`. O comando exato para a pista está em [r.md:10](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:10).
-
-## 10/12 13:47 · sessao 546d49a27366 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-C15 entregue em [app/r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:1). **161 testes passaram sem Django.** Contra a c13, os cinco selos falharam por asserção, com zero erros. Os 11 mutantes finais falharam por asserção. [Resultados e comandos](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:17) [nao verificado]
-
-- **Foto de folgas.** O escritor preserva a foto guardada sob a ordem Empresa → Colaborador → vínculo. O lote relê as empresas após travar os colaboradores. Remover o veto substituiu a foto. Antecipar a trava do vínculo quebrou a ordem esperada. [Escritor](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/escala/folgas.py:186) · [Selos](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_folha_online_defasagem_c14.py:27)
-- **Feriado futuro.** Com seletor, regeneração, DIFF e mensal reais em memória, o DIFF registrou **−480 minutos só em Londrina** e o evento levou o gravado de 480 a 0 ali. Usar somente a geradora eliminou o alvo do DIFF. Suprimir a entrega ao mensal manteve o gravado em 480. [Selo](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_folha_online_defasagem_c14.py:112)
-- **Prontidão.** A 0079 acrescenta o booleano necessário para distinguir a linha legada da projeção moderna sem foto e com carimbos nulos. Ignorar a marca fez a projeção vencida voltar a **100% e 8 h previstas**. A migração não recupera a origem de linhas que já estavam indistinguíveis. [Migração](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/migrations/0079_fechamentomensal_projecao_lavrada.py:9) · [Selo](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_folha_online_defasagem_c14.py:255)
-
-Suíte Django, aplicação da 0079, concorrência real em PostgreSQL e comparação da competência exportada em banco **[nao verificado]**. A certificação segue com o Code e o opus verificador. [Limites da execução](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:126) [nao verificado]
-
-_11381 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11384 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
