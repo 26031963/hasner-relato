@@ -1,3 +1,5 @@
+PAREI: censo-PAR-PELO-TURNO | espera Codex
+
 PAREI: ORACULO-E6-43-DEFEITOS congelada (QUATRO-1012-1247 item 3) | espera Ronald -- (14:44) corte pedido na PERGUNTA DE DESENHO abaixo: o oraculo R1 passa a ler o que (regra escrita / casos da bateria) em vez do espelho? mapa do R1 independente entregue em logs/ORACULO-E6-43-DEFEITOS/mapa_oraculo_q4/r.md:1
 RESPONDIDA por CUSTO-E-2425-1550 item 2 (15:51): ! INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c29 PEDE ! :2425 (pontualidade compartilhada Comercial/12x36 le o dia civil; caso Comercial: dia civil 0 min de atraso, dia do turno exige 40) | espera Ronald -- (15:38) linha nova fora do V3 e da RESPOSTAS-1012-1537; c30 segue com o resto
 RESPONDIDA por LEI-DO-DIA-NO-COMBOIO-1012-1638 (16:38): PAREI: CUSTO-DE-COORDENACAO-TURNOS-1012-0235 recibo | espera Ronald -- (15:55) porta B3-MERGE exige APROVA-DIFF em logs/<OBRA>/final/; opus final NOVO i7 APROVA guardado=4736c8ff... (subagents/agent-a0a1d43a7055b5bd5.jsonl:49); verificador nao grava e a sessao so transcreve com aval (precedente laudo_porta_a, TRES-ESCONDIDAS-1012-1115 item 2): pedido = aval para transcrever o handback literal em final/laudo_i7.md e relancar pouso_i7
@@ -1273,6 +1275,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 17:20 DESPACHO FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO: merge da main na copia + sonda com hoje=main 3a19d37ec e migration so durante a medida (schema volta, --conferir) -> Codex construtor_c21
 - 17:19 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c21/r.rc (17:18 rc=2): PRE_CHECK recusou a wt suja (app/logs e app/media vazios que a sessao criou para a sombra_c20); rmdir dos dois, wt limpa, c21 relancado com o mesmo q.md (rc antigo em r_precheck_wt_suja.rc)
 - 17:21 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c35/r.rc (17:20 rc=0): merge da main 3a19d37ec na copia staged (conflito so na catraca, resolvido pelo patch medido do Codex: B1 52->51, derivacoes 55->54) + sonda bin/intervalo_c35_efeito_2599.py; o commit do merge na copia e recusado pela B3-MERGE (traz bin/ da main sem recibo), entao a copia fica com o MERGE staged e a inteira_c35 roda nela como foto pre-opus; o 'PEDE !' do Codex (.claude da main) nao e pedido real: vem do lado main
+- 17:24 colhido PAR-PELO-TURNO inteira_c24/r.rc (17:23 rc=1): FAILED failures=11 (19834 testes); 1 e a base Fatia2Registro, 10 a classificar (ramo2b turno que cruza, c2l pontualidade da virada, heranca do vao, feriado, o280 cobertura, ruff, mypy, trab+fora+pausa != bruto); DESPACHO PAR-PELO-TURNO c25: classificar e curar -> Codex construtor_c25
+- 17:25 colhido PAR-PELO-TURNO construtor_c25/r.rc (17:24 rc=2): DISJUNTOR CENSO recusou no pre-check (Codex nao chamado) -- o anexo x_falhas_inteira_c24.md cola o topo do RELATO (mensagem do teste que le docs) e nele ha a citacao logs/SMOKE-CHROMIUM-ENCERRA-0/brief-c1.md, inexistente; editar o anexo para passar foi negado (nao se contorna o portao); c25 parado ate decisao do Ronald
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
@@ -6572,6 +6576,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 17:24:33 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:de6ab7a400 (40 car., na trilha privada)
+
+**10/12 17:24:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:40592dd02b (230 car., na trilha privada)
 
 **10/12 17:05:17 disjuntor (NEGOU CHAVE)** -- agente a6efb7f2986eb3aa6 -- Bash -- alvo sha1:f993fc0997 (133 car., na trilha privada)
 
