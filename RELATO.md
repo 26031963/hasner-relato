@@ -1,6 +1,6 @@
 PAREI: B3 ORACULO-E6-43-DEFEITOS | espera Ronald -- opus final c8 REPROVA DESENHO (final/laudo_c8.md): (1) motor muda sem aval: forma de `mi` (turnos.py:1599, f5c04e6de) desarma a guarda len(mi)>2 do motor_calculo_v2.py:519/:980, intervalo2 passa a DNA (caso 780 -> 0 min); (4) envelope 26 h ampliado sem lei; (5) oraculo le o juiz (calculador/nucleo.py:95-116). Mao unica. Volta c9 (construtor) em curso para devolver o motor ao comportamento da base sem toca-lo; B3 segura so o merge.
 
-ESPERANDO: selos c5 PAREI-ESTACIONA (roda.sh: test_b3_solta_sozinho na c5 e depois a base) | pid=3626286 | arquivo=logs/PAREI-ESTACIONA-SO-A-OBRA/c5/selos
+ESPERANDO: opus final PAREI-ESTACIONA-SO-A-OBRA c5 (bd6e11993, verificador em agente) | arquivo=logs/PAREI-ESTACIONA-SO-A-OBRA/final
 PAREI: ! TOLERANCIA-SEM-LEITOR c4 motor :2836 (calcular_periodo do credito de pares fechados de turno aberto sem dia_jornada; _d_a ja julgado em :2801) fora do aval BLOCO-1012-1942 (1) | espera Ronald -- sem ela Comercial e 12x36 com escala recebem dia_jornada=None (logs/TOLERANCIA-SEM-LEITOR/construtor_c4/r.md)
 PAREI: ! INTERVALO-PRE-ASSINALADO-CONTRATO c39 motor :1247 (B, 2 casos) e :2395 (C, 3 casos) fora do aval | espera Ronald -- (19:10) construtor_c39 rc=0 `B curados 0/2 | C curados 0/3`, commit 2f3ae5bd2 (logs/INTERVALO-PRE-ASSINALADO-CONTRATO/construtor_c39/r.md); o resto da obra anda no comboio 1012-1945
 PAREI: B3 PAR-PELO-TURNO c29 | espera Ronald -- opus final REPROVA DESENHO (logs/PAR-PELO-TURNO/final/laudo_c29.md): piso_sem_lastro do motor :3062-3082 pelo default de 60 min fora do juiz intervalo_cadastrado; DINHEIRO 1 sem DIFF apos c20-c29; 2 escritores de periodo.c9; inteira verde dee0fb5ec (Ran 19936)
@@ -6711,6 +6711,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 20:25:17 disjuntor (NEGOU LAUDO)** -- agente a574326747f357f53 -- Write -- alvo sha1:a764d17697 (73 car., na trilha privada)
 
 **10/12 20:00:55 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:620017c2d5 (253 car., na trilha privada)
 
