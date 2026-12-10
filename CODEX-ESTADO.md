@@ -1,7 +1,265 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 19:50** · publicado em **10/12/2026 19:50** (UTC-3)
+> Ultima resposta processada: **10/12/2026 19:56** · publicado em **10/12/2026 19:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 19:56 · sessao 62dd558069c8 · PAR-PELO-TURNO · construtor · origem=Code
+
+A c29 foi portada. No censo de leitores, `dia_do_turno_da_batida` foi a única função em que os lados divergiram. Ela preserva o corpo executável do main, devolve o dia julgado pela PK e mantém a lista de turnos em `[d−1,d+1]`. O transporte não introduziu escritores persistentes. [ponto/turnos.py:3117](ponto/turnos.py:3117) [ponto/turnos.py:250](ponto/turnos.py:250)
+
+O RED passou com a entrada às 22:00 e a saída às 00:30. O mutante trocou a janela da lista por `[d,d]`. O dia julgado continuou correto, mas a busca pela PK da saída deixou de encontrar o turno da véspera e o teste falhou nessa asserção. [ponto/turnos.py:3138](ponto/turnos.py:3138) [ponto/tests/test_juiz_unico_eventos.py:215](ponto/tests/test_juiz_unico_eventos.py:215)
+
+A catraca mediu **54 derivações, B1=51, 9 pareadores e 103 ocorrências de derivação** na árvore combinada. Os 43 testes da catraca passaram pelo roteiro em memória. [core/tests/test_medida_turno_do_par.py:30](core/tests/test_medida_turno_do_par.py:30) [core/tests/test_medida_turno_do_par.py:45](core/tests/test_medida_turno_do_par.py:45)
+
+`py_compile` passou em memória nos três arquivos. A execução pelo wrapper ficou [nao verificado], pois ele usa Docker. O `ruff` ficou [nao verificado] porque o executável estava indisponível. Na execução adicional do módulo do juiz, 46 testes passaram e um parou na importação de `django.db`. [bin/suite.sh:890](../bin/suite.sh:890) [ponto/tests/test_juiz_unico_eventos.py:481](ponto/tests/test_juiz_unico_eventos.py:481)
+
+RESUMO: c29 portado=sim red=ponto/tests/test_juiz_unico_eventos.py:215 catraca=54/51 contradicoes=1
+
+## 10/12 19:56 · sessao 52f4cf75a002 · INVENTARIO-PELA-REGRA · sonda · origem=Code
+
+Execução de `sonda_item21.py` [nao verificado]. Contagens fornecidas em DADO RASPADO, registros 1–27.
+
+| empresa | criterio | n_cpfs |
+|---:|---|---:|
+| 2 | empresa_vigencia_destino | 1 |
+| 2 | empresa_vigencia_origem | 2 |
+| 2 | posto_vigencia_destino | 20 |
+| 2 | posto_vigencia_origem | 21 |
+| 2 | empresa_historico_destino | 0 |
+| 2 | empresa_historico_origem | 0 |
+| 2 | posto_historico_destino | 27 |
+| 2 | posto_historico_origem | 30 |
+| 2 | UNIVERSO | 464 |
+| 3 | empresa_vigencia_destino | 2 |
+| 3 | empresa_vigencia_origem | 0 |
+| 3 | posto_vigencia_destino | 7 |
+| 3 | posto_vigencia_origem | 6 |
+| 3 | empresa_historico_destino | 0 |
+| 3 | empresa_historico_origem | 0 |
+| 3 | posto_historico_destino | 10 |
+| 3 | posto_historico_origem | 5 |
+| 3 | UNIVERSO | 107 |
+| 4 | empresa_vigencia_destino | 1 |
+| 4 | empresa_vigencia_origem | 1 |
+| 4 | posto_vigencia_destino | 1 |
+| 4 | posto_vigencia_origem | 1 |
+| 4 | empresa_historico_destino | 0 |
+| 4 | empresa_historico_origem | 0 |
+| 4 | posto_historico_destino | 2 |
+| 4 | posto_historico_origem | 3 |
+| 4 | UNIVERSO | 21 |
+
+RESUMO: item21 empresa2=[nao verificado] empresa3=[nao verificado] empresa4=[nao verificado] total_cpfs=[nao verificado] criterios=empresa_vigencia_destino,empresa_vigencia_origem,posto_vigencia_destino,posto_vigencia_origem,empresa_historico_destino,empresa_historico_origem,posto_historico_destino,posto_historico_origem,UNIVERSO
+
+## 10/12 19:55 · sessao 978c7cb077a7 · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · leitura · origem=Code
+
+**O aval diverge da cópia em 4 pontos.** A recusa por MAO UNICA só existe para `verificador` na cadeia. O primeiro lançador passa sem classificação de tipo, e o rótulo dos demais passos não garante que o comando seja de leitura. [bin/acorda.py:85](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:85) · [bin/acorda.py:93](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:93) · [bin/acorda.py:195](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:195)
+
+**Onde decide e registra.** `Acorda._a_lancar` lê os `PROXIMO.md` armados, chama `_passo` e filtra lançamentos já registrados e reservas recentes. `_passo` procura a primeira etapa sem `r.rc`, exige recibo anterior zero e lançador regular canônico. Nas etapas de `- cadeia`, exige também `LANCADO` do lançador anterior e `_mecanico` verdadeiro. `vai_consumir` exige plano publicado há menos de 180 s. `_passagem` respeita a pausa, consulta o portão de vaga e `/health/`, grava `SHA_PLANO` e `RESERVADO`, e grava `LANCADO` após receber o PID do executor, antes de existir veredito do passo. O código prevê `--uma-vez` e descreve um cron de minuto. [bin/rc_sem_colher.py:146](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/rc_sem_colher.py:146) · [bin/rc_sem_colher.py:319](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/rc_sem_colher.py:319) · [bin/rc_sem_colher.py:375](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/rc_sem_colher.py:375) · [bin/acorda.py:93](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:93) · [bin/acorda.py:174](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:174) · [bin/acorda.py:215](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:215) · [bin/acorda.py:248](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:248) · [bin/disjuntor.py:3366](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/disjuntor.py:3366)
+
+**As 4 divergências**
+
+1. **RED, mutantes e inteira já passam em MAO UNICA.** `_mecanico` aceita os tipos `red`, `mutantes` e `inteira` sem consultar o diff. Só `verificador` chama `mao_unica.mao_unica` sobre `git diff --name-status HEAD...<sha>` e exige MAO DUPLA. Diff ilegível entra como MAO UNICA. [bin/acorda.py:85](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:85) · [bin/mao_unica.py:220](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/mao_unica.py:220) · [bin/mao_unica.py:240](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/mao_unica.py:240)
+2. **Leitura de triagem não é um tipo aceito.** A cadeia para em `triagem`, assim como em `construtor`, `opus`, `pouso`, `deploy`, `apply`, `export`, `!` e qualquer tipo desconhecido. A porta `--encadeia` exige RED na cabeça e só aceita `mutantes`, `inteira` e `verificador` depois. O comando existente `disjuntor.py --triagem` registra veredito em `logs/codex/triagem.log` e atualiza o estado. [bin/acorda.py:85](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:85) · [bin/codex_pergunta.sh:576](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/codex_pergunta.sh:576) · [bin/disjuntor.py:1591](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/disjuntor.py:1591) · [bin/disjuntor.py:4247](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/disjuntor.py:4247)
+3. **A parada por tipo só vale depois do primeiro `- lanca`.** O primeiro campo contém um caminho sem tipo, e a condição `if i` deixa a cabeça fora de `_mecanico`. Na publicação por `--encadeia`, a porta põe o RED nessa posição. No leitor geral, um plano armado pode apontar a cabeça para outro lançador. [bin/acorda.py:64](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:64) · [bin/acorda.py:93](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:93) · [bin/codex_pergunta.sh:590](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/codex_pergunta.sh:590)
+4. **Um passo aceito pode escrever em produção.** A ACORDA entrega `lanca.sh` ao Bash sem validar o comando. Um verificador que use `--sonda` pelo envelope padrão chega ao PostgreSQL de produção antes de o Codex entrar no sandbox de leitura. O envelope executa `ALTER ROLE`, `GRANT` e `ALTER DEFAULT PRIVILEGES`. A suíte canônica pre-opus segue a rota de teste, mas o token `inteira` não obriga o lançador a usar essa rota. Se o shell chamar `deploy.sh`, o deploy pode aplicar migrações e recarregar os serviços. [bin/acorda.py:195](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:195) · [bin/codex_pergunta.sh:872](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/codex_pergunta.sh:872) · [bin/codex_pergunta.sh:1087](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/codex_pergunta.sh:1087) · [bin/sonda_leitura.sh:93](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/sonda_leitura.sh:93) · [bin/sonda_leitura.sh:140](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/sonda_leitura.sh:140) · [bin/sonda_leitura.sh:157](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/sonda_leitura.sh:157) · [bin/suite.sh:821](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/suite.sh:821) · [bin/deploy.sh:297](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/deploy.sh:297) · [bin/deploy.sh:341](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/deploy.sh:341)
+
+**Sítio e construtor.** A cura cabe com `bin/mao_unica.py` como juiz único. O corte é em `_passo`, na seleção compartilhada com `rc_sem_colher`, para aplicar a regra também à cabeça e exigir um comando de execução compatível com o tipo. `_mecanico` já é o ponto de consulta ao juiz do diff. `bin/acorda.py` fica fora da JUIZ-FECHADA e, isolado, é Codex. O selo existente `bin/tests/test_acorda.sh` está dentro porque nomeia `codex_vagas.conf` e `codex_pergunta.sh`. A porta `--encadeia` também está dentro. Para a fatia completa, incluindo o selo e a leitura de triagem pela porta, **opus**. [bin/acorda.py:85](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:85) · [bin/acorda.py:93](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:93) · [bin/rc_sem_colher.py:336](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/rc_sem_colher.py:336) · [bin/codex_pergunta.sh:297](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/codex_pergunta.sh:297) · [bin/tests/test_acorda.sh:60](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/tests/test_acorda.sh:60) · [CLAUDE.md:239](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/CLAUDE.md:239)
+
+**Limite do dado.** O cron instalado, os planos e lançadores armados de fato, os `LANCADO` reais, qualquer escrita em competência e qualquer queda de suíte durante o comboio ficam **[nao verificado]**. [nao verificado]
+
+RESUMO: verif_aval_1953 DIVERGE 4 divergencias sitio=bin/acorda.py:_passo constroi=opus
+
+## 10/12 19:52 · sessao 9a47972b23f1 · INVENTARIO-PELA-REGRA · leitura · origem=Code
+
+**(a) Vínculos e escritores**
+
+- `EscalaColaborador` guarda o vínculo colaborador–posto com `data_inicio` e `data_fim`. A empresa dessa vigência vem de `Posto.empresa_id`, relação que o código também usa para atribuir um fato passado à empresa. `executar_vinculo` cria ou reaproveita o trecho e chama `fechar_vigencia` para encerrar o anterior em D−1. `app/escala/models.py:871-877`, `app/colaboradores/models.py:219-221`, `app/ponto/services/par_relampago_na_lista.py:91-113`, `app/colaboradores/services/vinculo.py:170-176`, `app/colaboradores/services/vinculo.py:213-249`, `app/colaboradores/services/vinculo.py:261-301`.
+- `Colaborador` guarda o CPF único, a empresa e o posto cadastrais, além das datas de admissão e demissão. A porta de escrita é `colaboradores.services.colaborador`. `HistoricoVinculo` guarda a data do evento, o posto de destino por FK nas rotas de troca e a origem em texto quando registrada. Seus escritores são `registrar_mudanca` e `registrar_evento_de_vinculo`. `app/colaboradores/models.py:319-325`, `app/colaboradores/services/colaborador.py:126-161`, `app/colaboradores/models.py:548-589`, `app/colaboradores/services/historico_vinculo.py:7-27`, `app/colaboradores/views.py:343-354`, `app/colaboradores/views.py:1467-1484`.
+
+**(b) O que a sonda conta**
+
+- **`empresa_vigencia` e `posto_vigencia`** comparam cada início D dentro da janela com os vínculos do mesmo CPF que cobrem D−1. Conta-se a mudança do ID correspondente. Se houver sobreposição, cada par elegível entra na comparação e o CPF conta uma vez por empresa, critério e sentido. `UNIVERSO` conta, por empresa do posto, os CPFs com ao menos um dia de vigência na janela inclusiva. A empresa do posto é a FK lida na execução e pode ter sido editada. `app/escala/alimentacao.py:197-237`, `app/escala/models.py:1026-1029`, `app/colaboradores/services/vinculo.py:213-221`, `app/colaboradores/views.py:858-888`.
+- **`posto_historico`** usa `HistoricoVinculo.data` e exige evidência de um posto anterior distinto em `de`/`para` ou no texto padrão das rotas de transferência e vínculo. Atribui o destino pelo posto gravado e a origem quando o rótulo resolve para um único posto. **`empresa_historico`** usa o sufixo `CNPJ mudou` da transferência cadastral e atribui cada ponta cujo rótulo resolve para uma única empresa. Isso permite que a mesma troca conte de um lado quando só aquele lado é identificável. Observações livres podem omitir a origem, e a edição direta pode sobrescrever a empresa cadastral. A cobertura histórica em produção fica [nao verificado]. `app/colaboradores/models.py:164-165`, `app/colaboradores/models.py:276-277`, `app/colaboradores/views.py:343-354`, `app/colaboradores/views.py:656-679`, `app/colaboradores/views.py:1390-1391`, `app/colaboradores/views.py:1415-1422`, `app/colaboradores/views.py:1460-1484`.
+
+A sintaxe e a agregação foram conferidas em memória com casos sintéticos. A execução pelo envelope e as contagens de produção ficam [nao verificado]. `bin/sonda_leitura.sh:235-240`.
+
+```python
+# INVENTARIO-PELA-REGRA, item 21, competência 11/2026 (21/10 a 20/11).
+# Vigência e fechamento em D-1: app/escala/alimentacao.py:227 e
+# app/colaboradores/services/vinculo.py:213.
+# Eventos: app/colaboradores/views.py:343, :668 e :1467.
+# Envelope do tenant: bin/sonda_leitura.sh:140 e :239.
+import json
+import logging
+import re
+from collections import defaultdict
+from datetime import date, timedelta
+
+from django.db import connection, transaction
+from django.db.models import F
+
+from colaboradores.models import CPFS_PLACEHOLDER, Empresa, HistoricoVinculo, Posto
+from escala.alimentacao import q_vinculo_cobre_a_data
+from escala.models import EscalaColaborador
+
+
+INI, FIM = date(2026, 10, 21), date(2026, 11, 20)
+DIA = timedelta(days=1)
+EMPRESAS = (2, 3, 4)
+CRITERIOS = (
+    "empresa_vigencia",
+    "posto_vigencia",
+    "empresa_historico",
+    "posto_historico",
+)
+SENTIDOS = ("destino", "origem")
+
+
+def chave_cpf(valor):
+    cpf = re.sub(r"\D", "", valor or "")
+    return cpf if len(cpf) == 11 and cpf not in CPFS_PLACEHOLDER else ""
+
+
+def marcar(contagens, empresa, criterio, cpf):
+    if empresa in EMPRESAS:
+        contagens[empresa, criterio].add(cpf)
+
+
+def marcar_troca(contagens, criterio, cpf, origem, destino):
+    marcar(contagens, destino, f"{criterio}_destino", cpf)
+    marcar(contagens, origem, f"{criterio}_origem", cpf)
+
+
+def apurar_vigencias(contagens):
+    linhas = (
+        EscalaColaborador.objects
+        .filter(q_vinculo_cobre_a_data(INI - DIA, fim=FIM))
+        .exclude(data_fim__lt=F("data_inicio"))
+        .order_by()
+        .values_list("colaborador__cpf", "data_inicio", "data_fim",
+                     "posto_id", "posto__empresa_id")
+    )
+    por_cpf = defaultdict(list)
+    for bruto, inicio, fim, posto, empresa in linhas.iterator():
+        cpf = chave_cpf(bruto)
+        if cpf:
+            por_cpf[cpf].append((inicio, fim, posto, empresa))
+
+    for cpf, vinculos in por_cpf.items():
+        for inicio, fim, posto, empresa in vinculos:
+            if fim is None or fim >= INI:
+                marcar(contagens, empresa, "UNIVERSO", cpf)
+            if inicio < INI:
+                continue
+            dia_anterior = inicio - DIA
+            for ini_ant, fim_ant, posto_ant, empresa_ant in vinculos:
+                if ini_ant > dia_anterior or (fim_ant is not None and fim_ant < dia_anterior):
+                    continue
+                if empresa_ant != empresa:
+                    marcar_troca(contagens, "empresa_vigencia", cpf, empresa_ant, empresa)
+                if posto_ant != posto:
+                    marcar_troca(contagens, "posto_vigencia", cpf, empresa_ant, empresa)
+
+
+def entre(texto, prefixo, sufixo):
+    if texto.startswith(prefixo) and texto.endswith(sufixo):
+        return texto[len(prefixo):-len(sufixo)]
+    return ""
+
+
+def separar_cnpj(obs):
+    texto, separador, sufixo = obs.rpartition(" [CNPJ mudou: ")
+    if separador and sufixo.endswith("]"):
+        return texto, sufixo[:-1].split(" -> ")
+    return obs, ()
+
+
+def id_univoco(indice, rotulo):
+    ids = indice.get(rotulo, ())
+    return ids[0] if len(ids) == 1 else None
+
+
+def apurar_historico(contagens):
+    postos = {}
+    postos_por_rotulo = defaultdict(list)
+    for posto in Posto.objects.select_related("empresa").only(
+        "nome", "empresa_id", "empresa__nome_fantasia", "empresa__razao_social"
+    ).iterator():
+        rotulo = str(posto)
+        postos[posto.pk] = (rotulo, posto.empresa_id)
+        postos_por_rotulo[rotulo].append(posto.pk)
+
+    empresas_por_rotulo = defaultdict(list)
+    for empresa in Empresa.objects.only("nome_fantasia", "razao_social").iterator():
+        empresas_por_rotulo[str(empresa)].append(empresa.pk)
+
+    eventos = (
+        HistoricoVinculo.objects
+        .filter(tipo="posto", motivo__in=("transferencia", "vinculo"),
+                data__range=(INI, FIM), posto__isnull=False)
+        .order_by()
+        .values_list("colaborador__cpf", "motivo", "de", "para", "obs", "posto_id")
+    )
+    for bruto, motivo, de, para, obs, posto_id in eventos.iterator():
+        cpf = chave_cpf(bruto)
+        if not cpf:
+            continue
+        rotulo_destino, empresa_destino = postos[posto_id]
+        if motivo == "vinculo":
+            origem = entre(obs, f"Vinculado ao posto {rotulo_destino}. (antes: ", ")")
+        elif de or para:
+            if not de or not para or de == para:
+                continue
+            origem = de
+        else:
+            texto, nomes = separar_cnpj(obs)
+            if len(nomes) == 2 and all(nomes) and nomes[0] != nomes[1]:
+                marcar_troca(contagens, "empresa_historico", cpf,
+                             id_univoco(empresas_por_rotulo, nomes[0]),
+                             id_univoco(empresas_por_rotulo, nomes[1]))
+            origem = entre(texto, "Transferido de ", f" para {rotulo_destino}.")
+
+        if origem in ("", "-", "None", rotulo_destino):
+            continue
+        posto_origem = id_univoco(postos_por_rotulo, origem)
+        if posto_origem != posto_id:
+            empresa_origem = postos[posto_origem][1] if posto_origem is not None else None
+            marcar_troca(contagens, "posto_historico", cpf, empresa_origem, empresa_destino)
+
+
+def emitir(empresa, criterio, cpfs):
+    print(json.dumps({"empresa": empresa, "criterio": criterio, "n_cpfs": len(cpfs)},
+                     ensure_ascii=False))
+
+
+def executar():
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT current_user, current_database(), current_schema(), "
+                       "current_setting('transaction_read_only')")
+        if cursor.fetchone() != ("leitor", "saas_hasner", "juliani", "on"):
+            raise SystemExit("Guarda: requer leitor, saas_hasner, juliani e sessão de leitura.")
+
+    contagens = defaultdict(set)
+    with transaction.atomic():
+        with connection.cursor() as cursor:
+            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+        apurar_vigencias(contagens)
+        apurar_historico(contagens)
+
+    for empresa in EMPRESAS:
+        for criterio in CRITERIOS:
+            for sentido in SENTIDOS:
+                chave = f"{criterio}_{sentido}"
+                emitir(empresa, chave, contagens[empresa, chave])
+        emitir(empresa, "UNIVERSO", contagens[empresa, "UNIVERSO"])
+
+
+logging.disable(logging.CRITICAL)
+executar()
+```
+
+RESUMO: item21 sonda pronta criterios=4
 
 ## 10/12 19:50 · sessao 404ee61b03c5 · - · - · origem=Ronald (tmux)
 
@@ -814,110 +1072,4 @@ Parei no limite de edição do motor. As duas correções exigem linhas fora do 
 
 RED, verde e mutantes em execução [nao verificado]. [nao verificado]
 
-## 10/12 19:10 · sessao 0d8467b50e0a · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: A=5 B=0 C=0 D=0 (de 5)
-
-Valores em minutos. Pela L-093, o desconto é o menor valor entre a pontualidade após abono e `máx(0, previsto líquido − trabalhado real)`. O trabalhado inclui os minutos fora da janela de HE. `x_classifica_c37.md:7–8`, `app/docs/LEIS.md:111`, `app/ponto/motor_calculo_v2.py:1318–1344`.
-
-| ID × dia do turno | Classe | Conta pela regra | Antes | Depois | Fonte |
-|---|:---:|---|---:|---:|---|
-| col87 × 07/12 | A | Pausa batida. Os dois trechos somam 434,7948. Teto `máx(0, (500 − 70) − 434,7948) = 0,00`. | 65,21 | 0,00 | `x_d_truncados.jsonl:1`, `app/docs/LEIS.md:80,111` |
-| col87 × 09/12 | A | Pausa batida. Os dois trechos somam 441,7759. Teto `máx(0, (500 − 70) − 441,7759) = 0,00`. | 58,22 | 0,00 | `x_d_truncados.jsonl:2`, `app/docs/LEIS.md:80,111` |
-| col922 × 24/11 | A | Das 23:00 de 24/11 às 04:00 de 25/11 são 300,00 de atraso bruto. A pausa 02:00–03:00 já terminou na entrada. Teto `(480 − 60) − 182,5706 = 237,43`. | 0,00 | 237,43 | `x_d_truncados.jsonl:3`, `app/docs/LEIS.md:111,117`, `app/escala/regua_defesa.py:479–490` |
-| col952 × 07/12 | A | Antecipação bruta de 361,79. A pausa pré-assinalada reduz o trabalhado de 367,5245 para 307,5245. Teto `(720 − 60) − 307,5245 = 352,48`. | 292,48 | 352,48 | `x_d_truncados.jsonl:4`, `app/docs/LEIS.md:79–80,111` |
-| col983 × 04/12 | A | Atraso bruto de 23,56. A pausa pré-assinalada reduz o trabalhado de 719,2331 para 659,2331. Teto `(720 − 60) − 659,2331 = 0,77`. | 0,00 | 0,77 | `x_d_truncados.jsonl:5`, `app/docs/LEIS.md:79–80,111` |
-
-Os resultados do depois vêm do anexo. A cópia local ainda usa a data civil da entrada na consulta dos marcos e deduz do previsto as pausas com janela. A correspondência da cópia com o hash informado fica [nao verificado]. `x_d_truncados.jsonl:1–5`, `app/ponto/motor_calculo_v2.py:2301–2308,2344–2347`, `app/escala/utils.py:2445–2474`.
-
-## 10/12 19:09 · sessao c45b5638468f · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
-
-RESUMO: RED vermelho | cura sim | testes 3 verdes/3 [nao verificado]
-
-O vigia agora soma o realizado de cada dia por `realizado_do_dia`, que consulta a pausa cadastrada e chama `realizado_dos_turnos`. Removi o cálculo próprio de cobertura e pausa. O EEES exato e o controle sem batidas internas passaram com **480 min**. [Vigia:44](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/ponto/management/commands/vigiar_motor_autoridade.py:44) · [Porta do realizado:757](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/ponto/turnos.py:757)
-
-Na base, o EEES exato já dava 480 min. Acrescentei o subcaso com volta às 13h10 e a mesma pausa cadastrada de 12h a 13h. Ele deu **470 min**, e o controle sem marcas internas deu **540 min**. A autópsia também falhou na base e foi corrigida: agora soma os **240 min** do par fechado e mantém o marcador `[BATIDA IMPAR]`. [Saída do RED](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:66) · [Autópsia:89](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/ponto/management/commands/e6_piso_autopsia.py:89)
-
-- **Mutante do vigia:** passar `intervalo=(None, None)` a `realizado_do_dia` fez os três cenários voltarem a 540 min e acusarem `DIF -60min`. [r.md:136](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:136)
-- **Mutante da autópsia:** recolocar `continue` após `impar.add(k)` fez o parcial voltar a 0 min. [r.md:143](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:143)
-
-Rodei `PYTHONDONTWRITEBYTECODE=1 python3 - ponto.tests.test_vigiar_motor_autoridade ponto.tests.test_e6_piso_autopsia` com o inicializador em memória registrado no relatório. Resultado **3/3**, rc 0. O módulo do vigia isolado deu **2/2**, rc 0. Execução com Django completo e efeito em produção [nao verificado]. [Comando](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:13) · [Resultados](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:121) [nao verificado]
-
-Atualizei o registro da catraca para refletir a saída do vigia do censo e a presença do pareador independente do R1, que já estava na base. A catraca e os demais recortes locais passaram. [Censo e verificações](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:160)
-
-## 10/12 19:07 · sessao 6d3adfa7197a · AVAL-CONFERIDO-NO-CENSO-0712-1345 · leitura · origem=Code
-
-RESUMO: DIVERGE itens_divergentes=5 conflito=nenhum fora_do_aval=6
-
-### 1. Pouso da porta do laudo [nao verificado]
-
-**Confere.** `HEAD` e `main` apontam para `cbb30a957`, cujo primeiro pai é `cf96c8a8f`. Esse merge tem pais `3a19d37ec` e `6face2de7`. Trouxe `5d445686f` (escrita do laudo), `04d43e5bf` (leitura do recibo só em `laudo_*.md`) e `6face2de7` (escrita só pelo verificador final da própria obra), além do ajuste de diretório de trabalho do selo. O núcleo ficou fora. `cf96c8a8f`, `cbb30a957`, `bin/disjuntor.py:2617–2666`, `bin/tests/test_disjuntor.sh:38`.
-
-### 2. Núcleo fora da `main`
-
-**Confere.** `git merge-base --is-ancestor 4eb886264 cbb30a957` retornou `1`. A base comum é `9fdbeefad94ed6669fd4413072711999e58ab5b3`. O intervalo `cbb30a957..4eb886264`, na ordem do `git log`, contém:
-
-1. `4eb886264` — amplia a leitura dos cabeçalhos, distingue a negativa de aval e documenta os leitores.
-2. `8b6b30bdd` — exige o ID inteiro do aval na pergunta registrada pelo wrapper.
-3. `9b81e535a` — exige prova da chamada do verificador e registra o resultado do escritor na trilha.
-4. `31f51b4c0` — usa o merge como marco, vincula o ID inteiro e introduz o escritor de `confere.rc` com hash do laudo.
-5. `66d5bdd95` — ajusta o corte temporal, a leitura do ID e a dispensa em relação a blocos cercados.
-6. `48ba5ac9e` — ajusta vínculo, ordenação, ano do carimbo, dispensa e leitura do recibo.
-7. `c56889e38` — introduz a trava de conferência em `_censo_nega`.
-
-O núcleo é **a cadeia**, e `4eb886264` é a ponta que contém o resultado acumulado. Seu pai é `8b6b30bdd`. As 21 linhas só de comentário citadas no relato correspondem à comparação com `b601917a4`, que tem o mesmo pai. Em relação ao pai real, `4eb886264` altera quatro arquivos. `4eb886264`, `8b6b30bdd`, `b601917a4`, `app/docs/RELATO.md:1530`.
-
-### 3. Citação no `PROXIMO.md`
-
-**[nao verificado].** `logs/AVAL-CONFERIDO-NO-CENSO-0712-1345/PROXIMO.md` está fora da árvore de `cbb30a957` e seu conteúdo ficou fora do dado raspado. A menção anterior à linha das 19:04 fica sem confirmação. `cbb30a957`, `.gitignore:53`.
-
-### 4. Condição do opus final o9
-
-**Confere pelo registro.** Às 04:32, o9 condicionou a aprovação a `final_o9/selo_censo_3600.rc` com `rc=0`. O RELATO registra a colheita às 05:15, com `rc=0` às 05:12. O conteúdo direto do `.rc` no vivo é [nao verificado]. `app/docs/RELATO.md:1497,1522`, `x_relato_o9.txt:1`.
-
-O rito ainda exige comprovar que um novo opus final gravou o próprio `logs/AVAL-CONFERIDO-NO-CENSO-0712-1345/final/laudo_o9.md` com `APROVA-DIFF` para a árvore de pouso. A porta em `cf96c8a8f` já permite essa escrita. A existência do laudo e do recibo é [nao verificado]. Os menores registrados são incluir `bin/gerar_estado.py:298` e `bin/rc_sem_colher.py:685` no quem-mais-le e calcular o digest da árvore de pouso contra a `main`, com a base explícita, pois o comando usa `HEAD` por padrão. `app/docs/RELATO.md:1522`, `.claude/agents/verificador.md:8`, `bin/disjuntor.py:2444–2447,2462–2474,2649–2662,4255–4256`.
-
-### 5. Escopo do diff acumulado
-
-**Diverge.** O diff `9fdbeefad..4eb886264` altera `bin/disjuntor.py` e `bin/tests/test_censo_antes_da_vaga.sh`. O aval original limita a negativa ao aval mais recente da própria obra, aceita a dispensa literal de Ronald e veda retroagir. O aval das 03:00 também veda tocar o wrapper ou mudar o que o censo nega. `9fdbeefad`, `4eb886264`, `app/docs/PROMPTS.md:3633,3641`.
-
-**DENTRO**
-
-- A trava entra nas vias Agent e Codex, depois de o censo do brief passar e antes de registrar `CENSO APROVADO`. O fluxo usa o ID inteiro da obra para localizar o aval e compara os carimbos válidos. `4eb886264:bin/disjuntor.py:3284–3293,3490–3509,3544–3577,4505–4511`.
-- Para o aval exigível, a dispensa com ID e motivo libera a abertura. O recibo verde precisa ter `rc=0` e o hash do `r.md` atual. O escritor `--grava-confere` lê o veredicto, verifica a prova da chamada do Codex verificador no sidecar e na trilha do wrapper, e registra seu próprio resultado em `CONFERE`. O selo cobre os casos de falta de recibo, verde, dispensa e mutantes. `4eb886264:bin/disjuntor.py:3228–3275,3304–3444,4544–4547`, `4eb886264:bin/tests/test_censo_antes_da_vaga.sh:467–498,1464–1555`.
-- A negativa de aval tem motivo próprio, entra na contagem de negativas e orienta `ESPERANDO` pelo recibo. Ela fica fora do `PAREI censo` e do cálculo de ociosidade por falta de censo. O diff preserva o wrapper, conforme o aval das 03:00. `4eb886264:bin/disjuntor.py:2904–2911,3513–3533,3561–3570,4280–4286`, `bin/codex_pergunta.sh:669`, `app/docs/PROMPTS.md:3641`.
-
-**FORA**
-
-1. **Marco anterior ao pouso do núcleo.** O código escolhe o merge mais antigo de primeiro pai com a linha `OBRA:` da obra. Essa busca já encontra `cf96c8a8f`, o pouso da porta. Mesmo após um merge do núcleo, um aval incluído entre os dois pousos pode ser cobrado retroativamente. Uma ocorrência concreta no `PROMPTS.md` vivo é [nao verificado]. `cf96c8a8f`, `4eb886264:bin/disjuntor.py:3203–3225,3479–3496`, `4eb886264:bin/tests/test_censo_antes_da_vaga.sh:573–583`.
-2. **Negativa sem aval vinculado à obra.** Um cabeçalho exigível sem ID legível bloqueia qualquer obra da fila 1. A leitura falha de `PROMPTS.md` também pode barrar uma obra sem aval próprio, assim como uma falha de Git quando há cabeçalho ilegível no conjunto. `4eb886264:bin/disjuntor.py:3447–3475,3487–3506`, `4eb886264:bin/tests/test_censo_antes_da_vaga.sh:563,617–622`.
-3. **Cabeçalho citado vira aval exigível.** Uma linha com a forma de cabeçalho dentro de bloco cercado entra no julgamento, inclusive quando é um exemplo. `4eb886264:bin/disjuntor.py:3278–3281,3459–3461`, `4eb886264:bin/tests/test_censo_antes_da_vaga.sh:500–502`.
-4. **Exigência além do aval mais recente.** O código exige todos os empatados e também candidatos de carimbo ilegível, mesmo na presença de um mais recente legível. Um ID fora da forma exigida só passa por dispensa, mesmo que exista recibo. `4eb886264:bin/disjuntor.py:3252–3255,3457–3459,3490–3509`, `4eb886264:bin/tests/test_censo_antes_da_vaga.sh:526–543`.
-5. **Restrição de posição da dispensa.** A linha literal de Ronald com ID e motivo é rejeitada se vier antes do cabeçalho do aval. O aval original não impõe essa ordem. `app/docs/PROMPTS.md:3633`, `4eb886264:bin/disjuntor.py:3242–3251`, `4eb886264:bin/tests/test_censo_antes_da_vaga.sh:490–498`.
-6. **Citação do rito vira veredicto vermelho.** O escritor grava `rc=1` quando um laudo verde apenas cita a expressão `aval nao confere`. O aval original reserva essa expressão para comunicar uma divergência. `app/docs/PROMPTS.md:3633`, `4eb886264:bin/disjuntor.py:3389–3399,3420–3431`.
-
-### 6. Aplicabilidade
-
-**Sem conflito textual.** A comparação de três árvores entre `9fdbeefad`, `cbb30a957` e `4eb886264` encontrou `bin/disjuntor.py` como único arquivo alterado dos dois lados. O `git merge-file --stdout` nesse arquivo retornou `0`, sem marcadores de conflito. `bin/tests/test_disjuntor.sh` mudou só na `main`, e `bin/tests/test_censo_antes_da_vaga.sh` só no núcleo. `9fdbeefad`, `cbb30a957`, `4eb886264`.
-
-### 7. Trilha da negativa
-
-O arquivo é `logs/sessao/disjuntor.log`. Para um `confere.rc` ausente, a linha tem este formato:
-
-```text
-AAAA-MM-DD HH:MM:SS NEGOU DISJUNTOR CENSO: construtor de <OBRA> sem AVAL CONFERIDO fechado (aval nao conferido <ID>: logs/avais/<ID>/confere.rc ausente) -- <via>: lance a conferencia do aval ...
-```
-
-Agent e wrapper registram o evento `NEGOU`. A trilha normaliza os espaços e limita o detalhe a 300 caracteres. O selo contém o caso que verifica essa negativa. Uma ocorrência real após deploy é [nao verificado]. `4eb886264:bin/disjuntor.py:138,219–225,2911,3256–3260,3561–3570,4081–4087,4505–4511`, `4eb886264:bin/tests/test_censo_antes_da_vaga.sh:737–745`.
-
-## 10/12 19:07 · sessao 33cea2d9ad61 · TOLERANCIA-SEM-LEITOR · construtor · origem=Code
-
-RESUMO: c3 sem SHA | grupos_c curados 0/14 | a ajustados 0/14 | testes locais [nao verificado] [nao verificado]
-
-**PAREI no grupo 12.** A linha **2296** de `ponto/motor_calculo_v2.py`, fora das linhas tocadas por c1/c2, consulta os marcos da célula com `e.date()`. Essa leitura ocorre antes da consulta à tolerância na linha 2361. Corrigir só a linha 2361 ainda permite que os marcos venham de um dia e a tolerância de outro. [Leitura dos marcos](ponto/motor_calculo_v2.py:2296) · [Consulta à tolerância](ponto/motor_calculo_v2.py:2361)
-
-O cálculo mensal já entrega o dia resolvido em `dia_jornada`. A cura na origem precisa repassar esse argumento nas linhas **3601** e **3859**, recebê-lo na assinatura da linha **2255** e usá-lo na leitura da célula. Essas linhas também exigem ampliação do aval. [Dia entregue pelo cálculo mensal](ponto/motor_calculo_v2.py:2740) · [Comercial](ponto/motor_calculo_v2.py:3601) · [12x36](ponto/motor_calculo_v2.py:3859) · [Assinatura](ponto/motor_calculo_v2.py:2255)
-
-A parada ocorreu antes de qualquer edição. Testes dos 16 grupos, Ruff e RED-CERTO ficaram pendentes. [nao verificado] [nao verificado]
-
-_11473 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11477 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

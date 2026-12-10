@@ -1,6 +1,6 @@
-ESPERANDO: inteira do comboio 1012-1945 (main + FERIADO + INTERVALO; e inteira_c25 FOLHA, construtor PAR c29, sonda item 21, construtor opus PAREI-ESTACIONA c5 em agente) | pid=3155662 | arquivo=logs/INTERVALO-PRE-ASSINALADO-CONTRATO/comboio_1945/r.rc
-
 PAREI: B3 ORACULO-E6-43-DEFEITOS | espera Ronald -- opus final c8 REPROVA DESENHO (final/laudo_c8.md): (1) motor muda sem aval: forma de `mi` (turnos.py:1599, f5c04e6de) desarma a guarda len(mi)>2 do motor_calculo_v2.py:519/:980, intervalo2 passa a DNA (caso 780 -> 0 min); (4) envelope 26 h ampliado sem lei; (5) oraculo le o juiz (calculador/nucleo.py:95-116). Mao unica. Volta c9 (construtor) em curso para devolver o motor ao comportamento da base sem toca-lo; B3 segura so o merge.
+
+ESPERANDO: inteira do comboio 1012-1945 (main + FERIADO + INTERVALO; e inteira_c25 FOLHA, construtor PAR c29, sonda item 21, construtor opus PAREI-ESTACIONA c5 em agente) | pid=3155662 | arquivo=logs/INTERVALO-PRE-ASSINALADO-CONTRATO/comboio_1945/r.rc
 PAREI: ! TOLERANCIA-SEM-LEITOR c4 motor :2836 (calcular_periodo do credito de pares fechados de turno aberto sem dia_jornada; _d_a ja julgado em :2801) fora do aval BLOCO-1012-1942 (1) | espera Ronald -- sem ela Comercial e 12x36 com escala recebem dia_jornada=None (logs/TOLERANCIA-SEM-LEITOR/construtor_c4/r.md)
 PAREI: ! INTERVALO-PRE-ASSINALADO-CONTRATO c39 motor :1247 (B, 2 casos) e :2395 (C, 3 casos) fora do aval | espera Ronald -- (19:10) construtor_c39 rc=0 `B curados 0/2 | C curados 0/3`, commit 2f3ae5bd2 (logs/INTERVALO-PRE-ASSINALADO-CONTRATO/construtor_c39/r.md); o resto da obra anda no comboio 1012-1945
 RESPONDIDA por BLOCO-1012-1942 item 2 (19:42; nucleo CONGELADO ate depois da homologacao da comp 11, os 6 comportamentos + 2 diverge falsos viram contrato da proxima versao): antes: PAREI: AVAL-CONFERIDO-NO-CENSO-0712-1345 nucleo DIVERGE | espera Ronald -- (19:12) confere_nucleo: merge sem conflito, mas 6 comportamentos fora do aval original (marco = 1o merge com OBRA ja acha cf96c8a8f; negativa sem aval da obra trava fila; cabecalho em bloco cercado vira exigivel; exige empatados e ilegiveis; dispensa antes do cabecalho recusada; citacao "aval nao confere" grava rc=1); logs/AVAL-CONFERIDO-NO-CENSO-0712-1345/confere_nucleo/r.md
@@ -1399,6 +1399,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 19:47 item 21 (BLOCO-1012-1942 item 4): Codex leitura escreve a sonda (logs/INVENTARIO-PELA-REGRA/item21_c1); TOLERANCIA construtor_c4 nas 4 linhas do aval (:2255 :2296 :3601 :3859 da copia c3)
 - 19:50 colhido TOLERANCIA-SEM-LEITOR construtor_c4/r.rc (19:48 rc=0): PAROU antes de editar, grupos 0/14 -- o credito de pares fechados de turno aberto chama calcular_periodo sem dia_jornada em motor :2836 (dia ja julgado em _d_a :2801); linha fora do aval BLOCO-1012-1942 (1) -> PAREI ! no topo
 - 19:50 colhido PAR-PELO-TURNO construtor_c28/r.rc (19:46 rc=0): merge na wt impossivel (.git da arvore viva + bin/ guardado); contradicao turnos.py [d,d] x [d-1,d+1] DECIDIDO PELA LEI juiz unico dia_do_turno_da_batida | contestavel -> c28b beaaeb119 (c27 transportada sobre main cbb30a957, 35 arquivos) em /home/ronald/wt-par-sobre-main-1012-1951 + construtor_c29 (Codex) porta os 2 arquivos + RED meia-noite
+- 19:53 colhido FERIADO-TESTE-RELOGIO-SOLTO-1012 inteira_c2/r.rc (19:52 rc=0): RECIBO PISTA OK (skipped=95, xfail=43) -> pouso destacado (merge --no-ff 0533b92e3, arvore == 1ab25d702, deploy --sem-migrate) em pouso/lanca.sh
+- 19:53 aval ACORDA-MAO-UNICA-MECANICA-1012-1953 recebido; DESPACHO ACORDA-MAO-UNICA-MECANICA-1012-1953: conferencia do aval contra o vivo -> Codex (verif_aval_1953) | construcao depois do CONFERE -> Codex ou opus conforme JUIZ-FECHADA
+- 19:55 colhido INVENTARIO-PELA-REGRA item21_c1/r.rc (19:52 rc=0): script da sonda do item 21 extraido para item21_sonda/sonda_item21.py (py_compile ok, imprime so contagem), sonda lancada
+- 19:56 colhido FERIADO-TESTE-RELOGIO-SOLTO-1012 pouso/r.rc (19:53 rc=0): merge 0cf69a849 (arvore 1ab25d702), deploy --sem-migrate OK 19:53:42; obra POUSADA
+- 19:57 colhido CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA verif_aval_1953/r.rc (19:55 rc=0): DIVERGE 4 (1 red/mutantes/inteira ja passam em mao unica sem consulta; 2 triagem nao e tipo aceito; 3 cabeca da cadeia fora de _mecanico; 4 passo aceito pode escrever em prod via --sonda/envelope) sitio=bin/acorda.py:_passo constroi=opus -> pelo aval ACORDA-MAO-UNICA-MECANICA-1012-1953 volta ao chat SEM executar
+- 19:58 colhido INVENTARIO-PELA-REGRA item21_sonda/r.rc (19:56 rc=0): ITEM 21 (21/10-20/11, prod, so contagem de CPFs) empresa2 (universo 464): troca de empresa pela vigencia destino 1 / origem 2, pelo historico 0/0; troca de posto pela vigencia 20/21, pelo historico 27/30 | empresa3 (107): empresa 2/0 e 0/0; posto 7/6 e 10/5 | empresa4 (21): empresa 1/1 e 0/0; posto 1/1 e 2/3. Sem uniao distinta por empresa (criterios se sobrepoem); as duas fontes (vigencia x historico) divergem no posto -> nao ha numero unico
+- 19:59 colhido PAR-PELO-TURNO construtor_c29/r.rc (19:56 rc=0): portado=sim, RED test_juiz_unico_eventos.py:215 (mutante [d,d] vermelho), catraca 54/51; commit 829d8b5c9 + merge do main 0cf69a849 na wt -> inteira_c29 (pre-opus) lancada
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
@@ -6698,6 +6705,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 19:56:26 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8b595e8130 (472 car., na trilha privada)
 
 **10/12 19:46:16 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:50bdc36d17 (352 car., na trilha privada)
 
