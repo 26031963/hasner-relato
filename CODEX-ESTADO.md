@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 12:19** · publicado em **10/12/2026 12:18** (UTC-3)
+> Ultima resposta processada: **10/12/2026 12:27** · publicado em **10/12/2026 12:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 12:27 · sessao a14788380a71 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+A c24 alinhou motor e ata. Na sonda em memória, o DNA antigo passou de **0/0 para 60/60** minutos de desconto. Com duração congelada e grade por dia no template, passou de **60/90 para 60/60**. Previsto e realizado do espelho deram **660 minutos** no caso de 19h–07h. [Leitor da pausa](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/juiz_batida.py:109) · [Censo](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:12) [nao verificado]
+
+No par 22h–05h, a sonda deu **360 trabalhados e 360 noturnos de relógio**. O primeiro mutante volta a zerar a pausa no DNA antigo. O segundo volta a medir até a saída bruta e devolve **420 noturnos**, mantendo 360 trabalhados. [Testes](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_noturno_desconta_intervalo.py:119) · [RED-CERTO](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:24) [nao verificado]
+
+O turno partido segue com **`PEDE !`** no corpo do motor. Os minutos históricos da grade seguem a ata lavrada. A suíte com Django real, o RED do I26-A2 e a igualdade da competência exportada ficam **[nao verificado]**. Os comandos estão no [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:1). [nao verificado]
 
 ## 10/12 12:19 · sessao 037651aae5dd · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · verificador · origem=Code
 
@@ -784,14 +792,4 @@ Limite: `horarios_por_dia_preenchido` só marca se o campo está preenchido. O c
 - O desenho da sonda usa transação `READ ONLY`, a autoridade de vínculo em lote, o seletor `get_motor_cct` e conjuntos de pessoas na memória para imprimir apenas contagens. Dezembro civil e competência 12 são recortes distintos. Com corte 21, o Natal entra na competência 01/2027. `bin/sonda_leitura.sh:235-240` `app/config/settings/sombra.py:29,47-60` `app/escala/alimentacao.py:346-370` `app/ponto/services/fechamento.py:935-952` `app/ponto/janelas.py:22-45,48-69`
 - A volta C8 documenta o achado FOL-14, aviso ao DP e preservação do TXT anterior. O parecer integral permanece [nao verificado]. `app/docs/FILA.md:11,22` `app/docs/RELATO.md:7869,7873`
 
-## 10/12 10:52 · sessao 385bdacad02a · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-A cura c20 está na cópia. `turno_do_chamado_aberto` usa o juiz C8 para comparar os dois carimbos até o segundo. O teste com `entrada_timestamp` sem fuso e com `T` falhou em `9c0c3ed31` por premissa morta e passou com a cura. Remover a troca de `T` por espaço do C8 reproduziu a mesma falha. [reconciliador.py:145](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/chamados/reconciliador.py:145) · [r.md:20](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:20)
-
-No `--apply`, restaurei o critério de `5aae4ee0c`: um turno aberto na janela preserva o chamado. A exigência de dia estruturado segue pelo corte C.1(6), coberta pelo teste de `pendentes` em texto. O mutante que volta a exigir o turno exato chamou a retratação quando só a véspera estava aberta. [reconciliar_fantasmas.py:230](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/management/commands/reconciliar_fantasmas.py:230) · [r.md:5](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:5) · [r.md:21](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:21)
-
-**56 testes sem banco passaram.** O censo registra `_veredito_premissa` e o auditor A4t como chamadores diretos no código de produção. A inteira e o efeito em produção ficam **[nao verificado]**. [Censo](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:9) · [Rodada local](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:25) [nao verificado]
-
-O commit fica com o Code pela restrição do construtor. A mensagem com `OBRA` e `LEI-AKITA` está pronta. [Mensagem de commit](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:37) [nao verificado]
-
-_11342 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11343 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
