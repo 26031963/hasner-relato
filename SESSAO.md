@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 10/12/2026 06:28:45.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1741.2 MB). Acoes na janela: **452**.
+**Medido em 10/12/2026 06:34:29.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1741.2 MB). Acoes na janela: **454**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 06:32:41 | Bash | Espera única pelo próximo resultado | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
+| 06:32:38 | Bash | Colher as inteiras que terminaram | `cd /home/ronald/saas-hasner; echo "== espera"; tail -8 /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/b77tv7vz6.output; echo "== rcs"; for f in logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/inteira_c21b/r.rc logs/INTERVALO-PRE-ASSINALADO-CONTRATO/inteira_c14/r.rc logs/FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO/inteira_c9b/r.rc logs/DIA-DA-BATIDA-JUIZ-UNICO/inteira_c16b/r.rc logs ...` |
 | 06:27:33 | Bash | Espera única pelo próximo resultado | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
 | 06:27:28 | Bash | Aplicar a c8 na ATELA, relançar e registrar | `cd /home/ronald/saas-hasner; test -e .git/MERGE_HEAD && exit 1; O=ATELA-PERGUNTA-PROPRIA-SEM-PAR; W=/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959; git -C $W status --porcelain \| grep -v '^??'; echo "diff-pai: $(git -C $W diff --stat HEAD 63d60c953^ -- app/ponto/tests/test_a2_precedencia.py \| tail -1)"; git -C $W cherry-pick -n 63d60c953 \|\| exit 1; git -C $W commit -q -F - <<EOF \ ...` |
 | 06:27:13 | Bash | Ler a regra do RC SEM PROXIMA | `cd /home/ronald/saas-hasner; sed -n 21,30p bin/rc_sem_colher.py` |
